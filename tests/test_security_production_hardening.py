@@ -407,6 +407,14 @@ def test_showcase_publish_body_size_limit_paths(monkeypatch: pytest.MonkeyPatch)
     assert resolver("/api/auth/admin/showcase/posts/proxy") == default
 
 
+def test_video_lesson_body_size_limit_path() -> None:
+    """Lesson audio may exceed the default 5MB API body cap."""
+    resolver = middleware_module.max_request_body_size_for_path
+    assert resolver("/api/extension/video_teaching_design") == (middleware_module.VIDEO_LESSON_MAX_BODY_SIZE)
+    assert resolver("/api/extension/video_teaching_design") > middleware_module.MAX_REQUEST_BODY_SIZE
+    assert resolver("/api/extension/video_teaching_design/job-id") == (middleware_module.MAX_REQUEST_BODY_SIZE)
+
+
 def test_worksheet_docx_body_size_limit_path() -> None:
     """Learning-sheet DOCX uploads may exceed the default 5MB API body cap."""
     resolver = middleware_module.max_request_body_size_for_path

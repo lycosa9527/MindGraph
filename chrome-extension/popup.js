@@ -3,7 +3,7 @@
  * The Language setting also drives mind map generation language (via the service worker).
  */
 
-/* global MindGraphShared, MindGraphMindMate, MindGraphExtensionStorage, MindGraphExtensionLocales */
+/* global MindGraphShared, MindGraphMindMate, MindGraphExtensionStorage, MindGraphExtensionLocales, MindGraphCapturePanel */
 
 const STAGE_I18N = {
   reading: "stageReadingPage",
@@ -367,10 +367,12 @@ async function updateTokenExpiresHint(baseUrl, account, token, hint) {
 async function startPopup() {
   await initI18n();
   const generateView = document.getElementById("generate-view");
+  const captureView = document.getElementById("capture-view");
   const mindmateView = document.getElementById("mindmate-view");
   const downloadView = document.getElementById("download-view");
   const settingsView = document.getElementById("settings-view");
   const tabGenerate = document.getElementById("tab-generate");
+  const tabCapture = document.getElementById("tab-capture");
   const tabMindmate = document.getElementById("tab-mindmate");
   const tabDownload = document.getElementById("tab-download");
   const tabSettings = document.getElementById("tab-settings");
@@ -396,10 +398,12 @@ async function startPopup() {
 
   if (
     !generateView ||
+    !captureView ||
     !mindmateView ||
     !downloadView ||
     !settingsView ||
     !tabGenerate ||
+    !tabCapture ||
     !tabMindmate ||
     !tabDownload ||
     !tabSettings ||
@@ -419,7 +423,7 @@ async function startPopup() {
   }
 
   /** @type {Array<HTMLButtonElement>} */
-  const mainTabButtons = [tabGenerate, tabMindmate, tabDownload, tabSettings];
+  const mainTabButtons = [tabGenerate, tabCapture, tabMindmate, tabDownload, tabSettings];
 
   /**
    * @param {boolean} disabled
@@ -430,11 +434,13 @@ async function startPopup() {
     }
   }
 
-  /** @type {"generate" | "mindmate" | "download" | "settings"} */
+  /** @type {"generate" | "capture" | "mindmate" | "download" | "settings"} */
   let activeMainTab = "generate";
 
   /** @type {{ onTabShown?: () => void } | null} */
   let mindmatePanel = null;
+  /** @type {{ onTabShown?: () => void } | null} */
+  let capturePanel = null;
 
   function loadSettingsFields() {
     setStatus(settingsStatus, "", "");
@@ -474,20 +480,23 @@ async function startPopup() {
   }
 
   /**
-   * @param {"generate" | "mindmate" | "download" | "settings"} tab
+   * @param {"generate" | "capture" | "mindmate" | "download" | "settings"} tab
    * @returns {Promise<void>}
    */
   async function switchMainTab(tab) {
     activeMainTab = tab;
     generateView.hidden = tab !== "generate";
+    captureView.hidden = tab !== "capture";
     mindmateView.hidden = tab !== "mindmate";
     downloadView.hidden = tab !== "download";
     settingsView.hidden = tab !== "settings";
     tabGenerate.classList.toggle("is-active", tab === "generate");
+    tabCapture.classList.toggle("is-active", tab === "capture");
     tabMindmate.classList.toggle("is-active", tab === "mindmate");
     tabDownload.classList.toggle("is-active", tab === "download");
     tabSettings.classList.toggle("is-active", tab === "settings");
     tabGenerate.setAttribute("aria-selected", tab === "generate" ? "true" : "false");
+    tabCapture.setAttribute("aria-selected", tab === "capture" ? "true" : "false");
     tabMindmate.setAttribute("aria-selected", tab === "mindmate" ? "true" : "false");
     tabDownload.setAttribute("aria-selected", tab === "download" ? "true" : "false");
     tabSettings.setAttribute("aria-selected", tab === "settings" ? "true" : "false");
@@ -496,6 +505,9 @@ async function startPopup() {
     }
     if (tab === "download") {
       await loadExtractPreview();
+      if (capturePanel && capturePanel.onDownloadShown) {
+        capturePanel.onDownloadShown();
+      }
     }
     if (tab === "settings") {
       loadSettingsFields();
@@ -503,10 +515,16 @@ async function startPopup() {
     if (tab === "mindmate" && mindmatePanel && mindmatePanel.onTabShown) {
       mindmatePanel.onTabShown();
     }
+    if (tab === "capture" && capturePanel && capturePanel.onTabShown) {
+      capturePanel.onTabShown();
+    }
   }
 
   tabGenerate.addEventListener("click", () => {
     void switchMainTab("generate");
+  });
+  tabCapture.addEventListener("click", () => {
+    void switchMainTab("capture");
   });
   tabMindmate.addEventListener("click", () => {
     void switchMainTab("mindmate");
@@ -556,6 +574,30 @@ async function startPopup() {
     historyListEl: document.getElementById("mindmate-history-list"),
   });
 
+  const btnStartCapture = document.getElementById("btn-start-capture");
+  const captureStatus = document.getElementById("capture-status");
+  const linkCapturedDiagram = document.getElementById("link-captured-diagram");
+  if (btnStartCapture && captureStatus && linkCapturedDiagram) {
+    capturePanel = MindGraphCapturePanel.initCapturePanel({
+      t,
+      btnStart: btnStartCapture,
+      statusEl: captureStatus,
+      linkEl: linkCapturedDiagram,
+      getActiveTab: async () => {
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+        return tab;
+      },
+      onCaptureActive: () => {
+        void switchMainTab("capture");
+      },
+    });
+  }
+
+  const openedForCapture = new URLSearchParams(window.location.search).get("capture") === "1";
+  if (capturePanel && (openedForCapture || (await capturePanel.captureIsActive()))) {
+    await switchMainTab("capture");
+  }
+
   applyLocaleToDocument();
   populateBaseUrlSelect(fieldBaseUrl);
   updateLocalServerWarning(fieldBaseUrl, fieldLocalServerWarning);
@@ -584,6 +626,7 @@ async function startPopup() {
   }
 
   document.getElementById("btn-close-main")?.addEventListener("click", closePopup);
+  document.getElementById("btn-close-capture")?.addEventListener("click", closePopup);
   document.getElementById("btn-close-mindmate")?.addEventListener("click", closePopup);
   document.getElementById("btn-close-download")?.addEventListener("click", closePopup);
   document.getElementById("btn-close-settings")?.addEventListener("click", closePopup);
@@ -602,6 +645,9 @@ async function startPopup() {
     populateUiLanguageSelect(fieldUiLanguage);
     fieldUiLanguage.value = v;
     applyI18n();
+    if (capturePanel && capturePanel.onTabShown) {
+      capturePanel.onTabShown();
+    }
     await updateTokenExpiresHint(
       readBaseUrlFromSelect(fieldBaseUrl),
       fieldAccount.value,
@@ -696,6 +742,9 @@ async function startPopup() {
       populateUiLanguageSelect(fieldUiLanguage);
       fieldUiLanguage.value = String(payload.uiLanguage);
       applyI18n();
+      if (capturePanel && capturePanel.onTabShown) {
+        capturePanel.onTabShown();
+      }
       if (linkViewDiagram && !linkViewDiagram.getAttribute("data-diagram-id")) {
         await showPersonalLibraryLink();
       }
@@ -844,7 +893,8 @@ async function startPopup() {
     const host = preview.host || { id: "generic", label: "网页", engine: "dom-article" };
     const resolvedPageUrl = preview.pageUrl || tab.url || "";
     if (host.id === "generic") {
-      if (downloadUnsupported) {
+      const videoBlock = document.getElementById("download-video");
+      if (downloadUnsupported && (!videoBlock || videoBlock.hidden)) {
         downloadUnsupported.hidden = false;
       }
       return;
@@ -875,9 +925,7 @@ async function startPopup() {
           ? t("smarteduTokenConnected")
           : t("smarteduTokenMissing");
       }
-      const docAssets = Array.isArray(preview.assets)
-        ? preview.assets.filter((asset) => asset.localKind !== "m3u8" && asset.alias !== "micro_lesson_video")
-        : [];
+      const docAssets = Array.isArray(preview.assets) ? preview.assets : [];
       if (docAssets.length) {
         renderSmartEduAssetChecklist(docAssets);
       }
@@ -916,6 +964,9 @@ async function startPopup() {
     extractPreviewRefreshTimer = setTimeout(() => {
       extractPreviewRefreshTimer = null;
       void loadExtractPreview();
+      if (capturePanel && capturePanel.onDownloadShown) {
+        capturePanel.onDownloadShown();
+      }
     }, 120);
   }
 
@@ -947,7 +998,8 @@ async function startPopup() {
       });
       const span = document.createElement("span");
       span.className = "field-row-label";
-      span.textContent = asset.title || asset.alias || `Asset ${idx + 1}`;
+      const name = asset.title || asset.alias || `Asset ${idx + 1}`;
+      span.textContent = asset.localKind === "m3u8" ? `${name} · MP4` : name;
       label.appendChild(box);
       label.appendChild(span);
       smarteduAssetList.appendChild(label);

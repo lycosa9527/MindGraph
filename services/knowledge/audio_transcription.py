@@ -85,14 +85,20 @@ def _base_url() -> str:
     return config.DASHSCOPE_API_URL
 
 
-def _submit_task(client: httpx.Client, file_url: str, language_hints: Optional[List[str]]) -> str:
+def _submit_task(
+    client: httpx.Client,
+    file_url: str,
+    language_hints: Optional[List[str]],
+    model: Optional[str] = None,
+) -> str:
     """Submit an async transcription task; return the DashScope task id."""
     parameters: Dict[str, Any] = {"channel_id": [0]}
     if language_hints:
         parameters["language_hints"] = language_hints
+    chosen = (model or "").strip() or config.DASHSCOPE_ASR_FILETRANS_MODEL
 
     payload = {
-        "model": config.DASHSCOPE_ASR_FILETRANS_MODEL,
+        "model": chosen,
         "input": {"file_urls": [file_url]},
         "parameters": parameters,
     }
@@ -159,7 +165,11 @@ def _download_transcript_text(client: httpx.Client, transcription_url: str) -> s
     return "\n".join(part for part in parts if part)
 
 
-def transcribe_audio_url(file_url: str, language_hints: Optional[List[str]] = None) -> str:
+def transcribe_audio_url(
+    file_url: str,
+    language_hints: Optional[List[str]] = None,
+    model: Optional[str] = None,
+) -> str:
     """Transcribe a publicly reachable audio URL to text (synchronous submit/poll).
 
     Raises ``ValueError``/``TimeoutError`` (or wrapped transport errors) on
@@ -170,7 +180,7 @@ def transcribe_audio_url(file_url: str, language_hints: Optional[List[str]] = No
 
     try:
         with httpx.Client(timeout=60.0) as client:
-            task_id = _submit_task(client, file_url, language_hints)
+            task_id = _submit_task(client, file_url, language_hints, model)
             output = _poll_task(client, task_id)
             urls = _collect_transcription_urls(output)
             if not urls:
@@ -186,7 +196,11 @@ def transcribe_audio_url(file_url: str, language_hints: Optional[List[str]] = No
     return text
 
 
-def transcribe_audio_file(file_path: str, language_hints: Optional[List[str]] = None) -> str:
+def transcribe_audio_file(
+    file_path: str,
+    language_hints: Optional[List[str]] = None,
+    model: Optional[str] = None,
+) -> str:
     """Transcribe a local audio file by hosting it temporarily, then calling ASR.
 
     Publishes the file behind a short-lived public token so DashScope can fetch
@@ -198,6 +212,10 @@ def transcribe_audio_file(file_path: str, language_hints: Optional[List[str]] = 
         raise ValueError(f"Audio hosting unavailable for transcription: {exc}") from exc
 
     try:
-        return transcribe_audio_url(file_url, language_hints=language_hints or ["zh", "en"])
+        return transcribe_audio_url(
+            file_url,
+            language_hints=language_hints or ["zh", "en"],
+            model=model,
+        )
     finally:
         revoke_audio(token)

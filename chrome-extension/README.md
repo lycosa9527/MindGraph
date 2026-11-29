@@ -198,7 +198,7 @@ On supported Chinese education and document sites (~26 hosts — see [`doc-extra
 
 - **包含当前网页内容** — On the **first message** of a new chat, when checked, the extension runs the same **doc-extract** pipeline used for PDF download (prep, scroll, site engines), exports **markdown**, and prepends it to your question (API limit **5000** characters total).
 - **CNKI / 百度文库 / 道客巴巴 / …** — Supported hosts from doc-extract: tries PDF download → text, embedded PDF.js reader text, then page text layers with auto page-flip. Allow a few seconds for **正在读取页面内容…** before sending.
-- **国家智慧教育 SmartEdu** — On a `classActivity` lesson page with **包含当前网页内容**, the extension fetches lesson metadata, **downloads all PDF assets in memory** (课件 / 教学设计 / 学习任务单 — video is skipped), extracts text from each PDF, and merges them into one markdown message. You must be logged in on SmartEdu (token auto-syncs from `*.smartedu.cn` tabs).
+- **国家智慧教育 SmartEdu** — On a `classActivity` lesson page with **包含当前网页内容**, the extension fetches lesson metadata, **downloads all PDF assets in memory** (课件 / 教学设计 / 学习任务单 — the classroom video is not read as text), extracts text from each PDF, and merges them into one markdown message. You must be logged in on SmartEdu (token auto-syncs from `*.smartedu.cn` tabs).
 - **Selection first** — Highlight text on the page before sending; that selection is used instead of the full document.
 - **Normal web pages** — Article/main DOM → markdown (headings, lists, links).
 - Reload the extension after pulling updates; open MindMate tab on the page you want to discuss.
@@ -208,7 +208,7 @@ On supported Chinese education and document sites (~26 hosts — see [`doc-extra
 | Source | Original formats | MindMate extraction | Notes |
 |--------|-------------------|---------------------|-------|
 | **Browser PDF tab** | PDF (`https://…/file.pdf`, `file:///…`) | Fetch PDF bytes → pdf.js (offscreen) | Enable **Allow access to file URLs** for local PDFs. |
-| **SmartEdu** | docx / pptx (CDN serves **PDF** transcodes) | PDF text → markdown sections | Skips video (m3u8). Needs SmartEdu login token. |
+| **SmartEdu** | docx / pptx (CDN serves **PDF** transcodes); classroom HLS | PDF text → markdown sections. The Download tab can also save the classroom film as MP4 | MindMate skips the video. The MP4 is a remux of the highest playlist. Needs SmartEdu login token. |
 | **CNKI** | PDF | PDF download or PDF.js reader text layers | Canvas fallback if no PDF URL. |
 | **百度文库** | doc / pdf / ppt (varies) | **PDF API** text when available; else page text | **~8 preview pages** without VIP (capped + notice). Canvas-only preview may have **no text** — select text manually. |
 | **道客巴巴 / 豆丁 / 原创力 / …** | canvas-rendered | DOM fallback → page text layers | Download saves **images→PDF**; MindMate needs **text** (partial or empty on pure canvas). |
@@ -225,10 +225,10 @@ On supported Chinese education and document sites (~26 hosts — see [`doc-extra
 |--------|--------|---------------|
 | `canvas-pdf` | Image PDF (or ZIP fallback) | 豆丁网, 道客巴巴, 百度文库, … |
 | `html2canvas-pdf` | Image PDF | 得力文库, MBA智库, 人人文库, … |
-| `api-binary` | Original PDF / m3u8 URL file | 国家智慧教育 SmartEdu |
+| `api-binary` | Original PDF, plus classroom video saved as MP4 | 国家智慧教育 SmartEdu |
 | `dom-article` | `.html` / `.txt` | 360doc, 协作文档, generic articles |
 
-**SmartEdu:** Parses `classActivity` URLs, walks lesson `ti_items`, downloads PDFs locally. **Token is automatic** when you are logged in on any `*.smartedu.cn` tab — the extension reads `ND_UC_AUTH` from page storage (same as [tchMaterial-parser](https://github.com/happycola233/tchMaterial-parser)) and saves it to `chrome.storage.local`. A content script syncs on every SmartEdu visit; the Download tab also offers **Sync login from SmartEdu** or manual paste as fallback. Tokens expire (~7 days); log in again or tap Sync.
+**SmartEdu:** Parses `classActivity` URLs, walks lesson `ti_items`, downloads PDFs locally. The classroom video is listed unchecked as **视频课程 · MP4**; tick it to save the highest resolution as an MP4. On Bilibili, Xiaohongshu, WeChat articles, and other common players, the Capture tab **Download MP4** button does the same in the browser. **Token is automatic** when you are logged in on any `*.smartedu.cn` tab — the extension reads `ND_UC_AUTH` from page storage (same as [tchMaterial-parser](https://github.com/happycola233/tchMaterial-parser)) and saves it to `chrome.storage.local`. A content script syncs on every SmartEdu visit; the Download tab also offers **Sync login from SmartEdu** or manual paste as fallback. Tokens expire (~7 days); log in again or tap Sync.
 
 **Bundled vendors:** [`vendor/html2canvas.min.js`](vendor/html2canvas.min.js), [`vendor/jszip.min.js`](vendor/jszip.min.js), [`vendor/pdfjs/pdf.min.js`](vendor/pdfjs/pdf.min.js), and [`vendor/pdfjs/pdf.worker.min.js`](vendor/pdfjs/pdf.worker.min.js) (html2canvas 1.4, JSZip 3.10, pdf.js 3.11.174). JPEG page images are assembled into PDF by first-party [`doc-extract/engines/jpeg-pdf.js`](doc-extract/engines/jpeg-pdf.js). [`scripts/patch_vendors_for_cws.py`](scripts/patch_vendors_for_cws.py) strips `eval`, `new Function`, and dynamic `<script>` loading from pdf.js and JSZip before they ship. Chrome Web Store treats those calls as remotely hosted code in Manifest V3. Load `pdf.worker.min.js` before `pdf.min.js` on the offscreen page and in the in-tab inject list. The worker is a packaged extension script, not a `web_accessible_resources` entry.
 

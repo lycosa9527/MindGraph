@@ -26,9 +26,6 @@
    * @returns {string}
    */
   function guessAssetExtension(asset) {
-    if (asset.localKind === "m3u8") {
-      return ".m3u8.txt";
-    }
     if (asset.localKind === "pdf" || asset.format === "pdf") {
       return ".pdf";
     }
@@ -48,7 +45,11 @@
    */
   async function downloadSmartEduAsset(asset, accessToken, authHeaders) {
     if (asset.localKind === "m3u8") {
-      throw new Error("SmartEdu video download is not supported");
+      const blob = await MindGraphDocExtract.downloadHlsAsMp4(asset.downloadUrl, accessToken);
+      return {
+        blob,
+        filename: sanitizeDownloadBasename(asset.title, ".mp4"),
+      };
     }
     let url = appendAccessTokenQuery(asset.downloadUrl, accessToken);
     const res = await fetch(url, {

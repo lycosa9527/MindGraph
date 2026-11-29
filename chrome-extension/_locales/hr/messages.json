@@ -654,5 +654,189 @@
   "errLibraryFull": {
     "message": "Galerija je puna (20 fotografija). Izbrišite spremljenu kartu kako biste spremili novogenerirani sadržaj.",
     "description": "Shown when the user's diagram library quota is reached and the generated diagram could not be saved"
+  },
+  "tabCapture": {
+    "message": "Capture",
+    "description": "Popup tab for clipping a diagram from the page"
+  },
+  "captureTitle": {
+    "message": "Capture",
+    "description": "Capture tab title"
+  },
+  "captureInstruction": {
+    "message": "On Xiaohongshu, Zhihu, or a blog, start capture. A blue box follows the element under your cursor. Click the mind map or diagram and MindGraph imports it into your library.",
+    "description": "Short instructions on the capture tab"
+  },
+  "btnStartCapture": {
+    "message": "Start capture",
+    "description": "Begins the on-page element picker"
+  },
+  "capturePickerHint": {
+    "message": "Click the diagram. Esc cancels.",
+    "description": "Hint shown on the page while picking an element"
+  },
+  "capturePickerCancel": {
+    "message": "Cancel",
+    "description": "Cancels the on-page element picker"
+  },
+  "captureImporting": {
+    "message": "Importing into your library…",
+    "description": "Status while the captured image is recognized"
+  },
+  "captureSaved": {
+    "message": "Imported “$1” into your library.",
+    "description": "Success after a captured diagram is saved"
+  },
+  "captureNotDiagram": {
+    "message": "No diagram found in that picture. Click the mind map or chart itself.",
+    "description": "Vision did not recognize a diagram"
+  },
+  "captureVisionFailed": {
+    "message": "Could not read that picture. Try again.",
+    "description": "Vision request failed"
+  },
+  "captureFailed": {
+    "message": "Capture failed. Try again.",
+    "description": "Generic capture failure"
+  },
+  "captureRestricted": {
+    "message": "Open a normal web page, then start capture.",
+    "description": "Capture is unavailable on browser-internal pages"
+  },
+  "captureElementTooSmall": {
+    "message": "That element is too small or off screen. Scroll it into view and click again.",
+    "description": "Selected box has no visible pixels"
+  },
+  "captureNoImage": {
+    "message": "Could not read the picture from that element.",
+    "description": "Screenshot and image fetch both failed"
+  },
+  "linkOpenCapturedDiagram": {
+    "message": "Open in library",
+    "description": "Opens the diagram imported from the page"
+  },
+  "captureStageSelected": {
+    "message": "Element selected",
+    "description": "Capture step after the user clicks an element"
+  },
+  "captureStageReading": {
+    "message": "Reading the picture…",
+    "description": "Capture step while the element image is read"
+  },
+  "captureStageSending": {
+    "message": "Sending to the server…",
+    "description": "Capture step while the image is uploaded"
+  },
+  "captureStageRecognizing": {
+    "message": "Recognizing the diagram…",
+    "description": "Capture step while vision import runs"
+  },
+  "videoLessonDetected": {
+    "message": "Video detected",
+    "description": "Capture tab notice when the page has a video"
+  },
+  "videoLessonExport": {
+    "message": "Export lesson plan",
+    "description": "Button that turns the video into a teaching-design document"
+  },
+  "videoLessonReading": {
+    "message": "Reading the audio…",
+    "description": "Capture step while the video audio is downloaded"
+  },
+  "videoLessonUploading": {
+    "message": "Uploading the audio…",
+    "description": "Capture step while the audio is sent to the server"
+  },
+  "videoLessonTranscribing": {
+    "message": "Transcribing the lesson…",
+    "description": "Capture step while speech is transcribed"
+  },
+  "videoLessonWriting": {
+    "message": "Writing the lesson plan…",
+    "description": "Capture step while the document is written"
+  },
+  "videoLessonSaved": {
+    "message": "Lesson plan saved",
+    "description": "The teaching-design document was downloaded"
+  },
+  "videoLessonFailed": {
+    "message": "Could not make a lesson plan from this video",
+    "description": "Video lesson export failed"
+  },
+  "videoLessonNoAudio": {
+    "message": "This video has no audio file to export",
+    "description": "The page has a video but no downloadable soundtrack"
+  },
+  "videoLessonFfmpeg": {
+    "message": "The server needs ffmpeg to read this video's audio",
+    "description": "ffmpeg is not installed on the server"
+  },
+  "videoLessonTooLarge": {
+    "message": "This video's audio is too large to export.",
+    "description": "Audio upload is over the size limit"
+  },
+  "videoLessonUnreadable": {
+    "message": "Could not read this video's audio.",
+    "description": "ffmpeg ran and could not extract audio"
+  },
+  "videoLessonTranscribeFailed": {
+    "message": "Could not transcribe this video. Try again.",
+    "description": "Speech recognition failed"
+  },
+  "videoLessonTimeout": {
+    "message": "This is taking too long. Try again.",
+    "description": "Transcription or writing did not finish in time"
+  },
+  "errExtractSmartEduVideoTooLarge": {
+    "message": "This classroom video is too large to convert in the browser.",
+    "description": "SmartEdu MP4 size cap"
+  },
+  "errExtractSmartEduVideoEncrypted": {
+    "message": "This classroom video is encrypted, so it cannot be saved as MP4.",
+    "description": "SmartEdu encrypted HLS"
+  },
+  "videoMp4Save": {
+    "message": "Download MP4",
+    "description": "Save the page video as an MP4"
+  },
+  "videoMp4Reading": {
+    "message": "Downloading the highest quality…",
+    "description": "MP4 download in progress"
+  },
+  "videoMp4Saved": {
+    "message": "MP4 download started.",
+    "description": "MP4 file handed to the browser"
+  },
+  "videoMp4Failed": {
+    "message": "Could not save this video as MP4.",
+    "description": "MP4 download failed"
+  },
+  "videoMp4TooLarge": {
+    "message": "This video is too large to save as MP4 in the browser.",
+    "description": "MP4 exceeded the browser size cap"
+  },
+  "videoMp4Encrypted": {
+    "message": "This video is encrypted, so it cannot be saved as MP4.",
+    "description": "Encrypted stream"
+  },
+  "videoMp4NoVideo": {
+    "message": "No downloadable video address was found.",
+    "description": "Player did not expose a media URL"
+  },
+  "videoLessonDownloading": {
+    "message": "Downloading",
+    "description": "Lesson step while the media file is downloaded"
+  },
+  "videoLessonExtracting": {
+    "message": "Extracting the audio",
+    "description": "Lesson step while the picture is removed"
+  },
+  "videoLessonSaving": {
+    "message": "Saving",
+    "description": "Lesson step while the document is saved"
+  },
+  "videoLessonComplete": {
+    "message": "Complete",
+    "description": "Lesson export finished"
   }
 }

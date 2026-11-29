@@ -103,21 +103,21 @@ def spec_from_mapping(payload: dict[str, Any]) -> TeachingDesignSpec:
                 )
             )
     return TeachingDesignSpec(
-        title=str(payload.get("title", "")).strip(),
-        grade=str(payload.get("grade", "")).strip(),
-        subject=str(payload.get("subject", "")).strip(),
-        textbook=str(payload.get("textbook", "")).strip(),
-        period=str(payload.get("period", "")).strip(),
-        school=str(payload.get("school", "")).strip(),
-        teacher=str(payload.get("teacher", "")).strip(),
-        summary=str(payload.get("summary", "")).strip(),
-        content_analysis=str(payload.get("content_analysis", "")).strip(),
-        learner_analysis=str(payload.get("learner_analysis", "")).strip(),
-        objectives=str(payload.get("objectives", "")).strip(),
-        structure=str(payload.get("structure", "")).strip(),
-        board_design=str(payload.get("board_design", "")).strip(),
-        homework=str(payload.get("homework", "")).strip(),
-        materials=str(payload.get("materials", "")).strip(),
+        title=_plain_text(payload.get("title", "")),
+        grade=_plain_text(payload.get("grade", "")),
+        subject=_plain_text(payload.get("subject", "")),
+        textbook=_plain_text(payload.get("textbook", "")),
+        period=_plain_text(payload.get("period", "")),
+        school=_plain_text(payload.get("school", "")),
+        teacher=_plain_text(payload.get("teacher", "")),
+        summary=_plain_text(payload.get("summary", "")),
+        content_analysis=_plain_text(payload.get("content_analysis", "")),
+        learner_analysis=_plain_text(payload.get("learner_analysis", "")),
+        objectives=_plain_text(payload.get("objectives", "")),
+        structure=_plain_text(payload.get("structure", "")),
+        board_design=_plain_text(payload.get("board_design", "")),
+        homework=_plain_text(payload.get("homework", "")),
+        materials=_plain_text(payload.get("materials", "")),
         thinking_points=thinking_rows,
         activities=activities,
     )
@@ -227,3 +227,12 @@ def _string_list(value: Any) -> list[str]:
     if isinstance(value, str) and value.strip():
         return [value.strip()]
     return []
+
+
+def _plain_text(value: object) -> str:
+    """Keep a string, and join a JSON list into separate lines."""
+    if isinstance(value, list):
+        return "\n".join(_string_list(value))
+    if value is None:
+        return ""
+    return str(value).strip()

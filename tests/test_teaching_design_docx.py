@@ -8,6 +8,7 @@ from docx import Document
 
 from routers.api.teaching_design_docx_export import _content_disposition
 from services.mindmate.teaching_design_docx import build_teaching_design_docx
+from services.mindmate.teaching_design_llm import spec_from_mapping
 from services.mindmate.teaching_design_models import (
     ActivityStage,
     TeachingDesignSpec,
@@ -58,6 +59,27 @@ def test_build_docx_fills_title_header_and_sections() -> None:
     activity = document.tables[2]
     assert "创设情境" in activity.cell(2, 0).text
     assert "出示种子萌发视频" in activity.cell(3, 0).text
+    assert activity.cell(4, 0).text == ""
+    assert activity.cell(6, 0).text == ""
+    assert "一年级" not in header.cell(0, 1).text
+    assert thinking.cell(1, 1).text == ""
+    assert not any(item.text.strip().startswith("附录") for item in document.paragraphs)
+    assert "在十分钟内阅读完" not in paragraphs
+
+
+def test_empty_fields_drop_template_samples() -> None:
+    """Sample grade, example goals, and the ABCD appendix do not survive an empty field."""
+    document = Document(io.BytesIO(build_teaching_design_docx(TeachingDesignSpec(title="空课"))))
+    text = "\n".join(item.text for item in document.paragraphs)
+    header = document.tables[0]
+    assert header.cell(0, 1).text == ""
+    assert header.cell(1, 1).text == ""
+    assert header.cell(2, 1).text == ""
+    assert "人教版" not in text
+    assert "在十分钟内阅读完" not in text
+    assert not any(item.text.strip().startswith("附录") for item in document.paragraphs)
+    assert "马杰" not in text
+    assert document.tables[1].cell(1, 1).text == ""
 
 
 def test_short_template_and_control_chars_still_export(tmp_path, monkeypatch) -> None:
@@ -93,6 +115,15 @@ def test_unreadable_school_template_uses_bundled_form(tmp_path, monkeypatch) -> 
     text = "\n".join(item.text for item in opened.paragraphs)
     assert "摘要正文" in text
     assert "《呼吸作用》教学设计" in text
+
+
+def test_spec_from_mapping_joins_objective_lines() -> None:
+    """A JSON list of goals becomes lines, not a Python list printed into Word."""
+    spec = spec_from_mapping(
+        {"title": "书戴嵩画牛", "objectives": ["读准字音", "理解文意"]},
+    )
+    assert spec.title == "书戴嵩画牛"
+    assert spec.objectives == "读准字音\n理解文意"
 
 
 def test_content_disposition_allows_chinese_filename() -> None:

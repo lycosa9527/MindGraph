@@ -1,0 +1,547 @@
+/**
+ * Highest-quality video address for the major players.
+ * Injected into the page before video-probe.js. The service worker loads it too.
+ */
+(function (global) {
+  "use strict";
+
+  const MAX_URL_LENGTH = 8000;
+  const BILI_HEIGHT = {
+    16: 360,
+    32: 480,
+    64: 720,
+    74: 720,
+    80: 1080,
+    112: 1080,
+    116: 1080,
+    120: 2160,
+    125: 2160,
+    126: 2160,
+    127: 4320,
+  };
+
+  /**
+   * @param {unknown} value
+   * @returns {string}
+   */
+  function httpMediaUrl(value) {
+    if (typeof value !== "string") {
+      return "";
+    }
+    const text = value.trim();
+    if (!text || text.length > MAX_URL_LENGTH) {
+      return "";
+    }
+    if (text.startsWith("https://") || text.startsWith("http://")) {
+      return text;
+    }
+    return "";
+  }
+
+  /**
+   * @param {string} url
+   * @returns {boolean}
+   */
+  function isMediaUrl(url) {
+    const path = url.toLowerCase().split("?")[0];
+    if (/\.(mp4|m3u8|m4s|webm|flv|mov|m4a|mp3|aac|wav|ogg|flac)$/.test(path)) {
+      return true;
+    }
+    return path.includes("mpvideo.qpic.cn") || path.includes("googlevideo.com/videoplayback");
+  }
+
+  /**
+   * @param {string} url
+   * @returns {number}
+   */
+  function resolutionHint(url) {
+    const match = String(url || "").toLowerCase().match(/(?:^|[^\d])(4320|2160|1440|1080|720|480|360)(?:p)?/);
+    return match ? Number(match[1]) : 0;
+  }
+
+  /**
+   * @param {string} url
+   * @returns {"hls" | "file" | ""}
+   */
+  function kindForUrl(url) {
+    if (!url) {
+      return "";
+    }
+    return url.toLowerCase().split("?")[0].endsWith(".m3u8") ? "hls" : "file";
+  }
+
+  /**
+   * @param {string} url
+   * @param {number} width
+   * @param {number} bitrate
+   * @returns {number}
+   */
+  function mediaScore(url, width, bitrate) {
+    const hint = width || resolutionHint(url);
+    const playable = kindForUrl(url) === "hls" ? 2 : 3;
+    return playable * 1e12 + hint * 1e6 + (bitrate || 0);
+  }
+
+  /**
+   * @param {Array<{ url: string, width: number, bitrate: number }>} found
+   * @returns {string}
+   */
+  function bestUrl(found) {
+    const pictures = found.filter((item) => !/\.(m4a|mp3|aac|wav|ogg|flac)(\?|$)/i.test(item.url));
+    const pool = pictures.length ? pictures : found;
+    let best = "";
+    let bestScore = -1;
+    pool.forEach((item) => {
+      const score = mediaScore(item.url, item.width, item.bitrate);
+      if (item.url && score >= bestScore) {
+        best = item.url;
+        bestScore = score;
+      }
+    });
+    return best;
+  }
+
+  /**
+   * @param {unknown} value
+   * @returns {unknown}
+   */
+  function asObject(value) {
+    if (typeof value === "string") {
+      try {
+        return JSON.parse(value);
+      } catch {
+        try {
+          return JSON.parse(decodeURIComponent(value));
+        } catch {
+          return null;
+        }
+      }
+    }
+    return value && typeof value === "object" ? value : null;
+  }
+
+  /**
+   * @param {object} item
+   * @returns {string}
+   */
+  function itemUrl(item) {
+    const keys = ["baseUrl", "base_url", "masterUrl", "master_url", "playAddr", "play_addr", "url", "src"];
+    for (let index = 0; index < keys.length; index += 1) {
+      const direct = httpMediaUrl(item[keys[index]]);
+      if (direct) {
+        return direct;
+      }
+      const list = item[keys[index]];
+      if (Array.isArray(list)) {
+        for (let inner = 0; inner < list.length; inner += 1) {
+          const nested = httpMediaUrl(list[inner]) || (list[inner] && httpMediaUrl(list[inner].url));
+          if (nested) {
+            return nested;
+          }
+        }
+      }
+      if (list && typeof list === "object") {
+        const urlList = list.url_list || list.urlList;
+        if (Array.isArray(urlList)) {
+          for (let inner = 0; inner < urlList.length; inner += 1) {
+            const nested = httpMediaUrl(urlList[inner]);
+            if (nested) {
+              return nested;
+            }
+          }
+        }
+      }
+    }
+    const backup = item.backupUrl || item.backup_url || item.backupUrls || item.backup_urls;
+    if (Array.isArray(backup)) {
+      for (let index = 0; index < backup.length; index += 1) {
+        const url = httpMediaUrl(backup[index]);
+        if (url) {
+          return url;
+        }
+      }
+    }
+    return httpMediaUrl(backup);
+  }
+
+  /**
+   * @param {unknown} playinfo
+   * @returns {{ videoUrl: string, audioUrl: string }}
+   */
+  function pickDashFilm(playinfo) {
+    const parsed = asObject(playinfo);
+    const empty = { videoUrl: "", audioUrl: "" };
+    if (!parsed) {
+      return empty;
+    }
+    const data = parsed.data && parsed.data.dash ? parsed.data : parsed;
+    const dash = data.dash;
+    if (!dash || typeof dash !== "object") {
+      return empty;
+    }
+    const videos = Array.isArray(dash.video) ? dash.video : [];
+    let videoUrl = "";
+    let videoScore = -1;
+    videos.forEach((item) => {
+      if (!item || typeof item !== "object") {
+        return;
+      }
+      const url = itemUrl(item);
+      const codec = String(item.codecs || item.mime_type || item.mimeType || "");
+      if (!url || (codec && !/avc1|hvc1|hev1/.test(codec))) {
+        return;
+      }
+      const height = Number(item.height) || BILI_HEIGHT[Number(item.id)] || resolutionHint(url);
+      const score = height * 1e9 + (Number(item.bandwidth) || 0);
+      if (score >= videoScore) {
+        videoUrl = url;
+        videoScore = score;
+      }
+    });
+    const audios = Array.isArray(dash.audio) ? dash.audio : [];
+    let audioUrl = "";
+    let audioBandwidth = -1;
+    audios.forEach((item) => {
+      if (!item || typeof item !== "object") {
+        return;
+      }
+      const url = itemUrl(item);
+      const bandwidth = Number(item.bandwidth) || 0;
+      if (url && bandwidth >= audioBandwidth) {
+        audioUrl = url;
+        audioBandwidth = bandwidth;
+      }
+    });
+    return { videoUrl, audioUrl };
+  }
+
+  /**
+   * @param {unknown} root
+   * @param {number} visitLimit
+   * @returns {Array<{ url: string, width: number, bitrate: number }>}
+   */
+  function collectMedia(root, visitLimit) {
+    const found = [];
+    const stack = [root];
+    const seen = new Set();
+    let visits = 0;
+    while (stack.length && visits < visitLimit) {
+      const node = stack.pop();
+      visits += 1;
+      if (!node || typeof node !== "object" || seen.has(node)) {
+        continue;
+      }
+      seen.add(node);
+      const values = Array.isArray(node) ? node : Object.values(node);
+      const limit = Math.min(values.length, 40);
+      const width = Number(node.width || node.videoWidth || node.height || 0) || 0;
+      const bitrate = Number(node.videoBitrate || node.avgBitrate || node.bandwidth || node.bitrate || node.filesize || 0) || 0;
+      const url = itemUrl(node);
+      if (url && isMediaUrl(url) && !/avatar|cover|poster|thumb|qrcode|\.(jpg|png|webp|gif)(\?|$)/i.test(url)) {
+        found.push({ url, width: width || resolutionHint(url), bitrate });
+      }
+      for (let index = 0; index < limit; index += 1) {
+        const value = values[index];
+        if (value && typeof value === "object") {
+          stack.push(value);
+        }
+      }
+    }
+    return found;
+  }
+
+  /**
+   * @param {unknown} state
+   * @returns {string}
+   */
+  function pickNoteFilm(state) {
+    const parsed = asObject(state);
+    if (!parsed || !parsed.note || typeof parsed.note !== "object") {
+      return "";
+    }
+    return bestUrl(collectMedia(parsed.note.noteDetailMap || parsed.note, 4000));
+  }
+
+  /**
+   * @param {unknown} root
+   * @returns {string}
+   */
+  function pickStateFilm(root) {
+    return bestUrl(collectMedia(root, 5000));
+  }
+
+  /**
+   * @returns {string}
+   */
+  function pickDomFilm() {
+    if (typeof document === "undefined" || !document.querySelectorAll) {
+      return "";
+    }
+    const found = [];
+    const attrs = ["currentSrc", "src", "data-src", "data-mp4", "data-url", "data-video-url"];
+    document.querySelectorAll("video, video source").forEach((node) => {
+      attrs.forEach((attr) => {
+        const raw = attr === "currentSrc" || attr === "src" ? node[attr] : node.getAttribute(attr);
+        const url = httpMediaUrl(raw || "");
+        if (url && isMediaUrl(url)) {
+          found.push({ url, width: resolutionHint(url), bitrate: 0 });
+        }
+      });
+    });
+    return bestUrl(found);
+  }
+
+  /**
+   * @returns {string}
+   */
+  function pickPerformanceFilm() {
+    if (typeof performance === "undefined" || !performance.getEntriesByType) {
+      return "";
+    }
+    const found = [];
+    performance.getEntriesByType("resource").forEach((entry) => {
+      const url = httpMediaUrl(entry && entry.name);
+      if (!url || !isMediaUrl(url) || url.includes("&range=")) {
+        return;
+      }
+      const size = Number(entry.decodedBodySize || entry.transferSize || 0) || 0;
+      found.push({ url, width: resolutionHint(url), bitrate: size });
+    });
+    const playlists = found.filter((item) => kindForUrl(item.url) === "hls");
+    const files = found.filter((item) => kindForUrl(item.url) !== "hls" && !item.url.toLowerCase().includes(".m4s"));
+    return bestUrl(playlists.length ? playlists : files);
+  }
+
+  /**
+   * @param {string} id
+   * @returns {unknown}
+   */
+  function readJsonScript(id) {
+    if (typeof document === "undefined" || !document.getElementById) {
+      return null;
+    }
+    const node = document.getElementById(id);
+    return node ? asObject(node.textContent || "") : null;
+  }
+
+  /**
+   * @param {Window | null} page
+   * @param {string[]} keys
+   * @returns {string}
+   */
+  function pickWindowKeys(page, keys) {
+    const roots = [];
+    keys.forEach((key) => {
+      if (page) {
+        try {
+          roots.push(page[key]);
+        } catch {
+          /* page getter threw */
+        }
+      }
+      const scripted = readJsonScript(key);
+      if (scripted) {
+        roots.push(scripted);
+      }
+    });
+    return pickStateFilm(roots);
+  }
+
+  /**
+   * @param {Array<{ url: string, width: number, bitrate: number }>} found
+   * @returns {string}
+   */
+  function smallestUrl(found) {
+    let best = "";
+    let bestScore = Number.POSITIVE_INFINITY;
+    found.forEach((item) => {
+      if (!item.url) {
+        return;
+      }
+      const hint = item.width || resolutionHint(item.url);
+      const score = hint ? hint * 1e9 + (item.bitrate || 0) : 1e15 + (item.bitrate || 0);
+      if (score < bestScore) {
+        best = item.url;
+        bestScore = score;
+      }
+    });
+    return best;
+  }
+
+  /**
+   * @param {string} url
+   * @returns {boolean}
+   */
+  function isAudioFile(url) {
+    return /\.(m4a|mp3|aac|wav|ogg|flac)(\?|$)/i.test(url);
+  }
+
+  /**
+   * Speech uses a direct audio file when the page has one.
+   * Otherwise the smallest film is enough, because the picture is discarded.
+   * @param {string} host
+   * @param {unknown} root
+   * @returns {string}
+   */
+  function lessonFromHost(host, root) {
+    const name = String(host || "");
+    if (name.includes("bilibili.com")) {
+      const dash = pickDashFilm(root);
+      return dash.audioUrl || dash.videoUrl || "";
+    }
+    if (name.includes("xiaohongshu.com") || name.includes("xhslink.com")) {
+      const parsed = asObject(root);
+      const note = parsed && parsed.note && typeof parsed.note === "object" ? parsed.note.noteDetailMap || parsed.note : null;
+      return smallestUrl(collectMedia(note, 4000));
+    }
+    const found = collectMedia(root, 5000);
+    const audio = found.filter((item) => isAudioFile(item.url));
+    if (audio.length) {
+      return smallestUrl(audio);
+    }
+    const playlists = found.filter((item) => kindForUrl(item.url) === "hls");
+    if (playlists.length) {
+      return playlists[0].url;
+    }
+    return smallestUrl(found);
+  }
+
+  /**
+   * @param {Window | null} page
+   * @returns {string}
+   */
+  function collectLessonTarget(page) {
+    let host = "";
+    try {
+      host = typeof location !== "undefined" && location.hostname ? location.hostname : "";
+    } catch {
+      host = "";
+    }
+    const win = page || (typeof window === "undefined" ? null : window);
+    if (!win) {
+      return "";
+    }
+    if (host.includes("bilibili.com")) {
+      try {
+        return lessonFromHost(host, win.__playinfo__);
+      } catch {
+        return "";
+      }
+    }
+    if (host.includes("xiaohongshu.com") || host.includes("xhslink.com")) {
+      try {
+        return lessonFromHost(host, win.__INITIAL_STATE__);
+      } catch {
+        return "";
+      }
+    }
+    const keys = host.includes("weixin.qq.com")
+      ? ["cgiDataNew", "cgiData", "videoPageInfos", "__QMTPL_SSR_DATA__"]
+      : host.includes("v.qq.com")
+        ? ["VIDEO_INFO", "COVER_INFO", "__PINIA__"]
+        : host.includes("youku.com")
+          ? ["__INITIAL_DATA__"]
+          : host.includes("iqiyi.com")
+            ? ["__PAGE_DATA__"]
+            : host.includes("douyin.com") || host.includes("iesdouyin.com")
+              ? ["RENDER_DATA", "_ROUTER_DATA"]
+              : host.includes("weibo.com")
+                ? ["$render_data"]
+                : ["__INITIAL_STATE__", "__PRELOADED_STATE__", "INIT_STATE"];
+    const roots = [];
+    keys.forEach((key) => {
+      try {
+        roots.push(win[key]);
+      } catch {
+        /* page getter threw */
+      }
+      const scripted = readJsonScript(key);
+      if (scripted) {
+        roots.push(scripted);
+      }
+    });
+    const fromState = lessonFromHost(host, roots);
+    return fromState || pickDomFilm();
+  }
+
+  function collectSaveTarget(page) {
+    const empty = { saveKind: "", saveVideoUrl: "", saveAudioUrl: "" };
+    let host = "";
+    try {
+      host = typeof location !== "undefined" && location.hostname ? location.hostname : "";
+    } catch {
+      host = "";
+    }
+    const win = page || (typeof window === "undefined" ? null : window);
+    if (host.includes("bilibili.com") && win) {
+      let playinfo = null;
+      try {
+        playinfo = win.__playinfo__;
+      } catch {
+        playinfo = null;
+      }
+      const dash = pickDashFilm(playinfo);
+      if (dash.videoUrl) {
+        return {
+          saveKind: dash.audioUrl ? "dash" : "file",
+          saveVideoUrl: dash.videoUrl,
+          saveAudioUrl: dash.audioUrl,
+        };
+      }
+    }
+    let url = "";
+    if (host.includes("xiaohongshu.com") || host.includes("xhslink.com")) {
+      try {
+        url = pickNoteFilm(win && win.__INITIAL_STATE__);
+      } catch {
+        url = "";
+      }
+    } else if (host.includes("weixin.qq.com")) {
+      url = pickWindowKeys(win, ["cgiDataNew", "cgiData", "videoPageInfos", "__QMTPL_SSR_DATA__"]) || pickDomFilm();
+    } else if (host.includes("v.qq.com")) {
+      url = pickWindowKeys(win, ["VIDEO_INFO", "COVER_INFO", "__PINIA__"]);
+    } else if (host.includes("youku.com")) {
+      url = pickWindowKeys(win, ["__INITIAL_DATA__"]);
+    } else if (host.includes("iqiyi.com")) {
+      url = pickWindowKeys(win, ["__PAGE_DATA__"]);
+    } else if (host.includes("douyin.com") || host.includes("iesdouyin.com")) {
+      url = pickWindowKeys(win, ["RENDER_DATA", "_ROUTER_DATA"]);
+    } else if (host.includes("weibo.com")) {
+      url = pickWindowKeys(win, ["$render_data"]);
+    } else if (host.includes("acfun.cn") || host.includes("haokan.baidu.com") || host.includes("mgtv.com") || host.includes("ixigua.com") || host.includes("kuaishou.com")) {
+      url = pickWindowKeys(win, ["__INITIAL_STATE__", "__PRELOADED_STATE__", "INIT_STATE"]);
+    }
+    if (!url) {
+      const dom = pickDomFilm();
+      const sniffed = pickPerformanceFilm();
+      const picked = bestUrl([
+        { url: dom, width: resolutionHint(dom), bitrate: 0 },
+        { url: sniffed, width: resolutionHint(sniffed), bitrate: kindForUrl(sniffed) === "hls" ? 1e7 : 0 },
+      ]);
+      url = picked;
+    }
+    if (!url) {
+      return empty;
+    }
+    return { saveKind: kindForUrl(url), saveVideoUrl: url, saveAudioUrl: "" };
+  }
+
+  const api = {
+    pickDashFilm,
+    pickNoteFilm,
+    pickStateFilm,
+    pickDomFilm,
+    resolutionHint,
+    lessonFromHost,
+    collectLessonTarget,
+    collectSaveTarget,
+  };
+  const inExtension = typeof chrome !== "undefined" && chrome.runtime;
+  const inTest = typeof document === "undefined";
+  if (inExtension || inTest) {
+    global.MindGraphVideoMedia = api;
+  }
+  if (!inExtension) {
+    global.__mgVideoMedia = api;
+  }
+})(typeof globalThis !== "undefined" ? globalThis : self);

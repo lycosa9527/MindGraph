@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.231] - 2026-11-29
+
+> **The browser extension can clip a diagram, save a page video as one MP4, and turn a lesson recording into a teaching plan. The canvas also imports XMind, FreeMind, and EdrawMind files.**
+
+### Added
+
+- **Clip a diagram** — The extension Capture tab lets you hover an element on the page and send that image through the same reader as Image / hand-drawn import. The result is saved in the library and can be opened on the canvas. Extension **0.4.31**.
+- **Lesson from a video** — On a page that exposes a soundtrack, **导出视频教学设计** shows one step at a time (read, download with speed and percent, extract, upload, transcribe, write, save). The extension uploads audio only, up to 128 MB. The server transcribes with Qwen-Audio 3.1 and fills the teaching-design document with Qwen 3.8 Flash.
+- **Download one MP4** — The Download tab **下载 MP4** saves a single file. A small film is joined in the browser. A larger one is fetched with the page Referer, the picture and sound are joined on disk, and only the finished MP4 is written to the download folder.
+- **More diagram files** — Canvas import accepts XMind `.xmind`, FreeMind `.mm`, and EdrawMind `.emmx` alongside `.mg` and CmapTools `.cmap`.
+
+### Changed
+
+- **Teaching-design document** — Empty header cells, unused thinking-point rows, and unused 环节 blocks no longer keep the template’s sample text. The ABCD appendix is cleared. A model that returns a list for a text field is written as separate lines.
+- **CrowdSec baseline** — `data/crowdsec/blocklist_baseline.txt` is refreshed.
+
+### Tests
+
+- [`chrome-extension/test/video-probe.spec.js`](chrome-extension/test/video-probe.spec.js), [`chrome-extension/test/capture-geometry.spec.js`](chrome-extension/test/capture-geometry.spec.js)
+- [`tests/test_extension_video_lesson.py`](tests/test_extension_video_lesson.py), [`tests/test_extension_diagram_import.py`](tests/test_extension_diagram_import.py), [`tests/test_teaching_design_docx.py`](tests/test_teaching_design_docx.py)
+- [`frontend/tests/mindMapFileImport.spec.ts`](frontend/tests/mindMapFileImport.spec.ts) (also in the CI Vitest list)
+
 ## [5.180.230] - 2026-11-24
 
 > **Tree and brace maps grow from canvas + handles and walk in the node carousel; drag practice, named snapshots, and “讲给学生” land on the ribbon.**

@@ -162,9 +162,12 @@ describe("smartedu metadata fixture", () => {
     );
     const detailJson = JSON.parse(fs.readFileSync(fixturePath, "utf8"));
     const assets = globalThis.MindGraphDocExtract.extractAssetsFromDetailJson(detailJson);
-    expect(assets.length).toBeGreaterThanOrEqual(3);
-    expect(assets.some((a) => a.alias === "micro_lesson_video")).toBe(false);
-    expect(assets.some((a) => a.localKind === "m3u8")).toBe(false);
+    expect(assets.length).toBeGreaterThanOrEqual(4);
+    const video = assets.find((a) => a.localKind === "m3u8");
+    expect(video).toBeTruthy();
+    expect(video.selected).toBe(false);
+    expect(video.downloadUrl).toContain("1080");
+    expect(video.downloadUrl).not.toContain("x720");
     const cw = assets.find((a) => a.alias === "coursewares");
     expect(cw.format).toBe("pdf");
   });
@@ -180,8 +183,8 @@ describe("smartedu metadata fixture", () => {
     detailJson.relations["lesson_1.national_course_resource"] =
       detailJson.relations.national_course_resource;
     const assets = globalThis.MindGraphDocExtract.extractAssetsFromDetailJson(detailJson);
-    expect(assets.length).toBe(3);
-    expect(new Set(assets.map((asset) => asset.id)).size).toBe(3);
+    expect(assets.length).toBe(4);
+    expect(new Set(assets.map((asset) => asset.id)).size).toBe(4);
   });
 
   it("keeps a single class hour labeled by file type", () => {
@@ -193,7 +196,9 @@ describe("smartedu metadata fixture", () => {
     );
     const detailJson = JSON.parse(fs.readFileSync(fixturePath, "utf8"));
     const assets = globalThis.MindGraphDocExtract.extractAssetsFromDetailJson(detailJson);
-    expect(assets.map((asset) => asset.title).sort()).toEqual(["学习任务单", "课件", "教学设计"].sort());
+    expect(assets.map((asset) => asset.title).sort()).toEqual(
+      ["学习任务单", "课件", "教学设计", "视频课程"].sort(),
+    );
   });
 
   it("prefixes the class hour when two periods reuse the same file names", () => {
@@ -237,9 +242,11 @@ describe("smartedu metadata fixture", () => {
     };
     const assets = globalThis.MindGraphDocExtract.extractAssetsFromDetailJson(detailJson);
     expect(assets.map((asset) => asset.title)).toEqual([
+      "第一课时 · 视频课程",
       "第一课时 · 课件",
       "第一课时 · 教学设计",
       "第一课时 · 学习任务单",
+      "第二课时 · 视频课程",
       "第二课时 · 课件",
       "第二课时 · 教学设计",
       "第二课时 · 学习任务单",
@@ -263,6 +270,46 @@ describe("smartedu metadata fixture", () => {
     detailJson.relations.national_course_resource = blocks.concat([copy]);
     const assets = globalThis.MindGraphDocExtract.extractAssetsFromDetailJson(detailJson);
     expect(assets.filter((asset) => asset.alias === "coursewares")).toHaveLength(1);
+  });
+});
+
+describe("smartedu classroom mp4", () => {
+  it("remuxes an MPEG-TS lesson into an MP4", () => {
+    const mux = fs.readFileSync(path.join(repoRoot, "chrome-extension/vendor/mux.js"), "utf8");
+    const loadMux = new Function("globalThis", "self", `${mux}\nreturn globalThis.muxjs;`);
+    loadMux(globalThis, globalThis);
+    loadModule("doc-extract/smartedu/hls-mp4.js");
+    const ts = new Uint8Array(
+      fs.readFileSync(path.join(repoRoot, "chrome-extension/test/fixtures/tiny-lesson.ts")),
+    );
+    return globalThis.MindGraphDocExtract.transmuxTransportStream([ts]).arrayBuffer().then((buf) => {
+      const bytes = new Uint8Array(buf);
+      const brand = String.fromCharCode(...bytes.slice(4, 8));
+      expect(brand).toBe("ftyp");
+      expect(bytes.byteLength).toBeGreaterThan(ts.byteLength / 2);
+    });
+  });
+
+  it("rejects an encrypted playlist and keeps the highest bandwidth", () => {
+    loadModule("doc-extract/smartedu/hls-mp4.js");
+    const api = globalThis.MindGraphDocExtract;
+    const encrypted = api.readMediaPlaylist(
+      '#EXTM3U\n#EXT-X-KEY:METHOD=AES-128,URI="k"\nseg.ts\n',
+      "https://cdn.example/a.m3u8",
+    );
+    expect(encrypted.kind).toBe("encrypted");
+    const master = [
+      "#EXTM3U",
+      "#EXT-X-STREAM-INF:BANDWIDTH=800000",
+      "360.m3u8",
+      "#EXT-X-STREAM-INF:BANDWIDTH=5000000",
+      "1080.m3u8",
+      "#EXT-X-STREAM-INF:BANDWIDTH=2000000",
+      "720.m3u8",
+    ].join("\n");
+    expect(api.highestVariantUrl(master, "https://cdn.example/master.m3u8")).toBe(
+      "https://cdn.example/1080.m3u8",
+    );
   });
 });
 
