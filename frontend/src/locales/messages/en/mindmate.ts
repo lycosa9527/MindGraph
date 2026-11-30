@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Your highlight was removed',
   'mindmate.highlights.noticeCancelOther': '{name} removed a highlight',
   'mindmate.highlights.cancelMine': 'Remove highlight',
-  'mindmate.highlights.alreadySet': 'Already saved as a highlight',
   'mindmate.highlights.expand': 'Expand',
   'mindmate.home.memberOnline': 'Online',
   'mindmate.home.memberOffline': 'Offline',

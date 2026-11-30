@@ -5,6 +5,10 @@
 import { type Ref, computed, ref } from 'vue'
 
 import { clearSeminarGroupRoster } from '@/composables/mindmate/seminarGroupRoster'
+import {
+  clearSeminarHighlightList,
+  loadSeminarHighlights as loadSeminarHighlightRows,
+} from '@/composables/mindmate/seminarHighlightStore'
 import type { MindmateSeminarMessage } from '@/composables/mindmate/useMindmateSeminar'
 import { pinSeminarRoster } from '@/composables/mindmate/useMindmateSeminarFaces'
 import type { SeminarFace } from '@/utils/mindmateSeminarFaces'
@@ -12,15 +16,16 @@ import {
   type SeminarBackgroundFile,
   listSeminarReplyArtifacts,
 } from '@/utils/mindmateSeminarFolder'
-import {
-  MAX_SEMINAR_HIGHLIGHT_TEXT,
-  type SeminarHighlight,
-  createSeminarHighlightApi,
-  deleteSeminarHighlightApi,
-  highlightDedupeKey,
-  listSeminarHighlightsApi,
-  mergeSeminarHighlights,
-} from '@/utils/mindmateSeminarHighlights'
+
+export type { SeminarHighlight } from '@/utils/mindmateSeminarHighlights'
+export {
+  addSeminarHighlight,
+  applyRemoteSeminarHighlight,
+  dropSeminarHighlight,
+  removeSeminarHighlight,
+  seminarHighlights,
+  upsertSeminarHighlight,
+} from '@/composables/mindmate/seminarHighlightStore'
 
 export type SeminarTaskPaneTab = 'members' | 'files' | 'artifacts' | 'highlights'
 
@@ -156,8 +161,6 @@ export function closeSeminarTaskDrawer(): void {
   seminarTaskPaneTab.value = null
 }
 
-export type { SeminarHighlight }
-
 let messageLocator: ((messageId: number) => void) | null = null
 
 export function setSeminarMessageLocator(handler: ((messageId: number) => void) | null): void {
@@ -181,8 +184,6 @@ export interface SeminarHighlightNotice {
   shelf?: 'resource' | 'artifact'
 }
 
-/** Group highlights pinned from chat. Loaded from the seminar API. */
-export const seminarHighlights = ref<SeminarHighlight[]>([])
 /** Set / cancel tips shown in the transcript (local to this browser). */
 export const seminarHighlightNotices = ref<SeminarHighlightNotice[]>([])
 /** True when the signed-in seat is 观摩学习: read, open files, save others' diagrams. */
@@ -198,142 +199,23 @@ export function requestSeminarMention(name: string): void {
   seminarMentionRequest.value = { name: trimmed, nonce: Date.now() }
 }
 
-function highlightsStorageKey(sessionId: string): string {
-  return `mindmate.seminar.highlights.${sessionId}`
-}
-
 function highlightNoticesStorageKey(sessionId: string): string {
   return `mindmate.seminar.highlightNotices.${sessionId}`
 }
 
-let highlightsLoadToken = 0
-
-function readLocalHighlights(sessionId: string): SeminarHighlight[] {
-  try {
-    const raw = localStorage.getItem(highlightsStorageKey(sessionId))
-    const parsed = raw ? (JSON.parse(raw) as SeminarHighlight[]) : []
-    return Array.isArray(parsed) ? parsed : []
-  } catch {
-    return []
-  }
-}
-
-function dropLocalHighlights(sessionId: string): void {
-  try {
-    localStorage.removeItem(highlightsStorageKey(sessionId))
-  } catch {
-    /* private mode */
-  }
-}
-
-export function upsertSeminarHighlight(item: SeminarHighlight): void {
-  const rest = seminarHighlights.value.filter((row) => row.id !== item.id)
-  seminarHighlights.value = [item, ...rest]
-}
-
-export function dropSeminarHighlight(id: string): void {
-  seminarHighlights.value = seminarHighlights.value.filter((row) => row.id !== id)
-}
-
-export function applyRemoteSeminarHighlight(
-  action: 'set' | 'cancel',
-  highlight: SeminarHighlight
-): void {
-  if (action === 'cancel') {
-    dropSeminarHighlight(highlight.id)
-    return
-  }
-  upsertSeminarHighlight(highlight)
-}
-
 export async function loadSeminarHighlights(sessionId: string): Promise<void> {
-  const token = ++highlightsLoadToken
   if (!sessionId) {
-    seminarHighlights.value = []
     seminarHighlightNotices.value = []
-    return
-  }
-  try {
-    const rawNotices = localStorage.getItem(highlightNoticesStorageKey(sessionId))
-    const parsedNotices = rawNotices ? (JSON.parse(rawNotices) as SeminarHighlightNotice[]) : []
-    if (token === highlightsLoadToken) {
+  } else {
+    try {
+      const rawNotices = localStorage.getItem(highlightNoticesStorageKey(sessionId))
+      const parsedNotices = rawNotices ? (JSON.parse(rawNotices) as SeminarHighlightNotice[]) : []
       seminarHighlightNotices.value = Array.isArray(parsedNotices) ? parsedNotices : []
-    }
-  } catch {
-    if (token === highlightsLoadToken) {
+    } catch {
       seminarHighlightNotices.value = []
     }
   }
-  const leftovers = readLocalHighlights(sessionId)
-  try {
-    const remote = await listSeminarHighlightsApi(sessionId)
-    if (token !== highlightsLoadToken) {
-      return
-    }
-    seminarHighlights.value = mergeSeminarHighlights(remote, leftovers)
-    let migrateOk = true
-    const remoteKeys = new Set(remote.map(highlightDedupeKey))
-    for (const item of leftovers) {
-      if (!item.text.trim() || remoteKeys.has(highlightDedupeKey(item))) {
-        continue
-      }
-      try {
-        const saved = await createSeminarHighlightApi(sessionId, {
-          text: item.text,
-          authorName: item.authorName,
-          createdByName: item.createdByName,
-          messageId: item.messageId,
-          messageAt: item.messageAt,
-        })
-        if (token !== highlightsLoadToken) {
-          return
-        }
-        upsertSeminarHighlight(saved)
-        remoteKeys.add(highlightDedupeKey(saved))
-      } catch {
-        migrateOk = false
-      }
-    }
-    if (migrateOk) {
-      dropLocalHighlights(sessionId)
-    }
-  } catch {
-    if (token === highlightsLoadToken) {
-      seminarHighlights.value = leftovers
-    }
-  }
-}
-
-export async function addSeminarHighlight(
-  sessionId: string,
-  entry: Omit<SeminarHighlight, 'id' | 'createdAt'> & { id?: string; createdAt?: string }
-): Promise<SeminarHighlight | null> {
-  const text = entry.text.trim()
-  if (!sessionId || !text) {
-    return null
-  }
-  const duplicate = seminarHighlights.value.some(
-    (row) =>
-      row.text === text &&
-      row.messageId === entry.messageId &&
-      (entry.createdByUserId == null || row.createdByUserId === entry.createdByUserId)
-  )
-  if (duplicate) {
-    return null
-  }
-  try {
-    const saved = await createSeminarHighlightApi(sessionId, {
-      text: text.slice(0, MAX_SEMINAR_HIGHLIGHT_TEXT),
-      authorName: entry.authorName,
-      createdByName: entry.createdByName,
-      messageId: entry.messageId,
-      messageAt: entry.messageAt,
-    })
-    upsertSeminarHighlight(saved)
-    return saved
-  } catch {
-    return null
-  }
+  await loadSeminarHighlightRows(sessionId)
 }
 
 function persistHighlightNotices(sessionId: string): void {
@@ -369,16 +251,6 @@ export function pushSeminarHighlightNotice(
   }
   seminarHighlightNotices.value = [...seminarHighlightNotices.value, item]
   persistHighlightNotices(sessionId)
-}
-
-export async function removeSeminarHighlight(sessionId: string, id: string): Promise<void> {
-  const previous = seminarHighlights.value
-  dropSeminarHighlight(id)
-  try {
-    await deleteSeminarHighlightApi(sessionId, id)
-  } catch {
-    seminarHighlights.value = previous
-  }
 }
 
 function enterReadingMode(): void {
@@ -567,8 +439,9 @@ export function closeSeminarChrome(): void {
   seminarTaskPaneTab.value = null
   clearSeminarCitations()
   clearSeminarServerArtifacts()
-  seminarHighlights.value = []
+  clearSeminarHighlightList()
   seminarHighlightNotices.value = []
+  seminarLiveMessages.value = []
   clearSeminarGroupRoster()
   seminarSpectator.value = false
   seminarMentionRequest.value = null

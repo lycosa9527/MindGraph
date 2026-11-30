@@ -32,8 +32,28 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     }
     return true;
   }
+  if (msg.type === "MINDGRAPH_OPFS_BLOB_URL" && typeof msg.name === "string" && /^mg-video-\d+-\d+$/.test(msg.name)) {
+    void (async () => {
+      try {
+        const root = await navigator.storage.getDirectory();
+        const handle = await root.getFileHandle(msg.name);
+        const file = await handle.getFile();
+        const href = URL.createObjectURL(file);
+        const held = globalThis.__mgVideoFolderFiles || new Map();
+        held.set(href, file);
+        globalThis.__mgVideoFolderFiles = held;
+        sendResponse({ ok: true, href });
+      } catch (err) {
+        sendResponse({ ok: false, error: err && err.message ? err.message : "VIDEO_MP4_FAILED" });
+      }
+    })();
+    return true;
+  }
   if (msg.type === "MINDGRAPH_REVOKE_BLOB_URL" && typeof msg.href === "string") {
     try {
+      if (globalThis.__mgVideoFolderFiles) {
+        globalThis.__mgVideoFolderFiles.delete(msg.href);
+      }
       URL.revokeObjectURL(msg.href);
       sendResponse({ ok: true });
     } catch (err) {

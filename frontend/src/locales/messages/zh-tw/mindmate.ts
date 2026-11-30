@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': '你的精華消息已取消',
   'mindmate.highlights.noticeCancelOther': '{name}取消了精華消息',
   'mindmate.highlights.cancelMine': '取消群精華',
-  'mindmate.highlights.alreadySet': '已被設定為精華',
   'mindmate.highlights.expand': '展開',
   'mindmate.home.memberOnline': '在線',
   'mindmate.home.memberOffline': '離線',

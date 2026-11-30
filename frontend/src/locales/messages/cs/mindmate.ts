@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Vaše zvýrazněná zpráva byla zrušena.',
   'mindmate.highlights.noticeCancelOther': 'Nejdůležitější momenty uživatele {name} byly zrušeny.',
   'mindmate.highlights.cancelMine': 'Zrušit skupinovou esenci',
-  'mindmate.highlights.alreadySet': 'Byl nastaven jako podstata',
   'mindmate.highlights.expand': 'Rozšířit',
   'mindmate.home.memberOnline': 'online',
   'mindmate.home.memberOffline': 'Offline',

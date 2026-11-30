@@ -41,9 +41,15 @@ describe('MAX_SEMINAR_HIGHLIGHT_TEXT', () => {
 })
 
 describe('resolveSeminarHighlightBodyText', () => {
-  it('uses the live bubble when the pin is a truncated prefix', () => {
+  it('uses the live bubble when the pin was cut at the old length cap', () => {
+    const live = `${'甲'.repeat(16000)}后文`
+    const pinned = live.slice(0, 16000)
+    expect(resolveSeminarHighlightBodyText(pinned, live)).toBe(live)
+  })
+
+  it('keeps a selected opening excerpt', () => {
     const live = '给出三组数据：(3, 4, 5), (5, 12, 13), (6, 8, 10)。'
-    expect(resolveSeminarHighlightBodyText(live.slice(0, 18), live)).toBe(live)
+    expect(resolveSeminarHighlightBodyText(live.slice(0, 18), live)).toBe(live.slice(0, 18))
   })
 
   it('keeps a selected excerpt that is not a prefix', () => {

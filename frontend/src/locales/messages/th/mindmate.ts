@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'ข้อความไฮไลต์ของคุณถูกยกเลิกแล้ว',
   'mindmate.highlights.noticeCancelOther': 'ไฮไลท์ของ {name} ถูกยกเลิกแล้ว',
   'mindmate.highlights.cancelMine': 'ยกเลิกสาระสำคัญของกลุ่ม',
-  'mindmate.highlights.alreadySet': 'ได้ถูกกำหนดให้เป็นแก่นแท้',
   'mindmate.highlights.expand': 'ขยาย',
   'mindmate.home.memberOnline': 'ออนไลน์',
   'mindmate.home.memberOffline': 'ออฟไลน์',

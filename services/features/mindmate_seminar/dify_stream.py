@@ -166,7 +166,6 @@ async def stream_assistant_reply(
     sender_user_id: int,
     conversation_id: Optional[str],
     conversation_server: Optional[int] = None,
-    speaker_name: Optional[str] = None,
     file_ids: Optional[list[str]] = None,
 ) -> None:
     """Background task: call Dify and fan-out chunks to the room."""
@@ -213,9 +212,6 @@ async def stream_assistant_reply(
         if stream_target.notify_backup:
             await broadcast_to_all(code, {"type": "mindmate_failover"})
         collab_inputs: dict[str, Any] = {"mg_dify_user": dify_user}
-        speaker = (speaker_name or "").strip()
-        if speaker:
-            collab_inputs["mg_speaker_name"] = speaker
         if conversation_id:
             collab_inputs["mg_conversation_id"] = conversation_id
         await apply_persona_inputs_for_organization_id(collab_inputs, org_id)
@@ -386,7 +382,6 @@ def schedule_assistant_reply(
     sender_user_id: int,
     conversation_id: Optional[str],
     conversation_server: Optional[int] = None,
-    speaker_name: Optional[str] = None,
     file_ids: Optional[list[str]] = None,
 ) -> None:
     """Start a background Dify stream task for the room."""
@@ -400,7 +395,6 @@ def schedule_assistant_reply(
             sender_user_id=sender_user_id,
             conversation_id=conversation_id,
             conversation_server=conversation_server,
-            speaker_name=speaker_name,
             file_ids=list(file_ids or []),
         ),
         name=f"mindmate-seminar-dify:{norm}",

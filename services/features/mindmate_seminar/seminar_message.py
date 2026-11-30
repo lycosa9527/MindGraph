@@ -165,7 +165,6 @@ async def _start_mindmate(
         org_id=session.organization_id,
         user_message=format_speaker_query(speaker_name, question),
         sender_user_id=sender_user_id,
-        speaker_name=speaker_name,
         conversation_id=conversation_id,
         conversation_server=conversation_server,
         file_ids=file_ids,

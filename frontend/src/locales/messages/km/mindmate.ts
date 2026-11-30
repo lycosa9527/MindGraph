@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'សាររំលេចរបស់អ្នកត្រូវបានលុបចោល។',
   'mindmate.highlights.noticeCancelOther': 'ការរំលេចរបស់ {name} ត្រូវបានលុបចោល។',
   'mindmate.highlights.cancelMine': 'បោះបង់ខ្លឹមសារក្រុម',
-  'mindmate.highlights.alreadySet': 'ត្រូវបានកំណត់ជាខ្លឹមសារ',
   'mindmate.highlights.expand': 'ពង្រីក',
   'mindmate.home.memberOnline': 'លើបណ្តាញ',
   'mindmate.home.memberOffline': 'ក្រៅបណ្តាញ',

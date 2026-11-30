@@ -504,7 +504,7 @@
     "description": "智慧教育下载失败"
   },
   "errExtractSmartEduVideoUnsupported": {
-    "message": "不支持下载视频。请只选择 PDF 或文档类资源。",
+    "message": "无法把这段课堂视频转成 MP4。",
     "description": "智慧教育视频"
   },
   "errExtractWrongPage": {
@@ -654,5 +654,189 @@
   "errLibraryFull": {
     "message": "图库已满（20 张）。请删除已保存的导图以保存新生成的内容。",
     "description": "用户图库配额已满，导图未能保存时显示"
+  },
+  "tabCapture": {
+    "message": "捕捉",
+    "description": "从页面截取图示的标签页"
+  },
+  "captureTitle": {
+    "message": "捕捉",
+    "description": "捕捉标签标题"
+  },
+  "captureInstruction": {
+    "message": "在小红书、知乎或博客上，点开始捕捉。蓝色框会跟着光标下的元素移动。点一下思维导图或图示，MindGraph 会把它导入你的资料库。",
+    "description": "捕捉标签上的简短说明"
+  },
+  "btnStartCapture": {
+    "message": "开始捕捉",
+    "description": "开始页面元素拾取"
+  },
+  "capturePickerHint": {
+    "message": "点击图示。按 Esc 取消。",
+    "description": "拾取元素时页面上的提示"
+  },
+  "capturePickerCancel": {
+    "message": "取消",
+    "description": "取消页面元素拾取"
+  },
+  "captureImporting": {
+    "message": "正在导入资料库…",
+    "description": "识别截图时的状态"
+  },
+  "captureSaved": {
+    "message": "已将「$1」导入资料库。",
+    "description": "图示已保存"
+  },
+  "captureNotDiagram": {
+    "message": "这张图里没有识别到图示。请点在思维导图或图表上。",
+    "description": "视觉模型未识别为图示"
+  },
+  "captureVisionFailed": {
+    "message": "无法读取这张图，请重试。",
+    "description": "视觉识别失败"
+  },
+  "captureFailed": {
+    "message": "捕捉失败，请重试。",
+    "description": "捕捉失败"
+  },
+  "captureRestricted": {
+    "message": "请先打开普通网页，再开始捕捉。",
+    "description": "浏览器内部页面无法捕捉"
+  },
+  "captureElementTooSmall": {
+    "message": "这个元素太小或在屏幕外。滚到可见处再点一次。",
+    "description": "选区没有可见像素"
+  },
+  "captureNoImage": {
+    "message": "无法从该元素读取图片。",
+    "description": "截图和图片地址都失败"
+  },
+  "linkOpenCapturedDiagram": {
+    "message": "在资料库中打开",
+    "description": "打开刚导入的图示"
+  },
+  "captureStageSelected": {
+    "message": "已选中元素",
+    "description": "用户点中元素后的捕捉步骤"
+  },
+  "captureStageReading": {
+    "message": "正在读取图片…",
+    "description": "读取元素图片时的捕捉步骤"
+  },
+  "captureStageSending": {
+    "message": "正在发送到服务器…",
+    "description": "上传图片时的捕捉步骤"
+  },
+  "captureStageRecognizing": {
+    "message": "正在识别图示…",
+    "description": "视觉识别进行时的捕捉步骤"
+  },
+  "videoLessonDetected": {
+    "message": "已检测到视频",
+    "description": "捕捉页发现页面有视频"
+  },
+  "videoLessonExport": {
+    "message": "导出视频教学设计",
+    "description": "把视频做成教学设计文档的按钮"
+  },
+  "videoLessonReading": {
+    "message": "正在读取音频…",
+    "description": "下载视频音频时的捕捉步骤"
+  },
+  "videoLessonUploading": {
+    "message": "正在上传音频…",
+    "description": "把音频发到服务器时的捕捉步骤"
+  },
+  "videoLessonTranscribing": {
+    "message": "正在转写课堂…",
+    "description": "语音转写进行时的捕捉步骤"
+  },
+  "videoLessonWriting": {
+    "message": "正在写教学设计…",
+    "description": "正在生成教学设计文档"
+  },
+  "videoLessonSaved": {
+    "message": "教学设计已保存",
+    "description": "教学设计文档已下载"
+  },
+  "videoLessonFailed": {
+    "message": "无法从这段视频生成教学设计",
+    "description": "视频教学设计导出失败"
+  },
+  "videoLessonNoAudio": {
+    "message": "这段视频没有可导出的音频",
+    "description": "页面有视频但没有可下载的音轨"
+  },
+  "videoLessonFfmpeg": {
+    "message": "服务器需要安装 ffmpeg 才能读取这段音频",
+    "description": "服务器未安装 ffmpeg"
+  },
+  "videoLessonTooLarge": {
+    "message": "这段音频太大，无法导出。",
+    "description": "音频超过大小限制"
+  },
+  "videoLessonUnreadable": {
+    "message": "无法读取这段视频的音频。",
+    "description": "ffmpeg 无法提取音频"
+  },
+  "videoLessonTranscribeFailed": {
+    "message": "无法转写这段视频，请重试。",
+    "description": "语音识别失败"
+  },
+  "videoLessonTimeout": {
+    "message": "等待时间过长，请重试。",
+    "description": "转写或生成超时"
+  },
+  "errExtractSmartEduVideoTooLarge": {
+    "message": "这段课堂视频太大，浏览器无法转成 MP4。",
+    "description": "智慧教育视频体积上限"
+  },
+  "errExtractSmartEduVideoEncrypted": {
+    "message": "这段课堂视频已加密，无法保存为 MP4。",
+    "description": "智慧教育加密视频"
+  },
+  "videoMp4Save": {
+    "message": "下载 MP4",
+    "description": "把页面视频存成 MP4"
+  },
+  "videoMp4Reading": {
+    "message": "正在下载最高清晰度…",
+    "description": "MP4 下载中"
+  },
+  "videoMp4Saved": {
+    "message": "已开始下载 MP4。",
+    "description": "浏览器开始保存 MP4"
+  },
+  "videoMp4Failed": {
+    "message": "无法把这段视频保存为 MP4。",
+    "description": "MP4 下载失败"
+  },
+  "videoMp4TooLarge": {
+    "message": "这段视频太大，浏览器无法保存为 MP4。",
+    "description": "超过浏览器体积上限"
+  },
+  "videoMp4Encrypted": {
+    "message": "这段视频已加密，无法保存为 MP4。",
+    "description": "加密视频"
+  },
+  "videoMp4NoVideo": {
+    "message": "没有找到可下载的视频地址。",
+    "description": "播放器没有暴露媒体地址"
+  },
+  "videoLessonDownloading": {
+    "message": "正在下载",
+    "description": "下载课堂媒体时的步骤"
+  },
+  "videoLessonExtracting": {
+    "message": "正在提取音频",
+    "description": "去掉画面、只保留声音时的步骤"
+  },
+  "videoLessonSaving": {
+    "message": "正在保存",
+    "description": "保存教学设计文档时的步骤"
+  },
+  "videoLessonComplete": {
+    "message": "完成",
+    "description": "教学设计导出完成"
   }
 }

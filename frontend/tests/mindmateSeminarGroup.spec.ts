@@ -22,6 +22,7 @@ function member(
     isOwner: false,
     isLeader: false,
     pending: false,
+    joinedAt: null,
     lastSeenAt: null,
     organizationId: null,
     organizationName: null,
@@ -33,12 +34,31 @@ describe('briefCardPeopleFromMembers', () => {
   it('puts the leader first and uses live roles instead of the start snapshot', () => {
     const people = briefCardPeopleFromMembers(
       [
-        member({ userId: 2, name: '方健姣', role: 'observer' }),
-        member({ userId: 1, name: '吴浪松', role: 'leader', isLeader: true, isOwner: true }),
-        member({ userId: 3, name: '上官建萍', role: 'researcher', pending: true }),
+        member({
+          userId: 2,
+          name: '方健姣',
+          role: 'observer',
+          joinedAt: '2026-11-02T00:00:00+00:00',
+        }),
+        member({
+          userId: 1,
+          name: '吴浪松',
+          role: 'leader',
+          isLeader: true,
+          isOwner: true,
+          joinedAt: '2026-11-03T00:00:00+00:00',
+        }),
+        member({
+          userId: 3,
+          name: '上官建萍',
+          role: 'researcher',
+          pending: true,
+          joinedAt: '2026-11-01T00:00:00+00:00',
+        }),
       ],
       labels
     )
+    expect(people.map((person) => person.name)).toEqual(['吴浪松', '上官建萍', '方健姣'])
     expect(people[0]).toEqual({ name: '吴浪松', role: '组长' })
     expect(people).toContainEqual({ name: '上官建萍', role: '教研员 · 待对方同意' })
     expect(people).toContainEqual({ name: '方健姣', role: '观摩学习' })

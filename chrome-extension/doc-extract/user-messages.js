@@ -21,6 +21,9 @@
     CNKI_CAPTCHA: "errExtractCnkiCaptcha",
     CNKI_LOGIN_REQUIRED: "errExtractLoginRequired",
     CNKI_PDF_URL_MISS: "errExtractNoPages",
+    SMARTEDU_VIDEO_ENCRYPTED: "errExtractSmartEduVideoEncrypted",
+    SMARTEDU_VIDEO_TOO_LARGE: "errExtractSmartEduVideoTooLarge",
+    SMARTEDU_VIDEO_UNREADABLE: "errExtractSmartEduVideoUnsupported",
     CNKI_RESOLVE_NOT_LOADED: "errExtractRetry",
   };
 

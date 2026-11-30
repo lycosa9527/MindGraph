@@ -16,18 +16,13 @@
   };
 
   /**
-   * @param {string} alias
-   * @param {{ localKind?: string }} picked
+   * Documents and the classroom film both belong on the download list.
+   * Markdown capture still keeps PDFs only.
+   * @param {{ url?: string }} picked
    * @returns {boolean}
    */
-  function isDocumentAsset(alias, picked) {
-    if (alias === "micro_lesson_video") {
-      return false;
-    }
-    if (picked && picked.localKind === "m3u8") {
-      return false;
-    }
-    return true;
+  function isListedAsset(picked) {
+    return Boolean(picked && picked.url);
   }
 
   /**
@@ -107,7 +102,18 @@
       rank = 100;
     } else if (lowerFlag.includes("m3u8") || href.toLowerCase().includes(".m3u8")) {
       localKind = "m3u8";
-      rank = lowerFlag === "href-m3u8" ? 90 : lowerFlag.includes("1080") ? 85 : 50;
+      const path = `${lowerFlag} ${href.toLowerCase()}`;
+      if (path.includes("1080") || lowerFlag === "href-m3u8") {
+        rank = 96;
+      } else if (path.includes("720")) {
+        rank = 80;
+      } else if (path.includes("480")) {
+        rank = 70;
+      } else if (path.includes("360")) {
+        rank = 60;
+      } else {
+        rank = 50;
+      }
     }
     return {
       url: href,
@@ -385,7 +391,7 @@
         }
         const alias = blockAlias(block);
         const picked = pickBestFromResourceBlock(block);
-        if (!picked.url || !isDocumentAsset(alias, picked)) {
+        if (!isListedAsset(picked)) {
           return;
         }
         if (claimDuplicateAsset(seenKeys, blockResourceId(block), globalResourceId(block), picked.url)) {
@@ -400,7 +406,7 @@
             downloadUrl: picked.url,
             localKind: picked.localKind,
             pageCount: picked.pageCount || 0,
-            selected: true,
+            selected: picked.localKind !== "m3u8",
           },
           label,
           blockGlobalTitle(block),
@@ -412,11 +418,11 @@
     if (!rows.length && detailJson && detailJson.ti_items) {
       const tiItems = Array.isArray(detailJson.ti_items) ? detailJson.ti_items : [];
       tiItems.forEach((item, idx) => {
-        const alias = String(item.alias || item.ti_type || `item_${idx}`);
         const picked = pickDownloadFromTiItem(item);
-        if (!picked.url || !isDocumentAsset(alias, picked)) {
+        if (!isListedAsset(picked)) {
           return;
         }
+        const alias = String(item.alias || item.ti_type || `item_${idx}`);
         const itemId = item.id ? String(item.id) : "";
         if (claimDuplicateAsset(seenKeys, itemId, "", picked.url)) {
           return;
@@ -430,7 +436,7 @@
             downloadUrl: picked.url,
             localKind: picked.localKind,
             pageCount: picked.pageCount || 0,
-            selected: true,
+            selected: picked.localKind !== "m3u8",
           },
           label,
           "",

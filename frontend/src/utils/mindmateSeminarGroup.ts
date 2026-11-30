@@ -16,6 +16,8 @@ export interface SeminarGroupMember {
   isLeader: boolean
   /** Cross-school invite that has not been accepted yet. */
   pending: boolean
+  /** When this seat was added. The brief and the info card share this order. */
+  joinedAt: string | null
   /** Server stamp from the last time their workshop socket closed. */
   lastSeenAt: string | null
   organizationId: number | null
@@ -43,6 +45,7 @@ interface GroupMemberRow {
   is_owner?: boolean
   is_leader?: boolean
   pending?: boolean
+  joined_at?: string | null
   last_seen_at?: string | null
   organization_id?: number | null
   organization_name?: string | null
@@ -107,6 +110,10 @@ export async function fetchSeminarGroup(sessionId: string): Promise<SeminarGroup
         isOwner: Boolean(item.is_owner),
         isLeader,
         pending: Boolean(item.pending),
+        joinedAt:
+          typeof item.joined_at === 'string' && item.joined_at.trim()
+            ? item.joined_at.trim()
+            : null,
         lastSeenAt:
           typeof item.last_seen_at === 'string' && item.last_seen_at.trim()
             ? item.last_seen_at
@@ -160,6 +167,12 @@ export function briefCardPeopleFromMembers(
   const sorted = [...members].sort((left, right) => {
     if (left.isLeader !== right.isLeader) {
       return left.isLeader ? -1 : 1
+    }
+    if (!left.joinedAt !== !right.joinedAt) {
+      return left.joinedAt ? -1 : 1
+    }
+    if (left.joinedAt && right.joinedAt && left.joinedAt !== right.joinedAt) {
+      return left.joinedAt < right.joinedAt ? -1 : 1
     }
     return left.name.localeCompare(right.name, 'zh-Hans-CN')
   })

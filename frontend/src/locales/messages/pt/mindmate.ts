@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Sua mensagem de destaque foi cancelada.',
   'mindmate.highlights.noticeCancelOther': 'Os destaques de {name} foram cancelados.',
   'mindmate.highlights.cancelMine': 'Cancelar essência do grupo',
-  'mindmate.highlights.alreadySet': 'Foi definido como a essência',
   'mindmate.highlights.expand': 'Expandir',
   'mindmate.home.memberOnline': 'on-line',
   'mindmate.home.memberOffline': 'Off-line',

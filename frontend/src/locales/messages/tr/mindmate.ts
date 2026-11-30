@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Öne çıkan mesajınız iptal edildi.',
   'mindmate.highlights.noticeCancelOther': '{name}\'in öne çıkanları iptal edildi.',
   'mindmate.highlights.cancelMine': 'Grup özünü iptal et',
-  'mindmate.highlights.alreadySet': 'Öz olarak belirlendi',
   'mindmate.highlights.expand': 'Genişletmek',
   'mindmate.home.memberOnline': 'çevrimiçi',
   'mindmate.home.memberOffline': 'Çevrimdışı',

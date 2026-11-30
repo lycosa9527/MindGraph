@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'మీ హైలైట్ సందేశం రద్దు చేయబడింది.',
   'mindmate.highlights.noticeCancelOther': '{name} యొక్క ముఖ్యాంశాలు రద్దు చేయబడ్డాయి.',
   'mindmate.highlights.cancelMine': 'సమూహ సారాన్ని రద్దు చేయండి',
-  'mindmate.highlights.alreadySet': 'సారాంశంగా సెట్ చేయబడింది',
   'mindmate.highlights.expand': 'విస్తరించు',
   'mindmate.home.memberOnline': 'ఆన్లైన్',
   'mindmate.home.memberOffline': 'ఆఫ్‌లైన్',

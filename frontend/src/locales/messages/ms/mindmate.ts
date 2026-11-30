@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Mesej sorotan anda telah dibatalkan.',
   'mindmate.highlights.noticeCancelOther': 'Sorotan {name} telah dibatalkan.',
   'mindmate.highlights.cancelMine': 'Batalkan intipati kumpulan',
-  'mindmate.highlights.alreadySet': 'Telah ditetapkan sebagai intipati',
   'mindmate.highlights.expand': 'Kembangkan',
   'mindmate.home.memberOnline': 'dalam talian',
   'mindmate.home.memberOffline': 'Luar talian',

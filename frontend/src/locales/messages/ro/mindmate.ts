@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Mesajul dvs. evidențiat a fost anulat.',
   'mindmate.highlights.noticeCancelOther': 'Cele mai importante momente ale lui {name} au fost anulate.',
   'mindmate.highlights.cancelMine': 'Anulează esența grupului',
-  'mindmate.highlights.alreadySet': 'A fost stabilit ca esență',
   'mindmate.highlights.expand': 'Extinde',
   'mindmate.home.memberOnline': 'online',
   'mindmate.home.memberOffline': 'Offline',

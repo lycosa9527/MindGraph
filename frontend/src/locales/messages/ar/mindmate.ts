@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'لقد تم إلغاء رسالتك المميزة.',
   'mindmate.highlights.noticeCancelOther': 'تم إلغاء أبرز أحداث {name}.',
   'mindmate.highlights.cancelMine': 'إلغاء جوهر المجموعة',
-  'mindmate.highlights.alreadySet': 'تم تعيينه كجوهر',
   'mindmate.highlights.expand': 'يوسع',
   'mindmate.home.memberOnline': 'متصل',
   'mindmate.home.memberOffline': 'غير متصل',

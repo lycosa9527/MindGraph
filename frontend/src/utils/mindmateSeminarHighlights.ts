@@ -6,9 +6,12 @@ import { apiRequestJson } from '@/utils/apiClient'
 /** Matches the seminar chat cap so a teaching-design reply is not cut mid-sentence. */
 export const MAX_SEMINAR_HIGHLIGHT_TEXT = 65536
 
+/** Earlier pins were stored only up to this many characters. */
+const TRUNCATED_HIGHLIGHT_CHARS = 16000
+
 /**
- * Expand uses the live bubble when the pin is a truncated prefix of that message.
- * A selected excerpt that is not a prefix stays as-is.
+ * Expand uses the live bubble when a pin was cut at the old length cap.
+ * A selected excerpt, including one that opens the message, stays as stored.
  */
 export function resolveSeminarHighlightBodyText(
   pinned: string,
@@ -26,6 +29,9 @@ export function resolveSeminarHighlightBodyText(
     return snapshot
   }
   const snapStart = snapshot.trim()
+  if (snapStart.length < TRUNCATED_HIGHLIGHT_CHARS) {
+    return snapshot
+  }
   const liveCompact = live.replace(/\s+/g, '')
   const snapCompact = snapStart.replace(/\s+/g, '')
   if (live.startsWith(snapStart) || liveCompact.startsWith(snapCompact)) {

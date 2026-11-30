@@ -13,12 +13,28 @@ importScripts("extension-storage.js");
 importScripts("page-diagram-link.js");
 importScripts("extension-security.js");
 importScripts("extension-jobs.js");
+importScripts("capture/capture-geometry.js");
+importScripts("capture/capture-bitmap.js");
+importScripts("capture/capture-import.js");
 importScripts("offscreen-blobs.js");
+importScripts("capture/video-media.js");
+importScripts("capture/video-probe.js");
+importScripts("capture/video-store.js");
+importScripts("capture/video-fetch.js");
+importScripts("capture/video-notify.js");
+importScripts("capture/video-lesson.js");
+importScripts("vendor/mp4box.all.js");
+importScripts("capture/mp4-merge.js");
+importScripts("capture/video-remux.js");
+importScripts("capture/video-folder.js");
+importScripts("capture/video-mp4.js");
 importScripts("vendor/jszip.min.js");
 importScripts("doc-extract/smartedu/models.js");
 importScripts("doc-extract/smartedu/url-parser.js");
 importScripts("doc-extract/smartedu/token.js");
 importScripts("doc-extract/smartedu/metadata.js");
+importScripts("vendor/mux.js");
+importScripts("doc-extract/smartedu/hls-mp4.js");
 importScripts("doc-extract/smartedu/downloader.js");
 importScripts("doc-extract/hosts.js");
 importScripts("doc-extract/hosts/wenku.js");
@@ -227,6 +243,8 @@ async function getResolvedLanguageForCapture() {
     Array.from(PROMPT_OUTPUT_LANGUAGE_CODES),
   );
 }
+
+MindGraphCapture.resolvePromptLanguage = getResolvedLanguageForCapture;
 
 function normalizeBaseUrl(url) {
   return MindGraphShared.normalizeBaseUrl(url);
@@ -667,6 +685,15 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       }
       sendResponse(result);
     });
+    return true;
+  }
+  if (MindGraphCapture.handleRuntimeMessage(msg, sender, sendResponse)) {
+    return true;
+  }
+  if (MindGraphVideoLesson.handleRuntimeMessage(msg, sender, sendResponse)) {
+    return true;
+  }
+  if (MindGraphVideoMp4.handleRuntimeMessage(msg, sender, sendResponse)) {
     return true;
   }
   return false;

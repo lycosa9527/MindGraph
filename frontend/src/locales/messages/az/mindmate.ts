@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Vurğulanan mesajınız ləğv edildi.',
   'mindmate.highlights.noticeCancelOther': '{name}-ın əsas məqamları ləğv edildi.',
   'mindmate.highlights.cancelMine': 'Qrup mahiyyətini ləğv edin',
-  'mindmate.highlights.alreadySet': 'Mahiyyət olaraq təyin edilmişdir',
   'mindmate.highlights.expand': 'Genişləndirin',
   'mindmate.home.memberOnline': 'onlayn',
   'mindmate.home.memberOffline': 'Oflayn',

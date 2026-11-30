@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'ຂໍ້ຄວາມເນັ້ນຂອງທ່ານໄດ້ຖືກຍົກເລີກ.',
   'mindmate.highlights.noticeCancelOther': 'ຈຸດເດັ່ນຂອງ {name} ໄດ້ຖືກຍົກເລີກແລ້ວ.',
   'mindmate.highlights.cancelMine': 'ຍົກເລີກເນື້ອແທ້ຂອງກຸ່ມ',
-  'mindmate.highlights.alreadySet': 'ໄດ້​ຖືກ​ຕັ້ງ​ໄວ້​ເປັນ​ເນື້ອ​ແທ້​ແລ້ວ​',
   'mindmate.highlights.expand': 'ຂະຫຍາຍ',
   'mindmate.home.memberOnline': 'ອອນໄລນ໌',
   'mindmate.home.memberOffline': 'ອອບໄລນ໌',

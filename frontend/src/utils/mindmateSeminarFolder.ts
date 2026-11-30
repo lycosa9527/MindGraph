@@ -545,8 +545,7 @@ export function seminarFilePreviewMode(
 }
 
 export type SeminarPreviewPayload =
-  | { kind: 'pdf'; data: Uint8Array }
-  | { kind: 'text'; text: string }
+  { kind: 'pdf'; data: Uint8Array } | { kind: 'text'; text: string }
 
 export function seminarPreviewFromResponse(
   contentType: string,
@@ -572,15 +571,4 @@ export async function fetchSeminarBackgroundPreview(
   }
   const body = new Uint8Array(await response.arrayBuffer())
   return seminarPreviewFromResponse(response.headers.get('content-type') || '', body)
-}
-
-export async function fetchSeminarBackgroundPreviewPdf(
-  sessionId: string,
-  fileId: string
-): Promise<Uint8Array> {
-  const preview = await fetchSeminarBackgroundPreview(sessionId, fileId)
-  if (preview.kind !== 'pdf') {
-    throw new Error('preview_failed')
-  }
-  return preview.data
 }

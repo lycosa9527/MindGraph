@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'உங்கள் ஹைலைட் செய்தி ரத்துசெய்யப்பட்டது.',
   'mindmate.highlights.noticeCancelOther': '{name} இன் சிறப்பம்சங்கள் ரத்துசெய்யப்பட்டன.',
   'mindmate.highlights.cancelMine': 'குழு சாரம் ரத்து',
-  'mindmate.highlights.alreadySet': 'சாரமாக அமைக்கப்பட்டுள்ளது',
   'mindmate.highlights.expand': 'விரிவாக்கு',
   'mindmate.home.memberOnline': 'ஆன்லைன்',
   'mindmate.home.memberOffline': 'ஆஃப்லைன்',

@@ -75,6 +75,8 @@ logger = logging.getLogger(__name__)
 
 # Maximum request body size (5MB) - prevents DoS attacks via large payloads
 MAX_REQUEST_BODY_SIZE = 5 * 1024 * 1024  # 5MB
+# Extension lesson audio: 128MB soundtrack plus multipart fields
+VIDEO_LESSON_MAX_BODY_SIZE = 132 * 1024 * 1024
 # Showcase publish: doc + optional videos (see showcase_helpers VIDEO_MAX_BYTES)
 SHOWCASE_MAX_BODY_SIZE = 105 * 1024 * 1024  # 100MB + multipart overhead
 # Learning-sheet DOCX: up to 20MB diagram PNG + multipart meta overhead
@@ -162,6 +164,8 @@ def _vod_media_clause() -> str:
 
 def max_request_body_size_for_path(path: str) -> int:
     """Per-route body limit; shrink Showcase when COS mode (no large multipart)."""
+    if path == "/api/extension/video_teaching_design":
+        return VIDEO_LESSON_MAX_BODY_SIZE
     if path == "/api/export_worksheet_docx":
         return WORKSHEET_DOCX_MAX_BODY_SIZE
     if path == "/api/training/assets/complete":

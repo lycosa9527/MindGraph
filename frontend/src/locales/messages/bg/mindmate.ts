@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Вашето подчертано съобщение е отменено.',
   'mindmate.highlights.noticeCancelOther': 'Най-добрите новини от {name} са отменени',
   'mindmate.highlights.cancelMine': 'Отменете същността на групата',
-  'mindmate.highlights.alreadySet': 'Заложено е като същност',
   'mindmate.highlights.expand': 'Разширяване',
   'mindmate.home.memberOnline': 'онлайн',
   'mindmate.home.memberOffline': 'Офлайн',

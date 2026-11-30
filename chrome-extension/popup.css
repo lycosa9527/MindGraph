@@ -223,9 +223,14 @@ body {
   border-color: var(--line-strong);
 }
 
-.btn-secondary:hover {
+.btn-secondary:hover:not(:disabled) {
   border-color: var(--ink);
   background: var(--bg);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .fields {
@@ -432,6 +437,97 @@ body {
   }
 }
 
+.capture-steps {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.capture-steps li {
+  position: relative;
+  margin: 0;
+  padding: 4px 0 4px 16px;
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.capture-steps li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.capture-steps li.is-done {
+  color: var(--ink);
+}
+
+.capture-steps li.is-done::before {
+  background: var(--ink);
+}
+
+.capture-steps li.is-current {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.capture-steps li.is-current::before {
+  background: var(--accent);
+}
+
+.capture-steps li.is-error {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.capture-steps li.is-error::before {
+  background: var(--accent);
+}
+
+.capture-video {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.capture-video-flag {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.capture-video-title {
+  margin: 6px 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  max-height: 2.7em;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.capture-video .btn,
+.download-video .btn {
+  width: fit-content;
+  white-space: nowrap;
+}
+
+.download-video {
+  margin-bottom: 16px;
+}
+
+.capture-video .status {
+  margin-top: 10px;
+}
+
 .progress-stage {
   margin: 8px 0 0;
   font-size: 11px;
@@ -514,17 +610,21 @@ body {
 
 .popup-tab {
   flex: 1;
+  min-width: 0;
   margin: 0;
-  padding: 10px 4px;
+  padding: 10px 2px;
   border: none;
   border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--ink-muted);
   font: inherit;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 600;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   cursor: pointer;
 }
 

@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'ನಿಮ್ಮ ಹೈಲೈಟ್ ಸಂದೇಶವನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ.',
   'mindmate.highlights.noticeCancelOther': '{name} ನ ಮುಖ್ಯಾಂಶಗಳನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ.',
   'mindmate.highlights.cancelMine': 'ಗುಂಪಿನ ಸಾರವನ್ನು ರದ್ದುಗೊಳಿಸಿ',
-  'mindmate.highlights.alreadySet': 'ಸಾರವಾಗಿ ಹೊಂದಿಸಲಾಗಿದೆ',
   'mindmate.highlights.expand': 'ವಿಸ್ತರಿಸು',
   'mindmate.home.memberOnline': 'ಆನ್ಲೈನ್',
   'mindmate.home.memberOffline': 'ಆಫ್‌ಲೈನ್',

@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Ваше важное сообщение было отменено.',
   'mindmate.highlights.noticeCancelOther': 'Основные моменты {name} отменены.',
   'mindmate.highlights.cancelMine': 'Отменить сущность группы',
-  'mindmate.highlights.alreadySet': 'Был установлен как суть',
   'mindmate.highlights.expand': 'Расширять',
   'mindmate.home.memberOnline': 'онлайн',
   'mindmate.home.memberOffline': 'Офлайн',

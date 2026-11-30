@@ -522,7 +522,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': '你的精华消息已取消',
   'mindmate.highlights.noticeCancelOther': '{name}取消了精华消息',
   'mindmate.highlights.cancelMine': '取消群精华',
-  'mindmate.highlights.alreadySet': '已被设置为精华',
   'mindmate.highlights.expand': '展开',
   'mindmate.home.memberOnline': '在线',
   'mindmate.home.memberOffline': '离线',

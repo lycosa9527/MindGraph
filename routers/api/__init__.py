@@ -39,7 +39,9 @@ from . import (
     mindmate_org_members,
     dify_conversations,
     dify_files,
+    extension_diagram_import,
     extension_pdf_text,
+    extension_video_lesson,
     feedback,
     frontend_logging,
     image_generation,
@@ -113,7 +115,9 @@ router.include_router(mindmate_seminar_unread.router)
 router.include_router(diagram_generation.router)
 router.include_router(canvas_translate.router)
 router.include_router(web_content_generation.router)
+router.include_router(extension_diagram_import.router)
 router.include_router(extension_pdf_text.router)
+router.include_router(extension_video_lesson.router)
 router.include_router(png_export.router)
 router.include_router(image_generation.router)
 router.include_router(worksheet_docx_export.router)

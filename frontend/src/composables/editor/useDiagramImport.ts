@@ -1,6 +1,6 @@
 /**
- * useDiagramImport - Import diagram from encrypted `.mg` / `.cmap`, or hand-drawn photo
- * Validates spec and stores in sessionStorage for CanvasPage to load
+ * useDiagramImport - Import `.mg`, `.cmap`, XMind / FreeMind / EdrawMind, or a hand-drawn photo.
+ * Validates spec and stores in sessionStorage for CanvasPage to load.
  */
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -20,17 +20,31 @@ import { CMAP_PARSE_FAILED, decodeCmapToConceptMapSpec } from '@/utils/cmapImpor
 import { draftFromSpec, specFromDraft } from '@/utils/handdrawnImportManual'
 import type { HanddrawnManualDraft } from '@/utils/handdrawnImportManual'
 import { MG_FILE_NOT_ENCRYPTED, decodeMgFileToJsonText } from '@/utils/mgInterchange'
+import {
+  MINDMAP_FILE_PARSE_FAILED,
+  decodeMindMapInterchangeToSpec,
+  isMindMapInterchangeExtension,
+} from '@/utils/mindMapFileImport'
 import { mergeMindMapPresentationExtrasIntoSpec } from '@/utils/mindMapLiveSpecExtras'
 
 const HANDDRAWN_IMAGE_ACCEPT = 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp'
 
-export type DiagramImportExtension = 'mg' | 'cmap'
+export type DiagramImportExtension = 'mg' | 'cmap' | 'xmind' | 'mm' | 'emmx'
 
-const MG_ONLY_IMPORT: readonly DiagramImportExtension[] = ['mg']
-const CONCEPT_MAP_IMPORT: readonly DiagramImportExtension[] = ['mg', 'cmap']
+const MIND_MAP_FILE_IMPORT: readonly DiagramImportExtension[] = ['mg', 'xmind', 'mm', 'emmx']
+const CONCEPT_MAP_IMPORT: readonly DiagramImportExtension[] = ['mg', 'cmap', 'xmind', 'mm', 'emmx']
 
 function extensionsToAcceptAttr(extensions: readonly DiagramImportExtension[]): string {
   return extensions.map((ext) => `.${ext}`).join(',')
+}
+
+function importExtension(fileName: string): DiagramImportExtension | null {
+  const lowerName = fileName.toLowerCase()
+  const known: readonly DiagramImportExtension[] = ['xmind', 'emmx', 'cmap', 'mm', 'mg']
+  for (const ext of known) {
+    if (lowerName.endsWith(`.${ext}`)) return ext
+  }
+  return null
 }
 
 function isValidMindGraphEncryptedExport(obj: unknown): obj is Record<string, unknown> {
@@ -72,7 +86,18 @@ function isValidImportedDiagramSpec(obj: unknown): obj is Record<string, unknown
     }
     return false
   }
+  if ((type === 'mind_map' || type === 'mindmap') && isImportedMindMapTree(spec)) {
+    return true
+  }
   return isValidMindGraphEncryptedExport(obj)
+}
+
+/** XMind / FreeMind / EdrawMind tree: topic plus branch lists, laid out on load. */
+function isImportedMindMapTree(spec: Record<string, unknown>): boolean {
+  if (typeof spec.topic !== 'string' || spec.topic.trim().length === 0) return false
+  const buckets = [spec.children, spec.leftBranches, spec.rightBranches]
+  if (!buckets.some((bucket) => Array.isArray(bucket))) return false
+  return buckets.every((bucket) => bucket === undefined || Array.isArray(bucket))
 }
 
 /** Load an imported spec. Model slots stay in the model menu, not on the canvas body. */
@@ -102,26 +127,14 @@ export function useDiagramImport() {
     file: File,
     allowedExtensions: readonly DiagramImportExtension[]
   ): Promise<Record<string, unknown> | null> {
-    const lowerName = file.name.toLowerCase()
-    const isMg = lowerName.endsWith('.mg')
-    const isCmap = lowerName.endsWith('.cmap')
-    const allowedMg = allowedExtensions.includes('mg')
-    const allowedCmap = allowedExtensions.includes('cmap')
-    if (isCmap && !allowedCmap) {
-      notify.errorKey('canvas.import.invalidFile')
-      return null
-    }
-    if (isMg && !allowedMg) {
-      notify.errorKey('canvas.import.invalidFile')
-      return null
-    }
-    if (!isMg && !isCmap) {
+    const extension = importExtension(file.name)
+    if (!extension || !allowedExtensions.includes(extension)) {
       notify.errorKey('canvas.import.invalidFile')
       return null
     }
     try {
       const buffer = await file.arrayBuffer()
-      if (isCmap) {
+      if (extension === 'cmap') {
         const spec = decodeCmapToConceptMapSpec(buffer)
         if (!isValidImportedDiagramSpec(spec)) {
           notify.errorKey('canvas.import.invalidFile')
@@ -137,6 +150,14 @@ export function useDiagramImport() {
         }
         return spec
       }
+      if (isMindMapInterchangeExtension(extension)) {
+        const spec = decodeMindMapInterchangeToSpec(extension, buffer, file.name)
+        if (!isValidImportedDiagramSpec(spec)) {
+          notify.errorKey('canvas.import.invalidFile')
+          return null
+        }
+        return spec
+      }
       const text = await decodeMgFileToJsonText(buffer)
       const parsed = JSON.parse(text) as unknown
       if (!isValidImportedDiagramSpec(parsed)) {
@@ -147,7 +168,11 @@ export function useDiagramImport() {
     } catch (error) {
       console.error('Import failed:', error)
       if (error instanceof Error) {
-        if (error.message === MG_FILE_NOT_ENCRYPTED || error.message === CMAP_PARSE_FAILED) {
+        if (
+          error.message === MG_FILE_NOT_ENCRYPTED ||
+          error.message === CMAP_PARSE_FAILED ||
+          error.message === MINDMAP_FILE_PARSE_FAILED
+        ) {
           notify.errorKey('canvas.import.invalidFile')
           return null
         }
@@ -159,7 +184,7 @@ export function useDiagramImport() {
 
   /** Import on the canvas page without navigation (toolbar). */
   function triggerImportInPlace(
-    allowedExtensions: readonly DiagramImportExtension[] = MG_ONLY_IMPORT
+    allowedExtensions: readonly DiagramImportExtension[] = MIND_MAP_FILE_IMPORT
   ): void {
     const input = document.createElement('input')
     input.type = 'file'
@@ -210,11 +235,7 @@ export function useDiagramImport() {
       })
 
       const diagramType = result.diagramType || (result.mode === 'handdrawn' ? 'mindmap' : '')
-      if (
-        (result.mode === 'review' || result.mode === 'handdrawn') &&
-        result.spec &&
-        diagramType
-      ) {
+      if ((result.mode === 'review' || result.mode === 'handdrawn') && result.spec && diagramType) {
         const draft = draftFromSpec(diagramType, result.spec)
         if (!draft) {
           notify.errorKey('canvas.toolbar.importHanddrawnFailed')

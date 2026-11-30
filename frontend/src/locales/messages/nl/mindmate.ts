@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Je hoogtepuntbericht is geannuleerd.',
   'mindmate.highlights.noticeCancelOther': 'De hoogtepunten van {name} zijn geannuleerd.',
   'mindmate.highlights.cancelMine': 'Groepsessentie annuleren',
-  'mindmate.highlights.alreadySet': 'Is ingesteld als de essentie',
   'mindmate.highlights.expand': 'Uitbreiden',
   'mindmate.home.memberOnline': 'online',
   'mindmate.home.memberOffline': 'Offline',

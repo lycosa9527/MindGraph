@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'پیام برجسته شما لغو شده است.',
   'mindmate.highlights.noticeCancelOther': 'نکات برجسته {name} لغو شده است.',
   'mindmate.highlights.cancelMine': 'ذات گروه را لغو کنید',
-  'mindmate.highlights.alreadySet': 'به عنوان ذات تعیین شده است',
   'mindmate.highlights.expand': 'گسترش دهید',
   'mindmate.home.memberOnline': 'آنلاین',
   'mindmate.home.memberOffline': 'آفلاین',

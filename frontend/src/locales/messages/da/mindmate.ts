@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Din fremhævede besked er blevet annulleret.',
   'mindmate.highlights.noticeCancelOther': '{name}s højdepunkter er blevet annulleret.',
   'mindmate.highlights.cancelMine': 'Annuller gruppeessens',
-  'mindmate.highlights.alreadySet': 'Er sat som essensen',
   'mindmate.highlights.expand': 'Udvide',
   'mindmate.home.memberOnline': 'online',
   'mindmate.home.memberOffline': 'Offline',

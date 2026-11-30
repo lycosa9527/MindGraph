@@ -11,8 +11,8 @@ import pytest
 from routers.api.mindmate_seminar_ws import SEMINAR_SOCKET_INGRESS
 from services.features.mindmate_seminar.config import MINDMATE_COLLAB_MAX_LIVE_SECONDS
 from services.features.mindmate_seminar.manager import MindmateSeminarManager
-from services.features.mindmate_seminar.message_history import PersistedCollabMessage
 from services.features.mindmate_seminar.cited_files import DEFAULT_CITED_FILE_QUERY
+from services.features.mindmate_seminar.message_history import PersistedCollabMessage
 from services.features.mindmate_seminar.seminar_message import (
     ensure_live_seminar_room,
     send_seminar_message,

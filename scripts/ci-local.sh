@@ -153,6 +153,19 @@ run_backend() {
     tests/test_mindmate_seminar_library_archive.py \
     tests/test_mindmate_seminar_group_members.py \
     tests/test_mindmate_seminar_backend.py \
+    tests/test_mindmate_seminar_cited_files.py \
+    tests/test_mindmate_seminar_highlights.py \
+    tests/test_mindmate_seminar_brief_edit.py \
+    tests/test_mindmate_seminar_background_files.py \
+    tests/test_mindmate_seminar_background_preview.py \
+    tests/test_mindmate_seminar_dify_stream.py \
+    tests/test_mindmate_seminar_mention.py \
+    tests/test_seminar_message.py \
+    tests/test_seminar_office_text_preview.py \
+    tests/test_reply_docx_title.py \
+    tests/test_reply_markdown_docx.py \
+    tests/test_legacy_office_convert.py \
+    tests/services/test_public_static_middleware.py \
     tests/test_mindmate_seminar_ws_broadcast.py \
     tests/test_mindmate_notify_presence.py \
     tests/test_collab_synthetic_probe.py \
@@ -340,7 +353,7 @@ run_frontend() {
     tests/unloadCanvasForLibrarySwitch.spec.ts \
     tests/llmResultsPersist.spec.ts tests/llmResultsPersistAudit.spec.ts \
     tests/llmResultsTeardown.spec.ts tests/diagramImportLlmSlots.spec.ts \
-    tests/handdrawnImportManual.spec.ts \
+    tests/handdrawnImportManual.spec.ts tests/mindMapFileImport.spec.ts \
     tests/shouldFlushBeforeLibrarySwitch.spec.ts \
     tests/mindMapIdentityMigrate.spec.ts \
     tests/thinkingMapsIdentity.spec.ts \
@@ -401,7 +414,7 @@ run_frontend() {
     tests/trainingRemoteView.spec.ts tests/mobileRouterRedirects.spec.ts \
     tests/mindmateWelcomeLayout.spec.ts \
     tests/mindmateSeminarLibrarySave.spec.ts \
-    tests/mindmateSeminarHome.spec.ts \
+    tests/mindmateSeminarHome.spec.ts tests/mindmateSeminarArtifacts.spec.ts tests/mindmateSeminarDocPane.spec.ts tests/mindmateSeminarGroup.spec.ts tests/mindmateSeminarHighlights.spec.ts tests/seminarFilePreview.spec.ts \
     tests/mindmateSeminarRoleSelect.spec.ts \
     tests/seminarCustomRoles.spec.ts \
     tests/mindmateContinueSession.spec.ts \

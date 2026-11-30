@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'നിങ്ങളുടെ ഹൈലൈറ്റ് സന്ദേശം റദ്ദാക്കി.',
   'mindmate.highlights.noticeCancelOther': '{name}-ൻ്റെ ഹൈലൈറ്റുകൾ റദ്ദാക്കി.',
   'mindmate.highlights.cancelMine': 'ഗ്രൂപ്പ് എസെൻസ് റദ്ദാക്കുക',
-  'mindmate.highlights.alreadySet': 'സാരാംശമായി സജ്ജീകരിച്ചിരിക്കുന്നു',
   'mindmate.highlights.expand': 'വികസിപ്പിക്കുക',
   'mindmate.home.memberOnline': 'ഓൺലൈൻ',
   'mindmate.home.memberOffline': 'ഓഫ്‌ലൈൻ',

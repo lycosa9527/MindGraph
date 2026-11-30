@@ -99,7 +99,7 @@ export default {
   'canvas.worksheetText.compareCaptureFailed': '双图对比导出失败，请稍后重试。',
   'canvas.worksheetText.compareNeedTwo': '请为左右两侧各选择一个图示来源。',
   'canvas.import.invalidFile':
-    '无效的图示文件，请选择 MindGraph 导出的 MG 文件或 CmapTools 的 CMAP 文件',
+    '无效的图示文件。请选择 MindGraph 的 MG、CmapTools 的 CMAP、XMind、FreeMind 的 MM，或 EdrawMind 的 EMMX 文件。',
   'canvas.import.parseError': '无法解析图示文件，请重试',
   'canvas.import.cmapHeuristicSemantics':
     '该 CmapTools 文件使用文本顺序回退推导连线关系，请在画布上对照原图核验。',
@@ -186,7 +186,7 @@ export default {
   'canvas.toolbar.cannotAddSibling': '无法添加同级节点',
   'canvas.toolbar.export': '导出',
   'canvas.toolbar.import': '导入',
-  'canvas.toolbar.importMg': '导入 .MG 文件',
+  'canvas.toolbar.importMg': '导入图示文件',
   'canvas.toolbar.importHanddrawn': '图片/手绘图',
   'canvas.toolbar.importHanddrawnInvalidType': '请选择 JPG、PNG 或 WebP 图片',
   'canvas.toolbar.importHanddrawnTooLarge': '图片过大，最大 10MB',

@@ -23,6 +23,7 @@ from services.features.mindmate_seminar.group_members import (
     list_group_member_ids,
     list_group_member_roles,
     list_member_acceptance,
+    list_member_joined_at,
     list_pending_seminar_invites,
     remove_group_member,
     repair_seminar_leader_roles,
@@ -50,6 +51,16 @@ from utils.auth import get_current_user
 from utils.db.session_open import system_rls_session
 
 router = APIRouter()
+
+
+def _group_member_sort_key(item: dict[str, object]) -> tuple[int, int, str, str]:
+    """Leader first, then join time, so the list matches the pinned brief."""
+    leader = 0 if item.get("is_leader") is True else 1
+    joined = item.get("joined_at")
+    stamp = joined if isinstance(joined, str) else ""
+    missing = 0 if stamp else 1
+    name = item.get("name")
+    return (leader, missing, stamp, name if isinstance(name, str) else "")
 
 
 class AddSeminarMembersRequest(BaseModel):
@@ -122,11 +133,13 @@ async def list_seminar_group_members(
     payload = page.model_dump(mode="json")
     items = []
     acceptance = await list_member_acceptance(session.id)
+    joined_at = await list_member_joined_at(session.id)
     for item in payload.get("items") or []:
         user_id = int(item.get("id") or 0)
         role = roles.get(user_id)
         if user_id == leader_id and normalize_seminar_role(role) != SEMINAR_ROLE_LEADER:
             role = SEMINAR_ROLE_LEADER
+        stamp = joined_at.get(user_id)
         items.append(
             {
                 **item,
@@ -135,8 +148,10 @@ async def list_seminar_group_members(
                 "is_owner": user_id == int(session.owner_user_id),
                 "is_leader": user_id == leader_id,
                 "pending": acceptance.get(user_id) is False,
+                "joined_at": stamp.isoformat() if stamp is not None else None,
             }
         )
+    items.sort(key=_group_member_sort_key)
     payload["items"] = items
     payload["closed"] = await seminar_room_is_closed(session.id, session.visibility)
     payload["visibility"] = session.visibility

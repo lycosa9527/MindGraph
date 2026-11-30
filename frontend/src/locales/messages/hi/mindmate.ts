@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'आपका हाइलाइट संदेश रद्द कर दिया गया है.',
   'mindmate.highlights.noticeCancelOther': '{name} के मुख्य आकर्षण रद्द कर दिए गए हैं।',
   'mindmate.highlights.cancelMine': 'समूह सार रद्द करें',
-  'mindmate.highlights.alreadySet': 'सार के रूप में स्थापित किया गया है',
   'mindmate.highlights.expand': 'बढ़ाना',
   'mindmate.home.memberOnline': 'ऑनलाइन',
   'mindmate.home.memberOffline': 'ऑफलाइन',

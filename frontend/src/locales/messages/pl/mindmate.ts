@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Twoja najważniejsza wiadomość została anulowana.',
   'mindmate.highlights.noticeCancelOther': 'Najważniejsze wydarzenia {name} zostały anulowane.',
   'mindmate.highlights.cancelMine': 'Anuluj esencję grupową',
-  'mindmate.highlights.alreadySet': 'Został określony jako esencja',
   'mindmate.highlights.expand': 'Zwiększać',
   'mindmate.home.memberOnline': 'w Internecie',
   'mindmate.home.memberOffline': 'Nieaktywny',

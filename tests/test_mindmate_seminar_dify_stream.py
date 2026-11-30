@@ -284,7 +284,8 @@ async def test_backup_failover_omits_main_conversation_and_notifies() -> None:
             conversation_id="conv-9",
         )
 
-    assert broadcasts[0] == {"type": "mindmate_failover"}
+    room_frames = [msg for msg in broadcasts if msg.get("type") != "mindmate_chain_of_thought"]
+    assert room_frames[0] == {"type": "mindmate_failover"}
     assert mock_client.stream_chat.call_args.kwargs["conversation_id"] is None
     assert mock_client.stream_chat.call_args.kwargs["inputs"]["mg_conversation_id"] == "conv-9"
     mgr.set_dify_conversation_id.assert_not_called()
@@ -525,9 +526,10 @@ async def test_error_frame_is_preceded_by_the_held_tail() -> None:
             conversation_id=None,
         )
 
-    assert [msg["type"] for msg in broadcasts] == ["ai_message_chunk", "ai_message_chunk", "error"]
-    assert [msg["content"] for msg in broadcasts[:2]] == ["课", "例"]
-    assert broadcasts[2]["code"] == "dify_error"
+    room_frames = [msg for msg in broadcasts if msg.get("type") != "mindmate_chain_of_thought"]
+    assert [msg["type"] for msg in room_frames] == ["ai_message_chunk", "ai_message_chunk", "error"]
+    assert [msg["content"] for msg in room_frames[:2]] == ["课", "例"]
+    assert room_frames[2]["code"] == "dify_error"
 
 
 @pytest.mark.asyncio

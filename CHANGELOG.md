@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [5.180.231] - 2026-11-25
+## [5.180.232] - 2026-11-30
 
 > **Seminar rooms read cited documents, keep the live roster on the brief, and show highlights and artifacts to every member.**
 
@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Artifacts** — Members who join later still load 产物, including diagrams that only have a canvas id.
 - **Document pane** — Opening a file no longer clips the right-hand 引用 / 下载 / 全屏 controls when the task rail and drawer are open.
 - **Highlights** — 群精华 cards stay a short preview; 展开 opens the full text in a centered dialog. Highlights persist across logins and are visible to every member. Migration `0176` adds `mindmate_seminar_highlights`.
-- **Brief roster** — Adding or changing 参与人员 during a live seminar rewrites the pinned 教研信息 people line from the live roster.
+- **Brief roster** — Adding or changing 参与人员 during a live seminar rewrites the pinned 教研信息 people line from the live roster, in the same order as the info card.
 
 ### Added
 
@@ -27,7 +27,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [`tests/test_mindmate_seminar_cited_files.py`](tests/test_mindmate_seminar_cited_files.py) loads cited bytes, extracts Word text, and builds Dify file handles.
 - [`tests/test_seminar_message.py`](tests/test_seminar_message.py) passes `[[sf:]]` ids into the MindMate turn.
 - [`frontend/tests/mindmateSeminarHome.spec.ts`](frontend/tests/mindmateSeminarHome.spec.ts) cites shelf files with the same token the backend loads.
-- [`frontend/tests/mindmateSeminarDocPane.spec.ts`](frontend/tests/mindmateSeminarDocPane.spec.ts), [`frontend/tests/mindmateSeminarHighlights.spec.ts`](frontend/tests/mindmateSeminarHighlights.spec.ts), and [`frontend/tests/mindmateSeminarGroup.spec.ts`](frontend/tests/mindmateSeminarGroup.spec.ts) cover the pane budget, highlight preview, and live roster people.
+- [`frontend/tests/mindmateSeminarDocPane.spec.ts`](frontend/tests/mindmateSeminarDocPane.spec.ts), [`frontend/tests/mindmateSeminarHighlights.spec.ts`](frontend/tests/mindmateSeminarHighlights.spec.ts), [`frontend/tests/mindmateSeminarGroup.spec.ts`](frontend/tests/mindmateSeminarGroup.spec.ts), [`frontend/tests/mindmateSeminarArtifacts.spec.ts`](frontend/tests/mindmateSeminarArtifacts.spec.ts), and [`frontend/tests/seminarFilePreview.spec.ts`](frontend/tests/seminarFilePreview.spec.ts) cover the pane budget, highlight preview, live roster, diagram artifacts, and Office text preview.
+
+## [5.180.231] - 2026-11-29
+
+> **The browser extension can clip a diagram, save a page video as one MP4, and turn a lesson recording into a teaching plan. The canvas also imports XMind, FreeMind, and EdrawMind files.**
+
+### Added
+
+- **Clip a diagram** — The extension Capture tab lets you hover an element on the page and send that image through the same reader as Image / hand-drawn import. The result is saved in the library and can be opened on the canvas. Extension **0.4.31**.
+- **Lesson from a video** — On a page that exposes a soundtrack, **导出视频教学设计** shows one step at a time (read, download with speed and percent, extract, upload, transcribe, write, save). The extension uploads audio only, up to 128 MB. The server transcribes with Qwen-Audio 3.1 and fills the teaching-design document with Qwen 3.8 Flash.
+- **Download one MP4** — The Download tab **下载 MP4** saves a single file. A small film is joined in the browser. A larger one is fetched with the page Referer, the picture and sound are joined on disk, and only the finished MP4 is written to the download folder.
+- **More diagram files** — Canvas import accepts XMind `.xmind`, FreeMind `.mm`, and EdrawMind `.emmx` alongside `.mg` and CmapTools `.cmap`.
+
+### Changed
+
+- **Teaching-design document** — Empty header cells, unused thinking-point rows, and unused 环节 blocks no longer keep the template’s sample text. The ABCD appendix is cleared. A model that returns a list for a text field is written as separate lines.
+- **CrowdSec baseline** — `data/crowdsec/blocklist_baseline.txt` is refreshed.
+
+### Tests
+
+- [`chrome-extension/test/video-probe.spec.js`](chrome-extension/test/video-probe.spec.js), [`chrome-extension/test/capture-geometry.spec.js`](chrome-extension/test/capture-geometry.spec.js)
+- [`tests/test_extension_video_lesson.py`](tests/test_extension_video_lesson.py), [`tests/test_extension_diagram_import.py`](tests/test_extension_diagram_import.py), [`tests/test_teaching_design_docx.py`](tests/test_teaching_design_docx.py)
+- [`frontend/tests/mindMapFileImport.spec.ts`](frontend/tests/mindMapFileImport.spec.ts) (also in the CI Vitest list)
 
 ## [5.180.230] - 2026-11-24
 
