@@ -450,6 +450,7 @@ declare module 'vue' {
     SchoolDashboardFeatureUsageTab: typeof import('./components/school/SchoolDashboardFeatureUsageTab.vue')['default']
     SchoolDashboardOrgPicker: typeof import('./components/school/SchoolDashboardOrgPicker.vue')['default']
     SchoolDashboardQuotaCard: typeof import('./components/school/SchoolDashboardQuotaCard.vue')['default']
+    SchoolDashboardSeminarsTab: typeof import('./components/school/SchoolDashboardSeminarsTab.vue')['default']
     SchoolDashboardUsersTab: typeof import('./components/school/SchoolDashboardUsersTab.vue')['default']
     SchoolFeatureUsageAccessSection: typeof import('./components/school/SchoolFeatureUsageAccessSection.vue')['default']
     SchoolFeatureUsageJudgementSection: typeof import('./components/school/SchoolFeatureUsageJudgementSection.vue')['default']

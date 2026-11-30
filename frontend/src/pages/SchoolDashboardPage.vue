@@ -26,6 +26,7 @@ import SchoolDashboardActivityTab from '@/components/school/SchoolDashboardActiv
 import SchoolDashboardFeatureUsageTab from '@/components/school/SchoolDashboardFeatureUsageTab.vue'
 import SchoolDashboardOrgPicker from '@/components/school/SchoolDashboardOrgPicker.vue'
 import SchoolDashboardQuotaCard from '@/components/school/SchoolDashboardQuotaCard.vue'
+import SchoolDashboardSeminarsTab from '@/components/school/SchoolDashboardSeminarsTab.vue'
 import SchoolDashboardUsersTab from '@/components/school/SchoolDashboardUsersTab.vue'
 import { swissGlassConfirm, useLanguage, useNotifications, usePublicSiteUrl } from '@/composables'
 import { useAdminAccess } from '@/composables/admin/useAdminAccess'
@@ -105,7 +106,11 @@ const {
 
 const canViewActivityTab = computed(() => can('tab.school_dashboard.activity.view'))
 const canViewFeatureUsageTab = computed(() => can('tab.school_dashboard.feature_usage.view'))
-const activeTab = ref<'overview' | 'tokens' | 'users' | 'activity' | 'feature_usage'>('overview')
+const canViewSeminarsTab = computed(() => can('tab.school_dashboard.seminars.view'))
+const canCloseSeminars = computed(() => canViewSeminarsTab.value && !isReadOnly.value)
+const activeTab = ref<'overview' | 'tokens' | 'users' | 'activity' | 'feature_usage' | 'seminars'>(
+  'overview'
+)
 
 function openOrgTrend(period: TokenTrendPeriod = 'week', service: TokenTrendService = null): void {
   const orgId = effectiveOrgId.value
@@ -210,6 +215,12 @@ watch(canViewFeatureUsageTab, (allowed) => {
   }
 })
 
+watch(canViewSeminarsTab, (allowed) => {
+  if (!allowed && activeTab.value === 'seminars') {
+    activeTab.value = 'overview'
+  }
+})
+
 watch(
   () => [authStore.adminCapabilitiesLoaded, authStore.user?.schoolId] as const,
   () => {
@@ -306,6 +317,14 @@ onMounted(async () => {
           >
             <template #label>
               <I18nText k="admin.schoolFeatureUsage.tab" />
+            </template>
+          </el-tab-pane>
+          <el-tab-pane
+            v-if="canViewSeminarsTab"
+            name="seminars"
+          >
+            <template #label>
+              <I18nText k="admin.schoolSeminars.tab" />
             </template>
           </el-tab-pane>
         </el-tabs>
@@ -537,6 +556,14 @@ onMounted(async () => {
           <SchoolDashboardFeatureUsageTab
             v-if="effectiveOrgId != null"
             :org-id="effectiveOrgId"
+          />
+        </template>
+
+        <template v-else-if="activeTab === 'seminars' && canViewSeminarsTab">
+          <SchoolDashboardSeminarsTab
+            v-if="effectiveOrgId != null"
+            :org-id="effectiveOrgId"
+            :can-close="canCloseSeminars"
           />
         </template>
       </template>

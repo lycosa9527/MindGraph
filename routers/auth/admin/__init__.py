@@ -30,6 +30,7 @@ from . import (
     roles,
     school_feature_usage,
     school_invitation,
+    school_seminars,
     school_user_activity,
     school_users,
     settings,
@@ -59,6 +60,7 @@ admin_router.include_router(school_invitation.router)
 admin_router.include_router(school_users.router)
 admin_router.include_router(school_user_activity.router)
 admin_router.include_router(school_feature_usage.router)
+admin_router.include_router(school_seminars.router)
 admin_router.include_router(settings.router)
 admin_router.include_router(stats.router)
 admin_router.include_router(showcase.router)

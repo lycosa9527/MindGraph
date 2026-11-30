@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from unittest.mock import patch
 
@@ -13,9 +14,11 @@ from services.features.mindmate_seminar.background_file_preview import (
     SeminarFilePreview,
     _ensure_preview_pdf_sync,
     _load_preview_bytes_sync,
+    _remember_preview_failure,
     preview_cache_path,
 )
 from services.showcase.covers.office_to_pdf import (
+    OfficePdfConversionError,
     build_office_pdf_convert_to,
     office_suffix_needs_pdf,
 )
@@ -200,6 +203,106 @@ def test_ensure_preview_pdf_sync_wraps_libreoffice_errors(
         pytest.raises(ValueError, match="preview_failed"),
     ):
         _ensure_preview_pdf_sync(source, "plan.docx", "2026/10/plan.docx")
+    assert not (tmp_path / "plan.docx.preview.failed").exists()
+
+
+def test_ensure_preview_pdf_sync_remembers_a_rejected_document(tmp_path: Path) -> None:
+    """The same bytes are not sent through LibreOffice again after soffice rejects them."""
+    source = tmp_path / "plan.docx"
+    source.write_bytes(b"PK fake")
+    with (
+        patch(
+            "services.features.mindmate_seminar.background_file_preview.convert_office_to_pdf",
+            side_effect=OfficePdfConversionError(
+                "LibreOffice PDF conversion failed for source.docx: corrupt",
+                document_rejected=True,
+            ),
+        ) as convert_mock,
+        patch(
+            "services.features.mindmate_seminar.background_file_preview.pull_preview_pdf_sync",
+            return_value=False,
+        ) as pull_mock,
+    ):
+        with pytest.raises(ValueError, match="preview_failed"):
+            _ensure_preview_pdf_sync(source, "plan.docx", "2026/10/plan.docx")
+        with pytest.raises(ValueError, match="preview_failed"):
+            _ensure_preview_pdf_sync(source, "plan.docx", "2026/10/plan.docx")
+
+    assert convert_mock.call_count == 1
+    assert pull_mock.call_count == 2
+    assert (tmp_path / "plan.docx.preview.failed").is_file()
+
+
+def test_ensure_preview_pdf_sync_retries_after_the_source_changes(tmp_path: Path) -> None:
+    """A new upload of the same name is converted again."""
+    source = tmp_path / "plan.docx"
+    source.write_bytes(b"PK fake")
+    produced = tmp_path / "made.pdf"
+    produced.write_bytes(b"%PDF-1.7 converted")
+    with (
+        patch(
+            "services.features.mindmate_seminar.background_file_preview.convert_office_to_pdf",
+            side_effect=[
+                OfficePdfConversionError(
+                    "LibreOffice produced no PDF for source.docx",
+                    document_rejected=True,
+                ),
+                produced,
+            ],
+        ) as convert_mock,
+        patch(
+            "services.features.mindmate_seminar.background_file_preview.pull_preview_pdf_sync",
+            return_value=False,
+        ),
+        patch(
+            "services.features.mindmate_seminar.background_file_preview.put_preview_pdf_sync",
+        ),
+        patch(
+            "services.features.mindmate_seminar.background_file_preview.mirror_cached_preview_pdf_sync",
+        ),
+    ):
+        with pytest.raises(ValueError, match="preview_failed"):
+            _ensure_preview_pdf_sync(source, "plan.docx", "2026/10/plan.docx")
+        source.write_bytes(b"PK replaced")
+        cached = _ensure_preview_pdf_sync(source, "plan.docx", "2026/10/plan.docx")
+
+    assert convert_mock.call_count == 2
+    assert cached.read_bytes() == b"%PDF-1.7 converted"
+    assert not (tmp_path / "plan.docx.preview.failed").exists()
+
+
+def test_stored_preview_clears_a_rejection_note(tmp_path: Path) -> None:
+    """A PDF that arrives in COS is served and the rejection note is dropped."""
+    source = tmp_path / "plan.docx"
+    source.write_bytes(b"PK fake")
+    cached = preview_cache_path(source)
+    cached.write_bytes(b"%PDF-1.7 old")
+    stamped = source.stat().st_mtime - 10
+    os.utime(cached, (stamped, stamped))
+    _remember_preview_failure(source)
+    marker = tmp_path / "plan.docx.preview.failed"
+
+    def _pull(_storage_key: str, dest: Path) -> bool:
+        dest.write_bytes(b"%PDF-1.7 stored")
+        return True
+
+    with (
+        patch(
+            "services.features.mindmate_seminar.background_file_preview.convert_office_to_pdf",
+        ) as convert_mock,
+        patch(
+            "services.features.mindmate_seminar.background_file_preview.pull_preview_pdf_sync",
+            side_effect=_pull,
+        ),
+        patch(
+            "services.features.mindmate_seminar.background_file_preview.mirror_cached_preview_pdf_sync",
+        ),
+    ):
+        result = _ensure_preview_pdf_sync(source, "plan.docx", "2026/10/plan.docx")
+
+    assert result.read_bytes() == b"%PDF-1.7 stored"
+    assert convert_mock.call_count == 0
+    assert not marker.exists()
 
 
 def test_load_preview_bytes_falls_back_to_docx_text(

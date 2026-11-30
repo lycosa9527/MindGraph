@@ -104,6 +104,9 @@ from utils.db.session_open import system_rls_session, user_rls_session
 
 logger = logging.getLogger(__name__)
 
+# Host End and a school-dashboard close both tell the room the seminar ended.
+_SESSION_ENDED_BY_ACTOR_REASONS = frozenset({"owner", "single_host", "school_admin"})
+
 
 class MindmateSeminarManager:
     """Orchestrates MindMate shared chatroom sessions."""
@@ -648,6 +651,8 @@ class MindmateSeminarManager:
                         reason,
                     )
                 if session.ended_at is not None:
+                    if reason == "school_admin":
+                        return True
                     if reason not in {"owner", "single_host"}:
                         return False
                     if session.owner_user_id == actor_user_id:
@@ -695,7 +700,7 @@ class MindmateSeminarManager:
 
         await broadcast_to_all(code, {"type": "session_closing"})
 
-        if reason in ("owner", "single_host"):
+        if reason in _SESSION_ENDED_BY_ACTOR_REASONS:
             await broadcast_to_all(code, {"type": "session_ended_shutdown"})
         else:
             await broadcast_to_all(code, {"type": "room_idle_shutdown"})

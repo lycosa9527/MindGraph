@@ -22,6 +22,7 @@ export type AdminCapability =
   | 'tab.school_dashboard.view'
   | 'tab.school_dashboard.activity.view'
   | 'tab.school_dashboard.feature_usage.view'
+  | 'tab.school_dashboard.seminars.view'
   | 'tab.users.view'
   | 'tab.users.edit'
   | 'tab.organizations.view'
@@ -83,6 +84,7 @@ const SUPERADMIN_CAPS: AdminCapability[] = [
   'tab.school_dashboard.view',
   'tab.school_dashboard.activity.view',
   'tab.school_dashboard.feature_usage.view',
+  'tab.school_dashboard.seminars.view',
   'tab.users.view',
   'tab.users.edit',
   'tab.organizations.view',
@@ -161,6 +163,7 @@ const SCHOOL_ADMIN_CAPS: AdminCapability[] = [
   // School manager: org-scoped member management + school dashboard.
   'panel.access',
   'tab.school_dashboard.view',
+  'tab.school_dashboard.seminars.view',
   'tab.users.view',
   'tab.users.edit',
   'tab.vod.view',

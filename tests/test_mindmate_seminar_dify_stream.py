@@ -20,11 +20,18 @@ from services.features.mindmate_seminar.dify_stream import stream_assistant_repl
 
 @pytest.fixture(autouse=True)
 def seminar_generation_session():
-    """Keep stream tests off Redis while asserting the library-owner registration."""
-    with patch(
-        "services.features.mindmate_seminar.dify_stream.register_generation_session",
-        new_callable=AsyncMock,
-    ) as register:
+    """Keep stream tests off Redis and the organization database."""
+    with (
+        patch(
+            "services.features.mindmate_seminar.dify_stream.register_generation_session",
+            new_callable=AsyncMock,
+        ) as register,
+        patch(
+            "services.features.mindmate_seminar.dify_stream.org_cache.get_by_id",
+            new_callable=AsyncMock,
+            return_value=None,
+        ),
+    ):
         yield register
 
 

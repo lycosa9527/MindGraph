@@ -28,6 +28,19 @@ _PDF_EXPORT_FILTER_OPTIONS: dict[str, dict[str, str]] = {
 }
 
 
+class OfficePdfConversionError(ValueError):
+    """LibreOffice could not produce a PDF.
+
+    ``document_rejected`` is set when soffice ran and this file failed.
+    A missing binary, a timeout, or a launch error leaves it false so the
+    same bytes are tried again.
+    """
+
+    def __init__(self, message: str, *, document_rejected: bool) -> None:
+        super().__init__(message)
+        self.document_rejected = document_rejected
+
+
 def office_suffix_needs_pdf(suffix: str) -> bool:
     """True when suffix must be converted via LibreOffice before rasterize."""
     return suffix.lower() in _OFFICE_SUFFIXES
@@ -57,17 +70,21 @@ def convert_office_to_pdf(source_path: Path, output_dir: Path) -> Path:
 
     Supports Writer (``.doc``/``.docx``), Impress (``.ppt``/``.pptx``), and
     Calc (``.xls``/``.xlsx``). Returns the produced PDF path or raises
-    ``ValueError``.
+    ``OfficePdfConversionError``.
     """
     soffice = resolve_soffice_path()
     if not soffice:
-        raise ValueError(
+        raise OfficePdfConversionError(
             "LibreOffice Writer+Impress+Calc is required for Office PDF preview. "
             "Install: sudo apt-get install -y libreoffice-writer libreoffice-impress "
-            "libreoffice-calc (or set LIBREOFFICE_PATH to soffice)."
+            "libreoffice-calc (or set LIBREOFFICE_PATH to soffice).",
+            document_rejected=False,
         )
     if not source_path.is_file():
-        raise ValueError(f"Office source not found: {source_path}")
+        raise OfficePdfConversionError(
+            f"Office source not found: {source_path}",
+            document_rejected=False,
+        )
 
     output_dir.mkdir(parents=True, exist_ok=True)
     profile_dir = output_dir / f"lo-profile-{uuid.uuid4().hex}"
@@ -111,14 +128,22 @@ def convert_office_to_pdf(source_path: Path, output_dir: Path) -> Path:
             env=soffice_env,
         )
     except subprocess.TimeoutExpired as exc:
-        raise ValueError(f"LibreOffice PDF conversion timed out for {source_path.name}") from exc
+        raise OfficePdfConversionError(
+            f"LibreOffice PDF conversion timed out for {source_path.name}",
+            document_rejected=False,
+        ) from exc
     except OSError as exc:
-        raise ValueError(f"Failed to launch LibreOffice: {exc}") from exc
+        raise OfficePdfConversionError(
+            f"Failed to launch LibreOffice: {exc}",
+            document_rejected=False,
+        ) from exc
 
     if completed.returncode != 0:
         stderr = (completed.stderr or completed.stdout or "").strip()
-        raise ValueError(
-            f"LibreOffice PDF conversion failed for {source_path.name}" + (f": {stderr[:400]}" if stderr else "")
+        detail = f": {stderr[:400]}" if stderr else ""
+        raise OfficePdfConversionError(
+            f"LibreOffice PDF conversion failed for {source_path.name}{detail}",
+            document_rejected=True,
         )
 
     expected = output_dir / f"{source_path.stem}.pdf"
@@ -130,5 +155,8 @@ def convert_office_to_pdf(source_path: Path, output_dir: Path) -> Path:
         reverse=True,
     )
     if not candidates:
-        raise ValueError(f"LibreOffice produced no PDF for {source_path.name}")
+        raise OfficePdfConversionError(
+            f"LibreOffice produced no PDF for {source_path.name}",
+            document_rejected=True,
+        )
     return candidates[0]

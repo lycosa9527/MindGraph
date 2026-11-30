@@ -63,6 +63,60 @@ async def test_stop_session_expired_uses_system_rls_not_owner_actor() -> None:
 
 
 @pytest.mark.asyncio
+async def test_stop_session_school_admin_ends_room_without_leader_check() -> None:
+    """A school-dashboard close ends the room even when the actor is not the host."""
+    mgr = MindmateSeminarManager()
+    session = MagicMock()
+    session.id = "sess-admin"
+    session.code = "ABC-DEF"
+    session.organization_id = 3
+    session.visibility = "organization"
+    session.ended_at = None
+    session.owner_user_id = 99
+
+    fake_sess = AsyncMock()
+    fake_result = MagicMock()
+    fake_result.scalar_one_or_none.return_value = session
+    fake_sess.execute = AsyncMock(return_value=fake_result)
+
+    system_ctx = AsyncMock()
+    system_ctx.__aenter__.return_value = fake_sess
+    system_ctx.__aexit__.return_value = None
+    broadcast = AsyncMock()
+    leader = AsyncMock()
+
+    with (
+        patch(
+            "services.features.mindmate_seminar.manager.system_rls_session",
+            return_value=system_ctx,
+        ),
+        patch(
+            "services.features.mindmate_seminar.manager.abort_dify_stream",
+            AsyncMock(),
+        ),
+        patch(
+            "services.features.mindmate_seminar.manager.get_async_redis",
+            return_value=None,
+        ),
+        patch(
+            "services.features.mindmate_seminar.manager.broadcast_to_all",
+            broadcast,
+        ),
+        patch(
+            "services.features.mindmate_seminar.manager.actor_is_seminar_leader",
+            leader,
+        ),
+    ):
+        ok = await mgr.stop_session("sess-admin", 7, reason="school_admin")
+
+    assert ok is True
+    leader.assert_not_awaited()
+    kinds = [call.args[1]["type"] for call in broadcast.await_args_list]
+    assert "session_ended_shutdown" in kinds
+    assert "room_idle_shutdown" not in kinds
+
+
+@pytest.mark.asyncio
 async def test_touch_activity_does_not_recreate_a_purged_room() -> None:
     """A disconnect after teardown must not write a new session hash or idle score."""
     mgr = MindmateSeminarManager()

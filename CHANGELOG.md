@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.233] - 2026-11-30
+
+> **School managers can see and end live seminars, and a missing Office preview no longer fills the error log.**
+
+### Added
+
+- **School seminars** — School managers and super admins get a Seminars tab on the school dashboard. It lists that school's live rooms and can end one. Ending a room uses the same shutdown as the host (socket close 4011). Another school's seminar is refused.
+
+### Changed
+
+- **Live seminar cap** — A school can keep 50 live school seminars at once (was 10). `MINDMATE_COLLAB_MAX_ORG_CONCURRENT_SESSIONS` still overrides that, from 1 to 100. Cross-school seminars do not count toward the cap.
+
+### Fixed
+
+- **Office preview miss** — Opening a seminar Word, PowerPoint, or Excel file checks for the preview PDF with HEAD. A missing object is no longer logged as a COS `NoSuchKey` error. Other expected missing-object bodies from the COS SDK are dropped as well. Real COS failures stay in the log.
+- **Rejected Office file** — When LibreOffice itself rejects a document, that failure is logged once with soffice's message and remembered for those exact bytes. Later opens use the extracted text and do not convert again until the file changes, a preview PDF is stored, or the 24-hour disk cleanup drops the note. A missing LibreOffice install, a timeout, or a launch failure is still retried.
+
+### Tests
+
+- [`tests/test_mindmate_seminar_school_dashboard.py`](tests/test_mindmate_seminar_school_dashboard.py) and [`tests/auth/test_school_seminars_http.py`](tests/auth/test_school_seminars_http.py) cover the school list, close, and who can open the tab.
+- [`tests/test_mindmate_seminar_org_limits.py`](tests/test_mindmate_seminar_org_limits.py) expects the cap of 50.
+- [`tests/test_mindmate_seminar_background_preview.py`](tests/test_mindmate_seminar_background_preview.py) and [`tests/test_cos_missing_object_log_filter.py`](tests/test_cos_missing_object_log_filter.py) cover a remembered rejection and a quiet missing-object log.
+- [`tests/test_mindmate_seminar_dify_stream.py`](tests/test_mindmate_seminar_dify_stream.py) stubs the organization lookup so the stream tests do not open Postgres.
+
 ## [5.180.232] - 2026-11-30
 
 > **Seminar rooms read cited documents, keep the live roster on the brief, and show highlights and artifacts to every member.**

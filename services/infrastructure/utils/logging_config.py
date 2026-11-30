@@ -459,6 +459,40 @@ class CancelledErrorFilter(logging.Filter):
         return True
 
 
+class CosMissingObjectLogFilter(logging.Filter):
+    """Drop missing-object bodies the COS SDK logs at ERROR.
+
+    HEAD 404 is a warning. GET and DELETE 404 pass the XML body to
+    ``logger.error`` before raising. Callers already treat NoSuchKey and
+    NoSuchResource as a normal cache miss.
+    """
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        """Keep every COS record except an expected missing object."""
+        message = record.getMessage()
+        if "NoSuchKey" in message or "NoSuchResource" in message:
+            return False
+        return True
+
+
+def _configure_qcloud_loggers(http_debug_enabled: bool) -> None:
+    """Keep COS SDK logs quiet unless storage debugging is explicitly on."""
+    cos_debug_enabled = os.getenv("COS_DEBUG", "").lower() in ("1", "true", "yes")
+    cos_debug = http_debug_enabled or cos_debug_enabled
+    qcloud_level = logging.DEBUG if cos_debug else logging.ERROR
+    urllib3_level = logging.DEBUG if cos_debug else logging.WARNING
+    for qcloud_name in ("qcloud_cos", "qcloud_cos.cos_client", "qcloud_cos.cos_auth"):
+        qcloud_logger = logging.getLogger(qcloud_name)
+        qcloud_logger.setLevel(qcloud_level)
+        if cos_debug:
+            continue
+        if any(isinstance(item, CosMissingObjectLogFilter) for item in qcloud_logger.filters):
+            continue
+        qcloud_logger.addFilter(CosMissingObjectLogFilter())
+    logging.getLogger("urllib3").setLevel(urllib3_level)
+    logging.getLogger("urllib3.connectionpool").setLevel(urllib3_level)
+
+
 _OPENAI_REFORMATTED_ATTR = "openai_reformatted"
 
 
@@ -696,18 +730,8 @@ def setup_logging():
     logging.getLogger("uvicorn.protocols.websockets").setLevel(logging.INFO)
 
     # COS SDK DEBUG logs Authorization / q-ak / sign_key. urllib3 DEBUG is noisy.
-    # Default the SDK to ERROR: a missing object is a HEAD 404 that the SDK logs
-    # at warning before raising, and this process logs real COS failures itself.
     # Opt in with COS_DEBUG=1 (or HTTP_DEBUG=1) when troubleshooting storage.
-    cos_debug_enabled = os.getenv("COS_DEBUG", "").lower() in ("1", "true", "yes")
-    cos_debug = http_debug_enabled or cos_debug_enabled
-    qcloud_level = logging.DEBUG if cos_debug else logging.ERROR
-    urllib3_level = logging.DEBUG if cos_debug else logging.WARNING
-    logging.getLogger("qcloud_cos").setLevel(qcloud_level)
-    logging.getLogger("qcloud_cos.cos_client").setLevel(qcloud_level)
-    logging.getLogger("qcloud_cos.cos_auth").setLevel(qcloud_level)
-    logging.getLogger("urllib3").setLevel(urllib3_level)
-    logging.getLogger("urllib3.connectionpool").setLevel(urllib3_level)
+    _configure_qcloud_loggers(http_debug_enabled)
 
     # Enable OpenAI SDK logging for HTTP request/response visibility
     # This provides detailed logs for Doubao API calls

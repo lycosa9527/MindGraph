@@ -53,6 +53,8 @@ export const adminKeys = {
     [...adminKeys.all, 'school-user-activity', organizationId, year] as const,
   schoolFeatureUsage: (organizationId: number, year: number) =>
     [...adminKeys.all, 'school-feature-usage', organizationId, year] as const,
+  schoolSeminars: (organizationId: number) =>
+    [...adminKeys.all, 'school-seminars', organizationId] as const,
 
   apiKeys: () => [...adminKeys.all, 'api-keys'] as const,
 

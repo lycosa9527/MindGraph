@@ -37,14 +37,14 @@ def test_compute_expires_at_for_ten_hours() -> None:
     assert expires == datetime(2026, 7, 5, 18, 0)
 
 
-def test_org_concurrent_cap_default_is_ten() -> None:
-    """Each organization may host at most ten live org-visible rooms."""
-    assert MINDMATE_COLLAB_MAX_ORG_CONCURRENT_SESSIONS == 10
+def test_org_concurrent_cap_default_is_fifty() -> None:
+    """Each organization may host at most fifty live org-visible rooms."""
+    assert MINDMATE_COLLAB_MAX_ORG_CONCURRENT_SESSIONS == 50
 
 
 @pytest.mark.asyncio
 async def test_start_session_rejects_when_org_room_cap_reached() -> None:
-    """start_session returns an error when the org already has ten live rooms."""
+    """start_session returns an error when the org is already at the live-room cap."""
     mgr = MindmateSeminarManager()
     user = MagicMock()
     user.organization_id = 99
@@ -93,5 +93,5 @@ async def test_start_session_rejects_when_org_room_cap_reached() -> None:
 
     assert payload is None
     assert error is not None
-    assert "10" in error
+    assert str(MINDMATE_COLLAB_MAX_ORG_CONCURRENT_SESSIONS) in error
     assert "concurrent seminar rooms" in error

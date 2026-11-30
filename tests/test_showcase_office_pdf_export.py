@@ -9,6 +9,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from services.showcase.covers.office_to_pdf import (
+    OfficePdfConversionError,
     build_office_pdf_convert_to,
     convert_office_to_pdf,
     office_suffix_needs_pdf,
@@ -93,3 +94,38 @@ def test_convert_office_to_pdf_passes_filter_token(tmp_path: Path) -> None:
     convert_arg = cmd[cmd.index("--convert-to") + 1]
     assert convert_arg == build_office_pdf_convert_to(".docx")
     assert run_mock.call_args.kwargs["env"]["FONTCONFIG_FILE"] == "/tmp/fonts.conf"
+
+
+def test_convert_office_to_pdf_marks_a_rejected_document(tmp_path: Path) -> None:
+    """A non-zero soffice exit is a property of this file, not a transient fault."""
+    source = tmp_path / "lesson.docx"
+    source.write_bytes(b"PK fake")
+    out_dir = tmp_path / "out"
+    out_dir.mkdir()
+    completed = MagicMock()
+    completed.returncode = 1
+    completed.stderr = "source file could not be loaded"
+    completed.stdout = ""
+
+    with (
+        patch(
+            "services.showcase.covers.office_to_pdf.resolve_soffice_path",
+            return_value="/usr/bin/soffice",
+        ),
+        patch(
+            "services.showcase.covers.office_to_pdf.ensure_office_preview_fonts_ready",
+            return_value={},
+        ),
+        patch(
+            "services.showcase.covers.office_to_pdf.office_preview_fontconfig_env",
+            return_value={"PATH": "/usr/bin"},
+        ),
+        patch(
+            "services.showcase.covers.office_to_pdf.subprocess.run",
+            return_value=completed,
+        ),
+        pytest.raises(OfficePdfConversionError, match="could not be loaded") as raised,
+    ):
+        convert_office_to_pdf(source, out_dir)
+
+    assert raised.value.document_rejected is True

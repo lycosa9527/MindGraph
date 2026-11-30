@@ -1,8 +1,10 @@
 """On-demand PDF preview for seminar shared files (LibreOffice for Office).
 
-Native PDF is served as-is. Office documents are converted once. When COS is
-on, the source and the preview PDF stay in the bucket, and local working
-copies are removed after the response bytes are in memory.
+Native PDF is served as-is. Office documents are converted once. A file that
+LibreOffice rejects is remembered until disk cleanup or until a preview PDF
+is stored, so the next open uses extracted text without launching soffice
+again. When COS is on, the source and the preview PDF stay in the bucket,
+and local working copies are removed after the response bytes are in memory.
 
 When LibreOffice is missing, OOXML files fall back to extracted text so the
 room can still open Word / PowerPoint / Excel.
@@ -15,6 +17,7 @@ Proprietary License
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import logging
 import shutil
 from dataclasses import dataclass
@@ -33,10 +36,15 @@ from services.features.mindmate_seminar.seminar_file_storage import (
     put_preview_pdf_sync,
     read_seminar_bytes_sync,
     release_seminar_preview_cache_sync,
+    seminar_preview_failure_marker,
     seminar_preview_scratch_path,
     seminar_preview_work_dir,
 )
-from services.showcase.covers.office_to_pdf import convert_office_to_pdf, office_suffix_needs_pdf
+from services.showcase.covers.office_to_pdf import (
+    OfficePdfConversionError,
+    convert_office_to_pdf,
+    office_suffix_needs_pdf,
+)
 from utils.db.session_open import system_rls_session
 
 logger = logging.getLogger(__name__)
@@ -84,23 +92,54 @@ def _store_preview_pdf(storage_key: str, cached: Path) -> None:
         logger.warning("[SeminarFiles] preview COS put failed key=%s err=%s", storage_key, exc)
 
 
-def _ensure_preview_pdf_sync(source: Path, filename: str, storage_key: str) -> Path:
-    """Return a readable PDF for ``source``, converting Office when needed."""
-    suffix = Path(filename).suffix.lower() or source.suffix.lower()
-    if suffix == ".pdf":
-        if not source.is_file():
-            raise ValueError("preview_missing")
-        return source
-    if not office_suffix_needs_pdf(suffix):
-        raise ValueError("preview_unsupported")
-    if not source.is_file():
-        raise ValueError("preview_missing")
-    cached = preview_cache_path(source)
-    if cached.is_file() and cached.stat().st_mtime >= source.stat().st_mtime:
-        mirror_cached_preview_pdf_sync(storage_key, cached)
-        return cached
-    if pull_preview_pdf_sync(storage_key, cached) and cached.is_file():
-        return cached
+def _source_digest(source: Path) -> str:
+    """Content hash used to tell a new upload from a file that already failed."""
+    digest = hashlib.sha256()
+    with source.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _forget_preview_failure(source: Path) -> None:
+    """Drop a rejection note once a PDF exists for this source."""
+    seminar_preview_failure_marker(source).unlink(missing_ok=True)
+
+
+def _preview_failure_cached(source: Path) -> bool:
+    """True when this exact source already failed PDF conversion."""
+    marker = seminar_preview_failure_marker(source)
+    if not marker.is_file():
+        return False
+    try:
+        recorded = marker.read_text(encoding="utf-8").strip()
+    except OSError:
+        return False
+    if recorded != _source_digest(source):
+        marker.unlink(missing_ok=True)
+        return False
+    return True
+
+
+def _remember_rejected_document(source: Path, exc: BaseException) -> None:
+    """Remember a file soffice itself rejected. Transient faults stay retryable."""
+    if not isinstance(exc, OfficePdfConversionError):
+        return
+    if exc.document_rejected:
+        _remember_preview_failure(source)
+
+
+def _remember_preview_failure(source: Path) -> None:
+    """Remember a document-level conversion failure until disk cleanup."""
+    marker = seminar_preview_failure_marker(source)
+    try:
+        marker.write_text(_source_digest(source), encoding="utf-8")
+    except OSError as exc:
+        logger.debug("[SeminarFiles] preview failure marker skipped file=%s err=%s", source.name, exc)
+
+
+def _convert_preview_pdf(source: Path, filename: str, cached: Path, suffix: str) -> None:
+    """Run LibreOffice once and replace ``cached`` with the produced PDF."""
     work = seminar_preview_work_dir(source)
     if work.exists():
         shutil.rmtree(work, ignore_errors=True)
@@ -115,9 +154,46 @@ def _ensure_preview_pdf_sync(source: Path, filename: str, storage_key: str) -> P
         tmp.replace(cached)
     except (OSError, RuntimeError, ValueError) as exc:
         tmp.unlink(missing_ok=True)
+        _remember_rejected_document(source, exc)
+        logger.warning("[SeminarFiles] preview convert failed file=%s err=%s", filename, exc)
         raise ValueError("preview_failed") from exc
     finally:
         shutil.rmtree(work, ignore_errors=True)
+
+
+def _adopt_stored_preview(storage_key: str, source: Path, cached: Path) -> bool:
+    """Use a preview PDF already stored in COS and drop any rejection note."""
+    if not pull_preview_pdf_sync(storage_key, cached) or not cached.is_file():
+        return False
+    _forget_preview_failure(source)
+    return True
+
+
+def _ensure_preview_pdf_sync(source: Path, filename: str, storage_key: str) -> Path:
+    """Return a readable PDF for ``source``, converting Office when needed."""
+    suffix = Path(filename).suffix.lower() or source.suffix.lower()
+    if suffix == ".pdf":
+        if not source.is_file():
+            raise ValueError("preview_missing")
+        return source
+    if not office_suffix_needs_pdf(suffix):
+        raise ValueError("preview_unsupported")
+    if not source.is_file():
+        raise ValueError("preview_missing")
+    cached = preview_cache_path(source)
+    if cached.is_file() and cached.stat().st_mtime >= source.stat().st_mtime:
+        _forget_preview_failure(source)
+        mirror_cached_preview_pdf_sync(storage_key, cached)
+        return cached
+    if _preview_failure_cached(source):
+        if _adopt_stored_preview(storage_key, source, cached):
+            return cached
+        logger.debug("[SeminarFiles] preview convert skipped; prior failure file=%s", filename)
+        raise ValueError("preview_failed")
+    if _adopt_stored_preview(storage_key, source, cached):
+        return cached
+    _convert_preview_pdf(source, filename, cached, suffix)
+    _forget_preview_failure(source)
     logger.info("[SeminarFiles] preview_ready file=%s pdf=%s", filename, cached.name)
     _store_preview_pdf(storage_key, cached)
     return cached

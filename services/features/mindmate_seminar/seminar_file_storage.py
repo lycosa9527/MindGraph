@@ -36,6 +36,7 @@ from services.utils.tencent_cos_client import (
 logger = logging.getLogger(__name__)
 
 _PREVIEW_SUFFIX = ".preview.pdf"
+_PREVIEW_FAIL_SUFFIX = ".preview.failed"
 _SCRATCH_TMP_SUFFIX = ".pdf.tmp"
 _WORK_DIR_PREFIX = ".preview-work-"
 _LOG = "[Seminar/COS]"
@@ -180,12 +181,20 @@ def put_preview_pdf_sync(storage_key: str, data: bytes) -> None:
 
 
 def pull_preview_pdf_sync(storage_key: str, dest: Path) -> bool:
-    """Download a converted preview PDF from COS onto ``dest``."""
+    """Download a converted preview PDF from COS onto ``dest``.
+
+    A missing preview is a normal cache miss. HEAD it first so the SDK does
+    not log the GET 404 body.
+    """
     logical = preview_object_key(storage_key)
     if logical is None or not cos_seminar_enabled():
         return False
+    full_key = full_seminar_cos_key(logical)
+    if not object_exists(full_key):
+        logger.debug("%s preview pdf missing key=%s", _LOG, logical)
+        return False
     data = get_object_bytes(
-        full_seminar_cos_key(logical),
+        full_key,
         max_retries=1,
         log_prefix=_LOG,
     )
@@ -225,6 +234,11 @@ def seminar_preview_work_dir(source: Path) -> Path:
     return source.parent / f"{_WORK_DIR_PREFIX}{source.stem}"
 
 
+def seminar_preview_failure_marker(source: Path) -> Path:
+    """Local note that this exact source could not be converted to PDF."""
+    return source.with_name(f"{source.name}{_PREVIEW_FAIL_SUFFIX}")
+
+
 def seminar_preview_scratch_path(pdf_path: Path) -> Path:
     """Atomic-replace temp written next to a preview PDF."""
     return pdf_path.with_suffix(_SCRATCH_TMP_SUFFIX)
@@ -254,8 +268,9 @@ def cleanup_seminar_disk_cache(
 ) -> int:
     """Remove seminar working copies that COS already holds, plus old preview scratch.
 
-    Preview PDFs and LibreOffice work dirs are regenerable. The uploaded bytes
-    stay on disk when COS is off or the object is not in the bucket yet.
+    Preview PDFs, conversion-failure notes, and LibreOffice work dirs are
+    regenerable. The uploaded bytes stay on disk when COS is off or the object
+    is not in the bucket yet.
     """
     if not static_root.is_dir():
         return 0
@@ -283,6 +298,10 @@ def cleanup_seminar_disk_cache(
         if not path.is_file() or not _expired(path, now, max_age_seconds):
             continue
         if path.name.endswith(_SCRATCH_TMP_SUFFIX):
+            path.unlink(missing_ok=True)
+            removed += 1
+            continue
+        if path.name.endswith(_PREVIEW_FAIL_SUFFIX):
             path.unlink(missing_ok=True)
             removed += 1
             continue
@@ -320,6 +339,9 @@ def delete_seminar_bytes_sync(storage_key: str, static_root: Path) -> None:
         preview = path.with_name(f"{path.name}{_PREVIEW_SUFFIX}")
         if preview.is_file():
             preview.unlink(missing_ok=True)
+        marker = seminar_preview_failure_marker(path)
+        if marker.is_file():
+            marker.unlink(missing_ok=True)
     logical = _cos_logical_key(storage_key)
     if logical is None or not cos_seminar_enabled():
         return

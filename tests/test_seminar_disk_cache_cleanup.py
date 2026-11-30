@@ -130,6 +130,46 @@ def test_release_keeps_the_only_copy_when_cos_misses_it(
     assert not work.exists()
 
 
+def test_cleanup_drops_expired_conversion_failure_notes(tmp_path: Path) -> None:
+    """A remembered soffice rejection expires so a later open can try again."""
+    expired = tmp_path / "2026" / "10" / "notes.docx.preview.failed"
+    fresh = tmp_path / "2026" / "10" / "fresh.docx.preview.failed"
+    _touch(expired, age_seconds=200_000, body=b"abc")
+    _touch(fresh, age_seconds=60, body=b"abc")
+
+    removed = cleanup_seminar_disk_cache(tmp_path, max_age_seconds=86_400)
+
+    assert removed == 1
+    assert not expired.exists()
+    assert fresh.is_file()
+
+
+def test_release_keeps_a_conversion_failure_note(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    """Dropping the local source must not forget that this file failed conversion."""
+    source = tmp_path / "plan.docx"
+    preview = tmp_path / "plan.docx.preview.pdf"
+    marker = tmp_path / "plan.docx.preview.failed"
+    source.write_bytes(b"docx")
+    preview.write_bytes(b"%PDF")
+    marker.write_text("abc", encoding="utf-8")
+    monkeypatch.setattr(
+        "services.features.mindmate_seminar.seminar_file_storage.cos_seminar_enabled",
+        lambda: True,
+    )
+    monkeypatch.setattr(
+        "services.features.mindmate_seminar.seminar_file_storage._cos_has_logical_key",
+        lambda key: key in {"2026/10/plan.docx", "2026/10/plan.docx.preview.pdf"},
+    )
+
+    release_seminar_preview_cache_sync("2026/10/plan.docx", source, preview)
+
+    assert not source.exists()
+    assert marker.is_file()
+
+
 def test_cleanup_keeps_uploads_when_cos_is_off(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """COS off means the disk file is the only copy."""
     upload = tmp_path / "2026" / "10" / "notes.docx"

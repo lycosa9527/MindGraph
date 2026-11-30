@@ -19,6 +19,7 @@ from services.features.mindmate_seminar.message_files import (
 from services.features.mindmate_seminar.seminar_file_storage import (
     delete_seminar_bytes_sync,
     mirror_local_seminar_file_sync,
+    pull_preview_pdf_sync,
     put_preview_pdf_sync,
     put_seminar_bytes_sync,
     read_seminar_bytes_sync,
@@ -234,6 +235,33 @@ def test_cos_read_returns_object_bytes() -> None:
     fetch.assert_called_once()
 
 
+def test_pull_preview_skips_get_when_the_pdf_is_absent(tmp_path: Path) -> None:
+    """A missing preview is a HEAD miss, so the SDK never logs a GET 404 body."""
+    dest = tmp_path / "notes.docx.preview.pdf"
+    with (
+        patch(
+            "services.features.mindmate_seminar.seminar_file_storage.cos_seminar_enabled",
+            return_value=True,
+        ),
+        patch(
+            "services.features.mindmate_seminar.seminar_file_storage.object_exists",
+            return_value=False,
+        ) as head,
+        patch(
+            "services.features.mindmate_seminar.seminar_file_storage.get_object_bytes",
+        ) as fetch,
+        patch(
+            "services.features.mindmate_seminar.seminar_file_storage.full_seminar_cos_key",
+            side_effect=lambda key: f"dev/mindmate/{key}",
+        ),
+    ):
+        found = pull_preview_pdf_sync("2026/10/notes.docx", dest)
+    assert found is False
+    head.assert_called_once()
+    fetch.assert_not_called()
+    assert not dest.exists()
+
+
 def test_delete_removes_local_copy_and_cos_objects(tmp_path: Path) -> None:
     """Delete drops the local file, its preview PDF, and both COS objects."""
     stored = "2026/10/ab_notes.docx"
@@ -242,6 +270,8 @@ def test_delete_removes_local_copy_and_cos_objects(tmp_path: Path) -> None:
     target.write_bytes(b"doc")
     preview = target.with_name(f"{target.name}.preview.pdf")
     preview.write_bytes(b"pdf")
+    marker = target.with_name(f"{target.name}.preview.failed")
+    marker.write_text("abc", encoding="utf-8")
     with (
         patch(
             "services.features.mindmate_seminar.seminar_file_storage.cos_seminar_enabled",
@@ -258,6 +288,7 @@ def test_delete_removes_local_copy_and_cos_objects(tmp_path: Path) -> None:
         delete_seminar_bytes_sync(stored, tmp_path)
     assert not target.exists()
     assert not preview.exists()
+    assert not marker.exists()
     assert remove.call_count == 2
 
 
