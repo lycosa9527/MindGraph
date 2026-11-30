@@ -140,37 +140,54 @@ export function useMindmateSeminar(
   let streamingAssistant: MindmateSeminarMessage | null = null
   let pendingFinish: { aborted?: boolean; messageId?: number; createdAt?: string } | null = null
 
+  function commitStreamingAssistant(next: MindmateSeminarMessage): void {
+    const previous = streamingAssistant
+    streamingAssistant = next
+    if (!previous) {
+      messages.value = [...messages.value, next]
+      return
+    }
+    let found = false
+    const updated = messages.value.map((row) => {
+      if (row !== previous) {
+        return row
+      }
+      found = true
+      return next
+    })
+    messages.value = found ? updated : [...updated, next]
+  }
+
   function finishTypedAssistant(): void {
     const finish = pendingFinish
     pendingFinish = null
-    if (!streamingAssistant) {
+    const current = streamingAssistant
+    if (!current) {
       isStreaming.value = false
       return
     }
-    streamingAssistant.streaming = false
-    if (finish?.messageId != null) {
-      streamingAssistant.id = finish.messageId
-    }
-    if (finish?.createdAt) {
-      streamingAssistant.created_at = finish.createdAt
-    }
-    if (finish?.aborted) {
-      streamingAssistant.content += `\n\n_${t('mindmate.collabStreamAborted')}_`
-    }
+    const content = finish?.aborted
+      ? `${current.content}\n\n_${t('mindmate.collabStreamAborted')}_`
+      : current.content
+    commitStreamingAssistant({
+      ...current,
+      content,
+      streaming: false,
+      id: finish?.messageId ?? current.id,
+      created_at: finish?.createdAt || current.created_at,
+    })
     streamingAssistant = null
-    messages.value = [...messages.value]
     isStreaming.value = false
   }
 
   const typewriter = createSeminarTypewriter({
     onPaint: (visible) => {
-      if (!streamingAssistant) {
-        streamingAssistant = { role: 'assistant', content: visible, streaming: true }
-        messages.value = [...messages.value, streamingAssistant]
-      } else {
-        streamingAssistant.content = visible
-        messages.value = [...messages.value]
-      }
+      const current = streamingAssistant
+      commitStreamingAssistant(
+        current
+          ? { ...current, content: visible, streaming: true }
+          : { role: 'assistant', content: visible, streaming: true }
+      )
       isStreaming.value = true
     },
     onDone: finishTypedAssistant,
@@ -179,8 +196,23 @@ export function useMindmateSeminar(
   function clearStreamingAssistant(): void {
     typewriter.reset()
     pendingFinish = null
+    const current = streamingAssistant
     streamingAssistant = null
     isStreaming.value = false
+    if (!current?.streaming) {
+      return
+    }
+    let found = false
+    const updated = messages.value.map((row) => {
+      if (row !== current) {
+        return row
+      }
+      found = true
+      return { ...row, streaming: false }
+    })
+    if (found) {
+      messages.value = updated
+    }
   }
   let pendingReconnectFailedNotify = false
   let lastOptimisticSendContent: string | null = null

@@ -3,11 +3,15 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from unittest.mock import AsyncMock, MagicMock, patch
+
+import pytest
 
 from models.domain.mindmate_seminar import MindmateSeminarMessage
 from services.features.mindmate_seminar.message_history import (
     normalize_seed_messages,
     page_history_probe,
+    persist_seed_messages,
     serialize_message_row,
 )
 
@@ -54,6 +58,37 @@ def test_normalize_seed_messages_rejects_invalid_role() -> None:
     )
     assert normalized is None
     assert error == "Invalid seed message role"
+
+
+@pytest.mark.asyncio
+async def test_persist_seed_messages_uses_system_mode() -> None:
+    """Copied MindMate lines, including assistant rows, are written in system mode."""
+    fake_db = MagicMock()
+    fake_db.commit = AsyncMock()
+    system_ctx = AsyncMock()
+    system_ctx.__aenter__.return_value = fake_db
+    system_ctx.__aexit__.return_value = None
+
+    with patch(
+        "services.features.mindmate_seminar.message_history.system_rls_session",
+        return_value=system_ctx,
+    ) as system_rls:
+        saved = await persist_seed_messages(
+            "session-1",
+            [
+                {"role": "user", "content": "Hello", "sender_user_id": 42},
+                {"role": "assistant", "content": "Hi", "sender_user_id": None},
+            ],
+        )
+
+    assert saved == 2
+    system_rls.assert_called_once_with()
+    fake_db.commit.assert_awaited_once()
+    rows = [call.args[0] for call in fake_db.add.call_args_list]
+    assert [row.role for row in rows] == ["user", "assistant"]
+    assert rows[0].sender_user_id == 42
+    assert rows[1].sender_user_id is None
+    assert rows[0].session_id == "session-1"
 
 
 def test_serialize_message_row_includes_username_for_user_messages() -> None:

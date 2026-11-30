@@ -20,6 +20,7 @@ from services.features.mindmate_seminar.config import (
     MINDMATE_COLLAB_MAX_CHAT_CONTENT_CHARS,
     MINDMATE_COLLAB_SNAPSHOT_MESSAGE_LIMIT,
 )
+from utils.db.session_open import system_rls_session
 
 _VALID_SEED_ROLES = frozenset({"user", "assistant"})
 
@@ -278,23 +279,27 @@ def catchup_frames(
 
 
 async def persist_seed_messages(
-    db: AsyncSession,
     session_id: str,
     messages: Sequence[Dict[str, Any]],
 ) -> int:
-    """Insert seed messages for a newly created session; return count saved."""
+    """Copy a committed room's opening thread; return how many rows were saved.
+
+    Assistant lines have no sender. Live replies already insert those through
+    system mode, because a teacher session may only store rows that teacher sent.
+    """
     if not messages:
         return 0
     now = datetime.now(tz=UTC)
-    for item in messages:
-        db.add(
-            MindmateSeminarMessage(
-                session_id=session_id,
-                role=str(item["role"]),
-                content=str(item["content"]),
-                sender_user_id=item.get("sender_user_id"),
-                created_at=now,
-            ),
-        )
-    await db.commit()
+    async with system_rls_session() as db:
+        for item in messages:
+            db.add(
+                MindmateSeminarMessage(
+                    session_id=session_id,
+                    role=str(item["role"]),
+                    content=str(item["content"]),
+                    sender_user_id=item.get("sender_user_id"),
+                    created_at=now,
+                ),
+            )
+        await db.commit()
     return len(messages)

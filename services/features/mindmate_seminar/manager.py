@@ -171,6 +171,10 @@ class MindmateSeminarManager:
             return None, "Please retry starting the room"
 
         try:
+            normalized_seed, seed_error = normalize_seed_messages(seed_messages or [], user_id)
+            if seed_error:
+                return None, seed_error
+
             async with user_rls_session(user_id) as db:
                 user = (await db.execute(select(User).where(User.id == user_id))).scalar_one_or_none()
                 if not user:
@@ -230,11 +234,8 @@ class MindmateSeminarManager:
                     logger.warning("[MindmateSeminar] room code allocation failed owner=%s", user_id)
                     return None, "Could not allocate room code"
 
-                normalized_seed, seed_error = normalize_seed_messages(seed_messages or [], user_id)
-                if seed_error:
-                    return None, seed_error
-                if normalized_seed:
-                    await persist_seed_messages(db, session_id, normalized_seed)
+            if normalized_seed:
+                await persist_seed_messages(session_id, normalized_seed)
 
             # Public rooms are always a closed group. School colleagues are
             # accepted immediately; teachers outside the host school stay pending.

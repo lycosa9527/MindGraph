@@ -7,6 +7,7 @@ from utils.db_rls.functions_sql import (
 from utils.db_rls.policy_builder import (
     DIRECT_MESSAGE_EXPR,
     MINDMATE_COLLAB_LEGACY_MESSAGE_EXPR,
+    MINDMATE_COLLAB_MESSAGE_CHECK,
     MINDMATE_COLLAB_MESSAGE_EXPR,
     USERS_EXPR,
 )
@@ -39,6 +40,14 @@ def test_seminar_policies_use_the_visibility_function() -> None:
     assert MINDMATE_COLLAB_MESSAGE_EXPR == ("rls_is_system_mode() OR rls_seminar_session_visible(session_id)")
     assert "mindmate_collab_sessions" in MINDMATE_COLLAB_LEGACY_MESSAGE_EXPR
     assert "rls_seminar_session_visible" not in MINDMATE_COLLAB_LEGACY_MESSAGE_EXPR
+
+
+def test_seminar_message_check_requires_the_current_sender() -> None:
+    """A teacher session may insert only rows that teacher sent."""
+    assert MINDMATE_COLLAB_MESSAGE_CHECK == (
+        "rls_is_system_mode() OR rls_platform_admin_only() "
+        "OR (sender_user_id = rls_current_user_id() AND rls_seminar_session_visible(session_id))"
+    )
 
 
 def _function_sql(name: str) -> str:

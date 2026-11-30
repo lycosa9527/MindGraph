@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.234] - 2026-11-30
+
+> **Seminar answers appear as the model sends them, a copied room keeps MindMate's earlier replies, and a Redis timeout no longer holds a database transaction open.**
+
+### Changed
+
+- **Seminar answers** — MindMate's reply shows each chunk as it arrives. When the stream ends, the saved reply replaces a partial or gapped transcript. Text that already continues past a shorter end frame stays on screen. Each update replaces the live row, so the transcript refreshes when a chunk arrives, the reply finishes, or the stream is cleared.
+
+### Fixed
+
+- **Copied seminar thread** — Starting a room from an earlier conversation saves MindMate's replies with the teacher's messages. Assistant lines have no sender, and a teacher session may only store rows that teacher sent, so the copy is written in system mode after the room is created.
+- **Cache while Redis is down** — Loading a user or an organization closes the database session before the Redis write. A connect timeout no longer sits inside an open transaction and trips `idle_in_transaction_session_timeout`.
+- **Blocklist meta** — Reading the local AbuseIPDB or CrowdSec merge note treats a Redis error as a miss.
+
+### Tests
+
+- [`frontend/tests/mindmateSeminarTypewriter.spec.ts`](frontend/tests/mindmateSeminarTypewriter.spec.ts) and [`frontend/tests/mindmateSeminarDisplay.spec.ts`](frontend/tests/mindmateSeminarDisplay.spec.ts) cover chunk display and a gapped end frame.
+- [`tests/test_mindmate_seminar_message_history.py`](tests/test_mindmate_seminar_message_history.py) writes copied assistant rows in system mode.
+- [`tests/test_cache_session_closes_before_redis.py`](tests/test_cache_session_closes_before_redis.py) checks the user cache closes Postgres before Redis.
+- [`tests/test_rls_functions_sql.py`](tests/test_rls_functions_sql.py) locks the seminar message check to the current sender.
+
 ## [5.180.233] - 2026-11-30
 
 > **School managers can see and end live seminars, and a missing Office preview no longer fills the error log.**

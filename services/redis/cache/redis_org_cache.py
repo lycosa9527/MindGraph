@@ -233,31 +233,30 @@ class OrganizationCache:
         code: Optional[str] = None,
         invite_code: Optional[str] = None,
     ) -> Optional[Organization]:
-        """Inner DB load — runs under the stampede lock when one was acquired."""
-        try:
-            async with system_rls_session() as db:
-                if org_id:
-                    result = await db.execute(select(Organization).where(Organization.id == org_id))
-                    org = result.scalar_one_or_none()
-                elif code:
-                    result = await db.execute(select(Organization).where(Organization.code == code))
-                    org = result.scalar_one_or_none()
-                elif invite_code:
-                    result = await db.execute(select(Organization).where(Organization.invitation_code == invite_code))
-                    org = result.scalar_one_or_none()
-                else:
-                    return None
+        """Inner DB load — runs under the stampede lock when one was acquired.
 
-                if org:
-                    try:
-                        await self.cache_org(org)
-                    except REDIS_ERRORS as e:
-                        logger.debug("[OrgCache] Failed to cache org loaded from database: %s", e)
+        The Redis write happens after the session closes. ``cache_org`` waits
+        on the Redis connect timeout when Redis is down, and holding the
+        transaction open across that wait trips
+        ``idle_in_transaction_session_timeout``.
+        """
+        org: Optional[Organization] = None
+        async with system_rls_session() as db:
+            if org_id:
+                result = await db.execute(select(Organization).where(Organization.id == org_id))
+                org = result.scalar_one_or_none()
+            elif code:
+                result = await db.execute(select(Organization).where(Organization.code == code))
+                org = result.scalar_one_or_none()
+            elif invite_code:
+                result = await db.execute(select(Organization).where(Organization.invitation_code == invite_code))
+                org = result.scalar_one_or_none()
+            else:
+                return None
 
-                return org
-        except REDIS_ERRORS as e:
-            logger.error("[OrgCache] Database query failed: %s", e, exc_info=True)
-            raise
+        if org is not None:
+            await self.cache_org(org)
+        return org
 
     async def _load_from_database(
         self,

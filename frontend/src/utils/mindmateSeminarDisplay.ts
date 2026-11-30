@@ -103,7 +103,11 @@ export function mergeMindmateSeminarSnapshot<T extends MindmateSeminarTranscript
   return [...numbered, ...optimistic.map((row) => ({ ...row }))]
 }
 
-/** Prefer the finished assistant text when streamed chunks are only a prefix. */
+/**
+ * Choose the assistant text to keep when a stream ends.
+ * A saved reply replaces a partial or gapped stream. A stream that already
+ * continues past a shorter end frame keeps what is on screen.
+ */
 export function resolveCollabAssistantEndContent(current: string, endContent: string): string {
   if (!endContent) {
     return current
@@ -111,7 +115,10 @@ export function resolveCollabAssistantEndContent(current: string, endContent: st
   if (!current || endContent.startsWith(current)) {
     return endContent
   }
-  return current
+  if (current.startsWith(endContent)) {
+    return current
+  }
+  return endContent
 }
 
 export function collabMessageRowKey(
