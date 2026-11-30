@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Ваша истакнута порука је отказана.',
   'mindmate.highlights.noticeCancelOther': 'Најбоље вести {name} су отказане',
   'mindmate.highlights.cancelMine': 'Откажите групну суштину',
-  'mindmate.highlights.alreadySet': 'Постављено је као суштина',
   'mindmate.highlights.expand': 'Прошири',
   'mindmate.home.memberOnline': 'онлајн',
   'mindmate.home.memberOffline': 'Оффлине',

@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'ハイライトメッセージはキャンセルされました。',
   'mindmate.highlights.noticeCancelOther': '{name} のハイライトはキャンセルされました。',
   'mindmate.highlights.cancelMine': 'グループエッセンスを解除する',
-  'mindmate.highlights.alreadySet': '本質として設定されている',
   'mindmate.highlights.expand': '拡大する',
   'mindmate.home.memberOnline': 'オンライン',
   'mindmate.home.memberOffline': 'オフライン',

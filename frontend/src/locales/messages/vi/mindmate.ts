@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Tin nhắn đánh dấu của bạn đã bị hủy.',
   'mindmate.highlights.noticeCancelOther': 'Điểm nổi bật của {name} đã bị hủy.',
   'mindmate.highlights.cancelMine': 'Hủy bỏ bản chất nhóm',
-  'mindmate.highlights.alreadySet': 'Đã được đặt làm bản chất',
   'mindmate.highlights.expand': 'Mở rộng',
   'mindmate.home.memberOnline': 'trực tuyến',
   'mindmate.home.memberOffline': 'Ngoại tuyến',

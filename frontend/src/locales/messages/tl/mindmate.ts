@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Ang iyong highlight na mensahe ay nakansela.',
   'mindmate.highlights.noticeCancelOther': 'Kinansela ang mga highlight ni {name}.',
   'mindmate.highlights.cancelMine': 'Kanselahin ang kakanyahan ng pangkat',
-  'mindmate.highlights.alreadySet': 'Naitakda bilang kakanyahan',
   'mindmate.highlights.expand': 'Palawakin',
   'mindmate.home.memberOnline': 'online',
   'mindmate.home.memberOffline': 'Offline',

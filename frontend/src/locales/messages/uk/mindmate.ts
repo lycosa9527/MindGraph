@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Ваше повідомлення про основні моменти скасовано.',
   'mindmate.highlights.noticeCancelOther': 'Найкращі моменти {name} скасовано.',
   'mindmate.highlights.cancelMine': 'Скасувати суть групи',
-  'mindmate.highlights.alreadySet': 'Встановлено як суть',
   'mindmate.highlights.expand': 'Розгорнути',
   'mindmate.home.memberOnline': 'онлайн',
   'mindmate.home.memberOffline': 'Офлайн',

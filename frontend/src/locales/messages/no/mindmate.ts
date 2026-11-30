@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Høydepunktmeldingen din er kansellert.',
   'mindmate.highlights.noticeCancelOther': '{name}s høydepunkter er kansellert.',
   'mindmate.highlights.cancelMine': 'Avbryt gruppeessens',
-  'mindmate.highlights.alreadySet': 'Har blitt satt som essensen',
   'mindmate.highlights.expand': 'Utvide',
   'mindmate.home.memberOnline': 'online',
   'mindmate.home.memberOffline': 'Frakoblet',

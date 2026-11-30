@@ -5,10 +5,27 @@
 import { type Ref, computed, ref } from 'vue'
 
 import { clearSeminarGroupRoster } from '@/composables/mindmate/seminarGroupRoster'
+import {
+  clearSeminarHighlightList,
+  loadSeminarHighlights as loadSeminarHighlightRows,
+} from '@/composables/mindmate/seminarHighlightStore'
 import type { MindmateSeminarMessage } from '@/composables/mindmate/useMindmateSeminar'
 import { pinSeminarRoster } from '@/composables/mindmate/useMindmateSeminarFaces'
 import type { SeminarFace } from '@/utils/mindmateSeminarFaces'
-import type { SeminarBackgroundFile } from '@/utils/mindmateSeminarFolder'
+import {
+  type SeminarBackgroundFile,
+  listSeminarReplyArtifacts,
+} from '@/utils/mindmateSeminarFolder'
+
+export type { SeminarHighlight } from '@/utils/mindmateSeminarHighlights'
+export {
+  addSeminarHighlight,
+  applyRemoteSeminarHighlight,
+  dropSeminarHighlight,
+  removeSeminarHighlight,
+  seminarHighlights,
+  upsertSeminarHighlight,
+} from '@/composables/mindmate/seminarHighlightStore'
 
 export type SeminarTaskPaneTab = 'members' | 'files' | 'artifacts' | 'highlights'
 
@@ -90,6 +107,12 @@ export const seminarComposerAttachments = ref<SeminarComposerAttachment[]>([])
 
 const DOC_PANE_MIN = 320
 const DOC_PANE_MAX = 1400
+/** Right icon rail in the seminar task pane. */
+export const SEMINAR_TASK_RAIL_PX = 58
+/** Members / files / artifacts / highlights drawer. */
+export const SEMINAR_TASK_DRAWER_PX = 320
+export const SEMINAR_CHAT_MIN_READING_PX = 300
+export const SEMINAR_CHAT_MIN_DEFAULT_PX = 280
 /** Remember which drawer to restore after leaving reading mode. */
 const seminarTaskPaneBeforeDoc = ref<SeminarTaskPaneTab | null>(null)
 
@@ -138,17 +161,6 @@ export function closeSeminarTaskDrawer(): void {
   seminarTaskPaneTab.value = null
 }
 
-export interface SeminarHighlight {
-  id: string
-  text: string
-  authorName: string
-  messageId: number | null
-  createdAt: string
-  createdByUserId?: number | null
-  createdByName?: string
-  messageAt?: string
-}
-
 let messageLocator: ((messageId: number) => void) | null = null
 
 export function setSeminarMessageLocator(handler: ((messageId: number) => void) | null): void {
@@ -172,8 +184,6 @@ export interface SeminarHighlightNotice {
   shelf?: 'resource' | 'artifact'
 }
 
-/** Group highlights pinned from chat (local to this browser until a server API exists). */
-export const seminarHighlights = ref<SeminarHighlight[]>([])
 /** Set / cancel tips shown in the transcript (local to this browser). */
 export const seminarHighlightNotices = ref<SeminarHighlightNotice[]>([])
 /** True when the signed-in seat is 观摩学习: read, open files, save others' diagrams. */
@@ -189,73 +199,23 @@ export function requestSeminarMention(name: string): void {
   seminarMentionRequest.value = { name: trimmed, nonce: Date.now() }
 }
 
-function highlightsStorageKey(sessionId: string): string {
-  return `mindmate.seminar.highlights.${sessionId}`
-}
-
 function highlightNoticesStorageKey(sessionId: string): string {
   return `mindmate.seminar.highlightNotices.${sessionId}`
 }
 
-export function loadSeminarHighlights(sessionId: string): void {
+export async function loadSeminarHighlights(sessionId: string): Promise<void> {
   if (!sessionId) {
-    seminarHighlights.value = []
     seminarHighlightNotices.value = []
-    return
+  } else {
+    try {
+      const rawNotices = localStorage.getItem(highlightNoticesStorageKey(sessionId))
+      const parsedNotices = rawNotices ? (JSON.parse(rawNotices) as SeminarHighlightNotice[]) : []
+      seminarHighlightNotices.value = Array.isArray(parsedNotices) ? parsedNotices : []
+    } catch {
+      seminarHighlightNotices.value = []
+    }
   }
-  try {
-    const raw = localStorage.getItem(highlightsStorageKey(sessionId))
-    const parsed = raw ? (JSON.parse(raw) as SeminarHighlight[]) : []
-    seminarHighlights.value = Array.isArray(parsed) ? parsed : []
-  } catch {
-    seminarHighlights.value = []
-  }
-  try {
-    const rawNotices = localStorage.getItem(highlightNoticesStorageKey(sessionId))
-    const parsedNotices = rawNotices ? (JSON.parse(rawNotices) as SeminarHighlightNotice[]) : []
-    seminarHighlightNotices.value = Array.isArray(parsedNotices) ? parsedNotices : []
-  } catch {
-    seminarHighlightNotices.value = []
-  }
-}
-
-function persistSeminarHighlights(sessionId: string): void {
-  if (!sessionId) {
-    return
-  }
-  try {
-    localStorage.setItem(highlightsStorageKey(sessionId), JSON.stringify(seminarHighlights.value))
-  } catch {
-    /* private mode / quota */
-  }
-}
-
-export function addSeminarHighlight(
-  sessionId: string,
-  entry: Omit<SeminarHighlight, 'id' | 'createdAt'> & { id?: string; createdAt?: string }
-): SeminarHighlight | null {
-  const item: SeminarHighlight = {
-    id: entry.id || `hl-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-    text: entry.text.trim(),
-    authorName: entry.authorName,
-    messageId: entry.messageId,
-    createdAt: entry.createdAt || new Date().toISOString(),
-    createdByUserId: entry.createdByUserId ?? null,
-    createdByName: entry.createdByName?.trim() || '',
-    messageAt: entry.messageAt || '',
-  }
-  if (!item.text) {
-    return null
-  }
-  const duplicate = seminarHighlights.value.some(
-    (row) => row.text === item.text && row.messageId === item.messageId
-  )
-  if (duplicate) {
-    return null
-  }
-  seminarHighlights.value = [item, ...seminarHighlights.value]
-  persistSeminarHighlights(sessionId)
-  return item
+  await loadSeminarHighlightRows(sessionId)
 }
 
 function persistHighlightNotices(sessionId: string): void {
@@ -291,11 +251,6 @@ export function pushSeminarHighlightNotice(
   }
   seminarHighlightNotices.value = [...seminarHighlightNotices.value, item]
   persistHighlightNotices(sessionId)
-}
-
-export function removeSeminarHighlight(sessionId: string, id: string): void {
-  seminarHighlights.value = seminarHighlights.value.filter((row) => row.id !== id)
-  persistSeminarHighlights(sessionId)
 }
 
 function enterReadingMode(): void {
@@ -410,6 +365,16 @@ export function clampSeminarDocPaneWidth(width: number): number {
   return Math.min(DOC_PANE_MAX, Math.max(DOC_PANE_MIN, Math.round(width)))
 }
 
+/** Max document-pane width that still leaves chat + rail (+ open drawer) on screen. */
+export function seminarDocPaneBudget(
+  shellWidth: number,
+  options: { drawerOpen: boolean; reading: boolean }
+): number {
+  const chatMin = options.reading ? SEMINAR_CHAT_MIN_READING_PX : SEMINAR_CHAT_MIN_DEFAULT_PX
+  const drawer = options.drawerOpen ? SEMINAR_TASK_DRAWER_PX : 0
+  return Math.max(DOC_PANE_MIN, Math.round(shellWidth - chatMin - SEMINAR_TASK_RAIL_PX - drawer))
+}
+
 export function setSeminarDocPaneWidth(width: number, remember = true): void {
   const next = clampSeminarDocPaneWidth(width)
   seminarDocPaneWidthPx.value = next
@@ -429,6 +394,29 @@ export function replaceSeminarServerArtifacts(rows: SeminarBackgroundFile[]): vo
     (row) => !rows.some((item) => item.id === row.id)
   )
   seminarServerArtifacts.value = [...extras, ...rows]
+}
+
+let artifactLoadToken = 0
+
+export async function loadSeminarServerArtifacts(sessionId: string): Promise<void> {
+  const token = ++artifactLoadToken
+  const id = sessionId.trim()
+  if (!id) {
+    clearSeminarServerArtifacts()
+    return
+  }
+  try {
+    const rows = await listSeminarReplyArtifacts(id)
+    if (token !== artifactLoadToken) {
+      return
+    }
+    replaceSeminarServerArtifacts(rows)
+    seminarArtifactsReady.value = true
+  } catch {
+    if (token === artifactLoadToken) {
+      seminarArtifactsReady.value = true
+    }
+  }
 }
 
 export function upsertSeminarServerArtifact(row: SeminarBackgroundFile): void {
@@ -451,6 +439,9 @@ export function closeSeminarChrome(): void {
   seminarTaskPaneTab.value = null
   clearSeminarCitations()
   clearSeminarServerArtifacts()
+  clearSeminarHighlightList()
+  seminarHighlightNotices.value = []
+  seminarLiveMessages.value = []
   clearSeminarGroupRoster()
   seminarSpectator.value = false
   seminarMentionRequest.value = null

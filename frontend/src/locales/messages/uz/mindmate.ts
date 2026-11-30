@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Eng muhim xabaringiz bekor qilindi.',
   'mindmate.highlights.noticeCancelOther': '{name} ning asosiy lahzalari bekor qilindi.',
   'mindmate.highlights.cancelMine': 'Guruh mohiyatini bekor qilish',
-  'mindmate.highlights.alreadySet': 'Mohiyat sifatida belgilangan',
   'mindmate.highlights.expand': 'Kengaytirish',
   'mindmate.home.memberOnline': 'onlayn',
   'mindmate.home.memberOffline': 'Oflayn',

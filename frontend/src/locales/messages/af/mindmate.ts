@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Jou hoogtepuntboodskap is gekanselleer.',
   'mindmate.highlights.noticeCancelOther': '{name} se hoogtepunte is gekanselleer.',
   'mindmate.highlights.cancelMine': 'Kanselleer groepessensie',
-  'mindmate.highlights.alreadySet': 'Is gestel as die essensie',
   'mindmate.highlights.expand': 'Brei uit',
   'mindmate.home.memberOnline': 'aanlyn',
   'mindmate.home.memberOffline': 'Vanlyn',

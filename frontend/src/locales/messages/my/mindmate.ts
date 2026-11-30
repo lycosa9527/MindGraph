@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'သင်၏ အထူးအသားပေး မက်ဆေ့ဂျ်ကို ပယ်ဖျက်လိုက်ပါပြီ။',
   'mindmate.highlights.noticeCancelOther': '{name} ၏ အထူးအသားပေးများကို ပယ်ဖျက်လိုက်ပါပြီ။',
   'mindmate.highlights.cancelMine': 'အုပ်စုအနှစ်သာရကို ပယ်ဖျက်ပါ။',
-  'mindmate.highlights.alreadySet': 'အနှစ်သာရအဖြစ် သတ်မှတ်လိုက်ပါသည်။',
   'mindmate.highlights.expand': 'ချဲ့ထွင်ပါ။',
   'mindmate.home.memberOnline': 'အွန်လိုင်း',
   'mindmate.home.memberOffline': 'အော့ဖ်လိုင်း',

@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Vaša istaknuta poruka je poništena.',
   'mindmate.highlights.noticeCancelOther': 'Najbolje vijesti {name} su otkazane',
   'mindmate.highlights.cancelMine': 'Otkaži grupnu bit',
-  'mindmate.highlights.alreadySet': 'Postavljeno je kao bit',
   'mindmate.highlights.expand': 'Proširiti',
   'mindmate.home.memberOnline': 'online',
   'mindmate.home.memberOffline': 'Offline',

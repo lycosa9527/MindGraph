@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Korostusviestisi on peruutettu.',
   'mindmate.highlights.noticeCancelOther': 'Käyttäjän {name} kohokohdat on peruttu.',
   'mindmate.highlights.cancelMine': 'Peruuta ryhmän olemus',
-  'mindmate.highlights.alreadySet': 'On asetettu olemukseksi',
   'mindmate.highlights.expand': 'Laajentaa',
   'mindmate.home.memberOnline': 'verkossa',
   'mindmate.home.memberOffline': 'Offline-tilassa',

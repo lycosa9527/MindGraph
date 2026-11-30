@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Mesazhi juaj kryesor është anuluar.',
   'mindmate.highlights.noticeCancelOther': 'Pikat kryesore të {name} janë anuluar.',
   'mindmate.highlights.cancelMine': 'Anulo thelbin e grupit',
-  'mindmate.highlights.alreadySet': 'Është vendosur si esencë',
   'mindmate.highlights.expand': 'Zgjerojeni',
   'mindmate.home.memberOnline': 'online',
   'mindmate.home.memberOffline': 'Jashtë linje',

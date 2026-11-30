@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Ditt markeringsmeddelande har avbrutits.',
   'mindmate.highlights.noticeCancelOther': '{name}s höjdpunkter har avbrutits.',
   'mindmate.highlights.cancelMine': 'Avbryt gruppessens',
-  'mindmate.highlights.alreadySet': 'Har satts som essensen',
   'mindmate.highlights.expand': 'Expandera',
   'mindmate.home.memberOnline': 'online',
   'mindmate.home.memberOffline': 'Off-line',

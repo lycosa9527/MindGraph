@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Ihre Highlight-Nachricht wurde abgebrochen.',
   'mindmate.highlights.noticeCancelOther': 'Die Highlights von {name} wurden abgesagt.',
   'mindmate.highlights.cancelMine': 'Gruppenessenz abbrechen',
-  'mindmate.highlights.alreadySet': 'Wurde als Essenz festgelegt',
   'mindmate.highlights.expand': 'Expandieren',
   'mindmate.home.memberOnline': 'online',
   'mindmate.home.memberOffline': 'Offline',

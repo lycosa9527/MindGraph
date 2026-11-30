@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Pesan sorotan Anda telah dibatalkan.',
   'mindmate.highlights.noticeCancelOther': 'Sorotan {name} telah dibatalkan.',
   'mindmate.highlights.cancelMine': 'Batalkan esensi grup',
-  'mindmate.highlights.alreadySet': 'Telah ditetapkan sebagai intinya',
   'mindmate.highlights.expand': 'Memperluas',
   'mindmate.home.memberOnline': 'on line',
   'mindmate.home.memberOffline': 'Luring',

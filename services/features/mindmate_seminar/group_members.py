@@ -70,6 +70,17 @@ async def list_member_acceptance(session_id: str) -> dict[int, bool]:
         return {int(user_id): bool(accepted) for user_id, accepted in rows.all()}
 
 
+async def list_member_joined_at(session_id: str) -> dict[int, datetime | None]:
+    """Return each seat's join time so the brief and the info card share one order."""
+    async with system_rls_session() as db:
+        rows = await db.execute(
+            select(MindmateSeminarMember.user_id, MindmateSeminarMember.joined_at).where(
+                MindmateSeminarMember.session_id == session_id
+            )
+        )
+        return {int(user_id): joined_at for user_id, joined_at in rows.all()}
+
+
 async def accepted_member_ids(session_id: str) -> list[int]:
     """Members who may enter. Pending cross-school invites are excluded."""
     acceptance = await list_member_acceptance(session_id)

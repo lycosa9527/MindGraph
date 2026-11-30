@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Το μήνυμά σας με τις καλύτερες στιγμές ακυρώθηκε.',
   'mindmate.highlights.noticeCancelOther': 'Τα καλύτερα νέα του {name} ακυρώθηκαν',
   'mindmate.highlights.cancelMine': 'Ακύρωση ομαδικής ουσίας',
-  'mindmate.highlights.alreadySet': 'Έχει οριστεί ως ουσία',
   'mindmate.highlights.expand': 'Διαστέλλω',
   'mindmate.home.memberOnline': 'online',
   'mindmate.home.memberOffline': 'Εκτός σύνδεσης',

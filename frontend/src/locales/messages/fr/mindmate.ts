@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'Votre message de surbrillance a été annulé.',
   'mindmate.highlights.noticeCancelOther': 'Les temps forts de {name} ont été annulés.',
   'mindmate.highlights.cancelMine': 'Annuler l\'essence du groupe',
-  'mindmate.highlights.alreadySet': 'A été défini comme l\'essence',
   'mindmate.highlights.expand': 'Développer',
   'mindmate.home.memberOnline': 'en ligne',
   'mindmate.home.memberOffline': 'Hors ligne',

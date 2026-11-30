@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': '하이라이트 메시지가 취소되었습니다.',
   'mindmate.highlights.noticeCancelOther': '{name}의 하이라이트가 취소되었습니다.',
   'mindmate.highlights.cancelMine': '그룹 에센스 취소',
-  'mindmate.highlights.alreadySet': '에센스로 설정되었습니다',
   'mindmate.highlights.expand': '확장하다',
   'mindmate.home.memberOnline': '온라인',
   'mindmate.home.memberOffline': '오프라인',

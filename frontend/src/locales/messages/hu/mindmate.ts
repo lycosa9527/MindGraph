@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'A kiemelt üzenetet törölték.',
   'mindmate.highlights.noticeCancelOther': '{name} kiemelt eseményeit törölték.',
   'mindmate.highlights.cancelMine': 'A csoport lényegének törlése',
-  'mindmate.highlights.alreadySet': 'Esszenciának lett beállítva',
   'mindmate.highlights.expand': 'Bontsa ki',
   'mindmate.home.memberOnline': 'online',
   'mindmate.home.memberOffline': 'Offline',

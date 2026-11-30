@@ -509,7 +509,6 @@ export default {
   'mindmate.highlights.noticeCancelOwn': 'ඔබගේ උද්දීපනය කිරීමේ පණිවිඩය අවලංගු කර ඇත.',
   'mindmate.highlights.noticeCancelOther': '{name} හි විශේෂ අවස්ථා අවලංගු කර ඇත.',
   'mindmate.highlights.cancelMine': 'කණ්ඩායම් සාරය අවලංගු කරන්න',
-  'mindmate.highlights.alreadySet': 'සාරය ලෙස සකසා ඇත',
   'mindmate.highlights.expand': 'පුළුල් කරන්න',
   'mindmate.home.memberOnline': 'සමඟ අමුත්තන්',
   'mindmate.home.memberOffline': 'නොබැඳි',
