@@ -51,6 +51,7 @@ from services.features.mindmate_seminar.library_archive import (
     save_finished_seminar_for_owner,
 )
 from services.features.mindmate_seminar.manager_access import get_mindmate_seminar_manager
+from services.features.mindmate_seminar.message_history import seminar_user_label
 from services.features.mindmate_seminar.poke_notify import send_seminar_member_poke
 from services.features.mindmate_seminar.reopen_session import reopen_saved_seminar
 from services.features.mindmate_seminar.seminar_leave import leave_live_seminar
@@ -395,7 +396,7 @@ async def poke_collab_member(
         if not target_may_join:
             raise HTTPException(status_code=403, detail="Target cannot join this room")
 
-    from_name = getattr(current_user, "name", None) or getattr(current_user, "username", None) or "Teacher"
+    from_name = seminar_user_label(current_user) or "Teacher"
     delivered = await send_seminar_member_poke(
         session=session,
         target_user_id=body.target_user_id,

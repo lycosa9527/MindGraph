@@ -99,7 +99,9 @@ async def test_canvas_share_saves_through_the_seminar_message_writer() -> None:
     manager.session_accepts_chat = AsyncMock(return_value=True)
     user = MagicMock()
     user.id = 4
-    user.username = "Ada"
+    user.name = "Ada"
+    user.phone = None
+    user.email = None
     saved = PersistedCollabMessage(3, 2, "2026-10-01T00:00:00+00:00")
     outcome = SeminarMessageOutcome(None, saved, "user", None)
     cache = MagicMock()
@@ -135,6 +137,7 @@ async def test_canvas_share_saves_through_the_seminar_message_writer() -> None:
     assert send.await_args is not None
     assert send.await_args.kwargs["kind"] == "chat"
     assert send.await_args.kwargs["to_mindmate"] is False
+    assert send.await_args.kwargs["username"] == "Ada"
     manager.persist_message.assert_not_called()
 
 
@@ -147,6 +150,8 @@ async def test_canvas_share_as_mindgraph_posts_assistant_line() -> None:
     manager = MagicMock()
     manager.load_session_by_id = AsyncMock(return_value=session)
     manager.session_accepts_chat = AsyncMock(return_value=True)
+    manager.refresh_participant_ttl = AsyncMock()
+    manager.touch_activity = AsyncMock()
     manager.persist_message = AsyncMock(return_value=PersistedCollabMessage(9, 8, "2026-10-01T00:00:00+00:00"))
     user = MagicMock()
     user.id = 4

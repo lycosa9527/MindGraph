@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -12,6 +13,7 @@ from services.features.mindmate_seminar.message_history import (
     normalize_seed_messages,
     page_history_probe,
     persist_seed_messages,
+    seminar_user_label,
     serialize_message_row,
 )
 
@@ -89,6 +91,19 @@ async def test_persist_seed_messages_uses_system_mode() -> None:
     assert rows[0].sender_user_id == 42
     assert rows[1].sender_user_id is None
     assert rows[0].session_id == "session-1"
+
+
+def test_seminar_user_label_uses_the_room_name() -> None:
+    """MindMate sees the same person the room shows, even when the profile name is blank."""
+    named = SimpleNamespace(id=3, name=" 林芳 ", phone="13800000000", email="lin@school.test")
+    assert seminar_user_label(named) == "林芳"
+    phone_only = SimpleNamespace(id=3, name=" ", phone="13800000000", email="lin@school.test")
+    assert seminar_user_label(phone_only) == "13800000000"
+    email_only = SimpleNamespace(id=3, name=None, phone=None, email="lin@school.test")
+    assert seminar_user_label(email_only) == "lin@school.test"
+    id_only = SimpleNamespace(id=3, name=None, phone=None, email=None)
+    assert seminar_user_label(id_only) == "3"
+    assert seminar_user_label(SimpleNamespace()) is None
 
 
 def test_serialize_message_row_includes_username_for_user_messages() -> None:

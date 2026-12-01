@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.235] - 2026-12-01
+
+> **A seminar names every speaker for MindMate, and an idle room socket stays open.**
+
+### Fixed
+
+- **Seminar speaker** — The question sent to MindMate uses the same name the room shows. A member with no profile name is still labeled, by phone, then email, then account id. Pokes, shared diagrams, shelf updates, and read marks use that same label.
+- **Idle seminar socket** — The server sends a small data frame every 20 seconds so a quiet proxy does not drop the room. The frame includes the newest saved line when Redis answers quickly. A client ping uses that same short read.
+- **Join while Redis is down** — A Redis timeout during join closes the socket with code 1013 so the client can retry. It is no longer reported as a full room. A client that has already left does not raise when the server closes.
+
+### Tests
+
+- [`tests/test_mindmate_seminar_message_history.py`](tests/test_mindmate_seminar_message_history.py) checks the room label fallback.
+- [`tests/test_mindmate_seminar_ws_disconnect.py`](tests/test_mindmate_seminar_ws_disconnect.py) and [`tests/test_mindmate_seminar_ws_broadcast.py`](tests/test_mindmate_seminar_ws_broadcast.py) cover the idle frame, a closed socket, and a Redis timeout on join.
+
 ## [5.180.234] - 2026-11-30
 
 > **Seminar answers appear as the model sends them, a copied room keeps MindMate's earlier replies, and a Redis timeout no longer holds a database transaction open.**

@@ -886,7 +886,12 @@ class MindmateSeminarManager:
         return raw or None
 
     async def add_participant(self, code: str, user_id: int) -> bool:
-        """Register participant in Redis; return False when room is at capacity."""
+        """Register participant in Redis.
+
+        Returns False when the room is full or the Redis client is missing.
+        A Redis command failure propagates so the socket can ask the client to retry
+        instead of reporting a full room.
+        """
         redis = get_async_redis()
         if not redis:
             return False
@@ -894,20 +899,16 @@ class MindmateSeminarManager:
         key = participants_key(norm)
         member = str(user_id)
         join_ts = str(int(time.time()))
-        try:
-            result = await evalsha_with_reload(
-                redis,
-                JOIN_CAP_SCRIPT_NAME,
-                1,
-                key,
-                member,
-                str(MINDMATE_COLLAB_MAX_PARTICIPANTS),
-                str(MINDMATE_COLLAB_PARTICIPANTS_TTL),
-                join_ts,
-            )
-        except (RedisError, TypeError, AttributeError, RuntimeError, OSError) as exc:
-            logger.warning("[MindmateSeminar] Participant cap check failed: %s", exc)
-            return False
+        result = await evalsha_with_reload(
+            redis,
+            JOIN_CAP_SCRIPT_NAME,
+            1,
+            key,
+            member,
+            str(MINDMATE_COLLAB_MAX_PARTICIPANTS),
+            str(MINDMATE_COLLAB_PARTICIPANTS_TTL),
+            join_ts,
+        )
         if result == -1:
             logger.warning(
                 "[MindmateSeminar] Room full code=%s max=%s",

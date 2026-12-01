@@ -40,6 +40,26 @@ def display_name_for_user(
     return None
 
 
+def _label_text(value: object) -> Optional[str]:
+    """Keep a real name string. Other objects are not display text."""
+    if not isinstance(value, str):
+        return None
+    text = value.strip()
+    return text or None
+
+
+def seminar_user_label(user: object) -> Optional[str]:
+    """Name the room shows: profile name, then phone, email, and the account id."""
+    raw_id = getattr(user, "id", None)
+    user_id = raw_id if isinstance(raw_id, int) and not isinstance(raw_id, bool) else None
+    return display_name_for_user(
+        _label_text(getattr(user, "name", None)),
+        _label_text(getattr(user, "phone", None)),
+        _label_text(getattr(user, "email", None)),
+        user_id,
+    )
+
+
 def serialize_message_row(
     row: MindmateSeminarMessage,
     owner_name: Optional[str],

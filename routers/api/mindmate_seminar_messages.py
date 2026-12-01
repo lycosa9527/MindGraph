@@ -17,6 +17,7 @@ from models.domain.auth import User
 from routers.api.helpers import check_endpoint_rate_limit, get_rate_limit_identifier
 from services.features.mindmate_seminar.config import MINDMATE_COLLAB_MAX_CHAT_CONTENT_CHARS
 from services.features.mindmate_seminar.manager_access import get_mindmate_seminar_manager
+from services.features.mindmate_seminar.message_history import seminar_user_label
 from services.features.mindmate_seminar.seminar_message import (
     SEMINAR_MESSAGE_KIND_CHAT,
     send_seminar_message,
@@ -45,13 +46,6 @@ class SendSeminarMessageBody(BaseModel):
     kind: Literal["chat", "minutes"] = SEMINAR_MESSAGE_KIND_CHAT
 
 
-def _display_name(user: User) -> Optional[str]:
-    username = getattr(user, "username", None) or getattr(user, "name", None)
-    if isinstance(username, str) and username.strip():
-        return username.strip()
-    return None
-
-
 @router.post("/{session_id}/messages", status_code=status.HTTP_201_CREATED)
 async def create_seminar_message(
     session_id: str,
@@ -69,7 +63,7 @@ async def create_seminar_message(
     outcome = await send_seminar_message(
         session_id=session_id,
         user_id=int(current_user.id),
-        username=_display_name(current_user),
+        username=seminar_user_label(current_user),
         content=body.content,
         to_mindmate=body.to_mindmate,
         kind=body.kind,
