@@ -1,7 +1,7 @@
 {
   "name": "mindgraph-frontend",
   "private": true,
-  "version": "5.180.235",
+  "version": "5.180.236",
   "type": "module",
   "engines": {
     "node": ">=26.0.0"
@@ -154,6 +154,7 @@
     "brace-expansion": "^5.0.12",
     "decode-uri-component": "0.5.1",
     "minimatch": "^10.2.6",
+    "cross-spawn": "^7.1.2",
     "source-map-support": {
       "source-map": "0.6.1"
     }

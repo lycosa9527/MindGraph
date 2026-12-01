@@ -175,6 +175,44 @@
    * @param {string} audioUrl
    * @returns {boolean}
    */
+  /**
+   * @param {string} url
+   * @returns {string}
+   */
+  function accessTokenFromUrl(url) {
+    try {
+      return new URL(url).searchParams.get("accessToken") || "";
+    } catch {
+      return "";
+    }
+  }
+
+  /**
+   * Private lesson segments do not inherit the playlist query string.
+   * @param {string} url
+   * @param {string} token
+   * @returns {string}
+   */
+  function signLessonUrl(url, token) {
+    const auth = String(token || "").trim();
+    if (!auth || !url || !String(url).includes("ndr-private")) {
+      return url;
+    }
+    try {
+      if (new URL(url).searchParams.get("accessToken")) {
+        return url;
+      }
+    } catch {
+      return url;
+    }
+    const docs = global.MindGraphDocExtract;
+    if (docs && typeof docs.appendAccessTokenQuery === "function") {
+      return docs.appendAccessTokenQuery(url, auth);
+    }
+    const sep = url.includes("?") ? "&" : "?";
+    return `${url}${sep}accessToken=${encodeURIComponent(auth)}`;
+  }
+
   function isPlaylistUrl(audioUrl) {
     try {
       return new URL(audioUrl).pathname.toLowerCase().endsWith(".m3u8");
@@ -285,8 +323,9 @@
     }
     return fallback;
   }
-  async function downloadPlaylist(playlistUrl, depth) {
-    const playlist = await downloadDirect(playlistUrl);
+  async function downloadPlaylist(playlistUrl, depth, token) {
+    const auth = token || accessTokenFromUrl(playlistUrl);
+    const playlist = await downloadDirect(signLessonUrl(playlistUrl, auth));
     if (!playlist) {
       return null;
     }
@@ -297,11 +336,11 @@
     if (depth < 1) {
       const audioOnly = audioRenditionUrl(text, playlistUrl);
       if (audioOnly) {
-        return downloadPlaylist(audioOnly, depth + 1);
+        return downloadPlaylist(audioOnly, depth + 1, auth);
       }
       const variant = lowestVariantUrl(text, playlistUrl);
       if (variant) {
-        return downloadPlaylist(variant, depth + 1);
+        return downloadPlaylist(variant, depth + 1, auth);
       }
     }
     const segments = mediaSegmentUrls(text, playlistUrl);
@@ -311,7 +350,7 @@
     const parts = [];
     let total = 0;
     for (let index = 0; index < segments.length; index += 1) {
-      const piece = await downloadDirect(segments[index]);
+      const piece = await downloadDirect(signLessonUrl(segments[index], auth));
       if (!piece) {
         return null;
       }
@@ -445,5 +484,6 @@
     lowestVariantUrl,
     audioRenditionUrl,
     mediaSegmentUrls,
+    signLessonUrl,
   };
 })(typeof globalThis !== "undefined" ? globalThis : self);

@@ -52,7 +52,7 @@
    * @param {boolean} highest
    * @returns {string}
    */
-  function walkSmartEduPlaylists(detail, highest) {
+  function walkSmartEduPlaylists(detail, highest, directory) {
     const stack = [detail];
     const seen = new Set();
     let best = "";
@@ -73,6 +73,9 @@
       for (let index = 0; index < limit; index += 1) {
         const value = values[index];
         if (typeof value === "string") {
+          if (directory && !value.includes(directory)) {
+            continue;
+          }
           const rank = playlistRank(value, highest);
           const url = httpMediaUrl(value);
           if (url && rank > bestRank) {
@@ -95,8 +98,41 @@
    * @param {unknown} detail
    * @returns {string}
    */
-  function pickSmartEduPlaylist(detail) {
-    return walkSmartEduPlaylists(detail, false);
+  function pickSmartEduPlaylist(detail, directory) {
+    return walkSmartEduPlaylists(detail, false, directory || "");
+  }
+
+  /**
+   * Directory of one rendition, so the soundtrack stays on that same film.
+   * @param {string} url
+   * @returns {string}
+   */
+  function filmDirectory(url) {
+    try {
+      const path = new URL(url).pathname;
+      const slash = path.lastIndexOf("/");
+      return slash > 0 ? path.slice(0, slash + 1) : "";
+    } catch {
+      return "";
+    }
+  }
+
+  /**
+   * Same file the download checklist saves as MP4: this class hour, highest rendition.
+   * @param {unknown} detail
+   * @param {string} [classHourId]
+   * @returns {string}
+   */
+  function lessonFilmUrl(detail, classHourId) {
+    const docs = global.MindGraphDocExtract;
+    if (docs && typeof docs.extractAssetsFromDetailJson === "function") {
+      const assets = docs.extractAssetsFromDetailJson(detail, classHourId);
+      const video = (assets || []).find((asset) => asset && asset.localKind === "m3u8" && asset.downloadUrl);
+      if (video) {
+        return String(video.downloadUrl);
+      }
+    }
+    return pickSmartEduFilm(detail);
   }
 
   /**
@@ -126,9 +162,28 @@
   }
 
   /**
-   * @param {string} playlistUrl
    * @returns {Promise<string>}
    */
+  async function readStoredLessonToken() {
+    const storage = global.MindGraphExtensionStorage;
+    if (storage && typeof storage.getSmartEduTokenIfFresh === "function") {
+      try {
+        return String((await storage.getSmartEduTokenIfFresh()) || "");
+      } catch {
+        return "";
+      }
+    }
+    if (typeof chrome === "undefined" || !chrome.storage || !chrome.storage.local) {
+      return "";
+    }
+    try {
+      const stored = await chrome.storage.local.get("smarteduAccessToken");
+      return stored && stored.smarteduAccessToken ? String(stored.smarteduAccessToken) : "";
+    } catch {
+      return "";
+    }
+  }
+
   async function withLessonToken(playlistUrl) {
     const docs = global.MindGraphDocExtract;
     if (!playlistUrl || !docs || typeof docs.appendAccessTokenQuery !== "function") {
@@ -137,16 +192,18 @@
     if (!playlistUrl.includes("ndr-private")) {
       return playlistUrl;
     }
-    if (typeof chrome === "undefined" || !chrome.storage || !chrome.storage.local) {
-      return playlistUrl;
+    let token = await readStoredLessonToken();
+    if (!token && global.chrome && chrome.tabs && typeof docs.discoverSmartEduToken === "function") {
+      try {
+        token = String((await docs.discoverSmartEduToken()) || "");
+        if (token && typeof docs.persistSmartEduToken === "function") {
+          await docs.persistSmartEduToken(token);
+        }
+      } catch {
+        token = "";
+      }
     }
-    try {
-      const stored = await chrome.storage.local.get("smarteduAccessToken");
-      const token = stored && stored.smarteduAccessToken ? String(stored.smarteduAccessToken) : "";
-      return token ? docs.appendAccessTokenQuery(playlistUrl, token) : playlistUrl;
-    } catch {
-      return playlistUrl;
-    }
+    return token ? docs.appendAccessTokenQuery(playlistUrl, token) : playlistUrl;
   }
 
   /**
@@ -156,7 +213,12 @@
    * @returns {Promise<object | null>}
    */
   async function resolveLessonMedia(probed) {
-    if (!probed || probed.audioUrl) {
+    if (!probed) {
+      return probed;
+    }
+    const needsSound = !probed.audioUrl;
+    const needsFilm = !probed.saveVideoUrl;
+    if (!needsSound && !needsFilm) {
       return probed;
     }
     const docs = global.MindGraphDocExtract;
@@ -173,16 +235,20 @@
         return probed;
       }
       const detail = await res.json();
-      const playlist = pickSmartEduPlaylist(detail);
-      const film = pickSmartEduFilm(detail);
+      const film = lessonFilmUrl(detail, parsed.classHourId);
+      const directory = filmDirectory(film);
+      let playlist = directory ? pickSmartEduPlaylist(detail, directory) : "";
+      if (!playlist) {
+        playlist = pickSmartEduPlaylist(detail);
+      }
       if (!playlist && !film) {
         return probed;
       }
-      if (playlist) {
+      if (needsSound && playlist) {
         probed.audioUrl = await withLessonToken(playlist);
       }
-      if (film) {
-        probed.saveKind = "hls";
+      if (needsFilm && film) {
+        probed.saveKind = probed.saveKind || "hls";
         probed.saveVideoUrl = await withLessonToken(film);
       }
       probed.found = true;
@@ -302,6 +368,7 @@
     collectPageVideo,
     pickSmartEduPlaylist,
     pickSmartEduFilm,
+    lessonFilmUrl,
     cleanVideoTitle,
     httpMediaUrl,
     resolveLessonMedia,

@@ -8,7 +8,7 @@
 
   const MindGraphDocExtract = global.MindGraphDocExtract || {};
 
-  /** @typedef {{ kind: string, activityId: string, detailUrl: string }} SmartEduParsedUrl */
+  /** @typedef {{ kind: string, activityId: string, classHourId: string, detailUrl: string }} SmartEduParsedUrl */
 
   const DETAIL_TEMPLATES = {
     class_activity:
@@ -19,6 +19,8 @@
       "https://s-file-1.ykt.cbern.com.cn/zxx/ndrs/resources/tch_material/details/{activityId}.json",
     prepare_detail:
       "https://s-file-1.ykt.cbern.com.cn/zxx/ndrs/prepare/detail/{activityId}.json",
+    quality_course:
+      "https://s-file-1.ykt.cbern.com.cn/zxx/ndrv2/resources/{activityId}.json",
   };
 
   /**
@@ -38,27 +40,32 @@
     if (!parsed.hostname.toLowerCase().includes("smartedu.cn")) {
       return null;
     }
-    const activityId =
+    const path = parsed.pathname.toLowerCase();
+    const classHourId = parsed.searchParams.get("classHourId") || "";
+    let kind = "class_activity";
+    let activityId =
       parsed.searchParams.get("activityId") ||
       parsed.searchParams.get("contentId") ||
       parsed.searchParams.get("resourceId") ||
       "";
-    if (!activityId) {
-      return null;
-    }
-    const path = parsed.pathname.toLowerCase();
-    let kind = "class_activity";
-    if (path.includes("tchmaterial") || path.includes("tch_material")) {
+    if (path.includes("qualitycourse")) {
+      kind = "quality_course";
+      activityId = parsed.searchParams.get("courseId") || "";
+    } else if (path.includes("tchmaterial") || path.includes("tch_material")) {
       kind = "tch_material";
     } else if (path.includes("prepare")) {
       kind = "prepare_detail";
     } else if (path.includes("classactivity") || path.includes("syncclassroom")) {
       kind = "class_activity";
     }
+    if (!activityId) {
+      return null;
+    }
     const template = DETAIL_TEMPLATES[kind] || DETAIL_TEMPLATES.class_activity;
     return {
       kind,
       activityId,
+      classHourId,
       detailUrl: template.replace("{activityId}", encodeURIComponent(activityId)),
     };
   }

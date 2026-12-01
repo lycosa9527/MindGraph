@@ -149,6 +149,21 @@ describe("smartedu url-parser", () => {
     expect(parsed).not.toBeNull();
     expect(parsed.activityId).toBe("b45c766e-e428-3d16-c04c-022cf976fc7e");
     expect(parsed.detailUrl).toContain("b45c766e-e428-3d16-c04c-022cf976fc7e");
+    expect(parsed.detailUrl).toContain("/national_lesson/resources/details/");
+  });
+
+  it("parses qualityCourse courseId and class hour", () => {
+    loadModule("doc-extract/smartedu/url-parser.js");
+    const parsed = globalThis.MindGraphDocExtract.parseSmartEduUrl(
+      "https://basic.smartedu.cn/qualityCourse?courseId=5fab3b6b-5240-ff82-b0f7-485272cca2f1&classHourId=lesson_1",
+    );
+    expect(parsed).not.toBeNull();
+    expect(parsed.kind).toBe("quality_course");
+    expect(parsed.activityId).toBe("5fab3b6b-5240-ff82-b0f7-485272cca2f1");
+    expect(parsed.classHourId).toBe("lesson_1");
+    expect(parsed.detailUrl).toBe(
+      "https://s-file-1.ykt.cbern.com.cn/zxx/ndrv2/resources/5fab3b6b-5240-ff82-b0f7-485272cca2f1.json",
+    );
   });
 });
 
@@ -270,6 +285,39 @@ describe("smartedu metadata fixture", () => {
     detailJson.relations.national_course_resource = blocks.concat([copy]);
     const assets = globalThis.MindGraphDocExtract.extractAssetsFromDetailJson(detailJson);
     expect(assets.filter((asset) => asset.alias === "coursewares")).toHaveLength(1);
+  });
+
+  it("keeps only the open class hour on a quality course", () => {
+    loadModule("doc-extract/smartedu/models.js");
+    loadModule("doc-extract/smartedu/metadata.js");
+    const detailJson = {
+      relations: {
+        course_resource: [
+          {
+            id: "plan-1",
+            title: "教学设计",
+            resource_type_code: "lesson_plandesign",
+            ti_items: [{ ti_file_flag: "pdf", ti_storages: ["https://cdn.example/a.pdf"] }],
+          },
+          {
+            id: "plan-2",
+            title: "教学设计",
+            resource_type_code: "lesson_plandesign",
+            ti_items: [{ ti_file_flag: "pdf", ti_storages: ["https://cdn.example/b.pdf"] }],
+          },
+        ],
+      },
+      resource_structure: {
+        relations: [
+          { id: "lesson_1", title: "第一课时", res_ref: ["$.relations.course_resource[0]"] },
+          { id: "lesson_2", title: "第二课时", res_ref: ["$.relations.course_resource[1]"] },
+        ],
+      },
+    };
+    const first = globalThis.MindGraphDocExtract.extractAssetsFromDetailJson(detailJson, "lesson_1");
+    const second = globalThis.MindGraphDocExtract.extractAssetsFromDetailJson(detailJson, "lesson_2");
+    expect(first.map((asset) => asset.downloadUrl)).toEqual(["https://cdn.example/a.pdf"]);
+    expect(second.map((asset) => asset.downloadUrl)).toEqual(["https://cdn.example/b.pdf"]);
   });
 });
 

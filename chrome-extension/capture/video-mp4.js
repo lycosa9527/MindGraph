@@ -137,6 +137,65 @@
   }
 
   /**
+   * Private lesson CDN. Segment URLs in the playlist are unsigned, so this
+   * uses the same signer as the checklist MP4 download.
+   * @param {string} url
+   * @returns {boolean}
+   */
+  function lessonCdnPlaylist(url) {
+    return String(url || "").includes("ndr-private");
+  }
+
+  /**
+   * @param {string} url
+   * @returns {string}
+   */
+  function accessTokenFromUrl(url) {
+    try {
+      return new URL(url).searchParams.get("accessToken") || "";
+    } catch {
+      return "";
+    }
+  }
+
+  /**
+   * @param {string} url
+   * @returns {string}
+   */
+  function withoutAccessToken(url) {
+    try {
+      const parsed = new URL(url);
+      parsed.searchParams.delete("accessToken");
+      return parsed.toString();
+    } catch {
+      return url;
+    }
+  }
+
+  /**
+   * @returns {Promise<string>}
+   */
+  async function storedLessonToken() {
+    const storage = global.MindGraphExtensionStorage;
+    if (storage && typeof storage.getSmartEduTokenIfFresh === "function") {
+      try {
+        return String((await storage.getSmartEduTokenIfFresh()) || "");
+      } catch {
+        return "";
+      }
+    }
+    if (typeof chrome === "undefined" || !chrome.storage || !chrome.storage.local) {
+      return "";
+    }
+    try {
+      const stored = await chrome.storage.local.get("smarteduAccessToken");
+      return stored && stored.smarteduAccessToken ? String(stored.smarteduAccessToken) : "";
+    } catch {
+      return "";
+    }
+  }
+
+  /**
    * @param {string} playlistUrl
    * @param {string} pageUrl
    * @param {{ used: number }} budget
@@ -144,6 +203,10 @@
    */
   async function downloadHls(playlistUrl, pageUrl, budget) {
     const docs = global.MindGraphDocExtract;
+    if (lessonCdnPlaylist(playlistUrl) && docs && typeof docs.downloadHlsAsMp4 === "function") {
+      const token = accessTokenFromUrl(playlistUrl) || (await storedLessonToken());
+      return docs.downloadHlsAsMp4(withoutAccessToken(playlistUrl), token);
+    }
     if (!docs || typeof docs.readMediaPlaylist !== "function" || typeof docs.highestVariantUrl !== "function") {
       throw new Error("VIDEO_MP4_FAILED");
     }
@@ -371,6 +434,8 @@
     return true;
   }
 
+  MindGraphVideoMp4.lessonCdnPlaylist = lessonCdnPlaylist;
+  MindGraphVideoMp4.withoutAccessToken = withoutAccessToken;
   MindGraphVideoMp4.handleRuntimeMessage = handleRuntimeMessage;
   global.MindGraphVideoMp4 = MindGraphVideoMp4;
 })(typeof globalThis !== "undefined" ? globalThis : self);

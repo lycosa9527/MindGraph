@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.236] - 2026-12-01
+
+> **The browser extension reads SmartEdu quality courses and saves that hour's film as one MP4.**
+
+### Added
+
+- **SmartEdu quality courses** — A `qualityCourse` page (`courseId` and `classHourId`) loads the same lesson documents as a classroom activity: 课件, 教学设计, 学习任务单, and 课后练习. Extension **0.4.32**.
+
+### Fixed
+
+- **One film for the open hour** — Download MP4, the checklist video, and 导出视频教学设计 use the same class hour. The MP4 is the highest rendition. The teaching plan uses the smaller soundtrack from that film. Private playlist segments are signed with the SmartEdu login token.
+- **MindMate page cache** — Switching class hours on the same quality course does not reuse the previous hour's text.
+
+### Tests
+
+- [`chrome-extension/test/doc-extract.spec.js`](chrome-extension/test/doc-extract.spec.js) covers the quality-course URL and the open class hour.
+- [`chrome-extension/test/video-probe.spec.js`](chrome-extension/test/video-probe.spec.js) covers the shared film URL and signed private segments.
+
 ## [5.180.235] - 2026-12-01
 
 > **A seminar names every speaker for MindMate, and an idle room socket stays open.**

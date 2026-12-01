@@ -358,14 +358,61 @@
   }
 
   /**
+   * Indexes of relation blocks that belong to one class hour.
+   * Null means the page did not name an hour, or the hour is missing from the tree.
+   * A null set for a relation key means every index of that key.
    * @param {object} detailJson
+   * @param {string} [classHourId]
+   * @returns {Map<string, Set<number> | null> | null}
+   */
+  function hourIndexAllowlist(detailJson, classHourId) {
+    const hour = String(classHourId || "").trim();
+    if (!hour) {
+      return null;
+    }
+    const groups =
+      detailJson &&
+      detailJson.resource_structure &&
+      Array.isArray(detailJson.resource_structure.relations)
+        ? detailJson.resource_structure.relations
+        : [];
+    const group = groups.find((row) => row && String(row.id || "") === hour);
+    if (!group) {
+      return null;
+    }
+    const allow = new Map();
+    const refs = Array.isArray(group.res_ref) ? group.res_ref : [];
+    refs.forEach((ref) => {
+      const parsed = parseRelationRef(ref);
+      if (!parsed) {
+        return;
+      }
+      if (parsed.indexes === null) {
+        allow.set(parsed.relKey, null);
+        return;
+      }
+      const existing = allow.get(parsed.relKey);
+      if (existing === null) {
+        return;
+      }
+      const indexes = existing || new Set();
+      parsed.indexes.forEach((index) => indexes.add(index));
+      allow.set(parsed.relKey, indexes);
+    });
+    return allow.size ? allow : null;
+  }
+
+  /**
+   * @param {object} detailJson
+   * @param {string} [classHourId]
    * @returns {Array<object>}
    */
-  function extractAssetsFromDetailJson(detailJson) {
+  function extractAssetsFromDetailJson(detailJson, classHourId) {
     const rows = [];
     const seenKeys = new Set();
     const relations = detailJson && detailJson.relations ? detailJson.relations : {};
     const groups = lessonGroupIndex(detailJson);
+    const hourAllow = hourIndexAllowlist(detailJson, classHourId);
 
     /**
      * @param {object} fields
@@ -383,9 +430,16 @@
     }
 
     Object.keys(relations).forEach((relKey) => {
+      if (hourAllow && !hourAllow.has(relKey)) {
+        return;
+      }
+      const allowedIndexes = hourAllow ? hourAllow.get(relKey) : null;
       const bucket = relations[relKey];
       const items = Array.isArray(bucket) ? bucket : bucket && typeof bucket === "object" ? [bucket] : [];
       items.forEach((block, index) => {
+        if (allowedIndexes && !allowedIndexes.has(index)) {
+          return;
+        }
         if (!block || typeof block !== "object") {
           return;
         }
@@ -415,7 +469,7 @@
       });
     });
 
-    if (!rows.length && detailJson && detailJson.ti_items) {
+    if (!rows.length && !hourAllow && detailJson && detailJson.ti_items) {
       const tiItems = Array.isArray(detailJson.ti_items) ? detailJson.ti_items : [];
       tiItems.forEach((item, idx) => {
         const picked = pickDownloadFromTiItem(item);
@@ -451,9 +505,10 @@
   /**
    * @param {string} detailUrl
    * @param {Record<string, string>} headers
+   * @param {string} [classHourId]
    * @returns {Promise<{ title: string, assets: Array<object> }>}
    */
-  async function fetchSmartEduMetadata(detailUrl, headers) {
+  async function fetchSmartEduMetadata(detailUrl, headers, classHourId) {
     const res = await fetch(detailUrl, {
       method: "GET",
       headers: {
@@ -473,7 +528,7 @@
         detailJson.global_title?.zh_cn)) || "SmartEdu lesson";
     return {
       title: String(title),
-      assets: extractAssetsFromDetailJson(detailJson),
+      assets: extractAssetsFromDetailJson(detailJson, classHourId),
     };
   }
 

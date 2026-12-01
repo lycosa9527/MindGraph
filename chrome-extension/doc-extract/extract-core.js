@@ -273,6 +273,7 @@
           const meta = await MindGraphDocExtract.fetchSmartEduMetadata(
             parsed.detailUrl,
             authHeaders,
+            parsed.classHourId,
           );
           out.title = meta.title;
           out.assets = meta.assets;
