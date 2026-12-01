@@ -373,7 +373,12 @@ def local_seminar_attachment(
 
 
 async def resolve_background_download(session_id: str, file_id: str) -> Optional[SeminarDownload]:
-    """Resolve one shared file after the caller has already passed the room check."""
+    """Resolve one shared file after the caller has already passed the room check.
+
+    When COS is on, the bucket object is the original upload. A local working
+    copy, including one made for Office preview, is used only when that object
+    is missing. The preview PDF lives under a different key and is not returned.
+    """
     async with system_rls_session() as db:
         row = await db.get(MindmateSeminarBackgroundFile, file_id)
         if row is None or row.session_id != session_id:
@@ -381,30 +386,30 @@ async def resolve_background_download(session_id: str, file_id: str) -> Optional
         stored = row.storage_key
         content_type = row.content_type
         filename = row.filename
-    local = local_seminar_attachment(stored, content_type, filename)
-    if local is not None and local.disk_path is not None:
-        await asyncio.to_thread(
-            mirror_local_seminar_file_sync,
-            stored,
-            local.disk_path,
-            content_type=content_type,
-        )
-        return SeminarDownload(
-            content_type=content_type,
-            filename=filename,
-            disk_path=local.disk_path,
-        )
     body = await asyncio.to_thread(
         read_seminar_bytes_sync,
         stored,
         max_bytes=MAX_BACKGROUND_BYTES,
     )
-    if body is None:
+    if body:
+        return SeminarDownload(
+            content_type=content_type,
+            filename=filename,
+            body=body,
+        )
+    local = local_seminar_attachment(stored, content_type, filename)
+    if local is None or local.disk_path is None:
         return None
+    await asyncio.to_thread(
+        mirror_local_seminar_file_sync,
+        stored,
+        local.disk_path,
+        content_type=content_type,
+    )
     return SeminarDownload(
         content_type=content_type,
         filename=filename,
-        body=body,
+        disk_path=local.disk_path,
     )
 
 

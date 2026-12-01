@@ -12,6 +12,7 @@ from clients.dify import DifyFile
 from services.features.mindmate_seminar.background_files import SeminarDownload
 from services.features.mindmate_seminar.cited_files import (
     CitedSeminarFile,
+    bind_cited_files_for_dify,
     cited_files_prompt_excerpt,
     extract_cited_file_text,
     load_cited_seminar_files,
@@ -112,7 +113,80 @@ async def test_upload_cited_files_to_dify_builds_local_file_handles() -> None:
         disk_path=None,
     )
     uploaded = await upload_cited_files_to_dify(client, "ci_mindmate_seminar_1_sess-1", [item])
-    assert uploaded == [
+    assert uploaded.files == [
         DifyFile(type="document", transfer_method="local_file", upload_file_id="up-9"),
     ]
+    assert uploaded.held_back == []
     client.upload_file.assert_awaited_once()
+    assert client.upload_file.await_args is not None
+    assert client.upload_file.await_args.kwargs["file_bytes"] == b"PK fake-docx"
+
+
+@pytest.mark.asyncio
+async def test_bind_cited_files_uploads_the_original_and_skips_the_extract(tmp_path: Path) -> None:
+    """A file Dify accepts is the original bytes. The question does not get a text copy."""
+    body = _docx_bytes(tmp_path, "家校协同德育要把冲突点做成课堂问题")
+    file_id = "55555555-5555-5555-5555-555555555555"
+    download = SeminarDownload(
+        content_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        filename="策略研究.docx",
+        body=body,
+    )
+    client = MagicMock()
+    client.upload_file = AsyncMock(return_value={"id": "up-1"})
+
+    async def _resolve(_session_id: str, requested: str) -> SeminarDownload | None:
+        if requested == file_id:
+            return download
+        return None
+
+    with patch(
+        "services.features.mindmate_seminar.cited_files.resolve_background_download",
+        side_effect=_resolve,
+    ):
+        bound = await bind_cited_files_for_dify(
+            session_id="sess-1",
+            file_ids=[file_id],
+            client=client,
+            dify_user="ci_mindmate_seminar_1_sess-1",
+        )
+
+    assert bound.excerpt == ""
+    assert bound.dify_files == [
+        DifyFile(type="document", transfer_method="local_file", upload_file_id="up-1"),
+    ]
+    assert client.upload_file.await_args is not None
+    assert client.upload_file.await_args.kwargs["file_bytes"] == body
+
+
+@pytest.mark.asyncio
+async def test_bind_cited_files_extracts_only_when_dify_rejects_the_upload(tmp_path: Path) -> None:
+    """A refused upload still puts the document text on the question."""
+    body = _docx_bytes(tmp_path, "家校协同德育要把冲突点做成课堂问题")
+    file_id = "66666666-6666-6666-6666-666666666666"
+    download = SeminarDownload(
+        content_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        filename="策略研究.docx",
+        body=body,
+    )
+    client = MagicMock()
+    client.upload_file = AsyncMock(side_effect=TimeoutError("dify down"))
+
+    async def _resolve(_session_id: str, requested: str) -> SeminarDownload | None:
+        if requested == file_id:
+            return download
+        return None
+
+    with patch(
+        "services.features.mindmate_seminar.cited_files.resolve_background_download",
+        side_effect=_resolve,
+    ):
+        bound = await bind_cited_files_for_dify(
+            session_id="sess-1",
+            file_ids=[file_id],
+            client=client,
+            dify_user="ci_mindmate_seminar_1_sess-1",
+        )
+
+    assert bound.dify_files == []
+    assert "冲突点做成课堂问题" in bound.excerpt

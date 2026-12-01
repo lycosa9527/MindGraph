@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.237] - 2026-12-01
+
+> **A seminar document sent to MindMate is the original file from the seminar bucket.**
+
+### Fixed
+
+- **Cited and dropped documents** — @MindMate uploads the original Word, PDF, or other file to Dify. The question stays the person's own words. Extracted text is added only when Dify does not accept that file.
+- **Seminar file bytes** — Download and MindMate read the COS object first. A local working copy is used only when the bucket does not have the file, and that copy is then uploaded. The Office preview PDF stays on its own key.
+
+### Tests
+
+- [`tests/test_mindmate_seminar_cited_files.py`](tests/test_mindmate_seminar_cited_files.py) uploads the original bytes and extracts text only after a refused upload.
+- [`tests/test_mindmate_seminar_background_files.py`](tests/test_mindmate_seminar_background_files.py) prefers the COS object over a different local copy.
+
 ## [5.180.236] - 2026-12-01
 
 > **The browser extension reads SmartEdu quality courses and saves that hour's film as one MP4.**

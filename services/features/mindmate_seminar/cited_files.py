@@ -1,9 +1,9 @@
 """Load seminar chat citations into the MindMate (Dify) turn.
 
 Cited and dropped files ride the chat as ``[[sf:uuid|filename]]`` tokens. The
-typed question strips those tokens; this module loads the bytes, extracts
-readable text for the prompt, and uploads the files to Dify so document /
-vision tools can read them too.
+typed question strips those tokens. This module uploads the original bytes to
+Dify. Extracted text is added to the question only when that upload cannot be
+sent.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
@@ -18,7 +18,7 @@ import tempfile
 from dataclasses import dataclass
 from io import BytesIO
 from pathlib import Path
-from typing import Optional
+from typing import NamedTuple, Optional
 
 import pypdf
 from pypdf.errors import PdfReadError
@@ -68,10 +68,21 @@ class CitedSeminarFile:
 
 @dataclass(frozen=True)
 class CitedFilesBind:
-    """Prompt excerpt plus Dify ``files`` for one assistant turn."""
+    """Prompt excerpt plus Dify ``files`` for one assistant turn.
+
+    ``excerpt`` is empty when every cited file was uploaded. It holds text only
+    for files Dify did not accept.
+    """
 
     excerpt: str
     dify_files: list[DifyFile]
+
+
+class _CitedUpload(NamedTuple):
+    """Original files Dify accepted, and the ones that still need prompt text."""
+
+    files: list[DifyFile]
+    held_back: list[CitedSeminarFile]
 
 
 def _decode_plain_text(body: bytes) -> str:
@@ -191,11 +202,13 @@ async def upload_cited_files_to_dify(
     client: AsyncDifyClient,
     dify_user: str,
     files: list[CitedSeminarFile],
-) -> list[DifyFile]:
-    """Upload cited bytes to Dify. Failures skip that file and keep the turn going."""
+) -> _CitedUpload:
+    """Upload the original cited bytes. Files Dify rejects stay in ``held_back``."""
     uploaded: list[DifyFile] = []
+    held_back: list[CitedSeminarFile] = []
     for item in files:
         if legacy_doc_upload_detail(item.filename, item.body) is not None:
+            held_back.append(item)
             continue
         if len(item.body) > dify_upload_max_bytes(item.filename):
             logger.warning(
@@ -203,6 +216,7 @@ async def upload_cited_files_to_dify(
                 item.filename,
                 len(item.body),
             )
+            held_back.append(item)
             continue
         mime = dify_upload_content_type(item.filename, item.content_type)
         try:
@@ -218,10 +232,12 @@ async def upload_cited_files_to_dify(
                 item.filename,
                 type(exc).__name__,
             )
+            held_back.append(item)
             continue
         file_id = result.get("id") if isinstance(result, dict) else None
         if not isinstance(file_id, str) or not file_id.strip():
             logger.warning("[MindmateSeminar] Dify upload missing id file=%s", item.filename)
+            held_back.append(item)
             continue
         uploaded.append(
             DifyFile(
@@ -230,7 +246,7 @@ async def upload_cited_files_to_dify(
                 upload_file_id=file_id.strip(),
             )
         )
-    return uploaded
+    return _CitedUpload(uploaded, held_back)
 
 
 async def bind_cited_files_for_dify(
@@ -240,14 +256,17 @@ async def bind_cited_files_for_dify(
     client: AsyncDifyClient,
     dify_user: str,
 ) -> CitedFilesBind:
-    """Load cited seminar files, extract prompt text, and upload them to Dify."""
+    """Upload original cited files. Extract text only for files Dify did not take."""
     if not file_ids:
         return CitedFilesBind("", [])
     loaded = await load_cited_seminar_files(session_id, file_ids)
     if not loaded:
         return CitedFilesBind("", [])
-    excerpt = await asyncio.to_thread(cited_files_prompt_excerpt, loaded)
-    dify_files = await upload_cited_files_to_dify(client, dify_user, loaded)
+    uploaded = await upload_cited_files_to_dify(client, dify_user, loaded)
+    excerpt = ""
+    if uploaded.held_back:
+        excerpt = await asyncio.to_thread(cited_files_prompt_excerpt, uploaded.held_back)
+    dify_files = uploaded.files
     logger.info(
         "[MindmateSeminar] cited files session=%s loaded=%s excerpt_chars=%s dify_files=%s",
         session_id,
