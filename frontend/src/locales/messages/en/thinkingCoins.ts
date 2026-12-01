@@ -43,9 +43,9 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.school.topicsHint':
     'Select any that apply so we can route you to the right advisor',
   'thinkingCoins.school.topic.school_private': 'School partnership',
-  'thinkingCoins.school.topic.personal_membership': 'Personal trial',
+  'thinkingCoins.school.topic.personal_membership': 'Personal trial application',
   'thinkingCoins.school.topic.product_demo': 'Training courses',
-  'thinkingCoins.school.topic.tech_support': 'Account & tech support',
+  'thinkingCoins.school.topic.tech_support': 'Technical support',
   'thinkingCoins.school.topic.partnership': 'Partnership / channels',
   'thinkingCoins.school.topic.other': 'Other',
   'thinkingCoins.school.fieldName': 'Your name',

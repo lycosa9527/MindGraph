@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Consult copy** — The lead is 「可预约咨询服务，也可直接扫描企微名片联系」. Topics read 学校合作, 个人体验使用, and 培训课程服务. The WeCom card says 添加客服 / 获取更多平台资讯 / 企业微信放心添加. The official-account name is a light purple pill. The QR sits on the card background with no white plate.
+- **Consult copy** — The lead is 「可预约咨询服务，也可直接扫描企微名片联系」. Topics read 学校合作, 个人体验申请, 培训课程服务, and 技术支持咨询. The WeCom card says 添加客服 / 获取更多平台资讯 / 企业微信放心添加. The official-account name is a light purple pill. The QR sits on the card background with no white plate.
 - **File chips** — MindMate decodes percent-encoded filenames. PDF, PPTX, and DOCX use a folded-corner icon with type and size. Images are a thumbnail only. Several files stay on one row; arrows and a fade appear when the row overflows. Private messages, seminar messages, and seminar citations use the same chip. A cited `.mg` diagram is a purple MG chip, including titles that have no `.mg` suffix. In an open thread the composer grows upward so the chips sit above the field.
 
 ### Fixed

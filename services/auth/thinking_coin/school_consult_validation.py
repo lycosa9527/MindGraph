@@ -31,9 +31,9 @@ ORG_REQUIRED_TOPICS: frozenset[str] = frozenset({"school_private", "partnership"
 
 CONSULT_TOPIC_LABELS_ZH: dict[str, str] = {
     "school_private": "学校合作",
-    "personal_membership": "个人体验使用",
+    "personal_membership": "个人体验申请",
     "product_demo": "培训课程服务",
-    "tech_support": "账号与技术支持",
+    "tech_support": "技术支持咨询",
     "partnership": "渠道 / 合作洽谈",
     "other": "其他",
 }
