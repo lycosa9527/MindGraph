@@ -11,6 +11,7 @@ import { Download, ThumbsDown, ThumbsUp } from '@lucide/vue'
 import mindgraphLogo from '@/assets/mindgraph-logo-md.png'
 import I18nText from '@/components/common/I18nText.vue'
 import I18nTooltip from '@/components/common/I18nTooltip.vue'
+import MindmateFileChip from '@/components/mindmate/MindmateFileChip.vue'
 import { useLanguage, useNotifications } from '@/composables'
 import {
   confirmCanvasLibraryDiagramOpen,
@@ -35,7 +36,6 @@ import {
 import { extractMindmatePreviewCacheKey } from '@/utils/mindmateDiagramPreviewCache'
 import { notifyMindmateDiagramPreviewExpired } from '@/utils/mindmateDiagramPreviewExpiredNotify'
 import { displayMindmateUserQueryForUi } from '@/utils/mindmateExtensionPageContext'
-import { formatSeminarFileSize } from '@/utils/mindmateSeminarFolder'
 import { formatCollabMessageStamp } from '@/utils/mindmateSeminarRead'
 import { isTeachingInstructionReply } from '@/utils/mindmateTeachingDesignFlag'
 import { resolveUserAvatarEmoji, userAvatarImageSrc } from '@/utils/userAvatarEmoji'
@@ -410,33 +410,8 @@ watch(
 )
 
 // Get file icon based on type
-function documentBadge(filename: string): { label: string; color: string } {
-  const ext = filename.split('.').pop()?.toLowerCase() || ''
-  if (ext === 'pdf') {
-    return { label: 'PDF', color: '#e11d48' }
-  }
-  if (ext === 'doc' || ext === 'docx') {
-    return { label: 'DOC', color: '#3b82f6' }
-  }
-  if (ext === 'xls' || ext === 'xlsx') {
-    return { label: 'XLS', color: '#16a34a' }
-  }
-  if (ext === 'ppt' || ext === 'pptx') {
-    return { label: 'PPT', color: '#ea580c' }
-  }
-  return { label: 'DOC', color: '#94a3b8' }
-}
-
-function documentMeta(file: { size: number }, sentAt: number): string {
-  const parts: string[] = []
-  if (file.size > 0) {
-    parts.push(formatSeminarFileSize(file.size))
-  }
-  const time = formatCollabMessageStamp(new Date(sentAt).toISOString())
-  if (time) {
-    parts.push(time)
-  }
-  return parts.join(' · ')
+function dmFileMetaExtra(sentAt: number): string {
+  return formatCollabMessageStamp(new Date(sentAt).toISOString())
 }
 
 function downloadDmFile(file: { name: string; preview_url?: string }): void {
@@ -449,21 +424,6 @@ function downloadDmFile(file: { name: string; preview_url?: string }): void {
   anchor.target = '_blank'
   anchor.rel = 'noopener'
   anchor.click()
-}
-
-function getFileIcon(type: string): string {
-  switch (type) {
-    case 'image':
-      return '🖼️'
-    case 'audio':
-      return '🎵'
-    case 'video':
-      return '🎬'
-    case 'document':
-      return '📄'
-    default:
-      return '📎'
-  }
 }
 
 function handleSaveEdit() {
@@ -620,33 +580,22 @@ function handleMarkdownClick(event: MouseEvent) {
               <!-- Attached files -->
               <div
                 v-if="message.files && message.files.length > 0"
-                class="message-files flex flex-col gap-2 mb-2"
+                class="message-files mm-dm-files"
               >
-                <template
+                <MindmateFileChip
                   v-for="file in message.files"
                   :key="file.id"
+                  :name="file.name"
+                  :size="file.size"
+                  :type="file.type"
+                  :preview-url="file.preview_url"
+                  :meta-extra="dmFileMetaExtra(message.timestamp)"
                 >
-                  <div
-                    v-if="file.type === 'document'"
-                    class="mm-dm-doc"
+                  <template
+                    v-if="file.type === 'document' && file.preview_url"
+                    #actions
                   >
-                    <span
-                      class="mm-dm-doc__badge"
-                      :style="{ background: documentBadge(file.name).color }"
-                    >
-                      {{ documentBadge(file.name).label }}
-                    </span>
-                    <span class="mm-dm-doc__text">
-                      <span class="mm-dm-doc__name">{{ file.name }}</span>
-                      <span
-                        v-if="documentMeta(file, message.timestamp)"
-                        class="mm-dm-doc__meta"
-                      >
-                        {{ documentMeta(file, message.timestamp) }}
-                      </span>
-                    </span>
                     <button
-                      v-if="file.preview_url"
                       type="button"
                       class="mm-dm-doc__download"
                       :aria-label="t('mindmate.docViewer.download')"
@@ -657,21 +606,8 @@ function handleMarkdownClick(event: MouseEvent) {
                         aria-hidden="true"
                       />
                     </button>
-                  </div>
-                  <div
-                    v-else
-                    class="file-attachment flex items-center gap-1.5 px-2 py-1 bg-white/20 rounded text-xs"
-                  >
-                    <img
-                      v-if="file.preview_url"
-                      :src="file.preview_url"
-                      :alt="file.name"
-                      class="w-6 h-6 object-cover rounded"
-                    />
-                    <span v-else>{{ getFileIcon(file.type) }}</span>
-                    <span class="max-w-[80px] truncate">{{ file.name }}</span>
-                  </div>
-                </template>
+                  </template>
+                </MindmateFileChip>
               </div>
               <p class="whitespace-pre-wrap text-sm leading-normal m-0">
                 {{ userVisibleContent }}
@@ -1084,53 +1020,11 @@ function handleMarkdownClick(event: MouseEvent) {
   color: inherit;
 }
 
-.mm-dm-doc {
+.mm-dm-files {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
-  width: max-content;
-  max-width: min(22rem, 100%);
-  padding: 8px 8px 8px 10px;
-  border: 1px solid #efeae4;
-  border-radius: 12px;
-  background: #fff;
-  color: #1c1917;
-}
-
-.mm-dm-doc__badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  color: #fff;
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.mm-dm-doc__text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.mm-dm-doc__name {
-  overflow: hidden;
-  max-width: 15rem;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.3;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.mm-dm-doc__meta {
-  color: #a8a29e;
-  font-size: 12px;
-  line-height: 1.3;
+  margin-bottom: 8px;
 }
 
 .mm-dm-doc__download {

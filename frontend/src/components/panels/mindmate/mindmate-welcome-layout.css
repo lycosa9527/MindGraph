@@ -275,10 +275,33 @@
     0 4px 14px rgba(148, 163, 184, 0.05);
 }
 
-.mindmate-stage--welcome .input-area-fullpage .input-container-fullpage.mindmate-input-compose--expanded {
+.mindmate-stage--welcome
+  .input-area-fullpage
+  .input-container-fullpage.mindmate-input-compose--expanded {
   height: 296px;
   min-height: 296px;
   max-height: 296px;
+}
+
+.mindmate-stage--welcome
+  .input-area-fullpage
+  .input-container-fullpage.mindmate-input-compose--with-files {
+  height: auto;
+  min-height: 148px;
+  max-height: none;
+}
+
+.mindmate-stage--welcome
+  .input-area-fullpage
+  .input-container-fullpage.mindmate-input-compose--with-files.mindmate-input-compose--expanded {
+  min-height: 296px;
+}
+
+.mindmate-stage--welcome
+  .input-area-fullpage
+  .input-container-fullpage.mindmate-input-compose--with-files
+  .input-field-fullpage {
+  min-height: 52px;
 }
 
 .mindmate-stage--welcome .input-area-fullpage .input-container-fullpage:focus-within {
@@ -361,12 +384,8 @@
   stroke: #fff;
 }
 
-.mindmate-stage--welcome
-  .input-actions-fullpage
-  .send-btn-fullpage:not(.stop):disabled,
-.mindmate-stage--welcome
-  .input-actions-fullpage
-  .send-btn-fullpage:not(.stop).is-disabled {
+.mindmate-stage--welcome .input-actions-fullpage .send-btn-fullpage:not(.stop):disabled,
+.mindmate-stage--welcome .input-actions-fullpage .send-btn-fullpage:not(.stop).is-disabled {
   --el-button-bg-color: #e5e7eb;
   --el-button-border-color: #e5e7eb;
   --el-button-text-color: #9ca3af;
@@ -379,14 +398,8 @@
   box-shadow: none;
 }
 
-.mindmate-stage--welcome
-  .input-actions-fullpage
-  .send-btn-fullpage:not(.stop):disabled
-  svg,
-.mindmate-stage--welcome
-  .input-actions-fullpage
-  .send-btn-fullpage:not(.stop).is-disabled
-  svg {
+.mindmate-stage--welcome .input-actions-fullpage .send-btn-fullpage:not(.stop):disabled svg,
+.mindmate-stage--welcome .input-actions-fullpage .send-btn-fullpage:not(.stop).is-disabled svg {
   color: #9ca3af;
   stroke: #9ca3af;
 }
@@ -492,6 +505,12 @@
   border-color: #e9e5ff;
   background: #fff;
   box-shadow: 0 8px 24px rgba(109, 94, 252, 0.08);
+}
+
+.mindmate-stage--thread .input-container-fullpage.mindmate-input-compose--with-files {
+  min-height: 0;
+  height: auto;
+  overflow: visible;
 }
 
 .mindmate-stage--thread .input-container-fullpage:focus-within {

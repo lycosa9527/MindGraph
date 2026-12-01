@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.234] - 2026-12-01
+
+> **The contact dialog can point at the official account, and MindMate shows each uploaded file as a typed chip in private chat and seminars.**
+
+### Added
+
+- **Official account** — The contact dialog keeps the WeCom card and adds a WeChat official-account row under it (QR, 「搜索微信公众号」, and 「思维发展型学校联盟」). The dialog stays the same size; the WeCom code shrinks to make room.
+- **联系我们** — The account menu adds 联系我们 under 快速指南. It opens the same consult dialog.
+
+### Changed
+
+- **Consult copy** — The lead is 「可预约咨询服务，也可直接扫描企微名片联系」. Topics read 学校合作, 个人体验使用, and 培训课程服务. The WeCom card says 添加客服 / 获取更多平台资讯 / 企业微信放心添加. The official-account name is a light purple pill. The QR sits on the card background with no white plate.
+- **File chips** — MindMate decodes percent-encoded filenames. PDF, PPTX, and DOCX use a folded-corner icon with type and size. Images are a thumbnail only. Several files stay on one row; arrows and a fade appear when the row overflows. Private messages, seminar messages, and seminar citations use the same chip. A cited `.mg` diagram is a purple MG chip, including titles that have no `.mg` suffix. In an open thread the composer grows upward so the chips sit above the field.
+
+### Fixed
+
+- **Seminar resources** — 上传文件 and the composer upload open the system file picker. A file that just uploaded stays in 资源. A slower list from before the upload no longer replaces it.
+
+### Tests
+
+- [`frontend/tests/mindmateComposerUpload.spec.ts`](frontend/tests/mindmateComposerUpload.spec.ts) covers a decoded Chinese filename and the MG label for a diagram citation.
+
 ## [5.180.233] - 2026-11-30
 
 > **School managers can see and end live seminars, and a missing Office preview no longer fills the error log.**

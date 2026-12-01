@@ -49,7 +49,12 @@ def test_school_consultation_allows_anonymous(client: TestClient) -> None:
     """Anonymous landing-page contact may submit without auth (rate-limited by IP)."""
     response = client.post(
         "/api/auth/thinking-coins/school-consultation",
-        json={"name": "A", "phone": "13800138000", "organization": "School"},
+        json={
+            "name": "A",
+            "phone": "13800138000",
+            "organization": "School",
+            "topics": ["school_private"],
+        },
     )
     # Without WeCom configured in tests this is typically 503; must not be 401.
     assert response.status_code != 401
@@ -61,7 +66,7 @@ def test_school_consultation_validation(client: TestClient, authed_user: SimpleN
     _ = authed_user
     response = client.post(
         "/api/auth/thinking-coins/school-consultation",
-        json={"name": "", "phone": "1", "organization": "School"},
+        json={"name": "", "phone": "1", "organization": "School", "topics": ["school_private"]},
     )
     assert response.status_code == 422
 
@@ -84,7 +89,12 @@ def test_school_consultation_rejects_invalid_phone(
     _ = authed_user
     response = client.post(
         "/api/auth/thinking-coins/school-consultation",
-        json={"name": "张三", "phone": "not-a-phone", "organization": "测试学校"},
+        json={
+            "name": "张三",
+            "phone": "not-a-phone",
+            "organization": "测试学校",
+            "topics": ["school_private"],
+        },
     )
     assert response.status_code == 422
 
@@ -114,7 +124,12 @@ def test_school_consultation_not_configured(
     _ = authed_user
     response = client.post(
         "/api/auth/thinking-coins/school-consultation",
-        json={"name": "张三", "phone": "13800000000", "organization": "测试学校"},
+        json={
+            "name": "张三",
+            "phone": "13800000000",
+            "organization": "测试学校",
+            "topics": ["school_private"],
+        },
     )
     assert response.status_code == 503
 
@@ -144,7 +159,12 @@ def test_school_consultation_delivery_failed(
     _ = authed_user
     response = client.post(
         "/api/auth/thinking-coins/school-consultation",
-        json={"name": "张三", "phone": "13800000000", "organization": "测试学校"},
+        json={
+            "name": "张三",
+            "phone": "13800000000",
+            "organization": "测试学校",
+            "topics": ["school_private"],
+        },
     )
     assert response.status_code == 502
 
@@ -179,6 +199,7 @@ def test_school_consultation_success(
             "phone": "13800000000",
             "organization": "测试学校",
             "note": "需要私有化部署",
+            "topics": ["school_private", "product_demo"],
         },
     )
     assert response.status_code == 200

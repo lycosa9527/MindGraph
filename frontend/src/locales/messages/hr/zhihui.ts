@@ -24,9 +24,11 @@ export default {
   'zhihui.promptPlaceholder.image': 'Unesite svoju inspiraciju…',
   'zhihui.promptPlaceholder.video': 'Opišite scenu, kameru i ritam...',
   'zhihui.promptPlaceholder.diagram': 'Odaberite mentalnu mapu i kliknite Generiraj',
-  'zhihui.composerHint.image': 'Koristite tekst za opis slike i generirajte nastavne ilustracije i vizualne materijale jednim klikom',
+  'zhihui.composerHint.image':
+    'Koristite tekst za opis slike i generirajte nastavne ilustracije i vizualne materijale jednim klikom',
   'zhihui.composerHint.video': 'Sprema se pristup mogućnostima Wensheng Video i Tusheng Video',
-  'zhihui.composerHint.diagram': 'Odaberite mentalnu mapu za generiranje dijagrama nastavnog sadržaja iz perspektive učenika',
+  'zhihui.composerHint.diagram':
+    'Odaberite mentalnu mapu za generiranje dijagrama nastavnog sadržaja iz perspektive učenika',
   'zhihui.diagram.selectMindmap': 'Odaberite mapu uma',
   'zhihui.diagram.selectMindmapHint': 'Odaberite mentalnu mapu iznad',
   'zhihui.diagram.selectMindmapFirst': 'Prvo odaberite mentalnu mapu',
@@ -34,7 +36,8 @@ export default {
   'zhihui.diagram.loadFailed': 'Učitavanje mentalne mape nije uspjelo',
   'zhihui.diagram.emptyDeck': 'Nakon odabira mentalne mape kliknite Generiraj',
   'zhihui.diagram.waitingSlides': 'Programi za tečajeve se generiraju, pričekajte...',
-  'zhihui.diagram.jobStarted': 'Generiranje programa za nastavu je počelo. Napredak možete provjeriti u povijesti.',
+  'zhihui.diagram.jobStarted':
+    'Generiranje programa za nastavu je počelo. Napredak možete provjeriti u povijesti.',
   'zhihui.diagram.phaseQueued': 'Zadaci su u redu čekanja...',
   'zhihui.diagram.phasePlanning': 'Izrada nastavnog plana i programa...',
   'zhihui.diagram.phasePlanningBranches': 'Planiranje raznih tema...',
@@ -49,7 +52,8 @@ export default {
   'zhihui.diagram.toastPlanning': 'Izrada nastavnog plana i programa...',
   'zhihui.diagram.toastGenerating': 'Tečaj se izvlači, može potrajati nekoliko minuta',
   'zhihui.diagram.toastComplete': 'Programi za nastavu su spremni',
-  'zhihui.diagram.toastPartial': 'Program za nastavu je djelomično dovršen i može se nastaviti generirati.',
+  'zhihui.diagram.toastPartial':
+    'Program za nastavu je djelomično dovršen i može se nastaviti generirati.',
   'zhihui.diagram.toastCancelled': 'Generiranje programa za nastavu je otkazano',
   'zhihui.diagram.batchProgress': 'Serija {current}/{total}',
   'zhihui.diagram.slideProgress': 'Generirano {current}/{total}',
@@ -58,7 +62,8 @@ export default {
   'zhihui.diagram.imageLoadFailed': 'Dijaprojekcija se nije uspjela učitati',
   'zhihui.diagram.retryImage': 'Pokušajte ponovno',
   'zhihui.diagram.teacherScript': 'Pripovijedanje učitelja',
-  'zhihui.diagram.teacherScriptHint': 'Objašnjenja u učionici usklađena s fokusom ilustracija i karata na ovoj stranici',
+  'zhihui.diagram.teacherScriptHint':
+    'Objašnjenja u učionici usklađena s fokusom ilustracija i karata na ovoj stranici',
   'zhihui.diagram.ttsPlay': 'Kliknite na mačića da pročitate naraciju ove stranice naglas',
   'zhihui.diagram.ttsStop': 'prestati čitati',
   'zhihui.diagram.ttsMute': 'nijemo pripovijedanje',
@@ -68,13 +73,15 @@ export default {
   'zhihui.attachReference': 'Dodajte referentnu sliku',
   'zhihui.attachReferenceHint': 'Do 3 slike, kao Qwen referenca',
   'zhihui.removeReference': 'Ukloni referentnu sliku',
-  'zhihui.referenceTooLarge': 'Referentna slika je prevelika (pojedinačna slika ne smije premašiti 4 MB)',
+  'zhihui.referenceTooLarge':
+    'Referentna slika je prevelika (pojedinačna slika ne smije premašiti 4 MB)',
   'zhihui.referenceInvalid': 'Odaberite PNG / JPG / WEBP sliku',
   'zhihui.referenceLimit': 'Dodajte do 3 referentne slike',
   'zhihui.sizeButton': 'Veličina slike',
   'zhihui.sizePanelTitle': 'Veličina slike',
   'zhihui.sizeOptional': 'Neobavezno',
-  'zhihui.sizeHint': 'Format je širina*visina. Ako nije navedeno, model će automatski preporučiti razlučivost na temelju riječi upita.',
+  'zhihui.sizeHint':
+    'Format je širina*visina. Ako nije navedeno, model će automatski preporučiti razlučivost na temelju riječi upita.',
   'zhihui.sizeLimits': 'Površina piksela 512×512–2048×2048; omjer stranica 1:8–8:1',
   'zhihui.size.auto': 'inteligentan',
   'zhihui.size.autoHint': 'automatski',
@@ -102,7 +109,8 @@ export default {
   'zhihui.empty': 'Još nema slike, pokušajte je generirati iznad.',
   'zhihui.loadFailed': 'Učitavanje povijesti nije uspjelo',
   'zhihui.delete': 'izbrisati',
-  'zhihui.deleteConfirm': 'Jeste li sigurni da želite izbrisati ovu sliku? Ova se radnja ne može poništiti.',
+  'zhihui.deleteConfirm':
+    'Jeste li sigurni da želite izbrisati ovu sliku? Ova se radnja ne može poništiti.',
   'zhihui.deleteTitle': 'Izbriši sliku',
   'zhihui.deleted': 'Izbrisano',
   'zhihui.deleteFailed': 'Brisanje nije uspjelo',

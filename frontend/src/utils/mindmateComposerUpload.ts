@@ -245,3 +245,168 @@ export function resolveDifyChatFileType(
   }
   return mindMateFileTypeFromMimeAndName(mimeType, filename)
 }
+
+/** Dify upload may return percent-encoded names; keep plain Unicode for the UI. */
+export function decodeMindMateFilename(raw: string | null | undefined): string {
+  const value = (raw || '').trim()
+  if (!value) {
+    return ''
+  }
+  if (!/%[0-9A-Fa-f]{2}/.test(value)) {
+    return value
+  }
+  try {
+    return decodeURIComponent(value)
+  } catch {
+    try {
+      return decodeURIComponent(value.replace(/%(?![0-9A-Fa-f]{2})/g, '%25'))
+    } catch {
+      return value
+    }
+  }
+}
+
+export function resolveMindMateUploadFilename(
+  apiName: string | null | undefined,
+  localName: string
+): string {
+  const local = localName.trim()
+  const decodedApi = decodeMindMateFilename(apiName)
+  if (local) {
+    return local
+  }
+  return decodedApi
+}
+
+export type MindMateFileChipTone = 'pdf' | 'pptx' | 'docx' | 'mg' | 'image' | 'file'
+
+export type MindMateFileChipToneHints = {
+  contentType?: string
+  fileId?: string
+  diagramId?: string | null
+}
+
+/** MindGraph interchange / seminar diagram citations (title often has no .mg). */
+export function isMindMateMgChipSource(
+  filename: string,
+  hints: MindMateFileChipToneHints = {}
+): boolean {
+  const name = decodeMindMateFilename(filename)
+  if (fileExtensionFromName(name) === 'mg') {
+    return true
+  }
+  if (hints.diagramId) {
+    return true
+  }
+  const fileId = (hints.fileId || '').toLowerCase()
+  if (fileId.startsWith('diagram:') || fileId.startsWith('canvas:')) {
+    return true
+  }
+  const contentType = (hints.contentType || '').toLowerCase()
+  return (
+    contentType.includes('mindgraph') ||
+    contentType.includes('x-mindgraph') ||
+    contentType === 'application/x-mg' ||
+    contentType.endsWith('+mg')
+  )
+}
+
+export function mindMateFileChipTone(
+  filename: string,
+  fileType?: MindMateFile['type'],
+  hints: MindMateFileChipToneHints = {}
+): MindMateFileChipTone {
+  if (isMindMateMgChipSource(filename, hints)) {
+    return 'mg'
+  }
+  if (fileType === 'image') {
+    return 'image'
+  }
+  const ext = fileExtensionFromName(decodeMindMateFilename(filename))
+  if (ext === 'pdf') {
+    return 'pdf'
+  }
+  if (ext === 'ppt' || ext === 'pptx') {
+    return 'pptx'
+  }
+  if (ext === 'doc' || ext === 'docx') {
+    return 'docx'
+  }
+  if (DIFY_IMAGE_EXTENSIONS.has(ext)) {
+    return 'image'
+  }
+  return 'file'
+}
+
+/** Category label shown under the filename (PDF · 3.4 MB). */
+export function mindMateFileCategoryLabel(
+  filename: string,
+  fileType?: MindMateFile['type'],
+  hints: MindMateFileChipToneHints = {}
+): string {
+  switch (mindMateFileChipTone(filename, fileType, hints)) {
+    case 'pdf':
+      return 'PDF'
+    case 'pptx':
+      return 'PPTX'
+    case 'docx':
+      return 'Word'
+    case 'mg':
+      return 'MG'
+    case 'image':
+      return 'Image'
+    default: {
+      const ext = fileExtensionFromName(decodeMindMateFilename(filename)).toUpperCase()
+      return ext || 'File'
+    }
+  }
+}
+
+export function mindMateFileBadgeLabel(
+  filename: string,
+  fileType?: MindMateFile['type'],
+  hints: MindMateFileChipToneHints = {}
+): string {
+  switch (mindMateFileChipTone(filename, fileType, hints)) {
+    case 'pdf':
+      return 'PDF'
+    case 'pptx':
+      return 'PPTX'
+    case 'docx':
+      return 'DOCX'
+    case 'mg':
+      return 'MG'
+    case 'image':
+      return 'IMG'
+    default: {
+      const ext = fileExtensionFromName(decodeMindMateFilename(filename)).toUpperCase()
+      return ext.slice(0, 4) || 'FILE'
+    }
+  }
+}
+
+export function formatMindMateFileSize(bytes: number): string {
+  if (!Number.isFinite(bytes) || bytes < 0) {
+    return ''
+  }
+  if (bytes < 1024) {
+    return `${bytes} B`
+  }
+  if (bytes < 1024 * 1024) {
+    const kb = bytes / 1024
+    return `${Number.isInteger(kb) ? String(kb) : kb.toFixed(1)} KB`
+  }
+  const mb = bytes / (1024 * 1024)
+  return `${Number.isInteger(mb) ? String(mb) : mb.toFixed(1)} MB`
+}
+
+export function mindMateFileMetaLine(
+  filename: string,
+  size: number,
+  fileType?: MindMateFile['type'],
+  hints: MindMateFileChipToneHints = {}
+): string {
+  const category = mindMateFileCategoryLabel(filename, fileType, hints)
+  const sizeText = formatMindMateFileSize(size)
+  return sizeText ? `${category} · ${sizeText}` : category
+}

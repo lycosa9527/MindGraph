@@ -24,17 +24,22 @@ export default {
   'zhihui.promptPlaceholder.image': 'Skriv inn inspirasjonen din...',
   'zhihui.promptPlaceholder.video': 'Beskriv scenen, kameraarbeidet og rytmen...',
   'zhihui.promptPlaceholder.diagram': 'Velg tankekartet og klikk Generer',
-  'zhihui.composerHint.image': 'Bruk tekst til å beskrive bildet og generer undervisningsillustrasjoner og visuelt materiell med ett klikk',
-  'zhihui.composerHint.video': 'Wensheng Video- og Tusheng Video-funksjonene er i ferd med å bli tilgjengelige',
-  'zhihui.composerHint.diagram': 'Velg tankekart for å generere et kursvarediagram fra elevens perspektiv',
+  'zhihui.composerHint.image':
+    'Bruk tekst til å beskrive bildet og generer undervisningsillustrasjoner og visuelt materiell med ett klikk',
+  'zhihui.composerHint.video':
+    'Wensheng Video- og Tusheng Video-funksjonene er i ferd med å bli tilgjengelige',
+  'zhihui.composerHint.diagram':
+    'Velg tankekart for å generere et kursvarediagram fra elevens perspektiv',
   'zhihui.diagram.selectMindmap': 'Velg et tankekart',
   'zhihui.diagram.selectMindmapHint': 'Velg et tankekart ovenfor',
   'zhihui.diagram.selectMindmapFirst': 'Velg et tankekart først',
-  'zhihui.diagram.emptyLibrary': 'Det er ikke noe tankekart ennå, vennligst lagre det i diagrambiblioteket først.',
+  'zhihui.diagram.emptyLibrary':
+    'Det er ikke noe tankekart ennå, vennligst lagre det i diagrambiblioteket først.',
   'zhihui.diagram.loadFailed': 'Kunne ikke laste inn tankekartet',
   'zhihui.diagram.emptyDeck': 'Etter å ha valgt tankekartet, klikk Generer',
   'zhihui.diagram.waitingSlides': 'Kursmateriell genereres, vennligst vent...',
-  'zhihui.diagram.jobStarted': 'Generering av kursmateriell har startet. Du kan sjekke fremdriften i historien.',
+  'zhihui.diagram.jobStarted':
+    'Generering av kursmateriell har startet. Du kan sjekke fremdriften i historien.',
   'zhihui.diagram.phaseQueued': 'Oppgaver står i kø...',
   'zhihui.diagram.phasePlanning': 'Utforming av pensum...',
   'zhihui.diagram.phasePlanningBranches': 'Planlegger ulike emner...',
@@ -49,7 +54,8 @@ export default {
   'zhihui.diagram.toastPlanning': 'Utforming av pensum...',
   'zhihui.diagram.toastGenerating': 'Kursmateriell blir tegnet, det kan ta noen minutter',
   'zhihui.diagram.toastComplete': 'Kursutstyret er klart',
-  'zhihui.diagram.toastPartial': 'Kursmaterialet er delvis fullført og kan fortsette å bli generert.',
+  'zhihui.diagram.toastPartial':
+    'Kursmaterialet er delvis fullført og kan fortsette å bli generert.',
   'zhihui.diagram.toastCancelled': 'Generering av kursmateriell kansellert',
   'zhihui.diagram.batchProgress': 'Batch {current}/{total}',
   'zhihui.diagram.slideProgress': 'Generert {current}/{total}',
@@ -58,7 +64,8 @@ export default {
   'zhihui.diagram.imageLoadFailed': 'Lysbildefremvisningen kunne ikke lastes inn',
   'zhihui.diagram.retryImage': 'Prøv igjen',
   'zhihui.diagram.teacherScript': 'Lærerfortelling',
-  'zhihui.diagram.teacherScriptHint': 'Klasseromsforklaringer tilpasset fokuset til illustrasjonene og kartene på denne siden',
+  'zhihui.diagram.teacherScriptHint':
+    'Klasseromsforklaringer tilpasset fokuset til illustrasjonene og kartene på denne siden',
   'zhihui.diagram.ttsPlay': 'Klikk på kattungen for å lese fortellingen på denne siden høyt',
   'zhihui.diagram.ttsStop': 'slutte å lese',
   'zhihui.diagram.ttsMute': 'stum fortelling',
@@ -74,7 +81,8 @@ export default {
   'zhihui.sizeButton': 'Bildestørrelse',
   'zhihui.sizePanelTitle': 'Bildestørrelse',
   'zhihui.sizeOptional': 'Valgfri',
-  'zhihui.sizeHint': 'Formatet er bredde*høyde. Hvis ikke spesifisert, vil modellen automatisk anbefale oppløsningen basert på ledeteksten.',
+  'zhihui.sizeHint':
+    'Formatet er bredde*høyde. Hvis ikke spesifisert, vil modellen automatisk anbefale oppløsningen basert på ledeteksten.',
   'zhihui.sizeLimits': 'Pikselområde 512×512–2048×2048; sideforhold 1:8–8:1',
   'zhihui.size.auto': 'intelligent',
   'zhihui.size.autoHint': 'automatisk',
@@ -102,7 +110,8 @@ export default {
   'zhihui.empty': 'Det er ikke noe bilde ennå, prøv å generere det ovenfor.',
   'zhihui.loadFailed': 'Kunne ikke laste inn loggen',
   'zhihui.delete': 'slette',
-  'zhihui.deleteConfirm': 'Er du sikker på at du vil slette dette bildet? Denne handlingen kan ikke angres.',
+  'zhihui.deleteConfirm':
+    'Er du sikker på at du vil slette dette bildet? Denne handlingen kan ikke angres.',
   'zhihui.deleteTitle': 'Slett bilde',
   'zhihui.deleted': 'Slettet',
   'zhihui.deleteFailed': 'Sletting mislyktes',

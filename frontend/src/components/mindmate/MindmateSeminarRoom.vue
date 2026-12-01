@@ -10,6 +10,7 @@ import { ElButton } from 'element-plus'
 import { Share2, Sparkles, X } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
+import MindmateFileChip from '@/components/mindmate/MindmateFileChip.vue'
 import MindmateSeminarBreadcrumb from '@/components/mindmate/MindmateSeminarBreadcrumb.vue'
 import MindmateSeminarBriefStrip from '@/components/mindmate/MindmateSeminarBriefStrip.vue'
 import MindmateSeminarComposerTools from '@/components/mindmate/MindmateSeminarComposerTools.vue'
@@ -58,6 +59,7 @@ import { useSeminarMindgraphPrompt } from '@/composables/mindmate/useSeminarMind
 import { createMindmateSeminarOrgBackend } from '@/composables/social/createMindmateSeminarOrgBackend'
 import { useAuthStore } from '@/stores/auth'
 import { authFetch } from '@/utils/api'
+import { mindMateFileTypeFromMimeAndName } from '@/utils/mindmateComposerUpload'
 import {
   hasGeneratedDiagramImage,
   parseMindmateDiagramLibraryId,
@@ -930,10 +932,9 @@ async function handleSend() {
         tokens.push(seminarMessageFileToken(saved.id, saved.filename))
       }
       fileBlock = tokens.join('\n')
-      const sentKeys = new Set(attached.map((item) => item.key))
-      seminarComposerAttachments.value = seminarComposerAttachments.value.filter(
-        (item) => !sentKeys.has(item.key)
-      )
+      for (const item of attached) {
+        removeSeminarComposerAttachment(item.key)
+      }
     } catch (error) {
       seminarComposerCitations.value = [...cited, ...seminarComposerCitations.value]
       notify.errorKey(seminarFolderErrorKey(error))
@@ -1454,33 +1455,35 @@ watch(seminarHighlightNotices, () => {
           </button>
           <div
             v-if="!isSpectator && seminarComposerAttachments.length > 0"
-            class="mindmate-seminar-room__citations"
+            class="mindmate-seminar-room__file-chips"
           >
-            <button
+            <MindmateFileChip
               v-for="item in seminarComposerAttachments"
               :key="item.key"
-              type="button"
-              class="mindmate-seminar-room__citation"
-              @click="removeSeminarComposerAttachment(item.key)"
-            >
-              <span class="mindmate-seminar-room__citation-name">{{ item.name }}</span>
-              <span class="mindmate-seminar-room__citation-x">×</span>
-            </button>
+              :name="item.name"
+              :size="item.file.size"
+              :type="mindMateFileTypeFromMimeAndName(item.file.type, item.name)"
+              :preview-url="item.previewUrl"
+              removable
+              @remove="removeSeminarComposerAttachment(item.key)"
+            />
           </div>
           <div
             v-if="!isSpectator && citations.length > 0"
-            class="mindmate-seminar-room__citations"
+            class="mindmate-seminar-room__file-chips"
           >
-            <button
+            <MindmateFileChip
               v-for="item in citations"
               :key="item.fileId"
-              type="button"
-              class="mindmate-seminar-room__citation"
-              @click="removeSeminarCitation(item.fileId)"
-            >
-              <span class="mindmate-seminar-room__citation-name">📎 {{ item.filename }}</span>
-              <span class="mindmate-seminar-room__citation-x">×</span>
-            </button>
+              :name="item.filename"
+              :size="item.sizeBytes"
+              :file-id="item.fileId"
+              :content-type="item.contentType"
+              :diagram-id="item.diagramId"
+              :type="mindMateFileTypeFromMimeAndName(item.contentType, item.filename)"
+              removable
+              @remove="removeSeminarCitation(item.fileId)"
+            />
           </div>
           <p
             v-if="isSpectator"
@@ -1708,39 +1711,23 @@ watch(seminarHighlightNotices, () => {
   box-shadow: 0 8px 24px rgba(109, 94, 252, 0.08);
 }
 
-.mindmate-seminar-room__citations {
+.mindmate-seminar-room__file-chips {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-wrap: nowrap;
+  gap: 8px;
   width: 90%;
   max-width: 90%;
   margin: 0 auto 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.mindmate-seminar-room__citation {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  max-width: 100%;
-  height: 28px;
-  padding: 0 10px;
-  border: 1px solid #ddd6fe;
-  border-radius: 999px;
-  background: #f5f3ff;
-  color: #5b21b6;
-  font-size: 12px;
-  cursor: pointer;
+.mindmate-seminar-room__file-chips::-webkit-scrollbar {
+  display: none;
 }
 
-.mindmate-seminar-room__citation-name {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.mindmate-seminar-room__citation-x {
-  opacity: 0.7;
+.mindmate-seminar-room__file-chips :deep(.mm-file-chip) {
+  flex: 0 0 auto;
 }
 
 .mindmate-seminar-room__select-bar,

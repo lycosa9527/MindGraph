@@ -6,7 +6,7 @@ import logging
 from typing import Any, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from config.database import get_async_db
@@ -19,8 +19,12 @@ from services.auth.thinking_coin.school_consult_validation import (
     NOTE_MAX_LEN,
     ORG_MAX_LEN,
     PHONE_MAX_LEN,
+    TOPICS_MAX,
+    note_required_for_topics,
+    organization_required_for_topics,
     sanitize_consult_field,
     validate_consult_phone,
+    validate_consult_topics,
 )
 from services.auth.thinking_coin.school_consult_notify import (
     map_notify_result_to_http_status,
@@ -199,12 +203,13 @@ async def post_claim_event(
 
 
 class SchoolConsultationBody(BaseModel):
-    """School-tier consultation form submission."""
+    """Consultation form submission (landing contact + school tab)."""
 
     name: str = Field(min_length=1, max_length=NAME_MAX_LEN)
     phone: str = Field(min_length=1, max_length=PHONE_MAX_LEN)
-    organization: str = Field(min_length=1, max_length=ORG_MAX_LEN)
+    organization: str = Field(default="", max_length=ORG_MAX_LEN)
     note: str = Field(default="", max_length=NOTE_MAX_LEN)
+    topics: list[str] = Field(min_length=1, max_length=TOPICS_MAX)
 
     @field_validator("name")
     @classmethod
@@ -215,8 +220,11 @@ class SchoolConsultationBody(BaseModel):
     @field_validator("organization")
     @classmethod
     def validate_organization(cls, value: str) -> str:
-        """Sanitize organization name before outbound WeCom markdown."""
-        return sanitize_consult_field(value, max_len=ORG_MAX_LEN)
+        """Optional org — empty allowed until model_validator checks topic rules."""
+        trimmed = value.strip()
+        if not trimmed:
+            return ""
+        return sanitize_consult_field(trimmed, max_len=ORG_MAX_LEN)
 
     @field_validator("phone")
     @classmethod
@@ -232,6 +240,21 @@ class SchoolConsultationBody(BaseModel):
         if not trimmed:
             return ""
         return sanitize_consult_field(trimmed, max_len=NOTE_MAX_LEN, keep_newlines=True)
+
+    @field_validator("topics")
+    @classmethod
+    def validate_topics(cls, value: list[str]) -> list[str]:
+        """Require known topic ids."""
+        return validate_consult_topics(value)
+
+    @model_validator(mode="after")
+    def validate_topic_dependent_fields(self) -> SchoolConsultationBody:
+        """Enforce topic-dependent required fields after field validators."""
+        if organization_required_for_topics(self.topics) and not self.organization:
+            raise ValueError("organization required for selected topics")
+        if note_required_for_topics(self.topics) and not self.note:
+            raise ValueError("note required when topic includes other")
+        return self
 
 
 class SchoolConsultationResponse(BaseModel):
@@ -272,6 +295,7 @@ async def post_school_consultation(
         phone=body.phone,
         organization=body.organization,
         note=note,
+        topics=body.topics,
         user=current_user,
         org_name=org_name,
     )

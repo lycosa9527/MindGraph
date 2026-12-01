@@ -24,17 +24,22 @@ export default {
   'zhihui.promptPlaceholder.image': 'Indtast din inspiration...',
   'zhihui.promptPlaceholder.video': 'Beskriv scenen, kameraarbejdet og rytmen...',
   'zhihui.promptPlaceholder.diagram': 'Vælg mindmap, og klik på Generer',
-  'zhihui.composerHint.image': 'Brug tekst til at beskrive billedet og generer undervisningsillustrationer og visuelle materialer med et enkelt klik',
-  'zhihui.composerHint.video': 'Wensheng Video og Tusheng Video kapaciteter er ved at blive tilgået',
-  'zhihui.composerHint.diagram': 'Vælg mindmap for at generere et kursusmaterialediagram fra elevens perspektiv',
+  'zhihui.composerHint.image':
+    'Brug tekst til at beskrive billedet og generer undervisningsillustrationer og visuelle materialer med et enkelt klik',
+  'zhihui.composerHint.video':
+    'Wensheng Video og Tusheng Video kapaciteter er ved at blive tilgået',
+  'zhihui.composerHint.diagram':
+    'Vælg mindmap for at generere et kursusmaterialediagram fra elevens perspektiv',
   'zhihui.diagram.selectMindmap': 'Vælg et mindmap',
   'zhihui.diagram.selectMindmapHint': 'Vælg venligst et mindmap ovenfor',
   'zhihui.diagram.selectMindmapFirst': 'Vælg venligst først et mindmap',
-  'zhihui.diagram.emptyLibrary': 'Der er endnu ikke noget mindmap, gem det først i diagrambiblioteket.',
+  'zhihui.diagram.emptyLibrary':
+    'Der er endnu ikke noget mindmap, gem det først i diagrambiblioteket.',
   'zhihui.diagram.loadFailed': 'Kunne ikke indlæse mindmap',
   'zhihui.diagram.emptyDeck': 'Når du har valgt tankekortet, skal du klikke på Generer',
   'zhihui.diagram.waitingSlides': 'Courseware bliver genereret, vent venligst...',
-  'zhihui.diagram.jobStarted': 'Courseware generation er startet. Du kan tjekke fremskridtene i historikken.',
+  'zhihui.diagram.jobStarted':
+    'Courseware generation er startet. Du kan tjekke fremskridtene i historikken.',
   'zhihui.diagram.phaseQueued': 'Opgaverne står i kø...',
   'zhihui.diagram.phasePlanning': 'Udformning af pensum...',
   'zhihui.diagram.phasePlanningBranches': 'Planlægger forskellige emner...',
@@ -47,9 +52,11 @@ export default {
   'zhihui.diagram.phaseComplete': 'Kursusudstyr er klar',
   'zhihui.diagram.phaseCancelled': 'Annulleret',
   'zhihui.diagram.toastPlanning': 'Udformning af pensum...',
-  'zhihui.diagram.toastGenerating': 'Courseware er ved at blive tegnet, det kan tage et par minutter',
+  'zhihui.diagram.toastGenerating':
+    'Courseware er ved at blive tegnet, det kan tage et par minutter',
   'zhihui.diagram.toastComplete': 'Kursusudstyr er klar',
-  'zhihui.diagram.toastPartial': 'Kursusmaterialet er delvist færdigt og kan fortsætte med at blive genereret.',
+  'zhihui.diagram.toastPartial':
+    'Kursusmaterialet er delvist færdigt og kan fortsætte med at blive genereret.',
   'zhihui.diagram.toastCancelled': 'Generering af kursusmateriale annulleret',
   'zhihui.diagram.batchProgress': 'Batch {current}/{total}',
   'zhihui.diagram.slideProgress': 'Genereret {current}/{total}',
@@ -58,7 +65,8 @@ export default {
   'zhihui.diagram.imageLoadFailed': 'Diasshow kunne ikke indlæses',
   'zhihui.diagram.retryImage': 'Prøv igen',
   'zhihui.diagram.teacherScript': 'Lærerfortælling',
-  'zhihui.diagram.teacherScriptHint': 'Klasseværelsesforklaringer tilpasset fokus på illustrationerne og kortene på denne side',
+  'zhihui.diagram.teacherScriptHint':
+    'Klasseværelsesforklaringer tilpasset fokus på illustrationerne og kortene på denne side',
   'zhihui.diagram.ttsPlay': 'Klik på killingen for at læse denne sides fortælling højt',
   'zhihui.diagram.ttsStop': 'stoppe med at læse',
   'zhihui.diagram.ttsMute': 'stum fortælling',
@@ -68,13 +76,15 @@ export default {
   'zhihui.attachReference': 'Tilføj referencebillede',
   'zhihui.attachReferenceHint': 'Op til 3 billeder, som Qwen-reference',
   'zhihui.removeReference': 'Fjern referencebillede',
-  'zhihui.referenceTooLarge': 'Referencebilledet er for stort (enkelt billede bør ikke overstige 4MB)',
+  'zhihui.referenceTooLarge':
+    'Referencebilledet er for stort (enkelt billede bør ikke overstige 4MB)',
   'zhihui.referenceInvalid': 'Vælg venligst PNG / JPG / WEBP billede',
   'zhihui.referenceLimit': 'Tilføj op til 3 referencebilleder',
   'zhihui.sizeButton': 'Billedstørrelse',
   'zhihui.sizePanelTitle': 'Billedstørrelse',
   'zhihui.sizeOptional': 'Valgfri',
-  'zhihui.sizeHint': 'Formatet er bredde*højde. Hvis det ikke er angivet, vil modellen automatisk anbefale opløsningen baseret på promptordet.',
+  'zhihui.sizeHint':
+    'Formatet er bredde*højde. Hvis det ikke er angivet, vil modellen automatisk anbefale opløsningen baseret på promptordet.',
   'zhihui.sizeLimits': 'Pixelområde 512×512–2048×2048; billedformat 1:8–8:1',
   'zhihui.size.auto': 'intelligent',
   'zhihui.size.autoHint': 'automatisk',
@@ -102,7 +112,8 @@ export default {
   'zhihui.empty': 'Der er ikke noget billede endnu, prøv venligst at generere det ovenfor.',
   'zhihui.loadFailed': 'Historien kunne ikke indlæses',
   'zhihui.delete': 'slette',
-  'zhihui.deleteConfirm': 'Er du sikker på, at du vil slette dette billede? Denne handling kan ikke fortrydes.',
+  'zhihui.deleteConfirm':
+    'Er du sikker på, at du vil slette dette billede? Denne handling kan ikke fortrydes.',
   'zhihui.deleteTitle': 'Slet billede',
   'zhihui.deleted': 'Slettet',
   'zhihui.deleteFailed': 'Sletning mislykkedes',

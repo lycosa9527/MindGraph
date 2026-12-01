@@ -290,6 +290,7 @@ function citeDiagram(label: string, imagePath: string): void {
     filename: diagramLabel(label),
     contentType: 'image/png',
     sizeBytes: 0,
+    diagramId: imagePath,
   })
   notify.successKey('mindmate.docViewer.cited')
 }

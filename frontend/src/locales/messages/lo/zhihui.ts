@@ -24,8 +24,10 @@ export default {
   'zhihui.promptPlaceholder.image': 'ໃສ່ແຮງບັນດານໃຈຂອງເຈົ້າ...',
   'zhihui.promptPlaceholder.video': 'ອະທິບາຍ scene, camerawork ແລະຈັງຫວະ...',
   'zhihui.promptPlaceholder.diagram': 'ເລືອກແຜນທີ່ໃຈແລ້ວຄລິກສ້າງ',
-  'zhihui.composerHint.image': 'ໃຊ້ຂໍ້ຄວາມເພື່ອອະທິບາຍຮູບພາບ ແລະສ້າງພາບປະກອບການສອນ ແລະອຸປະກອນການເບິ່ງເຫັນດ້ວຍການຄລິກດຽວ',
-  'zhihui.composerHint.video': 'ຄວາມສາມາດຂອງວິດີໂອ Wensheng ແລະ Tusheng Video ກໍາລັງຈະໄດ້ຮັບການເຂົ້າເຖິງ',
+  'zhihui.composerHint.image':
+    'ໃຊ້ຂໍ້ຄວາມເພື່ອອະທິບາຍຮູບພາບ ແລະສ້າງພາບປະກອບການສອນ ແລະອຸປະກອນການເບິ່ງເຫັນດ້ວຍການຄລິກດຽວ',
+  'zhihui.composerHint.video':
+    'ຄວາມສາມາດຂອງວິດີໂອ Wensheng ແລະ Tusheng Video ກໍາລັງຈະໄດ້ຮັບການເຂົ້າເຖິງ',
   'zhihui.composerHint.diagram': 'ເລືອກແຜນທີ່ໃຈເພື່ອສ້າງແຜນວາດຫຼັກສູດຈາກທັດສະນະຂອງຜູ້ຮຽນ',
   'zhihui.diagram.selectMindmap': 'ເລືອກແຜນທີ່ໃຈ',
   'zhihui.diagram.selectMindmapHint': 'ກະລຸນາເລືອກແຜນທີ່ຈິດໃຈຂ້າງເທິງ',
@@ -34,7 +36,8 @@ export default {
   'zhihui.diagram.loadFailed': 'ໂຫຼດແຜນທີ່ໃຈບໍ່ສຳເລັດ',
   'zhihui.diagram.emptyDeck': 'ຫຼັງຈາກເລືອກແຜນທີ່ຈິດໃຈ, ຄລິກສ້າງ',
   'zhihui.diagram.waitingSlides': 'Courseware ກຳລັງຖືກສ້າງຂື້ນ, ກະລຸນາລໍຖ້າ...',
-  'zhihui.diagram.jobStarted': 'ການຜະລິດ Courseware ໄດ້ເລີ່ມຕົ້ນ. ທ່ານສາມາດກວດສອບຄວາມຄືບຫນ້າໃນປະຫວັດສາດ.',
+  'zhihui.diagram.jobStarted':
+    'ການຜະລິດ Courseware ໄດ້ເລີ່ມຕົ້ນ. ທ່ານສາມາດກວດສອບຄວາມຄືບຫນ້າໃນປະຫວັດສາດ.',
   'zhihui.diagram.phaseQueued': 'ໜ້າວຽກຖືກຈັດຄິວ...',
   'zhihui.diagram.phasePlanning': 'ອອກແບບຫຼັກສູດ...',
   'zhihui.diagram.phasePlanningBranches': 'ການວາງແຜນຫົວຂໍ້ຕ່າງໆ ...',
@@ -58,7 +61,8 @@ export default {
   'zhihui.diagram.imageLoadFailed': 'ການໂຫຼດ Slideshow ບໍ່ສຳເລັດ',
   'zhihui.diagram.retryImage': 'ລອງອີກຄັ້ງ',
   'zhihui.diagram.teacherScript': 'ຄຳບັນຍາຍຂອງຄູ',
-  'zhihui.diagram.teacherScriptHint': 'ຄໍາອະທິບາຍໃນຫ້ອງຮຽນສອດຄ່ອງກັບຈຸດສຸມຂອງຮູບປະກອບແລະແຜນທີ່ໃນຫນ້ານີ້',
+  'zhihui.diagram.teacherScriptHint':
+    'ຄໍາອະທິບາຍໃນຫ້ອງຮຽນສອດຄ່ອງກັບຈຸດສຸມຂອງຮູບປະກອບແລະແຜນທີ່ໃນຫນ້ານີ້',
   'zhihui.diagram.ttsPlay': 'ຄລິກທີ່ລູກແມວເພື່ອອ່ານຄຳບັນຍາຍຂອງໜ້ານີ້ດັງໆ',
   'zhihui.diagram.ttsStop': 'ຢຸດການອ່ານ',
   'zhihui.diagram.ttsMute': 'ສຽງບັນຍາຍ',
@@ -74,7 +78,8 @@ export default {
   'zhihui.sizeButton': 'ຂະຫນາດຮູບພາບ',
   'zhihui.sizePanelTitle': 'ຂະຫນາດຮູບພາບ',
   'zhihui.sizeOptional': 'ທາງເລືອກ',
-  'zhihui.sizeHint': 'ຮູບແບບແມ່ນ width*height. ຖ້າບໍ່ໄດ້ລະບຸ, ຮູບແບບຈະແນະນໍາການແກ້ໄຂອັດຕະໂນມັດໂດຍອີງໃສ່ຄໍາທີ່ກະຕຸ້ນເຕືອນ.',
+  'zhihui.sizeHint':
+    'ຮູບແບບແມ່ນ width*height. ຖ້າບໍ່ໄດ້ລະບຸ, ຮູບແບບຈະແນະນໍາການແກ້ໄຂອັດຕະໂນມັດໂດຍອີງໃສ່ຄໍາທີ່ກະຕຸ້ນເຕືອນ.',
   'zhihui.sizeLimits': 'ພື້ນທີ່ Pixel 512×512–2048×2048; ອັດຕາສ່ວນ 1:8–8:1',
   'zhihui.size.auto': 'ອັດສະລິຍະ',
   'zhihui.size.autoHint': 'ອັດຕະໂນມັດ',

@@ -24,17 +24,21 @@ export default {
   'zhihui.promptPlaceholder.image': 'Zadajte svoju inšpiráciu…',
   'zhihui.promptPlaceholder.video': 'Opíš scénu, kameru a rytmus...',
   'zhihui.promptPlaceholder.diagram': 'Vyberte myšlienkovú mapu a kliknite na Generovať',
-  'zhihui.composerHint.image': 'Pomocou textu popíšte obrázok a vytvorte učebné ilustrácie a vizuálne materiály jediným kliknutím',
+  'zhihui.composerHint.image':
+    'Pomocou textu popíšte obrázok a vytvorte učebné ilustrácie a vizuálne materiály jediným kliknutím',
   'zhihui.composerHint.video': 'Možnosti Wensheng Video a Tusheng Video sa čoskoro sprístupnia',
-  'zhihui.composerHint.diagram': 'Vyberte myšlienkovú mapu, aby ste vytvorili schému výučby z pohľadu študenta',
+  'zhihui.composerHint.diagram':
+    'Vyberte myšlienkovú mapu, aby ste vytvorili schému výučby z pohľadu študenta',
   'zhihui.diagram.selectMindmap': 'Vyberte si myšlienkovú mapu',
   'zhihui.diagram.selectMindmapHint': 'Vyberte myšlienkovú mapu vyššie',
   'zhihui.diagram.selectMindmapFirst': 'Najprv vyberte myšlienkovú mapu',
-  'zhihui.diagram.emptyLibrary': 'Zatiaľ neexistuje žiadna myšlienková mapa, najskôr ju uložte do knižnice diagramov.',
+  'zhihui.diagram.emptyLibrary':
+    'Zatiaľ neexistuje žiadna myšlienková mapa, najskôr ju uložte do knižnice diagramov.',
   'zhihui.diagram.loadFailed': 'Nepodarilo sa načítať myšlienkovú mapu',
   'zhihui.diagram.emptyDeck': 'Po výbere myšlienkovej mapy kliknite na Generovať',
   'zhihui.diagram.waitingSlides': 'Výukový softvér sa generuje, čakajte prosím...',
-  'zhihui.diagram.jobStarted': 'Generovanie výukového softvéru sa začalo. Priebeh môžete skontrolovať v histórii.',
+  'zhihui.diagram.jobStarted':
+    'Generovanie výukového softvéru sa začalo. Priebeh môžete skontrolovať v histórii.',
   'zhihui.diagram.phaseQueued': 'Úlohy sú zaradené do poradia...',
   'zhihui.diagram.phasePlanning': 'Navrhovanie učebných osnov...',
   'zhihui.diagram.phasePlanningBranches': 'Plánovanie rôznych tém...',
@@ -49,7 +53,8 @@ export default {
   'zhihui.diagram.toastPlanning': 'Navrhovanie učebných osnov...',
   'zhihui.diagram.toastGenerating': 'Výukový program sa kreslí, môže to trvať niekoľko minút',
   'zhihui.diagram.toastComplete': 'Výukový program je pripravený',
-  'zhihui.diagram.toastPartial': 'Výukový softvér je čiastočne dokončený a môže pokračovať vo vytváraní.',
+  'zhihui.diagram.toastPartial':
+    'Výukový softvér je čiastočne dokončený a môže pokračovať vo vytváraní.',
   'zhihui.diagram.toastCancelled': 'Generovanie výukového softvéru bolo zrušené',
   'zhihui.diagram.batchProgress': 'Dávka {current}/{total}',
   'zhihui.diagram.slideProgress': 'Vygenerované {current}/{total}',
@@ -58,7 +63,8 @@ export default {
   'zhihui.diagram.imageLoadFailed': 'Nepodarilo sa načítať prezentáciu',
   'zhihui.diagram.retryImage': 'Skúste to znova',
   'zhihui.diagram.teacherScript': 'Učiteľské rozprávanie',
-  'zhihui.diagram.teacherScriptHint': 'Vysvetlivky pre triedu v súlade so zameraním ilustrácií a máp na tejto stránke',
+  'zhihui.diagram.teacherScriptHint':
+    'Vysvetlivky pre triedu v súlade so zameraním ilustrácií a máp na tejto stránke',
   'zhihui.diagram.ttsPlay': 'Kliknite na mačiatko a prečítajte si nahlas rozprávanie tejto stránky',
   'zhihui.diagram.ttsStop': 'prestať čítať',
   'zhihui.diagram.ttsMute': 'nemé rozprávanie',
@@ -68,13 +74,15 @@ export default {
   'zhihui.attachReference': 'Pridajte referenčný obrázok',
   'zhihui.attachReferenceHint': 'Až 3 obrázky, ako referencia Qwen',
   'zhihui.removeReference': 'Odstráňte referenčný obrázok',
-  'zhihui.referenceTooLarge': 'Referenčný obrázok je príliš veľký (jeden obrázok by nemal presiahnuť 4 MB)',
+  'zhihui.referenceTooLarge':
+    'Referenčný obrázok je príliš veľký (jeden obrázok by nemal presiahnuť 4 MB)',
   'zhihui.referenceInvalid': 'Vyberte obrázok PNG / JPG / WEBP',
   'zhihui.referenceLimit': 'Pridajte až 3 referenčné obrázky',
   'zhihui.sizeButton': 'Veľkosť obrázka',
   'zhihui.sizePanelTitle': 'Veľkosť obrázka',
   'zhihui.sizeOptional': 'Voliteľné',
-  'zhihui.sizeHint': 'Formát je šírka*výška. Ak nie je špecifikované, model automaticky odporučí rozlíšenie na základe výzvy.',
+  'zhihui.sizeHint':
+    'Formát je šírka*výška. Ak nie je špecifikované, model automaticky odporučí rozlíšenie na základe výzvy.',
   'zhihui.sizeLimits': 'Plocha pixelov 512×512–2048×2048; pomer strán 1:8–8:1',
   'zhihui.size.auto': 'inteligentný',
   'zhihui.size.autoHint': 'automatické',
@@ -102,7 +110,8 @@ export default {
   'zhihui.empty': 'Zatiaľ tu nie je žiadny obrázok, skúste ho vygenerovať vyššie.',
   'zhihui.loadFailed': 'Načítanie histórie zlyhalo',
   'zhihui.delete': 'vymazať',
-  'zhihui.deleteConfirm': 'Naozaj chcete odstrániť tento obrázok? Túto akciu nie je možné vrátiť späť.',
+  'zhihui.deleteConfirm':
+    'Naozaj chcete odstrániť tento obrázok? Túto akciu nie je možné vrátiť späť.',
   'zhihui.deleteTitle': 'Odstrániť obrázok',
   'zhihui.deleted': 'Odstránené',
   'zhihui.deleteFailed': 'Odstránenie zlyhalo',
