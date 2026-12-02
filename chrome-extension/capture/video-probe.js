@@ -6,7 +6,7 @@
 (function (global) {
   "use strict";
 
-  const MAX_URL_LENGTH = 8000;
+  const MAX_URL_LENGTH = 20000;
 
   /**
    * @param {unknown} value
@@ -277,6 +277,12 @@
       .replace(/\s*[-_|｜]\s*优酷[\s\S]*$/, "")
       .replace(/\s*[-_|｜]\s*爱奇艺[\s\S]*$/, "")
       .replace(/\s*[-_|｜]\s*抖音[\s\S]*$/, "")
+      .replace(/\s*[-_|｜]\s*YouTube[\s\S]*$/i, "")
+      .replace(/\s*[-_|｜]\s*TikTok[\s\S]*$/i, "")
+      .replace(/\s*[-_|｜]\s*Vimeo[\s\S]*$/i, "")
+      .replace(/\s*[-_|｜]\s*Dailymotion[\s\S]*$/i, "")
+      .replace(/\s*[-_|｜]\s*Reddit[\s\S]*$/i, "")
+      .replace(/\s*[-_|｜]\s*Instagram[\s\S]*$/i, "")
       .replace(/\s+/g, " ")
       .trim()
       .slice(0, 200);
@@ -334,6 +340,15 @@
       ? mediaApi.collectLessonTarget(page)
       : "";
     const audioUrl = lessonUrl || elementAudioUrl();
+    const codecApi = global.MindGraphVideoCodec;
+    const codecCandidates = codecApi ? codecApi.collectCandidates(page) : [];
+    let film = save;
+    if ((!film || !film.saveVideoUrl) && codecApi) {
+      const coded = codecApi.pickCoded(codecCandidates);
+      if (coded) {
+        film = { saveKind: coded.saveKind, saveVideoUrl: coded.url, saveAudioUrl: "" };
+      }
+    }
     const hasTag =
       typeof document !== "undefined" &&
       typeof document.querySelector === "function" &&
@@ -345,9 +360,46 @@
       title: pageTitle(),
       audioUrl: audioUrl.slice(0, MAX_URL_LENGTH),
       pageUrl,
-      saveKind: save.saveKind || "",
-      saveVideoUrl: (save.saveVideoUrl || "").slice(0, MAX_URL_LENGTH),
-      saveAudioUrl: (save.saveAudioUrl || "").slice(0, MAX_URL_LENGTH),
+      saveKind: film.saveKind || "",
+      saveVideoUrl: (film.saveVideoUrl || "").slice(0, MAX_URL_LENGTH),
+      saveAudioUrl: (film.saveAudioUrl || "").slice(0, MAX_URL_LENGTH),
+      downloadable: Boolean(film.saveVideoUrl),
+      codecCandidates,
+    };
+  }
+
+  /**
+   * Sync read, then Douyin's own detail API when the page has not published a file.
+   * @returns {Promise<{ found: boolean, title: string, audioUrl: string, pageUrl: string, saveKind: string, saveVideoUrl: string, saveAudioUrl: string }>}
+   */
+  async function collectPageVideoAsync() {
+    const ready = collectPageVideo();
+    if (ready.saveVideoUrl) {
+      return ready;
+    }
+    const platforms = global.MindGraphVideoPlatforms;
+    if (!platforms || typeof platforms.collectSaveAsync !== "function") {
+      return ready;
+    }
+    let extra = null;
+    try {
+      extra = await platforms.collectSaveAsync(typeof window === "undefined" ? null : window);
+    } catch {
+      extra = null;
+    }
+    if (!extra || !extra.saveVideoUrl) {
+      return ready;
+    }
+    return {
+      found: true,
+      title: ready.title,
+      audioUrl: ready.audioUrl || extra.saveVideoUrl,
+      pageUrl: ready.pageUrl,
+      saveKind: extra.saveKind || "file",
+      saveVideoUrl: extra.saveVideoUrl,
+      saveAudioUrl: extra.saveAudioUrl || "",
+      downloadable: true,
+      codecCandidates: ready.codecCandidates || [],
     };
   }
 
@@ -359,13 +411,24 @@
     try {
       payload = collectPageVideo();
     } catch {
-      payload = { found: false, title: "", audioUrl: "", pageUrl: "", saveKind: "", saveVideoUrl: "", saveAudioUrl: "" };
+      payload = {
+        found: false,
+        title: "",
+        audioUrl: "",
+        pageUrl: "",
+        saveKind: "",
+        saveVideoUrl: "",
+        saveAudioUrl: "",
+        downloadable: false,
+        codecCandidates: [],
+      };
     }
     document.documentElement.setAttribute("data-mg-video", JSON.stringify(payload));
   }
 
   const api = {
     collectPageVideo,
+    collectPageVideoAsync,
     pickSmartEduPlaylist,
     pickSmartEduFilm,
     lessonFilmUrl,
@@ -374,11 +437,8 @@
     resolveLessonMedia,
   };
   const inExtension = typeof chrome !== "undefined" && chrome.runtime;
-  const inTest = typeof document === "undefined";
-  if (inExtension || inTest) {
-    global.MindGraphVideoProbe = api;
-  }
-  if (!inExtension) {
+  global.MindGraphVideoProbe = api;
+  if (typeof document !== "undefined" && !inExtension) {
     publishPageVideo();
   }
 })(typeof globalThis !== "undefined" ? globalThis : self);

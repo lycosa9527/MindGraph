@@ -273,7 +273,7 @@
       if (!downloadVideoEl) {
         return;
       }
-      const show = Boolean(detectedVideo && detectedVideo.found);
+      const show = Boolean(detectedVideo && detectedVideo.downloadable);
       const pageUrl = show ? detectedVideo.pageUrl || "" : "";
       if (downloadVideoEl.dataset.page !== pageUrl) {
         setDownloadStatus("", "");
@@ -353,9 +353,10 @@
         renderDownloadVideo();
         return;
       }
-      if (response && response.found) {
+      if (response && (response.found || response.downloadable)) {
         detectedVideo = {
-          found: true,
+          found: Boolean(response.found),
+          downloadable: Boolean(response.downloadable),
           title: response.title || "",
           pageUrl: tab.url || response.pageUrl || "",
         };

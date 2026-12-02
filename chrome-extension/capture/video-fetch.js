@@ -57,7 +57,9 @@
       if (withRange) {
         init.headers = { Range: "bytes=0-" };
       }
-      const res = await fetch(audioUrl, global.MindGraphShared.mgatFetchInit(init));
+      // Page CDN, not the MindGraph API. Send the viewer's cookies for this host.
+      init.credentials = "include";
+      const res = await fetch(audioUrl, init);
       if (!res.ok || !res.body) {
         return null;
       }

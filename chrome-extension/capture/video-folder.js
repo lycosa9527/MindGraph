@@ -60,6 +60,7 @@
       method: "GET",
       headers: { Range: "bytes=0-0" },
       cache: "no-store",
+      credentials: "include",
     });
     try {
       if (!res.ok) {
@@ -101,7 +102,12 @@
       const root = await opfsRoot();
       const handle = await root.getFileHandle(name, { create: true });
       writable = await handle.createWritable();
-      const res = await fetch(url, { method: "GET", cache: "no-store", signal: controller.signal });
+      const res = await fetch(url, {
+        method: "GET",
+        cache: "no-store",
+        credentials: "include",
+        signal: controller.signal,
+      });
       if (!res.ok || !res.body) {
         if (res.body) {
           await res.body.cancel();

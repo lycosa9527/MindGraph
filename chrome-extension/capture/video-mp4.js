@@ -102,7 +102,7 @@
    * @returns {Promise<Uint8Array>}
    */
   async function fetchBounded(url, budget) {
-    const res = await fetch(url, { method: "GET", cache: "no-store" });
+    const res = await fetch(url, { method: "GET", cache: "no-store", credentials: "include" });
     if (!res.ok || !res.body) {
       throw new Error("VIDEO_MP4_FAILED");
     }

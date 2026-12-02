@@ -61,6 +61,11 @@ describe("video probe", () => {
     expect(probe.cleanVideoTitle("睡眠课_哔哩哔哩_bilibili")).toBe("睡眠课");
     expect(probe.cleanVideoTitle("  笔记 - 小红书  ")).toBe("笔记");
     expect(probe.cleanVideoTitle("拆装玩具_国家中小学智慧教育平台")).toBe("拆装玩具");
+    expect(probe.cleanVideoTitle("课堂 - YouTube")).toBe("课堂");
+    expect(probe.cleanVideoTitle("笔记 | TikTok")).toBe("笔记");
+    const longUrl = `https://cdn.example/${"a".repeat(9000)}`;
+    expect(probe.httpMediaUrl(longUrl)).toBe(longUrl);
+    expect(probe.httpMediaUrl(`https://cdn.example/${"a".repeat(21000)}`)).toBe("");
   });
 
   it("picks the SmartEdu 360p playlist and ignores documents", () => {
@@ -331,8 +336,23 @@ describe("video lesson wiring", () => {
     expect(fetcher).toContain("declarativeNetRequest");
     expect(fetcher).toContain("tabIds: [-1]");
     expect(manifest).toContain("declarativeNetRequestWithHostAccess");
+    expect(background).toContain('importScripts("capture/video-platform-url.js")');
+    expect(background).toContain('importScripts("capture/video-youtube.js")');
+    expect(background).toContain('importScripts("capture/video-byte.js")');
+    expect(background).toContain('importScripts("capture/video-platforms.js")');
+    expect(background).toContain('importScripts("capture/video-common.js")');
     expect(background).toContain('importScripts("capture/video-media.js")');
+    expect(background).toContain('importScripts("capture/video-codec.js")');
+    expect(lesson).toContain('"capture/video-codec.js"');
+    expect(panel).toContain("downloadable");
+    expect(lesson).toContain('"capture/video-platform-url.js"');
+    expect(lesson).toContain('"capture/video-youtube.js"');
+    expect(lesson).toContain('"capture/video-byte.js"');
+    expect(lesson).toContain('"capture/video-platforms.js"');
+    expect(lesson).toContain("text.length > 20000");
     expect(background).toContain('importScripts("capture/video-mp4.js")');
+    expect(background).toContain('importScripts("capture/video-watch-register.js")');
+    expect(lesson).toContain("collectPageVideoAsync");
     const mp4 = fs.readFileSync(path.join(extensionRoot, "capture/video-mp4.js"), "utf8");
     expect(mp4).toContain("saveToFolder");
     expect(mp4).toContain("downloadHlsAsMp4");

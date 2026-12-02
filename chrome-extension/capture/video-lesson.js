@@ -26,7 +26,7 @@
       return "";
     }
     const text = value.trim();
-    if (!text || text.length > 8000) {
+    if (!text || text.length > 20000) {
       return "";
     }
     if (text.startsWith("https://") || text.startsWith("http://")) {
@@ -198,13 +198,30 @@
       await chrome.scripting.executeScript({
         target: { tabId },
         world: "MAIN",
-        files: ["capture/video-media.js", "capture/video-probe.js"],
+        files: [
+          "capture/video-platform-url.js",
+          "capture/video-youtube.js",
+          "capture/video-byte.js",
+          "capture/video-platforms.js",
+          "capture/video-common.js",
+          "capture/video-media.js",
+          "capture/video-codec.js",
+          "capture/video-probe.js",
+        ],
       });
       const injected = await chrome.scripting.executeScript({
         target: { tabId },
         world: "MAIN",
-        func: () => {
+        func: async () => {
+          const api = globalThis.MindGraphVideoProbe;
           const root = document.documentElement;
+          if (api && typeof api.collectPageVideoAsync === "function") {
+            const payload = await api.collectPageVideoAsync();
+            if (root) {
+              root.removeAttribute("data-mg-video");
+            }
+            return JSON.stringify(payload || "");
+          }
           const raw = root ? root.getAttribute("data-mg-video") || "" : "";
           if (root) {
             root.removeAttribute("data-mg-video");
@@ -225,11 +242,36 @@
         saveKind: parsed.saveKind === "dash" || parsed.saveKind === "hls" || parsed.saveKind === "file" ? parsed.saveKind : "",
         saveVideoUrl: acceptedAudioUrl(parsed.saveVideoUrl),
         saveAudioUrl: acceptedAudioUrl(parsed.saveAudioUrl),
+        downloadable: Boolean(parsed.downloadable),
+        codecCandidates: (Array.isArray(parsed.codecCandidates) ? parsed.codecCandidates : [])
+          .map((item) => acceptedAudioUrl(item))
+          .filter(Boolean)
+          .slice(0, 6),
       };
-      if (typeof global.MindGraphVideoProbe.resolveLessonMedia === "function") {
-        return global.MindGraphVideoProbe.resolveLessonMedia(ready);
+      if (!ready.saveVideoUrl && global.MindGraphVideoCommon) {
+        const extra = await global.MindGraphVideoCommon.collectFromPage(ready.pageUrl);
+        if (extra && extra.saveVideoUrl) {
+          ready.saveVideoUrl = acceptedAudioUrl(extra.saveVideoUrl);
+          ready.saveKind = extra.saveKind === "hls" ? "hls" : "file";
+          ready.found = true;
+        }
       }
-      return ready;
+      if (!ready.saveVideoUrl && global.MindGraphVideoCodec) {
+        const picked = await global.MindGraphVideoCodec.resolveCandidates(ready.codecCandidates, ready.pageUrl);
+        if (picked) {
+          ready.saveVideoUrl = acceptedAudioUrl(picked.url);
+          ready.saveKind = picked.saveKind === "hls" ? "hls" : "file";
+          ready.found = true;
+        }
+      }
+      let result = ready;
+      if (typeof global.MindGraphVideoProbe.resolveLessonMedia === "function") {
+        result = await global.MindGraphVideoProbe.resolveLessonMedia(ready);
+      }
+      if (result) {
+        result.downloadable = Boolean(result.saveVideoUrl);
+      }
+      return result;
     } catch (err) {
       console.info("[MindGraph] video probe", err && err.message);
       return null;
@@ -559,6 +601,7 @@
           sendResponse({
             ok: true,
             found: Boolean(probed && probed.found),
+            downloadable: Boolean(probed && probed.downloadable),
             title: probed && probed.title ? probed.title : "",
             pageUrl: probed && probed.pageUrl ? probed.pageUrl : "",
           });

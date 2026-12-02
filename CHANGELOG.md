@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.239] - 2026-12-02
+
+> **Download MP4 can save the film the player already exposed on more sites.**
+
+### Added
+
+- **More players** — 下载 MP4 saves an H.264 file from TikTok and Douyin (player state, a media request the page already made, or Douyin's own detail API). A `/playwm/` address is stored as `/play/`. Vimeo, Dailymotion, Reddit, and a direct MP4 on Instagram, X, or Facebook use that same save. YouTube is saved when the player response includes an H.264 file and an AAC track. On any other site, the button appears when the open file is H.264 or AV1. Streamable, Twitch clips, Loom, Pinterest, and Bluesky use it when their public player API exposes a file. A Vimeo playlist marked as DRM is skipped. Extension **0.4.33**.
+
+### Tests
+
+- [`chrome-extension/test/video-platforms.spec.js`](chrome-extension/test/video-platforms.spec.js) covers those players, the watched-request list, and the H.264 or AV1 gate.
+
 ## [5.180.238] - 2026-12-02
 
 > **The contact dialog can point at the official account, and MindMate shows each uploaded file as a typed chip in private chat and seminars.**

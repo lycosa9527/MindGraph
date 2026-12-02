@@ -5,7 +5,7 @@
 (function (global) {
   "use strict";
 
-  const MAX_URL_LENGTH = 8000;
+  const MAX_URL_LENGTH = 20000;
   const BILI_HEIGHT = {
     16: 360,
     32: 480,
@@ -47,7 +47,12 @@
     if (/\.(mp4|m3u8|m4s|webm|flv|mov|m4a|mp3|aac|wav|ogg|flac)$/.test(path)) {
       return true;
     }
-    return path.includes("mpvideo.qpic.cn") || path.includes("googlevideo.com/videoplayback");
+    const lower = url.toLowerCase();
+    return path.includes("mpvideo.qpic.cn")
+      || path.includes("googlevideo.com/videoplayback")
+      || lower.includes("douyinvod.com")
+      || lower.includes("bytecdntp.com")
+      || lower.includes("mime_type=video_mp4");
   }
 
   /**
@@ -134,7 +139,8 @@
       const list = item[keys[index]];
       if (Array.isArray(list)) {
         for (let inner = 0; inner < list.length; inner += 1) {
-          const nested = httpMediaUrl(list[inner]) || (list[inner] && httpMediaUrl(list[inner].url));
+          const nested = httpMediaUrl(list[inner])
+            || (list[inner] && (httpMediaUrl(list[inner].url) || httpMediaUrl(list[inner].src)));
           if (nested) {
             return nested;
           }
@@ -292,8 +298,33 @@
   }
 
   /**
+   * @param {Window | null} page
    * @returns {string}
    */
+  function pickWatchedFilm(page) {
+    const doc = page && page.document
+      ? page.document
+      : (typeof document !== "undefined" ? document : null);
+    const root = doc && doc.documentElement;
+    const raw = root && root.dataset ? root.dataset.mgWatched || "" : "";
+    let list = [];
+    try {
+      list = JSON.parse(raw);
+    } catch {
+      list = [];
+    }
+    if (!Array.isArray(list)) {
+      return "";
+    }
+    for (let index = list.length - 1; index >= 0; index -= 1) {
+      const url = httpMediaUrl(String(list[index] || "").replace(/\/playwm\//g, "/play/"));
+      if (url && isMediaUrl(url)) {
+        return url;
+      }
+    }
+    return "";
+  }
+
   function pickPerformanceFilm() {
     if (typeof performance === "undefined" || !performance.getEntriesByType) {
       return "";
@@ -408,8 +439,21 @@
 
   /**
    * @param {Window | null} page
-   * @returns {string}
+   * @param {string} method
+   * @returns {object | string | null}
    */
+  function fromPlatforms(page, method) {
+    const platforms = global.MindGraphVideoPlatforms;
+    if (!platforms || typeof platforms[method] !== "function") {
+      return null;
+    }
+    try {
+      return platforms[method](page);
+    } catch {
+      return null;
+    }
+  }
+
   function collectLessonTarget(page) {
     let host = "";
     try {
@@ -420,6 +464,10 @@
     const win = page || (typeof window === "undefined" ? null : window);
     if (!win) {
       return "";
+    }
+    const platformLesson = fromPlatforms(win, "collectLesson");
+    if (platformLesson) {
+      return platformLesson;
     }
     if (host.includes("bilibili.com")) {
       try {
@@ -473,6 +521,10 @@
       host = "";
     }
     const win = page || (typeof window === "undefined" ? null : window);
+    const platformSave = fromPlatforms(win, "collectSave");
+    if (platformSave && platformSave.saveVideoUrl) {
+      return platformSave;
+    }
     if (host.includes("bilibili.com") && win) {
       let playinfo = null;
       try {
@@ -514,9 +566,11 @@
     if (!url) {
       const dom = pickDomFilm();
       const sniffed = pickPerformanceFilm();
+      const watched = pickWatchedFilm(win);
       const picked = bestUrl([
         { url: dom, width: resolutionHint(dom), bitrate: 0 },
         { url: sniffed, width: resolutionHint(sniffed), bitrate: kindForUrl(sniffed) === "hls" ? 1e7 : 0 },
+        { url: watched, width: resolutionHint(watched), bitrate: 0 },
       ]);
       url = picked;
     }
