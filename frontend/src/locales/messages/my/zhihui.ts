@@ -24,22 +24,17 @@ export default {
   'zhihui.promptPlaceholder.image': 'မင်းရဲ့ လှုံ့ဆော်မှုကို ထည့်ပါ...',
   'zhihui.promptPlaceholder.video': 'မြင်ကွင်း၊ ကင်မရာလုပ်ဆောင်မှုနှင့် ရစ်သမ်တို့ကို ဖော်ပြပါ...',
   'zhihui.promptPlaceholder.diagram': 'စိတ်မြေပုံကို ရွေးပြီး Generate ကိုနှိပ်ပါ။',
-  'zhihui.composerHint.image':
-    'ရုပ်ပုံဖော်ပြရန် စာသားကိုအသုံးပြု၍ တစ်ချက်နှိပ်ရုံဖြင့် သင်ကြားပုံဥပမာများနှင့် ရုပ်ပုံပစ္စည်းများကို ဖန်တီးပါ။',
-  'zhihui.composerHint.video':
-    'Wensheng Video နှင့် Tusheng Video စွမ်းရည်များကို အသုံးပြုနိုင်တော့မည်ဖြစ်သည်။',
-  'zhihui.composerHint.diagram':
-    'သင်ယူသူ၏ရှုထောင့်မှ သင်တန်းware diagram တစ်ခုဖန်တီးရန် စိတ်မြေပုံကို ရွေးချယ်ပါ။',
+  'zhihui.composerHint.image': 'ရုပ်ပုံဖော်ပြရန် စာသားကိုအသုံးပြု၍ တစ်ချက်နှိပ်ရုံဖြင့် သင်ကြားပုံဥပမာများနှင့် ရုပ်ပုံပစ္စည်းများကို ဖန်တီးပါ။',
+  'zhihui.composerHint.video': 'Wensheng Video နှင့် Tusheng Video စွမ်းရည်များကို အသုံးပြုနိုင်တော့မည်ဖြစ်သည်။',
+  'zhihui.composerHint.diagram': 'သင်ယူသူ၏ရှုထောင့်မှ သင်တန်းware diagram တစ်ခုဖန်တီးရန် စိတ်မြေပုံကို ရွေးချယ်ပါ။',
   'zhihui.diagram.selectMindmap': 'စိတ်မြေပုံကိုရွေးချယ်ပါ။',
   'zhihui.diagram.selectMindmapHint': 'အပေါ်က စိတ်မြေပုံကို ရွေးပါ။',
   'zhihui.diagram.selectMindmapFirst': 'ကျေးဇူးပြု၍ စိတ်မြေပုံကို ဦးစွာရွေးချယ်ပါ။',
-  'zhihui.diagram.emptyLibrary':
-    'စိတ်မြေပုံမပေါ်သေးပါ၊ ကျေးဇူးပြု၍ ၎င်းကို ပုံကြမ်းစာကြည့်တိုက်တွင် ဦးစွာသိမ်းဆည်းပါ။',
+  'zhihui.diagram.emptyLibrary': 'စိတ်မြေပုံမပေါ်သေးပါ၊ ကျေးဇူးပြု၍ ၎င်းကို ပုံကြမ်းစာကြည့်တိုက်တွင် ဦးစွာသိမ်းဆည်းပါ။',
   'zhihui.diagram.loadFailed': 'စိတ်မြေပုံကို တင်၍မရပါ။',
   'zhihui.diagram.emptyDeck': 'စိတ်မြေပုံကိုရွေးချယ်ပြီးနောက် Generate ကိုနှိပ်ပါ။',
   'zhihui.diagram.waitingSlides': 'Courseware ကို ထုတ်လုပ်နေပါသည်၊ ခဏစောင့်ပါ...',
-  'zhihui.diagram.jobStarted':
-    'Courseware မျိုးဆက် စတင်ပါပြီ။ သမိုင်းတွင်တိုးတက်မှုကိုသင်စစ်ဆေးနိုင်သည်။',
+  'zhihui.diagram.jobStarted': 'Courseware မျိုးဆက် စတင်ပါပြီ။ သမိုင်းတွင်တိုးတက်မှုကိုသင်စစ်ဆေးနိုင်သည်။',
   'zhihui.diagram.phaseQueued': 'လုပ်ဆောင်စရာများကို တန်းစီနေပါသည်...',
   'zhihui.diagram.phasePlanning': 'သင်ရိုးညွှန်းတမ်း ရေးဆွဲခြင်း...',
   'zhihui.diagram.phasePlanningBranches': 'ခေါင်းစဉ်အမျိုးမျိုးဖြင့် စီစဉ်...',
@@ -54,8 +49,7 @@ export default {
   'zhihui.diagram.toastPlanning': 'သင်ရိုးညွှန်းတမ်း ရေးဆွဲခြင်း...',
   'zhihui.diagram.toastGenerating': 'Courseware ကို ရေးဆွဲနေသည်၊ မိနစ်အနည်းငယ် ကြာနိုင်သည်။',
   'zhihui.diagram.toastComplete': 'သင်တန်းပစ္စည်းအဆင်သင့်ဖြစ်ပါပြီ။',
-  'zhihui.diagram.toastPartial':
-    'သင်တန်းဆော့ဖ်ဝဲသည် တစ်စိတ်တစ်ပိုင်း ပြီးမြောက်ပြီး ဆက်လက်ထုတ်လုပ်နိုင်ပါသည်။',
+  'zhihui.diagram.toastPartial': 'သင်တန်းဆော့ဖ်ဝဲသည် တစ်စိတ်တစ်ပိုင်း ပြီးမြောက်ပြီး ဆက်လက်ထုတ်လုပ်နိုင်ပါသည်။',
   'zhihui.diagram.toastCancelled': 'Courseware မျိုးဆက်ကို ပယ်ဖျက်လိုက်ပါပြီ။',
   'zhihui.diagram.batchProgress': 'အသုတ် {current}/{total}',
   'zhihui.diagram.slideProgress': 'ထုတ်လုပ်ခဲ့သည် {current}/{total}',
@@ -64,14 +58,12 @@ export default {
   'zhihui.diagram.imageLoadFailed': 'ဆလိုက်ရှိုးကို တင်၍မရပါ။',
   'zhihui.diagram.retryImage': 'ထပ်ကြိုးစားပါ။',
   'zhihui.diagram.teacherScript': 'ဆရာ့စကား',
-  'zhihui.diagram.teacherScriptHint':
-    'စာသင်ခန်း၏ ရှင်းလင်းချက်များသည် ဤစာမျက်နှာရှိ ပုံများနှင့် မြေပုံများ၏ အာရုံစူးစိုက်မှုဖြင့် ချိန်ညှိထားသည်။',
+  'zhihui.diagram.teacherScriptHint': 'စာသင်ခန်း၏ ရှင်းလင်းချက်များသည် ဤစာမျက်နှာရှိ ပုံများနှင့် မြေပုံများ၏ အာရုံစူးစိုက်မှုဖြင့် ချိန်ညှိထားသည်။',
   'zhihui.diagram.ttsPlay': 'ဤစာမျက်နှာ၏ဇာတ်ကြောင်းကို အသံထွက်ဖတ်ရန် ကြောင်လေးကိုနှိပ်ပါ။',
   'zhihui.diagram.ttsStop': 'စာဖတ်ခြင်းကို ရပ်လိုက်ပါ။',
   'zhihui.diagram.ttsMute': 'အသံတိတ်ဇာတ်ကြောင်း',
   'zhihui.diagram.ttsUnmute': 'ဇာတ်ကြောင်းဖတ်ခြင်းကို ဖွင့်ပါ။',
-  'zhihui.diagram.ttsFailed':
-    'ဇာတ်ကြောင်းပြောသူ ဖတ်ခြင်း မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ နောက်မှ ထပ်ကြိုးစားပါ။',
+  'zhihui.diagram.ttsFailed': 'ဇာတ်ကြောင်းပြောသူ ဖတ်ခြင်း မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ နောက်မှ ထပ်ကြိုးစားပါ။',
   'zhihui.refUploadSoon': 'အကိုးအကားပုံ အပ်လုဒ်ကို မကြာမီ ဆောင်ရွက်ပေးပါမည်။',
   'zhihui.attachReference': 'ရည်ညွှန်းပုံထည့်ပါ။',
   'zhihui.attachReferenceHint': 'Qwen အကိုးအကားအဖြစ် 3 ပုံအထိ',
@@ -82,8 +74,7 @@ export default {
   'zhihui.sizeButton': 'ပုံအရွယ်အစား',
   'zhihui.sizePanelTitle': 'ပုံအရွယ်အစား',
   'zhihui.sizeOptional': 'ရွေးချယ်ခွင့်',
-  'zhihui.sizeHint':
-    'ဖော်မတ်မှာ width*height ဖြစ်သည်။ မသတ်မှတ်ထားပါက၊ မော်ဒယ်သည် အချက်ပြစကားလုံးပေါ်အခြေခံ၍ ကြည်လင်ပြတ်သားမှုကို အလိုအလျောက် အကြံပြုလိမ့်မည်။',
+  'zhihui.sizeHint': 'ဖော်မတ်မှာ width*height ဖြစ်သည်။ မသတ်မှတ်ထားပါက၊ မော်ဒယ်သည် အချက်ပြစကားလုံးပေါ်အခြေခံ၍ ကြည်လင်ပြတ်သားမှုကို အလိုအလျောက် အကြံပြုလိမ့်မည်။',
   'zhihui.sizeLimits': 'Pixel ဧရိယာ 512×512–2048×2048; အချိုးအစား ၁:၈–၈:၁',
   'zhihui.size.auto': 'အသိဉာဏ်',
   'zhihui.size.autoHint': 'အလိုအလျောက်',

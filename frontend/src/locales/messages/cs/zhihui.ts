@@ -24,21 +24,17 @@ export default {
   'zhihui.promptPlaceholder.image': 'Zadejte svou inspiraci…',
   'zhihui.promptPlaceholder.video': 'Popište scénu, kameru a rytmus...',
   'zhihui.promptPlaceholder.diagram': 'Vyberte myšlenkovou mapu a klikněte na Generovat',
-  'zhihui.composerHint.image':
-    'Použijte text k popisu obrázku a vygenerujte výukové ilustrace a vizuální materiály jediným kliknutím',
+  'zhihui.composerHint.image': 'Použijte text k popisu obrázku a vygenerujte výukové ilustrace a vizuální materiály jediným kliknutím',
   'zhihui.composerHint.video': 'Brzy budou zpřístupněny funkce Wensheng Video a Tusheng Video',
-  'zhihui.composerHint.diagram':
-    'Vyberte myšlenkovou mapu a vygenerujte výukový diagram z pohledu studenta',
+  'zhihui.composerHint.diagram': 'Vyberte myšlenkovou mapu a vygenerujte výukový diagram z pohledu studenta',
   'zhihui.diagram.selectMindmap': 'Vyberte si myšlenkovou mapu',
   'zhihui.diagram.selectMindmapHint': 'Vyberte myšlenkovou mapu výše',
   'zhihui.diagram.selectMindmapFirst': 'Nejprve si prosím vyberte myšlenkovou mapu',
-  'zhihui.diagram.emptyLibrary':
-    'Zatím neexistuje žádná myšlenková mapa, nejprve ji prosím uložte do knihovny diagramů.',
+  'zhihui.diagram.emptyLibrary': 'Zatím neexistuje žádná myšlenková mapa, nejprve ji prosím uložte do knihovny diagramů.',
   'zhihui.diagram.loadFailed': 'Načtení myšlenkové mapy se nezdařilo',
   'zhihui.diagram.emptyDeck': 'Po výběru myšlenkové mapy klikněte na Generovat',
   'zhihui.diagram.waitingSlides': 'Výukový software se generuje, čekejte prosím...',
-  'zhihui.diagram.jobStarted':
-    'Generování Courseware začalo. Průběh můžete zkontrolovat v historii.',
+  'zhihui.diagram.jobStarted': 'Generování Courseware začalo. Průběh můžete zkontrolovat v historii.',
   'zhihui.diagram.phaseQueued': 'Úkoly jsou ve frontě...',
   'zhihui.diagram.phasePlanning': 'Navrhování sylabu...',
   'zhihui.diagram.phasePlanningBranches': 'Plánování různých témat...',
@@ -53,8 +49,7 @@ export default {
   'zhihui.diagram.toastPlanning': 'Navrhování sylabu...',
   'zhihui.diagram.toastGenerating': 'Výukový program se kreslí, může to trvat několik minut',
   'zhihui.diagram.toastComplete': 'Výukový program je připraven',
-  'zhihui.diagram.toastPartial':
-    'Výukový software je částečně dokončen a může být nadále generován.',
+  'zhihui.diagram.toastPartial': 'Výukový software je částečně dokončen a může být nadále generován.',
   'zhihui.diagram.toastCancelled': 'Generování výukového softwaru bylo zrušeno',
   'zhihui.diagram.batchProgress': 'Dávka {current}/{total}',
   'zhihui.diagram.slideProgress': 'Vygenerováno {current}/{total}',
@@ -63,8 +58,7 @@ export default {
   'zhihui.diagram.imageLoadFailed': 'Prezentaci se nepodařilo načíst',
   'zhihui.diagram.retryImage': 'Zkuste to znovu',
   'zhihui.diagram.teacherScript': 'Učitel vyprávění',
-  'zhihui.diagram.teacherScriptHint':
-    'Vysvětlivky pro učebny v souladu se zaměřením ilustrací a map na této stránce',
+  'zhihui.diagram.teacherScriptHint': 'Vysvětlivky pro učebny v souladu se zaměřením ilustrací a map na této stránce',
   'zhihui.diagram.ttsPlay': 'Kliknutím na kotě přečtete nahlas vyprávění této stránky',
   'zhihui.diagram.ttsStop': 'přestat číst',
   'zhihui.diagram.ttsMute': 'němé vyprávění',
@@ -74,15 +68,13 @@ export default {
   'zhihui.attachReference': 'Přidejte referenční obrázek',
   'zhihui.attachReferenceHint': 'Až 3 obrázky, jako reference Qwen',
   'zhihui.removeReference': 'Odstraňte referenční obrázek',
-  'zhihui.referenceTooLarge':
-    'Referenční obrázek je příliš velký (jeden obrázek by neměl přesáhnout 4 MB)',
+  'zhihui.referenceTooLarge': 'Referenční obrázek je příliš velký (jeden obrázek by neměl přesáhnout 4 MB)',
   'zhihui.referenceInvalid': 'Vyberte obrázek PNG / JPG / WEBP',
   'zhihui.referenceLimit': 'Přidejte až 3 referenční obrázky',
   'zhihui.sizeButton': 'Velikost obrázku',
   'zhihui.sizePanelTitle': 'Velikost obrázku',
   'zhihui.sizeOptional': 'Volitelný',
-  'zhihui.sizeHint':
-    'Formát je šířka*výška. Pokud není specifikováno, model automaticky doporučí rozlišení na základě výzvy.',
+  'zhihui.sizeHint': 'Formát je šířka*výška. Pokud není specifikováno, model automaticky doporučí rozlišení na základě výzvy.',
   'zhihui.sizeLimits': 'Plocha pixelů 512×512–2048×2048; poměr stran 1:8–8:1',
   'zhihui.size.auto': 'inteligentní',
   'zhihui.size.autoHint': 'automatický',

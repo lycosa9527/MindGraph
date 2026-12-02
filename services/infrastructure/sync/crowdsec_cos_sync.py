@@ -55,7 +55,7 @@ async def _get_local_merge_meta_async() -> Optional[Dict[str, Any]]:
         data = json.loads(raw)
         if isinstance(data, dict):
             return data
-    except (json.JSONDecodeError, OSError, TypeError) as exc:
+    except (json.JSONDecodeError, OSError, TypeError, RedisError) as exc:
         logger.debug("[CrowdSecCOS] could not read local meta: %s", exc)
     return None
 

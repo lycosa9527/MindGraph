@@ -79,7 +79,11 @@
       postProgress("collecting");
       const token = await resolveSmartEduToken(tabId, options && options.smarteduToken);
       const authHeaders = MindGraphDocExtract.buildSmartEduAuthHeaders(token);
-      const meta = await MindGraphDocExtract.fetchSmartEduMetadata(parsed.detailUrl, authHeaders);
+      const meta = await MindGraphDocExtract.fetchSmartEduMetadata(
+        parsed.detailUrl,
+        authHeaders,
+        parsed.classHourId,
+      );
       let assets = meta.assets;
       if (options && options.smarteduAssets && options.smarteduAssets.length) {
         assets = options.smarteduAssets;

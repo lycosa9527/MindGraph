@@ -364,6 +364,7 @@ declare module 'vue' {
     MindMateDingtalkBadge: typeof import('./components/sidebar/MindMateDingtalkBadge.vue')['default']
     MindmateDmDrawer: typeof import('./components/mindmate/MindmateDmDrawer.vue')['default']
     MindmateFileChip: typeof import('./components/mindmate/MindmateFileChip.vue')['default']
+    MindmateFileChipTrack: typeof import('./components/mindmate/MindmateFileChipTrack.vue')['default']
     MindmateHeader: typeof import('./components/panels/mindmate/MindmateHeader.vue')['default']
     MindmateHomeModeSwitch: typeof import('./components/mindmate/MindmateHomeModeSwitch.vue')['default']
     MindmateInput: typeof import('./components/panels/mindmate/MindmateInput.vue')['default']

@@ -34,6 +34,7 @@ from services.features.mindmate_seminar.group_members import (
     set_group_member_role,
 )
 from services.features.mindmate_seminar.manager_access import get_mindmate_seminar_manager
+from services.features.mindmate_seminar.message_history import seminar_user_label
 from services.features.mindmate_seminar.poke_notify import send_seminar_member_poke
 from services.features.mindmate_seminar.seminar_roles import (
     SEMINAR_ROLE_LEADER,
@@ -230,7 +231,7 @@ async def add_seminar_group_members(
         organization_id=session.organization_id,
     )
     poked = [user_id for user_id in inserted if user_id != current_user.id]
-    from_name = getattr(current_user, "name", None) or getattr(current_user, "username", None) or "Teacher"
+    from_name = seminar_user_label(current_user) or "Teacher"
     for user_id in poked:
         await send_seminar_member_poke(
             session=session,

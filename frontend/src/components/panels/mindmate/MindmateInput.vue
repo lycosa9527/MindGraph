@@ -6,12 +6,13 @@ import { ElButton, ElIcon, ElInput } from 'element-plus'
 
 import { VideoPause } from '@element-plus/icons-vue'
 
-import { ArrowRight, ChevronLeft, ChevronRight, Paperclip, Send } from '@lucide/vue'
+import { ArrowRight, Paperclip, Send } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
 import I18nTooltip from '@/components/common/I18nTooltip.vue'
 import UserAvatarGlyph from '@/components/common/UserAvatarGlyph.vue'
 import MindmateFileChip from '@/components/mindmate/MindmateFileChip.vue'
+import MindmateFileChipTrack from '@/components/mindmate/MindmateFileChipTrack.vue'
 import MindmateSeminarBriefForm from '@/components/mindmate/MindmateSeminarBriefForm.vue'
 import { useLanguage, useNotifications } from '@/composables'
 import { useBrowserPluginInstalled } from '@/composables/browserPluginPresence'
@@ -265,7 +266,6 @@ function onComposerResize(): void {
   if (!isWelcomeCompose()) {
     fitComposerToText()
   }
-  updatePendingFilesScroll()
 }
 
 onMounted(() => {
@@ -295,39 +295,7 @@ const isComposerDisabled = computed(
   () => props.composerLocked || props.isLoading || !authStore.isAuthenticated
 )
 
-const pendingFilesTrackRef = ref<HTMLElement | null>(null)
-const canScrollPendingFilesLeft = ref(false)
-const canScrollPendingFilesRight = ref(false)
-
-function updatePendingFilesScroll(): void {
-  const track = pendingFilesTrackRef.value
-  if (!track) {
-    canScrollPendingFilesLeft.value = false
-    canScrollPendingFilesRight.value = false
-    return
-  }
-  canScrollPendingFilesLeft.value = track.scrollLeft > 8
-  canScrollPendingFilesRight.value = track.scrollWidth - track.clientWidth - track.scrollLeft > 8
-}
-
-function scrollPendingFilesBy(direction: -1 | 1): void {
-  const track = pendingFilesTrackRef.value
-  if (!track) {
-    return
-  }
-  track.scrollBy({
-    left: direction * Math.max(160, track.clientWidth * 0.7),
-    behavior: 'smooth',
-  })
-}
-
-watch(
-  () => props.pendingFiles.map((file) => file.id).join('|'),
-  async () => {
-    await nextTick()
-    updatePendingFilesScroll()
-  }
-)
+const pendingFilesRevision = computed(() => props.pendingFiles.map((file) => file.id).join('|'))
 
 // Trigger file input
 function triggerFileUpload() {
@@ -542,56 +510,22 @@ defineExpose({ focus: focusComposer })
           'mindmate-input-compose--with-files': showFileUpload && pendingFiles.length > 0,
         }"
       >
-        <div
+        <MindmateFileChipTrack
           v-if="showFileUpload && pendingFiles.length > 0"
           class="pending-files-fullpage"
+          :revision="pendingFilesRevision"
         >
-          <div
-            ref="pendingFilesTrackRef"
-            class="pending-files-fullpage__track"
-            @scroll.passive="updatePendingFilesScroll"
-          >
-            <MindmateFileChip
-              v-for="file in pendingFiles"
-              :key="file.id"
-              :name="file.name"
-              :size="file.size"
-              :type="file.type"
-              :preview-url="file.preview_url"
-              removable
-              :remove-label="t('common.delete')"
-              @remove="emit('removeFile', file.id)"
-            />
-          </div>
-          <button
-            v-if="canScrollPendingFilesLeft"
-            type="button"
-            class="pending-files-fullpage__nav pending-files-fullpage__nav--prev"
-            aria-label="查看左侧文件"
-            @click="scrollPendingFilesBy(-1)"
-          >
-            <span class="pending-files-fullpage__nav-btn">
-              <ChevronLeft
-                :size="16"
-                :stroke-width="2.4"
-              />
-            </span>
-          </button>
-          <button
-            v-if="canScrollPendingFilesRight"
-            type="button"
-            class="pending-files-fullpage__nav pending-files-fullpage__nav--next"
-            aria-label="更多文件"
-            @click="scrollPendingFilesBy(1)"
-          >
-            <span class="pending-files-fullpage__nav-btn">
-              <ChevronRight
-                :size="16"
-                :stroke-width="2.4"
-              />
-            </span>
-          </button>
-        </div>
+          <MindmateFileChip
+            v-for="file in pendingFiles"
+            :key="file.id"
+            :name="file.name"
+            :size="file.size"
+            :type="file.type"
+            :preview-url="file.preview_url"
+            removable
+            @remove="emit('removeFile', file.id)"
+          />
+        </MindmateFileChipTrack>
 
         <div
           v-if="enableMentions && showMentionPicker"

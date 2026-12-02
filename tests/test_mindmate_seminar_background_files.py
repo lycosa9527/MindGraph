@@ -1,6 +1,7 @@
 """Background-file names stay on an allow-list of documents and images."""
 
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
@@ -9,6 +10,7 @@ from services.features.mindmate_seminar.background_files import (
     background_content_type,
     filename_for_rename,
     local_seminar_attachment,
+    resolve_background_download,
     safe_background_filename,
     store_background_bytes,
 )
@@ -306,3 +308,98 @@ def test_local_seminar_attachment_ignores_cos_when_disk_has_the_file(tmp_path: P
     assert found is not None
     assert found.disk_path == target
     assert found.redirect_url is None
+
+
+class _RowSession:
+    """One database row for ``resolve_background_download``."""
+
+    def __init__(self, row: SimpleNamespace) -> None:
+        self._row = row
+
+    async def __aenter__(self) -> "_RowSession":
+        return self
+
+    async def __aexit__(self, *_args: object) -> None:
+        return None
+
+    async def get(self, _model: object, _file_id: str) -> SimpleNamespace:
+        """Return the seminar file row."""
+        return self._row
+
+
+@pytest.mark.asyncio
+async def test_resolve_download_uses_the_cos_original_not_a_local_copy(tmp_path: Path) -> None:
+    """Dify and download read the bucket object, not a local preview working copy."""
+    local = tmp_path / "notes.docx"
+    local.write_bytes(b"local-working-copy")
+    row = SimpleNamespace(
+        session_id="sess-1",
+        storage_key="2026/12/ab_notes.docx",
+        content_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        filename="notes.docx",
+    )
+    with (
+        patch(
+            "services.features.mindmate_seminar.background_files.system_rls_session",
+            return_value=_RowSession(row),
+        ),
+        patch(
+            "services.features.mindmate_seminar.background_files.read_seminar_bytes_sync",
+            return_value=b"PK-cos-original",
+        ),
+        patch(
+            "services.features.mindmate_seminar.background_files.local_seminar_attachment",
+        ) as local_lookup,
+        patch(
+            "services.features.mindmate_seminar.background_files.mirror_local_seminar_file_sync",
+        ) as mirror,
+    ):
+        found = await resolve_background_download("sess-1", "file-1")
+
+    assert found is not None
+    assert found.body == b"PK-cos-original"
+    assert found.disk_path is None
+    assert found.filename == "notes.docx"
+    local_lookup.assert_not_called()
+    mirror.assert_not_called()
+    assert local.read_bytes() == b"local-working-copy"
+
+
+@pytest.mark.asyncio
+async def test_resolve_download_uses_disk_when_cos_has_no_object(tmp_path: Path) -> None:
+    """A file that is not in the bucket yet is read from disk and copied up."""
+    local = tmp_path / "notes.docx"
+    local.write_bytes(b"PK-disk-original")
+    row = SimpleNamespace(
+        session_id="sess-1",
+        storage_key="2026/12/ab_notes.docx",
+        content_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        filename="notes.docx",
+    )
+    with (
+        patch(
+            "services.features.mindmate_seminar.background_files.system_rls_session",
+            return_value=_RowSession(row),
+        ),
+        patch(
+            "services.features.mindmate_seminar.background_files.read_seminar_bytes_sync",
+            return_value=None,
+        ),
+        patch(
+            "services.features.mindmate_seminar.background_files.local_seminar_attachment",
+            return_value=SimpleNamespace(disk_path=local),
+        ),
+        patch(
+            "services.features.mindmate_seminar.background_files.mirror_local_seminar_file_sync",
+        ) as mirror,
+    ):
+        found = await resolve_background_download("sess-1", "file-1")
+
+    assert found is not None
+    assert found.body is None
+    assert found.disk_path == local
+    mirror.assert_called_once_with(
+        "2026/12/ab_notes.docx",
+        local,
+        content_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    )

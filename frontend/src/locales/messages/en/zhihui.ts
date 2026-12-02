@@ -111,4 +111,4 @@ export default {
   'zhihui.openImage': 'Open image',
   'zhihui.landingGallerySeed': 'Inspiration',
   'zhihui.landingSeedAlt': 'Inspiration sample {n}',
-} as const
+}

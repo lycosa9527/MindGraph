@@ -20,7 +20,11 @@ from models.domain.auth import User
 from services.features.mindmate_seminar.manager_access import get_mindmate_seminar_manager
 from services.features.mindmate_seminar.member_record import record_collab_member
 from services.features.mindmate_seminar.message_cursor import read_latest_collab_message_id
-from services.features.mindmate_seminar.message_history import catchup_frames, history_row_ids
+from services.features.mindmate_seminar.message_history import (
+    catchup_frames,
+    history_row_ids,
+    seminar_user_label,
+)
 from services.features.mindmate_seminar.seminar_message import ensure_live_seminar_room
 from services.features.mindmate_seminar.participant_faces import (
     load_participant_faces,
@@ -53,7 +57,7 @@ from services.redis.redis_async_client import get_async_redis
 from services.online_collab.participant.online_collab_ws_rate_limit import (
     check_canvas_collab_join_rate_limits,
 )
-from services.utils.error_types import DATABASE_ERRORS
+from services.utils.error_types import DATABASE_ERRORS, REDIS_ERRORS
 from utils.auth_ws import authenticate_websocket_user
 from utils.collab_ws_origin import close_ws_if_origin_disallowed
 from utils.db.session_open import system_rls_session
@@ -100,12 +104,90 @@ def _parse_positive_int_env(name: str, default: int) -> int:
 _COLLAB_WS_MAX_PER_USER_ENDPOINT = _parse_positive_int_env("COLLAB_WS_MAX_PER_USER_ENDPOINT", 5)
 _COLLAB_WS_MAX_PER_USER_GLOBAL = _parse_positive_int_env("COLLAB_WS_MAX_PER_USER_GLOBAL", 20)
 
+# Application frame, not a protocol ping. Some proxies drop a socket after 60s
+# with no server data frame and do not count WebSocket ping opcodes.
+# The frame is a socket_pong so an idle client still learns the newest saved line.
+_KEEPALIVE_SEC = 20.0
+_KEEPALIVE_CURSOR_TIMEOUT_SEC = 2.0
+_RETRYABLE_CLOSE_CODE = 1013
 
-async def _close_after_send_failure(handle: MindmateSeminarWsHandle) -> None:
+# Starlette raises these when receive/send runs after the socket is already gone.
+_CLOSED_SOCKET_MARKERS = (
+    'Need to call "accept" first.',
+    "once a disconnect message has been received.",
+    "once a close message has been sent.",
+)
+_JOIN_INFRA_ERRORS = REDIS_ERRORS + (AttributeError,)
+
+
+def _closed_socket_runtime_error(exc: BaseException) -> bool:
+    """True when Starlette is reporting a socket that is already closed."""
+    if not isinstance(exc, RuntimeError):
+        return False
+    text = str(exc)
+    return any(marker in text for marker in _CLOSED_SOCKET_MARKERS)
+
+
+async def _close_websocket(websocket: WebSocket, code: int, reason: str) -> None:
+    """Close the socket. A client that already left is not an application error."""
     try:
-        await handle.websocket.close(code=DELIVERY_FAILURE_CLOSE_CODE, reason="send failed")
+        await websocket.close(code=code, reason=reason)
     except (RuntimeError, OSError, WebSocketDisconnect):
         return
+
+
+async def _abort_join(
+    handle: MindmateSeminarWsHandle,
+    websocket: WebSocket,
+    code: str,
+    user_id: int,
+    close_code: int,
+    reason: str,
+) -> None:
+    """Drop a socket that never finished joining."""
+    unregister_connection(code, user_id, handle=handle)
+    await shutdown_connection_handle(handle)
+    await _close_websocket(websocket, close_code, reason)
+
+
+async def _keepalive_frame(code: str) -> Dict[str, Any]:
+    """socket_pong, with the newest saved id when Redis answers quickly."""
+    payload: Dict[str, Any] = {"type": "socket_pong"}
+    try:
+        latest = await asyncio.wait_for(
+            read_latest_collab_message_id(code),
+            timeout=_KEEPALIVE_CURSOR_TIMEOUT_SEC,
+        )
+    except TimeoutError:
+        latest = None
+    if latest is not None:
+        payload["latest_id"] = latest
+    return payload
+
+
+async def _keepalive_loop(
+    handle: MindmateSeminarWsHandle,
+    stop: asyncio.Event,
+    code: str,
+) -> None:
+    """Send a data frame often enough that a 60s idle proxy keeps the socket."""
+    while not stop.is_set():
+        try:
+            await asyncio.wait_for(stop.wait(), timeout=_KEEPALIVE_SEC)
+        except TimeoutError:
+            try:
+                frame = await _keepalive_frame(code)
+            except _JOIN_INFRA_ERRORS as exc:
+                logger.debug("[MindmateSeminarWS] keepalive cursor skipped: %s", exc)
+                frame = {"type": "socket_pong"}
+            enqueue_json(handle, frame)
+            continue
+        return
+
+
+async def _close_after_send_failure(handle: MindmateSeminarWsHandle) -> None:
+    """Ask the client to reload history after an outbound send fails."""
+    await _close_websocket(handle.websocket, DELIVERY_FAILURE_CLOSE_CODE, "send failed")
 
 
 async def _writer_loop(handle: MindmateSeminarWsHandle) -> None:
@@ -163,14 +245,6 @@ def _resume_token_from_websocket(websocket: WebSocket) -> str:
     return (websocket.query_params.get("resume") or websocket.query_params.get("resume_token") or "").strip()
 
 
-def _reader_label(user: User) -> Optional[str]:
-    """Name shown when someone hovers a read mark."""
-    username = getattr(user, "username", None) or getattr(user, "name", None)
-    if isinstance(username, str) and username.strip():
-        return username.strip()
-    return None
-
-
 async def _handle_read(code: str, session_id: str, user: User, message_id: Any) -> None:
     """Advance this person's cursor and tell the rest of the room."""
     if isinstance(message_id, bool) or not isinstance(message_id, int):
@@ -181,7 +255,7 @@ async def _handle_read(code: str, session_id: str, user: User, message_id: Any) 
             session_id,
             int(user.id),
             message_id,
-            _reader_label(user),
+            seminar_user_label(user),
         )
     if payload is None:
         return
@@ -204,11 +278,7 @@ async def _handle_socket_ping(handle: MindmateSeminarWsHandle, code: str, user_i
     """
     mgr = get_mindmate_seminar_manager()
     await mgr.refresh_participant_ttl(code, user_id)
-    latest = await read_latest_collab_message_id(code)
-    payload: Dict[str, Any] = {"type": "socket_pong"}
-    if latest is not None:
-        payload["latest_id"] = latest
-    enqueue_json(handle, payload)
+    enqueue_json(handle, await _keepalive_frame(code))
 
 
 @router.websocket("/ws/mindmate-seminar/{code}")
@@ -219,41 +289,26 @@ async def mindmate_seminar_websocket(websocket: WebSocket, code: str) -> None:
 
     user, auth_err = await authenticate_websocket_user(websocket)
     if auth_err or not user:
-        try:
-            await websocket.close(code=1008, reason=auth_err or "Unauthorized")
-        except (RuntimeError, OSError):
-            pass
+        await _close_websocket(websocket, 1008, auth_err or "Unauthorized")
         return
 
     norm_code = normalize_collab_code(code)
     mgr = get_mindmate_seminar_manager()
     session = await mgr.load_session_by_code(norm_code)
     if not session:
-        try:
-            await websocket.close(code=1008, reason="Invalid room")
-        except (RuntimeError, OSError):
-            pass
+        await _close_websocket(websocket, 1008, "Invalid room")
         return
 
     if await mgr.session_is_closing(norm_code):
-        try:
-            await websocket.close(code=1008, reason="Room closing")
-        except (RuntimeError, OSError):
-            pass
+        await _close_websocket(websocket, 1008, "Room closing")
         return
 
     if not await mgr.user_may_connect(int(user.id), session):
-        try:
-            await websocket.close(code=1008, reason="Access denied")
-        except (RuntimeError, OSError):
-            pass
+        await _close_websocket(websocket, 1008, "Access denied")
         return
 
     if not await ensure_live_seminar_room(session):
-        try:
-            await websocket.close(code=1008, reason="Collaboration service unavailable")
-        except (RuntimeError, OSError):
-            pass
+        await _close_websocket(websocket, 1008, "Collaboration service unavailable")
         return
 
     resume_raw = _resume_token_from_websocket(websocket)
@@ -273,10 +328,7 @@ async def mindmate_seminar_websocket(websocket: WebSocket, code: str) -> None:
     if not has_resume:
         rate_msg = await check_canvas_collab_join_rate_limits(int(user.id), websocket)
         if rate_msg:
-            try:
-                await websocket.close(code=1008, reason="Rate limited")
-            except (RuntimeError, OSError):
-                pass
+            await _close_websocket(websocket, 1008, "Rate limited")
             return
 
     subprotocol = f"mg-resume.{resume_raw}" if resume_raw and has_resume else None
@@ -310,16 +362,38 @@ async def mindmate_seminar_websocket(websocket: WebSocket, code: str) -> None:
                 await close_superseded_connection(previous)
                 teardown_superseded_connection(norm_code, int(user.id), previous)
 
-            if not await mgr.add_participant(norm_code, int(user.id)):
-                unregister_connection(norm_code, int(user.id), handle=handle)
-                await shutdown_connection_handle(handle)
+            try:
+                admitted = await mgr.add_participant(norm_code, int(user.id))
+            except _JOIN_INFRA_ERRORS as exc:
+                logger.warning(
+                    "[MindmateSeminarWS] join failed code=%s user=%s: %s",
+                    norm_code,
+                    user.id,
+                    exc,
+                )
+                await _abort_join(
+                    handle,
+                    websocket,
+                    norm_code,
+                    int(user.id),
+                    _RETRYABLE_CLOSE_CODE,
+                    "Collaboration service unavailable",
+                )
+                return
+            if not admitted:
+                close_code = 1008
                 close_reason = "Room full"
                 if not get_async_redis():
+                    close_code = _RETRYABLE_CLOSE_CODE
                     close_reason = "Collaboration service unavailable"
-                try:
-                    await websocket.close(code=1008, reason=close_reason)
-                except (RuntimeError, OSError):
-                    pass
+                await _abort_join(
+                    handle,
+                    websocket,
+                    norm_code,
+                    int(user.id),
+                    close_code,
+                    close_reason,
+                )
                 return
 
             participant_added = True
@@ -388,8 +462,13 @@ async def mindmate_seminar_websocket(websocket: WebSocket, code: str) -> None:
                 },
             )
             join_committed = True
-
+            stop_keepalive = asyncio.Event()
+            keepalive_task: Optional[asyncio.Task[None]] = None
             try:
+                keepalive_task = asyncio.create_task(
+                    _keepalive_loop(handle, stop_keepalive, norm_code),
+                    name="mindmate-seminar-keepalive",
+                )
                 while True:
                     raw = await websocket.receive_text()
                     if inbound_text_exceeds_limit(raw, DEFAULT_MAX_WS_TEXT_BYTES):
@@ -429,13 +508,19 @@ async def mindmate_seminar_websocket(websocket: WebSocket, code: str) -> None:
                         await _handle_read(norm_code, session.id, user, msg.get("message_id"))
             except WebSocketDisconnect:
                 pass
+            except RuntimeError as exc:
+                if not _closed_socket_runtime_error(exc):
+                    raise
             finally:
-                if join_committed:
-                    await finalize_mindmate_seminar_disconnect(
-                        code=norm_code,
-                        user_id=int(user.id),
-                        handle=handle,
-                    )
+                stop_keepalive.set()
+                if keepalive_task is not None:
+                    keepalive_task.cancel()
+                    await asyncio.gather(keepalive_task, return_exceptions=True)
+                await finalize_mindmate_seminar_disconnect(
+                    code=norm_code,
+                    user_id=int(user.id),
+                    handle=handle,
+                )
     except BaseException:
         if participant_added and not join_committed:
             unregister_connection(norm_code, int(user.id), handle=handle)

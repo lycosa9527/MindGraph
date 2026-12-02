@@ -20,6 +20,7 @@ from services.features.mindmate_seminar.config import (
     MINDMATE_COLLAB_MAX_CHAT_CONTENT_CHARS,
     MINDMATE_COLLAB_SNAPSHOT_MESSAGE_LIMIT,
 )
+from utils.db.session_open import system_rls_session
 
 _VALID_SEED_ROLES = frozenset({"user", "assistant"})
 
@@ -37,6 +38,26 @@ def display_name_for_user(
     if user_id is not None:
         return str(user_id)
     return None
+
+
+def _label_text(value: object) -> Optional[str]:
+    """Keep a real name string. Other objects are not display text."""
+    if not isinstance(value, str):
+        return None
+    text = value.strip()
+    return text or None
+
+
+def seminar_user_label(user: object) -> Optional[str]:
+    """Name the room shows: profile name, then phone, email, and the account id."""
+    raw_id = getattr(user, "id", None)
+    user_id = raw_id if isinstance(raw_id, int) and not isinstance(raw_id, bool) else None
+    return display_name_for_user(
+        _label_text(getattr(user, "name", None)),
+        _label_text(getattr(user, "phone", None)),
+        _label_text(getattr(user, "email", None)),
+        user_id,
+    )
 
 
 def serialize_message_row(
@@ -278,23 +299,27 @@ def catchup_frames(
 
 
 async def persist_seed_messages(
-    db: AsyncSession,
     session_id: str,
     messages: Sequence[Dict[str, Any]],
 ) -> int:
-    """Insert seed messages for a newly created session; return count saved."""
+    """Copy a committed room's opening thread; return how many rows were saved.
+
+    Assistant lines have no sender. Live replies already insert those through
+    system mode, because a teacher session may only store rows that teacher sent.
+    """
     if not messages:
         return 0
     now = datetime.now(tz=UTC)
-    for item in messages:
-        db.add(
-            MindmateSeminarMessage(
-                session_id=session_id,
-                role=str(item["role"]),
-                content=str(item["content"]),
-                sender_user_id=item.get("sender_user_id"),
-                created_at=now,
-            ),
-        )
-    await db.commit()
+    async with system_rls_session() as db:
+        for item in messages:
+            db.add(
+                MindmateSeminarMessage(
+                    session_id=session_id,
+                    role=str(item["role"]),
+                    content=str(item["content"]),
+                    sender_user_id=item.get("sender_user_id"),
+                    created_at=now,
+                ),
+            )
+        await db.commit()
     return len(messages)

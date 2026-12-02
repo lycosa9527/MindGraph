@@ -24,22 +24,17 @@ export default {
   'zhihui.promptPlaceholder.image': 'Introduceți-vă inspirația...',
   'zhihui.promptPlaceholder.video': 'Descrieți scena, camera și ritmul...',
   'zhihui.promptPlaceholder.diagram': 'Selectați harta mentală și faceți clic pe Generare',
-  'zhihui.composerHint.image':
-    'Folosiți textul pentru a descrie imaginea și generați ilustrații didactice și materiale vizuale cu un singur clic',
-  'zhihui.composerHint.video':
-    'Capabilitățile Wensheng Video și Tusheng Video sunt pe cale să fie accesate',
-  'zhihui.composerHint.diagram':
-    'Selectați harta mentală pentru a genera o diagramă de curs din perspectiva cursantului',
+  'zhihui.composerHint.image': 'Folosiți textul pentru a descrie imaginea și generați ilustrații didactice și materiale vizuale cu un singur clic',
+  'zhihui.composerHint.video': 'Capabilitățile Wensheng Video și Tusheng Video sunt pe cale să fie accesate',
+  'zhihui.composerHint.diagram': 'Selectați harta mentală pentru a genera o diagramă de curs din perspectiva cursantului',
   'zhihui.diagram.selectMindmap': 'Alegeți o hartă mentală',
   'zhihui.diagram.selectMindmapHint': 'Vă rugăm să selectați o hartă mentală de mai sus',
   'zhihui.diagram.selectMindmapFirst': 'Vă rugăm să selectați mai întâi o hartă mentală',
-  'zhihui.diagram.emptyLibrary':
-    'Nu există încă o hartă mentală, salvați-o mai întâi în biblioteca de diagrame.',
+  'zhihui.diagram.emptyLibrary': 'Nu există încă o hartă mentală, salvați-o mai întâi în biblioteca de diagrame.',
   'zhihui.diagram.loadFailed': 'Harta mentală a eșuat',
   'zhihui.diagram.emptyDeck': 'După ce selectați harta mentală, faceți clic pe Generare',
   'zhihui.diagram.waitingSlides': 'Se generează cursuri, așteptați...',
-  'zhihui.diagram.jobStarted':
-    'A început generarea de cursuri. Puteți verifica progresul în istorie.',
+  'zhihui.diagram.jobStarted': 'A început generarea de cursuri. Puteți verifica progresul în istorie.',
   'zhihui.diagram.phaseQueued': 'Sarcinile sunt puse la coada...',
   'zhihui.diagram.phasePlanning': 'Elaborarea programei...',
   'zhihui.diagram.phasePlanningBranches': 'Planificarea diferitelor subiecte...',
@@ -63,28 +58,23 @@ export default {
   'zhihui.diagram.imageLoadFailed': 'Prezentarea nu s-a încărcat',
   'zhihui.diagram.retryImage': 'Încearcă din nou',
   'zhihui.diagram.teacherScript': 'Narațiunea profesorului',
-  'zhihui.diagram.teacherScriptHint':
-    'Explicațiile pentru clasă s-au aliniat cu focusul ilustrațiilor și hărților de pe această pagină',
-  'zhihui.diagram.ttsPlay':
-    'Faceți clic pe pisoi pentru a citi cu voce tare narațiunea acestei pagini',
+  'zhihui.diagram.teacherScriptHint': 'Explicațiile pentru clasă s-au aliniat cu focusul ilustrațiilor și hărților de pe această pagină',
+  'zhihui.diagram.ttsPlay': 'Faceți clic pe pisoi pentru a citi cu voce tare narațiunea acestei pagini',
   'zhihui.diagram.ttsStop': 'încetează să citești',
   'zhihui.diagram.ttsMute': 'narațiune mută',
   'zhihui.diagram.ttsUnmute': 'Activați citirea narațiunii',
-  'zhihui.diagram.ttsFailed':
-    'Citirea naratorului a eșuat, vă rugăm să încercați din nou mai târziu.',
+  'zhihui.diagram.ttsFailed': 'Citirea naratorului a eșuat, vă rugăm să încercați din nou mai târziu.',
   'zhihui.refUploadSoon': 'Încărcarea imaginilor de referință va fi acceptată în curând',
   'zhihui.attachReference': 'Adăugați o imagine de referință',
   'zhihui.attachReferenceHint': 'Până la 3 imagini, ca referință Qwen',
   'zhihui.removeReference': 'Eliminați imaginea de referință',
-  'zhihui.referenceTooLarge':
-    'Imaginea de referință este prea mare (o singură imagine nu trebuie să depășească 4 MB)',
+  'zhihui.referenceTooLarge': 'Imaginea de referință este prea mare (o singură imagine nu trebuie să depășească 4 MB)',
   'zhihui.referenceInvalid': 'Vă rugăm să selectați imaginea PNG / JPG / WEBP',
   'zhihui.referenceLimit': 'Adăugați până la 3 imagini de referință',
   'zhihui.sizeButton': 'Dimensiunea imaginii',
   'zhihui.sizePanelTitle': 'Dimensiunea imaginii',
   'zhihui.sizeOptional': 'Opțional',
-  'zhihui.sizeHint':
-    'Formatul este latime*inaltime. Dacă nu este specificat, modelul va recomanda automat rezoluția pe baza cuvântului prompt.',
+  'zhihui.sizeHint': 'Formatul este latime*inaltime. Dacă nu este specificat, modelul va recomanda automat rezoluția pe baza cuvântului prompt.',
   'zhihui.sizeLimits': 'Zona pixelilor 512×512–2048×2048; raport de aspect 1:8–8:1',
   'zhihui.size.auto': 'inteligent',
   'zhihui.size.autoHint': 'automat',
@@ -112,8 +102,7 @@ export default {
   'zhihui.empty': 'Nu există încă nicio imagine, vă rugăm să încercați să o generați mai sus.',
   'zhihui.loadFailed': 'Istoricul nu a putut fi încărcat',
   'zhihui.delete': 'şterge',
-  'zhihui.deleteConfirm':
-    'Sigur doriți să ștergeți această imagine? Această acțiune nu poate fi anulată.',
+  'zhihui.deleteConfirm': 'Sigur doriți să ștergeți această imagine? Această acțiune nu poate fi anulată.',
   'zhihui.deleteTitle': 'Ștergeți imaginea',
   'zhihui.deleted': 'Șters',
   'zhihui.deleteFailed': 'Ștergerea nu a reușit',

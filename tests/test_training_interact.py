@@ -50,7 +50,7 @@ def test_clean_interact_keeps_a_quiz_and_drops_a_bad_mode() -> None:
     assert drag is not None
     assert drag["sequence_saved"] is True
     assert drag["blanks"] == [{"node_id": "n1", "answer": "根", "hint": "想想根的位置"}]
-    assert saved["node_extras"] == []
+    assert not saved["node_extras"]
     extras = clean_interact(
         {
             "mode": "read",

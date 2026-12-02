@@ -175,6 +175,14 @@
         if (left.hostname.toLowerCase() !== right.hostname.toLowerCase()) {
           return false;
         }
+        const leftCourse = left.searchParams.get("courseId");
+        const rightCourse = right.searchParams.get("courseId");
+        if (leftCourse && rightCourse) {
+          return (
+            leftCourse === rightCourse &&
+            (left.searchParams.get("classHourId") || "") === (right.searchParams.get("classHourId") || "")
+          );
+        }
         const activityParam = ["activityId", "contentId", "resourceId"];
         for (const key of activityParam) {
           const leftId = left.searchParams.get(key);

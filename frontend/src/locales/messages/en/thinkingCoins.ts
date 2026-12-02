@@ -40,8 +40,6 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.school.consultTitle': 'Choose a topic — we will reach out soon',
   'thinkingCoins.school.consultLead': 'Book a consultation, or scan the WeCom card to reach us',
   'thinkingCoins.school.topicsLabel': 'Topic',
-  'thinkingCoins.school.topicsHint':
-    'Select any that apply so we can route you to the right advisor',
   'thinkingCoins.school.topic.school_private': 'School partnership',
   'thinkingCoins.school.topic.personal_membership': 'Personal trial application',
   'thinkingCoins.school.topic.product_demo': 'Training courses',
@@ -56,18 +54,11 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.school.fieldNoteRequired': 'Please describe your request',
   'thinkingCoins.school.wecomTitle': 'Add support',
   'thinkingCoins.school.wecomHint': 'Get more about the platform',
-  'thinkingCoins.school.wecomName': 'Teacher Yang',
-  'thinkingCoins.school.wecomOrg': 'Siyuan Zhijiao',
-  'thinkingCoins.school.wecomInitial': 'Y',
   'thinkingCoins.school.wecomBrand': 'WeCom — safe to add',
-  'thinkingCoins.school.wecomRemark':
-    'Mention “consultation” when you add us so we can route you faster',
   'thinkingCoins.school.wecomAlt': 'WeCom support QR code',
   'thinkingCoins.school.mpSearch': 'Search the WeChat account',
   'thinkingCoins.school.mpName': 'Thinking Schools Alliance',
   'thinkingCoins.school.mpAlt': 'Official account QR code',
-  'thinkingCoins.school.consent':
-    'By submitting, you agree we use this only to follow up on this inquiry',
   'thinkingCoins.school.submit': 'Submit inquiry',
   'thinkingCoins.school.submitSuccess': 'Submitted — we will contact you soon',
   'thinkingCoins.school.submitFailed': 'Submission failed — please try again later',

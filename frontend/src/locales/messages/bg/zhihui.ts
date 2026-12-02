@@ -20,26 +20,21 @@ export default {
   'zhihui.modeComingSoon': 'Този режим ще бъде пуснат скоро',
   'zhihui.describe.image': 'Моля, опишете изображението, което искате да генерирате',
   'zhihui.describe.video': 'Моля, опишете видеоклипа, който искате да генерирате',
-  'zhihui.describe.diagram':
-    'Моля, опишете екрана, който искате да генерирате въз основа на иконата',
+  'zhihui.describe.diagram': 'Моля, опишете екрана, който искате да генерирате въз основа на иконата',
   'zhihui.promptPlaceholder.image': 'Въведете вашето вдъхновение...',
   'zhihui.promptPlaceholder.video': 'Опишете сцената, камерата и ритъма...',
   'zhihui.promptPlaceholder.diagram': 'Изберете мисловната карта и щракнете върху Генериране',
-  'zhihui.composerHint.image':
-    'Използвайте текст, за да опишете картината и генерирайте учебни илюстрации и визуални материали с едно щракване',
+  'zhihui.composerHint.image': 'Използвайте текст, за да опишете картината и генерирайте учебни илюстрации и визуални материали с едно щракване',
   'zhihui.composerHint.video': 'Предстои достъп до възможностите на Wensheng Video и Tusheng Video',
-  'zhihui.composerHint.diagram':
-    'Изберете мисловна карта, за да генерирате диаграма на курса от гледна точка на обучаемия',
+  'zhihui.composerHint.diagram': 'Изберете мисловна карта, за да генерирате диаграма на курса от гледна точка на обучаемия',
   'zhihui.diagram.selectMindmap': 'Изберете мисловна карта',
   'zhihui.diagram.selectMindmapHint': 'Моля, изберете мисловна карта по-горе',
   'zhihui.diagram.selectMindmapFirst': 'Моля, първо изберете мисловна карта',
-  'zhihui.diagram.emptyLibrary':
-    'Все още няма мисловна карта, моля, първо я запазете в библиотеката с диаграми.',
+  'zhihui.diagram.emptyLibrary': 'Все още няма мисловна карта, моля, първо я запазете в библиотеката с диаграми.',
   'zhihui.diagram.loadFailed': 'Неуспешно зареждане на мисловна карта',
   'zhihui.diagram.emptyDeck': 'След като изберете мисловната карта, щракнете върху Генериране',
   'zhihui.diagram.waitingSlides': 'Генерира се курсов софтуер, моля изчакайте...',
-  'zhihui.diagram.jobStarted':
-    'Генерирането на курсове започна. Можете да проверите напредъка в историята.',
+  'zhihui.diagram.jobStarted': 'Генерирането на курсове започна. Можете да проверите напредъка в историята.',
   'zhihui.diagram.phaseQueued': 'Задачите са на опашка...',
   'zhihui.diagram.phasePlanning': 'Проектиране на учебната програма...',
   'zhihui.diagram.phasePlanningBranches': 'Планиране на различни теми...',
@@ -54,8 +49,7 @@ export default {
   'zhihui.diagram.toastPlanning': 'Проектиране на учебната програма...',
   'zhihui.diagram.toastGenerating': 'Изготвя се курсова програма, може да отнеме няколко минути',
   'zhihui.diagram.toastComplete': 'Курсът е готов',
-  'zhihui.diagram.toastPartial':
-    'Курсовият софтуер е частично завършен и може да продължи да се генерира.',
+  'zhihui.diagram.toastPartial': 'Курсовият софтуер е частично завършен и може да продължи да се генерира.',
   'zhihui.diagram.toastCancelled': 'Генерирането на учебен софтуер е отменено',
   'zhihui.diagram.batchProgress': 'Партида {current}/{total}',
   'zhihui.diagram.slideProgress': 'Генерирано {current}/{total}',
@@ -64,10 +58,8 @@ export default {
   'zhihui.diagram.imageLoadFailed': 'Слайдшоуто не успя да се зареди',
   'zhihui.diagram.retryImage': 'Опитайте отново',
   'zhihui.diagram.teacherScript': 'Разказ на учителя',
-  'zhihui.diagram.teacherScriptHint':
-    'Обяснения в класната стая, съобразени с фокуса на илюстрациите и картите на тази страница',
-  'zhihui.diagram.ttsPlay':
-    'Кликнете върху котето, за да прочетете разказа на тази страница на глас',
+  'zhihui.diagram.teacherScriptHint': 'Обяснения в класната стая, съобразени с фокуса на илюстрациите и картите на тази страница',
+  'zhihui.diagram.ttsPlay': 'Кликнете върху котето, за да прочетете разказа на тази страница на глас',
   'zhihui.diagram.ttsStop': 'спри да четеш',
   'zhihui.diagram.ttsMute': 'заглушен разказ',
   'zhihui.diagram.ttsUnmute': 'Включете четенето на дикторски текст',
@@ -76,15 +68,13 @@ export default {
   'zhihui.attachReference': 'Добавете референтно изображение',
   'zhihui.attachReferenceHint': 'До 3 снимки, като препоръка на Qwen',
   'zhihui.removeReference': 'Премахнете референтното изображение',
-  'zhihui.referenceTooLarge':
-    'Референтното изображение е твърде голямо (едно изображение не трябва да надвишава 4MB)',
+  'zhihui.referenceTooLarge': 'Референтното изображение е твърде голямо (едно изображение не трябва да надвишава 4MB)',
   'zhihui.referenceInvalid': 'Моля, изберете PNG / JPG / WEBP изображение',
   'zhihui.referenceLimit': 'Добавете до 3 референтни снимки',
   'zhihui.sizeButton': 'Размер на изображението',
   'zhihui.sizePanelTitle': 'Размер на изображението',
   'zhihui.sizeOptional': 'Не е задължително',
-  'zhihui.sizeHint':
-    'Форматът е ширина*височина. Ако не е посочено, моделът автоматично ще препоръча разделителната способност въз основа на думата за подкана.',
+  'zhihui.sizeHint': 'Форматът е ширина*височина. Ако не е посочено, моделът автоматично ще препоръча разделителната способност въз основа на думата за подкана.',
   'zhihui.sizeLimits': 'Площ на пикселите 512×512–2048×2048; съотношение на страните 1:8–8:1',
   'zhihui.size.auto': 'интелигентен',
   'zhihui.size.autoHint': 'автоматичен',
@@ -112,8 +102,7 @@ export default {
   'zhihui.empty': 'Все още няма снимка, моля, опитайте да я генерирате по-горе.',
   'zhihui.loadFailed': 'Неуспешно зареждане на хронологията',
   'zhihui.delete': 'изтрий',
-  'zhihui.deleteConfirm':
-    'Сигурни ли сте, че искате да изтриете тази снимка? Това действие не може да бъде отменено.',
+  'zhihui.deleteConfirm': 'Сигурни ли сте, че искате да изтриете тази снимка? Това действие не може да бъде отменено.',
   'zhihui.deleteTitle': 'Изтриване на снимка',
   'zhihui.deleted': 'Изтрито',
   'zhihui.deleteFailed': 'Изтриването не бе успешно',

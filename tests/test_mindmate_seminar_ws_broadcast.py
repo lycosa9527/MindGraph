@@ -5,6 +5,7 @@ from __future__ import annotations
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
+from redis.exceptions import TimeoutError as RedisTimeoutError
 
 from services.features.mindmate_seminar.manager import MindmateSeminarManager
 from services.features.mindmate_seminar.ws_broadcast import (
@@ -235,3 +236,21 @@ async def test_add_participant_returns_false_when_room_full() -> None:
         ok = await mgr.add_participant("ABC-DEF", 42)
 
     assert ok is False
+
+
+@pytest.mark.asyncio
+async def test_add_participant_redis_timeout_propagates() -> None:
+    """A Redis outage must not look like a full room."""
+    mgr = MindmateSeminarManager()
+    redis = AsyncMock()
+
+    with (
+        patch("services.features.mindmate_seminar.manager.get_async_redis", return_value=redis),
+        patch(
+            "services.features.mindmate_seminar.manager.evalsha_with_reload",
+            new_callable=AsyncMock,
+            side_effect=RedisTimeoutError("Timeout connecting to server"),
+        ),
+        pytest.raises(RedisTimeoutError),
+    ):
+        await mgr.add_participant("ABC-DEF", 42)

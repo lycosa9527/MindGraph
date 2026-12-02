@@ -59,6 +59,12 @@ const form = reactive({
 
 const orgRequired = computed(() => organizationRequiredForTopics(form.topics))
 const noteRequired = computed(() => noteRequiredForTopics(form.topics))
+const orgPlaceholderKey = computed(() =>
+  orgRequired.value ? 'thinkingCoins.school.fieldOrg' : 'thinkingCoins.school.fieldOrgOptional'
+)
+const notePlaceholderKey = computed(() =>
+  noteRequired.value ? 'thinkingCoins.school.fieldNoteRequired' : 'thinkingCoins.school.fieldNote'
+)
 
 function profilePrefill(): { name: string; phone: string; organization: string } {
   const user = authStore.user
@@ -237,7 +243,7 @@ defineExpose({ resetForm })
             :required="orgRequired"
             autocomplete="organization"
             :maxlength="SCHOOL_CONSULT_LIMITS.organization"
-            placeholder-key="thinkingCoins.school.fieldOrg"
+            :placeholder-key="orgPlaceholderKey"
             input-class="consult-inquiry__input"
           />
           <AuthDualInput
@@ -247,7 +253,7 @@ defineExpose({ resetForm })
             :rows="2"
             :required="noteRequired"
             :maxlength="SCHOOL_CONSULT_LIMITS.note"
-            placeholder-key="thinkingCoins.school.fieldNote"
+            :placeholder-key="notePlaceholderKey"
             input-class="consult-inquiry__input consult-inquiry__textarea"
           />
         </template>
@@ -278,7 +284,7 @@ defineExpose({ resetForm })
             autocomplete="organization"
             :maxlength="SCHOOL_CONSULT_LIMITS.organization"
             class="consult-inquiry__input consult-inquiry__input--plain"
-            :placeholder="t('thinkingCoins.school.fieldOrg')"
+            :placeholder="t(orgPlaceholderKey)"
           />
           <textarea
             v-model="form.note"
@@ -286,7 +292,7 @@ defineExpose({ resetForm })
             :required="noteRequired"
             :maxlength="SCHOOL_CONSULT_LIMITS.note"
             class="consult-inquiry__input consult-inquiry__input--plain consult-inquiry__textarea"
-            :placeholder="t('thinkingCoins.school.fieldNote')"
+            :placeholder="t(notePlaceholderKey)"
           />
         </template>
       </div>

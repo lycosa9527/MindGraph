@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [5.180.234] - 2026-12-01
+## [5.180.238] - 2026-12-02
 
 > **The contact dialog can point at the official account, and MindMate shows each uploaded file as a typed chip in private chat and seminars.**
 
@@ -16,8 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Consult copy** — The lead is 「可预约咨询服务，也可直接扫描企微名片联系」. Topics read 学校合作, 个人体验申请, 培训课程服务, and 技术支持咨询. The WeCom card says 添加客服 / 获取更多平台资讯 / 企业微信放心添加. The official-account name is a light purple pill. The QR sits on the card background with no white plate.
-- **File chips** — MindMate decodes percent-encoded filenames. PDF, PPTX, and DOCX use a folded-corner icon with type and size. Images are a thumbnail only. Several files stay on one row; arrows and a fade appear when the row overflows. Private messages, seminar messages, and seminar citations use the same chip. A cited `.mg` diagram is a purple MG chip, including titles that have no `.mg` suffix. In an open thread the composer grows upward so the chips sit above the field.
+- **Consult copy** — The lead is 「可预约咨询服务，也可直接扫描企微名片联系」. Topics read 学校合作, 个人体验申请, 培训课程服务, and 技术支持咨询 in Chinese, and the same meanings in every other language. The WeCom card says 添加客服 / 获取更多平台资讯 / 企业微信放心添加. The official-account name is a light purple pill. The QR sits on the card background with no white plate. School or organization, and the note, use the required placeholder when the selected topics need them.
+- **File chips** — MindMate decodes percent-encoded filenames. PDF, PPTX, and DOCX use a folded-corner icon with type and size. Images are a thumbnail only. Several files stay on one row; arrows and a fade appear when the row overflows, including seminar attachments and citations. Private messages, seminar messages, and seminar citations use the same chip. A cited `.mg` diagram is a purple MG chip, including titles that have no `.mg` suffix. In an open thread the composer grows upward so the chips sit above the field.
 
 ### Fixed
 
@@ -27,6 +27,73 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - [`frontend/tests/mindmateComposerUpload.spec.ts`](frontend/tests/mindmateComposerUpload.spec.ts) covers a decoded Chinese filename and the MG label for a diagram citation.
 
+## [5.180.237] - 2026-12-01
+
+> **A seminar document sent to MindMate is the original file from the seminar bucket.**
+
+### Fixed
+
+- **Cited and dropped documents** — @MindMate uploads the original Word, PDF, or other file to Dify. The question stays the person's own words. Extracted text is added only when Dify does not accept that file.
+- **Seminar file bytes** — Download and MindMate read the COS object first. A local working copy is used only when the bucket does not have the file, and that copy is then uploaded. The Office preview PDF stays on its own key.
+
+### Tests
+
+- [`tests/test_mindmate_seminar_cited_files.py`](tests/test_mindmate_seminar_cited_files.py) uploads the original bytes and extracts text only after a refused upload.
+- [`tests/test_mindmate_seminar_background_files.py`](tests/test_mindmate_seminar_background_files.py) prefers the COS object over a different local copy.
+
+## [5.180.236] - 2026-12-01
+
+> **The browser extension reads SmartEdu quality courses and saves that hour's film as one MP4.**
+
+### Added
+
+- **SmartEdu quality courses** — A `qualityCourse` page (`courseId` and `classHourId`) loads the same lesson documents as a classroom activity: 课件, 教学设计, 学习任务单, and 课后练习. Extension **0.4.32**.
+
+### Fixed
+
+- **One film for the open hour** — Download MP4, the checklist video, and 导出视频教学设计 use the same class hour. The MP4 is the highest rendition. The teaching plan uses the smaller soundtrack from that film. Private playlist segments are signed with the SmartEdu login token.
+- **MindMate page cache** — Switching class hours on the same quality course does not reuse the previous hour's text.
+
+### Tests
+
+- [`chrome-extension/test/doc-extract.spec.js`](chrome-extension/test/doc-extract.spec.js) covers the quality-course URL and the open class hour.
+- [`chrome-extension/test/video-probe.spec.js`](chrome-extension/test/video-probe.spec.js) covers the shared film URL and signed private segments.
+
+## [5.180.235] - 2026-12-01
+
+> **A seminar names every speaker for MindMate, and an idle room socket stays open.**
+
+### Fixed
+
+- **Seminar speaker** — The question sent to MindMate uses the same name the room shows. A member with no profile name is still labeled, by phone, then email, then account id. Pokes, shared diagrams, shelf updates, and read marks use that same label.
+- **Idle seminar socket** — The server sends a small data frame every 20 seconds so a quiet proxy does not drop the room. The frame includes the newest saved line when Redis answers quickly. A client ping uses that same short read.
+- **Join while Redis is down** — A Redis timeout during join closes the socket with code 1013 so the client can retry. It is no longer reported as a full room. A client that has already left does not raise when the server closes.
+
+### Tests
+
+- [`tests/test_mindmate_seminar_message_history.py`](tests/test_mindmate_seminar_message_history.py) checks the room label fallback.
+- [`tests/test_mindmate_seminar_ws_disconnect.py`](tests/test_mindmate_seminar_ws_disconnect.py) and [`tests/test_mindmate_seminar_ws_broadcast.py`](tests/test_mindmate_seminar_ws_broadcast.py) cover the idle frame, a closed socket, and a Redis timeout on join.
+
+## [5.180.234] - 2026-11-30
+
+> **Seminar answers appear as the model sends them, a copied room keeps MindMate's earlier replies, and a Redis timeout no longer holds a database transaction open.**
+
+### Changed
+
+- **Seminar answers** — MindMate's reply shows each chunk as it arrives. When the stream ends, the saved reply replaces a partial or gapped transcript. Text that already continues past a shorter end frame stays on screen. Each update replaces the live row, so the transcript refreshes when a chunk arrives, the reply finishes, or the stream is cleared.
+
+### Fixed
+
+- **Copied seminar thread** — Starting a room from an earlier conversation saves MindMate's replies with the teacher's messages. Assistant lines have no sender, and a teacher session may only store rows that teacher sent, so the copy is written in system mode after the room is created.
+- **Cache while Redis is down** — Loading a user or an organization closes the database session before the Redis write. A connect timeout no longer sits inside an open transaction and trips `idle_in_transaction_session_timeout`.
+- **Blocklist meta** — Reading the local AbuseIPDB or CrowdSec merge note treats a Redis error as a miss.
+
+### Tests
+
+- [`frontend/tests/mindmateSeminarTypewriter.spec.ts`](frontend/tests/mindmateSeminarTypewriter.spec.ts) and [`frontend/tests/mindmateSeminarDisplay.spec.ts`](frontend/tests/mindmateSeminarDisplay.spec.ts) cover chunk display and a gapped end frame.
+- [`tests/test_mindmate_seminar_message_history.py`](tests/test_mindmate_seminar_message_history.py) writes copied assistant rows in system mode.
+- [`tests/test_cache_session_closes_before_redis.py`](tests/test_cache_session_closes_before_redis.py) checks the user cache closes Postgres before Redis.
+- [`tests/test_rls_functions_sql.py`](tests/test_rls_functions_sql.py) locks the seminar message check to the current sender.
 ## [5.180.233] - 2026-11-30
 
 > **School managers can see and end live seminars, and a missing Office preview no longer fills the error log.**

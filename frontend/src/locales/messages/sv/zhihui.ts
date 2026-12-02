@@ -24,21 +24,17 @@ export default {
   'zhihui.promptPlaceholder.image': 'Ange din inspiration...',
   'zhihui.promptPlaceholder.video': 'Beskriv scenen, kameraarbetet och rytmen...',
   'zhihui.promptPlaceholder.diagram': 'Välj tankekartan och klicka på Generera',
-  'zhihui.composerHint.image':
-    'Använd text för att beskriva bilden och generera undervisningsillustrationer och bildmaterial med ett klick',
+  'zhihui.composerHint.image': 'Använd text för att beskriva bilden och generera undervisningsillustrationer och bildmaterial med ett klick',
   'zhihui.composerHint.video': 'Wensheng Video- och Tusheng Video-funktionerna är på väg att nås',
-  'zhihui.composerHint.diagram':
-    'Välj mindmap för att skapa ett kursmaterialdiagram från elevens perspektiv',
+  'zhihui.composerHint.diagram': 'Välj mindmap för att skapa ett kursmaterialdiagram från elevens perspektiv',
   'zhihui.diagram.selectMindmap': 'Välj en tankekarta',
   'zhihui.diagram.selectMindmapHint': 'Välj en tankekarta ovan',
   'zhihui.diagram.selectMindmapFirst': 'Välj en tankekarta först',
-  'zhihui.diagram.emptyLibrary':
-    'Det finns ingen tankekarta än, spara den i diagrambiblioteket först.',
+  'zhihui.diagram.emptyLibrary': 'Det finns ingen tankekarta än, spara den i diagrambiblioteket först.',
   'zhihui.diagram.loadFailed': 'Det gick inte att ladda tankekartan',
   'zhihui.diagram.emptyDeck': 'När du har valt tankekartan klickar du på Generera',
   'zhihui.diagram.waitingSlides': 'Kursmaterial genereras, vänta...',
-  'zhihui.diagram.jobStarted':
-    'Generering av kursmaterial har börjat. Du kan kontrollera framstegen i historiken.',
+  'zhihui.diagram.jobStarted': 'Generering av kursmaterial har börjat. Du kan kontrollera framstegen i historiken.',
   'zhihui.diagram.phaseQueued': 'Uppgifterna står i kö...',
   'zhihui.diagram.phasePlanning': 'Utforma kursplanen...',
   'zhihui.diagram.phasePlanningBranches': 'Planerar olika ämnen...',
@@ -53,8 +49,7 @@ export default {
   'zhihui.diagram.toastPlanning': 'Utforma kursplanen...',
   'zhihui.diagram.toastGenerating': 'Kursmaterial ritas, det kan ta några minuter',
   'zhihui.diagram.toastComplete': 'Kursmaterial är klart',
-  'zhihui.diagram.toastPartial':
-    'Kursmaterialet är delvis färdigställt och kan fortsätta att genereras.',
+  'zhihui.diagram.toastPartial': 'Kursmaterialet är delvis färdigställt och kan fortsätta att genereras.',
   'zhihui.diagram.toastCancelled': 'Generering av kursmaterial avbröts',
   'zhihui.diagram.batchProgress': 'Batch {current}/{total}',
   'zhihui.diagram.slideProgress': 'Genererade {current}/{total}',
@@ -63,8 +58,7 @@ export default {
   'zhihui.diagram.imageLoadFailed': 'Det gick inte att läsa in bildspelet',
   'zhihui.diagram.retryImage': 'Försök igen',
   'zhihui.diagram.teacherScript': 'Lärarberättelse',
-  'zhihui.diagram.teacherScriptHint':
-    'Klassrumsförklaringar i linje med fokus på illustrationerna och kartorna på den här sidan',
+  'zhihui.diagram.teacherScriptHint': 'Klassrumsförklaringar i linje med fokus på illustrationerna och kartorna på den här sidan',
   'zhihui.diagram.ttsPlay': 'Klicka på kattungen för att läsa den här sidans berättelse högt',
   'zhihui.diagram.ttsStop': 'sluta läsa',
   'zhihui.diagram.ttsMute': 'stumt berättande',
@@ -80,8 +74,7 @@ export default {
   'zhihui.sizeButton': 'Bildstorlek',
   'zhihui.sizePanelTitle': 'Bildstorlek',
   'zhihui.sizeOptional': 'Frivillig',
-  'zhihui.sizeHint':
-    'Formatet är bredd*höjd. Om det inte anges kommer modellen automatiskt att rekommendera upplösningen baserat på promptordet.',
+  'zhihui.sizeHint': 'Formatet är bredd*höjd. Om det inte anges kommer modellen automatiskt att rekommendera upplösningen baserat på promptordet.',
   'zhihui.sizeLimits': 'Pixelarea 512×512–2048×2048; bildförhållande 1:8–8:1',
   'zhihui.size.auto': 'intelligent',
   'zhihui.size.autoHint': 'automatisk',
@@ -109,8 +102,7 @@ export default {
   'zhihui.empty': 'Det finns ingen bild ännu, försök skapa den ovan.',
   'zhihui.loadFailed': 'Det gick inte att läsa in historiken',
   'zhihui.delete': 'radera',
-  'zhihui.deleteConfirm':
-    'Är du säker på att du vill ta bort den här bilden? Denna åtgärd kan inte ångras.',
+  'zhihui.deleteConfirm': 'Är du säker på att du vill ta bort den här bilden? Denna åtgärd kan inte ångras.',
   'zhihui.deleteTitle': 'Ta bort bild',
   'zhihui.deleted': 'Raderad',
   'zhihui.deleteFailed': 'Det gick inte att ta bort',

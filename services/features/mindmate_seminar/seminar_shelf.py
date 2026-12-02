@@ -18,6 +18,7 @@ from services.features.mindmate_seminar.background_files import (
     get_background_file,
     store_background_bytes,
 )
+from services.features.mindmate_seminar.message_history import seminar_user_label
 from services.features.mindmate_seminar.share_canvas import (
     normalize_canvas_diagram_id,
     session_contains_canvas_diagram,
@@ -68,7 +69,7 @@ async def shelve_seminar_item(
         )
     else:
         raise ValueError("file_type")
-    actor_name = (getattr(user, "name", None) or getattr(user, "username", None) or "").strip()
+    actor_name = seminar_user_label(user) or ""
     await broadcast_to_all(
         session.code,
         {

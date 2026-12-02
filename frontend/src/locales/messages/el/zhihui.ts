@@ -20,28 +20,21 @@ export default {
   'zhihui.modeComingSoon': 'Αυτή η λειτουργία θα ξεκινήσει σύντομα',
   'zhihui.describe.image': 'Περιγράψτε την εικόνα που θέλετε να δημιουργήσετε',
   'zhihui.describe.video': 'Περιγράψτε το βίντεο που θέλετε να δημιουργήσετε',
-  'zhihui.describe.diagram':
-    'Περιγράψτε την οθόνη που θέλετε να δημιουργήσετε με βάση το εικονίδιο',
+  'zhihui.describe.diagram': 'Περιγράψτε την οθόνη που θέλετε να δημιουργήσετε με βάση το εικονίδιο',
   'zhihui.promptPlaceholder.image': 'Εισαγάγετε την έμπνευσή σας…',
   'zhihui.promptPlaceholder.video': 'Περιγράψτε την εικόνα, την κάμερα και τον ρυθμό...',
-  'zhihui.promptPlaceholder.diagram':
-    'Επιλέξτε τον χάρτη μυαλού και κάντε κλικ στην επιλογή Δημιουργία',
-  'zhihui.composerHint.image':
-    'Χρησιμοποιήστε κείμενο για να περιγράψετε την εικόνα και δημιουργήστε διδακτικές εικόνες και οπτικό υλικό με ένα κλικ',
-  'zhihui.composerHint.video':
-    'Οι δυνατότητες Wensheng Video και Tusheng Video πρόκειται να αποκτήσουν πρόσβαση',
-  'zhihui.composerHint.diagram':
-    'Επιλέξτε χάρτη μυαλού για να δημιουργήσετε ένα διάγραμμα μαθημάτων από την οπτική γωνία του εκπαιδευόμενου',
+  'zhihui.promptPlaceholder.diagram': 'Επιλέξτε τον χάρτη μυαλού και κάντε κλικ στην επιλογή Δημιουργία',
+  'zhihui.composerHint.image': 'Χρησιμοποιήστε κείμενο για να περιγράψετε την εικόνα και δημιουργήστε διδακτικές εικόνες και οπτικό υλικό με ένα κλικ',
+  'zhihui.composerHint.video': 'Οι δυνατότητες Wensheng Video και Tusheng Video πρόκειται να αποκτήσουν πρόσβαση',
+  'zhihui.composerHint.diagram': 'Επιλέξτε χάρτη μυαλού για να δημιουργήσετε ένα διάγραμμα μαθημάτων από την οπτική γωνία του εκπαιδευόμενου',
   'zhihui.diagram.selectMindmap': 'Επιλέξτε έναν χάρτη μυαλού',
   'zhihui.diagram.selectMindmapHint': 'Επιλέξτε έναν νοητικό χάρτη παραπάνω',
   'zhihui.diagram.selectMindmapFirst': 'Επιλέξτε πρώτα έναν νοητικό χάρτη',
-  'zhihui.diagram.emptyLibrary':
-    'Δεν υπάρχει ακόμη χάρτης μυαλού, αποθηκεύστε τον πρώτα στη βιβλιοθήκη διαγραμμάτων.',
+  'zhihui.diagram.emptyLibrary': 'Δεν υπάρχει ακόμη χάρτης μυαλού, αποθηκεύστε τον πρώτα στη βιβλιοθήκη διαγραμμάτων.',
   'zhihui.diagram.loadFailed': 'Απέτυχε η φόρτωση του χάρτη μυαλού',
   'zhihui.diagram.emptyDeck': 'Αφού επιλέξετε τον χάρτη μυαλού, κάντε κλικ στην επιλογή Δημιουργία',
   'zhihui.diagram.waitingSlides': 'Το μάθημα δημιουργείται, περιμένετε...',
-  'zhihui.diagram.jobStarted':
-    'Η παραγωγή μαθημάτων ξεκίνησε. Μπορείτε να ελέγξετε την πρόοδο στο ιστορικό.',
+  'zhihui.diagram.jobStarted': 'Η παραγωγή μαθημάτων ξεκίνησε. Μπορείτε να ελέγξετε την πρόοδο στο ιστορικό.',
   'zhihui.diagram.phaseQueued': 'Οι εργασίες βρίσκονται στην ουρά...',
   'zhihui.diagram.phasePlanning': 'Σχεδιάζοντας το αναλυτικό πρόγραμμα...',
   'zhihui.diagram.phasePlanningBranches': 'Σχεδιάζοντας διάφορα θέματα...',
@@ -56,8 +49,7 @@ export default {
   'zhihui.diagram.toastPlanning': 'Σχεδιάζοντας το αναλυτικό πρόγραμμα...',
   'zhihui.diagram.toastGenerating': 'Γίνεται κλήρωση μαθημάτων, μπορεί να χρειαστούν μερικά λεπτά',
   'zhihui.diagram.toastComplete': 'Το μάθημα είναι έτοιμο',
-  'zhihui.diagram.toastPartial':
-    'Το εκπαιδευτικό πρόγραμμα έχει ολοκληρωθεί εν μέρει και μπορεί να συνεχίσει να δημιουργείται.',
+  'zhihui.diagram.toastPartial': 'Το εκπαιδευτικό πρόγραμμα έχει ολοκληρωθεί εν μέρει και μπορεί να συνεχίσει να δημιουργείται.',
   'zhihui.diagram.toastCancelled': 'Η δημιουργία μαθημάτων ακυρώθηκε',
   'zhihui.diagram.batchProgress': 'Παρτίδα {current}/{total}',
   'zhihui.diagram.slideProgress': 'Δημιουργήθηκε {current}/{total}',
@@ -66,10 +58,8 @@ export default {
   'zhihui.diagram.imageLoadFailed': 'Η φόρτωση της παρουσίασης απέτυχε',
   'zhihui.diagram.retryImage': 'Προσπαθήστε ξανά',
   'zhihui.diagram.teacherScript': 'Αφήγηση δασκάλου',
-  'zhihui.diagram.teacherScriptHint':
-    'Οι επεξηγήσεις στην τάξη ευθυγραμμίζονται με το επίκεντρο των εικόνων και των χαρτών σε αυτήν τη σελίδα',
-  'zhihui.diagram.ttsPlay':
-    'Κάντε κλικ στο γατάκι για να διαβάσετε δυνατά την αφήγηση αυτής της σελίδας',
+  'zhihui.diagram.teacherScriptHint': 'Οι επεξηγήσεις στην τάξη ευθυγραμμίζονται με το επίκεντρο των εικόνων και των χαρτών σε αυτήν τη σελίδα',
+  'zhihui.diagram.ttsPlay': 'Κάντε κλικ στο γατάκι για να διαβάσετε δυνατά την αφήγηση αυτής της σελίδας',
   'zhihui.diagram.ttsStop': 'σταματήστε να διαβάζετε',
   'zhihui.diagram.ttsMute': 'βουβή αφήγηση',
   'zhihui.diagram.ttsUnmute': 'Ενεργοποιήστε την ανάγνωση αφήγησης',
@@ -78,15 +68,13 @@ export default {
   'zhihui.attachReference': 'Προσθήκη εικόνας αναφοράς',
   'zhihui.attachReferenceHint': 'Έως 3 φωτογραφίες, ως αναφορά Qwen',
   'zhihui.removeReference': 'Αφαίρεση εικόνας αναφοράς',
-  'zhihui.referenceTooLarge':
-    'Η εικόνα αναφοράς είναι πολύ μεγάλη (η μεμονωμένη εικόνα δεν πρέπει να υπερβαίνει τα 4 MB)',
+  'zhihui.referenceTooLarge': 'Η εικόνα αναφοράς είναι πολύ μεγάλη (η μεμονωμένη εικόνα δεν πρέπει να υπερβαίνει τα 4 MB)',
   'zhihui.referenceInvalid': 'Επιλέξτε εικόνα PNG / JPG / WEBP',
   'zhihui.referenceLimit': 'Προσθέστε έως και 3 εικόνες αναφοράς',
   'zhihui.sizeButton': 'Μέγεθος εικόνας',
   'zhihui.sizePanelTitle': 'Μέγεθος εικόνας',
   'zhihui.sizeOptional': 'Προαιρετικός',
-  'zhihui.sizeHint':
-    'Η μορφή είναι πλάτος* ύψος. Εάν δεν καθορίζεται, το μοντέλο θα προτείνει αυτόματα την ανάλυση με βάση τη λέξη προτροπής.',
+  'zhihui.sizeHint': 'Η μορφή είναι πλάτος* ύψος. Εάν δεν καθορίζεται, το μοντέλο θα προτείνει αυτόματα την ανάλυση με βάση τη λέξη προτροπής.',
   'zhihui.sizeLimits': 'Περιοχή pixel 512×512–2048×2048. αναλογία διαστάσεων 1:8–8:1',
   'zhihui.size.auto': 'έξυπνος',
   'zhihui.size.autoHint': 'αυτόματο',
@@ -114,8 +102,7 @@ export default {
   'zhihui.empty': 'Δεν υπάρχει ακόμα εικόνα, δοκιμάστε να τη δημιουργήσετε παραπάνω.',
   'zhihui.loadFailed': 'Η φόρτωση του ιστορικού απέτυχε',
   'zhihui.delete': 'διαγράφω',
-  'zhihui.deleteConfirm':
-    'Είστε βέβαιοι ότι θέλετε να διαγράψετε αυτήν την εικόνα; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.',
+  'zhihui.deleteConfirm': 'Είστε βέβαιοι ότι θέλετε να διαγράψετε αυτήν την εικόνα; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.',
   'zhihui.deleteTitle': 'Διαγραφή εικόνας',
   'zhihui.deleted': 'Διαγράφηκε',
   'zhihui.deleteFailed': 'Η διαγραφή απέτυχε',

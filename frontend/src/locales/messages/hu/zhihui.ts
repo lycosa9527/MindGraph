@@ -23,24 +23,18 @@ export default {
   'zhihui.describe.diagram': 'Kérjük, írja le a létrehozni kívánt képernyőt az ikon alapján',
   'zhihui.promptPlaceholder.image': 'Adja meg az ihletet…',
   'zhihui.promptPlaceholder.video': 'Ismertesse a képet, a kameramunkát és a ritmust...',
-  'zhihui.promptPlaceholder.diagram':
-    'Válassza ki a gondolattérképet, és kattintson a Generálás gombra',
-  'zhihui.composerHint.image':
-    'Használjon szöveget a kép leírásához, és készítsen oktatási illusztrációkat és vizuális anyagokat egyetlen kattintással',
+  'zhihui.promptPlaceholder.diagram': 'Válassza ki a gondolattérképet, és kattintson a Generálás gombra',
+  'zhihui.composerHint.image': 'Használjon szöveget a kép leírásához, és készítsen oktatási illusztrációkat és vizuális anyagokat egyetlen kattintással',
   'zhihui.composerHint.video': 'A Wensheng Video és a Tusheng Video képességei hamarosan elérhetők',
-  'zhihui.composerHint.diagram':
-    'Válassza ki a gondolattérképet, hogy a tanuló szemszögéből készítsen tananyagdiagramot',
+  'zhihui.composerHint.diagram': 'Válassza ki a gondolattérképet, hogy a tanuló szemszögéből készítsen tananyagdiagramot',
   'zhihui.diagram.selectMindmap': 'Válassz gondolattérképet',
   'zhihui.diagram.selectMindmapHint': 'Kérjük, válasszon fent egy gondolattérképet',
   'zhihui.diagram.selectMindmapFirst': 'Kérjük, először válasszon egy gondolattérképet',
-  'zhihui.diagram.emptyLibrary':
-    'Még nincs gondolattérkép, kérjük, először mentse el a diagramkönyvtárba.',
+  'zhihui.diagram.emptyLibrary': 'Még nincs gondolattérkép, kérjük, először mentse el a diagramkönyvtárba.',
   'zhihui.diagram.loadFailed': 'Nem sikerült betölteni a gondolattérképet',
   'zhihui.diagram.emptyDeck': 'A gondolattérkép kiválasztása után kattintson a Generálás gombra',
-  'zhihui.diagram.waitingSlides':
-    'A tanfolyami program létrehozása folyamatban van, kérem, várjon...',
-  'zhihui.diagram.jobStarted':
-    'Elindult a kurzusprogram generálása. Az előzményekben ellenőrizheti a fejlődést.',
+  'zhihui.diagram.waitingSlides': 'A tanfolyami program létrehozása folyamatban van, kérem, várjon...',
+  'zhihui.diagram.jobStarted': 'Elindult a kurzusprogram generálása. Az előzményekben ellenőrizheti a fejlődést.',
   'zhihui.diagram.phaseQueued': 'A feladatok sorban állnak...',
   'zhihui.diagram.phasePlanning': 'A tananyag tervezése...',
   'zhihui.diagram.phasePlanningBranches': 'Különféle témák tervezése...',
@@ -53,8 +47,7 @@ export default {
   'zhihui.diagram.phaseComplete': 'A tananyag készen áll',
   'zhihui.diagram.phaseCancelled': 'Törölve',
   'zhihui.diagram.toastPlanning': 'A tananyag tervezése...',
-  'zhihui.diagram.toastGenerating':
-    'A tananyag kisorolása folyamatban van, ez eltarthat néhány percig',
+  'zhihui.diagram.toastGenerating': 'A tananyag kisorolása folyamatban van, ez eltarthat néhány percig',
   'zhihui.diagram.toastComplete': 'A tananyag készen áll',
   'zhihui.diagram.toastPartial': 'A tananyag részben elkészült, és tovább generálható.',
   'zhihui.diagram.toastCancelled': 'A kurzusprogram generálása megszakítva',
@@ -65,10 +58,8 @@ export default {
   'zhihui.diagram.imageLoadFailed': 'A diavetítés betöltése nem sikerült',
   'zhihui.diagram.retryImage': 'Próbáld újra',
   'zhihui.diagram.teacherScript': 'Tanári elbeszélés',
-  'zhihui.diagram.teacherScriptHint':
-    'Az osztálytermi magyarázatok az ezen az oldalon található illusztrációk és térképek fókuszához igazodva',
-  'zhihui.diagram.ttsPlay':
-    'Kattintson a cicára, hogy hangosan felolvassa ennek az oldalnak a narrációját',
+  'zhihui.diagram.teacherScriptHint': 'Az osztálytermi magyarázatok az ezen az oldalon található illusztrációk és térképek fókuszához igazodva',
+  'zhihui.diagram.ttsPlay': 'Kattintson a cicára, hogy hangosan felolvassa ennek az oldalnak a narrációját',
   'zhihui.diagram.ttsStop': 'hagyja abba az olvasást',
   'zhihui.diagram.ttsMute': 'néma elbeszélés',
   'zhihui.diagram.ttsUnmute': 'Kapcsolja be a narrációolvasást',
@@ -83,8 +74,7 @@ export default {
   'zhihui.sizeButton': 'Képméret',
   'zhihui.sizePanelTitle': 'Képméret',
   'zhihui.sizeOptional': 'Választható',
-  'zhihui.sizeHint':
-    'A formátum szélesség*magasság. Ha nincs megadva, a modell automatikusan ajánlja a felbontást a felszólító szó alapján.',
+  'zhihui.sizeHint': 'A formátum szélesség*magasság. Ha nincs megadva, a modell automatikusan ajánlja a felbontást a felszólító szó alapján.',
   'zhihui.sizeLimits': 'Pixel terület 512×512–2048×2048; képarány 1:8–8:1',
   'zhihui.size.auto': 'intelligens',
   'zhihui.size.autoHint': 'automatikus',

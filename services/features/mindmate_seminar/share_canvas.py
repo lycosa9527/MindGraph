@@ -19,6 +19,7 @@ from services.features.mindmate_seminar.group_members import (
     user_observes_seminar,
 )
 from services.features.mindmate_seminar.manager_access import get_mindmate_seminar_manager
+from services.features.mindmate_seminar.message_history import seminar_user_label
 from services.features.mindmate_seminar.seminar_message import send_seminar_message
 from services.features.mindmate_seminar.visibility import user_may_join_mindmate_seminar
 from services.features.mindmate_seminar.ws_broadcast import broadcast_to_all
@@ -218,11 +219,10 @@ async def post_canvas_diagram_share(
         )
         return {"message_id": saved.id, "session_id": session.id, "title": title}, ""
 
-    username = getattr(user, "username", None) or getattr(user, "name", None)
     outcome = await send_seminar_message(
         session_id=session.id,
         user_id=int(user.id),
-        username=username if isinstance(username, str) else None,
+        username=seminar_user_label(user),
         content=content,
         to_mindmate=False,
         kind="chat",

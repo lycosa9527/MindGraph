@@ -207,6 +207,7 @@
       dbg.log("smartedu.parse", "parsed lesson URL", {
         kind: parsed.kind,
         activityId: parsed.activityId,
+        classHourId: parsed.classHourId,
         detailUrl: parsed.detailUrl,
       });
     }
@@ -228,7 +229,11 @@
     let meta = null;
     try {
       const authHeaders = MindGraphDocExtract.buildSmartEduAuthHeaders(token);
-      meta = await MindGraphDocExtract.fetchSmartEduMetadata(parsed.detailUrl, authHeaders);
+      meta = await MindGraphDocExtract.fetchSmartEduMetadata(
+        parsed.detailUrl,
+        authHeaders,
+        parsed.classHourId,
+      );
     } catch (err) {
       if (dbg) {
         dbg.log("smartedu.metadata", "metadata fetch failed", {

@@ -75,6 +75,83 @@ describe("video probe", () => {
     expect(probe.pickSmartEduPlaylist({ relations: { pdf: "https://cdn.example/a.pdf" } })).toBe("");
     expect(probe.pickSmartEduFilm(detail)).toContain("1080");
   });
+
+  it("uses the same film as the checklist, limited to the open class hour", () => {
+    loadModule("doc-extract/smartedu/models.js", "MindGraphDocExtract");
+    loadModule("doc-extract/smartedu/metadata.js", "MindGraphDocExtract");
+    const fixturePath = path.join(
+      extensionRoot,
+      "../tests/fixtures/doc-extract/smartedu/class_activity_b45c766e.json",
+    );
+    const detail = JSON.parse(fs.readFileSync(fixturePath, "utf8"));
+    const checklist = globalThis.MindGraphDocExtract.extractAssetsFromDetailJson(detail).find(
+      (asset) => asset.localKind === "m3u8",
+    );
+    expect(probe.lessonFilmUrl(detail)).toBe(checklist.downloadUrl);
+    const folder = new URL(checklist.downloadUrl).pathname.replace(/[^/]+$/, "");
+    const sound = probe.pickSmartEduPlaylist(detail, folder);
+    expect(sound).toContain("640x360");
+    expect(new URL(sound).pathname.startsWith(folder)).toBe(true);
+
+    const quality = {
+      relations: {
+        course_resource: [
+          {
+            id: "hour-1",
+            title: "微课视频",
+            resource_type_code: "micro_lesson_video",
+            ti_items: [
+              {
+                ti_file_flag: "href-360p-m3u8",
+                ti_storages: ["https://r1-ndr-private.ykt.cbern.com.cn/hour-1/640x360.m3u8"],
+              },
+              {
+                ti_file_flag: "href-m3u8",
+                ti_storages: ["https://r1-ndr-private.ykt.cbern.com.cn/hour-1/1920x1080.m3u8"],
+              },
+            ],
+          },
+          {
+            id: "hour-2",
+            title: "微课视频",
+            resource_type_code: "micro_lesson_video",
+            ti_items: [
+              {
+                ti_file_flag: "href-360p-m3u8",
+                ti_storages: ["https://r1-ndr-private.ykt.cbern.com.cn/hour-2/640x360.m3u8"],
+              },
+              {
+                ti_file_flag: "href-m3u8",
+                ti_storages: ["https://r1-ndr-private.ykt.cbern.com.cn/hour-2/1920x1080.m3u8"],
+              },
+            ],
+          },
+        ],
+      },
+      resource_structure: {
+        relations: [
+          { id: "lesson_1", title: "第一课时", res_ref: ["$.relations.course_resource[0]"] },
+          { id: "lesson_2", title: "第二课时", res_ref: ["$.relations.course_resource[1]"] },
+        ],
+      },
+    };
+    expect(probe.lessonFilmUrl(quality, "lesson_2")).toBe(
+      "https://r1-ndr-private.ykt.cbern.com.cn/hour-2/1920x1080.m3u8",
+    );
+  });
+});
+
+describe("lesson mp4 signer", () => {
+  const mp4 = loadModule("capture/video-mp4.js", "MindGraphVideoMp4");
+
+  it("sends private lesson playlists through the checklist downloader", () => {
+    const signed = "https://r1-ndr-private.ykt.cbern.com.cn/hour-1/1920x1080.m3u8?accessToken=abc";
+    expect(mp4.lessonCdnPlaylist(signed)).toBe(true);
+    expect(mp4.lessonCdnPlaylist("https://cdn.example/film.m3u8")).toBe(false);
+    expect(mp4.withoutAccessToken(signed)).toBe(
+      "https://r1-ndr-private.ykt.cbern.com.cn/hour-1/1920x1080.m3u8",
+    );
+  });
 });
 
 describe("highest quality media", () => {
@@ -224,6 +301,13 @@ describe("hls playlist", () => {
       null,
     );
   });
+
+  it("signs private lesson segments with the playlist token", () => {
+    const segment = "https://r1-ndr-private.ykt.cbern.com.cn/hour-1/seg0.ts";
+    expect(fetcher.signLessonUrl(segment, "abc")).toBe(`${segment}?accessToken=abc`);
+    expect(fetcher.signLessonUrl(`${segment}?accessToken=abc`, "abc")).toBe(`${segment}?accessToken=abc`);
+    expect(fetcher.signLessonUrl("https://cdn.example/seg0.ts", "abc")).toBe("https://cdn.example/seg0.ts");
+  });
 });
 
 describe("video lesson wiring", () => {
@@ -251,6 +335,7 @@ describe("video lesson wiring", () => {
     expect(background).toContain('importScripts("capture/video-mp4.js")');
     const mp4 = fs.readFileSync(path.join(extensionRoot, "capture/video-mp4.js"), "utf8");
     expect(mp4).toContain("saveToFolder");
+    expect(mp4).toContain("downloadHlsAsMp4");
     expect(background).toContain('importScripts("capture/video-remux.js")');
     expect(background).toContain('importScripts("capture/video-folder.js")');
     const folder = fs.readFileSync(path.join(extensionRoot, "capture/video-folder.js"), "utf8");

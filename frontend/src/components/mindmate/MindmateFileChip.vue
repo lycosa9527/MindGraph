@@ -8,6 +8,7 @@ import { ElIcon } from 'element-plus'
 
 import { Close } from '@element-plus/icons-vue'
 
+import { useLanguage } from '@/composables'
 import type { MindMateFile } from '@/stores/mindmateActiveThread'
 import {
   decodeMindMateFilename,
@@ -48,6 +49,9 @@ const emit = defineEmits<{
   (e: 'remove'): void
   (e: 'activate'): void
 }>()
+
+const { t } = useLanguage()
+const removeAriaLabel = computed(() => props.removeLabel || t('common.delete'))
 
 const toneHints = computed(() => ({
   contentType: props.contentType,
@@ -151,7 +155,7 @@ function onActivate(): void {
       v-if="removable"
       type="button"
       class="mm-file-chip__remove"
-      :aria-label="removeLabel || '删除'"
+      :aria-label="removeAriaLabel"
       @click.stop="emit('remove')"
     >
       <ElIcon :size="12"><Close /></ElIcon>

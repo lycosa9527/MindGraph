@@ -11,6 +11,7 @@ import { Share2, Sparkles, X } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
 import MindmateFileChip from '@/components/mindmate/MindmateFileChip.vue'
+import MindmateFileChipTrack from '@/components/mindmate/MindmateFileChipTrack.vue'
 import MindmateSeminarBreadcrumb from '@/components/mindmate/MindmateSeminarBreadcrumb.vue'
 import MindmateSeminarBriefStrip from '@/components/mindmate/MindmateSeminarBriefStrip.vue'
 import MindmateSeminarComposerTools from '@/components/mindmate/MindmateSeminarComposerTools.vue'
@@ -1451,39 +1452,45 @@ watch(seminarHighlightNotices, () => {
               />
             </span>
             <span class="mindmate-seminar-room__reply-text">{{ replyQuote.text }}</span>
-            <span class="mindmate-seminar-room__citation-x">×</span>
+            <span class="mindmate-seminar-room__reply-x">×</span>
           </button>
           <div
             v-if="!isSpectator && seminarComposerAttachments.length > 0"
             class="mindmate-seminar-room__file-chips"
           >
-            <MindmateFileChip
-              v-for="item in seminarComposerAttachments"
-              :key="item.key"
-              :name="item.name"
-              :size="item.file.size"
-              :type="mindMateFileTypeFromMimeAndName(item.file.type, item.name)"
-              :preview-url="item.previewUrl"
-              removable
-              @remove="removeSeminarComposerAttachment(item.key)"
-            />
+            <MindmateFileChipTrack
+              :revision="seminarComposerAttachments.map((item) => item.key).join('|')"
+            >
+              <MindmateFileChip
+                v-for="item in seminarComposerAttachments"
+                :key="item.key"
+                :name="item.name"
+                :size="item.file.size"
+                :type="mindMateFileTypeFromMimeAndName(item.file.type, item.name)"
+                :preview-url="item.previewUrl"
+                removable
+                @remove="removeSeminarComposerAttachment(item.key)"
+              />
+            </MindmateFileChipTrack>
           </div>
           <div
             v-if="!isSpectator && citations.length > 0"
             class="mindmate-seminar-room__file-chips"
           >
-            <MindmateFileChip
-              v-for="item in citations"
-              :key="item.fileId"
-              :name="item.filename"
-              :size="item.sizeBytes"
-              :file-id="item.fileId"
-              :content-type="item.contentType"
-              :diagram-id="item.diagramId"
-              :type="mindMateFileTypeFromMimeAndName(item.contentType, item.filename)"
-              removable
-              @remove="removeSeminarCitation(item.fileId)"
-            />
+            <MindmateFileChipTrack :revision="citations.map((item) => item.fileId).join('|')">
+              <MindmateFileChip
+                v-for="item in citations"
+                :key="item.fileId"
+                :name="item.filename"
+                :size="item.sizeBytes"
+                :file-id="item.fileId"
+                :content-type="item.contentType"
+                :diagram-id="item.diagramId"
+                :type="mindMateFileTypeFromMimeAndName(item.contentType, item.filename)"
+                removable
+                @remove="removeSeminarCitation(item.fileId)"
+              />
+            </MindmateFileChipTrack>
           </div>
           <p
             v-if="isSpectator"
@@ -1712,22 +1719,9 @@ watch(seminarHighlightNotices, () => {
 }
 
 .mindmate-seminar-room__file-chips {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 8px;
   width: 90%;
   max-width: 90%;
   margin: 0 auto 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.mindmate-seminar-room__file-chips::-webkit-scrollbar {
-  display: none;
-}
-
-.mindmate-seminar-room__file-chips :deep(.mm-file-chip) {
-  flex: 0 0 auto;
 }
 
 .mindmate-seminar-room__select-bar,
@@ -1791,5 +1785,10 @@ watch(seminarHighlightNotices, () => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.mindmate-seminar-room__reply-x {
+  flex: 0 0 auto;
+  opacity: 0.7;
 }
 </style>

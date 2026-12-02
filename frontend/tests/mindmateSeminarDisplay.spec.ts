@@ -147,5 +147,6 @@ describe('mindmateSeminarDisplay', () => {
   it('replaces a streamed prefix with the finished assistant text', () => {
     expect(resolveCollabAssistantEndContent('Hel', 'Hello')).toBe('Hello')
     expect(resolveCollabAssistantEndContent('HelloHello', 'Hello')).toBe('HelloHello')
+    expect(resolveCollabAssistantEndContent('Helo', 'Hello')).toBe('Hello')
   })
 })

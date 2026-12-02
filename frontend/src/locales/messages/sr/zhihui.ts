@@ -24,22 +24,17 @@ export default {
   'zhihui.promptPlaceholder.image': 'Унесите своју инспирацију…',
   'zhihui.promptPlaceholder.video': 'Опишите слику, камеру и ритам...',
   'zhihui.promptPlaceholder.diagram': 'Изаберите мапу ума и кликните на Генериши',
-  'zhihui.composerHint.image':
-    'Користите текст да опишете слику и направите наставне илустрације и визуелни материјал једним кликом',
-  'zhihui.composerHint.video':
-    'Ускоро ће се приступити могућностима Венсхенг Видео и Тусхенг Видео',
-  'zhihui.composerHint.diagram':
-    'Изаберите мапу ума да бисте генерисали дијаграм садржаја курса из перспективе ученика',
+  'zhihui.composerHint.image': 'Користите текст да опишете слику и направите наставне илустрације и визуелни материјал једним кликом',
+  'zhihui.composerHint.video': 'Ускоро ће се приступити могућностима Венсхенг Видео и Тусхенг Видео',
+  'zhihui.composerHint.diagram': 'Изаберите мапу ума да бисте генерисали дијаграм садржаја курса из перспективе ученика',
   'zhihui.diagram.selectMindmap': 'Изаберите мапу ума',
   'zhihui.diagram.selectMindmapHint': 'Молимо изаберите мапу ума изнад',
   'zhihui.diagram.selectMindmapFirst': 'Прво изаберите мапу ума',
-  'zhihui.diagram.emptyLibrary':
-    'Још увек нема мапе ума, прво је сачувајте у библиотеци дијаграма.',
+  'zhihui.diagram.emptyLibrary': 'Још увек нема мапе ума, прво је сачувајте у библиотеци дијаграма.',
   'zhihui.diagram.loadFailed': 'Учитавање мапе ума није успело',
   'zhihui.diagram.emptyDeck': 'Након што изаберете мапу ума, кликните на Генериши',
   'zhihui.diagram.waitingSlides': 'Програм за курсеве се генерише, сачекајте...',
-  'zhihui.diagram.jobStarted':
-    'Генерисање курсева је почело. Можете проверити напредак у историји.',
+  'zhihui.diagram.jobStarted': 'Генерисање курсева је почело. Можете проверити напредак у историји.',
   'zhihui.diagram.phaseQueued': 'Задаци су у реду...',
   'zhihui.diagram.phasePlanning': 'Дизајнирање наставног плана...',
   'zhihui.diagram.phasePlanningBranches': 'Планирање разних тема...',
@@ -63,8 +58,7 @@ export default {
   'zhihui.diagram.imageLoadFailed': 'Учитавање слајдова није успело',
   'zhihui.diagram.retryImage': 'Покушајте поново',
   'zhihui.diagram.teacherScript': 'Нарација наставника',
-  'zhihui.diagram.teacherScriptHint':
-    'Објашњења у учионици усклађена са фокусом илустрација и мапа на овој страници',
+  'zhihui.diagram.teacherScriptHint': 'Објашњења у учионици усклађена са фокусом илустрација и мапа на овој страници',
   'zhihui.diagram.ttsPlay': 'Кликните на мачића да прочитате нарацију ове странице наглас',
   'zhihui.diagram.ttsStop': 'престани да читаш',
   'zhihui.diagram.ttsMute': 'немо приповедање',
@@ -74,15 +68,13 @@ export default {
   'zhihui.attachReference': 'Додајте референтну слику',
   'zhihui.attachReferenceHint': 'До 3 слике, као Квен референца',
   'zhihui.removeReference': 'Уклоните референтну слику',
-  'zhihui.referenceTooLarge':
-    'Референтна слика је превелика (једна слика не би требало да прелази 4МБ)',
+  'zhihui.referenceTooLarge': 'Референтна слика је превелика (једна слика не би требало да прелази 4МБ)',
   'zhihui.referenceInvalid': 'Изаберите ПНГ / ЈПГ / ВЕБП слику',
   'zhihui.referenceLimit': 'Додајте до 3 референтне слике',
   'zhihui.sizeButton': 'Величина слике',
   'zhihui.sizePanelTitle': 'Величина слике',
   'zhihui.sizeOptional': 'Опционо',
-  'zhihui.sizeHint':
-    'Формат је ширина*висина. Ако није наведен, модел ће аутоматски препоручити резолуцију на основу речи која ће бити упућена.',
+  'zhihui.sizeHint': 'Формат је ширина*висина. Ако није наведен, модел ће аутоматски препоручити резолуцију на основу речи која ће бити упућена.',
   'zhihui.sizeLimits': 'Површина пиксела 512×512–2048×2048; однос ширине и висине 1:8–8:1',
   'zhihui.size.auto': 'интелигентан',
   'zhihui.size.autoHint': 'аутоматски',
@@ -110,8 +102,7 @@ export default {
   'zhihui.empty': 'Још увек нема слике, покушајте да је генеришете изнад.',
   'zhihui.loadFailed': 'Учитавање историје није успело',
   'zhihui.delete': 'избрисати',
-  'zhihui.deleteConfirm':
-    'Да ли сте сигурни да желите да избришете ову слику? Ова радња се не може опозвати.',
+  'zhihui.deleteConfirm': 'Да ли сте сигурни да желите да избришете ову слику? Ова радња се не може опозвати.',
   'zhihui.deleteTitle': 'Обриши слику',
   'zhihui.deleted': 'Избрисано',
   'zhihui.deleteFailed': 'Брисање није успело',

@@ -278,32 +278,31 @@ class UserCache:
         phone: Optional[str] = None,
         email: Optional[str] = None,
     ) -> Optional[User]:
-        """Inner DB load — runs under the stampede lock when one was acquired."""
-        try:
-            ctx_mgr = user_rls_session(int(user_id)) if user_id else system_rls_session()
-            async with ctx_mgr as db:
-                if user_id:
-                    result = await db.execute(select(User).where(User.id == user_id))
-                    user = result.scalar_one_or_none()
-                elif phone:
-                    result = await db.execute(select(User).where(User.phone == phone))
-                    user = result.scalar_one_or_none()
-                elif email:
-                    result = await db.execute(select(User).where(User.email == email))
-                    user = result.scalar_one_or_none()
-                else:
-                    return None
+        """Inner DB load — runs under the stampede lock when one was acquired.
 
-                if user:
-                    try:
-                        await self.cache_user(user)
-                    except REDIS_ERRORS as e:
-                        logger.debug("[UserCache] Failed to cache user loaded from database: %s", e)
+        The Redis write happens after the session closes. ``cache_user`` waits
+        on the Redis connect timeout when Redis is down, and holding the
+        transaction open across that wait trips
+        ``idle_in_transaction_session_timeout``.
+        """
+        user: Optional[User] = None
+        ctx_mgr = user_rls_session(int(user_id)) if user_id else system_rls_session()
+        async with ctx_mgr as db:
+            if user_id:
+                result = await db.execute(select(User).where(User.id == user_id))
+                user = result.scalar_one_or_none()
+            elif phone:
+                result = await db.execute(select(User).where(User.phone == phone))
+                user = result.scalar_one_or_none()
+            elif email:
+                result = await db.execute(select(User).where(User.email == email))
+                user = result.scalar_one_or_none()
+            else:
+                return None
 
-                return user
-        except REDIS_ERRORS as e:
-            logger.error("[UserCache] Database query failed: %s", e, exc_info=True)
-            raise
+        if user is not None:
+            await self.cache_user(user)
+        return user
 
     async def _load_from_database(
         self,

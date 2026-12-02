@@ -24,11 +24,9 @@ export default {
   'zhihui.promptPlaceholder.image': 'Anna inspiraatiosi…',
   'zhihui.promptPlaceholder.video': 'Kuvaile kuvaa, kameratyötä ja rytmiä...',
   'zhihui.promptPlaceholder.diagram': 'Valitse mielikartta ja napsauta Luo',
-  'zhihui.composerHint.image':
-    'Käytä tekstiä kuvaamaan kuvaa ja luo opetuskuvituksia ja visuaalisia materiaaleja yhdellä napsautuksella',
+  'zhihui.composerHint.image': 'Käytä tekstiä kuvaamaan kuvaa ja luo opetuskuvituksia ja visuaalisia materiaaleja yhdellä napsautuksella',
   'zhihui.composerHint.video': 'Wensheng Video- ja Tusheng Video -ominaisuudet ovat pian käytössä',
-  'zhihui.composerHint.diagram':
-    'Valitse mielikartta luodaksesi kurssimateriaalikaavion oppijan näkökulmasta',
+  'zhihui.composerHint.diagram': 'Valitse mielikartta luodaksesi kurssimateriaalikaavion oppijan näkökulmasta',
   'zhihui.diagram.selectMindmap': 'Valitse mielikartta',
   'zhihui.diagram.selectMindmapHint': 'Valitse ylhäältä mielikartta',
   'zhihui.diagram.selectMindmapFirst': 'Valitse ensin mielikartta',
@@ -36,8 +34,7 @@ export default {
   'zhihui.diagram.loadFailed': 'Mielikartan lataaminen epäonnistui',
   'zhihui.diagram.emptyDeck': 'Kun olet valinnut mielikartan, napsauta Luo',
   'zhihui.diagram.waitingSlides': 'Kurssiohjelmistoa luodaan, odota...',
-  'zhihui.diagram.jobStarted':
-    'Kurssiohjelmistojen luominen on alkanut. Voit tarkistaa edistymisen historiasta.',
+  'zhihui.diagram.jobStarted': 'Kurssiohjelmistojen luominen on alkanut. Voit tarkistaa edistymisen historiasta.',
   'zhihui.diagram.phaseQueued': 'Tehtävät ovat jonossa...',
   'zhihui.diagram.phasePlanning': 'Suunnitellaan opetussuunnitelmaa...',
   'zhihui.diagram.phasePlanningBranches': 'Erilaisten aiheiden suunnittelu...',
@@ -61,8 +58,7 @@ export default {
   'zhihui.diagram.imageLoadFailed': 'Diaesityksen lataaminen epäonnistui',
   'zhihui.diagram.retryImage': 'Yritä uudelleen',
   'zhihui.diagram.teacherScript': 'Opettajan kerronta',
-  'zhihui.diagram.teacherScriptHint':
-    'Luokkahuoneen selitykset on kohdistettu tämän sivun kuvien ja karttojen painopisteeseen',
+  'zhihui.diagram.teacherScriptHint': 'Luokkahuoneen selitykset on kohdistettu tämän sivun kuvien ja karttojen painopisteeseen',
   'zhihui.diagram.ttsPlay': 'Napsauta kissanpentua lukeaksesi tämän sivun selostuksen ääneen',
   'zhihui.diagram.ttsStop': 'lopeta lukeminen',
   'zhihui.diagram.ttsMute': 'mykistetty selostus',
@@ -78,8 +74,7 @@ export default {
   'zhihui.sizeButton': 'Kuvan koko',
   'zhihui.sizePanelTitle': 'Kuvan koko',
   'zhihui.sizeOptional': 'Valinnainen',
-  'zhihui.sizeHint':
-    'Muoto on leveys*korkeus. Jos sitä ei ole määritetty, malli suosittelee automaattisesti resoluutiota kehotussanan perusteella.',
+  'zhihui.sizeHint': 'Muoto on leveys*korkeus. Jos sitä ei ole määritetty, malli suosittelee automaattisesti resoluutiota kehotussanan perusteella.',
   'zhihui.sizeLimits': 'Pikselialue 512×512–2048×2048; kuvasuhde 1:8–8:1',
   'zhihui.size.auto': 'älykäs',
   'zhihui.size.autoHint': 'automaattinen',

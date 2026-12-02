@@ -2,12 +2,20 @@
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import Iterator
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-from fastapi import WebSocket
+from fastapi import WebSocket, WebSocketDisconnect
 
+from routers.api.mindmate_seminar_ws import (
+    _close_websocket,
+    _closed_socket_runtime_error,
+    _handle_socket_ping,
+    _keepalive_frame,
+    _keepalive_loop,
+)
 from services.features.mindmate_seminar.redis_keys import fanout_room_key
 from services.features.mindmate_seminar.ws_disconnect_cleanup import (
     finalize_mindmate_seminar_disconnect,
@@ -132,3 +140,103 @@ async def test_join_order_add_participant_only_after_session_cap() -> None:
         join_steps.append("handshake")
 
     assert join_steps.index("ws_managed_session_enter") < join_steps.index("add_participant")
+
+
+def test_closed_socket_runtime_error_matches_starlette_message() -> None:
+    """A receive after the socket is gone is a disconnect, not an application fault."""
+    gone = RuntimeError('WebSocket is not connected. Need to call "accept" first.')
+    assert _closed_socket_runtime_error(gone)
+    assert not _closed_socket_runtime_error(RuntimeError("database connection failed"))
+    assert not _closed_socket_runtime_error(OSError("reset"))
+
+
+@pytest.mark.asyncio
+async def test_close_websocket_swallows_client_disconnect() -> None:
+    """Closing a socket the client already dropped must not escape the handler."""
+    websocket = MagicMock()
+    websocket.close = AsyncMock(side_effect=WebSocketDisconnect())
+
+    await _close_websocket(websocket, 1008, "Room full")
+
+
+@pytest.mark.asyncio
+async def test_keepalive_frame_stays_a_pong_when_cursor_read_hangs() -> None:
+    """Redis slowness must not block the frame that keeps the proxy idle timer alive."""
+
+    async def _hang(_code: str) -> int:
+        await asyncio.sleep(30)
+        return 1
+
+    with (
+        patch("routers.api.mindmate_seminar_ws.read_latest_collab_message_id", _hang),
+        patch("routers.api.mindmate_seminar_ws._KEEPALIVE_CURSOR_TIMEOUT_SEC", 0.01),
+    ):
+        payload = await _keepalive_frame("ABC-DEF")
+
+    assert payload == {"type": "socket_pong"}
+
+
+@pytest.mark.asyncio
+async def test_keepalive_frame_includes_latest_saved_id() -> None:
+    """An idle socket still reports the transcript head so missed lines can be pulled."""
+    with patch(
+        "routers.api.mindmate_seminar_ws.read_latest_collab_message_id",
+        AsyncMock(return_value=9),
+    ):
+        payload = await _keepalive_frame("ABC-DEF")
+
+    assert payload == {"type": "socket_pong", "latest_id": 9}
+
+
+@pytest.mark.asyncio
+async def test_keepalive_loop_sends_one_frame_then_stops() -> None:
+    """The loop exits when the socket handler asks it to stop."""
+    handle = MagicMock()
+    stop = asyncio.Event()
+    sent: list[dict[str, object]] = []
+
+    def _enqueue(_handle: object, payload: dict[str, object]) -> bool:
+        sent.append(payload)
+        stop.set()
+        return True
+
+    with (
+        patch(
+            "routers.api.mindmate_seminar_ws._keepalive_frame",
+            AsyncMock(return_value={"type": "socket_pong"}),
+        ),
+        patch("routers.api.mindmate_seminar_ws.enqueue_json", _enqueue),
+        patch("routers.api.mindmate_seminar_ws._KEEPALIVE_SEC", 0.01),
+    ):
+        await _keepalive_loop(handle, stop, "ABC-DEF")
+
+    assert sent == [{"type": "socket_pong"}]
+
+
+@pytest.mark.asyncio
+async def test_socket_ping_reports_the_timed_cursor() -> None:
+    """A client ping uses the same short cursor read as the idle keepalive."""
+    handle = MagicMock()
+    sent: list[dict[str, object]] = []
+    manager = MagicMock()
+    manager.refresh_participant_ttl = AsyncMock()
+
+    def _enqueue(_handle: object, payload: dict[str, object]) -> bool:
+        sent.append(payload)
+        return True
+
+    with (
+        patch(
+            "routers.api.mindmate_seminar_ws.get_mindmate_seminar_manager",
+            return_value=manager,
+        ),
+        patch(
+            "routers.api.mindmate_seminar_ws._keepalive_frame",
+            AsyncMock(return_value={"type": "socket_pong", "latest_id": 4}),
+        ),
+        patch("routers.api.mindmate_seminar_ws.enqueue_json", _enqueue),
+    ):
+        await _handle_socket_ping(handle, "ABC-DEF", 7)
+
+    assert sent == [{"type": "socket_pong", "latest_id": 4}]
+    manager.refresh_participant_ttl.assert_awaited_once_with("ABC-DEF", 7)

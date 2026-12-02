@@ -141,7 +141,7 @@ async def test_ai_message_end_omits_conversation_id() -> None:
 
 @pytest.mark.asyncio
 async def test_stream_attaches_cited_seminar_files() -> None:
-    """Cited resources are uploaded to Dify and their text is added to the query."""
+    """Text is added to the query only for a cited file Dify did not accept."""
     broadcasts: list[dict] = []
 
     async def _capture(_code: str, message: dict) -> None:

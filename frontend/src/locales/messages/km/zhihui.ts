@@ -24,21 +24,17 @@ export default {
   'zhihui.promptPlaceholder.image': 'បញ្ចូលការលើកទឹកចិត្តរបស់អ្នក…',
   'zhihui.promptPlaceholder.video': 'រៀបរាប់ពីទិដ្ឋភាព កាម៉េរា និងចង្វាក់...',
   'zhihui.promptPlaceholder.diagram': 'ជ្រើសរើសផែនទីគំនិត ហើយចុចបង្កើត',
-  'zhihui.composerHint.image':
-    'ប្រើអត្ថបទដើម្បីពណ៌នារូបភាព និងបង្កើតរូបភាពបង្រៀន និងសម្ភារៈដែលមើលឃើញដោយចុចតែម្តង',
+  'zhihui.composerHint.image': 'ប្រើអត្ថបទដើម្បីពណ៌នារូបភាព និងបង្កើតរូបភាពបង្រៀន និងសម្ភារៈដែលមើលឃើញដោយចុចតែម្តង',
   'zhihui.composerHint.video': 'សមត្ថភាពវីដេអូ Wensheng និង Tusheng Video ត្រៀមនឹងចូលប្រើហើយ។',
-  'zhihui.composerHint.diagram':
-    'ជ្រើសរើសផែនទីគំនិតដើម្បីបង្កើតដ្យាក្រាមកម្មវិធីសិក្សាតាមទស្សនៈរបស់អ្នកសិក្សា',
+  'zhihui.composerHint.diagram': 'ជ្រើសរើសផែនទីគំនិតដើម្បីបង្កើតដ្យាក្រាមកម្មវិធីសិក្សាតាមទស្សនៈរបស់អ្នកសិក្សា',
   'zhihui.diagram.selectMindmap': 'ជ្រើសរើសផែនទីចិត្ត',
   'zhihui.diagram.selectMindmapHint': 'សូមជ្រើសរើសផែនទីគំនិតខាងលើ',
   'zhihui.diagram.selectMindmapFirst': 'សូមជ្រើសរើសផែនទីគំនិតជាមុនសិន',
-  'zhihui.diagram.emptyLibrary':
-    'មិនទាន់មានផែនទីគំនិតនៅឡើយទេ សូមរក្សាទុកវានៅក្នុងបណ្ណាល័យដ្យាក្រាមជាមុនសិន។',
+  'zhihui.diagram.emptyLibrary': 'មិនទាន់មានផែនទីគំនិតនៅឡើយទេ សូមរក្សាទុកវានៅក្នុងបណ្ណាល័យដ្យាក្រាមជាមុនសិន។',
   'zhihui.diagram.loadFailed': 'បានបរាជ័យក្នុងការផ្ទុកផែនទីគំនិត',
   'zhihui.diagram.emptyDeck': 'បន្ទាប់ពីជ្រើសរើសផែនទីគំនិត សូមចុចបង្កើត',
   'zhihui.diagram.waitingSlides': 'កម្មវិធីសិក្សាកំពុងត្រូវបានបង្កើត សូមរង់ចាំ...',
-  'zhihui.diagram.jobStarted':
-    'ការបង្កើត Courseware បានចាប់ផ្តើមហើយ។ អ្នកអាចពិនិត្យមើលវឌ្ឍនភាពក្នុងប្រវត្តិសាស្ត្រ។',
+  'zhihui.diagram.jobStarted': 'ការបង្កើត Courseware បានចាប់ផ្តើមហើយ។ អ្នកអាចពិនិត្យមើលវឌ្ឍនភាពក្នុងប្រវត្តិសាស្ត្រ។',
   'zhihui.diagram.phaseQueued': 'កិច្ចការត្រូវបានតម្រង់ជួរ...',
   'zhihui.diagram.phasePlanning': 'ការរៀបចំកម្មវិធីសិក្សា...',
   'zhihui.diagram.phasePlanningBranches': 'រៀបចំផែនការប្រធានបទផ្សេងៗ...',
@@ -62,8 +58,7 @@ export default {
   'zhihui.diagram.imageLoadFailed': 'ការបញ្ចាំងស្លាយបានបរាជ័យក្នុងការផ្ទុក',
   'zhihui.diagram.retryImage': 'ព្យាយាមម្តងទៀត',
   'zhihui.diagram.teacherScript': 'ការរៀបរាប់របស់គ្រូ',
-  'zhihui.diagram.teacherScriptHint':
-    'ការពន្យល់ក្នុងថ្នាក់រៀនបានតម្រឹមជាមួយនឹងការផ្តោតសំខាន់នៃរូបភាព និងផែនទីនៅលើទំព័រនេះ។',
+  'zhihui.diagram.teacherScriptHint': 'ការពន្យល់ក្នុងថ្នាក់រៀនបានតម្រឹមជាមួយនឹងការផ្តោតសំខាន់នៃរូបភាព និងផែនទីនៅលើទំព័រនេះ។',
   'zhihui.diagram.ttsPlay': 'ចុចលើកូនឆ្មាដើម្បីអានការរៀបរាប់នៃទំព័រនេះឱ្យឮៗ',
   'zhihui.diagram.ttsStop': 'ឈប់អាន',
   'zhihui.diagram.ttsMute': 'បិទការរៀបរាប់',
@@ -79,8 +74,7 @@ export default {
   'zhihui.sizeButton': 'ទំហំរូបភាព',
   'zhihui.sizePanelTitle': 'ទំហំរូបភាព',
   'zhihui.sizeOptional': 'ស្រេចចិត្ត',
-  'zhihui.sizeHint':
-    'ទម្រង់គឺទទឹង * កម្ពស់។ ប្រសិនបើ​មិន​បាន​បញ្ជាក់​ទេ ម៉ូដែល​នឹង​ណែនាំ​ដំណោះស្រាយ​ដោយ​ស្វ័យ​ប្រវត្តិ​ដោយ​ផ្អែក​លើ​ពាក្យ​បញ្ចូល។',
+  'zhihui.sizeHint': 'ទម្រង់គឺទទឹង * កម្ពស់។ ប្រសិនបើ​មិន​បាន​បញ្ជាក់​ទេ ម៉ូដែល​នឹង​ណែនាំ​ដំណោះស្រាយ​ដោយ​ស្វ័យ​ប្រវត្តិ​ដោយ​ផ្អែក​លើ​ពាក្យ​បញ្ចូល។',
   'zhihui.sizeLimits': 'ផ្ទៃភីកសែល 512×512–2048×2048; សមាមាត្រ 1:8–8:1',
   'zhihui.size.auto': 'ឆ្លាតវៃ',
   'zhihui.size.autoHint': 'ស្វ័យប្រវត្តិ',
