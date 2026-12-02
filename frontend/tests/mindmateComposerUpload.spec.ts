@@ -2,17 +2,22 @@ import { describe, expect, it } from 'vitest'
 
 import {
   MINDMATE_COMPOSER_FILE_ACCEPT,
+  decodeMindMateFilename,
   difyUploadMaxBytes,
   fileExtensionFromName,
+  formatMindMateFileSize,
   isDifyGatewayUploadableFile,
   isMindmateBlockedDocUpload,
   isMindmateComposerDocumentFile,
   isMindmateComposerUploadableFile,
   isMindmateComposerWordFile,
   isMindmateLegacyDocFile,
+  mindMateFileCategoryLabel,
+  mindMateFileMetaLine,
   mindMateFileTypeFromMimeAndName,
   parseDifyUploadErrorDetail,
   resolveDifyChatFileType,
+  resolveMindMateUploadFilename,
 } from '@/utils/mindmateComposerUpload'
 
 describe('MINDMATE_COMPOSER_FILE_ACCEPT', () => {
@@ -219,5 +224,39 @@ describe('parseDifyUploadErrorDetail', () => {
       'type must be one of: document'
     )
     expect(parseDifyUploadErrorDetail({})).toBe('Upload failed')
+  })
+})
+
+describe('decodeMindMateFilename', () => {
+  it('decodes percent-encoded Chinese names from Dify', () => {
+    expect(
+      decodeMindMateFilename(
+        '%E5%8F%B2%E6%99%93%E7%90%B3_%E8%A1%A8%E9%87%8C%E7%9A%84%E7%94%9F%E7%89%A9.pdf'
+      )
+    ).toBe('史晓琳_表里的生物.pdf')
+  })
+
+  it('leaves already-decoded names alone', () => {
+    expect(decodeMindMateFilename('source_deck.pptx')).toBe('source_deck.pptx')
+  })
+})
+
+describe('resolveMindMateUploadFilename', () => {
+  it('prefers the local File name over an encoded API name', () => {
+    expect(resolveMindMateUploadFilename('%E5%8F%B2%E6%99%93%E7%90%B3.pdf', '史晓琳.pdf')).toBe(
+      '史晓琳.pdf'
+    )
+  })
+})
+
+describe('mindMateFileMetaLine', () => {
+  it('builds category and size labels by extension', () => {
+    expect(mindMateFileCategoryLabel('notes.pdf')).toBe('PDF')
+    expect(mindMateFileCategoryLabel('deck.pptx')).toBe('PPTX')
+    expect(mindMateFileCategoryLabel('plan.docx')).toBe('Word')
+    expect(mindMateFileCategoryLabel('concept.mg')).toBe('MG')
+    expect(mindMateFileCategoryLabel('光合作用', 'document', { fileId: 'diagram:abc' })).toBe('MG')
+    expect(formatMindMateFileSize(326.8 * 1024)).toBe('326.8 KB')
+    expect(mindMateFileMetaLine('notes.pdf', 3.4 * 1024 * 1024)).toBe('PDF · 3.4 MB')
   })
 })

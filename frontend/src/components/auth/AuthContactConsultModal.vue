@@ -1,235 +1,106 @@
 <script setup lang="ts">
 /**
- * `/auth` contact modal — same school consultation form as Thinking Coins school tab.
+ * `/auth` contact modal — topic-aware consultation + WeCom support card.
  */
-import { reactive, ref, watch } from 'vue'
+import { nextTick, ref, watch } from 'vue'
 
-import { MessageCircle } from '@lucide/vue'
-
-import AuthDualInput from '@/components/auth/AuthDualInput.vue'
+import ConsultInquiryForm from '@/components/auth/ConsultInquiryForm.vue'
 import SwissGlassCard from '@/components/common/SwissGlassCard.vue'
 import { useLanguage } from '@/composables'
-import { notify } from '@/composables/core/notifications'
-import { useAuthStore } from '@/stores'
-import { apiRequest } from '@/utils/apiClient'
-import {
-  SCHOOL_CONSULT_LIMITS,
-  consultProfileFromAccount,
-  schoolConsultValidationMessageKey,
-  validateSchoolConsultForm,
-} from '@/utils/schoolConsultValidation'
 
 const visible = defineModel<boolean>({ required: true })
 
 const { t } = useLanguage()
-const authStore = useAuthStore()
-const submitting = ref(false)
 
-const form = reactive({
-  name: '',
-  phone: '',
-  organization: '',
-  note: '',
-})
+const formRef = ref<InstanceType<typeof ConsultInquiryForm> | null>(null)
 
-function profilePrefill(): { name: string; phone: string; organization: string } {
-  const user = authStore.user
-  return consultProfileFromAccount({
-    username: user?.username,
-    phone: user?.phone,
-    schoolName: user?.schoolName,
-  })
-}
-
-function applyProfilePrefill(): void {
-  const prefill = profilePrefill()
-  form.name = prefill.name
-  form.phone = prefill.phone
-  form.organization = prefill.organization
-  form.note = ''
-}
-
-watch(visible, (open) => {
-  if (open) {
-    applyProfilePrefill()
-  }
-})
-
-async function submitConsultation(): Promise<void> {
-  if (submitting.value) {
+watch(visible, async (open) => {
+  if (!open) {
     return
   }
+  await nextTick()
+  formRef.value?.resetForm()
+})
 
-  const validated = validateSchoolConsultForm({
-    name: form.name,
-    phone: form.phone,
-    organization: form.organization,
-    note: form.note,
-  })
-  if (!validated.ok) {
-    notify.warningKey(schoolConsultValidationMessageKey(validated.error))
-    return
-  }
-
-  submitting.value = true
-  try {
-    const { name, phone, organization, note } = validated.values
-    const response = await apiRequest('/api/auth/thinking-coins/school-consultation', {
-      method: 'POST',
-      body: JSON.stringify({
-        name,
-        phone,
-        organization,
-        note,
-      }),
-    })
-    if (response.ok) {
-      notify.successKey('thinkingCoins.school.submitSuccess')
-      applyProfilePrefill()
-      visible.value = false
-      return
-    }
-    if (response.status === 422) {
-      notify.warningKey('thinkingCoins.school.validationInvalid')
-      return
-    }
-    if (response.status === 429) {
-      notify.errorKey('thinkingCoins.school.submitRateLimit')
-      return
-    }
-    if (response.status === 503) {
-      notify.errorKey('thinkingCoins.school.submitNotConfigured')
-      return
-    }
-    notify.errorKey('thinkingCoins.school.submitFailed')
-  } catch {
-    notify.errorKey('thinkingCoins.school.submitFailed')
-  } finally {
-    submitting.value = false
-  }
+function handleSuccess(): void {
+  visible.value = false
 }
 </script>
 
 <template>
   <SwissGlassCard
     v-model="visible"
-    :ribbon="t('auth.landing.navContact')"
-    ribbon-key="auth.landing.navContact"
+    ribbon=""
     :title="t('thinkingCoins.school.consultTitle')"
     title-key="thinkingCoins.school.consultTitle"
-    :line1="t('thinkingCoins.school.description')"
-    line1-key="thinkingCoins.school.description"
-    :icon="MessageCircle"
+    :line1="t('thinkingCoins.school.consultLead')"
+    line1-key="thinkingCoins.school.consultLead"
     show-close
+    card-class="auth-contact-card"
   >
-    <form
-      class="auth-contact-form space-y-3 p-5"
-      @submit.prevent="submitConsultation"
-    >
-      <AuthDualInput
-        id="auth-contact-name"
-        v-model="form.name"
-        type="text"
-        required
-        autocomplete="name"
-        :maxlength="SCHOOL_CONSULT_LIMITS.name"
-        placeholder-key="thinkingCoins.school.fieldName"
-        input-class="auth-contact-form__input"
+    <div class="auth-contact-body">
+      <ConsultInquiryForm
+        ref="formRef"
+        dual-input
+        sheet
+        show-wecom-card
+        @success="handleSuccess"
       />
-      <AuthDualInput
-        id="auth-contact-phone"
-        v-model="form.phone"
-        type="tel"
-        inputmode="tel"
-        required
-        autocomplete="tel"
-        :maxlength="SCHOOL_CONSULT_LIMITS.phone"
-        placeholder-key="thinkingCoins.school.fieldPhone"
-        input-class="auth-contact-form__input"
-      />
-      <AuthDualInput
-        id="auth-contact-org"
-        v-model="form.organization"
-        type="text"
-        required
-        autocomplete="organization"
-        :maxlength="SCHOOL_CONSULT_LIMITS.organization"
-        placeholder-key="thinkingCoins.school.fieldOrg"
-        input-class="auth-contact-form__input"
-      />
-      <AuthDualInput
-        id="auth-contact-note"
-        v-model="form.note"
-        multiline
-        :rows="3"
-        :maxlength="SCHOOL_CONSULT_LIMITS.note"
-        placeholder-key="thinkingCoins.school.fieldNote"
-        input-class="auth-contact-form__input auth-contact-form__textarea"
-      />
-      <button
-        type="submit"
-        class="auth-contact-form__submit"
-        :disabled="submitting"
-      >
-        <I18nText
-          k="thinkingCoins.school.submit"
-          align="center"
-        />
-      </button>
-    </form>
+    </div>
   </SwissGlassCard>
 </template>
 
 <style scoped>
-.auth-contact-form :deep(.auth-contact-form__input) {
-  width: 100%;
-  border-radius: 0.85rem;
-  border: 0;
-  background: #eef2ff;
-  padding: 0.75rem 1rem;
-  font-size: 0.9rem;
-  color: #0f172a;
-  outline: none;
-  transition:
-    background 0.15s ease,
-    box-shadow 0.15s ease;
+.auth-contact-body {
+  max-height: min(72vh, 40rem);
+  overflow: hidden;
+  padding: 1.35rem 1.35rem 1.25rem;
+}
+</style>
+
+<style>
+.swiss-glass-card.auth-contact-card {
+  width: min(94vw, 46rem);
+  background: #fff !important;
 }
 
-.auth-contact-form :deep(.auth-contact-form__input::placeholder) {
-  color: #94a3b8;
+.auth-contact-card .ai-glass-hero--compact {
+  min-height: 0;
+  padding: 22px 3.25rem 16px 1.6rem;
+  background:
+    radial-gradient(ellipse 48% 140% at 100% -10%, rgb(167 139 250 / 0.62), transparent 62%),
+    radial-gradient(ellipse 62% 120% at -8% 120%, rgb(79 70 229 / 0.28), transparent 68%),
+    linear-gradient(118deg, #ddd6fe 0%, #ece7ff 22%, #f6f4ff 52%, #fcfbff 78%, #ffffff 100%);
 }
 
-.auth-contact-form :deep(.auth-contact-form__input:focus) {
-  background: #fff;
-  box-shadow: 0 0 0 3px rgb(99 102 241 / 0.16);
+.auth-contact-card .ai-glass-hero__icon,
+.auth-contact-card .ai-glass-hero__ribbon {
+  display: none;
 }
 
-.auth-contact-form :deep(.auth-contact-form__textarea) {
-  resize: vertical;
-  min-height: 5.5rem;
-}
-
-.auth-contact-form__submit {
-  width: 100%;
-  margin-top: 0.35rem;
-  border: 0;
-  border-radius: 0.75rem;
-  padding: 0.85rem 1rem;
-  font-size: 0.95rem;
+.auth-contact-card .ai-glass-hero__title {
+  font-size: 20px;
   font-weight: 700;
-  color: #fff;
-  background: linear-gradient(90deg, #3b82f6 0%, #7c5cbf 100%);
-  box-shadow: 0 10px 24px rgb(99 102 241 / 0.28);
-  cursor: pointer;
-  transition: filter 0.15s ease;
+  letter-spacing: -0.02em;
+  color: #111827;
 }
 
-.auth-contact-form__submit:hover:not(:disabled) {
-  filter: brightness(1.05);
+.auth-contact-card .ai-glass-hero__lines {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #6b7280;
 }
 
-.auth-contact-form__submit:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+.auth-contact-card .ai-glass-hero__corner {
+  background: transparent;
+  padding: 10px 10px 0 0;
+}
+
+.auth-contact-card .ai-glass-hero__corner .mind-map-side-panel-close {
+  --el-button-text-color: #9ca3af;
+  --el-button-hover-text-color: #4b5563;
+  --el-button-hover-bg-color: #f3f4f6;
+  background: #f3f4f6;
 }
 </style>

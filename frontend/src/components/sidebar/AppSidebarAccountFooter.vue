@@ -16,6 +16,7 @@ import {
   Link2,
   LogIn,
   LogOut,
+  MessageCircle,
   Presentation,
   Route,
   Settings,
@@ -24,6 +25,7 @@ import {
   Upload,
 } from '@lucide/vue'
 
+import AuthContactConsultModal from '@/components/auth/AuthContactConsultModal.vue'
 import I18nText from '@/components/common/I18nText.vue'
 import DemoModePicker from '@/components/demo/DemoModePicker.vue'
 import DemoStage from '@/components/demo/DemoStage.vue'
@@ -60,6 +62,7 @@ const { onUserMenuVisible } = useSidebarUserMenuLock(dropdownRef, collapsedDropd
 const route = useRoute()
 const voiceNotesStore = useVoiceNotesStore()
 const showShareSiteModal = ref(false)
+const showContactModal = ref(false)
 const { triggerImport } = useDiagramImport()
 const { openPicker: openDemoMode } = useLibraryDemo()
 const showMindGraphGalleryImport = computed(() => isMindGraphLandingPath(route.path))
@@ -73,6 +76,10 @@ const PLATFORM_QUICK_GUIDE_URL = 'https://365.kdocs.cn/l/caSETdpB0Akg'
 
 function openPlatformQuickGuide(): void {
   window.open(PLATFORM_QUICK_GUIDE_URL, '_blank', 'noopener,noreferrer')
+}
+
+function openContactConsult(): void {
+  showContactModal.value = true
 }
 
 function handleVoiceNotes(): void {
@@ -314,6 +321,10 @@ function handleVoiceNotes(): void {
               <BookOpen class="w-4 h-4 mr-2" />
               <I18nText k="auth.platformQuickGuide" />
             </el-dropdown-item>
+            <el-dropdown-item @click="openContactConsult">
+              <MessageCircle class="w-4 h-4 mr-2" />
+              <I18nText k="auth.landing.navContact" />
+            </el-dropdown-item>
             <UserDropdownCourseItems />
             <el-dropdown-item
               divided
@@ -408,6 +419,10 @@ function handleVoiceNotes(): void {
               <BookOpen class="w-4 h-4 mr-2" />
               <I18nText k="auth.platformQuickGuide" />
             </el-dropdown-item>
+            <el-dropdown-item @click="openContactConsult">
+              <MessageCircle class="w-4 h-4 mr-2" />
+              <I18nText k="auth.landing.navContact" />
+            </el-dropdown-item>
             <UserDropdownCourseItems />
             <el-dropdown-item
               divided
@@ -423,6 +438,7 @@ function handleVoiceNotes(): void {
     </template>
 
     <QuickRegisterModal v-model="showShareSiteModal" />
+    <AuthContactConsultModal v-model="showContactModal" />
     <UserDropdownCourseDialog v-if="s.isAuthenticated" />
     <DemoModePicker v-if="s.isAuthenticated" />
     <DemoStage v-if="s.isAuthenticated" />

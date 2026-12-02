@@ -4,13 +4,15 @@ import { useRouter } from 'vue-router'
 
 import { ElButton, ElIcon, ElInput } from 'element-plus'
 
-import { Close, VideoPause } from '@element-plus/icons-vue'
+import { VideoPause } from '@element-plus/icons-vue'
 
 import { ArrowRight, Paperclip, Send } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
 import I18nTooltip from '@/components/common/I18nTooltip.vue'
 import UserAvatarGlyph from '@/components/common/UserAvatarGlyph.vue'
+import MindmateFileChip from '@/components/mindmate/MindmateFileChip.vue'
+import MindmateFileChipTrack from '@/components/mindmate/MindmateFileChipTrack.vue'
 import MindmateSeminarBriefForm from '@/components/mindmate/MindmateSeminarBriefForm.vue'
 import { useLanguage, useNotifications } from '@/composables'
 import { useBrowserPluginInstalled } from '@/composables/browserPluginPresence'
@@ -293,21 +295,7 @@ const isComposerDisabled = computed(
   () => props.composerLocked || props.isLoading || !authStore.isAuthenticated
 )
 
-// Get file icon based on type
-function getFileIcon(type: string): string {
-  switch (type) {
-    case 'image':
-      return '🖼️'
-    case 'audio':
-      return '🎵'
-    case 'video':
-      return '🎬'
-    case 'document':
-      return '📄'
-    default:
-      return '📎'
-  }
-}
+const pendingFilesRevision = computed(() => props.pendingFiles.map((file) => file.id).join('|'))
 
 // Trigger file input
 function triggerFileUpload() {
@@ -512,36 +500,6 @@ defineExpose({ focus: focusComposer })
         @change="handleFileSelect"
       />
 
-      <!-- Pending Files Preview -->
-      <div
-        v-if="showFileUpload && pendingFiles.length > 0"
-        class="pending-files-fullpage"
-      >
-        <div
-          v-for="file in pendingFiles"
-          :key="file.id"
-          class="file-chip"
-        >
-          <img
-            v-if="file.preview_url"
-            :src="file.preview_url"
-            :alt="file.name"
-            class="w-5 h-5 object-cover rounded"
-          />
-          <span v-else>{{ getFileIcon(file.type) }}</span>
-          <span class="file-name">{{ file.name }}</span>
-          <ElButton
-            text
-            circle
-            size="small"
-            class="file-remove-btn"
-            @click="emit('removeFile', file.id)"
-          >
-            <ElIcon :size="12"><Close /></ElIcon>
-          </ElButton>
-        </div>
-      </div>
-
       <!-- Input Container -->
       <div
         class="input-container-fullpage mindmate-input-compose"
@@ -549,8 +507,26 @@ defineExpose({ focus: focusComposer })
           'mindmate-input-compose--seminar': seminarComposer,
           'mindmate-input-compose--expanded': composeExpanded,
           'mindmate-input-compose--locked': composerLocked,
+          'mindmate-input-compose--with-files': showFileUpload && pendingFiles.length > 0,
         }"
       >
+        <MindmateFileChipTrack
+          v-if="showFileUpload && pendingFiles.length > 0"
+          class="pending-files-fullpage"
+          :revision="pendingFilesRevision"
+        >
+          <MindmateFileChip
+            v-for="file in pendingFiles"
+            :key="file.id"
+            :name="file.name"
+            :size="file.size"
+            :type="file.type"
+            :preview-url="file.preview_url"
+            removable
+            @remove="emit('removeFile', file.id)"
+          />
+        </MindmateFileChipTrack>
+
         <div
           v-if="enableMentions && showMentionPicker"
           class="mindmate-mention-picker"

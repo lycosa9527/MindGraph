@@ -91,6 +91,8 @@ export interface SeminarComposerCitation {
   filename: string
   contentType: string
   sizeBytes: number
+  /** Present for MindGraph canvas / diagram citations (title often has no .mg). */
+  diagramId?: string | null
 }
 
 /** Files cited into the composer for the next send. */
@@ -101,6 +103,7 @@ export interface SeminarComposerAttachment {
   key: string
   name: string
   file: File
+  previewUrl?: string
 }
 
 export const seminarComposerAttachments = ref<SeminarComposerAttachment[]>([])
@@ -335,14 +338,24 @@ export function takeSeminarCitations(): SeminarComposerCitation[] {
   return items
 }
 
+function revokeSeminarAttachmentPreview(item: SeminarComposerAttachment): void {
+  if (item.previewUrl?.startsWith('blob:')) {
+    URL.revokeObjectURL(item.previewUrl)
+  }
+}
+
 export function addSeminarComposerAttachments(files: File[]): void {
   const next = files
     .filter((file) => file.size > 0)
-    .map((file) => ({
-      key: `${file.name}:${file.size}:${file.lastModified}:${Math.random().toString(36).slice(2, 8)}`,
-      name: file.name,
-      file,
-    }))
+    .map((file) => {
+      const previewUrl = file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined
+      return {
+        key: `${file.name}:${file.size}:${file.lastModified}:${Math.random().toString(36).slice(2, 8)}`,
+        name: file.name,
+        file,
+        previewUrl,
+      }
+    })
   if (next.length === 0) {
     return
   }
@@ -350,14 +363,23 @@ export function addSeminarComposerAttachments(files: File[]): void {
 }
 
 export function removeSeminarComposerAttachment(key: string): void {
-  seminarComposerAttachments.value = seminarComposerAttachments.value.filter(
-    (item) => item.key !== key
-  )
+  const kept: SeminarComposerAttachment[] = []
+  for (const item of seminarComposerAttachments.value) {
+    if (item.key === key) {
+      revokeSeminarAttachmentPreview(item)
+      continue
+    }
+    kept.push(item)
+  }
+  seminarComposerAttachments.value = kept
 }
 
 export function takeSeminarComposerAttachments(): SeminarComposerAttachment[] {
   const items = [...seminarComposerAttachments.value]
   seminarComposerAttachments.value = []
+  for (const item of items) {
+    revokeSeminarAttachmentPreview(item)
+  }
   return items
 }
 

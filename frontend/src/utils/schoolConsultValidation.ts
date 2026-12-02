@@ -7,18 +7,39 @@ export const SCHOOL_CONSULT_LIMITS = {
   phone: 32,
   organization: 128,
   note: 500,
+  topics: 6,
 } as const
 
-export type SchoolConsultValidationError = 'required' | 'invalidPhone' | 'tooLong'
+/** Stable API topic ids — labels via i18n `thinkingCoins.school.topic.*`. */
+export const SCHOOL_CONSULT_TOPIC_IDS = [
+  'school_private',
+  'personal_membership',
+  'product_demo',
+  'tech_support',
+  'partnership',
+  'other',
+] as const
+
+export type SchoolConsultTopicId = (typeof SCHOOL_CONSULT_TOPIC_IDS)[number]
+
+const ORG_REQUIRED_TOPICS: ReadonlySet<SchoolConsultTopicId> = new Set([
+  'school_private',
+  'partnership',
+])
+
+export type SchoolConsultValidationError =
+  'required' | 'invalidPhone' | 'tooLong' | 'topicsRequired' | 'noteRequired'
 
 export interface SchoolConsultFormValues {
   name: string
   phone: string
   organization: string
   note: string
+  topics: SchoolConsultTopicId[]
 }
 
 const PHONE_ALLOWED_CHARS = /^[\d\s+\-()]+$/
+const TOPIC_ID_SET: ReadonlySet<string> = new Set(SCHOOL_CONSULT_TOPIC_IDS)
 
 function isDisallowedControl(code: number): boolean {
   return code <= 8 || code === 11 || code === 12 || (code >= 14 && code <= 31) || code === 127
@@ -86,11 +107,43 @@ function validatePhone(
   return { ok: true, value: cleaned }
 }
 
-export function validateSchoolConsultForm(
-  form: SchoolConsultFormValues
-):
+export function normalizeConsultTopics(topics: readonly string[]): SchoolConsultTopicId[] {
+  const normalized: SchoolConsultTopicId[] = []
+  const seen = new Set<string>()
+  for (const raw of topics) {
+    const topic = raw.trim()
+    if (!TOPIC_ID_SET.has(topic) || seen.has(topic)) {
+      continue
+    }
+    seen.add(topic)
+    normalized.push(topic as SchoolConsultTopicId)
+    if (normalized.length >= SCHOOL_CONSULT_LIMITS.topics) {
+      break
+    }
+  }
+  return normalized
+}
+
+export function organizationRequiredForTopics(topics: readonly SchoolConsultTopicId[]): boolean {
+  return topics.some((topic) => ORG_REQUIRED_TOPICS.has(topic))
+}
+
+export function noteRequiredForTopics(topics: readonly SchoolConsultTopicId[]): boolean {
+  return topics.includes('other')
+}
+
+export function validateSchoolConsultForm(form: SchoolConsultFormValues):
   | { ok: true; values: SchoolConsultFormValues }
-  | { ok: false; error: SchoolConsultValidationError; field: keyof SchoolConsultFormValues } {
+  | {
+      ok: false
+      error: SchoolConsultValidationError
+      field: keyof SchoolConsultFormValues
+    } {
+  const topics = normalizeConsultTopics(form.topics)
+  if (topics.length === 0) {
+    return { ok: false, error: 'topicsRequired', field: 'topics' }
+  }
+
   const nameResult = sanitizeField(form.name, SCHOOL_CONSULT_LIMITS.name, false)
   if (!nameResult.ok) {
     return { ok: false, error: nameResult.error, field: 'name' }
@@ -101,9 +154,16 @@ export function validateSchoolConsultForm(
     return { ok: false, error: phoneResult.error, field: 'phone' }
   }
 
-  const orgResult = sanitizeField(form.organization, SCHOOL_CONSULT_LIMITS.organization, false)
-  if (!orgResult.ok) {
-    return { ok: false, error: orgResult.error, field: 'organization' }
+  const orgTrimmed = form.organization.trim()
+  let organization = ''
+  if (orgTrimmed) {
+    const orgResult = sanitizeField(orgTrimmed, SCHOOL_CONSULT_LIMITS.organization, false)
+    if (!orgResult.ok) {
+      return { ok: false, error: orgResult.error, field: 'organization' }
+    }
+    organization = orgResult.value
+  } else if (organizationRequiredForTopics(topics)) {
+    return { ok: false, error: 'required', field: 'organization' }
   }
 
   const noteTrimmed = form.note.trim()
@@ -114,6 +174,8 @@ export function validateSchoolConsultForm(
       return { ok: false, error: noteResult.error, field: 'note' }
     }
     noteValue = noteResult.value
+  } else if (noteRequiredForTopics(topics)) {
+    return { ok: false, error: 'noteRequired', field: 'note' }
   }
 
   return {
@@ -121,8 +183,9 @@ export function validateSchoolConsultForm(
     values: {
       name: nameResult.value,
       phone: phoneResult.value,
-      organization: orgResult.value,
+      organization,
       note: noteValue,
+      topics,
     },
   }
 }
@@ -154,6 +217,10 @@ export function schoolConsultValidationMessageKey(error: SchoolConsultValidation
       return 'thinkingCoins.school.validationPhone'
     case 'tooLong':
       return 'thinkingCoins.school.validationTooLong'
+    case 'topicsRequired':
+      return 'thinkingCoins.school.validationTopics'
+    case 'noteRequired':
+      return 'thinkingCoins.school.validationNoteRequired'
     default:
       return 'thinkingCoins.school.submitFailed'
   }

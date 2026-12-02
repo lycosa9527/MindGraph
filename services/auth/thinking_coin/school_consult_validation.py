@@ -12,6 +12,31 @@ NAME_MAX_LEN = 64
 PHONE_MAX_LEN = 32
 ORG_MAX_LEN = 128
 NOTE_MAX_LEN = 500
+TOPICS_MAX = 6
+
+# Stable API topic ids (UI labels are i18n).
+CONSULT_TOPIC_IDS: frozenset[str] = frozenset(
+    {
+        "school_private",
+        "personal_membership",
+        "product_demo",
+        "tech_support",
+        "partnership",
+        "other",
+    }
+)
+
+# Organization name is required when any of these topics are selected.
+ORG_REQUIRED_TOPICS: frozenset[str] = frozenset({"school_private", "partnership"})
+
+CONSULT_TOPIC_LABELS_ZH: dict[str, str] = {
+    "school_private": "学校合作",
+    "personal_membership": "个人体验申请",
+    "product_demo": "培训课程服务",
+    "tech_support": "技术支持咨询",
+    "partnership": "渠道 / 合作洽谈",
+    "other": "其他",
+}
 
 
 def _collapse_whitespace(value: str, *, keep_newlines: bool) -> str:
@@ -49,3 +74,42 @@ def validate_consult_phone(value: str) -> str:
     if len(digits) < 7 or len(digits) > 15:
         raise ValueError("invalid_phone")
     return cleaned
+
+
+def validate_consult_topics(topics: list[str]) -> list[str]:
+    """Require at least one known topic id; preserve first-seen order, drop dupes."""
+    if not topics:
+        raise ValueError("topics_required")
+    if len(topics) > TOPICS_MAX:
+        raise ValueError("too_many_topics")
+    normalized: list[str] = []
+    seen: set[str] = set()
+    for raw in topics:
+        topic = raw.strip()
+        if not topic:
+            continue
+        if topic not in CONSULT_TOPIC_IDS:
+            raise ValueError("invalid_topic")
+        if topic in seen:
+            continue
+        seen.add(topic)
+        normalized.append(topic)
+    if not normalized:
+        raise ValueError("topics_required")
+    return normalized
+
+
+def organization_required_for_topics(topics: list[str]) -> bool:
+    """True when organization must be non-empty for the selected topics."""
+    return bool(ORG_REQUIRED_TOPICS.intersection(topics))
+
+
+def note_required_for_topics(topics: list[str]) -> bool:
+    """True when free-text note must be non-empty (e.g. topic 'other')."""
+    return "other" in topics
+
+
+def format_consult_topics_for_notify(topics: list[str]) -> str:
+    """Human-readable topic list for WeCom markdown (zh labels)."""
+    labels = [CONSULT_TOPIC_LABELS_ZH.get(topic, topic) for topic in topics]
+    return "、".join(labels)

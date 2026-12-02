@@ -87,8 +87,22 @@ function pickPlugin(event: (typeof plugins)[number]['event']): void {
 }
 
 function openFilePicker(): void {
+  const input = fileInput.value
+  if (!input || seminarSpectator.value) {
+    return
+  }
+  input.value = ''
+  if (typeof input.showPicker === 'function') {
+    try {
+      input.showPicker()
+      closeMenu()
+      return
+    } catch {
+      /* Fall back when the picker is not allowed in this gesture. */
+    }
+  }
+  input.click()
   closeMenu()
-  fileInput.value?.click()
 }
 
 function onPickFiles(event: Event): void {
@@ -363,7 +377,13 @@ onBeforeUnmount(() => {
 }
 
 .mm-seminar-tools__file {
-  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .mm-seminar-tools__track {

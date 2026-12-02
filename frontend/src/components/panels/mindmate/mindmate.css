@@ -517,89 +517,6 @@
    Clean geometry, bold typography, precise spacing
    ============================================ */
 
-.input-area-swiss {
-  flex-shrink: 0;
-  padding: 16px 20px 40px;
-  background: #fafafa;
-  border-top: 2px solid #000;
-}
-
-.dark .input-area-swiss {
-  background: #1a1a1a;
-  border-top-color: #fff;
-}
-
-/* Pending Files - Geometric chips */
-.pending-files-swiss {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.pending-file-chip {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  background: #fff;
-  border: 1px solid #000;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-
-.dark .pending-file-chip {
-  background: #2a2a2a;
-  border-color: #fff;
-  color: #fff;
-}
-
-.pending-file-chip .file-icon {
-  font-size: 14px;
-}
-
-.pending-file-chip .file-name {
-  max-width: 100px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: #000;
-}
-
-.dark .pending-file-chip .file-name {
-  color: #fff;
-}
-
-.pending-file-chip .file-size {
-  color: #666;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.dark .pending-file-chip .file-size {
-  color: #999;
-}
-
-.pending-file-chip .file-remove {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  padding: 0;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  color: #666;
-  transition: color 0.15s;
-}
-
-.pending-file-chip .file-remove:hover {
-  color: #e53935;
-}
-
 /* Input Container */
 .input-container-swiss {
   display: flex;
@@ -790,40 +707,6 @@
   width: 100%;
 }
 
-.pending-files-fullpage {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.pending-files-fullpage .file-chip {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  background: #f3f4f6;
-  border-radius: 20px;
-  font-size: 13px;
-}
-
-.pending-files-fullpage .file-name {
-  max-width: 120px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: #374151;
-}
-
-.pending-files-fullpage .file-remove-btn {
-  margin-left: 2px;
-  color: #9ca3af;
-}
-
-.pending-files-fullpage .file-remove-btn:hover {
-  color: #ef4444;
-}
-
 .input-container-fullpage {
   display: flex;
   align-items: flex-end;
@@ -860,6 +743,33 @@
 }
 
 .mindmate-input-compose--seminar {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Files sit above the field and grow the shell upward (thread + welcome). */
+.input-container-fullpage.mindmate-input-compose--with-files:not(.mindmate-input-compose--seminar) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px 8px;
+}
+
+.mindmate-input-compose--with-files:not(.mindmate-input-compose--seminar) .pending-files-fullpage {
+  grid-column: 1 / -1;
+}
+
+.mindmate-input-compose--with-files:not(.mindmate-input-compose--seminar) .input-field-fullpage {
+  grid-column: 1;
+  min-width: 0;
+}
+
+.mindmate-input-compose--with-files:not(.mindmate-input-compose--seminar) .input-bottom {
+  grid-column: 2;
+  align-self: end;
+}
+
+.mindmate-input-compose--seminar.mindmate-input-compose--with-files {
   flex-direction: column;
   align-items: stretch;
 }
@@ -1242,10 +1152,6 @@
 
 .mindmate-panel.welcome-mode .suggestions-above-input-panel {
   margin-top: clamp(8px, 2.5vh, 24px);
-  border-top: none;
-}
-
-.mindmate-panel.welcome-mode .input-area-swiss {
   border-top: none;
 }
 

@@ -55,24 +55,50 @@ const files = ref<SeminarBackgroundFile[]>([])
 const loading = ref(false)
 const uploading = ref(false)
 const fileInput = ref<HTMLInputElement | null>(null)
-
-async function reload(): Promise<void> {
-  if (!props.sessionId) {
-    files.value = []
-    return
-  }
-  loading.value = true
-  try {
-    files.value = await listSeminarBackgroundFiles(props.sessionId)
-  } catch {
-    notify.errorKey('mindmate.folder.loadFailed')
-  } finally {
-    loading.value = false
-  }
-}
+let reloadSeq = 0
 
 function openPicker(): void {
-  fileInput.value?.click()
+  const input = fileInput.value
+  if (!input || uploading.value || !props.sessionId) {
+    return
+  }
+  input.value = ''
+  if (typeof input.showPicker === 'function') {
+    try {
+      input.showPicker()
+      return
+    } catch {
+      /* Fall back when the picker is not allowed in this gesture. */
+    }
+  }
+  input.click()
+}
+
+async function reload(): Promise<void> {
+  const seq = ++reloadSeq
+  if (!props.sessionId) {
+    files.value = []
+    loading.value = false
+    return
+  }
+  if (files.value.length === 0) {
+    loading.value = true
+  }
+  try {
+    const next = await listSeminarBackgroundFiles(props.sessionId)
+    if (seq !== reloadSeq) {
+      return
+    }
+    files.value = next
+  } catch {
+    if (seq === reloadSeq) {
+      notify.errorKey('mindmate.folder.loadFailed')
+    }
+  } finally {
+    if (seq === reloadSeq) {
+      loading.value = false
+    }
+  }
 }
 
 async function onPick(event: Event): Promise<void> {
@@ -87,8 +113,10 @@ async function onPick(event: Event): Promise<void> {
     for (const file of picked) {
       const saved = await uploadSeminarBackgroundFile(props.sessionId, file)
       files.value = [saved, ...files.value.filter((item) => item.id !== saved.id)]
+      rememberSeminarBackgroundFile(props.sessionId, saved)
     }
     bumpSeminarFolderReload()
+    notify.successKey('mindmate.folder.uploaded')
   } catch (error) {
     console.error('[SeminarFolder] upload failed', error)
     notify.errorKey(seminarFolderErrorKey(error))
@@ -123,6 +151,7 @@ function citeFile(file: SeminarBackgroundFile): void {
     filename: file.filename,
     contentType: file.contentType,
     sizeBytes: file.sizeBytes,
+    diagramId: file.diagramId,
   })
   notify.successKey('mindmate.docViewer.cited')
 }
@@ -252,6 +281,8 @@ watch(
         type="file"
         multiple
         :accept="SEMINAR_BACKGROUND_FILE_ACCEPT"
+        tabindex="-1"
+        :aria-label="t('mindmate.folder.upload')"
         @change="onPick"
       />
       <button
@@ -271,7 +302,7 @@ watch(
       </button>
     </div>
     <p
-      v-if="loading"
+      v-if="loading && files.length === 0"
       class="mm-folder-side__empty"
     >
       <I18nText k="common.loading" />
@@ -436,7 +467,13 @@ watch(
 }
 
 .mm-folder-side__input {
-  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .mm-folder-side__upload-btn {
