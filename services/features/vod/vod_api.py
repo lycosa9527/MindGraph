@@ -17,7 +17,7 @@ import time
 from datetime import datetime, timezone
 from typing import Any, Optional
 
-import httpx
+import httpx2
 
 from services.features.vod.credentials import TencentVodCredentials
 from services.utils.error_types import JSON_PARSE_ERRORS
@@ -70,7 +70,7 @@ async def call_vod_api(
     credentials: TencentVodCredentials,
     action: str,
     body: dict[str, Any],
-    client: Optional[httpx.AsyncClient] = None,
+    client: Optional[httpx2.AsyncClient] = None,
 ) -> dict[str, Any]:
     """POST one VOD action and return the Response object."""
     payload_obj = dict(body)
@@ -93,13 +93,13 @@ async def call_vod_api(
         "X-TC-Region": credentials.region,
     }
     owns_client = client is None
-    http_client = client or httpx.AsyncClient(timeout=httpx.Timeout(REQUEST_TIMEOUT_SECONDS))
+    http_client = client or httpx2.AsyncClient(timeout=httpx2.Timeout(REQUEST_TIMEOUT_SECONDS))
     try:
         response = await http_client.post(f"https://{VOD_HOST}", content=payload, headers=headers)
-    except httpx.TimeoutException as exc:
+    except httpx2.TimeoutException as exc:
         logger.error("VOD %s timeout", action)
         raise TencentVodApiError("timeout") from exc
-    except httpx.HTTPError as exc:
+    except httpx2.HTTPError as exc:
         logger.error("VOD %s HTTP error: %s", action, exc)
         raise TencentVodApiError("http_error") from exc
     finally:
@@ -138,7 +138,7 @@ async def call_vod_api(
 async def describe_media_infos(
     credentials: TencentVodCredentials,
     file_ids: list[str],
-    client: Optional[httpx.AsyncClient] = None,
+    client: Optional[httpx2.AsyncClient] = None,
 ) -> dict[str, Any]:
     """DescribeMediaInfos for one or more FileIds."""
     return await call_vod_api(
@@ -154,7 +154,7 @@ async def search_media(
     keyword: str,
     offset: int = 0,
     limit: int = 20,
-    client: Optional[httpx.AsyncClient] = None,
+    client: Optional[httpx2.AsyncClient] = None,
 ) -> dict[str, Any]:
     """SearchMedia by name/keyword (Tencent-side; catalog list uses PG)."""
     return await call_vod_api(
@@ -168,7 +168,7 @@ async def search_media(
 async def delete_media(
     credentials: TencentVodCredentials,
     file_id: str,
-    client: Optional[httpx.AsyncClient] = None,
+    client: Optional[httpx2.AsyncClient] = None,
 ) -> dict[str, Any]:
     """DeleteMedia on Tencent (best-effort from catalog)."""
     return await call_vod_api(

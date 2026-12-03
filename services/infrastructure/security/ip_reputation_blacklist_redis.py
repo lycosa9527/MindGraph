@@ -13,7 +13,7 @@ import threading
 import time
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-import httpx
+import httpx2
 
 logger = logging.getLogger(__name__)
 
@@ -116,7 +116,7 @@ async def pipeline_sadd_chunks_async(
     return sum(int(x) for x in results)
 
 
-def parse_retry_after_seconds(response: httpx.Response) -> Optional[int]:
+def parse_retry_after_seconds(response: httpx2.Response) -> Optional[int]:
     """Parse Retry-After header (seconds) if present."""
     raw = response.headers.get("Retry-After") or response.headers.get("retry-after")
     if not raw:

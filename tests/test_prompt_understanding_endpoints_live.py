@@ -13,7 +13,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from fastapi import FastAPI
-from httpx import ASGITransport, AsyncClient
+from httpx2 import ASGITransport, AsyncClient
 
 from agents.core.prompt_understanding import prepare_generation_prompt
 from clients.llm.http_client_manager import reset_httpx_clients_for_tests

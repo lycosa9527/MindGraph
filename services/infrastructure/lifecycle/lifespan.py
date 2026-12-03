@@ -23,7 +23,7 @@ import signal
 import time
 from contextlib import asynccontextmanager
 
-import httpx
+import httpx2
 from fastapi import FastAPI
 
 from agents.inline_recommendations import start_inline_rec_cleanup_scheduler
@@ -199,7 +199,7 @@ async def lifespan(fastapi_app: FastAPI):
         if crowdsec_blocklist_sync_enabled():
             try:
                 await merge_crowdsec_blocklist_for_role()
-            except (*BACKGROUND_INFRA_ERRORS, httpx.HTTPError) as crowdsec_exc:
+            except (*BACKGROUND_INFRA_ERRORS, httpx2.HTTPError) as crowdsec_exc:
                 if is_main_worker:
                     logger.warning("[CrowdSec] Startup blocklist merge failed: %s", crowdsec_exc)
     else:

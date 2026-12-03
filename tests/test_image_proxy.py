@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, patch
 
-import httpx
+import httpx2
 import pytest
 from fastapi import HTTPException
 from fastapi.responses import FileResponse
@@ -29,7 +29,7 @@ async def test_proxy_image_reads_local_temp_png(
     url = f"https://mg.mindspringedu.com/api/temp_images/{_PNG_NAME}"
     with (
         patch.object(png_mod, "TEMP_IMAGES_DIR", tmp_path),
-        patch.object(image_proxy.httpx, "AsyncClient") as client,
+        patch.object(image_proxy.httpx2, "AsyncClient") as client,
     ):
         response = await image_proxy.proxy_image(url)
     client.assert_not_called()
@@ -47,7 +47,7 @@ async def test_missing_local_temp_png_does_not_fetch_public_host(
     url = f"{_WWW}/api/temp_images/{_PNG_NAME}"
     with (
         patch.object(png_mod, "TEMP_IMAGES_DIR", tmp_path),
-        patch.object(image_proxy.httpx, "AsyncClient") as client,
+        patch.object(image_proxy.httpx2, "AsyncClient") as client,
         pytest.raises(HTTPException) as exc_info,
     ):
         await image_proxy.proxy_image(url)
@@ -68,7 +68,7 @@ async def test_same_host_non_temp_image_stays_on_https(monkeypatch: pytest.Monke
     client.__aenter__.return_value = client
     client.__aexit__.return_value = False
     url = f"{_WWW}/assets/logo.png"
-    with patch.object(image_proxy.httpx, "AsyncClient", return_value=client):
+    with patch.object(image_proxy.httpx2, "AsyncClient", return_value=client):
         response = await image_proxy.proxy_image(url)
     client.get.assert_awaited_once_with(url, follow_redirects=False)
     assert response.body == b"\x89PNG"
@@ -87,7 +87,7 @@ async def test_other_mindgraph_host_stays_on_https(monkeypatch: pytest.MonkeyPat
     client.__aenter__.return_value = client
     client.__aexit__.return_value = False
     url = f"{_WWW}/api/temp_images/{_PNG_NAME}"
-    with patch.object(image_proxy.httpx, "AsyncClient", return_value=client):
+    with patch.object(image_proxy.httpx2, "AsyncClient", return_value=client):
         await image_proxy.proxy_image(url)
     called_url = client.get.await_args.args[0]
     assert called_url == url
@@ -98,12 +98,12 @@ async def test_proxy_image_timeout_is_504(monkeypatch: pytest.MonkeyPatch) -> No
     """A hung upstream image is a gateway timeout."""
     monkeypatch.setenv("EXTERNAL_BASE_URL", "https://test.example.com")
     client = AsyncMock()
-    client.get = AsyncMock(side_effect=httpx.ConnectTimeout("timed out"))
+    client.get = AsyncMock(side_effect=httpx2.ConnectTimeout("timed out"))
     client.__aenter__.return_value = client
     client.__aexit__.return_value = False
     url = f"{_WWW}/assets/logo.png"
     with (
-        patch.object(image_proxy.httpx, "AsyncClient", return_value=client),
+        patch.object(image_proxy.httpx2, "AsyncClient", return_value=client),
         pytest.raises(HTTPException) as exc_info,
     ):
         await image_proxy.proxy_image(url)

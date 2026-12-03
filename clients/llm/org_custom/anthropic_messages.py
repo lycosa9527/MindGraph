@@ -6,7 +6,7 @@ import json
 import logging
 from typing import Any, AsyncGenerator, Dict, List, Optional
 
-import httpx
+import httpx2
 
 from clients.llm.http_client_manager import get_httpx_manager
 from services.infrastructure.http.error_handler import LLMProviderError, LLMTimeoutError
@@ -106,9 +106,9 @@ class OrgAnthropicMessagesClient:
                 json=self._payload(messages, temperature, max_tokens, stream=False),
                 headers=self._headers(),
             )
-        except httpx.TimeoutException as exc:
+        except httpx2.TimeoutException as exc:
             raise LLMTimeoutError("Anthropic Messages timeout") from exc
-        except httpx.HTTPError as exc:
+        except httpx2.HTTPError as exc:
             raise LLMProviderError(
                 f"Anthropic Messages HTTP error: {exc}",
                 provider=_PROVIDER,
@@ -159,9 +159,9 @@ class OrgAnthropicMessagesClient:
                 ),
                 headers=self._headers(),
             )
-        except httpx.TimeoutException as exc:
+        except httpx2.TimeoutException as exc:
             raise LLMTimeoutError("Anthropic Messages timeout") from exc
-        except httpx.HTTPError as exc:
+        except httpx2.HTTPError as exc:
             raise LLMProviderError(
                 f"Anthropic Messages HTTP error: {exc}",
                 provider=_PROVIDER,
@@ -238,9 +238,9 @@ class OrgAnthropicMessagesClient:
                             last_usage = _usage_from_anthropic(message.get("usage"))
                 if last_usage:
                     yield {"type": "usage", "usage": last_usage}
-        except httpx.TimeoutException as exc:
+        except httpx2.TimeoutException as exc:
             raise LLMTimeoutError("Anthropic Messages streaming timeout") from exc
-        except httpx.HTTPError as exc:
+        except httpx2.HTTPError as exc:
             raise LLMProviderError(
                 f"Anthropic Messages HTTP error: {exc}",
                 provider=_PROVIDER,

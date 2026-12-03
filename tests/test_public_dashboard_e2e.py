@@ -18,10 +18,10 @@ from collections.abc import AsyncIterator, Generator
 from pathlib import Path
 from types import SimpleNamespace
 
-import httpx
+import httpx2
 import pytest
 import pytest_asyncio
-from httpx import ASGITransport
+from httpx2 import ASGITransport
 
 from main import app
 from routers.auth.dependencies import get_language_dependency
@@ -57,11 +57,11 @@ def _init_sync_redis() -> None:
 
 
 @pytest_asyncio.fixture(name="client")
-async def fixture_client() -> AsyncIterator[httpx.AsyncClient]:
+async def fixture_client() -> AsyncIterator[httpx2.AsyncClient]:
     """Async HTTP client sharing one event loop with redis.asyncio."""
     await close_async_redis()
     transport = ASGITransport(app=app)
-    async with httpx.AsyncClient(
+    async with httpx2.AsyncClient(
         transport=transport,
         base_url="http://test",
         headers={"X-Forwarded-For": "203.0.113.50"},
@@ -79,14 +79,14 @@ def clear_dependency_overrides() -> Generator[None, None, None]:
 
 
 @pytest.mark.asyncio
-async def test_stats_requires_superadmin(client: httpx.AsyncClient) -> None:
+async def test_stats_requires_superadmin(client: httpx2.AsyncClient) -> None:
     """Unauthenticated stats calls must be rejected."""
     response = await client.get("/api/public/stats")
     assert response.status_code in {401, 403}
 
 
 @pytest.mark.asyncio
-async def test_stats_rejects_non_superadmin(client: httpx.AsyncClient) -> None:
+async def test_stats_rejects_non_superadmin(client: httpx2.AsyncClient) -> None:
     """School managers must not access national dashboard APIs."""
     user = SimpleNamespace()
     user.id = 42
@@ -99,7 +99,7 @@ async def test_stats_rejects_non_superadmin(client: httpx.AsyncClient) -> None:
 
 
 @pytest.mark.asyncio
-async def test_full_dashboard_flow_stats_map_activity(client: httpx.AsyncClient) -> None:
+async def test_full_dashboard_flow_stats_map_activity(client: httpx2.AsyncClient) -> None:
     """Super-admin → stats / map-data / activity-history response shapes."""
     _as_superadmin()
 
@@ -142,7 +142,7 @@ async def test_full_dashboard_flow_stats_map_activity(client: httpx.AsyncClient)
 
 
 @pytest.mark.asyncio
-async def test_activity_stream_requires_auth(client: httpx.AsyncClient) -> None:
+async def test_activity_stream_requires_auth(client: httpx2.AsyncClient) -> None:
     """SSE rejects anonymous clients."""
     denied = await client.get("/api/public/activity-stream")
     assert denied.status_code in {401, 403}
@@ -150,7 +150,7 @@ async def test_activity_stream_requires_auth(client: httpx.AsyncClient) -> None:
 
 @pytest.mark.asyncio
 async def test_activity_stream_emits_initial_event(
-    client: httpx.AsyncClient,
+    client: httpx2.AsyncClient,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Authenticated SSE yields an initial framed event, then exits the poll loop."""
@@ -164,7 +164,7 @@ async def test_activity_stream_emits_initial_event(
     async with client.stream(
         "GET",
         "/api/public/activity-stream",
-        timeout=httpx.Timeout(20.0),
+        timeout=httpx2.Timeout(20.0),
     ) as response:
         assert response.status_code == 200
         assert "text/event-stream" in response.headers.get("content-type", "")
@@ -192,7 +192,7 @@ async def test_activity_stream_emits_initial_event(
 
 @pytest.mark.asyncio
 async def test_china_geo_static_asset_served(
-    client: httpx.AsyncClient,
+    client: httpx2.AsyncClient,
     monkeypatch: pytest.MonkeyPatch,
     tmp_path,
 ) -> None:
@@ -216,7 +216,7 @@ async def test_china_geo_static_asset_served(
 
 
 @pytest.mark.asyncio
-async def test_spa_routes_redirect_dashboard_to_admin(client: httpx.AsyncClient) -> None:
+async def test_spa_routes_redirect_dashboard_to_admin(client: httpx2.AsyncClient) -> None:
     """Legacy dashboard URLs redirect to the admin national data center."""
     expected = "/admin?tab=settings&subtab=public_dashboard"
     for path in ("/dashboard", "/dashboard/login", "/pub-dash"):

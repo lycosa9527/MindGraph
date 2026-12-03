@@ -26,7 +26,7 @@ import time
 from enum import Enum
 from typing import Any, AsyncGenerator, Callable, Coroutine, Dict, List, Optional, cast
 
-import httpx
+import httpx2
 import websockets
 from websockets.exceptions import ConnectionClosed
 
@@ -950,7 +950,7 @@ class OmniClient:
         )
 
         try:
-            async with httpx.AsyncClient(timeout=httpx.Timeout(10.0, connect=5.0), http2=True) as client:
+            async with httpx2.AsyncClient(timeout=httpx2.Timeout(10.0, connect=5.0), http2=True) as client:
                 response = await client.post(api_url, json=payload, headers=headers)
 
                 if response.status_code == 200:
@@ -960,7 +960,7 @@ class OmniClient:
                     return {"content": content, "usage": usage}
                 error_text = response.text
                 raise RuntimeError(f"API returned status {response.status_code}: {error_text}")
-        except httpx.TimeoutException as e:
+        except httpx2.TimeoutException as e:
             logger.error("Chat completion timeout for Omni: %s", e)
             raise
         except BACKGROUND_INFRA_ERRORS as e:

@@ -158,7 +158,7 @@ async def test_fetch_pins_dns_ip_and_sets_host_header(
         return [(None, None, None, None, ("8.8.8.8", 0))]
 
     monkeypatch.setattr(url_page_fetch.socket, "getaddrinfo", _fake_getaddrinfo)
-    monkeypatch.setattr(url_page_fetch.httpx, "AsyncClient", _FakeAsyncClient)
+    monkeypatch.setattr(url_page_fetch.httpx2, "AsyncClient", _FakeAsyncClient)
     _FakeAsyncClient.response = _FakeResponse()
 
     text, title = await fetch_url_page_text("https://example.com/a")
@@ -178,7 +178,7 @@ async def test_fetch_rejects_redirect_response(monkeypatch: pytest.MonkeyPatch) 
         return [(None, None, None, None, ("1.1.1.1", 0))]
 
     monkeypatch.setattr(url_page_fetch.socket, "getaddrinfo", _fake_getaddrinfo)
-    monkeypatch.setattr(url_page_fetch.httpx, "AsyncClient", _FakeAsyncClient)
+    monkeypatch.setattr(url_page_fetch.httpx2, "AsyncClient", _FakeAsyncClient)
     _FakeAsyncClient.response = _FakeResponse(status_code=302, location="http://evil.example/")
 
     with pytest.raises(HTTPException) as exc_info:
@@ -197,7 +197,7 @@ async def test_fetch_aborts_stream_when_over_byte_cap(
         return [(None, None, None, None, ("9.9.9.9", 0))]
 
     monkeypatch.setattr(url_page_fetch.socket, "getaddrinfo", _fake_getaddrinfo)
-    monkeypatch.setattr(url_page_fetch.httpx, "AsyncClient", _FakeAsyncClient)
+    monkeypatch.setattr(url_page_fetch.httpx2, "AsyncClient", _FakeAsyncClient)
     oversize = b"x" * (MAX_FETCH_BYTES // 2 + 1)
     _FakeAsyncClient.response = _FakeResponse(chunks=[oversize, oversize])
 
@@ -214,7 +214,7 @@ async def test_fetch_rejects_non_html_content_type(monkeypatch: pytest.MonkeyPat
         return [(None, None, None, None, ("8.8.4.4", 0))]
 
     monkeypatch.setattr(url_page_fetch.socket, "getaddrinfo", _fake_getaddrinfo)
-    monkeypatch.setattr(url_page_fetch.httpx, "AsyncClient", _FakeAsyncClient)
+    monkeypatch.setattr(url_page_fetch.httpx2, "AsyncClient", _FakeAsyncClient)
     _FakeAsyncClient.response = _FakeResponse(
         content_type="application/pdf",
         chunks=[b"%PDF-1.4 binary"],

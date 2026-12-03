@@ -6,7 +6,7 @@ import json
 import logging
 from typing import Any, AsyncGenerator, Dict, List
 
-import httpx
+import httpx2
 
 from clients.llm.http_client_manager import get_httpx_manager
 from clients.llm.responses.dashscope_events import normalize_responses_event
@@ -89,10 +89,10 @@ class DashScopeResponsesClient:
                         continue
                     for normalized in normalize_responses_event(event):
                         yield normalized
-        except httpx.TimeoutException as exc:
+        except httpx2.TimeoutException as exc:
             logger.error("Responses streaming timeout")
             raise LLMTimeoutError("Qwen Responses streaming timeout") from exc
-        except httpx.HTTPError as exc:
+        except httpx2.HTTPError as exc:
             logger.error("Responses streaming HTTP error: %s", exc)
             raise LLMProviderError(
                 f"Qwen Responses HTTP error: {exc}",

@@ -7,7 +7,7 @@ import os
 import re
 from urllib.parse import ParseResult, parse_qs, urlparse
 
-import httpx
+import httpx2
 from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import Response
 
@@ -145,7 +145,7 @@ async def proxy_image(url: str = Query(..., description="The image URL to proxy"
         return local_image
 
     try:
-        async with httpx.AsyncClient(timeout=30.0) as client:
+        async with httpx2.AsyncClient(timeout=30.0) as client:
             response = await client.get(fetch_url, follow_redirects=False)
 
             if response.status_code != 200:
@@ -173,13 +173,13 @@ async def proxy_image(url: str = Query(..., description="The image URL to proxy"
                 },
             )
 
-    except httpx.TimeoutException as exc:
+    except httpx2.TimeoutException as exc:
         logger.warning(
             "Image proxy timed out host=%s path=%s",
             fetch_parsed.hostname,
             fetch_parsed.path,
         )
         raise HTTPException(status_code=504, detail="Timeout fetching image") from exc
-    except httpx.RequestError as exc:
+    except httpx2.RequestError as exc:
         logger.error("Error proxying image: %s", exc)
         raise HTTPException(status_code=502, detail="Failed to fetch image") from exc

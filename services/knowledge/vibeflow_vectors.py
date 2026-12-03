@@ -23,7 +23,7 @@ from email.utils import format_datetime
 from typing import Any, Dict, List
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from config.dashscope_urls import build_dashscope_headers
 from config.settings import config
@@ -49,7 +49,7 @@ QUERY_TOP_K = 30
 
 
 def _vector_errors() -> tuple:
-    errors: List[type] = [httpx.HTTPError, json.JSONDecodeError, OSError, RuntimeError, ValueError, TypeError]
+    errors: List[type] = [httpx2.HTTPError, json.JSONDecodeError, OSError, RuntimeError, ValueError, TypeError]
     if _OssError is not None:
         errors.append(_OssError)
     return tuple(errors)
@@ -132,7 +132,7 @@ def _post_vector(operation: str, body: Dict[str, Any]) -> Dict[str, Any]:
     host = f"{vector_bucket}-{account}.{region}.oss-vectors.aliyuncs.com"
     payload = json.dumps(body, separators=(",", ":")).encode("utf-8")
     try:
-        response = httpx.post(f"https://{host}/?{operation}", content=payload, headers=headers, timeout=60.0)
+        response = httpx2.post(f"https://{host}/?{operation}", content=payload, headers=headers, timeout=60.0)
         response.raise_for_status()
         parsed = response.json()
     except _vector_errors() as exc:
@@ -154,7 +154,7 @@ def embed_branch_query(text: str) -> List[float]:
         "parameters": {"dimension": VECTOR_DIMENSION, "output_type": "dense"},
     }
     try:
-        response = httpx.post(
+        response = httpx2.post(
             url,
             headers=build_dashscope_headers(api_key, workspace_id=config.DASHSCOPE_WORKSPACE_ID),
             json=payload,

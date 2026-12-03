@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-import httpx
+import httpx2
 
 from services.utils.error_types import HTTP_CLIENT_ERRORS
 
@@ -16,7 +16,7 @@ WECOM_HTTP_TIMEOUT_SECONDS = 10.0
 
 async def post_json(url: str, payload: dict[str, Any]) -> dict[str, Any]:
     """POST JSON body to a WeCom webhook endpoint."""
-    async with httpx.AsyncClient(timeout=WECOM_HTTP_TIMEOUT_SECONDS) as client:
+    async with httpx2.AsyncClient(timeout=WECOM_HTTP_TIMEOUT_SECONDS) as client:
         response = await client.post(url, json=payload)
         response.raise_for_status()
         body = response.json()
@@ -49,7 +49,7 @@ async def post_json_safe(
     """POST JSON and capture transport errors without raising."""
     try:
         return await post_json(url, payload), None
-    except httpx.HTTPError as exc:
+    except httpx2.HTTPError as exc:
         logger.warning("[WeCom] %s HTTP error profile=%s: %s", channel, profile_id, exc)
         return None, exc
     except HTTP_CLIENT_ERRORS as exc:

@@ -6,7 +6,7 @@ import json
 import logging
 from typing import Any, AsyncGenerator, Dict, List, Optional
 
-import httpx
+import httpx2
 
 from clients.llm.http_client_manager import get_httpx_manager
 from clients.llm.responses.dashscope_events import normalize_responses_event
@@ -144,9 +144,9 @@ class OrgOpenAIResponsesClient:
                 ),
                 headers=self._headers(),
             )
-        except httpx.TimeoutException as exc:
+        except httpx2.TimeoutException as exc:
             raise LLMTimeoutError("OpenAI Responses timeout") from exc
-        except httpx.HTTPError as exc:
+        except httpx2.HTTPError as exc:
             raise LLMProviderError(
                 f"OpenAI Responses HTTP error: {exc}",
                 provider=_PROVIDER,
@@ -190,9 +190,9 @@ class OrgOpenAIResponsesClient:
                 ),
                 headers=self._headers(),
             )
-        except httpx.TimeoutException as exc:
+        except httpx2.TimeoutException as exc:
             raise LLMTimeoutError("OpenAI Responses timeout") from exc
-        except httpx.HTTPError as exc:
+        except httpx2.HTTPError as exc:
             raise LLMProviderError(
                 f"OpenAI Responses HTTP error: {exc}",
                 provider=_PROVIDER,
@@ -252,9 +252,9 @@ class OrgOpenAIResponsesClient:
                         raise_org_custom_llm_stream_error(event, provider=_PROVIDER)
                     for normalized in normalize_responses_event(event):
                         yield normalized
-        except httpx.TimeoutException as exc:
+        except httpx2.TimeoutException as exc:
             raise LLMTimeoutError("OpenAI Responses streaming timeout") from exc
-        except httpx.HTTPError as exc:
+        except httpx2.HTTPError as exc:
             raise LLMProviderError(
                 f"OpenAI Responses HTTP error: {exc}",
                 provider=_PROVIDER,

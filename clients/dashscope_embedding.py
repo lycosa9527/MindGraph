@@ -17,7 +17,7 @@ import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 
-import httpx
+import httpx2
 import numpy as np
 
 from config.dashscope_urls import build_dashscope_headers
@@ -201,7 +201,7 @@ class DashScopeEmbeddingClient:
         max_retries = 3
         last_error = None
 
-        async with httpx.AsyncClient(timeout=60.0) as client:
+        async with httpx2.AsyncClient(timeout=60.0) as client:
             for attempt in range(1, max_retries + 1):
                 try:
                     response = await client.post(
@@ -263,9 +263,9 @@ class DashScopeEmbeddingClient:
                         e.error_type,
                     )
                     raise
-                except httpx.HTTPError as e:
+                except httpx2.HTTPError as e:
                     status_code = None
-                    if isinstance(e, httpx.HTTPStatusError):
+                    if isinstance(e, httpx2.HTTPStatusError):
                         resp = getattr(e, "response", None)
                         if resp is not None:
                             status_code = resp.status_code
@@ -536,7 +536,7 @@ class DashScopeEmbeddingClient:
         max_retries = 3
         last_error = None
 
-        async with httpx.AsyncClient(timeout=120.0) as client:
+        async with httpx2.AsyncClient(timeout=120.0) as client:
             for attempt in range(1, max_retries + 1):
                 try:
                     response = await client.post(
@@ -590,9 +590,9 @@ class DashScopeEmbeddingClient:
                         e.error_type,
                     )
                     raise
-                except httpx.HTTPError as e:
+                except httpx2.HTTPError as e:
                     status_code = None
-                    if isinstance(e, httpx.HTTPStatusError):
+                    if isinstance(e, httpx2.HTTPStatusError):
                         resp = getattr(e, "response", None)
                         if resp is not None:
                             status_code = resp.status_code

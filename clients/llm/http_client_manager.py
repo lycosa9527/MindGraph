@@ -1,7 +1,7 @@
 """
 HTTP Client Manager for LLM Providers
 
-Manages shared httpx AsyncClient instances for LLM providers.
+Manages shared httpx2 AsyncClient instances for LLM providers.
 Provides HTTP/2 multiplexing, connection pooling, and proper cleanup.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
@@ -15,7 +15,7 @@ import asyncio
 import logging
 from typing import Dict, Optional
 
-import httpx
+import httpx2
 
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 
@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 
 class HTTPXClientManager:
     """
-    Manages shared httpx AsyncClient instances for LLM providers.
+    Manages shared httpx2 AsyncClient instances for LLM providers.
 
     Benefits:
     - HTTP/2 multiplexing for concurrent requests
@@ -38,7 +38,7 @@ class HTTPXClientManager:
 
     def __init__(self) -> None:
         """init."""
-        self._clients: Dict[str, httpx.AsyncClient] = {}
+        self._clients: Dict[str, httpx2.AsyncClient] = {}
         self._lock: Optional[asyncio.Lock] = None
         self._loop_id: Optional[int] = None
 
@@ -76,9 +76,9 @@ class HTTPXClientManager:
         base_url: str,
         timeout: float = 60.0,
         stream_timeout: float = 120.0,
-    ) -> httpx.AsyncClient:
+    ) -> httpx2.AsyncClient:
         """
-        Get or create an httpx AsyncClient for a provider.
+        Get or create an httpx2 AsyncClient for a provider.
 
         Args:
             provider: Provider identifier (e.g., 'dashscope', 'volcengine')
@@ -87,7 +87,7 @@ class HTTPXClientManager:
             stream_timeout: Timeout for streaming requests (longer for thinking models)
 
         Returns:
-            Shared httpx.AsyncClient instance
+            Shared httpx2.AsyncClient instance
         """
         self._ensure_loop_affinity()
         if self._lock is None:
@@ -98,15 +98,15 @@ class HTTPXClientManager:
             if existing is not None and not existing.is_closed:
                 return existing
 
-            self._clients[provider] = httpx.AsyncClient(
+            self._clients[provider] = httpx2.AsyncClient(
                 base_url=base_url,
-                timeout=httpx.Timeout(
+                timeout=httpx2.Timeout(
                     timeout,
                     connect=30.0,
                     read=stream_timeout,
                 ),
                 http2=True,
-                limits=httpx.Limits(
+                limits=httpx2.Limits(
                     max_connections=100,
                     max_keepalive_connections=20,
                     keepalive_expiry=30.0,
@@ -142,7 +142,7 @@ class HTTPXClientManager:
 
 
 def _create_manager_functions():
-    """Create closure functions to manage httpx manager instance."""
+    """Create closure functions to manage the httpx2 manager instance."""
     manager_instance: Optional[HTTPXClientManager] = None
 
     def get_manager() -> HTTPXClientManager:
@@ -161,19 +161,19 @@ _get_manager_func, _get_manager_for_close_func = _create_manager_functions()
 
 
 def get_httpx_manager() -> HTTPXClientManager:
-    """Get the global httpx client manager."""
+    """Get the global httpx2 client manager."""
     return _get_manager_func()
 
 
 async def close_httpx_clients() -> None:
-    """Close all httpx clients. Call on app shutdown."""
+    """Close all httpx2 clients. Call on app shutdown."""
     manager = _get_manager_for_close_func()
     if manager is not None:
         await manager.close_all()
 
 
 def reset_httpx_clients_for_tests() -> None:
-    """Clear shared httpx clients between pytest event loops."""
+    """Clear shared httpx2 clients between pytest event loops."""
     manager = _get_manager_for_close_func()
     if manager is not None:
         manager.reset_for_tests()

@@ -19,7 +19,7 @@ import time
 from datetime import datetime
 from typing import Optional, Tuple
 
-import httpx
+import httpx2
 
 from models.domain.messages import Language, Messages
 from services.monitoring.error_reporting import record_failure
@@ -77,7 +77,7 @@ class SESService:
     def __init__(self) -> None:
         """init  ."""
         self._initialized = False
-        self._client: Optional[httpx.AsyncClient] = None
+        self._client: Optional[httpx2.AsyncClient] = None
         if not all([TENCENT_SES_SECRET_ID, TENCENT_SES_SECRET_KEY, TENCENT_SES_FROM_EMAIL]):
             logger.warning(
                 "Tencent SES disabled: set TENCENT_SES_FROM_EMAIL (verified sender in SES console); "
@@ -92,11 +92,11 @@ class SESService:
         """Is available."""
         return self._initialized
 
-    async def _get_client(self) -> httpx.AsyncClient:
+    async def _get_client(self) -> httpx2.AsyncClient:
         """Get client."""
         if self._client is None or self._client.is_closed:
-            self._client = httpx.AsyncClient(
-                timeout=httpx.Timeout(SES_TIMEOUT_SECONDS),
+            self._client = httpx2.AsyncClient(
+                timeout=httpx2.Timeout(SES_TIMEOUT_SECONDS),
                 http2=True,
             )
         return self._client
@@ -240,11 +240,11 @@ class SESService:
         try:
             client = await self._get_client()
             response = await client.post(endpoint, content=payload, headers=headers)
-        except httpx.TimeoutException:
+        except httpx2.TimeoutException:
             logger.error("SES request timeout")
             _record_ses_provider_failure("SES request timeout", exception_type="TimeoutException")
             return False, Messages.error("email_error_timeout", lang), None
-        except httpx.HTTPError as exc:
+        except httpx2.HTTPError as exc:
             logger.error("SES HTTP error: %s", exc)
             _record_ses_provider_failure(f"SES HTTP error: {exc}", exception_type="HTTPError")
             return False, Messages.error("email_error_http", lang), None

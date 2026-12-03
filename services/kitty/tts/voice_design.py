@@ -13,7 +13,7 @@ import os
 from pathlib import Path
 from typing import Any, Optional
 
-import httpx
+import httpx2
 
 from clients.llm.http_client_manager import get_httpx_manager
 from config.dashscope_urls import (
@@ -31,7 +31,7 @@ logger = logging.getLogger(__name__)
 DESIGNED_VOICE_PREFIX = "mgv35f"
 DESIGNED_VOICE_PROMPT = "年轻女性教师，音色清亮柔和，语速适中，吐字清晰，情绪平稳亲切，适合课堂讲解与旁白。"
 DESIGNED_VOICE_PREVIEW = "同学们好，欢迎来到思维讲堂。今天我们一起把这张图讲清楚。"
-_VOICE_DESIGN_ERRORS = LLM_PIPELINE_ERRORS + (httpx.HTTPError,)
+_VOICE_DESIGN_ERRORS = LLM_PIPELINE_ERRORS + (httpx2.HTTPError,)
 
 
 class _DesignedVoiceHolder:

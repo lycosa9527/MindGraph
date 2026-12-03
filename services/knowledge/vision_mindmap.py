@@ -16,7 +16,7 @@ import base64
 from dataclasses import dataclass
 from typing import Any, Dict, Optional
 
-import httpx
+import httpx2
 
 from agents.core.agent_utils import extract_json_from_response
 from config.dashscope_urls import build_dashscope_headers
@@ -31,7 +31,7 @@ MINDMAP_CONFIDENCE_THRESHOLD = 0.55
 VISION_MINDMAP_CALL_ERRORS: tuple[type[BaseException], ...] = (
     *HTTP_CLIENT_ERRORS,
     *JSON_PARSE_ERRORS,
-    httpx.HTTPError,
+    httpx2.HTTPError,
     KeyError,
 )
 
@@ -195,7 +195,7 @@ def dashscope_vision_mindmap(
 
     base_url = config.DASHSCOPE_API_URL
     url = f"{base_url}services/aigc/multimodal-generation/generation"
-    with httpx.Client(timeout=120.0) as client:
+    with httpx2.Client(timeout=120.0) as client:
         response = client.post(url, headers=headers, json=payload)
         response.raise_for_status()
         result = response.json()

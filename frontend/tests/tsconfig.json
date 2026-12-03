@@ -1,7 +1,10 @@
 {
   "extends": "../tsconfig.json",
   "compilerOptions": {
-    /* Parent lists only `vite/client`, which hides `@types/node` (`node:fs`, `__dirname`). */
+    /* Parent lists only `vite/client`, which hides `@types/node` (`node:fs`, `__dirname`).
+       typeRoots are repeated here so they resolve from this file. An editor that
+       keeps the parent's `./node_modules` relative to tests/ cannot see vite/client. */
+    "typeRoots": ["../node_modules/@types", "../node_modules"],
     "types": ["vite/client", "node"],
     "noEmit": true
   },

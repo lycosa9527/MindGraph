@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.243] - 2026-12-03
+
+> **The app HTTP client is httpx2, the same stack the OpenAI SDK uses.**
+
+### Changed
+
+- **httpx2** — LLM, SMS, embeddings, page fetch, and the other app HTTP calls use `httpx2` 2.17 with HTTP/2. `qdrant-client` still imports `httpx`. The test `tsconfig` resolves `vite/client` from the frontend `node_modules`.
+
+### Tests
+
+- [`tests/test_image_proxy.py`](tests/test_image_proxy.py), [`tests/test_url_page_fetch.py`](tests/test_url_page_fetch.py), and [`tests/test_conversation_image.py`](tests/test_conversation_image.py) cover the httpx2 client, timeouts, and status errors.
+
 ## [5.180.242] - 2026-12-03
 
 > **Python and frontend dependencies move to the current release, including the majors whose call sites already match.**

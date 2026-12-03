@@ -32,7 +32,7 @@ OCR_PROMPT = "请提取图片中的所有文字，保持原有格式。如果没
 _httpx_mod: Any = None
 _httpx_available = False
 try:
-    import httpx as _httpx_import
+    import httpx2 as _httpx_import
 
     _httpx_mod = _httpx_import
     _httpx_available = True

@@ -15,7 +15,7 @@ from uuid import uuid4
 
 import pytest
 from fastapi import FastAPI
-from httpx import ASGITransport, AsyncClient
+from httpx2 import ASGITransport, AsyncClient
 
 from clients.llm.http_client_manager import reset_httpx_clients_for_tests
 from models import GenerateRequest

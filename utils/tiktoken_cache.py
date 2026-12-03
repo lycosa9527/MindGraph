@@ -21,7 +21,7 @@ from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-import httpx
+import httpx2
 
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 
@@ -364,8 +364,8 @@ def _check_if_update_needed(url: str, metadata_file: Path) -> bool:
 
     # Make HEAD request to check current version with shorter timeout
     # Use 5 seconds timeout to avoid hanging during startup
-    timeout_config = httpx.Timeout(5.0, connect=5.0, read=5.0, write=5.0, pool=5.0)
-    with httpx.Client(timeout=timeout_config) as client:
+    timeout_config = httpx2.Timeout(5.0, connect=5.0, read=5.0, write=5.0, pool=5.0)
+    with httpx2.Client(timeout=timeout_config) as client:
         response = client.head(url, follow_redirects=True)
         response.raise_for_status()
 
@@ -405,8 +405,8 @@ def _download_encoding_file(url: str, output_path: Path, metadata_file: Path) ->
     """
     # Use sync httpx client for simple download with timeout
     # Use shorter timeout to avoid hanging during startup
-    timeout_config = httpx.Timeout(15.0, connect=10.0, read=15.0, write=10.0, pool=10.0)
-    with httpx.Client(timeout=timeout_config, follow_redirects=True) as client:
+    timeout_config = httpx2.Timeout(15.0, connect=10.0, read=15.0, write=10.0, pool=10.0)
+    with httpx2.Client(timeout=timeout_config, follow_redirects=True) as client:
         response = client.get(url)
         response.raise_for_status()
 

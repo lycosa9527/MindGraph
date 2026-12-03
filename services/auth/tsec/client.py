@@ -10,7 +10,7 @@ import time
 from datetime import datetime, timezone
 from typing import Any, Optional
 
-import httpx
+import httpx2
 
 from services.auth.tsec.config import (
     tencent_captcha_app_id,
@@ -102,7 +102,7 @@ async def describe_captcha_result(
     ticket: str,
     randstr: str,
     user_ip: str,
-    client: Optional[httpx.AsyncClient] = None,
+    client: Optional[httpx2.AsyncClient] = None,
 ) -> dict[str, Any]:
     """Call DescribeCaptchaResult and return the Response object.
 
@@ -121,13 +121,13 @@ async def describe_captcha_result(
     }
     endpoint = f"https://{CAPTCHA_HOST}"
     owns_client = client is None
-    http_client = client or httpx.AsyncClient(timeout=httpx.Timeout(REQUEST_TIMEOUT_SECONDS))
+    http_client = client or httpx2.AsyncClient(timeout=httpx2.Timeout(REQUEST_TIMEOUT_SECONDS))
     try:
         response = await http_client.post(endpoint, content=payload, headers=headers)
-    except httpx.TimeoutException as exc:
+    except httpx2.TimeoutException as exc:
         logger.error("T-Sec DescribeCaptchaResult timeout")
         raise TsecCaptchaClientError("timeout") from exc
-    except httpx.HTTPError as exc:
+    except httpx2.HTTPError as exc:
         logger.error("T-Sec DescribeCaptchaResult HTTP error: %s", exc)
         raise TsecCaptchaClientError("http_error") from exc
     finally:

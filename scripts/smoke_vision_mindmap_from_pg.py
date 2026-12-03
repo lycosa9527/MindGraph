@@ -19,7 +19,7 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-import httpx
+import httpx2
 from PIL import Image, ImageDraw, ImageFont
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
@@ -246,7 +246,7 @@ def _dashscope_timed(
         workspace_id=config.DASHSCOPE_WORKSPACE_ID,
     )
     started = time.perf_counter()
-    with httpx.Client(timeout=timeout_sec) as client:
+    with httpx2.Client(timeout=timeout_sec) as client:
         response = client.post(url, headers=headers, json=payload)
         response.raise_for_status()
         result = response.json()
@@ -393,7 +393,7 @@ async def _run(limit: int, model: str, with_combined: bool) -> int:
             detect_times.append(detect_s)
             if is_mm:
                 detect_ok += 1
-        except httpx.HTTPError as exc:
+        except httpx2.HTTPError as exc:
             print(f"detect:  FAILED {exc}")
 
         if is_mm:
@@ -414,7 +414,7 @@ async def _run(limit: int, model: str, with_combined: bool) -> int:
                 rebuild_times.append(rebuild_s)
                 if rebuilt_nodes > 0:
                     rebuild_ok += 1
-            except httpx.HTTPError as exc:
+            except httpx2.HTTPError as exc:
                 print(f"rebuild: FAILED {exc}")
         else:
             print("rebuild: skipped (not detected as mind map)")
@@ -440,7 +440,7 @@ async def _run(limit: int, model: str, with_combined: bool) -> int:
                     f"out_tokens={combined_usage.get('output_tokens')}"
                 )
                 combined_times.append(combined_s)
-            except httpx.HTTPError as exc:
+            except httpx2.HTTPError as exc:
                 print(f"combined: FAILED {exc}")
 
     print("\n========== SUMMARY ==========")

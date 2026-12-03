@@ -10,7 +10,7 @@ from __future__ import annotations
 import logging
 import os
 
-import httpx
+import httpx2
 from fastapi import Request
 from fastapi.responses import JSONResponse
 
@@ -115,7 +115,7 @@ async def abuseipdb_middleware(request: Request, call_next):
     if check_enabled:
         try:
             score, provenance = await abuseipdb_service.check_ip_score_cached_with_provenance(client_ip)
-        except (*BACKGROUND_INFRA_ERRORS, *REDIS_ERRORS, httpx.HTTPError) as exc:
+        except (*BACKGROUND_INFRA_ERRORS, *REDIS_ERRORS, httpx2.HTTPError) as exc:
             logger.debug("[AbuseIPDB] check failed open: %s", exc)
             return await call_next(request)
 

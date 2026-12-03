@@ -296,10 +296,10 @@ async def run_lifespan_shutdown(
     try:
         await close_httpx_clients()
         if is_main_worker:
-            logger.info("LLM httpx clients closed")
+            logger.info("LLM httpx2 clients closed")
     except BACKGROUND_INFRA_ERRORS as exc:
         if is_main_worker:
-            logger.warning("Failed to close httpx clients: %s", exc)
+            logger.warning("Failed to close httpx2 clients: %s", exc)
 
     try:
         await cancel_all_pending_live_spec_db_flushes()

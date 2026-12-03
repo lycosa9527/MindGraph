@@ -20,7 +20,7 @@ import uuid
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-import httpx
+import httpx2
 from redis.exceptions import RedisError
 
 from services.infrastructure.security import ip_reputation_env_flags, ip_reputation_env_snapshot
@@ -188,7 +188,7 @@ def get_blacklist_sync_interval_seconds() -> int:
     return max(_BLACKLIST_SYNC_MIN_INTERVAL_SECONDS, raw)
 
 
-def log_rate_limit_429(response: httpx.Response, endpoint: str) -> None:
+def log_rate_limit_429(response: httpx2.Response, endpoint: str) -> None:
     """Log AbuseIPDB 429 with optional rate-limit headers."""
     retry_after = parse_retry_after_seconds(response)
     limit_hdr = response.headers.get("X-RateLimit-Limit")
@@ -377,13 +377,13 @@ async def fetch_check_score(ip: str) -> Optional[int]:
     """Return abuseConfidenceScore for IP, or None on error / missing."""
     params = {"ipAddress": ip, "maxAgeInDays": 90}
     try:
-        async with httpx.AsyncClient(timeout=15.0) as http_client:
+        async with httpx2.AsyncClient(timeout=15.0) as http_client:
             response = await http_client.get(
                 f"{get_abuseipdb_api_base()}/check",
                 headers=_client_headers(),
                 params=params,
             )
-    except (httpx.HTTPError, OSError) as exc:
+    except (httpx2.HTTPError, OSError) as exc:
         logger.warning("[AbuseIPDB] check request failed for %s: %s", ip, exc)
         return None
 
@@ -468,13 +468,13 @@ async def report_ip_abuse(ip: str, categories: str, comment: str) -> bool:
         "comment": comment[:1024],
     }
     try:
-        async with httpx.AsyncClient(timeout=20.0) as http_client:
+        async with httpx2.AsyncClient(timeout=20.0) as http_client:
             response = await http_client.post(
                 f"{get_abuseipdb_api_base()}/report",
                 headers=_client_headers(),
                 data=form,
             )
-    except (httpx.HTTPError, OSError) as exc:
+    except (httpx2.HTTPError, OSError) as exc:
         logger.warning("[AbuseIPDB] report failed for %s: %s", ip, exc)
         return False
 
@@ -503,13 +503,13 @@ def report_ip_abuse_sync(ip: str, categories: str, comment: str, api_key: str) -
     }
     headers = {"Key": api_key.strip(), "Accept": "application/json"}
     try:
-        with httpx.Client(timeout=25.0) as http_client:
+        with httpx2.Client(timeout=25.0) as http_client:
             response = http_client.post(
                 f"{get_abuseipdb_api_base()}/report",
                 headers=headers,
                 data=form,
             )
-    except (httpx.HTTPError, OSError) as exc:
+    except (httpx2.HTTPError, OSError) as exc:
         logger.warning("[AbuseIPDB] sync report failed for %s: %s", ip, exc)
         return False
 
@@ -650,13 +650,13 @@ async def sync_blacklist_to_redis(force_crowdsec_merge: bool = False) -> Dict[st
         "Accept": "text/plain",
     }
     try:
-        async with httpx.AsyncClient(timeout=300.0) as http_client:
+        async with httpx2.AsyncClient(timeout=300.0) as http_client:
             response = await http_client.get(
                 f"{get_abuseipdb_api_base()}/blacklist",
                 headers=blacklist_headers,
                 params=params,
             )
-    except (httpx.HTTPError, OSError) as exc:
+    except (httpx2.HTTPError, OSError) as exc:
         result["error"] = str(exc)
         logger.warning("[AbuseIPDB] blacklist download failed: %s", exc)
         return result

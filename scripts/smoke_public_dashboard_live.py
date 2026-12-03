@@ -20,7 +20,7 @@ import sys
 import time
 from pathlib import Path
 
-import httpx
+import httpx2
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,18 +31,18 @@ def _wait_ready(base: str, timeout: float = 90.0) -> None:
     last_err = ""
     while time.time() < deadline:
         try:
-            response = httpx.get(f"{base}/health", timeout=2.0)
+            response = httpx2.get(f"{base}/health", timeout=2.0)
             if response.status_code < 500:
                 return
             last_err = f"HTTP {response.status_code}"
-        except httpx.HTTPError as exc:
+        except httpx2.HTTPError as exc:
             last_err = str(exc)
         time.sleep(0.5)
     raise RuntimeError(f"Server not ready at {base}: {last_err}")
 
 
 def _run_flow(base: str, access_token: str) -> None:
-    with httpx.Client(base_url=base, timeout=30.0, follow_redirects=True) as client:
+    with httpx2.Client(base_url=base, timeout=30.0, follow_redirects=True) as client:
         denied = client.get("/api/public/stats")
         assert denied.status_code in {401, 403}, denied.text
 

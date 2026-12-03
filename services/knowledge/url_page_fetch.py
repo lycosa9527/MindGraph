@@ -14,7 +14,7 @@ import socket
 from typing import Optional, Tuple
 from urllib.parse import urlparse, urlunparse
 
-import httpx
+import httpx2
 from bs4 import BeautifulSoup
 from fastapi import HTTPException
 
@@ -23,7 +23,7 @@ from utils.public_hosts import CANONICAL_PUBLIC_ORIGIN
 logger = logging.getLogger(__name__)
 
 MAX_FETCH_BYTES = 2 * 1024 * 1024
-_FETCH_TIMEOUT = httpx.Timeout(30.0)
+_FETCH_TIMEOUT = httpx2.Timeout(30.0)
 
 _NOISE_TAGS = (
     "script",
@@ -181,7 +181,7 @@ def fallback_title_from_url(page_url: str) -> str:
     return (slug or "web-page")[:80]
 
 
-async def _read_stream_capped(response: httpx.Response) -> bytes:
+async def _read_stream_capped(response: httpx2.Response) -> bytes:
     """Read response body with a hard byte cap (abort mid-stream when exceeded)."""
     chunks: list[bytes] = []
     total = 0
@@ -224,7 +224,7 @@ async def fetch_url_page_text(url: str) -> Tuple[str, Optional[str]]:
     extensions = {"sni_hostname": hostname} if parsed.scheme == "https" else None
 
     try:
-        async with httpx.AsyncClient(timeout=_FETCH_TIMEOUT, follow_redirects=False) as client:
+        async with httpx2.AsyncClient(timeout=_FETCH_TIMEOUT, follow_redirects=False) as client:
             async with client.stream(
                 "GET",
                 pinned_url,
@@ -259,8 +259,8 @@ async def fetch_url_page_text(url: str) -> Tuple[str, Optional[str]]:
                 if not text:
                     raise HTTPException(status_code=422, detail="No readable text found on page")
                 return text, title
-    except httpx.TimeoutException as exc:
+    except httpx2.TimeoutException as exc:
         raise HTTPException(status_code=504, detail="Timeout fetching page") from exc
-    except httpx.RequestError as exc:
+    except httpx2.RequestError as exc:
         logger.warning("url page fetch failed: %s", exc)
         raise HTTPException(status_code=502, detail="Failed to fetch page") from exc

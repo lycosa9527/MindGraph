@@ -247,7 +247,7 @@ CORE_DEPENDENCIES = {
     "jinja2": "jinja2",
     # HTTP and networking (async)
     "aiohttp": "aiohttp",
-    "httpx": "httpx",
+    "httpx2": "httpx2",
     "requests": "requests",
     "openai": "openai",
     "multipart": "python-multipart",

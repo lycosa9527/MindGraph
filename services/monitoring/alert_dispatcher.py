@@ -14,7 +14,7 @@ import time
 from collections import deque
 from typing import Any
 
-import httpx
+import httpx2
 from sqlalchemy import select
 
 from models.domain.error_event import ErrorGroup
@@ -108,7 +108,7 @@ class AlertDispatcher:
 
     @staticmethod
     async def _post_json(url: str, payload: dict[str, Any]) -> None:
-        async with httpx.AsyncClient(timeout=10.0) as client:
+        async with httpx2.AsyncClient(timeout=10.0) as client:
             response = await client.post(url, json=payload)
             response.raise_for_status()
 
@@ -195,7 +195,7 @@ class AlertDispatcher:
             if config.webhook_url:
                 await AlertDispatcher._send_webhook(record, rule, event_id)
                 sent_any = True
-        except httpx.HTTPError as webhook_error:
+        except httpx2.HTTPError as webhook_error:
             logger.warning("[ErrorAlert] Webhook delivery failed: %s", webhook_error)
         except BACKGROUND_INFRA_ERRORS as webhook_error:
             logger.warning("[ErrorAlert] Webhook delivery failed: %s", webhook_error)
@@ -204,7 +204,7 @@ class AlertDispatcher:
             if config.dingtalk_webhook_url:
                 await AlertDispatcher._send_dingtalk(record, rule)
                 sent_any = True
-        except httpx.HTTPError as dingtalk_error:
+        except httpx2.HTTPError as dingtalk_error:
             logger.warning("[ErrorAlert] DingTalk delivery failed: %s", dingtalk_error)
         except BACKGROUND_INFRA_ERRORS as dingtalk_error:
             logger.warning("[ErrorAlert] DingTalk delivery failed: %s", dingtalk_error)

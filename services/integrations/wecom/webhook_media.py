@@ -6,7 +6,7 @@ import logging
 from dataclasses import dataclass
 from pathlib import Path
 
-import httpx
+import httpx2
 
 from services.integrations.wecom.config import build_webhook_upload_media_url
 from services.integrations.wecom.profiles import WeComNotifyProfile
@@ -64,11 +64,11 @@ async def upload_webhook_media(
         "media": (upload_name, data, "application/octet-stream"),
     }
     try:
-        async with httpx.AsyncClient(timeout=WECOM_HTTP_TIMEOUT_SECONDS) as client:
+        async with httpx2.AsyncClient(timeout=WECOM_HTTP_TIMEOUT_SECONDS) as client:
             response = await client.post(upload_url, files=files)
             response.raise_for_status()
             body = response.json()
-    except httpx.HTTPError as exc:
+    except httpx2.HTTPError as exc:
         logger.warning("[WeCom] upload_media HTTP error profile=%s: %s", profile.profile_id, exc)
         return WeComWebhookMediaUploadResult(ok=False, errmsg=str(exc))
     except HTTP_CLIENT_ERRORS as exc:

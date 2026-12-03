@@ -6,7 +6,7 @@ import logging
 import time
 from typing import Any
 
-import httpx
+import httpx2
 
 from services.integrations.wecom.config import WeComCorpConfig, load_wecom_corp_config
 from services.integrations.wecom.profiles import WeComNotifyProfile
@@ -23,7 +23,7 @@ _token_cache: dict[str, tuple[str, float]] = {}
 
 
 async def _get_json(url: str, params: dict[str, str]) -> dict[str, Any]:
-    async with httpx.AsyncClient(timeout=WECOM_HTTP_TIMEOUT_SECONDS) as client:
+    async with httpx2.AsyncClient(timeout=WECOM_HTTP_TIMEOUT_SECONDS) as client:
         response = await client.get(url, params=params)
         response.raise_for_status()
         body = response.json()
@@ -33,7 +33,7 @@ async def _get_json(url: str, params: dict[str, str]) -> dict[str, Any]:
 
 
 async def _post_json(url: str, payload: dict[str, Any]) -> dict[str, Any]:
-    async with httpx.AsyncClient(timeout=WECOM_HTTP_TIMEOUT_SECONDS) as client:
+    async with httpx2.AsyncClient(timeout=WECOM_HTTP_TIMEOUT_SECONDS) as client:
         response = await client.post(url, json=payload)
         response.raise_for_status()
         body = response.json()
@@ -129,7 +129,7 @@ async def send_app_message(
 
     try:
         access_token = await get_access_token(corp_config)
-    except httpx.HTTPError as exc:
+    except httpx2.HTTPError as exc:
         logger.warning("[WeCom] gettoken HTTP error for profile %s: %s", profile.profile_id, exc)
         return WeComChannelResult(channel="app_message", ok=False, errmsg=str(exc))
     except HTTP_CLIENT_ERRORS as exc:
@@ -151,7 +151,7 @@ async def send_app_message(
     url = f"{WECOM_API_BASE}/message/send"
     try:
         body = await _post_json(f"{url}?access_token={access_token}", payload)
-    except httpx.HTTPError as exc:
+    except httpx2.HTTPError as exc:
         logger.warning("[WeCom] message/send HTTP error for profile %s: %s", profile.profile_id, exc)
         return WeComChannelResult(channel="app_message", ok=False, errmsg=str(exc))
     except HTTP_CLIENT_ERRORS as exc:

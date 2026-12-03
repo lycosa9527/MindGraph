@@ -5,7 +5,7 @@ from __future__ import annotations
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock, patch
 
-import httpx
+import httpx2
 import pytest
 
 from services.knowledge.conversation_image import process_conversation_image
@@ -208,11 +208,11 @@ async def test_process_conversation_image_canvas_only_not_mindmap() -> None:
 @pytest.mark.asyncio
 async def test_process_conversation_image_canvas_only_unauthorized() -> None:
     """Canvas-only import surfaces DashScope 401 as an actionable error."""
-    request = httpx.Request("POST", "https://dashscope.aliyuncs.com/api/v1/x")
-    response = httpx.Response(401, request=request)
+    request = httpx2.Request("POST", "https://dashscope.aliyuncs.com/api/v1/x")
+    response = httpx2.Response(401, request=request)
     with patch(
         "services.knowledge.conversation_image.detect_and_rebuild_mindmap_from_image",
-        new=AsyncMock(side_effect=httpx.HTTPStatusError("401", request=request, response=response)),
+        new=AsyncMock(side_effect=httpx2.HTTPStatusError("401", request=request, response=response)),
     ):
         with pytest.raises(ValueError, match="QWEN_API_KEY"):
             await process_conversation_image(

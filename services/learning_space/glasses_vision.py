@@ -11,7 +11,7 @@ import base64
 from dataclasses import dataclass
 from typing import Any, Optional
 
-import httpx
+import httpx2
 
 from agents.core.agent_utils import extract_json_from_response
 from config.dashscope_urls import build_dashscope_headers
@@ -36,7 +36,7 @@ _PROMPT = (
 VISION_SHEET_ERRORS: tuple[type[BaseException], ...] = (
     *HTTP_CLIENT_ERRORS,
     *JSON_PARSE_ERRORS,
-    httpx.HTTPError,
+    httpx2.HTTPError,
     ValueError,
     KeyError,
 )
@@ -122,7 +122,7 @@ def dashscope_read_learning_sheet(
     }
     base_url = config.DASHSCOPE_API_URL
     url = f"{base_url}services/aigc/multimodal-generation/generation"
-    with httpx.Client(timeout=120.0) as client:
+    with httpx2.Client(timeout=120.0) as client:
         response = client.post(url, headers=headers, json=payload)
         response.raise_for_status()
         result = response.json()

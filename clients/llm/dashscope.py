@@ -6,7 +6,7 @@ Clients for Alibaba Cloud DashScope API:
 - DeepSeekClient: DeepSeek R1 via DashScope
 - KimiClient: Kimi (Moonshot AI) via DashScope
 
-All use httpx with HTTP/2 support and DashScope error parsing.
+All use httpx2 with HTTP/2 support and DashScope error parsing.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
@@ -17,7 +17,7 @@ import json
 import logging
 from typing import Any, AsyncGenerator, Dict, List, Optional, Union
 
-import httpx
+import httpx2
 
 from clients.llm.http_client_manager import get_httpx_manager
 from clients.llm.openai_extra_body import hoist_openai_extra_body
@@ -47,7 +47,7 @@ def _dashscope_headers(api_key: Optional[str]) -> Dict[str, str]:
 
 
 class QwenClient:
-    """Async client for Qwen LLM API using httpx with HTTP/2 support."""
+    """Async client for Qwen LLM API using httpx2 with HTTP/2 support."""
 
     def __init__(
         self,
@@ -277,10 +277,10 @@ class QwenClient:
                     error_code=f"HTTP{response.status_code}",
                 ) from exc
 
-        except httpx.TimeoutException as e:
+        except httpx2.TimeoutException as e:
             logger.error("Qwen API timeout")
             raise LLMTimeoutError("Qwen API timeout") from e
-        except httpx.HTTPError as e:
+        except httpx2.HTTPError as e:
             logger.error("Qwen HTTP error: %s", e)
             raise LLMProviderError(f"Qwen HTTP error: {e}", provider="qwen", error_code="HTTPError") from e
         except BACKGROUND_INFRA_ERRORS as e:
@@ -443,7 +443,7 @@ class QwenClient:
                             error_code=f"HTTP{response.status_code}",
                         ) from exc
 
-                # Read SSE stream line by line using httpx's aiter_lines()
+                # Read SSE stream line by line using httpx2's aiter_lines()
                 last_usage = None
                 async for line in response.aiter_lines():
                     if not line or not line.startswith("data: "):
@@ -490,10 +490,10 @@ class QwenClient:
                 if last_usage:
                     yield {"type": "usage", "usage": last_usage}
 
-        except httpx.TimeoutException as e:
+        except httpx2.TimeoutException as e:
             logger.error("Qwen streaming timeout")
             raise LLMTimeoutError("Qwen streaming timeout") from e
-        except httpx.HTTPError as e:
+        except httpx2.HTTPError as e:
             logger.error("Qwen streaming HTTP error: %s", e)
             raise LLMProviderError(
                 f"Qwen streaming HTTP error: {e}",
@@ -506,7 +506,7 @@ class QwenClient:
 
 
 class DeepSeekClient:
-    """Client for DeepSeek R1 via Dashscope API using httpx with HTTP/2 support."""
+    """Client for DeepSeek R1 via Dashscope API using httpx2 with HTTP/2 support."""
 
     def __init__(self, model_id: str = "deepseek", model_name: Optional[str] = None):
         """Initialize a DashScope DeepSeek-family client.
@@ -604,10 +604,10 @@ class DeepSeekClient:
                     error_code=f"HTTP{response.status_code}",
                 ) from exc
 
-        except httpx.TimeoutException as e:
+        except httpx2.TimeoutException as e:
             logger.error("DeepSeek API timeout")
             raise LLMTimeoutError("DeepSeek API timeout") from e
-        except httpx.HTTPError as e:
+        except httpx2.HTTPError as e:
             logger.error("DeepSeek HTTP error: %s", e)
             raise LLMProviderError(f"DeepSeek HTTP error: {e}", provider="deepseek", error_code="HTTPError") from e
         except BACKGROUND_INFRA_ERRORS as e:
@@ -747,10 +747,10 @@ class DeepSeekClient:
                 if last_usage:
                     yield {"type": "usage", "usage": last_usage}
 
-        except httpx.TimeoutException as e:
+        except httpx2.TimeoutException as e:
             logger.error("DeepSeek streaming timeout")
             raise LLMTimeoutError("DeepSeek streaming timeout") from e
-        except httpx.HTTPError as e:
+        except httpx2.HTTPError as e:
             logger.error("DeepSeek streaming HTTP error: %s", e)
             raise LLMProviderError(
                 f"DeepSeek streaming HTTP error: {e}",
@@ -763,7 +763,7 @@ class DeepSeekClient:
 
 
 class KimiClient:
-    """Client for Kimi (Moonshot AI) via Dashscope API using httpx with HTTP/2 support."""
+    """Client for Kimi (Moonshot AI) via Dashscope API using httpx2 with HTTP/2 support."""
 
     def __init__(self):
         """Initialize Kimi client"""
@@ -830,10 +830,10 @@ class KimiClient:
                     error_code=f"HTTP{response.status_code}",
                 ) from exc
 
-        except httpx.TimeoutException as e:
+        except httpx2.TimeoutException as e:
             logger.error("Kimi API timeout")
             raise LLMTimeoutError("Kimi API timeout") from e
-        except httpx.HTTPError as e:
+        except httpx2.HTTPError as e:
             logger.error("Kimi HTTP error: %s", e)
             raise LLMProviderError(f"Kimi HTTP error: {e}", provider="kimi", error_code="HTTPError") from e
         except BACKGROUND_INFRA_ERRORS as e:
@@ -955,10 +955,10 @@ class KimiClient:
                 if last_usage:
                     yield {"type": "usage", "usage": last_usage}
 
-        except httpx.TimeoutException as e:
+        except httpx2.TimeoutException as e:
             logger.error("Kimi streaming timeout")
             raise LLMTimeoutError("Kimi streaming timeout") from e
-        except httpx.HTTPError as e:
+        except httpx2.HTTPError as e:
             logger.error("Kimi streaming HTTP error: %s", e)
             raise LLMProviderError(
                 f"Kimi streaming HTTP error: {e}",

@@ -11,7 +11,7 @@ import logging
 from typing import Any
 from urllib.parse import urlparse
 
-import httpx
+import httpx2
 
 from clients.llm.http_client_manager import get_httpx_manager
 from config.dashscope_urls import (
@@ -33,7 +33,7 @@ from services.tts.http_payloads import (
 from services.utils.error_types import LLM_PIPELINE_ERRORS
 
 logger = logging.getLogger(__name__)
-_HTTP_ERRORS = LLM_PIPELINE_ERRORS + (httpx.HTTPError,)
+_HTTP_ERRORS = LLM_PIPELINE_ERRORS + (httpx2.HTTPError,)
 
 
 def _tts_region() -> DashScopeRegion:

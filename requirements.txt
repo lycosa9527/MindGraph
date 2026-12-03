@@ -1,5 +1,5 @@
 # MindGraph - AI-Powered Diagram Generation Platform
-# Version: 5.180.242 (see VERSION file for current version)
+# Version: 5.180.243 (see VERSION file for current version)
 # Python 3.8+ Required (3.13+ Recommended for Best Async Performance)
 #
 # INSTALLATION INSTRUCTIONS:
@@ -39,9 +39,9 @@ orjson>=3.13.0  # Fast JSON serialization for API responses
 # HTTP & NETWORKING
 # ============================================================================
 aiohttp>=3.14.5  # Used by Dify client (MindMate integration)
-openai>=3.63.0,<4  # SDK HTTP layer is httpx2. App HTTP stays on httpx.
+openai>=3.63.0,<4  # SDK HTTP layer is httpx2.
 python-multipart>=0.0.34
-httpx[http2]>=0.29.0  # Primary async HTTP client with HTTP/2 (LLM clients, SMS)
+httpx2[http2]>=2.17.0  # App HTTP client. Same stack as the OpenAI SDK. qdrant-client still imports httpx.
 alipay-sdk-python>=3.7.1467  # Official Python 通用版 SDK for v3 电脑网站支付 (page_execute)
 mcp[cli]>=2.3.0,<3  # MCP Streamable HTTP at /api/mcp (MCPServer; transport kwargs on streamable_http_app)
 # langgraph-sdk 0.4.11 requires websockets>=14 with no upper bound.
@@ -59,7 +59,7 @@ langchain-core>=1.8.5
 langchain-openai>=1.8.5
 langgraph>=1.2.25
 langgraph-checkpoint>=4.3.2
-dashscope>=2.1.4,<3  # SDK major. Chat, vision, and transcription call DashScope through httpx.
+dashscope>=2.1.4,<3  # SDK major. Chat, vision, and transcription call DashScope through httpx2.
 opencc-python-reimplemented>=0.1.7  # Simplified vs Traditional detection for thinking-mode language policy
 
 # ============================================================================
@@ -101,7 +101,7 @@ python-jose[cryptography]>=3.5.0
 bcrypt>=5.1.0  # Password hashing (direct bcrypt, passlib removed in v4.12.0)
 captcha>=0.7.1
 pycryptodome>=4.7.0,<5  # AES-ECB/CBC/GCM. 4.x keeps Crypto.Cipher.AES.
-# Note: Tencent SMS uses native async httpx calls (no SDK needed)
+# Note: Tencent SMS uses native async httpx2 calls (no SDK needed)
 
 # ============================================================================
 # PERSONAL KNOWLEDGE SPACE (RAG) DEPENDENCIES - REQUIRED

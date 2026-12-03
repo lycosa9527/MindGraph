@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from typing import Any, Optional
 from urllib.parse import urlencode
 
-import httpx
+import httpx2
 
 from services.auth.oauth.oauth_constants import WECHAT_ACCESS_TOKEN_URL, WECHAT_USERINFO_URL
 from services.auth.oauth.wechat_oauth_errors import log_wechat_api_error
@@ -60,7 +60,7 @@ class WechatOauthClient:
         )
         url = f"{WECHAT_ACCESS_TOKEN_URL}?{params}"
         try:
-            async with httpx.AsyncClient(timeout=self._timeout) as client:
+            async with httpx2.AsyncClient(timeout=self._timeout) as client:
                 resp = await client.get(url)
                 resp.raise_for_status()
                 data: dict[str, Any] = resp.json()
@@ -94,7 +94,7 @@ class WechatOauthClient:
         )
         url = f"{WECHAT_USERINFO_URL}?{params}"
         try:
-            async with httpx.AsyncClient(timeout=self._timeout) as client:
+            async with httpx2.AsyncClient(timeout=self._timeout) as client:
                 resp = await client.get(url)
                 resp.raise_for_status()
                 data: dict[str, Any] = resp.json()

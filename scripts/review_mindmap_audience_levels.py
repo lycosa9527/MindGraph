@@ -17,8 +17,8 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-import httpx
-from httpx import ASGITransport
+import httpx2
+from httpx2 import ASGITransport
 from PIL import Image, ImageDraw, ImageFont
 
 from main import app
@@ -210,7 +210,7 @@ def _parse_sse_complete(raw_text: str) -> Optional[Dict[str, Any]]:
 
 
 async def _call_stream(
-    client: httpx.AsyncClient,
+    client: httpx2.AsyncClient,
     topic: str,
     instructions: Optional[str],
 ) -> Dict[str, Any]:
@@ -238,7 +238,7 @@ async def _call_stream(
 
 
 async def _run_one(
-    client: httpx.AsyncClient,
+    client: httpx2.AsyncClient,
     topic: str,
     level_id: str,
     level_label: str,
@@ -304,7 +304,7 @@ async def main() -> int:
     jobs = [(topic, level_id, level_label) for topic in REVIEW_TOPICS for level_id, level_label in LEVELS]
     print(f"Audience review → {STREAM_PATH} → {OUT_DIR} ({len(jobs)} maps)")
     try:
-        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        async with httpx2.AsyncClient(transport=transport, base_url="http://test") as client:
             rows = await asyncio.gather(
                 *[_run_one(client, topic, level_id, level_label, semaphore) for topic, level_id, level_label in jobs]
             )

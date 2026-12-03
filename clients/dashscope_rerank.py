@@ -18,7 +18,7 @@ import logging
 import os
 from typing import Any, Dict, List, Optional
 
-import httpx
+import httpx2
 
 try:
     import redis as redis_module
@@ -331,7 +331,7 @@ class DashScopeRerankClient:
 
         for attempt in range(1, max_retries + 1):
             try:
-                async with httpx.AsyncClient(timeout=60.0) as client:
+                async with httpx2.AsyncClient(timeout=60.0) as client:
                     response = await client.post(
                         self.rerank_url,
                         headers=headers,
@@ -436,7 +436,7 @@ class DashScopeRerankClient:
                     e.error_type,
                 )
                 raise
-            except httpx.HTTPError as e:
+            except httpx2.HTTPError as e:
                 # Network/HTTP errors - retry if transient
                 # Get status_code safely - only HTTPStatusError has response attribute
                 status_code = None

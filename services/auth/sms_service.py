@@ -30,7 +30,7 @@ import time
 from datetime import datetime
 from typing import Optional, Tuple
 
-import httpx
+import httpx2
 
 from models.domain.messages import Language, Messages
 from services.monitoring.error_reporting import record_failure
@@ -106,7 +106,7 @@ class SMSService:
     def __init__(self):
         """Initialize SMS service"""
         self._initialized = False
-        self._client: Optional[httpx.AsyncClient] = None
+        self._client: Optional[httpx2.AsyncClient] = None
 
         # Validate configuration on init
         if not all([TENCENT_SECRET_ID, TENCENT_SECRET_KEY, SMS_SDK_APP_ID]):
@@ -121,11 +121,11 @@ class SMSService:
         """Check if SMS service is available"""
         return self._initialized
 
-    async def _get_client(self) -> httpx.AsyncClient:
+    async def _get_client(self) -> httpx2.AsyncClient:
         """Get or create async HTTP client (lazy initialization)"""
         if self._client is None or self._client.is_closed:
-            self._client = httpx.AsyncClient(
-                timeout=httpx.Timeout(SMS_TIMEOUT_SECONDS),
+            self._client = httpx2.AsyncClient(
+                timeout=httpx2.Timeout(SMS_TIMEOUT_SECONDS),
                 http2=True,  # Enable HTTP/2 for better performance
             )
         return self._client
@@ -400,11 +400,11 @@ class SMSService:
                 None,
             )
 
-        except httpx.TimeoutException:
+        except httpx2.TimeoutException:
             logger.error("SMS request timeout")
             _record_sms_provider_failure("SMS request timeout", exception_type="TimeoutException")
             return False, "SMS service timeout. Please try again.", None
-        except httpx.HTTPError as e:
+        except httpx2.HTTPError as e:
             logger.error("SMS HTTP error: %s", e)
             _record_sms_provider_failure(f"SMS HTTP error: {e}", exception_type="HTTPError")
             return False, "SMS service error. Please try again later.", None

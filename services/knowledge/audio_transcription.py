@@ -23,7 +23,7 @@ import logging
 import time
 from typing import Any, Dict, List, Optional, Tuple, Type
 
-import httpx
+import httpx2
 
 from config.dashscope_urls import build_dashscope_headers
 from config.settings import config
@@ -57,7 +57,7 @@ _TERMINAL_STATES = frozenset({"SUCCEEDED", "FAILED", "CANCELED"})
 
 # httpx transport/status errors + JSON/shape errors for narrow excepts.
 _ASR_ERRORS: Tuple[Type[Exception], ...] = (
-    httpx.HTTPError,
+    httpx2.HTTPError,
     ConnectionError,
     TimeoutError,
     OSError,
@@ -86,7 +86,7 @@ def _base_url() -> str:
 
 
 def _submit_task(
-    client: httpx.Client,
+    client: httpx2.Client,
     file_url: str,
     language_hints: Optional[List[str]],
     model: Optional[str] = None,
@@ -117,7 +117,7 @@ def _submit_task(
     return str(task_id)
 
 
-def _poll_task(client: httpx.Client, task_id: str) -> Dict[str, Any]:
+def _poll_task(client: httpx2.Client, task_id: str) -> Dict[str, Any]:
     """Poll a transcription task until it reaches a terminal state; return output."""
     headers = build_dashscope_headers(
         _resolve_api_key(),
@@ -155,7 +155,7 @@ def _collect_transcription_urls(output: Dict[str, Any]) -> List[str]:
     return urls
 
 
-def _download_transcript_text(client: httpx.Client, transcription_url: str) -> str:
+def _download_transcript_text(client: httpx2.Client, transcription_url: str) -> str:
     """Download a result JSON and concatenate its paragraph-level transcripts."""
     response = client.get(transcription_url)
     response.raise_for_status()
@@ -179,7 +179,7 @@ def transcribe_audio_url(
         raise ValueError("Audio file URL is required for transcription")
 
     try:
-        with httpx.Client(timeout=60.0) as client:
+        with httpx2.Client(timeout=60.0) as client:
             task_id = _submit_task(client, file_url, language_hints, model)
             output = _poll_task(client, task_id)
             urls = _collect_transcription_urls(output)

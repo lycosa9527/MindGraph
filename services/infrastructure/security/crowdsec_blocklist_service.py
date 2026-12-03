@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 from urllib.parse import quote
 
-import httpx
+import httpx2
 from redis.exceptions import RedisError
 
 from services.infrastructure.security import ip_reputation_env_flags, ip_reputation_env_snapshot
@@ -282,13 +282,13 @@ async def merge_crowdsec_blocklist_from_network(force: bool = False) -> Dict[str
 
     user, password = _basic_auth()
     try:
-        async with httpx.AsyncClient(timeout=300.0) as http_client:
+        async with httpx2.AsyncClient(timeout=300.0) as http_client:
             response = await http_client.get(
                 url,
                 auth=(user, password),
                 headers={"Accept": "text/plain"},
             )
-    except (httpx.HTTPError, OSError) as exc:
+    except (httpx2.HTTPError, OSError) as exc:
         result["error"] = str(exc)
         logger.warning("[CrowdSec] blocklist download failed: %s", exc)
         return result

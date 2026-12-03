@@ -14,7 +14,7 @@ import uuid
 from collections.abc import Mapping
 from urllib.parse import urlparse
 
-import httpx
+import httpx2
 from mcp.server.mcpserver import Context, MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
 from starlette.applications import Starlette
@@ -152,11 +152,11 @@ def build_mindgraph_mcp() -> MCPServer:
             return "Error: prompt must not be empty."
 
         url = f"{_internal_base_url()}/api/generate_dingtalk"
-        timeout = httpx.Timeout(180.0, connect=30.0)
+        timeout = httpx2.Timeout(180.0, connect=30.0)
         try:
-            async with httpx.AsyncClient(timeout=timeout) as client:
+            async with httpx2.AsyncClient(timeout=timeout) as client:
                 response = await client.post(url, json=body, headers=headers)
-        except httpx.HTTPError as exc:
+        except httpx2.HTTPError as exc:
             logger.warning("[MCP] generate_dingtalk request failed: %s", exc)
             return f"Error: request to MindGraph failed: {exc}"
 
