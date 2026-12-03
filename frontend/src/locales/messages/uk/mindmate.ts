@@ -250,6 +250,7 @@ export default {
   'mindmate.shareSheet.cancel': 'Скасувати спільний доступ',
   'mindmate.shareSheet.download': 'Завантажити картинки',
   'mindmate.shareSheet.heading': 'Collaborative seminar · chat record',
+  'mindmate.shareSheet.headingDialogue': 'Collaborative seminar · conversation highlights',
   'mindmate.shareSheet.exportedAt': 'Час експорту',
   'mindmate.shareSheet.members': 'Члени-учасники',
   'mindmate.shareSheet.memberCount': '{n}',

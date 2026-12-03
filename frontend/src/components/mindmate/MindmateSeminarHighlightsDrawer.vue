@@ -27,7 +27,7 @@ import {
   seminarLiveMessages,
 } from '@/composables/mindmate/mindmateSeminarChrome'
 import { beijingWallClock, parseApiInstant } from '@/utils/beijingClock'
-import type { SeminarBriefRole } from '@/utils/mindmateSeminarBrief'
+import { type SeminarBriefRole, seminarBriefRoleLabel } from '@/utils/mindmateSeminarBrief'
 import { seminarBubblePlainText } from '@/utils/mindmateSeminarFolder'
 import type { SeminarGroupMember } from '@/utils/mindmateSeminarGroup'
 import { resolveSeminarHighlightBodyText } from '@/utils/mindmateSeminarHighlights'
@@ -73,19 +73,23 @@ const visible = computed(() => {
   return seminarHighlights.value
 })
 
-function highlightMarkdown(text: string): string {
+/** Four visible lines. The rest stays out of the sidebar markdown pass. */
+const CARD_PREVIEW_CHARS = 1200
+
+function highlightMarkdown(text: string, limit?: number): string {
   const cleaned = stripTeachingDesignFlags(stripMindmateThinkingBlocks(text || ''))
-  if (!cleaned) {
+  const body = typeof limit === 'number' ? cleaned.slice(0, limit) : cleaned
+  if (!body) {
     return ''
   }
-  return renderRichMarkdownHtml(cleaned)
+  return renderRichMarkdownHtml(body)
 }
 
 const cardHtml = computed(() => {
   void markdownRendererReady.value
   const out: Record<string, string> = {}
   for (const item of visible.value) {
-    out[item.id] = highlightMarkdown(item.text)
+    out[item.id] = highlightMarkdown(item.text, CARD_PREVIEW_CHARS)
   }
   return out
 })
@@ -168,7 +172,7 @@ function roleLabel(name: string): string {
   if (!role) {
     return ''
   }
-  return t(`mindmate.home.brief.role.${role}`)
+  return seminarBriefRoleLabel(role, (key) => t(key))
 }
 
 async function openPreview(item: SeminarHighlight): Promise<void> {
@@ -191,7 +195,7 @@ function linesFromHighlights(items: SeminarHighlight[]): SeminarShareLine[] {
     key: item.id,
     role: 'user',
     authorName: item.authorName,
-    content: item.text,
+    content: resolveSeminarHighlightBodyText(item.text, liveMessageText(item.messageId)),
     createdAt: item.messageAt || item.createdAt,
     highlighted: true,
   }))
@@ -850,8 +854,8 @@ onUnmounted(() => {
 
 .mm-highlight-zoom__sizer {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
   box-sizing: border-box;
   min-height: 100%;
   padding: 24px;
@@ -863,6 +867,8 @@ onUnmounted(() => {
   gap: 12px;
   width: min(720px, 100%);
   max-width: 720px;
+  margin-top: auto;
+  margin-bottom: auto;
   padding: 18px 18px 14px;
   border-radius: 16px;
   background: #fff;

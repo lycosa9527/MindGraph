@@ -45,3 +45,59 @@ async def test_generic_heading_asks_the_model_for_a_short_title() -> None:
         )
     assert stem == "直角三角形面积关系"
     chat.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_numbered_section_asks_for_a_summary_title() -> None:
+    """A numbered clause is a section, so the model supplies the file name."""
+    source = "# 一、核心教学定位：从记忆特性走向理解\n\n记忆不是目的，理解才是。\n"
+    with patch(
+        "services.mindmate.reply_docx.llm_service.chat",
+        AsyncMock(return_value="从记忆走向理解"),
+    ) as chat:
+        stem = await resolve_reply_docx_stem(
+            source,
+            fallback="教学设计",
+            hint="帮我写这份教学设计",
+            user_id=4,
+            organization_id=1,
+        )
+    assert stem == "从记忆走向理解"
+    chat.assert_awaited_once()
+    sent = chat.await_args
+    assert sent is not None
+    prompt = str(sent.kwargs["prompt"])
+    assert "从记忆特性走向理解" in prompt
+    assert "帮我写这份教学设计" in prompt
+
+
+@pytest.mark.asyncio
+async def test_section_label_from_the_model_is_discarded() -> None:
+    """A model reply that is still a section label does not become the filename."""
+    with patch(
+        "services.mindmate.reply_docx.llm_service.chat",
+        AsyncMock(return_value="一、基本信息"),
+    ):
+        stem = await resolve_reply_docx_stem(
+            "# 基本信息\n",
+            fallback="教学设计",
+            user_id=4,
+            organization_id=1,
+        )
+    assert stem == "教学设计"
+
+
+@pytest.mark.asyncio
+async def test_model_title_keeps_a_trailing_period_and_a_label() -> None:
+    """The model may wrap the title; the filename is the phrase itself."""
+    with patch(
+        "services.mindmate.reply_docx.llm_service.chat",
+        AsyncMock(return_value="标题：从记忆走向理解。"),
+    ):
+        stem = await resolve_reply_docx_stem(
+            "# 基本信息\n",
+            fallback="教学设计",
+            user_id=4,
+            organization_id=1,
+        )
+    assert stem == "从记忆走向理解"

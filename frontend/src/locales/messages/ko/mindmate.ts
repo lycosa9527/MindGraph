@@ -250,6 +250,7 @@ export default {
   'mindmate.shareSheet.cancel': '공유 취소',
   'mindmate.shareSheet.download': '사진 다운로드',
   'mindmate.shareSheet.heading': 'Collaborative seminar · chat record',
+  'mindmate.shareSheet.headingDialogue': 'Collaborative seminar · conversation highlights',
   'mindmate.shareSheet.exportedAt': '수출 시간',
   'mindmate.shareSheet.members': '참가회원',
   'mindmate.shareSheet.memberCount': '{n}',

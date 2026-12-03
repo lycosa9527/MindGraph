@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
- * Hover actions under every seminar bubble: copy, reply, highlight, multi-select.
- * Observers keep copy only. Visual style matches mm-group-chat.
+ * Actions under a seminar bubble: copy, reply, highlight, share.
+ * Peer bubbles reveal them on hover. Diagram replies keep them visible.
+ * Observers keep copy only.
  */
 import { computed } from 'vue'
 
@@ -19,11 +20,14 @@ const props = withDefaults(
     highlightState?: 'none' | 'mine' | 'other'
     /** False for 观摩学习: reply, highlight, and multi-select stay hidden. */
     writeActions?: boolean
+    /** Stay on screen. Diagram replies have no assistant toolbar to carry these. */
+    persistent?: boolean
   }>(),
   {
     inline: false,
     highlightState: 'none',
     writeActions: true,
+    persistent: false,
   }
 )
 
@@ -51,7 +55,7 @@ function onHighlight(): void {
 <template>
   <div
     class="mm-bubble-actions"
-    :class="{ 'is-inline': inline }"
+    :class="{ 'is-inline': inline, 'is-persistent': persistent }"
   >
     <I18nTooltip
       k="mindmate.tooltip.copy"
@@ -140,6 +144,11 @@ function onHighlight(): void {
 .mm-bubble-actions.is-inline {
   margin-top: 0;
   margin-left: 0;
+}
+
+.mm-bubble-actions.is-persistent {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .mm-bubble-actions button {

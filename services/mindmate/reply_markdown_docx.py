@@ -10,8 +10,10 @@ from docx.document import Document as DocumentType
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Cm, Pt
+from docx.shared import Cm, Pt, RGBColor
+from docx.styles.style import ParagraphStyle
 from docx.text.paragraph import Paragraph
+from docx.text.run import Run
 
 from services.mindmate.reply_markdown_inline import (
     InlineSpan,
@@ -28,10 +30,17 @@ _TABLE_ROW_RE = re.compile(r"^\s*\|.+\|\s*$")
 _TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$")
 _BOLD_TITLE_RE = re.compile(r"^\*\*(.+)\*\*$")
 _SAFE_NAME = re.compile(r"[^\w\-.\u4e00-\u9fff]+", re.UNICODE)
-_TITLE_BOOK_RE = re.compile(r"[《“\"]([^》”\"]{1,40})[》”\"]\s*教学设计")
-_LESSON_NAME_RE = re.compile(r"(?:课例名称|课题名称|课题|标题)\s*[：:]\s*(.+)$")
-_META_FIELD_RE = re.compile(r"^(学段年级|学科|教材版本|课时说明|教师单位|教师姓名)\s*[：:]")
-GENERIC_DOCX_STEMS = frozenset(
+_TITLE_BOOK_LINE_RE = re.compile(r"^[《“\"]([^》”\"]{1,40})[》”\"]\s*教学设计")
+_LESSON_NAME_RE = re.compile(r"^(?:课例名称|课题名称|课程名称|课题|课名|题目|标题)\s*[：:]\s*(.+)$")
+_LABEL_PREFIX_RE = re.compile(r"^(?:标题|题目|课题名称|课例名称|课程名称|课题|课名)\s*[：:]\s*")
+_OUTLINE_PREFIX_RE = re.compile(
+    r"^(?:(?:[0-9]{1,2}|[一二三四五六七八九十]+)\s*[、.．)）]|[（(][0-9一二三四五六七八九十]+[)）])"
+)
+_CLAUSE_PUNCT_RE = re.compile(r"[。！？；：:，,]")
+_EDGE_PUNCT = "。！？；：:，,.!?;、\"'“”「」"
+_TITLE_MAX_CHARS = 18
+_OPENING_LINES = 16
+_GENERIC_DOCX_STEMS = frozenset(
     {
         "基本信息",
         "摘要",
@@ -49,12 +58,35 @@ GENERIC_DOCX_STEMS = frozenset(
         "素材设计",
         "研讨文档",
         "教学设计",
+        "导入",
+        "新授",
+        "练习",
+        "小结",
+        "反思",
+        "教学过程",
+        "教学反思",
+        "学情分析",
+        "教材分析",
+        "教学目标",
+        "教学重难点",
+        "设计意图",
+        "附录",
     }
 )
 _MATH_FONT = "Cambria Math"
 _CODE_FONT = "Consolas"
 _ORDERED_HANG_CM = 1.0
 _BULLET_HANG_CM = 0.6
+_INK = RGBColor(0x1C, 0x19, 0x17)
+_INK_STYLES = (
+    "Normal",
+    "Heading 1",
+    "Heading 2",
+    "Heading 3",
+    "Heading 4",
+    "Heading 5",
+    "Heading 6",
+)
 
 
 def sanitize_docx_stem(name: str, fallback: str) -> str:
@@ -64,45 +96,75 @@ def sanitize_docx_stem(name: str, fallback: str) -> str:
 
 
 def reply_docx_filename(markdown: str, fallback: str) -> str:
-    """Name the file from a short document title, not a generic first heading."""
-    return f"{summarize_reply_docx_stem(markdown, fallback)}.docx"
+    """Name the file from a stated lesson title, or the caller fallback."""
+    return f"{stated_reply_title(markdown) or fallback}.docx"
 
 
-def summarize_reply_docx_stem(markdown: str, fallback: str) -> str:
-    """Pick a short stem: book-title, lesson name, then a non-generic heading."""
-    text = markdown or ""
-    book = _TITLE_BOOK_RE.search(text)
-    if book:
-        return sanitize_docx_stem(f"{book.group(1).strip()}教学设计", fallback)
-    for line in text.splitlines():
-        named = _LESSON_NAME_RE.search(line.strip())
-        if not named:
-            continue
-        stem = sanitize_docx_stem(inline_plain_text(named.group(1)), fallback)
-        if stem and stem not in GENERIC_DOCX_STEMS:
+def normalize_title_phrase(text: str) -> str:
+    """One line into a filename stem. Section labels and sentences return empty."""
+    raw = (text or "").strip()
+    if not raw:
+        return ""
+    line = _LABEL_PREFIX_RE.sub("", raw.splitlines()[0].strip().strip("\"'“”"), count=1).strip()
+    return _book_title_stem(line) or _title_phrase_stem(line)
+
+
+def stated_reply_title(markdown: str) -> str:
+    """Lesson title written at the top. Later section headings are not titles."""
+    opening = [line.strip() for line in (markdown or "").splitlines() if line.strip()]
+    opening = opening[:_OPENING_LINES]
+    for line in opening:
+        stem = _book_title_stem(line) or _lesson_field_stem(line)
+        if stem:
             return stem
-    heading_stem = ""
-    for line in text.splitlines():
-        heading = _HEADING_RE.match(line.strip())
-        if heading:
-            stem = sanitize_docx_stem(inline_plain_text(heading.group(2)), fallback)
-            if stem and stem not in GENERIC_DOCX_STEMS:
-                return stem
-            if not heading_stem:
-                heading_stem = stem
+    for line in opening:
+        phrase = _section_phrase(line)
+        if phrase is None:
             continue
-        if _META_FIELD_RE.match(line.strip()):
-            continue
-        plain = inline_plain_text(line.strip())
-        stem = sanitize_docx_stem(plain, "")
-        if stem and stem not in GENERIC_DOCX_STEMS:
-            return sanitize_docx_stem(plain[:24], fallback)
-    return heading_stem or fallback
+        return _book_title_stem(phrase) or _title_phrase_stem(phrase)
+    return ""
+
+
+def _book_title_stem(line: str) -> str:
+    match = _TITLE_BOOK_LINE_RE.match(line.strip())
+    if match is None:
+        return ""
+    stem = sanitize_docx_stem(f"{match.group(1).strip()}教学设计", "")
+    if not stem or stem in _GENERIC_DOCX_STEMS:
+        return ""
+    return stem
+
+
+def _lesson_field_stem(line: str) -> str:
+    match = _LESSON_NAME_RE.match(line.strip())
+    if match is None:
+        return ""
+    return normalize_title_phrase(match.group(1))
+
+
+def _section_phrase(line: str) -> str | None:
+    heading = _HEADING_RE.match(line.strip())
+    if heading:
+        return heading.group(2)
+    return _bold_title(line)
+
+
+def _title_phrase_stem(text: str) -> str:
+    plain = inline_plain_text(text or "").strip().strip(_EDGE_PUNCT).lstrip("#").strip()
+    if not plain or _OUTLINE_PREFIX_RE.match(plain) or _CLAUSE_PUNCT_RE.search(plain):
+        return ""
+    stem = sanitize_docx_stem(plain, "")
+    if not stem or stem in _GENERIC_DOCX_STEMS or "-" in stem:
+        return ""
+    if len(stem) < 2 or len(stem) > _TITLE_MAX_CHARS:
+        return ""
+    return stem
 
 
 def build_markdown_docx(markdown: str) -> bytes:
     """Write headings, lists, tables, and formulas into a new docx."""
     document = create_document()
+    _apply_ink_styles(document)
     lines = (markdown or "").replace("\r\n", "\n").replace("\r", "\n").split("\n")
     index = 0
     while index < len(lines):
@@ -147,6 +209,19 @@ def _write_block(document: DocumentType, lines: list[str], index: int) -> int:
         return display_end
     _write_paragraph(document, line.strip())
     return index + 1
+
+
+def _apply_ink_styles(document: DocumentType) -> None:
+    """Use the chat's near-black for headings and body. Word's theme blues stay out."""
+    for name in _INK_STYLES:
+        style = document.styles[name]
+        if not isinstance(style, ParagraphStyle):
+            raise ValueError(f"{name} is not a paragraph style")
+        style.font.color.rgb = _INK
+
+
+def _ink(run: Run) -> None:
+    run.font.color.rgb = _INK
 
 
 def _write_heading(document: DocumentType, level: int, text: str) -> None:
@@ -211,7 +286,7 @@ def _write_list_item(
         prefix = f"{marker} "
     else:
         prefix = "• "
-    paragraph.add_run(clean_docx_text(prefix))
+    _ink(paragraph.add_run(clean_docx_text(prefix)))
     _write_spans(paragraph, parse_inline(rest))
     for extra in extras:
         paragraph.add_run().add_break()
@@ -226,6 +301,7 @@ def _write_fence(document: DocumentType, lines: list[str], index: int) -> int:
     while index < len(lines) and not _closing_fence(lines[index], marker):
         paragraph = document.add_paragraph()
         run = paragraph.add_run(clean_docx_text(lines[index]))
+        _ink(run)
         run.font.name = _CODE_FONT
         run.font.size = Pt(10)
         index += 1
@@ -272,6 +348,7 @@ def _write_spans(paragraph: Paragraph, spans: list[InlineSpan]) -> None:
         return
     for span in spans:
         run = paragraph.add_run(clean_docx_text(span.text))
+        _ink(run)
         if span.bold:
             run.bold = True
         if span.italic or span.math:
@@ -283,7 +360,7 @@ def _write_spans(paragraph: Paragraph, spans: list[InlineSpan]) -> None:
         elif span.math:
             run.font.name = _MATH_FONT
         if span.link and span.link not in span.text:
-            paragraph.add_run(clean_docx_text(f" ({span.link})"))
+            _ink(paragraph.add_run(clean_docx_text(f" ({span.link})")))
 
 
 def _is_table(lines: list[str], index: int) -> bool:

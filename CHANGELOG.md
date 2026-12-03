@@ -5,6 +5,38 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.241] - 2026-12-03
+
+> **A kept seminar minutes card stays with that person, a late joiner sees the same 产物, and a Word download is named from the lesson.**
+
+### Added
+
+- **Kept minutes** — Keeping a minutes card stores it for that person on the server. Opening the room loads it. A leftover copy in the browser is uploaded once, then dropped. Sending the card to the room, or clearing it, deletes the private copy. Other members cannot read it.
+- **School MindMate avatars** — Test and production store a school's MindMate avatar as a public PNG or GIF on COS. Dev still writes the local file. `COS_MINDMATE_AVATAR_PREFIX` sets the folder; unset uses `dev/mindmate-avatars`, `test/mindmate-avatars`, or `mindmate-avatars/mindgraph`.
+
+### Changed
+
+- **产物** — Diagrams and document links are read from the full stored transcript, so a member who joins later sees the same list as someone who stayed in the room. A conversation diagram can stay in 产物 after it is also filed under 资源, and leaving 资源 leaves it in 产物.
+- **精华** — A pin keeps the whole reply, including a teaching-design message. A pin cut by an older length cap is filled back in from the live bubble. A short selected excerpt stays as selected. The drawer shows who pinned each line. A private MindMate share sheet is titled 对话精华语录. The seminar sheet stays 群聊精华语录.
+- **观摩学习** — Joining with the room code and no assigned role is 观摩学习. That seat cannot send or poke. An open-school walk-in stays unassigned and is not labeled 观摩学习. The pinned brief follows the live roster only for the seminar on screen, and a seat change rewrites the people lines.
+- **Word download** — The filename uses a stated lesson or course name (课题, 课名, or 《…》教学设计). A section label such as 教学目标 or 一、 is left out. When the opening has no lesson title, the model writes a short title in the body's language, using the person's request as a hint. Headings use the same ink as the body. Math, lists, tables, quotes, and code stay structured.
+- **Document pane** — The seminar's right rail stays on screen. On a narrow shell the document pane shrinks below its usual minimum. The main column can shrink with the sidebar so the room does not overflow.
+- **PDF text** — Seminar and clip previews pass pdf.js CMaps, standard fonts, WASM, and ICC profiles into the document, so Chinese text that uses a predefined CMap is drawn as characters. Those files are served from pdfjs-dist, skipped by the service-worker precache, and cached for one hour.
+- **Office text** — When LibreOffice cannot convert a Word, PowerPoint, or Excel file, the seminar still shows the extracted text. A text box stays on its own line.
+- **Drag practice** — Blank matching groups double-bubble differences, mind-map siblings, circle contexts, tree items, and bridge pairs by their column or parent. A pair stays anchored while the other side is still on the diagram.
+
+### Fixed
+
+- **Static files** — A request for a built or public file is refused when the path leaves that folder.
+
+### Tests
+
+- [`tests/test_mindmate_seminar_minutes_store.py`](tests/test_mindmate_seminar_minutes_store.py) and [`frontend/tests/seminarMinutesDraft.spec.ts`](frontend/tests/seminarMinutesDraft.spec.ts) cover a private kept card and a one-time browser upload.
+- [`tests/test_mindmate_seminar_transcript_visuals.py`](tests/test_mindmate_seminar_transcript_visuals.py) and [`frontend/tests/mindmateSeminarArtifacts.spec.ts`](frontend/tests/mindmateSeminarArtifacts.spec.ts) cover transcript diagrams, documents, and a diagram that sits on both shelves.
+- [`tests/test_mindmate_seminar_highlights.py`](tests/test_mindmate_seminar_highlights.py) and [`frontend/tests/mindmateSeminarHighlights.spec.ts`](frontend/tests/mindmateSeminarHighlights.spec.ts) cover a long reply, a cut pin, and the creator.
+- [`tests/test_reply_docx_title.py`](tests/test_reply_docx_title.py) and [`tests/test_reply_markdown_docx.py`](tests/test_reply_markdown_docx.py) cover a lesson title, a rejected section label, and structured markdown.
+- [`tests/test_seminar_roles.py`](tests/test_seminar_roles.py), [`tests/test_seminar_office_text_preview.py`](tests/test_seminar_office_text_preview.py), [`tests/services/test_org_mindmate_avatar_cos.py`](tests/services/test_org_mindmate_avatar_cos.py), and [`frontend/tests/pdfjsFactoryUrls.spec.ts`](frontend/tests/pdfjsFactoryUrls.spec.ts) cover 观摩学习, Office text, COS avatars, and pdf.js font assets.
+
 ## [5.180.240] - 2026-12-03
 
 > **The course builder works like a WPS / PowerPoint slide editor: insert, animate, lay out, and export slides, with every menu in the Swiss stone style.**

@@ -250,6 +250,7 @@ export default {
   'mindmate.shareSheet.cancel': 'Shpërndaje',
   'mindmate.shareSheet.download': 'Shkarkoni fotot',
   'mindmate.shareSheet.heading': 'Collaborative seminar · chat record',
+  'mindmate.shareSheet.headingDialogue': 'Collaborative seminar · conversation highlights',
   'mindmate.shareSheet.exportedAt': 'Koha e eksportit',
   'mindmate.shareSheet.members': 'Anëtarët pjesëmarrës',
   'mindmate.shareSheet.memberCount': '{n}',

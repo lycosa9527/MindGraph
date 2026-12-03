@@ -22,10 +22,13 @@ import {
   pullMindmateSeminarHistory,
   seminarMessagesUrl,
 } from '@/composables/mindmate/pullMindmateSeminarHistory'
+import { loadSeminarGroupRoster } from '@/composables/mindmate/seminarGroupRoster'
 import { showSeminarFaces } from '@/composables/mindmate/useMindmateSeminarFaces'
 import { useMindmateSeminarRead } from '@/composables/mindmate/useMindmateSeminarRead'
 import { useAuthStore } from '@/stores/auth'
 import { authFetch } from '@/utils/api'
+import { seminarShelfKeepsArtifact } from '@/utils/mindmateSeminarArtifacts'
+import { patchSeminarBriefRows } from '@/utils/mindmateSeminarCards'
 import { mergeMindmateSeminarSnapshot } from '@/utils/mindmateSeminarDisplay'
 import {
   type SeminarFace,
@@ -513,18 +516,21 @@ export function useMindmateSeminar(
   }
 
   function replaceMessageContent(messageId: number, content: string): void {
-    const current = messages.value
-    let changed = false
-    const next = current.map((row) => {
-      if (row.id !== messageId || row.content === content) {
-        return row
-      }
-      changed = true
-      return { ...row, content }
-    })
-    if (changed) {
+    const next = patchSeminarBriefRows(messages.value, messageId, content)
+    if (next) {
       messages.value = next
     }
+  }
+
+  function seminarFrameId(raw: unknown): number | null {
+    const direct = collabPrevId(raw)
+    if (direct != null) {
+      return direct
+    }
+    if (typeof raw === 'string' && /^[1-9]\d*$/.test(raw)) {
+      return collabPrevId(Number(raw))
+    }
+    return null
   }
 
   function applyUserMessageFrame(parsed: Record<string, unknown>): void {
@@ -668,10 +674,20 @@ export function useMindmateSeminar(
       return
     }
     if (type === 'brief_updated') {
-      const messageId = collabPrevId(parsed.message_id)
       const content = typeof parsed.content === 'string' ? parsed.content : ''
-      if (messageId != null && content) {
-        replaceMessageContent(messageId, content)
+      if (content) {
+        const next = patchSeminarBriefRows(
+          messages.value,
+          seminarFrameId(parsed.message_id),
+          content
+        )
+        if (next) {
+          messages.value = next
+        }
+      }
+      const sessionId = room.value?.sessionId ?? ''
+      if (sessionId) {
+        void loadSeminarGroupRoster(sessionId)
       }
       return
     }
@@ -745,14 +761,14 @@ export function useMindmateSeminar(
           : parsed.destination === 'removed'
             ? 'removed'
             : 'artifact'
-      if (file && destination === 'artifact') {
+      const shelf =
+        parsed.shelf === 'resource' || parsed.shelf === 'artifact' ? parsed.shelf : undefined
+      if (file && seminarShelfKeepsArtifact(destination, file, shelf)) {
         upsertSeminarServerArtifact(file)
       } else if (file) {
         dropSeminarServerArtifact(file.id)
       }
       const sessionId = room.value?.sessionId ?? ''
-      const shelf =
-        parsed.shelf === 'resource' || parsed.shelf === 'artifact' ? parsed.shelf : undefined
       if (file && sessionId) {
         pushSeminarHighlightNotice(sessionId, {
           kind: 'shelf',

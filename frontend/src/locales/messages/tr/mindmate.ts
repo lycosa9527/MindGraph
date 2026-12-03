@@ -250,6 +250,7 @@ export default {
   'mindmate.shareSheet.cancel': 'Paylaşımı iptal et',
   'mindmate.shareSheet.download': 'Resimleri indir',
   'mindmate.shareSheet.heading': 'Collaborative seminar · chat record',
+  'mindmate.shareSheet.headingDialogue': 'Collaborative seminar · conversation highlights',
   'mindmate.shareSheet.exportedAt': 'Dışa aktarma zamanı',
   'mindmate.shareSheet.members': 'Katılımcı üyeler',
   'mindmate.shareSheet.memberCount': '{n}',

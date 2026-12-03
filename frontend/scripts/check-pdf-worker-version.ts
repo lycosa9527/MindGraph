@@ -1,7 +1,8 @@
 /**
  * Ensure the committed PDF.js worker matches the installed pdfjs-dist build.
- * The library viewer used to ship a classic worker and Adobe CMaps under public/.
- * Showcase preview loads only public/pdf.worker.min.mjs.
+ * CMaps, standard fonts, WASM, and ICC profiles are not committed. The Vite
+ * plugin serves them from pdfjs-dist, and preview passes those URLs into
+ * getDocument. A missing CMap is what paints Chinese text as dots.
  */
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
@@ -64,6 +65,26 @@ function sha256(path: string): string {
 
 if (sha256(workerMjs) !== sha256(packagedWorker)) {
   fail('public/pdf.worker.min.mjs does not match node_modules/pdfjs-dist/build/pdf.worker.min.mjs')
+}
+
+const documentSource = readFileSync(join(root, 'src', 'utils', 'pdfjsDocument.ts'), 'utf8')
+const factorySource = readFileSync(join(root, 'src', 'utils', 'pdfjsFactoryUrls.ts'), 'utf8')
+const pluginSource = readFileSync(join(root, 'vite', 'pdfjsStaticAssetsPlugin.ts'), 'utf8')
+if (!documentSource.includes('pdfjsFactoryUrls(')) {
+  fail('pdfjsDocument.ts must pass pdfjsFactoryUrls into getDocument')
+}
+if (/import\s+\{[^}]*\}\s+from\s+['"]pdfjs-dist['"]/.test(documentSource)) {
+  fail('pdfjsDocument.ts must dynamic-import pdfjs-dist')
+}
+for (const token of ['cMapUrl', 'cMapPacked', 'standardFontDataUrl', 'wasmUrl', 'iccUrl']) {
+  if (!factorySource.includes(token)) {
+    fail(`PDF preview is missing ${token}. Chinese and non-embedded fonts will not render.`)
+  }
+}
+for (const dir of ['cmaps', 'standard_fonts', 'wasm', 'iccs']) {
+  if (!pluginSource.includes(`'${dir}'`) || !factorySource.includes(`${dir}/`)) {
+    fail(`pdf.js asset directory ${dir} is not served`)
+  }
 }
 
 console.log(`pdf.worker.min.mjs matches pdfjs-dist@${pinnedVersion}`)

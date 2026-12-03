@@ -10,6 +10,7 @@ from config.cos_env_prefix import (
     uses_live_production_prefixes,
 )
 from config.settings import config
+from services.auth.org_mindmate_avatar_cos import mindmate_avatar_prefix
 from services.features.roadmap.product_roadmap import ROADMAP_OBJECT_KEY
 from services.infrastructure.sync.cos_sync_env import normalized_cos_sync_prefix
 from services.utils.tencent_cos_client import COS_KEY_PREFIX
@@ -28,6 +29,7 @@ def log_cos_prefix_posture() -> None:
     logger.info(
         "[COS] layout=%s documents=%s showcase=%s zhihui=%s temp_images=%s "
         "training=%s workshop=%s seminar=%s auth_login=%s clip_teaching=%s "
+        "mindmate_avatars=%s "
         "backups=%s sync=%s roadmap=%s load_from_cos=%s",
         layout,
         config.COS_DOCUMENTS_PREFIX,
@@ -39,6 +41,7 @@ def log_cos_prefix_posture() -> None:
         config.COS_SEMINAR_PREFIX,
         config.COS_AUTH_LOGIN_PREFIX,
         config.COS_CLIP_TEACHING_PREFIX,
+        mindmate_avatar_prefix(),
         COS_KEY_PREFIX,
         normalized_cos_sync_prefix(),
         ROADMAP_OBJECT_KEY,

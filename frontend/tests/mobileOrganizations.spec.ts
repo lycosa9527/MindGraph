@@ -122,6 +122,9 @@ describe('parseMobileOrganizations', () => {
     expect(mindmateAvatarUploadErrorKey('mindmate_avatar_too_small')).toBe(
       'admin.schoolMindmateAvatarErrorTooSmall'
     )
+    expect(mindmateAvatarUploadErrorKey('mindmate_avatar_unavailable')).toBe(
+      'admin.schoolMindmateAvatarUploadFailed'
+    )
     expect(mindmateAvatarUploadErrorKey('')).toBe('admin.schoolMindmateAvatarUploadFailed')
   })
 

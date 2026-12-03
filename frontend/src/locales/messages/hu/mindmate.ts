@@ -250,6 +250,7 @@ export default {
   'mindmate.shareSheet.cancel': 'Megosztás megszüntetése',
   'mindmate.shareSheet.download': 'Képek letöltése',
   'mindmate.shareSheet.heading': 'Collaborative seminar · chat record',
+  'mindmate.shareSheet.headingDialogue': 'Collaborative seminar · conversation highlights',
   'mindmate.shareSheet.exportedAt': 'Exportálási idő',
   'mindmate.shareSheet.members': 'Résztvevő tagok',
   'mindmate.shareSheet.memberCount': '{n}',

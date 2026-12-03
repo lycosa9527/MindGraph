@@ -6,8 +6,9 @@
  * Paired rows move only as a whole: double-bubble differences sit left and right;
  * a bridge analogy is the upper word and the lower word of the same bridge.
  * Hierarchies (mind map, tree, brace) trade a node only with its subtree, and
- * only while every descendant is still blank. Flow steps and concept-map nodes
- * stay on their own slot.
+ * only while every descendant is still blank. Tree-map leaves are the exception:
+ * the vertical chain is drawing order, and every leaf under one category is the
+ * same unordered set. Flow steps and concept-map nodes stay on their own slot.
  */
 import {
   findBridgePairSide,
@@ -23,6 +24,13 @@ import {
 } from '@/utils/doubleBubbleMapIdentity'
 import { isMindMapTreeConnection } from '@/utils/mindMapLocation'
 import { readMultiFlowRole } from '@/utils/multiFlowMapIdentity'
+import {
+  isTreeMapCategoryNode,
+  isTreeMapLeafNode,
+  readTreeCategoryIndex,
+  readTreeLeafIndex,
+  readTreeParentCategoryId,
+} from '@/utils/treeMapIdentity'
 
 export type DragPracticeNode = {
   id: string
@@ -40,12 +48,38 @@ export type DragPracticeConnection = {
 
 const HIERARCHY = new Set(['mindmap', 'mind_map', 'tree_map', 'brace_map'])
 
+/** Category that owns this leaf. The leaf above it in the column is not a parent. */
+function treeMapItemCategoryId(node: DragPracticeNode, nodes: DragPracticeNode[]): string | null {
+  if (!isTreeMapLeafNode(node)) return null
+  const stamped = readTreeParentCategoryId(node)
+  if (stamped) return stamped
+  const index = readTreeCategoryIndex(node)
+  if (index < 0) return null
+  const category = nodes.find(
+    (item) => isTreeMapCategoryNode(item) && readTreeCategoryIndex(item) === index
+  )
+  return category?.id ?? null
+}
+
+/** Leaves of one category, in column order. Order is not part of the answer. */
+function treeMapCategoryItemIds(categoryId: string, nodes: DragPracticeNode[]): string[] {
+  return nodes
+    .filter((node) => treeMapItemCategoryId(node, nodes) === categoryId)
+    .sort((left, right) => readTreeLeafIndex(left) - readTreeLeafIndex(right))
+    .map((node) => node.id)
+}
+
 function structuralParentId(
+  diagramType: string | null | undefined,
   nodeId: string,
   nodes: DragPracticeNode[],
   connections: DragPracticeConnection[]
 ): string | null {
   const node = nodes.find((item) => item.id === nodeId)
+  if (diagramType === 'tree_map' && node) {
+    const categoryId = treeMapItemCategoryId(node, nodes)
+    if (categoryId) return categoryId
+  }
   const stamped = node?.parentId?.trim()
   if (stamped) return stamped
   const incoming = connections.filter(
@@ -89,7 +123,7 @@ export function dragPracticeSlotGroup(
     return `node:${nodeId}`
   }
   if (diagramType && HIERARCHY.has(diagramType)) {
-    const parentId = structuralParentId(nodeId, nodes, connections)
+    const parentId = structuralParentId(diagramType, nodeId, nodes, connections)
     if (parentId) return `parent:${parentId}`
   }
   return `node:${nodeId}`
@@ -160,10 +194,17 @@ function isBlankAndOpen(
 }
 
 function childIds(
+  diagramType: string | null | undefined,
   nodeId: string,
   nodes: DragPracticeNode[],
   connections: DragPracticeConnection[]
 ): string[] {
+  if (diagramType === 'tree_map') {
+    const items = treeMapCategoryItemIds(nodeId, nodes)
+    if (items.length > 0) return items
+    const node = nodes.find((item) => item.id === nodeId)
+    if (node && isTreeMapLeafNode(node)) return []
+  }
   const fromEdges = connections
     .filter((edge) => edge.source === nodeId && isMindMapTreeConnection(edge))
     .map((edge) => edge.target)
@@ -174,30 +215,32 @@ function childIds(
 }
 
 function treesAlign(
+  diagramType: string | null | undefined,
   sourceId: string,
   destId: string,
   nodes: DragPracticeNode[],
   connections: DragPracticeConnection[]
 ): boolean {
-  const sourceChildren = childIds(sourceId, nodes, connections)
-  const destChildren = childIds(destId, nodes, connections)
+  const sourceChildren = childIds(diagramType, sourceId, nodes, connections)
+  const destChildren = childIds(diagramType, destId, nodes, connections)
   if (sourceChildren.length !== destChildren.length) return false
   return sourceChildren.every((childId, index) =>
-    treesAlign(childId, destChildren[index] ?? '', nodes, connections)
+    treesAlign(diagramType, childId, destChildren[index] ?? '', nodes, connections)
   )
 }
 
 function descendantsOpen(
+  diagramType: string | null | undefined,
   nodeId: string,
   nodes: DragPracticeNode[],
   connections: DragPracticeConnection[],
   blankIds: readonly string[],
   filledIds: readonly string[]
 ): boolean {
-  return childIds(nodeId, nodes, connections).every(
+  return childIds(diagramType, nodeId, nodes, connections).every(
     (childId) =>
       isBlankAndOpen(childId, blankIds, filledIds) &&
-      descendantsOpen(childId, nodes, connections, blankIds, filledIds)
+      descendantsOpen(diagramType, childId, nodes, connections, blankIds, filledIds)
   )
 }
 
@@ -239,9 +282,9 @@ function canTrade(
   }
   if (diagramType && HIERARCHY.has(diagramType)) {
     return (
-      treesAlign(sourceId, destId, nodes, connections) &&
-      descendantsOpen(sourceId, nodes, connections, blankIds, filledIds) &&
-      descendantsOpen(destId, nodes, connections, blankIds, filledIds)
+      treesAlign(diagramType, sourceId, destId, nodes, connections) &&
+      descendantsOpen(diagramType, sourceId, nodes, connections, blankIds, filledIds) &&
+      descendantsOpen(diagramType, destId, nodes, connections, blankIds, filledIds)
     )
   }
   return true
@@ -261,6 +304,7 @@ function swapAnswer(
 }
 
 function swapTree(
+  diagramType: string | null | undefined,
   answers: Record<string, string>,
   sourceId: string,
   destId: string,
@@ -268,12 +312,12 @@ function swapTree(
   connections: DragPracticeConnection[]
 ): Record<string, string> {
   let next = swapAnswer(answers, sourceId, destId)
-  const sourceChildren = childIds(sourceId, nodes, connections)
-  const destChildren = childIds(destId, nodes, connections)
+  const sourceChildren = childIds(diagramType, sourceId, nodes, connections)
+  const destChildren = childIds(diagramType, destId, nodes, connections)
   sourceChildren.forEach((childId, index) => {
     const destChild = destChildren[index]
     if (!destChild) return
-    next = swapTree(next, childId, destChild, nodes, connections)
+    next = swapTree(diagramType, next, childId, destChild, nodes, connections)
   })
   return next
 }
@@ -316,7 +360,7 @@ export function dragPracticeResolveDrop(
         nextAnswers = swapAnswer(nextAnswers, sourcePartner, destPartner)
       }
     } else if (diagramType && HIERARCHY.has(diagramType)) {
-      nextAnswers = swapTree(answers, sourceId, nodeId, nodes, connections)
+      nextAnswers = swapTree(diagramType, answers, sourceId, nodeId, nodes, connections)
     } else {
       nextAnswers = swapAnswer(answers, sourceId, nodeId)
     }

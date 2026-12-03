@@ -250,6 +250,7 @@ export default {
   'mindmate.shareSheet.cancel': 'Прекратяване на споделянето',
   'mindmate.shareSheet.download': 'Изтегляне на снимки',
   'mindmate.shareSheet.heading': 'Collaborative seminar · chat record',
+  'mindmate.shareSheet.headingDialogue': 'Collaborative seminar · conversation highlights',
   'mindmate.shareSheet.exportedAt': 'Време за износ',
   'mindmate.shareSheet.members': 'Участващи членове',
   'mindmate.shareSheet.memberCount': '{n}',

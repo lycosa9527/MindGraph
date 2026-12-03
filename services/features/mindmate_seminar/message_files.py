@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 
 _TOKEN_RE = re.compile(r"\[\[sf:([0-9a-fA-F-]{36})\|[^\]]*\]\]")
+_ORPHAN_TOKEN_RE = re.compile(r"\[\[sf:[^\]]*\]\]")
 _BLANK_RUN_RE = re.compile(r"\n{3,}")
 
 
@@ -22,6 +23,10 @@ def extract_seminar_message_file_ids(content: str) -> list[str]:
 
 
 def strip_seminar_message_file_tokens(content: str) -> str:
-    """Drop attachment markers so the typed question is separate from file ids."""
-    cleaned = _TOKEN_RE.sub("", content or "")
+    """Drop attachment markers so the typed question is separate from file ids.
+
+    A marker that is not a seminar file id is dropped too. It has no COS object
+    and must not remain in the question as a filename.
+    """
+    cleaned = _ORPHAN_TOKEN_RE.sub("", content or "")
     return _BLANK_RUN_RE.sub("\n\n", cleaned).strip()

@@ -35,6 +35,7 @@ from services.infrastructure.utils.spa_handler import (
     apply_no_cache_headers,
     generate_csp_nonce,
     inject_csp_nonce,
+    contained_static_file,
     media_type_for_vue_dist_relpath,
     stamp_vod_csp_marker,
     strip_document_csp_meta,
@@ -259,20 +260,20 @@ async def vue_catch_all(request: Request, path: str):
     ):
         raise HTTPException(status_code=404, detail="Not found")
 
-    # Check if this is a file with extension - try to serve from dist root first
+    # Check if this is a file with extension - try to serve from dist root first.
+    # Resolve and reject anything that leaves dist or public (``..``, absolute paths).
     if "." in path.split("/")[-1]:
-        file_path = VUE_DIST_DIR / path
-        logger.debug("[Catch-all] Checking file: %s (exists: %s)", file_path, file_path.exists())
-        if file_path.exists() and file_path.is_file():
+        file_path = contained_static_file(VUE_DIST_DIR, path)
+        if file_path is not None:
             media_type = media_type_for_vue_dist_relpath(path)
             logger.debug("[Catch-all] Serving file: %s", file_path)
             return FileResponse(path=str(file_path), media_type=media_type)
-        public_root = (VUE_DIST_DIR.parent / "public").resolve()
-        public_path = (public_root / path).resolve()
-        if public_path.is_file() and public_path.is_relative_to(public_root):
+        public_root = VUE_DIST_DIR.parent / "public"
+        public_path = contained_static_file(public_root, path)
+        if public_path is not None:
             media_type = media_type_for_vue_dist_relpath(path)
             return FileResponse(path=str(public_path), media_type=media_type)
-        logger.warning("[Catch-all] File not found: %s (VUE_DIST_DIR: %s)", file_path, VUE_DIST_DIR)
+        logger.warning("[Catch-all] File not found: %s (VUE_DIST_DIR: %s)", path, VUE_DIST_DIR)
         raise HTTPException(status_code=404, detail=f"File not found: {path}")
 
     # No file extension - this is an SPA route, serve index.html

@@ -28,6 +28,7 @@ from utils.db_rls.policy_builder import (
     MINDMATE_COLLAB_HIGHLIGHT_CHECK,
     MINDMATE_COLLAB_HIGHLIGHT_EXPR,
     MINDMATE_COLLAB_MEMBER_EXPR,
+    MINDMATE_COLLAB_MINUTES_DRAFT_EXPR,
     USER_OWNED_EXPR,
     all_rls_tables,
     downgrade_policies_for_tables,
@@ -135,6 +136,7 @@ _ONE_OFF_TABLES = (
     "mindmate_seminar_background_files",
     "mindmate_seminar_highlights",
     "mindmate_seminar_members",
+    "mindmate_seminar_minutes_drafts",
     "organization_expert_bindings",
     *_COIN_TABLES,
     *_SYSTEM_TABLES,
@@ -214,6 +216,11 @@ def _reapply_one_off_policies() -> None:
         "mindmate_seminar_highlights_tenant",
         MINDMATE_COLLAB_HIGHLIGHT_EXPR,
         MINDMATE_COLLAB_HIGHLIGHT_CHECK,
+    )
+    _policy_all(
+        "mindmate_seminar_minutes_drafts",
+        "mindmate_seminar_minutes_drafts_tenant",
+        MINDMATE_COLLAB_MINUTES_DRAFT_EXPR,
     )
     _policy_all("diagram_shares", "diagram_shares_all", _SHARE_ACCESS)
     for table in _FOLDER_TABLES:

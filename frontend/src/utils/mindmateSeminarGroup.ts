@@ -157,6 +157,13 @@ export async function fetchSeminarGroupFaces(sessionId: string): Promise<Seminar
   }))
 }
 
+/** The pinned card follows the live roster only for the seminar currently on screen. */
+export function briefCardUsesLiveRoster(cardSessionId: string, rosterSessionId: string): boolean {
+  const cardSession = cardSessionId.trim()
+  const rosterSession = rosterSessionId.trim()
+  return cardSession.length > 0 && rosterSession.length > 0 && cardSession === rosterSession
+}
+
 export function briefCardPeopleFromMembers(
   members: SeminarGroupMember[],
   labels: {
@@ -177,11 +184,7 @@ export function briefCardPeopleFromMembers(
     return left.name.localeCompare(right.name, 'zh-Hans-CN')
   })
   return sorted.map((member) => {
-    const roleKey: SeminarBriefRole = member.isLeader
-      ? 'leader'
-      : member.role === 'none'
-        ? 'observer'
-        : member.role
+    const roleKey: SeminarBriefRole = member.isLeader ? 'leader' : member.role
     const head = labels.roleLabel(roleKey)
     const role =
       member.pending && labels.pendingConsent

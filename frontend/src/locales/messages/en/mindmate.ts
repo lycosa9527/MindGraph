@@ -250,6 +250,7 @@ export default {
   'mindmate.shareSheet.cancel': 'Cancel share',
   'mindmate.shareSheet.download': 'Download image',
   'mindmate.shareSheet.heading': 'Collaborative seminar · highlight quotes',
+  'mindmate.shareSheet.headingDialogue': 'Collaborative seminar · conversation highlights',
   'mindmate.shareSheet.exportedAt': 'Exported at',
   'mindmate.shareSheet.members': 'Members',
   'mindmate.shareSheet.memberCount': '{n}',

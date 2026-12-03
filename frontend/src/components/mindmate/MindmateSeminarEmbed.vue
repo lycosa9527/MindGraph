@@ -80,21 +80,32 @@ let shellObserver: ResizeObserver | null = null
 
 const reading = computed(() => seminarDocViewerOpen.value)
 
-const docPaneMaxPx = computed(() =>
-  seminarDocPaneBudget(shellWidth.value || 0, {
+const docPaneMaxPx = computed(() => {
+  const shell = shellWidth.value
+  if (shell <= 0) {
+    return seminarDocPaneWidthPx.value
+  }
+  return seminarDocPaneBudget(shell, {
     drawerOpen: seminarTaskPaneOpen.value,
     reading: reading.value,
   })
-)
+})
 
 const docPaneWidthPx = computed(() => Math.min(seminarDocPaneWidthPx.value, docPaneMaxPx.value))
 
 const viewerStyle = computed(() => {
+  if (seminarDocFullscreen.value) {
+    return {}
+  }
   const width = docPaneWidthPx.value
+  // Preferred size only. A fixed width becomes min-content and shoves the rail off-screen.
   return {
-    width: `${width}px`,
+    flexGrow: 0,
+    flexShrink: 1,
+    flexBasis: `${width}px`,
     maxWidth: `${width}px`,
-    flex: `0 1 ${width}px`,
+    minWidth: '0',
+    width: 'auto',
   }
 })
 
@@ -143,13 +154,19 @@ const showDm = ref(false)
 
 function fitDocWidthForReading(): void {
   measureShell()
-  const available = Math.max(0, (shellWidth.value || window.innerWidth) - SEMINAR_TASK_RAIL_PX)
-  // First open only: reading-first split. Later widths come from user preference.
-  const ideal = Math.round(available * 0.58)
-  const maxWidth = seminarDocPaneBudget(shellWidth.value || window.innerWidth, {
+  const shell = shellWidth.value
+  if (shell <= 0) {
+    return
+  }
+  const maxWidth = seminarDocPaneBudget(shell, {
     drawerOpen: seminarTaskPaneOpen.value,
     reading: true,
   })
+  if (maxWidth <= 0) {
+    return
+  }
+  // First open only: reading-first split. Later widths come from user preference.
+  const ideal = Math.round((shell - SEMINAR_TASK_RAIL_PX) * 0.58)
   setSeminarDocPaneWidth(Math.min(maxWidth, Math.max(ideal, 520)), true)
 }
 
@@ -183,12 +200,16 @@ function onSplitPointerDown(event: PointerEvent): void {
   handle.setPointerCapture(event.pointerId)
   resizing.value = true
   const startX = event.clientX
-  const startWidth = seminarDocPaneWidthPx.value
+  const startWidth = docPaneWidthPx.value
   measureShell()
 
   const onMove = (ev: PointerEvent): void => {
+    const shell = shellWidth.value
+    if (shell <= 0) {
+      return
+    }
     const delta = startX - ev.clientX
-    const maxWidth = seminarDocPaneBudget(shellWidth.value || window.innerWidth, {
+    const maxWidth = seminarDocPaneBudget(shell, {
       drawerOpen: seminarTaskPaneOpen.value,
       reading: reading.value,
     })
@@ -232,7 +253,6 @@ onBeforeUnmount(() => {
     class="mindmate-seminar-embed flex flex-row flex-1 min-h-0 min-w-0 w-full overflow-hidden relative"
     :class="{
       'is-resizing': resizing,
-      'is-reading': seminarDocViewerOpen,
       'is-doc-fullscreen': seminarDocFullscreen,
     }"
   >
@@ -301,10 +321,6 @@ onBeforeUnmount(() => {
 
 .mindmate-seminar-embed.is-resizing * {
   cursor: col-resize !important;
-}
-
-.mindmate-seminar-embed.is-reading .mindmate-seminar-embed__main {
-  min-width: 280px;
 }
 
 .mindmate-seminar-embed :deep(.mm-task-pane) {
@@ -376,5 +392,6 @@ onBeforeUnmount(() => {
   overflow: hidden;
   min-width: 0;
   flex-shrink: 1;
+  background: #fff;
 }
 </style>

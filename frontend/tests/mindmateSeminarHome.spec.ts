@@ -13,9 +13,11 @@ import {
 import {
   parseSeminarBriefCard,
   parseSeminarSummaryCard,
+  patchSeminarBriefRows,
   seminarSummaryMessage,
 } from '@/utils/mindmateSeminarCards'
 import {
+  seminarBubblePlainText,
   seminarCiteMessageBlock,
   seminarMessageFileToken,
   splitSeminarMessageFiles,
@@ -222,6 +224,17 @@ describe('collectSeminarDiagramArtifacts', () => {
   })
 })
 
+describe('seminarBubblePlainText', () => {
+  it('keeps the diagram caption and drops the image marker', () => {
+    const content = [
+      '用双气泡对比两小儿',
+      '![用双气泡对比两小儿](/api/diagrams/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee/preview)',
+      '<!-- mg-diagram-id:aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee -->',
+    ].join('\n')
+    expect(seminarBubblePlainText(content)).toBe('用双气泡对比两小儿')
+  })
+})
+
 describe('splitSeminarMessageFiles', () => {
   it('lifts chat attachments out of the visible text', () => {
     const token = seminarMessageFileToken('11111111-1111-1111-1111-111111111111', '讲义].pdf')
@@ -316,6 +329,33 @@ describe('seminar cards', () => {
       ],
       resources: ['中小学课程思政评价指标研究综述.docx', '大中小学思政课一体化评价体系构建的导向'],
     })
+  })
+
+  it('writes a roster change onto the pinned brief even when the row has no server id', () => {
+    const opening = [
+      '[[seminar-brief]]',
+      '教研主题',
+      'Unit 5',
+      '',
+      '参与人员',
+      '跨校教研',
+      '1. 吴浪松（组长）',
+    ].join('\n')
+    const updated = [
+      '[[seminar-brief]]',
+      '教研主题',
+      'Unit 5',
+      '',
+      '参与人员',
+      '跨校教研',
+      '1. 吴浪松（组长）',
+      '2. 方健姣（观摩学习）',
+    ].join('\n')
+    const seeded = patchSeminarBriefRows([{ content: opening }], 12, updated)
+    expect(seeded?.[0]?.content).toContain('方健姣')
+    const matched = patchSeminarBriefRows([{ id: 12, content: opening }], 12, updated)
+    expect(matched?.[0]?.content).toContain('方健姣')
+    expect(patchSeminarBriefRows([{ id: 12, content: updated }], 12, updated)).toBeNull()
   })
 
   it('round-trips a summary card and ignores it as a brief', () => {

@@ -250,6 +250,7 @@ export default {
   'mindmate.shareSheet.cancel': 'ຍົກເລີກການແບ່ງປັນ',
   'mindmate.shareSheet.download': 'ດາວໂຫລດຮູບພາບ',
   'mindmate.shareSheet.heading': 'Collaborative seminar · chat record',
+  'mindmate.shareSheet.headingDialogue': 'Collaborative seminar · conversation highlights',
   'mindmate.shareSheet.exportedAt': 'ເວລາສົ່ງອອກ',
   'mindmate.shareSheet.members': 'ສະມາຊິກທີ່ເຂົ້າຮ່ວມ',
   'mindmate.shareSheet.memberCount': '{n}',

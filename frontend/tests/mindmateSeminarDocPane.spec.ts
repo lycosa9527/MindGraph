@@ -20,7 +20,14 @@ describe('seminarDocPaneBudget', () => {
     expect(open).toBeLessThan(closed)
   })
 
-  it('does not drop below the document minimum', () => {
-    expect(seminarDocPaneBudget(400, { drawerOpen: true, reading: true })).toBe(320)
+  it('shrinks the document below its ideal so the right rail stays on screen', () => {
+    const shell = 900
+    const room = shell - SEMINAR_CHAT_MIN_READING_PX - SEMINAR_TASK_RAIL_PX - SEMINAR_TASK_DRAWER_PX
+    expect(room).toBeLessThan(320)
+    expect(seminarDocPaneBudget(shell, { drawerOpen: true, reading: true })).toBe(room)
+  })
+
+  it('does not reserve a document wider than the shell', () => {
+    expect(seminarDocPaneBudget(400, { drawerOpen: true, reading: true })).toBe(0)
   })
 })

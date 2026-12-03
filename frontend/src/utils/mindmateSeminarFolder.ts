@@ -13,6 +13,12 @@ import {
   parseApiErrorDetail,
 } from '@/utils/apiClient'
 import {
+  type SeminarDiagramArtifact,
+  type SeminarDocumentArtifact,
+  type SeminarReplyArtifactPayload,
+  seminarTranscriptVisuals,
+} from '@/utils/mindmateSeminarArtifacts'
+import {
   parseSeminarBriefCard,
   parseSeminarSummaryCard,
   seminarBriefPlainText,
@@ -307,13 +313,24 @@ export function seminarArtifactFromPayload(raw: unknown): SeminarBackgroundFile 
   })
 }
 
+export interface SeminarReplyArtifactList {
+  items: SeminarBackgroundFile[]
+  diagrams: SeminarDiagramArtifact[]
+  documents: SeminarDocumentArtifact[]
+}
+
 export async function listSeminarReplyArtifacts(
   sessionId: string
-): Promise<SeminarBackgroundFile[]> {
-  const payload = await apiRequestJson<{ items: SeminarBackgroundFileRaw[] }>(
-    `/api/mindmate/seminar/${encodeURIComponent(sessionId)}/reply-artifacts`
-  )
-  return (payload.items || []).map(mapFile)
+): Promise<SeminarReplyArtifactList> {
+  const payload = await apiRequestJson<
+    SeminarReplyArtifactPayload & { items?: SeminarBackgroundFileRaw[] }
+  >(`/api/mindmate/seminar/${encodeURIComponent(sessionId)}/reply-artifacts`)
+  const visuals = seminarTranscriptVisuals(payload)
+  return {
+    items: (payload.items || []).map(mapFile),
+    diagrams: visuals.diagrams,
+    documents: visuals.documents,
+  }
 }
 
 export async function shelveSeminarItem(
@@ -479,10 +496,12 @@ export async function deleteSeminarBackgroundFile(
 async function fetchSeminarBackgroundBytes(
   sessionId: string,
   fileId: string,
-  kind: 'content' | 'download'
+  kind: 'content' | 'download',
+  signal?: AbortSignal
 ): Promise<Blob> {
   const response = await apiGet(
-    `/api/mindmate/seminar/background-files/${encodeURIComponent(fileId)}/${kind}?session_id=${encodeURIComponent(sessionId)}`
+    `/api/mindmate/seminar/background-files/${encodeURIComponent(fileId)}/${kind}?session_id=${encodeURIComponent(sessionId)}`,
+    signal ? { signal } : {}
   )
   if (!response.ok) {
     throw new Error(kind)
@@ -490,8 +509,12 @@ async function fetchSeminarBackgroundBytes(
   return response.blob()
 }
 
-export async function fetchSeminarBackgroundBlob(sessionId: string, fileId: string): Promise<Blob> {
-  return fetchSeminarBackgroundBytes(sessionId, fileId, 'content')
+export async function fetchSeminarBackgroundBlob(
+  sessionId: string,
+  fileId: string,
+  signal?: AbortSignal
+): Promise<Blob> {
+  return fetchSeminarBackgroundBytes(sessionId, fileId, 'content', signal)
 }
 
 export async function downloadSeminarBackgroundFile(
@@ -526,13 +549,6 @@ export function seminarFilePreviewMode(
     return 'pdf'
   }
   if (
-    type.startsWith('text/') ||
-    type === 'application/json' ||
-    ['txt', 'md', 'markdown', 'csv', 'json', 'log'].includes(ext)
-  ) {
-    return 'text'
-  }
-  if (
     OFFICE_EXTS.has(ext) ||
     type.includes('officedocument') ||
     type.includes('msword') ||
@@ -540,6 +556,13 @@ export function seminarFilePreviewMode(
     type.includes('ms-excel')
   ) {
     return 'office'
+  }
+  if (
+    type.startsWith('text/') ||
+    type === 'application/json' ||
+    ['txt', 'md', 'markdown', 'csv', 'json', 'log'].includes(ext)
+  ) {
+    return 'text'
   }
   return 'unsupported'
 }
@@ -560,10 +583,12 @@ export function seminarPreviewFromResponse(
 
 export async function fetchSeminarBackgroundPreview(
   sessionId: string,
-  fileId: string
+  fileId: string,
+  signal?: AbortSignal
 ): Promise<SeminarPreviewPayload> {
   const response = await apiGet(
-    `/api/mindmate/seminar/background-files/${encodeURIComponent(fileId)}/preview?session_id=${encodeURIComponent(sessionId)}`
+    `/api/mindmate/seminar/background-files/${encodeURIComponent(fileId)}/preview?session_id=${encodeURIComponent(sessionId)}`,
+    signal ? { signal } : {}
   )
   if (!response.ok) {
     const payload = await response.json().catch(() => null)

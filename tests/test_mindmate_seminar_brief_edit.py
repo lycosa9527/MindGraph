@@ -1,11 +1,15 @@
 """Pinned seminar brief rewrite: goals and materials can change after start."""
 
+from datetime import UTC, datetime
+
+from models.domain.mindmate_seminar import MindmateSeminarMember
 from services.features.mindmate_seminar.brief_edit import (
     brief_visibility_lines,
     format_brief_roster_line,
     normalize_brief_lines,
     rewrite_seminar_brief_text,
 )
+from services.features.mindmate_seminar.member_record import roster_seat_needs_brief_sync
 
 
 _SEED = """[[seminar-brief]]
@@ -94,6 +98,32 @@ def test_rewrite_replaces_people_and_keeps_goals() -> None:
     assert "王雅萱" not in text
     assert "董长华" not in text
     assert "资源准备\n1. 框架.pdf" in text
+
+
+def _seat(*, accepted: bool = True, left: bool = False, role: str = "observer") -> MindmateSeminarMember:
+    return MindmateSeminarMember(
+        session_id="sess",
+        user_id=2,
+        joined_at=datetime.now(tz=UTC),
+        seminar_role=role,
+        accepted=accepted,
+        invited=True,
+        left_at=datetime.now(tz=UTC) if left else None,
+    )
+
+
+def test_repeat_join_leaves_the_pinned_brief_alone() -> None:
+    """A reconnect that does not change the seat must not rewrite 教研信息."""
+    assert roster_seat_needs_brief_sync(_seat(), is_owner=False) is False
+    assert roster_seat_needs_brief_sync(_seat(role="leader"), is_owner=True) is False
+
+
+def test_join_rewrites_the_brief_when_the_seat_changes() -> None:
+    """A new seat, a return, a consent flip, or a missing leader updates the card."""
+    assert roster_seat_needs_brief_sync(None, is_owner=False) is True
+    assert roster_seat_needs_brief_sync(_seat(left=True), is_owner=False) is True
+    assert roster_seat_needs_brief_sync(_seat(accepted=False), is_owner=False) is True
+    assert roster_seat_needs_brief_sync(_seat(role="observer"), is_owner=True) is True
 
 
 def test_format_brief_roster_line_marks_pending_consent() -> None:

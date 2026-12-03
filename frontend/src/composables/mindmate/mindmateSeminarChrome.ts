@@ -11,6 +11,10 @@ import {
 } from '@/composables/mindmate/seminarHighlightStore'
 import type { MindmateSeminarMessage } from '@/composables/mindmate/useMindmateSeminar'
 import { pinSeminarRoster } from '@/composables/mindmate/useMindmateSeminarFaces'
+import type {
+  SeminarDiagramArtifact,
+  SeminarDocumentArtifact,
+} from '@/utils/mindmateSeminarArtifacts'
 import type { SeminarFace } from '@/utils/mindmateSeminarFaces'
 import {
   type SeminarBackgroundFile,
@@ -21,10 +25,8 @@ export type { SeminarHighlight } from '@/utils/mindmateSeminarHighlights'
 export {
   addSeminarHighlight,
   applyRemoteSeminarHighlight,
-  dropSeminarHighlight,
   removeSeminarHighlight,
   seminarHighlights,
-  upsertSeminarHighlight,
 } from '@/composables/mindmate/seminarHighlightStore'
 
 export type SeminarTaskPaneTab = 'members' | 'files' | 'artifacts' | 'highlights'
@@ -54,6 +56,10 @@ export const seminarFolderReloadToken = ref(0)
 export const seminarLiveMessages: Ref<MindmateSeminarMessage[]> = ref([])
 /** Word files archived from MindMate replies. Shared by the artifacts pane. */
 export const seminarServerArtifacts: Ref<SeminarBackgroundFile[]> = ref([])
+/** Diagrams found in the full stored transcript, including lines outside the live page. */
+export const seminarTranscriptDiagrams: Ref<SeminarDiagramArtifact[]> = ref([])
+/** Document links found in the full stored transcript. */
+export const seminarTranscriptDocuments: Ref<SeminarDocumentArtifact[]> = ref([])
 /** Office file whose LibreOffice preview is in flight. Drives the convert-button ring. */
 export const seminarOfficePreviewFileId = ref<string | null>(null)
 /** True after the current room's artifact list has loaded. */
@@ -387,14 +393,21 @@ export function clampSeminarDocPaneWidth(width: number): number {
   return Math.min(DOC_PANE_MAX, Math.max(DOC_PANE_MIN, Math.round(width)))
 }
 
-/** Max document-pane width that still leaves chat + rail (+ open drawer) on screen. */
+/**
+ * Max document-pane width that still leaves chat + the right rail (+ open drawer) on screen.
+ * The rail stays even when that forces the document narrower than its ideal minimum.
+ */
 export function seminarDocPaneBudget(
   shellWidth: number,
   options: { drawerOpen: boolean; reading: boolean }
 ): number {
   const chatMin = options.reading ? SEMINAR_CHAT_MIN_READING_PX : SEMINAR_CHAT_MIN_DEFAULT_PX
   const drawer = options.drawerOpen ? SEMINAR_TASK_DRAWER_PX : 0
-  return Math.max(DOC_PANE_MIN, Math.round(shellWidth - chatMin - SEMINAR_TASK_RAIL_PX - drawer))
+  const room = Math.round(shellWidth - chatMin - SEMINAR_TASK_RAIL_PX - drawer)
+  if (room >= DOC_PANE_MIN) {
+    return Math.min(DOC_PANE_MAX, room)
+  }
+  return Math.max(0, room)
 }
 
 export function setSeminarDocPaneWidth(width: number, remember = true): void {
@@ -428,11 +441,13 @@ export async function loadSeminarServerArtifacts(sessionId: string): Promise<voi
     return
   }
   try {
-    const rows = await listSeminarReplyArtifacts(id)
+    const listed = await listSeminarReplyArtifacts(id)
     if (token !== artifactLoadToken) {
       return
     }
-    replaceSeminarServerArtifacts(rows)
+    replaceSeminarServerArtifacts(listed.items)
+    seminarTranscriptDiagrams.value = listed.diagrams
+    seminarTranscriptDocuments.value = listed.documents
     seminarArtifactsReady.value = true
   } catch {
     if (token === artifactLoadToken) {
@@ -452,6 +467,8 @@ export function dropSeminarServerArtifact(fileId: string): void {
 
 export function clearSeminarServerArtifacts(): void {
   seminarServerArtifacts.value = []
+  seminarTranscriptDiagrams.value = []
+  seminarTranscriptDocuments.value = []
   seminarArtifactsReady.value = false
 }
 

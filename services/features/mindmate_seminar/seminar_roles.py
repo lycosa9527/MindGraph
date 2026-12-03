@@ -28,8 +28,6 @@ SEMINAR_ROLES = frozenset(
     }
 )
 
-# Roles a leader may assign without transferring leadership.
-ASSIGNABLE_SEMINAR_ROLES = frozenset(SEMINAR_ROLES - {SEMINAR_ROLE_LEADER, SEMINAR_ROLE_UNASSIGNED})
 # Leader may also assign leader (transfers the role). Unassigned is not a seat they pick.
 LEADER_ASSIGNABLE_SEMINAR_ROLES = frozenset(SEMINAR_ROLES - {SEMINAR_ROLE_UNASSIGNED})
 
@@ -65,6 +63,24 @@ def normalize_seminar_role(raw: str | None, *, default: str = SEMINAR_ROLE_OBSER
     if is_custom_seminar_role(role):
         return role
     return default
+
+
+def effective_seminar_role(role: str | None, *, invited: bool) -> str:
+    """Role the roster and the read-only check share.
+
+    Joining with the room code stores ``none`` and the member list labels that
+    seat 观摩学习. An open-school walk-in keeps ``none`` because ``invited`` is
+    false and that row does not close the room.
+    """
+    normalized = normalize_seminar_role(role, default=SEMINAR_ROLE_UNASSIGNED)
+    if invited and normalized == SEMINAR_ROLE_UNASSIGNED:
+        return SEMINAR_ROLE_OBSERVER
+    return normalized
+
+
+def seminar_role_is_readonly(role: str | None, *, invited: bool) -> bool:
+    """True when this seat is 观摩学习 and must not send."""
+    return effective_seminar_role(role, invited=invited) == SEMINAR_ROLE_OBSERVER
 
 
 def resolve_seminar_leader_id(

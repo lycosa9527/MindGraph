@@ -11,6 +11,8 @@ import { fileURLToPath } from 'url'
 import { VitePWA } from 'vite-plugin-pwa'
 import { visualizer } from 'rollup-plugin-visualizer'
 
+import { pdfjsStaticAssetsPlugin } from './vite/pdfjsStaticAssetsPlugin'
+
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
 /** True when the project lives on a Windows drive mounted into WSL (`/mnt/c`, …). */
@@ -300,6 +302,7 @@ export default defineConfig({
   },
   plugins: [
     tcplayerIndirectEvalPlugin(),
+    pdfjsStaticAssetsPlugin(),
     wslSafeEmptyOutDirPlugin(__dirname, buildOutDir),
     denyStaticTrainingRolesPlugin(),
     devCspConnectSrcPlugin(backendOrigin),
@@ -362,7 +365,7 @@ export default defineConfig({
       workbox: {
         globPatterns: isPwaDev ? [] : PWA_PRECACHE_GLOB_PATTERNS,
         // Sidebar quote pools are fetched on demand after login (locale-specific).
-        globIgnores: ['**/sidebar-quotes-*', '**/training/roles/**', '**/stats.html'],
+        globIgnores: ['**/sidebar-quotes-*', '**/training/roles/**', '**/stats.html', '**/pdfjs/**'],
         // Plugin default is index.html, which calls createHandlerBoundToURL and
         // throws non-precached-url because the shell is not precached. Client
         // routes stay on the network so FastAPI can stamp a fresh CSP nonce.

@@ -7,6 +7,7 @@ import { apiRequestJson } from '@/utils/apiClient'
 import { formatInBeijing } from '@/utils/beijingClock'
 import type { SeminarBriefRole } from '@/utils/mindmateSeminarBrief'
 import {
+  SEMINAR_SUMMARY_MARKER,
   type SeminarMinutesGoal,
   type SeminarMinutesGoalStatus,
   type SeminarMinutesSpeaker,
@@ -324,7 +325,18 @@ export async function requestSeminarMinutesDraft(
 
 const DRAFT_PREFIX = 'mindmate.seminar.minutesDraft.'
 
-export function loadMinutesDraft(sessionId: string): SeminarSummaryCardModel | null {
+function minutesDraftUrl(sessionId: string): string {
+  return `/api/mindmate/seminar/${encodeURIComponent(sessionId.trim())}/minutes-draft`
+}
+
+function parseStoredDraft(raw: unknown): SeminarSummaryCardModel | null {
+  if (!raw || typeof raw !== 'object') {
+    return null
+  }
+  return parseSeminarSummaryCard(`${SEMINAR_SUMMARY_MARKER}\n${JSON.stringify(raw)}`)
+}
+
+function readLocalMinutesDraft(sessionId: string): SeminarSummaryCardModel | null {
   if (!sessionId || typeof localStorage === 'undefined') {
     return null
   }
@@ -333,25 +345,106 @@ export function loadMinutesDraft(sessionId: string): SeminarSummaryCardModel | n
     if (!raw) {
       return null
     }
-    return parseSeminarSummaryCard(`[[seminar-summary]]\n${raw}`)
+    return parseSeminarSummaryCard(`${SEMINAR_SUMMARY_MARKER}\n${raw}`)
   } catch {
     return null
   }
 }
 
-export function saveMinutesDraft(sessionId: string, model: SeminarSummaryCardModel): void {
+function writeLocalMinutesDraft(sessionId: string, model: SeminarSummaryCardModel): void {
   if (!sessionId || typeof localStorage === 'undefined') {
     return
   }
-  const stored = { ...model, structured: true }
-  localStorage.setItem(`${DRAFT_PREFIX}${sessionId}`, JSON.stringify(stored))
+  try {
+    const stored = JSON.stringify({ ...model, structured: true })
+    localStorage.setItem(`${DRAFT_PREFIX}${sessionId}`, stored)
+  } catch {
+    /* private mode / quota */
+  }
 }
 
-export function clearMinutesDraft(sessionId: string): void {
+function dropLocalMinutesDraft(sessionId: string): void {
   if (!sessionId || typeof localStorage === 'undefined') {
     return
   }
-  localStorage.removeItem(`${DRAFT_PREFIX}${sessionId}`)
+  try {
+    localStorage.removeItem(`${DRAFT_PREFIX}${sessionId}`)
+  } catch {
+    /* private mode */
+  }
+}
+
+async function putMinutesDraft(
+  sessionId: string,
+  model: SeminarSummaryCardModel
+): Promise<SeminarSummaryCardModel | null> {
+  const payload = await apiRequestJson<{ draft?: unknown }>(minutesDraftUrl(sessionId), {
+    method: 'PUT',
+    body: JSON.stringify({ ...model, structured: true }),
+  })
+  return parseStoredDraft(payload.draft) ?? { ...model, structured: true }
+}
+
+/** The kept card from Postgres. A browser copy is uploaded once, then removed. */
+export async function loadMinutesDraft(sessionId: string): Promise<SeminarSummaryCardModel | null> {
+  const id = sessionId.trim()
+  if (!id) {
+    return null
+  }
+  const local = readLocalMinutesDraft(id)
+  try {
+    const payload = await apiRequestJson<{ draft?: unknown }>(minutesDraftUrl(id))
+    const remote = parseStoredDraft(payload.draft)
+    if (remote) {
+      dropLocalMinutesDraft(id)
+      return remote
+    }
+  } catch {
+    return local
+  }
+  if (!local) {
+    dropLocalMinutesDraft(id)
+    return null
+  }
+  try {
+    const saved = await putMinutesDraft(id, local)
+    dropLocalMinutesDraft(id)
+    return saved
+  } catch {
+    return local
+  }
+}
+
+/** Write the kept card to Postgres. The browser copy remains only when that write fails. */
+export async function saveMinutesDraft(
+  sessionId: string,
+  model: SeminarSummaryCardModel
+): Promise<boolean> {
+  const id = sessionId.trim()
+  if (!id) {
+    return false
+  }
+  try {
+    await putMinutesDraft(id, model)
+    dropLocalMinutesDraft(id)
+    return true
+  } catch {
+    writeLocalMinutesDraft(id, model)
+    return false
+  }
+}
+
+export async function clearMinutesDraft(sessionId: string): Promise<void> {
+  const id = sessionId.trim()
+  if (!id) {
+    return
+  }
+  dropLocalMinutesDraft(id)
+  try {
+    await apiRequestJson(minutesDraftUrl(id), { method: 'DELETE' })
+  } catch {
+    /* The next open loads the server card again if the delete did not land. */
+  }
 }
 
 export function fallbackMinutes(

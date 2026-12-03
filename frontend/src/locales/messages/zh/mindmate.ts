@@ -257,6 +257,7 @@ export default {
   'mindmate.shareSheet.cancel': '取消分享',
   'mindmate.shareSheet.download': '下载图片',
   'mindmate.shareSheet.heading': '协同教研 · 群聊精华语录',
+  'mindmate.shareSheet.headingDialogue': '协同教研 · 对话精华语录',
   'mindmate.shareSheet.exportedAt': '导出时间',
   'mindmate.shareSheet.members': '参与成员',
   'mindmate.shareSheet.memberCount': '{n}人',

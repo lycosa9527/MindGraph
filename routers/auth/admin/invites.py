@@ -27,6 +27,7 @@ try:
 except ImportError:
     TokenUsage = None
 
+from services.auth.org_mindmate_avatar_cos import mindmate_avatar_url_for_client
 from services.utils.error_types import DATABASE_ERRORS
 from utils.auth.admin_panel_permissions import CAP_TAB_INVITES_VIEW
 from utils.auth.admin_scope import AdminScope, invite_org_filter, mobile_created_orgs_filter
@@ -170,7 +171,7 @@ def mobile_organization_public_fields(
         "display_name": _public_optional(display_name),
         "mindmate_agent_name": _public_optional(mindmate_agent_name),
         "mindmate_agent_alias": _public_optional(mindmate_agent_alias),
-        "mindmate_agent_avatar_url": _public_optional(mindmate_agent_avatar_url),
+        "mindmate_agent_avatar_url": mindmate_avatar_url_for_client(mindmate_agent_avatar_url),
     }
 
 

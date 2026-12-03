@@ -250,6 +250,7 @@ export default {
   'mindmate.shareSheet.cancel': 'Hủy chia sẻ',
   'mindmate.shareSheet.download': 'Tải hình ảnh',
   'mindmate.shareSheet.heading': 'Collaborative seminar · chat record',
+  'mindmate.shareSheet.headingDialogue': 'Collaborative seminar · conversation highlights',
   'mindmate.shareSheet.exportedAt': 'Thời gian xuất khẩu',
   'mindmate.shareSheet.members': 'Thành viên tham gia',
   'mindmate.shareSheet.memberCount': '{n}',

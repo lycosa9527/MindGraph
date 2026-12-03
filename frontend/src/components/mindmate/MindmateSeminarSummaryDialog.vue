@@ -12,7 +12,7 @@ import { Check, Clock, List, SquareCheck, Star } from '@lucide/vue'
 import { useLanguage, useNotifications } from '@/composables'
 import type { SeminarHighlight } from '@/composables/mindmate/mindmateSeminarChrome'
 import type { MindmateSeminarMessage } from '@/composables/mindmate/useMindmateSeminar'
-import { type SeminarBriefRole, isSeminarBuiltinRole } from '@/utils/mindmateSeminarBrief'
+import { type SeminarBriefRole, seminarBriefRoleLabel } from '@/utils/mindmateSeminarBrief'
 import {
   type SeminarSummaryCardModel,
   emptySeminarSummary,
@@ -79,6 +79,7 @@ const errorText = ref('')
 const draft = ref<SeminarSummaryCardModel | null>(null)
 let abort: AbortController | null = null
 let suppressSave = false
+let minutesDraftLoad = 0
 
 const sources = computed<MinutesSource[]>(() =>
   props.messages
@@ -148,15 +149,13 @@ const scopeChoices: Array<{
 ]
 
 function roleLabel(role: SeminarBriefRole): string {
-  if (role === 'none' || isSeminarBuiltinRole(role)) {
-    return t(`mindmate.home.brief.role.${role === 'none' ? 'observer' : role}`)
-  }
-  return role
+  return seminarBriefRoleLabel(role, (key) => t(key))
 }
 
 watch(
   () => props.open,
   (open) => {
+    const loadId = ++minutesDraftLoad
     if (!open) {
       abort?.abort()
       return
@@ -169,8 +168,21 @@ watch(
     picked.value = next
     errorText.value = ''
     working.value = false
-    draft.value = props.preselectKeys.length > 0 ? null : loadMinutesDraft(props.sessionId)
-    step.value = draft.value ? 'preview' : 'pick'
+    draft.value = null
+    step.value = 'pick'
+    if (props.preselectKeys.length > 0) {
+      return
+    }
+    void loadMinutesDraft(props.sessionId).then((saved) => {
+      if (loadId !== minutesDraftLoad || !props.open || draft.value || step.value !== 'pick') {
+        return
+      }
+      if (!saved) {
+        return
+      }
+      draft.value = saved
+      step.value = 'preview'
+    })
   }
 )
 
@@ -183,6 +195,7 @@ function setMode(next: SeminarMinutesScope): void {
 }
 
 async function generate(): Promise<void> {
+  minutesDraftLoad += 1
   if (working.value) {
     return
   }
@@ -279,9 +292,13 @@ function onEdit(model: SeminarSummaryCardModel): void {
   draft.value = model
 }
 
-function keep(): void {
+async function keep(): Promise<void> {
   if (draft.value && seminarSummaryHasContent(draft.value)) {
-    saveMinutesDraft(props.sessionId, draft.value)
+    const saved = await saveMinutesDraft(props.sessionId, draft.value)
+    if (!saved) {
+      errorText.value = t('mindmate.summary.failed')
+      return
+    }
     notify.successKey('mindmate.summary.kept')
   }
   suppressSave = true
@@ -294,7 +311,7 @@ function send(): void {
     return
   }
   suppressSave = true
-  clearMinutesDraft(props.sessionId)
+  void clearMinutesDraft(props.sessionId)
   emit('send', {
     content: seminarMinutesMessage({
       ...model,
@@ -307,7 +324,7 @@ function send(): void {
 
 function closeDialog(): void {
   if (!suppressSave && draft.value && seminarSummaryHasContent(draft.value)) {
-    saveMinutesDraft(props.sessionId, draft.value)
+    void saveMinutesDraft(props.sessionId, draft.value)
   }
   suppressSave = false
   emit('close')

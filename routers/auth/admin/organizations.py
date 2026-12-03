@@ -683,10 +683,7 @@ async def upload_organization_mindmate_avatar_admin(
         await org_cache.recover_after_failed_write_through(org, old_code, old_invite)
 
     logger.info("Admin %s uploaded MindMate avatar for org_id=%s", current_user.phone, org_id)
-    return {
-        "mindmate_agent_avatar_url": avatar_url,
-        **mindmate_branding_list_fields(org),
-    }
+    return mindmate_branding_list_fields(org)
 
 
 @router.post("/admin/organizations/{org_id}/refresh-invitation-code")

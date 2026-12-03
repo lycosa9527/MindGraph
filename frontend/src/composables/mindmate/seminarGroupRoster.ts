@@ -75,6 +75,11 @@ export async function loadSeminarGroupRoster(
     return null
   }
   const token = ++loadToken
+  if (seminarGroupSessionId.value !== trimmed) {
+    seminarGroupMembers.value = []
+    seminarGroupOwnerUserId.value = 0
+    seminarGroupLeaderUserId.value = 0
+  }
   seminarGroupSessionId.value = trimmed
   const group = await fetchSeminarGroup(trimmed)
   if (token !== loadToken) {

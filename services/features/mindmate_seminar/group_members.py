@@ -23,13 +23,16 @@ from sqlalchemy.sql import Select
 
 from models.domain.auth import Organization, User
 from models.domain.mindmate_seminar import MindmateSeminarMember, MindmateSeminarSession
+from services.features.mindmate_seminar.brief_edit import sync_seminar_brief_people
 from services.features.mindmate_seminar.config import MINDMATE_COLLAB_MAX_PARTICIPANTS
 from services.features.mindmate_seminar.seminar_roles import (
     SEMINAR_ROLE_LEADER,
     SEMINAR_ROLE_OBSERVER,
     SEMINAR_ROLE_UNASSIGNED,
+    effective_seminar_role,
     normalize_seminar_role,
     resolve_seminar_leader_id,
+    seminar_role_is_readonly,
 )
 from services.online_collab.lifecycle.online_collab_visibility_helpers import (
     ONLINE_COLLAB_VISIBILITY_NETWORK,
@@ -180,36 +183,42 @@ async def user_is_accepted_member(session_id: str, user_id: int) -> bool:
     return accepted is True
 
 
-async def member_seminar_role(session_id: str, user_id: int) -> str | None:
-    """Return the stored seminar role, or None when this user has no seat."""
+async def user_observes_seminar(session_id: str, user_id: int) -> bool:
+    """True when this seat is 观摩学习 and must stay read-only.
+
+    A room-code joiner may still be stored as ``none``. The roster already
+    labels that invited seat 观摩学习, so the send check follows the label.
+    """
     async with system_rls_session() as db:
-        role = (
+        row = (
             await db.execute(
-                select(MindmateSeminarMember.seminar_role).where(
+                select(MindmateSeminarMember.seminar_role, MindmateSeminarMember.invited).where(
                     MindmateSeminarMember.session_id == session_id,
                     MindmateSeminarMember.user_id == user_id,
                 )
             )
-        ).scalar_one_or_none()
-    if role is None:
-        return None
-    return str(role).strip()
-
-
-async def user_observes_seminar(session_id: str, user_id: int) -> bool:
-    """True when this seat is 观摩学习 and must stay read-only."""
-    return await member_seminar_role(session_id, user_id) == SEMINAR_ROLE_OBSERVER
+        ).one_or_none()
+    if row is None:
+        return False
+    role, invited = row
+    return seminar_role_is_readonly(None if role is None else str(role), invited=bool(invited))
 
 
 async def list_group_member_roles(session_id: str) -> dict[int, str]:
     """Return seminar_role keyed by user id for invited members."""
     async with system_rls_session() as db:
         rows = await db.execute(
-            select(MindmateSeminarMember.user_id, MindmateSeminarMember.seminar_role).where(
-                MindmateSeminarMember.session_id == session_id
-            )
+            select(
+                MindmateSeminarMember.user_id,
+                MindmateSeminarMember.seminar_role,
+                MindmateSeminarMember.invited,
+            ).where(MindmateSeminarMember.session_id == session_id)
         )
-        return {int(user_id): normalize_seminar_role(role) for user_id, role in rows.all()}
+        roles: dict[int, str] = {}
+        for user_id, role, invited in rows.all():
+            stored = None if role is None else str(role)
+            roles[int(user_id)] = effective_seminar_role(stored, invited=bool(invited))
+        return roles
 
 
 async def seed_closed_group(
@@ -262,6 +271,7 @@ async def seed_closed_group(
                 continue
             current.seminar_role = role
         await db.commit()
+    await sync_seminar_brief_people(session_id)
     logger.info(
         "[MindmateSeminar] seeded members session=%s owner=%s invited=%s",
         session_id,
@@ -269,6 +279,14 @@ async def seed_closed_group(
         len(inserted),
     )
     return inserted
+
+
+def _promote_invite_code_observer(row: MindmateSeminarMember) -> bool:
+    """Room-code seats are 观摩学习. A stored ``none`` does not enforce that."""
+    if (row.seminar_role or "").strip() != SEMINAR_ROLE_UNASSIGNED:
+        return False
+    row.seminar_role = SEMINAR_ROLE_OBSERVER
+    return True
 
 
 async def enroll_member_via_invite_code(session_id: str, user_id: int) -> str:
@@ -282,6 +300,8 @@ async def enroll_member_via_invite_code(session_id: str, user_id: int) -> str:
     target = int(user_id)
     if target <= 0:
         return "pending"
+    outcome = "pending"
+    changed = False
     async with system_rls_session() as db:
         rows = (
             (await db.execute(select(MindmateSeminarMember).where(MindmateSeminarMember.session_id == session_id)))
@@ -291,40 +311,55 @@ async def enroll_member_via_invite_code(session_id: str, user_id: int) -> str:
         by_user = {int(row.user_id): row for row in rows}
         current = by_user.get(target)
         if current is not None:
+            promoted = _promote_invite_code_observer(current)
             if current.accepted and current.invited:
-                return "accepted"
-            if current.invited and not current.accepted:
-                return "pending"
-            current.invited = True
-            current.accepted = True
-            current.left_at = None
-            await db.commit()
-            logger.info(
-                "[MindmateSeminar] invite-code activated existing seat session=%s user=%s",
-                session_id,
-                target,
-            )
-            return "accepted"
-        invited_count = sum(1 for row in rows if row.invited)
-        if invited_count >= MINDMATE_COLLAB_MAX_PARTICIPANTS:
-            return "full"
-        db.add(
-            MindmateSeminarMember(
-                session_id=session_id,
-                user_id=target,
-                joined_at=datetime.now(tz=UTC),
-                seminar_role=SEMINAR_ROLE_UNASSIGNED,
-                accepted=True,
-                invited=True,
-            )
-        )
-        await db.commit()
-    logger.info(
-        "[MindmateSeminar] invite-code enrolled session=%s user=%s",
-        session_id,
-        target,
-    )
-    return "accepted"
+                if promoted:
+                    await db.commit()
+                    changed = True
+                outcome = "accepted"
+            elif current.invited and not current.accepted:
+                if promoted:
+                    await db.commit()
+                    changed = True
+                outcome = "pending"
+            else:
+                current.invited = True
+                current.accepted = True
+                current.left_at = None
+                await db.commit()
+                changed = True
+                outcome = "accepted"
+                logger.info(
+                    "[MindmateSeminar] invite-code activated existing seat session=%s user=%s",
+                    session_id,
+                    target,
+                )
+        else:
+            invited_count = sum(1 for row in rows if row.invited)
+            if invited_count >= MINDMATE_COLLAB_MAX_PARTICIPANTS:
+                outcome = "full"
+            else:
+                db.add(
+                    MindmateSeminarMember(
+                        session_id=session_id,
+                        user_id=target,
+                        joined_at=datetime.now(tz=UTC),
+                        seminar_role=SEMINAR_ROLE_OBSERVER,
+                        accepted=True,
+                        invited=True,
+                    )
+                )
+                await db.commit()
+                changed = True
+                outcome = "accepted"
+                logger.info(
+                    "[MindmateSeminar] invite-code enrolled session=%s user=%s",
+                    session_id,
+                    target,
+                )
+    if changed:
+        await sync_seminar_brief_people(session_id)
+    return outcome
 
 
 async def repair_seminar_leader_roles(session_id: str, owner_user_id: int) -> int:
@@ -332,6 +367,8 @@ async def repair_seminar_leader_roles(session_id: str, owner_user_id: int) -> in
 
     Does not insert rows into an empty (open) group.
     """
+    changed = False
+    leader_id = int(owner_user_id)
     async with system_rls_session() as db:
         rows = (
             (await db.execute(select(MindmateSeminarMember).where(MindmateSeminarMember.session_id == session_id)))
@@ -339,10 +376,9 @@ async def repair_seminar_leader_roles(session_id: str, owner_user_id: int) -> in
             .all()
         )
         if not rows:
-            return int(owner_user_id)
+            return leader_id
         roles = {int(row.user_id): normalize_seminar_role(row.seminar_role) for row in rows}
         leader_id = resolve_seminar_leader_id(roles, owner_user_id)
-        changed = False
         for row in rows:
             user_id = int(row.user_id)
             if user_id == leader_id:
@@ -365,7 +401,9 @@ async def repair_seminar_leader_roles(session_id: str, owner_user_id: int) -> in
             changed = True
         if changed:
             await db.commit()
-        return int(leader_id)
+    if changed:
+        await sync_seminar_brief_people(session_id)
+    return int(leader_id)
 
 
 async def _invite_existing_members(db: AsyncSession, session_id: str) -> None:

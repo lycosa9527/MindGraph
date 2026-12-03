@@ -101,16 +101,26 @@ def put_seminar_bytes_sync(
 
 
 def read_seminar_bytes_sync(storage_key: str, *, max_bytes: int) -> Optional[bytes]:
-    """Read one seminar object from COS. None when COS is off or the object is missing."""
+    """Read one complete seminar object from COS.
+
+    None when COS is off, the object is missing, or it is larger than
+    ``max_bytes``. A ranged prefix is not the stored file, so MindMate must
+    not upload one to Dify. Preview PDFs use ``pull_preview_pdf_sync``.
+    """
     logical = _cos_logical_key(storage_key)
     if logical is None or not cos_seminar_enabled():
         return None
-    return get_object_bytes(
+    data = get_object_bytes(
         full_seminar_cos_key(logical),
         max_retries=1,
         log_prefix=_LOG,
-        max_bytes=max_bytes,
     )
+    if not data:
+        return None
+    if len(data) > max_bytes:
+        logger.warning("%s object larger than cap key=%s bytes=%s", _LOG, logical, len(data))
+        return None
+    return data
 
 
 def mirror_local_seminar_file_sync(

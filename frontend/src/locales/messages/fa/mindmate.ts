@@ -250,6 +250,7 @@ export default {
   'mindmate.shareSheet.cancel': 'لغو اشتراک گذاری',
   'mindmate.shareSheet.download': 'دانلود تصاویر',
   'mindmate.shareSheet.heading': 'Collaborative seminar · chat record',
+  'mindmate.shareSheet.headingDialogue': 'Collaborative seminar · conversation highlights',
   'mindmate.shareSheet.exportedAt': 'زمان صادرات',
   'mindmate.shareSheet.members': 'اعضای شرکت کننده',
   'mindmate.shareSheet.memberCount': '{n}',

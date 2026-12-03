@@ -3,11 +3,26 @@
  */
 import { apiRequestJson } from '@/utils/apiClient'
 
-/** Matches the seminar chat cap so a teaching-design reply is not cut mid-sentence. */
-export const MAX_SEMINAR_HIGHLIGHT_TEXT = 65536
+/** A whole MindMate reply, including a long teaching design. */
+export const MAX_SEMINAR_HIGHLIGHT_TEXT = 400_000
 
-/** Earlier pins were stored only up to this many characters. */
+/** A pin at least this long that opens the live reply was cut, not chosen. */
 const TRUNCATED_HIGHLIGHT_CHARS = 16000
+/** Earlier whole-reply pins ended on one of these lengths. */
+const CUT_HIGHLIGHT_CAPS = [16000, 65536]
+
+/** True when incoming continues a reply that was stored up to an old cap. */
+export function extendsCutHighlight(stored: string, incoming: string): boolean {
+  const previous = stored.trim()
+  const next = incoming.trim()
+  if (!CUT_HIGHLIGHT_CAPS.includes(previous.length) || next.length <= previous.length) {
+    return false
+  }
+  if (next.startsWith(previous)) {
+    return true
+  }
+  return next.replace(/\s+/g, '').startsWith(previous.replace(/\s+/g, ''))
+}
 
 /**
  * Expand uses the live bubble when a pin was cut at the old length cap.
@@ -77,23 +92,6 @@ export function mapSeminarHighlight(raw: SeminarHighlightRaw): SeminarHighlight 
 
 export function highlightDedupeKey(item: Pick<SeminarHighlight, 'messageId' | 'text'>): string {
   return `${item.messageId ?? ''}|${item.text}`
-}
-
-export function mergeSeminarHighlights(
-  primary: SeminarHighlight[],
-  extra: SeminarHighlight[]
-): SeminarHighlight[] {
-  const seenIds = new Set(primary.map((item) => item.id))
-  const seenKeys = new Set(primary.map(highlightDedupeKey))
-  const added = extra.filter((item) => {
-    if (seenIds.has(item.id) || seenKeys.has(highlightDedupeKey(item))) {
-      return false
-    }
-    seenIds.add(item.id)
-    seenKeys.add(highlightDedupeKey(item))
-    return true
-  })
-  return [...primary, ...added]
 }
 
 export async function listSeminarHighlightsApi(sessionId: string): Promise<SeminarHighlight[]> {

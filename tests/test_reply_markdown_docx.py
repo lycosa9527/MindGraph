@@ -7,6 +7,8 @@ import io
 from docx import Document as open_document
 from docx.document import Document as DocumentType
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.shared import RGBColor
+from docx.styles.style import ParagraphStyle
 
 from services.mindmate.reply_markdown_docx import (
     build_markdown_docx,
@@ -25,6 +27,23 @@ def _document_text(markdown: str) -> str:
 
 def _open(markdown: str) -> DocumentType:
     return open_document(io.BytesIO(build_markdown_docx(markdown)))
+
+
+def _paragraph_style_ink(document: DocumentType, name: str) -> RGBColor | None:
+    style = document.styles[name]
+    if not isinstance(style, ParagraphStyle):
+        return None
+    return style.font.color.rgb
+
+
+def test_markdown_docx_headings_match_body_ink() -> None:
+    """Headings stay the same near-black as the body, not Word's theme blue."""
+    document = _open("# 标题\n\n正文")
+    ink = RGBColor(0x1C, 0x19, 0x17)
+    assert _paragraph_style_ink(document, "Heading 1") == ink
+    assert _paragraph_style_ink(document, "Normal") == ink
+    assert document.paragraphs[0].runs[0].font.color.rgb == ink
+    assert document.paragraphs[1].runs[0].font.color.rgb == ink
 
 
 def test_markdown_docx_keeps_heading_and_paragraph() -> None:
@@ -46,6 +65,22 @@ def test_reply_docx_filename_skips_generic_section_heading() -> None:
     """教学设计 first heading is 基本信息; the lesson title is used instead."""
     source = "# 基本信息\n\n《勾股定理》教学设计\n学段年级：八年级上册\n"
     assert reply_docx_filename(source, "研讨文档") == "勾股定理教学设计.docx"
+
+
+def test_reply_docx_filename_skips_numbered_section_and_generic_heading() -> None:
+    """Section labels and numbered clauses are not the document title."""
+    numbered = "# 一、核心教学定位：从记忆特性走向理解\n记忆不是目的。\n"
+    assert reply_docx_filename(numbered, "研讨文档") == "研讨文档.docx"
+    generic = "# 基本信息\n学段年级：八年级\n"
+    assert reply_docx_filename(generic, "教学设计") == "教学设计.docx"
+
+
+def test_reply_docx_filename_ignores_later_sections_and_citations() -> None:
+    """A following heading or a mentioned lesson name does not become the file name."""
+    later = "# 基本信息\n\n# 导入\n从记忆走向理解。\n"
+    assert reply_docx_filename(later, "研讨文档") == "研讨文档.docx"
+    cited = "# 基本信息\n\n参考《勾股定理》教学设计的写法。\n"
+    assert reply_docx_filename(cited, "研讨文档") == "研讨文档.docx"
 
 
 def test_empty_markdown_is_rejected() -> None:

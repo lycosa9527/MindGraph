@@ -78,6 +78,7 @@ def isolated_avatar_storage_fixture(tmp_path: Path, monkeypatch: pytest.MonkeyPa
     """Isolated avatar storage fixture."""
     storage_root = tmp_path / "org_mindmate_avatars"
     monkeypatch.setattr(branding, "ORG_MINDMATE_AVATARS_DIR", storage_root)
+    monkeypatch.setattr(branding, "mindmate_avatar_cos_enabled", lambda: False)
     return storage_root
 
 
@@ -280,6 +281,48 @@ def test_local_mindmate_avatar_path_rejects_non_canonical_paths() -> None:
     assert branding.local_mindmate_avatar_path("/static/org_mindmate_avatars/5/evil.png") is None
     assert branding.local_mindmate_avatar_path("/static/org_mindmate_avatars/../secrets") is None
     assert branding.local_mindmate_avatar_path("/static/org_mindmate_avatars/5/avatar.jpg?v=1") is None
+
+
+@pytest.mark.asyncio
+async def test_save_mindmate_agent_avatar_stores_cos_url(
+    isolated_avatar_storage: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """When COS is configured, the saved URL is the public object."""
+    monkeypatch.setattr(branding, "mindmate_avatar_cos_enabled", lambda: True)
+
+    def _publish(org_id: int, data: bytes, *, animated: bool) -> str:
+        assert org_id == 11
+        assert animated is False
+        assert data
+        return "https://bucket.cos.ap-beijing.myqcloud.com/mindmate-avatars/mindgraph/orgs/11/avatar.png?v=9"
+
+    monkeypatch.setattr(branding, "publish_mindmate_avatar_bytes", _publish)
+    org = _test_org(11)
+    url = await branding.save_mindmate_agent_avatar(org, _upload_file(_jpeg_bytes(128, 128)))
+    assert url.endswith("/orgs/11/avatar.png?v=9")
+    assert not (isolated_avatar_storage / "11").exists()
+
+
+@pytest.mark.asyncio
+async def test_save_mindmate_agent_avatar_drops_local_file_when_cos_fails(
+    isolated_avatar_storage: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A failed COS upload does not write a local file."""
+    monkeypatch.setattr(branding, "mindmate_avatar_cos_enabled", lambda: True)
+
+    def _publish(_org_id: int, _data: bytes, *, animated: bool) -> str:
+        _ = animated
+        raise branding.MindmateAvatarStoreError("unavailable")
+
+    monkeypatch.setattr(branding, "publish_mindmate_avatar_bytes", _publish)
+    org = _test_org(15)
+    with pytest.raises(HTTPException) as exc_info:
+        await branding.save_mindmate_agent_avatar(org, _upload_file(_png_bytes(128, 128)))
+    assert exc_info.value.status_code == 503
+    assert exc_info.value.detail == "mindmate_avatar_unavailable"
+    assert not (isolated_avatar_storage / "15").exists()
 
 
 def test_cleanup_stale_upload_temps_removes_orphan_files(

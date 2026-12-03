@@ -25,8 +25,11 @@ from services.features.mindmate_seminar.ws_broadcast import broadcast_to_all
 from utils.db.session_open import system_rls_session
 
 MAX_HIGHLIGHTS = 200
-MAX_HIGHLIGHT_TEXT = 65536
+# A teaching-design reply is one message. Keep the whole reply, not a chat-line excerpt.
+MAX_HIGHLIGHT_TEXT = 400_000
 MAX_NAME = 80
+# Pins saved while the cap was lower end on one of these lengths.
+_CUT_HIGHLIGHT_CAPS = (16000, 65536)
 
 
 @dataclass(frozen=True)
@@ -73,6 +76,21 @@ def _clip_name(raw: str) -> str:
 
 def _clip_text(raw: str) -> str:
     return raw.strip()[:MAX_HIGHLIGHT_TEXT]
+
+
+def _compact_highlight(raw: str) -> str:
+    return "".join(raw.split())
+
+
+def extends_cut_highlight(stored: str, incoming: str) -> bool:
+    """True when incoming continues a reply that was stored up to an old cap."""
+    previous = stored.strip()
+    nxt = incoming.strip()
+    if len(previous) not in _CUT_HIGHLIGHT_CAPS or len(nxt) <= len(previous):
+        return False
+    if nxt.startswith(previous):
+        return True
+    return _compact_highlight(nxt).startswith(_compact_highlight(previous))
 
 
 async def user_may_delete_highlight(
@@ -134,10 +152,7 @@ async def create_seminar_highlight(
             await db.commit()
         except IntegrityError:
             await db.rollback()
-            existing = await _existing_message_highlight(db, session.id, int(user.id), message_id)
-            if existing is None:
-                raise ValueError("duplicate") from None
-            payload = highlight_payload(existing)
+            payload = await _keep_or_extend_highlight(db, session.id, int(user.id), message_id, text)
     await broadcast_to_all(
         session.code,
         {
@@ -149,6 +164,23 @@ async def create_seminar_highlight(
         },
     )
     return payload
+
+
+async def _keep_or_extend_highlight(
+    db: AsyncSession,
+    session_id: str,
+    user_id: int,
+    message_id: Optional[int],
+    text: str,
+) -> dict[str, object]:
+    """Return the pin already stored for this message, lengthening a cut reply."""
+    existing = await _existing_message_highlight(db, session_id, user_id, message_id)
+    if existing is None:
+        raise ValueError("duplicate") from None
+    if extends_cut_highlight(existing.text, text):
+        existing.text = text
+        await db.commit()
+    return highlight_payload(existing)
 
 
 async def _existing_message_highlight(

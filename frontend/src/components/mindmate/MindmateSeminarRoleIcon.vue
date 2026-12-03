@@ -21,7 +21,7 @@ const shown = computed(() => {
   if (props.role == null) {
     return 'plain'
   }
-  return props.role === 'none' ? 'observer' : props.role
+  return props.role === 'none' ? 'plain' : props.role
 })
 
 const coat = computed(() => {

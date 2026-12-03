@@ -36,6 +36,17 @@ def shelf_flags(destination: str) -> tuple[bool, bool]:
     raise ValueError("file_type")
 
 
+def retained_shelf_flags(
+    destination: str,
+    *,
+    already_listed: bool,
+    already_artifact: bool,
+) -> tuple[bool, bool]:
+    """Keep a conversation diagram on the other shelf when it gains one."""
+    listed, artifact = shelf_flags(destination)
+    return already_listed or listed, already_artifact or artifact
+
+
 def shelf_title(raw: str) -> str:
     """Keep a diagram caption as a folder filename."""
     cleaned = " ".join((raw or "").replace("\x00", "").split())
@@ -55,8 +66,8 @@ async def shelve_seminar_item(
     title: str = "",
 ) -> dict[str, object]:
     """Place one chat file or shared diagram on the chosen shelf."""
-    listed, artifact = shelf_flags(destination)
     if kind == "file":
+        listed, artifact = shelf_flags(destination)
         payload = await _shelve_existing_file(session.id, file_id, listed=listed, artifact=artifact)
     elif kind == "diagram":
         payload = await _shelve_diagram(
@@ -64,8 +75,7 @@ async def shelve_seminar_item(
             user,
             diagram_id,
             title,
-            listed=listed,
-            artifact=artifact,
+            destination=destination,
         )
     else:
         raise ValueError("file_type")
@@ -119,6 +129,8 @@ async def _shelve_existing_file(
     *,
     listed: bool,
     artifact: bool,
+    retain: bool = False,
+    destination: str = "",
 ) -> dict[str, object]:
     cleaned = file_id.strip()
     if not cleaned:
@@ -140,8 +152,15 @@ async def _shelve_existing_file(
         row = await db.get(MindmateSeminarBackgroundFile, cleaned)
         if row is None or row.session_id != session_id:
             raise ValueError("room_not_found")
-        row.listed = listed
-        row.artifact = artifact
+        if retain:
+            row.listed, row.artifact = retained_shelf_flags(
+                destination,
+                already_listed=bool(row.listed),
+                already_artifact=bool(row.artifact),
+            )
+        else:
+            row.listed = listed
+            row.artifact = artifact
         await db.commit()
     payload = await get_background_file(session_id, cleaned)
     if payload is None:
@@ -149,21 +168,18 @@ async def _shelve_existing_file(
     return payload
 
 
-async def _find_diagram_row(
-    session_id: str,
-    diagram_id: str,
-) -> Optional[tuple[str, bool, bool]]:
+async def _find_diagram_row(session_id: str, diagram_id: str) -> Optional[str]:
     async with system_rls_session() as db:
         result = await db.execute(
-            select(MindmateSeminarBackgroundFile).where(
+            select(MindmateSeminarBackgroundFile.id).where(
                 MindmateSeminarBackgroundFile.session_id == session_id,
                 MindmateSeminarBackgroundFile.diagram_id == diagram_id,
             )
         )
-        row = result.scalars().first()
-        if row is None:
+        found = result.scalars().first()
+        if found is None:
             return None
-        return row.id, bool(row.listed), bool(row.artifact)
+        return str(found)
 
 
 async def _shelve_diagram(
@@ -172,27 +188,29 @@ async def _shelve_diagram(
     diagram_id: str,
     title: str,
     *,
-    listed: bool,
-    artifact: bool,
+    destination: str,
 ) -> dict[str, object]:
+    listed, artifact = shelf_flags(destination)
     cleaned = normalize_canvas_diagram_id(diagram_id)
     if cleaned is None or not await session_contains_canvas_diagram(session.id, cleaned):
         raise ValueError("room_not_found")
     existing = await _find_diagram_row(session.id, cleaned)
+    if existing is not None:
+        return await _shelve_existing_file(
+            session.id,
+            existing,
+            listed=listed,
+            artifact=artifact,
+            retain=True,
+            destination=destination,
+        )
     await _ensure_room(
         session.id,
         entering_listed=listed,
         entering_artifact=artifact,
-        already_listed=existing[1] if existing else False,
-        already_artifact=existing[2] if existing else False,
+        already_listed=False,
+        already_artifact=False,
     )
-    if existing is not None:
-        return await _shelve_existing_file(
-            session.id,
-            existing[0],
-            listed=listed,
-            artifact=artifact,
-        )
     body = json.dumps({"diagram_id": cleaned}).encode("utf-8")
     storage_key = await store_background_bytes(f"diagram-{cleaned}.txt", body, "text/plain")
     row = MindmateSeminarBackgroundFile(
@@ -218,9 +236,11 @@ async def _shelve_diagram(
             raise
         return await _shelve_existing_file(
             session.id,
-            raced[0],
+            raced,
             listed=listed,
             artifact=artifact,
+            retain=True,
+            destination=destination,
         )
     payload = await get_background_file(session.id, row.id)
     if payload is None:

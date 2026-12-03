@@ -11,7 +11,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from services.infrastructure.utils import spa_handler
-from services.infrastructure.utils.spa_handler import media_type_for_vue_dist_relpath
+from services.infrastructure.utils.spa_handler import contained_static_file, media_type_for_vue_dist_relpath
 
 vue_spa_module = importlib.import_module("routers.core.vue_spa")
 
@@ -29,6 +29,8 @@ vue_spa_module = importlib.import_module("routers.core.vue_spa")
         ("favicon.svg", "image/svg+xml"),
         ("font.woff2", "font/woff2"),
         ("unknown.bin", "application/octet-stream"),
+        ("pdfjs/cmaps/GB-EUC-H.bcmap", "application/octet-stream"),
+        ("pdfjs/wasm/openjpeg.wasm", "application/wasm"),
         ("oauth-wx-login.css", "text/css"),
     ],
 )
@@ -127,3 +129,28 @@ def test_catch_all_serves_wechat_qr_css_from_public(
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("text/css")
     assert ".impowerBox .qrcode" in response.text
+
+
+def test_catch_all_serves_pdfjs_cmap_and_rejects_escape(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Production preview fetches CMaps from dist, and ``..`` cannot leave it."""
+    dist_dir = tmp_path / "dist"
+    cmap_dir = dist_dir / "pdfjs" / "cmaps"
+    cmap_dir.mkdir(parents=True)
+    (cmap_dir / "GB-EUC-H.bcmap").write_bytes(b"cmap-bytes")
+    secret = tmp_path / "secret.txt"
+    secret.write_text("nope", encoding="utf-8")
+    monkeypatch.setattr(vue_spa_module, "VUE_DIST_DIR", dist_dir)
+
+    app = FastAPI()
+    app.include_router(vue_spa_module.router)
+    client = TestClient(app)
+
+    served = client.get("/pdfjs/cmaps/GB-EUC-H.bcmap")
+    assert served.status_code == 200
+    assert served.headers["content-type"].startswith("application/octet-stream")
+    assert served.content == b"cmap-bytes"
+    assert contained_static_file(dist_dir, "pdfjs/cmaps/../../secret.txt") is None
+    assert contained_static_file(dist_dir, "/etc/passwd") is None

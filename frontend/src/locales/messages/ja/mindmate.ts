@@ -250,6 +250,7 @@ export default {
   'mindmate.shareSheet.cancel': '共有を解除する',
   'mindmate.shareSheet.download': '写真をダウンロードする',
   'mindmate.shareSheet.heading': 'Collaborative seminar · chat record',
+  'mindmate.shareSheet.headingDialogue': 'Collaborative seminar · conversation highlights',
   'mindmate.shareSheet.exportedAt': 'エクスポート時間',
   'mindmate.shareSheet.members': '参加メンバー',
   'mindmate.shareSheet.memberCount': '{n}',

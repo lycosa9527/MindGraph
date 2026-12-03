@@ -250,6 +250,7 @@ export default {
   'mindmate.shareSheet.cancel': 'බෙදා නොගන්න',
   'mindmate.shareSheet.download': 'පින්තූර බාගන්න',
   'mindmate.shareSheet.heading': 'Collaborative seminar · chat record',
+  'mindmate.shareSheet.headingDialogue': 'Collaborative seminar · conversation highlights',
   'mindmate.shareSheet.exportedAt': 'අපනයන කාලය',
   'mindmate.shareSheet.members': 'සහභාගී වන සාමාජිකයින්',
   'mindmate.shareSheet.memberCount': '{n}',

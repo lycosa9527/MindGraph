@@ -47,6 +47,13 @@ def test_minutes_rejects_an_empty_body(client: TestClient) -> None:
     assert response.status_code == 422
 
 
+def test_kept_minutes_draft_rejects_an_empty_card(client: TestClient) -> None:
+    """An empty object is not a kept minutes card."""
+    response = client.put("/api/mindmate/seminar/room-1/minutes-draft", json={})
+    assert response.status_code == 400
+    assert response.json()["detail"] == "empty"
+
+
 def test_minutes_rejects_too_many_quotes(client: TestClient) -> None:
     """Highlights stay at the card limit of three lines."""
     response = client.post(

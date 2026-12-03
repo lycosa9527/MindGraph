@@ -250,6 +250,7 @@ export default {
   'mindmate.shareSheet.cancel': '取消分享',
   'mindmate.shareSheet.download': '下載圖片',
   'mindmate.shareSheet.heading': '協同教研 · 群聊精華語錄',
+  'mindmate.shareSheet.headingDialogue': '協同教研 · 對話精華語錄',
   'mindmate.shareSheet.exportedAt': '匯出時間',
   'mindmate.shareSheet.members': '參與成員',
   'mindmate.shareSheet.memberCount': '{n}人',

@@ -19,6 +19,7 @@ import { useSeminarMemberPresence } from '@/composables/mindmate/useSeminarMembe
 import {
   type SeminarBriefRole,
   isSeminarBuiltinRole,
+  seminarBriefRoleLabel,
 } from '@/utils/mindmateSeminarBrief'
 import type { SeminarGroupMember } from '@/utils/mindmateSeminarGroup'
 import { seminarAvatarSurname, seminarAvatarTone } from '@/utils/seminarAvatarSurname'
@@ -91,18 +92,11 @@ const sorted = computed(() =>
 )
 
 function roleLabel(role: SeminarBriefRole): string {
-  if (isSeminarBuiltinRole(role) || role === 'none') {
-    return t(`mindmate.home.brief.role.${role === 'none' ? 'observer' : role}`)
-  }
-  return role
-}
-
-function memberRoleValue(member: SeminarGroupMember): SeminarBriefRole {
-  return member.role === 'none' ? 'observer' : member.role
+  return seminarBriefRoleLabel(role, (key) => t(key))
 }
 
 async function onRoleUpdate(member: SeminarGroupMember, role: SeminarBriefRole): Promise<void> {
-  if (role === memberRoleValue(member)) {
+  if (role === member.role) {
     return
   }
   if (role === 'leader') {
@@ -215,15 +209,15 @@ defineExpose({ keepOpen, scheduleClose })
         <span class="mm-members-pop__role-wrap">
           <MindmateSeminarRoleSelect
             v-if="isLeader && !member.isLeader && member.userId !== selfUserId"
-            :model-value="memberRoleValue(member)"
+            :model-value="member.role"
             :disabled="busy"
             @update:model-value="onRoleUpdate(member, $event)"
           />
           <span
             v-else
             class="mm-members-pop__role-text"
-            :class="{ 'is-custom': !isSeminarBuiltinRole(memberRoleValue(member)) }"
-            >{{ roleLabel(member.role === 'none' ? 'observer' : member.role) }}</span
+            :class="{ 'is-custom': !isSeminarBuiltinRole(member.role) }"
+            >{{ roleLabel(member.role) }}</span
           >
         </span>
         <button
@@ -241,7 +235,7 @@ defineExpose({ keepOpen, scheduleClose })
             isLeader &&
             !member.isLeader &&
             member.userId !== selfUserId &&
-            memberRoleValue(member) === 'observer'
+            member.role === 'observer'
           "
           class="mm-members-pop__role-note"
         >

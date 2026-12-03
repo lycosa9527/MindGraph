@@ -8,10 +8,9 @@ from services.diagram.assistant_markdown import strip_diagram_id_html_comments
 from services.infrastructure.http.error_handler import LLMServiceError
 from services.llm import llm_service
 from services.mindmate.reply_markdown_docx import (
-    GENERIC_DOCX_STEMS,
     build_markdown_docx,
-    sanitize_docx_stem,
-    summarize_reply_docx_stem,
+    normalize_title_phrase,
+    stated_reply_title,
 )
 from services.mindmate.teaching_design_docx import build_teaching_design_docx
 from services.mindmate.teaching_design_flag import (
@@ -30,8 +29,12 @@ _ORG_LOOKUP_ERRORS = (*REDIS_ERRORS, *DATABASE_ERRORS)
 _TITLE_LLM_ERRORS = (*LLM_PIPELINE_ERRORS, LLMServiceError)
 _PLAIN_FALLBACK = "研讨文档"
 _TEACHING_FALLBACK = "教学设计"
-_TITLE_SYSTEM = "你给教研文档起一个不超过18个汉字的短标题。只输出标题，不要引号、不要扩展名、不要解释。"
-_TITLE_USER = "根据下面的正文写一个短标题：\n\n{markdown}"
+_TITLE_SYSTEM = (
+    "你给一份教研文档起标题。概括正文在讲什么，不超过18个字，用正文的语言。"
+    "优先用课题或课名，例如「勾股定理教学设计」。"
+    "不要用栏目名（基本信息、摘要、教学内容分析），不要带「一、」这类序号。"
+    "只输出标题本身，不要引号、扩展名或解释。"
+)
 
 
 async def _org_template_key(organization_id: int | None) -> str | None:
@@ -80,11 +83,11 @@ async def build_archived_reply_docx(
         )
         template_key = await _org_template_key(organization_id)
         payload = build_teaching_design_docx(spec, template_key=template_key)
-        preferred = (spec.title or "").strip() or (user_prompt or "").strip()
         stem = await resolve_reply_docx_stem(
             cleaned,
             fallback=_TEACHING_FALLBACK,
-            preferred=preferred,
+            preferred=(spec.title or "").strip(),
+            hint=(user_prompt or "").strip(),
             user_id=user_id,
             organization_id=organization_id,
         )
@@ -94,17 +97,11 @@ async def build_archived_reply_docx(
     stem = await resolve_reply_docx_stem(
         cleaned,
         fallback=_PLAIN_FALLBACK,
+        hint=(user_prompt or "").strip(),
         user_id=user_id,
         organization_id=organization_id,
     )
     return payload, f"{stem}.docx"
-
-
-def _stem_is_specific(stem: str, fallback: str) -> bool:
-    cleaned = (stem or "").strip()
-    if not cleaned or cleaned == fallback or cleaned in GENERIC_DOCX_STEMS:
-        return False
-    return len(cleaned) >= 2
 
 
 async def resolve_reply_docx_stem(
@@ -112,37 +109,42 @@ async def resolve_reply_docx_stem(
     *,
     fallback: str,
     preferred: str = "",
+    hint: str = "",
     user_id: int | None,
     organization_id: int | None,
 ) -> str:
-    """Prefer a parsed lesson title; otherwise summarize a short filename stem."""
-    if preferred.strip():
-        from_preferred = summarize_reply_docx_stem(preferred, fallback)
-        if _stem_is_specific(from_preferred, fallback):
-            return from_preferred
-    heuristic = summarize_reply_docx_stem(markdown, fallback)
-    if _stem_is_specific(heuristic, fallback):
-        return heuristic
-    llm_title = await _llm_short_title(
+    """Use a stated lesson title, otherwise ask for a short summary title."""
+    stated = normalize_title_phrase(preferred) or stated_reply_title(markdown)
+    if stated:
+        return stated
+    summarized = await _llm_short_title(
         markdown,
+        hint=hint,
         user_id=user_id,
         organization_id=organization_id,
     )
-    if llm_title:
-        return llm_title
-    return heuristic or fallback
+    return summarized or fallback
+
+
+def _title_user_prompt(markdown: str, hint: str) -> str:
+    body = (markdown or "")[:4000]
+    request = (hint or "").strip()[:200]
+    if request:
+        return f"用户请求：{request}\n\n正文：\n{body}"
+    return f"正文：\n{body}"
 
 
 async def _llm_short_title(
     markdown: str,
     *,
+    hint: str,
     user_id: int | None,
     organization_id: int | None,
 ) -> str | None:
-    """Ask the model for a short filename when headings are generic section labels."""
+    """Ask the model for a short filename when the body has no lesson title."""
     try:
         raw = await llm_service.chat(
-            prompt=_TITLE_USER.format(markdown=(markdown or "")[:4000]),
+            prompt=_title_user_prompt(markdown, hint),
             system_message=_TITLE_SYSTEM,
             model="qwen",
             temperature=0.2,
@@ -156,10 +158,4 @@ async def _llm_short_title(
     except _TITLE_LLM_ERRORS:
         logger.warning("[ReplyDocx] short_title_llm_failed", exc_info=True)
         return None
-    if isinstance(raw, list):
-        raw = raw[0] if raw else ""
-    line = str(raw).strip().splitlines()[0].strip().strip("\"'“”")
-    stem = sanitize_docx_stem(line, "")
-    if _stem_is_specific(stem, ""):
-        return stem[:40]
-    return None
+    return normalize_title_phrase(raw) or None

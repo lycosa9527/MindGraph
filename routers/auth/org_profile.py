@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
+from services.auth.org_mindmate_avatar_cos import mindmate_avatar_url_for_client
 from services.llm.org_custom_config import session_custom_llm_fields
 from services.mindmate.chain_of_thought import organization_shows_chain_of_thought
 from utils.auth.org_subscription import (
@@ -40,8 +41,7 @@ def _org_mindmate_avatar_url(org) -> Optional[str]:
     raw = getattr(org, "mindmate_agent_avatar_url", None)
     if not raw:
         return None
-    stripped = str(raw).strip()
-    return stripped or None
+    return mindmate_avatar_url_for_client(str(raw))
 
 
 def organization_session_payload(org, custom_llm: Optional[dict[str, Any]] = None) -> dict:

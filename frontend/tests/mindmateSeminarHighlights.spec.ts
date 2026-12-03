@@ -1,16 +1,22 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import {
   applyRemoteSeminarHighlight,
   seminarHighlights,
 } from '@/composables/mindmate/mindmateSeminarChrome'
+import { loadSeminarHighlights } from '@/composables/mindmate/seminarHighlightStore'
+import { apiRequestJson } from '@/utils/apiClient'
 import {
   MAX_SEMINAR_HIGHLIGHT_TEXT,
+  extendsCutHighlight,
   highlightDedupeKey,
   mapSeminarHighlight,
-  mergeSeminarHighlights,
   resolveSeminarHighlightBodyText,
 } from '@/utils/mindmateSeminarHighlights'
+
+vi.mock('@/utils/apiClient', () => ({
+  apiRequestJson: vi.fn(),
+}))
 
 const own = {
   id: 'hl-own',
@@ -36,7 +42,18 @@ const other = {
 
 describe('MAX_SEMINAR_HIGHLIGHT_TEXT', () => {
   it('keeps a quoted reply well above a single sentence', () => {
-    expect(MAX_SEMINAR_HIGHLIGHT_TEXT).toBe(65536)
+    expect(MAX_SEMINAR_HIGHLIGHT_TEXT).toBe(400_000)
+  })
+})
+
+describe('extendsCutHighlight', () => {
+  it('continues a reply that stopped on an old cap', () => {
+    const stored = '甲'.repeat(65536)
+    expect(extendsCutHighlight(stored, `${stored}后文`)).toBe(true)
+  })
+
+  it('leaves a short excerpt in place', () => {
+    expect(extendsCutHighlight('只要这一段', '只要这一段以及后面的全文')).toBe(false)
   })
 })
 
@@ -44,6 +61,12 @@ describe('resolveSeminarHighlightBodyText', () => {
   it('uses the live bubble when the pin was cut at the old length cap', () => {
     const live = `${'甲'.repeat(16000)}后文`
     const pinned = live.slice(0, 16000)
+    expect(resolveSeminarHighlightBodyText(pinned, live)).toBe(live)
+  })
+
+  it('uses the live bubble when the pin was cut at the 65536 cap', () => {
+    const live = `${'甲'.repeat(65536)}后文`
+    const pinned = live.slice(0, 65536)
     expect(resolveSeminarHighlightBodyText(pinned, live)).toBe(live)
   })
 
@@ -81,15 +104,83 @@ describe('mapSeminarHighlight', () => {
   })
 })
 
-describe('mergeSeminarHighlights', () => {
-  it('keeps a teammate pin next to a leftover local pin', () => {
-    const merged = mergeSeminarHighlights([other], [own])
-    expect(merged.map((item) => item.id).sort()).toEqual(['hl-other', 'hl-own'])
+describe('highlightDedupeKey', () => {
+  it('matches a pin by message and text', () => {
+    expect(highlightDedupeKey(own)).toBe('18|Keep this')
+  })
+})
+
+const CACHE_KEY = 'mindmate.seminar.highlights.sess-1'
+
+describe('loadSeminarHighlights', () => {
+  beforeEach(() => {
+    seminarHighlights.value = []
+    localStorage.removeItem(CACHE_KEY)
+    vi.mocked(apiRequestJson).mockReset()
   })
 
-  it('does not duplicate the same message excerpt', () => {
-    expect(highlightDedupeKey(own)).toBe('18|Keep this')
-    expect(mergeSeminarHighlights([own], [{ ...own, id: 'hl-copy' }])).toEqual([own])
+  it('shows the server list and uploads a leftover cache pin once', async () => {
+    localStorage.setItem(CACHE_KEY, JSON.stringify([own]))
+    vi.mocked(apiRequestJson)
+      .mockResolvedValueOnce({
+        items: [
+          {
+            id: other.id,
+            text: other.text,
+            author_name: other.authorName,
+            message_id: other.messageId,
+            created_at: other.createdAt,
+            created_by_user_id: other.createdByUserId,
+            created_by_name: other.createdByName,
+            message_at: other.messageAt,
+          },
+        ],
+      })
+      .mockResolvedValueOnce({
+        id: 'hl-saved',
+        text: own.text,
+        author_name: own.authorName,
+        message_id: own.messageId,
+        created_at: own.createdAt,
+        created_by_user_id: own.createdByUserId,
+        created_by_name: own.createdByName,
+        message_at: own.messageAt,
+      })
+    await loadSeminarHighlights('sess-1')
+    expect(seminarHighlights.value.map((item) => item.id)).toEqual(['hl-saved', 'hl-other'])
+    expect(localStorage.getItem(CACHE_KEY)).toBeNull()
+    expect(vi.mocked(apiRequestJson)).toHaveBeenCalledTimes(2)
+  })
+
+  it('keeps the last server list when the load fails', async () => {
+    seminarHighlights.value = [other]
+    localStorage.setItem(CACHE_KEY, JSON.stringify([own]))
+    vi.mocked(apiRequestJson).mockRejectedValue(new Error('offline'))
+    await loadSeminarHighlights('sess-1')
+    expect(seminarHighlights.value).toEqual([other])
+    expect(localStorage.getItem(CACHE_KEY)).toContain('Keep this')
+  })
+
+  it('drops a leftover the server already stored', async () => {
+    localStorage.setItem(CACHE_KEY, JSON.stringify([own]))
+    vi.mocked(apiRequestJson).mockResolvedValueOnce({
+      items: [
+        {
+          id: own.id,
+          text: own.text,
+          author_name: own.authorName,
+          message_id: own.messageId,
+          created_at: own.createdAt,
+          created_by_user_id: own.createdByUserId,
+          created_by_name: own.createdByName,
+          message_at: own.messageAt,
+        },
+      ],
+    })
+    await loadSeminarHighlights('sess-1')
+    expect(seminarHighlights.value.map((item) => item.id)).toEqual([own.id])
+    expect(localStorage.getItem(CACHE_KEY)).toBeNull()
+    expect(vi.mocked(apiRequestJson)).toHaveBeenCalledTimes(1)
   })
 })
 

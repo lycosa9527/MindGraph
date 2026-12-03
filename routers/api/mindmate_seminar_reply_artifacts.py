@@ -9,8 +9,17 @@ from pydantic import BaseModel, Field
 
 from models.domain.auth import User
 from routers.api.helpers import check_endpoint_rate_limit, get_rate_limit_identifier
-from services.features.mindmate_seminar.background_files import list_reply_artifacts, load_folder_session
+from services.features.mindmate_seminar.background_files import (
+    list_reply_artifacts,
+    list_shelved_diagram_visuals,
+    load_folder_session,
+)
+from services.features.mindmate_seminar.group_members import user_observes_seminar
 from services.features.mindmate_seminar.reply_artifacts import archive_assistant_reply
+from services.features.mindmate_seminar.transcript_visuals import (
+    list_transcript_visuals,
+    merge_diagram_visuals,
+)
 from services.mindmate.teaching_design_template_store import DOCX_READ_ERRORS
 from utils.auth import get_current_user
 
@@ -46,7 +55,7 @@ async def list_seminar_reply_artifacts(
     request: Request,
     current_user: User = Depends(get_current_user),
 ):
-    """List Word files archived from MindMate replies in this seminar."""
+    """List 产物: archived files plus diagrams and documents from the full transcript."""
     await check_endpoint_rate_limit(
         "mindmate_seminar_reply_artifacts_list",
         get_rate_limit_identifier(current_user, request),
@@ -57,7 +66,11 @@ async def list_seminar_reply_artifacts(
         session = await load_folder_session(current_user, session_id)
     except ValueError as exc:
         raise _http_error(exc) from exc
-    return {"items": await list_reply_artifacts(session.id)}
+    items = await list_reply_artifacts(session.id)
+    visuals = await list_transcript_visuals(session.id)
+    shelved = await list_shelved_diagram_visuals(session.id)
+    visuals["diagrams"] = merge_diagram_visuals(visuals["diagrams"], shelved)
+    return {"items": items, **visuals}
 
 
 @router.post("/{session_id}/reply-artifacts", status_code=status.HTTP_201_CREATED)
@@ -78,6 +91,8 @@ async def create_seminar_reply_artifact(
         session = await load_folder_session(current_user, session_id)
     except ValueError as exc:
         raise _http_error(exc) from exc
+    if await user_observes_seminar(session.id, int(current_user.id)):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="observer_readonly")
     try:
         saved = await archive_assistant_reply(
             session,

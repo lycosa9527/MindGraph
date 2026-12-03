@@ -34,6 +34,9 @@ def test_strip_seminar_message_file_tokens_keeps_typed_text() -> None:
     assert strip_seminar_message_file_tokens(raw) == "看一下这份讲义"
     assert extract_seminar_message_file_ids(raw) == ["11111111-1111-1111-1111-111111111111"]
     assert not extract_seminar_message_file_ids("no files")
+    orphan = "看一下\n\n[[sf:doc:not-a-file|策略研究.docx]]"
+    assert strip_seminar_message_file_tokens(orphan) == "看一下"
+    assert not extract_seminar_message_file_ids(orphan)
     duplicated = (
         "[[sf:11111111-1111-1111-1111-111111111111|a.docx]]\n"
         "[[sf:22222222-2222-2222-2222-222222222222|b.pdf]]\n"
@@ -235,6 +238,29 @@ def test_cos_read_returns_object_bytes() -> None:
         body = read_seminar_bytes_sync("2026/10/ab_photo.png", max_bytes=100)
     assert body == b"png"
     fetch.assert_called_once()
+    assert fetch.call_args.kwargs.get("max_bytes") is None
+
+
+def test_cos_read_refuses_an_object_larger_than_the_cap() -> None:
+    """An object over the cap is not cut down to a prefix and sent as the file."""
+    with (
+        patch(
+            "services.features.mindmate_seminar.seminar_file_storage.cos_seminar_enabled",
+            return_value=True,
+        ),
+        patch(
+            "services.features.mindmate_seminar.seminar_file_storage.get_object_bytes",
+            return_value=b"x" * 8,
+        ) as fetch,
+        patch(
+            "services.features.mindmate_seminar.seminar_file_storage.full_seminar_cos_key",
+            side_effect=lambda key: f"dev/mindmate/{key}",
+        ),
+    ):
+        oversized = read_seminar_bytes_sync("2026/10/notes.docx", max_bytes=4)
+    assert oversized is None
+    fetch.assert_called_once()
+    assert fetch.call_args.kwargs.get("max_bytes") is None
 
 
 def test_pull_preview_skips_get_when_the_pdf_is_absent(tmp_path: Path) -> None:

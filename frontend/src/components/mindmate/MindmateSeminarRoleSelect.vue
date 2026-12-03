@@ -15,6 +15,7 @@ import {
   isSeminarBuiltinRole,
   isSeminarCustomRole,
   normalizeSeminarBriefRole,
+  seminarBriefRoleLabel,
 } from '@/utils/mindmateSeminarBrief'
 import { rememberSeminarCustomRole, seminarCustomRoles } from '@/utils/seminarCustomRoles'
 
@@ -48,10 +49,7 @@ const menuStyle = ref<Record<string, string>>({})
 /** Rough menu height used to decide whether to flip above the trigger. */
 const MENU_ESTIMATE = 280
 
-const displayValue = computed(() => {
-  const role = props.modelValue === 'none' ? 'observer' : props.modelValue
-  return role || 'observer'
-})
+const displayValue = computed(() => props.modelValue)
 
 const isCustom = computed(() => !isSeminarBuiltinRole(displayValue.value))
 
@@ -79,10 +77,7 @@ watch(
 )
 
 function optionLabel(role: string): string {
-  if (isSeminarBuiltinRole(role) || role === 'none') {
-    return t(`mindmate.home.brief.role.${role === 'none' ? 'observer' : role}`)
-  }
-  return role
+  return seminarBriefRoleLabel(role, (key) => t(key))
 }
 
 function closeMenu(): void {

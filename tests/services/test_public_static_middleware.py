@@ -30,6 +30,8 @@ from services.infrastructure.utils.spa_handler import is_public_static_path
         "/assets/noto-sans-sc-chinese-simplified-400-normal-Ba7eOkfT.woff2",
         "/static/announcement_images/thumb.png",
         "/gallery/featured/foo.png",
+        "/pdfjs/cmaps/GB-EUC-H.bcmap",
+        "/pdfjs/wasm/openjpeg.wasm",
         "/favicon.svg",
         "/robots.txt",
         "/sitemap.xml",

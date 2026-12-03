@@ -102,6 +102,7 @@ _FORCED_TABLES = frozenset(
         "mindmate_seminar_highlights",
         "mindmate_seminar_members",
         "mindmate_seminar_messages",
+        "mindmate_seminar_minutes_drafts",
         "mindmate_seminar_read_cursors",
         "mindmate_seminar_sessions",
         "oauth_user_links",

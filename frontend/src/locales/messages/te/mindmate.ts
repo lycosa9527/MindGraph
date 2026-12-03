@@ -250,6 +250,7 @@ export default {
   'mindmate.shareSheet.cancel': 'భాగస్వామ్యం చేయవద్దు',
   'mindmate.shareSheet.download': 'చిత్రాలను డౌన్‌లోడ్ చేయండి',
   'mindmate.shareSheet.heading': 'Collaborative seminar · chat record',
+  'mindmate.shareSheet.headingDialogue': 'Collaborative seminar · conversation highlights',
   'mindmate.shareSheet.exportedAt': 'ఎగుమతి సమయం',
   'mindmate.shareSheet.members': 'పాల్గొనే సభ్యులు',
   'mindmate.shareSheet.memberCount': '{n}',

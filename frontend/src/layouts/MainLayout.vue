@@ -77,7 +77,7 @@ const showIcpFooter = computed(
 
     <!-- Main content (blurred for guests; sidebar stays clear) -->
     <main
-      class="main-content relative flex-1 flex flex-col overflow-hidden transition-all duration-300 ease-in-out"
+      class="main-content relative flex-1 flex flex-col min-w-0 overflow-hidden transition-all duration-300 ease-in-out"
     >
       <div
         v-if="showCollapsedSidebarExpand && !hideAppSidebar"
@@ -96,11 +96,11 @@ const showIcpFooter = computed(
       </div>
       <div
         :class="[
-          'flex flex-1 flex-col min-h-0 overflow-hidden',
+          'flex flex-1 flex-col min-h-0 min-w-0 overflow-hidden',
           shouldBlurGuestMain ? 'blur-sm pointer-events-none select-none' : '',
         ]"
       >
-        <div class="main-slot flex-1 min-h-0 flex flex-col overflow-hidden">
+        <div class="main-slot flex-1 min-h-0 min-w-0 flex flex-col overflow-hidden">
           <slot />
         </div>
         <div

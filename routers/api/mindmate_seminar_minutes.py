@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import BaseModel, Field, field_validator
@@ -13,6 +14,12 @@ from routers.api.helpers import check_endpoint_rate_limit, get_rate_limit_identi
 from services.features.mindmate_seminar.background_files import load_folder_session
 from services.features.mindmate_seminar.group_members import user_observes_seminar
 from services.features.mindmate_seminar.minutes_draft import MinutesDraftInput, draft_seminar_minutes
+from services.features.mindmate_seminar.minutes_store import (
+    canonical_minutes_draft,
+    delete_minutes_draft,
+    load_minutes_draft,
+    save_minutes_draft,
+)
 from services.infrastructure.http.error_handler import LLMServiceError
 from services.infrastructure.http.llm_http_errors import raise_http_for_llm_error
 from services.utils.error_types import LLM_PIPELINE_ERRORS
@@ -27,6 +34,8 @@ _STATUS = {
     "observer_readonly": status.HTTP_403_FORBIDDEN,
     "empty_transcript": status.HTTP_400_BAD_REQUEST,
     "empty_reply": status.HTTP_502_BAD_GATEWAY,
+    "empty": status.HTTP_400_BAD_REQUEST,
+    "draft_too_large": status.HTTP_400_BAD_REQUEST,
 }
 
 
@@ -137,3 +146,65 @@ async def create_seminar_minutes_draft(
         )
         raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="summary_failed") from exc
     return {"text": text}
+
+
+@router.get("/{session_id}/minutes-draft")
+async def read_kept_minutes_draft(
+    session_id: str,
+    request: Request,
+    current_user: User = Depends(get_current_user),
+) -> dict[str, object]:
+    """Return the caller's private kept card. Other members do not see it."""
+    await check_endpoint_rate_limit(
+        "mindmate_seminar_minutes_draft_read",
+        get_rate_limit_identifier(current_user, request),
+        max_requests=60,
+        window_seconds=60,
+    )
+    try:
+        session = await load_folder_session(current_user, session_id)
+    except ValueError as exc:
+        raise _http_error(exc) from exc
+    draft = await load_minutes_draft(session.id, int(current_user.id))
+    return {"draft": draft}
+
+
+@router.put("/{session_id}/minutes-draft")
+async def keep_minutes_draft(
+    session_id: str,
+    body: dict[str, Any],
+    request: Request,
+    current_user: User = Depends(get_current_user),
+) -> dict[str, object]:
+    """Store the caller's private kept card."""
+    await check_endpoint_rate_limit(
+        "mindmate_seminar_minutes_draft_write",
+        get_rate_limit_identifier(current_user, request),
+        max_requests=30,
+        window_seconds=60,
+    )
+    try:
+        canonical_minutes_draft(body)
+    except ValueError as exc:
+        raise _http_error(exc) from exc
+    session = await _writable_session(current_user, session_id)
+    draft = await save_minutes_draft(session.id, int(current_user.id), body)
+    return {"draft": draft}
+
+
+@router.delete("/{session_id}/minutes-draft")
+async def clear_kept_minutes_draft(
+    session_id: str,
+    request: Request,
+    current_user: User = Depends(get_current_user),
+) -> dict[str, bool]:
+    """Remove the caller's private kept card."""
+    await check_endpoint_rate_limit(
+        "mindmate_seminar_minutes_draft_delete",
+        get_rate_limit_identifier(current_user, request),
+        max_requests=30,
+        window_seconds=60,
+    )
+    session = await _writable_session(current_user, session_id)
+    await delete_minutes_draft(session.id, int(current_user.id))
+    return {"ok": True}

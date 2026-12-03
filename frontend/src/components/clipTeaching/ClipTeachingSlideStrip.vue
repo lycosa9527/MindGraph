@@ -4,6 +4,7 @@ import { onBeforeUnmount, ref, watch } from 'vue'
 import { useLanguage } from '@/composables/core/useLanguage'
 import type { ClipPreviewStatus } from '@/utils/clipTeachingApi'
 import { fetchClipPreview } from '@/utils/clipTeachingApi'
+import { openPdfDocument } from '@/utils/pdfjsDocument'
 
 const props = defineProps<{
   lessonId: string
@@ -36,10 +37,7 @@ async function renderPage(
   canvas: HTMLCanvasElement
 ): Promise<void> {
   if (!pdfBytes) return
-  const pdfjs = await import('pdfjs-dist')
-  const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
-  pdfjs.GlobalWorkerOptions.workerSrc = `${base}pdf.worker.min.mjs`
-  const pdf = await pdfjs.getDocument({ data: pdfBytes.slice() }).promise
+  const pdf = await openPdfDocument(pdfBytes)
   const page = await pdf.getPage(pageNumber)
   const viewport = page.getViewport({ scale })
   canvas.width = Math.floor(viewport.width)
@@ -63,10 +61,7 @@ async function loadThumbs(): Promise<void> {
     const bytes = await fetchClipPreview(props.lessonId)
     if (gen !== loadGen) return
     pdfBytes = bytes
-    const pdfjs = await import('pdfjs-dist')
-    const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
-    pdfjs.GlobalWorkerOptions.workerSrc = `${base}pdf.worker.min.mjs`
-    const pdf = await pdfjs.getDocument({ data: bytes.slice() }).promise
+    const pdf = await openPdfDocument(bytes)
     const urls: string[] = []
     for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
       if (gen !== loadGen) break

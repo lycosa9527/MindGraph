@@ -17,6 +17,7 @@ import {
   useUploadAdminOrganizationMindmateAvatar,
 } from '@/composables/queries'
 import { httpErrorDetail } from '@/utils/httpErrorDetail'
+import { mindmateAvatarUploadErrorKey } from '@/utils/mindmateAvatarFile'
 import {
   applySchoolDifyUrlInput,
   schoolDifyCredentialDraftUrl,
@@ -568,22 +569,11 @@ function openAvatarPicker() {
 }
 
 function formatAvatarUploadError(detail: string | null | undefined): string {
+  const key = mindmateAvatarUploadErrorKey(detail)
+  if (key) {
+    return t(key)
+  }
   const token = (detail ?? '').trim()
-  if (token === 'mindmate_avatar_too_large') {
-    return t('admin.schoolMindmateAvatarErrorTooLarge')
-  }
-  if (token === 'mindmate_avatar_unsupported_type') {
-    return t('admin.schoolMindmateAvatarErrorType')
-  }
-  if (token === 'mindmate_avatar_invalid_image') {
-    return t('admin.schoolMindmateAvatarErrorInvalid')
-  }
-  if (token === 'mindmate_avatar_too_small') {
-    return t('admin.schoolMindmateAvatarErrorTooSmall')
-  }
-  if (token === 'mindmate_avatar_gif_too_many_frames') {
-    return t('admin.schoolMindmateAvatarErrorGifTooManyFrames')
-  }
   if (token) {
     return token
   }

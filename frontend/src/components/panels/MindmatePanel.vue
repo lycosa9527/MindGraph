@@ -1730,6 +1730,7 @@ function isLastAssistantMessage(messageId: string): boolean {
         :title="mindMate.conversationTitle.value || displayTitle"
         :lines="shareLines"
         :member-count="shareMemberCount"
+        heading-key="mindmate.shareSheet.headingDialogue"
         @close="shareDialogOpen = false"
       />
     </template>

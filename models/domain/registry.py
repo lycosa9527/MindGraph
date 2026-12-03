@@ -132,6 +132,7 @@ from models.domain.mindmate_seminar import (
     MindmateSeminarHighlight,
     MindmateSeminarMember,
     MindmateSeminarMessage,
+    MindmateSeminarMinutesDraft,
     MindmateSeminarReadCursor,
     MindmateSeminarSession,
 )
@@ -225,6 +226,7 @@ __all__ = [
     "MindmateSeminarMember",
     "MindmateSeminarBackgroundFile",
     "MindmateSeminarHighlight",
+    "MindmateSeminarMinutesDraft",
     "MindmateSeminarReadCursor",
     "KittyOneSentenceSession",
     "KittyOneSentenceTurn",

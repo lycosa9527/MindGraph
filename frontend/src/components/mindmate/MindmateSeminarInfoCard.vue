@@ -8,21 +8,25 @@ import { computed, ref } from 'vue'
 import { ChevronDown, GraduationCap, Pencil, Plus, Target, Trash2 } from '@lucide/vue'
 
 import { useLanguage } from '@/composables'
-import { seminarGroupMembers } from '@/composables/mindmate/seminarGroupRoster'
+import {
+  seminarGroupMembers,
+  seminarGroupSessionId,
+} from '@/composables/mindmate/seminarGroupRoster'
 import {
   SEMINAR_BRIEF_ROW_MAX,
   SEMINAR_BRIEF_TOPIC_MAX,
-  type SeminarBriefRole,
-  isSeminarBuiltinRole,
+  seminarBriefRoleLabel,
 } from '@/utils/mindmateSeminarBrief'
 import type { SeminarBriefCardModel, SeminarBriefEditPayload } from '@/utils/mindmateSeminarCards'
-import { briefCardPeopleFromMembers } from '@/utils/mindmateSeminarGroup'
+import { briefCardPeopleFromMembers, briefCardUsesLiveRoster } from '@/utils/mindmateSeminarGroup'
 import { seminarAvatarSurname, seminarAvatarTone } from '@/utils/seminarAvatarSurname'
 
 const props = defineProps<{
   model: SeminarBriefCardModel
   editable?: boolean
   saving?: boolean
+  /** Room this card belongs to. A roster from another seminar is ignored. */
+  sessionId?: string
 }>()
 
 const emit = defineEmits<{
@@ -48,19 +52,18 @@ const showGoals = computed(
   () => editing.value || Boolean(props.editable) || props.model.goals.length > 0
 )
 
-function roleLabel(role: SeminarBriefRole): string {
-  const key = role === 'none' ? 'observer' : role
-  if (isSeminarBuiltinRole(key) || key === 'observer') {
-    return t(`mindmate.home.brief.role.${key}`)
-  }
-  return role
+function roleLabel(role: string): string {
+  return seminarBriefRoleLabel(role, (key) => t(key))
 }
 
 const people = computed(() => {
-  if (seminarGroupMembers.value.length === 0) {
+  const live = briefCardUsesLiveRoster(props.sessionId || '', seminarGroupSessionId.value)
+    ? seminarGroupMembers.value
+    : []
+  if (live.length === 0) {
     return props.model.participants
   }
-  return briefCardPeopleFromMembers(seminarGroupMembers.value, {
+  return briefCardPeopleFromMembers(live, {
     roleLabel,
     pendingConsent: t('mindmate.home.brief.pendingConsent'),
   })

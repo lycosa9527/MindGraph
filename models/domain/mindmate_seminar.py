@@ -152,7 +152,8 @@ class MindmateSeminarBackgroundFile(Base):
     pinned: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default=false())
     pinned_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
     listed: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default=true())
-    # True when this file is a seminar artifact (产物), not a folder resource or chat chip.
+    # True when this row is on the artifact shelf (产物).
+    # A conversation diagram may also stay listed in 资源.
     artifact: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default=false())
     # ``face_chat`` rows are 面聊文档. Empty means a normal shelf file or reply artifact.
     kind: Mapped[str] = mapped_column(String(32), nullable=False, default="", server_default="")
@@ -208,6 +209,25 @@ class MindmateSeminarHighlight(Base):
             postgresql_where=sa_text("message_id IS NOT NULL"),
         ),
     )
+
+
+class MindmateSeminarMinutesDraft(Base):
+    """A private minutes card one person kept before sending it to the room."""
+
+    __tablename__ = "mindmate_seminar_minutes_drafts"
+
+    session_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("mindmate_seminar_sessions.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    user_id: Mapped[int] = mapped_column(
+        Integer,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    body: Mapped[str] = mapped_column(Text, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
 
 class MindmateSeminarReadCursor(Base):

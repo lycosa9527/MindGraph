@@ -239,7 +239,6 @@ async def add_seminar_group_members(
             from_user_id=current_user.id,
             from_name=str(from_name),
         )
-    await sync_seminar_brief_people(session.id)
     return {"success": True, "added_user_ids": poked}
 
 

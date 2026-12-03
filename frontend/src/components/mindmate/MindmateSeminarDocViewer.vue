@@ -38,6 +38,7 @@ import {
   fetchSeminarBackgroundPreview,
   seminarFilePreviewMode,
 } from '@/utils/mindmateSeminarFolder'
+import { officePlainTextFromBytes } from '@/utils/officePlainText'
 import { renderPdfFromBytes } from '@/utils/renderPdfPreview'
 
 const props = defineProps<{
@@ -90,6 +91,19 @@ function clearPdf(): void {
   }
 }
 
+async function officeTextFallback(tab: SeminarDocTab, signal: AbortSignal): Promise<string> {
+  if (!props.sessionId || !tab.fileId) return ''
+  try {
+    const blob = await fetchSeminarBackgroundBlob(props.sessionId, tab.fileId, signal)
+    if (signal.aborted) return ''
+    const bytes = new Uint8Array(await blob.arrayBuffer())
+    if (signal.aborted) return ''
+    return officePlainTextFromBytes(tab.filename || tab.title, bytes)
+  } catch {
+    return ''
+  }
+}
+
 async function renderPdfBytes(data: Uint8Array, signal: AbortSignal): Promise<void> {
   await nextTick()
   if (!pdfHost.value || signal.aborted) {
@@ -120,9 +134,18 @@ async function loadActiveTab(tab: SeminarDocTab | null): Promise<void> {
   if (tab.diagramId) {
     previewMode.value = 'canvas'
     loading.value = true
-    canvasPreview.value = await fetchSharedCanvasDiagramPreview(props.sessionId, tab.diagramId)
+    const preview = await fetchSharedCanvasDiagramPreview(props.sessionId, tab.diagramId)
+    if (loadAbort !== abort) {
+      return
+    }
+    canvasPreview.value = preview
     loading.value = false
     if (!canvasPreview.value) {
+      if (tab.imagePath) {
+        previewMode.value = 'diagram'
+        objectUrl.value = tab.imagePath
+        return
+      }
       previewMode.value = 'unsupported'
     }
     return
@@ -137,11 +160,12 @@ async function loadActiveTab(tab: SeminarDocTab | null): Promise<void> {
     return
   }
   loading.value = true
+  let mode: SeminarFilePreviewMode = 'unsupported'
   try {
-    const mode = seminarFilePreviewMode(tab.contentType || '', tab.filename || tab.title)
+    mode = seminarFilePreviewMode(tab.contentType || '', tab.filename || tab.title)
     previewMode.value = mode
     if (mode === 'text') {
-      const blob = await fetchSeminarBackgroundBlob(props.sessionId, tab.fileId)
+      const blob = await fetchSeminarBackgroundBlob(props.sessionId, tab.fileId, abort.signal)
       if (abort.signal.aborted) {
         return
       }
@@ -149,7 +173,7 @@ async function loadActiveTab(tab: SeminarDocTab | null): Promise<void> {
       return
     }
     if (mode === 'image') {
-      const blob = await fetchSeminarBackgroundBlob(props.sessionId, tab.fileId)
+      const blob = await fetchSeminarBackgroundBlob(props.sessionId, tab.fileId, abort.signal)
       if (abort.signal.aborted) {
         return
       }
@@ -161,7 +185,7 @@ async function loadActiveTab(tab: SeminarDocTab | null): Promise<void> {
       if (mode === 'office' && tab.fileId) {
         seminarOfficePreviewFileId.value = tab.fileId
       }
-      const preview = await fetchSeminarBackgroundPreview(props.sessionId, tab.fileId)
+      const preview = await fetchSeminarBackgroundPreview(props.sessionId, tab.fileId, abort.signal)
       if (abort.signal.aborted) {
         return
       }
@@ -179,7 +203,17 @@ async function loadActiveTab(tab: SeminarDocTab | null): Promise<void> {
     if (abort.signal.aborted) {
       return
     }
-    converting.value = false
+    if (mode === 'office') {
+      const recovered = await officeTextFallback(tab, abort.signal)
+      if (abort.signal.aborted) {
+        return
+      }
+      if (recovered) {
+        previewMode.value = 'text'
+        textBody.value = recovered
+        return
+      }
+    }
     previewMode.value = 'unsupported'
     const message = error instanceof Error ? error.message : ''
     if (message.includes('preview_failed') || message.includes('503')) {
@@ -672,15 +706,19 @@ onBeforeUnmount(() => {
 }
 
 .mm-doc-viewer__pdf {
-  flex: 1;
+  flex: 1 0 auto;
+  align-self: stretch;
+  width: 100%;
   min-height: 100%;
-  padding: 12px 10px 24px;
+  box-sizing: border-box;
+  padding: 16px 18px 24px;
   background: #fff;
 }
 
+.mm-doc-viewer__pdf :deep(.showcase-pdf-page),
 .mm-doc-viewer__pdf :deep(.showcase-pdf-page-wrap) {
   background: #fff;
-  box-shadow: 0 1px 6px rgba(28, 25, 23, 0.08);
+  box-shadow: none;
 }
 
 .mm-doc-viewer__canvas {
@@ -690,7 +728,7 @@ onBeforeUnmount(() => {
 }
 
 .mm-doc-viewer__text {
-  flex: 1 1 auto;
+  flex: 1 0 auto;
   margin: 0;
   padding: 16px 18px;
   font-size: 13px;

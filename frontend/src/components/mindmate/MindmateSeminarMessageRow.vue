@@ -53,7 +53,7 @@ import {
   hasGeneratedDiagramImage,
   parseMindmateDiagramLibraryId,
 } from '@/utils/mindmateDiagramMeta'
-import { type SeminarBriefRole, isSeminarBuiltinRole } from '@/utils/mindmateSeminarBrief'
+import { type SeminarBriefRole, seminarBriefRoleLabel } from '@/utils/mindmateSeminarBrief'
 import {
   type SeminarBriefEditPayload,
   parseSeminarBriefCard,
@@ -78,7 +78,7 @@ import {
   seminarBubblePlainText,
   splitSeminarMessageFiles,
 } from '@/utils/mindmateSeminarFolder'
-import { MAX_SEMINAR_HIGHLIGHT_TEXT } from '@/utils/mindmateSeminarHighlights'
+import { MAX_SEMINAR_HIGHLIGHT_TEXT, extendsCutHighlight } from '@/utils/mindmateSeminarHighlights'
 import { type CollabReadCursor, formatCollabMessageStamp } from '@/utils/mindmateSeminarRead'
 import {
   TEACHING_INSTRUCTION_KIND,
@@ -300,14 +300,11 @@ const authorRole = computed((): SeminarBriefRole | null => {
   if (!member) {
     return null
   }
-  return member.role === 'none' ? 'observer' : member.role
+  return member.role
 })
 
 function authorRoleLabel(role: SeminarBriefRole): string {
-  if (isSeminarBuiltinRole(role) || role === 'none') {
-    return t(`mindmate.home.brief.role.${role === 'none' ? 'observer' : role}`)
-  }
-  return role
+  return seminarBriefRoleLabel(role, (key) => t(key))
 }
 
 const selfUserId = computed(() => Number(authStore.user?.id) || 0)
@@ -336,20 +333,30 @@ async function pinHighlight(): Promise<void> {
   if (!sessionId || seminarSpectator.value) {
     return
   }
-  if (highlightState.value === 'mine') {
-    const mine = messageHighlights.value.filter((item) => item.createdByUserId === selfUserId.value)
-    await Promise.all(mine.map((item) => removeSeminarHighlight(sessionId, item.id)))
-    pushSeminarHighlightNotice(sessionId, {
-      kind: 'cancel',
-      ownMessage: false,
-      authorName: authStore.user?.username || t('mindmate.highlights.you'),
-    })
-    return
-  }
   const selection = window.getSelection()?.toString().trim() || ''
   const anchor = window.getSelection()?.anchorNode
   const inBubble = Boolean(selection && bubbleEl.value && anchor && bubbleEl.value.contains(anchor))
-  const text = inBubble ? selection : seminarBubblePlainText(messageBody.value.text)
+  const fullReply = seminarBubblePlainText(props.message.content).slice(
+    0,
+    MAX_SEMINAR_HIGHLIGHT_TEXT
+  )
+  if (highlightState.value === 'mine') {
+    const mine = messageHighlights.value.filter((item) => item.createdByUserId === selfUserId.value)
+    const replaceCut =
+      !inBubble &&
+      mine.length > 0 &&
+      mine.every((item) => extendsCutHighlight(item.text, fullReply))
+    if (!replaceCut) {
+      await Promise.all(mine.map((item) => removeSeminarHighlight(sessionId, item.id)))
+      pushSeminarHighlightNotice(sessionId, {
+        kind: 'cancel',
+        ownMessage: false,
+        authorName: authStore.user?.username || t('mindmate.highlights.you'),
+      })
+      return
+    }
+  }
+  const text = inBubble ? selection : fullReply
   if (!text) {
     return
   }
@@ -390,6 +397,20 @@ const messageStamp = computed(() => formatCollabMessageStamp(props.message.creat
 const briefCard = computed(() => parseSeminarBriefCard(props.message.content))
 
 const summaryCard = computed(() => parseSeminarSummaryCard(props.message.content))
+
+const showDiagramBubbleActions = computed(
+  () => isAssistant.value && !summaryCard.value && sharedCanvasId.value !== null
+)
+
+const showFloatingBubbleActions = computed(() => {
+  if (props.isOwn || props.message.streaming) {
+    return false
+  }
+  if (showDiagramBubbleActions.value) {
+    return true
+  }
+  return !isAssistant.value && props.live !== false
+})
 
 const mentionMenu = ref<{ x: number; y: number; name: string } | null>(null)
 
@@ -450,7 +471,14 @@ function handleMarkdownClick(event: MouseEvent): void {
 
 async function handleCopy(): Promise<void> {
   try {
-    if (isAssistant.value) {
+    if (isAssistant.value && sharedCanvasId.value) {
+      const caption = seminarBubblePlainText(props.message.content)
+      if (!caption) {
+        notify.errorKey('notification.copyFailed')
+        return
+      }
+      await navigator.clipboard.writeText(caption)
+    } else if (isAssistant.value) {
       await copyMindmateAssistantMessage(
         props.message.content,
         typeof window !== 'undefined' ? window.location.host : undefined
@@ -637,6 +665,7 @@ async function openInCanvas(): Promise<void> {
     <MindmateSeminarInfoCard
       v-if="briefCard"
       :model="briefCard"
+      :session-id="sessionId"
       :editable="briefEditable"
       :saving="briefSaving"
       @save="onSaveBrief"
@@ -832,8 +861,9 @@ async function openInCanvas(): Promise<void> {
         />
       </div>
       <MindmateSeminarBubbleActions
-        v-else-if="!message.streaming && !isAssistant && live !== false"
-        :write-actions="!seminarSpectator"
+        v-if="showFloatingBubbleActions"
+        :persistent="showDiagramBubbleActions"
+        :write-actions="live !== false && !seminarSpectator"
         :highlight-state="highlightState"
         @copy="handleCopy"
         @reply="emitReply"

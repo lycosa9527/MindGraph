@@ -250,6 +250,7 @@ export default {
   'mindmate.shareSheet.cancel': 'Peruuta jakaminen',
   'mindmate.shareSheet.download': 'Lataa kuvia',
   'mindmate.shareSheet.heading': 'Collaborative seminar · chat record',
+  'mindmate.shareSheet.headingDialogue': 'Collaborative seminar · conversation highlights',
   'mindmate.shareSheet.exportedAt': 'Vientiaika',
   'mindmate.shareSheet.members': 'Osallistuvat jäsenet',
   'mindmate.shareSheet.memberCount': '{n}',

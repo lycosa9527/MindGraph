@@ -44,7 +44,7 @@ from services.features.mindmate_seminar.diagram_library import (
     save_collab_diagram_for_user,
 )
 from services.features.mindmate_seminar.brief_edit import update_seminar_brief
-from services.features.mindmate_seminar.group_members import list_group_member_ids
+from services.features.mindmate_seminar.group_members import list_group_member_ids, user_observes_seminar
 from services.features.mindmate_seminar.library_archive import (
     list_saved_seminars,
     load_saved_seminar,
@@ -378,6 +378,8 @@ async def poke_collab_member(
     is_host = session.owner_user_id == current_user.id
     if not is_host and not await mgr.is_participant(session.code, current_user.id):
         raise HTTPException(status_code=403, detail="Join the room before poking others")
+    if await user_observes_seminar(session.id, int(current_user.id)):
+        raise HTTPException(status_code=403, detail="observer_readonly")
 
     member_ids = {int(item) for item in await list_group_member_ids(session.id)}
     closed = bool(member_ids) or session.visibility == ONLINE_COLLAB_VISIBILITY_NETWORK

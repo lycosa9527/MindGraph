@@ -30,12 +30,19 @@ export interface SeminarShareLine {
   kind?: 'text' | 'summary' | 'brief' | 'diagram' | 'image' | 'file' | 'voice'
 }
 
-const props = defineProps<{
-  open: boolean
-  title: string
-  lines: SeminarShareLine[]
-  memberCount: number
-}>()
+const props = withDefaults(
+  defineProps<{
+    open: boolean
+    title: string
+    lines: SeminarShareLine[]
+    memberCount: number
+    /** Group seminars keep the 群聊 heading. Dialogue and canvas pass the chat heading. */
+    headingKey?: string
+  }>(),
+  {
+    headingKey: 'mindmate.shareSheet.heading',
+  }
+)
 
 const emit = defineEmits<{
   (e: 'close'): void
@@ -118,7 +125,11 @@ async function download(): Promise<void> {
       backgroundColor: '#ffffff',
       pixelRatio: 2,
     })
-    await deliverExportFile(dataUrlToBlob(dataUrl), 'seminar-share.png')
+    const exportName =
+      props.headingKey === 'mindmate.shareSheet.headingDialogue'
+        ? 'mindmate-share.png'
+        : 'seminar-share.png'
+    await deliverExportFile(dataUrlToBlob(dataUrl), exportName)
     notify.successKey('panels.share.exportOk')
   } catch {
     notify.errorKey('panels.share.exportFail')
@@ -165,7 +176,7 @@ function close(): void {
         class="mm-share-card"
       >
         <header class="mm-share-card__banner">
-          <h3 class="mm-share-card__heading"><I18nText k="mindmate.shareSheet.heading" /></h3>
+          <h3 class="mm-share-card__heading"><I18nText :k="headingKey" /></h3>
           <p
             v-if="title"
             class="mm-share-card__sub"

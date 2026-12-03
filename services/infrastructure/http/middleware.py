@@ -509,6 +509,7 @@ async def add_cache_control_headers(request: Request, call_next):
 
     Strategy:
     - /assets/* (content-hashed Vue bundles): cache 1 year, immutable
+    - /pdfjs/* (unhashed pdf.js CMaps, fonts, WASM): cache 1 hour
     - SPA shell routes, HTML, PWA bootstrap (sw.js, manifest): no-store
     - /api/* without explicit Cache-Control: no-store (SSE/image routes set their own)
 
@@ -522,6 +523,9 @@ async def add_cache_control_headers(request: Request, call_next):
 
     if path.startswith("/assets/"):
         response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+    elif path.startswith("/pdfjs/"):
+        # Unhashed CMaps and WASM. Reused across previews, refreshed after a deploy.
+        response.headers["Cache-Control"] = "public, max-age=3600"
     elif (
         should_apply_no_cache(path, content_type)
         or should_apply_api_no_cache(path, response)

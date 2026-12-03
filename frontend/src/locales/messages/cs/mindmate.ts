@@ -250,6 +250,7 @@ export default {
   'mindmate.shareSheet.cancel': 'Zrušit sdílení',
   'mindmate.shareSheet.download': 'Stáhnout obrázky',
   'mindmate.shareSheet.heading': 'Collaborative seminar · chat record',
+  'mindmate.shareSheet.headingDialogue': 'Collaborative seminar · conversation highlights',
   'mindmate.shareSheet.exportedAt': 'Čas exportu',
   'mindmate.shareSheet.members': 'Zúčastnění členové',
   'mindmate.shareSheet.memberCount': '{n}',

@@ -23,7 +23,17 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 from models.domain.auth import MINDMATE_AGENT_NAME_MAX_LENGTH, Organization
 from models.domain.messages import Language, Messages
-from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from services.auth.org_mindmate_avatar_cos import (
+    MindmateAvatarStoreError,
+    delete_org_mindmate_avatar_objects,
+    mindmate_avatar_cos_enabled,
+    mindmate_avatar_object_key_from_url,
+    mindmate_avatar_org_id_from_url,
+    mindmate_avatar_url_for_client,
+    publish_mindmate_avatar_bytes,
+    release_superseded_mindmate_avatar,
+    revert_published_mindmate_avatar,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -60,7 +70,7 @@ def mindmate_branding_list_fields(org: Organization) -> dict[str, Any]:
     return {
         "mindmate_agent_name": agent_name or None,
         "mindmate_agent_alias": agent_alias or None,
-        "mindmate_agent_avatar_url": avatar_url or None,
+        "mindmate_agent_avatar_url": mindmate_avatar_url_for_client(avatar_url or None),
     }
 
 
@@ -122,12 +132,48 @@ def _unlink_if_exists(filepath: Path) -> None:
         logger.warning("Failed to delete MindMate avatar %s: %s", filepath, exc)
 
 
+def _local_file_for_published_url(avatar_url: str) -> Optional[Path]:
+    """Disk file written before a COS upload of the same image."""
+    org_id = mindmate_avatar_org_id_from_url(avatar_url)
+    if org_id is None:
+        return None
+    path = avatar_url.split("?", 1)[0].lower()
+    filename = ORG_AVATAR_GIF_FILENAME if path.endswith(".gif") else ORG_AVATAR_PNG_FILENAME
+    return mindmate_org_avatar_dir(org_id) / filename
+
+
+def _drop_new_local_avatar(old_avatar_url: Optional[str], new_path: Optional[Path]) -> None:
+    """Remove a local file that lost the database commit."""
+    if new_path is None or not new_path.is_file():
+        return
+    old_path = local_mindmate_avatar_path(old_avatar_url)
+    if old_path is not None and new_path.resolve() == old_path.resolve():
+        return
+    _unlink_if_exists(new_path)
+
+
+def _drop_local_avatar_dir(org_id: int) -> None:
+    """Remove the on-disk copy after the database stores a COS URL."""
+    org_dir = mindmate_org_avatar_dir(org_id)
+    if not org_dir.is_dir():
+        return
+    try:
+        shutil.rmtree(org_dir)
+    except OSError as exc:
+        logger.warning("Failed to remove MindMate avatar dir %s: %s", org_dir, exc)
+
+
 def finalize_mindmate_avatar_upload(
     org_id: int,
     old_avatar_url: Optional[str],
     new_avatar_url: str,
 ) -> None:
     """Remove superseded avatar files after the DB URL has been committed."""
+    if mindmate_avatar_object_key_from_url(new_avatar_url):
+        _drop_local_avatar_dir(org_id)
+        purge_legacy_flat_org_avatars(org_id)
+        release_superseded_mindmate_avatar(org_id, old_avatar_url, new_avatar_url)
+        return
     org_dir = mindmate_org_avatar_dir(org_id)
     new_path = local_mindmate_avatar_path(new_avatar_url)
     old_path = local_mindmate_avatar_path(old_avatar_url)
@@ -138,6 +184,7 @@ def finalize_mindmate_avatar_upload(
 
     if old_path is not None and new_path is not None and old_path.resolve() != new_path.resolve():
         _unlink_if_exists(old_path)
+    release_superseded_mindmate_avatar(org_id, old_avatar_url, new_avatar_url)
 
 
 def revert_mindmate_avatar_upload(
@@ -145,13 +192,9 @@ def revert_mindmate_avatar_upload(
     new_avatar_url: str,
 ) -> None:
     """Remove a newly written avatar file when the DB commit fails."""
-    new_path = local_mindmate_avatar_path(new_avatar_url)
-    old_path = local_mindmate_avatar_path(old_avatar_url)
-    if new_path is None or not new_path.is_file():
-        return
-    if old_path is not None and new_path.resolve() == old_path.resolve():
-        return
-    _unlink_if_exists(new_path)
+    new_path = local_mindmate_avatar_path(new_avatar_url) or _local_file_for_published_url(new_avatar_url)
+    _drop_new_local_avatar(old_avatar_url, new_path)
+    revert_published_mindmate_avatar(old_avatar_url, new_avatar_url)
 
 
 def _cleanup_stale_upload_temps(org_dir: Path) -> None:
@@ -186,6 +229,7 @@ def purge_org_mindmate_avatar_storage(org_id: int) -> None:
         except OSError as exc:
             logger.warning("Failed to remove MindMate avatar dir %s: %s", org_dir, exc)
     purge_legacy_flat_org_avatars(org_id)
+    delete_org_mindmate_avatar_objects(org_id)
 
 
 def apply_mindmate_branding_on_update(
@@ -241,13 +285,20 @@ def apply_mindmate_branding_on_update(
                     status_code=status.HTTP_400_BAD_REQUEST,
                     detail=error_msg,
                 )
-            if stripped and _canonical_avatar_relative_path(_avatar_url_path_part(stripped)) is None:
+            if stripped and not _avatar_url_allowed(stripped):
                 error_msg = Messages.error("mindmate_agent_avatar_url_invalid", lang)
                 raise HTTPException(
                     status_code=status.HTTP_400_BAD_REQUEST,
                     detail=error_msg,
                 )
             setattr(org, "mindmate_agent_avatar_url", stripped if stripped else None)
+
+
+def _avatar_url_allowed(avatar_url: str) -> bool:
+    """True for a canonical local file or a public object in our avatar folder."""
+    if _canonical_avatar_relative_path(_avatar_url_path_part(avatar_url)) is not None:
+        return True
+    return mindmate_avatar_object_key_from_url(avatar_url) is not None
 
 
 def _raise_invalid_image(exc: Exception) -> None:
@@ -348,21 +399,15 @@ def _process_animated_gif_avatar(
     return frames, durations
 
 
-def _write_avatar_atomically(
-    org_dir: Path,
+def _encode_avatar_bytes(
     *,
     animated: bool,
     static_image: Optional[Image.Image],
     gif_frames: Optional[list[Image.Image]],
     gif_durations: Optional[list[int]],
-) -> Path:
-    """Write avatar atomically."""
-    org_dir.mkdir(parents=True, exist_ok=True)
-    _cleanup_stale_upload_temps(org_dir)
-    final_name = ORG_AVATAR_GIF_FILENAME if animated else ORG_AVATAR_PNG_FILENAME
-    final_path = org_dir / final_name
-    temp_path = org_dir / f".upload-{uuid.uuid4().hex}.{final_name}"
-
+) -> bytes:
+    """Encode the processed avatar. Closes the images it is given."""
+    buffer = BytesIO()
     try:
         if animated:
             if not gif_frames:
@@ -372,7 +417,8 @@ def _write_avatar_atomically(
                 )
             append_images = gif_frames[1:] if len(gif_frames) > 1 else []
             gif_frames[0].save(
-                temp_path,
+                buffer,
+                format="GIF",
                 save_all=True,
                 append_images=append_images,
                 loop=0,
@@ -385,20 +431,34 @@ def _write_avatar_atomically(
                     status_code=status.HTTP_400_BAD_REQUEST,
                     detail="mindmate_avatar_invalid_image",
                 )
-            static_image.save(temp_path, "PNG", optimize=True)
+            static_image.save(buffer, format="PNG", optimize=True)
+    finally:
+        if animated and gif_frames:
+            for frame in gif_frames:
+                frame.close()
+        elif static_image is not None:
+            static_image.close()
+    return buffer.getvalue()
+
+
+def _write_avatar_atomically(
+    org_dir: Path,
+    payload: bytes,
+    *,
+    animated: bool,
+) -> Path:
+    """Write avatar bytes atomically."""
+    org_dir.mkdir(parents=True, exist_ok=True)
+    _cleanup_stale_upload_temps(org_dir)
+    final_name = ORG_AVATAR_GIF_FILENAME if animated else ORG_AVATAR_PNG_FILENAME
+    final_path = org_dir / final_name
+    temp_path = org_dir / f".upload-{uuid.uuid4().hex}.{final_name}"
+    try:
+        temp_path.write_bytes(payload)
         os.replace(temp_path, final_path)
-    except HTTPException:
+    except OSError:
         _unlink_if_exists(temp_path)
         raise
-    except BACKGROUND_INFRA_ERRORS:
-        _unlink_if_exists(temp_path)
-        raise
-
-    if animated and gif_frames:
-        for frame in gif_frames[1:]:
-            frame.close()
-        gif_frames[0].close()
-
     return final_path
 
 
@@ -438,15 +498,22 @@ async def save_mindmate_agent_avatar(org: Organization, file: UploadFile) -> str
         _raise_invalid_image(exc)
 
     org_id = cast(int, getattr(org, "id", 0))
-    org_dir = mindmate_org_avatar_dir(org_id)
-    _write_avatar_atomically(
-        org_dir,
+    payload = _encode_avatar_bytes(
         animated=animated,
         static_image=static_image,
         gif_frames=gif_frames,
         gif_durations=gif_durations,
     )
-    purge_legacy_flat_org_avatars(org_id)
+    if mindmate_avatar_cos_enabled():
+        try:
+            return publish_mindmate_avatar_bytes(org_id, payload, animated=animated)
+        except MindmateAvatarStoreError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="mindmate_avatar_unavailable",
+            ) from exc
 
+    _write_avatar_atomically(mindmate_org_avatar_dir(org_id), payload, animated=animated)
+    purge_legacy_flat_org_avatars(org_id)
     canonical = mindmate_org_avatar_public_url(org_id, animated=animated)
     return f"{canonical}?v={int(time.time())}"

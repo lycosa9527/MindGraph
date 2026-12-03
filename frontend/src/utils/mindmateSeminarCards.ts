@@ -132,6 +132,47 @@ export function parseSeminarBriefCard(content: string): SeminarBriefCardModel | 
   }
 }
 
+/**
+ * Apply a rewritten brief to the pinned card.
+ * A matching id wins. Otherwise the first brief row is the card still on screen.
+ */
+export function patchSeminarBriefRows<T extends { id?: number; content: string }>(
+  rows: readonly T[],
+  messageId: number | null,
+  content: string
+): T[] | null {
+  const nextText = content.trim()
+  if (!nextText) {
+    return null
+  }
+  if (messageId != null && rows.some((row) => row.id === messageId)) {
+    let changed = false
+    const next = rows.map((row) => {
+      if (row.id !== messageId || row.content === nextText) {
+        return row
+      }
+      changed = true
+      return { ...row, content: nextText }
+    })
+    return changed ? next : null
+  }
+  let replaced = false
+  const next = rows.map((row) => {
+    if (replaced || parseSeminarBriefCard(row.content) == null) {
+      return row
+    }
+    replaced = true
+    if (row.content === nextText) {
+      return row
+    }
+    return { ...row, content: nextText }
+  })
+  if (!replaced || next.every((row, index) => row === rows[index])) {
+    return null
+  }
+  return next
+}
+
 export function seminarBriefSeedContent(body: string): string {
   const text = body.trim()
   if (text.startsWith(SEMINAR_BRIEF_MARKER)) {

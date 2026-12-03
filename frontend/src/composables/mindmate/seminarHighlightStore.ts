@@ -1,6 +1,6 @@
 /**
- * Shared seminar highlights. The list comes from the seminar API.
- * A one-time read of the old browser cache uploads pins that never reached the server.
+ * Shared seminar highlights. The list is the Postgres rows for this seminar.
+ * Pins left in this browser from before that table are uploaded once, then the cache key is removed.
  */
 import { ref } from 'vue'
 
@@ -11,7 +11,6 @@ import {
   deleteSeminarHighlightApi,
   highlightDedupeKey,
   listSeminarHighlightsApi,
-  mergeSeminarHighlights,
 } from '@/utils/mindmateSeminarHighlights'
 
 /** Group highlights pinned from chat. Loaded from the seminar API. */
@@ -26,8 +25,21 @@ function highlightsStorageKey(sessionId: string): string {
 function readLocalHighlights(sessionId: string): SeminarHighlight[] {
   try {
     const raw = localStorage.getItem(highlightsStorageKey(sessionId))
-    const parsed = raw ? (JSON.parse(raw) as SeminarHighlight[]) : []
-    return Array.isArray(parsed) ? parsed : []
+    const parsed = raw ? (JSON.parse(raw) as unknown) : []
+    if (!Array.isArray(parsed)) {
+      return []
+    }
+    return parsed.flatMap((item) => {
+      if (!item || typeof item !== 'object') {
+        return []
+      }
+      const row = item as SeminarHighlight
+      const text = typeof row.text === 'string' ? row.text.trim() : ''
+      if (!text) {
+        return []
+      }
+      return [{ ...row, text }]
+    })
   } catch {
     return []
   }
@@ -46,13 +58,59 @@ export function clearSeminarHighlightList(): void {
   seminarHighlights.value = []
 }
 
-export function upsertSeminarHighlight(item: SeminarHighlight): void {
+function upsertSeminarHighlight(item: SeminarHighlight): void {
   const rest = seminarHighlights.value.filter((row) => row.id !== item.id)
   seminarHighlights.value = [item, ...rest]
 }
 
-export function dropSeminarHighlight(id: string): void {
+function dropSeminarHighlight(id: string): void {
   seminarHighlights.value = seminarHighlights.value.filter((row) => row.id !== id)
+}
+
+const SETTLED_CACHE_ERRORS = new Set(['duplicate', 'observer_readonly', 'forbidden', 'empty'])
+
+function cachePinSettled(error: unknown): boolean {
+  return error instanceof Error && SETTLED_CACHE_ERRORS.has(error.message)
+}
+
+async function uploadCachedHighlights(
+  sessionId: string,
+  remote: SeminarHighlight[],
+  token: number
+): Promise<void> {
+  const leftovers = readLocalHighlights(sessionId)
+  if (leftovers.length === 0) {
+    dropLocalHighlights(sessionId)
+    return
+  }
+  const remoteKeys = new Set(remote.map(highlightDedupeKey))
+  let pending = false
+  for (const item of leftovers) {
+    if (remoteKeys.has(highlightDedupeKey(item))) {
+      continue
+    }
+    try {
+      const saved = await createSeminarHighlightApi(sessionId, {
+        text: item.text.slice(0, MAX_SEMINAR_HIGHLIGHT_TEXT),
+        authorName: item.authorName,
+        createdByName: item.createdByName,
+        messageId: item.messageId,
+        messageAt: item.messageAt,
+      })
+      if (token !== highlightsLoadToken) {
+        return
+      }
+      upsertSeminarHighlight(saved)
+      remoteKeys.add(highlightDedupeKey(saved))
+    } catch (error) {
+      if (!cachePinSettled(error)) {
+        pending = true
+      }
+    }
+  }
+  if (token === highlightsLoadToken && !pending) {
+    dropLocalHighlights(sessionId)
+  }
 }
 
 export function applyRemoteSeminarHighlight(
@@ -72,43 +130,15 @@ export async function loadSeminarHighlights(sessionId: string): Promise<void> {
     seminarHighlights.value = []
     return
   }
-  const leftovers = readLocalHighlights(sessionId)
   try {
     const remote = await listSeminarHighlightsApi(sessionId)
     if (token !== highlightsLoadToken) {
       return
     }
-    seminarHighlights.value = mergeSeminarHighlights(remote, leftovers)
-    let migrateOk = true
-    const remoteKeys = new Set(remote.map(highlightDedupeKey))
-    for (const item of leftovers) {
-      if (!item.text.trim() || remoteKeys.has(highlightDedupeKey(item))) {
-        continue
-      }
-      try {
-        const saved = await createSeminarHighlightApi(sessionId, {
-          text: item.text,
-          authorName: item.authorName,
-          createdByName: item.createdByName,
-          messageId: item.messageId,
-          messageAt: item.messageAt,
-        })
-        if (token !== highlightsLoadToken) {
-          return
-        }
-        upsertSeminarHighlight(saved)
-        remoteKeys.add(highlightDedupeKey(saved))
-      } catch {
-        migrateOk = false
-      }
-    }
-    if (migrateOk) {
-      dropLocalHighlights(sessionId)
-    }
+    seminarHighlights.value = remote
+    await uploadCachedHighlights(sessionId, remote, token)
   } catch {
-    if (token === highlightsLoadToken) {
-      seminarHighlights.value = leftovers
-    }
+    // Keep the last server list. A failed load must not paint the browser cache.
   }
 }
 

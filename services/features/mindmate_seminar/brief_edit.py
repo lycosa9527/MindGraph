@@ -14,7 +14,6 @@ from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple
 
 from sqlalchemy import or_, select
-from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.domain.auth import User
@@ -28,10 +27,12 @@ from services.features.mindmate_seminar.redis_mirror import mirror_live_session_
 from services.features.mindmate_seminar.seminar_roles import (
     SEMINAR_ROLE_LEADER,
     SEMINAR_ROLE_UNASSIGNED,
+    effective_seminar_role,
     normalize_seminar_role,
     resolve_seminar_leader_id,
 )
 from services.features.mindmate_seminar.ws_broadcast import broadcast_to_all
+from services.utils.error_types import DATABASE_ERRORS, REDIS_ERRORS
 from utils.db.session_open import system_rls_session
 
 logger = logging.getLogger(__name__)
@@ -270,7 +271,8 @@ async def update_seminar_brief(
             return None, "not_found"
         parsed = seminar_brief_sections(message.content)
         old_topic = " ".join(parsed.topic) if parsed is not None else ""
-        next_text = rewrite_seminar_brief_text(message.content, goals, resources, topic_text)
+        people_lines = await _people_lines_for_rewrite(db, session, parsed)
+        next_text = rewrite_seminar_brief_text(message.content, goals, resources, topic_text, people_lines)
         if next_text is None:
             return None, "not_found"
         if len(next_text) > MINDMATE_COLLAB_MAX_CHAT_CONTENT_CHARS:
@@ -324,31 +326,51 @@ async def _roster_people_lines(
                 MindmateSeminarMember.seminar_role,
                 MindmateSeminarMember.accepted,
                 MindmateSeminarMember.joined_at,
+                MindmateSeminarMember.invited,
                 User.name,
             )
             .join(User, User.id == MindmateSeminarMember.user_id)
             .where(MindmateSeminarMember.session_id == session.id)
         )
     ).all()
-    roles = {int(user_id): normalize_seminar_role(role) for user_id, role, _accepted, _joined, _name in rows}
+    roles: dict[int, str] = {}
+    for user_id, role, _accepted, _joined, invited, _name in rows:
+        stored = None if role is None else str(role)
+        roles[int(user_id)] = effective_seminar_role(stored, invited=bool(invited))
     leader_id = resolve_seminar_leader_id(roles, int(session.owner_user_id))
     ordered = sorted(
         rows,
         key=lambda row: (0 if int(row[0]) == leader_id else 1, row[3] is None, row[3]),
     )
     lines = list(visibility)
-    for index, (user_id, role, accepted, _joined, name) in enumerate(ordered, start=1):
-        display_role = SEMINAR_ROLE_LEADER if int(user_id) == leader_id else normalize_seminar_role(role)
+    for index, (user_id, _role, accepted, _joined, _invited, name) in enumerate(ordered, start=1):
+        seat_role = roles[int(user_id)]
+        display_role = SEMINAR_ROLE_LEADER if int(user_id) == leader_id else seat_role
         display_name = str(name or "").strip() or f"User {user_id}"
         lines.append(format_brief_roster_line(index, display_name, display_role, accepted is False, language))
     return lines
+
+
+async def _people_lines_for_rewrite(
+    db: AsyncSession,
+    session: MindmateSeminarSession,
+    parsed: Optional[SeminarBriefParts],
+) -> Optional[List[str]]:
+    """Current roster lines, or None when the member table has nobody to publish."""
+    if parsed is None:
+        return None
+    language = "en" if parsed.labels["people"] == _LABELS_EN["people"] else "zh"
+    roster_lines = await _roster_people_lines(db, session, language, brief_visibility_lines(parsed.people))
+    if any(_NUMBERED_LINE.match(line) for line in roster_lines):
+        return roster_lines
+    return None
 
 
 async def sync_seminar_brief_people(session_id: str) -> None:
     """Rewrite the pinned brief roster after members are added, removed, or reassigned."""
     try:
         await _sync_seminar_brief_people(session_id)
-    except SQLAlchemyError as exc:
+    except DATABASE_ERRORS + REDIS_ERRORS as exc:
         logger.warning("[MindmateSeminar] brief people sync failed session=%s err=%s", session_id, exc)
 
 
@@ -371,8 +393,7 @@ async def _sync_seminar_brief_people(session_id: str) -> None:
         parsed = seminar_brief_sections(message.content)
         if parsed is None:
             return
-        language = "en" if parsed.labels["people"] == _LABELS_EN["people"] else "zh"
-        people_lines = await _roster_people_lines(db, session, language, brief_visibility_lines(parsed.people))
+        people_lines = await _people_lines_for_rewrite(db, session, parsed)
         next_text = rewrite_seminar_brief_text(message.content, people=people_lines)
         if next_text is None or next_text == message.content:
             return

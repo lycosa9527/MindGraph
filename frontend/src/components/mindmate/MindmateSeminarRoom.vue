@@ -155,13 +155,16 @@ const { displayName: mindmateAgentName, avatarUrl: mindmateAvatarUrl } = useMind
 
 const normalizedCode = computed(() => formatMindmateSeminarCode(props.roomCode))
 
+const rosterMembers = computed(() =>
+  sharedGroupMembers.value.length > 0 ? sharedGroupMembers.value : props.members
+)
+
 const isSpectator = computed(() => {
   const selfId = Number(authStore.user?.id || 0)
   if (!selfId) {
     return false
   }
-  const roster = sharedGroupMembers.value.length > 0 ? sharedGroupMembers.value : props.members
-  const self = roster.find((member) => member.userId === selfId)
+  const self = rosterMembers.value.find((member) => member.userId === selfId)
   return self?.role === 'observer'
 })
 
@@ -658,10 +661,7 @@ async function pinSelected(): Promise<void> {
     if (!text) {
       continue
     }
-    const authorName =
-      row.msg.role === 'assistant'
-        ? mindmateAgentName.value
-        : row.msg.username?.trim() || t('mindmate.highlights.you')
+    const authorName = shareAuthorName(row.msg)
     const added = await addSeminarHighlight(sessionId, {
       text,
       authorName,
@@ -1050,8 +1050,7 @@ const shareLines = computed(() => {
 })
 
 const shareMemberCount = computed(() => {
-  const rosterCount =
-    sharedGroupMembers.value.length > 0 ? sharedGroupMembers.value.length : props.members.length
+  const rosterCount = rosterMembers.value.length
   if (rosterCount > 0) {
     return rosterCount
   }
@@ -1544,7 +1543,7 @@ watch(seminarHighlightNotices, () => {
       :preselect-keys="summaryPreselect"
       :topic="briefTopic"
       :goals="briefGoals"
-      :members="sharedGroupMembers.length > 0 ? sharedGroupMembers : members"
+      :members="rosterMembers"
       :highlights="seminarHighlights"
       :session-id="room?.sessionId || ''"
       @close="summaryOpen = false"

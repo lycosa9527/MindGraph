@@ -22,17 +22,25 @@ import {
   seminarFileDocId,
   seminarServerArtifacts,
   seminarSpectator,
+  seminarTranscriptDiagrams,
+  seminarTranscriptDocuments,
   upsertSeminarServerArtifact,
 } from '@/composables/mindmate/mindmateSeminarChrome'
 import type { MindmateSeminarMessage } from '@/composables/mindmate/useMindmateSeminar'
 import {
+  type SeminarDiagramArtifact,
   type SeminarDocumentArtifact,
   collectSeminarDiagramArtifacts,
   collectSeminarDocumentArtifacts,
+  mergeSeminarDiagramArtifacts,
+  mergeSeminarDocumentArtifacts,
+  seminarDiagramCanvasId,
+  seminarDiagramSaveTarget,
 } from '@/utils/mindmateSeminarArtifacts'
 import {
   collabDiagramSaveFailureKey,
   saveCollabDiagramToLibrary,
+  saveSharedCanvasDiagram,
 } from '@/utils/mindmateSeminarDiagramLibrary'
 import {
   type SeminarBackgroundFile,
@@ -77,32 +85,26 @@ watch(
 )
 
 const diagrams = computed(() => {
-  const fromMessages = collectSeminarDiagramArtifacts(props.messages)
-  const imageByDiagram = new Map<string, string>()
-  for (const item of fromMessages) {
-    if (item.diagramId && item.imagePath) {
-      imageByDiagram.set(item.diagramId, item.imagePath)
+  const shelved: SeminarDiagramArtifact[] = seminarServerArtifacts.value.flatMap((file) => {
+    const diagramId = (file.diagramId || '').trim().toLowerCase()
+    if (!diagramId) {
+      return []
     }
-  }
-  const shelved = seminarServerArtifacts.value
-    .filter((file) => file.diagramId)
-    .map((file) => {
-      const diagramId = (file.diagramId || '').toLowerCase()
-      return {
-        previewId: diagramId || file.id,
+    return [
+      {
+        previewId: diagramId,
         label: file.filename,
         messageId: file.sourceMessageId,
-        imagePath: imageByDiagram.get(diagramId) || '',
-      }
-    })
-  const seen = new Set(shelved.map((item) => item.previewId))
-  const fromChat = fromMessages.filter((item) => {
-    if (seen.has(item.previewId)) {
-      return false
-    }
-    return !item.diagramId || !seen.has(item.diagramId)
+        imagePath: '',
+        diagramId,
+      },
+    ]
   })
-  return [...shelved, ...fromChat]
+  const extras = [
+    ...seminarTranscriptDiagrams.value,
+    ...collectSeminarDiagramArtifacts(props.messages),
+  ]
+  return mergeSeminarDiagramArtifacts(shelved, extras)
 })
 const documents = computed(() => {
   const archived = seminarServerArtifacts.value
@@ -114,11 +116,11 @@ const documents = computed(() => {
       messageId: file.sourceMessageId,
       backgroundFileId: file.id,
     }))
-  const seen = new Set(archived.map((doc) => doc.backgroundFileId))
-  const fromChat = collectSeminarDocumentArtifacts(props.messages).filter((doc) => {
-    return !doc.backgroundFileId || !seen.has(doc.backgroundFileId)
-  })
-  return [...archived, ...fromChat]
+  const extras = [
+    ...seminarTranscriptDocuments.value,
+    ...collectSeminarDocumentArtifacts(props.messages),
+  ]
+  return mergeSeminarDocumentArtifacts(archived, extras)
 })
 
 const transcripts = computed(() =>
@@ -256,8 +258,12 @@ async function onArtifactCommand(command: string, doc: SeminarDocumentArtifact):
 }
 
 function citeDocument(doc: SeminarDocumentArtifact): void {
+  const fileId = doc.backgroundFileId
+  if (!fileId) {
+    return
+  }
   citeSeminarFile({
-    fileId: doc.backgroundFileId || `doc:${doc.id}`,
+    fileId,
     filename: doc.title,
     contentType: 'application/octet-stream',
     sizeBytes: 0,
@@ -265,45 +271,61 @@ function citeDocument(doc: SeminarDocumentArtifact): void {
   notify.successKey('mindmate.docViewer.cited')
 }
 
-function openDiagram(previewId: string, label: string, imagePath: string): void {
-  if (!imagePath) {
+function openDiagram(item: SeminarDiagramArtifact): void {
+  const label = diagramLabel(item.label)
+  const canvasId = seminarDiagramCanvasId(item)
+  if (canvasId) {
     openSeminarDoc({
-      id: `canvas:${previewId}`,
+      id: `canvas:${canvasId}`,
       kind: 'diagram',
-      title: diagramLabel(label),
-      diagramId: previewId,
+      title: label,
+      diagramId: canvasId,
+      previewId: item.previewId,
+      imagePath: item.imagePath,
     })
     return
   }
   openSeminarDoc({
-    id: seminarDiagramDocId(previewId),
+    id: seminarDiagramDocId(item.previewId),
     kind: 'diagram',
-    title: diagramLabel(label),
-    previewId,
-    imagePath,
+    title: label,
+    previewId: item.previewId,
+    imagePath: item.imagePath,
   })
 }
 
-function citeDiagram(label: string, imagePath: string): void {
+function citeDiagram(item: SeminarDiagramArtifact): void {
+  const ref = item.imagePath || seminarDiagramCanvasId(item)
+  if (!ref) {
+    return
+  }
   citeSeminarFile({
-    fileId: `diagram:${imagePath}`,
-    filename: diagramLabel(label),
+    fileId: `diagram:${ref}`,
+    filename: diagramLabel(item.label),
     contentType: 'image/png',
     sizeBytes: 0,
-    diagramId: imagePath,
+    diagramId: ref,
   })
   notify.successKey('mindmate.docViewer.cited')
 }
 
-async function saveDiagram(previewId: string): Promise<void> {
-  if (!props.sessionId || savingId.value) {
+function diagramSaveId(item: SeminarDiagramArtifact): string {
+  return seminarDiagramSaveTarget(item)?.id || ''
+}
+
+async function saveDiagram(item: SeminarDiagramArtifact): Promise<void> {
+  const target = seminarDiagramSaveTarget(item)
+  if (!props.sessionId || !target || savingId.value) {
     return
   }
-  savingId.value = previewId
+  savingId.value = target.id
   try {
-    const result = await saveCollabDiagramToLibrary(props.sessionId, previewId)
+    const result =
+      target.kind === 'canvas'
+        ? await saveSharedCanvasDiagram(props.sessionId, target.id)
+        : await saveCollabDiagramToLibrary(props.sessionId, target.id)
     if (result.ok) {
-      savedIds.value = [...savedIds.value, previewId]
+      savedIds.value = [...savedIds.value, target.id]
       notify.successKey('mindmate.artifacts.saved')
       return
     }
@@ -399,7 +421,7 @@ async function saveDiagram(previewId: string): Promise<void> {
             />
           </button>
           <button
-            v-if="!seminarSpectator"
+            v-if="doc.backgroundFileId && !seminarSpectator"
             type="button"
             class="mm-artifact-side__cite"
             :aria-label="t('mindmate.docViewer.cite')"
@@ -485,7 +507,7 @@ async function saveDiagram(previewId: string): Promise<void> {
           <button
             type="button"
             class="mm-artifact-side__open"
-            @click="openDiagram(item.previewId, item.label, item.imagePath)"
+            @click="openDiagram(item)"
           >
             <img
               v-if="item.imagePath && !thumbBroken(item.previewId)"
@@ -502,7 +524,7 @@ async function saveDiagram(previewId: string): Promise<void> {
             class="mm-artifact-side__cite"
             :aria-label="t('mindmate.docViewer.cite')"
             :title="t('mindmate.docViewer.cite')"
-            @click="citeDiagram(item.label, item.imagePath)"
+            @click="citeDiagram(item)"
           >
             <Quote
               :size="15"
@@ -512,11 +534,15 @@ async function saveDiagram(previewId: string): Promise<void> {
           <ElButton
             size="small"
             text
-            :disabled="isSaved(item.previewId) || savingId === item.previewId"
-            @click="saveDiagram(item.previewId)"
+            :disabled="
+              !diagramSaveId(item) ||
+              isSaved(diagramSaveId(item)) ||
+              savingId === diagramSaveId(item)
+            "
+            @click="saveDiagram(item)"
           >
             <I18nText
-              v-if="isSaved(item.previewId)"
+              v-if="isSaved(diagramSaveId(item))"
               k="mindmate.artifacts.saved"
               dense
             />
@@ -577,7 +603,7 @@ async function saveDiagram(previewId: string): Promise<void> {
             </span>
           </button>
           <button
-            v-if="!seminarSpectator"
+            v-if="doc.backgroundFileId && !seminarSpectator"
             type="button"
             class="mm-artifact-side__cite"
             :aria-label="t('mindmate.docViewer.cite')"

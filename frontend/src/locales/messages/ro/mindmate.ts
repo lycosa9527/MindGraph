@@ -250,6 +250,7 @@ export default {
   'mindmate.shareSheet.cancel': 'Anulați distribuirea',
   'mindmate.shareSheet.download': 'Descărcați imagini',
   'mindmate.shareSheet.heading': 'Collaborative seminar · chat record',
+  'mindmate.shareSheet.headingDialogue': 'Collaborative seminar · conversation highlights',
   'mindmate.shareSheet.exportedAt': 'Timp de export',
   'mindmate.shareSheet.members': 'Membrii participanți',
   'mindmate.shareSheet.memberCount': '{n}',

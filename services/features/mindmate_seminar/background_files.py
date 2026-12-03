@@ -12,6 +12,7 @@ Proprietary License
 from __future__ import annotations
 
 import asyncio
+import logging
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -19,7 +20,7 @@ from typing import Any, Optional
 from uuid import uuid4
 
 from fastapi import UploadFile
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -39,7 +40,10 @@ from services.features.workshop_chat.attachment_storage import (
     is_legacy_disk_path,
     local_path_for_key,
 )
+from services.utils.error_types import FILE_IO_ERRORS
 from utils.db.session_open import system_rls_session
+
+logger = logging.getLogger(__name__)
 
 STATIC_ROOT = Path(__file__).parent.parent.parent.parent / "static" / "mindmate_seminar"
 
@@ -218,18 +222,59 @@ async def list_reply_artifacts(session_id: str) -> list[dict[str, object]]:
     return payloads
 
 
+async def list_shelved_diagram_visuals(session_id: str) -> list[dict[str, object]]:
+    """Mind maps filed on 资源 or 产物.
+
+    Moving a diagram onto 资源 used to clear the artifact flag, so the other
+    members' 思维图示 went empty even though the shelf row was still there.
+    """
+    async with system_rls_session() as db:
+        result = await db.execute(
+            select(MindmateSeminarBackgroundFile)
+            .where(
+                MindmateSeminarBackgroundFile.session_id == session_id,
+                MindmateSeminarBackgroundFile.diagram_id.is_not(None),
+                MindmateSeminarBackgroundFile.diagram_id != "",
+                or_(
+                    MindmateSeminarBackgroundFile.listed.is_(True),
+                    MindmateSeminarBackgroundFile.artifact.is_(True),
+                ),
+            )
+            .order_by(MindmateSeminarBackgroundFile.created_at.asc())
+        )
+        rows = list(result.scalars().all())
+    visuals: list[dict[str, object]] = []
+    for row in rows:
+        diagram_id = (row.diagram_id or "").strip().lower()
+        if not diagram_id:
+            continue
+        visuals.append(
+            {
+                "preview_id": diagram_id,
+                "label": row.filename,
+                "message_id": row.source_message_id,
+                "image_path": "",
+                "diagram_id": diagram_id,
+            }
+        )
+    return visuals
+
+
 async def _mirror_local_copies(copies: list[tuple[str, str]]) -> None:
     """Copy seminar files that still exist only on this host up to COS."""
     for storage_key, content_type in copies:
         disk = seminar_disk_path(storage_key)
         if disk is None or not disk.is_file():
             continue
-        await asyncio.to_thread(
-            mirror_local_seminar_file_sync,
-            storage_key,
-            disk,
-            content_type=content_type,
-        )
+        try:
+            await asyncio.to_thread(
+                mirror_local_seminar_file_sync,
+                storage_key,
+                disk,
+                content_type=content_type,
+            )
+        except FILE_IO_ERRORS as exc:
+            logger.warning("[SeminarFiles] COS mirror skipped key=%s: %s", storage_key, exc)
 
 
 async def save_generated_background_file(
@@ -456,12 +501,21 @@ async def delete_background_file(session_id: str, file_id: str) -> dict[str, Any
 
     Returns a small payload when the row was on the resource or artifact shelf,
     so the room can announce the removal. Chat-only attachments stay quiet.
+    A conversation diagram that is in both shelves only leaves 资源; 产物 stays.
     """
     notice: dict[str, Any] | None = None
     async with system_rls_session() as db:
         row = await db.get(MindmateSeminarBackgroundFile, file_id)
         if row is None or row.session_id != session_id:
             raise ValueError("room_not_found")
+        if row.diagram_id and row.listed and row.artifact:
+            row.listed = False
+            await db.commit()
+            await db.refresh(row)
+            names = await _uploader_names(db, [row.uploader_user_id])
+            payload = _file_payload(row, names.get(row.uploader_user_id, ""))
+            payload["shelf"] = "resource"
+            return payload
         storage_key = row.storage_key
         if row.artifact:
             shelf = "artifact"

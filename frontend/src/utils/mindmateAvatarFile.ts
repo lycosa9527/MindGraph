@@ -43,6 +43,9 @@ export function mindmateAvatarUploadErrorKey(detail: string | null | undefined):
   if (token === 'mindmate_avatar_gif_too_many_frames') {
     return 'admin.schoolMindmateAvatarErrorGifTooManyFrames'
   }
+  if (token === 'mindmate_avatar_unavailable') {
+    return 'admin.schoolMindmateAvatarUploadFailed'
+  }
   if (token) {
     return ''
   }

@@ -33,6 +33,10 @@ if (!viteConfig.includes("'**/training/roles/**'")) {
   throw new Error('vite PWA workbox must globIgnore packed role WebPs (COS catalog)')
 }
 
+if (!viteConfig.includes("'**/pdfjs/**'")) {
+  throw new Error('vite PWA workbox must globIgnore pdf.js CMap, font, and wasm assets')
+}
+
 if (!viteConfig.includes('urlPattern: /^\\/assets\\//')) {
   throw new Error('vite PWA runtimeCaching must include /assets/ CacheFirst rule')
 }

@@ -278,10 +278,12 @@ function isMindbotConversation(conv: MindMateConversation): boolean {
   background: rgb(99 102 241 / 0.2);
 }
 
-/* History dropdown - panel mode */
+/* History dropdown — width follows the longest title, capped by the popper. */
 .history-dropdown-menu {
   padding: 0;
-  min-width: 260px;
+  width: max-content;
+  min-width: 9rem;
+  max-width: 100%;
   background: #fff;
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -295,6 +297,7 @@ function isMindbotConversation(conv: MindMateConversation): boolean {
 
 .history-dropdown-content {
   padding: 8px;
+  max-width: 100%;
 }
 
 .history-dropdown-loading,
@@ -308,6 +311,7 @@ function isMindbotConversation(conv: MindMateConversation): boolean {
 }
 
 .history-dropdown-list {
+  max-width: 100%;
   max-height: min(280px, 50vh);
   overflow-x: hidden;
   overflow-y: auto;
@@ -319,6 +323,7 @@ function isMindbotConversation(conv: MindMateConversation): boolean {
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
+  max-width: 100%;
   padding: 10px 12px;
   border-radius: 8px;
   cursor: pointer;
@@ -342,7 +347,7 @@ function isMindbotConversation(conv: MindMateConversation): boolean {
 }
 
 .history-item-content {
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 0;
 }
 
@@ -358,7 +363,7 @@ function isMindbotConversation(conv: MindMateConversation): boolean {
 }
 
 .history-item-title-text {
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 0;
   white-space: nowrap;
   overflow: hidden;
@@ -395,23 +400,18 @@ function isMindbotConversation(conv: MindMateConversation): boolean {
 </style>
 
 <style>
-/* Popper is teleported to body - needs global style for z-index / clip */
-.mindmate-history-dropdown-popper {
+/* Element Plus nodes are outside scoped CSS. Its scrollbar is a full-height
+   scrollport, which makes this shrink-to-fit popper as wide as the viewport. */
+.mindmate-history-dropdown-popper.el-popper {
   z-index: 9999 !important;
+  width: max-content;
+  max-width: min(24rem, calc(100dvw - 1rem));
 }
 
-/* Override ElDropdownMenu default padding for custom content */
-.mindmate-history-dropdown-popper .el-dropdown-menu {
-  padding: 0 !important;
-  min-width: 260px !important;
-  max-height: min(320px, 60vh) !important;
-  overflow: hidden !important;
-}
-
-.mindmate-history-dropdown-popper .history-dropdown-list {
-  max-height: min(280px, 50vh);
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+.mindmate-history-dropdown-popper .el-scrollbar,
+.mindmate-history-dropdown-popper .el-scrollbar__wrap {
+  height: auto;
+  max-width: 100%;
+  overflow: visible;
 }
 </style>

@@ -1,9 +1,10 @@
 """Load seminar chat citations into the MindMate (Dify) turn.
 
 Cited and dropped files ride the chat as ``[[sf:uuid|filename]]`` tokens. The
-typed question strips those tokens. This module uploads the original bytes to
-Dify. Extracted text is added to the question only when that upload cannot be
-sent.
+typed question strips those tokens. The bytes are the seminar COS object (the
+local original only when that object is missing). Those bytes are uploaded to
+Dify as a temporary file, and the chat turn quotes that file. Extracted text
+is added only when Dify does not accept the upload.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
@@ -71,7 +72,8 @@ class CitedFilesBind:
     """Prompt excerpt plus Dify ``files`` for one assistant turn.
 
     ``excerpt`` is empty when every cited file was uploaded. It holds text only
-    for files Dify did not accept.
+    for files Dify did not accept. ``dify_files`` points at the temporary
+    uploads of the original bytes.
     """
 
     excerpt: str
@@ -186,6 +188,15 @@ async def load_cited_seminar_files(session_id: str, file_ids: list[str]) -> list
                 continue
         if not body:
             continue
+        source = "cos" if download.body else "disk"
+        logger.info(
+            "[MindmateSeminar] cited original session=%s file=%s source=%s bytes=%s name=%s",
+            session_id,
+            file_id,
+            source,
+            len(body),
+            download.filename,
+        )
         loaded.append(
             CitedSeminarFile(
                 file_id=file_id,
@@ -239,11 +250,18 @@ async def upload_cited_files_to_dify(
             logger.warning("[MindmateSeminar] Dify upload missing id file=%s", item.filename)
             held_back.append(item)
             continue
+        upload_id = file_id.strip()
+        logger.info(
+            "[MindmateSeminar] dify temp file name=%s bytes=%s upload_id=%s",
+            item.filename,
+            len(item.body),
+            upload_id,
+        )
         uploaded.append(
             DifyFile(
                 type=dify_chat_file_type(item.filename, mime),
                 transfer_method="local_file",
-                upload_file_id=file_id.strip(),
+                upload_file_id=upload_id,
             )
         )
     return _CitedUpload(uploaded, held_back)
@@ -256,7 +274,7 @@ async def bind_cited_files_for_dify(
     client: AsyncDifyClient,
     dify_user: str,
 ) -> CitedFilesBind:
-    """Upload original cited files. Extract text only for files Dify did not take."""
+    """Upload the original cited bytes. Extract text only when Dify refuses them."""
     if not file_ids:
         return CitedFilesBind("", [])
     loaded = await load_cited_seminar_files(session_id, file_ids)

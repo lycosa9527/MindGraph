@@ -36,6 +36,13 @@ export const SEMINAR_CUSTOM_ROLE_VALUE = '__custom__'
 
 export const SEMINAR_CUSTOM_ROLE_MAX = 32
 
+export function seminarBriefRoleLabel(role: string, translate: (key: string) => string): string {
+  if (isSeminarBuiltinRole(role)) {
+    return translate(`mindmate.home.brief.role.${role}`)
+  }
+  return role
+}
+
 export function isSeminarBuiltinRole(role: string): role is SeminarBuiltinAssignableRole | 'none' {
   return (
     role === 'none' ||

@@ -82,6 +82,14 @@ def test_seminar_file_policy_does_not_treat_hidden_members_as_open():
     assert "rls_seminar_session_visible(session_id)" in expr
 
 
+def test_seminar_minutes_draft_is_private():
+    """A kept minutes card is visible only to the person who saved it."""
+    builder = load_rls_policy_builder()
+    expr = builder.MINDMATE_COLLAB_MINUTES_DRAFT_EXPR
+    assert "user_id = rls_current_user_id()" in expr
+    assert "rls_seminar_session_visible(session_id)" in expr
+
+
 def test_seminar_highlight_policy_matches_session_visibility():
     """Group highlights are readable by anyone who can see the seminar."""
     builder = load_rls_policy_builder()

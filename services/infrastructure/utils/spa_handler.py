@@ -101,6 +101,20 @@ def media_type_for_vue_dist_relpath(relpath: str) -> str:
     return guessed or "application/octet-stream"
 
 
+def contained_static_file(root: Path, relpath: str) -> Path | None:
+    """Return a regular file under ``root``, or None when ``relpath`` escapes it."""
+    if not relpath or relpath.startswith(("/", "\\")) or "\\" in relpath:
+        return None
+    try:
+        root_resolved = root.resolve()
+        candidate = (root_resolved / relpath).resolve()
+    except (OSError, ValueError):
+        return None
+    if not candidate.is_relative_to(root_resolved) or not candidate.is_file():
+        return None
+    return candidate
+
+
 def is_vue_spa_available() -> bool:
     """Check if Vue SPA build is available."""
     index_html = VUE_DIST_DIR / "index.html"
@@ -294,6 +308,9 @@ _PUBLIC_STATIC_PREFIXES = (
     "/assets/",
     "/static/",
     "/gallery/",
+    # pdf.js CMaps, standard fonts, WASM, and ICC profiles. Not user content.
+    # A single preview fetches dozens of these; session lookup would stampede Redis.
+    "/pdfjs/",
 )
 
 _PUBLIC_STATIC_EXACT_PATHS = frozenset(
@@ -336,8 +353,9 @@ def is_public_static_path(path: str) -> bool:
     """
     True for immutable or public static responses that must not run session/auth middleware.
 
-    Covers Vue ``/assets/*``, runtime ``/static/*``, gallery images, PWA bootstrap files,
-    health probes, and root icons. Aligned with abuseipdb static skip paths.
+    Covers Vue ``/assets/*``, runtime ``/static/*``, gallery images, pdf.js font
+    assets under ``/pdfjs/``, PWA bootstrap files, health probes, and root icons.
+    Aligned with abuseipdb static skip paths.
     """
     if any(path.startswith(prefix) for prefix in _PUBLIC_STATIC_PREFIXES):
         return True

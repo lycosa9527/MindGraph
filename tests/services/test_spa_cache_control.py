@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib
+from pathlib import Path
 
 import pytest
 from fastapi import FastAPI
@@ -57,6 +58,7 @@ def test_is_spa_route_true_for_client_routes(path: str) -> None:
         "/static/announcement_images/thumb.png",
         "/assets/index-abc123.js",
         "/gallery/featured/foo.png",
+        "/pdfjs/cmaps/GB-EUC-H.bcmap",
         "/ws/workshop",
         "/thinking_mode/stream",
         "/health",
@@ -78,6 +80,7 @@ def test_is_spa_route_false_for_non_client_routes(path: str) -> None:
         "/assets/index-abc123.js",
         "/static/announcement_images/thumb.png",
         "/gallery/featured/foo.png",
+        "/pdfjs/cmaps/GB-EUC-H.bcmap",
         "/favicon.svg",
         "/sw.js",
         "/manifest.webmanifest",
@@ -184,6 +187,23 @@ def test_middleware_immutable_assets() -> None:
     response = client.get("/assets/chunk-abc.js")
     assert response.status_code == 200
     assert "immutable" in response.headers["Cache-Control"]
+
+
+def test_middleware_pdfjs_assets_revalidate_within_an_hour(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Unhashed pdf.js font files stay cacheable without the year-long asset policy."""
+    dist_dir = tmp_path / "dist"
+    cmap = dist_dir / "pdfjs" / "cmaps"
+    cmap.mkdir(parents=True)
+    (cmap / "GB-EUC-H.bcmap").write_bytes(b"cmap")
+    monkeypatch.setattr(vue_spa_module, "VUE_DIST_DIR", dist_dir)
+
+    client = TestClient(_app_with_cache_middleware())
+    response = client.get("/pdfjs/cmaps/GB-EUC-H.bcmap")
+    assert response.status_code == 200
+    assert response.headers["Cache-Control"] == "public, max-age=3600"
 
 
 def test_middleware_api_default_no_cache() -> None:

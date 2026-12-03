@@ -18,6 +18,7 @@ import {
   type SeminarTaskPaneTab,
   closeSeminarTaskDrawer,
   loadSeminarHighlights,
+  loadSeminarServerArtifacts,
   requestSeminarMention,
   seminarLiveMessages,
   seminarSpectator,
@@ -30,7 +31,11 @@ import {
   seminarShowsMemberOrg,
 } from '@/composables/mindmate/seminarGroupRoster'
 import { useSeminarMemberPresence } from '@/composables/mindmate/useSeminarMemberPresence'
-import { type SeminarBriefRole, isSeminarBuiltinRole } from '@/utils/mindmateSeminarBrief'
+import {
+  type SeminarBriefRole,
+  isSeminarBuiltinRole,
+  seminarBriefRoleLabel,
+} from '@/utils/mindmateSeminarBrief'
 import type { SeminarGroupMember } from '@/utils/mindmateSeminarGroup'
 import { seminarAvatarSurname, seminarAvatarTone } from '@/utils/seminarAvatarSurname'
 
@@ -150,22 +155,18 @@ function onNavClick(tab: SeminarTaskPaneTab): void {
   if (tab === 'members' && props.sessionId) {
     void loadSeminarGroupRoster(props.sessionId)
   }
+  if (tab === 'artifacts' && props.sessionId && seminarTaskPaneTab.value !== 'artifacts') {
+    void loadSeminarServerArtifacts(props.sessionId)
+  }
   toggleSeminarTaskPane(tab)
 }
 
 function roleLabel(role: SeminarBriefRole): string {
-  if (isSeminarBuiltinRole(role) || role === 'none') {
-    return t(`mindmate.home.brief.role.${role === 'none' ? 'observer' : role}`)
-  }
-  return role
-}
-
-function memberRoleValue(member: SeminarGroupMember): SeminarBriefRole {
-  return member.role === 'none' ? 'observer' : member.role
+  return seminarBriefRoleLabel(role, (key) => t(key))
 }
 
 async function onRoleUpdate(member: SeminarGroupMember, role: SeminarBriefRole): Promise<void> {
-  if (role === memberRoleValue(member)) {
+  if (role === member.role) {
     return
   }
   if (role === 'leader') {
@@ -289,15 +290,15 @@ async function onRoleUpdate(member: SeminarGroupMember, role: SeminarBriefRole):
               <span class="mm-task-pane__role-wrap">
                 <MindmateSeminarRoleSelect
                   v-if="isLeader && !member.isLeader && member.userId !== selfUserId"
-                  :model-value="memberRoleValue(member)"
+                  :model-value="member.role"
                   :disabled="busy"
                   @update:model-value="onRoleUpdate(member, $event)"
                 />
                 <span
                   v-else
                   class="mm-task-pane__role-text"
-                  :class="{ 'is-custom': !isSeminarBuiltinRole(memberRoleValue(member)) }"
-                  >{{ roleLabel(memberRoleValue(member)) }}</span
+                  :class="{ 'is-custom': !isSeminarBuiltinRole(member.role) }"
+                  >{{ roleLabel(member.role) }}</span
                 >
               </span>
               <button
@@ -315,7 +316,7 @@ async function onRoleUpdate(member: SeminarGroupMember, role: SeminarBriefRole):
                   isLeader &&
                   !member.isLeader &&
                   member.userId !== selfUserId &&
-                  memberRoleValue(member) === 'observer'
+                  member.role === 'observer'
                 "
                 class="mm-task-pane__role-note"
               >
@@ -405,8 +406,9 @@ async function onRoleUpdate(member: SeminarGroupMember, role: SeminarBriefRole):
 .mm-task-pane {
   display: flex;
   flex-direction: row;
-  flex: 0 0 auto;
-  flex-shrink: 0;
+  flex: 0 1 auto;
+  min-width: 58px;
+  max-width: 100%;
   min-height: 0;
   height: 100%;
   background: #fff;
@@ -416,8 +418,8 @@ async function onRoleUpdate(member: SeminarGroupMember, role: SeminarBriefRole):
 .mm-task-pane__drawer {
   display: flex;
   flex-direction: column;
-  flex: 0 0 20rem;
-  width: 20rem;
+  flex: 1 1 20rem;
+  width: auto;
   max-width: min(20rem, 42vw);
   min-width: 0;
   min-height: 0;

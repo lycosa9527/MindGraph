@@ -1,26 +1,8 @@
 import { gunzipSync } from 'fflate'
 
 import { fetchShowcaseAsset } from '@/utils/fetchShowcaseAsset'
+import { openPdfDocument } from '@/utils/pdfjsDocument'
 import { refreshWatermarkDensity, stampWatermarkOnElement } from '@/utils/showcaseWatermark'
-
-type PdfJsApi = Pick<typeof import('pdfjs-dist'), 'getDocument' | 'GlobalWorkerOptions'>
-
-let pdfJsApi: Promise<PdfJsApi> | null = null
-let workerConfigured = false
-
-function loadPdfJs(): Promise<PdfJsApi> {
-  if (!pdfJsApi) {
-    pdfJsApi = import('pdfjs-dist')
-  }
-  return pdfJsApi
-}
-
-function ensurePdfWorker(GlobalWorkerOptions: PdfJsApi['GlobalWorkerOptions']): void {
-  if (workerConfigured) return
-  const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
-  GlobalWorkerOptions.workerSrc = `${base}pdf.worker.min.mjs`
-  workerConfigured = true
-}
 
 export type RenderPdfPreviewOptions = {
   url: string
@@ -62,14 +44,8 @@ async function renderPdfCanvas(
   signal?: AbortSignal,
   watermarkText?: string
 ): Promise<void> {
-  const { getDocument, GlobalWorkerOptions } = await loadPdfJs()
-  ensurePdfWorker(GlobalWorkerOptions)
   // pdfjs 6: isEvalSupported removed; prefer canvas over canvasContext-only render.
-  const loadingTask = getDocument({ data, disableAutoFetch: true })
-  if (signal) {
-    signal.addEventListener('abort', () => void loadingTask.destroy(), { once: true })
-  }
-  const pdf = await loadingTask.promise
+  const pdf = await openPdfDocument(data, { disableAutoFetch: true, signal })
   if (signal?.aborted) {
     await pdf.cleanup()
     return
@@ -88,6 +64,7 @@ async function renderPdfCanvas(
     canvas.style.width = `${logicalViewport.width}px`
     canvas.style.maxWidth = '100%'
     canvas.style.height = 'auto'
+    canvas.style.backgroundColor = '#fff'
     const context = canvas.getContext('2d')
     if (!context) continue
     canvas.width = Math.floor(renderViewport.width)

@@ -250,6 +250,7 @@ export default {
   'mindmate.shareSheet.cancel': 'မျှဝေခြင်းမှ ဖြုတ်ပါ။',
   'mindmate.shareSheet.download': 'ပုံများကိုဒေါင်းလုဒ်လုပ်ပါ။',
   'mindmate.shareSheet.heading': 'Collaborative seminar · chat record',
+  'mindmate.shareSheet.headingDialogue': 'Collaborative seminar · conversation highlights',
   'mindmate.shareSheet.exportedAt': 'တင်ပို့ချိန်',
   'mindmate.shareSheet.members': 'အဖွဲ့ဝင်များ',
   'mindmate.shareSheet.memberCount': '{n}',

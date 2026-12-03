@@ -250,6 +250,7 @@ export default {
   'mindmate.shareSheet.cancel': 'Κατάργηση κοινής χρήσης',
   'mindmate.shareSheet.download': 'Λήψη εικόνων',
   'mindmate.shareSheet.heading': 'Collaborative seminar · chat record',
+  'mindmate.shareSheet.headingDialogue': 'Collaborative seminar · conversation highlights',
   'mindmate.shareSheet.exportedAt': 'Χρόνος εξαγωγής',
   'mindmate.shareSheet.members': 'Συμμετέχοντα μέλη',
   'mindmate.shareSheet.memberCount': '{n}',

@@ -354,6 +354,91 @@ describe('dragPracticeResolveDrop other diagrams', () => {
     })
   })
 
+  it('treats chained tree-map items in one category as an unordered set', () => {
+    const leaf = (id: string, categoryId: string, catIndex: number, leafIndex: number) => ({
+      id,
+      type: 'branch',
+      data: {
+        nodeType: 'leaf',
+        categoryIndex: catIndex,
+        leafIndex,
+        parentCategoryId: categoryId,
+      },
+    })
+    const nodes: DragPracticeNode[] = [
+      { id: 'tree-topic' },
+      { id: 'cat0', type: 'branch', data: { nodeType: 'branch', categoryIndex: 0 } },
+      { id: 'cat1', type: 'branch', data: { nodeType: 'branch', categoryIndex: 1 } },
+      leaf('a0', 'cat0', 0, 0),
+      leaf('a1', 'cat0', 0, 1),
+      leaf('a2', 'cat0', 0, 2),
+      leaf('b0', 'cat1', 1, 0),
+    ]
+    const connections = [
+      edge('tree-topic', 'cat0'),
+      edge('tree-topic', 'cat1'),
+      edge('cat0', 'a0'),
+      edge('a0', 'a1'),
+      edge('a1', 'a2'),
+      edge('cat1', 'b0'),
+    ]
+    const answers = { a0: '苹果', a1: '香蕉', a2: '梨', b0: '白菜', cat0: '水果', cat1: '蔬菜' }
+    expect(dragPracticeSlotGroup('tree_map', 'a0', nodes, connections)).toBe('parent:cat0')
+    expect(dragPracticeSlotGroup('tree_map', 'a2', nodes, connections)).toBe('parent:cat0')
+    expect(dragPracticeSlotGroup('tree_map', 'b0', nodes, connections)).toBe('parent:cat1')
+
+    const moved = dragPracticeResolveDrop(
+      'tree_map',
+      'a0',
+      '梨',
+      nodes,
+      connections,
+      ['a0', 'a1', 'a2'],
+      [],
+      answers
+    )
+    expect(moved?.answers.a0).toBe('梨')
+    expect(moved?.answers.a1).toBe('香蕉')
+    expect(moved?.answers.a2).toBe('苹果')
+    const followUp = dragPracticeResolveDrop(
+      'tree_map',
+      'a1',
+      '苹果',
+      nodes,
+      connections,
+      ['a0', 'a1', 'a2'],
+      ['a0'],
+      moved?.answers ?? answers
+    )
+    expect(followUp?.answers.a1).toBe('苹果')
+    expect(followUp?.answers.a2).toBe('香蕉')
+    const middleVisible = dragPracticeResolveDrop(
+      'tree_map',
+      'a2',
+      '苹果',
+      nodes,
+      connections,
+      ['a0', 'a2'],
+      [],
+      answers
+    )
+    expect(middleVisible?.answers.a2).toBe('苹果')
+    expect(middleVisible?.answers.a0).toBe('梨')
+    expect(middleVisible?.answers.a1).toBe('香蕉')
+    expect(
+      dragPracticeResolveDrop(
+        'tree_map',
+        'a1',
+        '白菜',
+        nodes,
+        connections,
+        ['a0', 'a1', 'a2', 'b0'],
+        [],
+        answers
+      )
+    ).toBeNull()
+  })
+
   it('anchors a mind-map branch while a child is still visible', () => {
     const nodes: DragPracticeNode[] = [
       { id: 'branch0', parentId: 'topic' },
