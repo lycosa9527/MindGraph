@@ -17,11 +17,12 @@
     "dev_server_port": 3000
   },
   "devDependencies": {
-    "@types/office-js": "^1.0.615",
-    "office-addin-dev-certs": "^2.0.10",
-    "vite": "^6.4.5"
+    "@types/office-js": "^1.0.618",
+    "office-addin-dev-certs": "^3.0.1",
+    "vite": "^8.4.1"
   },
-  "allowScripts": {
-    "esbuild@0.25.12": true
-  }
+  "overrides": {
+    "node-forge": "1.4.4"
+  },
+  "allowScripts": {}
 }

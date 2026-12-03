@@ -18,7 +18,7 @@ from models.domain.knowledge_space import DocumentBatch, KnowledgeDocument
 _DOC_SUMMARY_SOURCE = "doc_summary"
 
 
-def documents_toward_cap_stmt(space_id: int) -> Select[tuple[int]]:
+def documents_toward_cap_stmt(space_id: int) -> Select[int]:
     """Count files that still belong to a folder other than Document Summary.
 
     An inner join drops a file whose folder row is gone. Those rows are

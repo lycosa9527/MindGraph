@@ -4,7 +4,7 @@
  */
 import { type ComputedRef, type Ref, computed } from 'vue'
 
-import { useTimestamp } from '@vueuse/core'
+import { useIntervalFn, useTimestamp } from '@vueuse/core'
 
 import { useLanguage } from '@/composables'
 import { useAuthStore } from '@/stores/auth'
@@ -32,7 +32,9 @@ export interface OrgPresenceCore {
 export function useOrgPresenceCore(options: OrgPresenceCoreOptions): OrgPresenceCore {
   const authStore = useAuthStore()
   const { t } = useLanguage()
-  const nowMs = useTimestamp({ interval: 60_000 })
+  const nowMs = useTimestamp({
+    scheduler: (cb) => useIntervalFn(cb, 60_000),
+  })
 
   const selfContactUserId = computed(() => Number(authStore.user?.id) || 0)
 

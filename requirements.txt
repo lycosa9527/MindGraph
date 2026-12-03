@@ -1,5 +1,5 @@
 # MindGraph - AI-Powered Diagram Generation Platform
-# Version: 5.180.195 (see VERSION file for current version)
+# Version: 5.180.242 (see VERSION file for current version)
 # Python 3.8+ Required (3.13+ Recommended for Best Async Performance)
 #
 # INSTALLATION INSTRUCTIONS:
@@ -18,34 +18,34 @@
 #   - Optional: Configure Sentry DSN for error tracking
 #   - Image I/O: Pillow for qrcode generation, OCR, avatars
 #
-# LAST UPDATED: 2026-11-01 - PyPI floor sweep. websockets 17.x (langgraph-sdk 0.4.11
-# dropped the <16 cap). Stay on openai 2.x, dashscope 1.x, Pillow 12.x, PyMuPDF 1.x,
-# pycryptodome 3.x, SQLAlchemy 2.0.x, pydantic <3.
+# LAST UPDATED: 2026-12-03 - PyPI floors, including OpenAI 3, DashScope 2,
+# SQLAlchemy 2.1, PyMuPDF 2, pycryptodome 4, pypdf 7, and Pillow 13.
+# pydantic stays below 3.
 
 # ============================================================================
 # WEB FRAMEWORK
 # ============================================================================
-fastapi>=0.162.0
-uvicorn[standard]>=0.54.0
+fastapi>=0.165.0
+uvicorn[standard]>=0.55.0
 jinja2>=3.1.6
 # Note: Starlette is managed by FastAPI - do not pin explicitly
-pydantic>=2.14.2,<3.0  # Pin <3 until v3 is released; models use ConfigDict (v3-ready)
-pydantic-settings>=2.16.2
-email-validator>=2.3.0  # Pydantic email validation
-geoip2>=5.3.0  # GeoLite2 Country MMDB (overseas email registration)
+pydantic>=2.14.4,<3.0  # Pin <3 until v3 is released; models use ConfigDict (v3-ready)
+pydantic-settings>=2.16.3
+email-validator>=2.4.0  # Pydantic email validation
+geoip2>=5.4.0  # GeoLite2 Country MMDB (overseas email registration)
 orjson>=3.13.0  # Fast JSON serialization for API responses
 
 # ============================================================================
 # HTTP & NETWORKING
 # ============================================================================
 aiohttp>=3.14.5  # Used by Dify client (MindMate integration)
-openai>=2.54.0,<3  # 3.x realtime extra still requires websockets<16
-python-multipart>=0.0.33
-httpx[http2]>=0.28.1  # Primary async HTTP client with HTTP/2 (LLM clients, SMS)
-alipay-sdk-python>=3.7.1411  # Official Python 通用版 SDK for v3 电脑网站支付 (page_execute)
+openai>=3.63.0,<4  # SDK HTTP layer is httpx2. App HTTP stays on httpx.
+python-multipart>=0.0.34
+httpx[http2]>=0.29.0  # Primary async HTTP client with HTTP/2 (LLM clients, SMS)
+alipay-sdk-python>=3.7.1467  # Official Python 通用版 SDK for v3 电脑网站支付 (page_execute)
 mcp[cli]>=2.3.0,<3  # MCP Streamable HTTP at /api/mcp (MCPServer; transport kwargs on streamable_http_app)
 # langgraph-sdk 0.4.11 requires websockets>=14 with no upper bound.
-# openai[realtime] still caps websockets<16; this project does not install that extra.
+# openai 3 realtime extra allows websockets>=13,<18. This project does not install that extra.
 websockets>=17.4  # WebSocket support (Omni realtime voice). Requires Python >=3.11.
 dingtalk-stream>=0.24.3  # DingTalk Stream SDK (background WebSocket for AI card callbackType=STREAM in groups)
 
@@ -53,19 +53,19 @@ dingtalk-stream>=0.24.3  # DingTalk Stream SDK (background WebSocket for AI card
 # AI & LANGUAGE PROCESSING
 # ============================================================================
 # LangChain 1.x - Major upgrade with create_agent, LangGraph runtime, and middleware
-langchain>=1.4.7
+langchain>=1.5.2
 langchain-community>=0.4.2
-langchain-core>=1.7.3
-langchain-openai>=1.7.3
-langgraph>=1.2.19
-langgraph-checkpoint>=4.3.1
-dashscope>=1.27.8,<2  # 2.x is a new major
+langchain-core>=1.8.5
+langchain-openai>=1.8.5
+langgraph>=1.2.25
+langgraph-checkpoint>=4.3.2
+dashscope>=2.1.4,<3  # SDK major. Chat, vision, and transcription call DashScope through httpx.
 opencc-python-reimplemented>=0.1.7  # Simplified vs Traditional detection for thinking-mode language policy
 
 # ============================================================================
 # CONFIGURATION & ENVIRONMENT
 # ============================================================================
-PyYAML>=6.0.3
+PyYAML>=6.0.4
 python-dotenv>=1.2.4
 
 # ============================================================================
@@ -73,14 +73,14 @@ python-dotenv>=1.2.4
 # ============================================================================
 nest_asyncio>=1.6.0
 aiofiles>=25.1.0
-anyio>=4.15.1
+anyio>=4.16.0
 
 # ============================================================================
 # BROWSER AUTOMATION & IMAGE PROCESSING
 # ============================================================================
-playwright>=1.64.1
-Pillow>=12.3.0,<13  # Image I/O; qrcode generation, OCR, avatars. 13 is a new major
-PyMuPDF>=1.28.2,<2  # PDF rendering for library cover extraction (import pymupdf). 2.0 is a new major
+playwright>=1.65.3
+Pillow>=13.0.0  # Image I/O; qrcode, OCR, avatars. 13.0.0 is the security release. Requires Python >=3.11.
+PyMuPDF>=2.2,<3  # PDF rendering for library covers (import pymupdf). 2.x bundles layout.
 qrcode[pil]>=8.2  # Bind QR generation on web (requires Pillow)
 pyzbar>=0.1.9  # Optional QR decode utilities — requires system libzbar0: apt install libzbar0
 
@@ -94,32 +94,32 @@ rich>=15.0.0  # Rich terminal output with progress bars (for migration progress)
 # ============================================================================
 # DATABASE & AUTHENTICATION
 # ============================================================================
-SQLAlchemy>=2.0.55,<2.1  # 2.1 is a separate feature line
+SQLAlchemy[asyncio]>=2.1.9,<2.2  # 2.1 no longer installs greenlet with the base package.
 alembic>=1.20.1  # Database migrations
-psycopg[binary]>=3.3.6  # PostgreSQL driver (psycopg3, async-compatible, works with PG18 async I/O)
+psycopg[binary]>=3.3.9  # PostgreSQL driver (psycopg3, async-compatible, works with PG18 async I/O)
 python-jose[cryptography]>=3.5.0
-bcrypt>=5.0.0  # Password hashing (direct bcrypt, passlib removed in v4.12.0)
+bcrypt>=5.1.0  # Password hashing (direct bcrypt, passlib removed in v4.12.0)
 captcha>=0.7.1
-pycryptodome>=3.24.1,<4  # AES decryption for bayi mode. 4.x is a new major
+pycryptodome>=4.7.0,<5  # AES-ECB/CBC/GCM. 4.x keeps Crypto.Cipher.AES.
 # Note: Tencent SMS uses native async httpx calls (no SDK needed)
 
 # ============================================================================
 # PERSONAL KNOWLEDGE SPACE (RAG) DEPENDENCIES - REQUIRED
 # ============================================================================
-numpy>=2.5.4  # Numerical operations for embedding normalization and validation
-jieba3>=1.0.2  # Chinese text segmentation for FTS5 full-text search (modern Python 3 rewrite, no pkg_resources)
+numpy>=2.5.5  # Numerical operations for embedding normalization and validation
+jieba3>=1.1.0  # Chinese text segmentation for FTS5 full-text search (modern Python 3 rewrite, no pkg_resources)
 pypinyin>=0.55.0  # Student Learning Space initial password from Chinese name initials
 langdetect>=1.0.9  # Language detection for documents
 semchunk>=4.1.1  # Semantic text chunking (fast, token-aware, Chinese support)
 tiktoken>=0.14.0  # OpenAI tokenizer for semchunk (accurate token counting)
-pypdf>=6.21.4  # PDF text extraction (successor to PyPDF2; fallback: pdfplumber>=0.11.9)
+pypdf>=7.2.0,<8  # PdfReader text extraction. Fallback: pdfplumber>=0.11.11
 python-docx>=1.2.0  # DOCX text extraction
 python-pptx>=1.0.2  # PPTX text extraction
 openpyxl>=3.1.5  # XLSX text extraction
 beautifulsoup4>=4.15.0  # HTML text extraction
-pdfplumber>=0.11.10  # PDF text extraction with page info (fallback for pypdf)
+pdfplumber>=0.11.11  # PDF text extraction with page info (fallback for pypdf)
 pytesseract>=0.3.13  # OCR for image text extraction (requires Tesseract binary)
-celery>=5.6.3  # Background task processing for document uploads (REQUIRED - application will exit if not available)
+celery>=5.7.0  # Background task processing for document uploads (REQUIRED - application will exit if not available)
 # Note: Tesseract OCR binary must be installed separately:
 #   - Windows: Download from https://github.com/UB-Mannheim/tesseract/wiki
 #   - macOS: brew install tesseract
@@ -131,7 +131,7 @@ celery>=5.6.3  # Background task processing for document uploads (REQUIRED - app
 # CACHING (Redis - REQUIRED)
 # ============================================================================
 # redis (redis-py): latest stable on PyPI; bump floor when refreshing this file.
-redis>=8.1.0
+redis>=8.2.0
 # XADD idmpauto= (Redis 8.6+ token stream); 8.4+ client features; caching, sessions.
 # MindGraph refuses to start on Redis 8.6+ if asyncio xadd has no idmpauto=.
 # Requires Python 3.10+ (Python 3.13+ recommended). For performance: pip install "redis[hiredis]"
@@ -146,8 +146,8 @@ py-ip2region>=3.0.6  # Local IP geolocation database (xdb format, loads into mem
 # ============================================================================
 # CLOUD STORAGE (Optional)
 # ============================================================================
-cos-python-sdk-v5>=1.9.44  # Tencent Cloud Object Storage (COS) SDK for online backups
-oss2>=2.19.0  # Aliyun OSS SDK; daily backups upload here and to COS together
+cos-python-sdk-v5>=1.9.46  # Tencent Cloud Object Storage (COS) SDK for online backups
+oss2>=2.19.1  # Aliyun OSS SDK; daily backups upload here and to COS together
 
 # ============================================================================
 # PRODUCTION DEPLOYMENT (Optional but Recommended)
@@ -166,8 +166,8 @@ deep-translator>=1.11.4  # batch_translate_canvas_google.py (Google web API via 
 # TESTING (Development/CI)
 # ============================================================================
 pytest>=9.2.0
-pytest-asyncio>=1.4.1
+pytest-asyncio>=1.5.0
 pytest-cov>=7.1.0  # Code coverage
-pylint>=4.1.3  # Static analysis and PEP8 linting
+pylint>=4.1.5  # Static analysis and PEP8 linting
 basedpyright>=1.40.2  # Strict static typing (pyproject.toml [tool.basedpyright])
-ruff>=0.17.3  # Fast formatter + linter (ruff format / ruff check); aligns with frontend ESLint+Prettier workflow
+ruff>=0.17.6  # Fast formatter + linter (ruff format / ruff check); aligns with frontend ESLint+Prettier workflow

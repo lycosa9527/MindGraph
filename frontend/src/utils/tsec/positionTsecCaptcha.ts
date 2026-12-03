@@ -69,6 +69,13 @@ export function tsecCaptchaOffsetFromViewportCenter(
   }
 }
 
+function calcFromViewportCenter(px: number): string {
+  if (px < 0) {
+    return `calc(-50% - ${-px}px)`
+  }
+  return `calc(-50% + ${px}px)`
+}
+
 export function positionTsecCaptchaOverAnchor(
   popup: HTMLElement,
   anchor: HTMLElement,
@@ -91,7 +98,7 @@ export function positionTsecCaptchaOverAnchor(
     viewport.innerWidth,
     viewport.innerHeight
   )
-  const transform = `translate(calc(-50% + ${offset.dx}px), calc(-50% + ${offset.dy}px))`
+  const transform = `translate(${calcFromViewportCenter(offset.dx)}, ${calcFromViewportCenter(offset.dy)})`
   if (popup.style.transform === transform) {
     return
   }

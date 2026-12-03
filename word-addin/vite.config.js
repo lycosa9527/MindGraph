@@ -49,7 +49,7 @@ export default defineConfig(async () => {
     build: {
       outDir: 'dist',
       emptyOutDir: true,
-      rollupOptions: {
+      rolldownOptions: {
         input: {
           commands: resolve(root, 'src/commands/commands.html'),
           mindmate: resolve(root, 'src/taskpane/mindmate.html'),

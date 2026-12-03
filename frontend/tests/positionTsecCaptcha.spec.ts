@@ -64,7 +64,7 @@ describe('positionTsecCaptcha', () => {
     const popup = placeBox('tcaptcha-transform', 0, 0, 360, 360)
     expect(findTsecCaptchaPopup()).toBe(popup)
     positionTsecCaptchaOverAnchor(popup, anchor, { innerWidth: 1280, innerHeight: 800 })
-    expect(popup.style.transform).toBe('translate(calc(-50% + 260px), calc(-50% + -40px))')
+    expect(popup.style.transform).toBe('translate(calc(-50% + 260px), calc(-50% - 40px))')
   })
 
   it('uses the captcha iframe parent when the transform class is missing', () => {

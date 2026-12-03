@@ -8,7 +8,7 @@
  */
 import { computed, onMounted, ref, watch } from 'vue'
 
-import { useWebSocket } from '@vueuse/core'
+import { useIntervalFn, useWebSocket } from '@vueuse/core'
 
 import { ElMessage } from 'element-plus'
 
@@ -57,7 +57,7 @@ function createWorkshopChatSession() {
     },
     heartbeat: {
       message: JSON.stringify({ type: 'ping' }),
-      interval: 30000,
+      scheduler: (cb) => useIntervalFn(cb, 30_000, { immediate: false }),
       pongTimeout: 10000,
     },
     onConnected() {

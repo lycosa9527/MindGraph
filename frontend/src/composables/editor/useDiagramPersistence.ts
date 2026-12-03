@@ -103,7 +103,7 @@ export function useDiagramPersistence(
   /**
    * Throttled save for performance (avoids frequent writes)
    */
-  const throttledSave = useThrottleFn(saveNow, throttleDelay)
+  const throttledSave = useThrottleFn(saveNow, throttleDelay, true)
 
   // =========================================================================
   // Restore Function

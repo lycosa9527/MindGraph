@@ -4,7 +4,7 @@
  */
 import { computed, onUnmounted, ref, watch } from 'vue'
 
-import { useWebSocket } from '@vueuse/core'
+import { useIntervalFn, useWebSocket } from '@vueuse/core'
 
 import { useLanguage, useNotifications } from '@/composables'
 import { useMindmateSeminarPresenceBridge } from '@/composables/mindmate/mindmateSeminarPresenceBridge'
@@ -104,7 +104,7 @@ export function useMindmateSeminarNotify(): void {
     autoReconnect: { retries: 6, delay: 2500 },
     heartbeat: {
       message: PING_MESSAGE,
-      interval: 30000,
+      scheduler: (cb) => useIntervalFn(cb, 30_000, { immediate: false }),
       pongTimeout: 10000,
     },
     onConnected() {

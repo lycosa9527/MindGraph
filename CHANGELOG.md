@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.242] - 2026-12-03
+
+> **Python and frontend dependencies move to the current release, including the majors whose call sites already match.**
+
+### Changed
+
+- **Python dependencies** — Floors in [`requirements.txt`](requirements.txt) match current PyPI releases, including OpenAI 3, DashScope 2, SQLAlchemy 2.1, PyMuPDF 2, pycryptodome 4, pypdf 7, and Pillow 13. Each of those stays below the next major. Pydantic stays below 3. Chat clients keep using the app `httpx` client. AES, `PdfReader`, and `pymupdf` call sites are unchanged. SQLAlchemy 2.1 types a one-column count as `Select[int]`, and the document-cap count uses that. The file-reader uses pycryptodome 4, and the desktop pet uses Pillow 13 and PySide6 6.12.1. `python-jose` stays at 3.5.0, the newest release.
+- **Frontend dependencies** — Vue, Element Plus, ESLint, pdfjs-dist 6.5.438, KaTeX 0.19, jsdom 31, Vitest 5, VueUse 15, and vite-plugin-pwa 2 are at the current release. The shipped PDF worker matches pdfjs-dist. The nested KaTeX copy is 0.19.1. Workbox uses glob 15. TypeScript stays on 6.0.3 because `typescript-eslint` 8.74 does not accept TypeScript 7. `vod-js-sdk-v6` still depends on `uuid` 3.
+- **VueUse 15** — Presence clocks and the workshop and seminar heartbeats pass a scheduler. Heartbeats stay on a 30-second ping. Diagram autosave uses the trailing throttle, so the last edit is the one written.
+- **Captcha placement** — A negative offset is written as subtraction inside `calc`, which is the value the style reads back.
+- **Word add-in** — Vite 8.4.1, with `build.rolldownOptions`. The cert helper is 3.0.1, and `node-forge` is 1.4.4.
+- **Chrome extension** — Vitest 5.1.2.
+
+### Tests
+
+- [`frontend/tests/positionTsecCaptcha.spec.ts`](frontend/tests/positionTsecCaptcha.spec.ts) covers the normalized captcha offset. The CI Vitest set and the Chrome extension suite passed on these versions.
+
 ## [5.180.241] - 2026-12-03
 
 > **A kept seminar minutes card stays with that person, a late joiner sees the same 产物, and a Word download is named from the lesson.**

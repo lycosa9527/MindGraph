@@ -2,7 +2,7 @@
  * Seminar member dots follow the workshop contact list:
  * live org presence, then "last online" from this browser or the server stamp.
  */
-import { useTimestamp } from '@vueuse/core'
+import { useIntervalFn, useTimestamp } from '@vueuse/core'
 
 import { useLanguage } from '@/composables'
 import { useMindmateSeminarPresenceBridge } from '@/composables/mindmate/mindmateSeminarPresenceBridge'
@@ -15,7 +15,9 @@ export function useSeminarMemberPresence() {
   const auth = useAuthStore()
   const { onlineUserIds, lastSeenOnlineAtByUserId, presenceReady } =
     useMindmateSeminarPresenceBridge()
-  const nowMs = useTimestamp({ interval: 60_000 })
+  const nowMs = useTimestamp({
+    scheduler: (cb) => useIntervalFn(cb, 60_000),
+  })
 
   function freshMs(ts: number | undefined): number | undefined {
     if (ts === undefined) {
