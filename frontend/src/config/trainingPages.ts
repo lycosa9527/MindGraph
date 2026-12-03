@@ -91,6 +91,54 @@ const PAGES_BY_PATH_LEN = [...TRAINING_PAGES].sort(
   (left, right) => right.path.length - left.path.length
 )
 
+/**
+ * Sidebar modules the slide picker lists, in nav order.
+ * Canvas is the MindGraph editor, so it is not its own module.
+ * ZhiHui stays out while the sidebar hides it.
+ */
+export const TRAINING_MODULE_KEYS = [
+  'mindgraph',
+  'mindmate',
+  'library',
+  'showcase',
+  'voice-notes',
+  'thinking-coins',
+] as const satisfies readonly TrainingPageKey[]
+
+const GATED_MODULES = new Set<TrainingPageKey>(['library', 'showcase', 'thinking-coins'])
+
+export function trainingModulePages(): TrainingPageDef[] {
+  return TRAINING_MODULE_KEYS.flatMap((key) => {
+    const page = PAGE_BY_KEY.get(key)
+    return page ? [page] : []
+  })
+}
+
+/** Canvas slides belong to MindGraph. Unknown keys stay unset. */
+export function trainingModuleKey(pageKey: string | null | undefined): TrainingPageKey | null {
+  if (!pageKey) return null
+  if (pageKey === 'canvas') return 'mindgraph'
+  return PAGE_BY_KEY.get(pageKey as TrainingPageKey)?.key ?? null
+}
+
+/** Gated modules appear when `enabled` contains their key, or when the slide is already on them. */
+export function visibleTrainingModules(
+  enabled: ReadonlySet<string>,
+  current: string | null | undefined
+): TrainingPageDef[] {
+  const selected = trainingModuleKey(current)
+  const rows = trainingModulePages().filter((page) => {
+    if (!GATED_MODULES.has(page.key)) return true
+    if (enabled.has(page.key)) return true
+    return page.key === selected
+  })
+  if (selected && !rows.some((page) => page.key === selected)) {
+    const extra = PAGE_BY_KEY.get(selected)
+    if (extra) rows.push(extra)
+  }
+  return rows
+}
+
 export function trainingPageDef(key: string | null | undefined): TrainingPageDef | null {
   if (!key) return null
   return PAGE_BY_KEY.get(key as TrainingPageKey) ?? null

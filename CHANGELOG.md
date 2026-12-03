@@ -5,6 +5,47 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.240] - 2026-12-03
+
+> **The course builder works like a WPS / PowerPoint slide editor: insert, animate, lay out, and export slides, with every menu in the Swiss stone style.**
+
+### Added
+
+- **模块** — The 幻灯片 tab's first button picks the sidebar module a slide opens (MindGraph, MindMate, and 图书馆, 案例广场, 升级会员 and 语音笔记 when those features are on). 弹窗 only offers dialogs that module can open, and 图示 appears only on MindGraph.
+- **插入** — The 标注 tab is now 插入, like LibreOffice Impress. It places text boxes, shapes, tables, pictures, symbols, comments, and date, time, and slide-number fields. Arrows, the spotlight, and roles stay on this tab.
+- **Objects** — Text boxes, shapes, tables, and pictures share eight resize handles, a rotate knob (Shift snaps to 15°), and a stone toolbar. Shift on any handle keeps proportions, and picture corners always do.
+  - **Text boxes:** free boxes fit their height to the text, start without an outline (无轮廓), and vanish if left empty. Esc first leaves typing, then deselects. The toolbar adds bullets, numbering, font, and line spacing.
+  - **Shapes:** hexagon, star, block arrow, callout, and line join the rectangle, rounded rectangle, ellipse, diamond, and triangle. Double-click to type inside. Fill or no fill, outline or none, line weight, dash, and font size.
+  - **Tables:** insert or delete rows and columns, header row, table fill, per-cell shading, and font size. Tab, Shift+Tab, and Enter move between cells; Tab in the last cell adds a row.
+  - **Pictures:** 图片 places a picture on the current slide at its own proportions. Double-click or 裁剪 crops it; 重置裁剪 restores it.
+- **Editing** — Undo and redo (Ctrl+Z, Ctrl+Y, and ↶ ↷ in the ribbon) cover slide changes and fall back from diagram edits. Ctrl+C / X / V / D copy, cut, paste, and duplicate objects; arrow keys nudge them. Shift-click, Ctrl+A, and a drag box select several objects; Ctrl+G groups them.
+- **Arrange** — Snap guides while dragging (Alt turns snapping off). Right-click for align and distribute, and for layer order (Ctrl+] / Ctrl+[).
+- **格式刷** — Copy one object's look onto another from the ribbon, the right-click menu, or Ctrl+Shift+C / Ctrl+Shift+V. Objects of the same kind take every style; other kinds take the text style. Rotation and table shading are not copied.
+- **版式** — Slide layouts sit next to 选题. The diagram is a box on the page: a layout places it, and you can drag or resize it. The 16:9 slide has a border, so objects stay on the page.
+- **背景** — A swatch, custom colour, or picture per slide, with 应用到全部.
+- **切换** — Per-slide entrances in a WPS-style gallery (平滑, 淡出, 擦除, 百叶窗, and more), with direction and speed.
+- **动画** — A WPS-style animation column on the right. Every object and diagram node can have an effect, and rows drag to reorder.
+  - **Effects:** entrances, plus emphasis (pulse, spin, teeter) and exit (fade out, fly out, zoom out).
+  - **开始:** on click, with previous, or after previous. In preview and the walkthrough, Next plays the next click group before changing slides. Diagram nodes keep entrances only.
+  - The 眼镜 tab's diagram animation moved into this pane as 整图动画.
+  - Distances scale with the slide, so animations look the same on any screen.
+- **Voiceover** — The voiceover line shows as subtitles while the glasses speak it. The 旁白 dialog's 字幕 section sets position, size, and style. 同步 links each animation to a subtitle line.
+- **Filmstrip** — New slides go after the current one. Hover to duplicate or hide a slide. Drag to reorder. Ctrl-click or Shift-click selects several slides, and right-click offers new, duplicate, cut, copy, paste, move, hide, and delete. Ctrl+C / X / V / D / M / A, Ctrl+↑ / ↓, and Delete also work there. Hidden slides are skipped in preview and in class.
+- **Slideshow keys** — In preview, arrows, Space, PageUp / PageDown, Home / End, a slide number then Enter, and B / W for a black or white screen.
+- **查找** — Ctrl+F or Ctrl+H finds and replaces text in text boxes, shapes, tables, notes, and voiceover lines across slides.
+- **导出** — Export the course to PDF or PowerPoint (each slide as a picture, with optional speaker notes). Hidden slides are left out unless ticked.
+
+### Changed
+
+- **Swiss stone** — Dropdowns, popups, and dialogs in the course builder use the stone palette. Selection frames are thin stone lines instead of yellow.
+- **分步 removed** — Mark steps are gone; the animation column sets the order. An older course with steps advances one slide per click and drops the old step fields on its next save.
+- **Live class** — On-click animation groups play in the builder preview and the walkthrough. Students' screens still show slide objects without their animations.
+
+### Tests
+
+- New frontend specs cover slide keys, slide objects (pictures, shapes, tables, cell shading, the line shape, format painter), rotation, animation triggers, element animations, voiceover sync, subtitles, transitions, slide layouts, slide styles, text formatting, the text box frame, find and replace, undo history, mark keys, and arrange.
+- [`tests/test_training_course_routes.py`](tests/test_training_course_routes.py) and [`tests/test_training_slide_style.py`](tests/test_training_slide_style.py) cover saved node animations, layouts, and backgrounds.
+
 ## [5.180.239] - 2026-12-02
 
 > **Download MP4 can save the film the player already exposed on more sites.**

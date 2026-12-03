@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
+import TrainingMarkClose from '@/components/training/TrainingMarkClose.vue'
 import {
   clampSpotlightScale,
   overlayClientPercent,
@@ -14,11 +15,20 @@ import {
   presentationSpotlightHoleSize,
   presentationSpotlightVisualScale,
 } from '@/config/presentationSpotlight'
+import { elementAnimStyle } from '@/config/trainingElementAnims'
+import type { TrainingElementMotion } from '@/config/trainingElementAnims'
 import type { TrainingStepOverlay } from '@/types/training'
 
 const props = defineProps<{
   overlays: TrainingStepOverlay[]
   editable?: boolean
+  selectedIndex?: number | null
+  motions?: Record<string, TrainingElementMotion>
+}>()
+
+const emit = defineEmits<{
+  select: [overlay: TrainingStepOverlay]
+  remove: [overlay: TrainingStepOverlay]
 }>()
 
 const rootRef = ref<HTMLElement | null>(null)
@@ -38,8 +48,7 @@ const spots = computed(() =>
 function measure(): void {
   const el = rootRef.value
   if (!el) return
-  const rect = el.getBoundingClientRect()
-  box.value = { width: rect.width || 1, height: rect.height || 1 }
+  box.value = { width: el.offsetWidth || 1, height: el.offsetHeight || 1 }
 }
 
 function visualScale(overlay: TrainingStepOverlay): number {
@@ -56,6 +65,32 @@ function centerPx(overlay: TrainingStepOverlay): { x: number; y: number } {
     y: ((overlay.y ?? 50) / 100) * box.value.height,
   }
 }
+
+function motionOf(overlay: TrainingStepOverlay): TrainingElementMotion | null {
+  const id = overlay.id
+  if (!id) return null
+  return props.motions?.[id] || null
+}
+
+function motionClass(overlay: TrainingStepOverlay): string {
+  const motion = motionOf(overlay)
+  if (!motion) return ''
+  return `elem-anim elem-anim--${motion.effect} elem-anim--flat${motion.waiting ? ' elem-anim--waiting' : ''}`
+}
+
+function motionStyle(overlay: TrainingStepOverlay): Record<string, string> {
+  const motion = motionOf(overlay)
+  if (!motion) return {}
+  return elementAnimStyle(motion)
+}
+
+watch(
+  () => props.motions,
+  () => {
+    measure()
+  },
+  { flush: 'pre' }
+)
 
 function holeSize(overlay: TrainingStepOverlay): { halfW: number; halfH: number } {
   return presentationSpotlightHoleSize(visualScale(overlay), spotlightShape(overlay))
@@ -92,10 +127,21 @@ function handleStyle(overlay: TrainingStepOverlay): Record<string, string> {
   }
 }
 
+function closeStyle(overlay: TrainingStepOverlay): Record<string, string> {
+  const center = centerPx(overlay)
+  const { halfW, halfH } = holeSize(overlay)
+  return {
+    left: `${center.x + halfW}px`,
+    top: `${center.y - halfH}px`,
+  }
+}
+
 function startDrag(index: number, event: PointerEvent): void {
   if (!props.editable) return
   event.preventDefault()
   event.stopPropagation()
+  const overlay = props.overlays[index]
+  if (overlay) emit('select', overlay)
   dragIndex = index
   resizing = false
   lastX = event.clientX
@@ -172,15 +218,22 @@ onUnmounted(() => {
       v-for="row in spots"
       :key="row.index"
       class="training-spotlight__dim"
-      :style="dimStyle(row.overlay)"
+      :class="motionClass(row.overlay)"
+      :style="{ ...dimStyle(row.overlay), ...motionStyle(row.overlay) }"
     />
     <template v-if="editable">
       <div
         v-for="row in spots"
         :key="`hit-${row.index}`"
         class="training-spotlight__hole"
-        :class="{ 'is-rect': spotlightShape(row.overlay) === 'rect' }"
-        :style="holeStyle(row.overlay)"
+        :class="[
+          {
+            'is-rect': spotlightShape(row.overlay) === 'rect',
+            'is-selected': selectedIndex === row.index,
+          },
+          motionClass(row.overlay),
+        ]"
+        :style="{ ...holeStyle(row.overlay), ...motionStyle(row.overlay) }"
         @pointerdown="startDrag(row.index, $event)"
       />
       <div
@@ -189,6 +242,14 @@ onUnmounted(() => {
         class="training-spotlight__handle"
         :style="handleStyle(row.overlay)"
         @pointerdown="startResize(row.index, $event)"
+      />
+      <TrainingMarkClose
+        v-for="row in spots"
+        :key="`close-${row.index}`"
+        anchor="point"
+        class="training-spotlight__close"
+        :style="closeStyle(row.overlay)"
+        @close="emit('remove', row.overlay)"
       />
     </template>
   </div>
@@ -216,6 +277,10 @@ onUnmounted(() => {
 }
 .training-spotlight__hole.is-rect {
   border-radius: 0.35rem;
+}
+.training-spotlight__hole.is-selected {
+  outline: 1px solid #78716c;
+  outline-offset: 2px;
 }
 .training-spotlight__hole:active {
   cursor: grabbing;

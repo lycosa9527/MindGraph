@@ -1,7 +1,7 @@
 {
   "name": "mindgraph-frontend",
   "private": true,
-  "version": "5.180.239",
+  "version": "5.180.240",
   "type": "module",
   "engines": {
     "node": ">=26.0.0"
@@ -103,6 +103,7 @@
     "mitt": "^3.0.1",
     "pdfjs-dist": "^6.4.299",
     "pinia": "^4.1.0",
+    "pptxgenjs": "^4.0.1",
     "simple-keyboard": "^3.8.204",
     "simple-keyboard-layouts": "^3.4.279",
     "svg2pdf.js": "^2.9.0",
@@ -155,6 +156,9 @@
     "decode-uri-component": "0.5.1",
     "minimatch": "^10.2.6",
     "cross-spawn": "^7.1.2",
+    "pptxgenjs": {
+      "image-size": "^2.0.3"
+    },
     "source-map-support": {
       "source-map": "0.6.1"
     }

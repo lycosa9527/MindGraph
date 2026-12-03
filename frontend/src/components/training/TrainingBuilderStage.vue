@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { computed, onUnmounted, ref } from 'vue'
+import { computed, onUnmounted, ref, watch } from 'vue'
 
 import TrainingInteractDock from '@/components/training/TrainingInteractDock.vue'
 import TrainingSlidePreview from '@/components/training/TrainingSlidePreview.vue'
 import TrainingStepMarks from '@/components/training/TrainingStepMarks.vue'
 import TrainingVodPlayer from '@/components/training/TrainingVodPlayer.vue'
+import TrainingVoiceSubtitle from '@/components/training/TrainingVoiceSubtitle.vue'
 import { builderDiagramNodes } from '@/composables/training/builderDiagramBridge'
+import { builderExporting } from '@/composables/training/trainingBuilderPanels'
 import { registerTrainingDragKnock } from '@/composables/training/trainingDragKnock'
 import {
   nodeVodId,
@@ -13,7 +15,6 @@ import {
   readFocusNodeId,
   toggleInteractBlank,
 } from '@/composables/training/trainingInteract'
-import { visibleMarkOverlays } from '@/composables/training/trainingMarkSteps'
 import { overlayClientPercent } from '@/composables/training/trainingOverlayDrag'
 import {
   isTrainingTopicsDrag,
@@ -21,6 +22,10 @@ import {
   setTrainingTopicsDragLive,
   useTrainingTopicsDragLive,
 } from '@/composables/training/trainingTopicOptions'
+import { useElementAnims } from '@/composables/training/useElementAnims'
+import { useSlideEntrance } from '@/composables/training/useSlideEntrance'
+import { voiceSubtitleKey, voiceSubtitleRun } from '@/composables/training/voiceSubtitleClock'
+import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
 import type { TrainingCourseStep } from '@/types/training'
 
 const props = withDefaults(
@@ -33,15 +38,45 @@ const props = withDefaults(
     readonly?: boolean
     canNext?: boolean
     playing?: boolean
+    transitionPreview?: number
+    animPreview?: number
+    selectedMark?: string | null
   }>(),
-  { canNext: true, playAudio: null, playing: false }
+  { canNext: true, playAudio: null, playing: false, transitionPreview: 0, animPreview: 0 }
+)
+
+const emit = defineEmits<{
+  wake: []
+  topics: [pos: { x: number; y: number }]
+  resize: [size: { width: number; height: number }]
+  next: []
+  selectMark: [id: string]
+}>()
+
+const { entranceClass, entranceStyle } = useSlideEntrance(
+  () => props.step.id || props.step.position,
+  () => props.step.transition,
+  () => props.transitionPreview
 )
 
 const stageRef = ref<HTMLElement | null>(null)
-const focusNodeId = computed(() => readFocusNodeId(props.step))
-const marks = computed(() =>
-  overlaysForReadNode(visibleMarkOverlays(props.step), focusNodeId.value)
+const builder = useTrainingBuilderStore()
+const exporting = builderExporting
+const subtitleKey = computed(() => voiceSubtitleKey(builder.courseId, props.index))
+const voiceTick = ref(0)
+
+watch(voiceSubtitleRun, (run) => {
+  if (run && run.key === subtitleKey.value && !props.playing) voiceTick.value += 1
+})
+const { motions } = useElementAnims(
+  () => props.step.id || props.step.position,
+  () => props.step,
+  () => props.playing,
+  () => props.animPreview + voiceTick.value,
+  () => stageRef.value
 )
+const focusNodeId = computed(() => readFocusNodeId(props.step))
+const marks = computed(() => overlaysForReadNode(props.step.overlays || [], focusNodeId.value))
 const nodeVod = computed(() => nodeVodId(props.step, focusNodeId.value))
 const topicsDragLive = useTrainingTopicsDragLive()
 const showInteract = computed(() => {
@@ -49,13 +84,6 @@ const showInteract = computed(() => {
   const canvas = props.step.page_key === 'canvas' || props.step.type === 'canvas'
   return canvas && (interactMode === 'read' || interactMode === 'drag' || interactMode === 'quiz')
 })
-
-const emit = defineEmits<{
-  wake: []
-  topics: [pos: { x: number; y: number }]
-  resize: [size: { width: number; height: number }]
-  next: []
-}>()
 
 const releaseDragKnock = registerTrainingDragKnock((nodeId) => {
   if (readInteractMode() !== 'drag') return
@@ -96,63 +124,95 @@ function onDrop(event: DragEvent): void {
 
 <template>
   <div
-    ref="stageRef"
-    class="builder-stage"
-    :class="{
-      'builder-stage--hibernated': hibernated,
-      'builder-stage--dock': showInteract && !playing,
-      'builder-stage--play': playing,
-    }"
-    @click="hibernated ? onStageClick($event) : undefined"
+    class="builder-desk"
+    :class="{ 'builder-desk--play': playing }"
   >
-    <TrainingSlidePreview
-      :step="step"
-      :index="index"
-      :thumb="hibernated ? thumb : null"
-      :interactive="!hibernated"
-      authoring
-      :play-audio="playAudio"
-      :can-next="canNext"
-      @resize="emit('resize', $event)"
-      @next="emit('next')"
-    />
-    <TrainingStepMarks
-      :overlays="marks"
-      :step="step"
-      :editable="!readonly"
-      :selectable="!readonly"
-      @awake="emit('wake')"
-    />
-    <TrainingVodPlayer
-      v-if="nodeVod"
-      class="builder-stage__vod"
-      :media-id="nodeVod"
-      :step-key="`${step.id || index}:${focusNodeId}`"
-      :can-next="false"
-    />
-    <TrainingInteractDock
-      v-if="showInteract && !playing"
-      :step="step"
-      @awake="emit('wake')"
-    />
     <div
-      v-if="topicsDragLive && !readonly"
-      class="builder-stage__catch"
-      @dragover="onDragOver"
-      @drop="onDrop"
-    />
+      ref="stageRef"
+      class="builder-stage"
+      :class="[
+        entranceClass,
+        {
+          'builder-stage--hibernated': hibernated,
+          'builder-stage--dock': showInteract && !playing,
+          'builder-stage--play': playing,
+          'builder-stage--export': exporting,
+        },
+      ]"
+      :style="entranceStyle"
+      @click="hibernated ? onStageClick($event) : undefined"
+    >
+      <TrainingSlidePreview
+        :step="step"
+        :index="index"
+        :thumb="hibernated ? thumb : null"
+        :interactive="!hibernated"
+        authoring
+        :play-audio="playAudio"
+        :can-next="canNext"
+        @resize="emit('resize', $event)"
+        @next="emit('next')"
+      />
+      <TrainingStepMarks
+        :overlays="marks"
+        :step="step"
+        :editable="!readonly && !playing"
+        :selectable="!readonly"
+        :selected-id="selectedMark"
+        :motions="motions"
+        @select="emit('selectMark', $event)"
+        @awake="emit('wake')"
+      />
+      <TrainingVodPlayer
+        v-if="nodeVod"
+        class="builder-stage__vod"
+        :media-id="nodeVod"
+        :step-key="`${step.id || index}:${focusNodeId}`"
+        :can-next="false"
+      />
+      <TrainingVoiceSubtitle
+        :step="step"
+        :run-key="subtitleKey"
+      />
+      <TrainingInteractDock
+        v-if="showInteract && !playing"
+        :step="step"
+        @awake="emit('wake')"
+      />
+      <div
+        v-if="topicsDragLive && !readonly"
+        class="builder-stage__catch"
+        @dragover="onDragOver"
+        @drop="onDrop"
+      />
+    </div>
   </div>
 </template>
 
 <style scoped>
+.builder-desk {
+  display: grid;
+  flex: 1;
+  min-height: 22rem;
+  place-items: center;
+  container-type: size;
+  border-radius: 0.5rem;
+  background: #e7e5e4;
+}
+.builder-desk--play {
+  min-height: 0;
+  border-radius: 0;
+  background: #0c0a09;
+}
 .builder-stage {
   position: relative;
   isolation: isolate;
-  flex: 1;
-  min-height: 22rem;
+  width: min(calc(100cqw - 2.5rem), calc((100cqh - 2.5rem) * 16 / 9));
+  aspect-ratio: 16 / 9;
   overflow: hidden;
-  border: 1px solid #e7e5e4;
+  border: 1px solid #d6d3d1;
   background: #fff;
+  box-shadow: 0 6px 24px rgb(28 25 23 / 0.14);
 }
 .builder-stage__vod {
   position: absolute;
@@ -161,13 +221,35 @@ function onDrop(event: DragEvent): void {
   z-index: 5;
 }
 .builder-stage--play {
-  min-height: 0;
+  width: min(100cqw, 100cqh * 16 / 9);
   border: 0;
+  box-shadow: none;
 }
 .builder-stage--play :deep(.canvas-preview__zoom),
 .builder-stage--play :deep(.live-shell__side),
 .builder-stage--play :deep(.live-shell__expand) {
   display: none;
+}
+.builder-stage--export :deep(.canvas-preview__zoom),
+.builder-stage--export :deep(.live-shell__side),
+.builder-stage--export :deep(.live-shell__expand),
+.builder-stage--export :deep(.voice-glasses),
+.builder-stage--export :deep(.diagram-box),
+.builder-stage--export :deep(.slide-preview__index),
+.builder-stage--export :deep(.mark-close),
+.builder-stage--export :deep(.text-bubble__bar),
+.builder-stage--export :deep(.mark-bar),
+.builder-stage--export :deep(.mark-handle),
+.builder-stage--export :deep(.insert-shape__radius),
+.builder-stage--export :deep(.step-marks__knob),
+.builder-stage--export :deep(.step-marks__emoji-handle),
+.builder-stage--export :deep(.step-marks__role-handle) {
+  display: none;
+}
+.builder-stage--export :deep(.is-selected),
+.builder-stage--export :deep(.is-picked),
+.builder-stage--export :deep(.mark-picked) {
+  outline: none;
 }
 .builder-stage--hibernated {
   cursor: pointer;

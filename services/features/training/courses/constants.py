@@ -150,6 +150,76 @@ def optional_glasses_reveal(value: object) -> str:
     return text
 
 
+SLIDE_LAYOUTS = frozenset({"title", "title-sub", "side", "caption"})
+
+
+def optional_slide_layout(value: object) -> str | None:
+    """Slide layout (版式). Unknown or full-page layouts store as None."""
+    text = str(value or "").strip()
+    return text if text in SLIDE_LAYOUTS else None
+
+
+DIAGRAM_BOX_MIN = 12.0
+
+
+def _box_number(value: object) -> float | None:
+    if isinstance(value, bool) or not isinstance(value, (int, float, str)):
+        return None
+    try:
+        number = float(value)
+    except ValueError:
+        return None
+    return number if math.isfinite(number) else None
+
+
+def _box_span(value: object) -> float:
+    span = _box_number(value)
+    if span is None:
+        return 100.0
+    return min(100.0, max(DIAGRAM_BOX_MIN, span))
+
+
+def _box_center(value: object, half: float) -> float:
+    center = _box_number(value)
+    if center is None:
+        center = 50.0
+    return min(100.0 - half, max(half, center))
+
+
+def clean_diagram_box(value: object) -> dict[str, float] | None:
+    """Diagram box on the page in percent, kept wholly on the page."""
+    if not isinstance(value, dict):
+        return None
+    width = _box_span(value.get("w"))
+    height = _box_span(value.get("h"))
+    return {
+        "x": round(_box_center(value.get("x"), width / 2), 1),
+        "y": round(_box_center(value.get("y"), height / 2), 1),
+        "w": round(width, 1),
+        "h": round(height, 1),
+    }
+
+
+SUBTITLE_POSITIONS = frozenset({"bottom", "top"})
+SUBTITLE_SIZES = frozenset({"sm", "md", "lg"})
+SUBTITLE_LOOKS = frozenset({"band", "outline", "card"})
+
+
+def clean_subtitle(value: object) -> dict[str, str | bool] | None:
+    """Voiceover subtitle style. Unknown choices fall back to the default look."""
+    if not isinstance(value, dict):
+        return None
+    position = str(value.get("position") or "")
+    size = str(value.get("size") or "")
+    look = str(value.get("look") or "")
+    return {
+        "show": value.get("show") is not False,
+        "position": position if position in SUBTITLE_POSITIONS else "bottom",
+        "size": size if size in SUBTITLE_SIZES else "md",
+        "look": look if look in SUBTITLE_LOOKS else "band",
+    }
+
+
 GLASSES_PACE_DEFAULT = 280
 GLASSES_RATE_DEFAULT = 1.0
 
@@ -187,19 +257,114 @@ def optional_glasses_rate(value: object) -> float:
     return round(min(1.6, max(0.6, number)), 2)
 
 
-MARK_STEPS_MIN = 1
-MARK_STEPS_MAX = 8
+TRANSITION_EFFECTS = frozenset(
+    {
+        "smooth",
+        "fade",
+        "cut",
+        "wipe",
+        "shape",
+        "dissolve",
+        "news",
+        "wheel",
+        "blinds",
+        "comb",
+        "uncover",
+        "split",
+    }
+)
+TRANSITION_DIRECTIONS = frozenset({"left", "right", "up", "down"})
+TRANSITION_DURATION_DEFAULT = 500
 
 
-def clamped_mark_step(value: object, default: int = 1) -> int:
-    """Keep intra-slide mark steps in 1..8."""
+def clean_transition(value: object) -> dict[str, str | int] | None:
+    """Slide entrance. Unknown effects are stored as no transition."""
+    if not isinstance(value, dict):
+        return None
+    effect = str(value.get("effect") or "").strip()
+    if effect not in TRANSITION_EFFECTS:
+        return None
+    direction = str(value.get("direction") or "left").strip()
+    if direction not in TRANSITION_DIRECTIONS:
+        direction = "left"
+    return {
+        "effect": effect,
+        "direction": direction,
+        "duration": _transition_duration(value.get("duration")),
+    }
+
+
+NODE_ANIM_EFFECTS = frozenset({"appear", "fade", "fly", "wipe", "blinds", "zoom", "float", "box"})
+NODE_ANIM_MAX = 200
+
+
+def clean_node_anims(value: object) -> list[dict[str, str | int]]:
+    """Per-node diagram entrances. One entry per node, unknown effects dropped.
+
+    A node may start with the entrance before it; it never waits for a click.
+    """
+    if not isinstance(value, list):
+        return []
+    cleaned: list[dict[str, str | int]] = []
+    seen: set[str] = set()
+    for item in value:
+        if not isinstance(item, dict):
+            continue
+        node = str(item.get("node") or "").strip()[:128]
+        effect = str(item.get("effect") or "").strip()
+        if not node or node in seen or effect not in NODE_ANIM_EFFECTS:
+            continue
+        seen.add(node)
+        row: dict[str, str | int] = {
+            "node": node,
+            "effect": effect,
+            "duration": _transition_duration(item.get("duration")),
+            "order": _anim_order(item.get("order")),
+        }
+        row.update(anim_voice_sync(item))
+        if item.get("start") == "with":
+            row["start"] = "with"
+        cleaned.append(row)
+        if len(cleaned) >= NODE_ANIM_MAX:
+            break
+    return cleaned
+
+
+ANIM_AT_MAX_MS = 600_000
+ANIM_CUE_MAX = 999
+
+
+def _whole_number(value: object, upper: int) -> int | None:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    if not math.isfinite(value):
+        return None
+    return min(upper, max(0, int(value)))
+
+
+def anim_voice_sync(item: dict[str, object]) -> dict[str, int]:
+    """Start time (ms into the voiceover) and subtitle phrase an entrance is synced to."""
+    at = _whole_number(item.get("at"), ANIM_AT_MAX_MS)
+    cue = _whole_number(item.get("cue"), ANIM_CUE_MAX)
+    if at is None or cue is None:
+        return {}
+    return {"at": at, "cue": cue}
+
+
+def _anim_order(value: object) -> int:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return 0
+    return min(10_000, max(0, int(value)))
+
+
+def _transition_duration(value: object) -> int:
     if isinstance(value, bool) or not isinstance(value, (int, float, str)):
-        return default
+        return TRANSITION_DURATION_DEFAULT
     try:
-        number = int(value)
+        number = int(float(value))
     except ValueError:
-        return default
-    return min(MARK_STEPS_MAX, max(MARK_STEPS_MIN, number))
+        return TRANSITION_DURATION_DEFAULT
+    return min(2000, max(200, number))
 
 
 DOUBLE_BUBBLE_COURSE_ID = "6f2a1c90-db01-4000-8000-00000000db01"

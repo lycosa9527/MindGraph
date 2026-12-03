@@ -191,7 +191,6 @@ def save_cursor(
     body: dict[str, Any] = {
         "course_id": course_id,
         "index": int(cursor["index"]),
-        "mark": int(cursor["mark"]),
         "read": int(cursor["read"]),
     }
     if instructor_id > 0:
@@ -399,7 +398,6 @@ def _cue_for_cursor(
         base["reveal"] = ""
         base.pop("voice", None)
     base["action"] = action
-    base["mark_step"] = cursor["mark"]
     base["read_index"] = cursor["read"]
     return base
 
@@ -477,7 +475,6 @@ async def publish_glasses_slide(
     user_id: int,
     course_id: str,
     index: int,
-    mark: int,
     read: int,
     *,
     done: bool,
@@ -504,7 +501,7 @@ async def publish_glasses_slide(
         and previous.get("course_id") == course_id
         and _as_int(previous.get("index"), -1) == index
     )
-    cursor = {"index": index, "mark": mark, "read": read}
+    cursor = {"index": index, "read": read}
     cue = _cue_for_cursor(
         steps,
         course_id,
@@ -582,21 +579,20 @@ async def enqueue_glasses_play(token: str, payload: str) -> dict[str, Any]:
     return {"ok": True, "accepted": True, "notice": "started", "display": PLAY_STARTED}
 
 
-def cursor_is_finished(steps: list[dict[str, Any]], index: int, mark: int, read: int) -> bool:
+def cursor_is_finished(steps: list[dict[str, Any]], index: int, read: int) -> bool:
     """True when another tap would stay on this slide. That slide is the end of the course."""
     if not steps:
         return False
     at = min(max(index, 0), len(steps) - 1)
     live = dict(steps[at])
-    live["mark_step"] = mark
     interact = live.get("interact")
     if isinstance(interact, dict):
         copied = dict(interact)
         copied["play_index"] = read
         live["interact"] = copied
-    nxt, nxt_mark, nxt_read = resolve_play_cursor(steps, at, live, 1)
+    nxt, nxt_read = resolve_play_cursor(steps, at, live, 1)
     landed = 0 if nxt_read is None else int(nxt_read)
-    return (nxt, nxt_mark, landed) == (at, mark, read)
+    return (nxt, landed) == (at, read)
 
 
 async def _tap_is_finished(owner: int, state: dict[str, Any]) -> bool:
@@ -608,7 +604,6 @@ async def _tap_is_finished(owner: int, state: dict[str, Any]) -> bool:
     return cursor_is_finished(
         steps,
         _as_int(state.get("index"), 0),
-        _as_int(state.get("mark"), 1),
         _as_int(state.get("read"), 0),
     )
 

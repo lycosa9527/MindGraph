@@ -13,9 +13,92 @@ export type TrainingArrowColor = 'red' | 'amber' | 'green' | 'blue' | 'violet' |
 export type TrainingArrowLine = 'solid' | 'dashed' | 'thick'
 export type TrainingTextAlign = 'left' | 'center' | 'right'
 export type TrainingRoleDepth = 'behind' | 'front'
+/** LibreOffice basic shapes, plus a plain text box. */
+export type TrainingInsertForm =
+  | 'rect'
+  | 'round'
+  | 'ellipse'
+  | 'diamond'
+  | 'triangle'
+  | 'arrow'
+  | 'star'
+  | 'callout'
+  | 'hexagon'
+  | 'line'
+  | 'box'
+export type TrainingShapeDash = 'solid' | 'dash' | 'dot'
+
+/** Share of a picture trimmed from each side, 0 to 1. */
+export interface TrainingImageCrop {
+  l: number
+  t: number
+  r: number
+  b: number
+}
+export type TrainingInsertField = 'date' | 'time' | 'slide'
+export type TrainingTransitionEffect =
+  | 'none'
+  | 'smooth'
+  | 'fade'
+  | 'cut'
+  | 'wipe'
+  | 'shape'
+  | 'dissolve'
+  | 'news'
+  | 'wheel'
+  | 'blinds'
+  | 'comb'
+  | 'uncover'
+  | 'split'
+export type TrainingTransitionDirection = 'left' | 'right' | 'up' | 'down'
+
+export interface TrainingSlideTransition {
+  effect: Exclude<TrainingTransitionEffect, 'none'>
+  direction: TrainingTransitionDirection
+  duration: number
+}
+
+export type TrainingAnimEffect =
+  | 'none'
+  | 'appear'
+  | 'fade'
+  | 'fly'
+  | 'wipe'
+  | 'blinds'
+  | 'zoom'
+  | 'float'
+  | 'box'
+  | 'pulse'
+  | 'spin'
+  | 'teeter'
+  | 'fadeOut'
+  | 'flyOut'
+  | 'zoomOut'
+/** When an animation starts: on a click, with the one before it, or after it (default). */
+export type TrainingAnimStart = 'click' | 'with' | 'after'
+
+export interface TrainingOverlayAnim {
+  effect: Exclude<TrainingAnimEffect, 'none'>
+  duration: number
+  order: number
+  /** Synced to the voiceover: starts this many ms after the reading begins. */
+  at?: number
+  /** Subtitle phrase (0-based) the start time was taken from. */
+  cue?: number
+  start?: TrainingAnimStart
+}
+
+/** Entrance for one diagram node. Shares the play order with slide objects. */
+export interface TrainingNodeAnim extends TrainingOverlayAnim {
+  node: string
+}
 
 export interface TrainingStepOverlay {
-  kind: 'arrow' | 'emoji' | 'text' | 'spotlight' | 'topics' | 'role'
+  /** Stable id so an animation stays on this object. */
+  id?: string
+  kind: 'arrow' | 'emoji' | 'text' | 'spotlight' | 'topics' | 'role' | 'shape' | 'table' | 'image'
+  /** Entrance for this object. Empty means it is already on the slide. */
+  anim?: TrainingOverlayAnim | null
   x?: number
   y?: number
   x2?: number
@@ -25,6 +108,10 @@ export interface TrainingStepOverlay {
   r?: number
   size?: number
   shape?: TrainingSpotlightShape
+  /** Basic shape, or `box` for a plain text box. */
+  form?: TrainingInsertForm
+  /** Live field. The shown text is filled when the slide is drawn. */
+  field?: TrainingInsertField
   color?: TrainingArrowColor
   line?: TrainingArrowLine
   align?: TrainingTextAlign
@@ -32,7 +119,6 @@ export interface TrainingStepOverlay {
   italic?: boolean
   ink?: string
   stroke?: string
-  step?: number
   glyph?: string
   role?: string
   /** Uploaded mascot WebP. Playback fills src from this id. */
@@ -44,13 +130,77 @@ export interface TrainingStepOverlay {
   node_id?: string
   /** Uploaded picture placed like a mascot, kept distinct from a WebP mascot. */
   link?: 'image'
+  /** Text box placed by a slide layout (版式). */
+  slot?: TrainingSlideSlot
+  /** Typeface for a text box, shape or table. Absent means the app font. */
+  font?: TrainingTextFont
+  /** Bullet or numbered lines in a text box. */
+  list?: TrainingTextList
+  /** Line spacing multiplier for a text box. */
+  leading?: number
+  /** Objects sharing a group id select and move together. */
+  group?: string
+  /** Outline width of a shape, in pixels. */
+  weight?: number
+  dash?: TrainingShapeDash
+  /** Table: first row styled as a header. */
+  header?: boolean
+  /** Picture: trimmed edges. */
+  crop?: TrainingImageCrop | null
+  /** Clockwise turn in degrees for a text box, shape, table or picture. */
+  rot?: number
+  /** Table: background per cell, same shape as the cell text; '' leaves it clear. */
+  shade?: string[][]
 }
+
+export type TrainingTextFont = 'sans' | 'serif' | 'kai' | 'mono' | 'round'
+export type TrainingTextList = 'bullet' | 'number'
+
+/** Page behind the slide: a colour and/or an uploaded picture. */
+export interface TrainingSlideBackground {
+  color?: string
+  asset_id?: string
+  image_url?: string
+}
+
+/** A box on the slide page in percent: center x/y, width, height. */
+export interface TrainingBox {
+  x: number
+  y: number
+  w: number
+  h: number
+}
+
+export type TrainingSubtitlePosition = 'bottom' | 'top'
+export type TrainingSubtitleSize = 'sm' | 'md' | 'lg'
+export type TrainingSubtitleLook = 'band' | 'outline' | 'card'
+
+/** How the voiceover line shows on screen while the glasses speak it. */
+export interface TrainingSubtitle {
+  show: boolean
+  position: TrainingSubtitlePosition
+  size: TrainingSubtitleSize
+  look: TrainingSubtitleLook
+}
+
+export type TrainingSlideLayout = 'diagram' | 'title' | 'title-sub' | 'side' | 'caption'
+export type TrainingSlideSlot = 'title' | 'subtitle' | 'body' | 'caption'
 
 export interface TrainingCourseStep {
   id?: string
   position: number
   type: 'canvas' | 'slide' | 'video' | 'page'
   diagram_type?: string | null
+  /** Voiceover subtitle style. Absent means the default look. */
+  subtitle?: TrainingSubtitle | null
+  /** Where the diagram sits on the page. Absent means it fills the page. */
+  diagram_box?: TrainingBox | null
+  /** Slide layout (版式). Absent means the diagram fills the page. */
+  layout?: TrainingSlideLayout | null
+  /** Kept in the builder, skipped when the course plays. */
+  hidden?: boolean
+  /** Page colour or picture. Absent means a white page. */
+  background?: TrainingSlideBackground | null
   topic_options?: TrainingTopicOption[]
   asset_id?: string | null
   asset_url?: string | null
@@ -82,10 +232,12 @@ export interface TrainingCourseStep {
   glasses_qr?: boolean
   /** Milliseconds between bubbles when the animation plays. */
   glasses_pace?: number | null
+  /** How this slide enters. Empty means it appears at once. */
+  transition?: TrainingSlideTransition | null
+  /** Entrances for individual diagram nodes on a canvas slide. */
+  node_anims?: TrainingNodeAnim[] | null
   /** Speech rate used the last time the voiceover was generated. */
   glasses_rate?: number | null
-  mark_step?: number
-  mark_steps?: number
   /** Guided reading, drag-to-build, or a node quiz. Absent means off. */
   interact?: TrainingInteract | null
   /** Saved canvas spec for this slide. Reloads the same nodes and edges. */

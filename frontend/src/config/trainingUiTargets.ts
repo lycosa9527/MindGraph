@@ -27,7 +27,8 @@ export interface TrainingModalDef {
 }
 
 const SHELL_PAGES: TrainingPageKey[] = TRAINING_PAGES.map((page) => page.key)
-const CANVAS_PAGES: TrainingPageKey[] = ['canvas']
+/** Online collab opens on the MindGraph canvas, including a canvas slide. */
+const MINDGRAPH_MODULE: TrainingPageKey[] = ['mindgraph', 'canvas']
 
 export const TRAINING_MODALS: TrainingModalDef[] = [
   {
@@ -82,7 +83,7 @@ export const TRAINING_MODALS: TrainingModalDef[] = [
   {
     key: 'online-collab',
     labelKey: 'canvas.zoomControls.collaborate',
-    pages: CANVAS_PAGES,
+    pages: MINDGRAPH_MODULE,
     focuses: [],
   },
 ]
@@ -172,8 +173,6 @@ export function trainingFocusSelector(focusKey: string | null | undefined): stri
   if (!focusKey) return null
   return `[data-training-target="${focusKey}"]`
 }
-
-export const TRAINING_MODAL_KEYS = TRAINING_MODALS.map((modal) => modal.key)
 
 export function isTrainingFocusKey(key: string | null | undefined): boolean {
   return Boolean(trainingFocusDef(key))

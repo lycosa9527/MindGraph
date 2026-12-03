@@ -146,8 +146,11 @@ function hidePreview(): void {
     linear-gradient(45deg, transparent 75%, #f5f5f4 75%) 0.35rem -0.35rem / 0.7rem 0.7rem,
     linear-gradient(-45deg, transparent 75%, #f5f5f4 75%) -0.35rem 0 / 0.7rem 0.7rem,
     #fff;
+  border-radius: 10px;
   padding: 0.55rem 0.5rem 0.45rem;
-  box-shadow: 0 10px 28px rgb(28 25 23 / 0.12);
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 0.07),
+    0 2px 4px -2px rgb(0 0 0 / 0.05);
 }
 .role-picker__anim {
   width: 9.4rem;

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onUnmounted, watch } from 'vue'
+import { computed, nextTick, onUnmounted, ref, useTemplateRef, watch } from 'vue'
 
 import TrainingDragChipTray from '@/components/training/TrainingDragChipTray.vue'
 import TrainingDragHintModal from '@/components/training/TrainingDragHintModal.vue'
@@ -16,7 +16,9 @@ import {
   overlaysForReadNode,
   readFocusNodeId,
 } from '@/composables/training/trainingInteract'
-import { visibleMarkOverlays } from '@/composables/training/trainingMarkSteps'
+import { slideshowIgnores, slideshowKeyAction } from '@/composables/training/trainingSlideshowKeys'
+import { useElementAnims } from '@/composables/training/useElementAnims'
+import { useSlideEntrance } from '@/composables/training/useSlideEntrance'
 import { hasTrainingLivePreview } from '@/config/trainingPageLive'
 import type { TrainingCourseStep } from '@/types/training'
 
@@ -40,19 +42,19 @@ const emit = defineEmits<{
   close: []
   prev: []
   next: []
+  jump: [target: number | 'first' | 'last']
   mode: [value: TrainingSteerMode]
   resize: [size: { width: number; height: number }]
 }>()
 
 const { t } = useLanguage()
+const stageRef = useTemplateRef<HTMLElement>('stageRef')
 const isMedia = computed(() => isTrainingMediaStep(props.step))
 const isCanvas = computed(() => props.step.page_key === 'canvas' || props.step.type === 'canvas')
 const showLive = computed(() => !isMedia.value && hasTrainingLivePreview(props.step.page_key))
 const topics = computed(() => props.step.topic_options || [])
 const focusNodeId = computed(() => readFocusNodeId(props.step))
-const marks = computed(() =>
-  overlaysForReadNode(visibleMarkOverlays(props.step), focusNodeId.value)
-)
+const marks = computed(() => overlaysForReadNode(props.step.overlays || [], focusNodeId.value))
 const nodeVod = computed(() => nodeVodId(props.step, focusNodeId.value))
 const usesDrag = computed(
   () =>
@@ -61,12 +63,53 @@ const usesDrag = computed(
     props.step.interact.sequence_saved === true &&
     (props.step.interact.blanks?.length ?? 0) > 0
 )
+const { entranceClass, entranceStyle } = useSlideEntrance(
+  () => props.step.id || props.step.position,
+  () => props.step.transition
+)
+const { motions, advance } = useElementAnims(
+  () => props.step.id || props.step.position,
+  () => props.step,
+  () => true,
+  0,
+  () => stageRef.value,
+  true
+)
+const clicksLeft = computed(() => Object.values(motions.value).some((motion) => motion.waiting))
+
+/** Plays the slide's next click animation first, then moves on, like PowerPoint. */
+function goNext(): void {
+  if (advance()) return
+  if (props.canNext) emit('next')
+}
 const usesGuidedReading = computed(
   () => props.step.interact?.mode === 'read' && props.step.interact.sequence_saved === true
 )
 
+const screen = ref<'black' | 'white' | null>(null)
+let pending = ''
+
 function onKey(event: KeyboardEvent): void {
-  if (event.key === 'Escape') emit('close')
+  if (event.isComposing || slideshowIgnores(event.target)) return
+  if (screen.value) {
+    event.preventDefault()
+    screen.value = null
+    return
+  }
+  const action = slideshowKeyAction(event, pending)
+  if (!action) return
+  event.preventDefault()
+  if (action.kind === 'digit') {
+    pending = `${pending}${action.digit}`.slice(-3)
+    return
+  }
+  pending = ''
+  if (action.kind === 'close') emit('close')
+  else if (action.kind === 'next') goNext()
+  else if (action.kind === 'prev' && props.canPrev) emit('prev')
+  else if (action.kind === 'first' || action.kind === 'last') emit('jump', action.kind)
+  else if (action.kind === 'goto') emit('jump', action.slide - 1)
+  else if (action.kind === 'screen') screen.value = action.tone
 }
 
 watch(
@@ -118,7 +161,12 @@ onUnmounted(() => {
         >{{ option.label }}</span
       >
     </div>
-    <div class="teacher-preview__stage">
+    <div
+      ref="stageRef"
+      class="teacher-preview__stage"
+      :class="entranceClass"
+      :style="entranceStyle"
+    >
       <img
         v-if="isMedia && step.type === 'slide' && step.asset_url"
         class="teacher-preview__media"
@@ -161,6 +209,7 @@ onUnmounted(() => {
         v-if="!isCanvas"
         :overlays="marks"
         :step="step"
+        :motions="motions"
         portaled
         remote-roles
         selectable
@@ -174,15 +223,21 @@ onUnmounted(() => {
       <TrainingPlayControls
         class="teacher-preview__pad"
         :can-prev="canPrev"
-        :can-next="canNext"
+        :can-next="canNext || clicksLeft"
         :mode="free ? 'free' : 'pull'"
         :show-mode="showMode"
         @prev="emit('prev')"
-        @next="emit('next')"
+        @next="goNext"
         @stop="emit('close')"
         @mode="emit('mode', $event)"
       />
     </div>
+    <div
+      v-if="screen"
+      class="teacher-preview__screen"
+      :class="`is-${screen}`"
+      @click="screen = null"
+    />
   </div>
 </template>
 
@@ -281,6 +336,19 @@ onUnmounted(() => {
   left: 0.75rem;
   bottom: 0.75rem;
   z-index: 30;
+}
+.teacher-preview__screen {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: auto;
+  cursor: none;
+}
+.teacher-preview__screen.is-black {
+  background: #000;
+}
+.teacher-preview__screen.is-white {
+  background: #fff;
 }
 .teacher-preview__pad {
   position: absolute;

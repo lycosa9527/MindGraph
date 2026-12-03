@@ -14,7 +14,7 @@ import '@/components/mindgraph/mindgraphLangSwitcher.css'
 const props = defineProps<{
   modelValue: string
   options: readonly { value: string; label: string }[]
-  ariaLabel: string
+  caption: string
 }>()
 
 const emit = defineEmits<{
@@ -25,7 +25,7 @@ const open = ref(false)
 
 const currentLabel = computed(() => {
   const match = props.options.find((row) => row.value === props.modelValue)
-  return match?.label || props.ariaLabel
+  return match?.label || props.caption
 })
 
 function onCommand(value: string | number | object): void {
@@ -46,7 +46,7 @@ function onCommand(value: string | number | object): void {
       class="builder-pick"
       :class="{ 'is-open': open }"
       :title="currentLabel"
-      :aria-label="ariaLabel"
+      :aria-label="caption"
       :aria-expanded="open"
       aria-haspopup="listbox"
     >

@@ -139,3 +139,18 @@ def test_step_payload_keeps_diagram_spec() -> None:
     assert snapshot["diagram_spec"]["topic"] == "AI"
     assert clean_diagram_spec(None) is None
     assert clean_diagram_spec([]) is None
+
+
+def test_step_payload_keeps_slide_transition() -> None:
+    """Each slide keeps its entrance, and an unknown effect is dropped."""
+    payload = _step_payload(
+        {
+            "type": "page",
+            "page_key": "mindgraph",
+            "transition": {"effect": "wipe", "direction": "up", "duration": 800},
+        }
+    )
+    assert payload["transition"] == {"effect": "wipe", "direction": "up", "duration": 800}
+    assert _step_payload({"type": "page", "transition": {"effect": "fly"}})["transition"] is None
+    snapshot = snapshot_step_payload({"type": "page", "transition": payload["transition"]})
+    assert snapshot["transition"]["effect"] == "wipe"

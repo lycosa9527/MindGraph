@@ -47,13 +47,13 @@ class _FakeRedis:
 
 
 def test_a_tap_on_the_last_slide_is_the_end() -> None:
-    """The last mark of the last slide has nowhere to go. An earlier mark still moves."""
+    """The last slide has nowhere to go. An earlier slide still moves."""
     steps = [
-        {"mark_step": 1, "mark_steps": 2, "glasses_line": "here"},
-        {"mark_step": 1, "mark_steps": 1, "glasses_line": "there"},
+        {"glasses_line": "here"},
+        {"glasses_line": "there"},
     ]
-    assert cursor_is_finished(steps, 0, 1, 0) is False
-    assert cursor_is_finished(steps, 1, 1, 0) is True
+    assert cursor_is_finished(steps, 0, 0) is False
+    assert cursor_is_finished(steps, 1, 0) is True
 
 
 def test_play_cue_falls_back_when_the_slide_has_no_line() -> None:
@@ -71,12 +71,12 @@ def test_play_cue_falls_back_when_the_slide_has_no_line() -> None:
 
 
 def test_a_same_slide_tap_does_not_replay_the_recording() -> None:
-    """The recording belongs to the slide. A later mark on that slide only says to continue."""
+    """The recording belongs to the slide. A later beat on that slide only says to continue."""
     steps = [{"glasses_line": "Welcome", "voice_url": glasses_voice_path(COURSE, 0)}]
     cue = _cue_for_cursor(
         steps,
         COURSE,
-        {"index": 0, "mark": 2, "read": 0},
+        {"index": 0, "read": 0},
         action="next",
         slide_changed=False,
     )

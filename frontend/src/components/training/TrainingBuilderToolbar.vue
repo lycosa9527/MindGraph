@@ -12,12 +12,12 @@ import {
   Layers,
   Lock,
   LockOpen,
-  MessageSquare,
   PanelsTopLeft,
   Repeat,
   ShieldCheck,
   Smile,
   Sun,
+  Type,
   UserRound,
   Users,
   Waypoints,
@@ -25,38 +25,40 @@ import {
 
 import AdminSwissSegmented from '@/components/admin/swiss/AdminSwissSegmented.vue'
 import TrainingArrowPicker from '@/components/training/TrainingArrowPicker.vue'
-import TrainingBuilderAudioField from '@/components/training/TrainingBuilderAudioField.vue'
-import TrainingBuilderGlassBar from '@/components/training/TrainingBuilderGlassBar.vue'
+import TrainingBuilderLayoutPicker from '@/components/training/TrainingBuilderLayoutPicker.vue'
 import TrainingBuilderMascotField from '@/components/training/TrainingBuilderMascotField.vue'
 import TrainingBuilderPickButton from '@/components/training/TrainingBuilderPickButton.vue'
 import TrainingBuilderRibbonBar from '@/components/training/TrainingBuilderRibbonBar.vue'
-import TrainingBuilderVodPicker from '@/components/training/TrainingBuilderVodPicker.vue'
+import TrainingBuilderRibbonExtras from '@/components/training/TrainingBuilderRibbonExtras.vue'
 import TrainingEmojiPicker from '@/components/training/TrainingEmojiPicker.vue'
-import TrainingInteractBar from '@/components/training/TrainingInteractBar.vue'
-import TrainingMarkStepsBar from '@/components/training/TrainingMarkStepsBar.vue'
+import TrainingInsertObjects from '@/components/training/TrainingInsertObjects.vue'
 import TrainingRolePicker from '@/components/training/TrainingRolePicker.vue'
+import TrainingSlideBackgroundPicker from '@/components/training/TrainingSlideBackgroundPicker.vue'
 import TrainingTopicOptionsPanel from '@/components/training/TrainingTopicOptionsPanel.vue'
+import TrainingTransitionPane from '@/components/training/TrainingTransitionPane.vue'
 import { swissGlassConfirm, useLanguage } from '@/composables'
-import { VALID_DIAGRAM_TYPES } from '@/composables/canvasPage/diagramTypeMaps'
 import {
   BUILDER_CANVAS_TOOLS_TARGET,
   builderCanvasRibbonHosted,
   builderRibbonToolOwner,
 } from '@/composables/training/builderCanvasRibbon'
-import { applyModalKey, stepSpotlight } from '@/composables/training/trainingBuilderSteps'
-import { currentMarkStep } from '@/composables/training/trainingMarkSteps'
+import { stepSpotlight } from '@/composables/training/trainingBuilderSteps'
 import {
   clampSpotlightScale,
   spotlightRadius,
   spotlightShape,
 } from '@/composables/training/trainingOverlayDrag'
+import { useBuilderSlideModule } from '@/composables/training/useBuilderSlideModule'
+import { BUILDER_RIBBON_TABS, type BuilderRibbonTab } from '@/config/trainingBuilderRibbon'
+import type { InsertShapeForm } from '@/config/trainingInsert'
 import type { TrainingArrowColor, TrainingArrowLine } from '@/config/trainingMarkPalettes'
-import { TRAINING_PAGES, type TrainingPageKey } from '@/config/trainingPages'
-import { trainingModalsForPage } from '@/config/trainingUiTargets'
+import type { TrainingPageKey } from '@/config/trainingPages'
 import { useFeatureFlagsStore } from '@/stores/featureFlags'
 import type {
   TrainingCourseStep,
+  TrainingInsertField,
   TrainingRoleDepth,
+  TrainingSlideTransition,
   TrainingSpotlightShape,
 } from '@/types/training'
 import { isTrainingBuilderPath } from '@/utils/trainingClient'
@@ -76,8 +78,6 @@ const showCanvasTools = computed(
     builderRibbonToolOwner.value === 'canvas'
 )
 
-const BUILDER_DIAGRAM_TYPES = VALID_DIAGRAM_TYPES.filter((type) => type !== 'mind_map')
-
 const props = withDefaults(
   defineProps<{
     step: TrainingCourseStep
@@ -85,12 +85,14 @@ const props = withDefaults(
     readonly?: boolean
     saveLabel?: string
     saveTone?: 'saving' | 'dirty' | 'saved' | 'error'
+    animPane?: boolean
   }>(),
   {
     previewing: false,
     readonly: false,
     saveLabel: '',
     saveTone: 'saved',
+    animPane: false,
   }
 )
 
@@ -98,6 +100,10 @@ const emit = defineEmits<{
   page: [key: TrainingPageKey]
   text: []
   emoji: [glyph: string]
+  insertShape: [form: InsertShapeForm]
+  insertTable: [size: { rows: number; cols: number }]
+  insertField: [field: TrainingInsertField]
+  insertComment: []
   arrow: [opts: { color: TrainingArrowColor; line: TrainingArrowLine }]
   spotlight: []
   role: [role: string]
@@ -109,26 +115,31 @@ const emit = defineEmits<{
   save: []
   info: []
   preview: []
+  transition: [value: TrainingSlideTransition | null]
+  transitionPreview: []
+  transitionAll: []
+  animPane: [open: boolean]
 }>()
 
 const { t } = useLanguage()
 const flags = useFeatureFlagsStore()
 const showVod = computed(() => flags.getFeatureVod())
+const {
+  isCanvas,
+  showDiagrams,
+  moduleValue,
+  moduleOptions,
+  modalOptions,
+  diagramValue,
+  diagramOptions,
+  moduleChange,
+  applyModal,
+  applyDiagram,
+} = useBuilderSlideModule(() => props.step)
 
 onMounted(() => {
-  if (!flags.getFeatureVod()) void flags.fetchFlags()
+  if (!flags.hasLiveFeatureFlags()) void flags.fetchFlags()
 })
-
-const RIBBON_TABS = [
-  { id: 'slide', labelKey: 'training.builder.ribbonSlide' },
-  { id: 'marks', labelKey: 'training.builder.groupMarks' },
-  { id: 'media', labelKey: 'training.builder.ribbonMedia' },
-  { id: 'steps', labelKey: 'training.builder.groupSteps' },
-  { id: 'interact', labelKey: 'training.builder.groupInteract' },
-  { id: 'glass', labelKey: 'training.builder.ribbonGlass' },
-] as const
-
-type BuilderRibbonTab = (typeof RIBBON_TABS)[number]['id']
 
 const roleDepth = ref<TrainingRoleDepth>('front')
 const ribbonTab = ref<BuilderRibbonTab>('slide')
@@ -157,30 +168,9 @@ const spotShapeOptions = computed(() => [
   },
 ])
 
-const isCanvas = computed(() => props.step.page_key === 'canvas' || props.step.type === 'canvas')
-const pageModals = computed(() => trainingModalsForPage(props.step.page_key || 'mindgraph'))
-const pageOptions = computed(() =>
-  TRAINING_PAGES.map((page) => ({ value: page.key, label: String(t(page.labelKey)) }))
-)
-const modalOptions = computed(() => [
-  { value: '', label: String(t('training.builder.modalNone')) },
-  ...pageModals.value.map((modal) => ({ value: modal.key, label: String(t(modal.labelKey)) })),
-])
-const diagramValue = computed(() =>
-  props.step.diagram_type === 'mind_map'
-    ? 'mindmap'
-    : props.step.diagram_type || 'double_bubble_map'
-)
-const diagramOptions = computed(() =>
-  BUILDER_DIAGRAM_TYPES.map((type) => ({
-    value: type,
-    label: String(t(`sidebar.diagramType.${type}`)),
-  }))
-)
-
 function onModal(value: string): void {
   emit('awake')
-  applyModalKey(props.step, value || null)
+  applyModal(value)
 }
 
 function addTextBubble(): void {
@@ -188,14 +178,36 @@ function addTextBubble(): void {
   emit('text')
 }
 
-function onPage(value: string): void {
+function onInsertShape(form: InsertShapeForm): void {
   emit('awake')
-  emit('page', value as TrainingPageKey)
+  emit('insertShape', form)
+}
+
+function onInsertTable(size: { rows: number; cols: number }): void {
+  emit('awake')
+  emit('insertTable', size)
+}
+
+function onInsertField(field: TrainingInsertField): void {
+  emit('awake')
+  emit('insertField', field)
+}
+
+function onInsertComment(): void {
+  emit('awake')
+  emit('insertComment')
+}
+
+function onPage(value: string): void {
+  const next = moduleChange(value)
+  if (!next) return
+  emit('awake')
+  emit('page', next)
 }
 
 function onDiagram(value: string): void {
   emit('awake')
-  assignTrainingStepField(props.step, 'diagram_type', value === 'mind_map' ? 'mindmap' : value)
+  applyDiagram(value)
 }
 
 async function onMandatory(value: boolean | string | number): Promise<void> {
@@ -282,10 +294,11 @@ function selectRibbonTab(id: BuilderRibbonTab): void {
   ribbonTab.value = id
   builderRibbonToolOwner.value = 'course'
   closeMenus()
+  if (id === 'anim') emit('animPane', true)
 }
 
 function onRibbonSelect(id: string): void {
-  const tab = RIBBON_TABS.find((item) => item.id === id)
+  const tab = BUILDER_RIBBON_TABS.find((item) => item.id === id)
   if (tab) selectRibbonTab(tab.id)
 }
 
@@ -336,9 +349,8 @@ function onMascot(file: { id: string; url: string }): void {
 
 function setRoleDepth(depth: TrainingRoleDepth): void {
   roleDepth.value = depth
-  const at = currentMarkStep(props.step)
   for (const overlay of props.step.overlays || []) {
-    if (overlay.kind === 'role' && (overlay.step || 1) === at) overlay.depth = depth
+    if (overlay.kind === 'role') overlay.depth = depth
   }
 }
 
@@ -366,7 +378,7 @@ function clearSpotlight(): void {
     class="builder-ribbon"
   >
     <TrainingBuilderRibbonBar
-      :tabs="RIBBON_TABS"
+      :tabs="BUILDER_RIBBON_TABS"
       :active="ribbonTab"
       :previewing="props.previewing"
       :readonly="props.readonly"
@@ -391,9 +403,9 @@ function clearSpotlight(): void {
         <section class="builder-ribbon__group">
           <div class="builder-ribbon__tools">
             <TrainingBuilderPickButton
-              :model-value="step.page_key || 'mindgraph'"
-              :options="pageOptions"
-              :ariaLabel="String(t('training.builder.pageSelect'))"
+              :model-value="moduleValue"
+              :options="moduleOptions"
+              :caption="String(t('training.builder.module'))"
               @change="onPage"
             >
               <template #icon>
@@ -406,7 +418,7 @@ function clearSpotlight(): void {
             <TrainingBuilderPickButton
               :model-value="step.modal_key || ''"
               :options="modalOptions"
-              :ariaLabel="String(t('training.builder.modal'))"
+              :caption="String(t('training.builder.modal'))"
               @change="onModal"
             >
               <template #icon>
@@ -419,14 +431,14 @@ function clearSpotlight(): void {
           </div>
         </section>
         <section
-          v-if="isCanvas"
+          v-if="showDiagrams"
           class="builder-ribbon__group"
         >
           <div class="builder-ribbon__tools">
             <TrainingBuilderPickButton
               :model-value="diagramValue"
               :options="diagramOptions"
-              :ariaLabel="String(t('training.builder.groupCanvas'))"
+              :caption="String(t('training.builder.diagram'))"
               @change="onDiagram"
             >
               <template #icon>
@@ -436,7 +448,18 @@ function clearSpotlight(): void {
                 />
               </template>
             </TrainingBuilderPickButton>
-            <TrainingTopicOptionsPanel :step="step" />
+            <TrainingTopicOptionsPanel
+              v-if="isCanvas"
+              :step="step"
+            />
+            <TrainingBuilderLayoutPicker
+              v-if="isCanvas"
+              :step="step"
+            />
+            <TrainingSlideBackgroundPicker
+              v-if="isCanvas"
+              :step="step"
+            />
           </div>
         </section>
         <section class="builder-ribbon__group">
@@ -522,12 +545,18 @@ function clearSpotlight(): void {
               class="admin-swiss-btn"
               @click="addTextBubble"
             >
-              <MessageSquare
+              <Type
                 class="builder-ribbon__icon"
                 aria-hidden="true"
               />
-              <I18nText k="training.builder.toolText" />
+              <I18nText k="training.builder.insertTextBox" />
             </ElButton>
+            <TrainingInsertObjects
+              @shape="onInsertShape"
+              @table="onInsertTable"
+              @field="onInsertField"
+              @comment="onInsertComment"
+            />
             <div
               class="builder-toolbar__menu"
               @click.stop
@@ -563,7 +592,7 @@ function clearSpotlight(): void {
                   class="builder-ribbon__icon"
                   aria-hidden="true"
                 />
-                <I18nText k="training.builder.toolEmoji" />
+                <I18nText k="training.builder.insertSymbol" />
               </ElButton>
               <div
                 v-if="emojiOpen"
@@ -695,65 +724,42 @@ function clearSpotlight(): void {
           </div>
         </section>
       </div>
+      <TrainingTransitionPane
+        v-show="ribbonTab === 'transition'"
+        :step="step"
+        @change="emit('transition', $event)"
+        @preview="emit('transitionPreview')"
+        @apply-all="emit('transitionAll')"
+      />
       <div
-        v-show="ribbonTab === 'media'"
+        v-show="ribbonTab === 'anim'"
         class="builder-ribbon__pane"
       >
         <section class="builder-ribbon__group">
           <div class="builder-ribbon__tools">
-            <TrainingBuilderAudioField kind="voice" />
-            <TrainingBuilderAudioField kind="music" />
-          </div>
-        </section>
-        <section
-          v-if="showVod"
-          class="builder-ribbon__group"
-        >
-          <div class="builder-ribbon__tools">
-            <TrainingBuilderVodPicker
-              :step="step"
-              @video="onVodVideo"
-              @autoplay="onVodAutoplay"
-            />
-          </div>
-        </section>
-      </div>
-      <div
-        v-show="ribbonTab === 'steps'"
-        class="builder-ribbon__pane"
-      >
-        <section class="builder-ribbon__group">
-          <div class="builder-ribbon__tools">
-            <TrainingMarkStepsBar
-              :step="step"
-              @awake="emit('awake')"
-            />
+            <ElButton
+              size="small"
+              class="admin-swiss-btn"
+              :class="{ 'is-on': animPane }"
+              :aria-pressed="animPane"
+              @click="emit('animPane', !animPane)"
+            >
+              <I18nText
+                primary-only
+                k="training.builder.animPane"
+              />
+            </ElButton>
           </div>
         </section>
       </div>
-      <div
-        v-show="ribbonTab === 'interact'"
-        class="builder-ribbon__pane"
-      >
-        <section class="builder-ribbon__group">
-          <div class="builder-ribbon__tools">
-            <TrainingInteractBar
-              :step="step"
-              @awake="emit('awake')"
-            />
-          </div>
-        </section>
-      </div>
-      <div
-        v-show="ribbonTab === 'glass'"
-        class="builder-ribbon__pane"
-      >
-        <section class="builder-ribbon__group">
-          <div class="builder-ribbon__tools">
-            <TrainingBuilderGlassBar />
-          </div>
-        </section>
-      </div>
+      <TrainingBuilderRibbonExtras
+        :step="step"
+        :tab="ribbonTab"
+        :show-vod="showVod"
+        @awake="emit('awake')"
+        @video="onVodVideo"
+        @autoplay="onVodAutoplay"
+      />
     </div>
     <div
       v-show="showCanvasTools"

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Upload a WebP mascot onto the current mark. It lands on the right of the slide.
+ * Upload a WebP mascot onto the slide. It lands on the right.
  */
 import { computed, ref } from 'vue'
 
@@ -8,7 +8,6 @@ import { Cat } from '@lucide/vue'
 
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useNotifications } from '@/composables/core/useNotifications'
-import { currentMarkStep } from '@/composables/training/trainingMarkSteps'
 import { uploadTrainingFile } from '@/composables/training/uploadTrainingFile'
 import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
 
@@ -24,10 +23,7 @@ const busy = ref(false)
 const current = computed(() => {
   const step = builder.current
   if (!step) return null
-  const at = currentMarkStep(step)
-  const matches = (step.overlays || []).filter(
-    (row) => row.kind === 'role' && row.asset_id && (row.step || 1) === at
-  )
+  const matches = (step.overlays || []).filter((row) => row.kind === 'role' && row.asset_id)
   return matches[matches.length - 1] || null
 })
 

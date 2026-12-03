@@ -1,8 +1,4 @@
-import {
-  allocateOverlayStep,
-  overlayMarkStep,
-  visibleMarkOverlays,
-} from '@/composables/training/trainingMarkSteps'
+import { tableSize } from '@/config/trainingInsert'
 import type { TrainingPageKey } from '@/config/trainingPages'
 import { TRAINING_ROLE_WIDTH_DEFAULT, isTrainingRoleId } from '@/config/trainingRoles'
 import {
@@ -23,8 +19,6 @@ export function blankPageStep(position: number): TrainingCourseStep {
     topic_options: [],
     overlays: [],
     notes: '',
-    mark_step: 1,
-    mark_steps: 1,
   }
 }
 
@@ -38,8 +32,6 @@ export function blankSlideStep(position: number): TrainingCourseStep {
     topic_options: [],
     overlays: [],
     notes: '',
-    mark_step: 1,
-    mark_steps: 1,
   }
 }
 
@@ -65,6 +57,29 @@ export function insertStepsAt(
   steps.splice(at, 0, ...incoming)
   reindexTrainingSteps(steps)
   return at
+}
+
+/** A fresh copy of a slide. The server gives it its own id on the next save. */
+export function cloneTrainingStep(step: TrainingCourseStep): TrainingCourseStep {
+  const copy = JSON.parse(JSON.stringify(step)) as TrainingCourseStep
+  copy.id = undefined
+  return copy
+}
+
+/** Where a slide at `index` lands after the slide at `from` moves to `to`. */
+export function movedIndex(index: number, from: number, to: number): number {
+  if (index === from) return to
+  if (from < index && to >= index) return index - 1
+  if (from > index && to <= index) return index + 1
+  return index
+}
+
+export function moveStepTo(steps: TrainingCourseStep[], from: number, to: number): boolean {
+  if (from === to || from < 0 || to < 0 || from >= steps.length || to >= steps.length) return false
+  const [row] = steps.splice(from, 1)
+  steps.splice(to, 0, row)
+  reindexTrainingSteps(steps)
+  return true
 }
 
 export function reindexTrainingSteps(steps: TrainingCourseStep[]): void {
@@ -103,10 +118,6 @@ export function applyModalKey(step: TrainingCourseStep, key: string | null): voi
   pruneTrainingFocus(step)
 }
 
-export function applyFocusKey(step: TrainingCourseStep, key: string | null): void {
-  step.focus_key = key || null
-}
-
 export function canvasDiagramTypeFromFocusKey(key: string): string | null {
   if (!key.startsWith('diagram-')) return null
   const type = key.slice('diagram-'.length)
@@ -131,7 +142,6 @@ export function addOverlay(
     placeTopicsOverlay(step, extra)
     return
   }
-  const at = extra.step ?? allocateOverlayStep(step)
   if (kind === 'arrow') {
     overlays.push({
       ...extra,
@@ -142,7 +152,6 @@ export function addOverlay(
       y2: extra.y2 ?? 68,
       color: extra.color || 'red',
       line: extra.line || 'solid',
-      step: at,
     })
   } else if (kind === 'emoji') {
     overlays.push({
@@ -151,7 +160,6 @@ export function addOverlay(
       y: 48,
       glyph: extra.glyph || '⭐',
       ...extra,
-      step: at,
     })
   } else if (kind === 'spotlight') {
     overlays.push({
@@ -161,7 +169,38 @@ export function addOverlay(
       y: extra.y ?? 50,
       r: extra.r ?? 1,
       shape: extra.shape ?? 'circle',
-      step: at,
+    })
+  } else if (kind === 'shape') {
+    overlays.push({
+      ...extra,
+      kind: 'shape',
+      form: extra.form && extra.form !== 'box' ? extra.form : 'rect',
+      x: extra.x ?? 50,
+      y: extra.y ?? 46,
+      w: extra.w ?? 22,
+      h: extra.h ?? 16,
+      ink: extra.ink || '#ffffff',
+      stroke: extra.stroke || '#1c1917',
+    })
+  } else if (kind === 'table') {
+    const sized = extra.text ? null : tableSize(3, 3)
+    overlays.push({
+      ...extra,
+      kind: 'table',
+      x: extra.x ?? 50,
+      y: extra.y ?? 48,
+      w: extra.w ?? sized?.w ?? 38,
+      h: extra.h ?? sized?.h ?? 24,
+      text: extra.text || sized?.text || '[]',
+    })
+  } else if (kind === 'image') {
+    overlays.push({
+      ...extra,
+      kind: 'image',
+      x: extra.x ?? 50,
+      y: extra.y ?? 50,
+      w: extra.w ?? 36,
+      h: extra.h ?? 36,
     })
   } else if (kind === 'role') {
     const roleId = extra.role || extra.glyph || ''
@@ -173,7 +212,6 @@ export function addOverlay(
       y: extra.y ?? 74,
       w: extra.w ?? TRAINING_ROLE_WIDTH_DEFAULT,
       role: custom ? extra.role || '' : isTrainingRoleId(roleId) ? roleId : '01-look-here',
-      step: at,
     })
   } else {
     overlays.push({
@@ -185,25 +223,46 @@ export function addOverlay(
       h: extra.h ?? TRAINING_TEXT_HEIGHT_DEFAULT,
       size: extra.size ?? TRAINING_TEXT_SIZE_DEFAULT,
       text: extra.text || '',
-      step: at,
     })
   }
+  const placed = overlays[overlays.length - 1]
+  if (placed) placed.id = placed.id || newOverlayId()
   step.overlays = overlays
+}
+
+export function removeCourseOverlay(
+  step: TrainingCourseStep,
+  overlay: TrainingStepOverlay
+): boolean {
+  const overlays = step.overlays
+  if (!overlays) return false
+  const index = overlays.indexOf(overlay)
+  if (index < 0) return false
+  overlays.splice(index, 1)
+  return true
 }
 
 function placeTopicsOverlay(step: TrainingCourseStep, extra: Partial<TrainingStepOverlay>): void {
   const overlays = step.overlays || []
   const keep = overlays.find((row) => row.kind === 'topics')
-  const at = extra.step ?? (keep ? overlayMarkStep(keep) : allocateOverlayStep(step))
   step.overlays = overlays.filter((row) => row.kind !== 'topics')
   step.overlays.push({
     ...keep,
     ...extra,
     kind: 'topics',
+    id: extra.id || keep?.id || newOverlayId(),
     x: extra.x ?? keep?.x ?? 50,
     y: extra.y ?? keep?.y ?? 50,
-    step: at,
   })
+}
+
+function newOverlayId(): string {
+  return `m${Math.random().toString(36).slice(2, 10)}`
+}
+
+export function ensureOverlayId(overlay: TrainingStepOverlay): string {
+  if (!overlay.id) overlay.id = newOverlayId()
+  return overlay.id
 }
 
 export function selectedIndexAfterRemove(
@@ -218,7 +277,7 @@ export function selectedIndexAfterRemove(
 }
 
 export function stepSpotlight(step: TrainingCourseStep): TrainingStepOverlay | undefined {
-  return visibleMarkOverlays(step).find((overlay) => overlay.kind === 'spotlight')
+  return (step.overlays || []).find((overlay) => overlay.kind === 'spotlight')
 }
 
 export function trainingCourseWriteBody(
@@ -313,7 +372,9 @@ export function mergeSavedStepMeta(
   if (local.length !== saved.length) return
   for (const to of local) {
     if (to.id) continue
-    const from = leftover.find((row) => row.id && !claimed.has(row.id) && row.position === to.position)
+    const from = leftover.find(
+      (row) => row.id && !claimed.has(row.id) && row.position === to.position
+    )
     if (!from || !from.id) continue
     claimed.add(from.id)
     copySavedStepMeta(to, from)

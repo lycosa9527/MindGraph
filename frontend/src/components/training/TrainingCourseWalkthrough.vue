@@ -2,7 +2,7 @@
 /**
  * Full-page step-through of a course. The slide is the real page, not a preview dialog.
  */
-import { computed, ref, watch } from 'vue'
+import { computed, ref, useTemplateRef, watch } from 'vue'
 
 import TrainingDragChipTray from '@/components/training/TrainingDragChipTray.vue'
 import TrainingDragHintModal from '@/components/training/TrainingDragHintModal.vue'
@@ -15,7 +15,9 @@ import {
   overlaysForReadNode,
   readFocusNodeId,
 } from '@/composables/training/trainingInteract'
-import { visibleMarkOverlays } from '@/composables/training/trainingMarkSteps'
+import { playableSteps } from '@/composables/training/trainingPlayCursor'
+import { useElementAnims } from '@/composables/training/useElementAnims'
+import { useSlideEntrance } from '@/composables/training/useSlideEntrance'
 import type { TrainingCourse, TrainingCourseStep } from '@/types/training'
 
 const visible = defineModel<boolean>({ default: false })
@@ -27,15 +29,28 @@ const props = defineProps<{
 
 const { t } = useLanguage()
 const index = ref(0)
+const stageRef = useTemplateRef<HTMLElement>('stageRef')
 
-const steps = computed(() => props.course?.steps || [])
+const steps = computed(() => playableSteps(props.course?.steps || []))
 const step = computed<TrainingCourseStep | null>(() => steps.value[index.value] || null)
 const last = computed(() => steps.value.length > 0 && index.value >= steps.value.length - 1)
 const focusNodeId = computed(() => (step.value ? readFocusNodeId(step.value) : null))
 const marks = computed(() =>
-  step.value ? overlaysForReadNode(visibleMarkOverlays(step.value), focusNodeId.value) : []
+  step.value ? overlaysForReadNode(step.value.overlays || [], focusNodeId.value) : []
 )
 const nodeVod = computed(() => (step.value ? nodeVodId(step.value, focusNodeId.value) : null))
+const { entranceClass, entranceStyle } = useSlideEntrance(
+  () => step.value?.id || index.value,
+  () => step.value?.transition
+)
+const { motions, advance } = useElementAnims(
+  () => step.value?.id || index.value,
+  () => step.value,
+  () => visible.value,
+  0,
+  () => stageRef.value,
+  true
+)
 
 watch(
   () => props.course?.id,
@@ -53,6 +68,7 @@ function close(): void {
 }
 
 function onNext(): void {
+  if (advance()) return
   if (last.value) {
     close()
     return
@@ -108,11 +124,16 @@ function onNext(): void {
       </p>
       <div
         v-else-if="step"
+        ref="stageRef"
         class="course-walkthrough__stage"
-        :class="{
-          'course-walkthrough__stage--drag':
-            step.interact?.mode === 'drag' && step.interact.sequence_saved === true,
-        }"
+        :class="[
+          entranceClass,
+          {
+            'course-walkthrough__stage--drag':
+              step.interact?.mode === 'drag' && step.interact.sequence_saved === true,
+          },
+        ]"
+        :style="entranceStyle"
       >
         <TrainingPageLiveFrame
           :page-key="step.page_key"
@@ -131,6 +152,7 @@ function onNext(): void {
         <TrainingStepMarks
           :overlays="marks"
           :step="step"
+          :motions="motions"
           portaled
           remote-roles
         />

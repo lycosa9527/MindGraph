@@ -79,7 +79,6 @@ class FollowCommand(BaseModel):
 
     course_id: str = ""
     index: int = -1
-    mark: int = 1
     read: int = 0
     done: bool = False
     org_id: int = 0
@@ -193,7 +192,6 @@ async def post_glasses_follow(
         int(current_user.id),
         body.course_id,
         body.index,
-        body.mark,
         body.read,
         done=body.done,
         organization_id=body.org_id,

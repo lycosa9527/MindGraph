@@ -246,7 +246,7 @@ onBeforeUnmount(() => {
         <TrainingBuilderPickButton
           :model-value="currentVod"
           :options="videoOptions"
-          :ariaLabel="String(t('training.builder.vodVideo'))"
+          :caption="String(t('training.builder.vodVideo'))"
           @change="onVideo"
         />
         <span
@@ -321,7 +321,9 @@ onBeforeUnmount(() => {
   border-radius: 10px;
   background: #fff;
   padding: 0.45rem;
-  box-shadow: 0 10px 28px rgb(28 25 23 / 0.12);
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 0.07),
+    0 2px 4px -2px rgb(0 0 0 / 0.05);
 }
 .interact-node-menu__empty {
   color: #78716c;

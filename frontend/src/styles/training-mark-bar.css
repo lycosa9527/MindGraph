@@ -1,0 +1,82 @@
+/* Floating toolbar above a selected slide object (shape, table, picture), Swiss stone style. */
+.mark-bar {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 0.4rem);
+  z-index: 5;
+  display: flex;
+  width: max-content;
+  max-width: 32rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.12rem;
+  border: 1px solid #e7e5e4;
+  border-radius: 10px;
+  background: #fff;
+  padding: 0.2rem 0.28rem;
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 0.07),
+    0 2px 4px -2px rgb(0 0 0 / 0.05);
+  color: #44403c;
+  font-size: 11px;
+  line-height: 1.2;
+  cursor: default;
+  rotate: calc(-1 * var(--mark-rot, 0deg));
+}
+.mark-bar--below {
+  top: calc(100% + 0.4rem);
+  bottom: auto;
+}
+.mark-bar__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  border: 0;
+  border-radius: 0.3rem;
+  background: transparent;
+  padding: 0 0.25rem;
+  color: #44403c;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mark-bar__btn:hover:not(:disabled) {
+  background: #f5f5f4;
+  color: #1c1917;
+}
+.mark-bar__btn.is-on {
+  background: #e7e5e4;
+  color: #1c1917;
+}
+.mark-bar__btn:disabled {
+  color: #d6d3d1;
+  cursor: default;
+}
+.mark-bar__btn svg {
+  width: 14px;
+  height: 14px;
+}
+.mark-bar__rule {
+  width: 1px;
+  height: 1rem;
+  margin: 0 0.15rem;
+  background: #e7e5e4;
+}
+.mark-bar__size {
+  min-width: 1.3rem;
+  color: #57534e;
+  font-size: 0.68rem;
+  font-weight: 650;
+  text-align: center;
+}
+.mark-bar__select {
+  width: 4rem;
+}
+.mark-bar__select .el-select__wrapper {
+  min-height: 1.35rem;
+  padding: 0 0.3rem;
+  font-size: 11px;
+}

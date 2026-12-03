@@ -23,7 +23,10 @@ from services.features.training.courses.constants import (
     PAGE_KEYS,
     STEP_TYPES,
     UI_LOCK_KEYS,
-    clamped_mark_step,
+    clean_diagram_box,
+    clean_node_anims,
+    clean_subtitle,
+    clean_transition,
     normalize_mindmap_canvas_mode,
     optional_glasses_line,
     optional_glasses_pace,
@@ -31,11 +34,13 @@ from services.features.training.courses.constants import (
     optional_glasses_rate,
     optional_glasses_reveal,
     optional_notes,
+    optional_slide_layout,
     optional_step_key,
     optional_vod_span,
 )
 from services.features.training.courses.diagram_spec import clean_diagram_spec
 from services.features.training.courses.interact import clean_interact
+from services.features.training.courses.slide_style import clean_slide_background, optional_hidden
 from services.features.training.storage.backend import delete_course_folder
 
 
@@ -156,7 +161,7 @@ def _ui_lock_for_page(page_key: object, value: object) -> str | None:
 
 
 def _clean_overlays(raw: object) -> list[Any]:
-    """Drop playback URLs. A custom mascot keeps its asset id."""
+    """Drop playback URLs and retired click steps. A custom mascot keeps its asset id."""
     if not isinstance(raw, list):
         return []
     cleaned: list[Any] = []
@@ -165,6 +170,7 @@ def _clean_overlays(raw: object) -> list[Any]:
             continue
         row = dict(item)
         row.pop("src", None)
+        row.pop("step", None)
         asset_id = row.get("asset_id")
         if asset_id:
             row["asset_id"] = _optional_asset_id({"asset_id": asset_id}, "asset_id")
@@ -181,6 +187,10 @@ def _step_payload(raw: dict[str, Any]) -> dict[str, Any]:
     canvas_mode = normalize_mindmap_canvas_mode(raw.get("mindmap_canvas_mode"))
     return {
         "diagram_type": raw.get("diagram_type"),
+        "layout": optional_slide_layout(raw.get("layout")),
+        "diagram_box": clean_diagram_box(raw.get("diagram_box")),
+        "hidden": optional_hidden(raw.get("hidden")),
+        "background": clean_slide_background(raw.get("background")),
         "topic_options": raw.get("topic_options") or [],
         "asset_id": raw.get("asset_id"),
         "thumb_id": raw.get("thumb_id"),
@@ -201,12 +211,13 @@ def _step_payload(raw: dict[str, Any]) -> dict[str, Any]:
         "ui_lock": _ui_lock_for_page(page_key, raw.get("ui_lock")),
         "notes": optional_notes(raw.get("notes")),
         "glasses_line": optional_glasses_line(raw.get("glasses_line")),
+        "subtitle": clean_subtitle(raw.get("subtitle")),
         "glasses_reveal": optional_glasses_reveal(raw.get("glasses_reveal")),
         "glasses_qr": optional_glasses_qr(raw.get("glasses_qr")),
         "glasses_pace": optional_glasses_pace(raw.get("glasses_pace")),
         "glasses_rate": optional_glasses_rate(raw.get("glasses_rate")),
-        "mark_step": clamped_mark_step(raw.get("mark_step"), 1),
-        "mark_steps": clamped_mark_step(raw.get("mark_steps"), 1),
+        "transition": clean_transition(raw.get("transition")),
+        "node_anims": clean_node_anims(raw.get("node_anims")),
         "interact": clean_interact(raw.get("interact")),
         "diagram_spec": clean_diagram_spec(raw.get("diagram_spec")),
     }

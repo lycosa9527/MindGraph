@@ -1,40 +1,24 @@
-"""Prev/next walks mark clicks, then course slides."""
+"""Prev/next walks the guided-reading order, then course slides."""
 
 from routers.api.training_play_routes import _step_extras
 from services.features.training.payloads import command_etag, snapshot_from_session
-from services.features.training.play_advance import mark_span, resolve_play_cursor
+from services.features.training.play_advance import resolve_play_cursor
 
 
-def test_mark_span_reads_overlays_and_stored_count() -> None:
-    """Highest overlay click wins over a stale stored count."""
-    current, highest = mark_span(
-        {
-            "mark_step": 2,
-            "mark_steps": 2,
-            "overlays": [{"kind": "text", "step": 4}],
-        }
-    )
-    assert current == 2
-    assert highest == 4
-
-
-def test_resolve_play_cursor_stays_on_slide_until_marks_done() -> None:
-    """Next eats remaining clicks before changing slides."""
+def test_resolve_play_cursor_ignores_legacy_mark_steps() -> None:
+    """A course saved with several mark steps still moves one slide per click."""
     steps = [
         {"mark_step": 1, "mark_steps": 3, "overlays": [{"step": 2}, {"step": 3}]},
         {"mark_step": 1, "mark_steps": 1, "overlays": []},
     ]
-    live = {"mark_step": 1, "mark_steps": 3, "overlays": [{"step": 2}, {"step": 3}]}
-    assert resolve_play_cursor(steps, 0, live, 1) == (0, 2, None)
-    live["mark_step"] = 3
-    assert resolve_play_cursor(steps, 0, live, 1) == (1, 1, None)
-    assert resolve_play_cursor(steps, 1, steps[1], -1) == (0, 3, None)
+    assert resolve_play_cursor(steps, 0, steps[0], 1) == (1, None)
+    assert resolve_play_cursor(steps, 1, steps[1], -1) == (0, None)
+    assert resolve_play_cursor(steps, 1, steps[1], 1) == (1, None)
 
 
 def test_resolve_play_cursor_walks_a_saved_order_before_the_next_slide() -> None:
     """A committed node list is the slide's play sequence."""
     slide = {
-        "mark_step": 1,
         "interact": {
             "mode": "read",
             "sequence_saved": True,
@@ -42,18 +26,16 @@ def test_resolve_play_cursor_walks_a_saved_order_before_the_next_slide() -> None
             "play_index": 0,
         },
     }
-    steps = [slide, {"mark_step": 1, "mark_steps": 1}]
-    assert resolve_play_cursor(steps, 0, slide, 1) == (0, 1, 1)
+    steps = [slide, {}]
+    assert resolve_play_cursor(steps, 0, slide, 1) == (0, 1)
     slide["interact"]["play_index"] = 2
-    assert resolve_play_cursor(steps, 0, slide, 1) == (1, 1, 0)
-    assert resolve_play_cursor(steps, 1, steps[1], -1) == (0, 1, 2)
+    assert resolve_play_cursor(steps, 0, slide, 1) == (1, 0)
+    assert resolve_play_cursor(steps, 1, steps[1], -1) == (0, 2)
 
 
-def test_resolve_play_cursor_finishes_marks_then_the_order_then_the_strip() -> None:
-    """A slide keeps the teacher until every beat is done, then the filmstrip continues."""
+def test_resolve_play_cursor_finishes_the_order_then_the_strip() -> None:
+    """A slide keeps the teacher until the order list is done, then the filmstrip continues."""
     slide = {
-        "mark_step": 1,
-        "mark_steps": 2,
         "interact": {
             "mode": "read",
             "sequence_saved": True,
@@ -61,13 +43,11 @@ def test_resolve_play_cursor_finishes_marks_then_the_order_then_the_strip() -> N
             "play_index": 0,
         },
     }
-    steps = [slide, {"mark_step": 1, "mark_steps": 1}, {"mark_step": 1, "mark_steps": 1}]
-    assert resolve_play_cursor(steps, 0, slide, 1) == (0, 2, 0)
-    slide["mark_step"] = 2
-    assert resolve_play_cursor(steps, 0, slide, 1) == (0, 2, 1)
+    steps = [slide, {}, {}]
+    assert resolve_play_cursor(steps, 0, slide, 1) == (0, 1)
     slide["interact"]["play_index"] = 1
-    assert resolve_play_cursor(steps, 0, slide, 1) == (1, 1, 0)
-    assert resolve_play_cursor(steps, 1, steps[1], 1) == (2, 1, None)
+    assert resolve_play_cursor(steps, 0, slide, 1) == (1, 0)
+    assert resolve_play_cursor(steps, 1, steps[1], 1) == (2, None)
 
 
 def test_command_etag_is_per_session() -> None:

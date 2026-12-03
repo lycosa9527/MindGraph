@@ -93,7 +93,7 @@ onMounted(async () => {
     <TrainingBuilderPickButton
       :model-value="folderId"
       :options="folderOptions"
-      :ariaLabel="String(t('training.builder.vodFolder'))"
+      :caption="String(t('training.builder.vodFolder'))"
       @change="folderId = $event"
     >
       <template #icon>
@@ -106,7 +106,7 @@ onMounted(async () => {
     <TrainingBuilderPickButton
       :model-value="step.vod_media_id || ''"
       :options="videoOptions"
-      :ariaLabel="String(t('training.builder.vodVideo'))"
+      :caption="String(t('training.builder.vodVideo'))"
       @change="onVideo"
     >
       <template #icon>

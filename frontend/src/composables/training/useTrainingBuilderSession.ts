@@ -7,14 +7,14 @@ import { applyTrainingUiTarget } from '@/composables/training/applyTrainingUiTar
 import {
   clearBuilderDiagramBinding,
   isBoundToStep,
+  noteBuilderStepMoved,
   noteBuilderStepRemoved,
   noteBuilderStepsInserted,
   syncBoundBuilderStep,
 } from '@/composables/training/builderDiagramBridge'
-import { uploadedSlideSteps } from '@/composables/training/trainingBuilderSteps'
+import { cloneTrainingStep, uploadedSlideSteps } from '@/composables/training/trainingBuilderSteps'
 import { flushPublishedBuilderSpec } from '@/composables/training/trainingCanvasSpec'
 import { requestTrainingModalsClose } from '@/composables/training/trainingCommands'
-import { currentMarkStep } from '@/composables/training/trainingMarkSteps'
 import {
   applyTrainingUiLock,
   armTrainingUiLock,
@@ -25,19 +25,29 @@ import {
 import { uploadTrainingFile } from '@/composables/training/uploadTrainingFile'
 import { useTrainingAuthoringBind } from '@/composables/training/useTrainingAuthoringBind'
 import { useTrainingBuilderAutosave } from '@/composables/training/useTrainingBuilderAutosave'
+import { useTrainingBuilderHistory } from '@/composables/training/useTrainingBuilderHistory'
 import { useTrainingBuilderSaveStatus } from '@/composables/training/useTrainingBuilderSaveStatus'
 import { useTrainingBuilderThumbs } from '@/composables/training/useTrainingBuilderThumbs'
+import { imageMarkSize, readPictureSize } from '@/config/trainingImageMark'
+import { TRAINING_TEXT_STROKE_NONE } from '@/config/trainingTextBubbles'
 import { TRAINING_MODALS } from '@/config/trainingUiTargets'
 import { useTrainingStore } from '@/stores/training'
 import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
+import type { TrainingCourseStep } from '@/types/training'
 import { fetchTrainingCourse, saveTrainingCourseMenu } from '@/utils/trainingApi'
 
 export type TrainingBuilderSessionApi = {
   selectStep: (index: number) => Promise<void>
   addSlide: () => Promise<void>
   removeStep: (index: number) => Promise<void>
+  duplicateStep: (index: number) => Promise<void>
+  removeSteps: (indices: number[]) => Promise<void>
+  copySteps: (indices: number[]) => TrainingCourseStep[]
+  insertStepCopies: (sources: TrainingCourseStep[], at: number) => Promise<void>
+  moveStep: (from: number, to: number) => Promise<void>
   onUpload: (role: 'cover' | 'slide', file: File | undefined) => Promise<void>
   addImageSlides: (files: File[]) => Promise<void>
+  onInsertPicture: (file: File | undefined) => Promise<void>
   save: () => Promise<void>
   onAddText: () => void
   previewMove: (delta: number) => Promise<void>
@@ -91,13 +101,30 @@ export function useTrainingBuilderSession(): TrainingBuilderSessionApi {
     builder.setSelected(index)
   }
 
+  const history = useTrainingBuilderHistory(selectStep)
+
   async function addSlide(): Promise<void> {
     await rememberIfNeeded()
     flushPublishedBuilderSpec()
-    const step = builder.pushBlankPage()
-    const index = builder.steps.length - 1
-    builder.applySelectAwake(index, step)
-    builder.setSelected(index)
+    const at = builder.insertBlankAfterCurrent()
+    noteBuilderStepsInserted(at, 1)
+    syncBoundBuilderStep(builder.steps)
+  }
+
+  async function duplicateStep(index: number): Promise<void> {
+    if (!builder.steps[index]) return
+    await rememberIfNeeded()
+    flushPublishedBuilderSpec()
+    const at = builder.duplicateStepAt(index)
+    noteBuilderStepsInserted(at, 1)
+    syncBoundBuilderStep(builder.steps)
+  }
+
+  async function moveStep(from: number, to: number): Promise<void> {
+    await rememberIfNeeded()
+    flushPublishedBuilderSpec()
+    if (!builder.moveStep(from, to)) return
+    noteBuilderStepMoved(from, to)
     syncBoundBuilderStep(builder.steps)
   }
 
@@ -110,6 +137,31 @@ export function useTrainingBuilderSession(): TrainingBuilderSessionApi {
     if (isBoundToStep(removed)) clearBuilderDiagramBinding()
     else noteBuilderStepRemoved(index)
     builder.removeStepAt(index)
+    syncBoundBuilderStep(builder.steps)
+  }
+
+  async function removeSteps(indices: number[]): Promise<void> {
+    const order = [...new Set(indices)].sort((a, b) => b - a)
+    for (const index of order) {
+      if (builder.steps[index]) await removeStep(index)
+    }
+  }
+
+  /** Detached copies of slides, with the live diagram written back first. */
+  function copySteps(indices: number[]): TrainingCourseStep[] {
+    flushPublishedBuilderSpec()
+    return [...new Set(indices)]
+      .sort((a, b) => a - b)
+      .flatMap((index) => (builder.steps[index] ? [cloneTrainingStep(builder.steps[index])] : []))
+  }
+
+  async function insertStepCopies(sources: TrainingCourseStep[], at: number): Promise<void> {
+    if (!sources.length) return
+    await rememberIfNeeded()
+    flushPublishedBuilderSpec()
+    const copies = sources.map((step) => cloneTrainingStep(step))
+    const inserted = builder.insertCreatedSteps(Math.min(at, builder.steps.length), copies)
+    noteBuilderStepsInserted(inserted, copies.length)
     syncBoundBuilderStep(builder.steps)
   }
 
@@ -144,7 +196,7 @@ export function useTrainingBuilderSession(): TrainingBuilderSessionApi {
     try {
       await rememberIfNeeded()
       flushPublishedBuilderSpec()
-      const at = builder.selected
+      const at = builder.selected + 1
       const uploaded = await Promise.all(
         files.map((file) => uploadTrainingFile(builder.courseId, 'slide', file))
       )
@@ -184,10 +236,38 @@ export function useTrainingBuilderSession(): TrainingBuilderSessionApi {
     }
   }
 
+  /** Uploads a picture and places it on the current slide at its own proportions. */
+  async function onInsertPicture(file: File | undefined): Promise<void> {
+    const step = builder.current
+    if (!file || !step || !builder.courseId) return
+    builder.setBusy(true)
+    try {
+      const [uploaded, size] = await Promise.all([
+        uploadTrainingFile(builder.courseId, 'slide', file),
+        readPictureSize(file),
+      ])
+      if (builder.current !== step) return
+      builder.wake()
+      builder.addCurrentOverlay('image', {
+        asset_id: uploaded.id,
+        src: uploaded.url,
+        ...imageMarkSize(size.width, size.height),
+      })
+    } catch (error) {
+      notify.error(uploadFailedMessage(error))
+    } finally {
+      builder.setBusy(false)
+    }
+  }
+
   function onAddText(): void {
     if (!builder.current) return
     builder.wake()
-    builder.addCurrentOverlay('text', { text: '' })
+    builder.addCurrentOverlay('text', {
+      text: '',
+      form: 'box',
+      stroke: TRAINING_TEXT_STROKE_NONE,
+    })
   }
 
   async function previewMove(delta: number): Promise<void> {
@@ -226,12 +306,7 @@ export function useTrainingBuilderSession(): TrainingBuilderSessionApi {
   function onTopicsDrop(pos: { x: number; y: number }): void {
     if (!builder.current) return
     builder.wake()
-    const at = currentMarkStep(builder.current)
-    builder.addCurrentOverlay('topics', {
-      x: pos.x,
-      y: pos.y,
-      step: at >= 2 ? at : undefined,
-    })
+    builder.addCurrentOverlay('topics', { x: pos.x, y: pos.y })
   }
 
   let loadGeneration = 0
@@ -249,6 +324,7 @@ export function useTrainingBuilderSession(): TrainingBuilderSessionApi {
       if (token !== loadGeneration) return
       builder.applyCourse(course)
       markClean(course.updated_at)
+      history.resetHistory()
     },
     { immediate: true }
   )
@@ -266,10 +342,16 @@ export function useTrainingBuilderSession(): TrainingBuilderSessionApi {
     selectStep,
     addSlide,
     removeStep,
+    duplicateStep,
+    removeSteps,
+    copySteps,
+    insertStepCopies,
+    moveStep,
     onUpload,
     addImageSlides,
     save,
     onAddText,
+    onInsertPicture,
     previewMove,
     onTopicsDrop,
     onLockArm: armTrainingUiLock,

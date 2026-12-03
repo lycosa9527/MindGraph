@@ -43,6 +43,9 @@ export function trainingStepThumbKey(step: TrainingCourseStep | null | undefined
     trainingStepPageKey(step),
     step.vod_width || '',
     step.vod_height || '',
+    step.background?.color || '',
+    step.background?.image_url || '',
+    JSON.stringify(step.diagram_box || null),
     JSON.stringify(step.overlays || []),
   ].join('|')
 }

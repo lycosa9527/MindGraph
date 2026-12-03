@@ -12,7 +12,7 @@ import {
   requestTrainingFree,
   requestTrainingStep,
 } from '@/composables/training/trainingCommands'
-import { canSteerLiveSnapshot } from '@/composables/training/trainingMarkSteps'
+import { canSteerLiveSnapshot } from '@/composables/training/trainingPlayCursor'
 import { useTrainingPadAnchor } from '@/composables/training/useTrainingPadAnchor'
 import { useAuthStore } from '@/stores/auth'
 import { useTrainingStore } from '@/stores/training'

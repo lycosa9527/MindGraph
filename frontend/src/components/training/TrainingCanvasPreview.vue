@@ -254,11 +254,38 @@ function onFitCanvas(): void {
   previewViewBus()?.emit('view:fit_to_canvas_requested', { animate: true, userInitiated: true })
 }
 
+const REFIT_DEBOUNCE_MS = 160
+const rootEl = ref<HTMLElement | null>(null)
+let refitTimer = 0
+let lastSize = ''
+const resizeWatch =
+  typeof ResizeObserver === 'undefined'
+    ? null
+    : new ResizeObserver((entries) => {
+        const box = entries[0]?.contentRect
+        if (!box || props.followWalk) return
+        const size = `${Math.round(box.width)}x${Math.round(box.height)}`
+        const first = !lastSize
+        lastSize = size
+        if (first || box.width < 1 || box.height < 1) return
+        window.clearTimeout(refitTimer)
+        refitTimer = window.setTimeout(() => {
+          previewViewBus()?.emit('view:fit_to_canvas_requested', { animate: false })
+        }, REFIT_DEBOUNCE_MS)
+      })
+
+watch(rootEl, (el, previous) => {
+  if (previous) resizeWatch?.unobserve(previous)
+  if (el) resizeWatch?.observe(el)
+})
+
 function onHandToolToggle(active: boolean): void {
   handToolActive.value = active
 }
 
 onUnmounted(() => {
+  window.clearTimeout(refitTimer)
+  resizeWatch?.disconnect()
   if (trainingDragHint.value && !trainingDragHint.value.editable) closeTrainingDragHint()
   bindTrainingDragSurface(null)
   trainingDragKnockActive.value = false
@@ -275,7 +302,10 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="canvas-preview">
+  <div
+    ref="rootEl"
+    class="canvas-preview"
+  >
     <DiagramSessionProvider
       v-if="spec"
       ref="providerRef"
@@ -295,6 +325,7 @@ onUnmounted(() => {
         <DiagramCanvasHost
           class="canvas-preview__host"
           :show-minimap="false"
+          :show-background="false"
           :fit-view-on-init="!followWalk"
           :hand-tool-active="handToolActive || !interactive"
           :presentation-hand-pan-mode="!interactive"
@@ -329,7 +360,7 @@ onUnmounted(() => {
   height: 100%;
   min-height: 8rem;
   flex-direction: column;
-  background: #f8fafc;
+  background: transparent;
 }
 .canvas-preview :deep(.canvas-chrome.is-merged-ribbon) {
   display: none;

@@ -73,12 +73,57 @@ describe('trainingBuilder store', () => {
     expect(store.thumbs[1]).toBe('/api/training/assets/a.png')
   })
 
+  it('adds a new slide right after the current one', () => {
+    const store = useTrainingBuilderStore()
+    store.applyCourse(course())
+    store.setSelected(0)
+    expect(store.insertBlankAfterCurrent()).toBe(1)
+    expect(store.steps).toHaveLength(3)
+    expect(store.selected).toBe(1)
+    expect(store.steps.map((step) => step.position)).toEqual([0, 1, 2])
+  })
+
+  it('duplicates a slide after itself without its server id', () => {
+    const store = useTrainingBuilderStore()
+    const first = { ...blankPageStep(0), id: 's1', notes: 'hello' }
+    store.applyCourse(course({ steps: [first, blankPageStep(1)] }))
+    store.writeThumb(0, '/thumb.png', 'key-0')
+    expect(store.duplicateStepAt(0)).toBe(1)
+    expect(store.steps[1]).toMatchObject({ notes: 'hello', position: 1 })
+    expect(store.steps[1].id).toBeUndefined()
+    expect(store.steps[1]).not.toBe(store.steps[0])
+    expect(store.thumbs.slice(0, 2)).toEqual(['/thumb.png', '/thumb.png'])
+    expect(store.thumbKeys[1]).toBe('key-0')
+    expect(store.selected).toBe(1)
+  })
+
+  it('moves a slide with its thumbnail and keeps the selection on the same slide', () => {
+    const store = useTrainingBuilderStore()
+    store.applyCourse(
+      course({
+        steps: [
+          { ...blankPageStep(0), id: 'a' },
+          { ...blankPageStep(1), id: 'b' },
+          { ...blankPageStep(2), id: 'c' },
+        ],
+      })
+    )
+    store.writeThumb(0, '/a.png', 'ka')
+    store.setSelected(1)
+    expect(store.moveStep(0, 2)).toBe(true)
+    expect(store.steps.map((step) => step.id)).toEqual(['b', 'c', 'a'])
+    expect(store.steps.map((step) => step.position)).toEqual([0, 1, 2])
+    expect(store.thumbs[2]).toBe('/a.png')
+    expect(store.selected).toBe(0)
+    expect(store.moveStep(1, 1)).toBe(false)
+  })
+
   it('lets authors edit the seeded system course', () => {
     const store = useTrainingBuilderStore()
     store.applyCourse(course({ is_system: true, title: '种子' }))
     expect(store.isSystem).toBe(true)
     store.setTitle('改掉')
-    store.pushBlankPage()
+    store.insertBlankAfterCurrent()
     expect(store.title).toBe('改掉')
     expect(store.steps).toHaveLength(3)
     store.removeStepAt(2)

@@ -3,6 +3,7 @@
  */
 import { shallowRef } from 'vue'
 
+import { movedIndex } from '@/composables/training/trainingBuilderSteps'
 import type { DiagramSession } from '@/stores/diagram'
 
 export interface BuilderDiagramNode {
@@ -52,9 +53,7 @@ export function isBoundToStep(step: BuilderBoundStep | null | undefined): boolea
   return builderDiagramStepPos.value === step.position
 }
 
-export function matchBoundBuilderStep<T extends BuilderBoundStep>(
-  steps: readonly T[]
-): T | null {
+export function matchBoundBuilderStep<T extends BuilderBoundStep>(steps: readonly T[]): T | null {
   const boundId = builderDiagramStepId.value
   const boundPos = builderDiagramStepPos.value
   if (boundId) {
@@ -78,6 +77,12 @@ export function noteBuilderStepsInserted(at: number, count: number): void {
   const pos = builderDiagramStepPos.value
   if (pos == null || at > pos) return
   builderDiagramStepPos.value = pos + count
+}
+
+export function noteBuilderStepMoved(from: number, to: number): void {
+  if (builderDiagramStepId.value) return
+  const pos = builderDiagramStepPos.value
+  if (pos != null) builderDiagramStepPos.value = movedIndex(pos, from, to)
 }
 
 export function noteBuilderStepRemoved(index: number): void {
@@ -191,10 +196,7 @@ export function frameDiagramSession(
   })
 }
 
-export function focusBuilderDiagramNode(
-  nodeId: string,
-  step?: BuilderBoundStep | null
-): void {
+export function focusBuilderDiagramNode(nodeId: string, step?: BuilderBoundStep | null): void {
   if (!nodeId) return
   const dock = readInteractDockWidth()
   const authoring = builderDiagramSession.value

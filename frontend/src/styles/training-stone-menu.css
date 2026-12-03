@@ -1,0 +1,74 @@
+/* Right-click menus in the course builder (objects and slides), Swiss stone style. */
+.training-stone-menu {
+  position: fixed;
+  z-index: 9000;
+  display: flex;
+  min-width: 13.5rem;
+  flex-direction: column;
+  border: 1px solid #e7e5e4;
+  border-radius: 10px;
+  background: #fff;
+  padding: 0.3rem;
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 0.07),
+    0 2px 4px -2px rgb(0 0 0 / 0.05);
+  font-size: 12.5px;
+  color: #44403c;
+}
+.training-stone-menu__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  padding: 0.32rem 0.5rem;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.training-stone-menu__row:hover:not(:disabled),
+.training-stone-menu__tool:hover:not(:disabled) {
+  background: #f5f5f4;
+  color: #1c1917;
+}
+.training-stone-menu__row:disabled,
+.training-stone-menu__tool:disabled {
+  color: #a8a29e;
+  cursor: default;
+}
+.training-stone-menu__row--danger:hover:not(:disabled) {
+  color: #b91c1c;
+}
+.training-stone-menu kbd {
+  font-family: inherit;
+  font-size: 11px;
+  color: #a8a29e;
+}
+.training-stone-menu__rule {
+  margin: 0.25rem 0.2rem;
+  border: 0;
+  border-top: 1px solid #e7e5e4;
+}
+.training-stone-menu__label {
+  padding: 0.15rem 0.5rem 0.2rem;
+  font-size: 11px;
+  color: #78716c;
+}
+.training-stone-menu__tools {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.1rem;
+  padding: 0 0.2rem 0.15rem;
+}
+.training-stone-menu__tool {
+  display: grid;
+  height: 1.6rem;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #44403c;
+  cursor: pointer;
+}

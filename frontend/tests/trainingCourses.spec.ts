@@ -22,14 +22,10 @@ import {
   uploadedSlideSteps,
 } from '@/composables/training/trainingBuilderSteps'
 import {
-  addMarkStep,
   advancePlayCursor,
   canAdvancePlayCursor,
   canSteerLiveSnapshot,
-  currentMarkStep,
-  removeMarkStep,
-  visibleMarkOverlays,
-} from '@/composables/training/trainingMarkSteps'
+} from '@/composables/training/trainingPlayCursor'
 import { applyTrainingTopicToDiagram } from '@/composables/training/trainingTopicApply'
 import {
   TRAINING_TOPICS_DRAG,
@@ -39,7 +35,12 @@ import {
   stepUsesDualTopics,
 } from '@/composables/training/trainingTopicOptions'
 import { hasTrainingLivePreview } from '@/config/trainingPageLive'
-import { TRAINING_PAGES, trainingPagePath } from '@/config/trainingPages'
+import {
+  TRAINING_PAGES,
+  trainingModuleKey,
+  trainingPagePath,
+  visibleTrainingModules,
+} from '@/config/trainingPages'
 import {
   shouldBlockTrainingAuthoringClick,
   trainingFocusDef,
@@ -201,21 +202,14 @@ describe('training course playback', () => {
     ])
   })
 
-  it('places a topics overlay on the current mark step', () => {
+  it('keeps one topics overlay and moves it to the latest drop', () => {
     const step = blankPageStep(0)
-    step.mark_step = 4
-    step.mark_steps = 4
-    step.overlays = [
-      { kind: 'text', x: 10, y: 10, text: 'a', step: 2 },
-      { kind: 'text', x: 12, y: 12, text: 'b', step: 3 },
-      { kind: 'text', x: 14, y: 14, text: 'c', step: 4 },
-    ]
-    addOverlay(step, 'topics', { x: 10, y: 12, step: 4 })
-    addOverlay(step, 'topics', { x: 41, y: 58, step: 4 })
+    step.overlays = [{ kind: 'text', x: 10, y: 10, text: 'a' }]
+    addOverlay(step, 'topics', { x: 10, y: 12 })
+    const first = step.overlays.at(-1)?.id
+    addOverlay(step, 'topics', { x: 41, y: 58 })
     expect(step.overlays.filter((row) => row.kind === 'topics')).toHaveLength(1)
-    expect(step.overlays.at(-1)).toMatchObject({ kind: 'topics', x: 41, y: 58, step: 4 })
-    expect(currentMarkStep(step)).toBe(4)
-    expect(visibleMarkOverlays(step).filter((row) => row.kind === 'topics')).toHaveLength(1)
+    expect(step.overlays.at(-1)).toMatchObject({ kind: 'topics', x: 41, y: 58, id: first })
   })
 
   it('fills double-bubble topic nodes from a selected option', () => {
@@ -336,15 +330,16 @@ describe('training course playback', () => {
   it('does not give a newly inserted slide another slide’s saved id', () => {
     const inserted = blankPageStep(0)
     const known = { ...blankPageStep(1), id: 'step-b', notes: '第二页' }
-    mergeSavedStepMeta([inserted, known], [
-      { ...blankPageStep(0), id: 'step-b', thumb_id: 'thumb-b' },
-    ])
+    mergeSavedStepMeta(
+      [inserted, known],
+      [{ ...blankPageStep(0), id: 'step-b', thumb_id: 'thumb-b' }]
+    )
     expect(inserted.id).toBeUndefined()
     expect(known.id).toBe('step-b')
     expect(known.thumb_id).toBe('thumb-b')
   })
 
-  it('keeps the account chip modals on every slide, including canvas', () => {
+  it('keeps the account chip modals on every slide, and collab on MindGraph only', () => {
     const shell = [
       'october-update',
       'account',
@@ -353,16 +348,33 @@ describe('training course playback', () => {
       'product-roadmap',
       'login',
     ]
-    expect(trainingModalsForPage('mindgraph').map((modal) => modal.key)).toEqual(shell)
-    expect(trainingModalsForPage('canvas').map((modal) => modal.key)).toEqual([
-      ...shell,
-      'online-collab',
-    ])
+    const mindgraph = [...shell, 'online-collab']
+    expect(trainingModalsForPage('mindgraph').map((modal) => modal.key)).toEqual(mindgraph)
+    expect(trainingModalsForPage('canvas').map((modal) => modal.key)).toEqual(mindgraph)
+    expect(trainingModalsForPage('mindmate').map((modal) => modal.key)).toEqual(shell)
     expect(trainingModalsForPage('library').map((modal) => modal.key)).toEqual(shell)
     const step = blankPageStep(0)
     applyModalKey(step, 'account')
     applyPageKey(step, 'canvas')
     expect(step.modal_key).toBe('account')
+    applyModalKey(step, 'online-collab')
+    applyPageKey(step, 'mindmate')
+    expect(step.modal_key).toBeNull()
+  })
+
+  it('treats the canvas as the MindGraph module and lists sidebar modules', () => {
+    expect(blankPageStep(0).page_key).toBe('mindgraph')
+    expect(trainingModuleKey('canvas')).toBe('mindgraph')
+    expect(trainingModuleKey('mindmate')).toBe('mindmate')
+    expect(trainingModuleKey(null)).toBeNull()
+    const open = visibleTrainingModules(new Set(['library']), 'canvas')
+    expect(open.map((page) => page.key)).toEqual([
+      'mindgraph',
+      'mindmate',
+      'library',
+      'voice-notes',
+    ])
+    expect(visibleTrainingModules(new Set(), 'zhihui').map((page) => page.key)).toContain('zhihui')
   })
 
   it('does not pull when the instructor released the room', () => {
@@ -381,103 +393,72 @@ describe('training course playback', () => {
   it('places a role overlay that can sit on the page', () => {
     const step = blankPageStep(0)
     addOverlay(step, 'role', { role: '11-clap' })
-    expect(step.mark_step).toBe(1)
-    expect(visibleMarkOverlays(step)).toMatchObject([
-      { kind: 'role', role: '11-clap', x: 82, y: 74, w: 18, step: 1 },
-    ])
+    expect(step.overlays).toMatchObject([{ kind: 'role', role: '11-clap', x: 82, y: 74, w: 18 }])
+    expect(step.overlays?.[0]).not.toHaveProperty('step')
     addOverlay(step, 'role', { role: 'not-a-role' })
-    expect(visibleMarkOverlays(step)[1]).toMatchObject({ kind: 'role', role: '01-look-here' })
+    expect(step.overlays?.[1]).toMatchObject({ kind: 'role', role: '01-look-here' })
   })
 
   it('places a spotlight overlay and keeps selection after deleting a slide', () => {
     const step = blankPageStep(0)
     addOverlay(step, 'spotlight')
-    expect(step.mark_step).toBe(1)
     expect(stepSpotlight(step)).toMatchObject({
       kind: 'spotlight',
       x: 50,
       y: 50,
       r: 1,
       shape: 'circle',
-      step: 1,
     })
     expect(selectedIndexAfterRemove(2, 0, 3)).toBe(1)
     expect(selectedIndexAfterRemove(0, 0, 2)).toBe(0)
     expect(selectedIndexAfterRemove(1, 1, 1)).toBe(0)
   })
 
-  it('keeps spotlight role and text on the current step until a step is added by hand', () => {
+  it('stamps an id on every new object so animation order can track it', () => {
     const step = blankPageStep(0)
-    expect(visibleMarkOverlays(step)).toEqual([])
+    expect(step.overlays).toEqual([])
     addOverlay(step, 'spotlight')
     addOverlay(step, 'role', { role: '11-clap' })
     addOverlay(step, 'text', { text: 'hint' })
-    expect(currentMarkStep(step)).toBe(1)
-    expect(step.mark_steps).toBe(1)
-    expect(visibleMarkOverlays(step).map((row) => row.kind)).toEqual(['spotlight', 'role', 'text'])
-    addMarkStep(step)
     addOverlay(step, 'arrow')
-    expect(currentMarkStep(step)).toBe(2)
-    expect(visibleMarkOverlays({ ...step, mark_step: 1 }).map((row) => row.kind)).toEqual([
-      'spotlight',
-      'role',
-      'text',
-    ])
-    expect(visibleMarkOverlays(step).map((row) => row.kind)).toEqual([
-      'spotlight',
-      'role',
-      'text',
-      'arrow',
-    ])
-    removeMarkStep(step)
-    expect(step.mark_step).toBe(1)
-    expect(visibleMarkOverlays(step).map((row) => row.kind)).toEqual(['spotlight', 'role', 'text'])
+    expect(new Set(step.overlays?.map((row) => row.id)).size).toBe(4)
+    expect(step.overlays?.map((row) => row.kind)).toEqual(['spotlight', 'role', 'text', 'arrow'])
   })
 
-  it('replaces an uploaded mascot on the later mark', () => {
+  it('keeps every uploaded mascot on the slide', () => {
     const step = blankPageStep(0)
     addOverlay(step, 'role', { asset_id: 'mascot-a', src: '/a.webp', x: 88 })
-    addMarkStep(step)
     addOverlay(step, 'role', { asset_id: 'mascot-b', src: '/b.webp', x: 40 })
-    expect(visibleMarkOverlays(step)).toMatchObject([
-      { kind: 'role', asset_id: 'mascot-b', src: '/b.webp', x: 40 },
+    expect(step.overlays).toMatchObject([
+      { kind: 'role', asset_id: 'mascot-a', x: 88 },
+      { kind: 'role', asset_id: 'mascot-b', x: 40 },
     ])
   })
 
-  it('moves one role to the later mark, including in front of the modal', () => {
+  it('keeps both copies of a role on the slide', () => {
     const step = blankPageStep(0)
     addOverlay(step, 'role', { role: '11-clap', depth: 'behind', x: 20, y: 80 })
-    addMarkStep(step)
     addOverlay(step, 'role', { role: '11-clap', depth: 'front', x: 60, y: 30 })
-    expect(visibleMarkOverlays({ ...step, mark_step: 1 })).toMatchObject([
+    expect(step.overlays).toMatchObject([
       { kind: 'role', role: '11-clap', depth: 'behind', x: 20 },
-    ])
-    expect(visibleMarkOverlays(step)).toMatchObject([
       { kind: 'role', role: '11-clap', depth: 'front', x: 60 },
     ])
   })
 
-  it('advances preview like a deck: mark clicks first, then the next slide', () => {
+  it('advances preview to the next slide', () => {
     const first = blankPageStep(0)
     addOverlay(first, 'text', { text: 'a' })
-    addMarkStep(first)
     addOverlay(first, 'text', { text: 'b' })
-    first.mark_step = 1
     const second = blankPageStep(1)
     const deck = [first, second]
     expect(canAdvancePlayCursor(deck, 0, 1)).toBe(true)
-    expect(advancePlayCursor(deck, 0, 1)).toBe(0)
-    expect(currentMarkStep(first)).toBe(2)
     expect(advancePlayCursor(deck, 0, 1)).toBe(1)
-    expect(currentMarkStep(second)).toBe(1)
     expect(advancePlayCursor(deck, 1, -1)).toBe(0)
-    expect(currentMarkStep(first)).toBe(2)
+    expect(canAdvancePlayCursor(deck, 0, -1)).toBe(false)
   })
 
   it('enables live pad prev/next from snapshot cursor, not the full deck', () => {
     const first = blankPageStep(0)
-    addMarkStep(first)
-    first.mark_step = 1
     const live = {
       state: 'live' as const,
       session_id: 's',
@@ -493,7 +474,6 @@ describe('training course playback', () => {
     }
     expect(canSteerLiveSnapshot(live, -1)).toBe(false)
     expect(canSteerLiveSnapshot(live, 1)).toBe(true)
-    first.mark_step = 2
     live.step_index = 1
     expect(canSteerLiveSnapshot(live, -1)).toBe(true)
     expect(canSteerLiveSnapshot(live, 1)).toBe(false)

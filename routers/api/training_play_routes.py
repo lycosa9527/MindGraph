@@ -104,7 +104,6 @@ async def play_course(
     if not steps:
         raise HTTPException(status_code=404, detail="Course not found or has no steps")
     extras = _step_extras(body.course_id, 0, steps[0])
-    extras["step"]["mark_step"] = 1
     extras["step_count"] = len(steps)
     started = time.monotonic()
     try:
@@ -146,13 +145,11 @@ async def step_course(
     read_at: int | None = 0
     if body.index is not None:
         target = body.index
-        mark_at = 1
     else:
-        target, mark_at, read_at = resolve_play_cursor(steps, current, live_step, int(body.delta or 0))
+        target, read_at = resolve_play_cursor(steps, current, live_step, int(body.delta or 0))
     if target < 0 or target >= len(steps):
         raise HTTPException(status_code=400, detail="Step index out of range")
     extras = _step_extras(course_id, target, steps[target])
-    extras["step"]["mark_step"] = mark_at
     interact = extras["step"].get("interact")
     if isinstance(interact, dict) and read_at is not None:
         copied = dict(interact)
@@ -172,7 +169,6 @@ async def step_course(
         current_user,
         from_index=current,
         step_index=target,
-        mark_step=mark_at,
         steps=len(steps),
         step_type=str(step.get("type") or ""),
         page_key=str(step.get("page_key") or ""),

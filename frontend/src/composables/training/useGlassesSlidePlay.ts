@@ -9,6 +9,11 @@ import { playGlassesReveal } from '@/composables/training/glassesSlideReveal'
 import { flushPublishedBuilderSpec } from '@/composables/training/trainingCanvasSpec'
 import { requestTrainingStep } from '@/composables/training/trainingCommands'
 import { interactReadCursor } from '@/composables/training/trainingInteract'
+import {
+  startVoiceSubtitle,
+  stopVoiceSubtitle,
+  voiceSubtitleKey,
+} from '@/composables/training/voiceSubtitleClock'
 import { useAuthStore } from '@/stores/auth'
 import { useTrainingStore } from '@/stores/training'
 import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
@@ -18,7 +23,6 @@ import { shouldSkipTrainingFollow } from '@/utils/trainingClient'
 type ShownSlide = {
   courseId: string
   index: number
-  mark: number
   read: number
   orgId: number
 }
@@ -48,7 +52,6 @@ export function useGlassesCourseSync(): void {
     return {
       courseId,
       index: snap.step_index ?? 0,
-      mark: step.mark_step ?? 1,
       read: step.interact?.play_index ?? 0,
       orgId: snap.org_id ?? 0,
     }
@@ -70,7 +73,6 @@ export function useGlassesCourseSync(): void {
     return {
       courseId,
       index: builder.selected,
-      mark: step.mark_step ?? 1,
       read: step.interact?.play_index ?? interactReadCursor.value,
       orgId: 0,
     }
@@ -79,7 +81,7 @@ export function useGlassesCourseSync(): void {
   const shown = computed(() => (audience.value ? null : (hosted.value ?? preview.value)))
 
   function signature(slide: ShownSlide, done = false): string {
-    return `${slide.courseId}:${slide.index}:${slide.mark}:${slide.read}:${done ? 1 : 0}`
+    return `${slide.courseId}:${slide.index}:${slide.read}:${done ? 1 : 0}`
   }
 
   async function publish(slide: ShownSlide | null, done = false): Promise<void> {
@@ -97,7 +99,6 @@ export function useGlassesCourseSync(): void {
         body: JSON.stringify({
           course_id: slide?.courseId ?? '',
           index: slide?.index ?? -1,
-          mark: slide?.mark ?? 1,
           read: slide?.read ?? 0,
           done,
           org_id: orgId,
@@ -197,7 +198,14 @@ export function useGlassesCourseSync(): void {
   watch(shown, (next, previous) => {
     if (audience.value) return
     void publish(next)
-    if (next) revealSlide(next, previous)
+    if (!next) {
+      stopVoiceSubtitle()
+      return
+    }
+    revealSlide(next, previous)
+    if (!previous || previous.courseId !== next.courseId || previous.index !== next.index) {
+      startVoiceSubtitle(voiceSubtitleKey(next.courseId, next.index))
+    }
   })
 
   watch(

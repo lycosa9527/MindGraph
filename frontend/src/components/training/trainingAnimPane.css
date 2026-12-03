@@ -1,0 +1,217 @@
+.anim-column {
+  display: flex;
+  width: 18.5rem;
+  min-height: 0;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-self: stretch;
+  border-left: 1px solid #e7e5e4;
+  background: #fff;
+  color: #1c1917;
+}
+.anim-column__head,
+.anim-column__reorder,
+.anim-column__play,
+.anim-column__auto {
+  display: flex;
+  align-items: center;
+}
+.anim-column__head {
+  justify-content: space-between;
+  height: 2.5rem;
+  padding: 0 0.75rem 0 0.9rem;
+  border-bottom: 1px solid #e7e5e4;
+}
+.anim-column__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+.anim-column__settings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.75rem 0.85rem 0.65rem;
+  border-bottom: 1px solid #f5f5f4;
+}
+.anim-column__settings--diagram {
+  background: #fafaf9;
+}
+.anim-column__hint {
+  margin: 0;
+  color: #78716c;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.anim-column__field {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.4rem;
+}
+.anim-column__label,
+.anim-column__kind,
+.anim-column__detail,
+.anim-column__effect,
+.anim-column__empty,
+.anim-column__play,
+.anim-column__auto {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.anim-column__label {
+  color: #78716c;
+}
+.anim-column__list {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 0.45rem;
+}
+.anim-column__empty {
+  margin: 1.5rem 0.6rem;
+  color: #a8a29e;
+  text-align: center;
+}
+.anim-column__row {
+  display: grid;
+  grid-template-columns: 1.35rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  padding: 0.4rem 0.4rem;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.anim-column__row:hover {
+  background: #fafaf9;
+}
+.anim-column__row.is-sortable {
+  cursor: grab;
+  touch-action: none;
+}
+.anim-column__row.is-drag {
+  opacity: 0.45;
+  cursor: grabbing;
+}
+.anim-column__row.is-before {
+  box-shadow: inset 0 2px 0 #1c1917;
+}
+.anim-column__row.is-after {
+  box-shadow: inset 0 -2px 0 #1c1917;
+}
+.anim-column__row.is-on {
+  border-color: #d6d3d1;
+  background: #f5f5f4;
+}
+.anim-column__num {
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  place-items: center;
+  border-radius: 4px;
+  background: #e7e5e4;
+  color: #44403c;
+  font-size: 11px;
+  font-weight: 600;
+}
+.anim-column__num.is-idle {
+  background: transparent;
+}
+.anim-column__name {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+.anim-column__kind {
+  color: #a8a29e;
+}
+.anim-column__kind.is-primary,
+.anim-column__detail {
+  overflow: hidden;
+  color: #1c1917;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.anim-column__effect {
+  color: #78716c;
+  white-space: nowrap;
+}
+.anim-column__click {
+  color: #a8a29e;
+}
+.anim-column__row.is-on .anim-column__effect {
+  color: #1c1917;
+}
+.anim-column__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.65rem 0.85rem 0.8rem;
+  border-top: 1px solid #e7e5e4;
+}
+.anim-column__reorder {
+  justify-content: space-between;
+}
+.anim-column__nudge {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+.anim-column__icon,
+.anim-column__play {
+  border: 1px solid #e7e5e4;
+  border-radius: 6px;
+  background: #fff;
+  color: #44403c;
+  cursor: pointer;
+}
+.anim-column__icon {
+  display: inline-flex;
+  width: 1.6rem;
+  height: 1.6rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.anim-column__icon:hover:not(:disabled),
+.anim-column__play:hover:not(:disabled) {
+  border-color: transparent;
+  background: #f5f5f4;
+  color: #1c1917;
+}
+.anim-column__icon:disabled,
+.anim-column__play:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.anim-column__play {
+  justify-content: center;
+  gap: 0.35rem;
+  height: 1.85rem;
+}
+.anim-column__auto {
+  gap: 0.4rem;
+  color: #57534e;
+  cursor: pointer;
+}
+.anim-column__auto input {
+  margin: 0;
+  accent-color: #1c1917;
+}
+@media (max-width: 768px) {
+  .anim-column {
+    width: 100%;
+    max-height: 22rem;
+    border-top: 1px solid #e7e5e4;
+    border-left: 0;
+  }
+}

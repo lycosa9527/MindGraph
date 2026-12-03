@@ -3,7 +3,7 @@ import { computed } from 'vue'
 
 import TrainingBuilderFilmstrip from '@/components/training/TrainingBuilderFilmstrip.vue'
 import TrainingTeacherPreview from '@/components/training/TrainingTeacherPreview.vue'
-import { advancePlayCursor, canAdvancePlayCursor } from '@/composables/training/trainingMarkSteps'
+import { advancePlayCursor, canAdvancePlayCursor } from '@/composables/training/trainingPlayCursor'
 import type { TrainingCourse } from '@/types/training'
 
 const props = defineProps<{

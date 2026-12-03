@@ -5,16 +5,22 @@ import { ElButton } from 'element-plus'
 
 import {
   Clapperboard,
+  FileDown,
+  GalleryHorizontalEnd,
   Glasses,
   Info,
-  ListOrdered,
+  Paintbrush,
   PanelLeftClose,
   PanelLeftOpen,
   PenLine,
   Play,
   Presentation,
   Puzzle,
+  Redo2,
+  Search,
+  Sparkles,
   Square,
+  Undo2,
 } from '@lucide/vue'
 
 import { useLanguage } from '@/composables'
@@ -23,6 +29,14 @@ import {
   builderCanvasRibbonHosted,
   builderRibbonToolOwner,
 } from '@/composables/training/builderCanvasRibbon'
+import {
+  builderCanPaint,
+  builderExportOpen,
+  builderFindOpen,
+  builderPainterArm,
+  builderPainting,
+} from '@/composables/training/trainingBuilderPanels'
+import { builderHistory } from '@/composables/training/useTrainingBuilderHistory'
 import { useUIStore } from '@/stores/ui'
 
 const props = defineProps<{
@@ -44,8 +58,9 @@ const emit = defineEmits<{
 const TAB_ICONS = {
   slide: Presentation,
   marks: PenLine,
+  transition: GalleryHorizontalEnd,
+  anim: Sparkles,
   media: Clapperboard,
-  steps: ListOrdered,
   interact: Puzzle,
   glass: Glasses,
 } as const
@@ -61,6 +76,7 @@ const saveTitle = computed(() => {
   return `${props.saveLabel} — ${t('canvas.topBar.autoSaveTitleSave')}`
 })
 const canvasHosted = builderCanvasRibbonHosted
+const history = builderHistory
 const courseTabsActive = computed(
   () => !canvasHosted.value || builderRibbonToolOwner.value === 'course'
 )
@@ -69,14 +85,27 @@ function tabIcon(id: string): (typeof TAB_ICONS)[keyof typeof TAB_ICONS] {
   if (
     id === 'slide' ||
     id === 'marks' ||
+    id === 'transition' ||
+    id === 'anim' ||
     id === 'media' ||
-    id === 'steps' ||
     id === 'interact' ||
     id === 'glass'
   ) {
     return TAB_ICONS[id]
   }
   return Presentation
+}
+
+function openFind(): void {
+  builderFindOpen.value = true
+}
+
+function armPainter(): void {
+  builderPainterArm.value += 1
+}
+
+function openExport(): void {
+  builderExportOpen.value = true
 }
 
 function onTabKey(event: KeyboardEvent): void {
@@ -125,6 +154,37 @@ function onTabKey(event: KeyboardEvent): void {
       >
         {{ saveLabel }}
       </span>
+      <div
+        v-if="history && !readonly && !previewing"
+        class="ribbon-bar__history"
+      >
+        <button
+          type="button"
+          class="ribbon-bar__history-btn"
+          :title="`${t('canvas.toolbar.undo')} (Ctrl+Z)`"
+          :aria-label="t('canvas.toolbar.undo')"
+          :disabled="!history.canUndo.value"
+          @click="history.undo()"
+        >
+          <Undo2
+            :size="15"
+            aria-hidden="true"
+          />
+        </button>
+        <button
+          type="button"
+          class="ribbon-bar__history-btn"
+          :title="`${t('canvas.toolbar.redo')} (Ctrl+Y)`"
+          :aria-label="t('canvas.toolbar.redo')"
+          :disabled="!history.canRedo.value"
+          @click="history.redo()"
+        >
+          <Redo2
+            :size="15"
+            aria-hidden="true"
+          />
+        </button>
+      </div>
     </div>
     <div class="ribbon-bar__tabs">
       <div
@@ -168,6 +228,45 @@ function onTabKey(event: KeyboardEvent): void {
       />
     </div>
     <div class="ribbon-bar__actions">
+      <template v-if="!readonly && !previewing">
+        <ElButton
+          text
+          class="ribbon-bar__action mark-painter-btn"
+          :class="{ 'is-on': builderPainting }"
+          :disabled="!builderCanPaint && !builderPainting"
+          :title="`${t('training.builder.formatPainter')} (Ctrl+Shift+C)`"
+          @click="armPainter"
+        >
+          <Paintbrush
+            :size="15"
+            aria-hidden="true"
+          />
+          <I18nText k="training.builder.formatPainter" />
+        </ElButton>
+        <ElButton
+          text
+          class="ribbon-bar__action"
+          :title="`${t('training.builder.findReplace')} (Ctrl+H)`"
+          @click="openFind"
+        >
+          <Search
+            :size="15"
+            aria-hidden="true"
+          />
+          <I18nText k="training.builder.find" />
+        </ElButton>
+        <ElButton
+          text
+          class="ribbon-bar__action"
+          @click="openExport"
+        >
+          <FileDown
+            :size="15"
+            aria-hidden="true"
+          />
+          <I18nText k="training.builder.export" />
+        </ElButton>
+      </template>
       <ElButton
         text
         class="ribbon-bar__action"
@@ -331,13 +430,17 @@ function onTabKey(event: KeyboardEvent): void {
   background: linear-gradient(135deg, #c084fc 0%, #e879f9 100%);
   box-shadow: 0 1px 2px rgb(192 132 252 / 0.4);
 }
+.ribbon-bar__glyph--transition {
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+  box-shadow: 0 1px 2px rgb(99 102 241 / 0.35);
+}
+.ribbon-bar__glyph--anim {
+  background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
+  box-shadow: 0 1px 2px rgb(22 163 74 / 0.35);
+}
 .ribbon-bar__glyph--media {
   background: linear-gradient(135deg, #34d399 0%, #22d3ee 100%);
   box-shadow: 0 1px 2px rgb(16 185 129 / 0.4);
-}
-.ribbon-bar__glyph--steps {
-  background: linear-gradient(135deg, #a78bfa 0%, #6366f1 100%);
-  box-shadow: 0 1px 2px rgb(99 102 241 / 0.4);
 }
 .ribbon-bar__glyph--interact {
   background: linear-gradient(135deg, #fb923c 0%, #f43f5e 100%);
@@ -372,6 +475,32 @@ function onTabKey(event: KeyboardEvent): void {
 .ribbon-bar__save.is-error {
   color: #b91c1c;
 }
+.ribbon-bar__history {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+}
+.ribbon-bar__history-btn {
+  display: flex;
+  width: 26px;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #57534e;
+  cursor: pointer;
+}
+.ribbon-bar__history-btn:hover:not(:disabled) {
+  background: #f5f5f4;
+  color: #1c1917;
+}
+.ribbon-bar__history-btn:disabled {
+  color: #d6d3d1;
+  cursor: default;
+}
 .ribbon-bar__actions :deep(.el-button) {
   height: auto;
   min-height: 28px;
@@ -392,6 +521,10 @@ function onTabKey(event: KeyboardEvent): void {
 .ribbon-bar__actions :deep(.el-button:hover) {
   background: rgb(255 255 255 / 0.72);
   color: #1f2937;
+}
+.ribbon-bar__actions :deep(.mark-painter-btn.is-on) {
+  background: #e7e5e4;
+  color: #1c1917;
 }
 .ribbon-bar__actions :deep(.ribbon-bar__action--preview) {
   color: #15803d;

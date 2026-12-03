@@ -6,12 +6,22 @@ from typing import Any, Optional
 
 from models.domain.training import TrainingCourse, TrainingCourseAsset, TrainingCourseStep
 from services.features.training.courses.constants import (
+    clean_diagram_box,
+    clean_node_anims,
+    clean_subtitle,
+    clean_transition,
     normalize_mindmap_canvas_mode,
     optional_glasses_line,
     optional_glasses_pace,
     optional_glasses_qr,
     optional_glasses_rate,
     optional_glasses_reveal,
+    optional_slide_layout,
+)
+from services.features.training.courses.slide_style import (
+    background_with_url,
+    optional_hidden,
+    snapshot_background,
 )
 from services.features.training.storage.keys import training_public_asset_url
 
@@ -101,6 +111,13 @@ def serialize_step(
         "position": step.position,
         "type": step.step_type,
         "diagram_type": payload.get("diagram_type"),
+        "layout": optional_slide_layout(payload.get("layout")),
+        "diagram_box": clean_diagram_box(payload.get("diagram_box")),
+        "hidden": optional_hidden(payload.get("hidden")),
+        "background": background_with_url(
+            payload.get("background"),
+            lambda key: asset_url(assets_by_id.get(key)),
+        ),
         "topic_options": payload.get("topic_options") or [],
         "asset_id": asset_id,
         "asset_url": asset_url(asset),
@@ -125,12 +142,13 @@ def serialize_step(
         "ui_lock": payload.get("ui_lock"),
         "notes": str(payload.get("notes") or ""),
         "glasses_line": optional_glasses_line(payload.get("glasses_line")),
+        "subtitle": clean_subtitle(payload.get("subtitle")),
         "glasses_reveal": optional_glasses_reveal(payload.get("glasses_reveal")),
         "glasses_qr": optional_glasses_qr(payload.get("glasses_qr")),
         "glasses_pace": optional_glasses_pace(payload.get("glasses_pace")),
         "glasses_rate": optional_glasses_rate(payload.get("glasses_rate")),
-        "mark_step": payload.get("mark_step") or 1,
-        "mark_steps": payload.get("mark_steps") or 1,
+        "transition": clean_transition(payload.get("transition")),
+        "node_anims": clean_node_anims(payload.get("node_anims")),
         "interact": payload.get("interact"),
         "diagram_spec": payload.get("diagram_spec"),
     }
@@ -172,6 +190,9 @@ def snapshot_step_payload(step_body: dict[str, Any]) -> dict[str, Any]:
         "position": step_body.get("position"),
         "type": step_body.get("type"),
         "diagram_type": step_body.get("diagram_type"),
+        "layout": optional_slide_layout(step_body.get("layout")),
+        "diagram_box": clean_diagram_box(step_body.get("diagram_box")),
+        "background": snapshot_background(step_body.get("background")),
         "topic_options": step_body.get("topic_options") or [],
         "asset_url": step_body.get("asset_url"),
         "voice_url": step_body.get("voice_url"),
@@ -190,12 +211,13 @@ def snapshot_step_payload(step_body: dict[str, Any]) -> dict[str, Any]:
         "focus_key": step_body.get("focus_key"),
         "ui_lock": step_body.get("ui_lock"),
         "glasses_line": optional_glasses_line(step_body.get("glasses_line")),
+        "subtitle": clean_subtitle(step_body.get("subtitle")),
         "glasses_reveal": optional_glasses_reveal(step_body.get("glasses_reveal")),
         "glasses_qr": optional_glasses_qr(step_body.get("glasses_qr")),
         "glasses_pace": optional_glasses_pace(step_body.get("glasses_pace")),
         "glasses_rate": optional_glasses_rate(step_body.get("glasses_rate")),
-        "mark_step": step_body.get("mark_step") or 1,
-        "mark_steps": step_body.get("mark_steps") or 1,
+        "transition": clean_transition(step_body.get("transition")),
+        "node_anims": clean_node_anims(step_body.get("node_anims")),
         "interact": step_body.get("interact"),
         "diagram_spec": step_body.get("diagram_spec"),
     }

@@ -9,7 +9,7 @@ import {
   clampTextHeight,
   clampTextSize,
   clampTextWidth,
-  resizeTextBubble,
+  resizeTextBubbleFrom,
   setTextBubbleAlign,
   setTextBubbleInk,
   setTextBubbleStroke,
@@ -39,14 +39,13 @@ describe('trainingTextBubbles', () => {
       h: TRAINING_TEXT_HEIGHT_DEFAULT,
       size: TRAINING_TEXT_SIZE_DEFAULT,
       text: '',
-      step: 1,
     })
   })
 
   it('clamps size and resizes from the bottom-right edge', () => {
     expect(clampTextWidth(2)).toBe(12)
     expect(clampTextWidth(90)).toBe(72)
-    expect(clampTextHeight(2)).toBe(8)
+    expect(clampTextHeight(2)).toBe(5)
     expect(clampTextHeight(90)).toBe(56)
     expect(clampTextSize(11)).toBe(12)
     expect(clampTextSize(41)).toBe(40)
@@ -54,10 +53,11 @@ describe('trainingTextBubbles', () => {
     expect(textBubbleHeight({ kind: 'text' })).toBe(TRAINING_TEXT_HEIGHT_DEFAULT)
     expect(textBubbleFontSize({ kind: 'text' })).toBe(TRAINING_TEXT_SIZE_DEFAULT)
 
-    const overlay: TrainingStepOverlay = { kind: 'text', x: 50, y: 42, w: 20, h: 12 }
-    resizeTextBubble(overlay, 66, 54)
+    const overlay: TrainingStepOverlay = { kind: 'shape', x: 50, y: 42, w: 20, h: 12 }
+    resizeTextBubbleFrom(overlay, 'se', 66, 54)
     expect(overlay.w).toBe(26)
     expect(overlay.h).toBe(18)
+    expect(overlay.x).toBe(53)
   })
 
   it('toggles bold italic align and font size', () => {

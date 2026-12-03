@@ -31,9 +31,12 @@ from services.features.training.courses.constants import (
     FOCUS_KEYS,
     MODAL_KEYS,
     STEP_TYPES,
-    clamped_mark_step,
+    clean_diagram_box,
+    clean_node_anims,
+    clean_subtitle,
     normalize_mindmap_canvas_mode,
     optional_notes,
+    optional_slide_layout,
     optional_step_key,
 )
 from services.features.training.courses.cover_png import build_double_bubble_cover_png
@@ -360,11 +363,91 @@ def test_localized_text_and_cover_png() -> None:
     assert step["modal_key"] == "language-settings"
     assert step["focus_key"] == "mindmap-v2"
     assert "notes" not in step
-    assert step["mark_step"] == 1
-    assert step["mark_steps"] == 1
-    assert clamped_mark_step(3) == 3
-    assert clamped_mark_step(0) == 1
-    assert clamped_mark_step(99) == 8
+    assert "mark_step" not in step
+    assert not step["node_anims"]
+
+
+def test_clean_node_anims_keeps_one_valid_entry_per_node() -> None:
+    """Unknown effects and repeat nodes drop; duration and order clamp."""
+    cleaned = clean_node_anims(
+        [
+            {"node": "n1", "effect": "zoom", "duration": 50, "order": 2},
+            {"node": "n1", "effect": "fade", "duration": 500, "order": 3},
+            {"node": "n2", "effect": "spin", "duration": 500, "order": 1},
+            {"node": "", "effect": "fade"},
+            "junk",
+        ]
+    )
+    assert cleaned == [{"node": "n1", "effect": "zoom", "duration": 200, "order": 2}]
+    assert not clean_node_anims(None)
+
+
+def test_clean_node_anims_keeps_voice_sync() -> None:
+    """A synced entrance keeps its start time and phrase; half a pair is dropped."""
+    cleaned = clean_node_anims(
+        [
+            {"node": "n1", "effect": "fade", "duration": 500, "order": 0, "at": 1250.7, "cue": 2},
+            {"node": "n2", "effect": "fade", "duration": 500, "order": 1, "at": 900},
+        ]
+    )
+    assert cleaned[0]["at"] == 1250
+    assert cleaned[0]["cue"] == 2
+    assert "at" not in cleaned[1]
+
+
+def test_clean_node_anims_keeps_with_previous_only() -> None:
+    """A node may start with the one before; an on-click start falls back to after."""
+    cleaned = clean_node_anims(
+        [
+            {"node": "n1", "effect": "fade", "duration": 500, "order": 0, "start": "with"},
+            {"node": "n2", "effect": "fade", "duration": 500, "order": 1, "start": "click"},
+        ]
+    )
+    assert cleaned[0]["start"] == "with"
+    assert "start" not in cleaned[1]
+
+
+def test_optional_slide_layout_keeps_known_layouts_only() -> None:
+    """Full-page and unknown layouts store as None."""
+    assert optional_slide_layout(" title ") == "title"
+    assert optional_slide_layout("side") == "side"
+    assert optional_slide_layout("diagram") is None
+    assert optional_slide_layout("poster") is None
+    assert optional_slide_layout(None) is None
+
+
+def test_clean_subtitle_falls_back_to_default_look() -> None:
+    """Missing style stays None; bad choices fall back; only a real False hides it."""
+    assert clean_subtitle(None) is None
+    assert clean_subtitle({"show": False, "position": "top", "size": "lg", "look": "card"}) == {
+        "show": False,
+        "position": "top",
+        "size": "lg",
+        "look": "card",
+    }
+    assert clean_subtitle({"show": 0, "position": "left", "size": "xl", "look": "neon"}) == {
+        "show": True,
+        "position": "bottom",
+        "size": "md",
+        "look": "band",
+    }
+
+
+def test_clean_diagram_box_stays_on_the_page() -> None:
+    """Spans clamp to the minimum and the page; the center pulls the box back on."""
+    assert clean_diagram_box(None) is None
+    assert clean_diagram_box({"x": 98, "y": "10", "w": 40, "h": 4}) == {
+        "x": 80.0,
+        "y": 10.0,
+        "w": 40.0,
+        "h": 12.0,
+    }
+    assert clean_diagram_box({"x": True, "y": "nan", "w": "wide", "h": 300}) == {
+        "x": 50.0,
+        "y": 50.0,
+        "w": 100.0,
+        "h": 100.0,
+    }
 
 
 def test_page_step_type_is_allowed() -> None:

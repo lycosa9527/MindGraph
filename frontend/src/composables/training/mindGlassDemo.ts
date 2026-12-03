@@ -25,8 +25,6 @@ function base(position: number): TrainingCourseStep {
     topic_options: [],
     overlays: [],
     notes: '',
-    mark_step: 1,
-    mark_steps: 1,
     glasses_line: '',
     glasses_reveal: '',
     glasses_pace: 280,

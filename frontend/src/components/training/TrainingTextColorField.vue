@@ -1,11 +1,16 @@
 <script setup lang="ts">
 import { FLOATING_TOOLBAR_MORANDI_COLORS } from '@/config/floatingToolbarColors'
+import { TRAINING_TEXT_STROKE_NONE } from '@/config/trainingTextBubbles'
 
 defineProps<{
   label: string
   value: string
   open: boolean
   kind: 'ink' | 'stroke'
+  /** Offer "no outline"; `none` marks it as the current choice. */
+  allowNone?: boolean
+  none?: boolean
+  noneLabelKey?: string
 }>()
 
 const emit = defineEmits<{
@@ -32,7 +37,7 @@ function onCustom(event: Event): void {
       @click="emit('toggle')"
     >
       <span
-        v-if="kind === 'ink'"
+        v-if="kind === 'ink' && !none"
         class="text-color__letter"
         :style="{ color: value }"
         >A</span
@@ -40,20 +45,34 @@ function onCustom(event: Event): void {
       <span
         v-else
         class="text-color__ring"
-        :style="{ borderColor: value }"
+        :class="{ 'is-none': none }"
+        :style="none ? undefined : { borderColor: value }"
       />
     </button>
     <div
       v-if="open"
       class="text-color__panel"
     >
+      <button
+        v-if="allowNone"
+        type="button"
+        class="text-color__none"
+        :class="{ 'is-current': none }"
+        @click="emit('pick', TRAINING_TEXT_STROKE_NONE)"
+      >
+        <span
+          class="text-color__ring is-none"
+          aria-hidden="true"
+        />
+        <I18nText :k="noneLabelKey || 'training.builder.textNoStroke'" />
+      </button>
       <div class="text-color__grid">
         <button
           v-for="color in FLOATING_TOOLBAR_MORANDI_COLORS"
           :key="`${kind}-${color}`"
           type="button"
           class="text-color__swatch"
-          :class="{ 'is-current': color === value }"
+          :class="{ 'is-current': !none && color === value }"
           :style="{ backgroundColor: color }"
           :aria-label="color"
           @click="emit('pick', color)"
@@ -87,7 +106,37 @@ function onCustom(event: Event): void {
 }
 .text-color__btn:hover,
 .text-color__btn.is-on {
-  background: #fef3c7;
+  background: #f5f5f4;
+}
+.text-color__ring.is-none {
+  border-color: #d6d3d1;
+  border-style: dashed;
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 1px),
+    #b91c1c calc(50% - 1px),
+    #b91c1c calc(50% + 1px),
+    transparent calc(50% + 1px)
+  );
+}
+.text-color__none {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.35rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  padding: 0.25rem 0.3rem;
+  color: #44403c;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.text-color__none:hover,
+.text-color__none.is-current {
+  background: #f5f5f4;
+  color: #1c1917;
 }
 .text-color__letter {
   font-size: 0.78rem;
@@ -108,10 +157,12 @@ function onCustom(event: Event): void {
   z-index: 6;
   width: 8.6rem;
   border: 1px solid #e7e5e4;
-  border-radius: 0.5rem;
+  border-radius: 10px;
   background: #fff;
   padding: 0.4rem;
-  box-shadow: 0 8px 20px rgb(28 25 23 / 0.12);
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 0.07),
+    0 2px 4px -2px rgb(0 0 0 / 0.05);
 }
 .text-color__grid {
   display: grid;
@@ -127,7 +178,7 @@ function onCustom(event: Event): void {
   cursor: pointer;
 }
 .text-color__swatch.is-current {
-  outline: 2px solid #ca8a04;
+  outline: 2px solid #1c1917;
   outline-offset: 1px;
 }
 .text-color__native {

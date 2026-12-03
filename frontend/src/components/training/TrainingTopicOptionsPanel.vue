@@ -198,9 +198,12 @@ watch(dual, () => {
   z-index: 20;
   width: min(28rem, calc(100vw - 8rem));
   border: 1px solid #e7e5e4;
+  border-radius: 10px;
   background: #fff;
   padding: 0.75rem;
-  box-shadow: 0 10px 28px rgb(28 25 23 / 0.12);
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 0.07),
+    0 2px 4px -2px rgb(0 0 0 / 0.05);
 }
 .topic-panel__hint {
   margin: 0 0 0.6rem;

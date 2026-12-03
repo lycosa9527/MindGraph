@@ -1,0 +1,216 @@
+.elem-anim {
+  animation-timing-function: ease;
+  animation-fill-mode: both;
+  animation-duration: var(--elem-anim-ms, 500ms);
+  animation-delay: var(--elem-anim-delay, 0ms);
+}
+.elem-anim--appear {
+  animation-name: elem-appear;
+}
+.elem-anim--fade,
+.elem-anim--flat.elem-anim--zoom,
+.elem-anim--flat.elem-anim--box {
+  animation-name: elem-fade;
+}
+.elem-anim--fly {
+  animation-name: elem-fly;
+}
+.elem-anim--flat.elem-anim--fly,
+.elem-anim--flat.elem-anim--float {
+  animation-name: elem-fly-flat;
+}
+.elem-anim--float {
+  animation-name: elem-float;
+}
+.elem-anim--zoom,
+.elem-anim--box {
+  animation-name: elem-zoom;
+}
+.elem-anim--wipe,
+.elem-anim--flat.elem-anim--wipe {
+  animation-name: elem-wipe;
+}
+.elem-anim--blinds,
+.elem-anim--flat.elem-anim--blinds {
+  animation-name: elem-blinds;
+}
+.elem-anim--waiting {
+  animation-play-state: paused;
+}
+.elem-anim--pulse {
+  animation-name: elem-pulse;
+}
+.elem-anim--spin {
+  animation-name: elem-spin;
+}
+.elem-anim--teeter {
+  animation-name: elem-teeter;
+}
+.elem-anim--flat.elem-anim--pulse,
+.elem-anim--flat.elem-anim--spin,
+.elem-anim--flat.elem-anim--teeter {
+  animation-name: elem-flash;
+}
+.elem-anim--fadeOut,
+.elem-anim--flat.elem-anim--zoomOut {
+  animation-name: elem-fade-out;
+}
+.elem-anim--flyOut {
+  animation-name: elem-fly-out;
+}
+.elem-anim--flat.elem-anim--flyOut {
+  animation-name: elem-fly-out-flat;
+}
+.elem-anim--zoomOut {
+  animation-name: elem-zoom-out;
+}
+
+@keyframes elem-appear {
+  0%,
+  70% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes elem-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes elem-fly {
+  from {
+    opacity: 0;
+    transform: translate(calc(-50% - var(--elem-anim-dx, 6cqw)), -50%) rotate(var(--mark-rot, 0deg));
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--mark-rot, 0deg));
+  }
+}
+@keyframes elem-fly-flat {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--elem-anim-dx, 6cqw)));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes elem-float {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + var(--elem-anim-dy, 5cqh))) rotate(var(--mark-rot, 0deg));
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--mark-rot, 0deg));
+  }
+}
+@keyframes elem-zoom {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35) rotate(var(--mark-rot, 0deg));
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(var(--mark-rot, 0deg));
+  }
+}
+@keyframes elem-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes elem-blinds {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes elem-pulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1) rotate(var(--mark-rot, 0deg));
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.12) rotate(var(--mark-rot, 0deg));
+  }
+}
+@keyframes elem-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(calc(var(--mark-rot, 0deg) + 0deg));
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(calc(var(--mark-rot, 0deg) + 360deg));
+  }
+}
+@keyframes elem-teeter {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(calc(var(--mark-rot, 0deg) + 0deg));
+  }
+  25% {
+    transform: translate(-50%, -50%) rotate(calc(var(--mark-rot, 0deg) + -6deg));
+  }
+  75% {
+    transform: translate(-50%, -50%) rotate(calc(var(--mark-rot, 0deg) + 6deg));
+  }
+}
+@keyframes elem-flash {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+@keyframes elem-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes elem-fly-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--mark-rot, 0deg));
+  }
+  to {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--elem-anim-dx, 6cqw)), -50%) rotate(var(--mark-rot, 0deg));
+  }
+}
+@keyframes elem-fly-out-flat {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(var(--elem-anim-dx, 6cqw));
+  }
+}
+@keyframes elem-zoom-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(var(--mark-rot, 0deg));
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35) rotate(var(--mark-rot, 0deg));
+  }
+}

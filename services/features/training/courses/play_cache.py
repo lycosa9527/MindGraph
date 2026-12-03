@@ -26,7 +26,7 @@ def _remember(course_id: str, stamp: str, steps: list[dict[str, Any]]) -> None:
 
 
 async def load_serialized_steps(course_id: str) -> list[dict[str, Any]]:
-    """Return steps for play/step, keyed by course id + updated_at."""
+    """Return the slides a live lesson plays (hidden ones skipped), cached per update."""
     async with system_rls_session() as db:
         course = await get_course(db, course_id)
         if course is None:
@@ -36,6 +36,6 @@ async def load_serialized_steps(course_id: str) -> list[dict[str, Any]]:
         if cached is not None and cached[0] == stamp:
             return cached[1]
         body = serialize_course(course, include_steps=True)
-        steps = body.get("steps") or []
+        steps = [step for step in body.get("steps") or [] if not step.get("hidden")]
         _remember(course.id, stamp, steps)
         return steps

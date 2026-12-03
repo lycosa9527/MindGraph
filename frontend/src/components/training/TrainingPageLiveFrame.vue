@@ -12,6 +12,7 @@ import { PanelLeftOpen } from '@lucide/vue'
 import AppSidebar from '@/components/sidebar/AppSidebar.vue'
 import TrainingCanvasPreview from '@/components/training/TrainingCanvasPreview.vue'
 import TrainingCanvasVoiceBadge from '@/components/training/TrainingCanvasVoiceBadge.vue'
+import TrainingDiagramBoxChrome from '@/components/training/TrainingDiagramBoxChrome.vue'
 import TrainingSlideAudio from '@/components/training/TrainingSlideAudio.vue'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { builderSlideSidebarClosed } from '@/composables/training/builderSlideChrome'
@@ -32,8 +33,11 @@ import {
   applyTrainingUiLock,
   pushTrainingLockScope,
 } from '@/composables/training/trainingUiLock'
+import { startVoiceSubtitle, voiceSubtitleKey } from '@/composables/training/voiceSubtitleClock'
 import { trainingLivePage } from '@/config/trainingPageLive'
 import type { TrainingPageKey } from '@/config/trainingPages'
+import { slideBackgroundStyle } from '@/config/trainingSlideBackground'
+import { boxStyle, diagramBox } from '@/config/trainingSlideLayouts'
 import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
 import type { TrainingCourseStep } from '@/types/training'
 import { apiRequest } from '@/utils/apiClient'
@@ -58,6 +62,10 @@ const props = withDefaults(
   { authoring: false, step: null, playAudio: null, courseId: null, useBuilderChrome: false }
 )
 
+const regionStyle = computed(() => boxStyle(diagramBox(props.step)))
+const pageBackground = computed(() => slideBackgroundStyle(props.step))
+const mainEl = ref<HTMLElement | null>(null)
+
 const shouldPlayAudio = computed(() =>
   props.playAudio === null ? !props.authoring : props.playAudio
 )
@@ -70,6 +78,7 @@ async function onVoiceToggle(): Promise<void> {
   const courseId = (props.courseId || builder.courseId || '').trim()
   const index = props.step?.position
   if (!courseId || typeof index !== 'number') return
+  startVoiceSubtitle(voiceSubtitleKey(courseId, index))
   await apiRequest('/api/learning-space/glasses/voice/cue', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -198,7 +207,12 @@ onUnmounted(() => {
         :collapsed="sidebarClosed"
         @toggle-collapsed="toggleSlideSidebar"
       />
-      <div class="live-shell__main">
+      <div
+        ref="mainEl"
+        class="live-shell__main"
+        :class="{ 'live-shell__main--slide': isCanvas }"
+        :style="isCanvas ? pageBackground : undefined"
+      >
         <TrainingCanvasVoiceBadge
           v-if="showVoiceBadge"
           :playing="voicePlaying"
@@ -219,14 +233,24 @@ onUnmounted(() => {
             aria-hidden="true"
           />
         </ElButton>
-        <TrainingCanvasPreview
+        <div
           v-if="isCanvas"
-          :diagram-type="shownDiagram"
-          :interactive="interactive"
-          :publish-bridge="authoring"
-          :follow-walk="!authoring"
-          :step="step"
-        />
+          class="live-frame__region"
+          :style="regionStyle"
+        >
+          <TrainingCanvasPreview
+            :diagram-type="shownDiagram"
+            :interactive="interactive"
+            :publish-bridge="authoring"
+            :follow-walk="!authoring"
+            :step="step"
+          />
+          <TrainingDiagramBoxChrome
+            v-if="authoring && interactive && step && !builder.previewing"
+            :step="step"
+            :host="mainEl"
+          />
+        </div>
         <div
           v-else
           class="live-frame__world live-frame__world--full"
@@ -277,6 +301,12 @@ onUnmounted(() => {
   min-width: 0;
   min-height: 0;
   flex: 1;
+}
+.live-shell__main--slide {
+  background: #fff;
+}
+.live-frame__region {
+  position: absolute;
 }
 .live-shell__expand {
   position: absolute;

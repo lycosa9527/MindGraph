@@ -24,7 +24,7 @@ import {
   toggleInteractBlank,
 } from '@/composables/training/trainingInteract'
 import { alignInteractWithDiagram } from '@/composables/training/trainingInteractAlign'
-import { advancePlayCursor, canAdvancePlayCursor } from '@/composables/training/trainingMarkSteps'
+import { advancePlayCursor, canAdvancePlayCursor } from '@/composables/training/trainingPlayCursor'
 import type { TrainingCourseStep } from '@/types/training'
 
 function step(): TrainingCourseStep {
@@ -226,17 +226,12 @@ describe('trainingInteract', () => {
     interactReadCursor.value = 0
   })
 
-  it('finishes marks and the node list before the next filmstrip slide', () => {
+  it('finishes the node list before the next filmstrip slide', () => {
     const first = step()
-    first.mark_steps = 2
-    first.mark_step = 1
     saveReadSequence(first, ['a', 'b'])
     const deck = [first, step(), step()]
     interactReadCursor.value = 0
     expect(canAdvancePlayCursor(deck, 0, 1)).toBe(true)
-    expect(advancePlayCursor(deck, 0, 1)).toBe(0)
-    expect(first.mark_step).toBe(2)
-    expect(interactReadCursor.value).toBe(0)
     expect(advancePlayCursor(deck, 0, 1)).toBe(0)
     expect(interactReadCursor.value).toBe(1)
     expect(advancePlayCursor(deck, 0, 1)).toBe(1)

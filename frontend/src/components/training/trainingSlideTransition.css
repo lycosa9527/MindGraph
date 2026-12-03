@@ -1,0 +1,255 @@
+.slide-enter {
+  overflow: hidden;
+  animation-duration: var(--slide-enter-ms, 500ms);
+  animation-timing-function: ease;
+  animation-fill-mode: both;
+}
+
+.slide-enter--fade {
+  animation-name: slide-fade;
+}
+.slide-enter--smooth {
+  animation-name: slide-smooth;
+}
+.slide-enter--cut {
+  animation-name: slide-cut;
+}
+.slide-enter--shape {
+  animation-name: slide-shape;
+}
+.slide-enter--wheel {
+  animation-name: slide-wheel;
+}
+.slide-enter--dissolve {
+  animation-name: slide-dissolve;
+}
+.slide-enter--news {
+  animation-name: slide-news;
+}
+.slide-enter--wipe.slide-enter--left {
+  animation-name: slide-wipe-left;
+}
+.slide-enter--wipe.slide-enter--right {
+  animation-name: slide-wipe-right;
+}
+.slide-enter--wipe.slide-enter--up {
+  animation-name: slide-wipe-up;
+}
+.slide-enter--wipe.slide-enter--down {
+  animation-name: slide-wipe-down;
+}
+.slide-enter--uncover.slide-enter--left {
+  animation-name: slide-uncover-left;
+}
+.slide-enter--uncover.slide-enter--right {
+  animation-name: slide-uncover-right;
+}
+.slide-enter--uncover.slide-enter--up {
+  animation-name: slide-uncover-up;
+}
+.slide-enter--uncover.slide-enter--down {
+  animation-name: slide-uncover-down;
+}
+.slide-enter--split.slide-enter--left,
+.slide-enter--split.slide-enter--right {
+  animation-name: slide-split-x;
+}
+.slide-enter--split.slide-enter--up,
+.slide-enter--split.slide-enter--down {
+  animation-name: slide-split-y;
+}
+
+.slide-enter--blinds::after,
+.slide-enter--comb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  animation-duration: var(--slide-enter-ms, 500ms);
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+.slide-enter--blinds::after {
+  background: repeating-linear-gradient(#fff 0 10px, transparent 10px 18px);
+  transform-origin: top;
+  animation-name: slide-shutter-y;
+}
+.slide-enter--blinds.slide-enter--up::after {
+  transform-origin: bottom;
+}
+.slide-enter--comb::after {
+  background: repeating-linear-gradient(to right, #fff 0 8px, transparent 8px 16px);
+  transform-origin: left;
+  animation-name: slide-shutter-x;
+}
+.slide-enter--comb.slide-enter--right::after {
+  transform-origin: right;
+}
+
+@keyframes slide-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slide-smooth {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes slide-cut {
+  0%,
+  78% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes slide-shape {
+  from {
+    clip-path: circle(0% at 50% 50%);
+  }
+  to {
+    clip-path: circle(75% at 50% 50%);
+  }
+}
+@keyframes slide-wheel {
+  from {
+    clip-path: circle(10% at 50% 50%);
+    transform: rotate(-28deg);
+    opacity: 0.35;
+  }
+  to {
+    clip-path: circle(75% at 50% 50%);
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes slide-dissolve {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+@keyframes slide-news {
+  0% {
+    opacity: 0;
+    transform: rotate(-7deg) scale(0.72);
+  }
+  62% {
+    opacity: 1;
+    transform: rotate(2deg) scale(1.03);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes slide-wipe-left {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes slide-wipe-right {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes slide-wipe-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes slide-wipe-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes slide-uncover-left {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes slide-uncover-right {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes slide-uncover-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes slide-uncover-down {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes slide-split-x {
+  from {
+    clip-path: inset(0 50% 0 50%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes slide-split-y {
+  from {
+    clip-path: inset(50% 0 50% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes slide-shutter-y {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0);
+  }
+}
+@keyframes slide-shutter-x {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}

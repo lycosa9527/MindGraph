@@ -11,6 +11,8 @@ import {
   preferMindMapTreeIfRicher,
   readStepDiagramSpec,
 } from '@/composables/training/trainingCanvasSpec'
+import { playNodeMotions } from '@/composables/training/trainingNodeAnims'
+import { elementAnimShift, elementMotionMap } from '@/config/trainingElementAnims'
 import { useDiagramStore } from '@/stores/diagram'
 import { useTrainingStore } from '@/stores/training'
 import type { DiagramType } from '@/types'
@@ -40,9 +42,16 @@ export function useTrainingCourseCanvas(): { paint: () => boolean } {
     painted = key
     const reveal = step.glasses_reveal || ''
     const pace = typeof step.glasses_pace === 'number' ? step.glasses_pace : 280
+    const motions = elementMotionMap(step)
     void nextTick(() => {
       const root = document.querySelector('.vue-flow')
-      if (root instanceof HTMLElement) void playGlassesReveal(root, reveal, pace)
+      if (!(root instanceof HTMLElement)) return
+      void playGlassesReveal(root, reveal, pace)
+      const shift = elementAnimShift(root.offsetWidth, root.offsetHeight)
+      const stamped = Object.fromEntries(
+        Object.entries(motions).map(([id, motion]) => [id, { ...motion, ...shift }])
+      )
+      void playNodeMotions(root, stamped, () => painted === key)
     })
     return true
   }

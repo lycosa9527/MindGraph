@@ -15,7 +15,7 @@ import {
   requestTrainingFree,
   requestTrainingStep,
 } from '@/composables/training/trainingCommands'
-import { canSteerLiveSnapshot } from '@/composables/training/trainingMarkSteps'
+import { canSteerLiveSnapshot } from '@/composables/training/trainingPlayCursor'
 import {
   trainingRemotePhase,
   trainingRemotePrompterKey,

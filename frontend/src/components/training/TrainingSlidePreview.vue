@@ -6,9 +6,8 @@ import TrainingStepMarks from '@/components/training/TrainingStepMarks.vue'
 import TrainingVodPlayer from '@/components/training/TrainingVodPlayer.vue'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { overlaysForReadNode, readFocusNodeId } from '@/composables/training/trainingInteract'
-import { visibleMarkOverlays } from '@/composables/training/trainingMarkSteps'
 import { hasTrainingLivePreview } from '@/config/trainingPageLive'
-import { trainingPageDef } from '@/config/trainingPages'
+import { trainingModuleKey, trainingPageDef } from '@/config/trainingPages'
 import type { TrainingCourseStep } from '@/types/training'
 
 const props = withDefaults(
@@ -32,7 +31,10 @@ const emit = defineEmits<{
 
 const { t } = useLanguage()
 
-const page = computed(() => trainingPageDef(props.step.page_key))
+const page = computed(() => {
+  const moduleKey = trainingModuleKey(props.step.page_key)
+  return trainingPageDef(moduleKey) || trainingPageDef(props.step.page_key)
+})
 const pageLabel = computed(() =>
   page.value ? t(page.value.labelKey) : t('training.builder.upload')
 )
@@ -50,7 +52,7 @@ const showLive = computed(() => {
 })
 const showMarks = computed(() => props.compact)
 const marks = computed(() =>
-  overlaysForReadNode(visibleMarkOverlays(props.step), readFocusNodeId(props.step))
+  overlaysForReadNode(props.step.overlays || [], readFocusNodeId(props.step))
 )
 </script>
 
@@ -131,7 +133,7 @@ const marks = computed(() =>
   overflow: hidden;
   border: 1px solid #e7e5e4;
   background: #fff;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
 }
 .slide-preview--compact {
   width: 100%;
@@ -160,7 +162,8 @@ const marks = computed(() =>
   font-size: 0.48rem;
 }
 .slide-preview--compact :deep(.text-bubble__bar),
-.slide-preview--compact :deep(.text-bubble__handle) {
+.slide-preview--compact :deep(.mark-bar),
+.slide-preview--compact :deep(.mark-handle) {
   display: none;
 }
 .slide-preview--compact :deep(.step-marks__emoji) {

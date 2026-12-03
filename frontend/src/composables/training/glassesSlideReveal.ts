@@ -72,6 +72,11 @@ function drawnSession(root: HTMLElement): DrawnSession {
   return sessionDrawn(useDiagramStore(), root) ?? { nodes: [], links: [] }
 }
 
+/** Lines of the diagram drawn inside root, from whichever session painted it. */
+export function drawnDiagramLinks(root: HTMLElement): ShownLink[] {
+  return drawnSession(root).links
+}
+
 async function whenDiagramReady(root: HTMLElement): Promise<DrawnSession> {
   for (let attempt = 0; attempt < 15; attempt += 1) {
     const drawn = drawnSession(root)

@@ -7,9 +7,12 @@ import { computed, onUnmounted, ref, watch } from 'vue'
 import { Check, Mic, Sparkles, X } from '@lucide/vue'
 
 import SwissGlassDialog from '@/components/common/SwissGlassDialog.vue'
+import TrainingSubtitleFields from '@/components/training/TrainingSubtitleFields.vue'
 import { useLanguage } from '@/composables'
 import { useNotifications } from '@/composables/core/useNotifications'
 import { uploadTrainingFile } from '@/composables/training/uploadTrainingFile'
+import { TRAINING_SUBTITLE_DEFAULT } from '@/config/trainingSubtitles'
+import type { TrainingSubtitle } from '@/types/training'
 import { apiRequest } from '@/utils/apiClient'
 
 const props = defineProps<{
@@ -18,11 +21,19 @@ const props = defineProps<{
   rate: number
   voiceUrl: string
   courseId: string
+  subtitle: TrainingSubtitle
 }>()
 
 const emit = defineEmits<{
   close: []
-  apply: [value: { line: string; rate: number; asset: { id: string; url: string } | null }]
+  apply: [
+    value: {
+      line: string
+      rate: number
+      asset: { id: string; url: string } | null
+      subtitle: TrainingSubtitle
+    },
+  ]
 }>()
 
 const { t } = useLanguage()
@@ -39,6 +50,9 @@ const busy = ref(false)
 const saving = ref(false)
 const preview = ref('')
 const pending = ref<Blob | null>(null)
+const subtitleDraft = ref<TrainingSubtitle>({ ...TRAINING_SUBTITLE_DEFAULT })
+const heardAt = ref<number | null>(null)
+const heardLength = ref<number | null>(null)
 let ownedUrl = ''
 
 function revoke(): void {
@@ -50,6 +64,8 @@ function revoke(): void {
 function reset(): void {
   draft.value = props.line
   speed.value = props.rate
+  subtitleDraft.value = { ...props.subtitle }
+  heardAt.value = null
   pending.value = null
   revoke()
   preview.value = props.voiceUrl
@@ -112,13 +128,25 @@ async function apply(): Promise<void> {
       const file = new File([pending.value], 'voiceover.mp3', { type: 'audio/mpeg' })
       asset = await uploadTrainingFile(props.courseId, 'voice', file)
     }
-    emit('apply', { line: draft.value.trim(), rate: speed.value, asset })
+    emit('apply', {
+      line: draft.value.trim(),
+      rate: speed.value,
+      asset,
+      subtitle: { ...subtitleDraft.value },
+    })
     emit('close')
   } catch {
     notify.errorKey('training.builder.uploadFailed')
   } finally {
     saving.value = false
   }
+}
+
+function onHeard(event: Event): void {
+  const target = event.target
+  if (!(target instanceof HTMLAudioElement)) return
+  heardLength.value = Number.isFinite(target.duration) ? target.duration : null
+  heardAt.value = target.paused || target.ended ? null : target.currentTime
 }
 
 onUnmounted(revoke)
@@ -183,6 +211,20 @@ onUnmounted(revoke)
           :src="preview"
           controls
           preload="none"
+          @timeupdate="onHeard"
+          @pause="onHeard"
+          @ended="onHeard"
+        />
+      </div>
+      <div class="swiss-glass-field">
+        <span class="swiss-glass-field__kicker">
+          <I18nText k="training.builder.subtitle" />
+        </span>
+        <TrainingSubtitleFields
+          v-model="subtitleDraft"
+          :line="draft"
+          :elapsed="heardAt"
+          :duration="heardLength"
         />
       </div>
       <p

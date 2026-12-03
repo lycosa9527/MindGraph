@@ -1,16 +1,21 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 import TrainingStepMarks from '@/components/training/TrainingStepMarks.vue'
 import TrainingVodPlayer from '@/components/training/TrainingVodPlayer.vue'
+import TrainingVoiceSubtitle from '@/components/training/TrainingVoiceSubtitle.vue'
 import { liveLessonCoversMedia, liveLessonStep } from '@/composables/training/applyTrainingSnapshot'
 import {
   nodeVodId,
   overlaysForReadNode,
   readFocusNodeId,
 } from '@/composables/training/trainingInteract'
-import { visibleMarkOverlays } from '@/composables/training/trainingMarkSteps'
+import {
+  startVoiceSubtitle,
+  stopVoiceSubtitle,
+  voiceSubtitleKey,
+} from '@/composables/training/voiceSubtitleClock'
 import { useTrainingStore } from '@/stores/training'
 import { shouldHideTrainingDesktopChrome, shouldSkipTrainingFollow } from '@/utils/trainingClient'
 
@@ -26,7 +31,7 @@ const liveStep = computed(() =>
 const coverMedia = computed(() => liveLessonCoversMedia(liveStep.value))
 const focusNodeId = computed(() => (liveStep.value ? readFocusNodeId(liveStep.value) : null))
 const marks = computed(() =>
-  liveStep.value ? overlaysForReadNode(visibleMarkOverlays(liveStep.value), focusNodeId.value) : []
+  liveStep.value ? overlaysForReadNode(liveStep.value.overlays || [], focusNodeId.value) : []
 )
 const nodeVod = computed(() =>
   liveStep.value ? nodeVodId(liveStep.value, focusNodeId.value) : null
@@ -34,6 +39,18 @@ const nodeVod = computed(() =>
 const hasVod = computed(() => Boolean(liveStep.value?.vod_media_id || nodeVod.value))
 const visible = computed(() =>
   Boolean(liveStep.value && (coverMedia.value || marks.value.length || hasVod.value))
+)
+const subtitleKey = computed(() =>
+  voiceSubtitleKey(training.snapshot.course_id, training.snapshot.step_index ?? 0)
+)
+
+watch(
+  () => (liveStep.value ? subtitleKey.value : ''),
+  (key, previous) => {
+    if (key) startVoiceSubtitle(key)
+    else if (previous) stopVoiceSubtitle(previous)
+  },
+  { immediate: true }
 )
 </script>
 
@@ -75,6 +92,15 @@ const visible = computed(() =>
       remote-roles
     />
   </div>
+  <div
+    v-if="liveStep"
+    class="lesson-overlay__subtitle"
+  >
+    <TrainingVoiceSubtitle
+      :step="liveStep"
+      :run-key="subtitleKey"
+    />
+  </div>
 </template>
 
 <style scoped>
@@ -95,6 +121,12 @@ const visible = computed(() =>
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+.lesson-overlay__subtitle {
+  position: fixed;
+  inset: 0;
+  z-index: 4300;
+  pointer-events: none;
 }
 .lesson-overlay__vod {
   position: absolute;

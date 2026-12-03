@@ -120,10 +120,6 @@ export function trainingArrowHex(color: string | undefined): string {
   return COLOR_HEX.get(color as TrainingArrowColor) || '#e30613'
 }
 
-export function trainingArrowColorKey(color: string | undefined): TrainingArrowColor {
-  return COLOR_HEX.has(color as TrainingArrowColor) ? (color as TrainingArrowColor) : 'red'
-}
-
 export function trainingArrowLine(line: string | undefined): TrainingArrowLine {
   if (line === 'dashed' || line === 'thick') return line
   return 'solid'

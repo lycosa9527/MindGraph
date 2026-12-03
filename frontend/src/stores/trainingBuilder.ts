@@ -10,16 +10,15 @@ import {
   addOverlay,
   applyPageKey,
   blankPageStep,
+  cloneTrainingStep,
   insertStepsAt,
+  moveStepTo,
+  movedIndex,
   reindexTrainingSteps,
   selectedIndexAfterRemove,
 } from '@/composables/training/trainingBuilderSteps'
 import { interactReadCursor } from '@/composables/training/trainingInteract'
-import {
-  advancePlayCursor,
-  canAdvancePlayCursor,
-  setCurrentMarkStep,
-} from '@/composables/training/trainingMarkSteps'
+import { advancePlayCursor, canAdvancePlayCursor } from '@/composables/training/trainingPlayCursor'
 import { trainingStepThumbKey } from '@/composables/training/trainingStageThumb'
 import type { TrainingPageKey } from '@/config/trainingPages'
 import type { TrainingCourse, TrainingCourseStep, TrainingStepOverlay } from '@/types/training'
@@ -74,11 +73,7 @@ export const useTrainingBuilderStore = defineStore('trainingBuilder', () => {
 
   function setPreviewing(value: boolean): void {
     previewing.value = value
-    if (value) {
-      interactReadCursor.value = 0
-      const step = steps.value[selected.value]
-      if (step) setCurrentMarkStep(step, 1)
-    }
+    if (value) interactReadCursor.value = 0
     if (!value) previewFree.value = false
   }
 
@@ -202,6 +197,40 @@ export const useTrainingBuilderStore = defineStore('trainingBuilder', () => {
     return inserted
   }
 
+  function insertBlankAfterCurrent(): number {
+    const at = steps.value.length ? selected.value + 1 : 0
+    return insertCreatedSteps(at, [blankPageStep(at)])
+  }
+
+  function duplicateStepAt(index: number): number {
+    const source = steps.value[index]
+    if (!source) return selected.value
+    const copy = cloneTrainingStep(source)
+    const at = insertStepsAt(steps.value, index + 1, [copy])
+    insertThumbs(at, [thumbs.value[index] ?? null])
+    const keys = thumbKeys.value.slice()
+    keys[at] = thumbKeys.value[index] ?? ''
+    thumbKeys.value = keys
+    applySelectAwake(at, copy)
+    selected.value = at
+    return at
+  }
+
+  function moveStep(from: number, to: number): boolean {
+    if (!moveStepTo(steps.value, from, to)) return false
+    const count = steps.value.length
+    const next = thumbs.value.slice()
+    const keys = thumbKeys.value.slice()
+    while (next.length < count) next.push(null)
+    while (keys.length < count) keys.push('')
+    next.splice(to, 0, ...next.splice(from, 1))
+    keys.splice(to, 0, ...keys.splice(from, 1))
+    thumbs.value = next.slice(0, count)
+    thumbKeys.value = keys.slice(0, count)
+    selected.value = movedIndex(selected.value, from, to)
+    return true
+  }
+
   function setCurrentAsset(assetId: string, assetUrl: string): void {
     const step = current.value
     if (!step) return
@@ -286,9 +315,11 @@ export const useTrainingBuilderStore = defineStore('trainingBuilder', () => {
     removeThumb,
     insertThumbs,
     applyCourse,
-    pushBlankPage,
     removeStepAt,
     insertCreatedSteps,
+    insertBlankAfterCurrent,
+    duplicateStepAt,
+    moveStep,
     setCurrentAsset,
     applyCurrentPage,
     addCurrentOverlay,

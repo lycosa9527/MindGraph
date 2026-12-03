@@ -6,7 +6,7 @@ import { Check, GripVertical } from '@lucide/vue'
 import I18nText from '@/components/common/I18nText.vue'
 import TrainingDragHintModal from '@/components/training/TrainingDragHintModal.vue'
 import TrainingInteractNodeMenu from '@/components/training/TrainingInteractNodeMenu.vue'
-import { useLanguage } from '@/composables'
+import TrainingStoneSelect from '@/components/training/TrainingStoneSelect.vue'
 import {
   builderDiagramNodes,
   focusBuilderDiagramNode,
@@ -40,7 +40,6 @@ const emit = defineEmits<{
 
 const CHOICES = ['a', 'b', 'c'] as const
 
-const { t } = useLanguage()
 const quizNodeId = ref('')
 const prompt = ref('')
 const labels = ref<string[]>(['', '', ''])
@@ -49,6 +48,9 @@ const picked = ref('')
 
 const mode = computed(() => readInteract(props.step)?.mode ?? null)
 const nodes = computed(() => builderDiagramNodes.value)
+const nodeOptions = computed(() =>
+  nodes.value.map((node) => ({ value: node.id, label: node.text }))
+)
 const blanks = computed(() => readInteract(props.step)?.blanks ?? [])
 const readOrder = computed(() =>
   orderedReadNodes(nodes.value, readInteract(props.step)?.read_order ?? [])
@@ -326,19 +328,11 @@ function dropDrag(index: number, event: DragEvent): void {
     </template>
     <template v-else>
       <p class="interact-dock__title"><I18nText k="training.builder.interactQuiz" /></p>
-      <select
+      <TrainingStoneSelect
         v-model="quizNodeId"
-        class="interact-dock__field"
-        @change="focusBuilderDiagramNode(quizNodeId, step)"
-      >
-        <option
-          v-for="node in nodes"
-          :key="node.id"
-          :value="node.id"
-        >
-          {{ node.text }}
-        </option>
-      </select>
+        :options="nodeOptions"
+        @change="focusBuilderDiagramNode($event, step)"
+      />
       <label class="interact-dock__label">
         <I18nText k="training.builder.interactQuizPrompt" />
         <input
