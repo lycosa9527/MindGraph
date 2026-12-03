@@ -7,7 +7,9 @@ Proprietary License
 
 from __future__ import annotations
 
+import asyncio
 import logging
+from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import NamedTuple, Optional
 
@@ -17,12 +19,16 @@ from models.domain.auth import User
 from models.domain.mindmate_seminar import MindmateSeminarSession
 from services.auth.expert_school_binding import bound_org_ids_for_user
 from services.features.mindmate_seminar.config import (
+    MINDMATE_COLLAB_DIFY_STREAM_TTL_SEC,
     MINDMATE_COLLAB_MAX_CHAT_CONTENT_CHARS,
     MINDMATE_COLLAB_MAX_LIVE_SECONDS,
 )
 from services.features.mindmate_seminar.cited_files import DEFAULT_CITED_FILE_QUERY
 from services.features.mindmate_seminar.dify_stream import schedule_assistant_reply
-from services.features.mindmate_seminar.dify_stream_control import acquire_dify_stream_lock
+from services.features.mindmate_seminar.dify_stream_control import (
+    acquire_dify_stream_lock,
+    release_dify_stream_lock,
+)
 from services.features.mindmate_seminar.group_members import user_observes_seminar
 from services.features.mindmate_seminar.manager_access import get_mindmate_seminar_manager
 from services.features.mindmate_seminar.mention import (
@@ -51,6 +57,34 @@ SEMINAR_MESSAGE_KIND_CHAT = "chat"
 SEMINAR_MESSAGE_KIND_MINUTES = "minutes"
 SEMINAR_MINUTES_MARKER = "[[seminar-summary]]"
 _MESSAGE_KINDS = frozenset({SEMINAR_MESSAGE_KIND_CHAT, SEMINAR_MESSAGE_KIND_MINUTES})
+_PENDING_LOCK_WAIT_SECONDS = 0.2
+_PENDING_LOCK_ATTEMPTS = max(1, int(MINDMATE_COLLAB_DIFY_STREAM_TTL_SEC / _PENDING_LOCK_WAIT_SECONDS))
+
+
+@dataclass(frozen=True)
+class _PendingMindmateTurn:
+    """One @MindMate line waiting for the current room reply to finish."""
+
+    code: str
+    session_id: str
+    content: str
+    sender_user_id: int
+    aliases: tuple[str, ...]
+    speaker_name: Optional[str]
+
+
+_PENDING_TURN_CAP = 8
+
+
+class _PendingMindmateHolder:
+    """Waiting turns per room, in the order they were sent."""
+
+    def __init__(self) -> None:
+        self.turns: dict[str, list[_PendingMindmateTurn]] = {}
+        self.waiters: dict[str, asyncio.Task[None]] = {}
+
+
+_PENDING_MINDMATE = _PendingMindmateHolder()
 
 
 class SeminarMessageOutcome(NamedTuple):
@@ -128,24 +162,21 @@ async def _mention_aliases(session: MindmateSeminarSession) -> tuple[str, ...]:
     return mention_aliases_from_org(room_org)
 
 
-async def _start_mindmate(
+async def _launch_mindmate_turn(
     session: MindmateSeminarSession,
     content: str,
     sender_user_id: int,
     aliases: tuple[str, ...],
-    speaker_name: Optional[str] = None,
-) -> Optional[str]:
-    """Start the shared AI reply. Returns a warning code when the room is already answering."""
-    code = session.code
-    if not await acquire_dify_stream_lock(code):
-        return "mindmate_responding"
+    speaker_name: Optional[str],
+) -> None:
+    """Resolve Dify ids and start the room stream. Caller already holds the lock."""
     manager = get_mindmate_seminar_manager()
     conversation_id = await manager.resolve_dify_conversation_id(
-        code,
+        session.code,
         fallback=session.dify_conversation_id,
     )
     conversation_server = await manager.resolve_dify_conversation_server(
-        code,
+        session.code,
         fallback=session.dify_conversation_id,
     )
     file_ids = extract_seminar_message_file_ids(content)
@@ -160,7 +191,7 @@ async def _start_mindmate(
         len(question),
     )
     schedule_assistant_reply(
-        code=code,
+        code=session.code,
         session_id=session.id,
         org_id=session.organization_id,
         user_message=format_speaker_query(speaker_name, question),
@@ -168,6 +199,95 @@ async def _start_mindmate(
         conversation_id=conversation_id,
         conversation_server=conversation_server,
         file_ids=file_ids,
+    )
+
+
+async def _start_one_pending(norm: str) -> bool:
+    """Start the oldest waiting turn. False when the queue is empty or the wait expired."""
+    for _ in range(_PENDING_LOCK_ATTEMPTS):
+        queue = _PENDING_MINDMATE.turns.get(norm)
+        if not queue:
+            return False
+        turn = queue[0]
+        if not await acquire_dify_stream_lock(turn.code):
+            await asyncio.sleep(_PENDING_LOCK_WAIT_SECONDS)
+            continue
+        queue = _PENDING_MINDMATE.turns.get(norm)
+        if not queue:
+            await release_dify_stream_lock(turn.code)
+            return False
+        taken = queue.pop(0)
+        if not queue:
+            _PENDING_MINDMATE.turns.pop(norm, None)
+        session = await get_mindmate_seminar_manager().load_session_by_id(taken.session_id)
+        if session is None:
+            await release_dify_stream_lock(taken.code)
+            continue
+        await _launch_mindmate_turn(
+            session,
+            taken.content,
+            taken.sender_user_id,
+            taken.aliases,
+            taken.speaker_name,
+        )
+        return True
+    logger.warning("[MindmateSeminar] pending @MindMate expired code=%s", norm)
+    leftover = _PENDING_MINDMATE.turns.pop(norm, [])
+    for item in leftover:
+        await broadcast_to_all(item.code, {"type": "error", "code": "mindmate_responding"})
+    return False
+
+
+async def _drain_pending_mindmate(norm: str) -> None:
+    """Start every queued @MindMate, in send order, after the room lock frees."""
+    try:
+        started = True
+        while started:
+            started = await _start_one_pending(norm)
+    finally:
+        waiter = asyncio.current_task()
+        if _PENDING_MINDMATE.waiters.get(norm) is waiter:
+            _PENDING_MINDMATE.waiters.pop(norm, None)
+
+
+def _queue_mindmate_turn(turn: _PendingMindmateTurn) -> None:
+    """Keep each waiting @MindMate for this room, in send order, and ensure a waiter is running."""
+    norm = normalize_collab_code(turn.code)
+    queue = _PENDING_MINDMATE.turns.setdefault(norm, [])
+    queue.append(turn)
+    overflow = len(queue) - _PENDING_TURN_CAP
+    if overflow > 0:
+        del queue[:overflow]
+    waiter = _PENDING_MINDMATE.waiters.get(norm)
+    if waiter is None or waiter.done():
+        _PENDING_MINDMATE.waiters[norm] = asyncio.create_task(
+            _drain_pending_mindmate(norm),
+            name=f"mindmate-seminar-pending:{norm}",
+        )
+
+
+async def _start_mindmate(
+    session: MindmateSeminarSession,
+    content: str,
+    sender_user_id: int,
+    aliases: tuple[str, ...],
+    speaker_name: Optional[str] = None,
+) -> Optional[str]:
+    """Start the shared AI reply. A busy room queues this turn instead of dropping it."""
+    code = session.code
+    if await acquire_dify_stream_lock(code):
+        await _launch_mindmate_turn(session, content, sender_user_id, aliases, speaker_name)
+        return None
+    logger.info("[MindmateSeminar] queue @MindMate session=%s code=%s", session.id, code)
+    _queue_mindmate_turn(
+        _PendingMindmateTurn(
+            code=code,
+            session_id=session.id,
+            content=content,
+            sender_user_id=sender_user_id,
+            aliases=aliases,
+            speaker_name=speaker_name,
+        )
     )
     return None
 

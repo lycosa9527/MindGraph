@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Awaitable
 from contextlib import ExitStack
 from datetime import UTC, datetime, timedelta
 from unittest.mock import AsyncMock, MagicMock, patch
@@ -136,6 +137,108 @@ async def test_send_seminar_message_starts_mindmate_for_a_member_mention() -> No
     assert called is not None
     assert called.args[2] == 4
     assert called.args[4] == "林芳"
+
+
+@pytest.mark.asyncio
+async def test_send_seminar_message_queues_mindmate_when_the_room_is_answering() -> None:
+    """@MindMate while a reply is in flight is kept and started when the lock frees."""
+    session = _session()
+    manager = _manager(session)
+    schedule = MagicMock()
+    created = MagicMock()
+    with ExitStack() as stack:
+        enter_mindmate_send(stack, manager, schedule)
+        stack.enter_context(
+            patch(
+                "services.features.mindmate_seminar.seminar_message.acquire_dify_stream_lock",
+                AsyncMock(return_value=False),
+            )
+        )
+        stack.enter_context(
+            patch(
+                "services.features.mindmate_seminar.seminar_message.asyncio.create_task",
+                created,
+            )
+        )
+        outcome = await send_seminar_message(
+            session_id="sess-1",
+            user_id=4,
+            username="林芳",
+            content="@MindMate 帮我写教案",
+            to_mindmate=True,
+            kind="chat",
+        )
+    assert outcome.error is None
+    assert outcome.warning is None
+    schedule.assert_not_called()
+    created.assert_called_once()
+
+
+@pytest.mark.asyncio
+async def test_two_queued_mindmate_lines_both_start() -> None:
+    """A second @MindMate while the room is busy does not erase the first waiting line."""
+    session = _session()
+    manager = _manager(session)
+    manager.resolve_dify_conversation_id = AsyncMock(return_value=None)
+    manager.resolve_dify_conversation_server = AsyncMock(return_value=None)
+    schedule = MagicMock()
+    calls = {"n": 0}
+    coros: list[Awaitable[None]] = []
+
+    async def acquire(_code: str) -> bool:
+        calls["n"] += 1
+        return calls["n"] > 2
+
+    def capture_task(coro: Awaitable[None], *, name: str | None = None) -> MagicMock:
+        del name
+        coros.append(coro)
+        task = MagicMock()
+        task.done.return_value = False
+        return task
+
+    with ExitStack() as stack:
+        enter_mindmate_send(stack, manager, schedule)
+        stack.enter_context(
+            patch(
+                "services.features.mindmate_seminar.seminar_message.acquire_dify_stream_lock",
+                acquire,
+            )
+        )
+        stack.enter_context(
+            patch(
+                "services.features.mindmate_seminar.seminar_message.asyncio.sleep",
+                AsyncMock(),
+            )
+        )
+        stack.enter_context(
+            patch(
+                "services.features.mindmate_seminar.seminar_message.asyncio.create_task",
+                capture_task,
+            )
+        )
+        first = await send_seminar_message(
+            session_id="sess-1",
+            user_id=4,
+            username="刘",
+            content="什么是三角函数 @MindMate",
+            to_mindmate=True,
+            kind="chat",
+        )
+        second = await send_seminar_message(
+            session_id="sess-1",
+            user_id=4,
+            username="刘",
+            content="帮我出几道关于三角函数的题目 @MindMate",
+            to_mindmate=True,
+            kind="chat",
+        )
+        assert len(coros) == 1
+        await coros[0]
+    assert first.error is None
+    assert second.error is None
+    started = [call.kwargs["user_message"] for call in schedule.call_args_list]
+    assert any("什么是三角函数" in text for text in started)
+    assert any("帮我出几道关于三角函数的题目" in text for text in started)
 
 
 @pytest.mark.asyncio

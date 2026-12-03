@@ -2,6 +2,7 @@
  * Structured seminar cards stored inside collab message text.
  * The brief seed and a posted summary render as cards, not chat bubbles.
  */
+import { SEMINAR_MINUTES_QUOTES_LIMIT } from '@/utils/mindmateSeminarHighlights'
 
 export const SEMINAR_BRIEF_MARKER = '[[seminar-brief]]'
 export const SEMINAR_SUMMARY_MARKER = '[[seminar-summary]]'
@@ -267,7 +268,7 @@ export function parseSeminarSummaryCard(content: string): SeminarSummaryCardMode
     const open = asLines(parsed.open)
     const materials = asLines(parsed.materials)
     const tasks = asLines(parsed.tasks)
-    const quotes = asLines(parsed.quotes).slice(0, 3)
+    const quotes = asLines(parsed.quotes).slice(0, SEMINAR_MINUTES_QUOTES_LIMIT)
     const structured = Boolean(
       parsed.structured ||
       goals.length ||
@@ -318,7 +319,7 @@ export function seminarMinutesMessage(model: SeminarSummaryCardModel): string {
     open: model.open,
     materials: model.materials,
     tasks: model.tasks,
-    quotes: model.quotes.slice(0, 3),
+    quotes: model.quotes.slice(0, SEMINAR_MINUTES_QUOTES_LIMIT),
     author: model.author,
     structured: true,
   }
@@ -353,7 +354,10 @@ export function seminarSummaryPlainText(model: SeminarSummaryCardModel): string 
     sectionBlock('对照目标', goals),
     sectionBlock('共识', model.consensus),
     sectionBlock('分歧与未决', model.open),
-    sectionBlock('用到的材料', model.materials.filter((item) => !item.includes('[object Object]'))),
+    sectionBlock(
+      '用到的材料',
+      model.materials.filter((item) => !item.includes('[object Object]'))
+    ),
     sectionBlock('待办', model.tasks),
     sectionBlock('精华摘录', model.quotes),
     model.body.trim(),

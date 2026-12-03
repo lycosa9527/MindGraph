@@ -12,7 +12,11 @@ from models.domain.mindmate_seminar import MindmateSeminarSession
 from routers.api.helpers import check_endpoint_rate_limit, get_rate_limit_identifier
 from services.features.mindmate_seminar.background_files import load_folder_session
 from services.features.mindmate_seminar.group_members import user_observes_seminar
-from services.features.mindmate_seminar.minutes_draft import MinutesDraftInput, draft_seminar_minutes
+from services.features.mindmate_seminar.minutes_draft import (
+    MAX_MINUTES_QUOTES,
+    MinutesDraftInput,
+    draft_seminar_minutes,
+)
 from services.infrastructure.http.error_handler import LLMServiceError
 from services.infrastructure.http.llm_http_errors import raise_http_for_llm_error
 from services.utils.error_types import LLM_PIPELINE_ERRORS
@@ -39,7 +43,7 @@ class SeminarMinutesBody(BaseModel):
     speakers: str = Field(default="", max_length=2000)
     observers: str = Field(default="", max_length=2000)
     files: list[str] = Field(default_factory=list, max_length=30)
-    quotes: list[str] = Field(default_factory=list, max_length=3)
+    quotes: list[str] = Field(default_factory=list, max_length=MAX_MINUTES_QUOTES)
     transcript: str = Field(min_length=1, max_length=48_000)
 
     @field_validator("goals", "files", "quotes")

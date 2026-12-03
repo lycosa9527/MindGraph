@@ -19,6 +19,10 @@ export const seminarHighlights = ref<SeminarHighlight[]>([])
 
 let highlightsLoadToken = 0
 
+function invalidateHighlightLoads(): void {
+  highlightsLoadToken += 1
+}
+
 function highlightsStorageKey(sessionId: string): string {
   return `mindmate.seminar.highlights.${sessionId}`
 }
@@ -78,7 +82,10 @@ export async function loadSeminarHighlights(sessionId: string): Promise<void> {
     if (token !== highlightsLoadToken) {
       return
     }
-    seminarHighlights.value = mergeSeminarHighlights(remote, leftovers)
+    seminarHighlights.value = mergeSeminarHighlights(
+      mergeSeminarHighlights(remote, leftovers),
+      seminarHighlights.value
+    )
     let migrateOk = true
     const remoteKeys = new Set(remote.map(highlightDedupeKey))
     for (const item of leftovers) {
@@ -137,6 +144,7 @@ export async function addSeminarHighlight(
       messageId: entry.messageId,
       messageAt: entry.messageAt,
     })
+    invalidateHighlightLoads()
     upsertSeminarHighlight(saved)
     return saved
   } catch {
@@ -149,6 +157,7 @@ export async function removeSeminarHighlight(sessionId: string, id: string): Pro
   dropSeminarHighlight(id)
   try {
     await deleteSeminarHighlightApi(sessionId, id)
+    invalidateHighlightLoads()
   } catch {
     seminarHighlights.value = previous
   }

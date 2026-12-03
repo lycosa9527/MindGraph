@@ -23,6 +23,7 @@ import {
 } from '@/utils/mindmateSeminarCards'
 import { collabMessageRowKey } from '@/utils/mindmateSeminarDisplay'
 import type { SeminarGroupMember } from '@/utils/mindmateSeminarGroup'
+import { seminarHighlightQuotesForMinutes } from '@/utils/mindmateSeminarHighlights'
 import {
   type MinutesSource,
   type SeminarMinutesScope,
@@ -205,15 +206,7 @@ async function generate(): Promise<void> {
   abort = new AbortController()
   const people = minutesPeople(selected.value, props.members, roleLabel)
   const files = [...new Set(selected.value.flatMap((row) => mentionedFileNames(row.content)))]
-  const quotes = props.highlights
-    .filter((item) => {
-      if (item.messageId && selected.value.some((row) => row.messageId === item.messageId)) {
-        return true
-      }
-      return selected.value.some((row) => item.text && row.content.includes(item.text))
-    })
-    .map((item) => `${item.authorName}：${item.text}`)
-    .slice(0, 3)
+  const quotes = seminarHighlightQuotesForMinutes(props.highlights)
   const transcript = selected.value.map((row) => `${row.author}：${row.content}`).join('\n\n')
   const base = emptySeminarSummary(scopeLabel.value)
   base.topic = props.topic.trim()

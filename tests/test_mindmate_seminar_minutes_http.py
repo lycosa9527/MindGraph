@@ -48,12 +48,12 @@ def test_minutes_rejects_an_empty_body(client: TestClient) -> None:
 
 
 def test_minutes_rejects_too_many_quotes(client: TestClient) -> None:
-    """Highlights stay at the card limit of three lines."""
+    """Highlights stay at the minutes card limit."""
     response = client.post(
         "/api/mindmate/seminar/room-1/minutes",
         json={
             "transcript": "王雅萱：一句。",
-            "quotes": ["一", "二", "三", "四"],
+            "quotes": [str(index) for index in range(13)],
         },
     )
     assert response.status_code == 422

@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+> **A seminar can pin one selected sentence, and each exam question can be replaced on its own.**
+
+### Added
+
+- **选中一句加入精华** — Selecting a sentence in a seminar reply shows 「加入精华」. That sentence is saved by itself. The same reply can contribute several sentences, and the room is not limited to two 精华. The drawer lists each one.
+- **换这道** — The button appears only when the teacher asked for questions, in any subject, including 「出一组题目」 and 「出一些题目」. A numbered lesson or rubric does not get it, and 「我没让你出题」 does not count as asking. Each top-level question has its own button: 「题目一」 or 「第1题」, including a bold heading. When those headings are present, the inner `1.` `2.` `3.` stay inside that question and do not get a button. A paper that is only `1.` `2.` `3.` still has one button per item. The request rewrites only that question. Other replies are unchanged.
+
+### Changed
+
+- **Highlight migrations** — Seminar highlight revisions are `0178`, `0179`, and `0180`, and they still revise `0176`. Main's `0177` stays the minutes draft. Merging the two branches needs one Alembic merge revision from `0177` and `0180`.
+
+### Fixed
+
+- **Waiting @MindMate** — A call made while a reply is still running waits. Each waiting line is answered in order.
+
+### Tests
+
+- [`frontend/tests/seminarQuestionSwap.spec.ts`](frontend/tests/seminarQuestionSwap.spec.ts) covers which replies get 「换这道」, and keeps numbered steps inside 「题目一」.
+- [`tests/test_mindmate_seminar_highlights.py`](tests/test_mindmate_seminar_highlights.py) covers several excerpts saved from the same reply.
+- [`tests/test_seminar_message.py`](tests/test_seminar_message.py) covers two queued @MindMate lines both starting.
+
 ## [5.180.239] - 2026-12-02
 
 > **Download MP4 can save the film the player already exposed on more sites.**

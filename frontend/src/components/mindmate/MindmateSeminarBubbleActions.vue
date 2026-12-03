@@ -91,7 +91,7 @@ function onHighlight(): void {
     >
       <button
         type="button"
-        class="mm-bubble-actions__pin"
+        class="mm-bubble-actions__pin mm-seminar-highlight-pin"
         :class="{ 'is-set': highlightState !== 'none' }"
         :aria-label="t(highlightKey)"
         @click.stop="onHighlight"

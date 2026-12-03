@@ -6,6 +6,7 @@ import {
 } from '@/composables/mindmate/mindmateSeminarChrome'
 import {
   MAX_SEMINAR_HIGHLIGHT_TEXT,
+  formatSeminarHighlightQuote,
   highlightDedupeKey,
   mapSeminarHighlight,
   mergeSeminarHighlights,
@@ -72,11 +73,13 @@ describe('mapSeminarHighlight', () => {
         created_by_user_id: 9,
         created_by_name: '吴',
         message_at: '2026-11-11T13:30:00+00:00',
+        topic: '导入环节',
       })
     ).toMatchObject({
       createdByUserId: 9,
       createdByName: '吴',
       authorName: 'MindMate',
+      topic: '导入环节',
     })
   })
 })
@@ -90,6 +93,26 @@ describe('mergeSeminarHighlights', () => {
   it('does not duplicate the same message excerpt', () => {
     expect(highlightDedupeKey(own)).toBe('18|Keep this')
     expect(mergeSeminarHighlights([own], [{ ...own, id: 'hl-copy' }])).toEqual([own])
+  })
+
+  it('keeps a third excerpt from the same message', () => {
+    const first = { ...own, id: 'hl-first', text: '先改导入' }
+    const second = { ...own, id: 'hl-second', text: '板书要留白' }
+    const third = { ...own, id: 'hl-third', text: '例题留时间' }
+    const merged = mergeSeminarHighlights([first, second], [third])
+    expect(merged.map((item) => item.id)).toEqual(['hl-first', 'hl-second', 'hl-third'])
+  })
+})
+
+describe('formatSeminarHighlightQuote', () => {
+  it('stores speaker and topic with the excerpt', () => {
+    expect(
+      formatSeminarHighlightQuote({
+        authorName: '王雅萱',
+        topic: '导入环节',
+        text: '先改导入',
+      })
+    ).toBe('王雅萱 · 导入环节：先改导入')
   })
 })
 

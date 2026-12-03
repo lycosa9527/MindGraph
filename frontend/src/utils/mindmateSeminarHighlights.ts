@@ -6,6 +6,9 @@ import { apiRequestJson } from '@/utils/apiClient'
 /** Matches the seminar chat cap so a teaching-design reply is not cut mid-sentence. */
 export const MAX_SEMINAR_HIGHLIGHT_TEXT = 65536
 
+/** How many 精华 lines minutes may carry into the draft card. */
+export const SEMINAR_MINUTES_QUOTES_LIMIT = 12
+
 /** Earlier pins were stored only up to this many characters. */
 const TRUNCATED_HIGHLIGHT_CHARS = 16000
 
@@ -40,10 +43,80 @@ export function resolveSeminarHighlightBodyText(
   return snapshot
 }
 
+/**
+ * Keep a mouse selection only when both ends sit inside the bubble.
+ * Clicking the pin button collapses the live Selection, so callers snapshot first.
+ */
+export function seminarSelectionInRoot(
+  selectedText: string,
+  root: { contains: (node: Node) => boolean } | null,
+  anchor: Node | null,
+  focus: Node | null
+): string {
+  const text = selectedText.trim()
+  if (!text || !root || !anchor || !root.contains(anchor)) {
+    return ''
+  }
+  if (focus && !root.contains(focus)) {
+    return ''
+  }
+  return text.slice(0, MAX_SEMINAR_HIGHLIGHT_TEXT)
+}
+
+export function seminarBubbleSelectionText(root: HTMLElement | null): string {
+  if (typeof window === 'undefined') {
+    return ''
+  }
+  const sel = window.getSelection()
+  return seminarSelectionInRoot(
+    sel?.toString() || '',
+    root,
+    sel?.anchorNode ?? null,
+    sel?.focusNode ?? null
+  )
+}
+
+export function formatSeminarHighlightQuote(
+  item: Pick<SeminarHighlight, 'authorName' | 'text' | 'topic'>
+): string {
+  const name = item.authorName.trim()
+  const topic = (item.topic || '').trim()
+  const text = item.text.trim()
+  if (!text) {
+    return ''
+  }
+  if (name && topic) {
+    return `${name} · ${topic}：${text}`
+  }
+  if (name) {
+    return `${name}：${text}`
+  }
+  return text
+}
+
+export function seminarHighlightQuotesForMinutes(
+  highlights: Array<Pick<SeminarHighlight, 'authorName' | 'text' | 'topic'>>,
+  limit = SEMINAR_MINUTES_QUOTES_LIMIT
+): string[] {
+  const quotes: string[] = []
+  for (const item of highlights) {
+    const line = formatSeminarHighlightQuote(item)
+    if (!line) {
+      continue
+    }
+    quotes.push(line)
+    if (quotes.length >= limit) {
+      break
+    }
+  }
+  return quotes
+}
+
 export interface SeminarHighlight {
   id: string
   text: string
   authorName: string
+  topic?: string
   messageId: number | null
   createdAt: string
   createdByUserId?: number | null
@@ -55,6 +128,7 @@ export interface SeminarHighlightRaw {
   id: string
   text: string
   author_name: string
+  topic?: string | null
   message_id: number | null
   created_at: string
   created_by_user_id?: number | null
@@ -67,6 +141,7 @@ export function mapSeminarHighlight(raw: SeminarHighlightRaw): SeminarHighlight 
     id: raw.id,
     text: raw.text,
     authorName: raw.author_name,
+    topic: raw.topic || '',
     messageId: typeof raw.message_id === 'number' ? raw.message_id : null,
     createdAt: raw.created_at,
     createdByUserId: typeof raw.created_by_user_id === 'number' ? raw.created_by_user_id : null,

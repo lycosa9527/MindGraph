@@ -61,6 +61,7 @@ def test_highlight_payload_exposes_creator() -> None:
         created_by_name="Ada",
         author_name="MindMate",
         text="Keep this",
+        topic="导入环节",
         message_id=18,
         message_at=created,
         created_at=created,
@@ -69,6 +70,7 @@ def test_highlight_payload_exposes_creator() -> None:
     assert payload["created_by_user_id"] == 4
     assert payload["author_name"] == "MindMate"
     assert payload["message_id"] == 18
+    assert payload["topic"] == "导入环节"
 
 
 @pytest.mark.asyncio
@@ -93,6 +95,9 @@ async def test_create_seminar_highlight_broadcasts_to_the_room() -> None:
     db.add = MagicMock()
     db.flush = AsyncMock()
     db.commit = AsyncMock()
+    found = MagicMock()
+    found.scalar_one_or_none.return_value = None
+    db.execute = AsyncMock(return_value=found)
     with (
         patch(
             "services.features.mindmate_seminar.highlights.user_observes_seminar",
@@ -127,6 +132,54 @@ async def test_create_seminar_highlight_broadcasts_to_the_room() -> None:
     assert frame["type"] == "seminar_highlight"
     assert frame["action"] == "set"
     assert frame["highlight"]["text"] == "Keep this line"
+
+
+@pytest.mark.asyncio
+async def test_create_keeps_many_excerpts_from_the_same_message() -> None:
+    """A teacher can pin any number of sentences from one bubble."""
+    session = _session()
+    session.brief_topic = "导入环节"
+    db = MagicMock()
+    db.scalar = AsyncMock(return_value=0)
+    db.add = MagicMock()
+    db.flush = AsyncMock()
+    db.commit = AsyncMock()
+    found = MagicMock()
+    found.scalar_one_or_none.return_value = None
+    db.execute = AsyncMock(return_value=found)
+    with (
+        patch(
+            "services.features.mindmate_seminar.highlights.user_observes_seminar",
+            AsyncMock(return_value=False),
+        ),
+        patch(
+            "services.features.mindmate_seminar.highlights.system_rls_session",
+            return_value=_rls(db),
+        ),
+        patch(
+            "services.features.mindmate_seminar.highlights.broadcast_to_all",
+            AsyncMock(),
+        ),
+    ):
+        texts = ("先改导入", "板书要留白", "例题留时间")
+        payloads = [
+            await create_seminar_highlight(
+                session,
+                _user(),
+                SeminarHighlightDraft(
+                    text=text,
+                    author_name="王雅萱",
+                    created_by_name="Ada",
+                    message_id=18,
+                    message_at=datetime(2026, 11, 11, tzinfo=UTC),
+                ),
+            )
+            for text in texts
+        ]
+    assert [item["text"] for item in payloads] == list(texts)
+    assert len({item["id"] for item in payloads}) == 3
+    assert {item["topic"] for item in payloads} == {"导入环节"}
+    assert db.add.call_count == 3
 
 
 @pytest.mark.asyncio

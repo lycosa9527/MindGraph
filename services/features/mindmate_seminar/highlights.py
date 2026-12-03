@@ -27,6 +27,7 @@ from utils.db.session_open import system_rls_session
 MAX_HIGHLIGHTS = 200
 MAX_HIGHLIGHT_TEXT = 65536
 MAX_NAME = 80
+MAX_TOPIC = 200
 
 
 @dataclass(frozen=True)
@@ -59,6 +60,7 @@ def highlight_payload(row: MindmateSeminarHighlight) -> dict[str, object]:
         "id": row.id,
         "text": row.text,
         "author_name": row.author_name,
+        "topic": row.topic or "",
         "message_id": row.message_id,
         "created_at": row.created_at.isoformat(),
         "created_by_user_id": row.created_by_user_id,
@@ -73,6 +75,12 @@ def _clip_name(raw: str) -> str:
 
 def _clip_text(raw: str) -> str:
     return raw.strip()[:MAX_HIGHLIGHT_TEXT]
+
+
+def _clip_topic(raw: object) -> str:
+    if not isinstance(raw, str):
+        return ""
+    return raw.strip()[:MAX_TOPIC]
 
 
 async def user_may_delete_highlight(
@@ -117,6 +125,7 @@ async def create_seminar_highlight(
         created_by_name=_clip_name(draft.created_by_name or user.name or ""),
         author_name=_clip_name(draft.author_name) or _clip_name(user.name or ""),
         text=text,
+        topic=_clip_topic(session.brief_topic),
         message_id=message_id,
         message_at=draft.message_at,
         created_at=datetime.now(UTC),
@@ -127,17 +136,21 @@ async def create_seminar_highlight(
         )
         if int(count or 0) >= MAX_HIGHLIGHTS:
             raise ValueError("highlight_limit")
-        db.add(row)
-        try:
-            await db.flush()
-            payload = highlight_payload(row)
-            await db.commit()
-        except IntegrityError:
-            await db.rollback()
-            existing = await _existing_message_highlight(db, session.id, int(user.id), message_id)
-            if existing is None:
-                raise ValueError("duplicate") from None
+        existing = await _existing_excerpt(db, session.id, int(user.id), message_id, text)
+        if existing is not None:
             payload = highlight_payload(existing)
+        else:
+            db.add(row)
+            try:
+                await db.flush()
+                payload = highlight_payload(row)
+                await db.commit()
+            except IntegrityError:
+                await db.rollback()
+                raced = await _existing_excerpt(db, session.id, int(user.id), message_id, text)
+                if raced is None:
+                    raise ValueError("duplicate") from None
+                payload = highlight_payload(raced)
     await broadcast_to_all(
         session.code,
         {
@@ -151,19 +164,19 @@ async def create_seminar_highlight(
     return payload
 
 
-async def _existing_message_highlight(
+async def _existing_excerpt(
     db: AsyncSession,
     session_id: str,
     user_id: int,
     message_id: Optional[int],
+    text: str,
 ) -> Optional[MindmateSeminarHighlight]:
-    if message_id is None:
-        return None
     result = await db.execute(
         select(MindmateSeminarHighlight).where(
             MindmateSeminarHighlight.session_id == session_id,
-            MindmateSeminarHighlight.message_id == message_id,
             MindmateSeminarHighlight.created_by_user_id == user_id,
+            MindmateSeminarHighlight.message_id == message_id,
+            MindmateSeminarHighlight.text == text,
         )
     )
     return result.scalar_one_or_none()

@@ -14,6 +14,7 @@ import {
   parseSeminarSummaryCard,
 } from '@/utils/mindmateSeminarCards'
 import type { SeminarGroupMember } from '@/utils/mindmateSeminarGroup'
+import { SEMINAR_MINUTES_QUOTES_LIMIT } from '@/utils/mindmateSeminarHighlights'
 
 const FILE_TOKEN = /\[\[sf:[0-9a-fA-F-]{36}\|([^\]]*)\]\]/g
 
@@ -244,7 +245,7 @@ export function parseMinutesDraft(raw: string): Partial<SeminarSummaryCardModel>
       open: minutesLines(minutesFieldText(parsed.open)),
       materials: minutesLines(minutesFieldText(parsed.materials)),
       tasks: minutesLines(minutesFieldText(parsed.tasks)),
-      quotes: minutesLines(minutesFieldText(parsed.quotes)).slice(0, 3),
+      quotes: minutesLines(minutesFieldText(parsed.quotes)).slice(0, SEMINAR_MINUTES_QUOTES_LIMIT),
     }
   } catch {
     return null
@@ -313,7 +314,7 @@ export async function requestSeminarMinutesDraft(
         speakers: body.speakers.trim().slice(0, 2000),
         observers: body.observers.trim().slice(0, 2000),
         files: clipLines(body.files, 30, 180),
-        quotes: clipLines(body.quotes, 3, 400),
+        quotes: clipLines(body.quotes, SEMINAR_MINUTES_QUOTES_LIMIT, 400),
         transcript: body.transcript.trim().slice(-SEMINAR_MINUTES_TRANSCRIPT_LIMIT),
       }),
       signal,

@@ -397,6 +397,7 @@ declare module 'vue' {
     MindmateSeminarMessageRow: typeof import('./components/mindmate/MindmateSeminarMessageRow.vue')['default']
     MindmateSeminarMessageStamp: typeof import('./components/mindmate/MindmateSeminarMessageStamp.vue')['default']
     MindmateSeminarPanel: typeof import('./components/mindmate/MindmateSeminarPanel.vue')['default']
+    MindmateSeminarQuestionList: typeof import('./components/mindmate/MindmateSeminarQuestionList.vue')['default']
     MindmateSeminarRoleIcon: typeof import('./components/mindmate/MindmateSeminarRoleIcon.vue')['default']
     MindmateSeminarRoleSelect: typeof import('./components/mindmate/MindmateSeminarRoleSelect.vue')['default']
     MindmateSeminarRoom: typeof import('./components/mindmate/MindmateSeminarRoom.vue')['default']
