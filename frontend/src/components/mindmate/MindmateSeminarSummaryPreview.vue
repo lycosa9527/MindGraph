@@ -11,6 +11,7 @@ import {
   type SeminarMinutesGoalStatus,
   type SeminarSummaryCardModel,
 } from '@/utils/mindmateSeminarCards'
+import { SEMINAR_MINUTES_QUOTES_LIMIT } from '@/utils/mindmateSeminarHighlights'
 
 const props = defineProps<{
   model: SeminarSummaryCardModel
@@ -70,7 +71,7 @@ function onLines(
     .split('\n')
     .map((line) => line.trim())
     .filter(Boolean)
-  const capped = key === 'quotes' ? items.slice(0, 3) : items
+  const capped = key === 'quotes' ? items.slice(0, SEMINAR_MINUTES_QUOTES_LIMIT) : items
   patch({ [key]: capped })
 }
 

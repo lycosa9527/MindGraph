@@ -6,6 +6,7 @@ import asyncio
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
+from fastapi import HTTPException
 
 from clients.dify import DifyFile
 from services.dify.org_mindmate_client import MindmateDifyStream
@@ -537,6 +538,59 @@ async def test_error_frame_is_preceded_by_the_held_tail() -> None:
     assert [msg["type"] for msg in room_frames] == ["ai_message_chunk", "ai_message_chunk", "error"]
     assert [msg["content"] for msg in room_frames[:2]] == ["课", "例"]
     assert room_frames[2]["code"] == "dify_error"
+
+
+@pytest.mark.asyncio
+async def test_stream_http_error_notifies_and_releases_the_lock() -> None:
+    """A Dify HTTP failure tells the room and frees the stream lock."""
+    broadcasts: list[dict] = []
+
+    async def _capture(_code: str, message: dict) -> None:
+        broadcasts.append(message)
+
+    release_lock = AsyncMock()
+    with (
+        patch(
+            "services.features.mindmate_seminar.dify_stream.resolve_mindmate_dify_stream_short_lived",
+            AsyncMock(side_effect=HTTPException(status_code=503, detail="AI service not configured")),
+        ),
+        patch(
+            "services.features.mindmate_seminar.dify_stream.is_dify_stream_aborted",
+            AsyncMock(return_value=False),
+        ),
+        patch(
+            "services.features.mindmate_seminar.dify_stream.broadcast_to_all",
+            side_effect=_capture,
+        ),
+        patch(
+            "services.features.mindmate_seminar.dify_stream.release_dify_stream_lock",
+            release_lock,
+        ),
+        patch(
+            "services.features.mindmate_seminar.dify_stream.clear_dify_stream_abort",
+            AsyncMock(),
+        ),
+        patch(
+            "services.features.mindmate_seminar.dify_stream.clear_dify_stream_task",
+            MagicMock(),
+        ),
+        patch(
+            "services.features.mindmate_seminar.dify_stream.get_mindmate_seminar_manager",
+        ),
+    ):
+        await stream_assistant_reply(
+            code="ABC-DEF",
+            session_id="sess-1",
+            org_id=1,
+            user_message="Hello",
+            sender_user_id=7,
+            conversation_id="conv-9",
+        )
+
+    errors = [msg for msg in broadcasts if msg.get("type") == "error"]
+    assert len(errors) == 1
+    assert errors[0]["code"] == "dify_error"
+    release_lock.assert_awaited()
 
 
 @pytest.mark.asyncio

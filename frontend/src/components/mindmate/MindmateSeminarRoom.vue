@@ -972,6 +972,14 @@ function handleRegenerate(prompt: string | undefined): void {
   sendSeminarMessage(text, { toMindmate: true })
 }
 
+function handleReplaceQuestion(prompt: string): void {
+  const text = prompt.trim()
+  if (!text || !canSend.value || joining.value || isSpectator.value) {
+    return
+  }
+  sendSeminarMessage(ensureMindmateMention(text, mindmateAgentName.value), { toMindmate: true })
+}
+
 function handleFeedback(key: string, clicked: 'like' | 'dislike'): void {
   const next = nextCollabFeedback(feedbackByKey.value[key], clicked)
   feedbackByKey.value = { ...feedbackByKey.value, [key]: next }
@@ -1370,6 +1378,7 @@ watch(seminarHighlightNotices, () => {
                 :show-time="row.showTime"
                 @save-brief="saveBriefCard"
                 @regenerate="handleRegenerate(row.userPrompt)"
+                @replace-question="handleReplaceQuestion"
                 @share="shareTranscript"
                 @feedback="handleFeedback(row.key, $event)"
                 @reply="quoteReply"

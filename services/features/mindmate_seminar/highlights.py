@@ -28,6 +28,7 @@ MAX_HIGHLIGHTS = 200
 # A teaching-design reply is one message. Keep the whole reply, not a chat-line excerpt.
 MAX_HIGHLIGHT_TEXT = 400_000
 MAX_NAME = 80
+MAX_TOPIC = 200
 # Pins saved while the cap was lower end on one of these lengths.
 _CUT_HIGHLIGHT_CAPS = (16000, 65536)
 
@@ -62,6 +63,7 @@ def highlight_payload(row: MindmateSeminarHighlight) -> dict[str, object]:
         "id": row.id,
         "text": row.text,
         "author_name": row.author_name,
+        "topic": row.topic or "",
         "message_id": row.message_id,
         "created_at": row.created_at.isoformat(),
         "created_by_user_id": row.created_by_user_id,
@@ -76,6 +78,12 @@ def _clip_name(raw: str) -> str:
 
 def _clip_text(raw: str) -> str:
     return raw.strip()[:MAX_HIGHLIGHT_TEXT]
+
+
+def _clip_topic(raw: object) -> str:
+    if not isinstance(raw, str):
+        return ""
+    return raw.strip()[:MAX_TOPIC]
 
 
 def _compact_highlight(raw: str) -> str:
@@ -135,6 +143,7 @@ async def create_seminar_highlight(
         created_by_name=_clip_name(draft.created_by_name or user.name or ""),
         author_name=_clip_name(draft.author_name) or _clip_name(user.name or ""),
         text=text,
+        topic=_clip_topic(session.brief_topic),
         message_id=message_id,
         message_at=draft.message_at,
         created_at=datetime.now(UTC),
@@ -145,14 +154,32 @@ async def create_seminar_highlight(
         )
         if int(count or 0) >= MAX_HIGHLIGHTS:
             raise ValueError("highlight_limit")
-        db.add(row)
-        try:
-            await db.flush()
-            payload = highlight_payload(row)
-            await db.commit()
-        except IntegrityError:
-            await db.rollback()
-            payload = await _keep_or_extend_highlight(db, session.id, int(user.id), message_id, text)
+        topic = row.topic
+        pins = await _pins_on_message(db, session.id, int(user.id), message_id)
+        exact = next((item for item in pins if item.text == text), None)
+        if exact is not None:
+            payload = highlight_payload(exact)
+        else:
+            cut = next((item for item in pins if extends_cut_highlight(item.text, text)), None)
+            if cut is not None:
+                cut.text = text
+                if topic and not (cut.topic or "").strip():
+                    cut.topic = topic
+                await db.commit()
+                payload = highlight_payload(cut)
+            else:
+                db.add(row)
+                try:
+                    await db.flush()
+                    payload = highlight_payload(row)
+                    await db.commit()
+                except IntegrityError:
+                    await db.rollback()
+                    raced_pins = await _pins_on_message(db, session.id, int(user.id), message_id)
+                    raced = next((item for item in raced_pins if item.text == text), None)
+                    if raced is None:
+                        raise ValueError("duplicate") from None
+                    payload = highlight_payload(raced)
     await broadcast_to_all(
         session.code,
         {
@@ -166,39 +193,21 @@ async def create_seminar_highlight(
     return payload
 
 
-async def _keep_or_extend_highlight(
+async def _pins_on_message(
     db: AsyncSession,
     session_id: str,
     user_id: int,
     message_id: Optional[int],
-    text: str,
-) -> dict[str, object]:
-    """Return the pin already stored for this message, lengthening a cut reply."""
-    existing = await _existing_message_highlight(db, session_id, user_id, message_id)
-    if existing is None:
-        raise ValueError("duplicate") from None
-    if extends_cut_highlight(existing.text, text):
-        existing.text = text
-        await db.commit()
-    return highlight_payload(existing)
-
-
-async def _existing_message_highlight(
-    db: AsyncSession,
-    session_id: str,
-    user_id: int,
-    message_id: Optional[int],
-) -> Optional[MindmateSeminarHighlight]:
-    if message_id is None:
-        return None
+) -> list[MindmateSeminarHighlight]:
+    """Every excerpt this person already saved on one seminar message."""
     result = await db.execute(
         select(MindmateSeminarHighlight).where(
             MindmateSeminarHighlight.session_id == session_id,
-            MindmateSeminarHighlight.message_id == message_id,
             MindmateSeminarHighlight.created_by_user_id == user_id,
+            MindmateSeminarHighlight.message_id == message_id,
         )
     )
-    return result.scalar_one_or_none()
+    return list(result.scalars().all())
 
 
 async def delete_seminar_highlight(

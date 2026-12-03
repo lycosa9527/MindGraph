@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.254] - 2026-12-09
+
+> **A seminar can pin one selected sentence, and each exam question can be replaced on its own.**
+
+### Added
+
+- **选中一句加入精华** — Selecting a sentence in a seminar reply shows 「加入精华」. That sentence is saved by itself. The same reply can contribute several sentences. The drawer lists each one with who said it and the topic.
+- **换这道** — The button appears only when the teacher asked for questions, in any subject, including 「出一组题目」 and 「出一些题目」. A numbered lesson or rubric does not get it, and 「我没让你出题」 does not count as asking. Each top-level question has its own button: 「题目一」 or 「第1题」, including a bold heading. When those headings are present, the inner `1.` `2.` `3.` stay inside that question and do not get a button. A paper that is only `1.` `2.` `3.` still has one button per item. The request rewrites only that question. Other replies are unchanged.
+
+### Changed
+
+- **Minutes quotes** — A minutes draft can carry 12 highlight lines, with the speaker and the topic, instead of 3.
+- **Waiting @MindMate** — A call made while a reply is still running waits. Each waiting line is answered in order. A line that does not fit in the waiting list is told the room is still answering.
+
+### Fixed
+
+- **Cut highlights** — A reply that was stored only up to the old length cap is lengthened when the full reply is pinned again. A short selected sentence stays as its own excerpt.
+
+### Tests
+
+- [`frontend/tests/seminarQuestionSwap.spec.ts`](frontend/tests/seminarQuestionSwap.spec.ts) covers which replies get 「换这道」, and keeps numbered steps inside 「题目一」.
+- [`tests/test_mindmate_seminar_highlights.py`](tests/test_mindmate_seminar_highlights.py) covers several excerpts from one reply, and a reply that was cut at the old cap.
+- [`tests/test_seminar_message.py`](tests/test_seminar_message.py) covers two queued @MindMate lines both starting.
+
 ## [5.180.253] - 2026-12-09
 
 > **A course stays a draft until the author publishes it. Classes, glasses, and the avatar menu play that copy, and the same course can leave as a SCORM 1.2 package.**
@@ -299,7 +323,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - New frontend specs cover slide keys, slide objects (pictures, shapes, tables, cell shading, the line shape, format painter), rotation, animation triggers, element animations, voiceover sync, subtitles, transitions, slide layouts, slide styles, text formatting, the text box frame, find and replace, undo history, mark keys, and arrange.
 - [`tests/test_training_course_routes.py`](tests/test_training_course_routes.py) and [`tests/test_training_slide_style.py`](tests/test_training_slide_style.py) cover saved node animations, layouts, and backgrounds.
-
 ## [5.180.239] - 2026-12-02
 
 > **Download MP4 can save the film the player already exposed on more sites.**

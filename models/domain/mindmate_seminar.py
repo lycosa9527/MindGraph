@@ -24,7 +24,6 @@ from sqlalchemy import (
     false,
     true,
 )
-from sqlalchemy.sql import text as sa_text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from models.domain.auth import Base
@@ -194,21 +193,12 @@ class MindmateSeminarHighlight(Base):
     created_by_name: Mapped[str] = mapped_column(String(80), nullable=False, default="")
     author_name: Mapped[str] = mapped_column(String(80), nullable=False)
     text: Mapped[str] = mapped_column(Text, nullable=False)
+    topic: Mapped[str] = mapped_column(String(200), nullable=False, default="")
     message_id: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     message_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
-    __table_args__ = (
-        Index("ix_mindmate_seminar_highlights_session_created", "session_id", "created_at"),
-        Index(
-            "uq_mm_seminar_highlight_message_creator",
-            "session_id",
-            "message_id",
-            "created_by_user_id",
-            unique=True,
-            postgresql_where=sa_text("message_id IS NOT NULL"),
-        ),
-    )
+    __table_args__ = (Index("ix_mindmate_seminar_highlights_session_created", "session_id", "created_at"),)
 
 
 class MindmateSeminarMinutesDraft(Base):

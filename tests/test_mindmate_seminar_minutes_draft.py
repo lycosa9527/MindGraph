@@ -60,6 +60,8 @@ def test_prompt_keeps_the_transcript_and_asks_for_json() -> None:
     assert "先改导入" in prompt
     assert "框架.pdf" in prompt
     assert "这节课的导入太长" in prompt
+    assert "已标精华" in prompt
+    assert "王雅萱：先改导入" in prompt
 
 
 def test_prompt_keeps_the_end_of_a_long_transcript() -> None:

@@ -332,6 +332,14 @@ export function useMindmateSeminar(
       suppressReconnect.value = true
       connectionStatus.value = 'failed'
     }
+    if (
+      errorCode === 'dify_error' ||
+      errorCode === 'dify_main_unavailable' ||
+      errorCode === 'dify_backup_unavailable' ||
+      errorCode === 'mindmate_responding'
+    ) {
+      clearStreamingAssistant()
+    }
   }
 
   function notifyDisconnect(closeCode: number, reason: string): void {

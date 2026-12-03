@@ -13,6 +13,8 @@ import logging
 import time
 from typing import Any, Optional
 
+from fastapi import HTTPException
+
 from clients.dify_http_errors import (
     dify_stream_chunk_is_upstream_outage,
     mindmate_turn_on_backup,
@@ -57,6 +59,13 @@ logger = logging.getLogger(__name__)
 
 # How often to wake while Dify is silent when paints are not batched.
 _QUIET_UPSTREAM_WAIT_SECONDS = 15.0
+
+
+def _client_http_message(detail: object) -> str:
+    """A string the seminar room can show. Other detail shapes stay on the server log."""
+    if isinstance(detail, str) and detail.strip():
+        return detail.strip()[:500]
+    return "AI response failed"
 
 
 def _answer_with_teaching_flag(parts: list[str], teaching_flagged: bool) -> str:
@@ -172,16 +181,9 @@ async def stream_assistant_reply(
     mgr = get_mindmate_seminar_manager()
     dify_user = mindmate_seminar_dify_user_id(org_id, session_id)
     library_conversation = (conversation_id or "").strip() or None
-    await _remember_seminar_library_owner(
-        org_id=org_id,
-        session_id=session_id,
-        sender_user_id=sender_user_id,
-        conversation_id=library_conversation,
-    )
     full_answer: list[str] = []
     teaching_flagged = False
-    cached_org = await org_cache.get_by_id(org_id) if org_id is not None else None
-    thinking_gate = MindmateThinkingGate(organization_shows_chain_of_thought(cached_org))
+    thinking_gate = MindmateThinkingGate(False)
     aborted = False
     outcome = "ok"
     coalescer = SeminarStreamCoalescer(
@@ -193,6 +195,23 @@ async def stream_assistant_reply(
         await _broadcast_answer_delta(code, sender_user_id, coalescer.flush())
 
     try:
+        await _remember_seminar_library_owner(
+            org_id=org_id,
+            session_id=session_id,
+            sender_user_id=sender_user_id,
+            conversation_id=library_conversation,
+        )
+        cached_org = None
+        if org_id is not None:
+            try:
+                cached_org = await org_cache.get_by_id(org_id)
+            except DATABASE_ERRORS as exc:
+                logger.warning(
+                    "[MindmateSeminarDify] org lookup failed org_id=%s: %s",
+                    org_id,
+                    exc,
+                )
+        thinking_gate = MindmateThinkingGate(organization_shows_chain_of_thought(cached_org))
         logger.info("[MindmateSeminarDify] stream started code=%s session=%s", code, session_id)
         await broadcast_to_all(
             code,
@@ -361,6 +380,14 @@ async def stream_assistant_reply(
         message_id, prev_id = await _store_partial_assistant(session_id, partial, code)
         await _broadcast_aborted_end(code, partial, message_id, prev_id)
         raise
+    except HTTPException as exc:
+        outcome = "failed"
+        logger.warning("[MindmateSeminarDify] stream http error code=%s: %s", code, exc.detail)
+        await _flush_held()
+        await broadcast_to_all(
+            code,
+            {"type": "error", "code": "dify_error", "message": _client_http_message(exc.detail)},
+        )
     except (OSError, RuntimeError, ValueError, TypeError, KeyError) as exc:
         outcome = "failed"
         logger.warning("[MindmateSeminarDify] stream failed code=%s: %s", code, exc)
