@@ -10,16 +10,18 @@ import {
   applyBlankSlide,
   applyModalKey,
   applyPageKey,
+  placeTrainingDiagram,
 } from '@/composables/training/trainingBuilderSteps'
+import { applySlideLayout } from '@/composables/training/trainingSlideLayout'
 import {
   type TrainingPageKey,
   trainingModuleKey,
   visibleTrainingModules,
 } from '@/config/trainingPages'
+import { layoutShowsDiagram } from '@/config/trainingSlideLayouts'
 import { trainingModalsForPage } from '@/config/trainingUiTargets'
 import { useFeatureFlagsStore } from '@/stores/featureFlags'
 import type { TrainingCourseStep } from '@/types/training'
-import { assignTrainingStepField } from '@/utils/trainingStepPatch'
 
 const BUILDER_DIAGRAM_TYPES = VALID_DIAGRAM_TYPES.filter((type) => type !== 'mind_map')
 
@@ -112,8 +114,8 @@ export function useBuilderSlideModule(stepSource: MaybeRefOrGetter<TrainingCours
       if (current.page_key === 'canvas' || current.type === 'canvas') applyBlankSlide(current)
       return
     }
-    applyPageKey(current, 'canvas')
-    assignTrainingStepField(current, 'diagram_type', value === 'mind_map' ? 'mindmap' : value)
+    if (!layoutShowsDiagram(current.layout)) applySlideLayout(current, 'title')
+    placeTrainingDiagram(current, value)
   }
 
   return {

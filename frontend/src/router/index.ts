@@ -164,7 +164,7 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/pages/TrainingBuilderPage.vue'),
     meta: {
       requiresAuth: true,
-      requiresTrainingLead: true,
+      requiresCourseAuthor: true,
       layout: 'main',
       ...pageTitle('training'),
     },
@@ -175,7 +175,7 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/pages/TrainingBuilderEditorPage.vue'),
     meta: {
       requiresAuth: true,
-      requiresTrainingLead: true,
+      requiresCourseAuthor: true,
       layout: 'main',
       ...pageTitle('training'),
     },
@@ -506,6 +506,13 @@ router.beforeEach(async (to, from) => {
       if (to.path.startsWith('/m/')) {
         return { path: '/m' }
       }
+      return { name: 'MindMate' }
+    }
+  }
+
+  if (to.meta.requiresCourseAuthor) {
+    await featureFlagsStore.fetchFlags()
+    if (!featureFlagsStore.getFeatureTraining() || !authStore.canAuthorCourses) {
       return { name: 'MindMate' }
     }
   }

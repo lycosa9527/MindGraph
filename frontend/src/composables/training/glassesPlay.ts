@@ -11,6 +11,8 @@ import {
 
 export type ClockPoint = { id: string; x: number; y: number }
 
+export type WindowPoint = { id: string; x: number; y: number }
+
 export type ShownLink = { id: string; source: string; target: string }
 
 /** Angle from the top of the circle, increasing clockwise on a screen. */
@@ -76,6 +78,52 @@ export function treeMapRevealPlan(nodes: readonly DiagramNode[]): {
     ]
   })
   return { opening, groups }
+}
+
+/**
+ * Column order from where the bubbles sit in the window.
+ * Null when the two topics are not apart, so the caller keeps the stored roles.
+ */
+export function doubleBubbleWindowOrder(
+  topics: readonly WindowPoint[],
+  bubbles: readonly WindowPoint[]
+): { similarities: string[]; differences: string[] } | null {
+  const placed = [...topics].sort((a, b) => a.x - b.x || a.y - b.y || a.id.localeCompare(b.id))
+  if (placed.length < 2) return null
+  const left = placed[0]
+  const right = placed[placed.length - 1]
+  if (!left || !right) return null
+  const span = right.x - left.x
+  if (span < 24) return null
+  const innerLeft = left.x + span * 0.18
+  const innerRight = right.x - span * 0.18
+  const mid = (left.x + right.x) / 2
+  const topicIds = new Set(placed.map((point) => point.id))
+  const similarities: WindowPoint[] = []
+  const leftDiffs: WindowPoint[] = []
+  const rightDiffs: WindowPoint[] = []
+  for (const bubble of bubbles) {
+    if (topicIds.has(bubble.id)) continue
+    if (bubble.x > innerLeft && bubble.x < innerRight) similarities.push(bubble)
+    else if (bubble.x < mid) leftDiffs.push(bubble)
+    else rightDiffs.push(bubble)
+  }
+  const byHeight = (a: WindowPoint, b: WindowPoint) => a.y - b.y || a.id.localeCompare(b.id)
+  similarities.sort(byHeight)
+  leftDiffs.sort(byHeight)
+  rightDiffs.sort(byHeight)
+  const differences: string[] = []
+  const rows = Math.max(leftDiffs.length, rightDiffs.length)
+  for (let index = 0; index < rows; index += 1) {
+    const leftId = leftDiffs[index]?.id
+    const rightId = rightDiffs[index]?.id
+    if (leftId) differences.push(leftId)
+    if (rightId) differences.push(rightId)
+  }
+  return {
+    similarities: similarities.map((point) => point.id),
+    differences,
+  }
 }
 
 function sideRank(role: DoubleBubbleRole | null): number {

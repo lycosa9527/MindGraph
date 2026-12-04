@@ -508,6 +508,7 @@ declare module 'vue' {
     TrainingBanner: typeof import('./components/training/TrainingBanner.vue')['default']
     TrainingBuilderAnimSync: typeof import('./components/training/TrainingBuilderAnimSync.vue')['default']
     TrainingBuilderAudioField: typeof import('./components/training/TrainingBuilderAudioField.vue')['default']
+    TrainingBuilderEditBar: typeof import('./components/training/TrainingBuilderEditBar.vue')['default']
     TrainingBuilderFilmstrip: typeof import('./components/training/TrainingBuilderFilmstrip.vue')['default']
     TrainingBuilderGlassBar: typeof import('./components/training/TrainingBuilderGlassBar.vue')['default']
     TrainingBuilderHeader: typeof import('./components/training/TrainingBuilderHeader.vue')['default']

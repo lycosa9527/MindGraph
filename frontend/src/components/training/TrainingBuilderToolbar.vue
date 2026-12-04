@@ -24,6 +24,7 @@ import {
 import AdminSwissSegmented from '@/components/admin/swiss/AdminSwissSegmented.vue'
 import TrainingArrowPicker from '@/components/training/TrainingArrowPicker.vue'
 import TrainingBuilderAnimSync from '@/components/training/TrainingBuilderAnimSync.vue'
+import TrainingBuilderEditBar from '@/components/training/TrainingBuilderEditBar.vue'
 import TrainingBuilderLayoutPicker from '@/components/training/TrainingBuilderLayoutPicker.vue'
 import TrainingBuilderMascotField from '@/components/training/TrainingBuilderMascotField.vue'
 import TrainingBuilderPickButton from '@/components/training/TrainingBuilderPickButton.vue'
@@ -81,6 +82,7 @@ const showCanvasTools = computed(
 const props = withDefaults(
   defineProps<{
     step: TrainingCourseStep
+    selectedId?: string | null
     previewing?: boolean
     readonly?: boolean
     saveLabel?: string
@@ -450,10 +452,7 @@ function clearSpotlight(): void {
               v-if="isCanvas"
               :step="step"
             />
-            <TrainingBuilderLayoutPicker
-              v-if="isCanvas"
-              :step="step"
-            />
+            <TrainingBuilderLayoutPicker :step="step" />
             <TrainingSlideBackgroundPicker
               v-if="isCanvas"
               :step="step"
@@ -514,6 +513,12 @@ function clearSpotlight(): void {
           </div>
         </section>
       </div>
+      <TrainingBuilderEditBar
+        v-show="ribbonTab === 'edit'"
+        :step="step"
+        :selected-id="selectedId"
+        @awake="emit('awake')"
+      />
       <div
         v-show="ribbonTab === 'marks'"
         class="builder-ribbon__pane"

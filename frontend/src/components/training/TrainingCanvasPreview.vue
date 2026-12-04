@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router'
 
 import { storeToRefs } from 'pinia'
 
-import { Move } from '@lucide/vue'
+import { Move, Trash2 } from '@lucide/vue'
 
 import { CanvasChrome, CanvasTopBar, MindMapSidePanel, ZoomControls } from '@/components/canvas'
 import DragPracticePanel from '@/components/canvas/DragPracticePanel.vue'
@@ -17,6 +17,7 @@ import { OnlineCollabModal } from '@/components/workshop'
 import { normalizeDiagramTypeKey } from '@/composables/canvasPage/newCanvasBootstrap'
 import { useMindMapSideToolbarState } from '@/composables/canvasToolbar/useMindMapSideToolbarState'
 import { eventBus } from '@/composables/core/useEventBus'
+import { useLanguage } from '@/composables/core/useLanguage'
 import {
   dragPracticeSetupOpen,
   exitDragPractice,
@@ -33,6 +34,7 @@ import {
 } from '@/composables/training/builderDiagramBridge'
 import { holdDiagramFrame } from '@/composables/training/diagramFramePlacement'
 import { fitDiagramToSlide } from '@/composables/training/fitDiagramToSlide'
+import { applyBlankSlide } from '@/composables/training/trainingBuilderSteps'
 import {
   preferMindMapTreeIfRicher,
   readStepDiagramSpec,
@@ -89,7 +91,9 @@ const props = withDefaults(
 
 const route = useRoute()
 const uiStore = useUIStore()
-const { previewing } = storeToRefs(useTrainingBuilderStore())
+const builder = useTrainingBuilderStore()
+const { previewing } = storeToRefs(builder)
+const { t } = useLanguage()
 const deckNav = useTrainingDeckNav()
 const mergedRibbon = computed(() => isTrainingBuilderPath(route.path))
 const lockScope = inject(TRAINING_LOCK_SCOPE, '')
@@ -267,6 +271,17 @@ function previewViewBus() {
   return providerRef.value?.session.viewBus ?? null
 }
 
+const canDeleteDiagram = computed(
+  () => props.interactive && props.publishBridge && !previewing.value && Boolean(props.step)
+)
+
+function removeDiagram(): void {
+  const step = props.step
+  if (!step || !canDeleteDiagram.value) return
+  builder.wake()
+  applyBlankSlide(step)
+}
+
 function onFitSlide(): void {
   const step = props.step
   const host = slideHost()
@@ -436,6 +451,28 @@ onUnmounted(() => {
                     aria-hidden="true"
                   />
                   <I18nText k="training.builder.diagramDrag" />
+                </button>
+              </I18nTooltip>
+            </template>
+            <template
+              v-if="canDeleteDiagram"
+              #trailing
+            >
+              <I18nTooltip
+                k="training.builder.diagramDelete"
+                placement="top"
+              >
+                <button
+                  type="button"
+                  class="zoom-btn zoom-delete"
+                  :aria-label="t('training.builder.diagramDelete')"
+                  @pointerdown.stop
+                  @click.stop="removeDiagram"
+                >
+                  <Trash2
+                    class="w-4 h-4"
+                    aria-hidden="true"
+                  />
                 </button>
               </I18nTooltip>
             </template>

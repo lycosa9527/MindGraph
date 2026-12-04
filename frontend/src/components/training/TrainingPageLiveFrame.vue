@@ -40,7 +40,7 @@ import { startVoiceSubtitle, voiceSubtitleKey } from '@/composables/training/voi
 import { trainingLivePage } from '@/config/trainingPageLive'
 import type { TrainingPageKey } from '@/config/trainingPages'
 import { slideBackgroundStyle } from '@/config/trainingSlideBackground'
-import { boxStyle, diagramBox } from '@/config/trainingSlideLayouts'
+import { boxStyle, diagramBox, layoutShowsDiagram } from '@/config/trainingSlideLayouts'
 import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
 import type { TrainingCourseStep } from '@/types/training'
 import { apiRequest } from '@/utils/apiClient'
@@ -75,6 +75,7 @@ const props = withDefaults(
 )
 
 const regionStyle = computed(() => boxStyle(diagramBox(props.step)))
+const showsDiagram = computed(() => layoutShowsDiagram(props.step?.layout))
 
 const SLIDE_SELECTION_KEEP = [
   '.vue-flow__node',
@@ -280,7 +281,7 @@ onUnmounted(() => {
           />
         </ElButton>
         <div
-          v-if="isCanvas"
+          v-if="isCanvas && showsDiagram"
           class="live-frame__region"
           :style="regionStyle"
         >

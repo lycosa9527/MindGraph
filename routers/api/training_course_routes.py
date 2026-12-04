@@ -28,6 +28,7 @@ from services.features.training.storage.keys import build_object_key, training_p
 from services.features.user_dropdown.store import menu_label_for_course, set_course_menu_label
 from services.features.training.permissions import (
     can_delete_training_course,
+    can_edit_training_course,
     can_lead_any_training,
     can_rename_training_course,
     course_title_changed,
@@ -77,8 +78,13 @@ class CourseWriteBody(BaseModel):
     steps: Optional[list[dict[str, Any]]] = None
 
 
-def _require_author(user: User) -> None:
+def _require_lead(user: User) -> None:
     if not can_lead_any_training(user):
+        raise HTTPException(status_code=403, detail="Training author access required")
+
+
+def _require_author(user: User) -> None:
+    if not can_edit_training_course(user):
         raise HTTPException(status_code=403, detail="Training author access required")
 
 
@@ -93,7 +99,7 @@ async def list_training_courses(
     current_user: User = Depends(get_current_user),
 ):
     """Landing + builder catalog."""
-    _require_author(current_user)
+    _require_lead(current_user)
     lang = locale or _locale_from_user(current_user)
     async with system_rls_session() as db:
         await ensure_double_bubble_seed_once(db)
@@ -140,8 +146,8 @@ async def get_training_course(
     course_id: str,
     current_user: User = Depends(get_current_user),
 ):
-    """Builder editor payload."""
-    _require_author(current_user)
+    """Course payload for the builder and for a host starting class."""
+    _require_lead(current_user)
     async with system_rls_session() as db:
         course = await get_course(db, course_id)
         if course is None:

@@ -287,6 +287,7 @@ const mindmateUnreadLabel = computed(() => {
               <I18nText k="sidebar.trainingCourses" />
             </button>
             <button
+              v-if="s.canAuthorCourses"
               type="button"
               class="nav-subitem"
               :class="s.trainingSubItemClass('builder')"

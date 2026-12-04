@@ -83,6 +83,7 @@ function pick(id: TrainingSlideLayout): void {
       >
         <span class="layout-pick__page">
           <span
+            v-if="row.region"
             class="layout-pick__diagram"
             :style="slideRegionStyle(row.region)"
           >

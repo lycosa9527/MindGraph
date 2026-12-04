@@ -183,6 +183,23 @@ async def test_complete_upload_stores_bytes_and_returns_url() -> None:
 
 
 @pytest.mark.asyncio
+async def test_platform_bd_cannot_init_upload() -> None:
+    """Business development hosts class. It does not author the shared catalog."""
+    with pytest.raises(HTTPException) as exc:
+        await init_training_asset(
+            AssetInitBody(
+                course_id=DOUBLE_BUBBLE_COURSE_ID,
+                role="cover",
+                filename="cover.png",
+                content_type="image/png",
+                size_bytes=12,
+            ),
+            current_user=_user("platform_bd"),
+        )
+    assert exc.value.status_code == 403
+
+
+@pytest.mark.asyncio
 async def test_teacher_cannot_init_upload() -> None:
     """Teachers cannot start a COS upload grant."""
     with pytest.raises(HTTPException) as exc:
@@ -438,6 +455,7 @@ def test_clean_node_anims_keeps_with_previous_only() -> None:
 
 def test_optional_slide_layout_keeps_known_layouts_only() -> None:
     """Full-page and unknown layouts store as None."""
+    assert optional_slide_layout("title-slide") == "title-slide"
     assert optional_slide_layout(" title ") == "title"
     assert optional_slide_layout("side") == "side"
     assert optional_slide_layout("diagram") is None

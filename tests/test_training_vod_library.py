@@ -47,6 +47,15 @@ async def test_author_write_org_rejects_a_teacher() -> None:
     assert caught.value.http_status == 403
 
 
+@pytest.mark.asyncio
+async def test_author_write_org_rejects_platform_bd() -> None:
+    """Business development can host a class. The video library stays with authors."""
+    user = SimpleNamespace(id=4, role="platform_bd", organization_id=9)
+    with pytest.raises(TrainingVodError) as caught:
+        await author_write_org(user)
+    assert caught.value.http_status == 403
+
+
 def test_upload_context_matches_the_signed_school() -> None:
     """A signature for one school cannot register a video in another."""
     context = "org:9:user:3:media:abc"

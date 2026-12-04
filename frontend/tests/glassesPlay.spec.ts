@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   clockwiseFromTop,
   doubleBubbleRevealOrder,
+  doubleBubbleWindowOrder,
   linesBetweenShown,
   treeMapRevealPlan,
 } from '@/composables/training/glassesPlay'
@@ -42,6 +43,36 @@ describe('glasses play', () => {
     ])
     expect(order.similarities).toEqual(['share-a', 'share-b'])
     expect(order.differences).toEqual(['left-0', 'right-1', 'left-1'])
+  })
+
+  it('orders a double bubble from where the bubbles sit in the window', () => {
+    const order = doubleBubbleWindowOrder(
+      [
+        { id: 'right-topic', x: 400, y: 200 },
+        { id: 'left-topic', x: 120, y: 200 },
+      ],
+      [
+        { id: 'right-low', x: 520, y: 280 },
+        { id: 'share-low', x: 260, y: 300 },
+        { id: 'left-high', x: 40, y: 80 },
+        { id: 'share-high', x: 250, y: 90 },
+        { id: 'right-high', x: 510, y: 70 },
+        { id: 'left-low', x: 30, y: 290 },
+      ]
+    )
+    expect(order).toEqual({
+      similarities: ['share-high', 'share-low'],
+      differences: ['left-high', 'right-high', 'left-low', 'right-low'],
+    })
+    expect(
+      doubleBubbleWindowOrder(
+        [
+          { id: 'left-topic', x: 10, y: 10 },
+          { id: 'right-topic', x: 12, y: 10 },
+        ],
+        [{ id: 'share', x: 11, y: 40 }]
+      )
+    ).toBeNull()
   })
 
   it('reads a tree map as the topic, then each category with its members', () => {

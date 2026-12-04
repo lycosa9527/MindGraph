@@ -1,6 +1,7 @@
 /**
- * Plays a slide's glasses reveal on the open canvas. The topic expands first,
- * then each surrounding node swooshes in clockwise with the line that joins it.
+ * Plays a slide's glasses reveal on the open canvas. Motion uses each shape's
+ * current window box, so a fitted diagram stays where it was drawn.
+ * The topic expands first, then each surrounding node swooshes in clockwise.
  * A double bubble names itself, enlarges the two topics, then the shared nodes, then the differences.
  * A tree map either brings each category in with its members, or names the categories and then fills each group.
  */
@@ -8,8 +9,10 @@ import { builderDiagramSession } from '@/composables/training/builderDiagramBrid
 import {
   type ClockPoint,
   type ShownLink,
+  type WindowPoint,
   clockwiseFromTop,
   doubleBubbleRevealOrder,
+  doubleBubbleWindowOrder,
   linesBetweenShown,
 } from '@/composables/training/glassesPlay'
 import { revealBeats } from '@/config/diagramRevealBeats'
@@ -37,6 +40,49 @@ function nodeElement(root: HTMLElement, id: string): HTMLElement | null {
 function centerOf(node: HTMLElement): ClockPoint {
   const rect = node.getBoundingClientRect()
   return { id: '', x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+}
+
+/** The drawn shape. The vue-flow node itself keeps the layout translate. */
+function faceOf(node: HTMLElement): HTMLElement {
+  const face = node.firstElementChild
+  return face instanceof HTMLElement ? face : node
+}
+
+/** Screen pixels per local pixel, from the shape as it sits in the window. */
+function windowScale(element: HTMLElement): number {
+  const rect = element.getBoundingClientRect()
+  const local = element.offsetWidth
+  if (local < 1 || rect.width < 1) return 1
+  return rect.width / local
+}
+
+function windowPoint(element: HTMLElement): WindowPoint | null {
+  const id = element.dataset.id || ''
+  if (!id) return null
+  const point = centerOf(faceOf(element))
+  return { id, x: point.x, y: point.y }
+}
+
+function diagramWindow(elements: readonly HTMLElement[]): {
+  left: number
+  top: number
+  width: number
+  height: number
+} | null {
+  let left = Number.POSITIVE_INFINITY
+  let top = Number.POSITIVE_INFINITY
+  let right = Number.NEGATIVE_INFINITY
+  let bottom = Number.NEGATIVE_INFINITY
+  for (const element of elements) {
+    const rect = faceOf(element).getBoundingClientRect()
+    if (rect.width < 1 && rect.height < 1) continue
+    left = Math.min(left, rect.left)
+    top = Math.min(top, rect.top)
+    right = Math.max(right, rect.right)
+    bottom = Math.max(bottom, rect.bottom)
+  }
+  if (!Number.isFinite(left) || right - left < 1 || bottom - top < 1) return null
+  return { left, top, width: right - left, height: bottom - top }
 }
 
 function wait(ms: number): Promise<void> {
@@ -89,13 +135,15 @@ async function whenDiagramReady(root: HTMLElement): Promise<DrawnSession> {
 }
 
 function clearMotion(node: HTMLElement): void {
-  node.style.removeProperty('transition')
-  node.style.removeProperty('opacity')
-  node.style.removeProperty('translate')
-  node.style.removeProperty('scale')
-  node.style.removeProperty('transform-origin')
-  node.style.removeProperty('outline')
-  node.style.removeProperty('outline-offset')
+  for (const element of new Set([node, faceOf(node)])) {
+    element.style.removeProperty('transition')
+    element.style.removeProperty('opacity')
+    element.style.removeProperty('translate')
+    element.style.removeProperty('scale')
+    element.style.removeProperty('transform-origin')
+    element.style.removeProperty('outline')
+    element.style.removeProperty('outline-offset')
+  }
 }
 
 const LINE_STYLE_ID = 'glasses-reveal-lines-style'
@@ -125,7 +173,7 @@ function stampLines(surface: HTMLElement, visible: ReadonlySet<string>): void {
     if (visible.has(id)) edge.setAttribute('data-glasses-line', 'in')
     else edge.removeAttribute('data-glasses-line')
     const path = edge.querySelector('.vue-flow__edge-path')
-    if (path instanceof SVGPathElement && path.getAttribute('pathLength') !== '1') {
+    if (path instanceof Element && path.getAttribute('pathLength') !== '1') {
       path.setAttribute('pathLength', '1')
     }
   })
@@ -136,37 +184,47 @@ function releaseLines(surface: HTMLElement): void {
   surface.querySelectorAll('.vue-flow__edge').forEach((edge) => {
     edge.removeAttribute('data-glasses-line')
     const path = edge.querySelector('.vue-flow__edge-path')
-    if (path instanceof SVGPathElement) path.removeAttribute('pathLength')
+    if (path instanceof Element) path.removeAttribute('pathLength')
   })
 }
 
 function prepareExpand(node: HTMLElement): void {
-  node.style.transition = 'none'
-  node.style.opacity = '0'
-  node.style.scale = '0.2'
+  const face = faceOf(node)
+  face.style.setProperty('transform-origin', 'center', 'important')
+  face.style.setProperty('transition', 'none', 'important')
+  face.style.setProperty('opacity', '0', 'important')
+  face.style.setProperty('scale', '0.2', 'important')
 }
 
 function expandNode(node: HTMLElement): void {
-  node.style.transition = `opacity ${SWOOSH_MS}ms ease, scale ${SWOOSH_MS}ms cubic-bezier(0.16, 1, 0.3, 1)`
-  node.style.opacity = '1'
-  node.style.scale = '1'
+  const face = faceOf(node)
+  const ease = `opacity ${SWOOSH_MS}ms ease, scale ${SWOOSH_MS}ms cubic-bezier(0.16, 1, 0.3, 1)`
+  face.style.setProperty('transform-origin', 'center', 'important')
+  face.style.setProperty('transition', ease, 'important')
+  face.style.setProperty('opacity', '1', 'important')
+  face.style.setProperty('scale', '1', 'important')
 }
 
 function prepareSwoosh(node: HTMLElement, toward: ClockPoint): void {
-  const here = centerOf(node)
-  const dx = (toward.x - here.x) * 0.55
-  const dy = (toward.y - here.y) * 0.55
-  node.style.transition = 'none'
-  node.style.opacity = '0'
-  node.style.translate = `${dx}px ${dy}px`
-  node.style.scale = '0.15'
+  const face = faceOf(node)
+  const here = centerOf(face)
+  const fitted = windowScale(face)
+  const dx = ((toward.x - here.x) * 0.55) / fitted
+  const dy = ((toward.y - here.y) * 0.55) / fitted
+  face.style.setProperty('transform-origin', 'center', 'important')
+  face.style.setProperty('transition', 'none', 'important')
+  face.style.setProperty('opacity', '0', 'important')
+  face.style.setProperty('translate', `${dx}px ${dy}px`, 'important')
+  face.style.setProperty('scale', '0.15', 'important')
 }
 
 function releaseSwoosh(node: HTMLElement): void {
-  node.style.transition = `opacity ${SWOOSH_MS}ms ease, translate ${SWOOSH_MS}ms cubic-bezier(0.16, 1, 0.3, 1), scale ${SWOOSH_MS}ms cubic-bezier(0.16, 1, 0.3, 1)`
-  node.style.opacity = '1'
-  node.style.translate = '0px 0px'
-  node.style.scale = '1'
+  const face = faceOf(node)
+  const ease = `opacity ${SWOOSH_MS}ms ease, translate ${SWOOSH_MS}ms cubic-bezier(0.16, 1, 0.3, 1), scale ${SWOOSH_MS}ms cubic-bezier(0.16, 1, 0.3, 1)`
+  face.style.setProperty('transition', ease, 'important')
+  face.style.setProperty('opacity', '1', 'important')
+  face.style.setProperty('translate', '0px 0px', 'important')
+  face.style.setProperty('scale', '1', 'important')
 }
 
 function drawReadyLines(links: ShownLink[], shown: ReadonlySet<string>, drawn: Set<string>): void {
@@ -191,11 +249,14 @@ async function playClockwise(
   const origin = topicEls.length
     ? {
         id: 'topic',
-        x: topicEls.reduce((sum, node) => sum + centerOf(node).x, 0) / topicEls.length,
-        y: topicEls.reduce((sum, node) => sum + centerOf(node).y, 0) / topicEls.length,
+        x: topicEls.reduce((sum, node) => sum + centerOf(faceOf(node)).x, 0) / topicEls.length,
+        y: topicEls.reduce((sum, node) => sum + centerOf(faceOf(node)).y, 0) / topicEls.length,
       }
     : { id: 'topic', x: 0, y: 0 }
-  const points = bubbleEls.map((node) => ({ ...centerOf(node), id: node.dataset.id || '' }))
+  const points = bubbleEls.map((node) => ({
+    ...centerOf(faceOf(node)),
+    id: node.dataset.id || '',
+  }))
   const order = clockwiseFromTop(points, origin)
   const shown = new Set(topics.map((node) => node.id))
   const drawn = new Set<string>()
@@ -230,10 +291,11 @@ async function playClockwise(
 }
 
 function pinMotion(node: HTMLElement, opacity: string, scale: string, transition: string): void {
-  node.style.setProperty('transform-origin', 'center', 'important')
-  node.style.setProperty('transition', transition, 'important')
-  node.style.setProperty('opacity', opacity, 'important')
-  node.style.setProperty('scale', scale, 'important')
+  const face = faceOf(node)
+  face.style.setProperty('transform-origin', 'center', 'important')
+  face.style.setProperty('transition', transition, 'important')
+  face.style.setProperty('opacity', opacity, 'important')
+  face.style.setProperty('scale', scale, 'important')
 }
 
 function hideForStage(node: HTMLElement): void {
@@ -243,111 +305,6 @@ function hideForStage(node: HTMLElement): void {
 function enlarge(node: HTMLElement, scale: string): void {
   const ease = `opacity ${SWOOSH_MS}ms ease, scale ${SWOOSH_MS}ms cubic-bezier(0.16, 1, 0.3, 1)`
   pinMotion(node, '1', scale, ease)
-}
-
-function mountStageLines(): SVGSVGElement {
-  // Vue Flow owns the canvas element and drops children appended there.
-  document.querySelector('[data-glasses-stage-lines]')?.remove()
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
-  svg.setAttribute('data-glasses-stage-lines', '1')
-  svg.style.position = 'fixed'
-  svg.style.left = '0'
-  svg.style.top = '0'
-  svg.style.overflow = 'visible'
-  svg.style.pointerEvents = 'none'
-  svg.style.zIndex = '90'
-  document.body.appendChild(svg)
-  return svg
-}
-
-function sizeStageLines(svg: SVGSVGElement): void {
-  const width = document.documentElement.clientWidth
-  const height = document.documentElement.clientHeight
-  svg.setAttribute('width', String(width))
-  svg.setAttribute('height', String(height))
-  svg.style.width = `${width}px`
-  svg.style.height = `${height}px`
-}
-
-function rimPoint(rect: DOMRect, towardX: number, towardY: number): { x: number; y: number } {
-  const cx = rect.left + rect.width / 2
-  const cy = rect.top + rect.height / 2
-  const rx = Math.max(rect.width / 2, 1)
-  const ry = Math.max(rect.height / 2, 1)
-  const dx = towardX - cx
-  const dy = towardY - cy
-  const length = Math.hypot(dx, dy) || 1
-  const ux = dx / length
-  const uy = dy / length
-  const reach = 1 / Math.sqrt((ux / rx) ** 2 + (uy / ry) ** 2)
-  return { x: cx + ux * reach, y: cy + uy * reach }
-}
-
-function stageCurve(from: { x: number; y: number }, to: { x: number; y: number }): string {
-  const mx = (from.x + to.x) / 2
-  const my = (from.y + to.y) / 2
-  const dx = to.x - from.x
-  const dy = to.y - from.y
-  const length = Math.hypot(dx, dy) || 1
-  const bend = length * 0.16
-  return `M ${from.x} ${from.y} Q ${mx + (-dy / length) * bend} ${my + (dx / length) * bend} ${to.x} ${to.y}`
-}
-
-function paintStageLines(
-  svg: SVGSVGElement,
-  root: HTMLElement,
-  links: ShownLink[],
-  shown: ReadonlySet<string>,
-  born: Map<string, SVGPathElement>
-): void {
-  sizeStageLines(svg)
-  const visible = new Set(linesBetweenShown(links, shown))
-  for (const link of links) {
-    const path = born.get(link.id)
-    if (!visible.has(link.id)) {
-      path?.remove()
-      born.delete(link.id)
-      continue
-    }
-    const source = nodeElement(root, link.source)
-    const target = nodeElement(root, link.target)
-    if (!source || !target) continue
-    const sourceBox = source.getBoundingClientRect()
-    const targetBox = target.getBoundingClientRect()
-    const sourceCenterX = sourceBox.left + sourceBox.width / 2
-    const sourceCenterY = sourceBox.top + sourceBox.height / 2
-    const targetCenterX = targetBox.left + targetBox.width / 2
-    const targetCenterY = targetBox.top + targetBox.height / 2
-    const from = rimPoint(sourceBox, targetCenterX, targetCenterY)
-    const to = rimPoint(targetBox, sourceCenterX, sourceCenterY)
-    const line = path ?? document.createElementNS('http://www.w3.org/2000/svg', 'path')
-    if (!path) {
-      const real = edgeStroke(root, link.id)
-      line.setAttribute('fill', 'none')
-      line.setAttribute('stroke', real.stroke)
-      line.setAttribute('stroke-width', real.width)
-      line.setAttribute('stroke-linecap', 'round')
-      line.setAttribute('pathLength', '1')
-      line.style.strokeDasharray = '1'
-      line.style.strokeDashoffset = '1'
-      line.style.transition = `stroke-dashoffset ${SWOOSH_MS}ms ease`
-      svg.appendChild(line)
-      born.set(link.id, line)
-      window.requestAnimationFrame(() => {
-        line.style.strokeDashoffset = '0'
-      })
-    }
-    line.setAttribute('d', stageCurve(from, to))
-  }
-}
-
-function edgeStroke(root: HTMLElement, id: string): { stroke: string; width: string } {
-  const edge = root.querySelector(
-    `.vue-flow__edge[data-id="${CSS.escape(id)}"] .vue-flow__edge-path`
-  )
-  if (!(edge instanceof Element)) return { stroke: '#64748b', width: '2' }
-  const style = window.getComputedStyle(edge)
-  return { stroke: style.stroke || '#64748b', width: style.strokeWidth || '2' }
 }
 
 function mountMapTitle(): HTMLElement {
@@ -370,10 +327,12 @@ function mountMapTitle(): HTMLElement {
   return title
 }
 
-function placeTitle(title: HTMLElement, surface: HTMLElement): void {
-  const box = surface.getBoundingClientRect()
-  title.style.left = `${box.left + box.width / 2}px`
-  title.style.top = `${box.top + box.height * 0.16}px`
+function placeTitle(
+  title: HTMLElement,
+  bounds: { left: number; top: number; width: number; height: number }
+): void {
+  title.style.left = `${bounds.left + bounds.width / 2}px`
+  title.style.top = `${bounds.top + bounds.height / 2}px`
 }
 
 async function revealBatch(
@@ -466,26 +425,36 @@ async function playDoubleBubble(
     if (!role) return []
     return [{ id: node.id, role, index: readDoubleBubbleIndex(node) }]
   })
-  const order = doubleBubbleRevealOrder(staged)
   const roleEls = staged
     .map((node) => nodeElement(root, node.id))
     .filter((node): node is HTMLElement => node instanceof HTMLElement)
+  const topicPoints = topicEls.flatMap((element) => {
+    const point = windowPoint(element)
+    return point ? [point] : []
+  })
+  const bubblePoints = roleEls.flatMap((element) => {
+    const point = windowPoint(element)
+    return point ? [point] : []
+  })
+  const order =
+    doubleBubbleWindowOrder(topicPoints, bubblePoints) ?? doubleBubbleRevealOrder(staged)
   if (!topicEls.length && !roleEls.length) return
   const shown = new Set<string>()
+  const drawn = new Set<string>()
   const surface = flowSurface(root)
   const title = mountMapTitle()
-  const lines = mountStageLines()
-  const born = new Map<string, SVGPathElement>()
+  const cast = [...topicEls, ...roleEls]
   ensureLineStyle()
   surface.classList.add('glasses-reveal-lines')
   let frame = window.requestAnimationFrame(function tick() {
-    placeTitle(title, surface)
-    paintStageLines(lines, root, links, shown, born)
+    const bounds = diagramWindow(cast)
+    if (bounds) placeTitle(title, bounds)
+    stampLines(surface, drawn)
     frame = window.requestAnimationFrame(tick)
   })
   const stagger = Math.min(220, Math.max(120, pace))
   try {
-    for (const node of [...topicEls, ...roleEls]) hideForStage(node)
+    for (const node of cast) hideForStage(node)
     await wait(40)
     title.style.opacity = '1'
     title.style.transform = 'translate(-50%, -50%) scale(1)'
@@ -495,19 +464,19 @@ async function playDoubleBubble(
     await wait(280)
     for (const node of topicEls) enlarge(node, TOPIC_SCALE)
     for (const node of topics) shown.add(node.id)
+    drawReadyLines(links, shown, drawn)
     await wait(SWOOSH_MS + 240)
-    await revealIds(order.similarities, nodes, root, links, shown, null, BUBBLE_SCALE, stagger)
+    await revealIds(order.similarities, nodes, root, links, shown, drawn, BUBBLE_SCALE, stagger)
     await wait(180)
-    await revealIds(order.differences, nodes, root, links, shown, null, BUBBLE_SCALE, stagger)
+    await revealIds(order.differences, nodes, root, links, shown, drawn, BUBBLE_SCALE, stagger)
     await wait(SWOOSH_MS)
-    for (const node of [...topicEls, ...roleEls]) enlarge(node, '1')
+    for (const node of cast) enlarge(node, '1')
     await wait(SWOOSH_MS)
   } finally {
     window.cancelAnimationFrame(frame)
     title.remove()
-    lines.remove()
     releaseLines(surface)
-    for (const node of [...topicEls, ...roleEls]) clearMotion(node)
+    for (const node of cast) clearMotion(node)
   }
 }
 
@@ -518,13 +487,15 @@ async function playHighlight(root: HTMLElement, nodes: DiagramNode[], pace: numb
     .map((node) => nodeElement(root, node.id))
     .filter((node): node is HTMLElement => node instanceof HTMLElement)
   for (const node of elements) {
-    node.style.transition = 'scale 280ms ease, outline-color 280ms ease'
-    node.style.outline = '3px solid #16a34a'
-    node.style.outlineOffset = '6px'
-    node.style.scale = '1.08'
+    const face = faceOf(node)
+    face.style.setProperty('transform-origin', 'center', 'important')
+    face.style.setProperty('transition', 'scale 280ms ease, outline-color 280ms ease', 'important')
+    face.style.setProperty('outline', '3px solid #16a34a', 'important')
+    face.style.setProperty('outline-offset', '6px', 'important')
+    face.style.setProperty('scale', '1.08', 'important')
   }
   await wait(Math.round(pace * 1.2))
-  for (const node of elements) node.style.scale = '1'
+  for (const node of elements) faceOf(node).style.setProperty('scale', '1', 'important')
   await wait(pace * 3)
   for (const node of elements) clearMotion(node)
 }

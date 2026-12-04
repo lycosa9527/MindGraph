@@ -611,6 +611,7 @@ export function useAppSidebar() {
   }
 
   function navigateTrainingSub(name: 'courses' | 'builder') {
+    if (name === 'builder' && !canAuthorCourses.value) return
     expandedPanel.value = 'training'
     const target = name === 'builder' ? '/training/builder' : '/training'
     if (router.currentRoute.value.path !== target) {
@@ -763,6 +764,9 @@ export function useAppSidebar() {
   const showTrainingNav = computed(
     () => featureTraining.value && authStore.isPlatformLevel && isAuthenticated.value
   )
+  const canAuthorCourses = computed(
+    () => featureTraining.value && authStore.canAuthorCourses && isAuthenticated.value
+  )
 
   const learningSpaceStore = useLearningSpaceStore()
   const learningSpaceContextRole = computed(() => learningSpaceStore.navRole)
@@ -845,6 +849,7 @@ export function useAppSidebar() {
     showMindmateSeminarSessions,
     featureTraining,
     showTrainingNav,
+    canAuthorCourses,
     featureStudentLearningSpace,
     showLearningSpaceNav,
     isLearningSpaceStudent,

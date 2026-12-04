@@ -44,8 +44,8 @@ async def can_lead_training(user: object, org_id: int) -> bool:
 
 
 def can_edit_training_course(user: object) -> bool:
-    """Shared catalog: any visiting lead may author."""
-    return can_lead_any_training(user)
+    """Course builder. Experts and superadmins share one catalog across schools."""
+    return is_superadmin(user) or is_expert(user)
 
 
 def can_rename_training_course(user: object) -> bool:

@@ -113,6 +113,13 @@ describe('double bubble preview', () => {
     document.body.appendChild(stage)
     const left = node('left-topic', 'topic')
     const shared = node('share', 'bubble', 'similarity')
+    const edge = document.createElement('div')
+    edge.className = 'vue-flow__edge'
+    edge.dataset.id = 'edge-left-share'
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+    path.setAttribute('class', 'vue-flow__edge-path')
+    edge.appendChild(path)
+    flow.appendChild(edge)
     builderDiagramSession.value = {
       data: {
         nodes: [
@@ -135,7 +142,6 @@ describe('double bubble preview', () => {
     expect(document.querySelector('[data-glasses-map-title]')?.textContent).toBe(
       'Double Bubble Map'
     )
-    expect(document.querySelector('[data-glasses-stage-lines]')).toBeTruthy()
 
     await vi.advanceTimersByTimeAsync(40 + 980 + 280)
     expect(left.style.getPropertyValue('scale')).toBe('1.3')
@@ -144,8 +150,7 @@ describe('double bubble preview', () => {
     await vi.advanceTimersByTimeAsync(520 + 240)
     expect(shared.style.getPropertyValue('scale')).toBe('1.12')
     frame?.(0)
-    const svg = document.querySelector('[data-glasses-stage-lines]')
-    expect(svg?.querySelector('path')?.getAttribute('d') || '').toContain('M ')
+    expect(edge.getAttribute('data-glasses-line')).toBe('in')
 
     await vi.runAllTimersAsync()
     await playing

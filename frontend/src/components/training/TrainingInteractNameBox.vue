@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Names of students who saved, sitting on the 16:9 slide.
- * Students also get 点击编辑. The teacher opens a name to see that canvas.
+ * Students get 点击编辑 on the example diagram, which opens the full canvas. The teacher opens a name to see that canvas.
  */
 import { computed, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -13,6 +13,7 @@ import { useLanguage } from '@/composables'
 import { useNotifications } from '@/composables/core/useNotifications'
 import { trainingCanvasLocation } from '@/composables/training/applyTrainingSnapshot'
 import { beginInteractEdit } from '@/composables/training/trainingInteractCanvas'
+import { boxStyle, diagramBox, layoutShowsDiagram } from '@/config/trainingSlideLayouts'
 import { useAuthStore } from '@/stores/auth'
 import { useTrainingStore } from '@/stores/training'
 import type { TrainingCourseStep } from '@/types/training'
@@ -40,6 +41,9 @@ let timer = 0
 
 const diagramType = computed(() => props.step.interact_diagram || '')
 const liveRole = computed(() => props.role === 'student' || props.role === 'teacher')
+const diagramDockStyle = computed(() =>
+  layoutShowsDiagram(props.step.layout) ? boxStyle(diagramBox(props.step)) : null
+)
 
 function stopPoll(): void {
   if (!timer) return
@@ -153,7 +157,7 @@ function closeReview(): void {
       </li>
     </ul>
     <button
-      v-if="role === 'student'"
+      v-if="role === 'student' && !diagramDockStyle"
       type="button"
       class="name-box__edit"
       @click="edit"
@@ -161,6 +165,19 @@ function closeReview(): void {
       <I18nText k="training.builder.interactDiagramEdit" />
     </button>
   </aside>
+  <div
+    v-if="role === 'student' && diagramType && diagramDockStyle"
+    class="name-box__dock"
+    :style="diagramDockStyle"
+  >
+    <button
+      type="button"
+      class="name-box__edit"
+      @click="edit"
+    >
+      <I18nText k="training.builder.interactDiagramEdit" />
+    </button>
+  </div>
   <div
     v-if="reviewStep"
     class="name-box__review"
@@ -249,6 +266,15 @@ function closeReview(): void {
 .name-box li button:hover {
   background: #f5f5f4;
 }
+.name-box__dock {
+  position: absolute;
+  z-index: 9;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0.5rem 0.55rem;
+  pointer-events: none;
+}
 .name-box__edit {
   margin-top: 0.4rem;
   min-height: 28px;
@@ -260,6 +286,7 @@ function closeReview(): void {
   font-size: 0.8125rem;
   font-weight: 500;
   cursor: pointer;
+  pointer-events: auto;
 }
 .name-box__review {
   position: fixed;

@@ -15,7 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from models.domain.auth import User
 from models.domain.training import TrainingCourse, TrainingCourseStep
 from models.domain.vod import VOD_STATUS_READY, VodFolder, VodMedia, generate_vod_uuid
-from services.features.training.permissions import can_lead_any_training
+from services.features.training.permissions import can_edit_training_course, can_lead_any_training
 from services.features.vod.catalog import (
     VodCatalogError,
     delete_catalog_media,
@@ -64,7 +64,7 @@ def _library_item(row: VodMedia) -> dict[str, Any]:
 
 async def author_write_org(user: object) -> int:
     """School a new folder or unfiled upload belongs to."""
-    if not can_lead_any_training(user):
+    if not can_edit_training_course(user):
         raise TrainingVodError("forbidden", http_status=403)
     raw = getattr(user, "organization_id", None)
     if raw is not None:
@@ -82,7 +82,7 @@ def upload_context_matches(source_context: str, organization_id: int, user_id: i
 
 
 async def _folder_in_scope(db: AsyncSession, user: object, folder_id: str) -> VodFolder:
-    if not can_lead_any_training(user):
+    if not can_edit_training_course(user):
         raise TrainingVodError("forbidden", http_status=403)
     org_ids = await author_org_scope(user)
     stmt = select(VodFolder).where(VodFolder.id == folder_id)
@@ -150,7 +150,7 @@ async def register_author_media(
 
 
 async def _media_in_scope(db: AsyncSession, user: object, media_id: str) -> VodMedia:
-    if not can_lead_any_training(user):
+    if not can_edit_training_course(user):
         raise TrainingVodError("forbidden", http_status=403)
     org_ids = await author_org_scope(user)
     stmt = select(VodMedia).where(VodMedia.id == media_id)
@@ -197,7 +197,7 @@ async def delete_author_media(db: AsyncSession, user: object, media_id: str) -> 
 
 async def list_author_library(db: AsyncSession, user: object) -> dict[str, Any]:
     """Folders and videos the course author may browse, including ones still processing."""
-    if not can_lead_any_training(user):
+    if not can_edit_training_course(user):
         raise TrainingVodError("forbidden", http_status=403)
     org_ids = await author_org_scope(user)
     if org_ids is not None and not org_ids:

@@ -190,7 +190,13 @@ export interface TrainingSubtitle {
   color?: string
 }
 
-export type TrainingSlideLayout = 'diagram' | 'title' | 'title-sub' | 'side' | 'caption'
+export type TrainingSlideLayout =
+  | 'diagram'
+  | 'title-slide'
+  | 'title'
+  | 'title-sub'
+  | 'side'
+  | 'caption'
 export type TrainingSlideSlot = 'title' | 'subtitle' | 'body' | 'caption'
 
 export interface TrainingCourseStep {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Bottom-right control while a student is editing the class diagram.
+ * Save and submit sits at the bottom right while a student edits the class diagram.
  */
 import { computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -131,7 +131,7 @@ watch(
     class="interact-exit"
     @click="saveAndExit"
   >
-    <I18nText k="training.builder.interactDiagramSaveExit" />
+    <I18nText k="training.builder.interactDiagramSubmit" />
   </button>
 </template>
 

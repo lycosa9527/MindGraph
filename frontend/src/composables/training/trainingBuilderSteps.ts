@@ -1,6 +1,8 @@
+import { diagramRendersInLayoutCanvas } from '@/config/trainingDiagramFrame'
 import { tableSize } from '@/config/trainingInsert'
 import type { TrainingPageKey } from '@/config/trainingPages'
 import { TRAINING_ROLE_WIDTH_DEFAULT, isTrainingRoleId } from '@/config/trainingRoles'
+import { regionToBox, slideLayoutDef } from '@/config/trainingSlideLayouts'
 import {
   TRAINING_TEXT_HEIGHT_DEFAULT,
   TRAINING_TEXT_SIZE_DEFAULT,
@@ -106,6 +108,17 @@ export function pruneTrainingFocus(step: TrainingCourseStep): void {
   }
 }
 
+/** Opens this diagram on the slide canvas. A type change drops the previous picture. */
+export function placeTrainingDiagram(step: TrainingCourseStep, diagramType: string): void {
+  const type = diagramType === 'mind_map' ? 'mindmap' : diagramType
+  if (step.diagram_type !== type) step.diagram_spec = null
+  applyPageKey(step, 'canvas')
+  step.diagram_type = type
+  if (!diagramRendersInLayoutCanvas(type)) return
+  const region = slideLayoutDef(step.layout)?.region
+  step.diagram_box = region ? regionToBox(region) : null
+}
+
 export function applyPageKey(step: TrainingCourseStep, key: TrainingPageKey): void {
   step.page_key = key
   if (key === 'canvas') {
@@ -132,8 +145,7 @@ export function canvasDiagramTypeFromFocusKey(key: string): string | null {
 export function applyDiagramCardStep(step: TrainingCourseStep, focusKey: string): boolean {
   const type = canvasDiagramTypeFromFocusKey(focusKey)
   if (!type) return false
-  applyPageKey(step, 'canvas')
-  step.diagram_type = type
+  placeTrainingDiagram(step, type)
   return true
 }
 

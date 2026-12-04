@@ -59,5 +59,5 @@ export function applySlideLayout(step: TrainingCourseStep, id: TrainingSlideLayo
   }
   step.overlays = kept
   step.layout = id === 'diagram' ? null : id
-  step.diagram_box = id === 'diagram' ? null : regionToBox(def.region)
+  step.diagram_box = def.region && id !== 'diagram' ? regionToBox(def.region) : null
 }

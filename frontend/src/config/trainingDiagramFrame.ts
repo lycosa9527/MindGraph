@@ -17,6 +17,27 @@ import type {
 /** Matches the embed fit inset, so the frame lands on the fitted ink. */
 export const DIAGRAM_FRAME_PAD_PX = FIT_PADDING.EMBED_PREVIEW_PX
 
+/**
+ * Thinking maps and mind maps open in the layout canvas, then the dashed box
+ * hugs their ink. Concept maps stay on the ink frame from the first paint.
+ */
+const LAYOUT_CANVAS_TYPES = new Set([
+  'circle_map',
+  'bubble_map',
+  'double_bubble_map',
+  'tree_map',
+  'brace_map',
+  'flow_map',
+  'multi_flow_map',
+  'bridge_map',
+  'mindmap',
+  'mind_map',
+])
+
+export function diagramRendersInLayoutCanvas(type: string | null | undefined): boolean {
+  return Boolean(type && LAYOUT_CANVAS_TYPES.has(type))
+}
+
 const FRAME_EPSILON = 0.25
 
 export function diagramBoxFromContent(

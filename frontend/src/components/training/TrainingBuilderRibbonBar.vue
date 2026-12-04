@@ -17,6 +17,7 @@ import {
   Redo2,
   Sparkles,
   Square,
+  Type,
   Undo2,
 } from '@lucide/vue'
 
@@ -47,6 +48,7 @@ const emit = defineEmits<{
 
 const TAB_ICONS = {
   slide: Presentation,
+  edit: Type,
   marks: PenLine,
   transition: GalleryHorizontalEnd,
   anim: Sparkles,
@@ -74,6 +76,7 @@ const courseTabsActive = computed(
 function tabIcon(id: string): (typeof TAB_ICONS)[keyof typeof TAB_ICONS] {
   if (
     id === 'slide' ||
+    id === 'edit' ||
     id === 'marks' ||
     id === 'transition' ||
     id === 'anim' ||
@@ -365,6 +368,10 @@ function onTabKey(event: KeyboardEvent): void {
 .ribbon-bar__glyph--slide {
   background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
   box-shadow: 0 1px 2px rgb(37 99 235 / 0.35);
+}
+.ribbon-bar__glyph--edit {
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  box-shadow: 0 1px 2px rgb(217 119 6 / 0.35);
 }
 .ribbon-bar__glyph--marks {
   background: linear-gradient(135deg, #c084fc 0%, #e879f9 100%);

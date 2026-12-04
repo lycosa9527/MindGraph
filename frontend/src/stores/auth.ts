@@ -150,6 +150,8 @@ export const useAuthStore = defineStore('auth', () => {
   const isPersonalTrial = computed(() => userRole.value === 'personal_trial')
   const isPersonalPaid = computed(() => userRole.value === 'personal_paid')
   const isPlatformLevel = computed(() => isSuperAdmin.value || isPlatformBd.value || isExpert.value)
+  /** Course builder. The catalog is shared across schools. */
+  const canAuthorCourses = computed(() => isSuperAdmin.value || isExpert.value)
   const isB2BOrgMember = computed(() => isSchoolAdmin.value || isTeacher.value)
   const isC2CConsumer = computed(() => isPersonalTrial.value || isPersonalPaid.value)
   /** Full platform admin — alias kept for existing admin-only routes */
@@ -1244,6 +1246,7 @@ export const useAuthStore = defineStore('auth', () => {
     isPersonalTrial,
     isPersonalPaid,
     isPlatformLevel,
+    canAuthorCourses,
     isB2BOrgMember,
     isC2CConsumer,
     isAdmin,

@@ -82,13 +82,15 @@ async def test_teacher_cannot_lead_own_org() -> None:
 
 
 def test_shared_catalog_edit_superadmin_rename_delete() -> None:
-    """Visiting staff share edits. Only a superadmin renames or deletes, and not the seed."""
+    """Experts and superadmins author. Only a superadmin renames or deletes, and not the seed."""
     draft = SimpleNamespace(is_system=False, owner_id=9, title={"zh": "课", "en": "Course"})
     seed = SimpleNamespace(is_system=True, owner_id=None, title={"zh": "种子", "en": "Seed"})
     expert = _user("expert", user_id=9)
     bd = _user("platform_bd", user_id=3)
     admin = _user("superadmin", user_id=1)
     assert can_edit_training_course(expert) is True
+    assert can_edit_training_course(admin) is True
+    assert can_edit_training_course(bd) is False
     assert can_rename_training_course(admin) is True
     assert can_rename_training_course(expert) is False
     assert can_rename_training_course(bd) is False

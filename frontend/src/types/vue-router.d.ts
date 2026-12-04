@@ -8,5 +8,7 @@ declare module 'vue-router' {
     authLayoutMinimal?: boolean
     /** Visiting instructor console (`/training`). */
     requiresTrainingLead?: boolean
+    /** Course builder. Experts and superadmins only. */
+    requiresCourseAuthor?: boolean
   }
 }

@@ -16,7 +16,11 @@ from config.settings import config
 from models.domain.auth import User
 from services.features.training.courses.constants import ROLE_MAX_BYTES, ROLE_MIME
 from services.features.training.courses.repository import add_asset, get_course
-from services.features.training.permissions import can_lead_any_training, is_org_teacher_target
+from services.features.training.permissions import (
+    can_edit_training_course,
+    can_lead_any_training,
+    is_org_teacher_target,
+)
 from services.features.training.session_store import get_session
 from services.features.training.session_view import is_active_session
 from services.features.training.storage.backend import (
@@ -70,7 +74,7 @@ class AssetInitBody(BaseModel):
 
 
 def _require_author(user: User) -> None:
-    if not can_lead_any_training(user):
+    if not can_edit_training_course(user):
         raise HTTPException(status_code=403, detail="Training author access required")
 
 

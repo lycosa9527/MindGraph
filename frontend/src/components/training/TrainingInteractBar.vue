@@ -15,8 +15,8 @@ import {
   openDragPractice,
 } from '@/composables/mindMap/useDragPractice'
 import { builderDiagramNodes } from '@/composables/training/builderDiagramBridge'
+import { applyInteractDiagramChoice } from '@/composables/training/trainingInteractChoice'
 import type { TrainingCourseStep } from '@/types/training'
-import { assignTrainingStepField } from '@/utils/trainingStepPatch'
 
 const props = defineProps<{
   step: TrainingCourseStep
@@ -29,7 +29,7 @@ const emit = defineEmits<{
 const { t } = useLanguage()
 const diagramChoices = VALID_DIAGRAM_TYPES.filter((type) => type !== 'mind_map')
 const diagramOptions = computed(() => [
-  { value: 'off', label: String(t('training.builder.interactDiagramNone')) },
+  { value: '', label: String(t('training.builder.interactDiagramNone')) },
   ...diagramChoices.map((type) => ({
     value: type,
     label: String(t(`sidebar.diagramType.${type}`)),
@@ -47,7 +47,7 @@ function open(): void {
 }
 
 function onDiagram(value: string): void {
-  assignTrainingStepField(props.step, 'interact_diagram', value && value !== 'off' ? value : null)
+  applyInteractDiagramChoice(props.step, value)
   emit('awake')
 }
 </script>

@@ -9,6 +9,7 @@ import {
   DIAGRAM_FRAME_PAD_PX,
   diagramBoxFromContent,
   diagramFramesNear,
+  diagramRendersInLayoutCanvas,
   viewportFillingBox,
   viewportHoldingInk,
   zoomFillingBox,
@@ -44,6 +45,8 @@ export function useTrainingDiagramFrame(options: {
   let viewport = { x: 0, y: 0, zoom: 1 }
   let dragFlow: DiagramExportFlowRect | null = null
   let dragSize = ''
+  /** Thinking maps and mind maps hug ink only after the whole diagram has fitted. */
+  let fittedCanvas = ''
 
   if (options.active()) diagramFrameReady.value = false
 
@@ -271,6 +274,10 @@ export function useTrainingDiagramFrame(options: {
       if (!session) return
       const stopFit = session.viewBus.on('view:fit_completed', (payload) => {
         if (diagramFrameHold.value) return
+        const step = options.step()
+        if (step && diagramRendersInLayoutCanvas(step.diagram_type)) {
+          fittedCanvas = `${trainingStepKey(step)}|${step.layout ?? ''}|${step.diagram_type ?? ''}`
+        }
         schedule(Boolean(payload.animate))
       })
       const stopZoom = session.viewBus.on('view:zoom_changed', (payload) => {
@@ -286,6 +293,11 @@ export function useTrainingDiagramFrame(options: {
         if (echo) {
           echo = false
           return
+        }
+        const step = options.step()
+        if (step && diagramRendersInLayoutCanvas(step.diagram_type)) {
+          const key = `${trainingStepKey(step)}|${step.layout ?? ''}|${step.diagram_type ?? ''}`
+          if (fittedCanvas !== key) return
         }
         schedule(false)
       })

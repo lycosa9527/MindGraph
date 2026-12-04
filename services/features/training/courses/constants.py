@@ -177,7 +177,7 @@ def optional_glasses_reveal(value: object) -> str:
     return text
 
 
-SLIDE_LAYOUTS = frozenset({"title", "title-sub", "side", "caption"})
+SLIDE_LAYOUTS = frozenset({"title-slide", "title", "title-sub", "side", "caption"})
 
 
 def optional_slide_layout(value: object) -> str | None:

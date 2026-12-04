@@ -249,6 +249,7 @@ function onVodResize(size: { width: number; height: number }): void {
       v-if="current"
       v-show="!previewing"
       :step="current"
+      :selected-id="selectedMarkId"
       :previewing="previewing"
       :save-label="saveLabel"
       :save-tone="saveTone"

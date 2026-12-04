@@ -263,6 +263,11 @@ defineExpose({
         </ElButton>
       </I18nTooltip>
 
+      <template v-if="props.minimal && $slots.trailing">
+        <div class="divider" />
+        <slot name="trailing" />
+      </template>
+
       <div
         v-if="!props.minimal && props.allowPresentationTools"
         class="divider"
@@ -428,6 +433,22 @@ defineExpose({
   cursor: move;
   touch-action: none;
   white-space: nowrap;
+}
+
+:deep(.zoom-delete) {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px !important;
+  padding: 0 !important;
+  background: transparent;
+  cursor: pointer;
+}
+
+:deep(.zoom-delete:hover) {
+  background-color: #fef2f2 !important;
+  color: #b91c1c !important;
 }
 
 /* Active hand tool state */
