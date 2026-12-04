@@ -5,11 +5,9 @@ import { ElButton } from 'element-plus'
 
 import {
   Clapperboard,
-  FileDown,
   GalleryHorizontalEnd,
   Glasses,
   Info,
-  Paintbrush,
   PanelLeftClose,
   PanelLeftOpen,
   PenLine,
@@ -17,7 +15,6 @@ import {
   Presentation,
   Puzzle,
   Redo2,
-  Search,
   Sparkles,
   Square,
   Undo2,
@@ -29,13 +26,6 @@ import {
   builderCanvasRibbonHosted,
   builderRibbonToolOwner,
 } from '@/composables/training/builderCanvasRibbon'
-import {
-  builderCanPaint,
-  builderExportOpen,
-  builderFindOpen,
-  builderPainterArm,
-  builderPainting,
-} from '@/composables/training/trainingBuilderPanels'
 import { builderHistory } from '@/composables/training/useTrainingBuilderHistory'
 import { useUIStore } from '@/stores/ui'
 
@@ -94,18 +84,6 @@ function tabIcon(id: string): (typeof TAB_ICONS)[keyof typeof TAB_ICONS] {
     return TAB_ICONS[id]
   }
   return Presentation
-}
-
-function openFind(): void {
-  builderFindOpen.value = true
-}
-
-function armPainter(): void {
-  builderPainterArm.value += 1
-}
-
-function openExport(): void {
-  builderExportOpen.value = true
 }
 
 function onTabKey(event: KeyboardEvent): void {
@@ -228,45 +206,6 @@ function onTabKey(event: KeyboardEvent): void {
       />
     </div>
     <div class="ribbon-bar__actions">
-      <template v-if="!readonly && !previewing">
-        <ElButton
-          text
-          class="ribbon-bar__action mark-painter-btn"
-          :class="{ 'is-on': builderPainting }"
-          :disabled="!builderCanPaint && !builderPainting"
-          :title="`${t('training.builder.formatPainter')} (Ctrl+Shift+C)`"
-          @click="armPainter"
-        >
-          <Paintbrush
-            :size="15"
-            aria-hidden="true"
-          />
-          <I18nText k="training.builder.formatPainter" />
-        </ElButton>
-        <ElButton
-          text
-          class="ribbon-bar__action"
-          :title="`${t('training.builder.findReplace')} (Ctrl+H)`"
-          @click="openFind"
-        >
-          <Search
-            :size="15"
-            aria-hidden="true"
-          />
-          <I18nText k="training.builder.find" />
-        </ElButton>
-        <ElButton
-          text
-          class="ribbon-bar__action"
-          @click="openExport"
-        >
-          <FileDown
-            :size="15"
-            aria-hidden="true"
-          />
-          <I18nText k="training.builder.export" />
-        </ElButton>
-      </template>
       <ElButton
         text
         class="ribbon-bar__action"
@@ -390,6 +329,7 @@ function onTabKey(event: KeyboardEvent): void {
   cursor: pointer;
 }
 .ribbon-bar__tab:hover:not(.is-active) {
+  border-radius: 10px 10px 0 0;
   background: rgb(255 255 255 / 0.7);
   color: #1f2937;
 }
@@ -521,10 +461,6 @@ function onTabKey(event: KeyboardEvent): void {
 .ribbon-bar__actions :deep(.el-button:hover) {
   background: rgb(255 255 255 / 0.72);
   color: #1f2937;
-}
-.ribbon-bar__actions :deep(.mark-painter-btn.is-on) {
-  background: #e7e5e4;
-  color: #1c1917;
 }
 .ribbon-bar__actions :deep(.ribbon-bar__action--preview) {
   color: #15803d;

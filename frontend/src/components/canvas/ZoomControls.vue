@@ -39,8 +39,10 @@ const props = withDefaults(
     allowOnlineCollab?: boolean
     /** Synced with canvas hand-tool state (owned by CanvasPage). */
     handToolActive?: boolean
-    /** Course-builder canvas: hand tool and fit only. */
+    /** Course-builder canvas: drag and fit only. */
     minimal?: boolean
+    /** Tooltip key for the fit button. */
+    fitKey?: string
   }>(),
   {
     zoom: null,
@@ -51,6 +53,7 @@ const props = withDefaults(
     allowPresentationTools: true,
     allowOnlineCollab: true,
     minimal: false,
+    fitKey: 'canvas.zoomControls.fitCanvas',
   }
 )
 
@@ -148,9 +151,18 @@ defineExpose({
 <template>
   <div class="zoom-controls z-20 flex items-center">
     <div class="rounded-xl p-1 flex items-center gap-0.5 shrink-0">
+      <slot
+        v-if="props.minimal"
+        name="leading"
+      />
+      <div
+        v-if="props.minimal && $slots.leading"
+        class="divider"
+      />
+
       <!-- Hand tool (hidden during presentation — use right-rail hand / pointer there) -->
       <I18nTooltip
-        v-if="!props.presentationRailOpen"
+        v-if="!props.minimal && !props.presentationRailOpen"
         k="canvas.zoomControls.hand"
         placement="top"
       >
@@ -165,7 +177,7 @@ defineExpose({
       </I18nTooltip>
 
       <div
-        v-if="!props.presentationRailOpen"
+        v-if="!props.minimal && !props.presentationRailOpen"
         class="divider"
       />
 
@@ -238,7 +250,7 @@ defineExpose({
 
       <!-- Fit to screen -->
       <I18nTooltip
-        k="canvas.zoomControls.fitCanvas"
+        :k="props.fitKey"
         placement="top"
       >
         <ElButton
@@ -403,6 +415,19 @@ defineExpose({
 
 :deep(.zoom-btn:active) {
   background-color: #d1d5db !important;
+}
+
+:deep(.zoom-drag) {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.2rem;
+  height: 28px !important;
+  padding: 0 0.45rem !important;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: move;
+  touch-action: none;
+  white-space: nowrap;
 }
 
 /* Active hand tool state */

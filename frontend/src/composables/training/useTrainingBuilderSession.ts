@@ -15,13 +15,7 @@ import {
 import { cloneTrainingStep, uploadedSlideSteps } from '@/composables/training/trainingBuilderSteps'
 import { flushPublishedBuilderSpec } from '@/composables/training/trainingCanvasSpec'
 import { requestTrainingModalsClose } from '@/composables/training/trainingCommands'
-import {
-  applyTrainingUiLock,
-  armTrainingUiLock,
-  captureOpenTrainingUiLock,
-  releaseTrainingUiLock,
-  takeArmedTrainingUiLock,
-} from '@/composables/training/trainingUiLock'
+import { releaseTrainingUiLock } from '@/composables/training/trainingUiLock'
 import { uploadTrainingFile } from '@/composables/training/uploadTrainingFile'
 import { useTrainingAuthoringBind } from '@/composables/training/useTrainingAuthoringBind'
 import { useTrainingBuilderAutosave } from '@/composables/training/useTrainingBuilderAutosave'
@@ -30,7 +24,6 @@ import { useTrainingBuilderSaveStatus } from '@/composables/training/useTraining
 import { useTrainingBuilderThumbs } from '@/composables/training/useTrainingBuilderThumbs'
 import { imageMarkSize, readPictureSize } from '@/config/trainingImageMark'
 import { TRAINING_TEXT_STROKE_NONE } from '@/config/trainingTextBubbles'
-import { TRAINING_MODALS } from '@/config/trainingUiTargets'
 import { useTrainingStore } from '@/stores/training'
 import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
 import type { TrainingCourseStep } from '@/types/training'
@@ -52,8 +45,6 @@ export type TrainingBuilderSessionApi = {
   onAddText: () => void
   previewMove: (delta: number) => Promise<void>
   onTopicsDrop: (pos: { x: number; y: number }) => void
-  onLockArm: () => void
-  onLock: (index: number) => void
   saveLabel: ReturnType<typeof useTrainingBuilderSaveStatus>['saveLabel']
   saveTone: ReturnType<typeof useTrainingBuilderSaveStatus>['saveTone']
 }
@@ -78,7 +69,6 @@ export function useTrainingBuilderSession(): TrainingBuilderSessionApi {
       selected: builder.selected,
       modal: builder.current?.modal_key ?? null,
       focus: builder.current?.focus_key ?? null,
-      lock: builder.current?.ui_lock ?? null,
     }),
     (next) => {
       if (!next.awake || !builder.courseId || !builder.current) return
@@ -86,7 +76,7 @@ export function useTrainingBuilderSession(): TrainingBuilderSessionApi {
         applyTrainingUiTarget({
           modalKey: next.modal,
           focusKey: next.focus,
-          uiLock: next.lock || next.modal,
+          uiLock: next.modal,
           hostModals: false,
         })
       )
@@ -275,34 +265,6 @@ export function useTrainingBuilderSession(): TrainingBuilderSessionApi {
     if (next !== builder.selected) await selectStep(next)
   }
 
-  function onLock(index: number): void {
-    const armed = takeArmedTrainingUiLock()
-    const step = builder.steps[index]
-    if (!step) return
-    if (step.ui_lock || step.modal_key) {
-      step.ui_lock = null
-      step.modal_key = null
-      if (index === builder.selected) {
-        applyTrainingUiLock(null)
-        requestTrainingModalsClose()
-      }
-      return
-    }
-    if (index !== builder.selected) {
-      notify.warningKey('training.builder.lockNeedStep')
-      return
-    }
-    const key = armed || captureOpenTrainingUiLock()
-    if (!key) {
-      notify.warningKey('training.builder.lockEmpty')
-      return
-    }
-    const modal = TRAINING_MODALS.some((item) => item.key === key)
-    if (modal) step.modal_key = key
-    else step.ui_lock = key
-    applyTrainingUiLock(key)
-  }
-
   function onTopicsDrop(pos: { x: number; y: number }): void {
     if (!builder.current) return
     builder.wake()
@@ -354,8 +316,6 @@ export function useTrainingBuilderSession(): TrainingBuilderSessionApi {
     onInsertPicture,
     previewMove,
     onTopicsDrop,
-    onLockArm: armTrainingUiLock,
-    onLock,
     saveLabel,
     saveTone,
   }

@@ -1,6 +1,13 @@
 /**
- * The order bubbles enter around a topic while a course slide opens.
+ * The order nodes enter while a course slide opens.
+ * A circle of bubbles is clockwise. A tree map follows its own columns.
  */
+import type { DiagramNode } from '@/types'
+import {
+  TREE_DIMENSION_LABEL_ID,
+  TREE_TOPIC_NODE_ID,
+  treeMapColumnsOf,
+} from '@/utils/treeMapIdentity'
 
 export type ClockPoint = { id: string; x: number; y: number }
 
@@ -39,6 +46,36 @@ export function doubleBubbleRevealOrder(
     .sort(byRow)
     .map((node) => node.id)
   return { similarities, differences }
+}
+
+export interface TreeRevealGroup {
+  categoryId: string
+  memberIds: string[]
+}
+
+/** Topic and the classifying label, then each category with the members under it. */
+export function treeMapRevealPlan(nodes: readonly DiagramNode[]): {
+  opening: string[]
+  groups: TreeRevealGroup[]
+} {
+  const opening: string[] = []
+  for (const node of nodes) {
+    if (!node.id) continue
+    const opens =
+      node.id === TREE_TOPIC_NODE_ID || node.id === TREE_DIMENSION_LABEL_ID || node.type === 'topic'
+    if (opens && !opening.includes(node.id)) opening.push(node.id)
+  }
+  const groups = treeMapColumnsOf(nodes).flatMap((column) => {
+    const categoryId = column.category.id
+    if (!categoryId) return []
+    return [
+      {
+        categoryId,
+        memberIds: column.leaves.flatMap((leaf) => (leaf.id ? [leaf.id] : [])),
+      },
+    ]
+  })
+  return { opening, groups }
 }
 
 function sideRank(role: DoubleBubbleRole | null): number {

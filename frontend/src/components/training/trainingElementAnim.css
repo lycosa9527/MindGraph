@@ -214,3 +214,74 @@
     transform: translate(-50%, -50%) scale(0.35) rotate(var(--mark-rot, 0deg));
   }
 }
+
+/* Gallery card: pulse, then the blue traveling ring used while a model is waiting. */
+@property --gallery-ring-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.intl-card.is-gallery-ring {
+  position: relative;
+  z-index: 2;
+  transition: none;
+  animation: gallery-card-pop var(--gallery-pop-ms, 700ms) ease-in-out forwards;
+}
+
+@keyframes gallery-card-pop {
+  0% {
+    scale: 1;
+  }
+  35% {
+    scale: 1.2;
+  }
+  64% {
+    scale: 0.92;
+  }
+  100% {
+    scale: 1.12;
+  }
+}
+
+.intl-card.is-gallery-ring::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 15px;
+  padding: 3px;
+  pointer-events: none;
+  --gallery-ring-angle: 0deg;
+  background: conic-gradient(
+    from var(--gallery-ring-angle) at 50% 50%,
+    rgba(147, 197, 253, 0.12) 0deg,
+    rgba(147, 197, 253, 0.08) 50deg,
+    #93c5fd 130deg,
+    #3b82f6 180deg,
+    #60a5fa 230deg,
+    rgba(147, 197, 253, 0.08) 310deg,
+    rgba(147, 197, 253, 0.12) 360deg
+  );
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  opacity: 0;
+  animation: gallery-ring-travel 1.8s linear infinite;
+  animation-delay: var(--gallery-pop-ms, 700ms);
+}
+
+@keyframes gallery-ring-travel {
+  0% {
+    opacity: 1;
+    --gallery-ring-angle: 0deg;
+  }
+  100% {
+    opacity: 1;
+    --gallery-ring-angle: 360deg;
+  }
+}

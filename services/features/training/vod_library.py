@@ -12,11 +12,20 @@ from typing import Any, Optional
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from models.domain.auth import User
 from models.domain.training import TrainingCourse, TrainingCourseStep
-from models.domain.vod import VOD_STATUS_READY, VodFolder, VodMedia
+from models.domain.vod import VOD_STATUS_READY, VodFolder, VodMedia, generate_vod_uuid
 from services.features.training.permissions import can_lead_any_training
-from services.features.vod.catalog import VodCatalogError, get_media, issue_play_token
-from services.features.vod.folders import serialize_folder
+from services.features.vod.catalog import (
+    VodCatalogError,
+    delete_catalog_media,
+    get_media,
+    issue_play_token,
+    issue_upload_signature,
+    register_media,
+    rename_media,
+)
+from services.features.vod.folders import create_folder, delete_folder, rename_folder, serialize_folder
 from utils.auth.expert_invited_org_ids import load_expert_invited_org_ids
 from utils.auth.roles import is_expert, is_platform_bd, is_superadmin
 
@@ -53,17 +62,148 @@ def _library_item(row: VodMedia) -> dict[str, Any]:
     }
 
 
+async def author_write_org(user: object) -> int:
+    """School a new folder or unfiled upload belongs to."""
+    if not can_lead_any_training(user):
+        raise TrainingVodError("forbidden", http_status=403)
+    raw = getattr(user, "organization_id", None)
+    if raw is not None:
+        return int(raw)
+    org_ids = await author_org_scope(user)
+    if org_ids is not None and len(org_ids) == 1:
+        return next(iter(org_ids))
+    raise TrainingVodError("organization_required", http_status=400)
+
+
+def upload_context_matches(source_context: str, organization_id: int, user_id: int) -> bool:
+    """True when the signature was issued for this school and author."""
+    prefix = f"org:{int(organization_id)}:user:{int(user_id)}:media:"
+    return source_context.startswith(prefix)
+
+
+async def _folder_in_scope(db: AsyncSession, user: object, folder_id: str) -> VodFolder:
+    if not can_lead_any_training(user):
+        raise TrainingVodError("forbidden", http_status=403)
+    org_ids = await author_org_scope(user)
+    stmt = select(VodFolder).where(VodFolder.id == folder_id)
+    if org_ids is not None:
+        stmt = stmt.where(VodFolder.organization_id.in_(org_ids))
+    row = (await db.execute(stmt)).scalar_one_or_none()
+    if row is None:
+        raise TrainingVodError("folder_not_found", http_status=404)
+    return row
+
+
+async def _upload_org(db: AsyncSession, user: object, folder_id: Optional[str]) -> int:
+    if folder_id:
+        folder = await _folder_in_scope(db, user, folder_id)
+        return int(folder.organization_id)
+    return await author_write_org(user)
+
+
+async def create_author_folder(db: AsyncSession, user: object, name: str) -> VodFolder:
+    """Add a folder in the author's school."""
+    org_id = await author_write_org(user)
+    try:
+        return await create_folder(db, org_id, name)
+    except VodCatalogError as exc:
+        raise TrainingVodError(exc.code, http_status=exc.http_status) from exc
+
+
+async def sign_author_upload(
+    db: AsyncSession,
+    user: object,
+    folder_id: Optional[str],
+) -> dict[str, Any]:
+    """One-time upload signature for the open folder, or the author's school."""
+    org_id = await _upload_org(db, user, folder_id)
+    try:
+        return issue_upload_signature(org_id, int(getattr(user, "id")), generate_vod_uuid())
+    except VodCatalogError as exc:
+        raise TrainingVodError(exc.code, http_status=exc.http_status) from exc
+
+
+async def register_author_media(
+    db: AsyncSession,
+    user: User,
+    file_id: str,
+    title: str,
+    folder_id: Optional[str],
+    source_context: str,
+) -> VodMedia:
+    """Store a finished upload in the folder it was signed for."""
+    org_id = await _upload_org(db, user, folder_id)
+    if not upload_context_matches(source_context, org_id, int(user.id)):
+        raise TrainingVodError("invalid_source", http_status=400)
+    try:
+        return await register_media(
+            db,
+            org_id,
+            user,
+            file_id,
+            title,
+            source_context=source_context,
+            folder_id=folder_id,
+        )
+    except VodCatalogError as exc:
+        raise TrainingVodError(exc.code, http_status=exc.http_status) from exc
+
+
+async def _media_in_scope(db: AsyncSession, user: object, media_id: str) -> VodMedia:
+    if not can_lead_any_training(user):
+        raise TrainingVodError("forbidden", http_status=403)
+    org_ids = await author_org_scope(user)
+    stmt = select(VodMedia).where(VodMedia.id == media_id)
+    if org_ids is not None:
+        stmt = stmt.where(VodMedia.organization_id.in_(org_ids))
+    row = (await db.execute(stmt)).scalar_one_or_none()
+    if row is None:
+        raise TrainingVodError("not_found", http_status=404)
+    return row
+
+
+async def rename_author_folder(db: AsyncSession, user: object, folder_id: str, name: str) -> VodFolder:
+    """Rename a folder the author can already see."""
+    row = await _folder_in_scope(db, user, folder_id)
+    try:
+        return await rename_folder(db, row, name)
+    except VodCatalogError as exc:
+        raise TrainingVodError(exc.code, http_status=exc.http_status) from exc
+
+
+async def delete_author_folder(db: AsyncSession, user: object, folder_id: str) -> None:
+    """Remove a folder. Its videos become unfiled."""
+    row = await _folder_in_scope(db, user, folder_id)
+    await delete_folder(db, row)
+
+
+async def rename_author_media(db: AsyncSession, user: object, media_id: str, title: str) -> VodMedia:
+    """Rename a video the author can already see."""
+    row = await _media_in_scope(db, user, media_id)
+    try:
+        return await rename_media(db, row, title)
+    except VodCatalogError as exc:
+        raise TrainingVodError(exc.code, http_status=exc.http_status) from exc
+
+
+async def delete_author_media(db: AsyncSession, user: object, media_id: str) -> None:
+    """Drop a video from the library and from Tencent when the call succeeds."""
+    row = await _media_in_scope(db, user, media_id)
+    try:
+        await delete_catalog_media(db, row)
+    except VodCatalogError as exc:
+        raise TrainingVodError(exc.code, http_status=exc.http_status) from exc
+
+
 async def list_author_library(db: AsyncSession, user: object) -> dict[str, Any]:
-    """Ready videos and folders the course author may place on a step."""
+    """Folders and videos the course author may browse, including ones still processing."""
     if not can_lead_any_training(user):
         raise TrainingVodError("forbidden", http_status=403)
     org_ids = await author_org_scope(user)
     if org_ids is not None and not org_ids:
         return {"folders": [], "items": []}
     folder_stmt = select(VodFolder).order_by(VodFolder.name.asc())
-    media_stmt = (
-        select(VodMedia).where(VodMedia.status == VOD_STATUS_READY).order_by(VodMedia.title.asc()).limit(LIBRARY_LIMIT)
-    )
+    media_stmt = select(VodMedia).order_by(VodMedia.title.asc()).limit(LIBRARY_LIMIT)
     if org_ids is not None:
         folder_stmt = folder_stmt.where(VodFolder.organization_id.in_(org_ids))
         media_stmt = media_stmt.where(VodMedia.organization_id.in_(org_ids))

@@ -56,6 +56,15 @@ export function armTrainingDeckNavigation(): void {
   }, 0)
 }
 
+/** Writes a page onto the open course slide, including a click outside the frame. */
+export function deliverTrainingDeckNavigation(target: TrainingDeckTarget): boolean {
+  if (sinks.length === 0) return false
+  const sink = sinks[sinks.length - 1]
+  if (!sink) return false
+  sink(target)
+  return true
+}
+
 export function consumeTrainingDeckNavigation(path: string, typeQuery: unknown): boolean {
   if (!armed || sinks.length === 0) return false
   armed = false

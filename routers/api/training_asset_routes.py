@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import uuid
+from collections.abc import AsyncIterator
 from typing import Optional
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
-from fastapi.responses import FileResponse, RedirectResponse, Response
+from fastapi.responses import FileResponse, RedirectResponse, Response, StreamingResponse
 from pydantic import BaseModel, Field
 
 from config.settings import config
@@ -23,6 +25,7 @@ from services.features.training.storage.backend import (
     create_presigned_put,
     get_bytes,
     head_object_async,
+    open_course_stream,
     put_bytes,
     storage_backend,
 )
@@ -42,6 +45,7 @@ from services.features.training.storage.keys import (
     build_object_key,
     course_id_from_key,
     is_scoped_course_object_key,
+    media_type_for_key,
     resolve_local_safe,
     suffix_for_upload,
     training_public_asset_url,
@@ -267,10 +271,29 @@ async def _serve_packed_role(normalized: str, proxy: bool) -> Response:
     return _repo_packed_role_response(parsed)
 
 
+async def _iter_course_stream(handle: object) -> AsyncIterator[bytes]:
+    """Yield COS chunks and close the body when the client stops reading."""
+    reader = getattr(handle, "read", None)
+    try:
+        while callable(reader):
+            chunk = await asyncio.to_thread(reader, 65536)
+            if not chunk:
+                break
+            if isinstance(chunk, str):
+                chunk = chunk.encode()
+            if isinstance(chunk, bytes):
+                yield chunk
+    finally:
+        closer = getattr(handle, "close", None)
+        if callable(closer):
+            await asyncio.to_thread(closer)
+
+
 @router.get("/assets/{asset_path:path}")
 async def download_training_asset(
     asset_path: str,
     proxy: bool = Query(default=False),
+    stream: bool = Query(default=False),
     current_user: User = Depends(get_current_user),
 ):
     """AuthZ then 302 presigned GET, or local/proxy bytes."""
@@ -300,13 +323,22 @@ async def download_training_asset(
         path = resolve_local_safe(normalized)
     except ValueError as exc:
         raise HTTPException(status_code=404, detail="Not found") from exc
+    media_type = media_type_for_key(normalized)
     if path.is_file():
-        return FileResponse(path, headers=_ASSET_CACHE)
+        return FileResponse(path, media_type=media_type, headers=_ASSET_CACHE)
+    if stream is True:
+        handle = await asyncio.to_thread(open_course_stream, normalized)
+        if handle is not None:
+            return StreamingResponse(
+                _iter_course_stream(handle),
+                media_type=media_type,
+                headers=_ASSET_CACHE,
+            )
     data = await get_bytes(normalized)
     if data is None:
         raise HTTPException(status_code=404, detail="Not found")
     return Response(
         content=data,
-        media_type="application/octet-stream",
+        media_type=media_type,
         headers=_ASSET_CACHE,
     )

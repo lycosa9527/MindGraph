@@ -85,8 +85,18 @@ describe('training course playback', () => {
     expect(shouldForceNavigate(slide, 4)).toBe(false)
   })
 
-  it('still force-navs a live canvas step', () => {
-    expect(shouldForceNavigate(snapshot(), 4)).toBe(true)
+  it('keeps a live canvas slide on the 16:9 stage', () => {
+    expect(shouldForceNavigate(snapshot(), 4)).toBe(false)
+    expect(
+      shouldForceNavigate(
+        snapshot({
+          course_id: null,
+          step: null,
+          diagram_type: 'mindmap',
+        }),
+        4
+      )
+    ).toBe(true)
   })
 
   it('pulls teachers to a selected app page when the box is checked', () => {
@@ -354,6 +364,7 @@ describe('training course playback', () => {
     expect(trainingModalsForPage('mindmate').map((modal) => modal.key)).toEqual(shell)
     expect(trainingModalsForPage('library').map((modal) => modal.key)).toEqual(shell)
     const step = blankPageStep(0)
+    applyPageKey(step, 'mindgraph')
     applyModalKey(step, 'account')
     applyPageKey(step, 'canvas')
     expect(step.modal_key).toBe('account')
@@ -363,7 +374,7 @@ describe('training course playback', () => {
   })
 
   it('treats the canvas as the MindGraph module and lists sidebar modules', () => {
-    expect(blankPageStep(0).page_key).toBe('mindgraph')
+    expect(blankPageStep(0).page_key).toBeNull()
     expect(trainingModuleKey('canvas')).toBe('mindgraph')
     expect(trainingModuleKey('mindmate')).toBe('mindmate')
     expect(trainingModuleKey(null)).toBeNull()

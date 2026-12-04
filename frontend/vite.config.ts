@@ -11,7 +11,7 @@ import { fileURLToPath } from 'url'
 import { VitePWA } from 'vite-plugin-pwa'
 import { visualizer } from 'rollup-plugin-visualizer'
 
-import { pdfjsStaticAssetsPlugin } from './vite/pdfjsStaticAssetsPlugin'
+import { pdfjsStaticAssetsPlugin } from './vite/pdfjsStaticAssetsPlugin.ts'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 

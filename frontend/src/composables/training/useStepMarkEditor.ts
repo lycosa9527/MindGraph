@@ -116,6 +116,7 @@ const SELECTABLE = new Set([
   'arrow',
   'role',
   'spotlight',
+  'topics',
 ])
 const PAGE_CLASS = 'live-shell__main--slide'
 export const MARK_CHROME = [
@@ -238,9 +239,15 @@ export function useStepMarkEditor(
   watch(
     () => props.selectedId,
     (id) => {
-      if (!id) return
+      if (!id) {
+        clearPicks()
+        return
+      }
       const index = props.overlays.findIndex((row) => row.id === id)
-      if (index < 0) return
+      if (index < 0) {
+        clearPicks()
+        return
+      }
       selectedIndex.value = index
       if (!picked.value.includes(props.overlays[index])) picked.value = [props.overlays[index]]
     }
@@ -255,6 +262,7 @@ export function useStepMarkEditor(
       picked.value = [last]
       selectedIndex.value = length - 1
       stageActive = true
+      emitSelect(ensureOverlayId(last))
     }
   )
 

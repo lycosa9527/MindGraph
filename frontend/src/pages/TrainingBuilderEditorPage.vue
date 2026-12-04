@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
 
 import { storeToRefs } from 'pinia'
 
@@ -13,6 +14,8 @@ import TrainingBuilderStage from '@/components/training/TrainingBuilderStage.vue
 import TrainingBuilderToolbar from '@/components/training/TrainingBuilderToolbar.vue'
 import TrainingCourseExportDialog from '@/components/training/TrainingCourseExportDialog.vue'
 import TrainingFindReplaceDialog from '@/components/training/TrainingFindReplaceDialog.vue'
+import TrainingPropsPane from '@/components/training/TrainingPropsPane.vue'
+import TrainingSideColumn from '@/components/training/TrainingSideColumn.vue'
 import TrainingTeacherPreview from '@/components/training/TrainingTeacherPreview.vue'
 import { useLanguage } from '@/composables'
 import {
@@ -32,12 +35,16 @@ import type { TrainingInsertField, TrainingSlideTransition } from '@/types/train
 import { assignTrainingStepField } from '@/utils/trainingStepPatch'
 
 const { t } = useLanguage()
+const router = useRouter()
 const builder = useTrainingBuilderStore()
 const railCollapsed = ref(false)
+const sideOpen = ref(false)
+const sideTab = ref<'props' | 'anim'>('props')
 const transitionPreview = ref(0)
 const {
   animPreview,
   animPane,
+  animPanePreserve,
   selectedMarkId,
   animNodes,
   onAnim,
@@ -46,11 +53,61 @@ const {
   onReveal,
   onAnimPreview,
 } = useTrainingAnimEditor()
+
+watch(animPane, (open) => {
+  if (!open) return
+  sideOpen.value = true
+  sideTab.value = 'anim'
+})
+
+function syncAnimMode(): void {
+  const wantAnim = sideOpen.value && sideTab.value === 'anim'
+  if (wantAnim === animPane.value) return
+  if (wantAnim) animPanePreserve.value = Boolean(selectedMarkId.value)
+  animPane.value = wantAnim
+}
+
+function onSideTab(tab: 'props' | 'anim'): void {
+  sideTab.value = tab
+  syncAnimMode()
+}
+
+function closeSide(): void {
+  sideOpen.value = false
+  animPane.value = false
+}
+
+function onAnimPane(open: boolean): void {
+  if (!open) {
+    closeSide()
+    return
+  }
+  sideOpen.value = true
+  sideTab.value = 'anim'
+  if (!animPane.value) animPane.value = true
+}
+
+function onSelectMark(id: string | null): void {
+  selectedMarkId.value = id
+  if (!id) return
+  const wasOpen = sideOpen.value
+  sideOpen.value = true
+  const overlay = builder.current?.overlays?.find((row) => row.id === id)
+  const styled =
+    overlay?.kind === 'text' ||
+    overlay?.kind === 'shape' ||
+    overlay?.kind === 'table' ||
+    overlay?.kind === 'image'
+  if (styled || !wasOpen) sideTab.value = 'props'
+  syncAnimMode()
+}
+
 const {
   steps,
   selected,
   busy,
   infoOpen,
+  courseId,
   previewing,
   previewFree,
   thumbs,
@@ -88,8 +145,6 @@ const {
   onInsertPicture,
   previewMove,
   onTopicsDrop,
-  onLockArm,
-  onLock,
   saveLabel,
   saveTone,
 } = session
@@ -172,6 +227,11 @@ function onInsertComment(): void {
   builder.addCurrentOverlay('text', { form: 'box', text: '', stroke: '#f59e0b' })
 }
 
+function onDeleted(): void {
+  builder.setInfoOpen(false)
+  void router.push({ name: 'TrainingBuilder' })
+}
+
 function onVodResize(size: { width: number; height: number }): void {
   const step = builder.current
   if (!step) return
@@ -213,15 +273,13 @@ function onVodResize(size: { width: number; height: number }): void {
         })
       "
       @image="onInsertPicture"
-      @lock-arm="onLockArm"
-      @lock="onLock(selected)"
       @save="save"
       @info="builder.setInfoOpen(true)"
       @preview="builder.togglePreview()"
       @transition="onTransition"
       @transition-preview="onTransitionPreview"
       @transition-all="onTransitionAll"
-      @anim-pane="animPane = $event"
+      @anim-pane="onAnimPane"
     />
     <TrainingBuilderInfoDialog
       v-model:open="infoOpen"
@@ -229,8 +287,11 @@ function onVodResize(size: { width: number; height: number }): void {
       v-model:description="description"
       v-model:menu-label="menuLabel"
       :busy="busy"
+      :system="builder.isSystem"
+      :course-id="courseId"
       @cover="onUpload('cover', $event)"
       @save="save"
+      @deleted="onDeleted"
     />
     <TrainingFindReplaceDialog @go="selectStep" />
     <TrainingCourseExportDialog :select="selectStep" />
@@ -251,8 +312,6 @@ function onVodResize(size: { width: number; height: number }): void {
         @hide="onHideSlide"
         @slides="runSlideCommand"
         @move="moveStep"
-        @lock-arm="onLockArm"
-        @lock="onLock"
         @update:collapsed="railCollapsed = $event"
       />
       <section
@@ -265,15 +324,12 @@ function onVodResize(size: { width: number; height: number }): void {
           :thumb="stageThumb"
           :hibernated="hibernated"
           :playing="previewing"
-          :play-audio="
-            !glassesHoldVoice &&
-            (!previewing || current.page_key === 'canvas' || current.type === 'canvas')
-          "
+          :play-audio="!previewing && !glassesHoldVoice"
           :can-next="previewCanNext"
           :transition-preview="transitionPreview"
           :anim-preview="animPreview"
           :selected-mark="selectedMarkId"
-          @select-mark="selectedMarkId = $event"
+          @select-mark="onSelectMark"
           @wake="builder.wake()"
           @topics="onTopicsDrop"
           @resize="onVodResize"
@@ -303,19 +359,34 @@ function onVodResize(size: { width: number; height: number }): void {
           </template>
         </TrainingBuilderNotes>
       </section>
-      <TrainingAnimPane
-        v-if="current && animPane && !previewing"
-        :step="current"
-        :selected-id="selectedMarkId"
-        :nodes="animNodes"
-        @close="animPane = false"
-        @select="selectedMarkId = $event"
-        @assign="onAnim"
-        @reorder="onAnimOrder"
-        @place="onAnimPlace"
-        @reveal="onReveal"
-        @preview="onAnimPreview"
-      />
+      <TrainingSideColumn
+        v-if="current && sideOpen && !previewing"
+        :tab="sideTab"
+        @tab="onSideTab"
+        @close="closeSide"
+      >
+        <TrainingPropsPane
+          v-show="sideTab === 'props'"
+          embedded
+          :step="current"
+          :selected-id="selectedMarkId"
+          @awake="builder.wake()"
+        />
+        <TrainingAnimPane
+          v-show="sideTab === 'anim'"
+          embedded
+          :step="current"
+          :selected-id="selectedMarkId"
+          :nodes="animNodes"
+          @close="closeSide"
+          @select="selectedMarkId = $event"
+          @assign="onAnim"
+          @reorder="onAnimOrder"
+          @place="onAnimPlace"
+          @reveal="onReveal"
+          @preview="onAnimPreview"
+        />
+      </TrainingSideColumn>
       <TrainingTeacherPreview
         v-if="previewing && current"
         :step="current"

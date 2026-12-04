@@ -10,8 +10,6 @@ import {
   Eraser,
   Image,
   Layers,
-  Lock,
-  LockOpen,
   PanelsTopLeft,
   Repeat,
   ShieldCheck,
@@ -25,10 +23,12 @@ import {
 
 import AdminSwissSegmented from '@/components/admin/swiss/AdminSwissSegmented.vue'
 import TrainingArrowPicker from '@/components/training/TrainingArrowPicker.vue'
+import TrainingBuilderAnimSync from '@/components/training/TrainingBuilderAnimSync.vue'
 import TrainingBuilderLayoutPicker from '@/components/training/TrainingBuilderLayoutPicker.vue'
 import TrainingBuilderMascotField from '@/components/training/TrainingBuilderMascotField.vue'
 import TrainingBuilderPickButton from '@/components/training/TrainingBuilderPickButton.vue'
 import TrainingBuilderRibbonBar from '@/components/training/TrainingBuilderRibbonBar.vue'
+import TrainingBuilderRibbonCommands from '@/components/training/TrainingBuilderRibbonCommands.vue'
 import TrainingBuilderRibbonExtras from '@/components/training/TrainingBuilderRibbonExtras.vue'
 import TrainingEmojiPicker from '@/components/training/TrainingEmojiPicker.vue'
 import TrainingInsertObjects from '@/components/training/TrainingInsertObjects.vue'
@@ -97,7 +97,7 @@ const props = withDefaults(
 )
 
 const emit = defineEmits<{
-  page: [key: TrainingPageKey]
+  page: [key: TrainingPageKey | 'blank']
   text: []
   emoji: [glyph: string]
   insertShape: [form: InsertShapeForm]
@@ -110,8 +110,6 @@ const emit = defineEmits<{
   roleAsset: [file: { id: string; url: string }]
   image: [file: File]
   awake: []
-  lockArm: []
-  lock: []
   save: []
   info: []
   preview: []
@@ -475,32 +473,6 @@ function clearSpotlight(): void {
               />
               <span><I18nText k="training.builder.pullUsers" /></span>
             </label>
-            <ElButton
-              size="small"
-              class="admin-swiss-btn"
-              :class="{ 'is-on': Boolean(step.ui_lock || step.modal_key) }"
-              :aria-pressed="Boolean(step.ui_lock || step.modal_key)"
-              @pointerdown="emit('lockArm')"
-              @click="emit('lock')"
-            >
-              <LockOpen
-                v-if="step.ui_lock || step.modal_key"
-                class="builder-ribbon__icon"
-                aria-hidden="true"
-              />
-              <Lock
-                v-else
-                class="builder-ribbon__icon"
-                aria-hidden="true"
-              />
-              <I18nText
-                :k="
-                  step.ui_lock || step.modal_key
-                    ? 'training.builder.unlock'
-                    : 'training.builder.lock'
-                "
-              />
-            </ElButton>
           </div>
         </section>
         <section class="builder-ribbon__group">
@@ -531,6 +503,14 @@ function clearSpotlight(): void {
                 <I18nText k="training.builder.alwaysPlay" />
               </span>
             </label>
+          </div>
+        </section>
+        <section
+          v-if="!readonly"
+          class="builder-ribbon__group"
+        >
+          <div class="builder-ribbon__tools">
+            <TrainingBuilderRibbonCommands :commands="['find', 'export']" />
           </div>
         </section>
       </div>
@@ -723,6 +703,14 @@ function clearSpotlight(): void {
             <TrainingBuilderMascotField @placed="onMascot" />
           </div>
         </section>
+        <section
+          v-if="!readonly"
+          class="builder-ribbon__group"
+        >
+          <div class="builder-ribbon__tools">
+            <TrainingBuilderRibbonCommands :commands="['paint']" />
+          </div>
+        </section>
       </div>
       <TrainingTransitionPane
         v-show="ribbonTab === 'transition'"
@@ -749,6 +737,7 @@ function clearSpotlight(): void {
                 k="training.builder.animPane"
               />
             </ElButton>
+            <TrainingBuilderAnimSync />
           </div>
         </section>
       </div>

@@ -1,19 +1,16 @@
 <script setup lang="ts">
-import { computed, onUnmounted, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 
-import TrainingInteractDock from '@/components/training/TrainingInteractDock.vue'
+import TrainingInteractNameBox from '@/components/training/TrainingInteractNameBox.vue'
 import TrainingSlidePreview from '@/components/training/TrainingSlidePreview.vue'
 import TrainingStepMarks from '@/components/training/TrainingStepMarks.vue'
 import TrainingVodPlayer from '@/components/training/TrainingVodPlayer.vue'
 import TrainingVoiceSubtitle from '@/components/training/TrainingVoiceSubtitle.vue'
-import { builderDiagramNodes } from '@/composables/training/builderDiagramBridge'
 import { builderExporting } from '@/composables/training/trainingBuilderPanels'
-import { registerTrainingDragKnock } from '@/composables/training/trainingDragKnock'
 import {
   nodeVodId,
   overlaysForReadNode,
   readFocusNodeId,
-  toggleInteractBlank,
 } from '@/composables/training/trainingInteract'
 import { overlayClientPercent } from '@/composables/training/trainingOverlayDrag'
 import {
@@ -25,8 +22,13 @@ import {
 import { useElementAnims } from '@/composables/training/useElementAnims'
 import { useSlideEntrance } from '@/composables/training/useSlideEntrance'
 import { voiceSubtitleKey, voiceSubtitleRun } from '@/composables/training/voiceSubtitleClock'
+import { useAuthStore } from '@/stores/auth'
+import { useTrainingStore } from '@/stores/training'
 import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
 import type { TrainingCourseStep } from '@/types/training'
+
+const auth = useAuthStore()
+const training = useTrainingStore()
 
 const props = withDefaults(
   defineProps<{
@@ -44,6 +46,15 @@ const props = withDefaults(
   }>(),
   { canNext: true, playAudio: null, playing: false, transitionPreview: 0, animPreview: 0 }
 )
+
+const nameRole = computed<'author' | 'teacher'>(() => {
+  const mine = Number(auth.user?.id)
+  const host = Number(training.snapshot.instructor_id)
+  const live = training.isLive || training.isPaused
+  const sameStep = training.snapshot.step_index === props.step.position
+  if (live && mine > 0 && host === mine && sameStep) return 'teacher'
+  return 'author'
+})
 
 const emit = defineEmits<{
   wake: []
@@ -79,25 +90,6 @@ const focusNodeId = computed(() => readFocusNodeId(props.step))
 const marks = computed(() => overlaysForReadNode(props.step.overlays || [], focusNodeId.value))
 const nodeVod = computed(() => nodeVodId(props.step, focusNodeId.value))
 const topicsDragLive = useTrainingTopicsDragLive()
-const showInteract = computed(() => {
-  const interactMode = props.step.interact?.mode
-  const canvas = props.step.page_key === 'canvas' || props.step.type === 'canvas'
-  return canvas && (interactMode === 'read' || interactMode === 'drag' || interactMode === 'quiz')
-})
-
-const releaseDragKnock = registerTrainingDragKnock((nodeId) => {
-  if (readInteractMode() !== 'drag') return
-  const node = builderDiagramNodes.value.find((row) => row.id === nodeId)
-  if (!node) return
-  emit('wake')
-  toggleInteractBlank(props.step, node)
-})
-
-function readInteractMode(): string | null {
-  return props.step.interact?.mode ?? null
-}
-
-onUnmounted(releaseDragKnock)
 
 function onStageClick(event: MouseEvent): void {
   const raw = event.target
@@ -134,7 +126,6 @@ function onDrop(event: DragEvent): void {
         entranceClass,
         {
           'builder-stage--hibernated': hibernated,
-          'builder-stage--dock': showInteract && !playing,
           'builder-stage--play': playing,
           'builder-stage--export': exporting,
         },
@@ -170,14 +161,14 @@ function onDrop(event: DragEvent): void {
         :step-key="`${step.id || index}:${focusNodeId}`"
         :can-next="false"
       />
+      <TrainingInteractNameBox
+        v-if="!exporting && step.interact_diagram"
+        :step="step"
+        :role="nameRole"
+      />
       <TrainingVoiceSubtitle
         :step="step"
         :run-key="subtitleKey"
-      />
-      <TrainingInteractDock
-        v-if="showInteract && !playing"
-        :step="step"
-        @awake="emit('wake')"
       />
       <div
         v-if="topicsDragLive && !readonly"
@@ -237,7 +228,7 @@ function onDrop(event: DragEvent): void {
 .builder-stage--export :deep(.diagram-box),
 .builder-stage--export :deep(.slide-preview__index),
 .builder-stage--export :deep(.mark-close),
-.builder-stage--export :deep(.text-bubble__bar),
+.builder-stage--export :deep(.object-bar),
 .builder-stage--export :deep(.mark-bar),
 .builder-stage--export :deep(.mark-handle),
 .builder-stage--export :deep(.insert-shape__radius),
@@ -253,12 +244,6 @@ function onDrop(event: DragEvent): void {
 }
 .builder-stage--hibernated {
   cursor: pointer;
-}
-.builder-stage--dock {
-  --builder-dock-width: min(16rem, 42%);
-}
-.builder-stage--dock :deep(.canvas-preview__zoom) {
-  right: calc(var(--builder-dock-width) + 0.75rem);
 }
 .builder-stage__catch {
   position: absolute;

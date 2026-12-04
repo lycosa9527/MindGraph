@@ -81,11 +81,20 @@ const VoiceNotesModal = defineAsyncComponent(
 const TrainingBanner = defineAsyncComponent(
   () => import('@/components/training/TrainingBanner.vue')
 )
+const TrainingCourseDownload = defineAsyncComponent(
+  () => import('@/components/training/TrainingCourseDownload.vue')
+)
 const TrainingFriendsRail = defineAsyncComponent(
   () => import('@/components/training/TrainingFriendsRail.vue')
 )
 const TrainingLessonOverlay = defineAsyncComponent(
   () => import('@/components/training/TrainingLessonOverlay.vue')
+)
+const TrainingClassStage = defineAsyncComponent(
+  () => import('@/components/training/TrainingClassStage.vue')
+)
+const TrainingInteractCanvasBar = defineAsyncComponent(
+  () => import('@/components/training/TrainingInteractCanvasBar.vue')
 )
 const TrainingFocusRing = defineAsyncComponent(
   () => import('@/components/training/TrainingFocusRing.vue')
@@ -548,8 +557,11 @@ onUnmounted(() => {
     <SwissGlassConfirmHost />
     <SwissGlassPromptHost />
     <TrainingBanner />
+    <TrainingCourseDownload />
     <TrainingFriendsRail />
     <TrainingLessonOverlay />
+    <TrainingClassStage />
+    <TrainingInteractCanvasBar />
     <TrainingNotesBar />
     <TrainingInstructorPad />
     <TrainingFocusRing />

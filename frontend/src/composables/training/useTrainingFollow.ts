@@ -26,6 +26,7 @@ import {
   trainingStepLocation,
 } from './applyTrainingSnapshot'
 import { applyTrainingUiTarget } from './applyTrainingUiTarget'
+import { bindTrainingLanEvents } from './courseLanShare'
 import { applyTrainingUiLock, releaseTrainingUiLock } from './trainingUiLock'
 
 export function useTrainingFollow(): void {
@@ -109,11 +110,10 @@ export function useTrainingFollow(): void {
     if (shouldForceNavigate(applied, training.lastAppliedSeq)) {
       const ok = await applyTrainingNavigate(router, route.path, applied)
       const step = applied.step
-      if (ok || step?.modal_key || step?.focus_key || step?.ui_lock) {
+      if (ok || step?.modal_key || step?.focus_key) {
         await applyTrainingUiTarget({
           modalKey: step?.modal_key,
           focusKey: step?.focus_key,
-          uiLock: step?.ui_lock,
         })
       } else {
         applyTrainingUiLock(null)
@@ -154,7 +154,9 @@ export function useTrainingFollow(): void {
     sourceUrl = url
     let errorHydrated = false
     next.onopen = () => {
+      const recovering = errorHydrated
       errorHydrated = false
+      if (recovering) void pullCommand()
     }
     next.addEventListener('seq', () => {
       void pullCommand()
@@ -166,6 +168,7 @@ export function useTrainingFollow(): void {
       training.bumpActivity()
       requestTrainingRosterInvalidate()
     })
+    bindTrainingLanEvents(next)
     next.onerror = () => {
       if (errorHydrated) return
       errorHydrated = true
@@ -212,6 +215,12 @@ export function useTrainingFollow(): void {
     sendActivity()
   }
 
+  function onOnline(): void {
+    if (!canRun() || !canOpenEvents()) return
+    if (source == null) openSource()
+    void pullCommand()
+  }
+
   watch(
     () => [
       authStore.isAuthenticated,
@@ -241,6 +250,7 @@ export function useTrainingFollow(): void {
   )
 
   document.addEventListener('visibilitychange', onVisibility)
+  window.addEventListener('online', onOnline)
   const stopFreeLock = router.beforeEach((to, from) => {
     return trainingFreeLockDecision(
       training.snapshot,
@@ -252,6 +262,7 @@ export function useTrainingFollow(): void {
   onUnmounted(() => {
     stopFreeLock()
     document.removeEventListener('visibilitychange', onVisibility)
+    window.removeEventListener('online', onOnline)
     disconnect()
     training.reset()
   })

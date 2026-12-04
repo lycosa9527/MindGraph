@@ -306,3 +306,4 @@ async def test_course_asset_fetches_cos_via_server_when_gate_off() -> None:
         )
     presign.assert_not_called()
     assert response.body == b"from-cos"
+    assert response.media_type == "image/png"

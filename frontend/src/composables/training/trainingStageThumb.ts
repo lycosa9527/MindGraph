@@ -31,7 +31,6 @@ export function trainingStepPageKey(step: TrainingCourseStep | null | undefined)
     step.mindmap_canvas_mode || '',
     step.modal_key || '',
     step.focus_key || '',
-    step.ui_lock || '',
     step.asset_url || '',
   ].join('|')
 }

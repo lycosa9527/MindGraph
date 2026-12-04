@@ -43,7 +43,7 @@ useTrainingRemoteSync()
 const { isPortrait } = useTrainingRemoteChrome(() => phase.value === 'live')
 
 function onMode(next: TrainingSteerMode): void {
-  if (next === trainingSteerMode(training.snapshot)) return
+  if (next === 'free' && next === trainingSteerMode(training.snapshot)) return
   requestTrainingFree(next === 'free')
 }
 
@@ -80,6 +80,7 @@ function confirmStop(): void {
           :can-prev="canPrev"
           :can-next="canNext"
           :busy="padBusy"
+          :show-mode="Boolean(training.snapshot.step?.interact_diagram)"
           :mode="trainingSteerMode(training.snapshot)"
           @prev="requestTrainingStep(-1)"
           @next="requestTrainingStep(1)"

@@ -4,6 +4,7 @@ import {
   clockwiseFromTop,
   doubleBubbleRevealOrder,
   linesBetweenShown,
+  treeMapRevealPlan,
 } from '@/composables/training/glassesPlay'
 import { mindGlassDemoSteps } from '@/composables/training/mindGlassDemo'
 
@@ -41,6 +42,42 @@ describe('glasses play', () => {
     ])
     expect(order.similarities).toEqual(['share-a', 'share-b'])
     expect(order.differences).toEqual(['left-0', 'right-1', 'left-1'])
+  })
+
+  it('reads a tree map as the topic, then each category with its members', () => {
+    const plan = treeMapRevealPlan([
+      { id: 'tree-topic', type: 'topic', text: '动物' },
+      { id: 'dimension-label', type: 'label', text: '种类' },
+      {
+        id: 'birds',
+        type: 'branch',
+        text: '鸟',
+        data: { nodeType: 'branch', categoryIndex: 1 },
+      },
+      {
+        id: 'robin',
+        type: 'branch',
+        text: '知更鸟',
+        data: { nodeType: 'leaf', categoryIndex: 1, leafIndex: 0, parentCategoryId: 'birds' },
+      },
+      {
+        id: 'fish',
+        type: 'branch',
+        text: '鱼',
+        data: { nodeType: 'branch', categoryIndex: 0 },
+      },
+      {
+        id: 'carp',
+        type: 'branch',
+        text: '鲤鱼',
+        data: { nodeType: 'leaf', categoryIndex: 0, leafIndex: 0, parentCategoryId: 'fish' },
+      },
+    ])
+    expect(plan.opening).toEqual(['tree-topic', 'dimension-label'])
+    expect(plan.groups).toEqual([
+      { categoryId: 'fish', memberIds: ['carp'] },
+      { categoryId: 'birds', memberIds: ['robin'] },
+    ])
   })
 
   it('builds the three demo slides', () => {

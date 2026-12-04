@@ -22,6 +22,7 @@ from services.utils.tencent_cos_client import (
     get_object_bytes,
     head_object,
     list_prefix,
+    open_object_stream,
     upload_bytes,
 )
 
@@ -54,10 +55,7 @@ def put_bytes_sync(
     *,
     content_type: Optional[str] = None,
 ) -> str:
-    """Write bytes to COS or local; returns logical key."""
-    path = resolve_local_safe(logical_key)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(data)
+    """Write course bytes to COS, or to local disk when the dev gate is off."""
     backend = storage_backend()
     uploaded = True
     cos_key = ""
@@ -69,6 +67,10 @@ def put_bytes_sync(
             content_type=content_type,
             log_prefix="[Training/COS]",
         )
+    else:
+        path = resolve_local_safe(logical_key)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
     log_training(
         logger,
         "put_bytes",
@@ -80,6 +82,8 @@ def put_bytes_sync(
         bytes=len(data),
         uploaded=uploaded,
     )
+    if backend == STORAGE_COS and not uploaded:
+        raise RuntimeError(f"Training COS upload failed: {logical_key}")
     return logical_key
 
 
@@ -143,6 +147,13 @@ async def put_bytes(
 async def get_bytes(logical_key: str) -> Optional[bytes]:
     """Async read that offloads disk/COS I/O off the event loop."""
     return await asyncio.to_thread(get_bytes_sync, logical_key)
+
+
+def open_course_stream(logical_key: str) -> Optional[object]:
+    """Readable COS body for one course object, or None when COS has no such object."""
+    if not cos_training_enabled():
+        return None
+    return open_object_stream(full_cos_key(logical_key), log_prefix="[Training/COS]")
 
 
 async def head_object_async(logical_key: str) -> Optional[dict]:

@@ -2,6 +2,7 @@
  * Plays a slide's glasses reveal on the open canvas. The topic expands first,
  * then each surrounding node swooshes in clockwise with the line that joins it.
  * A double bubble names itself, enlarges the two topics, then the shared nodes, then the differences.
+ * A tree map either brings each category in with its members, or names the categories and then fills each group.
  */
 import { builderDiagramSession } from '@/composables/training/builderDiagramBridge'
 import {
@@ -11,6 +12,7 @@ import {
   doubleBubbleRevealOrder,
   linesBetweenShown,
 } from '@/composables/training/glassesPlay'
+import { revealBeats } from '@/config/diagramRevealBeats'
 import { i18n } from '@/i18n'
 import { useDiagramStore } from '@/stores/diagram'
 import type { Connection, DiagramNode } from '@/types'
@@ -80,8 +82,7 @@ export function drawnDiagramLinks(root: HTMLElement): ShownLink[] {
 async function whenDiagramReady(root: HTMLElement): Promise<DrawnSession> {
   for (let attempt = 0; attempt < 15; attempt += 1) {
     const drawn = drawnSession(root)
-    const bubbles = drawn.nodes.filter((node) => node.type === 'bubble')
-    if (bubbles.some((node) => nodeElement(root, node.id))) return drawn
+    if (drawn.nodes.some((node) => node.id && nodeElement(root, node.id))) return drawn
     await wait(200)
   }
   return drawnSession(root)
@@ -375,6 +376,60 @@ function placeTitle(title: HTMLElement, surface: HTMLElement): void {
   title.style.top = `${box.top + box.height * 0.16}px`
 }
 
+async function revealBatch(
+  ids: readonly string[],
+  root: HTMLElement,
+  links: ShownLink[],
+  shown: Set<string>,
+  drawn: Set<string>
+): Promise<void> {
+  let arrived = false
+  for (const id of ids) {
+    const element = nodeElement(root, id)
+    if (!element) continue
+    shown.add(id)
+    enlarge(element, '1')
+    arrived = true
+  }
+  if (arrived) drawReadyLines(links, shown, drawn)
+}
+
+async function playBeats(
+  root: HTMLElement,
+  links: ShownLink[],
+  pace: number,
+  beats: readonly (readonly string[])[]
+): Promise<void> {
+  const ids = beats.flat()
+  const elements = ids
+    .map((id) => nodeElement(root, id))
+    .filter((node): node is HTMLElement => node instanceof HTMLElement)
+  if (!elements.length) return
+  const shown = new Set<string>()
+  const drawn = new Set<string>()
+  const surface = flowSurface(root)
+  ensureLineStyle()
+  surface.classList.add('glasses-reveal-lines')
+  let frame = window.requestAnimationFrame(function tick() {
+    stampLines(surface, drawn)
+    frame = window.requestAnimationFrame(tick)
+  })
+  try {
+    for (const node of elements) hideForStage(node)
+    await wait(40)
+    for (const beat of beats) {
+      if (!beat.length) continue
+      await revealBatch(beat, root, links, shown, drawn)
+      await wait(pace)
+    }
+    await wait(SWOOSH_MS)
+  } finally {
+    window.cancelAnimationFrame(frame)
+    releaseLines(surface)
+    for (const node of elements) clearMotion(node)
+  }
+}
+
 async function revealIds(
   ids: string[],
   nodes: DiagramNode[],
@@ -479,10 +534,15 @@ export async function playGlassesReveal(
   reveal: string,
   pace = 280
 ): Promise<void> {
-  if (reveal !== 'clockwise' && reveal !== 'highlight' && reveal !== 'stages') return
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const drawn = await whenDiagramReady(root)
   const gap = Math.min(800, Math.max(160, pace))
+  const beats = revealBeats(reveal, drawn.nodes, drawn.links)
+  if (beats) {
+    await playBeats(root, drawn.links, gap, beats)
+    return
+  }
+  if (reveal !== 'clockwise' && reveal !== 'highlight' && reveal !== 'stages') return
   if (reveal === 'stages') {
     await playDoubleBubble(root, drawn.nodes, drawn.links, gap)
     return

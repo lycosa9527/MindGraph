@@ -1,16 +1,27 @@
 <script setup lang="ts">
-import { computed, inject, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, inject, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 import { storeToRefs } from 'pinia'
 
+import { Move } from '@lucide/vue'
+
 import { CanvasChrome, CanvasTopBar, MindMapSidePanel, ZoomControls } from '@/components/canvas'
+import DragPracticePanel from '@/components/canvas/DragPracticePanel.vue'
+import DragPracticeSetupModal from '@/components/canvas/DragPracticeSetupModal.vue'
+import I18nText from '@/components/common/I18nText.vue'
+import I18nTooltip from '@/components/common/I18nTooltip.vue'
 import DiagramCanvasHost from '@/components/diagram/DiagramCanvasHost.vue'
 import DiagramSessionProvider from '@/components/diagram/DiagramSessionProvider.vue'
 import { OnlineCollabModal } from '@/components/workshop'
 import { normalizeDiagramTypeKey } from '@/composables/canvasPage/newCanvasBootstrap'
 import { useMindMapSideToolbarState } from '@/composables/canvasToolbar/useMindMapSideToolbarState'
 import { eventBus } from '@/composables/core/useEventBus'
+import {
+  dragPracticeSetupOpen,
+  exitDragPractice,
+  isDragPracticeSplitOpen,
+} from '@/composables/mindMap/useDragPractice'
 import {
   bindBuilderDiagramSession,
   builderDiagramNodes,
@@ -20,6 +31,8 @@ import {
   sameBoundStep,
   trainingStepKey,
 } from '@/composables/training/builderDiagramBridge'
+import { holdDiagramFrame } from '@/composables/training/diagramFramePlacement'
+import { fitDiagramToSlide } from '@/composables/training/fitDiagramToSlide'
 import {
   preferMindMapTreeIfRicher,
   readStepDiagramSpec,
@@ -42,6 +55,10 @@ import { readFocusNodeId, readInteract } from '@/composables/training/trainingIn
 import { alignInteractWithDiagram } from '@/composables/training/trainingInteractAlign'
 import { applyTrainingTopicToDiagram } from '@/composables/training/trainingTopicApply'
 import { TRAINING_LOCK_SCOPE, registerTrainingUiLock } from '@/composables/training/trainingUiLock'
+import { useDiagramBoxPointer } from '@/composables/training/useDiagramBoxPointer'
+import { useTrainingDiagramFrame } from '@/composables/training/useTrainingDiagramFrame'
+import { diagramToolStyle } from '@/config/diagramToolPlacement'
+import { diagramBox } from '@/config/trainingSlideLayouts'
 import type { DiagramSession } from '@/stores/diagram'
 import { defaultTemplateForUi } from '@/stores/specLoader/defaultTemplates'
 import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
@@ -55,6 +72,7 @@ import {
 } from '@/utils/mindMapCanvasMode'
 import { cloneShowcaseDiagramSpec } from '@/utils/showcaseDiagramThumbnail'
 import { isTrainingBuilderPath } from '@/utils/trainingClient'
+import { assignTrainingStepField } from '@/utils/trainingStepPatch'
 
 const props = withDefaults(
   defineProps<{
@@ -101,7 +119,6 @@ function hydrateSpec(): Record<string, unknown> | null {
 }
 
 const collabOpen = ref(false)
-const handToolActive = ref(false)
 const providerRef = ref<{ session: DiagramSession } | null>(null)
 const owner = `TrainingCanvasPreview:${Math.random().toString(36).slice(2, 8)}`
 
@@ -250,24 +267,42 @@ function previewViewBus() {
   return providerRef.value?.session.viewBus ?? null
 }
 
-function onFitCanvas(): void {
-  previewViewBus()?.emit('view:fit_to_canvas_requested', { animate: true, userInitiated: true })
+function onFitSlide(): void {
+  const step = props.step
+  const host = slideHost()
+  const fitted = host && props.interactive && props.publishBridge ? fitDiagramToSlide(host) : null
+  if (!step || !fitted) {
+    previewViewBus()?.emit('view:fit_to_canvas_requested', { animate: true, userInitiated: true })
+    return
+  }
+  holdDiagramFrame(160)
+  assignTrainingStepField(step, 'diagram_box', fitted.box)
+  const viewport = fitted.viewport
+  void nextTick().then(() => {
+    previewViewBus()?.emit('view:viewport_apply_requested', viewport)
+  })
+}
+
+function refitDiagramFrame(): void {
+  previewViewBus()?.emit('view:fit_to_canvas_requested', { animate: false })
 }
 
 const REFIT_DEBOUNCE_MS = 160
 const rootEl = ref<HTMLElement | null>(null)
 let refitTimer = 0
-let lastSize = ''
+let lastHost = ''
 const resizeWatch =
   typeof ResizeObserver === 'undefined'
     ? null
-    : new ResizeObserver((entries) => {
-        const box = entries[0]?.contentRect
-        if (!box || props.followWalk) return
-        const size = `${Math.round(box.width)}x${Math.round(box.height)}`
-        const first = !lastSize
-        lastSize = size
-        if (first || box.width < 1 || box.height < 1) return
+    : new ResizeObserver(() => {
+        if (props.followWalk) return
+        const host = rootEl.value?.closest('.live-shell__main')
+        if (!(host instanceof HTMLElement)) return
+        const size = `${Math.round(host.clientWidth)}x${Math.round(host.clientHeight)}`
+        const first = !lastHost
+        if (size === lastHost) return
+        lastHost = size
+        if (first || host.clientWidth < 1 || host.clientHeight < 1) return
         window.clearTimeout(refitTimer)
         refitTimer = window.setTimeout(() => {
           previewViewBus()?.emit('view:fit_to_canvas_requested', { animate: false })
@@ -279,11 +314,44 @@ watch(rootEl, (el, previous) => {
   if (el) resizeWatch?.observe(el)
 })
 
-function onHandToolToggle(active: boolean): void {
-  handToolActive.value = active
+useTrainingDiagramFrame({
+  active: () => props.interactive && props.publishBridge && !previewing.value,
+  step: () => props.step,
+  host: () => {
+    const main = rootEl.value?.closest('.live-shell__main')
+    return main instanceof HTMLElement ? main : null
+  },
+  session: () => providerRef.value?.session ?? null,
+  refit: refitDiagramFrame,
+})
+
+function slideHost(): HTMLElement | null {
+  const main = rootEl.value?.closest('.live-shell__main')
+  return main instanceof HTMLElement ? main : null
 }
 
+const dragPracticeOpen = computed(
+  () => props.interactive && (dragPracticeSetupOpen.value || isDragPracticeSplitOpen())
+)
+
+watch(
+  () => trainingStepKey(props.step),
+  (key, previous) => {
+    if (!previous || key === previous || !dragPracticeOpen.value) return
+    exitDragPractice()
+  }
+)
+
+const toolHost = computed(() => slideHost())
+const toolStyle = computed(() => diagramToolStyle(props.step?.diagram_type, diagramBox(props.step)))
+const {
+  begin: beginBoxDrag,
+  move: moveBox,
+  end: endBoxDrag,
+} = useDiagramBoxPointer(() => props.step, slideHost)
+
 onUnmounted(() => {
+  if (dragPracticeOpen.value) exitDragPractice()
   window.clearTimeout(refitTimer)
   resizeWatch?.disconnect()
   if (trainingDragHint.value && !trainingDragHint.value.editable) closeTrainingDragHint()
@@ -305,6 +373,7 @@ onUnmounted(() => {
   <div
     ref="rootEl"
     class="canvas-preview"
+    :class="{ 'canvas-page--drag-practice': interactive && isDragPracticeSplitOpen() }"
   >
     <DiagramSessionProvider
       v-if="spec"
@@ -321,22 +390,59 @@ onUnmounted(() => {
       >
         <CanvasTopBar :preview-lock="!deckNav" />
       </CanvasChrome>
-      <div class="canvas-preview__body">
+      <div
+        class="canvas-preview__body"
+        :class="{ 'is-drag-practice': interactive && isDragPracticeSplitOpen() }"
+      >
         <DiagramCanvasHost
           class="canvas-preview__host"
           :show-minimap="false"
           :show-background="false"
           :fit-view-on-init="!followWalk"
-          :hand-tool-active="handToolActive || !interactive"
+          tight-fit
+          :hand-tool-active="!interactive"
           :presentation-hand-pan-mode="!interactive"
         />
-        <ZoomControls
-          class="canvas-preview__zoom"
-          minimal
-          :hand-tool-active="handToolActive || !interactive"
-          @hand-tool-toggle="onHandToolToggle"
-          @fit-to-screen="onFitCanvas"
-        />
+        <Teleport
+          v-if="toolHost"
+          :to="toolHost"
+        >
+          <ZoomControls
+            class="canvas-preview__zoom"
+            :style="toolStyle"
+            minimal
+            fit-key="training.builder.fitSlide"
+            :hand-tool-active="!interactive"
+            @fit-to-screen="onFitSlide"
+          >
+            <template
+              v-if="interactive"
+              #leading
+            >
+              <I18nTooltip
+                k="training.builder.diagramBoxMove"
+                placement="top"
+              >
+                <button
+                  type="button"
+                  class="zoom-btn zoom-drag"
+                  @pointerdown="beginBoxDrag('move', $event)"
+                  @pointermove="moveBox"
+                  @pointerup="endBoxDrag"
+                  @pointercancel="endBoxDrag"
+                >
+                  <Move
+                    class="w-4 h-4"
+                    aria-hidden="true"
+                  />
+                  <I18nText k="training.builder.diagramDrag" />
+                </button>
+              </I18nTooltip>
+            </template>
+          </ZoomControls>
+        </Teleport>
+        <DragPracticePanel v-if="interactive && isDragPracticeSplitOpen()" />
+        <DragPracticeSetupModal v-if="interactive" />
         <MindMapSidePanel
           v-if="publishBridge && activeTool"
           class="canvas-preview__side"
@@ -370,6 +476,18 @@ onUnmounted(() => {
   min-height: 0;
   flex: 1;
 }
+.canvas-preview__body.is-drag-practice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(320px, 42%);
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+}
+.canvas-preview__body.is-drag-practice .canvas-preview__host {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
 .canvas-preview__host {
   height: 100%;
   min-height: 8rem;
@@ -380,9 +498,7 @@ onUnmounted(() => {
 }
 .canvas-preview__zoom {
   position: absolute;
-  right: 0.75rem;
-  bottom: 0.75rem;
-  z-index: 4;
+  z-index: 30;
 }
 .canvas-preview__side {
   position: absolute;

@@ -5,21 +5,33 @@ import { useRoute } from 'vue-router'
 import TrainingStepMarks from '@/components/training/TrainingStepMarks.vue'
 import TrainingVodPlayer from '@/components/training/TrainingVodPlayer.vue'
 import TrainingVoiceSubtitle from '@/components/training/TrainingVoiceSubtitle.vue'
-import { liveLessonCoversMedia, liveLessonStep } from '@/composables/training/applyTrainingSnapshot'
+import {
+  followerClassSlide,
+  liveLessonCoversMedia,
+  liveLessonStep,
+} from '@/composables/training/applyTrainingSnapshot'
+import { courseAssetUrl } from '@/composables/training/coursePackCache'
 import {
   nodeVodId,
   overlaysForReadNode,
   readFocusNodeId,
 } from '@/composables/training/trainingInteract'
+import { interactCanvasEditing } from '@/composables/training/trainingInteractCanvas'
 import {
   startVoiceSubtitle,
   stopVoiceSubtitle,
   voiceSubtitleKey,
 } from '@/composables/training/voiceSubtitleClock'
+import { useAuthStore } from '@/stores/auth'
 import { useTrainingStore } from '@/stores/training'
-import { shouldHideTrainingDesktopChrome, shouldSkipTrainingFollow } from '@/utils/trainingClient'
+import {
+  isTrainingBuilderPath,
+  shouldHideTrainingDesktopChrome,
+  shouldSkipTrainingFollow,
+} from '@/utils/trainingClient'
 
 const route = useRoute()
+const auth = useAuthStore()
 const training = useTrainingStore()
 
 const liveStep = computed(() =>
@@ -37,8 +49,16 @@ const nodeVod = computed(() =>
   liveStep.value ? nodeVodId(liveStep.value, focusNodeId.value) : null
 )
 const hasVod = computed(() => Boolean(liveStep.value?.vod_media_id || nodeVod.value))
+const classSlide = computed(() =>
+  followerClassSlide(training.snapshot, Number(auth.user?.id) || null, {
+    builder: isTrainingBuilderPath(route.path),
+    editing: interactCanvasEditing.value,
+  })
+)
 const visible = computed(() =>
-  Boolean(liveStep.value && (coverMedia.value || marks.value.length || hasVod.value))
+  Boolean(
+    !classSlide.value && liveStep.value && (coverMedia.value || marks.value.length || hasVod.value)
+  )
 )
 const subtitleKey = computed(() =>
   voiceSubtitleKey(training.snapshot.course_id, training.snapshot.step_index ?? 0)
@@ -66,13 +86,13 @@ watch(
     <img
       v-if="coverMedia && liveStep.type === 'slide' && liveStep.asset_url"
       class="lesson-overlay__media"
-      :src="liveStep.asset_url"
+      :src="courseAssetUrl(liveStep.asset_url)"
       alt=""
     />
     <video
       v-else-if="coverMedia && liveStep.type === 'video' && liveStep.asset_url"
       class="lesson-overlay__media"
-      :src="liveStep.asset_url"
+      :src="courseAssetUrl(liveStep.asset_url)"
       controls
     />
     <TrainingVodPlayer

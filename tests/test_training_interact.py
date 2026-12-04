@@ -154,3 +154,12 @@ def test_step_payload_keeps_slide_transition() -> None:
     assert _step_payload({"type": "page", "transition": {"effect": "fly"}})["transition"] is None
     snapshot = snapshot_step_payload({"type": "page", "transition": payload["transition"]})
     assert snapshot["transition"]["effect"] == "wipe"
+
+
+def test_step_payload_keeps_interact_diagram() -> None:
+    """The class exercise remembers a known diagram and drops anything else."""
+    payload = _step_payload({"type": "page", "interact_diagram": "tree_map"})
+    assert payload["interact_diagram"] == "tree_map"
+    assert snapshot_step_payload(payload)["interact_diagram"] == "tree_map"
+    assert _step_payload({"type": "page", "interact_diagram": "mind_map"})["interact_diagram"] == "mindmap"
+    assert _step_payload({"type": "page", "interact_diagram": "poster"})["interact_diagram"] is None

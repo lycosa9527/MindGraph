@@ -1,13 +1,9 @@
 /**
- * Voiceover sync: an entrance can start when a subtitle phrase is spoken.
+ * Voiceover sync: entrances keep the order set in the animation pane.
+ * Matching stamps each one onto a phrase of the slide voiceover.
  * Phrase times come from the recording length, paced like the on-screen subtitles.
  */
-import {
-  type AnimEntry,
-  animEntries,
-  elementMotionMap,
-  writeStepAnim,
-} from '@/config/trainingElementAnims'
+import { animEntries, writeStepAnim } from '@/config/trainingElementAnims'
 import { subtitlePhraseStarts, subtitlePhrases } from '@/config/trainingSubtitles'
 import type { TrainingCourseStep, TrainingOverlayAnim } from '@/types/training'
 
@@ -33,34 +29,35 @@ function unsynced(anim: TrainingOverlayAnim): TrainingOverlayAnim {
   return rest
 }
 
-/** Renumbers play order by start time so the animation pane lists them as they happen. */
-function orderByStart(step: TrainingCourseStep, starts: Record<string, number>): void {
-  const entries = animEntries(step)
-  const keyed = entries.map((entry, index) => ({
-    entry,
-    index,
-    start: typeof entry.anim.at === 'number' ? entry.anim.at : (starts[entry.id] ?? 0),
-  }))
-  keyed.sort((left, right) => left.start - right.start || left.index - right.index)
-  keyed.forEach(({ entry }: { entry: AnimEntry }, order) => {
-    writeStepAnim(step, entry.id, { ...entry.anim, order })
-  })
+function timed(anim: TrainingOverlayAnim, phrase: VoicePhrase | null): TrainingOverlayAnim {
+  const base = unsynced(anim)
+  return phrase ? { ...base, at: phrase.start, cue: phrase.index } : base
 }
 
-/** Starts an entrance with `phrase`, or back to following the one before when null. */
+function alreadyTimed(anim: TrainingOverlayAnim, phrase: VoicePhrase | null): boolean {
+  if (!phrase) return anim.at === undefined && anim.cue === undefined
+  return anim.at === phrase.start && anim.cue === phrase.index
+}
+
+/** Starts an entrance with `phrase`, or back to following the one before when null. Play order stays. */
 export function syncAnimToPhrase(
   step: TrainingCourseStep,
   id: string,
   phrase: VoicePhrase | null
 ): boolean {
   const entry = animEntries(step).find((row) => row.id === id)
-  if (!entry) return false
-  const before = elementMotionMap(step)
-  const starts = Object.fromEntries(Object.entries(before).map(([key, row]) => [key, row.delay]))
-  const base = unsynced(entry.anim)
-  writeStepAnim(step, id, phrase ? { ...base, at: phrase.start, cue: phrase.index } : base)
-  orderByStart(step, starts)
+  if (!entry || alreadyTimed(entry.anim, phrase)) return false
+  writeStepAnim(step, id, timed(entry.anim, phrase))
   return true
+}
+
+/** Pairs entrances, in the order already set, with the voiceover phrases. */
+export function matchAnimsToVoice(step: TrainingCourseStep, phrases: VoicePhrase[]): boolean {
+  let changed = false
+  animEntries(step).forEach((entry, index) => {
+    if (syncAnimToPhrase(step, entry.id, phrases[index] ?? null)) changed = true
+  })
+  return changed
 }
 
 /**

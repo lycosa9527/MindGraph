@@ -426,6 +426,13 @@ export type EventTypes = {
   'training:modal_open_requested': { key: string }
   'training:modal_close_requested': Record<string, never>
   'training:roster_invalidate': Record<string, never>
+  'training:lan_signal': {
+    from: number
+    kind: 'offer' | 'answer' | 'ice'
+    body: string
+    sessionId: string
+  }
+  'training:pack_ready': { urls: string[]; sessionId: string }
 
   // One-sentence mini-chat (Pinia SoT + cooperators)
   'oneSentence:request_queued': {
@@ -510,6 +517,7 @@ export type EventTypes = {
   'view:zoom_in_requested': Record<string, never>
   'view:zoom_out_requested': Record<string, never>
   'view:zoom_set_requested': { zoom: number }
+  'view:viewport_apply_requested': { x: number; y: number; zoom: number }
   'view:fit_to_window_requested': {
     animate?: boolean
     /** Allowed to run on desktop concept map (toolbar / explicit user action). */
@@ -561,6 +569,8 @@ export type EventTypes = {
     level?: number
     zoom?: number
     zoomPercent?: number
+    x?: number
+    y?: number
   }
   'view:pan_changed': { translateX?: number; translateY?: number; panX?: number; panY?: number }
   'view:fit_completed': {

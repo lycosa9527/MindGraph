@@ -1,26 +1,20 @@
 <script setup lang="ts">
 /**
- * Voiceover subtitle style: on/off, position, size, look, with a small page preview.
+ * Voiceover subtitle style: on/off, position, size, look, and ink.
+ * The page preview lives beside these controls in the voiceover dialog.
  */
-import { computed } from 'vue'
-
-import TrainingSubtitleCaption from '@/components/training/TrainingSubtitleCaption.vue'
 import { useLanguage } from '@/composables'
 import {
   SUBTITLE_LOOKS,
+  SUBTITLE_LOOK_COLOR,
   SUBTITLE_POSITIONS,
   SUBTITLE_SIZES,
-  subtitlePhraseAt,
-  subtitlePhrases,
+  subtitleInk,
 } from '@/config/trainingSubtitles'
-import type { TrainingSubtitle } from '@/types/training'
+import type { TrainingSubtitle, TrainingSubtitleLook } from '@/types/training'
 
 const props = defineProps<{
   modelValue: TrainingSubtitle
-  line: string
-  /** Seconds into the preview recording, or null when it is not playing. */
-  elapsed: number | null
-  duration: number | null
 }>()
 
 const emit = defineEmits<{
@@ -29,14 +23,6 @@ const emit = defineEmits<{
 
 const { t } = useLanguage()
 
-const phrases = computed(() => subtitlePhrases(props.line))
-const sample = computed(() => {
-  if (props.elapsed !== null && props.duration) {
-    return subtitlePhraseAt(phrases.value, props.elapsed, props.duration)
-  }
-  return phrases.value[0] || t('training.builder.subtitleSample')
-})
-
 function patch(next: Partial<TrainingSubtitle>): void {
   emit('update:modelValue', { ...props.modelValue, ...next })
 }
@@ -44,6 +30,19 @@ function patch(next: Partial<TrainingSubtitle>): void {
 function onShow(event: Event): void {
   const target = event.target
   if (target instanceof HTMLInputElement) patch({ show: target.checked })
+}
+
+function onLook(look: TrainingSubtitleLook): void {
+  const current = subtitleInk(props.modelValue).toLowerCase()
+  const previous = SUBTITLE_LOOK_COLOR[props.modelValue.look]
+  const color = current === previous ? SUBTITLE_LOOK_COLOR[look] : current
+  patch({ look, color })
+}
+
+function onColor(event: Event): void {
+  const target = event.target
+  if (!(target instanceof HTMLInputElement)) return
+  patch({ color: target.value })
 }
 </script>
 
@@ -114,16 +113,20 @@ function onShow(event: Event): void {
             role="radio"
             :aria-checked="modelValue.look === row.value"
             :class="{ 'is-on': modelValue.look === row.value }"
-            @click="patch({ look: row.value })"
+            @click="onLook(row.value)"
           >
             <I18nText :k="row.labelKey" />
           </button>
         </div>
       </div>
-      <div class="subtitle-fields__preview">
-        <TrainingSubtitleCaption
-          :text="sample"
-          :subtitle="modelValue"
+      <div class="subtitle-fields__row">
+        <span class="subtitle-fields__label"><I18nText k="training.builder.subtitleColor" /></span>
+        <input
+          class="subtitle-fields__color"
+          type="color"
+          :value="subtitleInk(modelValue)"
+          :aria-label="t('training.builder.subtitleColor')"
+          @input="onColor"
         />
       </div>
     </template>
@@ -134,7 +137,7 @@ function onShow(event: Event): void {
 .subtitle-fields {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 .subtitle-fields__toggle {
   display: inline-flex;
@@ -180,12 +183,13 @@ function onShow(event: Event): void {
   background: #1c1917;
   color: #fff;
 }
-.subtitle-fields__preview {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
+.subtitle-fields__color {
+  width: 1.85rem;
+  height: 1.85rem;
+  padding: 0.12rem;
   border: 1px solid #d6d3d1;
-  border-radius: 0.35rem;
-  background: linear-gradient(135deg, #e0f2fe, #f5f5f4);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
 }
 </style>

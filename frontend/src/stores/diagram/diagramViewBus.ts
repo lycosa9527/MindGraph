@@ -18,6 +18,7 @@ export type DiagramViewEventKey =
   | 'view:zoom_in_requested'
   | 'view:zoom_out_requested'
   | 'view:zoom_set_requested'
+  | 'view:viewport_apply_requested'
   | 'view:zoom_changed'
   | 'view:viewport_snapshot_save'
   | 'view:viewport_snapshot_restore'

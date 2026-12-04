@@ -16,7 +16,6 @@ import {
   FileText,
   Folder,
   GitBranch,
-  GripHorizontal,
   Keyboard,
   LayoutGrid,
   Lightbulb,
@@ -80,7 +79,6 @@ import { useNodeActions } from '@/composables/editor/useNodeActions'
 import { useLearningAiGate } from '@/composables/learningSpace/useLearningAiGate'
 import { useDiagramSourceLock } from '@/composables/mindMap/useDiagramSourceLock'
 import { docSummaryLiteIntent } from '@/composables/mindMap/useDocSummaryLiteSaveAndGenerate'
-import { openDragPractice } from '@/composables/mindMap/useDragPractice'
 import { useMindMapV2Chrome } from '@/composables/mindMap/useMindMapV2Chrome'
 import { requestCanvasSuggestion } from '@/composables/mindmate/canvasSuggestionRelay'
 import { useMindMateBranding } from '@/composables/mindmate/useMindMateBranding'
@@ -1116,39 +1114,6 @@ watch(
               <MmToolbarLabel
                 class="mm-btn__label"
                 k="canvas.ribbon.makeLearningSheet"
-              />
-            </button>
-          </I18nTooltip>
-          <I18nTooltip
-            v-if="lsCanvas.showLearningSheet && caps.learningSheetPanel"
-            k="canvas.dragPractice.toolbarTip"
-            placement="bottom"
-            :disabled="shortLabels && !aiBlockedByCollab"
-          >
-            <button
-              type="button"
-              class="mm-btn"
-              :class="{ 'is-dimmed': aiBlockedByCollab }"
-              :aria-disabled="aiBlockedByCollab"
-              :aria-label="
-                aiBlockedByCollab
-                  ? t('canvas.toolbar.collabGuestFeatureBlocked')
-                  : t('canvas.dragPractice.toolbar')
-              "
-              @click="
-                () => {
-                  if (aiBlockedByCollab) {
-                    notifyCollabGuestAiBlocked()
-                    return
-                  }
-                  openDragPractice()
-                }
-              "
-            >
-              <GripHorizontal class="w-4 h-4" />
-              <MmToolbarLabel
-                class="mm-btn__label"
-                k="canvas.dragPractice.toolbar"
               />
             </button>
           </I18nTooltip>

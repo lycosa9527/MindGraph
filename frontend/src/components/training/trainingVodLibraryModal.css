@@ -1,0 +1,221 @@
+.vod-lib__crumb {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 12px;
+  color: #44403c;
+}
+.vod-lib__crumb button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #1c1917;
+  font: inherit;
+  cursor: pointer;
+}
+.vod-lib__search,
+.vod-lib__name-input,
+.vod-lib__rename {
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #e7e5e4 inset;
+  color: #1c1917;
+  font-size: 0.8125rem;
+  line-height: 28px;
+}
+.vod-lib__search,
+.vod-lib__name-input {
+  height: 28px;
+  padding: 0 0.7rem;
+}
+.vod-lib__search {
+  width: 100%;
+}
+.vod-lib__search:focus,
+.vod-lib__name-input:focus,
+.vod-lib__rename:focus {
+  outline: none;
+  box-shadow: 0 0 0 1px #78716c inset;
+}
+.vod-lib__name-input {
+  width: 8.5rem;
+}
+.vod-lib__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 6.4rem);
+  gap: 0.35rem 0.2rem;
+  min-height: 8.5rem;
+  align-items: start;
+}
+.vod-lib__tile {
+  position: relative;
+  width: 6.4rem;
+  border-radius: 8px;
+}
+.vod-lib__tile.is-on {
+  background: #f5f5f4;
+  box-shadow: 0 0 0 1px #1c1917 inset;
+}
+.vod-lib__hit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 0.35rem 0.3rem 0.4rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+.vod-lib__hit:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.vod-lib__glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 2.25rem;
+  color: #d97706;
+}
+.vod-lib__name,
+.vod-lib__meta {
+  width: 100%;
+  color: #1c1917;
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: center;
+}
+.vod-lib__name {
+  display: -webkit-box;
+  min-height: 2.6em;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  word-break: break-word;
+}
+.vod-lib__meta {
+  min-height: 1.3em;
+  color: #78716c;
+  font-variant-numeric: tabular-nums;
+}
+.vod-lib__rename {
+  position: absolute;
+  top: 2.7rem;
+  left: 0.2rem;
+  right: 0.2rem;
+  height: 1.5rem;
+  padding: 0 0.25rem;
+  text-align: center;
+}
+.vod-lib__more {
+  position: absolute;
+  top: 0.15rem;
+  right: 0.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #e7e5e4;
+  color: #1c1917;
+  opacity: 0;
+  cursor: pointer;
+}
+.vod-lib__tile:hover .vod-lib__more,
+.vod-lib__tile.is-menu .vod-lib__more,
+.vod-lib__tile:focus-within .vod-lib__more {
+  opacity: 1;
+}
+.vod-lib__menu {
+  position: absolute;
+  top: 1.45rem;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  min-width: 6.5rem;
+  padding: 0.25rem;
+  border: 1px solid #e7e5e4;
+  border-radius: 0.55rem;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(28 25 23 / 0.08);
+}
+.vod-lib__menu button {
+  padding: 0.4rem 0.65rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: #1c1917;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+.vod-lib__menu button:hover {
+  background: #f5f5f4;
+}
+.vod-lib__empty {
+  margin: 0;
+  font-size: 12px;
+  color: #57534e;
+}
+.vod-lib__dock {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.4rem;
+}
+.vod-lib__dock-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 0 0.875rem;
+  border: 1px solid #d6d3d1;
+  border-radius: 9999px;
+  background: #e7e5e4;
+  color: #1c1917;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+.vod-lib__dock-btn:hover:not(:disabled) {
+  background: #d6d3d1;
+  border-color: #a8a29e;
+}
+.vod-lib__dock-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.vod-lib__dock-btn input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.vod-lib__auto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 28px;
+  font-size: 0.8125rem;
+  line-height: 1;
+  color: #1c1917;
+}
+.vod-lib__auto input {
+  margin: 0;
+}

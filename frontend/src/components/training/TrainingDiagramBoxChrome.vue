@@ -1,14 +1,18 @@
 <script setup lang="ts">
 /**
- * Builder frame around the diagram: drag the tab to move it, the corner to resize it.
- * The diagram inside stays live, so nodes can still be picked and edited.
+ * Dashed frame around the diagram. The corner scales it.
+ * Moving the diagram lives on the zoom bar.
  */
-import { Move } from '@lucide/vue'
-
 import { useLanguage } from '@/composables'
-import { clampDiagramBox, diagramBox } from '@/config/trainingSlideLayouts'
-import type { TrainingBox, TrainingCourseStep } from '@/types/training'
-import { assignTrainingStepField } from '@/utils/trainingStepPatch'
+import {
+  diagramBoxPick,
+  diagramBoxPicking,
+  diagramBoxSelected,
+} from '@/composables/training/diagramBoxPick'
+import { useDiagramBoxPointer } from '@/composables/training/useDiagramBoxPointer'
+import type { TrainingCourseStep } from '@/types/training'
+
+const EDGES = ['n', 'e', 's', 'w'] as const
 
 const props = defineProps<{
   step: TrainingCourseStep
@@ -18,77 +22,38 @@ const props = defineProps<{
 
 const { t } = useLanguage()
 
-let drag: {
-  mode: 'move' | 'size'
-  id: number
-  x: number
-  y: number
-  box: TrainingBox
-} | null = null
-
-function begin(mode: 'move' | 'size', event: PointerEvent): void {
-  if (!props.host) return
-  event.preventDefault()
-  event.stopPropagation()
-  drag = {
-    mode,
-    id: event.pointerId,
-    x: event.clientX,
-    y: event.clientY,
-    box: diagramBox(props.step),
-  }
-  if (event.currentTarget instanceof HTMLElement) {
-    event.currentTarget.setPointerCapture(event.pointerId)
-  }
+function pick(): void {
+  diagramBoxPick.value += 1
 }
 
-function resized(box: TrainingBox, dx: number, dy: number): TrainingBox {
-  const left = box.x - box.w / 2
-  const top = box.y - box.h / 2
-  const w = Math.min(100 - left, box.w + dx)
-  const h = Math.min(100 - top, box.h + dy)
-  return { x: left + w / 2, y: top + h / 2, w, h }
-}
-
-function onMove(event: PointerEvent): void {
-  if (!drag || event.pointerId !== drag.id || !props.host) return
-  const rect = props.host.getBoundingClientRect()
-  const dx = ((event.clientX - drag.x) / (rect.width || 1)) * 100
-  const dy = ((event.clientY - drag.y) / (rect.height || 1)) * 100
-  const { box } = drag
-  const next =
-    drag.mode === 'move' ? { ...box, x: box.x + dx, y: box.y + dy } : resized(box, dx, dy)
-  assignTrainingStepField(props.step, 'diagram_box', clampDiagramBox(next))
-}
-
-function end(event: PointerEvent): void {
-  if (drag && event.pointerId === drag.id) drag = null
-}
+const { begin, move, end } = useDiagramBoxPointer(
+  () => props.step,
+  () => props.host
+)
 </script>
 
 <template>
-  <div class="diagram-box">
+  <div
+    class="diagram-box"
+    :class="{ 'is-picking': diagramBoxPicking, 'is-anim-picked': diagramBoxSelected }"
+  >
     <button
+      v-for="edge in EDGES"
+      v-show="diagramBoxPicking"
+      :key="edge"
       type="button"
-      class="diagram-box__grip"
-      :title="t('training.builder.diagramBoxMove')"
-      :aria-label="t('training.builder.diagramBoxMove')"
-      @pointerdown="begin('move', $event)"
-      @pointermove="onMove"
-      @pointerup="end"
-      @pointercancel="end"
-    >
-      <Move
-        :size="12"
-        aria-hidden="true"
-      />
-      <I18nText k="training.builder.diagramBox" />
-    </button>
+      class="diagram-box__hit"
+      :class="`diagram-box__hit--${edge}`"
+      :aria-label="edge === 'n' ? t('training.builder.animDiagram') : undefined"
+      :aria-hidden="edge === 'n' ? undefined : true"
+      :tabindex="edge === 'n' ? 0 : -1"
+      @pointerdown.stop="pick"
+    />
     <span
       class="diagram-box__size"
       :title="t('training.builder.diagramBoxResize')"
       @pointerdown="begin('size', $event)"
-      @pointermove="onMove"
+      @pointermove="move"
       @pointerup="end"
       @pointercancel="end"
     />
@@ -103,30 +68,45 @@ function end(event: PointerEvent): void {
   border: 1px dashed #a8a29e;
   pointer-events: none;
 }
-.diagram-box__grip {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.12rem 0.5rem;
-  transform: translateX(-50%);
-  border: 1px solid #d6d3d1;
-  border-top: 0;
-  border-radius: 0 0 0.4rem 0.4rem;
-  background: rgb(255 255 255 / 0.92);
-  color: #57534e;
-  font-size: 0.68rem;
-  font-weight: 600;
-  cursor: move;
-  opacity: 0.7;
-  pointer-events: auto;
-  touch-action: none;
+.diagram-box.is-picking {
+  border-color: #78716c;
 }
-.diagram-box__grip:hover {
-  color: #1c1917;
-  opacity: 1;
+.diagram-box.is-anim-picked {
+  border-color: #1c1917;
+  border-style: solid;
+}
+.diagram-box__hit {
+  position: absolute;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.diagram-box__hit--n,
+.diagram-box__hit--s {
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+.diagram-box__hit--n {
+  top: 0;
+}
+.diagram-box__hit--s {
+  bottom: 0;
+}
+.diagram-box__hit--e,
+.diagram-box__hit--w {
+  top: 0;
+  bottom: 0;
+  width: 12px;
+}
+.diagram-box__hit--w {
+  left: 0;
+}
+.diagram-box__hit--e {
+  right: 0;
 }
 .diagram-box__size {
   position: absolute;
@@ -136,6 +116,7 @@ function end(event: PointerEvent): void {
   height: 0.8rem;
   border-right: 2px solid #78716c;
   border-bottom: 2px solid #78716c;
+  z-index: 2;
   cursor: nwse-resize;
   pointer-events: auto;
   touch-action: none;

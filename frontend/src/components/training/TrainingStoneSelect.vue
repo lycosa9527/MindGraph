@@ -6,6 +6,8 @@ import { ElOption, ElSelect } from 'element-plus'
 export interface StoneSelectOption {
   value: string
   label: string
+  /** Effect id. The open menu plays a small loop of that motion beside the name. */
+  swatch?: string
 }
 
 const props = defineProps<{
@@ -13,6 +15,7 @@ const props = defineProps<{
   options: readonly StoneSelectOption[]
   disabled?: boolean
   ariaLabel?: string
+  placeholder?: string
 }>()
 
 const emit = defineEmits<{
@@ -23,7 +26,10 @@ const emit = defineEmits<{
 /** Element Plus reads '' as "nothing picked", so a real empty choice needs a stand-in. */
 const EMPTY = '\u0000empty'
 
-const shown = computed(() => (props.modelValue === '' ? EMPTY : props.modelValue))
+const usesEmpty = computed(() => props.options.some((item) => item.value === ''))
+const shown = computed(() =>
+  props.modelValue === '' && usesEmpty.value ? EMPTY : props.modelValue
+)
 const choices = computed(() =>
   props.options.map((item) => ({ ...item, value: item.value === '' ? EMPTY : item.value }))
 )
@@ -45,6 +51,7 @@ function onChange(value: unknown): void {
     :model-value="shown"
     :disabled="disabled"
     :aria-label="ariaLabel"
+    :placeholder="placeholder"
     :show-arrow="false"
     @change="onChange"
   >
@@ -53,7 +60,17 @@ function onChange(value: unknown): void {
       :key="item.value"
       :value="item.value"
       :label="item.label"
-    />
+    >
+      <span class="stone-option">
+        <span
+          v-if="item.swatch"
+          class="anim-swatch"
+          :class="`anim-swatch--${item.swatch}`"
+          aria-hidden="true"
+        />
+        <span>{{ item.label }}</span>
+      </span>
+    </ElOption>
   </ElSelect>
 </template>
 

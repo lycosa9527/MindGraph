@@ -160,6 +160,7 @@ import {
   setPresentationDiagramEditLocked,
   setPresentationFullscreenRoot,
 } from '@/composables/presentation/presentationDiagramEdit'
+import { paintInteractEditSpec } from '@/composables/training/trainingInteractCanvas'
 import { useTrainingCanvasGenerate } from '@/composables/training/useTrainingCanvasGenerate'
 import { useTrainingCourseCanvas } from '@/composables/training/useTrainingCourseCanvas'
 import { IMPORT_SPEC_KEY, SAVE } from '@/config'
@@ -1273,6 +1274,7 @@ useNewCanvasTypeQueryBootstrap({
   setSelectedChartType: (name) => uiStore.setSelectedChartType(name),
   hasDiagramData: () => Boolean(diagramStore.data),
   afterBlankLoad: (type) => {
+    paintInteractEditSpec((spec, diagramType) => diagramStore.loadFromSpec(spec, diagramType), type)
     afterNewCanvasTypeBlank(type)
     courseCanvas.paint()
   },
@@ -1459,6 +1461,10 @@ onMounted(async () => {
       setSelectedChartType: (name) => uiStore.setSelectedChartType(name),
       hasDiagramData: Boolean(diagramStore.data),
     })
+    paintInteractEditSpec(
+      (spec, diagramType) => diagramStore.loadFromSpec(spec, diagramType),
+      typeFromUrl
+    )
     afterNewCanvasTypeBlank(typeFromUrl)
     courseCanvas.paint()
     return

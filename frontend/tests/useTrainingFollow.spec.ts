@@ -69,6 +69,7 @@ class FakeEventSource {
   static latest: FakeEventSource | null = null
   url: string
   listeners: Record<string, Array<() => void>> = {}
+  onopen: (() => void) | null = null
   onerror: (() => void) | null = null
   closed = false
 
@@ -219,6 +220,60 @@ describe('useTrainingFollow', () => {
     host.remove()
   })
 
+  it('catches the live course when the stream reconnects', async () => {
+    const { app, host, store } = mountFollow()
+    await flushTurns()
+    store.markApplied(5)
+    navigateMock.mockClear()
+    fetchCommand.mockClear()
+    fetchCommand.mockRejectedValueOnce(new TypeError('Failed to fetch'))
+    FakeEventSource.latest?.onerror?.()
+    await flushTurns()
+    fetchCommand.mockResolvedValueOnce({
+      snapshot: snapshot({
+        seq: 8,
+        pull_users: true,
+        course_id: 'c1',
+        step: { position: 3, type: 'page', page_key: 'mindgraph' },
+      }),
+      etag: '"8"',
+      notModified: false,
+    })
+    FakeEventSource.latest?.onopen?.()
+    await flushTurns()
+    expect(fetchCommand).toHaveBeenCalledTimes(2)
+    expect(store.snapshot.seq).toBe(8)
+    expect(store.snapshot.step?.position).toBe(3)
+    expect(navigateMock).toHaveBeenCalled()
+    app.unmount()
+    host.remove()
+  })
+
+  it('catches the live slide when the browser comes back online', async () => {
+    const { app, host, store } = mountFollow()
+    await flushTurns()
+    store.markApplied(5)
+    fetchCommand.mockClear()
+    fetchCommand.mockResolvedValueOnce({
+      snapshot: snapshot({
+        seq: 9,
+        pull_users: true,
+        course_id: 'c1',
+        step: { position: 4, type: 'slide' },
+      }),
+      etag: '"9"',
+      notModified: false,
+    })
+    window.dispatchEvent(new Event('online'))
+    await flushTurns()
+    expect(fetchCommand).toHaveBeenCalledTimes(1)
+    expect(store.snapshot.seq).toBe(9)
+    expect(store.snapshot.step?.position).toBe(4)
+    expect(store.snapshot.step?.type).toBe('slide')
+    app.unmount()
+    host.remove()
+  })
+
   it('absorbs a failed command pull and pulls again on the next seq', async () => {
     const { app, host, store } = mountFollow()
     await flushTurns()
@@ -262,7 +317,7 @@ describe('useTrainingFollow', () => {
         seq: 6,
         pull_users: false,
         course_id: 'c1',
-        step: { position: 0, type: 'page', page_key: 'canvas' },
+        step: { position: 0, type: 'page', page_key: 'mindgraph' },
       }),
       etag: '"6"',
       notModified: false,
@@ -276,7 +331,7 @@ describe('useTrainingFollow', () => {
         seq: 7,
         pull_users: true,
         course_id: 'c1',
-        step: { position: 0, type: 'page', page_key: 'canvas' },
+        step: { position: 0, type: 'page', page_key: 'mindgraph' },
       }),
       etag: '"7"',
       notModified: false,

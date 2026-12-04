@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
-import { retimeAnimSync, syncAnimToPhrase, voicePhrases } from '@/config/trainingAnimSync'
+import {
+  matchAnimsToVoice,
+  retimeAnimSync,
+  syncAnimToPhrase,
+  voicePhrases,
+} from '@/config/trainingAnimSync'
 import { animEntries, elementMotionMap, nodeAnimKey } from '@/config/trainingElementAnims'
 import type { TrainingCourseStep } from '@/types/training'
 
@@ -26,14 +31,15 @@ describe('voicePhrases', () => {
 })
 
 describe('syncAnimToPhrase', () => {
-  it('starts a synced entrance at its phrase and chains the next one after it', () => {
+  it('starts a synced entrance at its phrase and leaves the play order alone', () => {
     const current = step()
     const phrases = voicePhrases(LINE, 6)
     syncAnimToPhrase(current, 'a', phrases[1] ?? null)
     const map = elementMotionMap(current)
     expect(map.a?.delay).toBe(2000)
-    expect(map.b?.delay).toBe(0)
-    expect(animEntries(current).map((row) => row.id)).toEqual(['b', nodeAnimKey('n1'), 'a'])
+    expect(map.b?.delay).toBe(2500)
+    expect(animEntries(current).map((row) => row.id)).toEqual(['a', 'b', nodeAnimKey('n1')])
+    expect(current.overlays?.[0]?.anim).toMatchObject({ at: 2000, cue: 1, order: 0 })
   })
 
   it('syncs a diagram node and clears back to following the one before', () => {
@@ -44,6 +50,25 @@ describe('syncAnimToPhrase', () => {
     syncAnimToPhrase(current, nodeAnimKey('n1'), null)
     expect(current.node_anims?.[0]?.at).toBeUndefined()
     expect(current.node_anims?.[0]?.cue).toBeUndefined()
+  })
+})
+
+describe('matchAnimsToVoice', () => {
+  it('pairs each entrance with the phrase in the same place', () => {
+    const current = step()
+    expect(matchAnimsToVoice(current, voicePhrases(LINE, 6))).toBe(true)
+    expect(animEntries(current).map((row) => row.anim.cue)).toEqual([0, 1, 2])
+    expect(animEntries(current).map((row) => row.anim.at)).toEqual([0, 2000, 4000])
+    expect(animEntries(current).map((row) => row.id)).toEqual(['a', 'b', nodeAnimKey('n1')])
+    expect(matchAnimsToVoice(current, voicePhrases(LINE, 6))).toBe(false)
+  })
+
+  it('lets entrances past the last phrase follow the one before', () => {
+    const current = step()
+    matchAnimsToVoice(current, voicePhrases('一二三四。五六七八。', 4))
+    expect(current.node_anims?.[0]?.cue).toBeUndefined()
+    expect(current.node_anims?.[0]?.at).toBeUndefined()
+    expect(current.overlays?.[1]?.anim?.cue).toBe(1)
   })
 })
 

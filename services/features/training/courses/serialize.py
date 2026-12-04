@@ -8,16 +8,20 @@ from models.domain.training import TrainingCourse, TrainingCourseAsset, Training
 from services.features.training.courses.constants import (
     clean_diagram_box,
     clean_node_anims,
+    tidy_overlay,
     clean_subtitle,
     clean_transition,
     normalize_mindmap_canvas_mode,
+    optional_course_voice,
     optional_glasses_line,
     optional_glasses_pace,
     optional_glasses_qr,
     optional_glasses_rate,
     optional_glasses_reveal,
     optional_slide_layout,
+    optional_voice_line,
 )
+from services.features.training.courses.interact import clean_interact_diagram
 from services.features.training.courses.slide_style import (
     background_with_url,
     optional_hidden,
@@ -84,6 +88,7 @@ def overlays_with_asset_urls(
         if not isinstance(item, dict):
             continue
         row = dict(item)
+        tidy_overlay(row)
         asset_id = row.get("asset_id")
         if asset_id:
             row["src"] = asset_url(assets_by_id.get(str(asset_id)))
@@ -103,6 +108,8 @@ def serialize_step(
     thumb = assets_by_id.get(str(thumb_id)) if thumb_id else None
     voice_id = payload.get("voice_asset_id")
     voice = assets_by_id.get(str(voice_id)) if voice_id else None
+    glasses_voice_id = payload.get("glasses_voice_asset_id")
+    glasses_voice = assets_by_id.get(str(glasses_voice_id)) if glasses_voice_id else None
     music_id = payload.get("music_asset_id")
     music = assets_by_id.get(str(music_id)) if music_id else None
     page_key, pull_users = step_navigation_fields(step.step_type, payload)
@@ -123,6 +130,12 @@ def serialize_step(
         "asset_url": asset_url(asset),
         "voice_asset_id": voice_id,
         "voice_url": asset_url(voice),
+        "voice_line": optional_voice_line(payload.get("voice_line")),
+        "voice_rate": optional_glasses_rate(payload.get("voice_rate")),
+        "voice_name": optional_course_voice(payload.get("voice_name")),
+        "voice_subtitle": clean_subtitle(payload.get("voice_subtitle")),
+        "glasses_voice_asset_id": glasses_voice_id,
+        "glasses_voice_url": asset_url(glasses_voice),
         "music_asset_id": music_id,
         "music_url": asset_url(music),
         "thumb_id": thumb_id,
@@ -139,7 +152,6 @@ def serialize_step(
         "mindmap_canvas_mode": normalize_mindmap_canvas_mode(payload.get("mindmap_canvas_mode")),
         "modal_key": payload.get("modal_key"),
         "focus_key": payload.get("focus_key"),
-        "ui_lock": payload.get("ui_lock"),
         "notes": str(payload.get("notes") or ""),
         "glasses_line": optional_glasses_line(payload.get("glasses_line")),
         "subtitle": clean_subtitle(payload.get("subtitle")),
@@ -147,9 +159,11 @@ def serialize_step(
         "glasses_qr": optional_glasses_qr(payload.get("glasses_qr")),
         "glasses_pace": optional_glasses_pace(payload.get("glasses_pace")),
         "glasses_rate": optional_glasses_rate(payload.get("glasses_rate")),
+        "glasses_voice_name": optional_course_voice(payload.get("glasses_voice_name")),
         "transition": clean_transition(payload.get("transition")),
         "node_anims": clean_node_anims(payload.get("node_anims")),
         "interact": payload.get("interact"),
+        "interact_diagram": clean_interact_diagram(payload.get("interact_diagram")),
         "diagram_spec": payload.get("diagram_spec"),
     }
 
@@ -209,7 +223,6 @@ def snapshot_step_payload(step_body: dict[str, Any]) -> dict[str, Any]:
         "mindmap_canvas_mode": normalize_mindmap_canvas_mode(step_body.get("mindmap_canvas_mode")),
         "modal_key": step_body.get("modal_key"),
         "focus_key": step_body.get("focus_key"),
-        "ui_lock": step_body.get("ui_lock"),
         "glasses_line": optional_glasses_line(step_body.get("glasses_line")),
         "subtitle": clean_subtitle(step_body.get("subtitle")),
         "glasses_reveal": optional_glasses_reveal(step_body.get("glasses_reveal")),
@@ -219,5 +232,6 @@ def snapshot_step_payload(step_body: dict[str, Any]) -> dict[str, Any]:
         "transition": clean_transition(step_body.get("transition")),
         "node_anims": clean_node_anims(step_body.get("node_anims")),
         "interact": step_body.get("interact"),
+        "interact_diagram": clean_interact_diagram(step_body.get("interact_diagram")),
         "diagram_spec": step_body.get("diagram_spec"),
     }

@@ -21,6 +21,7 @@ from services.features.training.storage.keys import (
     course_folder,
     course_id_from_key,
     is_scoped_course_object_key,
+    media_type_for_key,
     suffix_for_upload,
     training_public_asset_url,
 )
@@ -182,6 +183,30 @@ def test_put_bytes_uploads_cos_when_hosted(
     put_bytes_sync(key, b"png-bytes", content_type="image/png")
     assert uploaded == ["cos"]
     assert storage_backend.storage_backend() == STORAGE_COS
+    assert not (tmp_path / "static" / "training" / key).exists()
+
+
+def test_put_bytes_raises_when_cos_upload_fails(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A failed COS write does not leave a local copy of the course file."""
+    monkeypatch.setattr(storage_backend, "cos_training_enabled", lambda: True)
+    monkeypatch.setattr(storage_backend, "course_media_uses_cos", lambda: True)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(storage_backend, "upload_bytes", lambda *_args, **_kwargs: False)
+    key = f"courses/{DOUBLE_BUBBLE_COURSE_ID}/cover.png"
+    with pytest.raises(RuntimeError):
+        put_bytes_sync(key, b"png-bytes", content_type="image/png")
+    assert not (tmp_path / "static" / "training" / key).exists()
+
+
+def test_voice_key_is_audio_mpeg() -> None:
+    """A voiceover mp3 is served as audio so the browser will play it."""
+    key = f"courses/{DOUBLE_BUBBLE_COURSE_ID}/voice/6f2a1c90-db01-4000-8000-00000000db04.mp3"
+    assert media_type_for_key(key) == "audio/mpeg"
+    webm = f"courses/{DOUBLE_BUBBLE_COURSE_ID}/voice/6f2a1c90-db01-4000-8000-00000000db04.webm"
+    assert media_type_for_key(webm) == "audio/webm"
 
 
 def test_training_prefix_follows_environment(

@@ -17,7 +17,7 @@ from services.features.training.connection_lease import (
     refresh_org_connection_lease,
     refresh_user_connection_lease,
 )
-from services.features.training.constants import EVENTS_CHANNEL, STATE_ENDED
+from services.features.training.constants import EVENTS_CHANNEL, LAN_USER_CHANNEL, STATE_ENDED
 from services.features.training.wake_fanout import training_user_wake_channel
 from services.redis.redis_async_client import get_async_redis
 from services.utils.error_types import REDIS_ERRORS
@@ -40,16 +40,31 @@ def format_sse(event: str, data: dict[str, Any]) -> str:
     return f"event: {event}\ndata: {payload}\n\n"
 
 
+def _envelope(event: str, data: dict[str, Any]) -> str:
+    return json.dumps({"event": event, "data": data}, separators=(",", ":"))
+
+
 async def publish_event(org_id: int, event: str, data: dict[str, Any]) -> None:
     """Publish a tiny event to org subscribers."""
+    await _publish(_channel(org_id), _envelope(event, data))
+
+
+async def publish_user_event(user_id: int, event: str, data: dict[str, Any]) -> None:
+    """Publish one event to a single teacher's open training stream."""
+    if int(user_id) <= 0:
+        return
+    channel = LAN_USER_CHANNEL.format(user_id=int(user_id))
+    await _publish(channel, _envelope(event, data))
+
+
+async def _publish(channel: str, envelope: str) -> None:
     try:
         redis = get_async_redis()
         if redis is None:
             return
-        envelope = json.dumps({"event": event, "data": data}, separators=(",", ":"))
-        await redis.publish(_channel(org_id), envelope)
+        await redis.publish(channel, envelope)
     except REDIS_ERRORS as exc:
-        logger.debug("[Training] publish_event failed: %s", exc)
+        logger.debug("[Training] publish failed: %s", exc)
 
 
 async def iter_org_events(org_id: int, viewer_user_id: Optional[int] = None) -> AsyncIterator[str]:
@@ -60,7 +75,10 @@ async def iter_org_events(org_id: int, viewer_user_id: Optional[int] = None) -> 
             return
         await refresh_org_connection_lease(org_id, viewer_user_id)
 
-    async for chunk in _iter_pubsub(_channel(org_id), frame_from_payload, _on_keepalive):
+    channels = [_channel(org_id)]
+    if viewer_user_id is not None and int(viewer_user_id) > 0:
+        channels.append(LAN_USER_CHANNEL.format(user_id=int(viewer_user_id)))
+    async for chunk in _iter_pubsub(channels, frame_from_payload, _on_keepalive):
         yield chunk
 
 
@@ -71,7 +89,7 @@ async def iter_user_wake_events(user_id: int) -> AsyncIterator[str]:
         await refresh_user_connection_lease(user_id)
 
     async for chunk in _iter_pubsub(
-        training_user_wake_channel(user_id),
+        [training_user_wake_channel(user_id)],
         frame_from_user_wake,
         _on_keepalive,
     ):
@@ -79,17 +97,17 @@ async def iter_user_wake_events(user_id: int) -> AsyncIterator[str]:
 
 
 async def _iter_pubsub(
-    channel: str,
+    channels: list[str],
     frame_fn: Callable[[Any], Optional[str]],
     on_keepalive: KeepaliveFn,
 ) -> AsyncIterator[str]:
-    """Subscribe to one Redis channel and yield SSE frames plus keepalives."""
+    """Subscribe to Redis channels and yield SSE frames plus keepalives."""
     redis = get_async_redis()
     if redis is None:
         yield SSE_KEEPALIVE_COMMENT
         return
     pubsub = redis.pubsub()
-    await pubsub.subscribe(channel)
+    await pubsub.subscribe(*channels)
     try:
         while True:
             message = await pubsub.get_message(
@@ -106,7 +124,7 @@ async def _iter_pubsub(
                 yield frame
     finally:
         try:
-            await pubsub.unsubscribe(channel)
+            await pubsub.unsubscribe(*channels)
             await pubsub.aclose()
         except REDIS_ERRORS as exc:
             logger.debug("[Training] pubsub close failed: %s", exc)

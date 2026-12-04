@@ -204,6 +204,42 @@ export function setTextBubbleStroke(overlay: TrainingStepOverlay, value: string)
       : normalizeTextHex(value, TRAINING_TEXT_STROKE_DEFAULT)
 }
 
+const TEXT_BUBBLE_FILL = '#fffef8'
+
+/** Painted fill, or transparent for a clear box / an explicit "no fill". */
+export function textBubbleFill(overlay: TrainingStepOverlay): string {
+  if (overlay.fill === TRAINING_TEXT_STROKE_NONE) return 'transparent'
+  if (overlay.fill && HEX_COLOR.test(overlay.fill)) {
+    return normalizeTextHex(overlay.fill, TEXT_BUBBLE_FILL)
+  }
+  if (overlay.form === 'box') return 'transparent'
+  return TEXT_BUBBLE_FILL
+}
+
+export function textBubbleHasFill(overlay: TrainingStepOverlay): boolean {
+  return textBubbleFill(overlay) !== 'transparent'
+}
+
+export function setTextBubbleFill(overlay: TrainingStepOverlay, value: string): void {
+  overlay.fill =
+    value === TRAINING_TEXT_STROKE_NONE
+      ? TRAINING_TEXT_STROKE_NONE
+      : normalizeTextHex(value, TEXT_BUBBLE_FILL)
+}
+
+/** Speech bubbles carry a shadow unless it was turned off; boxes stay flat unless turned on. */
+export function textBubbleShadowOn(overlay: TrainingStepOverlay): boolean {
+  if (overlay.shadow === true) return true
+  if (overlay.shadow === false) return false
+  return overlay.form !== 'box'
+}
+
+export function setTextBubbleShadow(overlay: TrainingStepOverlay, on: boolean): void {
+  const fallback = overlay.form !== 'box'
+  if (on === fallback) delete overlay.shadow
+  else overlay.shadow = on
+}
+
 export function textBubbleDragReady(
   originX: number,
   originY: number,
@@ -223,7 +259,9 @@ export function textBubbleBox(overlay: TrainingStepOverlay): Record<string, stri
     width: `${textBubbleWidth(overlay)}%`,
     height: `${textBubbleHeight(overlay)}%`,
     borderColor: stroke,
+    backgroundColor: textBubbleFill(overlay),
     '--bubble-stroke': stroke,
+    '--bubble-fill': textBubbleFill(overlay),
     ...markRotateVar(overlay),
   }
 }

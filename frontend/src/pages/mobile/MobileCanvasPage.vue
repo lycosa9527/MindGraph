@@ -59,6 +59,7 @@ import { useMobileCanvasEventHandlers } from '@/composables/mobile/useMobileCanv
 import { useMobileCanvasRouteLoader } from '@/composables/mobile/useMobileCanvasRouteLoader'
 import { useMobileCanvasToolbar } from '@/composables/mobile/useMobileCanvasToolbar'
 import { shouldBypassTrainingLeaveConfirm } from '@/composables/training/applyTrainingSnapshot'
+import { paintInteractEditSpec } from '@/composables/training/trainingInteractCanvas'
 import { useTrainingCanvasGenerate } from '@/composables/training/useTrainingCanvasGenerate'
 import {
   type DiagramSession,
@@ -256,6 +257,9 @@ useNewCanvasTypeQueryBootstrap({
   loadDefaultTemplate: (type) => diagramStore.loadDefaultTemplate(type),
   setSelectedChartType: (name) => uiStore.setSelectedChartType(name),
   hasDiagramData: () => Boolean(diagramStore.data),
+  afterBlankLoad: (type) => {
+    paintInteractEditSpec((spec, diagramType) => diagramStore.loadFromSpec(spec, diagramType), type)
+  },
 })
 
 onUnmounted(() => {

@@ -5,11 +5,14 @@ import TrainingDragChipTray from '@/components/training/TrainingDragChipTray.vue
 import TrainingDragHintModal from '@/components/training/TrainingDragHintModal.vue'
 import TrainingPageLiveFrame from '@/components/training/TrainingPageLiveFrame.vue'
 import TrainingPlayControls from '@/components/training/TrainingPlayControls.vue'
+import TrainingSlideAudio from '@/components/training/TrainingSlideAudio.vue'
 import TrainingStepMarks from '@/components/training/TrainingStepMarks.vue'
 import TrainingVodPlayer from '@/components/training/TrainingVodPlayer.vue'
+import TrainingVoiceSubtitle from '@/components/training/TrainingVoiceSubtitle.vue'
 import { useLanguage } from '@/composables'
 import type { TrainingSteerMode } from '@/composables/training/applyTrainingSnapshot'
 import { applyTrainingUiTarget } from '@/composables/training/applyTrainingUiTarget'
+import { courseAssetUrl } from '@/composables/training/coursePackCache'
 import { isTrainingMediaStep } from '@/composables/training/trainingBuilderHibernate'
 import {
   nodeVodId,
@@ -19,6 +22,11 @@ import {
 import { slideshowIgnores, slideshowKeyAction } from '@/composables/training/trainingSlideshowKeys'
 import { useElementAnims } from '@/composables/training/useElementAnims'
 import { useSlideEntrance } from '@/composables/training/useSlideEntrance'
+import {
+  slideVoiceKey,
+  startVoiceSubtitle,
+  stopVoiceSubtitle,
+} from '@/composables/training/voiceSubtitleClock'
 import { hasTrainingLivePreview } from '@/config/trainingPageLive'
 import type { TrainingCourseStep } from '@/types/training'
 
@@ -113,14 +121,14 @@ function onKey(event: KeyboardEvent): void {
 }
 
 watch(
-  () => [props.step.modal_key, props.step.focus_key, props.step.ui_lock, showLive.value] as const,
-  ([modalKey, focusKey, uiLock, live]) => {
+  () => [props.step.modal_key, props.step.focus_key, showLive.value] as const,
+  ([modalKey, focusKey, live]) => {
     if (!live) return
     void nextTick().then(() =>
       applyTrainingUiTarget({
         modalKey,
         focusKey,
-        uiLock: uiLock || modalKey,
+        uiLock: modalKey,
         hostModals: false,
       })
     )
@@ -128,9 +136,33 @@ watch(
   { immediate: true }
 )
 
+const subtitleKey = computed(() => slideVoiceKey(props.step.id, props.step.position))
+
+function slideVoiceOn(): boolean {
+  const line = (props.step.voice_line || '').trim()
+  return Boolean(line) && props.step.voice_subtitle?.show !== false
+}
+
+watch(
+  subtitleKey,
+  (key, previous) => {
+    if (previous) stopVoiceSubtitle(previous, 'slide')
+    if (slideVoiceOn()) startVoiceSubtitle(key, 'slide')
+  },
+  { immediate: true }
+)
+
+function onVoicePlaying(playing: boolean): void {
+  if (!playing || !slideVoiceOn()) return
+  const key = subtitleKey.value
+  stopVoiceSubtitle(key, 'slide')
+  startVoiceSubtitle(key, 'slide')
+}
+
 window.addEventListener('keydown', onKey)
 onUnmounted(() => {
   window.removeEventListener('keydown', onKey)
+  stopVoiceSubtitle(subtitleKey.value, 'slide')
 })
 </script>
 
@@ -170,13 +202,13 @@ onUnmounted(() => {
       <img
         v-if="isMedia && step.type === 'slide' && step.asset_url"
         class="teacher-preview__media"
-        :src="step.asset_url"
+        :src="courseAssetUrl(step.asset_url)"
         alt=""
       />
       <video
         v-else-if="isMedia && step.type === 'video' && step.asset_url"
         class="teacher-preview__media"
-        :src="step.asset_url"
+        :src="courseAssetUrl(step.asset_url)"
         controls
       />
       <TrainingPageLiveFrame
@@ -186,6 +218,7 @@ onUnmounted(() => {
         :step="step"
         interactive
         use-builder-chrome
+        :play-audio="false"
       />
       <p
         v-else-if="!isCanvas"
@@ -193,6 +226,17 @@ onUnmounted(() => {
       >
         <I18nText k="training.builder.previewEmpty" />
       </p>
+      <TrainingSlideAudio
+        :step="step"
+        autoplay
+        voice-autoplay
+        @playing="onVoicePlaying"
+      />
+      <TrainingVoiceSubtitle
+        :step="step"
+        source="slide"
+        :run-key="subtitleKey"
+      />
       <TrainingVodPlayer
         v-if="!isCanvas && (nodeVod || step.vod_media_id)"
         class="teacher-preview__vod"
@@ -225,7 +269,7 @@ onUnmounted(() => {
         :can-prev="canPrev"
         :can-next="canNext || clicksLeft"
         :mode="free ? 'free' : 'pull'"
-        :show-mode="showMode"
+        :show-mode="showMode && Boolean(step.interact_diagram)"
         @prev="emit('prev')"
         @next="goNext"
         @stop="emit('close')"

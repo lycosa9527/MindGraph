@@ -74,6 +74,7 @@ export type TrainingAnimEffect =
   | 'fadeOut'
   | 'flyOut'
   | 'zoomOut'
+  | 'ring'
 /** When an animation starts: on a click, with the one before it, or after it (default). */
 export type TrainingAnimStart = 'click' | 'with' | 'after'
 
@@ -119,6 +120,10 @@ export interface TrainingStepOverlay {
   italic?: boolean
   ink?: string
   stroke?: string
+  /** Text-box fill. `none` is clear; a hex colour replaces the cream bubble. */
+  fill?: string
+  /** Drop shadow. `false` removes the bubble's own shadow. */
+  shadow?: boolean
   glyph?: string
   role?: string
   /** Uploaded mascot WebP. Playback fills src from this id. */
@@ -181,6 +186,8 @@ export interface TrainingSubtitle {
   position: TrainingSubtitlePosition
   size: TrainingSubtitleSize
   look: TrainingSubtitleLook
+  /** Ink. Absent means the look's own default. */
+  color?: string
 }
 
 export type TrainingSlideLayout = 'diagram' | 'title' | 'title-sub' | 'side' | 'caption'
@@ -191,7 +198,7 @@ export interface TrainingCourseStep {
   position: number
   type: 'canvas' | 'slide' | 'video' | 'page'
   diagram_type?: string | null
-  /** Voiceover subtitle style. Absent means the default look. */
+  /** Subtitle style for the line the glasses speak. Absent means the default look. */
   subtitle?: TrainingSubtitle | null
   /** Where the diagram sits on the page. Absent means it fills the page. */
   diagram_box?: TrainingBox | null
@@ -206,6 +213,17 @@ export interface TrainingCourseStep {
   asset_url?: string | null
   voice_asset_id?: string | null
   voice_url?: string | null
+  /** Script for the slide voiceover. Separate from the line the glasses speak. */
+  voice_line?: string | null
+  /** Speech rate used the last time the slide voiceover was generated. */
+  voice_rate?: number | null
+  /** DashScope voice that read the slide voiceover. */
+  voice_name?: string | null
+  /** Subtitle style for the slide voiceover. Absent means the default look. */
+  voice_subtitle?: TrainingSubtitle | null
+  /** Recording the glasses speak. Separate from the slide voiceover. */
+  glasses_voice_asset_id?: string | null
+  glasses_voice_url?: string | null
   music_asset_id?: string | null
   music_url?: string | null
   thumb_id?: string | null
@@ -222,12 +240,11 @@ export interface TrainingCourseStep {
   mindmap_canvas_mode?: 'legacy' | 'v2' | null
   modal_key?: string | null
   focus_key?: string | null
-  ui_lock?: string | null
   notes?: string | null
   /** Line MindGlass shows and speaks when it scans this slide's code. */
   glasses_line?: string | null
-  /** ``clockwise`` swooshes bubbles in. ``stages`` plays a double bubble. ``highlight`` pulses chosen nodes. */
-  glasses_reveal?: '' | 'clockwise' | 'highlight' | 'stages' | null
+  /** How the whole diagram enters. The choices depend on the diagram type. */
+  glasses_reveal?: string | null
   /** Draw the play code on this slide. */
   glasses_qr?: boolean
   /** Milliseconds between bubbles when the animation plays. */
@@ -236,10 +253,14 @@ export interface TrainingCourseStep {
   transition?: TrainingSlideTransition | null
   /** Entrances for individual diagram nodes on a canvas slide. */
   node_anims?: TrainingNodeAnim[] | null
-  /** Speech rate used the last time the voiceover was generated. */
+  /** Speech rate used the last time the glasses voiceover was generated. */
   glasses_rate?: number | null
+  /** DashScope voice that read the glasses line. */
+  glasses_voice_name?: string | null
   /** Guided reading, drag-to-build, or a node quiz. Absent means off. */
   interact?: TrainingInteract | null
+  /** Diagram type students fill in during class. Absent means the exercise is off. */
+  interact_diagram?: string | null
   /** Saved canvas spec for this slide. Reloads the same nodes and edges. */
   diagram_spec?: Record<string, unknown> | null
 }

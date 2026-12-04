@@ -22,12 +22,13 @@ from services.features.training.courses.constants import (
     MODAL_KEYS,
     PAGE_KEYS,
     STEP_TYPES,
-    UI_LOCK_KEYS,
     clean_diagram_box,
     clean_node_anims,
+    tidy_overlay,
     clean_subtitle,
     clean_transition,
     normalize_mindmap_canvas_mode,
+    optional_course_voice,
     optional_glasses_line,
     optional_glasses_pace,
     optional_glasses_qr,
@@ -37,9 +38,10 @@ from services.features.training.courses.constants import (
     optional_slide_layout,
     optional_step_key,
     optional_vod_span,
+    optional_voice_line,
 )
 from services.features.training.courses.diagram_spec import clean_diagram_spec
-from services.features.training.courses.interact import clean_interact
+from services.features.training.courses.interact import clean_interact, clean_interact_diagram
 from services.features.training.courses.slide_style import clean_slide_background, optional_hidden
 from services.features.training.storage.backend import delete_course_folder
 
@@ -152,14 +154,6 @@ def _optional_asset_id(raw: dict[str, Any], field: str) -> Optional[str]:
         raise ValueError(f"Invalid {field}") from exc
 
 
-def _ui_lock_for_page(page_key: object, value: object) -> str | None:
-    """Keep a locked list only on the page that actually shows it."""
-    lock = optional_step_key(value, UI_LOCK_KEYS, "ui_lock")
-    if lock == "mindgraph-language" and page_key != "mindgraph":
-        return None
-    return lock
-
-
 def _clean_overlays(raw: object) -> list[Any]:
     """Drop playback URLs and retired click steps. A custom mascot keeps its asset id."""
     if not isinstance(raw, list):
@@ -171,6 +165,7 @@ def _clean_overlays(raw: object) -> list[Any]:
         row = dict(item)
         row.pop("src", None)
         row.pop("step", None)
+        tidy_overlay(row)
         asset_id = row.get("asset_id")
         if asset_id:
             row["asset_id"] = _optional_asset_id({"asset_id": asset_id}, "asset_id")
@@ -195,6 +190,11 @@ def _step_payload(raw: dict[str, Any]) -> dict[str, Any]:
         "asset_id": raw.get("asset_id"),
         "thumb_id": raw.get("thumb_id"),
         "voice_asset_id": _optional_asset_id(raw, "voice_asset_id"),
+        "voice_line": optional_voice_line(raw.get("voice_line")),
+        "voice_rate": optional_glasses_rate(raw.get("voice_rate")),
+        "voice_name": optional_course_voice(raw.get("voice_name")),
+        "voice_subtitle": clean_subtitle(raw.get("voice_subtitle")),
+        "glasses_voice_asset_id": _optional_asset_id(raw, "glasses_voice_asset_id"),
         "music_asset_id": _optional_asset_id(raw, "music_asset_id"),
         "overlays": _clean_overlays(raw.get("overlays")),
         "page_key": page_key,
@@ -208,7 +208,6 @@ def _step_payload(raw: dict[str, Any]) -> dict[str, Any]:
         "mindmap_canvas_mode": canvas_mode,
         "modal_key": optional_step_key(raw.get("modal_key"), MODAL_KEYS, "modal_key"),
         "focus_key": optional_step_key(raw.get("focus_key"), FOCUS_KEYS, "focus_key"),
-        "ui_lock": _ui_lock_for_page(page_key, raw.get("ui_lock")),
         "notes": optional_notes(raw.get("notes")),
         "glasses_line": optional_glasses_line(raw.get("glasses_line")),
         "subtitle": clean_subtitle(raw.get("subtitle")),
@@ -216,9 +215,11 @@ def _step_payload(raw: dict[str, Any]) -> dict[str, Any]:
         "glasses_qr": optional_glasses_qr(raw.get("glasses_qr")),
         "glasses_pace": optional_glasses_pace(raw.get("glasses_pace")),
         "glasses_rate": optional_glasses_rate(raw.get("glasses_rate")),
+        "glasses_voice_name": optional_course_voice(raw.get("glasses_voice_name")),
         "transition": clean_transition(raw.get("transition")),
         "node_anims": clean_node_anims(raw.get("node_anims")),
         "interact": clean_interact(raw.get("interact")),
+        "interact_diagram": clean_interact_diagram(raw.get("interact_diagram")),
         "diagram_spec": clean_diagram_spec(raw.get("diagram_spec")),
     }
 

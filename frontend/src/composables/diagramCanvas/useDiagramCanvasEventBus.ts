@@ -236,6 +236,12 @@ export function useDiagramCanvasEventBus(): {
       })
     )
 
+    unsubscribers.push(
+      viewBus.on('view:viewport_apply_requested', ({ x, y, zoom }) => {
+        setViewport({ x, y, zoom }, { duration: 0 })
+      })
+    )
+
     if (sessionReadonly()) {
       unsubscribers.push(
         viewBus.on('view:zoom_in_requested', () => {

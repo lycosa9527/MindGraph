@@ -5,6 +5,7 @@ import {
   canSeeTrainingSpeakerNotes,
   chipTopicOverride,
   isTrainingRoomArmed,
+  followerClassSlide,
   liveLessonCoversMedia,
   liveLessonStep,
   shouldAcceptTrainingSnapshot,
@@ -162,9 +163,19 @@ describe('shouldForceNavigate', () => {
     })
     expect(trainingFreeLockDecision(freeSlide, 3, '/mindgraph', '/mindgraph')).toBe(true)
     expect(trainingFreeLockDecision(freeSlide, 3, '/mindgraph', '/library')).toBe(false)
+    const freeDiagram = snapshot({
+      course_id: 'c1',
+      pull_users: false,
+      step: { position: 2, type: 'slide', interact_diagram: 'mindmap' },
+    })
+    expect(trainingFreeLockDecision(freeDiagram, 3, '/mindgraph', '/canvas')).toBe(true)
+    expect(trainingFreeLockDecision(freeDiagram, 3, '/canvas', '/library')).toEqual({
+      path: '/canvas',
+      query: { type: 'mindmap' },
+    })
   })
 
-  it('pulls again after free when the session flag is back on', () => {
+  it('keeps a course canvas page on the 16:9 stage when pull returns', () => {
     expect(
       shouldForceNavigate(
         snapshot({
@@ -174,11 +185,37 @@ describe('shouldForceNavigate', () => {
         }),
         9
       )
+    ).toBe(false)
+  })
+
+  it('pulls an app page again after free when the session flag is back on', () => {
+    expect(
+      shouldForceNavigate(
+        snapshot({
+          seq: 10,
+          pull_users: true,
+          diagram_type: null,
+          step: { position: 0, type: 'page', page_key: 'mindgraph' },
+        }),
+        9
+      )
     ).toBe(true)
   })
 
   it('does not force-nav without a diagram type', () => {
     expect(shouldForceNavigate(snapshot({ diagram_type: null, seq: 9 }), 4)).toBe(false)
+  })
+
+  it('shows a blank slide on the class stage and does not open an app page', () => {
+    const blank = snapshot({
+      seq: 9,
+      diagram_type: null,
+      course_id: 'c1',
+      step: { position: 0, type: 'page', page_key: null, layout: 'title' },
+    })
+    expect(shouldForceNavigate(blank, 4)).toBe(false)
+    expect(followerClassSlide(blank, 2, {})?.layout).toBe('title')
+    expect(followerClassSlide(blank, 1, {})).toBeNull()
   })
 
   it('does not force-nav a slide step', () => {

@@ -33,6 +33,8 @@ from services.features.training.courses.constants import (
     STEP_TYPES,
     clean_diagram_box,
     clean_node_anims,
+    clean_overlay_anim,
+    tidy_overlay,
     clean_subtitle,
     normalize_mindmap_canvas_mode,
     optional_notes,
@@ -367,6 +369,33 @@ def test_localized_text_and_cover_png() -> None:
     assert not step["node_anims"]
 
 
+def test_tidy_overlay_keeps_entrance_fill_and_shadow() -> None:
+    """A text box keeps its animation, solid fill, and explicit shadow."""
+    row = {
+        "kind": "text",
+        "id": "mtext",
+        "fill": "#AABBCC",
+        "shadow": False,
+        "anim": {"effect": "fadeOut", "duration": 800, "order": 2, "start": "click", "junk": 1},
+        "src": "https://example.invalid/gone.png",
+    }
+    tidy_overlay(row)
+    assert row["fill"] == "#aabbcc"
+    assert row["shadow"] is False
+    assert row["anim"] == {
+        "effect": "fadeOut",
+        "duration": 800,
+        "order": 2,
+        "start": "click",
+    }
+    assert clean_overlay_anim({"effect": "nope"}) is None
+    empty = {"kind": "text", "anim": None, "fill": "red", "shadow": "yes"}
+    tidy_overlay(empty)
+    assert "anim" not in empty
+    assert "fill" not in empty
+    assert "shadow" not in empty
+
+
 def test_clean_node_anims_keeps_one_valid_entry_per_node() -> None:
     """Unknown effects and repeat nodes drop; duration and order clamp."""
     cleaned = clean_node_anims(
@@ -424,12 +453,14 @@ def test_clean_subtitle_falls_back_to_default_look() -> None:
         "position": "top",
         "size": "lg",
         "look": "card",
+        "color": "#1c1917",
     }
-    assert clean_subtitle({"show": 0, "position": "left", "size": "xl", "look": "neon"}) == {
+    assert clean_subtitle({"show": 0, "position": "left", "size": "xl", "look": "neon", "color": "#AABBCC"}) == {
         "show": True,
         "position": "bottom",
         "size": "md",
         "look": "band",
+        "color": "#aabbcc",
     }
 
 
@@ -547,6 +578,31 @@ async def test_system_course_can_be_updated() -> None:
     save.assert_awaited()
     assert body["id"] == DOUBLE_BUBBLE_COURSE_ID
     assert body["is_system"] is True
+
+
+@pytest.mark.asyncio
+async def test_non_superadmin_cannot_rename_course() -> None:
+    """Experts may save steps. A new title is rejected."""
+    course = SimpleNamespace(
+        id=DOUBLE_BUBBLE_COURSE_ID,
+        title={"zh": "双气泡图教程", "en": "Double Bubble Map tutorial"},
+        is_system=True,
+    )
+    db = AsyncMock()
+    with (
+        patch("routers.api.training_course_routes.can_lead_any_training", return_value=True),
+        patch("routers.api.training_course_routes.system_rls_session", return_value=_rls(db)),
+        patch("routers.api.training_course_routes.get_course", new=AsyncMock(return_value=course)),
+        patch("routers.api.training_course_routes.save_course", new=AsyncMock()) as save,
+    ):
+        with pytest.raises(HTTPException) as exc:
+            await update_training_course(
+                DOUBLE_BUBBLE_COURSE_ID,
+                CourseWriteBody(title={"zh": "改名", "en": "Renamed"}),
+                current_user=_user("expert", user_id=9),
+            )
+    assert exc.value.status_code == 403
+    save.assert_not_awaited()
 
 
 @pytest.mark.asyncio

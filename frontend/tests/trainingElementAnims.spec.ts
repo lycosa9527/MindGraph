@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { addOverlay, blankPageStep } from '@/composables/training/trainingBuilderSteps'
 import { diagramRevealOptions, readDiagramReveal } from '@/config/trainingDiagramReveal'
 import {
+  animColumnRows,
   animRoster,
   elementAnimShift,
   elementMotionMap,
@@ -16,6 +17,7 @@ import {
   shiftAnimOrder,
   writeStepAnim,
 } from '@/config/trainingElementAnims'
+import { galleryCardAnimNodes, galleryCardNodeId } from '@/config/trainingGalleryCards'
 
 describe('slide object entrances', () => {
   it('names two text boxes apart and plays them in order', () => {
@@ -66,6 +68,10 @@ describe('diagram node entrances', () => {
       { id: 'n1', text: '圆圈图' },
       { id: 'n2', text: '气泡图' },
     ]
+    expect(animColumnRows(animRoster(step, nodes), null)).toEqual([])
+    expect(animColumnRows(animRoster(step, nodes), title.id).map((row) => row.id)).toEqual([
+      title.id,
+    ])
     expect(animRoster(step, nodes).map((row) => row.id)).toEqual([
       title.id,
       nodeAnimKey('n1'),
@@ -85,6 +91,29 @@ describe('diagram node entrances', () => {
     expect(readStepAnim(step, nodeAnimKey('n2'))?.order).toBe(1)
     writeStepAnim(step, nodeAnimKey('n2'), null)
     expect(step.node_anims).toEqual([])
+  })
+
+  it('lists each gallery card under its diagram name', () => {
+    const step = blankPageStep(0)
+    const cards = galleryCardAnimNodes()
+    const bubble = cards.find((card) => card.id === galleryCardNodeId('bubble_map'))
+    expect(bubble?.labelKey).toBe('landing.diagramGrid.bubble_map.title')
+    const roster = animRoster(step, cards)
+    expect(
+      roster.find((row) => row.id === nodeAnimKey(galleryCardNodeId('bubble_map')))
+    ).toMatchObject({
+      labelKey: 'landing.diagramGrid.bubble_map.title',
+      detail: '',
+    })
+    writeStepAnim(step, nodeAnimKey(galleryCardNodeId('bubble_map')), {
+      effect: 'zoom',
+      duration: 500,
+      order: 0,
+    })
+    expect(step.node_anims?.[0]?.node).toBe(galleryCardNodeId('bubble_map'))
+    expect(elementMotionMap(step)[nodeAnimKey(galleryCardNodeId('bubble_map'))]?.effect).toBe(
+      'zoom'
+    )
   })
 
   it('drops entrances for deleted nodes', () => {
@@ -109,5 +138,16 @@ describe('diagram node entrances', () => {
       'highlight',
     ])
     expect(diagramRevealOptions('bubble_map')[1]?.value).toBe('clockwise')
+    step.diagram_type = 'tree_map'
+    step.glasses_reveal = 'clockwise'
+    expect(readDiagramReveal(step).mode).toBe('')
+    step.glasses_reveal = 'tree-categories'
+    expect(readDiagramReveal(step).mode).toBe('tree-categories')
+    expect(diagramRevealOptions('tree_map').map((row) => row.value)).toEqual([
+      '',
+      'tree-groups',
+      'tree-categories',
+      'highlight',
+    ])
   })
 })

@@ -61,11 +61,10 @@ export function useTrainingSessionEngine(): void {
     }
     const moved = await applyTrainingNavigate(router, route.path, snap)
     const step = snap.step
-    if (moved || step?.modal_key || step?.focus_key || step?.ui_lock) {
+    if (moved || step?.modal_key || step?.focus_key) {
       await applyTrainingUiTarget({
         modalKey: step?.modal_key,
         focusKey: step?.focus_key,
-        uiLock: step?.ui_lock,
       })
     } else {
       applyTrainingUiLock(null)
@@ -212,7 +211,7 @@ export function useTrainingSessionEngine(): void {
     (payload) => {
       const currentlyFree = trainingSteerMode(training.snapshot) === 'free'
       const next = payload.free ?? !currentlyFree
-      if (next === currentlyFree) return
+      if (next && currentlyFree) return
       if (next) {
         void steer(() => training.freeSession(true))
         return

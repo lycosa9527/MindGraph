@@ -13,13 +13,21 @@ export function blankPageStep(position: number): TrainingCourseStep {
   return {
     position,
     type: 'page',
-    page_key: 'mindgraph',
+    page_key: null,
     pull_users: true,
     diagram_type: null,
     topic_options: [],
     overlays: [],
     notes: '',
   }
+}
+
+/** Leave an app page for an empty slide. A diagram slide is already blank. */
+export function applyBlankSlide(step: TrainingCourseStep): void {
+  step.page_key = null
+  if (step.type === 'canvas') step.type = 'page'
+  step.diagram_type = null
+  pruneTrainingFocus(step)
 }
 
 export function blankSlideStep(position: number): TrainingCourseStep {
@@ -95,9 +103,6 @@ export function pruneTrainingFocus(step: TrainingCourseStep): void {
   const options = trainingFocusOptions(step.page_key, step.modal_key)
   if (step.focus_key && !options.some((item) => item.key === step.focus_key)) {
     step.focus_key = null
-  }
-  if (step.ui_lock === 'mindgraph-language' && step.page_key !== 'mindgraph') {
-    step.ui_lock = null
   }
 }
 
@@ -310,6 +315,7 @@ export function trainingCourseWriteBody(
       delete next.asset_url
       delete next.thumb_url
       delete next.voice_url
+      delete next.glasses_voice_url
       delete next.music_url
       if (next.interact) {
         const interact = { ...next.interact }
@@ -351,6 +357,8 @@ function copySavedStepMeta(to: TrainingCourseStep, from: TrainingCourseStep): vo
   if (from.asset_url && !to.asset_url) to.asset_url = from.asset_url
   if (from.voice_asset_id) to.voice_asset_id = from.voice_asset_id
   if (from.voice_url) to.voice_url = from.voice_url
+  if (from.glasses_voice_asset_id) to.glasses_voice_asset_id = from.glasses_voice_asset_id
+  if (from.glasses_voice_url) to.glasses_voice_url = from.glasses_voice_url
   if (from.music_asset_id) to.music_asset_id = from.music_asset_id
   if (from.music_url) to.music_url = from.music_url
 }

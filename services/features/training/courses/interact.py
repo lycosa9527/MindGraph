@@ -1,8 +1,10 @@
-"""Course-slide interaction payload: guided reading, drag-to-build, quiz."""
+"""Course-slide interaction payload: guided reading, drag-to-build, quiz, interactive diagram."""
 
 from __future__ import annotations
 
 from typing import Any
+
+from services.features.training.courses.constants import DIAGRAM_FOCUS_TYPES
 
 _MODES = frozenset({"read", "drag", "quiz"})
 _CHOICE_IDS = ("a", "b", "c")
@@ -113,6 +115,18 @@ def _node_extras(raw: object) -> list[dict[str, Any]]:
                 row["vod_media_id"] = vod_id
             rows.append(row)
     return rows
+
+
+def clean_interact_diagram(value: object) -> str | None:
+    """A known diagram type for the class exercise, or nothing."""
+    if not isinstance(value, str):
+        return None
+    text = value.strip()
+    if text == "mind_map":
+        text = "mindmap"
+    if text in DIAGRAM_FOCUS_TYPES:
+        return text
+    return None
 
 
 def clean_interact(raw: object) -> dict[str, Any] | None:

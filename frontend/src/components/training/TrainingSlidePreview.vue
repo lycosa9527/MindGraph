@@ -5,6 +5,7 @@ import TrainingPageLiveFrame from '@/components/training/TrainingPageLiveFrame.v
 import TrainingStepMarks from '@/components/training/TrainingStepMarks.vue'
 import TrainingVodPlayer from '@/components/training/TrainingVodPlayer.vue'
 import { useLanguage } from '@/composables/core/useLanguage'
+import { courseAssetUrl } from '@/composables/training/coursePackCache'
 import { overlaysForReadNode, readFocusNodeId } from '@/composables/training/trainingInteract'
 import { hasTrainingLivePreview } from '@/config/trainingPageLive'
 import { trainingModuleKey, trainingPageDef } from '@/config/trainingPages'
@@ -35,9 +36,11 @@ const page = computed(() => {
   const moduleKey = trainingModuleKey(props.step.page_key)
   return trainingPageDef(moduleKey) || trainingPageDef(props.step.page_key)
 })
-const pageLabel = computed(() =>
-  page.value ? t(page.value.labelKey) : t('training.builder.upload')
-)
+const pageLabel = computed(() => {
+  if (page.value) return t(page.value.labelKey)
+  if (!props.step.page_key) return ''
+  return t('training.builder.upload')
+})
 const diagramLabel = computed(() => {
   const type = props.step.diagram_type
   if (!type || props.step.page_key !== 'canvas') return ''
@@ -64,19 +67,19 @@ const marks = computed(() =>
     <img
       v-if="hasThumb"
       class="slide-preview__thumb"
-      :src="thumb || ''"
+      :src="courseAssetUrl(thumb)"
       alt=""
     />
     <img
       v-else-if="hasMedia && !isVideo"
       class="slide-preview__media"
-      :src="step.asset_url || ''"
+      :src="courseAssetUrl(step.asset_url)"
       alt=""
     />
     <video
       v-else-if="hasMedia && isVideo && !compact"
       class="slide-preview__media"
-      :src="step.asset_url || ''"
+      :src="courseAssetUrl(step.asset_url)"
     />
     <TrainingPageLiveFrame
       v-else-if="showLive"
@@ -88,7 +91,7 @@ const marks = computed(() =>
       :play-audio="playAudio"
     />
     <div
-      v-else
+      v-else-if="pageLabel || diagramLabel"
       class="slide-preview__fallback"
     >
       <p>{{ pageLabel }}</p>
@@ -161,7 +164,7 @@ const marks = computed(() =>
   padding: 0.08rem 0.12rem;
   font-size: 0.48rem;
 }
-.slide-preview--compact :deep(.text-bubble__bar),
+.slide-preview--compact :deep(.object-bar),
 .slide-preview--compact :deep(.mark-bar),
 .slide-preview--compact :deep(.mark-handle) {
   display: none;

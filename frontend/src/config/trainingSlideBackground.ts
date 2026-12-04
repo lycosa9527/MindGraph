@@ -1,6 +1,7 @@
 /**
  * Slide page background (设置背景格式): a solid colour and/or a picture that covers the page.
  */
+import { courseAssetUrl } from '@/composables/training/coursePackCache'
 import type { TrainingCourseStep, TrainingSlideBackground } from '@/types/training'
 
 export const TRAINING_BACKGROUND_SWATCHES = [
@@ -41,8 +42,9 @@ export function slideBackgroundStyle(
   if (!bg) return undefined
   const style: Record<string, string> = {}
   if (bg.color) style.backgroundColor = bg.color
-  if (bg.image_url) {
-    style.backgroundImage = `url("${bg.image_url.replace(/"/g, '%22')}")`
+  const image = bg.image_url ? courseAssetUrl(bg.image_url) : ''
+  if (image) {
+    style.backgroundImage = `url("${image.replace(/"/g, '%22')}")`
     style.backgroundSize = 'cover'
     style.backgroundPosition = 'center'
     style.backgroundRepeat = 'no-repeat'

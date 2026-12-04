@@ -12,6 +12,8 @@ from services.features.training.permissions import (
     can_edit_training_course,
     can_lead_any_training,
     can_lead_training,
+    can_rename_training_course,
+    course_title_changed,
     is_org_teacher_target,
 )
 from utils.auth.roles import FEATURE_KEY_TO_CONFIG_ATTR, FEATURE_KEYS_WITH_ORG_ACCESS
@@ -79,15 +81,20 @@ async def test_teacher_cannot_lead_own_org() -> None:
     assert await can_lead_training(teacher, 10) is False
 
 
-def test_shared_catalog_edit_and_owned_delete() -> None:
-    """Visiting staff share edits; experts delete only their own drafts."""
-    draft = SimpleNamespace(is_system=False, owner_id=9)
-    seed = SimpleNamespace(is_system=True, owner_id=None)
+def test_shared_catalog_edit_superadmin_rename_delete() -> None:
+    """Visiting staff share edits. Only a superadmin renames or deletes, and not the seed."""
+    draft = SimpleNamespace(is_system=False, owner_id=9, title={"zh": "课", "en": "Course"})
+    seed = SimpleNamespace(is_system=True, owner_id=None, title={"zh": "种子", "en": "Seed"})
     expert = _user("expert", user_id=9)
-    other = _user("expert", user_id=8)
+    bd = _user("platform_bd", user_id=3)
     admin = _user("superadmin", user_id=1)
     assert can_edit_training_course(expert) is True
-    assert can_delete_training_course(expert, draft) is True
-    assert can_delete_training_course(other, draft) is False
+    assert can_rename_training_course(admin) is True
+    assert can_rename_training_course(expert) is False
+    assert can_rename_training_course(bd) is False
+    assert can_delete_training_course(expert, draft) is False
+    assert can_delete_training_course(bd, draft) is False
     assert can_delete_training_course(admin, draft) is True
     assert can_delete_training_course(admin, seed) is False
+    assert course_title_changed(draft, "课") is False
+    assert course_title_changed(draft, {"zh": "课", "en": "Renamed"}) is True

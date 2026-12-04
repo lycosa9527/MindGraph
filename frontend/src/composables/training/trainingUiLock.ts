@@ -1,8 +1,8 @@
 import type { InjectionKey } from 'vue'
 
 /**
- * Open panels the course author can freeze onto a step.
- * A panel registers while it is mounted; lock stores its key on the step.
+ * Panels a course slide can open inside its own deck shell.
+ * A panel registers while it is mounted; the slide's modal key opens it.
  */
 
 export const TRAINING_LOCK_SCOPE: InjectionKey<string> = Symbol('trainingLockScope')
@@ -18,7 +18,6 @@ export interface TrainingUiLockSource {
 const sources = new Map<string, Set<TrainingUiLockSource>>()
 const scopeStack: string[] = []
 let wanted: string | null = null
-let armed: string | null = null
 
 export function pushTrainingLockScope(scope: string): () => void {
   scopeStack.push(scope)
@@ -47,25 +46,6 @@ export function registerTrainingUiLock(source: TrainingUiLockSource): () => void
     bucket.delete(source)
     if (bucket.size === 0) sources.delete(source.key)
   }
-}
-
-export function captureOpenTrainingUiLock(): string | null {
-  for (const [key, bucket] of sources) {
-    for (const source of bucket) {
-      if (inScope(source) && source.isOpen()) return key
-    }
-  }
-  return null
-}
-
-export function armTrainingUiLock(): void {
-  armed = captureOpenTrainingUiLock()
-}
-
-export function takeArmedTrainingUiLock(): string | null {
-  const key = armed
-  armed = null
-  return key
 }
 
 export function applyTrainingUiLock(key: string | null): void {

@@ -9,6 +9,12 @@
   background: #fff;
   color: #1c1917;
 }
+.anim-column.is-embedded {
+  width: auto;
+  flex: 1;
+  border-left: 0;
+  background: transparent;
+}
 .anim-column__head,
 .anim-column__reorder,
 .anim-column__play,
@@ -80,7 +86,9 @@
 }
 .anim-column__row {
   display: grid;
-  grid-template-columns: 1.35rem minmax(0, 1fr) auto;
+  grid-template-columns: 1.35rem 1rem minmax(0, 1fr) auto 1.35rem;
+  width: 100%;
+  font: inherit;
   align-items: center;
   gap: 0.45rem;
   border: 1px solid transparent;
@@ -111,6 +119,9 @@
 .anim-column__row.is-on {
   border-color: #d6d3d1;
   background: #f5f5f4;
+}
+.anim-column__row.is-on :deep(.anim-glyph) {
+  color: #1c1917;
 }
 .anim-column__num {
   display: grid;
@@ -145,6 +156,28 @@
 .anim-column__effect {
   color: #78716c;
   white-space: nowrap;
+}
+.anim-column__remove-slot {
+  display: grid;
+  width: 1.35rem;
+  height: 1.35rem;
+}
+.anim-column__remove {
+  display: inline-flex;
+  width: 1.35rem;
+  height: 1.35rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #a8a29e;
+  cursor: pointer;
+}
+.anim-column__remove:hover {
+  background: #f5f5f4;
+  color: #1c1917;
 }
 .anim-column__click {
   color: #a8a29e;

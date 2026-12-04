@@ -39,6 +39,7 @@ import {
   setQuickAccessRemoteTab,
   useQuickAccessRemoteChrome,
 } from '@/composables/sidebar/useQuickAccessRemote'
+import { deliverTrainingDeckNavigation } from '@/composables/training/trainingDeckNav'
 import {
   LANDING_PROMPT_EXAMPLE_KEYS,
   LANDING_PROMPT_MAX_LENGTH,
@@ -112,6 +113,7 @@ function reloadBlankCanvas(diagramType: DiagramType): void {
 async function goGallery(): Promise<void> {
   generation.cancelInFlightGeneration()
   clearPromptRun()
+  if (deliverTrainingDeckNavigation({ pageKey: 'mindgraph', diagramType: null })) return
   if (route.path === '/mindgraph') {
     return
   }
@@ -119,6 +121,7 @@ async function goGallery(): Promise<void> {
 }
 
 async function openDiagram(diagramType: DiagramType): Promise<void> {
+  if (deliverTrainingDeckNavigation({ pageKey: 'canvas', diagramType })) return
   const onCanvas = route.path === '/canvas'
   if (quickAccessReplaceNeedsConfirm(onCanvas, canvasDirty.value)) {
     if (!window.confirm(t('editor.unsavedChanges'))) {
@@ -256,6 +259,9 @@ async function replaySavedSpec(key: LandingPromptExampleKey, text: string): Prom
     if (!generation.isCurrentRun(run.runId)) {
       return true
     }
+    if (deliverTrainingDeckNavigation({ pageKey: 'canvas', diagramType: saved.diagramType })) {
+      return true
+    }
     await router.push({ path: '/canvas' }).catch(() => undefined)
     return true
   } finally {
@@ -291,6 +297,8 @@ async function runPreset(key: LandingPromptExampleKey): Promise<void> {
           void rememberQuickAccessSpec(key, { text, ...applied })
         }
       },
+      onOpenCanvas: (diagramType) =>
+        deliverTrainingDeckNavigation({ pageKey: 'canvas', diagramType }),
     })
   } finally {
     if (promptRun === runId) {

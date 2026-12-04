@@ -191,6 +191,14 @@ def _normalize_title(title: str) -> str:
     return cleaned[:TITLE_MAX]
 
 
+async def rename_media(db: AsyncSession, row: VodMedia, title: str) -> VodMedia:
+    """Replace a catalog title. The FileId stays put."""
+    row.title = _normalize_title(title)
+    row.updated_at = datetime.now(UTC)
+    await db.flush()
+    return row
+
+
 def _normalize_file_id(file_id: str) -> str:
     cleaned = file_id.strip()
     if not cleaned:

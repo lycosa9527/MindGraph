@@ -11,6 +11,8 @@ defineProps<{
   allowNone?: boolean
   none?: boolean
   noneLabelKey?: string
+  /** Open the palette beside the button, for a vertical toolbar. */
+  panel?: 'below' | 'side'
 }>()
 
 const emit = defineEmits<{
@@ -26,7 +28,10 @@ function onCustom(event: Event): void {
 </script>
 
 <template>
-  <div class="text-color">
+  <div
+    class="text-color"
+    :class="{ 'text-color--side': panel === 'side' }"
+  >
     <button
       type="button"
       class="text-color__btn"
@@ -163,6 +168,10 @@ function onCustom(event: Event): void {
   box-shadow:
     0 4px 6px -1px rgb(0 0 0 / 0.07),
     0 2px 4px -2px rgb(0 0 0 / 0.05);
+}
+.text-color--side .text-color__panel {
+  top: 0;
+  right: calc(100% + 0.28rem);
 }
 .text-color__grid {
   display: grid;

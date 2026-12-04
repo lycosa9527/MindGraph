@@ -1,7 +1,7 @@
 /**
- * Animation pane state for the course builder. Slide objects and diagram nodes share
- * one play order. A node picked on the canvas becomes the pane's selected row, and a
- * node row picked in the pane selects that node on the canvas.
+ * Animation pane state for the course builder. The column stays empty until a click:
+ * a slide object, a diagram node, a gallery card, or the diagram box.
+ * Slide objects and diagram nodes share one play order.
  */
 import { computed, nextTick, ref, shallowRef, watch } from 'vue'
 
@@ -10,9 +10,21 @@ import {
   builderDiagramSession,
   isBoundToStep,
 } from '@/composables/training/builderDiagramBridge'
+import {
+  diagramBoxPick,
+  diagramBoxPicking,
+  diagramBoxSelected,
+} from '@/composables/training/diagramBoxPick'
+import {
+  galleryAnimPicking,
+  galleryAnimSelected,
+  galleryCardPick,
+  galleryCardPickSeq,
+} from '@/composables/training/galleryCardPick'
 import { playGlassesReveal } from '@/composables/training/glassesSlideReveal'
 import type { TrainingDiagramReveal } from '@/config/trainingDiagramReveal'
 import {
+  WHOLE_DIAGRAM_ANIM_ID,
   moveAnimOrder,
   nodeAnimKey,
   nodeIdOfAnimKey,
@@ -20,6 +32,11 @@ import {
   shiftAnimOrder,
   writeStepAnim,
 } from '@/config/trainingElementAnims'
+import {
+  galleryCardAnimNodes,
+  galleryCardNodeId,
+  galleryCardType,
+} from '@/config/trainingGalleryCards'
 import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
 import type { TrainingCourseStep, TrainingOverlayAnim } from '@/types/training'
 import { assignTrainingStepField } from '@/utils/trainingStepPatch'
@@ -28,14 +45,60 @@ export function useTrainingAnimEditor() {
   const builder = useTrainingBuilderStore()
   const animPreview = ref(0)
   const animPane = shallowRef(false)
+  /** Opening the animation tab keeps the object the user already clicked. */
+  const animPanePreserve = shallowRef(false)
   const selectedMarkId = ref<string | null>(null)
+  let acceptNodePick = false
 
   const animNodes = computed(() => {
     const step = builder.current
-    if (!step || !isBoundToStep(step)) return []
+    if (!step) return []
+    if (step.page_key === 'mindgraph') return galleryCardAnimNodes()
+    if (!isBoundToStep(step)) return []
     if (step.type !== 'canvas' && step.page_key !== 'canvas') return []
     const live = new Set((builderDiagramSession.value?.data?.nodes ?? []).map((node) => node.id))
     return builderDiagramNodes.value.filter((node) => live.has(node.id))
+  })
+
+  watch(
+    () => [animPane.value, builder.current?.page_key] as const,
+    ([open, page]) => {
+      galleryAnimPicking.value = Boolean(open && page === 'mindgraph')
+      if (!galleryAnimPicking.value) {
+        galleryCardPick.value = ''
+        galleryAnimSelected.value = ''
+      }
+    },
+    { immediate: true }
+  )
+
+  watch(galleryCardPickSeq, () => {
+    const type = galleryCardPick.value
+    const step = builder.current
+    if (!type || !step || step.page_key !== 'mindgraph') return
+    animPane.value = true
+    void nextTick(() => {
+      if (galleryCardPick.value !== type || !animPane.value) return
+      selectedMarkId.value = nodeAnimKey(galleryCardNodeId(type))
+    })
+  })
+
+  watch(
+    () => {
+      const step = builder.current
+      const canvas = Boolean(step && (step.type === 'canvas' || step.page_key === 'canvas'))
+      return Boolean(animPane.value && canvas)
+    },
+    (picking) => {
+      diagramBoxPicking.value = picking
+      if (!picking) diagramBoxSelected.value = false
+    },
+    { immediate: true }
+  )
+
+  watch(diagramBoxPick, (tick) => {
+    if (!diagramBoxPicking.value || !tick) return
+    selectedMarkId.value = WHOLE_DIAGRAM_ANIM_ID
   })
 
   /** Drops entrances for deleted nodes, judged by the diagram this slide is bound to. */
@@ -45,10 +108,42 @@ export function useTrainingAnimEditor() {
     if (ids.length) pruneNodeAnims(step, ids)
   }
 
+  watch(animPane, (open, wasOpen) => {
+    if (!open) {
+      acceptNodePick = false
+      return
+    }
+    if (wasOpen) return
+    acceptNodePick = false
+    const preserve = animPanePreserve.value
+    animPanePreserve.value = false
+    if (!preserve) {
+      selectedMarkId.value = null
+      const step = builder.current
+      const session = builderDiagramSession.value
+      if (step && session && isBoundToStep(step)) session.clearSelection()
+    }
+    void nextTick(() => {
+      if (animPane.value) acceptNodePick = true
+    })
+  })
+
+  watch(
+    () => {
+      const step = builder.current
+      return step ? `${step.id || ''}:${step.position}` : ''
+    },
+    (key, previous) => {
+      if (!previous || key === previous) return
+      selectedMarkId.value = null
+    }
+  )
+
   watch(
     () => (animPane.value ? (builderDiagramSession.value?.selectedNodes ?? []).join('\n') : ''),
     (picked) => {
-      const ids = picked ? picked.split('\n') : []
+      if (!animPane.value || !acceptNodePick || !picked) return
+      const ids = picked.split('\n')
       const only = ids.length === 1 ? ids[0] : ''
       if (!only || !animNodes.value.some((node) => node.id === only)) return
       selectedMarkId.value = nodeAnimKey(only)
@@ -56,8 +151,18 @@ export function useTrainingAnimEditor() {
   )
 
   watch(selectedMarkId, (id) => {
+    diagramBoxSelected.value = id === WHOLE_DIAGRAM_ANIM_ID
     const nodeId = id ? nodeIdOfAnimKey(id) : null
+    const card = nodeId ? galleryCardType(nodeId) : null
+    galleryAnimSelected.value = card || ''
+    if (card) return
     const session = builderDiagramSession.value
+    if (id === WHOLE_DIAGRAM_ANIM_ID) {
+      if (session && ((session.selectedNodes ?? []).length > 0 || session.selectedConnectionId)) {
+        session.clearSelection()
+      }
+      return
+    }
     if (!animPane.value || !nodeId || !session) return
     const current = session.selectedNodes ?? []
     if (current.length === 1 && current[0] === nodeId) return
@@ -114,6 +219,7 @@ export function useTrainingAnimEditor() {
   return {
     animPreview,
     animPane,
+    animPanePreserve,
     selectedMarkId,
     animNodes,
     onAnim,

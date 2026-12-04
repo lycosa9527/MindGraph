@@ -48,16 +48,33 @@ def can_edit_training_course(user: object) -> bool:
     return can_lead_any_training(user)
 
 
+def can_rename_training_course(user: object) -> bool:
+    """Only a superadmin may change a course title."""
+    return is_superadmin(user)
+
+
+def course_title_changed(course: object, title: object) -> bool:
+    """True when the write replaces the stored title, not when it repeats one language."""
+    if title is None:
+        return False
+    stored = getattr(course, "title", None) or {}
+    if not isinstance(stored, dict):
+        stored = {}
+    known = {str(stored.get("zh") or "").strip(), str(stored.get("en") or "").strip()}
+    known.discard("")
+    if isinstance(title, str):
+        return title.strip() not in known
+    if isinstance(title, dict):
+        for key in ("zh", "en"):
+            text = str(title.get(key) or "").strip()
+            if text and text not in known:
+                return True
+        return False
+    return True
+
+
 def can_delete_training_course(user: object, course: object) -> bool:
-    """System courses stay; experts delete only their own drafts."""
+    """System courses stay. Only a superadmin may delete the rest."""
     if getattr(course, "is_system", False):
         return False
-    if not can_lead_any_training(user):
-        return False
-    if is_superadmin(user) or is_platform_bd(user):
-        return True
-    owner_id = getattr(course, "owner_id", None)
-    user_id = getattr(user, "id", None)
-    if owner_id is None or user_id is None:
-        return False
-    return int(owner_id) == int(user_id)
+    return is_superadmin(user)

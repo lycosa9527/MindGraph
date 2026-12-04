@@ -28,6 +28,7 @@ import type { useDiagramAutoSave } from '@/composables/editor/useDiagramAutoSave
 import type { useInlineRecommendationsCoordinator } from '@/composables/editor/useInlineRecommendationsCoordinator'
 import { replayKittyPendingCanvasAction } from '@/composables/kitty/useKittyMobileHubActionBridge'
 import { studentHomeworkDiagramTitle } from '@/composables/learningSpace/lsHelpers'
+import { paintInteractEditSpec } from '@/composables/training/trainingInteractCanvas'
 import { IMPORT_SPEC_KEY } from '@/config'
 import { loadDiagramFontsForSpec } from '@/fonts/diagramSpecFonts'
 import { ensureFontsForLanguageCode } from '@/fonts/promptLanguageFonts'
@@ -325,6 +326,10 @@ export function useMobileCanvasRouteLoader(options: UseMobileCanvasRouteLoaderOp
         setSelectedChartType: (name) => uiStore.setSelectedChartType(name),
         hasDiagramData: Boolean(diagramStore.data),
       })
+      paintInteractEditSpec(
+        (spec, diagramType) => diagramStore.loadFromSpec(spec, diagramType),
+        typeFromUrl
+      )
       return
     }
 

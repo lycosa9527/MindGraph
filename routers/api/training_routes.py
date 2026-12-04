@@ -19,7 +19,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from models.domain.auth import User
 from routers.api.training_asset_routes import router as training_asset_router
 from routers.api.training_course_routes import router as training_course_router
+from routers.api.training_interact_diagram_routes import router as training_interact_diagram_router
+from routers.api.training_lan_pack_routes import router as training_lan_pack_router
 from routers.api.training_library_routes import router as training_library_router
+from routers.api.training_mascot_routes import router as training_mascot_router
+from routers.api.training_media_pack_routes import router as training_media_pack_router
 from routers.api.training_play_routes import router as training_play_router
 from services.features.training.activity_store import (
     activity_summary,
@@ -74,9 +78,13 @@ from utils.db.session_open import system_rls_session
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/training", tags=["training"])
 router.include_router(training_course_router)
+router.include_router(training_interact_diagram_router)
+router.include_router(training_lan_pack_router)
 router.include_router(training_asset_router)
 router.include_router(training_play_router)
+router.include_router(training_media_pack_router)
 router.include_router(training_library_router)
+router.include_router(training_mascot_router)
 
 
 def _snapshot(session, user: User):

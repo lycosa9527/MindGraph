@@ -1,17 +1,20 @@
 <script setup lang="ts">
 /**
- * Plays a slide's voice and a quieter music bed. The next slide replaces both.
+ * Plays the slide voiceover and a quieter music bed. The next slide replaces both.
+ * Voice follows voiceAutoplay on its own, so a quiet music bed still speaks the line.
  */
-import { nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
 
+import { courseAssetUrl, coursePackFile } from '@/composables/training/coursePackCache'
 import type { TrainingCourseStep } from '@/types/training'
+import { apiRequest } from '@/utils/apiClient'
 
 const MUSIC_VOLUME = 0.35
 
 const props = withDefaults(
   defineProps<{
     step: TrainingCourseStep | null
-    /** Music bed. The voiceover itself is spoken by the glasses. */
+    /** Music bed. */
     autoplay?: boolean
     voiceAutoplay?: boolean
   }>(),
@@ -22,79 +25,172 @@ const emit = defineEmits<{
   playing: [value: boolean]
 }>()
 
-const voiceRef = ref<HTMLAudioElement | null>(null)
 const musicRef = ref<HTMLAudioElement | null>(null)
+const voiceSrc = computed(() => courseAssetUrl(props.step?.voice_url))
+const musicSrc = computed(() => courseAssetUrl(props.step?.music_url))
+let voiceAudio: HTMLAudioElement | null = null
+let voiceLoaded = ''
+let voiceOwned = ''
+let voiceOwnedFor = ''
+let voiceRescue = ''
+let voiceGen = 0
 
-function onVoiceEnded(): void {
-  const voice = voiceRef.value
-  if (voice) voice.currentTime = 0
-  emit('playing', false)
+function audioType(url: string): string {
+  const path = url.split('?')[0].toLowerCase()
+  if (path.endsWith('.wav')) return 'audio/wav'
+  if (path.endsWith('.m4a')) return 'audio/mp4'
+  if (path.endsWith('.webm')) return 'audio/webm'
+  return 'audio/mpeg'
+}
+
+function releaseOwned(): void {
+  if (!voiceOwned) return
+  URL.revokeObjectURL(voiceOwned)
+  voiceOwned = ''
+  voiceOwnedFor = ''
+}
+
+function playableVoiceSrc(url: string): string {
+  const file = coursePackFile(url)
+  if (!file || file.type.startsWith('audio/')) {
+    if (voiceOwnedFor && voiceOwnedFor !== url) releaseOwned()
+    return voiceSrc.value
+  }
+  if (voiceOwned && voiceOwnedFor === url) return voiceOwned
+  releaseOwned()
+  voiceOwned = URL.createObjectURL(new Blob([file], { type: audioType(url) }))
+  voiceOwnedFor = url
+  return voiceOwned
+}
+
+function ensureVoice(): HTMLAudioElement {
+  if (voiceAudio) return voiceAudio
+  const audio = new Audio()
+  audio.preload = 'auto'
+  audio.addEventListener('play', () => emit('playing', true))
+  audio.addEventListener('ended', () => {
+    audio.currentTime = 0
+    emit('playing', false)
+  })
+  audio.addEventListener('error', () => {
+    const src = (props.step?.voice_url || '').trim()
+    if (!src || voiceLoaded.startsWith('blob:')) return
+    rescueVoice(src)
+  })
+  voiceAudio = audio
+  return audio
+}
+
+function haltVoice(): void {
+  voiceGen += 1
+  voiceRescue = ''
+  voiceAudio?.pause()
+}
+
+function rescueVoice(src: string): void {
+  if (!src || voiceRescue === src || voiceLoaded.startsWith('blob:')) return
+  voiceRescue = src
+  void speakFetched(src)
+}
+
+async function speakFetched(src: string): Promise<void> {
+  const gen = voiceGen
+  try {
+    const response = await apiRequest(src)
+    if (!response.ok || gen !== voiceGen || (props.step?.voice_url || '').trim() !== src) return
+    const bytes = await response.blob()
+    const objectUrl = URL.createObjectURL(new Blob([bytes], { type: audioType(src) }))
+    if (gen !== voiceGen) {
+      URL.revokeObjectURL(objectUrl)
+      return
+    }
+    if (voiceOwned && voiceOwned !== objectUrl) URL.revokeObjectURL(voiceOwned)
+    voiceOwned = objectUrl
+    voiceOwnedFor = src
+    const audio = ensureVoice()
+    voiceLoaded = objectUrl
+    audio.src = objectUrl
+    audio.volume = 1
+    await audio.play()
+  } catch {
+    // The recording stays silent when the file cannot be read.
+  }
+}
+
+function startVoice(): void {
+  const raw = (props.step?.voice_url || '').trim()
+  const src = raw ? playableVoiceSrc(raw) : ''
+  if (!props.voiceAutoplay || !src) {
+    haltVoice()
+    return
+  }
+  voiceGen += 1
+  voiceRescue = ''
+  const audio = ensureVoice()
+  if (voiceLoaded !== src) {
+    voiceLoaded = src
+    audio.src = src
+  }
+  audio.volume = 1
+  void audio.play().catch(() => {
+    if (!src.startsWith('blob:')) rescueVoice(raw)
+  })
+}
+
+function stop(element: HTMLAudioElement | null): void {
+  if (!element) return
+  element.pause()
+  if (element.src) element.currentTime = 0
 }
 
 async function toggleVoice(): Promise<void> {
-  const voice = voiceRef.value
-  if (!voice || !props.step?.voice_url) return
-  if (!voice.paused) {
-    voice.pause()
-    voice.currentTime = 0
+  const audio = voiceAudio
+  if (!audio?.src) return
+  if (!audio.paused) {
+    audio.pause()
+    audio.currentTime = 0
     return
   }
+  audio.volume = 1
   try {
-    await voice.play()
+    await audio.play()
   } catch {
-    voice.pause()
+    const raw = (props.step?.voice_url || '').trim()
+    if (raw) await speakFetched(raw)
   }
 }
 
 defineExpose({ toggleVoice })
 
-async function start(): Promise<void> {
-  await nextTick()
-  const voice = voiceRef.value
-  const music = musicRef.value
-  if (props.voiceAutoplay && voice && props.step?.voice_url) {
-    voice.volume = 1
-    voice.currentTime = 0
-    try {
-      await voice.play()
-    } catch {
-      voice.pause()
-    }
-  }
-  if (music && props.step?.music_url) {
-    music.volume = MUSIC_VOLUME
-    music.currentTime = 0
-    try {
-      await music.play()
-    } catch {
-      music.pause()
-    }
-  }
-}
-
-function quiet(): void {
-  const voice = voiceRef.value
-  if (voice) {
-    voice.pause()
-    voice.currentTime = 0
-  }
-  const music = musicRef.value
-  if (music) {
-    music.pause()
-    music.currentTime = 0
-  }
-  emit('playing', false)
-}
-
-watch(
-  () =>
-    `${props.step?.id ?? ''}|${props.step?.voice_url ?? ''}|${props.step?.music_url ?? ''}|${props.autoplay}`,
-  () => {
-    if (!props.autoplay) {
-      quiet()
+function startMusic(): void {
+  void nextTick().then(() => {
+    const music = musicRef.value
+    if (!music || !props.autoplay || !musicSrc.value) {
+      stop(music)
       return
     }
-    void start()
+    music.volume = MUSIC_VOLUME
+    void music.play().catch(() => undefined)
+  })
+}
+
+onUnmounted(() => {
+  haltVoice()
+  releaseOwned()
+})
+
+watch(
+  () => `${props.step?.id ?? ''}|${voiceSrc.value}|${props.voiceAutoplay}`,
+  () => {
+    void startVoice()
+  },
+  { immediate: true }
+)
+
+watch(
+  () => `${props.step?.id ?? ''}|${musicSrc.value}|${props.autoplay}`,
+  () => {
+    void startMusic()
   },
   { immediate: true }
 )
@@ -102,18 +198,9 @@ watch(
 
 <template>
   <audio
-    v-if="step?.voice_url"
-    ref="voiceRef"
-    :src="step.voice_url"
-    preload="auto"
-    @play="emit('playing', true)"
-    @pause="emit('playing', false)"
-    @ended="onVoiceEnded"
-  />
-  <audio
-    v-if="step?.music_url"
+    v-if="musicSrc"
     ref="musicRef"
-    :src="step.music_url"
+    :src="musicSrc"
     loop
     preload="auto"
   />

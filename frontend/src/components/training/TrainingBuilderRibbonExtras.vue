@@ -3,6 +3,7 @@ import TrainingBuilderAudioField from '@/components/training/TrainingBuilderAudi
 import TrainingBuilderGlassBar from '@/components/training/TrainingBuilderGlassBar.vue'
 import TrainingBuilderVodPicker from '@/components/training/TrainingBuilderVodPicker.vue'
 import TrainingInteractBar from '@/components/training/TrainingInteractBar.vue'
+import TrainingMascotAiButton from '@/components/training/TrainingMascotAiButton.vue'
 import type { BuilderRibbonTab } from '@/config/trainingBuilderRibbon'
 import type { TrainingCourseStep } from '@/types/training'
 
@@ -28,18 +29,13 @@ defineEmits<{
       <div class="builder-ribbon__tools">
         <TrainingBuilderAudioField kind="voice" />
         <TrainingBuilderAudioField kind="music" />
-      </div>
-    </section>
-    <section
-      v-if="showVod"
-      class="builder-ribbon__group"
-    >
-      <div class="builder-ribbon__tools">
         <TrainingBuilderVodPicker
+          v-if="showVod"
           :step="step"
           @video="$emit('video', $event)"
           @autoplay="$emit('autoplay', $event)"
         />
+        <TrainingMascotAiButton />
       </div>
     </section>
   </div>

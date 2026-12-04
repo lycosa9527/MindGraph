@@ -8,6 +8,7 @@ from services.learning_space.glasses_play import (
     _cue_for_cursor,
     cursor_is_finished,
     encode_recording,
+    glasses_recording_key,
     glasses_voice_path,
     next_follow_seq,
     play_target_user,
@@ -65,9 +66,23 @@ def test_play_cue_falls_back_when_the_slide_has_no_line() -> None:
     assert spoken["display"] == "Welcome"
     assert spoken["reveal"] == "clockwise"
     assert play_cue({"glasses_reveal": "spin"}, COURSE, 0)["reveal"] == ""
+    assert play_cue({"glasses_reveal": "tree-groups"}, COURSE, 0)["reveal"] == "tree-groups"
     voiced = play_cue({"glasses_line": "Welcome", "voice_url": glasses_voice_path(COURSE, 1)}, COURSE, 1)
     assert voiced["voice"] == glasses_voice_path(COURSE, 1)
     assert "voice" not in play_cue({"voice_url": "https://example.com/a.mp3"}, COURSE, 0)
+
+
+def test_glasses_recording_ignores_the_slide_voiceover() -> None:
+    """Glasses speak their own file. The slide voiceover stays on the computer."""
+    slide = "6f2a1c90-db01-4000-8000-00000000db11"
+    glasses = "6f2a1c90-db01-4000-8000-00000000db14"
+    assets = {
+        glasses: "courses/x/voices/glasses.mp3",
+        slide: "courses/x/voices/slide.mp3",
+    }
+    payload = {"voice_asset_id": slide, "glasses_voice_asset_id": glasses}
+    assert glasses_recording_key(payload, assets) == "courses/x/voices/glasses.mp3"
+    assert glasses_recording_key({"voice_asset_id": slide}, assets) == ""
 
 
 def test_a_same_slide_tap_does_not_replay_the_recording() -> None:

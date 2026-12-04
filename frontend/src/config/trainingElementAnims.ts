@@ -1,4 +1,4 @@
-import { insertShapeForm, insertShapeLabelKey } from '@/config/trainingInsert'
+import { type InsertShapeForm, insertShapeForm, insertShapeLabelKey } from '@/config/trainingInsert'
 import type {
   TrainingAnimEffect,
   TrainingAnimStart,
@@ -62,22 +62,49 @@ const EFFECT_LABEL: Record<TrainingAnimEffect, string> = {
   fadeOut: 'training.builder.animFadeOut',
   flyOut: 'training.builder.animFlyOut',
   zoomOut: 'training.builder.animZoomOut',
+  ring: 'training.builder.animRing',
 }
 
 const COMMENT_STROKE = '#f59e0b'
 const NODE_KEY_PREFIX = 'node:'
+/** The whole drawn diagram, chosen by clicking its background. */
+export const WHOLE_DIAGRAM_ANIM_ID = 'diagram:whole'
 export const TRAINING_ANIM_DURATION_DEFAULT = 500
+
+/** Small mark drawn beside an animation row so the object kind is recognizable. */
+export type AnimRowGlyph =
+  | 'diagram'
+  | 'node'
+  | 'card'
+  | 'text'
+  | 'date'
+  | 'time'
+  | 'slide'
+  | 'comment'
+  | 'table'
+  | 'image'
+  | 'emoji'
+  | 'arrow'
+  | 'role'
+  | 'spotlight'
+  | 'topics'
+  | `shape:${InsertShapeForm}`
 
 export interface TrainingAnimRosterRow {
   id: string
   labelKey: string
   detail: string
+  glyph: AnimRowGlyph
   anim: TrainingOverlayAnim | null
 }
 
 export interface TrainingAnimNode {
   id: string
   text: string
+  /** Replaces the generic "node" label. Gallery cards use their diagram name. */
+  labelKey?: string
+  /** Gallery cards are cards; every other diagram target is a node. */
+  glyph?: 'card' | 'node'
 }
 
 export interface TrainingElementMotion {
@@ -137,6 +164,7 @@ export function animStart(anim: TrainingOverlayAnim | null | undefined): Trainin
 
 function asEntrance(value: string): Exclude<TrainingAnimEffect, 'none'> | null {
   if (value === 'none') return null
+  if (value === 'ring') return 'ring'
   for (const effect of TRAINING_ANIM_EFFECTS) {
     if (effect === value && effect !== 'none') return effect
   }
@@ -239,32 +267,63 @@ export function pruneNodeAnims(step: TrainingCourseStep, nodeIds: readonly strin
 export function overlayAnimCaption(overlay: TrainingStepOverlay): {
   labelKey: string
   detail: string
+  glyph: AnimRowGlyph
 } {
   if (overlay.kind === 'text') {
-    if (overlay.field === 'date') return { labelKey: 'training.builder.insertDate', detail: '' }
-    if (overlay.field === 'time') return { labelKey: 'training.builder.insertTime', detail: '' }
-    if (overlay.field === 'slide')
-      return { labelKey: 'training.builder.insertSlideNumber', detail: '' }
-    if (overlay.form === 'box' && overlay.stroke === COMMENT_STROKE) {
-      return { labelKey: 'training.builder.insertComment', detail: clip(overlay.text) }
+    if (overlay.field === 'date')
+      return { labelKey: 'training.builder.insertDate', detail: '', glyph: 'date' }
+    if (overlay.field === 'time')
+      return { labelKey: 'training.builder.insertTime', detail: '', glyph: 'time' }
+    if (overlay.field === 'slide') {
+      return { labelKey: 'training.builder.insertSlideNumber', detail: '', glyph: 'slide' }
     }
-    return { labelKey: 'training.builder.insertTextBox', detail: clip(overlay.text) }
+    if (overlay.form === 'box' && overlay.stroke === COMMENT_STROKE) {
+      return {
+        labelKey: 'training.builder.insertComment',
+        detail: clip(overlay.text),
+        glyph: 'comment',
+      }
+    }
+    return { labelKey: 'training.builder.insertTextBox', detail: clip(overlay.text), glyph: 'text' }
   }
   if (overlay.kind === 'shape') {
+    const form = insertShapeForm(overlay.form)
     return {
-      labelKey: insertShapeLabelKey(insertShapeForm(overlay.form)),
+      labelKey: insertShapeLabelKey(form),
       detail: clip(overlay.text),
+      glyph: `shape:${form}`,
     }
   }
-  if (overlay.kind === 'table') return { labelKey: 'training.builder.insertTable', detail: '' }
-  if (overlay.kind === 'image') return { labelKey: 'training.builder.insertPicture', detail: '' }
-  if (overlay.kind === 'emoji')
-    return { labelKey: 'training.builder.insertSymbol', detail: overlay.glyph || '' }
-  if (overlay.kind === 'arrow') return { labelKey: 'training.builder.overlayArrow', detail: '' }
-  if (overlay.kind === 'role') return { labelKey: 'training.builder.mascot', detail: '' }
-  if (overlay.kind === 'spotlight')
-    return { labelKey: 'training.builder.toolSpotlight', detail: '' }
-  return { labelKey: 'training.builder.animTopics', detail: '' }
+  if (overlay.kind === 'table')
+    return { labelKey: 'training.builder.insertTable', detail: '', glyph: 'table' }
+  if (overlay.kind === 'image')
+    return { labelKey: 'training.builder.insertPicture', detail: '', glyph: 'image' }
+  if (overlay.kind === 'emoji') {
+    return {
+      labelKey: 'training.builder.insertSymbol',
+      detail: overlay.glyph || '',
+      glyph: 'emoji',
+    }
+  }
+  if (overlay.kind === 'arrow')
+    return { labelKey: 'training.builder.overlayArrow', detail: '', glyph: 'arrow' }
+  if (overlay.kind === 'role')
+    return { labelKey: 'training.builder.mascot', detail: '', glyph: 'role' }
+  if (overlay.kind === 'spotlight') {
+    return { labelKey: 'training.builder.toolSpotlight', detail: '', glyph: 'spotlight' }
+  }
+  return { labelKey: 'training.builder.animTopics', detail: '', glyph: 'topics' }
+}
+
+/**
+ * Rows the animation column shows. Saved animations stay. Everything else stays
+ * out until that object is the one the user clicked.
+ */
+export function animColumnRows<Row extends { id: string; anim: TrainingOverlayAnim | null }>(
+  rows: readonly Row[],
+  selectedId: string | null | undefined
+): Row[] {
+  return rows.filter((row) => row.anim || (selectedId != null && row.id === selectedId))
 }
 
 /** Animated rows first in play order, then the rest: slide objects, then diagram nodes. */
@@ -278,6 +337,7 @@ export function animRoster(
       id: overlay.id || '',
       labelKey: caption.labelKey,
       detail: caption.detail,
+      glyph: caption.glyph,
       anim: readOverlayAnim(overlay),
     }
   })
@@ -285,8 +345,9 @@ export function animRoster(
     const id = nodeAnimKey(node.id)
     rows.push({
       id,
-      labelKey: 'training.builder.animNode',
-      detail: clip(node.text),
+      labelKey: node.labelKey || 'training.builder.animNode',
+      detail: node.labelKey ? '' : clip(node.text),
+      glyph: node.glyph || 'node',
       anim: readStepAnim(step, id),
     })
   }

@@ -32,12 +32,25 @@ export type DiagramExportFlowNode = {
 /** Stroke and arrow markers are outside SVG getBBox. */
 export const DIAGRAM_EXPORT_FLOW_PAD = 12
 
-const INK_SELECTOR = [
+/**
+ * Painted diagram ink, in flow units (node boxes, edge paths, and overlay geometry
+ * whose path data is in flow space):
+ * circle / bubble / double bubble — node circles; radial edges stay inside that hull
+ * multi-flow — topic, causes, effects, and the arrows between them
+ * flow — nodes plus the serpentine arrow that steps past the outer step
+ * bridge — pairs plus the bridge stroke
+ * brace — nodes plus the curly brace and its footer
+ * tree — nodes plus the bracket and the alternative-dimension footer
+ * mind map — nodes, branches, underlines, and summary brackets
+ * concept map — nodes, relationship curves, and their labels
+ */
+const FLOW_INK_SELECTOR = [
   '.vue-flow__node',
   '.vue-flow__edge-path',
   '.vue-flow__edge-text',
   '.vue-flow__connection-path',
   '.edge-label',
+  '.mindmap-underline-bar',
   '.brace-overlay path',
   '.brace-overlay line',
   '.brace-overlay polygon',
@@ -62,8 +75,18 @@ const INK_SELECTOR = [
   '.learning-sheet-overlay rect',
 ].join(', ')
 
-function forEachExportInkElement(container: HTMLElement, visit: (element: Element) => void): void {
-  container.querySelectorAll(INK_SELECTOR).forEach((element) => {
+/**
+ * Association curves are drawn in label space, so they belong in the screen frame
+ * and not in the flow-unit fit.
+ */
+const SCREEN_INK_SELECTOR = [FLOW_INK_SELECTOR, '.mg-association-stroke'].join(', ')
+
+function forEachExportInkElement(
+  container: HTMLElement,
+  visit: (element: Element) => void,
+  selector = FLOW_INK_SELECTOR
+): void {
+  container.querySelectorAll(selector).forEach((element) => {
     visit(element)
   })
 }
@@ -171,15 +194,19 @@ export function measureDiagramExportContentBounds(
   let maxY = -Infinity
   let found = false
 
-  forEachExportInkElement(container, (element) => {
-    const rect = element.getBoundingClientRect()
-    if (rect.width <= 0 && rect.height <= 0) return
-    found = true
-    minX = Math.min(minX, rect.left)
-    minY = Math.min(minY, rect.top)
-    maxX = Math.max(maxX, rect.right)
-    maxY = Math.max(maxY, rect.bottom)
-  })
+  forEachExportInkElement(
+    container,
+    (element) => {
+      const rect = element.getBoundingClientRect()
+      if (rect.width <= 0 && rect.height <= 0) return
+      found = true
+      minX = Math.min(minX, rect.left)
+      minY = Math.min(minY, rect.top)
+      maxX = Math.max(maxX, rect.right)
+      maxY = Math.max(maxY, rect.bottom)
+    },
+    SCREEN_INK_SELECTOR
+  )
 
   if (!found || !Number.isFinite(minX) || !Number.isFinite(minY)) {
     return null

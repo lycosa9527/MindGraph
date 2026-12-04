@@ -15,6 +15,20 @@ export const TRAINING_SUBTITLE_DEFAULT: TrainingSubtitle = {
   position: 'bottom',
   size: 'md',
   look: 'band',
+  color: '#ffffff',
+}
+
+/** Ink each look uses until the author picks a color. */
+export const SUBTITLE_LOOK_COLOR: Record<TrainingSubtitleLook, string> = {
+  band: '#ffffff',
+  outline: '#ffffff',
+  card: '#1c1917',
+}
+
+export function subtitleInk(subtitle: TrainingSubtitle): string {
+  const raw = (subtitle.color || '').trim()
+  if (/^#[0-9a-f]{6}$/i.test(raw)) return raw
+  return SUBTITLE_LOOK_COLOR[subtitle.look]
 }
 
 export const SUBTITLE_POSITIONS: readonly { value: TrainingSubtitlePosition; labelKey: string }[] =
@@ -43,6 +57,13 @@ const UNITS_PER_SECOND = 4.2
 
 export function resolveSubtitle(step: TrainingCourseStep | null | undefined): TrainingSubtitle {
   return { ...TRAINING_SUBTITLE_DEFAULT, ...(step?.subtitle || {}) }
+}
+
+/** Subtitles that play with the slide voiceover on this computer. */
+export function resolveVoiceSubtitle(
+  step: TrainingCourseStep | null | undefined
+): TrainingSubtitle {
+  return { ...TRAINING_SUBTITLE_DEFAULT, ...(step?.voice_subtitle || {}) }
 }
 
 function units(text: string): number {

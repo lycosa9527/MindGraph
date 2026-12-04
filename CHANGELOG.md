@@ -5,6 +5,37 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.244] - 2026-12-04
+
+> **A course downloads once, a new slide starts blank, and the phone remote stays with that slide.**
+
+### Added
+
+- **Course pack** — Starting a course downloads the slide files and shows a toast with live speed. After that, playback uses the local copy. Teachers on the same campus network can copy the pack from one another.
+- **空白** — The module menu starts on 空白. A new slide uses the 标题和图示 layout. MindGraph and MindMate stay in the menu for when you want those pages.
+- **Slide voiceover** — A slide recording and its captions are separate from the glasses line. Preview plays the recording with the captions.
+- **互动图示** — 解锁 lets students leave the slide and edit the diagram. 拉取 brings them back and submits the diagram they were drawing.
+- **属性 and 动画** — A selected object opens fill, line, shadow, and stacking. Diagrams can appear by group, step, branch, or pair, and a voiceover can be matched to that order.
+- **视频库** — Search, upload, folder, and place a clip on a slide.
+- **吉祥物** — Shoot a green-screen mascot onto the slide.
+- **封面** — Generate a cover from the course title and description.
+
+### Changed
+
+- **Rename and delete** — Only a superadmin can rename or delete a course. The seeded system course still cannot be deleted.
+- **Phone remote** — The host stays on the remote. A blank slide is what the class sees, and the teacher list calls it 空白. MindGraph and MindMate slides still open those pages. Coming back online rejoins the live course.
+
+### Fixed
+
+- **Voice file** — Course audio is served with an audio type, so preview can play the recording. A file saved without one is played from a typed copy.
+
+### Tests
+
+- [`tests/test_training_media_pack.py`](tests/test_training_media_pack.py), [`tests/test_training_lan_pack.py`](tests/test_training_lan_pack.py), and [`frontend/tests/coursePackCache.spec.ts`](frontend/tests/coursePackCache.spec.ts) cover the course pack and a campus copy.
+- [`tests/test_training_permissions.py`](tests/test_training_permissions.py) and [`tests/test_training_course_routes.py`](tests/test_training_course_routes.py) cover superadmin rename and delete.
+- [`frontend/tests/applyTrainingSnapshot.spec.ts`](frontend/tests/applyTrainingSnapshot.spec.ts), [`frontend/tests/trainingFriendLine.spec.ts`](frontend/tests/trainingFriendLine.spec.ts), and [`frontend/tests/useTrainingFollow.spec.ts`](frontend/tests/useTrainingFollow.spec.ts) cover a blank slide on the class stage, the remote staying put, and rejoining after a drop.
+- [`tests/test_training_storage_keys.py`](tests/test_training_storage_keys.py), [`tests/test_training_vod_library.py`](tests/test_training_vod_library.py), and [`tests/test_training_mascot_clip.py`](tests/test_training_mascot_clip.py) cover audio types, the video library, and a mascot clip.
+
 ## [5.180.243] - 2026-12-03
 
 > **The app HTTP client is httpx2, the same stack the OpenAI SDK uses.**

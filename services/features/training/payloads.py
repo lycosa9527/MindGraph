@@ -14,11 +14,11 @@ from pydantic import BaseModel, Field
 
 from services.features.training.courses.constants import PAGE_KEYS
 
-ACTIVITY_PAGE_KEYS = PAGE_KEYS | frozenset({"slide", "video"})
+ACTIVITY_PAGE_KEYS = PAGE_KEYS | frozenset({"slide", "video", "blank"})
 
 
 def sanitize_activity_page_key(raw: Optional[str]) -> Optional[str]:
-    """Keep known app pages plus live slide/video overlays."""
+    """Keep known app pages plus live slide, video, and blank overlays."""
     if raw is None:
         return None
     text = str(raw).strip()

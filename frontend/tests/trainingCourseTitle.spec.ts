@@ -16,6 +16,10 @@ vi.mock('@/composables', () => ({
   }),
 }))
 
+vi.mock('@/stores/auth', () => ({
+  useAuthStore: () => ({ isSuperAdmin: true }),
+}))
+
 function course(partial: Partial<TrainingCourse>): TrainingCourse {
   return {
     id: 'course-1',

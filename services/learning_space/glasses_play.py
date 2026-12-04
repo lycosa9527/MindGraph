@@ -352,6 +352,15 @@ async def _bound_org_ids(organization_id: int) -> list[int]:
         return [int(row) for row in result.scalars().all()]
 
 
+def glasses_recording_key(payload: dict[str, Any], assets: dict[str, str]) -> str:
+    """Object key of the recording the glasses speak.
+
+    The slide voiceover lives on ``voice_asset_id`` and stays on the computer.
+    """
+    voice_id = str(payload.get("glasses_voice_asset_id") or "")
+    return assets.get(voice_id, "")
+
+
 async def _course_rows(
     owner: int,
     course_id: str,
@@ -373,8 +382,7 @@ async def _course_rows(
         rows: list[tuple[dict[str, Any], str]] = []
         for index, row in enumerate(ordered):
             payload = dict(row.payload or {})
-            voice_id = str(payload.get("voice_asset_id") or "")
-            voice_key = assets.get(voice_id, "")
+            voice_key = glasses_recording_key(payload, assets)
             if voice_key:
                 payload["voice_url"] = glasses_voice_path(course_id, index)
             rows.append((payload, voice_key))

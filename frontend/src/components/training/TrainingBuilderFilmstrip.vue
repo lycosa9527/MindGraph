@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 import { ElButton } from 'element-plus'
 
-import { Copy, Eye, EyeOff, Lock, LockOpen, PanelLeftClose } from '@lucide/vue'
+import { Copy, Eye, EyeOff, PanelLeftClose } from '@lucide/vue'
 
 import TrainingSlideContextMenu from '@/components/training/TrainingSlideContextMenu.vue'
 import TrainingSlidePreview from '@/components/training/TrainingSlidePreview.vue'
@@ -29,8 +29,6 @@ const emit = defineEmits<{
   duplicate: [index: number]
   hide: [index: number]
   move: [from: number, to: number]
-  lockArm: []
-  lock: [index: number]
   slides: [command: SlideCommand]
   'update:collapsed': [value: boolean]
 }>()
@@ -179,36 +177,6 @@ function dropMark(index: number): string {
             :index="index"
             :thumb="thumbs?.[index]"
             compact
-          />
-        </button>
-        <button
-          v-if="!readonly"
-          type="button"
-          class="filmstrip__lock"
-          :class="{ 'is-on': Boolean(step.ui_lock || step.modal_key) }"
-          :aria-pressed="Boolean(step.ui_lock || step.modal_key)"
-          :aria-label="
-            step.ui_lock || step.modal_key
-              ? t('training.builder.unlock')
-              : t('training.builder.lock')
-          "
-          @pointerdown="emit('lockArm')"
-          @keydown.enter="emit('lockArm')"
-          @keydown.space="emit('lockArm')"
-          @click.stop="emit('lock', index)"
-        >
-          <Lock
-            v-if="step.ui_lock || step.modal_key"
-            class="filmstrip__lock-icon"
-          />
-          <LockOpen
-            v-else
-            class="filmstrip__lock-icon"
-          />
-          <I18nText
-            :k="
-              step.ui_lock || step.modal_key ? 'training.builder.unlock' : 'training.builder.lock'
-            "
           />
         </button>
         <button
@@ -412,32 +380,6 @@ function dropMark(index: number): string {
   border: 0;
   background: transparent;
   cursor: pointer;
-}
-.filmstrip__lock {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-  margin-top: 0.3rem;
-  border: 1px solid #d6d3d1;
-  border-radius: 0.35rem;
-  background: #fff;
-  padding: 0.22rem 0.3rem;
-  color: #1c1917;
-  font-size: 0.68rem;
-  line-height: 1.2;
-  cursor: pointer;
-}
-.filmstrip__lock.is-on {
-  border-color: #1c1917;
-  background: #1c1917;
-  color: #fafaf9;
-}
-.filmstrip__lock-icon {
-  width: 0.8rem;
-  height: 0.8rem;
-  flex-shrink: 0;
 }
 .filmstrip__item.is-hidden .filmstrip__pick {
   opacity: 0.45;

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import uuid
 from typing import Any, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
@@ -10,7 +11,10 @@ from pydantic import BaseModel, Field
 
 from models.domain.auth import User
 from services.features.dashscope_tts import get_tts_service
+from services.features.training.courses.constants import course_voice_id
+from services.features.training.courses.cover_image import generate_course_cover_png
 from services.features.training.courses.repository import (
+    add_asset,
     create_course,
     delete_course,
     get_course,
@@ -19,17 +23,21 @@ from services.features.training.courses.repository import (
 )
 from services.features.training.courses.seed import ensure_double_bubble_seed_once
 from services.features.training.courses.serialize import serialize_course
+from services.features.training.storage.backend import put_bytes
+from services.features.training.storage.keys import build_object_key, training_public_asset_url
 from services.features.user_dropdown.store import menu_label_for_course, set_course_menu_label
 from services.features.training.permissions import (
     can_delete_training_course,
     can_lead_any_training,
+    can_rename_training_course,
+    course_title_changed,
 )
 from services.features.training.training_logger import (
     bilingual_label,
     log_training,
     step_type_summary,
 )
-from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from services.utils.error_types import BACKGROUND_INFRA_ERRORS, LLM_CALL_FAILURES
 from utils.auth import get_current_user
 from utils.db.session_open import system_rls_session
 
@@ -45,10 +53,19 @@ class CourseMenuBody(BaseModel):
 
 
 class VoiceoverBody(BaseModel):
-    """Line to speak, and how fast the female voice reads it."""
+    """Line to speak, which DashScope voice reads it, and how fast."""
 
     text: str = Field(min_length=1, max_length=400)
     rate: float = Field(default=1.0, ge=0.6, le=1.6)
+    voice: str = Field(default="Cherry", max_length=40)
+
+
+class CoverBody(BaseModel):
+    """Course whose cover to paint, plus the title and description for the prompt."""
+
+    course_id: str = Field(min_length=36, max_length=36)
+    title: str = Field(min_length=1, max_length=200)
+    description: str = Field(default="", max_length=2000)
 
 
 class CourseWriteBody(BaseModel):
@@ -163,6 +180,8 @@ async def update_training_course(
         course = await get_course(db, course_id)
         if course is None:
             raise HTTPException(status_code=404, detail="Course not found")
+        if course_title_changed(course, body.title) and not can_rename_training_course(current_user):
+            raise HTTPException(status_code=403, detail="Only a superadmin may rename this course")
         try:
             await save_course(
                 db,
@@ -202,7 +221,9 @@ async def remove_training_course(
         if course is None:
             raise HTTPException(status_code=404, detail="Course not found")
         if not can_delete_training_course(current_user, course):
-            detail = "System courses cannot be deleted" if course.is_system else "Only the owner may delete this course"
+            detail = (
+                "System courses cannot be deleted" if course.is_system else "Only a superadmin may delete this course"
+            )
             raise HTTPException(status_code=403, detail=detail)
         title = bilingual_label(course.title)
         await delete_course(db, course)
@@ -222,16 +243,19 @@ async def synthesize_course_voiceover(
     body: VoiceoverBody,
     current_user: User = Depends(get_current_user),
 ):
-    """MP3 of the slide line, spoken by DashScope's female voice Cherry."""
+    """MP3 of the slide line, spoken by the chosen DashScope voice."""
     _require_author(current_user)
     text = body.text.strip()
     if not text:
         raise HTTPException(status_code=400, detail="Empty text")
+    found = course_voice_id(body.voice)
+    if found is None:
+        raise HTTPException(status_code=400, detail="Unknown voice")
     tts = get_tts_service()
     if not tts.is_available():
         raise HTTPException(status_code=503, detail="TTS unavailable")
     try:
-        audio = await tts.synthesize_text(text, voice="Cherry", rate=round(body.rate, 2))
+        audio = await tts.synthesize_text(text, voice=found, rate=round(body.rate, 2))
     except BACKGROUND_INFRA_ERRORS as exc:
         logger.warning("course voiceover failed: %s", exc)
         raise HTTPException(status_code=502, detail="TTS synthesis failed") from exc
@@ -242,3 +266,54 @@ async def synthesize_course_voiceover(
         media_type="audio/mpeg",
         headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"},
     )
+
+
+@router.post("/cover")
+async def generate_course_cover(
+    body: CoverBody,
+    current_user: User = Depends(get_current_user),
+):
+    """Paint a cover and store it with the other course files (COS, or local on dev)."""
+    _require_author(current_user)
+    title = body.title.strip()
+    if not title:
+        raise HTTPException(status_code=400, detail="Empty title")
+    async with system_rls_session() as db:
+        course = await get_course(db, body.course_id)
+    if course is None:
+        raise HTTPException(status_code=404, detail="Course not found")
+    try:
+        png = await generate_course_cover_png(title, body.description.strip())
+    except LLM_CALL_FAILURES as exc:
+        logger.warning("course cover failed: %s", exc)
+        raise HTTPException(status_code=502, detail="Cover generation failed") from exc
+    if not png:
+        raise HTTPException(status_code=502, detail="Cover generation returned no image")
+    asset_id = str(uuid.uuid4())
+    try:
+        logical_key = build_object_key(course.id, "cover", asset_id, ".png")
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="Invalid course id") from exc
+    try:
+        await put_bytes(logical_key, png, content_type="image/png")
+    except BACKGROUND_INFRA_ERRORS as exc:
+        logger.warning("course cover storage failed: %s", exc)
+        raise HTTPException(status_code=502, detail="Cover storage failed") from exc
+    async with system_rls_session() as db:
+        course = await get_course(db, body.course_id)
+        if course is None:
+            raise HTTPException(status_code=404, detail="Course not found")
+        asset = await add_asset(
+            db,
+            course,
+            asset_id=asset_id,
+            role="cover",
+            logical_key=logical_key,
+            mime="image/png",
+            bytes_size=len(png),
+        )
+        await db.commit()
+    return {
+        "id": asset.id,
+        "url": training_public_asset_url(logical_key),
+    }

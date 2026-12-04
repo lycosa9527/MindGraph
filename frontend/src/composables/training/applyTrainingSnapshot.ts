@@ -72,6 +72,26 @@ export function liveLessonStep(
   return snapshot.step ?? null
 }
 
+/** A course slide the class watches at 16:9. Canvas opens from 点击编辑 or 解锁. */
+export function followerClassSlide(
+  snapshot: TrainingSnapshot,
+  userId: number | null | undefined,
+  opts: { builder?: boolean; editing?: boolean }
+): TrainingCourseStep | null {
+  if (opts.builder || opts.editing) return null
+  if (snapshot.state !== 'live' && snapshot.state !== 'paused') return null
+  if (snapshot.pull_users === false || !snapshot.course_id) return null
+  const mine = Number(userId)
+  const host = Number(snapshot.instructor_id)
+  if (mine > 0 && host > 0 && mine === host) return null
+  const step = snapshot.step
+  if (!step) return null
+  if (step.type === 'slide' || step.type === 'video') return step
+  if (step.type === 'canvas' || step.page_key === 'canvas') return step
+  if (step.type === 'page' && !step.page_key) return step
+  return null
+}
+
 export function liveLessonCoversMedia(step: TrainingCourseStep | null | undefined): boolean {
   if (!step?.asset_url) return false
   return step.type === 'slide' || step.type === 'video'
@@ -81,6 +101,7 @@ export function stepPullsUsers(snapshot: TrainingSnapshot): boolean {
   if (snapshot.pull_users === false) return false
   const step = snapshot.step
   if (step?.type === 'slide' || step?.type === 'video') return false
+  if (step?.type === 'canvas' || step?.page_key === 'canvas') return false
   if (step?.page_key) return true
   return Boolean(snapshot.diagram_type || step?.diagram_type)
 }
@@ -107,6 +128,8 @@ export function trainingFreeLockLocation(
   snapshot: TrainingSnapshot
 ): { path: string; query?: Record<string, string> } | null {
   const step = snapshot.step
+  const diagram = step?.interact_diagram
+  if (diagram) return trainingCanvasLocation(routePath, diagram)
   if (step?.type === 'slide' || step?.type === 'video') return null
   return trainingStepLocation(routePath, snapshot)
 }

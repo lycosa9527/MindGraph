@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import math
+import re
+from typing import Any
 
 STEP_TYPES = frozenset({"canvas", "slide", "video", "page"})
 # Archived page keys stay valid so stored courses that named removed modules still load.
@@ -52,7 +54,6 @@ DIAGRAM_FOCUS_TYPES = (
     "mindmap",
     "concept_map",
 )
-UI_LOCK_KEYS = frozenset({"mindgraph-language", "user-dropdown"})
 FOCUS_KEYS = frozenset(
     {f"diagram-{name}" for name in DIAGRAM_FOCUS_TYPES}
     | {
@@ -130,7 +131,25 @@ def optional_notes(value: object) -> str:
     return text
 
 
-GLASSES_REVEALS = frozenset({"clockwise", "highlight", "stages"})
+GLASSES_REVEALS = frozenset(
+    {
+        "clockwise",
+        "highlight",
+        "stages",
+        "tree-groups",
+        "tree-categories",
+        "brace-groups",
+        "brace-parts",
+        "flow-steps",
+        "flow-detail",
+        "multi-stages",
+        "bridge-pairs",
+        "bridge-sides",
+        "mind-branches",
+        "mind-levels",
+        "concept-out",
+    }
+)
 GLASSES_LINE_MAX = 400
 
 
@@ -139,6 +158,14 @@ def optional_glasses_line(value: object) -> str:
     text = str(value or "").strip()
     if len(text) > GLASSES_LINE_MAX:
         raise ValueError("glasses_line too long")
+    return text
+
+
+def optional_voice_line(value: object) -> str:
+    """Spoken line for the slide voiceover. Blank means there is no line."""
+    text = str(value or "").strip()
+    if len(text) > GLASSES_LINE_MAX:
+        raise ValueError("voice_line too long")
     return text
 
 
@@ -203,6 +230,37 @@ def clean_diagram_box(value: object) -> dict[str, float] | None:
 SUBTITLE_POSITIONS = frozenset({"bottom", "top"})
 SUBTITLE_SIZES = frozenset({"sm", "md", "lg"})
 SUBTITLE_LOOKS = frozenset({"band", "outline", "card"})
+_SUBTITLE_COLOR = re.compile(r"^#[0-9A-Fa-f]{6}$")
+_SUBTITLE_INK = {"band": "#ffffff", "outline": "#ffffff", "card": "#1c1917"}
+
+# Narration voices on DashScope qwen3-tts-flash. Keep in step with
+# frontend/src/config/trainingVoices.ts.
+COURSE_VOICE_DEFAULT = "Cherry"
+COURSE_VOICES = frozenset(
+    {
+        "Cherry",
+        "Serena",
+        "Chelsie",
+        "Maia",
+        "Elias",
+        "Neil",
+        "Ethan",
+        "Kai",
+        "Moon",
+        "Jennifer",
+        "Ryan",
+        "Katerina",
+    }
+)
+_COURSE_VOICE_FOLDED = {item.casefold(): item for item in COURSE_VOICES}
+
+
+def _subtitle_ink(value: object, look: str) -> str:
+    """Hex ink, or the look's own default when the stored color is not a hex."""
+    text = str(value or "").strip()
+    if _SUBTITLE_COLOR.fullmatch(text):
+        return text.lower()
+    return _SUBTITLE_INK.get(look, "#ffffff")
 
 
 def clean_subtitle(value: object) -> dict[str, str | bool] | None:
@@ -212,12 +270,24 @@ def clean_subtitle(value: object) -> dict[str, str | bool] | None:
     position = str(value.get("position") or "")
     size = str(value.get("size") or "")
     look = str(value.get("look") or "")
+    kept = look if look in SUBTITLE_LOOKS else "band"
     return {
         "show": value.get("show") is not False,
         "position": position if position in SUBTITLE_POSITIONS else "bottom",
         "size": size if size in SUBTITLE_SIZES else "md",
-        "look": look if look in SUBTITLE_LOOKS else "band",
+        "look": kept,
+        "color": _subtitle_ink(value.get("color"), kept),
     }
+
+
+def course_voice_id(value: object) -> str | None:
+    """Canonical narration voice, or None when it is not one we offer."""
+    return _COURSE_VOICE_FOLDED.get(str(value or "").strip().casefold())
+
+
+def optional_course_voice(value: object) -> str:
+    """A narration voice. Anything else falls back to Cherry."""
+    return course_voice_id(value) or COURSE_VOICE_DEFAULT
 
 
 GLASSES_PACE_DEFAULT = 280
@@ -294,7 +364,88 @@ def clean_transition(value: object) -> dict[str, str | int] | None:
     }
 
 
-NODE_ANIM_EFFECTS = frozenset({"appear", "fade", "fly", "wipe", "blinds", "zoom", "float", "box"})
+OVERLAY_ANIM_EFFECTS = frozenset(
+    {
+        "appear",
+        "fade",
+        "fly",
+        "wipe",
+        "blinds",
+        "zoom",
+        "float",
+        "box",
+        "pulse",
+        "spin",
+        "teeter",
+        "fadeOut",
+        "flyOut",
+        "zoomOut",
+        "ring",
+    }
+)
+_OVERLAY_COLOR = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
+
+
+def clean_overlay_anim(value: object) -> dict[str, str | int] | None:
+    """One slide-object entrance. Unknown effects are dropped."""
+    if not isinstance(value, dict):
+        return None
+    effect = str(value.get("effect") or "").strip()
+    if effect not in OVERLAY_ANIM_EFFECTS:
+        return None
+    row: dict[str, str | int] = {
+        "effect": effect,
+        "duration": _transition_duration(value.get("duration")),
+        "order": _anim_order(value.get("order")),
+    }
+    row.update(anim_voice_sync(value))
+    if value.get("start") in {"click", "with"}:
+        row["start"] = str(value.get("start"))
+    return row
+
+
+def clean_overlay_fill(value: object) -> str | None:
+    """Text-box fill: clear, or one hex colour."""
+    if value == "none":
+        return "none"
+    if isinstance(value, str) and _OVERLAY_COLOR.match(value.strip()):
+        return value.strip().lower()
+    return None
+
+
+def tidy_overlay(row: dict[str, Any]) -> None:
+    """Keep an object's entrance, fill, and shadow in the stored shape."""
+    anim = clean_overlay_anim(row.get("anim"))
+    if anim is None:
+        row.pop("anim", None)
+    else:
+        row["anim"] = anim
+    fill = clean_overlay_fill(row.get("fill"))
+    if fill is None:
+        row.pop("fill", None)
+    else:
+        row["fill"] = fill
+    if row.get("shadow") is True or row.get("shadow") is False:
+        row["shadow"] = bool(row.get("shadow"))
+    else:
+        row.pop("shadow", None)
+
+
+NODE_ANIM_EFFECTS = frozenset(
+    {
+        "appear",
+        "fade",
+        "fly",
+        "wipe",
+        "blinds",
+        "zoom",
+        "float",
+        "box",
+        "pulse",
+        "teeter",
+        "ring",
+    }
+)
 NODE_ANIM_MAX = 200
 
 

@@ -9,6 +9,7 @@ import TrainingMarkContextMenu from '@/components/training/TrainingMarkContextMe
 import TrainingSpotlightLayer from '@/components/training/TrainingSpotlightLayer.vue'
 import TrainingTextBubble from '@/components/training/TrainingTextBubble.vue'
 import TrainingTopicsMark from '@/components/training/TrainingTopicsMark.vue'
+import { courseAssetUrl } from '@/composables/training/coursePackCache'
 import { requestTrainingTopicApply } from '@/composables/training/trainingCommands'
 import { trainingDialogHostNear } from '@/composables/training/trainingInlineHost'
 import { stepUsesDualTopics } from '@/composables/training/trainingTopicOptions'
@@ -23,21 +24,11 @@ import {
 } from '@/config/trainingMarkPalettes'
 import { roleWidth, trainingRoleMarkSrc } from '@/config/trainingRoles'
 import {
-  bumpTextBubbleFont,
   fitTextBubbleHeight,
-  setTextBubbleAlign,
-  setTextBubbleInk,
+  setTextBubbleFill,
   setTextBubbleStroke,
-  toggleTextBubbleBold,
-  toggleTextBubbleItalic,
 } from '@/config/trainingTextBubbles'
-import { type TextFormatPatch, applyTextFormat } from '@/config/trainingTextFormat'
-import type {
-  TrainingCourseStep,
-  TrainingStepOverlay,
-  TrainingTextAlign,
-  TrainingTopicOption,
-} from '@/types/training'
+import type { TrainingCourseStep, TrainingStepOverlay, TrainingTopicOption } from '@/types/training'
 
 const props = defineProps<{
   overlays: TrainingStepOverlay[]
@@ -123,12 +114,14 @@ onUnmounted(() => {
 })
 
 function roleSrc(overlay: TrainingStepOverlay): string {
-  if (overlay.src) return overlay.src
+  if (overlay.src) return courseAssetUrl(overlay.src)
   const id = overlay.role || overlay.glyph || ''
-  return trainingRoleMarkSrc(id, {
-    still: props.stillRoles,
-    remote: props.remoteRoles,
-  })
+  return courseAssetUrl(
+    trainingRoleMarkSrc(id, {
+      still: props.stillRoles,
+      remote: props.remoteRoles,
+    })
+  )
 }
 
 function roleBox(overlay: TrainingStepOverlay): Record<string, string> {
@@ -195,38 +188,13 @@ function editText(overlay: TrainingStepOverlay, text: string): void {
   emit('awake')
 }
 
-function bumpText(overlay: TrainingStepOverlay, delta: number): void {
-  bumpTextBubbleFont(overlay, delta)
-  emit('awake')
-}
-
-function toggleBold(overlay: TrainingStepOverlay): void {
-  toggleTextBubbleBold(overlay)
-  emit('awake')
-}
-
-function toggleItalic(overlay: TrainingStepOverlay): void {
-  toggleTextBubbleItalic(overlay)
-  emit('awake')
-}
-
-function alignText(overlay: TrainingStepOverlay, align: TrainingTextAlign): void {
-  setTextBubbleAlign(overlay, align)
-  emit('awake')
-}
-
-function setInk(overlay: TrainingStepOverlay, color: string): void {
-  setTextBubbleInk(overlay, color)
+function setFill(overlay: TrainingStepOverlay, color: string): void {
+  setTextBubbleFill(overlay, color)
   emit('awake')
 }
 
 function setStroke(overlay: TrainingStepOverlay, color: string): void {
   setTextBubbleStroke(overlay, color)
-  emit('awake')
-}
-
-function formatText(overlay: TrainingStepOverlay, patch: TextFormatPatch): void {
-  applyTextFormat(overlay, patch)
   emit('awake')
 }
 
@@ -258,6 +226,15 @@ async function pickTopic(overlay: TrainingStepOverlay, option: TrainingTopicOpti
   emit('awake')
   await nextTick()
   requestTrainingTopicApply(option)
+}
+
+function onTopicsPointer(index: number, event: PointerEvent): void {
+  const target = event.target
+  if (target instanceof Element && target.closest('button')) {
+    markSelected(index)
+    return
+  }
+  startDrag(index, event)
 }
 
 function markerId(overlay: TrainingStepOverlay): string {
@@ -345,16 +322,14 @@ function dashArray(overlay: TrainingStepOverlay): string | undefined {
         :overlay="overlay"
         :editable="editable"
         :selected="Boolean(editable && selectedIndex === index)"
+        :painting="painting"
         :slide-number="(step?.position ?? 0) + 1"
         @select="markSelected(index)"
         @edit="editText(overlay, $event)"
-        @bump-font="bumpText(overlay, $event)"
-        @toggle-bold="toggleBold(overlay)"
-        @toggle-italic="toggleItalic(overlay)"
-        @align="alignText(overlay, $event)"
-        @ink="setInk(overlay, $event)"
+        @fill="setFill(overlay, $event)"
         @stroke="setStroke(overlay, $event)"
-        @format="formatText(overlay, $event)"
+        @arrange="runCommand(`order:${$event}`)"
+        @paint="runCommand('painter')"
         @fit="fitText(overlay, $event)"
         @close="removeMark(overlay)"
         @discard="discardMark(overlay)"
@@ -370,8 +345,11 @@ function dashArray(overlay: TrainingStepOverlay): string | undefined {
         :overlay="overlay"
         :editable="editable"
         :selected="Boolean(editable && selectedIndex === index)"
+        :painting="painting"
         @drag="startDrag(index, $event)"
         @resize="(event, edge) => startDrag(index, event, `box-${edge}`)"
+        @arrange="runCommand(`order:${$event}`)"
+        @paint="runCommand('painter')"
         @adjust="startDrag(index, $event, 'shape-radius')"
         @rotate="startDrag(index, $event, 'rotate')"
         @contextmenu="openMenu(index, $event)"
@@ -475,7 +453,7 @@ function dashArray(overlay: TrainingStepOverlay): string | undefined {
         class="step-marks__label step-marks__topics"
         :class="[{ 'is-static': !selectable }, motionClass(overlay)]"
         :style="{ left: left(overlay), top: top(overlay), ...motionStyle(overlay) }"
-        @pointerdown="startDrag(index, $event)"
+        @pointerdown="onTopicsPointer(index, $event)"
       >
         <TrainingTopicsMark
           :options="topicOptions"

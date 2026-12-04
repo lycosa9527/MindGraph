@@ -5,16 +5,111 @@
  */
 import { drawnDiagramLinks } from '@/composables/training/glassesSlideReveal'
 import { type TrainingElementMotion, nodeIdOfAnimKey } from '@/config/trainingElementAnims'
+import { galleryCardType } from '@/config/trainingGalleryCards'
 
 const ANIM_ID = 'mg-node-anim'
 const EDGE_FADE_MS = 280
 const READY_POLL_MS = 100
 const READY_LIMIT_MS = 1600
 const EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)'
+const ringTimers = new Set<number>()
+let ringGeneration = 0
 
 function nodeElement(root: HTMLElement, id: string): HTMLElement | null {
+  const card = galleryCardType(id)
+  if (card) {
+    const found = root.querySelector(`[data-training-target="diagram-${CSS.escape(card)}"]`)
+    return found instanceof HTMLElement ? found : null
+  }
   const node = root.querySelector(`.vue-flow__node[data-id="${CSS.escape(id)}"]`)
   return node instanceof HTMLElement ? node : null
+}
+
+/**
+ * Gallery cards are already on screen. Pulse grows, shrinks, then grows again.
+ * Ring is painted in CSS after the same pulse. Other effects are short entrances.
+ */
+function cardKeyframes(effect: string): { frames: Keyframe[]; easing: string } | null {
+  switch (effect) {
+    case 'pulse':
+      return {
+        frames: [
+          { scale: '1', offset: 0 },
+          { scale: '1.2', offset: 0.35 },
+          { scale: '0.92', offset: 0.64 },
+          { scale: '1.12', offset: 1 },
+        ],
+        easing: 'ease-in-out',
+      }
+    case 'zoom':
+      return { frames: [{ scale: '1' }, { scale: '1.16' }], easing: EASE_OUT }
+    case 'fade':
+      return { frames: [{ opacity: 0 }, { opacity: 1 }], easing: 'ease' }
+    case 'fly':
+      return {
+        frames: [
+          { opacity: 0, translate: '-28px 0px' },
+          { opacity: 1, translate: '0px 0px' },
+        ],
+        easing: EASE_OUT,
+      }
+    case 'float':
+      return {
+        frames: [
+          { opacity: 0, translate: '0px 24px' },
+          { opacity: 1, translate: '0px 0px' },
+        ],
+        easing: EASE_OUT,
+      }
+    case 'teeter':
+      return {
+        frames: [
+          { rotate: '0deg', offset: 0 },
+          { rotate: '-5deg', offset: 0.2 },
+          { rotate: '4deg', offset: 0.45 },
+          { rotate: '-3deg', offset: 0.7 },
+          { rotate: '0deg', offset: 1 },
+        ],
+        easing: 'ease-in-out',
+      }
+    case 'box':
+      return {
+        frames: [{ boxShadow: '0 0 0 0 rgba(202, 138, 4, 0)' }, { boxShadow: '0 0 0 3px #ca8a04' }],
+        easing: 'ease',
+      }
+    default:
+      return null
+  }
+}
+
+function clearGalleryRings(root: HTMLElement): void {
+  ringGeneration += 1
+  for (const timer of ringTimers) window.clearTimeout(timer)
+  ringTimers.clear()
+  root.querySelectorAll('.is-gallery-ring').forEach((element) => {
+    if (!(element instanceof HTMLElement)) return
+    element.classList.remove('is-gallery-ring')
+    element.style.removeProperty('--gallery-pop-ms')
+  })
+}
+
+function playGalleryRing(
+  element: HTMLElement,
+  motion: TrainingElementMotion,
+  late: number,
+  live: () => boolean
+): void {
+  const generation = ringGeneration
+  const timer = window.setTimeout(
+    () => {
+      ringTimers.delete(timer)
+      if (!live() || generation !== ringGeneration) return
+      element.style.setProperty('--gallery-pop-ms', `${motion.duration}ms`)
+      element.classList.add('is-gallery-ring')
+    },
+    Math.max(0, motion.delay - late)
+  )
+  ringTimers.add(timer)
 }
 
 function edgeElement(root: HTMLElement, id: string): Element | null {
@@ -89,11 +184,14 @@ function wait(ms: number): Promise<void> {
 
 export function cancelNodeMotions(root: HTMLElement | null): void {
   if (!root) return
-  root.querySelectorAll('.vue-flow__node, .vue-flow__edge').forEach((element) => {
-    for (const animation of element.getAnimations()) {
-      if (animation.id === ANIM_ID) animation.cancel()
-    }
-  })
+  clearGalleryRings(root)
+  root
+    .querySelectorAll('.vue-flow__node, .vue-flow__edge, [data-training-target^="diagram-"]')
+    .forEach((element) => {
+      for (const animation of element.getAnimations()) {
+        if (animation.id === ANIM_ID) animation.cancel()
+      }
+    })
 }
 
 /** Starts the node entrances. `live` turns false when a newer run replaces this one. */
@@ -117,13 +215,18 @@ export async function playNodeMotions(
   for (const [id, motion] of nodes) {
     const element = nodeElement(root, id)
     if (!element) continue
-    const { frames, easing } = nodeKeyframes(motion)
+    if (galleryCardType(id) && motion.effect === 'ring') {
+      playGalleryRing(element, motion, late, live)
+      continue
+    }
+    const card = cardKeyframes(galleryCardType(id) ? motion.effect : '')
+    const { frames, easing } = card ?? nodeKeyframes(motion)
     element.animate(frames, {
       id: ANIM_ID,
       delay: Math.max(0, motion.delay - late),
       duration: motion.duration,
       easing,
-      fill: 'backwards',
+      fill: card ? 'both' : 'backwards',
     })
   }
   for (const link of drawnDiagramLinks(root)) {

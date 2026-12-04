@@ -37,6 +37,64 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
+describe('tree map preview', () => {
+  it('shows one whole group, and keeps the next group hidden', async () => {
+    vi.useFakeTimers()
+    vi.stubGlobal('matchMedia', () => ({ matches: false }))
+    vi.stubGlobal('requestAnimationFrame', () => 1)
+    vi.stubGlobal('cancelAnimationFrame', () => undefined)
+    const stage = document.createElement('div')
+    stage.className = 'builder-stage'
+    const flow = document.createElement('div')
+    flow.className = 'vue-flow'
+    stage.appendChild(flow)
+    document.body.appendChild(stage)
+    const topic = node('tree-topic', 'topic')
+    const fish = node('fish', 'branch')
+    const carp = node('carp', 'branch')
+    const birds = node('birds', 'branch')
+    builderDiagramSession.value = {
+      data: {
+        nodes: [
+          { id: 'tree-topic', type: 'topic', text: '动物' },
+          {
+            id: 'fish',
+            type: 'branch',
+            text: '鱼',
+            data: { nodeType: 'branch', categoryIndex: 0 },
+          },
+          {
+            id: 'carp',
+            type: 'branch',
+            text: '鲤鱼',
+            data: { nodeType: 'leaf', categoryIndex: 0, leafIndex: 0, parentCategoryId: 'fish' },
+          },
+          {
+            id: 'birds',
+            type: 'branch',
+            text: '鸟',
+            data: { nodeType: 'branch', categoryIndex: 1 },
+          },
+        ],
+        connections: [],
+      },
+    } as unknown as DiagramSession
+
+    const playing = playGlassesReveal(stage, 'tree-groups', 160)
+    await vi.advanceTimersByTimeAsync(0)
+    expect(topic.style.getPropertyValue('opacity')).toBe('0')
+    await vi.advanceTimersByTimeAsync(40)
+    expect(topic.style.getPropertyValue('scale')).toBe('1')
+    expect(fish.style.getPropertyValue('opacity')).toBe('0')
+    await vi.advanceTimersByTimeAsync(160)
+    expect(fish.style.getPropertyValue('scale')).toBe('1')
+    expect(carp.style.getPropertyValue('scale')).toBe('1')
+    expect(birds.style.getPropertyValue('opacity')).toBe('0')
+    await vi.runAllTimersAsync()
+    await playing
+  })
+})
+
 describe('double bubble preview', () => {
   it('hides the nodes, then enlarges the topics, and draws a line on the page', async () => {
     vi.useFakeTimers()

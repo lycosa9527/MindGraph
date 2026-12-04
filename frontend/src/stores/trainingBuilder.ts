@@ -8,6 +8,7 @@ import {
 } from '@/composables/training/trainingBuilderHibernate'
 import {
   addOverlay,
+  applyBlankSlide,
   applyPageKey,
   blankPageStep,
   cloneTrainingStep,
@@ -19,6 +20,7 @@ import {
 } from '@/composables/training/trainingBuilderSteps'
 import { interactReadCursor } from '@/composables/training/trainingInteract'
 import { advancePlayCursor, canAdvancePlayCursor } from '@/composables/training/trainingPlayCursor'
+import { applySlideLayout } from '@/composables/training/trainingSlideLayout'
 import { trainingStepThumbKey } from '@/composables/training/trainingStageThumb'
 import type { TrainingPageKey } from '@/config/trainingPages'
 import type { TrainingCourse, TrainingCourseStep, TrainingStepOverlay } from '@/types/training'
@@ -158,14 +160,20 @@ export const useTrainingBuilderStore = defineStore('trainingBuilder', () => {
     steps.value = (course.steps || []).map((step) => ({ ...step }))
     if (!keepThumbs) hydrateFromSteps(steps.value)
     if (!steps.value.length) {
-      steps.value.push(blankPageStep(0))
+      steps.value.push(newBlankPage(0))
       applySelectAwake(0, steps.value[0])
       selected.value = 0
     }
   }
 
+  function newBlankPage(position: number): TrainingCourseStep {
+    const step = blankPageStep(position)
+    applySlideLayout(step, 'title')
+    return step
+  }
+
   function pushBlankPage(): TrainingCourseStep {
-    const step = blankPageStep(steps.value.length)
+    const step = newBlankPage(steps.value.length)
     steps.value.push(step)
     return step
   }
@@ -199,7 +207,7 @@ export const useTrainingBuilderStore = defineStore('trainingBuilder', () => {
 
   function insertBlankAfterCurrent(): number {
     const at = steps.value.length ? selected.value + 1 : 0
-    return insertCreatedSteps(at, [blankPageStep(at)])
+    return insertCreatedSteps(at, [newBlankPage(at)])
   }
 
   function duplicateStepAt(index: number): number {
@@ -242,9 +250,15 @@ export const useTrainingBuilderStore = defineStore('trainingBuilder', () => {
     writeThumb(selected.value, assetUrl, '')
   }
 
-  function applyCurrentPage(key: TrainingPageKey): void {
-    if (!current.value) return
-    applyPageKey(current.value, key)
+  function applyCurrentPage(key: TrainingPageKey | 'blank'): void {
+    const step = current.value
+    if (!step) return
+    if (key === 'blank') {
+      applyBlankSlide(step)
+      if (!step.layout) applySlideLayout(step, 'title')
+      return
+    }
+    applyPageKey(step, key)
   }
 
   function addCurrentOverlay(

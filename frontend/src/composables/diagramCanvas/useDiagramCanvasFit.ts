@@ -238,6 +238,8 @@ export function useDiagramCanvasFit(options: {
     viewBus.emit('view:zoom_changed', {
       zoom: viewport.zoom,
       zoomPercent: Math.round(viewport.zoom * 100),
+      x: viewport.x,
+      y: viewport.y,
     })
   }
 
@@ -282,11 +284,13 @@ export function useDiagramCanvasFit(options: {
 
   function runChromeFitView(padding: Padding, animate: boolean): void {
     const duration = animate ? ANIMATION.DURATION_NORMAL : 0
-    const ink = serpentineFitInkBounds(
-      diagramStore.type,
-      canvasContainer.value,
-      getNodes() as DiagramExportFlowNode[]
-    )
+    const container = canvasContainer.value
+    const nodes = getNodes() as DiagramExportFlowNode[]
+    const ink = tightFit.value
+      ? container
+        ? measureDiagramExportFlowBounds(container, nodes)
+        : null
+      : serpentineFitInkBounds(diagramStore.type, container, nodes)
     if (ink) {
       void fitBounds(ink, { padding, duration })
       return
