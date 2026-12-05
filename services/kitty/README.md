@@ -134,7 +134,7 @@ Treat Mobile Kitty, desktop canvas, and the one-sentence panel as **one session*
 
 **Unlinked residual ephemeral** (cold open / ``desktop_focus`` cleared): mobile is chat + large mascot only. If desktop later auto-saves an old ephemeral canvas, mobile may still **promote** via fresh ``desktop_focus`` (library id, hydrate, dropdown refresh, scope reconnect) — that path is legacy recovery, not create-new.
 
-## Desktop action poll (mobile gate)
+## Desktop wake stream (mobile gate)
 
 The desktop SPA (`useKittyDesktopActionPoll` in `App.vue`) **does not** consume the action queue unless:
 
@@ -143,9 +143,9 @@ The desktop SPA (`useKittyDesktopActionPoll` in `App.vue`) **does not** consume 
 
 Both `GET /api/kitty/desktop_pairing` and legacy `GET /api/kitty/desktop_action/pop` gate **long-poll** BLPOP on ``mobile_active`` (live mobile Kitty WS) for API compatibility. The **desktop SPA** no longer chains ``wait_sec=25``: Redis queue stays shared across workers; enqueue publishes SSE ``desktop_action_pending`` on ``kitty:desktop_wake:{user_id}``, and the leader tab drains with instant ``desktop_pairing?wait_sec=0`` (LPOP). Stale queue items are discarded on pop. Instant pop while mobile is inactive still requires the one-shot explicit-drain flag (library diagram pick).
 
-While mobile Kitty is **off**, desktop opens **SSE** on `GET /api/kitty/desktop_wake/stream` (EventSource + cookie auth) for instant wake when phone Kitty connects. Redis pub/sub on `kitty:desktop_wake:{user_id}` fires on `mark_kitty_mobile_active` / `clear_kitty_mobile_scope`. A **12s fallback** poll on `GET /api/kitty/desktop_pairing?wait_sec=0` runs only when SSE is disconnected. On SSE reconnect the leader also drains any queued actions.
+Desktop opens **SSE** on `GET /api/kitty/desktop_wake/stream` (EventSource + cookie auth). Redis pub/sub on `kitty:desktop_wake:{user_id}` fires on `mark_kitty_mobile_active` / `clear_kitty_mobile_scope`. There is no interval. When the stream drops, the leader tab does one `desktop_pairing?wait_sec=0` hydrate, and it drains again when the stream reconnects.
 
-**Tab leader:** `BroadcastChannel` (`kittyDesktopPollLeader.ts`) elects one desktop tab per browser profile to run the watch/SSE loop so multiple open MindGraph tabs do not multiply pairing traffic.
+**Tab leader:** `BroadcastChannel` (`kittyDesktopPollLeader.ts`) elects one desktop tab per browser profile to hold that stream. Browsers without `BroadcastChannel` still hold it; the leadership notice is delivered after subscribe returns, so the setup cannot call itself.
 
 **Mobile `desktop_focus`:** Desktop `PUT /api/kitty/desktop_focus` writes Redis on canvas open/switch and clears on unmount (no heartbeat). The write pushes ``desktop_focus_update`` to mobile Kitty WS on this worker, plus Redis control ``desktop_focus`` so other workers can push to their local mobile sockets. Mobile keeps a slow REST recovery poll while WS is connected (fast poll only pre-WS). Watch/phone bootstrap binds that library only while the desktop canvas-owner WebSocket lease is live; crash leftovers without an owner stay unbound. After focus clear, mobile resets to an ephemeral session.
 

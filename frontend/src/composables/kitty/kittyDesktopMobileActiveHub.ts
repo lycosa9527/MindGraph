@@ -121,7 +121,7 @@ export function isKittyMobileActiveHubFresh(nowMs: number = Date.now()): boolean
   return updatedAt > 0 && nowMs - updatedAt < KITTY_MOBILE_ACTIVE_HUB_STALE_MS
 }
 
-/** Leader SSE / fallback poll publishes here; followers receive via BroadcastChannel. */
+/** The wake-stream tab publishes here; other tabs receive it via BroadcastChannel. */
 export function publishKittyMobileActiveHub(payload: KittyDesktopWakeMobileActive): void {
   ensureHubChannel()
   applySnapshot(snapshotFromWakePayload(payload), true)

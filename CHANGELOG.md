@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.246] - 2026-12-06
+
+> **Signed-in pages stay up on browsers that cannot share one Kitty wake stream across tabs.**
+
+### Fixed
+
+- **Kitty wake leader** — WeChat and Safari 14 have no way for tabs to elect a single holder of the desktop wake stream. The page announced itself as that holder before the subscription existed, then announced again, until the tab ran out of stack on every signed-in page. The announcement now waits until the subscription is stored. Browsers that can elect a tab still use one stream.
+
+### Removed
+
+- **25-second pairing wait** — The unused long-poll constant is gone. The desktop tab still wakes from the event stream and pops the action queue once.
+
+### Tests
+
+- [`frontend/tests/useKittyDesktopActionPollLeader.spec.ts`](frontend/tests/useKittyDesktopActionPollLeader.spec.ts) covers leadership arriving after subscribe returns, a teardown that drops a pending notice, and one wake stream on a signed-in desktop tab when tab election is unavailable.
+
 ## [5.180.245] - 2026-12-06
 
 > **A seminar file that cannot be saved or opened says what failed, and why.**

@@ -1,4 +1,4 @@
-"""SSE stream: push ``mobile_active`` changes to desktop Kitty poll clients.
+"""SSE stream: push ``mobile_active`` changes to desktop Kitty wake clients.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
