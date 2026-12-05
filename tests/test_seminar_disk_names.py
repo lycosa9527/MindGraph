@@ -11,6 +11,7 @@ from services.features.mindmate_seminar.seminar_file_storage import (
     seminar_disk_name,
     seminar_file_failure_reason,
     seminar_preview_basename,
+    seminar_preview_name_overflows,
     seminar_preview_failure_marker,
     seminar_preview_scratch_path,
 )
@@ -38,6 +39,18 @@ def test_long_chinese_preview_name_fits_and_can_be_stated(tmp_path: Path) -> Non
     assert preview.name.startswith("2154f452bad6_")
     assert preview.is_file() is False
     assert preview_object_key(f"2026/11/{source.name}") == f"2026/11/{preview.name}"
+
+
+def test_production_lesson_title_overflows_the_preview_name() -> None:
+    """The file the COS sweep keeps naming cannot exist once ``.preview.pdf`` is added."""
+    name = (
+        "2154f452bad6_我已经给你上传了课文内容和关于这篇课文的教参资料-"
+        "请结合课文-教参和最新的初中英语新课标-先为本节课设计三个教学目标-"
+        "分别要符合学习理解-应用实践-迁移创新三个.docx"
+    )
+    assert len(name.encode("utf-8")) <= 255
+    assert seminar_preview_name_overflows(name)
+    assert not seminar_preview_name_overflows("notes.docx")
 
 
 def test_failure_reason_names_a_long_path_without_errno_text() -> None:

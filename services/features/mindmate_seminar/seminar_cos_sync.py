@@ -4,6 +4,7 @@ Postgres names every shared file, chat chip, and artifact. A new upload writes
 COS before the row is saved. This pass catches a copy that was written while
 COS was off, or a mirror that failed, including rooms that have already ended.
 Local cleanup runs only after this, and only for objects COS already holds.
+A stale local file whose preview name does not fit on disk is deleted and not uploaded.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
@@ -14,6 +15,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from pathlib import Path
 from typing import Optional
 
 from sqlalchemy import select
@@ -22,10 +24,12 @@ from models.domain.mindmate_seminar import MindmateSeminarBackgroundFile
 from services.features.mindmate_seminar.background_files import seminar_disk_path
 from services.features.mindmate_seminar.seminar_file_storage import (
     cos_seminar_enabled,
+    discard_overlong_seminar_copy,
     mirror_cached_preview_pdf_sync,
     mirror_local_seminar_file_sync,
     seminar_file_failure_reason,
     seminar_preview_basename,
+    seminar_preview_name_overflows,
 )
 from services.utils.error_types import DATABASE_ERRORS, FILE_IO_ERRORS
 from utils.db.session_open import system_rls_session
@@ -54,11 +58,29 @@ def _log_mirror_skip(storage_key: str, exc: BaseException) -> None:
     )
 
 
+def _drop_overlong_local_copy(storage_key: str, disk: Path) -> None:
+    """Remove the local file. The sweep must not upload it."""
+    removed = discard_overlong_seminar_copy(disk)
+    if removed:
+        logger.info(
+            "[Seminar/COS] removed local copy key=%s reason=name_too_long files=%s",
+            storage_key,
+            removed,
+        )
+
+
 def mirror_seminar_disk_copy(storage_key: str, content_type: str) -> int:
-    """Upload one stored file and its Office preview when they exist only on disk."""
+    """Upload one stored file and its Office preview when they exist only on disk.
+
+    A basename that cannot take ``.preview.pdf`` is not uploaded. Once that
+    local copy is older than the cache window, it is deleted.
+    """
     uploaded = 0
     disk = seminar_disk_path(storage_key)
     if disk is None:
+        return uploaded
+    if seminar_preview_name_overflows(disk.name):
+        _drop_overlong_local_copy(storage_key, disk)
         return uploaded
     try:
         source_ready = disk.is_file()

@@ -91,6 +91,11 @@ def seminar_preview_basename(source_name: str) -> str:
     return seminar_disk_name(f"{local}{_PREVIEW_SUFFIX}", keep_tail=_PREVIEW_SUFFIX)
 
 
+def seminar_preview_name_overflows(name: str) -> bool:
+    """True when ``name`` plus ``.preview.pdf`` cannot be a directory entry."""
+    return len(f"{name}{_PREVIEW_SUFFIX}".encode("utf-8")) > _DISK_NAME_MAX_BYTES
+
+
 def seminar_file_failure_reason(exc: BaseException) -> str:
     """Stable reason code for a seminar file failure. Never the raw errno text."""
     if isinstance(exc, FileNotFoundError):
@@ -347,6 +352,60 @@ def seminar_preview_scratch_path(pdf_path: Path) -> Path:
     return pdf_path.with_name(seminar_disk_name(f"{pdf_path.stem}{_SCRATCH_TMP_SUFFIX}", keep_tail=_SCRATCH_TMP_SUFFIX))
 
 
+def _unlink_seminar_file(path: Path) -> bool:
+    """Remove one local file. A name the filesystem rejects is already absent."""
+    try:
+        if not path.is_file():
+            return False
+        path.unlink(missing_ok=True)
+    except OSError as exc:
+        if seminar_file_failure_reason(exc) == "name_too_long":
+            return False
+        logger.warning(
+            "[SeminarFiles] local copy remove failed name=%s reason=%s",
+            path.name,
+            seminar_file_failure_reason(exc),
+        )
+        return False
+    return True
+
+
+def discard_overlong_seminar_copy(
+    disk: Path,
+    *,
+    max_age_seconds: int = _CACHE_MAX_AGE_SECONDS,
+) -> int:
+    """Delete a stale local seminar file that cannot be mirrored.
+
+    Returns how many files were removed. A copy still inside the cache window
+    stays, so a preview that is open can finish. Nothing is sent to COS.
+    """
+    try:
+        source_ready = disk.is_file()
+    except OSError as exc:
+        if seminar_file_failure_reason(exc) != "name_too_long":
+            logger.warning(
+                "[SeminarFiles] local copy remove failed name=%s reason=%s",
+                disk.name,
+                seminar_file_failure_reason(exc),
+            )
+        return 0
+    if source_ready and not _expired(disk, time.time(), max_age_seconds):
+        return 0
+    preview = disk.with_name(seminar_preview_basename(disk.name))
+    targets = (
+        disk,
+        preview,
+        seminar_preview_failure_marker(disk),
+        seminar_preview_scratch_path(preview),
+    )
+    removed = 0
+    for path in targets:
+        if _unlink_seminar_file(path):
+            removed += 1
+    return removed
+
+
 def release_seminar_preview_cache_sync(storage_key: str, source: Path, pdf_path: Path) -> None:
     """Drop LibreOffice scratch, and local copies once COS holds the bytes."""
     scratch = seminar_preview_scratch_path(pdf_path)
@@ -365,6 +424,13 @@ def release_seminar_preview_cache_sync(storage_key: str, source: Path, pdf_path:
         source.unlink(missing_ok=True)
 
 
+def _overlong_source_name(path: Path) -> bool:
+    """True for an uploaded file whose preview sibling cannot be named."""
+    if path.name.endswith((_PREVIEW_SUFFIX, _PREVIEW_FAIL_SUFFIX, _SCRATCH_TMP_SUFFIX)):
+        return False
+    return seminar_preview_name_overflows(path.name)
+
+
 def cleanup_seminar_disk_cache(
     static_root: Path,
     max_age_seconds: int = _CACHE_MAX_AGE_SECONDS,
@@ -373,7 +439,8 @@ def cleanup_seminar_disk_cache(
 
     Preview PDFs, conversion-failure notes, and LibreOffice work dirs are
     regenerable. The uploaded bytes stay on disk when COS is off or the object
-    is not in the bucket yet.
+    is not in the bucket yet. A stale source whose preview name does not fit
+    is deleted instead of uploaded.
     """
     if not static_root.is_dir():
         return 0
@@ -398,7 +465,12 @@ def cleanup_seminar_disk_cache(
         removed += 1
 
     for path in files:
-        if not path.is_file() or not _expired(path, now, max_age_seconds):
+        if not path.is_file():
+            continue
+        if cos_seminar_enabled() and _overlong_source_name(path):
+            removed += discard_overlong_seminar_copy(path, max_age_seconds=max_age_seconds)
+            continue
+        if not _expired(path, now, max_age_seconds):
             continue
         if path.name.endswith(_SCRATCH_TMP_SUFFIX):
             path.unlink(missing_ok=True)

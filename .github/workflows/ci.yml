@@ -63,7 +63,9 @@ jobs:
             tests/test_mindmate_seminar_backend.py \
             tests/test_mindmate_seminar_cited_files.py tests/test_mindmate_seminar_highlights.py \
             tests/test_mindmate_seminar_brief_edit.py tests/test_mindmate_seminar_background_files.py \
-            tests/test_mindmate_seminar_background_preview.py tests/test_mindmate_seminar_dify_stream.py \
+            tests/test_mindmate_seminar_background_preview.py tests/test_seminar_cos_sync.py \
+            tests/test_seminar_disk_names.py tests/test_seminar_disk_cache_cleanup.py \
+            tests/test_mindmate_seminar_dify_stream.py \
             tests/test_mindmate_seminar_mention.py tests/test_seminar_message.py \
             tests/test_seminar_office_text_preview.py tests/test_reply_docx_title.py \
             tests/test_reply_markdown_docx.py tests/test_legacy_office_convert.py \

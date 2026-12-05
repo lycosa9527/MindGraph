@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.247] - 2026-12-06
+
+> **A seminar file whose preview name does not fit is removed from the server instead of being sent to cloud storage.**
+
+### Fixed
+
+- **Seminar file sweep** — The hourly cleanup no longer stops on a lesson file whose preview name is longer than the disk allows. That local copy is deleted once it has been idle for a day, and it is not uploaded. A file opened in the last day stays so its preview can finish. The name in the room does not change.
+
+### Tests
+
+- [`tests/test_seminar_cos_sync.py`](tests/test_seminar_cos_sync.py) covers leaving a fresh copy in place and deleting an idle one, without an upload.
+- [`tests/test_seminar_disk_cache_cleanup.py`](tests/test_seminar_disk_cache_cleanup.py) covers the same choice when the cache directory is swept.
+- [`tests/test_seminar_disk_names.py`](tests/test_seminar_disk_names.py) covers the production lesson title overflowing the preview name.
+
 ## [5.180.246] - 2026-12-06
 
 > **Signed-in pages stay up on browsers that cannot share one Kitty wake stream across tabs.**

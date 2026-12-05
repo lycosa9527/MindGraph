@@ -158,6 +158,9 @@ run_backend() {
     tests/test_mindmate_seminar_brief_edit.py \
     tests/test_mindmate_seminar_background_files.py \
     tests/test_mindmate_seminar_background_preview.py \
+    tests/test_seminar_cos_sync.py \
+    tests/test_seminar_disk_names.py \
+    tests/test_seminar_disk_cache_cleanup.py \
     tests/test_mindmate_seminar_dify_stream.py \
     tests/test_mindmate_seminar_mention.py \
     tests/test_seminar_message.py \

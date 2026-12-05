@@ -72,6 +72,40 @@ def test_cleanup_drops_cos_copies_and_scratch_keeps_the_only_local_file(
     assert fresh.is_file()
 
 
+def test_cleanup_deletes_a_stale_overlong_source_without_asking_cos(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    """An idle lesson file whose preview name does not fit is removed, not uploaded."""
+    name = (
+        "2154f452bad6_我已经给你上传了课文内容和关于这篇课文的教参资料-"
+        "请结合课文-教参和最新的初中英语新课标-先为本节课设计三个教学目标-"
+        "分别要符合学习理解-应用实践-迁移创新三个.docx"
+    )
+    stale = tmp_path / "2026" / "11" / name
+    fresh = tmp_path / "2026" / "11" / f"fresh-{name}"
+    _touch(stale, age_seconds=200_000)
+    _touch(fresh, age_seconds=60)
+    monkeypatch.setattr(
+        "services.features.mindmate_seminar.seminar_file_storage.cos_seminar_enabled",
+        lambda: True,
+    )
+
+    def _has(logical_key: str) -> bool:
+        raise AssertionError(logical_key)
+
+    monkeypatch.setattr(
+        "services.features.mindmate_seminar.seminar_file_storage._cos_has_logical_key",
+        _has,
+    )
+
+    removed = cleanup_seminar_disk_cache(tmp_path, max_age_seconds=86_400)
+
+    assert removed == 1
+    assert not stale.exists()
+    assert fresh.is_file()
+
+
 def test_release_drops_locals_once_cos_has_source_and_preview(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
