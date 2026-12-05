@@ -162,28 +162,13 @@ export function formatSeminarFileSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
-export function seminarFolderErrorKey(error: unknown): string {
-  const message = error instanceof Error ? error.message : ''
-  const normalized = message.trim().toLowerCase()
-  if (
-    message === 'file_too_large' ||
-    normalized.includes('file_too_large') ||
-    normalized.includes('too large') ||
-    normalized.includes('413')
-  ) {
-    return 'mindmate.folder.tooLarge'
-  }
-  if (message === 'file_type' || normalized.includes('file_type')) {
-    return 'mindmate.folder.badType'
-  }
-  if (message === 'file_limit' || normalized.includes('file_limit')) {
-    return 'mindmate.folder.limit'
-  }
-  if (normalized.includes('forbidden') || normalized.includes('csrf')) {
-    return 'mindmate.folder.uploadFailed'
-  }
-  return 'mindmate.folder.uploadFailed'
-}
+export {
+  seminarFileFailureMessage,
+  seminarFileFailureRetries,
+  seminarFileNotice,
+  seminarFileReason,
+  type SeminarFileReason,
+} from '@/utils/mindmateSeminarFileErrors'
 
 const seminarFileMetaCache = new Map<string, SeminarBackgroundFile>()
 const seminarFileMetaRevision = ref(0)
@@ -504,7 +489,8 @@ async function fetchSeminarBackgroundBytes(
     signal ? { signal } : {}
   )
   if (!response.ok) {
-    throw new Error(kind)
+    const payload = await response.json().catch(() => null)
+    throw new Error(parseApiErrorDetail(payload, response.statusText || kind))
   }
   return response.blob()
 }

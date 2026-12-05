@@ -33,9 +33,12 @@ import {
 import {
   type SeminarBackgroundFile,
   type SeminarFilePreviewMode,
+  type SeminarFileReason,
   downloadSeminarBackgroundFile,
   fetchSeminarBackgroundBlob,
   fetchSeminarBackgroundPreview,
+  seminarFileFailureMessage,
+  seminarFileNotice,
   seminarFilePreviewMode,
 } from '@/utils/mindmateSeminarFolder'
 import { officePlainTextFromBytes } from '@/utils/officePlainText'
@@ -53,14 +56,18 @@ const imageOpen = ref(false)
 const converting = ref(false)
 const objectUrl = ref('')
 const textBody = ref('')
-const previewError = ref<'convert' | 'load' | null>(null)
+const previewFailure = ref<SeminarFileReason | null>(null)
 const previewMode = ref<SeminarFilePreviewMode | 'diagram' | 'canvas'>('unsupported')
 const unsupportedMessageKey = computed(() => {
-  if (previewError.value === 'convert') {
+  const reason = previewFailure.value
+  if (reason === 'convert') {
     return 'mindmate.docViewer.convertFailed'
   }
-  if (previewError.value === 'load') {
+  if (reason === 'unknown') {
     return 'mindmate.docViewer.loadFailed'
+  }
+  if (reason) {
+    return `mindmate.folder.reason.${reason}`
   }
   return 'mindmate.docViewer.unsupported'
 })
@@ -125,7 +132,7 @@ async function loadActiveTab(tab: SeminarDocTab | null): Promise<void> {
   imageOpen.value = false
   textBody.value = ''
   converting.value = false
-  previewError.value = null
+  previewFailure.value = null
   canvasPreview.value = null
   if (!tab) {
     previewMode.value = 'unsupported'
@@ -215,14 +222,9 @@ async function loadActiveTab(tab: SeminarDocTab | null): Promise<void> {
       }
     }
     previewMode.value = 'unsupported'
-    const message = error instanceof Error ? error.message : ''
-    if (message.includes('preview_failed') || message.includes('503')) {
-      previewError.value = 'convert'
-      notify.errorKey('mindmate.docViewer.convertFailed')
-    } else {
-      previewError.value = 'load'
-      notify.errorKey('mindmate.docViewer.loadFailed')
-    }
+    const notice = seminarFileNotice(error, 'preview')
+    previewFailure.value = notice.reason
+    notify.error(seminarFileFailureMessage(error, 'preview'))
   } finally {
     if (tab?.fileId && seminarOfficePreviewFileId.value === tab.fileId && !abort.signal.aborted) {
       seminarOfficePreviewFileId.value = null
@@ -256,8 +258,8 @@ async function downloadActive(): Promise<void> {
   }
   try {
     await downloadSeminarBackgroundFile(props.sessionId, file)
-  } catch {
-    notify.errorKey('mindmate.folder.loadFailed')
+  } catch (error) {
+    notify.error(seminarFileFailureMessage(error, 'download'))
   }
 }
 

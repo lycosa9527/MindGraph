@@ -13,6 +13,7 @@ from services.features.mindmate_seminar.background_files import (
     find_reply_artifact,
     save_generated_background_file,
 )
+from services.features.mindmate_seminar.seminar_file_storage import seminar_file_failure_reason
 from services.features.mindmate_seminar.manager_access import get_mindmate_seminar_manager
 from services.features.mindmate_seminar.ws_broadcast import broadcast_to_all
 from services.mindmate.reply_docx import build_archived_reply_docx
@@ -113,12 +114,25 @@ async def _archive_teaching_reply(
             uploader_user_id=uploader_user_id,
             room_code=code,
         )
-    except _ARCHIVE_ERRORS:
+    except _ARCHIVE_ERRORS as exc:
+        reason = seminar_file_failure_reason(exc)
         logger.warning(
-            "[SeminarArtifact] teaching-design archive failed session=%s message=%s",
+            "[SeminarArtifact] teaching-design archive failed session=%s message=%s reason=%s",
             session_id,
             message_id,
-            exc_info=True,
+            reason,
+            exc_info=reason
+            not in {
+                "name_too_long",
+                "upload_failed",
+                "file_too_large",
+                "file_type",
+                "file_limit",
+                "permission_denied",
+                "missing",
+                "empty_reply",
+                "reply_too_large",
+            },
         )
 
 
@@ -127,7 +141,10 @@ def _consume_archive_task(task: asyncio.Task[None]) -> None:
         return
     error = task.exception()
     if error is not None:
-        logger.warning("[SeminarArtifact] archive task failed: %s", error)
+        logger.warning(
+            "[SeminarArtifact] archive task failed reason=%s",
+            seminar_file_failure_reason(error),
+        )
 
 
 def schedule_teaching_reply_artifact(

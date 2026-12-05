@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.245] - 2026-12-06
+
+> **A seminar file that cannot be saved or opened says what failed, and why.**
+
+### Fixed
+
+- **Long file names** — A Chinese title no longer stops the room from storing or syncing that file. The name on disk and in storage stays short enough to keep its preview; the name people see does not change. One file that cannot be written does not stop the rest.
+- **File toasts** — Upload, rename, pin, delete, preview, download, turning a reply into a document, and archive name the action and the reason: no permission, the file is gone, the name is too long, the file is over 20 MB, the format is unsupported, the extension cannot change, the folder is full, preview is unavailable, or conversion failed.
+- **Preview pane** — The same reason stays on the page. A conversion failure still says to try again or download the file.
+- **Logs** — Those failures are recorded as a reason, so the log names the case instead of a raw system error.
+
+### Tests
+
+- [`tests/test_seminar_disk_names.py`](tests/test_seminar_disk_names.py) covers a long Chinese preview name staying within the filesystem limit, and a reason code instead of the raw system error.
+- [`frontend/tests/mindmateSeminarFileErrors.spec.ts`](frontend/tests/mindmateSeminarFileErrors.spec.ts) covers an action paired with its reason, and which archive failures are retried.
+
 ## [5.180.244] - 2026-12-04
 
 > **A course downloads once, a new slide starts blank, and the phone remote stays with that slide.**

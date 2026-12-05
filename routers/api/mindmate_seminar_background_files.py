@@ -31,6 +31,7 @@ from services.features.mindmate_seminar.background_files import (
     set_background_file_pinned,
 )
 from services.features.mindmate_seminar.group_members import user_observes_seminar
+from services.features.mindmate_seminar.seminar_file_storage import seminar_file_failure_reason
 from services.features.mindmate_seminar.seminar_shelf import shelve_seminar_item
 from services.features.mindmate_seminar.ws_broadcast import broadcast_to_all
 from services.utils.error_types import DATABASE_ERRORS
@@ -46,6 +47,8 @@ _STATUS = {
     "file_too_large": status.HTTP_400_BAD_REQUEST,
     "file_limit": status.HTTP_400_BAD_REQUEST,
     "upload_failed": status.HTTP_503_SERVICE_UNAVAILABLE,
+    "name_too_long": status.HTTP_400_BAD_REQUEST,
+    "permission_denied": status.HTTP_403_FORBIDDEN,
     "preview_unsupported": status.HTTP_400_BAD_REQUEST,
     "preview_missing": status.HTTP_404_NOT_FOUND,
     "preview_failed": status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -118,6 +121,44 @@ def _http_error(exc: ValueError) -> HTTPException:
     return HTTPException(status_code=_STATUS.get(code, status.HTTP_400_BAD_REQUEST), detail=code)
 
 
+def _warn_file_action(action: str, user_id: int, target: str, reason: object) -> None:
+    logger.warning(
+        "[SeminarFiles] %s rejected user=%s target=%s reason=%s",
+        action,
+        user_id,
+        target,
+        reason,
+    )
+
+
+def _action_failure(
+    action: str,
+    user_id: int,
+    target: str,
+    exc: BaseException,
+    detail: str,
+) -> HTTPException:
+    reason = seminar_file_failure_reason(exc)
+    if isinstance(exc, OSError):
+        logger.warning(
+            "[SeminarFiles] %s failed user=%s target=%s reason=%s",
+            action,
+            user_id,
+            target,
+            reason,
+        )
+    else:
+        logger.warning(
+            "[SeminarFiles] %s failed user=%s target=%s reason=%s detail=%s",
+            action,
+            user_id,
+            target,
+            reason,
+            exc,
+        )
+    return HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=detail)
+
+
 @router.post("/{session_id}/shelf")
 async def shelve_seminar_background_item(
     session_id: str,
@@ -145,7 +186,10 @@ async def shelve_seminar_background_item(
             title=body.title,
         )
     except ValueError as exc:
+        _warn_file_action("shelf", int(current_user.id), session_id, exc)
         raise _http_error(exc) from exc
+    except DATABASE_ERRORS as exc:
+        raise _action_failure("shelf", int(current_user.id), session_id, exc, "shelf_failed") from exc
 
 
 @router.get("/background-files")
@@ -213,12 +257,25 @@ async def upload_seminar_background_file(
             exc,
         )
         raise _http_error(exc) from exc
-    except DATABASE_ERRORS:
+    except DATABASE_ERRORS as exc:
+        reason = seminar_file_failure_reason(exc)
+        if reason in {"name_too_long", "permission_denied"}:
+            logger.warning(
+                "[SeminarFiles] upload rejected user=%s session=%s reason=%s",
+                current_user.id,
+                session_id,
+                reason,
+            )
+            raise HTTPException(
+                status_code=_STATUS[reason],
+                detail=reason,
+            ) from exc
         logger.exception(
-            "[SeminarFiles] upload failed user=%s session=%s filename=%s",
+            "[SeminarFiles] upload failed user=%s session=%s filename=%s reason=%s",
             current_user.id,
             session_id,
             getattr(file, "filename", None),
+            reason,
         )
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -250,7 +307,10 @@ async def rename_seminar_background_file(
         )
         return saved
     except ValueError as exc:
+        _warn_file_action("rename", int(current_user.id), file_id, exc)
         raise _http_error(exc) from exc
+    except DATABASE_ERRORS as exc:
+        raise _action_failure("rename", int(current_user.id), file_id, exc, "rename_failed") from exc
 
 
 @router.post("/background-files/{file_id}/pin")
@@ -272,7 +332,10 @@ async def pin_seminar_background_file(
         await _reject_observer(session.id, int(current_user.id))
         return await set_background_file_pinned(session.id, file_id, body.pinned)
     except ValueError as exc:
+        _warn_file_action("pin", int(current_user.id), file_id, exc)
         raise _http_error(exc) from exc
+    except DATABASE_ERRORS as exc:
+        raise _action_failure("pin", int(current_user.id), file_id, exc, "pin_failed") from exc
 
 
 @router.delete("/background-files/{file_id}", status_code=status.HTTP_204_NO_CONTENT)
@@ -307,7 +370,10 @@ async def delete_seminar_background_file(
                 },
             )
     except ValueError as exc:
+        _warn_file_action("delete", int(current_user.id), file_id, exc)
         raise _http_error(exc) from exc
+    except DATABASE_ERRORS as exc:
+        raise _action_failure("delete", int(current_user.id), file_id, exc, "delete_failed") from exc
 
 
 @router.get("/background-files/{file_id}")
@@ -351,9 +417,15 @@ async def download_seminar_background_file(
     try:
         session = await load_folder_session(current_user, session_id)
         await _reject_observer(session.id, int(current_user.id))
+        resolved = await resolve_background_download(session.id, file_id)
     except ValueError as exc:
+        logger.warning(
+            "[SeminarFiles] download rejected user=%s file=%s reason=%s",
+            current_user.id,
+            file_id,
+            exc,
+        )
         raise _http_error(exc) from exc
-    resolved = await resolve_background_download(session.id, file_id)
     if resolved is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="room_not_found")
     inline = resolved.content_type.startswith(("image/", "audio/"))
@@ -376,9 +448,15 @@ async def read_seminar_background_file(
     )
     try:
         session = await load_folder_session(current_user, session_id)
+        resolved = await resolve_background_download(session.id, file_id)
     except ValueError as exc:
+        logger.warning(
+            "[SeminarFiles] content rejected user=%s file=%s reason=%s",
+            current_user.id,
+            file_id,
+            exc,
+        )
         raise _http_error(exc) from exc
-    resolved = await resolve_background_download(session.id, file_id)
     if resolved is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="room_not_found")
     return _serve_background_bytes(resolved, inline=True)
@@ -415,18 +493,28 @@ async def preview_seminar_background_file(
                 detail="preview_failed",
             ) from exc
         logger.warning(
-            "[SeminarFiles] preview rejected user=%s file=%s detail=%s",
+            "[SeminarFiles] preview rejected user=%s file=%s reason=%s",
             current_user.id,
             file_id,
             detail,
         )
         raise _http_error(exc) from exc
-    except DATABASE_ERRORS:
+    except DATABASE_ERRORS as exc:
+        reason = seminar_file_failure_reason(exc)
+        if reason in {"name_too_long", "permission_denied"}:
+            logger.warning(
+                "[SeminarFiles] preview rejected user=%s file=%s reason=%s",
+                current_user.id,
+                file_id,
+                reason,
+            )
+            raise HTTPException(status_code=_STATUS[reason], detail=reason) from exc
         logger.exception(
-            "[SeminarFiles] preview failed user=%s session=%s file=%s",
+            "[SeminarFiles] preview failed user=%s session=%s file=%s reason=%s",
             current_user.id,
             session_id,
             file_id,
+            reason,
         )
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,

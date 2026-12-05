@@ -78,7 +78,10 @@ import {
   confirmMindmateSeminarLeave,
   confirmMindmateSeminarStop,
 } from '@/utils/mindmateSeminarConfirm'
-import { seminarFolderErrorKey, uploadSeminarBackgroundFile } from '@/utils/mindmateSeminarFolder'
+import {
+  seminarFileFailureMessage,
+  uploadSeminarBackgroundFile,
+} from '@/utils/mindmateSeminarFolder'
 import {
   addSeminarGroupMembers,
   removeSeminarGroupMember,
@@ -863,7 +866,7 @@ async function uploadBriefResources(sessionId: string, files: File[]): Promise<b
       }
     }
     if (lastError != null) {
-      notify.errorKey(seminarFolderErrorKey(lastError))
+      notify.error(seminarFileFailureMessage(lastError, 'upload'))
       return false
     }
   }

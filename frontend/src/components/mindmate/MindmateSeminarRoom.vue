@@ -86,7 +86,7 @@ import {
 import {
   seminarBubblePlainText,
   seminarCiteMessageBlock,
-  seminarFolderErrorKey,
+  seminarFileFailureMessage,
   seminarMessageFileToken,
   uploadSeminarBackgroundFile,
 } from '@/utils/mindmateSeminarFolder'
@@ -843,7 +843,7 @@ async function uploadRoomFiles(files: File[]): Promise<void> {
     bumpSeminarFolderReload()
     notify.successKey('mindmate.folder.uploaded')
   } catch (error) {
-    notify.errorKey(seminarFolderErrorKey(error))
+    notify.error(seminarFileFailureMessage(error, 'upload'))
   } finally {
     uploadingFiles.value = false
   }
@@ -938,7 +938,7 @@ async function handleSend() {
       }
     } catch (error) {
       seminarComposerCitations.value = [...cited, ...seminarComposerCitations.value]
-      notify.errorKey(seminarFolderErrorKey(error))
+      notify.error(seminarFileFailureMessage(error, 'upload'))
       return
     } finally {
       attachingFiles.value = false

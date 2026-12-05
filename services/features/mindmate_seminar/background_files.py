@@ -32,6 +32,8 @@ from services.features.mindmate_seminar.seminar_file_storage import (
     mirror_local_seminar_file_sync,
     put_seminar_bytes_sync,
     read_seminar_bytes_sync,
+    seminar_disk_name,
+    seminar_file_failure_reason,
 )
 from services.features.workshop_chat.attachment_storage import (
     AttachmentDownload,
@@ -264,9 +266,11 @@ async def _mirror_local_copies(copies: list[tuple[str, str]]) -> None:
     """Copy seminar files that still exist only on this host up to COS."""
     for storage_key, content_type in copies:
         disk = seminar_disk_path(storage_key)
-        if disk is None or not disk.is_file():
+        if disk is None:
             continue
         try:
+            if not disk.is_file():
+                continue
             await asyncio.to_thread(
                 mirror_local_seminar_file_sync,
                 storage_key,
@@ -274,7 +278,11 @@ async def _mirror_local_copies(copies: list[tuple[str, str]]) -> None:
                 content_type=content_type,
             )
         except FILE_IO_ERRORS as exc:
-            logger.warning("[SeminarFiles] COS mirror skipped key=%s: %s", storage_key, exc)
+            logger.warning(
+                "[SeminarFiles] COS mirror skipped key=%s reason=%s",
+                storage_key,
+                seminar_file_failure_reason(exc),
+            )
 
 
 async def save_generated_background_file(
@@ -391,14 +399,23 @@ async def save_background_file(
 
 
 def seminar_disk_path(storage_key: str) -> Optional[Path]:
-    """Map a seminar storage key onto the local static tree."""
+    """Map a seminar storage key onto the local static tree.
+
+    Older rows keep a display title in the key. The local segment is shortened
+    so preview files beside it can be created.
+    """
     try:
         if is_legacy_disk_path(storage_key):
             relative = storage_key[len(LEGACY_DISK_PREFIX) :]
-            return local_path_for_key(relative, STATIC_ROOT)
-        return local_path_for_key(storage_key, STATIC_ROOT)
+            path = local_path_for_key(relative, STATIC_ROOT)
+        else:
+            path = local_path_for_key(storage_key, STATIC_ROOT)
     except ValueError:
         return None
+    fitted = seminar_disk_name(path.name)
+    if fitted == path.name:
+        return path
+    return path.with_name(fitted)
 
 
 def local_seminar_attachment(
@@ -408,7 +425,17 @@ def local_seminar_attachment(
 ) -> Optional[AttachmentDownload]:
     """Return the on-disk seminar file when a local copy exists."""
     disk = seminar_disk_path(storage_key)
-    if disk is None or not disk.is_file():
+    if disk is None:
+        return None
+    try:
+        ready = disk.is_file()
+    except OSError as exc:
+        reason = seminar_file_failure_reason(exc)
+        logger.warning("[SeminarFiles] local stat failed key=%s reason=%s", storage_key, reason)
+        if reason in {"name_too_long", "permission_denied"}:
+            raise ValueError(reason) from exc
+        return None
+    if not ready:
         return None
     return AttachmentDownload(
         content_type=content_type,

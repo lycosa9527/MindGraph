@@ -24,6 +24,8 @@ from services.features.mindmate_seminar.seminar_file_storage import (
     cos_seminar_enabled,
     mirror_cached_preview_pdf_sync,
     mirror_local_seminar_file_sync,
+    seminar_file_failure_reason,
+    seminar_preview_basename,
 )
 from services.utils.error_types import DATABASE_ERRORS, FILE_IO_ERRORS
 from utils.db.session_open import system_rls_session
@@ -31,7 +33,6 @@ from utils.db.session_open import system_rls_session
 logger = logging.getLogger(__name__)
 
 _PAGE_SIZE = 200
-_PREVIEW_SUFFIX = ".preview.pdf"
 _PENDING: set[asyncio.Task[int]] = set()
 
 
@@ -45,30 +46,44 @@ def schedule_seminar_cos_sync(session_id: Optional[str] = None) -> None:
     task.add_done_callback(_PENDING.discard)
 
 
+def _log_mirror_skip(storage_key: str, exc: BaseException) -> None:
+    logger.warning(
+        "[Seminar/COS] mirror skipped key=%s reason=%s",
+        storage_key,
+        seminar_file_failure_reason(exc),
+    )
+
+
 def mirror_seminar_disk_copy(storage_key: str, content_type: str) -> int:
     """Upload one stored file and its Office preview when they exist only on disk."""
     uploaded = 0
     disk = seminar_disk_path(storage_key)
-    if (
-        disk is not None
-        and disk.is_file()
-        and mirror_local_seminar_file_sync(
-            storage_key,
-            disk,
-            content_type=content_type,
-        )
-    ):
-        uploaded += 1
     if disk is None:
         return uploaded
-    preview = disk.with_name(f"{disk.name}{_PREVIEW_SUFFIX}")
-    if not preview.is_file():
+    try:
+        source_ready = disk.is_file()
+    except OSError as exc:
+        _log_mirror_skip(storage_key, exc)
+        return uploaded
+    if source_ready and mirror_local_seminar_file_sync(
+        storage_key,
+        disk,
+        content_type=content_type,
+    ):
+        uploaded += 1
+    preview = disk.with_name(seminar_preview_basename(disk.name))
+    try:
+        preview_ready = preview.is_file()
+    except OSError as exc:
+        _log_mirror_skip(storage_key, exc)
+        return uploaded
+    if not preview_ready:
         return uploaded
     try:
         if mirror_cached_preview_pdf_sync(storage_key, preview):
             uploaded += 1
-    except FILE_IO_ERRORS:
-        return uploaded
+    except FILE_IO_ERRORS as exc:
+        _log_mirror_skip(storage_key, exc)
     return uploaded
 
 
@@ -99,16 +114,28 @@ async def sync_seminar_files_to_cos(session_id: Optional[str] = None) -> int:
             if not rows:
                 break
             for storage_key, content_type in rows:
-                uploaded += await asyncio.to_thread(
-                    mirror_seminar_disk_copy,
-                    str(storage_key),
-                    str(content_type or ""),
-                )
+                try:
+                    uploaded += await asyncio.to_thread(
+                        mirror_seminar_disk_copy,
+                        str(storage_key),
+                        str(content_type or ""),
+                    )
+                except FILE_IO_ERRORS as exc:
+                    _log_mirror_skip(str(storage_key), exc)
             if len(rows) < _PAGE_SIZE:
                 break
             offset += _PAGE_SIZE
     except DATABASE_ERRORS as exc:
-        logger.warning("[Seminar/COS] sync failed session=%s: %s", session_id or "*", exc)
+        reason = seminar_file_failure_reason(exc)
+        if isinstance(exc, OSError):
+            logger.warning("[Seminar/COS] sync failed session=%s reason=%s", session_id or "*", reason)
+        else:
+            logger.warning(
+                "[Seminar/COS] sync failed session=%s reason=%s detail=%s",
+                session_id or "*",
+                reason,
+                exc,
+            )
         return uploaded
     if uploaded:
         logger.info(

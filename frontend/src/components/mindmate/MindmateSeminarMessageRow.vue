@@ -76,6 +76,8 @@ import {
   fetchSeminarBackgroundBlob,
   isSeminarVoiceFilename,
   seminarBubblePlainText,
+  seminarFileFailureMessage,
+  seminarFileFailureRetries,
   splitSeminarMessageFiles,
 } from '@/utils/mindmateSeminarFolder'
 import { MAX_SEMINAR_HIGHLIGHT_TEXT, extendsCutHighlight } from '@/utils/mindmateSeminarHighlights'
@@ -532,8 +534,12 @@ watch(
       .then((file) => {
         upsertSeminarServerArtifact(file)
       })
-      .catch(() => {
-        teachingArchiveStarted.delete(messageId)
+      .catch((error: unknown) => {
+        if (seminarFileFailureRetries(error)) {
+          teachingArchiveStarted.delete(messageId)
+          return
+        }
+        notify.error(seminarFileFailureMessage(error, 'archive'))
       })
   },
   { immediate: true }
@@ -558,8 +564,8 @@ async function handleConvertToDocument(): Promise<void> {
       contentType: file.contentType,
     })
     notify.successKey('mindmate.convertToDocumentOk')
-  } catch {
-    notify.errorKey('mindmate.convertToDocumentFail')
+  } catch (error) {
+    notify.error(seminarFileFailureMessage(error, 'archive'))
   } finally {
     convertingDocument.value = false
   }
