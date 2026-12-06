@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.249] - 2026-12-06
+
+> **拖拽练习 is on the Teaching tab and the classroom remote again.**
+
+### Fixed
+
+- **Drag practice** — The Teaching tab and the classroom remote show **拖拽练习** again. The course **互动** tab keeps it as its own action.
+
 ## [5.180.248] - 2026-12-06
 
 > **Chrome extension 0.4.34 turns a page video or a newspaper clipping into a mind map, and a long page is no longer cut at 32,000 characters.**
