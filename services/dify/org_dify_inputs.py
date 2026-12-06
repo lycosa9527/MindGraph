@@ -18,7 +18,7 @@ from utils.db.session_open import system_rls_session
 
 DEFAULT_AGENT_LABEL = "MindMate"
 DIAGRAM_INPUT_KEY = "mg_diagram"
-DIAGRAM_INPUT_MAX = 5000
+DIAGRAM_INPUT_MAX = 48000
 
 
 def _stripped(value: object) -> str:

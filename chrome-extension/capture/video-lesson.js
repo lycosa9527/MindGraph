@@ -202,6 +202,7 @@
           "capture/video-platform-url.js",
           "capture/video-youtube.js",
           "capture/video-byte.js",
+          "capture/video-bilibili.js",
           "capture/video-platforms.js",
           "capture/video-common.js",
           "capture/video-media.js",
@@ -269,6 +270,12 @@
         result = await global.MindGraphVideoProbe.resolveLessonMedia(ready);
       }
       if (result) {
+        if (!result.audioUrl) {
+          result.audioUrl = result.saveAudioUrl || result.saveVideoUrl || "";
+        }
+        if (result.audioUrl) {
+          result.found = true;
+        }
         result.downloadable = Boolean(result.saveVideoUrl);
       }
       return result;

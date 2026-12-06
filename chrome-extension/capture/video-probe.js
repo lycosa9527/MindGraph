@@ -353,10 +353,16 @@
       typeof document !== "undefined" &&
       typeof document.querySelector === "function" &&
       Boolean(document.querySelector("video"));
+    const bili = global.MindGraphVideoBilibili;
+    const urlApi = global.MindGraphVideoPlatformUrl;
+    const ctx = urlApi && typeof urlApi.contextOf === "function" ? urlApi.contextOf(page) : { host: "", href: "" };
+    const watchHref = urlApi && typeof urlApi.isWatchHref === "function" ? urlApi.isWatchHref(ctx.host, ctx.href) : false;
+    const watchState = bili && typeof bili.watchFrom === "function" ? bili.watchFrom(page) : false;
+    const watch = watchHref || watchState;
     const pageUrl =
       typeof location !== "undefined" && location.href ? String(location.href).slice(0, 2000) : "";
     return {
-      found: Boolean(audioUrl) || hasTag,
+      found: Boolean(audioUrl) || hasTag || watch,
       title: pageTitle(),
       audioUrl: audioUrl.slice(0, MAX_URL_LENGTH),
       pageUrl,
@@ -375,6 +381,10 @@
   async function collectPageVideoAsync() {
     const ready = collectPageVideo();
     if (ready.saveVideoUrl) {
+      if (!ready.audioUrl) {
+        ready.audioUrl = ready.saveAudioUrl || ready.saveVideoUrl;
+        ready.found = true;
+      }
       return ready;
     }
     const platforms = global.MindGraphVideoPlatforms;
@@ -393,7 +403,7 @@
     return {
       found: true,
       title: ready.title,
-      audioUrl: ready.audioUrl || extra.saveVideoUrl,
+      audioUrl: ready.audioUrl || extra.saveAudioUrl || extra.saveVideoUrl,
       pageUrl: ready.pageUrl,
       saveKind: extra.saveKind || "file",
       saveVideoUrl: extra.saveVideoUrl,

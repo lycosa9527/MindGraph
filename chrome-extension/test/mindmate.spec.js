@@ -337,7 +337,7 @@ describe("mindmate compose page context", () => {
     expect(msg).toContain("Q:Explain this lesson");
     expect(msg.indexOf("Q:Explain this lesson")).toBeLessThan(msg.indexOf("GUIDANCE"));
     expect(msg.indexOf("Q:Explain this lesson")).toBeLessThan(msg.indexOf("## Section"));
-    expect(msg.length).toBeLessThanOrEqual(5000);
+    expect(msg.length).toBeLessThanOrEqual(48000);
   });
 
   it("maps extract source codes to Dify-facing labels", () => {

@@ -64,7 +64,7 @@ class AIAssistantRequest(BaseModel):
     message: str = Field(
         ...,
         min_length=1,
-        max_length=5000,
+        max_length=48000,
         description=("User message to AI assistant (use 'start' to trigger Dify conversation opener)"),
     )
     user_id: str = Field(..., min_length=1, max_length=100, description="Unique user identifier")

@@ -54,7 +54,10 @@ describe("mind map video option", () => {
     expect(background).toContain('importScripts("capture/video-mindmap.js")');
     expect(background).toContain('importScripts("generate-mindmap.js")');
     expect(lesson).toContain("transcribable");
-    expect(option).toContain("response.transcribable !== true");
+    expect(option).toContain("response.found === true");
+    expect(option).toContain("response.downloadable === true");
+    expect(option).toContain("response.transcribable === true");
+    expect(lesson).toContain("result.saveAudioUrl || result.saveVideoUrl");
     expect(lesson).toContain('form.append("purpose", "transcript")');
     const generate = fs.readFileSync(path.join(extensionRoot, "generate-mindmap.js"), "utf8");
     const sharedSrc = fs.readFileSync(path.join(extensionRoot, "shared-mindgraph.js"), "utf8");

@@ -21,6 +21,7 @@ importScripts("offscreen-blobs.js");
 importScripts("capture/video-platform-url.js");
 importScripts("capture/video-youtube.js");
 importScripts("capture/video-byte.js");
+importScripts("capture/video-bilibili.js");
 importScripts("capture/video-platforms.js");
 importScripts("capture/video-common.js");
 importScripts("capture/video-media.js");

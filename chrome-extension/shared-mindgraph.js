@@ -9,8 +9,8 @@
   const MAX_PAGE_CHARS = 900000;
   /** MindMate page capture default when caller omits max length. */
   const DEFAULT_MINDMATE_CAPTURE_CHARS = 8000;
-  /** Max composed user message length sent to MindMate (Dify). */
-  const MINDMATE_API_MESSAGE_MAX_LEN = 5000;
+  /** Max composed user message length sent to MindMate (Dify). Matches the server message cap. */
+  const MINDMATE_API_MESSAGE_MAX_LEN = 48000;
   const FETCH_TIMEOUT_MS = 180000;
   const VERIFY_TIMEOUT_MS = 60000;
   const DEFAULT_MINDGRAPH_BASE_URL = "https://www.mindspringedu.com";

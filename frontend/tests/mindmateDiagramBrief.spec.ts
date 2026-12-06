@@ -382,9 +382,11 @@ describe('mindmate diagram brief', () => {
 
   it('clips a long outline on the last whole line', () => {
     const line = `分支：${'甲'.repeat(80)}`
-    const packed = mindmateDiagramInputs(Array.from({ length: 80 }, () => line).join('\n'))
+    const source = Array.from({ length: 700 }, () => line).join('\n')
+    const packed = mindmateDiagramInputs(source)
     const text = packed?.[MINDMATE_DIAGRAM_INPUT_KEY] ?? ''
-    expect(text.length).toBeLessThanOrEqual(5000)
+    expect(text.length).toBeLessThanOrEqual(48000)
+    expect(text.length).toBeLessThan(source.length)
     expect(text.endsWith('甲')).toBe(true)
     expect(text.split('\n').every((row) => row === line)).toBe(true)
   })

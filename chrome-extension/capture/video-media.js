@@ -543,11 +543,18 @@
       return platformLesson;
     }
     if (host.includes("bilibili.com")) {
+      let fromInfo = "";
       try {
-        return lessonFromHost(host, win.__playinfo__);
+        fromInfo = lessonFromHost(host, win.__playinfo__);
       } catch {
-        return "";
+        fromInfo = "";
       }
+      if (fromInfo) {
+        return fromInfo;
+      }
+      const bili = global.MindGraphVideoBilibili;
+      const played = bili && typeof bili.playedDash === "function" ? bili.playedDash(win) : null;
+      return (played && played.audioUrl) || pickDomFilm();
     }
     if (host.includes("xiaohongshu.com") || host.includes("xhslink.com")) {
       try {
@@ -589,13 +596,25 @@
         playinfo = null;
       }
       const dash = pickDashFilm(playinfo);
-      if (dash.videoUrl) {
+      if (dash.videoUrl || dash.audioUrl) {
         return {
-          saveKind: dash.audioUrl ? "dash" : "file",
-          saveVideoUrl: dash.videoUrl,
-          saveAudioUrl: dash.audioUrl,
+          saveKind: dash.audioUrl && dash.videoUrl ? "dash" : "file",
+          saveVideoUrl: dash.videoUrl || dash.audioUrl,
+          saveAudioUrl: dash.audioUrl && dash.audioUrl !== dash.videoUrl ? dash.audioUrl : "",
         };
       }
+      const bili = global.MindGraphVideoBilibili;
+      const played = bili && typeof bili.playedDash === "function" ? bili.playedDash(win) : null;
+      if (played && (played.videoUrl || played.audioUrl)) {
+        const videoUrl = played.videoUrl || played.audioUrl;
+        const audioUrl = played.audioUrl && played.audioUrl !== videoUrl ? played.audioUrl : "";
+        return {
+          saveKind: audioUrl ? "dash" : "file",
+          saveVideoUrl: videoUrl,
+          saveAudioUrl: audioUrl,
+        };
+      }
+      return empty;
     }
     let url = "";
     if (host.includes("xiaohongshu.com") || host.includes("xhslink.com")) {
@@ -636,10 +655,7 @@
     collectSaveTarget,
   };
   const inExtension = typeof chrome !== "undefined" && chrome.runtime;
-  const inTest = typeof document === "undefined";
-  if (inExtension || inTest) {
-    global.MindGraphVideoMedia = api;
-  }
+  global.MindGraphVideoMedia = api;
   if (!inExtension) {
     global.__mgVideoMedia = api;
   }

@@ -196,7 +196,7 @@ On supported Chinese education and document sites (~26 hosts — see [`doc-extra
 
 ## MindMate (popup tab)
 
-- **包含当前网页内容** — On the **first message** of a new chat, when checked, the extension runs the same **doc-extract** pipeline used for PDF download (prep, scroll, site engines), exports **markdown**, and prepends it to your question (API limit **5000** characters total).
+- **包含当前网页内容** — On the **first message** of a new chat, when checked, the extension runs the same **doc-extract** pipeline used for PDF download (prep, scroll, site engines), exports **markdown**, and prepends it to your question (API limit **48,000** characters total).
 - **CNKI / 百度文库 / 道客巴巴 / …** — Supported hosts from doc-extract: tries PDF download → text, embedded PDF.js reader text, then page text layers with auto page-flip. Allow a few seconds for **正在读取页面内容…** before sending.
 - **国家智慧教育 SmartEdu** — On a `classActivity` or `qualityCourse` lesson page with **包含当前网页内容**, the extension fetches lesson metadata, **downloads all PDF assets in memory** (课件 / 教学设计 / 学习任务单 / 课后练习 — the classroom video is not read as text), extracts text from each PDF, and merges them into one markdown message. A quality course uses `courseId` and the open `classHourId`. You must be logged in on SmartEdu (token auto-syncs from `*.smartedu.cn` tabs).
 - **Selection first** — Highlight text on the page before sending; that selection is used instead of the full document.

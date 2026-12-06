@@ -1,5 +1,5 @@
 /**
- * Mind map tab: a video checkbox, shown only when the page has a soundtrack.
+ * Mind map tab: a video checkbox, shown when the page has a video.
  * The user ticks it to transcribe that soundtrack instead of the page.
  */
 (function (global) {
@@ -58,7 +58,11 @@
         return;
       }
       const page = (response && response.pageUrl) || tab.url || "";
-      if (!response || response.transcribable !== true) {
+      const hasVideo = Boolean(
+        response &&
+        (response.found === true || response.downloadable === true || response.transcribable === true),
+      );
+      if (!hasVideo) {
         hide();
         return;
       }

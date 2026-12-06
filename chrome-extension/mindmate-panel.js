@@ -204,7 +204,7 @@
       const maxMarkdownChars =
         typeof MindGraphMindMate.API_MESSAGE_MAX_LEN === "number"
           ? MindGraphMindMate.API_MESSAGE_MAX_LEN
-          : 5000;
+          : 48000;
       const options = { maxMarkdownChars };
       if (
         MindGraphExtensionStorage &&

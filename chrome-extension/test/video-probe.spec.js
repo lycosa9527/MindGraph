@@ -348,6 +348,8 @@ describe("video lesson wiring", () => {
     expect(lesson).toContain('"capture/video-platform-url.js"');
     expect(lesson).toContain('"capture/video-youtube.js"');
     expect(lesson).toContain('"capture/video-byte.js"');
+    expect(lesson).toContain('"capture/video-bilibili.js"');
+    expect(background).toContain('importScripts("capture/video-bilibili.js")');
     expect(lesson).toContain('"capture/video-platforms.js"');
     expect(lesson).toContain("text.length > 20000");
     expect(background).toContain('importScripts("popup-job.js")');

@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.250] - 2026-12-07
+
+> **Chrome extension 0.4.35 reads a Bilibili soundtrack and lets MindMate take a longer message.**
+
+### Changed
+
+- **Bilibili** — A watch page shows the video checkbox. The soundtrack comes from the player’s signed address, including the nano player that no longer publishes `__playinfo__`.
+- **Watch pages** — YouTube, TikTok, Douyin, Vimeo, Dailymotion, and the other listed players count as a video before the player tag appears. Vimeo and Dailymotion load their public player config when the page has not stored it yet.
+- **MindMate length** — A MindMate message and a canvas diagram brief can be 48,000 characters. The old cut was 5,000.
+- **Extension 0.4.35** — [`chrome-extension/manifest.json`](chrome-extension/manifest.json) and [`chrome-extension/VERSION`](chrome-extension/VERSION).
+
+### Tests
+
+- [`chrome-extension/test/video-platforms.spec.js`](chrome-extension/test/video-platforms.spec.js) and [`chrome-extension/test/video-mindmap.spec.js`](chrome-extension/test/video-mindmap.spec.js) cover Bilibili’s signed address and the checkbox on a watch page.
+- [`tests/test_org_dify_inputs.py`](tests/test_org_dify_inputs.py), [`frontend/tests/mindmateDiagramBrief.spec.ts`](frontend/tests/mindmateDiagramBrief.spec.ts), and [`chrome-extension/test/mindmate.spec.js`](chrome-extension/test/mindmate.spec.js) cover the 48,000-character cut.
+
 ## [5.180.249] - 2026-12-06
 
 > **拖拽练习 is on the Teaching tab and the classroom remote again.**

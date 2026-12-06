@@ -55,7 +55,7 @@ import {
 export const MINDMATE_DIAGRAM_INPUT_KEY = 'mg_diagram'
 
 /** Cap for `mg_diagram`, matching `AIAssistantRequest.message`. */
-const DIAGRAM_INPUT_MAX = 5000
+const DIAGRAM_INPUT_MAX = 48000
 
 function clipDiagramInput(text: string): string {
   const trimmed = text.trim()
