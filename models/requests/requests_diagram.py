@@ -15,6 +15,7 @@ from typing import Any, Dict, List, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from services.knowledge.doc_summary_limits import DOC_SUMMARY_MAX_INPUT_CHARS
 from utils.prompt_output_languages import is_prompt_output_language
 
 from ..common import DiagramType, LLMModel
@@ -361,17 +362,17 @@ class WebContentGenerateRequest(BaseModel):
     page_content: str = Field(
         ...,
         min_length=1,
-        max_length=32000,
+        max_length=DOC_SUMMARY_MAX_INPUT_CHARS,
         description="Extracted page text (plain or markdown)",
     )
     content_format: Literal["text/plain", "text/markdown"] = Field(
-        "text/plain",
+        default="text/plain",
         description="Whether page_content is plain text or markdown",
     )
-    page_title: Optional[str] = Field(None, max_length=500, description="Document title if available")
-    page_url: Optional[str] = Field(None, max_length=500, description="Page URL if available")
+    page_title: Optional[str] = Field(default=None, max_length=500, description="Document title if available")
+    page_url: Optional[str] = Field(default=None, max_length=500, description="Page URL if available")
     language: str = Field(
-        "zh",
+        default="zh",
         description="Language code for prompts and output (prompt output registry)",
     )
     diagram_type: Optional[str] = Field(
@@ -404,12 +405,20 @@ class WebContentMindmapPngRequest(WebContentGenerateRequest):
 
     width: Optional[int] = Field(1200, ge=400, le=4000, description="PNG width in pixels")
     height: Optional[int] = Field(800, ge=300, le=3000, description="PNG height in pixels")
+    source_kind: Literal["web", "video"] = Field(
+        "web",
+        description="web is a page extract. video is a soundtrack transcript stored as a document.",
+    )
 
 
 class CanvasDocumentMindmapRequest(BaseModel):
     """Canvas document summary panel — text paste, local file, or web URL fetch."""
 
-    page_content: str = Field(default="", max_length=32000, description="Document or pasted text")
+    page_content: str = Field(
+        default="",
+        max_length=DOC_SUMMARY_MAX_INPUT_CHARS,
+        description="Document or pasted text",
+    )
     content_format: Literal["text/plain", "text/markdown"] = Field(
         default="text/plain",
         description="Whether page_content is plain text or markdown",

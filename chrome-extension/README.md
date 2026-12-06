@@ -184,7 +184,7 @@ Errors from **page** scripts (e.g. news sites) appear in that **page’s** DevTo
 1. Open a normal **http** or **https** web page (internal `chrome://` pages and most non-web URLs are blocked; built-in PDF / `file://` are not supported).
 2. Click the extension icon → **Generate**, or right-click the page → **Generate mind map PNG**, or use the optional keyboard shortcut.
 3. After a successful library save, the link under the button opens **this mind map** on canvas; on any other page it opens **your library** (`/library`). One page is remembered for the browser session (`chrome.storage.session`).
-4. **Mixed capture:** DOM/selection markdown is merged with PDFs found on the page (up to three `.pdf` links, fetched with your login). Image-only PDFs and thin canvas readers go through server OCR (`/api/extension/extract_pdf_text`), then everything is sent as one markdown payload to the mind-map API (32k cap). Optional: select text first to prioritize a passage as the web section.
+4. **Mixed capture:** DOM/selection markdown is merged with PDFs found on the page (up to three `.pdf` links, fetched with your login). Image-only PDFs and thin canvas readers go through server OCR (`/api/extension/extract_pdf_text`), then everything is sent as one markdown payload to the mind-map API (900k character cap, about the model input budget). Optional: select text first to prioritize a passage as the web section.
 
 The server must be reachable from your machine and Playwright must be able to render the Vue app for PNG export.
 
@@ -215,7 +215,7 @@ On supported Chinese education and document sites (~26 hosts — see [`doc-extra
 | **360doc / 知乎 / CSDN / …** | HTML article | DOM `innerText` / markdown | Full text when page exposes copyable DOM. |
 | **协作文档** (腾讯/Docs/语雀/飞书) | HTML | DOM article | Depends on page structure. |
 
-**Not supported for automatic text:** video (m3u8), raw **docx/pptx/xlsx** binaries without PDF/text transcode, OCR from canvas images. **Selection always works** when you highlight text on the page.
+**Not supported for automatic text:** a video soundtrack is not read as page text. The Download tab saves an MP4 when the page exposes one, and the Mind map tab can transcribe that soundtrack into the diagram. Raw **docx/pptx/xlsx** binaries without a PDF or text transcode, and OCR from canvas images, are also out of scope. **Selection always works** when you highlight text on the page.
 
 **Progress stages:** preparing → scrolling (lazy pages) → collecting → assembling → downloading.
 

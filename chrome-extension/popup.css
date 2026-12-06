@@ -178,6 +178,25 @@ body {
   gap: 12px;
 }
 
+.generate-video {
+  flex: 1 0 100%;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.generate-video[hidden] {
+  display: none;
+}
+
+.generate-video-title {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;

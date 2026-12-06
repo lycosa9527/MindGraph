@@ -32,8 +32,14 @@
     const downloadVideoTitleEl = document.getElementById("download-video-title");
     const downloadVideoStatusEl = document.getElementById("download-video-status");
     const videoSessionKey = "mindgraphVideoLesson";
+    const clipStatus = global.MindGraphVideoDownloadStatus;
+    const clipKey = clipStatus ? clipStatus.STORAGE_KEY : "mindgraphVideoMp4";
     let detectedVideo = null;
     let videoPollTimer = 0;
+    let mp4Active = false;
+    let clipWatch = false;
+    let clipSawActive = false;
+    let clipView = 0;
 
     function clearLink() {
       linkEl.hidden = true;
@@ -91,8 +97,8 @@
       progressFill.classList.toggle("is-active", progress.active === true);
       btnStart.disabled = progress.active === true;
       if (outcome === "ok" && progress.url) {
-        const topic = progress.topic || "Diagram";
-        setStatus(progress.message || t("captureSaved", [topic]), "ok");
+        const topic = typeof progress.topic === "string" ? progress.topic.trim() : "";
+        setStatus(t("captureSaved", [topic || "…"]), "ok");
         linkEl.hidden = false;
         linkEl.href = progress.url;
         linkEl.textContent = t("linkOpenCapturedDiagram");
@@ -100,7 +106,7 @@
       }
       clearLink();
       if (outcome === "error") {
-        setStatus(progress.message || t(progress.error || "captureFailed"), "err");
+        setStatus(t(progress.error || "captureFailed"), "err");
         return;
       }
       if (progress.active === true) {
@@ -187,18 +193,15 @@
         return "";
       }
       let text = `${t(VIDEO_STEPS[index][1])} ${index + 1}/${total}`;
-      if (stage === "downloading" && record && record.received > 0) {
-        const parts = [];
-        const rate = Number(record.speed) || 0;
-        if (rate > 0) {
-          const kb = rate / 1024;
-          parts.push(kb >= 1024 ? `${(kb / 1024).toFixed(1)} MB/s` : `${Math.max(1, Math.round(kb))} KB/s`);
-        }
-        if (record.total > 0) {
-          parts.push(`${Math.min(100, Math.round((record.received / record.total) * 100))}%`);
-        }
-        if (parts.length) {
-          text += ` ${parts.join(", ")}`;
+      if (stage === "downloading" && record && clipStatus) {
+        const extra = clipStatus.formatClipProgress({
+          active: true,
+          received: record.received,
+          total: record.total,
+          speed: record.speed,
+        });
+        if (extra) {
+          text += ` ${extra}`;
         }
       }
       return text;
@@ -273,10 +276,12 @@
       if (!downloadVideoEl) {
         return;
       }
-      const show = Boolean(detectedVideo && detectedVideo.downloadable);
-      const pageUrl = show ? detectedVideo.pageUrl || "" : "";
+      const show = Boolean((detectedVideo && detectedVideo.downloadable) || mp4Active);
+      const pageUrl = detectedVideo && detectedVideo.pageUrl ? detectedVideo.pageUrl : "";
       if (downloadVideoEl.dataset.page !== pageUrl) {
-        setDownloadStatus("", "");
+        if (!mp4Active) {
+          setDownloadStatus("", "");
+        }
         downloadVideoEl.dataset.page = pageUrl;
       }
       downloadVideoEl.hidden = !show;
@@ -284,9 +289,111 @@
       if (unsupported && show) {
         unsupported.hidden = true;
       }
-      if (downloadVideoTitleEl) {
-        downloadVideoTitleEl.textContent = show ? detectedVideo.title || "" : "";
+      if (downloadVideoTitleEl && (!show || (detectedVideo && detectedVideo.title))) {
+        downloadVideoTitleEl.textContent = show && detectedVideo ? detectedVideo.title || "" : "";
       }
+      void syncClipProgress();
+    }
+
+    /**
+     * @param {object | null | undefined} record
+     * @param {boolean} [fromSync]
+     */
+    function applyClipRecord(record, fromSync) {
+      if (!clipStatus || !record || typeof record !== "object") {
+        return;
+      }
+      if (record.active === true) {
+        const at = Number(record.at) || 0;
+        if (!at || Date.now() - at > 10 * 60 * 1000) {
+          return;
+        }
+        if (!fromSync && !clipWatch && !mp4Active) {
+          return;
+        }
+        mp4Active = true;
+        clipWatch = true;
+        clipSawActive = true;
+        if (btnVideoMp4) {
+          btnVideoMp4.disabled = true;
+        }
+        const text = clipStatus.formatClipProgress(record);
+        if (text) {
+          setDownloadStatus(text, "is-loading");
+        }
+        return;
+      }
+      if (record.done === true) {
+        const finishedAt = Number(record.at) || 0;
+        if (!finishedAt || Date.now() - finishedAt > 30 * 60 * 1000) {
+          return;
+        }
+        mp4Active = false;
+        clipWatch = false;
+        clipSawActive = false;
+        if (btnVideoMp4) {
+          btnVideoMp4.disabled = false;
+        }
+        setDownloadStatus(t("videoMp4Saved"), "ok");
+      }
+    }
+
+    let clipPrime = null;
+
+    function primeClip() {
+      if (!clipPrime) {
+        clipPrime = (async () => {
+          if (!chrome.storage || !chrome.storage.session) {
+            return;
+          }
+          try {
+            const stored = await chrome.storage.session.get(clipKey);
+            const record = stored[clipKey];
+            if (record && typeof record === "object") {
+              applyClipRecord(record, true);
+            }
+          } catch (err) {
+            console.info("[MindGraph] video mp4 progress", err && err.message);
+          }
+        })();
+      }
+      return clipPrime;
+    }
+
+    async function syncClipProgress() {
+      const view = clipView;
+      if (!chrome.storage || !chrome.storage.session) {
+        return;
+      }
+      let stored;
+      try {
+        stored = await chrome.storage.session.get(clipKey);
+      } catch (err) {
+        console.info("[MindGraph] video mp4 progress", err && err.message);
+        return;
+      }
+      if (view !== clipView) {
+        return;
+      }
+      const record = stored[clipKey];
+      if (record && typeof record === "object") {
+        applyClipRecord(record, true);
+      }
+    }
+
+    /**
+     * @param {string} text
+     * @param {"ok" | "err" | "is-loading" | ""} kind
+     */
+    function finishClipClick(text, kind) {
+      clipView += 1;
+      clipWatch = false;
+      mp4Active = false;
+      clipSawActive = false;
+      if (btnVideoMp4) {
+        btnVideoMp4.disabled = false;
+      }
+      setDownloadStatus(text, kind);
     }
 
     function stopVideoPoll() {
@@ -324,6 +431,7 @@
     }
 
     async function detectVideo() {
+      await primeClip();
       const record = await readVideo();
       if (record && record.active === true) {
         ensureVideoPoll();
@@ -384,6 +492,12 @@
           renderVideo(record && typeof record === "object" ? record : null);
           if (record && record.active === true) {
             ensureVideoPoll();
+          }
+        }
+        if (changes[clipKey]) {
+          const clip = changes[clipKey].newValue;
+          if (clip && typeof clip === "object") {
+            applyClipRecord(clip, false);
           }
         }
       });
@@ -448,19 +562,21 @@
       btnVideoMp4.addEventListener("click", () => {
         void (async () => {
           btnVideoMp4.disabled = true;
+          clipView += 1;
+          clipWatch = true;
+          clipSawActive = false;
+          mp4Active = true;
           setDownloadStatus(t("videoMp4Reading"), "is-loading");
           let tab;
           try {
             tab = await getActiveTab();
           } catch (err) {
             console.error("[MindGraph] video mp4 tab", err);
-            setDownloadStatus(t("errNoTab"), "err");
-            btnVideoMp4.disabled = false;
+            finishClipClick(t("errNoTab"), "err");
             return;
           }
           if (!tab || !tab.id) {
-            setDownloadStatus(t("errNoTab"), "err");
-            btnVideoMp4.disabled = false;
+            finishClipClick(t("errNoTab"), "err");
             return;
           }
           await global.MindGraphShared.pingServiceWorker();
@@ -472,18 +588,15 @@
             });
           } catch (err) {
             console.error("[MindGraph] video mp4", err);
-            setDownloadStatus(t("videoMp4Failed"), "err");
-            btnVideoMp4.disabled = false;
+            finishClipClick(t("videoMp4Failed"), "err");
             return;
           }
           if (!response || !response.ok) {
             const key = response && response.error ? response.error : "videoMp4Failed";
-            setDownloadStatus(t(key), "err");
-            btnVideoMp4.disabled = false;
+            finishClipClick(t(key), "err");
             return;
           }
-          setDownloadStatus(t("videoMp4Saved"), "ok");
-          btnVideoMp4.disabled = false;
+          finishClipClick(t("videoMp4Saved"), "ok");
         })();
       });
     }
@@ -576,6 +689,14 @@
       async captureIsActive() {
         const progress = await readProgress();
         return geometry.shouldFocusCaptureTab(progress, false);
+      },
+      async lessonIsActive() {
+        const record = await readVideo();
+        return Boolean(record && record.active === true);
+      },
+      async clipIsActive() {
+        await primeClip();
+        return mp4Active;
       },
     };
   }

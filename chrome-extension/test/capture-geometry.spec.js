@@ -119,6 +119,11 @@ describe("capture tab markup", () => {
     const importer = fs.readFileSync(path.join(extensionRoot, "capture/capture-import.js"), "utf8");
     const background = fs.readFileSync(path.join(extensionRoot, "background.js"), "utf8");
     expect(importer).toContain('files: ["capture/capture-geometry.js", "capture/element-picker.js"]');
+    expect(importer).toContain("loadInterfaceLanguage");
     expect(background).toContain('importScripts("capture/capture-bitmap.js")');
+    const picker = fs.readFileSync(path.join(extensionRoot, "capture/element-picker.js"), "utf8");
+    expect(picker).not.toContain("#1a73e8");
+    expect(picker).toContain("#0a0a0a");
+    expect(picker).toContain("#b91c1c");
   });
 });

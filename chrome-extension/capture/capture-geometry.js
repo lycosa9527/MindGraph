@@ -1,6 +1,6 @@
 /**
  * Pure helpers for the page-diagram clipper.
- * The blue box is viewport CSS pixels. The screenshot is device pixels.
+ * The outline is viewport CSS pixels. The screenshot is device pixels.
  */
 (function (global) {
   "use strict";

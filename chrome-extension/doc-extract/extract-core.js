@@ -20,6 +20,9 @@
    * @param {string} stage
    */
   function postExtractProgress(port, stage) {
+    if (stage && global.MindGraphPopupJob) {
+      global.MindGraphPopupJob.writeExtract({ active: true, stage, error: "", ok: false });
+    }
     if (!port) {
       return;
     }

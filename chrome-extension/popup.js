@@ -3,15 +3,40 @@
  * The Language setting also drives mind map generation language (via the service worker).
  */
 
-/* global MindGraphShared, MindGraphMindMate, MindGraphExtensionStorage, MindGraphExtensionLocales, MindGraphCapturePanel */
+/* global MindGraphShared, MindGraphMindMate, MindGraphExtensionStorage, MindGraphExtensionLocales, MindGraphCapturePanel, MindGraphPopupJob */
 
 const STAGE_I18N = {
   reading: "stageReadingPage",
+  downloading: "videoLessonDownloading",
+  extracting: "videoLessonExtracting",
+  uploading: "videoLessonUploading",
+  transcribing: "videoLessonTranscribing",
   sending: "stageSending",
   serverProcessing: "stageServerProcessing",
   receiving: "stageReceiving",
   saving: "stageSaving",
 };
+
+const VIDEO_STAGE_WIDTH_PCT = {
+  reading: 8,
+  downloading: 24,
+  extracting: 36,
+  uploading: 46,
+  transcribing: 62,
+  sending: 74,
+  serverProcessing: 86,
+  receiving: 94,
+  saving: 100,
+};
+
+const VIDEO_PROGRESS_STAGES = {
+  downloading: true,
+  extracting: true,
+  uploading: true,
+  transcribing: true,
+};
+
+let generateFromVideo = false;
 
 const EXTRACT_STAGE_I18N = {
   preparing: "extractStagePreparing",
@@ -59,8 +84,9 @@ function userFacingError(code) {
   if (!code) {
     return t("errExtractFailed");
   }
-  if (code.startsWith("err")) {
-    return t(code);
+  const text = t(code);
+  if (text && text !== code) {
+    return text;
   }
   return code;
 }
@@ -100,10 +126,34 @@ function notifyGenerateError(statusElement, messageKey) {
  * Progress bar + label; used by the SW progress port while generating.
  * @param {string} stage
  */
-function setProgressStage(stage) {
-  const key = STAGE_I18N[stage] || EXTRACT_STAGE_I18N[stage];
-  const pct = STAGE_WIDTH_PCT[stage] ?? EXTRACT_STAGE_WIDTH_PCT[stage];
+function setProgressStage(stage, extra) {
+  const fromVideo = (extra && extra.video === true) || VIDEO_PROGRESS_STAGES[stage] === true;
+  if (fromVideo) {
+    generateFromVideo = true;
+  }
+  const widths = generateFromVideo ? VIDEO_STAGE_WIDTH_PCT : STAGE_WIDTH_PCT;
+  let key = STAGE_I18N[stage] || EXTRACT_STAGE_I18N[stage];
+  if (stage === "reading" && extra && extra.video === true) {
+    key = "videoLessonReading";
+  }
+  const pct = widths[stage] ?? EXTRACT_STAGE_WIDTH_PCT[stage];
   applyProgressStage(document.getElementById("progress-stage"), document.getElementById("progress-fill"), key, pct);
+  if (stage !== "downloading" || !extra || !key) {
+    return;
+  }
+  const clip = globalThis.MindGraphVideoDownloadStatus;
+  const detail = clip
+    ? clip.formatClipProgress({
+        active: true,
+        received: extra.received,
+        total: extra.total,
+        speed: extra.speed,
+      })
+    : "";
+  const stageEl = document.getElementById("progress-stage");
+  if (detail && stageEl) {
+    stageEl.textContent = `${t(key)} ${detail}`;
+  }
 }
 
 /**
@@ -441,6 +491,8 @@ async function startPopup() {
   let mindmatePanel = null;
   /** @type {{ onTabShown?: () => void } | null} */
   let capturePanel = null;
+  /** @type {{ refresh: () => Promise<void>, includeVideo: () => boolean, setBusy: (busy: boolean) => void } | null} */
+  let generateVideo = null;
 
   function loadSettingsFields() {
     setStatus(settingsStatus, "", "");
@@ -502,6 +554,12 @@ async function startPopup() {
     tabSettings.setAttribute("aria-selected", tab === "settings" ? "true" : "false");
     if (tab === "generate") {
       await refreshLibraryLinkForActiveTab();
+      if (generateVideo) {
+        void generateVideo.refresh();
+      }
+    }
+    if (window.MindGraphPopupJob) {
+      void window.MindGraphPopupJob.saveTab(tab);
     }
     if (tab === "download") {
       await loadExtractPreview();
@@ -593,9 +651,38 @@ async function startPopup() {
     });
   }
 
+  const popupJobs = window.MindGraphPopupJob
+    ? window.MindGraphPopupJob.bindPopup({
+        t,
+        setStatus,
+        setProgressStage,
+        setDownloadExtractProgressStage,
+        setProgressVisible,
+        setDownloadProgressVisible,
+        setMainTabsDisabled,
+        showDiagram: showGeneratedDiagramLink,
+        userFacingError,
+      })
+    : null;
+
+  generateVideo = window.MindGraphGenerateVideo ? window.MindGraphGenerateVideo.init() : null;
+
   const openedForCapture = new URLSearchParams(window.location.search).get("capture") === "1";
-  if (capturePanel && (openedForCapture || (await capturePanel.captureIsActive()))) {
+  const captureOn = Boolean(capturePanel && (openedForCapture || (await capturePanel.captureIsActive())));
+  const lessonOn = Boolean(capturePanel && (await capturePanel.lessonIsActive()));
+  const clipOn = Boolean(capturePanel && (await capturePanel.clipIsActive()));
+  let jobSnap = null;
+  try {
+    jobSnap = await chrome.runtime.sendMessage({ type: "POPUP_JOB_SNAPSHOT" });
+  } catch (err) {
+    console.info("[MindGraph] popup job", err && err.message);
+  }
+  const generateOn = Boolean(jobSnap && jobSnap.ok === true && jobSnap.generate && jobSnap.generate.active === true);
+  const extractOn = Boolean(jobSnap && jobSnap.ok === true && jobSnap.extract && jobSnap.extract.active === true);
+  if (captureOn || lessonOn) {
     await switchMainTab("capture");
+  } else if (generateVideo) {
+    void generateVideo.refresh();
   }
 
   applyLocaleToDocument();
@@ -611,6 +698,9 @@ async function startPopup() {
    * @param {boolean} visible
    */
   function setProgressVisible(visible) {
+    if (!visible) {
+      generateFromVideo = false;
+    }
     if (!progressWrap) {
       return;
     }
@@ -872,6 +962,19 @@ async function startPopup() {
   const downloadProgressFill = document.getElementById("download-progress-fill");
   const downloadProgressStage = document.getElementById("download-progress-stage");
 
+  if (activeMainTab !== "capture") {
+    if (clipOn || extractOn) {
+      await switchMainTab("download");
+    } else if (generateOn) {
+      await switchMainTab("generate");
+    } else if (window.MindGraphPopupJob) {
+      await switchMainTab(await window.MindGraphPopupJob.readTab());
+    }
+  }
+  if (popupJobs) {
+    await popupJobs.paint();
+  }
+
   /** @type {Array<object>} */
   let previewSmartEduAssets = [];
 
@@ -954,6 +1057,9 @@ async function startPopup() {
   function scheduleExtractPreviewRefresh() {
     if (activeMainTab === "generate") {
       void refreshLibraryLinkForActiveTab();
+      if (generateVideo) {
+        void generateVideo.refresh();
+      }
     }
     if (activeMainTab !== "download") {
       return;
@@ -1226,6 +1332,7 @@ async function startPopup() {
         notifyGenerateError(statusEl, "errSettingsIncomplete");
         return;
       }
+      generateFromVideo = false;
       setProgressVisible(true);
       if (progressFill) {
         progressFill.style.width = "0%";
@@ -1234,7 +1341,13 @@ async function startPopup() {
       if (progressStage) {
         progressStage.textContent = t("statusWorking");
       }
-      btnGenerate.disabled = true;
+      const setGenerateBusy = (busy) => {
+        btnGenerate.disabled = busy;
+        if (generateVideo) {
+          generateVideo.setBusy(busy);
+        }
+      };
+      setGenerateBusy(true);
       setMainTabsDisabled(true);
 
       let port;
@@ -1263,7 +1376,7 @@ async function startPopup() {
           return;
         }
         if (msg.type === "progress" && typeof msg.stage === "string" && STAGE_I18N[msg.stage]) {
-          setProgressStage(msg.stage);
+          setProgressStage(msg.stage, msg);
         } else if (msg.type === "result") {
           completed = true;
           cleanup();
@@ -1282,7 +1395,7 @@ async function startPopup() {
             console.error("[MindGraph] generate failed", msg.error);
             setStatus(statusEl, userFacingError(msg.error), "err");
           }
-          btnGenerate.disabled = false;
+          setGenerateBusy(false);
           setMainTabsDisabled(false);
         }
       };
@@ -1301,7 +1414,7 @@ async function startPopup() {
             : t("errPortDisconnected"),
           "err",
         );
-        btnGenerate.disabled = false;
+        setGenerateBusy(false);
         setMainTabsDisabled(false);
       };
 
@@ -1312,21 +1425,24 @@ async function startPopup() {
         console.error("[MindGraph] tabs.query", e);
         setProgressVisible(false);
         setStatus(statusEl, e?.message || String(e), "err");
-        btnGenerate.disabled = false;
+        setGenerateBusy(false);
         setMainTabsDisabled(false);
         return;
       }
       if (!tab?.id) {
         setProgressVisible(false);
         setStatus(statusEl, t("errNoTab"), "err");
-        btnGenerate.disabled = false;
+        setGenerateBusy(false);
         setMainTabsDisabled(false);
         return;
       }
 
       await MindGraphShared.pingServiceWorker();
 
-      const connectName = `${MindGraphShared.MINDMAP_GENERATE_PORT}-${tab.id}`;
+      const connectName = MindGraphShared.mindmapGeneratePortName(
+        tab.id,
+        Boolean(generateVideo && generateVideo.includeVideo()),
+      );
       try {
         port = chrome.runtime.connect({ name: connectName });
       } catch (e) {
@@ -1336,7 +1452,7 @@ async function startPopup() {
           e?.message ? `${t("errPortDisconnected")} (${e.message})` : t("errPortDisconnected"),
           "err",
         );
-        btnGenerate.disabled = false;
+        setGenerateBusy(false);
         setMainTabsDisabled(false);
         return;
       }

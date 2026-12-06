@@ -348,6 +348,51 @@ describe("platform films", () => {
       performance: { getEntriesByType() { return []; } },
     })).toContain("itag=140");
   });
+
+  it("reads the soundtrack field each Chinese player actually publishes", () => {
+    const haokan = media.collectLessonTarget({
+      location: { hostname: "haokan.baidu.com", href: "https://haokan.baidu.com/v?vid=1" },
+      __PRELOADED_STATE__: {
+        curVideoMeta: {
+          html5_playurl: "https://baijiahao.baidu.com/s?id=1",
+          playurl: "https://vdept3.bdstatic.com/clip.mp4?auth_key=1",
+        },
+      },
+    });
+    expect(haokan).toBe("https://vdept3.bdstatic.com/clip.mp4?auth_key=1");
+    const acfun = media.collectLessonTarget({
+      location: { hostname: "www.acfun.cn", href: "https://www.acfun.cn/v/ac1" },
+      videoInfo: {
+        currentVideoInfo: {
+          ksPlayJson: JSON.stringify({
+            adaptationSet: [{ representation: [{ url: "https://tx-safety-video.acfun.cn/film.m3u8?pkey=1" }] }],
+          }),
+        },
+      },
+    });
+    expect(acfun).toBe("https://tx-safety-video.acfun.cn/film.m3u8?pkey=1");
+    const qq = media.collectLessonTarget({
+      location: { hostname: "v.qq.com", href: "https://v.qq.com/x/page/abc.html" },
+      __VINFO_DATA__: { playInfo: { url: "https://video.qq.com/clip.mp4" } },
+    });
+    expect(qq).toBe("https://video.qq.com/clip.mp4");
+    const mango = media.collectSaveTarget({
+      location: { hostname: "www.mgtv.com", href: "https://www.mgtv.com/b/1/2.html" },
+      VIDEOINFO: { stream: { url: "https://cdn.mgtv.com/clip.m3u8" } },
+    });
+    expect(mango.saveKind).toBe("hls");
+    expect(mango.saveVideoUrl).toBe("https://cdn.mgtv.com/clip.m3u8");
+    const kuaishou = media.collectLessonTarget({
+      location: { hostname: "www.kuaishou.com", href: "https://www.kuaishou.com/short-video/abc" },
+      __APOLLO_STATE__: { photo: { playurl: "https://v.kuaishou.com/clip.mp4" } },
+    });
+    expect(kuaishou).toBe("https://v.kuaishou.com/clip.mp4");
+    const iqiyi = media.collectLessonTarget({
+      location: { hostname: "www.iqiyi.com", href: "https://www.iqiyi.com/v_1.html" },
+      QiyiPlayerProphetData: { video: { url: "https://cache.video.iqiyi.com/clip.mp4" } },
+    });
+    expect(iqiyi).toBe("https://cache.video.iqiyi.com/clip.mp4");
+  });
 });
 
 describe("h264 and av1 on any page", () => {

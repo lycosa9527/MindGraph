@@ -177,9 +177,11 @@
   /**
    * @param {string} url
    * @param {{ used: number }} budget
+   * @param {{ onBytes?: (count: number, received: number, declared: number) => void }} [hooks]
    * @returns {Promise<Uint8Array>}
    */
-  async function fetchBounded(url, budget) {
+  async function fetchBounded(url, budget, hooks) {
+    const note = hooks || {};
     const res = await fetch(url, { method: "GET", cache: "no-store" });
     if (!res.ok || !res.body) {
       if (res.status === 401 || res.status === 403) {
@@ -188,7 +190,8 @@
       throw new Error(`SmartEdu download HTTP ${res.status}`);
     }
     const declared = Number(res.headers.get("content-length") || "0");
-    if (Number.isFinite(declared) && declared > 0 && budget.used + declared > MAX_VIDEO_BYTES) {
+    const known = Number.isFinite(declared) && declared > 0 ? declared : 0;
+    if (known && budget.used + known > MAX_VIDEO_BYTES) {
       await res.body.cancel();
       throw new Error("SMARTEDU_VIDEO_TOO_LARGE");
     }
@@ -206,6 +209,9 @@
         throw new Error("SMARTEDU_VIDEO_TOO_LARGE");
       }
       chunks.push(step.value);
+      if (typeof note.onBytes === "function") {
+        note.onBytes(step.value.byteLength, total, known);
+      }
     }
     budget.used += total;
     const out = new Uint8Array(total);
@@ -218,11 +224,37 @@
   }
 
   /**
+   * @param {string[]} urls
+   * @param {{ used: number }} budget
+   * @param {(event: { bytes: number, received: number, declared: number, done: number, count: number }) => void} [onPiece]
+   * @returns {Promise<Uint8Array[]>}
+   */
+  async function fetchPieces(urls, budget, onPiece) {
+    const count = urls.length;
+    const parts = [];
+    for (let done = 0; done < urls.length; done += 1) {
+      const part = await fetchBounded(urls[done], budget, {
+        onBytes(countBytes, received, declared) {
+          if (typeof onPiece === "function") {
+            onPiece({ bytes: countBytes, received, declared, done, count });
+          }
+        },
+      });
+      parts.push(part);
+      if (typeof onPiece === "function") {
+        onPiece({ bytes: 0, received: 0, declared: 0, done: done + 1, count });
+      }
+    }
+    return parts;
+  }
+
+  /**
    * @param {string} playlistUrl
    * @param {string | null | undefined} accessToken
+   * @param {(event: { bytes: number, received: number, declared: number, done: number, count: number }) => void} [onPiece]
    * @returns {Promise<Blob>}
    */
-  async function downloadHlsAsMp4(playlistUrl, accessToken) {
+  async function downloadHlsAsMp4(playlistUrl, accessToken, onPiece) {
     const budget = { used: 0 };
     const signed = (url) => MindGraphDocExtract.appendAccessTokenQuery(url, accessToken);
     const playlistBytes = await withLessonReferer([hostOf(playlistUrl)], () =>
@@ -248,17 +280,15 @@
     if (parsed.kind !== "ts" && parsed.kind !== "fmp4") {
       throw new Error("SMARTEDU_VIDEO_UNREADABLE");
     }
-    const hosts = [hostOf(mediaUrl), hostOf(parsed.mapUrl), hostOf(parsed.segments[0] || "")];
-    const chunks = await withLessonReferer(hosts, async () => {
-      const parts = [];
-      if (parsed.mapUrl) {
-        parts.push(await fetchBounded(signed(parsed.mapUrl), budget));
-      }
-      for (let index = 0; index < parsed.segments.length; index += 1) {
-        parts.push(await fetchBounded(signed(parsed.segments[index]), budget));
-      }
-      return parts;
+    const urls = [];
+    if (parsed.mapUrl) {
+      urls.push(signed(parsed.mapUrl));
+    }
+    parsed.segments.forEach((segment) => {
+      urls.push(signed(segment));
     });
+    const hosts = [hostOf(mediaUrl), hostOf(parsed.mapUrl), hostOf(parsed.segments[0] || "")];
+    const chunks = await withLessonReferer(hosts, () => fetchPieces(urls, budget, onPiece));
     if (parsed.kind === "fmp4") {
       return new Blob(chunks, { type: "video/mp4" });
     }

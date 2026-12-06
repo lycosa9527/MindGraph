@@ -48,6 +48,10 @@
     if (await popupIsOpen()) {
       return;
     }
+    const locales = global.MindGraphExtensionLocales;
+    if (locales && typeof locales.ensureLoaded === "function") {
+      await locales.ensureLoaded();
+    }
     const key = becameSaved ? "videoLessonSaved" : after.error || "videoLessonFailed";
     const message = extMsg(key);
     if (!message || message === key || typeof chrome === "undefined" || !chrome.notifications) {

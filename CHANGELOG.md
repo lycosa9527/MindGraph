@@ -5,6 +5,33 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.248] - 2026-12-06
+
+> **Chrome extension 0.4.34 turns a page video or a newspaper clipping into a mind map, and a long page is no longer cut at 32,000 characters.**
+
+### Added
+
+- **Video mind map** — On a page with a soundtrack, the Mind map tab shows a checkbox. It starts unticked. Ticking it downloads the audio, transcribes it, and builds the map from that transcript the same way as a document. The transcript is stored as markdown. Unticked Generate still reads the page. The context menu and the keyboard shortcut stay on the page text.
+- **Text clipping** — Capture still imports a thinking map or mind map as that diagram. A picture with words, such as a newspaper clipping, is read and turned into a mind map. A picture with no words says so.
+
+### Changed
+
+- **Page extract** — A web page, pasted text, an uploaded document, and text read from an image keep up to 900,000 characters, the same ceiling as document generation.
+- **Download tab** — The lead includes video. The capture bar, the result toast, and the system notification use the language chosen in the extension, and the bar uses the extension’s black and red.
+- **Extension 0.4.34** — [`chrome-extension/manifest.json`](chrome-extension/manifest.json) and [`chrome-extension/VERSION`](chrome-extension/VERSION).
+
+### Fixed
+
+- **Chinese players** — The soundtrack reader uses the address Haokan, AcFun, Tencent, Mango, iQiyi, Kuaishou, and Xigua publish.
+- **Vision miss** — A failed diagram read still tries the words in the picture, unless the vision key itself is missing.
+
+### Tests
+
+- [`tests/test_extension_video_lesson.py`](tests/test_extension_video_lesson.py) and [`tests/test_chrome_doc_summary_persist.py`](tests/test_chrome_doc_summary_persist.py) cover a video transcript stored as a document.
+- [`tests/test_extension_diagram_import.py`](tests/test_extension_diagram_import.py) covers a clipping read as text, a picture with no words, and a missing vision key.
+- [`tests/test_canvas_document_mindmap_request.py`](tests/test_canvas_document_mindmap_request.py) covers a page longer than the old 32,000-character cut.
+- [`chrome-extension/test/video-mindmap.spec.js`](chrome-extension/test/video-mindmap.spec.js), [`chrome-extension/test/video-platforms.spec.js`](chrome-extension/test/video-platforms.spec.js), and [`chrome-extension/test/capture-geometry.spec.js`](chrome-extension/test/capture-geometry.spec.js) cover the checkbox, the player addresses, and the capture bar.
+
 ## [5.180.247] - 2026-12-06
 
 > **A seminar file whose preview name does not fit is removed from the server instead of being sent to cloud storage.**

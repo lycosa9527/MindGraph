@@ -110,6 +110,14 @@ def _known_job_id(job_id: str) -> None:
         raise HTTPException(status_code=404, detail="job_not_found")
 
 
+def _accepted_purpose(raw: str) -> str:
+    """Lesson export writes a document. A mind map only needs the transcript."""
+    value = (raw or "").strip().lower()
+    if value in {"lesson", "transcript"}:
+        return value
+    raise HTTPException(status_code=400, detail="invalid_purpose")
+
+
 @router.post("/extension/video_teaching_design", status_code=202)
 async def extension_video_teaching_design(
     request: Request,
@@ -117,6 +125,7 @@ async def extension_video_teaching_design(
     file: UploadFile = File(...),
     language: str = Form("zh"),
     page_title: str = Form(""),
+    purpose: str = Form("lesson"),
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_async_db),
 ) -> dict[str, str]:
@@ -129,6 +138,7 @@ async def extension_video_teaching_design(
         max_requests=4,
         window_seconds=600,
     )
+    accepted_purpose = _accepted_purpose(purpose)
     try:
         raw = await _read_limited(file)
     except VideoLessonError as exc:
@@ -143,6 +153,7 @@ async def extension_video_teaching_design(
             title=(page_title or "").strip()[:200],
             teacher_name=_teacher_name(current_user),
             language=(language or "zh").strip()[:16],
+            purpose=accepted_purpose,
         )
     except VideoLessonError as exc:
         _raise_lesson(exc)

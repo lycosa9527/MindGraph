@@ -130,44 +130,45 @@
    * @returns {string}
    */
   function itemUrl(item) {
-    const keys = ["baseUrl", "base_url", "masterUrl", "master_url", "playAddr", "play_addr", "url", "src"];
-    for (let index = 0; index < keys.length; index += 1) {
-      const direct = httpMediaUrl(item[keys[index]]);
+    const keys = [
+      "baseUrl", "base_url", "masterUrl", "master_url", "playAddr", "play_addr",
+      "url", "src", "playurl", "playUrl", "play_url",
+    ];
+    const found = [];
+    /**
+     * @param {unknown} value
+     */
+    function consider(value) {
+      const direct = httpMediaUrl(value);
       if (direct) {
-        return direct;
+        found.push(direct);
+        return;
       }
-      const list = item[keys[index]];
-      if (Array.isArray(list)) {
-        for (let inner = 0; inner < list.length; inner += 1) {
-          const nested = httpMediaUrl(list[inner])
-            || (list[inner] && (httpMediaUrl(list[inner].url) || httpMediaUrl(list[inner].src)));
+      if (Array.isArray(value)) {
+        value.forEach((entry) => {
+          const nested = httpMediaUrl(entry)
+            || (entry && (httpMediaUrl(entry.url) || httpMediaUrl(entry.src) || httpMediaUrl(entry.playurl)));
           if (nested) {
-            return nested;
+            found.push(nested);
           }
-        }
+        });
+        return;
       }
-      if (list && typeof list === "object") {
-        const urlList = list.url_list || list.urlList;
+      if (value && typeof value === "object") {
+        const urlList = value.url_list || value.urlList;
         if (Array.isArray(urlList)) {
-          for (let inner = 0; inner < urlList.length; inner += 1) {
-            const nested = httpMediaUrl(urlList[inner]);
+          urlList.forEach((entry) => {
+            const nested = httpMediaUrl(entry);
             if (nested) {
-              return nested;
+              found.push(nested);
             }
-          }
+          });
         }
       }
     }
-    const backup = item.backupUrl || item.backup_url || item.backupUrls || item.backup_urls;
-    if (Array.isArray(backup)) {
-      for (let index = 0; index < backup.length; index += 1) {
-        const url = httpMediaUrl(backup[index]);
-        if (url) {
-          return url;
-        }
-      }
-    }
-    return httpMediaUrl(backup);
+    keys.forEach((key) => consider(item[key]));
+    consider(item.backupUrl || item.backup_url || item.backupUrls || item.backup_urls);
+    return found.find((url) => isMediaUrl(url)) || found[0] || "";
   }
 
   /**
@@ -230,6 +231,7 @@
     const found = [];
     const stack = [root];
     const seen = new Set();
+    const parsedJson = { n: 0 };
     let visits = 0;
     while (stack.length && visits < visitLimit) {
       const node = stack.pop();
@@ -250,6 +252,19 @@
         const value = values[index];
         if (value && typeof value === "object") {
           stack.push(value);
+        } else if (typeof value === "string" && parsedJson.n < 8 && value.length > 1 && value.length < 400000) {
+          const head = value[0];
+          if ((head === "{" || head === "[") && /m3u8|\.mp4|\.m4s|playurl/i.test(value)) {
+            try {
+              const parsed = JSON.parse(value);
+              parsedJson.n += 1;
+              if (parsed && typeof parsed === "object") {
+                stack.push(parsed);
+              }
+            } catch {
+              /* player config was not JSON */
+            }
+          }
         }
       }
     }
@@ -454,13 +469,71 @@
     }
   }
 
-  function collectLessonTarget(page) {
-    let host = "";
+  /**
+   * @param {Window | null} page
+   * @returns {string}
+   */
+  function pageHost(page) {
     try {
-      host = typeof location !== "undefined" && location.hostname ? location.hostname : "";
+      if (page && page.location && page.location.hostname) {
+        return String(page.location.hostname);
+      }
     } catch {
-      host = "";
+      /* location getter threw */
     }
+    try {
+      return typeof location !== "undefined" && location.hostname ? String(location.hostname) : "";
+    } catch {
+      return "";
+    }
+  }
+
+  /**
+   * Globals each player actually publishes. A missing name means the soundtrack
+   * is on the page and the reader never sees it.
+   * @param {string} host
+   * @returns {string[]}
+   */
+  function stateKeys(host) {
+    const name = String(host || "");
+    if (name.includes("weixin.qq.com")) {
+      return ["cgiDataNew", "cgiData", "videoPageInfos", "__QMTPL_SSR_DATA__"];
+    }
+    if (name.includes("v.qq.com")) {
+      return ["__VINFO_DATA__", "VIDEO_INFO", "COVER_INFO", "__PINIA__"];
+    }
+    if (name.includes("youku.com")) {
+      return ["__INITIAL_DATA__"];
+    }
+    if (name.includes("iqiyi.com")) {
+      return ["QiyiPlayerProphetData", "__PAGE_DATA__", "playbackPageStageStatus"];
+    }
+    if (name.includes("douyin.com") || name.includes("iesdouyin.com")) {
+      return ["RENDER_DATA", "_ROUTER_DATA"];
+    }
+    if (name.includes("weibo.com")) {
+      return ["$render_data"];
+    }
+    if (name.includes("acfun.cn")) {
+      return ["videoInfo", "videoResource", "pageInfo"];
+    }
+    if (name.includes("haokan.baidu.com")) {
+      return ["__PRELOADED_STATE__"];
+    }
+    if (name.includes("mgtv.com")) {
+      return ["VIDEOINFO", "__NUXT__", "__INITIAL_STATE__"];
+    }
+    if (name.includes("kuaishou.com")) {
+      return ["__APOLLO_STATE__", "__INITIAL_STATE__", "INIT_STATE"];
+    }
+    if (name.includes("ixigua.com")) {
+      return ["RENDER_DATA", "__INITIAL_STATE__", "__PRELOADED_STATE__"];
+    }
+    return ["__INITIAL_STATE__", "__PRELOADED_STATE__", "INIT_STATE"];
+  }
+
+  function collectLessonTarget(page) {
+    const host = pageHost(page);
     const win = page || (typeof window === "undefined" ? null : window);
     if (!win) {
       return "";
@@ -483,19 +556,7 @@
         return "";
       }
     }
-    const keys = host.includes("weixin.qq.com")
-      ? ["cgiDataNew", "cgiData", "videoPageInfos", "__QMTPL_SSR_DATA__"]
-      : host.includes("v.qq.com")
-        ? ["VIDEO_INFO", "COVER_INFO", "__PINIA__"]
-        : host.includes("youku.com")
-          ? ["__INITIAL_DATA__"]
-          : host.includes("iqiyi.com")
-            ? ["__PAGE_DATA__"]
-            : host.includes("douyin.com") || host.includes("iesdouyin.com")
-              ? ["RENDER_DATA", "_ROUTER_DATA"]
-              : host.includes("weibo.com")
-                ? ["$render_data"]
-                : ["__INITIAL_STATE__", "__PRELOADED_STATE__", "INIT_STATE"];
+    const keys = stateKeys(host);
     const roots = [];
     keys.forEach((key) => {
       try {
@@ -514,12 +575,7 @@
 
   function collectSaveTarget(page) {
     const empty = { saveKind: "", saveVideoUrl: "", saveAudioUrl: "" };
-    let host = "";
-    try {
-      host = typeof location !== "undefined" && location.hostname ? location.hostname : "";
-    } catch {
-      host = "";
-    }
+    const host = pageHost(page);
     const win = page || (typeof window === "undefined" ? null : window);
     const platformSave = fromPlatforms(win, "collectSave");
     if (platformSave && platformSave.saveVideoUrl) {
@@ -548,20 +604,9 @@
       } catch {
         url = "";
       }
-    } else if (host.includes("weixin.qq.com")) {
-      url = pickWindowKeys(win, ["cgiDataNew", "cgiData", "videoPageInfos", "__QMTPL_SSR_DATA__"]) || pickDomFilm();
-    } else if (host.includes("v.qq.com")) {
-      url = pickWindowKeys(win, ["VIDEO_INFO", "COVER_INFO", "__PINIA__"]);
-    } else if (host.includes("youku.com")) {
-      url = pickWindowKeys(win, ["__INITIAL_DATA__"]);
-    } else if (host.includes("iqiyi.com")) {
-      url = pickWindowKeys(win, ["__PAGE_DATA__"]);
-    } else if (host.includes("douyin.com") || host.includes("iesdouyin.com")) {
-      url = pickWindowKeys(win, ["RENDER_DATA", "_ROUTER_DATA"]);
-    } else if (host.includes("weibo.com")) {
-      url = pickWindowKeys(win, ["$render_data"]);
-    } else if (host.includes("acfun.cn") || host.includes("haokan.baidu.com") || host.includes("mgtv.com") || host.includes("ixigua.com") || host.includes("kuaishou.com")) {
-      url = pickWindowKeys(win, ["__INITIAL_STATE__", "__PRELOADED_STATE__", "INIT_STATE"]);
+    }
+    if (!url) {
+      url = pickWindowKeys(win, stateKeys(host));
     }
     if (!url) {
       const dom = pickDomFilm();

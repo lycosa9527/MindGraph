@@ -5,7 +5,8 @@
 (function (global) {
   "use strict";
 
-  const MAX_PAGE_CHARS = 32000;
+  // Same ceiling as DOC_SUMMARY_MAX_INPUT_CHARS. Express accepts 1M input tokens.
+  const MAX_PAGE_CHARS = 900000;
   /** MindMate page capture default when caller omits max length. */
   const DEFAULT_MINDMATE_CAPTURE_CHARS = 8000;
   /** Max composed user message length sent to MindMate (Dify). */
@@ -410,6 +411,43 @@
     return base;
   }
 
+  /**
+   * Popup connects with the tab id in the port name so generation starts
+   * before the first message. `-video` means the user ticked the video box.
+   * @param {number} tabId
+   * @param {boolean} includeVideo
+   * @returns {string}
+   */
+  function mindmapGeneratePortName(tabId, includeVideo) {
+    const name = `${MINDMAP_GENERATE_PORT}-${tabId}`;
+    return includeVideo ? `${name}-video` : name;
+  }
+
+  /**
+   * @param {string} portName
+   * @returns {{ tabId: number, includeVideo: boolean } | null}
+   */
+  function parseMindmapGeneratePort(portName) {
+    const prefix = `${MINDMAP_GENERATE_PORT}-`;
+    if (typeof portName !== "string" || !portName.startsWith(prefix)) {
+      return null;
+    }
+    let rest = portName.slice(prefix.length);
+    let includeVideo = false;
+    if (rest.endsWith("-video")) {
+      includeVideo = true;
+      rest = rest.slice(0, -"-video".length);
+    }
+    if (!/^\d+$/.test(rest)) {
+      return null;
+    }
+    const tabId = parseInt(rest, 10);
+    if (tabId < 1) {
+      return null;
+    }
+    return { tabId, includeVideo };
+  }
+
   function buildPngRequestBody(payload, sizeOpts) {
     const body = {
       page_content: payload.page_content,
@@ -418,6 +456,9 @@
       page_url: payload.page_url || null,
       language: payload.language || "zh",
     };
+    if (payload.source_kind === "video") {
+      body.source_kind = "video";
+    }
     if (!sizeOpts) {
       return body;
     }
@@ -481,6 +522,8 @@
     parseErrorDetailFromResponse,
     isRestrictedTabUrl,
     isBrowserPdfTabUrl,
+    mindmapGeneratePortName,
+    parseMindmapGeneratePort,
     buildPngRequestBody,
     newRequestId,
     pingServiceWorker,

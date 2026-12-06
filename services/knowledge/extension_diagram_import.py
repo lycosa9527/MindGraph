@@ -1,7 +1,8 @@
 """Save a clipped page image as a library diagram.
 
-Uses the same vision diagram reader as the canvas Image / hand-drawn import,
-then creates a new library row.
+A thinking map or mind map keeps the structure the vision reader rebuilt.
+Any other picture is read as text and turned into a mind map, the same way
+a newspaper clipping would be.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
@@ -10,11 +11,17 @@ Proprietary License
 
 from __future__ import annotations
 
+import asyncio
 import logging
+import tempfile
 from dataclasses import dataclass
-from typing import Optional
+from pathlib import Path
+from typing import Any, Optional
 
+from agents.mind_maps.web_content_mind_map_agent import WebContentMindMapAgent
 from services.diagram.generation_library_save import SAVE_LIMIT_REACHED, try_save_diagram_to_library
+from services.knowledge.doc_summary_limits import DOC_SUMMARY_MAX_INPUT_CHARS
+from services.knowledge.document_ocr import ocr_image_file
 from services.knowledge.vision_diagram import detect_and_rebuild_diagram_from_image
 from services.knowledge.vision_mindmap import VISION_MINDMAP_CALL_ERRORS
 from services.monitoring.module_activity import schedule_module_activity
@@ -75,6 +82,24 @@ def _library_diagram_type(diagram_type: str) -> str:
     return _LIBRARY_DIAGRAM_TYPE.get(diagram_type, diagram_type)
 
 
+def _read_clip_text(image_bytes: bytes, mime_type: str) -> str:
+    """OCR a clipped picture. Empty when neither reader finds words."""
+    resolved_mime = mime_type if mime_type in _ALLOWED_IMAGE_TYPES else "image/jpeg"
+    extension = {"image/png": ".png", "image/webp": ".webp"}.get(resolved_mime, ".jpg")
+    temp_path: Optional[Path] = None
+    try:
+        with tempfile.NamedTemporaryFile(delete=False, suffix=extension) as handle:
+            handle.write(image_bytes)
+            temp_path = Path(handle.name)
+        return ocr_image_file(str(temp_path), resolved_mime).strip()
+    except (OSError, ValueError) as exc:
+        logger.info("[ExtensionCapture] clip has no readable text: %s", exc)
+        return ""
+    finally:
+        if temp_path is not None and temp_path.exists():
+            temp_path.unlink(missing_ok=True)
+
+
 def _vision_failure_code(exc: Exception) -> str:
     """Separate a missing DashScope key from a transient vision failure."""
     text = str(exc)
@@ -91,6 +116,7 @@ async def import_captured_diagram(request: CapturedDiagramRequest) -> dict[str, 
         raise CapturedDiagramImportError("unsupported_image")
 
     language = (request.language or "zh").strip()[:16] or "zh"
+    vision = None
     try:
         vision = await detect_and_rebuild_diagram_from_image(
             request.image_bytes,
@@ -98,32 +124,103 @@ async def import_captured_diagram(request: CapturedDiagramRequest) -> dict[str, 
             language=language,
         )
     except ValueError as exc:
+        if _vision_failure_code(exc) == "vision_unauthorized":
+            logger.warning(
+                "[ExtensionCapture] vision config failed user=%s: %s",
+                request.user_id,
+                exc,
+            )
+            raise CapturedDiagramImportError("vision_unauthorized") from exc
         logger.warning(
-            "[ExtensionCapture] vision config failed user=%s: %s",
+            "[ExtensionCapture] vision config failed user=%s, reading the clip as text: %s",
             request.user_id,
             exc,
         )
-        raise CapturedDiagramImportError(_vision_failure_code(exc)) from exc
     except VISION_MINDMAP_CALL_ERRORS as exc:
         logger.warning(
-            "[ExtensionCapture] vision failed user=%s: %s",
+            "[ExtensionCapture] vision failed user=%s, reading the clip as text: %s",
             request.user_id,
             exc,
         )
-        raise CapturedDiagramImportError("vision_failed") from exc
 
-    spec = vision.spec
-    if not vision.recognized or spec is None or not vision.diagram_type:
+    if vision is not None and vision.recognized and vision.spec is not None and vision.diagram_type:
+        title = (vision.topic or request.page_title or "Diagram").strip()[:200] or "Diagram"
+        return await _save_captured_diagram(
+            request,
+            title=title,
+            diagram_type=_library_diagram_type(vision.diagram_type),
+            spec=vision.spec,
+            language=language,
+            topic=vision.topic or title,
+            source="diagram",
+        )
+
+    if vision is not None:
         logger.info(
-            "[ExtensionCapture] not a diagram user=%s confidence=%s reason=%s",
+            "[ExtensionCapture] reading clip as text user=%s confidence=%s reason=%s",
             request.user_id,
             vision.confidence,
             vision.reason,
         )
+    return await _import_clip_as_text(request, language)
+
+
+async def _import_clip_as_text(request: CapturedDiagramRequest, language: str) -> dict[str, object]:
+    """OCR a picture that is not a diagram, then build a mind map from the words."""
+    text = await asyncio.to_thread(_read_clip_text, request.image_bytes, request.mime_type)
+    clipped = text[:DOC_SUMMARY_MAX_INPUT_CHARS].strip()
+    if not clipped:
         raise CapturedDiagramImportError("not_a_diagram")
 
-    title = (vision.topic or request.page_title or "Diagram").strip()[:200] or "Diagram"
-    diagram_type = _library_diagram_type(vision.diagram_type)
+    agent = WebContentMindMapAgent(model="express")
+    result = await agent.generate_from_page_content(
+        page_content=clipped,
+        language=language,
+        content_format="text/plain",
+        page_title=request.page_title or None,
+        page_url=request.page_url or None,
+        user_id=request.user_id,
+        organization_id=request.organization_id,
+        request_type="diagram_generation",
+        endpoint_path="/api/extension/import_captured_diagram",
+        http_request_id=request.http_request_id,
+        source_kind="document",
+    )
+    raw_spec = result.get("spec") if isinstance(result, dict) else None
+    if not isinstance(result, dict) or result.get("success") is not True or not isinstance(raw_spec, dict):
+        logger.warning(
+            "[ExtensionCapture] text mind map failed user=%s",
+            request.user_id,
+        )
+        raise CapturedDiagramImportError("vision_failed")
+
+    spec: dict[str, Any] = raw_spec
+    raw_topic = spec.get("topic")
+    topic = raw_topic if isinstance(raw_topic, str) else ""
+    heading = " ".join(clipped.split())[:40]
+    title = (topic or request.page_title or heading or "Picture").strip()[:200] or "Picture"
+    return await _save_captured_diagram(
+        request,
+        title=title,
+        diagram_type="mind_map",
+        spec=spec,
+        language=language,
+        topic=topic or title,
+        source="ocr",
+    )
+
+
+async def _save_captured_diagram(
+    request: CapturedDiagramRequest,
+    *,
+    title: str,
+    diagram_type: str,
+    spec: dict[str, Any],
+    language: str,
+    topic: str,
+    source: str,
+) -> dict[str, object]:
+    """Store one rebuilt or generated diagram and record the activity."""
     diagram_id = await try_save_diagram_to_library(
         request.user_id,
         title=title,
@@ -146,7 +243,7 @@ async def import_captured_diagram(request: CapturedDiagramRequest) -> dict[str, 
         module="canvas",
         redis_activity_type="diagram_generation",
         details={"endpoint": "extension_import_captured_diagram", "diagram_type": diagram_type},
-        detail=f"extension_capture {title}",
+        detail=f"extension_capture {source} {title}",
         usage_source="mindgraph",
         usage_action="diagram_generate",
         title=title,
@@ -158,6 +255,7 @@ async def import_captured_diagram(request: CapturedDiagramRequest) -> dict[str, 
         "success": True,
         "diagram_id": diagram_id,
         "diagram_type": diagram_type,
-        "topic": vision.topic or title,
+        "topic": topic,
         "title": title,
+        "source": source,
     }

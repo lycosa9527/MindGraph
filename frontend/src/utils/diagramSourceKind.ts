@@ -17,7 +17,7 @@ type PackageDetailPayload = {
   documents?: SourceKindDocument[]
 }
 
-const DOC_INGEST_SOURCES = new Set(['upload', 'paste', 'file', 'document'])
+const DOC_INGEST_SOURCES = new Set(['upload', 'paste', 'file', 'document', 'video'])
 
 export function diagramSourceKindFromIngest(
   ingest: string | null | undefined

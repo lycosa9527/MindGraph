@@ -283,13 +283,17 @@
    * @param {string} title
    * @param {string} language
    * @param {object} settings
+   * @param {"transcript" | undefined} [purpose]
    * @returns {Promise<{ ok: boolean, error?: string, jobId?: string }>}
    */
-  async function uploadAudio(blob, title, language, settings) {
+  async function uploadAudio(blob, title, language, settings, purpose) {
     const form = new FormData();
     form.append("file", blob, "lesson-audio.bin");
     form.append("language", language || "zh");
     form.append("page_title", title.slice(0, 200));
+    if (purpose === "transcript") {
+      form.append("purpose", "transcript");
+    }
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), global.MindGraphShared.FETCH_TIMEOUT_MS);
     try {
@@ -602,6 +606,7 @@
             ok: true,
             found: Boolean(probed && probed.found),
             downloadable: Boolean(probed && probed.downloadable),
+            transcribable: Boolean(probed && probed.audioUrl),
             title: probed && probed.title ? probed.title : "",
             pageUrl: probed && probed.pageUrl ? probed.pageUrl : "",
           });
@@ -635,6 +640,9 @@
 
   MindGraphVideoLesson.STORAGE_KEY = STORAGE_KEY;
   MindGraphVideoLesson.probeTab = probeTab;
+  MindGraphVideoLesson.loadSettings = loadSettings;
+  MindGraphVideoLesson.promptLanguage = promptLanguage;
+  MindGraphVideoLesson.uploadAudio = uploadAudio;
   MindGraphVideoLesson.handleRuntimeMessage = handleRuntimeMessage;
   MindGraphVideoLesson.errorKeyForVideo = errorKeyForVideo;
   global.MindGraphVideoLesson = MindGraphVideoLesson;

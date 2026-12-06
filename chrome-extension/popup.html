@@ -72,6 +72,13 @@
       </header>
       <div class="actions">
         <button type="button" id="btn-generate" class="btn btn-primary" data-i18n="btnGenerate"></button>
+        <label id="generate-video" class="field-row-checkbox generate-video" for="generate-include-video" hidden>
+          <input type="checkbox" id="generate-include-video" />
+          <span class="field-row-label">
+            <span data-i18n="generateIncludeVideo"></span>
+            <span id="generate-video-title" class="generate-video-title"></span>
+          </span>
+        </label>
       </div>
       <div class="main-status-area">
         <div id="progress-wrap" class="progress-wrap" hidden>
@@ -335,7 +342,10 @@
     <script src="mindmate-session.js"></script>
     <script src="mindmate-panel.js"></script>
     <script src="capture/capture-geometry.js"></script>
+    <script src="capture/video-download-status.js"></script>
     <script src="capture-panel.js"></script>
+    <script src="popup-job.js"></script>
+    <script src="generate-video-option.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

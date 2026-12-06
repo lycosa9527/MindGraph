@@ -4,7 +4,7 @@
     "description": "Extension name"
   },
   "extDescription": {
-    "message": "Turn the current page into MindGraph mind maps, chat context, and document files via your MindGraph account.",
+    "message": "Turn the current page into mind maps, chat context, documents, and video files via your MindGraph account.",
     "description": "Extension description for store"
   },
   "browserActionTitle": {
@@ -264,7 +264,7 @@
     "description": "Download tab title"
   },
   "downloadTagline": {
-    "message": "Save PDFs and documents from supported sites (no video).",
+    "message": "Save PDFs, documents, and videos from supported sites.",
     "description": "Download tab subtitle"
   },
   "downloadUnsupportedPage": {
@@ -664,7 +664,7 @@
     "description": "Capture tab title"
   },
   "captureInstruction": {
-    "message": "On Xiaohongshu, Zhihu, or a blog, start capture. A blue box follows the element under your cursor. Click the mind map or diagram and MindGraph imports it into your library.",
+    "message": "Start capture. A red box follows the element under your cursor. Click a mind map, or any picture with text, such as a newspaper clipping. MindGraph imports it into your library.",
     "description": "Short instructions on the capture tab"
   },
   "btnStartCapture": {
@@ -672,7 +672,7 @@
     "description": "Begins the on-page element picker"
   },
   "capturePickerHint": {
-    "message": "Click the diagram. Esc cancels.",
+    "message": "Click a mind map, or a picture with text. Esc cancels.",
     "description": "Hint shown on the page while picking an element"
   },
   "capturePickerCancel": {
@@ -688,8 +688,8 @@
     "description": "Success after a captured diagram is saved"
   },
   "captureNotDiagram": {
-    "message": "No diagram found in that picture. Click the mind map or chart itself.",
-    "description": "Vision did not recognize a diagram"
+    "message": "No text found in that picture.",
+    "description": "The picture had no diagram and no readable text"
   },
   "captureVisionFailed": {
     "message": "Could not read that picture. Try again.",
@@ -728,8 +728,8 @@
     "description": "Capture step while the image is uploaded"
   },
   "captureStageRecognizing": {
-    "message": "Recognizing the diagram…",
-    "description": "Capture step while vision import runs"
+    "message": "Turning the picture into a mind map…",
+    "description": "Capture step while the picture becomes a mind map"
   },
   "videoLessonDetected": {
     "message": "Video detected",
@@ -838,5 +838,9 @@
   "videoLessonComplete": {
     "message": "Complete",
     "description": "Lesson export finished"
+  },
+  "generateIncludeVideo": {
+    "message": "Transcribe this video into the mind map",
+    "description": "Shown under Generate when the page has a video. Starts unticked. Ticking it downloads the audio, transcribes it, and builds the mind map from that transcript."
   }
 }

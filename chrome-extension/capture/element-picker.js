@@ -1,6 +1,6 @@
 /**
  * On-page element picker. Injected on demand.
- * A blue box follows the element under the cursor. A click is the clip source.
+ * A red box follows the element under the cursor. A click is the clip source.
  */
 (function () {
   "use strict";
@@ -11,6 +11,29 @@
   globalThis.__mindgraphCaptureInstalled = true;
 
   const HOST_ID = "mindgraph-capture-host";
+  const INK = "#0a0a0a";
+  const SURFACE = "#ffffff";
+  const ACCENT = "#b91c1c";
+  const FONT = '"Helvetica Neue", Helvetica, Arial, sans-serif';
+
+  /**
+   * Black pill used by the capture bar and the result toast.
+   * @param {string} selector
+   * @returns {string}
+   */
+  function pillCss(selector) {
+    return [
+      `${selector} {`,
+      "  position: fixed; top: 12px; left: 50%; transform: translateX(-50%);",
+      "  max-width: min(440px, calc(100vw - 24px));",
+      "  display: flex; align-items: center; gap: 10px;",
+      `  background: ${INK}; color: ${SURFACE};`,
+      `  font: 13px/1.4 ${FONT};`,
+      "  padding: 8px 8px 8px 14px; border-radius: 999px;",
+      "  box-shadow: 0 8px 24px rgba(10, 10, 10, 0.18);",
+      "}",
+    ].join("");
+  }
 
   /** @type {HTMLElement | null} */
   let host = null;
@@ -19,7 +42,7 @@
   let session = 0;
   /** @type {{ hint: string, cancel: string, importing: string }} */
   let copy = {
-    hint: "Click the diagram. Esc cancels.",
+    hint: "Click a mind map, or a picture with text. Esc cancels.",
     cancel: "Cancel",
     importing: "Importing into your library…",
   };
@@ -237,15 +260,8 @@
     const root = toastHost.attachShadow({ mode: "open" });
     const style = document.createElement("style");
     style.textContent = [
-      ".toast {",
-      "  position: fixed; top: 12px; left: 50%; transform: translateX(-50%);",
-      "  max-width: min(440px, calc(100vw - 24px));",
-      "  background: #1a73e8; color: #fff;",
-      "  font: 13px/1.4 Helvetica, Arial, sans-serif;",
-      "  padding: 8px 14px; border-radius: 999px;",
-      "  box-shadow: 0 4px 16px rgba(0,0,0,0.22);",
-      "}",
-      "a { color: #fff; margin-left: 8px; }",
+      pillCss(".toast"),
+      "a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }",
     ].join("");
     const bar = document.createElement("div");
     bar.className = "toast";
@@ -328,24 +344,18 @@
       ".overlay { position: fixed; inset: 0; cursor: crosshair; }",
       ".box {",
       "  position: absolute; display: none; box-sizing: border-box; pointer-events: none;",
-      "  border: 2px solid #1a73e8; background: rgba(26, 115, 232, 0.15);",
+      `  border: 2px solid ${ACCENT}; background: rgba(185, 28, 28, 0.12);`,
       "}",
       ".tag {",
       "  position: absolute; left: 0; top: 0; transform: translateY(-100%);",
-      "  background: #1a73e8; color: #fff; font: 11px/1.3 Helvetica, Arial, sans-serif;",
+      `  background: ${ACCENT}; color: ${SURFACE}; font: 11px/1.3 ${FONT};`,
       "  padding: 1px 5px;",
       "}",
-      ".bar {",
-      "  position: fixed; top: 12px; left: 50%; transform: translateX(-50%);",
-      "  display: flex; align-items: center; gap: 10px;",
-      "  background: #1a73e8; color: #fff;",
-      "  font: 13px/1.4 Helvetica, Arial, sans-serif;",
-      "  padding: 8px 8px 8px 14px; border-radius: 999px;",
-      "  box-shadow: 0 4px 16px rgba(0,0,0,0.22); z-index: 2;",
-      "}",
+      pillCss(".bar"),
+      ".bar { z-index: 2; }",
       "button {",
-      "  border: 0; border-radius: 999px; background: #fff; color: #1a73e8;",
-      "  font: inherit; padding: 4px 10px; cursor: pointer;",
+      `  border: 0; border-radius: 999px; background: ${SURFACE}; color: ${INK};`,
+      "  font: inherit; font-weight: 600; padding: 4px 12px; cursor: pointer;",
       "}",
     ].join("");
     const overlay = document.createElement("div");

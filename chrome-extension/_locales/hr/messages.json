@@ -264,7 +264,7 @@
     "description": "Download tab title"
   },
   "downloadTagline": {
-    "message": "Spremite PDF-ove i dokumente (bez videa) s podržanih web-mjesta.",
+    "message": "Spremite PDF-ove, dokumente i videozapise s podržanih web-mjesta.",
     "description": "Download tab subtitle"
   },
   "downloadUnsupportedPage": {
@@ -664,7 +664,7 @@
     "description": "Capture tab title"
   },
   "captureInstruction": {
-    "message": "On Xiaohongshu, Zhihu, or a blog, start capture. A blue box follows the element under your cursor. Click the mind map or diagram and MindGraph imports it into your library.",
+    "message": "Start capture. A red box follows the element under your cursor. Click a mind map, or any picture with text, such as a newspaper clipping. MindGraph imports it into your library.",
     "description": "Short instructions on the capture tab"
   },
   "btnStartCapture": {
@@ -672,7 +672,7 @@
     "description": "Begins the on-page element picker"
   },
   "capturePickerHint": {
-    "message": "Click the diagram. Esc cancels.",
+    "message": "Click a mind map, or a picture with text. Esc cancels.",
     "description": "Hint shown on the page while picking an element"
   },
   "capturePickerCancel": {
@@ -688,7 +688,7 @@
     "description": "Success after a captured diagram is saved"
   },
   "captureNotDiagram": {
-    "message": "No diagram found in that picture. Click the mind map or chart itself.",
+    "message": "No text found in that picture.",
     "description": "Vision did not recognize a diagram"
   },
   "captureVisionFailed": {
@@ -728,7 +728,7 @@
     "description": "Capture step while the image is uploaded"
   },
   "captureStageRecognizing": {
-    "message": "Recognizing the diagram…",
+    "message": "Turning the picture into a mind map…",
     "description": "Capture step while vision import runs"
   },
   "videoLessonDetected": {
@@ -838,5 +838,9 @@
   "videoLessonComplete": {
     "message": "Complete",
     "description": "Lesson export finished"
+  },
+  "generateIncludeVideo": {
+    "message": "Transcribe this video into the mind map",
+    "description": "Shown under Generate when the page has a video. Starts unticked. Ticking it downloads the audio, transcribes it, and builds the mind map from that transcript."
   }
 }

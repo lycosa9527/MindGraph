@@ -4,7 +4,7 @@
     "description": "扩展名称"
   },
   "extDescription": {
-    "message": "通过 MindGraph 账户，将当前页面转为思维导图、对话上下文与文档文件。",
+    "message": "通过 MindGraph 账户，将当前页面转为思维导图、对话上下文、文档和视频。",
     "description": "商店描述"
   },
   "browserActionTitle": {
@@ -264,7 +264,7 @@
     "description": "下载标签页标题"
   },
   "downloadTagline": {
-    "message": "从支持的站点保存 PDF 和文档（不含视频）。",
+    "message": "从支持的站点保存 PDF、文档和视频。",
     "description": "下载标签页副标题"
   },
   "downloadUnsupportedPage": {
@@ -664,7 +664,7 @@
     "description": "捕捉标签标题"
   },
   "captureInstruction": {
-    "message": "在小红书、知乎或博客上，点开始捕捉。蓝色框会跟着光标下的元素移动。点一下思维导图或图示，MindGraph 会把它导入你的资料库。",
+    "message": "点开始捕捉。红色框会跟着光标下的元素移动。点思维导图，或点一张有文字的图，比如剪报。MindGraph 会把它导入你的资料库。",
     "description": "捕捉标签上的简短说明"
   },
   "btnStartCapture": {
@@ -672,7 +672,7 @@
     "description": "开始页面元素拾取"
   },
   "capturePickerHint": {
-    "message": "点击图示。按 Esc 取消。",
+    "message": "点击思维导图，或一张有文字的图。按 Esc 取消。",
     "description": "拾取元素时页面上的提示"
   },
   "capturePickerCancel": {
@@ -688,8 +688,8 @@
     "description": "图示已保存"
   },
   "captureNotDiagram": {
-    "message": "这张图里没有识别到图示。请点在思维导图或图表上。",
-    "description": "视觉模型未识别为图示"
+    "message": "这张图里没有读到文字。",
+    "description": "图片里没有图示，也没有读到文字"
   },
   "captureVisionFailed": {
     "message": "无法读取这张图，请重试。",
@@ -728,8 +728,8 @@
     "description": "上传图片时的捕捉步骤"
   },
   "captureStageRecognizing": {
-    "message": "正在识别图示…",
-    "description": "视觉识别进行时的捕捉步骤"
+    "message": "正在把这张图做成导图…",
+    "description": "把图片做成导图时的捕捉步骤"
   },
   "videoLessonDetected": {
     "message": "已检测到视频",
@@ -838,5 +838,9 @@
   "videoLessonComplete": {
     "message": "完成",
     "description": "教学设计导出完成"
+  },
+  "generateIncludeVideo": {
+    "message": "把这段视频转写进导图",
+    "description": "导图页发现视频时出现。默认不勾选。勾选后下载音频、转写，再用转写生成导图。"
   }
 }

@@ -14,6 +14,7 @@ describe('diagramSourceKindFromIngest', () => {
     expect(diagramSourceKindFromIngest('voice_notes')).toBe('voice')
     expect(diagramSourceKindFromIngest('upload')).toBe('doc')
     expect(diagramSourceKindFromIngest('paste')).toBe('doc')
+    expect(diagramSourceKindFromIngest('video')).toBe('doc')
     expect(diagramSourceKindFromIngest('')).toBe(null)
     expect(diagramSourceKindFromIngest(undefined)).toBe(null)
   })

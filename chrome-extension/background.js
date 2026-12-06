@@ -13,6 +13,7 @@ importScripts("extension-storage.js");
 importScripts("page-diagram-link.js");
 importScripts("extension-security.js");
 importScripts("extension-jobs.js");
+importScripts("popup-job.js");
 importScripts("capture/capture-geometry.js");
 importScripts("capture/capture-bitmap.js");
 importScripts("capture/capture-import.js");
@@ -29,10 +30,12 @@ importScripts("capture/video-store.js");
 importScripts("capture/video-fetch.js");
 importScripts("capture/video-notify.js");
 importScripts("capture/video-lesson.js");
+importScripts("capture/video-mindmap.js");
 importScripts("vendor/mp4box.all.js");
 importScripts("capture/mp4-merge.js");
 importScripts("capture/video-remux.js");
 importScripts("capture/video-folder.js");
+importScripts("capture/video-download-status.js");
 importScripts("capture/video-mp4.js");
 importScripts("capture/video-watch-register.js");
 importScripts("vendor/jszip.min.js");
@@ -72,6 +75,7 @@ importScripts("doc-extract/text/pdf-classify.js");
 importScripts("doc-extract/smartedu/pdf-ocr-client.js");
 importScripts("doc-extract/smartedu/markdown-extract.js");
 importScripts("mindmate-capture.js");
+importScripts("generate-mindmap.js");
 
 /**
  * Selected interface language, then the browser locale.
@@ -82,9 +86,6 @@ importScripts("mindmate-capture.js");
 function extMsg(key, substitutions) {
   return MindGraphExtensionLocales.message(key, substitutions);
 }
-
-const MAX_CHARS = MindGraphShared.MAX_PAGE_CHARS;
-const FETCH_TIMEOUT_MS = MindGraphShared.FETCH_TIMEOUT_MS;
 
 /** @type {readonly string[]} */
 const PROMPT_OUTPUT_LANGUAGE_CODES = Object.freeze([
@@ -273,249 +274,6 @@ function notifyUser(message) {
   });
 }
 
-/**
- * @param {chrome.runtime.Port | undefined} port
- * @param {string} stage
- */
-function postProgress(port, stage) {
-  if (!port) {
-    return;
-  }
-  try {
-    port.postMessage({ type: "progress", stage });
-  } catch {
-    /* Popup may have closed */
-  }
-}
-
-/**
- * @param {string | undefined} error
- * @returns {string}
- */
-function resolveNotifyError(error) {
-  if (!error) {
-    return extMsg("errFailed");
-  }
-  if (error.startsWith("err")) {
-    return extMsg(error) || error;
-  }
-  return error;
-}
-
-/**
- * @param {number} tabId
- * @param {{ progressPort?: chrome.runtime.Port, fromContextMenu?: boolean, fromPopup?: boolean }} options
- */
-async function runGenerateMindmap(tabId, options) {
-  await MindGraphExtensionLocales.ensureLoaded();
-  const { progressPort, fromContextMenu, fromPopup } = options;
-
-  let finished = false;
-  const finish = (result) => {
-    if (finished) {
-      return;
-    }
-    finished = true;
-    let delivered = false;
-    if (progressPort) {
-      try {
-        progressPort.postMessage({ type: "result", ...result });
-        delivered = true;
-      } catch {
-        /* Port may be gone if the popup was closed. */
-      }
-    }
-    if (fromContextMenu) {
-      if (result.ok) {
-        notifyUser(extMsg("statusDownloadStarted"));
-      } else {
-        notifyUser(resolveNotifyError(result.error));
-      }
-    } else if (fromPopup && !delivered) {
-      if (result.ok) {
-        notifyUser(extMsg("statusDownloadStarted"));
-      } else {
-        notifyUser(resolveNotifyError(result.error));
-      }
-    }
-  };
-
-  let apiUrl = "";
-  const lockOutcome = await MindGraphExtensionJobs.withTabJobLock(tabId, async () => {
-  try {
-    const settings = await chrome.storage.local.get([
-      "baseUrl",
-      "baseUrlPresetId",
-      "account",
-      "token",
-      "saveAs",
-      "pngWidth",
-      "pngHeight",
-    ]);
-    const resolvedServer = MindGraphShared.resolveMindGraphSettings(settings);
-    const baseUrl = resolvedServer.baseUrl;
-    const baseUrlPresetId = resolvedServer.presetId;
-    const account = (settings.account || "").trim();
-    const token = (settings.token || "").trim();
-    if (!baseUrl || !account || !token) {
-      finish({ ok: false, error: "errSettingsIncomplete" });
-      return;
-    }
-
-    const tab = await chrome.tabs.get(tabId);
-    if (MindGraphShared.isRestrictedTabUrl(tab.url)) {
-      console.error("[MindGraph] restricted tab URL", tab.url);
-      finish({ ok: false, error: extMsg("errRestrictedPage") });
-      return;
-    }
-
-    postProgress(progressPort, "reading");
-    const resolvedLang = await getResolvedLanguageForCapture();
-    const captureResult = await MindGraphDocExtract.capturePageContentMarkdown(tabId, MAX_CHARS, {
-      suppressMindMateUi: true,
-    });
-    const payload = MindGraphDocExtract.captureResultToWebContentPayload(captureResult, resolvedLang);
-    if (!payload) {
-      finish({
-        ok: false,
-        error: MindGraphDocExtract.localizedCaptureErrorKey(captureResult),
-      });
-      return;
-    }
-
-    const pngApiUrl = `${baseUrl}/api/web_content_mindmap_png`;
-    apiUrl = pngApiUrl;
-    console.info("[MindGraph] POST", pngApiUrl);
-    const sizeOpts = {
-      pngWidth: typeof settings.pngWidth === "number" ? settings.pngWidth : undefined,
-      pngHeight: typeof settings.pngHeight === "number" ? settings.pngHeight : undefined,
-    };
-    const body = MindGraphShared.buildPngRequestBody(payload, sizeOpts);
-
-    postProgress(progressPort, "sending");
-    const requestId = MindGraphShared.newRequestId();
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
-    let res;
-    try {
-      res = await fetch(pngApiUrl, MindGraphShared.mgatFetchInit({
-        method: "POST",
-        signal: controller.signal,
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-          "X-MG-Account": account,
-          "X-MG-Client": MindGraphShared.mgClientHeader(),
-          "X-Request-Id": requestId,
-        },
-        body: JSON.stringify(body),
-      }));
-    } catch (fetchErr) {
-      clearTimeout(timeoutId);
-      if (fetchErr && fetchErr.name === "AbortError") {
-        console.error("[MindGraph] fetch timeout", FETCH_TIMEOUT_MS, "ms", pngApiUrl, requestId);
-        finish({ ok: false, error: extMsg("errFetchTimeout") });
-        return;
-      }
-      throw fetchErr;
-    }
-    clearTimeout(timeoutId);
-    await Promise.resolve();
-    postProgress(progressPort, "serverProcessing");
-
-    if (!res.ok) {
-      if (res.status === 429) {
-        finish({ ok: false, error: extMsg("errRateLimit") });
-        return;
-      }
-      if (res.status === 503) {
-        finish({ ok: false, error: extMsg("errServiceUnavailable") });
-        return;
-      }
-      const detail = await MindGraphShared.parseErrorDetailFromResponse(res);
-      console.error("[MindGraph] API HTTP error", res.status, pngApiUrl, detail);
-      finish({
-        ok: false,
-        error: extMsg("errApi", [String(res.status), detail]),
-      });
-      return;
-    }
-
-    const contentType = (res.headers.get("Content-Type") || "").toLowerCase();
-    if (!contentType.includes("image/png")) {
-      let bodyPreview = "";
-      try {
-        bodyPreview = (await res.text()).slice(0, 500);
-      } catch {
-        bodyPreview = "";
-      }
-      console.error("[MindGraph] expected image/png, got", contentType, bodyPreview || "(empty body)");
-      finish({ ok: false, error: extMsg("errNotPng") });
-      return;
-    }
-
-    const savedDiagramId = MindGraphShared.parseDiagramIdFromPngResponse(res);
-    const saveError = (res.headers.get("X-MG-Save-Error") || "").trim() || null;
-
-    postProgress(progressPort, "receiving");
-    const blob = await res.blob();
-    let prepared;
-    try {
-      prepared = await MindGraphOffscreenBlobs.prepareDownloadUrlFromBlob(blob);
-    } catch (e) {
-      console.error("[MindGraph] prepare download url", e);
-      finish({ ok: false, error: extMsg("errDownloadPrepare") });
-      return;
-    }
-    const { href: downloadHref, revokeMode } = prepared;
-    const filename = sanitizeFilename(payload.page_title || tab.title || "mindmap");
-    const saveAs = Boolean(settings.saveAs);
-    postProgress(progressPort, "saving");
-    try {
-      await chrome.downloads.download({
-        url: downloadHref,
-        filename,
-        saveAs,
-      });
-    } catch (dlErr) {
-      console.error("[MindGraph] downloads.download", dlErr);
-      finish({ ok: false, error: dlErr?.message || String(dlErr) });
-      return;
-    }
-    MindGraphOffscreenBlobs.scheduleDownloadUrlRevoke(downloadHref, revokeMode);
-    if (savedDiagramId && tab.url && globalThis.MindGraphPageDiagramLink) {
-      try {
-        await globalThis.MindGraphPageDiagramLink.savePageDiagram(
-          tab.url,
-          savedDiagramId,
-          baseUrlPresetId,
-        );
-      } catch (storeErr) {
-        console.error("[MindGraph] save last page diagram", storeErr);
-      }
-    }
-    finish({
-      ok: true,
-      ...(savedDiagramId
-        ? {
-            diagramId: savedDiagramId,
-            baseUrlPresetId,
-          }
-        : {}),
-      ...(saveError ? { saveError } : {}),
-    });
-  } catch (err) {
-    console.error("[MindGraph] runGenerateMindmap", apiUrl || "(before URL)", err);
-    finish({ ok: false, error: err?.message || String(err) });
-  }
-  return { lockComplete: true };
-  });
-
-  if (lockOutcome && lockOutcome.ok === false && lockOutcome.error === "errJobAlreadyRunning") {
-    finish({ ok: false, error: "errJobAlreadyRunning" });
-  }
-}
-
 async function ensureContextMenu() {
   await MindGraphExtensionLocales.ensureLoaded();
   chrome.contextMenus.removeAll(() => {
@@ -547,6 +305,16 @@ async function runExtractDocumentJob(tabId, options) {
     smarteduAssets,
     smarteduToken,
   });
+  if (globalThis.MindGraphPopupJob && result) {
+    globalThis.MindGraphPopupJob.writeExtract({
+      active: false,
+      stage: "done",
+      ok: result.ok === true,
+      error: typeof result.error === "string" ? result.error : "",
+      notice: result.notice || "",
+      noticeArgs: Array.isArray(result.noticeArgs) ? result.noticeArgs : [],
+    });
+  }
   if (progressPort) {
     try {
       progressPort.postMessage({ type: "extractResult", ...result });
@@ -630,6 +398,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!MindGraphExtensionSecurity.isExtensionSender(sender)) {
     return false;
   }
+  if (msg && msg.type === "POPUP_JOB_SNAPSHOT") {
+    sendResponse(globalThis.MindGraphPopupJob ? globalThis.MindGraphPopupJob.snapshot() : { ok: true, generate: null, extract: null });
+    return false;
+  }
   if (msg && msg.type === "PING") {
     setTimeout(() => {
       try {
@@ -706,50 +478,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   return false;
 });
 
-/**
- * Toolbar popup: start as soon as the port connects. Encoding tabId in `port.name`
- * avoids a race where the service worker idles or loses the first `postMessage` before
- * `onMessage` runs, which looked like a brief progress flash and no download.
- * @param {chrome.runtime.Port} port
- */
-function onMindmapGenerateConnect(port) {
-  const base =
-    typeof MindGraphShared !== "undefined" && MindGraphShared && MindGraphShared.MINDMAP_GENERATE_PORT
-      ? MindGraphShared.MINDMAP_GENERATE_PORT
-      : "mindmap-generate";
-  const prefix = `${base}-`;
-  if (port.name.startsWith(prefix)) {
-    const rest = port.name.slice(prefix.length);
-    if (!/^\d+$/.test(rest)) {
-      return;
-    }
-    const tabId = parseInt(rest, 10);
-    if (tabId < 1) {
-      return;
-    }
-    void runGenerateMindmap(tabId, {
-      progressPort: port,
-      fromContextMenu: false,
-      fromPopup: true,
-    });
-    return;
-  }
-  if (port.name !== base) {
-    return;
-  }
-  port.onMessage.addListener((msg) => {
-    if (!msg || msg.type !== "start" || typeof msg.tabId !== "number") {
-      return;
-    }
-    void runGenerateMindmap(msg.tabId, {
-      progressPort: port,
-      fromContextMenu: false,
-      fromPopup: true,
-    });
-  });
-}
-
-chrome.runtime.onConnect.addListener(onMindmapGenerateConnect);
+MindGraphGenerateMindmap.bindPort();
 chrome.runtime.onConnect.addListener(onDocExtractConnect);
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {

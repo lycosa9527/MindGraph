@@ -24,6 +24,17 @@
   }
 
   /**
+   * Capture copy follows the language chosen in the extension, not the browser UI language.
+   * @returns {Promise<void>}
+   */
+  async function loadInterfaceLanguage() {
+    const locales = global.MindGraphExtensionLocales;
+    if (locales && typeof locales.ensureLoaded === "function") {
+      await locales.ensureLoaded();
+    }
+  }
+
+  /**
    * @param {string} code
    * @param {string} [topic]
    * @returns {{ ok: false, error: string, message: string }}
@@ -207,6 +218,7 @@
    * @returns {Promise<{ ok: boolean, error?: string, message: string, url?: string }>}
    */
   async function importPickedElement(tabId, pick) {
+    await loadInterfaceLanguage();
     const settings = await chrome.storage.local.get(["baseUrl", "baseUrlPresetId", "account", "token"]);
     const resolved = global.MindGraphShared.resolveMindGraphSettings(settings);
     const account = (settings.account || "").trim();
@@ -279,7 +291,9 @@
     }
     const body = await res.json();
     const diagramId = body && typeof body.diagram_id === "string" ? body.diagram_id : "";
-    const topic = body && typeof body.topic === "string" && body.topic.trim() ? body.topic.trim() : "Diagram";
+    const pageTitle = typeof pick.pageTitle === "string" ? pick.pageTitle.trim() : "";
+    const topic =
+      body && typeof body.topic === "string" && body.topic.trim() ? body.topic.trim() : pageTitle;
     const url = global.MindGraphShared.buildCanvasDiagramUrl(resolved.baseUrl, diagramId) || "";
     const message = extMsg("captureSaved", [topic]);
     return {
@@ -299,6 +313,7 @@
    * @returns {Promise<{ ok: boolean, error?: string }>}
    */
   async function startPicker(tabId) {
+    await loadInterfaceLanguage();
     const tab = await chrome.tabs.get(tabId);
     if (global.MindGraphShared.isRestrictedTabUrl(tab.url)) {
       return { ok: false, error: "captureRestricted" };

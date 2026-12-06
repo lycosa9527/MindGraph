@@ -76,6 +76,55 @@ async def test_persist_doc_summary_web_extract_skips_empty() -> None:
 
 
 @pytest.mark.asyncio
+async def test_persist_video_transcript_is_stored_as_a_document() -> None:
+    """A video transcript uses the document source, the same shelf as 文档生成."""
+    package = MagicMock()
+    package.id = 9
+    ingest_text = AsyncMock()
+    fake_db = MagicMock()
+    fake_cm = MagicMock()
+    fake_cm.__aenter__ = AsyncMock(return_value=fake_db)
+    fake_cm.__aexit__ = AsyncMock(return_value=False)
+
+    with (
+        patch.object(mod, "user_rls_session", return_value=fake_cm),
+        patch.object(mod, "KnowledgePackageService") as pkg_cls,
+        patch.object(mod, "DocSummaryIngestService") as ingest_cls,
+    ):
+        pkg_cls.return_value.ensure_doc_summary_session = AsyncMock(return_value=package)
+        ingest_cls.return_value.ingest_text = ingest_text
+        await mod.persist_doc_summary_web_extract_for_diagram(
+            user_id=7,
+            diagram_id="diag-video",
+            page_content="# 睡眠课\n\n老师讲了睡眠。",
+            page_title="睡眠课",
+            page_url="https://www.bilibili.com/video/BV1xx",
+            language="zh",
+            http_request_id="req-video",
+            source_kind="video",
+        )
+        named = mock_await_kwargs(ingest_text)
+        ingest_text.reset_mock()
+        await mod.persist_doc_summary_web_extract_for_diagram(
+            user_id=7,
+            diagram_id="diag-video",
+            page_content="老师讲了睡眠。",
+            page_title="  ",
+            page_url=None,
+            language="zh",
+            http_request_id=None,
+            source_kind="video",
+        )
+
+    assert named["source_kind"] == "video"
+    assert named["title"] == "睡眠课"
+    assert named["content"].startswith("# 睡眠课")
+    untitled = mock_await_kwargs(ingest_text)
+    assert untitled["title"] == "视频转写"
+    assert untitled["source_kind"] == "video"
+
+
+@pytest.mark.asyncio
 async def test_persist_doc_summary_web_extract_swallows_failures() -> None:
     """Extract persistence must not raise into the PNG response path."""
     fake_db = MagicMock()
