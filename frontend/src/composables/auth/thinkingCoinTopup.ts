@@ -1,0 +1,72 @@
+/**
+ * Test thinking-coin checkout: 1 yuan credits 100 coins.
+ */
+import { MARKET_PAY_NEED_LOGIN, writeAlipayPagePayForm } from '@/composables/markets/marketPagePay'
+import { apiRequest, parseApiErrorDetail } from '@/utils/apiClient'
+
+export const THINKING_COIN_COINS_PER_YUAN = 100
+export const THINKING_COIN_YUAN_MIN = 1
+export const THINKING_COIN_YUAN_MAX = 100
+export const THINKING_COIN_YUAN_PRESETS = [1, 5, 10] as const
+
+export interface ThinkingCoinTopupOrder {
+  order_id: number
+  amount_minor: number
+  coins: number
+  qr_code: string
+}
+
+export function thinkingCoinQrImageUrl(qrCode: string, size = 220): string {
+  return `/api/qrcode?data=${encodeURIComponent(qrCode)}&size=${size}`
+}
+
+export function parseTopupYuan(raw: string): number | null {
+  const text = raw.trim()
+  if (!/^\d+$/.test(text)) {
+    return null
+  }
+  const yuan = Number(text)
+  if (!Number.isInteger(yuan) || yuan < THINKING_COIN_YUAN_MIN || yuan > THINKING_COIN_YUAN_MAX) {
+    return null
+  }
+  return yuan
+}
+
+export function coinsForYuan(yuan: number): number {
+  return yuan * THINKING_COIN_COINS_PER_YUAN
+}
+
+export async function createThinkingCoinTopup(yuan: number): Promise<ThinkingCoinTopupOrder> {
+  const response = await apiRequest('/api/auth/thinking-coins/alipay-topup', {
+    method: 'POST',
+    body: JSON.stringify({ yuan }),
+  })
+  if (response.status === 401) {
+    throw new Error(MARKET_PAY_NEED_LOGIN)
+  }
+  if (!response.ok) {
+    const payload = await response.json().catch(() => null)
+    throw new Error(parseApiErrorDetail(payload, '无法创建订单'))
+  }
+  return (await response.json()) as ThinkingCoinTopupOrder
+}
+
+export async function startThinkingCoinAlipayPay(
+  yuan: number,
+  renderForm: (html: string) => void = writeAlipayPagePayForm
+): Promise<void> {
+  const order = await createThinkingCoinTopup(yuan)
+  const response = await apiRequest(`/api/markets/orders/${order.order_id}/pay`, { method: 'POST' })
+  if (response.status === 401) {
+    throw new Error(MARKET_PAY_NEED_LOGIN)
+  }
+  if (!response.ok) {
+    const payload = await response.json().catch(() => null)
+    throw new Error(parseApiErrorDetail(payload, '无法发起支付宝支付'))
+  }
+  const html = await response.text()
+  if (!html.includes('<form')) {
+    throw new Error('支付宝未返回支付表单')
+  }
+  renderForm(html)
+}

@@ -12,6 +12,7 @@ import logging
 import secrets
 from typing import Any, Mapping
 
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.domain.markets import MarketOrder, MarketPayment
@@ -19,6 +20,10 @@ from repositories.markets_repo import (
     MarketOrderRepository,
     MarketPaymentRepository,
     MarketSubscriptionRepository,
+)
+from services.auth.thinking_coin.alipay_topup import (
+    credit_paid_topup_order,
+    is_thinking_coin_topup_listing,
 )
 from services.markets.alipay_common import (
     get_notify_str,
@@ -99,6 +104,8 @@ async def fulfill_paid_order(
     notify_id: str | None,
 ) -> str:
     """Mark a pending order paid, record the notify id, and grant entitlement."""
+    await session.execute(select(MarketOrder.id).where(MarketOrder.id == order.id).with_for_update())
+    await session.refresh(order)
     if order.status == "paid":
         return "success"
 
@@ -117,15 +124,18 @@ async def fulfill_paid_order(
     session.add(payment)
 
     listing = order.listing
-    expires_at = entitlement_expires_from_listing(listing, paid_at=now) if listing else None
-    await grant_or_extend_entitlement(
-        session,
-        user_id=order.user_id,
-        listing_id=order.listing_id,
-        expires_at=expires_at,
-        order_id=order.id,
-        subscription_id=order.subscription_id,
-    )
+    if is_thinking_coin_topup_listing(listing):
+        await credit_paid_topup_order(session, order)
+    else:
+        expires_at = entitlement_expires_from_listing(listing, paid_at=now) if listing else None
+        await grant_or_extend_entitlement(
+            session,
+            user_id=order.user_id,
+            listing_id=order.listing_id,
+            expires_at=expires_at,
+            order_id=order.id,
+            subscription_id=order.subscription_id,
+        )
 
     if order.subscription_id is not None:
         sub_repo = MarketSubscriptionRepository(session)

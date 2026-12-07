@@ -24,6 +24,11 @@ from repositories.markets_repo import MarketListingRepository, MarketOrderReposi
 from routers.api.helpers import normalize_external_base_url
 from routers.auth.dependencies import get_current_user
 from routers.features.markets.helpers import require_markets_enabled
+from services.auth.thinking_coin.alipay_topup import (
+    THINKING_COIN_TOPUP_KIND,
+    TOPUP_RETURN_PATH,
+    coins_for_amount_minor,
+)
 from services.markets.alipay_agreement_sign import build_agreement_sign_form_html
 from services.markets.alipay_agreement_unsign import unsign_agreement
 from services.markets.alipay_common import (
@@ -75,10 +80,20 @@ def _user_external_logon_id(user: User) -> str:
     return f"mg_user_{user.id}"
 
 
-def _markets_return_url(*, order_id: int | None = None) -> str | None:
+def _markets_return_url(
+    *,
+    order_id: int | None = None,
+    return_path: str = "/template",
+    extra_query: Optional[dict[str, str]] = None,
+) -> str | None:
     """Browser return after Alipay page pay or agreement sign."""
     external = normalize_external_base_url(os.getenv("EXTERNAL_BASE_URL", ""))
-    return markets_return_url(external, order_id=order_id)
+    return markets_return_url(
+        external,
+        order_id=order_id,
+        return_path=return_path,
+        extra_query=extra_query,
+    )
 
 
 class ListingOut(BaseModel):
@@ -281,13 +296,25 @@ async def pay_order(
     if listing is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Listing missing")
 
+    return_path = "/template"
+    extra_query: dict[str, str] | None = None
+    subject = listing.title
+    if listing.listing_kind == THINKING_COIN_TOPUP_KIND:
+        return_path = TOPUP_RETURN_PATH
+        extra_query = {"tab": "personal"}
+        subject = f"思维币 {coins_for_amount_minor(order.amount_minor)}"
+
     html = build_page_pay_form_html(
         cfg=cfg,
         out_trade_no=order.out_trade_no,
         total_amount_yuan=minor_to_yuan_str(order.amount_minor),
-        subject=listing.title,
+        subject=subject,
         notify_url=trade_notify_url(cfg),
-        return_url=_markets_return_url(order_id=order.id),
+        return_url=_markets_return_url(
+            order_id=order.id,
+            return_path=return_path,
+            extra_query=extra_query,
+        ),
     )
     return HTMLResponse(content=html)
 

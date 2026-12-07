@@ -12,6 +12,7 @@ from calendar import monthrange
 from datetime import UTC, datetime
 from decimal import Decimal, InvalidOperation
 from typing import Any, Mapping, Optional
+from urllib.parse import urlencode
 
 from services.markets.alipay_settings import AlipayEnvConfig
 
@@ -28,14 +29,24 @@ def page_pay_subject(raw: str) -> str:
     return " ".join(text.split())[:PAGE_PAY_SUBJECT_MAX]
 
 
-def markets_return_url(external_base: str, *, order_id: int | None = None) -> str | None:
+def markets_return_url(
+    external_base: str,
+    *,
+    order_id: int | None = None,
+    return_path: str = "/template",
+    extra_query: Optional[Mapping[str, str]] = None,
+) -> str | None:
     """Browser return after page pay. Payment result still comes from notify/query."""
     base = external_base.rstrip("/")
     if not base:
         return None
-    if order_id is None:
-        return f"{base}/template?alipay=return"
-    return f"{base}/template?alipay=return&order_id={order_id}"
+    path = return_path if return_path.startswith("/") else f"/{return_path}"
+    query: dict[str, str] = {"alipay": "return"}
+    if extra_query:
+        query.update({key: value for key, value in extra_query.items() if value})
+    if order_id is not None:
+        query["order_id"] = str(order_id)
+    return f"{base}{path}?{urlencode(query)}"
 
 
 def minor_to_yuan_str(price_minor: int) -> str:

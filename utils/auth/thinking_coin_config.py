@@ -29,6 +29,7 @@ LEDGER_REFERRAL: Final[str] = "referral_reward"
 LEDGER_CASE: Final[str] = "case_reward"
 LEDGER_TASK: Final[str] = "task_reward"
 LEDGER_SUBSCRIPTION: Final[str] = "subscription_grant"
+LEDGER_ALIPAY_PURCHASE: Final[str] = "alipay_purchase"
 LEDGER_AI_SPEND: Final[str] = "ai_spend"
 LEDGER_ADMIN: Final[str] = "admin_adjust"
 

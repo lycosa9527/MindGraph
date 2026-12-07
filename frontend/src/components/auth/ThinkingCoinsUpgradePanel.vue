@@ -397,6 +397,7 @@ onMounted(() => {
     <ThinkingCoinsSubscriptionSection
       v-if="isWalletEligible"
       ref="subscriptionSectionRef"
+      @credited="loadWallet"
     />
   </div>
 </template>

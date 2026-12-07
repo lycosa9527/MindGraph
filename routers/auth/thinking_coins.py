@@ -13,6 +13,8 @@ from config.database import get_async_db
 from models.domain.auth import User
 from routers.api.helpers import check_endpoint_rate_limit, get_rate_limit_identifier
 from routers.auth.dependencies import get_current_user_optional
+from routers.features.markets.helpers import require_markets_enabled
+from services.auth.thinking_coin.alipay_topup import coins_for_yuan, create_topup_order
 from services.auth.thinking_coin.checkin_service import ensure_wallet_bootstrap
 from services.auth.thinking_coin.school_consult_validation import (
     NAME_MAX_LEN,
@@ -35,10 +37,14 @@ from services.auth.thinking_coin.eligibility import user_eligible_for_thinking_c
 from services.auth.thinking_coin.ledger_enrichment import collect_earn_task_ids, load_earn_tasks_by_ids
 from services.auth.thinking_coin.ledger_queries import fetch_ledger_page
 from services.auth.thinking_coin.wallet_payload import build_wallet_payload
+from services.markets.alipay_common import minor_to_yuan_str, trade_notify_url
+from services.markets.alipay_precreate import precreate_qr_code
+from services.markets.alipay_settings import load_alipay_config
 from services.redis.cache.redis_org_cache import org_cache
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 from utils.auth import get_current_user
 from utils.auth.thinking_coin_config import feature_thinking_coins_enabled
+from utils.db.rls_request import bind_system_bootstrap_rls_dependency
 
 logger = logging.getLogger(__name__)
 
@@ -263,6 +269,21 @@ class SchoolConsultationResponse(BaseModel):
     ok: bool = True
 
 
+class AlipayTopupBody(BaseModel):
+    """Whole-yuan amount for the test thinking-coin checkout."""
+
+    yuan: int = Field(ge=1, le=100)
+
+
+class AlipayTopupResponse(BaseModel):
+    """Pending Alipay order and the QR code the buyer scans."""
+
+    order_id: int
+    amount_minor: int
+    coins: int
+    qr_code: str
+
+
 @router.post("/school-consultation", response_model=SchoolConsultationResponse)
 async def post_school_consultation(
     body: SchoolConsultationBody,
@@ -303,3 +324,57 @@ async def post_school_consultation(
     if status_code != 200:
         raise HTTPException(status_code=status_code, detail=detail)
     return SchoolConsultationResponse(ok=True)
+
+
+@router.post("/alipay-topup", response_model=AlipayTopupResponse)
+async def post_alipay_topup(
+    body: AlipayTopupBody,
+    request: Request,
+    _catalog_rls: None = Depends(bind_system_bootstrap_rls_dependency),
+    db: AsyncSession = Depends(get_async_db),
+    current_user: User = Depends(get_current_user),
+) -> AlipayTopupResponse:
+    """Create a pending Alipay order. Coins land after payment notify or trade query."""
+    if not feature_thinking_coins_enabled():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Not found")
+    require_markets_enabled()
+    org = await _load_org(current_user)
+    if not user_eligible_for_thinking_coins(current_user, org):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Thinking coins are not available for this account",
+        )
+    identifier = get_rate_limit_identifier(current_user, request)
+    await check_endpoint_rate_limit(
+        "thinking_coin_alipay_topup",
+        identifier,
+        max_requests=30,
+        window_seconds=3600,
+    )
+    order = await create_topup_order(db, user_id=int(current_user.id), yuan=body.yuan)
+    cfg = load_alipay_config()
+    if cfg is None or not cfg.notify_base_url:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Alipay is not configured",
+        )
+    try:
+        qr_code = precreate_qr_code(
+            cfg=cfg,
+            out_trade_no=order.out_trade_no,
+            total_amount_yuan=minor_to_yuan_str(order.amount_minor),
+            subject=f"思维币 {coins_for_yuan(body.yuan)}",
+            notify_url=trade_notify_url(cfg),
+        )
+    except ValueError as exc:
+        logger.warning("[ThinkingCoins] Alipay QR failed order_id=%s", order.id)
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Alipay QR code failed",
+        ) from exc
+    return AlipayTopupResponse(
+        order_id=order.id,
+        amount_minor=order.amount_minor,
+        coins=coins_for_yuan(body.yuan),
+        qr_code=qr_code,
+    )

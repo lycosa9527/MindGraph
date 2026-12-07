@@ -22,27 +22,23 @@ import {
   Users,
 } from '@lucide/vue'
 
+import AdminSwissSegmented from '@/components/admin/swiss/AdminSwissSegmented.vue'
+import ThinkingCoinsPersonalPurchasePanel from '@/components/auth/ThinkingCoinsPersonalPurchasePanel.vue'
 import I18nText from '@/components/common/I18nText.vue'
 import SwissGlassCard from '@/components/common/SwissGlassCard.vue'
-import { SHOW_PERSONAL_SUBSCRIPTION_TAB } from '@/composables/auth/thinkingCoinsUpgradeUi'
 import { patchEarnTasksFromMutation } from '@/composables/auth/useThinkingCoinSync'
 import { formatThinkingCoinBalance, useThinkingCoins } from '@/composables/auth/useThinkingCoins'
 import { eventBus } from '@/composables/core/useEventBus'
 import { useLanguage } from '@/composables/core/useLanguage'
 import type { ThinkingCoinEarnTask } from '@/types/thinkingCoins'
 
-const PERSONAL_TIERS = ['trial', 'monthly', 'sub', 'annual'] as const
+type SubscriptionPlanTab = 'personal' | 'school'
 
 type TaskTheme = {
   card: string
   iconWrap: string
   icon: string
   reward: string
-}
-
-type TierTheme = {
-  stripe: string
-  ring: string
 }
 
 const props = defineProps<{
@@ -67,8 +63,7 @@ const {
   handleTaskClick,
 } = useThinkingCoins()
 
-/** false = personal, true = school */
-const subscriptionTab = ref(!SHOW_PERSONAL_SUBSCRIPTION_TAB)
+const subscriptionTab = ref<SubscriptionPlanTab>('school')
 const subscriptionSectionRef = ref<HTMLElement | null>(null)
 const ledgerOpen = ref(false)
 const ledgerPage = ref(1)
@@ -108,24 +103,19 @@ const TASK_THEMES: TaskTheme[] = [
   },
 ]
 
-const TIER_THEMES: Record<(typeof PERSONAL_TIERS)[number], TierTheme> = {
-  trial: {
-    stripe: 'tc-tier-stripe--stone',
-    ring: 'border-stone-200',
+const subscriptionTabOptions = computed(() => [
+  {
+    label: t('thinkingCoins.schoolTab'),
+    labelKey: 'thinkingCoins.schoolTab',
+    value: 'school' as const,
   },
-  monthly: {
-    stripe: 'tc-tier-stripe--amber',
-    ring: 'border-amber-200',
+  {
+    label: t('thinkingCoins.personalTab'),
+    labelKey: 'thinkingCoins.personalTab',
+    value: 'personal' as const,
+    badgeKey: 'thinkingCoins.personal.testBadge',
   },
-  sub: {
-    stripe: 'tc-tier-stripe--rose',
-    ring: 'border-rose-200',
-  },
-  annual: {
-    stripe: 'tc-tier-stripe--emerald',
-    ring: 'border-emerald-200',
-  },
-}
+])
 
 const ledgerHasMore = computed(() => {
   if (!ledger.value) {
@@ -194,14 +184,6 @@ function taskIsActionable(task: ThinkingCoinEarnTask): boolean {
   return false
 }
 
-function tierLabel(tier: (typeof PERSONAL_TIERS)[number]): string {
-  return t(`thinkingCoins.tier.${tier}`)
-}
-
-function tierTheme(tier: (typeof PERSONAL_TIERS)[number]): TierTheme {
-  return TIER_THEMES[tier]
-}
-
 async function loadData() {
   await fetchWallet()
   if (ledgerOpen.value) {
@@ -213,7 +195,7 @@ watch(
   () => props.visible,
   (open) => {
     if (open) {
-      subscriptionTab.value = !SHOW_PERSONAL_SUBSCRIPTION_TAB
+      subscriptionTab.value = 'school'
       void loadData().then(() => {
         if (props.initialTab === 'subscription' && subscriptionSectionRef.value) {
           subscriptionSectionRef.value.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -264,7 +246,7 @@ function closeModal() {
 }
 
 function onUpgradeClick() {
-  subscriptionTab.value = true
+  subscriptionTab.value = 'school'
   subscriptionSectionRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 </script>
@@ -444,69 +426,19 @@ function onUpgradeClick() {
           <I18nText k="thinkingCoins.subscriptionRef" />
         </h3>
 
-        <div
-          v-if="SHOW_PERSONAL_SUBSCRIPTION_TAB"
-          class="mb-4 inline-flex rounded-full border border-stone-200 bg-stone-50 p-0.5"
-        >
-          <button
-            type="button"
-            class="rounded-full px-4 py-1.5 text-sm font-medium transition"
-            :class="
-              !subscriptionTab
-                ? 'bg-stone-900 text-white shadow-sm'
-                : 'text-stone-600 hover:text-stone-900'
-            "
-            @click="subscriptionTab = false"
-          >
-            <I18nText k="thinkingCoins.personalTab" />
-          </button>
-          <button
-            type="button"
-            class="rounded-full px-4 py-1.5 text-sm font-medium transition"
-            :class="
-              subscriptionTab
-                ? 'bg-stone-900 text-white shadow-sm'
-                : 'text-stone-600 hover:text-stone-900'
-            "
-            @click="subscriptionTab = true"
-          >
-            <I18nText k="thinkingCoins.schoolTab" />
-          </button>
-        </div>
+        <AdminSwissSegmented
+          v-model="subscriptionTab"
+          class="mb-4"
+          equal
+          fit
+          :options="subscriptionTabOptions"
+          :aria-label="t('thinkingCoins.subscriptionRef')"
+        />
 
-        <div
-          v-if="SHOW_PERSONAL_SUBSCRIPTION_TAB && !subscriptionTab"
-          class="grid grid-cols-1 gap-3 sm:grid-cols-2"
-        >
-          <div
-            v-for="tier in PERSONAL_TIERS"
-            :key="tier"
-            class="tc-tier-card overflow-hidden rounded-xl border bg-white"
-            :class="tierTheme(tier).ring"
-          >
-            <div
-              class="tc-tier-stripe h-1.5"
-              :class="tierTheme(tier).stripe"
-            />
-            <div class="p-4">
-              <div class="mb-2 text-sm font-semibold text-stone-800">
-                {{ tierLabel(tier) }}
-              </div>
-              <div class="mb-2 text-xl font-bold text-stone-400 blur-[6px] select-none">¥ ··</div>
-              <div class="mb-3 text-xs text-stone-500">
-                <I18nText k="thinkingCoins.pricePending" />
-              </div>
-              <button
-                type="button"
-                disabled
-                class="w-full cursor-not-allowed rounded-lg border border-stone-200 py-2 text-xs font-medium text-stone-400"
-              >
-                <I18nText k="thinkingCoins.comingSoon" />
-              </button>
-            </div>
-          </div>
-        </div>
-
+        <ThinkingCoinsPersonalPurchasePanel
+          v-if="subscriptionTab === 'personal'"
+          @credited="loadData"
+        />
         <div
           v-else
           class="rounded-xl border border-sky-200 bg-sky-50 px-4 py-4 text-sm leading-relaxed text-sky-900"
@@ -538,21 +470,5 @@ function onUpgradeClick() {
 .tc-upgrade-btn:hover {
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
-}
-
-.tc-tier-stripe--stone {
-  background: #78716c;
-}
-
-.tc-tier-stripe--amber {
-  background: linear-gradient(90deg, #f59e0b, #fbbf24);
-}
-
-.tc-tier-stripe--rose {
-  background: linear-gradient(90deg, #f43f5e, #fb7185);
-}
-
-.tc-tier-stripe--emerald {
-  background: linear-gradient(90deg, #10b981, #34d399);
 }
 </style>

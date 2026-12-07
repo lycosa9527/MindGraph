@@ -45,13 +45,6 @@ export function buildUpgradePageTaskCards(tasks: ThinkingCoinEarnTask[]): Upgrad
   })
 }
 
-export const PERSONAL_PLAN_TIERS = ['trial', 'monthly', 'sub', 'annual'] as const
-
-export type PersonalPlanTier = (typeof PERSONAL_PLAN_TIERS)[number]
-
-/** Temporary: hide personal subscription plans; school edition only. */
-export const SHOW_PERSONAL_SUBSCRIPTION_TAB = false
-
 export type TaskTheme = {
   card: string
   iconWrap: string
@@ -124,40 +117,4 @@ export function taskIsActionable(task: ThinkingCoinEarnTask): boolean {
     return false
   }
   return false
-}
-
-export function planBadgeKeys(tier: PersonalPlanTier): string[] {
-  if (tier === 'monthly') {
-    return ['thinkingCoins.plan.badge.monthlyCoins']
-  }
-  if (tier === 'sub') {
-    return ['thinkingCoins.plan.badge.monthlyCoins', 'thinkingCoins.plan.badge.trialMultiplier']
-  }
-  if (tier === 'annual') {
-    return ['thinkingCoins.plan.badge.annualCoins', 'thinkingCoins.plan.badge.annualSave']
-  }
-  return []
-}
-
-export function planFeatureKeys(tier: PersonalPlanTier): string[] {
-  const common = ['thinkingCoins.plan.feature.nonAi', 'thinkingCoins.plan.feature.showcase']
-  if (tier === 'trial') {
-    return [
-      'thinkingCoins.plan.feature.trialCoins',
-      'thinkingCoins.plan.feature.trialDiagrams',
-      ...common,
-    ]
-  }
-  if (tier === 'monthly' || tier === 'sub') {
-    return [
-      'thinkingCoins.plan.feature.paidCoins800',
-      ...common,
-      'thinkingCoins.plan.feature.storage1gb',
-    ]
-  }
-  return [
-    'thinkingCoins.plan.feature.paidCoins900',
-    ...common,
-    'thinkingCoins.plan.feature.storage2gb',
-  ]
 }

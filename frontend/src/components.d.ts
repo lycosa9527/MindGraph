@@ -494,6 +494,7 @@ declare module 'vue' {
     TestServerWatermark: typeof import('./components/common/TestServerWatermark.vue')['default']
     ThinkingCoinInsufficientHost: typeof import('./components/auth/ThinkingCoinInsufficientHost.vue')['default']
     ThinkingCoinsModal: typeof import('./components/auth/ThinkingCoinsModal.vue')['default']
+    ThinkingCoinsPersonalPurchasePanel: typeof import('./components/auth/ThinkingCoinsPersonalPurchasePanel.vue')['default']
     ThinkingCoinsSchoolSubscriptionPanel: typeof import('./components/auth/ThinkingCoinsSchoolSubscriptionPanel.vue')['default']
     ThinkingCoinsSubscriptionSection: typeof import('./components/auth/ThinkingCoinsSubscriptionSection.vue')['default']
     ThinkingCoinsUpgradePanel: typeof import('./components/auth/ThinkingCoinsUpgradePanel.vue')['default']
