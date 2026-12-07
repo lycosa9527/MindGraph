@@ -59,21 +59,41 @@ def root_certificate_sn(certs: list[x509.Certificate]) -> str:
     return "_".join(serials)
 
 
-def _wrap_oneline_pkcs8(raw: str) -> str:
+def _pem_from_oneline(raw: str, label: str) -> str:
+    """Wrap a key-tool one-liner, or return PEM that already has markers."""
     if "BEGIN" in raw:
-        return raw
+        return raw if raw.endswith("\n") else f"{raw}\n"
     body = "".join(raw.split())
     wrapped = "\n".join(body[i : i + 64] for i in range(0, len(body), 64))
-    return f"-----BEGIN PRIVATE KEY-----\n{wrapped}\n-----END PRIVATE KEY-----"
+    return f"-----BEGIN {label}-----\n{wrapped}\n-----END {label}-----\n"
+
+
+def _candidate_pems(raw: str) -> list[str]:
+    """PKCS#8 is the Java key tool; PKCS#1 is the non-Java / Python key."""
+    text = raw.strip().replace("\r\n", "\n")
+    if "BEGIN RSA PRIVATE KEY" in text:
+        return [_pem_from_oneline(text, "RSA PRIVATE KEY")]
+    if "BEGIN PRIVATE KEY" in text:
+        return [_pem_from_oneline(text, "PRIVATE KEY")]
+    return [
+        _pem_from_oneline(text, "PRIVATE KEY"),
+        _pem_from_oneline(text, "RSA PRIVATE KEY"),
+    ]
 
 
 def load_rsa_private_key(raw: str) -> RSAPrivateKey:
-    """Load PKCS#8 (key-tool one-liner) or PEM PKCS#1 app private key."""
-    pem = _wrap_oneline_pkcs8(raw.strip().replace("\r\n", "\n"))
-    loaded = serialization.load_pem_private_key(pem.encode("utf-8"), password=None)
-    if not isinstance(loaded, RSAPrivateKey):
-        raise ValueError("Alipay app private key is not RSA")
-    return loaded
+    """Load a PKCS#8 or PKCS#1 app private key, including the key-tool one-liner."""
+    last_error: ValueError | None = None
+    for pem in _candidate_pems(raw):
+        try:
+            loaded = serialization.load_pem_private_key(pem.encode("utf-8"), password=None)
+        except ValueError as exc:
+            last_error = exc
+            continue
+        if not isinstance(loaded, RSAPrivateKey):
+            raise ValueError("Alipay app private key is not RSA")
+        return loaded
+    raise ValueError("Alipay app private key is not RSA PKCS#8 or PKCS#1") from last_error
 
 
 def pkcs1_one_line(private_key: RSAPrivateKey) -> str:

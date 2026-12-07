@@ -123,6 +123,33 @@ def test_feature_flags_name_the_missing_keys(monkeypatch: pytest.MonkeyPatch) ->
     ]
 
 
+def test_live_gateway_rejects_sandbox_app_id(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A 9021 app id cannot start against the live Alipay gateway."""
+    _ready_env(monkeypatch)
+    monkeypatch.setenv("FEATURE_MARKETS", "True")
+    monkeypatch.setenv("ALIPAY_APP_ID", "9021000173695074")
+    monkeypatch.setenv("ALIPAY_NOTIFY_BASE_URL", "https://test.mindspringedu.com")
+    monkeypatch.setenv("ALIPAY_SANDBOX", "false")
+    monkeypatch.setenv("ALIPAY_APP_PRIVATE_KEY", "key")
+    monkeypatch.setenv("ALIPAY_ALIPAY_PUBLIC_KEY", "pub")
+    gaps = gate.collect_startup_env_gaps()
+    assert [gap.title for gap in gaps] == ["FEATURE_MARKETS"]
+    assert "ALIPAY_SANDBOX=true" in "\n".join(gaps[0].lines)
+
+
+def test_sandbox_gateway_rejects_live_app_id(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A 2021 app id cannot start while ALIPAY_SANDBOX is still true."""
+    _ready_env(monkeypatch)
+    monkeypatch.setenv("FEATURE_MARKETS", "True")
+    monkeypatch.setenv("ALIPAY_APP_ID", "2021000111111111")
+    monkeypatch.setenv("ALIPAY_NOTIFY_BASE_URL", "https://test.mindspringedu.com")
+    monkeypatch.setenv("ALIPAY_SANDBOX", "true")
+    monkeypatch.setenv("ALIPAY_APP_PRIVATE_KEY", "key")
+    monkeypatch.setenv("ALIPAY_ALIPAY_PUBLIC_KEY", "pub")
+    gaps = gate.collect_startup_env_gaps()
+    assert "ALIPAY_SANDBOX=false" in "\n".join(gaps[0].lines)
+
+
 def test_clip_teaching_names_vod_credentials(monkeypatch: pytest.MonkeyPatch) -> None:
     """Clip teaching uses the same Tencent VOD keys as the online library."""
     _ready_env(monkeypatch)

@@ -15,7 +15,11 @@ from services.markets.alipay_settings import (
     ALIPAY_GATEWAY_SANDBOX,
     AlipayEnvConfig,
 )
-from services.markets.alipay_trade_query import _parse_query_payload, query_paid_trade_fields
+from services.markets.alipay_trade_query import (
+    _parse_query_payload,
+    alipay_trade_state,
+    query_paid_trade_fields,
+)
 
 
 def _cfg(*, sandbox: bool = False) -> AlipayEnvConfig:
@@ -117,3 +121,14 @@ def test_query_paid_trade_fields() -> None:
     assert paid == ("2026082922001", "19.90")
     assert query_paid_trade_fields({"code": "10000", "trade_status": "WAIT_BUYER_PAY"}) is None
     assert query_paid_trade_fields({"code": "40004"}) is None
+
+
+def test_alipay_trade_state_matches_buyer_outcomes() -> None:
+    """Query statuses map to waiting, pending, paid, closed, and failed."""
+    assert alipay_trade_state(None) is None
+    assert alipay_trade_state({"code": "40004", "sub_code": "ACQ.TRADE_NOT_EXIST"}) == "waiting"
+    assert alipay_trade_state({"code": "10000", "trade_status": "WAIT_BUYER_PAY"}) == "pending"
+    assert alipay_trade_state({"code": "10000", "trade_status": "TRADE_SUCCESS"}) == "paid"
+    assert alipay_trade_state({"code": "10000", "trade_status": "TRADE_FINISHED"}) == "paid"
+    assert alipay_trade_state({"code": "10000", "trade_status": "TRADE_CLOSED"}) == "closed"
+    assert alipay_trade_state({"code": "40004", "sub_code": "ACQ.SYSTEM_ERROR"}) == "failed"

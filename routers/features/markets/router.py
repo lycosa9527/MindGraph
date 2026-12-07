@@ -40,6 +40,7 @@ from services.markets.alipay_common import (
 from services.markets.alipay_notify_dispatch import dispatch_alipay_notify
 from services.markets.alipay_page_pay import build_page_pay_form_html
 from services.markets.alipay_settings import AlipayEnvConfig, load_alipay_config
+from services.markets.alipay_trade_query import alipay_trade_state, query_trade_by_out_trade_no
 from services.markets.notify_process import fulfill_pending_order_from_query
 from services.markets.entitlement_service import entitlement_to_dict, list_active_entitlements
 from services.markets.subscription_service import (
@@ -135,9 +136,10 @@ class OrderOut(BaseModel):
     currency: str
     subscription_id: Optional[int] = None
     created_at: str
+    alipay_state: Optional[str] = None
 
 
-def _order_out(order: MarketOrder) -> OrderOut:
+def _order_out(order: MarketOrder, alipay_state: str | None = None) -> OrderOut:
     """Map an order row to the public schema."""
     return OrderOut(
         id=order.id,
@@ -148,6 +150,7 @@ def _order_out(order: MarketOrder) -> OrderOut:
         currency=order.currency,
         subscription_id=order.subscription_id,
         created_at=order.created_at.isoformat() if order.created_at else "",
+        alipay_state=alipay_state,
     )
 
 
@@ -331,11 +334,14 @@ async def get_order(
     order = await orepo.get_by_id(order_id)
     if order is None or order.user_id != user.id:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
+    alipay_state: str | None = "paid" if order.status == "paid" else None
     if order.status == "pending":
         cfg = load_alipay_config()
+        body: dict[str, Any] | None = None
         if cfg is not None:
+            body = query_trade_by_out_trade_no(cfg, order.out_trade_no)
             try:
-                order = await fulfill_pending_order_from_query(db, order, cfg)
+                order = await fulfill_pending_order_from_query(db, order, cfg, body, have_query=True)
             except DATABASE_ERRORS:
                 logger.exception("[Markets] Trade query fulfill failed order_id=%s", order_id)
                 await db.rollback()
@@ -345,7 +351,13 @@ async def get_order(
                         status_code=status.HTTP_404_NOT_FOUND,
                         detail="Order not found",
                     ) from None
-    return _order_out(order)
+        if order.status == "paid":
+            alipay_state = "paid"
+        else:
+            alipay_state = alipay_trade_state(body)
+            if alipay_state == "paid":
+                alipay_state = "pending"
+    return _order_out(order, alipay_state=alipay_state)
 
 
 @router.get("/orders", response_model=list[OrderOut])

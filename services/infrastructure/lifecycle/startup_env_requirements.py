@@ -29,7 +29,7 @@ from services.auth.tsec.config import (
 from services.features.vod.credentials import vod_credentials_configured
 from services.infrastructure.process.fatal_process_exit import fatal_startup_exit
 from services.markets.alipay_certs import cert_bundle_present
-from services.markets.alipay_settings import resolve_alipay_cert_dir
+from services.markets.alipay_settings import alipay_gateway_problems, resolve_alipay_cert_dir
 from utils.dify_mindmate_user_id import describe_mindmate_dify_user_prefix_error
 from utils.public_hosts import CANONICAL_PUBLIC_ORIGIN
 
@@ -203,6 +203,14 @@ def _markets_gap() -> StartupEnvGap | None:
     certs_ready = bool(app_id) and not _is_template(app_id) and cert_bundle_present(resolve_alipay_cert_dir(), app_id)
     if not keys_ready and not certs_ready:
         missing.append("data/alipay-certs/ (or ALIPAY_APP_PRIVATE_KEY + ALIPAY_ALIPAY_PUBLIC_KEY)")
+    if app_id and not _is_template(app_id):
+        missing.extend(
+            alipay_gateway_problems(
+                app_id,
+                sandbox=_truthy("ALIPAY_SANDBOX"),
+                notify_base=_raw("ALIPAY_NOTIFY_BASE_URL"),
+            )
+        )
     if not missing:
         return None
     return StartupEnvGap(

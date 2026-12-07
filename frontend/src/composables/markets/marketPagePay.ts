@@ -12,6 +12,7 @@ export interface MarketOrderSnapshot {
   status: string
   amount_minor: number
   currency: string
+  alipay_state?: string | null
 }
 
 export function formatListingYuan(priceMinor: number): string {

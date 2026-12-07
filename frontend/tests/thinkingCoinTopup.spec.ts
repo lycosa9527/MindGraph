@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+  alipayPaymentToast,
   coinsForYuan,
+  formatQrCountdown,
   parseTopupYuan,
   thinkingCoinQrImageUrl,
 } from '@/composables/auth/thinkingCoinTopup'
@@ -19,6 +21,21 @@ describe('thinking coin test top-up', () => {
     expect(parseTopupYuan('101')).toBeNull()
     expect(parseTopupYuan('1.5')).toBeNull()
     expect(parseTopupYuan('')).toBeNull()
+  })
+
+  it('formats the two-minute Alipay countdown', () => {
+    expect(formatQrCountdown(120)).toBe('2:00')
+    expect(formatQrCountdown(90)).toBe('1:30')
+    expect(formatQrCountdown(0)).toBe('0:00')
+  })
+
+  it('toasts paid, pending, closed, and failed, and stays quiet before a scan', () => {
+    expect(alipayPaymentToast('waiting')).toBeNull()
+    expect(alipayPaymentToast(null)).toBeNull()
+    expect(alipayPaymentToast('paid')?.type).toBe('success')
+    expect(alipayPaymentToast('pending')?.type).toBe('info')
+    expect(alipayPaymentToast('closed')?.type).toBe('warning')
+    expect(alipayPaymentToast('failed')?.type).toBe('error')
   })
 
   it('builds the in-app QR image from the Alipay code', () => {

@@ -8,7 +8,13 @@ import pytest
 
 from services.auth.thinking_coin import alipay_topup as topup
 from services.markets.alipay_common import markets_return_url
-from services.markets.alipay_precreate import qr_code_from_precreate_body
+from services.markets.alipay_precreate import QR_TIMEOUT_EXPRESS, QR_TIMEOUT_SECONDS, qr_code_from_precreate_body
+
+
+def test_qr_lifetime_matches_alipay_minute_units() -> None:
+    """Alipay closes the code on a whole-minute timeout, so the page uses 2 minutes."""
+    assert QR_TIMEOUT_EXPRESS == "2m"
+    assert QR_TIMEOUT_SECONDS == 120
 
 
 def test_precreate_body_returns_qr_code() -> None:

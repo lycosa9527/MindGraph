@@ -38,7 +38,7 @@ from services.auth.thinking_coin.ledger_enrichment import collect_earn_task_ids,
 from services.auth.thinking_coin.ledger_queries import fetch_ledger_page
 from services.auth.thinking_coin.wallet_payload import build_wallet_payload
 from services.markets.alipay_common import minor_to_yuan_str, trade_notify_url
-from services.markets.alipay_precreate import precreate_qr_code
+from services.markets.alipay_precreate import QR_TIMEOUT_SECONDS, precreate_qr_code
 from services.markets.alipay_settings import load_alipay_config
 from services.redis.cache.redis_org_cache import org_cache
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
@@ -282,6 +282,7 @@ class AlipayTopupResponse(BaseModel):
     amount_minor: int
     coins: int
     qr_code: str
+    expires_in_seconds: int
 
 
 @router.post("/school-consultation", response_model=SchoolConsultationResponse)
@@ -348,7 +349,7 @@ async def post_alipay_topup(
     await check_endpoint_rate_limit(
         "thinking_coin_alipay_topup",
         identifier,
-        max_requests=30,
+        max_requests=60,
         window_seconds=3600,
     )
     order = await create_topup_order(db, user_id=int(current_user.id), yuan=body.yuan)
@@ -377,4 +378,5 @@ async def post_alipay_topup(
         amount_minor=order.amount_minor,
         coins=coins_for_yuan(body.yuan),
         qr_code=qr_code,
+        expires_in_seconds=QR_TIMEOUT_SECONDS,
     )

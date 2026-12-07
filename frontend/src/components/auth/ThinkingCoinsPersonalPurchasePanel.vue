@@ -8,15 +8,21 @@ import { useRoute, useRouter } from 'vue-router'
 import { Coins, Loader2 } from '@lucide/vue'
 
 import {
+  THINKING_COIN_QR_GRACE_MS,
+  THINKING_COIN_QR_POLL_MS,
+  THINKING_COIN_QR_TTL_SECONDS,
   THINKING_COIN_YUAN_MAX,
   THINKING_COIN_YUAN_PRESETS,
+  alipayPaymentToast,
   coinsForYuan,
   createThinkingCoinTopup,
+  formatQrCountdown,
   parseTopupYuan,
   thinkingCoinQrImageUrl,
 } from '@/composables/auth/thinkingCoinTopup'
 import { useFeatureFlags } from '@/composables/core/useFeatureFlags'
 import { useLanguage } from '@/composables/core/useLanguage'
+import { useNotifications } from '@/composables/core/useNotifications'
 import { fetchMarketOrder, parseAlipayReturnOrderId } from '@/composables/markets/marketPagePay'
 
 const emit = defineEmits<{
@@ -24,6 +30,7 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useLanguage()
+const notify = useNotifications()
 const route = useRoute()
 const router = useRouter()
 const { featureMarkets, isLoading: flagsLoading } = useFeatureFlags()
@@ -34,12 +41,19 @@ const orderId = ref<number | null>(null)
 const qrLoading = ref(false)
 const qrReady = ref(false)
 const watching = ref(false)
+const expiresAt = ref(0)
+const nowMs = ref(Date.now())
+const buyerState = ref<string | null>(null)
 const payError = ref('')
 const settling = ref(false)
 let qrSeq = 0
+let graceOrderId: number | null = null
+let graceUntil = 0
 let qrDelay: ReturnType<typeof setTimeout> | null = null
 let pollTimer: ReturnType<typeof setTimeout> | null = null
 let settleTimer: ReturnType<typeof setTimeout> | null = null
+let clockTimer: ReturnType<typeof setInterval> | null = null
+const toastedPayments = new Set<string>()
 
 const yuan = computed(() => parseTopupYuan(yuanText.value))
 const coins = computed(() => (yuan.value === null ? 0 : coinsForYuan(yuan.value)))
@@ -53,6 +67,25 @@ const showQrSpinner = computed(() => {
     return true
   }
   return Boolean(qrImageSrc.value) && !qrReady.value
+})
+const remainingSeconds = computed(() => {
+  if (expiresAt.value <= 0) {
+    return 0
+  }
+  return Math.max(0, Math.ceil((expiresAt.value - nowMs.value) / 1000))
+})
+const countdownLabel = computed(() => formatQrCountdown(remainingSeconds.value))
+const paymentStatus = computed(() => alipayPaymentToast(buyerState.value))
+const paymentStatusKey = computed(() => paymentStatus.value?.key ?? '')
+const paymentStatusClass = computed(() => {
+  const type = paymentStatus.value?.type
+  if (type === 'success') {
+    return 'text-emerald-700'
+  }
+  if (type === 'info') {
+    return 'text-stone-800'
+  }
+  return 'text-rose-700'
 })
 
 const instructions = ['thinkingCoins.personal.lead', 'thinkingCoins.personal.persist'] as const
@@ -72,6 +105,31 @@ function clearTimer(timer: ReturnType<typeof setTimeout> | null): void {
   }
 }
 
+function toastPayment(id: number, state: string | null | undefined): void {
+  const toast = alipayPaymentToast(state)
+  if (toast === null) {
+    return
+  }
+  const mark = `${id}:${toast.type}`
+  if (toastedPayments.has(mark)) {
+    return
+  }
+  toastedPayments.add(mark)
+  if (toast.type === 'success') {
+    notify.successKey(toast.key)
+    return
+  }
+  if (toast.type === 'info') {
+    notify.infoKey(toast.key)
+    return
+  }
+  if (toast.type === 'warning') {
+    notify.warningKey(toast.key)
+    return
+  }
+  notify.errorKey(toast.key)
+}
+
 function stopPolling(): void {
   clearTimer(pollTimer)
   pollTimer = null
@@ -79,34 +137,58 @@ function stopPolling(): void {
 }
 
 async function pollOrder(seq: number): Promise<void> {
-  if (seq !== qrSeq || orderId.value === null) {
+  if (seq !== qrSeq) {
     return
   }
+  const ids: number[] = []
+  if (orderId.value !== null) {
+    ids.push(orderId.value)
+  }
+  if (graceOrderId !== null && graceOrderId !== orderId.value && Date.now() < graceUntil) {
+    ids.push(graceOrderId)
+  } else if (graceOrderId !== null && Date.now() >= graceUntil) {
+    graceOrderId = null
+  }
   try {
-    const order = await fetchMarketOrder(orderId.value)
-    if (seq !== qrSeq) {
-      return
-    }
-    if (order.status === 'paid') {
-      watching.value = false
-      emit('credited')
-      payError.value = ''
-      return
+    for (const id of ids) {
+      const order = await fetchMarketOrder(id)
+      if (seq !== qrSeq) {
+        return
+      }
+      const state = order.status === 'paid' ? 'paid' : order.alipay_state
+      if (state === 'paid' || id === orderId.value) {
+        buyerState.value = state ?? null
+      }
+      toastPayment(id, state)
+      if (state === 'paid') {
+        watching.value = false
+        expiresAt.value = 0
+        graceOrderId = null
+        emit('credited')
+        payError.value = ''
+        return
+      }
     }
   } catch {
     if (seq !== qrSeq) {
       return
     }
   }
+  const graceLive = graceOrderId !== null && Date.now() < graceUntil
+  if (seq !== qrSeq || (!watching.value && !graceLive)) {
+    return
+  }
   pollTimer = setTimeout(() => {
     void pollOrder(seq)
-  }, 2000)
+  }, THINKING_COIN_QR_POLL_MS)
 }
 
 async function loadQr(amount: number | null): Promise<void> {
   stopPolling()
   qrCode.value = ''
   orderId.value = null
+  expiresAt.value = 0
+  buyerState.value = null
   if (amount === null || flagsLoading.value || !featureMarkets.value) {
     qrLoading.value = false
     return
@@ -121,6 +203,12 @@ async function loadQr(amount: number | null): Promise<void> {
     }
     qrCode.value = order.qr_code
     orderId.value = order.order_id
+    const ttlSeconds =
+      order.expires_in_seconds && order.expires_in_seconds > 0
+        ? order.expires_in_seconds
+        : THINKING_COIN_QR_TTL_SECONDS
+    expiresAt.value = Date.now() + ttlSeconds * 1000
+    nowMs.value = Date.now()
     watching.value = true
     void pollOrder(seq)
   } catch {
@@ -128,11 +216,32 @@ async function loadQr(amount: number | null): Promise<void> {
       return
     }
     payError.value = t('thinkingCoins.personal.payFailed')
+    notify.errorKey('thinkingCoins.personal.payFailed')
+    if (graceOrderId !== null && Date.now() < graceUntil) {
+      watching.value = true
+      void pollOrder(seq)
+    }
   } finally {
     if (seq === qrSeq) {
       qrLoading.value = false
     }
   }
+}
+
+function tickQrClock(): void {
+  nowMs.value = Date.now()
+  if (qrLoading.value || !watching.value || expiresAt.value <= 0) {
+    return
+  }
+  if (nowMs.value < expiresAt.value) {
+    return
+  }
+  expiresAt.value = 0
+  if (orderId.value !== null) {
+    graceOrderId = orderId.value
+    graceUntil = Date.now() + THINKING_COIN_QR_GRACE_MS
+  }
+  void loadQr(yuan.value)
 }
 
 function scheduleQr(amount: number | null): void {
@@ -169,6 +278,7 @@ async function settleReturnOrder(): Promise<void> {
     }
   } catch {
     payError.value = t('thinkingCoins.personal.payFailed')
+    notify.errorKey('thinkingCoins.personal.payFailed')
   } finally {
     settling.value = false
     clearTimer(settleTimer)
@@ -183,13 +293,19 @@ watch([yuan, featureMarkets, flagsLoading], () => {
 onMounted(() => {
   scheduleQr(yuan.value)
   void settleReturnOrder()
+  clockTimer = setInterval(tickQrClock, 1000)
 })
 
 onUnmounted(() => {
   qrSeq += 1
+  graceOrderId = null
   clearTimer(qrDelay)
   stopPolling()
   clearTimer(settleTimer)
+  if (clockTimer !== null) {
+    clearInterval(clockTimer)
+    clockTimer = null
+  }
 })
 </script>
 
@@ -286,30 +402,49 @@ onUnmounted(() => {
           <I18nText k="thinkingCoins.personal.marketsOff" />
         </p>
         <template v-else>
-          <div class="relative flex h-44 w-44 items-center justify-center">
+          <div
+            class="relative flex h-44 w-44 items-center justify-center overflow-hidden rounded-xl"
+          >
             <img
               v-if="qrImageSrc"
               :src="qrImageSrc"
               :alt="t('thinkingCoins.personal.scanHint')"
-              class="h-44 w-44"
-              :class="qrReady ? 'opacity-100' : 'opacity-0'"
+              class="h-44 w-44 transition"
+              :class="[
+                qrReady ? 'opacity-100' : 'opacity-0',
+                paymentStatus ? 'scale-105 blur-sm' : '',
+              ]"
               width="176"
               height="176"
               @load="qrReady = true"
             />
+            <div
+              v-if="paymentStatusKey && qrReady"
+              class="absolute inset-0 flex items-center justify-center bg-white/80 px-3"
+            >
+              <p
+                class="text-center text-sm font-semibold leading-snug"
+                :class="paymentStatusClass"
+              >
+                <I18nText :k="paymentStatusKey" />
+              </p>
+            </div>
             <Loader2
               v-if="showQrSpinner"
               class="absolute h-6 w-6 animate-spin text-stone-300"
             />
           </div>
           <p
-            v-if="qrReady"
+            v-if="qrReady && remainingSeconds > 0 && !paymentStatusKey"
             class="mt-2 text-center text-xs font-medium text-stone-600"
           >
-            <I18nText k="thinkingCoins.personal.scanHint" />
+            <I18nText
+              k="thinkingCoins.personal.qrCountdown"
+              :params="{ time: countdownLabel }"
+            />
           </p>
           <p
-            v-if="watching || settling"
+            v-if="settling"
             class="mt-1 text-center text-xs text-stone-400"
           >
             <I18nText k="thinkingCoins.personal.confirming" />

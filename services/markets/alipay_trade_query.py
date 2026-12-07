@@ -22,6 +22,9 @@ from services.markets.alipay_settings import AlipayEnvConfig
 logger = logging.getLogger(__name__)
 
 _PAID_TRADE_STATUSES = frozenset({"TRADE_SUCCESS", "TRADE_FINISHED"})
+_PENDING_TRADE_STATUS = "WAIT_BUYER_PAY"
+_CLOSED_TRADE_STATUS = "TRADE_CLOSED"
+_NOT_EXIST_SUB_CODE = "ACQ.TRADE_NOT_EXIST"
 _QUERY_ERRORS = (
     RequestException,
     ResponseException,
@@ -76,6 +79,31 @@ def query_trade_by_out_trade_no(cfg: AlipayEnvConfig, out_trade_no: str) -> dict
     if parsed is None:
         logger.warning("[Markets] Alipay trade.query parse failed")
     return parsed
+
+
+def alipay_trade_state(body: dict[str, Any] | None) -> str | None:
+    """Map a trade.query body to waiting, pending, paid, closed, or failed.
+
+    ``ACQ.TRADE_NOT_EXIST`` means the buyer has not scanned yet. That is waiting,
+    not a failed payment. ``None`` means the gateway call itself failed.
+    """
+    if body is None:
+        return None
+    code = str(body.get("code", ""))
+    trade_status = str(body.get("trade_status", ""))
+    if code == "10000":
+        if trade_status in _PAID_TRADE_STATUSES:
+            return "paid"
+        if trade_status == _PENDING_TRADE_STATUS:
+            return "pending"
+        if trade_status == _CLOSED_TRADE_STATUS:
+            return "closed"
+        return "failed"
+    if code == "40004" and str(body.get("sub_code", "")) == _NOT_EXIST_SUB_CODE:
+        return "waiting"
+    if code == "40004":
+        return "failed"
+    return None
 
 
 def query_paid_trade_fields(body: dict[str, Any]) -> tuple[str, str] | None:

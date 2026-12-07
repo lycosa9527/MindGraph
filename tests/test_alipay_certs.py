@@ -56,6 +56,19 @@ def test_pkcs8_oneline_converts_for_official_sdk() -> None:
     assert pkcs1.startswith("MII")
 
 
+def test_pkcs1_oneline_loads_for_python_key_tool() -> None:
+    """Alipay's non-Java key is a one-line PKCS#1 private key."""
+    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    pkcs1 = key.private_bytes(
+        encoding=serialization.Encoding.PEM,
+        format=serialization.PrivateFormat.TraditionalOpenSSL,
+        encryption_algorithm=serialization.NoEncryption(),
+    ).decode("ascii")
+    oneline = "".join(line.strip() for line in pkcs1.splitlines() if "BEGIN" not in line and "END" not in line)
+    loaded = load_rsa_private_key(oneline)
+    assert pkcs1_one_line(loaded) == oneline
+
+
 def test_load_cert_material_rejects_mismatched_private_key() -> None:
     """Test load cert material rejects mismatched private key."""
     app_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)

@@ -8,12 +8,48 @@ export const THINKING_COIN_COINS_PER_YUAN = 100
 export const THINKING_COIN_YUAN_MIN = 1
 export const THINKING_COIN_YUAN_MAX = 100
 export const THINKING_COIN_YUAN_PRESETS = [1, 5, 10] as const
+/** Alipay asks merchants to query a face-to-face order about every 5 seconds. */
+export const THINKING_COIN_QR_POLL_MS = 5000
+/** Keep the previous code in the poll briefly so a last-second scan still credits. */
+export const THINKING_COIN_QR_GRACE_MS = 60_000
+/** Fallback when the server omits expires_in_seconds. Matches the 2-minute Alipay timeout. */
+export const THINKING_COIN_QR_TTL_SECONDS = 120
 
 export interface ThinkingCoinTopupOrder {
   order_id: number
   amount_minor: number
   coins: number
   qr_code: string
+  expires_in_seconds?: number
+}
+
+export function formatQrCountdown(totalSeconds: number): string {
+  const seconds = Math.max(0, Math.floor(totalSeconds))
+  const minutes = Math.floor(seconds / 60)
+  const rest = seconds % 60
+  return `${minutes}:${rest.toString().padStart(2, '0')}`
+}
+
+export type AlipayPaymentToast = {
+  type: 'success' | 'info' | 'warning' | 'error'
+  key: string
+}
+
+/** Toast only for a real Alipay outcome. Waiting for a scan stays quiet. */
+export function alipayPaymentToast(state: string | null | undefined): AlipayPaymentToast | null {
+  if (state === 'paid') {
+    return { type: 'success', key: 'thinkingCoins.personal.toastPaid' }
+  }
+  if (state === 'pending') {
+    return { type: 'info', key: 'thinkingCoins.personal.toastPending' }
+  }
+  if (state === 'closed') {
+    return { type: 'warning', key: 'thinkingCoins.personal.toastClosed' }
+  }
+  if (state === 'failed') {
+    return { type: 'error', key: 'thinkingCoins.personal.toastFailed' }
+  }
+  return null
 }
 
 export function thinkingCoinQrImageUrl(qrCode: string, size = 220): string {

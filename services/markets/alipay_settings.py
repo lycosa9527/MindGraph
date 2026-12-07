@@ -23,6 +23,8 @@ logger = logging.getLogger(__name__)
 
 ALIPAY_GATEWAY_PRODUCTION = "https://openapi.alipay.com/gateway.do"
 ALIPAY_GATEWAY_SANDBOX = "https://openapi-sandbox.dl.alipaydev.com/gateway.do"
+_SANDBOX_APP_ID_PREFIX = "9021"
+_LIVE_APP_ID_PREFIX = "2021"
 
 
 @dataclass(frozen=True)
@@ -56,6 +58,22 @@ class AlipayEnvConfig:
     def uses_certificate_mode(self) -> bool:
         """True when the open-platform app is 证书模式."""
         return bool(self.app_cert_sn and self.alipay_root_cert_sn)
+
+
+def alipay_gateway_problems(app_id: str, *, sandbox: bool, notify_base: str) -> list[str]:
+    """Return cutover mistakes: a sandbox app on the live gateway, or the reverse.
+
+    Sandbox app ids start with 9021. Live app ids start with 2021. The live
+    gateway also requires an https notify URL.
+    """
+    problems: list[str] = []
+    if app_id.startswith(_SANDBOX_APP_ID_PREFIX) and not sandbox:
+        problems.append("ALIPAY_SANDBOX=true (app id 9021… is a sandbox app)")
+    if app_id.startswith(_LIVE_APP_ID_PREFIX) and sandbox:
+        problems.append("ALIPAY_SANDBOX=false (app id 2021… is a live app)")
+    if not sandbox and notify_base and not notify_base.lower().startswith("https://"):
+        problems.append("ALIPAY_NOTIFY_BASE_URL=https://your-public-host")
+    return problems
 
 
 def resolve_alipay_cert_dir() -> Path:

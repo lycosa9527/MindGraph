@@ -152,11 +152,14 @@ async def fulfill_pending_order_from_query(
     session: AsyncSession,
     order: MarketOrder,
     cfg: AlipayEnvConfig,
+    query_body: dict[str, Any] | None = None,
+    *,
+    have_query: bool = False,
 ) -> MarketOrder:
     """If notify is late, confirm page-pay via ``alipay.trade.query`` (docs fallback)."""
     if order.status != "pending":
         return order
-    body = query_trade_by_out_trade_no(cfg, order.out_trade_no)
+    body = query_body if have_query else query_trade_by_out_trade_no(cfg, order.out_trade_no)
     if body is None:
         return order
     paid = query_paid_trade_fields(body)

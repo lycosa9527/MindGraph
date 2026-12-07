@@ -26,6 +26,11 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.personal.rate': 'Test price: 1 yuan = 100 thinking coins.',
   'thinkingCoins.personal.doNotPay': 'This is a test. Please do not pay.',
   'thinkingCoins.personal.scanHint': 'Scan with Alipay',
+  'thinkingCoins.personal.qrCountdown': 'Scan within {time}. The code refreshes after that.',
+  'thinkingCoins.personal.toastPaid': 'Payment received. Thinking coins are in your balance.',
+  'thinkingCoins.personal.toastPending': 'Finish the payment in Alipay.',
+  'thinkingCoins.personal.toastClosed': 'This order is closed.',
+  'thinkingCoins.personal.toastFailed': 'Payment did not go through. Try again.',
   'thinkingCoins.personal.persist':
     'Purchased coins stay in your balance. They do not expire at midnight. Check-in rewards still expire the same day.',
   'thinkingCoins.personal.payWith': 'Scan the Alipay code below. The balance updates after payment.',

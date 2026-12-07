@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 import logging
-from typing import Any
+from typing import Any, Final
 
 from alipay.aop.api.domain.AlipayTradePrecreateModel import AlipayTradePrecreateModel
 from alipay.aop.api.exception.Exception import RequestException, ResponseException
@@ -21,6 +21,10 @@ from services.markets.alipay_settings import AlipayEnvConfig
 logger = logging.getLogger(__name__)
 
 FACE_TO_FACE_PRODUCT_CODE = "FACE_TO_FACE_PAYMENT"
+# timeout_express is whole minutes from 1m to 15d. 90 seconds is not a legal value.
+# 2m still leaves time to open Alipay and confirm, then the code and the trade close together.
+QR_TIMEOUT_EXPRESS: Final[str] = "2m"
+QR_TIMEOUT_SECONDS: Final[int] = 120
 _PRECREATE_ERRORS = (
     RequestException,
     OSError,
@@ -74,7 +78,7 @@ def precreate_qr_code(
     model.total_amount = total_amount_yuan
     model.subject = subject
     model.product_code = FACE_TO_FACE_PRODUCT_CODE
-    model.timeout_express = "15m"
+    model.timeout_express = QR_TIMEOUT_EXPRESS
     request = AlipayTradePrecreateRequest(biz_model=model)
     request.notify_url = notify_url
     apply_cert_sns(request, cfg)
