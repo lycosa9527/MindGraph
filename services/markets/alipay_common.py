@@ -17,6 +17,8 @@ from urllib.parse import urlencode
 from services.markets.alipay_settings import AlipayEnvConfig
 
 PAGE_PAY_PRODUCT_CODE = "FAST_INSTANT_TRADE_PAY"
+# Whole minutes, inside Alipay's 1m–15d range. An unpaid PC cashier closes with the trade.
+PAGE_PAY_TIMEOUT_EXPRESS = "15m"
 PAGE_PAY_SUBJECT_MAX = 256
 _PAGE_PAY_SUBJECT_FORBIDDEN = ("/", "=", "&")
 
@@ -82,6 +84,18 @@ def verify_notify_app_id(params: Mapping[str, Any], cfg: AlipayEnvConfig) -> boo
     """Verify notify app id."""
     app_id = get_notify_str(params, "app_id")
     return app_id is None or app_id == cfg.app_id
+
+
+def verify_notify_seller_id(params: Mapping[str, Any], expected_seller_id: str) -> bool:
+    """Accept a notice whose seller matches the app certificate PID.
+
+    Agreement notices omit ``seller_id``. Public-key mode has no certificate
+    PID, so there is nothing to compare.
+    """
+    if not expected_seller_id:
+        return True
+    seller_id = get_notify_str(params, "seller_id")
+    return seller_id is None or seller_id == expected_seller_id
 
 
 def verify_notify_amount(total_amount: str | None, expected_minor: int) -> bool:

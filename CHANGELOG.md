@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.251] - 2026-12-08
+
+> **The personal upgrade tab pays thinking coins through Alipay's PC checkout.**
+
+### Changed
+
+- **Thinking coins** — The personal tab offers Alipay, selected, and WeChat Pay, which stays unavailable. Alipay opens the PC cashier. An unpaid order closes after 15 minutes. Coins are credited when Alipay's signed notice, or a later trade query, reports the payment and the amount and merchant match the order. The test price is still 1 yuan = 100 coins.
+
+### Tests
+
+- [`tests/test_markets_page_pay.py`](tests/test_markets_page_pay.py) covers the PC cashier product code and the 15-minute close time.
+- [`tests/test_markets_b2c_subscription.py`](tests/test_markets_b2c_subscription.py) covers rejecting a notice for a different merchant.
+- [`tests/test_alipay_certs.py`](tests/test_alipay_certs.py) covers reading the merchant id from the app certificate.
+- [`tests/test_thinking_coin_alipay_topup.py`](tests/test_thinking_coin_alipay_topup.py) covers the test rate and a one-time credit.
+
 ## [5.180.250] - 2026-12-07
 
 > **Chrome extension 0.4.35 reads a Bilibili soundtrack and lets MindMate take a longer message.**

@@ -6,6 +6,7 @@ from typing import Any
 
 from services.markets.alipay_common import (
     PAGE_PAY_PRODUCT_CODE,
+    PAGE_PAY_TIMEOUT_EXPRESS,
     markets_return_url,
     page_pay_subject,
 )
@@ -91,6 +92,8 @@ def test_build_page_pay_form_sets_v3_required_fields(monkeypatch: Any) -> None:
     assert model.total_amount == "19.90"
     assert model.product_code == PAGE_PAY_PRODUCT_CODE
     assert model.product_code == "FAST_INSTANT_TRADE_PAY"
+    assert model.timeout_express == PAGE_PAY_TIMEOUT_EXPRESS
+    assert model.timeout_express == "15m"
     assert model.subject == "模板 测试 标题"
     assert model.integration_type == "PCWEB"
     assert captured["notify_url"].endswith("/api/markets/payments/alipay/notify")

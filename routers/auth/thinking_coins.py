@@ -37,8 +37,6 @@ from services.auth.thinking_coin.eligibility import user_eligible_for_thinking_c
 from services.auth.thinking_coin.ledger_enrichment import collect_earn_task_ids, load_earn_tasks_by_ids
 from services.auth.thinking_coin.ledger_queries import fetch_ledger_page
 from services.auth.thinking_coin.wallet_payload import build_wallet_payload
-from services.markets.alipay_common import minor_to_yuan_str, trade_notify_url
-from services.markets.alipay_precreate import QR_TIMEOUT_SECONDS, precreate_qr_code
 from services.markets.alipay_settings import load_alipay_config
 from services.redis.cache.redis_org_cache import org_cache
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
@@ -276,13 +274,11 @@ class AlipayTopupBody(BaseModel):
 
 
 class AlipayTopupResponse(BaseModel):
-    """Pending Alipay order and the QR code the buyer scans."""
+    """Pending order paid through Alipay PC website checkout."""
 
     order_id: int
     amount_minor: int
     coins: int
-    qr_code: str
-    expires_in_seconds: int
 
 
 @router.post("/school-consultation", response_model=SchoolConsultationResponse)
@@ -335,7 +331,7 @@ async def post_alipay_topup(
     db: AsyncSession = Depends(get_async_db),
     current_user: User = Depends(get_current_user),
 ) -> AlipayTopupResponse:
-    """Create a pending Alipay order. Coins land after payment notify or trade query."""
+    """Create a pending order. Coins land after the PC website checkout notify or trade query."""
     if not feature_thinking_coins_enabled():
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Not found")
     require_markets_enabled()
@@ -352,31 +348,15 @@ async def post_alipay_topup(
         max_requests=60,
         window_seconds=3600,
     )
-    order = await create_topup_order(db, user_id=int(current_user.id), yuan=body.yuan)
     cfg = load_alipay_config()
     if cfg is None or not cfg.notify_base_url:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Alipay is not configured",
         )
-    try:
-        qr_code = precreate_qr_code(
-            cfg=cfg,
-            out_trade_no=order.out_trade_no,
-            total_amount_yuan=minor_to_yuan_str(order.amount_minor),
-            subject=f"思维币 {coins_for_yuan(body.yuan)}",
-            notify_url=trade_notify_url(cfg),
-        )
-    except ValueError as exc:
-        logger.warning("[ThinkingCoins] Alipay QR failed order_id=%s", order.id)
-        raise HTTPException(
-            status_code=status.HTTP_502_BAD_GATEWAY,
-            detail="Alipay QR code failed",
-        ) from exc
+    order = await create_topup_order(db, user_id=int(current_user.id), yuan=body.yuan)
     return AlipayTopupResponse(
         order_id=order.id,
         amount_minor=order.amount_minor,
         coins=coins_for_yuan(body.yuan),
-        qr_code=qr_code,
-        expires_in_seconds=QR_TIMEOUT_SECONDS,
     )

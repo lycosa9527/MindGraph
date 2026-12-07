@@ -30,6 +30,7 @@ from services.markets.alipay_common import (
     utc_now_naive,
     verify_notify_amount,
     verify_notify_app_id,
+    verify_notify_seller_id,
 )
 from services.markets.alipay_notify import verify_async_notify
 from services.markets.alipay_settings import AlipayEnvConfig
@@ -51,6 +52,9 @@ async def apply_trade_notify(
         return "fail"
     if not verify_notify_app_id(params, cfg):
         logger.warning("[Markets] Notify rejected: app_id mismatch")
+        return "fail"
+    if not verify_notify_seller_id(params, cfg.seller_id):
+        logger.warning("[Markets] Notify rejected: seller_id mismatch")
         return "fail"
 
     out_trade_no = get_notify_str(params, "out_trade_no")
@@ -164,6 +168,9 @@ async def fulfill_pending_order_from_query(
         return order
     paid = query_paid_trade_fields(body)
     if paid is None:
+        return order
+    if not verify_notify_seller_id(body, cfg.seller_id):
+        logger.warning("[Markets] Query seller_id mismatch out_trade_no=%s", order.out_trade_no)
         return order
     trade_no, total_amount = paid
     if not verify_notify_amount(total_amount, order.amount_minor):

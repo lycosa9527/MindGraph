@@ -46,6 +46,7 @@ class AlipayEnvConfig:
     personal_product_code: str
     app_cert_sn: str = ""
     alipay_root_cert_sn: str = ""
+    seller_id: str = ""
 
     @property
     def server_url(self) -> str:
@@ -123,4 +124,5 @@ def load_alipay_config() -> AlipayEnvConfig | None:
         personal_product_code=personal_product_code,
         app_cert_sn=cert_material.app_cert_sn if cert_material else "",
         alipay_root_cert_sn=cert_material.alipay_root_cert_sn if cert_material else "",
+        seller_id=cert_material.seller_id if cert_material else "",
     )

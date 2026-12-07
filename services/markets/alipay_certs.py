@@ -15,6 +15,7 @@ from pathlib import Path
 from cryptography import x509
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey, RSAPublicKey
+from cryptography.x509.oid import NameOID
 
 
 @dataclass(frozen=True)
@@ -25,6 +26,7 @@ class AlipayCertMaterial:
     alipay_public_key: str
     app_cert_sn: str
     alipay_root_cert_sn: str
+    seller_id: str
 
 
 def _read_text(path: Path) -> str:
@@ -41,6 +43,21 @@ def load_pem_certificates(pem_text: str) -> list[x509.Certificate]:
         pem = f"{body}\n-----END CERTIFICATE-----\n"
         certs.append(x509.load_pem_x509_certificate(pem.encode("utf-8")))
     return certs
+
+
+def merchant_pid_from_cert(cert: x509.Certificate) -> str:
+    """Return the merchant PID when the app certificate common name is numeric.
+
+    Alipay writes that PID into the app certificate, and trade notices echo it
+    as ``seller_id``.
+    """
+    attributes = cert.subject.get_attributes_for_oid(NameOID.COMMON_NAME)
+    if not attributes:
+        return ""
+    value = attributes[0].value
+    if isinstance(value, str) and value.isdigit():
+        return value
+    return ""
 
 
 def certificate_sn(cert: x509.Certificate) -> str:
@@ -176,6 +193,7 @@ def load_cert_material(
         alipay_public_key=public_key_one_line(alipay_pub),
         app_cert_sn=certificate_sn(app_cert),
         alipay_root_cert_sn=root_certificate_sn(root_certs),
+        seller_id=merchant_pid_from_cert(app_cert),
     )
 
 

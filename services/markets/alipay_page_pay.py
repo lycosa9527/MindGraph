@@ -12,7 +12,7 @@ from alipay.aop.api.domain.AlipayTradePagePayModel import AlipayTradePagePayMode
 from alipay.aop.api.request.AlipayTradePagePayRequest import AlipayTradePagePayRequest
 
 from services.markets.alipay_client import apply_cert_sns, build_alipay_client
-from services.markets.alipay_common import PAGE_PAY_PRODUCT_CODE, page_pay_subject
+from services.markets.alipay_common import PAGE_PAY_PRODUCT_CODE, PAGE_PAY_TIMEOUT_EXPRESS, page_pay_subject
 from services.markets.alipay_settings import AlipayEnvConfig
 
 
@@ -33,6 +33,7 @@ def build_page_pay_form_html(
     model.total_amount = total_amount_yuan
     model.subject = page_pay_subject(subject)
     model.product_code = PAGE_PAY_PRODUCT_CODE
+    model.timeout_express = PAGE_PAY_TIMEOUT_EXPRESS
     model.integration_type = "PCWEB"
 
     request = AlipayTradePagePayRequest(biz_model=model)

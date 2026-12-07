@@ -93,7 +93,7 @@ def test_load_cert_material_round_trip() -> None:
     """Test load cert material round trip."""
     app_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     alipay_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-    app_cert = _self_signed(app_key, "app")
+    app_cert = _self_signed(app_key, "2088000000000001")
     alipay_cert = _self_signed(alipay_key, "alipay")
     material = load_cert_material(
         private_key_text=app_key.private_bytes(
@@ -109,6 +109,7 @@ def test_load_cert_material_round_trip() -> None:
     assert material.alipay_root_cert_sn
     assert material.alipay_public_key.startswith("MII")
     assert material.app_private_key_pkcs1.startswith("MII")
+    assert material.seller_id == "2088000000000001"
 
 
 def test_empty_cert_dir_is_not_ready(tmp_path) -> None:
