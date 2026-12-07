@@ -34,9 +34,16 @@ export function isAlipayReturnQuery(query: Record<string, unknown>): boolean {
 }
 
 export function writeAlipayPagePayForm(html: string): void {
-  document.open()
-  document.write(html)
-  document.close()
+  const holder = document.createElement('div')
+  holder.innerHTML = html
+  const form = holder.querySelector('form')
+  if (!(form instanceof HTMLFormElement)) {
+    throw new Error('支付宝未返回支付表单')
+  }
+  form.querySelectorAll('script').forEach((node) => node.remove())
+  form.hidden = true
+  document.body.appendChild(form)
+  form.submit()
 }
 
 export async function createMarketOrder(listingId: number): Promise<MarketOrderSnapshot> {

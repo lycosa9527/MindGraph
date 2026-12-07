@@ -20,6 +20,8 @@ from services.auth.tsec.csp import (
 
 OFFICE_JS_CDN = "https://appsforoffice.microsoft.com"
 WORD_ADDIN_MANUAL_FRAME = "https://365.kdocs.cn"
+# PC website checkout posts the signed form to one of these gateways.
+ALIPAY_FORM_ACTION = "https://openapi.alipay.com https://openapi-sandbox.dl.alipaydev.com"
 
 
 def word_addin_content_security_policy() -> str:
@@ -48,7 +50,7 @@ def word_addin_content_security_policy() -> str:
         f"{tsec_csp_extra(TSEC_CSP_FRAME_SRC)}{oauth_qr_csp_extra(OAUTH_QR_CSP_FRAME_SRC)}; "
         "frame-ancestors *; "
         "base-uri 'self'; "
-        "form-action 'self';"
+        f"form-action 'self' {ALIPAY_FORM_ACTION};"
     )
 
 
@@ -77,7 +79,7 @@ def debug_content_security_policy(
         f"{tsec_csp_extra(TSEC_CSP_FRAME_SRC)}{oauth_qr_csp_extra(OAUTH_QR_CSP_FRAME_SRC)}; "
         f"frame-ancestors {frame_ancestors}; "
         "base-uri 'self'; "
-        "form-action 'self';"
+        f"form-action 'self' {ALIPAY_FORM_ACTION};"
     )
 
 
@@ -115,5 +117,5 @@ def production_content_security_policy(
         f"{tsec_csp_extra(TSEC_CSP_FRAME_SRC)}{oauth_qr_csp_extra(OAUTH_QR_CSP_FRAME_SRC)}; "
         f"frame-ancestors {frame_ancestors}; "
         "base-uri 'self'; "
-        "form-action 'self';"
+        f"form-action 'self' {ALIPAY_FORM_ACTION};"
     )
