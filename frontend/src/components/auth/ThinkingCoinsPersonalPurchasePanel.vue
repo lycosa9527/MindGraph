@@ -89,6 +89,12 @@ function toastPayment(id: number, state: string | null | undefined): void {
   notify.errorKey(toast.key)
 }
 
+function markPayFailed(): void {
+  paying.value = false
+  payError.value = t('thinkingCoins.personal.payFailed')
+  notify.errorKey('thinkingCoins.personal.payFailed')
+}
+
 async function pay(): Promise<void> {
   const amount = yuan.value
   if (amount === null || payDisabled.value) {
@@ -96,12 +102,25 @@ async function pay(): Promise<void> {
   }
   paying.value = true
   payError.value = ''
+  let formBlocked = false
+  const onPolicyViolation = (event: SecurityPolicyViolationEvent) => {
+    if (event.violatedDirective.startsWith('form-action')) {
+      formBlocked = true
+    }
+  }
+  document.addEventListener('securitypolicyviolation', onPolicyViolation)
   try {
     await startThinkingCoinAlipayPay(amount)
+    await new Promise<void>((resolve) => {
+      window.setTimeout(resolve, 0)
+    })
+    if (formBlocked) {
+      markPayFailed()
+    }
   } catch {
-    paying.value = false
-    payError.value = t('thinkingCoins.personal.payFailed')
-    notify.errorKey('thinkingCoins.personal.payFailed')
+    markPayFailed()
+  } finally {
+    document.removeEventListener('securitypolicyviolation', onPolicyViolation)
   }
 }
 

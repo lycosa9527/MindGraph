@@ -20,8 +20,12 @@ from services.auth.tsec.csp import (
 
 OFFICE_JS_CDN = "https://appsforoffice.microsoft.com"
 WORD_ADDIN_MANUAL_FRAME = "https://365.kdocs.cn"
-# PC website checkout posts the signed form to one of these gateways.
-ALIPAY_FORM_ACTION = "https://openapi.alipay.com https://openapi-sandbox.dl.alipaydev.com"
+# Chrome checks the whole redirect chain after the gateway post, and reports
+# the first URL when a later cashier host is missing.
+ALIPAY_FORM_ACTION = (
+    "https://openapi.alipay.com https://*.alipay.com "
+    "https://openapi-sandbox.dl.alipaydev.com https://*.alipaydev.com https://*.dl.alipaydev.com"
+)
 
 
 def word_addin_content_security_policy() -> str:

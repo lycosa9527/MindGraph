@@ -149,7 +149,8 @@ async def test_production_csp_uses_nonce_when_request_state_has_nonce() -> None:
     assert "worker-src 'self' blob:" not in csp
     # Styles intentionally keep 'unsafe-inline' for runtime-injected Vue/Element Plus styles.
     assert "style-src 'self' 'unsafe-inline'" in csp
-    assert "form-action 'self' https://openapi.alipay.com https://openapi-sandbox.dl.alipaydev.com;" in csp
+    assert "form-action 'self' https://openapi.alipay.com https://*.alipay.com " in csp
+    assert "https://*.dl.alipaydev.com;" in csp
     assert "myqcloud.com" not in csp
     assert "connect-src 'self' ws: wss: blob: https://open.weixin.qq.com" in csp
 
