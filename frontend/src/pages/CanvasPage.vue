@@ -51,6 +51,8 @@ import {
 import CanvasCachedResultNotice from '@/components/canvas/CanvasCachedResultNotice.vue'
 import CanvasCollabOverlay from '@/components/canvas/CanvasCollabOverlay.vue'
 import CanvasTranslateProgressBanner from '@/components/canvas/CanvasTranslateProgressBanner.vue'
+import ClassroomInteractionPreview from '@/components/canvas/ClassroomInteractionPreview.vue'
+import ClassroomInteractionSetup from '@/components/canvas/ClassroomInteractionSetup.vue'
 import DiagramShareReadonlyBar from '@/components/canvas/DiagramShareReadonlyBar.vue'
 import DragPracticePanel from '@/components/canvas/DragPracticePanel.vue'
 import DragPracticeSetupModal from '@/components/canvas/DragPracticeSetupModal.vue'
@@ -145,6 +147,7 @@ import { useKittyDesktopVoicePhase } from '@/composables/kitty/useKittyDesktopVo
 import { useKittyVoiceSelectionBus } from '@/composables/kitty/useKittyVoiceSelectionBus'
 import { useLearningAiGate } from '@/composables/learningSpace/useLearningAiGate'
 import { requestClassroomStop } from '@/composables/mindMap/classroomCommands'
+import { classroomInteractionOpen } from '@/composables/mindMap/classroomInteraction'
 import { createSlideRemoteDesktopPlay } from '@/composables/mindMap/createSlideRemoteDesktopPlay'
 import { dragPracticeActive, dragPracticePicking } from '@/composables/mindMap/useDragPractice'
 import {
@@ -634,7 +637,8 @@ const showMindMapPresentationSideToolbar = computed(
 )
 
 const showBottomBar = computed(
-  () => !isMindMapPresentationMode.value && !mindClassroomLecturing.value
+  () =>
+    !isMindMapPresentationMode.value && !mindClassroomLecturing.value && !classroomStudioOpen.value
 )
 
 const showConceptMapRibbonPickers = computed(() => {
@@ -681,6 +685,21 @@ const showMindClassroomDialog = computed(
 )
 
 const dragPracticeSplitOpen = computed(() => dragPracticeActive.value || dragPracticePicking.value)
+const classroomStudioOpen = computed(
+  () => classroomInteractionOpen.value && !mindClassroomSlideDeck.value
+)
+const canvasSplitOpen = computed(
+  () => (dragPracticeSplitOpen.value || classroomStudioOpen.value) && !mindClassroomSlideDeck.value
+)
+
+watch(classroomStudioOpen, () => {
+  const fit = () => {
+    eventBus.emit('view:fit_to_canvas_requested', { animate: true, userInitiated: true })
+  }
+  void nextTick(fit)
+  window.setTimeout(fit, 80)
+  window.setTimeout(fit, 320)
+})
 
 const showLearningSheetExportNudge = computed(
   () =>
@@ -692,7 +711,8 @@ const showLearningSheetExportNudge = computed(
 )
 
 const showCanvasChrome = computed(
-  () => !isMindMapPresentationMode.value && !mindClassroomSlideDeck.value
+  () =>
+    !isMindMapPresentationMode.value && !mindClassroomSlideDeck.value && !classroomStudioOpen.value
 )
 
 const { activeTool, closeActiveTool } = useMindMapSideToolbarState()
@@ -1540,6 +1560,7 @@ onUnmounted(() => {
     :class="{
       'canvas-page--mm-ribbon': isMindMapRibbonFamily,
       'canvas-page--drag-practice': dragPracticeSplitOpen && !mindClassroomSlideDeck,
+      'canvas-page--classroom-interaction': classroomStudioOpen,
       'presentation-active': canUsePresentationTools && presentationRailOpen,
       'mind-map-presentation-active': isMindMapPresentationMode,
       'presentation-pointer-mode':
@@ -1715,7 +1736,7 @@ onUnmounted(() => {
     <CanvasTranslateProgressBanner v-if="!mindClassroomSlideDeck" />
 
     <KittyCanvasAnchor
-      v-if="!mindClassroomSlideDeck"
+      v-if="!mindClassroomSlideDeck && !classroomStudioOpen"
       :visible="showKittyOnCanvas"
       :state="kittyVoicePhase"
       variant="fab"
@@ -1728,13 +1749,15 @@ onUnmounted(() => {
       class="canvas-page__workspace flex-1 relative overflow-hidden min-h-0"
       :class="{
         'mc-slide-lecture-fullscreen': mindClassroomSlideDeck,
-        'flex flex-row': !dragPracticeSplitOpen || mindClassroomSlideDeck,
+        'flex flex-row': !canvasSplitOpen || mindClassroomSlideDeck,
       }"
       :style="
-        dragPracticeSplitOpen && !mindClassroomSlideDeck
+        canvasSplitOpen
           ? {
               display: 'grid',
-              gridTemplateColumns: 'minmax(0, 1fr) 320px',
+              gridTemplateColumns: classroomStudioOpen
+                ? 'minmax(0, 4fr) minmax(0, 6fr)'
+                : 'minmax(0, 1fr) 320px',
               gridTemplateRows: 'minmax(0, 1fr)',
               alignItems: 'stretch',
             }
@@ -1745,7 +1768,7 @@ onUnmounted(() => {
       <Transition name="diagram-brainstorm-slide">
         <div
           v-if="
-            !dragPracticeSplitOpen &&
+            !canvasSplitOpen &&
             panelsStore.diagramBrainstormPanel.isOpen &&
             !isViewer &&
             !useMindMapV2 &&
@@ -1777,8 +1800,8 @@ onUnmounted(() => {
         class="canvas-page__diagram min-w-0 relative min-h-0 overflow-hidden"
         :class="{
           'mc-dual-lecture flex flex-row flex-1': mindClassroomSlideDeck,
-          'flex flex-row flex-1': !dragPracticeSplitOpen && !mindClassroomSlideDeck,
-          'flex h-full flex-col': dragPracticeSplitOpen && !mindClassroomSlideDeck,
+          'flex flex-row flex-1': !canvasSplitOpen && !mindClassroomSlideDeck,
+          'flex h-full flex-col': canvasSplitOpen,
         }"
       >
         <div
@@ -1813,23 +1836,30 @@ onUnmounted(() => {
           />
 
           <MindMapSidePanel
-            v-if="showMindMapSidePanel && activeTool && !dragPracticeSplitOpen"
+            v-if="showMindMapSidePanel && activeTool && !canvasSplitOpen"
             :tool="activeTool"
             @close="closeActiveTool"
           />
           <MindClassroomLaunchDialog v-if="showMindClassroomDialog" />
           <MindClassroomLectureOverlay v-if="mindClassroomCanvasTour" />
         </div>
+        <ClassroomInteractionSetup v-if="classroomStudioOpen" />
         <MindClassroomSlidePane v-if="mindClassroomSlideDeck" />
       </div>
 
-      <DragPracticePanel v-if="dragPracticeSplitOpen && !mindClassroomSlideDeck" />
+      <ClassroomInteractionPreview v-if="classroomStudioOpen" />
+      <DragPracticePanel
+        v-if="dragPracticeSplitOpen && !classroomStudioOpen && !mindClassroomSlideDeck"
+      />
 
       <!-- MindMate floating panel - rounded card, inset to clear floating toolbars -->
       <Transition name="mindmate-slide">
         <div
           v-if="
-            panelsStore.mindmatePanel.isOpen && !mindClassroomSlideDeck && !dragPracticeSplitOpen
+            panelsStore.mindmatePanel.isOpen &&
+            !mindClassroomSlideDeck &&
+            !dragPracticeSplitOpen &&
+            !classroomStudioOpen
           "
           class="mindmate-panel-float fixed z-50 flex flex-col bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-xl overflow-hidden"
           :style="{

@@ -19,6 +19,7 @@ from routers import (
     ai_brainstorm,
     api,
     auth,
+    classroom_interaction,
     concept_map_focus,
     inline_recommendations,
     mindmap_node_explain,
@@ -136,6 +137,7 @@ def register_routers(app: FastAPI) -> None:
     app.include_router(relationship_labels.router)
     app.include_router(inline_recommendations.router)
     app.include_router(mindmap_node_explain.router)
+    app.include_router(classroom_interaction.router)
     app.include_router(
         concept_map_focus.router,
         prefix="/api",

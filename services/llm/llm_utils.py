@@ -38,7 +38,7 @@ class LLMUtils:
         ml = (model or "").strip().lower()
         if not ml:
             return False
-        if ml in ("kimi", "express"):
+        if ml in ("kimi", "express", "classroom_page"):
             return False
         # qwen, qwen-plus, qwen3.7-flash/plus, etc. — keep thinking off app-wide.
         if ml == "qwen" or ml.startswith("qwen-") or ml.startswith("qwen3"):
@@ -69,6 +69,7 @@ class LLMUtils:
             "qwen3-max": 120.0,
             "deepseek": 70.0,
             "express": 120.0,
+            "classroom_page": 180.0,
             "ark-deepseek": 70.0,  # Volcengine DeepSeek (Route B)
             "ark-kimi": 70.0,  # Volcengine Kimi (both routes)
             "kimi": 70.0,

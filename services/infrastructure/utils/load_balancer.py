@@ -57,6 +57,8 @@ class LLMLoadBalancer:
         "qwen": "qwen",
         # Canvas Express: DashScope deepseek-v4.1-flash only (never Volcengine).
         "express": "express",
+        # Classroom interaction pages: a code model, never the Express route.
+        "classroom_page": "classroom_page",
         # Kimi stays on Volcengine. DashScope Moonshot-Kimi-K2-Instruct is 500 RPM / 1,000,000 TPM.
         "kimi": "ark-kimi",
         "doubao": "ark-doubao",  # Volcengine doubao_1.5pro_32k endpoint, not Doubao-Seed-2.0-mini

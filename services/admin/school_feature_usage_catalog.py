@@ -64,6 +64,8 @@ _TOKEN_TYPE_TO_MODULE: dict[str, str] = {
     "voice_command_parsing": "kitty",
     "voice_omni": "kitty",
     "thinkguide": "canvas",
+    "classroom_interaction_lesson": "canvas",
+    "classroom_interaction_page": "canvas",
     "concept_map_focus_validate": "canvas",
     "concept_map_focus_suggestions": "canvas",
     "knowledge_wiki": "knowledge",

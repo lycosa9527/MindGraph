@@ -93,6 +93,13 @@ class ClientManager:
                 # Initialize other LLM clients
                 self._clients["deepseek"] = DeepSeekClient()
                 self._clients["express"] = DeepSeekClient(model_id="express")
+                classroom_page = QwenClient(
+                    "generation",
+                    pinned_dashscope_model=config.CLASSROOM_PAGE_MODEL,
+                )
+                classroom_page.timeout = 180
+                classroom_page.stream_timeout = 180
+                self._clients["classroom_page"] = classroom_page
                 # DashScope Kimi is used only when load balancing is off.
                 # With the balancer on, logical kimi is ark-kimi (Volcengine GLM Flash).
                 self._clients["kimi"] = KimiClient()

@@ -5,6 +5,7 @@
 import { resetFormatBrushState } from '@/composables/canvasToolbar/useCanvasFormatBrush'
 import { canvasVirtualKeyboardOpen } from '@/composables/canvasToolbar/useCanvasVirtualKeyboardOpen'
 import { resetMindMapSideToolbarState } from '@/composables/canvasToolbar/useMindMapSideToolbarState'
+import { closeClassroomInteraction } from '@/composables/mindMap/classroomInteraction'
 import { resetDragPracticeUi } from '@/composables/mindMap/useDragPractice'
 import { resetLearningSheetCustomModeUi } from '@/composables/mindMap/useLearningSheetCustomMode'
 import { teardownMindClassroomLecture } from '@/composables/mindMap/useMindClassroomLecture'
@@ -38,6 +39,7 @@ export function clearCanvasEphemeralSession(): void {
   useOrgGenerationCacheNoticeStore().hide()
   resetLearningSheetCustomModeUi()
   resetDragPracticeUi()
+  closeClassroomInteraction()
   resetMindMapSideToolbarState()
   resetFormatBrushState()
   canvasVirtualKeyboardOpen.value = false

@@ -110,6 +110,16 @@ class LLMConfigMixin:
         return self._with_routing_override("EXPRESS_MODEL", "deepseek-v4.1-flash")
 
     @property
+    def CLASSROOM_PAGE_MODEL(self):
+        """DashScope model that writes the classroom interaction page.
+
+        This route is not the canvas Express model. Override with
+        ``CLASSROOM_PAGE_MODEL`` when a different code model should author the page.
+        The default is the coder model published on the workspace catalog.
+        """
+        return self._with_routing_override("CLASSROOM_PAGE_MODEL", "qwen3-coder-flash")
+
+    @property
     def KIMI_MODEL(self):
         """Kimi model name (Moonshot AI)"""
         return self._get_cached_value("KIMI_MODEL", "Moonshot-Kimi-K2-Instruct")

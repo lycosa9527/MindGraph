@@ -12,6 +12,7 @@ import { ElDropdown, ElTooltip } from 'element-plus'
 import {
   Bot,
   ChevronDown,
+  Columns2,
   Download,
   FileText,
   Folder,
@@ -78,6 +79,10 @@ import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import { useDiagramImport } from '@/composables/editor/useDiagramImport'
 import { useNodeActions } from '@/composables/editor/useNodeActions'
 import { useLearningAiGate } from '@/composables/learningSpace/useLearningAiGate'
+import {
+  classroomInteractionOpen,
+  toggleClassroomInteraction,
+} from '@/composables/mindMap/classroomInteraction'
 import { useDiagramSourceLock } from '@/composables/mindMap/useDiagramSourceLock'
 import { docSummaryLiteIntent } from '@/composables/mindMap/useDocSummaryLiteSaveAndGenerate'
 import { openDragPractice } from '@/composables/mindMap/useDragPractice'
@@ -443,6 +448,10 @@ function openVoiceSummary(): void {
 
 function openClassroom(): void {
   classroomStore.openModal()
+}
+
+function onClassroomInteraction(): void {
+  toggleClassroomInteraction()
 }
 
 function teachStudents(): void {
@@ -1249,6 +1258,27 @@ watch(
               <MmToolbarLabel
                 class="mm-btn__label"
                 k="canvas.mindMapSideToolbar.mindClassroom"
+              />
+            </button>
+          </I18nTooltip>
+          <I18nTooltip
+            k="canvas.classroomInteraction.toolbarTip"
+            placement="bottom"
+            :disabled="shortLabels"
+          >
+            <button
+              type="button"
+              class="mm-btn"
+              data-testid="mindmap-ribbon-classroom-interaction"
+              :class="{ 'is-active': classroomInteractionOpen }"
+              :aria-pressed="classroomInteractionOpen"
+              :aria-label="t('canvas.classroomInteraction.toolbar')"
+              @click="onClassroomInteraction"
+            >
+              <Columns2 class="w-4 h-4" />
+              <MmToolbarLabel
+                class="mm-btn__label"
+                k="canvas.classroomInteraction.toolbar"
               />
             </button>
           </I18nTooltip>

@@ -15,6 +15,9 @@ def test_express_payload_uses_dashscope_flash_model() -> None:
     assert payload["model"] == config.EXPRESS_MODEL
     assert payload["extra_body"]["enable_thinking"] is False
     assert LLMLoadBalancer.FIXED_MODEL_MAP["express"] == "express"
+    assert LLMLoadBalancer.FIXED_MODEL_MAP["classroom_page"] == "classroom_page"
+    assert config.CLASSROOM_PAGE_MODEL == "qwen3-coder-flash"
+    assert stream_enable_thinking("classroom_page") is False
     assert LLMLoadBalancer().get_provider_from_model("express") == "dashscope"
     assert stream_enable_thinking("express") is False
     assert config.DEEPSEEK_MODEL == "deepseek-v4.1-flash"
