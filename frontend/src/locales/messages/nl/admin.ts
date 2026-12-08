@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'verbinding testen',
   'admin.customLlm.probeOk': 'De AI-serververbinding van de school is succesvol.',
   'admin.customLlm.probeFail': 'Verbinding mislukt. Controleer het protocol, het adres, de sleutel en de modelnaam.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'Volg het systeem (huidige sjabloon)',
   'admin.teachingDesignTemplate.optionBundled': 'Ingebouwde Beijing Normal University-sjabloon',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (geüpload)',

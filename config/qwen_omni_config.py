@@ -23,12 +23,12 @@ class QwenOmniConfigMixin:
     @property
     def QWEN_OMNI_MODEL(self) -> str:
         """Qwen Omni model name"""
-        return self._get_cached_value("QWEN_OMNI_MODEL", "qwen3-omni-flash-realtime-2025-12-01")
+        return self._get_cached_value("QWEN_OMNI_MODEL", "qwen3.8-omni-flash-realtime")
 
     @property
     def QWEN_OMNI_VOICE(self) -> str:
         """Qwen Omni voice name"""
-        return self._get_cached_value("QWEN_OMNI_VOICE", "Cherry")
+        return self._get_cached_value("QWEN_OMNI_VOICE", "Tina")
 
     @property
     def QWEN_OMNI_VAD_THRESHOLD(self) -> float:

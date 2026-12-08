@@ -1,4 +1,4 @@
-"""Live smoke: qwen3.6-flash vision detect + rebuild on synthetic fixtures.
+"""Live smoke: qwen3.8-flash vision detect + rebuild on synthetic fixtures.
 
 Usage (WSL, from repo root):
   conda activate python313

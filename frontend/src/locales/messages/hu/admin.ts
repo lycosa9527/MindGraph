@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'tesztelje a kapcsolatot',
   'admin.customLlm.probeOk': 'Az iskolai mesterséges intelligencia-kiszolgáló kapcsolat sikeres volt.',
   'admin.customLlm.probeFail': 'A csatlakozás sikertelen, ellenőrizze a protokollt, a címet, a kulcsot és a modell nevét.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'Kövesse a rendszert (jelenlegi sablon)',
   'admin.teachingDesignTemplate.optionBundled': 'Beépített Pekingi Normál Egyetem sablon',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (feltöltve)',

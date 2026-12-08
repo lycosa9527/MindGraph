@@ -1,7 +1,7 @@
 """OCR helpers: DashScope vision model with a Tesseract fallback.
 
 Shared by the document processor for image-file OCR and scanned-PDF page OCR.
-Uses the configurable ``DASHSCOPE_VISION_MODEL`` (default ``qwen3.6-flash``) via
+Uses the configurable ``DASHSCOPE_VISION_MODEL`` (default ``qwen3.8-flash``) via
 the DashScope multimodal-generation endpoint; falls back to Tesseract when the
 provider call fails. Rasterizes scanned PDFs with PyMuPDF.
 

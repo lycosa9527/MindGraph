@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'テスト接続',
   'admin.customLlm.probeOk': '学校 AI サーバーの接続に成功しました。',
   'admin.customLlm.probeFail': '接続に失敗しました。プロトコル、アドレス、キー、モデル名を確認してください。',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'システムに従う（現在のテンプレート）',
   'admin.teachingDesignTemplate.optionBundled': '組み込みの北京師範大学テンプレート',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (アップロード済み)',

@@ -12,8 +12,9 @@ from pathlib import Path
 from typing import Any, Dict, Optional
 
 from agents.mind_maps.mind_map_agent import MindMapAgent
-from services.knowledge.document_processor import DocumentProcessor
 from services.knowledge.doc_summary_ingest import DocSummaryIngestService
+from services.knowledge.document_ocr import OCR_PROMPT
+from services.knowledge.document_processor import DocumentProcessor
 from services.knowledge.knowledge_package_service import KnowledgePackageService
 from services.knowledge.mindmap_outline_md import mindmap_spec_to_outline_markdown
 from services.knowledge.vision_diagram import detect_and_rebuild_diagram_from_image
@@ -22,6 +23,7 @@ from services.knowledge.vision_mindmap import (
     detect_and_rebuild_mindmap_from_image,
 )
 from services.knowledge.vision_mindmap_apply import apply_rebuilt_mindmap_to_library
+from services.llm.channel_media import channel_vision_text
 from services.utils.error_types import DATABASE_ERRORS, FILE_IO_ERRORS, REDIS_ERRORS
 from utils.db.session_open import user_rls_session
 
@@ -232,7 +234,18 @@ async def process_conversation_image(
             _raise_vision_failure(vision_error)
         raise ValueError("No hand-drawn mind map detected")
 
-    ocr_text = _ocr_image_bytes(image_bytes, mime_type=mime_type, filename=filename)
+    ocr_text = await channel_vision_text(
+        system="",
+        user_text=OCR_PROMPT,
+        image_bytes=image_bytes,
+        mime_type=mime_type,
+        user_id=user_id,
+        organization_id=organization_id,
+    )
+    if ocr_text is None:
+        ocr_text = _ocr_image_bytes(image_bytes, mime_type=mime_type, filename=filename)
+    else:
+        ocr_text = ocr_text.strip()
     if not ocr_text:
         raise ValueError("No text extracted from image")
 

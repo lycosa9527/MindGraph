@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'testa anslutningen',
   'admin.customLlm.probeOk': 'Skolans AI-serveranslutning lyckades.',
   'admin.customLlm.probeFail': 'Anslutningen misslyckades, kontrollera protokoll, adress, nyckel och modellnamn.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'Följ systemet (nuvarande mall)',
   'admin.teachingDesignTemplate.optionBundled': 'Inbyggd mall för Beijing Normal University',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (uppladdat)',

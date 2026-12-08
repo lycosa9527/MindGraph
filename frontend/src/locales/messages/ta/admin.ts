@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'சோதனை இணைப்பு',
   'admin.customLlm.probeOk': 'பள்ளி AI சேவையக இணைப்பு வெற்றிகரமாக உள்ளது.',
   'admin.customLlm.probeFail': 'இணைப்பு தோல்வியடைந்தது, நெறிமுறை, முகவரி, விசை மற்றும் மாதிரியின் பெயரைச் சரிபார்க்கவும்.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'கணினியைப் பின்பற்றவும் (தற்போதைய டெம்ப்ளேட்)',
   'admin.teachingDesignTemplate.optionBundled': 'உள்ளமைக்கப்பட்ட பெய்ஜிங் சாதாரண பல்கலைக்கழக டெம்ப்ளேட்',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (பதிவேற்றப்பட்டது)',

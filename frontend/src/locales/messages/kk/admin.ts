@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'Test connection',
   'admin.customLlm.probeOk': 'School AI server connected.',
   'admin.customLlm.probeFail': 'Connection failed. Check the protocol, URL, key, and model name.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'Follow system (current template)',
   'admin.teachingDesignTemplate.optionBundled': 'Built-in BNU template',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (uploaded)',

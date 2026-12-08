@@ -10,6 +10,13 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from models.domain.auth import User
 from routers.auth.session import get_me
 
+_PERSONAL_LLM_OFF = {
+    "personal_llm_enabled": False,
+    "personal_llm_model": None,
+    "personal_llm_provider": None,
+    "personal_llm_api_type": None,
+}
+
 
 def _profile_user() -> User:
     """Minimal user object for the /me payload."""
@@ -54,6 +61,10 @@ async def test_get_me_touches_signed_in_presence() -> None:
             "routers.auth.session_user_payload.session_custom_llm_fields_for_org_id",
             AsyncMock(return_value={"custom_llm_enabled": False, "custom_llm_model": None}),
         ),
+        patch(
+            "routers.auth.session_user_payload.session_personal_llm_fields_for_user_id",
+            AsyncMock(return_value=_PERSONAL_LLM_OFF),
+        ),
     ):
         payload = await get_me(request, user, db)
 
@@ -88,6 +99,10 @@ async def test_get_me_returns_profile_if_presence_raises() -> None:
         patch(
             "routers.auth.session_user_payload.session_custom_llm_fields_for_org_id",
             AsyncMock(return_value={"custom_llm_enabled": False, "custom_llm_model": None}),
+        ),
+        patch(
+            "routers.auth.session_user_payload.session_personal_llm_fields_for_user_id",
+            AsyncMock(return_value=_PERSONAL_LLM_OFF),
         ),
     ):
         payload = await get_me(request, user, db)

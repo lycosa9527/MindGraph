@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'testovacie pripojenie',
   'admin.customLlm.probeOk': 'Pripojenie k školskému serveru AI je úspešné.',
   'admin.customLlm.probeFail': 'Pripojenie zlyhalo, skontrolujte protokol, adresu, kľúč a názov modelu.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'Postupujte podľa systému (aktuálna šablóna)',
   'admin.teachingDesignTemplate.optionBundled': 'Vstavaná šablóna Pekingskej normálnej univerzity',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (odovzdané)',

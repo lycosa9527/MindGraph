@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'toets verbinding',
   'admin.customLlm.probeOk': 'Die skool KI-bedienerverbinding is suksesvol.',
   'admin.customLlm.probeFail': 'Konneksie het misluk. Kontroleer asseblief protokol, adres, sleutel en modelnaam.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'Volg die stelsel (huidige sjabloon)',
   'admin.teachingDesignTemplate.optionBundled': 'Ingeboude Beijing Normal University-sjabloon',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (opgelaai)',

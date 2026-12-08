@@ -165,6 +165,15 @@ class User(Base):
     quick_access_prompt_overrides: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
     quick_access_prompt_specs: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
 
+    personal_llm_provider: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    personal_llm_base_url: Mapped[str | None] = mapped_column(String(512), nullable=True)
+    personal_llm_api_key: Mapped[str | None] = mapped_column(Text, nullable=True)
+    personal_llm_model: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    personal_llm_api_type: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    personal_llm_asr_model: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    personal_llm_tts_model: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    personal_llm_paused: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+
     email_login_whitelisted_from_cn: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     login_password_set: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     learning_class_id: Mapped[int | None] = mapped_column(

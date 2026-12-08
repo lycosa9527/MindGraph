@@ -144,7 +144,7 @@ function resultFromPayload(data: Record<string, unknown>): ShowcaseDiagramCopyRe
   return {
     description: readOptionalString(data.description) ?? '',
     classroomApplication: readOptionalString(data.classroom_application) ?? '',
-    model: readOptionalString(data.model) ?? 'qwen3.7-flash',
+    model: readOptionalString(data.model) ?? 'qwen3.8-flash',
   }
 }
 
@@ -173,7 +173,7 @@ async function generateShowcaseDiagramCopy(
     description: typeof data.description === 'string' ? data.description : '',
     classroomApplication:
       typeof data.classroom_application === 'string' ? data.classroom_application : '',
-    model: typeof data.model === 'string' ? data.model : 'qwen3.7-flash',
+    model: typeof data.model === 'string' ? data.model : 'qwen3.8-flash',
   }
 }
 

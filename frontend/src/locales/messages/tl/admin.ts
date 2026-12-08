@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'pagsubok ng koneksyon',
   'admin.customLlm.probeOk': 'Matagumpay ang koneksyon ng server ng AI sa paaralan.',
   'admin.customLlm.probeFail': 'Nabigo ang koneksyon, pakisuri ang protocol, address, susi at pangalan ng modelo.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'Sundin ang system (kasalukuyang template)',
   'admin.teachingDesignTemplate.optionBundled': 'Built-in na template ng Beijing Normal University',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (na-upload)',

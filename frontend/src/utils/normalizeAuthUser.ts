@@ -169,6 +169,22 @@ export function normalizeAuthUser(source: BackendUser | User): User {
       ? raw.customLlmModel.trim()
       : ''
   const customLlmModel = customLlmEnabled && customLlmModelRaw ? customLlmModelRaw : null
+  const personalLlmEnabled = raw.personal_llm_enabled === true || raw.personalLlmEnabled === true
+  const personalLlmModelRaw =
+    firstNonEmptyString(raw.personal_llm_model, raw.personalLlmModel) ?? ''
+  const personalLlmProviderRaw = firstNonEmptyString(
+    raw.personal_llm_provider,
+    raw.personalLlmProvider
+  )
+  const personalLlmModel = personalLlmEnabled && personalLlmModelRaw ? personalLlmModelRaw : null
+  const personalLlmProvider =
+    personalLlmEnabled && personalLlmProviderRaw ? personalLlmProviderRaw : null
+  const personalLlmApiTypeRaw = firstNonEmptyString(
+    raw.personal_llm_api_type,
+    raw.personalLlmApiType
+  )
+  const personalLlmApiType =
+    personalLlmEnabled && personalLlmApiTypeRaw ? personalLlmApiTypeRaw : null
   const showChainOfThought =
     raw.showChainOfThought === true ||
     raw.show_chain_of_thought === true ||
@@ -251,6 +267,10 @@ export function normalizeAuthUser(source: BackendUser | User): User {
     dailyTokens: resolveDailyTokens(raw),
     customLlmEnabled,
     customLlmModel,
+    personalLlmEnabled,
+    personalLlmModel,
+    personalLlmProvider,
+    personalLlmApiType,
     showChainOfThought,
   }
 }

@@ -8,16 +8,29 @@ from clients.llm.org_custom.factory import build_org_custom_llm_client
 from services.infrastructure.utils.llm_routing_overrides import refresh_routing_overrides
 from services.llm.org_custom_config import load_org_custom_llm_config
 from services.llm.org_custom_llm_constants import API_TYPE_OPENAI_RESPONSES, OrgCustomLlmConfig
+from services.llm.personal_llm_config import load_personal_llm_config, request_user_id
+
+
+async def resolve_effective_custom_llm(
+    user_id: Optional[int],
+    organization_id: Optional[int],
+) -> Optional[OrgCustomLlmConfig]:
+    """Member channel wins. Otherwise the school channel, then the platform."""
+    personal = await load_personal_llm_config(request_user_id(user_id))
+    if personal is not None:
+        return personal
+    return await load_org_custom_llm_config(organization_id)
 
 
 async def collapse_org_custom_models(
     organization_id: Optional[int],
     models: List[str],
+    user_id: Optional[int] = None,
 ) -> List[str]:
-    """When a school override is on, keep one logical alias so we do not fan out."""
+    """When a member or school override is on, keep one logical alias."""
     if not models:
         return models
-    config = await load_org_custom_llm_config(organization_id)
+    config = await resolve_effective_custom_llm(user_id, organization_id)
     if config is None:
         return models
     return [models[0]]
@@ -31,15 +44,16 @@ async def resolve_chat_routing(
     client_manager: Any,
     load_balancer_helper: Any,
     load_balancer: Any,
+    user_id: Optional[int] = None,
 ) -> Tuple[Any, str, Optional[str], bool]:
     """
     Return (client, actual_model, provider, used_custom).
 
-    Custom orgs skip global DashScope/Volcengine load balancing and remap
-    every canvas alias to the school model name.
+    A member or school channel skips DashScope/Volcengine load balancing and
+    remaps every canvas alias to that channel's model name.
     """
     await refresh_routing_overrides()
-    config = await load_org_custom_llm_config(organization_id)
+    config = await resolve_effective_custom_llm(user_id, organization_id)
     if config is not None:
         return build_org_custom_llm_client(config), config.model, config.api_type, True
     actual_model, provider = await load_balancer_helper.apply_load_balancing(

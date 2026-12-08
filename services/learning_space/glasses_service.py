@@ -18,6 +18,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.domain.auth import User
 from models.domain.learning_space import LearningSheetCapture, LearningSheetCopy, LearningSheetToken
+from services.infrastructure.http.error_handler import LLMServiceError
 from services.learning_space.glasses_contract import (
     MAX_INGEST_BYTES,
     SENT_DISPLAY,
@@ -28,6 +29,8 @@ from services.learning_space.glasses_contract import (
 from services.learning_space.glasses_vision import (
     VISION_SHEET_ERRORS,
     dashscope_read_learning_sheet,
+    learning_sheet_prompt,
+    parse_learning_sheet_read,
     printed_diagram_outline,
 )
 from services.learning_space.image_storage import (
@@ -38,6 +41,7 @@ from services.learning_space.image_storage import (
     read_image_bytes_sync,
     ref_for_key,
 )
+from services.llm.channel_media import channel_vision_text
 from utils.db.session_open import system_rls_session
 
 logger = logging.getLogger(__name__)
@@ -214,6 +218,8 @@ async def run_sheet_ocr(capture_id: int) -> None:
         if row is None:
             return
         image_ref = row.image_ref
+        owner_user_id = int(row.owner_user_id)
+        organization_id = int(row.organization_id) if row.organization_id else None
         token = await db.get(LearningSheetToken, row.sheet_id)
         outline = printed_diagram_outline(token.course_spec if token is not None else None)
     logical_key = logical_key_from_ref(image_ref)
@@ -223,8 +229,19 @@ async def run_sheet_ocr(capture_id: int) -> None:
         return
     data, mime = stored
     try:
-        read = await asyncio.to_thread(dashscope_read_learning_sheet, data, mime, outline)
-    except VISION_SHEET_ERRORS as exc:
+        raw = await channel_vision_text(
+            system="",
+            user_text=learning_sheet_prompt(outline),
+            image_bytes=data,
+            mime_type=mime,
+            user_id=owner_user_id,
+            organization_id=organization_id,
+        )
+        if raw is not None:
+            read = parse_learning_sheet_read(raw)
+        else:
+            read = await asyncio.to_thread(dashscope_read_learning_sheet, data, mime, outline)
+    except (*VISION_SHEET_ERRORS, LLMServiceError) as exc:
         logger.warning("[GlassesSheet] OCR failed for capture %s: %s", capture_id, exc)
         await _save_ocr(capture_id, "", "", None, "vision_failed")
         return

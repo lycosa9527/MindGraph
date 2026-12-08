@@ -21,8 +21,11 @@ from services.infrastructure.http.llm_http_errors import is_user_llm_limit_error
 from services.infrastructure.utils.llm_routing_overrides import refresh_routing_overrides
 from services.llm import llm_service
 from services.llm.llm_utils import LLMUtils
-from services.llm.org_custom_client import stream_chat_as_responses_events, uses_official_responses
-from services.llm.org_custom_config import load_org_custom_llm_config
+from services.llm.org_custom_client import (
+    resolve_effective_custom_llm,
+    stream_chat_as_responses_events,
+    uses_official_responses,
+)
 from services.llm.responses.registry import get_responses_registry
 from services.utils.error_types import LLM_CALL_FAILURES
 
@@ -152,7 +155,7 @@ class LLMResponsesService:
             temperature=temperature,
             reasoning_effort=reasoning_effort,
         )
-        org_config = await load_org_custom_llm_config(organization_id)
+        org_config = await resolve_effective_custom_llm(user_id, organization_id)
         metrics_provider = org_config.api_type if org_config is not None else "dashscope"
         if org_config is not None and not uses_official_responses(org_config):
             chat_client = build_org_custom_llm_client(org_config)

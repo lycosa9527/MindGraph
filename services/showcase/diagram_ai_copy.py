@@ -1,7 +1,7 @@
 """
 Showcase diagram-case / template AI copy: outline structure then draft case fields.
 
-Uses DashScope ``qwen3.7-flash`` with an education-focused prompt (思维发展型课堂).
+Uses DashScope ``qwen3.8-flash`` with an education-focused prompt (思维发展型课堂).
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
@@ -10,6 +10,7 @@ Proprietary License
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from collections.abc import AsyncIterator
 from typing import Any, Dict, List, Optional
@@ -20,6 +21,7 @@ from services.knowledge.document_ocr import (
     ocr_image_bytes,
 )
 from services.llm import llm_service
+from services.llm.channel_media import channel_vision_text
 from services.showcase.ai_copy import (
     SHOWCASE_AI_COPY_MAX_INPUT_CHARS,
     SHOWCASE_AI_COPY_MODEL,
@@ -156,6 +158,16 @@ def _mime_for_image_suffix(suffix: str) -> str:
 def _ocr_one_diagram_image(image_bytes: bytes, mime_type: str) -> str:
     """OCR one gallery image via Qwen vision, with Tesseract soft fallback."""
     resolved_mime = mime_type if mime_type.startswith("image/") else "image/png"
+    channel_text = asyncio.run(
+        channel_vision_text(
+            system="",
+            user_text=_DIAGRAM_IMAGE_OCR_PROMPT,
+            image_bytes=image_bytes,
+            mime_type=resolved_mime,
+        )
+    )
+    if channel_text is not None:
+        return channel_text.strip()
     try:
         text = dashscope_vision_ocr(
             image_bytes,
@@ -253,7 +265,7 @@ async def generate_diagram_case_copy(
     organization_id: Optional[int],
     endpoint_path: str,
 ) -> Dict[str, str]:
-    """Call qwen3.7-flash and return diagram intro + classroom application."""
+    """Call qwen3.8-flash and return diagram intro + classroom application."""
     user_prompt = _build_diagram_copy_user_prompt(
         diagram_text=diagram_text,
         title=title,

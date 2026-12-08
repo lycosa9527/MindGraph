@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'ทดสอบการเชื่อมต่อ',
   'admin.customLlm.probeOk': 'การเชื่อมต่อเซิร์ฟเวอร์ AI ของโรงเรียนสำเร็จแล้ว',
   'admin.customLlm.probeFail': 'การเชื่อมต่อล้มเหลว โปรดตรวจสอบโปรโตคอล ที่อยู่ รหัส และชื่อรุ่น',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'ติดตามระบบ (เทมเพลตปัจจุบัน)',
   'admin.teachingDesignTemplate.optionBundled': 'เทมเพลต Beijing Normal University ในตัว',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (อัปโหลดแล้ว)',

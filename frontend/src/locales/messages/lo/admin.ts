@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'ການ​ເຊື່ອມ​ຕໍ່​ການ​ທົດ​ສອບ​',
   'admin.customLlm.probeOk': 'ການເຊື່ອມຕໍ່ເຊີບເວີ AI ຂອງໂຮງຮຽນສຳເລັດຜົນ.',
   'admin.customLlm.probeFail': 'ການເຊື່ອມຕໍ່ລົ້ມເຫລວ, ກະລຸນາກວດເບິ່ງໂປຣໂຕຄໍ, ທີ່ຢູ່, ລະຫັດ ແລະຊື່ຕົວແບບ.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'ປະຕິບັດຕາມລະບົບ (ແມ່ແບບປະຈຸບັນ)',
   'admin.teachingDesignTemplate.optionBundled': 'ສ້າງ​ໃນ​ແມ່​ແບບ​ວິ​ທະ​ຍາ​ໄລ​ປົກ​ກະ​ຕິ​ປັກ​ກິ່ງ​',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (ອັບໂຫຼດ)',

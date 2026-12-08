@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'اتصال تست',
   'admin.customLlm.probeOk': 'اتصال سرور AI مدرسه با موفقیت انجام شد.',
   'admin.customLlm.probeFail': 'اتصال ناموفق بود، لطفاً پروتکل، آدرس، کلید و نام مدل را بررسی کنید.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'سیستم را دنبال کنید (الگوی فعلی)',
   'admin.teachingDesignTemplate.optionBundled': 'الگوی داخلی دانشگاه عادی پکن',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (آپلود شده)',

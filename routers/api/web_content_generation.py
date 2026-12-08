@@ -525,7 +525,7 @@ async def canvas_generate_mindmap_from_image(
 ):
     """Vision auto-detect hand-drawn mind maps; else OCR text then generate.
 
-    When the image is a mind/concept map, ``qwen3.6-flash`` (``DASHSCOPE_VISION_MODEL``)
+    When the image is a mind/concept map, ``qwen3.8-flash`` (``DASHSCOPE_VISION_MODEL``)
     rebuilds ``topic`` + ``children``. Otherwise falls back to OCR → text generation.
     Optional ``diagram_id`` + ``apply_to_library`` writes the rebuilt spec to the library
     and wakes desktop Kitty to reload.

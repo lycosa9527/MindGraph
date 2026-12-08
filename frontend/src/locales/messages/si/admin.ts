@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'පරීක්ෂණ සම්බන්ධතාවය',
   'admin.customLlm.probeOk': 'පාසල් AI සේවාදායක සම්බන්ධතාවය සාර්ථකයි.',
   'admin.customLlm.probeFail': 'සම්බන්ධතාවය අසාර්ථක විය, කරුණාකර ප්‍රොටෝකෝලය, ලිපිනය, යතුර සහ මාදිලියේ නම පරීක්ෂා කරන්න.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'පද්ධතිය අනුගමනය කරන්න (වත්මන් අච්චුව)',
   'admin.teachingDesignTemplate.optionBundled': 'බිල්ට් BNU අච්චුව',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (උඩුගත කරන ලදී)',

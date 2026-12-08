@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'sinov ulanishi',
   'admin.customLlm.probeOk': 'Maktab AI serveriga ulanish muvaffaqiyatli.',
   'admin.customLlm.probeFail': 'Ulanish amalga oshmadi, iltimos, protokol, manzil, kalit va model nomini tekshiring.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'Tizimga rioya qiling (joriy shablon)',
   'admin.teachingDesignTemplate.optionBundled': 'O\'rnatilgan Pekin Oddiy Universiteti shabloni',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (yuklangan)',

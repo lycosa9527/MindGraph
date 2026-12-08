@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'test forbindelse',
   'admin.customLlm.probeOk': 'Skolens AI-serverforbindelse er vellykket.',
   'admin.customLlm.probeFail': 'Forbindelsen mislykkedes. Kontroller venligst protokol, adresse, nøgle og modelnavn.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'Følg systemet (nuværende skabelon)',
   'admin.teachingDesignTemplate.optionBundled': 'Indbygget skabelon til Beijing Normal University',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (uploadet)',

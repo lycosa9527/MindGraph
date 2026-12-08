@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'اتصال الاختبار',
   'admin.customLlm.probeOk': 'تم الاتصال بخادم الذكاء الاصطناعي بالمدرسة بنجاح.',
   'admin.customLlm.probeFail': 'فشل الاتصال، يرجى التحقق من البروتوكول والعنوان والمفتاح واسم الطراز.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'اتبع النظام (القالب الحالي)',
   'admin.teachingDesignTemplate.optionBundled': 'المدمج في قالب جامعة بكين العادية',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (تم الرفع)',

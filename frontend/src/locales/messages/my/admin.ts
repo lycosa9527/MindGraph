@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'စမ်းသပ်ချိတ်ဆက်မှု',
   'admin.customLlm.probeOk': 'ကျောင်း AI ဆာဗာချိတ်ဆက်မှု အောင်မြင်သည်။',
   'admin.customLlm.probeFail': 'ချိတ်ဆက်မှု မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ ပရိုတိုကော၊ လိပ်စာ၊ သော့နှင့် မော်ဒယ်အမည်ကို စစ်ဆေးပါ။',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'စနစ် (လက်ရှိပုံစံ) ကို လိုက်နာပါ',
   'admin.teachingDesignTemplate.optionBundled': 'Built-in ပေကျင်းပုံမှန်တက္ကသိုလ် template',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (အပ်လုဒ်လုပ်ထားသည်)',

@@ -1,7 +1,7 @@
 """Pull real mind maps from Postgres, render to PNG, time vision detect/rebuild.
 
 Uses production-shaped settings: ``enable_thinking=false`` and (by default)
-``qwen3.6-flash``. Library specs are mostly ``nodes`` + ``connections``.
+``qwen3.8-flash``. Library specs are mostly ``nodes`` + ``connections``.
 
 Usage (WSL, repo root, conda python313):
   PYTHONPATH=. python scripts/smoke_vision_mindmap_from_pg.py --limit 20
@@ -469,8 +469,8 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=20, help="How many distinct mind maps")
     parser.add_argument(
         "--model",
-        default="qwen3.6-flash",
-        help="DashScope vision model (default: qwen3.6-flash)",
+        default="qwen3.8-flash",
+        help="DashScope vision model (default: qwen3.8-flash)",
     )
     parser.add_argument(
         "--with-combined",
@@ -478,7 +478,7 @@ def main() -> int:
         help="Also time the production combined detect+rebuild call",
     )
     args = parser.parse_args()
-    model = (args.model or "").strip() or "qwen3.6-flash"
+    model = (args.model or "").strip() or "qwen3.8-flash"
     return asyncio.run(_run(max(1, min(args.limit, 50)), model=model, with_combined=bool(args.with_combined)))
 
 

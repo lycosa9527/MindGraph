@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'sambungan ujian',
   'admin.customLlm.probeOk': 'Sambungan pelayan AI sekolah berjaya.',
   'admin.customLlm.probeFail': 'Sambungan gagal, sila semak protokol, alamat, kunci dan nama model.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'Ikut sistem (templat semasa)',
   'admin.teachingDesignTemplate.optionBundled': 'Templat Universiti Normal Beijing terbina dalam',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (dimuat naik)',

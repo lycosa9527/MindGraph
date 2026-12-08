@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'పరీక్ష కనెక్షన్',
   'admin.customLlm.probeOk': 'పాఠశాల AI సర్వర్ కనెక్షన్ విజయవంతమైంది.',
   'admin.customLlm.probeFail': 'కనెక్షన్ విఫలమైంది, దయచేసి ప్రోటోకాల్, చిరునామా, కీ మరియు మోడల్ పేరును తనిఖీ చేయండి.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'సిస్టమ్‌ను అనుసరించండి (ప్రస్తుత టెంప్లేట్)',
   'admin.teachingDesignTemplate.optionBundled': 'అంతర్నిర్మిత బీజింగ్ సాధారణ విశ్వవిద్యాలయ టెంప్లేట్',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (అప్‌లోడ్ చేయబడింది)',

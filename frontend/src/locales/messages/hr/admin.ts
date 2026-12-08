@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'testna veza',
   'admin.customLlm.probeOk': 'Veza sa školskim AI poslužiteljem je uspješna.',
   'admin.customLlm.probeFail': 'Povezivanje nije uspjelo, provjerite protokol, adresu, ključ i naziv modela.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'Slijedite sustav (trenutni predložak)',
   'admin.teachingDesignTemplate.optionBundled': 'Ugrađeni predložak Beijing Normal University',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (učitano)',

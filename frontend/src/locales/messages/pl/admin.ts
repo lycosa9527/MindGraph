@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'połączenie testowe',
   'admin.customLlm.probeOk': 'Połączenie z serwerem szkolnej AI powiodło się.',
   'admin.customLlm.probeFail': 'Połączenie nie powiodło się. Sprawdź protokół, adres, klucz i nazwę modelu.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'Postępuj zgodnie z systemem (aktualny szablon)',
   'admin.teachingDesignTemplate.optionBundled': 'Wbudowany szablon Uniwersytetu Normalnego w Pekinie',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (przesłane)',

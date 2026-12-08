@@ -74,8 +74,8 @@ class OmniRealtimeClient:
     def __init__(
         self,
         api_key: str,
-        model: str = "qwen3-omni-flash-realtime-2025-12-01",
-        voice: str = "Cherry",
+        model: str = "qwen3.8-omni-flash-realtime",
+        voice: str = "Tina",
         instructions: str = "You are a helpful assistant.",
         turn_detection_mode: TurnDetectionMode = TurnDetectionMode.SERVER_VAD,
         vad_threshold: float = 0.5,

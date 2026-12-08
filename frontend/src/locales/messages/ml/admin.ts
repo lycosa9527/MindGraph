@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'ടെസ്റ്റ് കണക്ഷൻ',
   'admin.customLlm.probeOk': 'സ്കൂൾ AI സെർവർ കണക്ഷൻ വിജയിച്ചു.',
   'admin.customLlm.probeFail': 'കണക്ഷൻ പരാജയപ്പെട്ടു, ദയവായി പ്രോട്ടോക്കോൾ, വിലാസം, കീ, മോഡലിൻ്റെ പേര് എന്നിവ പരിശോധിക്കുക.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'സിസ്റ്റം പിന്തുടരുക (നിലവിലെ ടെംപ്ലേറ്റ്)',
   'admin.teachingDesignTemplate.optionBundled': 'ബിൽറ്റ്-ഇൻ ബീജിംഗ് നോർമൽ യൂണിവേഴ്സിറ്റി ടെംപ്ലേറ്റ്',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (അപ്‌ലോഡ് ചെയ്‌തു)',

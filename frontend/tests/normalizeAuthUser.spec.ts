@@ -174,6 +174,25 @@ describe('normalizeAuthUser', () => {
     expect(twice.schoolName).toBe('Demo School')
   })
 
+  it('keeps a member model channel across a second normalize', () => {
+    const user = normalizeAuthUser({
+      ...loginPayload,
+      personal_llm_enabled: true,
+      personal_llm_model: 'qwen-plus',
+      personal_llm_provider: 'dashscope',
+      personal_llm_api_type: 'openai_chat',
+    })
+    expect(user.personalLlmEnabled).toBe(true)
+    expect(user.personalLlmModel).toBe('qwen-plus')
+    expect(user.personalLlmProvider).toBe('dashscope')
+    expect(user.personalLlmApiType).toBe('openai_chat')
+    const twice = normalizeAuthUser(user)
+    expect(twice.personalLlmEnabled).toBe(true)
+    expect(twice.personalLlmModel).toBe('qwen-plus')
+    expect(twice.personalLlmProvider).toBe('dashscope')
+    expect(twice.personalLlmApiType).toBe('openai_chat')
+  })
+
   it('maps the Bayi first-login name prompt flag', () => {
     const unnamed = normalizeAuthUser({
       ...loginPayload,

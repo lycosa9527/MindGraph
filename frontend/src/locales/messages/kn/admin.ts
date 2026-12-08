@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'ಪರೀಕ್ಷಾ ಸಂಪರ್ಕ',
   'admin.customLlm.probeOk': 'ಶಾಲೆಯ AI ಸರ್ವರ್ ಸಂಪರ್ಕವು ಯಶಸ್ವಿಯಾಗಿದೆ.',
   'admin.customLlm.probeFail': 'ಸಂಪರ್ಕ ವಿಫಲವಾಗಿದೆ, ದಯವಿಟ್ಟು ಪ್ರೋಟೋಕಾಲ್, ವಿಳಾಸ, ಕೀ ಮತ್ತು ಮಾದರಿ ಹೆಸರನ್ನು ಪರಿಶೀಲಿಸಿ.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'ಸಿಸ್ಟಮ್ ಅನ್ನು ಅನುಸರಿಸಿ (ಪ್ರಸ್ತುತ ಟೆಂಪ್ಲೇಟ್)',
   'admin.teachingDesignTemplate.optionBundled': 'ಅಂತರ್ನಿರ್ಮಿತ ಬೀಜಿಂಗ್ ನಾರ್ಮಲ್ ಯೂನಿವರ್ಸಿಟಿ ಟೆಂಪ್ಲೇಟ್',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗಿದೆ)',

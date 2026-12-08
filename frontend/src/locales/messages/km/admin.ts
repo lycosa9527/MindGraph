@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'ការតភ្ជាប់សាកល្បង',
   'admin.customLlm.probeOk': 'ការតភ្ជាប់ម៉ាស៊ីនមេ AI របស់សាលាទទួលបានជោគជ័យ។',
   'admin.customLlm.probeFail': 'ការតភ្ជាប់បានបរាជ័យ សូមពិនិត្យមើលពិធីការ អាសយដ្ឋាន សោ និងឈ្មោះម៉ូដែល។',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'អនុវត្តតាមប្រព័ន្ធ (គំរូបច្ចុប្បន្ន)',
   'admin.teachingDesignTemplate.optionBundled': 'គំរូ​សាកលវិទ្យាល័យ​ធម្មតា​ប៉េកាំង​ដែល​មាន​ស្រាប់',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (បានបង្ហោះ)',

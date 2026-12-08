@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'conexão de teste',
   'admin.customLlm.probeOk': 'A conexão do servidor AI da escola foi bem-sucedida.',
   'admin.customLlm.probeFail': 'A conexão falhou, verifique o protocolo, endereço, chave e nome do modelo.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'Siga o sistema (modelo atual)',
   'admin.teachingDesignTemplate.optionBundled': 'Modelo integrado da Universidade Normal de Pequim',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (carregado)',

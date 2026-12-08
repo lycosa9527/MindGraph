@@ -88,9 +88,9 @@ class RedisTokenBuffer:
 
     # Display names for aliases that are not the canvas env model ids.
     MODEL_NAME_MAP = {
-        "qwen": "qwen3.6-flash",
-        "qwen-turbo": "qwen3.6-flash",
-        "qwen-plus": "qwen3.6-flash",
+        "qwen": "qwen3.8-flash",
+        "qwen-turbo": "qwen3.8-flash",
+        "qwen-plus": "qwen3.8-flash",
         "qwen3.6-flash": "qwen3.6-flash",
         "qwen3.7-flash": "qwen3.7-flash",
         "qwen3.8-flash": "qwen3.8-flash",

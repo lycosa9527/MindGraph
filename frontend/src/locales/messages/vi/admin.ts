@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'kết nối thử nghiệm',
   'admin.customLlm.probeOk': 'Kết nối máy chủ AI của trường thành công.',
   'admin.customLlm.probeFail': 'Kết nối không thành công, vui lòng kiểm tra giao thức, địa chỉ, khóa và tên model.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'Theo hệ thống (mẫu hiện tại)',
   'admin.teachingDesignTemplate.optionBundled': 'Mẫu Đại học Sư phạm Bắc Kinh tích hợp sẵn',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (đã tải lên)',

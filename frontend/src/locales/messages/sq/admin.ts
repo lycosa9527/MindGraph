@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'lidhje testuese',
   'admin.customLlm.probeOk': 'Lidhja me serverin e shkollës AI është e suksesshme.',
   'admin.customLlm.probeFail': 'Lidhja dështoi, kontrolloni protokollin, adresën, çelësin dhe emrin e modelit.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'Ndiqni sistemin (shaboni aktual)',
   'admin.teachingDesignTemplate.optionBundled': 'Modeli i integruar i Universitetit Normal të Pekinit',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (i ngarkuar)',

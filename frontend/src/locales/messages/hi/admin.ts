@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'परीक्षण कनेक्शन',
   'admin.customLlm.probeOk': 'स्कूल एआई सर्वर कनेक्शन सफल है।',
   'admin.customLlm.probeFail': 'कनेक्शन विफल, कृपया प्रोटोकॉल, पता, कुंजी और मॉडल नाम की जांच करें।',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'सिस्टम का पालन करें (वर्तमान टेम्पलेट)',
   'admin.teachingDesignTemplate.optionBundled': 'अंतर्निहित बीजिंग नॉर्मल यूनिवर्सिटी टेम्पलेट',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (अपलोड किया गया)',

@@ -27,6 +27,7 @@ from config.dashscope_urls import (
 from config.settings import config
 from services.kitty.asr.fun_asr_realtime import resolve_dashscope_api_key
 from services.kitty.tts.voice_design import cached_designed_voice_id, locate_cosyvoice_v35_voice
+from services.llm.channel_media import emit_member_tts
 from services.tts.routing import default_voice_for_model
 from services.utils.error_types import LLM_PIPELINE_ERRORS
 
@@ -279,6 +280,10 @@ class CosyVoiceRealtimeClient:
         if not message:
             return
         if not resolve_kitty_tts_enabled():
+            return
+        if await emit_member_tts(message, self._on_audio):
+            if self._on_done:
+                await self._on_done()
             return
         self._cancel_requested = False
         self._heard_audio = False

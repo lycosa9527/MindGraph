@@ -114,6 +114,14 @@ export interface User {
   customLlmEnabled?: boolean
   /** School model name shown on the canvas */
   customLlmModel?: string | null
+  /** Member OpenAI-compatible channel is active and wins over the school */
+  personalLlmEnabled?: boolean
+  /** Member model id shown on the canvas */
+  personalLlmModel?: string | null
+  /** Member preset id: dashscope, zhipu, kimi, minimax, deepseek, custom */
+  personalLlmProvider?: string | null
+  /** Member wire: openai_chat, openai_responses, anthropic_messages, gemini */
+  personalLlmApiType?: string | null
   /** Organization editor switch: show model thinking in MindMate */
   showChainOfThought?: boolean
 }
@@ -145,6 +153,14 @@ export interface BackendUser {
         custom_llm_enabled?: boolean
         custom_llm_model?: string | null
       }
+  personal_llm_enabled?: boolean
+  personal_llm_model?: string | null
+  personal_llm_provider?: string | null
+  personal_llm_api_type?: string | null
+  personalLlmEnabled?: boolean
+  personalLlmModel?: string | null
+  personalLlmProvider?: string | null
+  personalLlmApiType?: string | null
   schoolId?: string
   schoolName?: string
   created_at?: string

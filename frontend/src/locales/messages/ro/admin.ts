@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'conexiunea de testare',
   'admin.customLlm.probeOk': 'Conexiunea la serverul AI al școlii a reușit.',
   'admin.customLlm.probeFail': 'Conexiunea a eșuat, vă rugăm să verificați protocolul, adresa, cheia și numele modelului.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'Urmați sistemul (șablonul actual)',
   'admin.teachingDesignTemplate.optionBundled': 'Șablon încorporat pentru Universitatea Normală din Beijing',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (încărcat)',

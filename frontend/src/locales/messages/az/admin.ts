@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'sınaq bağlantısı',
   'admin.customLlm.probeOk': 'Məktəbin AI server bağlantısı uğurludur.',
   'admin.customLlm.probeFail': 'Bağlantı uğursuz oldu, lütfən, protokolu, ünvanı, açarı və model adını yoxlayın.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'Sistemi izləyin (cari şablon)',
   'admin.teachingDesignTemplate.optionBundled': 'Daxili Pekin Normal Universiteti şablonu',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (yüklənib)',

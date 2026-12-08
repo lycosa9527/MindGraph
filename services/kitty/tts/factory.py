@@ -20,6 +20,7 @@ from services.kitty.tts.cosyvoice_realtime import (
     split_cosyvoice_text,
 )
 from services.kitty.tts.qwen_realtime_adapter import QwenRealtimeKittyTtsClient
+from services.llm.channel_media import emit_member_tts
 from services.tts.facade import TtsSynthRequest, synthesize_http
 from services.tts.routing import (
     MODE_HTTP,
@@ -70,6 +71,10 @@ class HttpKittyTtsClient:
         """HTTP (or SSE) synthesis; long captions are split like CosyVoice."""
         message = str(text or "").strip()
         if not message or self._cancel:
+            return
+        if await emit_member_tts(message, self._on_audio):
+            if self._on_done and not self._cancel:
+                await self._on_done()
             return
         heard = False
         try:

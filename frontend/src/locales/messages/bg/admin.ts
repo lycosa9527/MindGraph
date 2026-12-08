@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'тестова връзка',
   'admin.customLlm.probeOk': 'Връзката на училищния AI сървър е успешна.',
   'admin.customLlm.probeFail': 'Връзката е неуспешна, моля, проверете протокола, адреса, ключа и името на модела.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'Следвайте системата (текущ шаблон)',
   'admin.teachingDesignTemplate.optionBundled': 'Вграден шаблон за педагогически университет в Пекин',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (качено)',

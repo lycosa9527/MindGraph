@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'testaa yhteys',
   'admin.customLlm.probeOk': 'Koulun tekoälypalvelinyhteys on onnistunut.',
   'admin.customLlm.probeFail': 'Yhteys epäonnistui, tarkista protokolla, osoite, avain ja mallinimi.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'Seuraa järjestelmää (nykyinen malli)',
   'admin.teachingDesignTemplate.optionBundled': 'Sisäänrakennettu Beijing Normal University -malli',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (ladattu)',

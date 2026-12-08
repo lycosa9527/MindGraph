@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'Testverbindung',
   'admin.customLlm.probeOk': 'Die Verbindung zum Schul-AI-Server ist erfolgreich.',
   'admin.customLlm.probeFail': 'Die Verbindung ist fehlgeschlagen. Bitte überprüfen Sie Protokoll, Adresse, Schlüssel und Modellname.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'Folgen Sie dem System (aktuelle Vorlage)',
   'admin.teachingDesignTemplate.optionBundled': 'Integrierte Vorlage der Beijing Normal University',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (hochgeladen)',

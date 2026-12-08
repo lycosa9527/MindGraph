@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': '測試連接',
   'admin.customLlm.probeOk': '學校 AI 服務器連接成功。',
   'admin.customLlm.probeFail': '連接失敗，請檢查協議、地址、密鑰和模型名稱。',
+  'admin.customLlm.memberOverride': '成員若在外掛裡設定了自訂大模型，則該成員的文字類 AI 優先使用成員通道。',
   'admin.teachingDesignTemplate.optionSystem': '跟隨系統（當前模板）',
   'admin.teachingDesignTemplate.optionBundled': '內置北師大模板',
   'admin.teachingDesignTemplate.optionUploaded': '{filename}（已上傳）',

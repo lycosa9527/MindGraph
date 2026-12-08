@@ -154,6 +154,7 @@ export default {
   'admin.customLlm.probe': '测试连接',
   'admin.customLlm.probeOk': '学校 AI 服务器连接成功。',
   'admin.customLlm.probeFail': '连接失败，请检查协议、地址、密钥和模型名称。',
+  'admin.customLlm.memberOverride': '成员若在插件里设定了自定义大模型，则该成员的文字类 AI 优先使用成员通道。',
   'admin.teachingDesignTemplate.optionSystem': '跟随系统（当前模板）',
   'admin.teachingDesignTemplate.optionBundled': '内置北师大模板',
   'admin.teachingDesignTemplate.optionUploaded': '{filename}（已上传）',

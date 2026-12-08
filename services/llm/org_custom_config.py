@@ -16,6 +16,7 @@ from services.llm.org_custom_llm_constants import (
     normalize_custom_llm_api_type,
 )
 from services.llm.org_custom_llm_urls import validated_api_root
+from services.llm.personal_llm_config import load_personal_llm_config, request_user_id
 from utils.db.session_open import system_rls_session
 
 _CACHE_TTL_SECONDS = 5.0
@@ -105,7 +106,11 @@ async def load_org_custom_llm_config(organization_id: Optional[int]) -> Optional
 
 
 async def org_custom_llm_cache_stamp(organization_id: Optional[int]) -> str:
-    """Result-cache stamp so platform and school results never mix."""
+    """Result-cache stamp so platform, school, and member results never mix."""
+    user_id = request_user_id(None)
+    personal = await load_personal_llm_config(user_id)
+    if personal is not None and user_id is not None:
+        return f"user:{user_id}:{personal.cache_stamp}"
     config = await load_org_custom_llm_config(organization_id)
     if config is None:
         return API_TYPE_PLATFORM

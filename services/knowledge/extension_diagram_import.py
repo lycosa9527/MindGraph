@@ -21,9 +21,10 @@ from typing import Any, Optional
 from agents.mind_maps.web_content_mind_map_agent import WebContentMindMapAgent
 from services.diagram.generation_library_save import SAVE_LIMIT_REACHED, try_save_diagram_to_library
 from services.knowledge.doc_summary_limits import DOC_SUMMARY_MAX_INPUT_CHARS
-from services.knowledge.document_ocr import ocr_image_file
+from services.knowledge.document_ocr import OCR_PROMPT, ocr_image_file
 from services.knowledge.vision_diagram import detect_and_rebuild_diagram_from_image
 from services.knowledge.vision_mindmap import VISION_MINDMAP_CALL_ERRORS
+from services.llm.channel_media import channel_vision_text
 from services.monitoring.module_activity import schedule_module_activity
 
 logger = logging.getLogger(__name__)
@@ -85,6 +86,16 @@ def _library_diagram_type(diagram_type: str) -> str:
 def _read_clip_text(image_bytes: bytes, mime_type: str) -> str:
     """OCR a clipped picture. Empty when neither reader finds words."""
     resolved_mime = mime_type if mime_type in _ALLOWED_IMAGE_TYPES else "image/jpeg"
+    channel_text = asyncio.run(
+        channel_vision_text(
+            system="",
+            user_text=OCR_PROMPT,
+            image_bytes=image_bytes,
+            mime_type=resolved_mime,
+        )
+    )
+    if channel_text is not None:
+        return channel_text.strip()
     extension = {"image/png": ".png", "image/webp": ".webp"}.get(resolved_mime, ".jpg")
     temp_path: Optional[Path] = None
     try:

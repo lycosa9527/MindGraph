@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.252] - 2026-12-08
+
+> **A member can point text AI at their own model, and switch back to MindGraph without losing the saved key.**
+
+### Added
+
+- **Custom model** — Plugins includes **设定自定义大模型**. The menu lists the Chinese token-plan platforms, then **第三方模型平台**. The first row is **使用 MindGraph 平台设置**. Choosing it turns the personal channel off and keeps the saved address, key, and model for later.
+- **Connection test** — Save stays off until **测试连接** succeeds. **获取模型** fills the chat, speech-to-text, and text-to-speech lists from that host. Volcengine asks for the endpoint id in **推理接入点**.
+- **School LAN** — A third-party address may be a campus server such as `http://192.168.1.20:8000/v1`, `10.x`, or `172.16–31.x`. Cloud metadata addresses are still rejected.
+
+### Changed
+
+- **Channel order** — Canvas generation, autocomplete, brainstorm, MindMate, translate, explain, lesson text, Kitty text, showcase copy, and one-shot image reading use the member channel, then the school channel, then MindGraph. The canvas model menu shows only that model, already selected, with that platform’s logo. Embeddings, rerank, file OCR, and file transcription stay on MindGraph.
+- **Speech** — A saved text-to-speech model is used when that host serves `/audio/speech`.
+- **Defaults** — Flash, vision, and showcase copy use `qwen3.8-flash`. Omni uses `qwen3.8-omni-flash-realtime` with voice Tina.
+- **Saved key** — The member key is sealed with a fresh salt before it is stored. Settings shows that a key is saved and does not show any of its characters. A blank key field keeps the stored key.
+
+### Tests
+
+- [`tests/test_personal_llm.py`](tests/test_personal_llm.py) covers a saved channel, a paused channel that keeps its key, a campus LAN address, and rejection of a metadata address.
+
 ## [5.180.251] - 2026-12-08
 
 > **The personal upgrade tab pays thinking coins through Alipay's PC checkout.**

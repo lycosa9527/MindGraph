@@ -469,7 +469,7 @@ async def _async_main(limit: int, rounds: int) -> int:
         probe_started = time.perf_counter()
         probe = await llm_service.chat_raw(
             messages=[{"role": "user", "content": "只回复：ok"}],
-            model="qwen3.6-flash",
+            model="qwen3.8-flash",
             temperature=0.0,
             max_tokens=8,
             timeout=20.0,

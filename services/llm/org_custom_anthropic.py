@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from typing import Any, Dict, List, Optional, Tuple
 
+from services.llm.vision_content import anthropic_content
+
 
 def message_text(content: Any) -> str:
     """Flatten Anthropic/OpenAI-style content into a single string."""
@@ -23,20 +25,26 @@ def message_text(content: Any) -> str:
     return json.dumps(content, ensure_ascii=False)
 
 
-def split_anthropic_messages(messages: List[Dict[str, Any]]) -> Tuple[Optional[str], List[Dict[str, str]]]:
+def split_anthropic_messages(messages: List[Dict[str, Any]]) -> Tuple[Optional[str], List[Dict[str, Any]]]:
     """Lift system role into top-level ``system``; keep user/assistant only."""
     system_parts: List[str] = []
-    turns: List[Dict[str, str]] = []
+    turns: List[Dict[str, Any]] = []
     for message in messages:
         role = str(message.get("role") or "user")
-        text = message_text(message.get("content"))
-        if not text:
-            continue
+        raw = message.get("content")
+        blocks = anthropic_content(raw) if isinstance(raw, list) else ""
+        text = message_text(raw)
         if role == "system":
-            system_parts.append(text)
+            if text:
+                system_parts.append(text)
             continue
         mapped = "assistant" if role == "assistant" else "user"
-        if turns and turns[-1]["role"] == mapped:
+        if isinstance(blocks, list) and blocks:
+            turns.append({"role": mapped, "content": blocks})
+            continue
+        if not text:
+            continue
+        if turns and turns[-1]["role"] == mapped and isinstance(turns[-1]["content"], str):
             turns[-1]["content"] = f"{turns[-1]['content']}\n{text}"
         else:
             turns.append({"role": mapped, "content": text})

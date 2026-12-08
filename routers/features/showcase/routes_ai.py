@@ -41,6 +41,7 @@ from services.infrastructure.http.error_handler import (
 )
 from services.infrastructure.http.llm_http_errors import http_exception_for_llm_error
 from services.showcase.ai_copy import (
+    SHOWCASE_AI_COPY_MODEL,
     extract_document_text,
     generate_teaching_design_copy,
     stream_teaching_design_copy,
@@ -325,7 +326,7 @@ async def generate_teaching_design_ai_copy(
             "description": fields["description"],
             "design_highlights": fields["design_highlights"],
             "teaching_reflection": fields["teaching_reflection"],
-            "model": "qwen3.7-flash",
+            "model": SHOWCASE_AI_COPY_MODEL,
         }
     finally:
         temp_path.unlink(missing_ok=True)
@@ -619,7 +620,7 @@ async def generate_diagram_ai_copy(
     return {
         "description": fields["description"],
         "classroom_application": fields["classroom_application"],
-        "model": "qwen3.7-flash",
+        "model": SHOWCASE_AI_COPY_MODEL,
     }
 
 
@@ -695,7 +696,7 @@ async def generate_diagram_ai_copy_from_images(
     return {
         "description": fields["description"],
         "classroom_application": fields["classroom_application"],
-        "model": "qwen3.7-flash",
+        "model": SHOWCASE_AI_COPY_MODEL,
     }
 
 

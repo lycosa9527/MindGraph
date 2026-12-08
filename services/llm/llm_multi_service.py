@@ -31,6 +31,13 @@ from utils.auth.thinking_coin_config import THINKING_COIN_MODE_BATCH_INNER
 logger = logging.getLogger(__name__)
 
 
+def _optional_user_id(value: Any) -> Optional[int]:
+    """Positive user id from a kwargs bag, or None."""
+    if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+        return None
+    return value
+
+
 async def _finish_llm_tasks(tasks: List[asyncio.Task[Any]]) -> None:
     """Cancel leftover model calls and retrieve every task result.
 
@@ -79,9 +86,10 @@ class LLMMultiService:
         self,
         models: List[str],
         organization_id: Optional[int],
+        user_id: Optional[int] = None,
     ) -> List[str]:
-        """Keep a single alias when the school custom LLM override is active."""
-        return await collapse_org_custom_models(organization_id, models)
+        """Keep a single alias when a member or school LLM channel is active."""
+        return await collapse_org_custom_models(organization_id, models, user_id)
 
     async def generate_multi(
         self,
@@ -110,7 +118,11 @@ class LLMMultiService:
         """
         if models is None:
             models = ["qwen", "deepseek", "kimi"]
-        models = await self._models_for_org(models, kwargs.get("organization_id"))
+        models = await self._models_for_org(
+            models,
+            kwargs.get("organization_id"),
+            _optional_user_id(kwargs.get("user_id")),
+        )
 
         start_time = time.time()
         logger.debug("[LLMMultiService] generate_multi() - %s models in parallel", len(models))
@@ -188,7 +200,11 @@ class LLMMultiService:
         """
         if models is None:
             models = ["qwen", "deepseek", "kimi"]
-        models = await self._models_for_org(models, kwargs.get("organization_id"))
+        models = await self._models_for_org(
+            models,
+            kwargs.get("organization_id"),
+            _optional_user_id(kwargs.get("user_id")),
+        )
 
         logger.debug("[LLMMultiService] generate_progressive() - %s models", len(models))
 
@@ -304,7 +320,7 @@ class LLMMultiService:
         """
         if models is None:
             models = ["express"]
-        models = await self._models_for_org(models, organization_id)
+        models = await self._models_for_org(models, organization_id, user_id)
 
         # Map logical models to physical models
         physical_models = models
@@ -514,7 +530,11 @@ class LLMMultiService:
         """
         if models is None:
             models = ["qwen-turbo", "qwen", "deepseek"]
-        models = await self._models_for_org(models, kwargs.get("organization_id"))
+        models = await self._models_for_org(
+            models,
+            kwargs.get("organization_id"),
+            _optional_user_id(kwargs.get("user_id")),
+        )
 
         logger.debug("[LLMMultiService] generate_race() - first of %s models", len(models))
 
@@ -611,7 +631,11 @@ class LLMMultiService:
         """
         if models is None:
             models = ["qwen", "deepseek", "kimi"]
-        models = await self._models_for_org(models, kwargs.get("organization_id"))
+        models = await self._models_for_org(
+            models,
+            kwargs.get("organization_id"),
+            _optional_user_id(kwargs.get("user_id")),
+        )
 
         results = await self.generate_multi(
             prompt=prompt,

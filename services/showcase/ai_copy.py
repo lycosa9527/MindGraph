@@ -1,7 +1,7 @@
 """
 Showcase teaching-design AI copy: extract document text then draft case fields.
 
-Uses DashScope ``qwen3.7-flash`` with an education-focused prompt (思维发展型课堂).
+Uses DashScope ``qwen3.8-flash`` with an education-focused prompt (思维发展型课堂).
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
@@ -36,7 +36,7 @@ _FIELD_ALIASES: dict[str, tuple[str, ...]] = {
 
 logger = logging.getLogger(__name__)
 
-SHOWCASE_AI_COPY_MODEL = "qwen3.7-flash"
+SHOWCASE_AI_COPY_MODEL = "qwen3.8-flash"
 SHOWCASE_AI_COPY_MAX_INPUT_CHARS = 32000
 SHOWCASE_AI_COPY_MAX_FIELD_CHARS = 1200
 # Per-field target (~200) × 2 fields ≈ 400 字 total.
@@ -281,7 +281,7 @@ async def generate_teaching_design_copy(
     organization_id: Optional[int],
     endpoint_path: str,
 ) -> Dict[str, str]:
-    """Call qwen3.7-flash and return intro/highlights (reflection left empty)."""
+    """Call qwen3.8-flash and return intro/highlights (reflection left empty)."""
     user_prompt = _build_teaching_copy_user_prompt(
         document_text=document_text,
         title=title,
@@ -329,7 +329,7 @@ async def stream_teaching_design_copy(
     endpoint_path: str,
 ) -> AsyncIterator[Dict[str, Any]]:
     """
-    Stream qwen3.7-flash teaching-copy as SSE-ready event dicts.
+    Stream qwen3.8-flash teaching-copy as SSE-ready event dicts.
 
     Yields ``fields`` snapshots while tokens arrive, then ``done`` with
     normalized fields, or ``error`` on failure.

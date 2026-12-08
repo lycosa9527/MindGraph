@@ -30,8 +30,8 @@ ALLOWED_FIELDS: frozenset[str] = frozenset(MODEL_FIELDS + ENDPOINT_FIELDS)
 ENV_DEFAULTS: Dict[str, str] = {
     "DEEPSEEK_MODEL": "deepseek-v4.1-flash",
     "EXPRESS_MODEL": "deepseek-v4.1-flash",
-    "QWEN_MODEL_GENERATION": "qwen3.6-flash",
-    "QWEN_MODEL_CLASSIFICATION": "qwen3.6-flash",
+    "QWEN_MODEL_GENERATION": "qwen3.8-flash",
+    "QWEN_MODEL_CLASSIFICATION": "qwen3.8-flash",
     "QWEN_MODEL_NODE_EXPLAIN": "qwen3.8-flash",
     "QWEN_FLASH_MODEL": "qwen3.8-flash",
     "QWEN_MAX_MODEL": "qwen3.8-max",

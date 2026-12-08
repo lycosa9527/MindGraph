@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'тестовое соединение',
   'admin.customLlm.probeOk': 'Подключение к школьному серверу AI выполнено успешно.',
   'admin.customLlm.probeFail': 'Не удалось подключиться. Проверьте протокол, адрес, ключ и название модели.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'Следуйте системе (текущий шаблон)',
   'admin.teachingDesignTemplate.optionBundled': 'Встроенный шаблон Пекинского педагогического университета',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (загружено)',

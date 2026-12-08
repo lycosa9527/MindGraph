@@ -97,11 +97,11 @@ class QwenAPISettings(BaseModel):
         description="Optional chat completions URL override (leave empty for workspace MaaS)",
     )
     QWEN_MODEL_CLASSIFICATION: str = Field(
-        default="qwen3.6-flash",
+        default="qwen3.8-flash",
         description="Model for classification tasks",
     )
     QWEN_MODEL_GENERATION: str = Field(
-        default="qwen3.6-flash",
+        default="qwen3.8-flash",
         description="Model for generation tasks (logical qwen / QwenClient generation)",
     )
     QWEN_TEMPERATURE: float = Field(
@@ -411,7 +411,7 @@ class EnvSettingsSchema(BaseModel):
                 "app": {"HOST": "0.0.0.0", "PORT": 9527, "DEBUG": False},
                 "qwen": {
                     "QWEN_API_KEY": "sk-xxx",
-                    "QWEN_MODEL_CLASSIFICATION": "qwen3.6-flash",
+                    "QWEN_MODEL_CLASSIFICATION": "qwen3.8-flash",
                 },
                 # ... more examples
             }

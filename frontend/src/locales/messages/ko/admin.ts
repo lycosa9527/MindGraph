@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': '연결 테스트',
   'admin.customLlm.probeOk': '학교 AI 서버 연결에 성공했습니다.',
   'admin.customLlm.probeFail': '연결에 실패했습니다. 프로토콜, 주소, 키, 모델명을 확인하세요.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': '시스템(현재 템플릿)을 따릅니다.',
   'admin.teachingDesignTemplate.optionBundled': '내장형 베이징 사범대학 템플릿',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (업로드됨)',

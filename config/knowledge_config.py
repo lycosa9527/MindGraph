@@ -138,10 +138,10 @@ class KnowledgeConfigMixin:
         """DashScope multimodal model for image OCR / understanding (document ingestion).
 
         Native vision-language model used by the document processor to read image
-        sources and OCR rasterized scanned-PDF pages. Defaults to ``qwen3.6-flash``;
+        sources and OCR rasterized scanned-PDF pages. Defaults to ``qwen3.8-flash``;
         override with ``DASHSCOPE_VISION_MODEL``.
         """
-        return self._get_cached_value("DASHSCOPE_VISION_MODEL", "qwen3.6-flash")
+        return self._get_cached_value("DASHSCOPE_VISION_MODEL", "qwen3.8-flash")
 
     @property
     def LIBREOFFICE_PATH(self) -> str:

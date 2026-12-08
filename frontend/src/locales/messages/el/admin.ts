@@ -147,6 +147,7 @@ export default {
   'admin.customLlm.probe': 'δοκιμαστική σύνδεση',
   'admin.customLlm.probeOk': 'Η σύνδεση του διακομιστή σχολικής τεχνητής νοημοσύνης είναι επιτυχής.',
   'admin.customLlm.probeFail': 'Η σύνδεση απέτυχε, ελέγξτε το πρωτόκολλο, τη διεύθυνση, το κλειδί και το όνομα μοντέλου.',
+  'admin.customLlm.memberOverride': 'If a member saves a custom model under Plugins, that member’s text AI uses their channel first.',
   'admin.teachingDesignTemplate.optionSystem': 'Ακολουθήστε το σύστημα (τρέχον πρότυπο)',
   'admin.teachingDesignTemplate.optionBundled': 'Ενσωματωμένο πρότυπο πανεπιστημίου του Πεκίνου',
   'admin.teachingDesignTemplate.optionUploaded': '{filename} (μεταφορτώθηκε)',

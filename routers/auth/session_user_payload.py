@@ -11,6 +11,10 @@ from services.auth.thinking_coin.eligibility import user_eligible_for_thinking_c
 from services.auth.thinking_coin.wallet_payload import build_wallet_payload
 from services.auth.user_avatar_image import avatar_for_client
 from services.llm.org_custom_config import session_custom_llm_fields_for_org_id
+from services.llm.personal_llm_config import (
+    positive_user_id,
+    session_personal_llm_fields_for_user_id,
+)
 from services.redis.cache.redis_org_cache import org_cache
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 from utils.auth import get_user_role
@@ -78,6 +82,7 @@ async def build_session_user_payload(
     last_login = user.last_login.isoformat() if user.last_login else None
     org_id = getattr(resolved_org, "id", None) or getattr(user, "organization_id", None)
     custom_llm = await session_custom_llm_fields_for_org_id(int(org_id) if org_id is not None else None)
+    personal_llm = await session_personal_llm_fields_for_user_id(positive_user_id(getattr(user, "id", None)))
     return {
         "id": user.id,
         "phone": user.phone,
@@ -95,5 +100,6 @@ async def build_session_user_payload(
         "daily_tokens": daily_tokens,
         "created_at": created_at,
         "last_login": last_login,
+        **personal_llm,
         **user_preference_fields(user),
     }
