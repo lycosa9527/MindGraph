@@ -11,11 +11,16 @@ import {
   preferMindMapTreeIfRicher,
   readStepDiagramSpec,
 } from '@/composables/training/trainingCanvasSpec'
+import {
+  bindTrainingDragSurface,
+  trainingDragDropActive,
+} from '@/composables/training/trainingDragKnock'
 import { playNodeMotions } from '@/composables/training/trainingNodeAnims'
 import { elementAnimShift, elementMotionMap } from '@/config/trainingElementAnims'
 import { useDiagramStore } from '@/stores/diagram'
 import { useTrainingStore } from '@/stores/training'
 import type { DiagramType } from '@/types'
+import type { TrainingCourseStep } from '@/types/training'
 import { cloneShowcaseDiagramSpec } from '@/utils/showcaseDiagramThumbnail'
 
 export function useTrainingCourseCanvas(): { paint: () => boolean } {
@@ -23,9 +28,28 @@ export function useTrainingCourseCanvas(): { paint: () => boolean } {
   const diagramStore = useDiagramStore()
   let painted = ''
 
+  function syncLiveDrag(step: TrainingCourseStep | null | undefined): void {
+    const interact = step?.interact
+    const on =
+      Boolean(step) &&
+      interact?.mode === 'drag' &&
+      interact.sequence_saved === true &&
+      interact.blanks.some((row) => Boolean(row.node_id))
+    if (!on || !step) {
+      if (!trainingDragDropActive.value) return
+      trainingDragDropActive.value = false
+      bindTrainingDragSurface(null)
+      return
+    }
+    bindTrainingDragSurface(step, true)
+    trainingDragDropActive.value = true
+  }
+
   function paint(force = false): boolean {
     const snap = training.snapshot
-    if (snap.state !== 'live' && snap.state !== 'paused') return false
+    const live = snap.state === 'live' || snap.state === 'paused'
+    syncLiveDrag(live ? snap.step : null)
+    if (!live) return false
     const step = snap.step
     if (!isCanvasCourseStep(step)) return false
     const spec = readStepDiagramSpec(step)

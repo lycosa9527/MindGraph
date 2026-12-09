@@ -125,9 +125,14 @@ export function useTrainingDiagramFrame(options: {
     )
   }
 
+  function framing(): boolean {
+    return options.active() && !options.step()?.full_canvas
+  }
+
   function syncFrame(): void {
-    if (!options.active() || diagramFrameDragging.value || diagramFrameHold.value || !viewportKnown)
+    if (!framing() || diagramFrameDragging.value || diagramFrameHold.value || !viewportKnown) {
       return
+    }
     const step = options.step()
     const host = options.host()
     if (!step || !host) return
@@ -147,13 +152,21 @@ export function useTrainingDiagramFrame(options: {
     assignTrainingStepField(step, 'diagram_box', frame.box)
     if (!hold) return
     void nextTick().then(() => {
-      if (!options.active() || diagramFrameDragging.value) return
+      if (!framing() || diagramFrameDragging.value) return
       if (viewport.x !== stamp.x || viewport.y !== stamp.y || viewport.zoom !== stamp.zoom) return
       pinViewport(hold)
     })
   }
 
   function schedule(animate: boolean): void {
+    if (!framing()) {
+      window.clearTimeout(timer)
+      if (raf) {
+        window.cancelAnimationFrame(raf)
+        raf = 0
+      }
+      return
+    }
     attempts = 0
     if (!animate && gesture) {
       window.clearTimeout(timer)
@@ -251,6 +264,19 @@ export function useTrainingDiagramFrame(options: {
   )
 
   watch(
+    () => Boolean(options.step()?.full_canvas),
+    (on) => {
+      if (!on) return
+      window.clearTimeout(timer)
+      if (raf) {
+        window.cancelAnimationFrame(raf)
+        raf = 0
+      }
+      diagramFrameReady.value = false
+    }
+  )
+
+  watch(
     () =>
       `${trainingStepKey(options.step())}|${options.step()?.layout ?? ''}|${
         options.step()?.diagram_type ?? ''
@@ -262,7 +288,14 @@ export function useTrainingDiagramFrame(options: {
       if (!step) return
       const prevParts = prev.split('|')
       const nextParts = next.split('|')
-      if (prevParts[0] !== nextParts[0]) return
+      if (prevParts[0] !== nextParts[0]) {
+        window.clearTimeout(timer)
+        if (raf) {
+          window.cancelAnimationFrame(raf)
+          raf = 0
+        }
+        return
+      }
       if (prevParts[1] === nextParts[1] && prevParts[2] === nextParts[2]) return
       options.refit()
     }

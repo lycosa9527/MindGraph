@@ -8,6 +8,7 @@ import { Copy, Eye, EyeOff, PanelLeftClose } from '@lucide/vue'
 import TrainingSlideContextMenu from '@/components/training/TrainingSlideContextMenu.vue'
 import TrainingSlidePreview from '@/components/training/TrainingSlidePreview.vue'
 import { useLanguage } from '@/composables'
+import { trainingStepUid } from '@/composables/training/trainingBuilderSteps'
 import { type SlideCommand, useFilmstripSlides } from '@/composables/training/useFilmstripSlides'
 import type { TrainingCourseStep } from '@/types/training'
 
@@ -26,8 +27,6 @@ const emit = defineEmits<{
   add: []
   images: [files: File[]]
   remove: [index: number]
-  duplicate: [index: number]
-  hide: [index: number]
   move: [from: number, to: number]
   slides: [command: SlideCommand]
   'update:collapsed': [value: boolean]
@@ -149,7 +148,7 @@ function dropMark(index: number): string {
       />
       <div
         v-for="(step, index) in steps"
-        :key="`${step.type}-${index}`"
+        :key="trainingStepUid(step)"
         class="filmstrip__item"
         :class="[
           {
@@ -189,7 +188,7 @@ function dropMark(index: number): string {
             step.hidden ? t('training.builder.showSlide') : t('training.builder.hideSlide')
           "
           :aria-pressed="Boolean(step.hidden)"
-          @click.stop="emit('hide', index)"
+          @click.stop="emit('slides', { kind: 'hide', indices: [index] })"
         >
           <EyeOff
             v-if="step.hidden"
@@ -208,7 +207,7 @@ function dropMark(index: number): string {
           class="filmstrip__duplicate"
           :title="t('training.builder.duplicateSlide')"
           :aria-label="t('training.builder.duplicateSlide')"
-          @click.stop="emit('duplicate', index)"
+          @click.stop="emit('slides', { kind: 'duplicate', indices: [index] })"
         >
           <Copy
             :size="11"
@@ -246,8 +245,8 @@ function dropMark(index: number): string {
       :x="menu.x"
       :y="menu.y"
       :count="picked().length"
-      :first="picked()[0] === 0"
-      :last="picked()[0] === steps.length - 1"
+      :first="picked().includes(0)"
+      :last="picked().includes(steps.length - 1)"
       :hidden="menuHidden()"
       :can-paste="Boolean(canPaste)"
       @command="runCommand"

@@ -11,11 +11,6 @@ import {
   liveLessonStep,
 } from '@/composables/training/applyTrainingSnapshot'
 import { courseAssetUrl } from '@/composables/training/coursePackCache'
-import {
-  nodeVodId,
-  overlaysForReadNode,
-  readFocusNodeId,
-} from '@/composables/training/trainingInteract'
 import { interactCanvasEditing } from '@/composables/training/trainingInteractCanvas'
 import {
   startVoiceSubtitle,
@@ -41,14 +36,8 @@ const liveStep = computed(() =>
   })
 )
 const coverMedia = computed(() => liveLessonCoversMedia(liveStep.value))
-const focusNodeId = computed(() => (liveStep.value ? readFocusNodeId(liveStep.value) : null))
-const marks = computed(() =>
-  liveStep.value ? overlaysForReadNode(liveStep.value.overlays || [], focusNodeId.value) : []
-)
-const nodeVod = computed(() =>
-  liveStep.value ? nodeVodId(liveStep.value, focusNodeId.value) : null
-)
-const hasVod = computed(() => Boolean(liveStep.value?.vod_media_id || nodeVod.value))
+const marks = computed(() => liveStep.value?.overlays || [])
+const hasVod = computed(() => Boolean(liveStep.value?.vod_media_id))
 const classSlide = computed(() =>
   followerClassSlide(training.snapshot, Number(auth.user?.id) || null, {
     builder: isTrainingBuilderPath(route.path),
@@ -96,9 +85,9 @@ watch(
       controls
     />
     <TrainingVodPlayer
-      v-if="nodeVod || liveStep.vod_media_id"
+      v-if="liveStep.vod_media_id"
       class="lesson-overlay__vod"
-      :media-id="nodeVod || liveStep.vod_media_id || ''"
+      :media-id="liveStep.vod_media_id"
       :autoplay="Boolean(liveStep.vod_autoplay)"
       :width="liveStep.vod_width"
       :height="liveStep.vod_height"

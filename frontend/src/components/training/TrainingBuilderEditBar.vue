@@ -12,6 +12,7 @@ import TrainingStoneSelect from '@/components/training/TrainingStoneSelect.vue'
 import TrainingTextColorField from '@/components/training/TrainingTextColorField.vue'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { shapeTextSize } from '@/config/trainingShapes'
+import { tableTextSize } from '@/config/trainingTableText'
 import {
   clampTextSize,
   setTextBubbleAlign,
@@ -118,12 +119,7 @@ const listKind = computed(() => (mark.value ? textList(mark.value) : null))
 
 function sizeOf(row: TrainingStepOverlay): number {
   if (row.kind === 'shape') return shapeTextSize(row)
-  if (row.kind === 'table') {
-    const value = row.size
-    return typeof value === 'number' && Number.isFinite(value)
-      ? Math.min(32, Math.max(9, Math.round(value)))
-      : 13
-  }
+  if (row.kind === 'table') return tableTextSize(row)
   return textBubbleFontSize(row)
 }
 

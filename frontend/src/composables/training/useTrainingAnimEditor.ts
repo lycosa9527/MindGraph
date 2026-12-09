@@ -1,10 +1,11 @@
 /**
- * Animation pane state for the course builder. The column stays empty until a click:
- * a slide object, a diagram node, a gallery card, or the diagram box.
- * Slide objects and diagram nodes share one play order.
+ * Animation pane state for the course builder. The column stays empty until a
+ * right-click adds a tab, button, node, or bottom control, or a click selects a
+ * slide object. Slide objects, nodes, and canvas controls share one play order.
  */
-import { computed, nextTick, ref, shallowRef, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 
+import { eventBus } from '@/composables/core/useEventBus'
 import {
   builderDiagramNodes,
   builderDiagramSession,
@@ -24,11 +25,17 @@ import {
 import { playGlassesReveal } from '@/composables/training/glassesSlideReveal'
 import type { TrainingDiagramReveal } from '@/config/trainingDiagramReveal'
 import {
+  TRAINING_ANIM_DURATION_DEFAULT,
+  VOICE_ANIM_ID,
   WHOLE_DIAGRAM_ANIM_ID,
+  isChromeAnimId,
+  isInteractAnimId,
   moveAnimOrder,
+  nextAnimOrder,
   nodeAnimKey,
   nodeIdOfAnimKey,
   pruneNodeAnims,
+  readStepAnim,
   shiftAnimOrder,
   writeStepAnim,
 } from '@/config/trainingElementAnims'
@@ -157,7 +164,7 @@ export function useTrainingAnimEditor() {
     galleryAnimSelected.value = card || ''
     if (card) return
     const session = builderDiagramSession.value
-    if (id === WHOLE_DIAGRAM_ANIM_ID) {
+    if (id === WHOLE_DIAGRAM_ANIM_ID || id === VOICE_ANIM_ID) {
       if (session && ((session.selectedNodes ?? []).length > 0 || session.selectedConnectionId)) {
         session.clearSelection()
       }
@@ -195,14 +202,55 @@ export function useTrainingAnimEditor() {
     builder.wake()
   }
 
+  function onAnimAdvance(value: 'auto' | 'click'): void {
+    const step = builder.current
+    if (!step || step.anim_advance === value) return
+    assignTrainingStepField(step, 'anim_advance', value)
+    builder.wake()
+  }
+
   function onReveal(value: { reveal: TrainingDiagramReveal; pace: number }): void {
     const step = builder.current
     if (!step) return
     assignTrainingStepField(step, 'glasses_reveal', value.reveal)
     assignTrainingStepField(step, 'glasses_pace', value.pace)
-    if (value.reveal && step.node_anims?.length) step.node_anims = []
+    if (value.reveal && step.node_anims?.length) {
+      step.node_anims = step.node_anims.filter(
+        (row) => isChromeAnimId(row.node) || isInteractAnimId(row.node)
+      )
+    }
     builder.wake()
   }
+
+  function addAnimTarget(target: { id: string; label: string }): void {
+    const step = builder.current
+    if (!step || !target.id) return
+    const existing = readStepAnim(step, target.id)
+    if (!existing) {
+      writeStepAnim(
+        step,
+        target.id,
+        { effect: 'zoom', duration: TRAINING_ANIM_DURATION_DEFAULT, order: nextAnimOrder(step) },
+        target.label
+      )
+    } else if (target.label && isChromeAnimId(target.id)) {
+      writeStepAnim(step, target.id, existing, target.label)
+    }
+    animPanePreserve.value = true
+    animPane.value = true
+    selectedMarkId.value = target.id
+    builder.wake()
+  }
+
+  const animTargetOwner = `training-anim-target:${Math.random().toString(36).slice(2, 8)}`
+
+  onMounted(() => {
+    eventBus.onWithOwner('training:anim_target_requested', addAnimTarget, animTargetOwner)
+  })
+
+  onUnmounted(() => {
+    eventBus.removeAllListenersForOwner(animTargetOwner)
+  })
 
   async function onAnimPreview(): Promise<void> {
     animPreview.value += 1
@@ -225,6 +273,7 @@ export function useTrainingAnimEditor() {
     onAnim,
     onAnimOrder,
     onAnimPlace,
+    onAnimAdvance,
     onReveal,
     onAnimPreview,
   }

@@ -6,32 +6,34 @@ import { storeToRefs } from 'pinia'
 
 import { Move, Trash2 } from '@lucide/vue'
 
+import MindMapStatusBar from '@/canvas-ribbon/MindMapStatusBar.vue'
 import { CanvasChrome, CanvasTopBar, MindMapSidePanel, ZoomControls } from '@/components/canvas'
-import DragPracticePanel from '@/components/canvas/DragPracticePanel.vue'
-import DragPracticeSetupModal from '@/components/canvas/DragPracticeSetupModal.vue'
 import I18nText from '@/components/common/I18nText.vue'
 import I18nTooltip from '@/components/common/I18nTooltip.vue'
 import DiagramCanvasHost from '@/components/diagram/DiagramCanvasHost.vue'
 import DiagramSessionProvider from '@/components/diagram/DiagramSessionProvider.vue'
 import { OnlineCollabModal } from '@/components/workshop'
+import { isDiagramDeleteKey } from '@/composables/canvasPage/diagramDeleteKey'
 import { normalizeDiagramTypeKey } from '@/composables/canvasPage/newCanvasBootstrap'
 import { useMindMapSideToolbarState } from '@/composables/canvasToolbar/useMindMapSideToolbarState'
 import { eventBus } from '@/composables/core/useEventBus'
 import { useLanguage } from '@/composables/core/useLanguage'
+import { useNodeActions } from '@/composables/editor/useNodeActions'
 import {
   dragPracticeSetupOpen,
   exitDragPractice,
   isDragPracticeSplitOpen,
 } from '@/composables/mindMap/useDragPractice'
+import { claimBuilderFullCanvas } from '@/composables/training/builderCanvasRibbon'
 import {
   bindBuilderDiagramSession,
   builderDiagramNodes,
-  frameDiagramSession,
+  builderDiagramSpecEpoch,
   isBoundToStep,
-  registerBuilderFrameTarget,
   sameBoundStep,
   trainingStepKey,
 } from '@/composables/training/builderDiagramBridge'
+import { diagramFrameSelected } from '@/composables/training/diagramBoxPick'
 import { holdDiagramFrame } from '@/composables/training/diagramFramePlacement'
 import { fitDiagramToSlide } from '@/composables/training/fitDiagramToSlide'
 import { applyBlankSlide } from '@/composables/training/trainingBuilderSteps'
@@ -48,18 +50,23 @@ import {
   closeTrainingDragHint,
   trainingDragDropActive,
   trainingDragFilledIds,
-  trainingDragHint,
-  trainingDragKnockActive,
   trainingDragMarks,
-  trainingDragPicking,
 } from '@/composables/training/trainingDragKnock'
-import { readFocusNodeId, readInteract } from '@/composables/training/trainingInteract'
+import { bindFullCanvasViewBridge } from '@/composables/training/trainingFullCanvas'
+import { emptyInteract, readInteract, writeInteract } from '@/composables/training/trainingInteract'
 import { alignInteractWithDiagram } from '@/composables/training/trainingInteractAlign'
+import { isTypingTarget } from '@/composables/training/trainingMarkKeys'
 import { applyTrainingTopicToDiagram } from '@/composables/training/trainingTopicApply'
 import { TRAINING_LOCK_SCOPE, registerTrainingUiLock } from '@/composables/training/trainingUiLock'
 import { useDiagramBoxPointer } from '@/composables/training/useDiagramBoxPointer'
+import { trainingMarkHasSelection } from '@/composables/training/useStepMarkEditor'
 import { useTrainingDiagramFrame } from '@/composables/training/useTrainingDiagramFrame'
 import { diagramToolStyle } from '@/config/diagramToolPlacement'
+import {
+  DRAG_PRACTICE_ANIM_ID,
+  ensureDragPracticeAnim,
+  readStepAnim,
+} from '@/config/trainingElementAnims'
 import { diagramBox } from '@/config/trainingSlideLayouts'
 import type { DiagramSession } from '@/stores/diagram'
 import { defaultTemplateForUi } from '@/stores/specLoader/defaultTemplates'
@@ -80,13 +87,13 @@ const props = withDefaults(
   defineProps<{
     diagramType?: string | null
     interactive?: boolean
-    /** The builder canvas owns the walk list. Playback must not replace it. */
+    /** The builder canvas publishes its nodes and spec. Playback must not replace them. */
     publishBridge?: boolean
-    /** Frame the guided-reading node instead of the whole diagram. */
-    followWalk?: boolean
+    /** Live canvas: full page, top toolbar, and bottom toolbar. */
+    fullCanvas?: boolean
     step?: TrainingCourseStep | null
   }>(),
-  { publishBridge: true, followWalk: false, step: null }
+  { publishBridge: true, fullCanvas: false, step: null }
 )
 
 const route = useRoute()
@@ -95,7 +102,12 @@ const builder = useTrainingBuilderStore()
 const { previewing } = storeToRefs(builder)
 const { t } = useLanguage()
 const deckNav = useTrainingDeckNav()
-const mergedRibbon = computed(() => isTrainingBuilderPath(route.path))
+const inBuilder = computed(() => isTrainingBuilderPath(route.path))
+/** Boxed slides fold the canvas ribbon into the course bar. A full canvas keeps its own bar. */
+const mergedRibbon = computed(() => inBuilder.value && !props.fullCanvas)
+/** Full-canvas slides keep the live toolbars, including while a course plays. */
+const showFullCanvasBar = computed(() => props.fullCanvas)
+const canvasZoom = ref<number | null>(null)
 const lockScope = inject(TRAINING_LOCK_SCOPE, '')
 
 const normalizedType = computed(() => {
@@ -113,7 +125,7 @@ const sessionKey = computed(
   () =>
     `${trainingStepKey(props.step) || 'pos-x'}:${normalizedType.value}:${sessionMode.value}:${
       props.interactive ? 'edit' : 'ro'
-    }`
+    }:${props.publishBridge ? builderDiagramSpecEpoch.value : 0}`
 )
 
 function hydrateSpec(): Record<string, unknown> | null {
@@ -149,13 +161,49 @@ watch(
   { immediate: true }
 )
 
-const walkNodeId = computed(() => (props.step ? readFocusNodeId(props.step) : null))
-
 const publishedNodeRecord = computed(() => {
   if (!props.publishBridge) return ''
   const nodes = providerRef.value?.session.data?.nodes ?? []
   return nodes.map((node) => `${node.id}\0${(node.text || '').trim()}`).join('|')
 })
+
+watch(
+  () => (props.fullCanvas ? (providerRef.value?.session ?? null) : null),
+  (session, _previous, onCleanup) => {
+    if (!session) return
+    const release = bindFullCanvasViewBridge(session)
+    const unlistenZoom = session.viewBus.on('view:zoom_changed', ({ zoom }) => {
+      canvasZoom.value = zoom ?? null
+    })
+    onCleanup(() => {
+      release()
+      unlistenZoom()
+    })
+  }
+)
+
+watch(
+  () =>
+    props.fullCanvas && providerRef.value?.session ? trainingStepKey(props.step) || 'full' : '',
+  (key) => {
+    if (!key) return
+    void nextTick(() => {
+      previewViewBus()?.emit('view:fit_to_canvas_requested', {
+        animate: false,
+        userInitiated: true,
+      })
+    })
+  }
+)
+
+watch(
+  () => props.fullCanvas && props.publishBridge && !previewing.value,
+  (on, _previous, onCleanup) => {
+    if (!on) return
+    onCleanup(claimBuilderFullCanvas())
+  },
+  { immediate: true }
+)
 
 watch(
   () => providerRef.value?.session ?? null,
@@ -178,17 +226,6 @@ watch(publishedNodeRecord, () => {
 })
 
 watch(
-  () => (props.followWalk ? (providerRef.value?.session ?? null) : null),
-  (session, _previous, onCleanup) => {
-    if (!session) return
-    const release = registerBuilderFrameTarget(session)
-    onCleanup(release)
-    const nodeId = walkNodeId.value
-    if (nodeId) frameDiagramSession(session, nodeId, 0)
-  }
-)
-
-watch(
   () => {
     const interact = props.step ? readInteract(props.step) : null
     return {
@@ -197,22 +234,29 @@ watch(
       blankCount: interact?.mode === 'drag' ? interact.blanks.length : 0,
       authoring: props.publishBridge,
       playing: previewing.value,
-      picking: trainingDragPicking.value,
     }
   },
   (surface) => {
     const playingSurface = !surface.authoring || surface.playing
     if (!surface.drag) {
       if (props.step) bindTrainingDragSurface(null)
-      trainingDragKnockActive.value = false
       trainingDragDropActive.value = false
       return
     }
     bindTrainingDragSurface(props.step ?? null, playingSurface)
-    trainingDragKnockActive.value = surface.authoring && !surface.playing && surface.picking
     trainingDragDropActive.value = playingSurface && surface.saved && surface.blankCount > 0
+    if (
+      surface.authoring &&
+      surface.saved &&
+      surface.blankCount > 0 &&
+      props.step &&
+      !readStepAnim(props.step, DRAG_PRACTICE_ANIM_ID)
+    ) {
+      ensureDragPracticeAnim(props.step)
+      builder.wake()
+    }
     if (!surface.playing) {
-      if (trainingDragHint.value && !trainingDragHint.value.editable) closeTrainingDragHint()
+      closeTrainingDragHint()
       clearTrainingDragMarks()
       return
     }
@@ -227,12 +271,6 @@ watch(
   { immediate: true }
 )
 
-watch(walkNodeId, (nodeId) => {
-  const session = props.followWalk ? providerRef.value?.session : null
-  if (!session || !nodeId) return
-  frameDiagramSession(session, nodeId, 0)
-})
-
 const releaseCollabLock = registerTrainingUiLock({
   key: 'online-collab',
   scope: lockScope,
@@ -243,11 +281,14 @@ const releaseCollabLock = registerTrainingUiLock({
 })
 
 onMounted(() => {
+  window.addEventListener('keydown', onDiagramDeleteKey)
+  eventBus.onWithOwner('training:diagram_frame_command', onDiagramFrameCommand, owner)
+  eventBus.onWithOwner('training:drag_practice_ready', onDragPracticeReady, owner)
   eventBus.onWithOwner(
     'training:topic_apply_requested',
     ({ option }) => {
       const session = providerRef.value?.session
-      if (session) applyTrainingTopicToDiagram(session, option)
+      if (session) applyTrainingTopicToDiagram(session, option, props.step?.diagram_type)
     },
     owner
   )
@@ -275,11 +316,65 @@ const canDeleteDiagram = computed(
   () => props.interactive && props.publishBridge && !previewing.value && Boolean(props.step)
 )
 
+function onDiagramFrameCommand(payload: {
+  command: 'format' | 'fit' | 'delete' | 'interact'
+}): void {
+  const step = props.step
+  if (!step || !canDeleteDiagram.value) return
+  if (payload.command === 'fit') onFitSlide()
+  else if (payload.command === 'delete') removeDiagram()
+  else if (payload.command === 'interact') toggleInteractDiagram(step)
+}
+
+function toggleInteractDiagram(step: NonNullable<typeof props.step>): void {
+  const type = step.diagram_type
+  if (!type) return
+  if (step.interact_diagram) {
+    step.interact_diagram = null
+  } else {
+    step.interact_diagram = type === 'mind_map' ? 'mindmap' : type
+  }
+  builder.wake()
+}
+
+function onDragPracticeReady(payload: { blanks: { node_id: string; answer: string }[] }): void {
+  const step = props.step
+  if (!props.publishBridge || !step || !isBoundToStep(step) || payload.blanks.length === 0) return
+  const current = readInteract(step) ?? emptyInteract()
+  writeInteract(step, {
+    ...current,
+    mode: 'drag',
+    blanks: payload.blanks.map((row) => ({ node_id: row.node_id, answer: row.answer })),
+    sequence_saved: true,
+  })
+  ensureDragPracticeAnim(step)
+  builder.wake()
+}
+
 function removeDiagram(): void {
   const step = props.step
   if (!step || !canDeleteDiagram.value) return
   builder.wake()
   applyBlankSlide(step)
+  diagramFrameSelected.value = false
+}
+
+const { handleDeleteNode } = useNodeActions({ registerEventBusListeners: false })
+
+function onDiagramDeleteKey(event: KeyboardEvent): void {
+  if (event.defaultPrevented || event.repeat || !canDeleteDiagram.value) return
+  if (event.ctrlKey || event.metaKey || event.altKey) return
+  if (!isDiagramDeleteKey(event) || isTypingTarget(event.target)) return
+  if (trainingMarkHasSelection.value) return
+  if (diagramFrameSelected.value) {
+    event.preventDefault()
+    removeDiagram()
+    return
+  }
+  const session = providerRef.value?.session
+  if (!session || (session.selectedNodes.length === 0 && !session.selectedConnectionId)) return
+  event.preventDefault()
+  handleDeleteNode()
 }
 
 function onFitSlide(): void {
@@ -310,7 +405,6 @@ const resizeWatch =
   typeof ResizeObserver === 'undefined'
     ? null
     : new ResizeObserver(() => {
-        if (props.followWalk) return
         const host = rootEl.value?.closest('.live-shell__main')
         if (!(host instanceof HTMLElement)) return
         const size = `${Math.round(host.clientWidth)}x${Math.round(host.clientHeight)}`
@@ -330,7 +424,7 @@ watch(rootEl, (el, previous) => {
 })
 
 useTrainingDiagramFrame({
-  active: () => props.interactive && props.publishBridge && !previewing.value,
+  active: () => props.interactive && props.publishBridge && !previewing.value && !props.fullCanvas,
   step: () => props.step,
   host: () => {
     const main = rootEl.value?.closest('.live-shell__main')
@@ -366,12 +460,12 @@ const {
 } = useDiagramBoxPointer(() => props.step, slideHost)
 
 onUnmounted(() => {
+  window.removeEventListener('keydown', onDiagramDeleteKey)
   if (dragPracticeOpen.value) exitDragPractice()
   window.clearTimeout(refitTimer)
   resizeWatch?.disconnect()
-  if (trainingDragHint.value && !trainingDragHint.value.editable) closeTrainingDragHint()
+  closeTrainingDragHint()
   bindTrainingDragSurface(null)
-  trainingDragKnockActive.value = false
   trainingDragDropActive.value = false
   releaseCollabLock()
   eventBus.removeAllListenersForOwner(owner)
@@ -388,7 +482,7 @@ onUnmounted(() => {
   <div
     ref="rootEl"
     class="canvas-preview"
-    :class="{ 'canvas-page--drag-practice': interactive && isDragPracticeSplitOpen() }"
+    :class="{ 'canvas-preview--full': fullCanvas }"
   >
     <DiagramSessionProvider
       v-if="spec"
@@ -400,26 +494,27 @@ onUnmounted(() => {
       :diagram-type="normalizedType"
     >
       <CanvasChrome
-        v-if="publishBridge"
+        v-if="showFullCanvasBar || (publishBridge && !fullCanvas)"
         :class="{ 'is-merged-ribbon': mergedRibbon }"
       >
-        <CanvasTopBar :preview-lock="!deckNav" />
+        <CanvasTopBar
+          :preview-lock="!deckNav"
+          :hide-back="fullCanvas"
+          :inline-toolbar="fullCanvas"
+        />
       </CanvasChrome>
-      <div
-        class="canvas-preview__body"
-        :class="{ 'is-drag-practice': interactive && isDragPracticeSplitOpen() }"
-      >
+      <div class="canvas-preview__body">
         <DiagramCanvasHost
           class="canvas-preview__host"
           :show-minimap="false"
-          :show-background="false"
-          :fit-view-on-init="!followWalk"
-          tight-fit
+          :show-background="fullCanvas"
+          fit-view-on-init
+          :tight-fit="!fullCanvas"
           :hand-tool-active="!interactive"
           :presentation-hand-pan-mode="!interactive"
         />
         <Teleport
-          v-if="toolHost"
+          v-if="toolHost && !fullCanvas"
           :to="toolHost"
         >
           <ZoomControls
@@ -478,15 +573,17 @@ onUnmounted(() => {
             </template>
           </ZoomControls>
         </Teleport>
-        <DragPracticePanel v-if="interactive && isDragPracticeSplitOpen()" />
-        <DragPracticeSetupModal v-if="interactive" />
         <MindMapSidePanel
-          v-if="publishBridge && activeTool"
+          v-if="publishBridge && !previewing && activeTool"
           class="canvas-preview__side"
           :tool="activeTool"
           @close="closeActiveTool"
         />
       </div>
+      <MindMapStatusBar
+        v-if="showFullCanvasBar"
+        :zoom="canvasZoom"
+      />
       <OnlineCollabModal
         :visible="collabOpen"
         :diagram-id="null"
@@ -505,6 +602,9 @@ onUnmounted(() => {
   flex-direction: column;
   background: transparent;
 }
+.canvas-preview--full {
+  background: #f9fafb;
+}
 .canvas-preview :deep(.canvas-chrome.is-merged-ribbon) {
   display: none;
 }
@@ -512,18 +612,6 @@ onUnmounted(() => {
   position: relative;
   min-height: 0;
   flex: 1;
-}
-.canvas-preview__body.is-drag-practice {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) min(320px, 42%);
-  grid-template-rows: minmax(0, 1fr);
-  min-height: 0;
-  overflow: hidden;
-}
-.canvas-preview__body.is-drag-practice .canvas-preview__host {
-  min-width: 0;
-  min-height: 0;
-  height: 100%;
 }
 .canvas-preview__host {
   height: 100%;

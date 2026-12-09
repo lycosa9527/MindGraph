@@ -7,11 +7,11 @@ import type { TrainingSlideTransition } from '@/types/training'
 export function useSlideEntrance(
   stepKey: MaybeRefOrGetter<string | number>,
   transition: MaybeRefOrGetter<TrainingSlideTransition | null | undefined>,
-  previewTick: MaybeRefOrGetter<number> = 0
+  previewTick: MaybeRefOrGetter<number> = 0,
+  active: MaybeRefOrGetter<boolean> = true
 ) {
   const motion = shallowRef<TrainingSlideTransition | null>(null)
   let timer = 0
-  let sawStep = false
 
   function play(raw: TrainingSlideTransition | null | undefined): void {
     const next = normalizeTrainingTransition(raw)
@@ -24,13 +24,14 @@ export function useSlideEntrance(
   }
 
   watch(
-    () => String(toValue(stepKey)),
-    () => {
-      if (!sawStep) {
-        sawStep = true
+    () => (toValue(active) ? `1:${String(toValue(stepKey))}` : '0'),
+    (token, previous) => {
+      if (!toValue(active)) {
+        window.clearTimeout(timer)
+        motion.value = null
         return
       }
-      play(toValue(transition))
+      if (previous == null || token !== previous) play(toValue(transition))
     },
     { immediate: true }
   )
@@ -47,7 +48,7 @@ export function useSlideEntrance(
     window.clearTimeout(timer)
   })
 
-  const entranceClass = computed(() => {
+  const entranceClass = computed((): Record<string, boolean> => {
     const current = motion.value
     if (!current) return {}
     return {
@@ -57,7 +58,7 @@ export function useSlideEntrance(
     }
   })
 
-  const entranceStyle = computed(() => {
+  const entranceStyle = computed((): Record<string, string> => {
     const current = motion.value
     if (!current) return {}
     return { '--slide-enter-ms': `${current.duration}ms` }

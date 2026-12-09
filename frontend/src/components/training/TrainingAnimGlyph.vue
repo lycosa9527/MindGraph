@@ -4,6 +4,7 @@ import type { Component } from 'vue'
 
 import {
   ArrowUpRight,
+  AudioLines,
   Calendar,
   Clock,
   GalleryHorizontalEnd,
@@ -11,6 +12,7 @@ import {
   Image,
   ListChecks,
   MessageSquareText,
+  MousePointerClick,
   Smile,
   SquareDashed,
   Sun,
@@ -31,6 +33,7 @@ const props = defineProps<{
 const MARKS: Record<Exclude<AnimRowGlyph, `shape:${InsertShapeForm}`>, Component> = {
   diagram: SquareDashed,
   node: Waypoints,
+  button: MousePointerClick,
   card: GalleryHorizontalEnd,
   text: Type,
   date: Calendar,
@@ -44,6 +47,7 @@ const MARKS: Record<Exclude<AnimRowGlyph, `shape:${InsertShapeForm}`>, Component
   role: UserRound,
   spotlight: Sun,
   topics: ListChecks,
+  voice: AudioLines,
 }
 
 function isShapeGlyph(glyph: AnimRowGlyph): glyph is `shape:${InsertShapeForm}` {

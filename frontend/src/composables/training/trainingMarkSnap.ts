@@ -9,7 +9,7 @@ export interface SnapGuide {
   at: number
 }
 
-export const MARK_SNAP_THRESHOLD = 1
+const MARK_SNAP_THRESHOLD = 1
 
 function shifted(box: MarkBounds, dx: number, dy: number): MarkBounds {
   return { left: box.left + dx, top: box.top + dy, right: box.right + dx, bottom: box.bottom + dy }

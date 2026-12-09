@@ -161,6 +161,7 @@ import {
   setPresentationFullscreenRoot,
 } from '@/composables/presentation/presentationDiagramEdit'
 import { paintInteractEditSpec } from '@/composables/training/trainingInteractCanvas'
+import { armInteractRehearsal } from '@/composables/training/trainingInteractRehearsal'
 import { useTrainingCanvasGenerate } from '@/composables/training/useTrainingCanvasGenerate'
 import { useTrainingCourseCanvas } from '@/composables/training/useTrainingCourseCanvas'
 import { IMPORT_SPEC_KEY, SAVE } from '@/config'
@@ -1265,6 +1266,8 @@ function afterNewCanvasTypeBlank(typeFromUrl: DiagramType): void {
   delete restQuery.kitty_scope
   void router.replace({ path: route.path, query: restQuery })
 }
+
+armInteractRehearsal(route.query)
 
 useNewCanvasTypeQueryBootstrap({
   route,

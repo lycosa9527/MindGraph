@@ -3,14 +3,27 @@ import { X } from '@lucide/vue'
 
 import { useLanguage } from '@/composables/core/useLanguage'
 
-defineProps<{
-  tab: 'props' | 'anim'
-}>()
+export type TrainingSideTab = 'props' | 'anim' | 'interact'
+
+withDefaults(
+  defineProps<{
+    tab: TrainingSideTab
+    tabs?: TrainingSideTab[]
+    closable?: boolean
+  }>(),
+  { tabs: () => ['props', 'anim', 'interact'], closable: true }
+)
 
 const emit = defineEmits<{
-  tab: [tab: 'props' | 'anim']
+  tab: [tab: TrainingSideTab]
   close: []
 }>()
+
+const LABELS: Record<TrainingSideTab, string> = {
+  props: 'training.builder.propsPane',
+  anim: 'training.builder.sideAnim',
+  interact: 'training.builder.groupInteract',
+}
 
 const { t } = useLanguage()
 </script>
@@ -23,27 +36,20 @@ const { t } = useLanguage()
         role="tablist"
       >
         <button
+          v-for="name in tabs"
+          :key="name"
           type="button"
           class="side-column__tab"
           role="tab"
-          :class="{ 'is-on': tab === 'props' }"
-          :aria-selected="tab === 'props'"
-          @click="emit('tab', 'props')"
+          :class="{ 'is-on': tab === name }"
+          :aria-selected="tab === name"
+          @click="emit('tab', name)"
         >
-          <I18nText k="training.builder.propsPane" />
-        </button>
-        <button
-          type="button"
-          class="side-column__tab"
-          role="tab"
-          :class="{ 'is-on': tab === 'anim' }"
-          :aria-selected="tab === 'anim'"
-          @click="emit('tab', 'anim')"
-        >
-          <I18nText k="training.builder.sideAnim" />
+          <I18nText :k="LABELS[name]" />
         </button>
       </div>
       <button
+        v-if="closable"
         type="button"
         class="side-column__close"
         :aria-label="t('common.close')"
@@ -91,9 +97,9 @@ const { t } = useLanguage()
   border: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
-  padding: 0.45rem 0.55rem 0.4rem;
+  padding: 0.45rem 0.35rem 0.4rem;
   color: #78716c;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
 }

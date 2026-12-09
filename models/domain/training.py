@@ -39,6 +39,9 @@ class TrainingCourse(Base):
     status: Mapped[str] = mapped_column(String(20), nullable=False, default="draft", index=True)
     cover_asset_id: Mapped[Optional[str]] = mapped_column(String(36), nullable=True)
     is_system: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, index=True)
+    published: Mapped[Optional[dict]] = mapped_column(pg.JSONB, nullable=True)
+    published_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
+    draft_version: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC))
     updated_at: Mapped[datetime] = mapped_column(
         DateTime,

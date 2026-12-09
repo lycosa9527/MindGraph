@@ -4,6 +4,7 @@
  * Replaces browser's default context menu with custom actions
  */
 import { computed, onUnmounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 
 import { useLanguage, useNotifications } from '@/composables'
 import { eventBus } from '@/composables/core/useEventBus'
@@ -14,6 +15,7 @@ import {
   DEFAULT_NODE_WIDTH,
   DEFAULT_PADDING,
 } from '@/composables/diagrams/layoutConfig'
+import { nodeAnimKey } from '@/config/trainingElementAnims'
 import {
   type InsertLabel,
   diagramInsertLabel,
@@ -34,6 +36,7 @@ import { takeCircleMapStableId } from '@/utils/circleMapIdentity'
 import { readDoubleBubbleRole } from '@/utils/doubleBubbleMapIdentity'
 import { isMultiFlowCauseNode, isMultiFlowEffectNode } from '@/utils/multiFlowMapIdentity'
 import { takeMultiFlowMapStableId } from '@/utils/multiFlowMapIdentity'
+import { isTrainingBuilderPath } from '@/utils/trainingClient'
 import {
   TREE_TOPIC_NODE_ID,
   isTreeMapCategoryNode,
@@ -72,6 +75,7 @@ const emit = defineEmits<{
 }>()
 
 const diagramStore = useDiagramSession()
+const route = useRoute()
 const uiStore = useUIStore()
 const { t } = useLanguage()
 const notify = useNotifications()
@@ -108,6 +112,20 @@ const menuItems = computed<MenuItem[]>(() => {
         eventBus.emit('node:edit_requested', { nodeId: node.id })
       },
     })
+
+    if (isTrainingBuilderPath(route.path)) {
+      const name = typeof node.data?.label === 'string' ? node.data.label : ''
+      items.push({
+        labelKey: 'training.builder.animAdd',
+        action: () => {
+          emit('close')
+          eventBus.emit('training:anim_target_requested', {
+            id: nodeAnimKey(node.id),
+            label: name.replace(/\s+/g, ' ').trim().slice(0, 24),
+          })
+        },
+      })
+    }
 
     items.push({
       label: t('diagram.contextMenu.lineBreak'),

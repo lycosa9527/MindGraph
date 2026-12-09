@@ -1,5 +1,5 @@
 /**
- * Voice Notes transcript helpers — Tencent ASR V2 snapshot → display lines.
+ * Voice Notes transcript helpers — Fun-ASR snapshot sentences → display lines.
  */
 
 const MAX_COMMITTED_LINES = 500

@@ -27,33 +27,11 @@ def sanitize_activity_page_key(raw: Optional[str]) -> Optional[str]:
     return None
 
 
-class TopicOption(BaseModel):
-    """Instructor-authored topic chip."""
-
-    id: str = Field(min_length=1, max_length=64)
-    label: str = Field(min_length=1, max_length=80)
-    item_a: Optional[str] = Field(default=None, max_length=80)
-    item_b: Optional[str] = Field(default=None, max_length=80)
-    prompt: Optional[str] = Field(default=None, max_length=200)
-
-
 class StartSessionBody(BaseModel):
     """Start a training session."""
 
     org_id: int
     confirm_teacher_total: int = Field(ge=0)
-
-
-class NavigateBody(BaseModel):
-    """Steer the org to a diagram type."""
-
-    diagram_type: str = Field(min_length=1, max_length=40)
-
-
-class OptionsBody(BaseModel):
-    """Replace topic chips."""
-
-    options: list[TopicOption] = Field(default_factory=list)
 
 
 class ActivityBody(BaseModel):

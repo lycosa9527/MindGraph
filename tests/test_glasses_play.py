@@ -53,8 +53,9 @@ def test_a_tap_on_the_last_slide_is_the_end() -> None:
         {"glasses_line": "here"},
         {"glasses_line": "there"},
     ]
-    assert cursor_is_finished(steps, 0, 0) is False
-    assert cursor_is_finished(steps, 1, 0) is True
+    assert cursor_is_finished(steps, 0) is False
+    assert cursor_is_finished(steps, 1) is True
+    assert cursor_is_finished([*steps, {"hidden": True}], 1) is True
 
 
 def test_play_cue_falls_back_when_the_slide_has_no_line() -> None:
@@ -91,7 +92,7 @@ def test_a_same_slide_tap_does_not_replay_the_recording() -> None:
     cue = _cue_for_cursor(
         steps,
         COURSE,
-        {"index": 0, "read": 0},
+        {"index": 0},
         action="next",
         slide_changed=False,
     )

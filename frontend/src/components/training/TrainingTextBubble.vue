@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 
 import TrainingMarkClose from '@/components/training/TrainingMarkClose.vue'
 import TrainingMarkHandles from '@/components/training/TrainingMarkHandles.vue'
 import TrainingObjectBar from '@/components/training/TrainingObjectBar.vue'
 import TrainingTextColorField from '@/components/training/TrainingTextColorField.vue'
+import { eventBus } from '@/composables/core/useEventBus'
 import { useLanguage } from '@/composables/core/useLanguage'
 import type { MarkOrder } from '@/composables/training/trainingMarkArrange'
 import { insertFieldLabel } from '@/config/trainingInsert'
@@ -39,7 +40,7 @@ const emit = defineEmits<{
   drag: [event: PointerEvent]
   resize: [event: PointerEvent, edge: TextBoxEdge]
   fit: [height: number]
-  select: []
+  select: [additive: boolean]
   edit: [text: string]
   fill: [color: string]
   stroke: [color: string]
@@ -82,6 +83,13 @@ onMounted(() => {
   void focusEditor()
 })
 
+const stopEdit = eventBus.on('training:object_edit_requested', (payload) => {
+  if (payload.id !== props.overlay.id) return
+  void focusEditor()
+})
+
+onUnmounted(stopEdit)
+
 watch(
   () => props.selected,
   (selected) => {
@@ -90,7 +98,7 @@ watch(
       emit('discard')
       return
     }
-    void focusEditor()
+    if (selected && !(props.overlay.text || '').trim()) void focusEditor()
   }
 )
 
@@ -163,11 +171,17 @@ function onEnter(event: KeyboardEvent): void {
 
 function onChromePointer(event: PointerEvent): void {
   if (!props.editable) return
-  emit('select')
   const host = event.currentTarget
   if (event.target instanceof HTMLTextAreaElement) {
-    pendingDrag = { id: event.pointerId, x: event.clientX, y: event.clientY }
-    if (host instanceof Element) host.setPointerCapture(event.pointerId)
+    const additive = event.shiftKey || event.ctrlKey || event.metaKey
+    emit('select', additive)
+    // The first click selects the box, and a drag on that click moves it.
+    // Once the box is selected, the next drag selects text instead.
+    if (additive || !props.selected) event.preventDefault()
+    if (!additive && !props.selected) {
+      pendingDrag = { id: event.pointerId, x: event.clientX, y: event.clientY }
+      if (host instanceof Element) host.setPointerCapture(event.pointerId)
+    }
     return
   }
   pendingDrag = null
@@ -182,12 +196,14 @@ function onChromeMove(event: PointerEvent): void {
   emit('drag', event)
 }
 
+/** A click into the text without a drag starts typing, as in PowerPoint. */
 function onChromeRelease(event: PointerEvent): void {
-  if (pendingDrag && event.pointerId === pendingDrag.id) pendingDrag = null
+  if (!pendingDrag || event.pointerId !== pendingDrag.id) return
+  pendingDrag = null
+  if (event.type === 'pointerup') void focusEditor()
 }
 
 function onResizePointer(event: PointerEvent, edge: TextBoxEdge): void {
-  emit('select')
   emit('resize', event, edge)
 }
 </script>
@@ -363,6 +379,7 @@ function onResizePointer(event: PointerEvent, edge: TextBoxEdge): void {
   outline: none;
   overflow: auto;
   cursor: text;
+  user-select: text;
 }
 .text-bubble__edit::placeholder {
   color: #a8a29e;

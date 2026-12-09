@@ -27,10 +27,12 @@ from services.features.training.storage.keys import (
 )
 
 
-def test_suffix_for_upload_falls_back_to_content_type() -> None:
-    """Camera/blob files often have no extension; MIME still yields a key suffix."""
-    assert suffix_for_upload("slide.PNG", "image/jpeg") == ".png"
+def test_suffix_for_upload_follows_the_content_type() -> None:
+    """The checked MIME type names the file, so a .jfif photo is still served as a JPEG."""
+    assert suffix_for_upload("slide.PNG", "image/jpeg") == ".jpg"
+    assert suffix_for_upload("photo.jfif", "image/jpeg") == ".jpg"
     assert suffix_for_upload("blob", "image/png") == ".png"
+    assert suffix_for_upload("scan.TIFF", "application/octet-stream") == ".tiff"
     with pytest.raises(ValueError, match="suffix"):
         suffix_for_upload("blob", "application/octet-stream")
 

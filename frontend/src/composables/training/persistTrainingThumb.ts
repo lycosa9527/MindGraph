@@ -24,6 +24,11 @@ export function dataUrlToPngFile(dataUrl: string, filename: string): File {
   return new File([decodeDataUrlBytes(dataUrl)], filename, { type: 'image/png' })
 }
 
+/**
+ * Store a filmstrip PNG with the other course files.
+ * Test and production (`COURSE_BUILDER_LOAD_FROM_COS`) put it on COS.
+ * Dev writes it through the API onto local disk.
+ */
 export async function persistTrainingStageThumb(
   courseId: string,
   dataUrl: string,

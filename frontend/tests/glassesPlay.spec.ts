@@ -7,7 +7,6 @@ import {
   linesBetweenShown,
   treeMapRevealPlan,
 } from '@/composables/training/glassesPlay'
-import { mindGlassDemoSteps } from '@/composables/training/mindGlassDemo'
 
 describe('glasses play', () => {
   it('orders bubbles clockwise from the top', () => {
@@ -109,16 +108,5 @@ describe('glasses play', () => {
       { categoryId: 'fish', memberIds: ['carp'] },
       { categoryId: 'birds', memberIds: ['robin'] },
     ])
-  })
-
-  it('builds the three demo slides', () => {
-    const steps = mindGlassDemoSteps(4)
-    expect(steps.map((step) => step.glasses_reveal)).toEqual(['', 'clockwise', 'stages'])
-    expect(steps[0]?.glasses_line).toContain('Welcome to MindGlass demo')
-    expect(steps[1]?.diagram_type).toBe('bubble_map')
-    const attributes = steps[1]?.diagram_spec?.attributes
-    expect(Array.isArray(attributes) ? attributes.length : 0).toBe(8)
-    expect(steps[2]?.diagram_type).toBe('double_bubble_map')
-    expect(steps[2]?.position).toBe(6)
   })
 })

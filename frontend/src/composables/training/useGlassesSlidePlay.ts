@@ -8,7 +8,7 @@ import { eventBus } from '@/composables/core/useEventBus'
 import { playGlassesReveal } from '@/composables/training/glassesSlideReveal'
 import { flushPublishedBuilderSpec } from '@/composables/training/trainingCanvasSpec'
 import { requestTrainingStep } from '@/composables/training/trainingCommands'
-import { interactReadCursor } from '@/composables/training/trainingInteract'
+import { flushTrainingBuilderNow } from '@/composables/training/useTrainingBuilderAutosave'
 import {
   startVoiceSubtitle,
   stopVoiceSubtitle,
@@ -23,8 +23,9 @@ import { shouldSkipTrainingFollow } from '@/utils/trainingClient'
 type ShownSlide = {
   courseId: string
   index: number
-  read: number
   orgId: number
+  /** A class plays the published copy; the builder preview plays the draft. */
+  live: boolean
 }
 
 /** While the glasses are speaking a slide, the computer stays quiet. */
@@ -52,8 +53,8 @@ export function useGlassesCourseSync(): void {
     return {
       courseId,
       index: snap.step_index ?? 0,
-      read: step.interact?.play_index ?? 0,
       orgId: snap.org_id ?? 0,
+      live: true,
     }
   })
 
@@ -73,15 +74,15 @@ export function useGlassesCourseSync(): void {
     return {
       courseId,
       index: builder.selected,
-      read: step.interact?.play_index ?? interactReadCursor.value,
       orgId: 0,
+      live: false,
     }
   })
 
   const shown = computed(() => (audience.value ? null : (hosted.value ?? preview.value)))
 
   function signature(slide: ShownSlide, done = false): string {
-    return `${slide.courseId}:${slide.index}:${slide.read}:${done ? 1 : 0}`
+    return `${slide.courseId}:${slide.index}:${slide.live ? 1 : 0}:${done ? 1 : 0}`
   }
 
   async function publish(slide: ShownSlide | null, done = false): Promise<void> {
@@ -93,15 +94,17 @@ export function useGlassesCourseSync(): void {
     if (slide?.orgId) lastOrgId = slide.orgId
     if (!slide) lastOrgId = 0
     try {
+      if (slide && !slide.live) await flushTrainingBuilderNow().catch(() => undefined)
+      if (key !== lastSent) return
       const response = await apiRequest('/api/learning-space/glasses/follow', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           course_id: slide?.courseId ?? '',
           index: slide?.index ?? -1,
-          read: slide?.read ?? 0,
           done,
           org_id: orgId,
+          live: slide?.live ?? false,
         }),
       })
       if (!response.ok) lastSent = ''
@@ -126,7 +129,7 @@ export function useGlassesCourseSync(): void {
     const next = builder.previewIndex(1)
     if (next !== builder.selected) {
       flushPublishedBuilderSpec()
-      builder.applySelectAwake(next, builder.steps[next])
+      builder.applySelectAwake(builder.steps[next])
       builder.setSelected(next)
     }
     const after = preview.value

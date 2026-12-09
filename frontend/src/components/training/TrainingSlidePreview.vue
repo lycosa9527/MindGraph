@@ -6,9 +6,10 @@ import TrainingStepMarks from '@/components/training/TrainingStepMarks.vue'
 import TrainingVodPlayer from '@/components/training/TrainingVodPlayer.vue'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { courseAssetUrl } from '@/composables/training/coursePackCache'
-import { overlaysForReadNode, readFocusNodeId } from '@/composables/training/trainingInteract'
+import { stepUsesFullCanvas } from '@/composables/training/trainingFullCanvas'
 import { hasTrainingLivePreview } from '@/config/trainingPageLive'
 import { trainingModuleKey, trainingPageDef } from '@/config/trainingPages'
+import { slideBackgroundStyle } from '@/config/trainingSlideBackground'
 import type { TrainingCourseStep } from '@/types/training'
 
 const props = withDefaults(
@@ -49,20 +50,21 @@ const diagramLabel = computed(() => {
 const hasThumb = computed(() => Boolean(props.thumb))
 const hasMedia = computed(() => Boolean(props.step.asset_url))
 const isVideo = computed(() => props.step.type === 'video')
+const fullCanvas = computed(() => stepUsesFullCanvas(props.step))
 const showLive = computed(() => {
   if (props.compact || hasThumb.value || hasMedia.value) return false
   return hasTrainingLivePreview(props.step.page_key)
 })
+const plainSlide = computed(() => props.step.type === 'page' && !props.step.page_key)
+const plainStyle = computed(() => slideBackgroundStyle(props.step))
 const showMarks = computed(() => props.compact)
-const marks = computed(() =>
-  overlaysForReadNode(props.step.overlays || [], readFocusNodeId(props.step))
-)
+const marks = computed(() => props.step.overlays || [])
 </script>
 
 <template>
   <div
     class="slide-preview"
-    :class="{ 'slide-preview--compact': compact }"
+    :class="{ 'slide-preview--compact': compact, 'slide-preview--full-canvas': fullCanvas }"
   >
     <img
       v-if="hasThumb"
@@ -89,6 +91,11 @@ const marks = computed(() =>
       :interactive="interactive"
       :authoring="authoring"
       :play-audio="playAudio"
+    />
+    <div
+      v-else-if="plainSlide"
+      class="slide-preview__plain"
+      :style="plainStyle"
     />
     <div
       v-else-if="pageLabel || diagramLabel"
@@ -147,6 +154,10 @@ const marks = computed(() =>
   object-fit: contain;
   background: #fff;
 }
+.slide-preview__plain {
+  position: absolute;
+  inset: 0;
+}
 .slide-preview__media {
   width: 100%;
   height: 100%;
@@ -175,11 +186,13 @@ const marks = computed(() =>
 .slide-preview--compact :deep(.step-marks__role-handle) {
   display: none;
 }
+.slide-preview--compact :deep(.step-marks__topics) {
+  max-width: none;
+  transform: scale(0.46);
+  transform-origin: top left;
+}
 .slide-preview--compact :deep(.topics-mark) {
-  min-width: 3.6rem;
-  max-width: 6.4rem;
-  padding: 0.12rem 0.2rem;
-  font-size: 0.4rem;
+  max-width: none;
   box-shadow: none;
 }
 .slide-preview__fallback {
@@ -221,5 +234,11 @@ const marks = computed(() =>
   color: #78716c;
   font-size: 0.65rem;
   font-weight: 600;
+}
+.slide-preview--full-canvas {
+  border-color: transparent;
+}
+.slide-preview--full-canvas .slide-preview__index {
+  display: none;
 }
 </style>

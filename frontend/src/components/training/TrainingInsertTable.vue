@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
 
 import {
   BetweenHorizontalEnd,
@@ -16,6 +16,7 @@ import {
 import TrainingMarkClose from '@/components/training/TrainingMarkClose.vue'
 import TrainingMarkHandles from '@/components/training/TrainingMarkHandles.vue'
 import TrainingTextColorField from '@/components/training/TrainingTextColorField.vue'
+import { eventBus } from '@/composables/core/useEventBus'
 import { useLanguage } from '@/composables/core/useLanguage'
 import {
   insertShapeBox,
@@ -29,6 +30,7 @@ import {
   tableShade,
   writeTableCell,
 } from '@/config/trainingInsert'
+import { bumpedTableTextSize, tableTextSize } from '@/config/trainingTableText'
 import {
   TRAINING_TEXT_STROKE_NONE,
   type TextBoxEdge,
@@ -52,13 +54,12 @@ const emit = defineEmits<{
   resize: [event: PointerEvent, edge: TextBoxEdge]
   edit: [text: string]
   rotate: [event: PointerEvent]
-  select: []
+  select: [additive: boolean]
   close: []
   change: [patch: Partial<TrainingStepOverlay>]
 }>()
 
 const FILL_DEFAULT = '#ffffff'
-const SIZE_DEFAULT = 13
 
 const { t } = useLanguage()
 const rootRef = ref<HTMLElement | null>(null)
@@ -68,12 +69,7 @@ const fillOpen = ref<'table' | 'cell' | null>(null)
 const shade = computed(() => tableShade(props.overlay))
 const cellShade = computed(() => shade.value[at.value.row]?.[at.value.col] || '')
 const fill = computed(() => normalizeTextHex(props.overlay.ink, FILL_DEFAULT))
-const size = computed(() => {
-  const value = props.overlay.size
-  return typeof value === 'number' && Number.isFinite(value)
-    ? Math.min(32, Math.max(9, Math.round(value)))
-    : SIZE_DEFAULT
-})
+const size = computed(() => tableTextSize(props.overlay))
 const tableStyle = computed(() => ({
   background: fill.value,
   fontSize: `${size.value}px`,
@@ -99,6 +95,14 @@ function cellAt(row: number, col: number): HTMLElement | null {
   return rootRef.value?.querySelector<HTMLElement>(`[data-cell="${row}-${col}"]`) ?? null
 }
 
+const stopEdit = eventBus.on('training:object_edit_requested', (payload) => {
+  if (payload.id !== props.overlay.id) return
+  const cell = at.value
+  void focusCell(cell?.row ?? 0, cell?.col ?? 0)
+})
+
+onUnmounted(stopEdit)
+
 async function focusCell(row: number, col: number): Promise<void> {
   await nextTick()
   const cell = cellAt(row, col)
@@ -111,9 +115,15 @@ async function focusCell(row: number, col: number): Promise<void> {
   selection?.addRange(range)
 }
 
+function onCellPointer(event: PointerEvent): void {
+  const additive = event.shiftKey || event.ctrlKey || event.metaKey
+  if (additive || !props.selected) event.preventDefault()
+  emit('select', additive)
+}
+
 function onFocus(row: number, col: number): void {
   at.value = { row, col }
-  emit('select')
+  emit('select', false)
 }
 
 /** Grows or shrinks the box so rows / columns keep their size; shading moves along. */
@@ -172,7 +182,7 @@ function dropCol(): void {
 }
 
 function bumpSize(delta: number): void {
-  emit('change', { size: Math.min(32, Math.max(9, size.value + delta)) })
+  emit('change', { size: bumpedTableTextSize(props.overlay, delta) })
 }
 
 /** Tab / Shift+Tab walk the cells; Tab in the last cell adds a row, like PowerPoint. */
@@ -336,7 +346,7 @@ function onCellKey(event: KeyboardEvent, row: number, col: number): void {
             :data-cell="`${row}-${col}`"
             :style="shade[row]?.[col] ? { background: shade[row]?.[col] } : undefined"
             :contenteditable="Boolean(editable)"
-            @pointerdown.stop="emit('select')"
+            @pointerdown.stop="onCellPointer"
             @focus="onFocus(row, col)"
             @blur="commit($event, row, col)"
             @keydown="onCellKey($event, row, col)"

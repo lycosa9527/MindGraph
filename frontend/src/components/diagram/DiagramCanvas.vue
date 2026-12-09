@@ -108,7 +108,6 @@ import {
   noteTrainingDragWrongDrop,
   trainingDragDropActive,
   trainingDragDropOnNode,
-  trainingDragKnockActive,
 } from '@/composables/training/trainingDragKnock'
 import type {
   CanvasExportAnswerMode,
@@ -457,10 +456,7 @@ function onCanvasPaste(event: ClipboardEvent): void {
 
 const { isPickActive: isLearningSheetPickActive } = useLearningSheetCustomMode()
 const hammerPickCursor = LEARNING_SHEET_HAMMER_CURSOR
-const hammerCursorOn = computed(
-  () =>
-    isLearningSheetPickActive.value || dragPracticePicking.value || trainingDragKnockActive.value
-)
+const hammerCursorOn = computed(() => isLearningSheetPickActive.value || dragPracticePicking.value)
 useLearningSheetPickKeyboard()
 useDragPracticeKeyboard()
 

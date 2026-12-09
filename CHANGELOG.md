@@ -5,6 +5,35 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.253] - 2026-12-09
+
+> **A course stays a draft until the author publishes it. Classes, glasses, and the avatar menu play that copy, and the same course can leave as a SCORM 1.2 package.**
+
+### Added
+
+- **Publish** — Autosave writes the draft. **发布** freezes the slides a class plays. A later edit stays unpublished until the next publish. Title, description, and cover stay live catalog fields. A second editor window is asked to reload when the draft has already moved on.
+- **SCORM 1.2** — Export downloads a package a learning platform can play on its own. The package uses the published version. Hidden slides stay in the zip and are skipped during playback. Diagrams stay editable in MindGraph.
+- **Personal library** — A slide can take a snapshot of a diagram from the author's library. Later edits stay on the slide.
+- **Full canvas** — A slide can show its diagram as the live canvas, with the top and bottom toolbars. The boxed diagram stays the default.
+- **Try the interaction** — The builder opens a student window on a copy. Hand-ins come back as 学生 1, 学生 2, and can be starred. The slide itself stays put.
+- **Animation targets** — A right-click on a label, button, node, or bottom button adds it to the animation. Playback can advance on its own or wait for a click. Narration stays on the synced times. A filled drag exercise, or a student diagram saved by everyone else in the class, moves the instructor's computer on when that slide is set to auto play.
+
+### Changed
+
+- **What a class sees** — A live class and the bound glasses play the published slides and skip hidden ones. The builder preview still plays the draft, hidden slides included. The avatar menu lists a function only when its course is published. A course a class is still playing cannot be deleted until that class ends.
+- **Slide objects** — A right-click on the page background pastes. One object can be edited and formatted. A selection can be arranged.
+- **Drag practice** — The canvas setup and the course interaction column share the same choices. Starting a practice hands the blanks to the course.
+- **Voice notes** — The web page and the Word add-in send the microphone to DashScope Fun-ASR realtime.
+- **PostgreSQL merge** — A nullable foreign key that must wait for its parent table is cleared on insert, then written back after that table is merged.
+- **Blocklist** — The committed CrowdSec baseline is refreshed.
+- **Dead-code check** — `npm run check:deadcode` runs knip.
+
+### Tests
+
+- [`tests/test_training_published.py`](tests/test_training_published.py), [`tests/test_training_scorm_pack.py`](tests/test_training_scorm_pack.py), and [`frontend/tests/trainingBuilderPublish.spec.ts`](frontend/tests/trainingBuilderPublish.spec.ts) cover a frozen published copy and a SCORM package of that copy.
+- [`frontend/tests/trainingLibraryInsert.spec.ts`](frontend/tests/trainingLibraryInsert.spec.ts), [`frontend/tests/trainingInteractRehearsal.spec.ts`](frontend/tests/trainingInteractRehearsal.spec.ts), [`frontend/tests/trainingAnimTargetMenu.spec.ts`](frontend/tests/trainingAnimTargetMenu.spec.ts), and [`frontend/tests/trainingMarkMenu.spec.ts`](frontend/tests/trainingMarkMenu.spec.ts) cover a library snapshot, a try-out hand-in, an animation target, and the object menu.
+- [`tests/test_voice_notes_asr.py`](tests/test_voice_notes_asr.py) covers Fun-ASR. [`tests/test_glasses_play.py`](tests/test_glasses_play.py) covers glasses on the published slides. [`tests/test_pg_merge_deferred_fk.py`](tests/test_pg_merge_deferred_fk.py) covers the deferred foreign key.
+
 ## [5.180.252] - 2026-12-08
 
 > **A member can point text AI at their own model, and switch back to MindGraph without losing the saved key.**

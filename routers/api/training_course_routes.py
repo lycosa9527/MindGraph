@@ -13,6 +13,7 @@ from models.domain.auth import User
 from services.features.dashscope_tts import get_tts_service
 from services.features.training.courses.constants import course_voice_id
 from services.features.training.courses.cover_image import generate_course_cover_png
+from services.features.training.courses.published import is_published, publish_course
 from services.features.training.courses.repository import (
     add_asset,
     create_course,
@@ -23,7 +24,8 @@ from services.features.training.courses.repository import (
 )
 from services.features.training.courses.seed import ensure_double_bubble_seed_once
 from services.features.training.courses.serialize import serialize_course
-from services.features.training.storage.backend import put_bytes
+from services.features.training.session_store import course_in_live_session
+from services.features.training.storage.backend import delete_course_folder, put_bytes
 from services.features.training.storage.keys import build_object_key, training_public_asset_url
 from services.features.user_dropdown.store import menu_label_for_course, set_course_menu_label
 from services.features.training.permissions import (
@@ -74,8 +76,8 @@ class CourseWriteBody(BaseModel):
 
     title: Any = None
     description: Any = None
-    status: Optional[str] = Field(default=None, max_length=20)
     steps: Optional[list[dict[str, Any]]] = None
+    draft_version: Optional[int] = None
 
 
 def _require_lead(user: User) -> None:
@@ -124,7 +126,13 @@ async def create_training_course(
             title={"zh": "", "en": ""},
             description={"zh": "", "en": ""},
         )
-        course = await save_course(db, course, title=title, description=description)
+        course = await save_course(
+            db,
+            course,
+            title=title,
+            description=description,
+            locale=_locale_from_user(current_user),
+        )
         await db.commit()
         await db.refresh(course)
         loaded = await get_course(db, course.id)
@@ -144,17 +152,49 @@ async def create_training_course(
 @router.get("/courses/{course_id}")
 async def get_training_course(
     course_id: str,
+    view: str = Query(default="", max_length=20),
     current_user: User = Depends(get_current_user),
 ):
-    """Course payload for the builder and for a host starting class."""
+    """Draft for the builder; ``view=published`` is what a class would play."""
     _require_lead(current_user)
+    published = view == "published"
     async with system_rls_session() as db:
         course = await get_course(db, course_id)
         if course is None:
             raise HTTPException(status_code=404, detail="Course not found")
-        body = serialize_course(course, locale=_locale_from_user(current_user))
+        if published and not is_published(course):
+            raise HTTPException(status_code=409, detail="Course is not published")
+        body = serialize_course(course, locale=_locale_from_user(current_user), published=published)
         body["menu_label"] = await menu_label_for_course(db, course.id)
     return body
+
+
+@router.post("/courses/{course_id}/publish")
+async def publish_training_course(
+    course_id: str,
+    current_user: User = Depends(get_current_user),
+):
+    """Freeze the saved draft as the slides classes and learners play."""
+    _require_author(current_user)
+    async with system_rls_session() as db:
+        course = await get_course(db, course_id)
+        if course is None:
+            raise HTTPException(status_code=404, detail="Course not found")
+        if not course.steps:
+            raise HTTPException(status_code=400, detail="Course has no slides")
+        publish_course(course)
+        await db.commit()
+        loaded = await get_course(db, course_id)
+    saved = loaded or course
+    log_training(
+        logger,
+        "course_published",
+        actor_id=int(current_user.id),
+        course_id=saved.id,
+        title=bilingual_label(saved.title),
+        steps=len(saved.steps),
+    )
+    return serialize_course(saved, locale=_locale_from_user(current_user))
 
 
 @router.put("/courses/{course_id}/menu")
@@ -180,12 +220,14 @@ async def update_training_course(
     body: CourseWriteBody,
     current_user: User = Depends(get_current_user),
 ):
-    """Save title, status, and steps."""
+    """Save the draft title and steps. Learners keep the published copy."""
     _require_author(current_user)
     async with system_rls_session() as db:
-        course = await get_course(db, course_id)
+        course = await get_course(db, course_id, lock=True)
         if course is None:
             raise HTTPException(status_code=404, detail="Course not found")
+        if body.draft_version is not None and body.draft_version != int(course.draft_version or 0):
+            raise HTTPException(status_code=409, detail="draft_conflict")
         if course_title_changed(course, body.title) and not can_rename_training_course(current_user):
             raise HTTPException(status_code=403, detail="Only a superadmin may rename this course")
         try:
@@ -194,8 +236,8 @@ async def update_training_course(
                 course,
                 title=body.title,
                 description=body.description,
-                status=body.status,
                 steps=body.steps,
+                locale=_locale_from_user(current_user),
             )
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -231,9 +273,12 @@ async def remove_training_course(
                 "System courses cannot be deleted" if course.is_system else "Only a superadmin may delete this course"
             )
             raise HTTPException(status_code=403, detail=detail)
+        if await course_in_live_session(course_id):
+            raise HTTPException(status_code=409, detail="course_in_session")
         title = bilingual_label(course.title)
         await delete_course(db, course)
         await db.commit()
+    await delete_course_folder(course_id)
     log_training(
         logger,
         "course_deleted",

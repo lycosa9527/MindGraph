@@ -3,7 +3,7 @@ import type { Router } from 'vue-router'
 import { VALID_DIAGRAM_TYPES } from '@/composables/canvasPage/diagramTypeMaps'
 import { trainingPagePath } from '@/config/trainingPages'
 import type { DiagramType } from '@/types'
-import type { TrainingCourseStep, TrainingSnapshot, TrainingTopicOption } from '@/types/training'
+import type { TrainingCourseStep, TrainingSnapshot } from '@/types/training'
 import { canvasEditorPathForRoute } from '@/utils/canvasBackNavigation'
 
 export function shouldAcceptTrainingSnapshot(
@@ -218,13 +218,4 @@ export async function applyTrainingNavigate(
   }
   await router.push(target)
   return true
-}
-
-export function chipTopicOverride(option: TrainingTopicOption): string {
-  const left = (option.item_a || '').trim()
-  const right = (option.item_b || '').trim()
-  if (left && right) {
-    return `${left} vs ${right}`
-  }
-  return (option.prompt || option.label || '').trim()
 }

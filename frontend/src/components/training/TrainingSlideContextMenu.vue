@@ -4,7 +4,6 @@
  */
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 
-import { useLanguage } from '@/composables/core/useLanguage'
 import type { SlideCommandKind } from '@/composables/training/useFilmstripSlides'
 
 const props = defineProps<{
@@ -22,13 +21,13 @@ const emit = defineEmits<{
   close: []
 }>()
 
-const { t } = useLanguage()
 const menuRef = ref<HTMLElement | null>(null)
 const size = ref({ width: 0, height: 0 })
 
 interface MenuRow {
   command: SlideCommandKind
-  label: string
+  labelKey: string
+  labelParams?: Record<string, unknown>
   keys?: string
   enabled: boolean
   danger?: boolean
@@ -38,14 +37,12 @@ const sections = computed<MenuRow[][]>(() => [
   [
     {
       command: 'new',
-      label: t('training.builder.addSlide'),
       labelKey: 'training.builder.addSlide',
       keys: 'Ctrl+M',
       enabled: true,
     },
     {
       command: 'duplicate',
-      label: t('training.builder.duplicateSlide'),
       labelKey: 'training.builder.duplicateSlide',
       keys: 'Ctrl+D',
       enabled: true,
@@ -54,21 +51,18 @@ const sections = computed<MenuRow[][]>(() => [
   [
     {
       command: 'cut',
-      label: t('training.builder.markCut'),
       labelKey: 'training.builder.markCut',
       keys: 'Ctrl+X',
       enabled: true,
     },
     {
       command: 'copy',
-      label: t('training.builder.markCopy'),
       labelKey: 'training.builder.markCopy',
       keys: 'Ctrl+C',
       enabled: true,
     },
     {
       command: 'paste',
-      label: t('training.builder.markPaste'),
       labelKey: 'training.builder.markPaste',
       keys: 'Ctrl+V',
       enabled: props.canPaste,
@@ -77,31 +71,27 @@ const sections = computed<MenuRow[][]>(() => [
   [
     {
       command: 'up',
-      label: t('training.builder.slideMoveUp'),
       labelKey: 'training.builder.slideMoveUp',
       keys: 'Ctrl+↑',
-      enabled: props.count === 1 && !props.first,
+      enabled: !props.first,
     },
     {
       command: 'down',
-      label: t('training.builder.slideMoveDown'),
       labelKey: 'training.builder.slideMoveDown',
       keys: 'Ctrl+↓',
-      enabled: props.count === 1 && !props.last,
+      enabled: !props.last,
     },
     {
       command: 'hide',
-      label: props.hidden ? t('training.builder.showSlide') : t('training.builder.hideSlide'),
+      labelKey: props.hidden ? 'training.builder.showSlide' : 'training.builder.hideSlide',
       enabled: true,
     },
   ],
   [
     {
       command: 'delete',
-      label:
-        props.count > 1
-          ? t('training.builder.deleteSlides', { n: props.count })
-          : t('training.builder.deleteSlide'),
+      labelKey: props.count > 1 ? 'training.builder.deleteSlides' : 'training.builder.deleteSlide',
+      labelParams: props.count > 1 ? { n: props.count } : undefined,
       keys: 'Del',
       enabled: true,
       danger: true,
@@ -169,7 +159,7 @@ onUnmounted(() => {
           :disabled="!row.enabled"
           @click="run(row)"
         >
-          <span>{{ row.label }}</span>
+          <span><I18nText :k="row.labelKey" :params="row.labelParams" /></span>
           <kbd v-if="row.keys">{{ row.keys }}</kbd>
         </button>
       </template>

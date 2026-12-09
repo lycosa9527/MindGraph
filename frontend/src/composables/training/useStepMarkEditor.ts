@@ -4,6 +4,8 @@
  */
 import { type Ref, computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 
+import { eventBus } from '@/composables/core/useEventBus'
+import { diagramFrameSelected } from '@/composables/training/diagramBoxPick'
 import {
   builderCanPaint,
   builderPainterArm,
@@ -24,6 +26,7 @@ import {
   alignMarks,
   canArrangeOverlay,
   distributeMarks,
+  dropLoneGroups,
   groupMarks,
   markBounds,
   reorderMarks,
@@ -39,34 +42,26 @@ import {
   markKeyAction,
   nudgeOverlay,
   placeOverlayCopies,
+  toggleMarkStyle,
 } from '@/composables/training/trainingMarkKeys'
+import { canEditMarkText, markMenuFlags } from '@/composables/training/trainingMarkMenu'
+import { type MarkHandle, resizeMarkFrom } from '@/composables/training/trainingMarkResize'
 import { type SnapGuide, clampMoveToPage, snapMove } from '@/composables/training/trainingMarkSnap'
-import {
-  type ArrowHandle,
-  moveArrowHandle,
-  overlayClientPercent,
-} from '@/composables/training/trainingOverlayDrag'
-import { boxRatio, cropImageFrom } from '@/config/trainingImageMark'
-import { resizeEmoji, resizeShapeCorner } from '@/config/trainingInsert'
-import { editInMarkFrame, turnMark } from '@/config/trainingMarkRotate'
-import { resizeRoleWidth } from '@/config/trainingRoles'
-import {
-  TEXT_BOX_EDGES,
-  type TextBoxEdge,
-  isBoxedMark,
-  resizeTextBubbleFrom,
-} from '@/config/trainingTextBubbles'
+import { overlayClientPercent } from '@/composables/training/trainingOverlayDrag'
+import { useStepMarkMarquee } from '@/composables/training/useStepMarkMarquee'
+import { boxRatio } from '@/config/trainingImageMark'
+import { isBoxedMark } from '@/config/trainingTextBubbles'
 import type { TrainingCourseStep, TrainingStepOverlay } from '@/types/training'
 
-export type MarkHandle =
-  | ArrowHandle
-  | 'body'
-  | 'role-size'
-  | 'shape-radius'
-  | 'emoji-size'
-  | 'rotate'
-  | `box-${TextBoxEdge}`
-  | `crop-${TextBoxEdge}`
+/** True while a slide object is the selection, so Delete removes it and not the diagram. */
+export const trainingMarkHasSelection = shallowRef(false)
+
+let releaseMarks: (() => void) | null = null
+
+/** Drop the slide-object selection when the diagram frame becomes the selection. */
+export function deselectTrainingMarks(): void {
+  releaseMarks?.()
+}
 
 export type MarkCommand =
   | 'cut'
@@ -78,6 +73,9 @@ export type MarkCommand =
   | 'group'
   | 'ungroup'
   | 'painter'
+  | 'edit'
+  | 'format'
+  | 'animate'
   | `order:${MarkOrder}`
   | `align:${MarkAlign}`
   | `distribute:${MarkDistribute}`
@@ -101,6 +99,10 @@ interface DragState {
   index: number
   handle: MarkHandle
   from: { x: number; y: number }
+  press: { x: number; y: number }
+  moved: boolean
+  /** Shift / Ctrl on a picked object: a click takes it out, a Ctrl-drag copies it. */
+  toggle: boolean
   rows: DragRow[]
   box: MarkBounds | null
   others: MarkBounds[]
@@ -119,7 +121,7 @@ const SELECTABLE = new Set([
   'topics',
 ])
 const PAGE_CLASS = 'live-shell__main--slide'
-export const MARK_CHROME = [
+const MARK_CHROME = [
   '.text-bubble',
   '.insert-shape',
   '.insert-table',
@@ -131,22 +133,25 @@ export const MARK_CHROME = [
   '.step-marks__hit',
   '.training-spotlight__hole',
   '.training-spotlight__handle',
+  '.step-marks__topics',
   '.mark-close',
   '.mark-menu',
-  '.mark-painter-btn',
   '.training-stone-popper',
 ].join(', ')
+/** Clicks here work on the selection (ribbon, side panes, pickers), so they keep it. */
+const KEEPS_SELECTION = ['.builder-ribbon', '.side-column', '.el-popper', '.el-overlay'].join(', ')
+/** Pixels a press must travel before it counts as a drag, so a click never moves an object. */
+const DRAG_SLOP = 3
 
 export function useStepMarkEditor(
   props: StepMarkEditorProps,
   rootRef: Ref<HTMLElement | null>,
-  emitSelect: (id: string) => void,
+  emitSelect: (id: string | null) => void,
   emitAwake: () => void
 ) {
   const selectedIndex = ref<number | null>(null)
   const picked = shallowRef<TrainingStepOverlay[]>([])
   const guides = ref<SnapGuide[]>([])
-  const marquee = ref<MarkBounds | null>(null)
   const menu = ref<{ x: number; y: number } | null>(null)
   /** Armed by the format painter: the next object clicked takes this format. */
   const painter = shallowRef<MarkFormat | null>(null)
@@ -154,7 +159,13 @@ export function useStepMarkEditor(
   let copiedFormat: MarkFormat | null = null
   let stageActive = false
   let drag: DragState | null = null
-  let marqueeFrom: { x: number; y: number } | null = null
+  /** The id this editor last reported, so a deselect clears only its own selection. */
+  let ownedId: string | null = null
+
+  function announce(id: string): void {
+    ownedId = id
+    emitSelect(id)
+  }
 
   function pickedRows(): TrainingStepOverlay[] {
     const rows = picked.value.filter((row) => props.overlays.includes(row))
@@ -163,15 +174,9 @@ export function useStepMarkEditor(
     return lead ? [lead] : []
   }
 
-  const menuInfo = computed(() => {
-    const rows = menu.value ? pickedRows() : []
-    return {
-      count: rows.length,
-      grouped: rows.some((row) => row.group),
-      canPaste: Boolean(menu.value && hasCopiedOverlay()),
-      canPaint: rows.length === 1 && canPaintFormat(rows[0]),
-    }
-  })
+  const menuInfo = computed(() =>
+    markMenuFlags(menu.value ? pickedRows() : [], Boolean(menu.value && hasCopiedOverlay()))
+  )
 
   function isPicked(index: number): boolean {
     const row = props.overlays[index]
@@ -184,12 +189,17 @@ export function useStepMarkEditor(
     const head = lead ?? rows[rows.length - 1] ?? null
     const index = head ? props.overlays.indexOf(head) : -1
     selectedIndex.value = index >= 0 ? index : null
-    if (head && index >= 0) emitSelect(ensureOverlayId(head))
+    if (head && index >= 0) announce(ensureOverlayId(head))
+    if (rows.length) diagramFrameSelected.value = false
   }
 
   function clearPicks(): void {
+    const had = picked.value.length > 0 || selectedIndex.value != null
     picked.value = []
     selectedIndex.value = null
+    const owned = ownedId
+    ownedId = null
+    if (had && owned && props.selectedId === owned) emitSelect(null)
   }
 
   async function repick(ids: string[]): Promise<void> {
@@ -249,26 +259,49 @@ export function useStepMarkEditor(
         return
       }
       selectedIndex.value = index
+      ownedId = id
       if (!picked.value.includes(props.overlays[index])) picked.value = [props.overlays[index]]
     }
   )
 
+  // Undo and redo swap in copies of the objects; keep the same ones selected.
   watch(
-    () => props.overlays.length,
-    (length, previous) => {
-      if (!props.editable || length <= (previous ?? 0)) return
-      const last = props.overlays[length - 1]
-      if (!last || !SELECTABLE.has(last.kind) || picked.value.includes(last)) return
-      picked.value = [last]
-      selectedIndex.value = length - 1
+    () => props.overlays,
+    (next, previous) => {
+      const lead = selectedIndex.value == null ? null : previous?.[selectedIndex.value]
+      if (!picked.value.length && !lead) return
+      const live = (row: TrainingStepOverlay): TrainingStepOverlay | undefined =>
+        next.includes(row) ? row : next.find((item) => Boolean(row.id) && item.id === row.id)
+      picked.value = picked.value
+        .map(live)
+        .filter((row): row is TrainingStepOverlay => Boolean(row))
+      const head = (lead && live(lead)) || picked.value[picked.value.length - 1]
+      selectedIndex.value = head ? next.indexOf(head) : null
+    }
+  )
+
+  // A newly inserted object becomes the selection; switching slides selects nothing.
+  // Undo can bring an object back mid-list, so the pick is the new row, not the last one.
+  watch(
+    () => [props.step, [...props.overlays]] as const,
+    ([step, rows], [previousStep, previousRows]) => {
+      if (!props.editable || step !== previousStep || rows.length !== previousRows.length + 1)
+        return
+      const before = new Set(previousRows)
+      const added = rows.filter((row) => !before.has(row))
+      const fresh = added.length === 1 ? added[0] : undefined
+      if (!fresh || !SELECTABLE.has(fresh.kind) || picked.value.includes(fresh)) return
+      picked.value = [fresh]
+      selectedIndex.value = rows.indexOf(fresh)
       stageActive = true
-      emitSelect(ensureOverlayId(last))
+      announce(ensureOverlayId(fresh))
     }
   )
 
   function removeMark(overlay: TrainingStepOverlay): void {
     const step = props.step
     if (!props.editable || !step || !removeCourseOverlay(step, overlay)) return
+    dropLoneGroups(step)
     clearPicks()
     emitAwake()
   }
@@ -280,6 +313,7 @@ export function useStepMarkEditor(
       .filter((row) => row !== overlay)
       .map((row) => ensureOverlayId(row))
     if (!props.editable || !step || !removeCourseOverlay(step, overlay)) return
+    dropLoneGroups(step)
     emitAwake()
     if (!ids.length) clearPicks()
     else void repick(ids)
@@ -290,6 +324,7 @@ export function useStepMarkEditor(
     if (!step) return
     let removed = false
     for (const row of rows) removed = removeCourseOverlay(step, row) || removed
+    if (removed) dropLoneGroups(step)
     clearPicks()
     if (removed) emitAwake()
   }
@@ -324,6 +359,24 @@ export function useStepMarkEditor(
     menu.value = null
     if (!props.editable) return
     const rows = pickedRows()
+    if (command === 'animate') {
+      for (const row of rows) {
+        if (row.kind === 'topics') continue
+        eventBus.emit('training:anim_target_requested', { id: ensureOverlayId(row), label: '' })
+      }
+      return
+    }
+    if (command === 'edit' || command === 'format') {
+      const row = rows[0]
+      if (!row) return
+      const id = ensureOverlayId(row)
+      if (command === 'format') {
+        announce(id)
+        return
+      }
+      eventBus.emit('training:object_edit_requested', { id })
+      return
+    }
     if (command === 'paste') {
       if (hasCopiedOverlay()) placeCopies(null)
       return
@@ -332,13 +385,17 @@ export function useStepMarkEditor(
       setPicks(props.overlays.filter(canArrangeOverlay))
       return
     }
+    if (command === 'painter' && painter.value) {
+      painter.value = null
+      return
+    }
     if (!rows.length) return
     if (command === 'painter') {
       copiedFormat = pickMarkFormat(rows[0])
       painter.value = copiedFormat
     } else if (command === 'delete') removePicked(rows)
     else if (command === 'copy' || command === 'cut') {
-      if (!copyOverlays(rows, props.step ?? null)) return
+      if (!copyOverlays(rows, props.step ?? null, command === 'cut')) return
       if (command === 'cut') removePicked(rows.filter(canCopyOverlay))
     } else if (command === 'duplicate') placeCopies(rows)
     else if (command === 'group') {
@@ -349,10 +406,19 @@ export function useStepMarkEditor(
   }
 
   function onKey(event: KeyboardEvent): void {
-    if (!props.editable || isTypingTarget(event.target)) return
+    if (!props.editable) return
     if (event.target instanceof Element && event.target.closest('[role="dialog"]')) return
     const action = markKeyAction(event)
     if (!action) return
+    if (action.kind === 'style') {
+      const inMark = event.target instanceof Node && Boolean(rootRef.value?.contains(event.target))
+      if ((isTypingTarget(event.target) || !stageActive) && !inMark) return
+      if (!toggleMarkStyle(pickedRows(), action.style)) return
+      event.preventDefault()
+      emitAwake()
+      return
+    }
+    if (isTypingTarget(event.target)) return
     if (action.kind === 'paste') {
       if (!stageActive || !props.step || !hasCopiedOverlay()) return
       event.preventDefault()
@@ -365,8 +431,15 @@ export function useStepMarkEditor(
       runCommand('selectAll')
       return
     }
-    if (action.kind === 'deselect' && painter.value) {
-      painter.value = null
+    if (action.kind === 'deselect' && (menu.value || painter.value)) {
+      if (menu.value) menu.value = null
+      else painter.value = null
+      return
+    }
+    if (action.kind === 'cycle') {
+      if (!stageActive) return
+      event.preventDefault()
+      cyclePick(action.back)
       return
     }
     const rows = pickedRows()
@@ -375,9 +448,15 @@ export function useStepMarkEditor(
       clearPicks()
       return
     }
+    if (action.kind === 'edit') {
+      if (!stageActive || rows.length !== 1 || !canEditMarkText(rows[0])) return
+      event.preventDefault()
+      runCommand('edit')
+      return
+    }
     if (action.kind === 'copyFormat' || action.kind === 'pasteFormat') {
       event.preventDefault()
-      if (action.kind === 'copyFormat') copiedFormat = pickMarkFormat(rows[0])
+      if (action.kind === 'copyFormat') copiedFormat = pickMarkFormat(rows[0]) ?? copiedFormat
       else paintFormat(rows, copiedFormat)
       return
     }
@@ -396,44 +475,32 @@ export function useStepMarkEditor(
     runCommand(action.kind === 'order' ? `order:${action.how}` : action.kind)
   }
 
+  /** Tab walks the objects in layer order, as PowerPoint does. A group is one stop. */
+  function cyclePick(back: boolean): void {
+    const rows = props.overlays.filter((row) => SELECTABLE.has(row.kind))
+    const stops = rows.filter(
+      (row, index) => !row.group || rows.findIndex((other) => other.group === row.group) === index
+    )
+    if (!stops.length) return
+    const lead = selectedIndex.value == null ? null : props.overlays[selectedIndex.value]
+    const stopOf = lead?.group ? stops.find((row) => row.group === lead.group) : lead
+    const at = stopOf ? stops.indexOf(stopOf) : -1
+    const next =
+      at < 0 ? (back ? stops.length - 1 : 0) : (at + (back ? -1 : 1) + stops.length) % stops.length
+    const stop = stops[next]
+    setPicks(withGroupMates(props.overlays, [stop]), stop)
+  }
+
+  const { marquee, startMarquee, stopMarquee } = useStepMarkMarquee({
+    rootRef,
+    overlays: () => props.overlays,
+    picked: pickedRows,
+    setPicks,
+  })
+
   function isPageBackground(target: Element): boolean {
     const stage = rootRef.value?.parentElement
     return Boolean(stage?.contains(target) && target.classList.contains(PAGE_CLASS))
-  }
-
-  function onMarqueeMove(event: PointerEvent): void {
-    if (!marqueeFrom || !rootRef.value) return
-    const at = overlayClientPercent(rootRef.value, event.clientX, event.clientY)
-    marquee.value = {
-      left: Math.min(marqueeFrom.x, at.x),
-      top: Math.min(marqueeFrom.y, at.y),
-      right: Math.max(marqueeFrom.x, at.x),
-      bottom: Math.max(marqueeFrom.y, at.y),
-    }
-  }
-
-  function stopMarquee(): void {
-    window.removeEventListener('pointermove', onMarqueeMove)
-    window.removeEventListener('pointerup', onMarqueeUp)
-    marqueeFrom = null
-    marquee.value = null
-  }
-
-  function onMarqueeUp(): void {
-    const area = marquee.value
-    stopMarquee()
-    if (!area || area.right - area.left < 0.5 || area.bottom - area.top < 0.5) return
-    const inside = props.overlays.filter((row) => {
-      if (!canArrangeOverlay(row)) return false
-      const box = markBounds(row)
-      return (
-        box.left >= area.left &&
-        box.right <= area.right &&
-        box.top >= area.top &&
-        box.bottom <= area.bottom
-      )
-    })
-    if (inside.length) setPicks(withGroupMates(props.overlays, inside))
   }
 
   function onDocPointer(event: PointerEvent): void {
@@ -444,20 +511,26 @@ export function useStepMarkEditor(
       stageActive = true
       return
     }
-    stageActive = Boolean(rootRef.value?.parentElement?.contains(target))
-    painter.value = null
-    clearPicks()
-    if (!props.editable || event.button !== 0 || !rootRef.value || !isPageBackground(target)) {
+    if (target.closest(KEEPS_SELECTION)) {
+      stageActive = false
       return
     }
-    marqueeFrom = overlayClientPercent(rootRef.value, event.clientX, event.clientY)
-    window.addEventListener('pointermove', onMarqueeMove)
-    window.addEventListener('pointerup', onMarqueeUp)
+    stageActive = Boolean(rootRef.value?.parentElement?.contains(target))
+    painter.value = null
+    const page = Boolean(props.editable) && event.button === 0 && isPageBackground(target)
+    const adds = page && (event.shiftKey || event.ctrlKey || event.metaKey)
+    if (!adds) clearPicks()
+    if (page) startMarquee(event, adds)
   }
 
   function openMenu(index: number | null, event: MouseEvent): void {
-    if (!props.editable || isTypingTarget(event.target)) return
+    if (!props.editable) return
+    const target = event.target
+    const inside = target instanceof Node && Boolean(rootRef.value?.contains(target))
+    const typing = !inside || document.activeElement === target
+    if (typing && isTypingTarget(target)) return
     event.preventDefault()
+    event.stopPropagation()
     stageActive = true
     if (index != null) {
       const overlay = props.overlays[index]
@@ -482,14 +555,18 @@ export function useStepMarkEditor(
     const overlay = props.overlays[index]
     if (!overlay || !rootRef.value) return
     const additive = event.shiftKey || event.ctrlKey || event.metaKey
-    if (SELECTABLE.has(overlay.kind)) markSelected(index, additive && handle === 'body')
-    else clearPicks()
+    const toggle = additive && handle === 'body' && pickedRows().includes(overlay)
+    if (!SELECTABLE.has(overlay.kind)) clearPicks()
+    else if (!toggle) markSelected(index, additive && handle === 'body')
     if (event.button !== 0 || (additive && !pickedRows().includes(overlay))) return
     const rows = handle === 'body' && pickedRows().includes(overlay) ? pickedRows() : [overlay]
     drag = {
       index,
       handle,
       from: overlayClientPercent(rootRef.value, event.clientX, event.clientY),
+      press: { x: event.clientX, y: event.clientY },
+      moved: false,
+      toggle,
       rows: rows.map((row) => ({ overlay: row, x: row.x, y: row.y, x2: row.x2, y2: row.y2 })),
       box: unionBounds(rows.map(markBounds)),
       others: props.overlays
@@ -503,58 +580,34 @@ export function useStepMarkEditor(
     capture.setPointerCapture(event.pointerId)
   }
 
-  /** Shift keeps proportions; a picture's corners always do, like PowerPoint. */
-  function lockedRatio(overlay: TrainingStepOverlay, edge: TextBoxEdge, shift: boolean) {
-    if (!drag) return null
-    const corner = edge.length === 2
-    return shift || (overlay.kind === 'image' && corner) ? drag.ratio : null
-  }
-
-  function resizeDrag(
-    overlay: TrainingStepOverlay,
-    handle: MarkHandle,
-    at: { x: number; y: number },
-    shift: boolean
-  ) {
-    const { x, y } = at
-    if (handle === 'rotate' && isBoxedMark(overlay)) {
-      turnMark(overlay, x, y, shift)
-      return
-    }
-    const edge = TEXT_BOX_EDGES.find((row) => handle === `box-${row}`)
-    if (edge) {
-      const ratio = lockedRatio(overlay, edge, shift)
-      editInMarkFrame(overlay, x, y, (lx, ly) => resizeTextBubbleFrom(overlay, edge, lx, ly, ratio))
-      return
-    }
-    const cropEdge = TEXT_BOX_EDGES.find((row) => handle === `crop-${row}`)
-    if (cropEdge && overlay.kind === 'image') {
-      editInMarkFrame(overlay, x, y, (lx, ly) => cropImageFrom(overlay, cropEdge, lx, ly))
-      return
-    }
-    if (overlay.kind === 'arrow' && (handle === 'start' || handle === 'end')) {
-      moveArrowHandle(overlay, handle, x, y)
-    } else if (overlay.kind === 'role' && handle === 'role-size') resizeRoleWidth(overlay, x)
-    else if (overlay.kind === 'shape' && handle === 'shape-radius') resizeShapeCorner(overlay, x)
-    else if (overlay.kind === 'emoji' && handle === 'emoji-size') resizeEmoji(overlay, x, y)
-  }
-
   function moveDrag(event: PointerEvent): void {
     if (!drag || !rootRef.value) return
     const overlay = props.overlays[drag.index]
     if (!overlay) return
+    if (!drag.moved) {
+      const travel = Math.hypot(event.clientX - drag.press.x, event.clientY - drag.press.y)
+      if (travel < DRAG_SLOP) return
+      drag.moved = true
+    }
     const next = overlayClientPercent(rootRef.value, event.clientX, event.clientY)
     if (drag.handle !== 'body') {
-      resizeDrag(overlay, drag.handle, next, event.shiftKey)
+      resizeMarkFrom(overlay, drag.handle, {
+        at: next,
+        shift: event.shiftKey,
+        fromCenter: event.ctrlKey || event.metaKey,
+        ratio: drag.ratio,
+      })
       return
     }
     let move = { dx: next.x - drag.from.x, dy: next.y - drag.from.y }
+    const axis = event.shiftKey ? (Math.abs(move.dx) >= Math.abs(move.dy) ? 'x' : 'y') : null
+    if (axis) move = axis === 'x' ? { dx: move.dx, dy: 0 } : { dx: 0, dy: move.dy }
     guides.value = []
     if (drag.box) {
       if (!event.altKey) {
         const snapped = snapMove(drag.box, drag.others, move.dx, move.dy)
         guides.value = snapped.guides
-        move = snapped
+        move = { dx: axis === 'y' ? 0 : snapped.dx, dy: axis === 'x' ? 0 : snapped.dy }
       }
       move = clampMoveToPage(drag.box, move.dx, move.dy)
     }
@@ -569,25 +622,63 @@ export function useStepMarkEditor(
     }
   }
 
-  function endDrag(): void {
+  function endDrag(event?: PointerEvent): void {
+    const done = drag
     drag = null
     guides.value = []
+    if (!done) return
+    if (done.toggle && !done.moved) markSelected(done.index, true)
+    const copy = event?.type === 'pointerup' && (event.ctrlKey || event.metaKey)
+    if (copy && done.moved && done.handle === 'body') dropCopies(done.rows)
+  }
+
+  /** Ctrl-drag: the copies land where the drag ended and the originals go back. */
+  function dropCopies(rows: DragRow[]): void {
+    const copied = rows.filter((row) => canCopyOverlay(row.overlay))
+    if (!props.step || !copied.length) return
+    const landed = copied.map(
+      (row) => JSON.parse(JSON.stringify(row.overlay)) as TrainingStepOverlay
+    )
+    for (const row of copied) {
+      row.overlay.x = row.x
+      row.overlay.y = row.y
+      if (row.overlay.kind === 'arrow') {
+        row.overlay.x2 = row.x2
+        row.overlay.y2 = row.y2
+      }
+    }
+    const copies = placeOverlayCopies(props.step, landed, true)
+    if (!copies.length) return
+    emitAwake()
+    void repick(copies.map((row) => ensureOverlayId(row)))
   }
 
   watch(builderPainterArm, () => {
-    if (!props.editable) return
-    if (painter.value) painter.value = null
-    else runCommand('painter')
+    if (props.editable) runCommand('painter')
   })
 
+  const release = (): void => {
+    menu.value = null
+    clearPicks()
+  }
+
+  // Only the editable slide owns the shared selection flags; thumbnails never touch them.
   watch(
     () => [props.editable, painting.value, picked.value, selectedIndex.value] as const,
     ([editable]) => {
-      if (!editable) return
+      if (!editable) {
+        if (releaseMarks !== release) return
+        releaseMarks = null
+        trainingMarkHasSelection.value = false
+        return
+      }
+      releaseMarks = release
       const rows = pickedRows()
+      trainingMarkHasSelection.value = rows.length > 0
       builderPainting.value = painting.value
       builderCanPaint.value = rows.length === 1 && canPaintFormat(rows[0])
-    }
+    },
+    { immediate: true }
   )
 
   onMounted(() => {
@@ -600,6 +691,10 @@ export function useStepMarkEditor(
     document.removeEventListener('pointerdown', onDocPointer)
     document.removeEventListener('contextmenu', onDocContext)
     window.removeEventListener('keydown', onKey)
+    if (releaseMarks === release) {
+      releaseMarks = null
+      trainingMarkHasSelection.value = false
+    }
     stopMarquee()
   })
 

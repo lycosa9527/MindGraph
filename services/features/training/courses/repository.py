@@ -17,7 +17,6 @@ from models.domain.training import (
     generate_training_uuid,
 )
 from services.features.training.courses.constants import (
-    COURSE_STATUSES,
     FOCUS_KEYS,
     MODAL_KEYS,
     PAGE_KEYS,
@@ -28,6 +27,7 @@ from services.features.training.courses.constants import (
     clean_subtitle,
     clean_transition,
     normalize_mindmap_canvas_mode,
+    optional_anim_advance,
     optional_course_voice,
     optional_glasses_line,
     optional_glasses_pace,
@@ -43,7 +43,6 @@ from services.features.training.courses.constants import (
 from services.features.training.courses.diagram_spec import clean_diagram_spec
 from services.features.training.courses.interact import clean_interact, clean_interact_diagram
 from services.features.training.courses.slide_style import clean_slide_background, optional_hidden
-from services.features.training.storage.backend import delete_course_folder
 
 
 async def list_courses(db: AsyncSession) -> list[TrainingCourse]:
@@ -56,13 +55,16 @@ async def list_courses(db: AsyncSession) -> list[TrainingCourse]:
     return list(result.scalars().unique().all())
 
 
-async def get_course(db: AsyncSession, course_id: str) -> Optional[TrainingCourse]:
-    """Load one course with steps and assets."""
-    result = await db.execute(
+async def get_course(db: AsyncSession, course_id: str, *, lock: bool = False) -> Optional[TrainingCourse]:
+    """Load one course with steps and assets. ``lock`` holds the row until the transaction ends."""
+    stmt = (
         select(TrainingCourse)
         .where(TrainingCourse.id == course_id)
         .options(selectinload(TrainingCourse.steps), selectinload(TrainingCourse.assets))
     )
+    if lock:
+        stmt = stmt.with_for_update(of=TrainingCourse)
+    result = await db.execute(stmt)
     return result.scalar_one_or_none()
 
 
@@ -86,16 +88,28 @@ async def create_course(
     return course
 
 
-def _normalize_bilingual(value: Any, fallback: dict[str, str]) -> dict[str, str]:
+def merge_bilingual(value: Any, current: Optional[dict[str, Any]], locale: str) -> dict[str, str]:
+    """Write the languages given; a plain string is the editor's own language.
+
+    The other language follows only while it is empty or still a copy of this one,
+    so editing in one language never wipes the other.
+    """
+    stored = current or {}
+    base = {lang: str(stored.get(lang) or "").strip() for lang in ("zh", "en")}
     if isinstance(value, dict):
-        zh = str(value.get("zh") or value.get("en") or "").strip()
-        en = str(value.get("en") or value.get("zh") or "").strip()
-        if zh or en:
-            return {"zh": zh or en, "en": en or zh}
-    if isinstance(value, str) and value.strip():
-        text = value.strip()
-        return {"zh": text, "en": text}
-    return fallback
+        given = {lang: str(value.get(lang) or "").strip() for lang in ("zh", "en") if lang in value}
+    elif isinstance(value, str):
+        given = {"zh" if locale.startswith("zh") else "en": value.strip()}
+    else:
+        given = {}
+    given = {lang: text for lang, text in given.items() if text}
+    merged = dict(base)
+    for lang, text in given.items():
+        other = "en" if lang == "zh" else "zh"
+        if other not in given and (not base[other] or base[other] == base[lang]):
+            merged[other] = text
+        merged[lang] = text
+    return merged
 
 
 async def save_course(
@@ -104,20 +118,21 @@ async def save_course(
     *,
     title: Any = None,
     description: Any = None,
-    status: Optional[str] = None,
     steps: Optional[list[dict[str, Any]]] = None,
+    locale: str = "zh",
 ) -> TrainingCourse:
-    """Update title/description/status and optionally replace steps."""
+    """Update the draft title/description and optionally replace steps.
+
+    A plain-string title or description is written in ``locale``, the editor's language.
+    """
     if title is not None:
-        course.title = _normalize_bilingual(title, course.title or {"zh": "", "en": ""})
+        course.title = merge_bilingual(title, course.title, locale)
     if description is not None:
-        course.description = _normalize_bilingual(description, course.description or {"zh": "", "en": ""})
-    if status is not None:
-        if status not in COURSE_STATUSES:
-            raise ValueError("Invalid course status")
-        course.status = status
+        course.description = merge_bilingual(description, course.description, locale)
     if steps is not None:
         await _replace_steps(db, course, steps)
+    if title is not None or description is not None or steps is not None:
+        course.draft_version = int(course.draft_version or 0) + 1
     course.updated_at = datetime.now(UTC)
     await db.flush()
     return course
@@ -184,6 +199,7 @@ def _step_payload(raw: dict[str, Any]) -> dict[str, Any]:
         "diagram_type": raw.get("diagram_type"),
         "layout": optional_slide_layout(raw.get("layout")),
         "diagram_box": clean_diagram_box(raw.get("diagram_box")),
+        "full_canvas": bool(raw.get("full_canvas")),
         "hidden": optional_hidden(raw.get("hidden")),
         "background": clean_slide_background(raw.get("background")),
         "topic_options": raw.get("topic_options") or [],
@@ -217,6 +233,7 @@ def _step_payload(raw: dict[str, Any]) -> dict[str, Any]:
         "glasses_rate": optional_glasses_rate(raw.get("glasses_rate")),
         "glasses_voice_name": optional_course_voice(raw.get("glasses_voice_name")),
         "transition": clean_transition(raw.get("transition")),
+        "anim_advance": optional_anim_advance(raw.get("anim_advance")),
         "node_anims": clean_node_anims(raw.get("node_anims")),
         "interact": clean_interact(raw.get("interact")),
         "interact_diagram": clean_interact_diagram(raw.get("interact_diagram")),
@@ -302,8 +319,6 @@ async def add_asset(
 
 
 async def delete_course(db: AsyncSession, course: TrainingCourse) -> None:
-    """Remove course rows and the COS folder."""
-    course_id = course.id
+    """Remove course rows. The caller drops the COS folder once the delete is committed."""
     await db.delete(course)
     await db.flush()
-    await delete_course_folder(course_id)

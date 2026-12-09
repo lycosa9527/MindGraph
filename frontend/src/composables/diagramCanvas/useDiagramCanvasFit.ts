@@ -262,15 +262,12 @@ export function useDiagramCanvasFit(options: {
       presentationRailOpen.value &&
       presentationToolIsNotTimer.value &&
       presentationSideToolbarVisible.value
-    const insets = resolveDiagramFitChromeInsetsPx({
+    return resolveDiagramFitChromeInsetsPx({
       ribbonChrome: mindMapV2Chrome.value,
       conceptMap: diagramStore.type === 'concept_map',
       treeMapAltDims: hasTreeMapAlternativeDimensions(),
       presentationRailVisible: railVisible,
     })
-    const dock = document.querySelector('.interact-dock')
-    if (!(dock instanceof HTMLElement)) return insets
-    return { ...insets, right: insets.right + Math.round(dock.getBoundingClientRect().width) }
   }
 
   function fitPaddingFromInsets(insets: DiagramFitChromeInsets): Padding {

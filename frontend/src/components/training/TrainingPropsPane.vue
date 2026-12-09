@@ -11,12 +11,13 @@ import {
   ListOrdered,
   Minus,
   Plus,
-  X,
 } from '@lucide/vue'
 
 import TrainingAnimGlyph from '@/components/training/TrainingAnimGlyph.vue'
+import TrainingDiagramProps from '@/components/training/TrainingDiagramProps.vue'
 import TrainingStoneSelect from '@/components/training/TrainingStoneSelect.vue'
 import { useLanguage } from '@/composables/core/useLanguage'
+import { DIAGRAM_FRAME_ID } from '@/composables/training/diagramBoxPick'
 import { FLOATING_TOOLBAR_MORANDI_COLORS } from '@/config/floatingToolbarColors'
 import { overlayAnimCaption } from '@/config/trainingElementAnims'
 import {
@@ -33,6 +34,7 @@ import {
   shapeTextSize,
   shapeWeight,
 } from '@/config/trainingShapes'
+import { bumpedTableTextSize, tableTextSize } from '@/config/trainingTableText'
 import {
   TRAINING_TEXT_STROKE_DEFAULT,
   TRAINING_TEXT_STROKE_NONE,
@@ -72,12 +74,10 @@ import type {
 const props = defineProps<{
   step: TrainingCourseStep
   selectedId?: string | null
-  embedded?: boolean
 }>()
 
 const emit = defineEmits<{
   awake: []
-  close: []
 }>()
 
 const { t } = useLanguage()
@@ -95,6 +95,7 @@ const mark = computed(() => {
   return null
 })
 
+const diagramFrame = computed(() => props.selectedId === DIAGRAM_FRAME_ID)
 const kind = computed(() => mark.value?.kind ?? null)
 const caption = computed(() => (mark.value ? overlayAnimCaption(mark.value) : null))
 const showShape = computed(() => kind.value === 'text' || kind.value === 'shape')
@@ -258,8 +259,7 @@ function bumpSize(row: TrainingStepOverlay, delta: number): void {
   if (row.kind === 'shape') {
     row.size = Math.min(40, Math.max(10, shapeTextSize(row) + delta))
   } else if (row.kind === 'table') {
-    const size = typeof row.size === 'number' ? row.size : 14
-    row.size = Math.min(32, Math.max(9, size + delta))
+    row.size = bumpedTableTextSize(row, delta)
   } else {
     bumpTextBubbleFont(row, delta)
   }
@@ -268,37 +268,20 @@ function bumpSize(row: TrainingStepOverlay, delta: number): void {
 
 function sizeOf(row: TrainingStepOverlay): number {
   if (row.kind === 'shape') return shapeTextSize(row)
-  if (row.kind === 'table') return typeof row.size === 'number' ? row.size : 14
+  if (row.kind === 'table') return tableTextSize(row)
   return textBubbleFontSize(row)
 }
 </script>
 
 <template>
-  <div
-    class="props-column"
-    :class="{ 'is-embedded': embedded }"
-  >
-    <header
-      v-if="!embedded"
-      class="props-column__head"
-    >
-      <h2 class="props-column__title">
-        <I18nText k="training.builder.propsPane" />
-      </h2>
-      <button
-        type="button"
-        class="props-column__close"
-        :aria-label="t('common.close')"
-        @click="emit('close')"
-      >
-        <X
-          :size="15"
-          aria-hidden="true"
-        />
-      </button>
-    </header>
+  <div class="props-column">
+    <TrainingDiagramProps
+      v-if="diagramFrame"
+      :step="step"
+      @awake="emit('awake')"
+    />
     <p
-      v-if="!mark"
+      v-else-if="!mark"
       class="props-column__empty"
     >
       <I18nText k="training.builder.propsEmpty" />
@@ -657,21 +640,23 @@ function sizeOf(row: TrainingStepOverlay): number {
             @change="setLeading(mark, $event)"
           />
         </label>
-        <span class="props-column__label">
-          <I18nText k="training.builder.textInk" />
-        </span>
-        <div class="props-column__swatches">
-          <button
-            v-for="color in FLOATING_TOOLBAR_MORANDI_COLORS"
-            :key="`ink-${color}`"
-            type="button"
-            class="props-column__swatch"
-            :class="{ 'is-current': color === textBubbleInk(mark) }"
-            :style="{ backgroundColor: color }"
-            :aria-label="color"
-            @click="pickInk(mark, color)"
-          />
-        </div>
+        <template v-if="kind === 'text'">
+          <span class="props-column__label">
+            <I18nText k="training.builder.textInk" />
+          </span>
+          <div class="props-column__swatches">
+            <button
+              v-for="color in FLOATING_TOOLBAR_MORANDI_COLORS"
+              :key="`ink-${color}`"
+              type="button"
+              class="props-column__swatch"
+              :class="{ 'is-current': color === textBubbleInk(mark) }"
+              :style="{ backgroundColor: color }"
+              :aria-label="color"
+              @click="pickInk(mark, color)"
+            />
+          </div>
+        </template>
       </section>
 
       <section

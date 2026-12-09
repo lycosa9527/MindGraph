@@ -16,7 +16,7 @@ const { t } = useLanguage()
 const open = ref(false)
 
 watch(
-  () => props.step.id,
+  () => props.step,
   () => {
     open.value = Boolean((props.step.notes || '').trim())
   },

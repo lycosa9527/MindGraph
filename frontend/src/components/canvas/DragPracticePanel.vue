@@ -49,7 +49,9 @@ function clearFitWatch(): void {
 function requestFit(): void {
   clearFitWatch()
   void nextTick(() => {
-    const canvas = document.querySelector('.canvas-page--drag-practice .diagram-canvas')
+    const canvas =
+      document.querySelector('.canvas-page--drag-practice .diagram-canvas') ||
+      document.querySelector('.canvas-preview .diagram-canvas')
     if (!(canvas instanceof HTMLElement)) {
       requestAnimationFrame(emitPracticeFit)
       return

@@ -1,49 +1,10 @@
 .props-column {
   display: flex;
-  width: 18.5rem;
   min-height: 0;
-  flex-shrink: 0;
+  flex: 1;
   flex-direction: column;
   align-self: stretch;
-  border-left: 1px solid #e7e5e4;
-  background: #fff;
   color: #1c1917;
-}
-.props-column__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 2.5rem;
-  padding: 0 0.75rem 0 0.9rem;
-  border-bottom: 1px solid #e7e5e4;
-}
-.props-column__title {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1;
-}
-.props-column__close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.6rem;
-  height: 1.6rem;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: #57534e;
-  cursor: pointer;
-}
-.props-column__close:hover {
-  background: #f5f5f4;
-  color: #1c1917;
-}
-.props-column.is-embedded {
-  width: auto;
-  flex: 1;
-  border-left: 0;
-  background: transparent;
 }
 .props-column__empty {
   margin: 1.5rem 0.9rem;

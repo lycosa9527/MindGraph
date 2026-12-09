@@ -1,4 +1,4 @@
-"""Unit tests for Voice Notes Tencent ASR V2 bridge helpers."""
+"""Unit tests for the Voice Notes DashScope Fun-ASR bridge."""
 
 from __future__ import annotations
 
@@ -10,15 +10,12 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 
 from routers.api.voice_notes_ws import VOICE_NOTES_MAX_WS_MESSAGES_PER_SECOND
-from services.features.tencent_asr_v2_errors import (
-    TENCENT_ASR_CATEGORY_RETRY,
-    TENCENT_ASR_NO_V2_FRAME,
-    TencentAsrHandshakeError,
-    tencent_asr_connect_error,
-)
 from services.features.voice_notes_asr_bridge import (
     ASR_CONFIG_USER_MESSAGE,
+    ASR_RELAY_USER_MESSAGE,
+    ASR_UPSTREAM_USER_MESSAGE,
     run_voice_notes_asr_relay,
+    voice_notes_dashscope_config_error,
     voice_notes_error_json,
 )
 from services.features.voice_notes_markdown import (
@@ -75,12 +72,12 @@ def test_voice_notes_activity_and_metrics_wiring() -> None:
     assert "voice_notes" in VALID_MODULES
     assert "voice_notes" in RedisActivityTracker.ACTIVITY_TYPES
     assert _ENDPOINT_COUNTER.get("voice_notes_asr") == "ws_voice_notes_connections"
-    assert VOICE_NOTES_MODEL_ALIAS == "tencent-asr-v2"
+    assert VOICE_NOTES_MODEL_ALIAS == "fun-asr-realtime"
 
 
 @pytest.mark.asyncio
 async def test_voice_notes_relay_start_append_stop() -> None:
-    """Relay starts Tencent ASR V2, forwards PCM, finishes on stop."""
+    """Relay starts Fun-ASR, forwards PCM, finishes on stop."""
     sent: List[str] = []
     frames = [
         json.dumps({"type": "append", "audio": base64.b64encode(b"\x00\x01").decode()}),
@@ -100,7 +97,7 @@ async def test_voice_notes_relay_start_append_stop() -> None:
 
     with (
         patch(
-            "services.features.voice_notes_asr_bridge.TencentAsrV2Client",
+            "services.features.voice_notes_asr_bridge.FunAsrRealtimeClient",
             return_value=fake_asr,
         ),
         patch(
@@ -135,7 +132,7 @@ async def test_voice_notes_relay_settles_usage_for_user() -> None:
 
     with (
         patch(
-            "services.features.voice_notes_asr_bridge.TencentAsrV2Client",
+            "services.features.voice_notes_asr_bridge.FunAsrRealtimeClient",
         ) as ctor,
         patch(
             "services.features.voice_notes_asr_bridge.receive_websocket_text_frame",
@@ -167,7 +164,7 @@ async def test_voice_notes_relay_settles_usage_for_user() -> None:
 
 @pytest.mark.asyncio
 async def test_voice_notes_relay_passes_diarization_flag() -> None:
-    """TencentAsrV2Client is constructed with the session speaker toggle."""
+    """Fun-ASR starts even when the browser still sends Tencent speaker flags."""
     captured: dict[str, Any] = {}
 
     def fake_ctor(**kwargs: Any) -> MagicMock:
@@ -181,7 +178,7 @@ async def test_voice_notes_relay_passes_diarization_flag() -> None:
 
     with (
         patch(
-            "services.features.voice_notes_asr_bridge.TencentAsrV2Client",
+            "services.features.voice_notes_asr_bridge.FunAsrRealtimeClient",
             side_effect=fake_ctor,
         ),
         patch(
@@ -199,24 +196,33 @@ async def test_voice_notes_relay_passes_diarization_flag() -> None:
             speaker_context_id="vp-24h-abc",
         )
 
-    assert captured.get("speaker_diarization") is True
-    assert captured.get("speaker_context_id") == "vp-24h-abc"
+    assert "on_partial" in captured
+    assert "on_error" in captured
+    assert "speaker_diarization" not in captured
+    assert "speaker_context_id" not in captured
+
+
+def test_voice_notes_config_error_ignores_task_timeout() -> None:
+    """A task-started timeout is an upstream failure, not a missing API key."""
+    assert voice_notes_dashscope_config_error(RuntimeError("DashScope API key not configured for Fun-ASR"))
+    assert voice_notes_dashscope_config_error(
+        RuntimeError("DASHSCOPE_WORKSPACE_ID required for Fun-ASR MaaS inference")
+    )
+    assert not voice_notes_dashscope_config_error(RuntimeError("Fun-ASR task-started timeout"))
 
 
 @pytest.mark.asyncio
 async def test_voice_notes_relay_opening_handshake_timeout() -> None:
-    """Connect timeout is a classified handshake error, not a relay traceback."""
+    """Connect timeout is an upstream error, not a relay traceback."""
     sent: List[str] = []
     client = MagicMock()
-    client.start = AsyncMock(
-        side_effect=TencentAsrHandshakeError(tencent_asr_connect_error("timed out during opening handshake"))
-    )
+    client.start = AsyncMock(side_effect=RuntimeError("Fun-ASR task-started timeout"))
     client.finish = AsyncMock()
     client.close = AsyncMock()
 
     with (
         patch(
-            "services.features.voice_notes_asr_bridge.TencentAsrV2Client",
+            "services.features.voice_notes_asr_bridge.FunAsrRealtimeClient",
             return_value=client,
         ),
         patch(
@@ -228,8 +234,8 @@ async def test_voice_notes_relay_opening_handshake_timeout() -> None:
 
     payloads = [json.loads(item) for item in sent]
     assert payloads[0]["type"] == "error"
-    assert payloads[0]["code"] == TENCENT_ASR_CATEGORY_RETRY
-    assert payloads[0]["provider_code"] == TENCENT_ASR_NO_V2_FRAME
+    assert payloads[0]["code"] == "upstream"
+    assert payloads[0]["message"] == ASR_UPSTREAM_USER_MESSAGE
     assert any(item["type"] == "stopped" for item in payloads)
     client.finish.assert_awaited()
 
@@ -239,15 +245,13 @@ async def test_voice_notes_relay_asr_config_hides_env_names() -> None:
     """Config RuntimeError is logged server-side; the browser sees a fixed string."""
     sent: List[str] = []
     client = MagicMock()
-    client.start = AsyncMock(
-        side_effect=RuntimeError("Tencent ASR is not configured (TENCENT_ASR_APP_ID plus SecretId/SecretKey)")
-    )
+    client.start = AsyncMock(side_effect=RuntimeError("DashScope API key not configured for Fun-ASR"))
     client.finish = AsyncMock()
     client.close = AsyncMock()
 
     with (
         patch(
-            "services.features.voice_notes_asr_bridge.TencentAsrV2Client",
+            "services.features.voice_notes_asr_bridge.FunAsrRealtimeClient",
             return_value=client,
         ),
         patch(
@@ -262,7 +266,8 @@ async def test_voice_notes_relay_asr_config_hides_env_names() -> None:
     assert error["code"] == "asr_config"
     assert error["message"] == ASR_CONFIG_USER_MESSAGE
     assert "TENCENT_ASR" not in error["message"]
-    assert "Secret" not in error["message"]
+    assert "DashScope" not in error["message"]
+    assert "API key" not in error["message"]
 
 
 @pytest.mark.asyncio
@@ -294,14 +299,14 @@ async def test_voice_notes_relay_stops_pcm_after_provider_error() -> None:
             pcm_calls.append(pcm)
             on_error = captured.get("on_error")
             if on_error is not None:
-                await on_error(tencent_asr_connect_error("upstream closed"))
+                await on_error("upstream closed")
 
         client.send_pcm = AsyncMock(side_effect=send_pcm)
         return client
 
     with (
         patch(
-            "services.features.voice_notes_asr_bridge.TencentAsrV2Client",
+            "services.features.voice_notes_asr_bridge.FunAsrRealtimeClient",
             side_effect=fake_ctor,
         ),
         patch(
@@ -316,9 +321,60 @@ async def test_voice_notes_relay_stops_pcm_after_provider_error() -> None:
         await run_voice_notes_asr_relay(MagicMock())
 
     assert pcm_calls == [b"\x00\x01"]
-    types = [json.loads(item)["type"] for item in sent]
-    assert "error" in types
-    assert "stopped" in types
+    payloads = [json.loads(item) for item in sent]
+    error = next(item for item in payloads if item["type"] == "error")
+    assert error["code"] == "upstream"
+    assert error["message"] == ASR_RELAY_USER_MESSAGE
+    assert "upstream closed" not in error["message"]
+    assert any(item["type"] == "stopped" for item in payloads)
+
+
+@pytest.mark.asyncio
+async def test_voice_notes_relay_snapshot_from_fun_asr_partial() -> None:
+    """Fun-ASR partials become speaker-0 snapshot sentences; finals commit."""
+    sent: List[str] = []
+    captured: dict[str, Any] = {}
+
+    def fake_ctor(**kwargs: Any) -> MagicMock:
+        captured.update(kwargs)
+        client = MagicMock()
+        client.start = AsyncMock()
+        client.finish = AsyncMock()
+        client.close = AsyncMock()
+        return client
+
+    with (
+        patch(
+            "services.features.voice_notes_asr_bridge.FunAsrRealtimeClient",
+            side_effect=fake_ctor,
+        ),
+        patch(
+            "services.features.voice_notes_asr_bridge.receive_websocket_text_frame",
+            return_value=json.dumps({"type": "stop"}),
+        ),
+        patch(
+            "services.features.voice_notes_asr_bridge.safe_websocket_send_text",
+            side_effect=lambda _ws, text: sent.append(text),
+        ),
+    ):
+        await run_voice_notes_asr_relay(MagicMock())
+        on_partial = captured["on_partial"]
+        await on_partial("你好", False)
+        await on_partial("你好世界", True)
+
+    snapshots = [json.loads(item) for item in sent if json.loads(item)["type"] == "snapshot"]
+    assert snapshots[0]["sentences"] == [
+        {
+            "text": "你好",
+            "speaker_id": 0,
+            "sentence_id": 0,
+            "final": False,
+            "start_time": 0,
+            "end_time": 0,
+        }
+    ]
+    assert snapshots[1]["sentences"][0]["text"] == "你好世界"
+    assert snapshots[1]["sentences"][0]["final"] is True
 
 
 @pytest.mark.asyncio

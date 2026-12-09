@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest'
 
 import { addOverlay, blankPageStep } from '@/composables/training/trainingBuilderSteps'
+import { normalizeTopicOptions } from '@/composables/training/trainingTopicOptions'
 import { diagramRevealOptions, readDiagramReveal } from '@/config/trainingDiagramReveal'
 import {
+  DRAG_PRACTICE_ANIM_ID,
   animColumnRows,
   animRoster,
   elementAnimShift,
   elementMotionMap,
+  ensureDragPracticeAnim,
+  isExitAnimEffect,
   moveAnimOrder,
   nextAnimOrder,
   nodeAnimKey,
@@ -15,9 +19,20 @@ import {
   readOverlayAnim,
   readStepAnim,
   shiftAnimOrder,
+  topicAnimKey,
   writeStepAnim,
 } from '@/config/trainingElementAnims'
 import { galleryCardAnimNodes, galleryCardNodeId } from '@/config/trainingGalleryCards'
+
+describe('exit effects', () => {
+  it('marks only the effects that end hidden', () => {
+    expect(
+      ['fadeOut', 'flyOut', 'zoomOut'].every((effect) => isExitAnimEffect(effect as 'fadeOut'))
+    ).toBe(true)
+    expect(isExitAnimEffect('fade')).toBe(false)
+    expect(isExitAnimEffect('pulse')).toBe(false)
+  })
+})
 
 describe('slide object entrances', () => {
   it('names two text boxes apart and plays them in order', () => {
@@ -55,6 +70,44 @@ describe('slide object entrances', () => {
     expect(replay[shape.id]?.delay).toBe(500)
     expect(elementAnimShift(1000, 500)).toEqual({ dx: 60, dy: 25 })
     expect(elementAnimShift(500, 250)).toEqual({ dx: 30, dy: 12.5 })
+  })
+
+  it('registers each topic set on its own', () => {
+    const step = blankPageStep(0)
+    addOverlay(step, 'topics', { x: 16, y: 14 })
+    step.topic_options = [
+      { id: 'ice', label: 'ice vs water', item_a: 'ice', item_b: 'water' },
+      { id: 'tea', label: 'tea vs coffee', item_a: 'tea', item_b: 'coffee' },
+      { id: 'air', label: 'air vs steam', item_a: 'air', item_b: 'steam' },
+    ]
+    expect(
+      writeStepAnim(step, topicAnimKey('ice'), { effect: 'zoom', duration: 500, order: 0 })
+    ).toBe(true)
+    expect(
+      writeStepAnim(step, topicAnimKey('tea'), { effect: 'fade', duration: 400, order: 1 })
+    ).toBe(true)
+    const roster = animRoster(step, [])
+    expect(roster.map((row) => row.id)).toEqual([
+      topicAnimKey('ice'),
+      topicAnimKey('tea'),
+      topicAnimKey('air'),
+    ])
+    expect(roster[0]).toMatchObject({
+      labelKey: 'training.builder.topicLabel',
+      detail: 'ice vs water',
+      glyph: 'topics',
+    })
+    expect(animColumnRows(roster, null).map((row) => row.id)).toEqual([
+      topicAnimKey('ice'),
+      topicAnimKey('tea'),
+    ])
+    expect(animColumnRows(roster, topicAnimKey('air')).map((row) => row.id)).toContain(
+      topicAnimKey('air')
+    )
+    expect(elementMotionMap(step)[topicAnimKey('tea')]?.delay).toBe(500)
+    const kept = normalizeTopicOptions(step.topic_options, true)
+    expect(kept.find((row) => row.id === 'ice')?.anim?.effect).toBe('zoom')
+    expect(kept.find((row) => row.id === 'tea')?.anim?.effect).toBe('fade')
   })
 })
 
@@ -114,6 +167,53 @@ describe('diagram node entrances', () => {
     expect(elementMotionMap(step)[nodeAnimKey(galleryCardNodeId('bubble_map'))]?.effect).toBe(
       'zoom'
     )
+  })
+
+  it('keeps a canvas control in the column and in the play order', () => {
+    const step = blankPageStep(0)
+    writeStepAnim(
+      step,
+      'chrome:mindmap-ribbon-zoom-in',
+      { effect: 'zoom', duration: 500, order: 0 },
+      '放大'
+    )
+    expect(step.node_anims?.[0]).toMatchObject({
+      node: 'chrome:mindmap-ribbon-zoom-in',
+      label: '放大',
+    })
+    const roster = animRoster(step, [])
+    expect(roster[0]).toMatchObject({
+      id: 'chrome:mindmap-ribbon-zoom-in',
+      glyph: 'button',
+      detail: '放大',
+    })
+    expect(animColumnRows(roster, null).map((row) => row.id)).toEqual([
+      'chrome:mindmap-ribbon-zoom-in',
+    ])
+    expect(elementMotionMap(step)['chrome:mindmap-ribbon-zoom-in']?.effect).toBe('zoom')
+    step.node_anims = [
+      ...(step.node_anims || []),
+      { node: 'gone', effect: 'fade', duration: 500, order: 1 },
+    ]
+    pruneNodeAnims(step, [])
+    expect(step.node_anims?.map((row) => row.node)).toEqual(['chrome:mindmap-ribbon-zoom-in'])
+  })
+
+  it('adds a saved drag exercise to the animation list once', () => {
+    const step = blankPageStep(0)
+    ensureDragPracticeAnim(step)
+    ensureDragPracticeAnim(step)
+    expect(step.node_anims?.map((row) => row.node)).toEqual([DRAG_PRACTICE_ANIM_ID])
+    expect(animRoster(step, [])[0]).toMatchObject({
+      id: DRAG_PRACTICE_ANIM_ID,
+      labelKey: 'canvas.dragPractice.title',
+    })
+    step.node_anims = [
+      ...(step.node_anims || []),
+      { node: 'gone', effect: 'fade', duration: 400, order: 2 },
+    ]
+    pruneNodeAnims(step, [])
+    expect(step.node_anims?.map((row) => row.node)).toEqual([DRAG_PRACTICE_ANIM_ID])
   })
 
   it('drops entrances for deleted nodes', () => {

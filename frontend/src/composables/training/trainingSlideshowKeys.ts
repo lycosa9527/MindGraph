@@ -3,6 +3,8 @@
  * Home / End jump to the ends, a number then Enter jumps to that slide, and
  * B / . or W / , blank the screen black or white.
  */
+import { isTypingTarget } from '@/composables/training/trainingMarkKeys'
+
 export type SlideshowAction =
   | { kind: 'next' }
   | { kind: 'prev' }
@@ -36,7 +38,6 @@ export function slideshowKeyAction(event: KeyboardEvent, pending: string): Slide
 
 /** Keys typed into fields or media controls stay with them. */
 export function slideshowIgnores(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false
-  if (target.isContentEditable) return true
-  return Boolean(target.closest('input, textarea, select, video, audio, [contenteditable="true"]'))
+  if (isTypingTarget(target)) return true
+  return target instanceof HTMLElement && Boolean(target.closest('video, audio'))
 }

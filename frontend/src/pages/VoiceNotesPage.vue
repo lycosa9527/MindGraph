@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Dedicated Voice Notes entry (Word add-in + deep link).
- * Enables the shared mic → WS Tencent ASR V2 session and opens the transcript UI.
+ * Enables the shared mic → WS DashScope Fun-ASR session and opens the transcript UI.
  */
 import { onMounted } from 'vue'
 

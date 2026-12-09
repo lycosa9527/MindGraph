@@ -47,16 +47,27 @@ def test_clean_label_strips_and_rejects_blank() -> None:
 
 
 def test_public_menu_hides_unlinked_functions() -> None:
-    """The avatar menu only lists functions that already point at a course."""
+    """The avatar menu only lists functions that point at a published course."""
+    published = SimpleNamespace(title={"zh": "引导课"}, published={"steps": []})
     linked = cast(
         UserDropdownItem,
-        SimpleNamespace(id="a", label="引导", course_id="course-1", course=None, sort_order=1),
+        SimpleNamespace(id="a", label="引导", course_id="course-1", course=published, sort_order=1),
     )
     loose = cast(
         UserDropdownItem,
         SimpleNamespace(id="b", label="空", course_id=None, course=None, sort_order=2),
     )
-    body = public_menu_payload([linked, loose], "zh")
+    draft = cast(
+        UserDropdownItem,
+        SimpleNamespace(
+            id="c",
+            label="草稿",
+            course_id="course-2",
+            course=SimpleNamespace(title={"zh": "草稿课"}, published=None),
+            sort_order=3,
+        ),
+    )
+    body = public_menu_payload([linked, loose, draft], "zh")
     assert [row["id"] for row in body["items"]] == ["a"]
     assert serialize_menu_item(linked, "zh")["label"] == "引导"
 

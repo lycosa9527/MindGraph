@@ -28,7 +28,6 @@ PAGE_KEYS = frozenset(
         "thinking-coins",
     }
 )
-COURSE_STATUSES = frozenset({"draft", "ready"})
 MODAL_KEYS = frozenset(
     {
         "language-settings",
@@ -159,6 +158,11 @@ def optional_glasses_line(value: object) -> str:
     if len(text) > GLASSES_LINE_MAX:
         raise ValueError("glasses_line too long")
     return text
+
+
+def optional_anim_advance(value: object) -> str:
+    """How the slide's animations advance. Blank means they play on their own."""
+    return "click" if str(value or "").strip() == "click" else ""
 
 
 def optional_voice_line(value: object) -> str:
@@ -450,9 +454,11 @@ NODE_ANIM_MAX = 200
 
 
 def clean_node_anims(value: object) -> list[dict[str, str | int]]:
-    """Per-node diagram entrances. One entry per node, unknown effects dropped.
+    """Per-node diagram entrances and canvas-control motions.
 
-    A node may start with the entrance before it; it never waits for a click.
+    One entry per target, unknown effects dropped. A diagram node may start
+    with the entrance before it and never waits for a click. A canvas control
+    (``chrome:``) keeps its visible name and may wait for a click.
     """
     if not isinstance(value, list):
         return []
@@ -473,8 +479,12 @@ def clean_node_anims(value: object) -> list[dict[str, str | int]]:
             "order": _anim_order(item.get("order")),
         }
         row.update(anim_voice_sync(item))
-        if item.get("start") == "with":
-            row["start"] = "with"
+        if node.startswith("chrome:"):
+            label = str(item.get("label") or "").replace("\n", " ").strip()[:48]
+            if label:
+                row["label"] = label
+        if item.get("start") == "with" or (node.startswith("chrome:") and item.get("start") == "click"):
+            row["start"] = "with" if item.get("start") == "with" else "click"
         cleaned.append(row)
         if len(cleaned) >= NODE_ANIM_MAX:
             break

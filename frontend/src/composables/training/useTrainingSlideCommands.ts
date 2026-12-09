@@ -42,11 +42,15 @@ export function useTrainingSlideCommands(
       await session.insertStepCopies(session.copySteps(indices), last + 1)
     } else if (kind === 'delete') await session.removeSteps(indices)
     else if (kind === 'hide') toggleHidden(indices)
-    else if (kind === 'up' && indices.length === 1 && last > 0)
-      await session.moveStep(last, last - 1)
-    else if (kind === 'down' && indices.length === 1 && last < builder.steps.length - 1) {
-      await session.moveStep(last, last + 1)
-    }
+    else if (kind === 'up' || kind === 'down') await moveSlides(indices, kind === 'up' ? -1 : 1)
+  }
+
+  /** Moves every picked slide one place, like PowerPoint; nothing moves at the deck's edge. */
+  async function moveSlides(indices: number[], delta: -1 | 1): Promise<void> {
+    const order = [...new Set(indices)].sort((a, b) => (a - b) * -delta)
+    const edge = delta < 0 ? 0 : builder.steps.length - 1
+    if (!order.length || order.includes(edge)) return
+    for (const index of order) await session.moveStep(index, index + delta)
   }
 
   return { canPaste, runSlideCommand }

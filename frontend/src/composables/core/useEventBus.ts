@@ -425,6 +425,10 @@ export type EventTypes = {
   'training:topic_apply_requested': { option: TrainingTopicOption }
   'training:modal_open_requested': { key: string }
   'training:modal_close_requested': Record<string, never>
+  'training:anim_target_requested': { id: string; label: string }
+  'training:object_edit_requested': { id: string }
+  'training:diagram_frame_command': { command: 'format' | 'fit' | 'delete' | 'interact' }
+  'training:drag_practice_ready': { blanks: { node_id: string; answer: string }[] }
   'training:roster_invalidate': Record<string, never>
   'training:lan_signal': {
     from: number

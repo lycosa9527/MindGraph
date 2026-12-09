@@ -9,6 +9,25 @@ import { clampDiagramBox, diagramBox } from '@/config/trainingSlideLayouts'
 import type { TrainingBox, TrainingCourseStep } from '@/types/training'
 import { assignTrainingStepField } from '@/utils/trainingStepPatch'
 
+/** Scales the frame. Ctrl keeps the center put, the same as PowerPoint. */
+export function resizeDiagramBox(
+  box: TrainingBox,
+  dx: number,
+  dy: number,
+  fromCenter: boolean
+): TrainingBox {
+  const left = box.x - box.w / 2
+  const top = box.y - box.h / 2
+  const sx = (box.w + dx) / box.w
+  const sy = (box.h + dy) / box.h
+  const minScale = Math.max(12 / box.w, 12 / box.h)
+  const scale = Math.max(minScale, (sx + sy) / 2)
+  const w = box.w * scale
+  const h = box.h * scale
+  if (fromCenter) return { x: box.x, y: box.y, w, h }
+  return { x: left + w / 2, y: top + h / 2, w, h }
+}
+
 export function useDiagramBoxPointer(
   step: () => TrainingCourseStep | null | undefined,
   host: () => HTMLElement | null
@@ -43,16 +62,8 @@ export function useDiagramBoxPointer(
     }
   }
 
-  function resized(box: TrainingBox, dx: number, dy: number): TrainingBox {
-    const left = box.x - box.w / 2
-    const top = box.y - box.h / 2
-    const sx = (box.w + dx) / box.w
-    const sy = (box.h + dy) / box.h
-    const minScale = Math.max(12 / box.w, 12 / box.h)
-    const scale = Math.max(minScale, (sx + sy) / 2)
-    const w = box.w * scale
-    const h = box.h * scale
-    return { x: left + w / 2, y: top + h / 2, w, h }
+  function resized(box: TrainingBox, dx: number, dy: number, fromCenter: boolean): TrainingBox {
+    return resizeDiagramBox(box, dx, dy, fromCenter)
   }
 
   function move(event: PointerEvent): void {
@@ -63,8 +74,11 @@ export function useDiagramBoxPointer(
     const dx = ((event.clientX - drag.x) / (rect.width || 1)) * 100
     const dy = ((event.clientY - drag.y) / (rect.height || 1)) * 100
     const { box } = drag
+    const fromCenter = event.ctrlKey || event.metaKey
     const next =
-      drag.mode === 'move' ? { ...box, x: box.x + dx, y: box.y + dy } : resized(box, dx, dy)
+      drag.mode === 'move'
+        ? { ...box, x: box.x + dx, y: box.y + dy }
+        : resized(box, dx, dy, fromCenter)
     assignTrainingStepField(current, 'diagram_box', clampDiagramBox(next))
   }
 

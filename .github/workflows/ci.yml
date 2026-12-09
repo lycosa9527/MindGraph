@@ -165,6 +165,7 @@ jobs:
             tests/test_training_routes.py \
             tests/test_training_storage_keys.py \
             tests/test_training_course_routes.py \
+            tests/test_training_course_serialize.py \
             tests/test_training_vod_steps.py \
             tests/test_vod_folders.py \
             tests/test_vod_catalog_routes.py \

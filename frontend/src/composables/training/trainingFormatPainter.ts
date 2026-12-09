@@ -1,12 +1,16 @@
 /**
  * Format painter (格式刷): copies the look of a text box, shape or table onto another
  * object. Objects of the same kind take every style; other kinds take the shared text style.
+ * Table cell shading follows the table's own rows and columns, so it is not copied.
  */
 import type { TrainingStepOverlay } from '@/types/training'
 
 type FormatKey =
   | 'ink'
   | 'stroke'
+  | 'fill'
+  | 'shadow'
+  | 'list'
   | 'size'
   | 'bold'
   | 'italic'
@@ -23,7 +27,19 @@ export interface MarkFormat {
 }
 
 const KIND_KEYS: Partial<Record<TrainingStepOverlay['kind'], readonly FormatKey[]>> = {
-  text: ['ink', 'stroke', 'size', 'bold', 'italic', 'align', 'font', 'leading'],
+  text: [
+    'ink',
+    'stroke',
+    'fill',
+    'shadow',
+    'size',
+    'bold',
+    'italic',
+    'align',
+    'font',
+    'leading',
+    'list',
+  ],
   shape: ['ink', 'stroke', 'weight', 'dash', 'size', 'bold', 'italic', 'align', 'font'],
   table: ['ink', 'size', 'font', 'header'],
 }

@@ -74,8 +74,11 @@ export function roleWidth(overlay: TrainingStepOverlay): number {
   return clampRoleWidth(overlay.w ?? TRAINING_ROLE_WIDTH_DEFAULT)
 }
 
+/** The left edge stays put and the right edge follows the pointer; ``x`` is the centre. */
 export function resizeRoleWidth(overlay: TrainingStepOverlay, pointerX: number): void {
   const centerX = overlay.x ?? 82
   const left = centerX - roleWidth(overlay) / 2
-  overlay.w = clampRoleWidth(pointerX - left)
+  const width = clampRoleWidth(pointerX - left)
+  overlay.w = width
+  overlay.x = left + width / 2
 }

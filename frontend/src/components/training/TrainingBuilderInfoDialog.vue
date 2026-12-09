@@ -7,6 +7,7 @@ import I18nText from '@/components/common/I18nText.vue'
 import SwissGlassDialog from '@/components/common/SwissGlassDialog.vue'
 import { useLanguage, useNotifications } from '@/composables'
 import { swissGlassConfirm } from '@/composables/common/useSwissGlassConfirm'
+import { courseDeleteFailureKey } from '@/composables/training/trainingCourseDelete'
 import { useAuthStore } from '@/stores/auth'
 import { apiRequest } from '@/utils/apiClient'
 import { deleteTrainingCourse } from '@/utils/trainingApi'
@@ -18,7 +19,6 @@ const open = defineModel<boolean>('open', { default: false })
 
 const props = defineProps<{
   busy?: boolean
-  readonly?: boolean
   system?: boolean
   courseId: string
 }>()
@@ -56,7 +56,7 @@ function openFile(): void {
 
 async function generateCover(): Promise<void> {
   const name = title.value.trim()
-  if (!name || !props.courseId || generating.value || props.busy || props.readonly) return
+  if (!name || !props.courseId || generating.value || props.busy) return
   coverAbort?.abort()
   const controller = new AbortController()
   coverAbort = controller
@@ -109,8 +109,8 @@ async function removeCourse(): Promise<void> {
     await deleteTrainingCourse(props.courseId)
     notify.successKey('training.course.deleted')
     emit('deleted')
-  } catch {
-    notify.errorKey('training.course.deleteFailed')
+  } catch (error) {
+    notify.errorKey(courseDeleteFailureKey(error))
   }
 }
 </script>
@@ -135,7 +135,7 @@ async function removeCourse(): Promise<void> {
           v-model="title"
           class="builder-info__input"
           type="text"
-          :disabled="readonly || !authStore.isSuperAdmin"
+          :disabled="!authStore.isSuperAdmin"
         />
       </label>
       <label class="builder-info__field">
@@ -144,7 +144,6 @@ async function removeCourse(): Promise<void> {
           v-model="description"
           class="builder-info__area"
           rows="3"
-          :disabled="readonly"
         />
       </label>
       <label class="builder-info__field">
@@ -154,15 +153,11 @@ async function removeCourse(): Promise<void> {
           class="builder-info__input"
           type="text"
           maxlength="40"
-          :disabled="readonly"
           :placeholder="t('training.builder.menuLabelPlaceholder')"
         />
         <span class="builder-info__hint"><I18nText k="training.builder.menuLabelHint" /></span>
       </label>
-      <div
-        v-if="!readonly"
-        class="builder-info__field"
-      >
+      <div class="builder-info__field">
         <span class="builder-info__kicker"><I18nText k="training.builder.cover" /></span>
         <div class="builder-info__cover">
           <button
@@ -204,10 +199,7 @@ async function removeCourse(): Promise<void> {
         </div>
       </div>
     </div>
-    <template
-      v-if="!readonly"
-      #footer
-    >
+    <template #footer>
       <div class="swiss-glass-footer builder-info__footer">
         <button
           v-if="authStore.isSuperAdmin"

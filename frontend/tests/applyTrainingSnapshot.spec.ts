@@ -3,9 +3,8 @@ import { describe, expect, it, vi } from 'vitest'
 import {
   applyTrainingNavigate,
   canSeeTrainingSpeakerNotes,
-  chipTopicOverride,
-  isTrainingRoomArmed,
   followerClassSlide,
+  isTrainingRoomArmed,
   liveLessonCoversMedia,
   liveLessonStep,
   shouldAcceptTrainingSnapshot,
@@ -293,13 +292,5 @@ describe('applyTrainingNavigate', () => {
     )
     expect(ok).toBe(true)
     expect(push).toHaveBeenCalledWith({ path: '/canvas', query: { type: 'tree_map' } })
-  })
-})
-
-describe('chipTopicOverride', () => {
-  it('joins double-bubble items', () => {
-    expect(chipTopicOverride({ id: '1', label: 'ice', item_a: 'ice', item_b: 'water' })).toBe(
-      'ice vs water'
-    )
   })
 })

@@ -13,9 +13,12 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.domain.auth import User
-from models.domain.training import TrainingCourse, TrainingCourseStep
+from models.domain.training import TrainingCourse
 from models.domain.vod import VOD_STATUS_READY, VodFolder, VodMedia, generate_vod_uuid
+from services.features.training.courses.learner_access import learner_course_plays, published_media
 from services.features.training.permissions import can_edit_training_course, can_lead_any_training
+from services.features.training.session_store import get_session
+from services.features.training.session_view import is_active_session
 from services.features.vod.catalog import (
     VodCatalogError,
     delete_catalog_media,
@@ -215,22 +218,25 @@ async def list_author_library(db: AsyncSession, user: object) -> dict[str, Any]:
     }
 
 
-async def _attached_to_ready_course(db: AsyncSession, media_id: str) -> bool:
-    """Published courses only. Draft steps stay with authors in scope."""
+async def _class_course_plays(db: AsyncSession, user: object, media_id: str) -> bool:
+    """The live class in the user's school is showing a published course with this video."""
+    org_id = getattr(user, "organization_id", None)
+    if org_id is None:
+        return False
+    session = await get_session(int(org_id))
+    if session is None or not is_active_session(session):
+        return False
+    course_id = str(session.get("course_id") or "")
+    if not course_id:
+        return False
     found = await db.scalar(
-        select(TrainingCourseStep.id)
-        .join(TrainingCourse, TrainingCourse.id == TrainingCourseStep.course_id)
-        .where(
-            TrainingCourse.status == "ready",
-            TrainingCourseStep.payload["vod_media_id"].astext == media_id,
-        )
-        .limit(1)
+        select(TrainingCourse.id).where(TrainingCourse.id == course_id, published_media(media_id)).limit(1)
     )
     return found is not None
 
 
 async def play_for_training(db: AsyncSession, user: object, media_id: str) -> dict[str, Any]:
-    """Play token for an author in scope, or a video on a published course."""
+    """Play token for an author in scope, a video in the school's live class, or a learner course."""
     try:
         row = await get_media(db, media_id, None)
     except VodCatalogError as exc:
@@ -239,7 +245,7 @@ async def play_for_training(db: AsyncSession, user: object, media_id: str) -> di
         org_ids = await author_org_scope(user)
         if org_ids is None or int(row.organization_id) in org_ids:
             return issue_play_token(row)
-    if await _attached_to_ready_course(db, media_id):
+    if await _class_course_plays(db, user, media_id) or await learner_course_plays(db, media_id):
         if row.status != VOD_STATUS_READY:
             raise TrainingVodError("not_ready", http_status=409)
         return issue_play_token(row)

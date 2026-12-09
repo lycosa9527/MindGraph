@@ -20,7 +20,7 @@ import {
 } from '@/composables/admin/userDropdownApi'
 import { adminKeys } from '@/composables/queries/adminKeys'
 import type { TrainingCourse } from '@/types/training'
-import { fetchTrainingCourse } from '@/utils/trainingApi'
+import { TrainingApiError, fetchTrainingCourse } from '@/utils/trainingApi'
 
 /** Live course preview. Mounting it pulls the sidebar, diagram editor, and KaTeX. */
 const TrainingCourseWalkthrough = defineAsyncComponent(
@@ -141,10 +141,14 @@ async function preview(row: unknown): Promise<void> {
   previewLoading.value = true
   previewCourse.value = null
   try {
-    previewCourse.value = await fetchTrainingCourse(row.course_id)
-  } catch {
+    previewCourse.value = await fetchTrainingCourse(row.course_id, 'published')
+  } catch (error) {
     previewVisible.value = false
-    notify.errorKey('admin.userDropdown.previewLoadFail')
+    if (error instanceof TrainingApiError && error.code === 'unpublished') {
+      notify.warningKey('training.courseNotPublished')
+    } else {
+      notify.errorKey('admin.userDropdown.previewLoadFail')
+    }
   } finally {
     previewLoading.value = false
   }

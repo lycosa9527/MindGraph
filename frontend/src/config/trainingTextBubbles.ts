@@ -98,14 +98,15 @@ export function textBoxEdges(overlay: TrainingStepOverlay): readonly TextBoxEdge
 
 /**
  * Resizes from one handle while the opposite edge or corner stays put. With a ratio
- * (width / height in page percent) the box keeps its proportions.
+ * (width / height in page percent) the box keeps its proportions. Ctrl keeps the center put.
  */
 export function resizeTextBubbleFrom(
   overlay: TrainingStepOverlay,
   edge: TextBoxEdge,
   pointerX: number,
   pointerY: number,
-  ratio: number | null = null
+  ratio: number | null = null,
+  fromCenter = false
 ): void {
   const width = textBubbleWidth(overlay)
   const height = textBubbleHeight(overlay)
@@ -116,6 +117,30 @@ export function resizeTextBubbleFrom(
   const down = tall && (edge.includes('n') || edge.includes('s'))
   const west = edge.includes('w')
   const north = edge.includes('n')
+  if (fromCenter) {
+    const centerX = overlay.x ?? 50
+    const centerY = overlay.y ?? 42
+    let nextW = width
+    let nextH = height
+    if (across) nextW = clampTextWidth(Math.abs(pointerX - centerX) * 2)
+    if (down) nextH = clampTextHeight(Math.abs(pointerY - centerY) * 2)
+    if (ratio && ratio > 0 && tall) {
+      const byWidth =
+        across && (!down || Math.abs(nextW / width - 1) >= Math.abs(nextH / height - 1))
+      if (byWidth) nextH = clampTextHeight(nextW / ratio)
+      else nextW = clampTextWidth(nextH * ratio)
+    }
+    if (across) {
+      overlay.w = nextW
+      overlay.x = centerX
+    }
+    if (down) {
+      overlay.h = nextH
+      overlay.y = centerY
+    }
+    keepTextBubbleOnPage(overlay)
+    return
+  }
   let nextW = across ? clampTextWidth(west ? left + width - pointerX : pointerX - left) : width
   let nextH = down ? clampTextHeight(north ? top + height - pointerY : pointerY - top) : height
   if (ratio && ratio > 0 && tall) {

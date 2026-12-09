@@ -1,5 +1,5 @@
 """
-Authenticated WebSocket bridge for Voice Notes → Tencent ASR V2.
+Authenticated WebSocket bridge for Voice Notes → DashScope Fun-ASR realtime.
 
 Browser bootstrap (first frame):
   {"type": "start", "diarization_enabled": true}
@@ -96,7 +96,7 @@ def _ws_ui_language(websocket: WebSocket) -> Language:
 
 @router.websocket("/ws/voice-notes")
 async def voice_notes_websocket(websocket: WebSocket) -> None:
-    """Voice notes Tencent ASR V2 websocket."""
+    """Voice notes DashScope Fun-ASR websocket."""
     user, auth_error = await authenticate_websocket_user(websocket)
     if auth_error or user is None:
         logger.warning("[VoiceNotesASR] Auth rejected: %s", auth_error)
@@ -167,7 +167,7 @@ async def voice_notes_websocket(websocket: WebSocket) -> None:
 
 
 async def _voice_notes_session(websocket: WebSocket, user: Any) -> None:
-    """Handle bootstrap start frame then relay PCM to Tencent ASR V2."""
+    """Handle bootstrap start frame then relay PCM to DashScope Fun-ASR."""
     rate_limiter = WebsocketMessageRateLimiter(VOICE_NOTES_MAX_WS_MESSAGES_PER_SECOND)
 
     try:

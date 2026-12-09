@@ -25,6 +25,11 @@ const props = defineProps<{
   grouped: boolean
   canPaste: boolean
   canPaint: boolean
+  canEdit: boolean
+  canFormat: boolean
+  canArrange: boolean
+  canCopy: boolean
+  canAnimate: boolean
 }>()
 
 const emit = defineEmits<{
@@ -48,13 +53,13 @@ const clipRows = computed<MenuRow[]>(() => [
     command: 'cut',
     labelKey: 'training.builder.markCut',
     keys: 'Ctrl+X',
-    enabled: props.count > 0,
+    enabled: props.canCopy,
   },
   {
     command: 'copy',
     labelKey: 'training.builder.markCopy',
     keys: 'Ctrl+C',
-    enabled: props.count > 0,
+    enabled: props.canCopy,
   },
   {
     command: 'paste',
@@ -66,7 +71,7 @@ const clipRows = computed<MenuRow[]>(() => [
     command: 'duplicate',
     labelKey: 'training.builder.markDuplicate',
     keys: 'Ctrl+D',
-    enabled: props.count > 0,
+    enabled: props.canCopy,
   },
   {
     command: 'painter',
@@ -81,25 +86,25 @@ const orderRows = computed<MenuRow[]>(() => [
     command: 'order:front',
     labelKey: 'training.builder.markFront',
     keys: 'Ctrl+Shift+]',
-    enabled: props.count > 0,
+    enabled: props.canArrange,
   },
   {
     command: 'order:forward',
     labelKey: 'training.builder.markForward',
     keys: 'Ctrl+]',
-    enabled: props.count > 0,
+    enabled: props.canArrange,
   },
   {
     command: 'order:backward',
     labelKey: 'training.builder.markBackward',
     keys: 'Ctrl+[',
-    enabled: props.count > 0,
+    enabled: props.canArrange,
   },
   {
     command: 'order:back',
     labelKey: 'training.builder.markBack',
     keys: 'Ctrl+Shift+[',
-    enabled: props.count > 0,
+    enabled: props.canArrange,
   },
 ])
 
@@ -190,31 +195,62 @@ onUnmounted(() => {
         v-for="(section, sectionIndex) in [clipRows, orderRows, groupRows]"
         :key="sectionIndex"
       >
-        <button
-          v-for="row in section"
-          :key="row.command"
-          type="button"
-          role="menuitem"
-          class="training-stone-menu__row"
-          :disabled="!row.enabled"
-          @click="run(row.command, row.enabled)"
-        >
-          <span><I18nText :k="row.labelKey" /></span>
-          <kbd v-if="row.keys">{{ row.keys }}</kbd>
-        </button>
-        <hr class="training-stone-menu__rule" />
+        <template v-if="section.some((row) => row.enabled || row.command === 'paste')">
+          <button
+            v-for="row in section.filter((item) => item.enabled || item.command === 'paste')"
+            :key="row.command"
+            type="button"
+            role="menuitem"
+            class="training-stone-menu__row"
+            :disabled="!row.enabled"
+            @click="run(row.command, row.enabled)"
+          >
+            <span><I18nText :k="row.labelKey" /></span>
+            <kbd v-if="row.keys">{{ row.keys }}</kbd>
+          </button>
+          <hr class="training-stone-menu__rule" />
+        </template>
       </template>
-      <div class="training-stone-menu__label"><I18nText k="training.builder.markAlign" /></div>
-      <div class="training-stone-menu__tools">
+      <button
+        v-if="canEdit"
+        type="button"
+        role="menuitem"
+        class="training-stone-menu__row"
+        @click="run('edit')"
+      >
+        <span><I18nText k="training.builder.markEditText" /></span>
+      </button>
+      <button
+        v-if="canFormat"
+        type="button"
+        role="menuitem"
+        class="training-stone-menu__row"
+        @click="run('format')"
+      >
+        <span><I18nText k="training.builder.markFormat" /></span>
+      </button>
+      <hr
+        v-if="canEdit || canFormat"
+        class="training-stone-menu__rule"
+      />
+      <div
+        v-if="count > 1"
+        class="training-stone-menu__label"
+      >
+        <I18nText k="training.builder.markAlign" />
+      </div>
+      <div
+        v-if="count > 1"
+        class="training-stone-menu__tools"
+      >
         <button
           v-for="tool in alignTools"
           :key="tool.command"
           type="button"
           class="training-stone-menu__tool"
-          :disabled="count < 1"
           :title="t(tool.labelKey)"
           :aria-label="t(tool.labelKey)"
-          @click="run(tool.command, count > 0)"
+          @click="run(tool.command)"
         >
           <component
             :is="tool.icon"
@@ -237,8 +273,12 @@ onUnmounted(() => {
           />
         </button>
       </div>
-      <hr class="training-stone-menu__rule" />
+      <hr
+        v-if="count > 1"
+        class="training-stone-menu__rule"
+      />
       <button
+        v-if="count < 1"
         type="button"
         role="menuitem"
         class="training-stone-menu__row"
@@ -248,11 +288,20 @@ onUnmounted(() => {
         <kbd>Ctrl+A</kbd>
       </button>
       <button
+        v-if="canAnimate"
+        type="button"
+        role="menuitem"
+        class="training-stone-menu__row"
+        @click="run('animate')"
+      >
+        <span><I18nText k="training.builder.animAdd" /></span>
+      </button>
+      <button
+        v-if="count > 0"
         type="button"
         role="menuitem"
         class="training-stone-menu__row training-stone-menu__row--danger"
-        :disabled="count < 1"
-        @click="run('delete', count > 0)"
+        @click="run('delete')"
       >
         <span><I18nText k="training.builder.markDelete" /></span>
         <kbd>Del</kbd>

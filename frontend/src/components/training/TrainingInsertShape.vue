@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
 
 import TrainingMarkClose from '@/components/training/TrainingMarkClose.vue'
 import TrainingMarkHandles from '@/components/training/TrainingMarkHandles.vue'
 import TrainingObjectBar from '@/components/training/TrainingObjectBar.vue'
 import TrainingTextColorField from '@/components/training/TrainingTextColorField.vue'
+import { eventBus } from '@/composables/core/useEventBus'
 import { useLanguage } from '@/composables/core/useLanguage'
 import type { MarkOrder } from '@/composables/training/trainingMarkArrange'
 import { insertShapeBox, insertShapeForm, shapeCornerRadius } from '@/config/trainingInsert'
@@ -80,8 +81,9 @@ function pickColor(kind: 'ink' | 'stroke', color: string): void {
   emit('change', { [kind]: color })
 }
 
+/** A line has no text box, so it never starts typing. */
 async function startEdit(): Promise<void> {
-  if (!props.editable) return
+  if (!props.editable || form.value === 'line') return
   editing.value = true
   await nextTick()
   const el = textRef.value
@@ -94,6 +96,12 @@ async function startEdit(): Promise<void> {
   selection?.removeAllRanges()
   selection?.addRange(range)
 }
+
+const stopEdit = eventBus.on('training:object_edit_requested', (payload) => {
+  if (payload.id === props.overlay.id) void startEdit()
+})
+
+onUnmounted(stopEdit)
 
 function commitText(): void {
   const el = textRef.value

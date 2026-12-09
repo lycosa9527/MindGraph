@@ -4,7 +4,7 @@
  */
 import { computed, ref } from 'vue'
 
-import { FileDown, FileText, Presentation } from '@lucide/vue'
+import { FileDown, FileText, Package, Presentation } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
 import SwissGlassDialog from '@/components/common/SwissGlassDialog.vue'
@@ -31,6 +31,7 @@ const includeNotes = ref(true)
 const FORMATS = [
   { id: 'pdf', icon: FileText, labelKey: 'training.builder.exportPdf' },
   { id: 'pptx', icon: Presentation, labelKey: 'training.builder.exportPptx' },
+  { id: 'scorm', icon: Package, labelKey: 'training.builder.exportScorm' },
 ] as const
 
 const hiddenCount = computed(() => builder.steps.filter((step) => step.hidden).length)
@@ -63,8 +64,11 @@ async function run(): Promise<void> {
     if (!done) return
     builderExportOpen.value = false
     notify.successKey('training.builder.exportDone')
-  } catch {
-    notify.errorKey('training.builder.exportFailed')
+  } catch (error) {
+    const unpublished = error instanceof Error && error.message === 'unpublished'
+    notify.errorKey(
+      unpublished ? 'training.builder.scormNeedsPublish' : 'training.builder.exportFailed'
+    )
   }
 }
 </script>
@@ -108,7 +112,7 @@ async function run(): Promise<void> {
         </button>
       </div>
       <label
-        v-if="hiddenCount"
+        v-if="hiddenCount && format !== 'scorm'"
         class="export__check"
       >
         <input
@@ -135,6 +139,18 @@ async function run(): Promise<void> {
       >
         <I18nText k="training.builder.exportPptxNote" />
       </p>
+      <p
+        v-if="format === 'scorm'"
+        class="export__note"
+      >
+        <I18nText k="training.builder.exportScormNote" />
+      </p>
+      <p
+        v-if="format === 'scorm'"
+        class="export__note"
+      >
+        <I18nText k="training.builder.exportScormPublishedNote" />
+      </p>
       <div
         v-if="progress"
         class="export__progress"
@@ -150,7 +166,7 @@ async function run(): Promise<void> {
         <button
           type="button"
           class="mind-map-side-rail-btn mind-map-side-rail-btn--primary min-w-22"
-          :disabled="Boolean(progress) || slideCount < 1"
+          :disabled="Boolean(progress) || (format === 'scorm' ? !builder.courseId : slideCount < 1)"
           @click="run"
         >
           <FileDown
@@ -172,7 +188,7 @@ async function run(): Promise<void> {
 }
 .export__formats {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.5rem;
 }
 .export__format {

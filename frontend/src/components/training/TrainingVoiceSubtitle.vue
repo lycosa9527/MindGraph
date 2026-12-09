@@ -64,7 +64,8 @@ function halt(): void {
 watch(
   () => {
     const run = activeRun()
-    return run && run.key === props.runKey && style.value.show && line.value.trim() ? run : null
+    const allowed = props.source === 'slide' || style.value.show
+    return run && run.key === props.runKey && allowed && line.value.trim() ? run : null
   },
   async (run) => {
     halt()

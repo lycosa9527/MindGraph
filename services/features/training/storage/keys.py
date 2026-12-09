@@ -85,15 +85,15 @@ def normalize_ext(suffix: str) -> str:
 
 
 def suffix_for_upload(filename: str, content_type: str) -> str:
-    """Prefer the filename suffix; fall back to the declared MIME type."""
-    suffix = Path(filename).suffix
-    if suffix:
-        return normalize_ext(suffix)
+    """The checked MIME type decides, so the file is served as what it is; else the filename."""
     mime = content_type.split(";")[0].strip().lower()
     mapped = MIME_SUFFIX.get(mime)
-    if mapped is None:
+    if mapped is not None:
+        return mapped
+    suffix = Path(filename).suffix
+    if not suffix:
         raise ValueError(f"Invalid file suffix: {filename or content_type}")
-    return mapped
+    return normalize_ext(suffix)
 
 
 def require_course_id(course_id: str) -> str:

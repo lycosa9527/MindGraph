@@ -14,6 +14,7 @@ import {
   isBoundToStep,
   syncBoundBuilderStep,
 } from '@/composables/training/builderDiagramBridge'
+import { adoptTrainingStepUid, trainingStepUid } from '@/composables/training/trainingBuilderSteps'
 import { flushPublishedBuilderSpec } from '@/composables/training/trainingCanvasSpec'
 import { isTypingTarget } from '@/composables/training/trainingMarkKeys'
 import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
@@ -22,7 +23,7 @@ import type { TrainingCourseStep } from '@/types/training'
 const LIMIT = 60
 const SETTLE_MS = 350
 const DIAGRAM_SCOPE = '.canvas-preview'
-const NOT_IN_BODY = new Set(['diagram_spec', 'play_index'])
+const NOT_IN_BODY = new Set(['diagram_spec'])
 const NOT_AN_EDIT = new Set([...NOT_IN_BODY, 'id', 'position', 'thumb_id', 'thumb_url'])
 const KEPT_ON_RESTORE = ['id', 'diagram_spec', 'thumb_id', 'thumb_url'] as const
 
@@ -34,19 +35,6 @@ interface Snapshot {
   thumbs: (string | null)[]
   keys: string[]
   selected: number
-}
-
-const stepUids = new WeakMap<TrainingCourseStep, number>()
-let nextUid = 1
-
-function uidOf(step: TrainingCourseStep): number {
-  let uid = stepUids.get(step)
-  if (!uid) {
-    uid = nextUid
-    nextUid += 1
-    stepUids.set(step, uid)
-  }
-  return uid
 }
 
 function serialize(steps: TrainingCourseStep[], skip: Set<string>): string {
@@ -82,6 +70,9 @@ export function useTrainingBuilderHistory(
   const index = ref(-1)
   let timer = 0
   let pointerInDiagram = false
+  /** One drag is one undo step, however long the pointer pauses along the way. */
+  let pointerHeld = false
+  let captureWaiting = false
 
   const canUndo = computed(() => index.value > 0)
   const canRedo = computed(() => index.value >= 0 && index.value < stack.value.length - 1)
@@ -91,7 +82,7 @@ export function useTrainingBuilderHistory(
     return {
       sig: serialize(steps, NOT_AN_EDIT),
       body: serialize(steps, NOT_IN_BODY),
-      uids: steps.map(uidOf),
+      uids: steps.map(trainingStepUid),
       specs: steps.map((step) => step.diagram_spec),
       thumbs: builder.thumbs.slice(),
       keys: builder.thumbKeys.slice(),
@@ -118,7 +109,18 @@ export function useTrainingBuilderHistory(
 
   function scheduleCapture(): void {
     window.clearTimeout(timer)
+    if (pointerHeld) {
+      captureWaiting = true
+      return
+    }
     timer = window.setTimeout(capture, SETTLE_MS)
+  }
+
+  function onPointerUp(): void {
+    pointerHeld = false
+    if (!captureWaiting) return
+    captureWaiting = false
+    scheduleCapture()
   }
 
   function resetHistory(): void {
@@ -130,7 +132,7 @@ export function useTrainingBuilderHistory(
 
   function restore(shot: Snapshot): TrainingCourseStep[] {
     const rows = JSON.parse(shot.body) as TrainingCourseStep[]
-    const live = new Map(builder.steps.map((step) => [uidOf(step), step]))
+    const live = new Map(builder.steps.map((step) => [trainingStepUid(step), step]))
     return rows.map((row, at) => {
       const uid = shot.uids[at] ?? 0
       const target = live.get(uid)
@@ -139,7 +141,7 @@ export function useTrainingBuilderHistory(
         return target
       }
       if (shot.specs[at] !== undefined) row.diagram_spec = shot.specs[at] as typeof row.diagram_spec
-      stepUids.set(row, uid)
+      adoptTrainingStepUid(row, uid)
       return row
     })
   }
@@ -159,7 +161,7 @@ export function useTrainingBuilderHistory(
     else syncBoundBuilderStep(builder.steps)
     const target = Math.min(Math.max(focus, 0), builder.steps.length - 1)
     if (target !== builder.selected) await select(target)
-    else builder.applySelectAwake(target, builder.steps[target])
+    else builder.applySelectAwake(builder.steps[target])
   }
 
   function diagramTakesKeys(wantsRedo: boolean): boolean {
@@ -183,6 +185,7 @@ export function useTrainingBuilderHistory(
   function onPointer(event: PointerEvent): void {
     const target = event.target
     pointerInDiagram = target instanceof Element && Boolean(target.closest(DIAGRAM_SCOPE))
+    pointerHeld = event.button === 0
   }
 
   function onKey(event: KeyboardEvent): void {
@@ -208,6 +211,9 @@ export function useTrainingBuilderHistory(
 
   onMounted(() => {
     document.addEventListener('pointerdown', onPointer, true)
+    window.addEventListener('pointerup', onPointerUp, true)
+    window.addEventListener('pointercancel', onPointerUp, true)
+    window.addEventListener('blur', onPointerUp)
     window.addEventListener('keydown', onKey)
     builderHistory.value = controls
   })
@@ -215,6 +221,9 @@ export function useTrainingBuilderHistory(
   onUnmounted(() => {
     window.clearTimeout(timer)
     document.removeEventListener('pointerdown', onPointer, true)
+    window.removeEventListener('pointerup', onPointerUp, true)
+    window.removeEventListener('pointercancel', onPointerUp, true)
+    window.removeEventListener('blur', onPointerUp)
     window.removeEventListener('keydown', onKey)
     if (builderHistory.value === controls) builderHistory.value = null
   })

@@ -25,7 +25,9 @@ import AdminSwissSegmented from '@/components/admin/swiss/AdminSwissSegmented.vu
 import TrainingArrowPicker from '@/components/training/TrainingArrowPicker.vue'
 import TrainingBuilderAnimSync from '@/components/training/TrainingBuilderAnimSync.vue'
 import TrainingBuilderEditBar from '@/components/training/TrainingBuilderEditBar.vue'
+import TrainingBuilderFullCanvasToggle from '@/components/training/TrainingBuilderFullCanvasToggle.vue'
 import TrainingBuilderLayoutPicker from '@/components/training/TrainingBuilderLayoutPicker.vue'
+import TrainingBuilderLibraryPicker from '@/components/training/TrainingBuilderLibraryPicker.vue'
 import TrainingBuilderMascotField from '@/components/training/TrainingBuilderMascotField.vue'
 import TrainingBuilderPickButton from '@/components/training/TrainingBuilderPickButton.vue'
 import TrainingBuilderRibbonBar from '@/components/training/TrainingBuilderRibbonBar.vue'
@@ -41,15 +43,19 @@ import { swissGlassConfirm, useLanguage } from '@/composables'
 import {
   BUILDER_CANVAS_TOOLS_TARGET,
   builderCanvasRibbonHosted,
+  builderFullCanvas,
   builderRibbonToolOwner,
 } from '@/composables/training/builderCanvasRibbon'
 import { stepSpotlight } from '@/composables/training/trainingBuilderSteps'
+import { stepOffersFullCanvas } from '@/composables/training/trainingFullCanvas'
 import {
   clampSpotlightScale,
   spotlightRadius,
   spotlightShape,
 } from '@/composables/training/trainingOverlayDrag'
+import { stepHasDiagramTopics } from '@/composables/training/trainingTopicOptions'
 import { useBuilderSlideModule } from '@/composables/training/useBuilderSlideModule'
+import type { TrainingBuilderPublishState } from '@/composables/training/useTrainingBuilderPublish'
 import { BUILDER_RIBBON_TABS, type BuilderRibbonTab } from '@/config/trainingBuilderRibbon'
 import type { InsertShapeForm } from '@/config/trainingInsert'
 import type { TrainingArrowColor, TrainingArrowLine } from '@/config/trainingMarkPalettes'
@@ -70,11 +76,14 @@ const inCourseBuilder = computed(() => isTrainingBuilderPath(route.path))
 const showCourseTools = computed(
   () =>
     inCourseBuilder.value &&
-    (!builderCanvasRibbonHosted.value || builderRibbonToolOwner.value === 'course')
+    (builderFullCanvas.value ||
+      !builderCanvasRibbonHosted.value ||
+      builderRibbonToolOwner.value === 'course')
 )
 const showCanvasTools = computed(
   () =>
     inCourseBuilder.value &&
+    !builderFullCanvas.value &&
     builderCanvasRibbonHosted.value &&
     builderRibbonToolOwner.value === 'canvas'
 )
@@ -83,17 +92,15 @@ const props = withDefaults(
   defineProps<{
     step: TrainingCourseStep
     selectedId?: string | null
-    previewing?: boolean
-    readonly?: boolean
     saveLabel?: string
     saveTone?: 'saving' | 'dirty' | 'saved' | 'error'
+    publishState?: TrainingBuilderPublishState
     animPane?: boolean
   }>(),
   {
-    previewing: false,
-    readonly: false,
     saveLabel: '',
     saveTone: 'saved',
+    publishState: 'draft',
     animPane: false,
   }
 )
@@ -113,6 +120,7 @@ const emit = defineEmits<{
   image: [file: File]
   awake: []
   save: []
+  publish: []
   info: []
   preview: []
   transition: [value: TrainingSlideTransition | null]
@@ -141,6 +149,8 @@ onMounted(() => {
   if (!flags.hasLiveFeatureFlags()) void flags.fetchFlags()
 })
 
+const offersFullCanvas = computed(() => stepOffersFullCanvas(props.step))
+const offersTopics = computed(() => stepHasDiagramTopics(props.step))
 const roleDepth = ref<TrainingRoleDepth>('front')
 const ribbonTab = ref<BuilderRibbonTab>('slide')
 const emojiOpen = ref(false)
@@ -380,12 +390,12 @@ function clearSpotlight(): void {
     <TrainingBuilderRibbonBar
       :tabs="BUILDER_RIBBON_TABS"
       :active="ribbonTab"
-      :previewing="props.previewing"
-      :readonly="props.readonly"
       :save-label="props.saveLabel"
       :save-tone="props.saveTone"
+      :publish-state="props.publishState"
       @select="onRibbonSelect"
       @save="emit('save')"
+      @publish="emit('publish')"
       @info="emit('info')"
       @preview="emit('preview')"
     />
@@ -428,6 +438,10 @@ function clearSpotlight(): void {
                 />
               </template>
             </TrainingBuilderPickButton>
+            <TrainingBuilderLayoutPicker
+              :step="step"
+              @applied="emit('awake')"
+            />
           </div>
         </section>
         <section
@@ -447,15 +461,22 @@ function clearSpotlight(): void {
                   aria-hidden="true"
                 />
               </template>
+              <template
+                v-if="offersFullCanvas"
+                #above
+              >
+                <TrainingBuilderFullCanvasToggle :step="step" />
+              </template>
             </TrainingBuilderPickButton>
+            <TrainingBuilderLibraryPicker :step="step" />
             <TrainingTopicOptionsPanel
-              v-if="isCanvas"
+              v-if="offersTopics"
               :step="step"
             />
-            <TrainingBuilderLayoutPicker :step="step" />
             <TrainingSlideBackgroundPicker
-              v-if="isCanvas"
+              v-if="isCanvas || (step.type === 'page' && !step.page_key)"
               :step="step"
+              @applied="emit('awake')"
             />
           </div>
         </section>
@@ -504,10 +525,7 @@ function clearSpotlight(): void {
             </label>
           </div>
         </section>
-        <section
-          v-if="!readonly"
-          class="builder-ribbon__group"
-        >
+        <section class="builder-ribbon__group">
           <div class="builder-ribbon__tools">
             <TrainingBuilderRibbonCommands :commands="['find', 'export']" />
           </div>
@@ -708,10 +726,7 @@ function clearSpotlight(): void {
             <TrainingBuilderMascotField @placed="onMascot" />
           </div>
         </section>
-        <section
-          v-if="!readonly"
-          class="builder-ribbon__group"
-        >
+        <section class="builder-ribbon__group">
           <div class="builder-ribbon__tools">
             <TrainingBuilderRibbonCommands :commands="['paint']" />
           </div>

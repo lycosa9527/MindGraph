@@ -1,6 +1,6 @@
 """Voice Notes usage: daily-cap / thinking-coin preflight + ASR token settle.
 
-Tencent ASR V2 is billed by audio duration upstream. We map PCM seconds to a
+DashScope Fun-ASR is billed by audio duration upstream. We map PCM seconds to a
 token proxy so sessions count toward ``USER_DAILY_TOKEN_CAP`` and appear in
 ``token_usage`` like other paid AI features.
 
@@ -35,7 +35,7 @@ from utils.auth.connection_types import HttpOrWebSocket
 logger = logging.getLogger(__name__)
 
 VOICE_NOTES_REQUEST_TYPE = "voice_notes_asr"
-VOICE_NOTES_MODEL_ALIAS = "tencent-asr-v2"
+VOICE_NOTES_MODEL_ALIAS = "fun-asr-realtime"
 VOICE_NOTES_ENDPOINT_PATH = "/api/ws/voice-notes"
 
 # 16 kHz mono PCM16

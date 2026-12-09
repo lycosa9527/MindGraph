@@ -38,6 +38,25 @@ export function turnMark(
   else delete overlay.rot
 }
 
+/** Shift on an arrow end: the arrow keeps to 15° steps from its other end, like PowerPoint. */
+export function snapLineEnd(
+  fromX: number,
+  fromY: number,
+  x: number,
+  y: number
+): { x: number; y: number } {
+  const dx = (x - fromX) * PAGE_W
+  const dy = (y - fromY) * PAGE_H
+  const length = Math.hypot(dx, dy)
+  if (!length) return { x, y }
+  const step = (SNAP_DEG * Math.PI) / 180
+  const angle = Math.round(Math.atan2(dy, dx) / step) * step
+  return {
+    x: fromX + (Math.cos(angle) * length) / PAGE_W,
+    y: fromY + (Math.sin(angle) * length) / PAGE_H,
+  }
+}
+
 function turn(dx: number, dy: number, deg: number): { dx: number; dy: number } {
   const rad = (deg * Math.PI) / 180
   const px = dx * PAGE_W

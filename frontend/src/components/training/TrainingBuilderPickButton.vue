@@ -60,6 +60,14 @@ function onCommand(value: string | number | object): void {
       />
     </button>
     <template #dropdown>
+      <div
+        v-if="$slots.above"
+        class="builder-pick__above"
+        @click.stop
+        @mousedown.stop
+      >
+        <slot name="above" />
+      </div>
       <ElDropdownMenu class="mindgraph-lang-switcher__menu">
         <ElDropdownItem
           v-for="row in options"
@@ -114,6 +122,9 @@ function onCommand(value: string | number | object): void {
 }
 .builder-pick__chevron.is-open {
   transform: rotate(180deg);
+}
+.builder-pick__above {
+  padding: 0.35rem 0.55rem 0;
 }
 :global(.dark) .builder-pick {
   color: #d1d5db;

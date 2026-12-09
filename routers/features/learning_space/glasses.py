@@ -14,6 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from models.domain.auth import User
 from routers.auth.dependencies import get_current_user
 from routers.features.learning_space.deps import get_learning_space_db
+from services.features.training.permissions import can_lead_any_training
 from services.learning_space.glasses_bind import (
     clear_wearer_bind,
     start_wearer_bind,
@@ -79,9 +80,9 @@ class FollowCommand(BaseModel):
 
     course_id: str = ""
     index: int = -1
-    read: int = 0
     done: bool = False
     org_id: int = 0
+    live: bool = False
 
 
 class VoiceCueCommand(BaseModel):
@@ -192,9 +193,10 @@ async def post_glasses_follow(
         int(current_user.id),
         body.course_id,
         body.index,
-        body.read,
         done=body.done,
         organization_id=body.org_id,
+        live=body.live,
+        catalog=can_lead_any_training(current_user),
     )
     if not published:
         return Response(status_code=503)
@@ -299,10 +301,11 @@ async def get_glasses_voice_cue(token: str = Header(default="", alias="X-Glasses
 async def get_glasses_voice(
     course: str = Query(default=""),
     index: int = Query(default=0, ge=0),
+    live: bool = Query(default=False),
     token: str = Header(default="", alias="X-Glasses-Token"),
 ):
     """The slide recording, for the glasses that are bound to its owner."""
-    audio = await glasses_voice_bytes(token, course, index)
+    audio = await glasses_voice_bytes(token, course, index, live=live)
     if not audio:
         return Response(status_code=404)
     return Response(content=audio, media_type="audio/mpeg", headers={"Cache-Control": "no-store"})

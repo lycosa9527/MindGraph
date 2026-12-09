@@ -4,6 +4,7 @@
  * properties. A line fades in once the later of its two animated ends has landed.
  */
 import { drawnDiagramLinks } from '@/composables/training/glassesSlideReveal'
+import { chromeElement } from '@/composables/training/trainingChromeTarget'
 import { type TrainingElementMotion, nodeIdOfAnimKey } from '@/config/trainingElementAnims'
 import { galleryCardType } from '@/config/trainingGalleryCards'
 
@@ -176,51 +177,94 @@ function nodeMotions(
   return nodes
 }
 
+function chromeMotions(
+  motions: Record<string, TrainingElementMotion>
+): Map<string, TrainingElementMotion> {
+  const controls = new Map<string, TrainingElementMotion>()
+  for (const [key, motion] of Object.entries(motions)) {
+    if (key.startsWith('chrome:')) controls.set(key, motion)
+  }
+  return controls
+}
+
 function wait(ms: number): Promise<void> {
   return new Promise((resolve) => {
     window.setTimeout(resolve, ms)
   })
 }
 
+function cancelOwn(element: Element): void {
+  for (const animation of element.getAnimations()) {
+    if (animation.id === ANIM_ID) animation.cancel()
+  }
+}
+
+/** Parks an entrance on its first frame until its click releases it. */
+function holdHidden(element: Element, frame: Keyframe): void {
+  cancelOwn(element)
+  element.animate([frame, frame], { id: ANIM_ID, duration: 1, fill: 'both' }).pause()
+}
+
 export function cancelNodeMotions(root: HTMLElement | null): void {
   if (!root) return
   clearGalleryRings(root)
   root
-    .querySelectorAll('.vue-flow__node, .vue-flow__edge, [data-training-target^="diagram-"]')
-    .forEach((element) => {
-      for (const animation of element.getAnimations()) {
-        if (animation.id === ANIM_ID) animation.cancel()
-      }
-    })
+    .querySelectorAll(
+      '.vue-flow__node, .vue-flow__edge, [data-training-target^="diagram-"], button, [role="tab"], .mm-btn'
+    )
+    .forEach(cancelOwn)
 }
 
-/** Starts the node entrances. `live` turns false when a newer run replaces this one. */
+/**
+ * Starts the node entrances. Entrances still waiting for a click stay hidden.
+ * `live` turns false when a newer run replaces this one.
+ */
 export async function playNodeMotions(
   root: HTMLElement | null,
   motions: Record<string, TrainingElementMotion>,
-  live: () => boolean = () => true
+  live: () => boolean = () => true,
+  keep = false
 ): Promise<void> {
   const nodes = nodeMotions(motions)
-  if (!root || !nodes.size) return
+  const controls = chromeMotions(motions)
+  if (!root || (nodes.size === 0 && controls.size === 0)) return
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const started = performance.now()
   const ids = [...nodes.keys()]
-  while (!ids.some((id) => nodeElement(root, id))) {
-    if (performance.now() - started > READY_LIMIT_MS || !live()) return
+  while (nodes.size > 0 && !ids.some((id) => nodeElement(root, id))) {
+    if (performance.now() - started > READY_LIMIT_MS || !live()) break
     await wait(READY_POLL_MS)
   }
   if (!live()) return
-  cancelNodeMotions(root)
+  if (!keep) cancelNodeMotions(root)
   const late = performance.now() - started
+  for (const [id, motion] of controls) {
+    const element = chromeElement(root, id)
+    if (!element || motion.waiting) continue
+    const card = cardKeyframes(motion.effect) ?? cardKeyframes('zoom')
+    if (!card) continue
+    element.animate(card.frames, {
+      id: ANIM_ID,
+      delay: Math.max(0, motion.delay - late),
+      duration: motion.duration,
+      easing: card.easing,
+      fill: 'both',
+    })
+  }
   for (const [id, motion] of nodes) {
     const element = nodeElement(root, id)
     if (!element) continue
+    const card = cardKeyframes(galleryCardType(id) ? motion.effect : '')
+    if (motion.waiting) {
+      if (!card && !galleryCardType(id)) holdHidden(element, nodeKeyframes(motion).frames[0] ?? {})
+      continue
+    }
     if (galleryCardType(id) && motion.effect === 'ring') {
       playGalleryRing(element, motion, late, live)
       continue
     }
-    const card = cardKeyframes(galleryCardType(id) ? motion.effect : '')
     const { frames, easing } = card ?? nodeKeyframes(motion)
+    cancelOwn(element)
     element.animate(frames, {
       id: ANIM_ID,
       delay: Math.max(0, motion.delay - late),
@@ -236,7 +280,12 @@ export async function playNodeMotions(
     if (!ends.length) continue
     const edge = edgeElement(root, link.id)
     if (!edge) continue
+    if (ends.some((motion) => motion.waiting)) {
+      holdHidden(edge, { opacity: 0 })
+      continue
+    }
     const landed = Math.max(...ends.map((motion) => motion.delay + motion.duration * 0.6))
+    cancelOwn(edge)
     edge.animate([{ opacity: 0 }, { opacity: 1 }], {
       id: ANIM_ID,
       delay: Math.max(0, landed - late),

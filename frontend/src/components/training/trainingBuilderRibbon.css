@@ -74,8 +74,12 @@
   gap: 4px;
   color: #4b5563;
 }
+.builder-ribbon__tools :deep(.el-button + .el-button) {
+  margin-left: 0;
+}
 .builder-ribbon__tools :deep(.admin-swiss-btn.el-button),
 .builder-ribbon__tools :deep(.el-button) {
+  margin: 0;
   --el-button-bg-color: transparent;
   --el-button-border-color: transparent;
   --el-button-text-color: #4b5563;

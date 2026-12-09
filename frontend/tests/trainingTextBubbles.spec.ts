@@ -60,6 +60,12 @@ describe('trainingTextBubbles', () => {
     expect(overlay.x).toBe(53)
   })
 
+  it('resizes from the center while Ctrl is held', () => {
+    const overlay: TrainingStepOverlay = { kind: 'shape', x: 50, y: 42, w: 20, h: 12 }
+    resizeTextBubbleFrom(overlay, 'se', 66, 54, null, true)
+    expect(overlay).toMatchObject({ x: 50, y: 42, w: 32, h: 24 })
+  })
+
   it('toggles bold italic align and font size', () => {
     const overlay: TrainingStepOverlay = { kind: 'text', text: 'hi' }
     expect(textBubbleIsBold(overlay)).toBe(false)

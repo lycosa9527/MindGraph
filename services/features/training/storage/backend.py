@@ -161,6 +161,13 @@ async def head_object_async(logical_key: str) -> Optional[dict]:
     return await asyncio.to_thread(head_object_sync, logical_key)
 
 
+async def delete_cos_object_async(logical_key: str) -> bool:
+    """Async delete of one COS object in a course folder. False when COS is off or it failed."""
+    if not cos_training_enabled():
+        return False
+    return await asyncio.to_thread(delete_object, full_cos_key(logical_key))
+
+
 async def delete_course_folder(course_id: str) -> None:
     """Async delete of the course COS/local folder."""
     await asyncio.to_thread(delete_course_prefix, course_id)

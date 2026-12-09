@@ -14,7 +14,6 @@ import {
   shouldHoldTrainingHostOnMobile,
   shouldSkipTrainingFollow,
   trainingEventsUrl,
-  windowedRosterRows,
 } from '@/utils/trainingClient'
 
 describe('trainingClient', () => {
@@ -67,12 +66,6 @@ describe('trainingClient', () => {
     expect(isTrainingOwnerHeartbeat(true, true, 3, 9)).toBe(false)
     expect(isTrainingOwnerHeartbeat(false, true, 3, 3)).toBe(false)
     expect(isTrainingOwnerHeartbeat(true, false, 3, 3)).toBe(false)
-  })
-
-  it('windows long roster lists', () => {
-    const rows = Array.from({ length: 80 }, (_, index) => index)
-    expect(windowedRosterRows(rows, 50)).toHaveLength(50)
-    expect(windowedRosterRows(rows.slice(0, 10), 50)).toHaveLength(10)
   })
 
   it('keeps fifteen friends visible before the rail scrolls', () => {

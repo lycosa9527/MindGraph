@@ -56,6 +56,10 @@ const props = defineProps<{
   isDirty?: boolean
   isSaving?: boolean
   previewLock?: boolean
+  /** Course full-canvas slides stay on this page, so the back control is absent. */
+  hideBack?: boolean
+  /** Draw this bar on the slide. Course builder tabs stay in the ribbon above it. */
+  inlineToolbar?: boolean
   /** Active workshop session code (passed from CanvasPage) */
   workshopCode?: string | null
   /** True when the current user is a collab guest (not the diagram owner) */
@@ -101,7 +105,9 @@ const { inBuilder, quietCanvasTabs, onRibbonTab } = useBuilderCanvasRibbonMerge(
   selectTab,
   setActiveTab,
   setClassic,
+  mergeIntoCourse: computed(() => !props.inlineToolbar),
 })
+const ribbonMerged = computed(() => inBuilder.value && !props.inlineToolbar)
 const { titleRowTight, titleRowShortLabels } = useCanvasTitleRowFit({
   topBarRoot: topBarRootRef,
   titleRow: titleRowRef,
@@ -110,7 +116,7 @@ const { titleRowTight, titleRowShortLabels } = useCanvasTitleRowFit({
   docMeta: docMetaRef,
   tabsHost: tabsHostRef,
   collabCluster: globalClusterRef,
-  enabled: computed(() => isMindMapEditor.value && !inBuilder.value),
+  enabled: computed(() => isMindMapEditor.value && !ribbonMerged.value),
   resetKey: computed(
     () =>
       [
@@ -123,7 +129,7 @@ const { titleRowTight, titleRowShortLabels } = useCanvasTitleRowFit({
       ] as const
   ),
   onBarWidth(width: number) {
-    if (inBuilder.value) {
+    if (ribbonMerged.value) {
       compactCanvasToolbar.value = false
       return
     }
@@ -293,7 +299,7 @@ function handleSlotModalCancel(): void {
     ref="topBarRootRef"
     class="canvas-top-bar relative w-full min-h-12 shrink-0"
     :class="
-      inBuilder
+      ribbonMerged
         ? 'canvas-top-bar--in-builder'
         : isMindMapEditor
           ? {
@@ -319,6 +325,7 @@ function handleSlotModalCancel(): void {
         :style="isMindMapEditor ? undefined : { maxWidth: CANVAS_TOP_BAR.LEFT_CLUSTER_MAX_WIDTH }"
       >
         <div
+          v-if="!hideBack"
           ref="backClusterRef"
           class="shrink-0"
         >
@@ -342,7 +349,10 @@ function handleSlotModalCancel(): void {
           ref="docMetaRef"
           class="flex min-w-0 flex-1 items-center overflow-hidden"
         >
-          <div class="h-5 border-r border-gray-200 dark:border-gray-600 mx-1 shrink-0" />
+          <div
+            v-if="!hideBack"
+            class="h-5 border-r border-gray-200 dark:border-gray-600 mx-1 shrink-0"
+          />
 
           <div class="flex items-center gap-1.5 sm:gap-2 ml-1 min-w-0 flex-1 overflow-hidden">
             <ElInput
@@ -402,7 +412,7 @@ function handleSlotModalCancel(): void {
       <Teleport
         v-if="isMindMapEditor"
         :to="`#${BUILDER_CANVAS_TABS_TARGET}`"
-        :disabled="!inBuilder"
+        :disabled="!ribbonMerged"
       >
         <div
           ref="tabsHostRef"
@@ -413,13 +423,13 @@ function handleSlotModalCancel(): void {
             :expanded="classic"
             :text-only="titleRowTight"
             :short-labels="titleRowShortLabels"
-            :quiet="quietCanvasTabs"
+            :quiet="ribbonMerged && quietCanvasTabs"
             @update:active-tab="onRibbonTab"
           />
         </div>
       </Teleport>
       <div
-        v-if="isMindMapEditor && !inBuilder"
+        v-if="isMindMapEditor && !ribbonMerged"
         v-show="!titleRowTight"
         ref="globalClusterRef"
         class="canvas-top-bar__global"
@@ -435,7 +445,7 @@ function handleSlotModalCancel(): void {
     <!-- Col 2: editing toolbar (hidden for viewers) -->
     <Teleport
       :to="`#${BUILDER_CANVAS_TOOLS_TARGET}`"
-      :disabled="!inBuilder"
+      :disabled="!ribbonMerged"
     >
       <div
         :id="isMindMapEditor ? MIND_MAP_RIBBON_TOOLS_ID : undefined"
@@ -443,7 +453,7 @@ function handleSlotModalCancel(): void {
         :class="{
           'canvas-top-bar__tools-row': isMindMapEditor,
           'canvas-top-bar__tools-row--collapsed': isMindMapEditor && !classic,
-          'canvas-top-bar__tools-row--merged': inBuilder,
+          'canvas-top-bar__tools-row--merged': ribbonMerged,
         }"
         :aria-hidden="isMindMapEditor && !classic"
       >

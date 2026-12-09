@@ -1,4 +1,4 @@
-"""Browser voice-notes WebSocket relay to Tencent realtime ASR V2.
+"""Browser voice-notes WebSocket relay to DashScope Fun-ASR realtime.
 
 Protocol (browser → server):
   {"type": "start", "diarization_enabled": true}
@@ -10,6 +10,10 @@ Protocol (server → browser):
   {"type": "snapshot", "sentences": [{"text": "...", "speaker_id": 0, "final": true}]}
   {"type": "stopped"}
   {"type": "error", "code": "...", "message": "..."}
+
+Fun-ASR realtime does not return speaker ids or a resume voiceprint. Requested
+diarization and ``speaker_context_id`` stay on the session log only. Each
+committed line is speaker 0 so the existing transcript UI still has one talker.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
@@ -27,22 +31,17 @@ from typing import Any, Optional
 
 from fastapi import WebSocket
 from starlette.websockets import WebSocketDisconnect
+from websockets.exceptions import InvalidHandshake
 
 from models.domain.auth import User
-from services.features.tencent_asr_v2 import TencentAsrV2Client
 from services.features.tencent_asr_v2_sentences import (
     TencentAsrSentence,
-    normalize_speaker_context_id,
-    parse_speaker_context_id,
+    TencentAsrTranscriptStore,
     snapshot_browser_payload,
 )
-from services.features.tencent_asr_v2_errors import (
-    TencentAsrClassifiedError,
-    TencentAsrHandshakeError,
-    browser_error_payload,
-    format_tencent_asr_v2_log,
-)
 from services.features.voice_notes_usage import settle_voice_notes_usage
+from services.kitty.asr.audio_format import is_silent_asr_provider_error
+from services.kitty.asr.fun_asr_realtime import FunAsrRealtimeClient
 from services.utils.error_types import LLM_PIPELINE_ERRORS
 from utils.ws_limits import (
     DEFAULT_MAX_WS_TEXT_BYTES,
@@ -55,6 +54,8 @@ from utils.ws_limits import (
 logger = logging.getLogger(__name__)
 
 ASR_CONFIG_USER_MESSAGE = "Speech service is not configured"
+ASR_UPSTREAM_USER_MESSAGE = "Could not connect to speech service"
+ASR_RELAY_USER_MESSAGE = "Speech relay error"
 
 
 def voice_notes_error_json(code: str, message: str) -> str:
@@ -63,7 +64,7 @@ def voice_notes_error_json(code: str, message: str) -> str:
 
 
 def voice_notes_diarization_enabled(start_msg: dict[str, Any]) -> bool:
-    """Parse 区分说话人 from the bootstrap frame (engine is locked for the session)."""
+    """Parse 区分说话人 from the bootstrap frame (logged; Fun-ASR ignores it)."""
     raw = start_msg.get("diarization_enabled")
     if isinstance(raw, bool):
         return raw
@@ -74,9 +75,44 @@ def voice_notes_diarization_enabled(start_msg: dict[str, Any]) -> bool:
     return False
 
 
+def voice_notes_dashscope_config_error(exc: BaseException) -> bool:
+    """True when Fun-ASR failed because the DashScope key or workspace is missing."""
+    text = str(exc)
+    if "task-started timeout" in text:
+        return False
+    lowered = text.lower()
+    return "not configured" in lowered or "api key" in lowered or "workspace" in lowered
+
+
 def _transcript_chars_from_sentences(sentences: list[TencentAsrSentence]) -> int:
     """Count committed (steady) sentence characters for usage settle."""
     return sum(len(item.text) for item in sentences if item.is_final)
+
+
+class _VoiceNotesFunAsrTail:
+    """Fold Fun-ASR partials into the snapshot store (one live sentence at a time)."""
+
+    def __init__(self) -> None:
+        self.store = TencentAsrTranscriptStore()
+        self._next_id = 0
+
+    def apply(self, text: str, sentence_end: bool) -> list[TencentAsrSentence]:
+        """Replace the live line, or commit it when Fun-ASR marks sentence_end."""
+        cleaned = text.strip()
+        if not cleaned:
+            return self.store.snapshot()
+        sentence = TencentAsrSentence(
+            text=cleaned,
+            sentence_id=self._next_id,
+            speaker_id=0,
+            is_final=sentence_end,
+            start_time=0,
+            end_time=0,
+        )
+        rows = self.store.apply([sentence])
+        if sentence_end:
+            self._next_id += 1
+        return rows
 
 
 async def run_voice_notes_asr_relay(
@@ -88,29 +124,34 @@ async def run_voice_notes_asr_relay(
     rate_limiter: Optional[WebsocketMessageRateLimiter] = None,
     max_inbound_text_bytes: int = DEFAULT_MAX_WS_TEXT_BYTES,
 ) -> None:
-    """Relay authenticated browser PCM to Tencent ASR V2."""
-    client: Optional[TencentAsrV2Client] = None
+    """Relay authenticated browser PCM to DashScope Fun-ASR realtime."""
+    client: Optional[FunAsrRealtimeClient] = None
     stopped_emitted = False
     pcm_bytes = 0
     transcript_chars = 0
     started_at = time.monotonic()
     session_ok = True
     provider_failed = False
+    tail = _VoiceNotesFunAsrTail()
 
     async def emit(payload: dict[str, Any]) -> None:
         await safe_websocket_send_text(client_ws, json.dumps(payload))
 
-    async def on_snapshot(sentences: list[TencentAsrSentence]) -> None:
+    async def on_partial(text: str, sentence_end: bool) -> None:
         nonlocal transcript_chars
-        transcript_chars = _transcript_chars_from_sentences(sentences)
-        context_id = client.speaker_context_id if client is not None else ""
-        await emit(snapshot_browser_payload(sentences, context_id))
+        rows = tail.apply(text, sentence_end)
+        transcript_chars = _transcript_chars_from_sentences(rows)
+        await emit(snapshot_browser_payload(rows))
 
-    async def on_error(classified: TencentAsrClassifiedError) -> None:
+    async def on_provider_error(message: str) -> None:
         nonlocal session_ok, provider_failed
+        if is_silent_asr_provider_error(message):
+            logger.debug("[VoiceNotesASR] silent audio ignored: %s", message)
+            return
         session_ok = False
         provider_failed = True
-        await emit(browser_error_payload(classified))
+        logger.warning("[VoiceNotesASR] Provider error: %s", message)
+        await emit({"type": "error", "code": "upstream", "message": ASR_RELAY_USER_MESSAGE})
 
     async def emit_stopped() -> None:
         nonlocal stopped_emitted
@@ -119,21 +160,19 @@ async def run_voice_notes_asr_relay(
         stopped_emitted = True
         await emit({"type": "stopped"})
 
-    logger.debug("[VoiceNotesASR] Tencent relay diarization=%s", diarization_enabled)
+    logger.debug(
+        "[VoiceNotesASR] DashScope Fun-ASR relay diarization=%s speaker_context=%s",
+        diarization_enabled,
+        bool(speaker_context_id),
+    )
 
     try:
-        client = TencentAsrV2Client(
-            on_snapshot=on_snapshot,
-            on_error=on_error,
-            speaker_diarization=diarization_enabled,
-            speaker_context_id=parse_speaker_context_id({"speaker_context_id": speaker_context_id}),
+        client = FunAsrRealtimeClient(
+            on_partial=on_partial,
+            on_error=on_provider_error,
         )
         await client.start()
-        started: dict[str, Any] = {"type": "started"}
-        started_context = normalize_speaker_context_id(client.speaker_context_id)
-        if started_context:
-            started["speaker_context_id"] = started_context
-        await emit(started)
+        await emit({"type": "started"})
 
         while True:
             if provider_failed:
@@ -191,26 +230,21 @@ async def run_voice_notes_asr_relay(
                 await emit_stopped()
                 break
 
-    except TencentAsrHandshakeError as exc:
-        session_ok = False
-        voice_id = client.voice_id if client is not None else ""
-        logger.warning(
-            "[VoiceNotesASR] %s",
-            format_tencent_asr_v2_log(
-                exc.classified,
-                voice_id=voice_id,
-                phase="handshake",
-            ),
-        )
-        await emit(browser_error_payload(exc.classified))
     except RuntimeError as exc:
         session_ok = False
         logger.warning("[VoiceNotesASR] Start failed: %s", exc)
-        await emit({"type": "error", "code": "asr_config", "message": ASR_CONFIG_USER_MESSAGE})
+        if voice_notes_dashscope_config_error(exc):
+            await emit({"type": "error", "code": "asr_config", "message": ASR_CONFIG_USER_MESSAGE})
+        else:
+            await emit({"type": "error", "code": "upstream", "message": ASR_UPSTREAM_USER_MESSAGE})
+    except (InvalidHandshake, OSError, TimeoutError) as exc:
+        session_ok = False
+        logger.warning("[VoiceNotesASR] Upstream connect failed: %s", exc)
+        await emit({"type": "error", "code": "upstream", "message": ASR_UPSTREAM_USER_MESSAGE})
     except LLM_PIPELINE_ERRORS as exc:
         session_ok = False
         logger.warning("[VoiceNotesASR] Relay failed: %s", exc)
-        await emit({"type": "error", "code": "relay", "message": "Speech relay error"})
+        await emit({"type": "error", "code": "relay", "message": ASR_RELAY_USER_MESSAGE})
     finally:
         if client is not None:
             try:

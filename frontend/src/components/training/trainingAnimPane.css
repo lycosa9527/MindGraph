@@ -240,6 +240,30 @@
   margin: 0;
   accent-color: #1c1917;
 }
+.anim-column__advance {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.2rem;
+  padding: 0.15rem;
+  border: 1px solid #e7e5e4;
+  border-radius: 8px;
+  background: #fafaf9;
+}
+.anim-column__advance button {
+  height: 1.7rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #57534e;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.anim-column__advance button.is-on {
+  background: #fff;
+  color: #1c1917;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.08);
+}
 @media (max-width: 768px) {
   .anim-column {
     width: 100%;

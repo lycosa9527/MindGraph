@@ -14,6 +14,11 @@ import {
   interactCanvasEditing,
   interactEditStepIndex,
 } from '@/composables/training/trainingInteractCanvas'
+import {
+  interactRehearsal,
+  isInteractTryQuery,
+  submitInteractRehearsal,
+} from '@/composables/training/trainingInteractRehearsal'
 import { useAuthStore } from '@/stores/auth'
 import { useTrainingStore } from '@/stores/training'
 import { isTrainingBuilderPath, shouldSkipTrainingFollow } from '@/utils/trainingClient'
@@ -38,6 +43,15 @@ function isHost(): boolean {
   return mine > 0 && host === mine
 }
 
+/** Builder try-out: the URL stays the signal after the canvas saves itself and reloads. */
+function trying(): boolean {
+  if (isInteractTryQuery(route.query)) {
+    interactRehearsal.value = true
+    return true
+  }
+  return interactRehearsal.value
+}
+
 async function handIn(exitAfter: boolean): Promise<boolean> {
   const spec = readSpec()
   if (!spec) {
@@ -60,12 +74,26 @@ async function leaveCanvas(): Promise<void> {
 }
 
 async function saveAndExit(): Promise<void> {
+  if (trying()) {
+    const spec = readSpec()
+    if (!spec) {
+      notify.errorKey('training.builder.interactDiagramFailed')
+      return
+    }
+    try {
+      submitInteractRehearsal(spec)
+    } catch {
+      notify.errorKey('training.builder.interactDiagramFailed')
+    }
+    return
+  }
   const saved = await handIn(false)
   if (!saved) return
   await leaveCanvas()
 }
 
 async function followClass(): Promise<void> {
+  if (trying()) return
   const snap = training.snapshot
   if (snap.state !== 'live' && snap.state !== 'paused') return
   if (!auth.user?.id || isHost()) return
@@ -139,7 +167,7 @@ watch(
 .interact-exit {
   position: fixed;
   right: max(1rem, env(safe-area-inset-right, 0px));
-  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
   z-index: 50;
   min-height: 36px;
   padding: 0 1rem;

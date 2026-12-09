@@ -11,6 +11,8 @@ import { apiRequest, apiUpload, parseApiErrorDetail } from '@/utils/apiClient'
 import { TRAINING_RAIL_PAGE_SIZE, emptyTrainingSnapshot } from '@/utils/trainingClient'
 
 const API = '/api/training'
+/** Browsers cap keepalive request bodies at 64 KiB in total. */
+const KEEPALIVE_BODY_LIMIT = 60_000
 
 async function readJson<T>(res: Response): Promise<T> {
   return (await res.json()) as T
@@ -219,9 +221,27 @@ export async function saveTrainingCourseMenu(courseId: string, label: string): P
   return body.label || ''
 }
 
-export async function fetchTrainingCourse(courseId: string): Promise<TrainingCourse> {
-  const res = await apiRequest(`${API}/courses/${encodeURIComponent(courseId)}`)
+/** The draft for the builder; `published` is the copy a class plays. */
+export async function fetchTrainingCourse(
+  courseId: string,
+  view: 'draft' | 'published' = 'draft'
+): Promise<TrainingCourse> {
+  const query = view === 'published' ? '?view=published' : ''
+  const res = await apiRequest(`${API}/courses/${encodeURIComponent(courseId)}${query}`)
+  if (res.status === 409) throw new TrainingApiError(409, 'unpublished', 'course')
   if (!res.ok) throw new Error('course')
+  return readJson(res)
+}
+
+/** Freeze the saved draft as the slides classes and learners play. */
+export async function publishTrainingCourse(courseId: string): Promise<TrainingCourse> {
+  const res = await apiRequest(`${API}/courses/${encodeURIComponent(courseId)}/publish`, {
+    method: 'POST',
+  })
+  if (!res.ok) {
+    const payload: unknown = await res.json().catch(() => null)
+    throw new Error(parseApiErrorDetail(payload, 'publish'))
+  }
   return readJson(res)
 }
 
@@ -235,20 +255,47 @@ export async function createTrainingCourse(title?: string): Promise<TrainingCour
   return readJson(res)
 }
 
+function downloadName(header: string | null, fallback: string): string {
+  if (!header) return fallback
+  const starred = /filename\*=UTF-8''([^;]+)/i.exec(header)
+  if (starred?.[1]) return decodeURIComponent(starred[1].trim())
+  const plain = /filename="([^"]+)"/.exec(header)
+  if (plain?.[1]) return plain[1]
+  return fallback
+}
+
+export async function downloadTrainingScorm(courseId: string, fallbackName: string): Promise<void> {
+  const res = await apiRequest(`${API}/courses/${encodeURIComponent(courseId)}/scorm`)
+  if (res.status === 409) throw new Error('unpublished')
+  if (!res.ok) throw new Error('scorm')
+  const blob = await res.blob()
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = downloadName(res.headers.get('Content-Disposition'), fallbackName)
+  link.click()
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
 export async function saveTrainingCourse(
   courseId: string,
   body: {
     title?: unknown
     description?: unknown
-    status?: string
     steps?: TrainingCourseStep[]
-  }
+    draft_version?: number
+  },
+  options: { keepalive?: boolean } = {}
 ): Promise<TrainingCourse> {
+  const json = JSON.stringify(body)
   const res = await apiRequest(`${API}/courses/${encodeURIComponent(courseId)}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
+    body: json,
+    keepalive:
+      options.keepalive === true && new TextEncoder().encode(json).length < KEEPALIVE_BODY_LIMIT,
   })
+  if (res.status === 409) throw new TrainingApiError(409, 'draft_conflict', 'draft_conflict')
   if (!res.ok) {
     const payload: unknown = await res.json().catch(() => null)
     throw new Error(parseApiErrorDetail(payload, 'save'))

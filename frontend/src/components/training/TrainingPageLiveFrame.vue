@@ -10,6 +10,7 @@ import { ElButton } from 'element-plus'
 import { PanelLeftOpen } from '@lucide/vue'
 
 import AppSidebar from '@/components/sidebar/AppSidebar.vue'
+import TrainingAnimTargetMenu from '@/components/training/TrainingAnimTargetMenu.vue'
 import TrainingCanvasPreview from '@/components/training/TrainingCanvasPreview.vue'
 import TrainingCanvasVoiceBadge from '@/components/training/TrainingCanvasVoiceBadge.vue'
 import TrainingDiagramBoxChrome from '@/components/training/TrainingDiagramBoxChrome.vue'
@@ -18,6 +19,7 @@ import { eventBus } from '@/composables/core/useEventBus'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { builderDiagramSession } from '@/composables/training/builderDiagramBridge'
 import { builderSlideSidebarClosed } from '@/composables/training/builderSlideChrome'
+import { diagramFrameSelected } from '@/composables/training/diagramBoxPick'
 import { diagramFrameReady } from '@/composables/training/diagramFramePlacement'
 import {
   type TrainingDeckTarget,
@@ -26,6 +28,7 @@ import {
   provideTrainingDeckNav,
   pushTrainingDeckSink,
 } from '@/composables/training/trainingDeckNav'
+import { stepUsesFullCanvas } from '@/composables/training/trainingFullCanvas'
 import {
   TRAINING_DIALOG_HOST,
   provideTrainingInlineHost,
@@ -76,6 +79,7 @@ const props = withDefaults(
 
 const regionStyle = computed(() => boxStyle(diagramBox(props.step)))
 const showsDiagram = computed(() => layoutShowsDiagram(props.step?.layout))
+const fullCanvas = computed(() => stepUsesFullCanvas(props.step))
 
 const SLIDE_SELECTION_KEEP = [
   '.vue-flow__node',
@@ -104,10 +108,11 @@ function onSlideEmptyClick(event: MouseEvent): void {
   const target = event.target
   if (!(target instanceof Element) || target.closest(SLIDE_SELECTION_KEEP)) return
   const session = builderDiagramSession.value
-  if (!session) return
   if (!target.closest('.vue-flow')) eventBus.emit('canvas:pane_clicked', {})
-  if (session.selectedNodes.length === 0 && !session.selectedConnectionId) return
-  session.clearSelection()
+  if (session && (session.selectedNodes.length > 0 || session.selectedConnectionId)) {
+    session.clearSelection()
+  }
+  if (!fullCanvas.value) diagramFrameSelected.value = true
 }
 const pageBackground = computed(() => slideBackgroundStyle(props.step))
 const mainEl = ref<HTMLElement | null>(null)
@@ -115,7 +120,13 @@ const mainEl = ref<HTMLElement | null>(null)
 const shouldPlayAudio = computed(() =>
   props.playAudio === null ? !props.authoring : props.playAudio
 )
+const emit = defineEmits<{ voice: [playing: boolean] }>()
 const voicePlaying = ref(false)
+
+function onSlideVoice(playing: boolean): void {
+  voicePlaying.value = playing
+  emit('voice', playing)
+}
 const audioRef = useTemplateRef<{ toggleVoice: () => Promise<void> }>('audioRef')
 
 const builder = useTrainingBuilderStore()
@@ -207,6 +218,7 @@ function openPage(pageKey: TrainingPageKey, diagramType?: string | null): void {
 }
 
 function backFromCanvas(): void {
+  if (fullCanvas.value) return
   const back = entry.value === 'canvas' ? 'mindgraph' : entry.value
   openPage(back, null)
 }
@@ -249,6 +261,7 @@ onUnmounted(() => {
   >
     <div class="live-shell">
       <AppSidebar
+        v-show="!fullCanvas"
         class="live-shell__side"
         :collapsed="sidebarClosed"
         @toggle-collapsed="toggleSlideSidebar"
@@ -267,7 +280,7 @@ onUnmounted(() => {
           @toggle="onVoiceToggle"
         />
         <ElButton
-          v-if="sidebarClosed"
+          v-if="sidebarClosed && !fullCanvas"
           text
           circle
           class="live-shell__expand"
@@ -276,24 +289,32 @@ onUnmounted(() => {
           @click="sidebarClosed = false"
         >
           <PanelLeftOpen
-            class="h-[18px] w-[18px]"
+            class="h-4.5 w-4.5"
             aria-hidden="true"
           />
         </ElButton>
         <div
-          v-if="isCanvas && showsDiagram"
+          v-if="isCanvas && (showsDiagram || fullCanvas)"
           class="live-frame__region"
-          :style="regionStyle"
+          :class="{ 'live-frame__region--full': fullCanvas }"
+          :style="fullCanvas ? undefined : regionStyle"
         >
           <TrainingCanvasPreview
             :diagram-type="shownDiagram"
             :interactive="interactive"
             :publish-bridge="authoring"
-            :follow-walk="!authoring"
+            :full-canvas="fullCanvas"
             :step="step"
           />
           <TrainingDiagramBoxChrome
-            v-if="authoring && interactive && step && diagramFrameReady && !builder.previewing"
+            v-if="
+              !fullCanvas &&
+              authoring &&
+              interactive &&
+              step &&
+              diagramFrameReady &&
+              !builder.previewing
+            "
             :step="step"
             :host="mainEl"
           />
@@ -313,13 +334,17 @@ onUnmounted(() => {
         </div>
       </div>
     </div>
+    <TrainingAnimTargetMenu
+      v-if="authoring && !builder.previewing"
+      :root="frameEl"
+    />
     <TrainingSlideAudio
       v-if="step && (shouldPlayAudio || showVoiceBadge)"
       ref="audioRef"
       :step="step"
       :autoplay="shouldPlayAudio"
       :voice-autoplay="voiceAutoplay"
-      @playing="voicePlaying = $event"
+      @playing="onSlideVoice"
     />
   </div>
 </template>
@@ -355,6 +380,9 @@ onUnmounted(() => {
 }
 .live-frame__region {
   position: absolute;
+}
+.live-frame__region--full {
+  inset: 0;
 }
 .live-shell__expand {
   position: absolute;

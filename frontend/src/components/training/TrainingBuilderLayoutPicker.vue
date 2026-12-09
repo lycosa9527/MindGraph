@@ -1,12 +1,13 @@
 <script setup lang="ts">
 /**
- * 版式 gallery: each card is a tiny page showing where the title boxes and the diagram sit.
+ * 版式 gallery, as PowerPoint's Home > Layout: each card is a tiny page showing where
+ * the title boxes and the diagram sit. The button names the slide's current layout.
  */
 import { computed, ref } from 'vue'
 
-import { ElButton, ElPopover } from 'element-plus'
+import { ElPopover } from 'element-plus'
 
-import { LayoutTemplate } from '@lucide/vue'
+import { ChevronDown, LayoutTemplate } from '@lucide/vue'
 
 import { useLanguage } from '@/composables'
 import { applySlideLayout } from '@/composables/training/trainingSlideLayout'
@@ -24,6 +25,11 @@ const emit = defineEmits<{
 const { t } = useLanguage()
 const open = ref(false)
 const current = computed<TrainingSlideLayout>(() => props.step.layout || 'diagram')
+const currentLabelKey = computed(
+  () =>
+    TRAINING_SLIDE_LAYOUTS.find((row) => row.id === current.value)?.labelKey ??
+    'training.builder.layout'
+)
 
 function slotStyle(slot: { x: number; y: number; w: number; h: number }): Record<string, string> {
   return {
@@ -50,18 +56,27 @@ function pick(id: TrainingSlideLayout): void {
     popper-class="training-stone-popper training-stone-popper--roomy"
   >
     <template #reference>
-      <ElButton
-        size="small"
-        class="admin-swiss-btn"
+      <button
+        type="button"
+        class="layout-pick__trigger"
+        :class="{ 'is-open': open }"
+        :title="t('training.builder.layoutHint')"
         :aria-label="t('training.builder.layout')"
         :aria-expanded="open"
+        aria-haspopup="listbox"
       >
         <LayoutTemplate
           :size="15"
           aria-hidden="true"
         />
-        <I18nText k="training.builder.layout" />
-      </ElButton>
+        <I18nText :k="currentLabelKey" />
+        <ChevronDown
+          class="layout-pick__chevron"
+          :class="{ 'is-open': open }"
+          :size="12"
+          aria-hidden="true"
+        />
+      </button>
     </template>
     <p class="layout-pick__title">
       <I18nText k="training.builder.layoutHint" />
@@ -103,8 +118,43 @@ function pick(id: TrainingSlideLayout): void {
   </ElPopover>
 </template>
 
-<style scoped src="@/styles/admin-swiss-controls.css"></style>
 <style scoped>
+.layout-pick__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 3px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #4b5563;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.layout-pick__trigger:hover,
+.layout-pick__trigger.is-open {
+  background: #e5e7eb;
+  color: #1f2937;
+}
+.layout-pick__chevron {
+  flex-shrink: 0;
+  transition: transform 0.12s ease;
+}
+.layout-pick__chevron.is-open {
+  transform: rotate(180deg);
+}
+:global(.dark) .layout-pick__trigger {
+  color: #d1d5db;
+}
+:global(.dark) .layout-pick__trigger:hover,
+:global(.dark) .layout-pick__trigger.is-open {
+  background: #374151;
+  color: #f9fafb;
+}
 .layout-pick__title {
   margin: 0 0 0.5rem;
   color: #78716c;

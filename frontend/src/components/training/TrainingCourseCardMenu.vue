@@ -8,6 +8,7 @@ import { Edit3, MoreHorizontal, Trash2 } from '@lucide/vue'
 import { useLanguage, useNotifications } from '@/composables'
 import { swissGlassConfirm } from '@/composables/common/useSwissGlassConfirm'
 import { promptSwissGlassName } from '@/composables/sidebar/promptSwissGlassName'
+import { courseDeleteFailureKey } from '@/composables/training/trainingCourseDelete'
 import { titleAfterRename } from '@/composables/training/trainingCourseTitle'
 import { useAuthStore } from '@/stores/auth'
 import type { TrainingCourse } from '@/types/training'
@@ -26,19 +27,6 @@ const { t } = useLanguage()
 const notify = useNotifications()
 const authStore = useAuthStore()
 const busy = ref(false)
-
-const DELETE_DENIED: Record<string, 'training.course.systemLocked' | 'training.course.ownerOnly'> =
-  {
-    'System courses cannot be deleted': 'training.course.systemLocked',
-    'Only a superadmin may delete this course': 'training.course.ownerOnly',
-  }
-
-function deleteFailureKey(
-  error: unknown
-): 'training.course.systemLocked' | 'training.course.ownerOnly' | 'training.course.deleteFailed' {
-  const message = error instanceof Error ? error.message : ''
-  return DELETE_DENIED[message] ?? 'training.course.deleteFailed'
-}
 
 async function renameCourse(): Promise<void> {
   const course = props.course
@@ -84,7 +72,7 @@ async function removeCourse(): Promise<void> {
     notify.successKey('training.course.deleted')
     emit('deleted', course.id)
   } catch (error: unknown) {
-    notify.errorKey(deleteFailureKey(error))
+    notify.errorKey(courseDeleteFailureKey(error))
   } finally {
     busy.value = false
   }

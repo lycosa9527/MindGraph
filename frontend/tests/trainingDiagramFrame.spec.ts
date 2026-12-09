@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import { resizeDiagramBox } from '@/composables/training/useDiagramBoxPointer'
 import {
   diagramBoxFromContent,
   diagramFramesNear,
@@ -63,5 +64,11 @@ describe('diagram frame', () => {
   it('scales the diagram to fill a resized frame', () => {
     const zoom = zoomFillingBox({ x: 0, y: 0, width: 200, height: 100 }, 416, 216, 8)
     expect(zoom).toBe(2)
+  })
+
+  it('keeps the diagram center when Ctrl resizes the frame', () => {
+    const box = { x: 40, y: 50, w: 40, h: 20 }
+    expect(resizeDiagramBox(box, 40, 20, false)).toEqual({ x: 60, y: 60, w: 80, h: 40 })
+    expect(resizeDiagramBox(box, 40, 20, true)).toEqual({ x: 40, y: 50, w: 80, h: 40 })
   })
 })

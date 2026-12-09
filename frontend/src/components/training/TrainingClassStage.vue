@@ -11,11 +11,6 @@ import TrainingStepMarks from '@/components/training/TrainingStepMarks.vue'
 import TrainingVodPlayer from '@/components/training/TrainingVodPlayer.vue'
 import { followerClassSlide } from '@/composables/training/applyTrainingSnapshot'
 import { courseAssetUrl } from '@/composables/training/coursePackCache'
-import {
-  nodeVodId,
-  overlaysForReadNode,
-  readFocusNodeId,
-} from '@/composables/training/trainingInteract'
 import { interactCanvasEditing } from '@/composables/training/trainingInteractCanvas'
 import { slideBackgroundStyle } from '@/config/trainingSlideBackground'
 import { useAuthStore } from '@/stores/auth'
@@ -36,11 +31,7 @@ const media = computed(
   () =>
     Boolean(step.value?.asset_url) && (step.value?.type === 'slide' || step.value?.type === 'video')
 )
-const focusNodeId = computed(() => (step.value ? readFocusNodeId(step.value) : null))
-const marks = computed(() =>
-  step.value ? overlaysForReadNode(step.value.overlays || [], focusNodeId.value) : []
-)
-const nodeVod = computed(() => (step.value ? nodeVodId(step.value, focusNodeId.value) : null))
+const marks = computed(() => step.value?.overlays || [])
 const plainSlide = computed(() => step.value?.type === 'page' && !step.value.page_key)
 const blankStyle = computed(() => slideBackgroundStyle(step.value))
 </script>
@@ -80,9 +71,9 @@ const blankStyle = computed(() => slideBackgroundStyle(step.value))
         remote-roles
       />
       <TrainingVodPlayer
-        v-if="nodeVod || step.vod_media_id"
+        v-if="step.vod_media_id"
         class="class-stage__vod"
-        :media-id="nodeVod || step.vod_media_id || ''"
+        :media-id="step.vod_media_id"
         :autoplay="Boolean(step.vod_autoplay)"
         :width="step.vod_width"
         :height="step.vod_height"

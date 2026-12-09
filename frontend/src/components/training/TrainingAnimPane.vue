@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { computed, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, shallowRef, useTemplateRef } from 'vue'
 
 import { ChevronDown, ChevronUp, Play, Trash2, X } from '@lucide/vue'
 
 import TrainingAnimGlyph from '@/components/training/TrainingAnimGlyph.vue'
 import TrainingStoneSelect from '@/components/training/TrainingStoneSelect.vue'
 import { useLanguage } from '@/composables/core/useLanguage'
-import { ensureOverlayId } from '@/composables/training/trainingBuilderSteps'
+import { voiceSyncSet } from '@/config/trainingAnimSync'
 import {
   type TrainingDiagramReveal,
   diagramRevealOptions,
@@ -18,8 +18,11 @@ import {
   TRAINING_ANIM_EFFECTS,
   TRAINING_ANIM_STARTS,
   TRAINING_NODE_ANIM_EFFECTS,
+  type TrainingAnimAdvance,
   type TrainingAnimNode,
+  VOICE_ANIM_ID,
   WHOLE_DIAGRAM_ANIM_ID,
+  animAdvance,
   animColumnRows,
   animEffectLabelKey,
   animRoster,
@@ -74,6 +77,7 @@ const emit = defineEmits<{
   place: [value: { id: string; index: number }]
   reveal: [value: { reveal: TrainingDiagramReveal; pace: number }]
   preview: []
+  advance: [value: TrainingAnimAdvance]
 }>()
 
 const GRAB_PX = 4
@@ -119,9 +123,32 @@ const wholeSelected = computed(() => props.selectedId === WHOLE_DIAGRAM_ANIM_ID)
 const wholeVisible = computed(
   () => isDiagram.value && (wholeSelected.value || Boolean(reveal.value.mode))
 )
+const advanceMode = computed(() => animAdvance(props.step))
+const voiceOn = computed(() => voiceSyncSet(props.step))
+const voiceSelected = computed(() => props.selectedId === VOICE_ANIM_ID)
 const column = computed(() => {
   const picked = animColumnRows(listed.value, props.selectedId)
-  if (!wholeVisible.value) return picked
+  const shifted = picked.map((row) =>
+    row.number
+      ? { ...row, slot: row.number - 1, number: row.number + (voiceOn.value ? 1 : 0) }
+      : { ...row, slot: undefined }
+  )
+  const voice = voiceOn.value
+    ? [
+        {
+          id: VOICE_ANIM_ID,
+          labelKey: 'training.builder.glassVoiceover',
+          detail: clipLine(props.step.voice_line),
+          glyph: 'voice' as const,
+          anim: null,
+          number: 1,
+          voice: true,
+          slot: undefined,
+        },
+      ]
+    : []
+  const rows = [...voice, ...shifted]
+  if (!wholeVisible.value) return rows
   return [
     {
       id: WHOLE_DIAGRAM_ANIM_ID,
@@ -130,8 +157,10 @@ const column = computed(() => {
       glyph: 'diagram' as const,
       anim: null,
       number: 0,
+      voice: false,
+      slot: undefined,
     },
-    ...picked,
+    ...rows,
   ]
 })
 const selected = computed(() => rows.value.find((row) => row.id === props.selectedId) || null)
@@ -166,14 +195,17 @@ const selectedNodeId = computed(() => (props.selectedId ? nodeIdOfAnimKey(props.
 const selectedIsCard = computed(() =>
   Boolean(selectedNodeId.value && galleryCardType(selectedNodeId.value))
 )
+const selectedIsChrome = computed(() => Boolean(props.selectedId?.startsWith('chrome:')))
 const selectedIsNode = computed(() => Boolean(selectedNodeId.value))
 const effectChoices = computed<readonly TrainingAnimEffect[]>(() => {
-  if (selectedIsCard.value) return CARD_EFFECTS
+  if (selectedIsCard.value || selectedIsChrome.value) return CARD_EFFECTS
   return selectedIsNode.value ? TRAINING_NODE_ANIM_EFFECTS : TRAINING_ANIM_EFFECTS
 })
 const effectSelect = computed(() =>
   effectChoices.value.map((item) => {
-    const labelKey = (selectedIsCard.value && CARD_EFFECT_LABEL[item]) || animEffectLabelKey(item)
+    const labelKey =
+      ((selectedIsCard.value || selectedIsChrome.value) && CARD_EFFECT_LABEL[item]) ||
+      animEffectLabelKey(item)
     return {
       value: item,
       label: t(labelKey),
@@ -184,7 +216,7 @@ const effectSelect = computed(() =>
 )
 const start = computed(() => animStart(selected.value?.anim))
 const startSelect = computed(() =>
-  TRAINING_ANIM_STARTS.filter((item) => !selectedIsNode.value || item !== 'click').map((item) => ({
+  TRAINING_ANIM_STARTS.map((item) => ({
     value: item,
     label: t(animStartLabelKey(item)),
     labelKey: animStartLabelKey(item),
@@ -192,14 +224,6 @@ const startSelect = computed(() =>
 )
 const speedSelect = computed(() =>
   speedChoices.value.map((ms) => ({ value: String(ms), label: seconds(ms) }))
-)
-
-watch(
-  () => props.step.overlays,
-  (overlays) => {
-    for (const overlay of overlays || []) ensureOverlayId(overlay)
-  },
-  { immediate: true }
 )
 
 function assign(next: TrainingOverlayAnim | null): void {
@@ -259,14 +283,23 @@ function onPace(value: string): void {
   if (reveal.value.mode) setReveal(reveal.value.mode, Number(value))
 }
 
+function clipLine(value: string | null | undefined): string {
+  return (value || '').replace(/\s+/g, ' ').trim().slice(0, 16)
+}
+
+function setAdvance(next: TrainingAnimAdvance): void {
+  if (next !== advanceMode.value) emit('advance', next)
+}
+
 function effectLabel(row: { id: string; anim: TrainingOverlayAnim | null }): string {
+  if (row.id === VOICE_ANIM_ID) return 'training.builder.voiceSyncShort'
   if (row.id === WHOLE_DIAGRAM_ANIM_ID) {
     const option = revealOptions.value.find((item) => item.value === reveal.value.mode)
     return option?.labelKey || 'training.builder.animNone'
   }
   const effect = row.anim?.effect || 'none'
   const nodeId = nodeIdOfAnimKey(row.id)
-  if (nodeId && galleryCardType(nodeId)) {
+  if ((nodeId && galleryCardType(nodeId)) || row.id.startsWith('chrome:')) {
     return CARD_EFFECT_LABEL[effect] || animEffectLabelKey(effect)
   }
   return animEffectLabelKey(effect)
@@ -289,8 +322,11 @@ function dropIndexAt(clientY: number): number {
   return nodes.length
 }
 
-function onGrab(row: { id: string; anim: TrainingOverlayAnim | null }, event: PointerEvent): void {
-  if (!row.anim || !row.id || event.button !== 0) return
+function onGrab(
+  row: { id: string; anim: TrainingOverlayAnim | null; voice?: boolean },
+  event: PointerEvent
+): void {
+  if (row.voice || !row.anim || !row.id || event.button !== 0) return
   swallowClick = false
   dragId.value = row.id
   dropAt.value = -1
@@ -323,7 +359,12 @@ function onGrabEnd(event: PointerEvent): void {
   emit('place', { id, index })
 }
 
-function canRemove(row: { id: string; anim: TrainingOverlayAnim | null }): boolean {
+function canRemove(row: {
+  id: string
+  anim: TrainingOverlayAnim | null
+  voice?: boolean
+}): boolean {
+  if (row.voice) return false
   if (row.anim) return true
   return row.id === WHOLE_DIAGRAM_ANIM_ID && Boolean(reveal.value.mode)
 }
@@ -374,7 +415,18 @@ function onRowClick(id: string): void {
       </button>
     </header>
     <div
-      v-if="wholeSelected && isDiagram"
+      v-if="voiceSelected"
+      class="anim-column__settings"
+    >
+      <p class="anim-column__hint">
+        <I18nText
+          primary-only
+          k="training.builder.animVoiceHint"
+        />
+      </p>
+    </div>
+    <div
+      v-else-if="wholeSelected && isDiagram"
       class="anim-column__settings anim-column__settings--diagram"
     >
       <label class="anim-column__field">
@@ -490,11 +542,14 @@ function onRowClick(id: string): void {
           'is-on': row.id === selectedId,
           'is-sortable': Boolean(row.anim),
           'is-drag': dragId === row.id && dragging,
-          'is-before': dragging && row.number > 0 && dropAt === row.number - 1,
+          'is-before': dragging && row.slot != null && dropAt === row.slot,
           'is-after':
-            dragging && row.number > 0 && dropAt === animatedCount && row.number === animatedCount,
+            dragging &&
+            row.slot != null &&
+            dropAt === animatedCount &&
+            row.slot === animatedCount - 1,
         }"
-        :data-order="row.number ? row.number - 1 : undefined"
+        :data-order="row.slot"
         role="option"
         :aria-selected="row.id === selectedId"
         @pointerdown="onGrab(row, $event)"
@@ -614,6 +669,32 @@ function onRowClick(id: string): void {
           k="training.builder.animAuto"
         />
       </label>
+      <div
+        class="anim-column__advance"
+        role="group"
+        :aria-label="t('training.builder.animAdvanceAuto')"
+      >
+        <button
+          type="button"
+          :class="{ 'is-on': advanceMode === 'auto' }"
+          @click="setAdvance('auto')"
+        >
+          <I18nText
+            primary-only
+            k="training.builder.animAdvanceAuto"
+          />
+        </button>
+        <button
+          type="button"
+          :class="{ 'is-on': advanceMode === 'click' }"
+          @click="setAdvance('click')"
+        >
+          <I18nText
+            primary-only
+            k="training.builder.animAdvanceClick"
+          />
+        </button>
+      </div>
     </footer>
   </aside>
 </template>

@@ -94,21 +94,27 @@ export function alignMarks(overlays: TrainingStepOverlay[], how: MarkAlign): voi
   }
 }
 
-/** Spreads three or more objects so their centres are evenly spaced. */
+/** Spreads three or more objects with equal gaps between them; the outer two stay put. */
 export function distributeMarks(overlays: TrainingStepOverlay[], how: MarkDistribute): void {
   const rows = overlays.filter(canArrangeOverlay)
   if (rows.length < 3) return
-  const center = how === 'horizontal' ? centerX : centerY
+  const across = how === 'horizontal'
+  const lo = (box: MarkBounds): number => (across ? box.left : box.top)
+  const hi = (box: MarkBounds): number => (across ? box.right : box.bottom)
   const sorted = rows
-    .map((overlay) => ({ overlay, at: center(markBounds(overlay)) }))
-    .sort((a, b) => a.at - b.at)
-  const first = sorted[0].at
-  const gap = (sorted[sorted.length - 1].at - first) / (sorted.length - 1)
-  sorted.forEach((row, index) => {
-    const delta = first + gap * index - row.at
-    if (how === 'horizontal') nudgeOverlay(row.overlay, delta, 0)
+    .map((overlay) => ({ overlay, box: markBounds(overlay) }))
+    .sort((a, b) => lo(a.box) - lo(b.box))
+  const start = lo(sorted[0].box)
+  const end = hi(sorted[sorted.length - 1].box)
+  const filled = sorted.reduce((sum, row) => sum + hi(row.box) - lo(row.box), 0)
+  const gap = (end - start - filled) / (sorted.length - 1)
+  let cursor = start
+  for (const row of sorted) {
+    const delta = cursor - lo(row.box)
+    if (across) nudgeOverlay(row.overlay, delta, 0)
     else nudgeOverlay(row.overlay, 0, delta)
-  })
+    cursor += hi(row.box) - lo(row.box) + gap
+  }
 }
 
 /** Later objects draw on top, so layer order is the order of `step.overlays`. */
@@ -148,6 +154,14 @@ export function groupMarks(overlays: TrainingStepOverlay[]): boolean {
   const id = newMarkGroupId()
   for (const overlay of rows) overlay.group = id
   return true
+}
+
+/** A group left with one object after a delete is no group at all. */
+export function dropLoneGroups(step: TrainingCourseStep): void {
+  const rows = step.overlays || []
+  const count = new Map<string, number>()
+  for (const row of rows) if (row.group) count.set(row.group, (count.get(row.group) ?? 0) + 1)
+  for (const row of rows) if (row.group && (count.get(row.group) ?? 0) < 2) delete row.group
 }
 
 export function ungroupMarks(overlays: TrainingStepOverlay[]): boolean {

@@ -21,7 +21,7 @@ import { useTrainingHeartbeat } from '@/composables/training/useTrainingHeartbea
 import { useAuthStore } from '@/stores/auth'
 import { useTrainingStore } from '@/stores/training'
 import type { TrainingCourse } from '@/types/training'
-import { fetchTrainingCourse } from '@/utils/trainingApi'
+import { TrainingApiError, fetchTrainingCourse } from '@/utils/trainingApi'
 
 const notify = useNotifications()
 const authStore = useAuthStore()
@@ -45,22 +45,42 @@ const roomArmed = computed(() => canControl.value && isTrainingRoomArmed(trainin
 
 useTrainingHeartbeat(() => Boolean(canControl.value && authStore.isPlatformLevel))
 
-async function applyCourse(course: TrainingCourse): Promise<void> {
-  if (training.selectedOrgId == null) {
-    try {
-      const full = await fetchTrainingCourse(course.id)
-      if (!full.steps?.length) {
-        notify.warningKey('training.builder.previewEmpty')
-        return
-      }
-      preview.value = full
-      previewIndex.value = 0
-    } catch {
+/** The card can be older than a publish from another tab, so the server decides. */
+async function loadPublished(course: TrainingCourse): Promise<TrainingCourse | null> {
+  try {
+    const full = await fetchTrainingCourse(course.id, 'published')
+    training.courses = training.courses.map((row) =>
+      row.id === course.id ? { ...row, published_at: full.published_at } : row
+    )
+    return full
+  } catch (error) {
+    if (error instanceof TrainingApiError && error.code === 'unpublished') {
+      notify.warningKey('training.courseNotPublished')
+    } else {
       notify.errorKey('training.builder.previewLoadFailed')
     }
+    return null
+  }
+}
+
+async function applyCourse(course: TrainingCourse): Promise<void> {
+  const previewing = training.selectedOrgId == null
+  if (!previewing && course.published_at) {
+    requestTrainingPlay(course.id)
     return
   }
-  requestTrainingPlay(course.id)
+  const full = await loadPublished(course)
+  if (!full) return
+  if (!previewing) {
+    requestTrainingPlay(course.id)
+    return
+  }
+  if (!full.steps?.length) {
+    notify.warningKey('training.builder.previewEmpty')
+    return
+  }
+  preview.value = full
+  previewIndex.value = 0
 }
 
 function onSelectOrg(orgId: number | null): void {

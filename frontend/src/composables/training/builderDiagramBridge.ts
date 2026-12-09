@@ -1,7 +1,7 @@
 /**
  * The course-builder canvas owns its diagram session. The ribbon reads nodes from here.
  */
-import { shallowRef } from 'vue'
+import { ref, shallowRef } from 'vue'
 
 import { movedIndex } from '@/composables/training/trainingBuilderSteps'
 import type { DiagramSession } from '@/stores/diagram'
@@ -17,24 +17,21 @@ export const builderDiagramNodes = shallowRef<BuilderDiagramNode[]>([])
 export const builderDiagramSession = shallowRef<DiagramSession | null>(null)
 const builderDiagramStepId = shallowRef('')
 const builderDiagramStepPos = shallowRef<number | null>(null)
+export const builderDiagramSpecEpoch = ref(0)
+
+export function bumpBuilderDiagramSpecEpoch(): void {
+  builderDiagramSpecEpoch.value += 1
+}
 
 export function trainingStepKey(step: BuilderBoundStep | null | undefined): string {
   if (!step) return ''
   return step.id || `pos-${step.position}`
 }
 
-function dropSessionFrames(session: DiagramSession | null): void {
-  if (!session) return
-  pendingFrames.delete(session)
-  clearFrameTimers(session)
-}
-
 export function bindBuilderDiagramSession(
   session: DiagramSession | null,
   step: BuilderBoundStep | null | undefined
 ): void {
-  const previous = builderDiagramSession.value
-  if (previous && previous !== session) dropSessionFrames(previous)
   builderDiagramSession.value = session
   builderDiagramStepId.value = session && step?.id ? step.id : ''
   builderDiagramStepPos.value = session && step ? step.position : null
@@ -42,7 +39,6 @@ export function bindBuilderDiagramSession(
 }
 
 export function clearBuilderDiagramBinding(): void {
-  dropSessionFrames(builderDiagramSession.value)
   bindBuilderDiagramSession(null, null)
 }
 
@@ -103,108 +99,4 @@ export function sameBoundStep(
   if (!left || !right) return false
   if (left.id && right.id) return left.id === right.id
   return left.position === right.position
-}
-
-const CAROUSEL_MAX_ZOOM = 2.2
-const CAROUSEL_DURATION_MS = 1000
-const frameTargets = new Set<DiagramSession>()
-const frameTimers = new Map<DiagramSession, number[]>()
-
-interface FrameRequest {
-  nodeId: string
-  occludeRightPx: number
-}
-
-const pendingFrames = new Map<DiagramSession, FrameRequest>()
-let frameFlushQueued = false
-
-function readInteractDockWidth(): number {
-  const dock = document.querySelector('.interact-dock')
-  if (!(dock instanceof HTMLElement)) return 0
-  return Math.round(dock.getBoundingClientRect().width)
-}
-
-/** Preview canvases listen here so an order-list click frames the visible diagram. */
-export function registerBuilderFrameTarget(session: DiagramSession): () => void {
-  frameTargets.add(session)
-  return () => {
-    frameTargets.delete(session)
-    const pending = frameTimers.get(session) ?? []
-    pending.forEach((timer) => window.clearTimeout(timer))
-    frameTimers.delete(session)
-  }
-}
-
-function sessionNodeCount(session: DiagramSession): number {
-  const nodes = session.data?.nodes
-  return Array.isArray(nodes) ? nodes.length : 0
-}
-
-function clearFrameTimers(session: DiagramSession): void {
-  const pending = frameTimers.get(session) ?? []
-  pending.forEach((timer) => window.clearTimeout(timer))
-  frameTimers.delete(session)
-}
-
-function emitFrame(session: DiagramSession, request: FrameRequest): void {
-  session.selectNodes(request.nodeId)
-  session.viewBus.emit('view:fit_to_nodes_requested', {
-    nodeIds: [request.nodeId],
-    animate: true,
-    duration: CAROUSEL_DURATION_MS,
-    padding: 0.45,
-    maxZoom: CAROUSEL_MAX_ZOOM,
-    occludeRightPx: request.occludeRightPx,
-    userInitiated: true,
-  })
-}
-
-function retryFrame(session: DiagramSession, request: FrameRequest): void {
-  clearFrameTimers(session)
-  const attempt = (): void => {
-    if (sessionNodeCount(session) === 0) return
-    clearFrameTimers(session)
-    emitFrame(session, request)
-  }
-  frameTimers.set(session, [window.setTimeout(attempt, 120), window.setTimeout(attempt, 480)])
-}
-
-function flushFrames(): void {
-  frameFlushQueued = false
-  const batch = [...pendingFrames.entries()]
-  pendingFrames.clear()
-  for (const [session, request] of batch) {
-    if (sessionNodeCount(session) === 0) {
-      retryFrame(session, request)
-      continue
-    }
-    clearFrameTimers(session)
-    emitFrame(session, request)
-  }
-}
-
-export function frameDiagramSession(
-  session: DiagramSession,
-  nodeId: string,
-  occludeRightPx: number
-): void {
-  pendingFrames.set(session, { nodeId, occludeRightPx })
-  if (frameFlushQueued) return
-  frameFlushQueued = true
-  requestAnimationFrame(() => {
-    requestAnimationFrame(flushFrames)
-  })
-}
-
-export function focusBuilderDiagramNode(nodeId: string, step?: BuilderBoundStep | null): void {
-  if (!nodeId) return
-  const dock = readInteractDockWidth()
-  const authoring = builderDiagramSession.value
-  if (authoring && (!step || isBoundToStep(step))) {
-    frameDiagramSession(authoring, nodeId, dock)
-  }
-  frameTargets.forEach((session) => {
-    if (session === authoring) return
-    frameDiagramSession(session, nodeId, 0)
-  })
 }

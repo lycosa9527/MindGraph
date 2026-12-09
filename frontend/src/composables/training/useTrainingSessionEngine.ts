@@ -13,6 +13,8 @@ import {
   trainingSteerMode,
 } from '@/composables/training/applyTrainingSnapshot'
 import { applyTrainingUiTarget } from '@/composables/training/applyTrainingUiTarget'
+import { requestTrainingStep } from '@/composables/training/trainingCommands'
+import { watchHostActivityAdvance } from '@/composables/training/trainingHostAdvance'
 import { applyTrainingUiLock } from '@/composables/training/trainingUiLock'
 import { useAuthStore } from '@/stores/auth'
 import { useTrainingStore } from '@/stores/training'
@@ -29,6 +31,24 @@ export function useTrainingSessionEngine(): void {
   const router = useRouter()
   const route = useRoute()
   let stopConfirmOpen = false
+
+  watchHostActivityAdvance({
+    active: () =>
+      training.snapshot.state === 'live' &&
+      training.snapshot.instructor_id != null &&
+      training.snapshot.instructor_id === myUserId(),
+    step: () => training.snapshot.step,
+    orgId: () => training.snapshot.org_id ?? null,
+    studentIds: () =>
+      training.rosterRows.map((row) => row.user_id).filter((id) => id !== myUserId()),
+    loadRoster: () => {
+      void training.fetchRoster()
+    },
+    advance: () => {
+      if (training.busy) return
+      requestTrainingStep(1)
+    },
+  })
 
   function myUserId(): number {
     return Number(authStore.user?.id)

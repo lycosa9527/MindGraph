@@ -12,13 +12,19 @@ import logging
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-from sqlalchemy import insert, text
+from sqlalchemy import MetaData, insert, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.sql.schema import Table
 
 from models.domain.registry import Base
 from services.admin.pg_merge_config import TABLE_MERGE_CONFIG
 from services.admin.pg_merge_dedup import dedup_tuple, fingerprint_key
+from services.admin.pg_merge_deferred_fk import (
+    apply_self_ref_updates,
+    deferred_fk_rows,
+    load_live_pk_sets,
+    peel_deferred_fks,
+)
 from services.utils.error_types import DATABASE_ERRORS
 
 logger = logging.getLogger(__name__)
@@ -137,6 +143,14 @@ def _fetch_live_watermark(
         return result.scalar()
 
 
+def _insert_target(table_name: str, live_engine: Engine) -> Table:
+    """ORM table when the model is registered, otherwise the live table."""
+    try:
+        return Base.metadata.tables[table_name]
+    except KeyError:
+        return Table(table_name, MetaData(), autoload_with=live_engine)
+
+
 def _fetch_nullable_fk_cols(
     live_engine: Engine,
     table_name: str,
@@ -235,57 +249,6 @@ def _is_duplicate(
             table_id_map[old_pk] = lookup[key_val]
             return True
     return False
-
-
-def _apply_self_ref_updates(
-    live_engine: Engine,
-    table_name: str,
-    pk_col: str,
-    self_ref_col: str,
-    updates: List[Tuple[Any, Any]],
-    table_id_map: Dict[Any, Any],
-) -> None:
-    """Resolve self-referencing FK columns after all rows are inserted."""
-    resolved: List[Dict[str, Any]] = []
-    for new_pk, old_ref_val in updates:
-        new_ref_val = table_id_map.get(old_ref_val)
-        if new_ref_val is not None:
-            resolved.append({"ref": new_ref_val, "pk": new_pk})
-
-    if not resolved:
-        return
-
-    update_sql = text(f'UPDATE "{table_name}" SET "{self_ref_col}" = :ref WHERE "{pk_col}" = :pk')
-    applied = 0
-    with live_engine.connect() as conn:
-        txn = conn.begin()
-        try:
-            for params in resolved:
-                sp = conn.begin_nested()
-                try:
-                    conn.execute(update_sql, params)
-                    sp.commit()
-                    applied += 1
-                except DATABASE_ERRORS as exc:
-                    sp.rollback()
-                    logger.debug(
-                        "[PGMerge] Self-ref update failed for %s pk=%s: %s",
-                        table_name,
-                        params["pk"],
-                        exc,
-                    )
-            txn.commit()
-        except DATABASE_ERRORS:
-            txn.rollback()
-            raise
-
-    if applied:
-        logger.info(
-            "[PGMerge] %s: applied %d self-ref updates for %s",
-            table_name,
-            applied,
-            self_ref_col,
-        )
 
 
 def _classify_row(
@@ -545,6 +508,7 @@ def merge_table(
     dedup_columns: Optional[Tuple[str, ...]] = config.get("dedup_columns")
     dedup_fingerprint: Optional[str] = config.get("dedup_fingerprint")
     fk_remaps: Dict[str, str] = config.get("fk_remaps", {})
+    deferred_fk_remaps: Dict[str, str] = config.get("deferred_fk_remaps") or {}
     self_ref: Optional[str] = config.get("self_ref")
     singleton = config.get("singleton_user", False)
     watermark_col: Optional[str] = config.get("incremental_watermark")
@@ -561,6 +525,7 @@ def merge_table(
     dedup_lookup = _build_dedup_lookup(live_engine, table_name, pk_col, config)
     alt_lookups = _build_alt_dedup_lookups(live_engine, table_name, pk_col, config)
     nullable_fk_cols = _fetch_nullable_fk_cols(live_engine, table_name, list(fk_remaps.keys()))
+    live_pk_sets = load_live_pk_sets(live_engine, deferred_fk_remaps) if deferred_fk_remaps else {}
 
     singleton_map: Dict[int, int] = {}
     if singleton:
@@ -595,6 +560,8 @@ def merge_table(
     self_ref_updates: List[Tuple[Any, Any]] = []
     pending_inserts: List[Tuple[Any, Dict[str, Any], Optional[Any]]] = []
     inserted_user_ids: List[int] = []
+    deferred_rows: List[Dict[str, Any]] = []
+    deferred_by_old_pk: Dict[Any, Dict[str, Tuple[str, Any]]] = {}
 
     for row in rows:
         values = dict(row)
@@ -627,6 +594,11 @@ def merge_table(
             alt_lookups,
         ):
             skipped += 1
+            # A previous merge may have inserted this row before the parent
+            # table existed. Fill the live row when that column is still empty.
+            if deferred_fk_remaps:
+                held = peel_deferred_fks(values, deferred_fk_remaps, id_maps, live_pk_sets)
+                deferred_rows.extend(deferred_fk_rows(table_name, pk_col, table_id_map.get(old_pk), held))
             continue
 
         if pk_type in ("uuid", "string_pk") and old_pk in existing_uuids:
@@ -652,15 +624,14 @@ def merge_table(
         if pk_type == "serial" and not preserve_pk:
             values.pop(pk_col, None)
 
+        held = peel_deferred_fks(values, deferred_fk_remaps, id_maps, live_pk_sets)
+        if held:
+            deferred_by_old_pk[old_pk] = held
+
         pending_inserts.append((old_pk, values, old_self_ref))
 
     if pending_inserts:
-        try:
-            orm_table = Base.metadata.tables[table_name]
-        except KeyError as err:
-            raise KeyError(
-                f"Table {table_name!r} is not on Base.metadata — register the model in models/domain/registry.py"
-            ) from err
+        orm_table = _insert_target(table_name, live_engine)
 
         with live_engine.connect() as conn:
             txn = conn.begin()
@@ -699,6 +670,14 @@ def merge_table(
                             inserted_user_ids.append(uid)
                         if old_self_ref is not None:
                             self_ref_updates.append((new_pk, old_self_ref))
+                        deferred_rows.extend(
+                            deferred_fk_rows(
+                                table_name,
+                                pk_col,
+                                new_pk,
+                                deferred_by_old_pk.get(old_pk),
+                            )
+                        )
 
                         if dedup_key:
                             key_val = row.get(dedup_key)
@@ -728,7 +707,7 @@ def merge_table(
                 raise
 
     if self_ref and self_ref_updates:
-        _apply_self_ref_updates(
+        apply_self_ref_updates(
             live_engine,
             table_name,
             pk_col,
@@ -748,6 +727,8 @@ def merge_table(
     merge_result: Dict[str, Any] = {"inserted": inserted, "skipped": skipped, "orphaned": orphaned}
     if inserted_user_ids:
         merge_result["_inserted_user_ids"] = inserted_user_ids
+    if deferred_rows:
+        merge_result["_deferred_fk"] = deferred_rows
     return merge_result
 
 

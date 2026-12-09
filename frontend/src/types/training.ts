@@ -6,6 +6,12 @@ export interface TrainingTopicOption {
   item_a?: string | null
   item_b?: string | null
   prompt?: string | null
+  /** Finished diagram from preload. Selecting the set shows this at once. */
+  spec?: Record<string, unknown> | null
+  /** Keywords this spec was generated for. A later edit drops the picture. */
+  spec_key?: string | null
+  /** Entrance for this set. Empty means the row is already on the card. */
+  anim?: TrainingOverlayAnim | null
 }
 
 export type TrainingSpotlightShape = 'circle' | 'rect'
@@ -89,9 +95,11 @@ export interface TrainingOverlayAnim {
   start?: TrainingAnimStart
 }
 
-/** Entrance for one diagram node. Shares the play order with slide objects. */
+/** Entrance for one diagram node or a canvas control. Shares the play order with slide objects. */
 export interface TrainingNodeAnim extends TrainingOverlayAnim {
   node: string
+  /** Visible name of a canvas control, kept so the animation column can show it. */
+  label?: string
 }
 
 export interface TrainingStepOverlay {
@@ -131,8 +139,6 @@ export interface TrainingStepOverlay {
   src?: string | null
   depth?: TrainingRoleDepth
   text?: string
-  /** Guided-reading node this mark belongs to. Absent marks stay on the slide. */
-  node_id?: string
   /** Uploaded picture placed like a mascot, kept distinct from a WebP mascot. */
   link?: 'image'
   /** Text box placed by a slide layout (版式). */
@@ -191,12 +197,7 @@ export interface TrainingSubtitle {
 }
 
 export type TrainingSlideLayout =
-  | 'diagram'
-  | 'title-slide'
-  | 'title'
-  | 'title-sub'
-  | 'side'
-  | 'caption'
+  'diagram' | 'title-slide' | 'title' | 'title-sub' | 'side' | 'caption'
 export type TrainingSlideSlot = 'title' | 'subtitle' | 'body' | 'caption'
 
 export interface TrainingCourseStep {
@@ -208,6 +209,8 @@ export interface TrainingCourseStep {
   subtitle?: TrainingSubtitle | null
   /** Where the diagram sits on the page. Absent means it fills the page. */
   diagram_box?: TrainingBox | null
+  /** The slide is the live canvas, with its top and bottom toolbars, not a diagram box. */
+  full_canvas?: boolean
   /** Slide layout (版式). Absent means the diagram fills the page. */
   layout?: TrainingSlideLayout | null
   /** Kept in the builder, skipped when the course plays. */
@@ -257,13 +260,15 @@ export interface TrainingCourseStep {
   glasses_pace?: number | null
   /** How this slide enters. Empty means it appears at once. */
   transition?: TrainingSlideTransition | null
+  /** `click` waits for a click between animations. Absent plays them through. */
+  anim_advance?: 'auto' | 'click' | '' | null
   /** Entrances for individual diagram nodes on a canvas slide. */
   node_anims?: TrainingNodeAnim[] | null
   /** Speech rate used the last time the glasses voiceover was generated. */
   glasses_rate?: number | null
   /** DashScope voice that read the glasses line. */
   glasses_voice_name?: string | null
-  /** Guided reading, drag-to-build, or a node quiz. Absent means off. */
+  /** Drag-to-build practice. Absent means off. */
   interact?: TrainingInteract | null
   /** Diagram type students fill in during class. Absent means the exercise is off. */
   interact_diagram?: string | null
@@ -271,7 +276,7 @@ export interface TrainingCourseStep {
   diagram_spec?: Record<string, unknown> | null
 }
 
-export type TrainingInteractMode = 'read' | 'drag' | 'quiz'
+export type TrainingInteractMode = 'drag'
 
 export interface TrainingInteractBlank {
   node_id: string
@@ -280,38 +285,11 @@ export interface TrainingInteractBlank {
   hint?: string
 }
 
-export interface TrainingInteractChoice {
-  id: string
-  label: string
-  correct: boolean
-}
-
-export interface TrainingInteractQuiz {
-  node_id: string
-  prompt: string
-  choices: TrainingInteractChoice[]
-}
-
-export type TrainingInteractExtraKind = 'note' | 'mascot' | 'video' | 'image'
-
-export interface TrainingInteractNodeExtra {
-  node_id: string
-  kinds: TrainingInteractExtraKind[]
-  /** Library video that plays when the walk reaches this node. */
-  vod_media_id?: string | null
-}
-
 export interface TrainingInteract {
   mode: TrainingInteractMode
-  read_order: string[]
   blanks: TrainingInteractBlank[]
-  quizzes: TrainingInteractQuiz[]
-  /** Teacher committed the walk order. Playback uses guided reading. */
+  /** Teacher picked the blanks. Playback holds the slide until the diagram is built. */
   sequence_saved: boolean
-  /** Live playback position in read_order. Not stored on the course. */
-  play_index?: number
-  /** Video linked to a walk node. Notes, mascots, and pictures live on overlays. */
-  node_extras: TrainingInteractNodeExtra[]
 }
 
 export interface TrainingCourse {
@@ -327,6 +305,12 @@ export interface TrainingCourse {
   first_step?: TrainingCourseStep | null
   steps?: TrainingCourseStep[]
   updated_at?: string | null
+  /** When the author last published. Classes play that copy; null is never published. */
+  published_at?: string | null
+  /** The draft differs from what classes play. Only on the builder (draft) payload. */
+  unpublished_changes?: boolean
+  /** Counts draft saves. A save sends it back so an older tab cannot overwrite newer work. */
+  draft_version?: number
 }
 
 export interface TrainingSnapshot {

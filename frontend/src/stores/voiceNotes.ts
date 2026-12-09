@@ -1,5 +1,5 @@
 /**
- * Voice Notes — Tencent ASR V2 realtime → Document Summary markdown.
+ * Voice Notes — DashScope Fun-ASR realtime → Document Summary markdown.
  *
  * Session stoppers: max 60m duration, 2m silence auto-stop, mic lost,
  * WS drop / auth fail / started timeout, pagehide. Soft pause freezes silence.

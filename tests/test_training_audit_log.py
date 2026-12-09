@@ -49,6 +49,9 @@ def _course() -> SimpleNamespace:
         assets=[],
         steps=[],
         updated_at=None,
+        published=None,
+        published_at=None,
+        draft_version=0,
     )
 
 

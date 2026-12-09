@@ -21,7 +21,7 @@ describe('useBuilderCanvasRibbonMerge', () => {
     builderCanvasRibbonHosted.value = false
   })
 
-  function mountRibbon(classicOpen = false) {
+  function mountRibbon(classicOpen = false, mergeIntoCourse = ref(true)) {
     const classic = ref(classicOpen)
     const selectTab = vi.fn()
     const setActiveTab = vi.fn()
@@ -32,7 +32,13 @@ describe('useBuilderCanvasRibbonMerge', () => {
     const app = createApp(
       defineComponent({
         setup() {
-          api = useBuilderCanvasRibbonMerge({ classic, selectTab, setActiveTab, setClassic })
+          api = useBuilderCanvasRibbonMerge({
+            classic,
+            selectTab,
+            setActiveTab,
+            setClassic,
+            mergeIntoCourse,
+          })
           return () => h('div')
         },
       })
@@ -87,6 +93,17 @@ describe('useBuilderCanvasRibbonMerge', () => {
     first.stop()
     expect(builderCanvasRibbonHosted.value).toBe(false)
     expect(builderRibbonToolOwner.value).toBe('course')
+  })
+
+  it('leaves the course tool row in place when the toolbar stays on the slide', () => {
+    const mergeIntoCourse = ref(false)
+    const { stop } = mountRibbon(false, mergeIntoCourse)
+    expect(builderCanvasRibbonHosted.value).toBe(false)
+    expect(builderRibbonToolOwner.value).toBe('course')
+    mergeIntoCourse.value = true
+    expect(builderCanvasRibbonHosted.value).toBe(true)
+    stop()
+    expect(builderCanvasRibbonHosted.value).toBe(false)
   })
 
   it('keeps canvas tab clicks local outside the course builder', () => {

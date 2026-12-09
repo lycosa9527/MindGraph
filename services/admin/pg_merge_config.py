@@ -10,6 +10,8 @@ from __future__ import annotations
 
 from typing import Any, Dict, FrozenSet, List
 
+from services.admin.pg_merge_config_content import CONTENT_MERGE_TABLES
+
 SKIP_TABLES: FrozenSet[str] = frozenset(
     {
         "alembic_version",
@@ -29,15 +31,20 @@ STATS_RECOMPUTE_TABLES: FrozenSet[str] = frozenset(
 
 # Config keys:
 #   order, pk_type, pk_column, dedup_key, dedup_columns, dedup_fingerprint,
-#   alt_dedup_keys, fk_remaps, self_ref, singleton_user, incremental_watermark,
-#   preserve_staging_pk, skip_dedup_key_when_null
+#   alt_dedup_keys, fk_remaps, deferred_fk_remaps, self_ref, singleton_user,
+#   incremental_watermark, preserve_staging_pk, skip_dedup_key_when_null
+# pk_type "natural" keeps every column. Use it when the primary key is
+# user_id or a composite of foreign keys, not a serial id.
 
 TABLE_MERGE_CONFIG: Dict[str, Dict[str, Any]] = {
+    # invited_by_user_id points at users, who merge after organizations.
+    # Clear it on insert and fill it once user ids are remapped.
     "organizations": {
         "order": 0,
         "pk_type": "serial",
         "dedup_key": "code",
         "fk_remaps": {},
+        "deferred_fk_remaps": {"invited_by_user_id": "users"},
     },
     "feature_access_rules": {
         "order": 0,
@@ -70,7 +77,9 @@ TABLE_MERGE_CONFIG: Dict[str, Dict[str, Any]] = {
         "dedup_key": "phone",
         "skip_dedup_key_when_null": True,
         "alt_dedup_keys": ("email",),
+        # Classes merge after users. Hold the class id and fill it then.
         "fk_remaps": {"organization_id": "organizations"},
+        "deferred_fk_remaps": {"learning_class_id": "learning_classes"},
     },
     "api_keys": {
         "order": 1,
@@ -136,11 +145,15 @@ TABLE_MERGE_CONFIG: Dict[str, Dict[str, Any]] = {
         "dedup_columns": ("user_id", "conversation_id"),
         "fk_remaps": {"user_id": "users", "folder_id": "mindmate_folders"},
     },
+    # Before diagrams so diagrams.knowledge_package_id can remap. diagram_id
+    # points the other way: clear it on insert, fill it after diagrams merge.
+    # A diagram that never lands stays NULL (same as ON DELETE SET NULL).
     "document_batches": {
         "order": 2,
         "pk_type": "serial",
         "dedup_columns": ("user_id", "created_at", "name", "total_count"),
         "fk_remaps": {"user_id": "users"},
+        "deferred_fk_remaps": {"diagram_id": "diagrams"},
     },
     "pinned_conversations": {
         "order": 2,
@@ -561,6 +574,8 @@ TABLE_MERGE_CONFIG: Dict[str, Dict[str, Any]] = {
         "fk_remaps": {},
     },
 }
+
+TABLE_MERGE_CONFIG.update(CONTENT_MERGE_TABLES)
 
 
 def ordered_table_names() -> List[str]:

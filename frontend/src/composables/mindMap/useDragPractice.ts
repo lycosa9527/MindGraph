@@ -5,6 +5,7 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 
 import { notify } from '@/composables/core/notifications'
+import { eventBus } from '@/composables/core/useEventBus'
 import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import { dragPracticeResolveDrop } from '@/composables/mindMap/dragPracticeMatch'
 import {
@@ -149,6 +150,9 @@ function enterPlaySession(): boolean {
   dragPracticePicking.value = false
   dragPracticeActive.value = true
   dragPracticeSetupOpen.value = false
+  eventBus.emit('training:drag_practice_ready', {
+    blanks: blankIds.map((nodeId) => ({ node_id: nodeId, answer: answers[nodeId] || '' })),
+  })
   void claimThinkingCoinEvent('learning_sheet_enable')
   return true
 }

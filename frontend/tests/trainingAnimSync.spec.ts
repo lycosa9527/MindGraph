@@ -5,6 +5,7 @@ import {
   retimeAnimSync,
   syncAnimToPhrase,
   voicePhrases,
+  voiceSyncSet,
 } from '@/config/trainingAnimSync'
 import { animEntries, elementMotionMap, nodeAnimKey } from '@/config/trainingElementAnims'
 import type { TrainingCourseStep } from '@/types/training'
@@ -23,6 +24,15 @@ function step(): TrainingCourseStep {
     node_anims: [{ node: 'n1', effect: 'zoom', duration: 400, order: 2 }],
   }
 }
+
+describe('voiceSyncSet', () => {
+  it('is on only after an entrance is matched to the voiceover', () => {
+    const current = step()
+    expect(voiceSyncSet(current)).toBe(false)
+    matchAnimsToVoice(current, voicePhrases(LINE, 6))
+    expect(voiceSyncSet(current)).toBe(true)
+  })
+})
 
 describe('voicePhrases', () => {
   it('times each phrase across the reading', () => {

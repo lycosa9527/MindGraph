@@ -1,17 +1,12 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onUnmounted, ref, watch } from 'vue'
 
 import TrainingInteractNameBox from '@/components/training/TrainingInteractNameBox.vue'
 import TrainingSlidePreview from '@/components/training/TrainingSlidePreview.vue'
 import TrainingStepMarks from '@/components/training/TrainingStepMarks.vue'
-import TrainingVodPlayer from '@/components/training/TrainingVodPlayer.vue'
 import TrainingVoiceSubtitle from '@/components/training/TrainingVoiceSubtitle.vue'
+import { builderStageAnims } from '@/composables/training/builderStageAnims'
 import { builderExporting } from '@/composables/training/trainingBuilderPanels'
-import {
-  nodeVodId,
-  overlaysForReadNode,
-  readFocusNodeId,
-} from '@/composables/training/trainingInteract'
 import { overlayClientPercent } from '@/composables/training/trainingOverlayDrag'
 import {
   isTrainingTopicsDrag,
@@ -37,7 +32,6 @@ const props = withDefaults(
     thumb?: string | null
     hibernated?: boolean
     playAudio?: boolean | null
-    readonly?: boolean
     canNext?: boolean
     playing?: boolean
     transitionPreview?: number
@@ -61,13 +55,14 @@ const emit = defineEmits<{
   topics: [pos: { x: number; y: number }]
   resize: [size: { width: number; height: number }]
   next: []
-  selectMark: [id: string]
+  selectMark: [id: string | null]
 }>()
 
 const { entranceClass, entranceStyle } = useSlideEntrance(
   () => props.step.id || props.step.position,
   () => props.step.transition,
-  () => props.transitionPreview
+  () => props.transitionPreview,
+  () => props.playing
 )
 
 const stageRef = ref<HTMLElement | null>(null)
@@ -79,16 +74,28 @@ const voiceTick = ref(0)
 watch(voiceSubtitleRun, (run) => {
   if (run && run.key === subtitleKey.value && !props.playing) voiceTick.value += 1
 })
-const { motions } = useElementAnims(
+const anims = useElementAnims(
   () => props.step.id || props.step.position,
   () => props.step,
   () => props.playing,
   () => props.animPreview + voiceTick.value,
   () => stageRef.value
 )
-const focusNodeId = computed(() => readFocusNodeId(props.step))
-const marks = computed(() => overlaysForReadNode(props.step.overlays || [], focusNodeId.value))
-const nodeVod = computed(() => nodeVodId(props.step, focusNodeId.value))
+const motions = anims.motions
+
+watch(
+  () => props.playing,
+  (playing) => {
+    if (playing) builderStageAnims.value = anims
+    else if (builderStageAnims.value === anims) builderStageAnims.value = null
+  },
+  { immediate: true }
+)
+
+onUnmounted(() => {
+  if (builderStageAnims.value === anims) builderStageAnims.value = null
+})
+const marks = computed(() => props.step.overlays || [])
 const topicsDragLive = useTrainingTopicsDragLive()
 
 function onStageClick(event: MouseEvent): void {
@@ -147,19 +154,12 @@ function onDrop(event: DragEvent): void {
       <TrainingStepMarks
         :overlays="marks"
         :step="step"
-        :editable="!readonly && !playing"
-        :selectable="!readonly"
+        :editable="!playing"
+        selectable
         :selected-id="selectedMark"
         :motions="motions"
         @select="emit('selectMark', $event)"
         @awake="emit('wake')"
-      />
-      <TrainingVodPlayer
-        v-if="nodeVod"
-        class="builder-stage__vod"
-        :media-id="nodeVod"
-        :step-key="`${step.id || index}:${focusNodeId}`"
-        :can-next="false"
       />
       <TrainingInteractNameBox
         v-if="!exporting && step.interact_diagram"
@@ -171,7 +171,7 @@ function onDrop(event: DragEvent): void {
         :run-key="subtitleKey"
       />
       <div
-        v-if="topicsDragLive && !readonly"
+        v-if="topicsDragLive"
         class="builder-stage__catch"
         @dragover="onDragOver"
         @drop="onDrop"
@@ -205,12 +205,6 @@ function onDrop(event: DragEvent): void {
   background: #fff;
   box-shadow: 0 6px 24px rgb(28 25 23 / 0.14);
 }
-.builder-stage__vod {
-  position: absolute;
-  left: 0.75rem;
-  bottom: 0.75rem;
-  z-index: 5;
-}
 .builder-stage--play {
   width: min(100cqw, 100cqh * 16 / 9);
   border: 0;
@@ -218,7 +212,8 @@ function onDrop(event: DragEvent): void {
 }
 .builder-stage--play :deep(.canvas-preview__zoom),
 .builder-stage--play :deep(.live-shell__side),
-.builder-stage--play :deep(.live-shell__expand) {
+.builder-stage--play :deep(.live-shell__expand),
+.builder-stage--play :deep(.diagram-box) {
   display: none;
 }
 .builder-stage--export :deep(.canvas-preview__zoom),

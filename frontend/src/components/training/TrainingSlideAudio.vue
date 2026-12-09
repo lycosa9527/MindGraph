@@ -97,7 +97,10 @@ async function speakFetched(src: string): Promise<void> {
   const gen = voiceGen
   try {
     const response = await apiRequest(src)
-    if (!response.ok || gen !== voiceGen || (props.step?.voice_url || '').trim() !== src) return
+    if (!response.ok || gen !== voiceGen || (props.step?.voice_url || '').trim() !== src) {
+      if (gen === voiceGen) emit('playing', false)
+      return
+    }
     const bytes = await response.blob()
     const objectUrl = URL.createObjectURL(new Blob([bytes], { type: audioType(src) }))
     if (gen !== voiceGen) {
@@ -113,7 +116,7 @@ async function speakFetched(src: string): Promise<void> {
     audio.volume = 1
     await audio.play()
   } catch {
-    // The recording stays silent when the file cannot be read.
+    if (gen === voiceGen) emit('playing', false)
   }
 }
 
@@ -122,6 +125,7 @@ function startVoice(): void {
   const src = raw ? playableVoiceSrc(raw) : ''
   if (!props.voiceAutoplay || !src) {
     haltVoice()
+    emit('playing', false)
     return
   }
   voiceGen += 1
@@ -134,6 +138,7 @@ function startVoice(): void {
   audio.volume = 1
   void audio.play().catch(() => {
     if (!src.startsWith('blob:')) rescueVoice(raw)
+    else emit('playing', false)
   })
 }
 

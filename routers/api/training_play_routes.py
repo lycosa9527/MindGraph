@@ -13,7 +13,7 @@ from services.features.training.activity_store import activity_summary
 from services.features.training.courses.play_cache import load_serialized_steps
 from services.features.training.courses.serialize import snapshot_step_payload
 from services.features.training.payloads import FreeBody, PlayBody, StepBody, snapshot_from_session
-from services.features.training.play_advance import resolve_play_cursor
+from services.features.training.play_advance import live_step_index, resolve_play_cursor
 from services.features.training.permissions import can_lead_training
 from services.features.training.session_store import (
     TrainingSessionError,
@@ -60,6 +60,7 @@ def _step_extras(course_id: str, index: int, step_body: dict) -> dict:
     return {
         "course_id": course_id,
         "step_index": index,
+        "step_id": step_body.get("id"),
         "step": snapshot_step_payload(step_body),
         "instructor_notes": str(step_body.get("notes") or ""),
         "diagram_type": diagram,
@@ -102,7 +103,7 @@ async def play_course(
     session = await _owner_session(org_id, session_id, current_user)
     steps = await _load_serialized_steps(body.course_id)
     if not steps:
-        raise HTTPException(status_code=404, detail="Course not found or has no steps")
+        raise HTTPException(status_code=404, detail="Course is not published or has no steps")
     extras = _step_extras(body.course_id, 0, steps[0])
     extras["step_count"] = len(steps)
     started = time.monotonic()
@@ -139,22 +140,15 @@ async def step_course(
         raise HTTPException(status_code=400, detail="No course is playing")
     steps = await _load_serialized_steps(course_id)
     if not steps:
-        raise HTTPException(status_code=404, detail="Course not found or has no steps")
-    current = int(session.get("step_index") or 0)
-    live_step = session.get("step") if isinstance(session.get("step"), dict) else None
-    read_at: int | None = 0
+        raise HTTPException(status_code=404, detail="Course is not published or has no steps")
+    current = live_step_index(steps, session)
     if body.index is not None:
         target = body.index
     else:
-        target, read_at = resolve_play_cursor(steps, current, live_step, int(body.delta or 0))
+        target = resolve_play_cursor(steps, current, int(body.delta or 0))
     if target < 0 or target >= len(steps):
         raise HTTPException(status_code=400, detail="Step index out of range")
     extras = _step_extras(course_id, target, steps[target])
-    interact = extras["step"].get("interact")
-    if isinstance(interact, dict) and read_at is not None:
-        copied = dict(interact)
-        copied["play_index"] = read_at
-        extras["step"]["interact"] = copied
     extras["step_count"] = len(steps)
     started = time.monotonic()
     try:

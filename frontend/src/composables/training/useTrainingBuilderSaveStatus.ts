@@ -32,7 +32,7 @@ export function useTrainingBuilderSaveStatus(
 
   const saveTone = computed((): TrainingBuilderSaveTone => {
     if (builder.busy || syncState.value === 'saving') return 'saving'
-    if (syncState.value === 'error') return 'error'
+    if (syncState.value === 'error' || syncState.value === 'conflict') return 'error'
     if (isDirty.value) return 'dirty'
     return 'saved'
   })

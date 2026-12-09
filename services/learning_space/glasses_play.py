@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import base64
 import json
-from typing import Any
+from typing import Any, Sequence
 
 from fastapi import HTTPException, status
 from sqlalchemy import select
@@ -19,6 +19,7 @@ from models.domain.auth import User
 from models.domain.learning_space import GlassesWearerBind
 from models.domain.training import TrainingCourse
 from services.features.training.courses.constants import optional_glasses_line, optional_glasses_reveal
+from services.features.training.courses.published import StepRow, is_published, published_steps
 from services.features.training.play_advance import resolve_play_cursor
 from services.features.training.session_store import get_session
 from services.features.training.storage.backend import get_bytes
@@ -191,8 +192,9 @@ def save_cursor(
     body: dict[str, Any] = {
         "course_id": course_id,
         "index": int(cursor["index"]),
-        "read": int(cursor["read"]),
     }
+    if cursor.get("live"):
+        body["live"] = True
     if instructor_id > 0:
         body["instructor_id"] = int(instructor_id)
     try:
@@ -251,9 +253,10 @@ def take_voice_cue(redis: Any, user_id: int) -> tuple[str, int] | None:
     return course_id, index
 
 
-def glasses_voice_path(course_id: str, index: int) -> str:
+def glasses_voice_path(course_id: str, index: int, *, live: bool = False) -> str:
     """Relative address of one slide's recording. The glasses add their bind token."""
-    return f"{VOICE_PREFIX}course={course_id}&index={int(index)}"
+    path = f"{VOICE_PREFIX}course={course_id}&index={int(index)}"
+    return f"{path}&live=1" if live else path
 
 
 def play_cue(payload: dict[str, Any], course_id: str, position: int) -> dict[str, Any]:
@@ -292,9 +295,15 @@ async def _bound_owner_id(token: str) -> int | None:
     return int(row.owner_user_id)
 
 
-async def _load_course_steps(owner: int, course_id: str) -> list[dict[str, Any]] | None:
+async def _load_course_steps(
+    owner: int,
+    course_id: str,
+    *,
+    live: bool = False,
+    shared: bool = False,
+) -> list[dict[str, Any]] | None:
     """Ordered slide payloads, or None when this account cannot play the course."""
-    rows = await _course_rows(owner, course_id)
+    rows = await _course_rows(owner, course_id, shared=shared, live=live)
     if rows is None:
         return None
     return [payload for payload, _voice_key in rows]
@@ -319,7 +328,13 @@ def _follow_allows(packet: dict[str, Any] | None, course_id: str, index: int) ->
     return str(packet.get("course_id") or "") == course_id and _as_int(packet.get("position"), -1) == index
 
 
-async def glasses_voice_bytes(token: str, course_id: str, index: int) -> bytes | None:
+async def glasses_voice_bytes(
+    token: str,
+    course_id: str,
+    index: int,
+    *,
+    live: bool = False,
+) -> bytes | None:
     """The slide recording for a bound pair, or None when there is nothing to play."""
     if index < 0:
         return None
@@ -327,7 +342,7 @@ async def glasses_voice_bytes(token: str, course_id: str, index: int) -> bytes |
     if owner is None:
         return None
     shared = _follow_allows(read_follow(get_redis(), owner), course_id, index)
-    rows = await _course_rows(owner, course_id, shared=shared)
+    rows = await _course_rows(owner, course_id, shared=shared, live=live)
     if rows is None or index >= len(rows):
         return None
     voice_key = rows[index][1]
@@ -366,8 +381,13 @@ async def _course_rows(
     course_id: str,
     *,
     shared: bool = False,
+    live: bool = False,
 ) -> list[tuple[dict[str, Any], str]] | None:
-    """Each slide payload, and the object key of its recording when one was saved."""
+    """Each slide payload, and the object key of its recording when one was saved.
+
+    A live class plays the published slides it is showing, hidden ones skipped.
+    The builder preview plays the draft, hidden slides included.
+    """
     async with system_rls_session() as db:
         result = await db.execute(
             select(TrainingCourse)
@@ -377,14 +397,18 @@ async def _course_rows(
         course = result.scalar_one_or_none()
         if course is None or not (shared or _visible(course, owner)):
             return None
-        ordered = sorted(course.steps, key=lambda row: row.position)
+        if live and not is_published(course):
+            return None
+        ordered: Sequence[StepRow] = (
+            published_steps(course, playable=True) if live else sorted(course.steps, key=lambda row: row.position)
+        )
         assets = {asset.id: asset.logical_key or "" for asset in course.assets}
         rows: list[tuple[dict[str, Any], str]] = []
         for index, row in enumerate(ordered):
             payload = dict(row.payload or {})
             voice_key = glasses_recording_key(payload, assets)
             if voice_key:
-                payload["voice_url"] = glasses_voice_path(course_id, index)
+                payload["voice_url"] = glasses_voice_path(course_id, index, live=live)
             rows.append((payload, voice_key))
     return rows
 
@@ -406,7 +430,6 @@ def _cue_for_cursor(
         base["reveal"] = ""
         base.pop("voice", None)
     base["action"] = action
-    base["read_index"] = cursor["read"]
     return base
 
 
@@ -483,12 +506,17 @@ async def publish_glasses_slide(
     user_id: int,
     course_id: str,
     index: int,
-    read: int,
     *,
     done: bool,
     organization_id: int = 0,
+    live: bool = False,
+    catalog: bool = False,
 ) -> bool:
-    """Tell the bound glasses which slide the computer is showing. False when that fails."""
+    """Tell the bound glasses which slide the computer is showing. False when that fails.
+
+    ``live`` is a class playing the published copy; otherwise the builder previews the draft.
+    ``catalog`` is staff who may open any course in the shared catalog, not only their own.
+    """
     redis = get_redis()
     clearing = index < 0 or not course_id
     owners = await _slide_audience(user_id, organization_id, course_id, clearing=clearing)
@@ -500,7 +528,7 @@ async def publish_glasses_slide(
         if wrote:
             await _notify_follow(owners)
         return wrote
-    steps = await _load_course_steps(user_id, course_id)
+    steps = await _load_course_steps(user_id, course_id, live=live, shared=catalog)
     if steps is None or index >= len(steps):
         return False
     previous = load_cursor(redis, user_id)
@@ -509,7 +537,7 @@ async def publish_glasses_slide(
         and previous.get("course_id") == course_id
         and _as_int(previous.get("index"), -1) == index
     )
-    cursor = {"index": index, "read": read}
+    cursor: dict[str, Any] = {"index": index, "live": live}
     cue = _cue_for_cursor(
         steps,
         course_id,
@@ -522,6 +550,7 @@ async def publish_glasses_slide(
     if done:
         cue["display"] = PLAY_DONE
     packet = _follow_packet(0, active=True, done=done, cue=cue)
+    packet["live"] = live
     instructor = user_id if organization_id > 0 else 0
     wrote = _write_slide(redis, user_id, owners, packet, course_id, cursor, instructor)
     if wrote:
@@ -558,7 +587,12 @@ async def glasses_follow_view(token: str, since: int) -> dict[str, Any] | None:
         "position": _as_int(packet.get("position"), 0),
     }
     if packet.get("voice") and body["active"]:
-        audio = await glasses_voice_bytes(token, str(packet.get("course_id") or ""), body["position"])
+        audio = await glasses_voice_bytes(
+            token,
+            str(packet.get("course_id") or ""),
+            body["position"],
+            live=bool(packet.get("live")),
+        )
         if audio:
             body["voice_b64"] = encode_recording(audio)
     return body
@@ -587,32 +621,24 @@ async def enqueue_glasses_play(token: str, payload: str) -> dict[str, Any]:
     return {"ok": True, "accepted": True, "notice": "started", "display": PLAY_STARTED}
 
 
-def cursor_is_finished(steps: list[dict[str, Any]], index: int, read: int) -> bool:
+def cursor_is_finished(steps: list[dict[str, Any]], index: int) -> bool:
     """True when another tap would stay on this slide. That slide is the end of the course."""
     if not steps:
         return False
     at = min(max(index, 0), len(steps) - 1)
-    live = dict(steps[at])
-    interact = live.get("interact")
-    if isinstance(interact, dict):
-        copied = dict(interact)
-        copied["play_index"] = read
-        live["interact"] = copied
-    nxt, nxt_read = resolve_play_cursor(steps, at, live, 1)
-    landed = 0 if nxt_read is None else int(nxt_read)
-    return (nxt, landed) == (at, read)
+    return resolve_play_cursor(steps, at, 1) == at
 
 
 async def _tap_is_finished(owner: int, state: dict[str, Any]) -> bool:
     """The open course has nowhere left to go from this cursor."""
     course_id = str(state.get("course_id") or "")
-    steps = await _load_course_steps(owner, course_id)
+    shared = _follow_allows(read_follow(get_redis(), owner), course_id, _as_int(state.get("index"), 0))
+    steps = await _load_course_steps(owner, course_id, live=bool(state.get("live")), shared=shared)
     if not steps:
         return False
     return cursor_is_finished(
         steps,
         _as_int(state.get("index"), 0),
-        _as_int(state.get("read"), 0),
     )
 
 

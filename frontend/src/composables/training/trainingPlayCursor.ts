@@ -1,18 +1,6 @@
 import type { TrainingCourseStep, TrainingSnapshot } from '@/types/training'
 
-import { interactReadCursor, playOrderIds, readPlayIndex, savedReadOrder } from './trainingInteract'
-
-function readBeat(step: TrainingCourseStep): { length: number; at: number } {
-  const ids = playOrderIds(step)
-  return { length: ids.length, at: ids.length > 0 ? readPlayIndex(step, ids.length) : 0 }
-}
-
-/** The guided-reading list finishes before the filmstrip moves. */
-function canLeaveBeat(step: TrainingCourseStep, delta: number): boolean {
-  const beat = readBeat(step)
-  if (delta > 0) return beat.length === 0 || beat.at >= beat.length - 1
-  return beat.at <= 0
-}
+import { dragExerciseHolding } from './trainingDragKnock'
 
 /** The next slide that plays in `direction`, or `from` when there is none. */
 export function shownNeighbor(
@@ -32,6 +20,21 @@ export function playableSteps<T extends TrainingCourseStep>(steps: readonly T[])
   return steps.filter((step) => !step.hidden)
 }
 
+/** Slide index for Home, End, or a typed slide number; -1 when there is no such slide. */
+export function playJumpIndex(
+  steps: readonly TrainingCourseStep[],
+  target: number | 'first' | 'last'
+): number {
+  const shown = steps.flatMap((step, index) => (step.hidden ? [] : [index]))
+  const index =
+    target === 'first'
+      ? (shown[0] ?? -1)
+      : target === 'last'
+        ? (shown[shown.length - 1] ?? -1)
+        : target
+  return index >= 0 && index < steps.length ? index : -1
+}
+
 export function advancePlayCursor(
   steps: TrainingCourseStep[],
   selected: number,
@@ -39,29 +42,8 @@ export function advancePlayCursor(
 ): number {
   const step = steps[selected]
   if (!step || !delta) return selected
-  const beat = readBeat(step)
-  if (delta > 0) {
-    if (beat.length > 0 && beat.at < beat.length - 1) {
-      interactReadCursor.value = beat.at + 1
-      return selected
-    }
-    const next = shownNeighbor(steps, selected, 1)
-    if (next !== selected) interactReadCursor.value = 0
-    return next
-  }
-  if (beat.at > 0) {
-    interactReadCursor.value = beat.at - 1
-    return selected
-  }
-  const prev = shownNeighbor(steps, selected, -1)
-  if (prev !== selected) {
-    const previous = steps[prev]
-    if (previous) {
-      const previousIds = savedReadOrder(previous)
-      interactReadCursor.value = previousIds.length > 0 ? previousIds.length - 1 : 0
-    }
-  }
-  return prev
+  if (delta > 0 && dragExerciseHolding(step)) return selected
+  return shownNeighbor(steps, selected, delta)
 }
 
 export function canAdvancePlayCursor(
@@ -71,14 +53,12 @@ export function canAdvancePlayCursor(
 ): boolean {
   const step = steps[selected]
   if (!step || !delta) return false
-  if (!canLeaveBeat(step, delta)) return true
+  if (delta > 0 && dragExerciseHolding(step)) return false
   return shownNeighbor(steps, selected, delta) !== selected
 }
 
 export function canSteerLiveSnapshot(snapshot: TrainingSnapshot, delta: number): boolean {
-  const step = snapshot.step
-  if (!step || !delta) return false
-  if (!canLeaveBeat(step, delta)) return true
+  if (!snapshot.step || !delta) return false
   const index = snapshot.step_index || 0
   const count = snapshot.step_count || 0
   if (delta > 0) return count > 0 && index < count - 1

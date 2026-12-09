@@ -14,6 +14,12 @@ export interface VoicePhrase {
   start: number
 }
 
+/** True once an entrance has been matched to the slide voiceover. */
+export function voiceSyncSet(step: TrainingCourseStep | null | undefined): boolean {
+  if (!step) return false
+  return animEntries(step).some((entry) => typeof entry.anim.cue === 'number')
+}
+
 export function voicePhrases(line: string, totalSeconds: number): VoicePhrase[] {
   const phrases = subtitlePhrases(line)
   const starts = subtitlePhraseStarts(phrases, totalSeconds)

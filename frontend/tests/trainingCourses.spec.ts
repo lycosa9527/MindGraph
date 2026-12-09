@@ -8,7 +8,6 @@ import {
 } from '@/composables/training/applyTrainingSnapshot'
 import {
   addOverlay,
-  applyDiagramCardStep,
   applyModalKey,
   applyPageKey,
   blankPageStep,
@@ -17,6 +16,7 @@ import {
   mergeSavedStepMeta,
   selectedIndexAfterRemove,
   stepSpotlight,
+  syncTopicsCard,
   trainingCourseFingerprint,
   trainingCourseWriteBody,
   uploadedSlideSteps,
@@ -28,11 +28,19 @@ import {
 } from '@/composables/training/trainingPlayCursor'
 import { applyTrainingTopicToDiagram } from '@/composables/training/trainingTopicApply'
 import {
+  appendTopicOption,
+  removeTopicOption,
+  saveTopicDiagram,
+} from '@/composables/training/trainingTopicCard'
+import {
   TRAINING_TOPICS_DRAG,
+  diagramTopicSlots,
   isTrainingTopicsDrag,
   isTrainingTopicsDrop,
   normalizeTopicOptions,
+  stepHasDiagramTopics,
   stepUsesDualTopics,
+  topicGenerateRequest,
 } from '@/composables/training/trainingTopicOptions'
 import { hasTrainingLivePreview } from '@/config/trainingPageLive'
 import {
@@ -42,7 +50,6 @@ import {
   visibleTrainingModules,
 } from '@/config/trainingPages'
 import {
-  shouldBlockTrainingAuthoringClick,
   trainingFocusDef,
   trainingFocusOptions,
   trainingModalsForPage,
@@ -164,8 +171,6 @@ describe('training course playback', () => {
       'canvas-add',
       'canvas-delete',
     ])
-    expect(shouldBlockTrainingAuthoringClick('diagram-double_bubble_map')).toBe(true)
-    expect(shouldBlockTrainingAuthoringClick('auth-register')).toBe(false)
     expect(trainingFocusDef('auth-register')?.activateOnApply).toBe(true)
     expect(trainingFocusDef('canvas-add')?.activateOnApply).toBeFalsy()
   })
@@ -182,22 +187,31 @@ describe('training course playback', () => {
     expect(step.focus_key).toBeNull()
   })
 
-  it('opens the mind map canvas when a landing card is applied', () => {
-    const step = blankPageStep(0)
-    expect(applyDiagramCardStep(step, 'diagram-mindmap')).toBe(true)
-    expect(step.page_key).toBe('canvas')
-    expect(step.type).toBe('canvas')
-    expect(step.diagram_type).toBe('mindmap')
-    expect(applyDiagramCardStep(step, 'auth-register')).toBe(false)
-  })
-
-  it('uses two topic fields on double bubble and one field on other diagrams', () => {
+  it('matches topic fields to the diagram on the slide', () => {
     const bubble = blankPageStep(0)
     applyPageKey(bubble, 'canvas')
     expect(bubble.diagram_type).toBe('double_bubble_map')
     expect(stepUsesDualTopics(bubble)).toBe(true)
+    expect(diagramTopicSlots('double_bubble_map')).toEqual(['itemA', 'itemB'])
+    expect(stepHasDiagramTopics(bubble)).toBe(true)
+    bubble.layout = 'title-slide'
+    expect(stepHasDiagramTopics(bubble)).toBe(false)
+    bubble.layout = null
     bubble.diagram_type = 'mindmap'
     expect(stepUsesDualTopics(bubble)).toBe(false)
+    expect(diagramTopicSlots('mindmap')).toEqual(['theme'])
+    bubble.diagram_type = 'tree_map'
+    expect(stepUsesDualTopics(bubble)).toBe(true)
+    expect(diagramTopicSlots('tree_map')).toEqual(['criterion', 'subject'])
+    expect(
+      topicGenerateRequest(
+        { id: '1', label: '', item_a: 'ice', item_b: 'water' },
+        'double_bubble_map'
+      )
+    ).toEqual({ topic: '对比ice和water', instructions: '' })
+    expect(
+      topicGenerateRequest({ id: '2', label: '', item_a: '生物', item_b: '动物' }, 'tree_map')
+    ).toEqual({ topic: '动物', instructions: '按照生物分类' })
     expect(
       normalizeTopicOptions(
         [
@@ -210,6 +224,89 @@ describe('training course playback', () => {
     expect(normalizeTopicOptions([{ id: '3', label: '', prompt: '密度' }], false)).toEqual([
       { id: '3', label: '密度', item_a: null, item_b: null, prompt: '密度' },
     ])
+    const spec = { nodes: [{ id: 'left-topic' }] }
+    expect(
+      normalizeTopicOptions(
+        [
+          {
+            id: '1',
+            label: 'ice vs water',
+            item_a: 'ice',
+            item_b: 'water',
+            spec,
+            spec_key: 'ice\0water',
+          },
+        ],
+        true
+      )[0]?.spec
+    ).toBe(spec)
+    expect(
+      normalizeTopicOptions(
+        [
+          {
+            id: '1',
+            label: 'ice vs water',
+            item_a: 'ice',
+            item_b: 'tea',
+            spec,
+            spec_key: 'ice\0water',
+          },
+        ],
+        true
+      )[0]?.spec
+    ).toBeUndefined()
+  })
+
+  it('adds a topic card when choices are saved and keeps its place', () => {
+    const step = blankPageStep(0)
+    step.topic_options = [{ id: '1', label: 'ice vs water', item_a: 'ice', item_b: 'water' }]
+    syncTopicsCard(step)
+    const card = step.overlays?.find((row) => row.kind === 'topics')
+    expect(card).toMatchObject({ kind: 'topics', x: 16, y: 14 })
+    if (!card) return
+    card.x = 40
+    syncTopicsCard(step)
+    expect(step.overlays?.find((row) => row.kind === 'topics')).toMatchObject({
+      id: card.id,
+      x: 40,
+    })
+    step.topic_options = []
+    syncTopicsCard(step)
+    expect(step.overlays?.some((row) => row.kind === 'topics')).toBe(false)
+  })
+
+  it('adds and removes a topic set from the card', () => {
+    const step = blankPageStep(0)
+    step.diagram_type = 'double_bubble_map'
+    expect(appendTopicOption(step, { left: 'ice', right: '', prompt: '' })).toBe(false)
+    expect(appendTopicOption(step, { left: 'ice', right: 'water', prompt: '' })).toBe(true)
+    expect(step.topic_options).toHaveLength(1)
+    expect(step.overlays?.some((row) => row.kind === 'topics')).toBe(true)
+    const id = step.topic_options?.[0]?.id || ''
+    removeTopicOption(step, id)
+    expect(step.topic_options).toHaveLength(0)
+    expect(step.overlays?.some((row) => row.kind === 'topics')).toBe(false)
+  })
+
+  it('stores the current diagram on the topic set', () => {
+    const step = blankPageStep(0)
+    step.diagram_type = 'double_bubble_map'
+    const picture = { nodes: [{ id: 'left-topic', text: 'ice' }] }
+    step.diagram_spec = picture
+    const option = {
+      id: '1',
+      label: 'ice vs water',
+      item_a: 'ice',
+      item_b: 'water',
+    }
+    step.topic_options = [option]
+    expect(saveTopicDiagram(step, option)).toBe(true)
+    expect(option.spec).toEqual(picture)
+    expect(option.spec).not.toBe(step.diagram_spec)
+    expect(option.spec_key).toBe('ice\0water')
+    const empty = blankPageStep(1)
+    empty.diagram_type = 'bubble_map'
+    expect(saveTopicDiagram(empty, { id: '2', label: '密度', prompt: '密度' })).toBe(false)
   })
 
   it('keeps one topics overlay and moves it to the latest drop', () => {
@@ -234,6 +331,38 @@ describe('training course playback', () => {
       { id: '1', label: 'ice vs water', item_a: 'ice', item_b: 'water' }
     )
     expect(written).toEqual({ 'left-topic': 'ice', 'right-topic': 'water' })
+  })
+
+  it('writes a tree map subject onto the topic node', () => {
+    const written: Record<string, string> = {}
+    applyTrainingTopicToDiagram(
+      {
+        type: 'tree_map',
+        updateNode: (id, updates) => {
+          written[id] = updates.text
+          return true
+        },
+      },
+      { id: '1', label: '动物', item_a: '生物', item_b: '动物' },
+      'tree_map'
+    )
+    expect(written).toEqual({ 'tree-topic': '动物' })
+  })
+
+  it('writes one keyword onto a bubble map', () => {
+    const written: Record<string, string> = {}
+    applyTrainingTopicToDiagram(
+      {
+        type: 'bubble_map',
+        updateNode: (id, updates) => {
+          written[id] = updates.text
+          return true
+        },
+      },
+      { id: '1', label: '密度', prompt: '密度' },
+      'bubble_map'
+    )
+    expect(written).toEqual({ topic: '密度' })
   })
 
   it('recognizes a topics drag payload', () => {
@@ -304,21 +433,24 @@ describe('training course playback', () => {
     expect(trainingCourseFingerprint('登录课', '', [step])).not.toBe(before)
   })
 
-  it('drops live play_index from the saved course body', () => {
+  it('keeps the full-canvas flag in the saved course', () => {
     const step = blankPageStep(0)
-    step.interact = {
-      mode: 'read',
-      read_order: ['a'],
-      blanks: [],
-      quizzes: [],
-      sequence_saved: true,
-      play_index: 3,
-      node_extras: [],
-    }
-    const body = trainingCourseWriteBody('读图课', '', [step])
-    expect(body.steps[0]?.interact?.play_index).toBeUndefined()
-    expect(body.steps[0]?.interact?.read_order).toEqual(['a'])
-    expect(step.interact.play_index).toBe(3)
+    step.page_key = 'canvas'
+    step.type = 'canvas'
+    step.full_canvas = true
+    const body = trainingCourseWriteBody('画布课', '', [step])
+    expect(body.steps[0]?.full_canvas).toBe(true)
+    const before = trainingCourseFingerprint('画布课', '', [step])
+    step.full_canvas = false
+    expect(trainingCourseFingerprint('画布课', '', [step])).not.toBe(before)
+    expect(trainingCourseWriteBody('画布课', '', [step]).steps[0]?.full_canvas).toBe(false)
+  })
+
+  it('saves drag practice blanks with the course body', () => {
+    const step = blankPageStep(0)
+    step.interact = { mode: 'drag', blanks: [{ node_id: 'a', answer: '根' }], sequence_saved: true }
+    const body = trainingCourseWriteBody('拖拽课', '', [step])
+    expect(body.steps[0]?.interact).toEqual(step.interact)
   })
 
   it('merges saved step ids onto the live draft', () => {

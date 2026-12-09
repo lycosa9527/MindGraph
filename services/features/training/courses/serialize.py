@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Any, Optional, Sequence
 
-from models.domain.training import TrainingCourse, TrainingCourseAsset, TrainingCourseStep
+from models.domain.training import TrainingCourse, TrainingCourseAsset
 from services.features.training.courses.constants import (
     clean_diagram_box,
     clean_node_anims,
@@ -12,6 +12,7 @@ from services.features.training.courses.constants import (
     clean_subtitle,
     clean_transition,
     normalize_mindmap_canvas_mode,
+    optional_anim_advance,
     optional_course_voice,
     optional_glasses_line,
     optional_glasses_pace,
@@ -22,6 +23,7 @@ from services.features.training.courses.constants import (
     optional_voice_line,
 )
 from services.features.training.courses.interact import clean_interact_diagram
+from services.features.training.courses.published import StepRow, has_unpublished_changes, published_steps
 from services.features.training.courses.slide_style import (
     background_with_url,
     optional_hidden,
@@ -97,7 +99,7 @@ def overlays_with_asset_urls(
 
 
 def serialize_step(
-    step: TrainingCourseStep,
+    step: StepRow,
     assets_by_id: dict[str, TrainingCourseAsset],
 ) -> dict[str, Any]:
     """One step for builder GET or play snapshot."""
@@ -120,6 +122,7 @@ def serialize_step(
         "diagram_type": payload.get("diagram_type"),
         "layout": optional_slide_layout(payload.get("layout")),
         "diagram_box": clean_diagram_box(payload.get("diagram_box")),
+        "full_canvas": bool(payload.get("full_canvas")),
         "hidden": optional_hidden(payload.get("hidden")),
         "background": background_with_url(
             payload.get("background"),
@@ -161,6 +164,7 @@ def serialize_step(
         "glasses_rate": optional_glasses_rate(payload.get("glasses_rate")),
         "glasses_voice_name": optional_course_voice(payload.get("glasses_voice_name")),
         "transition": clean_transition(payload.get("transition")),
+        "anim_advance": optional_anim_advance(payload.get("anim_advance")),
         "node_anims": clean_node_anims(payload.get("node_anims")),
         "interact": payload.get("interact"),
         "interact_diagram": clean_interact_diagram(payload.get("interact_diagram")),
@@ -173,12 +177,18 @@ def serialize_course(
     *,
     locale: str = "zh",
     include_steps: bool = True,
+    published: bool = False,
+    notes: bool = True,
 ) -> dict[str, Any]:
-    """Course card or editor payload."""
+    """Course card or editor payload. ``published`` reads the slides learners see.
+
+    ``notes`` False drops the speaker notes from a course shown to learners on their own.
+    """
     assets_by_id = {asset.id: asset for asset in course.assets}
     cover = None
     if course.cover_asset_id:
         cover = assets_by_id.get(course.cover_asset_id)
+    steps: Sequence[StepRow] = published_steps(course) if published else course.steps
     body: dict[str, Any] = {
         "id": course.id,
         "title": localized_text(course.title, locale),
@@ -189,11 +199,18 @@ def serialize_course(
         "is_system": bool(course.is_system),
         "cover_url": asset_url(cover),
         "updated_at": course.updated_at.isoformat() if course.updated_at else None,
+        "published_at": course.published_at.isoformat() if course.published_at else None,
     }
+    if not published:
+        body["unpublished_changes"] = has_unpublished_changes(course)
+        body["draft_version"] = int(course.draft_version or 0)
     if include_steps:
-        body["steps"] = [serialize_step(step, assets_by_id) for step in course.steps]
+        body["steps"] = [serialize_step(step, assets_by_id) for step in steps]
+        if not notes:
+            for row in body["steps"]:
+                row["notes"] = ""
     else:
-        first = course.steps[0] if course.steps else None
+        first = steps[0] if steps else None
         body["first_step"] = serialize_step(first, assets_by_id) if first else None
     return body
 
@@ -206,6 +223,7 @@ def snapshot_step_payload(step_body: dict[str, Any]) -> dict[str, Any]:
         "diagram_type": step_body.get("diagram_type"),
         "layout": optional_slide_layout(step_body.get("layout")),
         "diagram_box": clean_diagram_box(step_body.get("diagram_box")),
+        "full_canvas": bool(step_body.get("full_canvas")),
         "background": snapshot_background(step_body.get("background")),
         "topic_options": step_body.get("topic_options") or [],
         "asset_url": step_body.get("asset_url"),
@@ -230,6 +248,7 @@ def snapshot_step_payload(step_body: dict[str, Any]) -> dict[str, Any]:
         "glasses_pace": optional_glasses_pace(step_body.get("glasses_pace")),
         "glasses_rate": optional_glasses_rate(step_body.get("glasses_rate")),
         "transition": clean_transition(step_body.get("transition")),
+        "anim_advance": optional_anim_advance(step_body.get("anim_advance")),
         "node_anims": clean_node_anims(step_body.get("node_anims")),
         "interact": step_body.get("interact"),
         "interact_diagram": clean_interact_diagram(step_body.get("interact_diagram")),

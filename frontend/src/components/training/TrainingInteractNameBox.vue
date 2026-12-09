@@ -6,13 +6,20 @@
 import { computed, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { X } from '@lucide/vue'
+import { Star, X } from '@lucide/vue'
 
 import TrainingCanvasPreview from '@/components/training/TrainingCanvasPreview.vue'
 import { useLanguage } from '@/composables'
 import { useNotifications } from '@/composables/core/useNotifications'
 import { trainingCanvasLocation } from '@/composables/training/applyTrainingSnapshot'
 import { beginInteractEdit } from '@/composables/training/trainingInteractCanvas'
+import {
+  openInteractRehearsal,
+  rehearsalStarOn,
+  rehearsalStepKey,
+  rehearsalStudents,
+  toggleRehearsalStar,
+} from '@/composables/training/trainingInteractRehearsal'
 import { boxStyle, diagramBox, layoutShowsDiagram } from '@/config/trainingSlideLayouts'
 import { useAuthStore } from '@/stores/auth'
 import { useTrainingStore } from '@/stores/training'
@@ -37,10 +44,52 @@ const router = useRouter()
 const rows = ref<InteractDiagramRow[]>([])
 const reviewStep = ref<TrainingCourseStep | null>(null)
 const reviewName = ref('')
+const reviewIndex = ref(-1)
+const stepKey = computed(() => rehearsalStepKey(props.step))
 let timer = 0
+let reviewTicket = 0
+
+interface ReviewEntry {
+  key: string
+  name: string
+  spec: Record<string, unknown> | null
+  userId?: number
+}
 
 const diagramType = computed(() => props.step.interact_diagram || '')
+const trying = computed(() => props.role === 'author')
+const showEdit = computed(() => props.role === 'student' || trying.value)
 const liveRole = computed(() => props.role === 'student' || props.role === 'teacher')
+
+interface ListedName {
+  key: string
+  name: string
+  spec: Record<string, unknown> | null
+}
+
+function copySpec(
+  spec: Record<string, unknown> | null | undefined
+): Record<string, unknown> | null {
+  if (!spec || typeof spec !== 'object') return null
+  return JSON.parse(JSON.stringify(spec)) as Record<string, unknown>
+}
+
+const listed = computed<ListedName[]>(() => {
+  if (!trying.value) return []
+  const students = rehearsalStudents(rehearsalStepKey(props.step))
+  return [
+    {
+      key: 'default',
+      name: t('training.builder.interactDefault'),
+      spec: copySpec(props.step.diagram_spec),
+    },
+    ...students.map((row) => ({
+      key: `student-${row.id}`,
+      name: t('training.builder.interactStudent', { n: row.id }),
+      spec: row.spec,
+    })),
+  ]
+})
 const diagramDockStyle = computed(() =>
   layoutShowsDiagram(props.step.layout) ? boxStyle(diagramBox(props.step)) : null
 )
@@ -68,6 +117,7 @@ watch(
     stopPoll()
     rows.value = []
     reviewStep.value = null
+    reviewIndex.value = -1
     if (!liveRole.value || !diagramType.value) return
     void refresh()
     timer = window.setInterval(() => {
@@ -80,6 +130,10 @@ watch(
 onUnmounted(stopPoll)
 
 async function edit(): Promise<void> {
+  if (trying.value) {
+    if (!openInteractRehearsal(props.step)) notify.warningKey('training.builder.interactTryBlocked')
+    return
+  }
   const target = trainingCanvasLocation(route.path, diagramType.value)
   if (!target) return
   const orgId = training.snapshot.org_id
@@ -97,26 +151,93 @@ async function edit(): Promise<void> {
   await router.push(target)
 }
 
-async function openRow(row: InteractDiagramRow): Promise<void> {
+function reviewEntries(): ReviewEntry[] {
+  if (trying.value) {
+    return listed.value.map((row) => ({ key: row.key, name: row.name, spec: row.spec }))
+  }
+  return rows.value.map((row) => ({
+    key: `user-${row.user_id}`,
+    name: row.name,
+    spec: null,
+    userId: row.user_id,
+  }))
+}
+
+function canvasStep(spec: Record<string, unknown> | null, key: string): TrainingCourseStep {
+  return {
+    id: `review-${key}`,
+    position: props.step.position,
+    type: 'canvas',
+    page_key: 'canvas',
+    diagram_type: diagramType.value,
+    diagram_spec: spec,
+  }
+}
+
+const canReviewPrev = computed(() => reviewIndex.value > 0)
+const canReviewNext = computed(() => {
+  const count = trying.value ? listed.value.length : rows.value.length
+  return reviewIndex.value >= 0 && reviewIndex.value < count - 1
+})
+const reviewStarred = computed(() => {
+  const row = reviewEntries()[reviewIndex.value]
+  return Boolean(row && rehearsalStarOn(stepKey.value, row.key))
+})
+const reviewKey = computed(() => reviewEntries()[reviewIndex.value]?.key || '')
+
+async function showAt(index: number): Promise<void> {
+  const list = reviewEntries()
+  const row = list[index]
+  if (!row) return
+  const ticket = (reviewTicket += 1)
+  if (row.userId == null) {
+    reviewIndex.value = index
+    reviewName.value = row.name
+    reviewStep.value = canvasStep(row.spec, row.key)
+    return
+  }
   const orgId = training.snapshot.org_id
   if (props.role !== 'teacher' || orgId == null) return
   try {
-    const saved = await readInteractDiagram(orgId, row.user_id)
+    const saved = await readInteractDiagram(orgId, row.userId)
+    if (ticket !== reviewTicket) return
+    reviewIndex.value = index
     reviewName.value = saved.name || row.name
-    reviewStep.value = {
-      position: props.step.position,
-      type: 'canvas',
-      page_key: 'canvas',
-      diagram_type: diagramType.value,
-      diagram_spec: saved.spec,
-    }
+    reviewStep.value = canvasStep(saved.spec, row.key)
   } catch {
+    if (ticket !== reviewTicket) return
     notify.errorKey('training.builder.interactDiagramFailed')
   }
 }
 
+function openRow(row: InteractDiagramRow): void {
+  const index = reviewEntries().findIndex((entry) => entry.userId === row.user_id)
+  if (index >= 0) void showAt(index)
+}
+
+function openListed(row: ListedName): void {
+  const index = reviewEntries().findIndex((entry) => entry.key === row.key)
+  if (index >= 0) void showAt(index)
+}
+
+function stepReview(delta: number): void {
+  void showAt(reviewIndex.value + delta)
+}
+
+function marked(rowKey: string): boolean {
+  return rehearsalStarOn(stepKey.value, rowKey)
+}
+
+function toggleStar(): void {
+  const row = reviewEntries()[reviewIndex.value]
+  if (!row) return
+  toggleRehearsalStar(stepKey.value, row.key)
+}
+
 function closeReview(): void {
+  reviewTicket += 1
   reviewStep.value = null
+  reviewIndex.value = -1
 }
 </script>
 
@@ -129,12 +250,27 @@ function closeReview(): void {
     <p class="name-box__title">
       <I18nText k="training.builder.interactDiagramBox" />
     </p>
-    <p
-      v-if="role === 'author'"
-      class="name-box__empty"
-    >
-      <I18nText k="training.builder.interactDiagramWaiting" />
-    </p>
+    <ul v-if="trying">
+      <li
+        v-for="row in listed"
+        :key="row.key"
+      >
+        <button
+          type="button"
+          class="name-box__person"
+          @click="openListed(row)"
+        >
+          <Star
+            v-if="marked(row.key)"
+            class="name-box__mark"
+            :size="13"
+            fill="currentColor"
+            aria-hidden="true"
+          />
+          <span>{{ row.name }}</span>
+        </button>
+      </li>
+    </ul>
     <p
       v-else-if="rows.length === 0"
       class="name-box__empty"
@@ -149,15 +285,23 @@ function closeReview(): void {
         <button
           v-if="role === 'teacher'"
           type="button"
+          class="name-box__person"
           @click="openRow(row)"
         >
-          {{ row.name }}
+          <Star
+            v-if="marked(`user-${row.user_id}`)"
+            class="name-box__mark"
+            :size="13"
+            fill="currentColor"
+            aria-hidden="true"
+          />
+          <span>{{ row.name }}</span>
         </button>
         <span v-else>{{ row.name }}</span>
       </li>
     </ul>
     <button
-      v-if="role === 'student' && !diagramDockStyle"
+      v-if="showEdit && !diagramDockStyle"
       type="button"
       class="name-box__edit"
       @click="edit"
@@ -166,7 +310,7 @@ function closeReview(): void {
     </button>
   </aside>
   <div
-    v-if="role === 'student' && diagramType && diagramDockStyle"
+    v-if="showEdit && diagramType && diagramDockStyle"
     class="name-box__dock"
     :style="diagramDockStyle"
   >
@@ -200,12 +344,48 @@ function closeReview(): void {
       </header>
       <div class="name-box__frame">
         <TrainingCanvasPreview
+          :key="reviewKey"
           :diagram-type="reviewStep.diagram_type"
           :step="reviewStep"
           :interactive="false"
           :publish-bridge="false"
         />
       </div>
+      <footer class="name-box__nav">
+        <button
+          type="button"
+          :disabled="!canReviewPrev"
+          @click="stepReview(-1)"
+        >
+          <I18nText k="training.builder.interactReviewPrev" />
+        </button>
+        <button
+          type="button"
+          :disabled="!canReviewNext"
+          @click="stepReview(1)"
+        >
+          <I18nText k="training.builder.interactReviewNext" />
+        </button>
+        <button
+          type="button"
+          @click="closeReview"
+        >
+          <I18nText k="training.builder.interactReviewExit" />
+        </button>
+        <button
+          type="button"
+          :class="{ 'is-on': reviewStarred }"
+          :aria-pressed="reviewStarred"
+          :aria-label="t('training.builder.interactReviewStar')"
+          @click="toggleStar"
+        >
+          <Star
+            :size="15"
+            :fill="reviewStarred ? 'currentColor' : 'none'"
+            aria-hidden="true"
+          />
+        </button>
+      </footer>
     </div>
   </div>
 </template>
@@ -262,6 +442,15 @@ function closeReview(): void {
 .name-box li button {
   border-radius: 6px;
   cursor: pointer;
+}
+.name-box li button.name-box__person {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.name-box__mark {
+  flex-shrink: 0;
+  color: #ca8a04;
 }
 .name-box li button:hover {
   background: #f5f5f4;
@@ -324,5 +513,37 @@ function closeReview(): void {
   overflow: hidden;
   border-radius: 12px;
   background: #fff;
+}
+.name-box__nav {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+.name-box__nav button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  min-width: 2.4rem;
+  padding: 0 0.9rem;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.12);
+  color: #fafaf9;
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.name-box__nav button:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.22);
+}
+.name-box__nav button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.name-box__nav button.is-on {
+  color: #facc15;
+  border-color: #facc15;
 }
 </style>

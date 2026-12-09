@@ -1,8 +1,8 @@
 .elem-anim {
   animation-timing-function: ease;
   animation-fill-mode: both;
-  animation-duration: var(--elem-anim-ms, 500ms);
-  animation-delay: var(--elem-anim-delay, 0ms);
+  animation-duration: 500ms;
+  animation-delay: 0ms;
 }
 .elem-anim--appear {
   animation-name: elem-appear;
