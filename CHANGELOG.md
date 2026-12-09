@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.255] - 2026-12-09
+
+> **A paid school version shows its own MindMate. Trial, including an expired subscription, shows MindMate.**
+
+### Changed
+
+- **Privatization** — 基础教研版, 标准教研版, and 校本共建版 are privatized from the school version alone. The saved agent name, avatar, and a dedicated Dify key no longer decide it. 体验版 is not privatized.
+- **What people see** — Login and the account session omit the saved name and avatar on 体验版, so the sidebar, MindMate page, and ribbon show MindMate. A paid version shows the saved name and avatar.
+- **What MindMate receives** — Chat and a seminar @-mention use the saved name and alias only on a paid version. Trial sends MindMate and does not match a custom @-name.
+- **Admin copy** — The agent name and alias hints say that a paid version shows the saved name and that trial always shows MindMate.
+
+### Tests
+
+- [`tests/test_org_privatization.py`](tests/test_org_privatization.py) covers a paid version, trial, an unknown version, and an expired subscription.
+- [`tests/test_org_dify_inputs.py`](tests/test_org_dify_inputs.py) and [`tests/test_mindmate_seminar_mention.py`](tests/test_mindmate_seminar_mention.py) cover the name sent to MindMate and which @-names match.
+- [`frontend/tests/orgPrivatization.spec.ts`](frontend/tests/orgPrivatization.spec.ts) covers the admin table falling back to the school version.
+
 ## [5.180.254] - 2026-12-09
 
 > **A seminar can pin one selected sentence, and each exam question can be replaced on its own.**

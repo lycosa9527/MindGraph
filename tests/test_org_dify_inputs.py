@@ -18,7 +18,6 @@ from services.dify.org_dify_inputs import (
 )
 
 _AVATAR = "/static/org_mindmate_avatars/2/avatar.png"
-_DIFY_URL = "https://dify.example.com/v1"
 
 
 def _org(**fields: object) -> Organization:
@@ -37,12 +36,11 @@ def _org(**fields: object) -> Organization:
 
 
 def _privatized(**fields: object) -> Organization:
-    """Organization that meets the privatization gate."""
+    """Paid school version. Persona uses the saved name; trial does not."""
     base: dict[str, object] = {
+        "school_tier": "standard",
         "mindmate_agent_name": "八一思行者",
         "mindmate_agent_avatar_url": _AVATAR,
-        "dify_api_base_url": _DIFY_URL,
-        "dify_api_key": "key",
         "name": "八一",
         "display_name": "北京市八一学校附属玉泉中学",
     }

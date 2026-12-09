@@ -6,13 +6,13 @@ Dify Start-node variables sent by MindGraph: `mg_agent_name`, `mg_agent_alias`, 
 
 ## What we send
 
-| Dify Start variable | Source | Not privatized (trial / incomplete 私有化) | Privatized |
+| Dify Start variable | Source | 体验版 | Paid school version |
 |---------------------|--------|------------------------------------------|------------|
 | `mg_agent_name` | `mindmate_agent_name` | `"MindMate"` | saved name |
 | `mg_agent_alias` | `mindmate_agent_alias` | `"MindMate"` | saved alias, else agent name |
 | `mg_school_name` | `display_name` or `name` | always school name | same |
 
-Gate: existing [`organization_is_privatized`](../../utils/auth/org_privatization.py) (name + avatar + dedicated Dify key). Do not send a leftover typed name when 私有化 is incomplete.
+Gate: [`organization_is_privatized`](../../utils/auth/org_privatization.py) reads only the effective school version. 体验版, including an expired subscription, sends `MindMate`. 基础教研版, 标准教研版, and 校本共建版 send the saved name and alias. Agent name, avatar, and Dify credentials do not decide the gate.
 
 Keep existing `mg_dify_user` / `mg_conversation_id`. Overwrite the three persona keys after MindBot `dify_inputs_json` and after any browser `inputs`.
 
@@ -37,7 +37,7 @@ Wired on [`Organization`](../../models/domain/auth.py). Save/list through [`orga
 
 组织管理 → 编辑 → MindMate鉴权 ([`AdminSchoolDifySettings.vue`](../../frontend/src/components/admin/AdminSchoolDifySettings.vue)) sets 智能体名称, 智能体别名, 学校名称 (`display_name`), and the avatar. School name is the same column as 常规 tab 「更改组织名字」. i18n keys live in [`zh/admin.ts`](../../frontend/src/locales/messages/zh/admin.ts) and [`en/admin.ts`](../../frontend/src/locales/messages/en/admin.ts); other locales were filled from English.
 
-Chat paths load the organization row. The Redis org cache ([`redis_org_cache.py`](../../services/redis/cache/redis_org_cache.py)) also stores the alias so a later cache read does not drop it. A hash written before that field existed is a cache miss and is reloaded. Persona injection does not use the cache, because the hash does not include Dify credentials required by the privatization gate.
+Chat paths load the organization row. The Redis org cache ([`redis_org_cache.py`](../../services/redis/cache/redis_org_cache.py)) also stores the alias and avatar so a later cache read does not drop them. A hash written before that field existed is a cache miss and is reloaded. Persona injection loads the organization row directly.
 
 ## Inject helper
 
@@ -51,7 +51,7 @@ Merged after `mg_dify_user` / `mg_conversation_id` in:
 
 Org-linked MindBot turns open the Dify client with [`resolve_mindmate_dify_client`](../../services/dify/org_mindmate_client.py), the same live resolver as web chat (active server, failover, org timeout). A bot set to custom Dify keeps its own URL and key, and still receives the three Start variables.
 
-No frontend chat change. The browser is not the source of these keys.
+Login and `/me` omit the saved name and avatar for 体验版, so the sidebar, MindMate page, and ribbon show MindMate. Chat inputs still come from the server, not the browser.
 
 ## Checklist
 
@@ -64,5 +64,4 @@ No frontend chat change. The browser is not the source of these keys.
 
 - Dify Docker conversation remap (old `conversation_id`s onto the unified app **before** any mass key cutover)
 - Mass `DIFY_API_KEY` / org key cutover
-- Changing the privatization rule
 - Editing Dify YAML in this repo

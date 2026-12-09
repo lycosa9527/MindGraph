@@ -1,16 +1,15 @@
+import { isPaidSchoolTier, normalizeSchoolTier } from '@/constants/schoolTier'
+
 /**
  * Derived organization privatization state for admin organization tables.
- * Prefer API `is_privatized`; fall back to raw fields for older responses.
+ * Prefer API `is_privatized`. Older responses fall back to the school version:
+ * a paid tier is privatized, and 体验版 is not.
  */
 export function isOrgPrivatized(row: Record<string, unknown>): boolean {
   if (typeof row.is_privatized === 'boolean') {
     return row.is_privatized
   }
-  const agentName = String(row.mindmate_agent_name ?? '').trim()
-  const avatarUrl = String(row.mindmate_agent_avatar_url ?? '').trim()
-  const hasDedicatedDify =
-    Boolean(String(row.dify_api_base_url ?? '').trim()) && Boolean(row.dify_api_key_masked)
-  return Boolean(agentName && avatarUrl && hasDedicatedDify)
+  return isPaidSchoolTier(normalizeSchoolTier(row.school_tier))
 }
 
 const PRIVATIZED_FILTER_VALUE_YES = 'yes'

@@ -12,22 +12,20 @@ describe('isOrgPrivatized', () => {
     expect(isOrgPrivatized({ is_privatized: false, dify_api_key_masked: '****' })).toBe(false)
   })
 
-  it('falls back to raw fields when is_privatized is missing', () => {
+  it('falls back to the school version when is_privatized is missing', () => {
     expect(isOrgPrivatized({})).toBe(false)
-    expect(isOrgPrivatized({ mindmate_agent_name: '小助手' })).toBe(false)
-    expect(
-      isOrgPrivatized({ mindmate_agent_avatar_url: '/static/org_mindmate_avatars/1/avatar.png' })
-    ).toBe(false)
-    expect(isOrgPrivatized({ dify_api_key_masked: 'app-****' })).toBe(false)
+    expect(isOrgPrivatized({ school_tier: 'trial' })).toBe(false)
+    expect(isOrgPrivatized({ school_tier: 'unknown' })).toBe(false)
     expect(
       isOrgPrivatized({
+        school_tier: 'trial',
         mindmate_agent_name: '小助手',
         mindmate_agent_avatar_url: '/static/org_mindmate_avatars/1/avatar.png',
-        dify_api_base_url: 'https://dify.example.com/v1',
-        dify_api_key_masked: 'app-****',
       })
-    ).toBe(true)
-    expect(isOrgPrivatized({ mindmate_agent_name: '   ', dify_api_key_masked: null })).toBe(false)
+    ).toBe(false)
+    expect(isOrgPrivatized({ school_tier: 'lite' })).toBe(true)
+    expect(isOrgPrivatized({ school_tier: 'standard' })).toBe(true)
+    expect(isOrgPrivatized({ school_tier: 'professional' })).toBe(true)
   })
 })
 

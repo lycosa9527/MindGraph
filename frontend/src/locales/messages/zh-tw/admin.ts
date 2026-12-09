@@ -947,9 +947,11 @@ export default {
   'admin.schoolModal.mindbotCreateHint': '正在創建新的 MindBot 配置（每校最多 {cap} 個）。',
   'admin.schoolMindmateAgentSection': 'MindMate 智能體',
   'admin.schoolMindmateAgentName': '智能體名稱',
-  'admin.schoolMindmateAgentNameHint': '側邊欄與 MindMate 中顯示該名稱；留空則顯示 MindMate。',
+  'admin.schoolMindmateAgentNameHint':
+    '付費學校版本在側邊欄和 MindMate 中顯示該名稱。體驗版始終顯示 MindMate。',
   'admin.schoolMindmateAgentAlias': 'Agent alias',
-  'admin.schoolMindmateAgentAliasHint': 'Short name sent to MindMate. When the school is privatized and this is empty, the agent name is used.',
+  'admin.schoolMindmateAgentAliasHint':
+    '發給 MindMate 的小名。付費學校版本留空時使用智能體名稱。體驗版發送 MindMate。',
   'admin.schoolMindmateSchoolName': 'School name',
   'admin.schoolMindmateSchoolNameHint': 'School name sent to MindMate. Leave empty to use the organization name. Same field as Change organization name on the General tab.',
   'admin.schoolMindmateAgentAvatar': '智能體形象',

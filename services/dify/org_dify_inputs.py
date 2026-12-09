@@ -32,7 +32,7 @@ def persona_inputs_for_org(org: Optional[Organization]) -> dict[str, str]:
     """
     Build the three Start variables for one organization.
 
-    Incomplete privatization keeps the public MindMate name and alias.
+    体验版 keeps the public MindMate name and alias.
     School name is display_name, then the organization name.
     """
     if org is None:

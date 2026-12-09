@@ -1005,9 +1005,11 @@ export default {
   'admin.schoolModal.mindbotCreateHint': '正在创建新的 MindBot 配置（每校最多 {cap} 个）。',
   'admin.schoolMindmateAgentSection': 'MindMate 智能体',
   'admin.schoolMindmateAgentName': '智能体名称',
-  'admin.schoolMindmateAgentNameHint': '侧边栏与 MindMate 中显示该名称；留空则显示 MindMate。',
+  'admin.schoolMindmateAgentNameHint':
+    '付费学校版本在侧边栏和 MindMate 中显示该名称。体验版始终显示 MindMate。',
   'admin.schoolMindmateAgentAlias': '智能体别名',
-  'admin.schoolMindmateAgentAliasHint': '发给 MindMate 的小名。已私有化且留空时，使用智能体名称。',
+  'admin.schoolMindmateAgentAliasHint':
+    '发给 MindMate 的小名。付费学校版本留空时使用智能体名称。体验版发送 MindMate。',
   'admin.schoolMindmateSchoolName': '学校名称',
   'admin.schoolMindmateSchoolNameHint':
     '发给 MindMate 的学校名称。留空则使用组织名称。与常规页「更改组织名字」是同一字段。',

@@ -30,12 +30,18 @@ def test_message_mentions_school_agent_alias() -> None:
 
 
 def test_mention_aliases_from_org_uses_name_and_alias() -> None:
-    """@-mentions follow the saved agent name and 小名, not the user row."""
-    org = SimpleNamespace(mindmate_agent_name="八一思行者", mindmate_agent_alias=" 小思 ")
+    """A paid school version matches the saved agent name and 小名."""
+    org = SimpleNamespace(
+        school_tier="standard",
+        mindmate_agent_name="八一思行者",
+        mindmate_agent_alias=" 小思 ",
+    )
     assert mention_aliases_from_org(org) == ("八一思行者", "小思")
     assert message_mentions_mindmate("@小思 你好", mention_aliases_from_org(org)) is True
-    blank = SimpleNamespace(mindmate_agent_name="  ", mindmate_agent_alias=None)
+    blank = SimpleNamespace(school_tier="standard", mindmate_agent_name="  ", mindmate_agent_alias=None)
     assert not mention_aliases_from_org(blank)
+    trial = SimpleNamespace(school_tier="trial", mindmate_agent_name="八一思行者", mindmate_agent_alias="小思")
+    assert not mention_aliases_from_org(trial)
 
 
 def test_mention_accepts_cjk_after_mindmate_and_rejects_email() -> None:

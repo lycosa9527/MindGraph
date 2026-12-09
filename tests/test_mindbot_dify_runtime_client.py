@@ -120,6 +120,7 @@ async def test_chat_inputs_send_three_start_variables(monkeypatch: pytest.Monkey
         return SimpleNamespace(
             name="八一",
             display_name="北京市八一学校附属玉泉中学",
+            school_tier="standard",
             mindmate_agent_name="八一思行者",
             mindmate_agent_alias="小思",
             mindmate_agent_avatar_url=_AVATAR,
