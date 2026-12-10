@@ -370,6 +370,24 @@ function getNodeHeight(
   return measured ?? estimate ?? DEFAULT_NODE_HEIGHT
 }
 
+/**
+ * Painted box height for connection anchors.
+ * Connectors and the underline bar resolve the box the same way (DOM height,
+ * then estimate). Anchoring on the larger restack height put a sole underline
+ * child a few px off its parent mid and the flat stem drew as a slope.
+ */
+function getNodePaintHeight(
+  nodeId: string,
+  nodeMap: Map<string, DiagramNode>,
+  nodeHeights: Record<string, number>
+): number {
+  return (
+    nodeHeights[nodeId] ??
+    positiveLayoutSize(nodeMap.get(nodeId)?.data?.estimatedHeight) ??
+    DEFAULT_NODE_HEIGHT
+  )
+}
+
 function getNodeAnchorY(
   nodeId: string,
   nodeTopY: number,
@@ -378,7 +396,7 @@ function getNodeAnchorY(
   diagramStyleId?: string | null
 ): number {
   const node = nodeMap.get(nodeId)
-  const h = getNodeHeight(nodeId, nodeMap, nodeHeights, diagramStyleId)
+  const h = getNodePaintHeight(nodeId, nodeMap, nodeHeights)
   const shape = resolveMindMapNodeShape(
     { id: nodeId, type: node?.type ?? 'branch', style: node?.style },
     diagramStyleId
@@ -395,7 +413,7 @@ function getNodeTopYForAnchor(
   diagramStyleId?: string | null
 ): number {
   const node = nodeMap.get(nodeId)
-  const h = getNodeHeight(nodeId, nodeMap, nodeHeights, diagramStyleId)
+  const h = getNodePaintHeight(nodeId, nodeMap, nodeHeights)
   const shape = resolveMindMapNodeShape(
     { id: nodeId, type: node?.type ?? 'branch', style: node?.style },
     diagramStyleId
@@ -631,8 +649,14 @@ function correctYPositions(
   }
 
   const newY = new Map<string, number>()
-  /** One span per node per restack — assignSubtreeY would otherwise re-walk each subtree. */
-  const subtreeSpanCache = new Map<string, number>()
+
+  interface SubtreeExtent {
+    span: number
+    topShape: NodeShape
+    bottomShape: NodeShape
+  }
+  /** One extent per node per restack — each is a scratch placement of the subtree. */
+  const subtreeExtentCache = new Map<string, SubtreeExtent>()
 
   function shapeOf(nodeId: string): NodeShape {
     const node = nodeMap.get(nodeId)
@@ -642,36 +666,18 @@ function correctYPositions(
     )
   }
 
-  function firstLeafId(nodeId: string): string {
-    let cur = nodeId
-    while (!collapsedNodeIds.has(cur)) {
-      const kids = childrenMap.get(cur)
-      if (!kids?.length) return cur
-      const next = kids[0]
-      if (next == null) return cur
-      cur = next
-    }
-    return cur
-  }
-
-  function lastLeafId(nodeId: string): string {
-    let cur = nodeId
-    while (!collapsedNodeIds.has(cur)) {
-      const kids = childrenMap.get(cur)
-      if (!kids?.length) return cur
-      const next = kids[kids.length - 1]
-      if (next == null) return cur
-      cur = next
-    }
-    return cur
-  }
-
   function siblingGapBetween(upperId: string, lowerId: string): number {
-    return mindMapAdaptiveSiblingGap(shapeOf(lastLeafId(upperId)), shapeOf(firstLeafId(lowerId)))
+    return mindMapAdaptiveSiblingGap(
+      subtreeExtent(upperId).bottomShape,
+      subtreeExtent(lowerId).topShape
+    )
   }
 
   function branchGapBetween(upperId: string, lowerId: string): number {
-    return mindMapAdaptiveBranchGap(shapeOf(lastLeafId(upperId)), shapeOf(firstLeafId(lowerId)))
+    return mindMapAdaptiveBranchGap(
+      subtreeExtent(upperId).bottomShape,
+      subtreeExtent(lowerId).topShape
+    )
   }
 
   function sumSiblingGaps(kids: string[]): number {
@@ -686,32 +692,90 @@ function correctYPositions(
   }
 
   function computeSubtreeSpan(nodeId: string): number {
-    const cached = subtreeSpanCache.get(nodeId)
-    if (cached !== undefined) return cached
-    const h = getNodeHeight(nodeId, nodeMap, nodeHeights, diagramStyleId)
-    if (collapsedNodeIds.has(nodeId)) {
-      subtreeSpanCache.set(nodeId, h)
-      return h
-    }
-    const kids = childrenMap.get(nodeId)
-    if (!kids || kids.length === 0) {
-      subtreeSpanCache.set(nodeId, h)
-      return h
-    }
-    const childSpans = kids.map((kid) => computeSubtreeSpan(kid))
-    const childrenTotalSpan = childSpans.reduce((a, b) => a + b, 0) + sumSiblingGaps(kids)
-    const span = Math.max(h, childrenTotalSpan)
-    subtreeSpanCache.set(nodeId, span)
-    return span
+    return subtreeExtent(nodeId).span
   }
 
-  function assignSubtreeY(nodeId: string, startY: number): number {
+  /**
+   * Vertical extent the subtree really occupies once placed, and the shapes on
+   * its top and bottom edges. Anchor alignment (sole underline child,
+   * parent-taller fans) can push nodes past the parent box, and the edge node
+   * is not always the first/last leaf. Either mismatch with
+   * resolveMindMapSiblingSubtreeOverlaps made it shove siblings apart after
+   * the pack, leaving their parent off-centre. Edge picking (painted height,
+   * tie goes to the later node) follows that pass.
+   */
+  function subtreeExtent(nodeId: string): SubtreeExtent {
+    const cached = subtreeExtentCache.get(nodeId)
+    if (cached !== undefined) return cached
+    const scratch = new Map<string, number>()
+    const span = placeSubtree(nodeId, 0, scratch)
+    let topId = nodeId
+    let topY = scratch.get(nodeId) ?? 0
+    let bottomId = nodeId
+    let bottomY = topY + getNodePaintHeight(nodeId, nodeMap, nodeHeights)
+    for (const id of visibleSubtreeIds(nodeId)) {
+      if (id === nodeId) continue
+      const y = scratch.get(id)
+      if (y == null) continue
+      if (y <= topY + 0.01) {
+        topY = y
+        topId = id
+      }
+      const bottom = y + getNodePaintHeight(id, nodeMap, nodeHeights)
+      if (bottom >= bottomY - 0.01) {
+        bottomY = bottom
+        bottomId = id
+      }
+    }
+    const extent = { span, topShape: shapeOf(topId), bottomShape: shapeOf(bottomId) }
+    subtreeExtentCache.set(nodeId, extent)
+    return extent
+  }
+
+  function visibleSubtreeIds(rootId: string): string[] {
+    const ids: string[] = []
+    const stack = [rootId]
+    while (stack.length > 0) {
+      const id = stack.pop()
+      if (id == null) continue
+      ids.push(id)
+      if (collapsedNodeIds.has(id)) continue
+      for (const kid of childrenMap.get(id) ?? []) stack.push(kid)
+    }
+    return ids
+  }
+
+  function shiftSubtree(out: Map<string, number>, rootId: string, delta: number): void {
+    if (delta === 0) return
+    for (const id of visibleSubtreeIds(rootId)) {
+      const y = out.get(id)
+      if (y != null) out.set(id, y + delta)
+    }
+  }
+
+  /** Place the subtree so its top edge sits exactly at startY; returns its bottom edge. */
+  function placeSubtree(nodeId: string, startY: number, out: Map<string, number>): number {
+    layoutSubtreeAt(nodeId, startY, out)
+    let top = Infinity
+    let bottom = -Infinity
+    for (const id of visibleSubtreeIds(nodeId)) {
+      const y = out.get(id)
+      if (y == null) continue
+      top = Math.min(top, y)
+      bottom = Math.max(bottom, y + getNodeHeight(id, nodeMap, nodeHeights, diagramStyleId))
+    }
+    if (!Number.isFinite(top)) return startY
+    shiftSubtree(out, nodeId, startY - top)
+    return bottom + (startY - top)
+  }
+
+  function layoutSubtreeAt(nodeId: string, startY: number, out: Map<string, number>): void {
     const h = getNodeHeight(nodeId, nodeMap, nodeHeights, diagramStyleId)
     const kids = childrenMap.get(nodeId)
 
     if (!kids || kids.length === 0 || collapsedNodeIds.has(nodeId)) {
-      newY.set(nodeId, startY)
-      return startY + h
+      out.set(nodeId, startY)
+      return
     }
 
     const childSpans = kids.map((kid) => computeSubtreeSpan(kid))
@@ -727,9 +791,8 @@ function correctYPositions(
       !collapsedNodeIds.has(nodeId) &&
       isUnderlineMindMapNode(soleChildId, nodeMap, diagramStyleId)
     ) {
-      newY.set(nodeId, startY)
+      out.set(nodeId, startY)
       const parentAnchorY = getNodeAnchorY(nodeId, startY, nodeMap, nodeHeights, diagramStyleId)
-      const soleChildKids = childrenMap.get(soleChildId)
       const provisionalTop = getNodeTopYForAnchor(
         soleChildId,
         parentAnchorY,
@@ -738,18 +801,10 @@ function correctYPositions(
         diagramStyleId
       )
 
-      if (!soleChildKids || soleChildKids.length === 0) {
-        newY.set(soleChildId, provisionalTop)
-        return Math.max(
-          startY + h,
-          provisionalTop + getNodeHeight(soleChildId, nodeMap, nodeHeights, diagramStyleId)
-        )
-      }
-
       // Layout grandchildren, then rigid-shift so the direct child's anchor still
       // matches the parent (fan stays relative; stem stays flat).
-      const subtreeEnd = assignSubtreeY(soleChildId, provisionalTop)
-      const laidOutTop = newY.get(soleChildId) ?? provisionalTop
+      placeSubtree(soleChildId, provisionalTop, out)
+      const laidOutTop = out.get(soleChildId) ?? provisionalTop
       const laidOutAnchor = getNodeAnchorY(
         soleChildId,
         laidOutTop,
@@ -757,58 +812,10 @@ function correctYPositions(
         nodeHeights,
         diagramStyleId
       )
-      const delta = parentAnchorY - laidOutAnchor
-      if (Math.abs(delta) >= 0.5) {
-        const stack = [soleChildId]
-        while (stack.length > 0) {
-          const id = stack.pop()
-          if (id == null) continue
-          const y = newY.get(id)
-          if (y != null) newY.set(id, y + delta)
-          const nested = childrenMap.get(id)
-          if (nested) {
-            for (const kid of nested) stack.push(kid)
-          }
-        }
-      }
-      return Math.max(startY + h, subtreeEnd + delta)
+      shiftSubtree(out, soleChildId, parentAnchorY - laidOutAnchor)
+      return
     }
 
-    if (childrenTotalSpan >= h) {
-      let y = startY
-      for (let i = 0; i < kids.length; i++) {
-        if (i > 0) {
-          const prev = kids[i - 1]
-          const cur = kids[i]
-          if (prev != null && cur != null) y += siblingGapBetween(prev, cur)
-        }
-        y = assignSubtreeY(kids[i], y)
-      }
-      const firstKid = kids[0]
-      const lastKid = kids[kids.length - 1]
-      const firstKidTopY = newY.get(firstKid) ?? startY
-      const lastKidTopY = newY.get(lastKid) ?? startY
-      const firstAnchorY = getNodeAnchorY(
-        firstKid,
-        firstKidTopY,
-        nodeMap,
-        nodeHeights,
-        diagramStyleId
-      )
-      const lastAnchorY = getNodeAnchorY(lastKid, lastKidTopY, nodeMap, nodeHeights, diagramStyleId)
-      const anchorCenter = (firstAnchorY + lastAnchorY) / 2
-      newY.set(
-        nodeId,
-        getNodeTopYForAnchor(nodeId, anchorCenter, nodeMap, nodeHeights, diagramStyleId)
-      )
-      return y
-    }
-
-    // Parent taller than the fan: stack kids, then rigid-shift so the
-    // first/last connection-anchor midpoint matches the parent anchor
-    // (box-span mid left underline L2 below the stem).
-    newY.set(nodeId, startY)
-    const parentAnchorY = getNodeAnchorY(nodeId, startY, nodeMap, nodeHeights, diagramStyleId)
     let y = startY
     for (let i = 0; i < kids.length; i++) {
       if (i > 0) {
@@ -816,42 +823,51 @@ function correctYPositions(
         const cur = kids[i]
         if (prev != null && cur != null) y += siblingGapBetween(prev, cur)
       }
-      y = assignSubtreeY(kids[i], y)
+      y = placeSubtree(kids[i], y, out)
     }
     const firstKid = kids[0]
     const lastKid = kids[kids.length - 1]
-    const firstKidTopY = newY.get(firstKid) ?? startY
-    const lastKidTopY = newY.get(lastKid) ?? startY
     const firstAnchorY = getNodeAnchorY(
       firstKid,
-      firstKidTopY,
+      out.get(firstKid) ?? startY,
       nodeMap,
       nodeHeights,
       diagramStyleId
     )
-    const lastAnchorY = getNodeAnchorY(lastKid, lastKidTopY, nodeMap, nodeHeights, diagramStyleId)
-    const delta = parentAnchorY - (firstAnchorY + lastAnchorY) / 2
-    if (Math.abs(delta) >= 0.5) {
-      for (const kidId of kids) {
-        shiftSubtreeInNewY(kidId, delta)
-      }
+    const lastAnchorY = getNodeAnchorY(
+      lastKid,
+      out.get(lastKid) ?? startY,
+      nodeMap,
+      nodeHeights,
+      diagramStyleId
+    )
+    const anchorCenter = (firstAnchorY + lastAnchorY) / 2
+
+    if (childrenTotalSpan >= h) {
+      out.set(
+        nodeId,
+        getNodeTopYForAnchor(nodeId, anchorCenter, nodeMap, nodeHeights, diagramStyleId)
+      )
+      return
     }
-    return Math.max(startY + h, y + delta)
+
+    // Parent taller than the fan: rigid-shift the kids so the first/last
+    // connection-anchor midpoint matches the parent anchor
+    // (box-span mid left underline L2 below the stem).
+    out.set(nodeId, startY)
+    const parentAnchorY = getNodeAnchorY(nodeId, startY, nodeMap, nodeHeights, diagramStyleId)
+    for (const kidId of kids) {
+      shiftSubtree(out, kidId, parentAnchorY - anchorCenter)
+    }
+  }
+
+  function assignSubtreeY(nodeId: string, startY: number): number {
+    return placeSubtree(nodeId, startY, newY)
   }
 
   function shiftSubtreeInNewY(rootId: string, delta: number): void {
     if (Math.abs(delta) < 0.5) return
-    const stack = [rootId]
-    while (stack.length > 0) {
-      const id = stack.pop()
-      if (id == null) continue
-      const y = newY.get(id)
-      if (y != null) newY.set(id, y + delta)
-      const kids = childrenMap.get(id)
-      if (kids) {
-        for (const kid of kids) stack.push(kid)
-      }
-    }
+    shiftSubtree(newY, rootId, delta)
   }
 
   function stackBranches(roots: string[], topicCenterY: number): void {
@@ -933,7 +949,11 @@ function correctYPositions(
         nextY: correctedY,
         deltaY: correctedY - prevY,
         layoutHeight: h,
-        layoutAnchorY: mindMapConnectionAnchorY(correctedY, h, shape),
+        layoutAnchorY: mindMapConnectionAnchorY(
+          correctedY,
+          getNodePaintHeight(node.id, nodeMap, nodeHeights),
+          shape
+        ),
       })
     }
     return { ...node, position: { ...node.position, y: correctedY } }

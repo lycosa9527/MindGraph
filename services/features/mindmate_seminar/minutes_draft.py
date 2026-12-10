@@ -16,6 +16,7 @@ from dataclasses import dataclass
 
 from models.common import LLMModel
 from services.llm import llm_service
+from utils.prompt_locale import is_chinese_prompt_shell_language, output_language_instruction
 
 logger = logging.getLogger(__name__)
 
@@ -30,9 +31,12 @@ _MAX_QUOTE_CHARS = 400
 
 @dataclass(frozen=True)
 class MinutesDraftInput:
-    """Facts the minutes model may use. Empty lists stay empty."""
+    """Facts the minutes model may use. Empty lists stay empty.
 
-    zh: bool
+    ``language`` is the registry code the minutes are written in.
+    """
+
+    language: str
     topic: str
     goals: list[str]
     speakers: str
@@ -87,7 +91,7 @@ def build_minutes_prompt(draft: MinutesDraftInput) -> str:
             "quotes 最多 12 条，优先使用已标精华，格式「姓名：原话」，有话题时写成「姓名 · 话题：原话」。",
             "没有依据的决定不要写。空的数组用 []。",
         ]
-        if draft.zh
+        if is_chinese_prompt_shell_language(draft.language)
         else [
             "Write seminar minutes as JSON only, with no Markdown.",
             "Keys: goals, consensus, open, materials, tasks, quotes.",
@@ -101,7 +105,8 @@ def build_minutes_prompt(draft: MinutesDraftInput) -> str:
             "Do not invent decisions. Use [] for an empty array.",
         ]
     )
-    return "\n".join(instruction) + f"\n\n{fact_block}\n\n记录：\n{transcript}"
+    footer = output_language_instruction(draft.language)
+    return "\n".join(instruction) + footer + f"\n\n{fact_block}\n\n记录：\n{transcript}"
 
 
 def _reply_text(raw: object) -> str:

@@ -1980,4 +1980,6 @@ export default {
   'admin.adminActivities.action.billing.pay': '發起了支付',
   'admin.adminActivities.action.billing.subscribe': '發起了訂閱',
   'admin.adminActivities.action.billing.cancel': '取消了訂閱',
+  'admin.feature.certification': '教師認證',
+  'admin.feature.certificationHint': '從題庫為每位教師另抽一份試卷。交卷後只給分數，不公布題目對錯。預設關閉。',
 } as const

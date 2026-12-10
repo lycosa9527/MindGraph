@@ -270,6 +270,8 @@ export const SEMINAR_MINUTES_TRANSCRIPT_LIMIT = 48000
 
 export interface SeminarMinutesDraftRequest {
   zh: boolean
+  /** Account output language (registry code). The minutes are written in it. */
+  language: string
   topic: string
   goals: string[]
   speakers: string
@@ -310,6 +312,7 @@ export async function requestSeminarMinutesDraft(
       method: 'POST',
       body: JSON.stringify({
         zh: body.zh,
+        language: body.language,
         topic: body.topic.trim().slice(0, 200),
         goals: clipLines(body.goals, 12, 200),
         speakers: body.speakers.trim().slice(0, 2000),

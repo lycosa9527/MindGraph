@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '„{title}“ je myšlenková mapa, která se používá k šíření a následnému shromažďování nápadů. Větve vyrůstají ze středu a studenti nejprve vytvářejí asociace, kolik chtějí, a pak je organizují do struktury, kterou lze jasně vysvětlit.',
   'sidebar.demo.caption.concept_map': '„{title}“ je pojmová mapa používaná k budování vztahů mezi znalostmi. Pojmy jsou spojeny s vysvětlenými čarami a studenti mohou říci, proč jsou spojeny.',
   'sidebar.demo.caption.fallback': '„{title}“ vykreslí tento obsah do obrázku. Studenti mohou vidět, jak se věci propojují, aniž by se spoléhali pouze na jeden odstavec.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

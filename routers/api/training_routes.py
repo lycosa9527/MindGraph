@@ -25,7 +25,9 @@ from routers.api.training_library_routes import router as training_library_route
 from routers.api.training_mascot_routes import router as training_mascot_router
 from routers.api.training_media_pack_routes import router as training_media_pack_router
 from routers.api.training_play_routes import router as training_play_router
+from routers.api.training_room_routes import router as training_room_router
 from routers.api.training_scorm_routes import router as training_scorm_router
+from routers.api.training_vote_routes import router as training_vote_router
 from services.features.training.activity_store import (
     activity_summary,
     clear_activity,
@@ -75,6 +77,8 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/training", tags=["training"])
 router.include_router(training_course_router)
 router.include_router(training_interact_diagram_router)
+router.include_router(training_vote_router)
+router.include_router(training_room_router)
 router.include_router(training_lan_pack_router)
 router.include_router(training_asset_router)
 router.include_router(training_play_router)

@@ -1978,4 +1978,6 @@ export default {
   'admin.adminActivities.action.billing.pay': 'ಪಾವತಿಯನ್ನು ಪ್ರಾರಂಭಿಸಲಾಗಿದೆ',
   'admin.adminActivities.action.billing.subscribe': 'ಚಂದಾದಾರಿಕೆಯನ್ನು ಪ್ರಾರಂಭಿಸಲಾಗಿದೆ',
   'admin.adminActivities.action.billing.cancel': 'ರದ್ದುಗೊಂಡ ಚಂದಾದಾರಿಕೆ',
+  'admin.feature.certification': 'Teacher certification',
+  'admin.feature.certificationHint': 'Each teacher draws a different paper from the question bank. After submit, only the score is shown. Off by default.',
 } as const

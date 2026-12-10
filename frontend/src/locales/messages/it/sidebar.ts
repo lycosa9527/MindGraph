@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '"{title}" è una mappa mentale, utilizzata per diffondere e poi raccogliere idee. I rami crescono dal centro e gli studenti prima creano associazioni quanto vogliono, quindi le organizzano in una struttura che può essere spiegata chiaramente.',
   'sidebar.demo.caption.concept_map': '"{title}" è una mappa concettuale utilizzata per costruire relazioni tra conoscenze. I concetti sono collegati con linee spiegate e gli studenti possono spiegare perché sono collegati.',
   'sidebar.demo.caption.fallback': '"{title}" disegna questo contenuto in un\'immagine. Gli studenti possono vedere come le cose si collegano tra loro senza fare affidamento su un solo paragrafo.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

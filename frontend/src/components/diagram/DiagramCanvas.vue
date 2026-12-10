@@ -177,7 +177,7 @@ interface Props {
   panOnDragButtons?: number[] | null
   /**
    * Laptop: one finger selects, two fingers pan when the screen is touch.
-   * Mobile: one finger pans. Classroom board: two fingers pan, slash, larger targets.
+   * Mobile: one finger pans. Tablet / board: one finger drags, two fingers pan, slash.
    */
   inputMode?: CanvasInputMode
   /** Two-finger horizontal swipe flips mind-map slides (when the slide HUD is up). */
@@ -377,7 +377,7 @@ watch(
   { immediate: true }
 )
 
-/** Mobile page, classroom board, or a laptop with a touch screen. */
+/** Phone page, tablet / board, or a laptop with a touch screen. */
 const canvasTouchGesturesActive = computed(
   () =>
     enableTouchPanPinch.value ||

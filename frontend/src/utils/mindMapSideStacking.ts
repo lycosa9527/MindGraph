@@ -261,23 +261,30 @@ export function resolveMindMapSiblingSubtreeOverlaps(
   diagramStyleId?: string | null
 ): DiagramNode[] {
   const childrenMap = buildChildrenMap(connections)
+  // Collapsed parents stay on canvas; their hidden descendants keep stale
+  // positions. Bounds and edge shapes read only what is drawn, while pushes
+  // still carry the hidden nodes along with their parent.
+  const visibleChildrenMap = new Map(
+    [...childrenMap].filter(([parentId]) => !collapsedNodeIds.has(parentId))
+  )
   let result = nodes
 
   // Deeper packs first, then L1 sides (fans may grow after inner pushes + re-center).
-  const parents = [...childrenMap.keys()]
-    .filter((id) => id !== 'topic' && !collapsedNodeIds.has(id))
+  const parents = [...visibleChildrenMap.keys()]
+    .filter((id) => id !== 'topic')
     .sort(
       (a, b) =>
         mindMapNodeDepth(b, { nodes, connections }) - mindMapNodeDepth(a, { nodes, connections })
     )
 
   for (const parentId of parents) {
-    const kids = (childrenMap.get(parentId) ?? []).filter((id) => !collapsedNodeIds.has(id))
+    const kids = visibleChildrenMap.get(parentId) ?? []
     if (kids.length < 2) continue
     result = resolveSiblingListOverlaps(
       result,
       kids,
       childrenMap,
+      visibleChildrenMap,
       nodeHeights,
       diagramStyleId,
       'sibling'
@@ -295,6 +302,7 @@ export function resolveMindMapSiblingSubtreeOverlaps(
     result,
     leftL1,
     childrenMap,
+    visibleChildrenMap,
     nodeHeights,
     diagramStyleId,
     'branch'
@@ -303,6 +311,7 @@ export function resolveMindMapSiblingSubtreeOverlaps(
     result,
     rightL1,
     childrenMap,
+    visibleChildrenMap,
     nodeHeights,
     diagramStyleId,
     'branch'
@@ -525,6 +534,7 @@ function resolveSiblingListOverlaps(
   nodes: DiagramNode[],
   siblingIds: string[],
   childrenMap: Map<string, string[]>,
+  visibleChildrenMap: Map<string, string[]>,
   nodeHeights: Record<string, number> | undefined,
   diagramStyleId: string | null | undefined,
   role: 'sibling' | 'branch'
@@ -544,15 +554,15 @@ function resolveSiblingListOverlaps(
     const currId = ordered[i]
     if (prevId === undefined || currId === undefined) continue
     const byId = new Map(result.map((node) => [node.id, node]))
-    const prevBounds = subtreeVerticalBounds(prevId, byId, childrenMap, nodeHeights)
-    const currBounds = subtreeVerticalBounds(currId, byId, childrenMap, nodeHeights)
+    const prevBounds = subtreeVerticalBounds(prevId, byId, visibleChildrenMap, nodeHeights)
+    const currBounds = subtreeVerticalBounds(currId, byId, visibleChildrenMap, nodeHeights)
     if (!prevBounds || !currBounds) continue
 
     const gap = adaptiveGapForSiblingPacks(
       prevId,
       currId,
       byId,
-      childrenMap,
+      visibleChildrenMap,
       nodeHeights,
       diagramStyleId,
       role

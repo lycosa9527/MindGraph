@@ -172,7 +172,7 @@ const emit = defineEmits<{
 // Computed for mode checks
 const isFullpageMode = computed(() => props.mode === 'fullpage')
 
-const { promptLanguage, t } = useLanguage()
+const { t } = useLanguage()
 const notify = useNotifications()
 const authStore = useAuthStore()
 const diagramStore = useDiagramStore()
@@ -201,7 +201,6 @@ const isTypingTitle = ref(false)
 
 // Use MindMate composable for SSE streaming
 const mindMate = useMindMate({
-  language: promptLanguage.value,
   onError: (error) => {
     notify.error(error)
   },

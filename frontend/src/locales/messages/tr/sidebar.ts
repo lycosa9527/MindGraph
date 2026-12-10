@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '"{title}" fikirleri dağıtmak ve toplamak için kullanılan bir zihin haritasıdır. Dallar merkezden büyür ve öğrenciler önce istedikleri kadar ilişkilendirme yapar, daha sonra bunları net bir şekilde anlatılabilecek bir yapı halinde düzenlerler.',
   'sidebar.demo.caption.concept_map': '"{title}" bilgiler arasında ilişkiler kurmak için kullanılan bir kavram haritasıdır. Kavramlar açıklanan çizgilerle bağlantılıdır ve öğrenciler bunların neden bağlantılı olduğunu söyleyebilir.',
   'sidebar.demo.caption.fallback': '"{title}" bu içeriği bir resme çizer. Öğrenciler tek bir paragrafa güvenmeden olayların birbirine nasıl bağlandığını görebilirler.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

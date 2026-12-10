@@ -58,6 +58,11 @@ import { alignInteractWithDiagram } from '@/composables/training/trainingInterac
 import { isTypingTarget } from '@/composables/training/trainingMarkKeys'
 import { applyTrainingTopicToDiagram } from '@/composables/training/trainingTopicApply'
 import { TRAINING_LOCK_SCOPE, registerTrainingUiLock } from '@/composables/training/trainingUiLock'
+import {
+  type VoteSideName,
+  readVoteSideSpec,
+  writeVoteSideSpec,
+} from '@/composables/training/trainingVote'
 import { useDiagramBoxPointer } from '@/composables/training/useDiagramBoxPointer'
 import { trainingMarkHasSelection } from '@/composables/training/useStepMarkEditor'
 import { useTrainingDiagramFrame } from '@/composables/training/useTrainingDiagramFrame'
@@ -92,8 +97,10 @@ const props = withDefaults(
     /** Live canvas: full page, top toolbar, and bottom toolbar. */
     fullCanvas?: boolean
     step?: TrainingCourseStep | null
+    /** When set, this canvas is one side of a vote instead of the slide's own diagram. */
+    voteSide?: VoteSideName | null
   }>(),
-  { publishBridge: true, fullCanvas: false, step: null }
+  { publishBridge: true, fullCanvas: false, step: null, voteSide: null }
 )
 
 const route = useRoute()
@@ -123,13 +130,20 @@ const sessionMode = computed<MindMapCanvasMode>(() =>
 )
 const sessionKey = computed(
   () =>
-    `${trainingStepKey(props.step) || 'pos-x'}:${normalizedType.value}:${sessionMode.value}:${
-      props.interactive ? 'edit' : 'ro'
-    }:${props.publishBridge ? builderDiagramSpecEpoch.value : 0}`
+    `${trainingStepKey(props.step) || 'pos-x'}:${props.voteSide || 'main'}:${normalizedType.value}:${
+      sessionMode.value
+    }:${props.interactive ? 'edit' : 'ro'}:${props.publishBridge ? builderDiagramSpecEpoch.value : 0}`
 )
 
+function persistSession(step: TrainingCourseStep, session: DiagramSession): void {
+  if (props.voteSide) writeVoteSideSpec(step, props.voteSide, session)
+  else writeStepDiagramSpec(step, session)
+}
+
 function hydrateSpec(): Record<string, unknown> | null {
-  const stored = readStepDiagramSpec(props.step)
+  const stored = props.voteSide
+    ? readVoteSideSpec(props.step, props.voteSide)
+    : readStepDiagramSpec(props.step)
   if (stored) return cloneShowcaseDiagramSpec(preferMindMapTreeIfRicher(stored))
   return defaultTemplateForUi(normalizedType.value, uiStore)
 }
@@ -144,12 +158,21 @@ watch(
     const session = providerRef.value?.session
     if (!props.publishBridge || !session) return
     if (previous && !sameBoundStep(previous, step)) {
-      if (props.interactive && isBoundToStep(previous)) {
-        writeStepDiagramSpec(previous, session)
-      }
+      if (props.interactive && isBoundToStep(previous)) persistSession(previous, session)
       return
     }
     bindBuilderDiagramSession(session, step)
+  }
+)
+
+watch(
+  () => Boolean(props.voteSide && props.publishBridge),
+  (on, was) => {
+    if (!props.voteSide || !props.step) return
+    const session = providerRef.value?.session
+    if (!session) return
+    if (was && !on) writeVoteSideSpec(props.step, props.voteSide, session)
+    if (on) bindBuilderDiagramSession(session, props.step)
   }
 )
 
@@ -472,7 +495,7 @@ onUnmounted(() => {
   if (!props.publishBridge) return
   const session = providerRef.value?.session
   if (session && props.step && props.interactive && isBoundToStep(props.step)) {
-    writeStepDiagramSpec(props.step, session)
+    persistSession(props.step, session)
   }
   releaseBuilderDiagramBinding(session ?? null, props.step)
 })
@@ -514,7 +537,7 @@ onUnmounted(() => {
           :presentation-hand-pan-mode="!interactive"
         />
         <Teleport
-          v-if="toolHost && !fullCanvas"
+          v-if="toolHost && !fullCanvas && !voteSide"
           :to="toolHost"
         >
           <ZoomControls

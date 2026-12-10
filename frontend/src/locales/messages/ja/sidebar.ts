@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '「{title}」は、アイデアを広げて収集するために使用されるマインド マップです。 中心から枝が伸びていき、まず学生が思う存分連想をさせ、それをわかりやすく説明できる構造にまとめます。',
   'sidebar.demo.caption.concept_map': '「{title}」は、知識間の関係を構築するために使用される概念マップです。 概念は説明された線で接続されており、生徒はそれらが接続されている理由を理解できます。',
   'sidebar.demo.caption.fallback': '「{title}」はこの内容を絵に描きます。 生徒は、1 つの段落だけに頼ることなく、物事がどのようにつながっているかを理解できます。',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

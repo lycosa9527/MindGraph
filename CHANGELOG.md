@@ -5,6 +5,42 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.256] - 2026-12-11
+
+> **Every AI text feature is told the account's output language before it writes. Overseas accounts get Traditional Chinese wherever Simplified would have appeared.**
+
+### Added
+
+- **MindMate output language** — Web chat, the canvas panel, seminar replies, and MindBot send `mg_output_language` and `mg_output_language_name` from the account. See [`docs/architecture/mindmate_dify_persona_inputs.md`](docs/architecture/mindmate_dify_persona_inputs.md). The chatflow has to read the name in its system prompt.
+- **Teacher certification** — Behind `FEATURE_CERTIFICATION` (default off). Each sitting draws its own paper from the question bank and shows one question at a time. Leaving the exam stays locked until the attempt ends. A pass returns a public certificate number that anyone can check at `/certificate/<number>`. Authors manage the bank at `/certification/library`. Migrations `0185` and `0186`.
+- **Live class room** — Followers raise a hand, ask, comment, or send danmu and emoji across every screen. The phone remote keeps the chat as a pill.
+- **Vote slide** — A course slide can show two diagrams side by side. Each follower picks one, and the teacher watches the counts move.
+
+### Changed
+
+- **Overseas Chinese** — Traditional Chinese replaces Simplified at registration, at login, in Settings, and for the presenter line. It no longer falls back to English. The Chrome extension sends `zh-hant` for generation; its own interface uses English because it has no Traditional catalog.
+- **Kitty** — Voice and text prompts end with the account output language instead of choosing between Chinese and English from the interface. A diagram Kitty saves to the library keeps that language.
+- **Seminar minutes and face-chat summary** — The page sends the output language, and the prompt names it.
+- **Showcase AI copy** — Teaching and diagram copy follow the account output language instead of always writing Chinese.
+- **Other text features** — The extension PNG endpoint, the second language of a bilingual diagram, voice notes (web and watch), the File Center wiki, and the archived reply's fallback file name all follow the output language.
+- **Tablets** — A tablet keeps its saved canvas segment, and a saved phone profile becomes tablet / board. Mind map branch controls stay at normal size on the board.
+- **Gesture guide** — Mouse rows explain clicks. Double-tap to fit is touch only.
+
+### Fixed
+
+- **Split words in streamed replies** — Seminar, web chat, and MindBot no longer convert each streamed piece to Traditional on its own. A word split across two pieces came out wrong, such as 頭發 for 頭髮.
+- **Collapsed mind map branches** — Hidden children no longer push their neighbours or bend edges.
+- **Wheel click as Back** — Mice that report the wheel click as Back or Forward no longer leave the canvas in the middle of a drag.
+
+### Tests
+
+- [`tests/test_mindmate_output_language.py`](tests/test_mindmate_output_language.py) covers the language pair, including overseas `zh` becoming `zh-hant`.
+- [`tests/auth/test_user_session_prefs.py`](tests/auth/test_user_session_prefs.py) and [`frontend/tests/overseasTraditionalChinese.spec.ts`](frontend/tests/overseasTraditionalChinese.spec.ts) cover overseas Simplified becoming Traditional.
+- [`tests/test_package_wiki_compiler.py`](tests/test_package_wiki_compiler.py), [`tests/test_reply_docx_title.py`](tests/test_reply_docx_title.py), and [`tests/test_mindmate_seminar_minutes_draft.py`](tests/test_mindmate_seminar_minutes_draft.py) cover the output language in prompts and file names.
+- [`tests/test_certification_draw.py`](tests/test_certification_draw.py), [`tests/test_certification_sitting.py`](tests/test_certification_sitting.py), and [`frontend/tests/certificationLock.spec.ts`](frontend/tests/certificationLock.spec.ts) cover papers, sittings, and the exam lock.
+- [`tests/test_training_vote.py`](tests/test_training_vote.py), [`tests/test_training_room_chat.py`](tests/test_training_room_chat.py), [`frontend/tests/trainingVote.spec.ts`](frontend/tests/trainingVote.spec.ts), and [`frontend/tests/trainingRoom.spec.ts`](frontend/tests/trainingRoom.spec.ts) cover the vote and the room.
+- [`frontend/tests/mindMapV2SubtreeExtent.spec.ts`](frontend/tests/mindMapV2SubtreeExtent.spec.ts), [`frontend/tests/mindMapV2PaintAnchorY.spec.ts`](frontend/tests/mindMapV2PaintAnchorY.spec.ts), and [`frontend/tests/useCanvasMouseButtonGuard.spec.ts`](frontend/tests/useCanvasMouseButtonGuard.spec.ts) cover the layout and mouse fixes.
+
 ## [5.180.255] - 2026-12-09
 
 > **A paid school version shows its own MindMate. Trial, including an expired subscription, shows MindMate.**

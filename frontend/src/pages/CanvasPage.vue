@@ -80,6 +80,7 @@ import {
   diagramShareRole,
   leaveDiagramShareSession,
 } from '@/composables/canvas/diagramShareSession'
+import { useCanvasMouseButtonGuard } from '@/composables/canvas/useCanvasMouseButtonGuard'
 import { useClassroomRemoteVisibility } from '@/composables/canvas/useClassroomRemotePosition'
 import {
   applyCanvasKittySeedFromRoute,
@@ -832,6 +833,8 @@ useKittyDesktopRemoteSync({
     updateContext: (ctx) => kittyCanvasOwner.kitty.updateContext(ctx),
   },
 })
+
+useCanvasMouseButtonGuard()
 
 useCanvasPageMountedHandlers({
   snapshotHistory,

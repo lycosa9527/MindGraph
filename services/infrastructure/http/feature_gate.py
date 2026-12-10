@@ -29,6 +29,7 @@ _PATH_FLAG_ATTRS: tuple[tuple[str, str], ...] = (
     ("/api/mindbot", "FEATURE_MINDBOT"),
     ("/api/ws/training-remote", "FEATURE_TRAINING"),
     ("/api/training", "FEATURE_TRAINING"),
+    ("/api/certification", "FEATURE_CERTIFICATION"),
     ("/api/vod", "FEATURE_VOD"),
     ("/api/clip-lessons", "FEATURE_CLIP_TEACHING"),
     ("/api/learning-space", "FEATURE_STUDENT_LEARNING_SPACE"),

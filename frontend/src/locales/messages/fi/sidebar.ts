@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '"{title}" on ajatuskartta, jota käytetään levittämään ja sitten keräämään ideoita. Haarat kasvavat keskustasta, ja opiskelijat muodostavat ensin assosiaatioita niin paljon kuin haluavat ja järjestävät ne sitten selkeästi selitettäviksi rakenteiksi.',
   'sidebar.demo.caption.concept_map': '"{title}" on käsitekartta, jota käytetään tiedon välisten suhteiden rakentamiseen. Käsitteet yhdistetään selitetyillä viivoilla, ja opiskelijat voivat kertoa, miksi ne liittyvät toisiinsa.',
   'sidebar.demo.caption.fallback': '"{title}" piirtää tämän sisällön kuvaksi. Oppilaat näkevät, kuinka asiat liittyvät toisiinsa ilman, että he luottavat yhteen kappaleeseen.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

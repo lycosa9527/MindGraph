@@ -41,6 +41,7 @@ from services.dify.org_dify_inputs import (
     apply_persona_inputs_for_organization_id,
 )
 from services.dify.org_mindmate_client import resolve_mindmate_dify_stream_short_lived
+from services.dify.output_language_inputs import apply_output_language_inputs
 from services.dify.unified_conversations import (
     MindmateStreamDifyUserRejected,
     resolve_mindmate_stream_dify_user,
@@ -207,6 +208,7 @@ async def ai_assistant_stream(
     if req.conversation_id:
         stream_inputs["mg_conversation_id"] = req.conversation_id
     await apply_persona_inputs_for_organization_id(stream_inputs, organization_id_for_dify)
+    apply_output_language_inputs(stream_inputs, current_user)
 
     show_chain_of_thought = False
     if organization_id_for_dify is not None:

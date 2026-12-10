@@ -7,6 +7,7 @@ import {
   isBoundToStep,
   matchBoundBuilderStep,
 } from '@/composables/training/builderDiagramBridge'
+import { readVote, voteEditSide, writeVoteSideSpec } from '@/composables/training/trainingVote'
 import { pruneNodeAnims } from '@/config/trainingElementAnims'
 import type { DiagramSession } from '@/stores/diagram'
 import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
@@ -126,6 +127,10 @@ export function flushPublishedBuilderSpec(): void {
   const session = builderDiagramSession.value
   const step = matchBoundBuilderStep(useTrainingBuilderStore().steps)
   if (!session || !isCanvasCourseStep(step)) return
+  if (readVote(step)) {
+    writeVoteSideSpec(step, voteEditSide.value, session)
+    return
+  }
   writeStepDiagramSpec(step, session)
 }
 

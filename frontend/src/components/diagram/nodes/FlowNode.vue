@@ -333,9 +333,10 @@ const branchMove = inject<{
     isEditing: boolean,
     clientX?: number,
     clientY?: number,
-    fromTouch?: boolean
+    fromTouch?: boolean,
+    mouseButton?: number
   ) => boolean
-  onBranchMovePointerUp: () => void
+  onBranchMovePointerUp: (mouseButton?: number) => void
 }>('branchMove', { onBranchMovePointerDown: () => false, onBranchMovePointerUp: () => {} })
 
 const supportsBranchMove = computed(() => {
@@ -348,7 +349,14 @@ const supportsBranchMove = computed(() => {
 
 function handleBranchMovePointerDown(event: MouseEvent): void {
   if (supportsBranchMove.value) {
-    branchMove.onBranchMovePointerDown(props.id, isEditing.value, event.clientX, event.clientY)
+    branchMove.onBranchMovePointerDown(
+      props.id,
+      isEditing.value,
+      event.clientX,
+      event.clientY,
+      false,
+      event.button
+    )
   }
 }
 
@@ -367,9 +375,9 @@ function handleBranchMoveTouchStart(event: TouchEvent): void {
   }
 }
 
-function handleBranchMovePointerUp(): void {
+function handleBranchMovePointerUp(event: MouseEvent): void {
   if (supportsBranchMove.value) {
-    branchMove.onBranchMovePointerUp()
+    branchMove.onBranchMovePointerUp(event.button)
   }
 }
 </script>

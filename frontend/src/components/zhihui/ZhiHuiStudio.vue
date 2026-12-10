@@ -27,7 +27,7 @@ const emit = defineEmits<{
 
 const mode = defineModel<ZhihuiMode>('mode', { default: 'image' })
 
-const { t, currentLanguage } = useLanguage()
+const { t, promptLanguage } = useLanguage()
 const notify = useNotifications()
 const historyStore = useZhihuiHistoryStore()
 
@@ -244,8 +244,7 @@ async function submitGenerate(): Promise<void> {
   generateEpoch.value = epoch
 
   try {
-    const lang =
-      currentLanguage.value === 'zh' || currentLanguage.value.startsWith('zh') ? 'zh' : 'en'
+    const lang = promptLanguage.value
     const payload: Record<string, string | boolean | string[]> = {
       prompt: trimmed,
       language: lang,

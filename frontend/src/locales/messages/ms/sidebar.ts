@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '"{title}" ialah peta minda, digunakan untuk menyebarkan dan kemudian mengumpulkan idea. Cawangan tumbuh dari pusat, dan pelajar mula-mula membuat persatuan seberapa banyak yang mereka mahu, dan kemudian menyusunnya ke dalam struktur yang boleh dijelaskan dengan jelas.',
   'sidebar.demo.caption.concept_map': '"{title}" ialah peta konsep yang digunakan untuk membina hubungan antara pengetahuan. Konsep disambungkan dengan garisan yang dijelaskan, dan pelajar boleh memberitahu sebab ia disambungkan.',
   'sidebar.demo.caption.fallback': '"{title}" menarik kandungan ini ke dalam gambar. Pelajar boleh melihat bagaimana sesuatu bersambung tanpa bergantung pada satu perenggan sahaja.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

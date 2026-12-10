@@ -64,6 +64,8 @@ const STAGE_WIDTH_PCT = {
 
 /** Effective picker code after Match browser is resolved. */
 let i18nMode = "en";
+/** False once /api/auth/me says this account cannot use Simplified Chinese. */
+let allowSimplifiedChinese = true;
 
 const VERIFY_TIMEOUT_MS = MindGraphShared.VERIFY_TIMEOUT_MS;
 
@@ -251,6 +253,18 @@ function updateLocalServerWarning(selectEl, warningEl) {
 /**
  * @param {HTMLSelectElement} selectEl
  */
+/**
+ * @param {string | null | undefined} stored
+ * @returns {string}
+ */
+function uiLanguageForAccount(stored) {
+  const mode = MindGraphExtensionLocales.normalizeUiLanguage(stored);
+  if (!allowSimplifiedChinese && mode === "zh") {
+    return "en";
+  }
+  return mode;
+}
+
 function populateUiLanguageSelect(selectEl) {
   if (!selectEl) {
     return;
@@ -260,7 +274,7 @@ function populateUiLanguageSelect(selectEl) {
   auto.value = "auto";
   auto.textContent = t("optionLangAuto");
   selectEl.appendChild(auto);
-  MindGraphExtensionLocales.LOCALES.forEach((entry) => {
+  MindGraphExtensionLocales.pickerLocales(allowSimplifiedChinese).forEach((entry) => {
     const opt = document.createElement("option");
     opt.value = entry.code;
     opt.textContent = entry.nativeName;
@@ -319,7 +333,7 @@ function setStatus(el, text, kind) {
  * @param {string} baseUrl
  * @param {string} account
  * @param {string} token
- * @returns {Promise<{ ok: true } | { ok: false, error: string }>}
+ * @returns {Promise<{ ok: true, allowsSimplifiedChinese: boolean } | { ok: false, error: string }>}
  */
 async function verifyCredentials(baseUrl, account, token) {
   const origin = baseUrl.replace(/\/+$/, "");
@@ -339,7 +353,16 @@ async function verifyCredentials(baseUrl, account, token) {
     }));
     clearTimeout(timeoutId);
     if (res.ok) {
-      return { ok: true };
+      let allows = true;
+      try {
+        const body = await res.json();
+        if (body && body.allows_simplified_chinese === false) {
+          allows = false;
+        }
+      } catch (err) {
+        console.error("[MindGraph] auth/me language policy", err);
+      }
+      return { ok: true, allowsSimplifiedChinese: allows };
     }
     const detail = await MindGraphShared.parseErrorDetailFromResponse(res);
     return { ok: false, error: t("errApi", [String(res.status), detail]) };
@@ -510,7 +533,7 @@ async function startPopup() {
         fieldAccount.value = data.account || "";
         fieldToken.value = data.token || "";
         fieldSaveAs.checked = Boolean(data.saveAs);
-        fieldUiLanguage.value = MindGraphExtensionLocales.normalizeUiLanguage(data.uiLanguage);
+        fieldUiLanguage.value = uiLanguageForAccount(data.uiLanguage);
         if (typeof data.pngWidth === "number") {
           fieldPngWidth.value = String(data.pngWidth);
         } else {
@@ -685,13 +708,61 @@ async function startPopup() {
     void generateVideo.refresh();
   }
 
+  /**
+   * @param {string | undefined} baseUrl
+   * @param {string | undefined} account
+   * @param {string | undefined} token
+   * @returns {Promise<void>}
+   */
+  async function refreshSimplifiedChinesePolicy(baseUrl, account, token) {
+    const origin = MindGraphShared.normalizeBaseUrl(baseUrl || "");
+    const acc = (account || "").trim();
+    const tok = (token || "").trim();
+    if (!origin || !acc || !tok) {
+      return;
+    }
+    const verified = await verifyCredentials(origin, acc, tok);
+    if (!verified.ok || verified.allowsSimplifiedChinese === undefined) {
+      return;
+    }
+    const next = verified.allowsSimplifiedChinese !== false;
+    if (next === allowSimplifiedChinese) {
+      return;
+    }
+    allowSimplifiedChinese = next;
+    const current = uiLanguageForAccount(fieldUiLanguage.value);
+    await chrome.storage.local.set({
+      allowsSimplifiedChinese: next,
+      uiLanguage: current,
+    });
+    await initI18n();
+    applyLocaleToDocument();
+    populateBaseUrlSelect(fieldBaseUrl, fieldBaseUrl.value);
+    updateLocalServerWarning(fieldBaseUrl, fieldLocalServerWarning);
+    populateUiLanguageSelect(fieldUiLanguage);
+    fieldUiLanguage.value = current;
+    applyI18n();
+  }
+
+  const storedLanguage = await chrome.storage.local.get([
+    "uiLanguage",
+    "allowsSimplifiedChinese",
+    "baseUrl",
+    "account",
+    "token",
+  ]);
+  allowSimplifiedChinese = storedLanguage.allowsSimplifiedChinese !== false;
+  if (!allowSimplifiedChinese && MindGraphExtensionLocales.normalizeUiLanguage(storedLanguage.uiLanguage) === "zh") {
+    await chrome.storage.local.set({ uiLanguage: "en" });
+    await initI18n();
+  }
   applyLocaleToDocument();
   populateBaseUrlSelect(fieldBaseUrl);
   updateLocalServerWarning(fieldBaseUrl, fieldLocalServerWarning);
   populateUiLanguageSelect(fieldUiLanguage);
-  const storedLang = (await chrome.storage.local.get("uiLanguage")).uiLanguage;
-  fieldUiLanguage.value = MindGraphExtensionLocales.normalizeUiLanguage(storedLang);
+  fieldUiLanguage.value = uiLanguageForAccount(storedLanguage.uiLanguage);
   applyI18n();
+  void refreshSimplifiedChinesePolicy(storedLanguage.baseUrl, storedLanguage.account, storedLanguage.token);
   void MindGraphExtensionStorage.pruneStaleExtensionStorage();
 
   /**
@@ -776,6 +847,7 @@ async function startPopup() {
         await MindGraphExtensionStorage.clearMindMateThread();
       }
 
+      allowSimplifiedChinese = verified.allowsSimplifiedChinese !== false;
       const wn = fieldPngWidth.value.trim() === "" ? Number.NaN : parseInt(fieldPngWidth.value, 10);
       const hn = fieldPngHeight.value.trim() === "" ? Number.NaN : parseInt(fieldPngHeight.value, 10);
       const payload = {
@@ -784,7 +856,8 @@ async function startPopup() {
         account,
         token,
         saveAs: fieldSaveAs.checked,
-        uiLanguage: fieldUiLanguage.value,
+        uiLanguage: uiLanguageForAccount(fieldUiLanguage.value),
+        allowsSimplifiedChinese: allowSimplifiedChinese,
       };
       if (Number.isFinite(wn) && wn >= 400 && wn <= 4000) {
         payload.pngWidth = wn;

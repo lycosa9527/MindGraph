@@ -100,6 +100,7 @@ function openImagePreview(event: MouseEvent): void {
         class="mm-adornments__image"
         :src="adornment.imageUrl"
         alt=""
+        draggable="false"
       />
     </button>
     <div

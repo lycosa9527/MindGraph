@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '"{title}" là bản đồ tư duy, dùng để dàn trải rồi thu thập ý tưởng. Các nhánh phát triển từ trung tâm, và trước tiên học sinh tạo ra các liên kết theo mức độ họ muốn, sau đó tổ chức chúng thành một cấu trúc có thể giải thích rõ ràng.',
   'sidebar.demo.caption.concept_map': '"{title}" là bản đồ khái niệm dùng để xây dựng mối quan hệ giữa các kiến ​​thức. Các khái niệm được kết nối bằng các đường được giải thích và học sinh có thể cho biết tại sao chúng được kết nối với nhau.',
   'sidebar.demo.caption.fallback': '"{title}" vẽ nội dung này thành một bức tranh. Học sinh có thể thấy mọi thứ kết nối với nhau như thế nào mà không cần chỉ dựa vào một đoạn văn.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

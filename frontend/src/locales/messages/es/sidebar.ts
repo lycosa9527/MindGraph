@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '"{title}" es un mapa mental que se utiliza para difundir y luego recopilar ideas. Las ramas crecen desde el centro y los estudiantes primero hacen tantas asociaciones como quieren y luego las organizan en una estructura que se puede explicar claramente.',
   'sidebar.demo.caption.concept_map': '"{title}" es un mapa conceptual utilizado para construir relaciones entre conocimientos. Los conceptos se conectan con líneas explicadas y los estudiantes pueden decir por qué están conectados.',
   'sidebar.demo.caption.fallback': '"{title}" dibuja este contenido en una imagen. Los estudiantes pueden ver cómo se conectan las cosas sin depender de un solo párrafo.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

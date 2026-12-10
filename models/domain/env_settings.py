@@ -203,6 +203,10 @@ class FeatureFlagSettings(BaseModel):
         default=False,
         description="Enable org training follow (instructor pull of school teachers)",
     )
+    FEATURE_CERTIFICATION: bool = Field(
+        default=False,
+        description="Enable teacher certification (per-person papers drawn from a question bank)",
+    )
     FEATURE_VOD: bool = Field(
         default=False,
         description="Enable the admin online video library (在线视频库)",

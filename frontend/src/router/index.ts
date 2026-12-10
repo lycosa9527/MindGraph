@@ -10,6 +10,7 @@ import { useFeatureFlagsStore } from '@/stores/featureFlags'
 import { useUIStore } from '@/stores/ui'
 import { canSeeMobileOrgManagement } from '@/utils/adminCapabilities'
 import { CANVAS_ENTRY_PATH_KEY } from '@/utils/canvasBackNavigation'
+import { certExamLock, isCertExamPath, setCertExamLock } from '@/utils/certificationLock'
 import { clientShellLock } from '@/utils/clientShellLock'
 import {
   isMobileRoutePath,
@@ -272,6 +273,35 @@ const routes: RouteRecordRaw[] = [
     meta: { requiresAuth: true, layout: 'mobile', ...pageTitle('learningSpace') },
   },
   {
+    path: '/certification',
+    name: 'Certification',
+    component: () => import('@/pages/CertificationPage.vue'),
+    meta: {
+      requiresAuth: true,
+      requiresCertification: true,
+      layout: 'main',
+      ...pageTitle('certification'),
+    },
+  },
+  {
+    path: '/certification/library',
+    name: 'CertificationLibrary',
+    component: () => import('@/pages/CertificationLibraryPage.vue'),
+    meta: {
+      requiresAuth: true,
+      requiresCertification: true,
+      requiresCertAuthor: true,
+      layout: 'main',
+      ...pageTitle('certification'),
+    },
+  },
+  {
+    path: '/certificate/:number',
+    name: 'CertificateVerify',
+    component: () => import('@/pages/CertificateVerifyPage.vue'),
+    meta: { layout: 'main', ...pageTitle('certificateVerify') },
+  },
+  {
     path: '/clip-teaching',
     name: 'ClipTeaching',
     component: () => import('@/pages/ClipTeachingListPage.vue'),
@@ -358,6 +388,9 @@ const router = createRouter({
 
 // Navigation guards
 router.beforeEach(async (to, from) => {
+  if (certExamLock.value && !isCertExamPath(to.path)) {
+    return { path: '/certification' }
+  }
   if (consumeTrainingDeckNavigation(to.path, to.query.type)) return false
   const authStore = useAuthStore()
   const featureFlagsStore = useFeatureFlagsStore()
@@ -468,7 +501,7 @@ router.beforeEach(async (to, from) => {
       return { path: '/auth', query: { redirect: to.fullPath } }
     }
     await featureFlagsStore.fetchFlags()
-    if (featureFlagsStore.getFeatureTraining()) {
+    if (featureFlagsStore.getFeatureTraining() && !certExamLock.value) {
       const required = await requiredTrainingRedirect(to.path, authStore.user?.id)
       if (required) return required
     }
@@ -513,6 +546,24 @@ router.beforeEach(async (to, from) => {
   if (to.meta.requiresCourseAuthor) {
     await featureFlagsStore.fetchFlags()
     if (!featureFlagsStore.getFeatureTraining() || !authStore.canAuthorCourses) {
+      return { name: 'MindMate' }
+    }
+  }
+
+  if (to.meta.requiresCertification) {
+    await featureFlagsStore.fetchFlags()
+    const canSit =
+      authStore.isTeacher || authStore.isSchoolAdmin || authStore.isSuperAdmin || authStore.isExpert
+    if (!featureFlagsStore.getFeatureCertification() || !canSit) {
+      setCertExamLock(false)
+      return { name: 'MindMate' }
+    }
+  }
+
+  if (to.meta.requiresCertAuthor) {
+    await featureFlagsStore.fetchFlags()
+    if (!featureFlagsStore.getFeatureCertification() || !authStore.canAuthorCourses) {
+      setCertExamLock(false)
       return { name: 'MindMate' }
     }
   }

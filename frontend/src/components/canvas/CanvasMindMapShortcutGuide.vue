@@ -3,6 +3,7 @@
  * Keyboard shortcut guide. Status-bar icon; the card pops above the bar.
  */
 import { computed, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 
 import { ChevronDown, Hand, Keyboard, MousePointer2 } from '@lucide/vue'
 
@@ -13,12 +14,16 @@ import {
   openCanvasGuide,
   toggleCanvasGuide,
 } from '@/composables/canvas/canvasGuideExclusive'
+import { effectiveCanvasInputMode } from '@/config/canvasInputMode'
 import {
   resolveDiagramShortcutGuideRows,
+  shortcutGuideHintKey,
   shortcutGuideRowsForBilingual,
 } from '@/config/mindMapShortcutGuide'
+import type { MindMapShortcutGuideRow } from '@/config/mindMapShortcutGuide'
 import { useDiagramStore, useUIStore } from '@/stores'
 import { useLearningAssignmentCanvasStore } from '@/stores/learningAssignmentCanvas'
+import { isMobileRoutePath } from '@/utils/mobileRouteRedirect'
 
 const props = withDefaults(
   defineProps<{
@@ -34,6 +39,16 @@ const { t } = useLanguage()
 const diagramStore = useDiagramStore()
 const uiStore = useUIStore()
 const lsCanvas = useLearningAssignmentCanvasStore()
+const route = useRoute()
+
+const inputMode = computed(() =>
+  effectiveCanvasInputMode(uiStore.canvasInputMode, isMobileRoutePath(route.path))
+)
+
+function hintKeyFor(row: MindMapShortcutGuideRow): string {
+  if (row.kind !== 'hint') return ''
+  return shortcutGuideHintKey(row, inputMode.value)
+}
 
 const expanded = computed(() => activeCanvasGuideId.value === 'shortcut')
 
@@ -200,7 +215,7 @@ function chordParts(combo: string): string[] {
                 :stroke-width="2"
               />
               <span class="text-[10px] leading-tight text-slate-500 dark:text-slate-400">
-                <I18nText :k="row.hintKey" />
+                <I18nText :k="hintKeyFor(row)" />
               </span>
             </div>
           </li>

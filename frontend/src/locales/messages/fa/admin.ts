@@ -1978,4 +1978,6 @@ export default {
   'admin.adminActivities.action.billing.pay': 'پرداخت آغاز شد',
   'admin.adminActivities.action.billing.subscribe': 'اشتراک آغاز شد',
   'admin.adminActivities.action.billing.cancel': 'اشتراک لغو شده',
+  'admin.feature.certification': 'Teacher certification',
+  'admin.feature.certificationHint': 'Each teacher draws a different paper from the question bank. After submit, only the score is shown. Off by default.',
 } as const

@@ -340,6 +340,9 @@
       return null;
     }
     if (s === "zh-tw" || s === "zh-hk" || s === "zh-hant" || s === "zh-mo") {
+      if (allowedSet.has("zh-hant")) {
+        return "zh-hant";
+      }
       return allowedSet.has("zh") ? "zh" : null;
     }
     if (s === "zh-cn" || s === "zh-hans" || s === "zh-sg") {
@@ -390,7 +393,7 @@
         return "zh";
       }
       if (mode === "zh-tw" || mode === "zh_TW") {
-        return "zh";
+        return allowedSet.has("zh-hant") ? "zh-hant" : "zh";
       }
     }
     const fromBrowser = matchPromptLanguageCode(browserUiLang, allowedCodes);

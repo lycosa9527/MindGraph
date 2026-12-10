@@ -276,9 +276,10 @@ const branchMove = inject<{
     isEditing: boolean,
     clientX?: number,
     clientY?: number,
-    fromTouch?: boolean
+    fromTouch?: boolean,
+    mouseButton?: number
   ) => boolean
-  onBranchMovePointerUp: () => void
+  onBranchMovePointerUp: (mouseButton?: number) => void
 }>('branchMove', { onBranchMovePointerDown: () => false, onBranchMovePointerUp: () => {} })
 
 const isSheetPickActive = computed(
@@ -344,7 +345,14 @@ watch(
 
 function handleBranchMovePointerDown(event: MouseEvent): void {
   if (isSheetPickActive.value) return
-  branchMove.onBranchMovePointerDown(props.id, isEditing.value, event.clientX, event.clientY)
+  branchMove.onBranchMovePointerDown(
+    props.id,
+    isEditing.value,
+    event.clientX,
+    event.clientY,
+    false,
+    event.button
+  )
 }
 
 function handleBranchMoveTouchStart(event: TouchEvent): void {
@@ -363,8 +371,8 @@ function handleBranchMoveTouchStart(event: TouchEvent): void {
   }
 }
 
-function handleBranchMovePointerUp(): void {
-  branchMove.onBranchMovePointerUp()
+function handleBranchMovePointerUp(event: MouseEvent): void {
+  branchMove.onBranchMovePointerUp(event.button)
 }
 
 useNodeDimensions(branchNodeRef, props.id, {

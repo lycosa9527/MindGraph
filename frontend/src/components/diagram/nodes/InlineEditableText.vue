@@ -1235,7 +1235,7 @@ function handleDoubleClick(event: MouseEvent): void {
 
 let lastTapTime = 0
 let wasMultiTouch = false
-/** Slightly loose for classroom e-blackboards / slower touch digitizers. */
+/** Slightly loose for slower touch digitizers. */
 const DOUBLE_TAP_THRESHOLD = 450
 
 function handleTouchStart(event: TouchEvent): void {

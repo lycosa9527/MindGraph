@@ -3,7 +3,7 @@ import { computed } from 'vue'
 
 import { ElButton } from 'element-plus'
 
-import { GripHorizontal, Waypoints } from '@lucide/vue'
+import { GripHorizontal, Vote, Waypoints } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
 import TrainingBuilderPickButton from '@/components/training/TrainingBuilderPickButton.vue'
@@ -15,7 +15,14 @@ import {
   openDragPractice,
 } from '@/composables/mindMap/useDragPractice'
 import { builderDiagramNodes } from '@/composables/training/builderDiagramBridge'
+import { flushPublishedBuilderSpec } from '@/composables/training/trainingCanvasSpec'
 import { applyInteractDiagramChoice } from '@/composables/training/trainingInteractChoice'
+import {
+  readVote,
+  setVoteSideType,
+  toggleTrainingVote,
+  voteEditSide,
+} from '@/composables/training/trainingVote'
 import type { TrainingCourseStep } from '@/types/training'
 
 const props = defineProps<{
@@ -36,6 +43,9 @@ const diagramOptions = computed(() => [
   })),
 ])
 const diagramValue = computed(() => props.step.interact_diagram || '')
+const vote = computed(() => readVote(props.step))
+const leftType = computed(() => vote.value?.left.diagram_type || '')
+const rightType = computed(() => vote.value?.right.diagram_type || '')
 
 const isCanvas = computed(() => props.step.page_key === 'canvas' || props.step.type === 'canvas')
 const hasNodes = computed(() => builderDiagramNodes.value.length > 0)
@@ -48,6 +58,19 @@ function open(): void {
 
 function onDiagram(value: string): void {
   applyInteractDiagramChoice(props.step, value)
+  emit('awake')
+}
+
+function onVote(): void {
+  if (readVote(props.step)) flushPublishedBuilderSpec()
+  toggleTrainingVote(props.step)
+  emit('awake')
+}
+
+function onVoteType(side: 'left' | 'right', value: string): void {
+  if (!value) return
+  if (voteEditSide.value === side) flushPublishedBuilderSpec()
+  setVoteSideType(props.step, side, value)
   emit('awake')
 }
 </script>
@@ -72,6 +95,32 @@ function onDiagram(value: string): void {
   >
     <I18nText k="training.builder.interactCanvasOnly" />
   </span>
+  <ElButton
+    size="small"
+    class="admin-swiss-btn"
+    :class="{ 'is-on': Boolean(vote) }"
+    @click="onVote"
+  >
+    <Vote
+      class="builder-ribbon__icon"
+      aria-hidden="true"
+    />
+    <I18nText k="training.builder.interactVote" />
+  </ElButton>
+  <TrainingBuilderPickButton
+    v-if="vote"
+    :model-value="leftType"
+    :options="diagramOptions.filter((row) => row.value)"
+    :caption="String(t('training.builder.interactVoteLeft'))"
+    @change="onVoteType('left', $event)"
+  />
+  <TrainingBuilderPickButton
+    v-if="vote"
+    :model-value="rightType"
+    :options="diagramOptions.filter((row) => row.value)"
+    :caption="String(t('training.builder.interactVoteRight'))"
+    @change="onVoteType('right', $event)"
+  />
   <TrainingBuilderPickButton
     :model-value="diagramValue"
     :options="diagramOptions"

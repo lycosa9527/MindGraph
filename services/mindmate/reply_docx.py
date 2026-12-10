@@ -27,14 +27,27 @@ logger = logging.getLogger(__name__)
 _MAX_MARKDOWN_CHARS = 200_000
 _ORG_LOOKUP_ERRORS = (*REDIS_ERRORS, *DATABASE_ERRORS)
 _TITLE_LLM_ERRORS = (*LLM_PIPELINE_ERRORS, LLMServiceError)
-_PLAIN_FALLBACK = "研讨文档"
-_TEACHING_FALLBACK = "教学设计"
+_FALLBACK_TITLES = {
+    "plain": ("研讨文档", "研討文件", "Seminar document"),
+    "teaching": ("教学设计", "教學設計", "Teaching design"),
+}
 _TITLE_SYSTEM = (
     "你给一份教研文档起标题。概括正文在讲什么，不超过18个字，用正文的语言。"
     "优先用课题或课名，例如「勾股定理教学设计」。"
     "不要用栏目名（基本信息、摘要、教学内容分析），不要带「一、」这类序号。"
     "只输出标题本身，不要引号、扩展名或解释。"
 )
+
+
+def _fallback_title(kind: str, output_language: str) -> str:
+    """Filename stem when no title can be found, in the account output language."""
+    simplified, traditional, english = _FALLBACK_TITLES[kind]
+    code = (output_language or "").strip().lower()
+    if code == "zh":
+        return simplified
+    if code.startswith("zh"):
+        return traditional
+    return english
 
 
 async def _org_template_key(organization_id: int | None) -> str | None:
@@ -64,6 +77,7 @@ async def build_archived_reply_docx(
     user_id: int | None,
     organization_id: int | None,
     teacher_name: str | None,
+    output_language: str = "zh",
 ) -> tuple[bytes, str]:
     """Return docx bytes and a filename for a stored assistant reply."""
     source = (markdown or "").strip()
@@ -85,7 +99,7 @@ async def build_archived_reply_docx(
         payload = build_teaching_design_docx(spec, template_key=template_key)
         stem = await resolve_reply_docx_stem(
             cleaned,
-            fallback=_TEACHING_FALLBACK,
+            fallback=_fallback_title("teaching", output_language),
             preferred=(spec.title or "").strip(),
             hint=(user_prompt or "").strip(),
             user_id=user_id,
@@ -96,7 +110,7 @@ async def build_archived_reply_docx(
     payload = build_markdown_docx(cleaned)
     stem = await resolve_reply_docx_stem(
         cleaned,
-        fallback=_PLAIN_FALLBACK,
+        fallback=_fallback_title("plain", output_language),
         hint=(user_prompt or "").strip(),
         user_id=user_id,
         organization_id=organization_id,

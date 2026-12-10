@@ -110,7 +110,8 @@ function reloadBlankCanvas(diagramType: DiagramType): void {
   })
 }
 
-async function goGallery(): Promise<void> {
+async function goGallery(event: MouseEvent): Promise<void> {
+  if (event.button !== 0) return
   generation.cancelInFlightGeneration()
   clearPromptRun()
   if (deliverTrainingDeckNavigation({ pageKey: 'mindgraph', diagramType: null })) return

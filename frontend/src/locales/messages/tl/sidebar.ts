@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': 'Ang "{title}" ay isang mapa ng isip, na ginagamit upang kumalat at pagkatapos ay mangalap ng mga ideya. Ang mga sangay ay lumalaki mula sa gitna, at ang mga mag-aaral ay unang gumawa ng mga asosasyon hangga\'t gusto nila, at pagkatapos ay ayusin ang mga ito sa isang istraktura na maipaliwanag nang malinaw.',
   'sidebar.demo.caption.concept_map': 'Ang "{title}" ay isang concept map na ginagamit upang bumuo ng mga ugnayan sa pagitan ng kaalaman. Ang mga konsepto ay konektado sa ipinaliwanag na mga linya, at masasabi ng mga mag-aaral kung bakit sila konektado.',
   'sidebar.demo.caption.fallback': '"{title}" iginuhit ang nilalamang ito sa isang larawan. Makikita ng mga mag-aaral kung paano magkakaugnay ang mga bagay nang hindi umaasa sa isang talata lamang.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

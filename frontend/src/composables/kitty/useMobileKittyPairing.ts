@@ -8,7 +8,7 @@ import { storeToRefs } from 'pinia'
 import { useLanguage } from '@/composables'
 import { loadBlankCanvasForType } from '@/composables/canvasPage/newCanvasBootstrap'
 import { shouldUseOneSentenceEditFlow } from '@/composables/canvasToolbar/mindMapOneSentencePhase'
-import { kittyInteractionLanguageFromUi } from '@/composables/kitty/buildKittyDiagramContext'
+import { kittyOutputLanguage } from '@/composables/kitty/buildKittyDiagramContext'
 import { hydrateMobileKittyFromLibrary } from '@/composables/kitty/hydrateMobileKittyFromLibrary'
 import { runKittyHubSync } from '@/composables/kitty/pipeline/hubSyncWorker'
 import type { KittyAgentContext } from '@/composables/kitty/useKittyAgent'
@@ -500,7 +500,7 @@ export function useMobileKittyPairing(
       diagram_data: diagramData,
       diagram_library_id: libId,
       diagram_display_title: displayTitle,
-      interaction_language: kittyInteractionLanguageFromUi(),
+      interaction_language: kittyOutputLanguage(),
       one_sentence_phase: resolveMobileOneSentencePhase(),
       selected_llm_model: llmResultsStore.canvasModelChoice,
     })
@@ -542,7 +542,7 @@ export function useMobileKittyPairing(
       diagram_data: selected.length > 0 ? { selected_nodes: selected } : {},
       diagram_library_id: pairLib ?? undefined,
       diagram_display_title: displayTitle,
-      interaction_language: kittyInteractionLanguageFromUi(),
+      interaction_language: kittyOutputLanguage(),
       one_sentence_phase: resolveMobileOneSentencePhase(),
       selected_llm_model: llmResultsStore.canvasModelChoice,
     })

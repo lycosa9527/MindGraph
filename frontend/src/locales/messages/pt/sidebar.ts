@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '"{title}" é um mapa mental, usado para espalhar e depois reunir ideias. As filiais crescem a partir do centro, e os alunos primeiro fazem associações quantas quiserem e depois as organizam em uma estrutura que pode ser explicada com clareza.',
   'sidebar.demo.caption.concept_map': '"{title}" é um mapa conceitual utilizado para construir relações entre conhecimentos. Os conceitos são conectados com linhas explicadas e os alunos podem dizer por que estão conectados.',
   'sidebar.demo.caption.fallback': '"{title}" transforma esse conteúdo em uma imagem. Os alunos podem ver como as coisas se conectam sem depender de apenas um parágrafo.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

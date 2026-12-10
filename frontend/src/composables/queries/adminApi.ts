@@ -251,6 +251,7 @@ export interface AdminFeatureFlagsPayload {
   feature_teacher_usage?: boolean
   feature_workshop_chat?: boolean
   feature_training?: boolean
+  feature_certification?: boolean
   feature_vod?: boolean
   feature_clip_teaching?: boolean
   feature_markets?: boolean

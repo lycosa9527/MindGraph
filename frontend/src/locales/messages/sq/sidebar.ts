@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '"{title}" është një hartë mendore, e përdorur për të përhapur dhe më pas për të mbledhur ide. Degët rriten nga qendra dhe studentët fillimisht bëjnë shoqata sa të duan, dhe më pas i organizojnë ato në një strukturë që mund të shpjegohet qartë.',
   'sidebar.demo.caption.concept_map': '"{title}" është një hartë koncepti që përdoret për të ndërtuar marrëdhënie midis njohurive. Konceptet lidhen me linja të shpjeguara dhe nxënësit mund të tregojnë pse janë të lidhura.',
   'sidebar.demo.caption.fallback': '"{title}" e tërheq këtë përmbajtje në një foto. Nxënësit mund të shohin se si gjërat lidhen së bashku pa u mbështetur vetëm në një paragraf.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

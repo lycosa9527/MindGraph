@@ -873,10 +873,11 @@ async def web_content_mindmap_png(
         req.page_title or "",
         req.page_content,
     )
+    language = coerce_generation_language(req.language, page_content, req.page_title or "")
     agent = WebContentMindMapAgent(model="express")
     result = await agent.generate_from_page_content(
         page_content=page_content,
-        language=req.language,
+        language=language,
         content_format=req.content_format,
         page_title=req.page_title,
         page_url=req.page_url,
@@ -917,7 +918,7 @@ async def web_content_mindmap_png(
             user_id,
             title,
             diagram_data,
-            req.language,
+            language,
             http_request_id,
             organization_id,
             source_channel=save_source,
@@ -975,7 +976,7 @@ async def web_content_mindmap_png(
             page_content=page_content,
             page_title=req.page_title,
             page_url=req.page_url,
-            language=req.language,
+            language=language,
             http_request_id=http_request_id,
             source_kind=persist_kind,
         )

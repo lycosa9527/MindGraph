@@ -1,10 +1,11 @@
-"""Course-slide interaction payload: drag-to-build and the interactive diagram type."""
+"""Course-slide interaction payload: drag-to-build, the interactive diagram, and a vote."""
 
 from __future__ import annotations
 
 from typing import Any
 
 from services.features.training.courses.constants import DIAGRAM_FOCUS_TYPES
+from services.features.training.courses.diagram_spec import clean_diagram_spec
 
 _MODES = frozenset({"drag"})
 
@@ -59,3 +60,28 @@ def clean_interact(raw: object) -> dict[str, Any] | None:
         "blanks": _blanks(raw.get("blanks")),
         "sequence_saved": raw.get("sequence_saved") is True,
     }
+
+
+def _vote_side(raw: object) -> dict[str, Any] | None:
+    """One side of a left-versus-right vote: a known diagram and its optional picture."""
+    if not isinstance(raw, dict):
+        return None
+    diagram_type = clean_interact_diagram(raw.get("diagram_type"))
+    if diagram_type is None:
+        return None
+    side: dict[str, Any] = {"diagram_type": diagram_type}
+    spec = clean_diagram_spec(raw.get("diagram_spec"))
+    if spec is not None:
+        side["diagram_spec"] = spec
+    return side
+
+
+def clean_vote(raw: object) -> dict[str, Any] | None:
+    """Two diagrams the class compares. None means the slide has no vote."""
+    if not isinstance(raw, dict):
+        return None
+    left = _vote_side(raw.get("left"))
+    right = _vote_side(raw.get("right"))
+    if left is None or right is None:
+        return None
+    return {"left": left, "right": right}

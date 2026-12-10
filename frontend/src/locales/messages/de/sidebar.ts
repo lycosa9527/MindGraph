@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '„{title}“ ist eine Mindmap, die dazu dient, Ideen auszubreiten und dann zu sammeln. Die Zweige wachsen aus der Mitte, und die Schüler stellen zunächst so viele Assoziationen her, wie sie möchten, und organisieren sie dann in einer Struktur, die klar erklärt werden kann.',
   'sidebar.demo.caption.concept_map': '„{title}“ ist eine Konzeptkarte, die zum Aufbau von Beziehungen zwischen Wissen verwendet wird. Konzepte werden mit erklärten Linien verbunden, und die Schüler können erklären, warum sie miteinander verbunden sind.',
   'sidebar.demo.caption.fallback': '„{title}“ zeichnet diesen Inhalt in ein Bild. Die Schüler können sehen, wie die Dinge zusammenhängen, ohne sich nur auf einen Absatz zu verlassen.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

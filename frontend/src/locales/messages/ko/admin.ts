@@ -1978,4 +1978,6 @@ export default {
   'admin.adminActivities.action.billing.pay': '결제 시작됨',
   'admin.adminActivities.action.billing.subscribe': '구독이 시작되었습니다',
   'admin.adminActivities.action.billing.cancel': '취소된 구독',
+  'admin.feature.certification': 'Teacher certification',
+  'admin.feature.certificationHint': 'Each teacher draws a different paper from the question bank. After submit, only the score is shown. Off by default.',
 } as const

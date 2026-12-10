@@ -17,6 +17,8 @@ const MOBILE_REDIRECT_SKIP_PREFIXES = [
   '/export-render',
   '/dashboard',
   '/admin',
+  '/certification',
+  '/certificate',
 ] as const
 
 export function resolveMobileRouteRedirect(

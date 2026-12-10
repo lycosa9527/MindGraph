@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '"{title}" is \'n breinkaart wat gebruik word om uit te sprei en dan idees in te samel. Die takke groei vanuit die sentrum, en studente maak eers assosiasies soveel as wat hulle wil, en organiseer dit dan in \'n struktuur wat duidelik verduidelik kan word.',
   'sidebar.demo.caption.concept_map': '"{title}" is \'n konsepkaart wat gebruik word om verhoudings tussen kennis te bou. Konsepte word met verduidelikde lyne verbind, en studente kan vertel hoekom hulle verbind is.',
   'sidebar.demo.caption.fallback': '"{title}" teken hierdie inhoud in \'n prentjie. Studente kan sien hoe dinge saamhang sonder om net op een paragraaf staat te maak.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

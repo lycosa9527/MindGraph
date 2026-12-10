@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '"{title}"은 아이디어를 펼치고 수집하는 데 사용되는 마인드 맵입니다. 가지가 중앙에서 자라며, 학생들은 먼저 원하는 만큼 협회를 만든 다음, 이를 명확하게 설명할 수 있는 구조로 구성합니다.',
   'sidebar.demo.caption.concept_map': '"{title}"은 지식 간의 관계를 구축하는 데 사용되는 개념 맵입니다. 개념은 설명된 선으로 연결되며 학생들은 개념이 왜 연결되는지 알 수 있습니다.',
   'sidebar.demo.caption.fallback': '"{title}"은(는) 이 내용을 그림으로 그립니다. 학생들은 한 문단에만 의존하지 않고도 사물이 어떻게 연결되는지 확인할 수 있습니다.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

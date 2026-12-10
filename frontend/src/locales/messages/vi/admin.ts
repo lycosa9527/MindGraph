@@ -1978,4 +1978,6 @@ export default {
   'admin.adminActivities.action.billing.pay': 'Đã bắt đầu thanh toán',
   'admin.adminActivities.action.billing.subscribe': 'Đã bắt đầu đăng ký',
   'admin.adminActivities.action.billing.cancel': 'đăng ký đã hủy',
+  'admin.feature.certification': 'Teacher certification',
+  'admin.feature.certificationHint': 'Each teacher draws a different paper from the question bank. After submit, only the score is shown. Off by default.',
 } as const

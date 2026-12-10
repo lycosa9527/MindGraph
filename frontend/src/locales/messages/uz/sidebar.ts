@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '"{title}" aql xaritasi bo\'lib, uni tarqatish va keyin g\'oyalarni yig\'ish uchun ishlatiladi. Filiallar markazdan o\'sadi va talabalar avval o\'zlari xohlagancha assotsiatsiyalar tuzadilar, so\'ngra ularni aniq tushuntirilishi mumkin bo\'lgan tuzilishga aylantiradilar.',
   'sidebar.demo.caption.concept_map': '"{title}" - bu bilimlar o\'rtasidagi munosabatlarni o\'rnatish uchun ishlatiladigan kontseptsiya xaritasi. Tushunchalar tushuntirilgan chiziqlar bilan bog‘lanadi va o‘quvchilar nima uchun bog‘langanligini aytib bera oladilar.',
   'sidebar.demo.caption.fallback': '"{title}" ushbu tarkibni rasmga tortadi. Talabalar faqat bitta paragrafga tayanmasdan narsalar qanday bog\'lanishini ko\'rishlari mumkin.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

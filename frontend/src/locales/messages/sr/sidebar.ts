@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '„{title}“ је мапа ума, која се користи за ширење и прикупљање идеја. Огранци расту из центра, а ученици прво праве асоцијације колико желе, а затим их организују у структуру која се може јасно објаснити.',
   'sidebar.demo.caption.concept_map': '„{title}“ је концепт мапа која се користи за изградњу односа између знања. Појмови су повезани објашњеним линијама, а ученици могу рећи зашто су повезани.',
   'sidebar.demo.caption.fallback': '„{title}“ увлачи овај садржај у слику. Ученици могу да виде како се ствари повезују без ослањања на само један пасус.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

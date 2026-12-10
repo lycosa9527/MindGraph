@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '《{title}》是一張思維導圖，用來把想法攤開再收攏。分支從中心長出，學生先盡情聯想，再整理成可以講清楚的結構。',
   'sidebar.demo.caption.concept_map': '《{title}》是一張概念圖，用來搭建知識之間的關係。概念用帶說明的線連起來，學生能講出它們為什麼相連。',
   'sidebar.demo.caption.fallback': '《{title}》把這個內容畫成一張圖。學生不用只靠一段話，就能看見事物之間怎麼連在一起。',
+  'sidebar.certification': '認證',
+  'sidebar.certificationExam': '考試',
+  'sidebar.certificationLibrary': '題庫',
 } as const

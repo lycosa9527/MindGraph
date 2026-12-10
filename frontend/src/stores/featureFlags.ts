@@ -26,6 +26,7 @@ interface FeatureFlagsResponse {
   feature_teacher_usage: boolean
   feature_workshop_chat: boolean
   feature_training?: boolean
+  feature_certification?: boolean
   feature_vod?: boolean
   feature_clip_teaching?: boolean
   feature_student_learning_space?: boolean
@@ -67,6 +68,7 @@ export const useFeatureFlagsStore = defineStore('featureFlags', () => {
       feature_teacher_usage: false,
       feature_workshop_chat: false,
       feature_training: false,
+      feature_certification: false,
       feature_vod: false,
       feature_clip_teaching: false,
       feature_student_learning_space: true,
@@ -135,6 +137,7 @@ export const useFeatureFlagsStore = defineStore('featureFlags', () => {
           ...raw,
           feature_org_access: raw.feature_org_access ?? {},
           feature_training: raw.feature_training ?? false,
+          feature_certification: raw.feature_certification ?? false,
           feature_vod: raw.feature_vod ?? false,
           feature_clip_teaching: raw.feature_clip_teaching ?? false,
           feature_student_learning_space: raw.feature_student_learning_space ?? true,
@@ -222,6 +225,10 @@ export const useFeatureFlagsStore = defineStore('featureFlags', () => {
     return flags.value?.feature_training ?? false
   }
 
+  function getFeatureCertification(): boolean {
+    return flags.value?.feature_certification ?? false
+  }
+
   function getFeatureVod(): boolean {
     return flags.value?.feature_vod ?? false
   }
@@ -290,6 +297,7 @@ export const useFeatureFlagsStore = defineStore('featureFlags', () => {
     getFeatureTeacherUsage,
     getFeatureWorkshopChat,
     getFeatureTraining,
+    getFeatureCertification,
     getFeatureVod,
     getFeatureClipTeaching,
     getFeatureStudentLearningSpace,

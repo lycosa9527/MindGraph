@@ -48,7 +48,8 @@ const canvasSaveStatusToneClass = computed(() => {
   return 'text-gray-400'
 })
 
-function goBack() {
+function goBack(event: MouseEvent) {
+  if (event.button !== 0) return
   navigateBackFromCanvas(router, route.path)
 }
 

@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '"{title}" is een mindmap die wordt gebruikt om ideeën te verspreiden en vervolgens te verzamelen. De takken groeien vanuit het midden en de leerlingen maken eerst zoveel associaties als ze willen, en organiseren ze vervolgens in een structuur die duidelijk kan worden uitgelegd.',
   'sidebar.demo.caption.concept_map': '"{title}" is een conceptmap die wordt gebruikt om relaties tussen kennis op te bouwen. Concepten worden verbonden met uitgelegde regels, en leerlingen kunnen vertellen waarom ze met elkaar verbonden zijn.',
   'sidebar.demo.caption.fallback': '"{title}" tekent deze inhoud in een afbeelding. Studenten kunnen zien hoe dingen met elkaar samenhangen zonder op slechts één alinea te vertrouwen.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

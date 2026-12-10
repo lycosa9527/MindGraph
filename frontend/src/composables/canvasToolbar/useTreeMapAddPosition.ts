@@ -6,7 +6,7 @@ import {
   resolveTreeMapAddSelectionKind,
 } from '@/utils/treeMapAddHandles'
 
-/** Match `.tree-map-add-overlay__btn` base size (before e-blackboard scale). */
+/** Match `.tree-map-add-overlay__btn` base size. */
 const ADD_HANDLE_SIZE = 16
 
 export type TreeMapAddHandlePosition = TreeMapAddHandleLayout
@@ -17,7 +17,7 @@ export function useTreeMapAddPosition(options: {
   selectionKind: Ref<ReturnType<typeof resolveTreeMapAddSelectionKind>>
   /** When false, handles hide immediately (no rAF delay). */
   enabled: Ref<boolean>
-  /** 1 = default; 2 = classroom board. */
+  /** Branch controls stay at 1x in every input mode. */
   controlScale?: Ref<number>
 }) {
   const handles = ref<TreeMapAddHandlePosition[]>([])

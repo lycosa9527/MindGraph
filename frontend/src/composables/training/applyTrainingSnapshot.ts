@@ -1,6 +1,7 @@
 import type { Router } from 'vue-router'
 
 import { VALID_DIAGRAM_TYPES } from '@/composables/canvasPage/diagramTypeMaps'
+import { readVote } from '@/composables/training/trainingVote'
 import { trainingPagePath } from '@/config/trainingPages'
 import type { DiagramType } from '@/types'
 import type { TrainingCourseStep, TrainingSnapshot } from '@/types/training'
@@ -81,10 +82,10 @@ export function followerClassSlide(
   if (opts.builder || opts.editing) return null
   if (snapshot.state !== 'live' && snapshot.state !== 'paused') return null
   if (snapshot.pull_users === false || !snapshot.course_id) return null
+  const step = snapshot.step
   const mine = Number(userId)
   const host = Number(snapshot.instructor_id)
-  if (mine > 0 && host > 0 && mine === host) return null
-  const step = snapshot.step
+  if (mine > 0 && host > 0 && mine === host) return readVote(step) ? (step ?? null) : null
   if (!step) return null
   if (step.type === 'slide' || step.type === 'video') return step
   if (step.type === 'canvas' || step.page_key === 'canvas') return step
@@ -180,6 +181,7 @@ export function trainingStepLocation(
   routePath: string,
   snapshot: TrainingSnapshot
 ): { path: string; query?: Record<string, string> } | null {
+  if (readVote(snapshot.step)) return null
   const pageKey = snapshot.step?.page_key
   const diagramType = snapshot.diagram_type || snapshot.step?.diagram_type || ''
   if (pageKey === 'canvas' || (!pageKey && diagramType)) {

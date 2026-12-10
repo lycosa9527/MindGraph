@@ -58,7 +58,7 @@ describe('useDiagramCanvasVueFlowUi', () => {
     expect(ui.elementsSelectable.value).toBe(true)
   })
 
-  it('e-blackboard keeps middle-button pan and Ctrl box-select, not drag-select', () => {
+  it('tablet / board keeps middle-button pan and Ctrl box-select, not drag-select', () => {
     learningSheetPickActive.value = false
     const ui = useDiagramCanvasVueFlowUi(
       buildUiOptions({

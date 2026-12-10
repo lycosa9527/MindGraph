@@ -385,7 +385,7 @@ chrome.runtime.onInstalled.addListener(() => {
 });
 
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === "local" && changes.uiLanguage) {
+  if (area === "local" && (changes.uiLanguage || changes.allowsSimplifiedChinese)) {
     void ensureContextMenu();
   }
 });

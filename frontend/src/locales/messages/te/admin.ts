@@ -1978,4 +1978,6 @@ export default {
   'admin.adminActivities.action.billing.pay': 'చెల్లింపు ప్రారంభించబడింది',
   'admin.adminActivities.action.billing.subscribe': 'సభ్యత్వం ప్రారంభించబడింది',
   'admin.adminActivities.action.billing.cancel': 'చందా రద్దు చేయబడింది',
+  'admin.feature.certification': 'Teacher certification',
+  'admin.feature.certificationHint': 'Each teacher draws a different paper from the question bank. After submit, only the score is shown. Off by default.',
 } as const

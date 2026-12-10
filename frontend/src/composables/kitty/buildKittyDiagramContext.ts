@@ -10,26 +10,17 @@ import { getDiagramWriteLockHolder } from '@/composables/kitty/useDiagramWriteLo
 import type { KittyAgentContext } from '@/composables/kitty/useKittyAgent'
 import { resolveMindMapAudienceInstructions } from '@/composables/mindMap/audience/aiContentLevelInstructions'
 import { buildDiagramData } from '@/composables/aiBrainstorm/diagramDataBuilder'
-import { i18n } from '@/i18n'
 import { useAiContentLevelStore } from '@/stores/aiContentLevel'
 import { type DiagramSession, useDiagramStore } from '@/stores/diagram'
 import { useLLMResultsStore } from '@/stores/llmResults'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
+import { useUIStore } from '@/stores/ui'
 import type { DiagramType } from '@/types'
 import { attachMindMapLiveSpecExtras, isMindMapDiagramType } from '@/utils/mindMapLiveSpecExtras'
 
-/** Sync Kitty voice language with UI locale: Chinese by default, English only for `en` UI. */
-export function kittyInteractionLanguageFromUi(): 'zh' | 'en' {
-  const locRaw = i18n.global.locale as { value?: string } | string
-  const code =
-    typeof locRaw === 'object' && locRaw !== null && 'value' in locRaw
-      ? String((locRaw as { value: string }).value)
-      : String(locRaw)
-  const lower = code.toLowerCase()
-  if (lower === 'en' || lower.startsWith('en-')) {
-    return 'en'
-  }
-  return 'zh'
+/** Kitty writes in the account's output language (registry code, e.g. `zh-hant`, `ja`). */
+export function kittyOutputLanguage(): string {
+  return String(useUIStore().promptLanguage || 'zh')
 }
 
 export {
@@ -104,7 +95,7 @@ export function buildKittyDiagramContext(
   const displayTitle = String(diagramStore.effectiveTitle ?? diagramStore.title ?? '').trim()
   const selectedLlmModel = useLLMResultsStore().canvasModelChoice
   const audienceInstructions = isMindMapDiagramType(dt)
-    ? resolveMindMapAudienceInstructions(kittyInteractionLanguageFromUi())
+    ? resolveMindMapAudienceInstructions(kittyOutputLanguage())
     : undefined
   const contentLevel = useAiContentLevelStore().level
 
@@ -115,7 +106,7 @@ export function buildKittyDiagramContext(
     diagram_data,
     diagram_library_id: savedDiagramsStore.activeDiagramId ?? null,
     diagram_display_title: displayTitle,
-    interaction_language: kittyInteractionLanguageFromUi(),
+    interaction_language: kittyOutputLanguage(),
     one_sentence_phase: options?.oneSentencePhase,
     diagram_write_lock: { holder: getDiagramWriteLockHolder() },
     selected_llm_model: selectedLlmModel,
@@ -139,7 +130,7 @@ export function buildStandaloneKittyLandingContext(): KittyAgentContext {
     },
     diagram_library_id: null,
     diagram_display_title: '',
-    interaction_language: kittyInteractionLanguageFromUi(),
+    interaction_language: kittyOutputLanguage(),
     selected_llm_model: useLLMResultsStore().canvasModelChoice,
   }
 }

@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '"{title}" er et mindmap, der bruges til at sprede ud og derefter samle ideer. Grenene vokser fra centrum, og eleverne laver først associationer, så meget de vil, og organiserer dem derefter i en struktur, der kan forklares tydeligt.',
   'sidebar.demo.caption.concept_map': '"{title}" er et konceptkort, der bruges til at bygge relationer mellem viden. Begreber er forbundet med forklarede linjer, og eleverne kan fortælle, hvorfor de hænger sammen.',
   'sidebar.demo.caption.fallback': '"{title}" tegner dette indhold til et billede. Eleverne kan se, hvordan tingene hænger sammen uden kun at stole på ét afsnit.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

@@ -247,7 +247,7 @@ export const useMindClassroomStore = defineStore('mindClassroom', () => {
       tourScope: tourScope.value,
       slideStyle: slideStyle.value,
       audienceLevel: useAiContentLevelStore().level,
-      language: useUIStore().language,
+      language: useUIStore().promptLanguage,
       llmModel: useLLMResultsStore().selectedModel,
     })
   }

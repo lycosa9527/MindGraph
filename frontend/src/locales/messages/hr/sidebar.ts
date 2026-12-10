@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '"{title}" je umna mapa koja se koristi za širenje i zatim prikupljanje ideja. Grane rastu iz središta, a učenici prvo prave asocijacije koliko žele, a zatim ih organiziraju u strukturu koja se može jasno objasniti.',
   'sidebar.demo.caption.concept_map': '"{title}" je konceptualna karta koja se koristi za izgradnju odnosa između znanja. Pojmovi su povezani objašnjenim crtama, a učenici znaju reći zašto su povezani.',
   'sidebar.demo.caption.fallback': '"{title}" crta ovaj sadržaj u sliku. Učenici mogu vidjeti kako se stvari povezuju bez oslanjanja samo na jedan odlomak.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

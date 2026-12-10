@@ -1978,4 +1978,6 @@ export default {
   'admin.adminActivities.action.billing.pay': 'Platba bola iniciovaná',
   'admin.adminActivities.action.billing.subscribe': 'Predplatné bolo spustené',
   'admin.adminActivities.action.billing.cancel': 'zrušené predplatné',
+  'admin.feature.certification': 'Teacher certification',
+  'admin.feature.certificationHint': 'Each teacher draws a different paper from the question bank. After submit, only the score is shown. Off by default.',
 } as const

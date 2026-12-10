@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '"{title}" er et tankekart som brukes til å spre ut og deretter samle ideer. Grenene vokser fra sentrum, og studentene lager først assosiasjoner så mye de vil, for så å organisere dem i en struktur som kan forklares tydelig.',
   'sidebar.demo.caption.concept_map': '"{title}" er et konseptkart som brukes til å bygge relasjoner mellom kunnskap. Begreper henger sammen med forklarte linjer, og elevene kan fortelle hvorfor de henger sammen.',
   'sidebar.demo.caption.fallback': '"{title}" tegner dette innholdet til et bilde. Elevene kan se hvordan ting henger sammen uten å stole på bare ett avsnitt.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

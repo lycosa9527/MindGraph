@@ -359,7 +359,7 @@ export const useVoiceNotesStore = defineStore('voiceNotes', () => {
       llmResultsStore.getResultsForPersistence(),
       SAVE.MAX_SPEC_WITH_LLM_RESULTS_KB
     )
-    const lang = String(uiStore.promptLanguage || uiStore.language || 'zh').split('-')[0] || 'zh'
+    const lang = String(uiStore.promptLanguage || 'zh')
     const diagramType = diagramStore.type || 'mindmap'
     const title = getDefaultDiagramName(diagramType, uiStore.language)
     const saved = await savedDiagramsStore.saveDiagram(title, diagramType, spec, lang)
@@ -464,8 +464,7 @@ export const useVoiceNotesStore = defineStore('voiceNotes', () => {
         if (preferred) {
           return bindToDiagram(preferred, titleForDiagram(preferred))
         }
-        const lang =
-          String(uiStore.promptLanguage || uiStore.language || 'zh').split('-')[0] || 'zh'
+        const lang = String(uiStore.promptLanguage || 'zh')
         const template = defaultTemplateForUi('mindmap', uiStore)
         if (!template) {
           notify.warningKey('auth.voiceNotes.bootstrapFailed')
@@ -1063,7 +1062,7 @@ export const useVoiceNotesStore = defineStore('voiceNotes', () => {
 
     ingesting.value = true
     try {
-      const lang = String(uiStore.promptLanguage || 'zh').split('-')[0] || 'zh'
+      const lang = String(uiStore.promptLanguage || 'zh')
       await apiRequestJson(`${DOC_SUMMARY_PACKAGES_BASE}/${pkgId}/documents/ingest-text`, {
         method: 'POST',
         body: JSON.stringify({

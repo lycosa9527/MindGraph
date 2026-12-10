@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '"{title}" යනු මනස සිතියමකි, එය පැතිරීමට සහ පසුව අදහස් රැස් කිරීමට භාවිතා කරයි. ශාඛා මධ්‍යයේ සිට වර්ධනය වන අතර, සිසුන් ප්‍රථමයෙන් තමන්ට අවශ්‍ය පරිදි සංගම් සාදා, පසුව ඒවා පැහැදිලිව පැහැදිලි කළ හැකි ව්‍යුහයක් ලෙස සංවිධානය කරයි.',
   'sidebar.demo.caption.concept_map': '"{title}" යනු දැනුම අතර සම්බන්ධතා ගොඩනැගීමට භාවිතා කරන සංකල්ප සිතියමකි. සංකල්ප පැහැදිලි රේඛා සමඟ සම්බන්ධ වී ඇති අතර, ඒවා සම්බන්ධ වන්නේ මන්දැයි සිසුන්ට පැවසිය හැකිය.',
   'sidebar.demo.caption.fallback': '"{title}" මෙම අන්තර්ගතය පින්තූරයකට ඇද දමයි. එක් ඡේදයක් මත පමණක් රඳා නොසිට දේවල් එකට සම්බන්ධ වන ආකාරය සිසුන්ට දැක ගත හැකිය.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

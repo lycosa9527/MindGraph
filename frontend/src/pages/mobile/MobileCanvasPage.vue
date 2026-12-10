@@ -40,6 +40,7 @@ import {
   diagramShareRole,
   leaveDiagramShareSession,
 } from '@/composables/canvas/diagramShareSession'
+import { useCanvasMouseButtonGuard } from '@/composables/canvas/useCanvasMouseButtonGuard'
 import { clearBlankCanvasLoadDedupe } from '@/composables/canvasPage/newCanvasBootstrap'
 import { useCanvasAutoSaveStatus } from '@/composables/canvasPage/useCanvasAutoSaveStatus'
 import { useCanvasUnsavedLeaveGuard } from '@/composables/canvasPage/useCanvasUnsavedLeaveGuard'
@@ -61,6 +62,7 @@ import { useMobileCanvasToolbar } from '@/composables/mobile/useMobileCanvasTool
 import { shouldBypassTrainingLeaveConfirm } from '@/composables/training/applyTrainingSnapshot'
 import { paintInteractEditSpec } from '@/composables/training/trainingInteractCanvas'
 import { useTrainingCanvasGenerate } from '@/composables/training/useTrainingCanvasGenerate'
+import { effectiveCanvasInputMode } from '@/config/canvasInputMode'
 import {
   type DiagramSession,
   useAuthStore,
@@ -112,8 +114,11 @@ const inlineRecCoordinator = useInlineRecommendationsCoordinator()
 useNodeActions()
 
 useKittyVoiceSelectionBus('MobileCanvasPage')
+useCanvasMouseButtonGuard()
 
 const chartType = computed(() => uiStore.selectedChartType)
+const canvasInputMode = computed(() => effectiveCanvasInputMode(uiStore.canvasInputMode, true))
+const phonePanButtons = computed(() => (canvasInputMode.value === 'mobile' ? [0, 1, 2] : null))
 const diagramType = computed<DiagramType | null>(() => diagramTypeFromKey(chartType.value))
 const isConceptMap = computed(() => diagramStore.type === 'concept_map')
 const useMindMapV2 = useMindMapV2Chrome()
@@ -423,8 +428,8 @@ onUnmounted(() => {
         :concept-map-initial-topic-fit="isConceptMap"
         :hand-tool-active="false"
         :collab-locked-node-ids="[]"
-        input-mode="mobile"
-        :pan-on-drag-buttons="[0, 1, 2]"
+        :input-mode="canvasInputMode"
+        :pan-on-drag-buttons="phonePanButtons"
       />
       <div
         v-else

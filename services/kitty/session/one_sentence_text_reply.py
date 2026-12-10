@@ -14,7 +14,11 @@ from typing import Any, Dict
 from fastapi import WebSocket
 
 from services.kitty.ack.ack_emit import emit_user_ack
-from services.kitty.context.messaging import resolve_voice_interaction_language, safe_websocket_send
+from services.kitty.context.messaging import (
+    resolve_voice_interaction_language,
+    resolve_voice_output_language,
+    safe_websocket_send,
+)
 from services.kitty.infra.desktop.kitty_voice_phase_fanout import (
     fanout_voice_phase_from_outbound_type,
 )
@@ -69,8 +73,8 @@ async def reply_text_only_conversational(
         await emit_user_ack(websocket, voice_session_id, denied)
         return True
 
-    lang = resolve_voice_interaction_language(session_context)
-    lang_code = "en" if lang == "en" else "zh"
+    lang_code = resolve_voice_interaction_language(session_context)
+    output_footer = output_language_instruction(resolve_voice_output_language(session_context))
     diagram_type = str(
         voice_sessions.get(voice_session_id, {}).get("diagram_type") or session_context.get("diagram_type") or "mindmap"
     )
@@ -82,13 +86,13 @@ async def reply_text_only_conversational(
             "You are Kitty, a concise diagram editing assistant in the one-sentence panel. "
             "The user is refining a diagram. If they ask how to edit, suggest concrete "
             "commands like adding a branch, renaming the topic, or deleting a node. "
-            "Keep replies under 80 words." + output_language_instruction("en")
+            "Keep replies under 80 words." + output_footer
         )
     else:
         system = (
             "你是 Kitty，一句话生成面板里的导图编辑助手。"
-            "用户在修改导图。若用户在闲聊或询问怎么改，请用简短中文给出可执行建议，"
-            "例如添加分支、改主题、删除节点。回复控制在 80 字以内。" + output_language_instruction("zh")
+            "用户在修改导图。若用户在闲聊或询问怎么改，请简短给出可执行建议，"
+            "例如添加分支、改主题、删除节点。回复控制在 80 字以内。" + output_footer
         )
 
     user_prompt = f"Diagram type: {diagram_type}\nRecent turns:\n{recent or '(none)'}\nUser: {text}"

@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '„{title}” este o hartă mentală, folosită pentru a răspândi și apoi a aduna idei. Ramurile cresc din centru, iar elevii fac mai întâi asocieri cât doresc, apoi le organizează într-o structură care poate fi explicată clar.',
   'sidebar.demo.caption.concept_map': '„{title}” este o hartă conceptuală folosită pentru a construi relații între cunoștințe. Conceptele sunt conectate cu linii explicate, iar elevii pot spune de ce sunt conectate.',
   'sidebar.demo.caption.fallback': '„{title}” atrage acest conținut într-o imagine. Elevii pot vedea cum lucrurile se leagă între ele fără să se bazeze pe un singur paragraf.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

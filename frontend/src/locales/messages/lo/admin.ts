@@ -1978,4 +1978,6 @@ export default {
   'admin.adminActivities.action.billing.pay': 'ການຈ່າຍເງິນເລີ່ມຕົ້ນ',
   'admin.adminActivities.action.billing.subscribe': 'ເລີ່ມການສະໝັກໃຊ້ແລ້ວ',
   'admin.adminActivities.action.billing.cancel': 'ຍົກເລີກການສະໝັກໃຊ້',
+  'admin.feature.certification': 'Teacher certification',
+  'admin.feature.certificationHint': 'Each teacher draws a different paper from the question bank. After submit, only the score is shown. Off by default.',
 } as const

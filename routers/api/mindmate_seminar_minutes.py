@@ -28,6 +28,7 @@ from services.infrastructure.http.error_handler import LLMServiceError
 from services.infrastructure.http.llm_http_errors import raise_http_for_llm_error
 from services.utils.error_types import LLM_PIPELINE_ERRORS
 from utils.auth import get_current_user
+from utils.prompt_locale import resolve_output_language
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
@@ -47,6 +48,7 @@ class SeminarMinutesBody(BaseModel):
     """Facts for one minutes draft. The transcript is the seminar slice."""
 
     zh: bool = True
+    language: str = Field(default="", max_length=16)
     topic: str = Field(default="", max_length=200)
     goals: list[str] = Field(default_factory=list, max_length=12)
     speakers: str = Field(default="", max_length=2000)
@@ -113,7 +115,7 @@ async def create_seminar_minutes_draft(
     )
     await _writable_session(current_user, session_id)
     draft = MinutesDraftInput(
-        zh=body.zh,
+        language=resolve_output_language(body.language, "zh" if body.zh else "en"),
         topic=body.topic,
         goals=body.goals,
         speakers=body.speakers,

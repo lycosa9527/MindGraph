@@ -1978,4 +1978,6 @@ export default {
   'admin.adminActivities.action.billing.pay': 'ငွေပေးချေမှု စတင်ခဲ့သည်။',
   'admin.adminActivities.action.billing.subscribe': 'စာရင်းသွင်းမှု စတင်ပါပြီ။',
   'admin.adminActivities.action.billing.cancel': 'စာရင်းသွင်းမှုကို ပယ်ဖျက်လိုက်ပါပြီ။',
+  'admin.feature.certification': 'Teacher certification',
+  'admin.feature.certificationHint': 'Each teacher draws a different paper from the question bank. After submit, only the score is shown. Off by default.',
 } as const

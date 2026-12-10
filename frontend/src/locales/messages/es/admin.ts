@@ -1978,4 +1978,6 @@ export default {
   'admin.adminActivities.action.billing.pay': 'Pago iniciado',
   'admin.adminActivities.action.billing.subscribe': 'Suscripción iniciada',
   'admin.adminActivities.action.billing.cancel': 'suscripción cancelada',
+  'admin.feature.certification': 'Teacher certification',
+  'admin.feature.certificationHint': 'Each teacher draws a different paper from the question bank. After submit, only the score is shown. Off by default.',
 } as const

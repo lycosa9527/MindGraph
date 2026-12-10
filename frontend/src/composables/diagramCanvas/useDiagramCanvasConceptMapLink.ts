@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 
 import { Position, getBezierPath } from '@vue-flow/core'
 
+import { BRAINSTORM_CONCEPT_DRAG_MIME } from '@/composables/aiBrainstorm/constants'
 import { eventBus } from '@/composables/core/useEventBus'
 import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import {
@@ -10,7 +11,6 @@ import {
   CONCEPT_LINK_FROM_RELATIONSHIP_TYPE,
   type RelationshipLinkDragPayload,
 } from '@/composables/diagramCanvas/conceptMapLinkMime'
-import { BRAINSTORM_CONCEPT_DRAG_MIME } from '@/composables/aiBrainstorm/constants'
 import { useLLMResultsStore } from '@/stores'
 import { getTopicRootConceptTargetId } from '@/utils/conceptMapTopicRootEdge'
 
@@ -250,6 +250,7 @@ export function useDiagramCanvasConceptMapLink(options: {
       if (e.pointerId !== activeLinkPointerId) {
         return
       }
+      if (e.pointerType === 'mouse' && e.button !== 0) return
       commitTouchLinkDropAt(e.clientX, e.clientY)
       handleConceptMapLinkDragEnd()
     }

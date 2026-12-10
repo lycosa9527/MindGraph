@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '"{title}" عبارة عن خريطة ذهنية تُستخدم لنشر الأفكار ثم جمعها. تنمو الفروع من المركز، ويقوم الطلاب أولاً بإنشاء ارتباطات بقدر ما يريدون، ثم ينظمونها في هيكل يمكن تفسيره بوضوح.',
   'sidebar.demo.caption.concept_map': '"{title}" هي خريطة مفاهيم تستخدم لبناء العلاقات بين المعرفة. ترتبط المفاهيم بخطوط موضحة، ويمكن للطلاب معرفة سبب ارتباطها.',
   'sidebar.demo.caption.fallback': '"{title}" يرسم هذا المحتوى إلى صورة. يمكن للطلاب رؤية كيفية ربط الأشياء ببعضها البعض دون الاعتماد على فقرة واحدة فقط.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

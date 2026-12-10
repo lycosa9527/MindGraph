@@ -41,7 +41,7 @@ from services.features.training.courses.constants import (
     optional_voice_line,
 )
 from services.features.training.courses.diagram_spec import clean_diagram_spec
-from services.features.training.courses.interact import clean_interact, clean_interact_diagram
+from services.features.training.courses.interact import clean_interact, clean_interact_diagram, clean_vote
 from services.features.training.courses.slide_style import clean_slide_background, optional_hidden
 
 
@@ -237,6 +237,7 @@ def _step_payload(raw: dict[str, Any]) -> dict[str, Any]:
         "node_anims": clean_node_anims(raw.get("node_anims")),
         "interact": clean_interact(raw.get("interact")),
         "interact_diagram": clean_interact_diagram(raw.get("interact_diagram")),
+        "vote": clean_vote(raw.get("vote")),
         "diagram_spec": clean_diagram_spec(raw.get("diagram_spec")),
     }
 

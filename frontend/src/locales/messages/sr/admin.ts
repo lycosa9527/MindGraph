@@ -1978,4 +1978,6 @@ export default {
   'admin.adminActivities.action.billing.pay': 'Плаћање је покренуто',
   'admin.adminActivities.action.billing.subscribe': 'Претплата је покренута',
   'admin.adminActivities.action.billing.cancel': 'отказана претплата',
+  'admin.feature.certification': 'Teacher certification',
+  'admin.feature.certificationHint': 'Each teacher draws a different paper from the question bank. After submit, only the score is shown. Off by default.',
 } as const

@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '"{title}" fikirləri yaymaq və sonra toplamaq üçün istifadə edilən ağıl xəritəsidir. Filiallar mərkəzdən böyüyür və tələbələr əvvəlcə istədikləri qədər assosiasiyalar qurur, sonra onları aydın şəkildə izah oluna biləcək bir strukturda təşkil edirlər.',
   'sidebar.demo.caption.concept_map': '"{title}" biliklər arasında əlaqələr qurmaq üçün istifadə olunan konsepsiya xəritəsidir. Anlayışlar izahlı xətlərlə əlaqələndirilir və şagirdlər onların nə üçün bağlı olduğunu deyə bilirlər.',
   'sidebar.demo.caption.fallback': '"{title}" bu məzmunu şəkilə çəkir. Şagirdlər yalnız bir paraqrafa etibar etmədən şeylərin bir-birinə necə bağlandığını görə bilərlər.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

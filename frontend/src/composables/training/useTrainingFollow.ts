@@ -27,7 +27,9 @@ import {
 } from './applyTrainingSnapshot'
 import { applyTrainingUiTarget } from './applyTrainingUiTarget'
 import { bindTrainingLanEvents } from './courseLanShare'
+import { bindTrainingRoomEvents } from './trainingRoom'
 import { applyTrainingUiLock, releaseTrainingUiLock } from './trainingUiLock'
+import { applyTrainingVoteEvent } from './trainingVoteLive'
 
 export function useTrainingFollow(): void {
   const authStore = useAuthStore()
@@ -168,7 +170,12 @@ export function useTrainingFollow(): void {
       training.bumpActivity()
       requestTrainingRosterInvalidate()
     })
+    next.addEventListener('vote', (event) => {
+      const data = event instanceof MessageEvent ? String(event.data || '') : ''
+      applyTrainingVoteEvent(data)
+    })
     bindTrainingLanEvents(next)
+    bindTrainingRoomEvents(next)
     next.onerror = () => {
       if (errorHydrated) return
       errorHydrated = true

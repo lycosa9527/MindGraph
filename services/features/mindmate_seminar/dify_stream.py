@@ -23,6 +23,7 @@ from clients.dify_http_errors import (
 from services.diagram.generation_session_registry import register_generation_session
 from services.dify.org_dify_inputs import apply_persona_inputs_for_organization_id
 from services.dify.org_mindmate_client import resolve_mindmate_dify_stream_short_lived
+from services.dify.output_language_inputs import apply_output_language_inputs_for_user_id
 from services.features.mindmate_seminar.cited_files import bind_cited_files_for_dify
 from services.features.mindmate_seminar.config import (
     MINDMATE_COLLAB_STREAM_FLUSH_CHARS,
@@ -234,6 +235,7 @@ async def stream_assistant_reply(
         if conversation_id:
             collab_inputs["mg_conversation_id"] = conversation_id
         await apply_persona_inputs_for_organization_id(collab_inputs, org_id)
+        await apply_output_language_inputs_for_user_id(collab_inputs, sender_user_id)
         query = user_message
         dify_files = None
         if file_ids:

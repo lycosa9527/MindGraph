@@ -1978,4 +1978,6 @@ export default {
   'admin.adminActivities.action.billing.pay': 'ការទូទាត់បានចាប់ផ្តើម',
   'admin.adminActivities.action.billing.subscribe': 'ការជាវត្រូវបានចាប់ផ្តើម',
   'admin.adminActivities.action.billing.cancel': 'បានបោះបង់ការជាវ',
+  'admin.feature.certification': 'Teacher certification',
+  'admin.feature.certificationHint': 'Each teacher draws a different paper from the question bank. After submit, only the score is shown. Off by default.',
 } as const

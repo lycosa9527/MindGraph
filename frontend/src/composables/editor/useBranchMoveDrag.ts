@@ -580,7 +580,8 @@ export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
     handleDocumentMouseMove(e)
   }
 
-  function handleDocumentMouseUp(): void {
+  function handleDocumentMouseUp(event: MouseEvent): void {
+    if (event.button !== 0) return
     const target = dropTarget.value
     const nodeId = pendingNodeId.value
     if (!nodeId) return
@@ -695,8 +696,10 @@ export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
     isEditing: boolean,
     clientX?: number,
     clientY?: number,
-    fromTouch?: boolean
+    fromTouch?: boolean,
+    mouseButton?: number
   ): boolean {
+    if (!fromTouch && mouseButton !== 0) return false
     if (isDiagramPresentationReadOnly() || Boolean(diagramStore.isReadonly)) return false
     if (formatBrushActive.value) return false
     if (isLearningSheetCustomPickActive() || isDragPracticePicking()) return false
@@ -746,7 +749,8 @@ export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
     return false
   }
 
-  function handleCancelTimer(): void {
+  function handleCancelTimer(event?: Event): void {
+    if (event instanceof MouseEvent && event.button !== 0) return
     if (longPressTimer.value) {
       clearTimer()
       longPressNodeId.value = null
@@ -760,7 +764,8 @@ export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
     }
   }
 
-  function onBranchMovePointerUp(): void {
+  function onBranchMovePointerUp(mouseButton?: number): void {
+    if (mouseButton !== undefined && mouseButton !== 0) return
     if (longPressTimer.value) {
       document.removeEventListener('mouseup', handleCancelTimer, captureOpt)
     }

@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '"{title}" یک نقشه ذهنی است که برای گسترش و سپس جمع آوری ایده استفاده می شود. شاخه ها از مرکز رشد می کنند و دانش آموزان ابتدا به اندازه ای که می خواهند انجمن می سازند و سپس آنها را در ساختاری سازماندهی می کنند که به وضوح توضیح داده شود.',
   'sidebar.demo.caption.concept_map': '"{title}" یک نقشه مفهومی است که برای ایجاد روابط بین دانش استفاده می شود. مفاهیم با خطوط توضیح داده شده به هم متصل می شوند و دانش آموزان می توانند دلیل اتصال آنها را بگویند.',
   'sidebar.demo.caption.fallback': '"{title}" این محتوا را به تصویر می کشد. دانش‌آموزان می‌توانند ببینند که چگونه چیزها بدون تکیه بر یک پاراگراف به یکدیگر متصل می‌شوند.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

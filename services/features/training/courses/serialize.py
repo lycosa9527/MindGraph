@@ -22,7 +22,7 @@ from services.features.training.courses.constants import (
     optional_slide_layout,
     optional_voice_line,
 )
-from services.features.training.courses.interact import clean_interact_diagram
+from services.features.training.courses.interact import clean_interact_diagram, clean_vote
 from services.features.training.courses.published import StepRow, has_unpublished_changes, published_steps
 from services.features.training.courses.slide_style import (
     background_with_url,
@@ -168,6 +168,7 @@ def serialize_step(
         "node_anims": clean_node_anims(payload.get("node_anims")),
         "interact": payload.get("interact"),
         "interact_diagram": clean_interact_diagram(payload.get("interact_diagram")),
+        "vote": clean_vote(payload.get("vote")),
         "diagram_spec": payload.get("diagram_spec"),
     }
 
@@ -252,5 +253,6 @@ def snapshot_step_payload(step_body: dict[str, Any]) -> dict[str, Any]:
         "node_anims": clean_node_anims(step_body.get("node_anims")),
         "interact": step_body.get("interact"),
         "interact_diagram": clean_interact_diagram(step_body.get("interact_diagram")),
+        "vote": clean_vote(step_body.get("vote")),
         "diagram_spec": step_body.get("diagram_spec"),
     }

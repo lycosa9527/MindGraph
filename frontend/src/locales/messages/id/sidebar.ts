@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '"{title}" adalah peta pikiran, digunakan untuk menyebarkan dan kemudian mengumpulkan ide. Cabang-cabangnya tumbuh dari pusat, dan siswa terlebih dahulu membuat asosiasi sebanyak yang mereka inginkan, kemudian menyusunnya menjadi suatu struktur yang dapat dijelaskan dengan jelas.',
   'sidebar.demo.caption.concept_map': '"{title}" adalah peta konsep yang digunakan untuk membangun hubungan antar pengetahuan. Konsep-konsep dihubungkan dengan garis-garis yang dijelaskan, dan siswa dapat mengetahui mengapa konsep-konsep tersebut terhubung.',
   'sidebar.demo.caption.fallback': '"{title}" menggambar konten ini menjadi sebuah gambar. Siswa dapat melihat bagaimana berbagai hal saling berhubungan tanpa bergantung pada satu paragraf saja.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

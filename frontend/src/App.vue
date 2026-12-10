@@ -41,6 +41,7 @@ import { useFeatureFlagsStore } from '@/stores/featureFlags'
 import { useLiveTranslationStore } from '@/stores/liveTranslation'
 import { useUIStore } from '@/stores/ui'
 import { getSafePostAuthPath, isGuestAuthPath } from '@/utils/authRedirect'
+import { certExamLock } from '@/utils/certificationLock'
 import { isMindgraphHeadlessExportSession } from '@/utils/headlessExportSession'
 import { privacyPageDocumentTitle, privacyPageHtmlLang } from '@/utils/privacyPageLocale'
 import { isAdminPublicDashboardRoute } from '@/utils/publicDashboardRoute'
@@ -92,6 +93,9 @@ const TrainingLessonOverlay = defineAsyncComponent(
 )
 const TrainingClassStage = defineAsyncComponent(
   () => import('@/components/training/TrainingClassStage.vue')
+)
+const TrainingRoomOverlay = defineAsyncComponent(
+  () => import('@/components/training/TrainingRoomOverlay.vue')
 )
 const TrainingInteractCanvasBar = defineAsyncComponent(
   () => import('@/components/training/TrainingInteractCanvasBar.vue')
@@ -550,21 +554,24 @@ onUnmounted(() => {
       :live="translationLive"
     />
 
-    <VoiceNotesFab />
-    <QuickAccessRemote v-if="showQuickAccessRemote" />
-    <FloatingAccountMenu v-if="showFloatingAccountMenu" />
-    <VoiceNotesModal />
-    <SwissGlassConfirmHost />
-    <SwissGlassPromptHost />
-    <TrainingBanner />
-    <TrainingCourseDownload />
-    <TrainingFriendsRail />
-    <TrainingLessonOverlay />
-    <TrainingClassStage />
-    <TrainingInteractCanvasBar />
-    <TrainingNotesBar />
-    <TrainingInstructorPad />
-    <TrainingFocusRing />
+    <template v-if="!certExamLock">
+      <VoiceNotesFab />
+      <QuickAccessRemote v-if="showQuickAccessRemote" />
+      <FloatingAccountMenu v-if="showFloatingAccountMenu" />
+      <VoiceNotesModal />
+      <SwissGlassConfirmHost />
+      <SwissGlassPromptHost />
+      <TrainingBanner />
+      <TrainingCourseDownload />
+      <TrainingFriendsRail />
+      <TrainingLessonOverlay />
+      <TrainingClassStage />
+      <TrainingRoomOverlay />
+      <TrainingInteractCanvasBar />
+      <TrainingNotesBar />
+      <TrainingInstructorPad />
+      <TrainingFocusRing />
+    </template>
   </ElConfigProvider>
 </template>
 

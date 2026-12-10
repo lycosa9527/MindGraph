@@ -1978,4 +1978,6 @@ export default {
   'admin.adminActivities.action.billing.pay': 'Pembayaran dimulai',
   'admin.adminActivities.action.billing.subscribe': 'Langganan dimulai',
   'admin.adminActivities.action.billing.cancel': 'langganan dibatalkan',
+  'admin.feature.certification': 'Teacher certification',
+  'admin.feature.certificationHint': 'Each teacher draws a different paper from the question bank. After submit, only the score is shown. Off by default.',
 } as const

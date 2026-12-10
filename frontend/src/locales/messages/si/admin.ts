@@ -1978,4 +1978,6 @@ export default {
   'admin.adminActivities.action.billing.pay': 'ගෙවීම ආරම්භ කර ඇත',
   'admin.adminActivities.action.billing.subscribe': 'දායකත්වය ආරම්භ කරන ලදී',
   'admin.adminActivities.action.billing.cancel': 'අවලංගු කළ දායකත්වය',
+  'admin.feature.certification': 'Teacher certification',
+  'admin.feature.certificationHint': 'Each teacher draws a different paper from the question bank. After submit, only the score is shown. Off by default.',
 } as const

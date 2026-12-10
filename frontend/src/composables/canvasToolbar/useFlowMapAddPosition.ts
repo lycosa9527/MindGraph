@@ -7,7 +7,7 @@ import {
 } from '@/utils/flowMapAddHandles'
 import type { FlowSubstepArrangement } from '@/utils/flowMapSubstepArrangement'
 
-/** Match `.flow-map-add-overlay__btn` base size (before e-blackboard scale). */
+/** Match `.flow-map-add-overlay__btn` base size. */
 const ADD_HANDLE_SIZE = 16
 
 export type FlowMapAddHandlePosition = FlowMapAddHandleLayout
@@ -21,7 +21,7 @@ export function useFlowMapAddPosition(options: {
   substepArrangement: Ref<FlowSubstepArrangement>
   /** When false, handles hide immediately (no rAF delay). */
   enabled: Ref<boolean>
-  /** 1 = default; 2 = classroom board. */
+  /** Branch controls stay at 1x in every input mode. */
   controlScale?: Ref<number>
 }) {
   const handles = ref<FlowMapAddHandlePosition[]>([])

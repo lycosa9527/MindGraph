@@ -1978,4 +1978,6 @@ export default {
   'admin.adminActivities.action.billing.pay': 'Plata a fost inițiată',
   'admin.adminActivities.action.billing.subscribe': 'Abonamentul a fost inițiat',
   'admin.adminActivities.action.billing.cancel': 'abonament anulat',
+  'admin.feature.certification': 'Teacher certification',
+  'admin.feature.certificationHint': 'Each teacher draws a different paper from the question bank. After submit, only the score is shown. Off by default.',
 } as const

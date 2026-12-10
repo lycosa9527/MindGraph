@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '„{title}” to mapa myśli używana do rozpowszechniania, a następnie gromadzenia pomysłów. Gałęzie wyrastają ze środka, a uczniowie najpierw tworzą skojarzenia, ile chcą, a następnie organizują je w strukturę, którą można jasno wyjaśnić.',
   'sidebar.demo.caption.concept_map': '„{title}” to mapa pojęć służąca do budowania relacji pomiędzy wiedzą. Pojęcia są połączone wyjaśnionymi liniami, a uczniowie potrafią powiedzieć, dlaczego są one powiązane.',
   'sidebar.demo.caption.fallback': '„{title}” rysuje tę treść w obrazie. Uczniowie mogą zobaczyć, jak rzeczy się ze sobą łączą, nie polegając tylko na jednym akapicie.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

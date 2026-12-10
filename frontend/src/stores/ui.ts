@@ -22,6 +22,8 @@ import { translateForUiLocale } from '@/i18n/translateForUiLocale'
 import {
   BILINGUAL_UI_KEY,
   PRESENTER_UI_LOCALE_KEY,
+  allowedPromptLanguage,
+  allowedUiLocale,
   complementaryUiLocale,
   defaultPresenterUiLocale,
 } from '@/stores/bilingualUiPrefs'
@@ -389,11 +391,11 @@ export const useUIStore = defineStore('ui', () => {
     }
   }
 
-  function setLanguage(newLanguage: Language): void {
-    if (!languagePolicyAllowZh.value && newLanguage === 'zh') {
+  function setLanguage(requested: Language): void {
+    if (!languagePolicyAllowZh.value && requested === 'zh') {
       notifySimplifiedChineseUnsupported(language.value)
-      return
     }
+    const newLanguage = allowedUiLocale(requested, languagePolicyAllowZh.value)
     if (matchPromptToUi.value) {
       const matched = matchedPromptLanguageForUiLocale(newLanguage)
       if (matched !== null && promptLanguage.value !== matched) {
@@ -455,11 +457,11 @@ export const useUIStore = defineStore('ui', () => {
     }
   }
 
-  function setPromptLanguage(lang: PromptLanguage): void {
-    if (!languagePolicyAllowZh.value && lang === 'zh') {
+  function setPromptLanguage(requested: PromptLanguage): void {
+    if (!languagePolicyAllowZh.value && requested === 'zh') {
       notifySimplifiedChineseUnsupported(language.value)
-      return
     }
+    const lang = allowedPromptLanguage(requested, languagePolicyAllowZh.value) as PromptLanguage
     const next = bilingualUiEnabled.value
       ? (matchedPromptLanguageForUiLocale(language.value) ?? lang)
       : lang
@@ -494,15 +496,16 @@ export const useUIStore = defineStore('ui', () => {
     if (allow) {
       return
     }
-    if (presenterUiLocale.value === 'zh') {
-      setPresenterUiLocale('en')
-    }
     if (language.value === 'zh') {
-      setLanguage('en')
+      setLanguage(allowedUiLocale('zh', false))
     }
     if (promptLanguage.value === 'zh') {
-      promptLanguage.value = 'en'
-      localStorage.setItem(PROMPT_LANGUAGE_KEY, 'en')
+      const traditional = allowedPromptLanguage('zh', false) as PromptLanguage
+      promptLanguage.value = traditional
+      localStorage.setItem(PROMPT_LANGUAGE_KEY, traditional)
+    }
+    if (presenterUiLocale.value === 'zh') {
+      setPresenterUiLocale(allowedUiLocale('zh', false))
     }
   }
 
@@ -532,7 +535,7 @@ export const useUIStore = defineStore('ui', () => {
     const next: Language = isValidLanguage(value)
       ? value
       : defaultPresenterUiLocale(languagePolicyAllowZh.value)
-    let coerced: Language = !languagePolicyAllowZh.value && next === 'zh' ? 'en' : next
+    let coerced: Language = allowedUiLocale(next, languagePolicyAllowZh.value)
     if (bilingualUiEnabled.value && coerced === language.value) {
       const alt = complementaryUiLocale(language.value, languagePolicyAllowZh.value)
       if (alt !== coerced) {

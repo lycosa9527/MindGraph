@@ -41,6 +41,7 @@ export function useFeatureFlags() {
   const featureTeacherUsage = computed(() => live.value?.feature_teacher_usage ?? false)
   const featureWorkshopChat = computed(() => live.value?.feature_workshop_chat ?? false)
   const featureTraining = computed(() => live.value?.feature_training ?? false)
+  const featureCertification = computed(() => live.value?.feature_certification ?? false)
   const featureVod = computed(() => live.value?.feature_vod ?? false)
   const featureClipTeaching = computed(() => live.value?.feature_clip_teaching ?? false)
   const featureStudentLearningSpace = computed(
@@ -69,6 +70,7 @@ export function useFeatureFlags() {
     featureTeacherUsage,
     featureWorkshopChat,
     featureTraining,
+    featureCertification,
     featureVod,
     featureClipTeaching,
     featureStudentLearningSpace,

@@ -202,9 +202,9 @@ function confirmStop(): void {
   line-height: 1.5;
 }
 .remote__confirm {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: 8;
+  z-index: 4400;
   display: flex;
   align-items: center;
   justify-content: center;

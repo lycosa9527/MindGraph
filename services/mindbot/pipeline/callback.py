@@ -629,6 +629,7 @@ async def execute_mindbot_pipeline(
             cfg,
             dify_user_id=dify_user_id,
             dify_conversation_id=dify_conv,
+            linked_user_id=linked_user_id,
         )
         if _streaming:
             slot_released = False

@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': 'A „{title}” egy gondolattérkép, amelyet kiterítenek, majd ötleteket gyűjtenek. Az ágak a központból nőnek ki, és a tanulók először annyi asszociációt kötnek, amennyit akarnak, majd ezeket egy jól magyarázható szerkezetbe szervezik.',
   'sidebar.demo.caption.concept_map': 'A "{title}" egy fogalomtérkép, amelyet a tudás közötti kapcsolatok kiépítésére használnak. A fogalmakat magyarázott vonalak kapcsolják össze, és a tanulók elmondhatják, miért kapcsolódnak össze.',
   'sidebar.demo.caption.fallback': 'A „{title}” ezt a tartalmat képpé rajzolja. A tanulók láthatják, hogyan kapcsolódnak egymáshoz a dolgok anélkül, hogy egyetlen bekezdésre támaszkodnának.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

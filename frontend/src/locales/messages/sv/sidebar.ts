@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '"{title}" är en tankekarta som används för att sprida ut och sedan samla idéer. Grenarna växer från centrum och eleverna gör först associationer så mycket de vill och organiserar dem sedan i en struktur som kan förklaras tydligt.',
   'sidebar.demo.caption.concept_map': '"{title}" är en konceptkarta som används för att bygga relationer mellan kunskap. Begrepp hänger ihop med förklarade linjer och eleverna kan berätta varför de hänger ihop.',
   'sidebar.demo.caption.fallback': '"{title}" ritar detta innehåll till en bild. Eleverna kan se hur saker hänger ihop utan att bara förlita sig på ett stycke.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

@@ -17,7 +17,7 @@ export interface UseDiagramCanvasVueFlowUiOptions {
   /** Readonly viewer: click selects, drag pans, wheel zooms. */
   browseMode: Ref<boolean>
   panOnDragButtons: Ref<number[] | null | undefined>
-  /** Desktop e-blackboard: finger pan/pinch without taking over mouse VF pan. */
+  /** Tablet / board: finger pan/pinch without taking over mouse VF pan. */
   enableTouchPanPinch: Ref<boolean>
   presentationTool: Ref<PresentationToolId>
   presentationHighlighterColor: Ref<string>
@@ -27,8 +27,8 @@ export interface UseDiagramCanvasVueFlowUiOptions {
   /** Grab-pan: the wheel pans instead of zooming. */
   handToolPan?: Ref<boolean>
   /**
-   * Canvas input profile. Laptop (default) keeps always-on marquee; mouse/board
-   * reserve plain left-drag for slash, so box select needs Control.
+   * Canvas input profile. Laptop (default) keeps always-on marquee; mouse and
+   * tablet/board reserve plain left-drag for slash, so box select needs Control.
    */
   inputMode?: Ref<CanvasInputMode>
 }
@@ -104,7 +104,7 @@ export function useDiagramCanvasVueFlowUi(
 
   /**
    * MobileCanvasPage passes panOnDragButtons — full ownership of pan (VF primary pan off).
-   * Desktop e-blackboard uses enableTouchPanPinch — TouchEvents pan/pinch, mouse keeps VF pan.
+   * Tablet / board uses enableTouchPanPinch — TouchEvents pan/pinch, mouse keeps VF pan.
    */
   const mobilePageTouchGesturesActive = computed(() => {
     const buttons = panOnDragButtons.value
@@ -136,7 +136,7 @@ export function useDiagramCanvasVueFlowUi(
     if (mobilePageTouchGesturesActive.value) {
       return false
     }
-    // Desktop e-blackboard: keep middle-button (and hand-tool) mouse pan.
+    // Tablet / board: keep middle-button (and hand-tool) mouse pan.
     return [1]
   })
 

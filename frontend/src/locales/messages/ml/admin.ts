@@ -1978,4 +1978,6 @@ export default {
   'admin.adminActivities.action.billing.pay': 'പേയ്‌മെൻ്റ് ആരംഭിച്ചു',
   'admin.adminActivities.action.billing.subscribe': 'സബ്‌സ്‌ക്രിപ്‌ഷൻ ആരംഭിച്ചു',
   'admin.adminActivities.action.billing.cancel': 'സബ്‌സ്‌ക്രിപ്‌ഷൻ റദ്ദാക്കി',
+  'admin.feature.certification': 'Teacher certification',
+  'admin.feature.certificationHint': 'Each teacher draws a different paper from the question bank. After submit, only the score is shown. Off by default.',
 } as const

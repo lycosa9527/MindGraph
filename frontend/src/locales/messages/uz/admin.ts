@@ -1978,4 +1978,6 @@ export default {
   'admin.adminActivities.action.billing.pay': 'Toʻlov boshlandi',
   'admin.adminActivities.action.billing.subscribe': 'Obuna boshlandi',
   'admin.adminActivities.action.billing.cancel': 'obuna bekor qilindi',
+  'admin.feature.certification': 'Teacher certification',
+  'admin.feature.certificationHint': 'Each teacher draws a different paper from the question bank. After submit, only the score is shown. Off by default.',
 } as const

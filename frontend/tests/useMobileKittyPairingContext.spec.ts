@@ -165,7 +165,7 @@ vi.mock('@/composables/kitty/buildKittyDiagramContext', () => ({
     interaction_language: 'zh' as const,
     one_sentence_phase: options?.oneSentencePhase,
   }),
-  kittyInteractionLanguageFromUi: () => 'zh' as const,
+  kittyOutputLanguage: () => 'zh' as const,
 }))
 
 vi.mock('pinia', async () => {

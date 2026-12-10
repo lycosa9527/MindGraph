@@ -88,7 +88,6 @@ export interface MindMateConversation {
 
 export interface MindMateOptions {
   ownerId?: string
-  language?: string
   onMessageChunk?: (chunk: string) => void
   onMessageComplete?: () => void
   onError?: (error: string) => void
@@ -124,7 +123,6 @@ type DifyMessage = DifyHistoryMessage
 export function useMindMate(options: MindMateOptions = {}) {
   const {
     ownerId = `MindMate_${Date.now()}`,
-    language = 'en',
     onMessageChunk,
     onMessageComplete,
     onError,
@@ -157,7 +155,6 @@ export function useMindMate(options: MindMateOptions = {}) {
   const conversationId = ref<string | null>(null)
   const diagramSessionId = ref<string | null>(null)
   const hasGreeted = ref(false)
-  const currentLang = ref(language)
 
   // Streaming state
   const streamingBuffer = ref('')
@@ -1433,7 +1430,6 @@ export function useMindMate(options: MindMateOptions = {}) {
     diagramSessionId,
     hasGreeted,
     userId,
-    currentLang,
     pendingFiles,
     isUploading,
     isLoadingHistory,

@@ -9,7 +9,7 @@ import { getMindMapVisibleCollapsedNodeIds } from '@/stores/diagram/mindMapColla
 import type { Connection, DiagramNode, NodeStyle } from '@/types'
 import { mindMapNodeSide } from '@/utils/mindMapLocation'
 
-/** Match `.mind-map-collapse-overlay__btn--collapse` (base size before e-blackboard scale). */
+/** Match `.mind-map-collapse-overlay__btn--collapse` base size. */
 export const COLLAPSE_HANDLE_HALF = 9
 /** Match `.mind-map-collapse-overlay__btn--expand` pill half-width (base before scale). */
 export const EXPAND_PILL_HALF = 14
@@ -271,7 +271,7 @@ export function useMindMapCollapseOverlayPositions(options: {
   editingNodeId: Ref<string | null>
   getDescendantCount: (nodeId: string) => number
   getDescendantIds: (rootId: string) => Set<string>
-  /** 1 = default; 2 = classroom board (see `MIND_MAP_E_BLACKBOARD_CONTROL_SCALE`). */
+  /** Branch controls stay at 1x, including tablet / board. */
   controlScale?: Ref<number>
 }) {
   const handles = ref<CollapseOverlayHandle[]>([])

@@ -15,6 +15,7 @@ import { preloadMarkdownRendererForRoute } from '@/composables/core/useMarkdown'
 import { useTrainingBuilderSidebar } from '@/composables/training/useTrainingBuilderSidebar'
 import { useAuthStore } from '@/stores/auth'
 import { useUIStore } from '@/stores/ui'
+import { certExamLock } from '@/utils/certificationLock'
 import { isAdminPublicDashboardRoute } from '@/utils/publicDashboardRoute'
 import { isTrainingBuilderPath } from '@/utils/trainingClient'
 
@@ -51,7 +52,9 @@ const isGuest = computed(() => !authStore.isAuthenticated)
 
 /** Full-bleed views: national dashboard map. */
 const hideAppSidebar = computed(
-  () => isAdminPublicDashboardRoute(route) && canViewSettingsSubtab('public_dashboard')
+  () =>
+    certExamLock.value ||
+    (isAdminPublicDashboardRoute(route) && canViewSettingsSubtab('public_dashboard'))
 )
 
 /** Guests see a login overlay on main routes; sidebar stays clear. */
@@ -66,9 +69,7 @@ const overlayIcpOnLanding = computed(
 )
 
 /** Course builder uses the full canvas; the filing number stays on other pages. */
-const showIcpFooter = computed(
-  () => !hideAppSidebar.value && !isTrainingBuilderPath(route.path)
-)
+const showIcpFooter = computed(() => !hideAppSidebar.value && !isTrainingBuilderPath(route.path))
 </script>
 
 <template>

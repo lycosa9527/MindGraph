@@ -99,6 +99,10 @@ _SYSTEM_TABLES = (
     "training_course_steps",
     "training_course_assets",
     "training_course_completions",
+    "cert_questions",
+    "cert_exams",
+    "cert_attempts",
+    "cert_certificates",
 )
 _CLASSROOM_TABLES = ("mind_classroom_jobs", "mind_classroom_slides")
 _ZHIHUI_TABLES = ("zhihui_conversations", "zhihui_generations")

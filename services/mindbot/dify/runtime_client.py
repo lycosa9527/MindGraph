@@ -2,7 +2,7 @@
 MindBot Dify client and chat inputs, aligned with web MindMate.
 
 Org-linked bots use the live MindMate resolver (active server, failover, org
-timeout). Every turn sends the same three Start variables as web chat.
+timeout). Every turn sends the same persona and output-language Start variables as web chat.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
@@ -19,6 +19,7 @@ from clients.dify import AsyncDifyClient
 from models.domain.mindbot_config import OrganizationMindbotConfig
 from services.dify.org_dify_inputs import apply_persona_inputs_for_organization_id
 from services.dify.org_mindmate_client import resolve_mindmate_dify_client
+from services.dify.output_language_inputs import apply_output_language_inputs_for_user_id
 from utils.db.session_open import system_rls_session
 
 logger = logging.getLogger(__name__)
@@ -63,13 +64,15 @@ async def mindbot_dify_chat_inputs(
     *,
     dify_user_id: str,
     dify_conversation_id: Optional[str],
+    linked_user_id: Optional[int] = None,
 ) -> dict[str, Any]:
     """
     Build Dify ``inputs`` for one MindBot turn.
 
     Extra keys from ``dify_inputs_json`` are kept. ``mg_dify_user``,
-    ``mg_conversation_id``, and the three persona Start variables are written
-    the same way as web MindMate, and they overwrite any spoofed copies.
+    ``mg_conversation_id``, the persona Start variables, and the output-language
+    pair are written the same way as web MindMate, and they overwrite spoofed copies.
+    No linked user drops the language keys so the chatflow follows the question.
     """
     parsed = _parse_dify_inputs_json(getattr(cfg, "dify_inputs_json", None))
     inputs: dict[str, Any] = dict(parsed) if parsed else {}
@@ -78,4 +81,5 @@ async def mindbot_dify_chat_inputs(
     if conversation_id:
         inputs["mg_conversation_id"] = conversation_id
     await apply_persona_inputs_for_organization_id(inputs, cfg.organization_id)
+    await apply_output_language_inputs_for_user_id(inputs, linked_user_id)
     return inputs

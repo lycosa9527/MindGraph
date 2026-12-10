@@ -1,5 +1,7 @@
 import { diagramInsertActions } from '@/canvas-ribbon/diagramInsertActions'
 import { isMindMapDiagramType } from '@/canvas-ribbon/diagramRibbonCapabilities'
+import { canvasInputUsesSlash } from '@/config/canvasInputMode'
+import type { CanvasInputMode } from '@/config/canvasInputMode'
 
 /** Mind-map v2 shortcut guide rows (display-only reference panel). */
 
@@ -45,6 +47,9 @@ export const MIND_MAP_SHORTCUT_GUIDE_ROWS: MindMapShortcutGuideRow[] = [
     kind: 'keys',
     keys: ['Delete', 'Backspace'],
   },
+  { id: 'copy', labelKey: 'diagram.contextMenu.copy', kind: 'keys', keys: ['Ctrl+C'] },
+  { id: 'cut', labelKey: 'diagram.contextMenu.cut', kind: 'keys', keys: ['Ctrl+X'] },
+  { id: 'paste', labelKey: 'diagram.contextMenu.paste', kind: 'keys', keys: ['Ctrl+V'] },
   { id: 'arrows', labelKey: 'canvas.shortcutGuide.selectNav', kind: 'arrows' },
   { id: 'undo', labelKey: 'canvas.shortcutGuide.undo', kind: 'keys', keys: ['Ctrl+Z'] },
   {
@@ -90,6 +95,9 @@ export const MIND_MAP_SHORTCUT_GUIDE_WIRED_ROW_IDS = [
   'enter',
   'edit',
   'delete',
+  'copy',
+  'cut',
+  'paste',
   'arrows',
   'undo',
   'redo',
@@ -102,6 +110,28 @@ export const MIND_MAP_SHORTCUT_GUIDE_WIRED_ROW_IDS = [
 
 const LEARNING_SHEET_SHORTCUT_ROW_ID = 'learningSheetAnswers'
 const EDIT_SECONDARY_SHORTCUT_ROW_ID = 'editSecondary'
+
+/**
+ * Box-select and pan hints follow the canvas input mode.
+ * Slash modes need Ctrl so a plain drag can still cut.
+ * Phone pan is one finger. Laptop and tablet / board pan with the wheel or two fingers.
+ */
+export function shortcutGuideHintKey(
+  row: Extract<MindMapShortcutGuideRow, { kind: 'hint' }>,
+  mode: CanvasInputMode
+): string {
+  if (row.id === 'multiSelect') {
+    return canvasInputUsesSlash(mode)
+      ? 'canvas.shortcutGuide.multiSelectHint'
+      : 'canvas.shortcutGuide.multiSelectHintLaptop'
+  }
+  if (row.id === 'canvasPan') {
+    if (mode === 'mouse') return 'canvas.gestureGuide.panHintMouse'
+    if (mode === 'mobile') return 'canvas.gestureGuide.panHintMobile'
+    return 'canvas.gestureGuide.panHintWithWheel'
+  }
+  return row.hintKey
+}
 
 /** The second-line gesture is only listed while a diagram can show that line. */
 export function shortcutGuideRowsForBilingual(

@@ -84,6 +84,19 @@ describe("extension interface locales", () => {
     expect(locales.entryFor("pt").messages).toBe("_locales/pt_BR/messages.json");
   });
 
+  it("hides Simplified Chinese from an overseas picker and UI catalog", () => {
+    const overseas = locales.pickerLocales(false).map((entry) => entry.code);
+    expect(overseas).not.toContain("zh");
+    expect(overseas).toHaveLength(PICKER_CODES.length - 1);
+    expect(locales.pickerLocales(true).map((entry) => entry.code)).toContain("zh");
+    expect(locales.interfaceCodeFor("zh", "en", false)).toBe("en");
+    expect(locales.interfaceCodeFor("auto", "zh-CN", false)).toBe("en");
+    expect(locales.interfaceCodeFor("auto", "zh-HK", false)).toBe("en");
+    expect(locales.interfaceCodeFor("auto", "zh-CN", true)).toBe("zh");
+    expect(locales.interfaceCodeFor("ja", "zh-CN", false)).toBe("ja");
+    expect(locales.interfaceCodeFor("fr", "en", false)).toBe("fr");
+  });
+
   it("normalizes legacy storage values and browser tags", () => {
     expect(locales.normalizeUiLanguage(undefined)).toBe("auto");
     expect(locales.normalizeUiLanguage("zh_CN")).toBe("zh");
@@ -111,7 +124,7 @@ describe("extension interface locales", () => {
     expect(shared.resolvePromptLanguageFromUiMode("zh_CN", "en", allowed)).toBe("zh");
     expect(shared.resolvePromptLanguageFromUiMode("tl", "en", allowed)).toBe("tl");
     expect(shared.resolvePromptLanguageFromUiMode("auto", "pt-BR", allowed)).toBe("pt");
-    expect(shared.resolvePromptLanguageFromUiMode("auto", "zh-HK", allowed)).toBe("zh");
+    expect(shared.resolvePromptLanguageFromUiMode("auto", "zh-HK", allowed)).toBe("zh-hant");
     expect(shared.resolvePromptLanguageFromUiMode("fr", "ca", allowed)).toBe("fr");
     expect(shared.resolvePromptLanguageFromUiMode("auto", "ca", ["zh", "zh-hant", "en", "ca"])).toBe("ca");
     expect(shared.resolvePromptLanguageFromUiMode("auto", "he", ["zh", "zh-hant", "en", "he"])).toBe("he");

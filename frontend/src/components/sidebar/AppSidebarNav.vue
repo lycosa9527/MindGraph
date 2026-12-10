@@ -6,6 +6,7 @@ import { computed, defineAsyncComponent, inject, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 
 import {
+  BadgeCheck,
   BookOpen,
   ChevronDown,
   Clapperboard,
@@ -294,6 +295,63 @@ const mindmateUnreadLabel = computed(() => {
               @click="s.navigateTrainingSub('builder')"
             >
               <I18nText k="sidebar.trainingBuilder" />
+            </button>
+          </div>
+        </transition>
+
+        <I18nTooltip
+          v-if="!s.isLearningSpaceStudent && s.showCertificationNav"
+          k="sidebar.certification"
+          placement="right"
+          :disabled="!s.isCollapsed"
+        >
+          <div
+            class="nav-item"
+            :class="s.navItemClass('certification')"
+            @click="s.setMode('certification')"
+          >
+            <BadgeCheck
+              class="nav-icon"
+              :size="NAV_ICON_SIZE"
+            />
+            <span
+              v-if="!s.isCollapsed"
+              class="nav-label admin-menu-title"
+            >
+              <I18nText k="sidebar.certification" />
+              <ChevronDown
+                class="admin-expand-chevron"
+                :class="{ 'admin-expand-chevron--open': s.certificationExpanded }"
+              />
+            </span>
+          </div>
+        </I18nTooltip>
+        <transition name="admin-slide">
+          <div
+            v-if="
+              !s.isLearningSpaceStudent &&
+              s.certificationExpanded &&
+              !s.isCollapsed &&
+              s.showCertificationNav
+            "
+            class="admin-subnav"
+          >
+            <button
+              type="button"
+              class="nav-subitem"
+              :class="s.certificationSubItemClass('exam')"
+              @click="s.navigateCertificationSub('exam')"
+            >
+              <I18nText k="sidebar.certificationExam" />
+            </button>
+            <button
+              v-if="s.canAuthorCertification"
+              type="button"
+              class="nav-subitem"
+              :class="s.certificationSubItemClass('library')"
+              @click="s.navigateCertificationSub('library')"
+            >
+              <I18nText k="sidebar.certificationLibrary" />
             </button>
           </div>
         </transition>

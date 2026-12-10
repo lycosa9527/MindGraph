@@ -17,10 +17,12 @@ export function useDiagramFollowNodeDismiss(options: {
 
   function onPointerDown(event: PointerEvent): void {
     if (!options.enabled()) return
+    if (event.pointerType === 'mouse' && event.button !== 0) return
     pointerDown.value = { x: event.clientX, y: event.clientY }
   }
 
   function onPointerUp(event: PointerEvent): void {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
     const start = pointerDown.value
     pointerDown.value = null
     if (!options.enabled() || !start) return

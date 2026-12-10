@@ -31,6 +31,7 @@ from pydantic import BaseModel, Field
 
 from models.domain.auth import User
 from routers.api.helpers import check_endpoint_rate_limit, get_rate_limit_identifier
+from services.dify.output_language_inputs import account_output_language
 from services.infrastructure.http.error_handler import (
     LLMAccessDeniedError,
     LLMContentFilterError,
@@ -205,6 +206,7 @@ async def _stream_teaching_copy_events(
     grade: str,
     user_id: int | None,
     organization_id: int | None,
+    output_language: str,
     temp_path: Path,
 ) -> AsyncIterator[str]:
     """Yield SSE chunks; cancel LLM work when the client disconnects."""
@@ -221,6 +223,7 @@ async def _stream_teaching_copy_events(
                 grade=grade,
                 user_id=user_id,
                 organization_id=organization_id,
+                output_language=output_language,
                 endpoint_path=_STREAM_ENDPOINT_PATH,
             ):
                 if cancel_event.is_set():
@@ -310,6 +313,7 @@ async def generate_teaching_design_ai_copy(
                 grade=grade,
                 user_id=getattr(current_user, "id", None),
                 organization_id=getattr(current_user, "organization_id", None),
+                output_language=account_output_language(current_user),
                 endpoint_path=_ENDPOINT_PATH,
             )
         except (
@@ -360,6 +364,7 @@ async def generate_teaching_design_ai_copy_stream(
             grade=grade,
             user_id=getattr(current_user, "id", None),
             organization_id=getattr(current_user, "organization_id", None),
+            output_language=account_output_language(current_user),
             temp_path=temp_path,
         ),
         media_type="text/event-stream",
@@ -504,6 +509,7 @@ async def _stream_diagram_copy_events(
     diagram_type: str,
     user_id: int | None,
     organization_id: int | None,
+    output_language: str,
 ) -> AsyncIterator[str]:
     """Yield SSE chunks for diagram AI copy; cancel on client disconnect."""
     queue: asyncio.Queue[dict[str, Any] | None] = asyncio.Queue()
@@ -520,6 +526,7 @@ async def _stream_diagram_copy_events(
                 diagram_type=diagram_type,
                 user_id=user_id,
                 organization_id=organization_id,
+                output_language=output_language,
                 endpoint_path=_DIAGRAM_STREAM_ENDPOINT_PATH,
             ):
                 if cancel_event.is_set():
@@ -605,6 +612,7 @@ async def generate_diagram_ai_copy(
             diagram_type=body.diagram_type,
             user_id=getattr(current_user, "id", None),
             organization_id=getattr(current_user, "organization_id", None),
+            output_language=account_output_language(current_user),
             endpoint_path=_DIAGRAM_ENDPOINT_PATH,
         )
     except (
@@ -646,6 +654,7 @@ async def generate_diagram_ai_copy_stream(
             diagram_type=body.diagram_type,
             user_id=getattr(current_user, "id", None),
             organization_id=getattr(current_user, "organization_id", None),
+            output_language=account_output_language(current_user),
         ),
         media_type="text/event-stream",
         headers={
@@ -681,6 +690,7 @@ async def generate_diagram_ai_copy_from_images(
             diagram_type=diagram_type,
             user_id=getattr(current_user, "id", None),
             organization_id=getattr(current_user, "organization_id", None),
+            output_language=account_output_language(current_user),
             endpoint_path=_DIAGRAM_IMAGES_ENDPOINT_PATH,
         )
     except (
@@ -726,6 +736,7 @@ async def generate_diagram_ai_copy_from_images_stream(
             diagram_type=diagram_type,
             user_id=getattr(current_user, "id", None),
             organization_id=getattr(current_user, "organization_id", None),
+            output_language=account_output_language(current_user),
         ),
         media_type="text/event-stream",
         headers={

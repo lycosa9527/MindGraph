@@ -79,6 +79,7 @@ export function useAppSidebar() {
     featureMindmateExport,
     featureWorkshopChat,
     featureTraining,
+    featureCertification,
     featureVod,
     featureClipTeaching,
     featureMindbot,
@@ -118,6 +119,7 @@ export function useAppSidebar() {
     }
     if (path.startsWith('/workshop-chat')) return 'workshop-chat'
     if (path.startsWith('/training')) return 'training'
+    if (path.startsWith('/certification')) return 'certification'
     if (path.startsWith('/thinking-coins')) return 'thinking-coins'
     return ''
   })
@@ -344,6 +346,7 @@ export function useAppSidebar() {
     admin: '/admin',
     'workshop-chat': '/workshop-chat',
     training: '/training',
+    certification: '/certification',
   }
 
   const settingsNav = useAdminSettingsNav({
@@ -603,6 +606,7 @@ export function useAppSidebar() {
 
   const workshopExpanded = computed(() => expandedPanel.value === 'workshop-chat')
   const trainingExpanded = computed(() => expandedPanel.value === 'training')
+  const certificationExpanded = computed(() => expandedPanel.value === 'certification')
 
   function trainingSubItemClass(name: 'courses' | 'builder') {
     const path = router.currentRoute.value.path
@@ -614,6 +618,22 @@ export function useAppSidebar() {
     if (name === 'builder' && !canAuthorCourses.value) return
     expandedPanel.value = 'training'
     const target = name === 'builder' ? '/training/builder' : '/training'
+    if (router.currentRoute.value.path !== target) {
+      void router.push(target)
+    }
+  }
+
+  function certificationSubItemClass(name: 'exam' | 'library') {
+    const path = router.currentRoute.value.path
+    const active =
+      name === 'library' ? path.startsWith('/certification/library') : path === '/certification'
+    return { 'is-active': active }
+  }
+
+  function navigateCertificationSub(name: 'exam' | 'library') {
+    if (name === 'library' && !canAuthorCertification.value) return
+    expandedPanel.value = 'certification'
+    const target = name === 'library' ? '/certification/library' : '/certification'
     if (router.currentRoute.value.path !== target) {
       void router.push(target)
     }
@@ -676,6 +696,11 @@ export function useAppSidebar() {
       if (path.startsWith('/training')) {
         expandedPanel.value = 'training'
       } else if (expandedPanel.value === 'training') {
+        expandedPanel.value = null
+      }
+      if (path.startsWith('/certification')) {
+        expandedPanel.value = 'certification'
+      } else if (expandedPanel.value === 'certification') {
         expandedPanel.value = null
       }
       if (!path.startsWith('/workshop-chat') && expandedPanel.value === 'workshop-chat') {
@@ -818,6 +843,20 @@ export function useAppSidebar() {
       Boolean(studentLearningClassId.value)
   )
 
+  const showCertificationNav = computed(
+    () =>
+      featureCertification.value &&
+      isAuthenticated.value &&
+      !isLearningSpaceStudent.value &&
+      (authStore.isTeacher ||
+        authStore.isSchoolAdmin ||
+        authStore.isSuperAdmin ||
+        authStore.isExpert)
+  )
+  const canAuthorCertification = computed(
+    () => featureCertification.value && authStore.canAuthorCourses && isAuthenticated.value
+  )
+
   async function refreshLearningSpaceNav(): Promise<void> {
     await learningSpaceStore.ensureContext(
       featureStudentLearningSpace.value && isAuthenticated.value
@@ -849,6 +888,8 @@ export function useAppSidebar() {
     showMindmateSeminarSessions,
     featureTraining,
     showTrainingNav,
+    showCertificationNav,
+    canAuthorCertification,
     canAuthorCourses,
     featureStudentLearningSpace,
     showLearningSpaceNav,
@@ -934,6 +975,9 @@ export function useAppSidebar() {
     trainingExpanded,
     trainingSubItemClass,
     navigateTrainingSub,
+    certificationExpanded,
+    certificationSubItemClass,
+    navigateCertificationSub,
     navItemClass,
     showPanel,
   }

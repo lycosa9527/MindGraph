@@ -1978,4 +1978,6 @@ export default {
   'admin.adminActivities.action.billing.pay': 'भुगतान प्रारंभ किया गया',
   'admin.adminActivities.action.billing.subscribe': 'सदस्यता प्रारंभ की गई',
   'admin.adminActivities.action.billing.cancel': 'रद्द की गई सदस्यता',
+  'admin.feature.certification': 'Teacher certification',
+  'admin.feature.certificationHint': 'Each teacher draws a different paper from the question bank. After submit, only the score is shown. Off by default.',
 } as const

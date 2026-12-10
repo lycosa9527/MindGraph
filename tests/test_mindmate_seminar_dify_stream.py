@@ -32,6 +32,10 @@ def seminar_generation_session():
             new_callable=AsyncMock,
             return_value=None,
         ),
+        patch(
+            "services.features.mindmate_seminar.dify_stream.apply_output_language_inputs_for_user_id",
+            new_callable=AsyncMock,
+        ),
     ):
         yield register
 
@@ -137,6 +141,7 @@ async def test_ai_message_end_omits_conversation_id() -> None:
     assert sent["mg_agent_name"] == "MindMate"
     assert sent["mg_school_name"] == "Demo School"
     assert "mg_school_blurb" not in sent
+    assert "mg_output_language" not in sent
     assert mock_client.stream_chat.call_args.kwargs.get("files") is None
 
 

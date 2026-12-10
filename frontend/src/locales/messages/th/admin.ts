@@ -1978,4 +1978,6 @@ export default {
   'admin.adminActivities.action.billing.pay': 'เริ่มการชำระเงินแล้ว',
   'admin.adminActivities.action.billing.subscribe': 'เริ่มต้นการสมัครสมาชิกแล้ว',
   'admin.adminActivities.action.billing.cancel': 'ยกเลิกการสมัครสมาชิก',
+  'admin.feature.certification': 'Teacher certification',
+  'admin.feature.certificationHint': 'Each teacher draws a different paper from the question bank. After submit, only the score is shown. Off by default.',
 } as const

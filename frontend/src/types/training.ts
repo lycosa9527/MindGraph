@@ -272,8 +272,22 @@ export interface TrainingCourseStep {
   interact?: TrainingInteract | null
   /** Diagram type students fill in during class. Absent means the exercise is off. */
   interact_diagram?: string | null
+  /** Two diagrams the class votes between. Absent means the slide has no vote. */
+  vote?: TrainingVote | null
   /** Saved canvas spec for this slide. Reloads the same nodes and edges. */
   diagram_spec?: Record<string, unknown> | null
+}
+
+/** One side of a left-versus-right vote. */
+export interface TrainingVoteSide {
+  diagram_type: string
+  diagram_spec?: Record<string, unknown> | null
+}
+
+/** Left and right diagrams shown together, with a vote box under them. */
+export interface TrainingVote {
+  left: TrainingVoteSide
+  right: TrainingVoteSide
 }
 
 export type TrainingInteractMode = 'drag'

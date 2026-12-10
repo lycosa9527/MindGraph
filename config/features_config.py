@@ -160,6 +160,14 @@ class FeaturesConfigMixin:
         return self._get_cached_value("FEATURE_TRAINING", "False").lower() == "true"
 
     @property
+    def FEATURE_CERTIFICATION(self):
+        """Enable the teacher certification exam (question bank, per-person papers).
+
+        Disabled by default. Set FEATURE_CERTIFICATION=True in .env to enable.
+        """
+        return self._get_cached_value("FEATURE_CERTIFICATION", "False").lower() == "true"
+
+    @property
     def FEATURE_VOD(self):
         """Enable the admin online video library (在线视频库).
 

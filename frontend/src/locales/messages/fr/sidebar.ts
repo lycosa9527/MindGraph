@@ -243,4 +243,7 @@ export default {
   'sidebar.demo.caption.mindmap': '"{title}" est une carte mentale, utilisée pour étaler puis rassembler des idées. Les branches grandissent à partir du centre et les étudiants créent d\'abord des associations autant qu\'ils le souhaitent, puis les organisent en une structure qui peut être clairement expliquée.',
   'sidebar.demo.caption.concept_map': '« {title} » est une carte conceptuelle utilisée pour établir des relations entre les connaissances. Les concepts sont liés aux lignes expliquées et les élèves peuvent expliquer pourquoi ils sont liés.',
   'sidebar.demo.caption.fallback': '"{title}" dessine ce contenu dans une image. Les étudiants peuvent voir comment les choses s’articulent sans s’appuyer sur un seul paragraphe.',
+  'sidebar.certification': 'Certification',
+  'sidebar.certificationExam': 'Exam',
+  'sidebar.certificationLibrary': 'Question bank',
 } as const

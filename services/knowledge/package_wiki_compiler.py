@@ -38,10 +38,12 @@ from prompts.knowledge_wiki import (
     build_section_summary_user_prompt,
     build_wiki_compile_user_prompt,
 )
+from services.dify.output_language_inputs import account_output_language_for_user_id
 from services.knowledge import package_wiki_store as store
 from services.knowledge.wiki_spine import BoundSection, plan_spine_sections
 from services.llm import llm_service
 from services.utils.error_types import JSON_PARSE_ERRORS
+from utils.prompt_locale import output_language_instruction
 
 logger = logging.getLogger(__name__)
 
@@ -78,7 +80,7 @@ async def compile_package_wiki(
         return False
 
     existing_index = store.read_index(user_id, package_id)
-    language = (document.language or "en").lower()
+    language = await account_output_language_for_user_id(user_id)
     source_title = _document_title(document)
     file_name = document.file_name or source_title
 
@@ -130,6 +132,7 @@ async def _compile_legacy_wiki(
     """Single-pass LLM wiki compile for non-curriculum sources."""
     del db, document
     system_message = KNOWLEDGE_WIKI_COMPILE_SYSTEM_ZH if language.startswith("zh") else KNOWLEDGE_WIKI_COMPILE_SYSTEM_EN
+    system_message += output_language_instruction(language)
     user_prompt = build_wiki_compile_user_prompt(
         package_name=package.name or "Untitled package",
         existing_index=existing_index,
@@ -179,6 +182,7 @@ async def _compile_spine_wiki_pages(
     pages: List[Dict[str, Any]] = []
 
     summary_system = WIKI_SECTION_SUMMARY_SYSTEM_ZH if language.startswith("zh") else WIKI_SECTION_SUMMARY_SYSTEM_EN
+    summary_system += output_language_instruction(language)
     for section in spine_sections:
         try:
             summary = await llm_service.chat(
@@ -211,8 +215,8 @@ async def _compile_spine_wiki_pages(
 
     overview_system = (
         WIKI_OVERVIEW_FROM_SECTIONS_SYSTEM_ZH if language.startswith("zh") else WIKI_OVERVIEW_FROM_SECTIONS_SYSTEM_EN
-    )
-    overview_title = f"{doc_title}概览" if language.startswith("zh") else f"{doc_title} Overview"
+    ) + output_language_instruction(language)
+    overview_title = _overview_title(doc_title, language)
     try:
         overview_body = await llm_service.chat(
             prompt=build_overview_from_sections_prompt(doc_title, section_notes, language),
@@ -248,10 +252,19 @@ def _fallback_section_summary(body: str) -> str:
     return collapsed[:600] + ("…" if len(collapsed) > 600 else "")
 
 
+def _overview_title(doc_title: str, language: str) -> str:
+    """Overview page title in the wiki language."""
+    if language == "zh":
+        return f"{doc_title}概览"
+    if language.startswith("zh"):
+        return f"{doc_title}概覽"
+    return f"{doc_title} Overview"
+
+
 def _fallback_overview(doc_title: str, section_notes: List[Dict[str, str]], language: str) -> str:
     """Build a minimal overview when the LLM overview pass fails."""
     if language.startswith("zh"):
-        lines = [f"# {doc_title}概览", ""]
+        lines = [f"# {_overview_title(doc_title, language)}", ""]
         for note in section_notes:
             lines.append(f"- **{note['title']}**：{note['summary'][:120]}")
         return "\n".join(lines)

@@ -223,7 +223,8 @@ watch(
 
 const deckNav = useTrainingDeckNav()
 
-function handleBack() {
+function handleBack(event: MouseEvent) {
+  if (event.button !== 0) return
   if (deckNav) {
     deckNav.backFromCanvas()
     return

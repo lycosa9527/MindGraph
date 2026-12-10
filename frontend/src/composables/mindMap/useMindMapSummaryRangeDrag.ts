@@ -140,6 +140,7 @@ export function useMindMapSummaryRangeDrag(options: {
   }
 
   function onRangeEdgeUp(event: PointerEvent): void {
+    if (event.pointerType === 'mouse' && event.type === 'pointerup' && event.button !== 0) return
     const drag = rangeDrag.value
     if (!drag || drag.pointerId !== event.pointerId) return
     releaseRangePointer(event)

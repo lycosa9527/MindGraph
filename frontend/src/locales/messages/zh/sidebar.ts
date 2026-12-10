@@ -254,4 +254,7 @@ export default {
     '《{title}》是一张概念图，用来搭建知识之间的关系。概念用带说明的线连起来，学生能讲出它们为什么相连。',
   'sidebar.demo.caption.fallback':
     '《{title}》把这个内容画成一张图。学生不用只靠一段话，就能看见事物之间怎么连在一起。',
+  'sidebar.certification': '认证',
+  'sidebar.certificationExam': '考试',
+  'sidebar.certificationLibrary': '题库',
 } as const

@@ -48,7 +48,7 @@ const emit = defineEmits<{
   (e: 'send', content: string): void
 }>()
 
-const { t, isZh } = useLanguage()
+const { t, isZh, promptLanguage } = useLanguage()
 const notify = useNotifications()
 const voiceNotes = useVoiceNotesStore()
 
@@ -255,6 +255,7 @@ async function generateSummary(): Promise<void> {
       scope: t('mindmate.faceChat.scope'),
       author: t('mindmate.summary.author'),
       zh: isZh.value,
+      language: promptLanguage.value,
       startedAt: startedAt.value,
       signal: abort.signal,
     })

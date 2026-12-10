@@ -15,6 +15,7 @@ import TrainingCanvasPreview from '@/components/training/TrainingCanvasPreview.v
 import TrainingCanvasVoiceBadge from '@/components/training/TrainingCanvasVoiceBadge.vue'
 import TrainingDiagramBoxChrome from '@/components/training/TrainingDiagramBoxChrome.vue'
 import TrainingSlideAudio from '@/components/training/TrainingSlideAudio.vue'
+import TrainingVoteLayout from '@/components/training/TrainingVoteLayout.vue'
 import { eventBus } from '@/composables/core/useEventBus'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { builderDiagramSession } from '@/composables/training/builderDiagramBridge'
@@ -39,6 +40,7 @@ import {
   applyTrainingUiLock,
   pushTrainingLockScope,
 } from '@/composables/training/trainingUiLock'
+import { readVote } from '@/composables/training/trainingVote'
 import { startVoiceSubtitle, voiceSubtitleKey } from '@/composables/training/voiceSubtitleClock'
 import { trainingLivePage } from '@/config/trainingPageLive'
 import type { TrainingPageKey } from '@/config/trainingPages'
@@ -79,6 +81,7 @@ const props = withDefaults(
 
 const regionStyle = computed(() => boxStyle(diagramBox(props.step)))
 const showsDiagram = computed(() => layoutShowsDiagram(props.step?.layout))
+const hasVote = computed(() => Boolean(readVote(props.step)))
 const fullCanvas = computed(() => stepUsesFullCanvas(props.step))
 
 const SLIDE_SELECTION_KEEP = [
@@ -130,6 +133,9 @@ function onSlideVoice(playing: boolean): void {
 const audioRef = useTemplateRef<{ toggleVoice: () => Promise<void> }>('audioRef')
 
 const builder = useTrainingBuilderStore()
+const voteEditable = computed(() =>
+  Boolean(props.authoring && props.interactive && !builder.previewing)
+)
 
 async function onVoiceToggle(): Promise<void> {
   const courseId = (props.courseId || builder.courseId || '').trim()
@@ -294,7 +300,16 @@ onUnmounted(() => {
           />
         </ElButton>
         <div
-          v-if="isCanvas && (showsDiagram || fullCanvas)"
+          v-if="isCanvas && hasVote && step"
+          class="live-frame__region live-frame__region--full"
+        >
+          <TrainingVoteLayout
+            :step="step"
+            :interactive="voteEditable"
+          />
+        </div>
+        <div
+          v-else-if="isCanvas && (showsDiagram || fullCanvas)"
           class="live-frame__region"
           :class="{ 'live-frame__region--full': fullCanvas }"
           :style="fullCanvas ? undefined : regionStyle"

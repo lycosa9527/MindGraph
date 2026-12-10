@@ -69,7 +69,7 @@ const emit = defineEmits<{
   (e: 'send', payload: { content: string; scope: SeminarMinutesScope }): void
 }>()
 
-const { t, isZh } = useLanguage()
+const { t, isZh, promptLanguage } = useLanguage()
 const notify = useNotifications()
 
 const step = ref<'pick' | 'preview'>('pick')
@@ -236,6 +236,7 @@ async function generate(): Promise<void> {
       props.sessionId,
       {
         zh: isZh.value,
+        language: promptLanguage.value,
         topic: base.topic,
         goals: props.goals,
         speakers: people.speakers

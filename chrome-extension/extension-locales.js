@@ -153,6 +153,34 @@
    * @param {string} code
    * @returns {ExtensionUiLocale | null}
    */
+  /**
+   * Picker rows. Overseas accounts omit Simplified Chinese (`zh`).
+   * @param {boolean} [allowSimplifiedChinese]
+   * @returns {ExtensionUiLocale[]}
+   */
+  function pickerLocales(allowSimplifiedChinese) {
+    if (allowSimplifiedChinese === false) {
+      return LOCALES.filter((entry) => entry.code !== "zh");
+    }
+    return LOCALES;
+  }
+
+  /**
+   * Extension UI catalog code. Simplified Chinese becomes English when the account forbids it.
+   * @param {string | null | undefined} mode
+   * @param {string | null | undefined} browserLanguage
+   * @param {boolean} [allowSimplifiedChinese]
+   * @returns {string}
+   */
+  function interfaceCodeFor(mode, browserLanguage, allowSimplifiedChinese) {
+    const normalized = normalizeUiLanguage(mode);
+    const next = normalized === "auto" ? (matchUiLanguage(browserLanguage) || "en") : normalized;
+    if (allowSimplifiedChinese === false && next === "zh") {
+      return "en";
+    }
+    return next;
+  }
+
   function entryFor(code) {
     return BY_CODE[code] || null;
   }
@@ -234,13 +262,13 @@
     if (typeof chrome === "undefined" || !chrome.storage || !chrome.storage.local) {
       return Promise.resolve(override);
     }
-    return chrome.storage.local.get("uiLanguage").then((data) => {
-      const mode = normalizeUiLanguage(data && data.uiLanguage);
+    return chrome.storage.local.get(["uiLanguage", "allowsSimplifiedChinese"]).then((data) => {
+      const allow = !data || data.allowsSimplifiedChinese !== false;
       const browser =
         chrome.i18n && typeof chrome.i18n.getUILanguage === "function"
           ? chrome.i18n.getUILanguage()
           : "en";
-      const next = mode === "auto" ? matchUiLanguage(browser) || "en" : mode;
+      const next = interfaceCodeFor(data && data.uiLanguage, browser, allow);
       if (loadedFor === next && override) {
         effective = next;
         return override;
@@ -284,6 +312,8 @@
 
   const MindGraphExtensionLocales = {
     LOCALES,
+    pickerLocales,
+    interfaceCodeFor,
     normalizeUiLanguage,
     matchUiLanguage,
     entryFor,
