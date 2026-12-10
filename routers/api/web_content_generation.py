@@ -669,8 +669,8 @@ async def canvas_generate_mindmap_from_package(
     rag_scope = None
 
     try:
-        async with actor_rls_session(current_user) as db:
-            pkg_service = KnowledgePackageService(db, user_id)
+        async with actor_rls_session(current_user) as session:
+            pkg_service = KnowledgePackageService(session, user_id)
             package = await pkg_service.resolve_package_for_mindmap_generate(
                 package_id=int(req.package_id) if req.package_id else None,
                 diagram_id=str(req.diagram_id) if req.diagram_id else None,
@@ -678,7 +678,7 @@ async def canvas_generate_mindmap_from_package(
 
             # Document Summary lite: collect extract metas only (COS/LLM outside session).
             if package is not None and package.source == "doc_summary":
-                ingest_service = DocSummaryIngestService(db, user_id)
+                ingest_service = DocSummaryIngestService(session, user_id)
                 lite_package_id = int(package.id)
                 lite_candidates = await ingest_service.list_completed_extract_candidates(lite_package_id)
                 path = "lite"
@@ -690,10 +690,10 @@ async def canvas_generate_mindmap_from_package(
             elif not config.FEATURE_KNOWLEDGE_SPACE:
                 raise HTTPException(status_code=403, detail="Knowledge Space is disabled")
             elif req.package_id:
-                rag_scope = await resolve_package_rag_scope_by_id(db, user_id, int(req.package_id))
+                rag_scope = await resolve_package_rag_scope_by_id(session, user_id, int(req.package_id))
                 path = "rag"
             else:
-                rag_scope = await resolve_diagram_rag_scope(db, user_id, str(req.diagram_id))
+                rag_scope = await resolve_diagram_rag_scope(session, user_id, str(req.diagram_id))
                 path = "rag"
     except ValueError as exc:
         logger.warning("[DocSummary] generate resolve denied user=%s: %s", user_id, exc)
@@ -715,8 +715,8 @@ async def canvas_generate_mindmap_from_package(
         except DocSummaryStorageConflictError as exc:
             if exc.document_id is not None:
                 try:
-                    async with actor_rls_session(current_user) as db:
-                        ingest_service = DocSummaryIngestService(db, user_id)
+                    async with actor_rls_session(current_user) as session:
+                        ingest_service = DocSummaryIngestService(session, user_id)
                         await ingest_service.reconcile_conflict_document(
                             exc.package_id,
                             exc.document_id,

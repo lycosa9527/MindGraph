@@ -72,7 +72,6 @@ async def stream_chat_as_responses_events(
     max_output_tokens: int,
 ) -> AsyncGenerator[Dict[str, Any], None]:
     """Adapt a school chat/Anthropic stream into Responses-shaped events."""
-    usage: Optional[Dict[str, Any]] = None
     stream = client.async_stream_chat_completion(
         messages=messages,
         temperature=temperature,
@@ -82,15 +81,12 @@ async def stream_chat_as_responses_events(
         if not isinstance(chunk, dict):
             continue
         if chunk.get("type") == "usage" and isinstance(chunk.get("usage"), dict):
-            usage = chunk["usage"]
-            yield {"type": "usage", "usage": usage}
+            yield {"type": "usage", "usage": chunk["usage"]}
             continue
         if chunk.get("type") == "token":
             text = chunk.get("content")
             if isinstance(text, str) and text:
                 yield {"type": "token", "content": text}
-    if usage is None:
-        return
 
 
 def uses_official_responses(config: Optional[OrgCustomLlmConfig]) -> bool:

@@ -12,6 +12,7 @@ import asyncio
 import json
 import logging
 import os
+from contextlib import suppress
 from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
@@ -130,10 +131,8 @@ def _closed_socket_runtime_error(exc: BaseException) -> bool:
 
 async def _close_websocket(websocket: WebSocket, code: int, reason: str) -> None:
     """Close the socket. A client that already left is not an application error."""
-    try:
+    with suppress(RuntimeError, OSError, WebSocketDisconnect):
         await websocket.close(code=code, reason=reason)
-    except (RuntimeError, OSError, WebSocketDisconnect):
-        return
 
 
 async def _abort_join(
