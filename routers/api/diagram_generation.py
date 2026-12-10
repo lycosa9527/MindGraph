@@ -128,10 +128,7 @@ def _build_workflow_kwargs(req: GenerateRequest, prepared: dict[str, Any]) -> di
             else (req.generation_instructions or "").strip() or None
         ),
         "is_learning_sheet": prepared.get("is_learning_sheet"),
-        "secondary_language": coerce_secondary_language(
-            getattr(req, "secondary_language", None),
-            prepared["language"],
-        ),
+        "secondary_language": prepared["secondary_language"],
     }
 
 
@@ -210,6 +207,7 @@ async def _prepare_generate_graph(
         "endpoint_path": endpoint_path,
         "generation_instructions": understood.generation_instructions,
         "is_learning_sheet": understood.is_learning_sheet,
+        "secondary_language": coerce_secondary_language(getattr(req, "secondary_language", None), language),
         "req": req,
         "current_user": current_user,
         "http_request": request,

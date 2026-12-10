@@ -200,6 +200,25 @@ def test_resolve_lookup_same_org_same_fingerprint() -> None:
     assert left[0] == 9
 
 
+def test_resolve_lookup_keys_on_policy_secondary_language() -> None:
+    """Overseas zh becomes zh-hant, so it must not share a key with mainland zh."""
+    req = SimpleNamespace(use_rag=False, rag_document_ids=None, secondary_language="zh")
+    base = {
+        "req": req,
+        "organization_id": 9,
+        "request_type": "autocomplete",
+        "prompt": "aaa",
+        "language": "en",
+        "llm_model": "qwen",
+    }
+    mainland = resolve_generation_cache_lookup({**base, "secondary_language": "zh"})
+    overseas = resolve_generation_cache_lookup({**base, "secondary_language": "zh-hant"})
+    raw_only = resolve_generation_cache_lookup(base)
+    assert mainland is not None and overseas is not None
+    assert mainland != overseas
+    assert raw_only == mainland
+
+
 def test_is_cacheable_generation_success() -> None:
     """Failures and content-filter outcomes are never stored."""
     assert is_cacheable_generation_success({"success": True, "spec": {"topic": "a"}, "diagram_type": "mind_map"})

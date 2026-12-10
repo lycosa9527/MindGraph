@@ -14,16 +14,15 @@ Dify Start-node variables sent by MindGraph: `mg_agent_name`, `mg_agent_alias`, 
 
 Gate: [`organization_is_privatized`](../../utils/auth/org_privatization.py) reads only the effective school version. 体验版, including an expired subscription, sends `MindMate`. 基础教研版, 标准教研版, and 校本共建版 send the saved name and alias. Agent name, avatar, and Dify credentials do not decide the gate.
 
-Keep existing `mg_dify_user` / `mg_conversation_id`. Overwrite the persona keys and the output-language pair after MindBot `dify_inputs_json` and after any browser `inputs`.
+Keep existing `mg_dify_user` / `mg_conversation_id`. Overwrite the persona keys and the output-language name after MindBot `dify_inputs_json` and after any browser `inputs`.
 
 ## Output language
 
 | Dify Start variable | Value |
 |---------------------|--------|
-| `mg_output_language` | Prompt-output registry code (`en`, `ja`, `zh`, `zh-hant`, …) |
 | `mg_output_language_name` | English name from the registry (`English`, `Traditional Chinese`, …) |
 
-Source is the signed-in user: `prompt_language`, or the interface language when `match_prompt_to_ui` is on (`zh-tw` maps to `zh-hant`). Overseas accounts never receive `zh`; that code becomes `zh-hant` and the name `Traditional Chinese`. Web chat, the canvas panel (including 讲给学生), seminar (the sender), and MindBot (the linked user) all send the pair. No linked MindBot user drops both keys so the chatflow follows the question. Reply text streams through unchanged: the chatflow must read `mg_output_language_name` in its system prompt. Converting streamed chunks one at a time breaks words that span a chunk boundary.
+Source is the signed-in user: `prompt_language`, or the interface language when `match_prompt_to_ui` is on (`zh-tw` maps to `zh-hant`). Overseas accounts never receive Simplified Chinese; `zh` is sent as `Traditional Chinese`. Web chat, the canvas panel (including 讲给学生), seminar (the sender), and MindBot (the linked user) all send the name. No linked MindBot user drops the key so the chatflow follows the question. The registry code `mg_output_language` is retired and never sent; the Start node should not declare it. Reply text streams through unchanged: the chatflow must read `mg_output_language_name` in its system prompt. Converting streamed chunks one at a time breaks words that span a chunk boundary. The chatflow's HTTP Request node passes the same name as `language` to `/api/generate_dingtalk`; the endpoint maps English names to registry codes and treats blank as `zh`. Dify calls it with an API key, so the endpoint loads the resolved account and applies its overseas rule to the diagram text and the saved title.
 
 Canvas MindMate sends one more Start variable, `mg_diagram`, only when the side panel **图示信息** control is **包括**. The value is the typed diagram brief, capped at 48,000 characters and cut on a whole line. The chat `query` stays the teacher's sentence. Full-page MindMate and **不包括** omit the key. The chatflow Start node needs an optional paragraph variable named `mg_diagram`, and the system prompt reads `{{#mg_diagram#}}`. A required variable makes those omitted turns fail. Until the variable exists, Dify ignores the extra key.
 

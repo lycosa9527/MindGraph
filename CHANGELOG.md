@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.257] - 2026-12-11
+
+> **MindMate sends one language variable, and diagrams it draws from chat follow the account's language.**
+
+### Changed
+
+- **MindMate output language** — Only `mg_output_language_name` is sent (for example `Japanese` or `Traditional Chinese`). The registry code `mg_output_language` is retired; remove it from the chatflow Start node. See [`docs/architecture/mindmate_dify_persona_inputs.md`](docs/architecture/mindmate_dify_persona_inputs.md).
+
+### Fixed
+
+- **Diagrams from MindMate chat** — `/api/generate_dingtalk` accepts the English language name the chatflow forwards, and a blank value means Chinese. Before, every name was rejected. Dify calls this endpoint with an API key, so it now applies the resolved account's overseas rule: an overseas teacher's diagram and its saved title are in Traditional Chinese.
+- **Bilingual diagram cache** — The shared cache keys on the second language after the overseas rule. A mainland and an overseas teacher in one school no longer receive each other's Simplified or Traditional copy.
+
 ## [5.180.256] - 2026-12-11
 
 > **Every AI text feature is told the account's output language before it writes. Overseas accounts get Traditional Chinese wherever Simplified would have appeared.**

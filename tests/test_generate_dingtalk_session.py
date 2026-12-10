@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -11,6 +12,7 @@ from models.requests.requests_diagram import GenerateDingTalkRequest
 from routers.api import png_export as mod
 from services.diagram.dify_user_resolve import DiagramSaveIdentity
 from services.infrastructure.http.error_handler import ThinkingCoinInsufficientError
+from utils.chinese_language_policy import bind_simplified_chinese_policy, clear_simplified_chinese_policy
 
 
 def _user() -> MagicMock:
@@ -138,3 +140,68 @@ async def test_generate_dingtalk_replies_when_thinking_coins_run_out() -> None:
     assert "思维币不足" in body
     assert "8" in body
     assert "15" in body
+
+
+@pytest.mark.asyncio
+async def test_generate_dingtalk_api_key_applies_overseas_policy() -> None:
+    """Dify calls with an API key, so the saved diagram must follow the resolved account."""
+    fake_cm = MagicMock()
+    fake_cm.__aenter__ = AsyncMock(return_value=MagicMock())
+    fake_cm.__aexit__ = AsyncMock(return_value=False)
+    overseas = SimpleNamespace(id=7, name="o", allows_simplified_chinese=False)
+
+    async def _bind(_user_id: object) -> None:
+        bind_simplified_chinese_policy(overseas)
+
+    chat = AsyncMock(return_value=('{"diagram_type":"mind_map","spec":{"topic":"长城","children":[]}}', {}))
+    save = AsyncMock(return_value=None)
+    identity = DiagramSaveIdentity(user_id=7, organization_id=1, dify_user_key="mg_user_7")
+    req = GenerateDingTalkRequest.model_validate({"prompt": "长城", "language": "Simplified Chinese"})
+    try:
+        with (
+            patch.object(mod, "system_rls_session", return_value=fake_cm),
+            patch.object(mod, "resolve_diagram_save_identity", new=AsyncMock(return_value=identity)),
+            patch.object(mod, "bind_simplified_chinese_policy_for_user_id", new=AsyncMock(side_effect=_bind)),
+            patch.object(p2d, "get_prompt", return_value="User: {user_prompt}"),
+            patch.object(p2d.llm_service, "chat_with_usage", new=chat),
+            patch.object(mod, "capture_diagram_screenshot", new=AsyncMock(return_value=b"PNG")),
+            patch.object(mod, "try_save_diagram_to_library", new=save),
+            patch.object(mod, "store_generation_preview_outcome", new=AsyncMock(return_value=True)),
+            patch.object(mod, "build_public_temp_image_url", return_value="https://x/t.png"),
+            patch.object(mod, "generate_signed_url", return_value="/temp_images/x.png?sig=1"),
+            patch.object(mod, "persist_dingtalk_temp_png", new=AsyncMock()),
+            patch.object(mod, "schedule_module_activity"),
+            patch.object(mod, "schedule_user_usage_activity"),
+            patch.object(mod, "temp_images_signed_ttl", return_value=86400),
+        ):
+            await mod.generate_dingtalk_png(req, _request(), None, None)
+    finally:
+        clear_simplified_chinese_policy()
+
+    assert save.await_args is not None
+    kwargs = save.await_args.kwargs
+    assert kwargs["language"] == "zh-hant"
+    assert kwargs["title"] == "長城"
+    assert kwargs["spec"]["topic"] == "長城"
+
+
+@pytest.mark.parametrize(
+    ("sent", "expected"),
+    [
+        ("zh", "zh"),
+        ("Traditional Chinese", "zh-hant"),
+        ("Simplified Chinese", "zh"),
+        ("French ", "fr"),
+        ("", "zh"),
+    ],
+)
+def test_dingtalk_language_accepts_dify_names(sent: str, expected: str) -> None:
+    """The chatflow HTTP node forwards mg_output_language_name, which may be blank."""
+    req = GenerateDingTalkRequest.model_validate({"prompt": "画一张图", "language": sent})
+    assert req.language == expected
+
+
+def test_dingtalk_language_rejects_unknown_value() -> None:
+    """Values that are neither a registry code nor an English name still fail validation."""
+    with pytest.raises(ValueError):
+        GenerateDingTalkRequest.model_validate({"prompt": "画一张图", "language": "Klingon"})

@@ -1,9 +1,9 @@
 """
 MindMate Start variables for the signed-in user's output language.
 
-The chatflow reads ``mg_output_language`` (registry code) and
-``mg_output_language_name`` (English name). Overseas accounts never receive
-Simplified Chinese: ``zh`` becomes ``zh-hant``.
+The chatflow reads ``mg_output_language_name`` (English name, such as
+``Japanese``). Overseas accounts never receive Simplified Chinese: ``zh``
+becomes ``Traditional Chinese``.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
@@ -27,7 +27,6 @@ from utils.prompt_output_languages import (
     is_prompt_output_language,
 )
 
-OUTPUT_LANGUAGE_KEY = "mg_output_language"
 OUTPUT_LANGUAGE_NAME_KEY = "mg_output_language_name"
 
 _UI_TO_PROMPT = {"zh-tw": "zh-hant"}
@@ -85,15 +84,12 @@ def account_output_language(user: Any) -> str:
 
 
 def apply_output_language_inputs(inputs: dict[str, Any], user: Any) -> None:
-    """Overwrite the two language keys. No user drops them so the chatflow default applies."""
+    """Overwrite the language name. No user drops it so the chatflow default applies."""
     bind_simplified_chinese_policy(user)
     if user is None:
-        inputs.pop(OUTPUT_LANGUAGE_KEY, None)
         inputs.pop(OUTPUT_LANGUAGE_NAME_KEY, None)
         return
-    code, name = output_language_pair_for_user(user)
-    inputs[OUTPUT_LANGUAGE_KEY] = code
-    inputs[OUTPUT_LANGUAGE_NAME_KEY] = name
+    inputs[OUTPUT_LANGUAGE_NAME_KEY] = output_language_pair_for_user(user)[1]
 
 
 async def _user_for_output_language(user_id: Optional[int]) -> Optional[User]:
@@ -103,6 +99,11 @@ async def _user_for_output_language(user_id: Optional[int]) -> Optional[User]:
     async with system_rls_session() as db:
         result = await db.execute(select(User).where(User.id == int(user_id)))
         return result.scalar_one_or_none()
+
+
+async def bind_simplified_chinese_policy_for_user_id(user_id: Optional[int]) -> None:
+    """Bind the overseas policy for a request authenticated by API key, not by the user."""
+    bind_simplified_chinese_policy(await _user_for_output_language(user_id))
 
 
 async def account_output_language_for_user_id(user_id: Optional[int]) -> str:

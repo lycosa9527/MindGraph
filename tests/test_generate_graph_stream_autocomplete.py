@@ -263,6 +263,7 @@ def test_build_workflow_kwargs_uses_user_prompt_not_prompt() -> None:
         "organization_id": None,
         "request_type": "autocomplete",
         "endpoint_path": "/api/generate_graph/stream",
+        "secondary_language": None,
     }
     kwargs = _build_workflow_kwargs(req, prepared)
     assert kwargs["user_prompt"] == "circle topic"
@@ -295,6 +296,7 @@ def test_build_workflow_kwargs_forwards_generation_instructions() -> None:
         "organization_id": None,
         "request_type": "autocomplete",
         "endpoint_path": "/api/generate_graph",
+        "secondary_language": None,
     }
     kwargs = _build_workflow_kwargs(req, prepared)
     assert kwargs["expand_branch"] == "光反应"
@@ -321,6 +323,7 @@ def test_build_workflow_kwargs_forwards_learning_sheet_flag() -> None:
         "request_type": "diagram_generation",
         "endpoint_path": "/api/generate_graph",
         "is_learning_sheet": True,
+        "secondary_language": None,
     }
     kwargs = _build_workflow_kwargs(req, prepared)
     assert kwargs["is_learning_sheet"] is True

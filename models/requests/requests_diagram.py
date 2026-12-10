@@ -16,7 +16,7 @@ from typing import Any, Dict, List, Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from services.knowledge.doc_summary_limits import DOC_SUMMARY_MAX_INPUT_CHARS
-from utils.prompt_output_languages import is_prompt_output_language
+from utils.prompt_output_languages import is_prompt_output_language, prompt_output_language_code
 
 from ..common import DiagramType, LLMModel
 
@@ -26,6 +26,16 @@ def _validate_prompt_output_language(value: str) -> str:
     if not is_prompt_output_language(value):
         raise ValueError("Language must be a supported generation language code")
     return value
+
+
+def _validate_dify_output_language(value: str) -> str:
+    """Accept a registry code or the English name Dify sends; blank means the zh default."""
+    if not (value or "").strip():
+        return "zh"
+    code = prompt_output_language_code(value)
+    if code is None:
+        raise ValueError("Language must be a supported generation language code or English name")
+    return code
 
 
 def _coerce_prompt_output_language(value: str) -> str:
@@ -322,7 +332,10 @@ class GenerateDingTalkRequest(BaseModel):
     """Request model for /api/generate_dingtalk endpoint"""
 
     prompt: str = Field(..., min_length=1, description="Natural language description")
-    language: str = Field("zh", description="Language code (prompt output registry)")
+    language: str = Field(
+        "zh",
+        description="Language code or English name (prompt output registry); blank means zh",
+    )
     llm: Optional[LLMModel] = Field(LLMModel.EXPRESS, description="LLM model to use")
     diagram_type: Optional[DiagramType] = Field(None, description="Force specific diagram type")
     dimension_preference: Optional[str] = Field(None, description="Dimension preference hint")
@@ -350,8 +363,8 @@ class GenerateDingTalkRequest(BaseModel):
     @field_validator("language")
     @classmethod
     def validate_dingtalk_language(cls, value: str) -> str:
-        """Reject unknown generation language codes."""
-        return _validate_prompt_output_language(value)
+        """Normalize the Dify language name to a registry code."""
+        return _validate_dify_output_language(value)
 
     model_config = ConfigDict(json_schema_extra={"example": {"prompt": "比较猫和狗", "language": "zh"}})
 

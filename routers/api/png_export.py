@@ -65,6 +65,7 @@ from services.diagram.generation_skip_registry import (
     store_generation_preview_outcome,
 )
 from services.admin.user_usage_activity import schedule_user_usage_activity
+from services.dify.output_language_inputs import bind_simplified_chinese_policy_for_user_id
 from services.diagram.library_save_user_notices import library_save_user_notice
 from services.diagram.temp_image_storage import (
     hydrate_diagram_preview_png,
@@ -87,7 +88,7 @@ from services.monitoring.module_activity import schedule_module_activity
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 from utils.auth import get_current_user, get_current_user_or_api_key
 from utils.auth.user_daily_token_quota import daily_token_limit_message
-from utils.chinese_language_policy import coerce_generation_language
+from utils.chinese_language_policy import coerce_generation_language, guard_user_visible
 from utils.db.session_open import actor_rls_session, system_rls_session, user_rls_session
 from .helpers import (
     build_public_temp_image_url,
@@ -505,15 +506,9 @@ async def generate_dingtalk_png(
     if not prompt:
         raise HTTPException(status_code=400, detail=Messages.error("invalid_prompt", lang))
 
-    language = coerce_generation_language((req.language or "zh").strip(), prompt)
+    language = req.language
 
     try:
-        logger.debug(
-            "[GenerateDingTalk] Request: prompt_meta=%s language=%s",
-            _prompt_meta_for_log(prompt),
-            language,
-        )
-
         # Short RLS session for identity only — LLM + Playwright must not hold an open txn.
         if current_user is not None and hasattr(current_user, "id"):
             async with actor_rls_session(current_user) as db:
@@ -521,8 +516,15 @@ async def generate_dingtalk_png(
         else:
             async with system_rls_session() as db:
                 save_identity = await resolve_diagram_save_identity(db, request, current_user, req)
+            await bind_simplified_chinese_policy_for_user_id(save_identity.user_id)
         user_id = save_identity.user_id
         organization_id = save_identity.organization_id
+        language = coerce_generation_language(language, prompt)
+        logger.debug(
+            "[GenerateDingTalk] Request: prompt_meta=%s language=%s",
+            _prompt_meta_for_log(prompt),
+            language,
+        )
 
         if user_id is not None and int(user_id) > 0:
             schedule_module_activity(
@@ -576,7 +578,7 @@ async def generate_dingtalk_png(
         )
 
         if isinstance(spec, dict):
-            spec = attach_learning_sheet_metadata(spec, is_learning_sheet)
+            spec = attach_learning_sheet_metadata(guard_user_visible(spec), is_learning_sheet)
 
         # Track tokens with correct diagram_type
         if usage_data:
@@ -648,7 +650,7 @@ async def generate_dingtalk_png(
         timestamp = int(time.time())
         filename = f"dingtalk_{unique_id}_{timestamp}.png"
 
-        save_title = prompt[:50].strip() or "Diagram"
+        save_title = guard_user_visible(prompt[:50].strip()) or "Diagram"
         dify_key = (save_identity.dify_user_key or "").strip()
         source_channel = "dingtalk" if dify_key.startswith("mindbot_") else "mindmate"
         saved_id = await try_save_diagram_to_library(

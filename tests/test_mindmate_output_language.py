@@ -55,18 +55,13 @@ def test_overseas_simplified_becomes_traditional() -> None:
 
 
 def test_apply_overwrites_spoofed_keys_and_drops_them_without_a_user() -> None:
-    """Browser-supplied language keys cannot override the account, and a missing user omits them."""
-    inputs: dict[str, object] = {
-        "mg_output_language": "spoof",
-        "mg_output_language_name": "spoof",
-    }
+    """A browser-supplied language name cannot override the account."""
+    inputs: dict[str, object] = {"mg_output_language_name": "spoof"}
     apply_output_language_inputs(inputs, _user(ui_language="en", prompt_language="zh"))
-    assert inputs["mg_output_language"] == "en"
-    assert inputs["mg_output_language_name"] == "English"
+    assert inputs == {"mg_output_language_name": "English"}
     clear_simplified_chinese_policy()
-    empty: dict[str, object] = {"mg_output_language": "zh", "mg_output_language_name": "Simplified Chinese"}
+    empty: dict[str, object] = {"mg_output_language_name": "Simplified Chinese"}
     apply_output_language_inputs(empty, None)
-    assert "mg_output_language" not in empty
     assert "mg_output_language_name" not in empty
 
 
@@ -106,6 +101,6 @@ async def test_mindbot_sends_linked_user_language(monkeypatch: pytest.MonkeyPatc
         dify_conversation_id=None,
         linked_user_id=9,
     )
-    assert inputs["mg_output_language"] == "zh-hant"
+    assert "mg_output_language" not in inputs
     assert inputs["mg_output_language_name"] == "Traditional Chinese"
     clear_simplified_chinese_policy()
