@@ -5,14 +5,14 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { Coins, Loader2 } from '@lucide/vue'
+import { Check, Coins, Loader2 } from '@lucide/vue'
 
 import {
-  THINKING_COIN_YUAN_MAX,
-  THINKING_COIN_YUAN_PRESETS,
+  THINKING_COIN_PACK_COINS,
+  THINKING_COIN_PACK_YUAN,
   alipayPaymentToast,
-  coinsForYuan,
-  parseTopupYuan,
+  fetchThinkingCoinPlans,
+  formatThinkingCoinYuan,
   startThinkingCoinAlipayPay,
 } from '@/composables/auth/thinkingCoinTopup'
 import { useFeatureFlags } from '@/composables/core/useFeatureFlags'
@@ -24,13 +24,64 @@ const emit = defineEmits<{
   credited: []
 }>()
 
+const props = withDefaults(
+  defineProps<{
+    variant?: 'form' | 'card'
+    planKey?: string
+    priceYuan?: number | null
+    coins?: number | null
+    title?: string
+    note?: string
+    settleReturn?: boolean
+  }>(),
+  {
+    variant: 'form',
+    planKey: '',
+    priceYuan: null,
+    coins: null,
+    title: '',
+    note: '',
+    settleReturn: true,
+  }
+)
+
+interface Quote {
+  key: string
+  price: number
+  coins: number
+  title: string
+  note: string
+}
+
+function quoteFromProps(): Quote | null {
+  if (!props.planKey || props.priceYuan == null || props.coins == null) return null
+  return {
+    key: props.planKey,
+    price: props.priceYuan,
+    coins: props.coins,
+    title: props.title,
+    note: props.note,
+  }
+}
+
+const quote = ref<Quote>(
+  quoteFromProps() ?? {
+    key: 'pack',
+    price: Number(THINKING_COIN_PACK_YUAN),
+    coins: THINKING_COIN_PACK_COINS,
+    title: '',
+    note: '',
+  }
+)
+
 const { t } = useLanguage()
+const shownPrice = computed(() => formatThinkingCoinYuan(quote.value.price))
+const shownTitle = computed(() => quote.value.title || t('thinkingCoins.plan.packName'))
 const notify = useNotifications()
 const route = useRoute()
 const router = useRouter()
 const { featureMarkets, isLoading: flagsLoading } = useFeatureFlags()
 
-const yuanText = ref('1')
 const payMethod = ref<'alipay' | 'wechat'>('alipay')
 const paying = ref(false)
 const payError = ref('')
@@ -38,25 +89,17 @@ const settling = ref(false)
 let settleTimer: ReturnType<typeof setTimeout> | null = null
 const toastedPayments = new Set<string>()
 
-const yuan = computed(() => parseTopupYuan(yuanText.value))
-const coins = computed(() => (yuan.value === null ? 0 : coinsForYuan(yuan.value)))
 const marketsReady = computed(() => flagsLoading.value || featureMarkets.value)
 const payDisabled = computed(
   () =>
     paying.value ||
     settling.value ||
-    yuan.value === null ||
     payMethod.value !== 'alipay' ||
     flagsLoading.value ||
     !featureMarkets.value
 )
 
 const instructions = ['thinkingCoins.personal.lead', 'thinkingCoins.personal.persist'] as const
-
-function selectPreset(amount: number): void {
-  yuanText.value = String(amount)
-  payError.value = ''
-}
 
 function clearTimer(timer: ReturnType<typeof setTimeout> | null): void {
   if (timer !== null) {
@@ -96,8 +139,7 @@ function markPayFailed(): void {
 }
 
 async function pay(): Promise<void> {
-  const amount = yuan.value
-  if (amount === null || payDisabled.value) {
+  if (payDisabled.value) {
     return
   }
   paying.value = true
@@ -110,7 +152,7 @@ async function pay(): Promise<void> {
   }
   document.addEventListener('securitypolicyviolation', onPolicyViolation)
   try {
-    await startThinkingCoinAlipayPay(amount)
+    await startThinkingCoinAlipayPay(quote.value.key)
     await new Promise<void>((resolve) => {
       window.setTimeout(resolve, 0)
     })
@@ -165,7 +207,25 @@ async function settleReturnOrder(): Promise<void> {
 }
 
 onMounted(() => {
-  void settleReturnOrder()
+  if (props.settleReturn) {
+    void settleReturnOrder()
+  }
+  if (quoteFromProps()) return
+  void fetchThinkingCoinPlans()
+    .then((plans) => {
+      const match =
+        plans.find((plan) => plan.key === 'pack' && plan.purchasable) ??
+        plans.find((plan) => plan.purchasable)
+      if (!match) return
+      quote.value = {
+        key: match.key,
+        price: match.price_yuan,
+        coins: match.coins,
+        title: match.name,
+        note: match.note,
+      }
+    })
+    .catch(() => undefined)
 })
 
 onUnmounted(() => {
@@ -174,7 +234,82 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="space-y-4">
+  <article
+    v-if="variant === 'card'"
+    class="tc-plan-card tc-pack-card has-cap"
+  >
+    <div class="tc-plan-cap is-warm">
+      <I18nText k="thinkingCoins.plan.packCap" />
+    </div>
+    <div class="tc-plan-title">
+      <h3 class="tc-pack-name">
+        {{ shownTitle }}
+      </h3>
+      <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+        <I18nText k="thinkingCoins.personal.testBadge" />
+      </span>
+    </div>
+    <div
+      class="tc-plan-tagline"
+      aria-hidden="true"
+    />
+    <div class="tc-plan-price">
+      <span class="tc-plan-currency">¥</span>
+      <span class="tc-plan-amount">{{ shownPrice }}</span>
+    </div>
+    <p class="tc-plan-quota">
+      <I18nText
+        k="thinkingCoins.personal.receive"
+        :params="{ n: quote.coins }"
+      />
+    </p>
+    <div class="tc-plan-cta-slot">
+      <button
+        type="button"
+        class="tc-plan-cta tc-pack-cta"
+        :disabled="payDisabled"
+        @click="pay"
+      >
+        <Loader2
+          v-if="paying || settling"
+          class="mr-2 h-4 w-4 animate-spin"
+        />
+        <I18nText
+          :k="paying || settling ? 'thinkingCoins.personal.paying' : 'thinkingCoins.personal.pay'"
+        />
+      </button>
+    </div>
+    <ul class="tc-plan-rows">
+      <li>
+        <template v-if="quote.note">{{ quote.note }}</template>
+        <I18nText
+          v-else
+          k="thinkingCoins.plan.packPersist"
+        />
+        <Check class="h-4 w-4 shrink-0 text-stone-400" />
+      </li>
+      <li class="text-rose-600">
+        <I18nText k="thinkingCoins.personal.doNotPay" />
+      </li>
+      <li
+        v-if="!marketsReady"
+        class="text-stone-500"
+      >
+        <I18nText k="thinkingCoins.personal.marketsOff" />
+      </li>
+      <li
+        v-if="payError"
+        class="text-rose-600"
+      >
+        {{ payError }}
+      </li>
+    </ul>
+  </article>
+
+  <div
+    v-else
+    class="space-y-4"
+  >
     <div class="flex items-start gap-3">
       <div
         class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-amber-200 bg-amber-50"
@@ -208,45 +343,11 @@ onUnmounted(() => {
     </div>
 
     <div class="rounded-2xl border border-stone-200 bg-stone-50/80 p-4">
-      <div class="text-xs font-medium text-stone-500">
-        <I18nText k="thinkingCoins.personal.amountLabel" />
-      </div>
-      <div class="mt-3 flex flex-wrap items-center gap-2">
-        <button
-          v-for="preset in THINKING_COIN_YUAN_PRESETS"
-          :key="preset"
-          type="button"
-          class="rounded-full border px-3 py-1.5 text-sm font-medium transition"
-          :class="
-            yuan === preset
-              ? 'border-stone-900 bg-stone-900 text-white'
-              : 'border-stone-200 bg-white text-stone-700 hover:border-stone-400'
-          "
-          @click="selectPreset(preset)"
-        >
-          {{ preset }}
-          <I18nText k="thinkingCoins.personal.yuanUnit" />
-        </button>
-        <label class="flex items-center gap-2 text-sm text-stone-700">
-          <input
-            v-model="yuanText"
-            class="w-20 rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-stone-900 tabular-nums outline-none focus:border-stone-400"
-            inputmode="numeric"
-            :max="THINKING_COIN_YUAN_MAX"
-            min="1"
-            type="text"
-            @input="payError = ''"
-          />
-          <I18nText k="thinkingCoins.personal.yuanUnit" />
-        </label>
-      </div>
-      <p
-        v-if="yuan !== null"
-        class="mt-4 border-t border-stone-200/80 pt-3 text-base font-semibold tabular-nums text-stone-900"
-      >
+      <p class="text-base font-semibold tabular-nums text-stone-900">
+        ¥{{ shownPrice }}
         <I18nText
           k="thinkingCoins.personal.receive"
-          :params="{ n: coins }"
+          :params="{ n: quote.coins }"
         />
       </p>
     </div>
@@ -329,3 +430,36 @@ onUnmounted(() => {
     </p>
   </div>
 </template>
+
+<style scoped>
+.tc-plan-card.tc-pack-card {
+  position: relative;
+  display: grid;
+  grid-row: span 6;
+  grid-template-rows: subgrid;
+  padding: 0;
+}
+
+.tc-pack-name,
+.tc-pack-name :deep(.i18n-label__primary) {
+  background-image: linear-gradient(100deg, #3b82f6 0%, #6366f1 48%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tc-pack-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: #f7987a;
+  color: #fff;
+}
+
+.tc-pack-cta:disabled {
+  cursor: not-allowed;
+  background: #d6d3d1;
+  color: #fff;
+}
+</style>

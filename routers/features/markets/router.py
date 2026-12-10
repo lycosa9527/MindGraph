@@ -28,6 +28,7 @@ from services.auth.thinking_coin.alipay_topup import (
     THINKING_COIN_TOPUP_KIND,
     TOPUP_RETURN_PATH,
     coins_for_amount_minor,
+    coins_from_listing,
 )
 from services.markets.alipay_agreement_sign import build_agreement_sign_form_html
 from services.markets.alipay_agreement_unsign import unsign_agreement
@@ -130,26 +131,42 @@ class OrderOut(BaseModel):
 
     id: int
     listing_id: int
+    listing_slug: Optional[str] = None
+    listing_title: Optional[str] = None
+    listing_kind: Optional[str] = None
     out_trade_no: str
     status: str
     amount_minor: int
     currency: str
     subscription_id: Optional[int] = None
+    payment_method: Optional[str] = None
     created_at: str
+    paid_at: Optional[str] = None
     alipay_state: Optional[str] = None
 
 
 def _order_out(order: MarketOrder, alipay_state: str | None = None) -> OrderOut:
     """Map an order row to the public schema."""
+    listing = order.listing
+    payment_method: str | None = None
+    if order.alipay_trade_no or order.payment is not None or alipay_state is not None:
+        payment_method = "alipay"
+    elif order.status == "pending":
+        payment_method = "alipay"
     return OrderOut(
         id=order.id,
         listing_id=order.listing_id,
+        listing_slug=listing.slug if listing is not None else None,
+        listing_title=listing.title if listing is not None else None,
+        listing_kind=listing.listing_kind if listing is not None else None,
         out_trade_no=order.out_trade_no,
         status=order.status,
         amount_minor=order.amount_minor,
         currency=order.currency,
         subscription_id=order.subscription_id,
+        payment_method=payment_method,
         created_at=order.created_at.isoformat() if order.created_at else "",
+        paid_at=order.paid_at.isoformat() if order.paid_at else None,
         alipay_state=alipay_state,
     )
 
@@ -305,7 +322,14 @@ async def pay_order(
     if listing.listing_kind == THINKING_COIN_TOPUP_KIND:
         return_path = TOPUP_RETURN_PATH
         extra_query = {"tab": "personal"}
-        subject = f"思维币 {coins_for_amount_minor(order.amount_minor)}"
+        coins = coins_from_listing(listing)
+        if coins is None or int(listing.price_minor) != int(order.amount_minor):
+            try:
+                coins = coins_for_amount_minor(order.amount_minor)
+            except ValueError:
+                coins = None
+        if coins is not None:
+            subject = f"思维币 {coins}"
 
     html = build_page_pay_form_html(
         cfg=cfg,

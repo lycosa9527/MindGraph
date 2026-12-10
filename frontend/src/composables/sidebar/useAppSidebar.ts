@@ -16,10 +16,12 @@ import {
 } from '@/composables/admin/adminDataCenterViews'
 import { defaultFeatureDevSubtab } from '@/composables/admin/adminFeatureDevNav'
 import { defaultShowcaseSubtab } from '@/composables/admin/adminShowcaseNav'
+import { resolveThinkingCoinAdminSubtab } from '@/composables/admin/adminThinkingCoinNav'
 import { useAdminAccess } from '@/composables/admin/useAdminAccess'
 import { useAdminFeatureDevNav } from '@/composables/admin/useAdminFeatureDevNav'
 import { useAdminPanelTabs } from '@/composables/admin/useAdminPanelTabs'
 import { useAdminSettingsNav } from '@/composables/admin/useAdminSettingsNav'
+import { useAdminThinkingCoinNav } from '@/composables/admin/useAdminThinkingCoinNav'
 import {
   loadThinkingCoinsWallet,
   thinkingCoinsWalletScopeKey as resolveThinkingCoinsWalletScopeKey,
@@ -346,6 +348,8 @@ export function useAppSidebar() {
     training: '/training',
   }
 
+  const thinkingCoinNav = useAdminThinkingCoinNav({ currentAdminTab })
+
   const settingsNav = useAdminSettingsNav({
     canViewSettingsSubtab,
     featureLibrary,
@@ -382,6 +386,10 @@ export function useAppSidebar() {
     }
     if (tabName === 'settings') {
       query.subtab = settingsNav.currentSettingsSubtab.value ?? 'roles'
+    }
+    if (tabName === 'thinking_coins') {
+      const raw = router.currentRoute.value.query.subtab
+      query.subtab = resolveThinkingCoinAdminSubtab(typeof raw === 'string' ? raw : null)
     }
     if (tabName === 'showcase') {
       query.subtab =
@@ -886,6 +894,11 @@ export function useAppSidebar() {
     navigateFeatureDevSubtab: featureDevNav.navigateFeatureDevSubtab,
     toggleFeatureDevNav: featureDevNav.toggleFeatureDevNav,
     featureDevSubItemClass: featureDevNav.featureDevSubItemClass,
+    thinkingCoinNavExpanded: thinkingCoinNav.thinkingCoinNavExpanded,
+    thinkingCoinNavItems: thinkingCoinNav.thinkingCoinNavItems,
+    navigateThinkingCoinSubtab: thinkingCoinNav.navigateThinkingCoinSubtab,
+    toggleThinkingCoinNav: thinkingCoinNav.toggleThinkingCoinNav,
+    thinkingCoinSubItemClass: thinkingCoinNav.thinkingCoinSubItemClass,
     settingsNavExpanded: settingsNav.settingsNavExpanded,
     currentSettingsSubtab: settingsNav.currentSettingsSubtab,
     settingsNavItems: settingsNav.settingsNavItems,

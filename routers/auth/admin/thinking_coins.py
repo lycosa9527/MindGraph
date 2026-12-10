@@ -13,6 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.domain.thinking_coin import ThinkingCoinEarnTask, ThinkingCoinSetting
 from routers.auth.dependencies import get_async_db_with_request_rls, require_settings_thinking_coins
+from services.auth.thinking_coin.plan_catalog import normalize_catalog_json
 from services.auth.thinking_coin.task_registry import (
     invalidate_task_cache,
     load_all_tasks,
@@ -35,6 +36,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/admin/thinking-coins", tags=["admin-thinking-coins"])
 
 _SLUG_RE = re.compile(r"^[a-z][a-z0-9_]{1,62}$")
+_CATALOG_KEY = "console_catalog"
 _PHASE1_HANDLERS = frozenset(
     {
         HANDLER_AUTO_LOGIN,
@@ -100,6 +102,7 @@ class SettingsBody(BaseModel):
     cost_mindmate_turn: int = Field(ge=0)
     cost_diagram_gen: int = Field(ge=0)
     cost_canvas_assist: int = Field(ge=0)
+    catalog_json: Optional[str] = Field(default=None, max_length=8000)
 
 
 def _task_to_dict(task: ThinkingCoinEarnTask) -> dict[str, Any]:
@@ -234,14 +237,25 @@ async def delete_task(
     return {"ok": True}
 
 
+async def _catalog_json(db: AsyncSession) -> Optional[str]:
+    row = (
+        await db.execute(select(ThinkingCoinSetting).where(ThinkingCoinSetting.key == _CATALOG_KEY))
+    ).scalar_one_or_none()
+    if row is None or not row.value_text:
+        return None
+    return row.value_text
+
+
 @router.get("/settings")
 async def get_settings(
     _scope: AdminScope = Depends(require_settings_thinking_coins),
     db: AsyncSession = Depends(get_async_db_with_request_rls),
-) -> dict[str, int]:
+) -> dict[str, Any]:
     """Return merged global settings with code defaults."""
     stored = await load_settings_map(db)
-    return settings_payload(stored)
+    payload: dict[str, Any] = dict(settings_payload(stored))
+    payload["catalog_json"] = await _catalog_json(db)
+    return payload
 
 
 @router.put("/settings")
@@ -249,10 +263,20 @@ async def put_settings(
     body: SettingsBody,
     _scope: AdminScope = Depends(require_settings_thinking_coins),
     db: AsyncSession = Depends(get_async_db_with_request_rls),
-) -> dict[str, int]:
-    """Persist global signup grant and AI spend costs."""
+) -> dict[str, Any]:
+    """Persist global signup grant, AI spend costs, and the console catalog."""
+    catalog_text = body.catalog_json
+    signup_grant = body.signup_grant
+    if catalog_text is not None:
+        try:
+            catalog_text, signup_grant = normalize_catalog_json(catalog_text)
+        except ValueError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Invalid plan catalog",
+            ) from exc
     mapping = {
-        "signup_grant": body.signup_grant,
+        "signup_grant": signup_grant,
         "daily_earn_cap": body.daily_earn_cap,
         "cost_mindmate_turn": body.cost_mindmate_turn,
         "cost_diagram_gen": body.cost_diagram_gen,
@@ -264,6 +288,16 @@ async def put_settings(
             db.add(ThinkingCoinSetting(key=key, value_int=value))
         else:
             row.value_int = value
+    if catalog_text is not None:
+        catalog = (
+            await db.execute(select(ThinkingCoinSetting).where(ThinkingCoinSetting.key == _CATALOG_KEY))
+        ).scalar_one_or_none()
+        if catalog is None:
+            db.add(ThinkingCoinSetting(key=_CATALOG_KEY, value_text=catalog_text))
+        else:
+            catalog.value_text = catalog_text
     await safe_commit(db)
     invalidate_task_cache()
-    return settings_payload(mapping)
+    payload: dict[str, Any] = dict(settings_payload(mapping))
+    payload["catalog_json"] = catalog_text
+    return payload

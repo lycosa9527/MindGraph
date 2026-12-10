@@ -20,6 +20,9 @@ THINKING_CATALOG_TABLES = ("thinking_coin_earn_tasks", "thinking_coin_settings")
 THINKING_CATALOG_READ = "rls_community_read_allowed()"
 THINKING_CATALOG_WRITE = "rls_is_system_mode() OR (rls_is_panel_mode() AND rls_panel_global_read())"
 
+THINKING_COUPON_TABLES = ("thinking_coin_coupons",)
+THINKING_COUPON_EXPR = "rls_is_system_mode() OR (rls_is_panel_mode() AND rls_panel_global_read())"
+
 OAUTH_CONFIG_TABLE = "organization_oauth_configs"
 # Rows hold the school's DingTalk login secret. Bind and login read them in system mode.
 OAUTH_CONFIG_READ = "rls_platform_admin_only()"
@@ -60,6 +63,7 @@ _ALL_POLICIES = (
     (ERROR_TABLES, ERROR_EXPR),
     ((OAUTH_LINK_TABLE,), OAUTH_LINK_EXPR),
     ((PREVIEW_TABLE,), PREVIEW_EXPR),
+    (THINKING_COUPON_TABLES, THINKING_COUPON_EXPR),
 )
 
 

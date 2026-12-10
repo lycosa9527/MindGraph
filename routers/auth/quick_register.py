@@ -27,6 +27,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from config.database import get_async_db
 from routers.auth.dependencies import get_async_db_with_request_rls
+from routers.auth.referral_credit import credit_referrer_after_signup
 from models.domain.auth import Organization, User
 from models.domain.messages import Language, Messages
 from models.requests.requests_auth import (
@@ -577,6 +578,7 @@ async def register_quick(
             db.add(new_user)
             try:
                 retry_count = await commit_user_with_retry(db, new_user, max_retries=5, lang=lang)
+                await credit_referrer_after_signup(db, request.referrer_user_id, int(new_user.id))
             except HTTPException as http_exc:
                 if reserved_workshop:
                     await workshop_release_reservation(request.quick_reg_token)

@@ -1,24 +1,17 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+  THINKING_COIN_PACK_COINS,
+  THINKING_COIN_PACK_PRICE_MINOR,
+  THINKING_COIN_PACK_YUAN,
   alipayPaymentToast,
-  coinsForYuan,
-  parseTopupYuan,
 } from '@/composables/auth/thinkingCoinTopup'
 
-describe('thinking coin test top-up', () => {
-  it('credits 100 coins per yuan', () => {
-    expect(coinsForYuan(1)).toBe(100)
-    expect(coinsForYuan(10)).toBe(1000)
-  })
-
-  it('accepts whole yuan from 1 to 100', () => {
-    expect(parseTopupYuan('1')).toBe(1)
-    expect(parseTopupYuan(' 100 ')).toBe(100)
-    expect(parseTopupYuan('0')).toBeNull()
-    expect(parseTopupYuan('101')).toBeNull()
-    expect(parseTopupYuan('1.5')).toBeNull()
-    expect(parseTopupYuan('')).toBeNull()
+describe('thinking coin pack', () => {
+  it('quotes 9.9 yuan for 200 coins', () => {
+    expect(THINKING_COIN_PACK_YUAN).toBe('9.9')
+    expect(THINKING_COIN_PACK_COINS).toBe(200)
+    expect(THINKING_COIN_PACK_PRICE_MINOR).toBe(990)
   })
 
   it('toasts paid, pending, closed, and failed, and stays quiet before payment', () => {

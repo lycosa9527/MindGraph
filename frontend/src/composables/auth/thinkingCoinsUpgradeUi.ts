@@ -104,8 +104,11 @@ export function taskIcon(slug: string): Component {
 }
 
 export function taskIsActionable(task: ThinkingCoinEarnTask): boolean {
-  if (task.coming_soon || task.slug === 'publish_case') {
+  if (task.coming_soon) {
     return false
+  }
+  if (task.handler_key === 'copy_referral_link') {
+    return true
   }
   if (task.handler_key === 'navigate') {
     return true

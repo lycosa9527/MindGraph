@@ -89,7 +89,10 @@ class MarketOrderRepository(BaseRepository[MarketOrder]):
             conditions.append(MarketOrder.id < before_id)
         stmt = (
             select(MarketOrder)
-            .options(selectinload(MarketOrder.listing))
+            .options(
+                selectinload(MarketOrder.listing),
+                selectinload(MarketOrder.payment),
+            )
             .where(*conditions)
             .order_by(MarketOrder.id.desc())
             .limit(limit)

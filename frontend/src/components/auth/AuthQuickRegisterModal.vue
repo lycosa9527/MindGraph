@@ -15,6 +15,7 @@ import { AUTH_HINT_TOAST_MS } from '@/composables/auth/useLoginModal'
 import { isTrainingInlineHost } from '@/composables/training/trainingInlineHost'
 import { useAuthStore } from '@/stores'
 import { apiRequest } from '@/utils/apiClient'
+import { storedReferrerUserId } from '@/utils/thinkingCoinReferrer'
 
 const props = defineProps<{
   quickRegToken: string
@@ -104,6 +105,7 @@ async function submitQuickRegister() {
         phone: phoneDigits,
         room_code: roomTrimmed,
         quick_reg_token: props.quickRegToken,
+        referrer_user_id: storedReferrerUserId(),
       }),
     })
     const data = await response.json().catch(() => ({}))

@@ -5,12 +5,14 @@
 import { computed, nextTick, onMounted, onScopeDispose, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { Check, ChevronDown, ChevronRight, Gift } from '@lucide/vue'
+import { Check, ChevronDown, Gift } from '@lucide/vue'
 
+import thinkingCoinIcon from '@/assets/thinking-coin-icon.png'
+import ThinkingCoinsCouponRedeemModal from '@/components/auth/ThinkingCoinsCouponRedeemModal.vue'
+import ThinkingCoinsOrdersModal from '@/components/auth/ThinkingCoinsOrdersModal.vue'
 import ThinkingCoinsSubscriptionSection from '@/components/auth/ThinkingCoinsSubscriptionSection.vue'
 import { useLanguage } from '@/composables'
 import {
-  type UpgradePageTaskCard,
   buildUpgradePageTaskCards,
   taskIcon,
   taskIsActionable,
@@ -40,10 +42,12 @@ const tasksOpen = ref(false)
 const ledgerOpen = ref(false)
 const ledgerPage = ref(1)
 const ledgerLoading = ref(false)
+const ordersOpen = ref(false)
+const couponOpen = ref(false)
 const subscriptionSectionRef = ref<InstanceType<typeof ThinkingCoinsSubscriptionSection> | null>(
   null
 )
-const LEDGER_PAGE_SIZE = 20
+const LEDGER_PAGE_SIZE = 10
 
 const balanceText = computed(() =>
   formatThinkingCoinBalance(wallet.value?.balance ?? authStore.user?.thinkingCoins?.balance ?? 0)
@@ -53,25 +57,7 @@ const isWalletEligible = computed(
 )
 const earnTasks = computed(() => wallet.value?.earn_tasks ?? [])
 
-const COLLAPSED_TASK_PREVIEW_COUNT = 3
-
 const taskCards = computed(() => buildUpgradePageTaskCards(earnTasks.value))
-
-const previewTaskCards = computed(() => taskCards.value.slice(0, COLLAPSED_TASK_PREVIEW_COUNT))
-
-function previewCardTitle(card: UpgradePageTaskCard): string {
-  if (card.kind === 'task') {
-    return taskTitle(card.task)
-  }
-  return t(card.titleKey)
-}
-
-function previewCardReward(card: UpgradePageTaskCard): number {
-  if (card.kind === 'task') {
-    return card.task.reward_amount
-  }
-  return card.rewardAmount
-}
 
 const ledgerHasMore = computed(() => {
   if (!ledger.value) {
@@ -103,9 +89,15 @@ async function loadLedgerPage(page: number, append: boolean) {
 
 async function toggleLedger() {
   ledgerOpen.value = !ledgerOpen.value
-  if (ledgerOpen.value && !ledger.value?.items.length) {
-    ledgerPage.value = 1
+  if (!ledgerOpen.value) {
+    return
+  }
+  ledgerPage.value = 1
+  ledgerLoading.value = true
+  try {
     await loadLedgerPage(1, false)
+  } finally {
+    ledgerLoading.value = false
   }
 }
 
@@ -165,14 +157,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <div
-    class="tc-upgrade-panel mx-auto w-full max-w-6xl space-y-5 px-4 pb-6 pt-3 sm:px-6 sm:pb-8 sm:pt-4"
-  >
+  <div class="tc-upgrade-panel mx-auto w-full max-w-6xl px-4 pb-8 pt-3 sm:px-6 sm:pb-10 sm:pt-4">
     <section class="tc-upgrade-card">
-      <h2 class="text-base font-semibold text-stone-900 sm:text-lg">
-        <I18nText k="thinkingCoins.title" />
-      </h2>
-
       <div
         v-if="loading && !wallet"
         class="py-10 text-center text-sm text-stone-500"
@@ -181,72 +167,58 @@ onMounted(() => {
       </div>
 
       <template v-else-if="isWalletEligible">
-        <div class="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <span class="text-4xl font-bold tabular-nums tracking-tight text-stone-900 sm:text-5xl">
-            {{ balanceText }}
-          </span>
-          <span class="text-base font-medium text-stone-500">
-            <I18nText k="thinkingCoins.balanceUnit" />
-          </span>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <div class="flex min-w-0 flex-1 items-center gap-2">
+            <img
+              class="tc-coin"
+              :src="thinkingCoinIcon"
+              alt=""
+              aria-hidden="true"
+            />
+            <div class="flex min-w-0 items-baseline gap-2">
+              <span class="tc-balance">{{ balanceText }}</span>
+              <span class="tc-balance-label">
+                <I18nText k="thinkingCoins.balanceRemaining" />
+              </span>
+            </div>
+          </div>
+          <div class="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              class="tc-action-pill"
+              @click="ordersOpen = true"
+            >
+              <I18nText k="thinkingCoins.orders.entry" />
+            </button>
+            <button
+              type="button"
+              class="tc-action-pill"
+              @click="couponOpen = true"
+            >
+              <I18nText k="thinkingCoins.coupon.entry" />
+            </button>
+          </div>
         </div>
 
         <button
           type="button"
-          class="mt-5 flex w-full items-center justify-between gap-3 rounded-xl border border-stone-100 bg-stone-50/80 px-3.5 py-2.5 text-left transition hover:bg-stone-50"
+          class="tc-fold mt-6"
+          :aria-expanded="tasksOpen"
           @click="tasksOpen = !tasksOpen"
         >
-          <span class="flex items-center gap-2 text-sm font-medium text-stone-700">
-            <component
-              :is="tasksOpen ? ChevronDown : ChevronRight"
-              class="h-4 w-4 text-stone-400"
+          <span class="tc-fold-label">
+            <ChevronDown
+              class="h-4 w-4 shrink-0 text-stone-400 transition-transform"
+              :class="tasksOpen ? 'rotate-180' : ''"
             />
-            <I18nText k="thinkingCoins.earnMore" />
+            <I18nText k="thinkingCoins.earnSection" />
           </span>
           <span
-            v-if="!tasksOpen && taskCards.length > COLLAPSED_TASK_PREVIEW_COUNT"
-            class="text-xs text-stone-400"
+            v-if="!tasksOpen"
+            class="tc-fold-hint"
           >
             <I18nText k="thinkingCoins.tasksExpandHint" />
           </span>
-        </button>
-
-        <button
-          v-if="!tasksOpen && previewTaskCards.length"
-          type="button"
-          class="tc-task-preview-row mt-2 flex w-full gap-2"
-          @click="tasksOpen = true"
-        >
-          <div
-            v-for="card in previewTaskCards"
-            :key="card.key"
-            class="tc-task-preview flex min-w-0 flex-1 items-center gap-1.5 rounded-xl border px-2 py-2"
-            :class="taskTheme(card.themeIndex).card"
-          >
-            <div
-              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md"
-              :class="taskTheme(card.themeIndex).iconWrap"
-            >
-              <component
-                :is="card.kind === 'task' ? taskIcon(card.task.slug) : Gift"
-                class="h-3.5 w-3.5"
-              />
-            </div>
-            <div
-              class="min-w-0 flex-1 truncate text-[11px] font-medium leading-tight text-stone-700"
-            >
-              {{ previewCardTitle(card) }}
-            </div>
-            <Check
-              v-if="card.kind === 'task' && card.task.completed_today"
-              class="h-3 w-3 shrink-0 text-emerald-600"
-            />
-            <span
-              class="shrink-0 text-[11px] font-bold tabular-nums leading-tight"
-              :class="taskTheme(card.themeIndex).reward"
-            >
-              +{{ previewCardReward(card) }}
-            </span>
-          </div>
         </button>
 
         <div
@@ -329,19 +301,20 @@ onMounted(() => {
 
         <button
           type="button"
-          class="mt-5 flex w-full items-center justify-between gap-3 rounded-xl border border-stone-100 bg-stone-50/80 px-3.5 py-2.5 text-left transition hover:bg-stone-50"
+          class="tc-fold mt-3"
+          :aria-expanded="ledgerOpen"
           @click="toggleLedger"
         >
-          <span class="flex items-center gap-2 text-sm font-medium text-stone-700">
-            <component
-              :is="ledgerOpen ? ChevronDown : ChevronRight"
-              class="h-4 w-4 text-stone-400"
+          <span class="tc-fold-label">
+            <ChevronDown
+              class="h-4 w-4 shrink-0 text-stone-400 transition-transform"
+              :class="ledgerOpen ? 'rotate-180' : ''"
             />
-            <I18nText k="thinkingCoins.ledgerTitle" />
+            <I18nText k="thinkingCoins.spendSection" />
           </span>
           <span
             v-if="!ledgerOpen"
-            class="text-xs text-rose-500"
+            class="tc-fold-hint"
           >
             <I18nText k="thinkingCoins.ledgerExpandHint" />
           </span>
@@ -375,21 +348,26 @@ onMounted(() => {
               </span>
             </li>
           </ul>
-          <button
+          <div
             v-if="ledgerHasMore"
-            type="button"
-            class="w-full border-t border-stone-100 py-3 text-xs font-medium text-stone-600 hover:bg-stone-50 disabled:opacity-50"
-            :disabled="ledgerLoading"
-            @click="loadMoreLedger"
+            class="flex justify-center border-t border-stone-100 px-4 py-3"
           >
-            <I18nText
-              v-if="ledgerLoading"
-              k="thinkingCoins.ledgerLoading"
-            /><I18nText
-              v-else
-              k="thinkingCoins.ledgerLoadMore"
-            />
-          </button>
+            <button
+              type="button"
+              class="tc-ledger-more"
+              :disabled="ledgerLoading"
+              @click="loadMoreLedger"
+            >
+              <I18nText
+                v-if="ledgerLoading"
+                k="thinkingCoins.ledgerLoading"
+              />
+              <I18nText
+                v-else
+                k="thinkingCoins.ledgerLoadMore"
+              />
+            </button>
+          </div>
         </div>
       </template>
     </section>
@@ -397,6 +375,13 @@ onMounted(() => {
     <ThinkingCoinsSubscriptionSection
       v-if="isWalletEligible"
       ref="subscriptionSectionRef"
+      class="mt-5"
+      @credited="loadWallet"
+    />
+
+    <ThinkingCoinsOrdersModal v-model="ordersOpen" />
+    <ThinkingCoinsCouponRedeemModal
+      v-model="couponOpen"
       @credited="loadWallet"
     />
   </div>
@@ -404,37 +389,146 @@ onMounted(() => {
 
 <style scoped>
 .tc-upgrade-card {
-  border-radius: 1.25rem;
+  border-radius: 1.5rem;
   background: #ffffff;
-  padding: 1rem 1.25rem 1.25rem;
+  padding: 1.5rem 1.5rem 1.25rem;
   box-shadow:
     0 1px 2px rgba(28, 25, 23, 0.04),
-    0 8px 24px rgba(28, 25, 23, 0.06);
+    0 12px 32px rgba(88, 28, 80, 0.06);
 }
 
-@media (min-width: 640px) {
-  .tc-upgrade-card {
-    padding: 1.125rem 1.5rem 1.5rem;
+.tc-coin {
+  height: 5.25rem;
+  width: 5.25rem;
+  flex-shrink: 0;
+  object-fit: contain;
+  animation: tc-coin-float 2.8s ease-in-out infinite;
+}
+
+@keyframes tc-coin-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-0.4rem);
   }
 }
 
-.tc-task-preview-row {
-  border: none;
-  padding: 0;
-  background: transparent;
+@media (prefers-reduced-motion: reduce) {
+  .tc-coin {
+    animation: none;
+  }
+}
+
+.tc-balance {
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #1c1917;
+  font-variant-numeric: tabular-nums;
+}
+
+.tc-balance-label {
+  font-size: 0.875rem;
+  color: #a8a29e;
+}
+
+.tc-action-pill {
+  border: 1px solid #e7e5e4;
+  border-radius: 999px;
+  background: #fff;
+  padding: 0.4rem 0.85rem;
+  color: #44403c;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
   cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.tc-action-pill:hover {
+  border-color: #d6d3d1;
+  background: #fafaf9;
+  color: #1c1917;
+}
+
+.tc-fold {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: none;
+  border-radius: 0.875rem;
+  background: #f6f5f7;
+  padding: 0.8rem 1rem;
   text-align: left;
+  cursor: pointer;
   font: inherit;
   color: inherit;
 }
 
-.tc-task-preview-row:focus-visible {
-  outline: 2px solid #d6d3d1;
-  outline-offset: 2px;
-  border-radius: 0.75rem;
+.tc-fold:hover {
+  background: #f1eff2;
 }
 
-.tc-task-preview {
-  pointer-events: none;
+.tc-fold:focus-visible {
+  outline: 2px solid #d6d3d1;
+  outline-offset: 2px;
+}
+
+.tc-fold-label {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #44403c;
+}
+
+.tc-fold-hint {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  color: #a8a29e;
+}
+
+.tc-ledger-more {
+  border: 1px solid #e7e5e4;
+  border-radius: 999px;
+  background: #fafaf9;
+  padding: 0.4rem 1.15rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #57534e;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.tc-ledger-more:hover:not(:disabled) {
+  border-color: #d6d3d1;
+  background: #fff;
+  color: #1c1917;
+}
+
+.tc-ledger-more:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (min-width: 640px) {
+  .tc-upgrade-card {
+    padding: 1.75rem 1.75rem 1.5rem;
+  }
 }
 </style>

@@ -556,6 +556,35 @@ const mindmateUnreadLabel = computed(() => {
                   </button>
                 </div>
               </template>
+              <template v-else-if="tab.name === 'thinking_coins'">
+                <button
+                  type="button"
+                  class="nav-subitem nav-subitem--parent"
+                  :class="s.adminSubItemClass('thinking_coins')"
+                  @click="s.toggleThinkingCoinNav()"
+                >
+                  <span class="admin-subitem-label"><I18nText :k="tab.labelKey" /></span>
+                  <ChevronDown
+                    class="admin-expand-chevron admin-expand-chevron--nested"
+                    :class="{ 'admin-expand-chevron--open': s.thinkingCoinNavExpanded }"
+                  />
+                </button>
+                <div
+                  v-if="s.thinkingCoinNavExpanded"
+                  class="admin-subnav-nested"
+                >
+                  <button
+                    v-for="item in s.thinkingCoinNavItems"
+                    :key="item.name"
+                    type="button"
+                    class="nav-subitem nav-subitem--nested"
+                    :class="s.thinkingCoinSubItemClass(item.name)"
+                    @click="s.navigateThinkingCoinSubtab(item.name)"
+                  >
+                    <span class="admin-subitem-label"><I18nText :k="item.labelKey" /></span>
+                  </button>
+                </div>
+              </template>
               <template v-else-if="tab.name === 'settings'">
                 <button
                   type="button"

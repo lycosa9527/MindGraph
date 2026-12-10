@@ -8,6 +8,7 @@ import { loadThinkingCoinsWallet } from '@/composables/auth/fetchThinkingCoinsWa
 import { ledgerItemLabel as resolveLedgerItemLabel } from '@/composables/auth/thinkingCoinsLedgerLabel'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useNotifications } from '@/composables/core/useNotifications'
+import { useAuthStore } from '@/stores/auth'
 import type {
   AdminThinkingCoinTask,
   ThinkingCoinLedgerResponse,
@@ -24,6 +25,7 @@ export function useThinkingCoins() {
   const { t, isZh } = useLanguage()
   const notify = useNotifications()
   const router = useRouter()
+  const authStore = useAuthStore()
   const wallet = ref<ThinkingCoinsWallet | null>(null)
   const ledger = ref<ThinkingCoinLedgerResponse | null>(null)
   const loading = ref(false)
@@ -78,6 +80,18 @@ export function useThinkingCoins() {
   }
 
   async function handleTaskClick(task: ThinkingCoinsWallet['earn_tasks'][number]): Promise<void> {
+    if (task.handler_key === 'copy_referral_link') {
+      const userId = authStore.user?.id
+      if (!userId) return
+      const url = `${window.location.origin}/?ref=${userId}`
+      try {
+        await navigator.clipboard.writeText(url)
+        notify.successKey('thinkingCoins.inviteLinkCopied')
+      } catch {
+        notify.errorKey('thinkingCoins.admin.orderCopyFailed')
+      }
+      return
+    }
     if (task.handler_key === 'navigate') {
       const route = String(task.action_config?.route ?? '/community')
       await router.push(route)
@@ -171,4 +185,321 @@ export async function deleteAdminThinkingCoinTask(id: number): Promise<void> {
   await apiRequestJson<{ ok: boolean }>(`/api/auth/admin/thinking-coins/tasks/${id}`, {
     method: 'DELETE',
   })
+}
+
+export interface AdminThinkingCoinWalletRow {
+  user_id: number
+  name: string | null
+  phone: string | null
+  balance: number
+  daily_balance: number
+  lasting_balance: number
+}
+
+export interface AdminThinkingCoinOrderRow {
+  id: number
+  user_id: number
+  user_name: string | null
+  phone: string | null
+  organization_name: string | null
+  listing_id: number
+  listing_title: string | null
+  listing_slug: string | null
+  order_type: string
+  coins: number | null
+  credited: boolean
+  amount_minor: number
+  currency: string
+  status: string
+  payment_method: string | null
+  out_trade_no: string
+  alipay_trade_no: string | null
+  paid_at: string | null
+  created_at: string | null
+}
+
+export interface AdminThinkingCoinOrderQuery {
+  status?: string
+  q?: string
+  org?: string
+  plan?: string
+  order_type?: string
+  payment?: string
+  credited?: string
+  created_from?: string
+  created_to?: string
+  page?: number
+}
+
+export interface AdminThinkingCoinOrdersPage {
+  total: number
+  page: number
+  page_size: number
+  status_counts: Record<string, number>
+  plans: Array<{ key: string; label_key: string }>
+  orders: AdminThinkingCoinOrderRow[]
+}
+
+export interface AdminThinkingCoinCouponRow {
+  id: number
+  code: string
+  coins: number
+  status: string
+  note: string | null
+  batch_id?: string | null
+  redeemed_by_user_id: number | null
+  redeemed_by_name: string | null
+  redeemed_by_phone?: string | null
+  redeemed_at: string | null
+  expires_at?: string | null
+  created_at: string | null
+}
+
+export interface AdminThinkingCoinCouponBatchRow {
+  batch_id: string
+  note: string | null
+  coins: number
+  quantity: number
+  unused: number
+  redeemed: number
+  voided: number
+  created_by_user_id: number | null
+  created_by_name: string | null
+  created_at: string | null
+  expires_at: string | null
+}
+
+export interface AdminThinkingCoinCouponSummary {
+  unused: number
+  redeemed: number
+  void: number
+  issued: number
+  coins_unused: number
+  coins_redeemed: number
+  redeemed_today: number
+}
+
+export interface AdminThinkingCoinCouponsPage {
+  total: number
+  page: number
+  page_size: number
+  scope: string
+  status_counts: Record<string, number>
+  coupons: AdminThinkingCoinCouponRow[]
+}
+
+export interface AdminThinkingCoinCouponBatchesPage {
+  total: number
+  page: number
+  page_size: number
+  status_counts: Record<string, number>
+  batches: AdminThinkingCoinCouponBatchRow[]
+}
+
+export interface AdminThinkingCoinCouponBatchCodes {
+  batch_id: string
+  note: string | null
+  coins: number
+  expires_at: string | null
+  quantity: number
+  codes: string[]
+  unused_codes: string[]
+}
+
+export interface AdminThinkingCoinDashboard {
+  trial_users: number
+  wallet_users: number
+  paying_users: number
+  paid_orders: number
+  pending_orders: number
+  paid_amount_minor: number
+  paid_amount_today_minor: number
+  paid_amount_month_minor: number
+  pending_amount_minor: number
+  coins_outstanding: number
+  coins_daily: number
+  coins_lasting: number
+  coins_sold: number
+  coins_granted: number
+  coins_spent: number
+  coupons_unused: number
+  coupons_redeemed: number
+  coupons_void: number
+  products: Array<{ title: string; orders: number; amount_minor: number }>
+}
+
+export interface AdminThinkingCoinTrialUser {
+  user_id: number
+  name: string | null
+  phone: string | null
+  organization_name: string | null
+  balance: number
+  daily_balance: number
+  lasting_balance: number
+  recharged: boolean
+  recharge_count: number
+  paid_products: string[]
+}
+
+export interface AdminThinkingCoinTrialUsersPage {
+  total: number
+  page: number
+  page_size: number
+  users: AdminThinkingCoinTrialUser[]
+}
+
+export interface AdminThinkingCoinLedgerEntry {
+  id: number
+  delta: number
+  balance_after: number
+  reason: string
+  created_at: string | null
+}
+
+export async function fetchAdminThinkingCoinDashboard(): Promise<AdminThinkingCoinDashboard> {
+  return apiRequestJson<AdminThinkingCoinDashboard>('/api/auth/admin/thinking-coins/dashboard', {
+    method: 'GET',
+  })
+}
+
+export async function fetchAdminThinkingCoinTrialUsers(
+  query: { q?: string; page?: number } = {}
+): Promise<AdminThinkingCoinTrialUsersPage> {
+  const params = new URLSearchParams()
+  if (query.q) params.set('q', query.q)
+  if (query.page && query.page > 1) params.set('page', String(query.page))
+  const suffix = params.toString() ? `?${params.toString()}` : ''
+  return apiRequestJson<AdminThinkingCoinTrialUsersPage>(
+    `/api/auth/admin/thinking-coins/trial-users${suffix}`,
+    { method: 'GET' }
+  )
+}
+
+export async function fetchAdminThinkingCoinLedger(userId: number): Promise<{
+  user_id: number
+  name: string | null
+  entries: AdminThinkingCoinLedgerEntry[]
+}> {
+  return apiRequestJson<{
+    user_id: number
+    name: string | null
+    entries: AdminThinkingCoinLedgerEntry[]
+  }>(`/api/auth/admin/thinking-coins/trial-users/${userId}/ledger`, {
+    method: 'GET',
+  })
+}
+
+export async function fetchAdminThinkingCoinWallets(): Promise<AdminThinkingCoinWalletRow[]> {
+  const data = await apiRequestJson<{ wallets: AdminThinkingCoinWalletRow[] }>(
+    '/api/auth/admin/thinking-coins/wallets',
+    { method: 'GET' }
+  )
+  return data.wallets
+}
+
+export async function fetchAdminThinkingCoinOrders(
+  query: AdminThinkingCoinOrderQuery = {}
+): Promise<AdminThinkingCoinOrdersPage> {
+  const params = new URLSearchParams()
+  if (query.status) params.set('status', query.status)
+  if (query.q) params.set('q', query.q)
+  if (query.org) params.set('org', query.org)
+  if (query.plan) params.set('plan', query.plan)
+  if (query.order_type) params.set('order_type', query.order_type)
+  if (query.payment) params.set('payment', query.payment)
+  if (query.credited) params.set('credited', query.credited)
+  if (query.created_from) params.set('created_from', query.created_from)
+  if (query.created_to) params.set('created_to', query.created_to)
+  if (query.page && query.page > 1) params.set('page', String(query.page))
+  const queryText = params.toString()
+  const suffix = queryText ? `?${queryText}` : ''
+  return apiRequestJson<AdminThinkingCoinOrdersPage>(
+    `/api/auth/admin/thinking-coins/orders${suffix}`,
+    { method: 'GET' }
+  )
+}
+
+export async function fetchAdminThinkingCoinCouponSummary(): Promise<AdminThinkingCoinCouponSummary> {
+  return apiRequestJson<AdminThinkingCoinCouponSummary>(
+    '/api/auth/admin/thinking-coins/coupons/summary',
+    { method: 'GET' }
+  )
+}
+
+export async function fetchAdminThinkingCoinCoupons(
+  query: { scope?: string; q?: string; page?: number } = {}
+): Promise<AdminThinkingCoinCouponsPage> {
+  const params = new URLSearchParams()
+  if (query.scope) params.set('scope', query.scope)
+  if (query.q) params.set('q', query.q)
+  if (query.page && query.page > 1) params.set('page', String(query.page))
+  const suffix = params.toString() ? `?${params.toString()}` : ''
+  return apiRequestJson<AdminThinkingCoinCouponsPage>(
+    `/api/auth/admin/thinking-coins/coupons${suffix}`,
+    { method: 'GET' }
+  )
+}
+
+export async function fetchAdminThinkingCoinCouponBatches(
+  query: { q?: string; page?: number } = {}
+): Promise<AdminThinkingCoinCouponBatchesPage> {
+  const params = new URLSearchParams()
+  if (query.q) params.set('q', query.q)
+  if (query.page && query.page > 1) params.set('page', String(query.page))
+  const suffix = params.toString() ? `?${params.toString()}` : ''
+  return apiRequestJson<AdminThinkingCoinCouponBatchesPage>(
+    `/api/auth/admin/thinking-coins/coupons/batches${suffix}`,
+    { method: 'GET' }
+  )
+}
+
+export async function fetchAdminThinkingCoinCouponBatchCodes(
+  batchId: string
+): Promise<AdminThinkingCoinCouponBatchCodes> {
+  return apiRequestJson<AdminThinkingCoinCouponBatchCodes>(
+    `/api/auth/admin/thinking-coins/coupons/batches/${encodeURIComponent(batchId)}/codes`,
+    { method: 'GET' }
+  )
+}
+
+export async function issueAdminThinkingCoinCoupon(body: {
+  coins: number
+  quantity?: number
+  code?: string
+  note?: string
+  expires_at?: string | null
+}): Promise<{
+  batch_id: string
+  code: string
+  codes: string[]
+  count: number
+  coins: number
+  note: string | null
+}> {
+  return apiRequestJson<{
+    batch_id: string
+    code: string
+    codes: string[]
+    count: number
+    coins: number
+    note: string | null
+  }>('/api/auth/admin/thinking-coins/coupons', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  })
+}
+
+export async function voidAdminThinkingCoinCoupon(id: number): Promise<void> {
+  await apiRequestJson<{ ok: boolean }>(`/api/auth/admin/thinking-coins/coupons/${id}/void`, {
+    method: 'POST',
+  })
+}
+
+export async function voidAdminThinkingCoinCouponBatch(
+  batchId: string
+): Promise<{ ok: boolean; voided: number }> {
+  return apiRequestJson<{ ok: boolean; voided: number }>(
+    `/api/auth/admin/thinking-coins/coupons/batches/${encodeURIComponent(batchId)}/void`,
+    { method: 'POST' }
+  )
 }

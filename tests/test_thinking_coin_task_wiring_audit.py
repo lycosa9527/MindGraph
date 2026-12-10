@@ -63,7 +63,11 @@ def test_migration_files_list_same_slugs() -> None:
             "alembic/versions/rev_0069_thinking_coin_more_exploration_tasks.py",
         )
     )
+    catalog_text = _read("alembic/versions/rev_0183_thinking_coin_task_catalog.py")
     for slug in ALL_SEEDED_SLUGS:
+        if slug == "daily_drag_practice":
+            assert '"slug": "daily_drag_practice"' in catalog_text
+            continue
         assert f'"slug": "{slug}"' in migration_text or f"'slug': '{slug}'" in migration_text
 
 
@@ -97,7 +101,7 @@ def test_credit_expectation_matches_handler(task: TaskWiring) -> None:
         assert task.handler_key != "navigate"
         assert task.note == "" or "not implemented" not in task.note.lower()
     else:
-        assert task.slug in {"publish_case", "referral_register"}
+        assert task.slug == "publish_case"
 
 
 def test_mindmate_seminar_join_loads_org_before_track() -> None:

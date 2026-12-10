@@ -8,13 +8,12 @@ export default {
   'app.brandName': 'Mind Platform',
   'app.guestMainLoginPrompt': 'Log in to use this area',
   'app.browserLocale.body': 'Your browser prefers {name}. Switch the app interface to match?',
-  'app.browserLocale.dontAsk': "Don't ask again",
+  'app.browserLocale.dontAsk': 'Don\'t ask again',
   'app.browserLocale.keepChinese': 'Keep Chinese',
   'app.browserLocale.switch': 'Switch',
   'app.browserLocale.title': 'Switch interface language?',
   'app.testServer.badge': 'TEST',
-  'app.testServer.body':
-    'Roy, hands on hips, reminds you: you are on the test server. This site goes offline often for testing—use the live site for real work.',
+  'app.testServer.body': 'Roy, hands on hips, reminds you: you are on the test server. This site goes offline often for testing—use the live site for real work.',
   'app.testServer.confirm': 'Stay on test',
   'app.testServer.jump': 'Go to live site',
   'app.testServer.productionHost': 'www.mindspringedu.com',
@@ -22,8 +21,7 @@ export default {
   'app.testServer.watermark': 'TEST SERVER',
   'app.schoolExpired.acknowledge': 'OK',
   'app.schoolExpired.badge': 'EXPIRED',
-  'app.schoolExpired.body':
-    "This school's product term has ended. Teachers and school managers are locked out until the platform administrator renews the subscription.",
+  'app.schoolExpired.body': 'This school\'s product term has ended. Teachers and school managers are locked out until the platform administrator renews the subscription.',
   'app.schoolExpired.env': 'SUBSCRIPTION',
   'app.schoolExpired.host': '{school} · ended {date}',
   'app.schoolExpired.signOut': 'Sign out',
@@ -105,10 +103,8 @@ export default {
   'meta.pageTitle.mindmate': 'MindMate',
   'meta.pageTitle.kitty': 'Kitty',
   'meta.pageTitle.orgs': 'Organizations',
-  'canvas.kittyMobileIndicatorHint':
-    'A phone Kitty session (mic started) is linked to this diagram. Use your phone to talk with Kitty.',
-  'canvas.kittyMobileIndicatorAria':
-    'Status: Mobile Kitty is connected to this MindGraph canvas. Interact on your phone.',
+  'canvas.kittyMobileIndicatorHint': 'A phone Kitty session (mic started) is linked to this diagram. Use your phone to talk with Kitty.',
+  'canvas.kittyMobileIndicatorAria': 'Status: Mobile Kitty is connected to this MindGraph canvas. Interact on your phone.',
   'canvas.kittyMobileIndicatorTitle': 'Mobile Kitty',
   'canvas.kittyMobileIndicatorListening': 'Phone is listening',
   'canvas.kittyMobileIndicatorSpeaking': 'Phone is speaking',
@@ -174,10 +170,8 @@ export default {
   'mobile.kittyKeyboardToggle': 'Text input',
   'mobile.kittyEnd': 'End',
   'mobile.kittyWelcomeLine': 'Share your ideas',
-  'mobile.kittyWelcomeSub':
-    'Ask by voice or type. Open a saved diagram on your phone or desktop so Kitty stays in sync with MindGraph.',
-  'mobile.kittyNeedsDesktopOwner':
-    'Open this diagram on desktop MindGraph to apply edits. Phone Kitty can still chat until the canvas is connected.',
+  'mobile.kittyWelcomeSub': 'Ask by voice or type. Open a saved diagram on your phone or desktop so Kitty stays in sync with MindGraph.',
+  'mobile.kittyNeedsDesktopOwner': 'Open this diagram on desktop MindGraph to apply edits. Phone Kitty can still chat until the canvas is connected.',
   'mobile.kittyConnecting': 'Connecting…',
   'mobile.kittyInputPlaceholder': 'Type a message…',
   'mobile.kittySend': 'Send',
@@ -188,10 +182,8 @@ export default {
   'mobile.kittyDiagramUpdated': 'Diagram updated',
   'mobile.kittyConnectFailed': 'Connection failed. Check your network and try again.',
   'mobile.kittyDisconnected': 'Voice connection lost. Reconnecting…',
-  'mobile.kittyEnableServerHint':
-    'Enable FEATURE_KITTY_AGENT=True in server .env and restart the API.',
-  'mobile.kittyServerDisabledBanner':
-    'Kitty voice is disabled in this environment. Enable FEATURE_KITTY_AGENT in server .env and restart.',
+  'mobile.kittyEnableServerHint': 'Enable FEATURE_KITTY_AGENT=True in server .env and restart the API.',
+  'mobile.kittyServerDisabledBanner': 'Kitty voice is disabled in this environment. Enable FEATURE_KITTY_AGENT in server .env and restart.',
   'mobile.kittyDiagramPickerTitle': 'Choose diagram',
   'mobile.kittyDiagramPickerLoading': 'Loading…',
   'mobile.kittyDiagramPickerEmpty': 'No saved diagrams',
@@ -204,10 +196,8 @@ export default {
   'mobile.kittyNewMindmapDesktopFailed': 'Mind map saved, but desktop could not be notified.',
   'mobile.kittyDiagramPinned': 'Pinned',
   'mobile.kittyDiagramPickFailed': 'Could not load that diagram. Try again later.',
-  'mobile.kittyEphemeralScopePinned':
-    'Using a temporary session — choose or create a saved diagram to sync with desktop.',
-  'mobile.kittyEphemeralScopeDegraded':
-    'Desktop pairing may be out of sync. Open a saved diagram to reconnect.',
+  'mobile.kittyEphemeralScopePinned': 'Using a temporary session — choose or create a saved diagram to sync with desktop.',
+  'mobile.kittyEphemeralScopeDegraded': 'Desktop pairing may be out of sync. Open a saved diagram to reconnect.',
   'mobile.kittyDesktopJumpFailed': 'Diagram switched, but desktop could not be notified.',
   'mobile.kittyDiagramSelected': 'Diagram selected; desktop will open it.',
   'mobile.kittyCurrentDiagramLabel': 'Current diagram',
@@ -216,10 +206,8 @@ export default {
   'mobile.kittyHubSourceLive': 'Hub: live',
   'mobile.kittyHubSourceLibrary': 'Hub: library',
   'mobile.kittyHubSourceEmpty': 'Hub: empty',
-  'mobile.kittyMicPttTitle':
-    'Hold to speak; release to send. Hold Space when not typing in a field.',
-  'mobile.kittyMicPttAria':
-    'Hold to speak: press and hold the microphone to talk, release to send. Hold Space when not typing in the message field.',
+  'mobile.kittyMicPttTitle': 'Hold to speak; release to send. Hold Space when not typing in a field.',
+  'mobile.kittyMicPttAria': 'Hold to speak: press and hold the microphone to talk, release to send. Hold Space when not typing in the message field.',
   'mobile.kittyHoldToSpeak': 'Hold to speak',
   'mobile.kittyReleaseToSend': 'Release to send',
   'mobile.kittyListenManual': 'Hold to talk',
@@ -231,12 +219,9 @@ export default {
   'mobile.kittyThinking': 'Thinking',
   'mobile.kittyTapToListen': 'Tap to listen',
   'mobile.kittyTapToStopListen': 'Tap to stop',
-  'mobile.kittyMicInsecure':
-    'This page is not a secure connection (HTTPS). The microphone is off — use the keyboard.',
-  'mobile.kittyMicToggleTitle':
-    'Hold to speak; release to send. Hold Space when not typing in a field.',
-  'mobile.kittyMicToggleAria':
-    'Hold to speak: press and hold the microphone to talk, release to stop.',
+  'mobile.kittyMicInsecure': 'This page is not a secure connection (HTTPS). The microphone is off — use the keyboard.',
+  'mobile.kittyMicToggleTitle': 'Hold to speak; release to send. Hold Space when not typing in a field.',
+  'mobile.kittyMicToggleAria': 'Hold to speak: press and hold the microphone to talk, release to stop.',
   'mobile.kittyClickWheelAria': 'Swipe or tap to select a node',
   'mobile.kittyClickWheelHint': 'Swipe or tap chips: branch → children',
   'mobile.kittyClickWheelEmptyLabel': 'Untitled node',
@@ -246,24 +231,18 @@ export default {
   'mobile.kittyClickWheelNext': 'Next node',
   'mobile.kittyClickWheelSelect': 'Select current node',
   'mobile.kittyLlmRowAria': 'Choose AI model',
-  'mobile.kittyPhotoNeedsDiagram':
-    'Open or pick a saved diagram first, then take a photo to extract text.',
+  'mobile.kittyPhotoNeedsDiagram': 'Open or pick a saved diagram first, then take a photo to extract text.',
   'mobile.kittyPhotoInvalidType': 'Please choose a JPG, PNG, or WebP photo.',
   'mobile.kittyPhotoTooLarge': 'Photo is too large. Maximum size is 10MB.',
   'mobile.kittyPhotoProgressDetecting': 'Processing photo…',
   'mobile.kittyPhotoUserBubble': '📷 Photo',
   'mobile.kittyPhotoUntitledMap': 'Mind map',
-  'mobile.kittyPhotoHanddrawnReply':
-    'Detected a hand-drawn mind map “{topic}”. Rebuilt on canvas; outline saved to Document Summary.',
-  'mobile.kittyPhotoHanddrawnLocalReply':
-    'Detected a hand-drawn mind map “{topic}”. Rebuilt here; outline saved to Document Summary. Library sync did not complete — open the diagram again if the canvas looks stale.',
-  'mobile.kittyPhotoOcrReply':
-    'Extracted text from the photo:\n{excerpt}\n\nFull text is in Document Summary.',
+  'mobile.kittyPhotoHanddrawnReply': 'Detected a hand-drawn mind map “{topic}”. Rebuilt on canvas; outline saved to Document Summary.',
+  'mobile.kittyPhotoHanddrawnLocalReply': 'Detected a hand-drawn mind map “{topic}”. Rebuilt here; outline saved to Document Summary. Library sync did not complete — open the diagram again if the canvas looks stale.',
+  'mobile.kittyPhotoOcrReply': 'Extracted text from the photo:\n{excerpt}\n\nFull text is in Document Summary.',
   'mobile.kittyPhotoUploadFailed': 'Could not upload the photo.',
-  'mobile.kittyPickDiagramToEdit':
-    'Open or pick a saved diagram first, then hold to speak or type to edit it.',
-  'mobile.kittyHubSyncFailed':
-    'Could not sync the diagram to Kitty. Check your connection and try again.',
+  'mobile.kittyPickDiagramToEdit': 'Open or pick a saved diagram first, then hold to speak or type to edit it.',
+  'mobile.kittyHubSyncFailed': 'Could not sync the diagram to Kitty. Check your connection and try again.',
   'mobile.kittyDesktopDiagramFollowed': 'Switched to the diagram open on desktop',
   'mobile.kittyScopeDivergence': 'Desktop opened a different diagram. Choose how to sync:',
   'mobile.kittyScopeFollowDesktop': 'Follow desktop diagram',
@@ -276,29 +255,23 @@ export default {
   'browserPlugin.back': 'Back',
   'browserPlugin.heroMark': 'Mind',
   'browserPlugin.heroTitle': 'Browser plugin',
-  'browserPlugin.heroBody':
-    'Turn the page you are reading into a mind map, ask MindMate with that page as context, and save documents from teaching sites.',
+  'browserPlugin.heroBody': 'Turn the page you are reading into a mind map, ask MindMate with that page as context, and save documents from teaching sites.',
   'browserPlugin.downloadChrome': 'Chrome',
   'browserPlugin.downloadEdge': 'Edge',
   'browserPlugin.entryTitle': 'From one web page to a map, a chat, and a file',
   'browserPlugin.entryBody': 'It lives in Chrome or Edge. Open a page, then open the extension.',
   'browserPlugin.cardMapTitle': 'Mind map',
-  'browserPlugin.cardMapBody':
-    'Read the page or the text you selected, then download a PNG mind map.',
+  'browserPlugin.cardMapBody': 'Read the page or the text you selected, then download a PNG mind map.',
   'browserPlugin.cardChatTitle': 'Ask with the page',
   'browserPlugin.cardChatBody': 'The first message of a new chat can include the page you are on.',
   'browserPlugin.cardDocTitle': 'Teaching documents',
-  'browserPlugin.cardDocBody':
-    'On CNKI, SmartEdu, Baidu Wenku, and similar sites, save the document on this computer.',
+  'browserPlugin.cardDocBody': 'On CNKI, SmartEdu, Baidu Wenku, and similar sites, save the document on this computer.',
   'browserPlugin.mapTitle': 'Turn a web page into an editable map',
-  'browserPlugin.mapBody':
-    'Start from the toolbar, the right-click menu, or a shortcut. If nothing is selected, the extension takes the article text.',
+  'browserPlugin.mapBody': 'Start from the toolbar, the right-click menu, or a shortcut. If nothing is selected, the extension takes the article text.',
   'browserPlugin.chatTitle': 'Ask about this page',
-  'browserPlugin.chatBody':
-    'Turn on include-current-page. On a SmartEdu lesson, text from the slides and the teaching plan is merged in.',
+  'browserPlugin.chatBody': 'Turn on include-current-page. On a SmartEdu lesson, text from the slides and the teaching plan is merged in.',
   'browserPlugin.docTitle': 'Take the document from the site',
-  'browserPlugin.docBody':
-    'It recognizes CNKI reader pages, SmartEdu lessons, and library pages, then saves a PDF or the article text locally.',
+  'browserPlugin.docBody': 'It recognizes CNKI reader pages, SmartEdu lessons, and library pages, then saves a PDF or the article text locally.',
   'meta.pageTitle.publicDashboard': 'MG National Data Center',
   'meta.pageTitle.schoolDashboard': 'School dashboard',
   'meta.pageTitle.smartResponse': 'Smart response',
@@ -334,8 +307,7 @@ export default {
   'settings.language.canvasInputLaptop': 'Laptop',
   'settings.language.canvasInputMobile': 'Mobile',
   'settings.language.canvasInputBoard': 'Classroom board',
-  'settings.language.canvasInputHint':
-    'Saved on this device. Mouse: wheel zoom, drag left or right to delete, drag up or down to add a same-level node. Laptop: one finger selects, two fingers pan. Mobile: one finger pans. Classroom board: two fingers pan, slash to add or delete, and larger branch buttons.',
+  'settings.language.canvasInputHint': 'Saved on this device. Mouse: wheel zoom, drag left or right to delete, drag up or down to add a same-level node. Laptop: one finger selects, two fingers pan. Mobile: one finger pans. Classroom board: two fingers pan, slash to add or delete, and larger branch buttons.',
   'settings.language.bilingualUi': 'Bilingual interface',
   'settings.language.bilingualUiOff': 'Off',
   'settings.language.bilingualUiOn': 'On',
@@ -349,8 +321,7 @@ export default {
   'settings.tabs.knowledge': 'Knowledge',
   'settings.knowledge.testing': 'In testing',
   'settings.tabs.aria': 'Settings sections',
-  'settings.models.hint':
-    'Paste your own API URL, key, and model name. After you save, canvas, image reading, and other text AI use this channel ahead of the school and the platform. Knowledge, file reading, and live voice stay on the platform.',
+  'settings.models.hint': 'Paste your own API URL, key, and model name. After you save, canvas, image reading, and other text AI use this channel ahead of the school and the platform. Knowledge, file reading, and live voice stay on the platform.',
   'settings.models.open': 'Set a custom model',
   'settings.models.loading': 'Loading model settings',
   'settings.models.loadFail': 'Could not load model settings',
@@ -422,17 +393,13 @@ export default {
   'settings.models.removed': 'Removed. Text AI is back on the school or platform channel.',
   'settings.models.incomplete': 'Enter the API URL, key, and model name.',
   'settings.knowledge.uploadsTitle': 'Your uploads',
-  'settings.knowledge.uploadsHint':
-    'PDFs, Word files, text, and images go into MindChunk for retrieval.',
+  'settings.knowledge.uploadsHint': 'PDFs, Word files, text, and images go into MindChunk for retrieval.',
   'settings.knowledge.drop': 'Click or drop a file',
-  'settings.knowledge.formats':
-    'PDF, DOCX, TXT, MD, JPG, PNG. 50MB each, up to 10 files in a folder.',
+  'settings.knowledge.formats': 'PDF, DOCX, TXT, MD, JPG, PNG. 50MB each, up to 10 files in a folder.',
   'settings.knowledge.empty': 'No files uploaded yet',
   'settings.knowledge.loading': 'Loading files',
-  'settings.knowledge.panelHint':
-    'Select a folder and upload documents to process. That enables your personal knowledge space.',
-  'settings.knowledge.chooseOne':
-    'Connecting Tencent IMA turns off your personal knowledge space. You can only use one.',
+  'settings.knowledge.panelHint': 'Select a folder and upload documents to process. That enables your personal knowledge space.',
+  'settings.knowledge.chooseOne': 'Connecting Tencent IMA turns off your personal knowledge space. You can only use one.',
   'settings.knowledge.defaultPackage': 'Default knowledge',
   'settings.knowledge.defaultBadge': 'Default',
   'settings.knowledge.rename': 'Rename',
@@ -444,27 +411,22 @@ export default {
   'settings.knowledge.addFolder': 'Add folder',
   'settings.knowledge.deleteFolder': 'Delete folder',
   'settings.knowledge.emptyFiles': 'Empty files',
-  'settings.knowledge.emptyFilesConfirm':
-    'Delete every file in this folder? This cannot be undone.',
+  'settings.knowledge.emptyFilesConfirm': 'Delete every file in this folder? This cannot be undone.',
   'settings.knowledge.folderName': 'Knowledge {n}',
   'settings.knowledge.folderLimit': 'Up to 3 folders',
   'settings.knowledge.folderFull': 'This folder already has 10 files',
-  'settings.knowledge.packageFull':
-    'Your packages are full. Open the knowledge page and free a slot first.',
+  'settings.knowledge.packageFull': 'Your packages are full. Open the knowledge page and free a slot first.',
   'settings.knowledge.delete': 'Delete',
   'settings.knowledge.imaButton': 'Tencent IMA',
   'settings.knowledge.imaTitle': 'Tencent IMA',
-  'settings.knowledge.imaHint':
-    'Connecting Tencent IMA turns off your personal knowledge space. You can only use one.',
+  'settings.knowledge.imaHint': 'Connecting Tencent IMA turns off your personal knowledge space. You can only use one.',
   'settings.knowledge.imaClientId': 'Client ID',
   'settings.knowledge.imaApiKey': 'API Key',
   'settings.knowledge.imaConnect': 'Connect',
   'settings.knowledge.imaOpen': 'Open IMA',
   'settings.knowledge.imaNeedBoth': 'Enter both the Client ID and the API Key',
-  'settings.knowledge.imaHeld':
-    'Tencent IMA is connected. Your personal knowledge space is off. You can only use one.',
-  'settings.knowledge.imaUseKnowledge':
-    'Personal knowledge space is on. Tencent IMA is disconnected. You can only use one.',
+  'settings.knowledge.imaHeld': 'Tencent IMA is connected. Your personal knowledge space is off. You can only use one.',
+  'settings.knowledge.imaUseKnowledge': 'Personal knowledge space is on. Tencent IMA is disconnected. You can only use one.',
   'settings.knowledge.process.empty': 'No files yet',
   'settings.knowledge.process.pending': 'Pending',
   'settings.knowledge.process.queued': 'Queued',
@@ -481,39 +443,28 @@ export default {
   'settings.version.title': 'UI Version',
   'settings.version.chinese': 'Professional mode',
   'settings.version.international': 'Simplified mode',
-  'landing.international.subtitle':
-    'The Most Powerful AI Thinking Diagram Software in the Universe',
-  'landing.international.promptPlaceholder':
-    'Describe a topic and diagram type—e.g. “Use a flow map for density lab steps”…',
+  'landing.international.subtitle': 'The Most Powerful AI Thinking Diagram Software in the Universe',
+  'landing.international.promptPlaceholder': 'Describe a topic and diagram type—e.g. “Use a flow map for density lab steps”…',
   'landing.international.examplesTitle': 'Inspiration',
   'landing.international.example1': 'Create a mind map about photosynthesis',
-  'landing.international.example2':
-    'Use a tree map to classify vertebrates: fish, amphibians, reptiles, mammals',
-  'landing.international.example3':
-    'Use a flow map for a density lab: measure mass, measure volume, calculate, record results',
-  'landing.international.example4':
-    'Use a double bubble map to compare plant cells and animal cells',
-  'landing.international.example5':
-    'Use a brace map to break down quadratic equations: standard form, discriminant, quadratic formula, graph and roots',
-  'landing.international.example6':
-    'Create a bubble map describing key ideas in Newton’s three laws of motion',
+  'landing.international.example2': 'Use a tree map to classify vertebrates: fish, amphibians, reptiles, mammals',
+  'landing.international.example3': 'Use a flow map for a density lab: measure mass, measure volume, calculate, record results',
+  'landing.international.example4': 'Use a double bubble map to compare plant cells and animal cells',
+  'landing.international.example5': 'Use a brace map to break down quadratic equations: standard form, discriminant, quadratic formula, graph and roots',
+  'landing.international.example6': 'Create a bubble map describing key ideas in Newton’s three laws of motion',
   'landing.international.phaseRequestSent': 'Request sent',
   'landing.international.phaseServerReceived': 'Server received your request',
   'landing.international.phaseGenerating': 'Generating your diagram…',
   'landing.international.phasePleaseWait': 'Please wait — AI is composing content',
-  'landing.international.generatingWithTopic':
-    'Topic: {topic}. Generating {diagramType} — please wait.',
+  'landing.international.generatingWithTopic': 'Topic: {topic}. Generating {diagramType} — please wait.',
   'landing.international.topicUnknown': 'your topic',
   'landing.international.diagramTypePending': 'diagram',
   'landing.international.errorRateLimit': 'Too many requests. Please wait a moment and try again.',
   'landing.international.errorTimeout': 'Generation timed out. Please try again.',
-  'landing.international.errorContentFilter':
-    'Content could not be processed. Please rephrase your prompt.',
-  'landing.international.errorValidation':
-    'Could not understand the prompt. Try adding a topic and diagram type.',
+  'landing.international.errorContentFilter': 'Content could not be processed. Please rephrase your prompt.',
+  'landing.international.errorValidation': 'Could not understand the prompt. Try adding a topic and diagram type.',
   'landing.international.errorGeneration': 'Diagram generation failed. Please try again.',
-  'landing.international.errorInternal':
-    'Something went wrong on our side. Please try again later.',
+  'landing.international.errorInternal': 'Something went wrong on our side. Please try again later.',
   'landing.international.errorStreamEmpty': 'Generation ended without a result. Please try again.',
   'landing.international.phaseCompleteNavigate': 'Diagram generated successfully — opening canvas…',
   'landing.international.sectionTitle': 'Eight Thinking Maps',
@@ -531,8 +482,7 @@ export default {
   'swissGlass.hero.userSettings.line1': 'Manage your account, security, language, and plugins',
   'swissGlass.hero.localeHint.ribbon': 'Language',
   'swissGlass.hero.localeHint.title': 'Switch interface language?',
-  'swissGlass.hero.localeHint.line1':
-    'Your browser language was detected. Switch the app to match?',
+  'swissGlass.hero.localeHint.line1': 'Your browser language was detected. Switch the app to match?',
   'swissGlass.hero.shareExport.ribbon': 'Export',
   'swissGlass.hero.shareExport.title': 'Export conversation',
   'swissGlass.hero.shareExport.line1': 'Select messages and export them as an image',
@@ -540,8 +490,7 @@ export default {
   'swissGlass.hero.imagePreview.ribbon': 'Preview',
   'swissGlass.hero.imagePreview.title': 'View image',
   'swissGlass.hero.imagePreview.line1': 'Browse the current image',
-  'swissGlass.hero.imagePreview.hint':
-    'Drag to pan. Scroll to zoom. On a tall image, scroll to move and Ctrl+scroll to zoom.',
+  'swissGlass.hero.imagePreview.hint': 'Drag to pan. Scroll to zoom. On a tall image, scroll to move and Ctrl+scroll to zoom.',
   'swissGlass.hero.createChannel.ribbon': 'Workshop',
   'swissGlass.hero.createChannel.title': 'Add a group or lesson',
   'swissGlass.hero.createChannel.line1': 'Create a teaching group, or add a lesson under a group',
@@ -571,7 +520,7 @@ export default {
   'swissGlass.hero.shortcuts.line1': 'A quick list of common actions',
   'swissGlass.hero.contactProfile.ribbon': 'Workshop',
   'swissGlass.hero.contactProfile.title': 'Contact profile',
-  'swissGlass.hero.contactProfile.line1': "See this person's organization details",
+  'swissGlass.hero.contactProfile.line1': 'See this person\'s organization details',
   'swissGlass.hero.dingtalk.ribbon': 'Account',
   'swissGlass.hero.dingtalk.title': 'Bind DingTalk',
   'swissGlass.hero.dingtalk.line1': 'Pair DingTalk to this account with a rotating code',
@@ -707,14 +656,11 @@ export default {
   'settings.language.eBlackboardOptimize': 'E-blackboard optimization',
   'settings.language.eBlackboardOff': 'Off',
   'settings.language.eBlackboardOn': 'On',
-  'settings.language.eBlackboardHint':
-    'Enlarges branch + and collapse controls on the new canvas; tap to select, double-tap to edit, two-finger drag to pan/zoom — for classroom e-blackboards',
-  'settings.language.bilingualUiHint':
-    'When on, buttons, tooltips, and modal chrome show the primary language plus a second language. Autocomplete and AI results stay in the primary language only.',
+  'settings.language.eBlackboardHint': 'Enlarges branch + and collapse controls on the new canvas; tap to select, double-tap to edit, two-finger drag to pan/zoom — for classroom e-blackboards',
+  'settings.language.bilingualUiHint': 'When on, buttons, tooltips, and modal chrome show the primary language plus a second language. Autocomplete and AI results stay in the primary language only.',
   'settings.language.presenterLanguage': 'Presenter language',
   'settings.language.presenterLanguageHint': 'Smaller second line for the demonstrator to read.',
-  'settings.language.primaryLanguageHint':
-    'Regular-size line for the audience; also the interface language.',
+  'settings.language.primaryLanguageHint': 'Regular-size line for the audience; also the interface language.',
   'swissGlass.hero.askOnce.ribbon': 'AskOnce',
   'swissGlass.hero.askOnce.title': 'New conversation',
   'swissGlass.hero.askOnce.line1': 'Pick a template and start a new prompt',

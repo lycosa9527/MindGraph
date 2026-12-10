@@ -149,7 +149,7 @@ function enterPlaySession(): boolean {
   dragPracticePicking.value = false
   dragPracticeActive.value = true
   dragPracticeSetupOpen.value = false
-  void claimThinkingCoinEvent('learning_sheet_enable')
+  void claimThinkingCoinEvent('drag_practice')
   return true
 }
 

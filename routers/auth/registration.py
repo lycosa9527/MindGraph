@@ -27,6 +27,7 @@ from config.database import get_async_db
 from models.domain.auth import Organization, User
 from models.domain.messages import Language, Messages
 from models.requests.requests_auth import RegisterRequest, RegisterWithSMSRequest
+from routers.auth.referral_credit import credit_referrer_after_signup
 from services.auth.phone_uniqueness import any_user_id_with_phone
 from services.auth.vpn_geo_enforcement import record_vpn_login_geo
 from services.monitoring.registration_metrics import registration_metrics
@@ -281,6 +282,7 @@ async def register(
             # Write to database FIRST (source of truth) with retry logic for lock errors
             db.add(new_user)
             retry_count = await commit_user_with_retry(db, new_user, max_retries=5, lang=lang)
+            await credit_referrer_after_signup(db, request.referrer_user_id, int(new_user.id))
     except RuntimeError as e:
         # Lock acquisition failed - fall back to current behavior
         duration = time.time() - start_time
@@ -494,6 +496,7 @@ async def register_with_sms(
             # Write to database FIRST (source of truth) with retry logic for lock errors
             db.add(new_user)
             retry_count = await commit_user_with_retry(db, new_user, max_retries=5, lang=lang)
+            await credit_referrer_after_signup(db, request.referrer_user_id, int(new_user.id))
     except RuntimeError as e:
         duration = time.time() - start_time
         registration_metrics.record_failure("lock_timeout", duration)

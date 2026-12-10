@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.253] - 2026-12-10
+
+> **Thinking-coin gift coupons ship in batches, and a member previews the card before redeeming.**
+
+### Added
+
+- **Gift coupons** — Admins issue thinking-coin codes in batches, with a card name, face value, expiry, and creator. The list is one row per batch, with unused / redeemed counts and status (unused, redeeming, redeemed, void).
+- **Copy for customers** — A batch action copies a thank-you note that includes the unused codes, or copies the codes alone.
+- **Redeem preview** — A member enters a code, sees the 迈特教研 gift card, then confirms to credit lasting balance.
+- **Admin hub** — Thinking-coin admin covers a dashboard, trial users, orders, coupons, and config cards under the management panel.
+- **Plan catalog** — Published personal plans stay editable from admin and drive the upgrade page.
+
+### Fixed
+
+- **Coupon RLS** — Redeem and preview load the coupon through a system session so buyer row policies no longer hide every code.
+
+### Tests
+
+- [`tests/test_thinking_coin_coupon_redeem.py`](tests/test_thinking_coin_coupon_redeem.py) covers preview, redeem, used, and expired codes.
+- [`tests/test_thinking_coin_insight.py`](tests/test_thinking_coin_insight.py), [`tests/test_thinking_coin_plan_catalog.py`](tests/test_thinking_coin_plan_catalog.py), and [`tests/test_thinking_coin_referral_earn.py`](tests/test_thinking_coin_referral_earn.py) cover the admin insight, plan catalog, and referral earn paths.
+
 ## [5.180.252] - 2026-12-08
 
 > **A member can point text AI at their own model, and switch back to MindGraph without losing the saved key.**

@@ -103,6 +103,7 @@ class RegisterRequest(BaseModel):
     )
     captcha: str = Field(..., min_length=4, max_length=4, description="4-character captcha code")
     captcha_id: str = Field(..., description="Captcha session ID")
+    referrer_user_id: Optional[int] = Field(default=None, ge=1, description="Inviting user's id")
 
     @field_validator("phone", mode="before")
     @classmethod
@@ -164,6 +165,7 @@ class RegisterOverseasRequest(BaseModel):
         ...,
         description="Must be true: user acknowledges overseas email registration terms",
     )
+    referrer_user_id: Optional[int] = Field(default=None, ge=1, description="Inviting user's id")
 
     @field_validator("email")
     @classmethod
@@ -495,6 +497,7 @@ class RegisterWithSMSRequest(BaseModel):
     )
     invitation_code: str = Field(..., description="Invitation code for registration")
     sms_code: str = Field(..., min_length=6, max_length=6, description="6-digit SMS verification code")
+    referrer_user_id: Optional[int] = Field(default=None, ge=1, description="Inviting user's id")
 
     @field_validator("phone", mode="before")
     @classmethod
@@ -559,6 +562,7 @@ class RegisterQuickRequest(BaseModel):
     room_code: str = Field(
         ..., min_length=6, max_length=6, description="6-digit room code from the facilitator quick-reg screen"
     )
+    referrer_user_id: Optional[int] = Field(default=None, ge=1, description="Inviting user's id")
 
     @field_validator("phone")
     @classmethod

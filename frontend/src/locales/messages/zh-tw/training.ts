@@ -10,8 +10,7 @@ export default {
   'training.searchOrg': '搜索學校',
   'training.teacherTotal': '{n} 名教師',
   'training.onlineNow': '當前在線 {n}',
-  'training.confirmStart':
-    '开始会清场并核对在线教师人数。教室就绪后再点课程，才会把全部在线教师拉进这一课。一所学校同时只能有一场培训。',
+  'training.confirmStart': '开始会清场并核对在线教师人数。教室就绪后再点课程，才会把全部在线教师拉进这一课。一所学校同时只能有一场培训。',
   'training.moduleReady': '教室已就緒，請點擊課程開始授課。',
   'training.startFirst': '請先點擊「開始」，教室就緒後再選課程。',
   'training.start': '開始',
@@ -99,8 +98,7 @@ export default {
   'training.builder.empty': '還沒有課程，先新建一課。',
   'training.builder.info': '課程信息',
   'training.builder.menuLabel': '用戶菜單',
-  'training.builder.menuLabelHint':
-    '填寫後會出現在用戶頭像菜單裡，點擊就開始這一課。留空則不顯示。',
+  'training.builder.menuLabelHint': '填寫後會出現在用戶頭像菜單裡，點擊就開始這一課。留空則不顯示。',
   'training.builder.menuLabelPlaceholder': '例如：十月更新介紹',
   'training.builder.menuLabelTooLong': '菜單名稱最多 40 個字。',
   'training.builder.menuLabelLimit': '用戶菜單已滿，先刪掉一項再添加。',
@@ -109,26 +107,19 @@ export default {
   'training.october.title': '十月更新',
   'training.october.lead': '從八月到現在，畫布、賬戶、學習空間和校本培訓的變化。',
   'training.october.canvas': '畫布與思維圖',
-  'training.october.canvasBody':
-    '唯一畫布|八種思維圖和概念圖共用同一套標籤頁。\\n節點形狀|圓角、矩形、橢圓或下劃線，配色跟隨彩虹主題，實色主題鋪滿整張圖。\\n雙語|生成寫出主語言，並加一行較小的第二語言。\\n雙氣泡|至少保留一對相同點和不同點。\\n繼續添加|按 Enter，順著當前選中的節點添加下一級。\\n大綱與手勢|層級大綱和手勢說明在這些圖上也能打開。',
+  'training.october.canvasBody': '唯一畫布|八種思維圖和概念圖共用同一套標籤頁。\\n節點形狀|圓角、矩形、橢圓或下劃線，配色跟隨彩虹主題，實色主題鋪滿整張圖。\\n雙語|生成寫出主語言，並加一行較小的第二語言。\\n雙氣泡|至少保留一對相同點和不同點。\\n繼續添加|按 Enter，順著當前選中的節點添加下一級。\\n大綱與手勢|層級大綱和手勢說明在這些圖上也能打開。',
   'training.october.explain': '講解與挖空',
-  'training.october.explainBody':
-    '按圖講解|一圈、一列、對比的一側、一個因果，或一對橋。\\n節點怎麼講|說出它是聯想、屬性、類別、步驟還是橋。\\n挖空|單擊留空，雙擊改為編輯。',
+  'training.october.explainBody': '按圖講解|一圈、一列、對比的一側、一個因果，或一對橋。\\n節點怎麼講|說出它是聯想、屬性、類別、步驟還是橋。\\n挖空|單擊留空，雙擊改為編輯。',
   'training.october.account': '賬戶',
-  'training.october.accountBody':
-    '一個設置窗口|賬戶、安全、語言和插件放在一起，語言馬上生效。\\n頭像|裁成圓形，存在雲端。\\n保持登錄|同一個瀏覽器在登錄還有效時不用再登一次。\\n被擠下線|那臺設備不能靠刷新自己回來。\\n學校名稱|顯示在側欄名字下面。',
+  'training.october.accountBody': '一個設置窗口|賬戶、安全、語言和插件放在一起，語言馬上生效。\\n頭像|裁成圓形，存在雲端。\\n保持登錄|同一個瀏覽器在登錄還有效時不用再登一次。\\n被擠下線|那臺設備不能靠刷新自己回來。\\n學校名稱|顯示在側欄名字下面。',
   'training.october.learning': '學習空間',
-  'training.october.learningBody':
-    '作業圖片|存在雲端。打開卡片後可以選擇、平移和縮放。\\n初始密碼|只在學生還沒改過時顯示，而且只給班主任或超級管理員。改完就刪掉明文。\\n延長截止|教師可以只延長某一個學生的截止時間。\\n補圖|缺圖的卡片可以補上一張。',
+  'training.october.learningBody': '作業圖片|存在雲端。打開卡片後可以選擇、平移和縮放。\\n初始密碼|只在學生還沒改過時顯示，而且只給班主任或超級管理員。改完就刪掉明文。\\n延長截止|教師可以只延長某一個學生的截止時間。\\n補圖|缺圖的卡片可以補上一張。',
   'training.october.course': '校本培訓',
-  'training.october.courseBody':
-    '一頁一頁|旁白、音樂、視頻、鎖定的菜單或彈窗，以及吉祥物。\\n掛到用戶菜單|填上課程名字，點擊就開始這一課。\\n拉到同一頁|上課時可以把老師們拉到正在看的這一頁。',
+  'training.october.courseBody': '一頁一頁|旁白、音樂、視頻、鎖定的菜單或彈窗，以及吉祥物。\\n掛到用戶菜單|填上課程名字，點擊就開始這一課。\\n拉到同一頁|上課時可以把老師們拉到正在看的這一頁。',
   'training.october.talk': 'MindMate 與研習社',
-  'training.october.talkBody':
-    '研討不斷線|保持連接，直到主持人結束。\\n整理會話|可以置頂、重命名、刪除，也能看到誰讀過你的發言。\\n存進圖庫|研討裡的圖可以存進圖庫再打開。\\n私信署名|研習社的私信會寫出對方的名字。',
+  'training.october.talkBody': '研討不斷線|保持連接，直到主持人結束。\\n整理會話|可以置頂、重命名、刪除，也能看到誰讀過你的發言。\\n存進圖庫|研討裡的圖可以存進圖庫再打開。\\n私信署名|研習社的私信會寫出對方的名字。',
   'training.october.school': '學校版本',
-  'training.october.schoolBody':
-    '每個版本都有|試用、基礎、標準和專業都包含在線協作、演示、瀏覽器插件和 API。\\n版本差別|席位數量，以及能存多少張圖。',
+  'training.october.schoolBody': '每個版本都有|試用、基礎、標準和專業都包含在線協作、演示、瀏覽器插件和 API。\\n版本差別|席位數量，以及能存多少張圖。',
   'training.builder.groupInteract': '互動',
   'training.builder.interactRead': '指引式讀圖',
   'training.builder.interactDrag': '拖拽構圖',
@@ -232,8 +223,7 @@ export default {
   'training.builder.animNode': '節點',
   'training.builder.animDiagram': '整圖動畫',
   'training.builder.animDiagramHint': '整圖動畫與單個節點動畫二選一，設定節點動畫會關閉整圖動畫',
-  'training.builder.animDiagramTreeHint':
-    '樹形圖按自己的結構播放。按組出現是每一組類別和成員一起出來；先類別再逐組是類別先齊，再一組一組補上成員。與單個節點動畫二選一。',
+  'training.builder.animDiagramTreeHint': '樹形圖按自己的結構播放。按組出現是每一組類別和成員一起出來；先類別再逐組是類別先齊，再一組一組補上成員。與單個節點動畫二選一。',
   'training.builder.animDiagramFitHint': '這個圖按自己的節點順序播放，不按順時針。與單個節點動畫二選一。',
   'training.builder.animPickNode': '在圖中點選節點，即可為它設定動畫',
   'training.builder.animModify': '效果',
@@ -323,14 +313,11 @@ export default {
   'training.builder.diagramNone': '不選圖示',
   'training.builder.pullUsers': '拉全體教師到此頁',
   'training.builder.mandatory': '強制',
-  'training.builder.mandatoryHint':
-    '未完成的用戶必須先走完這一課。完成後記在賬號上，再次進入不再出現。每一課單獨記錄。',
-  'training.builder.mandatoryConfirm':
-    '保存後立即生效。所有還沒完成這一課的登錄用戶都會被帶去走完，完成後不再出現。',
+  'training.builder.mandatoryHint': '未完成的用戶必須先走完這一課。完成後記在賬號上，再次進入不再出現。每一課單獨記錄。',
+  'training.builder.mandatoryConfirm': '保存後立即生效。所有還沒完成這一課的登錄用戶都會被帶去走完，完成後不再出現。',
   'training.builder.alwaysPlay': '演示',
   'training.builder.alwaysPlayHint': '每次進入都會再走一遍，完成後也不會停。刷新頁面可以再試。',
-  'training.builder.alwaysPlayConfirm':
-    '保存後立即生效。所有登錄用戶每次進入都會再走這一課，完成後也不會停。關掉之後，已經完成的人不再出現。',
+  'training.builder.alwaysPlayConfirm': '保存後立即生效。所有登錄用戶每次進入都會再走這一課，完成後也不會停。關掉之後，已經完成的人不再出現。',
   'training.builder.vodLibrary': '在線視頻庫',
   'training.builder.vodFolder': '文件夾',
   'training.builder.vodVideo': '視頻',
@@ -548,8 +535,7 @@ export default {
   'training.resume': '繼續',
   'training.end': '結束',
   'training.takeover': '接管',
-  'training.takeoverHint':
-    '该校已有进行中的培训（主持人：{name}）。一所学校同时只能开一场，因为会拉取全部在线教师。可点「接管」，或等这场结束后再开始。',
+  'training.takeoverHint': '该校已有进行中的培训（主持人：{name}）。一所学校同时只能开一场，因为会拉取全部在线教师。可点「接管」，或等这场结束后再开始。',
   'training.hostedElsewhere': '你已在另一所學校主持場次，請先結束。',
   'training.diagramTypes': '圖示類型',
   'training.topicOptions': '題目選項',

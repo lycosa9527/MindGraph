@@ -536,6 +536,7 @@ async function continueSavedSeminar(): Promise<void> {
       session_id?: string
       expires_at?: string | null
     }
+    applyThinkingCoinMutation(extractThinkingCoinsFooter(data as Record<string, unknown>))
     if (!data.code) {
       notify.errorKey('mindmate.collabStartFailed')
       return
