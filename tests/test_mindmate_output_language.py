@@ -66,22 +66,13 @@ def test_apply_overwrites_spoofed_keys_and_drops_them_without_a_user() -> None:
 
 
 @pytest.mark.asyncio
-async def test_mindbot_sends_linked_user_language(monkeypatch: pytest.MonkeyPatch) -> None:
-    """A bound DingTalk user sends that account's output language."""
+async def test_mindbot_always_sends_simplified_chinese(monkeypatch: pytest.MonkeyPatch) -> None:
+    """MindBot serves mainland DingTalk schools, so a spoofed name is replaced with Simplified Chinese."""
 
     async def _org(_organization_id: int) -> None:
         return None
 
-    async def _user(_user_id: int) -> SimpleNamespace:
-        return SimpleNamespace(
-            ui_language="zh",
-            prompt_language="zh",
-            match_prompt_to_ui=True,
-            allows_simplified_chinese=False,
-        )
-
     monkeypatch.setattr("services.dify.org_dify_inputs._organization_for_persona", _org)
-    monkeypatch.setattr("services.dify.output_language_inputs._user_for_output_language", _user)
 
     cfg = as_type(
         SimpleNamespace(
@@ -91,7 +82,7 @@ async def test_mindbot_sends_linked_user_language(monkeypatch: pytest.MonkeyPatc
             dify_api_base_url="https://stored.example/v1",
             dify_api_key="stored-key",
             dify_timeout_seconds=300,
-            dify_inputs_json=None,
+            dify_inputs_json='{"mg_output_language_name": "English"}',
         ),
         OrganizationMindbotConfig,
     )
@@ -99,8 +90,5 @@ async def test_mindbot_sends_linked_user_language(monkeypatch: pytest.MonkeyPatc
         cfg,
         dify_user_id="mindbot_5_staff",
         dify_conversation_id=None,
-        linked_user_id=9,
     )
-    assert "mg_output_language" not in inputs
-    assert inputs["mg_output_language_name"] == "Traditional Chinese"
-    clear_simplified_chinese_policy()
+    assert inputs["mg_output_language_name"] == "Simplified Chinese"

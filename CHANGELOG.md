@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.258] - 2026-12-11
+
+> **MindBot always asks MindMate for Simplified Chinese.**
+
+### Changed
+
+- **MindBot output language** — Every DingTalk turn sends `mg_output_language_name` = `Simplified Chinese`, whether or not the sender has a linked MindGraph account. Before, an unlinked sender sent no language and the reply followed the question. A `mg_output_language_name` in the bot's extra inputs JSON is overwritten.
+
 ## [5.180.257] - 2026-12-11
 
 > **MindMate sends one language variable, and diagrams it draws from chat follow the account's language.**

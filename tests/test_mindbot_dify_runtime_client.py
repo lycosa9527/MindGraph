@@ -146,7 +146,7 @@ async def test_chat_inputs_send_three_start_variables(monkeypatch: pytest.Monkey
     assert inputs["mg_agent_alias"] == "小思"
     assert inputs["mg_school_name"] == "北京市八一学校附属玉泉中学"
     assert "mg_school_blurb" not in inputs
-    assert "mg_output_language_name" not in inputs
+    assert inputs["mg_output_language_name"] == "Simplified Chinese"
 
 
 @pytest.mark.asyncio
@@ -166,4 +166,4 @@ async def test_chat_inputs_ignore_invalid_json(monkeypatch: pytest.MonkeyPatch) 
     assert inputs["mg_agent_alias"] == "MindMate"
     assert inputs["mg_school_name"] == ""
     assert "mg_conversation_id" not in inputs
-    assert "mg_output_language_name" not in inputs
+    assert inputs["mg_output_language_name"] == "Simplified Chinese"
