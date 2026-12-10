@@ -10,20 +10,19 @@ from services.auth.thinking_coin import alipay_topup as topup
 from services.markets.alipay_common import markets_return_url
 
 
-def test_test_rate_is_one_yuan_to_one_hundred_coins() -> None:
-    """1 yuan credits 100 coins; the order amount is 100 fen."""
-    assert topup.COINS_PER_YUAN == 100
-    assert topup.coins_for_yuan(1) == 100
-    assert topup.amount_minor_for_yuan(1) == 100
+def test_pack_price_is_nine_yuan_ninety_for_two_hundred_coins() -> None:
+    """The only new quote is 9.9 yuan for 200 coins."""
+    assert topup.PACK_PRICE_MINOR == 990
+    assert topup.PACK_COINS == 200
+    assert topup.coins_for_amount_minor(990) == 200
+
+
+def test_legacy_whole_yuan_orders_keep_their_rate() -> None:
+    """Orders already sent at the old test rate are not repriced."""
     assert topup.coins_for_amount_minor(100) == 100
-    assert topup.coins_for_yuan(5) == 500
     assert topup.coins_for_amount_minor(500) == 500
-
-
-def test_yuan_outside_test_range_is_rejected() -> None:
-    """The test checkout only accepts 1–100 yuan."""
     with pytest.raises(ValueError):
-        topup.coins_for_yuan(0)
+        topup.coins_for_amount_minor(0)
     with pytest.raises(ValueError):
         topup.coins_for_amount_minor(10100)
 

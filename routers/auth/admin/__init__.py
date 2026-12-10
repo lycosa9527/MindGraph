@@ -38,6 +38,8 @@ from . import (
     stats_trends,
     teacher_usage,
     teaching_design_template,
+    thinking_coin_insight,
+    thinking_coin_ops,
     thinking_coins,
     user_dropdown,
     user_activity,
@@ -70,6 +72,8 @@ admin_router.include_router(errors.router)
 admin_router.include_router(api_keys.router)
 admin_router.include_router(teacher_usage.router)
 admin_router.include_router(thinking_coins.router)
+admin_router.include_router(thinking_coin_insight.router)
+admin_router.include_router(thinking_coin_ops.router)
 admin_router.include_router(teaching_design_template.router)
 admin_router.include_router(user_dropdown.router)
 admin_router.include_router(user_activity.router)

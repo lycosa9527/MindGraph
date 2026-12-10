@@ -19,6 +19,7 @@ from config.database import get_async_db
 from models.domain.auth import User
 from models.domain.messages import Language, Messages
 from models.requests.requests_auth import RegisterOverseasRequest
+from routers.auth.referral_credit import credit_referrer_after_signup
 from services.auth.geo_cn_mainland_cookie import json_forbidden_cn_geo
 from services.auth.geoip_country import overseas_email_registration_allowed
 from services.auth.vpn_geo_enforcement import record_vpn_login_geo
@@ -146,6 +147,7 @@ async def register_overseas(
 
     db.add(new_user)
     retry_count = await commit_user_with_retry(db, new_user, max_retries=5, lang=lang)
+    await credit_referrer_after_signup(db, request.referrer_user_id, int(new_user.id))
 
     session_manager = get_session_manager()
     token = create_access_token(new_user)

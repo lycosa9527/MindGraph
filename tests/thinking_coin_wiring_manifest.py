@@ -10,6 +10,7 @@ from utils.auth.thinking_coin_config import (
     EVENT_DIAGRAM_SAVE,
     EVENT_DIAGRAM_SNAPSHOT,
     EVENT_DIAGRAM_TRANSLATE,
+    EVENT_DRAG_PRACTICE,
     EVENT_LEARNING_SHEET,
     EVENT_MINDMATE_SHARE,
     EVENT_WORKSHOP_JOIN,
@@ -24,6 +25,7 @@ from utils.auth.thinking_coin_config import (
     SLUG_DAILY_DIAGRAM_SAVE,
     SLUG_DAILY_DIAGRAM_SNAPSHOT,
     SLUG_DAILY_DIAGRAM_TRANSLATE,
+    SLUG_DAILY_DRAG_PRACTICE,
     SLUG_DAILY_LEARNING_SHEET,
     SLUG_DAILY_LEARNING_SHEET_AI,
     SLUG_DAILY_MINDMATE,
@@ -62,6 +64,7 @@ ALL_SEEDED_SLUGS: Final[frozenset[str]] = frozenset(
         SLUG_DAILY_DIAGRAM_TRANSLATE,
         SLUG_DAILY_DIAGRAM_SNAPSHOT,
         SLUG_DAILY_WORKSHOP_JOIN,
+        SLUG_DAILY_DRAG_PRACTICE,
         SLUG_DAILY_LEARNING_SHEET_AI,
     }
 )
@@ -164,6 +167,14 @@ TASK_WIRING: Final[tuple[TaskWiring, ...]] = (
         frontend_markers=("MindGraphCollabPanel.vue", "MindmateSeminarPanel.vue"),
     ),
     TaskWiring(
+        slug=SLUG_DAILY_DRAG_PRACTICE,
+        handler_key=HANDLER_CLIENT_EVENT,
+        credits_on_complete=True,
+        event_key=EVENT_DRAG_PRACTICE,
+        backend_markers=("EVENT_DRAG_PRACTICE",),
+        frontend_markers=("claimThinkingCoinEvent('drag_practice')", "useDragPractice.ts"),
+    ),
+    TaskWiring(
         slug=SLUG_DAILY_LEARNING_SHEET_AI,
         handler_key=HANDLER_USAGE_DAILY,
         credits_on_complete=True,
@@ -181,14 +192,14 @@ TASK_WIRING: Final[tuple[TaskWiring, ...]] = (
         credits_on_complete=False,
         backend_markers=("SLUG_PUBLISH_CASE", "coming_soon"),
         frontend_markers=("publish_case",),
-        note="Navigate-only; moderation credit path not implemented",
+        note="Click opens the case square; coins are credited when the case is approved",
     ),
     TaskWiring(
         slug=SLUG_REFERRAL,
         handler_key=HANDLER_REFERRAL,
-        credits_on_complete=False,
-        backend_markers=(SLUG_REFERRAL,),
-        note="Seeded inactive until invite attribution exists",
+        credits_on_complete=True,
+        backend_markers=("try_referral_earn", SLUG_REFERRAL),
+        frontend_markers=("thinkingCoinReferrer.ts", "copy_referral_link"),
     ),
 )
 

@@ -5,6 +5,33 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.259] - 2026-12-11
+
+> **Thinking-coin gift cards ship in batches, and the upgrade page sells the plans an admin publishes.**
+
+### Added
+
+- **Gift coupons** — Admins issue thinking-coin codes in batches, with a card name, face value, expiry, and creator. The list is one row per batch, with unused and redeemed counts and a status of unused, redeeming, redeemed, or void.
+- **Copy for customers** — A batch action copies a thank-you note that includes the unused codes, or copies the codes alone.
+- **Redeem preview** — A member enters a code, sees the 迈特教研 gift card, then confirms. The coins land in lasting balance.
+- **Admin hub** — Thinking coins in the management panel cover a dashboard, trial users, orders, coupons, and the plan catalog.
+- **Plan catalog** — Published personal plans stay editable from admin and drive the upgrade page. The built-in pack is 9.9 yuan for 200 coins until an admin changes it.
+- **Referral and drag practice** — A completed registration can credit the inviter. Starting a drag practice can credit the daily drag-practice task. Migrations `0187`, `0188`, and `0189`.
+
+### Changed
+
+- **Personal checkout** — The upgrade page opens Alipay for a published plan. The earlier test field (1 yuan = 100 coins, presets 1 / 5 / 10) is no longer the form people fill in. An order already sent at that test rate still credits 100 coins per yuan.
+
+### Fixed
+
+- **Coupon lookup** — Redeem and preview load the coupon through a system session, so a buyer's row policy no longer hides every code.
+
+### Tests
+
+- [`tests/test_thinking_coin_coupon_redeem.py`](tests/test_thinking_coin_coupon_redeem.py) covers preview, redeem, used, and expired codes.
+- [`tests/test_thinking_coin_insight.py`](tests/test_thinking_coin_insight.py), [`tests/test_thinking_coin_plan_catalog.py`](tests/test_thinking_coin_plan_catalog.py), and [`tests/test_thinking_coin_referral_earn.py`](tests/test_thinking_coin_referral_earn.py) cover the admin insight, plan catalog, and referral earn paths.
+- [`tests/test_thinking_coin_alipay_topup.py`](tests/test_thinking_coin_alipay_topup.py) covers the pack price and the older whole-yuan orders.
+
 ## [5.180.258] - 2026-12-11
 
 > **MindBot always asks MindMate for Simplified Chinese.**

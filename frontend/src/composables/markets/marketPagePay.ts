@@ -8,10 +8,15 @@ export const MARKET_PAY_NEED_LOGIN = 'MARKET_PAY_NEED_LOGIN'
 export interface MarketOrderSnapshot {
   id: number
   listing_id: number
+  listing_slug?: string | null
+  listing_title?: string | null
+  listing_kind?: string | null
   out_trade_no: string
   status: string
   amount_minor: number
   currency: string
+  payment_method?: string | null
+  paid_at?: string | null
   alipay_state?: string | null
 }
 

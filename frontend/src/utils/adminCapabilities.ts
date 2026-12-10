@@ -250,6 +250,7 @@ export function tabRequiresCapabilities(tabKey: string): AdminCapability[] {
     billing: ['tab.billing.view'],
     settings: ['tab.settings.view'],
     showcase: ['tab.showcase.view'],
+    thinking_coins: ['tab.settings.thinking_coins'],
     vod: ['tab.vod.view'],
     learning_space: ['tab.learning_space.view'],
   }

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Any, Optional
+from typing import Any, NoReturn, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from pydantic import BaseModel, Field, field_validator, model_validator
@@ -11,11 +11,27 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from config.database import get_async_db
 from models.domain.auth import User
+from models.domain.markets import MarketListing, MarketOrder
+from repositories.markets_repo import MarketOrderRepository
 from routers.api.helpers import check_endpoint_rate_limit, get_rate_limit_identifier
 from routers.auth.dependencies import get_current_user_optional
 from routers.features.markets.helpers import require_markets_enabled
-from services.auth.thinking_coin.alipay_topup import coins_for_yuan, create_topup_order
+from services.auth.thinking_coin.alipay_topup import coins_from_listing, create_topup_order
+from services.auth.thinking_coin.plan_catalog import PlanUnavailableError, load_published_plans
 from services.auth.thinking_coin.checkin_service import ensure_wallet_bootstrap
+from services.auth.thinking_coin.coupon_redeem import (
+    CouponRedeemError,
+    preview_coupon,
+    redeem_coupon,
+)
+from services.auth.thinking_coin.eligibility import user_eligible_for_thinking_coins
+from services.auth.thinking_coin.event_hub import mutation_to_footer, track_checkin, track_client_event
+from services.auth.thinking_coin.ledger_enrichment import collect_earn_task_ids, load_earn_tasks_by_ids
+from services.auth.thinking_coin.ledger_queries import fetch_ledger_page
+from services.auth.thinking_coin.school_consult_notify import (
+    map_notify_result_to_http_status,
+    send_school_consult_notification,
+)
 from services.auth.thinking_coin.school_consult_validation import (
     NAME_MAX_LEN,
     NOTE_MAX_LEN,
@@ -28,20 +44,14 @@ from services.auth.thinking_coin.school_consult_validation import (
     validate_consult_phone,
     validate_consult_topics,
 )
-from services.auth.thinking_coin.school_consult_notify import (
-    map_notify_result_to_http_status,
-    send_school_consult_notification,
-)
-from services.auth.thinking_coin.event_hub import mutation_to_footer, track_checkin, track_client_event
-from services.auth.thinking_coin.eligibility import user_eligible_for_thinking_coins
-from services.auth.thinking_coin.ledger_enrichment import collect_earn_task_ids, load_earn_tasks_by_ids
-from services.auth.thinking_coin.ledger_queries import fetch_ledger_page
 from services.auth.thinking_coin.wallet_payload import build_wallet_payload
+from services.auth.thinking_coin.wallet_service import get_balance
 from services.markets.alipay_settings import load_alipay_config
 from services.redis.cache.redis_org_cache import org_cache
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 from utils.auth import get_current_user
 from utils.auth.thinking_coin_config import feature_thinking_coins_enabled
+from utils.db.rls_context import RlsContext, apply_rls_context_async
 from utils.db.rls_request import bind_system_bootstrap_rls_dependency
 
 logger = logging.getLogger(__name__)
@@ -268,9 +278,9 @@ class SchoolConsultationResponse(BaseModel):
 
 
 class AlipayTopupBody(BaseModel):
-    """Whole-yuan amount for the test thinking-coin checkout."""
+    """Which published plan to buy. Defaults to the coin pack."""
 
-    yuan: int = Field(ge=1, le=100)
+    plan_key: str = Field(default="pack", min_length=1, max_length=32)
 
 
 class AlipayTopupResponse(BaseModel):
@@ -279,6 +289,95 @@ class AlipayTopupResponse(BaseModel):
     order_id: int
     amount_minor: int
     coins: int
+
+
+class PublishedPlanOut(BaseModel):
+    """One plan on the upgrade page."""
+
+    key: str
+    name: str
+    note: str
+    price_yuan: float
+    coins: int
+    listed: bool
+    purchasable: bool
+
+
+class PublishedPlansResponse(BaseModel):
+    """Plans last published from the admin console."""
+
+    plans: list[PublishedPlanOut]
+
+
+class CouponRedeemBody(BaseModel):
+    """One-time coupon code submission."""
+
+    code: str = Field(min_length=4, max_length=64)
+
+
+class CouponRedeemResponse(BaseModel):
+    """Coins credited from a redeemed coupon."""
+
+    coins: int
+    balance: int
+
+
+class CouponPreviewResponse(BaseModel):
+    """Gift-card details for a redeemable code (not yet spent)."""
+
+    code: str
+    coins: int
+    note: Optional[str] = None
+    expires_at: Optional[str] = None
+
+
+class PersonalOrderOut(BaseModel):
+    """One personal payment record for the thinking-coins upgrade page."""
+
+    id: int
+    listing_id: int
+    listing_slug: Optional[str] = None
+    listing_title: Optional[str] = None
+    listing_kind: Optional[str] = None
+    out_trade_no: str
+    status: str
+    amount_minor: int
+    currency: str
+    subscription_id: Optional[int] = None
+    payment_method: Optional[str] = None
+    created_at: str
+    paid_at: Optional[str] = None
+
+
+def _personal_order_out(order: MarketOrder) -> PersonalOrderOut:
+    """Map a market order row for the personal orders modal."""
+    listing = order.listing
+    payment_method: str | None = None
+    if order.alipay_trade_no or order.payment is not None or order.status == "pending":
+        payment_method = "alipay"
+    return PersonalOrderOut(
+        id=order.id,
+        listing_id=order.listing_id,
+        listing_slug=listing.slug if listing is not None else None,
+        listing_title=listing.title if listing is not None else None,
+        listing_kind=listing.listing_kind if listing is not None else None,
+        out_trade_no=order.out_trade_no,
+        status=order.status,
+        amount_minor=order.amount_minor,
+        currency=order.currency,
+        subscription_id=order.subscription_id,
+        payment_method=payment_method,
+        created_at=order.created_at.isoformat() if order.created_at else "",
+        paid_at=order.paid_at.isoformat() if order.paid_at else None,
+    )
+
+
+_COUPON_ERROR_STATUS: dict[str, tuple[int, str]] = {
+    "invalid": (status.HTTP_400_BAD_REQUEST, "Invalid coupon code"),
+    "used": (status.HTTP_409_CONFLICT, "Coupon already used"),
+    "expired": (status.HTTP_410_GONE, "Coupon expired"),
+    "void": (status.HTTP_410_GONE, "Coupon is void"),
+}
 
 
 @router.post("/school-consultation", response_model=SchoolConsultationResponse)
@@ -323,10 +422,23 @@ async def post_school_consultation(
     return SchoolConsultationResponse(ok=True)
 
 
+@router.get("/plans", response_model=PublishedPlansResponse)
+async def get_published_plans(
+    _catalog_rls: None = Depends(bind_system_bootstrap_rls_dependency),
+    db: AsyncSession = Depends(get_async_db),
+    _current_user: User = Depends(get_current_user),
+) -> PublishedPlansResponse:
+    """Plans the upgrade page and checkout are allowed to sell."""
+    if not feature_thinking_coins_enabled():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Not found")
+    plans = await load_published_plans(db)
+    return PublishedPlansResponse(plans=[PublishedPlanOut(**plan.public_dict()) for plan in plans])
+
+
 @router.post("/alipay-topup", response_model=AlipayTopupResponse)
 async def post_alipay_topup(
-    body: AlipayTopupBody,
     request: Request,
+    body: Optional[AlipayTopupBody] = None,
     _catalog_rls: None = Depends(bind_system_bootstrap_rls_dependency),
     db: AsyncSession = Depends(get_async_db),
     current_user: User = Depends(get_current_user),
@@ -354,9 +466,120 @@ async def post_alipay_topup(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Alipay is not configured",
         )
-    order = await create_topup_order(db, user_id=int(current_user.id), yuan=body.yuan)
+    plan_key = body.plan_key if body is not None else "pack"
+    try:
+        order = await create_topup_order(db, user_id=int(current_user.id), plan_key=plan_key)
+    except PlanUnavailableError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Plan is not available") from exc
+    listing = await db.get(MarketListing, order.listing_id)
+    coins = coins_from_listing(listing)
     return AlipayTopupResponse(
         order_id=order.id,
         amount_minor=order.amount_minor,
-        coins=coins_for_yuan(body.yuan),
+        coins=coins if coins is not None else 0,
     )
+
+
+@router.get("/orders", response_model=list[PersonalOrderOut])
+async def list_personal_orders(
+    _catalog_rls: None = Depends(bind_system_bootstrap_rls_dependency),
+    db: AsyncSession = Depends(get_async_db),
+    current_user: User = Depends(get_current_user),
+    limit: int = Query(50, ge=1, le=100),
+) -> list[PersonalOrderOut]:
+    """List the caller's payment records without requiring FEATURE_MARKETS.
+
+    Listing titles live on ``market_listings``, which buyers cannot read under
+    row-level security. System mode loads those titles; the query still filters
+    to the signed-in user.
+    """
+    if not feature_thinking_coins_enabled():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Not found")
+    org = await _load_org(current_user)
+    if not user_eligible_for_thinking_coins(current_user, org):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Thinking coins are not available for this account",
+        )
+    # The request session is pinned to the buyer. Listing rows are admin-only,
+    # so re-bind this transaction before the join or titles come back empty.
+    await apply_rls_context_async(db, RlsContext.system_bootstrap())
+    rows = await MarketOrderRepository(db).list_for_user(int(current_user.id), limit=limit)
+    return [_personal_order_out(row) for row in rows]
+
+
+async def _require_coupon_redeemer(
+    request: Request,
+    current_user: User,
+    *,
+    rate_key: str,
+) -> None:
+    if not feature_thinking_coins_enabled():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Not found")
+    org = await _load_org(current_user)
+    if not user_eligible_for_thinking_coins(current_user, org):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Thinking coins are not available for this account",
+        )
+    identifier = get_rate_limit_identifier(current_user, request)
+    await check_endpoint_rate_limit(
+        rate_key,
+        identifier,
+        max_requests=30,
+        window_seconds=3600,
+    )
+
+
+def _raise_coupon_http(exc: CouponRedeemError) -> NoReturn:
+    http_status, detail = _COUPON_ERROR_STATUS.get(
+        exc.code,
+        (status.HTTP_400_BAD_REQUEST, "Invalid coupon code"),
+    )
+    raise HTTPException(status_code=http_status, detail=detail) from None
+
+
+@router.post("/redeem/preview", response_model=CouponPreviewResponse)
+async def post_preview_coupon(
+    body: CouponRedeemBody,
+    request: Request,
+    current_user: User = Depends(get_current_user),
+) -> CouponPreviewResponse:
+    """Look up a redeemable code so the client can show the gift card before spending it."""
+    await _require_coupon_redeemer(
+        request,
+        current_user,
+        rate_key="thinking_coin_coupon_preview",
+    )
+    try:
+        coupon = await preview_coupon(code=body.code)
+    except CouponRedeemError as exc:
+        _raise_coupon_http(exc)
+    return CouponPreviewResponse(
+        code=coupon.code,
+        coins=int(coupon.coins),
+        note=coupon.note,
+        expires_at=coupon.expires_at.isoformat() if coupon.expires_at is not None else None,
+    )
+
+
+@router.post("/redeem", response_model=CouponRedeemResponse)
+async def post_redeem_coupon(
+    body: CouponRedeemBody,
+    request: Request,
+    _catalog_rls: None = Depends(bind_system_bootstrap_rls_dependency),
+    db: AsyncSession = Depends(get_async_db),
+    current_user: User = Depends(get_current_user),
+) -> CouponRedeemResponse:
+    """Redeem a one-time coupon into the caller's persistent thinking-coin balance."""
+    await _require_coupon_redeemer(
+        request,
+        current_user,
+        rate_key="thinking_coin_coupon_redeem",
+    )
+    try:
+        coins = await redeem_coupon(user_id=int(current_user.id), code=body.code)
+    except CouponRedeemError as exc:
+        _raise_coupon_http(exc)
+    balance = await get_balance(db, int(current_user.id))
+    return CouponRedeemResponse(coins=coins, balance=balance)

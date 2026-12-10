@@ -153,7 +153,7 @@ function enterPlaySession(): boolean {
   eventBus.emit('training:drag_practice_ready', {
     blanks: blankIds.map((nodeId) => ({ node_id: nodeId, answer: answers[nodeId] || '' })),
   })
-  void claimThinkingCoinEvent('learning_sheet_enable')
+  void claimThinkingCoinEvent('drag_practice')
   return true
 }
 

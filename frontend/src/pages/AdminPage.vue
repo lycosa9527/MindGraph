@@ -48,6 +48,9 @@ const AdminFeatureDevTab = defineAsyncComponent(
 const AdminSystemSettingsTab = defineAsyncComponent(
   () => import('@/components/admin/AdminSystemSettingsTab.vue')
 )
+const AdminThinkingCoinManageTab = defineAsyncComponent(
+  () => import('@/components/admin/AdminThinkingCoinManageTab.vue')
+)
 
 const route = useRoute()
 const { can, canEditTab, isTabReadOnly, loadCapabilities, isReadOnly, canViewSettingsSubtab } =
@@ -251,6 +254,7 @@ onMounted(async () => {
         <AdminInviteUsersTab v-else-if="activeTab === 'invites'" />
         <AdminMarketsTab v-else-if="activeTab === 'billing'" />
         <AdminShowcaseTab v-else-if="activeTab === 'showcase'" />
+        <AdminThinkingCoinManageTab v-else-if="activeTab === 'thinking_coins'" />
         <AdminVodTab v-else-if="activeTab === 'vod'" />
         <AdminLearningSpaceTab v-else-if="activeTab === 'learning_space'" />
         <AdminFeatureDevTab v-else-if="activeTab === 'feature_dev'" />

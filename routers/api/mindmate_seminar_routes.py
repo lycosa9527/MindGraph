@@ -190,7 +190,15 @@ async def start_collab_room(
     )
     if not payload:
         raise HTTPException(status_code=400, detail=error or "Failed to start room")
-    return {"success": True, **payload}
+    thinking_footer = None
+    async with actor_rls_session(current_user) as db:
+        org = await load_user_org(current_user)
+        start_mutation = await track_client_event(db, current_user, org, EVENT_WORKSHOP_JOIN)
+        thinking_footer = mutation_to_footer(start_mutation)
+    response = {"success": True, **payload}
+    if thinking_footer.get("eligible"):
+        response["thinking_coins"] = thinking_footer
+    return response
 
 
 @router.patch("/title")
@@ -295,7 +303,15 @@ async def reopen_collab_room(
         if error in {"not_found", "not_saved"}:
             raise HTTPException(status_code=404, detail="Saved seminar not found")
         raise HTTPException(status_code=400, detail=error or "Failed to start room")
-    return {"success": True, **payload}
+    thinking_footer = None
+    async with actor_rls_session(current_user) as db:
+        org = await load_user_org(current_user)
+        start_mutation = await track_client_event(db, current_user, org, EVENT_WORKSHOP_JOIN)
+        thinking_footer = mutation_to_footer(start_mutation)
+    response = {"success": True, **payload}
+    if thinking_footer.get("eligible"):
+        response["thinking_coins"] = thinking_footer
+    return response
 
 
 @router.post("/join")

@@ -22,6 +22,7 @@ from models.domain.user_api_token import UserAPIToken
 from models.domain.token_usage import TokenUsage
 from models.domain.thinking_coin import (
     ThinkingCoinCheckin,
+    ThinkingCoinCoupon,
     ThinkingCoinDailyActivity,
     ThinkingCoinEarnTask,
     ThinkingCoinLedger,
@@ -151,6 +152,7 @@ __all__ = [
     "UpdateNotificationDismissed",
     "TokenUsage",
     "ThinkingCoinCheckin",
+    "ThinkingCoinCoupon",
     "ThinkingCoinDailyActivity",
     "ThinkingCoinEarnTask",
     "ThinkingCoinLedger",

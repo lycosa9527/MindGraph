@@ -1,12 +1,11 @@
 <script setup lang="ts">
 /**
- * School consult vs personal thinking-coin purchase on the upgrade page.
+ * Personal pricing cards and school consultation on the upgrade page.
  */
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
-import AdminSwissSegmented from '@/components/admin/swiss/AdminSwissSegmented.vue'
-import ThinkingCoinsPersonalPurchasePanel from '@/components/auth/ThinkingCoinsPersonalPurchasePanel.vue'
+import ThinkingCoinsPersonalPlans from '@/components/auth/ThinkingCoinsPersonalPlans.vue'
 import ThinkingCoinsSchoolSubscriptionPanel from '@/components/auth/ThinkingCoinsSchoolSubscriptionPanel.vue'
 import { useLanguage } from '@/composables'
 
@@ -21,25 +20,11 @@ const route = useRoute()
 
 function tabFromQuery(tab: unknown): SubscriptionPlanTab {
   const value = Array.isArray(tab) ? tab[0] : tab
-  return value === 'personal' ? 'personal' : 'school'
+  return value === 'school' ? 'school' : 'personal'
 }
 
 const subscriptionTab = ref<SubscriptionPlanTab>(tabFromQuery(route.query.tab))
 const rootRef = ref<HTMLElement | null>(null)
-
-const subscriptionTabOptions = computed(() => [
-  {
-    label: t('thinkingCoins.schoolTab'),
-    labelKey: 'thinkingCoins.schoolTab',
-    value: 'school' as const,
-  },
-  {
-    label: t('thinkingCoins.personalTab'),
-    labelKey: 'thinkingCoins.personalTab',
-    value: 'personal' as const,
-    badgeKey: 'thinkingCoins.personal.testBadge',
-  },
-])
 
 watch(
   () => route.query.tab,
@@ -66,58 +51,92 @@ defineExpose({ focusSchoolTab })
 <template>
   <section
     ref="rootRef"
-    class="tc-upgrade-card"
+    class="tc-plan-section"
   >
-    <div class="tc-subscription-header flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-      <h2 class="text-base font-semibold text-stone-900 sm:text-lg">
-        <I18nText k="thinkingCoins.subscriptionRef" />
-      </h2>
-
-      <AdminSwissSegmented
-        v-model="subscriptionTab"
-        class="tc-subscription-seg shrink-0"
-        equal
-        fit
-        :options="subscriptionTabOptions"
-        :aria-label="t('thinkingCoins.subscriptionRef')"
-      />
+    <div
+      class="tc-plan-switch"
+      role="tablist"
+      :aria-label="t('thinkingCoins.subscriptionRef')"
+    >
+      <button
+        type="button"
+        role="tab"
+        :aria-selected="subscriptionTab === 'personal'"
+        :class="{ 'is-on': subscriptionTab === 'personal' }"
+        @click="subscriptionTab = 'personal'"
+      >
+        <I18nText k="thinkingCoins.personalTab" />
+      </button>
+      <button
+        type="button"
+        role="tab"
+        :aria-selected="subscriptionTab === 'school'"
+        :class="{ 'is-on': subscriptionTab === 'school' }"
+        @click="subscriptionTab = 'school'"
+      >
+        <I18nText k="thinkingCoins.schoolTab" />
+      </button>
     </div>
 
-    <ThinkingCoinsPersonalPurchasePanel
+    <ThinkingCoinsPersonalPlans
       v-if="subscriptionTab === 'personal'"
-      class="mt-5"
       @credited="emit('credited')"
     />
-    <ThinkingCoinsSchoolSubscriptionPanel
+    <div
       v-else
-      class="mt-5"
-    />
+      class="tc-school-card"
+    >
+      <ThinkingCoinsSchoolSubscriptionPanel />
+    </div>
   </section>
 </template>
 
 <style scoped>
-.tc-upgrade-card {
-  border-radius: 1.25rem;
-  background: #ffffff;
-  padding: 1rem 1.25rem 1.25rem;
-  box-shadow:
-    0 1px 2px rgba(28, 25, 23, 0.04),
-    0 8px 24px rgba(28, 25, 23, 0.06);
+.tc-plan-switch {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto 1.25rem;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: #f3f1f4;
+}
+
+.tc-plan-switch button {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0.4rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #78716c;
+  cursor: pointer;
+}
+
+.tc-plan-switch button.is-on {
+  background: #fff;
+  color: #1c1917;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(28, 25, 23, 0.12);
+}
+
+.tc-plan-switch button:focus-visible {
+  outline: 2px solid #d6d3d1;
+  outline-offset: 2px;
+}
+
+.tc-school-card {
+  border-radius: 1.35rem;
+  background:
+    radial-gradient(ellipse 78% 68% at 0% 0%, #d7ebf8 0%, transparent 58%),
+    radial-gradient(ellipse 55% 48% at 100% 0%, #e6e9fb 0%, transparent 52%),
+    linear-gradient(180deg, #eef6fb 0%, #f7fbfe 46%, #ffffff 100%);
+  padding: 1.25rem;
+  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.06);
 }
 
 @media (min-width: 640px) {
-  .tc-upgrade-card {
-    padding: 1.125rem 1.5rem 1.5rem;
+  .tc-school-card {
+    padding: 1.5rem;
   }
-}
-
-.tc-subscription-seg {
-  border-radius: 0.5rem;
-}
-
-.tc-subscription-seg :deep(.admin-swiss-segment) {
-  min-height: 1.75rem;
-  padding: 0.3125rem 0.625rem;
-  font-size: 0.75rem;
 }
 </style>

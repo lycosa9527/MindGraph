@@ -1,4 +1,4 @@
-"""Alipay top-up of thinking coins at the test rate (1 yuan = 100 coins).
+"""Alipay checkout for a published thinking-coin plan.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
@@ -18,6 +18,12 @@ from sqlalchemy.orm import object_session
 
 from models.domain.markets import MarketListing, MarketOrder
 from models.domain.thinking_coin import ThinkingCoinLedger
+from services.auth.thinking_coin.plan_catalog import (
+    CoinPlan,
+    PlanUnavailableError,
+    listing_slug_for,
+    load_published_plans,
+)
 from services.auth.thinking_coin.wallet_service import credit_wallet
 from utils.auth.thinking_coin_config import LEDGER_ALIPAY_PURCHASE
 
@@ -25,35 +31,57 @@ logger = logging.getLogger(__name__)
 
 THINKING_COIN_TOPUP_KIND: Final[str] = "thinking_coin_topup"
 TOPUP_LISTING_SLUG: Final[str] = "thinking-coin-topup"
-COINS_PER_YUAN: Final[int] = 100
-TOPUP_YUAN_MIN: Final[int] = 1
-TOPUP_YUAN_MAX: Final[int] = 100
+PACK_PRICE_MINOR: Final[int] = 990
+PACK_COINS: Final[int] = 200
 TOPUP_RETURN_PATH: Final[str] = "/thinking-coins/upgrade"
 LEDGER_REF_TYPE: Final[str] = "market_order"
-
-
-def coins_for_yuan(yuan: int) -> int:
-    """Coins credited for a whole-yuan test purchase."""
-    if yuan < TOPUP_YUAN_MIN or yuan > TOPUP_YUAN_MAX:
-        raise ValueError("yuan out of range")
-    return yuan * COINS_PER_YUAN
-
-
-def amount_minor_for_yuan(yuan: int) -> int:
-    """Order amount in fen for a whole-yuan test purchase."""
-    if yuan < TOPUP_YUAN_MIN or yuan > TOPUP_YUAN_MAX:
-        raise ValueError("yuan out of range")
-    return yuan * 100
+_LEGACY_COINS_PER_YUAN: Final[int] = 100
+_LEGACY_YUAN_MAX: Final[int] = 100
 
 
 def coins_for_amount_minor(amount_minor: int) -> int:
-    """Coins for a stored order amount. One yuan (100 fen) credits 100 coins."""
+    """Coins for a stored order amount.
+
+    New orders are the pack: 990 fen credits 200 coins. Whole-yuan amounts from
+    the previous test checkout still credit 100 coins per yuan so an order
+    already sent to Alipay is not repriced.
+    """
+    if amount_minor == PACK_PRICE_MINOR:
+        return PACK_COINS
     if amount_minor <= 0 or amount_minor % 100 != 0:
-        raise ValueError("thinking coin topup amount must be a positive whole yuan")
+        raise ValueError("thinking coin topup amount is not the pack price")
     yuan = amount_minor // 100
-    if yuan < TOPUP_YUAN_MIN or yuan > TOPUP_YUAN_MAX:
-        raise ValueError("yuan out of range")
-    return yuan * COINS_PER_YUAN
+    if yuan < 1 or yuan > _LEGACY_YUAN_MAX:
+        raise ValueError("thinking coin topup amount is not the pack price")
+    return yuan * _LEGACY_COINS_PER_YUAN
+
+
+def _coins_for_paid_order(order: MarketOrder) -> int:
+    """Use the listing snapshot when the order still matches that price.
+
+    Orders created at an older amount keep ``coins_for_amount_minor`` so a
+    later catalog edit does not reprice them.
+    """
+    listing = getattr(order, "listing", None)
+    stored = coins_from_listing(listing)
+    amount = int(order.amount_minor)
+    price = getattr(listing, "price_minor", None)
+    if stored is not None and isinstance(price, int) and not isinstance(price, bool) and price == amount:
+        return stored
+    return coins_for_amount_minor(amount)
+
+
+def coins_from_listing(listing: MarketListing | None) -> int | None:
+    """Coins snapshotted on the listing when the order was created."""
+    if listing is None:
+        return None
+    extra = getattr(listing, "extra_json", None)
+    if not isinstance(extra, dict):
+        return None
+    coins = extra.get("coins")
+    if isinstance(coins, bool) or not isinstance(coins, int) or coins <= 0:
+        return None
+    return coins
 
 
 def is_thinking_coin_topup_listing(listing: MarketListing | None) -> bool:
@@ -72,22 +100,35 @@ async def _listing_by_slug(session: AsyncSession, slug: str) -> MarketListing | 
     return (await session.execute(select(MarketListing).where(MarketListing.slug == slug))).scalar_one_or_none()
 
 
-async def ensure_topup_listing(session: AsyncSession) -> MarketListing:
-    """Return the single test SKU used for variable-yuan thinking-coin orders."""
-    existing = await _listing_by_slug(session, TOPUP_LISTING_SLUG)
+def _fill_listing(listing: MarketListing, plan: CoinPlan) -> None:
+    """Copy the published quote onto a listing that already has this price."""
+    listing.title = plan.name[:200]
+    listing.description = f"{plan.price_minor / 100:g} 元 = {plan.coins} 思维币"
+    listing.price_minor = plan.price_minor
+    listing.currency = "CNY"
+    listing.listing_kind = THINKING_COIN_TOPUP_KIND
+    listing.extra_json = {"coins": plan.coins, "plan": plan.key}
+    listing.is_active = True
+
+
+async def ensure_plan_listing(session: AsyncSession, plan: CoinPlan) -> MarketListing:
+    """Return the listing for this price. A different price gets a new slug."""
+    slug = listing_slug_for(plan)
+    existing = await _listing_by_slug(session, slug)
     if existing is not None:
-        if not existing.is_active:
-            existing.is_active = True
+        if existing.listing_kind != THINKING_COIN_TOPUP_KIND or int(existing.price_minor) != plan.price_minor:
+            raise PlanUnavailableError
+        _fill_listing(existing, plan)
         return existing
 
     listing = MarketListing(
-        slug=TOPUP_LISTING_SLUG,
+        slug=slug,
         listing_kind=THINKING_COIN_TOPUP_KIND,
-        title="思维币",
-        description="测试价：1 元 = 100 思维币",
-        price_minor=100,
+        title=plan.name[:200],
+        description=f"{plan.price_minor / 100:g} 元 = {plan.coins} 思维币",
+        price_minor=plan.price_minor,
         currency="CNY",
-        extra_json={"coins_per_yuan": COINS_PER_YUAN},
+        extra_json={"coins": plan.coins, "plan": plan.key},
         is_active=True,
     )
     try:
@@ -96,22 +137,32 @@ async def ensure_topup_listing(session: AsyncSession) -> MarketListing:
             await session.flush()
     except IntegrityError:
         _discard_unpersisted_listing(listing)
-        existing = await _listing_by_slug(session, TOPUP_LISTING_SLUG)
-        if existing is None:
-            raise
+        existing = await _listing_by_slug(session, slug)
+        if existing is None or int(existing.price_minor) != plan.price_minor:
+            raise PlanUnavailableError from None
+        _fill_listing(existing, plan)
         return existing
     return listing
 
 
-async def create_topup_order(session: AsyncSession, *, user_id: int, yuan: int) -> MarketOrder:
-    """Insert a pending Alipay order. Coins are credited only after payment."""
-    listing = await ensure_topup_listing(session)
+async def create_topup_order(
+    session: AsyncSession,
+    *,
+    user_id: int,
+    plan_key: str = "pack",
+) -> MarketOrder:
+    """Insert a pending Alipay order for one published plan. Coins land after payment."""
+    plans = await load_published_plans(session)
+    plan = next((item for item in plans if item.key == plan_key), None)
+    if plan is None or not plan.purchasable:
+        raise PlanUnavailableError
+    listing = await ensure_plan_listing(session, plan)
     order = MarketOrder(
         user_id=user_id,
         listing_id=listing.id,
         out_trade_no=f"MG{user_id}{secrets.token_hex(12)}"[:64],
         status="pending",
-        amount_minor=amount_minor_for_yuan(yuan),
+        amount_minor=plan.price_minor,
         currency="CNY",
     )
     session.add(order)
@@ -135,7 +186,7 @@ async def credit_paid_topup_order(session: AsyncSession, order: MarketOrder) -> 
     if existing is not None:
         return 0
 
-    coins = coins_for_amount_minor(int(order.amount_minor))
+    coins = _coins_for_paid_order(order)
     await credit_wallet(
         session,
         int(order.user_id),
