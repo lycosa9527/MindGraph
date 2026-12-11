@@ -18,9 +18,6 @@ import {
   TOPIC_NODE_WIDTH,
 } from './conceptMapLinkPreviewGeometry'
 
-/** Dashed stroke weight; underline targets use this as the rule thickness. */
-const DROP_PREVIEW_STROKE = 4
-
 interface NodeWithDimensions {
   dimensions?: { width?: number; height?: number }
   measured?: { width?: number; height?: number }
@@ -196,6 +193,20 @@ export function getDropTargetShapeClass(
   return ''
 }
 
+/**
+ * Shape class for the drop preview. Nesting (the dashed box) stays a box on
+ * underline children so it does not collapse into a second insertion line.
+ */
+export function dropPreviewShapeClass(
+  node: MindGraphNode | undefined,
+  targetType: DropTarget['type']
+): string {
+  if (!node) return ''
+  const shape = getDropTargetShapeClass(node)
+  if (shape === 'is-underline' && (targetType === 'child' || targetType === 'topic')) return ''
+  return shape
+}
+
 export function getBranchMoveGhostStyle(state: {
   cursorPos: { x: number; y: number } | null
   ghost: BranchMoveGhostPreview | null
@@ -291,19 +302,6 @@ export function getDropTargetStyle(
   }
 
   const borderRadius = getDropPreviewBorderRadius(node)
-  const shapeClass = getDropTargetShapeClass(node)
-
-  if (shapeClass === 'is-underline') {
-    return {
-      position: 'absolute',
-      left: `${node.position.x}px`,
-      top: `${node.position.y + nodeH - DROP_PREVIEW_STROKE}px`,
-      width: `${nodeW}px`,
-      height: `${DROP_PREVIEW_STROKE}px`,
-      borderRadius: '0px',
-      pointerEvents: 'none',
-    }
-  }
 
   const baseStyle: Record<string, string> = {
     position: 'absolute',

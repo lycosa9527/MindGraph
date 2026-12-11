@@ -3,6 +3,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import {
+  dropPreviewShapeClass,
   getDropPreviewBorderRadius,
   getDropTargetShapeClass,
   getDropTargetStyle,
@@ -144,7 +145,7 @@ describe('mindmap v2 drop preview shapes', () => {
     expect(style.borderRadius).toBe('9999px')
   })
 
-  it('draws an underline target as a rule the width of the node', () => {
+  it('draws nesting onto an underline child as a dashed box, not a second rule', () => {
     const l2 = useDiagramStore().data?.nodes.find((n) => n.text === '子项1.1')
     expect(l2).toBeTruthy()
     const node = {
@@ -153,10 +154,11 @@ describe('mindmap v2 drop preview shapes', () => {
       dimensions: { width: 80, height: 24 },
     }
     const style = getDropTargetStyle(() => [node], { type: 'child', nodeId: node.id ?? '' })
+    expect(dropPreviewShapeClass(node, 'child')).toBe('')
     expect(style.left).toBe('10px')
+    expect(style.top).toBe('20px')
     expect(style.width).toBe('80px')
-    expect(style.height).toBe('4px')
-    expect(style.top).toBe('40px')
-    expect(style.borderRadius).toBe('0px')
+    expect(style.height).toBe('24px')
+    expect(style.backgroundColor).toBe('rgb(37 99 235 / 0.08)')
   })
 })

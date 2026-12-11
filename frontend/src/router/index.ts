@@ -9,6 +9,7 @@ import { useAuthStore } from '@/stores/auth'
 import { useFeatureFlagsStore } from '@/stores/featureFlags'
 import { useUIStore } from '@/stores/ui'
 import { canSeeMobileOrgManagement } from '@/utils/adminCapabilities'
+import { authPageBypassPath, siteRootPath } from '@/utils/authRedirect'
 import { CANVAS_ENTRY_PATH_KEY } from '@/utils/canvasBackNavigation'
 import { certExamLock, isCertExamPath, setCertExamLock } from '@/utils/certificationLock'
 import { clientShellLock } from '@/utils/clientShellLock'
@@ -34,7 +35,7 @@ function pageTitle(segment: string): { titleKey: string } {
 /**
  * Route auth (see `beforeEach`):
  * - `requiresAuth`: guests are sent to `/auth?redirect=…`; expired sessions use the login modal.
- * - `guestOnly`: `/auth` — signed-in users are sent to MindMate landing.
+ * - `guestOnly`: `/auth` — signed-in users are sent to the gallery, the phone hub, or learning space.
  * - Public main-layout: `/mindmate`, `/library`, …
  */
 
@@ -417,16 +418,16 @@ router.beforeEach(async (to, from) => {
     clearWorkshopSessionStorage()
   }
 
-  // Landing `/`: guests → auth; signed-in → mobile hub or MindMate (desktop)
+  // Landing `/`: guests → auth; signed-in → hub on a phone, gallery (or learning space) on desktop.
   if (to.name === 'Main') {
     const isAuthenticated = await authStore.checkAuth()
     if (!isAuthenticated) {
       return { path: '/auth', query: to.query as Record<string, string> }
     }
-    if (isMobile.value) {
-      return { path: '/m', query: to.query as Record<string, string> }
+    return {
+      path: siteRootPath(authStore.user?.role, isMobile.value),
+      query: to.query as Record<string, string>,
     }
-    return { name: 'MindMate' }
   }
 
   if (to.name === 'Admin' && to.query.tab === 'mindbot') {
@@ -644,13 +645,9 @@ router.beforeEach(async (to, from) => {
     if (isAuthenticated) {
       const trainingAuth = to.name === 'Auth' && String(to.query.training || '') === '1'
       if (!trainingAuth) {
-        if (authStore.user?.role === 'student') {
-          return { path: isMobile.value ? '/m/learning-space' : '/learning-space' }
+        return {
+          path: authPageBypassPath(authStore.user?.role, isMobile.value),
         }
-        if (isMobile.value) {
-          return { path: '/m' }
-        }
-        return { name: 'MindMate' }
       }
     }
     if (to.name === 'Auth') {

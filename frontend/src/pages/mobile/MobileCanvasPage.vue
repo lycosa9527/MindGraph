@@ -13,6 +13,7 @@ import { storeToRefs } from 'pinia'
 import { Bot, LayoutGrid, Maximize2, Plus, Save, Sparkles, Trash2, Undo2 } from '@lucide/vue'
 
 import CanvasLlmMenuDropdown from '@/canvas-ribbon/CanvasLlmMenuDropdown.vue'
+import { isCanvasEditorRibbonFamily } from '@/canvas-ribbon/canvasEditorRibbon'
 import {
   ConceptMapFocusReviewPicker,
   ConceptMapLabelPicker,
@@ -22,6 +23,7 @@ import DiagramShareReadonlyBar from '@/components/canvas/DiagramShareReadonlyBar
 import MindMapAiToolIcon from '@/components/canvas/MindMapAiToolIcon.vue'
 import MindMapWaterfallPanel from '@/components/canvas/MindMapWaterfallPanel.vue'
 import DiagramCanvasHost from '@/components/diagram/DiagramCanvasHost.vue'
+import MobileCanvasContentLevelButton from '@/components/mobile/MobileCanvasContentLevelButton.vue'
 import MobileCanvasExportButton from '@/components/mobile/MobileCanvasExportButton.vue'
 import MobileLearningSheetButton from '@/components/mobile/MobileLearningSheetButton.vue'
 import { DiagramBrainstormPanel, RootConceptModal } from '@/components/panels'
@@ -44,6 +46,7 @@ import { useCanvasMouseButtonGuard } from '@/composables/canvas/useCanvasMouseBu
 import { clearBlankCanvasLoadDedupe } from '@/composables/canvasPage/newCanvasBootstrap'
 import { useCanvasAutoSaveStatus } from '@/composables/canvasPage/useCanvasAutoSaveStatus'
 import { useCanvasUnsavedLeaveGuard } from '@/composables/canvasPage/useCanvasUnsavedLeaveGuard'
+import { useDiagramSnapshotCapture } from '@/composables/canvasPage/useDiagramSnapshotCapture'
 import { useNewCanvasTypeQueryBootstrap } from '@/composables/canvasPage/useNewCanvasTypeQueryBootstrap'
 import {
   bindMindMapExternalPanelClose,
@@ -52,10 +55,14 @@ import {
 } from '@/composables/canvasToolbar/useMindMapSideToolbarState'
 import { DiagramSessionKey } from '@/composables/diagram/useDiagramSession'
 import { useDiagramAutoSave } from '@/composables/editor/useDiagramAutoSave'
+import { useSnapshotHistory } from '@/composables/editor/useSnapshotHistory'
 import { useKittyVoiceSelectionBus } from '@/composables/kitty/useKittyVoiceSelectionBus'
 import { useLearningAiGate } from '@/composables/learningSpace/useLearningAiGate'
 import { useMindMapV2Chrome } from '@/composables/mindMap/useMindMapV2Chrome'
-import { publishMobileCanvasHeaderSaveStatus } from '@/composables/mobile/mobileCanvasHeaderSaveStatus'
+import {
+  bindMobileCanvasHeaderSave,
+  publishMobileCanvasHeaderSaveStatus,
+} from '@/composables/mobile/mobileCanvasHeaderSaveStatus'
 import { useMobileCanvasEventHandlers } from '@/composables/mobile/useMobileCanvasEventHandlers'
 import { useMobileCanvasRouteLoader } from '@/composables/mobile/useMobileCanvasRouteLoader'
 import { useMobileCanvasToolbar } from '@/composables/mobile/useMobileCanvasToolbar'
@@ -109,6 +116,11 @@ const { startSession: startDiagramBrainstormSession } = getDiagramBrainstorm({
 const { handleAIGenerate, handleConceptGeneration, isAIGenerating } = useCanvasToolbarApps()
 useTrainingCanvasGenerate(handleAIGenerate)
 const diagramAutoSave = useDiagramAutoSave()
+const snapshotHistory = useSnapshotHistory()
+useDiagramSnapshotCapture({
+  snapshotHistory,
+  isDiagramOwner: computed(() => diagramStore.collabIsDiagramOwner),
+})
 const previewStore = useMindMapSubgraphPreviewStore()
 const inlineRecCoordinator = useInlineRecommendationsCoordinator()
 useNodeActions()
@@ -125,6 +137,11 @@ const useMindMapV2 = useMindMapV2Chrome()
 const fitViewOnInit = computed(() => !isConceptMap.value && !useMindMapV2.value)
 
 const { showCanvasAiFeatures } = useLearningAiGate()
+const showProfessionalContent = computed(
+  () =>
+    showCanvasAiFeatures.value &&
+    isCanvasEditorRibbonFamily(diagramStore.type, diagramStore.mindMapCanvasMode)
+)
 const lsCanvas = useLearningAssignmentCanvasStore()
 watchHomeworkLearningSheet()
 
@@ -173,6 +190,11 @@ watch(
     closeActiveTool()
   }
 )
+
+bindMobileCanvasHeaderSave(() => {
+  if (diagramShareRole.value === 'viewer') return
+  void handleSave()
+})
 
 const { autoSavedStatusText } = useCanvasAutoSaveStatus({
   diagramAutoSave,
@@ -458,6 +480,7 @@ onUnmounted(() => {
         >
           <Undo2 :size="18" />
         </button>
+        <MobileCanvasContentLevelButton v-if="showProfessionalContent" />
       </div>
     </div>
 

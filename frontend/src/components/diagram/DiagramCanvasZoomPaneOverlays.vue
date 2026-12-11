@@ -9,7 +9,7 @@ import {
   getBranchMoveGhostStyle,
   getDropTargetStyle,
 } from '@/composables/diagramCanvas'
-import { getDropTargetShapeClass } from '@/composables/diagramCanvas/diagramCanvasZoomPaneStyles'
+import { dropPreviewShapeClass } from '@/composables/diagramCanvas/diagramCanvasZoomPaneStyles'
 import type { MindMapBrainstormDragPreviewState } from '@/composables/diagramCanvas/useDiagramCanvasMindMapBrainstormDrop'
 import type { DropTarget } from '@/composables/editor/useBranchMoveDrag'
 import type { useBranchMoveDrag } from '@/composables/editor/useBranchMoveDrag'
@@ -52,7 +52,7 @@ const paletteDropTargetShapeClass = computed((): string => {
   if (!target) return ''
   const node = props.getVueFlowNodes().find((n) => n.id === target.nodeId) as
     MindGraphNode | undefined
-  return node ? getDropTargetShapeClass(node) : ''
+  return dropPreviewShapeClass(node, target.type)
 })
 
 const ghostLayoutStyle = computed(() =>
@@ -67,7 +67,7 @@ const dropTargetShapeClass = computed((): string => {
   if (!target) return ''
   const node = props.getVueFlowNodes().find((n) => n.id === target.nodeId) as
     MindGraphNode | undefined
-  return node ? getDropTargetShapeClass(node) : ''
+  return dropPreviewShapeClass(node, target.type)
 })
 </script>
 

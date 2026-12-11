@@ -384,7 +384,8 @@ run_frontend() {
     tests/multiFlowMapLayout.spec.ts \
     tests/resolveBilingual.spec.ts \
     tests/orgGenerationCache.spec.ts \
-    tests/branchMoveHitTest.spec.ts tests/mindMapDropPreviewShapes.spec.ts \
+    tests/branchMoveHitTest.spec.ts tests/branchMoveDropHit.spec.ts \
+    tests/mindMapDropPreviewShapes.spec.ts \
     tests/mindMapSeparation.spec.ts tests/mindMapLoadPreserveSides.spec.ts \
     tests/mindMapNodeUid.spec.ts tests/mindMapSubgraphMerge.spec.ts \
     tests/mindMapStringChildrenAudit.spec.ts \
@@ -404,6 +405,8 @@ run_frontend() {
     tests/authBootstrapDedupe.spec.ts     tests/formatGalleryLanguageMenuLabel.spec.ts \
     tests/voiceNotesMarkdown.spec.ts tests/voiceNotesTranscript.spec.ts \
     tests/voiceNotesSaveStatus.spec.ts tests/mobileVoiceNotesFinish.spec.ts \
+    tests/mobileCanvasFloatControls.spec.ts \
+    tests/authRedirect.spec.ts \
     tests/hasPersistedAuthUser.spec.ts \
     tests/applyTrainingSnapshot.spec.ts tests/trainingStore.spec.ts \
     tests/trainingClient.spec.ts tests/useTrainingFollow.spec.ts \

@@ -1698,7 +1698,7 @@ onUnmounted(() => {
         :workshop-code="workshopCode"
         :is-collab-guest="isCollabGuest"
         :is-viewer="isViewer"
-        @save-requested="() => handleSaveKey({ recordHistory: false })"
+        @save-requested="() => handleSaveKey()"
       />
       <LearningAssignmentCanvasBar />
     </CanvasChrome>

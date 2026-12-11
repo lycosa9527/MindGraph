@@ -2,13 +2,9 @@
  * useBranchMoveDrag - Long-press drag-and-drop for moving/swapping nodes
  * across all thinking map types.
  *
- * Desktop flow:
- *   mousedown 1.5 s → enter drag mode → hide node (+ paired/child nodes) →
- *   circle follows cursor → show drop preview → mouseup to confirm or cancel
- *
- * Mobile flow (tap-to-confirm):
- *   touchstart 1.5 s → enter drag mode → circle follows finger →
- *   lift finger (no target) → stays active → next tap on another node confirms
+ * Desktop: move the pointer → ghost follows the cursor → release on a slot.
+ * Touch: hold still → ghost sits above the finger → drag onto a slot → lift.
+ * Lifting before the finger moves, or with no slot under the aim point, cancels.
  *
  * Mindmap & tree_map use moveMindMapBranch / moveTreeMapBranch (hierarchical).
  * All other diagram types use moveNodeBySwap (position swap).
@@ -25,6 +21,7 @@ import {
   getDropTargetShapeClass,
 } from '@/composables/diagramCanvas/diagramCanvasZoomPaneStyles'
 import { DEFAULT_CENTER_X } from '@/composables/diagrams/layoutConfig'
+import { type BranchDropHitBox, resolveBranchDropHit } from '@/composables/editor/branchMoveDropHit'
 import {
   getSwapGroup,
   getTopicId,
@@ -53,6 +50,8 @@ const DEFAULT_NODE_HEIGHT = 50
 const TOUCH_LONG_PRESS_MOVE_THRESHOLD_SQ = 28 * 28
 /** Start branch drag after this movement (px) — mouse only; no need to wait for long-press. */
 const DRAG_START_THRESHOLD_SQ = 8 * 8
+/** Put the touch aim point above the fingertip so the slot stays visible. */
+const TOUCH_AIM_LIFT_PX = 56
 
 export interface DropTarget {
   type: 'topic' | 'child' | 'before' | 'after'
@@ -101,6 +100,7 @@ export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
   const draggedGhost = ref<BranchMoveGhostPreview | null>(null)
 
   let touchOrigin = false
+  let touchDragMoved = false
   let awaitingTapConfirm = false
 
   const active = computed(() => pendingNodeId.value !== null)
@@ -282,40 +282,6 @@ export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
     return 72 / safe
   }
 
-  function classifyBranchDrop(
-    node: MindGraphNode,
-    flowX: number,
-    flowY: number,
-    pad: number,
-    axis: 'vertical' | 'horizontal' = 'vertical'
-  ): DropTarget | null {
-    const pos = node.position ?? { x: 0, y: 0 }
-    const { w: nodeW, h: nodeH } = getNodeDimensions(node)
-    if (
-      flowX < pos.x - pad ||
-      flowX > pos.x + nodeW + pad ||
-      flowY < pos.y - pad ||
-      flowY > pos.y + nodeH + pad
-    ) {
-      return null
-    }
-    const nodeId = node.id ?? ''
-    if (axis === 'horizontal') {
-      const relX = flowX - pos.x
-      const leftZone = nodeW * 0.28
-      const rightZone = nodeW * 0.72
-      if (relX < leftZone) return { type: 'before', nodeId }
-      if (relX > rightZone) return { type: 'after', nodeId }
-      return { type: 'child', nodeId }
-    }
-    const relY = flowY - pos.y
-    const topZone = nodeH * 0.28
-    const bottomZone = nodeH * 0.72
-    if (relY < topZone) return { type: 'before', nodeId }
-    if (relY > bottomZone) return { type: 'after', nodeId }
-    return { type: 'child', nodeId }
-  }
-
   /** Step→step: left/top half = predecessor, right/bottom half = successor. */
   function classifyFlowStepDrop(
     node: MindGraphNode,
@@ -367,10 +333,9 @@ export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
       }
     }
     const storeNodes = diagramStore.data?.nodes
-    const h = hiddenIds.value
+    const hidden = hiddenIds.value
     const draggedId = pendingNodeId.value
-    let best: DropTarget | null = null
-    let bestArea = Infinity
+    const boxes: BranchDropHitBox[] = []
     for (const node of nodes) {
       const nid = node.id ?? ''
       if (
@@ -379,23 +344,18 @@ export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
       ) {
         continue
       }
-      if (h.has(nid) || nid === draggedId) continue
+      if (hidden.has(nid) || nid === draggedId) continue
+      const pos = node.position ?? { x: 0, y: 0 }
+      const { w, h: nodeH } = getNodeDimensions(node)
       // Tree categories sit in a horizontal row — use left/right insert zones.
       const storeNode = storeNodes?.find((item) => item.id === nid)
       const axis =
         dt === 'tree_map' && storeNode && isTopLevelTreeMapNode(nid, storeNodes)
           ? 'horizontal'
           : 'vertical'
-      const hit = classifyBranchDrop(node, flowX, flowY, flowHitPad(), axis)
-      if (!hit) continue
-      const { w: nodeW, h: nodeH } = getNodeDimensions(node)
-      const area = nodeW * nodeH
-      if (area < bestArea) {
-        bestArea = area
-        best = hit
-      }
+      boxes.push({ id: nid, x: pos.x, y: pos.y, w, h: nodeH, axis })
     }
-    return best
+    return resolveBranchDropHit(boxes, flowX, flowY, flowHitPad())
   }
 
   function hitTestSwap(nodes: MindGraphNode[], flowX: number, flowY: number): DropTarget | null {
@@ -488,6 +448,7 @@ export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
     draggedGhost.value = null
     lastMouseDownPos.value = null
     touchOrigin = false
+    touchDragMoved = false
     awaitingTapConfirm = false
     removeAllListeners()
   }
@@ -540,10 +501,21 @@ export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
 
   // ---- Desktop: mouse handlers ----
 
-  /** Keep the last slot so the blue dashed outline stays up between nodes. */
+  /**
+   * Mouse keeps the last slot so the outline stays up across a gap.
+   * Touch clears it: a lift with no box in view cancels.
+   */
   function assignDropTarget(flowX: number, flowY: number): void {
     const next = hitTest(flowX, flowY)
-    if (next) dropTarget.value = next
+    if (next) {
+      dropTarget.value = next
+      return
+    }
+    if (touchOrigin) dropTarget.value = null
+  }
+
+  function touchAimClient(clientX: number, clientY: number): { x: number; y: number } {
+    return { x: clientX, y: clientY - TOUCH_AIM_LIFT_PX }
   }
 
   function attachActiveDragListeners(): void {
@@ -554,7 +526,10 @@ export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
     document.removeEventListener('mousemove', handlePreDragMouseMove, captureOpt)
 
     if (touchOrigin) {
-      document.addEventListener('touchmove', handleDocumentTouchMove, captureOpt)
+      document.addEventListener('touchmove', handleDocumentTouchMove, {
+        capture: true,
+        passive: false,
+      })
       document.addEventListener('touchend', handleDocumentTouchEnd, captureOpt)
       document.addEventListener('touchcancel', handleDocumentTouchCancel, captureOpt)
     } else {
@@ -610,10 +585,18 @@ export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
 
   function handleDocumentTouchMove(e: TouchEvent): void {
     if (e.touches.length !== 1) return
+    if (e.cancelable) e.preventDefault()
     const touch = e.touches[0]
-    const flow = screenToFlowCoordinate({ x: touch.clientX, y: touch.clientY })
+    const origin = lastMouseDownPos.value
+    if (origin) {
+      const dx = touch.clientX - origin.clientX
+      const dy = touch.clientY - origin.clientY
+      if (dx * dx + dy * dy >= DRAG_START_THRESHOLD_SQ) touchDragMoved = true
+    }
+    const aim = touchAimClient(touch.clientX, touch.clientY)
+    const flow = screenToFlowCoordinate(aim)
     cursorPos.value = { x: flow.x, y: flow.y }
-    assignDropTarget(flow.x, flow.y)
+    if (touchDragMoved) assignDropTarget(flow.x, flow.y)
   }
 
   function handleDocumentTouchEnd(): void {
@@ -621,15 +604,10 @@ export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
     const nodeId = pendingNodeId.value
     if (!nodeId) return
 
-    if (target && target.nodeId !== nodeId) {
+    if (touchDragMoved && target && target.nodeId !== nodeId) {
       executeDrop(nodeId, target)
-      cleanup()
-      return
     }
-
-    awaitingTapConfirm = true
-    removeAllListeners()
-    document.addEventListener('keydown', handleEscape)
+    cleanup()
   }
 
   /** Interrupted drag (OS steal / incoming call) — abort, do not await tap-confirm. */
@@ -674,12 +652,18 @@ export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
     pendingNodeId.value = nodeId
     animationPhase.value = draggedGhost.value ? 'following' : 'shrinking'
     const lastPos = lastMouseDownPos.value
+    const screenPos =
+      lastPos === null
+        ? null
+        : touchOrigin
+          ? touchAimClient(lastPos.clientX, lastPos.clientY)
+          : { x: lastPos.clientX, y: lastPos.clientY }
     const flowPos =
-      lastPos !== null
-        ? screenToFlowCoordinate({ x: lastPos.clientX, y: lastPos.clientY })
+      screenPos !== null
+        ? screenToFlowCoordinate(screenPos)
         : { x: pos.x + w / 2, y: pos.y + h / 2 }
     cursorPos.value = { x: flowPos.x, y: flowPos.y }
-    assignDropTarget(flowPos.x, flowPos.y)
+    if (!touchOrigin) assignDropTarget(flowPos.x, flowPos.y)
     if (!draggedGhost.value) {
       setTimeout(() => {
         animationPhase.value = 'following'

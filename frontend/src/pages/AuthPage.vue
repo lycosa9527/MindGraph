@@ -14,9 +14,10 @@ import {
   AuthQuickRegisterModal,
   LoginModal,
 } from '@/components/auth'
+import { useMobileDetect } from '@/composables/core/useMobileDetect'
 import { useAuthStore, useUIStore } from '@/stores'
 import '@/styles/authPageCard.css'
-import { getSafePostAuthPath } from '@/utils/authRedirect'
+import { resolvePostAuthPath } from '@/utils/authRedirect'
 import { clearPersistedOAuthLoginError } from '@/utils/oauthLoginUi'
 import {
   clearStoredQuickRegToken,
@@ -30,6 +31,7 @@ const router = useRouter()
 const route = useRoute()
 const uiStore = useUIStore()
 const authStore = useAuthStore()
+const { isMobile } = useMobileDetect()
 
 const showLoginModal = ref(true)
 const showContactModal = ref(false)
@@ -135,14 +137,7 @@ watch(
 function onLoginSuccess() {
   clearPersistedOAuthLoginError()
   dismissedBySuccess.value = true
-  const isStudent = authStore.user?.role === 'student'
-  const fallback = isStudent ? '/learning-space' : '/mindmate'
-  const redir = getSafePostAuthPath(route.query.redirect, fallback)
-  const target =
-    isStudent &&
-    (redir === '/mindmate' || redir === '/' || redir === '/m' || redir === '/m/mindmate')
-      ? '/learning-space'
-      : redir
+  const target = resolvePostAuthPath(authStore.user?.role, route.query.redirect, isMobile.value)
   router.push(target).catch(() => {
     void router.replace(target).catch(() => {
       window.location.href = target

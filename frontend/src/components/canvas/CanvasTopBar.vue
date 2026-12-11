@@ -28,6 +28,7 @@ import { eventBus, getDefaultDiagramName, useDiagramSpecForSave } from '@/compos
 import { useLanguage } from '@/composables'
 import { useCanvasTitleRowFit } from '@/composables/canvas/useCanvasTitleRowFit'
 import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
+import { requestManualSaveSnapshot } from '@/composables/editor/diagramSaveFeedback'
 import { studentHomeworkDiagramTitle } from '@/composables/learningSpace/lsHelpers'
 import {
   BUILDER_CANVAS_TABS_TARGET,
@@ -87,7 +88,7 @@ const autoSaveHoverTitle = computed(() => {
   if (!status) return undefined
   const hint = props.slotFullAndNewDiagram
     ? t('canvas.topBar.autoSaveTitleSlotFull')
-    : t('canvas.topBar.autoSaveTitleSave')
+    : t('canvas.topBar.autoSaveTitleSaveVersion')
   return `${status} — ${hint}`
 })
 
@@ -286,7 +287,7 @@ watch(showSlotFullModal, (open) => {
 // Handle slot full modal success
 function handleSlotModalSuccess(_diagramId: string): void {
   showSlotFullModal.value = false
-  // The diagram is now saved and activeDiagramId is set in the store
+  requestManualSaveSnapshot()
 }
 
 // Handle slot full modal cancel

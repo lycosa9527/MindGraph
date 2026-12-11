@@ -164,14 +164,9 @@ describe('diagram save guards and feedback', () => {
   })
 
   it('records a history version only after an explicit successful save', () => {
-    expect(shouldRecordManualSaveSnapshot({ saved: true, reason: 'success' }, true)).toBe(true)
-    expect(shouldRecordManualSaveSnapshot({ saved: true, reason: 'success' }, false)).toBe(false)
-    expect(shouldRecordManualSaveSnapshot({ saved: false, reason: 'skipped_guards' }, true)).toBe(
-      false
-    )
-    expect(shouldRecordManualSaveSnapshot({ saved: false, reason: 'skipped_empty' }, true)).toBe(
-      false
-    )
+    expect(shouldRecordManualSaveSnapshot({ saved: true, reason: 'success' })).toBe(true)
+    expect(shouldRecordManualSaveSnapshot({ saved: false, reason: 'skipped_guards' })).toBe(false)
+    expect(shouldRecordManualSaveSnapshot({ saved: false, reason: 'skipped_empty' })).toBe(false)
   })
 
   it('buildDiagramSaveGuardState maps store flags', () => {

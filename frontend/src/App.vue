@@ -19,6 +19,7 @@ import { useOAuthRouteFeedback } from '@/composables/auth/useOAuthRouteFeedback'
 import { eventBus } from '@/composables/core/useEventBus'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useLockedClientShellRoute } from '@/composables/core/useLockedClientShellRoute'
+import { useMobileDetect } from '@/composables/core/useMobileDetect'
 import { useNotifications } from '@/composables/core/useNotifications'
 import { useKittyDesktopActionPoll } from '@/composables/kitty/useKittyDesktopActionPoll'
 import { useSlideRemoteDesktopPoll } from '@/composables/mindMap/useSlideRemoteDesktopPoll'
@@ -40,7 +41,7 @@ import { useAuthStore } from '@/stores/auth'
 import { useFeatureFlagsStore } from '@/stores/featureFlags'
 import { useLiveTranslationStore } from '@/stores/liveTranslation'
 import { useUIStore } from '@/stores/ui'
-import { getSafePostAuthPath, isGuestAuthPath } from '@/utils/authRedirect'
+import { isGuestAuthPath, resolvePostAuthPath, signedInHomePath } from '@/utils/authRedirect'
 import { certExamLock } from '@/utils/certificationLock'
 import { isMindgraphHeadlessExportSession } from '@/utils/headlessExportSession'
 import { privacyPageDocumentTitle, privacyPageHtmlLang } from '@/utils/privacyPageLocale'
@@ -49,6 +50,7 @@ import type { SchoolExpiredInfo } from '@/utils/schoolExpiredLockout'
 import { shouldShowTestServerBannerOnVisit } from '@/utils/testServerBanner'
 
 const notify = useNotifications()
+const { isMobile } = useMobileDetect()
 
 useLockedClientShellRoute()
 useKittyDesktopActionPoll()
@@ -395,21 +397,16 @@ function handleSessionExpiredLoginSuccess() {
   authStore.closeSessionExpiredModal()
 
   const rawRedirect = authStore.getAndClearPendingRedirect()
-  const studentHome = '/learning-space'
-  const defaultHome = authStore.user?.role === 'student' ? studentHome : '/mindmate'
 
   if (rawRedirect) {
-    const redirectPath = getSafePostAuthPath(rawRedirect, defaultHome)
-    const target =
-      authStore.user?.role === 'student' && (redirectPath === '/mindmate' || redirectPath === '/')
-        ? studentHome
-        : redirectPath
+    const target = resolvePostAuthPath(authStore.user?.role, rawRedirect, isMobile.value)
     router.push(target).catch(() => {
       router.replace(target).catch(() => {
         window.location.href = target
       })
     })
   } else if (authStore.user?.role === 'student') {
+    const studentHome = signedInHomePath('student', isMobile.value)
     router.push(studentHome).catch(() => {
       window.location.href = studentHome
     })

@@ -11,7 +11,10 @@ import { ArrowLeft, Home } from '@lucide/vue'
 
 import { useLanguage } from '@/composables'
 import { preloadMarkdownRendererForRoute } from '@/composables/core/useMarkdown'
-import { useMobileCanvasSaveStatus } from '@/composables/mobile/mobileCanvasHeaderSaveStatus'
+import {
+  requestMobileCanvasHeaderSave,
+  useMobileCanvasSaveStatus,
+} from '@/composables/mobile/mobileCanvasHeaderSaveStatus'
 import { navigateBackFromCanvas } from '@/utils/canvasBackNavigation'
 
 const route = useRoute()
@@ -113,13 +116,16 @@ function goHome() {
       </h1>
 
       <div class="flex min-w-0 justify-end">
-        <span
+        <button
           v-if="showBackButton && canvasSaveStatus"
-          class="min-w-0 truncate text-right text-[11px] font-medium leading-tight"
+          type="button"
+          class="min-w-0 truncate border-0 bg-transparent p-0 text-right text-[11px] font-medium leading-tight"
           :class="canvasSaveStatusToneClass"
+          :title="t('canvas.topBar.autoSaveTitleSaveVersion')"
+          @click="requestMobileCanvasHeaderSave"
         >
           {{ canvasSaveStatus.text }}
-        </span>
+        </button>
       </div>
     </header>
 

@@ -12,9 +12,22 @@ export interface MobileCanvasSaveStatus {
 }
 
 const mobileCanvasSaveStatus = ref<MobileCanvasSaveStatus | null>(null)
+let headerSaveAction: (() => void) | null = null
 
 export function useMobileCanvasSaveStatus(): Ref<MobileCanvasSaveStatus | null> {
   return mobileCanvasSaveStatus
+}
+
+/** The canvas page registers this. The header timestamp calls it, same as Save. */
+export function bindMobileCanvasHeaderSave(action: () => void): void {
+  headerSaveAction = action
+  onUnmounted(() => {
+    if (headerSaveAction === action) headerSaveAction = null
+  })
+}
+
+export function requestMobileCanvasHeaderSave(): void {
+  headerSaveAction?.()
 }
 
 export function publishMobileCanvasHeaderSaveStatus(source: {

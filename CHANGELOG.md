@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.262] - 2026-12-11
+
+> **A mind-map drop lands on the node under the pointer. A phone hold moves the node instead of selecting the text, sign-in opens the gallery, and an explicit save keeps a history version.**
+
+### Fixed
+
+- **Mind-map drop slots** — A point on a node belongs to that node. The finger pad no longer lets one child steal the next child's dashed box. On a short child, most of the text is the nest slot and the lines stay in the gaps. Nesting onto an underline child draws a dashed box around the node. The dashed stroke is 3px.
+- **Phone drag** — iOS no longer selects the label during the hold. The ghost and the slot sit above the fingertip. Lifting before the finger moves, or with no slot in view, puts the node back. A still hold on empty canvas opens the menu. A move still pans.
+
+### Changed
+
+- **Sign-in home** — A phone with no deeper target opens the gallery (`/m/mindgraph`). Desktop opens `/mindgraph`. Students open learning space. `/` on a phone stays the module hub. A signed-in visit to `/auth` follows the same split.
+- **History versions** — An explicit save records one history version on desktop and on the phone. Autosave and the leave flush do not. The timestamp in the phone header is that save.
+- **Mobile canvas** — The professional-content level control is on the phone canvas. The phone hub lists MindMate, then learning space.
+
+### Tests
+
+- [`frontend/tests/branchMoveDropHit.spec.ts`](frontend/tests/branchMoveDropHit.spec.ts) covers child slots that the pad used to steal.
+- [`frontend/tests/authRedirect.spec.ts`](frontend/tests/authRedirect.spec.ts) covers the gallery, the phone hub, and learning space.
+- [`frontend/tests/diagramSaveFlow.spec.ts`](frontend/tests/diagramSaveFlow.spec.ts), [`frontend/tests/mindMapDropPreviewShapes.spec.ts`](frontend/tests/mindMapDropPreviewShapes.spec.ts), [`frontend/tests/mindMapRibbonChrome.spec.ts`](frontend/tests/mindMapRibbonChrome.spec.ts), and [`frontend/tests/mobileCanvasFloatControls.spec.ts`](frontend/tests/mobileCanvasFloatControls.spec.ts) cover the explicit-save snapshot, the dashed box, and the phone canvas.
+
 ## [5.180.261] - 2026-12-11
 
 > **A request holds at most one database connection and gives it back when the handler returns. Redis caches follow the database instead of racing it, buffered usage survives a database outage, and older browsers open PDFs again.**

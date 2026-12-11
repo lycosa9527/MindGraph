@@ -226,7 +226,27 @@ export function useDiagramCanvasMobileTouch(options: {
       longPressTarget = null
     }
 
-    function beginPanFromTouch(touch: Touch, markMoved: boolean): void {
+    /** Still finger on empty canvas opens the menu. A move cancels it and pans or taps. */
+    function armEmptyLongPress(touch: Touch, target: EventTarget | null): void {
+      clearLongPress()
+      longPressTouch = touch
+      longPressTarget = target
+      longPressTimer = setTimeout(() => {
+        if (!singleFingerPaneSession || singleFingerPaneSession.hasMoved) return
+        const held = longPressTouch
+        const heldTarget = longPressTarget
+        clearLongPress()
+        singleFingerPaneSession.hasMoved = true
+        isPanning = false
+        if (held) dispatchContextMenu(held, heldTarget)
+      }, TOUCH_GESTURE.LONG_PRESS_MS)
+    }
+
+    function beginPanFromTouch(
+      touch: Touch,
+      markMoved: boolean,
+      target: EventTarget | null = null
+    ): void {
       const vp = getViewport()
       isPanning = true
       singleFingerPaneSession = { hasMoved: markMoved }
@@ -235,6 +255,7 @@ export function useDiagramCanvasMobileTouch(options: {
       panStartVpX = vp.x
       panStartVpY = vp.y
       panStartZoom = vp.zoom
+      if (!markMoved) armEmptyLongPress(touch, target)
     }
 
     /** Track 1-finger pane tap without moving the viewport (tablet / board select). */
@@ -243,20 +264,7 @@ export function useDiagramCanvasMobileTouch(options: {
       singleFingerPaneSession = { hasMoved: false }
       panStartX = touch.clientX
       panStartY = touch.clientY
-      longPressTouch = touch
-      longPressTarget = target
-      longPressTimer = setTimeout(() => {
-        if (!singleFingerPaneSession || singleFingerPaneSession.hasMoved) {
-          return
-        }
-        const held = longPressTouch
-        const heldTarget = longPressTarget
-        clearLongPress()
-        singleFingerPaneSession.hasMoved = true
-        if (held) {
-          dispatchContextMenu(held, heldTarget)
-        }
-      }, TOUCH_GESTURE.LONG_PRESS_MS)
+      armEmptyLongPress(touch, target)
     }
 
     function beginTwoFinger(t0: Touch, t1: Touch): void {
@@ -453,7 +461,7 @@ export function useDiagramCanvasMobileTouch(options: {
           return
         }
         if (allowSingleFingerPan()) {
-          beginPanFromTouch(e.touches[0], false)
+          beginPanFromTouch(e.touches[0], false, e.target)
         } else {
           beginPaneTapSession(e.touches[0], e.target)
         }
@@ -609,13 +617,20 @@ export function useDiagramCanvasMobileTouch(options: {
       resetAllGestureState()
     }
 
+    function onSelectStart(event: Event): void {
+      if (isEditableTarget(event.target)) return
+      event.preventDefault()
+    }
+
     el.addEventListener('touchstart', onTouchStart, { capture: true, passive: true })
+    el.addEventListener('selectstart', onSelectStart)
     el.addEventListener('touchmove', onTouchMove, { capture: true, passive: false })
     el.addEventListener('touchend', onTouchEnd, { capture: true, passive: false })
     el.addEventListener('touchcancel', onTouchCancel, { capture: true, passive: true })
 
     mobileTouchCleanup.value = () => {
       clearLongPress()
+      el.removeEventListener('selectstart', onSelectStart)
       el.removeEventListener('touchstart', onTouchStart, { capture: true })
       el.removeEventListener('touchmove', onTouchMove, { capture: true })
       el.removeEventListener('touchend', onTouchEnd, { capture: true })

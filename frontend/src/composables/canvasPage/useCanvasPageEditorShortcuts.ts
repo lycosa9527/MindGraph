@@ -24,7 +24,7 @@ import { useNotifications } from '@/composables/core/useNotifications'
 import {
   buildDiagramSaveGuardState,
   flushDiagramSaveWithFeedback,
-  shouldRecordManualSaveSnapshot,
+  recordManualSaveSnapshot,
 } from '@/composables/editor/diagramSaveFeedback'
 import { useDiagramAutoSave } from '@/composables/editor/useDiagramAutoSave'
 import {
@@ -63,7 +63,7 @@ export function useCanvasPageEditorShortcuts(options: {
   relationshipActiveEntry: Ref<unknown>
   diagramAutoSave: DiagramAutoSaveApi
   isCollabGuest: Ref<boolean>
-}): { handleSaveKey: (options?: { recordHistory?: boolean }) => Promise<void> } {
+}): { handleSaveKey: () => Promise<void> } {
   initInlineEditEnterGuard()
 
   const { workshopCode, activeEditors, relationshipActiveEntry, diagramAutoSave, isCollabGuest } =
@@ -311,7 +311,7 @@ export function useCanvasPageEditorShortcuts(options: {
     diagramStore.recalculateDiagramLayout()
   }
 
-  async function handleSaveKey(options?: { recordHistory?: boolean }) {
+  async function handleSaveKey() {
     if (!authStore.isAuthenticated) {
       notify.warningKey('editor.saveNeedsLogin')
       return
@@ -329,9 +329,7 @@ export function useCanvasPageEditorShortcuts(options: {
       notifyWarning: (message) => notify.warning(message),
       onSlotsFull: () => eventBus.emit('canvas:show_slot_full_modal', {} as never),
     })
-    if (shouldRecordManualSaveSnapshot(result, options?.recordHistory !== false)) {
-      eventBus.emit('snapshot:requested', { silent: true })
-    }
+    recordManualSaveSnapshot(result)
   }
 
   function handleCopyKey(): void {
