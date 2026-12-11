@@ -15,6 +15,7 @@ import {
   useZhihuiHistoryStore,
   zhihuiConversationTitle,
 } from '@/stores/zhihuiHistory'
+import { beijingRecentDayStarts, parseApiInstant } from '@/utils/beijingClock'
 
 defineProps<{
   isBlurred?: boolean
@@ -43,17 +44,10 @@ const grouped = computed(() => {
     week: [],
     month: [],
   }
-  const now = new Date()
-  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
-  const yesterdayStart = todayStart - 24 * 60 * 60 * 1000
-  const weekStart = todayStart - 7 * 24 * 60 * 60 * 1000
+  const { todayStart, yesterdayStart, weekStart } = beijingRecentDayStarts()
 
   for (const item of visibleItems.value) {
-    const ts = item.updated_at
-      ? Date.parse(item.updated_at)
-      : item.created_at
-        ? Date.parse(item.created_at)
-        : 0
+    const ts = parseApiInstant(item.updated_at || item.created_at)?.getTime() ?? 0
     if (ts >= todayStart) groups.today.push(item)
     else if (ts >= yesterdayStart) groups.yesterday.push(item)
     else if (ts >= weekStart) groups.week.push(item)

@@ -13,6 +13,7 @@ import {
   useAdminSchoolSeminarsQuery,
   useCloseAdminSchoolSeminar,
 } from '@/composables/queries/useAdminSchoolSeminarsQuery'
+import { formatInBeijing } from '@/utils/beijingClock'
 
 const props = defineProps<{
   orgId: number
@@ -42,11 +43,7 @@ const hint = computed(() =>
 )
 
 function formatStarted(iso: string): string {
-  const parsed = new Date(iso)
-  if (Number.isNaN(parsed.getTime())) {
-    return iso
-  }
-  return parsed.toLocaleString()
+  return formatInBeijing(iso) || iso
 }
 
 function visibilityLabel(visibility: string): string {

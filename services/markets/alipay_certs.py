@@ -8,6 +8,8 @@ Proprietary License
 
 from __future__ import annotations
 
+import base64
+import binascii
 import hashlib
 from dataclasses import dataclass
 from pathlib import Path
@@ -33,6 +35,130 @@ def _read_text(path: Path) -> str:
     return path.read_text(encoding="utf-8").strip()
 
 
+# RFC 5758: these signature AlgorithmIdentifiers must omit parameters.
+# Java 11 wrote an explicit NULL. cryptography warns, and a later release rejects it.
+_BARE_SIGNATURE_OIDS = frozenset(
+    {
+        bytes.fromhex("2a8648ce3d040301"),  # ecdsa-with-SHA224
+        bytes.fromhex("2a8648ce3d040302"),  # ecdsa-with-SHA256
+        bytes.fromhex("2a8648ce3d040303"),  # ecdsa-with-SHA384
+        bytes.fromhex("2a8648ce3d040304"),  # ecdsa-with-SHA512
+        bytes.fromhex("608648016503040301"),  # dsa-with-SHA224
+        bytes.fromhex("608648016503040302"),  # dsa-with-SHA256
+        bytes.fromhex("608648016503040303"),  # dsa-with-SHA384
+        bytes.fromhex("608648016503040304"),  # dsa-with-SHA512
+    }
+)
+_SEQUENCE_TAG = 0x30
+_OID_TAG = 0x06
+_NULL_TAG = 0x05
+
+
+class _DerNode:
+    """One DER element. Constructed nodes keep children; primitive nodes keep bytes."""
+
+    def __init__(self, tag: int, children: list["_DerNode"] | None, value: bytes) -> None:
+        self.tag = tag
+        self.children = children
+        self.value = value
+
+
+def _read_der_length(data: bytes, index: int) -> tuple[int, int]:
+    """Return the length value and the index of the first content byte."""
+    first = data[index]
+    if first < 0x80:
+        return first, index + 1
+    count = first & 0x7F
+    if count == 0 or count > 3:
+        raise ValueError("DER length")
+    end = index + 1 + count
+    if end > len(data):
+        raise ValueError("DER length")
+    return int.from_bytes(data[index + 1 : end], "big"), end
+
+
+def _encode_der_length(length: int) -> bytes:
+    """Minimal definite-length encoding."""
+    if length < 0x80:
+        return bytes((length,))
+    raw = length.to_bytes((length.bit_length() + 7) // 8, "big")
+    return bytes((0x80 | len(raw),)) + raw
+
+
+def _parse_der(data: bytes, start: int) -> tuple[_DerNode, int]:
+    """Parse one DER element. Returns the node and the index after it."""
+    if start >= len(data):
+        raise ValueError("DER truncated")
+    tag = data[start]
+    if tag & 0x1F == 0x1F:
+        raise ValueError("DER long tag")
+    length, content = _read_der_length(data, start + 1)
+    end = content + length
+    if end > len(data):
+        raise ValueError("DER truncated")
+    body = data[content:end]
+    if tag & 0x20:
+        children: list[_DerNode] = []
+        cursor = 0
+        while cursor < len(body):
+            child, cursor = _parse_der(body, cursor)
+            children.append(child)
+        return _DerNode(tag, children, b""), end
+    return _DerNode(tag, None, body), end
+
+
+def _encode_der(node: _DerNode) -> bytes:
+    """Write a node with minimal definite lengths."""
+    if node.children is None:
+        body = node.value
+    else:
+        body = b"".join(_encode_der(child) for child in node.children)
+    return bytes((node.tag,)) + _encode_der_length(len(body)) + body
+
+
+def _drop_java_signature_nulls(node: _DerNode) -> bool:
+    """Remove a NULL parameter from ECDSA/DSA signature algorithms. Return whether any changed."""
+    if node.children is None:
+        return False
+    changed = False
+    for child in node.children:
+        changed = _drop_java_signature_nulls(child) or changed
+    if node.tag != _SEQUENCE_TAG or len(node.children) != 2:
+        return changed
+    oid, params = node.children
+    if oid.tag != _OID_TAG or oid.value not in _BARE_SIGNATURE_OIDS:
+        return changed
+    if params.tag != _NULL_TAG or params.value:
+        return changed
+    node.children = [oid]
+    return True
+
+
+def certificate_der_for_cryptography(der: bytes) -> bytes:
+    """Return DER that cryptography can load after Java's illegal NULL is removed.
+
+    Only that NULL parameter is dropped. Issuer, serial, and the public key stay
+    the same, so Alipay's certificate serial number does not change. An RSA
+    signature keeps its required NULL and is returned unchanged.
+    """
+    try:
+        node, end = _parse_der(der, 0)
+    except ValueError:
+        return der
+    if end != len(der) or not _drop_java_signature_nulls(node):
+        return der
+    return _encode_der(node)
+
+
+def _pem_certificate_der(pem: str) -> bytes:
+    """DER bytes between the certificate markers."""
+    lines = [line.strip() for line in pem.splitlines() if line.strip() and "-----" not in line]
+    try:
+        return base64.b64decode("".join(lines))
+    except binascii.Error as exc:
+        raise ValueError("Alipay certificate PEM is empty or invalid") from exc
+
+
 def load_pem_certificates(pem_text: str) -> list[x509.Certificate]:
     """Parse one or more PEM certificates from a file body."""
     certs: list[x509.Certificate] = []
@@ -41,7 +167,8 @@ def load_pem_certificates(pem_text: str) -> list[x509.Certificate]:
         if "BEGIN CERTIFICATE" not in body:
             continue
         pem = f"{body}\n-----END CERTIFICATE-----\n"
-        certs.append(x509.load_pem_x509_certificate(pem.encode("utf-8")))
+        der = certificate_der_for_cryptography(_pem_certificate_der(pem))
+        certs.append(x509.load_der_x509_certificate(der))
     return certs
 
 

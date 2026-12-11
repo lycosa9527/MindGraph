@@ -11,6 +11,7 @@ import SwissGlassCard from '@/components/common/SwissGlassCard.vue'
 import { useLanguage, useNotifications, usePublicSiteUrl } from '@/composables'
 import { useCreateAdminOrganization } from '@/composables/queries'
 import {
+  defaultOrganizationExpiresAtDate,
   generateInvitationCode,
   isValidInvitationCode,
   normalizeInvitationCodeInput,
@@ -43,20 +44,11 @@ const form = ref({
   expires_at: '',
 })
 
-function defaultExpiresAtDate(): string {
-  const date = new Date()
-  date.setFullYear(date.getFullYear() + 1)
-  const year = date.getFullYear()
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  return `${year}-${month}-${day}`
-}
-
 function resetForm() {
   form.value = {
     name: '',
     invitation_code: generateInvitationCode(),
-    expires_at: defaultExpiresAtDate(),
+    expires_at: defaultOrganizationExpiresAtDate(),
   }
 }
 

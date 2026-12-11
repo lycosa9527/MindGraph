@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import warnings
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -10,11 +11,14 @@ import pytest
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
+from cryptography.utils import CryptographyDeprecationWarning
 from cryptography.x509.oid import NameOID
 
 from services.markets.alipay_certs import (
     cert_bundle_present,
+    certificate_der_for_cryptography,
     load_cert_material,
+    load_pem_certificates,
     load_rsa_private_key,
     pkcs1_one_line,
 )
@@ -110,6 +114,43 @@ def test_load_cert_material_round_trip() -> None:
     assert material.alipay_public_key.startswith("MII")
     assert material.app_private_key_pkcs1.startswith("MII")
     assert material.seller_id == "2088000000000001"
+
+
+# ECDSA-with-SHA256 certificate whose signature AlgorithmIdentifier includes
+# the NULL parameter Java 11 writes. cryptography warns on these bytes.
+_JAVA_ECDSA_NULL_PEM = """-----BEGIN CERTIFICATE-----
+MIIBHjCBw6ADAgECAgEqMAwGCCqGSM49BAMCBQAwFzEVMBMGA1UEAwwMYWxpcGF5
+LWVjZHNhMB4XDTI2MTIxMDEzMzcxMVoXDTI3MDExMDEzMzcxMVowFzEVMBMGA1UE
+AwwMYWxpcGF5LWVjZHNhMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEmZT9ufoa
+rOrk1GCmPLJZAxo/YL9nTmr45GUn1DRgXEAHxJtc3qAdJu2wg71bzrwVyDi0TU56
+tbmFqZU320mjRTAMBggqhkjOPQQDAgUAA0gAMEUCIQCxaiWNMNATzhW6j70BJyai
+RwYqU0i/NhqqDx3fXRWuQwIgZzuWtabeKzoMGfjJkLlNc0Om+kVePV8q4mrdr9hw
+SKk=
+-----END CERTIFICATE-----
+"""
+
+
+def test_java_ecdsa_null_parameter_loads_without_a_warning() -> None:
+    """The Alipay root bundle can contain this Java encoding. It must still load."""
+    with warnings.catch_warnings(record=True) as raw:
+        warnings.simplefilter("always", CryptographyDeprecationWarning)
+        x509.load_pem_x509_certificate(_JAVA_ECDSA_NULL_PEM.encode("ascii"))
+    assert any("NULL parameter" in str(item.message) for item in raw)
+
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always", CryptographyDeprecationWarning)
+        loaded = load_pem_certificates(_JAVA_ECDSA_NULL_PEM)
+    assert not any("NULL parameter" in str(item.message) for item in caught)
+    assert len(loaded) == 1
+    assert loaded[0].serial_number == 42
+    assert loaded[0].signature_algorithm_oid.dotted_string == "1.2.840.10045.4.3.2"
+
+
+def test_rsa_signature_keeps_its_required_null() -> None:
+    """sha256WithRSAEncryption must keep the NULL parameter RFC 4055 requires."""
+    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    der = _self_signed(key, "2088000000000001").public_bytes(serialization.Encoding.DER)
+    assert certificate_der_for_cryptography(der) == der
 
 
 def test_empty_cert_dir_is_not_ready(tmp_path) -> None:

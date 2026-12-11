@@ -24,6 +24,18 @@ export interface PublishedCoinPlan {
   purchasable: boolean
 }
 
+const PAY_ERROR_KEYS: Record<string, string> = {
+  'Plan is not available': 'thinkingCoins.personal.planUnavailable',
+  'Alipay is not configured': 'thinkingCoins.personal.marketsOff',
+  'Alipay is not configured (ALIPAY_APP_ID / keys)': 'thinkingCoins.personal.marketsOff',
+  'ALIPAY_NOTIFY_BASE_URL is required for async notify': 'thinkingCoins.personal.marketsOff',
+}
+
+/** Map a known checkout error to a translated message. Other text is shown as-is. */
+export function thinkingCoinPayErrorKey(message: string): string | null {
+  return PAY_ERROR_KEYS[message.trim()] ?? null
+}
+
 export function formatThinkingCoinYuan(value: number): string {
   if (!Number.isFinite(value)) return '0'
   const rounded = Math.round(value * 100) / 100

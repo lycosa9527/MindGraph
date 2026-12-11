@@ -113,7 +113,6 @@ const subscriptionTabOptions = computed(() => [
     label: t('thinkingCoins.personalTab'),
     labelKey: 'thinkingCoins.personalTab',
     value: 'personal' as const,
-    badgeKey: 'thinkingCoins.personal.testBadge',
   },
 ])
 

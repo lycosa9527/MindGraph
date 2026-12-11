@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.263] - 2026-12-11
+
+> **Clocks show Beijing time. A thinking-coin pack keeps the coins promised at checkout, and the purchase page no longer says it is a test.**
+
+### Fixed
+
+- **Beijing time** — Registration time and the other clocks were eight hours ahead. On a UTC+8 server, an aware UTC timestamp was stored as Beijing digits, and the screen treated those digits as UTC. Every database connection now sets `TimeZone=UTC`. Migration `0192` subtracts eight hours from naive timestamps when the server boot zone is a fixed UTC+8 zone. Learning Space, glasses binds, payment times, subscription periods, entitlement expiry, and workshop expiry stay as stored, because those writers already saved UTC digits. Migration `0193` moves only a school expiry stored as `23:59:59` (the last second of a Beijing day) to `15:59:59` UTC. New school expiries are saved as UTC digits. Organization cache hashes from the old clock reload from the database.
+- **Displayed clocks** — Role registration, seminar start, clip comments, snapshot labels, API-token expiry, MindMate export day ranges, ZhiHui history groups, course-builder dates, lesson-study deadlines, the test-server banner day, and the default school expiry date use Asia/Shanghai.
+
+### Changed
+
+- **Thinking-coin purchase** — The personal tab no longer shows the test badge or the “do not pay” warning. Monthly and annual rows stay on the page and are not sold as a one-time pack. Checkout freezes the coin count on `market_orders.granted_coins` (migration `0191`). A later price change does not reprice an open order or the original 1-yuan listing. A pending checkout older than the 15-minute Alipay window is closed. Alipay certificates that Java 11 wrote with an illegal NULL parameter load in cryptography.
+
+### Tests
+
+- [`tests/test_naive_timestamp_shift.py`](tests/test_naive_timestamp_shift.py) covers the UTC session and which columns the eight-hour shift must leave alone.
+- [`frontend/tests/beijingClock.spec.ts`](frontend/tests/beijingClock.spec.ts), [`frontend/tests/testServerBanner.spec.ts`](frontend/tests/testServerBanner.spec.ts), and [`frontend/tests/trainingInsert.spec.ts`](frontend/tests/trainingInsert.spec.ts) cover Beijing day keys and course-builder times.
+- [`tests/test_thinking_coin_alipay_topup.py`](tests/test_thinking_coin_alipay_topup.py), [`tests/test_thinking_coin_plan_catalog.py`](tests/test_thinking_coin_plan_catalog.py), [`tests/test_alipay_certs.py`](tests/test_alipay_certs.py), and [`frontend/tests/thinkingCoinTopup.spec.ts`](frontend/tests/thinkingCoinTopup.spec.ts) cover the frozen coin count, closed checkouts, and certificate loading.
+
 ## [5.180.262] - 2026-12-11
 
 > **A mind-map drop lands on the node under the pointer. A phone hold moves the node instead of selecting the text, sign-in opens the gallery, and an explicit save keeps a history version.**

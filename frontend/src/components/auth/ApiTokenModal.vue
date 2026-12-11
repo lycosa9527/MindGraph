@@ -12,6 +12,7 @@ import I18nText from '@/components/common/I18nText.vue'
 import SwissGlassCard from '@/components/common/SwissGlassCard.vue'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { apiDelete, apiGet, apiPost } from '@/utils/apiClient'
+import { formatInBeijing } from '@/utils/beijingClock'
 
 const props = defineProps<{
   visible: boolean
@@ -160,8 +161,12 @@ function doneTokenView() {
           class="rounded-lg border border-stone-200 bg-stone-50 p-4 text-sm text-stone-600 space-y-2"
         >
           <div>状态：有效</div>
-          <div v-if="status.expires_at">到期：{{ status.expires_at }}</div>
-          <div v-if="status.last_used_at">上次使用：{{ status.last_used_at }}</div>
+          <div v-if="status.expires_at">
+            到期：{{ formatInBeijing(status.expires_at) || status.expires_at }}
+          </div>
+          <div v-if="status.last_used_at">
+            上次使用：{{ formatInBeijing(status.last_used_at) || status.last_used_at }}
+          </div>
           <div
             v-if="status.token"
             class="flex gap-2"
@@ -253,7 +258,7 @@ function doneTokenView() {
           v-if="tokenExpiresAt"
           class="text-xs text-stone-500"
         >
-          有效期至：{{ tokenExpiresAt }}
+          有效期至：{{ formatInBeijing(tokenExpiresAt) || tokenExpiresAt }}
         </div>
         <div class="flex gap-2">
           <input

@@ -1,6 +1,7 @@
 /**
  * Invitation and internal school code helpers — aligned with server utils/invitations.py.
  */
+import { beijingDatePlusYears } from '@/utils/beijingClock'
 
 export const INVITE_SAFE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
 export const ORGANIZATION_NAME_MAX_LENGTH = 200
@@ -63,12 +64,7 @@ export function sanitizeOrganizationName(name: string): string {
 }
 
 export function defaultOrganizationExpiresAtDate(): string {
-  const date = new Date()
-  date.setFullYear(date.getFullYear() + 1)
-  const year = date.getFullYear()
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  return `${year}-${month}-${day}`
+  return beijingDatePlusYears(1)
 }
 
 export function buildOrganizationInviteLink(siteUrl: string, invitationCode: string): string {

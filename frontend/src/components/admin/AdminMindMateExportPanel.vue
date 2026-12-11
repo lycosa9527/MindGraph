@@ -29,7 +29,7 @@ import {
   useMindMateExportConversations,
   useMindMateExportUsers,
 } from '@/composables/queries'
-import { formatInBeijing } from '@/utils/beijingClock'
+import { beijingDayStartMs, beijingWallClock, formatInBeijing } from '@/utils/beijingClock'
 
 const { t } = useLanguage()
 const notify = useNotifications()
@@ -140,25 +140,18 @@ watch(scopeMode, (mode) => {
 // ---------------------------------------------------------------------------
 // Conversations
 // ---------------------------------------------------------------------------
+const BEIJING_DAY_MS = 24 * 60 * 60 * 1000
+
 function startOfDay(value: Date): Date {
-  const day = new Date(value)
-  day.setHours(0, 0, 0, 0)
-  return day
+  return new Date(beijingDayStartMs(value))
 }
 
 function endOfDay(value: Date): Date {
-  const day = new Date(value)
-  day.setHours(23, 59, 59, 999)
-  return day
+  return new Date(beijingDayStartMs(value) + BEIJING_DAY_MS - 1)
 }
 
 function isMidnight(value: Date): boolean {
-  return (
-    value.getHours() === 0 &&
-    value.getMinutes() === 0 &&
-    value.getSeconds() === 0 &&
-    value.getMilliseconds() === 0
-  )
+  return value.getTime() === beijingDayStartMs(value)
 }
 
 /** Date-only picks (00:00 default time) span full calendar days; explicit times are kept. */
@@ -186,10 +179,12 @@ function rangeEpoch(): { start: number | null; end: number | null } {
 
 function startOfWeekMonday(value: Date): Date {
   const day = startOfDay(value)
-  const weekday = day.getDay()
+  const wall = beijingWallClock(day)
+  const weekday = new Date(
+    Date.UTC(Number(wall.year), Number(wall.month) - 1, Number(wall.day))
+  ).getUTCDay()
   const daysFromMonday = weekday === 0 ? 6 : weekday - 1
-  day.setDate(day.getDate() - daysFromMonday)
-  return day
+  return new Date(day.getTime() - daysFromMonday * BEIJING_DAY_MS)
 }
 
 function rangeForPreset(preset: Exclude<DatePreset, 'all'>): [Date, Date] {
@@ -200,10 +195,11 @@ function rangeForPreset(preset: Exclude<DatePreset, 'all'>): [Date, Date] {
   if (preset === 'week') {
     return [startOfWeekMonday(now), now]
   }
+  const wall = beijingWallClock(now)
   if (preset === 'month') {
-    return [new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0), now]
+    return [new Date(Date.parse(`${wall.year}-${wall.month}-01T00:00:00+08:00`)), now]
   }
-  return [new Date(now.getFullYear(), 0, 1, 0, 0, 0, 0), now]
+  return [new Date(Date.parse(`${wall.year}-01-01T00:00:00+08:00`)), now]
 }
 
 function applyDatePreset(preset: DatePreset): void {

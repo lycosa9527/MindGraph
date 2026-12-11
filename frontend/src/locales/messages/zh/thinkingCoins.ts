@@ -28,8 +28,6 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.personal.headline': '购买思维币',
   'thinkingCoins.personal.lead':
     '个人版按次购买思维币，用于 AI 功能消耗。支付成功后立即记入账户余额，可与签到和任务奖励一起使用。',
-  'thinkingCoins.personal.rate': '9.9 元充值 200 思维币。',
-  'thinkingCoins.personal.doNotPay': '当前处于测试阶段，请勿付款。',
   'thinkingCoins.personal.toastPaid': '支付成功，思维币已到账',
   'thinkingCoins.personal.toastPending': '请在支付宝完成付款',
   'thinkingCoins.personal.toastClosed': '这笔订单已关闭',
@@ -49,7 +47,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.personal.confirming': '正在确认支付结果…',
   'thinkingCoins.personal.payFailed': '无法发起支付，请稍后重试',
   'thinkingCoins.personal.marketsOff': '支付宝暂未开通，请稍后再试',
-  'thinkingCoins.personal.testBadge': '测试',
+  'thinkingCoins.personal.planUnavailable': '这个方案暂不可购买',
   'thinkingCoins.insufficientTitle': '思维币不足',
   'thinkingCoins.insufficientBody': '完成下方任务或稍后再试',
   'thinkingCoins.checkedInToday': '今日已签到',

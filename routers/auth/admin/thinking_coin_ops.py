@@ -120,15 +120,20 @@ def _beijing_day_start(day: date) -> datetime:
     return local.astimezone(timezone.utc).replace(tzinfo=None)
 
 
-def _order_coins(listing: MarketListing | None, amount_minor: int) -> int | None:
+def _order_coins(order: MarketOrder) -> int | None:
+    """Coins frozen on the order, else the listing quote, else the legacy rate."""
+    granted = order.granted_coins
+    if isinstance(granted, int) and not isinstance(granted, bool) and granted > 0:
+        return granted
+    listing = order.listing
     extra = listing.extra_json if listing is not None else None
     if isinstance(extra, dict):
         coins = extra.get("coins")
-        if isinstance(coins, int) and coins > 0:
+        if isinstance(coins, int) and not isinstance(coins, bool) and coins > 0:
             return coins
     if is_thinking_coin_topup_listing(listing):
         try:
-            return coins_for_amount_minor(amount_minor)
+            return coins_for_amount_minor(int(order.amount_minor))
         except ValueError:
             return None
     return None
@@ -346,7 +351,7 @@ async def list_orders(
                 "listing_title": listing.title if listing is not None else None,
                 "listing_slug": listing.slug if listing is not None else None,
                 "order_type": _order_type(order),
-                "coins": _order_coins(listing, int(order.amount_minor)),
+                "coins": _order_coins(order),
                 "credited": str(order.id) in credited_ids,
                 "amount_minor": int(order.amount_minor),
                 "currency": order.currency,

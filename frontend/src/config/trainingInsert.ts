@@ -1,6 +1,7 @@
 import { markRotateVar } from '@/config/trainingMarkRotate'
 import { textBubbleHeight, textBubbleWidth } from '@/config/trainingTextBubbles'
 import type { TrainingInsertField, TrainingInsertForm, TrainingStepOverlay } from '@/types/training'
+import { BEIJING_TIME_ZONE } from '@/utils/beijingClock'
 
 export const INSERT_SHAPE_FORMS = [
   'rect',
@@ -192,12 +193,14 @@ export function insertFieldLabel(
       hour: '2-digit',
       minute: '2-digit',
       hourCycle: 'h23',
+      timeZone: BEIJING_TIME_ZONE,
     }).format(now)
   }
   return new Intl.DateTimeFormat(locale, {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
+    timeZone: BEIJING_TIME_ZONE,
   }).format(now)
 }
 

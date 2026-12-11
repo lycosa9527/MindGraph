@@ -28,8 +28,6 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.personal.headline': 'Buy thinking coins',
   'thinkingCoins.personal.lead':
     'The personal edition sells thinking coins for AI use. After payment they land in your balance and can be used with check-in and task rewards.',
-  'thinkingCoins.personal.rate': '9.9 yuan buys 200 thinking coins.',
-  'thinkingCoins.personal.doNotPay': 'This is a test. Please do not pay.',
   'thinkingCoins.personal.toastPaid': 'Payment received. Thinking coins are in your balance.',
   'thinkingCoins.personal.toastPending': 'Finish the payment in Alipay.',
   'thinkingCoins.personal.toastClosed': 'This order is closed.',
@@ -50,7 +48,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.personal.confirming': 'Confirming payment…',
   'thinkingCoins.personal.payFailed': 'Could not start payment. Try again later.',
   'thinkingCoins.personal.marketsOff': 'Alipay is not available yet. Try again later.',
-  'thinkingCoins.personal.testBadge': 'Test',
+  'thinkingCoins.personal.planUnavailable': 'This plan is not available to buy.',
   'thinkingCoins.insufficientTitle': '토큰이 부족합니다',
   'thinkingCoins.insufficientBody': '아래 과제를 완료하거나 나중에 다시 시도하세요',
   'thinkingCoins.checkedInToday': '오늘 출석 완료',

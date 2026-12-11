@@ -48,6 +48,8 @@ ORG_CACHE_TTL = _keys.TTL_ORG
 # Hashes written before this field existed must miss and reload, or @-mentions
 # keep a blank alias until the 24h TTL expires.
 _ORG_HASH_SCHEMA_FIELD = "show_chain_of_thought_oto"
+# Bumped when expires_at moved to UTC digits, so a hash from the old clock reloads.
+_ORG_EXPIRES_CLOCK_FIELD = "expires_clock"
 
 
 class OrganizationCache:
@@ -85,6 +87,7 @@ class OrganizationCache:
             "invitation_code": str(getattr(org, "invitation_code", None) or ""),
             "created_at": created_at_val.isoformat() if created_at_val else "",
             "expires_at": expires_at_val.isoformat() if expires_at_val else "",
+            _ORG_EXPIRES_CLOCK_FIELD: "utc",
             "is_active": "1" if is_active_val else "0",
             "school_tier": str(getattr(org, "school_tier", None) or "trial"),
             "extra_member_seats": str(int(getattr(org, "extra_member_seats", 0) or 0)),
@@ -100,7 +103,8 @@ class OrganizationCache:
 
     def _hash_schema_current(self, data: Mapping[Any, Any]) -> bool:
         """False when a cached hash predates the current org fields."""
-        return _ORG_HASH_SCHEMA_FIELD in redis_hash_to_str(data)
+        normalized = redis_hash_to_str(data)
+        return _ORG_HASH_SCHEMA_FIELD in normalized and _ORG_EXPIRES_CLOCK_FIELD in normalized
 
     def _deserialize_org(self, data: dict[bytes | str, bytes | str]) -> Organization:
         """

@@ -172,22 +172,29 @@ def _build_connect_args() -> dict:
     pair on every new physical connection.  Zero-valued timeouts are omitted so
     operators can opt back into PostgreSQL's default unlimited behaviour.
     """
-    options_parts: list[str] = []
+    # TIMESTAMP WITHOUT TIME ZONE keeps the session zone's wall clock when the
+    # driver sends an aware datetime. The app treats those digits as UTC, so the
+    # session must be UTC even when the server default is Asia/Shanghai.
+    options_parts: list[str] = ["-c timezone=UTC"]
     if statement_timeout_ms > 0:
         options_parts.append(f"-c statement_timeout={statement_timeout_ms}")
     if idle_in_txn_timeout_ms > 0:
         options_parts.append(f"-c idle_in_transaction_session_timeout={idle_in_txn_timeout_ms}")
 
-    args: dict = {
+    return {
         "application_name": application_name,
         "connect_timeout": connect_timeout_s,
+        "options": " ".join(options_parts),
     }
-    if options_parts:
-        args["options"] = " ".join(options_parts)
-    return args
 
 
 _CONNECT_ARGS = _build_connect_args()
+
+
+def postgres_libpq_options() -> str:
+    """libpq ``options`` string applied to every PostgreSQL connection."""
+    return str(_CONNECT_ARGS.get("options") or "")
+
 
 # ``pool_use_lifo=True`` keeps the most recently used connection at the top
 # of the pool (G5).  Under bursty traffic this lets idle connections close

@@ -2,6 +2,7 @@
  * Lesson-study (child channel) deadline display helpers.
  * Product semantics: overdue / due within 7 days / later / none / inactive.
  */
+import { parseApiInstant } from '@/utils/beijingClock'
 
 export type LessonDeadlineBadge =
   | { kind: 'inactive' }
@@ -22,7 +23,7 @@ export function lessonStudyDeadlineBadge(channel: {
   const st = channel.status || ''
   if (st === 'completed' || st === 'archived') return { kind: 'done' }
   if (!channel.deadline) return { kind: 'none' }
-  const t = new Date(channel.deadline).getTime()
+  const t = parseApiInstant(channel.deadline)?.getTime() ?? Number.NaN
   if (Number.isNaN(t)) return { kind: 'none' }
   const ms = t - Date.now()
   if (ms < 0) return { kind: 'overdue' }
@@ -32,7 +33,7 @@ export function lessonStudyDeadlineBadge(channel: {
 }
 
 export function formatDeadlineRelative(iso: string, locale?: string): string {
-  const target = new Date(iso).getTime()
+  const target = parseApiInstant(iso)?.getTime() ?? Number.NaN
   if (Number.isNaN(target)) return ''
   const diffMs = target - Date.now()
   const abs = Math.abs(diffMs)

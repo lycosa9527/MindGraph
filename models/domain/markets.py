@@ -66,6 +66,9 @@ class MarketOrder(Base):
     out_trade_no: Mapped[str] = mapped_column(String(64), unique=True, nullable=False, index=True)
     status: Mapped[str] = mapped_column(String(32), nullable=False, index=True)  # pending | paid | closed | cancelled
     amount_minor: Mapped[int] = mapped_column(Integer, nullable=False)
+    # Coins promised for a thinking-coin topup, frozen at checkout. Null on older
+    # orders and on orders that are not a coin pack.
+    granted_coins: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     currency: Mapped[str] = mapped_column(String(10), default="CNY", nullable=False)
     alipay_trade_no: Mapped[Optional[str]] = mapped_column(String(64), nullable=True, index=True)
     subscription_id: Mapped[Optional[int]] = mapped_column(

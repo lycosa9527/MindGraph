@@ -34,7 +34,11 @@ from services.markets.alipay_common import (
 )
 from services.markets.alipay_notify import verify_async_notify
 from services.markets.alipay_settings import AlipayEnvConfig
-from services.markets.alipay_trade_query import query_paid_trade_fields, query_trade_by_out_trade_no
+from services.markets.alipay_trade_query import (
+    alipay_trade_state,
+    query_paid_trade_fields,
+    query_trade_by_out_trade_no,
+)
 from services.markets.entitlement_service import entitlement_expires_from_listing, grant_or_extend_entitlement
 from services.markets.subscription_service import subscription_period_end
 
@@ -168,6 +172,10 @@ async def fulfill_pending_order_from_query(
         return order
     paid = query_paid_trade_fields(body)
     if paid is None:
+        if alipay_trade_state(body) == "closed":
+            order.status = "closed"
+            await session.commit()
+            await session.refresh(order)
         return order
     if not verify_notify_seller_id(body, cfg.seller_id):
         logger.warning("[Markets] Query seller_id mismatch out_trade_no=%s", order.out_trade_no)

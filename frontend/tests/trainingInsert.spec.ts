@@ -31,7 +31,7 @@ describe('course builder insert objects', () => {
   it('writes one table cell and formats live fields', () => {
     const next = writeTableCell(JSON.stringify(blankTable(2, 2)), 1, 0, '课')
     expect(tableMatrix(next)[1]?.[0]).toBe('课')
-    const now = new Date('2026-12-02T15:04:00')
+    const now = new Date('2026-12-02T07:04:00Z')
     expect(insertFieldLabel('slide', 4, now, 'en-US')).toBe('4')
     expect(insertFieldLabel('time', 1, now, 'en-US')).toBe('15:04')
     expect(insertFieldLabel('date', 1, now, 'en-US')).toContain('2026')

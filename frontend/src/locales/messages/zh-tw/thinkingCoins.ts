@@ -28,8 +28,6 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.personal.headline': '購買思維幣',
   'thinkingCoins.personal.lead':
     '個人版按次購買思維幣，用於 AI 功能消耗。支付成功後立即記入帳戶餘額，可與簽到和任務獎勵一起使用。',
-  'thinkingCoins.personal.rate': '9.9 元充值 200 思維幣。',
-  'thinkingCoins.personal.doNotPay': '目前處於測試階段，請勿付款。',
   'thinkingCoins.personal.toastPaid': '支付成功，思維幣已到帳',
   'thinkingCoins.personal.toastPending': '請在支付寶完成付款',
   'thinkingCoins.personal.toastClosed': '這筆訂單已關閉',
@@ -50,7 +48,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.personal.confirming': '正在確認支付結果…',
   'thinkingCoins.personal.payFailed': '無法發起支付，請稍後重試',
   'thinkingCoins.personal.marketsOff': '支付寶暫未開通，請稍後再試',
-  'thinkingCoins.personal.testBadge': '測試',
+  'thinkingCoins.personal.planUnavailable': '這個方案暫不可購買',
   'thinkingCoins.insufficientTitle': '思維幣不足',
   'thinkingCoins.insufficientBody': '完成下方任務或稍後再試',
   'thinkingCoins.checkedInToday': '今日已簽到',

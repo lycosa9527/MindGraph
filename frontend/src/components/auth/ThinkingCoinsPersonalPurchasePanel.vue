@@ -14,6 +14,7 @@ import {
   fetchThinkingCoinPlans,
   formatThinkingCoinYuan,
   startThinkingCoinAlipayPay,
+  thinkingCoinPayErrorKey,
 } from '@/composables/auth/thinkingCoinTopup'
 import { useFeatureFlags } from '@/composables/core/useFeatureFlags'
 import { useLanguage } from '@/composables/core/useLanguage'
@@ -138,6 +139,23 @@ function markPayFailed(): void {
   notify.errorKey('thinkingCoins.personal.payFailed')
 }
 
+function reportPayError(error: unknown): void {
+  paying.value = false
+  const message = error instanceof Error ? error.message.trim() : ''
+  const key = thinkingCoinPayErrorKey(message)
+  if (key) {
+    payError.value = t(key)
+    notify.errorKey(key)
+    return
+  }
+  if (message) {
+    payError.value = message
+    notify.error(message)
+    return
+  }
+  markPayFailed()
+}
+
 async function pay(): Promise<void> {
   if (payDisabled.value) {
     return
@@ -159,8 +177,8 @@ async function pay(): Promise<void> {
     if (formBlocked) {
       markPayFailed()
     }
-  } catch {
-    markPayFailed()
+  } catch (error) {
+    reportPayError(error)
   } finally {
     document.removeEventListener('securitypolicyviolation', onPolicyViolation)
   }
@@ -245,9 +263,6 @@ onUnmounted(() => {
       <h3 class="tc-pack-name">
         {{ shownTitle }}
       </h3>
-      <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
-        <I18nText k="thinkingCoins.personal.testBadge" />
-      </span>
     </div>
     <div
       class="tc-plan-tagline"
@@ -288,9 +303,6 @@ onUnmounted(() => {
         />
         <Check class="h-4 w-4 shrink-0 text-stone-400" />
       </li>
-      <li class="text-rose-600">
-        <I18nText k="thinkingCoins.personal.doNotPay" />
-      </li>
       <li
         v-if="!marketsReady"
         class="text-stone-500"
@@ -329,17 +341,6 @@ onUnmounted(() => {
           </li>
         </ul>
       </div>
-    </div>
-
-    <div
-      class="flex flex-col gap-1 rounded-2xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-6"
-    >
-      <p class="font-semibold text-amber-950">
-        <I18nText k="thinkingCoins.personal.rate" />
-      </p>
-      <p class="font-semibold text-rose-700">
-        <I18nText k="thinkingCoins.personal.doNotPay" />
-      </p>
     </div>
 
     <div class="rounded-2xl border border-stone-200 bg-stone-50/80 p-4">

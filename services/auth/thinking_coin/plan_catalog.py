@@ -32,6 +32,7 @@ _NOTE_MAX = 80
 _PLAN_MAX = 16
 _PRICE_MINOR_MAX = 10_000_000
 _COINS_MAX = 1_000_000
+_NOT_ONE_TIME_KEYS = frozenset({"trial", "pro", "annual"})
 
 
 class PlanUnavailableError(Exception):
@@ -56,8 +57,12 @@ class CoinPlan:
 
     @property
     def purchasable(self) -> bool:
-        """Listed paid plans can open Alipay. The trial row is a signup grant."""
-        return self.key != "trial" and self.listed and self.price_minor > 0 and self.coins > 0
+        """One-time packs can open Alipay.
+
+        The trial row is a signup grant. Monthly and annual rows stay on the
+        page as upcoming plans; they are not sold as a single coin pack.
+        """
+        return self.key not in _NOT_ONE_TIME_KEYS and self.listed and self.price_minor > 0 and self.coins > 0
 
     def as_dict(self) -> dict[str, Any]:
         """JSON stored in the console catalog."""
@@ -83,15 +88,20 @@ class CoinPlan:
         }
 
 
-def listing_slug_for(plan: CoinPlan) -> str:
-    """Stable listing slug. The original pack keeps its existing slug.
+def price_listing_slug(plan: CoinPlan) -> str:
+    """Slug that includes the price, so an older listing is not repriced."""
+    return f"tc-{plan.key}-{plan.price_minor}-{plan.coins}"[:64]
 
-    Other prices get their own slug so a later edit does not reprice an order
-    that already points at the previous listing.
+
+def listing_slug_for(plan: CoinPlan) -> str:
+    """Preferred listing slug. The default pack reuses the original slug.
+
+    That slug was first created for the 1-yuan test checkout. When it still
+    holds a different price, checkout uses ``price_listing_slug`` instead.
     """
     if plan.key == "pack" and plan.price_minor == DEFAULT_PACK_PRICE_MINOR and plan.coins == DEFAULT_PACK_COINS:
         return PACK_LISTING_SLUG
-    return f"tc-{plan.key}-{plan.price_minor}-{plan.coins}"[:64]
+    return price_listing_slug(plan)
 
 
 def default_plans(signup_grant: int) -> list[CoinPlan]:

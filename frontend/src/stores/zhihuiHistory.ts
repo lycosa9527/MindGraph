@@ -8,6 +8,7 @@ import { defineStore } from 'pinia'
 
 import { eventBus } from '@/composables/core/useEventBus'
 import { apiDelete, apiGet } from '@/utils/apiClient'
+import { parseApiInstant } from '@/utils/beijingClock'
 
 export type ZhihuiConversationStatus =
   'queued' | 'planning' | 'generating' | 'complete' | 'partial' | 'failed' | 'cancelled'
@@ -141,19 +142,9 @@ export const useZhihuiHistoryStore = defineStore('zhihuiHistory', () => {
   )
 
   const sortedItems = computed(() => {
-    return [...items.value].sort((a, b) => {
-      const ta = a.updated_at
-        ? Date.parse(a.updated_at)
-        : a.created_at
-          ? Date.parse(a.created_at)
-          : 0
-      const tb = b.updated_at
-        ? Date.parse(b.updated_at)
-        : b.created_at
-          ? Date.parse(b.created_at)
-          : 0
-      return tb - ta
-    })
+    const stamp = (row: ZhihuiConversationItem): number =>
+      parseApiInstant(row.updated_at || row.created_at)?.getTime() ?? 0
+    return [...items.value].sort((a, b) => stamp(b) - stamp(a))
   })
 
   function mergeDetail(detail: ZhihuiConversationItem): void {

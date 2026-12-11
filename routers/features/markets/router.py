@@ -27,8 +27,8 @@ from routers.features.markets.helpers import require_markets_enabled
 from services.auth.thinking_coin.alipay_topup import (
     THINKING_COIN_TOPUP_KIND,
     TOPUP_RETURN_PATH,
-    coins_for_amount_minor,
-    coins_from_listing,
+    close_expired_pending_topups,
+    coins_promised_on_order,
 )
 from services.markets.alipay_agreement_sign import build_agreement_sign_form_html
 from services.markets.alipay_agreement_unsign import unsign_agreement
@@ -322,12 +322,7 @@ async def pay_order(
     if listing.listing_kind == THINKING_COIN_TOPUP_KIND:
         return_path = TOPUP_RETURN_PATH
         extra_query = {"tab": "personal"}
-        coins = coins_from_listing(listing)
-        if coins is None or int(listing.price_minor) != int(order.amount_minor):
-            try:
-                coins = coins_for_amount_minor(order.amount_minor)
-            except ValueError:
-                coins = None
+        coins = coins_promised_on_order(order)
         if coins is not None:
             subject = f"思维币 {coins}"
 
@@ -377,10 +372,17 @@ async def get_order(
                     ) from None
         if order.status == "paid":
             alipay_state = "paid"
+        elif order.status == "closed":
+            alipay_state = "closed"
         else:
             alipay_state = alipay_trade_state(body)
             if alipay_state == "paid":
                 alipay_state = "pending"
+            elif await close_expired_pending_topups(db, user.id):
+                await db.commit()
+                await db.refresh(order)
+                if order.status == "closed":
+                    alipay_state = "closed"
     return _order_out(order, alipay_state=alipay_state)
 
 
@@ -399,6 +401,8 @@ async def my_orders(
 ) -> list[OrderOut]:
     """My orders."""
     require_markets_enabled()
+    if await close_expired_pending_topups(db, user.id):
+        await db.commit()
     repo = MarketOrderRepository(db)
     rows = await repo.list_for_user(
         user.id,

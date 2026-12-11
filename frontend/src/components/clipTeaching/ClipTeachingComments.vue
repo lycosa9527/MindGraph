@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 
 import { useLanguage } from '@/composables/core/useLanguage'
+import { formatInBeijing } from '@/utils/beijingClock'
 import type { ClipComment } from '@/utils/clipTeachingApi'
 
 defineProps<{
@@ -36,9 +37,7 @@ function sendReply(parentId: number): void {
 
 function stamp(value: string | null): string {
   if (!value) return ''
-  const parsed = new Date(value)
-  if (Number.isNaN(parsed.getTime())) return value
-  return parsed.toLocaleString()
+  return formatInBeijing(value) || value
 }
 </script>
 

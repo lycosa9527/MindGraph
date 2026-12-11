@@ -63,6 +63,7 @@ from utils.auth.admin_scope import (
     org_filter,
     panel_org_table_filter,
 )
+from utils.auth.datetime_compat import as_utc_naive
 from utils.auth.mindbot_token_stats import add_token_period, aggregate_mindbot_token_totals
 from utils.auth.org_privatization import org_privatization_list_field
 from utils.auth.role_constants import ROLE_TEACHER, SCHOOL_ADMIN_ROLES, normalize_role
@@ -381,7 +382,7 @@ async def create_organization_admin(
         expires_str = request.get("expires_at")
         if expires_str:
             try:
-                expires_at_value = datetime.fromisoformat(str(expires_str).replace("Z", "+00:00"))
+                expires_at_value = as_utc_naive(datetime.fromisoformat(str(expires_str).replace("Z", "+00:00")))
             except ValueError as exc:
                 error_msg = Messages.error("invalid_date_format", lang)
                 raise HTTPException(
@@ -549,11 +550,8 @@ async def update_organization_admin(
         expires_str = request.get("expires_at")
         if expires_str:
             try:
-                setattr(
-                    org,
-                    "expires_at",
-                    datetime.fromisoformat(expires_str.replace("Z", "+00:00")),
-                )
+                parsed_expiry = datetime.fromisoformat(expires_str.replace("Z", "+00:00"))
+                setattr(org, "expires_at", as_utc_naive(parsed_expiry))
             except ValueError as exc:
                 error_msg = Messages.error("invalid_date_format", lang)
                 raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=error_msg) from exc

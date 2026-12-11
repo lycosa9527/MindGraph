@@ -16,3 +16,8 @@ def as_utc_aware(dt: datetime) -> datetime:
     if dt.tzinfo is None:
         return dt.replace(tzinfo=UTC)
     return dt.astimezone(UTC)
+
+
+def as_utc_naive(dt: datetime) -> datetime:
+    """UTC wall clock with tzinfo removed, for a timestamp-without-time-zone column."""
+    return as_utc_aware(dt).replace(tzinfo=None)

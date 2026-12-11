@@ -14,8 +14,8 @@ describe('testServerBanner', () => {
     vi.useRealTimers()
   })
 
-  it('localCalendarDayKey formats YYYY-MM-DD', () => {
-    expect(localCalendarDayKey(new Date(2026, 6, 10))).toBe('2026-07-10')
+  it('localCalendarDayKey formats the Beijing calendar day', () => {
+    expect(localCalendarDayKey(new Date('2026-07-09T16:00:00Z'))).toBe('2026-07-10')
   })
 
   it('defaults to not shown today', () => {
@@ -25,7 +25,7 @@ describe('testServerBanner', () => {
 
   it('marks and gates the same calendar day', () => {
     vi.useFakeTimers()
-    vi.setSystemTime(new Date(2026, 6, 10, 9, 0, 0))
+    vi.setSystemTime(new Date('2026-07-10T01:00:00Z'))
     markTestServerBannerShownToday()
     expect(hasShownTestServerBannerToday()).toBe(true)
     expect(shouldShowTestServerBannerOnVisit()).toBe(false)
@@ -34,7 +34,7 @@ describe('testServerBanner', () => {
 
   it('always shows on /auth and /login even after daily dismiss', () => {
     vi.useFakeTimers()
-    vi.setSystemTime(new Date(2026, 6, 10, 9, 0, 0))
+    vi.setSystemTime(new Date('2026-07-10T01:00:00Z'))
     markTestServerBannerShownToday()
     expect(shouldShowTestServerBannerOnVisit('/auth')).toBe(true)
     expect(shouldShowTestServerBannerOnVisit('/login')).toBe(true)
@@ -42,11 +42,11 @@ describe('testServerBanner', () => {
 
   it('shows again on the next calendar day', () => {
     vi.useFakeTimers()
-    vi.setSystemTime(new Date(2026, 6, 10, 23, 0, 0))
+    vi.setSystemTime(new Date('2026-07-10T15:00:00Z'))
     markTestServerBannerShownToday()
     expect(shouldShowTestServerBannerOnVisit()).toBe(false)
 
-    vi.setSystemTime(new Date(2026, 6, 11, 0, 5, 0))
+    vi.setSystemTime(new Date('2026-07-10T16:05:00Z'))
     expect(shouldShowTestServerBannerOnVisit()).toBe(true)
   })
 })
