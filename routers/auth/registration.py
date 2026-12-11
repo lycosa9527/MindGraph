@@ -169,7 +169,7 @@ async def register(
     http_request: Request,
     response: Response,
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """
@@ -404,7 +404,7 @@ async def register_with_sms(
     http_request: Request,
     response: Response,
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """

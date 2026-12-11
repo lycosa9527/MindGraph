@@ -406,7 +406,7 @@ async def generate_from_web_content(
     req: WebContentGenerateRequest,
     request: Request,
     current_user: Optional[User] = Depends(get_current_user_or_api_key),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Generate a mind map specification from extracted web page text (mind map only).
@@ -435,7 +435,7 @@ async def canvas_generate_mindmap_from_document(
     req: CanvasDocumentMindmapRequest,
     request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Canvas document summary panel — text paste, uploaded doc, or web URL."""
     await assert_student_ai_capability(db, current_user, request, "file_generate")
@@ -462,7 +462,7 @@ async def canvas_generate_mindmap_from_document_file(
     language: str = Form("zh"),
     diagram_type: Optional[str] = Form(None),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Canvas document summary panel — extract PDF/DOCX text then generate the open diagram type."""
     await assert_student_ai_capability(db, current_user, request, "file_generate")
@@ -521,7 +521,7 @@ async def canvas_generate_mindmap_from_image(
     generation_instructions: Optional[str] = Form(None),
     diagram_type: Optional[str] = Form(None),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Vision auto-detect hand-drawn mind maps; else OCR text then generate.
 
@@ -655,7 +655,7 @@ async def canvas_generate_mindmap_from_package(
     req: GenerateMindmapFromPackageRequest,
     request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Generate mind map from a Document Summary package (extracted markdown or RAG)."""
     await assert_student_ai_capability(db, current_user, request, "file_generate")

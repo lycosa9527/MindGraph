@@ -104,7 +104,7 @@ async def get_stats_trends_admin(
     days: Optional[int] = 30,  # Number of days to look back
     service: Optional[str] = None,  # For tokens: 'mindgraph' | 'mindmate' to filter by service
     _scope: AdminScope = Depends(require_admin_stats_read),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     _lang: str = Depends(get_language_dependency),
 ) -> Dict[str, Any]:
     """Get time-series trends data for dashboard charts."""
@@ -311,7 +311,7 @@ async def get_school_token_trends(
     hourly: bool = False,
     service: Optional[str] = None,
     scope: AdminScope = Depends(require_school_dashboard_read),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ) -> Dict[str, Any]:
     """
@@ -356,7 +356,7 @@ async def get_organization_token_trends_admin(
     hourly: bool = False,  # If True, return hourly data (only for days=1)
     service: Optional[str] = None,  # 'mindgraph' | 'mindmate' to filter by service
     scope: AdminScope = Depends(require_organization_trends_read),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ) -> Dict[str, Any]:
     """Get token usage trends for a specific organization."""
@@ -559,7 +559,7 @@ async def get_user_token_trends_admin(
     hourly: bool = False,  # If True, return hourly data (only for days=1)
     service: Optional[str] = None,
     scope: AdminScope = Depends(require_admin_stats_read),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ) -> Dict[str, Any]:
     """Get token usage trends for a specific user."""

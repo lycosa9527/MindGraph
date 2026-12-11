@@ -92,7 +92,7 @@ def _user_for_admin_env_token(user_pool: dict[int, User], token: str) -> User | 
 
 @router.get("/admin/admins", dependencies=[Depends(require_settings_roles)])
 async def list_admins(
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     List all users with superadmin role in database (ADMIN ONLY).
@@ -181,7 +181,7 @@ def _mask_user_phone(phone: str | None) -> str:
 @router.get("/admin/platform-role-members", dependencies=[Depends(require_settings_roles)])
 async def list_platform_role_members(
     role: str = Query(..., description="platform_bd or expert"),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     List users with a platform-tier role (platform_bd or expert) for role control.
@@ -216,7 +216,7 @@ async def update_user_role(
     user_id: int,
     role: str = Query(..., description="New canonical role slug"),
     scope: AdminScope = Depends(require_settings_roles),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """

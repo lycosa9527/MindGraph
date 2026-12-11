@@ -177,7 +177,6 @@ async def stop_online_collab_impl(diagram_id: str, user_id: int) -> bool:
             )
             try:
                 cache = get_diagram_cache()
-                await cache.invalidate_user_list(user_id)
                 await cache.invalidate_diagram(user_id, diagram_id)
             except BACKGROUND_INFRA_ERRORS as cache_exc:
                 logger.debug(
@@ -289,7 +288,6 @@ async def stop_online_collab_for_room_idle_impl(
             if owner_id is not None:
                 try:
                     cache = get_diagram_cache()
-                    await cache.invalidate_user_list(int(owner_id))
                     await cache.invalidate_diagram(int(owner_id), diagram_id)
                 except BACKGROUND_INFRA_ERRORS as cache_exc:
                     logger.debug(

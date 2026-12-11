@@ -18,7 +18,7 @@ from services.learning_space.glasses_contract import (
     sheet_id_from_payload,
 )
 from services.learning_space.glasses_events import publish_glasses_event
-from services.redis.redis_client import get_redis
+from services.redis.redis_async_client import get_async_redis
 from services.utils.error_types import REDIS_ERRORS
 from utils.db.session_open import system_rls_session
 
@@ -32,29 +32,29 @@ def remote_key(user_id: int) -> str:
     return f"{KEY_PREFIX}{int(user_id)}"
 
 
-def push_remote_action(redis: Any, user_id: int, action: str) -> bool:
+async def push_remote_action(redis: Any, user_id: int, action: str) -> bool:
     """Append one action. False when the action is unknown or Redis refuses."""
     act = normalize_remote_action(action)
     if redis is None or not act:
         return False
     key = remote_key(user_id)
     try:
-        redis.rpush(key, act)
-        redis.ltrim(key, -MAX_QUEUED, -1)
-        redis.expire(key, TTL_SECONDS)
+        async with redis.pipeline(transaction=True) as pipe:
+            pipe.rpush(key, act)
+            pipe.ltrim(key, -MAX_QUEUED, -1)
+            pipe.expire(key, TTL_SECONDS)
+            await pipe.execute()
     except REDIS_ERRORS:
         return False
     return True
 
 
-def take_remote_actions(redis: Any, user_id: int) -> list[str]:
-    """Read and clear the queue, oldest first."""
+async def take_remote_actions(redis: Any, user_id: int) -> list[str]:
+    """Pop the queue atomically, oldest first."""
     if redis is None:
         return []
-    key = remote_key(user_id)
     try:
-        raw = redis.lrange(key, 0, -1) or []
-        redis.delete(key)
+        raw = await redis.lpop(remote_key(user_id), MAX_QUEUED) or []
     except REDIS_ERRORS:
         return []
     actions: list[str] = []
@@ -86,7 +86,7 @@ async def enqueue_glasses_remote(token: str, action: str) -> dict[str, str | boo
     owner = await _bound_owner_id(token)
     if owner is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Glasses are not bound")
-    if not push_remote_action(get_redis(), owner, act):
+    if not await push_remote_action(get_async_redis(), owner, act):
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="Remote queue is unavailable")
     await publish_glasses_event(owner, "remote")
     return {"ok": True, "display": REMOTE_DISPLAY[act]}
@@ -94,4 +94,4 @@ async def enqueue_glasses_remote(token: str, action: str) -> dict[str, str | boo
 
 async def drain_glasses_remote(user_id: int) -> dict[str, list[str]]:
     """Actions waiting for the signed-in editor. An empty list is the idle case."""
-    return {"actions": take_remote_actions(get_redis(), int(user_id))}
+    return {"actions": await take_remote_actions(get_async_redis(), int(user_id))}

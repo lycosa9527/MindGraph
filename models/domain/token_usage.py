@@ -55,6 +55,7 @@ class TokenUsage(Base):
 
     response_time: Mapped[float | None] = mapped_column(Float)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC))
+    stream_entry_id: Mapped[str | None] = mapped_column(String(64))
 
     user: Mapped["User | None"] = relationship("User", foreign_keys=[user_id], lazy="select")
     organization: Mapped["Organization | None"] = relationship(
@@ -68,6 +69,7 @@ class TokenUsage(Base):
         Index("idx_token_usage_user_date", "user_id", "created_at"),
         Index("idx_token_usage_org_date", "organization_id", "created_at"),
         Index("idx_token_usage_api_key_date", "api_key_id", "created_at"),
+        Index("uq_token_usage_stream_entry_id", "stream_entry_id", unique=True),
     )
 
     def __repr__(self) -> str:

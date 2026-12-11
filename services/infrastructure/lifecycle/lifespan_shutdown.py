@@ -39,7 +39,6 @@ from services.online_collab.spec.online_collab_live_spec_shutdown import (
     flush_all_live_specs_on_shutdown,
 )
 from services.redis.cache.redis_api_key_usage_flush import flush_api_key_usage_to_db
-from services.redis.cache.redis_diagram_cache import get_diagram_cache
 from services.redis.redis_token_buffer import get_token_tracker
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS, DATABASE_ERRORS, REDIS_ERRORS
 from services.utils.update_notifier import update_notifier
@@ -275,15 +274,6 @@ async def run_lifespan_shutdown(
     except (*BACKGROUND_INFRA_ERRORS, *REDIS_ERRORS) as exc:
         if is_main_worker:
             logger.warning("Failed to flush TokenTracker: %s", exc)
-
-    try:
-        diagram_cache = get_diagram_cache()
-        await diagram_cache.flush()
-        if is_main_worker:
-            logger.info("Diagram cache flushed")
-    except (*BACKGROUND_INFRA_ERRORS, *REDIS_ERRORS) as exc:
-        if is_main_worker:
-            logger.warning("Failed to flush diagram cache: %s", exc)
 
     try:
         await shutdown_sms_service()

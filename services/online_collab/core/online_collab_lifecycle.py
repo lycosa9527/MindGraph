@@ -185,7 +185,7 @@ WHEN MATCHED THEN
         workshop_started_at      = NULL,
         workshop_expires_at      = NULL,
         workshop_duration_preset = NULL
-RETURNING t.id, s.workshop_code
+RETURNING t.id, s.workshop_code, t.user_id
 """)
                 merge_result = await db.execute(merge_stmt, {"now": now})
                 rows = merge_result.all()
@@ -195,6 +195,7 @@ RETURNING t.id, s.workshop_code
                 legacy_ids = [row[0] for row in legacy_rows.all()]
 
                 codes_to_purge: list[str] = [r[1] for r in rows if r[1]]
+                owners_to_refresh: set[int] = {r[2] for r in rows if r[2] is not None}
 
                 await db.commit()
                 cleaned_count = len(cleared_ids)
@@ -238,6 +239,7 @@ RETURNING t.id, s.workshop_code
                             diagram.workshop_expires_at = None
                             diagram.workshop_duration_preset = None
                             cleaned_count += 1
+                            owners_to_refresh.add(diagram.user_id)
                             try:
                                 await purge_online_collab_redis_keys(
                                     redis,
@@ -251,6 +253,10 @@ RETURNING t.id, s.workshop_code
                                 )
                     if legacy_diagrams:
                         await db.commit()
+
+                diagram_cache = get_diagram_cache()
+                for owner_id in owners_to_refresh:
+                    await diagram_cache.invalidate_user_list(owner_id)
 
                 if cleaned_count > 0:
                     logger.info(

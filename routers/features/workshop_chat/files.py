@@ -34,7 +34,7 @@ async def upload_file(
     file: UploadFile = File(...),
     message_id: int = 0,
     dm_id: int = 0,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Upload a file attachment.
@@ -69,7 +69,7 @@ async def upload_file(
 async def embed_library_diagram_png(
     diagram_id: str,
     request: Request,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Render a library diagram to PNG, store it on COS, return a download URL.
@@ -116,7 +116,7 @@ async def embed_library_diagram_png(
 @router.get("/attachments/{attachment_id}")
 async def get_attachment(
     attachment_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Get attachment metadata by ID (channel/DM membership required)."""
@@ -129,7 +129,7 @@ async def get_attachment(
 @router.get("/attachments/{attachment_id}/download")
 async def download_attachment(
     attachment_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Stream a local file or 302 to a short-lived COS URL after access check."""

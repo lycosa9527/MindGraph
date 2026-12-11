@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': '取引履歴',
   'thinkingCoins.ledgerEmpty': '取引はまだありません',
   'thinkingCoins.checkInSuccess': 'チェックインしました',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': '価格未定',
   'thinkingCoins.comingSoon': '近日公開',
   'thinkingCoins.personalTab': '個人',

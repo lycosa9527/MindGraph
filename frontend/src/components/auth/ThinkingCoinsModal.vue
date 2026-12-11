@@ -237,8 +237,10 @@ async function loadMoreLedger(): Promise<void> {
   }
   ledgerLoading.value = true
   try {
-    ledgerPage.value += 1
-    await fetchLedger(ledgerPage.value, LEDGER_PAGE_SIZE, true)
+    const nextPage = ledgerPage.value + 1
+    if (await fetchLedger(nextPage, LEDGER_PAGE_SIZE, true)) {
+      ledgerPage.value = nextPage
+    }
   } finally {
     ledgerLoading.value = false
   }

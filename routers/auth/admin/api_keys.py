@@ -50,7 +50,7 @@ def mask_api_key_for_display(raw_key: str) -> str:
 async def list_api_keys_admin(
     _request: Request,
     _scope: AdminScope = Depends(require_settings_tokens),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     _lang: str = Depends(get_language_dependency),
 ) -> List[Dict[str, Any]]:
     """List all API keys with usage stats (ADMIN ONLY)"""
@@ -136,7 +136,7 @@ async def create_api_key_admin(
     request_body: dict,
     _http_request: Request,
     _scope: AdminScope = Depends(require_settings_tokens),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: str = Depends(get_language_dependency),
 ) -> Dict[str, Any]:
     """Create new API key (ADMIN ONLY)"""
@@ -176,7 +176,7 @@ async def update_api_key_admin(
     request_body: dict,
     _http_request: Request,
     _scope: AdminScope = Depends(require_settings_tokens),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: str = Depends(get_language_dependency),
 ) -> Dict[str, Any]:
     """Update API key settings (ADMIN ONLY)"""
@@ -201,6 +201,7 @@ async def update_api_key_admin(
     except DATABASE_ERRORS:
         await db.rollback()
         raise
+    await api_key_cache.invalidate(key_record.key)
 
     return {
         "message": Messages.success("api_key_updated", lang),
@@ -219,7 +220,7 @@ async def delete_api_key_admin(
     key_id: int,
     _request: Request,
     _scope: AdminScope = Depends(require_settings_tokens),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: str = Depends(get_language_dependency),
 ) -> Dict[str, str]:
     """Delete/revoke API key (ADMIN ONLY)"""
@@ -229,12 +230,14 @@ async def delete_api_key_admin(
         raise HTTPException(status_code=404, detail=error_msg)
 
     key_name = key_record.name
+    raw_key = key_record.key
     await db.delete(key_record)
     try:
         await db.commit()
     except DATABASE_ERRORS:
         await db.rollback()
         raise
+    await api_key_cache.invalidate(raw_key)
 
     return {"message": f"API key '{key_name}' deleted successfully"}
 
@@ -244,7 +247,7 @@ async def toggle_api_key_admin(
     key_id: int,
     _request: Request,
     _scope: AdminScope = Depends(require_settings_tokens),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: str = Depends(get_language_dependency),
 ) -> Dict[str, Any]:
     """Toggle API key active status (ADMIN ONLY)"""
@@ -259,6 +262,7 @@ async def toggle_api_key_admin(
     except DATABASE_ERRORS:
         await db.rollback()
         raise
+    await api_key_cache.invalidate(key_record.key)
 
     if key_record.is_active:
         message = Messages.success("api_key_activated", lang, key_record.name)

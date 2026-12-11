@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'Poengforbruk omsetning',
   'thinkingCoins.ledgerEmpty': 'Ingen løperekorder ennå',
   'thinkingCoins.checkInSuccess': 'Logg på vellykket',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'Pris fastsettes',
   'thinkingCoins.comingSoon': 'Følg med',
   'thinkingCoins.personalTab': 'Personlig versjon',

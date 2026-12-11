@@ -43,14 +43,14 @@ TTL_API_KEY = 300  # 5 min
 # User API token cache  (redis_user_token_cache.py) — OpenClaw mgat_ tokens
 # ---------------------------------------------------------------------------
 USER_TOKEN_BY_HASH = "usertoken:hash:{hash}"
-TTL_USER_TOKEN = 90 * 86_400  # 90 days (matches default token expiry)
+TTL_USER_TOKEN = 300  # 5 min; bounds how long a revoked token can survive a read/revoke race
 
 # ---------------------------------------------------------------------------
 # Diagram cache  (_redis_diagram_cache_helpers.py / redis_diagram_cache.py)
 # ---------------------------------------------------------------------------
 DIAGRAM = "diagram:{user_id}:{diagram_id}"
-DIAGRAMS_USER_META = "diagrams:user:{user_id}:meta"
 DIAGRAMS_USER_LIST = "diagrams:user:{user_id}:list"
+DIAGRAMS_USER_LIST_GEN = "diagrams:user:{user_id}:list:gen"
 TTL_DIAGRAM = int(os.getenv("DIAGRAM_CACHE_TTL", "604800"))  # 7 d default
 
 # ---------------------------------------------------------------------------
@@ -137,7 +137,8 @@ TTL_RATE_DEFAULT = int(os.getenv("RATE_LIMIT_DEFAULT_WINDOW_MINUTES", "15")) * 6
 # ---------------------------------------------------------------------------
 TOKENS_STREAM = "tokens:stream"
 TOKENS_STATS = "tokens:stats"
-# No TTL — stream is consumed by background worker
+TOKENS_DEAD_LETTER = "tokens:stream:dead"
+# No TTL — stream is consumed by background worker; dead letters are capped by MAXLEN
 
 # Per-user daily token cap enforcement (redis_user_daily_token.py)
 USER_DAILY_TOKENS = "tokens:daily:user:{user_id}:{beijing_date}"

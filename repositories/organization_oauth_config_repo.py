@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Optional
 
 from sqlalchemy import select
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.domain.organization_oauth_config import OrganizationOauthConfig
@@ -26,9 +27,14 @@ class OrganizationOauthConfigRepository:
         row = await self.get_by_org(organization_id)
         if row is not None:
             return row
-        row = OrganizationOauthConfig(organization_id=int(organization_id))
-        self._db.add(row)
-        await self._db.flush()
+        await self._db.execute(
+            pg_insert(OrganizationOauthConfig)
+            .values(organization_id=int(organization_id))
+            .on_conflict_do_nothing(index_elements=[OrganizationOauthConfig.organization_id])
+        )
+        row = await self.get_by_org(organization_id)
+        if row is None:
+            raise RuntimeError("organization_oauth_config_insert_failed")
         return row
 
     async def upsert(

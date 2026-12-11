@@ -34,6 +34,7 @@ from sqlalchemy import select
 
 from models.domain.auth import Organization
 from services.redis.cache.redis_cache_stampede import with_stampede_lock
+from services.redis.cache.redis_hash_fill import fill_hash_if_absent
 from services.redis import keys as _keys
 from services.redis.redis_async_client import get_async_redis
 from services.redis.redis_client import is_redis_available
@@ -255,8 +256,36 @@ class OrganizationCache:
                 return None
 
         if org is not None:
-            await self.cache_org(org)
+            await self._cache_org_if_absent(org)
         return org
+
+    async def _cache_org_if_absent(self, org: Organization) -> bool:
+        """Cache-aside fill after a DB read: never replaces a hash a writer stored."""
+        if not is_redis_available():
+            return False
+        redis_client = get_async_redis()
+        if not redis_client:
+            return False
+        org_id = int(getattr(org, "id", 0))
+        index_keys = []
+        org_code = getattr(org, "code", None)
+        if org_code:
+            index_keys.append(_keys.ORG_BY_CODE.format(code=org_code))
+        org_invite = getattr(org, "invitation_code", None)
+        if org_invite:
+            index_keys.append(_keys.ORG_BY_INVITE.format(invite_code=org_invite))
+        try:
+            return await fill_hash_if_absent(
+                redis_client,
+                _keys.ORG_BY_ID.format(org_id=org_id),
+                self._serialize_org(org),
+                index_keys,
+                str(org_id),
+                ORG_CACHE_TTL,
+            )
+        except REDIS_ERRORS as exc:
+            logger.warning("[OrgCache] Cache-aside fill failed for org ID %s: %s", org_id, exc)
+            return False
 
     async def _load_from_database(
         self,
@@ -328,6 +357,7 @@ class OrganizationCache:
                     "[OrgCache] Stale org hash for ID %s, reloading from database",
                     org_id,
                 )
+                await redis.delete(key)
                 return await self._load_from_database(org_id=org_id)
 
             if cached:

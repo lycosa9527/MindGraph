@@ -54,6 +54,7 @@ from services.online_collab.spec.online_collab_live_spec_shutdown import (
     collab_live_spec_durability_alerts,
 )
 from services.redis.redis_async_client import get_async_redis
+from services.redis.redis_circuit_breaker import breaker_snapshot
 from services.redis.redis_client import is_redis_available
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS, DATABASE_ERRORS, REDIS_ERRORS
 from utils.auth import get_current_user
@@ -384,50 +385,13 @@ async def redis_health_check(_current_user: User = Depends(get_current_user)):
     """
     Redis health check endpoint.
 
-    Returns Redis connection status, memory usage, and hot keys (Redis >= 8.6).
-    All Redis I/O uses the native async client with a 2-second timeout so the
-    endpoint never blocks the event loop or hangs indefinitely.
+    Returns Redis connection status, memory usage, hot keys (Redis >= 8.6) and
+    the per-process circuit breaker state. All Redis I/O uses the native async
+    client with a 2-second timeout so the endpoint never hangs.
     """
-    if not is_redis_available():
-        return {"status": "unavailable", "message": "Redis not connected"}
-
-    redis_client = get_async_redis()
-    if redis_client is None:
-        return {"status": "unavailable", "message": "Async Redis client not initialized"}
-
-    try:
-        ping_ok = await asyncio.wait_for(
-            cast(Awaitable[bool], redis_client.ping()),
-            timeout=2.0,
-        )
-        if not ping_ok:
-            return {"status": "unhealthy", "message": "Ping failed"}
-
-        info = await asyncio.wait_for(_cached_redis_info(redis_client, "server"), timeout=2.0)
-
-        memory = await asyncio.wait_for(
-            _fetch_redis_memory_stats(redis_client),
-            timeout=2.0,
-        )
-        hotkeys = await asyncio.wait_for(
-            _fetch_redis_hotkeys(redis_client),
-            timeout=2.0,
-        )
-
-        result: Dict[str, Any] = {
-            "status": "healthy",
-            "version": info.get("redis_version", "unknown"),
-            "uptime_seconds": info.get("uptime_in_seconds", 0),
-            "memory": memory,
-        }
-        if hotkeys is not None:
-            result["hotkeys"] = hotkeys
-        return result
-
-    except asyncio.TimeoutError:
-        return {"status": "unhealthy", "message": "Redis health check timed out"}
-    except REDIS_ERRORS as exc:
-        return {"status": "error", "error": str(exc)}
+    result = await _check_redis_health()
+    result["circuit_breaker"] = breaker_snapshot()
+    return result
 
 
 def _collect_pool_stats(pool_obj: Any) -> Dict[str, Any]:

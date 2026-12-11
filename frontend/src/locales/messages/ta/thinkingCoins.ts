@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'புள்ளி நுகர்வு விற்றுமுதல்',
   'thinkingCoins.ledgerEmpty': 'இதுவரை இயங்கும் பதிவுகள் இல்லை',
   'thinkingCoins.checkInSuccess': 'வெற்றிகரமாக உள்நுழைக',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'விலை நிர்ணயிக்கப்படும்',
   'thinkingCoins.comingSoon': 'காத்திருங்கள்',
   'thinkingCoins.personalTab': 'தனிப்பட்ட பதிப்பு',

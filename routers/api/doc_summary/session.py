@@ -139,7 +139,7 @@ async def start_doc_summary_session(
     request: DocSummarySessionStartRequest,
     http_request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Resume or create the Document Summary package for the current canvas session."""
     service = KnowledgePackageService(db, current_user.id)
@@ -180,7 +180,7 @@ async def start_doc_summary_session(
 async def clear_doc_summary_session(
     request: DocSummarySessionClearRequest,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Delete the Document Summary package for a canvas reset (COS extract included)."""
     service = KnowledgePackageService(db, current_user.id)
@@ -214,7 +214,7 @@ async def clear_doc_summary_session(
 async def authorize_extracted_access(
     package_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Ask: is this caller allowed to use this package's extracted COS object?"""
     try:
@@ -255,7 +255,7 @@ async def get_extracted_markdown(
     package_id: int,
     ingest_source: Optional[str] = Query(default=None, max_length=32),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Return extracted markdown only after ownership checks out (server-side COS fetch)."""
     if ingest_source == "voice_notes":

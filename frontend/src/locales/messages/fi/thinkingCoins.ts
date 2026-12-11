@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'Pistekulutuksen liikevaihto',
   'thinkingCoins.ledgerEmpty': 'Ei vielä juoksuennätyksiä',
   'thinkingCoins.checkInSuccess': 'Kirjaudu sisään onnistuneesti',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'Hinta määritellään',
   'thinkingCoins.comingSoon': 'Pysy kuulolla',
   'thinkingCoins.personalTab': 'Henkilökohtainen versio',

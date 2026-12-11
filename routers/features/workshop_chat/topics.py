@@ -62,7 +62,7 @@ def _may_mutate_topic(
 async def list_topics(
     request: Request,
     channel_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """List topics (conversations) in a channel."""
@@ -81,7 +81,7 @@ async def list_topics(
 async def create_topic(
     channel_id: int,
     body: CreateTopicRequest,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Create a topic (channel members; announce channel is admin-only)."""
@@ -110,7 +110,7 @@ async def create_topic(
 async def get_topic_detail(
     channel_id: int,
     topic_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Get topic detail with recent messages."""
@@ -138,7 +138,7 @@ async def update_topic(
     channel_id: int,
     topic_id: int,
     body: UpdateTopicRequest,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Update topic (creator, channel creator, or moderator)."""
@@ -176,7 +176,7 @@ async def move_topic(
     channel_id: int,
     topic_id: int,
     body: MoveTopicRequest,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Move a topic to another channel (creator, channel owner, or moderator)."""
@@ -214,7 +214,7 @@ async def rename_topic(
     channel_id: int,
     topic_id: int,
     body: RenameTopicRequest,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Rename a topic (creator, channel owner, or moderator)."""
@@ -246,7 +246,7 @@ async def rename_topic(
 async def delete_topic(
     channel_id: int,
     topic_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Delete a topic (creator, channel owner, or moderator)."""
@@ -277,7 +277,7 @@ async def delete_topic(
 async def mark_topic_read(
     channel_id: int,
     topic_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Mark a topic as read for the current user."""
@@ -294,7 +294,7 @@ async def set_topic_visibility(
     channel_id: int,
     topic_id: int,
     body: SetTopicVisibilityRequest,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Set user's visibility preference for a topic (mute/follow/inherit)."""

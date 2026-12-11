@@ -94,7 +94,7 @@ async def get_admin_status(current_user: User = Depends(get_current_user)) -> Di
 @router.get("/admin/capabilities")
 async def get_admin_capabilities(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> Dict[str, Any]:
     """
     Management panel capabilities for the current user.
@@ -128,7 +128,7 @@ async def get_admin_capabilities(
 async def get_stats_admin(
     _request: Request,
     _scope: AdminScope = Depends(require_admin_stats_read),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     _lang: str = Depends(get_language_dependency),
 ) -> Dict[str, Any]:
     """Get system statistics (ADMIN ONLY)"""
@@ -228,7 +228,7 @@ async def get_stats_admin(
 async def get_school_stats(
     organization_id: Optional[int] = None,
     scope: AdminScope = Depends(require_school_dashboard_read),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ) -> Dict[str, Any]:
     """
@@ -384,7 +384,7 @@ async def get_school_token_stats(
     request: Request,
     organization_id: Optional[int] = None,
     scope: AdminScope = Depends(require_school_dashboard_read),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ) -> Dict[str, Any]:
     """
@@ -406,7 +406,7 @@ async def get_token_stats_admin(
     _request: Request,
     organization_id: Optional[int] = None,
     scope: AdminScope = Depends(require_admin_stats_read),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ) -> Dict[str, Any]:
     """Get detailed token usage statistics (ADMIN ONLY)

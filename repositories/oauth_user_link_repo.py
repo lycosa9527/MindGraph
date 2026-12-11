@@ -6,6 +6,7 @@ from datetime import UTC, datetime
 from typing import Optional
 
 from sqlalchemy import delete, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.domain.oauth_user_link import (
@@ -73,6 +74,32 @@ class OauthUserLinkRepository:
         )
         return list((await self._db.execute(stmt)).scalars().all())
 
+    async def _insert_link(
+        self,
+        organization_id: int,
+        user_id: int,
+        provider: str,
+        external_id: str,
+    ) -> OauthUserLink:
+        """Insert a new link; on a concurrent insert, reuse the winner if it matches."""
+        row = OauthUserLink(
+            organization_id=int(organization_id),
+            user_id=int(user_id),
+            provider=provider,
+            external_id=external_id,
+            linked_at=datetime.now(UTC),
+        )
+        try:
+            async with self._db.begin_nested():
+                self._db.add(row)
+                await self._db.flush()
+        except IntegrityError:
+            winner = await self.get_for_user(organization_id, user_id, provider)
+            if winner is None or (winner.external_id or "") != external_id:
+                raise ValueError("external_id_taken") from None
+            return winner
+        return row
+
     async def upsert_link(
         self,
         *,
@@ -96,13 +123,7 @@ class OauthUserLinkRepository:
 
         row = await self.get_for_user(organization_id, user_id, prov)
         if row is None:
-            row = OauthUserLink(
-                organization_id=int(organization_id),
-                user_id=int(user_id),
-                provider=prov,
-                external_id=ext,
-            )
-            self._db.add(row)
+            row = await self._insert_link(organization_id, user_id, prov, ext)
         else:
             row.external_id = ext
 

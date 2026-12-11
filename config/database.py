@@ -528,10 +528,14 @@ async def get_async_db(request: Request):
     Applies Postgres RLS session vars from ``request.state.rls_context`` when set,
     otherwise from ``auth_context_user`` or deny-by-default for anonymous callers.
 
+    Always declare it with ``scope="function"`` so the session closes when the
+    handler returns, not after the body has streamed to the client. FastAPI keys
+    the dependency cache on scope, so a site without it gets a second session.
+
     Usage::
 
         @router.get("/users")
-        async def get_users(db: AsyncSession = Depends(get_async_db)):
+        async def get_users(db: AsyncSession = Depends(get_async_db, scope="function")):
             result = await db.execute(select(User))
             ...
     """

@@ -49,7 +49,7 @@ async def get_danmaku(
     page_number: Optional[int] = Query(None, ge=1),
     selected_text: Optional[str] = Query(None),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Get danmaku for a document.
@@ -71,7 +71,7 @@ async def get_danmaku(
 async def get_recent_danmaku(
     limit: int = Query(50, ge=1, le=100),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Get recent danmaku across all documents.
@@ -92,7 +92,7 @@ async def create_danmaku(
     document_id: int,
     data: DanmakuCreate,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Create a danmaku comment.
@@ -175,7 +175,7 @@ async def create_danmaku(
 async def toggle_like(
     danmaku_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Toggle like on a danmaku.
@@ -193,7 +193,7 @@ async def toggle_like(
 async def get_replies(
     danmaku_id: int,
     _current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Get replies to a danmaku.
@@ -210,7 +210,7 @@ async def create_reply(
     danmaku_id: int,
     data: ReplyCreate,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Reply to a danmaku.
@@ -263,7 +263,7 @@ async def update_danmaku_position(
     danmaku_id: int,
     data: DanmakuUpdate,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Update danmaku position.
@@ -292,7 +292,7 @@ async def update_danmaku_position(
 async def delete_danmaku(
     danmaku_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Delete danmaku.
@@ -316,7 +316,7 @@ async def delete_danmaku(
 async def delete_reply(
     reply_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Delete reply.

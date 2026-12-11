@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'പോയിൻ്റ് ഉപഭോഗ വിറ്റുവരവ്',
   'thinkingCoins.ledgerEmpty': 'ഇതുവരെ റണ്ണിംഗ് റെക്കോർഡുകളൊന്നുമില്ല',
   'thinkingCoins.checkInSuccess': 'വിജയകരമായി സൈൻ ഇൻ ചെയ്യുക',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'വില നിശ്ചയിക്കണം',
   'thinkingCoins.comingSoon': 'ഇവിടെത്തന്നെ നിൽക്കുക',
   'thinkingCoins.personalTab': 'വ്യക്തിഗത പതിപ്പ്',

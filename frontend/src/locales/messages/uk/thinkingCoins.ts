@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'Історія транзакцій',
   'thinkingCoins.ledgerEmpty': 'Транзакцій ще немає',
   'thinkingCoins.checkInSuccess': 'Відмітку успішно поставлено',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'Ціна уточнюється',
   'thinkingCoins.comingSoon': 'Незабаром',
   'thinkingCoins.personalTab': 'Особисте',

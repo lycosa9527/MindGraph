@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'ပွိုင့်စားသုံးမှု လည်ပတ်မှု',
   'thinkingCoins.ledgerEmpty': 'လုပ်ဆောင်နေသည့် မှတ်တမ်းများ မရှိသေးပါ။',
   'thinkingCoins.checkInSuccess': 'အောင်မြင်စွာဝင်ရောက်ပါ။',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'စျေးနှုန်းသတ်မှတ်မည်။',
   'thinkingCoins.comingSoon': 'ဆက်ပြီးနားထောင်ပါ',
   'thinkingCoins.personalTab': 'ကိုယ်ပိုင်ဗားရှင်း',

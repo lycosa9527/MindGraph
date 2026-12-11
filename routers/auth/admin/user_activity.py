@@ -27,7 +27,7 @@ router = APIRouter()
 async def list_user_activity_admin(
     user_id: int,
     scope: AdminScope = Depends(require_global_users_read),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
     source: Optional[str] = Query(None),
     limit: int = Query(50, ge=1, le=100),

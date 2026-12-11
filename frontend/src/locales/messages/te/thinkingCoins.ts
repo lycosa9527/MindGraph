@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'పాయింట్ వినియోగం టర్నోవర్',
   'thinkingCoins.ledgerEmpty': 'ఇంకా నడుస్తున్న రికార్డులు లేవు',
   'thinkingCoins.checkInSuccess': 'విజయవంతంగా సైన్ ఇన్ చేయండి',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'ధర నిర్ణయించాలి',
   'thinkingCoins.comingSoon': 'చూస్తూనే ఉండండి',
   'thinkingCoins.personalTab': 'వ్యక్తిగత వెర్షన్',

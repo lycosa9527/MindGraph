@@ -434,7 +434,7 @@ async def register_quick(
     http_request: Request,
     response: Response,
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Register with phone, room code, and quick_reg_token (no SMS on this path)."""

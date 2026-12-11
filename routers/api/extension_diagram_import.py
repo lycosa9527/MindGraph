@@ -54,7 +54,7 @@ async def extension_import_captured_diagram(
     page_title: str = Form(""),
     page_url: str = Form(""),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> dict[str, object]:
     """Vision-import a clipped diagram image into a new library diagram."""
     await assert_student_ai_capability(db, current_user, request, "file_generate")

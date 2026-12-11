@@ -33,7 +33,7 @@ router = APIRouter()
 async def update_language_preferences(
     body: LanguagePreferencesUpdate,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """
@@ -118,7 +118,7 @@ async def update_language_preferences(
 async def update_diagram_preferences(
     body: DiagramPreferencesUpdate,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Persist 学段, 专业程度, V3 ribbon defaults, and remote open state."""
     stage_set = "education_stage" in body.model_fields_set

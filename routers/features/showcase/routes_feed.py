@@ -160,7 +160,7 @@ async def download_showcase_asset(
         ),
     ),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Serve Showcase files with AuthZ.
@@ -314,7 +314,7 @@ async def download_showcase_asset(
 @router.get("/meta")
 async def get_meta(
     _current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Filter enums for the Showcase UI."""
     meta = await load_meta_payload(db)
@@ -330,7 +330,7 @@ async def list_favorite_posts(
     page: int = Query(1, ge=1),
     page_size: int = Query(20, ge=1, le=100),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """List approved posts favorited by the current user."""
     return await list_posts(

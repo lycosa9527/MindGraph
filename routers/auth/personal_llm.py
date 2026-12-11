@@ -105,7 +105,7 @@ async def _commit_user(db: AsyncSession, user: User) -> None:
 @router.get("/personal-llm")
 async def get_personal_llm(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> dict:
     """Return the signed-in member's model channel. The key is masked."""
     user = await _load_user(db, int(current_user.id))
@@ -116,7 +116,7 @@ async def get_personal_llm(
 async def put_personal_llm(
     body: PersonalLlmBody,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ) -> dict:
     """Save the member channel, or keep it stored while MindGraph's models are used."""
@@ -149,7 +149,7 @@ async def put_personal_llm(
 @router.delete("/personal-llm")
 async def delete_personal_llm(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> dict:
     """Clear the member channel."""
     user = await _load_user(db, int(current_user.id))
@@ -162,7 +162,7 @@ async def delete_personal_llm(
 async def probe_personal_llm(
     body: PersonalLlmBody,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ) -> dict:
     """Ping the draft or stored key with one short chat completion."""
@@ -187,7 +187,7 @@ async def probe_personal_llm(
 async def list_personal_llm_model_ids(
     body: PersonalLlmBody,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ) -> dict:
     """Ask the member's endpoint for model ids they can pick."""

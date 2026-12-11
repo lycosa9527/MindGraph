@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'ประวัติธุรกรรม',
   'thinkingCoins.ledgerEmpty': 'ยังไม่มีธุรกรรม',
   'thinkingCoins.checkInSuccess': 'เช็คอินสำเร็จ',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'ราคายังไม่กำหนด',
   'thinkingCoins.comingSoon': 'เร็วๆ นี้',
   'thinkingCoins.personalTab': 'ส่วนบุคคล',

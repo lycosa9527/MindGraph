@@ -44,7 +44,7 @@ router = APIRouter()
 async def upload_document(
     file: UploadFile = File(...),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Upload a document to user's knowledge space.
@@ -104,7 +104,7 @@ async def upload_document(
 async def batch_upload_documents(
     files: List[UploadFile] = File(...),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Upload multiple documents in a batch.
@@ -171,7 +171,7 @@ async def batch_upload_documents(
 async def get_batch_status(
     batch_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Get batch processing status.
@@ -198,7 +198,10 @@ async def get_batch_status(
 
 
 @router.get("/documents")
-async def list_documents(current_user: User = Depends(get_current_user), db: AsyncSession = Depends(get_async_db)):
+async def list_documents(
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
+):
     """
     List all documents in user's knowledge space.
 
@@ -232,7 +235,7 @@ async def list_documents(current_user: User = Depends(get_current_user), db: Asy
 async def get_document(
     document_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Get document details.
@@ -263,7 +266,7 @@ async def update_document(
     document_id: int,
     file: UploadFile = File(...),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Update a document with new file content.
@@ -316,7 +319,7 @@ async def update_document(
 async def delete_document(
     document_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Delete a document and all associated data.
@@ -344,7 +347,7 @@ async def delete_document(
 async def get_document_status(
     document_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Get document processing status.
@@ -373,7 +376,7 @@ async def get_document_chunks(
     page: int = 1,
     page_size: int = 20,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Get chunks for a document with pagination.
@@ -422,7 +425,10 @@ async def get_document_chunks(
 
 
 @router.post("/documents/start-processing")
-async def start_processing(current_user: User = Depends(get_current_user), db: AsyncSession = Depends(get_async_db)):
+async def start_processing(
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
+):
     """
     Manually trigger processing for all pending documents in user's knowledge space.
 
@@ -465,7 +471,7 @@ async def start_processing(current_user: User = Depends(get_current_user), db: A
 async def process_selected_documents(
     request: ProcessSelectedRequest,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Process selected documents by their IDs.

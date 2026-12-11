@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'گردش مصرف نقطه ای',
   'thinkingCoins.ledgerEmpty': 'هنوز هیچ رکورد در حال اجرا وجود ندارد',
   'thinkingCoins.checkInSuccess': 'با موفقیت وارد سیستم شوید',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'قیمت تعیین می شود',
   'thinkingCoins.comingSoon': 'با ما همراه باشید',
   'thinkingCoins.personalTab': 'نسخه شخصی',

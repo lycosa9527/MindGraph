@@ -180,7 +180,7 @@ def _redirect_from_http_exception(
 async def get_oauth_providers(
     invite: str = Query(""),
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Public: enabled OAuth providers. Invite is required for DingTalk."""
     if not oauth_surface_enabled():
@@ -221,7 +221,7 @@ async def wechat_login_start(
     invite: str = Query(""),
     mode: str = Query(OAUTH_MODE_LOGIN),
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Mint state and return WxLogin parameters.
 
@@ -259,7 +259,7 @@ async def wechat_login_start(
 async def wechat_bind_start(
     current_user: User = Depends(get_current_user),
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Authenticated: start WeChat bind flow."""
     if not current_user.organization_id:
@@ -288,7 +288,7 @@ async def wechat_oauth_callback(
     code: Optional[str] = Query(None),
     state: Optional[str] = Query(None),
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """WeChat redirect callback after scan."""
     if not code or not state:
@@ -363,7 +363,7 @@ async def wechat_oauth_callback(
 async def dingtalk_login_start(
     invite: str = Query(..., min_length=1),
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Mint state and return DTFrameLogin parameters."""
     org = await resolve_org_by_invitation_code(db, invite)
@@ -391,7 +391,7 @@ async def dingtalk_login_start(
 async def dingtalk_bind_start(
     current_user: User = Depends(get_current_user),
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Authenticated: start DingTalk bind flow."""
     if not current_user.organization_id:
@@ -497,7 +497,7 @@ async def dingtalk_complete_post(
     request: Request,
     response: Response,
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Primary DingTalk login/bind completion from JS callback."""
     if not dingtalk_feature_enabled():
@@ -519,7 +519,7 @@ async def dingtalk_callback_get(
     auth_code: Optional[str] = Query(None, alias="authCode"),
     state: Optional[str] = Query(None),
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Fallback DingTalk redirect callback."""
     if not auth_code or not state:
@@ -539,7 +539,7 @@ async def dingtalk_bind_complete_post(
     request: Request,
     response: Response,
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """DingTalk bind completion from JS callback (alias)."""
     if not dingtalk_feature_enabled():
@@ -557,7 +557,7 @@ async def dingtalk_bind_complete_post(
 @router.get("/links", response_model=OauthLinksResponse)
 async def get_oauth_links(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Return OAuth link status for account bindings UI."""
     if not oauth_surface_enabled():
@@ -595,7 +595,7 @@ async def get_oauth_links(
 async def delete_oauth_link(
     provider: str,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Self-unbind OAuth provider."""
     if provider == OAUTH_PROVIDER_WECHAT:

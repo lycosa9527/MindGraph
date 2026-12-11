@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'Tranzaksiya tarixi',
   'thinkingCoins.ledgerEmpty': 'Hali tranzaksiyalar yo‘q',
   'thinkingCoins.checkInSuccess': 'Kunlik kirish muvaffaqiyatli',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'Narx keyinroq',
   'thinkingCoins.comingSoon': 'Tez orada',
   'thinkingCoins.personalTab': 'Shaxsiy',

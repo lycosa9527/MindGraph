@@ -126,7 +126,7 @@ router = APIRouter()
 async def list_organizations_admin(
     _request: Request,
     scope: AdminScope = Depends(require_organizations_read),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     _lang: Language = Depends(get_language_dependency),
 ):
     """List organizations (global roles: all; experts: invited/created only)."""
@@ -267,7 +267,7 @@ async def post_organization_mindmate_dify_health_admin(
     org_id: int,
     request: Optional[dict] = Body(None),
     _scope: AdminScope = Depends(require_global_organizations_edit),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Probe effective MindMate Dify credentials (optional draft body; never exposes secrets)."""
@@ -284,7 +284,7 @@ async def post_organization_custom_llm_health_admin(
     org_id: int,
     request: Optional[dict] = Body(None),
     _scope: AdminScope = Depends(require_global_organizations_edit),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Probe school custom LLM credentials (draft body; never exposes secrets)."""
@@ -301,7 +301,7 @@ async def get_organization_invitation_code_admin(
     org_id: int,
     _request: Request,
     scope: AdminScope = Depends(get_admin_scope),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Return the invitation code for one organization."""
@@ -796,7 +796,7 @@ async def delete_organization_admin(
 async def list_all_managers(
     _request: Request,
     scope: AdminScope = Depends(require_global_organizations_read),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     _lang: Language = Depends(get_language_dependency),
 ):
     """
@@ -848,7 +848,7 @@ async def list_all_managers(
 async def list_organization_activity_admin(
     org_id: int,
     scope: AdminScope = Depends(require_organizations_read),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
     source: Optional[str] = Query(None),
     limit: int = Query(50, ge=1, le=100),
@@ -900,7 +900,7 @@ async def list_organization_users(
     org_id: int,
     _request: Request,
     scope: AdminScope = Depends(require_organizations_read),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """
@@ -944,7 +944,7 @@ async def list_organization_managers(
     org_id: int,
     _request: Request,
     scope: AdminScope = Depends(require_organizations_read),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """

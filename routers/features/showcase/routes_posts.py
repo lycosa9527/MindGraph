@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import copy
 import logging
 import uuid as uuid_module
@@ -122,7 +123,7 @@ async def list_posts(
     page: int = Query(1, ge=1),
     page_size: int = Query(20, ge=1, le=100),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """List showcase posts. Public feed shows approved only."""
     cacheable = (
@@ -345,7 +346,7 @@ async def create_post(
     reflection_video: Optional[UploadFile] = File(None),
     classroom_video: Optional[UploadFile] = File(None),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Submit a case for moderation."""
     logger.info("[Showcase] create_post user=%s case_type=%s", current_user.id, case_type)
@@ -581,7 +582,7 @@ async def update_post(
     remove_reflection_video: str = Form(""),
     remove_classroom_video: str = Form(""),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Edit a pending or rejected case; rejected submissions return to the review queue."""
     _validate_post_id(post_id)
@@ -672,7 +673,7 @@ async def upload_post_gallery_images(
     post_id: str,
     request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Upload diagram-case / diagram-template gallery images in a dedicated multipart request."""
     _validate_post_id(post_id)
@@ -741,7 +742,7 @@ async def upload_post_gallery_images(
 async def get_post(
     post_id: str,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Return a single case by ID (increments views when approved)."""
     _validate_post_id(post_id)
@@ -777,7 +778,8 @@ async def get_post(
     if post.spec:
         payload["spec"] = post.spec
     # Backfill LO preview.pdf for legacy Office posts (thumb OK, reader stuck).
-    enqueue_missing_office_preview(
+    await asyncio.to_thread(
+        enqueue_missing_office_preview,
         post_id=post.id,
         case_type=post.case_type,
         spec=post.spec,
@@ -869,7 +871,7 @@ async def withdraw_post(
     post_id: str,
     body: WithdrawBody = Body(default_factory=WithdrawBody),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Author withdraws a case still under review (hard delete)."""
     return await _withdraw_case_post_handler(
@@ -932,7 +934,7 @@ async def _delist_case_post_handler(
 async def delist_post(
     post_id: str,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Author removes an approved case from the public gallery."""
     return await _delist_case_post_handler(post_id, current_user, db)
@@ -971,7 +973,7 @@ async def _delete_case_post_handler(
 async def delete_post(
     post_id: str,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Hard-delete a case the caller is allowed to remove."""
     return await _delete_case_post_handler(post_id, current_user, db)
@@ -981,7 +983,7 @@ async def delete_post(
 async def delete_post_via_post(
     post_id: str,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """POST alias for environments that block or omit DELETE route registration."""
     return await _delete_case_post_handler(post_id, current_user, db)

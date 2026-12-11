@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'سجل المعاملة',
   'thinkingCoins.ledgerEmpty': 'لا توجد معاملات بعد',
   'thinkingCoins.checkInSuccess': 'تم تسجيل الوصول بنجاح',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'يُحدد السعر لاحقًا',
   'thinkingCoins.comingSoon': 'سيأتي قريباً',
   'thinkingCoins.personalTab': 'شخصي',

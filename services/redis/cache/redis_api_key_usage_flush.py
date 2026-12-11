@@ -17,7 +17,7 @@ import os
 from datetime import UTC, datetime
 from typing import Optional
 
-from sqlalchemy import select, update
+from sqlalchemy import update
 
 from models.domain.auth import APIKey
 from services.redis import keys as _keys
@@ -46,33 +46,37 @@ def _usage_key_id(redis_key: str) -> Optional[int]:
 
 
 async def apply_api_key_usage_delta(key_id: int, delta: int) -> bool:
-    """Persist a Redis usage delta for one API key."""
+    """Persist a Redis usage delta for one API key.
+
+    Returns False when the key no longer exists. Database errors propagate so
+    the caller can put the delta back into Redis.
+    """
     if delta <= 0:
         return False
 
     async with system_rls_session() as db:
-        result = await db.execute(select(APIKey).where(APIKey.id == key_id))
-        key_record = result.scalar_one_or_none()
-        if not key_record:
-            logger.debug("[APIKeyUsageFlush] key id=%s not found, skipping delta=%s", key_id, delta)
-            return False
-
-        await db.execute(
-            update(APIKey)
-            .where(APIKey.id == key_id)
-            .values(
-                usage_count=APIKey.usage_count + delta,
-                last_used_at=datetime.now(UTC),
-            )
-        )
         try:
+            result = await db.execute(
+                update(APIKey)
+                .where(APIKey.id == key_id)
+                .values(
+                    usage_count=APIKey.usage_count + delta,
+                    last_used_at=datetime.now(UTC),
+                )
+                .returning(APIKey.key)
+            )
+            raw_key = result.scalar_one_or_none()
             await db.commit()
         except DATABASE_ERRORS:
             await db.rollback()
             raise
 
-        await api_key_cache.invalidate(key_record.key)
-        return True
+    if raw_key is None:
+        logger.debug("[APIKeyUsageFlush] key id=%s not found, dropping delta=%s", key_id, delta)
+        return False
+
+    await api_key_cache.invalidate(raw_key)
+    return True
 
 
 async def flush_api_key_usage_to_db() -> int:
@@ -96,10 +100,14 @@ async def flush_api_key_usage_to_db() -> int:
         if delta <= 0:
             continue
 
-        if await apply_api_key_usage_delta(key_id, delta):
-            flushed += 1
-        else:
+        try:
+            applied = await apply_api_key_usage_delta(key_id, delta)
+        except DATABASE_ERRORS as exc:
+            logger.warning("[APIKeyUsageFlush] DB write failed for key id=%s, restoring delta: %s", key_id, exc)
             await api_key_cache.restore_usage_delta(key_id, delta)
+            continue
+        if applied:
+            flushed += 1
 
     return flushed
 
@@ -114,7 +122,7 @@ async def _flush_worker_loop() -> None:
                 count = await flush_api_key_usage_to_db()
                 if count:
                     logger.debug("[APIKeyUsageFlush] Flushed %s key(s)", count)
-            except REDIS_ERRORS as exc:
+            except REDIS_ERRORS + DATABASE_ERRORS as exc:
                 logger.warning("[APIKeyUsageFlush] Flush error: %s", exc)
     except asyncio.CancelledError:
         logger.debug("[APIKeyUsageFlush] Worker cancelled")

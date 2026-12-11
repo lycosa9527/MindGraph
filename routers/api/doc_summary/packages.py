@@ -55,7 +55,7 @@ async def _require_doc_summary_package(
 @router.get("/packages")
 async def list_packages(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """List only Document Summary packages for the current user."""
     full = await ks_packages.list_packages(current_user, db)
@@ -71,7 +71,7 @@ async def list_packages(
 async def create_package(
     request: PackageCreateRequest,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Create a Document Summary package (source forced to doc_summary)."""
     forced = request.model_copy(update={"source": DOC_SUMMARY_SOURCE})
@@ -82,7 +82,7 @@ async def create_package(
 async def get_package(
     package_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Get a Document Summary package and its sources."""
     await _require_doc_summary_package(package_id, current_user, db)
@@ -94,7 +94,7 @@ async def update_package(
     package_id: int,
     request: PackageUpdateRequest,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Rename or relink a Document Summary package."""
     await _require_doc_summary_package(package_id, current_user, db)
@@ -105,7 +105,7 @@ async def update_package(
 async def delete_package(
     package_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Delete a Document Summary package and its sources."""
     await _require_doc_summary_package(package_id, current_user, db)
@@ -118,7 +118,7 @@ async def upload_package_document(
     http_request: Request,
     file: UploadFile = File(...),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Upload a file into a Document Summary package (extract-only ingest)."""
     await _require_doc_summary_package(package_id, current_user, db)
@@ -137,7 +137,7 @@ async def ingest_text(
     request: PackageIngestTextRequest,
     http_request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Paste text into a Document Summary package."""
     await _require_doc_summary_package(package_id, current_user, db)
@@ -156,7 +156,7 @@ async def ingest_web(
     request: PackageIngestWebRequest,
     http_request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Ingest a web snapshot body into a Document Summary package."""
     await _require_doc_summary_package(package_id, current_user, db)
@@ -175,7 +175,7 @@ async def ingest_web_url(
     request: PackageIngestWebUrlRequest,
     http_request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Fetch a URL and ingest into a Document Summary package."""
     await _require_doc_summary_package(package_id, current_user, db)

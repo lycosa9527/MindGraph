@@ -66,7 +66,7 @@ async def list_export_jobs(
     request: Request,
     limit: int = Query(default=20, ge=1, le=50),
     current_user: User = Depends(require_mindmate_export_access),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Recent export jobs for the current admin."""
     rows = (
@@ -95,7 +95,7 @@ async def create_export_job(
     request: Request,
     body: CreateExportJobBody,
     current_user: User = Depends(require_mindmate_export_access),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Create and dispatch a background MindMate export job."""
@@ -198,7 +198,7 @@ async def create_export_job(
 async def get_export_job(
     job_id: int,
     current_user: User = Depends(require_mindmate_export_access),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Return one export job for the current admin."""
@@ -226,7 +226,7 @@ async def stream_export_job(
 async def get_export_job_verification(
     job_id: int,
     current_user: User = Depends(require_mindmate_export_access),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Return verification report for one export job."""
@@ -248,7 +248,7 @@ async def pause_export_job(
     request: Request,
     job_id: int,
     current_user: User = Depends(require_mindmate_export_access),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Pause a running export job at the next batch boundary."""
@@ -284,7 +284,7 @@ async def resume_export_job(
     request: Request,
     job_id: int,
     current_user: User = Depends(require_mindmate_export_access),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Resume a paused export job from its checkpoint."""
@@ -334,7 +334,7 @@ async def cancel_export_job(
     request: Request,
     job_id: int,
     current_user: User = Depends(require_mindmate_export_access),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Cancel a pending, running, or paused export job."""
@@ -370,7 +370,7 @@ async def download_export_job(
     request: Request,
     job_id: int,
     current_user: User = Depends(require_mindmate_export_access),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Download the artifact for a completed export job."""

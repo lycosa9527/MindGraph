@@ -72,6 +72,7 @@ _DEFAULT_MAX_CONNECTIONS = 256
 _DEFAULT_HEALTH_CHECK_INTERVAL = 30  # seconds
 _DEFAULT_SOCKET_TIMEOUT = 5.0
 _DEFAULT_SOCKET_CONNECT_TIMEOUT = 5.0
+_DEFAULT_POOL_TIMEOUT = 5.0
 
 
 def _enable_keepalive_default() -> bool:
@@ -129,7 +130,8 @@ def _build_async_client() -> aioredis.Redis:
     socket_timeout = float(os.getenv("REDIS_SOCKET_TIMEOUT", str(_DEFAULT_SOCKET_TIMEOUT)))
     connect_timeout = float(os.getenv("REDIS_SOCKET_CONNECT_TIMEOUT", str(_DEFAULT_SOCKET_CONNECT_TIMEOUT)))
 
-    retry = AsyncRetry(ExponentialBackoff(cap=1.0, base=0.05), retries=2)
+    # Connection errors only: a timed-out INCR/RPUSH/SET NX may already be applied.
+    retry = AsyncRetry(ExponentialBackoff(cap=1.0, base=0.05), retries=2, supported_errors=(RedisConnectionError,))
 
     socket_keepalive = _enable_keepalive_default()
     keepalive_options = _build_keepalive_options() if socket_keepalive else {}
@@ -139,9 +141,7 @@ def _build_async_client() -> aioredis.Redis:
         "max_connections": max_conn,
         "socket_timeout": socket_timeout,
         "socket_connect_timeout": connect_timeout,
-        "retry_on_timeout": True,
         "retry": retry,
-        "retry_on_error": [RedisConnectionError, RedisTimeoutError],
         "health_check_interval": health_check,
         "socket_keepalive": socket_keepalive,
     }
@@ -155,11 +155,16 @@ def _build_async_client() -> aioredis.Redis:
     kwargs.update(async_sch_opts)
     sch_label = "disabled" if async_sch_opts else "redis-py-default"
 
-    client = aioredis.from_url(url, **kwargs)
+    # Blocking pool: a burst past max_connections waits for a free connection
+    # instead of failing immediately with "Too many connections".
+    pool_timeout = float(os.getenv("REDIS_ASYNC_POOL_TIMEOUT", str(_DEFAULT_POOL_TIMEOUT)))
+    pool = aioredis.BlockingConnectionPool.from_url(url, timeout=pool_timeout, **kwargs)
+    client = aioredis.Redis.from_pool(pool)
     logger.info(
-        "[RedisAsync] Pool ready (url=%s, max_conn=%d, RESP%d, health=%ds, keepalive=%s, sch=%s)",
+        "[RedisAsync] Pool ready (url=%s, max_conn=%d, pool_timeout=%.1fs, RESP%d, health=%ds, keepalive=%s, sch=%s)",
         url,
         max_conn,
+        pool_timeout,
         kwargs.get("protocol", 2),
         health_check,
         socket_keepalive,

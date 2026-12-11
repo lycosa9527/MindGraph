@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'ការផ្លាស់ប្តូរការប្រើប្រាស់ចំណុច',
   'thinkingCoins.ledgerEmpty': 'មិនមានកំណត់ត្រាដំណើរការនៅឡើយទេ',
   'thinkingCoins.checkInSuccess': 'ចូលដោយជោគជ័យ',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'តម្លៃដែលត្រូវកំណត់',
   'thinkingCoins.comingSoon': 'ចាំមើល',
   'thinkingCoins.personalTab': 'កំណែផ្ទាល់ខ្លួន',

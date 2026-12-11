@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'Əməliyyat tarixçəsi',
   'thinkingCoins.ledgerEmpty': 'Hələ əməliyyat yoxdur',
   'thinkingCoins.checkInSuccess': 'Gündəlik giriş uğurlu oldu',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'Qiymət sonra',
   'thinkingCoins.comingSoon': 'Tezliklə',
   'thinkingCoins.personalTab': 'Şəxsi',

@@ -5,6 +5,38 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.261] - 2026-12-11
+
+> **A request holds at most one database connection and gives it back when the handler returns. Redis caches follow the database instead of racing it, buffered usage survives a database outage, and older browsers open PDFs again.**
+
+### Fixed
+
+- **Connection exhaustion** — The 11 December storm (`remaining connection slots are reserved`, `idle-in-transaction timeout`) traced to two patterns.
+  - **Session lifetime.** Every `Depends(get_async_db)` and `Depends(get_learning_space_db)` now declares `scope="function"`. The session closes when the handler returns, not after the body has streamed through the middleware to the client. AI streams, file downloads, thumbnails, and slow clients no longer pin a pooled connection.
+  - **Nested checkouts.** Code that opens a second session now ends the request's read transaction first. This covers the MindMate conversation list, message, rename, and delete routes, seminar invite rosters, class rosters, and clip-lesson video attach and play. A request never holds one connection while waiting for another.
+  - **Dify endpoints.** Dify servers for an export or history target are read from the school row the caller already loaded. `resolve_all_dify_servers` and `resolve_org_dify_servers_strict` are removed.
+- **Seminar badge** — `/api/mindmate/seminar/unread-summary` opens no database session when the user has no live rooms.
+- **PDF preview on older browsers** — pdf.js 6 calls `Promise.try`, which arrived in Chrome 128 and Safari 18.2. The page polyfills it before pdf.js loads. The worker loads through `public/pdf.worker.entry.mjs`, which polyfills first and re-exports the untouched worker.
+- **Thinking-coins wallet errors** — A failed wallet or ledger load shows 「无法加载思维币，请稍后重试」 instead of an unhandled rejection. "Load more" no longer skips a ledger page after a failed load.
+- **Buffered token usage** — A failed flush to PostgreSQL puts the batch back and the worker keeps running. Shutdown drains the buffer with a bounded wait (`TOKEN_TRACKER_SHUTDOWN_FLUSH_TIMEOUT`, default 20 s). Records from the Redis stream are inserted once by stream entry id. Migration `0190` adds `token_usage.stream_entry_id`.
+- **Cache consistency** — User, organization, API-key, personal-token, feature-access, and diagram caches are invalidated after the commit, not before. A reader that loaded a row before a write fills the cache only when the key is missing, so it cannot put the older row back. Revoked personal tokens and edited or deleted API keys stop working at once.
+- **Diagram cache** — Diagram lists invalidate through a generation counter. The per-user quota counts rows in PostgreSQL instead of a partial Redis set. Writes go to PostgreSQL first, so the Redis-to-database diagram sync and its shutdown flush are removed, along with `DIAGRAM_SYNC_INTERVAL` and `DIAGRAM_SYNC_BATCH_SIZE`.
+- **Atomic writes** — Error groups, pinned conversations, OAuth links, and teacher usage stats use `ON CONFLICT` upserts or savepoints, so concurrent requests no longer fail on a duplicate key.
+- **Glasses playback** — Slide cues use the async Redis client and `GETDEL`, so a cue is read and cleared in one step and the event loop is not blocked.
+- **Redis resilience** — Each error is retried by one layer only: the client reconnects on connection errors with backoff, and the wrappers retry timeouts only for idempotent commands. A circuit-breaker probe that never reports is replaced after one cooldown. The async pool waits up to `REDIS_ASYNC_POOL_TIMEOUT` seconds for a free connection.
+- **Celery** — The broker visibility timeout (`CELERY_VISIBILITY_TIMEOUT`, default 2 h) exceeds the longest task limit, so long tasks are not delivered twice. Forked workers drop the parent's pooled connections without closing them.
+
+### Changed
+
+- **Redis eviction** — The default policy is `noeviction`. Live collaboration specs, sessions, and the token stream are not in PostgreSQL yet.
+- **`npm run i18n:build-zhtw`** — The script keeps reviewed Taiwan wording. It converts only missing keys, values still in Simplified Chinese or English, and zh values edited since `HEAD`. `--keys=` refreshes named keys and `--all` regenerates everything. Banners and formatting follow the shared i18n helpers and prettier. `--check` runs in `check:scripts`. The earlier version wrote zh banners into zh-tw and left prettier-wrapped values in Simplified Chinese. This sync converts 228 such values and 25 values whose zh text had changed.
+
+### Tests
+
+- [`tests/test_db_dependency_scope.py`](tests/test_db_dependency_scope.py) fails when a session dependency is declared without `scope="function"`.
+- [`frontend/tests/promiseTryPolyfill.spec.ts`](frontend/tests/promiseTryPolyfill.spec.ts) and [`frontend/tests/renderPdfPreview.spec.ts`](frontend/tests/renderPdfPreview.spec.ts) cover the polyfill and the worker entry order.
+- [`tests/test_redis_token_buffer_flush.py`](tests/test_redis_token_buffer_flush.py), [`tests/test_redis_circuit_breaker.py`](tests/test_redis_circuit_breaker.py), [`tests/test_diagram_cache_durability.py`](tests/test_diagram_cache_durability.py), [`tests/test_glasses_play.py`](tests/test_glasses_play.py), and [`tests/test_glasses_remote.py`](tests/test_glasses_remote.py) cover the flush, breaker, cache, and cue changes.
+
 ## [5.180.260] - 2026-12-11
 
 > **Every diagram node stays a short phrase. Stages differ in the terms, not the length. Thinking-coin tasks stay readable after the session closes, and the database pool fits 100 connections.**

@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'Σημαντικός τζίρος κατανάλωσης',
   'thinkingCoins.ledgerEmpty': 'Δεν υπάρχουν ακόμα τρέχουσες εγγραφές',
   'thinkingCoins.checkInSuccess': 'Συνδεθείτε με επιτυχία',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'Τιμή να καθοριστεί',
   'thinkingCoins.comingSoon': 'Μείνετε συντονισμένοι',
   'thinkingCoins.personalTab': 'Προσωπική έκδοση',

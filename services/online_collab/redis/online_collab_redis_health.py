@@ -7,9 +7,10 @@ relies on two Redis configuration properties:
 1. AOF persistence (appendonly yes, appendfsync everysec): caps crash loss to
    ~1 s instead of the RDB snapshot interval (default 3600 s) which would lose
    every edit since the last snapshot.
-2. Eviction policy starting with ``volatile-*``: live_spec keys all carry TTL,
-   so under ``volatile-*`` they are only evicted as a last resort. Under
-   ``allkeys-*`` the authoritative live spec can be evicted mid-session,
+2. ``maxmemory-policy noeviction``: live_spec keys carry a TTL, and
+   ``volatile-*`` policies evict only TTL-bearing keys, so they pick live specs
+   (and sessions, locks, rate-limit windows) first. ``allkeys-*`` can evict
+   them too. Either way the authoritative live spec can vanish mid-session,
    silently dropping up to 10 s of in-flight edits.
 
 Elevated to P0 because the entire write-back design depends on these
@@ -37,7 +38,7 @@ logger = logging.getLogger(__name__)
 _MIN_REDIS_VERSION_COLLAB: Tuple[int, int, int] = (8, 0, 0)
 _RECOMMENDED_APPENDONLY = "yes"
 _RECOMMENDED_APPENDFSYNC = "everysec"
-_SAFE_EVICTION_PREFIXES = ("volatile-", "noeviction")
+_SAFE_EVICTION_PREFIXES = ("noeviction",)
 
 
 _CONFIG_KEYS = ("appendonly", "appendfsync", "maxmemory-policy")
@@ -211,7 +212,7 @@ async def check_online_collab_redis_durability(redis: Any) -> Dict[str, Any]:
                 f"Redis maxmemory-policy={policy!r} can evict TTL'd keys. "
                 "Live collab specs are TTL-bearing and may be silently evicted "
                 "mid-session under memory pressure, dropping up to 10s of "
-                "in-flight edits. Switch to a volatile-* policy."
+                "in-flight edits. Switch to noeviction."
             )
             report["issues"].append(issue)
             logger.warning("[WorkshopRedisHealth] %s", issue)

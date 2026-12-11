@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'Оборот точечного потребления',
   'thinkingCoins.ledgerEmpty': 'Пока нет текущих рекордов',
   'thinkingCoins.checkInSuccess': 'Войдите успешно',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'Цена уточняется',
   'thinkingCoins.comingSoon': 'Следите за обновлениями',
   'thinkingCoins.personalTab': 'Персональная версия',

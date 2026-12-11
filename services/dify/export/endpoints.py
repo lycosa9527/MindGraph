@@ -12,8 +12,8 @@ from dataclasses import dataclass
 from typing import List, Optional
 
 from models.domain.auth import Organization
-from services.dify.dify_servers import DifyServerCreds
-from services.dify.org_mindmate_client import resolve_all_dify_servers, resolve_org_dify_servers_strict
+from services.dify.dify_global_servers import effective_configured_dify_servers, global_dify_servers
+from services.dify.dify_servers import DifyServerCreds, configured_dify_servers
 from services.mindbot.dify.credential_resolution import (
     MindbotDifyEndpoint,
     distinct_mindbot_endpoints_for_org,
@@ -82,6 +82,13 @@ def _mindbot_to_endpoints(org_id: int, items: List[MindbotDifyEndpoint]) -> List
     ]
 
 
+def _org_server_creds(org: Organization, *, strict_org: bool) -> List[DifyServerCreds]:
+    """School servers; non-strict also fills blanks from env and falls back to Dify main."""
+    if strict_org:
+        return configured_dify_servers(org)
+    return effective_configured_dify_servers(org) or global_dify_servers()
+
+
 async def endpoints_for_target(
     org: Organization,
     *,
@@ -92,23 +99,12 @@ async def endpoints_for_target(
 ) -> List[ExportDifyEndpoint]:
     """Resolve Dify endpoints for one export target identity."""
     org_id = int(org.id)
-    if channel == "web":
-        if strict_org:
-            creds = await resolve_org_dify_servers_strict(org_id)
-        else:
-            creds = await resolve_all_dify_servers(org_id)
-        return _org_creds_to_endpoints(org_id, creds)
-
-    staff_id = staff_id_from_mindbot_dify_user(dify_user)
-    mindbot_items = await distinct_mindbot_endpoints_for_org(db, org, staff_id=staff_id)
-    if mindbot_items:
-        return _mindbot_to_endpoints(org_id, mindbot_items)
-
-    if strict_org:
-        creds = await resolve_org_dify_servers_strict(org_id)
-    else:
-        creds = await resolve_all_dify_servers(org_id)
-    return _org_creds_to_endpoints(org_id, creds)
+    if channel != "web":
+        staff_id = staff_id_from_mindbot_dify_user(dify_user)
+        mindbot_items = await distinct_mindbot_endpoints_for_org(db, org, staff_id=staff_id)
+        if mindbot_items:
+            return _mindbot_to_endpoints(org_id, mindbot_items)
+    return _org_creds_to_endpoints(org_id, _org_server_creds(org, strict_org=strict_org))
 
 
 async def resolve_endpoint_for_message_fetch(

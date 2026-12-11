@@ -83,8 +83,8 @@ async function loadWallet() {
   await fetchWallet()
 }
 
-async function loadLedgerPage(page: number, append: boolean) {
-  await fetchLedger(page, LEDGER_PAGE_SIZE, append)
+async function loadLedgerPage(page: number, append: boolean): Promise<boolean> {
+  return (await fetchLedger(page, LEDGER_PAGE_SIZE, append)) !== null
 }
 
 async function toggleLedger() {
@@ -107,8 +107,10 @@ async function loadMoreLedger() {
   }
   ledgerLoading.value = true
   try {
-    ledgerPage.value += 1
-    await loadLedgerPage(ledgerPage.value, true)
+    const nextPage = ledgerPage.value + 1
+    if (await loadLedgerPage(nextPage, true)) {
+      ledgerPage.value = nextPage
+    }
   } finally {
     ledgerLoading.value = false
   }

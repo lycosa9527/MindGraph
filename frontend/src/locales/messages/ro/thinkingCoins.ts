@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'Cifra de afaceri a consumului punctual',
   'thinkingCoins.ledgerEmpty': 'Nu există încă înregistrări de rulare',
   'thinkingCoins.checkInSuccess': 'Conectați-vă cu succes',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'Pret de stabilit',
   'thinkingCoins.comingSoon': 'Rămâneţi aproape',
   'thinkingCoins.personalTab': 'Versiune personală',

@@ -29,7 +29,7 @@ from services.learning_space.clock import utc_isoformat
 from services.learning_space.passwords import staff_visible_learning_space_password
 from utils.auth.role_constants import ROLE_STUDENT, db_roles_for_canonical_filter
 from utils.auth.roles import is_student
-from utils.db.session_open import system_rls_session
+from utils.db.session_open import release_open_transaction, system_rls_session
 
 logger = logging.getLogger(__name__)
 
@@ -707,6 +707,7 @@ async def class_roster_items(
     learner rows on the request session.
     """
     if admin_bypass_rls:
+        await release_open_transaction(db)
         async with system_rls_session() as admin_db:
             return await class_roster_items(
                 admin_db,

@@ -36,6 +36,9 @@ export function useThinkingCoins() {
       const data = await loadThinkingCoinsWallet()
       wallet.value = data
       return data
+    } catch {
+      notify.errorKey('thinkingCoins.walletLoadFailed')
+      return null
     } finally {
       loading.value = false
     }
@@ -45,11 +48,17 @@ export function useThinkingCoins() {
     page = 1,
     limit = 20,
     append = false
-  ): Promise<ThinkingCoinLedgerResponse> {
-    const data = await apiRequestJson<ThinkingCoinLedgerResponse>(
-      `/api/auth/thinking-coins/ledger?page=${page}&limit=${limit}`,
-      { method: 'GET' }
-    )
+  ): Promise<ThinkingCoinLedgerResponse | null> {
+    let data: ThinkingCoinLedgerResponse
+    try {
+      data = await apiRequestJson<ThinkingCoinLedgerResponse>(
+        `/api/auth/thinking-coins/ledger?page=${page}&limit=${limit}`,
+        { method: 'GET' }
+      )
+    } catch {
+      notify.errorKey('thinkingCoins.walletLoadFailed')
+      return null
+    }
     if (append && ledger.value) {
       ledger.value = {
         ...data,

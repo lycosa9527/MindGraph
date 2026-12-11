@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'Lịch sử giao dịch',
   'thinkingCoins.ledgerEmpty': 'Chưa có giao dịch',
   'thinkingCoins.checkInSuccess': 'Điểm danh thành công',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'Giá chưa xác định',
   'thinkingCoins.comingSoon': 'Sắp ra mắt',
   'thinkingCoins.personalTab': 'Cá nhân',

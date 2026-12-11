@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'Obrat bodovej spotreby',
   'thinkingCoins.ledgerEmpty': 'Zatiaľ žiadne bežecké záznamy',
   'thinkingCoins.checkInSuccess': 'Prihláste sa úspešne',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'Cena bude určená',
   'thinkingCoins.comingSoon': 'Zostaňte naladení',
   'thinkingCoins.personalTab': 'Osobná verzia',

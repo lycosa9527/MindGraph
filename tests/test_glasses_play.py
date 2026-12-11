@@ -2,6 +2,8 @@
 
 import json
 
+import pytest
+
 from services.learning_space.glasses_play import (
     PLAY_CONTINUE,
     TTL_SECONDS,
@@ -32,19 +34,21 @@ class _FakeRedis:
         self.values: dict[str, str] = {}
         self.ttl: dict[str, int] = {}
 
-    def set(self, key: str, value: str, ex: int | None = None) -> None:
+    async def set(self, key: str, value: str, ex: int | None = None) -> None:
         """Store one cue and remember its TTL."""
         self.values[key] = value
         if ex is not None:
             self.ttl[key] = ex
 
-    def get(self, key: str) -> str | None:
+    async def get(self, key: str) -> str | None:
         """Return the stored cue."""
         return self.values.get(key)
 
-    def delete(self, key: str) -> None:
-        """Drop the cue."""
+    async def getdel(self, key: str) -> str | bytes | None:
+        """Return and drop the cue in one step."""
+        raw = await self.get(key)
         self.values.pop(key, None)
+        return raw
 
 
 def test_a_tap_on_the_last_slide_is_the_end() -> None:
@@ -107,47 +111,51 @@ def test_a_live_course_tap_reaches_the_instructor() -> None:
     assert play_target_user(None, 4) == 4
 
 
-def test_the_computer_slide_replaces_what_the_glasses_are_showing() -> None:
+@pytest.mark.asyncio
+async def test_the_computer_slide_replaces_what_the_glasses_are_showing() -> None:
     """A newer slide is kept. The glasses ignore a sequence they already showed."""
     redis = _FakeRedis()
-    assert next_follow_seq(redis, 4) == 1
-    assert write_follow(redis, 4, {"seq": 1, "active": True, "display": "one"}) is True
-    assert next_follow_seq(redis, 4) == 2
-    assert write_follow(redis, 4, {"seq": 2, "active": True, "display": "two"}) is True
-    follow = read_follow(redis, 4)
+    assert await next_follow_seq(redis, 4) == 1
+    assert await write_follow(redis, 4, {"seq": 1, "active": True, "display": "one"}) is True
+    assert await next_follow_seq(redis, 4) == 2
+    assert await write_follow(redis, 4, {"seq": 2, "active": True, "display": "two"}) is True
+    follow = await read_follow(redis, 4)
     assert follow is not None
     assert follow["display"] == "two"
     assert follow["seq"] == 2
 
 
-def test_a_glasses_recording_is_queued_for_the_bound_pair() -> None:
+@pytest.mark.asyncio
+async def test_a_glasses_recording_is_queued_for_the_bound_pair() -> None:
     """The editor asks the glasses to play the file it just created, once."""
     redis = _FakeRedis()
     assert encode_recording(b"mp3") == "bXAz"
-    assert queue_voice_cue(redis, 4, COURSE, 1) is True
-    assert take_voice_cue(redis, 4) == (COURSE, 1)
-    assert take_voice_cue(redis, 4) is None
+    assert await queue_voice_cue(redis, 4, COURSE, 1) is True
+    assert await take_voice_cue(redis, 4) == (COURSE, 1)
+    assert await take_voice_cue(redis, 4) is None
 
 
-def test_queue_keeps_the_newest_cue_and_clears_on_drain() -> None:
+@pytest.mark.asyncio
+async def test_queue_keeps_the_newest_cue_and_clears_on_drain() -> None:
     """A second scan replaces the first. The builder reads it once."""
     redis = _FakeRedis()
     first = play_cue({"glasses_line": "one"}, COURSE, 0)
     second = play_cue({"glasses_line": "two", "glasses_reveal": "highlight"}, COURSE, 1)
-    assert store_play(redis, 4, first) is True
-    assert store_play(redis, 4, second) is True
-    assert take_play(redis, 4) == second
-    assert take_play(redis, 4) is None
+    assert await store_play(redis, 4, first) is True
+    assert await store_play(redis, 4, second) is True
+    assert await take_play(redis, 4) == second
+    assert await take_play(redis, 4) is None
     assert redis.ttl[play_key(4)] == TTL_SECONDS
 
 
-def test_bytes_from_redis_are_decoded() -> None:
+@pytest.mark.asyncio
+async def test_bytes_from_redis_are_decoded() -> None:
     """A client without decode_responses still yields the cue."""
 
     class _BytesRedis(_FakeRedis):
         """Returns the raw bytes a Redis client emits without decode_responses."""
 
-        def get(self, key: str) -> bytes | None:
+        async def get(self, key: str) -> bytes | None:
             """Encode the stored cue the way Redis would."""
             raw = self.values.get(key)
             if raw is None:
@@ -156,5 +164,5 @@ def test_bytes_from_redis_are_decoded() -> None:
 
     redis = _BytesRedis()
     cue = play_cue({"glasses_line": "Welcome"}, COURSE, 0)
-    store_play(redis, 9, cue)
-    assert take_play(redis, 9) == json.loads(json.dumps(cue))
+    await store_play(redis, 9, cue)
+    assert await take_play(redis, 9) == json.loads(json.dumps(cue))

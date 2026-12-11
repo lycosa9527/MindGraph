@@ -55,7 +55,7 @@ async def start_chat_handoff(
     request: ChatHandoffStartRequest,
     http_request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Mint a six-digit pairing code for file-reader upload."""
     identifier = get_rate_limit_identifier(current_user, http_request)
@@ -82,7 +82,7 @@ async def start_chat_handoff(
 async def list_chat_handoff_waiting(
     http_request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """List website pairing sessions waiting for file-reader upload."""
     identifier = get_rate_limit_identifier(current_user, http_request)
@@ -196,7 +196,7 @@ async def ingest_chat_handoff(
     request: ChatHandoffIngestRequest,
     http_request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Ingest chat transcript from file-reader using mgat auth + pairing code."""
     identifier = get_rate_limit_identifier(current_user, http_request)

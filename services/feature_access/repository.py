@@ -20,7 +20,7 @@ from models.domain.feature_access_control import (
 )
 from models.domain.feature_org_access import FeatureOrgAccessEntry
 from services.redis.cache import redis_feature_org_access_cache
-from services.utils.error_types import DATABASE_ERRORS, REDIS_ERRORS
+from services.utils.error_types import DATABASE_ERRORS
 from utils.db.session_open import system_rls_session
 
 logger = logging.getLogger(__name__)
@@ -54,7 +54,7 @@ async def load_feature_org_access_map() -> Dict[str, FeatureOrgAccessEntry]:
         return cached
     async with system_rls_session() as db:
         data = await load_feature_org_access_session(db)
-    await redis_feature_org_access_cache.set_cached_map(data)
+    await redis_feature_org_access_cache.set_cached_map(data, only_if_absent=True)
     return data
 
 
@@ -118,8 +118,7 @@ async def replace_feature_org_access(db: AsyncSession, data: Dict[str, FeatureOr
     except DATABASE_ERRORS:
         await db.rollback()
         raise
-    try:
-        await redis_feature_org_access_cache.set_cached_map(data)
-    except REDIS_ERRORS as exc:
-        logger.warning("Failed to update feature org access cache after commit: %s", exc)
+    if not await redis_feature_org_access_cache.set_cached_map(data):
+        logger.warning("Feature org access cache write failed after commit; invalidating")
+        await redis_feature_org_access_cache.invalidate_cached_map()
     logger.info("Replaced feature org access rules (%d features)", len(data))

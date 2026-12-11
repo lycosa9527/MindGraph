@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'ගනුදෙනු ඉතිහාසය',
   'thinkingCoins.ledgerEmpty': 'තවම ගනුදෙනු නැත',
   'thinkingCoins.checkInSuccess': 'පැමිණීම සාර්ථකයි',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'මිල තවම නිර්ණය නොවී',
   'thinkingCoins.comingSoon': 'ඉක්මනින්',
   'thinkingCoins.personalTab': 'පෞද්‍ගලික',

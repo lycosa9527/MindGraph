@@ -306,7 +306,7 @@ async def refresh_token(request: Request, response: Response):
 async def get_me(
     request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Get current authenticated user profile
@@ -340,7 +340,7 @@ async def get_me(
 async def patch_profile(
     body: UpdateProfileNameRequest,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """

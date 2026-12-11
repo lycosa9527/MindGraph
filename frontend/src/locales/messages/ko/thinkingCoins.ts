@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': '거래 내역',
   'thinkingCoins.ledgerEmpty': '아직 거래 내역이 없습니다',
   'thinkingCoins.checkInSuccess': '출석 체크 완료',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': '가격 미정',
   'thinkingCoins.comingSoon': '곧 제공 예정',
   'thinkingCoins.personalTab': '개인',

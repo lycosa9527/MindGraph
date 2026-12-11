@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'Sejarah transaksi',
   'thinkingCoins.ledgerEmpty': 'Tiada lagi transaksi',
   'thinkingCoins.checkInSuccess': 'Check-in berjaya',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'Harga belum ditentukan',
   'thinkingCoins.comingSoon': 'Segera hadir',
   'thinkingCoins.personalTab': 'Peribadi',

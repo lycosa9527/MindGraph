@@ -53,7 +53,7 @@ class QuickAccessSpecSave(BaseModel):
 @router.get("/quick-access-specs")
 async def read_quick_access_specs(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Built-in demo diagrams plus this account's edited-prompt diagrams."""
     result = await db.execute(select(User).where(User.id == current_user.id))
@@ -68,7 +68,7 @@ async def read_quick_access_specs(
 async def save_quick_access_spec(
     body: QuickAccessSpecSave,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Store the diagram produced for one edited inspiration prompt."""
     entry = body.cleaned()

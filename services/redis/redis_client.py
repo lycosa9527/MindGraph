@@ -24,10 +24,8 @@ Proprietary License
 import inspect
 import logging
 import os
-import time
 import warnings
-from functools import wraps
-from typing import Any, Callable, Dict, List, Optional, TypeVar
+from typing import Any, Dict, List, Optional
 
 import redis
 from redis import asyncio as redis_async
@@ -39,15 +37,11 @@ from services.infrastructure.utils.launch_commands import (
     error_footer_launch_reference,
     lines_redis_connection_failed,
 )
-from services.redis.redis_circuit_breaker import get_breaker as _get_breaker
-from services.redis.redis_circuit_breaker import is_breaker_enabled as _breaker_enabled
 from services.redis.redis_connection_options import redis_connection_options
+from services.redis.redis_retry import build_client_retry, with_retry
 from services.utils.error_types import REDIS_ERRORS
 
 logger = logging.getLogger(__name__)
-
-# Type variable for generic return type
-T = TypeVar("T")
 
 
 class _RedisState:
@@ -81,70 +75,6 @@ class _RedisState:
 
 # Error message width
 _ERROR_WIDTH = 70
-
-# Retry configuration
-_RETRY_MAX_ATTEMPTS = 3
-_RETRY_BASE_DELAY = 0.1  # seconds
-
-
-def _with_retry(operation_name: str, default_return: Any = None):
-    """
-    Decorator for Redis operations with retry logic.
-
-    Retries on transient connection/timeout errors with exponential backoff.
-    Only retries on redis.ConnectionError and redis.TimeoutError.
-
-    Args:
-        operation_name: Name for logging (e.g., "SET", "GET")
-        default_return: Value to return after all retries fail
-    """
-
-    def decorator(func: Callable) -> Callable:
-        @wraps(func)
-        def wrapper(*args, **kwargs):
-            # G8: short-circuit when the per-process breaker is OPEN so a
-            # downed Redis cannot multiply tail latency by the worker count.
-            breaker = _get_breaker() if _breaker_enabled() else None
-            if breaker is not None and not breaker.allow_request():
-                return default_return
-
-            last_error = None
-            for attempt in range(_RETRY_MAX_ATTEMPTS):
-                try:
-                    result = func(*args, **kwargs)
-                    if breaker is not None:
-                        breaker.record_success()
-                    return result
-                except (RedisPyConnectionError, RedisPyTimeoutError) as e:
-                    last_error = e
-                    if attempt < _RETRY_MAX_ATTEMPTS - 1:
-                        delay = _RETRY_BASE_DELAY * (2**attempt)
-                        time.sleep(delay)
-                        logger.debug(
-                            "[Redis] %s retry %d/%d after %.1fs",
-                            operation_name,
-                            attempt + 1,
-                            _RETRY_MAX_ATTEMPTS,
-                            delay,
-                        )
-                except REDIS_ERRORS as e:
-                    # Non-retryable error (data type mismatch, etc.)
-                    logger.warning("[Redis] %s failed: %s", operation_name, e)
-                    return default_return
-
-            if breaker is not None:
-                breaker.record_failure()
-            logger.warning(
-                "[Redis] %s failed after %d retries: %s",
-                operation_name,
-                _RETRY_MAX_ATTEMPTS,
-                last_error,
-            )
-            return default_return
-
-        return wrapper
-
-    return decorator
 
 
 def _log_redis_error(title: str, details: List[str]) -> None:
@@ -192,7 +122,6 @@ def _get_redis_config() -> Dict[str, Any]:
         "max_connections": int(os.getenv("REDIS_MAX_CONNECTIONS", "50")),
         "socket_timeout": int(os.getenv("REDIS_SOCKET_TIMEOUT", "5")),
         "socket_connect_timeout": int(os.getenv("REDIS_SOCKET_CONNECT_TIMEOUT", "5")),
-        "retry_on_timeout": os.getenv("REDIS_RETRY_ON_TIMEOUT", "true").lower() == "true",
     }
 
 
@@ -344,7 +273,7 @@ def _apply_redis_startup_config(redis_client: Any, redis_version: str) -> None:
     _RedisCapabilities.idmpauto = version_tuple >= (8, 6, 0) and client_idmp
 
     if version_tuple >= (8, 6, 0):
-        policy = os.getenv("REDIS_EVICTION_POLICY", "volatile-lru")
+        policy = os.getenv("REDIS_EVICTION_POLICY", "noeviction")
         try:
             redis_client.config_set("maxmemory-policy", policy)
             logger.info("[Redis] Eviction policy set to '%s'", policy)
@@ -363,7 +292,7 @@ def _apply_redis_startup_config(redis_client: Any, redis_version: str) -> None:
             )
     else:
         logger.debug(
-            "[Redis] Version %s < 8.6 — skipping volatile-lru and key-memory-histograms",
+            "[Redis] Version %s < 8.6 — skipping eviction policy and key-memory-histograms",
             redis_version,
         )
 
@@ -410,7 +339,7 @@ def init_redis_sync() -> bool:
             max_connections=config["max_connections"],
             socket_timeout=config["socket_timeout"],
             socket_connect_timeout=config["socket_connect_timeout"],
-            retry_on_timeout=config["retry_on_timeout"],
+            retry=build_client_retry(),
             **redis_connection_options(),
         )
 
@@ -463,21 +392,17 @@ def get_redis():
     return _RedisState.get_client()
 
 
-def get_redis_mode() -> str:
-    """Get current Redis mode. Always 'external' (Redis required)."""
-    return "external"
-
-
 class RedisOperations:
     """
     High-level Redis operations with error handling and retry logic.
 
     Thread-safe: Uses synchronous Redis client.
-    Retry: Transient connection/timeout errors are retried with exponential backoff.
+    Retry: connection errors are retried by the client; timeouts only for
+    idempotent commands (see ``services.redis.redis_retry``).
     """
 
     @staticmethod
-    @_with_retry("SET", default_return=False)
+    @with_retry("SET", default_return=False)
     def set_with_ttl(key: str, value: str, ttl_seconds: int) -> bool:
         """Set a key with TTL. Returns True on success."""
         redis_client = _RedisState.get_client()
@@ -487,7 +412,7 @@ class RedisOperations:
         return True
 
     @staticmethod
-    @_with_retry("SET", default_return=True)
+    @with_retry("SET", default_return=True, idempotent=False)
     def set_with_ttl_if_not_exists(key: str, value: str, ttl_seconds: int) -> bool:
         """
         SET key NX EX — atomic create-if-absent.
@@ -503,7 +428,7 @@ class RedisOperations:
         return bool(result)
 
     @staticmethod
-    @_with_retry("GET", default_return=None)
+    @with_retry("GET", default_return=None)
     def get(key: str) -> Optional[str]:
         """Get a key value. Returns None if not found or on error."""
         redis_client = _RedisState.get_client()
@@ -512,7 +437,7 @@ class RedisOperations:
         return redis_client.get(key)
 
     @staticmethod
-    @_with_retry("DELETE", default_return=False)
+    @with_retry("DELETE", default_return=False)
     def delete(key: str) -> bool:
         """Delete a key. Returns True on success."""
         redis_client = _RedisState.get_client()
@@ -522,7 +447,7 @@ class RedisOperations:
         return True
 
     @staticmethod
-    @_with_retry("GETDEL", default_return=None)
+    @with_retry("GETDEL", default_return=None, idempotent=False)
     def get_and_delete(key: str) -> Optional[str]:
         """Atomically get and delete a key (GETDEL on Redis >= 6.2, else GET+DEL)."""
         redis_client = _RedisState.get_client()
@@ -545,7 +470,7 @@ class RedisOperations:
             return None
 
     @staticmethod
-    @_with_retry("INCR", default_return=None)
+    @with_retry("INCR", default_return=None, idempotent=False)
     def increment(key: str, ttl_seconds: Optional[int] = None) -> Optional[int]:
         """Increment a counter. Optionally set TTL on first increment."""
         redis_client = _RedisState.get_client()
@@ -559,7 +484,7 @@ class RedisOperations:
         return results[0]
 
     @staticmethod
-    @_with_retry("INCRBYFLOAT", default_return=None)
+    @with_retry("INCRBYFLOAT", default_return=None, idempotent=False)
     def increment_float(key: str, amount: float, ttl_seconds: Optional[int] = None) -> Optional[float]:
         """Increment a float counter by amount. Optionally set TTL on first increment."""
         redis_client = _RedisState.get_client()
@@ -573,7 +498,7 @@ class RedisOperations:
         return results[0]
 
     @staticmethod
-    @_with_retry("TTL", default_return=-2)
+    @with_retry("TTL", default_return=-2)
     def get_ttl(key: str) -> int:
         """Get remaining TTL of a key. Returns -1 if no TTL, -2 if key doesn't exist."""
         redis_client = _RedisState.get_client()
@@ -582,7 +507,7 @@ class RedisOperations:
         return redis_client.ttl(key)
 
     @staticmethod
-    @_with_retry("EXPIRE", default_return=False)
+    @with_retry("EXPIRE", default_return=False)
     def set_ttl(key: str, ttl_seconds: int) -> bool:
         """Set TTL on existing key."""
         redis_client = _RedisState.get_client()
@@ -592,7 +517,7 @@ class RedisOperations:
         return True
 
     @staticmethod
-    @_with_retry("EXISTS", default_return=False)
+    @with_retry("EXISTS", default_return=False)
     def exists(key: str) -> bool:
         """Check if key exists."""
         redis_client = _RedisState.get_client()
@@ -605,7 +530,7 @@ class RedisOperations:
     # ========================================================================
 
     @staticmethod
-    @_with_retry("RPUSH", default_return=False)
+    @with_retry("RPUSH", default_return=False, idempotent=False)
     def list_push(key: str, value: str) -> bool:
         """Push value to end of list (RPUSH)."""
         redis_client = _RedisState.get_client()
@@ -615,7 +540,7 @@ class RedisOperations:
         return True
 
     @staticmethod
-    @_with_retry("LRANGE+LTRIM", default_return=[])
+    @with_retry("LRANGE+LTRIM", default_return=[], idempotent=False)
     def list_pop_many(key: str, count: int) -> List[str]:
         """Atomically pop up to count items from start of list."""
         redis_client = _RedisState.get_client()
@@ -628,7 +553,7 @@ class RedisOperations:
         return results[0] or []
 
     @staticmethod
-    @_with_retry("LLEN", default_return=0)
+    @with_retry("LLEN", default_return=0)
     def list_length(key: str) -> int:
         """Get list length."""
         redis_client = _RedisState.get_client()
@@ -637,7 +562,7 @@ class RedisOperations:
         return redis_client.llen(key) or 0
 
     @staticmethod
-    @_with_retry("LRANGE", default_return=[])
+    @with_retry("LRANGE", default_return=[])
     def list_range(key: str, start: int, end: int) -> List[str]:
         """Get list elements from start to end index."""
         redis_client = _RedisState.get_client()
@@ -650,7 +575,7 @@ class RedisOperations:
     # ========================================================================
 
     @staticmethod
-    @_with_retry("ZADD", default_return=False)
+    @with_retry("ZADD", default_return=False)
     def sorted_set_add(key: str, member: str, score: float) -> bool:
         """Add member to sorted set with score."""
         redis_client = _RedisState.get_client()
@@ -660,7 +585,7 @@ class RedisOperations:
         return True
 
     @staticmethod
-    @_with_retry("ZCOUNT", default_return=0)
+    @with_retry("ZCOUNT", default_return=0)
     def sorted_set_count_in_range(key: str, min_score: float, max_score: float) -> int:
         """Count members in sorted set within score range."""
         redis_client = _RedisState.get_client()
@@ -669,7 +594,7 @@ class RedisOperations:
         return redis_client.zcount(key, min_score, max_score) or 0
 
     @staticmethod
-    @_with_retry("ZREMRANGEBYSCORE", default_return=0)
+    @with_retry("ZREMRANGEBYSCORE", default_return=0)
     def sorted_set_remove_by_score(key: str, min_score: float, max_score: float) -> int:
         """Remove members from sorted set by score range."""
         redis_client = _RedisState.get_client()
@@ -682,7 +607,7 @@ class RedisOperations:
     # ========================================================================
 
     @staticmethod
-    @_with_retry("HSET", default_return=False)
+    @with_retry("HSET", default_return=False)
     def hash_set(key: str, mapping: Dict[str, str]) -> bool:
         """Set multiple hash fields."""
         redis_client = _RedisState.get_client()
@@ -692,7 +617,7 @@ class RedisOperations:
         return True
 
     @staticmethod
-    @_with_retry("HGETALL", default_return={})
+    @with_retry("HGETALL", default_return={})
     def hash_get_all(key: str) -> Dict[str, str]:
         """Get all hash fields."""
         redis_client = _RedisState.get_client()
@@ -701,7 +626,7 @@ class RedisOperations:
         return redis_client.hgetall(key) or {}
 
     @staticmethod
-    @_with_retry("HDEL", default_return=0)
+    @with_retry("HDEL", default_return=0)
     def hash_delete(key: str, *fields: str) -> int:
         """Delete hash fields."""
         redis_client = _RedisState.get_client()
@@ -791,7 +716,7 @@ class RedisOperations:
             return []
 
     @staticmethod
-    @_with_retry("PING", default_return=False)
+    @with_retry("PING", default_return=False)
     def ping() -> bool:
         """Test Redis connection."""
         redis_client = _RedisState.get_client()

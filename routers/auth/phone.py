@@ -57,7 +57,7 @@ async def send_change_phone_code(
     request: SendChangePhoneSMSRequest,
     _http_request: Request,
     current_user: User = Depends(get_current_user),
-    _db: AsyncSession = Depends(get_async_db),
+    _db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """
@@ -193,7 +193,7 @@ async def change_phone(
     request: ChangePhoneRequest,
     _http_request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """

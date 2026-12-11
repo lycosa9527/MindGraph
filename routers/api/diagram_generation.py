@@ -442,7 +442,7 @@ async def generate_graph(
     request: Request,
     x_language: Optional[str] = None,
     current_user: Optional[User] = Depends(get_current_user_or_api_key),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Generate graph specification from user prompt using selected LLM model (async).
@@ -512,7 +512,7 @@ async def generate_graph_stream(
     request: Request,
     x_language: Optional[str] = None,
     current_user: Optional[User] = Depends(get_current_user_or_api_key),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     SSE stream: phase events (accepted/waiting/streaming) + final complete payload.

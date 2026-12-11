@@ -38,7 +38,7 @@ def _to_response(settings) -> KnowledgeSpaceSettingsResponse:
 @router.get("/settings")
 async def get_settings(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Return effective Knowledge Space settings for the current user."""
     await KnowledgeSpaceService(db, current_user.id).create_knowledge_space()
@@ -50,7 +50,7 @@ async def get_settings(
 async def update_settings(
     request: KnowledgeSpaceSettingsUpdateRequest,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Persist user retrieval/chunking preferences."""
     try:

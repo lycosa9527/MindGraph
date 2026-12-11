@@ -14,6 +14,7 @@ All Rights Reserved
 Proprietary License
 """
 
+import asyncio
 import logging
 import os
 import tempfile
@@ -199,7 +200,7 @@ def _package_to_response(
 async def create_package(
     request: PackageCreateRequest,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Create a named package, optionally linked to a diagram."""
     service = KnowledgePackageService(db, current_user.id)
@@ -220,7 +221,7 @@ async def create_package(
 @router.get("/packages")
 async def list_packages(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """List the user's named packages."""
     service = KnowledgePackageService(db, current_user.id)
@@ -252,7 +253,7 @@ async def list_packages(
 async def get_package(
     package_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Get a package and its sources."""
     service = KnowledgePackageService(db, current_user.id)
@@ -285,7 +286,7 @@ async def update_package(
     package_id: int,
     request: PackageUpdateRequest,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Rename a package or relink it to a diagram."""
     service = KnowledgePackageService(db, current_user.id)
@@ -316,7 +317,7 @@ async def update_package(
 async def delete_package(
     package_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Delete a package and all of its sources."""
     service = KnowledgePackageService(db, current_user.id)
@@ -336,7 +337,7 @@ async def upload_package_document(
     request: Request,
     file: UploadFile = File(...),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Upload a file source into a package without starting indexing."""
     package_service = KnowledgePackageService(db, current_user.id)
@@ -424,7 +425,7 @@ async def ingest_text(
     request: PackageIngestTextRequest,
     http_request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Ingest pasted text as a markdown source in a package."""
     package_service = KnowledgePackageService(db, current_user.id)
@@ -482,7 +483,7 @@ async def ingest_web(
     request: PackageIngestWebRequest,
     http_request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Ingest a web content snapshot (text + URL) as a source in a package."""
     package_service = KnowledgePackageService(db, current_user.id)
@@ -547,7 +548,7 @@ async def ingest_web_url(
     request: PackageIngestWebUrlRequest,
     http_request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Fetch a public URL server-side and ingest as a web snapshot."""
     identifier = get_rate_limit_identifier(current_user, http_request)
@@ -619,7 +620,7 @@ async def get_package_wiki(
     package_id: int,
     slug: Optional[str] = None,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """List the package's compiled wiki pages, and optionally read one (v2a)."""
     service = KnowledgePackageService(db, current_user.id)
@@ -641,7 +642,7 @@ async def fetch_hosted_audio(token: str):
     a specific on-disk path, so this cannot be used for path traversal — only
     explicitly published audio files are served.
     """
-    file_path = resolve_audio_path(token)
+    file_path = await asyncio.to_thread(resolve_audio_path, token)
     if not file_path or not os.path.isfile(file_path):
         raise HTTPException(status_code=404, detail="Not found")
     return FileResponse(file_path, media_type="application/octet-stream")
@@ -652,7 +653,7 @@ async def start_package_processing(
     package_id: int,
     request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Start indexing for pending or failed sources in a package."""
     package_service = KnowledgePackageService(db, current_user.id)
@@ -718,7 +719,7 @@ async def start_package_processing(
 async def reindex_package_sections(
     package_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Re-process completed sources so hierarchical section metadata is rebuilt."""
     package_service = KnowledgePackageService(db, current_user.id)

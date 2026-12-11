@@ -471,7 +471,7 @@ async def list_collab_org_members(
     offset: int = Query(default=0, ge=0),
     org_id: Optional[int] = Query(default=None, ge=1),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """List school/org colleagues for the MindMate collab member panel."""
     identifier = get_rate_limit_identifier(current_user, request)

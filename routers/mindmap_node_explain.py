@@ -435,7 +435,7 @@ async def explain_mindmap_node(
     req: MindMapNodeExplainRequest,
     request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Stream a 专业程度-aware gloss for a mind map node."""
     await assert_student_ai_capability(db, current_user, request, "node_explain")

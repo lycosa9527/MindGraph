@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'Pontfogyasztási forgalom',
   'thinkingCoins.ledgerEmpty': 'Még nincsenek futó rekordok',
   'thinkingCoins.checkInSuccess': 'Bejelentkezés sikeres',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'Az ár meghatározandó',
   'thinkingCoins.comingSoon': 'Maradjon velünk',
   'thinkingCoins.personalTab': 'Személyes verzió',

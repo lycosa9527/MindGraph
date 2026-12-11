@@ -77,7 +77,7 @@ _ADMIN_USER_ALLOWED_BODY_KEYS = frozenset(
 @router.get("/admin/users")
 async def list_users_admin(
     _scope: AdminScope = Depends(require_global_users_read),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     page: int = Query(1, ge=1),
     page_size: int = Query(50, ge=1, le=100),
     search: str = Query(""),
@@ -185,7 +185,7 @@ async def list_users_admin(
 async def get_user_admin(
     user_id: int,
     scope: AdminScope = Depends(require_global_users_read),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """
@@ -227,7 +227,7 @@ async def update_user_admin(
     user_id: int,
     request: dict,
     current_user: User = Depends(require_admin),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Update user information (ADMIN ONLY)"""
@@ -257,6 +257,7 @@ async def update_user_admin(
         )
 
     old_phone = user.phone
+    old_email = getattr(user, "email", None)
     old_org_id = user.organization_id
     phone_will_change = False
     last_requested_new_phone: Optional[str] = None
@@ -363,7 +364,7 @@ async def update_user_admin(
         ) from e
 
     try:
-        await user_cache.invalidate(user_id, old_phone, getattr(user, "email", None))
+        await user_cache.invalidate(user_id, old_phone, old_email)
         logger.debug("[Auth] Invalidated old cache for user ID %s", user_id)
     except REDIS_ERRORS as e:
         logger.warning("[Auth] Failed to invalidate cache for user ID %s: %s", user_id, e)
@@ -420,7 +421,7 @@ async def update_user_admin(
 async def delete_user_admin(
     user_id: int,
     current_user: User = Depends(require_admin),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Delete user (ADMIN ONLY)"""
@@ -461,7 +462,7 @@ async def delete_user_admin(
 async def unlock_user_admin(
     user_id: int,
     current_user: User = Depends(require_admin),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Unlock user account (ADMIN ONLY)"""
@@ -500,7 +501,7 @@ async def reset_user_password_admin(
     user_id: int,
     request: Optional[dict] = Body(None),
     current_user: User = Depends(require_admin),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Reset user password (ADMIN ONLY)

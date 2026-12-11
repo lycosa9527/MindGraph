@@ -14,7 +14,8 @@ Goals
 * Identical method names / return types / failure semantics to
   ``RedisOperations``, so migrating callers is a mechanical
   ``RedisOps.foo(...)`` → ``await AsyncRedisOps.foo(...)`` change.
-* Same retry-on-transient policy with exponential backoff.
+* Same retry policy: the client retries connection errors, the wrappers
+  retry timeouts for idempotent commands only.
 * No global state of its own — everything routes through
   :func:`services.redis.redis_async_client.get_async_redis`.
 
@@ -73,11 +74,14 @@ def _is_redis_available() -> bool:
         return True
 
 
-def _with_async_retry(operation_name: str, default_return: Any = None):
-    """Async equivalent of :func:`services.redis.redis_client._with_retry`.
+def _with_async_retry(operation_name: str, default_return: Any = None, *, idempotent: bool = True):
+    """Async equivalent of :func:`services.redis.redis_retry.with_retry`.
 
-    Retries only on transient connection / timeout errors so logic bugs
-    (wrong type, missing key) surface immediately.
+    Connection errors are already retried with backoff by the client
+    (``redis_async_client``), so they are not retried again here.  Timeouts are
+    retried only when ``idempotent`` is true: a timed-out ``INCR`` / ``RPUSH`` /
+    ``SET NX`` may have been applied, and repeating it would double-count.
+    Logic bugs (wrong type, missing key) surface immediately.
 
     Short-circuits with ``default_return`` when the shared :class:`_RedisState`
     flag reports Redis unavailable (G3).  This eliminates ~350 ms of
@@ -104,18 +108,22 @@ def _with_async_retry(operation_name: str, default_return: Any = None):
                     if breaker is not None:
                         breaker.record_success()
                     return result
-                except (RedisConnectionError, RedisTimeoutError) as exc:
+                except RedisConnectionError as exc:
                     last_error = exc
-                    if attempt < _RETRY_MAX_ATTEMPTS - 1:
-                        delay = _RETRY_BASE_DELAY * (2**attempt)
-                        await asyncio.sleep(delay)
-                        logger.debug(
-                            "[RedisAsync] %s retry %d/%d after %.2fs",
-                            operation_name,
-                            attempt + 1,
-                            _RETRY_MAX_ATTEMPTS,
-                            delay,
-                        )
+                    break
+                except RedisTimeoutError as exc:
+                    last_error = exc
+                    if not idempotent or attempt >= _RETRY_MAX_ATTEMPTS - 1:
+                        break
+                    delay = _RETRY_BASE_DELAY * (2**attempt)
+                    await asyncio.sleep(delay)
+                    logger.debug(
+                        "[RedisAsync] %s retry %d/%d after %.2fs",
+                        operation_name,
+                        attempt + 1,
+                        _RETRY_MAX_ATTEMPTS,
+                        delay,
+                    )
                 except REDIS_ERRORS as exc:
                     logger.warning("[RedisAsync] %s failed: %s", operation_name, exc)
                     return default_return
@@ -123,9 +131,8 @@ def _with_async_retry(operation_name: str, default_return: Any = None):
             if breaker is not None:
                 breaker.record_failure()
             logger.warning(
-                "[RedisAsync] %s failed after %d retries: %s",
+                "[RedisAsync] %s failed: %s",
                 operation_name,
-                _RETRY_MAX_ATTEMPTS,
                 last_error,
             )
             return default_return
@@ -163,7 +170,7 @@ class AsyncRedisOperations:
         return True
 
     @staticmethod
-    @_with_async_retry("SET NX", default_return=True)
+    @_with_async_retry("SET NX", default_return=True, idempotent=False)
     async def set_with_ttl_if_not_exists(key: str, value: str, ttl_seconds: int) -> bool:
         """SET key NX EX — atomic create-if-absent.
 
@@ -192,7 +199,7 @@ class AsyncRedisOperations:
         return True
 
     @staticmethod
-    @_with_async_retry("GETDEL", default_return=None)
+    @_with_async_retry("GETDEL", default_return=None, idempotent=False)
     async def get_and_delete(key: str) -> Optional[str]:
         """GETDEL key (Redis >= 6.2) with GET+DEL fallback for older servers."""
 
@@ -209,7 +216,7 @@ class AsyncRedisOperations:
             return redis_decode(results[0])
 
     @staticmethod
-    @_with_async_retry("INCR", default_return=None)
+    @_with_async_retry("INCR", default_return=None, idempotent=False)
     async def increment(key: str, ttl_seconds: Optional[int] = None) -> Optional[int]:
         """INCR + EXPIRE NX in a single pipeline."""
 
@@ -222,7 +229,7 @@ class AsyncRedisOperations:
         return int(results[0]) if results else None
 
     @staticmethod
-    @_with_async_retry("INCRBYFLOAT", default_return=None)
+    @_with_async_retry("INCRBYFLOAT", default_return=None, idempotent=False)
     async def increment_float(
         key: str,
         amount: float,
@@ -264,7 +271,7 @@ class AsyncRedisOperations:
 
     # ---------- Lists ----------
     @staticmethod
-    @_with_async_retry("RPUSH", default_return=False)
+    @_with_async_retry("RPUSH", default_return=False, idempotent=False)
     async def list_push(key: str, value: str) -> bool:
         """RPUSH key value."""
 
@@ -272,7 +279,7 @@ class AsyncRedisOperations:
         return True
 
     @staticmethod
-    @_with_async_retry("LRANGE+LTRIM", default_return=[])
+    @_with_async_retry("LRANGE+LTRIM", default_return=[], idempotent=False)
     async def list_pop_many(key: str, count: int) -> List[str]:
         """Atomic LRANGE 0..count-1 + LTRIM count..-1 in one pipeline."""
 

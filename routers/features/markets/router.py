@@ -216,7 +216,7 @@ async def list_listings(
     offset: int = Query(0, ge=0, description="Legacy offset; ignored when after_id is supplied."),
     limit: int = Query(50, ge=1, le=100),
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> list[ListingOut]:
     """List listings."""
     require_markets_enabled()
@@ -254,7 +254,7 @@ async def list_listings(
 async def create_order(
     body: OrderCreateBody,
     _catalog_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     user: User = Depends(get_current_user),
 ) -> OrderOut:
     """Create order."""
@@ -298,7 +298,7 @@ async def create_order(
 async def pay_order(
     order_id: int,
     _catalog_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     user: User = Depends(get_current_user),
 ) -> HTMLResponse:
     """Return auto-submit HTML form to Alipay (PC page pay)."""
@@ -349,7 +349,7 @@ async def pay_order(
 @router.get("/orders/{order_id}", response_model=OrderOut)
 async def get_order(
     order_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     user: User = Depends(get_current_user),
 ) -> OrderOut:
     """Return the buyer's order; pending rows may reconcile via trade.query."""
@@ -387,7 +387,7 @@ async def get_order(
 @router.get("/orders", response_model=list[OrderOut])
 async def my_orders(
     response: Response,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     user: User = Depends(get_current_user),
     before_id: Optional[int] = Query(
         None,
@@ -413,7 +413,7 @@ async def my_orders(
 
 @router.get("/entitlements", response_model=list[EntitlementOut])
 async def my_entitlements(
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     user: User = Depends(get_current_user),
 ) -> list[EntitlementOut]:
     """My entitlements."""
@@ -424,7 +424,7 @@ async def my_entitlements(
 
 @router.get("/subscriptions", response_model=list[SubscriptionOut])
 async def my_subscriptions(
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     user: User = Depends(get_current_user),
 ) -> list[SubscriptionOut]:
     """My subscriptions."""
@@ -438,7 +438,7 @@ async def my_subscriptions(
 async def subscription_intent(
     body: SubscriptionIntentBody,
     _catalog_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     user: User = Depends(get_current_user),
 ) -> SubscriptionOut:
     """Create or reuse a pending subscription for a monthly plan SKU."""
@@ -472,7 +472,7 @@ async def subscription_intent(
 async def sign_subscription(
     subscription_id: int,
     _catalog_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     user: User = Depends(get_current_user),
 ) -> HTMLResponse:
     """Return auto-submit HTML form for Alipay periodic agreement signing."""
@@ -507,7 +507,7 @@ async def sign_subscription(
 @router.post("/subscriptions/{subscription_id}/cancel", response_model=SubscriptionOut)
 async def cancel_subscription(
     subscription_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     user: User = Depends(get_current_user),
 ) -> SubscriptionOut:
     """Cancel a subscription and unsign the Alipay agreement when present."""
@@ -544,7 +544,7 @@ async def cancel_subscription(
 async def alipay_notify(
     request: Request,
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> PlainTextResponse:
     """Alipay async notification (unsigned route; signature verified inside)."""
     if not config.FEATURE_MARKETS:

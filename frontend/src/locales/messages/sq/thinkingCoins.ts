@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'Historiku i transaksioneve',
   'thinkingCoins.ledgerEmpty': 'Ende nuk ka transaksione',
   'thinkingCoins.checkInSuccess': 'Regjistrimi ditor u krye me sukses',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'Çmimi do të publikohet',
   'thinkingCoins.comingSoon': 'Së shpejti',
   'thinkingCoins.personalTab': 'Version personal',

@@ -58,7 +58,7 @@ async def _load_user(user_id: int) -> Optional[User]:
         result = await db.execute(select(User).where(User.id == int(user_id)))
         row = result.scalar_one_or_none()
         if row and _redis.available and _redis.user_cache:
-            await _redis.user_cache.cache_user(row)
+            await _redis.user_cache.cache_user_if_absent(row)
         return row
 
 

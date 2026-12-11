@@ -4,12 +4,11 @@ Per-process Redis circuit breaker (G8 from db-tuning audit).
 
 Why
 ---
-``services/redis/redis_client.py`` and ``services/redis/redis_async_ops.py``
-already retry transient ``redis.ConnectionError`` / ``redis.TimeoutError``
-with bounded exponential backoff (3 attempts, max ~0.4 s).  That works
-beautifully for blip-style outages but turns into a self-DoS when Redis is
-genuinely down: every request pays the full retry budget before degrading,
-multiplying tail latency by the worker count.
+The Redis clients retry connection errors with bounded exponential backoff
+(and the wrappers retry timeouts on idempotent commands).  That works for
+blip-style outages but turns into a self-DoS when Redis is genuinely down:
+every request pays the full retry budget before degrading, multiplying tail
+latency by the worker count.
 
 A circuit breaker fixes this with a tiny state machine:
 
@@ -118,6 +117,7 @@ class RedisCircuitBreaker:
         self._state: _State = _State.CLOSED
         self._consecutive_failures: int = 0
         self._opened_at: float = 0.0
+        self._probe_started_at: float = 0.0
         self._lock = threading.Lock()
 
     # ------------------------------------------------------------------
@@ -137,19 +137,30 @@ class RedisCircuitBreaker:
         * HALF_OPEN   → False — only the probe acquired during the OPEN→
                         HALF_OPEN transition is allowed; everyone else
                         short-circuits while we wait for the probe verdict.
+                        A probe that never reports (cancelled, or failed with
+                        a non-connection error) is replaced after
+                        ``cooldown_s`` so the breaker cannot stick half-open.
         """
         with self._lock:
             if self._state is _State.CLOSED:
                 return True
 
             if self._state is _State.OPEN:
-                if (time.monotonic() - self._opened_at) >= self.cooldown_s:
+                now = time.monotonic()
+                if (now - self._opened_at) >= self.cooldown_s:
                     self._state = _State.HALF_OPEN
+                    self._probe_started_at = now
                     logger.info("[RedisBreaker] cooldown elapsed → HALF_OPEN (probe)")
                     return True
                 return False
 
-            # HALF_OPEN: probe is already in flight, nobody else may pass.
+            # HALF_OPEN: probe is already in flight, nobody else may pass
+            # unless it has gone silent for a full cooldown.
+            now = time.monotonic()
+            if (now - self._probe_started_at) >= self.cooldown_s:
+                self._probe_started_at = now
+                logger.info("[RedisBreaker] probe unanswered → new HALF_OPEN probe")
+                return True
             return False
 
     def record_success(self) -> None:

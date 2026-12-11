@@ -25,7 +25,7 @@ from services.auth.expert_school_binding import list_bound_org_ids
 from services.features.org_member_models import OrgMembersPage
 from services.features.org_member_roster import fetch_org_members_page
 from utils.auth.roles import is_admin, is_expert, is_platform_level
-from utils.db.session_open import system_rls_session
+from utils.db.session_open import release_open_transaction, system_rls_session
 
 
 @dataclass(frozen=True, slots=True)
@@ -54,6 +54,7 @@ async def resolve_seminar_roster_org_id(
     """
     if requested_org_id is not None and can_browse_seminar_invite_orgs(current_user):
         org_id = int(requested_org_id)
+        await release_open_transaction(db)
         async with system_rls_session() as system_db:
             exists = (
                 await system_db.execute(select(Organization.id).where(Organization.id == org_id))
@@ -128,6 +129,7 @@ async def fetch_seminar_invite_roster_page(
 ) -> OrgMembersPage:
     """Load a school roster; platform-tier cross-org reads bypass user RLS."""
     if can_browse_seminar_invite_orgs(current_user):
+        await release_open_transaction(db)
         async with system_rls_session() as system_db:
             return await fetch_org_members_page(
                 system_db,

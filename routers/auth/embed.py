@@ -119,7 +119,7 @@ async def complete_embed_session(
     request: Request,
     handoff: str = Query(..., min_length=8, max_length=128),
     next_path: str = Query("/mindgraph", alias="next"),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
 ) -> RedirectResponse:
     """Consume handoff code, set auth cookies, redirect into the SPA."""
@@ -145,7 +145,7 @@ async def complete_embed_session(
         if user:
             db.expunge(user)
             try:
-                await user_cache.cache_user(user)
+                await user_cache.cache_user_if_absent(user)
             except REDIS_ERRORS:
                 logger.debug("[EmbedComplete] user cache write failed", exc_info=True)
     if not user:

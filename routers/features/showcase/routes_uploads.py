@@ -13,6 +13,7 @@ Proprietary License
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from pathlib import Path
 from typing import Optional
@@ -155,7 +156,7 @@ async def init_showcase_upload(
     body: UploadInitBody,
     request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Mint a short-lived upload grant (presigned PUT when COS enabled)."""
     _validate_post_id(post_id)
@@ -266,7 +267,7 @@ async def complete_showcase_upload(
     post_id: str,
     request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     file: Optional[UploadFile] = File(None),
 ):
     """
@@ -511,7 +512,8 @@ async def complete_showcase_upload(
         logical_key=key,
     )
     if role_spec.role == "attachment":
-        enqueue_teaching_design_cover(
+        await asyncio.to_thread(
+            enqueue_teaching_design_cover,
             post_id=post_id,
             user_id=current_user.id,
             attachment_key=key,

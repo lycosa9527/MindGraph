@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': '积分消耗流水',
   'thinkingCoins.ledgerEmpty': '暂无流水记录',
   'thinkingCoins.checkInSuccess': '签到成功',
+  'thinkingCoins.walletLoadFailed': '无法加载思维币，请稍后重试',
   'thinkingCoins.pricePending': '价格待定',
   'thinkingCoins.comingSoon': '敬请期待',
   'thinkingCoins.personalTab': '个人版',

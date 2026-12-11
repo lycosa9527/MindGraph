@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'लेन-देन इतिहास',
   'thinkingCoins.ledgerEmpty': 'अभी कोई लेन-देन नहीं',
   'thinkingCoins.checkInSuccess': 'चेक-इन सफल',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'मूल्य बाद में',
   'thinkingCoins.comingSoon': 'जल्द आ रहा है',
   'thinkingCoins.personalTab': 'व्यक्तिगत',

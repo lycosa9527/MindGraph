@@ -17,11 +17,11 @@ from datetime import UTC, datetime
 from typing import Optional
 
 from fastapi import HTTPException, status
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.domain.auth import APIKey
-from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from services.utils.error_types import BACKGROUND_INFRA_ERRORS, DATABASE_ERRORS
 
 logger = logging.getLogger(__name__)
 
@@ -146,28 +146,28 @@ async def get_api_key_record(api_key: str, db: AsyncSession) -> Optional[APIKey]
 async def _persist_api_key_usage_to_db(api_key: str, db: AsyncSession) -> bool:
     """Increment usage_count in Postgres (quota / flush baseline). Returns True on success."""
     try:
-        result = await db.execute(select(APIKey).where(APIKey.key == api_key))
-        key_record = result.scalar_one_or_none()
-        if not key_record:
-            logger.warning("[Auth] API key usage tracking failed: key record not found")
-            return False
-        key_record.usage_count += 1
-        key_record.last_used_at = datetime.now(UTC)
-        try:
-            await db.commit()
-        except BACKGROUND_INFRA_ERRORS:
-            await db.rollback()
-            raise
-        logger.debug(
-            "[Auth] API key used: %s (usage: %s/%s)",
-            key_record.name,
-            key_record.usage_count,
-            key_record.quota_limit or "unlimited",
+        result = await db.execute(
+            update(APIKey)
+            .where(APIKey.key == api_key)
+            .values(usage_count=APIKey.usage_count + 1, last_used_at=datetime.now(UTC))
+            .returning(APIKey.name, APIKey.usage_count, APIKey.quota_limit)
         )
-        return True
-    except BACKGROUND_INFRA_ERRORS as exc:
+        row = result.one_or_none()
+        await db.commit()
+    except DATABASE_ERRORS as exc:
+        await db.rollback()
         logger.error("[Auth] Failed to track API key usage: %s", exc, exc_info=True)
         return False
+    if row is None:
+        logger.warning("[Auth] API key usage tracking failed: key record not found")
+        return False
+    logger.debug(
+        "[Auth] API key used: %s (usage: %s/%s)",
+        row.name,
+        row.usage_count,
+        row.quota_limit or "unlimited",
+    )
+    return True
 
 
 async def track_api_key_usage(api_key: str, db: AsyncSession) -> None:

@@ -127,7 +127,7 @@ async def extension_video_teaching_design(
     page_title: str = Form(""),
     purpose: str = Form("lesson"),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> dict[str, str]:
     """Accept a soundtrack and start transcription. The docx is fetched later."""
     await assert_student_ai_capability(db, current_user, request, "file_generate")
@@ -166,7 +166,7 @@ async def extension_video_teaching_design_status(
     job_id: str,
     request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> dict[str, str]:
     """Return the stage the Capture tab is waiting on."""
     await assert_student_ai_capability(db, current_user, request, "file_generate")
@@ -182,7 +182,7 @@ async def extension_video_teaching_design_docx(
     job_id: str,
     request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> FileResponse:
     """Download the finished lesson plan."""
     await assert_student_ai_capability(db, current_user, request, "file_generate")

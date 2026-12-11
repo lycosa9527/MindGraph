@@ -65,7 +65,7 @@ async def get_channel_messages(
     anchor: int = 0,
     num_before: int = 50,
     num_after: int = 0,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Get general channel messages (not tied to a topic)."""
@@ -87,7 +87,7 @@ async def search_channel_messages(
     request: Request,
     topic_id: Optional[int] = None,
     limit: int = 40,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Search message bodies within a channel; optional topic narrow (Zulip-style)."""
@@ -126,7 +126,7 @@ async def send_channel_message(
     channel_id: int,
     body: SendMessageRequest,
     request: Request,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Send a general channel message."""
@@ -191,7 +191,7 @@ async def get_topic_messages(
     anchor: int = 0,
     num_before: int = 50,
     num_after: int = 0,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Get messages for a specific topic."""
@@ -216,7 +216,7 @@ async def send_topic_message(
     topic_id: int,
     body: SendMessageRequest,
     request: Request,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Send a message to a topic."""
@@ -284,7 +284,7 @@ async def send_topic_message(
 async def edit_message(
     message_id: int,
     body: EditMessageRequest,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Edit a message (sender only)."""
@@ -322,7 +322,7 @@ async def edit_message(
 @router.delete("/messages/{message_id}")
 async def delete_message(
     message_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Soft-delete a message (sender or org/realm moderator)."""
@@ -351,7 +351,7 @@ async def delete_message(
 @router.post("/messages/{message_id}/star")
 async def toggle_star(
     message_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Star or unstar a message."""
@@ -363,7 +363,7 @@ async def toggle_star(
 async def get_starred_messages(
     limit: int = 50,
     offset: int = 0,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """List the current user's starred messages."""
@@ -381,7 +381,7 @@ async def get_starred_messages(
 @router.get("/messages/reactions/batch")
 async def get_reactions_batch(
     ids: str,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Batch-fetch grouped reactions for multiple messages."""
@@ -393,7 +393,7 @@ async def get_reactions_batch(
 @router.get("/messages/starred/batch")
 async def get_starred_batch(
     ids: str,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Return which of the given message IDs are starred by the user."""
@@ -405,7 +405,7 @@ async def get_starred_batch(
 @router.get("/messages/attachments/batch")
 async def get_attachments_batch(
     ids: str,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Batch-fetch attachments for multiple messages."""

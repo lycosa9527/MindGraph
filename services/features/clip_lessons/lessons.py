@@ -39,7 +39,7 @@ from services.features.vod.catalog import (
     register_media,
 )
 from services.utils.error_types import SQLAlchemyError
-from utils.db.session_open import system_rls_session
+from utils.db.session_open import release_open_transaction, system_rls_session
 
 logger = logging.getLogger(__name__)
 
@@ -282,6 +282,7 @@ async def attach_video(
     org_id = int(row.organization_id)
     title = row.title
     old_media = row.vod_media_id
+    await release_open_transaction(db)
     try:
         async with system_rls_session() as catalog:
             media = await register_media(
@@ -326,6 +327,7 @@ async def play_lesson(db: AsyncSession, user: User, lesson_id: str) -> dict[str,
         return {"mode": "local", "url": f"/api/clip-lessons/{row.id}/video"}
     if not row.vod_media_id:
         raise ClipLessonError("video_missing", 409)
+    await release_open_transaction(db)
     async with system_rls_session() as catalog:
         media = await catalog.get(VodMedia, row.vod_media_id)
         if media is None or int(media.organization_id) != int(row.organization_id):

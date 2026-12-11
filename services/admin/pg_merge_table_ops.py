@@ -562,10 +562,13 @@ def merge_table(
     inserted_user_ids: List[int] = []
     deferred_rows: List[Dict[str, Any]] = []
     deferred_by_old_pk: Dict[Any, Dict[str, Tuple[str, Any]]] = {}
+    clear_columns: Tuple[str, ...] = tuple(config.get("clear_columns") or ())
 
     for row in rows:
         values = dict(row)
         old_pk = values[pk_col]
+        for col in clear_columns:
+            values.pop(col, None)
 
         broken = _remap_fk_values(values, fk_remaps, id_maps, nullable_fk_cols)
         if broken:

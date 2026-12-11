@@ -42,7 +42,7 @@ _STATUS = {
 async def upload_user_avatar_image(
     file: UploadFile = File(...),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Replace the signed-in user's avatar with a public COS image URL."""
     if not avatar_photos_enabled():

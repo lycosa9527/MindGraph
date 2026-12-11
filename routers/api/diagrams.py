@@ -485,7 +485,7 @@ async def update_diagram_knowledge_package(
     diagram_id: str,
     req: DiagramKnowledgePackageRequest,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Set or clear the personal-knowledge folder used by this diagram."""
     service = KnowledgePackageService(db, current_user.id)
@@ -504,7 +504,7 @@ async def update_diagram(
     req: DiagramUpdateRequest,
     request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Update an existing diagram.
@@ -897,7 +897,7 @@ async def take_snapshot(
     diagram_id: str,
     req: SnapshotTakeRequest,
     request: Request,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """
@@ -991,7 +991,7 @@ async def take_snapshot(
 async def list_snapshots(
     diagram_id: str,
     request: Request,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """
@@ -1023,7 +1023,7 @@ async def rename_snapshot(
     req: SnapshotRenameRequest,
     request: Request,
     version_number: int = Path(..., ge=1, le=10),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Rename a snapshot's display title without changing its version number."""
@@ -1069,7 +1069,7 @@ async def delete_snapshot(
     diagram_id: str,
     request: Request,
     version_number: int = Path(..., ge=1, le=10),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """
@@ -1127,7 +1127,7 @@ async def recall_snapshot(
     diagram_id: str,
     request: Request,
     version_number: int = Path(..., ge=1, le=10),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """

@@ -301,7 +301,8 @@ async def showcase_cover_stream_response(
             post.case_type == "teaching_design" and office_attachment_needs_preview(post.spec) is not None
         )
         if needs_office_preview:
-            enqueue_missing_office_preview(
+            await asyncio.to_thread(
+                enqueue_missing_office_preview,
                 post_id=post_id,
                 case_type=post.case_type,
                 spec=post.spec,

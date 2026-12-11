@@ -246,7 +246,7 @@ async def get_user_from_cookie(token: str, db: AsyncSession) -> Optional[User]:
             if user:
                 db.expunge(user)
                 if _redis.user_cache:
-                    await _redis.user_cache.cache_user(user)
+                    await _redis.user_cache.cache_user_if_absent(user)
         return user
 
     except JWTError as e:

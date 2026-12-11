@@ -1,7 +1,7 @@
 """Redis cache for user-scoped API tokens (mgat_ prefix).
 
 Key: usertoken:hash:{sha256(raw)[:32]} -> JSON {user_id, expires_at, is_active, token_hash_full}
-TTL: 90 days (aligned with default token lifetime).
+TTL: 5 minutes (``TTL_USER_TOKEN``). Writers invalidate after commit.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved

@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'Histórico de transações',
   'thinkingCoins.ledgerEmpty': 'Ainda não há transações',
   'thinkingCoins.checkInSuccess': 'Check-in concluído',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'Preço por definir',
   'thinkingCoins.comingSoon': 'Em breve',
   'thinkingCoins.personalTab': 'Pessoal',

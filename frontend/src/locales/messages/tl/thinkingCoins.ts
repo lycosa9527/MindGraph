@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'Kasaysayan ng transaksyon',
   'thinkingCoins.ledgerEmpty': 'Wala pang transaksyon',
   'thinkingCoins.checkInSuccess': 'Matagumpay ang check-in',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'Presyo TBD',
   'thinkingCoins.comingSoon': 'Malapit na',
   'thinkingCoins.personalTab': 'Indibidwal',

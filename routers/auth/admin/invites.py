@@ -226,7 +226,7 @@ async def _list_mobile_organizations(
 @router.get("/admin/invites/organizations")
 async def list_invite_organizations_admin(
     scope: AdminScope = Depends(require_panel_capability(CAP_TAB_INVITES_VIEW)),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     _lang: Language = Depends(get_language_dependency),
 ):
     """List organizations for the invite-users tab (includes full invitation codes)."""
@@ -240,7 +240,7 @@ async def list_invite_organizations_admin(
 @router.get("/admin/mobile/organizations")
 async def list_mobile_organizations_admin(
     scope: AdminScope = Depends(require_invite_org_create),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     _lang: Language = Depends(get_language_dependency),
 ):
     """Mobile org management: superadmin sees all; professionals see orgs they created."""

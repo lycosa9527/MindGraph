@@ -33,6 +33,7 @@ from services.knowledge.package_rag_scope import (
     resolve_diagram_rag_scope,
     resolve_package_rag_scope_by_id,
 )
+from services.redis.cache.redis_diagram_cache import get_diagram_cache
 from services.utils.safe_upload import ensure_within_directory
 
 logger = logging.getLogger(__name__)
@@ -422,31 +423,19 @@ class KnowledgePackageService:
                 )
             )
         )
+        detached_ids = []
         for diagram in diagram_result.scalars().all():
             diagram.knowledge_package_id = None
+            detached_ids.append(diagram.id)
 
         await self.db.delete(package)
         await self.db.commit()
+        await get_diagram_cache().invalidate_diagrams(self.user_id, detached_ids)
 
         # Remove the on-disk wiki layer (v2a), if any.
         package_wiki_store.delete_wiki(self.user_id, package_id)
 
         logger.info("[FileCenter] Deleted package %s for user %s", package_id, self.user_id)
-
-    async def attach_document(self, document_id: int, package_id: int) -> KnowledgeDocument:
-        """Attach an already-uploaded document to a package."""
-        package = await self.get_package(package_id)
-        if not package:
-            raise ValueError(f"Package {package_id} not found or access denied")
-
-        document = await self.ks.get_document(document_id)
-        if not document:
-            raise ValueError(f"Document {document_id} not found or access denied")
-
-        document.batch_id = package_id
-        await self.db.commit()
-        await self.db.refresh(document)
-        return document
 
     async def find_document_by_url(self, package_id: int, page_url: str) -> Optional[KnowledgeDocument]:
         """Return an existing source in the package with the same page URL, if any."""
@@ -587,6 +576,7 @@ class KnowledgePackageService:
         if diagram and diagram.knowledge_package_id != package_id:
             diagram.knowledge_package_id = package_id
             await self.db.commit()
+            await get_diagram_cache().invalidate_diagram(self.user_id, diagram_id)
 
     @staticmethod
     def _build_text_metadata(

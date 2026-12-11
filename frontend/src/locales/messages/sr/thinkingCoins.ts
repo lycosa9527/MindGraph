@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'Промет потрошње поена',
   'thinkingCoins.ledgerEmpty': 'Још нема података о трчању',
   'thinkingCoins.checkInSuccess': 'Пријавите се успешно',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'Цена се утврђује',
   'thinkingCoins.comingSoon': 'Останите са нама',
   'thinkingCoins.personalTab': 'Лична верзија',

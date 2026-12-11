@@ -14,8 +14,11 @@ import logging
 from datetime import UTC, datetime, timedelta
 from typing import Tuple
 
+from sqlalchemy import update
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm.attributes import set_committed_value
 
+from models.domain.auth import User
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 
 from .config import LOCKOUT_DURATION_MINUTES, MAX_LOGIN_ATTEMPTS
@@ -126,12 +129,21 @@ async def increment_failed_attempts(user, db: AsyncSession) -> None:
         user: User model object
         db: Async database session
     """
-    user.failed_login_attempts += 1
     try:
+        new_count = (
+            await db.execute(
+                update(User)
+                .where(User.id == user.id)
+                .values(failed_login_attempts=User.failed_login_attempts + 1)
+                .returning(User.failed_login_attempts)
+                .execution_options(synchronize_session=False)
+            )
+        ).scalar_one()
         await db.commit()
     except BACKGROUND_INFRA_ERRORS:
         await db.rollback()
         raise
+    set_committed_value(user, "failed_login_attempts", int(new_count))
 
     if user.failed_login_attempts >= MAX_LOGIN_ATTEMPTS:
         await lock_account(user, db)

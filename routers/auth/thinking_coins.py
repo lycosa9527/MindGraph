@@ -96,7 +96,7 @@ async def _load_org(user: User):
 @router.get("/wallet")
 async def get_wallet(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> dict[str, Any]:
     """Balance and active earn tasks."""
     if not feature_thinking_coins_enabled():
@@ -113,7 +113,7 @@ async def get_ledger(
     page: int = Query(1, ge=1),
     limit: int = Query(20, ge=1, le=100),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> LedgerResponse:
     """Paginated thinking coin transaction history."""
     org = await _load_org(current_user)
@@ -176,7 +176,7 @@ class ClaimEventResponse(BaseModel):
 @router.post("/check-in", response_model=CheckInResponse)
 async def post_check_in(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> CheckInResponse:
     """Explicit daily check-in (also runs on login via /wallet bootstrap)."""
     org = await _load_org(current_user)
@@ -196,7 +196,7 @@ async def post_check_in(
 async def post_claim_event(
     body: ClaimEventBody,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> ClaimEventResponse:
     """Credit once-per-day reward after a client-side exploration action."""
     if not feature_thinking_coins_enabled():
@@ -425,7 +425,7 @@ async def post_school_consultation(
 @router.get("/plans", response_model=PublishedPlansResponse)
 async def get_published_plans(
     _catalog_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     _current_user: User = Depends(get_current_user),
 ) -> PublishedPlansResponse:
     """Plans the upgrade page and checkout are allowed to sell."""
@@ -440,7 +440,7 @@ async def post_alipay_topup(
     request: Request,
     body: Optional[AlipayTopupBody] = None,
     _catalog_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ) -> AlipayTopupResponse:
     """Create a pending order. Coins land after the PC website checkout notify or trade query."""
@@ -483,7 +483,7 @@ async def post_alipay_topup(
 @router.get("/orders", response_model=list[PersonalOrderOut])
 async def list_personal_orders(
     _catalog_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
     limit: int = Query(50, ge=1, le=100),
 ) -> list[PersonalOrderOut]:
@@ -568,7 +568,7 @@ async def post_redeem_coupon(
     body: CouponRedeemBody,
     request: Request,
     _catalog_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ) -> CouponRedeemResponse:
     """Redeem a one-time coupon into the caller's persistent thinking-coin balance."""

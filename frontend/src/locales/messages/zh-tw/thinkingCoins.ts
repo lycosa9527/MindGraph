@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': '積分消耗流水',
   'thinkingCoins.ledgerEmpty': '暫無流水記錄',
   'thinkingCoins.checkInSuccess': '簽到成功',
+  'thinkingCoins.walletLoadFailed': '無法加載思維幣，請稍後重試',
   'thinkingCoins.pricePending': '價格待定',
   'thinkingCoins.comingSoon': '敬請期待',
   'thinkingCoins.personalTab': '個人版',

@@ -40,7 +40,7 @@ class AddReactionRequest(BaseModel):
 async def toggle_reaction(
     message_id: int,
     body: AddReactionRequest,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Toggle an emoji reaction on a message (add or remove)."""
@@ -76,7 +76,7 @@ async def toggle_reaction(
 async def remove_reaction(
     message_id: int,
     emoji_name: str,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Explicitly remove a specific emoji reaction."""
@@ -116,7 +116,7 @@ async def remove_reaction(
 @router.get("/messages/{message_id}/reactions")
 async def get_reactions(
     message_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Get grouped reactions for a message."""

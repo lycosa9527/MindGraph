@@ -34,6 +34,7 @@ from sqlalchemy import select
 
 from models.domain.auth import User
 from services.redis.cache.redis_cache_stampede import with_stampede_lock
+from services.redis.cache.redis_hash_fill import fill_hash_if_absent
 from services.redis import keys as _keys
 from services.redis.redis_async_client import get_async_redis
 from services.redis.redis_client import is_redis_available
@@ -301,7 +302,7 @@ class UserCache:
                 return None
 
         if user is not None:
-            await self.cache_user(user)
+            await self.cache_user_if_absent(user)
         return user
 
     async def _load_from_database(
@@ -376,6 +377,7 @@ class UserCache:
                 try:
                     # Legacy student hashes omitted Learning Space fields; refresh once.
                     if user_cache_hash_needs_refresh(cached):
+                        await redis.delete(key)
                         return await self._load_from_database(user_id=user_id)
                     user = self._deserialize_user(cached)
                     return user
@@ -549,6 +551,32 @@ class UserCache:
             return True
         except REDIS_ERRORS as exc:
             logger.warning("[UserCache] Failed to cache user ID %s: %s", user.id, exc)
+            return False
+
+    async def cache_user_if_absent(self, user: User) -> bool:
+        """Cache-aside fill after a DB read: never replaces a hash a writer stored."""
+        if not is_redis_available():
+            return False
+        redis_client = get_async_redis()
+        if not redis_client:
+            return False
+        index_keys = []
+        if user.phone:
+            index_keys.append(_keys.USER_BY_PHONE.format(phone=user.phone))
+        user_email = getattr(user, "email", None)
+        if user_email:
+            index_keys.append(_keys.USER_BY_EMAIL.format(email=user_email))
+        try:
+            return await fill_hash_if_absent(
+                redis_client,
+                _keys.USER_BY_ID.format(user_id=user.id),
+                self._serialize_user(user),
+                index_keys,
+                str(user.id),
+                USER_CACHE_TTL,
+            )
+        except REDIS_ERRORS as exc:
+            logger.warning("[UserCache] Cache-aside fill failed for user ID %s: %s", user.id, exc)
             return False
 
     async def bulk_cache_users(self, users: List[User]) -> int:

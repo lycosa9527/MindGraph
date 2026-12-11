@@ -43,7 +43,7 @@ router = APIRouter()
 async def toggle_like(
     post_id: str,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Toggle like on an approved case and return updated count."""
     _validate_post_id(post_id)
@@ -112,7 +112,7 @@ async def toggle_like(
 async def toggle_favorite(
     post_id: str,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Toggle favorite on an approved case."""
     _validate_post_id(post_id)
@@ -157,7 +157,7 @@ async def toggle_favorite(
 async def toggle_expert_recommend(
     post_id: str,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Toggle expert-recommended flag on an approved case."""
     _validate_post_id(post_id)
@@ -207,7 +207,7 @@ async def review_post(
     post_id: str,
     body: CaseReviewBody,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Approve or reject a pending case (reviewer endpoint)."""
     return await _review_case_post_handler(post_id, body, current_user, db)
@@ -216,7 +216,7 @@ async def review_post(
 @router.get("/pending/count")
 async def pending_count(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Return pending and rejected case counts for reviewers."""
     if not await can_review_case(db, current_user):

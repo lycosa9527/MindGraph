@@ -269,6 +269,8 @@ TABLE_MERGE_CONFIG: Dict[str, Dict[str, Any]] = {
             "model_name",
         ),
         "backfill_org_from_user": True,
+        # Redis stream ids are only unique within one deployment's stream.
+        "clear_columns": ("stream_entry_id",),
         "fk_remaps": {
             "user_id": "users",
             "organization_id": "organizations",

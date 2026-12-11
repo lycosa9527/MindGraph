@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'ການບໍລິໂພກຈຸດ',
   'thinkingCoins.ledgerEmpty': 'ບໍ່ມີການບັນທຶກການແລ່ນເທື່ອ',
   'thinkingCoins.checkInSuccess': 'ເຂົ້າສູ່ລະບົບສຳເລັດແລ້ວ',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'ລາຄາທີ່ຈະຖືກກໍານົດ',
   'thinkingCoins.comingSoon': 'ຕິດຕາມຢູ່',
   'thinkingCoins.personalTab': 'ສະບັບສ່ວນບຸກຄົນ',

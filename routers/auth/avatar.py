@@ -630,7 +630,7 @@ async def get_avatars():
 async def update_avatar(
     request: UpdateAvatarRequest,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """

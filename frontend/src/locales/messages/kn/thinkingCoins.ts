@@ -20,6 +20,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.ledgerTitle': 'ಪಾಯಿಂಟ್ ಬಳಕೆಯ ವಹಿವಾಟು',
   'thinkingCoins.ledgerEmpty': 'ಇನ್ನೂ ಚಾಲನೆಯಲ್ಲಿರುವ ದಾಖಲೆಗಳಿಲ್ಲ',
   'thinkingCoins.checkInSuccess': 'ಯಶಸ್ವಿಯಾಗಿ ಸೈನ್ ಇನ್ ಮಾಡಿ',
+  'thinkingCoins.walletLoadFailed': 'Could not load Thinking Coins. Please try again later.',
   'thinkingCoins.pricePending': 'ಬೆಲೆಯನ್ನು ನಿರ್ಧರಿಸಬೇಕು',
   'thinkingCoins.comingSoon': 'ಟ್ಯೂನ್ ಆಗಿರಿ',
   'thinkingCoins.personalTab': 'ವೈಯಕ್ತಿಕ ಆವೃತ್ತಿ',

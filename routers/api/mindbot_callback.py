@@ -172,7 +172,7 @@ async def dingtalk_callback_by_token_get(
 async def dingtalk_callback_by_token(
     request: Request,
     _mindbot_rls: None = Depends(bind_mindbot_callback_rls_from_path_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     public_callback_token: str = Path(..., min_length=8, max_length=64),
 ) -> Response:
     """Per-school URL: resolve tenant by secret token in path (HTTP receive mode)."""
