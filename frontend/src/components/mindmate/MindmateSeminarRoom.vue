@@ -267,7 +267,7 @@ const mentionCandidates = computed((): MindmateMentionCandidate[] => {
   const agent: MindmateMentionCandidate = {
     id: 'agent-mindmate',
     name: agentName,
-    avatar: '✨',
+    avatar: mindmateAvatarUrl.value,
     kind: 'agent',
   }
   const people = mentionRoster.members.value.map((member) => ({
@@ -323,7 +323,8 @@ const inputPlaceholder = computed(() => {
   if (mindgraphTagged.value) {
     return t('mindmate.composer.mindgraphHint', '输入生成思维图示的指令，如：用双气泡图对比...')
   }
-  return t('mindmate.collabInputPlaceholderSeminar', '发送消息或@MindMate ')
+  const agentName = mindmateAgentName.value.trim() || 'MindMate'
+  return t('mindmate.collabInputPlaceholderSeminar', { agentName })
 })
 const citations = seminarComposerCitations
 

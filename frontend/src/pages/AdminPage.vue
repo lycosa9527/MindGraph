@@ -33,7 +33,6 @@ const AdminSchoolsTab = defineAsyncComponent(() => import('@/components/admin/Ad
 const AdminInviteUsersTab = defineAsyncComponent(
   () => import('@/components/admin/AdminInviteUsersTab.vue')
 )
-const AdminMarketsTab = defineAsyncComponent(() => import('@/components/admin/AdminMarketsTab.vue'))
 const AdminShowcaseTab = defineAsyncComponent(
   () => import('@/components/admin/AdminShowcaseTab.vue')
 )
@@ -252,7 +251,6 @@ onMounted(async () => {
           :read-only="isTabReadOnly('organizations')"
         />
         <AdminInviteUsersTab v-else-if="activeTab === 'invites'" />
-        <AdminMarketsTab v-else-if="activeTab === 'billing'" />
         <AdminShowcaseTab v-else-if="activeTab === 'showcase'" />
         <AdminThinkingCoinManageTab v-else-if="activeTab === 'thinking_coins'" />
         <AdminVodTab v-else-if="activeTab === 'vod'" />

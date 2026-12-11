@@ -771,6 +771,24 @@ export function useAppSidebar() {
   })
   onScopeDispose(offThinkingCoinMutation)
 
+  const offThinkingCoinConfigUpdated = eventBus.on('thinking_coins:config_updated', () => {
+    void refreshThinkingCoinEarnTasks()
+  })
+  onScopeDispose(offThinkingCoinConfigUpdated)
+
+  function onThinkingCoinVisibilityChange(): void {
+    if (typeof document === 'undefined' || document.visibilityState !== 'visible') {
+      return
+    }
+    void refreshThinkingCoinEarnTasks()
+  }
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', onThinkingCoinVisibilityChange)
+    onScopeDispose(() => {
+      document.removeEventListener('visibilitychange', onThinkingCoinVisibilityChange)
+    })
+  }
+
   const offShowcaseUpdated = eventBus.on('admin:showcase_updated', () => {
     void refreshShowcasePendingCount()
   })

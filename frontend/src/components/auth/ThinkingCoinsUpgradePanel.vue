@@ -5,7 +5,7 @@
 import { computed, nextTick, onMounted, onScopeDispose, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { Check, ChevronDown, Gift } from '@lucide/vue'
+import { Check, ChevronDown } from '@lucide/vue'
 
 import thinkingCoinIcon from '@/assets/thinking-coin-icon.png'
 import ThinkingCoinsCouponRedeemModal from '@/components/auth/ThinkingCoinsCouponRedeemModal.vue'
@@ -156,6 +156,24 @@ onScopeDispose(offFocusSchool)
 onMounted(() => {
   void loadWallet()
 })
+
+const offConfigUpdated = eventBus.on('thinking_coins:config_updated', () => {
+  void loadWallet()
+})
+onScopeDispose(offConfigUpdated)
+
+function onWalletVisibilityChange(): void {
+  if (typeof document === 'undefined' || document.visibilityState !== 'visible') {
+    return
+  }
+  void loadWallet()
+}
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', onWalletVisibilityChange)
+  onScopeDispose(() => {
+    document.removeEventListener('visibilitychange', onWalletVisibilityChange)
+  })
+}
 </script>
 
 <template>
@@ -227,78 +245,49 @@ onMounted(() => {
           v-if="tasksOpen && taskCards.length"
           class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
         >
-          <template
+          <button
             v-for="card in taskCards"
             :key="card.key"
+            type="button"
+            class="tc-task-card flex items-center gap-3 rounded-2xl border p-4 text-left transition hover:-translate-y-px hover:shadow-md"
+            :class="[
+              taskTheme(card.themeIndex).card,
+              taskIsActionable(card.task) ? 'cursor-pointer' : 'cursor-default',
+            ]"
+            @click="taskIsActionable(card.task) && handleTaskClick(card.task)"
           >
-            <button
-              v-if="card.kind === 'task'"
-              type="button"
-              class="tc-task-card flex items-center gap-3 rounded-2xl border p-4 text-left transition hover:-translate-y-px hover:shadow-md"
-              :class="[
-                taskTheme(card.themeIndex).card,
-                taskIsActionable(card.task) ? 'cursor-pointer' : 'cursor-default',
-              ]"
-              @click="taskIsActionable(card.task) && handleTaskClick(card.task)"
-            >
-              <div
-                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
-                :class="taskTheme(card.themeIndex).iconWrap"
-              >
-                <component
-                  :is="taskIcon(card.task.slug)"
-                  class="h-5 w-5"
-                />
-              </div>
-              <div class="min-w-0 flex-1">
-                <div class="text-xs font-medium text-stone-500">
-                  {{ taskTitle(card.task) }}
-                </div>
-                <div
-                  class="mt-0.5 text-sm font-bold tabular-nums"
-                  :class="taskTheme(card.themeIndex).reward"
-                >
-                  +{{ card.task.reward_amount }}
-                  <I18nText k="thinkingCoins.balanceUnit" />
-                </div>
-                <div
-                  v-if="taskStatusHint(card.task)"
-                  class="mt-0.5 text-xs text-stone-500"
-                >
-                  {{ taskStatusHint(card.task) }}
-                </div>
-              </div>
-              <Check
-                v-if="card.task.completed_today"
-                class="h-4 w-4 shrink-0 text-emerald-600"
-              />
-            </button>
-
             <div
-              v-else
-              class="tc-task-card flex items-center gap-3 rounded-2xl border p-4 transition hover:-translate-y-px hover:shadow-md"
-              :class="taskTheme(card.themeIndex).card"
+              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
+              :class="taskTheme(card.themeIndex).iconWrap"
             >
-              <div
-                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
-                :class="taskTheme(card.themeIndex).iconWrap"
-              >
-                <Gift class="h-5 w-5" />
+              <component
+                :is="taskIcon(card.task.slug)"
+                class="h-5 w-5"
+              />
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-medium text-stone-500">
+                {{ taskTitle(card.task) }}
               </div>
-              <div class="min-w-0 flex-1">
-                <div class="text-xs font-medium text-stone-500">
-                  <I18nText :k="card.titleKey" />
-                </div>
-                <div
-                  class="mt-0.5 text-sm font-bold tabular-nums"
-                  :class="taskTheme(card.themeIndex).reward"
-                >
-                  +{{ card.rewardAmount }}
-                  <I18nText k="thinkingCoins.balanceUnit" />
-                </div>
+              <div
+                class="mt-0.5 text-sm font-bold tabular-nums"
+                :class="taskTheme(card.themeIndex).reward"
+              >
+                +{{ card.task.reward_amount }}
+                <I18nText k="thinkingCoins.balanceUnit" />
+              </div>
+              <div
+                v-if="taskStatusHint(card.task)"
+                class="mt-0.5 text-xs text-stone-500"
+              >
+                {{ taskStatusHint(card.task) }}
               </div>
             </div>
-          </template>
+            <Check
+              v-if="card.task.completed_today"
+              class="h-4 w-4 shrink-0 text-emerald-600"
+            />
+          </button>
         </div>
 
         <button

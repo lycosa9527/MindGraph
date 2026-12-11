@@ -62,8 +62,9 @@ export default {
     '個人知識庫。資料夾以 Markdown 存在阿里雲 OSS，由 VibeFlow 檢索，入庫走任務佇列。',
   'admin.feature.library': '圖書館（在線圖書）',
   'admin.feature.libraryHint': '帶評論的 PDF 圖書館。',
-  'admin.feature.markets': '市場（商品與訂單）',
-  'admin.feature.marketsHint': '模板/課程/訂閱 SKU、支付寶下單與異步通知。',
+  'admin.feature.markets': '市場（商品目錄）',
+  'admin.feature.marketsHint':
+    '模板/課程/訂閱 SKU 目錄。思維幣加油包的支付寶下單由「思維幣」開關控制；訂單在思維幣管理中查看。',
   'admin.feature.mindbot': 'MindBot（釘釘 → Dify）',
   'admin.feature.mindbotHint': '企業機器人 HTTP 回調，按校配置 Dify 與密鑰；回調地址需 HTTPS。',
   'admin.feature.mindmateExport': 'MindMate 記錄導出',

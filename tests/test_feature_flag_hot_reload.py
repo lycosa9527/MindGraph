@@ -56,7 +56,7 @@ async def test_feature_flag_gate_blocks_markets_when_disabled():
     call_next = AsyncMock(return_value=MagicMock(status_code=200))
     with patch(
         "services.infrastructure.http.feature_gate.config",
-        SimpleNamespace(FEATURE_MARKETS=False),
+        SimpleNamespace(FEATURE_MARKETS=False, FEATURE_THINKING_COINS=False),
     ):
         response = await feature_flag_gate(_request("/api/markets/listings"), call_next)
     assert response.status_code == 404
@@ -70,9 +70,23 @@ async def test_feature_flag_gate_allows_markets_when_enabled():
     call_next = AsyncMock(return_value=downstream)
     with patch(
         "services.infrastructure.http.feature_gate.config",
-        SimpleNamespace(FEATURE_MARKETS=True),
+        SimpleNamespace(FEATURE_MARKETS=True, FEATURE_THINKING_COINS=False),
     ):
         response = await feature_flag_gate(_request("/api/markets/listings"), call_next)
+    assert response is downstream
+    call_next.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_feature_flag_gate_allows_markets_when_thinking_coins_enabled():
+    """Thinking-coin Alipay packs keep /api/markets up without FEATURE_MARKETS."""
+    downstream = MagicMock(status_code=200)
+    call_next = AsyncMock(return_value=downstream)
+    with patch(
+        "services.infrastructure.http.feature_gate.config",
+        SimpleNamespace(FEATURE_MARKETS=False, FEATURE_THINKING_COINS=True),
+    ):
+        response = await feature_flag_gate(_request("/api/markets/orders"), call_next)
     assert response is downstream
     call_next.assert_awaited_once()
 

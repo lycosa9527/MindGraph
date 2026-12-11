@@ -23,11 +23,11 @@ import {
   pickInitialThinkingCoinPromoIndex,
   resolveSidebarPromoSlide,
   shouldPickFreshThinkingCoinPromoIndex,
+  taskIsReferralPromo,
 } from './sidebarThinkingCoinTaskPromo'
 
 export function useSidebarThinkingCoinTaskPromo(
-  tasksSource: MaybeRefOrGetter<ThinkingCoinEarnTask[]>,
-  inviteLabel: MaybeRefOrGetter<string>
+  tasksSource: MaybeRefOrGetter<ThinkingCoinEarnTask[]>
 ) {
   const { isZh } = useLanguage()
 
@@ -45,21 +45,21 @@ export function useSidebarThinkingCoinTaskPromo(
     if (!slide) {
       return ''
     }
-    if (slide.kind === 'invite') {
-      return toValue(inviteLabel)
-    }
     return formatThinkingCoinTaskPromoTitle(slide.task, isZh.value)
   })
 
   const promoReward = computed(() => {
     const slide = currentSlide.value
-    if (!slide || slide.kind === 'invite') {
+    if (!slide) {
       return ''
     }
     return formatThinkingCoinBalance(slide.task.reward_amount)
   })
 
-  const showInviteAccent = computed(() => currentSlide.value?.kind === 'invite')
+  const showInviteAccent = computed(() => {
+    const slide = currentSlide.value
+    return slide != null && taskIsReferralPromo(slide.task)
+  })
 
   const taskPromoKey = computed(() => currentSlide.value?.key ?? 'empty')
 

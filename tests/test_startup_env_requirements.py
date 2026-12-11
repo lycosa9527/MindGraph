@@ -13,6 +13,7 @@ _FLAGS_OFF = (
     "FEATURE_WECHAT_LOGIN",
     "FEATURE_DINGTALK_LOGIN",
     "FEATURE_MARKETS",
+    "FEATURE_THINKING_COINS",
     "FEATURE_VOD",
     "FEATURE_CLIP_TEACHING",
     "FEATURE_WORKSHOP_CHAT",
@@ -200,5 +201,5 @@ def test_launch_cheatsheet_lists_env_keys() -> None:
     text = "\n".join(lines_startup_env_hint())
     assert "QWEN_API_KEY" in text
     assert "MINDMATE_DIFY_USER_PREFIX" in text
-    assert "FEATURE_MARKETS=True" in text
+    assert "FEATURE_MARKETS / THINKING_COINS" in text
     assert "DEVICE_REGISTRATION_SECRET" in text

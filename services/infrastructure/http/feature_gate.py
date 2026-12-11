@@ -22,7 +22,6 @@ _PATH_FLAG_ATTRS: tuple[tuple[str, str], ...] = (
     ("/api/auth/admin/showcase", "FEATURE_SHOWCASE"),
     ("/api/showcase", "FEATURE_SHOWCASE"),
     ("/api/library", "FEATURE_LIBRARY"),
-    ("/api/markets", "FEATURE_MARKETS"),
     ("/api/devices", "FEATURE_SMART_RESPONSE"),
     ("/api/chat", "FEATURE_WORKSHOP_CHAT"),
     ("/api/ws/chat", "FEATURE_WORKSHOP_CHAT"),
@@ -40,6 +39,7 @@ _PATH_FLAG_ATTRS: tuple[tuple[str, str], ...] = (
 )
 
 _OAUTH_SHARED_PREFIX = "/api/auth/oauth"
+_MARKETS_PREFIX = "/api/markets"
 _PACKED_ROLE_ASSET_PREFIX = "/api/training/assets/roles/"
 
 
@@ -53,6 +53,11 @@ def _oauth_shared_enabled() -> bool:
     return _feature_enabled("FEATURE_DINGTALK_LOGIN") or _feature_enabled("FEATURE_WECHAT_LOGIN")
 
 
+def _markets_payments_enabled() -> bool:
+    """Markets catalog or thinking-coin Alipay checkout keeps /api/markets up."""
+    return _feature_enabled("FEATURE_MARKETS") or _feature_enabled("FEATURE_THINKING_COINS")
+
+
 async def feature_flag_gate(request: Request, call_next):
     """Return 404 JSON when a gated path is used but its feature is off."""
     if request.method == "OPTIONS":
@@ -62,6 +67,11 @@ async def feature_flag_gate(request: Request, call_next):
     if path.startswith(_PACKED_ROLE_ASSET_PREFIX):
         if _feature_enabled("FEATURE_TRAINING") or _feature_enabled("FEATURE_WORKSHOP_CHAT"):
             return await call_next(request)
+        return JSONResponse(
+            status_code=404,
+            content={"detail": "Feature is disabled"},
+        )
+    if path.startswith(_MARKETS_PREFIX) and not _markets_payments_enabled():
         return JSONResponse(
             status_code=404,
             content={"detail": "Feature is disabled"},

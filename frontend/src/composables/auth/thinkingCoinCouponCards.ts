@@ -2,10 +2,11 @@
  * Helpers for thinking-coin gift-card issuance.
  */
 
-export function defaultCouponExpiryIso(days = 90): string {
+/** Default gift-card expiry: three calendar months from today (Beijing date input). */
+export function defaultCouponExpiryIso(months = 3): string {
   const date = new Date()
   date.setHours(0, 0, 0, 0)
-  date.setDate(date.getDate() + days)
+  date.setMonth(date.getMonth() + months)
   const year = date.getFullYear()
   const month = String(date.getMonth() + 1).padStart(2, '0')
   const day = String(date.getDate()).padStart(2, '0')

@@ -324,7 +324,7 @@ export default {
   'mindmate.collabRecipientAll': '所有人',
   'mindmate.collabInputPlaceholderMindmate': '向 AI 提问…',
   'mindmate.collabInputPlaceholderAll': '发送消息，仅教师可见…',
-  'mindmate.collabInputPlaceholderSeminar': '发送消息或@MindMate ',
+  'mindmate.collabInputPlaceholderSeminar': '发送消息或@{agentName} ',
   'mindmate.collabInputHint': "普通消息仅教师可见；{'@'}MindMate 会触发 AI 回复（同一对话上下文）",
   'mindmate.collabSharedPanelTitle': '加入教研会',
   'mindmate.collabSharedCodeHint': '输入邀请码（xxx-xxx），加入对方的 MindMate 教研会。',

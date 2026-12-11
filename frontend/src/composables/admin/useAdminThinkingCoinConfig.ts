@@ -3,7 +3,7 @@
  */
 import { computed, onMounted, ref } from 'vue'
 
-import { useLanguage, useNotifications } from '@/composables'
+import { eventBus, useLanguage, useNotifications } from '@/composables'
 import {
   THINKING_COIN_PACK_COINS,
   THINKING_COIN_PACK_YUAN,
@@ -300,6 +300,7 @@ export function useAdminThinkingCoinConfig() {
       )
       notify.successKey('thinkingCoins.admin.published')
       await loadAll()
+      eventBus.emit('thinking_coins:config_updated', {})
     } catch {
       notify.errorKey('common.error')
     } finally {

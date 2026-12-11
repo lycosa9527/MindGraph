@@ -59,8 +59,9 @@ export default {
   'admin.feature.knowledgeSpaceHint': 'Personal folders on Aliyun OSS. VibeFlow retrieves them. Ingest uses workers.',
   'admin.feature.library': 'Library (online books)',
   'admin.feature.libraryHint': 'PDF library with comments.',
-  'admin.feature.markets': 'Market (catalog & orders)',
-  'admin.feature.marketsHint': 'Templates/courses/subscription SKUs, Alipay checkout and notify.',
+  'admin.feature.markets': 'Market (catalog)',
+  'admin.feature.marketsHint':
+    'Templates/courses/subscription SKUs. Thinking-coin Alipay packs follow the Thinking coins flag; orders live under Thinking coin admin.',
   'admin.feature.mindbot': 'MindBot (DingTalk → Dify)',
   'admin.feature.mindbotHint': 'Enterprise DingTalk robot HTTP callback, per-school Dify and secrets. Requires HTTPS callback URL.',
   'admin.feature.mindmateExport': 'MindMate conversation export',

@@ -16,7 +16,7 @@ Use this when rolling hardened MindGraph to **www.mindspringedu.com** (or any TL
 | `WECHAT_OAUTH_APP_ID` + `WECHAT_OAUTH_APP_SECRET` | Required when `FEATURE_WECHAT_LOGIN=True`; both empty leaves WeChat off; one-sided pair aborts startup |
 | `EXTERNAL_BASE_URL` | HTTPS public origin for OAuth callbacks and Alipay `return_url` (warns if unset while WeChat or DingTalk OAuth is on) |
 | `COLLAB_WS_ALLOWED_ORIGINS` | When non-empty, cookie-authenticated WebSocket upgrades also accept `https://www.mindspringedu.com` and the legacy `https://mg.mindspringedu.com`. The list does not have to name either host. Plain `http` stays rejected. Leave unset to keep the check off. |
-| `ALIPAY_APP_ID` + `ALIPAY_NOTIFY_BASE_URL` + certs in `data/alipay-certs/` | Required when `FEATURE_MARKETS=True`. Certificate-mode upload folder (gitignored); override with `ALIPAY_CERT_DIR`. Notify URL: `{ALIPAY_NOTIFY_BASE_URL}/api/markets/payments/alipay/notify`. Product is 电脑网站支付 (`alipay.trade.page.pay`). |
+| `ALIPAY_APP_ID` + `ALIPAY_NOTIFY_BASE_URL` + certs in `data/alipay-certs/` | Required when `FEATURE_MARKETS=True` or `FEATURE_THINKING_COINS=True` (thinking-coin packs reuse `/api/markets` Alipay). Certificate-mode upload folder (gitignored); override with `ALIPAY_CERT_DIR`. Notify URL: `{ALIPAY_NOTIFY_BASE_URL}/api/markets/payments/alipay/notify`. Product is 电脑网站支付 (`alipay.trade.page.pay`). |
 | `ENTERPRISE_MODE_PUBLIC_ACK=I_UNDERSTAND_PUBLIC_EXPOSURE_RISK` | `AUTH_MODE=enterprise` |
 
 Do **not** copy `CHANGE-ME-before-production` from `env.example`.

@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.264] - 2026-12-12
+
+> **Thinking-coin checkout stays available without the Markets tab. A closed invite task stays off the earn list, and a school's MindMate name shows in the seminar.**
+
+### Changed
+
+- **Orders and payment** — The admin sidebar no longer has 订单与付费. An old `billing` link opens Thinking coin orders. The Markets flag describes the catalog. Thinking-coin Alipay packs keep `/api/markets` open when `FEATURE_THINKING_COINS` is on, even if `FEATURE_MARKETS` is off. Startup still requires the Alipay app id, notify URL, and certificates for that checkout. The Thinking coin admin tab stays hidden while that flag is off.
+- **Thinking-coin publish** — Saving settings returns the catalog that was stored. An open earn page and the personal plan cards reload after publish, and again when the browser tab becomes visible.
+- **Invite task** — Turning off 邀请好友注册 removes it from 思维币获取 and the sidebar promo. The page no longer inserts that card when the wallet omits it.
+- **Gift card** — The mark is M. The footer stays at the bottom of the card, and the amount and title sit higher. A new coupon defaults to three calendar months.
+- **Seminar agent** — The composer hint, the @ picker avatar, and the minutes author use the school's MindMate name and avatar.
+
+### Tests
+
+- [`tests/test_feature_flag_hot_reload.py`](tests/test_feature_flag_hot_reload.py) and [`tests/test_startup_env_requirements.py`](tests/test_startup_env_requirements.py) cover `/api/markets` when thinking coins are on, and the Alipay startup hint.
+- [`frontend/tests/sidebarThinkingCoinTaskPromo.spec.ts`](frontend/tests/sidebarThinkingCoinTaskPromo.spec.ts) and [`frontend/tests/thinkingCoinsUpgradeUi.spec.ts`](frontend/tests/thinkingCoinsUpgradeUi.spec.ts) cover earn lists that no longer invent an invite card.
+
 ## [5.180.263] - 2026-12-11
 
 > **Clocks show Beijing time. A thinking-coin pack keeps the coins promised at checkout, and the purchase page no longer says it is a test.**

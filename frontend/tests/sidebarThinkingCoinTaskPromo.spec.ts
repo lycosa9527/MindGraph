@@ -42,14 +42,14 @@ describe('thinkingCoinPromoTaskPool', () => {
 })
 
 describe('buildSidebarPromoSlides', () => {
-  it('appends invite slide when no referral task exists', () => {
+  it('maps active wallet tasks without inventing an invite slide', () => {
     const slides = buildSidebarPromoSlides([
       task({ id: 1, slug: 'daily_checkin', title: '每日签到' }),
     ])
-    expect(slides.map((slide) => slide.key)).toEqual(['task-1', 'invite'])
+    expect(slides.map((slide) => slide.key)).toEqual(['task-1'])
   })
 
-  it('skips duplicate invite slide when referral task is present', () => {
+  it('keeps referral when the wallet still returns that task', () => {
     const slides = buildSidebarPromoSlides([
       task({ id: 1, slug: 'referral_register', title: '邀请好友注册' }),
       task({ id: 2, slug: 'daily_checkin', title: '每日签到' }),
@@ -57,8 +57,8 @@ describe('buildSidebarPromoSlides', () => {
     expect(slides.map((slide) => slide.key)).toEqual(['task-1', 'task-2'])
   })
 
-  it('returns invite-only slide when wallet tasks are empty', () => {
-    expect(buildSidebarPromoSlides([])).toEqual([{ key: 'invite', kind: 'invite' }])
+  it('returns no slides when the wallet has no active tasks', () => {
+    expect(buildSidebarPromoSlides([])).toEqual([])
   })
 })
 
@@ -84,11 +84,11 @@ describe('pickInitialThinkingCoinPromoIndex', () => {
 describe('shouldPickFreshThinkingCoinPromoIndex', () => {
   it('is true when tasks first become rotatable after login or refresh', () => {
     expect(shouldPickFreshThinkingCoinPromoIndex(undefined, 3)).toBe(true)
-    expect(shouldPickFreshThinkingCoinPromoIndex('invite', 4)).toBe(true)
+    expect(shouldPickFreshThinkingCoinPromoIndex('task-1', 4)).toBe(true)
   })
 
   it('is false when the promo pool was already rotatable', () => {
-    expect(shouldPickFreshThinkingCoinPromoIndex('task-1|task-2|invite', 3)).toBe(false)
+    expect(shouldPickFreshThinkingCoinPromoIndex('task-1|task-2|task-3', 3)).toBe(false)
   })
 })
 

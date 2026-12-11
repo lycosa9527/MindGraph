@@ -11,6 +11,7 @@ import { Check, Clock, List, SquareCheck, Star } from '@lucide/vue'
 
 import { useLanguage, useNotifications } from '@/composables'
 import type { SeminarHighlight } from '@/composables/mindmate/mindmateSeminarChrome'
+import { useMindMateBranding } from '@/composables/mindmate/useMindMateBranding'
 import type { MindmateSeminarMessage } from '@/composables/mindmate/useMindmateSeminar'
 import { type SeminarBriefRole, seminarBriefRoleLabel } from '@/utils/mindmateSeminarBrief'
 import {
@@ -71,6 +72,7 @@ const emit = defineEmits<{
 
 const { t, isZh, promptLanguage } = useLanguage()
 const notify = useNotifications()
+const { displayName: mindmateAgentName } = useMindMateBranding()
 
 const step = ref<'pick' | 'preview'>('pick')
 const mode = ref<SeminarMinutesScope>('all')
@@ -94,7 +96,7 @@ const sources = computed<MinutesSource[]>(() =>
         key: collabMessageRowKey(message, index),
         author:
           message.role === 'assistant'
-            ? 'MindMate'
+            ? mindmateAgentName.value.trim() || 'MindMate'
             : message.username?.trim() || t('mindmate.highlights.you'),
         preview: content.replace(/\s+/g, ' ').slice(0, 72),
         content,

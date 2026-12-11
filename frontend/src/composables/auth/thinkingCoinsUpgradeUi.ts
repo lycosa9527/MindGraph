@@ -17,32 +17,19 @@ import {
 import { buildSidebarPromoSlides } from '@/composables/sidebar/sidebarThinkingCoinTaskPromo'
 import type { ThinkingCoinEarnTask } from '@/types/thinkingCoins'
 
-export const UPGRADE_PAGE_INVITE_REWARD_DEFAULT = 100
+export type UpgradePageTaskCard = {
+  key: string
+  kind: 'task'
+  task: ThinkingCoinEarnTask
+  themeIndex: number
+}
 
-export type UpgradePageTaskCard =
-  | { key: string; kind: 'task'; task: ThinkingCoinEarnTask; themeIndex: number }
-  | {
-      key: string
-      kind: 'invite'
-      themeIndex: number
-      rewardAmount: number
-      titleKey: 'thinkingCoins.inviteRegister'
-    }
-
-/** All earn tasks from the wallet API, plus invite when referral is inactive. */
+/** Active earn tasks from the wallet API (pending first). */
 export function buildUpgradePageTaskCards(tasks: ThinkingCoinEarnTask[]): UpgradePageTaskCard[] {
-  return buildSidebarPromoSlides(tasks).map((slide, themeIndex) => {
-    if (slide.kind === 'task') {
-      return { ...slide, themeIndex }
-    }
-    return {
-      key: slide.key,
-      kind: 'invite',
-      themeIndex,
-      rewardAmount: UPGRADE_PAGE_INVITE_REWARD_DEFAULT,
-      titleKey: 'thinkingCoins.inviteRegister',
-    }
-  })
+  return buildSidebarPromoSlides(tasks).map((slide, themeIndex) => ({
+    ...slide,
+    themeIndex,
+  }))
 }
 
 export type TaskTheme = {

@@ -103,6 +103,12 @@ export function useAdminRouteSync(options: UseAdminRouteSyncOptions) {
         })
         return
       }
+      if (tab === 'billing') {
+        void router.replace({
+          query: { ...route.query, tab: 'thinking_coins', subtab: 'orders' },
+        })
+        return
+      }
       if (tab === 'thinking_coins' && subtab === 'wallets') {
         void router.replace({
           query: { ...route.query, tab: 'thinking_coins', subtab: 'users' },

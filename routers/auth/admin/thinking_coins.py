@@ -299,6 +299,8 @@ async def put_settings(
             catalog.value_text = catalog_text
     await safe_commit(db)
     invalidate_task_cache()
-    payload: dict[str, Any] = dict(settings_payload(mapping))
-    payload["catalog_json"] = catalog_text
+    # Re-read so the console and public /plans see the same committed catalog.
+    stored = await load_settings_map(db)
+    payload: dict[str, Any] = dict(settings_payload(stored))
+    payload["catalog_json"] = await _catalog_json(db)
     return payload

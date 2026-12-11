@@ -191,7 +191,9 @@ def _oauth_gaps() -> list[StartupEnvGap]:
 
 
 def _markets_gap() -> StartupEnvGap | None:
-    if not _truthy("FEATURE_MARKETS"):
+    markets_on = _truthy("FEATURE_MARKETS")
+    thinking_coins_on = _truthy("FEATURE_THINKING_COINS")
+    if not markets_on and not thinking_coins_on:
         return None
     missing: list[str] = []
     app_id = _raw("ALIPAY_APP_ID")
@@ -213,12 +215,18 @@ def _markets_gap() -> StartupEnvGap | None:
         )
     if not missing:
         return None
+    flag_label = "FEATURE_MARKETS" if markets_on else "FEATURE_THINKING_COINS"
+    off_hint = (
+        "  Or set FEATURE_MARKETS=False and FEATURE_THINKING_COINS=False"
+        if markets_on and thinking_coins_on
+        else ("  Or set FEATURE_MARKETS=False" if markets_on else "  Or set FEATURE_THINKING_COINS=False")
+    )
     return StartupEnvGap(
-        "FEATURE_MARKETS",
+        flag_label,
         (
-            "Markets checkout is on. Alipay 电脑网站支付 needs these in .env.",
+            "Alipay 电脑网站支付 is required for Markets and/or thinking-coin packs.",
             *(f"  {item}" for item in missing),
-            "  Or set FEATURE_MARKETS=False",
+            off_hint,
         ),
     )
 

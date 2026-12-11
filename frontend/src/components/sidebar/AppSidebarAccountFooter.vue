@@ -68,8 +68,7 @@ const { openPicker: openDemoMode } = useLibraryDemo()
 const showMindGraphGalleryImport = computed(() => isMindGraphLandingPath(route.path))
 const { showPwaInstall, handlePwaInstall } = usePwaInstall((key) => s.t(key))
 const { promoTitle, promoReward, taskPromoKey, showInviteAccent } = useSidebarThinkingCoinTaskPromo(
-  sidebarCtx.thinkingCoinEarnTasks,
-  () => s.t('thinkingCoins.invitePromo')
+  sidebarCtx.thinkingCoinEarnTasks
 )
 
 const PLATFORM_QUICK_GUIDE_URL = 'https://365.kdocs.cn/l/caSETdpB0Akg'

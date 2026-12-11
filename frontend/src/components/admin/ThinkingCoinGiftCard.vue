@@ -46,7 +46,7 @@ const serialText = computed(() => {
         <span
           class="gift-mark"
           aria-hidden="true"
-          >迈</span
+          >M</span
         >
         <span class="gift-name">迈特教研</span>
       </div>
@@ -80,6 +80,8 @@ const serialText = computed(() => {
   --gift-ink: #1c1b18;
   --gift-mute: #7a786f;
   position: relative;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   width: min(100%, 34rem);
   aspect-ratio: 1.68 / 1;
@@ -175,9 +177,10 @@ const serialText = computed(() => {
 
 .gift-body {
   display: flex;
+  flex: 1 1 auto;
   align-items: flex-end;
-  min-height: 58%;
-  padding: 1.35rem 0 0.65rem;
+  min-height: 0;
+  padding: 1.1rem 0 1.85rem;
 }
 
 .gift-amount {
@@ -223,6 +226,7 @@ const serialText = computed(() => {
 }
 
 .gift-foot {
+  flex: 0 0 auto;
   margin-top: auto;
   letter-spacing: 0;
 }

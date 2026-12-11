@@ -176,7 +176,13 @@ class FeatureFlagSettings(BaseModel):
         default=False,
         description="Enable 思维讲堂 幻灯片讲解. Off: option stays visible but greyed out.",
     )
-    FEATURE_MARKETS: bool = Field(default=False, description="Enable Market (市场) catalog and Alipay checkout")
+    FEATURE_MARKETS: bool = Field(
+        default=False,
+        description=(
+            "Enable Market (市场) catalog APIs. Thinking-coin Alipay packs also "
+            "keep /api/markets up when FEATURE_THINKING_COINS is on."
+        ),
+    )
     FEATURE_MINDBOT: bool = Field(
         default=True,
         description=(

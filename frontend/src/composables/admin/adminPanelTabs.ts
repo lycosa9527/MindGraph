@@ -11,7 +11,6 @@ import {
   Promotion,
   School,
   Setting,
-  ShoppingCart,
   User,
   VideoCamera,
 } from '@element-plus/icons-vue'
@@ -27,7 +26,6 @@ export const ADMIN_PANEL_TAB_CONFIG: readonly AdminPanelTabConfig[] = [
   { name: 'users', labelKey: 'admin.schoolUsersTitle', icon: User },
   { name: 'organizations', labelKey: 'admin.orgManagement', icon: School },
   { name: 'invites', labelKey: 'admin.inviteUsers', icon: Promotion },
-  { name: 'billing', labelKey: 'admin.billing', icon: ShoppingCart },
   { name: 'showcase', labelKey: 'admin.showcase.title', icon: Document },
   { name: 'thinking_coins', labelKey: 'thinkingCoins.admin.hub', icon: Coin },
   { name: 'vod', labelKey: 'admin.vod.title', icon: VideoCamera },

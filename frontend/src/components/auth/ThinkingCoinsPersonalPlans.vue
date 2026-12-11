@@ -2,7 +2,7 @@
 /**
  * Personal pricing cards driven by the published thinking-coin catalog.
  */
-import { onMounted, ref } from 'vue'
+import { onMounted, onScopeDispose, ref } from 'vue'
 
 import { Sparkles } from '@lucide/vue'
 
@@ -14,6 +14,7 @@ import {
   fetchThinkingCoinPlans,
   formatThinkingCoinYuan,
 } from '@/composables/auth/thinkingCoinTopup'
+import { eventBus } from '@/composables/core/useEventBus'
 
 const emit = defineEmits<{
   credited: []
@@ -63,15 +64,38 @@ function fallbackPlans(): PublishedCoinPlan[] {
 const plans = ref<PublishedCoinPlan[]>(fallbackPlans())
 const settleKey = ref(plans.value.find((plan) => plan.purchasable)?.key ?? '')
 
+async function reloadPlans(): Promise<void> {
+  try {
+    const rows = await fetchThinkingCoinPlans()
+    if (!rows.length) return
+    plans.value = rows
+    settleKey.value = rows.find((plan) => plan.purchasable)?.key ?? ''
+  } catch {
+    /* keep current cards */
+  }
+}
+
 onMounted(() => {
-  void fetchThinkingCoinPlans()
-    .then((rows) => {
-      if (!rows.length) return
-      plans.value = rows
-      settleKey.value = rows.find((plan) => plan.purchasable)?.key ?? ''
-    })
-    .catch(() => undefined)
+  void reloadPlans()
 })
+
+const offConfigUpdated = eventBus.on('thinking_coins:config_updated', () => {
+  void reloadPlans()
+})
+onScopeDispose(offConfigUpdated)
+
+function onPlansVisibilityChange(): void {
+  if (typeof document === 'undefined' || document.visibilityState !== 'visible') {
+    return
+  }
+  void reloadPlans()
+}
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', onPlansVisibilityChange)
+  onScopeDispose(() => {
+    document.removeEventListener('visibilitychange', onPlansVisibilityChange)
+  })
+}
 </script>
 
 <template>
