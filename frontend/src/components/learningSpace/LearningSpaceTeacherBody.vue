@@ -11,6 +11,8 @@ import { AlertTriangle, ArrowLeft, Clock3, FileText, Users } from '@lucide/vue'
 
 import LearningSpaceCreditLine from '@/components/learningSpace/LearningSpaceCreditLine.vue'
 import LearningSpaceGlassesCard from '@/components/learningSpace/LearningSpaceGlassesCard.vue'
+import I18nText from '@/components/common/I18nText.vue'
+import LearningSpaceShowcaseStage from '@/components/learningSpace/LearningSpaceShowcaseStage.vue'
 import LearningSpaceThumbCover from '@/components/learningSpace/LearningSpaceThumbCover.vue'
 import LearningSpaceWorkGrader from '@/components/learningSpace/LearningSpaceWorkGrader.vue'
 import { swissGlassConfirm, useLanguage, useNotifications } from '@/composables'
@@ -32,6 +34,7 @@ const { t } = useLanguage()
 const notify = useNotifications()
 const authStore = useAuthStore()
 const resettingStudentId = ref<number | null>(null)
+const showcaseOpen = ref(false)
 const ls = useLearningSpaceStore()
 const {
   teacherTab,
@@ -486,6 +489,13 @@ async function onDelete(assignment: LearningAssignment): Promise<void> {
     </template>
 
     <template v-else-if="selectedAssignment">
+      <LearningSpaceShowcaseStage
+        v-if="showcaseOpen"
+        :title="selectedAssignment.title"
+        :submissions="wallSubmissions"
+        @back="showcaseOpen = false"
+      />
+      <template v-else>
       <button
         type="button"
         class="ls-back"
@@ -537,6 +547,15 @@ async function onDelete(assignment: LearningAssignment): Promise<void> {
 
       <div class="ls-section-title">
         <h2><I18nText k="learningSpace.submissionsBoard" /></h2>
+        <button
+          v-if="wallSubmissions.length"
+          type="button"
+          class="ls-btn ls-btn--sm ls-showcase-open"
+          data-testid="learning-showcase-open"
+          @click="showcaseOpen = true"
+        >
+          <I18nText k="learningSpace.showcaseOpen" />
+        </button>
       </div>
       <p
         v-if="!wallSubmissions.length"
@@ -584,6 +603,7 @@ async function onDelete(assignment: LearningAssignment): Promise<void> {
           </button>
         </article>
       </div>
+      </template>
     </template>
   </template>
 

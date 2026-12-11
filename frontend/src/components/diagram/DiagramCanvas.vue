@@ -1057,7 +1057,7 @@ defineExpose({
         :node-types="diagramCanvasNodeTypes"
         :edge-types="resolvedEdgeTypes"
         :default-viewport="{ x: 0, y: 0, zoom: diagramCanvasZoomConfig.default }"
-        :min-zoom="diagramCanvasZoomConfig.min"
+        :min-zoom="props.tightFit ? diagramCanvasZoomConfig.tightFitMin : diagramCanvasZoomConfig.min"
         :max-zoom="diagramCanvasZoomConfig.max"
         :snap-grid="diagramCanvasGridConfig.snapSize"
         :nodes-draggable="nodesDraggable"

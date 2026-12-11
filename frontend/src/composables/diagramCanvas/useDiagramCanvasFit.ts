@@ -1,5 +1,5 @@
 import type { Ref } from 'vue'
-import { ref, watch } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 import {
   type GraphNode,
@@ -120,7 +120,44 @@ export function useDiagramCanvasFit(options: {
   let fitAfterLoadTimeoutId: ReturnType<typeof setTimeout> | null = null
   let pendingFitAfterMindMapBulk = false
   let pendingFitAfterTreeMapMeasure = false
+  let tightFitResizeObserver: ResizeObserver | null = null
+  let tightFitResizeTimer: ReturnType<typeof setTimeout> | null = null
+  let tightFitBoxW = 0
+  let tightFitBoxH = 0
   const fitEventUnsubscribers: Array<() => void> = []
+
+  function disconnectTightFitResize(): void {
+    tightFitResizeObserver?.disconnect()
+    tightFitResizeObserver = null
+    if (tightFitResizeTimer) {
+      clearTimeout(tightFitResizeTimer)
+      tightFitResizeTimer = null
+    }
+  }
+
+  function bindTightFitResize(el: HTMLElement): void {
+    disconnectTightFitResize()
+    if (!tightFit.value || typeof ResizeObserver === 'undefined') return
+    tightFitBoxW = el.clientWidth
+    tightFitBoxH = el.clientHeight
+    tightFitResizeObserver = new ResizeObserver(() => {
+      const node = canvasContainer.value
+      if (!node || !tightFit.value || !hasInitialFitDoneForDiagram.value) return
+      if (getNodes().length === 0) return
+      const width = node.clientWidth
+      const height = node.clientHeight
+      if (width < 8 || height < 8) return
+      if (Math.abs(width - tightFitBoxW) < 12 && Math.abs(height - tightFitBoxH) < 12) return
+      tightFitBoxW = width
+      tightFitBoxH = height
+      if (tightFitResizeTimer) clearTimeout(tightFitResizeTimer)
+      tightFitResizeTimer = setTimeout(() => {
+        tightFitResizeTimer = null
+        fitToFullCanvas(false)
+      }, 60)
+    })
+    tightFitResizeObserver.observe(el)
+  }
 
   function clearFitAfterLoadTimer(): void {
     if (fitAfterLoadTimeoutId != null) {
@@ -282,18 +319,20 @@ export function useDiagramCanvasFit(options: {
 
   function runChromeFitView(padding: Padding, animate: boolean): void {
     const duration = animate ? ANIMATION.DURATION_NORMAL : 0
+    const zoomClamp = tightFit.value ? { minZoom: ZOOM.TIGHT_FIT_MIN } : {}
     const ink = serpentineFitInkBounds(
       diagramStore.type,
       canvasContainer.value,
       getNodes() as DiagramExportFlowNode[]
     )
     if (ink) {
-      void fitBounds(ink, { padding, duration })
+      void fitBounds(ink, { padding, duration, ...zoomClamp })
       return
     }
     void fitView({
       padding,
       duration,
+      ...zoomClamp,
     })
   }
 
@@ -696,9 +735,22 @@ export function useDiagramCanvasFit(options: {
     pendingFitAfterMindMapBulk = false
     pendingFitAfterTreeMapMeasure = false
     clearFitAfterLoadTimer()
+    disconnectTightFitResize()
     fitEventUnsubscribers.forEach((unsub) => unsub())
     fitEventUnsubscribers.length = 0
   }
+
+  onMounted(() => {
+    if (canvasContainer.value) bindTightFitResize(canvasContainer.value)
+  })
+
+  watch(canvasContainer, (el) => {
+    if (el) bindTightFitResize(el)
+  })
+
+  onBeforeUnmount(() => {
+    disconnectTightFitResize()
+  })
 
   watch(
     () => nodesLength.value,
