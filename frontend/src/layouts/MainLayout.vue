@@ -95,7 +95,7 @@ const showIcpFooter = computed(
           :aria-label="t('sidebar.expandSidebar')"
           @click="uiStore.toggleSidebar()"
         >
-          <PanelLeftOpen class="w-[18px] h-[18px]" />
+          <PanelLeftOpen class="w-4.5 h-4.5" />
         </el-button>
       </div>
       <div

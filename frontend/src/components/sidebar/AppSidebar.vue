@@ -249,7 +249,7 @@ onBeforeUnmount(() => {
     :class="
       isClosed
         ? 'w-0 min-w-0 max-w-0 border-transparent pointer-events-none'
-        : 'w-[var(--mg-sidebar-width)] border-r border-stone-200'
+        : 'w-(--mg-sidebar-width) border-r border-stone-200'
     "
     :aria-hidden="isClosed"
   >
@@ -320,7 +320,7 @@ onBeforeUnmount(() => {
         :aria-label="sidebar.t('sidebar.collapseSidebar')"
         @click.stop="toggleCollapsed()"
       >
-        <PanelLeftClose class="w-[18px] h-[18px]" />
+        <PanelLeftClose class="w-4.5 h-4.5" />
       </el-button>
     </div>
 

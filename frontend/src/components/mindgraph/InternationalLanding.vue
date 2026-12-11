@@ -282,7 +282,7 @@ onMounted(() => {
       :aria-label="t('sidebar.expandSidebar')"
       @click="uiStore.toggleSidebar()"
     >
-      <PanelLeftOpen class="w-[18px] h-[18px]" />
+      <PanelLeftOpen class="w-4.5 h-4.5" />
     </el-button>
     <div class="intl-landing-chrome">
       <button
@@ -328,7 +328,7 @@ onMounted(() => {
           :aria-label="t('canvas.translation.aria')"
           class="intl-translate-btn__trigger"
         >
-          <Globe class="w-[17px] h-[17px]" />
+          <Globe class="w-4.25 h-4.25" />
         </ElButton>
         <template #dropdown>
           <ElDropdownMenu>
