@@ -9,6 +9,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 
 import { ElAvatar, ElButton, ElIcon } from 'element-plus'
+import 'element-plus/es/components/avatar/style/css'
 
 import { Loading } from '@element-plus/icons-vue'
 
@@ -37,6 +38,7 @@ import { useAuthStore, useUIStore } from '@/stores'
 import { useLiveTranslationStore } from '@/stores/liveTranslation'
 import type { SavedDiagram } from '@/stores/savedDiagrams'
 import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
+import { isTeacherOffline } from '@/teacher/runtime'
 import type { DiagramType } from '@/types'
 import { LIVE_TRANSLATE_LANGUAGES } from '@/utils/translateLanguages'
 
@@ -45,6 +47,7 @@ import IntlDiagramDropdown from './IntlDiagramDropdown.vue'
 import MindGraphCollabPanel from './MindGraphCollabPanel.vue'
 import MindGraphLanguageSwitcher from './MindGraphLanguageSwitcher.vue'
 
+const teacherOffline = isTeacherOffline()
 const route = useRoute()
 const router = useRouter()
 const deckNav = useTrainingDeckNav()
@@ -252,8 +255,10 @@ function handleCardClick(item: { type: DiagramType }, event?: MouseEvent) {
 const collabPanelRef = ref<InstanceType<typeof MindGraphCollabPanel> | null>(null)
 
 onMounted(() => {
-  document.addEventListener('mousedown', handleClickOutside)
-  startExampleRotation()
+  if (!teacherOffline) {
+    document.addEventListener('mousedown', handleClickOutside)
+    startExampleRotation()
+  }
   const joinWorkshopCode = route.query.join_workshop as string | undefined
   if (!joinWorkshopCode) {
     return
@@ -277,11 +282,11 @@ onMounted(() => {
       :aria-label="t('sidebar.expandSidebar')"
       @click="uiStore.toggleSidebar()"
     >
-      <PanelLeftOpen class="w-[18px] h-[18px]" />
+      <PanelLeftOpen class="w-4.5 h-4.5" />
     </el-button>
     <div class="intl-landing-chrome">
       <button
-        v-if="!browserPluginInstalled"
+        v-if="!teacherOffline && !browserPluginInstalled"
         type="button"
         class="intl-plugin-entry"
         @click="openBrowserPlugin"
@@ -301,7 +306,10 @@ onMounted(() => {
           />
         </span>
       </button>
-      <MindGraphCollabPanel ref="collabPanelRef" />
+      <MindGraphCollabPanel
+        v-if="!teacherOffline"
+        ref="collabPanelRef"
+      />
       <MindGraphLanguageSwitcher variant="floating" />
       <ElDropdown
         v-if="authStore.isAdmin"
@@ -320,7 +328,7 @@ onMounted(() => {
           :aria-label="t('canvas.translation.aria')"
           class="intl-translate-btn__trigger"
         >
-          <Globe class="w-[17px] h-[17px]" />
+          <Globe class="w-4.25 h-4.25" />
         </ElButton>
         <template #dropdown>
           <ElDropdownMenu>
@@ -383,6 +391,7 @@ onMounted(() => {
 
       <!-- Pill-shaped prompt bar + dropdown -->
       <div
+        v-if="!teacherOffline"
         ref="promptSectionRef"
         class="intl-prompt-section"
       >

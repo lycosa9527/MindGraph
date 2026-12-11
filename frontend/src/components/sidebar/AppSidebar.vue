@@ -23,6 +23,7 @@ import { useLogoSiteQrHover } from '@/composables/sidebar/useLogoSiteQrHover'
 import { isTrainingInlineHost } from '@/composables/training/trainingInlineHost'
 import { TRAINING_LOCK_SCOPE, registerTrainingUiLock } from '@/composables/training/trainingUiLock'
 import type { TrainingModalKey } from '@/config/trainingUiTargets'
+import { isTeacherOffline } from '@/teacher/runtime'
 import { isTrainingBuilderPath } from '@/utils/trainingClient'
 
 import AppSidebarAccountFooter from './AppSidebarAccountFooter.vue'
@@ -38,6 +39,7 @@ const emit = defineEmits<{
   toggleCollapsed: []
 }>()
 
+const teacherOffline = isTeacherOffline()
 const sidebar = useAppSidebar()
 const route = useRoute()
 const inline = isTrainingInlineHost()
@@ -247,7 +249,7 @@ onBeforeUnmount(() => {
     :class="
       isClosed
         ? 'w-0 min-w-0 max-w-0 border-transparent pointer-events-none'
-        : 'w-[var(--mg-sidebar-width)] border-r border-stone-200'
+        : 'w-(--mg-sidebar-width) border-r border-stone-200'
     "
     :aria-hidden="isClosed"
   >
@@ -318,12 +320,12 @@ onBeforeUnmount(() => {
         :aria-label="sidebar.t('sidebar.collapseSidebar')"
         @click.stop="toggleCollapsed()"
       >
-        <PanelLeftClose class="w-[18px] h-[18px]" />
+        <PanelLeftClose class="w-4.5 h-4.5" />
       </el-button>
     </div>
 
     <AppSidebarNav />
-    <AppSidebarAccountFooter />
+    <AppSidebarAccountFooter v-if="!teacherOffline" />
 
     <!-- Modals -->
     <UserSettingsModal

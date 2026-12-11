@@ -7,6 +7,7 @@ import {
   getLocalesForInterfaceLanguagePicker,
   getPromptLanguageOptionsForPicker,
 } from '@/i18n/locales'
+import { isTeacherOffline } from '@/teacher/runtime'
 
 export interface GalleryLanguageMenuRow {
   code: LocaleCode
@@ -24,7 +25,7 @@ export function getGalleryLanguageMenuRows(
     return i === -1 ? 9999 : i
   }
   enabled.sort((a, b) => orderIndex(a.code) - orderIndex(b.code) || a.code.localeCompare(b.code))
-  return enabled.map((entry) => {
+  const rows = enabled.map((entry) => {
     const prompt = promptOpts.find((p) => p.code === entry.code)
     const nativeLabel = prompt ? prompt.label : entry.nativeName
     return {
@@ -32,4 +33,8 @@ export function getGalleryLanguageMenuRows(
       label: formatGalleryLanguageMenuLabel(entry.code, nativeLabel),
     }
   })
+  if (!isTeacherOffline()) {
+    return rows
+  }
+  return rows.filter((row) => row.code === 'zh' || row.code === 'en')
 }

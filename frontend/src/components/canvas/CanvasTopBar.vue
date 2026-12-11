@@ -39,6 +39,7 @@ import { useBuilderCanvasRibbonMerge } from '@/composables/training/useBuilderCa
 import { CANVAS_TOP_BAR } from '@/config/uiConfig'
 import { useAuthStore } from '@/stores'
 import { useLearningAssignmentCanvasStore } from '@/stores/learningAssignmentCanvas'
+import { isTeacherOffline } from '@/teacher/runtime'
 import { navigateBackFromCanvas } from '@/utils/canvasBackNavigation'
 
 const topBarRootRef = ref<HTMLElement | null>(null)
@@ -100,6 +101,7 @@ const diagramTypeForName = computed(
 const isMindMapEditor = computed(() =>
   isCanvasEditorRibbonFamily(diagramTypeForName.value, diagramStore.mindMapCanvasMode)
 )
+const teacherOffline = isTeacherOffline()
 const { activeTab, classic, selectTab, setActiveTab, setClassic } = useMindMapRibbonState()
 const { inBuilder, quietCanvasTabs, onRibbonTab } = useBuilderCanvasRibbonMerge({
   classic,
@@ -437,6 +439,7 @@ function handleSlotModalCancel(): void {
         class="canvas-top-bar__global"
       >
         <CanvasOnlineCollabMenu
+          v-if="!teacherOffline"
           :workshop-code="workshopCode"
           :is-collab-guest="isCollabGuest"
           :is-viewer="isViewer"

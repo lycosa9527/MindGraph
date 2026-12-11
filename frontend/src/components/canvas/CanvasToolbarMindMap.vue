@@ -101,6 +101,7 @@ import {
 } from '@/stores'
 import { useLearningAssignmentCanvasStore } from '@/stores/learningAssignmentCanvas'
 import '@/styles/canvasExportCaptureRing.css'
+import { isTeacherOffline } from '@/teacher/runtime'
 import { retainEditOnExplainPointer } from '@/utils/nodeExplainTrigger'
 import {
   type LabelCollapseSnapshot,
@@ -125,6 +126,7 @@ const mindMateLabel = computed(() =>
 const notify = useNotifications()
 const { aiBlockedByCollab, notifyCollabGuestAiBlocked } = useCollabGuestAiGate()
 const { showCanvasAiFeatures } = useLearningAiGate()
+const teacherOffline = isTeacherOffline()
 const lsCanvas = useLearningAssignmentCanvasStore()
 const diagramStore = useDiagramSession()
 const authStore = useAuthStore()
@@ -936,6 +938,7 @@ watch(
                       <I18nText k="canvas.toolbar.importMg" />
                     </button>
                     <button
+                      v-if="!teacherOffline"
                       type="button"
                       class="mm-list-item"
                       :disabled="handdrawnImportBusy"
@@ -1191,6 +1194,7 @@ watch(
             </button>
           </I18nTooltip>
           <I18nTooltip
+            v-if="!teacherOffline"
             :k="
               ribbon.explainLockedUntilConfirm
                 ? 'canvas.floatingToolbar.explainNeedsConfirm'
@@ -1235,6 +1239,7 @@ watch(
             </button>
           </I18nTooltip>
           <I18nTooltip
+            v-if="!teacherOffline"
             k="canvas.mindMapSideToolbar.mindClassroom"
             placement="bottom"
             :disabled="shortLabels"
@@ -1536,7 +1541,7 @@ watch(
         </div>
       </template>
 
-      <template v-if="ribbonTab === 'research'">
+      <template v-if="ribbonTab === 'research' && !teacherOffline">
         <div class="mm-btn-group">
           <I18nTooltip
             k="canvas.ribbon.teachStudentsTip"
@@ -1635,6 +1640,7 @@ watch(
     <CanvasShareToSeminarDialog v-model="shareSeminarOpen" />
     <CanvasKnowledgeModal v-model:open="knowledgeOpen" />
     <HanddrawnImportManualDialog
+      v-if="!teacherOffline"
       v-model:draft="handdrawnManual"
       @confirm="confirmHanddrawnManual"
       @cancel="cancelHanddrawnManual"

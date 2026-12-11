@@ -118,7 +118,7 @@ async function onClose(row: SchoolSeminarRow): Promise<void> {
         <el-button
           size="small"
           round
-          class="!rounded-full"
+          class="rounded-full!"
           :loading="isFetching"
           @click="query.refetch()"
         >

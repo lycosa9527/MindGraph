@@ -210,6 +210,7 @@ import { splitSavedLlmResultsFromSpec } from '@/stores/llmResultsPersist'
 import { useOneSentenceStore } from '@/stores/oneSentence'
 import { usePresentationPointerStore } from '@/stores/presentationPointer'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
+import { isTeacherOffline } from '@/teacher/runtime'
 import type { DiagramType } from '@/types'
 import type { MindMapPresentationToolId } from '@/types/diagram'
 import { MIND_MAP_PRESENTATION_EXPANDABLE_TOOLS } from '@/types/diagram'
@@ -312,6 +313,7 @@ const currentDiagramId = computed(() => savedDiagramsStore.activeDiagramId ?? nu
 const collabOverlayRef = ref<InstanceType<typeof CanvasCollabOverlay> | null>(null)
 
 function handleOpenCollab(mode: 'organization' | 'network' | 'stop') {
+  if (teacherOffline) return
   if (mode === 'stop') {
     void collabOverlayRef.value?.stopNow()
     return
@@ -650,6 +652,7 @@ const showConceptMapRibbonPickers = computed(() => {
 })
 
 const { showCanvasAiFeatures } = useLearningAiGate()
+const teacherOffline = isTeacherOffline()
 
 function sideToolAllowed(tool: string | null): boolean {
   if (!tool) return false
@@ -1700,16 +1703,16 @@ onUnmounted(() => {
         :is-viewer="isViewer"
         @save-requested="() => handleSaveKey()"
       />
-      <LearningAssignmentCanvasBar />
+      <LearningAssignmentCanvasBar v-if="!teacherOffline" />
     </CanvasChrome>
 
     <LearningSheetExportNudge v-if="showLearningSheetExportNudge" />
     <LearningSheetFloatBar v-if="showLearningSheetExportNudge" />
-    <DragPracticeSetupModal />
+    <DragPracticeSetupModal v-if="!teacherOffline" />
 
     <!-- Collab UI: participant rail, session modal, active-session banner -->
     <CanvasCollabOverlay
-      v-if="!mindClassroomSlideDeck"
+      v-if="!teacherOffline && !mindClassroomSlideDeck"
       ref="collabOverlayRef"
       :workshop-code="workshopCode"
       :workshop-visibility="workshopVisibility"
@@ -1724,10 +1727,10 @@ onUnmounted(() => {
       @retryConnection="reconnect"
     />
 
-    <CanvasTranslateProgressBanner v-if="!mindClassroomSlideDeck" />
+    <CanvasTranslateProgressBanner v-if="!teacherOffline && !mindClassroomSlideDeck" />
 
     <KittyCanvasAnchor
-      v-if="!mindClassroomSlideDeck"
+      v-if="!teacherOffline && !mindClassroomSlideDeck"
       :visible="showKittyOnCanvas"
       :state="kittyVoicePhase"
       variant="fab"
@@ -1841,7 +1844,10 @@ onUnmounted(() => {
       <Transition name="mindmate-slide">
         <div
           v-if="
-            panelsStore.mindmatePanel.isOpen && !mindClassroomSlideDeck && !dragPracticeSplitOpen
+            showCanvasAiFeatures &&
+            panelsStore.mindmatePanel.isOpen &&
+            !mindClassroomSlideDeck &&
+            !dragPracticeSplitOpen
           "
           class="mindmate-panel-float fixed z-50 flex flex-col bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-xl overflow-hidden"
           :style="{

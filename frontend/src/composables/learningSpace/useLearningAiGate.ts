@@ -12,6 +12,7 @@ import {
   type LearningAiCapability,
   useLearningAssignmentCanvasStore,
 } from '@/stores/learningAssignmentCanvas'
+import { isTeacherOffline } from '@/teacher/runtime'
 
 export function useLearningAiGate() {
   const lsCanvas = useLearningAssignmentCanvasStore()
@@ -25,6 +26,9 @@ export function useLearningAiGate() {
 
   /** Show AI ribbon entries, model selector, and generate affordances. */
   const showCanvasAiFeatures = computed(() => {
+    if (isTeacherOffline()) {
+      return false
+    }
     if (authStore.user?.role !== 'student') {
       return true
     }
@@ -35,14 +39,14 @@ export function useLearningAiGate() {
   })
 
   function can(capability: LearningAiCapability): boolean {
-    if (studentManualEditOnly.value) {
+    if (isTeacherOffline() || studentManualEditOnly.value) {
       return false
     }
     return lsCanvas.can(capability)
   }
 
   function requireCapability(capability: LearningAiCapability): boolean {
-    if (studentManualEditOnly.value) {
+    if (isTeacherOffline() || studentManualEditOnly.value) {
       return false
     }
     if (lsCanvas.can(capability)) {

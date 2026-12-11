@@ -4,6 +4,7 @@
  * Thinking maps and concept maps share the mind-map tab strip. Mind-map-only
  * layout, numbering, and path tools stay off.
  */
+import { isTeacherOffline } from '@/teacher/runtime'
 
 const THINKING_MAP_TYPES = new Set([
   'circle_map',
@@ -83,7 +84,7 @@ export function diagramRibbonCapabilities(
   const thinkingMap = isThinkingMapDiagramType(type)
   const v2 = mindMap && mindMapV2
   const conceptMap = type === 'concept_map'
-  return {
+  const caps: DiagramRibbonCapabilities = {
     mindMapTree: mindMap,
     mindMapV2: v2,
     mindMapFormat: v2 || thinkingMap || conceptMap,
@@ -110,5 +111,20 @@ export function diagramRibbonCapabilities(
       type === 'flow_map' ||
       type === 'tree_map' ||
       type === 'brace_map',
+  }
+  if (!isTeacherOffline()) {
+    return caps
+  }
+  return {
+    ...caps,
+    oneSentence: false,
+    topicGenerate: false,
+    conceptGenerate: false,
+    explain: false,
+    docGenerate: false,
+    subgraph: false,
+    waterfall: false,
+    learningSheetPanel: false,
+    mindClassroom: false,
   }
 }

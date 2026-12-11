@@ -21,6 +21,7 @@ import {
   isClassroomRemoteTabId,
 } from '@/canvas-ribbon/mindMapClassroomRemoteTypes'
 import { useAuthStore } from '@/stores'
+import { isTeacherOffline } from '@/teacher/runtime'
 import { authFetch } from '@/utils/api'
 
 const CLASSROOM_REMOTE_PREFS_PATH = '/api/auth/diagram-preferences'
@@ -184,7 +185,18 @@ function viewportSize(): { width: number; height: number } {
   return { width: window.innerWidth, height: window.innerHeight }
 }
 
-const sharedHidden = ref(readStoredRemote()?.hidden === true)
+/**
+ * Teacher handout has no server preference. An earlier load also wrote
+ * "visible" into local storage, so the handout always starts closed.
+ */
+function initialRemoteHidden(): boolean {
+  if (isTeacherOffline()) {
+    return true
+  }
+  return readStoredRemote()?.hidden === true
+}
+
+const sharedHidden = ref(initialRemoteHidden())
 let remotePersistTimer = 0
 let remotePersistInFlight = false
 
@@ -215,7 +227,7 @@ export function useClassroomRemoteVisibility() {
   const authStore = useAuthStore()
 
   function hydrateFromUser(): void {
-    if (!authStore.user) {
+    if (!authStore.user || isTeacherOffline()) {
       return
     }
     sharedHidden.value = authStore.user.classroomRemoteVisible === false

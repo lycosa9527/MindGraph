@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [5.180.264] - 2026-12-12
+## [5.180.265] - 2026-12-12
 
 > **Thinking-coin checkout stays available without the Markets tab. A closed invite task stays off the earn list, and a school's MindMate name shows in the seminar.**
 
@@ -21,6 +21,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - [`tests/test_feature_flag_hot_reload.py`](tests/test_feature_flag_hot_reload.py) and [`tests/test_startup_env_requirements.py`](tests/test_startup_env_requirements.py) cover `/api/markets` when thinking coins are on, and the Alipay startup hint.
 - [`frontend/tests/sidebarThinkingCoinTaskPromo.spec.ts`](frontend/tests/sidebarThinkingCoinTaskPromo.spec.ts) and [`frontend/tests/thinkingCoinsUpgradeUi.spec.ts`](frontend/tests/thinkingCoinsUpgradeUi.spec.ts) cover earn lists that no longer invent an invite card.
+
+## [5.180.264] - 2026-12-11
+
+> **A teacher can open one HTML file and draw. No login, no AI. Diagrams stay in that browser.**
+
+### Added
+
+- **Teacher handout** — `npm run build:teacher-html` writes `frontend/dist-teacher/mindgraph-teacher.html` (that folder is not committed). Double-click opens the gallery and the canvas. History is IndexedDB (`mindgraph-teacher`), so copying the file does not copy diagrams. The signed-in app does not enter this mode.
+- **What stays** — Chinese and English, the system font stack, formulas, `.mg` import, a picture on a node, and export to PDF or an image.
+- **What is left out** — Login, MindMate, 思维讲堂, collaboration, hand-drawn image import, the research and AI ribbon tabs, and the ICP line. The classroom remote stays closed until the status-bar button opens it. On a concept map, the on-screen keyboard sits above the status bar.
+
+### Changed
+
+- **Status bar** — The bottom bar does not shrink. When the AI controls are hidden, zoom stays on the right.
 
 ## [5.180.263] - 2026-12-11
 
