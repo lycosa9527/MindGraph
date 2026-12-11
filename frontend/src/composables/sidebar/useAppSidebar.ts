@@ -39,6 +39,7 @@ import { useMindMateStore } from '@/stores/mindmate'
 import type { SavedDiagram } from '@/stores/savedDiagrams'
 import { useUIStore } from '@/stores/ui'
 import { useZhihuiHistoryStore } from '@/stores/zhihuiHistory'
+import { isTeacherOffline } from '@/teacher/runtime'
 import type { ThinkingCoinEarnTask } from '@/types/thinkingCoins'
 import { getShowcasePendingCount } from '@/utils/apiClient'
 import { userCanAccessMindbotAdmin } from '@/utils/mindbotAccess'
@@ -667,6 +668,10 @@ export function useAppSidebar() {
   watch(
     [currentMode, isAuthenticated],
     ([mode, authenticated], previous) => {
+      if (isTeacherOffline() && mode === 'mindgraph') {
+        expandedPanel.value = 'mindgraph'
+        return
+      }
       const justLoggedIn = Boolean(authenticated && previous && !previous[1])
       const autoOpenMindHistory = (mode === 'mindmate' || mode === 'mindgraph') && !authenticated
       if (autoOpenMindHistory || (mode === 'zhihui' && showZhihuiNav.value)) {

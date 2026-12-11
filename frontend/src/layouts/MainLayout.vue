@@ -15,6 +15,7 @@ import { preloadMarkdownRendererForRoute } from '@/composables/core/useMarkdown'
 import { useTrainingBuilderSidebar } from '@/composables/training/useTrainingBuilderSidebar'
 import { useAuthStore } from '@/stores/auth'
 import { useUIStore } from '@/stores/ui'
+import { isTeacherOffline } from '@/teacher/runtime'
 import { certExamLock } from '@/utils/certificationLock'
 import { isAdminPublicDashboardRoute } from '@/utils/publicDashboardRoute'
 import { isTrainingBuilderPath } from '@/utils/trainingClient'
@@ -69,7 +70,9 @@ const overlayIcpOnLanding = computed(
 )
 
 /** Course builder uses the full canvas; the filing number stays on other pages. */
-const showIcpFooter = computed(() => !hideAppSidebar.value && !isTrainingBuilderPath(route.path))
+const showIcpFooter = computed(
+  () => !isTeacherOffline() && !hideAppSidebar.value && !isTrainingBuilderPath(route.path)
+)
 </script>
 
 <template>

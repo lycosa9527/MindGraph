@@ -23,6 +23,7 @@ import { useLogoSiteQrHover } from '@/composables/sidebar/useLogoSiteQrHover'
 import { isTrainingInlineHost } from '@/composables/training/trainingInlineHost'
 import { TRAINING_LOCK_SCOPE, registerTrainingUiLock } from '@/composables/training/trainingUiLock'
 import type { TrainingModalKey } from '@/config/trainingUiTargets'
+import { isTeacherOffline } from '@/teacher/runtime'
 import { isTrainingBuilderPath } from '@/utils/trainingClient'
 
 import AppSidebarAccountFooter from './AppSidebarAccountFooter.vue'
@@ -38,6 +39,7 @@ const emit = defineEmits<{
   toggleCollapsed: []
 }>()
 
+const teacherOffline = isTeacherOffline()
 const sidebar = useAppSidebar()
 const route = useRoute()
 const inline = isTrainingInlineHost()
@@ -323,7 +325,7 @@ onBeforeUnmount(() => {
     </div>
 
     <AppSidebarNav />
-    <AppSidebarAccountFooter />
+    <AppSidebarAccountFooter v-if="!teacherOffline" />
 
     <!-- Modals -->
     <UserSettingsModal

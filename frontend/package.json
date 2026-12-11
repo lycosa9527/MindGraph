@@ -1,7 +1,7 @@
 {
   "name": "mindgraph-frontend",
   "private": true,
-  "version": "5.180.263",
+  "version": "5.180.264",
   "type": "module",
   "engines": {
     "node": ">=26.0.0"
@@ -14,6 +14,7 @@
     "generate-pwa-icons": "node scripts/generate-pwa-icons.mjs",
     "prebuild": "npm run build-prompt-registry && npm run sync-version && npm run generate-pwa-icons && npm run check:sidebar-quotes && npm run check:china-geo",
     "build": "node --max-old-space-size=4096 node_modules/vue-tsc/bin/vue-tsc.js --noEmit && node --max-old-space-size=4096 node_modules/vite/bin/vite.js build",
+    "build:teacher-html": "node --max-old-space-size=8192 node_modules/vite/bin/vite.js build --config vite.teacher.config.ts && node scripts/inline-teacher-html.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",

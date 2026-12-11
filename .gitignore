@@ -208,6 +208,7 @@ browsers/
 # Vue Frontend Build (v5.0.0+)
 # Ignore entire dist folder - build on server during deployment
 frontend/dist/
+frontend/dist-teacher/
 # vite-plugin-pwa dev service worker output (npm run dev:pwa)
 frontend/dev-dist/
 # vitest coverage reports (npm test -- --coverage)
