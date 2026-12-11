@@ -286,20 +286,23 @@ PostgreSQL 18 defaults to `io_method = worker`. Example `postgresql.conf` for a 
 
 ```ini
 io_method = worker
-max_connections = 150
+max_connections = 100
 effective_cache_size = 12GB
 checkpoint_completion_target = 0.9
 max_wal_size = 4GB
 ```
 
-**MindGraph pool alignment** (see `env.example`):
+**MindGraph pool alignment** (see `config/db_pool_budget.py` and `env.example`):
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `DATABASE_ASYNC_POOL_SIZE` | `25` | Async connections per worker |
-| `DATABASE_ASYNC_MAX_OVERFLOW` | `10` | Burst headroom per worker |
-| `POSTGRESQL_MAX_CONNECTIONS` | `175` | Managed subprocess / pool ceiling |
-| `DATABASE_POOL_HARD_ASSERT` | `0` | Set `1` to abort startup when pools exceed `max_connections` |
+| `DATABASE_ASYNC_POOL_SIZE` | `6` | Async connections kept per process |
+| `DATABASE_ASYNC_MAX_OVERFLOW` | `2` | Burst headroom per process |
+| `DATABASE_SYNC_POOL_SIZE` | `1` | Sync connections kept per process |
+| `DATABASE_SYNC_MAX_OVERFLOW` | `1` | Sync burst headroom per process |
+| `POSTGRESQL_MAX_CONNECTIONS` | `175` | Written when MindGraph manages the cluster |
+
+Startup reads live `max_connections` and refuses to boot when the pools do not fit. The defaults fit a server at 100 (8 processes × 10, plus 10 admin sessions and 3 superuser slots = 93). `DATABASE_POOL_SIZE` and `DATABASE_MAX_OVERFLOW` are legacy names for the async pool.
 
 ## Managing PostgreSQL service
 

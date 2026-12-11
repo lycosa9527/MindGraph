@@ -1,7 +1,7 @@
 {
   "name": "mindgraph-frontend",
   "private": true,
-  "version": "5.180.259",
+  "version": "5.180.260",
   "type": "module",
   "engines": {
     "node": ">=26.0.0"

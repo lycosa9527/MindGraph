@@ -27,8 +27,9 @@ from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 
 _CONFIG_VERSION = "v2-perf-2026-04-conn175"
 
-# Default max_connections for managed PostgreSQL. Must cover worst-case app demand:
-# UVICORN_WORKERS × (async pool+overflow + sync pool+overflow) + reserve; see config/database.py.
+# Default max_connections for managed PostgreSQL. Must cover the budget in
+# config/db_pool_budget.py: API workers + Celery children, both pools, admin
+# sessions, and the superuser reserve.
 _DEFAULT_MAX_CONNECTIONS = 175
 
 

@@ -30,13 +30,13 @@ describe('mind-map 专业程度 audience instructions', () => {
 
     for (const block of zhBlocks) {
       expect(block).toContain('用语：')
-      expect(block).toContain('句子：')
+      expect(block).toContain('节点：')
       expect(block).toContain('前提：')
       expect(block).toContain('深度：')
     }
     for (const block of enBlocks) {
       expect(block).toContain('Voice:')
-      expect(block).toContain('Length:')
+      expect(block).toContain('Nodes:')
       expect(block).toContain('Assume:')
       expect(block).toContain('Depth:')
     }

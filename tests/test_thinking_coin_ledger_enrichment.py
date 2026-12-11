@@ -10,6 +10,7 @@ import pytest
 
 from models.domain.thinking_coin import ThinkingCoinLedger
 from services.auth.thinking_coin.ledger_enrichment import collect_earn_task_ids, load_earn_tasks_by_ids
+from services.auth.thinking_coin.task_registry import EarnTaskSnapshot
 
 
 def _ledger_row(ref_type: str | None, ref_id: str | None) -> ThinkingCoinLedger:
@@ -38,3 +39,33 @@ async def test_load_earn_tasks_by_ids_returns_empty_for_no_ids() -> None:
     result = await load_earn_tasks_by_ids(db, [])
     assert result == {}
     db.execute.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_load_earn_tasks_by_ids_reads_snapshots(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Ledger titles come from the cached snapshot, not a live ORM row."""
+    snapshot = EarnTaskSnapshot(
+        id=12,
+        slug="daily_checkin",
+        title="签到",
+        subtitle=None,
+        title_en="Check in",
+        subtitle_en=None,
+        reward_amount=1,
+        monthly_cap=None,
+        handler_key="auto_login",
+        action_config=None,
+        sort_order=0,
+        is_active=True,
+        is_system=True,
+    )
+
+    async def _cached(_db: object) -> list[EarnTaskSnapshot]:
+        return [snapshot]
+
+    monkeypatch.setattr(
+        "services.auth.thinking_coin.ledger_enrichment.load_all_tasks",
+        _cached,
+    )
+    result = await load_earn_tasks_by_ids(AsyncMock(), [12, 99])
+    assert result == {12: snapshot}

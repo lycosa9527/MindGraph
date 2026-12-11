@@ -7,11 +7,10 @@ from typing import Any, Optional
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.domain.auth import Organization, User
-from models.domain.thinking_coin import ThinkingCoinEarnTask
 from services.auth.thinking_coin.activity_earn import completed_usage_slugs_today
 from services.auth.thinking_coin.checkin_service import is_checkin_completed_today
 from services.auth.thinking_coin.eligibility import user_eligible_for_thinking_coins
-from services.auth.thinking_coin.task_registry import load_active_tasks
+from services.auth.thinking_coin.task_registry import EarnTaskSnapshot, load_active_tasks
 from services.auth.thinking_coin.wallet_service import get_balance, get_daily_balance
 from utils.auth.thinking_coin_config import (
     HANDLER_AUTO_LOGIN,
@@ -22,7 +21,7 @@ from utils.auth.thinking_coin_config import (
 )
 
 
-def _status_hint(task: ThinkingCoinEarnTask, completed: bool) -> Optional[str]:
+def _status_hint(task: EarnTaskSnapshot, completed: bool) -> Optional[str]:
     if task.slug == SLUG_PUBLISH_CASE:
         return "审核通过后发放"
     if task.handler_key == HANDLER_AUTO_LOGIN and completed:
@@ -35,7 +34,7 @@ def _status_hint(task: ThinkingCoinEarnTask, completed: bool) -> Optional[str]:
 
 
 def _task_completed(
-    task: ThinkingCoinEarnTask,
+    task: EarnTaskSnapshot,
     *,
     checkin_done: bool,
     usage_slugs: set[str],

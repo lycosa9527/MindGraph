@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.260] - 2026-12-11
+
+> **Every diagram node stays a short phrase. Stages differ in the terms, not the length. Thinking-coin tasks stay readable after the session closes, and the database pool fits 100 connections.**
+
+### Changed
+
+- **Diagram nodes** — Mind maps, thinking maps, and brainstorm maps ask for a highly compressed phrase on every node: a noun, an adjective, or a noun phrase. A full sentence or an explanation is refused. Primary through expert, and each school stage, keep the same node length. They differ only in the terms: everyday words, a few subject words, standard subject terms, theory names, workplace terms, or domain terminology.
+- **Connection pools** — Each process keeps 6 async connections plus 2 overflow, and 1 sync connection plus 1 overflow. Four API workers and four Celery children, plus 10 admin sessions and 3 superuser slots, need 93 connections and fit PostgreSQL `max_connections` of 100. Startup reads `SHOW max_connections` and refuses to boot when the pools do not fit. `DATABASE_POOL_HARD_ASSERT` is removed. See `config/db_pool_budget.py`.
+
+### Fixed
+
+- **Thinking-coin wallet** — Earn tasks are cached as plain snapshots copied while the loading session is still open. A later wallet or ledger read uses those copies, so closing the session no longer raises `DetachedInstanceError` on `task.id`.
+
+### Tests
+
+- [`tests/test_mind_map_audience.py`](tests/test_mind_map_audience.py), [`frontend/tests/mindMapAudience.spec.ts`](frontend/tests/mindMapAudience.spec.ts), and [`frontend/tests/aiContentLevels.spec.ts`](frontend/tests/aiContentLevels.spec.ts) cover the shared node-length rule and the stage wording.
+- [`tests/test_thinking_coin_task_registry.py`](tests/test_thinking_coin_task_registry.py) and [`tests/test_thinking_coin_ledger_enrichment.py`](tests/test_thinking_coin_ledger_enrichment.py) cover the snapshot cache and ledger titles.
+- [`tests/test_db_pool_budget.py`](tests/test_db_pool_budget.py) covers worker slots and the connection demand that must fit `max_connections`.
+
 ## [5.180.259] - 2026-12-11
 
 > **Thinking-coin gift cards ship in batches, and the upgrade page sells the plans an admin publishes.**

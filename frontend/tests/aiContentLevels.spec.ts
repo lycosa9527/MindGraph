@@ -38,13 +38,13 @@ describe('AI content level generation instructions', () => {
   })
 
   it('builds prompt-language instructions for learner levels', () => {
-    expect(buildAiContentLevelInstructions('primary', 'en')).toContain('primary school')
+    expect(buildAiContentLevelInstructions('primary', 'en')).toContain('primary-school')
     expect(buildAiContentLevelInstructions('senior', 'zh-CN')).toContain('高中')
   })
 
   it('uses professional guidance for expert audiences', () => {
-    expect(buildAiContentLevelInstructions('expert', 'en')).toContain('expert / professional')
-    expect(buildAiContentLevelInstructions('expert', 'zh')).toContain('专家/专业人士')
+    expect(buildAiContentLevelInstructions('expert', 'en')).toContain('expert audience')
+    expect(buildAiContentLevelInstructions('expert', 'zh')).toContain('专家')
   })
 
   it('tracks unsaved canvases independently and migrates levels after save', () => {

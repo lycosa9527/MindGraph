@@ -65,7 +65,7 @@ class BubbleMapBrainstormGenerator(BaseBrainstormGenerator):
 3. 能够从多个角度进行发散、联想，角度越广越好
 4. 特征词要尽可能简洁
 
-要求：每个特征要简洁明了，使用形容词或形容词短语对中心词进行描述，可以超过4个字，但不要太长，避免完整句子。
+要求：每个节点只写高度概括的短语（形容词或名词短语），禁止完整句子和解释。
 
 只输出属性词文本，每行一个，不要编号。
 
@@ -82,7 +82,8 @@ Thinking approach: Use adjectives for description and explanation of characteris
 3. Be able to diverge and associate from multiple angles, the wider the angle the better
 4. Feature words should be as concise as possible
 
-Requirements: Each characteristic should be concise and clear. Use adjectives or adjectival phrases to describe the central topic. More than 4 words is allowed, but avoid long sentences. Use short phrases, not full sentences.
+Requirements: Every node is a highly compressed phrase (an adjective or noun phrase).
+Never a full sentence or an explanation.
 
 Output only the attribute text, one per line, no numbering.
 

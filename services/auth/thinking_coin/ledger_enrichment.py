@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from models.domain.thinking_coin import ThinkingCoinEarnTask, ThinkingCoinLedger
+from models.domain.thinking_coin import ThinkingCoinLedger
+from services.auth.thinking_coin.task_registry import EarnTaskSnapshot, load_all_tasks
 
 
 def collect_earn_task_ids(rows: list[ThinkingCoinLedger]) -> list[int]:
@@ -29,9 +29,10 @@ def collect_earn_task_ids(rows: list[ThinkingCoinLedger]) -> list[int]:
 async def load_earn_tasks_by_ids(
     db: AsyncSession,
     task_ids: list[int],
-) -> dict[int, ThinkingCoinEarnTask]:
-    """Batch-load earn tasks for ledger enrichment."""
+) -> dict[int, EarnTaskSnapshot]:
+    """Earn-task snapshots for ledger rows, from the process cache."""
     if not task_ids:
         return {}
-    rows = (await db.execute(select(ThinkingCoinEarnTask).where(ThinkingCoinEarnTask.id.in_(task_ids)))).scalars().all()
-    return {int(row.id): row for row in rows}
+    wanted = set(task_ids)
+    tasks = await load_all_tasks(db)
+    return {task.id: task for task in tasks if task.id in wanted}

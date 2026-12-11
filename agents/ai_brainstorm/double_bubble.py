@@ -319,10 +319,10 @@ class DoubleBubbleBrainstormGenerator(BaseBrainstormGenerator):
 你能够绘制双气泡图，对两个中心词进行对比，输出他们的相同点。
 思维方式：找出两者都具备的特征。
 1. 从多个角度进行对比
-2. 简洁明了，不要使用长句
+2. 每个节点是高度概括的短语，禁止完整句子
 3. 使用形容词或名词短语描述两者共享的特征
 
-要求：每个特征要简洁明了，可以超过4个字，但不要太长，避免完整句子。只输出共同属性文本，每行一个，不要编号。
+要求：每个节点只写高度概括的短语，禁止完整句子和解释。只输出共同属性文本，每行一个，不要编号。
 
 生成{params.count}个相似点："""
         else:
@@ -337,12 +337,11 @@ Educational Context: {params.context_desc}
 You can draw a double bubble map to compare two central topics and output their similarities.
 Thinking approach: Identify characteristics that BOTH topics share.
 1. Compare from multiple angles
-2. Be concise and clear, avoid long sentences
+2. Every node is a highly compressed phrase. Never a full sentence.
 3. Use adjectives or noun phrases to describe shared features
 
-Requirements: Each characteristic should be concise and clear. More than 4 words is
-allowed, but avoid long sentences. Use short phrases, not full sentences. Output only
-the attribute text, one per line, no numbering.
+Requirements: Every node is a highly compressed phrase. Never a full sentence or an explanation.
+Output only the attribute text, one per line, no numbering.
 
 Generate {params.count} similarities:"""
 
@@ -375,7 +374,7 @@ Generate {params.count} similarities:"""
 你能够绘制双气泡图，对两个中心词进行对比，输出他们的不同点。
 思维方式：找出两者的不同点，形成对比。
 1. 从多个角度进行对比
-2. 简洁明了，不要使用长句
+2. 每个节点是高度概括的短语，禁止完整句子
 3. 不同点要一一对应。{dim_example_zh}
 4. 每组差异包含两个对比属性和对比维度
 
@@ -383,11 +382,11 @@ Generate {params.count} similarities:"""
 {params.left_topic}的属性 | {params.right_topic}的对比属性 | 对比维度
 
 示例：
-强调动力与载重性能 | 强调操控与燃油效率 | 性能侧重点
-皮卡销量占比高 | 旅行车销量占比高 | 车型结构
+动力载重 | 操控油效 | 性能侧重
+皮卡为主 | 旅行车为主 | 车型结构
 
-要求：每个特征要简洁明了，可以超过4个字，但不要太长，避免完整句子。
-对比维度要简洁（2-6个字），每行一对，用竖线分隔，不要编号。
+要求：每个节点只写高度概括的短语，禁止完整句子和解释。
+对比维度用短语（2-6个字），每行一对，用竖线分隔，不要编号。
 
 生成{params.count}个差异对："""
         else:
@@ -410,7 +409,7 @@ You can draw a double bubble map to compare two central topics and output their
 differences. Thinking approach: Identify unique characteristics that
 differentiate the two topics.
 1. Compare from multiple angles
-2. Be concise and clear, avoid long sentences
+2. Every node is a highly compressed phrase. Never a full sentence.
 3. Differences should correspond one-to-one. {dim_example_en}
 4. Each pair contains two contrasting attributes and a comparison dimension
 
@@ -418,12 +417,11 @@ Output format: One pair per line, separated by |
 {fmt_left} | {fmt_right} | comparison dimension
 
 Examples:
-Emphasizes power and payload | Emphasizes handling and fuel efficiency | Performance Focus
-Pickup truck dominant | Hatchback dominant | Vehicle Type
+Power and payload | Handling and efficiency | Performance focus
+Pickup dominant | Wagon dominant | Body style
 
-Requirements: Each characteristic should be concise and clear. More than 4 words is
-allowed, but avoid long sentences. Use short phrases, not full sentences. Dimension
-should be concise (2-6 words). One pair per line, separated by pipe, no numbering.
+Requirements: Every node is a highly compressed phrase. Never a full sentence or an explanation.
+Dimension is a short phrase (2-6 words). One pair per line, separated by pipe, no numbering.
 
 Generate {params.count} difference pairs:"""
 

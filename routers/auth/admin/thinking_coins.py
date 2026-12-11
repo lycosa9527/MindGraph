@@ -15,6 +15,7 @@ from models.domain.thinking_coin import ThinkingCoinEarnTask, ThinkingCoinSettin
 from routers.auth.dependencies import get_async_db_with_request_rls, require_settings_thinking_coins
 from services.auth.thinking_coin.plan_catalog import normalize_catalog_json
 from services.auth.thinking_coin.task_registry import (
+    EarnTaskSnapshot,
     invalidate_task_cache,
     load_all_tasks,
     load_settings_map,
@@ -105,7 +106,7 @@ class SettingsBody(BaseModel):
     catalog_json: Optional[str] = Field(default=None, max_length=8000)
 
 
-def _task_to_dict(task: ThinkingCoinEarnTask) -> dict[str, Any]:
+def _task_to_dict(task: ThinkingCoinEarnTask | EarnTaskSnapshot) -> dict[str, Any]:
     return {
         "id": task.id,
         "slug": task.slug,

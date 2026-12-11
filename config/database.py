@@ -30,6 +30,18 @@ from sqlalchemy.orm import sessionmaker
 
 from config import db_sessions
 from config.database_alembic import run_alembic_upgrade as _run_alembic_upgrade_impl
+from config.db_pool_budget import (
+    ADMIN_RESERVE_CONNECTIONS,
+    DEFAULT_ASYNC_MAX_OVERFLOW,
+    DEFAULT_ASYNC_POOL_SIZE,
+    DEFAULT_SYNC_MAX_OVERFLOW,
+    DEFAULT_SYNC_POOL_SIZE,
+    SUPERUSER_RESERVED_CONNECTIONS,
+    celery_process_slots,
+    connection_demand,
+    per_process_connections,
+    uvicorn_worker_slots,
+)
 from models.domain.registry import Base, Organization
 from services.diagram.postgres_text import pg_json_dumps
 from services.redis.redis_client import RedisOps, get_redis, is_redis_available
@@ -110,18 +122,11 @@ else:
 # - pool_pre_ping: Check connection validity before using (handles stale connections)
 # - pool_recycle: Recycle connections after N seconds (prevents stale connections)
 
-# Per-process pool sizing (each uvicorn worker / Celery process has its own
-# pool). FastAPI handlers always use the async engine; the sync engine is
-# kept small because it is only used by Alembic, the migration lock, Celery
-# tasks, and a few legacy sync code paths.
-#
-# Total connections demanded per uvicorn worker = async_pool + async_overflow
-# (+ sync_pool + sync_overflow if Celery shares the process).
-# Size PostgreSQL ``max_connections`` accordingly — see docs/db-tuning.md.
-DEFAULT_ASYNC_POOL_SIZE = 50
-DEFAULT_ASYNC_MAX_OVERFLOW = 100
-DEFAULT_SYNC_POOL_SIZE = 5
-DEFAULT_SYNC_MAX_OVERFLOW = 10
+# Per-process pool sizing (each uvicorn worker and each Celery child has its
+# own pool). Defaults in ``config.db_pool_budget`` fit four API workers and
+# four Celery children inside a 100-connection Postgres, including admin
+# sessions and the three slots reserved for superuser. A single worker must
+# not be able to check out 150 connections the way the previous 50+100 pool did.
 DEFAULT_POOL_TIMEOUT = 60  # Wait time for a connection (seconds)
 
 # Allow environment variable overrides. ``DATABASE_POOL_SIZE`` /
@@ -136,10 +141,6 @@ async_max_overflow = int(
 sync_pool_size = int(os.getenv("DATABASE_SYNC_POOL_SIZE", str(DEFAULT_SYNC_POOL_SIZE)))
 sync_max_overflow = int(os.getenv("DATABASE_SYNC_MAX_OVERFLOW", str(DEFAULT_SYNC_MAX_OVERFLOW)))
 pool_timeout = int(os.getenv("DATABASE_POOL_TIMEOUT", str(DEFAULT_POOL_TIMEOUT)))
-
-# Backwards-compatible aliases consumed by older modules / tests.
-pool_size = async_pool_size
-max_overflow = async_max_overflow
 
 # ---------------------------------------------------------------------------
 # Per-connection PostgreSQL safety settings (G1 from db-tuning audit).
@@ -218,36 +219,6 @@ SessionLocal = SyncSessionLocal  # backward-compat alias (will be removed)
 # Async engine & session factory  (native async via psycopg3)
 # ---------------------------------------------------------------------------
 _QUERY_CACHE_SIZE = int(os.getenv("DATABASE_QUERY_CACHE_SIZE", "1200"))
-
-
-def _assert_pool_fits_max_connections() -> None:
-    """
-    Hard startup failure when pool demand exceeds max_connections.
-
-    Enabled with ``DATABASE_POOL_HARD_ASSERT=1``.  The formula requires
-    knowing the number of uvicorn workers, exposed by the ``WEB_CONCURRENCY``
-    (or ``UVICORN_WORKERS``) env var; when absent the check is skipped.
-    """
-    if os.getenv("DATABASE_POOL_HARD_ASSERT", "0") not in ("1", "true", "True"):
-        return
-    raw_workers = os.getenv("WEB_CONCURRENCY") or os.getenv("UVICORN_WORKERS")
-    if not raw_workers:
-        return
-    workers = int(raw_workers)
-    demand = workers * (async_pool_size + async_max_overflow)
-    max_conn = int(os.getenv("DATABASE_MAX_CONNECTIONS", "0"))
-    if max_conn <= 0:
-        return
-    if demand > max_conn:
-        raise RuntimeError(
-            f"Connection pool overflow: {workers} workers × "
-            f"({async_pool_size} pool + {async_max_overflow} overflow) = {demand} "
-            f"exceeds DATABASE_MAX_CONNECTIONS={max_conn}. "
-            f"Reduce pool sizes or raise max_connections before deploying."
-        )
-
-
-_assert_pool_fits_max_connections()
 
 async_engine = create_async_engine(
     DATABASE_URL,
@@ -427,20 +398,37 @@ def _release_migration_lock() -> None:
         logger.debug("[Database] Migration lock release (non-critical): %s", exc)
 
 
-def _check_pool_vs_max_connections() -> None:
-    """Warn if configured pool exceeds PostgreSQL max_connections.
+def _pool_demand_for_this_process() -> tuple[int, int, int, int]:
+    """Demand, uvicorn slots, celery slots, and per-process checkout ceiling."""
+    workers = uvicorn_worker_slots()
+    celery_slots = celery_process_slots()
+    per_process = per_process_connections(
+        async_pool_size=async_pool_size,
+        async_max_overflow=async_max_overflow,
+        sync_pool_size=sync_pool_size,
+        sync_max_overflow=sync_max_overflow,
+    )
+    demand = connection_demand(
+        uvicorn_workers=workers,
+        celery_processes=celery_slots,
+        async_pool_size=async_pool_size,
+        async_max_overflow=async_max_overflow,
+        sync_pool_size=sync_pool_size,
+        sync_max_overflow=sync_max_overflow,
+    )
+    return demand, workers, celery_slots, per_process
 
-    Counts both the sync and async engines, plus a small reserve for
-    Alembic / superuser sessions. The check is intentionally conservative:
-    it warns when the *worst-case* concurrent demand crosses
-    ``max_connections``.
+
+def _check_pool_vs_max_connections() -> None:
+    """Refuse startup when every process's full pool cannot fit in Postgres.
+
+    Counts uvicorn workers the launcher will actually start (not a default of
+    one), Celery children, both engines, admin sessions, and the superuser
+    reserve. A warning here used to assume one worker, so production booted
+    four workers that could each open 150 connections against ``max_connections``
+    175.
     """
-    workers = int(os.getenv("UVICORN_WORKERS", "1"))
-    async_per_worker = async_pool_size + async_max_overflow
-    sync_per_worker = sync_pool_size + sync_max_overflow
-    per_worker = async_per_worker + sync_per_worker
-    reserve = 10  # Alembic, ad-hoc psql, replication, ...
-    total_needed = workers * per_worker + reserve
+    demand, workers, celery_slots, per_process = _pool_demand_for_this_process()
     try:
         with engine.connect() as conn:
             row = conn.execute(text("SHOW max_connections")).fetchone()
@@ -450,31 +438,22 @@ def _check_pool_vs_max_connections() -> None:
     except DATABASE_ERRORS as exc:
         logger.debug("[Database] Could not query max_connections: %s", exc)
         return
-    if total_needed > pg_max:
-        logger.warning(
-            "[Database] Pool config may exceed PostgreSQL capacity: "
-            "%d workers × (async %d + sync %d = %d) + %d reserve = %d, "
-            "but max_connections = %d. Risk of connection exhaustion — "
-            "either lower DATABASE_*_POOL_SIZE / DATABASE_*_MAX_OVERFLOW, "
-            "raise POSTGRESQL_MAX_CONNECTIONS, or front Postgres with PgBouncer.",
-            workers,
-            async_per_worker,
-            sync_per_worker,
-            per_worker,
-            reserve,
-            total_needed,
-            pg_max,
+    if demand > pg_max:
+        raise RuntimeError(
+            f"Connection pool overflow: {workers} uvicorn + {celery_slots} celery "
+            f"× {per_process} connections + {ADMIN_RESERVE_CONNECTIONS} admin "
+            f"+ {SUPERUSER_RESERVED_CONNECTIONS} superuser = {demand}, "
+            f"but max_connections = {pg_max}. Lower DATABASE_*_POOL_SIZE / "
+            f"DATABASE_*_MAX_OVERFLOW or raise POSTGRESQL_MAX_CONNECTIONS."
         )
-    else:
-        logger.info(
-            "[Database] Pool check OK: %d workers × (async %d + sync %d) + %d reserve = %d ≤ max_connections %d",
-            workers,
-            async_per_worker,
-            sync_per_worker,
-            reserve,
-            total_needed,
-            pg_max,
-        )
+    logger.info(
+        "[Database] Pool check OK: %d uvicorn + %d celery × %d + reserves = %d ≤ max_connections %d",
+        workers,
+        celery_slots,
+        per_process,
+        demand,
+        pg_max,
+    )
 
 
 def _ensure_pg_extensions() -> None:
