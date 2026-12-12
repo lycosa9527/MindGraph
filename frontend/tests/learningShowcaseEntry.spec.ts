@@ -1,0 +1,91 @@
+import { createPinia, setActivePinia } from 'pinia'
+import { createApp, nextTick } from 'vue'
+import { describe, expect, it, vi } from 'vitest'
+
+import LearningSpaceTeacherBody from '@/components/learningSpace/LearningSpaceTeacherBody.vue'
+import { useLearningSpaceStore } from '@/stores/learningSpace'
+import type { LearningAssignment, LearningSubmission } from '@/utils/learningSpaceApi'
+
+vi.mock('@/components/showcase/ShowcaseInlineDiagramPreview.vue', () => ({
+  default: { name: 'ShowcaseInlineDiagramPreview', template: '<div />' },
+}))
+
+vi.mock('@/utils/learningSpaceApi', async () => {
+  const actual = await vi.importActual<typeof import('@/utils/learningSpaceApi')>(
+    '@/utils/learningSpaceApi',
+  )
+  return { ...actual, fetchSubmissionPreview: vi.fn(async () => ({ preview_spec: null })) }
+})
+
+const assignment = {
+  id: 7,
+  class_id: 3,
+  title: '在括号图中写出课文写了哪几个方面',
+  due_at: '2026-11-12T08:36:00Z',
+  created_by_name: '刘久清',
+  reviewer_names: ['刘久清'],
+  has_unnamed_review: false,
+  status: 'active',
+} as LearningAssignment
+
+function submission(id: number, diagramId: string): LearningSubmission {
+  return {
+    id,
+    assignment_id: 7,
+    student_user_id: id,
+    student_name: `学生${id}`,
+    diagram_id: diagramId,
+    status: 'submitted',
+    submitted_at: '2026-11-12T05:46:00Z',
+    due_at_override: null,
+  }
+}
+
+async function mountTeacher(): Promise<HTMLDivElement> {
+  window.matchMedia = (query: string) =>
+    ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener() {},
+      removeListener() {},
+      addEventListener() {},
+      removeEventListener() {},
+      dispatchEvent() {
+        return false
+      },
+    }) as MediaQueryList
+  const pinia = createPinia()
+  setActivePinia(pinia)
+  const store = useLearningSpaceStore()
+  store.teacherTab = 'assignments'
+  store.teacherAssignments = [assignment]
+  store.selectedAssignmentId = 7
+  store.submissions = [submission(1, 'd1'), submission(2, '')]
+  const host = document.createElement('div')
+  document.body.appendChild(host)
+  const app = createApp(LearningSpaceTeacherBody)
+  app.use(pinia)
+  app.mount(host)
+  await nextTick()
+  return host
+}
+
+describe('showcase entry', () => {
+  it('puts the button on the wall heading and opens the stage', async () => {
+    const host = await mountTeacher()
+    const button = host.querySelector('[data-testid="learning-showcase-open"]')
+    const heading = host.querySelector('.ls-section-title')
+    const pageActions = host.querySelector('.ls-page-head__actions')
+    expect(heading?.contains(button)).toBe(true)
+    expect(pageActions?.contains(button)).toBe(false)
+    expect(pageActions?.querySelector('button')).not.toBeNull()
+    button?.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    await nextTick()
+    expect(host.querySelector('[data-testid="learning-showcase-stage"]')).not.toBeNull()
+    host.querySelector<HTMLButtonElement>('[data-testid="learning-showcase-back"]')?.click()
+    await nextTick()
+    expect(host.querySelector('[data-testid="learning-showcase-stage"]')).toBeNull()
+    expect(host.querySelector('.ls-section-title')).not.toBeNull()
+  })
+})

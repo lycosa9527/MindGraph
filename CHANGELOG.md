@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.266] - 2026-12-12
+
+> **A teacher can put submitted diagrams on the classroom screen from the assignment wall.**
+
+### Added
+
+- **作品展示** — On an assignment's 已提交作品墙, a teacher or assistant opens 作品展示 beside the section title. The deck stays in that page: pick order, split, interval, and playback are not saved on the assignment. Diagrams come from the existing submission preview. Compare fills the stage (1, 2, 3, 4, or three columns). Sequence and carousel turn only at the left and right edges. The interval is 5–120 seconds, step 5, default 20, and changing it restarts the wait. Fullscreen hides the filmstrip and restores the previous split. Students have no entry. Pin still only sorts the wall. A diagram is fitted to its cell so the whole figure stays visible when more works are added. Leaving the assignment closes the stage.
+
+### Tests
+
+- [`frontend/tests/learningShowcaseDeck.spec.ts`](frontend/tests/learningShowcaseDeck.spec.ts), [`frontend/tests/learningShowcaseEntry.spec.ts`](frontend/tests/learningShowcaseEntry.spec.ts), [`frontend/tests/learningShowcasePick.spec.ts`](frontend/tests/learningShowcasePick.spec.ts), [`frontend/tests/learningShowcaseSplit.spec.ts`](frontend/tests/learningShowcaseSplit.spec.ts), [`frontend/tests/showcasePreviewCache.spec.ts`](frontend/tests/showcasePreviewCache.spec.ts), [`frontend/tests/learningShowcaseCompare.spec.ts`](frontend/tests/learningShowcaseCompare.spec.ts), [`frontend/tests/learningShowcaseSequence.spec.ts`](frontend/tests/learningShowcaseSequence.spec.ts), [`frontend/tests/learningShowcaseCarousel.spec.ts`](frontend/tests/learningShowcaseCarousel.spec.ts), and [`frontend/tests/learningShowcaseFullscreen.spec.ts`](frontend/tests/learningShowcaseFullscreen.spec.ts) cover the deck rules and the stage.
+
 ## [5.180.265] - 2026-12-12
 
 > **Thinking-coin checkout stays available without the Markets tab. A closed invite task stays off the earn list, and a school's MindMate name shows in the seminar.**

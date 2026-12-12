@@ -553,6 +553,12 @@
   font-weight: 700;
 }
 
+.ls-showcase-open {
+  color: var(--ls-indigo);
+  background: var(--ls-indigo-soft);
+  border-color: var(--ls-indigo-ring);
+}
+
 .ls-link {
   border: 0;
   background: transparent;

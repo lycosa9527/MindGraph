@@ -3,14 +3,16 @@
  * Teacher Learning Space: dashboard, assignments, class roster.
  * Data and loads live on the Learning Space store.
  */
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 
 import { storeToRefs } from 'pinia'
 
 import { AlertTriangle, ArrowLeft, Clock3, FileText, Users } from '@lucide/vue'
 
+import I18nText from '@/components/common/I18nText.vue'
 import LearningSpaceCreditLine from '@/components/learningSpace/LearningSpaceCreditLine.vue'
 import LearningSpaceGlassesCard from '@/components/learningSpace/LearningSpaceGlassesCard.vue'
+import LearningSpaceShowcaseStage from '@/components/learningSpace/LearningSpaceShowcaseStage.vue'
 import LearningSpaceThumbCover from '@/components/learningSpace/LearningSpaceThumbCover.vue'
 import LearningSpaceWorkGrader from '@/components/learningSpace/LearningSpaceWorkGrader.vue'
 import { swissGlassConfirm, useLanguage, useNotifications } from '@/composables'
@@ -32,7 +34,14 @@ const { t } = useLanguage()
 const notify = useNotifications()
 const authStore = useAuthStore()
 const resettingStudentId = ref<number | null>(null)
+const showcaseOpen = ref(false)
 const ls = useLearningSpaceStore()
+watch(
+  () => ls.selectedAssignmentId,
+  () => {
+    showcaseOpen.value = false
+  }
+)
 const {
   teacherTab,
   selectedAssignmentId,
@@ -449,8 +458,7 @@ async function onDelete(assignment: LearningAssignment): Promise<void> {
           </div>
           <div class="ls-asg-card__foot">
             <div class="ls-asg-card__dates">
-              <template v-if="a.instructions">{{ a.instructions }}</template
-              ><I18nText
+              <template v-if="a.instructions">{{ a.instructions }}</template><I18nText
                 v-else
                 k="learningSpace.noInstructions"
               />
@@ -486,104 +494,121 @@ async function onDelete(assignment: LearningAssignment): Promise<void> {
     </template>
 
     <template v-else-if="selectedAssignment">
-      <button
-        type="button"
-        class="ls-back"
-        @click="ls.closeAssignmentDetail()"
-      >
-        <ArrowLeft :size="15" />
-        <I18nText k="learningSpace.backToList" />
-      </button>
-      <div class="ls-page-head">
-        <div>
-          <h1>{{ selectedAssignment.title }}</h1>
-          <p>
-            {{ classNameForAssignment(selectedAssignment) }} ·
-            <I18nText k="learningSpace.due" />：{{ formatLsDateTime(selectedAssignment.due_at) }}
-            ·
-            <LearningSpaceCreditLine
-              :publisher-name="selectedAssignment.created_by_name"
-              :grader-names="selectedAssignment.reviewer_names"
-              :unnamed-review="selectedAssignment.has_unnamed_review === true"
-            />
-          </p>
-        </div>
-        <div class="ls-page-head__actions">
-          <button
-            type="button"
-            class="ls-btn ls-btn--ghost ls-btn--sm"
-            @click="ls.openRequirements(selectedAssignment)"
-          >
-            <I18nText k="learningSpace.viewRequirements" />
-          </button>
-          <button
-            v-if="canDeleteAssignment(selectedAssignment)"
-            type="button"
-            class="ls-btn ls-btn--danger-soft ls-btn--sm"
-            :disabled="deletingAssignmentId === selectedAssignment.id"
-            @click="onDelete(selectedAssignment)"
-          >
-            <I18nText k="learningSpace.deleteAssignment" />
-          </button>
-          <button
-            type="button"
-            class="ls-btn ls-btn--primary ls-btn--sm"
-            @click="ls.showSubmissionStatus = true"
-          >
-            <I18nText k="learningSpace.submissionStatus" />
-          </button>
-        </div>
-      </div>
-
-      <div class="ls-section-title">
-        <h2><I18nText k="learningSpace.submissionsBoard" /></h2>
-      </div>
-      <p
-        v-if="!wallSubmissions.length"
-        class="ls-empty"
-      >
-        <I18nText k="learningSpace.noSubmissions" />
-      </p>
-      <div
-        v-else
-        class="ls-thumb-grid"
-      >
-        <article
-          v-for="s in wallSubmissions"
-          :key="s.id"
-          class="ls-thumb-card"
-          role="button"
-          tabindex="0"
-          @click="ls.openReview(s)"
-          @keydown.enter.prevent="ls.openReview(s)"
+      <LearningSpaceShowcaseStage
+        v-if="showcaseOpen"
+        :title="selectedAssignment.title"
+        :submissions="wallSubmissions"
+        @back="showcaseOpen = false"
+      />
+      <template v-else>
+        <button
+          type="button"
+          class="ls-back"
+          @click="ls.closeAssignmentDetail()"
         >
-          <div class="ls-thumb-card__cover">
-            <LearningSpaceThumbCover :thumbnail-url="s.diagram_thumbnail" />
+          <ArrowLeft :size="15" />
+          <I18nText k="learningSpace.backToList" />
+        </button>
+        <div class="ls-page-head">
+          <div>
+            <h1>{{ selectedAssignment.title }}</h1>
+            <p>
+              {{ classNameForAssignment(selectedAssignment) }} ·
+              <I18nText k="learningSpace.due" />：{{ formatLsDateTime(selectedAssignment.due_at) }}
+              ·
+              <LearningSpaceCreditLine
+                :publisher-name="selectedAssignment.created_by_name"
+                :grader-names="selectedAssignment.reviewer_names"
+                :unnamed-review="selectedAssignment.has_unnamed_review === true"
+              />
+            </p>
           </div>
-          <div class="ls-thumb-card__name">
-            {{ formatLsStudentLabel(s) }}
+          <div class="ls-page-head__actions">
+            <button
+              type="button"
+              class="ls-btn ls-btn--ghost ls-btn--sm"
+              @click="ls.openRequirements(selectedAssignment)"
+            >
+              <I18nText k="learningSpace.viewRequirements" />
+            </button>
+            <button
+              v-if="canDeleteAssignment(selectedAssignment)"
+              type="button"
+              class="ls-btn ls-btn--danger-soft ls-btn--sm"
+              :disabled="deletingAssignmentId === selectedAssignment.id"
+              @click="onDelete(selectedAssignment)"
+            >
+              <I18nText k="learningSpace.deleteAssignment" />
+            </button>
+            <button
+              type="button"
+              class="ls-btn ls-btn--primary ls-btn--sm"
+              @click="ls.showSubmissionStatus = true"
+            >
+              <I18nText k="learningSpace.submissionStatus" />
+            </button>
           </div>
-          <div class="ls-thumb-card__meta">
-            {{ statusLabel(s.status) }} ·
-            {{ formatLsDateTime(s.submitted_at) }}
-            <LearningSpaceWorkGrader :submission="s" />
-          </div>
+        </div>
+
+        <div class="ls-section-title">
+          <h2><I18nText k="learningSpace.submissionsBoard" /></h2>
           <button
+            v-if="wallSubmissions.length"
             type="button"
-            class="ls-btn ls-btn--sm"
-            :class="submissionIsReviewed(s) ? 'ls-btn--ghost' : 'ls-btn--primary'"
-            @click.stop="ls.openReview(s)"
+            class="ls-btn ls-btn--sm ls-showcase-open"
+            data-testid="learning-showcase-open"
+            @click="showcaseOpen = true"
           >
-            <I18nText
-              v-if="submissionIsReviewed(s)"
-              k="learningSpace.reviewed"
-            /><I18nText
-              v-else
-              k="learningSpace.goReview"
-            />
+            <I18nText k="learningSpace.showcaseOpen" />
           </button>
-        </article>
-      </div>
+        </div>
+        <p
+          v-if="!wallSubmissions.length"
+          class="ls-empty"
+        >
+          <I18nText k="learningSpace.noSubmissions" />
+        </p>
+        <div
+          v-else
+          class="ls-thumb-grid"
+        >
+          <article
+            v-for="s in wallSubmissions"
+            :key="s.id"
+            class="ls-thumb-card"
+            role="button"
+            tabindex="0"
+            @click="ls.openReview(s)"
+            @keydown.enter.prevent="ls.openReview(s)"
+          >
+            <div class="ls-thumb-card__cover">
+              <LearningSpaceThumbCover :thumbnail-url="s.diagram_thumbnail" />
+            </div>
+            <div class="ls-thumb-card__name">
+              {{ formatLsStudentLabel(s) }}
+            </div>
+            <div class="ls-thumb-card__meta">
+              {{ statusLabel(s.status) }} ·
+              {{ formatLsDateTime(s.submitted_at) }}
+              <LearningSpaceWorkGrader :submission="s" />
+            </div>
+            <button
+              type="button"
+              class="ls-btn ls-btn--sm"
+              :class="submissionIsReviewed(s) ? 'ls-btn--ghost' : 'ls-btn--primary'"
+              @click.stop="ls.openReview(s)"
+            >
+              <I18nText
+                v-if="submissionIsReviewed(s)"
+                k="learningSpace.reviewed"
+              /><I18nText
+                v-else
+                k="learningSpace.goReview"
+              />
+            </button>
+          </article>
+        </div>
+      </template>
     </template>
   </template>
 

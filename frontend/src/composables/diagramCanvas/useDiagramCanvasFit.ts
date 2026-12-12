@@ -14,6 +14,7 @@ import {
   type OpenCanvasFrameNode,
   frameNodesInOpenCanvas,
 } from '@/composables/diagramCanvas/openCanvasNodeFrame'
+import { bindTightFitBoxResize } from '@/composables/diagramCanvas/tightFitResize'
 import { isDragPracticeSplitOpen } from '@/composables/mindMap/useDragPractice'
 import { useMindMapV2Chrome } from '@/composables/mindMap/useMindMapV2Chrome'
 import { ANIMATION, CANVAS, FIT_PADDING, PANEL, ZOOM } from '@/config/uiConfig'
@@ -31,6 +32,7 @@ import {
 import { computePanToKeepNodeInSafeFraction } from '@/utils/mindMapEnsureNodeVisible'
 import {
   type DiagramFitChromeInsets,
+  diagramHasTreeMapAlternativeDimensions,
   formatFitPaddingPx,
   resolveDiagramFitChromeInsetsPx,
 } from '@/utils/mindMapFitChromeInsets'
@@ -121,6 +123,13 @@ export function useDiagramCanvasFit(options: {
   let pendingFitAfterMindMapBulk = false
   let pendingFitAfterTreeMapMeasure = false
   const fitEventUnsubscribers: Array<() => void> = []
+  bindTightFitBoxResize(
+    tightFit,
+    canvasContainer,
+    () => hasInitialFitDoneForDiagram.value,
+    () => getNodes().length > 0,
+    () => fitToFullCanvas(false)
+  )
 
   function clearFitAfterLoadTimer(): void {
     if (fitAfterLoadTimeoutId != null) {
@@ -243,16 +252,6 @@ export function useDiagramCanvasFit(options: {
     })
   }
 
-  function hasTreeMapAlternativeDimensions(): boolean {
-    if (diagramStore.type !== 'tree_map') return false
-    const data = diagramStore.data
-    if (!data || typeof data !== 'object' || !('alternative_dimensions' in data)) {
-      return false
-    }
-    const altDims = (data as { alternative_dimensions?: unknown }).alternative_dimensions
-    return Array.isArray(altDims) && altDims.some((d) => typeof d === 'string' && d.trim())
-  }
-
   function getFitChromeInsets(): DiagramFitChromeInsets {
     if (tightFit.value) {
       const pad = FIT_PADDING.EMBED_PREVIEW_PX
@@ -265,7 +264,7 @@ export function useDiagramCanvasFit(options: {
     return resolveDiagramFitChromeInsetsPx({
       ribbonChrome: mindMapV2Chrome.value,
       conceptMap: diagramStore.type === 'concept_map',
-      treeMapAltDims: hasTreeMapAlternativeDimensions(),
+      treeMapAltDims: diagramHasTreeMapAlternativeDimensions(diagramStore.type, diagramStore.data),
       presentationRailVisible: railVisible,
     })
   }
@@ -281,6 +280,7 @@ export function useDiagramCanvasFit(options: {
 
   function runChromeFitView(padding: Padding, animate: boolean): void {
     const duration = animate ? ANIMATION.DURATION_NORMAL : 0
+    const zoomClamp = tightFit.value ? { minZoom: ZOOM.TIGHT_FIT_MIN } : {}
     const container = canvasContainer.value
     const nodes = getNodes() as DiagramExportFlowNode[]
     const ink = tightFit.value
@@ -289,12 +289,13 @@ export function useDiagramCanvasFit(options: {
         : null
       : serpentineFitInkBounds(diagramStore.type, container, nodes)
     if (ink) {
-      void fitBounds(ink, { padding, duration })
+      void fitBounds(ink, { padding, duration, ...zoomClamp })
       return
     }
     void fitView({
       padding,
       duration,
+      ...zoomClamp,
     })
   }
 

@@ -303,6 +303,7 @@ declare module 'vue' {
     LearningSpaceHeader: typeof import('./components/learningSpace/LearningSpaceHeader.vue')['default']
     LearningSpaceRequirementsModal: typeof import('./components/learningSpace/LearningSpaceRequirementsModal.vue')['default']
     LearningSpaceReviewModal: typeof import('./components/learningSpace/LearningSpaceReviewModal.vue')['default']
+    LearningSpaceShowcaseStage: typeof import('./components/learningSpace/LearningSpaceShowcaseStage.vue')['default']
     LearningSpaceStudentBody: typeof import('./components/learningSpace/LearningSpaceStudentBody.vue')['default']
     LearningSpaceSubmissionStatusModal: typeof import('./components/learningSpace/LearningSpaceSubmissionStatusModal.vue')['default']
     LearningSpaceTeacherBody: typeof import('./components/learningSpace/LearningSpaceTeacherBody.vue')['default']

@@ -99,6 +99,8 @@ export const ANIMATION = {
 export const ZOOM = {
   /** Minimum zoom level (10%) */
   MIN: 0.1,
+  /** Embedded previews may zoom out further so a wide diagram still fits the cell. */
+  TIGHT_FIT_MIN: 0.02,
   /** Maximum zoom level (400%) */
   MAX: 4,
   /** Default zoom level (100%) */
