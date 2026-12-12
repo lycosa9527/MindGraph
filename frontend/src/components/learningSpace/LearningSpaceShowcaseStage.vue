@@ -264,7 +264,10 @@ function previewFailed(id: number): boolean {
             −5
           </button>
           <strong data-testid="learning-showcase-interval">
-            {{ t('learningSpace.showcaseSeconds', { n: intervalSeconds }) }}
+            <I18nText
+              k="learningSpace.showcaseSeconds"
+              :params="{ n: intervalSeconds }"
+            />
           </strong>
           <button
             type="button"
@@ -286,7 +289,10 @@ function previewFailed(id: number): boolean {
             v-if="playing"
             data-testid="learning-showcase-remaining"
           >
-            {{ t('learningSpace.showcaseNextIn', { n: Math.max(1, Math.ceil(remainMs / 1000)) }) }}
+            <I18nText
+              k="learningSpace.showcaseNextIn"
+              :params="{ n: Math.max(1, Math.ceil(remainMs / 1000)) }"
+            />
           </span>
         </div>
       </div>
@@ -306,7 +312,11 @@ function previewFailed(id: number): boolean {
         <div class="ls-showcase__film-head">
           <span>
             <I18nText k="learningSpace.showcasePick" />
-            · {{ t('learningSpace.showcaseSelected', { n: selectedIds.length }) }}
+            ·
+            <I18nText
+              k="learningSpace.showcaseSelected"
+              :params="{ n: selectedIds.length }"
+            />
           </span>
           <button
             type="button"
