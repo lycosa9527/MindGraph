@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'všetci',
   'mindmate.collabInputPlaceholderMindmate': 'Opýtajte sa AI otázky…',
   'mindmate.collabInputPlaceholderAll': 'Odoslať správu, viditeľná iba pre učiteľov…',
-  'mindmate.collabInputPlaceholderSeminar': 'Pošlite správu alebo @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'Pošlite správu alebo @{agentName}',
   'mindmate.collabInputHint': 'Bežné správy sú viditeľné iba pre učiteľov; {\'@\'}MindMate spustí odpovede AI (rovnaký kontext konverzácie)',
   'mindmate.collabSharedPanelTitle': 'Pripojte sa k učiteľskej a výskumnej asociácii',
   'mindmate.collabSharedCodeHint': 'Zadajte pozývací kód (xxx-xxx), aby ste sa pripojili k semináru MindMate druhej strany.',

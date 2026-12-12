@@ -34,7 +34,6 @@ declare module 'vue' {
     AdminLearningSpaceTab: typeof import('./components/admin/AdminLearningSpaceTab.vue')['default']
     AdminLibraryTab: typeof import('./components/admin/AdminLibraryTab.vue')['default']
     AdminLlmControlTab: typeof import('./components/admin/AdminLlmControlTab.vue')['default']
-    AdminMarketsTab: typeof import('./components/admin/AdminMarketsTab.vue')['default']
     AdminMindBotConfigForm: typeof import('./components/admin/AdminMindBotConfigForm.vue')['default']
     AdminMindbotSwissSegmented: typeof import('./components/admin/swiss/AdminMindbotSwissSegmented.vue')['default']
     AdminMindBotUsagePanel: typeof import('./components/admin/AdminMindBotUsagePanel.vue')['default']

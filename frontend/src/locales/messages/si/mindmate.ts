@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'සැමට',
   'mindmate.collabInputPlaceholderMindmate': 'AI ගෙන් විමසන්න...',
   'mindmate.collabInputPlaceholderAll': 'මෙම කාමරයේ සිටින ගුරුවරුන්ට පණිවිඩයක්...',
-  'mindmate.collabInputPlaceholderSeminar': 'පණිවිඩයක් හෝ @MindMate යවන්න',
+  'mindmate.collabInputPlaceholderSeminar': 'පණිවිඩයක් හෝ @{agentName} යවන්න',
   'mindmate.collabInputHint': 'සාමාන්‍ය පණිවිඩ ගුරුවරුන්ට පමණක්; {\'@\'}MindMate AI trigger කරයි (බෙදාගත් සංවාදය)',
   'mindmate.collabSharedPanelTitle': 'කතා කාමරයට සම්බන්ධ වන්න',
   'mindmate.collabSharedCodeHint': 'බෙදාගත් MindMate chatroom එකට එක්වීමට ආරාධනා කේතය (xxx-xxx) ඇතුළත් කරන්න.',

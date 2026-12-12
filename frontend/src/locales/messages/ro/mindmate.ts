@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'toată lumea',
   'mindmate.collabInputPlaceholderMindmate': 'Pune întrebări AI...',
   'mindmate.collabInputPlaceholderAll': 'Trimite mesaj, vizibil numai pentru profesori...',
-  'mindmate.collabInputPlaceholderSeminar': 'Trimiteți un mesaj sau @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'Trimiteți un mesaj sau @{agentName}',
   'mindmate.collabInputHint': 'Mesajele obișnuite sunt vizibile numai pentru profesori; {\'@\'}MindMate va declanșa răspunsuri AI (același context de conversație)',
   'mindmate.collabSharedPanelTitle': 'Alăturați-vă asociației de predare și cercetare',
   'mindmate.collabSharedCodeHint': 'Introdu codul de invitație (xxx-xxx) pentru a participa la seminarul MindMate al celeilalte părți.',

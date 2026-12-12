@@ -170,48 +170,6 @@ export interface AdminApiKeyRow {
   token_stats: AdminTokenPeriodStats
 }
 
-export interface AdminMarketsStats {
-  orders_total: number
-  orders_paid: number
-  orders_pending: number
-}
-
-export interface AdminMarketOrderRow {
-  id: number
-  user_id: number
-  user_email_or_phone: string | null
-  listing_id: number
-  listing_title: string
-  out_trade_no: string
-  status: string
-  amount_minor: number
-  currency: string
-  alipay_trade_no: string | null
-  created_at: string
-  paid_at: string | null
-}
-
-export interface AdminMarketListingRow {
-  id: number
-  slug: string
-  listing_kind: string
-  title: string
-  price_minor: number
-  currency: string
-  is_active: boolean
-}
-
-export interface AdminMarketSubscriptionRow {
-  id: number
-  user_id: number
-  user_email_or_phone: string | null
-  listing_id: number
-  listing_title: string
-  alipay_agreement_id: string | null
-  status: string
-  current_period_end: string | null
-}
-
 export interface AdminSchoolStatsResponse {
   organization?: Record<string, unknown>
   token_stats?: { total_tokens?: number }
@@ -864,28 +822,6 @@ export async function rotateAdminMindbotCallbackToken(
   return adminFetchJson(`/api/mindbot/admin/configs/${configId}/rotate-callback-token`, {
     method: 'POST',
   })
-}
-
-// ============================================================================
-// Markets
-// ============================================================================
-
-export async function fetchAdminMarketsStats(): Promise<AdminMarketsStats> {
-  return adminFetchJson('/api/markets/admin/stats')
-}
-
-export async function fetchAdminMarketsOrders(limit = 200): Promise<AdminMarketOrderRow[]> {
-  return adminFetchJson(`/api/markets/admin/orders${buildQuery({ limit })}`)
-}
-
-export async function fetchAdminMarketsListings(limit = 500): Promise<AdminMarketListingRow[]> {
-  return adminFetchJson(`/api/markets/admin/listings${buildQuery({ limit })}`)
-}
-
-export async function fetchAdminMarketsSubscriptions(
-  limit = 200
-): Promise<AdminMarketSubscriptionRow[]> {
-  return adminFetchJson(`/api/markets/admin/subscriptions${buildQuery({ limit })}`)
 }
 
 // ============================================================================

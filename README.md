@@ -222,7 +222,7 @@ Notable feature flags (see `env.example` for full list):
 | `FEATURE_MIND_CLASSROOM_SLIDE_DECK` | `False` | 思维讲堂 slide lecture (visible but greyed until ready) |
 | `FEATURE_VOD` | `False` | Admin online video library |
 | `FEATURE_CLIP_TEACHING` | `False` | Sidebar clip teaching (切片式教学) |
-| `FEATURE_MARKETS` | `False` | Market catalog and Alipay checkout |
+| `FEATURE_MARKETS` | `False` | Market catalog. Thinking-coin Alipay packs follow `FEATURE_THINKING_COINS`. |
 
 Kitty Agent stays on in every deployment. Full flag list: `config/features_config.py`.
 

@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'Gửi tới tất cả',
   'mindmate.collabInputPlaceholderMindmate': 'Hãy hỏi AI…',
   'mindmate.collabInputPlaceholderAll': 'Nhắn tin cho giáo viên trong phòng này…',
-  'mindmate.collabInputPlaceholderSeminar': 'Gửi tin nhắn hoặc @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'Gửi tin nhắn hoặc @{agentName}',
   'mindmate.collabInputHint': 'Tin thường chỉ giáo viên thấy; {\'@\'}MindMate kích hoạt AI (cuộc trò chuyện chung)',
   'mindmate.collabSharedPanelTitle': 'Tham gia phòng trò chuyện',
   'mindmate.collabSharedCodeHint': 'Nhập mã mời (xxx-xxx) để tham gia phòng chat MindMate dùng chung.',

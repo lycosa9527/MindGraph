@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'καθένας',
   'mindmate.collabInputPlaceholderMindmate': 'Κάντε τις ερωτήσεις AI…',
   'mindmate.collabInputPlaceholderAll': 'Αποστολή μηνύματος, ορατό μόνο στους καθηγητές…',
-  'mindmate.collabInputPlaceholderSeminar': 'Στείλτε ένα μήνυμα ή @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'Στείλτε ένα μήνυμα ή @{agentName}',
   'mindmate.collabInputHint': 'Τα συνηθισμένα μηνύματα είναι ορατά μόνο στους δασκάλους. Το {\'@\'}MindMate θα ενεργοποιήσει απαντήσεις τεχνητής νοημοσύνης (το ίδιο πλαίσιο συνομιλίας)',
   'mindmate.collabSharedPanelTitle': 'Γίνετε μέλος του διδακτικού και ερευνητικού συλλόγου',
   'mindmate.collabSharedCodeHint': 'Εισαγάγετε τον κωδικό πρόσκλησης (xxx-xxx) για να συμμετάσχετε στο σεμινάριο MindMate του άλλου μέρους.',

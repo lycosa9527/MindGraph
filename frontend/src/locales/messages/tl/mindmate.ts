@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'Sa lahat',
   'mindmate.collabInputPlaceholderMindmate': 'Tanungin ang AI...',
   'mindmate.collabInputPlaceholderAll': 'Magmensahe sa mga guro sa kwartong ito...',
-  'mindmate.collabInputPlaceholderSeminar': 'Magpadala ng mensahe o @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'Magpadala ng mensahe o @{agentName}',
   'mindmate.collabInputHint': 'Karaniwang mensahe para sa mga guro lang; {\'@\'}MindMate ang magpapatakbo ng AI (shared na usapan)',
   'mindmate.collabSharedPanelTitle': 'Sumali sa chatroom',
   'mindmate.collabSharedCodeHint': 'Ilagay ang invite code (xxx-xxx) para sumali sa shared MindMate chatroom.',

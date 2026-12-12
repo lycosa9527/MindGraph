@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Orders and payment** — The admin sidebar no longer has 订单与付费. An old `billing` link opens Thinking coin orders. The Markets flag describes the catalog. Thinking-coin Alipay packs keep `/api/markets` open when `FEATURE_THINKING_COINS` is on, even if `FEATURE_MARKETS` is off. Startup still requires the Alipay app id, notify URL, and certificates for that checkout. The Thinking coin admin tab stays hidden while that flag is off.
+- **Orders and payment** — The admin sidebar no longer has 订单与付费. An old `billing` link opens Thinking coin orders. The Markets flag describes the catalog. Thinking-coin Alipay packs keep `/api/markets` open when `FEATURE_THINKING_COINS` is on, even if `FEATURE_MARKETS` is off, including Alipay's notify callback. Startup still requires the Alipay app id, notify URL, and certificates for that checkout. The Thinking coin admin tab stays hidden while that flag is off.
 - **Thinking-coin publish** — Saving settings returns the catalog that was stored. An open earn page and the personal plan cards reload after publish, and again when the browser tab becomes visible.
 - **Invite task** — Turning off 邀请好友注册 removes it from 思维币获取 and the sidebar promo. The page no longer inserts that card when the wallet omits it.
 - **Gift card** — The mark is M. The footer stays at the bottom of the card, and the amount and title sit higher. A new coupon defaults to three calendar months.

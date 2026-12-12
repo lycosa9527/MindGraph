@@ -14,6 +14,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 from starlette.requests import Request
 
+from routers.features.markets.router import alipay_notify
 from services.infrastructure.http.feature_gate import feature_flag_gate
 from services.infrastructure.sync.env_reload_fanout import handle_env_reload_message
 from utils.auth.roles import (
@@ -89,6 +90,29 @@ async def test_feature_flag_gate_allows_markets_when_thinking_coins_enabled():
         response = await feature_flag_gate(_request("/api/markets/orders"), call_next)
     assert response is downstream
     call_next.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_alipay_notify_stays_open_for_thinking_coins():
+    """Coin-pack payments can confirm when the Markets catalog flag is off."""
+    request = _request("/api/markets/payments/alipay/notify", method="POST")
+    with patch(
+        "routers.features.markets.helpers.config",
+        SimpleNamespace(FEATURE_MARKETS=False, FEATURE_THINKING_COINS=False),
+    ):
+        closed = await alipay_notify(request, None, MagicMock())
+    assert closed.status_code == 200
+    assert closed.body == b"fail"
+
+    with (
+        patch(
+            "routers.features.markets.helpers.config",
+            SimpleNamespace(FEATURE_MARKETS=False, FEATURE_THINKING_COINS=True),
+        ),
+        patch("routers.features.markets.router.load_alipay_config", return_value=None),
+    ):
+        opened = await alipay_notify(request, None, MagicMock())
+    assert opened.status_code == 503
 
 
 @pytest.mark.asyncio

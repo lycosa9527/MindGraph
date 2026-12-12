@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'To all',
   'mindmate.collabInputPlaceholderMindmate': 'Ask the AI…',
   'mindmate.collabInputPlaceholderAll': 'Message teachers in this room…',
-  'mindmate.collabInputPlaceholderSeminar': 'Send a message or @MindMate ',
+  'mindmate.collabInputPlaceholderSeminar': 'Send a message or @{agentName} ',
   'mindmate.collabInputHint': 'Plain messages are visible to teachers only; {\'@\'}MindMate triggers AI (shared conversation)',
   'mindmate.collabSharedPanelTitle': 'Join chatroom',
   'mindmate.collabSharedCodeHint': 'Enter the invite code (xxx-xxx) to join a shared MindMate chatroom.',

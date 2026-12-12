@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'Aan almal',
   'mindmate.collabInputPlaceholderMindmate': 'Vra die KI…',
   'mindmate.collabInputPlaceholderAll': 'Boodskap aan onderwysers in hierdie kamer…',
-  'mindmate.collabInputPlaceholderSeminar': 'Stuur \'n boodskap of @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'Stuur \'n boodskap of @{agentName}',
   'mindmate.collabInputHint': 'Gewone boodskappe is slegs vir onderwysers sigbaar; {\'@\'}MindMate aktiveer KI (gedeelde gesprek)',
   'mindmate.collabSharedPanelTitle': 'Sluit by kletskamer aan',
   'mindmate.collabSharedCodeHint': 'Voer die uitnodigingskode (xxx-xxx) in om by \'n gedeelde MindMate-kletskamer aan te sluit.',

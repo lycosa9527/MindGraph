@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'Herkese',
   'mindmate.collabInputPlaceholderMindmate': 'YZ\'ye sorun…',
   'mindmate.collabInputPlaceholderAll': 'Bu odadaki öğretmenlere mesaj…',
-  'mindmate.collabInputPlaceholderSeminar': 'Bir mesaj gönderin veya @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'Bir mesaj gönderin veya @{agentName}',
   'mindmate.collabInputHint': 'Düz mesajlar yalnızca öğretmenlere görünür; {\'@\'}MindMate YZ\'yi tetikler (paylaşılan sohbet)',
   'mindmate.collabSharedPanelTitle': 'Sohbet odasına katıl',
   'mindmate.collabSharedCodeHint': 'Paylaşılan MindMate sohbet odasına katılmak için davet kodunu (xxx-xxx) girin.',

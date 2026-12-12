@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'svi',
   'mindmate.collabInputPlaceholderMindmate': 'Postavite AI pitanja...',
   'mindmate.collabInputPlaceholderAll': 'Pošalji poruku, vidljivo samo nastavnicima...',
-  'mindmate.collabInputPlaceholderSeminar': 'Pošaljite poruku ili @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'Pošaljite poruku ili @{agentName}',
   'mindmate.collabInputHint': 'Obične poruke vidljive su samo nastavnicima; {\'@\'}MindMate će pokrenuti AI odgovore (isti kontekst razgovora)',
   'mindmate.collabSharedPanelTitle': 'Uključite se u nastavno-istraživačku udrugu',
   'mindmate.collabSharedCodeHint': 'Unesite pozivni kod (xxx-xxx) da biste se pridružili MindMate seminaru druge strane.',

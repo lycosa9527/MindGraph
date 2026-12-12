@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'همه',
   'mindmate.collabInputPlaceholderMindmate': 'سوالات هوش مصنوعی را بپرسید…',
   'mindmate.collabInputPlaceholderAll': 'ارسال پیام، فقط برای معلمان قابل مشاهده است…',
-  'mindmate.collabInputPlaceholderSeminar': 'یک پیام یا @MindMate ارسال کنید',
+  'mindmate.collabInputPlaceholderSeminar': 'یک پیام یا @{agentName} ارسال کنید',
   'mindmate.collabInputHint': 'پیام های معمولی فقط برای معلمان قابل مشاهده است. {\'@\'}MindMate پاسخ های هوش مصنوعی را راه اندازی می کند (همان زمینه مکالمه)',
   'mindmate.collabSharedPanelTitle': 'به انجمن آموزشی و پژوهشی بپیوندید',
   'mindmate.collabSharedCodeHint': 'کد دعوت (xxx-xxx) را وارد کنید تا به سمینار MindMate طرف مقابل بپیوندید.',

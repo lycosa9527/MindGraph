@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'alle',
   'mindmate.collabInputPlaceholderMindmate': 'Stil AI-spørgsmålene...',
   'mindmate.collabInputPlaceholderAll': 'Send besked, kun synlig for lærere...',
-  'mindmate.collabInputPlaceholderSeminar': 'Send en besked eller @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'Send en besked eller @{agentName}',
   'mindmate.collabInputHint': 'Almindelige beskeder er kun synlige for lærere; {\'@\'}MindMate vil udløse AI-svar (samme samtalekontekst)',
   'mindmate.collabSharedPanelTitle': 'Meld dig ind i undervisnings- og forskningsforeningen',
   'mindmate.collabSharedCodeHint': 'Indtast invitationskoden (xxx-xxx) for at deltage i den anden parts MindMate-seminar.',

@@ -124,6 +124,19 @@ def test_feature_flags_name_the_missing_keys(monkeypatch: pytest.MonkeyPatch) ->
     ]
 
 
+def test_thinking_coins_require_alipay_when_markets_off(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Thinking-coin packs need Alipay even when the Markets catalog flag is off."""
+    _ready_env(monkeypatch)
+    monkeypatch.setenv("FEATURE_THINKING_COINS", "True")
+    monkeypatch.setenv("ALIPAY_APP_ID", "")
+    monkeypatch.setenv("ALIPAY_NOTIFY_BASE_URL", "")
+    monkeypatch.setenv("ALIPAY_APP_PRIVATE_KEY", "")
+    monkeypatch.setenv("ALIPAY_ALIPAY_PUBLIC_KEY", "")
+    gaps = gate.collect_startup_env_gaps()
+    assert [gap.title for gap in gaps] == ["FEATURE_THINKING_COINS"]
+    assert "FEATURE_THINKING_COINS=False" in "\n".join(gaps[0].lines)
+
+
 def test_live_gateway_rejects_sandbox_app_id(monkeypatch: pytest.MonkeyPatch) -> None:
     """A 9021 app id cannot start against the live Alipay gateway."""
     _ready_env(monkeypatch)

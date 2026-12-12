@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'Të gjithëve',
   'mindmate.collabInputPlaceholderMindmate': 'Pyet AI…',
   'mindmate.collabInputPlaceholderAll': 'Mesazh mësuesve në këtë dhomë…',
-  'mindmate.collabInputPlaceholderSeminar': 'Dërgoni një mesazh ose @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'Dërgoni një mesazh ose @{agentName}',
   'mindmate.collabInputHint': 'Mesazhet e thjeshta shihen vetëm nga mësuesit; {\'@\'}MindMate aktivizon AI (bisedë e përbashkët)',
   'mindmate.collabSharedPanelTitle': 'Hyr në dhomën e bisedës',
   'mindmate.collabSharedCodeHint': 'Shkruani kodin e ftesës (xxx-xxx) për t\'u bashkuar me një dhomë bisede MindMate të përbashkët.',

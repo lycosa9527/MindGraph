@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'Hamiya',
   'mindmate.collabInputPlaceholderMindmate': 'AI-ye sorushun…',
   'mindmate.collabInputPlaceholderAll': 'Bu xonadaki o’qituvchilere xabar…',
-  'mindmate.collabInputPlaceholderSeminar': 'Xabar yuboring yoki @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'Xabar yuboring yoki @{agentName}',
   'mindmate.collabInputHint': 'Adi xabarlar faqat o’qituvchilere gorunur; {\'@\'}MindMate AI-ni ishe salir (ulashishilan suhbat)',
   'mindmate.collabSharedPanelTitle': 'Suhbat otagina ulanish',
   'mindmate.collabSharedCodeHint': 'Ulashishilan MindMate suhbat otagina ulanishq uchun taklif kodninu (xxx-xxx) kiriting.',

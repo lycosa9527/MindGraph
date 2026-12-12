@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'An alle',
   'mindmate.collabInputPlaceholderMindmate': 'KI fragen …',
   'mindmate.collabInputPlaceholderAll': 'Nachricht an Lehrkräfte in diesem Raum …',
-  'mindmate.collabInputPlaceholderSeminar': 'Senden Sie eine Nachricht oder @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'Senden Sie eine Nachricht oder @{agentName}',
   'mindmate.collabInputHint': 'Normale Nachrichten nur für Lehrkräfte sichtbar; {\'@\'}MindMate löst KI aus (geteilte Konversation)',
   'mindmate.collabSharedPanelTitle': 'Chatraum beitreten',
   'mindmate.collabSharedCodeHint': 'Einladungscode (xxx-xxx) eingeben, um einem gemeinsamen MindMate-Chatraum beizutreten.',

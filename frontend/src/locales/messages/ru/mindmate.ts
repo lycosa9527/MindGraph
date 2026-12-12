@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'каждый',
   'mindmate.collabInputPlaceholderMindmate': 'Задавайте вопросы ИИ…',
   'mindmate.collabInputPlaceholderAll': 'Отправить сообщение, видимое только учителям…',
-  'mindmate.collabInputPlaceholderSeminar': 'Отправьте сообщение или @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'Отправьте сообщение или @{agentName}',
   'mindmate.collabInputHint': 'Обычные сообщения видны только учителям; {\'@\'}MindMate вызовет ответы ИИ (тот же контекст разговора)',
   'mindmate.collabSharedPanelTitle': 'Присоединяйтесь к учебно-исследовательской ассоциации',
   'mindmate.collabSharedCodeHint': 'Введите код приглашения (xxx-xxx), чтобы присоединиться к семинару MindMate другого участника.',

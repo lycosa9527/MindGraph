@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'လူတိုင်း',
   'mindmate.collabInputPlaceholderMindmate': 'AI မေးခွန်းများမေးပါ...',
   'mindmate.collabInputPlaceholderAll': 'မက်ဆေ့ချ်ပို့ပါ၊ ဆရာများသာမြင်နိုင်သည်...',
-  'mindmate.collabInputPlaceholderSeminar': 'မက်ဆေ့ခ်ျပို့ပါ သို့မဟုတ် @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'မက်ဆေ့ခ်ျပို့ပါ သို့မဟုတ် @{agentName}',
   'mindmate.collabInputHint': 'သာမန်စာများကို ဆရာများသာ မြင်နိုင်သည်၊ {\'@\'}MindMate သည် AI ပြန်စာများကို အစပျိုးပေးမည် (တူညီသော စကားဝိုင်းအကြောင်းအရာ)',
   'mindmate.collabSharedPanelTitle': 'သင်ကြားရေးနှင့် သုတေသနအသင်းသို့ ဝင်ရောက်ပါ။',
   'mindmate.collabSharedCodeHint': 'အခြားပါတီ၏ MindMate ဆွေးနွေးပွဲတွင် ပါဝင်ရန် ဖိတ်ကြားချက်ကုဒ် (xxx-xxx) ကို ထည့်ပါ။',

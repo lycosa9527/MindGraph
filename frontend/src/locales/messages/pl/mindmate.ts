@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'Do wszystkich',
   'mindmate.collabInputPlaceholderMindmate': 'Zapytaj AI…',
   'mindmate.collabInputPlaceholderAll': 'Wiadomość do nauczycieli w tym pokoju…',
-  'mindmate.collabInputPlaceholderSeminar': 'Wyślij wiadomość lub @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'Wyślij wiadomość lub @{agentName}',
   'mindmate.collabInputHint': 'Zwykłe wiadomości widzą tylko nauczyciele; {\'@\'}MindMate uruchamia AI (wspólna rozmowa)',
   'mindmate.collabSharedPanelTitle': 'Dołącz do pokoju czatu',
   'mindmate.collabSharedCodeHint': 'Wpisz kod zaproszenia (xxx-xxx), aby dołączyć do wspólnego pokoju MindMate.',

@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'mindenki',
   'mindmate.collabInputPlaceholderMindmate': 'Tegye fel az AI-kérdéseket…',
   'mindmate.collabInputPlaceholderAll': 'Üzenet küldése, csak a tanárok láthatják…',
-  'mindmate.collabInputPlaceholderSeminar': 'Küldj üzenetet vagy @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'Küldj üzenetet vagy @{agentName}',
   'mindmate.collabInputHint': 'A hétköznapi üzeneteket csak a tanárok láthatják; {\'@\'}A MindMate mesterséges intelligencia válaszokat indít el (ugyanaz a beszélgetési kontextus)',
   'mindmate.collabSharedPanelTitle': 'Csatlakozzon az oktatói és kutatói egyesülethez',
   'mindmate.collabSharedCodeHint': 'Írja be a meghívó kódját (xxx-xxx), hogy csatlakozzon a másik fél MindMate szemináriumához.',

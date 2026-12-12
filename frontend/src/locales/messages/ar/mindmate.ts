@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'الجميع',
   'mindmate.collabInputPlaceholderMindmate': 'اطرح أسئلة الذكاء الاصطناعي...',
   'mindmate.collabInputPlaceholderAll': 'إرسال الرسالة، مرئية للمعلمين فقط...',
-  'mindmate.collabInputPlaceholderSeminar': 'أرسل رسالة أو @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'أرسل رسالة أو @{agentName}',
   'mindmate.collabInputHint': 'الرسائل العادية تكون مرئية فقط للمعلمين؛ {\'@\'}MindMate سوف يقوم بتشغيل ردود الذكاء الاصطناعي (نفس سياق المحادثة)',
   'mindmate.collabSharedPanelTitle': 'انضم إلى جمعية التدريس والبحث',
   'mindmate.collabSharedCodeHint': 'أدخل رمز الدعوة (xxx-xxx) للانضمام إلى ندوة MindMate الخاصة بالطرف الآخر.',

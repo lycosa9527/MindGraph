@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': '全員へ',
   'mindmate.collabInputPlaceholderMindmate': 'AI に質問…',
   'mindmate.collabInputPlaceholderAll': 'このルームの教師にメッセージ…',
-  'mindmate.collabInputPlaceholderSeminar': 'メッセージまたは @MindMate を送信してください',
+  'mindmate.collabInputPlaceholderSeminar': 'メッセージまたは @{agentName} を送信してください',
   'mindmate.collabInputHint': '通常メッセージは教師のみ表示；{\'@\'}MindMate で AI（共有会話）',
   'mindmate.collabSharedPanelTitle': 'チャットルームに参加',
   'mindmate.collabSharedCodeHint': '招待コード（xxx-xxx）を入力して共有 MindMate チャットルームに参加。',

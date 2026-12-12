@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'свима',
   'mindmate.collabInputPlaceholderMindmate': 'Питајте АИ питања…',
   'mindmate.collabInputPlaceholderAll': 'Пошаљи поруку, видљиву само наставницима…',
-  'mindmate.collabInputPlaceholderSeminar': 'MindMate Пошаљите поруку или @МиндМате',
+  'mindmate.collabInputPlaceholderSeminar': 'Пошаљите поруку или @{agentName}',
   'mindmate.collabInputHint': 'Обичне поруке су видљиве само наставницима; {\'@\'}MindMate ће покренути АИ одговоре (исти контекст разговора)',
   'mindmate.collabSharedPanelTitle': 'Придружите се наставном и истраживачком удружењу',
   'mindmate.collabSharedCodeHint': 'Унесите позивни код (ккк-ккк) да бисте се придружили MindMate семинару друге стране.',

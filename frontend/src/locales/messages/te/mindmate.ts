@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'ప్రతి ఒక్కరూ',
   'mindmate.collabInputPlaceholderMindmate': 'AI ప్రశ్నలను అడగండి…',
   'mindmate.collabInputPlaceholderAll': 'సందేశాన్ని పంపండి, ఉపాధ్యాయులకు మాత్రమే కనిపిస్తుంది...',
-  'mindmate.collabInputPlaceholderSeminar': 'సందేశం పంపండి లేదా @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'సందేశం పంపండి లేదా @{agentName}',
   'mindmate.collabInputHint': 'సాధారణ సందేశాలు ఉపాధ్యాయులకు మాత్రమే కనిపిస్తాయి; {\'@\'}MindMate AI ప్రత్యుత్తరాలను ప్రేరేపిస్తుంది (అదే సంభాషణ సందర్భం)',
   'mindmate.collabSharedPanelTitle': 'టీచింగ్ అండ్ రీసెర్చ్ అసోసియేషన్‌లో చేరండి',
   'mindmate.collabSharedCodeHint': 'ఇతర పక్షం యొక్క MindMate సెమినార్‌లో చేరడానికి ఆహ్వాన కోడ్ (xxx-xxx)ని నమోదు చేయండి.',

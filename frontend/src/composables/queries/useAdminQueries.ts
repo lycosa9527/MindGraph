@@ -29,10 +29,6 @@ import {
   fetchAdminKittyLlmopsArchitecture,
   fetchAdminKittySessions,
   fetchAdminManagers,
-  fetchAdminMarketsListings,
-  fetchAdminMarketsOrders,
-  fetchAdminMarketsStats,
-  fetchAdminMarketsSubscriptions,
   fetchAdminMindbotConfigs,
   fetchAdminMindbotStreamingStatus,
   fetchAdminMindbotUsageEvents,
@@ -472,55 +468,6 @@ export function useAdminMindbotUsageThreadEvents(
       const extraEnabled = options?.enabled == null ? true : toValue(options.enabled)
       return extraEnabled && id != null
     }),
-  })
-}
-
-// ============================================================================
-// Markets
-// ============================================================================
-
-export function useAdminMarketsStats(options?: { enabled?: MaybeRefOrGetter<boolean> }) {
-  return useQuery({
-    queryKey: adminKeys.markets.stats(),
-    queryFn: fetchAdminMarketsStats,
-    staleTime: ADMIN_STALE_MS.default,
-    enabled: options?.enabled,
-  })
-}
-
-export function useAdminMarketsOrders(
-  limit = 200,
-  options?: { enabled?: MaybeRefOrGetter<boolean> }
-) {
-  return useQuery({
-    queryKey: adminKeys.markets.orders(limit),
-    queryFn: () => fetchAdminMarketsOrders(limit),
-    staleTime: ADMIN_STALE_MS.default,
-    enabled: options?.enabled,
-  })
-}
-
-export function useAdminMarketsListings(
-  limit = 500,
-  options?: { enabled?: MaybeRefOrGetter<boolean> }
-) {
-  return useQuery({
-    queryKey: adminKeys.markets.listings(limit),
-    queryFn: () => fetchAdminMarketsListings(limit),
-    staleTime: ADMIN_STALE_MS.default,
-    enabled: options?.enabled,
-  })
-}
-
-export function useAdminMarketsSubscriptions(
-  limit = 200,
-  options?: { enabled?: MaybeRefOrGetter<boolean> }
-) {
-  return useQuery({
-    queryKey: adminKeys.markets.subscriptions(limit),
-    queryFn: () => fetchAdminMarketsSubscriptions(limit),
-    staleTime: ADMIN_STALE_MS.default,
-    enabled: options?.enabled,
   })
 }
 

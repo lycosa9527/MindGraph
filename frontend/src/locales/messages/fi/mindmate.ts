@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'kaikille',
   'mindmate.collabInputPlaceholderMindmate': 'Esitä tekoälykysymyksiä…',
   'mindmate.collabInputPlaceholderAll': 'Lähetä viesti, näkyy vain opettajille…',
-  'mindmate.collabInputPlaceholderSeminar': 'Lähetä viesti tai @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'Lähetä viesti tai @{agentName}',
   'mindmate.collabInputHint': 'Tavalliset viestit näkyvät vain opettajille; {\'@\'}MindMate laukaisee tekoälyvastaukset (sama keskustelukonteksti)',
   'mindmate.collabSharedPanelTitle': 'Liity opetus- ja tutkimusyhdistykseen',
   'mindmate.collabSharedCodeHint': 'Syötä kutsukoodi (xxx-xxx) liittyäksesi toisen osapuolen MindMate-seminaariin.',

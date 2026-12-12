@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'ಎಲ್ಲರೂ',
   'mindmate.collabInputPlaceholderMindmate': 'AI ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳಿ...',
   'mindmate.collabInputPlaceholderAll': 'ಸಂದೇಶವನ್ನು ಕಳುಹಿಸಿ, ಶಿಕ್ಷಕರಿಗೆ ಮಾತ್ರ ಗೋಚರಿಸುತ್ತದೆ...',
-  'mindmate.collabInputPlaceholderSeminar': 'ಸಂದೇಶವನ್ನು ಕಳುಹಿಸಿ ಅಥವಾ @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'ಸಂದೇಶವನ್ನು ಕಳುಹಿಸಿ ಅಥವಾ @{agentName}',
   'mindmate.collabInputHint': 'ಸಾಮಾನ್ಯ ಸಂದೇಶಗಳು ಶಿಕ್ಷಕರಿಗೆ ಮಾತ್ರ ಗೋಚರಿಸುತ್ತವೆ; {\'@\'}MindMate AI ಪ್ರತ್ಯುತ್ತರಗಳನ್ನು ಪ್ರಚೋದಿಸುತ್ತದೆ (ಅದೇ ಸಂಭಾಷಣೆ ಸಂದರ್ಭ)',
   'mindmate.collabSharedPanelTitle': 'ಬೋಧನೆ ಮತ್ತು ಸಂಶೋಧನಾ ಸಂಘಕ್ಕೆ ಸೇರಿ',
   'mindmate.collabSharedCodeHint': 'ಇತರ ಪಕ್ಷದ MindMate ಸೆಮಿನಾರ್‌ಗೆ ಸೇರಲು ಆಮಂತ್ರಣ ಕೋಡ್ (xxx-xxx) ನಮೂದಿಸಿ.',

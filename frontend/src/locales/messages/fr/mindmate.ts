@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'À tous',
   'mindmate.collabInputPlaceholderMindmate': 'Demander à l’IA…',
   'mindmate.collabInputPlaceholderAll': 'Message aux enseignants de cette salle…',
-  'mindmate.collabInputPlaceholderSeminar': 'Envoyez un message ou @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'Envoyez un message ou @{agentName}',
   'mindmate.collabInputHint': 'Les messages simples sont visibles des enseignants seulement ; {\'@\'}MindMate déclenche l’IA (conversation partagée)',
   'mindmate.collabSharedPanelTitle': 'Rejoindre la salle',
   'mindmate.collabSharedCodeHint': 'Saisissez le code d’invitation (xxx-xxx) pour rejoindre une salle MindMate partagée.',

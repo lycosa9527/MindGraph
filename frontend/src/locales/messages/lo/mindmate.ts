@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'ທຸກຄົນ',
   'mindmate.collabInputPlaceholderMindmate': 'ຖາມຄໍາຖາມ AI…',
   'mindmate.collabInputPlaceholderAll': 'ສົ່ງຂໍ້ຄວາມ, ເຫັນໄດ້ສະເພາະຄູສອນເທົ່ານັ້ນ...',
-  'mindmate.collabInputPlaceholderSeminar': 'ສົ່ງຂໍ້ຄວາມຫຼື @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'ສົ່ງຂໍ້ຄວາມຫຼື @{agentName}',
   'mindmate.collabInputHint': 'ຂໍ້ຄວາມທໍາມະດາແມ່ນເຫັນໄດ້ໂດຍຄູອາຈານເທົ່ານັ້ນ; {\'@\'}MindMate ຈະກະຕຸ້ນການຕອບກັບ AI (ບໍລິບົດການສົນທະນາດຽວກັນ)',
   'mindmate.collabSharedPanelTitle': 'ເຂົ້າຮ່ວມສະມາຄົມການສອນແລະການຄົ້ນຄວ້າ',
   'mindmate.collabSharedCodeHint': 'ໃສ່ລະຫັດເຊີນ (xxx-xxx) ເພື່ອເຂົ້າຮ່ວມການສໍາມະນາ MindMate ຂອງຝ່າຍອື່ນ.',

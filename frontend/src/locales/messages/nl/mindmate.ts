@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'Aan iedereen',
   'mindmate.collabInputPlaceholderMindmate': 'Vraag het aan de AI...',
   'mindmate.collabInputPlaceholderAll': 'Stuur leraren in deze ruimte een bericht...',
-  'mindmate.collabInputPlaceholderSeminar': 'Stuur een bericht of @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'Stuur een bericht of @{agentName}',
   'mindmate.collabInputHint': 'Gewone berichten zijn alleen zichtbaar voor docenten; {\'@\'}MindMate activeert AI (gedeeld gesprek)',
   'mindmate.collabSharedPanelTitle': 'Sluit je aan bij de chatroom',
   'mindmate.collabSharedCodeHint': 'Enter de uitnodigingscode (xxx-xxx) om deel te nemen aan een gedeelde MindMate chatroom.',

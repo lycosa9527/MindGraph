@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': '전체에게',
   'mindmate.collabInputPlaceholderMindmate': 'AI에게 질문…',
   'mindmate.collabInputPlaceholderAll': '이 방의 교사들에게 메시지…',
-  'mindmate.collabInputPlaceholderSeminar': '메시지를 보내거나 @MindMate를 보내세요.',
+  'mindmate.collabInputPlaceholderSeminar': '메시지를 보내거나 @{agentName}를 보내세요.',
   'mindmate.collabInputHint': '일반 메시지는 교사만 볼 수 있습니다. {\'@\'}MindMate는 AI를 호출합니다(공유 대화)',
   'mindmate.collabSharedPanelTitle': '채팅방 참여',
   'mindmate.collabSharedCodeHint': '초대 코드(xxx-xxx)를 입력하여 공유 MindMate 채팅방에 참여하세요.',

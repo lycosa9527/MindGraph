@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'ถึงทุกคน',
   'mindmate.collabInputPlaceholderMindmate': 'ถาม AI…',
   'mindmate.collabInputPlaceholderAll': 'ส่งข้อความถึงครูในห้องนี้…',
-  'mindmate.collabInputPlaceholderSeminar': 'ส่งข้อความหรือ @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'ส่งข้อความหรือ @{agentName}',
   'mindmate.collabInputHint': 'ข้อความธรรมดาเห็นได้เฉพาะครู {\'@\'}MindMate เรียก AI (บทสนทนาร่วม)',
   'mindmate.collabSharedPanelTitle': 'เข้าร่วมห้องแชท',
   'mindmate.collabSharedCodeHint': 'ใส่รหัสเชิญ (xxx-xxx) เพื่อเข้าร่วมห้องแชท MindMate ร่วม',

@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'அனைவரும்',
   'mindmate.collabInputPlaceholderMindmate': 'AI கேள்விகளைக் கேளுங்கள்…',
   'mindmate.collabInputPlaceholderAll': 'செய்தியை அனுப்பு, ஆசிரியர்களுக்கு மட்டுமே தெரியும்...',
-  'mindmate.collabInputPlaceholderSeminar': 'ஒரு செய்தியை அனுப்பவும் அல்லது @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'ஒரு செய்தியை அனுப்பவும் அல்லது @{agentName}',
   'mindmate.collabInputHint': 'சாதாரண செய்திகள் ஆசிரியர்களுக்கு மட்டுமே தெரியும்; {\'@\'}MindMate AI பதில்களைத் தூண்டும் (அதே உரையாடல் சூழல்)',
   'mindmate.collabSharedPanelTitle': 'கற்பித்தல் மற்றும் ஆராய்ச்சி சங்கத்தில் சேரவும்',
   'mindmate.collabSharedCodeHint': 'மற்ற தரப்பினரின் MindMate கருத்தரங்கில் சேர அழைப்பிதழ் குறியீட்டை (xxx-xxx) உள்ளிடவும்.',

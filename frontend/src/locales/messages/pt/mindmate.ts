@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'todos',
   'mindmate.collabInputPlaceholderMindmate': 'Faça perguntas à IA…',
   'mindmate.collabInputPlaceholderAll': 'Enviar mensagem, visível apenas para professores…',
-  'mindmate.collabInputPlaceholderSeminar': 'Envie uma mensagem ou @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'Envie uma mensagem ou @{agentName}',
   'mindmate.collabInputHint': 'As mensagens normais só são visíveis para os professores; {\'@\'}MindMate irá acionar respostas de IA (mesmo contexto de conversa)',
   'mindmate.collabSharedPanelTitle': 'Junte-se à associação de ensino e pesquisa',
   'mindmate.collabSharedCodeHint': 'Digite o código de convite (xxx-xxx) para participar do seminário MindMate da outra parte.',

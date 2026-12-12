@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'सभी को',
   'mindmate.collabInputPlaceholderMindmate': 'AI से पूछें…',
   'mindmate.collabInputPlaceholderAll': 'इस कक्ष के शिक्षकों को…',
-  'mindmate.collabInputPlaceholderSeminar': 'एक संदेश भेजें या @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'एक संदेश भेजें या @{agentName}',
   'mindmate.collabInputHint': 'साधारण संदेश केवल शिक्षक; {\'@\'}MindMate AI (साझा)',
   'mindmate.collabSharedPanelTitle': 'चैटरूम में',
   'mindmate.collabSharedCodeHint': 'साझा MindMate चैटरूम के लिए आमंत्रण (xxx-xxx)।',

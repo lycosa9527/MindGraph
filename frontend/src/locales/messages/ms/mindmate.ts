@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'Untuk semua',
   'mindmate.collabInputPlaceholderMindmate': 'Tanyakan pada AI…',
   'mindmate.collabInputPlaceholderAll': 'Kirim pesan kepada guru di ruangan ini…',
-  'mindmate.collabInputPlaceholderSeminar': 'Hantar mesej atau @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'Hantar mesej atau @{agentName}',
   'mindmate.collabInputHint': 'Pesan biasa hanya terlihat guru; {\'@\'}MindMate memicu AI (perbualan bersama)',
   'mindmate.collabSharedPanelTitle': 'Bergabunglah dengan ruang sembang',
   'mindmate.collabSharedCodeHint': 'Masukkan kode undangan (xxx-xxx) untuk bergabung ke chatroom MindMate bersama.',

@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'គ្រប់គ្នា',
   'mindmate.collabInputPlaceholderMindmate': 'សួរសំណួរ AI...',
   'mindmate.collabInputPlaceholderAll': 'ផ្ញើ​សារ​មើល​ឃើញ​តែ​គ្រូ…',
-  'mindmate.collabInputPlaceholderSeminar': 'ផ្ញើសារ ឬ @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'ផ្ញើសារ ឬ @{agentName}',
   'mindmate.collabInputHint': 'សារធម្មតាអាចមើលឃើញតែចំពោះគ្រូ។ {\'@\'}MindMate នឹងចាប់ផ្តើមការឆ្លើយតប AI (បរិបទនៃការសន្ទនាដូចគ្នា)',
   'mindmate.collabSharedPanelTitle': 'ចូលរួមជាមួយសមាគមបង្រៀន និងស្រាវជ្រាវ',
   'mindmate.collabSharedCodeHint': 'បញ្ចូលលេខកូដអញ្ជើញ (xxx-xxx) ដើម្បីចូលរួមសិក្ខាសាលា MindMate របស់ភាគីម្ខាងទៀត។',

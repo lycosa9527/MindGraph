@@ -316,7 +316,7 @@ export default {
   'mindmate.collabRecipientAll': 'Усім',
   'mindmate.collabInputPlaceholderMindmate': 'Запитайте ШІ…',
   'mindmate.collabInputPlaceholderAll': 'Повідомлення вчителям у цій кімнаті…',
-  'mindmate.collabInputPlaceholderSeminar': 'Надішліть повідомлення або @MindMate',
+  'mindmate.collabInputPlaceholderSeminar': 'Надішліть повідомлення або @{agentName}',
   'mindmate.collabInputHint': 'Звичайні повідомлення бачать лише вчителі; {\'@\'}MindMate запускає ШІ (спільна розмова)',
   'mindmate.collabSharedPanelTitle': 'Приєднатися до чату',
   'mindmate.collabSharedCodeHint': 'Введіть код запрошення (xxx-xxx), щоб приєднатися до спільного чату MindMate.',

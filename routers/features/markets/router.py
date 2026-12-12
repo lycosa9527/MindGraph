@@ -17,13 +17,12 @@ from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from config.database import get_async_db
-from config.settings import config
 from models.domain.auth import User
 from models.domain.markets import MarketListing, MarketOrder, MarketSubscription
 from repositories.markets_repo import MarketListingRepository, MarketOrderRepository, MarketSubscriptionRepository
 from routers.api.helpers import normalize_external_base_url
 from routers.auth.dependencies import get_current_user
-from routers.features.markets.helpers import require_markets_enabled
+from routers.features.markets.helpers import markets_payments_enabled, require_markets_enabled
 from services.auth.thinking_coin.alipay_topup import (
     THINKING_COIN_TOPUP_KIND,
     TOPUP_RETURN_PATH,
@@ -551,7 +550,7 @@ async def alipay_notify(
     db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> PlainTextResponse:
     """Alipay async notification (unsigned route; signature verified inside)."""
-    if not config.FEATURE_MARKETS:
+    if not markets_payments_enabled():
         return PlainTextResponse("fail")
     cfg = load_alipay_config()
     if cfg is None:
