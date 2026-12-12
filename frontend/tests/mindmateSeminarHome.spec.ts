@@ -13,6 +13,7 @@ import {
 import {
   parseSeminarBriefCard,
   parseSeminarSummaryCard,
+  parseSeminarVideoCard,
   patchSeminarBriefRows,
   seminarSummaryMessage,
 } from '@/utils/mindmateSeminarCards'
@@ -298,6 +299,22 @@ describe('collectSeminarDocumentArtifacts', () => {
 })
 
 describe('seminar cards', () => {
+  it('reads a shared lesson film as a card', () => {
+    const card = parseSeminarVideoCard(
+      `${'[[seminar-video]]'}\n${JSON.stringify({
+        title: '我是中国人',
+        url: 'https://basic.smartedu.cn/syncClassroom/classActivity?activityId=abc',
+        thumbnail: 'https://cdn.example/poster.jpg',
+      })}`
+    )
+    expect(card).toEqual({
+      title: '我是中国人',
+      url: 'https://basic.smartedu.cn/syncClassroom/classActivity?activityId=abc',
+      thumbnail: 'https://cdn.example/poster.jpg',
+    })
+    expect(parseSeminarVideoCard('hello')).toBeNull()
+  })
+
   it('reads a legacy brief bubble as a card', () => {
     const card = parseSeminarBriefCard(
       [

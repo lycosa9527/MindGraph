@@ -86,9 +86,23 @@ class AIAssistantRequest(BaseModel):
     )
     files: Optional[List[AIAssistantFile]] = Field(None, description="Files for Vision/document processing")
     inputs: Optional[Dict[str, Any]] = Field(None, description="App-defined variable values")
+    language: Optional[str] = Field(
+        None,
+        max_length=32,
+        description="Prompt-output language for this turn. Omitted uses the account language.",
+    )
     auto_generate_name: bool = Field(True, description="Auto-generate conversation title")
     workflow_id: Optional[str] = Field(None, description="Specific workflow version ID")
     trace_id: Optional[str] = Field(None, description="Trace ID for distributed tracing")
+
+    @field_validator("language")
+    @classmethod
+    def normalize_language(cls, value: Optional[str]) -> Optional[str]:
+        """Blank means the account language."""
+        if value is None:
+            return None
+        text = value.strip().lower().replace("_", "-")
+        return text or None
 
     model_config = ConfigDict(
         json_schema_extra={

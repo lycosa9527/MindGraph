@@ -1,9 +1,9 @@
 /**
  * Popup UI — i18n via extension-locales.js (43 picker languages).
- * The Language setting also drives mind map generation language (via the service worker).
+ * After sign-in, the account language drives this panel, diagrams, and MindMate together.
  */
 
-/* global MindGraphShared, MindGraphMindMate, MindGraphExtensionStorage, MindGraphExtensionLocales, MindGraphCapturePanel, MindGraphPopupJob */
+/* global MindGraphShared, MindGraphMindMate, MindGraphExtensionStorage, MindGraphExtensionLocales, MindGraphAccountLanguage, MindGraphCapturePanel, MindGraphPopupJob */
 
 const STAGE_I18N = {
   reading: "stageReadingPage",
@@ -178,7 +178,22 @@ function applyProgressStage(elStage, elFill, key, pct) {
  * Progress bar for the Download tab extract flow.
  * @param {string} stage
  */
-function setDownloadExtractProgressStage(stage) {
+function setDownloadExtractProgressStage(stage, detail) {
+  const total = detail && typeof detail.total === "number" ? detail.total : 0;
+  const done = detail && typeof detail.done === "number" ? detail.done : 0;
+  if (total > 0) {
+    const elStage = document.getElementById("download-progress-stage");
+    const elFill = document.getElementById("download-progress-fill");
+    if (elStage) {
+      elStage.textContent = `${done}/${total}`;
+    }
+    if (elFill) {
+      const pct = Math.max(0, Math.min(100, Math.round((done / total) * 100)));
+      elFill.style.width = `${pct}%`;
+      elFill.classList.add("is-active");
+    }
+    return;
+  }
   const key = EXTRACT_STAGE_I18N[stage];
   const pct = EXTRACT_STAGE_WIDTH_PCT[stage];
   applyProgressStage(
@@ -333,7 +348,7 @@ function setStatus(el, text, kind) {
  * @param {string} baseUrl
  * @param {string} account
  * @param {string} token
- * @returns {Promise<{ ok: true, allowsSimplifiedChinese: boolean } | { ok: false, error: string }>}
+ * @returns {Promise<{ ok: true, allowsSimplifiedChinese: boolean, accountLanguage: { uiLanguage: string, promptLanguage: string, allowsSimplifiedChinese: boolean } | null } | { ok: false, error: string }>}
  */
 async function verifyCredentials(baseUrl, account, token) {
   const origin = baseUrl.replace(/\/+$/, "");
@@ -353,16 +368,20 @@ async function verifyCredentials(baseUrl, account, token) {
     }));
     clearTimeout(timeoutId);
     if (res.ok) {
-      let allows = true;
+      let accountLanguage = null;
       try {
         const body = await res.json();
-        if (body && body.allows_simplified_chinese === false) {
-          allows = false;
+        if (body && typeof body === "object") {
+          accountLanguage = await MindGraphAccountLanguage.remember(body, chrome.i18n.getUILanguage());
         }
       } catch (err) {
         console.error("[MindGraph] auth/me language policy", err);
       }
-      return { ok: true, allowsSimplifiedChinese: allows };
+      return {
+        ok: true,
+        allowsSimplifiedChinese: accountLanguage ? accountLanguage.allowsSimplifiedChinese : true,
+        accountLanguage,
+      };
     }
     const detail = await MindGraphShared.parseErrorDetailFromResponse(res);
     return { ok: false, error: t("errApi", [String(res.status), detail]) };
@@ -520,7 +539,17 @@ async function startPopup() {
   function loadSettingsFields() {
     setStatus(settingsStatus, "", "");
     chrome.storage.local.get(
-      ["baseUrl", "baseUrlPresetId", "account", "token", "saveAs", "uiLanguage", "pngWidth", "pngHeight"],
+      [
+        "baseUrl",
+        "baseUrlPresetId",
+        "account",
+        "token",
+        "saveAs",
+        "uiLanguage",
+        "languageFromAccount",
+        "pngWidth",
+        "pngHeight",
+      ],
       (data) => {
         populateBaseUrlSelect(
           fieldBaseUrl,
@@ -534,6 +563,11 @@ async function startPopup() {
         fieldToken.value = data.token || "";
         fieldSaveAs.checked = Boolean(data.saveAs);
         fieldUiLanguage.value = uiLanguageForAccount(data.uiLanguage);
+        fieldUiLanguage.disabled = data.languageFromAccount === true;
+        const languageHint = document.getElementById("field-ui-language-hint");
+        if (languageHint) {
+          languageHint.hidden = data.languageFromAccount !== true;
+        }
         if (typeof data.pngWidth === "number") {
           fieldPngWidth.value = String(data.pngWidth);
         } else {
@@ -655,6 +689,17 @@ async function startPopup() {
     historyListEl: document.getElementById("mindmate-history-list"),
   });
 
+  if (window.MindGraphSeminarSendPanel) {
+    window.MindGraphSeminarSendPanel.init({
+      t,
+      statusEl: document.getElementById("capture-status"),
+      getActiveTab: async () => {
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+        return tab;
+      },
+    });
+  }
+
   const btnStartCapture = document.getElementById("btn-start-capture");
   const captureStatus = document.getElementById("capture-status");
   const linkCapturedDiagram = document.getElementById("link-captured-diagram");
@@ -714,6 +759,44 @@ async function startPopup() {
    * @param {string | undefined} token
    * @returns {Promise<void>}
    */
+  /**
+   * @param {{ uiLanguage: string, promptLanguage: string, allowsSimplifiedChinese: boolean } | null} accountLanguage
+   * @returns {Promise<void>}
+   */
+  async function showSyncedLanguage(accountLanguage) {
+    if (!accountLanguage) {
+      return;
+    }
+    allowSimplifiedChinese = accountLanguage.allowsSimplifiedChinese !== false;
+    const next = uiLanguageForAccount(accountLanguage.uiLanguage);
+    fieldUiLanguage.disabled = true;
+    const languageHint = document.getElementById("field-ui-language-hint");
+    if (languageHint) {
+      languageHint.hidden = false;
+    }
+    if (fieldUiLanguage.value === next && i18nMode === next) {
+      return;
+    }
+    await initI18n();
+    applyLocaleToDocument();
+    populateBaseUrlSelect(fieldBaseUrl, fieldBaseUrl.value);
+    updateLocalServerWarning(fieldBaseUrl, fieldLocalServerWarning);
+    fieldUiLanguage.disabled = true;
+    populateUiLanguageSelect(fieldUiLanguage);
+    fieldUiLanguage.value = next;
+    fieldUiLanguage.disabled = true;
+    applyI18n();
+    if (capturePanel && capturePanel.onTabShown) {
+      capturePanel.onTabShown();
+    }
+    await updateTokenExpiresHint(
+      readBaseUrlFromSelect(fieldBaseUrl),
+      fieldAccount.value,
+      fieldToken.value,
+      fieldTokenExpires,
+    );
+  }
+
   async function refreshSimplifiedChinesePolicy(baseUrl, account, token) {
     const origin = MindGraphShared.normalizeBaseUrl(baseUrl || "");
     const acc = (account || "").trim();
@@ -722,31 +805,38 @@ async function startPopup() {
       return;
     }
     const verified = await verifyCredentials(origin, acc, tok);
-    if (!verified.ok || verified.allowsSimplifiedChinese === undefined) {
+    if (!verified.ok) {
       return;
     }
-    const next = verified.allowsSimplifiedChinese !== false;
-    if (next === allowSimplifiedChinese) {
-      return;
-    }
-    allowSimplifiedChinese = next;
-    const current = uiLanguageForAccount(fieldUiLanguage.value);
-    await chrome.storage.local.set({
-      allowsSimplifiedChinese: next,
-      uiLanguage: current,
-    });
-    await initI18n();
-    applyLocaleToDocument();
-    populateBaseUrlSelect(fieldBaseUrl, fieldBaseUrl.value);
-    updateLocalServerWarning(fieldBaseUrl, fieldLocalServerWarning);
-    populateUiLanguageSelect(fieldUiLanguage);
-    fieldUiLanguage.value = current;
-    applyI18n();
+    await showSyncedLanguage(verified.accountLanguage);
   }
+
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== "local") {
+      return;
+    }
+    if (!changes.uiLanguage && !changes.languageFromAccount && !changes.allowsSimplifiedChinese) {
+      return;
+    }
+    chrome.storage.local.get(
+      ["uiLanguage", "promptLanguage", "allowsSimplifiedChinese", "languageFromAccount"],
+      (data) => {
+        if (!data || data.languageFromAccount !== true) {
+          return;
+        }
+        void showSyncedLanguage({
+          uiLanguage: typeof data.uiLanguage === "string" ? data.uiLanguage : "en",
+          promptLanguage: typeof data.promptLanguage === "string" ? data.promptLanguage : "en",
+          allowsSimplifiedChinese: data.allowsSimplifiedChinese !== false,
+        });
+      },
+    );
+  });
 
   const storedLanguage = await chrome.storage.local.get([
     "uiLanguage",
     "allowsSimplifiedChinese",
+    "languageFromAccount",
     "baseUrl",
     "account",
     "token",
@@ -761,6 +851,11 @@ async function startPopup() {
   updateLocalServerWarning(fieldBaseUrl, fieldLocalServerWarning);
   populateUiLanguageSelect(fieldUiLanguage);
   fieldUiLanguage.value = uiLanguageForAccount(storedLanguage.uiLanguage);
+  fieldUiLanguage.disabled = storedLanguage.languageFromAccount === true;
+  const storedLanguageHint = document.getElementById("field-ui-language-hint");
+  if (storedLanguageHint) {
+    storedLanguageHint.hidden = storedLanguage.languageFromAccount !== true;
+  }
   applyI18n();
   void refreshSimplifiedChinesePolicy(storedLanguage.baseUrl, storedLanguage.account, storedLanguage.token);
   void MindGraphExtensionStorage.pruneStaleExtensionStorage();
@@ -797,6 +892,9 @@ async function startPopup() {
   });
 
   fieldUiLanguage.addEventListener("change", async () => {
+    if (fieldUiLanguage.disabled) {
+      return;
+    }
     const v = fieldUiLanguage.value;
     await chrome.storage.local.set({ uiLanguage: v });
     await initI18n();
@@ -848,6 +946,7 @@ async function startPopup() {
       }
 
       allowSimplifiedChinese = verified.allowsSimplifiedChinese !== false;
+      const accountLanguage = verified.accountLanguage;
       const wn = fieldPngWidth.value.trim() === "" ? Number.NaN : parseInt(fieldPngWidth.value, 10);
       const hn = fieldPngHeight.value.trim() === "" ? Number.NaN : parseInt(fieldPngHeight.value, 10);
       const payload = {
@@ -856,9 +955,15 @@ async function startPopup() {
         account,
         token,
         saveAs: fieldSaveAs.checked,
-        uiLanguage: uiLanguageForAccount(fieldUiLanguage.value),
+        uiLanguage: accountLanguage
+          ? accountLanguage.uiLanguage
+          : uiLanguageForAccount(fieldUiLanguage.value),
         allowsSimplifiedChinese: allowSimplifiedChinese,
       };
+      if (accountLanguage) {
+        payload.promptLanguage = accountLanguage.promptLanguage;
+        payload.languageFromAccount = true;
+      }
       if (Number.isFinite(wn) && wn >= 400 && wn <= 4000) {
         payload.pngWidth = wn;
       }
@@ -902,8 +1007,14 @@ async function startPopup() {
       applyLocaleToDocument();
       populateBaseUrlSelect(fieldBaseUrl, MindGraphShared.resolveBaseUrlPresetId(baseUrl));
       updateLocalServerWarning(fieldBaseUrl, fieldLocalServerWarning);
+      fieldUiLanguage.disabled = Boolean(accountLanguage);
       populateUiLanguageSelect(fieldUiLanguage);
       fieldUiLanguage.value = String(payload.uiLanguage);
+      fieldUiLanguage.disabled = Boolean(accountLanguage);
+      const savedLanguageHint = document.getElementById("field-ui-language-hint");
+      if (savedLanguageHint) {
+        savedLanguageHint.hidden = !accountLanguage;
+      }
       applyI18n();
       if (capturePanel && capturePanel.onTabShown) {
         capturePanel.onTabShown();
@@ -1069,6 +1180,7 @@ async function startPopup() {
     const host = preview.host || { id: "generic", label: "网页", engine: "dom-article" };
     const resolvedPageUrl = preview.pageUrl || tab.url || "";
     if (host.id === "generic") {
+      docExtractSection.hidden = true;
       const videoBlock = document.getElementById("download-video");
       if (downloadUnsupported && (!videoBlock || videoBlock.hidden)) {
         downloadUnsupported.hidden = false;
@@ -1104,6 +1216,9 @@ async function startPopup() {
       const docAssets = Array.isArray(preview.assets) ? preview.assets : [];
       if (docAssets.length) {
         renderSmartEduAssetChecklist(docAssets);
+      } else if (smarteduAssetList) {
+        smarteduAssetList.textContent = "";
+        previewSmartEduAssets = [];
       }
     }
     docExtractSection.hidden = false;
@@ -1151,7 +1266,7 @@ async function startPopup() {
 
   chrome.tabs.onActivated.addListener(scheduleExtractPreviewRefresh);
   chrome.tabs.onUpdated.addListener((_tabId, changeInfo) => {
-    if (changeInfo.url || changeInfo.status === "complete") {
+    if (changeInfo.url) {
       scheduleExtractPreviewRefresh();
     }
   });
@@ -1178,7 +1293,8 @@ async function startPopup() {
       const span = document.createElement("span");
       span.className = "field-row-label";
       const name = asset.title || asset.alias || `Asset ${idx + 1}`;
-      span.textContent = asset.localKind === "m3u8" ? `${name} · MP4` : name;
+      const kindSuffix = asset.localKind === "m3u8" ? " · MP4" : asset.localKind === "page-images" ? " · ZIP" : "";
+      span.textContent = `${name}${kindSuffix}`;
       label.appendChild(box);
       label.appendChild(span);
       smarteduAssetList.appendChild(label);
@@ -1200,7 +1316,53 @@ async function startPopup() {
   }
 
   /**
+   * @param {string | undefined} url
+   * @returns {boolean}
+   */
+  function isSmartEduPageUrl(url) {
+    try {
+      const host = new URL(url || "").hostname.toLowerCase();
+      return host === "smartedu.cn" || host.endsWith(".smartedu.cn");
+    } catch {
+      return false;
+    }
+  }
+
+  /**
+   * @param {chrome.tabs.Tab} tab
+   * @returns {object}
+   */
+  function smartEduFallbackPreview(tab) {
+    return {
+      host: { id: "smartedu", label: "国家智慧教育", engine: "api-binary", prep: [] },
+      title: tab.title || "",
+      assets: [],
+      smarteduTokenSet: false,
+      pageUrl: tab.url || "",
+    };
+  }
+
+  /**
+   * @param {chrome.tabs.Tab} tab
+   * @returns {Promise<object | null>}
+   */
+  function requestExtractPreview(tab) {
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => resolve(null), 12000);
+      chrome.runtime.sendMessage(
+        { type: "PREVIEW_EXTRACT", pageUrl: tab.url, tabId: tab.id },
+        (res) => {
+          clearTimeout(timer);
+          void chrome.runtime.lastError;
+          resolve(res || null);
+        },
+      );
+    });
+  }
+
+  /**
    * Show extract UI when the active tab matches a known host (not generic-only).
+   * SmartEdu paints immediately; the asset list fills when preview returns.
    * @returns {Promise<void>}
    */
   async function loadExtractPreview() {
@@ -1209,24 +1371,18 @@ async function startPopup() {
     }
     const generation = extractPreviewGeneration + 1;
     extractPreviewGeneration = generation;
-    if (smarteduPanel) {
-      smarteduPanel.hidden = true;
-    }
     if (docExtractPages) {
       docExtractPages.hidden = true;
     }
     if (downloadUnsupported) {
       downloadUnsupported.hidden = true;
     }
-    if (docExtractActiveTab) {
-      docExtractActiveTab.textContent = "";
-    }
-    docExtractSection.hidden = true;
     const tab = await getActiveContentTab();
     if (generation !== extractPreviewGeneration) {
       return;
     }
     if (!tab?.id || !tab.url || MindGraphShared.isRestrictedTabUrl(tab.url)) {
+      docExtractSection.hidden = true;
       if (downloadUnsupported) {
         downloadUnsupported.hidden = false;
       }
@@ -1237,21 +1393,30 @@ async function startPopup() {
       applyExtractPreview(extractPreviewCache, tab);
       return;
     }
-    const preview = await new Promise((resolve) => {
-      chrome.runtime.sendMessage(
-        { type: "PREVIEW_EXTRACT", pageUrl: tab.url, tabId: tab.id },
-        (res) => {
-          void chrome.runtime.lastError;
-          resolve(res || { host: { id: "generic" } });
-        },
-      );
-    });
+    if (isSmartEduPageUrl(tab.url)) {
+      docExtractSection.hidden = false;
+      if (smarteduPanel) {
+        smarteduPanel.hidden = false;
+      }
+      docExtractDetected.textContent = t("statusWorking");
+      if (docExtractTitle) {
+        docExtractTitle.textContent = tab.title || "";
+      }
+    } else {
+      docExtractSection.hidden = true;
+    }
+    const preview = await requestExtractPreview(tab);
     if (generation !== extractPreviewGeneration) {
       return;
     }
+    const resolved = preview && preview.host
+      ? preview
+      : isSmartEduPageUrl(tab.url)
+        ? smartEduFallbackPreview(tab)
+        : { host: { id: "generic" }, pageUrl: tab.url };
     extractPreviewCacheKey = cacheKey;
-    extractPreviewCache = preview;
-    applyExtractPreview(preview, tab);
+    extractPreviewCache = resolved;
+    applyExtractPreview(resolved, tab);
   }
 
   if (btnSyncSmartEduToken) {
@@ -1370,7 +1535,8 @@ async function startPopup() {
             return;
           }
           if (msg.type === "extractProgress" && typeof msg.stage === "string") {
-            setDownloadExtractProgressStage(msg.stage);
+            const detail = typeof msg.total === "number" ? { done: msg.done, total: msg.total } : undefined;
+            setDownloadExtractProgressStage(msg.stage, detail);
           } else if (msg.type === "extractResult") {
             finish(msg);
           }

@@ -130,6 +130,7 @@
    *   difyUser?: string,
    *   server?: number,
    *   conversationId: string | null,
+   *   language?: string,
    *   signal: AbortSignal,
    *   onConversationId?: (id: string) => void,
    *   onChunk?: (chunk: string) => void,
@@ -156,6 +157,9 @@
       }
       if (typeof options.server === "number" && options.server >= 1) {
         payload.server = options.server;
+      }
+      if (typeof options.language === "string" && options.language.trim()) {
+        payload.language = options.language.trim();
       }
       const res = await fetch(url, MindGraphShared.mgatFetchInit({
         method: "POST",

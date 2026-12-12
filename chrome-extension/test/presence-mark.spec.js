@@ -142,4 +142,16 @@ describe("MindGraph presence marker", () => {
     expect(script).toContain(`"${ATTR}"`);
     expect(script).toContain(`"${EVENT}"`);
   });
+
+  it("forwards the account language the site publishes", () => {
+    const web = fs.readFileSync(
+      path.resolve(repoRoot, "frontend/src/utils/extensionAccountLanguage.ts"),
+      "utf8",
+    );
+    const script = fs.readFileSync(scriptPath, "utf8");
+    expect(web).toContain("'data-mindgraph-account-language'");
+    expect(web).toContain("'mindgraph-account-language'");
+    expect(script).toContain('"data-mindgraph-account-language"');
+    expect(script).toContain('"mindgraph-account-language"');
+  });
 });

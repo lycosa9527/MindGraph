@@ -6,6 +6,7 @@ import { SEMINAR_MINUTES_QUOTES_LIMIT } from '@/utils/mindmateSeminarHighlights'
 
 export const SEMINAR_BRIEF_MARKER = '[[seminar-brief]]'
 export const SEMINAR_SUMMARY_MARKER = '[[seminar-summary]]'
+export const SEMINAR_VIDEO_MARKER = '[[seminar-video]]'
 
 const TOPIC_HEADERS = new Set(['教研主题', 'Seminar topic'])
 const GOAL_HEADERS = new Set(['教研目标', 'Seminar goals'])
@@ -419,4 +420,54 @@ export function seminarBriefPlainText(model: SeminarBriefCardModel): string {
   ]
     .filter(Boolean)
     .join('\n\n')
+}
+
+export interface SeminarVideoCardModel {
+  title: string
+  url: string
+  thumbnail: string
+}
+
+function httpLink(value: unknown): string {
+  if (typeof value !== 'string') {
+    return ''
+  }
+  const text = value.trim()
+  if (text.startsWith('https://') || text.startsWith('http://')) {
+    return text
+  }
+  return ''
+}
+
+/** A shared lesson film: title, watch link, and an optional poster. */
+export function parseSeminarVideoCard(content: string): SeminarVideoCardModel | null {
+  const text = (content || '').trim()
+  if (!text.startsWith(SEMINAR_VIDEO_MARKER)) {
+    return null
+  }
+  const raw = text.slice(SEMINAR_VIDEO_MARKER.length).trim()
+  let data: unknown
+  try {
+    data = JSON.parse(raw)
+  } catch {
+    return null
+  }
+  if (!data || typeof data !== 'object') {
+    return null
+  }
+  const row = data as { title?: unknown; url?: unknown; thumbnail?: unknown }
+  const url = httpLink(row.url)
+  if (!url) {
+    return null
+  }
+  const title = typeof row.title === 'string' ? row.title.trim() : ''
+  return {
+    title: title || url,
+    url,
+    thumbnail: httpLink(row.thumbnail),
+  }
+}
+
+export function seminarVideoPlainText(model: SeminarVideoCardModel): string {
+  return [model.title.trim(), model.url.trim()].filter(Boolean).join('\n')
 }

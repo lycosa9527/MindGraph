@@ -66,6 +66,29 @@
       if (!progressWrap || !progressFill || !stepsEl) {
         return;
       }
+      if (progress && progress.purpose === "seminar") {
+        progressWrap.hidden = true;
+        progressFill.style.width = "0%";
+        progressFill.classList.remove("is-active");
+        stepsEl.replaceChildren();
+        btnStart.disabled = progress.active === true;
+        const outcome = progress.outcome === "ok" || progress.outcome === "error" ? progress.outcome : "";
+        if (outcome === "error") {
+          clearLink();
+          setStatus(t(progress.error || "seminarSendFailed"), "err");
+          return;
+        }
+        if (outcome === "ok") {
+          clearLink();
+          setStatus(progress.message || t("seminarSendDone"), "ok");
+          return;
+        }
+        if (progress.active === true) {
+          clearLink();
+          setStatus(t("seminarSendWorking"), "");
+        }
+        return;
+      }
       const stage = progress && typeof progress.stage === "string" ? progress.stage : "";
       const stages = geometry.CAPTURE_PROGRESS_STAGES;
       const known = stages.indexOf(stage) >= 0 || stage === "done";
@@ -102,6 +125,11 @@
         linkEl.hidden = false;
         linkEl.href = progress.url;
         linkEl.textContent = t("linkOpenCapturedDiagram");
+        return;
+      }
+      if (outcome === "ok" && progress.message) {
+        clearLink();
+        setStatus(progress.message, "ok");
         return;
       }
       clearLink();
@@ -682,6 +710,9 @@
       onTabShown() {
         void refreshResult();
         void detectVideo();
+        if (global.MindGraphSeminarSend && typeof global.MindGraphSeminarSend.onTabShown === "function") {
+          global.MindGraphSeminarSend.onTabShown();
+        }
       },
       onDownloadShown() {
         void detectVideo();

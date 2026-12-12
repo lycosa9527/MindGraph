@@ -224,6 +224,62 @@
   }
 
   /**
+   * @param {string} value
+   * @returns {string}
+   */
+  function httpUrl(value) {
+    const text = typeof value === "string" ? value.trim() : "";
+    if (text.startsWith("https://") || text.startsWith("http://")) {
+      return text.slice(0, 2000);
+    }
+    return "";
+  }
+
+  /**
+   * @param {Element} el
+   * @returns {{ kind: string, poster: string, resourceKey: string, frameUrl: string }}
+   */
+  function viewOf(el) {
+    const target = globalThis.MindGraphSeminarTarget;
+    if (
+      !target
+      || typeof target.classifySeminarView !== "function"
+      || typeof target.collectSeminarViewFacts !== "function"
+    ) {
+      return { kind: "", poster: "", resourceKey: "", frameUrl: "" };
+    }
+    return target.classifySeminarView(target.collectSeminarViewFacts(el));
+  }
+
+  /**
+   * @returns {string}
+   */
+  function exerciseTitle() {
+    try {
+      const params = new URL(location.href).searchParams;
+      const topic = params.get("topicName") || "";
+      const paper = params.get("title") || "";
+      if (topic && paper) {
+        return `${paper} · ${topic}`.slice(0, 200);
+      }
+      return (topic || paper || lessonHeading()).slice(0, 200);
+    } catch {
+      return lessonHeading();
+    }
+  }
+
+  function lessonHeading() {
+    const headings = document.querySelectorAll("h1");
+    for (let index = 0; index < headings.length; index += 1) {
+      const text = headings[index].textContent ? headings[index].textContent.replace(/\s+/g, " ").trim() : "";
+      if (text && text.length <= 80 && !text.includes("智慧教育平台")) {
+        return text;
+      }
+    }
+    return (document.title || "").trim().slice(0, 200);
+  }
+
+  /**
    * @param {Element} el
    * @returns {object | null}
    */
@@ -233,8 +289,15 @@
       return null;
     }
     const source = imageSource(el);
-    const title = (document.title || "").trim().slice(0, 200);
+    const media = viewOf(el);
     const pageUrl = String(location.href || "").slice(0, 2000);
+    let title = (document.title || "").trim().slice(0, 200);
+    if (media.kind === "video") {
+      title = lessonHeading();
+    } else if (media.kind === "question") {
+      title = exerciseTitle();
+    }
+    const poster = media.kind === "video" ? (media.poster || httpUrl(source.imageUrl || "")) : "";
     return {
       type: "DIAGRAM_CAPTURE_PICKED",
       rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
@@ -244,6 +307,12 @@
       pageUrl,
       pageTitle: title,
       tagName: (el.tagName || "").toLowerCase().slice(0, 32),
+      mediaKind: media.kind,
+      posterUrl: poster,
+      resourceKey: media.resourceKey || "",
+      frameUrl: String(media.frameUrl || "").slice(0, 2000),
+      questionId: media.kind === "question" ? String(media.resourceKey || "") : "",
+      questionText: media.kind === "question" ? String(media.questionText || "").slice(0, 8000) : "",
     };
   }
 

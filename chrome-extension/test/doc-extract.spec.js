@@ -152,6 +152,19 @@ describe("smartedu url-parser", () => {
     expect(parsed.detailUrl).toContain("/national_lesson/resources/details/");
   });
 
+  it("parses a textbook detail page", () => {
+    loadModule("doc-extract/smartedu/url-parser.js");
+    const parsed = globalThis.MindGraphDocExtract.parseSmartEduUrl(
+      "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=8b9c7052-add4-4744-ab04-69d6c180d5d9&catalogType=tchMaterial",
+    );
+    expect(parsed).not.toBeNull();
+    expect(parsed.kind).toBe("tch_material");
+    expect(parsed.activityId).toBe("8b9c7052-add4-4744-ab04-69d6c180d5d9");
+    expect(parsed.detailUrl).toBe(
+      "https://s-file-2.ykt.cbern.com.cn/zxx/ndrv2/resources/tch_material/details/8b9c7052-add4-4744-ab04-69d6c180d5d9.json",
+    );
+  });
+
   it("parses qualityCourse courseId and class hour", () => {
     loadModule("doc-extract/smartedu/url-parser.js");
     const parsed = globalThis.MindGraphDocExtract.parseSmartEduUrl(
@@ -168,6 +181,107 @@ describe("smartedu url-parser", () => {
 });
 
 describe("smartedu metadata fixture", () => {
+  it("lists textbook page images and skips the source PDF", () => {
+    loadModule("doc-extract/smartedu/models.js");
+    loadModule("doc-extract/smartedu/metadata.js");
+    const assets = globalThis.MindGraphDocExtract.extractAssetsFromDetailJson({
+      title: "义务教育教科书·语文七年级上册",
+      ti_items: [
+        {
+          ti_file_flag: "image",
+          ti_format: "folder",
+          ti_storages: ["https://cdn.example/edu_product/esp/assets_document/book.t/transcode/image"],
+        },
+        {
+          ti_file_flag: "source",
+          ti_format: "pdf",
+          ti_is_source_file: true,
+          ti_storages: ["https://cdn.example/edu_product/esp/assets_document/book.pkg/pdf.pdf"],
+        },
+        {
+          ti_file_flag: "thumbnail_1",
+          ti_format: "jpg",
+          ti_storages: ["https://cdn.example/edu_product/esp/assets_document/book.t/transcode/image/1.jpg"],
+        },
+      ],
+    });
+    expect(assets).toHaveLength(1);
+    expect(assets[0].title).toBe("义务教育教科书·语文七年级上册");
+    expect(assets[0].localKind).toBe("page-images");
+    expect(assets[0].downloadUrl).toContain("/transcode/image");
+    expect(assets[0].downloadUrl).not.toContain("pdf.pdf");
+    expect(assets[0].selected).toBe(true);
+  });
+
+  it("uses the public preview folder instead of private textbook storage", () => {
+    loadModule("doc-extract/smartedu/models.js");
+    loadModule("doc-extract/smartedu/metadata.js");
+    const assets = globalThis.MindGraphDocExtract.extractAssetsFromDetailJson({
+      title: "义务教育教科书·语文七年级上册",
+      custom_properties: {
+        preview: {
+          Slide6: "https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/assets/book.t/zh-CN/1787023080332/transcode/image/6.jpg",
+          Slide1: "https://r2-ndr-private.ykt.cbern.com.cn/edu_product/esp/assets/book.t/zh-CN/1787023080332/transcode/image/1.jpg?x=1",
+        },
+      },
+      ti_items: [
+        {
+          ti_file_flag: "image",
+          ti_format: "folder",
+          ti_storages: [
+            "https://r1-ndr-private.ykt.cbern.com.cn/edu_product/esp/assets/book.t/zh-CN/1787023080332/transcode/image",
+          ],
+          custom_properties: {
+            requirements: [{ name: "pagesize", value: "166" }],
+          },
+        },
+        {
+          ti_file_flag: "source",
+          ti_format: "pdf",
+          ti_is_source_file: true,
+          ti_storages: ["https://r1-ndr-private.ykt.cbern.com.cn/edu_product/esp/assets/book.pkg/file.pdf"],
+        },
+      ],
+    });
+    expect(assets).toHaveLength(1);
+    expect(assets[0].localKind).toBe("page-images");
+    expect(assets[0].downloadUrl).toBe(
+      "https://r1-ndr.ykt.cbern.com.cn/edu_product/esp/assets/book.t/zh-CN/1787023080332/transcode/image",
+    );
+    expect(assets[0].pageCount).toBe(166);
+  });
+
+  it("writes a stored zip of one page image", async () => {
+    loadModule("doc-extract/smartedu/page-zip.js");
+    const sample = new TextEncoder().encode("123456789");
+    expect(globalThis.MindGraphDocExtract.crc32(sample)).toBe(0xcbf43926);
+    const chunks = [];
+    const saved = await globalThis.MindGraphDocExtract.writeStoredZip(
+      {
+        write: async (chunk) => {
+          chunks.push(new Uint8Array(chunk));
+        },
+      },
+      1,
+      async () => ({ name: "page-001.jpg", bytes: sample }),
+    );
+    const size = chunks.reduce((sum, chunk) => sum + chunk.byteLength, 0);
+    const bytes = new Uint8Array(size);
+    let offset = 0;
+    chunks.forEach((chunk) => {
+      bytes.set(chunk, offset);
+      offset += chunk.byteLength;
+    });
+    expect(saved).toBe(1);
+    expect(bytes[0]).toBe(0x50);
+    expect(bytes[1]).toBe(0x4b);
+    expect(bytes[2]).toBe(0x03);
+    expect(bytes[3]).toBe(0x04);
+    const payload = new TextDecoder().decode(bytes);
+    expect(payload).toContain("page-001.jpg");
+    expect(payload).toContain("123456789");
+  });
+
   it("extracts document assets from shared fixture", () => {
     loadModule("doc-extract/smartedu/models.js");
     loadModule("doc-extract/smartedu/metadata.js");
@@ -479,6 +593,70 @@ describe("smartedu token parse", () => {
     loadModule("doc-extract/smartedu/token.js");
     const raw = JSON.stringify({ access_token: "flat-token" });
     expect(globalThis.MindGraphDocExtract.parseSmartEduAuthStorageValue(raw)).toBe("flat-token");
+  });
+
+  it("reads the signing key and clock skew from a nested login record", () => {
+    loadModule("doc-extract/smartedu/token.js");
+    const inner = JSON.stringify({
+      access_token: "mg-test-token-abc",
+      mac_key: "secret-key",
+      diff: -20,
+    });
+    const outer = JSON.stringify({ value: inner, expires: 9999999999 });
+    expect(globalThis.MindGraphDocExtract.parseSmartEduAuthRecord(outer)).toEqual({
+      accessToken: "mg-test-token-abc",
+      macKey: "secret-key",
+      diff: -20,
+    });
+  });
+});
+
+describe("smartedu request signature", () => {
+  it("signs the textbook PDF url with HMAC-SHA256", async () => {
+    loadModule("doc-extract/smartedu/nd-auth.js");
+    const url = "https://r1-ndr.ykt.cbern.com.cn/edu_product/esp/assets_document/x.pkg/pdf.pdf";
+    const nonce = "1700000000000:ABCD1234";
+    expect(globalThis.MindGraphDocExtract.ndAuthSigningString(url, "GET", nonce)).toBe(
+      "1700000000000:ABCD1234\nGET\n/edu_product/esp/assets_document/x.pkg/pdf.pdf\nr1-ndr.ykt.cbern.com.cn\n",
+    );
+    const header = await globalThis.MindGraphDocExtract.buildNdAuthHeader(
+      url,
+      "GET",
+      { accessToken: "mg-test-token-abc", macKey: "secret-key", diff: -20 },
+      { nowMs: 1700000000020, salt: "ABCD1234" },
+    );
+    expect(header).toBe(
+      'MAC id="mg-test-token-abc",nonce="1700000000000:ABCD1234",mac="4u1IsrNCs+tcpy1M7Gbyz0B6aCcd4DOHsIpObQ9Ppwg="',
+    );
+    const withQuery = "https://r1-ndr.ykt.cbern.com.cn/a.pdf?accessToken=abc";
+    expect(globalThis.MindGraphDocExtract.ndAuthSigningString(withQuery, "get", nonce)).toBe(
+      "1700000000000:ABCD1234\nGET\n/a.pdf\nr1-ndr.ykt.cbern.com.cn\n",
+    );
+  });
+});
+
+describe("smartedu login key selection", () => {
+  it("keeps the token entry and ignores the SDK cache key", () => {
+    loadModule("doc-extract/smartedu/token.js");
+    const docs = globalThis.MindGraphDocExtract;
+    expect(docs.isSmartEduAuthTokenKey(
+      "ND_UC_AUTH-e5649925-441d-4a53-b525-51a2f1c4e0a8&ncet-xedu&token",
+    )).toBe(true);
+    expect(docs.isSmartEduAuthTokenKey(
+      "ND_UC_AUTH-e5649925-441d-4a53-b525-51a2f1c4e0a8&ncet-xedu&sdk_cache",
+    )).toBe(false);
+  });
+
+  it("reads mac_key from a base64 login value", () => {
+    loadModule("doc-extract/smartedu/token.js");
+    const inner = JSON.stringify({ access_token: "tok-1", mac_key: "mac-1", diff: 4 });
+    const encoded = btoa(inner);
+    const outer = JSON.stringify({ value: encoded });
+    expect(globalThis.MindGraphDocExtract.parseSmartEduAuthRecord(outer)).toEqual({
+      accessToken: "tok-1",
+      macKey: "mac-1",
+      diff: 4,
+    });
   });
 });
 

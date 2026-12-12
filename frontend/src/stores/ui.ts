@@ -30,6 +30,7 @@ import {
 import { createCanvasInputMode } from '@/stores/canvasInputModeState'
 import { computeIsMobileClient } from '@/utils/isMobileClient'
 import { isOfficeEmbedDesktop } from '@/utils/officeEmbed'
+import { publishExtensionAccountLanguage } from '@/utils/extensionAccountLanguage'
 import { notifySimplifiedChineseUnsupported } from '@/utils/simplifiedChineseNotice'
 
 export type Theme = 'light' | 'dark' | 'system'
@@ -361,6 +362,7 @@ export const useUIStore = defineStore('ui', () => {
     // Apply theme
     applyTheme()
     setupMediaQueryListener()
+    announceExtensionLanguage()
   }
 
   function removeListeners(): void {
@@ -432,6 +434,7 @@ export const useUIStore = defineStore('ui', () => {
       .catch(() => {
         // Keep fallbackLocale (`en`) rather than crashing the shell.
       })
+    announceExtensionLanguage()
   }
 
   function keepPresenterDistinct(): void {
@@ -470,6 +473,7 @@ export const useUIStore = defineStore('ui', () => {
     }
     promptLanguage.value = next
     localStorage.setItem(PROMPT_LANGUAGE_KEY, next)
+    announceExtensionLanguage()
   }
 
   function setMatchPromptToUi(value: boolean): void {
@@ -479,6 +483,7 @@ export const useUIStore = defineStore('ui', () => {
     }
     matchPromptToUi.value = next
     localStorage.setItem(MATCH_PROMPT_TO_UI_KEY, next ? '1' : '0')
+    announceExtensionLanguage()
   }
 
   function setUiLanguageExplicit(value: boolean): void {
@@ -491,9 +496,19 @@ export const useUIStore = defineStore('ui', () => {
     localStorage.setItem(BROWSER_LOCALE_HINT_KEY, value ? '1' : '0')
   }
 
+  function announceExtensionLanguage(): void {
+    publishExtensionAccountLanguage({
+      uiLanguage: language.value,
+      promptLanguage: promptLanguage.value,
+      matchPromptToUi: matchPromptToUi.value,
+      allowsSimplifiedChinese: languagePolicyAllowZh.value,
+    })
+  }
+
   function setLanguagePolicyAllowZh(allow: boolean): void {
     languagePolicyAllowZh.value = allow
     if (allow) {
+      announceExtensionLanguage()
       return
     }
     if (language.value === 'zh') {
@@ -507,6 +522,7 @@ export const useUIStore = defineStore('ui', () => {
     if (presenterUiLocale.value === 'zh') {
       setPresenterUiLocale(allowedUiLocale('zh', false))
     }
+    announceExtensionLanguage()
   }
 
   function setBilingualUiEnabled(value: boolean): void {

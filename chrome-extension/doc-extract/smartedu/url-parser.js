@@ -16,7 +16,7 @@
     national_lesson:
       "https://s-file-1.ykt.cbern.com.cn/zxx/ndrv2/national_lesson/resources/details/{activityId}.json",
     tch_material:
-      "https://s-file-1.ykt.cbern.com.cn/zxx/ndrs/resources/tch_material/details/{activityId}.json",
+      "https://s-file-2.ykt.cbern.com.cn/zxx/ndrv2/resources/tch_material/details/{activityId}.json",
     prepare_detail:
       "https://s-file-1.ykt.cbern.com.cn/zxx/ndrs/prepare/detail/{activityId}.json",
     quality_course:

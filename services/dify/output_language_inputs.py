@@ -19,6 +19,7 @@ from sqlalchemy import select
 from models.domain.auth import User
 from utils.chinese_language_policy import (
     bind_simplified_chinese_policy,
+    canonical_generation_language,
     effective_language_for_thinking_user,
 )
 from utils.db.session_open import system_rls_session
@@ -90,6 +91,24 @@ def apply_output_language_inputs(inputs: dict[str, Any], user: Any) -> None:
         inputs.pop(OUTPUT_LANGUAGE_NAME_KEY, None)
         return
     inputs[OUTPUT_LANGUAGE_NAME_KEY] = output_language_pair_for_user(user)[1]
+
+
+def apply_turn_output_language(inputs: dict[str, Any], user: Any, language: Optional[str]) -> None:
+    """Account language, replaced when this turn names a registry code.
+
+    Overseas accounts still cannot receive Simplified Chinese.
+    """
+    apply_output_language_inputs(inputs, user)
+    text = (language or "").strip().lower().replace("_", "-")
+    if not text:
+        return
+    raw = canonical_generation_language(text)
+    if not is_prompt_output_language(raw):
+        return
+    code = effective_language_for_thinking_user(user, raw)
+    if not is_prompt_output_language(code):
+        code = "en"
+    inputs[OUTPUT_LANGUAGE_NAME_KEY] = OUTPUT_LANGUAGE_ENGLISH_NAMES.get(code, "English")
 
 
 async def _user_for_output_language(user_id: Optional[int]) -> Optional[User]:

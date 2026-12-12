@@ -169,6 +169,10 @@ body {
   max-width: 26em;
 }
 
+.capture-seminar {
+  margin: 12px 0 0;
+}
+
 .actions {
   display: flex;
   flex-direction: row;
@@ -360,6 +364,12 @@ body {
   font-size: 12px;
   color: var(--ink);
   cursor: pointer;
+}
+
+.field-select:disabled {
+  cursor: default;
+  color: var(--ink);
+  background: var(--line);
 }
 
 .field-hint {

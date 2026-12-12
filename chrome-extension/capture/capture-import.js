@@ -310,37 +310,108 @@
 
   /**
    * @param {number} tabId
+   * @param {string} [seminarSessionId]
    * @returns {Promise<{ ok: boolean, error?: string }>}
    */
-  async function startPicker(tabId) {
+  async function startPicker(tabId, seminarSessionId) {
     await loadInterfaceLanguage();
     const tab = await chrome.tabs.get(tabId);
     if (global.MindGraphShared.isRestrictedTabUrl(tab.url)) {
       return { ok: false, error: "captureRestricted" };
     }
+    const sessionId = String(seminarSessionId || "").trim();
+    const seminar = global.MindGraphSeminarSend;
+    if (seminar && typeof seminar.rememberSeminarTarget === "function") {
+      await seminar.rememberSeminarTarget(sessionId);
+    }
     try {
       await chrome.scripting.executeScript({
         target: { tabId },
-        files: ["capture/capture-geometry.js", "capture/element-picker.js"],
+        files: ["capture/seminar-target.js", "capture/capture-geometry.js", "capture/element-picker.js"],
       });
     } catch (err) {
       console.error("[MindGraph] capture inject", err);
+      if (seminar && typeof seminar.rememberSeminarTarget === "function") {
+        await seminar.rememberSeminarTarget("");
+      }
       return { ok: false, error: "captureRestricted" };
     }
     try {
       await chrome.tabs.sendMessage(tabId, {
         type: "MINDGRAPH_CAPTURE_ARM",
         copy: {
-          hint: extMsg("capturePickerHint"),
+          hint: sessionId ? extMsg("seminarSendPickerHint") : extMsg("capturePickerHint"),
           cancel: extMsg("capturePickerCancel"),
-          importing: extMsg("captureImporting"),
+          importing: sessionId ? extMsg("seminarSendWorking") : extMsg("captureImporting"),
         },
       });
     } catch (err) {
       console.error("[MindGraph] capture arm", err);
+      if (seminar && typeof seminar.rememberSeminarTarget === "function") {
+        await seminar.rememberSeminarTarget("");
+      }
       return { ok: false, error: "captureFailed" };
     }
     return { ok: true };
+  }
+
+  /**
+   * @param {number} tabId
+   * @param {object} pick
+   * @returns {Promise<{ ok: boolean, error?: string, message: string, url?: string }>}
+   */
+  async function deliverPickedElement(tabId, pick) {
+    const seminar = global.MindGraphSeminarSend;
+    const sessionId = seminar && typeof seminar.takeSeminarTarget === "function"
+      ? await seminar.takeSeminarTarget()
+      : "";
+    if (!sessionId) {
+      return importPickedElement(tabId, pick);
+    }
+    await loadInterfaceLanguage();
+    const topic = pick && typeof pick.pageTitle === "string" ? pick.pageTitle : "";
+    /**
+     * @param {{ ok?: boolean, error?: string } | null | undefined} sent
+     * @returns {object}
+     */
+    function seminarOutcome(sent) {
+      if (!sent || sent.ok !== true) {
+        return Object.assign(fail(sent && sent.error ? sent.error : "seminarSendFailed"), { purpose: "seminar" });
+      }
+      return {
+        ok: true,
+        message: extMsg("seminarSendDone"),
+        url: "",
+        topic,
+        purpose: "seminar",
+      };
+    }
+    if (pick && pick.mediaKind === "question") {
+      const sent = await seminar.sendPickedQuestion(sessionId, pick);
+      return seminarOutcome(sent);
+    }
+    if (pick && pick.mediaKind === "video") {
+      const sent = await seminar.sendVideoCard(sessionId, pick);
+      return seminarOutcome(sent);
+    }
+    if (pick && pick.mediaKind === "document") {
+      const sent = await seminar.sendPickedDocument(sessionId, tabId, pick);
+      return seminarOutcome(sent);
+    }
+    let acquired;
+    try {
+      acquired = await acquireCaptureBlob(tabId, pick);
+    } catch (err) {
+      console.error("[MindGraph] seminar capture", err);
+      return Object.assign(fail("captureNoImage"), { purpose: "seminar" });
+    }
+    if (!acquired || !acquired.blob) {
+      return Object.assign(fail(acquired && acquired.error ? acquired.error : "captureNoImage"), {
+        purpose: "seminar",
+      });
+    }
+    const sent = await seminar.sendPickedImage(sessionId, acquired.blob, topic);
+    return seminarOutcome(sent);
   }
 
   /**
@@ -359,7 +430,8 @@
         sendResponse({ ok: false, error: "errNoTab" });
         return true;
       }
-      startPicker(tabId).then(sendResponse, (err) => {
+      const sessionId = typeof msg.sessionId === "string" ? msg.sessionId : "";
+      startPicker(tabId, sessionId).then(sendResponse, (err) => {
         console.error("[MindGraph] capture start", err);
         sendResponse({ ok: false, error: "captureFailed" });
       });
@@ -374,9 +446,14 @@
       return true;
     }
     global.MindGraphExtensionJobs.withTabJobLock(tabId, async () => {
+      const seminar = global.MindGraphSeminarSend;
+      const seminarId = seminar && typeof seminar.peekSeminarTarget === "function"
+        ? await seminar.peekSeminarTarget()
+        : "";
       await publishProgress({
         active: true,
-        stage: "selected",
+        stage: seminarId ? "seminar" : "selected",
+        purpose: seminarId ? "seminar" : "",
         outcome: "",
         message: "",
         url: "",
@@ -385,7 +462,7 @@
       });
       const windowId = sender.tab && sender.tab.windowId;
       await revealCapturePopup(windowId);
-      return importPickedElement(tabId, msg);
+      return deliverPickedElement(tabId, msg);
     }).then(
       async (result) => {
         const status = result && result.ok !== undefined ? result : fail("captureFailed");
@@ -399,6 +476,7 @@
           url: status.url || "",
           topic: status.topic || "",
           error: status.error || "",
+          purpose: status.purpose || "",
         };
         if (status.ok) {
           finished.stage = "done";

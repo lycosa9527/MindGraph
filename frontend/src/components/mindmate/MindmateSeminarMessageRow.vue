@@ -21,6 +21,7 @@ import MindmateSeminarInfoCard from '@/components/mindmate/MindmateSeminarInfoCa
 import MindmateSeminarMessageStamp from '@/components/mindmate/MindmateSeminarMessageStamp.vue'
 import MindmateSeminarQuestionList from '@/components/mindmate/MindmateSeminarQuestionList.vue'
 import MindmateSeminarSummaryCard from '@/components/mindmate/MindmateSeminarSummaryCard.vue'
+import MindmateSeminarVideoCard from '@/components/mindmate/MindmateSeminarVideoCard.vue'
 import { useLanguage, useNotifications } from '@/composables'
 import {
   confirmCanvasLibraryDiagramOpen,
@@ -60,6 +61,7 @@ import {
   type SeminarBriefEditPayload,
   parseSeminarBriefCard,
   parseSeminarSummaryCard,
+  parseSeminarVideoCard,
 } from '@/utils/mindmateSeminarCards'
 import {
   collabDiagramSaveFailureKey,
@@ -485,6 +487,8 @@ const messageStamp = computed(() => formatCollabMessageStamp(props.message.creat
 const briefCard = computed(() => parseSeminarBriefCard(props.message.content))
 
 const summaryCard = computed(() => parseSeminarSummaryCard(props.message.content))
+
+const videoCard = computed(() => parseSeminarVideoCard(props.message.content))
 
 const showDiagramBubbleActions = computed(
   () => isAssistant.value && !summaryCard.value && sharedCanvasId.value !== null
@@ -918,6 +922,10 @@ async function openInCanvas(): Promise<void> {
           :thumbnail-url="sharedCanvasImage"
           :opening="openingCanvas"
           @open="openInCanvas"
+        />
+        <MindmateSeminarVideoCard
+          v-else-if="videoCard"
+          :model="videoCard"
         />
         <!-- eslint-disable vue/no-v-html -- DOMPurify in renderRichMarkdownHtml pipeline -->
         <MindmateSeminarQuestionList

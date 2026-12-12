@@ -9,6 +9,7 @@ import pytest
 from models.domain.mindbot_config import OrganizationMindbotConfig
 from services.dify.output_language_inputs import (
     apply_output_language_inputs,
+    apply_turn_output_language,
     output_language_pair_for_user,
 )
 from services.mindbot.dify.runtime_client import mindbot_dify_chat_inputs
@@ -52,6 +53,38 @@ def test_overseas_simplified_becomes_traditional() -> None:
         allows_simplified_chinese=False,
     )
     assert output_language_pair_for_user(english) == ("en", "English")
+
+
+def test_explicit_turn_language_overrides_the_account() -> None:
+    """A registry code on the turn is the language MindMate writes in."""
+    inputs: dict[str, object] = {}
+    apply_turn_output_language(inputs, _user(ui_language="en", prompt_language="en"), "ja")
+    assert inputs == {"mg_output_language_name": "Japanese"}
+    clear_simplified_chinese_policy()
+
+
+def test_explicit_turn_language_overseas_simplified_becomes_traditional() -> None:
+    """An overseas account cannot ask this turn for Simplified Chinese."""
+    inputs: dict[str, object] = {}
+    apply_turn_output_language(inputs, _user(allows_simplified_chinese=False, ui_language="en"), "zh")
+    assert inputs == {"mg_output_language_name": "Traditional Chinese"}
+    clear_simplified_chinese_policy()
+
+
+def test_traditional_tag_on_a_turn_is_traditional_chinese() -> None:
+    """A zh-tw tag is the Traditional Chinese registry name."""
+    inputs: dict[str, object] = {}
+    apply_turn_output_language(inputs, _user(ui_language="en", prompt_language="en"), "zh-tw")
+    assert inputs == {"mg_output_language_name": "Traditional Chinese"}
+    clear_simplified_chinese_policy()
+
+
+def test_invalid_turn_language_keeps_the_account() -> None:
+    """An unknown code leaves the account language in place."""
+    inputs: dict[str, object] = {}
+    apply_turn_output_language(inputs, _user(ui_language="en", prompt_language="en"), "not-a-language")
+    assert inputs == {"mg_output_language_name": "English"}
+    clear_simplified_chinese_policy()
 
 
 def test_apply_overwrites_spoofed_keys_and_drops_them_without_a_user() -> None:

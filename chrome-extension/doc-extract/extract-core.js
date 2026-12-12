@@ -18,16 +18,27 @@
   /**
    * @param {chrome.runtime.Port | undefined} port
    * @param {string} stage
+   * @param {{ done?: number, total?: number }} [detail]
    */
-  function postExtractProgress(port, stage) {
+  function postExtractProgress(port, stage, detail) {
+    const patch = { active: true, stage, error: "", ok: false, done: null, total: null };
+    if (detail && typeof detail.done === "number" && typeof detail.total === "number") {
+      patch.done = detail.done;
+      patch.total = detail.total;
+    }
     if (stage && global.MindGraphPopupJob) {
-      global.MindGraphPopupJob.writeExtract({ active: true, stage, error: "", ok: false });
+      global.MindGraphPopupJob.writeExtract(patch);
     }
     if (!port) {
       return;
     }
+    const message = { type: "extractProgress", stage };
+    if (typeof patch.done === "number" && typeof patch.total === "number") {
+      message.done = patch.done;
+      message.total = patch.total;
+    }
     try {
-      port.postMessage({ type: "extractProgress", stage });
+      port.postMessage(message);
     } catch {
       /* popup closed */
     }
@@ -173,7 +184,7 @@
    */
   async function runDocumentExtract(tabId, options) {
     const progressPort = options && options.progressPort;
-    const postProgress = (stage) => postExtractProgress(progressPort, stage);
+    const postProgress = (stage, detail) => postExtractProgress(progressPort, stage, detail);
     let hostEntry = null;
 
     try {
@@ -186,6 +197,9 @@
       await runPrepOnTab(tabId, hostEntry, postProgress);
       const result = await runEngine(tabId, hostEntry, pageUrl, postProgress, options || {});
       postProgress("downloading");
+      if (result.alreadySaved) {
+        return buildExtractSuccessResult(result, hostEntry);
+      }
       const saveAs = Boolean(options && options.saveAs);
       if (result.multi && result.multi.length > 1) {
         for (const item of result.multi) {
@@ -244,6 +258,31 @@
     return typeof fallbackUrl === "string" ? fallbackUrl : "";
   }
 
+  const SMARTEDU_PREVIEW_TOKEN_MS = 1500;
+
+  /**
+   * Token discovery walks every open SmartEdu tab. Preview must not wait on that
+   * scan, or the download panel stays blank on a textbook reader.
+   * @param {Promise<string | null>} promise
+   * @param {number} ms
+   * @returns {Promise<string>}
+   */
+  function tokenWithin(promise, ms) {
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => resolve(""), ms);
+      promise.then(
+        (value) => {
+          clearTimeout(timer);
+          resolve(value || "");
+        },
+        () => {
+          clearTimeout(timer);
+          resolve("");
+        },
+      );
+    });
+  }
+
   /**
    * @param {string} pageUrl
    * @param {number} [tabId]
@@ -254,6 +293,22 @@
     const hostEntry = MindGraphDocExtract.matchHost(resolvedUrl);
     const out = { host: hostEntry, pageCount: null, smarteduTokenSet: false, pageUrl: resolvedUrl };
 
+    try {
+      await fillExtractPreview(out, hostEntry, resolvedUrl, tabId);
+    } catch {
+      /* host is already set; the panel can still render */
+    }
+    return out;
+  }
+
+  /**
+   * @param {object} out
+   * @param {object} hostEntry
+   * @param {string} resolvedUrl
+   * @param {number | undefined} tabId
+   * @returns {Promise<void>}
+   */
+  async function fillExtractPreview(out, hostEntry, resolvedUrl, tabId) {
     if (
       tabId &&
       (hostEntry.engine === "canvas-pdf" || hostEntry.engine === "html2canvas-pdf")
@@ -262,27 +317,26 @@
     }
 
     if (hostEntry.id === "smartedu") {
-      const token = await MindGraphExtensionStorage.getSmartEduTokenIfFresh();
-      out.smarteduTokenSet = Boolean(token);
+      const storedToken = await MindGraphExtensionStorage.getSmartEduTokenIfFresh();
       const parsed = MindGraphDocExtract.parseSmartEduUrl(resolvedUrl);
-      if (parsed) {
-        let activeToken = token || "";
-        if (!activeToken && tabId) {
-          activeToken = (await MindGraphDocExtract.resolveSmartEduToken(tabId, "")) || "";
-          out.smarteduTokenSet = Boolean(activeToken);
-        }
-        try {
-          const authHeaders = MindGraphDocExtract.buildSmartEduAuthHeaders(activeToken);
-          const meta = await MindGraphDocExtract.fetchSmartEduMetadata(
-            parsed.detailUrl,
-            authHeaders,
-            parsed.classHourId,
-          );
-          out.title = meta.title;
-          out.assets = meta.assets;
-        } catch {
-          /* token may be required */
-        }
+      const tokenWait = storedToken || !tabId
+        ? Promise.resolve(storedToken || "")
+        : tokenWithin(
+          MindGraphDocExtract.resolveSmartEduToken(tabId, ""),
+          SMARTEDU_PREVIEW_TOKEN_MS,
+        );
+      const metaWait = parsed
+        ? MindGraphDocExtract.fetchSmartEduMetadata(
+          parsed.detailUrl,
+          MindGraphDocExtract.buildSmartEduAuthHeaders(storedToken || ""),
+          parsed.classHourId,
+        ).catch(() => null)
+        : Promise.resolve(null);
+      const [activeToken, meta] = await Promise.all([tokenWait, metaWait]);
+      out.smarteduTokenSet = Boolean(activeToken);
+      if (meta) {
+        out.title = meta.title;
+        out.assets = meta.assets;
       }
     }
 
@@ -318,7 +372,6 @@
         out.assets = [asset];
       }
     }
-    return out;
   }
 
   MindGraphDocExtract.DOC_EXTRACT_PORT = DOC_EXTRACT_PORT;

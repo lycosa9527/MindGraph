@@ -40,6 +40,7 @@ def _request() -> AIAssistantRequest:
         dify_user=None,
         files=None,
         inputs=None,
+        language=None,
         auto_generate_name=True,
         workflow_id=None,
         trace_id=None,

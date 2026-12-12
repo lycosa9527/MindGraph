@@ -416,6 +416,7 @@ declare module 'vue' {
     MindmateSeminarSummaryDialog: typeof import('./components/mindmate/MindmateSeminarSummaryDialog.vue')['default']
     MindmateSeminarSummaryPreview: typeof import('./components/mindmate/MindmateSeminarSummaryPreview.vue')['default']
     MindmateSeminarTaskPane: typeof import('./components/mindmate/MindmateSeminarTaskPane.vue')['default']
+    MindmateSeminarVideoCard: typeof import('./components/mindmate/MindmateSeminarVideoCard.vue')['default']
     MindmateSoftIcon: typeof import('./components/mindmate/MindmateSoftIcon.vue')['default']
     MindmateWelcome: typeof import('./components/panels/mindmate/MindmateWelcome.vue')['default']
     MmToolbarLabel: typeof import('./components/canvas/MmToolbarLabel.vue')['default']

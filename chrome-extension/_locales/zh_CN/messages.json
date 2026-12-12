@@ -604,7 +604,7 @@
     "description": "PNG dimension placeholder"
   },
   "labelUiLanguage": {
-    "message": "语言（界面与导图）",
+    "message": "语言",
     "description": "扩展界面与生成导图所用语言"
   },
   "optionLangAuto": {
@@ -670,6 +670,58 @@
   "btnStartCapture": {
     "message": "开始捕捉",
     "description": "开始页面元素拾取"
+  },
+  "captureSeminarLabel": {
+    "message": "研讨",
+    "description": "捕捉页顶部的已加入研讨"
+  },
+  "btnSendToSeminar": {
+    "message": "发送到研讨",
+    "description": "把当前智慧教育平台课时发到所选研讨"
+  },
+  "seminarSendEmpty": {
+    "message": "还没有加入进行中的研讨",
+    "description": "下拉列表为空"
+  },
+  "seminarSendWorking": {
+    "message": "正在发送到研讨…",
+    "description": "发送进行中"
+  },
+  "seminarSendNeedAccount": {
+    "message": "先在设置里登录 MindGraph",
+    "description": "扩展还没有 MindGraph 账号"
+  },
+  "seminarSendNeedSeminar": {
+    "message": "先选择一个研讨",
+    "description": "未选择研讨"
+  },
+  "seminarSendNotLesson": {
+    "message": "打开一节智慧教育平台的课，再发送",
+    "description": "当前页不是课时详情"
+  },
+  "seminarSendNoMaterial": {
+    "message": "这一课没有可发送的课件或视频",
+    "description": "没有课件也没有视频"
+  },
+  "seminarSendNoMatch": {
+    "message": "没能对应到这个课件",
+    "description": "点了课件区域，但没能对应到文件"
+  },
+  "seminarSendNoQuestion": {
+    "message": "没能读到这道题",
+    "description": "点了练习题，但没能读出题干"
+  },
+  "seminarSendDone": {
+    "message": "已发送到研讨",
+    "description": "课件已上传，或视频链接已发出"
+  },
+  "seminarSendFailed": {
+    "message": "发送到研讨失败",
+    "description": "上传或发消息失败"
+  },
+  "seminarSendPickerHint": {
+    "message": "点击要发到研讨的内容。按 Esc 取消。",
+    "description": "研讨发送时页面上的拾取提示"
   },
   "capturePickerHint": {
     "message": "点击思维导图，或一张有文字的图。按 Esc 取消。",
@@ -842,5 +894,9 @@
   "generateIncludeVideo": {
     "message": "把这段视频转写进导图",
     "description": "导图页发现视频时出现。默认不勾选。勾选后下载音频、转写，再用转写生成导图。"
+  },
+  "languageFromAccountHint": {
+    "message": "本面板跟随 MindGraph 的界面语言。导图和 MindMate 使用你在 MindGraph 里设置的输出语言。",
+    "description": "账号语言覆盖本地选择后显示"
   }
 }

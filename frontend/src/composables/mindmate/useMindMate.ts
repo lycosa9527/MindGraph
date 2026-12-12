@@ -136,7 +136,7 @@ export function useMindMate(options: MindMateOptions = {}) {
   const authStore = useAuthStore()
   const mindMateStore = useMindMateStore()
   const queryClient = useQueryClient()
-  const { t } = useLanguage()
+  const { t, promptLanguage } = useLanguage()
 
   // =========================================================================
   // Vue Query
@@ -620,6 +620,10 @@ export function useMindMate(options: MindMateOptions = {}) {
         message: message || (filesToSend.length > 0 ? 'Please analyze this file.' : ''),
         user_id: userId.value,
         conversation_id: conversationId.value,
+      }
+      const outputLanguage = String(promptLanguage.value || '').trim()
+      if (outputLanguage) {
+        requestBody.language = outputLanguage
       }
       if (conversationId.value) {
         const route = mindMateStore.getConversationRoute(conversationId.value)

@@ -232,7 +232,8 @@
       if (record.active === true) {
         extractActive = true;
         deps.setDownloadProgressVisible(true);
-        deps.setDownloadExtractProgressStage(record.stage || "preparing");
+        const detail = typeof record.total === "number" ? { done: record.done, total: record.total } : undefined;
+        deps.setDownloadExtractProgressStage(record.stage || "preparing", detail);
         if (button) {
           button.disabled = true;
         }

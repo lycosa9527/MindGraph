@@ -12,11 +12,89 @@
   const SMARTEDU_HOST_SUFFIX = "smartedu.cn";
 
   /**
-   * Parse one ND_UC_AUTH localStorage / sessionStorage entry (nested JSON shape).
-   * @param {string | null | undefined} raw
-   * @returns {string | null}
+   * @param {object | null} obj
+   * @returns {{ accessToken: string, macKey: string, diff: number } | null}
    */
-  function parseSmartEduAuthStorageValue(raw) {
+  function sessionFromAuthObject(obj) {
+    if (!obj || typeof obj !== "object") {
+      return null;
+    }
+    const accessToken = typeof obj.access_token === "string" ? obj.access_token.trim() : "";
+    if (!accessToken) {
+      return null;
+    }
+    const macRaw = typeof obj.mac_key === "string" ? obj.mac_key : obj.macKey;
+    const macKey = typeof macRaw === "string" ? macRaw.trim() : "";
+    const diffNum = Number(obj.diff);
+    return {
+      accessToken,
+      macKey,
+      diff: Number.isFinite(diffNum) ? diffNum : 0,
+    };
+  }
+
+  /**
+   * Login copies are sometimes Base64(JSON) rather than raw JSON.
+   * @param {string} raw
+   * @returns {{ accessToken: string, macKey: string, diff: number } | null}
+   */
+  function sessionFromBase64(raw) {
+    const text = String(raw || "").trim();
+    if (!text || text.length < 16 || /[^A-Za-z0-9+/=_-]/.test(text)) {
+      return null;
+    }
+    const normalized = text.replace(/-/g, "+").replace(/_/g, "/");
+    const pad = normalized.length % 4 === 0 ? "" : "=".repeat(4 - (normalized.length % 4));
+    try {
+      const decoded = atob(normalized + pad);
+      const bytes = Uint8Array.from(decoded, (ch) => ch.charCodeAt(0));
+      return sessionFromAuthObject(JSON.parse(new TextDecoder().decode(bytes)));
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * @param {string} raw
+   * @returns {{ accessToken: string, macKey: string, diff: number } | null}
+   */
+  function sessionFromStoredString(raw) {
+    const text = String(raw || "").trim();
+    if (!text) {
+      return null;
+    }
+    try {
+      const parsed = sessionFromAuthObject(JSON.parse(text));
+      if (parsed && parsed.macKey) {
+        return parsed;
+      }
+      const encoded = sessionFromBase64(text);
+      return encoded || parsed;
+    } catch {
+      return sessionFromBase64(text);
+    }
+  }
+
+  /**
+   * The signing key lives on the `&ncet-xedu&token` entry. Other ND_UC_AUTH
+   * keys, such as the SDK cache, can carry an access token and no mac_key.
+   * @param {string | null | undefined} key
+   * @returns {boolean}
+   */
+  function isSmartEduAuthTokenKey(key) {
+    const text = String(key || "");
+    if (!/^ND_UC_AUTH-/i.test(text) || !/&token$/i.test(text)) {
+      return false;
+    }
+    return !/sdk_cache/i.test(text);
+  }
+
+  /**
+   * Parse one ND_UC_AUTH entry into the access token plus the signing key.
+   * @param {string | null | undefined} raw
+   * @returns {{ accessToken: string, macKey: string, diff: number } | null}
+   */
+  function parseSmartEduAuthRecord(raw) {
     if (!raw || typeof raw !== "string") {
       return null;
     }
@@ -27,36 +105,49 @@
     try {
       const outer = JSON.parse(trimmed);
       if (!outer || typeof outer !== "object") {
-        return null;
+        return sessionFromBase64(trimmed);
       }
-      if (typeof outer.access_token === "string" && outer.access_token.trim()) {
-        return outer.access_token.trim();
+      const direct = sessionFromAuthObject(outer);
+      if (direct && direct.macKey) {
+        return direct;
       }
       if (typeof outer.value === "string" && outer.value.trim()) {
-        try {
-          const inner = JSON.parse(outer.value);
-          if (inner && typeof inner.access_token === "string" && inner.access_token.trim()) {
-            return inner.access_token.trim();
-          }
-        } catch {
-          if (outer.value.trim()) {
-            return outer.value.trim();
-          }
+        const nested = sessionFromStoredString(outer.value);
+        if (nested) {
+          return nested;
         }
       }
+      if (outer.value && typeof outer.value === "object") {
+        const nested = sessionFromAuthObject(outer.value);
+        if (nested) {
+          return nested;
+        }
+      }
+      return direct;
     } catch {
-      return trimmed;
+      return sessionFromBase64(trimmed) || sessionFromAuthObject({ access_token: trimmed });
     }
-    return null;
+  }
+
+  /**
+   * Parse one ND_UC_AUTH localStorage / sessionStorage entry (nested JSON shape).
+   * @param {string | null | undefined} raw
+   * @returns {string | null}
+   */
+  function parseSmartEduAuthStorageValue(raw) {
+    const record = parseSmartEduAuthRecord(raw);
+    return record ? record.accessToken : null;
   }
 
   /**
    * Injected into lesson-platform tab — reads ND_UC_AUTH storage keys.
-   * @returns {{ accessToken: string | null, rawKey: string | null }}
+   * @returns {{ accessToken: string | null, macKey: string, diff: number, rawKey: string | null }}
    */
   function readSmartEduTokenFromPage() {
     let rawKey = null;
     let accessToken = null;
+    let macKey = "";
+    let diff = 0;
     const storages = [];
     if (typeof localStorage !== "undefined") {
       storages.push(localStorage);
@@ -71,21 +162,29 @@
           if (!key || !key.toUpperCase().includes("ND_UC_AUTH")) {
             continue;
           }
+          if (!isSmartEduAuthTokenKey(key)) {
+            continue;
+          }
           rawKey = key;
-          const token = parseSmartEduAuthStorageValue(storage.getItem(key));
-          if (token) {
-            accessToken = token;
+          const record = parseSmartEduAuthRecord(storage.getItem(key));
+          if (!record) {
+            continue;
+          }
+          accessToken = record.accessToken;
+          macKey = record.macKey;
+          diff = record.diff;
+          if (macKey) {
             break;
           }
         }
       } catch {
         /* storage blocked */
       }
-      if (accessToken) {
+      if (macKey) {
         break;
       }
     }
-    return { accessToken, rawKey };
+    return { accessToken, macKey, diff, rawKey };
   }
 
   /**
@@ -104,10 +203,12 @@
   async function readSmartEduTokenFromTabId(tabId) {
     await chrome.scripting.executeScript({
       target: { tabId },
+      world: "MAIN",
       files: [TOKEN_READ_PAGE],
     });
     const results = await chrome.scripting.executeScript({
       target: { tabId },
+      world: "MAIN",
       func: () => {
         if (globalThis.__MGSmartEduTokenRead) {
           return globalThis.__MGSmartEduTokenRead();
@@ -124,6 +225,7 @@
    * @returns {Promise<string | null>}
    */
   async function discoverSmartEduToken(preferredTabId) {
+    let fallbackToken = null;
     const tabIds = [];
     if (typeof preferredTabId === "number" && preferredTabId > 0) {
       tabIds.push(preferredTabId);
@@ -145,12 +247,39 @@
     for (const tabId of tabIds) {
       try {
         const result = await readSmartEduTokenFromTabId(tabId);
-        if (result && result.accessToken) {
+        if (result && result.macKey && result.accessToken) {
+          await persistSmartEduAuthSession(result);
           return result.accessToken;
+        }
+        if (result && result.accessToken && !fallbackToken) {
+          fallbackToken = result.accessToken;
         }
       } catch {
         /* restricted tab or injection blocked */
       }
+    }
+    return fallbackToken;
+  }
+
+  /**
+   * Read the signing key from an open lesson tab when storage only has the access token.
+   * @param {number | undefined} tabId
+   * @param {string | null | undefined} accessToken
+   * @returns {Promise<{ accessToken: string, macKey: string, diff: number } | null>}
+   */
+  async function ensureSmartEduSigningSession(tabId, accessToken) {
+    const storage = MindGraphExtensionStorage;
+    const wanted = (accessToken || "").trim();
+    if (storage && typeof storage.getSmartEduAuthSession === "function") {
+      const existing = await storage.getSmartEduAuthSession();
+      if (existing && existing.macKey && (!wanted || existing.accessToken === wanted)) {
+        return existing;
+      }
+    }
+    const preferred = typeof tabId === "number" ? tabId : undefined;
+    await discoverSmartEduToken(preferred);
+    if (storage && typeof storage.getSmartEduAuthSession === "function") {
+      return storage.getSmartEduAuthSession();
     }
     return null;
   }
@@ -183,6 +312,33 @@
   }
 
   /**
+   * @param {{ accessToken?: string, macKey?: string, diff?: number }} session
+   * @returns {Promise<void>}
+   */
+  async function persistSmartEduAuthSession(session) {
+    const parse = MindGraphExtensionSecurity && typeof MindGraphExtensionSecurity.parseSmartEduToken === "function"
+      ? MindGraphExtensionSecurity.parseSmartEduToken
+      : (value) => (typeof value === "string" && value.trim() ? value.trim() : null);
+    const accessToken = parse(session && session.accessToken);
+    const macKey = parse(session && session.macKey);
+    if (!accessToken || !macKey) {
+      return;
+    }
+    const diffNum = Number(session && session.diff);
+    const diff = Number.isFinite(diffNum) ? diffNum : 0;
+    if (MindGraphExtensionStorage && typeof MindGraphExtensionStorage.persistSmartEduAuthSession === "function") {
+      await MindGraphExtensionStorage.persistSmartEduAuthSession({ accessToken, macKey, diff });
+      return;
+    }
+    await chrome.storage.local.set({
+      smarteduAccessToken: accessToken,
+      smarteduMacKey: macKey,
+      smarteduAuthDiff: diff,
+      smarteduAccessTokenSyncedAt: Date.now(),
+    });
+  }
+
+  /**
    * @returns {Promise<void>}
    */
   async function clearSmartEduToken() {
@@ -190,7 +346,12 @@
       await MindGraphExtensionStorage.clearSmartEduToken();
       return;
     }
-    await chrome.storage.local.remove(["smarteduAccessToken", "smarteduAccessTokenSyncedAt"]);
+    await chrome.storage.local.remove([
+      "smarteduAccessToken",
+      "smarteduAccessTokenSyncedAt",
+      "smarteduMacKey",
+      "smarteduAuthDiff",
+    ]);
   }
 
   /**
@@ -222,7 +383,11 @@
     return `${url}${sep}accessToken=${encodeURIComponent(token)}`;
   }
 
+  MindGraphDocExtract.isSmartEduAuthTokenKey = isSmartEduAuthTokenKey;
+  MindGraphDocExtract.parseSmartEduAuthRecord = parseSmartEduAuthRecord;
   MindGraphDocExtract.parseSmartEduAuthStorageValue = parseSmartEduAuthStorageValue;
+  MindGraphDocExtract.ensureSmartEduSigningSession = ensureSmartEduSigningSession;
+  MindGraphDocExtract.persistSmartEduAuthSession = persistSmartEduAuthSession;
   MindGraphDocExtract.readSmartEduTokenFromPage = readSmartEduTokenFromPage;
   MindGraphDocExtract.readSmartEduTokenFromTabId = readSmartEduTokenFromTabId;
   MindGraphDocExtract.discoverSmartEduToken = discoverSmartEduToken;

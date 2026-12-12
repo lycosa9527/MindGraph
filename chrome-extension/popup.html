@@ -115,7 +115,12 @@
       </header>
       <div class="actions">
         <button type="button" id="btn-start-capture" class="btn btn-primary" data-i18n="btnStartCapture"></button>
+        <button type="button" id="btn-send-seminar" class="btn btn-secondary" data-i18n="btnSendToSeminar"></button>
       </div>
+      <label class="field capture-seminar" for="capture-seminar">
+        <span class="field-label" data-i18n="captureSeminarLabel"></span>
+        <select id="capture-seminar" class="field-select"></select>
+      </label>
       <div id="capture-video" class="capture-video" hidden>
         <p class="capture-video-flag" data-i18n="videoLessonDetected"></p>
         <p id="capture-video-title" class="capture-video-title"></p>
@@ -289,6 +294,7 @@
         <label class="field">
           <span class="field-label" data-i18n="labelUiLanguage"></span>
           <select id="field-ui-language" class="field-select"></select>
+          <p id="field-ui-language-hint" class="field-hint" hidden data-i18n="languageFromAccountHint"></p>
         </label>
         <p class="eyebrow field-section-label" data-i18n="settingsAdvanced"></p>
         <div class="field-dimensions">
@@ -331,6 +337,7 @@
     </div>
     <script src="extension-locales.js"></script>
     <script src="shared-mindgraph.js"></script>
+    <script src="account-language.js"></script>
     <script src="page-diagram-link.js"></script>
     <script src="extension-storage.js"></script>
     <script src="mindmate-sse.js"></script>
@@ -341,6 +348,7 @@
     <script src="mindmate-capture-progress.js"></script>
     <script src="mindmate-session.js"></script>
     <script src="mindmate-panel.js"></script>
+    <script src="capture/seminar-send-panel.js"></script>
     <script src="capture/capture-geometry.js"></script>
     <script src="capture/video-download-status.js"></script>
     <script src="capture-panel.js"></script>

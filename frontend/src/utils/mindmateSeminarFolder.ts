@@ -21,8 +21,10 @@ import {
 import {
   parseSeminarBriefCard,
   parseSeminarSummaryCard,
+  parseSeminarVideoCard,
   seminarBriefPlainText,
   seminarSummaryPlainText,
+  seminarVideoPlainText,
 } from '@/utils/mindmateSeminarCards'
 
 export const SEMINAR_BACKGROUND_FILE_ACCEPT =
@@ -141,6 +143,10 @@ export function seminarBubblePlainText(content: string): string {
   const brief = parseSeminarBriefCard(raw)
   if (brief) {
     return seminarBriefPlainText(brief)
+  }
+  const video = parseSeminarVideoCard(raw)
+  if (video) {
+    return seminarVideoPlainText(video)
   }
   const split = splitSeminarMessageFiles(raw)
   const text = split.text

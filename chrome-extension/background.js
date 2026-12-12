@@ -9,6 +9,7 @@
 
 importScripts("extension-locales.js");
 importScripts("shared-mindgraph.js");
+importScripts("account-language.js");
 importScripts("extension-storage.js");
 importScripts("page-diagram-link.js");
 importScripts("extension-security.js");
@@ -43,10 +44,13 @@ importScripts("vendor/jszip.min.js");
 importScripts("doc-extract/smartedu/models.js");
 importScripts("doc-extract/smartedu/url-parser.js");
 importScripts("doc-extract/smartedu/token.js");
+importScripts("doc-extract/smartedu/nd-auth.js");
 importScripts("doc-extract/smartedu/metadata.js");
 importScripts("vendor/mux.js");
 importScripts("doc-extract/smartedu/hls-mp4.js");
+importScripts("doc-extract/smartedu/page-zip.js");
 importScripts("doc-extract/smartedu/downloader.js");
+importScripts("capture/seminar-send.js");
 importScripts("doc-extract/hosts.js");
 importScripts("doc-extract/hosts/wenku.js");
 importScripts("doc-extract/wenku/preview-notice.js");
@@ -245,6 +249,14 @@ const PROMPT_OUTPUT_LANGUAGE_CODES = Object.freeze([
  * @returns {Promise<string>}
  */
 async function getResolvedLanguageForCapture() {
+  try {
+    const account = await MindGraphAccountLanguage.refresh();
+    if (account && account.promptLanguage) {
+      return account.promptLanguage;
+    }
+  } catch (err) {
+    console.error("[MindGraph] account language", err);
+  }
   const { uiLanguage } = await chrome.storage.local.get("uiLanguage");
   return MindGraphShared.resolvePromptLanguageFromUiMode(
     uiLanguage,
@@ -395,6 +407,9 @@ chrome.storage.onChanged.addListener((changes, area) => {
  * PNG generation runs in this worker for toolbar, context menu, and keyboard
  * (popup connects with a port for progress; closing the popup does not cancel).
  */
+/** @type {Promise<unknown>} */
+let accountLanguageChain = Promise.resolve();
+
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!MindGraphExtensionSecurity.isExtensionSender(sender)) {
     return false;
@@ -402,6 +417,33 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg && msg.type === "POPUP_JOB_SNAPSHOT") {
     sendResponse(globalThis.MindGraphPopupJob ? globalThis.MindGraphPopupJob.snapshot() : { ok: true, generate: null, extract: null });
     return false;
+  }
+  if (msg && msg.type === "ACCOUNT_LANGUAGE") {
+    const pageUrl = (sender && sender.url) || (sender && sender.tab && sender.tab.url) || "";
+    if (!MindGraphAccountLanguage.isMindGraphHost(pageUrl)) {
+      sendResponse({ ok: false });
+      return false;
+    }
+    accountLanguageChain = accountLanguageChain.then(() =>
+      MindGraphAccountLanguage.remember(
+        {
+          ui_language: msg.ui_language,
+          prompt_language: msg.prompt_language,
+          match_prompt_to_ui: msg.match_prompt_to_ui,
+          allows_simplified_chinese: msg.allows_simplified_chinese,
+        },
+        chrome.i18n.getUILanguage(),
+        { source: "page" },
+      ),
+    ).then(
+      () => {
+        sendResponse({ ok: true });
+      },
+      () => {
+        sendResponse({ ok: false });
+      },
+    );
+    return true;
   }
   if (msg && msg.type === "PING") {
     setTimeout(() => {
@@ -415,7 +457,13 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
   if (msg && msg.type === "PREVIEW_EXTRACT" && typeof msg.tabId === "number") {
     const pageUrl = typeof msg.pageUrl === "string" ? msg.pageUrl : "";
-    MindGraphDocExtract.previewExtractTarget(pageUrl, msg.tabId).then(sendResponse);
+    MindGraphDocExtract.previewExtractTarget(pageUrl, msg.tabId).then(sendResponse).catch(() => {
+      try {
+        sendResponse({ host: { id: "generic" }, pageUrl });
+      } catch {
+        /* sendResponse may throw if the channel already closed */
+      }
+    });
     return true;
   }
   if (msg && msg.type === "SAVE_SMARTEDU_TOKEN") {
@@ -424,7 +472,16 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       sendResponse({ ok: false, error: extMsg("errFailed") });
       return true;
     }
-    MindGraphDocExtract.persistSmartEduToken(token).then(() => {
+    const macKey = MindGraphExtensionSecurity.parseSmartEduToken(msg.macKey);
+    const diffNum = Number(msg.diff);
+    const persist = macKey && typeof MindGraphDocExtract.persistSmartEduAuthSession === "function"
+      ? MindGraphDocExtract.persistSmartEduAuthSession({
+        accessToken: token,
+        macKey,
+        diff: Number.isFinite(diffNum) ? diffNum : 0,
+      })
+      : MindGraphDocExtract.persistSmartEduToken(token);
+    persist.then(() => {
       sendResponse({ ok: true });
     });
     return true;
@@ -465,6 +522,9 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       }
       sendResponse(result);
     });
+    return true;
+  }
+  if (MindGraphSeminarSend.handleRuntimeMessage(msg, sender, sendResponse)) {
     return true;
   }
   if (MindGraphCapture.handleRuntimeMessage(msg, sender, sendResponse)) {

@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.267] - 2026-12-12
+
+> **The browser extension can send a SmartEdu pick into a seminar, and a textbook download is one zip of the page images.**
+
+### Added
+
+- **浏览器扩展 0.4.37** — On the Capture tab, joined seminars sit under the buttons. Send to seminar uses the same picker as capture. A video player posts a card with the title, link, and thumbnail. A SmartEdu document viewer uploads that one file. A knowledge-exercise question is sent as the question text. On the Download tab, a SmartEdu textbook saves as one zip of the public page images, and the popup counts each page, such as 40/166.
+- **Extension language** — An open MindGraph page tells the extension the account interface language and the prompt language, so the popup follows that account.
+- **MindMate language** — A chat turn can name its output language. A turn that omits it still uses the account language. An overseas account still cannot receive Simplified Chinese.
+
+### Tests
+
+- [`chrome-extension/test/seminar-send.spec.js`](chrome-extension/test/seminar-send.spec.js), [`chrome-extension/test/doc-extract.spec.js`](chrome-extension/test/doc-extract.spec.js), [`chrome-extension/test/account-language.spec.js`](chrome-extension/test/account-language.spec.js), [`frontend/tests/mindmateSeminarHome.spec.ts`](frontend/tests/mindmateSeminarHome.spec.ts), and [`tests/test_mindmate_output_language.py`](tests/test_mindmate_output_language.py) cover seminar send, the textbook zip, account language, the video card, and a per-turn output language.
+
 ## [5.180.266] - 2026-12-12
 
 > **A teacher can put submitted diagrams on the classroom screen from the assignment wall.**

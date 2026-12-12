@@ -32,12 +32,15 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     }
     return true;
   }
-  if (msg.type === "MINDGRAPH_OPFS_BLOB_URL" && typeof msg.name === "string" && /^mg-video-\d+-\d+$/.test(msg.name)) {
+  if (msg.type === "MINDGRAPH_OPFS_BLOB_URL" && typeof msg.name === "string" && /^(?:mg-video-\d+-\d+|mg-book-\d+)$/.test(msg.name)) {
     void (async () => {
       try {
         const root = await navigator.storage.getDirectory();
         const handle = await root.getFileHandle(msg.name);
-        const file = await handle.getFile();
+        const stored = await handle.getFile();
+        const file = msg.name.startsWith("mg-book-")
+          ? new File([stored], "textbook.zip", { type: "application/zip" })
+          : stored;
         const href = URL.createObjectURL(file);
         const held = globalThis.__mgVideoFolderFiles || new Map();
         held.set(href, file);
