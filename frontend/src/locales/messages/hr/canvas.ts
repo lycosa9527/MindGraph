@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': 'sveukupno',
   'canvas.toolbar.importHanddrawnFieldEvent': 'događaj',
   'canvas.toolbar.importHanddrawnFieldItems': 'čvor',
-  'canvas.toolbar.importHanddrawnFieldContext': 'Lenovo',
+  'canvas.toolbar.importHanddrawnFieldContext': 'Kontekst',
   'canvas.toolbar.importHanddrawnFieldAttributes': 'imovine',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'koncept',
   'canvas.toolbar.importHanddrawnFieldRight': 'Prava tema',

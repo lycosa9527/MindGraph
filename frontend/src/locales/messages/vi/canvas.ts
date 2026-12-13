@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': 'tổng thể',
   'canvas.toolbar.importHanddrawnFieldEvent': 'sự kiện',
   'canvas.toolbar.importHanddrawnFieldItems': 'nút',
-  'canvas.toolbar.importHanddrawnFieldContext': 'Lenovo',
+  'canvas.toolbar.importHanddrawnFieldContext': 'Bối cảnh',
   'canvas.toolbar.importHanddrawnFieldAttributes': 'tài sản',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'ý tưởng',
   'canvas.toolbar.importHanddrawnFieldRight': 'Đúng chủ đề',

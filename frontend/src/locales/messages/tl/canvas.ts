@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': 'sa pangkalahatan',
   'canvas.toolbar.importHanddrawnFieldEvent': 'kaganapan',
   'canvas.toolbar.importHanddrawnFieldItems': 'node',
-  'canvas.toolbar.importHanddrawnFieldContext': 'Lenovo',
+  'canvas.toolbar.importHanddrawnFieldContext': 'Konteksto',
   'canvas.toolbar.importHanddrawnFieldAttributes': 'ari-arian',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'konsepto',
   'canvas.toolbar.importHanddrawnFieldRight': 'Tamang paksa',

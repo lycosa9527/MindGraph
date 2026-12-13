@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': 'कुल मिलाकर',
   'canvas.toolbar.importHanddrawnFieldEvent': 'आयोजन',
   'canvas.toolbar.importHanddrawnFieldItems': 'नोड',
-  'canvas.toolbar.importHanddrawnFieldContext': 'Lenovo',
+  'canvas.toolbar.importHanddrawnFieldContext': 'प्रसंग',
   'canvas.toolbar.importHanddrawnFieldAttributes': 'संपत्ति',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'अवधारणा',
   'canvas.toolbar.importHanddrawnFieldRight': 'सही विषय',

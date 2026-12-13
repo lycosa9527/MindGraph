@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': 'umumiy',
   'canvas.toolbar.importHanddrawnFieldEvent': 'voqea',
   'canvas.toolbar.importHanddrawnFieldItems': 'tugun',
-  'canvas.toolbar.importHanddrawnFieldContext': 'Lenovo',
+  'canvas.toolbar.importHanddrawnFieldContext': 'Kontekst',
   'canvas.toolbar.importHanddrawnFieldAttributes': 'mulk',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'tushuncha',
   'canvas.toolbar.importHanddrawnFieldRight': 'To\'g\'ri mavzu',

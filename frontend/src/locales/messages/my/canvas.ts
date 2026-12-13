@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': 'ခြုံငုံ',
   'canvas.toolbar.importHanddrawnFieldEvent': 'အဖြစ်အပျက်',
   'canvas.toolbar.importHanddrawnFieldItems': 'node',
-  'canvas.toolbar.importHanddrawnFieldContext': 'Lenovo',
+  'canvas.toolbar.importHanddrawnFieldContext': 'စကားစပ်',
   'canvas.toolbar.importHanddrawnFieldAttributes': 'ပစ္စည်းဥစ္စာ',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'အယူအဆ',
   'canvas.toolbar.importHanddrawnFieldRight': 'ခေါင်းစဉ်မှန်',

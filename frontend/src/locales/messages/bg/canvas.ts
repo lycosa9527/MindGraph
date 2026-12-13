@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': 'като цяло',
   'canvas.toolbar.importHanddrawnFieldEvent': 'събитие',
   'canvas.toolbar.importHanddrawnFieldItems': 'възел',
-  'canvas.toolbar.importHanddrawnFieldContext': 'Lenovo',
+  'canvas.toolbar.importHanddrawnFieldContext': 'Контекст',
   'canvas.toolbar.importHanddrawnFieldAttributes': 'собственост',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'концепция',
   'canvas.toolbar.importHanddrawnFieldRight': 'Правилна тема',

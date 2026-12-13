@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': 'yleisesti',
   'canvas.toolbar.importHanddrawnFieldEvent': 'tapahtuma',
   'canvas.toolbar.importHanddrawnFieldItems': 'solmu',
-  'canvas.toolbar.importHanddrawnFieldContext': 'Lenovo',
+  'canvas.toolbar.importHanddrawnFieldContext': 'Konteksti',
   'canvas.toolbar.importHanddrawnFieldAttributes': 'omaisuutta',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'käsite',
   'canvas.toolbar.importHanddrawnFieldRight': 'Oikea aihe',

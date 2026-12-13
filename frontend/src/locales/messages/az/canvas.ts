@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': 'ümumi',
   'canvas.toolbar.importHanddrawnFieldEvent': 'hadisə',
   'canvas.toolbar.importHanddrawnFieldItems': 'düyün',
-  'canvas.toolbar.importHanddrawnFieldContext': 'Lenovo',
+  'canvas.toolbar.importHanddrawnFieldContext': 'Kontekst',
   'canvas.toolbar.importHanddrawnFieldAttributes': 'əmlak',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'anlayış',
   'canvas.toolbar.importHanddrawnFieldRight': 'Düzgün mövzu',

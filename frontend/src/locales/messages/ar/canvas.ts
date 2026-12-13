@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': 'إجمالي',
   'canvas.toolbar.importHanddrawnFieldEvent': 'حدث',
   'canvas.toolbar.importHanddrawnFieldItems': 'العقدة',
-  'canvas.toolbar.importHanddrawnFieldContext': 'لينوفو',
+  'canvas.toolbar.importHanddrawnFieldContext': 'سياق',
   'canvas.toolbar.importHanddrawnFieldAttributes': 'ملكية',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'مفهوم',
   'canvas.toolbar.importHanddrawnFieldRight': 'الموضوع الصحيح',

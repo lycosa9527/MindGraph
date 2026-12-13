@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': 'en general',
   'canvas.toolbar.importHanddrawnFieldEvent': 'evento',
   'canvas.toolbar.importHanddrawnFieldItems': 'nodo',
-  'canvas.toolbar.importHanddrawnFieldContext': 'lenovo',
+  'canvas.toolbar.importHanddrawnFieldContext': 'Contexto',
   'canvas.toolbar.importHanddrawnFieldAttributes': 'propiedad',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'concepto',
   'canvas.toolbar.importHanddrawnFieldRight': 'Tema correcto',

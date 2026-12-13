@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': 'samlet set',
   'canvas.toolbar.importHanddrawnFieldEvent': 'tilfælde',
   'canvas.toolbar.importHanddrawnFieldItems': 'node',
-  'canvas.toolbar.importHanddrawnFieldContext': 'Lenovo',
+  'canvas.toolbar.importHanddrawnFieldContext': 'Sammenhæng',
   'canvas.toolbar.importHanddrawnFieldAttributes': 'ejendom',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'begreb',
   'canvas.toolbar.importHanddrawnFieldRight': 'Det rigtige emne',

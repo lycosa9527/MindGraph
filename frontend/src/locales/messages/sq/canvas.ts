@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': 'në përgjithësi',
   'canvas.toolbar.importHanddrawnFieldEvent': 'ngjarje',
   'canvas.toolbar.importHanddrawnFieldItems': 'nyje',
-  'canvas.toolbar.importHanddrawnFieldContext': 'Lenovo',
+  'canvas.toolbar.importHanddrawnFieldContext': 'Konteksti',
   'canvas.toolbar.importHanddrawnFieldAttributes': 'prone',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'koncept',
   'canvas.toolbar.importHanddrawnFieldRight': 'Tema e duhur',

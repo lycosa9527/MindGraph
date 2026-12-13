@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': 'به طور کلی',
   'canvas.toolbar.importHanddrawnFieldEvent': 'رویداد',
   'canvas.toolbar.importHanddrawnFieldItems': 'گره',
-  'canvas.toolbar.importHanddrawnFieldContext': 'لنوو',
+  'canvas.toolbar.importHanddrawnFieldContext': 'زمینه',
   'canvas.toolbar.importHanddrawnFieldAttributes': 'دارایی',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'مفهوم',
   'canvas.toolbar.importHanddrawnFieldRight': 'موضوع درست',

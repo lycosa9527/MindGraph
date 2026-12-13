@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': 'celkově',
   'canvas.toolbar.importHanddrawnFieldEvent': 'událost',
   'canvas.toolbar.importHanddrawnFieldItems': 'uzel',
-  'canvas.toolbar.importHanddrawnFieldContext': 'Lenovo',
+  'canvas.toolbar.importHanddrawnFieldContext': 'Kontext',
   'canvas.toolbar.importHanddrawnFieldAttributes': 'vlastnictví',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'pojem',
   'canvas.toolbar.importHanddrawnFieldRight': 'Správné téma',

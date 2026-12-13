@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': '全体',
   'canvas.toolbar.importHanddrawnFieldEvent': 'イベント',
   'canvas.toolbar.importHanddrawnFieldItems': 'ノード',
-  'canvas.toolbar.importHanddrawnFieldContext': 'レノボ',
+  'canvas.toolbar.importHanddrawnFieldContext': 'コンテクスト',
   'canvas.toolbar.importHanddrawnFieldAttributes': '財産',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'コンセプト',
   'canvas.toolbar.importHanddrawnFieldRight': '正しい話題',

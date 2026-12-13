@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': 'átfogó',
   'canvas.toolbar.importHanddrawnFieldEvent': 'esemény',
   'canvas.toolbar.importHanddrawnFieldItems': 'csomópont',
-  'canvas.toolbar.importHanddrawnFieldContext': 'Lenovo',
+  'canvas.toolbar.importHanddrawnFieldContext': 'Kontextus',
   'canvas.toolbar.importHanddrawnFieldAttributes': 'ingatlan',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'koncepció',
   'canvas.toolbar.importHanddrawnFieldRight': 'Helyes téma',

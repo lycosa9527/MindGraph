@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': 'ολικός',
   'canvas.toolbar.importHanddrawnFieldEvent': 'συμβάν',
   'canvas.toolbar.importHanddrawnFieldItems': 'κόμβος',
-  'canvas.toolbar.importHanddrawnFieldContext': 'Lenovo',
+  'canvas.toolbar.importHanddrawnFieldContext': 'Συμφραζόμενα',
   'canvas.toolbar.importHanddrawnFieldAttributes': 'ιδιοκτησία',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'έννοια',
   'canvas.toolbar.importHanddrawnFieldRight': 'Σωστό θέμα',

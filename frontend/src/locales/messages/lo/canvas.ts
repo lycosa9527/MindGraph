@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': 'ໂດຍລວມ',
   'canvas.toolbar.importHanddrawnFieldEvent': 'ເຫດການ',
   'canvas.toolbar.importHanddrawnFieldItems': 'node',
-  'canvas.toolbar.importHanddrawnFieldContext': 'Lenovo',
+  'canvas.toolbar.importHanddrawnFieldContext': 'ບໍລິບົດ',
   'canvas.toolbar.importHanddrawnFieldAttributes': 'ຊັບສິນ',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'ແນວຄວາມຄິດ',
   'canvas.toolbar.importHanddrawnFieldRight': 'ຫົວຂໍ້ທີ່ຖືກຕ້ອງ',

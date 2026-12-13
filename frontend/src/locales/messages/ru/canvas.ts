@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': 'общий',
   'canvas.toolbar.importHanddrawnFieldEvent': 'событие',
   'canvas.toolbar.importHanddrawnFieldItems': 'узел',
-  'canvas.toolbar.importHanddrawnFieldContext': 'Леново',
+  'canvas.toolbar.importHanddrawnFieldContext': 'Контекст',
   'canvas.toolbar.importHanddrawnFieldAttributes': 'свойство',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'концепция',
   'canvas.toolbar.importHanddrawnFieldRight': 'Правильная тема',

@@ -1304,7 +1304,7 @@ export default {
   'diagram.defaults.causeN': 'وجہ{n}',
   'diagram.defaults.centralTopic': 'مرکزی تھیم',
   'diagram.defaults.childNM': 'سبکی{n}.{m}',
-  'diagram.defaults.contextN': 'Lenovo{n}',
+  'diagram.defaults.contextN': 'سیاق و سباق {n}',
   'diagram.defaults.effectN': 'نتیجہ{n}',
   'diagram.defaults.itemNM': 'پروجیکٹ{n}.{m}',
   'diagram.defaults.mainEvent': 'واقعہ',

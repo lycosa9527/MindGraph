@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': 'keseluruhan',
   'canvas.toolbar.importHanddrawnFieldEvent': 'peristiwa',
   'canvas.toolbar.importHanddrawnFieldItems': 'simpul',
-  'canvas.toolbar.importHanddrawnFieldContext': 'Lenovo',
+  'canvas.toolbar.importHanddrawnFieldContext': 'Konteks',
   'canvas.toolbar.importHanddrawnFieldAttributes': 'milik',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'konsep',
   'canvas.toolbar.importHanddrawnFieldRight': 'Topik yang tepat',

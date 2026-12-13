@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': 'total',
   'canvas.toolbar.importHanddrawnFieldEvent': 'händelse',
   'canvas.toolbar.importHanddrawnFieldItems': 'nod',
-  'canvas.toolbar.importHanddrawnFieldContext': 'Lenovo',
+  'canvas.toolbar.importHanddrawnFieldContext': 'Sammanhang',
   'canvas.toolbar.importHanddrawnFieldAttributes': 'egendom',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'begrepp',
   'canvas.toolbar.importHanddrawnFieldRight': 'Rätt ämne',

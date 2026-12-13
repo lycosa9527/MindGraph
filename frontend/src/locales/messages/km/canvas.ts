@@ -201,7 +201,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldWhole': 'រួម',
   'canvas.toolbar.importHanddrawnFieldEvent': 'ព្រឹត្តិការណ៍',
   'canvas.toolbar.importHanddrawnFieldItems': 'ថ្នាំង',
-  'canvas.toolbar.importHanddrawnFieldContext': 'ក្រុមហ៊ុន Lenovo',
+  'canvas.toolbar.importHanddrawnFieldContext': 'បរិបទ',
   'canvas.toolbar.importHanddrawnFieldAttributes': 'ទ្រព្យសម្បត្តិ',
   'canvas.toolbar.importHanddrawnFieldConcepts': 'គំនិត',
   'canvas.toolbar.importHanddrawnFieldRight': 'ប្រធានបទត្រឹមត្រូវ។',

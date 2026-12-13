@@ -1304,7 +1304,7 @@ export default {
   'diagram.defaults.causeN': 'কারণ{n}',
   'diagram.defaults.centralTopic': 'কেন্দ্রীয় থিম',
   'diagram.defaults.childNM': 'সাবকি{n}.{m}',
-  'diagram.defaults.contextN': 'Lenovo{n}',
+  'diagram.defaults.contextN': 'প্রসঙ্গ {n}',
   'diagram.defaults.effectN': 'ফলাফল{n}',
   'diagram.defaults.itemNM': 'প্রকল্প{n}.{m}',
   'diagram.defaults.mainEvent': 'ঘটনা',
