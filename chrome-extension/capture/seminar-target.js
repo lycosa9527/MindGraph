@@ -313,25 +313,61 @@
   }
 
   /**
+   * @param {Element | null | undefined} node
+   * @returns {string}
+   */
+  function compactText(node) {
+    return node && node.textContent ? node.textContent.replace(/\s+/g, "") : "";
+  }
+
+  /**
+   * The highlighted resource row, even when the active node wraps a short title.
    * @returns {string}
    */
   function selectedResourceLabel() {
-    const nodes = document.querySelectorAll("button, a, li, [role='tab']");
-    const limit = Math.min(nodes.length, 400);
+    if (!document.querySelectorAll) {
+      return "";
+    }
+    const nodes = document.querySelectorAll("button, a, li, div, span, [role='tab']");
+    const limit = Math.min(nodes.length, 800);
+    let found = "";
     for (let index = 0; index < limit; index += 1) {
       const node = nodes[index];
-      const text = node.textContent ? node.textContent.replace(/\s+/g, "") : "";
-      if (!text || text.length > 12) {
+      const className = typeof node.className === "string" ? node.className : "";
+      const marked = /(?:^|[\s_-])(active|selected|current|checked)(?:$|[\s_-])/i.test(
+        ` ${className} ${node.id || ""} `,
+      );
+      const active = marked
+        || node.getAttribute("aria-selected") === "true"
+        || node.getAttribute("aria-current") === "true";
+      if (!active || pageWide(node)) {
         continue;
       }
-      const className = typeof node.className === "string" ? node.className : "";
-      const active = /(?:^|[\s_-])(active|selected|current)(?:$|[\s_-])/i.test(` ${className} ${node.id || ""} `)
-        || node.getAttribute("aria-selected") === "true";
-      if (active) {
-        return text;
+      const own = compactText(node);
+      if (own.length <= 12 && labelResourceKey(own)) {
+        found = own;
+        continue;
+      }
+      if (!node.querySelectorAll) {
+        continue;
+      }
+      const bits = node.querySelectorAll("span, a, div, li");
+      const seen = [];
+      const bitLimit = Math.min(bits.length, 24);
+      for (let bit = 0; bit < bitLimit; bit += 1) {
+        const text = compactText(bits[bit]);
+        if (text.length > 12 || !labelResourceKey(text) || bits[bit].children.length) {
+          continue;
+        }
+        if (seen.indexOf(text) < 0) {
+          seen.push(text);
+        }
+      }
+      if (seen.length === 1) {
+        found = seen[0];
       }
     }
-    return "";
+    return found;
   }
 
   /**
@@ -346,6 +382,7 @@
     const urls = [];
     const labels = [];
     const shellUrls = [];
+    pushUrl(urls, httpUrl(location.href));
     let coversVideo = false;
     let player = false;
     let poster = "";
@@ -357,9 +394,17 @@
       if (depth === 0) {
         pushUrl(urls, backgroundUrl(node));
       }
-      const text = node.textContent ? node.textContent.replace(/\s+/g, "") : "";
-      if (text && text.length <= 12 && labels.length < 6) {
+      const text = compactText(node);
+      if (text && text.length <= 12 && labels.length < 6 && labels.indexOf(text) < 0) {
         labels.push(text);
+      }
+      let sibling = node.previousElementSibling;
+      for (let step = 0; step < 4 && sibling && labels.length < 6; step += 1) {
+        const heading = compactText(sibling);
+        if (heading && heading.length <= 12 && labels.indexOf(heading) < 0) {
+          labels.push(heading);
+        }
+        sibling = sibling.previousElementSibling;
       }
       if (node.tagName === "VIDEO") {
         coversVideo = true;

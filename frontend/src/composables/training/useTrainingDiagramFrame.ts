@@ -27,6 +27,22 @@ import { trainingStepKey } from './builderDiagramBridge'
 import { diagramFrameDragging, diagramFrameHold, diagramFrameReady } from './diagramFramePlacement'
 
 const FIT_ANIMATION_MS = 320
+const FRAME_SYNC_MS = 32
+
+/**
+ * How long to wait before the frame hugs ink.
+ * Null keeps a fit animation's wait: zoom ticks during that fit must not hug early.
+ * `frame` hugs on the next frame, for a wheel gesture.
+ */
+export function diagramFrameSyncWait(
+  animate: boolean,
+  settlingFit: boolean,
+  gesture: boolean
+): number | 'frame' | null {
+  if (!animate && settlingFit) return null
+  if (!animate && gesture) return 'frame'
+  return animate ? FIT_ANIMATION_MS : FRAME_SYNC_MS
+}
 
 export function useTrainingDiagramFrame(options: {
   active: () => boolean
@@ -40,6 +56,7 @@ export function useTrainingDiagramFrame(options: {
   let attempts = 0
   let echo = false
   let gesture = false
+  let settlingFit = false
   let gestureTimer = 0
   let viewportKnown = false
   let viewport = { x: 0, y: 0, zoom: 1 }
@@ -161,6 +178,7 @@ export function useTrainingDiagramFrame(options: {
   function schedule(animate: boolean): void {
     if (!framing()) {
       window.clearTimeout(timer)
+      settlingFit = false
       if (raf) {
         window.cancelAnimationFrame(raf)
         raf = 0
@@ -168,7 +186,9 @@ export function useTrainingDiagramFrame(options: {
       return
     }
     attempts = 0
-    if (!animate && gesture) {
+    const wait = diagramFrameSyncWait(animate, settlingFit, gesture)
+    if (wait === null) return
+    if (wait === 'frame') {
       window.clearTimeout(timer)
       if (raf) return
       raf = window.requestAnimationFrame(() => {
@@ -182,12 +202,11 @@ export function useTrainingDiagramFrame(options: {
       window.cancelAnimationFrame(raf)
       raf = 0
     }
-    timer = window.setTimeout(
-      () => {
-        window.requestAnimationFrame(syncFrame)
-      },
-      animate ? FIT_ANIMATION_MS : 32
-    )
+    settlingFit = animate
+    timer = window.setTimeout(() => {
+      settlingFit = false
+      window.requestAnimationFrame(syncFrame)
+    }, wait)
   }
 
   function armGesture(): void {
@@ -290,6 +309,7 @@ export function useTrainingDiagramFrame(options: {
       const nextParts = next.split('|')
       if (prevParts[0] !== nextParts[0]) {
         window.clearTimeout(timer)
+        settlingFit = false
         if (raf) {
           window.cancelAnimationFrame(raf)
           raf = 0
@@ -347,6 +367,7 @@ export function useTrainingDiagramFrame(options: {
   onUnmounted(() => {
     window.clearTimeout(timer)
     window.clearTimeout(gestureTimer)
+    settlingFit = false
     if (raf) window.cancelAnimationFrame(raf)
   })
 }

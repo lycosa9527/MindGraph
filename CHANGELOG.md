@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.268] - 2026-12-14
+
+> **A diagram inserted in the course builder stays at the size it was fitted to, and a SmartEdu teaching-design page sent to a seminar uploads as that lesson file.**
+
+### Fixed
+
+- **Course builder diagram** — Inserting a diagram no longer keeps shrinking it. The slide frame waits until the opening fit finishes, and tightening the frame onto the ink does not fit that canvas again.
+- **浏览器扩展 0.4.38** — Send to seminar reads the highlighted SmartEdu resource, so a teaching-design page with a large page image is the lesson file rather than a video. The download opens the page's signing session first.
+
+### Tests
+
+- [`frontend/tests/trainingDiagramFrame.spec.ts`](frontend/tests/trainingDiagramFrame.spec.ts) covers waiting out the opening fit and ignoring a resize inside the slide frame.
+- [`chrome-extension/test/seminar-send.spec.js`](chrome-extension/test/seminar-send.spec.js) covers a teaching-design page that also shows a large image.
+
 ## [5.180.267] - 2026-12-12
 
 > **The browser extension can send a SmartEdu pick into a seminar, and a textbook download is one zip of the page images.**

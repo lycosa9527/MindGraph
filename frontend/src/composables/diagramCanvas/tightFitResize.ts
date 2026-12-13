@@ -1,9 +1,22 @@
 /**
  * Refit an embedded preview when its box changes size.
  * Kept beside the canvas fit module so that file stays under 800 lines.
+ *
+ * A course-builder frame sizes the canvas inside the preview that carries
+ * `data-diagram-frame`. Hugging the ink, or dragging that frame, changes the
+ * box. Fitting that canvas again zooms out to re-add padding, the next hug is
+ * smaller, and the diagram shrinks until the minimum box. Other previews
+ * still refit when their own box changes.
  */
 import type { Ref } from 'vue'
 import { onBeforeUnmount, onMounted, watch } from 'vue'
+
+/** Present on a preview whose slide frame sizes the canvas inside it. */
+export const DIAGRAM_FRAME_SIZED_ATTR = 'data-diagram-frame'
+
+export function tightFitResizeIsFrame(node: HTMLElement): boolean {
+  return node.closest(`[${DIAGRAM_FRAME_SIZED_ATTR}]`) !== null
+}
 
 export function bindTightFitBoxResize(
   tightFit: Ref<boolean>,
@@ -42,8 +55,13 @@ export function bindTightFitBoxResize(
       boxW = width
       boxH = height
       if (timer) clearTimeout(timer)
+      if (tightFitResizeIsFrame(node)) {
+        timer = null
+        return
+      }
       timer = setTimeout(() => {
         timer = null
+        if (tightFitResizeIsFrame(node)) return
         onResize()
       }, 60)
     })

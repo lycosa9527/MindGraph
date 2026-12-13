@@ -625,10 +625,14 @@
     }
     let file;
     try {
+      if (typeof global.MindGraphDocExtract.ensureSmartEduSigningSession === "function") {
+        await global.MindGraphDocExtract.ensureSmartEduSigningSession(tabId, lesson.accessToken);
+      }
       file = await global.MindGraphDocExtract.downloadSmartEduAsset(
         asset,
         lesson.accessToken,
         lesson.authHeaders,
+        tabId,
       );
     } catch (err) {
       console.info("[MindGraph] seminar document", err && err.message);

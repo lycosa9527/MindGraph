@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
+import {
+  DIAGRAM_FRAME_SIZED_ATTR,
+  tightFitResizeIsFrame,
+} from '@/composables/diagramCanvas/tightFitResize'
 import { resizeDiagramBox } from '@/composables/training/useDiagramBoxPointer'
+import { diagramFrameSyncWait } from '@/composables/training/useTrainingDiagramFrame'
 import {
   diagramBoxFromContent,
   diagramFramesNear,
@@ -64,6 +69,23 @@ describe('diagram frame', () => {
   it('scales the diagram to fill a resized frame', () => {
     const zoom = zoomFillingBox({ x: 0, y: 0, width: 200, height: 100 }, 416, 216, 8)
     expect(zoom).toBe(2)
+  })
+
+  it('lets a fit animation finish before the frame hugs the ink', () => {
+    expect(diagramFrameSyncWait(true, false, false)).toBe(320)
+    expect(diagramFrameSyncWait(false, true, true)).toBeNull()
+    expect(diagramFrameSyncWait(false, false, true)).toBe('frame')
+    expect(diagramFrameSyncWait(false, false, false)).toBe(32)
+  })
+
+  it('treats only a canvas inside a slide frame as frame-sized', () => {
+    const frame = document.createElement('div')
+    frame.setAttribute(DIAGRAM_FRAME_SIZED_ATTR, '')
+    const canvas = document.createElement('div')
+    frame.appendChild(canvas)
+    const other = document.createElement('div')
+    expect(tightFitResizeIsFrame(canvas)).toBe(true)
+    expect(tightFitResizeIsFrame(other)).toBe(false)
   })
 
   it('keeps the diagram center when Ctrl resizes the frame', () => {

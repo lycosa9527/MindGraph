@@ -104,6 +104,18 @@ describe("seminar send classification", () => {
       largePoster: true,
       poster: "https://cdn.example/poster.jpg",
     }).kind).toBe("video");
+    expect(target.classifySeminarView({
+      host: "basic.smartedu.cn",
+      selectedLabel: "教学设计",
+      largePoster: true,
+      poster: "https://cdn.example/page.jpg",
+    })).toMatchObject({ kind: "document", resourceKey: "lesson_plandesign" });
+    expect(target.classifySeminarView({
+      host: "basic.smartedu.cn",
+      labels: ["教学设计"],
+      largePoster: true,
+      poster: "blob:https://basic.smartedu.cn/page",
+    }).resourceKey).toBe("lesson_plandesign");
     const encoded = "https://basic.smartedu.cn/pdfjs/web/viewer.html?file="
       + encodeURIComponent(courseware.downloadUrl);
     expect(target.classifySeminarView({ urls: [encoded] })).toMatchObject({

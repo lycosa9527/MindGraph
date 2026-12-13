@@ -18,6 +18,7 @@ import { normalizeDiagramTypeKey } from '@/composables/canvasPage/newCanvasBoots
 import { useMindMapSideToolbarState } from '@/composables/canvasToolbar/useMindMapSideToolbarState'
 import { eventBus } from '@/composables/core/useEventBus'
 import { useLanguage } from '@/composables/core/useLanguage'
+import { DIAGRAM_FRAME_SIZED_ATTR } from '@/composables/diagramCanvas/tightFitResize'
 import { useNodeActions } from '@/composables/editor/useNodeActions'
 import {
   dragPracticeSetupOpen,
@@ -446,8 +447,15 @@ watch(rootEl, (el, previous) => {
   if (el) resizeWatch?.observe(el)
 })
 
+const frameOwnsCanvas = computed(
+  () => props.interactive && props.publishBridge && !previewing.value && !props.fullCanvas
+)
+const frameSizeMark = computed(() =>
+  frameOwnsCanvas.value ? { [DIAGRAM_FRAME_SIZED_ATTR]: '' } : {}
+)
+
 useTrainingDiagramFrame({
-  active: () => props.interactive && props.publishBridge && !previewing.value && !props.fullCanvas,
+  active: () => frameOwnsCanvas.value,
   step: () => props.step,
   host: () => {
     const main = rootEl.value?.closest('.live-shell__main')
@@ -504,6 +512,7 @@ onUnmounted(() => {
 <template>
   <div
     ref="rootEl"
+    v-bind="frameSizeMark"
     class="canvas-preview"
     :class="{ 'canvas-preview--full': fullCanvas }"
   >
