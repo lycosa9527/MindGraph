@@ -53,6 +53,7 @@ def upgrade() -> None:
     bind = op.get_bind()
     if not sa.inspect(bind).has_table(_TABLE):
         return
+    op.execute(sa.text("SELECT set_config('app.rls_mode', 'system', true)"))
     if _COLUMN not in _column_names(bind):
         op.add_column(
             _TABLE,

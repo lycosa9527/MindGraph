@@ -48,6 +48,7 @@ def upgrade() -> None:
     bind = op.get_bind()
     if not sa.inspect(bind).has_table("training_courses"):
         return
+    op.execute(sa.text("SELECT set_config('app.rls_mode', 'system', true)"))
     columns = {column["name"] for column in sa.inspect(bind).get_columns("training_courses")}
     if "published" not in columns:
         op.add_column(

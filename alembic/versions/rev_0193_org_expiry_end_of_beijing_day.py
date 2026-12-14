@@ -56,6 +56,7 @@ def _plus_8_server() -> bool:
 
 
 def upgrade() -> None:
+    op.execute(sa.text("SELECT set_config('app.rls_mode', 'system', true)"))
     if _plus_8_server():
         op.get_bind().execute(_SHIFT_FORWARD)
 

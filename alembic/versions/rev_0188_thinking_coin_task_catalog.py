@@ -70,6 +70,7 @@ _UPDATES = (
 
 def upgrade() -> None:
     """Rename the live earn tasks and add drag practice."""
+    op.execute(sa.text("SELECT set_config('app.rls_mode', 'system', true)"))
     conn = op.get_bind()
     statement = sa.text(
         """

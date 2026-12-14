@@ -68,6 +68,7 @@ def _shift(hours_sign: str) -> None:
 
 
 def upgrade() -> None:
+    op.execute(sa.text("SELECT set_config('app.rls_mode', 'system', true)"))
     _shift("-")
 
 

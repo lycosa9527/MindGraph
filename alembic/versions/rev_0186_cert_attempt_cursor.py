@@ -17,6 +17,7 @@ depends_on: Union[str, Sequence[str], None] = None
 
 def upgrade() -> None:
     """Add the sitting cursor. Existing open rows take their start time as the last heartbeat."""
+    op.execute(sa.text("SELECT set_config('app.rls_mode', 'system', true)"))
     bind = op.get_bind()
     inspector = sa.inspect(bind)
     if not inspector.has_table("cert_attempts"):
