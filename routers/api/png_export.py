@@ -53,6 +53,7 @@ from services.diagram.dify_user_resolve import (
     resolve_diagram_save_identity,
 )
 from services.diagram.generation_library_save import SAVE_LIMIT_REACHED, try_save_diagram_to_library
+from services.diagram.home_library_handoff import embed_home_library_handoff
 from services.diagram.generation_library_claim import (
     CLAIM_ERROR_LIMIT,
     CLAIM_ERROR_NOT_FOUND,
@@ -726,6 +727,15 @@ async def generate_dingtalk_png(
                 )
                 if notice:
                     plain_text += f"\n{notice}"
+            if skip_reason in ("no_user", "unbound_staff"):
+                plain_text = embed_home_library_handoff(
+                    plain_text,
+                    dify_user_key=save_identity.dify_user_key,
+                    spec=spec if isinstance(spec, dict) else None,
+                    diagram_type=diagram_type,
+                    title=save_title,
+                    language=language,
+                )
 
         logger.info("[GenerateDingTalk] Success: %s saved=%s", image_url, saved_id or "none")
 

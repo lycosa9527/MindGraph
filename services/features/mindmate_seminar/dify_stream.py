@@ -21,6 +21,7 @@ from clients.dify_http_errors import (
     mindmate_upstream_error_code,
 )
 from services.diagram.generation_session_registry import register_generation_session
+from services.diagram.home_library_handoff import HomeLibraryHandoffHold, apply_home_library_handoff
 from services.dify.org_dify_inputs import apply_persona_inputs_for_organization_id
 from services.dify.org_mindmate_client import resolve_mindmate_dify_stream_short_lived
 from services.dify.output_language_inputs import apply_output_language_inputs_for_user_id
@@ -191,9 +192,39 @@ async def stream_assistant_reply(
         interval_seconds=MINDMATE_COLLAB_STREAM_FLUSH_MS / 1000,
         max_held_chars=MINDMATE_COLLAB_STREAM_FLUSH_CHARS,
     )
+    handoff_hold = HomeLibraryHandoffHold()
 
     async def _flush_held() -> None:
         await _broadcast_answer_delta(code, sender_user_id, coalescer.flush())
+
+    async def _accept_visible(piece: str) -> None:
+        """File a diagram for the person who asked, then paint the cleaned reply."""
+        if not piece:
+            return
+        for ready in handoff_hold.feed(piece):
+            settled = await apply_home_library_handoff(
+                ready,
+                actor_user_id=sender_user_id,
+                organization_id=org_id,
+            )
+            if not settled:
+                continue
+            full_answer.append(settled)
+            await _broadcast_answer_delta(code, sender_user_id, coalescer.push(settled))
+
+    async def _drain_handoff() -> None:
+        leftover = handoff_hold.flush()
+        if not leftover:
+            return
+        settled = await apply_home_library_handoff(
+            leftover,
+            actor_user_id=sender_user_id,
+            organization_id=org_id,
+        )
+        if not settled:
+            return
+        full_answer.append(settled)
+        await _broadcast_answer_delta(code, sender_user_id, coalescer.push(settled))
 
     try:
         await _remember_seminar_library_owner(
@@ -325,16 +356,16 @@ async def stream_assistant_reply(
                 thinking_gate.note_agent_thought(chunk)
             if isinstance(chunk, dict) and event == "message_replace":
                 thinking_gate.on_message_replace()
+                handoff_hold.reset()
             if answer:
                 piece = thinking_gate.visible_answer(str(answer))
                 if piece:
-                    full_answer.append(piece)
-                    await _broadcast_answer_delta(code, sender_user_id, coalescer.push(piece))
+                    await _accept_visible(piece)
         if not aborted:
             extra_thinking = thinking_gate.closing_thinking_delta()
             if extra_thinking:
-                full_answer.append(extra_thinking)
-                await _broadcast_answer_delta(code, sender_user_id, coalescer.push(extra_thinking))
+                await _accept_visible(extra_thinking)
+        await _drain_handoff()
         if aborted:
             await _flush_held()
             partial = _answer_with_teaching_flag(full_answer, teaching_flagged)
@@ -377,6 +408,7 @@ async def stream_assistant_reply(
             )
     except asyncio.CancelledError:
         outcome = "cancelled"
+        await _drain_handoff()
         await _flush_held()
         partial = _answer_with_teaching_flag(full_answer, teaching_flagged)
         message_id, prev_id = await _store_partial_assistant(session_id, partial, code)
@@ -385,6 +417,7 @@ async def stream_assistant_reply(
     except HTTPException as exc:
         outcome = "failed"
         logger.warning("[MindmateSeminarDify] stream http error code=%s: %s", code, exc.detail)
+        await _drain_handoff()
         await _flush_held()
         await broadcast_to_all(
             code,
@@ -393,6 +426,7 @@ async def stream_assistant_reply(
     except (OSError, RuntimeError, ValueError, TypeError, KeyError) as exc:
         outcome = "failed"
         logger.warning("[MindmateSeminarDify] stream failed code=%s: %s", code, exc)
+        await _drain_handoff()
         await _flush_held()
         await broadcast_to_all(code, {"type": "error", "code": "dify_error", "message": "AI response failed"})
     finally:

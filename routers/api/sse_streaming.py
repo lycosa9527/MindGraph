@@ -36,6 +36,10 @@ from services.auth.thinking_coin.usage_wire import (
     thinking_coins_apply_to_user,
 )
 from services.diagram.generation_session_registry import register_generation_session
+from services.diagram.home_library_handoff import (
+    HomeLibraryHandoffHold,
+    apply_home_library_handoff,
+)
 from services.dify.org_dify_inputs import (
     apply_diagram_input,
     apply_persona_inputs_for_organization_id,
@@ -255,6 +259,7 @@ async def ai_assistant_stream(
         captured_usage: Dict[str, Any] = {}
         captured_conversation_id: Optional[str] = None
         reply_parts: list[str] = []
+        handoff_hold = HomeLibraryHandoffHold()
         emitted_teaching_meta = False
         skip_activity_log = message.lower() == "start" and not req.conversation_id
 
@@ -369,12 +374,32 @@ async def ai_assistant_stream(
                         visible = thinking_gate.visible_answer(answer_part)
                         if event_type == "message_replace":
                             reply_parts.clear()
+                            handoff_hold.reset()
                         if visible:
-                            reply_parts.append(visible)
-                        if visible != answer_part:
+                            ready_parts = handoff_hold.feed(visible)
+                            if not ready_parts:
+                                continue
+                            rewritten_parts: list[str] = []
+                            for ready in ready_parts:
+                                rewritten_parts.append(await apply_home_library_handoff(ready, current_user))
+                            visible = "".join(rewritten_parts)
+                            if visible:
+                                reply_parts.append(visible)
                             chunk = {**chunk, "answer": visible}
 
                 if event_type == "message_end":
+                    leftover = handoff_hold.flush()
+                    if leftover:
+                        rewritten = await apply_home_library_handoff(leftover, current_user)
+                        if rewritten:
+                            reply_parts.append(rewritten)
+                            preface_save: Dict[str, Any] = {
+                                "event": "message",
+                                "answer": rewritten,
+                            }
+                            if captured_conversation_id:
+                                preface_save["conversation_id"] = captured_conversation_id
+                            yield f"data: {json.dumps(preface_save, ensure_ascii=False)}\n\n"
                     extra_thinking = thinking_gate.closing_thinking_delta()
                     if extra_thinking:
                         reply_parts.append(extra_thinking)
@@ -402,6 +427,15 @@ async def ai_assistant_stream(
                         emitted_teaching_meta = True
 
             logger.debug("[STREAM] Streaming completed. Total chunks: %s", chunk_count)
+            tail = handoff_hold.flush()
+            if tail:
+                rewritten_tail = await apply_home_library_handoff(tail, current_user)
+                if rewritten_tail:
+                    reply_parts.append(rewritten_tail)
+                    tail_event: Dict[str, Any] = {"event": "message", "answer": rewritten_tail}
+                    if captured_conversation_id:
+                        tail_event["conversation_id"] = captured_conversation_id
+                    yield f"data: {json.dumps(tail_event, ensure_ascii=False)}\n\n"
             if not emitted_teaching_meta and is_teaching_instruction_text("".join(reply_parts)):
                 yield f"data: {json.dumps(mindmate_meta_payload())}\n\n"
 
@@ -503,6 +537,9 @@ async def ai_assistant_stream(
                 req.user_id,
                 chunk_count,
             )
+            held = handoff_hold.flush()
+            if held:
+                await apply_home_library_handoff(held, current_user)
             raise
 
         except BACKGROUND_INFRA_ERRORS as exc:

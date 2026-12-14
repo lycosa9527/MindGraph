@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.273] - 2026-12-15
+
+> **A MindMate diagram is filed in the library of the person who asked, including when production draws it for Bayi, a seminar, or MindBot.**
+
+### Fixed
+
+- **Diagram library owner** — Production still draws the PNG. When that server does not have the account, the reply carries the Dify user key, the numeric id when the key is `mg_user_<id>` (including `bayi_mg_user_<id>`), and the diagram spec. Web MindMate, seminar, and MindBot on the home server remove that block and save the diagram for the person whose turn it is. A carried account id is saved only for that account. A seminar room id is saved for the person who asked, and a MindBot staff id is saved for the linked user. The spec is kept on the home server so another seminar participant can copy it. No new Dify workflow variable is required. A Bayi thread opened before `bayi_mg_user_<id>` still uses its old id until a new conversation.
+
+### Tests
+
+- [`tests/test_home_library_handoff.py`](tests/test_home_library_handoff.py) covers the carried account id, a mismatched user, a seminar asker, and a block split across chunks.
+
 ## [5.180.272] - 2026-12-15
 
 > **A Bayi MindMate diagram is no longer billed as production user 1.**

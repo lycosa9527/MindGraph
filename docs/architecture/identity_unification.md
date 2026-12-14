@@ -15,6 +15,8 @@ OAuth QR login (WeChat/DingTalk) and **MindBot account bind** are separate flows
 
 `MINDMATE_DIFY_USER_PREFIX` is required (lowercase letters, digits, and single underscores, 1–32). New chats use `{prefix}_mg_user_{pk}`. On a Bayi install, accounts that are not vendor UUIDs use `bayi_mg_user_{pk}`, so a school server that shares the prefix `prod` is not billed as that id on production. The history list still queries `mg_user_{pk}` and, on Bayi, the previous `{prefix}_mg_user_{pk}` threads. Each developer sets their own `dev_<name>` (`dev_roy`, `dev_alice`) and does not copy someone else's. A school install uses a stable name such as `bayi`, not a `dev_` name. Leave the value unchanged after chats exist under it. Bayi vendor UUIDs are not prefixed. Library save accepts `mg_user_{pk}` and this install's prefixed form, and rejects another install's prefix.
 
+When `/api/generate_dingtalk` cannot resolve that key, the HTTP body carries a home-library handoff: the Dify user key, the numeric account id when the key ends in `mg_user_<id>`, and the diagram spec. Web MindMate, seminar, and MindBot on the server that owns the person remove the block before it is shown and save the diagram there. A carried account id is saved only for that account. A seminar room id or a MindBot staff id has no account number, so the person whose turn it is owns the diagram. No extra Dify workflow variable is required. The HTTP node already sends `dify_user_id` from `{{sys.user_id}}`.
+
 ## Binding table
 
 `dingtalk_staff_links`: one MindGraph user ↔ one DingTalk `senderStaffId` per organization.
