@@ -18,6 +18,11 @@ from services.auth.tsec.csp import (
     tsec_csp_extra,
 )
 
+# JSON is not a document. The browser ignores CSP on it. The full SPA policy
+# plus five session cookies exceeds nginx's default one-page proxy header
+# buffer (4096 bytes) and the proxy answers 502 after the app has finished.
+API_JSON_CONTENT_SECURITY_POLICY = "default-src 'none'; frame-ancestors 'none'"
+
 OFFICE_JS_CDN = "https://appsforoffice.microsoft.com"
 WORD_ADDIN_MANUAL_FRAME = "https://365.kdocs.cn"
 # Chrome checks the whole redirect chain after the gateway post, and reports
@@ -26,6 +31,12 @@ ALIPAY_FORM_ACTION = (
     "https://openapi.alipay.com https://*.alipay.com "
     "https://openapi-sandbox.dl.alipaydev.com https://*.alipaydev.com https://*.dl.alipaydev.com"
 )
+
+
+def content_type_is_json(content_type: str | None) -> bool:
+    """True when the response body is JSON, including a charset parameter."""
+    media = (content_type or "").partition(";")[0].strip().lower()
+    return media == "application/json"
 
 
 def word_addin_content_security_policy() -> str:

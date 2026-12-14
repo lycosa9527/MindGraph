@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.271] - 2026-12-14
+
+> **Signing in works again behind a proxy with the default 4 KB header buffer, on a server that turns on captcha, COS, and online video together.**
+
+### Fixed
+
+- **Login behind a proxy** — Password login, SMS login, and session refresh no longer come back as 502 with “网络错误”. With Tencent captcha, COS, `COS_DOMAIN`, and `FEATURE_VOD` all on, the page security policy plus five session cookies came to about 4.6 KB of headers. nginx's default `proxy_buffer_size` holds 4 KB, so the proxy logged `upstream sent too big header` and dropped a login the server had already finished. JSON replies now carry `default-src 'none'; frame-ancestors 'none'`, which brings a login reply to about 1.5 KB. The browser does not apply a policy sent with JSON. HTML pages keep the full policy, so captcha, WeChat QR, COS, and video still load.
+
+### Tests
+
+- [`tests/test_vod_browser_csp.py`](tests/test_vod_browser_csp.py) covers a JSON login reply with every policy feature on.
+
 ## [5.180.270] - 2026-12-14
 
 > **素养评测 adds a course player that credits only time actually watched, and a mind map can open MindManager and iMindMap files.**

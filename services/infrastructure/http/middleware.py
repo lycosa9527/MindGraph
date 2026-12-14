@@ -43,6 +43,8 @@ from services.infrastructure.utils.spa_handler import (
     should_apply_no_cache,
 )
 from services.infrastructure.http.security_csp import (
+    API_JSON_CONTENT_SECURITY_POLICY,
+    content_type_is_json,
     debug_content_security_policy,
     production_content_security_policy,
     word_addin_content_security_policy,
@@ -431,6 +433,9 @@ async def add_security_headers(request: Request, call_next):
       FEATURE_CLIP_TEACHING is on, connect-src allows upload and TCPlayer play
       hosts, script-src allows tcsdk.com, and media-src allows the default vod2
       play domain.
+    - JSON responses (login, /api): a short ``default-src 'none'`` policy. The
+      document policy stays on HTML. The long policy on a cookie-bearing JSON
+      reply does not fit nginx's default 4KB upstream header buffer.
     - DEBUG mode: Allows Swagger UI CDN (cdn.jsdelivr.net) for /docs endpoint
 
     Reviewed: 2025-10-26 - All directives verified against actual codebase
@@ -470,7 +475,9 @@ async def add_security_headers(request: Request, call_next):
     vod_script_clause = _vod_script_clause()
     vod_media_clause = _vod_media_clause()
     media_src = f"media-src 'self' blob:{cos_connect_clause}{vod_media_clause}; "
-    if is_word_addin:
+    if content_type_is_json(response.headers.get("content-type")):
+        response.headers["Content-Security-Policy"] = API_JSON_CONTENT_SECURITY_POLICY
+    elif is_word_addin:
         response.headers["Content-Security-Policy"] = word_addin_content_security_policy()
     elif config.debug:
         response.headers["Content-Security-Policy"] = debug_content_security_policy(

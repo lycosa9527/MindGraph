@@ -95,6 +95,46 @@ async def test_forwarded_https_omits_plain_http_cos_hosts() -> None:
 
 
 @pytest.mark.asyncio
+async def test_json_login_response_uses_short_csp() -> None:
+    """JSON login replies must not carry the document CSP.
+
+    The browser ignores CSP on JSON. The SPA policy plus session cookies
+    exceeds nginx's default 4KB upstream header buffer and becomes a 502.
+    """
+    request = MagicMock()
+    request.url.scheme = "http"
+    request.url.path = "/api/auth/login"
+    request.state = SimpleNamespace(csp_nonce=None)
+    response = MagicMock()
+    response.headers = {"content-type": "application/json; charset=utf-8"}
+
+    async def _call_next(_req):
+        return response
+
+    with patch.object(middleware_module, "is_https", return_value=True):
+        with patch.object(middleware_module, "config") as mock_config:
+            mock_config.debug = False
+            mock_config.FEATURE_VOD = True
+            mock_config.FEATURE_CLIP_TEACHING = True
+            mock_config.TENCENT_VOD_LICENSE_URL = ""
+            with patch.object(middleware_module, "cos_showcase_enabled", return_value=True):
+                with patch.object(middleware_module, "cos_training_enabled", return_value=False):
+                    with patch.object(
+                        middleware_module,
+                        "cos_auth_login_csp_enabled",
+                        return_value=True,
+                    ):
+                        with patch("services.auth.tsec.csp.tsec_csp_enabled", return_value=True):
+                            result = await middleware_module.add_security_headers(request, _call_next)
+
+    csp = result.headers["Content-Security-Policy"]
+    assert csp == "default-src 'none'; frame-ancestors 'none'"
+    assert "vod2" not in csp
+    assert result.headers["X-Frame-Options"] == "DENY"
+    assert "Strict-Transport-Security" in result.headers
+
+
+@pytest.mark.asyncio
 async def test_direct_http_page_keeps_plain_http_cos_hosts() -> None:
     """Vite's http page still needs the plain-http COS hosts the uploader posts to."""
     request = MagicMock()
