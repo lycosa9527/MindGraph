@@ -13,6 +13,7 @@ def cos_bucket_fixture(monkeypatch: pytest.MonkeyPatch) -> None:
     """Point the avatar URL parser at a fake bucket."""
     monkeypatch.setattr(cos_client, "COS_BUCKET", "mindgraph-1.cos-bucket")
     monkeypatch.setattr(cos_client, "COS_REGION", "ap-beijing")
+    monkeypatch.setattr(cos_client, "COS_DOMAIN", "")
     monkeypatch.delenv("COS_MINDMATE_AVATAR_PREFIX", raising=False)
     monkeypatch.setenv("ENVIRONMENT", "production")
     monkeypatch.delenv("COS_ENV_PREFIX", raising=False)
@@ -75,6 +76,21 @@ def test_object_key_from_url_accepts_our_public_avatar(cos_bucket: None) -> None
     assert avatar_cos.mindmate_avatar_object_key_from_url(url) == key
     assert avatar_cos.mindmate_avatar_org_id_from_url(url) == 8
     assert key == "mindmate-avatars/mindgraph/orgs/8/avatar.png"
+
+
+def test_custom_domain_url_and_legacy_host_both_map_to_the_object(
+    cos_bucket: None,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """New links use the custom domain. Older myqcloud links still name the same object."""
+    _ = cos_bucket
+    monkeypatch.setattr(cos_client, "COS_DOMAIN", "cosbucket.mindspringedu.com")
+    key = avatar_cos.mindmate_avatar_object_key(8, animated=False)
+    url = avatar_cos.mindmate_avatar_public_url(key)
+    legacy = f"https://mindgraph-1.cos-bucket.cos.ap-beijing.myqcloud.com/{key}?v=3"
+    assert url == f"https://cosbucket.mindspringedu.com/{key}"
+    assert avatar_cos.mindmate_avatar_object_key_from_url(url) == key
+    assert avatar_cos.mindmate_avatar_object_key_from_url(legacy) == key
 
 
 def test_object_key_from_url_rejects_other_hosts(cos_bucket: None) -> None:

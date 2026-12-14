@@ -10,7 +10,7 @@ from __future__ import annotations
 import os
 import re
 import time
-from urllib.parse import quote, unquote, urlparse
+from urllib.parse import unquote, urlparse
 
 from config.cos_env_prefix import cos_env_root, cos_feature_prefix
 from services.utils import tencent_cos_client as cos_client
@@ -74,26 +74,16 @@ def mindmate_avatar_object_key(org_id: int, *, animated: bool) -> str:
 
 
 def mindmate_avatar_public_url(object_key: str) -> str | None:
-    """Virtual-host URL the browser can load without an app proxy."""
-    bucket = cos_client.COS_BUCKET.strip()
-    region = cos_client.COS_REGION.strip()
-    if not bucket or not region:
-        return None
-    encoded = quote(object_key.lstrip("/"), safe="/")
-    return f"https://{bucket}.cos.{region}.myqcloud.com/{encoded}"
+    """Public URL the browser can load without an app proxy."""
+    return cos_client.cos_public_object_url(object_key)
 
 
 def mindmate_avatar_object_key_from_url(value: str | None) -> str | None:
     """Return the COS key when ``value`` is one of our public avatar URLs."""
     if not value:
         return None
-    bucket = cos_client.COS_BUCKET.strip()
-    region = cos_client.COS_REGION.strip()
-    if not bucket or not region:
-        return None
     parsed = urlparse(value.strip())
-    host = f"{bucket}.cos.{region}.myqcloud.com"
-    if parsed.scheme != "https" or parsed.netloc != host:
+    if parsed.scheme != "https" or not cos_client.cos_public_host_matches(parsed.netloc):
         return None
     key = unquote(parsed.path.lstrip("/"))
     prefix = mindmate_avatar_prefix().strip("/") + "/"

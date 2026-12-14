@@ -116,6 +116,7 @@ describe("MindGraph presence marker", () => {
     expect(entry.matches).toEqual([
       "https://mg.mindspringedu.com/*",
       "https://www.mindspringedu.com/*",
+      "https://bayi.mindspringedu.com/*",
       "https://test.mindspringedu.com/*",
       "http://localhost:9527/*",
       "http://127.0.0.1:9527/*",

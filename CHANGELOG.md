@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.270] - 2026-12-14
+
+> **素养评测 adds a course player that credits only time actually watched, and a mind map can open MindManager and iMindMap files.**
+
+### Added
+
+- **培训中心** — Under 素养评测, 课程学习 lists published courses and 获取证书 waits for the hours and a passing literacy exam. A lesson plays its cloud video in one page; another page is told the video is already playing. Playback may creep forward, a jump past the watched range snaps back, and a chapter click cannot skip ahead. The server credits the heartbeats it accepts and does not count a jump as hours. A lesson with no duration never finishes. The certificate PDF downloads when every published lesson has its required share (default 90%) and an active literacy certificate exists. An author can add courses and lessons, publish or return them to draft, set chapter marks, and edit the certificate title, issuer, and required share. Migration `0195` creates the tables. The default title is 人工智能素养培训证书.
+- **Mind map files** — Import also accepts MindManager `.mmap` and `.xmmap`, and iMindMap `.imx`, beside XMind, FreeMind `.mm`, and EdrawMind `.emmx`. XMind summaries, links, images, and relationship lines become braces, adornments, and association lines. Notes and tasks are left out. A side recorded in the file stays left or right.
+
+### Changed
+
+- **浏览器扩展 0.4.39** — The server list includes `bayi.mindspringedu.com`. An open page on that host still shares the account language with the extension, and the install marker runs there.
+- **Collaboration sockets** — When `COLLAB_WS_ALLOWED_ORIGINS` is set, an HTTPS `Origin` whose host matches this request's `Host` is accepted, so Bayi and test work without being listed if the proxy keeps `Host $host`. `https://www.mindspringedu.com` and `https://mg.mindspringedu.com` stay accepted. `X-Forwarded-Host` is not an allow signal. Plain `http` on a public host stays rejected. A rejection log includes `host=`.
+- **Object storage** — `COS_DOMAIN` names the custom host for presigned URLs, public avatars, and the browser content-security policy. The default `{bucket}.cos.{region}.myqcloud.com` host stays allowed so older links still load. The page policy allows `https://cosbucket.mindspringedu.com`. An OSS endpoint outside `*.aliyuncs.com` is the bucket's custom domain, and the client does not prefix the bucket name again.
+
+### Tests
+
+- [`tests/test_training_center_credit.py`](tests/test_training_center_credit.py) and [`frontend/tests/trainingCenterSeek.spec.ts`](frontend/tests/trainingCenterSeek.spec.ts) cover credited watch time and the playhead snap.
+- [`tests/test_training_center_pdf.py`](tests/test_training_center_pdf.py) covers the certificate PDF.
+- [`frontend/tests/mindMapFileImport.spec.ts`](frontend/tests/mindMapFileImport.spec.ts) covers MindManager, iMindMap, and the association lines.
+- [`tests/test_collab_stability_helpers.py`](tests/test_collab_stability_helpers.py) covers an origin that matches this request's host.
+- [`tests/test_csp_cos_browser_hosts.py`](tests/test_csp_cos_browser_hosts.py), [`tests/services/test_tencent_cos_client.py`](tests/services/test_tencent_cos_client.py), [`tests/services/test_user_avatar_image.py`](tests/services/test_user_avatar_image.py), [`tests/services/test_org_mindmate_avatar_cos.py`](tests/services/test_org_mindmate_avatar_cos.py), and [`tests/services/test_oss_backup_store.py`](tests/services/test_oss_backup_store.py) cover the custom storage hosts.
+- [`chrome-extension/test/account-language.spec.js`](chrome-extension/test/account-language.spec.js), [`chrome-extension/test/mindmate.spec.js`](chrome-extension/test/mindmate.spec.js), and [`chrome-extension/test/presence-mark.spec.js`](chrome-extension/test/presence-mark.spec.js) cover the Bayi server.
+
 ## [5.180.269] - 2026-12-14
 
 > **An Alipay pack still settles if the buyer never comes back, and a thinking map keeps the box it measured when it is edited or opened again.**

@@ -97,7 +97,8 @@ export default {
   'canvas.worksheetText.compareSourcesHint': 'You can pick the current canvas; model results and history versions appear when available.',
   'canvas.worksheetText.compareCaptureFailed': 'Could not build the compare worksheet. Please try again.',
   'canvas.worksheetText.compareNeedTwo': 'Choose a source for both the left and right diagrams.',
-  'canvas.import.invalidFile': 'Invalid diagram file. Choose a MindGraph .mg, CmapTools .cmap, XMind .xmind, FreeMind .mm, or EdrawMind .emmx file.',
+  'canvas.import.invalidFile':
+    'Invalid diagram file. Choose a MindGraph .mg, CmapTools .cmap, XMind .xmind, MindManager .mmap or .xmmap, iMindMap .imx, FreeMind .mm, or EdrawMind .emmx file.',
   'canvas.import.parseError': 'Failed to parse diagram file, please try again',
   'canvas.import.cmapHeuristicSemantics': 'This CmapTools file used text-order fallback for links—verify relationships against your original map.',
   'canvas.import.cmapConnectionFallback': 'Relationships were reconstructed from IHMC graphical connections rather than proposition objects.',

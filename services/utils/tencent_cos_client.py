@@ -2,9 +2,11 @@
 Tencent Cloud Object Storage (COS) client helpers.
 
 Auth: reuses TENCENT_SMS_SECRET_ID / TENCENT_SMS_SECRET_KEY (same CAM key as SMS/SES).
-Bucket/region: COS_BUCKET / COS_REGION. App objects use ``{env}/{module}/...``
-(see ``config.cos_env_prefix``). Optional per-module ``COS_*_PREFIX`` overrides
-and ``COS_SYNC_KEY_PREFIX`` (shared sync) stay outside that tree.
+Bucket/region: COS_BUCKET / COS_REGION. COS_DOMAIN, when set, is the custom
+hostname bound to that bucket (presign, public URLs, and browser CSP). App
+objects use ``{env}/{module}/...`` (see ``config.cos_env_prefix``). Optional
+per-module ``COS_*_PREFIX`` overrides and ``COS_SYNC_KEY_PREFIX`` (shared sync)
+stay outside that tree.
 
 Used by backup scheduler, document summary, Showcase media, Learning Space images, and COS mirror sync.
 
@@ -19,11 +21,13 @@ import hashlib
 import json
 import logging
 import os
+import re
 import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
+from urllib.parse import quote, urlparse
 
 from config.cos_env_prefix import cos_feature_prefix
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
@@ -43,6 +47,7 @@ COS_SECRET_ID = os.getenv("TENCENT_SMS_SECRET_ID", "").strip()
 COS_SECRET_KEY = os.getenv("TENCENT_SMS_SECRET_KEY", "").strip()
 COS_BUCKET = os.getenv("COS_BUCKET", "").strip()
 COS_REGION = os.getenv("COS_REGION", "ap-beijing").strip()
+COS_DOMAIN = os.getenv("COS_DOMAIN", "").strip()
 COS_KEY_PREFIX = cos_feature_prefix("backups", os.getenv("COS_KEY_PREFIX", ""))
 
 # Copied from env.example; treat as unset so local uploads use disk instead of NoSuchBucket.
@@ -52,6 +57,8 @@ _PLACEHOLDER_COS_BUCKETS = frozenset(
         "your-bucket-name",
     }
 )
+_COS_HOST_LABEL = r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
+_COS_HOST_RE = re.compile(rf"^(?:{_COS_HOST_LABEL}\.)+[a-z]{{2,63}}$")
 
 
 def cos_exc_call(exc: Exception, method: str, default: str) -> str:
@@ -84,18 +91,100 @@ def cos_credentials_configured() -> bool:
     return bool(COS_SECRET_ID and COS_SECRET_KEY and COS_REGION and cos_bucket_configured())
 
 
+class _CosDomainWarning:
+    """Remember which invalid COS_DOMAIN value was already logged."""
+
+    __slots__ = ("invalid_raw",)
+
+    def __init__(self) -> None:
+        self.invalid_raw: Optional[str] = None
+
+
+_COS_DOMAIN_WARNING = _CosDomainWarning()
+
+
+def cos_custom_domain() -> str:
+    """Hostname from COS_DOMAIN, or empty when unset or not a single host."""
+    raw = COS_DOMAIN.strip()
+    if not raw:
+        return ""
+    host = raw
+    if "://" in raw:
+        parsed = urlparse(raw)
+        bare_path = parsed.path in {"", "/"}
+        if parsed.scheme not in {"https", "http"} or not bare_path or parsed.query or parsed.fragment:
+            host = ""
+        else:
+            host = parsed.hostname or ""
+    elif "/" in raw or "@" in raw or ":" in raw or any(char.isspace() for char in raw):
+        host = ""
+    host = host.lower().rstrip(".")
+    if not host or not _COS_HOST_RE.fullmatch(host):
+        if _COS_DOMAIN_WARNING.invalid_raw != raw:
+            logger.warning("[COS] COS_DOMAIN is not a hostname; using the default COS host")
+            _COS_DOMAIN_WARNING.invalid_raw = raw
+        return ""
+    return host
+
+
+def cos_virtual_host() -> str:
+    """Default ``{bucket}.cos.{region}.myqcloud.com`` host, or empty when unset."""
+    bucket = COS_BUCKET.strip()
+    region = COS_REGION.strip()
+    if not bucket or not region:
+        return ""
+    return f"{bucket}.cos.{region}.myqcloud.com"
+
+
+def cos_public_hosts() -> frozenset[str]:
+    """Hosts that serve this bucket. Custom domain plus the default virtual host."""
+    hosts: set[str] = set()
+    custom = cos_custom_domain()
+    if custom:
+        hosts.add(custom)
+    virtual = cos_virtual_host()
+    if virtual:
+        hosts.add(virtual)
+    return frozenset(hosts)
+
+
+def cos_public_host_matches(host: str) -> bool:
+    """True when ``host`` is the custom domain or the default virtual host."""
+    name = host.strip().lower().rstrip(".")
+    if ":" in name:
+        name = name.split(":", 1)[0]
+    return bool(name) and name in cos_public_hosts()
+
+
+def cos_public_object_url(object_key: str) -> Optional[str]:
+    """HTTPS URL for a public object. Custom domain when COS_DOMAIN is set."""
+    host = cos_custom_domain() or cos_virtual_host()
+    if not host:
+        return None
+    encoded = quote(object_key.lstrip("/"), safe="/")
+    return f"https://{host}/{encoded}"
+
+
 def cos_browser_csp_sources() -> str:
     """
     CSP host-sources for browser→COS (connect-src / media-src).
 
-    Prefer the exact virtual-hosted-style endpoints for the configured bucket
-    and region. Fall back to suffix wildcards when bucket/region are unset
-    (local Vite meta / incomplete env).
+    Prefer the custom domain and the exact virtual-hosted-style endpoints for
+    the configured bucket and region. Fall back to suffix wildcards when
+    bucket/region are unset (local Vite meta / incomplete env).
     """
+    sources: List[str] = []
+    custom = cos_custom_domain()
+    if custom:
+        sources.append(f"https://{custom}")
     bucket = COS_BUCKET.strip()
     region = COS_REGION.strip()
     if bucket and region:
-        return f"https://{bucket}.cos.{region}.myqcloud.com https://{bucket}.cos.{region}.tencentcos.cn"
+        sources.append(f"https://{bucket}.cos.{region}.myqcloud.com")
+        sources.append(f"https://{bucket}.cos.{region}.tencentcos.cn")
+        return " ".join(sources)
+    if sources:
+        return " ".join(sources)
     return "https://*.myqcloud.com https://*.tencentcos.cn"
 
 
@@ -117,13 +206,42 @@ def cos_object_key(relative_key: str, prefix: Optional[str] = None) -> str:
 class _CosClientHolder:
     """Process-wide CosS3Client cache (avoids per-request pool setup)."""
 
-    __slots__ = ("client",)
+    __slots__ = ("client", "signature")
 
     def __init__(self) -> None:
         self.client: Optional[Any] = None
+        self.signature: str = ""
 
 
 _COS_CLIENT_HOLDER = _CosClientHolder()
+
+
+def build_cos_config() -> Optional[Any]:
+    """CosConfig for the current env, or None when the SDK or credentials are missing."""
+    if not cos_sdk_available() or CosConfig is None:
+        return None
+    if not cos_credentials_configured():
+        return None
+    domain = cos_custom_domain()
+    if domain:
+        return CosConfig(
+            Region=COS_REGION,
+            SecretId=COS_SECRET_ID,
+            SecretKey=COS_SECRET_KEY,
+            Scheme="https",
+            Domain=domain,
+        )
+    return CosConfig(
+        Region=COS_REGION,
+        SecretId=COS_SECRET_ID,
+        SecretKey=COS_SECRET_KEY,
+        Scheme="https",
+    )
+
+
+def _cos_client_signature() -> str:
+    """Cache key for the process-wide client. Secret key stays out of this string."""
+    return "|".join((COS_REGION, COS_SECRET_ID, COS_BUCKET, cos_custom_domain()))
 
 
 def get_cos_client() -> Optional[Any]:
@@ -132,21 +250,16 @@ def get_cos_client() -> Optional[Any]:
     Reuses one client per process — CosS3Client construction logs connection-pool
     setup at DEBUG and is unnecessary per showcase asset request.
     """
-    if _COS_CLIENT_HOLDER.client is not None:
+    signature = _cos_client_signature()
+    if _COS_CLIENT_HOLDER.client is not None and _COS_CLIENT_HOLDER.signature == signature:
         return _COS_CLIENT_HOLDER.client
-    if not cos_sdk_available():
+    config = build_cos_config()
+    if config is None or CosS3Client is None:
+        _COS_CLIENT_HOLDER.client = None
+        _COS_CLIENT_HOLDER.signature = ""
         return None
-    if not cos_credentials_configured():
-        return None
-    if CosConfig is None or CosS3Client is None:
-        return None
-    config = CosConfig(
-        Region=COS_REGION,
-        SecretId=COS_SECRET_ID,
-        SecretKey=COS_SECRET_KEY,
-        Scheme="https",
-    )
     _COS_CLIENT_HOLDER.client = CosS3Client(config)
+    _COS_CLIENT_HOLDER.signature = signature
     return _COS_CLIENT_HOLDER.client
 
 

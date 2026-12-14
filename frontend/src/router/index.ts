@@ -285,6 +285,39 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
+    path: '/certification/courses',
+    name: 'TrainingCenterCourses',
+    component: () => import('@/pages/TrainingCenterCoursesPage.vue'),
+    meta: {
+      requiresAuth: true,
+      requiresCertification: true,
+      layout: 'main',
+      ...pageTitle('trainingCenterCourses'),
+    },
+  },
+  {
+    path: '/certification/courses/:lessonId',
+    name: 'TrainingCenterLesson',
+    component: () => import('@/pages/TrainingCenterLessonPage.vue'),
+    meta: {
+      requiresAuth: true,
+      requiresCertification: true,
+      layout: 'main',
+      ...pageTitle('trainingCenterLesson'),
+    },
+  },
+  {
+    path: '/certification/certificate',
+    name: 'TrainingCenterCertificate',
+    component: () => import('@/pages/TrainingCenterCertificatePage.vue'),
+    meta: {
+      requiresAuth: true,
+      requiresCertification: true,
+      layout: 'main',
+      ...pageTitle('trainingCenterCertificate'),
+    },
+  },
+  {
     path: '/certification/library',
     name: 'CertificationLibrary',
     component: () => import('@/pages/CertificationLibraryPage.vue'),

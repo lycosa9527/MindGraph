@@ -58,6 +58,13 @@ from models.domain.training import (
     TrainingCourseStep,
 )
 from models.domain.certification import CertAttempt, CertCertificate, CertExam, CertQuestion
+from models.domain.training_center import (
+    TrainingCenterChapter,
+    TrainingCenterCourse,
+    TrainingCenterLesson,
+    TrainingCenterSettings,
+    TrainingCenterWatch,
+)
 from models.domain.library_demo import UserLibraryDemo
 from models.domain.user_dropdown import UserDropdownItem
 from models.domain.clip_lesson import ClipLesson, ClipLessonChapter, ClipLessonComment
@@ -244,6 +251,11 @@ __all__ = [
     "CertExam",
     "CertAttempt",
     "CertCertificate",
+    "TrainingCenterSettings",
+    "TrainingCenterCourse",
+    "TrainingCenterLesson",
+    "TrainingCenterChapter",
+    "TrainingCenterWatch",
     "UserDropdownItem",
     "UserLibraryDemo",
     "ClipLesson",

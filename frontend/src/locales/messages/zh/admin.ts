@@ -2035,6 +2035,6 @@ export default {
   'admin.adminActivities.action.billing.pay': '发起了支付',
   'admin.adminActivities.action.billing.subscribe': '发起了订阅',
   'admin.adminActivities.action.billing.cancel': '取消了订阅',
-  'admin.feature.certification': '教师认证',
-  'admin.feature.certificationHint': '从题库为每位教师另抽一份试卷。交卷后只给分数，不公布题目对错。默认关闭。',
+  'admin.feature.certification': '培训中心',
+  'admin.feature.certificationHint': '素养评测、不可快进的课程视频，以及看完并通过后下载的证书。默认关闭。',
 } as const

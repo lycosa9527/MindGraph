@@ -137,7 +137,12 @@
       return false;
     }
     const host = parsed.hostname;
-    if (host === "www.mindspringedu.com" || host === "mg.mindspringedu.com" || host === "test.mindspringedu.com") {
+    if (
+      host === "www.mindspringedu.com" ||
+      host === "mg.mindspringedu.com" ||
+      host === "bayi.mindspringedu.com" ||
+      host === "test.mindspringedu.com"
+    ) {
       return true;
     }
     return (host === "localhost" || host === "127.0.0.1") && parsed.port === "9527";

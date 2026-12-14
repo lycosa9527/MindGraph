@@ -1,5 +1,5 @@
 /**
- * useDiagramImport - Import `.mg`, `.cmap`, XMind / FreeMind / EdrawMind, or a hand-drawn photo.
+ * useDiagramImport - Import `.mg`, `.cmap`, XMind / MindManager / iMindMap / FreeMind / EdrawMind, or a hand-drawn photo.
  * Validates spec and stores in sessionStorage for CanvasPage to load.
  */
 import { ref } from 'vue'
@@ -29,10 +29,28 @@ import { mergeMindMapPresentationExtrasIntoSpec } from '@/utils/mindMapLiveSpecE
 
 const HANDDRAWN_IMAGE_ACCEPT = 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp'
 
-export type DiagramImportExtension = 'mg' | 'cmap' | 'xmind' | 'mm' | 'emmx'
+export type DiagramImportExtension =
+  'mg' | 'cmap' | 'xmind' | 'mmap' | 'xmmap' | 'imx' | 'mm' | 'emmx'
 
-const MIND_MAP_FILE_IMPORT: readonly DiagramImportExtension[] = ['mg', 'xmind', 'mm', 'emmx']
-const CONCEPT_MAP_IMPORT: readonly DiagramImportExtension[] = ['mg', 'cmap', 'xmind', 'mm', 'emmx']
+const MIND_MAP_FILE_IMPORT: readonly DiagramImportExtension[] = [
+  'mg',
+  'xmind',
+  'mmap',
+  'xmmap',
+  'imx',
+  'mm',
+  'emmx',
+]
+const CONCEPT_MAP_IMPORT: readonly DiagramImportExtension[] = [
+  'mg',
+  'cmap',
+  'xmind',
+  'mmap',
+  'xmmap',
+  'imx',
+  'mm',
+  'emmx',
+]
 
 function extensionsToAcceptAttr(extensions: readonly DiagramImportExtension[]): string {
   return extensions.map((ext) => `.${ext}`).join(',')
@@ -40,7 +58,16 @@ function extensionsToAcceptAttr(extensions: readonly DiagramImportExtension[]): 
 
 function importExtension(fileName: string): DiagramImportExtension | null {
   const lowerName = fileName.toLowerCase()
-  const known: readonly DiagramImportExtension[] = ['xmind', 'emmx', 'cmap', 'mm', 'mg']
+  const known: readonly DiagramImportExtension[] = [
+    'xmind',
+    'emmx',
+    'cmap',
+    'xmmap',
+    'mmap',
+    'imx',
+    'mm',
+    'mg',
+  ]
   for (const ext of known) {
     if (lowerName.endsWith(`.${ext}`)) return ext
   }
@@ -92,7 +119,7 @@ function isValidImportedDiagramSpec(obj: unknown): obj is Record<string, unknown
   return isValidMindGraphEncryptedExport(obj)
 }
 
-/** XMind / FreeMind / EdrawMind tree: topic plus branch lists, laid out on load. */
+/** Imported mind-map tree: topic plus branch lists, laid out on load. */
 function isImportedMindMapTree(spec: Record<string, unknown>): boolean {
   if (typeof spec.topic !== 'string' || spec.topic.trim().length === 0) return false
   const buckets = [spec.children, spec.leftBranches, spec.rightBranches]

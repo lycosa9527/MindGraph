@@ -15,7 +15,7 @@ Use this when rolling hardened MindGraph to **www.mindspringedu.com** (or any TL
 | `FEATURE_OAUTH_LOGIN` | **Removed.** Delete from `.env`. A leftover value is ignored (startup warning); it does not enable QR login. |
 | `WECHAT_OAUTH_APP_ID` + `WECHAT_OAUTH_APP_SECRET` | Required when `FEATURE_WECHAT_LOGIN=True`; both empty leaves WeChat off; one-sided pair aborts startup |
 | `EXTERNAL_BASE_URL` | HTTPS public origin for OAuth callbacks and Alipay `return_url` (warns if unset while WeChat or DingTalk OAuth is on) |
-| `COLLAB_WS_ALLOWED_ORIGINS` | When non-empty, cookie-authenticated WebSocket upgrades also accept `https://www.mindspringedu.com` and the legacy `https://mg.mindspringedu.com`. The list does not have to name either host. Plain `http` stays rejected. Leave unset to keep the check off. |
+| `COLLAB_WS_ALLOWED_ORIGINS` | When non-empty, cookie-authenticated WebSocket upgrades accept an HTTPS `Origin` whose host equals this request's `Host` (so `bayi` and `test` work without being listed; the proxy must keep `Host $host`), plus `https://www.mindspringedu.com` and the legacy `https://mg.mindspringedu.com`. The list does not have to name those hosts. `X-Forwarded-Host` is not an allow signal. Plain `http` on a public host stays rejected. Leave unset to keep the check off. |
 | `ALIPAY_APP_ID` + `ALIPAY_NOTIFY_BASE_URL` + merchant keys | Required when `FEATURE_MARKETS=True` or `FEATURE_THINKING_COINS=True`. Live checkout also requires `ALIPAY_SELLER_ID` unless the app certificate supplies the merchant PID. See [Alipay rollout and reconciliation](alipay_operations.md). |
 | `ENTERPRISE_MODE_PUBLIC_ACK=I_UNDERSTAND_PUBLIC_EXPOSURE_RISK` | `AUTH_MODE=enterprise` |
 

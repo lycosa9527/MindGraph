@@ -19,6 +19,7 @@
   /** @type {readonly { id: string, url: string, labelKey: string }[]} */
   const BASE_URL_PRESETS = Object.freeze([
     { id: "production", url: "https://www.mindspringedu.com", labelKey: "baseUrlPresetProduction" },
+    { id: "bayi", url: "https://bayi.mindspringedu.com", labelKey: "baseUrlPresetBayi" },
     { id: "test", url: "https://test.mindspringedu.com", labelKey: "baseUrlPresetTest" },
     { id: "local", url: "http://localhost:9527", labelKey: "baseUrlPresetLocal" },
   ]);
@@ -93,7 +94,7 @@
 
   /**
    * Resolve stored settings or preset id to the canonical API origin for one of the
-   * three MindGraph servers (production, test, local).
+   * MindGraph servers (production, Bayi, test, local).
    * @param {string | undefined} storedUrlOrPresetId
    * @returns {string}
    */

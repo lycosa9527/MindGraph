@@ -8,6 +8,14 @@ from pathlib import Path
 from services.utils import aliyun_oss_client, backup_scheduler, oss_backup_store
 
 
+def test_oss_endpoint_is_cname_for_custom_domain_only() -> None:
+    """A custom domain is a CNAME. An Aliyun regional host is not."""
+    assert aliyun_oss_client.oss_endpoint_is_cname("https://ossbucket.mindspringedu.com") is True
+    assert aliyun_oss_client.oss_endpoint_is_cname("https://oss-cn-beijing.aliyuncs.com") is False
+    assert aliyun_oss_client.oss_endpoint_is_cname("https://mindgraph.oss-cn-beijing.aliyuncs.com") is False
+    assert aliyun_oss_client.oss_endpoint_is_cname("") is False
+
+
 def test_oss_object_key_uses_prefix(monkeypatch) -> None:
     """Local dumps land under the dev_roy/backups prefix."""
     monkeypatch.setenv("OSS_KEY_PREFIX", "dev_roy/backups")

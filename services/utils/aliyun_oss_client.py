@@ -3,7 +3,9 @@ Aliyun Object Storage Service (OSS) client helpers.
 
 Auth: OSS_ACCESS_KEY_ID / OSS_ACCESS_KEY_SECRET for a RAM user scoped to one bucket.
 Bucket: OSS_BUCKET / OSS_REGION. OSS_ENDPOINT overrides the public endpoint.
-App objects use OSS_KEY_PREFIX (local dev: ``dev_roy/backups``).
+A host outside ``*.aliyuncs.com`` is the custom domain bound to the bucket
+(CNAME): the client does not prefix the bucket name. App objects use
+OSS_KEY_PREFIX (local dev: ``dev_roy/backups``).
 
 Used by the daily backup mirror. VibeFlow reads a different prefix in the same bucket.
 
@@ -21,6 +23,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+from urllib.parse import urlparse
 
 logger = logging.getLogger(__name__)
 
@@ -78,7 +81,7 @@ def oss_region() -> str:
 
 
 def oss_endpoint() -> str:
-    """Public HTTPS endpoint for the bucket region."""
+    """Public HTTPS endpoint for the bucket region, or a custom domain."""
     configured = os.getenv("OSS_ENDPOINT", "").strip()
     if configured:
         return configured
@@ -86,6 +89,23 @@ def oss_endpoint() -> str:
     if not region:
         return ""
     return f"https://oss-{region}.aliyuncs.com"
+
+
+def oss_endpoint_is_cname(endpoint: Optional[str] = None) -> bool:
+    """True when the endpoint is a custom domain bound to the bucket.
+
+    Aliyun regional hosts (``*.aliyuncs.com``) keep the bucket name in the
+    request host. A custom domain is already that host, so oss2 must be told
+    ``is_cname=True`` or it prefixes the bucket name again.
+    """
+    raw = oss_endpoint() if endpoint is None else endpoint.strip()
+    if not raw:
+        return False
+    parsed = urlparse(raw if "://" in raw else f"https://{raw}")
+    host = (parsed.hostname or "").lower().rstrip(".")
+    if not host or host.endswith(".aliyuncs.com"):
+        return False
+    return True
 
 
 def normalized_oss_prefix(prefix: Optional[str] = None) -> str:
@@ -117,11 +137,13 @@ def get_oss_bucket() -> Optional[Any]:
     endpoint = oss_endpoint()
     if not endpoint:
         return None
-    signature = "|".join((oss_access_key_id(), oss_bucket_name(), oss_region(), endpoint))
+    cname = oss_endpoint_is_cname(endpoint)
+    cname_flag = "cname" if cname else "regional"
+    signature = "|".join((oss_access_key_id(), oss_bucket_name(), oss_region(), endpoint, cname_flag))
     if _OSS_BUCKET_HOLDER.bucket is not None and _OSS_BUCKET_HOLDER.signature == signature:
         return _OSS_BUCKET_HOLDER.bucket
     auth = oss2.Auth(oss_access_key_id(), oss_access_key_secret())
-    bucket = oss2.Bucket(auth, endpoint, oss_bucket_name())
+    bucket = oss2.Bucket(auth, endpoint, oss_bucket_name(), is_cname=cname)
     _OSS_BUCKET_HOLDER.bucket = bucket
     _OSS_BUCKET_HOLDER.signature = signature
     return bucket

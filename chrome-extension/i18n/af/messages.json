@@ -291,6 +291,10 @@
     "message": "www.mindspringedu.com",
     "description": "Production server preset"
   },
+  "baseUrlPresetBayi": {
+    "message": "bayi.mindspringedu.com",
+    "description": "Bayi server preset"
+  },
   "baseUrlPresetTest": {
     "message": "test.mindspringedu.com",
     "description": "Test server preset"

@@ -350,6 +350,22 @@ const mindmateUnreadLabel = computed(() => {
               <I18nText k="sidebar.certificationExam" />
             </button>
             <button
+              type="button"
+              class="nav-subitem"
+              :class="s.certificationSubItemClass('courses')"
+              @click="s.navigateCertificationSub('courses')"
+            >
+              <I18nText k="sidebar.trainingCenterCourses" />
+            </button>
+            <button
+              type="button"
+              class="nav-subitem"
+              :class="s.certificationSubItemClass('certificate')"
+              @click="s.navigateCertificationSub('certificate')"
+            >
+              <I18nText k="sidebar.trainingCenterCertificate" />
+            </button>
+            <button
               v-if="s.canAuthorCertification"
               type="button"
               class="nav-subitem"

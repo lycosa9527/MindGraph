@@ -254,7 +254,9 @@ export default {
     '《{title}》是一張概念圖，用來搭建知識之間的關係。概念用帶說明的線連起來，學生能講出它們為什麼相連。',
   'sidebar.demo.caption.fallback':
     '《{title}》把這個內容畫成一張圖。學生不用只靠一段話，就能看見事物之間怎麼連在一起。',
-  'sidebar.certification': '認證',
-  'sidebar.certificationExam': '考試',
+  'sidebar.certification': '培訓中心',
+  'sidebar.certificationExam': '素養評測',
+  'sidebar.trainingCenterCourses': '課程學習',
+  'sidebar.trainingCenterCertificate': '獲取證書',
   'sidebar.certificationLibrary': '題庫',
 } as const

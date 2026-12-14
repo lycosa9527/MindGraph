@@ -246,4 +246,6 @@ export default {
   'sidebar.certification': 'Certification',
   'sidebar.certificationExam': 'Exam',
   'sidebar.certificationLibrary': 'Question bank',
+  'sidebar.trainingCenterCourses': 'Courses',
+  'sidebar.trainingCenterCertificate': 'Certificate',
 } as const

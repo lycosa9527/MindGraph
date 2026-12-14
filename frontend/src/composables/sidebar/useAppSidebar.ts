@@ -632,17 +632,30 @@ export function useAppSidebar() {
     }
   }
 
-  function certificationSubItemClass(name: 'exam' | 'library') {
+  function certificationSubItemClass(name: 'exam' | 'courses' | 'certificate' | 'library') {
     const path = router.currentRoute.value.path
     const active =
-      name === 'library' ? path.startsWith('/certification/library') : path === '/certification'
+      name === 'library'
+        ? path.startsWith('/certification/library')
+        : name === 'courses'
+          ? path.startsWith('/certification/courses')
+          : name === 'certificate'
+            ? path.startsWith('/certification/certificate')
+            : path === '/certification'
     return { 'is-active': active }
   }
 
-  function navigateCertificationSub(name: 'exam' | 'library') {
+  function navigateCertificationSub(name: 'exam' | 'courses' | 'certificate' | 'library') {
     if (name === 'library' && !canAuthorCertification.value) return
     expandedPanel.value = 'certification'
-    const target = name === 'library' ? '/certification/library' : '/certification'
+    const target =
+      name === 'library'
+        ? '/certification/library'
+        : name === 'courses'
+          ? '/certification/courses'
+          : name === 'certificate'
+            ? '/certification/certificate'
+            : '/certification'
     if (router.currentRoute.value.path !== target) {
       void router.push(target)
     }

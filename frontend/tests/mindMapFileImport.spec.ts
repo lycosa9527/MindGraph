@@ -1,5 +1,5 @@
 /**
- * XMind, FreeMind, and EdrawMind files become a mind-map spec the canvas can lay out.
+ * XMind, MindManager, iMindMap, FreeMind, and EdrawMind files become a mind-map spec.
  */
 import { strToU8, zipSync } from 'fflate'
 import { describe, expect, it } from 'vitest'
@@ -10,7 +10,12 @@ import {
   MINDMAP_FILE_PARSE_FAILED,
   decodeMindMapInterchangeToSpec,
 } from '@/utils/mindMapFileImport'
-import { mindMapNodeSide } from '@/utils/mindMapLocation'
+import { materializeImportedMindMapAssociations } from '@/utils/mindMapFileImportAssociations'
+import {
+  isMindMapAssociationConnection,
+  mindMapLocationPathKey,
+  mindMapNodeSide,
+} from '@/utils/mindMapLocation'
 
 function toArrayBuffer(bytes: Uint8Array): ArrayBuffer {
   return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer
@@ -20,13 +25,21 @@ function textBytes(text: string): ArrayBuffer {
   return toArrayBuffer(strToU8(text))
 }
 
-function zipBytes(files: Record<string, string>): ArrayBuffer {
+function zipBytes(files: Record<string, string | Uint8Array>): ArrayBuffer {
   const packed: Record<string, Uint8Array> = {}
   for (const [name, text] of Object.entries(files)) {
-    packed[name] = strToU8(text)
+    packed[name] = typeof text === 'string' ? strToU8(text) : text
   }
   return toArrayBuffer(zipSync(packed))
 }
+
+/** 1×1 PNG. Extensionless zip entries must still be kept for xap: and appcell images. */
+const TINY_PNG = Uint8Array.from(
+  atob(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='
+  ),
+  (char) => char.charCodeAt(0)
+)
 
 function l1Texts(spec: Record<string, unknown>, side: 'left' | 'right'): string[] {
   const loaded = loadMindMapSpec(spec, { canvasMode: 'legacy' })
@@ -326,7 +339,245 @@ describe('decodeMindMapInterchangeToSpec', () => {
     ).toThrow(MINDMAP_FILE_PARSE_FAILED)
   })
 
-  it('rejects a file that is not one of the three formats', () => {
+  it('keeps an XMind summary brace, link, and relationship', () => {
+    const spec = decodeMindMapInterchangeToSpec(
+      'xmind',
+      zipBytes({
+        'content.json': JSON.stringify([
+          {
+            rootTopic: {
+              id: 'root',
+              title: 'Root',
+              children: {
+                attached: [
+                  {
+                    id: 'a',
+                    title: 'A',
+                    href: 'https://example.com/a',
+                    markers: [{ markerId: 'priority-1' }],
+                    position: { x: 120, y: 0 },
+                    summaries: [{ id: 'sm1', range: '(0,1)', topicId: 'sum1' }],
+                    boundaries: [{ id: 'b1', title: 'Group A', range: '(0,1)' }],
+                    children: {
+                      attached: [
+                        { id: 'a1', title: 'A1' },
+                        { id: 'a2', title: 'A2' },
+                      ],
+                      summary: [{ id: 'sum1', title: 'Summary of A' }],
+                    },
+                  },
+                  { id: 'b', title: 'B', position: { x: 80, y: 40 } },
+                ],
+              },
+            },
+            relationships: [{ id: 'rel1', end1Id: 'a', end2Id: 'b', title: 'A to B' }],
+          },
+        ]),
+      }),
+      'relations.xmind'
+    )
+    expect(allBranchTexts(spec)).toEqual(['A', 'A1', 'A2', 'B'])
+    expect(spec._mindmap_summaries).toEqual([
+      { id: 'import-summary-1', text: 'Summary of A', coveredPaths: ['r/0/0', 'r/0/1'] },
+    ])
+    expect(spec._mindmap_adornments).toMatchObject({
+      'r/0': { href: 'https://example.com/a', icon: '🔴' },
+    })
+    const loaded = loadMindMapSpec(spec, { canvasMode: 'legacy' })
+    materializeImportedMindMapAssociations(loaded, spec._mindmap_import_associations)
+    const association = loaded.connections.find((edge) => isMindMapAssociationConnection(edge))
+    expect(association?.label).toBe('A to B')
+    const source = loaded.nodes.find((node) => node.id === association?.source)
+    const target = loaded.nodes.find((node) => node.id === association?.target)
+    expect([source?.text, target?.text].sort()).toEqual(['A', 'B'])
+    const a = loaded.nodes.find((node) => node.text === 'A')
+    expect(a && mindMapLocationPathKey(a.id, loaded.connections, { nodes: loaded.nodes })).toBe(
+      'r/0'
+    )
+  })
+
+  it('keeps a prefixed XMind marker and an extensionless resource image', () => {
+    const spec = decodeMindMapInterchangeToSpec(
+      'xmind',
+      zipBytes({
+        'content.json': JSON.stringify({
+          rootTopic: {
+            title: 'Markers',
+            children: {
+              attached: [
+                {
+                  title: 'Flagged',
+                  markers: [{ markerId: 'org.xmind.ui.flag-green' }],
+                  image: { src: 'xap:resources/pic' },
+                },
+              ],
+            },
+          },
+        }),
+        'resources/pic': TINY_PNG,
+      }),
+      'markers.xmind'
+    )
+    expect(spec._mindmap_adornments).toMatchObject({
+      'r/0': { icon: '🚩', imageUrl: expect.stringMatching(/^data:image\/png;base64,/) },
+    })
+  })
+
+  it('keys links to the clockwise split used when a file records no sides', () => {
+    const spec = decodeMindMapInterchangeToSpec(
+      'xmind',
+      zipBytes({
+        'content.json': JSON.stringify({
+          rootTopic: {
+            id: 'root',
+            title: 'Clock',
+            children: {
+              attached: [
+                { id: 'a', title: 'A' },
+                { id: 'b', title: 'B' },
+                { id: 'c', title: 'C', href: 'https://example.com/c' },
+                { id: 'd', title: 'D', href: 'https://example.com/d' },
+              ],
+            },
+          },
+          relationships: [{ end1Id: 'a', end2Id: 'd', title: 'across' }],
+        }),
+      }),
+      'clock.xmind'
+    )
+    const loaded = loadMindMapSpec(spec, { canvasMode: 'legacy' })
+    const pathOf = (text: string): string | null => {
+      const node = loaded.nodes.find((item) => item.text === text)
+      return node
+        ? mindMapLocationPathKey(node.id, loaded.connections, { nodes: loaded.nodes })
+        : null
+    }
+    expect(pathOf('D')).toBe('l/2')
+    expect(pathOf('C')).toBe('l/3')
+    expect(spec._mindmap_adornments).toMatchObject({
+      'l/2': { href: 'https://example.com/d' },
+      'l/3': { href: 'https://example.com/c' },
+    })
+    materializeImportedMindMapAssociations(loaded, spec._mindmap_import_associations)
+    const association = loaded.connections.find((edge) => isMindMapAssociationConnection(edge))
+    expect(association?.label).toBe('across')
+    const ends = [association?.source, association?.target]
+      .map((id) => loaded.nodes.find((node) => node.id === id)?.text)
+      .sort()
+    expect(ends).toEqual(['A', 'D'])
+  })
+
+  it('reads a MindManager map, including side, link, and a floating topic', () => {
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+      <ap:Map xmlns:ap="http://schemas.mindjet.com/MindManager/Application/2003">
+        <ap:OneTopic>
+          <ap:Topic OId="root">
+            <ap:Text PlainText="Plan"/>
+            <ap:SubTopics>
+              <ap:Topic OId="research">
+                <ap:Text PlainText="Research"/>
+                <ap:Offset CX="-40" CY="0"/>
+                <ap:IconsGroup><ap:Icons><ap:Icon IconType="urn:mindjet:Priority1"/></ap:Icons></ap:IconsGroup>
+                <ap:SubTopics><ap:Topic OId="market"><ap:Text PlainText="Market"/></ap:Topic></ap:SubTopics>
+              </ap:Topic>
+              <ap:Topic OId="launch">
+                <ap:Text PlainText="Launch"/>
+                <ap:Offset CX="80" CY="0"/>
+                <ap:Hyperlink Url="https://example.com/launch"/>
+                <ap:NotesGroup><ap:NotesXhtmlData><html><body><p>Leave this note off the title.</p></body></html></ap:NotesXhtmlData></ap:NotesGroup>
+              </ap:Topic>
+            </ap:SubTopics>
+          </ap:Topic>
+        </ap:OneTopic>
+        <ap:FloatingTopics>
+          <ap:Topic OId="legend"><ap:Text PlainText="Legend"/></ap:Topic>
+        </ap:FloatingTopics>
+        <ap:Relationships>
+          <ap:Relationship>
+            <ap:Text PlainText="feeds"/>
+            <ap:ConnectionGroup Index="0"><ap:Connection><ap:ObjectReference OIdRef="research"/></ap:Connection></ap:ConnectionGroup>
+            <ap:ConnectionGroup Index="1"><ap:Connection><ap:ObjectReference OIdRef="launch"/></ap:Connection></ap:ConnectionGroup>
+          </ap:Relationship>
+        </ap:Relationships>
+      </ap:Map>`
+    const spec = decodeMindMapInterchangeToSpec(
+      'mmap',
+      zipBytes({ 'Document.xml': xml }),
+      'plan.mmap'
+    )
+    expect(spec.topic).toBe('Plan')
+    expect(l1Texts(spec, 'left')).toEqual(['Research'])
+    expect(l1Texts(spec, 'right')).toEqual(['Launch', 'Legend'])
+    expect(allBranchTexts(spec)).toEqual(['Research', 'Market', 'Launch', 'Legend'])
+    expect(spec._mindmap_adornments).toMatchObject({
+      'l/2': { icon: '1️⃣' },
+      'r/0': { href: 'https://example.com/launch' },
+    })
+    expect(spec._mindmap_import_associations).toEqual([
+      { sourcePath: 'l/2', targetPath: 'r/0', label: 'feeds' },
+    ])
+    expect(() =>
+      decodeMindMapInterchangeToSpec('xmmap', textBytes(xml), 'plan.xmmap')
+    ).not.toThrow()
+  })
+
+  it('reads an iMindMap graph of branch edges and branch boxes', () => {
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+      <mmGraphModel><root>
+        <floatingIdea id="center">
+          <properties as="value">
+            <property key="com.thinkbuzan.gaia.cell.text">freeCode</property>
+            <propertylist key="com.thinkbuzan.gaia.cell.hyperlinks">
+              <property><hyperlink><link>www.example.com</link><linkType>WEB</linkType></hyperlink></property>
+            </propertylist>
+          </properties>
+          <mxGeometry as="geometry" x="1000" y="500"/>
+        </floatingIdea>
+        <branch edge="1" id="branch-html" source="center" target="joint-html">
+          <properties as="value">
+            <property key="com.thinkbuzan.gaia.cell.order">1</property>
+            <property key="com.thinkbuzan.gaia.cell.text">HTML</property>
+          </properties>
+        </branch>
+        <branchNode id="joint-html"><mxGeometry as="geometry" x="1400" y="400"/></branchNode>
+        <branch edge="1" id="edge-box" source="joint-html" target="box-css">
+          <properties as="value"><property key="com.thinkbuzan.gaia.cell.order">1</property></properties>
+        </branch>
+        <branchBox id="box-css">
+          <properties as="value">
+            <property key="com.thinkbuzan.gaia.cell.order">1</property>
+            <property key="com.thinkbuzan.gaia.cell.text">CSS</property>
+          </properties>
+          <mxGeometry as="geometry" x="1600" y="380"/>
+        </branchBox>
+        <floatingIdea id="float">
+          <properties as="value"><property key="com.thinkbuzan.gaia.cell.text">Notes</property></properties>
+          <mxGeometry as="geometry" x="600" y="700"/>
+        </floatingIdea>
+        <branch edge="1" id="branch-ps" source="float" target="joint-ps">
+          <properties as="value"><property key="com.thinkbuzan.gaia.cell.text">PS</property></properties>
+        </branch>
+        <branchNode id="joint-ps"><mxGeometry as="geometry" x="500" y="760"/></branchNode>
+        <appcell id="ps-image" parent="branch-ps" style="shape=image;image=pic1"/>
+      </root></mmGraphModel>`
+    const spec = decodeMindMapInterchangeToSpec(
+      'imx',
+      zipBytes({ 'data.xml': xml, 'data/pic1': TINY_PNG }),
+      'map.imx'
+    )
+    expect(spec.topic).toBe('freeCode')
+    expect(l1Texts(spec, 'right')).toEqual(['HTML'])
+    expect(l1Texts(spec, 'left')).toEqual(['Notes'])
+    const loaded = loadMindMapSpec(spec, { canvasMode: 'legacy' })
+    expect(parentText(loaded.nodes, loaded.connections, 'CSS')).toBe('HTML')
+    expect(parentText(loaded.nodes, loaded.connections, 'PS')).toBe('Notes')
+    expect(spec._mindmap_adornments).toMatchObject({
+      topic: { href: 'https://www.example.com' },
+      'l/1/0': { imageUrl: expect.stringMatching(/^data:image\/png;base64,/) },
+    })
+  })
+
+  it('rejects a file that is not one of the interchange formats', () => {
     expect(() => decodeMindMapInterchangeToSpec('mm', textBytes('not xml'), 'bad.mm')).toThrow(
       MINDMAP_FILE_PARSE_FAILED
     )
@@ -336,5 +587,11 @@ describe('decodeMindMapInterchangeToSpec', () => {
     expect(() => decodeMindMapInterchangeToSpec('emmx', textBytes('nope'), 'bad.emmx')).toThrow(
       MINDMAP_FILE_PARSE_FAILED
     )
+    expect(() => decodeMindMapInterchangeToSpec('mmap', textBytes('nope'), 'bad.mmap')).toThrow(
+      MINDMAP_FILE_PARSE_FAILED
+    )
+    expect(() =>
+      decodeMindMapInterchangeToSpec('imx', zipBytes({ 'readme.txt': 'hi' }), 'bad.imx')
+    ).toThrow(MINDMAP_FILE_PARSE_FAILED)
   })
 })

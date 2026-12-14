@@ -1958,6 +1958,6 @@ export default {
   'admin.adminActivities.action.billing.pay': 'Started a payment',
   'admin.adminActivities.action.billing.subscribe': 'Started a subscription',
   'admin.adminActivities.action.billing.cancel': 'Cancelled a subscription',
-  'admin.feature.certification': 'Teacher certification',
-  'admin.feature.certificationHint': 'Each teacher draws a different paper from the question bank. After submit, only the score is shown. Off by default.',
+  'admin.feature.certification': 'Training center',
+  'admin.feature.certificationHint': 'Literacy assessment, course video that cannot be skipped forward, and a certificate after the hours and a passing exam. Off by default.',
 } as const

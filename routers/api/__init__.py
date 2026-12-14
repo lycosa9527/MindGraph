@@ -62,6 +62,7 @@ from . import (
     workshop_ws,
     training_routes,
     certification_routes,
+    training_center_routes,
     training_remote_ws,
     slides_remote_routes,
     slides_remote_ws,
@@ -144,6 +145,7 @@ router.include_router(diagram_node_ops.router)
 router.include_router(workshop_ws.router)
 router.include_router(training_routes.router)
 router.include_router(certification_routes.router)
+router.include_router(training_center_routes.router)
 router.include_router(training_remote_ws.router)
 router.include_router(slides_remote_routes.router)
 router.include_router(slides_remote_ws.router)

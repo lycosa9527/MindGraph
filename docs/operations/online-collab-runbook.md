@@ -77,7 +77,7 @@ Check these when collaboration degrades:
 
 ### Users Cannot Join
 
-1. Confirm `COLLAB_WS_ALLOWED_ORIGINS` contains the exact browser origin. The canonical origin is `https://www.mindspringedu.com`. `https://mg.mindspringedu.com` is still accepted whenever that allowlist is non-empty.
+1. Confirm `COLLAB_WS_ALLOWED_ORIGINS` is set and the proxy sends `Host` as the public name (`proxy_set_header Host $host`). That HTTPS origin is accepted, and so are `https://www.mindspringedu.com` and the legacy `https://mg.mindspringedu.com`. A different public origin must be named in the list. Plain `http` stays rejected. A rejection log includes `host=`.
 2. Confirm the JWT on the WebSocket URL is valid and not expired.
 3. Check join rate-limit settings and Redis availability.
 4. Verify the workshop code exists in Redis `sessionmeta` and in PostgreSQL

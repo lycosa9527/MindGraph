@@ -100,7 +100,7 @@ export default {
   'canvas.worksheetText.compareCaptureFailed': '雙圖對比匯出失敗，請稍後重試。',
   'canvas.worksheetText.compareNeedTwo': '請為左右兩側各選擇一個圖示來源。',
   'canvas.import.invalidFile':
-    '無效的圖示檔案。請選擇 MindGraph 的 MG、CmapTools 的 CMAP、XMind、FreeMind 的 MM，或 EdrawMind 的 EMMX 檔案。',
+    '無效的圖示文件。請選擇 MindGraph 的 MG、CmapTools 的 CMAP、XMind、MindManager 的 MMAP 或 XMMAP、iMindMap 的 IMX、FreeMind 的 MM，或 EdrawMind 的 EMMX 文件。',
   'canvas.import.parseError': '無法解析圖示文件，請重試',
   'canvas.import.cmapHeuristicSemantics':
     '該 CmapTools 文件使用文本順序回退推導連線關係，請在畫布上對照原圖核驗。',

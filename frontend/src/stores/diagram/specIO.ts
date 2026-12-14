@@ -31,6 +31,7 @@ import {
 } from '@/utils/llmExportWatermark'
 import { readMindMapAdornments } from '@/utils/mindMapAdornments'
 import { isMindMapV2FamilyMode, resolveSessionMindMapCanvasMode } from '@/utils/mindMapCanvasMode'
+import { materializeImportedMindMapAssociations } from '@/utils/mindMapFileImportAssociations'
 import { scheduleMindMapRelayoutWhenFontsLoad } from '@/utils/mindMapFontRelayout'
 import {
   collapseDuplicateMindMapNodes,
@@ -374,6 +375,7 @@ export function useSpecIOSlice(ctx: DiagramContext) {
               '_import_hints',
               '_import_cmap_fit_view_pending',
               '_import_cmap_measured_relax_pending',
+              '_mindmap_import_associations',
               '_doubleBubbleMapNodeSizes',
               '_doubleBubbleMeasureHints',
               'secondary',
@@ -393,6 +395,7 @@ export function useSpecIOSlice(ctx: DiagramContext) {
 
     if (diagramTypeValue === 'mindmap' || diagramTypeValue === 'mind_map') {
       if (ctx.data.value) {
+        materializeImportedMindMapAssociations(ctx.data.value, spec._mindmap_import_associations)
         hydrateMindMapCanvasStylesOnLoad(ctx.data.value, sessionCanvasMode)
         resyncMindMapConnectionStrokeColorsForActiveMode(
           diagramTypeValue,

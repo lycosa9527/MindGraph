@@ -11,11 +11,16 @@ from __future__ import annotations
 import logging
 import os
 from typing import Any, FrozenSet
+from urllib.parse import urlsplit
 
 from starlette.datastructures import Headers
 
 from utils.public_hosts import FIRST_PARTY_HTTPS_ORIGINS
-from utils.public_https_url import normalize_external_base_url
+from utils.public_https_url import (
+    is_loopback_host,
+    normalize_external_base_url,
+    strip_leading_http_schemes,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -78,6 +83,43 @@ def load_collab_ws_allowed_origins_env() -> FrozenSet[str]:
     return expand_mindgraph_https_siblings(frozenset(configured | first_party_ws_origins_from_env()))
 
 
+def _host_port(raw_host: str) -> tuple[str, int | None]:
+    """Hostname and port from a ``Host`` header value."""
+    raw = strip_leading_http_schemes(raw_host).split(",")[0].strip()
+    if not raw:
+        return "", None
+    parts = urlsplit(raw if "://" in raw else f"//{raw}")
+    return (parts.hostname or "").lower(), parts.port
+
+
+def _ports_match(scheme: str, header_port: int | None, origin_port: int | None) -> bool:
+    """Treat the scheme's default port as omitted."""
+    default = 443 if scheme == "https" else 80
+    left = default if header_port in (None, default) else header_port
+    right = default if origin_port in (None, default) else origin_port
+    return left == right
+
+
+def _origin_matches_this_server(origin: str, headers: Headers) -> bool:
+    """True when the page origin is the ``Host`` on this upgrade.
+
+    Browsers set ``Host`` to the WebSocket URL, and the reverse proxy keeps the
+    public name there (``proxy_set_header Host $host``). ``X-Forwarded-Host`` is
+    not consulted: a direct client can set it, and this app only trusts
+    forwarded headers from a proxy peer. Public hosts must be ``https``.
+    Loopback may be ``http`` when the host and port are the same.
+    """
+    parts = urlsplit(origin)
+    scheme = parts.scheme.lower()
+    origin_host = (parts.hostname or "").lower()
+    if scheme not in ("http", "https") or not origin_host:
+        return False
+    if scheme != "https" and not is_loopback_host(origin_host):
+        return False
+    host, port = _host_port(headers.get("host") or "")
+    return host == origin_host and _ports_match(scheme, port, parts.port)
+
+
 def canvas_collab_websocket_origin_is_allowed(
     headers: Headers,
     allowed_normalized: FrozenSet[str],
@@ -89,6 +131,9 @@ def canvas_collab_websocket_origin_is_allowed(
     When policy is active, browsers send ``Origin``; missing header fails.
     The public site (``EXTERNAL_BASE_URL``) is also first-party — same host as
     the Word Voice dialog and the watch's configured server URL.
+    An HTTPS ``Origin`` whose host and port equal this request's ``Host`` is
+    first-party too, so ``bayi``, ``test``, or any other deployment accepts the
+    page that opened the socket. Plain ``http`` on a public host stays rejected.
     Native / test clients without ``Origin`` can set
     ``COLLAB_WS_ALLOW_MISSING_ORIGIN=1`` to permit empty header when policy is on.
     """
@@ -102,6 +147,8 @@ def canvas_collab_websocket_origin_is_allowed(
         return bool(missing_ok)
 
     cand = normalize_origin_header(raw)
+    if _origin_matches_this_server(cand, headers):
+        return True
     permitted = expand_mindgraph_https_siblings(frozenset(allowed_normalized | first_party_ws_origins_from_env()))
     return cand in permitted
 
@@ -118,9 +165,10 @@ async def close_ws_if_origin_disallowed(websocket: Any, context: str) -> bool:
     if canvas_collab_websocket_origin_is_allowed(websocket.headers, allowed):
         return False
     logger.warning(
-        "[%s] WebSocket origin rejected (CSWSH guard) origin=%s",
+        "[%s] WebSocket origin rejected (CSWSH guard) origin=%s host=%s",
         context,
         websocket.headers.get("origin"),
+        websocket.headers.get("host"),
     )
     try:
         await websocket.close(code=1008, reason="Cross-origin connection is not allowed")

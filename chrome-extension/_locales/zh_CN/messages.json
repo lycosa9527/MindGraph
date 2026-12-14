@@ -291,6 +291,10 @@
     "message": "www.mindspringedu.com",
     "description": "生产环境"
   },
+  "baseUrlPresetBayi": {
+    "message": "bayi.mindspringedu.com",
+    "description": "八一服务器"
+  },
   "baseUrlPresetTest": {
     "message": "test.mindspringedu.com",
     "description": "测试环境"
