@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.272] - 2026-12-15
+
+> **A Bayi MindMate diagram is no longer billed as production user 1.**
+
+### Fixed
+
+- **Bayi MindMate identity** — A phone account on the Bayi server sends `bayi_mg_user_<id>` to Dify. Production still treats `prod_mg_user_<id>` as its own user, so the shared prefix `prod` was charging Demo User (trial, no wallet, diagram price 5). MindMate then showed “思维币不足（当前 0，本次需要 5）”. Vendor UUID logins stay UUIDs. A thread already opened as `prod_mg_user_<id>` keeps that id; a new chat uses `bayi_mg_user_<id>`. Bayi still lists the older threads.
+
+### Tests
+
+- [`tests/utils/test_dify_mindmate_user_id.py`](tests/utils/test_dify_mindmate_user_id.py) and [`tests/test_dify_user_key.py`](tests/test_dify_user_key.py) cover the Bayi id and that a production install does not resolve it.
+
 ## [5.180.271] - 2026-12-14
 
 > **Signing in works again behind a proxy with the default 4 KB header buffer, on a server that turns on captcha, COS, and online video together.**

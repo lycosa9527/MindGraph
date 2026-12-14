@@ -13,7 +13,7 @@ How MindGraph tracks one teacher across web MindMate, Chrome extension, DingTalk
 
 OAuth QR login (WeChat/DingTalk) and **MindBot account bind** are separate flows. Both resolve to the same `users.id` once the teacher is logged in and bound.
 
-`MINDMATE_DIFY_USER_PREFIX` is required (lowercase letters, digits, and single underscores, 1–32). New chats use `{prefix}_mg_user_{pk}`. The history list still queries `mg_user_{pk}`, so threads from before the prefix stay visible. Each developer sets their own `dev_<name>` (`dev_roy`, `dev_alice`) and does not copy someone else's. A school install uses a stable name such as `bayi`, not a `dev_` name. Leave the value unchanged after chats exist under it. Bayi vendor UUIDs are not prefixed. Library save accepts `mg_user_{pk}` and this install's prefixed form, and rejects another install's prefix.
+`MINDMATE_DIFY_USER_PREFIX` is required (lowercase letters, digits, and single underscores, 1–32). New chats use `{prefix}_mg_user_{pk}`. On a Bayi install, accounts that are not vendor UUIDs use `bayi_mg_user_{pk}`, so a school server that shares the prefix `prod` is not billed as that id on production. The history list still queries `mg_user_{pk}` and, on Bayi, the previous `{prefix}_mg_user_{pk}` threads. Each developer sets their own `dev_<name>` (`dev_roy`, `dev_alice`) and does not copy someone else's. A school install uses a stable name such as `bayi`, not a `dev_` name. Leave the value unchanged after chats exist under it. Bayi vendor UUIDs are not prefixed. Library save accepts `mg_user_{pk}` and this install's prefixed form, and rejects another install's prefix.
 
 ## Binding table
 
