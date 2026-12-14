@@ -418,6 +418,9 @@ class PackageResponse(BaseModel):
     completed_count: int = 0
     processing_count: int = 0
     failed_count: int = 0
+    personal_rag_ready: bool = Field(
+        default=False, description="Every file in this personal folder has a usable version."
+    )
     rag_status: str = "empty"
     wiki_page_count: int = 0
     wiki_status: str = "none"

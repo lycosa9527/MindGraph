@@ -101,6 +101,14 @@ def expires_at_to_unix(expires_at_naive_utc: datetime) -> int:
     return int(exp.timestamp())
 
 
+def persistence_ttl(session_ttl: int) -> int:
+    """Keep snapshots and their binding for two six-hour cleanup cycles after expiry.
+
+    Room access and participant keys still end at the original deadline.
+    """
+    return max(1, session_ttl) + 13 * 3600
+
+
 def redis_ttl_seconds_for_expires_at(expires_at_naive_utc: datetime) -> int:
     """Seconds until expiry for Redis SET EX; at least 1."""
     now = datetime.now(tz=UTC)

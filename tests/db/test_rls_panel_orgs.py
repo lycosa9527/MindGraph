@@ -6,6 +6,7 @@ import pytest
 from sqlalchemy import text
 
 import config.database as database_bootstrap
+from models.domain.auth import Organization, User
 from utils.auth.admin_panel_permissions import CAP_SCOPE_INVITED_ORGS
 from utils.auth.admin_scope import build_admin_scope
 from utils.db.rls_context import RlsContext, rls_async_session
@@ -44,26 +45,10 @@ def test_orgs_expr_allows_invited_by_actor_for_panel_insert():
 
 async def _insert_expert(phone: str) -> int:
     async with rls_async_session(RlsContext.system_bootstrap()) as session:
-        actor_id = (
-            await session.execute(
-                text(
-                    """
-                    INSERT INTO users (
-                        phone, password_hash, name, role, created_at, login_password_set,
-                        allows_simplified_chinese, email_login_whitelisted_from_cn
-                    )
-                    VALUES (
-                        :phone, 'hash', 'RLS expert test', 'expert',
-                        now() AT TIME ZONE 'utc', false, true, false
-                    )
-                    RETURNING id
-                    """
-                ),
-                {"phone": phone},
-            )
-        ).scalar_one()
+        actor = User(phone=phone, password_hash="hash", name="RLS expert test", role="expert")
+        session.add(actor)
         await session.commit()
-        return int(actor_id)
+        return actor.id
 
 
 async def _cleanup(phone: str, code: str) -> None:
@@ -91,20 +76,10 @@ async def test_expert_panel_insert_org_with_invited_by_self():
     )
     try:
         async with rls_async_session(ctx) as session:
-            await session.execute(
-                text(
-                    """
-                    INSERT INTO organizations (
-                        code, name, invitation_code, invited_by_user_id,
-                        created_at, is_active, school_tier
-                    )
-                    VALUES (
-                        :code, 'RLS expert create test', 'TST-RLS', :actor_id,
-                        now() AT TIME ZONE 'utc', true, 'trial'
-                    )
-                    """
-                ),
-                {"code": code, "actor_id": actor_id},
+            session.add(
+                Organization(
+                    code=code, name="RLS expert create test", invitation_code="TST-RLS", invited_by_user_id=actor_id
+                )
             )
             await session.commit()
             row = (
@@ -116,3 +91,4 @@ async def test_expert_panel_insert_org_with_invited_by_self():
             assert row is not None
     finally:
         await _cleanup(phone, code)
+        await database_bootstrap.async_engine.dispose()

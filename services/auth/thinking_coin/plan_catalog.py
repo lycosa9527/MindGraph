@@ -8,9 +8,10 @@ Proprietary License
 from __future__ import annotations
 
 import json
-import math
+import logging
 import re
 from dataclasses import dataclass
+from decimal import Decimal
 from typing import Any
 
 from sqlalchemy import select
@@ -33,6 +34,7 @@ _PLAN_MAX = 16
 _PRICE_MINOR_MAX = 10_000_000
 _COINS_MAX = 1_000_000
 _NOT_ONE_TIME_KEYS = frozenset({"trial", "pro", "annual"})
+logger = logging.getLogger(__name__)
 
 
 class PlanUnavailableError(Exception):
@@ -116,23 +118,17 @@ def default_plans(signup_grant: int) -> list[CoinPlan]:
 
 
 def read_plans(raw: str | None, signup_grant: int) -> list[CoinPlan]:
-    """Return saved plans, or the defaults when the catalog is missing or unusable."""
-    defaults = default_plans(signup_grant)
-    rows = _plan_rows(raw)
-    if rows is None:
-        return defaults
-    by_key = {plan.key: plan for plan in defaults}
-    parsed: list[CoinPlan] = []
-    seen: set[str] = set()
-    for item in rows:
-        plan = _lenient_plan(item, by_key)
-        if plan is None or plan.key in seen:
-            continue
-        seen.add(plan.key)
-        parsed.append(plan)
-    if "trial" not in seen:
-        return defaults
-    return parsed
+    """Only an unpublished catalog may sell the default pack at its default price."""
+    if raw is None:
+        return default_plans(signup_grant)
+    try:
+        data = json.loads(raw)
+        if not isinstance(data, dict):
+            raise ValueError("catalog")
+        return validate_plans(data.get("plans"))
+    except ValueError:
+        logger.error("[ThinkingCoin] Invalid published catalog; paid plans suspended")
+        return default_plans(signup_grant)[:1]
 
 
 def normalize_catalog_json(raw: str) -> tuple[str, int]:
@@ -168,57 +164,6 @@ async def load_published_plans(db: AsyncSession) -> list[CoinPlan]:
     grant = await _setting_int(db, SETTING_SIGNUP_GRANT, THINKING_COIN_SIGNUP_GRANT_DEFAULT)
     raw = await _setting_text(db, CATALOG_SETTING_KEY)
     return read_plans(raw, grant)
-
-
-def _plan_rows(raw: str | None) -> list[object] | None:
-    if not raw:
-        return None
-    try:
-        data = json.loads(raw)
-    except json.JSONDecodeError:
-        return None
-    if not isinstance(data, dict):
-        return None
-    rows = data.get("plans")
-    if not isinstance(rows, list) or not rows:
-        return None
-    return rows
-
-
-def _lenient_plan(item: object, defaults: dict[str, CoinPlan]) -> CoinPlan | None:
-    if not isinstance(item, dict):
-        return None
-    key = item.get("key")
-    if not isinstance(key, str) or _KEY_RE.fullmatch(key) is None:
-        return None
-    try:
-        return _lenient_fields(item, key, defaults.get(key))
-    except ValueError:
-        return None
-
-
-def _lenient_fields(item: dict[str, Any], key: str, base: CoinPlan | None) -> CoinPlan | None:
-    name = _text(item.get("name"), _NAME_MAX)
-    if not name:
-        name = base.name if base is not None else None
-    if not name:
-        return None
-    note = _text(item.get("note"), _NOTE_MAX)
-    if not note:
-        note = base.note if base is not None else ""
-    try:
-        price_minor = _price_minor(item.get("price"))
-    except ValueError:
-        price_minor = base.price_minor if base is not None else 0
-    coins = _optional_coins(item.get("coins"))
-    if coins is None:
-        coins = base.coins if base is not None else 0
-    listed = item.get("listed") if isinstance(item.get("listed"), bool) else None
-    if listed is None:
-        listed = base.listed if base is not None else False
-    if key == "trial":
-        return CoinPlan(key, name, note, 0, coins, True)
-    return CoinPlan(key, name, note, price_minor, coins, listed)
 
 
 def _strict_plan(item: object) -> CoinPlan:
@@ -261,13 +206,13 @@ def _text(value: object, limit: int) -> str | None:
 def _price_minor(value: object) -> int:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError("price")
-    number = float(value)
-    if not math.isfinite(number) or number < 0:
+    number = Decimal(str(value))
+    if not number.is_finite() or not 0 <= number <= _PRICE_MINOR_MAX // 100:
         raise ValueError("price")
-    minor = int(round(number * 100))
-    if minor > _PRICE_MINOR_MAX:
+    minor = number * 100
+    if minor != minor.to_integral_value():
         raise ValueError("price")
-    return minor
+    return int(minor)
 
 
 def _optional_coins(value: object) -> int | None:
@@ -299,6 +244,6 @@ async def _setting_int(db: AsyncSession, key: str, default: int) -> int:
 
 async def _setting_text(db: AsyncSession, key: str) -> str | None:
     row = (await db.execute(select(ThinkingCoinSetting).where(ThinkingCoinSetting.key == key))).scalar_one_or_none()
-    if row is None or not row.value_text:
+    if row is None:
         return None
-    return row.value_text
+    return row.value_text or ""

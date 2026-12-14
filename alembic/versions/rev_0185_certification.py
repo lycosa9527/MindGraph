@@ -7,8 +7,9 @@ Revises: 0184
 from typing import Sequence, Union
 
 import sqlalchemy as sa
-from alembic import op
 from sqlalchemy.dialects import postgresql as pg
+
+from alembic import op
 
 revision: str = "0185"
 down_revision: Union[str, None] = "0184"
@@ -22,6 +23,9 @@ _TABLES = ("cert_questions", "cert_exams", "cert_attempts", "cert_certificates")
 def _enable_rls(table: str) -> None:
     op.execute(sa.text(f'ALTER TABLE "{table}" ENABLE ROW LEVEL SECURITY'))
     op.execute(sa.text(f'ALTER TABLE "{table}" FORCE ROW LEVEL SECURITY'))
+    # The current catalog in 0167 includes ORM-created certification tables.
+    for suffix in ("select", "write", "update", "delete"):
+        op.execute(sa.text(f'DROP POLICY IF EXISTS "{table}_{suffix}" ON "{table}"'))
     op.execute(sa.text(f'CREATE POLICY "{table}_select" ON "{table}" FOR SELECT USING ({_ACCESS})'))
     op.execute(sa.text(f'CREATE POLICY "{table}_write" ON "{table}" FOR INSERT WITH CHECK ({_ACCESS})'))
     op.execute(

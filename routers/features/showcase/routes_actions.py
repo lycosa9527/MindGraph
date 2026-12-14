@@ -6,7 +6,7 @@ import logging
 from datetime import UTC, datetime
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import select
+from sqlalchemy import delete, insert, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.functions import count as sa_count
@@ -18,14 +18,13 @@ from services.monitoring.module_activity import schedule_module_activity
 from services.redis.cache import redis_showcase_cache as showcase_cache
 from services.utils.error_types import DATABASE_ERRORS
 from utils.auth import get_current_user
-from utils.db.rls_context import RlsContext, apply_rls_context_async
+from utils.db.rls_context import RlsContext, apply_rls_context_async, scoped_rls_context
 
 from .common import (
     CaseReviewBody,
     _adjust_approved_post_likes_count,
     _format_post,
     _load_post_for_format,
-    _read_approved_post_likes_count,
     _review_case_post_handler,
     _validate_post_id,
 )
@@ -47,51 +46,33 @@ async def toggle_like(
 ):
     """Toggle like on an approved case and return updated count."""
     _validate_post_id(post_id)
-    approved = (
-        await db.execute(
-            select(ShowcasePost.id).where(
-                ShowcasePost.id == post_id,
-                ShowcasePost.status == "approved",
-            )
-        )
-    ).scalar_one_or_none()
-    if not approved:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Case not found")
-
-    existing = (
-        await db.execute(
-            select(ShowcasePostLike).where(
-                ShowcasePostLike.post_id == post_id,
-                ShowcasePostLike.user_id == current_user.id,
-            )
-        )
-    ).scalar_one_or_none()
-
-    liked = False
-    delta = 0
-    if existing:
-        await db.delete(existing)
-        liked = False
-        delta = -1
-    else:
-        db.add(ShowcasePostLike(post_id=post_id, user_id=current_user.id))
-        liked = True
-        delta = 1
-
     try:
+        # Row locks require the post UPDATE policy. Restore user RLS before
+        # touching likes, and keep the lock through the counter update.
+        async with scoped_rls_context(db, RlsContext.system_bootstrap()):
+            approved = await db.scalar(
+                select(ShowcasePost.id)
+                .where(ShowcasePost.id == post_id, ShowcasePost.status == "approved")
+                .with_for_update(key_share=True)
+            )
+        if approved is None:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Case not found")
+
+        removed = await db.scalar(
+            delete(ShowcasePostLike)
+            .where(ShowcasePostLike.post_id == post_id, ShowcasePostLike.user_id == current_user.id)
+            .returning(ShowcasePostLike.id)
+        )
+        liked = removed is None
+        if liked:
+            await db.execute(insert(ShowcasePostLike).values(post_id=post_id, user_id=current_user.id))
+        likes_count = await _adjust_approved_post_likes_count(db, post_id, 1 if liked else -1)
+        if likes_count is None:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Case not found")
         await db.commit()
-    except IntegrityError:
+    except (HTTPException, *DATABASE_ERRORS):
         await db.rollback()
-        liked = True
-        delta = 0
-
-    if delta != 0:
-        likes_count = await _adjust_approved_post_likes_count(post_id, delta)
-    else:
-        likes_count = await _read_approved_post_likes_count(post_id)
-
-    if likes_count is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Case not found")
+        raise
 
     await showcase_cache.invalidate_post(post_id)
     schedule_module_activity(

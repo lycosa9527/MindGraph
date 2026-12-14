@@ -282,18 +282,18 @@ const alternativeDimensionsChipsText = computed(() =>
 const braceMapSeparatorLine = computed(() => {
   if (!isBraceMap.value) return null
   const nodes = getNodes.value
-  const treeNodes = nodes.filter((n) => n.type !== 'label' && n.id !== 'dimension-label')
-  if (treeNodes.length === 0) return null
+  if (nodes.length === 0) return null
 
   const getNodeDimensions = (node: (typeof nodes)[0] & NodeWithDimensions) => ({
-    width: node.dimensions?.width ?? node.measured?.width ?? DEFAULT_NODE_WIDTH,
-    height: node.dimensions?.height ?? node.measured?.height ?? DEFAULT_NODE_HEIGHT,
+    width: node.dimensions?.width || node.measured?.width || DEFAULT_NODE_WIDTH,
+    height: node.dimensions?.height || node.measured?.height || DEFAULT_NODE_HEIGHT,
   })
 
   let lowestBottom = 0
   let minX = Infinity
   let maxX = -Infinity
-  treeNodes.forEach((node) => {
+  // In shallow trees the dimension under the whole is lower than the last part.
+  nodes.forEach((node) => {
     const dims = getNodeDimensions(node)
     const bottom = node.position.y + dims.height
     if (bottom > lowestBottom) lowestBottom = bottom

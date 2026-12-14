@@ -129,7 +129,7 @@ async def annotate_library_shares(
     items: list[dict[str, Any]],
     source_channel: Optional[str] = None,
 ) -> None:
-    """Mark owned rows and append diagrams shared to this user."""
+    """Mark owned rows and append shared diagrams. Failed reads must abort the cache fill."""
     for item in items:
         item["share_role"] = "owner"
         item["shared"] = False
@@ -175,6 +175,7 @@ async def annotate_library_shares(
             )
     except DATABASE_ERRORS as exc:
         logger.warning("[DiagramShare] library annotate failed user=%s: %s", user_id, exc)
+        raise
 
 
 async def replace_share_set(

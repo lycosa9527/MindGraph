@@ -133,16 +133,20 @@ export function applyLearningSheetHiddenNodes(
       branchNumbering
     )
     for (const node of orderedNodes) {
-      const nodeData = node.data as { hidden?: boolean; hiddenAnswer?: string } | undefined
+      const nodeData = node.data
       const text = String(node.text ?? '').trim()
-      const isBlanked = nodeData?.hidden === true || isLearningSheetBlankDisplayText(text)
-      if (!isBlanked) continue
-      const answer =
-        typeof nodeData?.hiddenAnswer === 'string' && nodeData.hiddenAnswer.trim()
-          ? nodeData.hiddenAnswer.trim()
-          : isLearningSheetBlankDisplayText(text)
-            ? ''
-            : text
+      const blank = isLearningSheetBlankDisplayText(text)
+      if (!blank && nodeData?.hidden !== true) continue
+      const stored = typeof nodeData?.hiddenAnswer === 'string' ? nodeData.hiddenAnswer.trim() : ''
+      const answer = stored || (blank ? '' : text)
+      // Older worksheets hid only the primary line. Leave revealed answers untouched.
+      if (blank && stored && (node.textSecondary || nodeData?.labelSecondary)) {
+        const gloss = String(
+          nodeData?.hiddenAnswerSecondary || node.textSecondary || nodeData?.labelSecondary
+        ).trim()
+        node.textSecondary = ''
+        node.data = { ...nodeData, hiddenAnswerSecondary: gloss, labelSecondary: '' }
+      }
       if (answer && !hiddenAnswersFromNodes.includes(answer)) {
         hiddenAnswersFromNodes.push(answer)
       }
@@ -177,6 +181,7 @@ export function applyLearningSheetHiddenNodes(
       return node
     }
     const originalText = String(node.text || '').trim()
+    const secondary = node.textSecondary?.trim()
     const nodeData = node.data as { estimatedWidth?: number; estimatedHeight?: number } | undefined
     const layoutEstimates = isMindMap
       ? {
@@ -193,11 +198,14 @@ export function applyLearningSheetHiddenNodes(
     return {
       ...node,
       text: LEARNING_SHEET_BLANK_TEXT,
+      ...(secondary ? { textSecondary: '' } : {}),
       data: {
         ...node.data,
         ...layoutEstimates,
         hidden: true,
         hiddenAnswer: originalText,
+        ...(secondary ? { hiddenAnswerSecondary: secondary, labelSecondary: '' } : {}),
+        label: LEARNING_SHEET_BLANK_TEXT,
       },
     }
   })
@@ -289,7 +297,7 @@ export function estimateContextCircleDiameter(
   const fontFamily = measure?.fontFamily
   const finish = (diameter: number): number => {
     if (!secondary?.trim()) return diameter
-    return growRadiusForSecondary(diameter / 2, secondary, fontSize) * 2
+    return growRadiusForSecondary(diameter / 2, secondary, fontSize, fontFamily) * 2
   }
   const trimmed = (text || '').trim()
   if (!trimmed) return finish(MIN_CONTEXT_DIAMETER)

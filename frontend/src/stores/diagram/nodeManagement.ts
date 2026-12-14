@@ -5,7 +5,7 @@ import {
 } from '@/composables/canvasToolbar/formatBrushStyle'
 import { getMindmapBranchColor } from '@/config/mindmapColors'
 import { diagramInsertLabel, insertLabelFields } from '@/diagramBilingual/insertLabel'
-import type { Connection, DiagramNode, DiagramType } from '@/types'
+import type { Connection, DiagramNode } from '@/types'
 import {
   BRIDGE_MAP_UID_DATA_KEY,
   type BridgePairSide,
@@ -33,7 +33,7 @@ import {
   isFlowMapStepNode,
   isFlowMapSubstepNode,
 } from '@/utils/flowMapIdentity'
-import { mindMapBranchNumberMapFromData } from '@/utils/mindMapBranchNumbering'
+import { readMindMapAdornments } from '@/utils/mindMapAdornments'
 import { isSessionMindMapV2VisualDesignActive } from '@/utils/mindMapCanvasMode'
 import {
   MULTI_FLOW_EVENT_NODE_ID,
@@ -44,7 +44,7 @@ import {
   stampMultiFlowData,
   takeMultiFlowMapStableId,
 } from '@/utils/multiFlowMapIdentity'
-import { resolveNodeShape } from '@/utils/nodeShapeStyle'
+import { thinkingMapImageNodeIds } from '@/utils/nodeImageFrame'
 import { safeRandomUUID } from '@/utils/safeRandomUUID'
 
 import { useConceptMapRelationshipStore } from '../conceptMapRelationship'
@@ -53,15 +53,8 @@ import {
   recalculateCircleMapLayout,
   recalculateMultiFlowMapLayout,
 } from '../specLoader'
-import {
-  estimateNodeWidth as estimateMindMapBranchWidth,
-  estimateNumberedBranchWidth,
-  estimateTopicNodeHeight,
-  estimateTopicNodeWidth,
-  measureBranchNodeHeight as measureMindMapBranchHeight,
-  measureNumberedBranchHeight,
-  measureNumberedBranchUnderlineHeight,
-} from '../specLoader/mindMap'
+import { resizeDoubleBubbleLabels } from '../specLoader/doubleBubbleMap'
+import { isLearningSheetBlankedNode } from '../specLoader/mindMapLearningSheet'
 import { applyTreeMapTopicLayoutToNodes } from '../specLoader/treeMapTopicLayout'
 import { collabForeignLockBlocksAnyId, emitCollabDeleteBlocked } from './collabHelpers'
 import { commitDeleteLayout } from './commitDeleteLayout'
@@ -74,29 +67,6 @@ import {
   nodeStylePatchHasTypography,
 } from './thinkingMapTypographyRelayout'
 import { type DiagramContext, STRUCTURAL_SPEC_RELOAD } from './types'
-
-/**
- * Layouts that mix Pinia nodeDimensions with text metrics must drop cached DOM size when label
- * text changes; otherwise the next layout pass keeps the pre–KaTeX box (same issue as circle map).
- */
-function shouldInvalidateNodeDimensionsOnTextEdit(
-  diagramType: DiagramType,
-  _nodeId: string
-): boolean {
-  switch (diagramType) {
-    case 'multi_flow_map':
-    case 'circle_map':
-    case 'bubble_map':
-    case 'tree_map':
-    case 'flow_map':
-    case 'brace_map':
-    case 'double_bubble_map':
-    case 'bridge_map':
-      return true
-    default:
-      return false
-  }
-}
 
 export function useNodeManagementSlice(ctx: DiagramContext) {
   function updateNode(nodeId: string, updates: Partial<DiagramNode>): boolean {
@@ -158,7 +128,7 @@ export function useNodeManagementSlice(ctx: DiagramContext) {
       ctx.type.value === 'tree_map' &&
       nodeId === 'tree-topic' &&
       (('text' in updates && updates.text !== undefined) ||
-        ('textSecondary' in updates && updates.textSecondary !== undefined) ||
+        'textSecondary' in updates ||
         (updates.style && nodeStylePatchHasTypography(updates.style)))
 
     if (treeTopicLayoutBump) {
@@ -167,14 +137,6 @@ export function useNodeManagementSlice(ctx: DiagramContext) {
       ctx.layoutRecalcTrigger.value++
     } else {
       ctx.data.value.nodes[nodeIndex] = merged
-      if (
-        ctx.type.value === 'tree_map' &&
-        'textSecondary' in updates &&
-        updates.textSecondary !== undefined
-      ) {
-        delete ctx.nodeDimensions.value[nodeId]
-        ctx.layoutRecalcTrigger.value++
-      }
     }
 
     if (('text' in updates || 'textSecondary' in updates) && ctx.commitLearningSheetNodeContent) {
@@ -208,22 +170,17 @@ export function useNodeManagementSlice(ctx: DiagramContext) {
     }
 
     if (
-      ctx.type.value &&
+      !treeTopicLayoutBump &&
       ('text' in updates || 'textSecondary' in updates) &&
-      shouldInvalidateNodeDimensionsOnTextEdit(ctx.type.value, nodeId)
+      isThinkingMapDiagramType(ctx.type.value)
     ) {
       delete ctx.nodeDimensions.value[nodeId]
-      if (ctx.type.value === 'flow_map') {
+      if (ctx.type.value === 'double_bubble_map' && !isLearningSheetBlankedNode(merged)) {
+        ctx.data.value.nodes = resizeDoubleBubbleLabels(ctx.data.value.nodes)
+      }
+      if (ctx.type.value === 'flow_map' || ctx.type.value === 'tree_map') {
         ctx.layoutRecalcTrigger.value++
       }
-    }
-
-    if (
-      (ctx.type.value === 'mindmap' || ctx.type.value === 'mind_map') &&
-      'text' in updates &&
-      updates.text !== undefined
-    ) {
-      applyMindMapTextEditBox(ctx, nodeId, nodeIndex)
     }
 
     applyThinkingMapTypographyRelayout(ctx, nodeId, oldNode, updates.style)
@@ -240,8 +197,10 @@ export function useNodeManagementSlice(ctx: DiagramContext) {
       }
     }
 
+    const mindMap = ctx.type.value === 'mindmap' || ctx.type.value === 'mind_map'
+    const textChanged = updates.text !== undefined || 'textSecondary' in updates
     if (
-      (ctx.type.value === 'mindmap' || ctx.type.value === 'mind_map') &&
+      mindMap &&
       updates.style &&
       isSessionMindMapV2VisualDesignActive(ctx.mindMapCanvasMode.value) &&
       (updates.style.textAlign !== undefined ||
@@ -261,38 +220,6 @@ export function useNodeManagementSlice(ctx: DiagramContext) {
         updates.style.fontFamily !== undefined
       const shapeChanged = updates.style.nodeShape !== undefined
 
-      if (typographyChanged || shapeChanged) {
-        const refreshed = ctx.data.value.nodes[nodeIndex]
-        const text = refreshed.text ?? ''
-        const mergedStyle = refreshed.style
-
-        if (nodeId === 'topic') {
-          ctx.data.value.nodes[nodeIndex] = {
-            ...refreshed,
-            data: {
-              ...refreshed.data,
-              estimatedWidth: estimateTopicNodeWidth(text, mergedStyle),
-              estimatedHeight: estimateTopicNodeHeight(text, mergedStyle),
-            },
-          }
-        } else {
-          const numberMap = mindMapBranchNumberMapFromData(ctx.data.value)
-          const prefix = numberMap.get(nodeId) ?? ''
-          const newShape = resolveNodeShape(mergedStyle, true)
-          const freshHeight =
-            newShape === 'underline'
-              ? measureNumberedBranchUnderlineHeight(text, prefix, nodeId, mergedStyle)
-              : measureNumberedBranchHeight(text, prefix, nodeId, mergedStyle)
-          ctx.data.value.nodes[nodeIndex] = {
-            ...refreshed,
-            data: {
-              ...refreshed.data,
-              estimatedWidth: estimateNumberedBranchWidth(text, prefix, nodeId, mergedStyle),
-              estimatedHeight: freshHeight,
-            },
-          }
-        }
-      }
       delete ctx.nodeDimensions.value[nodeId]
       delete ctx.mindMapNodeWidths.value[nodeId]
       delete ctx.mindMapNodeHeights.value[nodeId]
@@ -305,7 +232,13 @@ export function useNodeManagementSlice(ctx: DiagramContext) {
         ctx.mindMapPreserveIncomingY.value = false
         ctx.mindMapPreserveIncomingYNodeId.value = null
       }
-      ctx.scheduleMindMapRecalc()
+      if (textChanged || typographyChanged || shapeChanged) {
+        applyMindMapTextEditBox(ctx, nodeId, nodeIndex)
+      } else {
+        ctx.scheduleMindMapRecalc()
+      }
+    } else if (mindMap && textChanged) {
+      applyMindMapTextEditBox(ctx, nodeId, nodeIndex)
     }
 
     emitCtxEvent(ctx, 'diagram:node_updated', { nodeId, updates })
@@ -327,25 +260,51 @@ export function useNodeManagementSlice(ctx: DiagramContext) {
       ;(ctx.data.value as Record<string, unknown>).focus_question = ''
     }
 
-    if (ctx.type.value && shouldInvalidateNodeDimensionsOnTextEdit(ctx.type.value, nodeId)) {
+    if (isThinkingMapDiagramType(ctx.type.value)) {
       delete ctx.nodeDimensions.value[nodeId]
     }
 
-    if ((ctx.type.value === 'mindmap' || ctx.type.value === 'mind_map') && nodeId !== 'topic') {
-      const freshWidth = estimateMindMapBranchWidth('')
-      const freshHeight = measureMindMapBranchHeight('')
-      ctx.data.value.nodes[nodeIndex] = {
-        ...ctx.data.value.nodes[nodeIndex],
-        data: {
-          ...ctx.data.value.nodes[nodeIndex].data,
-          estimatedWidth: freshWidth,
-          estimatedHeight: freshHeight,
-        },
-      }
+    if (ctx.type.value === 'mindmap' || ctx.type.value === 'mind_map') {
+      applyMindMapTextEditBox(ctx, nodeId, nodeIndex)
     }
 
     emitCtxEvent(ctx, 'diagram:node_updated', { nodeId, updates: { text: '' } })
     return true
+  }
+
+  function repackMultiFlow(): void {
+    const data = ctx.data.value
+    if (!data) return
+    const nodes = recalculateMultiFlowMapLayout(
+      data.nodes,
+      ctx.topicNodeWidth.value,
+      ctx.nodeDimensions.value,
+      thinkingMapImageNodeIds(data),
+      readMindMapAdornments(data)
+    )
+    const connections: Connection[] = []
+    nodes.filter(isMultiFlowCauseNode).forEach((node, index) => {
+      connections.push({
+        id: `edge-${node.id}-${MULTI_FLOW_EVENT_NODE_ID}`,
+        source: node.id,
+        target: MULTI_FLOW_EVENT_NODE_ID,
+        sourceHandle: 'right',
+        targetHandle: `left-${index}`,
+        style: { strokeColor: getMindmapBranchColor(index).border },
+      })
+    })
+    nodes.filter(isMultiFlowEffectNode).forEach((node, index) => {
+      connections.push({
+        id: `edge-${MULTI_FLOW_EVENT_NODE_ID}-${node.id}`,
+        source: MULTI_FLOW_EVENT_NODE_ID,
+        target: node.id,
+        sourceHandle: `right-${index}`,
+        targetHandle: 'left',
+        style: { strokeColor: getMindmapBranchColor(index).border },
+      })
+    })
+    data.nodes = nodes
+    data.connections = connections
   }
 
   function addNode(node: DiagramNode): void {
@@ -403,39 +362,7 @@ export function useNodeManagementSlice(ctx: DiagramContext) {
         }),
       })
 
-      const recalculatedNodes = recalculateMultiFlowMapLayout(
-        ctx.data.value.nodes,
-        null,
-        ctx.nodeDimensions.value
-      )
-      const recalculatedConnections: Connection[] = []
-      const causeNodes = recalculatedNodes.filter((n) => isMultiFlowCauseNode(n))
-      const effectNodes = recalculatedNodes.filter((n) => isMultiFlowEffectNode(n))
-
-      causeNodes.forEach((causeNode, causeIndex) => {
-        recalculatedConnections.push({
-          id: `edge-${causeNode.id}-${MULTI_FLOW_EVENT_NODE_ID}`,
-          source: causeNode.id,
-          target: MULTI_FLOW_EVENT_NODE_ID,
-          sourceHandle: 'right',
-          targetHandle: `left-${causeIndex}`,
-          style: { strokeColor: getMindmapBranchColor(causeIndex).border },
-        })
-      })
-
-      effectNodes.forEach((effectNode, effectIndex) => {
-        recalculatedConnections.push({
-          id: `edge-${MULTI_FLOW_EVENT_NODE_ID}-${effectNode.id}`,
-          source: MULTI_FLOW_EVENT_NODE_ID,
-          target: effectNode.id,
-          sourceHandle: `right-${effectIndex}`,
-          targetHandle: 'left',
-          style: { strokeColor: getMindmapBranchColor(effectIndex).border },
-        })
-      })
-
-      ctx.data.value.nodes = recalculatedNodes
-      ctx.data.value.connections = recalculatedConnections
+      repackMultiFlow()
     } else if (ctx.type.value === 'circle_map' && isCircleMapContextNode(node)) {
       const claimed = new Set(ctx.data.value.nodes.map((n) => n.id).filter(Boolean))
       claimed.add(CIRCLE_TOPIC_NODE_ID)
@@ -453,7 +380,8 @@ export function useNodeManagementSlice(ctx: DiagramContext) {
       })
       ctx.data.value.nodes = recalculateCircleMapLayout(
         ctx.data.value.nodes,
-        ctx.nodeDimensions.value
+        ctx.nodeDimensions.value,
+        readMindMapAdornments(ctx.data.value)
       )
     } else if (ctx.type.value === 'bridge_map' && isBridgeMapPairNode(node)) {
       const claimed = new Set(ctx.data.value.nodes.map((n) => n.id).filter(Boolean))
@@ -483,7 +411,8 @@ export function useNodeManagementSlice(ctx: DiagramContext) {
       })
       const recalculatedNodes = recalculateBubbleMapLayout(
         ctx.data.value.nodes,
-        ctx.nodeDimensions.value
+        ctx.nodeDimensions.value,
+        readMindMapAdornments(ctx.data.value)
       )
       const bubbleNodes = recalculatedNodes.filter((n) => isBubbleMapAttributeNode(n))
       ctx.data.value.nodes = recalculatedNodes
@@ -531,40 +460,7 @@ export function useNodeManagementSlice(ctx: DiagramContext) {
 
     if (ctx.type.value === 'multi_flow_map') {
       ctx.data.value.nodes.splice(index, 1)
-
-      const recalculatedNodes = recalculateMultiFlowMapLayout(
-        ctx.data.value.nodes,
-        ctx.topicNodeWidth.value,
-        ctx.nodeDimensions.value
-      )
-      const recalculatedConnections: Connection[] = []
-      const causeNodes = recalculatedNodes.filter((n) => isMultiFlowCauseNode(n))
-      const effectNodes = recalculatedNodes.filter((n) => isMultiFlowEffectNode(n))
-
-      causeNodes.forEach((causeNode, causeIndex) => {
-        recalculatedConnections.push({
-          id: `edge-${causeNode.id}-${MULTI_FLOW_EVENT_NODE_ID}`,
-          source: causeNode.id,
-          target: MULTI_FLOW_EVENT_NODE_ID,
-          sourceHandle: 'right',
-          targetHandle: `left-${causeIndex}`,
-          style: { strokeColor: getMindmapBranchColor(causeIndex).border },
-        })
-      })
-
-      effectNodes.forEach((effectNode, effectIndex) => {
-        recalculatedConnections.push({
-          id: `edge-${MULTI_FLOW_EVENT_NODE_ID}-${effectNode.id}`,
-          source: MULTI_FLOW_EVENT_NODE_ID,
-          target: effectNode.id,
-          sourceHandle: `right-${effectIndex}`,
-          targetHandle: 'left',
-          style: { strokeColor: getMindmapBranchColor(effectIndex).border },
-        })
-      })
-
-      ctx.data.value.nodes = recalculatedNodes
-      ctx.data.value.connections = recalculatedConnections
+      repackMultiFlow()
       if (ctx.emitDiagramEvents && !ctx.isReadonly.value) {
         useConceptMapRelationshipStore().clearAll()
       }

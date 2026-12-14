@@ -1,14 +1,17 @@
 /**
- * Fixed thinking-coin pack: 9.9 yuan credits 200 coins.
+ * Published thinking-coin plans and Alipay checkout.
  */
-import { MARKET_PAY_NEED_LOGIN, writeAlipayPagePayForm } from '@/composables/markets/marketPagePay'
-import { apiRequest, parseApiErrorDetail } from '@/utils/apiClient'
+import {
+  MarketPayError,
+  paymentRequest,
+  writeAlipayPagePayForm,
+} from '@/composables/markets/marketPagePay'
 
+// Defaults for the admin catalog editor only; never quote these to buyers.
 export const THINKING_COIN_PACK_YUAN = '9.9'
 export const THINKING_COIN_PACK_COINS = 200
-export const THINKING_COIN_PACK_PRICE_MINOR = 990
 
-export interface ThinkingCoinTopupOrder {
+interface ThinkingCoinTopupOrder {
   order_id: number
   amount_minor: number
   coins: number
@@ -26,14 +29,18 @@ export interface PublishedCoinPlan {
 
 const PAY_ERROR_KEYS: Record<string, string> = {
   'Plan is not available': 'thinkingCoins.personal.planUnavailable',
+  'Missing checkout quote': 'thinkingCoins.personal.planUnavailable',
+  'Checkout expired': 'thinkingCoins.personal.toastClosed',
   'Alipay is not configured': 'thinkingCoins.personal.marketsOff',
-  'Alipay is not configured (ALIPAY_APP_ID / keys)': 'thinkingCoins.personal.marketsOff',
-  'ALIPAY_NOTIFY_BASE_URL is required for async notify': 'thinkingCoins.personal.marketsOff',
+  'Alipay checkout unavailable': 'thinkingCoins.personal.marketsOff',
 }
 
-/** Map a known checkout error to a translated message. Other text is shown as-is. */
-export function thinkingCoinPayErrorKey(message: string): string | null {
-  return PAY_ERROR_KEYS[message.trim()] ?? null
+export function thinkingCoinPayErrorKey(error: unknown): string {
+  if (error instanceof MarketPayError && error.status === 401) return 'auth.sessionExpired'
+  const message = error instanceof Error ? error.message.trim() : ''
+  return Object.prototype.hasOwnProperty.call(PAY_ERROR_KEYS, message)
+    ? PAY_ERROR_KEYS[message]
+    : 'thinkingCoins.personal.payFailed'
 }
 
 export function formatThinkingCoinYuan(value: number): string {
@@ -43,7 +50,17 @@ export function formatThinkingCoinYuan(value: number): string {
   return rounded.toFixed(2).replace(/0$/, '')
 }
 
-export type AlipayPaymentToast = {
+/** Same range and exact whole-fen precision as the published catalog. */
+export function validCoinPlanPrice(value: number): boolean {
+  return (
+    Number.isFinite(value) &&
+    value >= 0 &&
+    value <= 100_000 &&
+    Math.round(value * 100) / 100 === value
+  )
+}
+
+type AlipayPaymentToast = {
   type: 'success' | 'info' | 'warning' | 'error'
   key: string
 }
@@ -56,7 +73,7 @@ export function alipayPaymentToast(state: string | null | undefined): AlipayPaym
   if (state === 'pending') {
     return { type: 'info', key: 'thinkingCoins.personal.toastPending' }
   }
-  if (state === 'closed') {
+  if (state === 'closed' || state === 'cancelled') {
     return { type: 'warning', key: 'thinkingCoins.personal.toastClosed' }
   }
   if (state === 'failed') {
@@ -65,46 +82,56 @@ export function alipayPaymentToast(state: string | null | undefined): AlipayPaym
   return null
 }
 
-export async function fetchThinkingCoinPlans(): Promise<PublishedCoinPlan[]> {
-  const response = await apiRequest('/api/auth/thinking-coins/plans')
-  if (!response.ok) {
-    throw new Error('plans')
-  }
+export async function fetchThinkingCoinPlans(signal: AbortSignal): Promise<PublishedCoinPlan[]> {
+  const response = await paymentRequest('/api/auth/thinking-coins/plans', {
+    signal,
+    cache: 'no-store',
+  })
   const payload = (await response.json()) as { plans?: PublishedCoinPlan[] }
-  return Array.isArray(payload.plans) ? payload.plans : []
+  if (!Array.isArray(payload.plans)) return []
+  return payload.plans.filter(
+    (plan) =>
+      plan &&
+      typeof plan.key === 'string' &&
+      plan.key.length > 0 &&
+      validCoinPlanPrice(plan.price_yuan) &&
+      Number.isSafeInteger(plan.coins) &&
+      plan.coins >= 0 &&
+      plan.coins <= 1_000_000 &&
+      (plan.listed === true || plan.key === 'pro' || plan.key === 'annual')
+  )
 }
 
-export async function createThinkingCoinTopup(planKey = 'pack'): Promise<ThinkingCoinTopupOrder> {
-  const response = await apiRequest('/api/auth/thinking-coins/alipay-topup', {
-    method: 'POST',
-    body: JSON.stringify({ plan_key: planKey }),
-  })
-  if (response.status === 401) {
-    throw new Error(MARKET_PAY_NEED_LOGIN)
-  }
-  if (!response.ok) {
-    const payload = await response.json().catch(() => null)
-    throw new Error(parseApiErrorDetail(payload, '无法创建订单'))
-  }
-  return (await response.json()) as ThinkingCoinTopupOrder
+export function canPurchasePlan(plan: PublishedCoinPlan): boolean {
+  return plan.listed === true && plan.purchasable === true && plan.price_yuan > 0 && plan.coins > 0
 }
 
 export async function startThinkingCoinAlipayPay(
-  planKey = 'pack',
-  renderForm: (html: string) => void = writeAlipayPagePayForm
-): Promise<void> {
-  const order = await createThinkingCoinTopup(planKey)
-  const response = await apiRequest(`/api/markets/orders/${order.order_id}/pay`, { method: 'POST' })
-  if (response.status === 401) {
-    throw new Error(MARKET_PAY_NEED_LOGIN)
+  plan: PublishedCoinPlan,
+  signal: AbortSignal
+): Promise<HTMLFormElement> {
+  if (!canPurchasePlan(plan)) throw new Error('Plan is not available')
+  const expectedMinor = Math.round(plan.price_yuan * 100)
+  const expectedCoins = plan.coins
+  const response = await paymentRequest('/api/auth/thinking-coins/alipay-topup', {
+    method: 'POST',
+    body: JSON.stringify({ plan_key: plan.key }),
+    signal,
+  })
+  const order = (await response.json()) as ThinkingCoinTopupOrder
+  signal.throwIfAborted()
+  if (!Number.isSafeInteger(order.order_id) || order.order_id < 1) {
+    throw new Error('Invalid checkout order')
   }
-  if (!response.ok) {
-    const payload = await response.json().catch(() => null)
-    throw new Error(parseApiErrorDetail(payload, '无法发起支付宝支付'))
+  // The catalog may have changed between rendering the card and creating the order.
+  if (order.amount_minor !== expectedMinor || order.coins !== expectedCoins) {
+    throw new Error('Plan is not available')
   }
-  const html = await response.text()
-  if (!html.includes('<form')) {
-    throw new Error('支付宝未返回支付表单')
-  }
-  renderForm(html)
+  const pay = await paymentRequest(`/api/markets/orders/${order.order_id}/pay`, {
+    method: 'POST',
+    signal,
+  })
+  const html = await pay.text()
+  signal.throwIfAborted()
+  return writeAlipayPagePayForm(html)
 }

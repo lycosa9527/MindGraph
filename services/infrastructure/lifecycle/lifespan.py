@@ -45,6 +45,7 @@ from services.infrastructure.lifecycle.lifespan_shutdown import (
     run_lifespan_shutdown,
 )
 from services.learning_space.thumbnail_worker import start_submit_thumbnail_worker
+from services.markets.reconciliation import run_payment_reconciliation
 from services.mcp.session_lifespan import mindgraph_mcp_session_run
 from services.infrastructure.lifecycle.startup import _handle_shutdown_signal
 from services.infrastructure.lifecycle.startup_env_requirements import (
@@ -83,7 +84,6 @@ from services.infrastructure.utils.launch_commands import lines_playwright_start
 from services.knowledge.doc_summary_temp import start_doc_summary_tmp_cleanup_scheduler
 from services.llm import llm_service
 from services.monitoring.error_retention_scheduler import start_error_retention_scheduler
-from services.redis.cache.redis_api_key_usage_flush import start_api_key_usage_flush_scheduler
 from services.redis.cache.redis_diagram_cache import get_diagram_cache
 from services.redis.redis_distributed_lock import try_claim_launch_complete_log
 from services.utils.backup_scheduler import start_backup_scheduler
@@ -317,15 +317,6 @@ async def lifespan(fastapi_app: FastAPI):
         except BACKGROUND_INFRA_ERRORS as e:
             logger.warning("Could not verify Playwright installation: %s", e)
 
-    api_key_usage_flush_task: asyncio.Task | None = None
-    try:
-        api_key_usage_flush_task = start_api_key_usage_flush_scheduler()
-        if is_main_worker:
-            logger.debug("API key usage flush scheduler started")
-    except BACKGROUND_INFRA_ERRORS as e:
-        if is_main_worker:
-            logger.warning("Failed to start API key usage flush scheduler: %s", e)
-
     # Start temp image cleanup task
     cleanup_task = None
     try:
@@ -512,6 +503,7 @@ async def lifespan(fastapi_app: FastAPI):
         )
 
     holdings = LifespanBackgroundTasks(
+        payment_reconciliation_task=asyncio.create_task(run_payment_reconciliation()),
         cleanup_task=cleanup_task,
         workshop_cleanup_task=workshop_cleanup_task,
         session_manager_task=session_manager_task,
@@ -525,7 +517,6 @@ async def lifespan(fastapi_app: FastAPI):
         cos_mirror_task=cos_mirror_task,
         process_monitor_task=process_monitor_task,
         health_monitor_task=health_monitor_task,
-        api_key_usage_flush_task=api_key_usage_flush_task,
         dify_health_poller_task=dify_health_poller_task,
         export_cleanup_task=export_cleanup_task,
         submit_thumbnail_task=submit_thumbnail_task,

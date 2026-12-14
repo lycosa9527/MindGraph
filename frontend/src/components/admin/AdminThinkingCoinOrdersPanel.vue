@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Admin order list: identity, payment, credit, and filters for later ops.
+ * Admin order list: payment, credit and reconciliation.
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
@@ -9,18 +9,17 @@ import { ListFilter } from '@lucide/vue'
 import I18nText from '@/components/common/I18nText.vue'
 import { useLanguage, useNotifications } from '@/composables'
 import {
+  ORDER_STATUSES,
+  type OrderFilter,
+  formatOrderPrice,
+  orderFilterOptions,
+  orderStatusKey,
+} from '@/composables/auth/thinkingCoinOrders'
+import {
   type AdminThinkingCoinOrdersPage,
   fetchAdminThinkingCoinOrders,
 } from '@/composables/auth/useThinkingCoins'
 import { formatInBeijing } from '@/utils/beijingClock'
-
-const STATUSES = ['pending', 'paid', 'closed', 'cancelled'] as const
-const PLANS = [
-  { key: 'trial', labelKey: 'thinkingCoins.plan.trialName' },
-  { key: 'pack', labelKey: 'thinkingCoins.plan.packName' },
-  { key: 'pro', labelKey: 'thinkingCoins.tier.sub' },
-  { key: 'annual', labelKey: 'thinkingCoins.tier.annual' },
-] as const
 
 const { t } = useLanguage()
 const notify = useNotifications()
@@ -38,62 +37,22 @@ const credited = ref('')
 const createdFrom = ref('')
 const createdTo = ref('')
 const page = ref(1)
-const openFilter = ref<'org' | 'plan' | 'type' | 'credited' | 'payment' | 'status' | null>(null)
+const openFilter = ref<OrderFilter | null>(null)
 const popoverStyle = ref({ top: '0px', left: '0px' })
 const orgInput = ref<HTMLInputElement | null>(null)
 
-const menuItems = computed(() => {
-  if (openFilter.value === 'plan') {
-    return [
-      { value: '', label: t('thinkingCoins.admin.orderProductAll') },
-      ...PLANS.map((item) => ({ value: item.key, label: t(item.labelKey), labelKey: item.labelKey })),
-    ]
-  }
-  if (openFilter.value === 'type') {
-    return [
-      { value: '', label: t('thinkingCoins.admin.orderTypeAll'), labelKey: 'thinkingCoins.admin.orderTypeAll' },
-      { value: 'topup', label: t('thinkingCoins.orders.type.topup'), labelKey: 'thinkingCoins.orders.type.topup' },
-      { value: 'subscription', label: t('thinkingCoins.orders.type.subscription'), labelKey: 'thinkingCoins.orders.type.subscription' },
-      { value: 'other', label: t('thinkingCoins.admin.orderTypeOther'), labelKey: 'thinkingCoins.admin.orderTypeOther' },
-    ]
-  }
-  if (openFilter.value === 'credited') {
-    return [
-      { value: '', label: t('thinkingCoins.admin.orderCreditAll'), labelKey: 'thinkingCoins.admin.orderCreditAll' },
-      { value: 'yes', label: t('thinkingCoins.admin.orderCredited'), labelKey: 'thinkingCoins.admin.orderCredited' },
-      { value: 'no', label: t('thinkingCoins.admin.orderNotCredited'), labelKey: 'thinkingCoins.admin.orderNotCredited' },
-    ]
-  }
-  if (openFilter.value === 'payment') {
-    return [
-      { value: '', label: t('thinkingCoins.admin.orderPayAll'), labelKey: 'thinkingCoins.admin.orderPayAll' },
-      { value: 'alipay', label: t('thinkingCoins.admin.orderPaymentAlipay'), labelKey: 'thinkingCoins.admin.orderPaymentAlipay' },
-      { value: 'none', label: t('thinkingCoins.admin.orderPayNone'), labelKey: 'thinkingCoins.admin.orderPayNone' },
-    ]
-  }
-  if (openFilter.value === 'status') {
-    return [
-      { value: '', label: t('thinkingCoins.admin.orderFilterAll'), labelKey: 'thinkingCoins.admin.orderFilterAll' },
-      ...STATUSES.map((name) => ({ value: name, label: t(statusKey(name)), labelKey: statusKey(name) })),
-    ]
-  }
-  return []
-})
-
-const menuValue = computed(() => {
-  if (openFilter.value === 'plan') return plan.value
-  if (openFilter.value === 'type') return orderType.value
-  if (openFilter.value === 'credited') return credited.value
-  if (openFilter.value === 'payment') return payment.value
-  if (openFilter.value === 'status') return status.value
-  return ''
-})
+const menuItems = computed(() => orderFilterOptions(openFilter.value, pageData.value?.plans ?? []))
+const filters = { plan, type: orderType, credited, payment, status, org: orgKeyword }
+const menuValue = computed(() => (openFilter.value ? filters[openFilter.value].value : ''))
 let searchTimer: ReturnType<typeof setTimeout> | undefined
+let request: AbortController | undefined
 
-const orders = computed(() => pageData.value?.orders ?? [])
+const orders = computed(() => (loading.value || failed.value ? [] : (pageData.value?.orders ?? [])))
 const total = computed(() => pageData.value?.total ?? 0)
 const pageSize = computed(() => pageData.value?.page_size ?? 50)
-const pageCount = computed(() => Math.max(1, Math.ceil(total.value / pageSize.value)))
+const pageCount = computed(() =>
+  Math.min(200, Math.max(1, Math.ceil(total.value / pageSize.value)))
+)
 const filtered = computed(
   () =>
     status.value !== '' ||
@@ -106,26 +65,9 @@ const filtered = computed(
     createdFrom.value !== '' ||
     createdTo.value !== ''
 )
-const statusTotal = computed(() => {
-  const counts = pageData.value?.status_counts
-  if (!counts) return 0
-  return STATUSES.reduce((sum, name) => sum + (counts[name] ?? 0), 0)
-})
-
 function formatWhen(iso: string | null): string {
   if (!iso) return '—'
   return formatInBeijing(iso) || iso
-}
-
-function formatMinor(minor: number): string {
-  return `¥${(minor / 100).toFixed(2)}`
-}
-
-function statusKey(value: string): string {
-  if (value === 'paid' || value === 'pending' || value === 'closed' || value === 'cancelled') {
-    return `thinkingCoins.orders.status.${value}`
-  }
-  return 'thinkingCoins.orders.status.closed'
 }
 
 function typeKey(value: string): string {
@@ -136,45 +78,56 @@ function typeKey(value: string): string {
 }
 
 function countFor(name: string): number {
-  if (!name) return statusTotal.value
+  if (!name) return Object.values(pageData.value?.status_counts ?? {}).reduce((a, b) => a + b, 0)
   return pageData.value?.status_counts[name] ?? 0
 }
 
 async function load(): Promise<void> {
+  clearTimeout(searchTimer)
+  request?.abort()
+  request = new AbortController()
+  const { signal } = request
   loading.value = true
   failed.value = false
   try {
-    pageData.value = await fetchAdminThinkingCoinOrders({
-      status: status.value || undefined,
-      q: keyword.value.trim() || undefined,
-      org: orgKeyword.value.trim() || undefined,
-      plan: plan.value || undefined,
-      order_type: orderType.value || undefined,
-      payment: payment.value || undefined,
-      credited: credited.value || undefined,
-      created_from: createdFrom.value || undefined,
-      created_to: createdTo.value || undefined,
-      page: page.value,
-    })
+    const result = await fetchAdminThinkingCoinOrders(
+      {
+        status: status.value || undefined,
+        q: keyword.value.trim() || undefined,
+        org: orgKeyword.value.trim() || undefined,
+        plan: plan.value || undefined,
+        order_type: orderType.value || undefined,
+        payment: payment.value || undefined,
+        credited: credited.value || undefined,
+        created_from: createdFrom.value || undefined,
+        created_to: createdTo.value || undefined,
+        page: page.value,
+      },
+      signal
+    )
+    if (signal.aborted) return
+    pageData.value = result
+    if (page.value > pageCount.value) page.value = pageCount.value
   } catch {
-    failed.value = true
+    if (!signal.aborted) failed.value = true
   } finally {
-    loading.value = false
+    if (!signal.aborted) loading.value = false
   }
 }
 
-function scheduleSearch(): void {
-  if (searchTimer) clearTimeout(searchTimer)
-  searchTimer = setTimeout(() => {
-    if (page.value !== 1) {
-      page.value = 1
-      return
-    }
-    void load()
-  }, 300)
+function resetPage(): void {
+  if (page.value === 1) void load()
+  else page.value = 1
 }
 
-function toggleFilter(key: NonNullable<typeof openFilter.value>, event: MouseEvent): void {
+function scheduleSearch(): void {
+  request?.abort()
+  loading.value = true
+  clearTimeout(searchTimer)
+  searchTimer = setTimeout(resetPage, 300)
+}
+
+function toggleFilter(key: OrderFilter, event: MouseEvent): void {
   if (openFilter.value === key) {
     openFilter.value = null
     return
@@ -194,11 +147,7 @@ function toggleFilter(key: NonNullable<typeof openFilter.value>, event: MouseEve
 }
 
 function pickFilter(value: string): void {
-  if (openFilter.value === 'plan') plan.value = value
-  else if (openFilter.value === 'type') orderType.value = value
-  else if (openFilter.value === 'credited') credited.value = value
-  else if (openFilter.value === 'payment') payment.value = value
-  else if (openFilter.value === 'status') status.value = value
+  if (openFilter.value) filters[openFilter.value].value = value
   openFilter.value = null
 }
 
@@ -218,28 +167,16 @@ async function copyText(value: string): Promise<void> {
   }
 }
 
-watch([status, plan, orderType, payment, credited, createdFrom, createdTo], () => {
-  if (page.value !== 1) {
-    page.value = 1
-    return
-  }
-  void load()
-})
-
-watch(
-  page,
-  () => {
-    void load()
-  },
-  { immediate: true }
-)
+watch([status, plan, orderType, payment, credited, createdFrom, createdTo], resetPage)
+watch(page, load, { immediate: true })
 
 onMounted(() => {
   document.addEventListener('pointerdown', closeFilterFromPointer)
 })
 
 onBeforeUnmount(() => {
-  if (searchTimer) clearTimeout(searchTimer)
+  request?.abort()
+  clearTimeout(searchTimer)
   document.removeEventListener('pointerdown', closeFilterFromPointer)
 })
 </script>
@@ -261,14 +198,14 @@ onBeforeUnmount(() => {
           <span>{{ countFor('') }}</span>
         </button>
         <button
-          v-for="name in STATUSES"
+          v-for="name in ORDER_STATUSES"
           :key="name"
           type="button"
           class="tc-chip"
           :class="{ 'is-on': status === name }"
           @click="status = name"
         >
-          <I18nText :k="statusKey(name)" />
+          <I18nText :k="`thinkingCoins.orders.status.${name}`" />
           <span>{{ countFor(name) }}</span>
         </button>
       </div>
@@ -276,6 +213,7 @@ onBeforeUnmount(() => {
         <input
           v-model="keyword"
           type="search"
+          maxlength="80"
           :placeholder="t('thinkingCoins.admin.orderSearchPlaceholder')"
           @input="scheduleSearch"
         />
@@ -296,15 +234,24 @@ onBeforeUnmount(() => {
       </label>
     </div>
 
-    <p class="tc-orders-meta">
+    <p class="tc-orders-meta flex items-center gap-3">
       <I18nText
+        v-if="!loading && !failed"
         k="thinkingCoins.admin.orderTotal"
         :params="{ n: total }"
       />
+      <button
+        type="button"
+        :disabled="loading"
+        class="underline"
+        @click="load"
+      >
+        <I18nText k="common.refresh" />
+      </button>
     </p>
 
     <p
-      v-if="loading && orders.length === 0"
+      v-if="loading"
       class="tc-orders-state"
     >
       <I18nText k="thinkingCoins.orders.loading" />
@@ -315,12 +262,9 @@ onBeforeUnmount(() => {
     >
       <I18nText k="thinkingCoins.admin.loadFailed" />
     </p>
-    <div
-      v-else
-      class="tc-orders-table"
-    >
+    <div class="tc-orders-table">
       <p
-        v-if="orders.length === 0"
+        v-if="!loading && !failed && orders.length === 0"
         class="tc-orders-state"
       >
         <I18nText
@@ -458,7 +402,7 @@ onBeforeUnmount(() => {
                 </span>
               </template>
             </td>
-            <td class="is-num">{{ formatMinor(row.amount_minor) }}</td>
+            <td class="is-num">{{ formatOrderPrice(row.amount_minor, row.currency) }}</td>
             <td>
               <I18nText
                 v-if="row.payment_method === 'alipay'"
@@ -471,8 +415,18 @@ onBeforeUnmount(() => {
                 class="tc-status"
                 :class="`is-${row.status}`"
               >
-                <I18nText :k="statusKey(row.status)" />
+                <I18nText
+                  v-if="orderStatusKey(row.status)"
+                  :k="`thinkingCoins.orders.status.${row.status}`"
+                />
+                <template v-else>{{ row.status }}</template>
               </span>
+              <div
+                v-if="row.review_reason"
+                class="text-xs text-amber-700"
+              >
+                <I18nText k="admin.showcase.stats.pending" /> · <code>{{ row.review_reason }}</code>
+              </div>
             </td>
             <td>{{ formatWhen(row.created_at) }}</td>
             <td>{{ formatWhen(row.paid_at) }}</td>
@@ -512,6 +466,7 @@ onBeforeUnmount(() => {
           v-if="openFilter === 'org'"
           ref="orgInput"
           v-model="orgKeyword"
+          maxlength="80"
           class="th-filter"
           type="search"
           :placeholder="t('thinkingCoins.admin.orderSearchPlaceholder')"
@@ -523,15 +478,15 @@ onBeforeUnmount(() => {
           role="menu"
         >
           <button
-            v-for="item in menuItems"
-            :key="item.value || 'all'"
+            v-for="[value, key] in menuItems"
+            :key="value || 'all'"
             type="button"
             role="menuitem"
             class="th-menu-item"
-            :class="{ 'is-current': item.value === menuValue }"
-            @click="pickFilter(item.value)"
+            :class="{ 'is-current': value === menuValue }"
+            @click="pickFilter(value)"
           >
-            {{ item.label }}
+            <I18nText :k="key" />
           </button>
         </div>
       </div>
@@ -620,8 +575,7 @@ onBeforeUnmount(() => {
   min-width: 12rem;
 }
 
-.tc-filters input,
-.tc-filters select {
+.tc-filters input {
   height: 2.25rem;
   padding: 0 0.7rem;
   border: 1px solid #e7e5e4;

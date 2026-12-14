@@ -16,6 +16,8 @@ import { EdgeLabelRenderer, type EdgeProps, useVueFlow } from '@vue-flow/core'
 import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import type { MindGraphEdgeData } from '@/types'
 import { diagramEdgeStrokeStyle } from '@/utils/thinkingMapChrome'
+import { TREE_DIMENSION_LABEL_ID, TREE_TOPIC_NODE_ID } from '@/utils/treeMapIdentity'
+import { TREE_MAP_DIMENSION_GAP_BELOW } from '@/utils/treeMapLabelLayout'
 
 const props = defineProps<EdgeProps<MindGraphEdgeData>>()
 const diagramStore = useDiagramSession()
@@ -30,31 +32,38 @@ function nodeTopY(nodeId: string): number | undefined {
 
 // One bus for every step leaving the same source. A per-target midpoint
 // stacks the bars when an underline node is a few pixels shorter.
-function sharedBusY(sourceY: number, targetY: number): number {
+function sharedTargetTop(targetY: number): number {
   const tops = getEdges.value
     .filter((edge) => edge.source === props.source && edge.type === 'step')
     .map((edge) => nodeTopY(edge.target))
     .filter((y): y is number => y !== undefined)
-  if (tops.length === 0) return sourceY + (targetY - sourceY) / 2
-  const nearestTop = Math.min(...tops)
-  return sourceY + (nearestTop - sourceY) / 2
+  return tops.length ? Math.min(...tops) : targetY
 }
 
 // Calculate custom orthogonal path for consistent T-shape
 // Path: source -> down to midY -> horizontal to targetX -> down to target
 const path = computed(() => {
   const { sourceX, sourceY, targetX, targetY } = props
-  const midY = sharedBusY(sourceY, targetY)
+  const nearestTop = sharedTargetTop(targetY)
+  const label =
+    props.source === TREE_TOPIC_NODE_ID
+      ? getNodes.value.find((node) => node.id === TREE_DIMENSION_LABEL_ID)
+      : undefined
+  const top = label ? nodeTopY(label.id) : undefined
+  const height = label?.dimensions?.height ?? 0
+  const bottom =
+    top !== undefined && height > 0 ? top + height : nearestTop - TREE_MAP_DIMENSION_GAP_BELOW
+  const clearLabel = top !== undefined && top >= sourceY && bottom > top && bottom < nearestTop
+  const midY = ((clearLabel ? bottom : sourceY) + nearestTop) / 2
 
-  // Build SVG path: vertical down, horizontal across, vertical down
-  let edgePath: string
-  if (Math.abs(sourceX - targetX) < 1) {
-    // Nodes are vertically aligned - straight line
-    edgePath = `M ${sourceX} ${sourceY} L ${targetX} ${targetY}`
-  } else {
-    // Create orthogonal path with T/L shape
-    edgePath = `M ${sourceX} ${sourceY} L ${sourceX} ${midY} L ${targetX} ${midY} L ${targetX} ${targetY}`
-  }
+  // Interrupt even a straight stem: the dimension label has a transparent background.
+  const stem = clearLabel
+    ? `M ${sourceX} ${sourceY} L ${sourceX} ${top} M ${sourceX} ${bottom}`
+    : `M ${sourceX} ${sourceY}`
+  const edgePath =
+    Math.abs(sourceX - targetX) < 1
+      ? `${stem} L ${targetX} ${targetY}`
+      : `${stem} L ${sourceX} ${midY} L ${targetX} ${midY} L ${targetX} ${targetY}`
 
   // Label position at midpoint
   const labelX = (sourceX + targetX) / 2

@@ -62,11 +62,7 @@ def test_get_settings_returns_effective_values(client: TestClient) -> None:
         chunking_engine="semchunk",
         has_user_overrides=False,
     )
-    with (
-        patch("routers.api.knowledge_space.settings.KnowledgeSpaceService") as service_cls,
-        patch("routers.api.knowledge_space.settings.get_space_settings", new=AsyncMock(return_value=effective)),
-    ):
-        service_cls.return_value.create_knowledge_space = AsyncMock()
+    with patch("routers.api.knowledge_space.settings.get_space_settings", new=AsyncMock(return_value=effective)):
         response = client.get("/api/knowledge-space/settings")
     assert response.status_code == 200
     body = response.json()

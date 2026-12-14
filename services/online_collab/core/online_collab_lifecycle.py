@@ -1,11 +1,5 @@
 """
-Workshop lifecycle (start / stop / idle-stop) extracted from workshop_service.
-
-Kept as free functions rather than methods so the main ``WorkshopService``
-stays thin (delegation only). All three call sites share the same Redis
-ownership check, DB-row transition and fan-out broadcast flow 鈥?separating
-them here keeps ``workshop_service.py`` under the per-file 600-800 line cap
-dictated by the code-style rules.
+Workshop startup and scheduled expiry cleanup.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
@@ -21,32 +15,28 @@ from typing import Awaitable, Callable, Optional, Tuple
 
 from redis.exceptions import RedisError
 from sqlalchemy import select
-from sqlalchemy import text as sql_text
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from models.domain.auth import User
 from models.domain.diagrams import Diagram
 from services.auth.expert_school_binding import list_bound_org_ids
 from services.infrastructure.monitoring.ws_metrics import record_ws_cleanup_partition_size
+from services.online_collab.core.online_collab_stop import close_workshop, stop_online_collab_for_room_idle_impl
 from services.online_collab.lifecycle.online_collab_expiry import (
     DURATION_TODAY,
     compute_online_collab_expires_at,
     expires_at_to_unix,
     is_online_collab_expired,
+    persistence_ttl,
     redis_ttl_seconds_for_expires_at,
 )
-from services.online_collab.lifecycle.online_collab_session_fields import (
-    backfill_online_collab_expiry_if_needed,
-    clear_online_collab_session_by_id_returning,
-    clear_online_collab_session_fields,
-)
+from services.online_collab.lifecycle.online_collab_session_fields import backfill_online_collab_expiry_if_needed
 from services.online_collab.lifecycle.online_collab_visibility_helpers import (
     ONLINE_COLLAB_VISIBILITY_ORGANIZATION,
 )
 from services.online_collab.redis.online_collab_redis_keys import (
     code_to_diagram_key,
     organization_registry_keys,
-    purge_online_collab_redis_keys,
     session_key,
     session_meta_key,
     start_lock_key,
@@ -153,124 +143,36 @@ async def cleanup_expired_online_collabs_impl() -> int:
 
     cleaned_count = 0
     try:
+        now = datetime.now(UTC).replace(tzinfo=None)
         async with system_rls_session() as db:
-            try:
-                # PG 18: set lock_timeout so the MERGE cannot block indefinitely
-                # waiting for a row-level lock held by a concurrent editor.
-                # 5 s is generous; cleanup can retry on the next scheduler run.
-                await db.execute(sql_text("SET LOCAL lock_timeout = '5000ms'"))
-                now = datetime.now(UTC)
-                legacy_cutoff_stmt = select(Diagram.id).where(
+            legacy = await db.scalars(
+                select(Diagram)
+                .where(
                     Diagram.workshop_code.isnot(None),
                     ~Diagram.is_deleted,
                     Diagram.workshop_expires_at.is_(None),
                 )
-                # MERGE: match expired workshops once and clear in one statement.
-                # s.workshop_code is the pre-update value so Redis can be purged
-                # correctly — an UPDATE...RETURNING would see the post-update NULL.
-                merge_stmt = sql_text("""
-MERGE INTO diagrams AS t
-USING (
-    SELECT id, workshop_code
-    FROM   diagrams
-    WHERE  workshop_code     IS NOT NULL
-      AND  NOT is_deleted
-      AND  workshop_expires_at IS NOT NULL
-      AND  workshop_expires_at <= :now
-) AS s ON t.id = s.id
-WHEN MATCHED THEN
-    UPDATE SET
-        workshop_code            = NULL,
-        workshop_visibility      = NULL,
-        workshop_started_at      = NULL,
-        workshop_expires_at      = NULL,
-        workshop_duration_preset = NULL
-RETURNING t.id, s.workshop_code, t.user_id
-""")
-                merge_result = await db.execute(merge_stmt, {"now": now})
-                rows = merge_result.all()
-                cleared_ids = [r[0] for r in rows]
-
-                legacy_rows = await db.execute(legacy_cutoff_stmt)
-                legacy_ids = [row[0] for row in legacy_rows.all()]
-
-                codes_to_purge: list[str] = [r[1] for r in rows if r[1]]
-                owners_to_refresh: set[int] = {r[2] for r in rows if r[2] is not None}
-
-                await db.commit()
-                cleaned_count = len(cleared_ids)
-                record_ws_cleanup_partition_size(cleaned_count)
-
-                if codes_to_purge:
-                    purge_sem = asyncio.Semaphore(10)
-
-                    async def _purge_one(c: str) -> None:
-                        async with purge_sem:
-                            try:
-                                await purge_online_collab_redis_keys(redis, c)
-                            except (RedisError, OSError, RuntimeError, TypeError) as exc:
-                                logger.warning(
-                                    "[OnlineCollabCleanup] Redis purge failed code=%s: %s",
-                                    c,
-                                    exc,
-                                )
-
-                    await asyncio.gather(
-                        *[_purge_one(c) for c in codes_to_purge],
-                        return_exceptions=True,
+                .with_for_update(skip_locked=True)
+            )
+            for diagram in legacy:
+                await backfill_online_collab_expiry_if_needed(diagram, db)
+            await db.commit()
+            candidates = (
+                await db.execute(
+                    select(Diagram.id, Diagram.workshop_code).where(
+                        Diagram.workshop_code.isnot(None),
+                        ~Diagram.is_deleted,
+                        Diagram.workshop_expires_at <= now,
                     )
-
-                if legacy_ids:
-                    legacy_result = await db.execute(select(Diagram).where(Diagram.id.in_(legacy_ids)))
-                    legacy_diagrams = legacy_result.scalars().all()
-                    for diagram in legacy_diagrams:
-                        await backfill_online_collab_expiry_if_needed(diagram, db)
-                        if (
-                            diagram.workshop_expires_at
-                            and is_online_collab_expired(
-                                diagram.workshop_expires_at,
-                            )
-                            and diagram.workshop_code
-                        ):
-                            legacy_code = diagram.workshop_code
-                            diagram.workshop_code = None
-                            diagram.workshop_visibility = None
-                            diagram.workshop_started_at = None
-                            diagram.workshop_expires_at = None
-                            diagram.workshop_duration_preset = None
-                            cleaned_count += 1
-                            owners_to_refresh.add(diagram.user_id)
-                            try:
-                                await purge_online_collab_redis_keys(
-                                    redis,
-                                    legacy_code,
-                                )
-                            except (RedisError, OSError, RuntimeError, TypeError) as exc:
-                                logger.warning(
-                                    "[OnlineCollabCleanup] Redis purge failed legacy code=%s: %s",
-                                    legacy_code,
-                                    exc,
-                                )
-                    if legacy_diagrams:
-                        await db.commit()
-
-                diagram_cache = get_diagram_cache()
-                for owner_id in owners_to_refresh:
-                    await diagram_cache.invalidate_user_list(owner_id)
-
-                if cleaned_count > 0:
-                    logger.info(
-                        "[OnlineCollabCleanup] Cleaned up %d expired workshop(s)",
-                        cleaned_count,
-                    )
-
-            except (SQLAlchemyError, RedisError, OSError, RuntimeError, TypeError, ValueError) as exc:
-                logger.error(
-                    "[OnlineCollabCleanup] Error cleaning up expired workshops: %s",
-                    exc,
-                    exc_info=True,
                 )
-                await db.rollback()
+            ).all()
+        # No outer connection held while each room saves its last snapshot.
+        for diagram_id, code in candidates:
+            if code and await stop_online_collab_for_room_idle_impl(diagram_id, code, expired_before=now):
+                cleaned_count += 1
+        record_ws_cleanup_partition_size(cleaned_count)
+    except (SQLAlchemyError, RedisError, OSError, RuntimeError, TypeError, ValueError):
+        logger.exception("[OnlineCollabCleanup] Error cleaning up expired workshops")
     finally:
         stop_heartbeat.set()
         if heartbeat_task is not None:
@@ -392,6 +294,8 @@ async def start_online_collab_impl(
 
             stopped_prior_sessions = 0
             if stop_other_owner_online_collabs is not None:
+                # The stop path opens its own sessions. Release this read transaction first.
+                await db.rollback()
                 stopped_prior_sessions = await stop_other_owner_online_collabs(
                     owner_user_id=user_id,
                     except_diagram_id=diagram_id,
@@ -411,6 +315,7 @@ async def start_online_collab_impl(
                     if is_expert(owner):
                         bound_org_ids = await list_bound_org_ids(db, int(owner.id))
             except SQLAlchemyError as user_exc:
+                await db.rollback()
                 logger.warning(
                     "[OnlineCollabMgr] Could not fetch owner for session registry user_id=%s: %s",
                     user_id,
@@ -426,15 +331,19 @@ async def start_online_collab_impl(
                     user_id,
                 )
 
-            if diagram.workshop_code and not (
-                diagram.workshop_expires_at and is_online_collab_expired(diagram.workshop_expires_at)
-            ):
+            await db.refresh(diagram)
+            if diagram.is_deleted or diagram.user_id != user_id:
+                await release_nx_lock(redis, start_lock_key(diagram_id), start_lock_token)
+                return None, "Diagram is no longer available", None, stopped_prior_sessions
+            if diagram.workshop_code:
                 existing_code = diagram.workshop_code
-                redis_alive = False
                 try:
-                    redis_alive = bool(await redis.exists(session_meta_key(existing_code)))
+                    redis_alive = not is_online_collab_expired(diagram.workshop_expires_at) and bool(
+                        await redis.exists(session_meta_key(existing_code))
+                    )
                 except (RedisError, OSError, RuntimeError, TypeError):
-                    pass
+                    await release_nx_lock(redis, start_lock_key(diagram_id), start_lock_token)
+                    return None, "Cannot verify existing workshop", None, stopped_prior_sessions
                 if redis_alive:
                     logger.info(
                         "[OnlineCollabMgr] Diagram %s already has active session %s, returning existing code",
@@ -468,24 +377,10 @@ async def start_online_collab_impl(
                         stopped_prior_sessions,
                     )
 
-                logger.warning(
-                    "[OnlineCollabMgr] Stale DB session detected code=%s "
-                    "diagram_id=%s: no Redis session_meta, clearing and "
-                    "creating fresh session",
-                    existing_code,
-                    diagram_id,
-                )
-                clear_online_collab_session_fields(diagram)
-                try:
-                    await db.commit()
-                except SQLAlchemyError:
-                    await db.rollback()
-                    await release_nx_lock(
-                        redis,
-                        start_lock_key(diagram_id),
-                        start_lock_token,
-                    )
-                    raise
+                if not await close_workshop(db, redis, diagram_id, existing_code, user_id, "expired"):
+                    await release_nx_lock(redis, start_lock_key(diagram_id), start_lock_token)
+                    return None, "Cannot save the previous workshop", None, stopped_prior_sessions
+                await db.refresh(diagram)
 
             code: Optional[str] = None
             started_at: Optional[datetime] = None
@@ -521,9 +416,15 @@ async def start_online_collab_impl(
                         code,
                     )
 
+                if not await extend_nx_lock(redis, start_lock_key(diagram_id), start_lock_token, 30):
+                    return None, "Collaboration session initialization timed out", None, stopped_prior_sessions
+                await db.refresh(diagram, with_for_update=True)
+                if diagram.workshop_code or diagram.user_id != user_id or diagram.is_deleted:
+                    await release_nx_lock(redis, start_lock_key(diagram_id), start_lock_token)
+                    return None, "Diagram changed during initialization", None, stopped_prior_sessions
                 diagram.workshop_code = code
                 diagram.workshop_visibility = visibility
-                diagram.workshop_started_at = started_at
+                diagram.workshop_started_at = started_at.replace(tzinfo=None)
                 diagram.workshop_expires_at = expires_at
                 diagram.workshop_duration_preset = duration
                 try:
@@ -541,7 +442,6 @@ async def start_online_collab_impl(
                     )
                     if attempt >= 5:
                         raise
-                    diagram.workshop_code = None
                 except SQLAlchemyError:
                     await db.rollback()
                     raise
@@ -565,16 +465,10 @@ async def start_online_collab_impl(
                 )
 
             try:
-                await redis.set(
-                    session_key(code),
-                    session_redis_value(diagram_id, user_id, started_at),
-                    ex=ttl_sec,
-                )
-                await redis.set(
-                    code_to_diagram_key(code),
-                    diagram_id,
-                    ex=ttl_sec,
-                )
+                async with redis.pipeline(transaction=True) as pipe:
+                    pipe.set(session_key(code), session_redis_value(diagram_id, user_id, started_at), ex=ttl_sec)
+                    pipe.set(code_to_diagram_key(code), diagram_id, ex=persistence_ttl(ttl_sec))
+                    await pipe.execute()
 
                 if create_session is not None:
                     await create_session(
@@ -598,11 +492,10 @@ async def start_online_collab_impl(
                 )
                 try:
                     async with user_rls_session(user_id) as rollback_db:
-                        await clear_online_collab_session_by_id_returning(
-                            rollback_db,
-                            diagram_id,
-                        )
-                        await rollback_db.commit()
+                        # A timeout does not establish whether Redis accepted the
+                        # session. Preserve any edits made before the lost reply.
+                        if not await close_workshop(rollback_db, redis, diagram_id, code, user_id, "explicit"):
+                            logger.warning("[OnlineCollabMgr] Recovery pending for workshop %s", code)
                 except SQLAlchemyError as rb_exc:
                     logger.error(
                         "[OnlineCollabMgr] DB rollback after Redis failure also failed diagram_id=%s: %s",

@@ -7,8 +7,6 @@ from typing import AsyncIterator
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-import redis.asyncio as aioredis
-from redis.exceptions import RedisError
 
 from repositories.dingtalk_staff_link_repo import StaffLinkClaimResult
 from services.auth.dingtalk_bind_redis import (
@@ -23,27 +21,11 @@ from services.auth.quick_register_room_code import current_room_code_from_room_s
 from services.mindbot.errors import MindbotErrorCode
 from services.mindbot.tools.context import ToolIngressContext
 from services.mindbot.tools.handlers.pair_code import PairCodeToolHandler
+from tests.isolated_redis import isolated_redis
 
-_TEST_REDIS_URL = "redis://localhost:6379/15"
 _USER_ID = 9_261_111
 _ORG_ID = 9_261_112
 _STAFF_ID = "staff-live-pair"
-
-
-async def _redis_or_skip() -> aioredis.Redis:
-    client = aioredis.from_url(
-        _TEST_REDIS_URL,
-        decode_responses=True,
-        socket_connect_timeout=1.5,
-        socket_timeout=2.0,
-    )
-    try:
-        await client.ping()
-    except (OSError, RedisError) as exc:
-        await client.aclose()
-        pytest.skip(f"Redis not reachable for live DingTalk bind test: {exc}")
-    await client.flushdb()
-    return client
 
 
 @asynccontextmanager
@@ -71,14 +53,13 @@ def _ingress(text: str) -> ToolIngressContext:
 @pytest.mark.asyncio
 async def test_live_pair_code_resolves_claims_and_is_consumed() -> None:
     """MindBot text of the current code claims the Redis session and burns it."""
-    client = await _redis_or_skip()
     repo = MagicMock()
     repo.get_by_staff = AsyncMock(return_value=None)
     repo.claim_staff_link = AsyncMock(return_value=StaffLinkClaimResult(ok=True))
     usage = MagicMock()
     usage.backfill_linked_user = AsyncMock()
     finish = AsyncMock(return_value=(200, {}))
-    try:
+    async with isolated_redis() as client:
         with (
             patch("services.auth.dingtalk_bind_redis.get_async_redis", return_value=client),
             patch("services.auth.dingtalk_bind_service.rls_async_session", _db_session),
@@ -125,6 +106,3 @@ async def test_live_pair_code_resolves_claims_and_is_consumed() -> None:
         assert repo.claim_staff_link.await_args is not None
         assert repo.claim_staff_link.await_args.kwargs["linked_via"] == "code_bind"
         usage.backfill_linked_user.assert_awaited_once()
-    finally:
-        await client.flushdb()
-        await client.aclose()

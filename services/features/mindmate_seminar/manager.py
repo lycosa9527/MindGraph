@@ -181,16 +181,19 @@ class MindmateSeminarManager:
                     return None, "User not found"
 
                 org_id = user.organization_id
+                owner_name = user.name or user.phone or user.email or str(user_id)
                 bound_org_ids = await bound_org_ids_for_user(db, user)
-                if visibility == ONLINE_COLLAB_VISIBILITY_ORGANIZATION and org_id is not None:
-                    live_count = await self._count_live_org_sessions(org_id)
-                    if live_count >= MINDMATE_COLLAB_MAX_ORG_CONCURRENT_SESSIONS:
-                        return None, (
-                            "Organization has reached the maximum of "
-                            f"{MINDMATE_COLLAB_MAX_ORG_CONCURRENT_SESSIONS} "
-                            "concurrent seminar rooms"
-                        )
 
+            if visibility == ONLINE_COLLAB_VISIBILITY_ORGANIZATION and org_id is not None:
+                live_count = await self._count_live_org_sessions(org_id)
+                if live_count >= MINDMATE_COLLAB_MAX_ORG_CONCURRENT_SESSIONS:
+                    return None, (
+                        "Organization has reached the maximum of "
+                        f"{MINDMATE_COLLAB_MAX_ORG_CONCURRENT_SESSIONS} "
+                        "concurrent seminar rooms"
+                    )
+
+            async with user_rls_session(user_id) as db:
                 started_at = datetime.now(tz=UTC)
                 expires_at = compute_online_collab_expires_at(started_at, duration)
                 session_id = str(uuid4())
@@ -252,7 +255,7 @@ class MindmateSeminarManager:
                 code=code,
                 session_id=session_id,
                 owner_id=user_id,
-                owner_name=user.name or user.phone or user.email or str(user_id),
+                owner_name=owner_name,
                 org_id=org_id,
                 bound_org_ids=bound_org_ids,
                 title=(title or "").strip() or "MindMate Collab",
@@ -598,25 +601,6 @@ class MindmateSeminarManager:
         await mirror_live_session_fields(code, {"title": cleaned})
         return await self._session_payload(session)
 
-    async def _host_stop_already_settled(
-        self,
-        session_id: str,
-        actor_user_id: int,
-        reason: str,
-    ) -> bool:
-        """True when the host retries stop after the room is already ended."""
-        if reason not in {"owner", "single_host"}:
-            return False
-        async with system_rls_session() as db:
-            session = (
-                await db.execute(
-                    select(MindmateSeminarSession).where(MindmateSeminarSession.id == session_id),
-                )
-            ).scalar_one_or_none()
-        if session is None or session.ended_at is None:
-            return False
-        return session.owner_user_id == actor_user_id
-
     async def stop_session(
         self,
         session_id: str,
@@ -625,55 +609,23 @@ class MindmateSeminarManager:
         reason: str = "owner",
     ) -> bool:
         """End a session, notify clients, and purge Redis keys."""
-        system_reasons = frozenset({"expired"})
-        if reason in system_reasons:
-            async with system_rls_session() as db:
-                session = (
-                    await db.execute(
-                        select(MindmateSeminarSession).where(MindmateSeminarSession.id == session_id),
-                    )
-                ).scalar_one_or_none()
-                if not session or session.ended_at is not None:
-                    return False
-                code = session.code
-                org_id = session.organization_id
-                visibility = session.visibility
-        else:
-            async with system_rls_session() as db:
-                session = (
-                    await db.execute(
-                        select(MindmateSeminarSession).where(MindmateSeminarSession.id == session_id),
-                    )
-                ).scalar_one_or_none()
-                if not session:
-                    return await self._host_stop_already_settled(
-                        session_id,
-                        actor_user_id,
-                        reason,
-                    )
-                if session.ended_at is not None:
-                    if reason == "school_admin":
-                        return True
-                    if reason not in {"owner", "single_host"}:
-                        return False
-                    if session.owner_user_id == actor_user_id:
-                        return True
-                    return await actor_is_seminar_leader(
-                        session_id,
-                        session.owner_user_id,
-                        actor_user_id,
-                    )
-                if reason == "owner":
-                    is_leader = await actor_is_seminar_leader(
-                        session_id,
-                        session.owner_user_id,
-                        actor_user_id,
-                    )
-                    if not is_leader:
-                        return False
-                code = session.code
-                org_id = session.organization_id
-                visibility = session.visibility
+        # The leader lookup opens its own session. Release the system read first.
+        session = await self.load_session_by_id_any(session_id)
+        if session is None:
+            return False
+        if session.ended_at is not None:
+            if reason == "school_admin":
+                return True
+            if reason not in {"owner", "single_host"}:
+                return False
+            if session.owner_user_id == actor_user_id:
+                return True
+            return await actor_is_seminar_leader(session_id, session.owner_user_id, actor_user_id)
+        if reason == "owner" and not await actor_is_seminar_leader(session_id, session.owner_user_id, actor_user_id):
+            return False
+        code = session.code
+        org_id = session.organization_id
+        visibility = session.visibility
 
         await abort_dify_stream(code)
 

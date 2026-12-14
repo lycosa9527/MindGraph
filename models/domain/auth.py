@@ -41,6 +41,7 @@ class Base(DeclarativeBase):
 
 
 MINDMATE_AGENT_NAME_MAX_LENGTH = 10
+EXTRA_MEMBER_SEATS_MAX = 500
 
 
 class Organization(Base):

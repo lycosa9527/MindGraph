@@ -22,8 +22,7 @@ from typing import Any, Awaitable, Dict, List, Optional, Tuple, cast
 
 import orjson
 from sqlalchemy.dialects.postgresql import insert as pg_insert
-from sqlalchemy.exc import DisconnectionError, InterfaceError, OperationalError
-from sqlalchemy.exc import TimeoutError as PoolTimeoutError
+from sqlalchemy.exc import DataError, IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from config.database import check_disk_space
@@ -61,10 +60,11 @@ STREAM_HARD_CAP = MAX_BUFFER_SIZE * 5
 # Redis 8.6+ XADD IDMPAUTO requires a producer id (see redis-py ``idmpauto=``), not
 # ``id="IDMPAUTO"``. Override if multiple deployments must not share idempotency scope.
 _TOKEN_BUFFER_IDMP_PRODUCER_ID = os.getenv("TOKEN_BUFFER_IDMP_PRODUCER_ID", "mindgraph-token-buffer")
-# Failures that say nothing about the rows: the batch stays pending and is retried.
-# Every other database error means PostgreSQL rejected row data.
-_TRANSIENT_DB_ERRORS = (OperationalError, InterfaceError, DisconnectionError, PoolTimeoutError, OSError)
-_INSERT_STMT = pg_insert(TokenUsage).on_conflict_do_nothing(index_elements=["stream_entry_id"])
+_INSERT_STMT = (
+    pg_insert(TokenUsage)
+    .on_conflict_do_nothing(index_elements=["stream_entry_id"])
+    .returning(TokenUsage.stream_entry_id)
+)
 
 
 def token_model_display_name(model_alias: str) -> str:
@@ -125,7 +125,7 @@ class RedisTokenBuffer:
         """init  ."""
         self._enabled = os.getenv("TOKEN_TRACKER_ENABLED", "true").lower() == "true"
         self._worker_task: Optional[asyncio.Task] = None
-        self._initialized = False
+        self._claim_cursor = "0-0"
         self._shutting_down = False
         self._last_flush_time = time.time()
 
@@ -167,6 +167,8 @@ class RedisTokenBuffer:
         except REDIS_ERRORS as exc:
             if "BUSYGROUP" not in str(exc):
                 logger.warning("[TokenBuffer] Could not create consumer group: %s", exc)
+                return False
+        self._claim_cursor = "0-0"
         return True
 
     def _ensure_worker_started(self) -> None:
@@ -176,13 +178,14 @@ class RedisTokenBuffer:
         we do not need to block the caller while the first XGROUP CREATE goes
         out on the wire.
         """
-        if self._initialized or not self._enabled:
+        if self._shutting_down or not self._enabled:
+            return
+        if self._worker_task and not self._worker_task.done():
             return
 
         try:
             loop = asyncio.get_running_loop()
             self._worker_task = loop.create_task(self._flush_worker())
-            self._initialized = True
             self._last_flush_time = time.time()
             logger.debug("[TokenBuffer] Background flush worker started")
         except RuntimeError:
@@ -277,66 +280,74 @@ class RedisTokenBuffer:
         records = [r for _, r in tuples]
         start_time = time.time()
 
-        async with system_rls_session() as db:
-            try:
-                rejected = await self._insert_records(db, records)
-            except DATABASE_ERRORS as exc:
-                await db.rollback()
-                self._requeue_memory_records([r for eid, r in tuples if eid is None])
+        committed = False
+        try:
+            async with system_rls_session() as db:
+                rejected_ids, inserted = await self._insert_records(db, records)
+                committed = True
+                # Replays after a missed ACK are consumed, but not counted as new writes.
+                written = [r for eid, r in tuples if eid in inserted and id(r) not in rejected_ids]
+                await self._ack_records([eid for eid, r in tuples if eid is not None and id(r) not in rejected_ids])
+                await self._reject_records(tuples, rejected_ids)
+
+                self._total_written += len(written)
+                self._total_batches += 1
+                self._last_flush_time = time.time()
+                await self._update_stats(len(written))
+
+                logger.info(
+                    "[TokenBuffer] Wrote %s records (%s tokens) in %.1fms | Total: %s",
+                    len(written),
+                    sum(r.get("total_tokens", 0) for r in written),
+                    (time.time() - start_time) * 1000,
+                    self._total_written,
+                )
+
+                user_ids = {uid for r in written for uid in (r.get("user_id"),) if isinstance(uid, int)}
+                for uid in user_ids:
+                    await compute_and_upsert_user_usage_stats_async(uid, db)
+        except DATABASE_ERRORS as exc:
+            if not committed:
                 logger.error("[TokenBuffer] Database unavailable, batch left pending: %s", exc)
                 return 0
-
-            rejected_ids = {id(r) for r in rejected}
-            written = [r for r in records if id(r) not in rejected_ids]
-            await self._ack_records([eid for eid, r in tuples if eid is not None and id(r) not in rejected_ids])
-            await self._reject_records(tuples, rejected_ids)
-
-            self._total_written += len(written)
-            self._total_batches += 1
-            self._last_flush_time = time.time()
-            await self._update_stats(len(written))
-
-            logger.info(
-                "[TokenBuffer] Wrote %s records (%s tokens) in %.1fms | Total: %s",
-                len(written),
-                sum(r.get("total_tokens", 0) for r in written),
-                (time.time() - start_time) * 1000,
-                self._total_written,
-            )
-
-            user_ids = {uid for r in written for uid in (r.get("user_id"),) if isinstance(uid, int)}
-            for uid in user_ids:
-                await compute_and_upsert_user_usage_stats_async(uid, db)
+            logger.warning("[TokenBuffer] Post-commit processing failed: %s", exc)
+        finally:
+            # Also cover cancellation, session creation and failed transaction cleanup.
+            if not committed:
+                self._requeue_memory_records([r for eid, r in tuples if eid is None])
 
         return len(tuples)
 
     @staticmethod
-    async def _insert_records(db: AsyncSession, records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-        """Insert and commit a batch; return the rows PostgreSQL rejected.
+    async def _insert_records(db: AsyncSession, records: List[Dict[str, Any]]) -> tuple[set[int], set[str | None]]:
+        """Return rejected object IDs and inserted stream IDs (None for fallback rows).
 
         When the batch fails on row data, each row is retried in its own savepoint
-        so one bad record cannot block the rest. Transient errors propagate and
-        leave the whole batch uncommitted.
+        so one bad record cannot block the rest. Only data and constraint errors
+        indicate a bad row; schema, permission and infrastructure failures retry.
         """
-        rejected: List[Dict[str, Any]] = []
+        rejected: set[int] = set()
+        inserted: set[str | None] = set()
         try:
             async with db.begin_nested():
-                await db.execute(_INSERT_STMT, records)
-        except DATABASE_ERRORS as exc:
-            if isinstance(exc, _TRANSIENT_DB_ERRORS):
+                result = await db.execute(_INSERT_STMT, records)
+            inserted.update(result.scalars())
+        except (DataError, IntegrityError) as exc:
+            if exc.connection_invalidated:
                 raise
             logger.warning("[TokenBuffer] Batch rejected, isolating bad rows: %s", exc)
             for record in records:
                 try:
                     async with db.begin_nested():
-                        await db.execute(_INSERT_STMT, [record])
-                except DATABASE_ERRORS as row_exc:
-                    if isinstance(row_exc, _TRANSIENT_DB_ERRORS):
+                        result = await db.execute(_INSERT_STMT, [record])
+                    inserted.update(result.scalars())
+                except (DataError, IntegrityError) as row_exc:
+                    if row_exc.connection_invalidated:
                         raise
                     logger.error("[TokenBuffer] Row rejected by database: %s", row_exc)
-                    rejected.append(record)
+                    rejected.add(id(record))
         await db.commit()
-        return rejected
+        return rejected, inserted
 
     async def _reject_records(self, tuples: List[Tuple], rejected_ids: set[int]) -> None:
         """Dead-letter rejected stream rows; count rejected fallback rows as dropped."""
@@ -373,72 +384,78 @@ class RedisTokenBuffer:
                 self._memory_buffer = self._memory_buffer[count:]
                 return [(None, _as_db_row(r, None)) for r in batch]
 
-        if self._use_redis():
+        if not self._use_redis():
+            return []
+        try:
             try:
-                redis = get_async_redis()
-                try:
-                    pending = await redis.xautoclaim(
-                        STREAM_KEY,
-                        CONSUMER_GROUP,
-                        CONSUMER_NAME,
-                        min_idle_time=60000,
-                        start_id="0-0",
-                        count=count,
-                    )
-                    # [next_id, [(id, fields), ...], [deleted_ids]] on RESP2 and RESP3.
-                    raw_entries: list[tuple[Any, Any]] = pending[1] if pending and len(pending) > 1 else []
-                except REDIS_ERRORS:
-                    raw_entries = []
-
-                remaining = count - len(raw_entries)
-                if remaining > 0:
-                    new_entries = await redis.xreadgroup(
-                        CONSUMER_GROUP,
-                        CONSUMER_NAME,
-                        {STREAM_KEY: ">"},
-                        count=remaining,
-                        block=None,
-                    )
-                    if new_entries:
-                        if isinstance(new_entries, dict):
-                            # RESP3: parse_xread_resp3 → {stream_name: [[(id, fields), ...]]}
-                            # The entries list is wrapped in an extra outer list.
-                            for entries_wrapper in new_entries.values():
-                                for entries in entries_wrapper:
-                                    if isinstance(entries, list):
-                                        for item in entries:
-                                            if isinstance(item, tuple) and len(item) >= 2:
-                                                raw_entries.append((item[0], item[1]))
-                        else:
-                            # RESP2: [[stream_name, [(id, fields), ...]]]
-                            raw_entries.extend(new_entries[0][1])
-
-                records = []
-                poison: List[Tuple[Any, str]] = []
-                for entry_id, fields in raw_entries:
-                    try:
-                        record = _as_db_row(orjson.loads(fields.get("data") or b"{}"), str(entry_id))
-                        records.append((entry_id, record))
-                    except REDIS_ERRORS as exc:
-                        logger.warning(
-                            "[TokenBuffer] Dead-lettering unparseable stream entry %s: %s",
-                            entry_id,
-                            exc,
-                        )
-                        poison.append((entry_id, (fields or {}).get("data") or ""))
-
-                if poison:
-                    await self._dead_letter(poison)
-
-                return records
+                raw_entries = await self._read_stream_batch(count)
             except REDIS_ERRORS as exc:
-                logger.error(
-                    "[TokenBuffer] Redis stream read failed: %s: %s",
-                    type(exc).__name__,
-                    exc,
-                )
+                # Redis may have recovered after worker startup or lost the group.
+                if "NOGROUP" not in str(exc) or not await self._ensure_stream_group():
+                    raise
+                raw_entries = await self._read_stream_batch(count)
+        except REDIS_ERRORS as exc:
+            logger.error("[TokenBuffer] Redis stream read failed: %s: %s", type(exc).__name__, exc)
+            return []
 
-        return []
+        records = []
+        poison: List[Tuple[Any, str]] = []
+        for raw_id, fields in raw_entries:
+            if raw_id is None:
+                continue
+            entry_id = raw_id.decode("ascii") if isinstance(raw_id, bytes) else raw_id
+            data = (fields.get("data") or fields.get(b"data") or "") if fields else ""
+            try:
+                payload = orjson.loads(data)
+                if not isinstance(payload, dict) or not payload:
+                    raise ValueError("expected a nonempty token record")
+                record = _as_db_row(payload, entry_id)
+                records.append((entry_id, record))
+            except (TypeError, ValueError) as exc:
+                logger.warning("[TokenBuffer] Dead-lettering unparseable stream entry %s: %s", entry_id, exc)
+                poison.append((entry_id, data))
+
+        if poison:
+            await self._dead_letter(poison)
+        return records
+
+    async def _read_stream_batch(self, count: int) -> list[tuple[str | bytes | None, Any]]:
+        """Resume scanning pending entries, then fill the batch with new deliveries."""
+        redis = get_async_redis()
+        raw_entries: list[tuple[str | bytes | None, Any]] = []
+        try:
+            pending = await redis.xautoclaim(
+                STREAM_KEY,
+                CONSUMER_GROUP,
+                CONSUMER_NAME,
+                min_idle_time=60000,
+                start_id=self._claim_cursor,
+                count=count,
+            )
+            if pending:
+                self._claim_cursor = pending[0]
+                raw_entries.extend(pending[1])
+        except REDIS_ERRORS as exc:
+            if "NOGROUP" in str(exc):
+                raise
+            logger.warning("[TokenBuffer] Unable to reclaim pending stream entries: %s", exc)
+
+        remaining = count - len(raw_entries)
+        if remaining > 0:
+            new_entries = await redis.xreadgroup(
+                CONSUMER_GROUP, CONSUMER_NAME, {STREAM_KEY: ">"}, count=remaining, block=None
+            )
+            if isinstance(new_entries, dict):
+                # Legacy RESP3 wraps the entries once; unified redis-py returns them directly.
+                for entries in new_entries.values():
+                    if entries and isinstance(entries[0], list):
+                        entries = entries[0]
+                    for item in entries:
+                        if isinstance(item, tuple):
+                            raw_entries.append((item[0], item[1]))
+            elif new_entries:
+                raw_entries.extend(new_entries[0][1])
+        return raw_entries
 
     async def _ack_records(self, entry_ids: List[str]) -> None:
         """Acknowledge successfully processed stream entries so they are removed."""

@@ -4,17 +4,19 @@
  * (row → left↔right, stack → top↔bottom).
  * Vertical chain: top↔bottom; substeps beside a step top↔bottom.
  */
+import { isFlowReturnRow } from '@/stores/specLoader/flowMapSerpentine'
 import {
   FLOW_TOPIC_NODE_ID,
   isFlowMapStepNode,
   isFlowMapSubstepNode,
+  readFlowStepIndex,
 } from '@/utils/flowMapIdentity'
 import type { FlowSubstepArrangement } from '@/utils/flowMapSubstepArrangement'
 
 export type FlowMapAddAction =
   'step-before' | 'step-after' | 'substep-append' | 'substep-before' | 'substep-after'
 
-export type FlowMapAddSelectionKind = 'topic' | 'step' | 'substep'
+export type FlowMapAddSelectionKind = 'topic' | 'step' | 'step-rtl' | 'substep'
 
 export type FlowMapAddHandleLayout = {
   action: FlowMapAddAction
@@ -31,13 +33,16 @@ export type FlowMapAddRect = {
   height: number
 }
 
-export function resolveFlowMapAddSelectionKind(node: {
-  id?: string
-  type?: string
-  data?: Record<string, unknown>
-}): FlowMapAddSelectionKind | null {
+export function resolveFlowMapAddSelectionKind(
+  node: {
+    id?: string
+    type?: string
+    data?: Record<string, unknown>
+  },
+  visibleIndex = readFlowStepIndex(node)
+): FlowMapAddSelectionKind | null {
   if (node.id === FLOW_TOPIC_NODE_ID || node.type === 'topic') return 'topic'
-  if (isFlowMapStepNode(node)) return 'step'
+  if (isFlowMapStepNode(node)) return isFlowReturnRow(visibleIndex) ? 'step-rtl' : 'step'
   if (isFlowMapSubstepNode(node)) return 'substep'
   return null
 }
@@ -63,6 +68,7 @@ export function layoutFlowMapAddHandles(
       case 'topic':
         return [{ action: 'step-after', left: cx, top: rect.bottom }]
       case 'step':
+      case 'step-rtl':
         return [
           { action: 'step-before', left: cx, top: rect.top },
           { action: 'step-after', left: cx, top: rect.bottom },
@@ -79,10 +85,11 @@ export function layoutFlowMapAddHandles(
     case 'topic':
       return [{ action: 'step-after', left: rect.right, top: cy }]
     case 'step':
+    case 'step-rtl':
       return [
-        { action: 'step-before', left: rect.left, top: cy },
+        { action: kind === 'step-rtl' ? 'step-after' : 'step-before', left: rect.left, top: cy },
         { action: 'substep-append', left: cx, top: rect.bottom },
-        { action: 'step-after', left: rect.right, top: cy },
+        { action: kind === 'step-rtl' ? 'step-before' : 'step-after', left: rect.right, top: cy },
       ]
     case 'substep':
       if (substepVertical) {

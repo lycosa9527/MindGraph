@@ -4,10 +4,9 @@ import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import type { BranchMoveGhostPreview } from '@/composables/editor/useBranchMoveDrag'
 import type { DropTarget } from '@/composables/editor/useBranchMoveDrag'
 import { resolveMindMapNodeShape } from '@/config/mindMapDiagramStyles'
-import { orderFlowStepNodes, resolveFlowMapOrientation } from '@/stores/specLoader/flowMapSubsteps'
+import { flowStepInsertionAxis } from '@/stores/specLoader/flowMapSerpentine'
 import type { DiagramNode, NodeStyle } from '@/types'
 import type { MindGraphNode } from '@/types/vueflow'
-import { FLOW_TOPIC_NODE_ID } from '@/utils/flowMapIdentity'
 import { isSessionMindMapV2VisualDesignActive } from '@/utils/mindMapCanvasMode'
 import { type NodeShape, nodeShapeBorderRadius } from '@/utils/nodeShapeStyle'
 
@@ -268,13 +267,13 @@ export function getDropTargetStyle(
 
   if (target.type === 'before' || target.type === 'after') {
     const session = useDiagramSession()
-    const flowNodes = session.data?.nodes ?? []
-    const flowTopic = flowNodes.find((n) => n.id === FLOW_TOPIC_NODE_ID)
-    const flowHorizontal =
-      session.type === 'flow_map' &&
-      resolveFlowMapOrientation(flowTopic ?? {}, orderFlowStepNodes(flowNodes)) === 'horizontal'
-    if (flowHorizontal) {
-      const x = target.type === 'before' ? node.position.x - 2 : node.position.x + nodeW - 2
+    const axis =
+      session.type === 'flow_map'
+        ? flowStepInsertionAxis(session.data?.nodes ?? [])(target.nodeId)
+        : 'vertical'
+    if (axis !== 'vertical') {
+      const left = target.type === (axis === 'rtl' ? 'after' : 'before')
+      const x = left ? node.position.x - 2 : node.position.x + nodeW - 2
       return {
         position: 'absolute',
         left: `${x}px`,

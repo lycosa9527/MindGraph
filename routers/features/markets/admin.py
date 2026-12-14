@@ -17,7 +17,6 @@ from repositories.markets_repo import (
     MarketListingRepository,
     MarketOrderRepository,
     MarketSubscriptionRepository,
-    MarketUserLookup,
 )
 from routers.auth.dependencies import get_async_db_with_request_rls, require_global_billing_read
 from routers.features.markets.helpers import require_markets_enabled
@@ -39,6 +38,7 @@ class AdminOrderRow(BaseModel):
     amount_minor: int
     currency: str
     alipay_trade_no: Optional[str]
+    review_reason: Optional[str]
     created_at: str
     paid_at: Optional[str]
 
@@ -93,7 +93,7 @@ async def admin_list_orders(
         response.headers["X-Next-Cursor"] = str(rows[-1].id)
     out: list[AdminOrderRow] = []
     for r in rows:
-        email = await MarketUserLookup.get_email_or_phone(db, r.user_id)
+        email = (r.user.email or r.user.phone) if r.user else None
         title = r.listing.title if r.listing else ""
         out.append(
             AdminOrderRow(
@@ -107,6 +107,7 @@ async def admin_list_orders(
                 amount_minor=r.amount_minor,
                 currency=r.currency,
                 alipay_trade_no=r.alipay_trade_no,
+                review_reason=r.review_reason,
                 created_at=r.created_at.isoformat() if r.created_at else "",
                 paid_at=r.paid_at.isoformat() if r.paid_at else None,
             )
@@ -170,7 +171,7 @@ async def admin_list_subscriptions(
         response.headers["X-Next-Cursor"] = str(rows[-1].id)
     out: list[AdminSubscriptionRow] = []
     for r in rows:
-        email = await MarketUserLookup.get_email_or_phone(db, r.user_id)
+        email = (r.user.email or r.user.phone) if r.user else None
         title = r.listing.title if r.listing else ""
         out.append(
             AdminSubscriptionRow(

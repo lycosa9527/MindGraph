@@ -112,7 +112,12 @@ class MindClassroomJobRepository(BaseRepository[MindClassroomJob]):
 
     async def lock_by_uuid(self, job_id: str) -> Optional[MindClassroomJob]:
         """Load one job and hold a row lock until this session commits."""
-        stmt = select(MindClassroomJob).where(MindClassroomJob.id == job_id).with_for_update()
+        stmt = (
+            select(MindClassroomJob)
+            .where(MindClassroomJob.id == job_id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
         result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
 
@@ -352,7 +357,7 @@ class MindClassroomJobRepository(BaseRepository[MindClassroomJob]):
         celery_task_id: Optional[str] = None,
     ) -> Optional[MindClassroomJob]:
         """Claim a job for the worker. ``queued`` → ``planning``."""
-        row = await self.get_by_uuid(job_id)
+        row = await self.lock_by_uuid(job_id)
         if row is None:
             return None
         if row.status in ("ready", "cancelled"):

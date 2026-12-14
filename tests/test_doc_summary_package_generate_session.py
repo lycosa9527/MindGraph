@@ -78,7 +78,7 @@ async def test_package_generate_exits_rls_before_cos_and_llm() -> None:
     ):
         pkg_cls.return_value.resolve_package_for_mindmap_generate = AsyncMock(return_value=package)
         ingest_cls.return_value.list_completed_extract_candidates = AsyncMock(return_value=candidates)
-        ingest_cls.read_candidates_markdown = AsyncMock(return_value="# hello")
+        ingest_cls.read_candidates_markdown = AsyncMock(return_value=("# hello", {}))
 
         result = await mod.canvas_generate_mindmap_from_package(req, _request(), _user(), MagicMock())
 
@@ -150,7 +150,7 @@ async def test_package_generate_llm_access_denied_maps_to_502() -> None:
     ):
         pkg_cls.return_value.resolve_package_for_mindmap_generate = AsyncMock(return_value=package)
         ingest_cls.return_value.list_completed_extract_candidates = AsyncMock(return_value=[MagicMock()])
-        ingest_cls.read_candidates_markdown = AsyncMock(return_value="# hello")
+        ingest_cls.read_candidates_markdown = AsyncMock(return_value=("# hello", {}))
         agent_cls.return_value.generate_from_page_content = AsyncMock(
             side_effect=LLMAccessDeniedError("Invalid API-key provided.")
         )

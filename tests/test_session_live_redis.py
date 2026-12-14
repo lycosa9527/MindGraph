@@ -3,13 +3,12 @@
 from __future__ import annotations
 
 import hashlib
-from contextlib import ExitStack, asynccontextmanager
+from contextlib import AsyncExitStack, asynccontextmanager
 from typing import AsyncIterator
 from unittest.mock import patch
 
 import pytest
 import redis.asyncio as aioredis
-from redis.exceptions import RedisError
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 
@@ -21,8 +20,8 @@ from services.redis.session.redis_session_manager import (
 )
 from utils.auth.config import REFRESH_TOKEN_EXPIRY_DAYS
 from utils.auth.tokens import DEVICE_COOKIE_NAME, assign_device_id, compute_device_hash
+from tests.isolated_redis import isolated_redis
 
-_TEST_REDIS_URL = "redis://localhost:6379/15"
 _USER_ID = 9_260_826
 
 
@@ -52,28 +51,11 @@ def _http_request(user_agent: str, cookies: dict[str, str] | None = None) -> Req
     )
 
 
-async def _ping_or_skip() -> aioredis.Redis:
-    client = aioredis.from_url(
-        _TEST_REDIS_URL,
-        decode_responses=True,
-        socket_connect_timeout=1.5,
-        socket_timeout=2.0,
-    )
-    try:
-        await client.ping()
-    except (OSError, RedisError) as exc:
-        await client.aclose()
-        pytest.skip(f"Redis not reachable for live session test: {exc}")
-    return client
-
-
 @asynccontextmanager
 async def _live_managers() -> AsyncIterator[tuple[RedisSessionManager, RefreshTokenManager, aioredis.Redis]]:
-    client = await _ping_or_skip()
-    await client.flushdb()
     session_mgr = RedisSessionManager()
     refresh_mgr = RefreshTokenManager()
-    with ExitStack() as stack:
+    async with isolated_redis() as client, AsyncExitStack() as stack:
         stack.enter_context(patch.object(session_mgr, "_use_redis", return_value=True))
         stack.enter_context(patch.object(refresh_mgr, "_use_redis", return_value=True))
         stack.enter_context(
@@ -92,11 +74,7 @@ async def _live_managers() -> AsyncIterator[tuple[RedisSessionManager, RefreshTo
             )
         )
         stack.enter_context(patch("services.redis.session.redis_session_manager.MAX_CONCURRENT_SESSIONS", 2))
-        try:
-            yield session_mgr, refresh_mgr, client
-        finally:
-            await client.flushdb()
-            await client.aclose()
+        yield session_mgr, refresh_mgr, client
 
 
 @pytest.mark.asyncio

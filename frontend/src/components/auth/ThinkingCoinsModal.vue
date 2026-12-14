@@ -23,7 +23,7 @@ import {
 } from '@lucide/vue'
 
 import AdminSwissSegmented from '@/components/admin/swiss/AdminSwissSegmented.vue'
-import ThinkingCoinsPersonalPurchasePanel from '@/components/auth/ThinkingCoinsPersonalPurchasePanel.vue'
+import ThinkingCoinsPersonalPlans from '@/components/auth/ThinkingCoinsPersonalPlans.vue'
 import I18nText from '@/components/common/I18nText.vue'
 import SwissGlassCard from '@/components/common/SwissGlassCard.vue'
 import { patchEarnTasksFromMutation } from '@/composables/auth/useThinkingCoinSync'
@@ -54,6 +54,7 @@ const { t } = useLanguage()
 const {
   wallet,
   ledger,
+  ledgerLoading,
   loading,
   fetchWallet,
   fetchLedger,
@@ -66,8 +67,6 @@ const {
 const subscriptionTab = ref<SubscriptionPlanTab>('school')
 const subscriptionSectionRef = ref<HTMLElement | null>(null)
 const ledgerOpen = ref(false)
-const ledgerPage = ref(1)
-const ledgerLoading = ref(false)
 const LEDGER_PAGE_SIZE = 20
 
 const TASK_THEMES: TaskTheme[] = [
@@ -189,7 +188,7 @@ function taskIsActionable(task: ThinkingCoinEarnTask): boolean {
 async function loadData() {
   await fetchWallet()
   if (ledgerOpen.value) {
-    await fetchLedger(ledgerPage.value)
+    await fetchLedger(1, LEDGER_PAGE_SIZE)
   }
 }
 
@@ -204,7 +203,8 @@ watch(
         }
       })
     }
-  }
+  },
+  { immediate: true }
 )
 
 const offThinkingCoinMutation = eventBus.on('thinking_coins:mutation', (payload) => {
@@ -225,24 +225,15 @@ onUnmounted(() => {
 
 watch(ledgerOpen, (open) => {
   if (open && props.visible) {
-    ledgerPage.value = 1
     void fetchLedger(1, LEDGER_PAGE_SIZE, false)
   }
 })
 
 async function loadMoreLedger(): Promise<void> {
-  if (ledgerLoading.value || !ledgerHasMore.value) {
+  if (ledgerLoading.value || !ledgerHasMore.value || !ledger.value) {
     return
   }
-  ledgerLoading.value = true
-  try {
-    const nextPage = ledgerPage.value + 1
-    if (await fetchLedger(nextPage, LEDGER_PAGE_SIZE, true)) {
-      ledgerPage.value = nextPage
-    }
-  } finally {
-    ledgerLoading.value = false
-  }
+  await fetchLedger(ledger.value.page + 1, LEDGER_PAGE_SIZE, true)
 }
 
 function closeModal() {
@@ -439,9 +430,9 @@ function onUpgradeClick() {
           :aria-label="t('thinkingCoins.subscriptionRef')"
         />
 
-        <ThinkingCoinsPersonalPurchasePanel
+        <ThinkingCoinsPersonalPlans
           v-if="subscriptionTab === 'personal'"
-          @credited="loadData"
+          compact
         />
         <div
           v-else

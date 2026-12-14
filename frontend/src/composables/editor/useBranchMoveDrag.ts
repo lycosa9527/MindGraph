@@ -36,9 +36,9 @@ import { getMindMapThemeForDiagram } from '@/config/mindMapThemes'
 import { getMindmapBranchColor } from '@/config/mindmapColors'
 import { ANIMATION } from '@/config/uiConfig'
 import { isDiagramPresentationReadOnly } from '@/stores/diagram/presentationReadOnlyGuard'
-import { orderFlowStepNodes, resolveFlowMapOrientation } from '@/stores/specLoader/flowMapSubsteps'
+import { flowStepInsertionAxis } from '@/stores/specLoader/flowMapSerpentine'
 import type { MindGraphNode, NodeStyle } from '@/types'
-import { FLOW_TOPIC_NODE_ID, isFlowMapStepNode } from '@/utils/flowMapIdentity'
+import { isFlowMapStepNode } from '@/utils/flowMapIdentity'
 import { mindMapBranchPaintBox } from '@/utils/mindMapBranchPaintBox'
 import { isSessionMindMapV2VisualDesignActive } from '@/utils/mindMapCanvasMode'
 import { isPositionalMindMapBranchId } from '@/utils/mindMapLocation'
@@ -282,36 +282,7 @@ export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
     return 72 / safe
   }
 
-  /** Step→step: left/top half = predecessor, right/bottom half = successor. */
-  function classifyFlowStepDrop(
-    node: MindGraphNode,
-    flowX: number,
-    flowY: number,
-    pad: number,
-    orientation: 'horizontal' | 'vertical'
-  ): DropTarget | null {
-    const pos = node.position ?? { x: 0, y: 0 }
-    const { w: nodeW, h: nodeH } = getNodeDimensions(node)
-    if (
-      flowX < pos.x - pad ||
-      flowX > pos.x + nodeW + pad ||
-      flowY < pos.y - pad ||
-      flowY > pos.y + nodeH + pad
-    ) {
-      return null
-    }
-    const nodeId = node.id ?? ''
-    if (orientation === 'vertical') {
-      return flowY < pos.y + nodeH / 2 ? { type: 'before', nodeId } : { type: 'after', nodeId }
-    }
-    return flowX < pos.x + nodeW / 2 ? { type: 'before', nodeId } : { type: 'after', nodeId }
-  }
-
-  function flowMapChainOrientation(): 'horizontal' | 'vertical' {
-    const nodes = diagramStore.data?.nodes ?? []
-    const topic = nodes.find((node) => node.id === FLOW_TOPIC_NODE_ID)
-    return resolveFlowMapOrientation(topic ?? {}, orderFlowStepNodes(nodes))
-  }
+  const flowAxis = computed(() => flowStepInsertionAxis(diagramStore.data?.nodes ?? []))
 
   function hitTestHierarchical(
     nodes: MindGraphNode[],
@@ -367,39 +338,35 @@ export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
     if (!dragGroup) return null
     const draggedStore = storeNodes?.find((node) => node.id === draggedId)
     const dragIsFlowStep = dt === 'flow_map' && !!draggedStore && isFlowMapStepNode(draggedStore)
-    const orientation = dragIsFlowStep ? flowMapChainOrientation() : 'horizontal'
+    const pad = flowHitPad()
     const h = hiddenIds.value
     let best: DropTarget | null = null
-    let bestArea = Infinity
+    let bestScore = Infinity
     for (const node of nodes) {
       const nid = node.id ?? ''
       if (h.has(nid) || nid === draggedId) continue
       if (getSwapGroup(dt, nid, storeNodes) !== dragGroup) continue
       if (dt === 'brace_map' && node.data?.originalNode?.type === 'topic') continue
-      const pad = flowHitPad()
-      const tgtStore = storeNodes?.find((item) => item.id === nid)
-      let hit: DropTarget | null = null
-      if (dragIsFlowStep && tgtStore && isFlowMapStepNode(tgtStore)) {
-        hit = classifyFlowStepDrop(node, flowX, flowY, pad, orientation)
-      } else {
-        const pos = node.position ?? { x: 0, y: 0 }
-        const { w, h: nodeH } = getNodeDimensions(node)
-        if (
-          flowX >= pos.x - pad &&
-          flowX <= pos.x + w + pad &&
-          flowY >= pos.y - pad &&
-          flowY <= pos.y + nodeH + pad
-        ) {
-          hit = { type: 'child', nodeId: nid }
-        }
-      }
-      if (!hit) continue
+      const pos = node.position ?? { x: 0, y: 0 }
       const { w: nodeW, h: nodeH } = getNodeDimensions(node)
-      const area = nodeW * nodeH
-      if (area < bestArea) {
-        bestArea = area
-        best = hit
+      const dx = Math.max(0, pos.x - flowX, flowX - pos.x - nodeW)
+      const dy = Math.max(0, pos.y - flowY, flowY - pos.y - nodeH)
+      if (dx > pad || dy > pad) continue
+      // Step hit padding can cover a neighboring step, or a smaller substep.
+      // Prefer the actual step under the pointer. Other swaps prefer smaller boxes.
+      const score = dragIsFlowStep ? dx * dx + dy * dy : nodeW * nodeH
+      if (!Number.isFinite(score) || score >= bestScore) continue
+      if (dragIsFlowStep) {
+        const target = storeNodes?.find((item) => item.id === nid)
+        if (!target || !isFlowMapStepNode(target)) continue
+        const axis = flowAxis.value(nid)
+        const onLeft = flowX < pos.x + nodeW / 2
+        const before = axis === 'vertical' ? flowY < pos.y + nodeH / 2 : onLeft === (axis === 'ltr')
+        best = { type: before ? 'before' : 'after', nodeId: nid }
+      } else {
+        best = { type: 'child', nodeId: nid }
       }
+      bestScore = score
     }
     return best
   }

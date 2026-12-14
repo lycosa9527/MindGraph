@@ -17,6 +17,7 @@ import os
 from typing import Any, Dict, List
 from urllib.parse import quote
 
+from services.knowledge.package_rag_scope import PackageRagScope
 from services.knowledge.personal_knowledge_log import log_personal_knowledge
 from services.knowledge.vibeflow_cut import VibeflowPiece
 from services.utils.aliyun_oss_client import (
@@ -54,14 +55,15 @@ def legacy_document_prefix(user_id: int, package_id: int, document_id: int) -> s
     return f"{vibe_owner_prefix()}/{VIBE_SOURCE_ROOT}/{user_id}/{package_id}/{document_id}"
 
 
-def toc_object_key(user_id: int, package_id: int, document_id: int) -> str:
-    """Manifest key outside the VibeFlow prefix."""
+def toc_object_key(user_id: int, package_id: int, document_id: int, revision: str | None = None) -> str:
+    """Keep staged manifests outside both the watched prefix and the legacy TOC listing."""
+    if revision:
+        return f"{vibe_owner_prefix()}/knowledge/revisions/{user_id}/{package_id}/{document_id}/{revision}.json"
     return f"{vibe_owner_prefix()}/{TOC_ROOT}/{user_id}/{package_id}/{document_id}.json"
 
 
-def package_toc_prefix(user_id: int, package_id: int) -> str:
-    """Manifest prefix for every document in one folder."""
-    return f"{vibe_owner_prefix()}/{TOC_ROOT}/{user_id}/{package_id}"
+def _revision_prefix(user_id: int, package_id: int, document_id: int, revision: str) -> str:
+    return f"{document_prefix(user_id, package_id, document_id)}/_revisions/{revision}"
 
 
 def _tag_header(tags: Dict[str, str]) -> str:
@@ -95,8 +97,9 @@ def upload_pieces(
     package_id: int,
     document_id: int,
     pieces: List[VibeflowPiece],
+    revision: str,
 ) -> bool:
-    """Write markdown objects and the manifest. False when any write fails."""
+    """Stage immutable pieces and a manifest. Only the SQL pointer publishes them."""
     if not oss_credentials_configured():
         log_personal_knowledge(
             "oss_refused",
@@ -106,16 +109,16 @@ def upload_pieces(
             document=document_id,
         )
         return False
-    if not pieces:
+    if not pieces or len({(piece.section_number, piece.index) for piece in pieces}) != len(pieces):
         log_personal_knowledge(
             "oss_refused",
-            reason="no_pieces",
+            reason="duplicate_piece_key" if pieces else "no_pieces",
             user=user_id,
             package=package_id,
             document=document_id,
         )
         return False
-    prefix = document_prefix(user_id, package_id, document_id)
+    prefix = _revision_prefix(user_id, package_id, document_id, revision)
     server = vibe_owner_prefix()
     log_personal_knowledge(
         "sending_oss",
@@ -159,7 +162,7 @@ def upload_pieces(
                 "key": key,
             }
         )
-    manifest_key = toc_object_key(user_id, package_id, document_id)
+    manifest_key = toc_object_key(user_id, package_id, document_id, revision)
     payload = json.dumps(manifest, ensure_ascii=False).encode("utf-8")
     if not _put_bytes(manifest_key, payload, "application/json"):
         log_personal_knowledge(
@@ -182,22 +185,37 @@ def upload_pieces(
     return True
 
 
-def delete_document_objects(user_id: int, package_id: int, document_id: int) -> None:
-    """Remove a document's markdown and its manifest."""
+def delete_revision(user_id: int, package_id: int, document_id: int, revision: str | None) -> None:
+    """Remove one retired publication, never a concurrently staged or newer revision."""
     log_personal_knowledge(
         "clearing_oss",
         user=user_id,
         package=package_id,
         document=document_id,
     )
-    prefixes = (
-        document_prefix(user_id, package_id, document_id),
-        legacy_document_prefix(user_id, package_id, document_id),
-    )
+    root = document_prefix(user_id, package_id, document_id)
+    if revision:
+        prefixes = (_revision_prefix(user_id, package_id, document_id, revision),)
+    else:
+        prefixes = (root, legacy_document_prefix(user_id, package_id, document_id))
     for prefix in prefixes:
         for item in list_prefix(prefix):
+            key = str(item["key"])
+            if not revision and key.startswith(f"{root}/_revisions/"):
+                continue
+            delete_object(key)
+    delete_object(toc_object_key(user_id, package_id, document_id, revision))
+
+
+def delete_document_objects(user_id: int, package_id: int, document_id: int) -> None:
+    """After a document deletion, also sweep abandoned revisions from interrupted uploads."""
+    delete_revision(user_id, package_id, document_id, None)
+    for prefix in (
+        f"{document_prefix(user_id, package_id, document_id)}/_revisions",
+        f"{vibe_owner_prefix()}/knowledge/revisions/{user_id}/{package_id}/{document_id}",
+    ):
+        for item in list_prefix(prefix):
             delete_object(str(item["key"]))
-    delete_object(toc_object_key(user_id, package_id, document_id))
 
 
 def read_object_text(key: str) -> str:
@@ -213,11 +231,12 @@ def read_object_text(key: str) -> str:
         return ""
 
 
-def load_package_manifest(user_id: int, package_id: int) -> List[Dict[str, Any]]:
-    """Return every manifest entry for a personal-knowledge folder."""
+def load_package_manifest(user_id: int, scope: PackageRagScope) -> List[Dict[str, Any]]:
+    """Read only the revisions selected by PostgreSQL, including legacy documents."""
     entries: List[Dict[str, Any]] = []
-    for item in list_prefix(package_toc_prefix(user_id, package_id), suffix_filter=".json"):
-        raw = read_object_text(str(item["key"]))
+    for document_id in scope.document_ids:
+        revision = scope.revisions.get(document_id)
+        raw = read_object_text(toc_object_key(user_id, scope.package_id, document_id, revision))
         if not raw:
             continue
         try:

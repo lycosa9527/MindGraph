@@ -11,8 +11,9 @@ idempotent (IF NOT EXISTS).
 
 from typing import Sequence, Union
 
+from sqlalchemy import inspect, text
+
 from alembic import op
-from sqlalchemy import text
 
 revision: str = "0002"
 down_revision: Union[str, None] = "0001"
@@ -67,16 +68,25 @@ _JSONB_GIN_INDEXES = (
 
 
 def upgrade() -> None:
+    """Create full-text indexes and index the JSONB columns present in this schema."""
     conn = op.get_bind()
 
     for _name, stmt in _FTS_GIN_INDEXES:
         conn.execute(text(stmt))
 
+    # 0001 builds today's ORM metadata. Retired tables can still be present
+    # on older installations, but must not be required on a fresh database.
+    inspector = inspect(conn)
     for idx_name, table_name, column_name in _JSONB_GIN_INDEXES:
+        if not inspector.has_table(table_name):
+            continue
+        if column_name not in {column["name"] for column in inspector.get_columns(table_name)}:
+            continue
         conn.execute(text(f"CREATE INDEX IF NOT EXISTS {idx_name} ON {table_name} USING gin ({column_name})"))
 
 
 def downgrade() -> None:
+    """Remove the post-baseline GIN indexes if present."""
     conn = op.get_bind()
 
     for idx_name, _table_name, _column_name in reversed(_JSONB_GIN_INDEXES):

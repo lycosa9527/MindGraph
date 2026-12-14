@@ -39,7 +39,6 @@ from services.infrastructure.security.abuseipdb_service import (
 from services.learning_space.passwords import normalize_student_name
 from services.redis.cache.redis_diagram_cache import get_diagram_cache
 from services.redis.cache.redis_org_cache import org_cache
-from services.redis.cache.redis_user_cache import user_cache
 from services.redis.rate_limiting.redis_rate_limiter import (
     check_ip_rate_limit,
     check_login_rate_limit,
@@ -175,18 +174,11 @@ async def _complete_login_after_otp_verified(
     """
     result = await db.execute(select(User).where(User.id == user.id))
     db_user = result.scalar_one_or_none()
-    if db_user:
-        await reset_failed_attempts(db_user, db)
-        user = db_user
-
-    if db_user and coerce_overseas_ui_language_prefs(db_user):
-        await db.commit()
-        await db.refresh(db_user)
-        user = db_user
-        try:
-            await user_cache.cache_user(db_user)
-        except REDIS_ERRORS as cache_exc:
-            logger.warning("[%s OTP login] failed to refresh user cache: %s", method, cache_exc)
+    if db_user is None:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User not found")
+    user = db_user
+    coerce_overseas_ui_language_prefs(user)
+    await reset_failed_attempts(user, db)
 
     session_manager = get_session_manager()
     client_ip = get_client_ip(http_request) if http_request else "unknown"
@@ -565,16 +557,11 @@ async def login(
     # Need user attached to session for modification - reload from DB
     result = await db.execute(select(User).where(User.id == cached_user.id))
     db_user = result.scalar_one_or_none()
-    if db_user:
-        await reset_failed_attempts(db_user, db)
-        user = db_user
-    else:
-        user = cached_user
-
-    if db_user and coerce_overseas_ui_language_prefs(db_user):
-        await db.commit()
-        await db.refresh(db_user)
-        user = db_user
+    if db_user is None:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User not found")
+    user = db_user
+    coerce_overseas_ui_language_prefs(user)
+    await reset_failed_attempts(user, db)
 
     # Get organization (use cache with database fallback)
     org = await org_cache.get_by_id(user.organization_id) if user.organization_id else None

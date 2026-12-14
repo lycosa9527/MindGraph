@@ -78,13 +78,7 @@ function pushBranchSpecs(
   pushNowrap(specs, text, options.fontSize, normalizedWeight(options.fontWeight), family)
   const gloss = (options.secondary ?? '').trim()
   if (!gloss) return
-  pushNowrap(
-    specs,
-    gloss,
-    secondaryFontSize(options.fontSize),
-    options.fontWeight ?? 'normal',
-    options.fontFamily ?? DIAGRAM_NODE_FONT_STACK
-  )
+  pushNowrap(specs, gloss, secondaryFontSize(options.fontSize), 'normal', family)
 }
 
 function pushTopicSpecs(
@@ -133,7 +127,7 @@ function pushDimensionSpecs(
     gloss,
     secondaryFontSize(TREE_MAP_DIMENSION_LABEL_FONT_PX),
     'normal',
-    DIAGRAM_NODE_FONT_STACK
+    MIND_MAP_GEOMETRY.fontFamily
   )
 }
 

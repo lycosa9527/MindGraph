@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from typing import cast
 from unittest.mock import AsyncMock, MagicMock
 
@@ -17,8 +17,6 @@ from services.markets.notify_process import fulfill_pending_order_from_query
 
 def test_pack_price_is_nine_yuan_ninety_for_two_hundred_coins() -> None:
     """The only new quote is 9.9 yuan for 200 coins."""
-    assert topup.PACK_PRICE_MINOR == 990
-    assert topup.PACK_COINS == 200
     assert topup.coins_for_amount_minor(990) == 200
 
 
@@ -47,12 +45,25 @@ def test_return_url_opens_personal_tab() -> None:
 async def test_credit_skips_when_order_already_credited() -> None:
     """A second notify for the same order does not credit again."""
     db = AsyncMock()
-    db.execute = AsyncMock(return_value=MagicMock(scalar_one_or_none=MagicMock(return_value=7)))
-    order = MagicMock(id=3, user_id=1, amount_minor=100)
+    entry = MagicMock(user_id=1, delta=100)
+    db.execute = AsyncMock(return_value=MagicMock(scalar_one_or_none=MagicMock(return_value=entry)))
+    order = MagicMock(id=3, user_id=1, amount_minor=100, granted_coins=100)
 
     credited = await topup.credit_paid_topup_order(db, order)
 
     assert credited == 0
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(("buyer", "delta"), [(2, 200), (1, 199)])
+async def test_conflicting_ledger_credit_cannot_confirm_an_order(buyer: int, delta: int) -> None:
+    """A prior ledger entry is idempotent only for the promised coins and buyer."""
+    db = AsyncMock()
+    entry = MagicMock(user_id=buyer, delta=delta)
+    db.execute.return_value = MagicMock(scalar_one_or_none=MagicMock(return_value=entry))
+    order = MagicMock(id=3, user_id=1, amount_minor=990, granted_coins=200)
+    with pytest.raises(ValueError, match="ledger credit"):
+        await topup.credit_paid_topup_order(db, order)
 
 
 @pytest.mark.asyncio
@@ -83,7 +94,7 @@ async def test_credit_uses_persistent_balance(monkeypatch: pytest.MonkeyPatch) -
         return amount
 
     monkeypatch.setattr(topup, "credit_wallet", fake_credit)
-    order = MagicMock(id=8, user_id=9, amount_minor=100)
+    order = MagicMock(id=8, user_id=9, amount_minor=100, granted_coins=None, listing=None)
 
     credited = await topup.credit_paid_topup_order(db, order)
 
@@ -129,76 +140,32 @@ async def test_credit_uses_the_coins_frozen_on_the_order(monkeypatch: pytest.Mon
     assert captured["amount"] == 500
 
 
-def test_open_checkout_is_reused_and_an_old_one_is_closed() -> None:
-    """A second click inside 15 minutes keeps the same order. An older one is closed."""
-    now = datetime(2026, 12, 11, 12, 0, tzinfo=UTC)
-    fresh = MagicMock(
-        listing_id=4,
-        amount_minor=1990,
-        granted_coins=500,
-        status="pending",
-        created_at=now - timedelta(minutes=2),
-    )
-    newer = MagicMock(
-        listing_id=4,
-        amount_minor=1990,
-        granted_coins=500,
-        status="pending",
-        created_at=now - timedelta(minutes=1),
-    )
-    stale = MagicMock(
-        listing_id=4,
-        amount_minor=1990,
-        granted_coins=500,
-        status="pending",
-        created_at=now - timedelta(minutes=16),
-    )
-    other = MagicMock(
-        listing_id=4,
-        amount_minor=1990,
-        granted_coins=200,
-        status="pending",
-        created_at=now - timedelta(minutes=3),
-    )
-
-    reused = topup.choose_reusable_topup(
-        [stale, fresh, other, newer],
-        listing_id=4,
-        price_minor=1990,
-        coins=500,
-        now=now,
-    )
-
-    assert reused is newer
-    assert newer.status == "pending"
-    assert stale.status == "closed"
-    assert fresh.status == "closed"
-    assert other.status == "pending"
-
-
 @pytest.mark.asyncio
 async def test_trade_query_closed_persists_on_the_order() -> None:
     """TRADE_CLOSED is stored. A buyer who has not opened the cashier stays pending."""
-    closed = MagicMock(status="pending", out_trade_no="MG1")
+    closed = MagicMock(id=1, status="pending", out_trade_no="MG1", created_at=datetime.now(UTC), gateway_closed_at=None)
     session = AsyncMock()
+    session.execute.return_value = MagicMock(scalar_one_or_none=MagicMock(return_value=closed))
     result = await fulfill_pending_order_from_query(
         session,
-        closed,
+        closed.id,
+        closed.out_trade_no,
         MagicMock(),
-        {"code": "10000", "trade_status": "TRADE_CLOSED"},
-        have_query=True,
+        {"code": "10000", "trade_status": "TRADE_CLOSED", "out_trade_no": "MG1"},
     )
     assert result.status == "closed"
+    assert isinstance(result.gateway_closed_at, datetime)
     session.commit.assert_awaited()
 
-    waiting = MagicMock(status="pending", out_trade_no="MG2")
+    waiting = MagicMock(id=2, status="pending", out_trade_no="MG2", created_at=datetime.now(UTC))
     quiet = AsyncMock()
+    quiet.execute.return_value = MagicMock(scalar_one_or_none=MagicMock(return_value=waiting))
     result = await fulfill_pending_order_from_query(
         quiet,
-        waiting,
+        waiting.id,
+        waiting.out_trade_no,
         MagicMock(),
         {"code": "40004", "sub_code": "ACQ.TRADE_NOT_EXIST"},
-        have_query=True,
     )
     assert result.status == "pending"
     quiet.commit.assert_not_awaited()

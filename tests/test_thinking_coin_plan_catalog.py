@@ -6,7 +6,6 @@ import json
 
 import pytest
 
-from services.auth.thinking_coin import alipay_topup as topup
 from services.auth.thinking_coin.plan_catalog import (
     CoinPlan,
     default_plans,
@@ -19,17 +18,16 @@ from services.auth.thinking_coin.plan_catalog import (
 def test_default_pack_matches_the_live_quote() -> None:
     """A catalog that has never been published still sells 9.9 yuan for 200 coins."""
     pack = next(plan for plan in default_plans(200) if plan.key == "pack")
-    assert pack.price_minor == topup.PACK_PRICE_MINOR
-    assert pack.coins == topup.PACK_COINS
+    assert pack.price_minor == 990
+    assert pack.coins == 200
     assert pack.purchasable is True
-    assert listing_slug_for(pack) == topup.TOPUP_LISTING_SLUG
+    assert listing_slug_for(pack) == "thinking-coin-topup"
 
 
 def test_changed_price_uses_its_own_listing() -> None:
     """Editing the pack must not reuse the listing older orders already paid."""
     changed = CoinPlan("pack", "思维币加油包", "到账", 1990, 300, True)
     assert listing_slug_for(changed) == "tc-pack-1990-300"
-    assert listing_slug_for(changed) != topup.TOPUP_LISTING_SLUG
 
 
 def test_normalize_keeps_a_custom_plan_and_the_trial_grant() -> None:
@@ -71,8 +69,19 @@ def test_subscription_rows_are_not_sold_as_a_pack() -> None:
     assert annual.purchasable is False
 
 
-def test_broken_catalog_falls_back_to_defaults() -> None:
-    """A damaged catalog still leaves the upgrade page with the built-in plans."""
+def test_broken_catalog_suspends_sales() -> None:
+    """Corruption must not re-enable a hidden pack or replace a custom price."""
     plans = read_plans("{", 200)
-    assert [plan.key for plan in plans] == ["trial", "pack", "pro", "annual"]
+    assert [plan.key for plan in plans] == ["trial"]
     assert plans[0].coins == 200
+
+
+@pytest.mark.parametrize("price", [9.999, 1e308, -1, 100000.01, True])
+def test_reject_invalid_price_without_rounding(price: object) -> None:
+    """Never round a partial fen or accept an out-of-range price."""
+    plans = [plan.as_dict() for plan in default_plans(200)]
+    plans[1]["price"] = price
+    raw = json.dumps({"plans": plans})
+    with pytest.raises(ValueError):
+        normalize_catalog_json(raw)
+    assert not any(plan.purchasable for plan in read_plans(raw, 200))

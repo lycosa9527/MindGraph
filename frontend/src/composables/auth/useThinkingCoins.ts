@@ -4,7 +4,10 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
-import { loadThinkingCoinsWallet } from '@/composables/auth/fetchThinkingCoinsWallet'
+import {
+  fetchThinkingCoinsWallet,
+  syncThinkingCoinsWalletSummary,
+} from '@/composables/auth/fetchThinkingCoinsWallet'
 import { ledgerItemLabel as resolveLedgerItemLabel } from '@/composables/auth/thinkingCoinsLedgerLabel'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useNotifications } from '@/composables/core/useNotifications'
@@ -29,18 +32,25 @@ export function useThinkingCoins() {
   const wallet = ref<ThinkingCoinsWallet | null>(null)
   const ledger = ref<ThinkingCoinLedgerResponse | null>(null)
   const loading = ref(false)
+  const ledgerLoading = ref(false)
+  let walletRequest = 0
+  let ledgerRequest = 0
 
   async function fetchWallet(): Promise<ThinkingCoinsWallet | null> {
+    const request = ++walletRequest
     loading.value = true
     try {
-      const data = await loadThinkingCoinsWallet()
+      const data = await fetchThinkingCoinsWallet()
+      // A pre-payment fetch must not overwrite the post-credit balance.
+      if (request !== walletRequest) return null
+      syncThinkingCoinsWalletSummary(data)
       wallet.value = data
       return data
     } catch {
-      notify.errorKey('thinkingCoins.walletLoadFailed')
+      if (request === walletRequest) notify.errorKey('thinkingCoins.walletLoadFailed')
       return null
     } finally {
-      loading.value = false
+      if (request === walletRequest) loading.value = false
     }
   }
 
@@ -49,6 +59,8 @@ export function useThinkingCoins() {
     limit = 20,
     append = false
   ): Promise<ThinkingCoinLedgerResponse | null> {
+    const request = ++ledgerRequest
+    ledgerLoading.value = true
     let data: ThinkingCoinLedgerResponse
     try {
       data = await apiRequestJson<ThinkingCoinLedgerResponse>(
@@ -56,9 +68,12 @@ export function useThinkingCoins() {
         { method: 'GET' }
       )
     } catch {
-      notify.errorKey('thinkingCoins.walletLoadFailed')
+      if (request === ledgerRequest) notify.errorKey('thinkingCoins.walletLoadFailed')
       return null
+    } finally {
+      if (request === ledgerRequest) ledgerLoading.value = false
     }
+    if (request !== ledgerRequest) return null
     if (append && ledger.value) {
       ledger.value = {
         ...data,
@@ -121,6 +136,7 @@ export function useThinkingCoins() {
   return {
     wallet,
     ledger,
+    ledgerLoading,
     loading,
     fetchWallet,
     fetchLedger,
@@ -207,6 +223,7 @@ export interface AdminThinkingCoinOrderRow {
   listing_slug: string | null
   order_type: string
   coins: number | null
+  review_reason: string | null
   credited: boolean
   amount_minor: number
   currency: string
@@ -390,7 +407,8 @@ export async function fetchAdminThinkingCoinLedger(userId: number): Promise<{
 }
 
 export async function fetchAdminThinkingCoinOrders(
-  query: AdminThinkingCoinOrderQuery = {}
+  query: AdminThinkingCoinOrderQuery = {},
+  signal?: AbortSignal
 ): Promise<AdminThinkingCoinOrdersPage> {
   const params = new URLSearchParams()
   if (query.status) params.set('status', query.status)
@@ -407,7 +425,7 @@ export async function fetchAdminThinkingCoinOrders(
   const suffix = queryText ? `?${queryText}` : ''
   return apiRequestJson<AdminThinkingCoinOrdersPage>(
     `/api/auth/admin/thinking-coins/orders${suffix}`,
-    { method: 'GET' }
+    { method: 'GET', signal, cache: 'no-store' }
   )
 }
 

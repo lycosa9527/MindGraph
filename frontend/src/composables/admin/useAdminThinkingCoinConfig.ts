@@ -7,6 +7,7 @@ import { eventBus, useLanguage, useNotifications } from '@/composables'
 import {
   THINKING_COIN_PACK_COINS,
   THINKING_COIN_PACK_YUAN,
+  validCoinPlanPrice,
 } from '@/composables/auth/thinkingCoinTopup'
 import {
   type CreateAdminThinkingCoinTaskBody,
@@ -51,6 +52,7 @@ export function useAdminThinkingCoinConfig() {
   const settings = ref<ThinkingCoinSettings | null>(null)
   const plans = ref<PlanDraft[]>(defaultPlans(0))
   const baseline = ref('')
+  let initialCatalog = ''
 
   const createForm = ref<CreateAdminThinkingCoinTaskBody>(emptyCreateForm())
 
@@ -118,59 +120,21 @@ export function useAdminThinkingCoinConfig() {
     ]
   }
 
-  function restorePlans(rows: unknown, signupGrant: number): PlanDraft[] | null {
-    if (!Array.isArray(rows) || rows.length === 0) return null
-    const defaults = new Map(defaultPlans(signupGrant).map((row) => [row.key, row]))
-    const parsed: PlanDraft[] = []
+  function plansReady(rows: unknown): rows is PlanDraft[] {
+    if (!Array.isArray(rows) || !rows.length || rows.length > PLAN_LIMIT) return false
     const seen = new Set<string>()
-    for (const item of rows) {
-      if (!item || typeof item !== 'object') continue
-      const row = item as Record<string, unknown>
-      if (typeof row.key !== 'string' || !PLAN_KEY_RE.test(row.key) || seen.has(row.key)) continue
-      const base = defaults.get(row.key)
-      const name = typeof row.name === 'string' && row.name.trim() ? row.name.trim() : base?.name
-      if (!name) continue
-      const note = typeof row.note === 'string' ? row.note.trim() : (base?.note ?? '')
-      const price =
-        typeof row.price === 'number' && Number.isFinite(row.price) ? row.price : (base?.price ?? 0)
-      const coins =
-        typeof row.coins === 'number' && Number.isFinite(row.coins)
-          ? Math.floor(row.coins)
-          : (base?.coins ?? 0)
-      const listed =
-        row.key === 'trial'
-          ? true
-          : typeof row.listed === 'boolean'
-            ? row.listed
-            : (base?.listed ?? false)
-      seen.add(row.key)
-      parsed.push({
-        key: row.key,
-        name,
-        note,
-        price: row.key === 'trial' ? 0 : Math.max(0, price),
-        coins: Math.max(0, coins),
-        listed,
-      })
-    }
-    if (!parsed.some((row) => row.key === 'trial')) return null
-    return parsed
-  }
-
-  function plansReady(): boolean {
-    if (plans.value.length === 0 || plans.value.length > PLAN_LIMIT) return false
-    if (!plans.value.some((row) => row.key === 'trial')) return false
-    const seen = new Set<string>()
-    for (const row of plans.value) {
+    for (const row of rows) {
+      if (!row || typeof row.key !== 'string' || typeof row.listed !== 'boolean') return false
+      if (typeof row.name !== 'string' || typeof row.note !== 'string') return false
       if (!PLAN_KEY_RE.test(row.key) || seen.has(row.key)) return false
       seen.add(row.key)
       const name = row.name.trim()
       if (!name || name.length > 40 || row.note.trim().length > 80) return false
-      if (!Number.isFinite(row.price) || row.price < 0) return false
-      if (!Number.isFinite(row.coins) || row.coins < 0) return false
+      if (!validCoinPlanPrice(row.price)) return false
+      if (!Number.isSafeInteger(row.coins) || row.coins < 0 || row.coins > 1_000_000) return false
       if (row.key === 'trial' && row.price !== 0) return false
     }
-    return true
+    return seen.has('trial')
   }
 
   function addPlan(): void {
@@ -218,15 +182,27 @@ export function useAdminThinkingCoinConfig() {
   }
 
   function applyCatalog(raw: string | null | undefined, signupGrant: number): void {
-    plans.value = defaultPlans(signupGrant)
-    if (!raw) return
+    if (raw == null) {
+      plans.value = defaultPlans(signupGrant)
+      return
+    }
     try {
       const parsed = JSON.parse(raw) as { plans?: unknown }
-      const restored = restorePlans(parsed.plans, signupGrant)
-      if (restored) plans.value = restored
+      const rows = Array.isArray(parsed.plans)
+        ? parsed.plans.map((row) => ({
+            ...row,
+            note: typeof row?.note === 'string' ? row.note : '',
+          }))
+        : []
+      if (plansReady(rows)) {
+        plans.value = rows
+        return
+      }
     } catch {
-      /* keep defaults */
+      // Treat invalid JSON like an invalid catalog, not an unpublished one.
     }
+    plans.value = defaultPlans(signupGrant).slice(0, 1)
+    notify.errorKey('thinkingCoins.admin.planInvalid')
   }
 
   function catalogJson(): string {
@@ -271,7 +247,10 @@ export function useAdminThinkingCoinConfig() {
       applyCatalog(settingRows.catalog_json, settingRows.signup_grant)
       const trial = plans.value.find((row) => row.key === 'trial')
       if (trial) trial.coins = settingRows.signup_grant
+      initialCatalog = catalogJson()
       baseline.value = fingerprint()
+    } catch {
+      notify.errorKey('thinkingCoins.admin.loadFailed')
     } finally {
       loading.value = false
     }
@@ -279,16 +258,23 @@ export function useAdminThinkingCoinConfig() {
 
   async function publish(): Promise<void> {
     if (!settings.value || publishing.value) return
-    if (!plansReady()) {
+    if (!plansReady(plans.value)) {
       notify.errorKey('thinkingCoins.admin.planInvalid')
       return
     }
     publishing.value = true
+    let settingsSaved = false
     try {
       const trial = plans.value.find((row) => row.key === 'trial')
       if (trial) settings.value.signup_grant = Math.max(0, Math.floor(trial.coins))
-      settings.value.catalog_json = catalogJson()
-      settings.value = await updateAdminThinkingCoinSettings(settings.value)
+      // Unrelated settings edits must not publish defaults over an unreadable catalog.
+      const catalog = catalogJson()
+      settings.value = await updateAdminThinkingCoinSettings({
+        ...settings.value,
+        catalog_json: catalog === initialCatalog ? undefined : catalog,
+      })
+      initialCatalog = catalog
+      settingsSaved = true
       await Promise.all(
         tasks.value.map((task) =>
           updateAdminThinkingCoinTask(task.id, {
@@ -300,11 +286,11 @@ export function useAdminThinkingCoinConfig() {
       )
       notify.successKey('thinkingCoins.admin.published')
       await loadAll()
-      eventBus.emit('thinking_coins:config_updated', {})
     } catch {
       notify.errorKey('common.error')
     } finally {
       publishing.value = false
+      if (settingsSaved) eventBus.emit('thinking_coins:config_updated', {})
     }
   }
 

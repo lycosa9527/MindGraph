@@ -43,6 +43,7 @@ export interface KnowledgePackage {
   completed_count: number
   processing_count?: number
   failed_count?: number
+  personal_rag_ready?: boolean
   rag_status: string
   wiki_page_count: number
   wiki_status: 'disabled' | 'none' | 'pending' | 'ready'

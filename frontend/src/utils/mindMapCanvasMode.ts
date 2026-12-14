@@ -1,9 +1,5 @@
 import { type MindMapCanvasMode, parseMindMapCanvasMode, useUIStore } from '@/stores/ui'
 
-function isMindMapDiagramType(type: string | null | undefined): boolean {
-  return type === 'mindmap' || type === 'mind_map'
-}
-
 /**
  * Archived layout bucket. The literal `legacy` key is not a user-facing mode;
  * stored classic is mapped to v2 by {@link parseMindMapCanvasMode}.
@@ -48,19 +44,7 @@ export function readMindMapV2VisualDesignActive(): boolean {
   return readEffectiveMindMapCanvasMode() === 'v2'
 }
 
-/** Legacy mind map canvas (pill nodes, curved per-branch connectors). */
-export function readLegacyMindMapCanvasActive(): boolean {
-  return readEffectiveMindMapCanvasMode() === 'legacy'
-}
-
 /** Leftover stored `v3` becomes v2. Unknown values default to the new canvas. */
 export function effectiveMindMapCanvasMode(mode: string): MindMapCanvasMode {
   return parseMindMapCanvasMode(mode) ?? 'v2'
-}
-
-export function isMindMapV2CanvasActive(
-  diagramType: string | null | undefined,
-  canvasMode: string
-): boolean {
-  return isMindMapDiagramType(diagramType) && effectiveMindMapCanvasMode(canvasMode) === 'v2'
 }

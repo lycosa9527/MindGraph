@@ -6,9 +6,10 @@ All Rights Reserved
 Proprietary License
 """
 
+import asyncio
 import logging
 import os
-import secrets
+from datetime import UTC, datetime
 from typing import Any, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
@@ -18,20 +19,27 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from config.database import get_async_db
 from models.domain.auth import User
-from models.domain.markets import MarketListing, MarketOrder, MarketSubscription
+from models.domain.markets import MarketSubscription
 from repositories.markets_repo import MarketListingRepository, MarketOrderRepository, MarketSubscriptionRepository
-from routers.api.helpers import normalize_external_base_url
+from routers.api.helpers import check_endpoint_rate_limit, normalize_external_base_url
 from routers.auth.dependencies import get_current_user
-from routers.features.markets.helpers import markets_payments_enabled, require_markets_enabled
+from routers.features.markets.helpers import (
+    OrderOut,
+    markets_payments_enabled,
+    order_out,
+    require_checkout_enabled,
+    require_markets_enabled,
+    require_subscription_signups,
+    subscription_signups_enabled,
+)
 from services.auth.thinking_coin.alipay_topup import (
     THINKING_COIN_TOPUP_KIND,
     TOPUP_RETURN_PATH,
-    close_expired_pending_topups,
-    coins_promised_on_order,
 )
 from services.markets.alipay_agreement_sign import build_agreement_sign_form_html
 from services.markets.alipay_agreement_unsign import unsign_agreement
 from services.markets.alipay_common import (
+    listing_billing_interval,
     markets_return_url,
     minor_to_yuan_str,
     trade_notify_url,
@@ -41,33 +49,35 @@ from services.markets.alipay_notify_dispatch import dispatch_alipay_notify
 from services.markets.alipay_page_pay import build_page_pay_form_html
 from services.markets.alipay_settings import AlipayEnvConfig, load_alipay_config
 from services.markets.alipay_trade_query import alipay_trade_state, query_trade_by_out_trade_no
+from services.markets.checkout import cashier_deadline, close_expired_orders, open_checkout
+from services.markets.entitlement_service import (
+    entitlement_expires_from_listing,
+    entitlement_to_dict,
+    list_active_entitlements,
+)
 from services.markets.notify_process import fulfill_pending_order_from_query
-from services.markets.entitlement_service import entitlement_to_dict, list_active_entitlements
 from services.markets.subscription_service import (
+    build_external_agreement_no,
     get_or_create_subscription_intent,
     subscription_to_dict,
 )
 from services.monitoring.module_activity import schedule_module_activity
 from services.utils.error_types import DATABASE_ERRORS
 from utils.db.rls_request import bind_system_bootstrap_rls_dependency
+from utils.db.session_open import release_open_transaction
 
 logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
 
-def _require_alipay_config() -> AlipayEnvConfig:
-    """Require alipay config."""
-    cfg = load_alipay_config()
+async def _require_alipay_config() -> AlipayEnvConfig:
+    """Read and validate certificate material outside the event loop."""
+    cfg = await asyncio.to_thread(load_alipay_config)
     if cfg is None:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Alipay is not configured (ALIPAY_APP_ID / keys)",
-        )
-    if not cfg.notify_base_url:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="ALIPAY_NOTIFY_BASE_URL is required for async notify",
+            detail="Alipay is not configured",
         )
     return cfg
 
@@ -82,6 +92,7 @@ def _user_external_logon_id(user: User) -> str:
 
 
 def _markets_return_url(
+    cfg: AlipayEnvConfig,
     *,
     order_id: int | None = None,
     return_path: str = "/template",
@@ -90,7 +101,7 @@ def _markets_return_url(
     """Browser return after Alipay page pay or agreement sign."""
     external = normalize_external_base_url(os.getenv("EXTERNAL_BASE_URL", ""))
     return markets_return_url(
-        external,
+        external or cfg.notify_base_url,
         order_id=order_id,
         return_path=return_path,
         extra_query=extra_query,
@@ -123,51 +134,6 @@ class SubscriptionIntentBody(BaseModel):
     """SubscriptionIntentBody helper."""
 
     listing_id: int = Field(ge=1)
-
-
-class OrderOut(BaseModel):
-    """OrderOut helper."""
-
-    id: int
-    listing_id: int
-    listing_slug: Optional[str] = None
-    listing_title: Optional[str] = None
-    listing_kind: Optional[str] = None
-    out_trade_no: str
-    status: str
-    amount_minor: int
-    currency: str
-    subscription_id: Optional[int] = None
-    payment_method: Optional[str] = None
-    created_at: str
-    paid_at: Optional[str] = None
-    alipay_state: Optional[str] = None
-
-
-def _order_out(order: MarketOrder, alipay_state: str | None = None) -> OrderOut:
-    """Map an order row to the public schema."""
-    listing = order.listing
-    payment_method: str | None = None
-    if order.alipay_trade_no or order.payment is not None or alipay_state is not None:
-        payment_method = "alipay"
-    elif order.status == "pending":
-        payment_method = "alipay"
-    return OrderOut(
-        id=order.id,
-        listing_id=order.listing_id,
-        listing_slug=listing.slug if listing is not None else None,
-        listing_title=listing.title if listing is not None else None,
-        listing_kind=listing.listing_kind if listing is not None else None,
-        out_trade_no=order.out_trade_no,
-        status=order.status,
-        amount_minor=order.amount_minor,
-        currency=order.currency,
-        subscription_id=order.subscription_id,
-        payment_method=payment_method,
-        created_at=order.created_at.isoformat() if order.created_at else "",
-        paid_at=order.paid_at.isoformat() if order.paid_at else None,
-        alipay_state=alipay_state,
-    )
 
 
 class SubscriptionOut(BaseModel):
@@ -221,6 +187,7 @@ async def list_listings(
     require_markets_enabled()
     repo = MarketListingRepository(db)
     rows = await repo.list_active(
+        include_subscriptions=subscription_signups_enabled(),
         listing_kind=listing_kind,
         scene=scene,
         subject=subject,
@@ -258,8 +225,9 @@ async def create_order(
 ) -> OrderOut:
     """Create order."""
     require_markets_enabled()
-    listing = await db.get(MarketListing, body.listing_id)
-    if listing is None or not listing.is_active:
+    await check_endpoint_rate_limit("market_order_create", f"user:{user.id}", max_requests=60, window_seconds=3600)
+    listing = await MarketListingRepository(db).get_sellable(body.listing_id)
+    if listing is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Listing not found")
     if listing.listing_kind == "subscription_plan":
         raise HTTPException(
@@ -267,18 +235,16 @@ async def create_order(
             detail="Use subscription endpoint for subscription_plan listings",
         )
 
-    out_trade_no = f"MG{user.id}{secrets.token_hex(12)}"[:64]
-    order = MarketOrder(
-        user_id=user.id,
-        listing_id=listing.id,
-        out_trade_no=out_trade_no,
-        status="pending",
-        amount_minor=listing.price_minor,
-        currency=listing.currency,
-    )
-    db.add(order)
-    await db.commit()
-    await db.refresh(order)
+    now = utc_now_naive()
+    try:
+        expires = entitlement_expires_from_listing(listing, paid_at=now)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Invalid access period") from exc
+    access_days = (expires - now).days if expires else 0
+    await _require_alipay_config()
+    order, created = await open_checkout(db, user_id=user.id, listing=listing, access_days=access_days)
+    if not created:
+        return order_out(order)
     schedule_module_activity(
         user=user,
         module="markets",
@@ -290,7 +256,7 @@ async def create_order(
         title=listing.title,
         prompt_preview=f"order listing={listing.id} amount={order.amount_minor}",
     )
-    return _order_out(order)
+    return order_out(order)
 
 
 @router.post("/orders/{order_id}/pay", response_class=HTMLResponse)
@@ -301,93 +267,91 @@ async def pay_order(
     user: User = Depends(get_current_user),
 ) -> HTMLResponse:
     """Return auto-submit HTML form to Alipay (PC page pay)."""
-    require_markets_enabled()
-    cfg = _require_alipay_config()
-
-    orepo = MarketOrderRepository(db)
-    order = await orepo.get_by_id(order_id)
-    if order is None or order.user_id != user.id:
+    order = await MarketOrderRepository(db).get_for_buyer(order_id, user.id)
+    if order is None or order.listing is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
-    if order.status != "pending":
+    require_checkout_enabled(order)
+    if order.status != "pending" or order.currency != "CNY" or order.amount_minor <= 0:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Order is not payable")
-
-    listing = await db.get(MarketListing, order.listing_id)
-    if listing is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Listing missing")
-
+    expires_at = cashier_deadline(order.created_at)
+    if expires_at <= datetime.now(UTC):
+        await close_expired_orders(db, user.id)
+        raise HTTPException(status_code=status.HTTP_410_GONE, detail="Checkout expired")
+    await check_endpoint_rate_limit("market_page_pay", f"user:{user.id}", max_requests=20)
+    cfg = await _require_alipay_config()
+    listing = order.listing
     return_path = "/template"
     extra_query: dict[str, str] | None = None
     subject = listing.title
     if listing.listing_kind == THINKING_COIN_TOPUP_KIND:
         return_path = TOPUP_RETURN_PATH
         extra_query = {"tab": "personal"}
-        coins = coins_promised_on_order(order)
-        if coins is not None:
-            subject = f"思维币 {coins}"
+        if not order.granted_coins or order.granted_coins < 0:
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Missing checkout quote")
+        subject = f"思维币 {order.granted_coins}"
+    elif (
+        listing.listing_kind not in ("template", "course") or listing.slug.startswith("demo-") or not listing.is_active
+    ):
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Listing unavailable")
 
-    html = build_page_pay_form_html(
-        cfg=cfg,
-        out_trade_no=order.out_trade_no,
-        total_amount_yuan=minor_to_yuan_str(order.amount_minor),
-        subject=subject,
-        notify_url=trade_notify_url(cfg),
-        return_url=_markets_return_url(
-            order_id=order.id,
-            return_path=return_path,
-            extra_query=extra_query,
-        ),
-    )
-    return HTMLResponse(content=html)
+    try:
+        html = await asyncio.to_thread(
+            build_page_pay_form_html,
+            cfg=cfg,
+            expires_at=expires_at,
+            out_trade_no=order.out_trade_no,
+            total_amount_yuan=minor_to_yuan_str(order.amount_minor),
+            subject=subject,
+            notify_url=trade_notify_url(cfg),
+            return_url=_markets_return_url(cfg, order_id=order.id, return_path=return_path, extra_query=extra_query),
+        )
+    except (RuntimeError, ValueError) as exc:
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="Alipay checkout unavailable") from exc
+    return HTMLResponse(content=html, headers={"Cache-Control": "no-store"})
 
 
 @router.get("/orders/{order_id}", response_model=OrderOut)
 async def get_order(
     order_id: int,
+    response: Response,
+    _catalog_rls: None = Depends(bind_system_bootstrap_rls_dependency),
     db: AsyncSession = Depends(get_async_db, scope="function"),
     user: User = Depends(get_current_user),
 ) -> OrderOut:
     """Return the buyer's order; pending rows may reconcile via trade.query."""
-    require_markets_enabled()
+    response.headers["Cache-Control"] = "no-store"
     orepo = MarketOrderRepository(db)
-    order = await orepo.get_by_id(order_id)
-    if order is None or order.user_id != user.id:
+    buyer_id = user.id
+    order = await orepo.get_for_buyer(order_id, buyer_id)
+    if order is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
-    alipay_state: str | None = "paid" if order.status == "paid" else None
+    require_checkout_enabled(order)
+    body: dict[str, Any] | None = None
     if order.status == "pending":
-        cfg = load_alipay_config()
-        body: dict[str, Any] | None = None
-        if cfg is not None:
-            body = query_trade_by_out_trade_no(cfg, order.out_trade_no)
-            try:
-                order = await fulfill_pending_order_from_query(db, order, cfg, body, have_query=True)
-            except DATABASE_ERRORS:
-                logger.exception("[Markets] Trade query fulfill failed order_id=%s", order_id)
-                await db.rollback()
-                order = await orepo.get_by_id(order_id)
-                if order is None or order.user_id != user.id:
-                    raise HTTPException(
-                        status_code=status.HTTP_404_NOT_FOUND,
-                        detail="Order not found",
-                    ) from None
-        if order.status == "paid":
-            alipay_state = "paid"
-        elif order.status == "closed":
-            alipay_state = "closed"
-        else:
-            alipay_state = alipay_trade_state(body)
-            if alipay_state == "paid":
-                alipay_state = "pending"
-            elif await close_expired_pending_topups(db, user.id):
-                await db.commit()
-                await db.refresh(order)
-                if order.status == "closed":
-                    alipay_state = "closed"
-    return _order_out(order, alipay_state=alipay_state)
+        await release_open_transaction(db)
+        await check_endpoint_rate_limit("market_trade_query", f"user:{buyer_id}", max_requests=60)
+        cfg = await _require_alipay_config()
+        body = await asyncio.to_thread(query_trade_by_out_trade_no, cfg, order.out_trade_no)
+        try:
+            order = await fulfill_pending_order_from_query(db, order_id, order.out_trade_no, cfg, body)
+        except DATABASE_ERRORS:
+            logger.exception("[Markets] Trade query fulfill failed order_id=%s", order_id)
+            await db.rollback()
+            order = await orepo.get_for_buyer(order_id, buyer_id)
+            if order is None:
+                raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found") from None
+    state = alipay_trade_state(body)
+    if order.status in ("paid", "closed"):
+        state = order.status
+    elif state in ("paid", "closed"):
+        state = "pending"
+    return order_out(order, alipay_state=state)
 
 
 @router.get("/orders", response_model=list[OrderOut])
 async def my_orders(
     response: Response,
+    _catalog_rls: None = Depends(bind_system_bootstrap_rls_dependency),
     db: AsyncSession = Depends(get_async_db, scope="function"),
     user: User = Depends(get_current_user),
     before_id: Optional[int] = Query(
@@ -399,9 +363,10 @@ async def my_orders(
     limit: int = Query(50, ge=1, le=100),
 ) -> list[OrderOut]:
     """My orders."""
-    require_markets_enabled()
-    if await close_expired_pending_topups(db, user.id):
-        await db.commit()
+    if not markets_payments_enabled():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Not found")
+    response.headers["Cache-Control"] = "no-store"
+    await close_expired_orders(db, user.id)
     repo = MarketOrderRepository(db)
     rows = await repo.list_for_user(
         user.id,
@@ -411,11 +376,12 @@ async def my_orders(
     )
     if rows and len(rows) == limit:
         response.headers["X-Next-Cursor"] = str(rows[-1].id)
-    return [_order_out(r) for r in rows]
+    return [order_out(r) for r in rows]
 
 
 @router.get("/entitlements", response_model=list[EntitlementOut])
 async def my_entitlements(
+    _catalog_rls: None = Depends(bind_system_bootstrap_rls_dependency),
     db: AsyncSession = Depends(get_async_db, scope="function"),
     user: User = Depends(get_current_user),
 ) -> list[EntitlementOut]:
@@ -427,6 +393,7 @@ async def my_entitlements(
 
 @router.get("/subscriptions", response_model=list[SubscriptionOut])
 async def my_subscriptions(
+    _catalog_rls: None = Depends(bind_system_bootstrap_rls_dependency),
     db: AsyncSession = Depends(get_async_db, scope="function"),
     user: User = Depends(get_current_user),
 ) -> list[SubscriptionOut]:
@@ -444,10 +411,10 @@ async def subscription_intent(
     db: AsyncSession = Depends(get_async_db, scope="function"),
     user: User = Depends(get_current_user),
 ) -> SubscriptionOut:
-    """Create or reuse a pending subscription for a monthly plan SKU."""
-    require_markets_enabled()
-    listing = await db.get(MarketListing, body.listing_id)
-    if listing is None or not listing.is_active:
+    """Create or reuse a pending subscription for a recurring plan."""
+    require_subscription_signups()
+    listing = await MarketListingRepository(db).get_sellable(body.listing_id)
+    if listing is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Listing not found")
     if listing.listing_kind != "subscription_plan":
         raise HTTPException(
@@ -479,65 +446,78 @@ async def sign_subscription(
     user: User = Depends(get_current_user),
 ) -> HTMLResponse:
     """Return auto-submit HTML form for Alipay periodic agreement signing."""
-    require_markets_enabled()
-    cfg = _require_alipay_config()
-    sub = await db.get(MarketSubscription, subscription_id)
+    require_subscription_signups()
+    await check_endpoint_rate_limit("market_agreement_sign", f"user:{user.id}", max_requests=10)
+    cfg = await _require_alipay_config()
+    sub = await db.get(MarketSubscription, subscription_id, with_for_update=True, populate_existing=True)
     if sub is None or sub.user_id != user.id:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Subscription not found")
-    if sub.status not in ("pending", "past_due"):
+    if sub.status not in ("pending", "past_due") or sub.alipay_agreement_id:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Subscription is not signable")
 
-    listing = await db.get(MarketListing, sub.listing_id)
+    listing = await MarketListingRepository(db).get_sellable(sub.listing_id)
     if listing is None or listing.listing_kind != "subscription_plan":
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Listing missing")
 
     if not sub.external_agreement_no:
-        sub.external_agreement_no = f"MGSub{user.id}{secrets.token_hex(8)}"[:64]
-        await db.commit()
-        await db.refresh(sub)
-
-    html = build_agreement_sign_form_html(
-        cfg=cfg,
-        subscription=sub,
-        listing=listing,
-        external_logon_id=_user_external_logon_id(user),
-        notify_url=trade_notify_url(cfg),
-        return_url=_markets_return_url(),
-    )
-    return HTMLResponse(content=html)
+        sub.external_agreement_no = build_external_agreement_no(user.id)
+    interval = listing_billing_interval(listing.extra_json)
+    if sub.agreed_price_minor not in (None, listing.price_minor) or sub.agreed_interval not in (None, interval):
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Subscription terms changed")
+    sub.agreed_price_minor = listing.price_minor
+    sub.agreed_interval = interval
+    try:
+        html = await asyncio.to_thread(
+            build_agreement_sign_form_html,
+            cfg=cfg,
+            subscription=sub,
+            listing=listing,
+            external_logon_id=_user_external_logon_id(user),
+            notify_url=trade_notify_url(cfg),
+            return_url=_markets_return_url(cfg),
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Invalid subscription terms") from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="Alipay agreement unavailable") from exc
+    await db.commit()
+    return HTMLResponse(content=html, headers={"Cache-Control": "no-store"})
 
 
 @router.post("/subscriptions/{subscription_id}/cancel", response_model=SubscriptionOut)
 async def cancel_subscription(
     subscription_id: int,
+    _catalog_rls: None = Depends(bind_system_bootstrap_rls_dependency),
     db: AsyncSession = Depends(get_async_db, scope="function"),
     user: User = Depends(get_current_user),
 ) -> SubscriptionOut:
     """Cancel a subscription and unsign the Alipay agreement when present."""
     require_markets_enabled()
-    sub = await db.get(MarketSubscription, subscription_id)
+    sub = await db.get(MarketSubscription, subscription_id, with_for_update=True, populate_existing=True)
     if sub is None or sub.user_id != user.id:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Subscription not found")
     if sub.status == "cancelled":
         return SubscriptionOut(**subscription_to_dict(sub))
 
     if sub.alipay_agreement_id:
-        cfg = load_alipay_config()
-        if cfg is None:
-            raise HTTPException(
-                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail="Alipay is not configured",
-            )
+        agreement_no = sub.alipay_agreement_id
+        cfg = await _require_alipay_config()
         try:
-            unsign_agreement(cfg=cfg, agreement_no=sub.alipay_agreement_id)
+            await release_open_transaction(db)
+            await asyncio.to_thread(unsign_agreement, cfg=cfg, agreement_no=agreement_no)
+            await db.refresh(sub, with_for_update=True)
         except RuntimeError as exc:
             raise HTTPException(
                 status_code=status.HTTP_502_BAD_GATEWAY,
-                detail=str(exc),
+                detail="Alipay could not confirm cancellation",
             ) from exc
+        if sub.user_id != user.id or sub.alipay_agreement_id != agreement_no:
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Subscription agreement changed")
+        if sub.status == "cancelled":
+            return SubscriptionOut(**subscription_to_dict(sub))
 
     sub.status = "cancelled"
-    sub.cancelled_at = utc_now_naive()
+    sub.cancelled_at = sub.cancelled_at or utc_now_naive()
     await db.commit()
     await db.refresh(sub)
     return SubscriptionOut(**subscription_to_dict(sub))
@@ -552,14 +532,16 @@ async def alipay_notify(
     """Alipay async notification (unsigned route; signature verified inside)."""
     if not markets_payments_enabled():
         return PlainTextResponse("fail")
-    cfg = load_alipay_config()
+    cfg = await asyncio.to_thread(load_alipay_config)
     if cfg is None:
         logger.error("[Markets] Notify received but Alipay not configured")
         return PlainTextResponse("fail", status_code=503)
 
-    form = await request.form()
-    params: dict[str, Any] = dict(form)
     try:
+        form = await request.form()
+        if len(form) != len(form.multi_items()) or not all(isinstance(value, str) for value in form.values()):
+            return PlainTextResponse("fail")
+        params: dict[str, Any] = dict(form)
         result = await dispatch_alipay_notify(db, params, cfg)
     except DATABASE_ERRORS:
         logger.exception("[Markets] Notify processing failed")

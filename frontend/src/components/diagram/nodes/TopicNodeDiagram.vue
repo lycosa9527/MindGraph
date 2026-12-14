@@ -284,26 +284,25 @@ const isEditing = ref(false)
 const dynamicWidth = ref<number | null>(null)
 const topicNodeRef = ref<HTMLDivElement | null>(null)
 
-const { reportDimensions } = useNodeDimensions(topicNodeRef, props.id)
+const { reportDimensions } = useNodeDimensions(topicNodeRef, props.id, {
+  onResize(width) {
+    if (!isMultiFlowMap.value) return
+    diagramStore.viewBus.emit('multi_flow_map:topic_width_changed', { nodeId: props.id, width })
+  },
+})
 
-async function flushMultiFlowTopicWidthFromPinia(): Promise<void> {
+async function remeasureTopicNodeBox(): Promise<void> {
   await nextTick()
   if (typeof document !== 'undefined' && document.fonts?.ready) {
     await document.fonts.ready
   }
   await nextTick()
-  await new Promise<void>((resolve) => {
-    requestAnimationFrame(() => resolve())
-  })
+  if (isMultiFlowMap.value) {
+    await new Promise<void>((resolve) => {
+      requestAnimationFrame(() => resolve())
+    })
+  }
   reportDimensions()
-  const fromStore = diagramStore.getNodeDimension(props.id)?.width
-  const fallback = topicNodeRef.value?.offsetWidth ?? null
-  const w = fromStore ?? fallback
-  if (w == null || !(w > 0)) return
-  eventBus.emit('multi_flow_map:topic_width_changed', {
-    nodeId: props.id,
-    width: w,
-  })
 }
 
 function handleTextSave(newText: string, textSecondary?: string) {
@@ -317,13 +316,15 @@ function handleTextSave(newText: string, textSecondary?: string) {
   })
 
   if (isMultiFlowMap.value) {
-    void flushMultiFlowTopicWidthFromPinia()
+    void remeasureTopicNodeBox()
   }
 }
 
 function handleEditCancel() {
   isEditing.value = false
   dynamicWidth.value = null
+  // The label did not change, but the editor's temporary width is gone.
+  if (isMultiFlowMap.value) void nextTick(reportDimensions)
 }
 
 function handleTopicNodeClick(): void {
@@ -333,7 +334,7 @@ function handleTopicNodeClick(): void {
 
 onMounted(() => {
   if (isMultiFlowMap.value) {
-    void flushMultiFlowTopicWidthFromPinia()
+    void remeasureTopicNodeBox()
   }
 })
 
@@ -341,22 +342,9 @@ watch(
   () => props.data.label,
   () => {
     if (!isMultiFlowMap.value || isEditing.value) return
-    void flushMultiFlowTopicWidthFromPinia()
+    void remeasureTopicNodeBox()
   }
 )
-
-async function remeasureTopicNodeBox(): Promise<void> {
-  if (isMultiFlowMap.value) {
-    await flushMultiFlowTopicWidthFromPinia()
-    return
-  }
-  await nextTick()
-  if (typeof document !== 'undefined' && document.fonts?.ready) {
-    await document.fonts.ready
-  }
-  await nextTick()
-  reportDimensions()
-}
 
 useThinkingMapTypographyRemeasure({
   enabled: () => !isEditing.value,
@@ -367,26 +355,7 @@ useThinkingMapTypographyRemeasure({
 function handleWidthChange(width: number) {
   if (isMultiFlowMap.value) {
     dynamicWidth.value = width + 48
-
-    void (async () => {
-      await nextTick()
-      if (typeof document !== 'undefined' && document.fonts?.ready) {
-        await document.fonts.ready
-      }
-      await nextTick()
-      await new Promise<void>((resolve) => {
-        requestAnimationFrame(() => resolve())
-      })
-      reportDimensions()
-      const fromStore = diagramStore.getNodeDimension(props.id)?.width
-      const actualWidth = fromStore ?? topicNodeRef.value?.offsetWidth ?? null
-      if (topicNodeRef.value && actualWidth != null && actualWidth > 0) {
-        eventBus.emit('multi_flow_map:topic_width_changed', {
-          nodeId: props.id,
-          width: actualWidth,
-        })
-      }
-    })()
+    void nextTick(reportDimensions)
   }
 }
 </script>

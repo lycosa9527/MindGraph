@@ -11,7 +11,9 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from config.database import get_async_db
 from routers.api.doc_summary import router
+from services.knowledge.knowledge_package_service import KnowledgePackageService
 from utils.auth import get_current_user
 
 app = FastAPI()
@@ -36,7 +38,10 @@ def fixture_client() -> TestClient:
 def clear_dependency_overrides() -> Generator[None, None, None]:
     """Reset FastAPI dependency overrides before and after each test."""
     app.dependency_overrides.clear()
-    yield
+    db = AsyncMock()
+    app.dependency_overrides[get_async_db] = lambda: db
+    with patch("routers.api.doc_summary.session.schedule_module_activity"):
+        yield
     app.dependency_overrides.clear()
 
 
@@ -75,6 +80,67 @@ def test_session_start_returns_package_when_create_requested(client: TestClient)
     await_args = service.ensure_doc_summary_session.await_args
     assert await_args is not None
     assert await_args.kwargs["create_if_missing"] is True
+
+
+@pytest.mark.parametrize(
+    ("states", "expected"),
+    [
+        ((), "empty"),
+        (("completed",), "completed"),
+        (("failed",), "pending"),
+        (("failed", "completed"), "pending"),
+        (("processing", "failed", "completed"), "processing"),
+        (("pending",), "processing"),
+    ],
+)
+def test_resume_matches_package_list_and_detail(client: TestClient, states: tuple[str, ...], expected: str) -> None:
+    """An interrupted replacement leaves the old extract readable without endless polling."""
+    app.dependency_overrides[get_current_user] = _make_user
+    now = datetime.now(UTC)
+    batch = SimpleNamespace(id=7, name="Summary", diagram_id=None, source="doc_summary", created_at=now, updated_at=now)
+    documents = [
+        SimpleNamespace(
+            id=index,
+            file_name=f"note-{index}.md",
+            file_type="text/markdown",
+            file_size=12,
+            status=state,
+            chunk_count=0,
+            error_message=None,
+            processing_progress=state,
+            processing_progress_percent=100 if state == "completed" else 0,
+            doc_metadata={},
+            created_at=now,
+            updated_at=now,
+        )
+        for index, state in enumerate(states, start=1)
+    ]
+    counts = {
+        "total": len(states),
+        "completed": states.count("completed"),
+        "failed": states.count("failed"),
+        "processing": states.count("processing") + states.count("pending"),
+    }
+    with (
+        patch.object(KnowledgePackageService, "ensure_doc_summary_session", return_value=batch),
+        patch.object(KnowledgePackageService, "get_package", return_value=batch),
+        patch.object(KnowledgePackageService, "list_packages", return_value=[batch]),
+        patch.object(KnowledgePackageService, "get_package_stats", return_value={7: counts} if states else {}),
+        patch.object(KnowledgePackageService, "get_package_documents", return_value=documents),
+        patch("services.knowledge.package_wiki_store.list_pages", return_value=[]),
+    ):
+        resumed = client.post("/api/doc-summary/session/start", json={"package_id": 7})
+        listed = client.get("/api/doc-summary/packages")
+        detail = client.get("/api/doc-summary/packages/7")
+    assert resumed.status_code == listed.status_code == detail.status_code == 200
+    package = resumed.json()
+    assert package == listed.json()["packages"][0] == detail.json()["package"]
+    assert package["status"] == package["rag_status"] == expected
+    assert package["wiki_status"] == "disabled"
+    assert package["failed_count"] == counts["failed"]
+    assert package["processing_count"] == counts["processing"]
+    assert package["completed_count"] == counts["completed"]
+    assert [row["status"] for row in detail.json()["documents"]] == list(states)
 
 
 def test_session_start_without_create_returns_not_found(client: TestClient) -> None:

@@ -21,7 +21,7 @@ from config.database import get_async_db
 from models.domain.auth import Organization, User
 from models.domain.messages import Language, Messages
 from services.redis.cache.redis_user_cache import user_cache
-from services.utils.error_types import REDIS_ERRORS
+from services.utils.error_types import DATABASE_ERRORS, REDIS_ERRORS
 from utils.auth.config import ADMIN_PHONES, ADMIN_USER_IDS
 from utils.auth.role_constants import (
     ROLE_EXPERT,
@@ -276,8 +276,7 @@ async def update_user_role(
     user.role = role
     try:
         await db.commit()
-        await db.refresh(user)
-    except REDIS_ERRORS as e:
+    except DATABASE_ERRORS as e:
         await db.rollback()
         logger.error("[Auth] Failed to update user role ID %s: %s", user_id, e)
         raise HTTPException(

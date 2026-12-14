@@ -11,11 +11,14 @@ import {
   NODE_MIN_DIMENSIONS,
   TREE_MAP_TOPIC_TO_CATEGORY_GAP,
 } from '@/composables/diagrams/layoutConfig'
-import { secondaryFontSize, stackedTextBlock } from '@/diagramBilingual/measure'
 import { i18n } from '@/i18n'
 import { measureTextWidth } from '@/stores/specLoader/textMeasurement'
-import { measureThinkingMapLabelBlockPx } from '@/utils/mindMapTextWrap'
+import {
+  measureThinkingMapLabelBlockPx,
+  resolveThinkingMapDisplayMaxWidthPx,
+} from '@/utils/mindMapTextWrap'
 import { safeI18nTranslate } from '@/utils/safeI18nTranslate'
+import { treeMapGlossBox } from '@/utils/treeMapNodeBox'
 
 /** Wrap cap for the classification label (script-aware column scales this). */
 export const TREE_MAP_DIMENSION_LABEL_MAX_TEXT_PX = 220
@@ -81,6 +84,27 @@ export function braceMapDimensionLabelDisplayText(raw: string, uiLanguage: strin
   return thinkingMapDimensionLabelDisplayText(value, 'brace')
 }
 
+/** Strip only the localized decoration around an edited value, never user-entered brackets. */
+export function dimensionLabelValueForStorage(
+  draft: string,
+  raw: string,
+  kind: 'tree' | 'brace',
+  uiLanguage: string
+): string {
+  const value = kind === 'brace' && raw && uiLanguage === 'zh' ? translateDimension(raw, true) : raw
+  const display = thinkingMapDimensionLabelDisplayText(value, kind)
+  const text = draft.trim()
+  if (text === display) return raw
+  const hint = value.trim() || translate('diagram.labelNode.clickToFillHint')
+  const start = display.lastIndexOf(hint)
+  if (start < 0) return text
+  const prefix = display.slice(0, start)
+  const suffix = display.slice(start + hint.length)
+  return text.startsWith(prefix) && text.endsWith(suffix)
+    ? text.slice(prefix.length, text.length - suffix.length).trim()
+    : text
+}
+
 /**
  * Painted width of the brace label centered under the topic. The label stays on one line
  * and its text stops at the editor cap. The larger of the estimate and the DOM box is
@@ -125,21 +149,16 @@ export function measureTreeMapDimensionLabelBox(
   )
   const gloss = (secondary ?? '').trim()
   if (!gloss) return { width, height }
-  const glossFont = secondaryFontSize(TREE_MAP_DIMENSION_LABEL_FONT_PX)
-  const glossWidth =
-    typeof document === 'undefined'
-      ? Math.ceil(gloss.length * glossFont * 0.6)
-      : measureTextWidth(gloss, glossFont)
-  const stacked = stackedTextBlock(
-    width,
-    height,
-    glossWidth + LABEL_NODE_PAD_X,
+  const column = resolveThinkingMapDisplayMaxWidthPx(
+    display,
     TREE_MAP_DIMENSION_LABEL_FONT_PX,
-    gloss
+    TREE_MAP_DIMENSION_LABEL_MAX_TEXT_PX,
+    { fontWeight: 'normal' }
   )
+  const glossBox = treeMapGlossBox(gloss, column, TREE_MAP_DIMENSION_LABEL_FONT_PX)
   return {
-    width: Math.max(NODE_MIN_DIMENSIONS.label.minWidth, stacked.width),
-    height: Math.max(NODE_MIN_DIMENSIONS.label.minHeight, stacked.height),
+    width: Math.max(width, glossBox.width + LABEL_NODE_PAD_X),
+    height: height + glossBox.height,
   }
 }
 

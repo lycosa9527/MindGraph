@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Generator
 from types import SimpleNamespace
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, patch
 
 import pytest
 from fastapi import FastAPI
@@ -13,7 +13,8 @@ from fastapi.testclient import TestClient
 from config.database import get_async_db
 from routers.api.knowledge_space.chat_handoff import router as chat_router
 from routers.api.doc_summary import router as doc_router
-from services.knowledge.chat_handoff_service import ChatHandoffRecord
+from services.knowledge.chat_handoff_service import ChatHandoffClaim, ChatHandoffRecord
+from services.knowledge.doc_summary_limits import DocSummaryContentTooLongError
 from utils.auth import get_current_user
 
 app = FastAPI()
@@ -37,9 +38,11 @@ def fixture_client() -> TestClient:
 
 @pytest.fixture(autouse=True)
 def clear_dependency_overrides() -> Generator[None, None, None]:
-    """Reset FastAPI dependency overrides before and after each test."""
+    """Keep HTTP tests independent of the configured database and Redis."""
     app.dependency_overrides.clear()
-    yield
+    app.dependency_overrides[get_async_db] = object
+    with patch("routers.api.knowledge_space.chat_handoff.check_endpoint_rate_limit", new_callable=AsyncMock):
+        yield
     app.dependency_overrides.clear()
 
 
@@ -85,15 +88,7 @@ def test_chat_handoff_ingest_success(client: TestClient) -> None:
     """Successful ingest adds transcript to package without starting indexing."""
     app.dependency_overrides[get_current_user] = _make_user
 
-    async def _mock_db():
-        mock_db = MagicMock()
-        mock_db.commit = AsyncMock()
-        mock_db.add = MagicMock()
-        yield mock_db
-
-    app.dependency_overrides[get_async_db] = _mock_db
-
-    record = ChatHandoffRecord(user_id=42, package_id=3, status="received")
+    record = ChatHandoffClaim(code="123456", user_id=42, package_id=3, received_payload="original claim")
     document = SimpleNamespace(
         id=88,
         file_name="chat.md",
@@ -132,14 +127,13 @@ def test_chat_handoff_ingest_success(client: TestClient) -> None:
             },
         )
     assert response.status_code == 200
-    assert update.await_count == 1
-    assert update.await_args_list[0].args[0] == "123456"
-    assert update.await_args_list[0].args[1] == "done"
+    assert response.json()["status"] == "pending"
+    update.assert_awaited_once_with(record, "done", 88)
     service.add_text_source.assert_awaited_once()
     await_args = service.add_text_source.await_args
     assert await_args is not None
     add_kwargs = await_args.kwargs
-    assert add_kwargs["extra_metadata"]["handoff_code"] == "123456"
+    assert "handoff_code" not in add_kwargs["extra_metadata"]
     assert add_kwargs["extra_metadata"]["source_export_name"] == "chat.txt"
 
 
@@ -147,15 +141,7 @@ def test_chat_handoff_ingest_wecom_platform(client: TestClient) -> None:
     """WeCom platform maps to wecom ingest_source metadata."""
     app.dependency_overrides[get_current_user] = _make_user
 
-    async def _mock_db():
-        mock_db = MagicMock()
-        mock_db.commit = AsyncMock()
-        mock_db.add = MagicMock()
-        yield mock_db
-
-    app.dependency_overrides[get_async_db] = _mock_db
-
-    record = ChatHandoffRecord(user_id=42, package_id=3, status="received")
+    record = ChatHandoffClaim(code="654321", user_id=42, package_id=3, received_payload="wecom claim")
     document = SimpleNamespace(
         id=89,
         file_name="wecom-chat.md",
@@ -170,19 +156,20 @@ def test_chat_handoff_ingest_wecom_platform(client: TestClient) -> None:
         created_at=SimpleNamespace(isoformat=lambda: "2026-01-01T00:00:00"),
         updated_at=SimpleNamespace(isoformat=lambda: "2026-01-01T00:00:00"),
     )
-    batch = SimpleNamespace(id=3, source="canvas")
+    batch = SimpleNamespace(id=3, source="doc_summary")
     with (
         patch(
             "routers.api.knowledge_space.chat_handoff.claim_handoff_for_ingest",
             new_callable=AsyncMock,
         ) as claim,
-        patch("routers.api.knowledge_space.chat_handoff.update_handoff_status", new_callable=AsyncMock),
+        patch("routers.api.knowledge_space.chat_handoff.update_handoff_status", new_callable=AsyncMock) as update,
         patch("routers.api.knowledge_space.chat_handoff.KnowledgePackageService") as service_cls,
+        patch("routers.api.knowledge_space.chat_handoff.DocSummaryIngestService") as ingest_cls,
     ):
         claim.return_value = record
         service = service_cls.return_value
         service.get_package = AsyncMock(return_value=batch)
-        service.add_text_source = AsyncMock(return_value=document)
+        ingest_cls.return_value.ingest_text = AsyncMock(return_value=document)
         response = client.post(
             "/api/doc-summary/chat-handoff/ingest",
             json={
@@ -193,6 +180,49 @@ def test_chat_handoff_ingest_wecom_platform(client: TestClient) -> None:
             },
         )
     assert response.status_code == 200
-    await_args = service.add_text_source.await_args
+    update.assert_awaited_once_with(record, "done", 89)
+    await_args = ingest_cls.return_value.ingest_text.await_args
     assert await_args is not None
     assert await_args.kwargs["source_kind"] == "wecom"
+
+
+@pytest.mark.parametrize(
+    ("body", "package", "error", "expected"),
+    [
+        ({"messages": [{"text": "   "}]}, SimpleNamespace(source="canvas"), None, 400),
+        ({"content": "hi"}, None, None, 404),
+        ({"content": "hi"}, RuntimeError("lookup unavailable"), None, 500),
+        ({"content": "hi"}, SimpleNamespace(source="doc_summary"), DocSummaryContentTooLongError(900001), 413),
+        ({"content": "hi"}, SimpleNamespace(source="doc_summary"), OSError("storage failure"), 500),
+    ],
+)
+def test_post_claim_failure_finishes_ingest(client: TestClient, body, package, error, expected: int) -> None:
+    """Every path out of a claimed ingest publishes one failure for that claim."""
+    app.dependency_overrides[get_current_user] = _make_user
+    record = ChatHandoffClaim(code="123456", user_id=42, package_id=3, received_payload="original claim")
+    with (
+        patch("routers.api.knowledge_space.chat_handoff.claim_handoff_for_ingest", return_value=record),
+        patch("routers.api.knowledge_space.chat_handoff.update_handoff_status") as update,
+        patch("routers.api.knowledge_space.chat_handoff.KnowledgePackageService") as service_cls,
+        patch("routers.api.knowledge_space.chat_handoff.DocSummaryIngestService") as ingest_cls,
+    ):
+        service_cls.return_value.get_package = AsyncMock(side_effect=[package])
+        ingest_cls.return_value.ingest_text = AsyncMock(side_effect=error)
+        response = client.post(
+            "/api/doc-summary/chat-handoff/ingest",
+            json={"code": record.code, "platform": "wechat", "chat_title": "Chat", **body},
+        )
+    assert response.status_code == expected
+    update.assert_awaited_once_with(record, "failed")
+
+
+def test_empty_transcript_never_claims_code(client: TestClient) -> None:
+    """Request validation rejects an empty transcript before consuming a code."""
+    app.dependency_overrides[get_current_user] = _make_user
+    with patch("routers.api.knowledge_space.chat_handoff.claim_handoff_for_ingest") as claim:
+        response = client.post(
+            "/api/doc-summary/chat-handoff/ingest",
+            json={"code": "123456", "platform": "wechat", "chat_title": "Chat", "content": "  "},
+        )
+    assert response.status_code == 422
+    claim.assert_not_awaited()

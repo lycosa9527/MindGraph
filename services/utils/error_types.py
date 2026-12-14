@@ -23,10 +23,6 @@ class _FallbackSQLAlchemyError(RuntimeError):
     """Stand-in when sqlalchemy is not installed."""
 
 
-class QdrantUnexpectedResponse(RuntimeError):
-    """Vector-store response error. The local vector client is no longer installed."""
-
-
 try:
     from redis.exceptions import RedisError
 except ImportError:
@@ -137,17 +133,6 @@ LLM_PIPELINE_ERRORS: Tuple[Type[Exception], ...] = (
 LLM_CALL_FAILURES: Tuple[Type[Exception], ...] = (
     *LLM_PIPELINE_ERRORS,
     LLMServiceError,
-)
-
-# Knowledge ingest failures. The name stays from the retired local vector client.
-QDRANT_ERRORS: Tuple[Type[Exception], ...] = (
-    QdrantUnexpectedResponse,
-    ConnectionError,
-    TimeoutError,
-    OSError,
-    RuntimeError,
-    ValueError,
-    TypeError,
 )
 
 # Script and subprocess HTTP client calls

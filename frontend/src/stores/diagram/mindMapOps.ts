@@ -82,7 +82,6 @@ import {
   getMindMapCollapsedPaths,
   isMindMapPathCollapsed,
   mindMapNodeHasChildren,
-  pruneMindMapCollapsedPaths,
   remapMindMapCollapsedPathsAfterReload,
   remapMindMapMeasuredDimensionsAfterReload,
   remapMindMapNodeIdAfterReload,
@@ -91,16 +90,13 @@ import {
 } from './mindMapCollapse'
 import { recalculateMindMapV2ColumnPositions } from './mindMapLayout'
 import { insertMindMapSiblingInPlace } from './mindMapSiblingInsert'
-import {
-  findNodeIdByPathKey,
-  mergeMindMapReloadStyles,
-  mindMapNodePathKey,
-} from './mindMapStylePreservation'
+import { mergeMindMapReloadStyles, mindMapNodePathKey } from './mindMapStylePreservation'
 import {
   addMindMapSummaryChild,
   deleteMindMapSummariesByNodeIds,
   remapAndRematerializeMindMapSummaries,
 } from './mindMapSummaryOps'
+import { createMindMapBoxMeasurer } from './mindMapTextEditSize'
 import { isDiagramPresentationReadOnly } from './presentationReadOnlyGuard'
 import type { DiagramContext } from './types'
 
@@ -151,18 +147,6 @@ function newTopLevelMindMapBranchSpec(
     ...branch,
     children: [suffixInsertLabel(childLabel, ' 1'), suffixInsertLabel(childLabel, ' 2')],
   }
-}
-
-function resolvePathKeyForBranchSpec(
-  branchSpec: { text: string; children?: { text: string }[] },
-  rightBranches: ReturnType<typeof nodesAndConnectionsToMindMapSpec>['rightBranches'],
-  leftBranches: ReturnType<typeof nodesAndConnectionsToMindMapSpec>['leftBranches']
-): string | null {
-  const rightIdx = rightBranches.indexOf(branchSpec)
-  if (rightIdx >= 0) return `r/${rightIdx}`
-  const leftIdx = leftBranches.indexOf(branchSpec)
-  if (leftIdx >= 0) return `l/${leftIdx}`
-  return null
 }
 
 /**
@@ -230,26 +214,6 @@ function preserveMindMapAssociationConnections(
     })
   }
   return voidMindMapAssociationsAcrossSides(next, newNodes)
-}
-
-function getMindMapParentId(connections: Connection[], nodeId: string): string | null {
-  return mindMapTreeParentId(connections, nodeId)
-}
-
-function computeSiblingPathKey(
-  nodeId: string,
-  insertIndex: number,
-  connections: Connection[],
-  nodes?: DiagramNode[]
-): string | null {
-  const parentId = getMindMapParentId(connections, nodeId)
-  if (!parentId || parentId === 'topic') {
-    const side = mindMapNodeSide(nodeId, { connections, nodes }) === 'left' ? 'l' : 'r'
-    return `${side}/${insertIndex}`
-  }
-  const parentPath = mindMapNodePathKey(parentId, connections)
-  if (!parentPath) return null
-  return `${parentPath}/${insertIndex}`
 }
 
 const MIND_MAP_INLINE_EDIT_MAX_ATTEMPTS = 80
@@ -570,16 +534,15 @@ function requestMindMapNodeInlineEdit(ctx: DiagramContext, nodeId: string): void
   requestAnimationFrame(() => requestAnimationFrame(tryFocus))
 }
 
-function selectAndEditByPathKey(
+function selectAndEditByUid(
   ctx: DiagramContext,
   nodes: DiagramNode[],
-  connections: Connection[],
-  pathKey: string | null,
+  uid: string | null,
   scheduleRecalc = true,
   openInlineEdit = true
 ): void {
-  if (!pathKey) return
-  const nodeId = findNodeIdByPathKey(nodes, connections, pathKey)
+  if (!uid) return
+  const nodeId = findNodeIdByMindMapUid(nodes, uid)
   if (!nodeId) return
   selectMindMapNode(ctx, nodeId)
   if (scheduleRecalc) {
@@ -627,7 +590,7 @@ function armMindMapPreserveIncomingYBriefly(ctx: DiagramContext): void {
 function commitMindMapReloadWithSelect(
   ctx: DiagramContext,
   result: SpecLoaderResult,
-  selectPathKey: string | null,
+  selectUid: string | null,
   historyLabel: string,
   options?: CommitMindMapReloadOptions
 ): boolean {
@@ -635,15 +598,56 @@ function commitMindMapReloadWithSelect(
   commitMindMapReload(ctx, result, options)
   ctx.pushHistory(historyLabel)
   emitCtxEvent(ctx, 'diagram:node_added', { node: null })
-  selectAndEditByPathKey(
+  selectAndEditByUid(
     ctx,
     result.nodes,
-    result.connections,
-    selectPathKey,
+    selectUid,
     !options?.skipMindMapRecalc,
     options?.openInlineEdit !== false
   )
   return true
+}
+
+/** Connection order changes path keys even when every existing node keeps its ID. */
+function remapMindMapTreePaths(
+  ctx: DiagramContext,
+  oldNodes: DiagramNode[],
+  oldConnections: Connection[]
+): void {
+  const data = ctx.data.value
+  if (!data) return
+  const paths = getMindMapCollapsedPaths(data)
+  if (paths.length && ctxV2Visuals(ctx)) {
+    const remapped = remapMindMapCollapsedPathsAfterReload(
+      oldNodes,
+      oldConnections,
+      data.nodes,
+      data.connections,
+      paths
+    )
+    setMindMapCollapsedPaths(data, remapped)
+  }
+  remapAdornmentsAfterTreeReload(ctx, oldNodes, oldConnections, data.nodes, data.connections)
+}
+
+/** The computed layout returns store XY unchanged while a measure batch is active. */
+function layoutMindMapDuringMeasureBatch(ctx: DiagramContext): void {
+  const data = ctx.data.value
+  if (!data || !ctx.mindMapBulkLoading.value) return
+  const { nodes, connections } = data
+  const collapsed = getMindMapCollapsedNodeIds(nodes, connections, getMindMapCollapsedPaths(data))
+  const laidOut = recalculateMindMapV2ColumnPositions(
+    nodes,
+    ctx.mindMapTopicActualWidth.value,
+    ctx.mindMapNodeWidths.value,
+    ctx.mindMapNodeHeights.value,
+    connections,
+    collapsed,
+    data._mindmap_diagram_style,
+    { imageNodeIds: nodeIdsWithImage(nodes, data, connections) }
+  )
+  data.nodes = laidOut.nodes
+  ctx.mindMapTopicBranchGaps.value = laidOut.gaps
 }
 
 function commitMindMapReload(
@@ -710,6 +714,22 @@ function commitMindMapReload(
   const oldNodes = ctx.data.value.nodes
   const oldConnections = ctx.data.value.connections
 
+  if (v2Visuals) {
+    // The loader estimated the tree before the restored typography, shape and
+    // number prefixes were known. Live layout reuses these wrap boxes as-is.
+    const measure = createMindMapBoxMeasurer({
+      ...ctx.data.value,
+      nodes: result.nodes,
+      connections: result.connections,
+      _node_styles: mergedNodeStyles,
+    })
+    for (const node of result.nodes) {
+      if (node.id !== 'topic' && !isMindMapBranchNode(node)) continue
+      const { width, height } = measure(node)
+      node.data = { ...node.data, estimatedWidth: width, estimatedHeight: height }
+    }
+  }
+
   retainMeasuredDimensions(
     ctx,
     oldNodes,
@@ -730,55 +750,13 @@ function commitMindMapReload(
     result.connections
   )
   ctx.data.value._node_styles = mergedNodeStyles
+  remapMindMapTreePaths(ctx, oldNodes, oldConnections)
 
-  if (syncV2 && (ctx.type.value === 'mindmap' || ctx.type.value === 'mind_map')) {
-    const connections = ctx.data.value.connections ?? []
-    const collapsedPaths = getMindMapCollapsedPaths(ctx.data.value)
-    const collapsedNodeIds = getMindMapCollapsedNodeIds(
-      ctx.data.value.nodes,
-      connections,
-      collapsedPaths
-    )
-    const diagramStyleId =
-      typeof ctx.data.value._mindmap_diagram_style === 'string'
-        ? ctx.data.value._mindmap_diagram_style
-        : undefined
-    const laidOut = recalculateMindMapV2ColumnPositions(
-      ctx.data.value.nodes,
-      ctx.mindMapTopicActualWidth.value,
-      ctx.mindMapNodeWidths.value,
-      ctx.mindMapNodeHeights.value,
-      connections,
-      collapsedNodeIds,
-      diagramStyleId,
-      {
-        imageNodeIds: nodeIdsWithImage(ctx.data.value.nodes, ctx.data.value, connections),
-      }
-    )
-    ctx.data.value.nodes = laidOut.nodes
-    ctx.mindMapTopicBranchGaps.value = laidOut.gaps
-  }
+  if (v2Visuals) layoutMindMapDuringMeasureBatch(ctx)
 
   if (!skipRecalc && (ctx.type.value === 'mindmap' || ctx.type.value === 'mind_map')) {
     ctx.mindMapRecalcTrigger.value += 1
     ctx.scheduleMindMapRecalc()
-  }
-
-  if (v2Visuals) {
-    const collapsedBefore = ctx.data.value._collapsed_paths ?? []
-    const remapped = remapMindMapCollapsedPathsAfterReload(
-      oldNodes,
-      oldConnections,
-      result.nodes,
-      result.connections,
-      collapsedBefore
-    )
-    const pruned = pruneMindMapCollapsedPaths(
-      ctx.data.value.nodes,
-      ctx.data.value.connections ?? [],
-      remapped
-    )
-    setMindMapCollapsedPaths(ctx.data.value as Record<string, unknown>, pruned)
   }
 
   remapAndRematerializeMindMapSummaries(
@@ -789,13 +767,6 @@ function commitMindMapReload(
     ctx.data.value.connections ?? [],
     ctx.mindMapNodeWidths.value,
     ctx.mindMapNodeHeights.value
-  )
-  remapAdornmentsAfterTreeReload(
-    ctx,
-    oldNodes,
-    oldConnections,
-    ctx.data.value.nodes,
-    ctx.data.value.connections ?? []
   )
 
   ctx.selectedNodes.value = remapMindMapNodeIdsAfterReload(
@@ -851,11 +822,11 @@ export function useMindMapOpsSlice(ctx: DiagramContext) {
 
     const spec = nodesAndConnectionsToMindMapSpec(data.value.nodes, data.value.connections)
     const newBranch = newTopLevelMindMapBranchSpec(text, ctxV2Visuals(ctx), childText)
+    const uid = ensureMindMapBranchUid(newBranch)
 
     const allBranches = mindMapBranchesClockwiseOrder(spec.rightBranches, spec.leftBranches)
     allBranches.push(newBranch)
     const { rightBranches, leftBranches } = distributeBranchesClockwise(allBranches)
-    const pathKey = resolvePathKeyForBranchSpec(newBranch, rightBranches, leftBranches)
 
     const result = loadCtxMindMapSpec(ctx, {
       topic: spec.topic,
@@ -863,7 +834,7 @@ export function useMindMapOpsSlice(ctx: DiagramContext) {
       rightBranches,
       preserveLeftRight: true,
     })
-    return commitMindMapReloadWithSelect(ctx, result, pathKey, 'Add branch', options)
+    return commitMindMapReloadWithSelect(ctx, result, uid, 'Add branch', options)
   }
 
   function addMindMapBranchOnSide(
@@ -876,8 +847,7 @@ export function useMindMapOpsSlice(ctx: DiagramContext) {
 
     const spec = nodesAndConnectionsToMindMapSpec(data.value.nodes, data.value.connections)
     const newBranch = insertLabelFields(text)
-    const pathKey =
-      side === 'left' ? `l/${spec.leftBranches.length}` : `r/${spec.rightBranches.length}`
+    const uid = ensureMindMapBranchUid(newBranch)
 
     if (side === 'left') {
       spec.leftBranches.push(newBranch)
@@ -891,7 +861,7 @@ export function useMindMapOpsSlice(ctx: DiagramContext) {
       rightBranches: spec.rightBranches,
       preserveLeftRight: true,
     })
-    return commitMindMapReloadWithSelect(ctx, result, pathKey, 'Add branch', options)
+    return commitMindMapReloadWithSelect(ctx, result, uid, 'Add branch', options)
   }
 
   function addMindMapChild(
@@ -916,9 +886,9 @@ export function useMindMapOpsSlice(ctx: DiagramContext) {
     if (!branch.children) {
       branch.children = []
     }
-    branch.children.push(insertLabelFields(text))
-    const parentPath = mindMapNodePathKey(parentNodeId, connections)
-    const pathKey = parentPath ? `${parentPath}/${branch.children.length - 1}` : null
+    const child = insertLabelFields(text)
+    const uid = ensureMindMapBranchUid(child)
+    branch.children.push(child)
 
     const result = loadCtxMindMapSpec(ctx, {
       topic: spec.topic,
@@ -926,9 +896,10 @@ export function useMindMapOpsSlice(ctx: DiagramContext) {
       rightBranches: spec.rightBranches,
       preserveLeftRight: true,
     })
-    const ok = commitMindMapReloadWithSelect(ctx, result, pathKey, 'Add child', options)
-    if (ok && pathKey) {
-      const newChildId = findNodeIdByPathKey(result.nodes, result.connections, pathKey)
+    expandMindMapPathToNode(parentNodeId)
+    const ok = commitMindMapReloadWithSelect(ctx, result, uid, 'Add child', options)
+    if (ok) {
+      const newChildId = findNodeIdByMindMapUid(result.nodes, uid)
       if (newChildId) {
         // Pan-only: keep new child in the central ~75% of the canvas (no zoom-fit).
         ctx.viewBus.emit('view:ensure_node_visible_requested', {
@@ -1220,7 +1191,7 @@ export function useMindMapOpsSlice(ctx: DiagramContext) {
     leftBranches: ReturnType<typeof nodesAndConnectionsToMindMapSpec>['leftBranches'],
     rightBranches: ReturnType<typeof nodesAndConnectionsToMindMapSpec>['rightBranches'],
     historyLabel: string,
-    selectPathKey: string | null = null
+    selectUid: string | null = null
   ): boolean {
     const result = loadCtxMindMapSpec(ctx, {
       topic,
@@ -1228,7 +1199,7 @@ export function useMindMapOpsSlice(ctx: DiagramContext) {
       rightBranches,
       preserveLeftRight: true,
     })
-    return commitMindMapReloadWithSelect(ctx, result, selectPathKey, historyLabel)
+    return commitMindMapReloadWithSelect(ctx, result, selectUid, historyLabel)
   }
 
   function getMindMapStructureMode(): 'balanced' | 'right' {
@@ -1260,8 +1231,10 @@ export function useMindMapOpsSlice(ctx: DiagramContext) {
   ): boolean {
     if (!data.value?.nodes || !data.value?.connections) return false
 
+    const { nodes: oldNodes, connections: oldConnections } = data.value
     data.value.nodes = inserted.nodes
     data.value.connections = inserted.connections
+    remapMindMapTreePaths(ctx, oldNodes, oldConnections)
     ctx.mindMapNodeWidths.value = {
       ...ctx.mindMapNodeWidths.value,
       [inserted.newNodeId]: inserted.estimatedWidth,
@@ -1278,6 +1251,22 @@ export function useMindMapOpsSlice(ctx: DiagramContext) {
 
     if (isMindMapBranchNumberingEnabled(data.value)) {
       ctx.refreshMindMapNumberingEstimates({ preserveIncomingY: true })
+    }
+
+    if (!inserted.isTopLevel && expandMindMapPathToNode(inserted.newNodeId)) {
+      layoutMindMapDuringMeasureBatch(ctx)
+    }
+
+    if (data.value._mindmap_summaries?.length) {
+      remapAndRematerializeMindMapSummaries(
+        data.value,
+        oldNodes,
+        oldConnections,
+        data.value.nodes,
+        data.value.connections,
+        ctx.mindMapNodeWidths.value,
+        ctx.mindMapNodeHeights.value
+      )
     }
 
     if (inserted.isTopLevel) {
@@ -1299,6 +1288,8 @@ export function useMindMapOpsSlice(ctx: DiagramContext) {
     ctx.scheduleMindMapRecalc()
     if (options?.openInlineEdit !== false) {
       requestMindMapNodeInlineEdit(ctx, inserted.newNodeId)
+    } else {
+      selectMindMapNode(ctx, inserted.newNodeId)
     }
     return true
   }
@@ -1388,6 +1379,11 @@ export function useMindMapOpsSlice(ctx: DiagramContext) {
         diagramStyleId: data.value._mindmap_diagram_style as string | undefined,
         themeId: resolveActiveMindMapThemeId(data.value),
         nodeStyles: data.value._node_styles,
+        numbering: {
+          _mindmap_branch_numbering: data.value._mindmap_branch_numbering,
+          _mindmap_branch_numbering_prefix: data.value._mindmap_branch_numbering_prefix,
+          _mindmap_branch_numbering_nested: data.value._mindmap_branch_numbering_nested,
+        },
         collapsedNodeIds,
       })
       if (!inserted) return false
@@ -1432,7 +1428,7 @@ export function useMindMapOpsSlice(ctx: DiagramContext) {
     if (!found) return false
 
     const insertIndex = position === 'above' ? found.indexInParent : found.indexInParent + 1
-    const parentId = getMindMapParentId(connections, nodeId)
+    const parentId = mindMapTreeParentId(connections, nodeId)
     const isTopLevel = parentId === 'topic'
     const newSibling = isTopLevel
       ? newTopLevelMindMapBranchSpec(label, ctxV2Visuals(ctx), newChildLabel())
@@ -1476,29 +1472,16 @@ export function useMindMapOpsSlice(ctx: DiagramContext) {
       }
     }
 
-    const newNodeId = findNodeIdByMindMapUid(nodes, newSiblingUid)
-    const pathKey =
-      newNodeId != null
-        ? mindMapNodePathKey(newNodeId, result.connections)
-        : computeSiblingPathKey(nodeId, insertIndex, connections, data.value?.nodes)
-
     const committed = commitMindMapReloadWithSelect(
       ctx,
       { ...result, nodes },
-      pathKey,
+      newSiblingUid,
       position === 'above' ? 'Add sibling above' : 'Add sibling',
       {
         skipMindMapRecalc: usedIncrementalL1Layout,
         openInlineEdit: at?.openInlineEdit,
       }
     )
-    if (committed && newSiblingUid) {
-      const liveNodes = data.value?.nodes ?? nodes
-      const liveNewId = findNodeIdByMindMapUid(liveNodes, newSiblingUid)
-      if (liveNewId) {
-        selectMindMapNode(ctx, liveNewId)
-      }
-    }
     // Re-arm after commitMindMapReload cleared preserve; brief hold for first paint.
     if (committed && usedIncrementalL1Layout) {
       armMindMapPreserveIncomingYBriefly(ctx)
@@ -1551,23 +1534,19 @@ export function useMindMapOpsSlice(ctx: DiagramContext) {
 
     const connections = data.value.connections
     const spec = nodesAndConnectionsToMindMapSpec(data.value.nodes, connections)
-    let selectPathKey: string
+    const additions = labels.map((text) => ({ text }))
+    const selectUid = ensureMindMapBranchUid(additions[additions.length - 1])
 
     if (anchorNodeId === 'topic' && !options?.topicSide) {
       const allBranches = mindMapBranchesClockwiseOrder(spec.rightBranches, spec.leftBranches)
-      allBranches.push(...labels.map((text) => ({ text })))
+      allBranches.push(...additions)
       const distributed = distributeBranchesClockwise(allBranches)
       spec.leftBranches = distributed.leftBranches
       spec.rightBranches = distributed.rightBranches
-      const last = allBranches[allBranches.length - 1]
-      selectPathKey =
-        resolvePathKeyForBranchSpec(last, spec.rightBranches, spec.leftBranches) ?? 'r/0'
     } else if (anchorNodeId === 'topic') {
       const side = options?.topicSide ?? 'right'
       const branches = side === 'left' ? spec.leftBranches : spec.rightBranches
-      const startIndex = branches.length
-      branches.push(...labels.map((text) => ({ text })))
-      selectPathKey = `${side === 'left' ? 'l' : 'r'}/${startIndex + labels.length - 1}`
+      branches.push(...additions)
     } else {
       const found = findBranchByNodeId(
         spec.rightBranches,
@@ -1578,15 +1557,7 @@ export function useMindMapOpsSlice(ctx: DiagramContext) {
       if (!found) return 0
 
       const insertIndex = found.indexInParent + 1
-      found.parentArray.splice(insertIndex, 0, ...labels.map((text) => ({ text })))
-      const pathKey = computeSiblingPathKey(
-        anchorNodeId,
-        insertIndex + labels.length - 1,
-        connections,
-        data.value?.nodes
-      )
-      if (!pathKey) return 0
-      selectPathKey = pathKey
+      found.parentArray.splice(insertIndex, 0, ...additions)
     }
 
     const historyLabel = String(
@@ -1597,7 +1568,7 @@ export function useMindMapOpsSlice(ctx: DiagramContext) {
       spec.leftBranches,
       spec.rightBranches,
       historyLabel,
-      selectPathKey
+      selectUid
     )
     return ok ? labels.length : 0
   }
@@ -1615,18 +1586,17 @@ export function useMindMapOpsSlice(ctx: DiagramContext) {
     const found = findBranchByNodeId(spec.rightBranches, spec.leftBranches, nodeId, connections)
     if (!found) return false
 
-    const pathKey = mindMapNodePathKey(nodeId, connections)
-    if (!pathKey) return false
-
     const { branch, parentArray, indexInParent } = found
-    parentArray.splice(indexInParent, 1, { ...insertLabelFields(label), children: [branch] })
+    const parent = { ...insertLabelFields(label), children: [branch] }
+    const uid = ensureMindMapBranchUid(parent)
+    parentArray.splice(indexInParent, 1, parent)
 
     return applyMindMapSpecReload(
       spec.topic,
       spec.leftBranches,
       spec.rightBranches,
       'Insert parent branch',
-      pathKey
+      uid
     )
   }
 
@@ -1677,29 +1647,13 @@ export function useMindMapOpsSlice(ctx: DiagramContext) {
     if (!data.value?.nodes || !data.value?.connections) return false
     if (!nodeId || nodeId === 'topic') return false
 
-    const connections = data.value.connections
-    let paths = [...(data.value._collapsed_paths ?? [])]
-    let changed = false
-
-    const idsToExpand = new Set<string>([nodeId])
-    let current: string | undefined = nodeId
-    while (current && current !== 'topic') {
-      const parent = mindMapTreeParentId(connections, current)
-      if (parent && mindMapNodeHasChildren(parent, connections)) {
-        idsToExpand.add(parent)
-      }
-      current = parent ?? undefined
-    }
-
-    for (const id of idsToExpand) {
-      const pathKey = mindMapNodePathKey(id, connections)
-      if (!pathKey || !paths.includes(pathKey)) continue
-      paths = paths.filter((p) => p !== pathKey)
-      changed = true
-    }
-
-    if (!changed) return false
-    setMindMapCollapsedPaths(data.value as Record<string, unknown>, paths)
+    const paths = getMindMapCollapsedPaths(data.value)
+    if (!paths.length) return false
+    const target = mindMapNodePathKey(nodeId, data.value.connections)
+    if (!target) return false
+    const next = paths.filter((path) => path !== target && !target.startsWith(`${path}/`))
+    if (next.length === paths.length) return false
+    setMindMapCollapsedPaths(data.value, next)
     // Topology change: leave sticky L1-Enter preserve so Y can full-restack.
     ctx.mindMapPreserveIncomingY.value = false
     ctx.mindMapPreserveIncomingYNodeId.value = null

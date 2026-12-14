@@ -430,41 +430,6 @@ function finishMeasuredBox(
   return stackedTextBlock(box.width, box.height, glossWidth + paddingX * 2, fontSize, gloss)
 }
 
-function measureTextWithSVG(
-  text: string,
-  fontSize: number,
-  isTopic: boolean,
-  fontFamily?: string
-): { width: number; height: number } {
-  if (typeof document === 'undefined') {
-    const w = estimateTextWidthFallbackPx(text, fontSize, { isTopic })
-    const approxCharHeight = fontSize * 1.4
-    return {
-      width: w,
-      height: approxCharHeight,
-    }
-  }
-
-  const el = getMeasureEl(fontFamily)
-  el.style.width = 'max-content'
-  el.style.whiteSpace = 'nowrap'
-  el.style.fontSize = `${fontSize}px`
-  el.style.fontWeight = isTopic ? 'bold' : 'normal'
-  el.style.padding = '0'
-  el.style.lineHeight = '1.4'
-  el.style.boxSizing = 'content-box'
-  el.textContent = text.trim()
-
-  const width = el.offsetWidth || 0
-  const height = el.offsetHeight || fontSize * 1.4
-  el.style.boxSizing = 'border-box'
-
-  return {
-    width,
-    height,
-  }
-}
-
 /**
  * Calculate bubble map node radius based on text length
  * Uses DOM measurement and diagonal calculation
@@ -486,7 +451,12 @@ export function calculateBubbleMapRadius(
   }
 
   const measureBold = measureBoldOverride !== undefined ? measureBoldOverride : isTopic
-  const { width, height } = measureTextWithSVG(text.trim(), fontSize, measureBold, fontFamily)
+  const { width, height } = measureTextDimensions(text.trim(), fontSize, {
+    paddingX: 0,
+    paddingY: 0,
+    fontWeight: measureBold ? 'bold' : 'normal',
+    fontFamily,
+  })
 
   const measuredWidth =
     width || estimateTextWidthFallbackPx(text, fontSize, { isTopic: measureBold })
@@ -499,16 +469,15 @@ export function calculateBubbleMapRadius(
 }
 
 const DOUBLE_BUBBLE_MIN_TOPIC_RADIUS = 32
-const DOUBLE_BUBBLE_MIN_SIM_RADIUS = 24
-const DOUBLE_BUBBLE_MIN_DIFF_RADIUS = 24
+const DOUBLE_BUBBLE_MIN_ITEM_RADIUS = 24
 const DOUBLE_BUBBLE_TOPIC_PADDING = 12
-const DOUBLE_BUBBLE_SIM_PADDING = 5
-const DOUBLE_BUBBLE_DIFF_PADDING = 5
+const DOUBLE_BUBBLE_ITEM_PADDING = 5
 
 export function growRadiusForSecondary(
   radius: number,
   secondary: string | undefined,
-  fontSize: number
+  fontSize: number,
+  fontFamily?: string
 ): number {
   const gloss = (secondary ?? '').trim()
   if (!gloss) return radius
@@ -516,7 +485,7 @@ export function growRadiusForSecondary(
   const secW =
     typeof document === 'undefined'
       ? estimateTextWidthFallbackPx(gloss, secFs)
-      : measureTextWidth(gloss, secFs)
+      : measureTextWidth(gloss, secFs, { fontFamily })
   const diameter = radius * 2
   const block = stackedTextBlock(diameter, diameter, secW + 24, fontSize, gloss)
   return Math.max(radius, block.width / 2, block.height / 2)
@@ -529,59 +498,25 @@ export function doubleBubbleRequiredRadius(
     savedRadius?: number
     fontSize?: number
     fontWeight?: string
+    fontFamily?: string
     secondary?: string
   }
 ): number {
-  const { isTopic, savedRadius, fontSize: fontSizeOpt, fontWeight } = options
+  const { isTopic, savedRadius, fontFamily, fontWeight } = options
+  const minR = isTopic ? DOUBLE_BUBBLE_MIN_TOPIC_RADIUS : DOUBLE_BUBBLE_MIN_ITEM_RADIUS
   const trimmed = (text || '').trim()
   if (!trimmed) {
-    if (savedRadius != null && savedRadius > 0) return savedRadius
-    return isTopic ? DOUBLE_BUBBLE_MIN_TOPIC_RADIUS : DOUBLE_BUBBLE_MIN_SIM_RADIUS
+    if (savedRadius != null && Number.isFinite(savedRadius) && savedRadius > 0) return savedRadius
+    return minR
   }
-  const fontSize = fontSizeOpt ?? (isTopic ? TOPIC_FONT_SIZE : CONTEXT_FONT_SIZE)
-  const padding = isTopic ? DOUBLE_BUBBLE_TOPIC_PADDING : DOUBLE_BUBBLE_SIM_PADDING
-  const minR = isTopic ? DOUBLE_BUBBLE_MIN_TOPIC_RADIUS : DOUBLE_BUBBLE_MIN_SIM_RADIUS
-  let measureBold = isTopic
-  if (fontWeight === 'bold') {
-    measureBold = true
-  } else if (fontWeight === 'normal') {
-    measureBold = false
-  }
+  const fontSize = options.fontSize ?? (isTopic ? TOPIC_FONT_SIZE : CONTEXT_FONT_SIZE)
+  const padding = isTopic ? DOUBLE_BUBBLE_TOPIC_PADDING : DOUBLE_BUBBLE_ITEM_PADDING
+  const measureBold = fontWeight === 'bold' || (isTopic && fontWeight !== 'normal')
   return growRadiusForSecondary(
-    calculateBubbleMapRadius(trimmed, fontSize, padding, minR, isTopic, measureBold),
+    calculateBubbleMapRadius(trimmed, fontSize, padding, minR, isTopic, measureBold, fontFamily),
     options.secondary,
-    fontSize
-  )
-}
-
-export function doubleBubbleDiffRequiredRadius(
-  text: string,
-  savedRadius?: number,
-  measure?: { fontSize?: number; fontWeight?: string; secondary?: string }
-): number {
-  const trimmed = (text || '').trim()
-  if (!trimmed) {
-    if (savedRadius != null && savedRadius > 0) return savedRadius
-    return DOUBLE_BUBBLE_MIN_DIFF_RADIUS
-  }
-  const fontSize = measure?.fontSize ?? CONTEXT_FONT_SIZE
-  let measureBold = false
-  if (measure?.fontWeight === 'bold') {
-    measureBold = true
-  } else if (measure?.fontWeight === 'normal') {
-    measureBold = false
-  }
-  return growRadiusForSecondary(
-    calculateBubbleMapRadius(
-      trimmed,
-      fontSize,
-      DOUBLE_BUBBLE_DIFF_PADDING,
-      DOUBLE_BUBBLE_MIN_DIFF_RADIUS,
-      false,
-      measureBold
-    ),
-    measure?.secondary,
-    fontSize
+    fontSize,
+    fontFamily
   )
 }
 
@@ -598,8 +533,7 @@ export function computeTopicRadiusForCircleMap(
 ): number {
   const t = (text || '').trim() || ' '
   const fs = measure?.fontSize ?? TOPIC_FONT_SIZE
-  const measureBold =
-    measure?.fontWeight === 'normal' ? false : measure?.fontWeight === 'bold' ? true : true
+  const measureBold = measure?.fontWeight !== 'normal'
   const fontFamily = measure?.fontFamily
   const block = measureThinkingMapLabelBlockPx(t, fs, CIRCLE_MAP_TOPIC_MAX_TEXT_WIDTH, {
     fontWeight: measureBold ? 'bold' : 'normal',
@@ -613,6 +547,7 @@ export function computeTopicRadiusForCircleMap(
   return growRadiusForSecondary(
     Math.max(MIN_TOPIC_RADIUS_CIRCLE_MAP, radius),
     measure?.secondary,
-    fs
+    fs,
+    fontFamily
   )
 }

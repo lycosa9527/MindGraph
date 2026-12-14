@@ -1,12 +1,17 @@
 import type { Connection, DiagramData, DiagramNode } from '@/types'
 import {
+  buildMindMapTreeParentMap,
   isMindMapAssociationConnection,
   isMindMapBranchNode,
   isPositionalMindMapBranchId,
   mindMapNodeSide,
   mindMapSideToChar,
 } from '@/utils/mindMapLocation'
-import { findNodeIdByMindMapUid, readMindMapNodeUid } from '@/utils/mindMapNodeUid'
+import {
+  collectMindMapNodeUids,
+  findNodeIdByMindMapUid,
+  readMindMapNodeUid,
+} from '@/utils/mindMapNodeUid'
 
 import { findNodeIdByPathKey, mindMapNodePathKey } from './mindMapStylePreservation'
 
@@ -16,11 +21,7 @@ function getMindMapTextSegments(
   connections: Connection[]
 ): string[] | null {
   const nodeMap = new Map(nodes.map((n) => [n.id, n]))
-  const parentOf = new Map<string, string>()
-  connections.forEach((c) => {
-    if (isMindMapAssociationConnection(c)) return
-    parentOf.set(c.target, c.source)
-  })
+  const parentOf = buildMindMapTreeParentMap(connections)
 
   const segments: string[] = []
   let current: string | undefined = nodeId
@@ -147,6 +148,14 @@ export function remapMindMapNodeIdAfterReload(
   if (stableUid) {
     const byUid = findNodeIdByMindMapUid(newNodes, stableUid)
     if (byUid) return byUid
+    // A structural edit preserves surviving UIDs. A missing one was deleted,
+    // not renamed to the next branch with the same label. Only independently
+    // hydrated trees (all fresh UIDs) need the legacy text fallback below.
+    const oldUids = collectMindMapNodeUids(oldNodes)
+    for (const node of newNodes) {
+      const uid = readMindMapNodeUid(node)
+      if (oldUids.has(node.id) || (uid && oldUids.has(uid))) return null
+    }
   }
   // After invert, node.id is identity. Leftover positional ids can still
   // recycle during a rebuild, so uid is checked first and a recycled
@@ -282,7 +291,7 @@ export function remapMindMapCollapsedPathsAfterReload(
       newNodes,
       newConnections
     )
-    if (!newId || !mindMapNodeHasChildren(newId, newConnections)) continue
+    if (!newId || newId === 'topic' || !mindMapNodeHasChildren(newId, newConnections)) continue
 
     const newPath = mindMapNodePathKey(newId, newConnections)
     if (newPath) kept.add(newPath)

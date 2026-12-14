@@ -25,7 +25,7 @@ from models.domain.thinking_coin import ThinkingCoinCoupon, ThinkingCoinLedger
 from routers.auth.dependencies import get_async_db_with_request_rls, require_settings_thinking_coins
 from services.auth.thinking_coin.alipay_topup import (
     LEDGER_REF_TYPE,
-    coins_for_amount_minor,
+    coins_promised_on_order,
     is_thinking_coin_topup_listing,
 )
 from services.auth.thinking_coin.coupon_redeem import (
@@ -118,25 +118,6 @@ def _beijing_day_start(day: date) -> datetime:
     """Naive UTC instant for Beijing midnight, matching stored order timestamps."""
     local = datetime(day.year, day.month, day.day, tzinfo=_BEIJING)
     return local.astimezone(timezone.utc).replace(tzinfo=None)
-
-
-def _order_coins(order: MarketOrder) -> int | None:
-    """Coins frozen on the order, else the listing quote, else the legacy rate."""
-    granted = order.granted_coins
-    if isinstance(granted, int) and not isinstance(granted, bool) and granted > 0:
-        return granted
-    listing = order.listing
-    extra = listing.extra_json if listing is not None else None
-    if isinstance(extra, dict):
-        coins = extra.get("coins")
-        if isinstance(coins, int) and not isinstance(coins, bool) and coins > 0:
-            return coins
-    if is_thinking_coin_topup_listing(listing):
-        try:
-            return coins_for_amount_minor(int(order.amount_minor))
-        except ValueError:
-            return None
-    return None
 
 
 def _order_type(order: MarketOrder) -> str:
@@ -351,7 +332,8 @@ async def list_orders(
                 "listing_title": listing.title if listing is not None else None,
                 "listing_slug": listing.slug if listing is not None else None,
                 "order_type": _order_type(order),
-                "coins": _order_coins(order),
+                "coins": coins_promised_on_order(order) if is_thinking_coin_topup_listing(listing) else None,
+                "review_reason": order.review_reason,
                 "credited": str(order.id) in credited_ids,
                 "amount_minor": int(order.amount_minor),
                 "currency": order.currency,

@@ -24,8 +24,9 @@ async def test_revoke_handoff_code_deletes_waiting_owner_code() -> None:
             return_value=payload,
         ),
         patch(
-            "services.knowledge.chat_handoff_service.AsyncRedisOps.delete",
+            "services.knowledge.chat_handoff_service.AsyncRedisOps.compare_and_delete",
             new_callable=AsyncMock,
+            return_value=True,
         ) as delete,
         patch(
             "services.knowledge.chat_handoff_service.AsyncRedisOps.set_remove",
@@ -35,7 +36,7 @@ async def test_revoke_handoff_code_deletes_waiting_owner_code() -> None:
         revoked = await revoke_handoff_code("123456", 7)
 
     assert revoked is True
-    delete.assert_awaited_once()
+    delete.assert_awaited_once_with("chat_handoff:123456", payload)
     set_remove.assert_awaited()
 
 
@@ -50,7 +51,7 @@ async def test_revoke_handoff_code_skips_non_waiting() -> None:
             return_value=payload,
         ),
         patch(
-            "services.knowledge.chat_handoff_service.AsyncRedisOps.delete",
+            "services.knowledge.chat_handoff_service.AsyncRedisOps.compare_and_delete",
             new_callable=AsyncMock,
         ) as delete,
     ):
@@ -58,6 +59,18 @@ async def test_revoke_handoff_code_skips_non_waiting() -> None:
 
     assert revoked is False
     delete.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_claim_wins_race_with_revoke() -> None:
+    """A stale waiting read cannot delete an ingest or change set membership."""
+    payload = json.dumps({"user_id": 7, "package_id": 3, "status": "waiting"})
+    with patch("services.knowledge.chat_handoff_service.AsyncRedisOps", new_callable=AsyncMock) as ops:
+        ops.get.return_value = payload
+        ops.compare_and_delete.return_value = False
+        assert not await revoke_handoff_code("123456", 7)
+    ops.compare_and_delete.assert_awaited_once_with("chat_handoff:123456", payload)
+    ops.set_remove.assert_not_awaited()
 
 
 @pytest.mark.asyncio
@@ -85,8 +98,9 @@ async def test_revoke_waiting_handoffs_for_package() -> None:
             side_effect=_get,
         ),
         patch(
-            "services.knowledge.chat_handoff_service.AsyncRedisOps.delete",
+            "services.knowledge.chat_handoff_service.AsyncRedisOps.compare_and_delete",
             new_callable=AsyncMock,
+            return_value=True,
         ) as delete,
         patch(
             "services.knowledge.chat_handoff_service.AsyncRedisOps.set_remove",

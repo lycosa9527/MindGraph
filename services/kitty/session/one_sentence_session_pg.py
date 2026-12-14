@@ -21,12 +21,10 @@ from models.domain.diagrams import Diagram
 from models.domain.kitty_one_sentence import KittyOneSentenceSession, KittyOneSentenceTurn
 from repositories.kitty_one_sentence_session_repo import KittyOneSentenceSessionRepository
 from services.kitty.infra.scope.kitty_scope_access import scope_looks_like_library_uuid
-from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from services.utils.error_types import DATABASE_ERRORS
 from utils.db.session_open import system_rls_session
 
 logger = logging.getLogger(__name__)
-
-_ENSURE_SESSION_ERRORS = (*BACKGROUND_INFRA_ERRORS, IntegrityError)
 
 
 def serialize_session_row(row: KittyOneSentenceSession) -> Dict[str, Any]:
@@ -180,7 +178,7 @@ async def ensure_one_sentence_session(
                     scope[:16],
                 )
                 return None
-    except _ENSURE_SESSION_ERRORS as exc:
+    except DATABASE_ERRORS as exc:
         logger.warning(
             "[OneSentenceSession] ensure failed user=%s scope=%s: %s",
             user_id,
@@ -203,7 +201,7 @@ async def get_one_sentence_session(
             if row is None:
                 return None
             return serialize_session_row(row)
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except DATABASE_ERRORS as exc:
         logger.warning("[OneSentenceSession] get failed id=%s: %s", session_id[:16], exc)
         return None
 
@@ -220,7 +218,7 @@ async def list_one_sentence_sessions(
             repo = KittyOneSentenceSessionRepository(session)
             rows = await repo.list_for_user(user_id=user_id, limit=limit, before_id=before_id)
             return [serialize_session_row(row) for row in rows]
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except DATABASE_ERRORS as exc:
         logger.warning("[OneSentenceSession] list failed user=%s: %s", user_id, exc)
         return []
 
@@ -247,7 +245,7 @@ async def record_session_turn_metadata(
                 voice_session_id=voice_session_id,
             )
             await session.commit()
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except DATABASE_ERRORS as exc:
         logger.debug("[OneSentenceSession] touch failed id=%s: %s", session_id[:16], exc)
 
 
@@ -327,7 +325,7 @@ async def migrate_one_sentence_scope_pg(
 
             await session.commit()
             return True
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except DATABASE_ERRORS as exc:
         logger.warning(
             "[OneSentenceSession] migrate failed user=%s %s->%s: %s",
             user_id,
@@ -366,7 +364,7 @@ async def soft_close_one_sentence_session(
                 row.id[:12],
             )
             return True
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except DATABASE_ERRORS as exc:
         logger.debug(
             "[OneSentenceSession] soft-close failed user=%s scope=%s: %s",
             user_id,

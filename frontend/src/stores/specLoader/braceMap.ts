@@ -559,7 +559,10 @@ export function recalculateBraceMapLayout(
   if (treeNodes.length === 0) return nodes
 
   const targetIds = new Set(connections.map((c) => c.target))
-  const rootNode = treeNodes.find((n) => !targetIds.has(n.id)) || treeNodes[0]
+  const rootNode =
+    treeNodes.find((n) => n.id === BRACE_WHOLE_NODE_ID) ??
+    treeNodes.find((n) => !targetIds.has(n.id)) ??
+    treeNodes[0]
   const rootId = rootNode.id
 
   const childrenMap = braceChildrenMap(connections)
@@ -568,19 +571,23 @@ export function recalculateBraceMapLayout(
     if (n.id) diagramById.set(n.id, n)
   }
 
-  function buildTree(nodeId: string): BraceNode {
-    const node = diagramById.get(nodeId)
-    const childIds = childrenMap.get(nodeId) ?? []
-    const parts = childIds.map((id) => buildTree(id))
+  const visited = new Set<string>()
+  function buildTree(node: DiagramNode): BraceNode {
+    visited.add(node.id)
+    const parts: BraceNode[] = []
+    for (const id of childrenMap.get(node.id) ?? []) {
+      const child = diagramById.get(id)
+      if (child && !visited.has(id)) parts.push(buildTree(child))
+    }
     return {
-      id: nodeId,
-      text: node ? learningSheetLayoutText(node) : '',
-      textSecondary: node ? learningSheetLayoutSecondary(node) : undefined,
+      id: node.id,
+      text: learningSheetLayoutText(node),
+      textSecondary: learningSheetLayoutSecondary(node),
       parts: parts.length > 0 ? parts : undefined,
     }
   }
 
-  const wholeNode = buildTree(rootId)
+  const wholeNode = buildTree(rootNode)
   const flatNodes: FlatNode[] = []
   const edges: { source: string; target: string }[] = []
   // Reserved ids only. Do not pre-claim live UUIDs: takeBraceMapStableId
@@ -598,7 +605,10 @@ export function recalculateBraceMapLayout(
   refreshBraceFlatNodesFromDiagram(flatNodes, diagramById, adornments)
 
   const labelWidth = labelNode
-    ? resolveBraceMapDimensionLabelWidth(labelNode.text || '', nodeDimensions[labelNode.id]?.width)
+    ? resolveBraceMapDimensionLabelWidth(
+        learningSheetLayoutText(labelNode),
+        nodeDimensions[labelNode.id]?.width
+      )
     : 0
   const layout = computeColumnLayout(flatNodes, edges, nodeDimensions, labelWidth)
   const groupIndexMap = computeGroupIndices(flatNodes, edges)

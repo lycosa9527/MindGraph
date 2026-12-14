@@ -57,7 +57,6 @@ export function insertMindMapSummaryFromSelection(
   )
   if (!range.ok) return false
 
-  ctx.pushHistory(String(i18n.global.t('canvas.ribbon.summary')))
   const summaries = readMindMapSummaries(data)
   const next: MindMapSummarySpec = {
     id: safeRandomUUID(),
@@ -67,6 +66,7 @@ export function insertMindMapSummaryFromSelection(
   writeMindMapSummaries(data, [...summaries, next])
   rematerialize(ctx)
   ctx.selectedNodes.value = [mindMapSummaryRootNodeId(next.id)]
+  ctx.pushHistory(String(i18n.global.t('canvas.ribbon.summary')))
   ctx.scheduleMindMapRecalc()
   return true
 }
@@ -89,12 +89,12 @@ export function deleteMindMapSummariesByNodeIds(
   const next = summaries.filter((item) => !dropIds.has(item.id))
   if (next.length === summaries.length) return 0
 
-  if (!options?.skipHistory) {
-    ctx.pushHistory(String(i18n.global.t('canvas.ribbon.summaryDelete')))
-  }
   writeMindMapSummaries(data, next)
   rematerialize(ctx)
   ctx.selectedNodes.value = ctx.selectedNodes.value.filter((id) => !isMindMapSummaryNodeId(id))
+  if (!options?.skipHistory) {
+    ctx.pushHistory(String(i18n.global.t('canvas.ribbon.summaryDelete')))
+  }
   ctx.scheduleMindMapRecalc()
   return summaries.length - next.length
 }
@@ -114,7 +114,6 @@ export function addMindMapSummaryChild(
   const index = summaries.findIndex((item) => item.id === parsed.summaryId)
   if (index < 0) return false
 
-  ctx.pushHistory(String(i18n.global.t('diagram.newChild')))
   const target = summaries[index]
   const child = insertLabelFields(diagramInsertLabel(data.languages, 'diagram.newChild'))
   let children = target.children
@@ -127,6 +126,7 @@ export function addMindMapSummaryChild(
   next[index] = { ...target, children }
   writeMindMapSummaries(data, next)
   rematerialize(ctx)
+  ctx.pushHistory(String(i18n.global.t('diagram.newChild')))
   ctx.scheduleMindMapRecalc()
   return true
 }
@@ -198,11 +198,11 @@ export function updateMindMapSummaryCoveredPaths(
   const target = summaries[index]
   if (sameMindMapSummaryPaths(target.coveredPaths, paths)) return false
 
-  ctx.pushHistory(String(i18n.global.t('canvas.ribbon.summary')))
   const next = [...summaries]
   next[index] = { ...target, coveredPaths: paths }
   writeMindMapSummaries(data, next)
   rematerialize(ctx)
+  ctx.pushHistory(String(i18n.global.t('canvas.ribbon.summary')))
   ctx.scheduleMindMapRecalc()
   return true
 }
@@ -230,7 +230,6 @@ export function updateMindMapSummaryChrome(
     return false
   }
 
-  ctx.pushHistory(String(i18n.global.t('canvas.floatingToolbar.summaryStyle')))
   const next = [...summaries]
   next[index] = nextItem
   writeMindMapSummaries(data, next)
@@ -238,6 +237,7 @@ export function updateMindMapSummaryChrome(
     rematerialize(ctx)
     ctx.scheduleMindMapRecalc()
   }
+  ctx.pushHistory(String(i18n.global.t('canvas.floatingToolbar.summaryStyle')))
   return true
 }
 

@@ -2,78 +2,46 @@
 /**
  * Personal pricing cards driven by the published thinking-coin catalog.
  */
-import { onMounted, onScopeDispose, ref } from 'vue'
+import { computed, onMounted, onScopeDispose, ref } from 'vue'
 
 import { Sparkles } from '@lucide/vue'
 
 import ThinkingCoinsPersonalPurchasePanel from '@/components/auth/ThinkingCoinsPersonalPurchasePanel.vue'
 import {
   type PublishedCoinPlan,
-  THINKING_COIN_PACK_COINS,
-  THINKING_COIN_PACK_YUAN,
+  canPurchasePlan,
   fetchThinkingCoinPlans,
   formatThinkingCoinYuan,
 } from '@/composables/auth/thinkingCoinTopup'
 import { eventBus } from '@/composables/core/useEventBus'
 
-const emit = defineEmits<{
-  credited: []
-}>()
+defineProps<{ compact?: boolean }>()
 
-function fallbackPlans(): PublishedCoinPlan[] {
-  return [
-    {
-      key: 'trial',
-      name: '个人体验版',
-      note: '注册时发放一次',
-      price_yuan: 0,
-      coins: 200,
-      listed: true,
-      purchasable: false,
-    },
-    {
-      key: 'pack',
-      name: '思维币加油包',
-      note: '个人版 · 购买即到账',
-      price_yuan: Number(THINKING_COIN_PACK_YUAN),
-      coins: THINKING_COIN_PACK_COINS,
-      listed: true,
-      purchasable: true,
-    },
-    {
-      key: 'pro',
-      name: '个人专业版',
-      note: '每月 800 思维币',
-      price_yuan: 49,
-      coins: 800,
-      listed: false,
-      purchasable: false,
-    },
-    {
-      key: 'annual',
-      name: '个人专业版·年卡',
-      note: '每月 900 思维币',
-      price_yuan: 398,
-      coins: 900,
-      listed: false,
-      purchasable: false,
-    },
-  ]
-}
-
-const plans = ref<PublishedCoinPlan[]>(fallbackPlans())
-const settleKey = ref(plans.value.find((plan) => plan.purchasable)?.key ?? '')
+const plans = ref<PublishedCoinPlan[]>([])
+const loading = ref(true)
+const compactPlan = computed(
+  () =>
+    plans.value.find((plan) => plan.key === 'pack' && canPurchasePlan(plan)) ??
+    plans.value.find(canPurchasePlan)
+)
+let request: AbortController | undefined
 
 async function reloadPlans(): Promise<void> {
+  request?.abort()
+  request = new AbortController()
+  const { signal } = request
+  loading.value = true
   try {
-    const rows = await fetchThinkingCoinPlans()
-    if (!rows.length) return
-    plans.value = rows
-    settleKey.value = rows.find((plan) => plan.purchasable)?.key ?? ''
+    const rows = await fetchThinkingCoinPlans(signal)
+    if (!signal.aborted) plans.value = rows
   } catch {
-    /* keep current cards */
+    if (!signal.aborted) plans.value = []
+  } finally {
+    if (!signal.aborted) loading.value = false
   }
 }
+
+onScopeDispose(() => request?.abort())
 
 onMounted(() => {
   void reloadPlans()
@@ -99,27 +67,46 @@ if (typeof document !== 'undefined') {
 </script>
 
 <template>
-  <div class="tc-plan-grid">
+  <div
+    v-if="!plans.length || (compact && !compactPlan)"
+    class="text-center text-sm text-stone-500"
+  >
+    <I18nText :k="loading ? 'common.loading' : 'thinkingCoins.personal.planUnavailable'" />
+    <button
+      v-if="!loading"
+      type="button"
+      class="ml-2 underline"
+      @click="reloadPlans"
+    >
+      <I18nText k="common.refresh" />
+    </button>
+  </div>
+  <ThinkingCoinsPersonalPurchasePanel
+    v-else-if="compact && compactPlan"
+    :key="compactPlan.key"
+    :plan="compactPlan"
+    :refreshing="loading"
+    @refresh="reloadPlans"
+  />
+  <div
+    v-else
+    class="tc-plan-grid"
+  >
     <template
       v-for="plan in plans"
       :key="plan.key"
     >
       <ThinkingCoinsPersonalPurchasePanel
-        v-if="plan.purchasable"
+        v-if="canPurchasePlan(plan)"
         variant="card"
-        :plan-key="plan.key"
-        :price-yuan="plan.price_yuan"
-        :coins="plan.coins"
-        :title="plan.name"
-        :note="plan.note"
-        :settle-return="plan.key === settleKey"
-        @credited="emit('credited')"
+        :plan="plan"
+        :refreshing="loading"
+        @refresh="reloadPlans"
       />
 
       <article
         v-else
         class="tc-plan-card"
-        :class="{ 'is-violet': plan.key === 'annual' }"
       >
         <div class="tc-plan-title">
           <Sparkles
@@ -184,10 +171,6 @@ if (typeof document !== 'undefined') {
 
 .tc-plan-grid :deep(.tc-plan-card:has(.tc-plan-cap.is-warm)) {
   background: linear-gradient(90deg, #f7e4be 0%, #fbd3a6 46%, #fbb194 100%);
-}
-
-.tc-plan-grid :deep(.tc-plan-card:has(.tc-plan-cap.is-violet)) {
-  background: linear-gradient(90deg, #e4d0ff 0%, #d0cfff 52%, #b0abfe 100%);
 }
 
 .tc-plan-grid :deep(.has-cap)::before {
@@ -274,17 +257,6 @@ if (typeof document !== 'undefined') {
   font-variant-numeric: tabular-nums;
 }
 
-.tc-plan-grid :deep(.tc-plan-unit),
-.tc-plan-grid :deep(.tc-plan-compare) {
-  font-size: 0.875rem;
-  color: #b0b4ba;
-}
-
-.tc-plan-grid :deep(.tc-plan-compare) {
-  margin-left: 0.2rem;
-  text-decoration: line-through;
-}
-
 .tc-plan-grid :deep(.tc-plan-quota) {
   align-self: end;
   margin: 0.5rem 1.15rem 0;
@@ -318,18 +290,6 @@ if (typeof document !== 'undefined') {
   border: 1px solid #e7e5e4;
   background: #fff;
   color: #44403c;
-}
-
-.tc-plan-cta.is-warm {
-  border: 0;
-  background: #f7987a;
-  color: #fff;
-}
-
-.tc-plan-cta.is-violet {
-  border: 0;
-  background: #6e66f9;
-  color: #fff;
 }
 
 .tc-plan-cta.is-soon,

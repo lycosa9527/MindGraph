@@ -42,7 +42,7 @@ from services.auth.password_security import (
     revoke_refresh_tokens_and_sessions,
 )
 from services.auth.phone_uniqueness import other_user_id_with_email, other_user_id_with_phone
-from services.auth.user_fk_cleanup import delete_user_fk_dependent_rows
+from services.auth.user_fk_cleanup import delete_user_fk_dependent_rows, evict_deleted_user
 from services.redis.cache.redis_org_cache import org_cache
 from services.redis.cache.redis_user_cache import user_cache
 from services.utils.error_types import DATABASE_ERRORS, REDIS_ERRORS
@@ -332,7 +332,6 @@ async def update_user_admin(
 
     try:
         await db.commit()
-        await db.refresh(user)
     except IntegrityError as err:
         await db.rollback()
         if phone_will_change and last_requested_new_phone:
@@ -355,7 +354,7 @@ async def update_user_admin(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Failed to update user",
         ) from err
-    except REDIS_ERRORS as e:
+    except DATABASE_ERRORS as e:
         await db.rollback()
         logger.error("[Auth] Failed to update user ID %s in database: %s", user_id, e)
         raise HTTPException(
@@ -440,7 +439,7 @@ async def delete_user_admin(
         await delete_user_fk_dependent_rows(db, user_id)
         await db.delete(user)
         await db.commit()
-    except REDIS_ERRORS as e:
+    except DATABASE_ERRORS as e:
         await db.rollback()
         logger.error("[Auth] Failed to delete user ID %s in database: %s", user_id, e)
         raise HTTPException(
@@ -448,11 +447,7 @@ async def delete_user_admin(
             detail="Failed to delete user",
         ) from e
 
-    try:
-        await user_cache.invalidate(user_id, user_phone, getattr(user, "email", None))
-        logger.info("[Auth] Invalidated cache for deleted user ID %s", user_id)
-    except REDIS_ERRORS as e:
-        logger.warning("[Auth] Failed to invalidate cache for deleted user ID %s: %s", user_id, e)
+    await evict_deleted_user(user_id, user_phone, user.email)
 
     logger.warning("Admin %s deleted user: %s", current_user.phone, user_phone)
     return {"message": Messages.success("user_deleted", lang, user_phone)}
@@ -476,8 +471,7 @@ async def unlock_user_admin(
 
     try:
         await db.commit()
-        await db.refresh(user)
-    except REDIS_ERRORS as e:
+    except DATABASE_ERRORS as e:
         await db.rollback()
         logger.error("[Auth] Failed to unlock user ID %s in database: %s", user_id, e)
         raise HTTPException(
@@ -541,7 +535,6 @@ async def reset_user_password_admin(
 
     try:
         await db.commit()
-        await db.refresh(user)
     except DATABASE_ERRORS as e:
         await db.rollback()
         logger.error("[Auth] Failed to reset password in database: %s", e)

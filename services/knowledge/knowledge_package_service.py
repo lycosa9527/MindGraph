@@ -12,29 +12,35 @@ All Rights Reserved
 Proprietary License
 """
 
+import asyncio
 import logging
 import re
+from collections.abc import Callable
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from sqlalchemy import and_, case, func, select
+from sqlalchemy import and_, case, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import lazyload
 
+from models.domain.auth import User
 from models.domain.diagrams import Diagram
 from models.domain.knowledge_space import DocumentBatch, KnowledgeDocument
 from services.knowledge import package_wiki_store
+from services.knowledge.document_batch_service import stage_upload, upload_transaction
+from services.knowledge.document_cleanup import DocumentCleanup, lock_package, lock_sources
+from services.knowledge.document_dispatch import dispatch_documents
 from services.knowledge.document_filenames import insert_unique_named_row
-from services.knowledge.knowledge_space_service import (
-    MAX_DOCUMENTS_PER_PACKAGE,
-    KnowledgeSpaceService,
-)
+from services.knowledge.knowledge_space_service import KnowledgeSpaceService
 from services.knowledge.package_rag_scope import (
+    PERSONAL_KNOWLEDGE_SOURCES,
     PackageRagScope,
     personal_package_id_for_scope,
     resolve_diagram_rag_scope,
     resolve_package_rag_scope_by_id,
 )
 from services.redis.cache.redis_diagram_cache import get_diagram_cache
-from services.utils.safe_upload import ensure_within_directory
+from services.utils.error_types import DATABASE_ERRORS, REDIS_ERRORS
 
 logger = logging.getLogger(__name__)
 
@@ -69,13 +75,24 @@ class KnowledgePackageService:
         source: str = "canvas",
     ) -> DocumentBatch:
         """Create a named package (DocumentBatch) for this user."""
-        existing = await self.list_packages()
-        non_summary = [pkg for pkg in existing if pkg.source != "doc_summary"]
-        if len(non_summary) >= MAX_PACKAGES_PER_USER:
-            raise ValueError(f"Maximum {MAX_PACKAGES_PER_USER} packages allowed per user")
-
         clean_name = (name or "").strip() or "Untitled package"
         package_source = source if source in PACKAGE_SOURCES else "canvas"
+        await self.db.scalar(select(User.id).where(User.id == self.user_id).with_for_update(key_share=True))
+        if package_source != "doc_summary":
+            count = await self.db.scalar(
+                select(func.count(DocumentBatch.id)).where(
+                    DocumentBatch.user_id == self.user_id,
+                    DocumentBatch.name.is_not(None),
+                    DocumentBatch.source.in_(PERSONAL_KNOWLEDGE_SOURCES),
+                )
+            )
+            if count is not None and count >= MAX_PACKAGES_PER_USER:
+                raise ValueError(f"Maximum {MAX_PACKAGES_PER_USER} packages allowed per user")
+        elif diagram_id:
+            linked = await self.find_doc_summary_package_for_diagram(diagram_id)
+            if linked:
+                await self.db.commit()
+                return linked
 
         package = DocumentBatch(
             user_id=self.user_id,
@@ -109,10 +126,13 @@ class KnowledgePackageService:
     async def get_package(self, package_id: int) -> Optional[DocumentBatch]:
         """Fetch a package owned by this user (named packages only)."""
         result = await self.db.execute(
-            select(DocumentBatch).where(
+            select(DocumentBatch)
+            .options(lazyload(DocumentBatch.documents))
+            .where(
                 and_(
                     DocumentBatch.id == package_id,
                     DocumentBatch.user_id == self.user_id,
+                    DocumentBatch.name.is_not(None),
                 )
             )
         )
@@ -122,6 +142,7 @@ class KnowledgePackageService:
         """List this user's named packages (newest first)."""
         result = await self.db.execute(
             select(DocumentBatch)
+            .options(lazyload(DocumentBatch.documents))
             .where(
                 and_(
                     DocumentBatch.user_id == self.user_id,
@@ -229,11 +250,6 @@ class KnowledgePackageService:
             raise ValueError("No Document Summary package for this session")
 
         name = (diagram_title or "").strip() or "Untitled package"
-        # Re-check immediately before insert to shrink the concurrent-create window.
-        if diagram_id:
-            linked = await self.find_doc_summary_package_for_diagram(diagram_id)
-            if linked:
-                return linked
         return await self.create_package(name=name, diagram_id=diagram_id, source="doc_summary")
 
     async def clear_doc_summary_session(
@@ -333,32 +349,28 @@ class KnowledgePackageService:
         """Return all sources belonging to a package (newest first)."""
         result = await self.db.execute(
             select(KnowledgeDocument)
+            .options(lazyload("*"))
             .where(KnowledgeDocument.batch_id == package_id)
             .order_by(KnowledgeDocument.created_at.desc())
         )
         return list(result.scalars().all())
 
-    async def reindex_package_sections(self, package_id: int) -> Dict[str, Any]:
-        """Queue full reprocessing for completed sources to refresh section metadata."""
+    async def reindex_package_sections(
+        self, package_id: int, submit: Callable[[int, int, str], object]
+    ) -> Dict[str, Any]:
+        """Reprocess only completed personal documents with a retained original."""
         package = await self.get_package(package_id)
         if not package:
             raise ValueError(f"Package {package_id} not found or access denied")
 
-        documents = await self.get_package_documents(package_id)
-        completed = [doc for doc in documents if doc.status == "completed"]
+        documents = await self.get_package_documents(package_id) if package.source in PERSONAL_KNOWLEDGE_SOURCES else []
+        completed = [
+            doc.id for doc in documents if doc.status == "completed" and doc.file_path and Path(doc.file_path).is_file()
+        ]
         if not completed:
             return {"message": "No completed documents to reindex", "enqueued_ids": [], "count": 0}
 
-        enqueued_ids: List[int] = []
-        for document in completed:
-            document.status = "pending"
-            document.processing_progress = "queued"
-            document.processing_progress_percent = 0
-            document.error_message = None
-            self.db.add(document)
-            enqueued_ids.append(document.id)
-
-        await self.db.commit()
+        enqueued_ids = await dispatch_documents(self.db, self.user_id, completed, submit, reindex=True)
         logger.info(
             "[FileCenter] Queued section reindex for package=%s docs=%s user=%s",
             package_id,
@@ -374,13 +386,18 @@ class KnowledgePackageService:
     async def get_package_stats(self, package_ids: List[int]) -> Dict[int, Dict[str, int]]:
         """Return live source counts for each package.
 
-        Keys are ``total``, ``completed``, ``processing`` (pending or processing),
-        and ``failed``. File Center does not keep the batch counters in step with
-        each upload, so the counts come from the documents in one grouped query.
+        ``available`` counts completed files or those with a previous publication
+        for personal RAG. The other counts track the latest upload's actual state.
         """
         if not package_ids:
             return {}
         working = KnowledgeDocument.status.in_(("pending", "processing"))
+        metadata = KnowledgeDocument.doc_metadata
+        available = (
+            (KnowledgeDocument.status == "completed")
+            | (metadata["vibeflow_revision"].astext != "")
+            | metadata.contains({"vibeflow": True})
+        )
         result = await self.db.execute(
             select(
                 KnowledgeDocument.batch_id,
@@ -388,12 +405,13 @@ class KnowledgePackageService:
                 func.count(case((KnowledgeDocument.status == "completed", 1))),
                 func.count(case((working, 1))),
                 func.count(case((KnowledgeDocument.status == "failed", 1))),
+                func.count(case((available, 1))),
             )
             .where(KnowledgeDocument.batch_id.in_(package_ids))
             .group_by(KnowledgeDocument.batch_id)
         )
         stats: Dict[int, Dict[str, int]] = {}
-        for batch_id, total, completed, processing, failed in result.all():
+        for batch_id, total, completed, processing, failed, available_count in result.all():
             if batch_id is None:
                 continue
             stats[batch_id] = {
@@ -401,39 +419,37 @@ class KnowledgePackageService:
                 "completed": int(completed or 0),
                 "processing": int(processing or 0),
                 "failed": int(failed or 0),
+                "available": int(available_count or 0),
             }
         return stats
 
     async def delete_package(self, package_id: int) -> None:
-        """Delete a package and all of its sources (database rows and files)."""
-        package = await self.get_package(package_id)
-        if not package:
-            raise ValueError(f"Package {package_id} not found or access denied")
-
-        documents = await self.get_package_documents(package_id)
-        for document in documents:
-            await self.ks.delete_document(document.id)
-
-        # Detach any diagrams still pointing at this package.
-        diagram_result = await self.db.execute(
-            select(Diagram).where(
-                and_(
-                    Diagram.knowledge_package_id == package_id,
-                    Diagram.user_id == self.user_id,
+        """Detach diagrams and remove all sources and the package in one transaction."""
+        try:
+            package = await lock_package(self.db, self.user_id, package_id)
+            documents = await lock_sources(self.db, self.user_id, package_id)
+            cleanups = [await DocumentCleanup.stage(self.db, document) for document in documents]
+            detached_ids = list(
+                await self.db.scalars(
+                    update(Diagram)
+                    .where(Diagram.knowledge_package_id == package_id, Diagram.user_id == self.user_id)
+                    .values(knowledge_package_id=None)
+                    .returning(Diagram.id)
                 )
             )
-        )
-        detached_ids = []
-        for diagram in diagram_result.scalars().all():
-            diagram.knowledge_package_id = None
-            detached_ids.append(diagram.id)
+            await self.db.delete(package)
+            await self.db.commit()
+        except DATABASE_ERRORS:
+            await self.db.rollback()
+            raise
 
-        await self.db.delete(package)
-        await self.db.commit()
-        await get_diagram_cache().invalidate_diagrams(self.user_id, detached_ids)
-
-        # Remove the on-disk wiki layer (v2a), if any.
-        package_wiki_store.delete_wiki(self.user_id, package_id)
+        try:
+            await get_diagram_cache().invalidate_diagrams(self.user_id, detached_ids)
+        except REDIS_ERRORS as exc:
+            logger.warning("[FileCenter] Diagram eviction failed package=%s: %s", package_id, exc)
+        for cleanup in cleanups:
+            await cleanup.retire(self.user_id)
+        await asyncio.to_thread(package_wiki_store.delete_wiki, self.user_id, package_id)
 
         logger.info("[FileCenter] Deleted package %s for user %s", package_id, self.user_id)
 
@@ -464,29 +480,20 @@ class KnowledgePackageService:
         ``KnowledgeDocument`` linked to the package. Indexing is started later
         via ``/packages/{id}/documents/start-processing`` (e.g. on Generate).
         """
-        package = await self.get_package(package_id)
-        if not package:
-            raise ValueError(f"Package {package_id} not found or access denied")
-
         text = (content or "").strip()
         if not text:
             raise ValueError("Cannot ingest empty content")
 
-        await self.ks.ensure_upload_quota()
-        batch_count = await self.ks.count_documents_in_batch(package_id)
-        if batch_count >= MAX_DOCUMENTS_PER_PACKAGE:
-            raise ValueError(
-                f"Maximum {MAX_DOCUMENTS_PER_PACKAGE} documents allowed in a folder. Please delete a source first."
-            )
-        space = await self.ks.create_knowledge_space()
-
         encoded = text.encode("utf-8")
+        if len(encoded) > self.ks.max_file_size:
+            raise ValueError(f"File size ({len(encoded)} bytes) exceeds maximum ({self.ks.max_file_size} bytes)")
+        space_id = await self.ks.reserve_upload(package_id)
         desired_name = f"{_slugify_title(title, fallback=source_kind or 'source')}.md"
         metadata = self._build_text_metadata(source_kind, title, page_url, extra_metadata)
 
         def _build_text_document(file_name: str) -> KnowledgeDocument:
             return KnowledgeDocument(
-                space_id=space.id,
+                space_id=space_id,
                 file_name=file_name,
                 file_path="",
                 file_type=TEXT_SOURCE_FILE_TYPE,
@@ -497,20 +504,12 @@ class KnowledgePackageService:
                 doc_metadata=metadata,
             )
 
-        document = await insert_unique_named_row(
-            self.db,
-            space.id,
-            desired_name,
-            _build_text_document,
-        )
-
         user_dir = self.ks.storage_dir / str(self.user_id)
-        user_dir.mkdir(parents=True, exist_ok=True)
-        final_path = ensure_within_directory(user_dir / f"{document.id}_{document.file_name}", user_dir)
-        final_path.write_bytes(encoded)
-        document.file_path = str(final_path)
-        await self.db.commit()
-        await self.db.refresh(document)
+        async with upload_transaction(self.db, user_dir) as staged:
+            document = await insert_unique_named_row(
+                self.db, space_id, desired_name, _build_text_document, commit=False
+            )
+            await stage_upload(document, encoded, user_dir, staged)
 
         logger.info(
             "[FileCenter] Added text source doc_id=%s package=%s kind=%s user=%s",

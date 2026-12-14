@@ -9,7 +9,7 @@ Proprietary License
 from __future__ import annotations
 
 import secrets
-from typing import Any, Optional
+from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -17,11 +17,11 @@ from models.domain.auth import User
 from models.domain.markets import MarketListing, MarketSubscription
 from repositories.markets_repo import MarketSubscriptionRepository
 from services.markets.alipay_agreement_sign import listing_sign_metadata
-from services.markets.alipay_common import add_billing_period, listing_billing_interval, utc_now_naive
+from services.markets.checkout import lock_checkout_buyer
 
 
 def build_external_agreement_no(user_id: int) -> str:
-    """Build external agreement no."""
+    """Allocate a merchant reference once for the lifetime of an intent."""
     token = secrets.token_hex(8)
     return f"MGSub{user_id}{token}"[:64]
 
@@ -32,11 +32,15 @@ async def get_or_create_subscription_intent(
     user: User,
     listing: MarketListing,
 ) -> MarketSubscription:
-    """Get or create subscription intent."""
+    """Serialize intent creation even when there is no subscription row to lock."""
+    await lock_checkout_buyer(session, user.id)
     repo = MarketSubscriptionRepository(session)
     existing = await repo.get_open_for_user_listing(user.id, listing.id)
-    if existing is not None:
-        if existing.external_agreement_no is None:
+    if existing is not None and not existing.external_agreement_no:
+        # A concurrent sign may have assigned a reference to this legacy row.
+        await session.refresh(existing, with_for_update=True)
+    if existing is not None and existing.status != "cancelled":
+        if not existing.external_agreement_no and not existing.alipay_agreement_id:
             existing.external_agreement_no = build_external_agreement_no(user.id)
         return existing
 
@@ -51,16 +55,13 @@ async def get_or_create_subscription_intent(
     return sub
 
 
-def subscription_period_end(listing: MarketListing, *, start: Optional[Any] = None) -> Any:
-    """Subscription period end."""
-    base = start if start is not None else utc_now_naive()
-    interval = listing_billing_interval(listing.extra_json)
-    return add_billing_period(base, interval)
-
-
 def subscription_to_dict(sub: MarketSubscription) -> dict[str, Any]:
-    """Subscription to dict."""
+    """Expose agreed prices even after a listing changes."""
     listing = sub.listing
+    billing = listing_sign_metadata(listing) if listing else None
+    if billing and sub.agreed_price_minor is not None:
+        billing["price_minor"] = sub.agreed_price_minor
+        billing["interval"] = sub.agreed_interval or billing["interval"]
     return {
         "id": sub.id,
         "listing_id": sub.listing_id,
@@ -73,5 +74,5 @@ def subscription_to_dict(sub: MarketSubscription) -> dict[str, Any]:
         "started_at": sub.started_at.isoformat() if sub.started_at else None,
         "cancelled_at": sub.cancelled_at.isoformat() if sub.cancelled_at else None,
         "created_at": sub.created_at.isoformat() if sub.created_at else None,
-        "billing": listing_sign_metadata(listing) if listing else None,
+        "billing": billing,
     }

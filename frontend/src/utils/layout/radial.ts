@@ -18,6 +18,9 @@ const RADIAL_MIN_RADIUS = 100
 /** Edge-to-edge gap between the bubble map topic and its attribute ring (px). */
 export const BUBBLE_TOPIC_TO_RING_GAP = 50
 
+/** Minimum painted diameter of a default CircleNode with an image. */
+export const IMAGE_DISK_MIN_DIAMETER = 184
+
 type MeasuredBox = { width: number; height: number } | undefined
 
 /**
@@ -52,7 +55,8 @@ export function minRadiusForNoOverlap(
   nodeR: number,
   gap: number = RADIAL_NODE_GAP
 ): number {
-  if (nodeCount <= 0) return 0
+  // A lone child has no neighbour. sin(π) is nearly zero in floating point.
+  if (nodeCount < 2) return 0
   return (nodeR + gap / 2) / Math.sin(Math.PI / nodeCount)
 }
 
@@ -111,36 +115,31 @@ export function ringNodeDiskRadius(
   return Math.max(measured.width, measured.height) / 2
 }
 
-/** Outline extent a ring node needs to clear its neighbours and the topic. */
-export function ringNodeOutlinePackR(
-  shape: NodeShape | undefined,
-  visualR: number,
-  measured: MeasuredBox
-): number {
-  if (shape === 'underline' && hasMeasuredBox(measured)) {
-    return shapePackHalfExtent('underline', measured.width / 2, measured.height / 2)
-  }
-  if (shape === 'oval') return visualR * CIRCLE_MAP_OVAL_WIDTH_RATIO
-  if (shape === 'rectangle' || shape === 'rounded') {
-    return shapePackHalfExtent(shape, visualR, visualR)
-  }
-  return visualR
-}
-
 /**
- * Half extents used to centre a ring node on its slot. A measured underline
- * label is sized by its text box (`packed`); every other shape by the disk.
+ * Center and pack the same painted outline. Images use max-content rather than
+ * the text disk's size; a measured image already includes any oval padding.
+ * Only measured underlines drop the text layout size (`packed`).
  */
 export function ringNodePlacement(
   shape: NodeShape | undefined,
   visualR: number,
-  measured: MeasuredBox
-): { halfX: number; halfY: number; packed: boolean } {
-  if (shape === 'underline' && hasMeasuredBox(measured)) {
-    return { halfX: measured.width / 2, halfY: measured.height / 2, packed: true }
+  measured: MeasuredBox,
+  hasImage = false
+): { halfX: number; halfY: number; packR: number; packed: boolean } {
+  let halfX = shape === 'oval' ? visualR * CIRCLE_MAP_OVAL_WIDTH_RATIO : visualR
+  let halfY = visualR
+  const measuredBox = hasMeasuredBox(measured)
+  const packed = shape === 'underline' && measuredBox
+  if ((hasImage || packed) && measuredBox) {
+    halfX = measured.width / 2
+    halfY = measured.height / 2
   }
-  if (shape === 'oval') {
-    return { halfX: visualR * CIRCLE_MAP_OVAL_WIDTH_RATIO, halfY: visualR, packed: false }
+  if (hasImage && (!shape || !measuredBox)) {
+    halfX = Math.max(halfX, IMAGE_DISK_MIN_DIAMETER / 2)
+    halfY = Math.max(halfY, IMAGE_DISK_MIN_DIAMETER / 2)
   }
-  return { halfX: visualR, halfY: visualR, packed: false }
+  // Until the underline is measured it still uses the ordinary text disk.
+  const useDisk = !shape || (shape === 'underline' && !packed && !hasImage)
+  const packR = useDisk ? Math.max(halfX, halfY) : shapePackHalfExtent(shape, halfX, halfY)
+  return { halfX, halfY, packR, packed }
 }

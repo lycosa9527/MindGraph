@@ -9,6 +9,7 @@ Proprietary License
 
 import logging
 import re
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Any, Dict, List, Optional
 
@@ -23,8 +24,7 @@ from models.domain.library import (
     LibraryDanmakuReply,
     LibraryDocument,
 )
-from services.library.redis_cache import LibraryRedisCache
-from services.utils.error_types import REDIS_ERRORS
+from services.utils.error_types import DATABASE_ERRORS
 from services.utils.typing_helpers import count_pairs_by_key
 from utils.db.rls_context import RlsContext, scoped_rls_context
 
@@ -52,7 +52,7 @@ class LibraryDanmakuMixin:
         """
         Get danmaku for a document.
 
-        Uses Redis cache for filtered queries (by page or selected_text) to reduce DB load.
+        Likes are viewer-specific; do not publish them in shared cache entries.
 
         Args:
             document_id: Document ID
@@ -62,20 +62,6 @@ class LibraryDanmakuMixin:
         Returns:
             List of danmaku dictionaries
         """
-        if page_number is not None or selected_text:
-            try:
-                redis_cache = LibraryRedisCache()
-                cached_list = await redis_cache.get_danmaku_list(
-                    document_id=document_id,
-                    page_number=page_number,
-                    selected_text=selected_text,
-                )
-                if cached_list is not None:
-                    logger.debug("[Library] Redis cache hit for danmaku doc=%s", document_id)
-                    return cached_list
-            except REDIS_ERRORS as exc:
-                logger.debug("[Library] Redis cache check failed: %s", exc)
-
         stmt = select(LibraryDanmaku).where(LibraryDanmaku.document_id == document_id, LibraryDanmaku.is_active)
 
         if page_number is not None:
@@ -88,84 +74,7 @@ class LibraryDanmakuMixin:
         stmt = stmt.order_by(LibraryDanmaku.created_at.asc())
 
         result = await self.db.execute(stmt)
-        danmaku_list = result.scalars().unique().all()
-        danmaku_ids = [d.id for d in danmaku_list]
-
-        if not danmaku_ids:
-            return []
-
-        likes_result = await self.db.execute(
-            select(
-                LibraryDanmakuLike.danmaku_id,
-                sql_count(LibraryDanmakuLike.id).label("count"),
-            )
-            .where(LibraryDanmakuLike.danmaku_id.in_(danmaku_ids))
-            .group_by(LibraryDanmakuLike.danmaku_id)
-        )
-        likes_counts = count_pairs_by_key(likes_result.all())
-
-        user_liked_ids: set = set()
-        if self.user_id:
-            liked_result = await self.db.execute(
-                select(LibraryDanmakuLike.danmaku_id).where(
-                    LibraryDanmakuLike.danmaku_id.in_(danmaku_ids),
-                    LibraryDanmakuLike.user_id == self.user_id,
-                )
-            )
-            user_liked_ids = {row[0] for row in liked_result.all()}
-
-        replies_result = await self.db.execute(
-            select(
-                LibraryDanmakuReply.danmaku_id,
-                sql_count(LibraryDanmakuReply.id).label("count"),
-            )
-            .where(
-                LibraryDanmakuReply.danmaku_id.in_(danmaku_ids),
-                LibraryDanmakuReply.is_active,
-            )
-            .group_by(LibraryDanmakuReply.danmaku_id)
-        )
-        replies_counts = count_pairs_by_key(replies_result.all())
-
-        result_list = [
-            {
-                "id": d.id,
-                "document_id": d.document_id,
-                "user_id": d.user_id,
-                "page_number": d.page_number,
-                "position_x": d.position_x,
-                "position_y": d.position_y,
-                "selected_text": d.selected_text,
-                "text_bbox": d.text_bbox,
-                "content": d.content,
-                "color": d.color,
-                "highlight_color": d.highlight_color,
-                "created_at": d.created_at.isoformat() if d.created_at else None,
-                "user": {
-                    "id": d.user.id if d.user else None,
-                    "name": d.user.name if d.user else None,
-                    "avatar": d.user.avatar if d.user else None,
-                },
-                "likes_count": likes_counts.get(d.id, 0),
-                "is_liked": d.id in user_liked_ids,
-                "replies_count": replies_counts.get(d.id, 0),
-            }
-            for d in danmaku_list
-        ]
-
-        if (page_number is not None or selected_text) and result_list:
-            try:
-                redis_cache = LibraryRedisCache()
-                await redis_cache.cache_danmaku_list(
-                    document_id=document_id,
-                    danmaku_list=result_list,
-                    page_number=page_number,
-                    selected_text=selected_text,
-                )
-            except REDIS_ERRORS as exc:
-                logger.debug("[Library] Redis cache write failed: %s", exc)
-
-        return result_list
+        return await self._serialize_danmaku(result.scalars().unique().all())
 
     async def get_recent_danmaku(self, limit: int = 50) -> List[Dict[str, Any]]:
         """
@@ -185,7 +94,10 @@ class LibraryDanmakuMixin:
             .limit(limit)
         )
         result = await self.db.execute(stmt)
-        danmaku_list = result.scalars().unique().all()
+        return await self._serialize_danmaku(result.scalars().unique().all())
+
+    async def _serialize_danmaku(self, danmaku_list: Sequence[LibraryDanmaku]) -> List[Dict[str, Any]]:
+        """Fetch counts and viewer-specific likes with two batched queries."""
 
         if not danmaku_list:
             return []
@@ -195,22 +107,13 @@ class LibraryDanmakuMixin:
         likes_result = await self.db.execute(
             select(
                 LibraryDanmakuLike.danmaku_id,
-                sql_count(LibraryDanmakuLike.id).label("count"),
+                sql_count(LibraryDanmakuLike.id).label("like_count"),
+                sql_count(LibraryDanmakuLike.id).filter(LibraryDanmakuLike.user_id == self.user_id).label("liked"),
             )
             .where(LibraryDanmakuLike.danmaku_id.in_(danmaku_ids))
             .group_by(LibraryDanmakuLike.danmaku_id)
         )
-        likes_counts = count_pairs_by_key(likes_result.all())
-
-        user_liked_ids: set = set()
-        if self.user_id:
-            liked_result = await self.db.execute(
-                select(LibraryDanmakuLike.danmaku_id).where(
-                    LibraryDanmakuLike.danmaku_id.in_(danmaku_ids),
-                    LibraryDanmakuLike.user_id == self.user_id,
-                )
-            )
-            user_liked_ids = {row[0] for row in liked_result.all()}
+        likes_counts = {row.danmaku_id: (row.like_count, bool(row.liked)) for row in likes_result}
 
         replies_result = await self.db.execute(
             select(
@@ -225,7 +128,7 @@ class LibraryDanmakuMixin:
         )
         replies_counts = count_pairs_by_key(replies_result.all())
 
-        result_list = [
+        return [
             {
                 "id": d.id,
                 "document_id": d.document_id,
@@ -244,21 +147,12 @@ class LibraryDanmakuMixin:
                     "name": d.user.name if d.user else None,
                     "avatar": d.user.avatar if d.user else None,
                 },
-                "likes_count": likes_counts.get(d.id, 0),
-                "is_liked": d.id in user_liked_ids,
+                "likes_count": likes_counts.get(d.id, (0, False))[0],
+                "is_liked": likes_counts.get(d.id, (0, False))[1],
                 "replies_count": replies_counts.get(d.id, 0),
             }
             for d in danmaku_list
         ]
-
-        if result_list:
-            try:
-                redis_cache = LibraryRedisCache()
-                await redis_cache.cache_recent_danmaku(limit, result_list)
-            except REDIS_ERRORS as exc:
-                logger.debug("[Library] Redis cache write failed: %s", exc)
-
-        return result_list
 
     async def create_danmaku(
         self,
@@ -310,12 +204,11 @@ class LibraryDanmakuMixin:
         )
 
         self.db.add(danmaku)
-        await self.db.flush()
-        await self._bump_comments_count(document_id, LibraryDocument.comments_count + 1)
         try:
+            await self.db.flush()
+            await self._bump_comments_count(document_id, LibraryDocument.comments_count + 1)
             await self.db.commit()
-            await self.db.refresh(danmaku)
-        except REDIS_ERRORS:
+        except DATABASE_ERRORS:
             await self.db.rollback()
             raise
 
@@ -328,12 +221,6 @@ class LibraryDanmakuMixin:
                 "page_number": page_number,
             },
         )
-
-        try:
-            redis_cache = LibraryRedisCache()
-            redis_cache.invalidate_danmaku(document_id)
-        except REDIS_ERRORS as exc:
-            logger.debug("[Library] Redis cache invalidation failed: %s", exc)
 
         return danmaku
 
@@ -348,7 +235,7 @@ class LibraryDanmakuMixin:
             Dict with is_liked and likes_count
         """
         result = await self.db.execute(
-            select(LibraryDanmaku).where(LibraryDanmaku.id == danmaku_id, LibraryDanmaku.is_active)
+            select(LibraryDanmaku).where(LibraryDanmaku.id == danmaku_id, LibraryDanmaku.is_active).with_for_update()
         )
         danmaku = result.scalar_one_or_none()
 
@@ -372,15 +259,15 @@ class LibraryDanmakuMixin:
             is_liked = True
 
         try:
+            await self.db.flush()
+            count_result = await self.db.execute(
+                select(sql_count(LibraryDanmakuLike.id)).where(LibraryDanmakuLike.danmaku_id == danmaku_id)
+            )
+            likes_count = count_result.scalar_one()
             await self.db.commit()
-        except REDIS_ERRORS:
+        except DATABASE_ERRORS:
             await self.db.rollback()
             raise
-
-        count_result = await self.db.execute(
-            select(sql_count(LibraryDanmakuLike.id)).where(LibraryDanmakuLike.danmaku_id == danmaku_id)
-        )
-        likes_count = count_result.scalar_one()
 
         return {"is_liked": is_liked, "likes_count": likes_count}
 
@@ -456,8 +343,7 @@ class LibraryDanmakuMixin:
         self.db.add(reply)
         try:
             await self.db.commit()
-            await self.db.refresh(reply)
-        except REDIS_ERRORS:
+        except DATABASE_ERRORS:
             await self.db.rollback()
             raise
 
@@ -470,15 +356,6 @@ class LibraryDanmakuMixin:
                 "parent_reply_id": parent_reply_id,
             },
         )
-
-        try:
-            refresh_result = await self.db.execute(select(LibraryDanmaku).where(LibraryDanmaku.id == danmaku_id))
-            refreshed_danmaku = refresh_result.scalar_one_or_none()
-            if refreshed_danmaku:
-                redis_cache = LibraryRedisCache()
-                redis_cache.invalidate_danmaku(refreshed_danmaku.document_id)
-        except REDIS_ERRORS as exc:
-            logger.debug("[Library] Redis cache invalidation failed: %s", exc)
 
         return reply
 
@@ -496,7 +373,7 @@ class LibraryDanmakuMixin:
             True if deleted, False if not found or not authorized
         """
         result = await self.db.execute(
-            select(LibraryDanmaku).where(LibraryDanmaku.id == danmaku_id, LibraryDanmaku.is_active)
+            select(LibraryDanmaku).where(LibraryDanmaku.id == danmaku_id, LibraryDanmaku.is_active).with_for_update()
         )
         danmaku = result.scalar_one_or_none()
 
@@ -508,14 +385,14 @@ class LibraryDanmakuMixin:
 
         danmaku.is_active = False
         danmaku.updated_at = datetime.now(UTC)
-        await self.db.flush()
-        await self._bump_comments_count(
-            danmaku.document_id,
-            func.greatest(LibraryDocument.comments_count - 1, 0),
-        )
         try:
+            await self.db.flush()
+            await self._bump_comments_count(
+                danmaku.document_id,
+                func.greatest(LibraryDocument.comments_count - 1, 0),
+            )
             await self.db.commit()
-        except REDIS_ERRORS:
+        except DATABASE_ERRORS:
             await self.db.rollback()
             raise
         return True
@@ -560,8 +437,7 @@ class LibraryDanmakuMixin:
         danmaku.updated_at = datetime.now(UTC)
         try:
             await self.db.commit()
-            await self.db.refresh(danmaku)
-        except REDIS_ERRORS:
+        except DATABASE_ERRORS:
             await self.db.rollback()
             raise
 
@@ -648,7 +524,7 @@ class LibraryDanmakuMixin:
         reply.updated_at = datetime.now(UTC)
         try:
             await self.db.commit()
-        except REDIS_ERRORS:
+        except DATABASE_ERRORS:
             await self.db.rollback()
             raise
         return True

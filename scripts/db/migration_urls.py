@@ -107,7 +107,7 @@ def migration_url_candidates(runtime_url: str) -> list[tuple[str, str]]:
 
     Never prefer mindgraph_app for migrations when other roles are available.
     """
-    runtime_user = make_url(runtime_url).username or ""
+    runtime = make_url(runtime_url)
     candidates: list[tuple[str, str]] = []
 
     explicit = _explicit_migration_url()
@@ -118,6 +118,8 @@ def migration_url_candidates(runtime_url: str) -> list[tuple[str, str]]:
                 "DATABASE_MIGRATION_URL uses %s (no BYPASSRLS); trying migrate-capable roles instead",
                 ROLE_APP,
             )
+        elif make_url(explicit).database != runtime.database:
+            raise ValueError("DATABASE_MIGRATION_URL must target the same database name as DATABASE_URL")
         else:
             candidates.append((explicit, "DATABASE_MIGRATION_URL"))
 
@@ -131,18 +133,12 @@ def migration_url_candidates(runtime_url: str) -> list[tuple[str, str]]:
 
     admin = os.getenv("PG_ADMIN_URL", "").strip()
     if admin:
-        admin_url = normalise_db_url(admin)
+        target = make_url(normalise_db_url(admin)).set(database=runtime.database)
+        admin_url = target.render_as_string(hide_password=False)
         if not any(url == admin_url for url, _ in candidates):
             candidates.append((admin_url, "PG_ADMIN_URL"))
 
-    if runtime_user not in (ROLE_APP,):
-        if not any(url == runtime_url for url, _ in candidates):
-            candidates.append((runtime_url, "DATABASE_URL"))
-
-    if runtime_user == ROLE_APP:
-        return candidates
-
-    if not candidates:
+    if runtime.username != ROLE_APP and not any(url == runtime_url for url, _ in candidates):
         candidates.append((runtime_url, "DATABASE_URL"))
     return candidates
 

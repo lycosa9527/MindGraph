@@ -284,27 +284,6 @@ type NumberingData = {
   connections?: Connection[]
 } | null
 
-export function mindMapBranchNumberPrefixForNode(nodeId: string, data: NumberingData): string {
-  if (!isMindMapBranchNumberingEnabled(data) || !data?.nodes?.length) {
-    return ''
-  }
-  const map = buildMindMapBranchNumberMap(
-    data.nodes,
-    data.connections ?? [],
-    resolveMindMapBranchNumberingPrefix(data._mindmap_branch_numbering_prefix),
-    resolveMindMapBranchNumberingNested(data._mindmap_branch_numbering_nested)
-  )
-  return map.get(nodeId) ?? ''
-}
-
-export function mindMapBranchMeasureText(
-  nodeId: string,
-  text: string,
-  data: NumberingData
-): string {
-  return joinMindMapBranchDisplayText(mindMapBranchNumberPrefixForNode(nodeId, data), text)
-}
-
 let numberMapCacheKey = ''
 let numberMapCache = new Map<string, string>()
 
@@ -337,31 +316,6 @@ export function mindMapBranchNumberMapFromData(data: NumberingData): Map<string,
   )
   numberMapCacheKey = key
   return numberMapCache
-}
-
-export function applyMindMapNumberingToMeasureText(
-  nodeId: string,
-  text: string,
-  numberMap: Map<string, string> | null | undefined
-): string {
-  if (!numberMap || numberMap.size === 0) {
-    return text
-  }
-  return joinMindMapBranchDisplayText(numberMap.get(nodeId) ?? '', text)
-}
-
-export function numberingFieldsFromDiagramData(
-  data: DiagramData | Record<string, unknown> | null | undefined
-): {
-  enabled: boolean
-  prefix: MindMapNumberingGlyphStyle
-  nested: MindMapNumberingNestedStyle
-} {
-  return {
-    enabled: isMindMapBranchNumberingEnabled(data),
-    prefix: resolveMindMapBranchNumberingPrefix(data?._mindmap_branch_numbering_prefix),
-    nested: resolveMindMapBranchNumberingNested(data?._mindmap_branch_numbering_nested),
-  }
 }
 
 export function deleteMindMapNumberingLiveFields(

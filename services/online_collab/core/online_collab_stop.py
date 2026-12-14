@@ -9,10 +9,12 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from typing import Any
+from datetime import datetime
+from typing import Any, Literal
 
+from redis.exceptions import RedisError
 from sqlalchemy import select
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.domain.diagrams import Diagram
 from services.features.workshop_ws_broadcast import (
@@ -20,25 +22,26 @@ from services.features.workshop_ws_broadcast import (
     broadcast_workshop_session_ended,
 )
 from services.online_collab.core.online_collab_manager_access import get_online_collab_manager
-from services.online_collab.lifecycle.online_collab_session_closing import (
-    mark_workshop_session_closing,
-    unmark_workshop_session_closing,
-)
+from services.online_collab.lifecycle.online_collab_expiry import persistence_ttl
+from services.online_collab.lifecycle.online_collab_session_closing import workshop_session_closing_ttl_seconds
 from services.online_collab.lifecycle.online_collab_session_fields import (
     clear_online_collab_session_by_id_returning,
-    clear_online_collab_session_fields,
 )
 from services.online_collab.redis.online_collab_redis_keys import (
     code_to_diagram_key,
     live_changed_keys_key,
-    live_flush_pending_key,
     live_spec_key,
+    session_closing_key,
     session_key,
-    session_meta_key,
+    snapshot_seq_key,
+)
+from services.online_collab.redis.online_collab_redis_locks import (
+    acquire_nx_lock,
+    extend_nx_lock,
+    release_nx_lock,
 )
 from services.online_collab.spec.online_collab_live_spec_ops import (
     flush_live_spec_to_db_in_session,
-    mark_live_spec_db_flushed,
 )
 from services.redis.cache.redis_diagram_cache import get_diagram_cache
 from services.redis.redis_async_client import get_async_redis
@@ -47,7 +50,15 @@ from utils.db.session_open import system_rls_session, user_rls_session
 
 logger = logging.getLogger(__name__)
 
-_FAILED_FLUSH_RETRY_TTL_SEC = 15 * 60
+_POST_COMMIT_ERRORS = (*BACKGROUND_INFRA_ERRORS, RedisError)
+_RETIRE_SESSION = """
+if redis.call('GET', KEYS[1]) ~= ARGV[1] then return 0 end
+local owner = redis.call('GET', KEYS[2])
+if owner and owner ~= ARGV[2] then return 0 end
+redis.call('EXPIRE', KEYS[1], ARGV[3])
+redis.call('DEL', KEYS[3])
+return 1
+"""
 WORKSHOP_STOP_FLUSH_MAX_ATTEMPTS = 5
 _STOP_FLUSH_RETRY_INITIAL_DELAY_SEC = 0.06
 
@@ -78,17 +89,15 @@ async def _extend_room_ttl_after_flush_failure(redis: Any, code: str) -> None:
         )
         return
     keys = (
-        session_key(code),
-        session_meta_key(code),
         code_to_diagram_key(code),
         live_spec_key(code),
         live_changed_keys_key(code),
-        live_flush_pending_key(code),
+        snapshot_seq_key(code),
     )
     try:
         async with redis.pipeline(transaction=False) as pipe:
             for key in keys:
-                pipe.expire(key, _FAILED_FLUSH_RETRY_TTL_SEC, gt=True)
+                pipe.expire(key, persistence_ttl(1), gt=True)
             await pipe.execute()
     except REDIS_ERRORS as exc:
         logger.error(
@@ -99,208 +108,118 @@ async def _extend_room_ttl_after_flush_failure(redis: Any, code: str) -> None:
         )
 
 
+async def close_workshop(
+    db: AsyncSession,
+    redis: Any,
+    diagram_id: str,
+    code: str,
+    owner_id: int,
+    reason: Literal["explicit", "idle", "expired"],
+) -> bool:
+    """Fence mutations, save and clear the same room in one transaction, then retire Redis."""
+    if not redis:
+        return False
+    key = session_closing_key(code)
+    ttl = workshop_session_closing_ttl_seconds()
+    token = await acquire_nx_lock(redis, key, ttl)
+    if not token:
+        return False
+    committed = False
+    try:
+        await broadcast_workshop_session_closing(code)
+        if not await _flush_live_spec_with_retries_for_stop(db, redis, code, diagram_id):
+            logger.error("[OnlineCollabMgr] Keeping room after failed flush code=%s", code)
+            return False
+        if not await clear_online_collab_session_by_id_returning(db, diagram_id, code):
+            return False
+        if not await extend_nx_lock(redis, key, token, ttl):
+            logger.warning("[OnlineCollabMgr] Closing lease lost code=%s", code)
+            return False
+        await db.commit()
+        committed = True
+    except (*DATABASE_ERRORS, RedisError) as exc:
+        logger.exception("[OnlineCollabMgr] Stop failed code=%s: %s", code, exc)
+        return False
+    finally:
+        if not committed:
+            try:
+                await db.rollback()
+            finally:
+                await _extend_room_ttl_after_flush_failure(redis, code)
+                await release_nx_lock(redis, key, token)
+
+    # PostgreSQL is now authoritative. A failed notification or purge must not
+    # undo the save, mask it as a failed commit, or prevent cache invalidation.
+    try:
+        await get_diagram_cache().invalidate_diagram(owner_id, diagram_id)
+    except _POST_COMMIT_ERRORS as exc:
+        logger.warning("[OnlineCollabMgr] Diagram invalidation failed code=%s: %s", code, exc)
+    try:
+        await broadcast_workshop_session_ended(code)
+    except _POST_COMMIT_ERRORS as exc:
+        logger.warning("[OnlineCollabMgr] End broadcast failed code=%s: %s", code, exc)
+    try:
+        if not await redis.eval(
+            _RETIRE_SESSION, 3, key, code_to_diagram_key(code), session_key(code), token, diagram_id, ttl
+        ):
+            logger.warning("[OnlineCollabMgr] Skipping stale purge code=%s", code)
+            return True
+        if await get_online_collab_manager().destroy_session(code, reason=reason, diagram_id=diagram_id):
+            await release_nx_lock(redis, key, token)
+        else:
+            logger.warning("[OnlineCollabMgr] Redis cleanup pending code=%s", code)
+    except _POST_COMMIT_ERRORS as exc:
+        logger.warning("[OnlineCollabMgr] Redis cleanup failed code=%s: %s", code, exc)
+    return True
+
+
 async def stop_online_collab_impl(diagram_id: str, user_id: int) -> bool:
-    """Owner-initiated workshop stop."""
+    """Owner-initiated workshop stop; an already inactive room is a success."""
     async with user_rls_session(user_id) as db:
         try:
-            owner_row = await db.execute(
-                select(Diagram.user_id, Diagram.workshop_code).where(
-                    Diagram.id == diagram_id,
-                    ~Diagram.is_deleted,
+            row = (
+                await db.execute(
+                    select(Diagram.workshop_code).where(
+                        Diagram.id == diagram_id,
+                        Diagram.user_id == user_id,
+                        ~Diagram.is_deleted,
+                    )
                 )
-            )
-            row = owner_row.one_or_none()
+            ).one_or_none()
             if row is None:
                 return False
-            owner_id, code = row[0], row[1]
-            if owner_id != user_id:
-                return False
-            if not code or not str(code).strip():
-                logger.debug(
-                    "[OnlineCollabMgr] stop_online_collab: already inactive diagram=%s user=%s",
-                    diagram_id,
-                    user_id,
-                )
+            code = row[0]
+            if not code:
                 return True
-            norm = str(code).strip().upper()
-
-            await mark_workshop_session_closing(norm)
-            await broadcast_workshop_session_closing(norm)
-            await asyncio.sleep(0.05)
-
-            redis = get_async_redis()
-            flush_ok = await _flush_live_spec_with_retries_for_stop(
-                db,
-                redis,
-                norm,
-                diagram_id,
-            )
-            if not flush_ok:
-                logger.error(
-                    "[OnlineCollabMgr] stop_online_collab flush failed; "
-                    "refusing to clear/destroy session code=%s diagram=%s",
-                    norm,
-                    diagram_id,
-                )
-                await _extend_room_ttl_after_flush_failure(redis, norm)
-                await unmark_workshop_session_closing(norm)
-                await db.rollback()
-                return False
-
-            cleared = await clear_online_collab_session_by_id_returning(
-                db,
-                diagram_id,
-            )
-            if cleared is None:
-                await db.rollback()
-                return False
-            try:
-                await db.commit()
-            except SQLAlchemyError:
-                await db.rollback()
-                raise
-            await mark_live_spec_db_flushed(redis, norm)
-
-            await broadcast_workshop_session_ended(code)
-            await asyncio.sleep(0.08)
-
-            await get_online_collab_manager().destroy_session(
-                norm,
-                reason="explicit",
-                diagram_id=diagram_id,
-            )
-
-            logger.info(
-                "[OnlineCollabMgr] Stopped workshop %s for diagram %s",
-                code,
-                diagram_id,
-            )
-            try:
-                cache = get_diagram_cache()
-                await cache.invalidate_diagram(user_id, diagram_id)
-            except BACKGROUND_INFRA_ERRORS as cache_exc:
-                logger.debug(
-                    "[OnlineCollabMgr] Diagram cache invalidation failed (non-fatal): %s",
-                    cache_exc,
-                )
-            return True
-
-        except DATABASE_ERRORS as exc:
-            logger.error(
-                "[OnlineCollabMgr] Error stopping workshop: %s",
-                exc,
-                exc_info=True,
-            )
-            await db.rollback()
+            return await close_workshop(db, get_async_redis(), diagram_id, code, user_id, "explicit")
+        except DATABASE_ERRORS:
+            logger.exception("[OnlineCollabMgr] Owner stop failed diagram=%s", diagram_id)
             return False
 
 
 async def stop_online_collab_for_room_idle_impl(
     diagram_id: str,
     expected_code: str,
+    *,
+    expired_before: datetime | None = None,
 ) -> bool:
-    """Idle-timer initiated stop with expected-code protection."""
-    norm = expected_code.strip().upper()
+    """Idle and scheduled stops may only retire the nominated workshop."""
+    code = expected_code.strip().upper()
     async with system_rls_session() as db:
         try:
-            result = await db.execute(
-                select(Diagram).filter(
-                    Diagram.id == diagram_id,
-                    ~Diagram.is_deleted,
-                )
+            query = select(Diagram.user_id).where(
+                Diagram.id == diagram_id,
+                Diagram.workshop_code == code,
+                ~Diagram.is_deleted,
             )
-            diagram = result.scalars().first()
-            if not diagram or not diagram.workshop_code:
+            if expired_before is not None:
+                query = query.where(Diagram.workshop_expires_at <= expired_before)
+            owner_id = (await db.execute(query)).scalar_one_or_none()
+            if owner_id is None:
                 return False
-            row_code = diagram.workshop_code.strip().upper()
-            if row_code != norm:
-                logger.warning(
-                    "[OnlineCollabMgr] Idle stop code mismatch diagram=%s",
-                    diagram_id,
-                )
-                return False
-
-            await mark_workshop_session_closing(norm)
-            await broadcast_workshop_session_closing(norm)
-            await asyncio.sleep(0.05)
-
-            ws_code = diagram.workshop_code
-            redis = get_async_redis()
-            flush_ok = await _flush_live_spec_with_retries_for_stop(
-                db,
-                redis,
-                norm,
-                diagram_id,
+            return await close_workshop(
+                db, get_async_redis(), diagram_id, code, owner_id, "expired" if expired_before else "idle"
             )
-            if not flush_ok:
-                logger.error(
-                    "[OnlineCollabMgr] Idle-stop flush failed; refusing to destroy session code=%s diagram=%s",
-                    ws_code,
-                    diagram_id,
-                )
-                await _extend_room_ttl_after_flush_failure(redis, norm)
-                await unmark_workshop_session_closing(norm)
-                await db.rollback()
-                return False
-
-            redis_ok = True
-            try:
-                await get_online_collab_manager().destroy_session(
-                    norm,
-                    reason="idle",
-                    diagram_id=diagram_id,
-                )
-            except REDIS_ERRORS as redis_exc:
-                redis_ok = False
-                logger.error(
-                    "[OnlineCollabMgr] Idle-stop destroy_session Redis failure code=%s diagram=%s: %s",
-                    ws_code,
-                    diagram_id,
-                    redis_exc,
-                    exc_info=True,
-                )
-
-            if not redis_ok:
-                logger.warning(
-                    "[OnlineCollabMgr] Idle-stop aborted (Redis down); "
-                    "leaving DB session fields intact for cleanup "
-                    "compensation code=%s diagram=%s",
-                    ws_code,
-                    diagram_id,
-                )
-                await db.rollback()
-                return False
-
-            clear_online_collab_session_fields(diagram)
-            try:
-                await db.commit()
-            except SQLAlchemyError:
-                await db.rollback()
-                raise
-            await mark_live_spec_db_flushed(redis, norm)
-
-            logger.info(
-                "[OnlineCollabMgr] Idle-stop workshop %s for diagram %s",
-                ws_code,
-                diagram_id,
-            )
-            owner_id = getattr(diagram, "user_id", None)
-            if owner_id is not None:
-                try:
-                    cache = get_diagram_cache()
-                    await cache.invalidate_diagram(int(owner_id), diagram_id)
-                except BACKGROUND_INFRA_ERRORS as cache_exc:
-                    logger.debug(
-                        "[OnlineCollabMgr] Idle-stop diagram cache invalidation failed (non-fatal): %s",
-                        cache_exc,
-                    )
-            return True
-
-        except DATABASE_ERRORS as exc:
-            logger.error(
-                "[OnlineCollabMgr] Error idle-stopping workshop: %s",
-                exc,
-                exc_info=True,
-            )
-            await db.rollback()
+        except DATABASE_ERRORS:
+            logger.exception("[OnlineCollabMgr] Idle stop failed diagram=%s", diagram_id)
             return False

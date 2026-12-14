@@ -64,3 +64,26 @@ def test_unanswered_probe_is_replaced_after_cooldown(clock: _Clock) -> None:
     clock.now += 5.0
     assert breaker.allow_request() is True
     assert breaker.state == "half_open"
+
+
+def test_stale_requests_and_superseded_probes_cannot_change_state(clock: _Clock) -> None:
+    """Late replies from an earlier outage cannot release or fail a newer probe."""
+    breaker = RedisCircuitBreaker(failure_threshold=1, cooldown_s=10.0)
+    first = breaker.acquire()
+    assert first is not None
+    breaker.record_failure(first)
+    breaker.record_success(first)
+    assert breaker.state == "open"
+    clock.now += 10.0
+    probe = breaker.acquire()
+    assert probe is not None
+    clock.now += 10.0
+    replacement = breaker.acquire()
+    assert replacement is not None
+    breaker.record_failure(first)
+    breaker.record_success(probe)
+    assert breaker.state == "half_open"
+    breaker.record_success(replacement)
+    breaker.record_failure(probe)
+    assert breaker.state == "closed"
+    assert breaker.snapshot()["consecutive_failures"] == 0

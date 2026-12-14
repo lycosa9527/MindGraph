@@ -22,7 +22,7 @@ from .account_lockout import (
 )
 
 # API key exports
-from .api_keys import generate_api_key, track_api_key_usage, validate_api_key
+from .api_keys import generate_api_key
 
 # Authentication exports
 from .auth_resolution import AUTH_CONTEXT_USER_ATTR, load_user_from_jwt_session_token
@@ -219,8 +219,6 @@ __all__ = [
     "user_has_feature_access",
     "get_user_role",
     # API keys
-    "validate_api_key",
-    "track_api_key_usage",
     "generate_api_key",
     # Legacy names
     "_JWT_SECRET_REDIS_KEY",

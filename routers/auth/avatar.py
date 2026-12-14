@@ -25,7 +25,7 @@ from models.domain.auth import User
 from models.domain.messages import Language, Messages
 from services.auth.user_avatar_image import release_replaced_avatar
 from services.redis.cache.redis_user_cache import user_cache
-from services.utils.error_types import REDIS_ERRORS
+from services.utils.error_types import DATABASE_ERRORS, REDIS_ERRORS
 from utils.auth import get_current_user
 from utils.user_avatar_defaults import DEFAULT_USER_AVATAR_EMOJI
 
@@ -649,22 +649,24 @@ async def update_avatar(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
 
     previous_avatar = user.avatar
+    user_id = user.id
     user.avatar = request.avatar
 
     try:
         await db.commit()
-        await db.refresh(user)
-        await user_cache.invalidate(user.id, user.phone, getattr(user, "email", None))
-        await user_cache.cache_user(user)
-        logger.info("User %s updated avatar to %s", user.id, user.avatar)
-    except REDIS_ERRORS as e:
+    except DATABASE_ERRORS as e:
         await db.rollback()
-        logger.error("Failed to update avatar for user %s: %s", user.id, e)
+        logger.error("Failed to update avatar for user %s: %s", user_id, e)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Failed to update avatar",
         ) from e
 
+    try:
+        await user_cache.invalidate(user_id, user.phone, user.email)
+        await user_cache.cache_user(user)
+    except REDIS_ERRORS as exc:
+        logger.warning("Avatar committed but user cache update failed for %s: %s", user_id, exc)
     await asyncio.to_thread(release_replaced_avatar, previous_avatar, user.avatar)
     success_msg = Messages.success("avatar_update_success", lang)
     return {"message": success_msg, "avatar": user.avatar}

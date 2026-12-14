@@ -14,9 +14,9 @@ import type { Connection, DiagramNode } from '@/types'
 import {
   BRIDGE_DIMENSION_LABEL_ID,
   BRIDGE_MAP_UID_DATA_KEY,
-  findBridgePairSide,
   isBridgeMapPairNode,
   readBridgePairIndex,
+  readBridgePairSide,
   stampBridgePairData,
   takeBridgeMapStableId,
 } from '@/utils/bridgeMapIdentity'
@@ -28,7 +28,7 @@ import {
 import { BRIDGE_PAIR_FONT, bridgePairContentBox } from '@/utils/bridgeMapPairBox'
 import { placeBridgeSerpentine } from '@/utils/bridgeMapSerpentine'
 
-import { learningSheetLayoutSecondary } from './mindMapLearningSheet'
+import { learningSheetLayoutSecondary, learningSheetLayoutText } from './mindMapLearningSheet'
 import type { SpecLoaderResult } from './types'
 
 const BRIDGE_VERTICAL_GAP = 5
@@ -44,11 +44,15 @@ function pairFontSize(node: DiagramNode | undefined): number {
 
 /** Section box. A measured browser box wins. Otherwise the wrapped text box. */
 function pairBox(
-  node: DiagramNode | undefined,
+  node: DiagramNode,
   measured: { width: number; height: number } | undefined
 ): { width: number; height: number } {
-  const gloss = node ? learningSheetLayoutSecondary(node) : ''
-  const estimated = bridgePairContentBox(node?.text ?? '', gloss, pairFontSize(node))
+  if (measured && measured.width > 0 && measured.height > 0) return measured
+  const estimated = bridgePairContentBox(
+    learningSheetLayoutText(node),
+    learningSheetLayoutSecondary(node),
+    pairFontSize(node)
+  )
   return {
     width: measured?.width != null && measured.width > 0 ? measured.width : estimated.width,
     height: measured?.height != null && measured.height > 0 ? measured.height : estimated.height,
@@ -133,21 +137,22 @@ export function recalculateBridgeMapLayout(
 
   const centerY = DEFAULT_CENTER_Y
 
-  const boxFor = (id: string): { width: number; height: number } =>
-    pairBox(
-      nodes.find((item) => item.id === id),
-      nodeDimensions[id]
-    )
-
   const pairNodes = nodes.filter((n) => isBridgeMapPairNode(n))
   const otherNodes = nodes.filter((n) => !isBridgeMapPairNode(n))
 
   if (pairNodes.length === 0) return nodes
 
-  const maxPairIndex = pairNodes.reduce((max, n) => {
-    const idx = readBridgePairIndex(n)
-    return idx > max ? idx : max
-  }, -1)
+  // Pair indices can be sparse after a delete. Visit only actual pairs.
+  const pairs = new Map<number, { left?: DiagramNode; right?: DiagramNode }>()
+  for (const node of pairNodes) {
+    const index = readBridgePairIndex(node)
+    const side = readBridgePairSide(node)
+    if (!side || index < 0) continue
+    const pair = pairs.get(index) ?? {}
+    // Match BridgeOverlay's last word per side. Earlier duplicates stay visible as loose words.
+    pair[side] = node
+    pairs.set(index, pair)
+  }
 
   const origin = resolveBridgePairOrigin(nodes, nodeDimensions, centerY)
   const result = otherNodes.map((n) => {
@@ -166,12 +171,13 @@ export function recalculateBridgeMapLayout(
     lowerWidth: number
     lowerHeight: number
   }> = []
-  for (let i = 0; i <= maxPairIndex; i += 1) {
-    const leftNode = findBridgePairSide(pairNodes, i, 'left')
-    const rightNode = findBridgePairSide(pairNodes, i, 'right')
+  const unplaced = new Set(pairNodes)
+  for (const [, { left: leftNode, right: rightNode }] of [...pairs].sort(([a], [b]) => a - b)) {
     if (!leftNode || !rightNode) continue
-    const leftBox = boxFor(leftNode.id)
-    const rightBox = boxFor(rightNode.id)
+    unplaced.delete(leftNode)
+    unplaced.delete(rightNode)
+    const leftBox = pairBox(leftNode, nodeDimensions[leftNode.id])
+    const rightBox = pairBox(rightNode, nodeDimensions[rightNode.id])
     sequence.push({
       left: leftNode,
       right: rightNode,
@@ -188,8 +194,13 @@ export function recalculateBridgeMapLayout(
     verticalGap,
     BRIDGE_GAP_BETWEEN_PAIRS
   )
+  let freeX = origin.pairStartX
   sequence.forEach((pair, index) => {
     const place = placed[index]
+    freeX = Math.max(
+      freeX,
+      place.x + Math.max(pair.upperWidth, pair.lowerWidth) + BRIDGE_GAP_BETWEEN_PAIRS
+    )
     result.push({
       ...pair.left,
       position: { x: place.x, y: place.upperY },
@@ -200,7 +211,21 @@ export function recalculateBridgeMapLayout(
     })
   })
 
-  return result
+  if (!unplaced.size) return result
+
+  // The overlay counts only complete pairs when turning rows. Park loose words
+  // beyond those columns without changing their ids, pair addresses or row turns.
+  for (const node of unplaced) {
+    const box = pairBox(node, nodeDimensions[node.id])
+    const y =
+      readBridgePairSide(node) === 'right'
+        ? centerY + verticalGap
+        : centerY - verticalGap - box.height
+    result.push({ ...node, position: { x: freeX, y } })
+    freeX += box.width + BRIDGE_GAP_BETWEEN_PAIRS
+  }
+  const byId = new Map(result.map((node) => [node.id, node]))
+  return nodes.map((node) => byId.get(node.id) ?? node)
 }
 
 /**

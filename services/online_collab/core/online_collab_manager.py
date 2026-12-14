@@ -64,8 +64,8 @@ from services.online_collab.core.online_collab_stop import (
 from services.online_collab.lifecycle.online_collab_expiry import (
     DURATION_TODAY,
     is_online_collab_expired,
-    redis_ttl_seconds_for_expires_at,
 )
+from services.online_collab.lifecycle.online_collab_join_helpers import restore_online_collab_redis_from_db_row
 from services.online_collab.lifecycle.online_collab_session_fields import (
     backfill_online_collab_expiry_if_needed,
 )
@@ -75,7 +75,6 @@ from services.online_collab.lifecycle.online_collab_single_owner_session import 
 from services.online_collab.lifecycle.online_collab_visibility_helpers import (
     ONLINE_COLLAB_VISIBILITY_NETWORK,
     ONLINE_COLLAB_VISIBILITY_ORGANIZATION,
-    clear_expired_online_collab_session,
     diagram_online_collab_visibility,
     user_may_join_diagram_online_collab,
 )
@@ -91,12 +90,15 @@ from services.online_collab.participant.online_collab_participant_ops import (
     remove_participant_from_online_collab,
 )
 from services.online_collab.redis.online_collab_redis_keys import (
+    code_to_diagram_key,
     destroy_lock_key,
     idle_scores_key,
     organization_registry_keys,
     participants_key,
     purge_online_collab_redis_keys,
     registry_network_key,
+    session_closing_key,
+    session_key,
     session_meta_key,
 )
 from services.online_collab.redis.online_collab_redis_locks import (
@@ -203,8 +205,7 @@ class OnlineCollabManager:
         """
         redis = get_async_redis()
         if not redis:
-            logger.warning("[OnlineCollabMgr] create_session skipped ??Redis unavailable code=%s", code)
-            return
+            raise RedisError("Redis unavailable during workshop creation")
         now = int(time.time())
         bound_label = ",".join(str(int(item)) for item in (extra_org_ids or []) if item != org_id)
         meta = {
@@ -243,6 +244,7 @@ class OnlineCollabManager:
             )
         except (RedisError, OSError, TypeError, RuntimeError) as exc:
             logger.warning("[OnlineCollabMgr] create_session Redis error code=%s: %s", code, exc)
+            raise
 
     async def destroy_session(
         self,
@@ -333,7 +335,8 @@ class OnlineCollabManager:
             )
 
         try:
-            await purge_online_collab_redis_keys(redis, code)
+            if not await purge_online_collab_redis_keys(redis, code, diagram_id):
+                return False
         except (RedisError, OSError, TypeError, RuntimeError) as exc:
             logger.warning(
                 "[OnlineCollabMgr] destroy_session: purge error code=%s reason=%s: %s",
@@ -390,54 +393,30 @@ class OnlineCollabManager:
         await self.touch_activity(code)
 
     async def touch_activity(self, code: str) -> None:
-        """
-        Record diagram collaborative activity for idle tracking.
-
-        Pipeline:
-          - HSET session_meta last_activity=now
-          - ZADD idle_scores{code: now}
-          - EXPIRE session_meta <SAFETY_TTL> GT  (Redis 7.0+; no-op on older)
-
-        ``EXPIRE ... GT`` only applies when the new TTL would be *greater*
-        than the current TTL ??this keeps session_meta alive during long
-        active sessions if someone has previously shortened the TTL (e.g.
-        during an idle-eviction race) while never overriding the
-        session-level expires_at. On Redis <7.0 the GT flag is unrecognised
-        and the command raises, which we swallow.
-        """
+        """A late leave or heartbeat must not recreate a purged room without a TTL."""
         redis = get_async_redis()
         if not redis:
             return
         now = int(time.time())
-        safety_ttl_sec = 3600
         try:
-            async with redis.pipeline(transaction=False) as pipe:
-                pipe.hset(session_meta_key(code), "last_activity", str(now))
-                pipe.zadd(idle_scores_key(), {code: float(now)})
-                await pipe.execute()
-            try:
-                await redis.execute_command(
-                    "EXPIRE",
-                    session_meta_key(code),
-                    safety_ttl_sec,
-                    "GT",
-                )
-            except RedisError as exp_exc:
-                logger.debug(
-                    "[OnlineCollabMgr] touch_activity EXPIRE GT skipped code=%s: %s",
-                    code,
-                    exp_exc,
-                )
+            updated = await redis.eval(
+                """
+                if redis.call('EXISTS', KEYS[1], KEYS[2]) ~= 2 then return 0 end
+                redis.call('HSET', KEYS[1], 'last_activity', ARGV[1])
+                return 1
+                """,
+                2,
+                session_meta_key(code),
+                session_key(code),
+                now,
+            )
+            if not updated:
+                return
+            await redis.zadd(idle_scores_key(), {code: float(now)}, xx=True)
             invalidate_session_meta(code)
             logger.debug("[OnlineCollabMgr] activity_touched code=%s ts=%s", code, now)
         except (RedisError, OSError, TypeError, RuntimeError) as exc:
             logger.debug("[OnlineCollabMgr] touch_activity Redis error code=%s: %s", code, exc)
-
-    def redis_ttl_seconds_for_diagram(self, diagram: Diagram) -> int:
-        """Redis ttl seconds for diagram."""
-        if diagram.workshop_expires_at:
-            return redis_ttl_seconds_for_expires_at(diagram.workshop_expires_at)
-        return ONLINE_COLLAB_SESSION_TTL
 
     async def finalize_join_after_load(
         self,
@@ -450,9 +429,7 @@ class OnlineCollabManager:
     ) -> Optional[Dict[str, Any]]:
         """Authorize join, add participant keys, return workshop info or None."""
         await backfill_online_collab_expiry_if_needed(diagram, db)
-        if diagram.workshop_expires_at and is_online_collab_expired(diagram.workshop_expires_at):
-            if redis:
-                await clear_expired_online_collab_session(diagram, db, redis)
+        if diagram.workshop_code != code or is_online_collab_expired(diagram.workshop_expires_at):
             return None
 
         vis = diagram_online_collab_visibility(diagram)
@@ -471,24 +448,32 @@ class OnlineCollabManager:
             logger.error("[OnlineCollabMgr] Redis client not available")
             return None
 
-        p_key = participants_key(code)
-        member_key = str(user_id)
-        join_ts = str(int(time.time()))
-        try:
-            result = await evalsha_with_reload(
+        async def admit() -> int:
+            return await evalsha_with_reload(
                 redis,
                 JOIN_CAP_SCRIPT_NAME,
-                1,
-                p_key,
-                member_key,
+                4,
+                participants_key(code),
+                session_key(code),
+                session_closing_key(code),
+                code_to_diagram_key(code),
+                str(user_id),
                 str(ONLINE_COLLAB_MAX_PARTICIPANTS),
                 str(ONLINE_COLLAB_PARTICIPANTS_TTL),
-                join_ts,
+                str(int(time.time())),
+                diagram_id,
             )
+
+        try:
+            result = await admit()
+            if result == -2 and await restore_online_collab_redis_from_db_row(db, redis, code, diagram):
+                result = await admit()
         except (RedisError, TypeError, AttributeError, RuntimeError, OSError) as exc:
             logger.warning("[OnlineCollabMgr] Participant cap check failed: %s", exc)
             return None
 
+        if result == -2:
+            return None
         if result == -1:
             logger.warning(
                 "[OnlineCollabMgr] Room full workshop=%s max=%s",

@@ -18,6 +18,7 @@ import {
   taskIsActionable,
   taskTheme,
 } from '@/composables/auth/thinkingCoinsUpgradeUi'
+import { useThinkingCoinReturn } from '@/composables/auth/useThinkingCoinPayment'
 import { formatThinkingCoinBalance, useThinkingCoins } from '@/composables/auth/useThinkingCoins'
 import { eventBus } from '@/composables/core/useEventBus'
 import { useAuthStore } from '@/stores'
@@ -30,6 +31,7 @@ const authStore = useAuthStore()
 const {
   wallet,
   ledger,
+  ledgerLoading,
   loading,
   fetchWallet,
   fetchLedger,
@@ -40,9 +42,8 @@ const {
 
 const tasksOpen = ref(false)
 const ledgerOpen = ref(false)
-const ledgerPage = ref(1)
-const ledgerLoading = ref(false)
 const ordersOpen = ref(false)
+const orderRevision = ref(0)
 const couponOpen = ref(false)
 const subscriptionSectionRef = ref<InstanceType<typeof ThinkingCoinsSubscriptionSection> | null>(
   null
@@ -53,7 +54,7 @@ const balanceText = computed(() =>
   formatThinkingCoinBalance(wallet.value?.balance ?? authStore.user?.thinkingCoins?.balance ?? 0)
 )
 const isWalletEligible = computed(
-  () => wallet.value?.eligible === true || authStore.user?.thinkingCoins?.eligible === true
+  () => wallet.value?.eligible ?? authStore.user?.thinkingCoins?.eligible ?? false
 )
 const earnTasks = computed(() => wallet.value?.earn_tasks ?? [])
 
@@ -79,41 +80,28 @@ function taskStatusHint(task: ThinkingCoinEarnTask): string {
   return task.status_hint ?? ''
 }
 
-async function loadWallet() {
-  await fetchWallet()
-}
-
-async function loadLedgerPage(page: number, append: boolean): Promise<boolean> {
-  return (await fetchLedger(page, LEDGER_PAGE_SIZE, append)) !== null
-}
-
-async function toggleLedger() {
+function toggleLedger() {
   ledgerOpen.value = !ledgerOpen.value
-  if (!ledgerOpen.value) {
-    return
-  }
-  ledgerPage.value = 1
-  ledgerLoading.value = true
-  try {
-    await loadLedgerPage(1, false)
-  } finally {
-    ledgerLoading.value = false
-  }
+  if (ledgerOpen.value) void fetchLedger(1, LEDGER_PAGE_SIZE)
 }
+
+function refreshBalance() {
+  void fetchWallet()
+  if (ledgerOpen.value) void fetchLedger(1, LEDGER_PAGE_SIZE)
+}
+
+function refreshOrders() {
+  orderRevision.value++
+  refreshBalance()
+}
+
+useThinkingCoinReturn(refreshOrders)
 
 async function loadMoreLedger() {
-  if (ledgerLoading.value || !ledgerHasMore.value) {
+  if (ledgerLoading.value || !ledgerHasMore.value || !ledger.value) {
     return
   }
-  ledgerLoading.value = true
-  try {
-    const nextPage = ledgerPage.value + 1
-    if (await loadLedgerPage(nextPage, true)) {
-      ledgerPage.value = nextPage
-    }
-  } finally {
-    ledgerLoading.value = false
-  }
+  await fetchLedger(ledger.value.page + 1, LEDGER_PAGE_SIZE, true)
 }
 
 async function focusSchoolSubscription(): Promise<void> {
@@ -154,11 +142,11 @@ const offFocusSchool = eventBus.on('thinking_coins:focus_school', () => {
 onScopeDispose(offFocusSchool)
 
 onMounted(() => {
-  void loadWallet()
+  void fetchWallet()
 })
 
 const offConfigUpdated = eventBus.on('thinking_coins:config_updated', () => {
-  void loadWallet()
+  void fetchWallet()
 })
 onScopeDispose(offConfigUpdated)
 
@@ -166,7 +154,7 @@ function onWalletVisibilityChange(): void {
   if (typeof document === 'undefined' || document.visibilityState !== 'visible') {
     return
   }
-  void loadWallet()
+  refreshOrders()
 }
 if (typeof document !== 'undefined') {
   document.addEventListener('visibilitychange', onWalletVisibilityChange)
@@ -367,13 +355,17 @@ if (typeof document !== 'undefined') {
       v-if="isWalletEligible"
       ref="subscriptionSectionRef"
       class="mt-5"
-      @credited="loadWallet"
     />
 
-    <ThinkingCoinsOrdersModal v-model="ordersOpen" />
+    <ThinkingCoinsOrdersModal
+      v-if="isWalletEligible"
+      v-model="ordersOpen"
+      :revision="orderRevision"
+      @refresh="refreshOrders"
+    />
     <ThinkingCoinsCouponRedeemModal
       v-model="couponOpen"
-      @credited="loadWallet"
+      @credited="refreshBalance"
     />
   </div>
 </template>

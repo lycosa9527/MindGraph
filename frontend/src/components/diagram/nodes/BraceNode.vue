@@ -262,6 +262,7 @@ function handleBranchMovePointerUp(event: MouseEvent): void {
       auto-wrap
       @save="handleTextSave"
       @cancel="handleEditCancel"
+      @close="handleEditCancel"
       @edit-start="isEditing = true"
     />
 

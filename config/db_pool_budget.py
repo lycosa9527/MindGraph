@@ -25,6 +25,22 @@ DEFAULT_SYNC_POOL_SIZE = 1
 DEFAULT_SYNC_MAX_OVERFLOW = 1
 
 
+def validate_pool_limits(
+    async_pool_size: int,
+    async_max_overflow: int,
+    sync_pool_size: int,
+    sync_max_overflow: int,
+    pool_timeout: int,
+) -> None:
+    """Reject unbounded QueuePool settings before constructing either engine."""
+    if min(async_pool_size, sync_pool_size) <= 0:
+        raise ValueError("DATABASE_ASYNC_POOL_SIZE and DATABASE_SYNC_POOL_SIZE must be positive")
+    if min(async_max_overflow, sync_max_overflow) < 0:
+        raise ValueError("DATABASE_ASYNC_MAX_OVERFLOW and DATABASE_SYNC_MAX_OVERFLOW must be nonnegative")
+    if pool_timeout <= 0:
+        raise ValueError("DATABASE_POOL_TIMEOUT must be positive")
+
+
 def uvicorn_worker_slots() -> int:
     """Worker count the launcher will start when this env is applied."""
     raw = (os.getenv("UVICORN_WORKERS") or os.getenv("WEB_CONCURRENCY") or "").strip()

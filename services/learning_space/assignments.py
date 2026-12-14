@@ -8,6 +8,7 @@ Proprietary License
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 from datetime import UTC, datetime
 from typing import Any
@@ -15,6 +16,7 @@ from uuid import uuid4
 
 from fastapi import HTTPException, status
 from sqlalchemy import delete, func, or_, select
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -68,9 +70,13 @@ from services.learning_space.thumbnail_submit import (
     thumbnail_not_before,
 )
 from services.learning_space.students import count_class_students
+from services.diagram.postgres_text import postgres_diagram_payload
 from services.diagram.spec_coerce import coerce_diagram_spec
+from services.redis.cache._redis_diagram_cache_helpers import diagram_spec_size_error
+from services.redis.cache._redis_diagram_db import _reserve_diagram_id
 from services.redis.cache.redis_diagram_cache import get_diagram_cache
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS, DATABASE_ERRORS
+from utils.auth.school_tier import max_diagrams_for_user_id
 from utils.db.session_open import system_rls_session
 
 logger = logging.getLogger(__name__)
@@ -345,13 +351,11 @@ async def get_or_create_submission(
     assert_assignment_visible_to_learner(assignment)
     assignment_id = int(assignment.id)
     student_id = int(student.id)
-    result = await db.execute(
-        select(LearningSubmission).where(
-            LearningSubmission.assignment_id == assignment_id,
-            LearningSubmission.student_user_id == student_id,
-        )
+    lookup = select(LearningSubmission).where(
+        LearningSubmission.assignment_id == assignment_id,
+        LearningSubmission.student_user_id == student_id,
     )
-    submission = result.scalar_one_or_none()
+    submission = (await db.execute(lookup)).scalar_one_or_none()
     if submission is not None and submission.diagram_id:
         if submission.status != SUBMISSION_STATUS_SUBMITTED:
             await ensure_student_homework_diagram_title(student, assignment, str(submission.diagram_id))
@@ -382,72 +386,63 @@ async def get_or_create_submission(
         int(student.id),
         assignment.title,
     )
-    try:
-        save_ok, new_id, save_err = await cache.save_diagram(
-            user_id=int(student.id),
-            diagram_id=None,
-            title=title,
-            diagram_type=diagram_type,
-            spec=spec,
-            language=language,
-            thumbnail=thumbnail,
-            organization_id=organization_id,
-        )
-    except BACKGROUND_INFRA_ERRORS as exc:
-        logger.warning(
-            "[LearningSpace] Diagram save unavailable assignment=%s student=%s: %s",
-            assignment_id,
-            student_id,
-            exc,
-        )
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Diagram service unavailable",
-        ) from exc
-    if not save_ok or not new_id:
-        logger.warning(
-            "[LearningSpace] Failed to create student diagram assignment=%s student=%s err=%s",
-            assignment_id,
-            student_id,
-            save_err,
-        )
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=save_err or "Failed to create student diagram",
-        )
+    title, spec, thumbnail = postgres_diagram_payload(title, spec, thumbnail)
+    size_error = diagram_spec_size_error(spec, json.dumps(spec))
+    if size_error:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=size_error)
 
-    if submission is None:
-        org_id = int(assignment.organization_id) if assignment.organization_id else organization_id
-        if org_id is None:
-            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Missing organization")
-        submission = LearningSubmission(
-            assignment_id=assignment_id,
-            student_user_id=student_id,
-            organization_id=int(org_id),
-            diagram_id=str(new_id),
-            status=SUBMISSION_STATUS_DRAFT,
+    try:
+        # Claim the unique pair before consuming quota. A concurrent insert
+        # waits for the winner; the next READ COMMITTED statement sees its ID.
+        if submission is None:
+            org_id = assignment.organization_id or organization_id
+            if org_id is None:
+                raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Missing organization")
+            await db.execute(
+                pg_insert(LearningSubmission)
+                .values(
+                    assignment_id=assignment_id,
+                    student_user_id=student_id,
+                    organization_id=org_id,
+                    status=SUBMISSION_STATUS_DRAFT,
+                )
+                .on_conflict_do_nothing(index_elements=["assignment_id", "student_user_id"])
+            )
+        # Existing submissions may also have an empty diagram slot. Refresh
+        # the identity map after waiting for another opener's row lock.
+        locked = await db.execute(lookup.with_for_update().execution_options(populate_existing=True))
+        submission = locked.scalar_one()
+        if submission.diagram_id:
+            await db.commit()
+            return submission
+        assert_can_edit_submission(assignment, submission)
+        cap = await max_diagrams_for_user_id(db, student_id)
+        new_id, save_error = await _reserve_diagram_id(db, student_id, cap)
+        if not new_id:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=save_error or "Failed to create student diagram",
+            )
+        # The cache save API commits independently. Keep both rows in this
+        # transaction and let the cache load the new detail on demand.
+        db.add(
+            Diagram(
+                id=new_id,
+                user_id=student_id,
+                title=title,
+                diagram_type=diagram_type,
+                spec=spec,
+                language=language,
+                thumbnail=thumbnail,
+            )
         )
-        db.add(submission)
-    else:
-        submission.diagram_id = str(new_id)
+        submission.diagram_id = new_id
         if submission.status == SUBMISSION_STATUS_RETURNED:
             submission.status = SUBMISSION_STATUS_DRAFT
-    try:
         await db.commit()
-        await db.refresh(submission)
-    except IntegrityError:
+    except HTTPException:
         await db.rollback()
-        logger.warning(
-            "[LearningSpace] Open assignment raced assignment=%s student=%s",
-            assignment_id,
-            student_id,
-        )
-        return await _submission_after_insert_race(
-            db,
-            assignment_id,
-            student_id,
-            detail="Failed to create student diagram",
-        )
+        raise
     except DATABASE_ERRORS as exc:
         await db.rollback()
         logger.error(
@@ -460,6 +455,7 @@ async def get_or_create_submission(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Failed to create student diagram",
         ) from exc
+    await cache.invalidate_user_list(student_id)
     logger.info(
         "[LearningSpace] Opened assignment=%s class=%s student=%s submission=%s diagram=%s",
         assignment_id,

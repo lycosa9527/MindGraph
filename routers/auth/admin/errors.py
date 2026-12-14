@@ -14,7 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from models.domain.error_event import ErrorEvent, ErrorGroup
 from routers.auth.dependencies import get_async_db_with_request_rls, require_settings_errors
 from services.monitoring.alert_dispatcher import AlertDispatcher
-from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from services.utils.error_types import DATABASE_ERRORS
 from services.utils.typing_helpers import result_rowcount
 from utils.auth.admin_scope import AdminScope
 
@@ -211,7 +211,7 @@ async def error_collection_summary(
             top_groups_24h=[_group_item(row) for row in top_groups_rows],
             alert_config=AlertDispatcher.config_summary(),
         )
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except DATABASE_ERRORS as exc:
         logger.error("Failed to load error summary: %s", exc)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -259,7 +259,7 @@ async def list_error_events(
         logger.info("Admin %s listed error events page=%s", scope.actor.phone, page)
         meta = _pagination(total, page, page_size)
         return PaginatedEventsResponse(events=[_event_item(row) for row in rows], **meta)
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except DATABASE_ERRORS as exc:
         logger.error("Failed to list error events: %s", exc)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -281,7 +281,7 @@ async def get_error_event(
         logger.info("Admin %s viewed error event %s", scope.actor.phone, event_id)
         item = _event_item(row)
         return ErrorEventDetail(**item.model_dump(), stacktrace=row.stacktrace)
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except DATABASE_ERRORS as exc:
         logger.error("Failed to load error event %s: %s", event_id, exc)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -326,7 +326,7 @@ async def list_error_groups(
         logger.info("Admin %s listed error groups page=%s", scope.actor.phone, page)
         meta = _pagination(total, page, page_size)
         return PaginatedGroupsResponse(groups=[_group_item(row) for row in rows], **meta)
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except DATABASE_ERRORS as exc:
         logger.error("Failed to list error groups: %s", exc)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -349,7 +349,8 @@ async def mute_error_group(
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Error group not found")
         logger.info("Admin %s set group %s muted=%s", scope.actor.phone, group_id, body.muted)
         return {"group_id": group_id, "muted": body.muted}
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except DATABASE_ERRORS as exc:
+        await session.rollback()
         logger.error("Failed to mute error group %s: %s", group_id, exc)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,

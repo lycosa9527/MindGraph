@@ -5,6 +5,31 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.269] - 2026-12-14
+
+> **An Alipay pack still settles if the buyer never comes back, and a thinking map keeps the box it measured when it is edited or opened again.**
+
+### Fixed
+
+- **Thinking-coin checkout** — The wallet and the upgrade cards share one cashier in the same window. Coming back from Alipay waits until the stored order is paid, then credits the wallet once. The same quote submitted again within 15 minutes keeps the merchant number, and reopening the cashier does not extend that deadline. A charge Alipay confirms after the local checkout expired still settles once. A success that conflicts with a closed trade is held for review and does not issue coins or access.
+- **Payment records** — Migration `0194` refuses duplicate trade numbers, notify ids, and agreement ids, and allows one open subscription per person and listing. A thinking-coin purchase writes one ledger credit. A paid pack whose credit does not match the order is flagged `coin_credit_mismatch` and is not adjusted by the migration. Workers query due checkouts every 30 seconds; the first lookup is due after two minutes. After 24 hours an unresolved trade is closed for statement review. See [`docs/architecture/alipay_operations.md`](docs/architecture/alipay_operations.md).
+- **Knowledge files** — An extract left in processing for 15 minutes can be retried. A failed replacement keeps the previous searchable version. An upload that is too large, the wrong type, or past the package file limit is refused before it is stored.
+- **Workshop save** — A newer unsaved edit is not overwritten by an older save, and repeating the same update does not apply it twice.
+- **Thinking maps and mind maps** — Measuring one label no longer shrinks the next bubble, oval, or flow step. Reopening a mind map does not carry a fractional offset into the next alignment, and wrapped text uses the height it will paint. Enter, collapse, summary, and paste keep a branch with its icons and summary. A new child is measured from its own label and font. A flow step keeps its secondary line when it moves, and a picture stays clear of the next step. A bridge pair is cut, pasted, and deleted together. A tree leaf stays on its category after a second load. A brace label clears the last part. Restacking a double-bubble picture does not shrink the ovals or drift.
+- **API-key counters** — Each accepted request updates PostgreSQL in one commit. The Redis usage flush is removed. Pause API-key traffic and let the old flush finish before this deploy. See [`docs/db-tuning.md`](docs/db-tuning.md).
+
+### Changed
+
+- **Caches** — User, organization, and diagram rows stay in PostgreSQL. A Redis fill is best effort and is not proof that the transaction committed.
+- **Subscriptions** — New recurring signups stay off until `ALIPAY_RECURRING_COLLECTION_ENABLED` is true. Existing agreements can still be viewed and cancelled. Live checkout needs the seller PID unless the app certificate names it, a complete certificate bundle or a public-key pair, and an HTTPS notify origin with no path.
+- **CI** — The backend job installs PostgreSQL and Redis and runs the disposable-database and cache tests with the focused suite.
+
+### Tests
+
+- [`tests/test_markets_checkout.py`](tests/test_markets_checkout.py), [`tests/test_markets_postgres.py`](tests/test_markets_postgres.py), [`tests/test_alipay_sdk.py`](tests/test_alipay_sdk.py), and [`frontend/tests/thinkingCoinPayment.spec.ts`](frontend/tests/thinkingCoinPayment.spec.ts) cover checkout, settlement, and the return credit.
+- [`tests/db/test_fresh_migrations.py`](tests/db/test_fresh_migrations.py), [`tests/db/test_transaction_boundaries.py`](tests/db/test_transaction_boundaries.py), [`tests/test_knowledge_document_transactions.py`](tests/test_knowledge_document_transactions.py), [`tests/test_workshop_persistence_order.py`](tests/test_workshop_persistence_order.py), and [`tests/test_entity_cache_consistency.py`](tests/test_entity_cache_consistency.py) cover migrations, transactions, knowledge files, workshop saves, and cache consistency.
+- [`frontend/tests/layoutMeasurementIsolation.spec.ts`](frontend/tests/layoutMeasurementIsolation.spec.ts), [`frontend/tests/mindMapStructuralEdits.spec.ts`](frontend/tests/mindMapStructuralEdits.spec.ts), [`frontend/tests/mapLayoutRoundTrip.spec.ts`](frontend/tests/mapLayoutRoundTrip.spec.ts), [`frontend/tests/flowMapEditing.spec.ts`](frontend/tests/flowMapEditing.spec.ts), and [`frontend/tests/thinkingMapLayoutInvariants.spec.ts`](frontend/tests/thinkingMapLayoutInvariants.spec.ts) cover measurement isolation and map edits.
+
 ## [5.180.268] - 2026-12-14
 
 > **A diagram inserted in the course builder stays at the size it was fitted to, and a SmartEdu teaching-design page sent to a seminar uploads as that lesson file.**

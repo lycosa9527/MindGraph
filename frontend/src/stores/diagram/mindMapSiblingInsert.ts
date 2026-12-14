@@ -3,13 +3,13 @@
  * Connection-list order under a parent is the sibling SoT — no full spec reload.
  */
 import { BRANCH_NODE_HEIGHT, DEFAULT_NODE_WIDTH } from '@/composables/diagrams/layoutConfig'
-import { mindMapAdaptiveBranchGap, mindMapAdaptiveSiblingGap } from '@/config/mindMapAdaptiveGaps'
+import { mindMapAdaptiveSiblingGap } from '@/config/mindMapAdaptiveGaps'
 import { resolveMindMapNodeShape } from '@/config/mindMapDiagramStyles'
 import { resolveMindMapTopicBorderColor } from '@/config/mindMapGeometry'
-import type { Connection, DiagramNode, NodeStyle } from '@/types'
+import type { Connection, DiagramData, DiagramNode, NodeStyle } from '@/types'
 import {
   type MindMapSideChar,
-  isMindMapAssociationConnection,
+  isMindMapTreeConnection,
   mindMapBranchDataFields,
   mindMapNodeDepth,
   mindMapNodeSide,
@@ -22,16 +22,17 @@ import { MINDMAP_NODE_UID_DATA_KEY, readMindMapNodeUid } from '@/utils/mindMapNo
 import { recordMindMapSiblingInsertFailure } from '@/utils/mindMapSiblingDebug'
 import {
   applyMindMapIncrementalTopLevelSiblingLayout,
+  buildVisibleMindMapChildrenMap,
   settleMindMapPreserveYLayout,
 } from '@/utils/mindMapSideStacking'
 import type { NodeShape } from '@/utils/nodeShapeStyle'
 import { safeRandomUUID } from '@/utils/safeRandomUUID'
 
 import {
-  buildMindMapChildrenMapByConnectionOrder,
   buildMindMapStyleForNewBranchNode,
   resolveMindMapLiveSiblingStyle,
 } from './mindMapStylePreservation'
+import { createMindMapBoxMeasurer } from './mindMapTextEditSize'
 
 export type InsertMindMapSiblingPosition = 'above' | 'below'
 
@@ -56,6 +57,12 @@ export type InsertMindMapSiblingInPlaceOptions = {
   themeId?: string | null
   /** Existing per-node styles — used to match same-row siblings. */
   nodeStyles?: Record<string, NodeStyle>
+  numbering?: Pick<
+    DiagramData,
+    | '_mindmap_branch_numbering'
+    | '_mindmap_branch_numbering_prefix'
+    | '_mindmap_branch_numbering_nested'
+  >
   /** Collapsed nodes — settle must ignore hidden fans (same as layout). */
   collapsedNodeIds?: ReadonlySet<string>
 }
@@ -143,17 +150,6 @@ function withShiftedY(node: DiagramNode, delta: number): DiagramNode {
   }
 }
 
-function estimateNewBranchDims(
-  anchor: DiagramNode | undefined,
-  widths?: Record<string, number>,
-  heights?: Record<string, number>
-): { width: number; height: number } {
-  // Prefer neighbor size so gaps match before first DOM measure.
-  const width = anchor ? nodeLayoutWidth(anchor, widths) : DEFAULT_NODE_WIDTH
-  const height = anchor ? nodeLayoutHeight(anchor, heights) : BRANCH_NODE_HEIGHT
-  return { width, height }
-}
-
 /**
  * Sibling ids under a parent for insert/Y SoT.
  * Topic L1: same side only — left/right are separate stacks.
@@ -165,7 +161,7 @@ function siblingIdsForInsert(
   nodes: DiagramNode[]
 ): string[] {
   const targets = connections
-    .filter((c) => c.source === parentId && !isMindMapAssociationConnection(c))
+    .filter((c) => c.source === parentId && isMindMapTreeConnection(c))
     .map((c) => c.target)
   if (parentId !== 'topic' || side == null) return targets
   const wanted = mindMapSideFromChar(side)
@@ -221,12 +217,8 @@ function resolveInsertContext(
     }
     const siblings = siblingIdsForInsert(connections, parentId, side, nodes)
     const insertIndex = Math.min(options.insertIndex, siblings.length)
-    const anchorNodeId =
-      options.anchorNodeId ??
-      options.afterNodeId ??
-      siblings[Math.max(0, insertIndex - 1)] ??
-      siblings[0] ??
-      null
+    // An absolute index overrides both the relative anchor and direction.
+    const anchorNodeId = siblings[Math.max(0, insertIndex - 1)] ?? null
     return { parentId, insertIndex, anchorNodeId, side }
   }
 
@@ -324,7 +316,7 @@ function isTopicChildOnSide(
   nodes: DiagramNode[],
   connections: Connection[]
 ): boolean {
-  if (connection.source !== 'topic') return false
+  if (connection.source !== 'topic' || !isMindMapTreeConnection(connection)) return false
   return mindMapNodeSide(connection.target, { nodes, connections }) === mindMapSideFromChar(side)
 }
 
@@ -371,14 +363,16 @@ function spliceParentConnections(
     return result
   }
 
-  const siblingConns = connections.filter((c) => c.source === parentId)
+  const siblingConns = connections.filter(
+    (c) => c.source === parentId && isMindMapTreeConnection(c)
+  )
   const nextSiblings = siblingConns.slice()
   nextSiblings.splice(insertIndex, 0, newConn)
 
   const result: Connection[] = []
   let siblingsEmitted = false
   for (const conn of connections) {
-    if (conn.source === parentId) {
+    if (conn.source === parentId && isMindMapTreeConnection(conn)) {
       if (!siblingsEmitted) {
         result.push(...nextSiblings)
         siblingsEmitted = true
@@ -395,10 +389,7 @@ function spliceParentConnections(
 
 function shapeOfNode(node: DiagramNode | undefined, diagramStyleId?: string | null): NodeShape {
   if (!node) return 'rounded'
-  return resolveMindMapNodeShape(
-    { id: node.id, type: node.type ?? 'branch', style: node.style },
-    diagramStyleId
-  )
+  return resolveMindMapNodeShape(node, diagramStyleId)
 }
 
 function applyInPlaceYLayout(
@@ -407,13 +398,12 @@ function applyInPlaceYLayout(
   options: {
     newNodeId: string
     parentId: string
-    isTopLevel: boolean
-    side: 'l' | 'r' | null
+    collapsedNodeIds?: ReadonlySet<string>
     heights?: Record<string, number>
     diagramStyleId?: string | null
   }
 ): DiagramNode[] {
-  const childrenMap = buildMindMapChildrenMapByConnectionOrder(connections)
+  const childrenMap = buildVisibleMindMapChildrenMap(connections, options.collapsedNodeIds)
   const nodeById = new Map(nodes.map((n) => [n.id, n]))
   const newNode = nodeById.get(options.newNodeId)
   if (!newNode?.position) return nodes
@@ -424,18 +414,10 @@ function applyInPlaceYLayout(
     const neighborShape = shapeOfNode(neighbor, options.diagramStyleId)
     const upper = neighborIsUpper ? neighborShape : newShape
     const lower = neighborIsUpper ? newShape : neighborShape
-    return options.isTopLevel
-      ? mindMapAdaptiveBranchGap(upper, lower)
-      : mindMapAdaptiveSiblingGap(upper, lower)
+    return mindMapAdaptiveSiblingGap(upper, lower)
   }
   const newH = nodeLayoutHeight(newNode, options.heights)
-  // L1: only same-side roots participate in vertical stack / shift.
-  const siblings = siblingIdsForInsert(
-    connections,
-    options.parentId,
-    options.isTopLevel ? options.side : null,
-    nodes
-  )
+  const siblings = childrenMap.get(options.parentId) ?? []
   const newIdx = siblings.indexOf(options.newNodeId)
   if (newIdx < 0) return nodes
 
@@ -550,25 +532,8 @@ export function insertMindMapSiblingInPlace(
   }
 
   const layoutSibling = layoutSiblingId ? nodes.find((n) => n.id === layoutSiblingId) : undefined
-  const { width: estimatedWidth, height: estimatedHeight } = estimateNewBranchDims(
-    layoutSibling,
-    options.nodeWidths,
-    options.nodeHeights
-  )
-
   const topic = nodes.find((n) => n.id === 'topic')
   const strokeColor = resolveMindMapTopicBorderColor(topic)
-
-  let x = layoutSibling?.position?.x ?? topic?.position?.x ?? 0
-  if (layoutSibling?.position && side === 'l') {
-    const siblingW = nodeLayoutWidth(layoutSibling, options.nodeWidths)
-    x = layoutSibling.position.x + siblingW - estimatedWidth
-  } else if (!layoutSibling?.position && topic?.position) {
-    x =
-      side === 'r'
-        ? topic.position.x + nodeLayoutWidth(topic, options.nodeWidths) + 40
-        : topic.position.x - estimatedWidth - 40
-  }
 
   const branchIndex =
     typeof layoutSibling?.data?.branchIndex === 'number'
@@ -585,42 +550,50 @@ export function insertMindMapSiblingInPlace(
     nodes
   )
 
-  const newNodeDraft: DiagramNode = {
+  const newNode: DiagramNode = {
     id: newNodeId,
     text: options.text,
     ...(options.textSecondary ? { textSecondary: options.textSecondary } : {}),
     type: 'branch',
-    position: {
-      x,
-      y: layoutSibling?.position?.y ?? topic?.position?.y ?? 0,
-    },
     data: {
       branchIndex,
-      estimatedWidth,
-      estimatedHeight,
       [MINDMAP_NODE_UID_DATA_KEY]: newUid,
       ...mindMapBranchDataFields(mindMapSideFromChar(side), depth),
     },
   }
+  const nextTree = [...nodes, newNode]
   const siblingStyle = resolveMindMapLiveSiblingStyle(
     newNodeId,
-    [...nodes, newNodeDraft],
+    nextTree,
     nextConnections,
     options.nodeStyles
   )
-  const seededStyle = buildMindMapStyleForNewBranchNode(
-    { id: newNodeId, type: 'branch' },
-    nextConnections,
-    {
-      themeId: options.themeId,
-      diagramStyleId: options.diagramStyleId,
-      siblingStyle,
-    }
-  )
-  const newNode: DiagramNode = {
-    ...newNodeDraft,
-    style: { ...seededStyle },
+  const seededStyle = buildMindMapStyleForNewBranchNode(newNode, nextConnections, {
+    themeId: options.themeId,
+    diagramStyleId: options.diagramStyleId,
+    siblingStyle,
+  })
+  newNode.style = { ...seededStyle }
+  const measure = createMindMapBoxMeasurer({
+    ...options.numbering,
+    type: 'mindmap',
+    nodes: nextTree,
+    connections: nextConnections,
+    _mindmap_diagram_style: options.diagramStyleId ?? undefined,
+  })
+  const { width: estimatedWidth, height: estimatedHeight } = measure(newNode)
+  newNode.data = { ...newNode.data, estimatedWidth, estimatedHeight }
+  let x = layoutSibling?.position?.x ?? topic?.position?.x ?? 0
+  if (layoutSibling?.position && side === 'l') {
+    const siblingW = nodeLayoutWidth(layoutSibling, options.nodeWidths)
+    x = layoutSibling.position.x + siblingW - estimatedWidth
+  } else if (!layoutSibling?.position && topic?.position) {
+    x =
+      side === 'r'
+        ? topic.position.x + nodeLayoutWidth(topic, options.nodeWidths) + 40
+        : topic.position.x - estimatedWidth - 40
   }
+  newNode.position = { x, y: layoutSibling?.position?.y ?? topic?.position?.y ?? 0 }
 
   const isTopLevel = parentId === 'topic'
   let nextNodes: DiagramNode[]
@@ -628,12 +601,7 @@ export function insertMindMapSiblingInPlace(
   if (isTopLevel) {
     // Reuse the proven same-side spatial place/shift (not connection-index Y).
     const anchorForLayout = anchorNodeId ?? layoutSiblingId
-    const insertDir = resolveTopLevelInsertDirection(
-      options,
-      insertIndex,
-      existingSiblings,
-      anchorForLayout
-    )
+    const anchorIndex = anchorForLayout ? existingSiblings.indexOf(anchorForLayout) : -1
     const beforeNodes = nodes.map((node) => {
       if (!anchorForLayout || node.id !== anchorForLayout) return node
       if (readMindMapNodeUid(node)) return node
@@ -657,18 +625,18 @@ export function insertMindMapSiblingInPlace(
       {
         anchorUid,
         newSiblingUid: newUid,
-        insert: insertDir,
+        insert: insertIndex <= anchorIndex ? 'above' : 'below',
         topicY,
         nodeHeights: options.nodeHeights,
         diagramStyleId: options.diagramStyleId,
+        collapsedNodeIds: options.collapsedNodeIds,
       }
     )
   } else {
-    nextNodes = applyInPlaceYLayout([...nodes, newNode], nextConnections, {
+    nextNodes = applyInPlaceYLayout(nextTree, nextConnections, {
       newNodeId,
       parentId,
-      isTopLevel: false,
-      side,
+      collapsedNodeIds: options.collapsedNodeIds,
       heights: options.nodeHeights,
       diagramStyleId: options.diagramStyleId,
     })
@@ -692,21 +660,4 @@ export function insertMindMapSiblingInPlace(
     estimatedHeight,
     seededStyle,
   }
-}
-
-function resolveTopLevelInsertDirection(
-  options: InsertMindMapSiblingInPlaceOptions,
-  insertIndex: number,
-  existingSiblings: string[],
-  anchorNodeId: string | null
-): InsertMindMapSiblingPosition {
-  if (options.afterNodeId) return 'below'
-  if (options.position === 'above' || options.position === 'below') {
-    return options.position
-  }
-  if (anchorNodeId) {
-    const anchorIdx = existingSiblings.indexOf(anchorNodeId)
-    if (anchorIdx >= 0 && insertIndex <= anchorIdx) return 'above'
-  }
-  return 'below'
 }

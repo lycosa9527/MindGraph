@@ -69,7 +69,10 @@ from services.online_collab.participant.canvas_collab_locks import (
 from services.online_collab.participant.online_collab_ws_editor_redis import (
     load_editors,
 )
-from services.online_collab.redis.online_collab_redis_keys import client_op_dedupe_key
+from services.online_collab.redis.online_collab_client_op import (
+    ClientOpReservation,
+    reserve_client_op,
+)
 from services.online_collab.redis.online_collab_redis_locks import (
     acquire_room_write_lock,
     release_room_write_lock,
@@ -161,6 +164,15 @@ async def _send_update_error(ctx: Any, message: Dict[str, Any], payload: dict) -
     if client_op_id:
         out["client_op_id"] = client_op_id
     await _send(ctx, out)
+
+
+async def _send_unconfirmed_update(ctx: Any, message: Dict[str, Any]) -> None:
+    """Ask the sender to resync when another attempt may still be applying."""
+    await _send_update_error(
+        ctx,
+        message,
+        {"code": "update_rejected", "message": "Update not confirmed. Please resync before retrying."},
+    )
 
 
 async def handle_update(ctx: Any, message: Dict[str, Any]) -> None:
@@ -469,7 +481,8 @@ async def handle_update(ctx: Any, message: Dict[str, Any]) -> None:
 
     merged_doc: Optional[Dict[str, Any]] = None
     live_merge_failed = False
-    skip_broadcast = False
+    unconfirmed = False
+    reservation: ClientOpReservation | None = None
     write_lock_token: Optional[str] = None
     _sem_wait_mark = time.monotonic()
     acquire_timeout = _collab_update_acquire_timeout_sec()
@@ -520,76 +533,52 @@ async def handle_update(ctx: Any, message: Dict[str, Any]) -> None:
             except REDIS_ERRORS:
                 pass
             _merge_start = time.monotonic()
-            skip_merge_duplicate = False
             if client_op_id:
-                try:
-                    async with asyncio.timeout(DEFAULT_REDIS_HOT_PATH_TIMEOUT_SEC):
-                        dedupe_was_new = await redis.set(
-                            client_op_dedupe_key(
-                                ctx.code,
-                                int(ctx.user.id),
-                                client_op_id,
-                            ),
-                            "1",
-                            nx=True,
-                            ex=120,
-                        )
-                    if not dedupe_was_new:
-                        skip_merge_duplicate = True
-                except (asyncio.TimeoutError, OSError, RuntimeError, TypeError, ValueError) as exc:
-                    logger.debug(
-                        "[CollabDebug] client_op dedupe SET failed code=%s: %s",
-                        ctx.code,
-                        exc,
-                    )
-            if skip_merge_duplicate:
-                try:
-                    async with asyncio.timeout(DEFAULT_REDIS_HOT_PATH_TIMEOUT_SEC):
-                        merged_doc = await read_live_spec(redis, ctx.code)
-                except _REDIS_TIMEOUT_ERRORS as exc:
-                    logger.debug(
-                        "[CollabDebug] read_live_spec duplicate path failed: %s",
-                        exc,
-                    )
-                    merged_doc = None
-                skip_broadcast = True
-            else:
-                async with asyncio.timeout(DEFAULT_DB_HOT_PATH_TIMEOUT_SEC):
-                    ttl_sec = await get_online_collab_redis_ttl_seconds(
-                        ctx.diagram_id,
-                        code=ctx.code,
-                    )
-                try:
-                    async with asyncio.timeout(DEFAULT_REDIS_HOT_PATH_TIMEOUT_SEC):
-                        write_lock_token = await acquire_room_write_lock(
-                            redis,
-                            ctx.code,
-                            int(ctx.user.id),
-                        )
-                except _REDIS_TIMEOUT_ERRORS as _wl_exc:
-                    logger.debug(
-                        "[CollabDebug] write-lock acquire failed code=%s: %s",
-                        ctx.code,
-                        _wl_exc,
-                    )
-                if write_lock_token:
-                    await broadcast_to_others(
-                        ctx.code,
-                        ctx.user.id,
-                        {"type": "write_locked", "user_id": ctx.user.id, "locked": True},
-                    )
+                outcome = await reserve_client_op(redis, ctx.code, int(ctx.user.id), client_op_id)
+                if outcome is None:
+                    await _send_unconfirmed_update(ctx, message)
+                    return
+                if isinstance(outcome, dict):
+                    await _send(ctx, outcome, msg_type="update_ack")
+                    return
+                reservation = outcome
+            async with asyncio.timeout(DEFAULT_DB_HOT_PATH_TIMEOUT_SEC):
+                ttl_sec = await get_online_collab_redis_ttl_seconds(
+                    ctx.diagram_id,
+                    code=ctx.code,
+                )
+            try:
                 async with asyncio.timeout(DEFAULT_REDIS_HOT_PATH_TIMEOUT_SEC):
-                    merged_doc = await mutate_live_spec_after_ws_update(
+                    write_lock_token = await acquire_room_write_lock(
                         redis,
                         ctx.code,
-                        ctx.diagram_id,
-                        ttl_sec,
-                        spec,
-                        filtered_nodes if is_granular else nodes,
-                        filtered_connections if is_granular else connections,
-                        deleted_node_ids=deleted_node_ids,
-                        deleted_connection_ids=deleted_connection_ids,
+                        int(ctx.user.id),
                     )
+            except _REDIS_TIMEOUT_ERRORS as _wl_exc:
+                logger.debug(
+                    "[CollabDebug] write-lock acquire failed code=%s: %s",
+                    ctx.code,
+                    _wl_exc,
+                )
+            if write_lock_token:
+                await broadcast_to_others(
+                    ctx.code,
+                    ctx.user.id,
+                    {"type": "write_locked", "user_id": ctx.user.id, "locked": True},
+                )
+            async with asyncio.timeout(DEFAULT_REDIS_HOT_PATH_TIMEOUT_SEC):
+                merged_doc = await mutate_live_spec_after_ws_update(
+                    redis,
+                    ctx.code,
+                    ctx.diagram_id,
+                    ttl_sec,
+                    spec,
+                    filtered_nodes if is_granular else nodes,
+                    filtered_connections if is_granular else connections,
+                    deleted_node_ids=deleted_node_ids,
+                    deleted_connection_ids=deleted_connection_ids,
+                    reservation=reservation,
+                )
             try:
                 record_ws_update_latency((time.monotonic() - _merge_start) * 1000)
             except BACKGROUND_INFRA_ERRORS:
@@ -624,6 +613,15 @@ async def handle_update(ctx: Any, message: Dict[str, Any]) -> None:
             room_sem.release()
     finally:
         _UPDATE_SEMAPHORE.release()
+        # A lost reply can leave merged_doc unset after the edit committed.
+        # Redis releases only unused tokens; never infer failure from the reply.
+        if reservation is not None and merged_doc is None:
+            unconfirmed = not await reservation.finish(redis, None)
+            if unconfirmed:
+                try:
+                    await schedule_live_spec_db_flush(ctx.code, ctx.diagram_id)
+                except REDIS_ERRORS as exc:
+                    logger.warning("[LiveSpec] Cannot schedule unconfirmed edit code=%s: %s", ctx.code, exc)
 
     if merged_doc is None:
         live_merge_failed = True
@@ -633,6 +631,9 @@ async def handle_update(ctx: Any, message: Dict[str, Any]) -> None:
             record_ws_live_spec_merge_failure()
         except BACKGROUND_INFRA_ERRORS as exc:
             logger.debug("merge failure metric skipped: %s", exc)
+        if unconfirmed:
+            await _send_unconfirmed_update(ctx, message)
+            return
         await _send_update_error(
             ctx,
             message,
@@ -669,25 +670,15 @@ async def handle_update(ctx: Any, message: Dict[str, Any]) -> None:
     else:
         update_message["spec"] = spec
 
-    broadcast_ok = True
-    if not skip_broadcast:
-        logger.debug(
-            "[CollabDebug] update_broadcast user=%s code=%s seq=%s version=%s ws_msg_id=%s",
-            ctx.user.id,
-            ctx.code,
-            update_message.get("seq"),
-            update_message.get("version"),
-            update_message.get("ws_msg_id"),
-        )
-        broadcast_ok = await broadcast_to_others(ctx.code, ctx.user.id, update_message)
-    else:
-        logger.debug(
-            "[CollabDebug] update_broadcast_skipped user=%s code=%s reason=duplicate_client_op seq=%s version=%s",
-            ctx.user.id,
-            ctx.code,
-            update_message.get("seq"),
-            update_message.get("version"),
-        )
+    logger.debug(
+        "[CollabDebug] update_broadcast user=%s code=%s seq=%s version=%s ws_msg_id=%s",
+        ctx.user.id,
+        ctx.code,
+        update_message.get("seq"),
+        update_message.get("version"),
+        update_message.get("ws_msg_id"),
+    )
+    broadcast_ok = await broadcast_to_others(ctx.code, ctx.user.id, update_message)
 
     if not broadcast_ok:
         logger.warning(
@@ -720,6 +711,9 @@ async def handle_update(ctx: Any, message: Dict[str, Any]) -> None:
         ack_message["seq"] = update_message["seq"]
     if client_op_id:
         ack_message["client_op_id"] = client_op_id
+    if reservation is not None and not await reservation.finish(redis, ack_message):
+        await _send_unconfirmed_update(ctx, message)
+        return
     await _send(ctx, ack_message, msg_type="update_ack")
 
     await get_online_collab_manager().touch_activity(ctx.code)

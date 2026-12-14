@@ -97,7 +97,6 @@ def _provider_failure(exc: LLMServiceError) -> dict:
 
 async def _commit_user(db: AsyncSession, user: User) -> None:
     await db.commit()
-    await db.refresh(user)
     await user_cache.invalidate(user.id, user.phone, getattr(user, "email", None))
     await user_cache.cache_user(user)
 

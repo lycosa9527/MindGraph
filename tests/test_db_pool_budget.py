@@ -15,7 +15,23 @@ from config.db_pool_budget import (
     celery_process_slots,
     connection_demand,
     uvicorn_worker_slots,
+    validate_pool_limits,
 )
+
+
+@pytest.mark.parametrize(
+    "limits",
+    [(0, 1, 1, 1, 60), (1, -1, 1, 1, 60), (6, 2, 0, 1, 60), (6, 2, 1, -1, 60), (6, 2, 1, 1, 0)],
+)
+def test_reject_unbounded_pool_settings(limits: tuple[int, int, int, int, int]) -> None:
+    """SQLAlchemy treats size zero and overflow -1 as unlimited."""
+    with pytest.raises(ValueError, match="DATABASE_"):
+        validate_pool_limits(*limits)
+
+
+def test_zero_overflow_is_bounded() -> None:
+    """Disabling overflow is a valid way to stay within a connection cap."""
+    validate_pool_limits(2, 0, 1, 0, 30)
 
 
 def test_default_topology_fits_default_postgres() -> None:

@@ -12,12 +12,15 @@ import asyncio
 import json
 import logging
 import time
+from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Set
 
-from redis.exceptions import RedisError, WatchError
+from redis.exceptions import RedisError
+from sqlalchemy import select
 from sqlalchemy import text as sql_text
 from sqlalchemy.exc import SQLAlchemyError
 
+from models.domain.diagrams import Diagram
 from services.infrastructure.monitoring.ws_metrics import record_ws_redisjson_failure_total
 from services.monitoring.error_reporting import record_exception
 from services.online_collab.common.online_collab_json_offload import dumps_maybe_offload
@@ -25,15 +28,18 @@ from services.online_collab.db.online_collab_stmt_cache import (
     STMT_DIAGRAM_BY_ID,
     STMT_DIAGRAM_UPDATE_SPEC,
 )
+from services.online_collab.lifecycle.online_collab_expiry import persistence_ttl
+from services.online_collab.redis.online_collab_client_op import CLIENT_OP_TTL_SEC, ClientOpReservation
 from services.online_collab.redis.online_collab_redis_keys import (
     code_to_diagram_key,
-    collab_hash_tags_enabled,
     live_changed_keys_key,
     live_flush_pending_key,
     live_last_db_flush_key,
     live_spec_key,
     participants_key,
     room_last_collab_activity_key,
+    session_closing_key,
+    session_key,
     snapshot_seq_key,
     tombstones_key,
 )
@@ -47,7 +53,7 @@ from services.online_collab.spec.online_collab_live_spec import (
     seed_live_spec_from_diagram,
     spec_for_snapshot,
 )
-from services.online_collab.spec.online_collab_live_spec_json import json_get_live_spec
+from services.online_collab.spec.online_collab_live_spec_json import json_get_live_spec, parse_json_get_bulk
 from services.online_collab.spec.online_collab_partial_jsonb import (
     PARTIAL_JSONB_FLUSH_KEYS,
     build_partial_jsonb_flush_statement,
@@ -117,7 +123,7 @@ async def ensure_live_spec_seeded(
     async with system_rls_session() as db:
         result = await db.execute(STMT_DIAGRAM_BY_ID, {"p_id": diagram_id})
         diagram = result.scalars().first()
-        if not diagram:
+        if not diagram or diagram.workshop_code != code:
             return {}
         return await seed_live_spec_from_diagram(redis, code, diagram, ttl_sec)
 
@@ -132,6 +138,8 @@ async def mutate_live_spec_after_ws_update(
     connections: Optional[Any] = None,
     deleted_node_ids: Optional[List[str]] = None,
     deleted_connection_ids: Optional[List[str]] = None,
+    *,
+    reservation: ClientOpReservation | None = None,
 ) -> Optional[Dict[str, Any]]:
     """
     Merge one collab update into Redis via a single transactional RedisJSON
@@ -153,6 +161,7 @@ async def mutate_live_spec_after_ws_update(
         connections,
         deleted_node_ids,
         deleted_connection_ids,
+        reservation,
     )
     if result is not None:
         await mark_live_spec_collab_activity(redis, code, ttl_clamped)
@@ -188,12 +197,13 @@ async def _mutate_live_spec_json(
     connections: Optional[Any],
     deleted_node_ids: Optional[List[str]],
     deleted_connection_ids: Optional[List[str]],
+    reservation: ClientOpReservation | None,
 ) -> Optional[Dict[str, Any]]:
     """
     Apply one collab update to the live spec key and return the resulting doc.
 
     Granular updates (node/connection patches or deletions, without a full-spec
-    replace) use the ``mg_spec_granular_apply`` Lua FCALL as the fast path:
+    replace) use the ``mg_spec_granular_apply_v2`` Lua FCALL as the fast path:
     each patch is merged at its JSONPath element atomically server-side, so two
     workers patching *different* nodes have zero contention.  A minimal
     ``{"v": new_v, "__seq__": new_seq}`` dict is returned on success.
@@ -224,6 +234,7 @@ async def _mutate_live_spec_json(
         conns_list,
         deleted_node_ids,
     ) or granular_needs_mindmap_identity_merge(current, nodes_for_merge)
+    ttl_clamped = persistence_ttl(ttl_clamped)
     if is_granular and not skip_fcall:
         result = await fcall_spec_granular_apply(
             redis,
@@ -233,11 +244,13 @@ async def _mutate_live_spec_json(
             conns_list,
             deleted_node_ids,
             deleted_connection_ids,
+            diagram_id,
+            reservation,
         )
         if result is not None:
             new_v, new_seq = result
             return {"v": new_v, "__seq__": new_seq}
-        # FCALL unavailable or failed — fall through to slow path below.
+        # Only an unavailable FCALL falls through to the slow path.
 
     # Slow path: Python read-modify-write (full-spec replace or FCALL fallback).
     try:
@@ -260,7 +273,22 @@ async def _mutate_live_spec_json(
     tomb_key = tombstones_key(code)
 
     try:
-        async with redis.pipeline(transaction=collab_hash_tags_enabled()) as pipe:
+        async with redis.pipeline(transaction=True) as pipe:
+            binding = code_to_diagram_key(code)
+            closing = session_closing_key(code)
+            active = session_key(code)
+            op_keys = [reservation.key] if reservation else []
+            await pipe.watch(key, binding, closing, active, *op_keys)
+            owner, fenced, session, *tokens = await pipe.mget(binding, closing, active, *op_keys)
+            if bound_session_diagram_id(owner) != diagram_id or fenced or not session:
+                return None
+            if reservation and tokens[0] not in (reservation.token, reservation.token.encode()):
+                return None
+            # Reject stale read-modify-writes, including edits racing a final save.
+            version = await pipe.execute_command("JSON.GET", key, ".v")
+            if version is None or int(version) != current.get("v"):
+                return None
+            pipe.multi()
             if is_full:
                 if not isinstance(merged.get("v"), int):
                     merged["v"] = 1
@@ -274,11 +302,15 @@ async def _mutate_live_spec_json(
                 pipe.sadd(ck_key, *changed)
             pipe.expire(ck_key, ttl_clamped)
             pipe.incr(seq_key)
+            pipe.expire(seq_key, ttl_clamped)
+            pipe.expire(binding, ttl_clamped, gt=True)
             if deleted_node_ids:
                 tomb_ids = [str(n) for n in deleted_node_ids if n]
                 if tomb_ids:
                     pipe.sadd(tomb_key, *tomb_ids)
                     pipe.expire(tomb_key, _TOMBSTONE_TTL_SEC)
+            if reservation:
+                pipe.set(reservation.key, reservation.consumed_token, ex=CLIENT_OP_TTL_SEC)
             results = await pipe.execute()
     except (RedisError, OSError) as exc:
         logger.warning("[LiveSpec] Redis pipeline failed code=%s: %s", code, exc)
@@ -324,11 +356,10 @@ async def maybe_flush_live_spec_when_room_empty(redis: Any, code: str) -> None:
         return
     diagram_id_val = raw_did if isinstance(raw_did, str) else raw_did.decode("utf-8")
 
-    # NX guard: reuse the flush-pending key with a short TTL so at most one
-    # worker performs the empty-room flush across all processes.
+    # A reconnect must be able to schedule its own save while this guard lives.
     try:
-        acquired = await redis.set(live_flush_pending_key(code), "1", nx=True, ex=15)
-    except (TypeError, AttributeError, RuntimeError):
+        acquired = await redis.set(f"{live_flush_pending_key(code)}:empty", "1", nx=True, ex=15)
+    except (RedisError, OSError, TypeError, AttributeError, RuntimeError):
         logger.warning("[LiveSpec] empty-room flush NX failed code=%s", code)
         acquired = False
 
@@ -348,15 +379,12 @@ async def maybe_flush_live_spec_when_room_empty(redis: Any, code: str) -> None:
 
 async def flush_live_spec_to_db(code: str, diagram_id: str) -> bool:
     """
-    Write Redis live spec to ``Diagram.spec``. Returns True if a row was updated.
+    Persist pending edits to ``Diagram.spec``. Clean snapshots are a successful no-op.
 
     Uses PG transaction-scoped advisory lock (``pg_try_advisory_xact_lock``)
     keyed by ``hashtext('flush:' || diagram_id)`` so concurrent debounced and
     explicit-stop flushes cannot clobber each other's write. The lock is
-    released automatically on commit/rollback. Combined with ``UPDATE ...
-    RETURNING`` (one round-trip instead of SELECT + mutate + COMMIT) this is
-    ~40% faster under contention and race-free. End-to-end elapsed ms is
-    pushed into ``workshop:tdigest:flush`` when the TDIGEST backend is enabled.
+    released automatically on commit/rollback. Cache maintenance runs after commit.
     """
     _t0 = time.perf_counter()
     result = await _flush_live_spec_to_db_impl(code, diagram_id)
@@ -364,23 +392,44 @@ async def flush_live_spec_to_db(code: str, diagram_id: str) -> bool:
     return result
 
 
-async def _read_changed_keys(redis: Any, code: str) -> frozenset:
-    """
-    Read and atomically clear the accumulated changed-keys set from Redis.
+@dataclass
+class _FlushReceipt:
+    """Metadata captured under the PG lock; acknowledge only after commit."""
 
-    Returns ``frozenset()`` on any failure (caller falls back to full flush).
-    """
-    ck_key = live_changed_keys_key(code)
+    owner_id: int | None = None
+    sequence: str | bytes | None = None
+
+
+_ACK_COMMITTED = """
+if redis.call('GET', KEYS[1]) == ARGV[1] and redis.call('GET', KEYS[2]) == ARGV[2] then
+    return redis.call('DEL', KEYS[3])
+end
+return 0
+"""
+
+
+async def _after_commit(redis: Any, code: str, diagram_id: str, receipt: _FlushReceipt) -> None:
+    """A newer edit retains the entire dirty set, including changes to the same field."""
+    if receipt.owner_id is None:
+        return
     try:
-        async with redis.pipeline(transaction=True) as pipe:
-            await pipe.watch(ck_key)
-            members = await pipe.smembers(ck_key)
-            pipe.multi()
-            pipe.delete(ck_key)
-            await pipe.execute()
-        return frozenset(m.decode("utf-8") if isinstance(m, bytes) else str(m) for m in (members or []))
-    except (RedisError, OSError, WatchError, TypeError):
-        return frozenset()
+        if receipt.sequence is not None:
+            await redis.eval(
+                _ACK_COMMITTED,
+                3,
+                code_to_diagram_key(code),
+                snapshot_seq_key(code),
+                live_changed_keys_key(code),
+                diagram_id,
+                receipt.sequence,
+            )
+        await mark_live_spec_db_flushed(redis, code)
+    except (*BACKGROUND_INFRA_ERRORS, RedisError) as exc:
+        logger.warning("[LiveSpec] Flush acknowledgement failed code=%s: %s", code, exc)
+    try:
+        await get_diagram_cache().invalidate_diagram(receipt.owner_id, diagram_id)
+    except (*BACKGROUND_INFRA_ERRORS, RedisError) as exc:
+        logger.warning("[LiveSpec] Diagram cache invalidation failed diagram=%s: %s", diagram_id, exc)
 
 
 async def mark_live_spec_db_flushed(redis: Any, code: str) -> None:
@@ -429,7 +478,9 @@ async def _flush_target_status(redis: Any, code: str, diagram_id: str) -> str:
         logger.warning("[LiveSpec] flush binding lookup failed code=%s diagram=%s", code, diagram_id)
         return "refuse"
     if bound is None:
-        logger.info("[LiveSpec] flush skipped: code %s has no diagram binding", code)
+        if await redis.exists(live_spec_key(code), live_changed_keys_key(code)):
+            logger.error("[LiveSpec] Refusing to discard unbound snapshot code=%s", code)
+            return "refuse"
         return "skip"
     if bound != diagram_id.strip():
         logger.warning(
@@ -447,16 +498,10 @@ async def flush_live_spec_to_db_in_session(
     redis: Any,
     code: str,
     diagram_id: str,
+    *,
+    receipt: _FlushReceipt | None = None,
 ) -> bool:
-    """
-    Write Redis live spec to ``Diagram.spec`` using the caller's DB transaction.
-
-    Uses partial ``jsonb_set`` when only ``nodes`` and/or ``connections``
-    changed (tracked in ``workshop:live_changed_keys:{code}``), cutting wire
-    traffic by 70-90 % for large diagrams.  Falls back to a full column UPDATE
-    when ``__full__`` sentinel is present (structural rewrite or any deletions)
-    or when the tracking key is missing.
-    """
+    """Lock before reading Redis. Never acknowledge dirty fields in an open PG transaction."""
     if redis is None:
         return False
     target = await _flush_target_status(redis, code, diagram_id)
@@ -464,79 +509,40 @@ async def flush_live_spec_to_db_in_session(
         return True
     if target != "write":
         return False
-    doc = await read_live_spec(redis, code)
-    if doc is None:
-        try:
-            key_alive = await redis.exists(live_spec_key(code))
-        except (RedisError, OSError, RuntimeError, TypeError) as exc:
-            logger.debug(
-                "[LiveSpec] flush: live_spec probe failed code=%s diagram=%s: %s",
-                code,
-                diagram_id,
-                exc,
-            )
-            return False
-        if not key_alive:
-            logger.debug(
-                "[LiveSpec] flush: no Redis live_spec key code=%s diagram=%s; skipping persist",
-                code,
-                diagram_id,
-            )
-            return True
-        logger.warning(
-            "[LiveSpec] flush: live_spec unreadable code=%s diagram=%s",
-            code,
-            diagram_id,
-        )
-        redis_type = "(unknown)"
-        try:
-            rtype = await redis.execute_command("TYPE", live_spec_key(code))
-            if isinstance(rtype, (bytes, bytearray, memoryview)):
-                redis_type = bytes(rtype).decode("utf-8", errors="replace")
-            else:
-                redis_type = str(rtype)
-        except (RedisError, OSError, RuntimeError, TypeError) as type_exc:
-            logger.debug(
-                "[LiveSpec] flush: Redis TYPE probe failed code=%s: %s",
-                code,
-                type_exc,
-            )
-        logger.debug(
-            "[LiveSpec] flush: live_spec unreadable detail diagram=%s code=%s "
-            "Redis_TYPE=%s (also see DEBUG logger "
-            "services.online_collab.spec.online_collab_live_spec_json for "
-            "JSON.GET previews)",
-            diagram_id,
-            code,
-            redis_type,
-        )
-        return False
-
-    changed_keys = await _read_changed_keys(redis, code)
-
-    use_partial = bool(changed_keys) and "__full__" not in changed_keys and changed_keys <= PARTIAL_JSONB_FLUSH_KEYS
-
-    snapshot = spec_for_snapshot(doc)
-    target_again = await _flush_target_status(redis, code, diagram_id)
-    if target_again == "skip":
-        return True
-    if target_again != "write":
-        return False
-    # PG 18: set lock_timeout so UPDATE cannot wait indefinitely for a row
-    # lock held by a concurrent request; fail fast and let the next flush try.
     await db.execute(sql_text("SET LOCAL lock_timeout = '3000ms'"))
-    lock_key = f"flush:{diagram_id}"
-    lock_row = await db.execute(sql_text("SELECT pg_try_advisory_xact_lock(hashtext(:k))").bindparams(k=lock_key))
-    acquired = bool(lock_row.scalar())
-    if not acquired:
-        logger.debug(
-            "[LiveSpec] skip flush diagram=%s code=%s (advisory lock held)",
-            diagram_id,
-            code,
-        )
+    lock = await db.execute(
+        sql_text("SELECT pg_try_advisory_xact_lock(hashtext(:k))").bindparams(k=f"flush:{diagram_id}")
+    )
+    if not lock.scalar():
         return False
-
-    if use_partial:
+    owner_id = await db.scalar(
+        select(Diagram.user_id)
+        .where(Diagram.id == diagram_id, Diagram.workshop_code == code, ~Diagram.is_deleted)
+        .with_for_update()
+    )
+    if owner_id is None:
+        return False
+    async with redis.pipeline(transaction=True) as pipe:
+        pipe.get(code_to_diagram_key(code))
+        pipe.get(snapshot_seq_key(code))
+        pipe.smembers(live_changed_keys_key(code))
+        pipe.execute_command("JSON.GET", live_spec_key(code), "$")
+        bound, sequence, members, raw = await pipe.execute()
+    if bound_session_diagram_id(bound) != diagram_id:
+        return False
+    if raw is None:
+        return not members and sequence is None
+    # Both mutation paths record dirty fields atomically; a seed or an
+    # acknowledged snapshot is retained for readers, not a pending full save.
+    if not members:
+        return True
+    doc = parse_json_get_bulk(raw)
+    if not doc:
+        logger.error("[LiveSpec] Unreadable snapshot code=%s diagram=%s", code, diagram_id)
+        return False
+    changed_keys = frozenset(m.decode() if isinstance(m, bytes) else str(m) for m in members)
+    snapshot = spec_for_snapshot(doc)
+    if changed_keys <= PARTIAL_JSONB_FLUSH_KEYS:
         updated_id = await _partial_jsonb_flush(db, diagram_id, snapshot, changed_keys)
     else:
         try:
@@ -554,12 +560,9 @@ async def flush_live_spec_to_db_in_session(
 
     if updated_id is None:
         return False
-    logger.debug(
-        "[LiveSpec] Flushed diagram=%s workshop=%s partial=%s",
-        diagram_id,
-        code,
-        use_partial,
-    )
+    if receipt is not None:
+        receipt.owner_id = owner_id
+        receipt.sequence = sequence
     return True
 
 
@@ -568,36 +571,13 @@ async def _flush_live_spec_to_db_impl(code: str, diagram_id: str) -> bool:
     redis = get_async_redis()
     if not redis:
         return False
+    receipt = _FlushReceipt()
     async with system_rls_session() as db:
         try:
-            flushed = await flush_live_spec_to_db_in_session(
-                db,
-                redis,
-                code,
-                diagram_id,
-            )
-            if not flushed:
+            if not await flush_live_spec_to_db_in_session(db, redis, code, diagram_id, receipt=receipt):
                 await db.rollback()
                 return False
             await db.commit()
-            await mark_live_spec_db_flushed(redis, code)
-            owner_result = await db.execute(STMT_DIAGRAM_BY_ID, {"p_id": diagram_id})
-            owner_diagram = owner_result.scalars().first()
-            if owner_diagram is not None:
-                owner_id = getattr(owner_diagram, "user_id", None)
-                if owner_id is not None:
-                    try:
-                        await get_diagram_cache().invalidate_diagram(
-                            int(owner_id),
-                            diagram_id,
-                        )
-                    except BACKGROUND_INFRA_ERRORS as cache_exc:
-                        logger.debug(
-                            "[LiveSpec] diagram cache invalidate after flush failed (non-fatal) diagram=%s: %s",
-                            diagram_id,
-                            cache_exc,
-                        )
-            return True
         except (RedisError, OSError, RuntimeError, TypeError, ValueError, AttributeError, SQLAlchemyError) as exc:
             logger.error("[LiveSpec] flush failed: %s", exc, exc_info=True)
             record_exception(
@@ -608,6 +588,8 @@ async def _flush_live_spec_to_db_impl(code: str, diagram_id: str) -> bool:
             )
             await db.rollback()
             return False
+    await _after_commit(redis, code, diagram_id, receipt)
+    return True
 
 
 async def _partial_jsonb_flush(
@@ -624,22 +606,11 @@ async def _partial_jsonb_flush(
     Per-key serialisation uses ``dumps_maybe_offload`` so large node/connection
     arrays (> 64 KiB) are serialised in a thread pool rather than blocking the
     event loop.
-    Falls back to returning ``None`` (caller does full UPDATE) on any error.
+    Database errors propagate to the transaction owner for rollback.
     """
-    try:
-        stmt = build_partial_jsonb_flush_statement(changed_keys)
-        params: Dict[str, Any] = {"diagram_id": diagram_id}
-        for key in sorted(changed_keys):
-            if key not in PARTIAL_JSONB_FLUSH_KEYS:
-                continue
-            val = snapshot.get(key)
-            if val is not None:
-                json_val = await dumps_maybe_offload(val)
-            else:
-                json_val = "null"
-            params[f"val_{key}"] = json_val
-        result = await db.execute(stmt, params)
-        return result.scalar_one_or_none()
-    except (RedisError, OSError, RuntimeError, TypeError, ValueError, AttributeError, SQLAlchemyError) as exc:
-        logger.debug("[LiveSpec] partial jsonb_set failed diagram=%s: %s — full fallback", diagram_id, exc)
-        return None
+    stmt = build_partial_jsonb_flush_statement(changed_keys)
+    params: Dict[str, Any] = {"diagram_id": diagram_id}
+    for key in sorted(changed_keys):
+        params[f"val_{key}"] = await dumps_maybe_offload(snapshot.get(key))
+    result = await db.execute(stmt, params)
+    return result.scalar_one_or_none()

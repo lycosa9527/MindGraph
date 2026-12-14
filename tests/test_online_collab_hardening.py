@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+from contextlib import nullcontext
 from dataclasses import dataclass
 from typing import Any, cast
 from unittest.mock import AsyncMock, MagicMock, call, patch
@@ -40,6 +41,7 @@ class _FakeWebSocket:
     def __init__(self) -> None:
         """init  ."""
         self.headers: dict[str, str] = {"origin": "https://evil.example"}
+        self.scope: dict[str, Any] = {}
         self.query_params: dict[str, str] = {}
         self.closed: list[dict[str, Any]] = []
 
@@ -120,52 +122,19 @@ async def test_resume_rate_limit_bypass_requires_current_diagram_match() -> None
     assert verified is False
 
 
-class _DiagramRow:
-    """_DiagramRow helper."""
-
-    def __init__(self, workshop_code: str) -> None:
-        """init  ."""
-        self.workshop_code = workshop_code
-
-
-class _ScalarResult:
-    """_ScalarResult helper."""
-
-    def __init__(self, value: Any) -> None:
-        """init  ."""
-        self._value = value
-
-    def first(self) -> Any:
-        """First."""
-        return self._value
-
-
-class _ExecuteResult:
-    """_ExecuteResult helper."""
-
-    def __init__(self, value: Any) -> None:
-        """init  ."""
-        self._value = value
-
-    def scalars(self) -> _ScalarResult:
-        """Scalars."""
-        return _ScalarResult(self._value)
-
-
 @pytest.mark.asyncio
 async def test_idle_stop_flush_failure_keeps_session_intact() -> None:
     """Idle cleanup must not destroy or clear a room when DB flush fails."""
     fake_db = AsyncMock()
-    fake_db.execute = AsyncMock(return_value=_ExecuteResult(_DiagramRow("ABC-123")))
-    fake_context = AsyncMock()
-    fake_context.__aenter__.return_value = fake_db
-    fake_context.__aexit__.return_value = None
+    result = MagicMock()
+    result.scalar_one_or_none.return_value = 1
+    fake_db.execute = AsyncMock(return_value=result)
     fake_redis = object()
     manager = MagicMock()
     manager.destroy_session = AsyncMock()
 
     with (
-        patch.object(stop_ops, "user_rls_session", return_value=fake_context),
+        patch.object(stop_ops, "system_rls_session", return_value=nullcontext(fake_db)),
         patch.object(stop_ops, "get_async_redis", return_value=fake_redis),
         patch.object(
             stop_ops,
@@ -177,19 +146,11 @@ async def test_idle_stop_flush_failure_keeps_session_intact() -> None:
             "_extend_room_ttl_after_flush_failure",
             AsyncMock(),
         ) as extend_mock,
-        patch(
-            "services.online_collab.lifecycle.online_collab_session_closing.mark_workshop_session_closing",
-            AsyncMock(),
-        ),
-        patch(
-            "routers.api.workshop_ws_broadcast.broadcast_workshop_session_closing",
-            AsyncMock(),
-        ),
+        patch.object(stop_ops, "acquire_nx_lock", AsyncMock(return_value="lease")),
+        patch.object(stop_ops, "release_nx_lock", AsyncMock()),
+        patch.object(stop_ops, "broadcast_workshop_session_closing", AsyncMock()),
         patch.object(stop_ops.asyncio, "sleep", AsyncMock()),
-        patch(
-            "services.online_collab.core.online_collab_manager.get_online_collab_manager",
-            return_value=manager,
-        ),
+        patch.object(stop_ops, "get_online_collab_manager", return_value=manager),
     ):
         stopped = await stop_ops.stop_online_collab_for_room_idle_impl(
             diagram_id="diagram-1",
@@ -338,10 +299,7 @@ async def test_role_change_publishes_cross_worker_control() -> None:
     with (
         patch.object(roles, "is_ws_fanout_enabled", return_value=True),
         patch.object(roles, "_publish_role_control", AsyncMock(return_value=True)) as publish,
-        patch(
-            "routers.api.workshop_ws_broadcast.broadcast_to_others",
-            AsyncMock(),
-        ) as broadcast,
+        patch.object(roles, "broadcast_to_others", AsyncMock()) as broadcast,
     ):
         await roles.handle_role_change(
             ctx,
@@ -367,6 +325,10 @@ class _BindingRedis:
         """Return the bound diagram id."""
         self.keys.append(key)
         return self.value
+
+    async def exists(self, *_keys: str) -> int:
+        """No orphaned snapshot remains."""
+        return 0
 
 
 @pytest.mark.asyncio

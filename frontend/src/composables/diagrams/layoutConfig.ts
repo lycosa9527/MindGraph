@@ -91,9 +91,6 @@ export const FLOW_TOPIC_TO_STEP_GAP = 60
 // Node Type-Specific Dimensions
 // ============================================================================
 
-/** TopicNode height (pill-shape with py-4 padding) */
-export const TOPIC_NODE_HEIGHT = 52
-
 /** Spacing between substep nodes (within a group) */
 export const FLOW_SUBSTEP_SPACING = 12
 
@@ -174,10 +171,6 @@ export const MINDMAP_MIXED_BRANCH_GAP = 20
 
 /** Mindmap column width (rank separation) - horizontal distance between depth levels. */
 export const DEFAULT_MINDMAP_RANK_SEPARATION = 52
-
-/** Minimum horizontal extent for mindmap curves. When layout produces smaller extent
- * (e.g. after branch move), scale both sides up to this for consistent curve length. */
-export const MINDMAP_TARGET_EXTENT = 450
 
 /** Brace map: tighter horizontal spacing between whole and parts */
 export const BRACE_MAP_LEVEL_WIDTH = 60

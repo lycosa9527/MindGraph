@@ -27,7 +27,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from config.database import get_async_db
 from config.settings import config
 from models.domain.auth import User
-from models.domain.knowledge_space import DocumentBatch, KnowledgeDocument
+from models.domain.knowledge_space import KnowledgeDocument
 from models.requests.requests_knowledge_space import (
     PackageCreateRequest,
     PackageIngestTextRequest,
@@ -39,7 +39,6 @@ from models.responses import (
     DocumentResponse,
     PackageDetailResponse,
     PackageListResponse,
-    PackageResponse,
 )
 from routers.api.helpers import check_endpoint_rate_limit, get_rate_limit_identifier
 from services.knowledge import package_wiki_store
@@ -49,16 +48,17 @@ from services.knowledge.doc_summary_limits import (
     DocSummaryContentTooLongError,
     content_too_long_detail,
 )
+from services.knowledge.doc_summary_temp import unlink_paths
+from services.knowledge.document_dispatch import dispatch_documents
 from services.knowledge.knowledge_package_service import KnowledgePackageService
 from services.knowledge.knowledge_space_service import KnowledgeSpaceService
 from services.knowledge.package_pipeline_status import (
     WIKI_STATUS_DISABLED,
-    count_wiki_pages,
     derive_document_rag_status,
     derive_document_wiki_statuses,
-    derive_wiki_status,
 )
 from services.knowledge.package_rag_scope import PERSONAL_KNOWLEDGE_SOURCES
+from services.knowledge.package_status import package_to_response
 from services.knowledge.url_page_fetch import fallback_title_from_url, fetch_url_page_text
 from services.monitoring.module_activity import schedule_module_activity
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS, DATABASE_ERRORS
@@ -138,62 +138,20 @@ def _package_document_response(
     return _document_to_response(document, wiki_status=wiki_status)
 
 
-def _live_document_counts(documents: List[KnowledgeDocument]) -> tuple[int, int, int, int]:
-    """Return total, completed, still-working, and failed counts."""
-    completed = 0
-    processing = 0
-    failed = 0
+def _live_document_counts(documents: List[KnowledgeDocument]) -> dict[str, int]:
+    """Mirror get_package_stats using the same snapshot as the detailed document list."""
+    counts = {"total": len(documents), "completed": 0, "processing": 0, "failed": 0, "available": 0}
     for document in documents:
         if document.status == "completed":
-            completed += 1
+            counts["completed"] += 1
         elif document.status == "failed":
-            failed += 1
+            counts["failed"] += 1
         elif document.status in ("pending", "processing"):
-            processing += 1
-    return len(documents), completed, processing, failed
-
-
-def _derive_status(total: int, completed: int, processing_count: int = 0) -> str:
-    """Derive a package status from its live source counts."""
-    if total == 0:
-        return "empty"
-    if completed >= total:
-        return "completed"
-    if processing_count > 0:
-        return "processing"
-    return "pending"
-
-
-def _package_to_response(
-    package: DocumentBatch,
-    user_id: int,
-    document_count: int,
-    completed_count: int,
-    processing_count: int = 0,
-    failed_count: int = 0,
-) -> PackageResponse:
-    rag_status = _derive_status(document_count, completed_count, processing_count)
-    pages = count_wiki_pages(user_id, package.id)
-    if package.source == DOC_SUMMARY_SOURCE:
-        wiki_status = WIKI_STATUS_DISABLED
-    else:
-        wiki_status = derive_wiki_status(completed_count, pages)
-    return PackageResponse(
-        id=package.id,
-        name=package.name,
-        diagram_id=package.diagram_id,
-        source=package.source,
-        status=rag_status,
-        document_count=document_count,
-        completed_count=completed_count,
-        processing_count=processing_count,
-        failed_count=failed_count,
-        rag_status=rag_status,
-        wiki_page_count=pages,
-        wiki_status=wiki_status,
-        created_at=package.created_at.isoformat(),
-        updated_at=package.updated_at.isoformat(),
-    )
+            counts["processing"] += 1
+        metadata = document.doc_metadata or {}
+        if document.status == "completed" or metadata.get("vibeflow_revision") or metadata.get("vibeflow") is True:
+            counts["available"] += 1
+    return counts
 
 
 @router.post("/packages")
@@ -210,7 +168,8 @@ async def create_package(
             diagram_id=request.diagram_id,
             source=request.source,
         )
-        return _package_to_response(package, current_user.id, document_count=0, completed_count=0)
+        stats = await service.get_package_stats([package.id])
+        return package_to_response(package, current_user.id, stats.get(package.id, {}))
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e)) from e
     except DATABASE_ERRORS as e:
@@ -228,19 +187,7 @@ async def list_packages(
     packages = await service.list_packages()
 
     stats = await service.get_package_stats([package.id for package in packages])
-    items: List[PackageResponse] = []
-    for package in packages:
-        row = stats.get(package.id, {})
-        items.append(
-            _package_to_response(
-                package,
-                current_user.id,
-                document_count=row.get("total", 0),
-                completed_count=row.get("completed", 0),
-                processing_count=row.get("processing", 0),
-                failed_count=row.get("failed", 0),
-            )
-        )
+    items = [package_to_response(package, current_user.id, stats.get(package.id, {})) for package in packages]
 
     return PackageListResponse(
         packages=items,
@@ -262,16 +209,8 @@ async def get_package(
         raise HTTPException(status_code=404, detail="Package not found")
 
     documents = await service.get_package_documents(package_id)
-    total, completed, processing, failed = _live_document_counts(documents)
     return PackageDetailResponse(
-        package=_package_to_response(
-            package,
-            current_user.id,
-            document_count=total,
-            completed_count=completed,
-            processing_count=processing,
-            failed_count=failed,
-        ),
+        package=package_to_response(package, current_user.id, _live_document_counts(documents)),
         documents=_documents_to_responses(
             current_user.id,
             package_id,
@@ -297,15 +236,7 @@ async def update_package(
             diagram_id=request.diagram_id,
         )
         documents = await service.get_package_documents(package_id)
-        total, completed, processing, failed = _live_document_counts(documents)
-        return _package_to_response(
-            package,
-            current_user.id,
-            document_count=total,
-            completed_count=completed,
-            processing_count=processing,
-            failed_count=failed,
-        )
+        return package_to_response(package, current_user.id, _live_document_counts(documents))
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e)) from e
     except DATABASE_ERRORS as e:
@@ -346,18 +277,20 @@ async def upload_package_document(
         raise HTTPException(status_code=404, detail="Package not found")
 
     ks_service = KnowledgeSpaceService(db, current_user.id)
+    package_source = package.source
+    tmp_path = None
     try:
         if not file.filename:
             raise HTTPException(status_code=400, detail="Filename is required")
 
         with tempfile.NamedTemporaryFile(delete=False) as tmp_file:
+            tmp_path = tmp_file.name
             content = await file.read()
             tmp_file.write(content)
-            tmp_path = tmp_file.name
 
         file_type = ks_service.processor.get_file_type(file.filename)
 
-        if package.source == "doc_summary":
+        if package_source == "doc_summary":
             ingest = DocSummaryIngestService(db, current_user.id)
             document = await ingest.ingest_file(
                 package_id=package_id,
@@ -375,7 +308,7 @@ async def upload_package_document(
                 batch_id=package_id,
             )
 
-        is_doc_summary = package.source == "doc_summary"
+        is_doc_summary = package_source == "doc_summary"
         schedule_module_activity(
             user=current_user,
             module="doc_summary" if is_doc_summary else "knowledge",
@@ -389,14 +322,14 @@ async def upload_package_document(
             prompt_preview=f"upload {file.filename}",
         )
 
-        return _package_document_response(current_user.id, package_id, document, package_source=package.source)
+        return _package_document_response(current_user.id, package_id, document, package_source=package_source)
     except DocSummaryContentTooLongError as e:
         raise HTTPException(
             status_code=413,
             detail=content_too_long_detail(char_count=e.char_count),
         ) from e
     except ValueError as e:
-        if package.source in PERSONAL_KNOWLEDGE_SOURCES:
+        if package_source in PERSONAL_KNOWLEDGE_SOURCES:
             logger.warning(
                 "[PersonalKnowledge] upload rejected user=%s package=%s file=%r: %s",
                 current_user.id,
@@ -406,7 +339,7 @@ async def upload_package_document(
             )
         raise HTTPException(status_code=400, detail=str(e)) from e
     except DATABASE_ERRORS as e:
-        if package.source in PERSONAL_KNOWLEDGE_SOURCES:
+        if package_source in PERSONAL_KNOWLEDGE_SOURCES:
             logger.error(
                 "[PersonalKnowledge] upload failed user=%s package=%s file=%r: %s",
                 current_user.id,
@@ -417,6 +350,8 @@ async def upload_package_document(
         else:
             logger.error("[FileCenter] Upload to package %s failed: %s", package_id, e)
         raise HTTPException(status_code=500, detail="Upload failed") from e
+    finally:
+        unlink_paths([tmp_path])
 
 
 @router.post("/packages/{package_id}/documents/ingest-text")
@@ -660,6 +595,8 @@ async def start_package_processing(
     package = await package_service.get_package(package_id)
     if not package:
         raise HTTPException(status_code=404, detail="Package not found")
+    if package.source not in PERSONAL_KNOWLEDGE_SOURCES:
+        raise HTTPException(status_code=400, detail="Only personal knowledge folders support indexing")
 
     schedule_module_activity(
         user=current_user,
@@ -678,36 +615,13 @@ async def start_package_processing(
     docs_to_process = [doc for doc in documents if doc.status in ("pending", "failed")]
 
     if not docs_to_process:
-        if package.source in PERSONAL_KNOWLEDGE_SOURCES:
-            logger.info(
-                "[PersonalKnowledge] queue empty user=%s package=%s",
-                current_user.id,
-                package_id,
-            )
+        logger.info("[PersonalKnowledge] queue empty user=%s package=%s", current_user.id, package_id)
         return {"message": "No pending documents to process", "processed_count": 0}
 
-    processed_count = 0
-    for doc in docs_to_process:
-        try:
-            _enqueue_processing(db, doc)
-            await db.commit()
-            process_document_task.delay(current_user.id, doc.id)
-            if package.source in PERSONAL_KNOWLEDGE_SOURCES:
-                logger.info(
-                    "[PersonalKnowledge] queued user=%s package=%s document=%s file=%r status=queued",
-                    current_user.id,
-                    package_id,
-                    doc.id,
-                    doc.file_name,
-                )
-            processed_count += 1
-        except DATABASE_ERRORS as exc:
-            logger.error(
-                "[FileCenter] Failed to start processing document %s in package %s: %s",
-                doc.id,
-                package_id,
-                exc,
-            )
+    accepted = await dispatch_documents(
+        db, current_user.id, [doc.id for doc in docs_to_process], process_document_task.delay
+    )
+    processed_count = len(accepted)
 
     return {
         "message": f"Started processing {processed_count} document(s)",
@@ -724,20 +638,6 @@ async def reindex_package_sections(
     """Re-process completed sources so hierarchical section metadata is rebuilt."""
     package_service = KnowledgePackageService(db, current_user.id)
     try:
-        result = await package_service.reindex_package_sections(package_id)
+        return await package_service.reindex_package_sections(package_id, process_document_task.delay)
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
-
-    enqueued_ids = result.get("enqueued_ids") or []
-    for doc_id in enqueued_ids:
-        process_document_task.delay(current_user.id, doc_id)
-
-    return result
-
-
-def _enqueue_processing(db: AsyncSession, document: KnowledgeDocument) -> None:
-    """Mark a source as queued so the UI shows indexing progress."""
-    document.status = "processing"
-    document.processing_progress = "queued"
-    document.processing_progress_percent = 0
-    db.add(document)

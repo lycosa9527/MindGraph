@@ -3,6 +3,7 @@
  * Used for saved diagrams that already have nodes and connections arrays
  */
 import type { Connection, DiagramNode } from '@/types'
+import { safeRandomUUID } from '@/utils/safeRandomUUID'
 
 import type { SpecLoaderResult } from './types'
 
@@ -36,7 +37,12 @@ export function loadGenericSpec(spec: Record<string, unknown>): SpecLoaderResult
         typeof conn.source === 'string' &&
         typeof conn.target === 'string'
     )
-    connections.push(...validConnections)
+    for (const edge of validConnections) {
+      // Early exports only carried endpoints. Identity migration also rewrites edge ids.
+      connections.push(
+        typeof edge.id === 'string' && edge.id.trim() ? edge : { ...edge, id: safeRandomUUID() }
+      )
+    }
   }
 
   return { nodes, connections }

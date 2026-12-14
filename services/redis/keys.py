@@ -33,13 +33,6 @@ ORG_BY_INVITE = "org:invite:{invite_code}"
 TTL_ORG = 86_400  # 24 h
 
 # ---------------------------------------------------------------------------
-# API key cache  (redis_api_key_cache.py)
-# ---------------------------------------------------------------------------
-API_KEY_BY_HASH = "apikey:hash:{hash}"
-API_KEY_USAGE_INCR = "apikey:usage:{key_id}"
-TTL_API_KEY = 300  # 5 min
-
-# ---------------------------------------------------------------------------
 # User API token cache  (redis_user_token_cache.py) — OpenClaw mgat_ tokens
 # ---------------------------------------------------------------------------
 USER_TOKEN_BY_HASH = "usertoken:hash:{hash}"
@@ -187,7 +180,7 @@ TTL_BAYI_TOKEN = 300
 # Document Summary (doc_summary lite) — extracted markdown cache
 # ---------------------------------------------------------------------------
 DOC_SUMMARY_PKG_STATUS = "doc_summary:pkg:{package_id}:status"
-DOC_SUMMARY_PKG_TEXT = "doc_summary:pkg:{package_id}:text"
+DOC_SUMMARY_PKG_TEXT = "doc_summary:pkg:{package_id}:text:{object_id}"
 TTL_DOC_SUMMARY_STATUS = 3_600  # 1 h
 TTL_DOC_SUMMARY_TEXT = 86_400  # 24 h
 

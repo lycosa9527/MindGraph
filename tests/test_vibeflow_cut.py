@@ -1,6 +1,7 @@
 """Personal-knowledge cut and named-section load."""
 
 from services.knowledge.document_structure import StructureHeading
+from services.knowledge.package_rag_scope import PackageRagScope
 from services.knowledge.vibeflow_context import personal_context_block
 from services.knowledge.vibeflow_cut import build_vibeflow_pieces, toc_is_confirmed
 
@@ -107,13 +108,13 @@ def test_named_section_includes_children(monkeypatch) -> None:
     monkeypatch.setattr("services.knowledge.vibeflow_context.read_object_text", lambda key: texts[key])
     monkeypatch.setattr("services.knowledge.vibeflow_context.vector_section_entries", lambda *_args, **_kwargs: [])
 
-    block = personal_context_block(1, 9, "Teachers AI Competency Frameworks")
+    block = personal_context_block(1, PackageRagScope(9), "Teachers AI Competency Frameworks")
     assert "parent body" in block
     assert "child body" in block
     assert "sibling body" in block
     assert "other body" not in block
 
-    child_block = personal_context_block(1, 9, "2.1")
+    child_block = personal_context_block(1, PackageRagScope(9), "2.1")
     assert "child body" in child_block
     assert "sibling body" not in child_block
     assert "parent body" not in child_block
@@ -133,7 +134,7 @@ def test_short_outline_keeps_a_vector_hit(monkeypatch) -> None:
         lambda *_args, **_kwargs: [entries[1]],
     )
 
-    block = personal_context_block(1, 9, "2.1")
+    block = personal_context_block(1, PackageRagScope(9), "2.1")
     assert "child body" in block
     assert "china framework" in block
 
@@ -152,7 +153,7 @@ def test_full_outline_does_not_give_its_budget_to_a_vector_hit(monkeypatch) -> N
         lambda *_args, **_kwargs: [entries[1]],
     )
 
-    block = personal_context_block(1, 9, "2.1")
+    block = personal_context_block(1, PackageRagScope(9), "2.1")
     assert "china framework" not in block
     assert "[...]" in block
 
@@ -171,5 +172,5 @@ def test_open_label_uses_the_vector_channel(monkeypatch) -> None:
         lambda *_args, **_kwargs: [entries[1], entries[0]],
     )
 
-    block = personal_context_block(1, 9, "advice to china")
+    block = personal_context_block(1, PackageRagScope(9), "advice to china")
     assert block.index("macro meso micro") < block.index("china framework")

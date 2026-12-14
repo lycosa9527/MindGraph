@@ -73,15 +73,18 @@ const selectedNode = computed(() => {
   return diagramStore.data?.nodes?.find((node) => node.id === id) ?? null
 })
 
-const selectionKind = computed(() =>
-  selectedNode.value ? resolveFlowMapAddSelectionKind(selectedNode.value) : null
-)
+const orderedSteps = computed(() => orderFlowStepNodes(diagramStore.data?.nodes ?? []))
+const selectionKind = computed(() => {
+  const node = selectedNode.value
+  if (!node) return null
+  const visibleIndex = orderedSteps.value.findIndex((step) => step.id === node.id)
+  return resolveFlowMapAddSelectionKind(node, visibleIndex)
+})
 
 const orientation = computed<'horizontal' | 'vertical'>(() => {
   const nodes = diagramStore.data?.nodes ?? []
   const topic = nodes.find((n) => n.id === FLOW_TOPIC_NODE_ID)
-  const steps = orderFlowStepNodes(nodes)
-  return resolveFlowMapOrientation(topic, steps)
+  return resolveFlowMapOrientation(topic, orderedSteps.value)
 })
 
 const substepArrangement = computed(() => {
@@ -188,12 +191,11 @@ function handleClick(action: FlowMapAddAction, event: MouseEvent): void {
   if (!node) return
 
   if (action === 'step-after' || action === 'step-before') {
-    const kind = resolveFlowMapAddSelectionKind(node)
-    if (kind === 'topic') {
+    if (selectionKind.value === 'topic') {
       addStepAt(0)
       return
     }
-    const steps = orderFlowStepNodes(nodes)
+    const steps = orderedSteps.value
     const idx = steps.findIndex((step) => step.id === node.id)
     if (idx < 0) {
       addStepAt(steps.length)

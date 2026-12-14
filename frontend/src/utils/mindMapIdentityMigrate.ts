@@ -160,22 +160,6 @@ function rewriteEdgeId(edgeId: string, idMap: MindMapIdentityIdMap): string {
   return next
 }
 
-export function remapIdList(
-  ids: readonly string[] | null | undefined,
-  idMap: MindMapIdentityIdMap
-): string[] {
-  if (!ids) return []
-  return ids.map((id) => idMap[id] ?? id)
-}
-
-export function remapOptionalId(
-  nodeId: string | null | undefined,
-  idMap: MindMapIdentityIdMap
-): string | null {
-  if (!nodeId) return null
-  return idMap[nodeId] ?? nodeId
-}
-
 function nodeResolveLabel(node: DiagramNode): string {
   const direct = typeof node.text === 'string' ? node.text.trim() : ''
   if (direct) return direct

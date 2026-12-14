@@ -11,10 +11,6 @@ import { useLanguage } from '@/composables'
 
 type SubscriptionPlanTab = 'personal' | 'school'
 
-const emit = defineEmits<{
-  credited: []
-}>()
-
 const { t } = useLanguage()
 const route = useRoute()
 
@@ -78,10 +74,7 @@ defineExpose({ focusSchoolTab })
       </button>
     </div>
 
-    <ThinkingCoinsPersonalPlans
-      v-if="subscriptionTab === 'personal'"
-      @credited="emit('credited')"
-    />
+    <ThinkingCoinsPersonalPlans v-if="subscriptionTab === 'personal'" />
     <div
       v-else
       class="tc-school-card"

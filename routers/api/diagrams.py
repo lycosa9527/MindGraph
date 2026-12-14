@@ -54,6 +54,7 @@ from models.responses import (
     SnapshotRecallResponse,
 )
 from routers.api.diagrams_workshop_routes import router as workshop_router
+from routers.api.diagrams_workshop_save import save_spec_outside_workshop
 from routers.auth.dependencies import get_language_dependency
 from services.online_collab.core.online_collab_manager import (
     get_online_collab_manager,
@@ -510,22 +511,10 @@ async def update_diagram(
     Update an existing diagram.
 
     Rate limited: 100 requests per minute per user.
-    Spec updates are blocked while a live collab session is active to prevent
-    silent overwrites of collaborative changes in Redis.
+    Spec updates are blocked until the workshop's final save has committed.
     """
     identifier = get_rate_limit_identifier(current_user, request)
     await check_endpoint_rate_limit("diagrams", identifier, max_requests=100, window_seconds=60)
-
-    active_code = await get_online_collab_manager().get_active_online_collab_code_for_diagram(diagram_id)
-    if req.spec is not None:
-        if active_code:
-            raise HTTPException(
-                status_code=409,
-                detail=(
-                    "Diagram is in a live collaboration session — "
-                    "changes must be made through the collaboration interface."
-                ),
-            )
 
     cache = get_diagram_cache()
     share_tab = (request.headers.get("x-mg-share-tab") or "").strip() or None
@@ -567,24 +556,20 @@ async def update_diagram(
         )
         if not success:
             raise HTTPException(status_code=400, detail=error or "Failed to update diagram")
+        diagram = await cache.get_diagram(storage_user_id, diagram_id)
+        if not diagram:
+            raise HTTPException(status_code=500, detail="Diagram updated but failed to retrieve")
     else:
-        success, _, error = await cache.save_diagram(
-            user_id=storage_user_id,
+        diagram = await save_spec_outside_workshop(
+            owner_id=storage_user_id,
             diagram_id=diagram_id,
-            title=title,
-            diagram_type=existing["diagram_type"],
-            spec=req.spec,
-            language=existing.get("language", "zh"),
-            thumbnail=thumbnail,
             organization_id=getattr(current_user, "organization_id", None),
+            existing=existing,
+            expected_updated_at=_as_utc_aware_datetime(existing["updated_at"]),
+            title=title,
+            spec=req.spec,
+            thumbnail=thumbnail,
         )
-
-        if not success:
-            raise HTTPException(status_code=400, detail=error or "Failed to update diagram")
-
-    diagram = await cache.get_diagram(storage_user_id, diagram_id)
-    if not diagram:
-        raise HTTPException(status_code=500, detail="Diagram updated but failed to retrieve")
 
     for grantee_id in await grantee_user_ids(storage_user_id, diagram_id):
         await cache.invalidate_user_list(grantee_id)

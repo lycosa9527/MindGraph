@@ -42,7 +42,7 @@ class DocSummaryContentTooLongError(ValueError):
 
 
 class DocSummaryStorageConflictError(ValueError):
-    """Postgres points at an extract blob that is missing or unreadable."""
+    """Postgres points at a confirmed missing extract, not a failed read."""
 
     def __init__(
         self,

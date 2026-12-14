@@ -1,22 +1,19 @@
 """Library list for the diagram cache: PostgreSQL load, Redis list cache, pagination.
 
-Writers only delete the list, so NX alone cannot stop a reader that loaded
-before a save from putting the old list back. Every invalidation therefore
-also replaces a generation token, and a reader fills the cache only if the
-token it read before its database load is still current (checked in Lua).
+Lists and diagram details share a per-user generation. Every invalidation
+replaces it, so even a reader racing a delete cannot put the old data back.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
 Proprietary License
 """
 
-import json
 import logging
 import uuid
 from typing import Any, Dict, List, Optional
 
 import orjson
-from sqlalchemy import desc, select
+from sqlalchemy import select
 
 from models.domain.diagrams import Diagram
 from services.diagram.source_channel import list_items_missing_source_channel_field
@@ -29,11 +26,11 @@ from utils.db.session_open import user_rls_session
 logger = logging.getLogger(__name__)
 
 USER_LIST_GEN_KEY = _keys.DIAGRAMS_USER_LIST_GEN
-# Outlives any list entry, so a token cannot expire while a reader still holds it.
+# Expiry or eviction is a generation mismatch, never permission to refill.
 _GENERATION_TTL = CACHE_TTL * 2
 
 _FILL_IF_GENERATION_LUA = """
-if (redis.call('GET', KEYS[2]) or '') ~= ARGV[1] then
+if redis.call('GET', KEYS[2]) ~= ARGV[1] then
   return 0
 end
 if redis.call('SET', KEYS[1], ARGV[2], 'EX', ARGV[3], 'NX') then
@@ -43,11 +40,21 @@ return 0
 """
 
 
-class _ScriptHolder:
-    """Registered script per client (EVALSHA after the first call)."""
-
-    script: Any = None
-    client: Any = None
+_FILL_DETAIL_LUA = """
+local current = redis.call('GET', KEYS[2])
+if KEYS[3] then
+  -- A committed save must invalidate even if another writer won the race.
+  redis.call('DEL', KEYS[1], KEYS[3])
+  redis.call('SET', KEYS[2], ARGV[4], 'EX', ARGV[5])
+end
+if current ~= ARGV[1] then
+  return 0
+end
+if redis.call('JSON.SET', KEYS[1], '$', ARGV[2], 'NX') then
+  return redis.call('EXPIRE', KEYS[1], ARGV[3])
+end
+return 0
+"""
 
 
 def _list_item(row: Any) -> Dict[str, Any]:
@@ -69,8 +76,8 @@ def _list_item(row: Any) -> Dict[str, Any]:
     }
 
 
-async def load_diagram_list(user_id: int, source_channel: Optional[str] = None) -> List[Dict[str, Any]]:
-    """Owned and shared library rows in display order: pinned first, then newest."""
+async def load_diagram_list(user_id: int, source_channel: Optional[str] = None) -> Optional[List[Dict[str, Any]]]:
+    """Owned and shared library rows, or None on failure (never cache a failed read)."""
     conditions = [Diagram.user_id == user_id, Diagram.is_deleted.is_(False)]
     if source_channel:
         conditions.append(Diagram.source_channel == source_channel)
@@ -88,15 +95,13 @@ async def load_diagram_list(user_id: int, source_channel: Optional[str] = None) 
                     Diagram.source_channel,
                     Diagram.workshop_code,
                     Diagram.workshop_expires_at,
-                )
-                .where(*conditions)
-                .order_by(desc(Diagram.is_pinned), desc(Diagram.updated_at))
+                ).where(*conditions)
             )
             items = [_list_item(row) for row in result.all()]
             await annotate_library_shares(db, user_id, items, source_channel)
     except DATABASE_ERRORS as exc:
         logger.error("[DiagramCache] Database list load failed: %s", exc)
-        return []
+        return None
     items.sort(key=lambda x: (x.get("is_pinned", False), x.get("updated_at", "") or ""), reverse=True)
     return items
 
@@ -110,25 +115,56 @@ def _generation_key(user_id: int) -> str:
     return USER_LIST_GEN_KEY.format(user_id=user_id)
 
 
-def queue_list_invalidation(pipe: Any, user_id: int) -> None:
-    """Queue the list delete plus a fresh generation token on ``pipe``.
-
-    The token is random, so a reader that sampled an earlier one can never match it.
-    """
-    pipe.delete(list_key(user_id))
-    pipe.set(_generation_key(user_id), uuid.uuid4().hex, ex=_GENERATION_TTL)
-
-
-async def list_generation(redis: Any, user_id: int) -> Optional[str]:
-    """Generation to pass to ``fill_list_cache``; None when Redis cannot be read."""
+async def invalidate_cache(redis: Any, user_id: int, detail_keys: list[str]) -> None:
+    """Drop list and details together, fencing any in-flight fills."""
+    generation_key = _generation_key(user_id)
+    library_key = list_key(user_id)
     try:
-        raw = await redis.get(_generation_key(user_id))
+        async with redis.pipeline(transaction=True) as pipe:
+            pipe.delete(library_key, *detail_keys)
+            pipe.set(generation_key, uuid.uuid4().hex, ex=_GENERATION_TTL)
+            await pipe.execute()
     except REDIS_ERRORS as exc:
-        logger.warning("[DiagramCache] Redis list generation read failed: %s", exc)
+        # A single DEL still fences readers if the transaction failed (e.g. OOM):
+        # an absent generation will never match their pre-query token.
+        logger.warning("[DiagramCache] Retrying invalidation user=%s: %s", user_id, exc)
+        try:
+            await redis.delete(generation_key, library_key, *detail_keys)
+        except REDIS_ERRORS as retry_exc:
+            logger.warning("[DiagramCache] Invalidation failed user=%s: %s", user_id, retry_exc)
+
+
+async def cache_generation(redis: Any, user_id: int) -> Optional[str]:
+    """Sample before SQL. Never treat an evicted generation as a matching token."""
+    key = _generation_key(user_id)
+    try:
+        raw = await redis.get(key)
+        if raw is None:
+            token = uuid.uuid4().hex
+            return token if await redis.set(key, token, nx=True, ex=_GENERATION_TTL) else None
+        return raw.decode() if isinstance(raw, bytes) else str(raw)
+    except REDIS_ERRORS as exc:
+        logger.warning("[DiagramCache] Redis generation read failed: %s", exc)
         return None
-    if raw is None:
-        return ""
-    return raw.decode() if isinstance(raw, bytes) else str(raw)
+
+
+async def fill_detail_cache(
+    redis: Any,
+    user_id: int,
+    key: str,
+    diagram: Dict[str, Any],
+    generation: str,
+    *,
+    committed: bool = False,
+) -> None:
+    """Fence a detail fill and set its TTL atomically; saves also rotate the fence."""
+    keys = [key, _generation_key(user_id)]
+    args: list[Any] = [generation, orjson.dumps(diagram), CACHE_TTL]
+    if committed:
+        keys.append(list_key(user_id))
+        args.extend((uuid.uuid4().hex, _GENERATION_TTL))
+    script = redis.register_script(_FILL_DETAIL_LUA)
+    await script(keys=keys, args=args)
 
 
 async def read_cached_list(redis: Any, user_id: int) -> Optional[List[Dict[str, Any]]]:
@@ -136,10 +172,19 @@ async def read_cached_list(redis: Any, user_id: int) -> Optional[List[Dict[str, 
     key = list_key(user_id)
     try:
         cached = await redis.get(key)
-        if not cached:
+        if cached is None:
             return None
-        items = json.loads(cached).get("items", [])
-        if items_missing_share_role(items) or list_items_missing_source_channel_field(items):
+        try:
+            payload = orjson.loads(cached)
+        except orjson.JSONDecodeError:
+            payload = None
+        items = payload.get("items") if isinstance(payload, dict) else None
+        if (
+            not isinstance(items, list)
+            or items_missing_share_role(items)
+            or list_items_missing_source_channel_field(items)
+            or any(not {"id", "title", "diagram_type"}.issubset(item) for item in items)
+        ):
             await redis.delete(key)
             return None
         return items
@@ -155,12 +200,10 @@ async def fill_list_cache(redis: Any, user_id: int, items: List[Dict[str, Any]],
     """
     if generation is None:
         return False
-    if _ScriptHolder.client is not redis:
-        _ScriptHolder.script = redis.register_script(_FILL_IF_GENERATION_LUA)
-        _ScriptHolder.client = redis
-    payload = orjson.dumps({"items": items, "total": len(items)})
     try:
-        written = await _ScriptHolder.script(
+        script = redis.register_script(_FILL_IF_GENERATION_LUA)
+        payload = orjson.dumps({"items": items, "total": len(items)})
+        written = await script(
             keys=[list_key(user_id), _generation_key(user_id)],
             args=[generation, payload, CACHE_TTL],
         )

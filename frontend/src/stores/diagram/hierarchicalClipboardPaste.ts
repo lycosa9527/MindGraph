@@ -5,10 +5,10 @@ import {
   resolveBraceMapSubpartAttachParentId,
 } from '@/stores/diagram/braceMapParentResolve'
 import { recalculateBraceMapLayout } from '@/stores/specLoader'
-import { type FlowSubstepEntry, findFlowSubstepEntry } from '@/stores/specLoader/flowMapSubsteps'
+import type { FlowSubstepEntry } from '@/stores/specLoader/flowMapSubsteps'
 import type { DiagramNode, DiagramType } from '@/types'
 import { takeBraceMapStableId } from '@/utils/braceMapIdentity'
-import { isFlowMapStepNode, readFlowStepIndex } from '@/utils/flowMapIdentity'
+import { isFlowMapStepNode } from '@/utils/flowMapIdentity'
 import type { MindMapBranchSpec } from '@/utils/mindMapSubgraphMerge'
 import {
   isTreeMapCategoryNode,
@@ -18,12 +18,14 @@ import {
   readTreeParentCategoryId,
 } from '@/utils/treeMapIdentity'
 
+import { appendBridgePairs } from './bridgeMapEdits'
 import type {
   BraceMapClipboardNode,
   FlowMapClipboardPayload,
   HierarchicalClipboard,
   TreeMapClipboardPayload,
 } from './hierarchicalClipboardTypes'
+import { isDiagramPresentationReadOnly } from './presentationReadOnlyGuard'
 import { type DiagramContext, STRUCTURAL_SPEC_RELOAD } from './types'
 
 function glossField(node: { textSecondary?: string }): { textSecondary?: string } {
@@ -315,28 +317,11 @@ function pasteFlowMapPayload(
       return false
     }
   } else if (payload.kind === 'substep') {
-    if (!anchorIsStep || !anchorNode) return false
-    const stepText = anchorNode.text
-    const stepIndex = readFlowStepIndex(anchorNode)
-    if (!stepText) return false
-    const entry = findFlowSubstepEntry(
-      substeps,
-      stepText,
-      stepIndex >= 0 ? stepIndex : undefined,
-      anchorNode.id
-    )
-    if (entry) {
-      entry.substeps.push(payload.text)
-      appendFlowSubstepGloss(spec, stepIndex, payload.textSecondary ?? '')
-    } else {
-      substeps.push({
-        step: stepText,
-        stepId: anchorNode.id,
-        stepIndex: stepIndex >= 0 ? stepIndex : undefined,
-        substeps: [payload.text],
-      })
-      appendFlowSubstepGloss(spec, stepIndex, payload.textSecondary ?? '')
-    }
+    if (!anchorIsStep) return false
+    const index = substeps.findIndex((group) => group.stepId === anchorNodeId)
+    if (index < 0) return false
+    substeps[index].substeps.push(payload.text)
+    appendFlowSubstepGloss(spec, index, payload.textSecondary ?? '')
   }
 
   const ok = ctx.loadFromSpec(
@@ -397,6 +382,14 @@ export function pasteHierarchicalClipboard(
   }
   if (payload.kind === 'flow_map') {
     return pasteFlowMapPayload(ctx, anchor, payload.payload)
+  }
+  if (payload.kind === 'flat_nodes' && targetType === 'bridge_map') {
+    if (!ctx.data.value || isDiagramPresentationReadOnly(ctx)) return false
+    if (!appendBridgePairs(ctx.data.value, ctx.nodeDimensions.value, ctx.addNode, payload.nodes)) {
+      return false
+    }
+    ctx.pushHistory(String(i18n.global.t('diagram.history.pasteNodes')))
+    return true
   }
   if (payload.kind === 'flat_nodes' && options.flowPosition) {
     return pasteFlatNodes(ctx, options.flowPosition, payload.nodes)

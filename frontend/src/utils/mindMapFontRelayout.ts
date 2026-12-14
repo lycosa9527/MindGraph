@@ -3,37 +3,28 @@
  * A full reload already has that font, so the first measure matches the paint.
  * A live session often measures earlier and then keeps those columns.
  */
-import { shallowRef } from 'vue'
+type Scheduler = () => void
 
-let fontRelayoutPending = false
+// Each diagram session owns one stable scheduler. A preview must never consume
+// the editor's pending font measurement (or vice versa).
+const pending = new WeakSet<Scheduler>()
+const fresh = new WeakSet<Scheduler>()
 
-/** One live layout may measure again. The computed reads this so the pass is not cached. */
-const mindMapFreshWrapStamp = shallowRef(false)
-
-function requestFreshMindMapWrapStamp(): void {
-  mindMapFreshWrapStamp.value = true
+export function peekFreshMindMapWrapStamp(schedule: Scheduler): boolean {
+  return fresh.has(schedule)
 }
 
-export function peekFreshMindMapWrapStamp(): boolean {
-  return mindMapFreshWrapStamp.value
+export function clearFreshMindMapWrapStamp(schedule: Scheduler): void {
+  fresh.delete(schedule)
 }
 
-export function clearFreshMindMapWrapStamp(): void {
-  if (!mindMapFreshWrapStamp.value) return
-  mindMapFreshWrapStamp.value = false
-}
-
-export function scheduleMindMapRelayoutWhenFontsLoad(schedule: () => void): void {
+export function scheduleMindMapRelayoutWhenFontsLoad(schedule: Scheduler): void {
   if (typeof document === 'undefined' || document.fonts == null) return
-  if (document.fonts.status === 'loaded') return
-  if (fontRelayoutPending) return
-  fontRelayoutPending = true
-  const run = (): void => {
-    if (!fontRelayoutPending) return
-    fontRelayoutPending = false
-    requestFreshMindMapWrapStamp()
+  if (document.fonts.status === 'loaded' || pending.has(schedule)) return
+  pending.add(schedule)
+  void document.fonts.ready.then(() => {
+    pending.delete(schedule)
+    fresh.add(schedule)
     schedule()
-  }
-  void document.fonts.ready.then(run)
-  document.fonts.addEventListener('loadingdone', run, { once: true })
+  })
 }

@@ -428,11 +428,6 @@ export function useDiagramCanvasEventBus(): {
             }
           })
         }
-        const sheetBlank =
-          diagramStore.isLearningSheet && diagramStore.isNodeBlankedForLearningSheet(nodeId)
-        if (diagramStore.type === 'double_bubble_map' && !sheetBlank) {
-          scheduleDoubleBubbleRebuild(diagramStore)
-        }
       })
     )
 

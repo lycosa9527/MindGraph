@@ -21,14 +21,21 @@ from services.markets.alipay_certs import (
     load_pem_certificates,
     load_rsa_private_key,
     pkcs1_one_line,
+    public_key_one_line,
 )
-from services.markets.alipay_settings import DEFAULT_ALIPAY_CERT_DIR, resolve_alipay_cert_dir
+from services.markets.alipay_settings import (
+    DEFAULT_ALIPAY_CERT_DIR,
+    alipay_config_problems,
+    alipay_gateway_problems,
+    load_alipay_config,
+    resolve_alipay_cert_dir,
+)
 
 
-def _self_signed(key: rsa.RSAPrivateKey, common_name: str) -> x509.Certificate:
+def _self_signed(key: rsa.RSAPrivateKey, common_name: str, *, expired: bool = False) -> x509.Certificate:
     """Build a short-lived self-signed RSA cert for tests."""
     name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, common_name)])
-    now = datetime.now(UTC)
+    now = datetime.now(UTC) - timedelta(days=2 if expired else 0)
     return (
         x509.CertificateBuilder()
         .subject_name(name)
@@ -132,11 +139,6 @@ SKk=
 
 def test_java_ecdsa_null_parameter_loads_without_a_warning() -> None:
     """The Alipay root bundle can contain this Java encoding. It must still load."""
-    with warnings.catch_warnings(record=True) as raw:
-        warnings.simplefilter("always", CryptographyDeprecationWarning)
-        x509.load_pem_x509_certificate(_JAVA_ECDSA_NULL_PEM.encode("ascii"))
-    assert any("NULL parameter" in str(item.message) for item in raw)
-
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always", CryptographyDeprecationWarning)
         loaded = load_pem_certificates(_JAVA_ECDSA_NULL_PEM)
@@ -163,3 +165,89 @@ def test_default_cert_dir_is_repo_data_folder(monkeypatch) -> None:
     monkeypatch.delenv("ALIPAY_CERT_DIR", raising=False)
     assert DEFAULT_ALIPAY_CERT_DIR == "data/alipay-certs"
     assert resolve_alipay_cert_dir() == Path(DEFAULT_ALIPAY_CERT_DIR)
+
+
+@pytest.fixture(name="merchant_env")
+def _merchant_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> tuple[rsa.RSAPrivateKey, rsa.RSAPrivateKey]:
+    """Use only generated keys and a temporary deployment directory."""
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("ALIPAY_CERT_DIR", raising=False)
+    monkeypatch.delenv("ALIPAY_SELLER_ID", raising=False)
+    monkeypatch.setenv("ALIPAY_APP_ID", "2021000000000000")
+    monkeypatch.setenv("ALIPAY_SANDBOX", "false")
+    monkeypatch.setenv("ALIPAY_NOTIFY_BASE_URL", "https://pay.example.com/")
+    app = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    alipay = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    private = app.private_bytes(
+        serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()
+    )
+    public = alipay.public_key().public_bytes(
+        serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo
+    )
+    monkeypatch.setenv("ALIPAY_APP_PRIVATE_KEY", private.decode("ascii").replace("\n", "\\n"))
+    monkeypatch.setenv("ALIPAY_ALIPAY_PUBLIC_KEY", public.decode("ascii"))
+    return app, alipay
+
+
+def test_live_public_key_mode_normalizes_keys_and_requires_pid(merchant_env, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The same loader powers startup validation and runtime feature reloads."""
+    app, alipay = merchant_env
+    assert "ALIPAY_SELLER_ID" in alipay_config_problems()[0]
+    assert load_alipay_config() is None
+    monkeypatch.setenv("ALIPAY_SELLER_ID", "2021000000000000")
+    assert "ALIPAY_SELLER_ID" in alipay_config_problems()[0]
+    monkeypatch.setenv("ALIPAY_SELLER_ID", "2088000000000001")
+    cfg = load_alipay_config()
+    assert cfg is not None and not cfg.uses_certificate_mode
+    assert cfg.seller_id == "2088000000000001"
+    assert cfg.app_private_key == pkcs1_one_line(app)
+    assert cfg.alipay_public_key == public_key_one_line(alipay.public_key())
+    assert cfg.notify_base_url == "https://pay.example.com"
+    monkeypatch.setenv("ALIPAY_APP_PRIVATE_KEY", "not a valid key")
+    assert load_alipay_config() is None
+    assert "ALIPAY_APP_PRIVATE_KEY" in alipay_config_problems()[0]
+
+
+@pytest.mark.usefixtures("merchant_env")
+def test_sandbox_selection_and_invalid_flags(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Startup and runtime agree on explicit yes/1 and refuse ambiguous gateway flags."""
+    monkeypatch.setenv("ALIPAY_SANDBOX", "typo")
+    assert "ALIPAY_SANDBOX" in alipay_config_problems()[0]
+    monkeypatch.setenv("ALIPAY_SANDBOX", " YES ")
+    monkeypatch.setenv("ALIPAY_APP_ID", "9021000000000000")
+    cfg = load_alipay_config()
+    assert cfg is not None and cfg.sandbox
+
+
+def test_live_certificate_mode_checks_pid_and_bundle(merchant_env, monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:
+    """A configured bundle cannot silently fall back to a separate public-key configuration."""
+    app, alipay = merchant_env
+    monkeypatch.setenv("ALIPAY_CERT_DIR", str(tmp_path))
+    monkeypatch.setenv("ALIPAY_SELLER_ID", "2088000000000002")
+    assert load_alipay_config() is None
+    app_cert = _pem_cert(_self_signed(app, "2088000000000001"))
+    public_cert = _pem_cert(_self_signed(alipay, "alipay"))
+    (tmp_path / "app_private_key.txt").write_text(pkcs1_one_line(app), encoding="utf-8")
+    (tmp_path / "appCertPublicKey_2021000000000000.crt").write_text(app_cert, encoding="utf-8")
+    (tmp_path / "alipayCertPublicKey_RSA2.crt").write_text(public_cert, encoding="utf-8")
+    (tmp_path / "alipayRootCert.crt").write_text(public_cert, encoding="utf-8")
+    assert "ALIPAY_SELLER_ID" in alipay_config_problems()[0]
+    monkeypatch.delenv("ALIPAY_SELLER_ID")
+    cfg = load_alipay_config()
+    assert cfg is not None and cfg.uses_certificate_mode
+    assert cfg.seller_id == "2088000000000001"
+    (tmp_path / "alipayRootCert.crt").write_text(_JAVA_ECDSA_NULL_PEM, encoding="utf-8")
+    assert load_alipay_config() is None
+    (tmp_path / "alipayRootCert.crt").write_text(public_cert, encoding="utf-8")
+    expired = _pem_cert(_self_signed(alipay, "alipay", expired=True))
+    (tmp_path / "alipayCertPublicKey_RSA2.crt").write_text(expired, encoding="utf-8")
+    assert load_alipay_config() is None
+
+
+@pytest.mark.parametrize(
+    "base",
+    ["", "http://pay.example.com", "https://", "https://localhost", "https://pay.example.com?x=y", "https://a.b:bad"],
+)
+def test_live_notify_origin_required(base: str) -> None:
+    """Reject callback values that cannot serve a public HTTPS notification."""
+    assert alipay_gateway_problems("2021000000000000", sandbox=False, notify_base=base)

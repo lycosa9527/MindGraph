@@ -20,7 +20,7 @@ from repositories.dingtalk_staff_link_repo import DingtalkStaffLinkRepository
 from services.mindbot.errors import MindbotErrorCode
 from services.mindbot.platforms.dingtalk import extract_dingtalk_sender_profile
 from services.admin.user_usage_activity import record_user_usage_activity
-from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from services.utils.error_types import DATABASE_ERRORS
 from utils.db.rls_context import RlsContext, rls_async_session
 from utils.env_helpers import env_bool
 
@@ -80,7 +80,7 @@ async def persist_mindbot_usage_event(
                     int(cfg.organization_id),
                     staff_id,
                 )
-        except BACKGROUND_INFRA_ERRORS:
+        except DATABASE_ERRORS:
             linked_user_id = None
 
     row = MindbotUsageEvent(
@@ -118,7 +118,7 @@ async def persist_mindbot_usage_event(
         async with rls_async_session(ctx) as session:
             session.add(row)
             await session.commit()
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except DATABASE_ERRORS as exc:
         logger.warning(
             "[MindBot] usage_persist_failed org_id=%s error=%s msg_id=%s — usage event dropped; pipeline continues",
             cfg.organization_id,

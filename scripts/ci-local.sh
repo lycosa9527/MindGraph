@@ -140,6 +140,27 @@ run_backend() {
   log "Pytest (focused + collab)"
   pytest -q \
     tests/test_redis_connection_options.py \
+    tests/test_db_pool_budget.py tests/scripts/test_migration_urls.py \
+    tests/test_rls_catalog_reapply.py tests/test_cache_session_closes_before_redis.py \
+    tests/test_entity_cache_consistency.py tests/test_user_cache_hash_refresh.py \
+    tests/test_redis_retry.py tests/test_redis_circuit_breaker.py \
+    tests/test_redis_async_loop_reuse.py tests/test_redis_startup_config.py \
+    tests/test_diagram_cache_durability.py tests/test_diagram_cache_postgres.py \
+    tests/test_redis_token_buffer_flush.py tests/auth/test_api_key_usage_stats.py \
+    tests/db/test_fresh_migrations.py tests/db/test_transaction_boundaries.py \
+    tests/db/test_feature_transaction_boundaries.py tests/test_mindmate_export_classroom_jobs.py \
+    tests/test_knowledge_document_transactions.py tests/test_doc_summary_storage_conflict.py \
+    tests/test_vibeflow_publication_content.py tests/test_document_quota.py tests/test_document_filenames.py \
+    tests/test_package_readiness.py tests/test_knowledge_settings.py tests/test_knowledge_settings_api.py \
+    tests/test_doc_summary_session.py tests/test_doc_summary_storage.py tests/test_workshop_diagram_put.py \
+    tests/test_chat_handoff_lifecycle.py tests/test_chat_handoff_ingest.py \
+    tests/test_chat_handoff_api.py tests/test_chat_handoff_revoke.py \
+    tests/test_knowledge_publication.py tests/test_file_center_rag_scope.py tests/test_vibeflow_cut.py \
+    tests/test_doc_summary_temp.py tests/test_personal_knowledge_log.py tests/test_package_rag_wiki_context.py \
+    tests/test_doc_summary_package_generate_session.py tests/test_doc_summary_extracted_access.py \
+    tests/test_workshop_persistence_order.py tests/test_workshop_update_idempotency.py \
+    tests/test_online_collab_hardening.py tests/test_live_spec_pipeline_commands.py \
+    tests/test_online_collab_redis_key_helpers.py tests/test_mindmate_stream_session_release.py \
     tests/test_collab_ws_json_limits.py \
     tests/test_workshop_update_flush_gate.py \
     tests/test_workshop_ws_integration.py \

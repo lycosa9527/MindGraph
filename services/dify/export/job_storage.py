@@ -73,9 +73,12 @@ def expires_at_from_now() -> datetime:
     return datetime.now(UTC) + timedelta(seconds=ARTIFACT_TTL_SECONDS)
 
 
-async def get_job(db: AsyncSession, job_id: int) -> Optional[MindmateExportJob]:
-    """Load one export job row by id."""
-    return (await db.execute(select(MindmateExportJob).where(MindmateExportJob.id == int(job_id)))).scalar_one_or_none()
+async def get_job(db: AsyncSession, job_id: int, *, for_update: bool = False) -> Optional[MindmateExportJob]:
+    """Read current committed state even if the session already holds this job."""
+    stmt = select(MindmateExportJob).where(MindmateExportJob.id == int(job_id))
+    if for_update:
+        stmt = stmt.with_for_update()
+    return (await db.execute(stmt.execution_options(populate_existing=True))).scalar_one_or_none()
 
 
 def _append_conversations_jsonl_blocking(job_id: int, conversations: List[ExportConversation]) -> None:

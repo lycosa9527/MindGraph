@@ -19,8 +19,11 @@ _COLUMN = "granted_coins"
 
 
 def upgrade() -> None:
-    op.add_column(_TABLE, sa.Column(_COLUMN, sa.Integer(), nullable=True))
+    """Add the checkout coin snapshot if the baseline did not create it."""
+    if not any(col["name"] == _COLUMN for col in sa.inspect(op.get_bind()).get_columns(_TABLE)):
+        op.add_column(_TABLE, sa.Column(_COLUMN, sa.Integer(), nullable=True))
 
 
 def downgrade() -> None:
+    """Remove the checkout coin snapshot from market orders."""
     op.drop_column(_TABLE, _COLUMN)

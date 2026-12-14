@@ -11,6 +11,12 @@ from services.llm.llm_multi_service import LLMMultiService
 from utils.auth.thinking_coin_config import THINKING_COIN_MODE_BATCH_INNER
 
 
+@pytest.fixture(autouse=True)
+def _platform_billing(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Keep the billing unit tests on platform models without reading personal settings."""
+    monkeypatch.setattr("services.llm.org_custom_client.resolve_effective_custom_llm", AsyncMock(return_value=None))
+
+
 @pytest.mark.asyncio
 async def test_stream_progressive_passes_batch_inner_to_chat_stream(
     monkeypatch: pytest.MonkeyPatch,

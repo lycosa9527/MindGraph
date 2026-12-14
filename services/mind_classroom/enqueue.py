@@ -114,35 +114,34 @@ async def create_and_enqueue_job(
     mode = str(settings.get("mode") or "canvas_tour")
     task_name = _task_name(mode)
     if workers_register_task(task_name) is False:
-        await mark_job_failed(job.id, WORKER_MISSING_MSG)
+        status = await mark_job_failed(job.id, WORKER_MISSING_MSG, expected_status="queued")
         log_classroom_celery(
             "error",
             job_id=job.id,
-            status="failed",
+            status=status,
             detail="reason=worker_missing_task",
         )
-        return {"job_id": job.id, "status": "failed", "reused": False, "celery_task_id": None}
+        return {"job_id": job.id, "status": status, "reused": False, "celery_task_id": None}
 
     task_id: Optional[str] = None
     try:
         task_id = send_classroom_task(task_name, job.id)
     except BACKGROUND_INFRA_ERRORS as exc:
         logger.warning("[MindClassroom] Enqueue failed job=%s err=%s", job.id, exc)
-        await mark_job_failed(job.id, f"enqueue_failed: {exc}")
-        return {"job_id": job.id, "status": "failed", "reused": False, "celery_task_id": None}
+        status = await mark_job_failed(job.id, f"enqueue_failed: {exc}", expected_status="queued")
+        return {"job_id": job.id, "status": status, "reused": False, "celery_task_id": None}
 
-    if task_id:
-        await mark_job_queued(job.id, celery_task_id=task_id)
+    status = await mark_job_queued(job.id, celery_task_id=task_id) if task_id else "queued"
     log_classroom_celery(
         "enqueue",
         job_id=job.id,
         celery_task_id=task_id,
-        status="queued",
+        status=status,
         detail=f"mode={mode} task={task_name}",
     )
     return {
         "job_id": job.id,
-        "status": "queued",
+        "status": status,
         "reused": False,
         "celery_task_id": task_id,
     }

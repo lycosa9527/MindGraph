@@ -94,7 +94,8 @@ const {
                 v-model.number="plan.price"
                 type="number"
                 min="0"
-                step="0.1"
+                max="100000"
+                step="0.01"
                 :disabled="plan.key === 'trial'"
               />
             </label>
@@ -104,6 +105,7 @@ const {
                 v-model.number="plan.coins"
                 type="number"
                 min="0"
+                max="1000000"
                 @change="onPlanCoins(plan)"
               />
             </label>

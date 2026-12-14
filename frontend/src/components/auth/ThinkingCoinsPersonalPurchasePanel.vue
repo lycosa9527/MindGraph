@@ -2,253 +2,42 @@
 /**
  * Personal-edition thinking-coin purchase via Alipay PC website checkout.
  */
-import { computed, onMounted, onUnmounted, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { computed, watch } from 'vue'
 
 import { Check, Coins, Loader2 } from '@lucide/vue'
 
 import {
-  THINKING_COIN_PACK_COINS,
-  THINKING_COIN_PACK_YUAN,
-  alipayPaymentToast,
-  fetchThinkingCoinPlans,
+  type PublishedCoinPlan,
   formatThinkingCoinYuan,
-  startThinkingCoinAlipayPay,
-  thinkingCoinPayErrorKey,
 } from '@/composables/auth/thinkingCoinTopup'
-import { useFeatureFlags } from '@/composables/core/useFeatureFlags'
+import { useThinkingCoinCheckout } from '@/composables/auth/useThinkingCoinPayment'
 import { useLanguage } from '@/composables/core/useLanguage'
-import { useNotifications } from '@/composables/core/useNotifications'
-import { fetchMarketOrder, parseAlipayReturnOrderId } from '@/composables/markets/marketPagePay'
 
-const emit = defineEmits<{
-  credited: []
+const emit = defineEmits<{ refresh: [] }>()
+const props = defineProps<{
+  variant?: 'form' | 'card'
+  plan: PublishedCoinPlan
+  refreshing: boolean
 }>()
 
-const props = withDefaults(
-  defineProps<{
-    variant?: 'form' | 'card'
-    planKey?: string
-    priceYuan?: number | null
-    coins?: number | null
-    title?: string
-    note?: string
-    settleReturn?: boolean
-  }>(),
-  {
-    variant: 'form',
-    planKey: '',
-    priceYuan: null,
-    coins: null,
-    title: '',
-    note: '',
-    settleReturn: true,
-  }
-)
-
-interface Quote {
-  key: string
-  price: number
-  coins: number
-  title: string
-  note: string
-}
-
-function quoteFromProps(): Quote | null {
-  if (!props.planKey || props.priceYuan == null || props.coins == null) return null
-  return {
-    key: props.planKey,
-    price: props.priceYuan,
-    coins: props.coins,
-    title: props.title,
-    note: props.note,
-  }
-}
-
-const quote = ref<Quote>(
-  quoteFromProps() ?? {
-    key: 'pack',
-    price: Number(THINKING_COIN_PACK_YUAN),
-    coins: THINKING_COIN_PACK_COINS,
-    title: '',
-    note: '',
-  }
-)
-
 const { t } = useLanguage()
-const shownPrice = computed(() => formatThinkingCoinYuan(quote.value.price))
-const shownTitle = computed(() => quote.value.title || t('thinkingCoins.plan.packName'))
-const notify = useNotifications()
-const route = useRoute()
-const router = useRouter()
-const { featureMarkets, isLoading: flagsLoading } = useFeatureFlags()
-
-const payMethod = ref<'alipay' | 'wechat'>('alipay')
-const paying = ref(false)
-const payError = ref('')
-const settling = ref(false)
-let settleTimer: ReturnType<typeof setTimeout> | null = null
-const toastedPayments = new Set<string>()
-
-const marketsReady = computed(() => flagsLoading.value || featureMarkets.value)
-const payDisabled = computed(
-  () =>
-    paying.value ||
-    settling.value ||
-    payMethod.value !== 'alipay' ||
-    flagsLoading.value ||
-    !featureMarkets.value
+const shownPrice = computed(() => formatThinkingCoinYuan(props.plan.price_yuan))
+const shownTitle = computed(() => props.plan.name || t('thinkingCoins.plan.packName'))
+const { paying, confirming, disabled, unavailable, errorKey, pay } = useThinkingCoinCheckout(() =>
+  emit('refresh')
 )
-
+const buttonKey = computed(() => {
+  if (confirming.value) return 'thinkingCoins.personal.confirming'
+  return paying.value ? 'thinkingCoins.personal.paying' : 'thinkingCoins.personal.pay'
+})
 const instructions = ['thinkingCoins.personal.lead', 'thinkingCoins.personal.persist'] as const
 
-function clearTimer(timer: ReturnType<typeof setTimeout> | null): void {
-  if (timer !== null) {
-    clearTimeout(timer)
+watch(
+  () => props.plan,
+  () => {
+    errorKey.value = ''
   }
-}
-
-function toastPayment(id: number, state: string | null | undefined): void {
-  const toast = alipayPaymentToast(state)
-  if (toast === null) {
-    return
-  }
-  const mark = `${id}:${toast.type}`
-  if (toastedPayments.has(mark)) {
-    return
-  }
-  toastedPayments.add(mark)
-  if (toast.type === 'success') {
-    notify.successKey(toast.key)
-    return
-  }
-  if (toast.type === 'info') {
-    notify.infoKey(toast.key)
-    return
-  }
-  if (toast.type === 'warning') {
-    notify.warningKey(toast.key)
-    return
-  }
-  notify.errorKey(toast.key)
-}
-
-function markPayFailed(): void {
-  paying.value = false
-  payError.value = t('thinkingCoins.personal.payFailed')
-  notify.errorKey('thinkingCoins.personal.payFailed')
-}
-
-function reportPayError(error: unknown): void {
-  paying.value = false
-  const message = error instanceof Error ? error.message.trim() : ''
-  const key = thinkingCoinPayErrorKey(message)
-  if (key) {
-    payError.value = t(key)
-    notify.errorKey(key)
-    return
-  }
-  if (message) {
-    payError.value = message
-    notify.error(message)
-    return
-  }
-  markPayFailed()
-}
-
-async function pay(): Promise<void> {
-  if (payDisabled.value) {
-    return
-  }
-  paying.value = true
-  payError.value = ''
-  let formBlocked = false
-  const onPolicyViolation = (event: SecurityPolicyViolationEvent) => {
-    if (event.violatedDirective.startsWith('form-action')) {
-      formBlocked = true
-    }
-  }
-  document.addEventListener('securitypolicyviolation', onPolicyViolation)
-  try {
-    await startThinkingCoinAlipayPay(quote.value.key)
-    await new Promise<void>((resolve) => {
-      window.setTimeout(resolve, 0)
-    })
-    if (formBlocked) {
-      markPayFailed()
-    }
-  } catch (error) {
-    reportPayError(error)
-  } finally {
-    document.removeEventListener('securitypolicyviolation', onPolicyViolation)
-  }
-}
-
-async function wait(ms: number): Promise<void> {
-  await new Promise<void>((resolve) => {
-    settleTimer = setTimeout(resolve, ms)
-  })
-}
-
-async function settleReturnOrder(): Promise<void> {
-  const orderIdFromReturn = parseAlipayReturnOrderId(route.query as Record<string, unknown>)
-  if (orderIdFromReturn === null || route.query.alipay !== 'return') {
-    return
-  }
-  settling.value = true
-  let lastState: string | null = null
-  try {
-    for (let attempt = 0; attempt < 5; attempt += 1) {
-      const order = await fetchMarketOrder(orderIdFromReturn)
-      lastState = order.status === 'paid' ? 'paid' : (order.alipay_state ?? null)
-      if (order.status === 'paid') {
-        toastPayment(orderIdFromReturn, 'paid')
-        emit('credited')
-        await router.replace({ query: { tab: 'personal' } })
-        return
-      }
-      if (attempt < 4) {
-        await wait(1500)
-      }
-    }
-    const outcome = lastState === 'closed' || lastState === 'failed' ? lastState : 'pending'
-    toastPayment(orderIdFromReturn, outcome)
-    await router.replace({ query: { tab: 'personal' } })
-  } catch {
-    payError.value = t('thinkingCoins.personal.payFailed')
-    notify.errorKey('thinkingCoins.personal.payFailed')
-  } finally {
-    settling.value = false
-    clearTimer(settleTimer)
-    settleTimer = null
-  }
-}
-
-onMounted(() => {
-  if (props.settleReturn) {
-    void settleReturnOrder()
-  }
-  if (quoteFromProps()) return
-  void fetchThinkingCoinPlans()
-    .then((plans) => {
-      const match =
-        plans.find((plan) => plan.key === 'pack' && plan.purchasable) ??
-        plans.find((plan) => plan.purchasable)
-      if (!match) return
-      quote.value = {
-        key: match.key,
-        price: match.price_yuan,
-        coins: match.coins,
-        title: match.name,
-        note: match.note,
-      }
-    })
-    .catch(() => undefined)
-})
-
-onUnmounted(() => {
-  clearTimer(settleTimer)
-})
+)
 </script>
 
 <template>
@@ -275,28 +64,26 @@ onUnmounted(() => {
     <p class="tc-plan-quota">
       <I18nText
         k="thinkingCoins.personal.receive"
-        :params="{ n: quote.coins }"
+        :params="{ n: plan.coins }"
       />
     </p>
     <div class="tc-plan-cta-slot">
       <button
         type="button"
         class="tc-plan-cta tc-pack-cta"
-        :disabled="payDisabled"
-        @click="pay"
+        :disabled="disabled || refreshing"
+        @click="pay(plan)"
       >
         <Loader2
-          v-if="paying || settling"
+          v-if="paying || confirming"
           class="mr-2 h-4 w-4 animate-spin"
         />
-        <I18nText
-          :k="paying || settling ? 'thinkingCoins.personal.paying' : 'thinkingCoins.personal.pay'"
-        />
+        <I18nText :k="buttonKey" />
       </button>
     </div>
     <ul class="tc-plan-rows">
       <li>
-        <template v-if="quote.note">{{ quote.note }}</template>
+        <template v-if="plan.note">{{ plan.note }}</template>
         <I18nText
           v-else
           k="thinkingCoins.plan.packPersist"
@@ -304,16 +91,16 @@ onUnmounted(() => {
         <Check class="h-4 w-4 shrink-0 text-stone-400" />
       </li>
       <li
-        v-if="!marketsReady"
+        v-if="unavailable"
         class="text-stone-500"
       >
         <I18nText k="thinkingCoins.personal.marketsOff" />
       </li>
       <li
-        v-if="payError"
+        v-if="errorKey"
         class="text-rose-600"
       >
-        {{ payError }}
+        <I18nText :k="errorKey" />
       </li>
     </ul>
   </article>
@@ -345,10 +132,10 @@ onUnmounted(() => {
 
     <div class="rounded-2xl border border-stone-200 bg-stone-50/80 p-4">
       <p class="text-base font-semibold tabular-nums text-stone-900">
-        ¥{{ shownPrice }}
+        {{ shownTitle }} · ¥{{ shownPrice }}
         <I18nText
           k="thinkingCoins.personal.receive"
-          :params="{ n: quote.coins }"
+          :params="{ n: plan.coins }"
         />
       </p>
     </div>
@@ -359,13 +146,10 @@ onUnmounted(() => {
       </legend>
       <div class="mt-1 flex flex-col gap-2 sm:flex-row">
         <label
-          class="flex flex-1 cursor-pointer items-center gap-3 rounded-xl border px-4 py-3"
-          :class="
-            payMethod === 'alipay' ? 'border-stone-900 bg-stone-50' : 'border-stone-200 bg-white'
-          "
+          class="flex flex-1 cursor-pointer items-center gap-3 rounded-xl border border-stone-900 bg-stone-50 px-4 py-3"
         >
           <input
-            v-model="payMethod"
+            checked
             class="h-4 w-4 accent-stone-900"
             name="thinking-coin-pay-method"
             type="radio"
@@ -379,7 +163,6 @@ onUnmounted(() => {
           class="flex flex-1 cursor-not-allowed items-center gap-3 rounded-xl border border-stone-200 bg-stone-100 px-4 py-3 text-stone-400"
         >
           <input
-            v-model="payMethod"
             class="h-4 w-4"
             disabled
             name="thinking-coin-pay-method"
@@ -399,7 +182,7 @@ onUnmounted(() => {
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <p class="text-xs leading-relaxed text-stone-500">
         <I18nText
-          v-if="marketsReady"
+          v-if="!unavailable"
           k="thinkingCoins.personal.payWith"
         />
         <I18nText
@@ -410,24 +193,22 @@ onUnmounted(() => {
       <button
         type="button"
         class="inline-flex shrink-0 items-center justify-center rounded-xl bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:bg-stone-300"
-        :disabled="payDisabled"
-        @click="pay"
+        :disabled="disabled || refreshing"
+        @click="pay(plan)"
       >
         <Loader2
-          v-if="paying || settling"
+          v-if="paying || confirming"
           class="mr-2 h-4 w-4 animate-spin"
         />
-        <I18nText
-          :k="paying || settling ? 'thinkingCoins.personal.paying' : 'thinkingCoins.personal.pay'"
-        />
+        <I18nText :k="buttonKey" />
       </button>
     </div>
 
     <p
-      v-if="payError"
+      v-if="errorKey"
       class="text-sm text-rose-600"
     >
-      {{ payError }}
+      <I18nText :k="errorKey" />
     </p>
   </div>
 </template>

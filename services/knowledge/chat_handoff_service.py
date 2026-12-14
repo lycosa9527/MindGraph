@@ -10,19 +10,15 @@ Proprietary License
 
 from __future__ import annotations
 
-import json
 import logging
 import secrets
-from dataclasses import dataclass
-from typing import List, Optional
+from dataclasses import dataclass, field
+from typing import List, Literal, Optional
 
-from sqlalchemy import select
+from pydantic import BaseModel, ConfigDict, PositiveInt, ValidationError
 
-from models.domain.knowledge_space import KnowledgeDocument
 from services.knowledge.chat_handoff_sse import publish_handoff_status
 from services.redis.redis_async_ops import AsyncRedisOps
-from services.utils.error_types import BACKGROUND_INFRA_ERRORS
-from utils.db.rls_context import RlsContext, rls_async_session
 
 logger = logging.getLogger(__name__)
 
@@ -32,14 +28,26 @@ RATE_KEY_PREFIX = "chat_handoff_rate:"
 USER_CODES_PREFIX = "chat_handoff_user:"
 
 
-@dataclass(frozen=True)
-class ChatHandoffRecord:
+class ChatHandoffRecord(BaseModel):
     """Stored handoff session metadata."""
 
+    model_config = ConfigDict(frozen=True, strict=True)
+
+    user_id: PositiveInt
+    package_id: PositiveInt
+    status: Literal["waiting", "received", "done", "failed"]
+    document_id: Optional[PositiveInt] = None
+    nonce: str | None = None
+
+
+@dataclass(frozen=True)
+class ChatHandoffClaim:
+    """Only the ingest that wrote this exact received payload can finish it."""
+
+    code: str
     user_id: int
     package_id: int
-    status: str
-    document_id: Optional[int] = None
+    received_payload: str = field(repr=False)
 
 
 @dataclass(frozen=True)
@@ -68,44 +76,39 @@ def _generate_code() -> str:
     return f"{secrets.randbelow(1_000_000):06d}"
 
 
-async def load_handoff(code: str) -> Optional[ChatHandoffRecord]:
-    """Load handoff record by pairing code."""
-    raw = await AsyncRedisOps.get(_code_key(code))
+def _parse_handoff(raw: str | None) -> Optional[ChatHandoffRecord]:
     if not raw:
         return None
     try:
-        data = json.loads(raw)
-        user_id = int(data["user_id"])
-        package_id = int(data["package_id"])
-    except (KeyError, TypeError, ValueError, json.JSONDecodeError):
+        record = ChatHandoffRecord.model_validate_json(raw)
+    except ValidationError:
         return None
-    document_id = data.get("document_id")
-    parsed_doc_id = int(document_id) if document_id is not None else None
-    return ChatHandoffRecord(
-        user_id=user_id,
-        package_id=package_id,
-        status=str(data.get("status") or "waiting"),
-        document_id=parsed_doc_id,
-    )
+    if (record.status == "done") != (record.document_id is not None):
+        return None
+    return record
 
 
-async def consume_handoff(code: str) -> None:
-    """Remove pairing code after successful ingest."""
-    record = await load_handoff(code)
-    try:
-        await AsyncRedisOps.delete(_code_key(code))
-    except BACKGROUND_INFRA_ERRORS as exc:
-        logger.warning("[ChatHandoff] Failed to delete code %s: %s", code, exc)
-    if record is not None:
-        await AsyncRedisOps.set_remove(_user_codes_key(record.user_id), code)
+async def load_handoff(code: str) -> Optional[ChatHandoffRecord]:
+    """Load handoff record by pairing code."""
+    return _parse_handoff(await AsyncRedisOps.get(_code_key(code)))
 
 
-async def revoke_handoff_code(code: str, user_id: int) -> bool:
+async def revoke_handoff_code(code: str, user_id: int, package_id: int | None = None) -> bool:
     """Delete a waiting pairing code owned by the user. Idempotent."""
-    record = await load_handoff(code)
-    if record is None or record.user_id != user_id or record.status != "waiting":
+    key = _code_key(code)
+    raw = await AsyncRedisOps.get(key)
+    record = _parse_handoff(raw)
+    if not raw or record is None:
+        if package_id is not None:
+            await AsyncRedisOps.set_remove(_user_codes_key(user_id), code)
         return False
-    await consume_handoff(code)
+    if record.user_id != user_id or record.status != "waiting":
+        return False
+    if package_id is not None and record.package_id != package_id:
+        return False
+    if not await AsyncRedisOps.compare_and_delete(key, raw):
+        return False
+    await AsyncRedisOps.set_remove(_user_codes_key(user_id), code)
     logger.info(
         "[ChatHandoff] Revoked waiting code for user=%s package=%s",
         user_id,
@@ -119,15 +122,7 @@ async def revoke_waiting_handoffs_for_package(user_id: int, package_id: int) -> 
     codes = await AsyncRedisOps.set_members(_user_codes_key(user_id))
     revoked = 0
     for code in codes:
-        record = await load_handoff(code)
-        if record is None:
-            await AsyncRedisOps.set_remove(_user_codes_key(user_id), code)
-            continue
-        if record.user_id != user_id or record.package_id != package_id:
-            continue
-        if record.status != "waiting":
-            continue
-        if await revoke_handoff_code(code, user_id):
+        if await revoke_handoff_code(code, user_id, package_id):
             revoked += 1
     return revoked
 
@@ -143,14 +138,9 @@ async def mint_handoff_code(user_id: int, package_id: int) -> str:
 
     for _ in range(8):
         code = _generate_code()
-        payload = json.dumps(
-            {
-                "user_id": user_id,
-                "package_id": package_id,
-                "status": "waiting",
-                "document_id": None,
-            }
-        )
+        payload = ChatHandoffRecord(
+            user_id=user_id, package_id=package_id, status="waiting", nonce=secrets.token_hex(16)
+        ).model_dump_json()
         stored = await AsyncRedisOps.set_with_ttl_if_not_exists(_code_key(code), payload, HANDOFF_TTL_SECONDS)
         if stored:
             await AsyncRedisOps.set_add(
@@ -163,29 +153,18 @@ async def mint_handoff_code(user_id: int, package_id: int) -> str:
     raise RuntimeError("Failed to allocate pairing code")
 
 
-async def claim_handoff_for_ingest(code: str, user_id: int) -> Optional[ChatHandoffRecord]:
+async def claim_handoff_for_ingest(code: str, user_id: int) -> Optional[ChatHandoffClaim]:
     """Atomically transition ``waiting`` → ``received`` for a single ingest."""
     key = _code_key(code)
     raw = await AsyncRedisOps.get(key)
     if not raw:
         return None
-    try:
-        data = json.loads(raw)
-        record_user = int(data["user_id"])
-        package_id = int(data["package_id"])
-        status = str(data.get("status") or "waiting")
-    except (KeyError, TypeError, ValueError, json.JSONDecodeError):
+    record = _parse_handoff(raw)
+    if record is None or record.user_id != user_id or record.status != "waiting":
         return None
-    if record_user != user_id or status != "waiting":
-        return None
-    new_payload = json.dumps(
-        {
-            "user_id": user_id,
-            "package_id": package_id,
-            "status": "received",
-            "document_id": None,
-        }
-    )
+    new_payload = ChatHandoffRecord(
+        user_id=user_id, package_id=record.package_id, status="received", nonce=secrets.token_hex(16)
+    ).model_dump_json()
     claimed = await AsyncRedisOps.compare_and_set_with_ttl(
         key,
         raw,
@@ -195,35 +174,35 @@ async def claim_handoff_for_ingest(code: str, user_id: int) -> Optional[ChatHand
     if not claimed:
         return None
     await AsyncRedisOps.set_remove(_user_codes_key(user_id), code)
-    logger.info("[ChatHandoff] Claimed code for ingest user=%s package=%s", user_id, package_id)
-    return ChatHandoffRecord(
+    logger.info("[ChatHandoff] Claimed code for ingest user=%s package=%s", user_id, record.package_id)
+    return ChatHandoffClaim(
+        code=code,
         user_id=user_id,
-        package_id=package_id,
-        status="received",
+        package_id=record.package_id,
+        received_payload=new_payload,
     )
 
 
 async def update_handoff_status(
-    code: str,
-    status: str,
+    claim: ChatHandoffClaim,
+    status: Literal["done", "failed"],
     document_id: Optional[int] = None,
 ) -> bool:
-    """Update handoff status while preserving TTL."""
-    record = await load_handoff(code)
-    if record is None:
+    """Finish this ingest exactly once. Later indexing never changes the result."""
+    if status not in ("done", "failed") or (status == "done") != (document_id is not None):
         return False
-    payload = json.dumps(
-        {
-            "user_id": record.user_id,
-            "package_id": record.package_id,
-            "status": status,
-            "document_id": document_id,
-        }
+    terminal = ChatHandoffRecord(
+        user_id=claim.user_id,
+        package_id=claim.package_id,
+        status=status,
+        document_id=document_id,
     )
-    await AsyncRedisOps.set_with_ttl(_code_key(code), payload, HANDOFF_TTL_SECONDS)
-    if status != "waiting":
-        await AsyncRedisOps.set_remove(_user_codes_key(record.user_id), code)
-    await publish_handoff_status(code, status, record.package_id, document_id)
+    updated = await AsyncRedisOps.compare_and_set_with_ttl(
+        _code_key(claim.code), claim.received_payload, terminal.model_dump_json(), HANDOFF_TTL_SECONDS
+    )
+    if not updated:
+        return False
+    await publish_handoff_status(claim.code, status, claim.package_id, document_id)
     return True
 
 
@@ -250,18 +229,3 @@ async def list_waiting_handoffs(user_id: int) -> List[WaitingHandoffSession]:
             )
         )
     return sessions
-
-
-async def finalize_handoff_for_document(document_id: int, terminal_status: str) -> None:
-    """Update pairing status when chat-handoff document indexing finishes."""
-    if terminal_status not in ("done", "failed"):
-        return
-    async with rls_async_session(RlsContext.system_bootstrap()) as db:
-        result = await db.execute(select(KnowledgeDocument).where(KnowledgeDocument.id == document_id))
-        doc = result.scalar_one_or_none()
-        if doc is None or not isinstance(doc.doc_metadata, dict):
-            return
-        code = doc.doc_metadata.get("handoff_code")
-        if not isinstance(code, str) or len(code) != 6:
-            return
-    await update_handoff_status(code, terminal_status, document_id)

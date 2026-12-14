@@ -335,15 +335,20 @@ def get_object_bytes(
     max_retries: int = 3,
     log_prefix: str = "[COS]",
     max_bytes: Optional[int] = None,
+    raise_on_error: bool = False,
 ) -> Optional[bytes]:
     """
     Fetch object body as bytes.
 
     When ``max_bytes`` is set, only the first N bytes are read (Range request)
     so large Showcase objects are not pulled through the API process.
+    With ``raise_on_error``, only a confirmed missing object returns None.
+    Best-effort readers retain the historical None-on-error behavior.
     """
     client = get_cos_client()
     if client is None:
+        if raise_on_error:
+            raise OSError("COS client unavailable")
         return None
 
     fetch_errors = _cos_fetch_errors()
@@ -355,6 +360,8 @@ def get_object_bytes(
                 params["Range"] = f"bytes=0-{max_bytes - 1}"
             response = client.get_object(**params)
             data = response["Body"].get_raw_stream().read()
+            if raise_on_error and not isinstance(data, bytes):
+                raise OSError("Invalid COS response body")
             if max_bytes is not None and len(data) > max_bytes:
                 return data[:max_bytes]
             return data
@@ -370,6 +377,8 @@ def get_object_bytes(
 
     if last_error is not None:
         logger.debug("%s get_object failed key=%s: %s", log_prefix, object_key, last_error)
+    if raise_on_error:
+        raise OSError("COS object read failed") from last_error
     return None
 
 
@@ -448,7 +457,7 @@ def delete_object(object_key: str) -> bool:
     try:
         client.delete_object(Bucket=COS_BUCKET, Key=object_key)
         return True
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except _cos_fetch_errors() as exc:
         logger.warning("[COS] delete_object failed key=%s: %s", object_key, exc)
         return False
 

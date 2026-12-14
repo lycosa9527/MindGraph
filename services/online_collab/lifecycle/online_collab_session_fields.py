@@ -32,18 +32,10 @@ async def backfill_online_collab_expiry_if_needed(diagram: Diagram, db: AsyncSes
     await db.flush()
 
 
-def clear_online_collab_session_fields(diagram: Diagram) -> None:
-    """Clear all workshop-related columns on a diagram row."""
-    diagram.workshop_code = None
-    diagram.workshop_visibility = None
-    diagram.workshop_started_at = None
-    diagram.workshop_expires_at = None
-    diagram.workshop_duration_preset = None
-
-
 async def clear_online_collab_session_by_id_returning(
     db: AsyncSession,
     diagram_id: str,
+    expected_code: str,
 ) -> Optional[str]:
     """
     Single-round-trip UPDATE...RETURNING to clear workshop session columns.
@@ -64,6 +56,7 @@ async def clear_online_collab_session_by_id_returning(
         sql_update(Diagram)
         .where(
             Diagram.id == diagram_id,
+            Diagram.workshop_code == expected_code,
             ~Diagram.is_deleted,
         )
         .values(

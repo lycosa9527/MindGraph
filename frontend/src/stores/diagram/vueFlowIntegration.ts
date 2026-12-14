@@ -21,7 +21,6 @@ import {
   vueFlowNodeToDiagramNode,
 } from '@/types/vueflow'
 import { withClassicMindMapTopicSourceHandle } from '@/utils/classicMindMapTopicHandles'
-import { DOUBLE_BUBBLE_LEFT_TOPIC_ID } from '@/utils/doubleBubbleMapIdentity'
 import { readMindMapAdornments } from '@/utils/mindMapAdornments'
 import {
   mindMapAssociationShouldVoid,
@@ -33,7 +32,6 @@ import { markMindMapInlineEditStage } from '@/utils/mindMapInlineEditDebug'
 import { isMindMapAssociationConnection, mindMapNodeSide } from '@/utils/mindMapLocation'
 import { buildMindMapOrthogonalSiblingMap } from '@/utils/mindMapOrthogonalSiblings'
 import { nodeIdsWithImage, thinkingMapImageNodeIds } from '@/utils/nodeImageFrame'
-import { CIRCLE_MAP_OVAL_WIDTH_RATIO } from '@/utils/nodeShapeStyle'
 import { thinkingMapSolidThemeStroke } from '@/utils/thinkingMapConnectionStroke'
 import {
   doubleBubbleConnectorStroke,
@@ -50,7 +48,7 @@ import {
   recalculateTreeMapLayout,
 } from '../specLoader'
 import { recalculateDoubleBubbleMapLayout } from '../specLoader/doubleBubbleMapMeasuredLayout'
-import { withFlowSerpentineHandles } from '../specLoader/flowMapSerpentine'
+import { createFlowHandleResolver } from '../specLoader/flowMapSerpentine'
 import { getEdgeTypeForDiagram } from './events'
 import {
   type MindMapDisplayLayoutResult,
@@ -197,7 +195,7 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
     void ctx.data.value._mindmap_branch_numbering_prefix
     void ctx.data.value._mindmap_branch_numbering_nested
     void ctx.data.value._mindmap_adornments
-    const freshWrapStamp = peekFreshMindMapWrapStamp()
+    const freshWrapStamp = peekFreshMindMapWrapStamp(ctx.scheduleMindMapRecalc)
     const preserveIncomingY = ctx.mindMapPreserveIncomingY.value
     pauseTracking()
     let topicWidth: number | null
@@ -234,7 +232,7 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
     if (merged !== ctx.data.value.nodes) {
       ctx.data.value.nodes = merged
     }
-    if (peekFreshMindMapWrapStamp()) clearFreshMindMapWrapStamp()
+    if (!ctx.mindMapBulkLoading.value) clearFreshMindMapWrapStamp(ctx.scheduleMindMapRecalc)
     // Re-poke inline edit after position write-back when open-phase pending or
     // store session is active but the input lost focus / remounted.
     const editId = ctx.mindMapPendingEditNodeId.value ?? ctx.mindMapEditingNodeId.value
@@ -281,24 +279,24 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
     if (!ctx.data.value?.nodes || !diagramType) return []
     const resolvedType = diagramType
     const imageIds = thinkingMapImageNodeIds(ctx.data.value)
+    const selected = new Set(ctx.selectedNodes.value)
 
     function toFlowNode(node: DiagramNode): MindGraphNode {
       const vueFlowNode = diagramNodeToVueFlowNode(node, resolvedType)
+      vueFlowNode.selected = selected.has(node.id)
+      if (resolvedType !== 'concept_map') vueFlowNode.draggable = false
       if (!imageIds.has(node.id)) return vueFlowNode
       vueFlowNode.width = undefined
       vueFlowNode.height = undefined
       return vueFlowNode
     }
 
-    if (diagramType === 'circle_map') {
-      const layoutNodes = circleMapLayoutNodes.value
-      return layoutNodes.map((node) => {
-        const vf = toFlowNode(node)
-        vf.selected = ctx.selectedNodes.value.includes(node.id)
-        vf.draggable = false
-        return vf
-      })
-    }
+    if (diagramType === 'circle_map') return circleMapLayoutNodes.value.map(toFlowNode)
+    if (diagramType === 'bubble_map') return bubbleMapLayoutNodes.value.map(toFlowNode)
+    if (diagramType === 'double_bubble_map') return doubleBubbleLayoutNodes.value.map(toFlowNode)
+    if (diagramType === 'brace_map') return braceMapLayoutNodes.value.map(toFlowNode)
+    if (diagramType === 'tree_map') return treeMapLayoutNodes.value.map(toFlowNode)
+    if (diagramType === 'bridge_map') return bridgeMapLayoutNodes.value.map(toFlowNode)
 
     if (diagramType === 'multi_flow_map') {
       const recalculatedNodes = multiFlowMapLayoutNodes.value
@@ -307,8 +305,6 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
 
       return recalculatedNodes.map((node) => {
         const vueFlowNode = toFlowNode(node)
-        vueFlowNode.selected = ctx.selectedNodes.value.includes(node.id)
-        vueFlowNode.draggable = false
         if (node.id === 'event' && vueFlowNode.data) {
           vueFlowNode.data.causeCount = causeNodes.length
           vueFlowNode.data.effectCount = effectNodes.length
@@ -338,8 +334,6 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
         void ctx.mindMapRecalcTrigger.value
         return mindMapV2LayoutNodes.value.map((node) => {
           const vueFlowNode = toFlowNode(node)
-          vueFlowNode.selected = ctx.selectedNodes.value.includes(node.id)
-          vueFlowNode.draggable = false
           if (node.id === 'topic' && vueFlowNode.data) {
             vueFlowNode.data.totalBranchCount = firstLevelBranchCount
           }
@@ -366,42 +360,9 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
 
       return correctedNodes.map((node) => {
         const vueFlowNode = toFlowNode(node)
-        vueFlowNode.selected = ctx.selectedNodes.value.includes(node.id)
-        vueFlowNode.draggable = false
         if (node.id === 'topic' && vueFlowNode.data) {
           vueFlowNode.data.totalBranchCount = firstLevelBranchCount
         }
-        return vueFlowNode
-      })
-    }
-
-    if (diagramType === 'bubble_map') {
-      const layoutNodes = bubbleMapLayoutNodes.value
-      return layoutNodes.map((node) => {
-        const vueFlowNode = toFlowNode(node)
-        vueFlowNode.selected = ctx.selectedNodes.value.includes(node.id)
-        vueFlowNode.draggable = false
-        return vueFlowNode
-      })
-    }
-
-    if (diagramType === 'double_bubble_map') {
-      return doubleBubbleLayoutNodes.value.map((node) => {
-        const vueFlowNode = toFlowNode(node)
-        const topicSize = node.style?.size
-        if (
-          node.id === DOUBLE_BUBBLE_LEFT_TOPIC_ID &&
-          node.style?.nodeShape === 'oval' &&
-          typeof topicSize === 'number' &&
-          topicSize > 0
-        ) {
-          vueFlowNode.position = {
-            ...vueFlowNode.position,
-            x: vueFlowNode.position.x - topicSize * (CIRCLE_MAP_OVAL_WIDTH_RATIO - 1),
-          }
-        }
-        vueFlowNode.selected = ctx.selectedNodes.value.includes(node.id)
-        vueFlowNode.draggable = false
         return vueFlowNode
       })
     }
@@ -410,8 +371,6 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
       const layoutNodes = flowMapLayoutNodes.value
       return layoutNodes.map((node) => {
         const vueFlowNode = toFlowNode(node)
-        vueFlowNode.selected = ctx.selectedNodes.value.includes(node.id)
-        vueFlowNode.draggable = false
         // Row mode stretches a step pill to cover its substep row.
         if (
           node.type === 'flow' &&
@@ -436,43 +395,7 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
       })
     }
 
-    if (diagramType === 'brace_map') {
-      const layoutNodes = braceMapLayoutNodes.value
-      return layoutNodes.map((node) => {
-        const vueFlowNode = toFlowNode(node)
-        vueFlowNode.selected = ctx.selectedNodes.value.includes(node.id)
-        vueFlowNode.draggable = false
-        return vueFlowNode
-      })
-    }
-
-    if (diagramType === 'tree_map') {
-      const layoutNodes = treeMapLayoutNodes.value
-      return layoutNodes.map((node) => {
-        const vueFlowNode = toFlowNode(node)
-        vueFlowNode.selected = ctx.selectedNodes.value.includes(node.id)
-        vueFlowNode.draggable = false
-        return vueFlowNode
-      })
-    }
-
-    if (diagramType === 'bridge_map') {
-      const layoutNodes = bridgeMapLayoutNodes.value
-      return layoutNodes.map((node) => {
-        const vueFlowNode = toFlowNode(node)
-        vueFlowNode.selected = ctx.selectedNodes.value.includes(node.id)
-        vueFlowNode.draggable = false
-        return vueFlowNode
-      })
-    }
-
-    const disableDrag = diagramType !== 'concept_map'
-    return ctx.data.value.nodes.map((node) => {
-      const vueFlowNode = toFlowNode(node)
-      vueFlowNode.selected = ctx.selectedNodes.value.includes(node.id)
-      if (disableDrag) vueFlowNode.draggable = false
-      return vueFlowNode
-    })
+    return ctx.data.value.nodes.map(toFlowNode)
   })
 
   const vueFlowEdges = computed<MindGraphEdge[]>(() => {
@@ -492,6 +415,8 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
       (diagramType === 'mindmap' || diagramType === 'mind_map') &&
       effectiveMindMapMode.value === 'v2'
     const thinkingMap = isThinkingMapDiagramType(diagramType)
+    const thinkingNodes = thinkingMap ? new Map(nodes.map((node) => [node.id, node])) : null
+    const flowHandles = diagramType === 'flow_map' ? createFlowHandleResolver(nodes) : null
 
     const edges = connections
       .filter(
@@ -503,9 +428,7 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
         const isAssoc = isMindMapAssociationConnection(conn)
         let effectiveConn =
           diagramType === 'concept_map' ? augmentConnectionWithOptimalHandles(conn, nodes) : conn
-        if (diagramType === 'flow_map') {
-          effectiveConn = withFlowSerpentineHandles(effectiveConn, nodes)
-        }
+        if (flowHandles) effectiveConn = flowHandles(effectiveConn)
 
         if (isAssoc) {
           effectiveConn = withMindMapAssociationHandles(conn, nodes, connections)
@@ -522,9 +445,9 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
               ),
             },
           }
-        } else if (thinkingMap) {
-          const sourceNode = nodes.find((node) => node.id === effectiveConn.source)
-          const targetNode = nodes.find((node) => node.id === effectiveConn.target)
+        } else if (thinkingNodes) {
+          const sourceNode = thinkingNodes.get(effectiveConn.source)
+          const targetNode = thinkingNodes.get(effectiveConn.target)
           const strokeColor =
             diagramType === 'double_bubble_map'
               ? doubleBubbleConnectorStroke(

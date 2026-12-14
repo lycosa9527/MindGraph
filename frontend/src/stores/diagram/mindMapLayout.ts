@@ -135,7 +135,7 @@ export function useMindMapLayoutSlice(ctx: DiagramContext) {
     markMindMapLoadStage('measure:batch:flush', { reason, reported })
     if (ctx.type.value === 'mindmap' || ctx.type.value === 'mind_map') {
       ctx.scheduleMindMapRecalc()
-      scheduleMindMapRelayoutWhenFontsLoad(() => ctx.scheduleMindMapRecalc())
+      scheduleMindMapRelayoutWhenFontsLoad(ctx.scheduleMindMapRecalc)
     }
     scheduleMindMapLoadSettle(`batch:${reason}`)
   }
@@ -397,10 +397,7 @@ function getNodeAnchorY(
 ): number {
   const node = nodeMap.get(nodeId)
   const h = getNodePaintHeight(nodeId, nodeMap, nodeHeights)
-  const shape = resolveMindMapNodeShape(
-    { id: nodeId, type: node?.type ?? 'branch', style: node?.style },
-    diagramStyleId
-  )
+  const shape = resolveMindMapNodeShape(node ?? { id: nodeId, type: 'branch' }, diagramStyleId)
   return mindMapConnectionAnchorY(nodeTopY, h, shape)
 }
 
@@ -414,10 +411,7 @@ function getNodeTopYForAnchor(
 ): number {
   const node = nodeMap.get(nodeId)
   const h = getNodePaintHeight(nodeId, nodeMap, nodeHeights)
-  const shape = resolveMindMapNodeShape(
-    { id: nodeId, type: node?.type ?? 'branch', style: node?.style },
-    diagramStyleId
-  )
+  const shape = resolveMindMapNodeShape(node ?? { id: nodeId, type: 'branch' }, diagramStyleId)
   return mindMapNodeTopYForAnchorY(anchorY, h, shape)
 }
 
@@ -428,12 +422,7 @@ function isUnderlineMindMapNode(
 ): boolean {
   const node = nodeMap.get(nodeId)
   if (!node) return false
-  return (
-    resolveMindMapNodeShape(
-      { id: nodeId, type: node.type ?? 'branch', style: node.style },
-      diagramStyleId
-    ) === 'underline'
-  )
+  return resolveMindMapNodeShape(node, diagramStyleId) === 'underline'
 }
 
 export interface MindMapColumnResult {
@@ -660,10 +649,7 @@ function correctYPositions(
 
   function shapeOf(nodeId: string): NodeShape {
     const node = nodeMap.get(nodeId)
-    return resolveMindMapNodeShape(
-      { id: nodeId, type: node?.type ?? 'branch', style: node?.style },
-      diagramStyleId
-    )
+    return resolveMindMapNodeShape(node ?? { id: nodeId, type: 'branch' }, diagramStyleId)
   }
 
   function siblingGapBetween(upperId: string, lowerId: string): number {
@@ -934,21 +920,19 @@ function correctYPositions(
   const yCorrected = nodes.map((node) => {
     const correctedY = newY.get(node.id)
     if (correctedY == null || !node.position) return node
-    if (Math.abs(node.position.y - correctedY) < 0.5) return node
-    const prevY = node.position.y
-    const shape = resolveMindMapNodeShape(
-      { id: node.id, type: node.type ?? 'branch', style: node.style },
-      diagramStyleId
-    )
-    const h = getNodeHeight(node.id, nodeMap, nodeHeights, diagramStyleId)
+    // Centering translates the whole pack next. Mixing saved and freshly packed
+    // coordinates here would carry fractional offsets into the next reload.
+    if (node.position.y === correctedY) return node
     if (isMindMapConnectorVerboseDebugEnabled()) {
+      const prevY = node.position.y
+      const shape = resolveMindMapNodeShape(node, diagramStyleId)
       logMindMapProcess('layout:y-correct:result', {
         nodeId: node.id,
         shape,
         prevY,
         nextY: correctedY,
         deltaY: correctedY - prevY,
-        layoutHeight: h,
+        layoutHeight: getNodeHeight(node.id, nodeMap, nodeHeights, diagramStyleId),
         layoutAnchorY: mindMapConnectionAnchorY(
           correctedY,
           getNodePaintHeight(node.id, nodeMap, nodeHeights),
@@ -972,5 +956,11 @@ function correctYPositions(
 
   // Multi-root packs: rigid-slide each side onto the topic. Sole roots already
   // match the topic connection anchor (and their fans moved with them).
-  return centerMindMapSidePacksOnTopic(separated, connections, nodeHeights, diagramStyleId)
+  return centerMindMapSidePacksOnTopic(
+    separated,
+    connections,
+    nodeHeights,
+    diagramStyleId,
+    collapsedNodeIds
+  )
 }

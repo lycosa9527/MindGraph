@@ -22,6 +22,7 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    text,
 )
 from sqlalchemy.dialects import postgresql as pg
 from sqlalchemy.orm import Mapped, mapped_column
@@ -84,7 +85,15 @@ class ThinkingCoinLedger(Base):
         index=True,
     )
 
-    __table_args__ = (Index("ix_thinking_coin_ledger_user_created", "user_id", "created_at"),)
+    __table_args__ = (
+        Index("ix_thinking_coin_ledger_user_created", "user_id", "created_at"),
+        Index(
+            "uq_thinking_coin_alipay_order",
+            "ref_id",
+            unique=True,
+            postgresql_where=text("reason = 'alipay_purchase' AND ref_type = 'market_order'"),
+        ),
+    )
 
 
 class ThinkingCoinCheckin(Base):

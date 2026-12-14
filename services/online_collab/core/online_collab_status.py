@@ -29,7 +29,6 @@ from services.online_collab.lifecycle.online_collab_visibility_helpers import (
     ONLINE_COLLAB_VISIBILITY_NETWORK,
     ONLINE_COLLAB_VISIBILITY_ORGANIZATION,
     ONLINE_COLLAB_VISIBILITY_PRIVATE,
-    clear_expired_online_collab_session,
     diagram_online_collab_visibility,
     viewer_may_see_online_collab_code,
 )
@@ -255,11 +254,7 @@ async def _compute_online_collab_status_for_viewer(
 ) -> Tuple[Optional[Dict[str, Any]], str]:
     """Compute status payload. Error is one of: ``''``, ``'not_found'``, ``'forbidden'``."""
     await backfill_online_collab_expiry_if_needed(diagram, db)
-    redis = get_async_redis()
-    if diagram.workshop_expires_at and is_online_collab_expired(diagram.workshop_expires_at):
-        if redis:
-            await clear_expired_online_collab_session(diagram, db, redis)
-        await db.refresh(diagram)
+    if is_online_collab_expired(diagram.workshop_expires_at):
         if diagram.user_id != viewer_user_id:
             return None, "forbidden"
         return {"active": False}, ""

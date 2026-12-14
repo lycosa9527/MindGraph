@@ -708,7 +708,7 @@ async def canvas_generate_mindmap_from_package(
     if path == "lite":
         assert lite_package_id is not None
         try:
-            markdown = await DocSummaryIngestService.read_candidates_markdown(
+            extract = await DocSummaryIngestService.read_candidates_markdown(
                 lite_package_id,
                 lite_candidates,
             )
@@ -720,6 +720,7 @@ async def canvas_generate_mindmap_from_package(
                         await ingest_service.reconcile_conflict_document(
                             exc.package_id,
                             exc.document_id,
+                            exc.object_id,
                         )
                 except (ValueError, *DATABASE_ERRORS) as reconcile_exc:
                     logger.error(
@@ -727,6 +728,7 @@ async def canvas_generate_mindmap_from_package(
                         user_id,
                         reconcile_exc,
                     )
+                    raise HTTPException(status_code=503, detail="Storage temporarily unavailable") from reconcile_exc
             raise HTTPException(
                 status_code=409,
                 detail=storage_conflict_detail(
@@ -741,8 +743,9 @@ async def canvas_generate_mindmap_from_package(
                 detail="Storage temporarily unavailable",
             ) from exc
 
-        if not markdown:
+        if not extract:
             raise HTTPException(status_code=422, detail="No extracted content in package yet")
+        markdown, _ = extract
         if content_exceeds_model_input(len(markdown)):
             raise HTTPException(
                 status_code=413,

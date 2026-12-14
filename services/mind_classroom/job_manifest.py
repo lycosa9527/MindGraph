@@ -54,20 +54,23 @@ async def mark_job_queued(
     job_id: str,
     *,
     celery_task_id: Optional[str] = None,
-) -> None:
-    """Record that Celery accepted the job."""
+) -> str:
+    """Record dispatch metadata only while the worker has not claimed the row."""
     async with system_rls_session() as db:
         repo = MindClassroomJobRepository(db)
+        row = await repo.lock_by_uuid(job_id)
+        if row is None:
+            return "missing"
+        if row.status != JOB_QUEUED:
+            return row.status
         await repo.update_job(
             job_id,
-            status=JOB_QUEUED,
-            current_stage="queued",
-            progress={"phase": "queued"},
             celery_task_id=celery_task_id,
             attempt_entry=_attempt_entry(JOB_QUEUED, "queued"),
             commit=True,
         )
     await publish_classroom_job_snapshot(job_id)
+    return row.status
 
 
 async def mark_job_stage(
@@ -84,7 +87,8 @@ async def mark_job_stage(
     started: bool = False,
     finished: bool = False,
     record_attempt: bool = True,
-) -> None:
+    expected_status: Optional[str] = None,
+) -> str:
     """Update job status/stage on the manifesto."""
     previous_status: Optional[str] = None
     previous_stage: Optional[str] = None
@@ -92,13 +96,16 @@ async def mark_job_stage(
     payload = progress or {"phase": stage}
     async with system_rls_session() as db:
         repo = MindClassroomJobRepository(db)
-        row = await repo.get_by_uuid(job_id)
-        if row is not None:
-            previous_status = row.status
-            previous_stage = row.current_stage
-            owned = row.celery_task_id
+        row = await repo.lock_by_uuid(job_id)
+        if row is None:
+            return "missing"
+        previous_status = row.status
+        previous_stage = row.current_stage
+        owned = row.celery_task_id
+        if expected_status is not None and previous_status != expected_status:
+            return previous_status
         if not should_apply_job_stage(previous_status, status):
-            return
+            return previous_status
         await repo.update_job(
             job_id,
             status=status,
@@ -129,6 +136,7 @@ async def mark_job_stage(
             detail=detail,
         )
     await publish_classroom_job_snapshot(job_id)
+    return row.status
 
 
 async def mark_job_ready(
@@ -158,9 +166,10 @@ async def mark_job_failed(
     status: str = JOB_FAILED,
     progress: Optional[dict[str, Any]] = None,
     celery_task_id: Optional[str] = None,
-) -> None:
+    expected_status: Optional[str] = None,
+) -> str:
     """Mark the job failed or partial."""
-    await mark_job_stage(
+    return await mark_job_stage(
         job_id,
         status=status,
         stage=status,
@@ -168,4 +177,5 @@ async def mark_job_failed(
         error_message=message[:2000],
         celery_task_id=celery_task_id,
         finished=True,
+        expected_status=expected_status,
     )

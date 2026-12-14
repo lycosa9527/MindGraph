@@ -8,7 +8,7 @@ Admin-only organization CRUD endpoints:
 
 Write-through pattern (PostgreSQL + Redis):
 - Database is source of truth; always load org from db Session for writes (update/delete).
-- Write order: 1) db.commit(), 2) invalidate old cache keys, 3) cache_org(updated).
+- After commit, fill new organizations only if absent; updates reload the committed row before publication.
 - Cache used only for read-only lookups (existence, conflict checks).
 - Detached org from Redis cache must never be passed to db.commit/delete/refresh.
 
@@ -17,6 +17,7 @@ All Rights Reserved
 Proprietary License
 """
 
+import asyncio
 import logging
 from datetime import UTC, datetime
 from typing import Optional, cast
@@ -46,7 +47,7 @@ from services.admin.user_usage_activity import (
 from services.auth.expert_live_membership import refresh_expert_live_membership
 from services.auth.expert_school_binding import bind_creating_expert, creator_should_auto_bind
 from services.auth.rotate_invitation_code import rotate_organization_invitation_code
-from services.auth.user_fk_cleanup import delete_user_fk_dependent_rows
+from services.auth.user_fk_cleanup import delete_user_fk_dependent_rows, evict_deleted_user
 from services.llm.org_custom_config import invalidate_org_custom_llm_cache
 from services.mindmate.teaching_design_template_store import (
     normalize_template_key,
@@ -64,7 +65,7 @@ from utils.auth.admin_scope import (
     panel_org_table_filter,
 )
 from utils.auth.datetime_compat import as_utc_naive
-from utils.auth.mindbot_token_stats import add_token_period, aggregate_mindbot_token_totals
+from utils.auth.mindbot_token_stats import add_token_period, mindbot_totals_for_org_ids
 from utils.auth.org_privatization import org_privatization_list_field
 from utils.auth.role_constants import ROLE_TEACHER, SCHOOL_ADMIN_ROLES, normalize_role
 from utils.auth.roles import is_superadmin
@@ -199,12 +200,9 @@ async def list_organizations_admin(
                     "output_tokens": int(org_stat.output_tokens or 0),
                     "total_tokens": int(org_stat.total_tokens or 0),
                 }
-            for org_key, org_stats in list(token_stats_by_org.items()):
-                mindbot_totals = await aggregate_mindbot_token_totals(
-                    db,
-                    organization_id=int(org_key),
-                )
-                token_stats_by_org[org_key] = add_token_period(org_stats, mindbot_totals)
+            totals = await mindbot_totals_for_org_ids(db, list(token_stats_by_org))
+            for org_key, mindbot_totals in totals.items():
+                token_stats_by_org[org_key] = add_token_period(token_stats_by_org[org_key], mindbot_totals)
         except BACKGROUND_INFRA_ERRORS as e:
             logger.debug("TokenUsage query failed: %s", e)
 
@@ -416,7 +414,6 @@ async def create_organization_admin(
         await db.flush()
         await bind_creating_expert(db, new_org, current_user)
         await db.commit()
-        await db.refresh(new_org)
     except DATABASE_ERRORS as e:
         await db.rollback()
         logger.error("[Auth] Failed to create org in database: %s", e)
@@ -425,10 +422,9 @@ async def create_organization_admin(
             detail=Messages.error("failed_create_organization", lang),
         ) from e
 
-    # Write to Redis cache SECOND (non-blocking)
     try:
-        await org_cache.cache_org(new_org)
-        logger.info("[Auth] New org cached: ID %s, code %s", new_org.id, new_org.code)
+        if await org_cache.cache_org(new_org):
+            logger.info("[Auth] New org cached: ID %s, code %s", new_org.id, new_org.code)
     except REDIS_ERRORS as e:
         logger.warning("[Auth] Failed to cache new org ID %s: %s", new_org.id, e)
 
@@ -601,7 +597,6 @@ async def update_organization_admin(
 
     try:
         await db.commit()
-        await db.refresh(org)
     except DATABASE_ERRORS as e:
         await db.rollback()
         logger.error("[Auth] Failed to update org ID %s in database: %s", org_id, e)
@@ -664,7 +659,6 @@ async def upload_organization_mindmate_avatar_admin(
 
     try:
         await db.commit()
-        await db.refresh(org)
     except DATABASE_ERRORS as exc:
         await db.rollback()
         revert_mindmate_avatar_upload(old_avatar_url, avatar_url)
@@ -725,7 +719,8 @@ async def delete_organization_admin(
 ):
     """Delete organization (superadmin only). Use delete_users=true to also remove all user accounts."""
     current_user = scope.actor
-    org = (await db.execute(select(Organization).where(Organization.id == org_id))).scalar_one_or_none()
+    org_stmt = select(Organization).where(Organization.id == org_id).with_for_update()
+    org = (await db.execute(org_stmt)).scalar_one_or_none()
     if org is None:
         error_msg = Messages.error("organization_not_found", lang, org_id)
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=error_msg)
@@ -733,7 +728,7 @@ async def delete_organization_admin(
     org_code = cast(Optional[str], org.code)
     org_invite = cast(Optional[str], org.invitation_code)
 
-    users_stmt = select(User).where(User.organization_id == org_id)
+    users_stmt = select(User).where(User.organization_id == org_id).order_by(User.id).with_for_update()
     users_in_org = (await db.execute(users_stmt)).scalars().all()
     user_count = len(users_in_org)
 
@@ -741,15 +736,14 @@ async def delete_organization_admin(
         error_msg = Messages.error("cannot_delete_organization_with_users", lang, user_count)
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=error_msg)
 
-    if delete_users and user_count > 0:
-        for user in users_in_org:
-            uid = user.id
-            await delete_user_fk_dependent_rows(db, uid)
-            await user_cache.invalidate(uid, user.phone, getattr(user, "email", None))
-            await db.delete(user)
+    deleted_users = [(user.id, user.phone, user.email) for user in users_in_org]
+    if deleted_users:
         try:
+            for user in users_in_org:
+                await delete_user_fk_dependent_rows(db, user.id)
+                await db.delete(user)
             await db.flush()
-        except REDIS_ERRORS as e:
+        except DATABASE_ERRORS as e:
             await db.rollback()
             logger.error("[Auth] Failed to delete users for %s: %s", org_id, e)
             raise HTTPException(
@@ -757,10 +751,8 @@ async def delete_organization_admin(
                 detail=Messages.error("failed_delete_organization_users", lang),
             ) from e
 
-    purge_org_mindmate_avatar_storage(org_id)
-
-    await db.delete(org)
     try:
+        await db.delete(org)
         await db.commit()
     except DATABASE_ERRORS as e:
         await db.rollback()
@@ -771,10 +763,16 @@ async def delete_organization_admin(
         ) from e
 
     try:
-        await org_cache.invalidate(org_id, org_code, org_invite)
-        logger.info("[Auth] Invalidated cache for deleted org ID %s", org_id)
-    except BACKGROUND_INFRA_ERRORS as e:
+        if not await org_cache.invalidate(org_id, org_code, org_invite, deleted=True):
+            logger.warning("[Auth] Cache unavailable after deleting org ID %s", org_id)
+    except REDIS_ERRORS as e:
         logger.warning("[Auth] Failed to invalidate cache for deleted org ID %s: %s", org_id, e)
+    for uid, phone, email in deleted_users:
+        await evict_deleted_user(uid, phone, email)
+    try:
+        await asyncio.to_thread(purge_org_mindmate_avatar_storage, org_id)
+    except BACKGROUND_INFRA_ERRORS as exc:
+        logger.warning("[Auth] Avatar cleanup failed for deleted org ID %s: %s", org_id, exc)
 
     logger.warning(
         "Admin %s deleted organization: %s (users: %s)",
@@ -1017,8 +1015,7 @@ async def set_organization_manager(
 
     try:
         await db.commit()
-        await db.refresh(user)
-    except REDIS_ERRORS as e:
+    except DATABASE_ERRORS as e:
         await db.rollback()
         logger.error("[Auth] Failed to set manager role for user ID %s: %s", user_id, e)
         raise HTTPException(
@@ -1081,8 +1078,7 @@ async def remove_organization_manager(
 
     try:
         await db.commit()
-        await db.refresh(user)
-    except REDIS_ERRORS as e:
+    except DATABASE_ERRORS as e:
         await db.rollback()
         logger.error("[Auth] Failed to remove manager role from user ID %s: %s", user_id, e)
         raise HTTPException(

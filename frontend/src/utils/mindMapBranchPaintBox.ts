@@ -16,7 +16,7 @@ import type { NodeStyle, NodeType } from '@/types'
 import {
   MINDMAP_DEPTH_DATA_KEY,
   MINDMAP_TOPIC_ID,
-  isMindMapTreeConnection,
+  buildMindMapTreeParentMap,
   parsePositionalMindMapBranchId,
 } from '@/utils/mindMapLocation'
 import type { NodeShape } from '@/utils/nodeShapeStyle'
@@ -55,14 +55,7 @@ let presetKey: string | null | undefined
 let presetCached: MindMapDiagramStylePreset | null = null
 
 function parentMap(connections: readonly TreeEdge[] | null | undefined): DepthMemo {
-  const parentOf = new Map<string, string>()
-  if (connections) {
-    for (const connection of connections) {
-      if (!isMindMapTreeConnection(connection)) continue
-      parentOf.set(connection.target, connection.source)
-    }
-  }
-  return { parentOf, depthOf: new Map() }
+  return { parentOf: buildMindMapTreeParentMap(connections ?? []), depthOf: new Map() }
 }
 
 function presetFor(diagramStyleId?: string | null): MindMapDiagramStylePreset {

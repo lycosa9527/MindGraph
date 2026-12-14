@@ -1,45 +1,54 @@
 <script setup lang="ts">
 /**
- * Personal order management: current plan + payment records (no self-serve refund).
+ * Personal payment records. An order is not proof of a current subscription.
  */
-import { computed, ref, watch } from 'vue'
+import { ref, watch } from 'vue'
 
 import { ElDialog } from 'element-plus'
+
 import { Loader2, X } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
 import {
   fetchMyMarketOrders,
-  formatOrderYuan,
-  type ThinkingCoinMarketOrder,
+  formatOrderPrice,
+  orderStatusKey,
 } from '@/composables/auth/thinkingCoinOrders'
 import { useLanguage } from '@/composables/core/useLanguage'
+import { useNotifications } from '@/composables/core/useNotifications'
+import type { MarketOrderSnapshot } from '@/composables/markets/marketPagePay'
 import { formatInBeijing } from '@/utils/beijingClock'
 
 const visible = defineModel<boolean>({ required: true })
+const props = defineProps<{ revision: number }>()
+const emit = defineEmits<{ refresh: [] }>()
 
 const { t } = useLanguage()
+const notify = useNotifications()
 
 const loading = ref(false)
-const loadError = ref('')
-const orders = ref<ThinkingCoinMarketOrder[]>([])
-
-const currentPlanName = computed(() => t('thinkingCoins.plan.trialName'))
+const loadError = ref(false)
+const orders = ref<MarketOrderSnapshot[]>([])
 
 function statusLabel(status: string): string {
-  const key = `thinkingCoins.orders.status.${status}`
-  const label = t(key)
-  return label === key ? status : label
+  const key = orderStatusKey(status)
+  return key ? t(key) : status
 }
 
-function typeLabel(order: ThinkingCoinMarketOrder): string {
+function typeLabel(order: MarketOrderSnapshot): string {
   if (order.listing_kind === 'subscription_plan' || order.subscription_id) {
     return t('thinkingCoins.orders.type.subscription')
   }
-  return t('thinkingCoins.orders.type.topup')
+  if (
+    order.listing_kind === 'thinking_coin_topup' ||
+    order.listing_slug === 'thinking-coin-topup'
+  ) {
+    return t('thinkingCoins.orders.type.topup')
+  }
+  return t('thinkingCoins.admin.orderTypeOther')
 }
 
-function productLabel(order: ThinkingCoinMarketOrder): string {
+function productLabel(order: MarketOrderSnapshot): string {
   const title = (order.listing_title ?? '').trim()
   if (title) {
     return title
@@ -50,7 +59,7 @@ function productLabel(order: ThinkingCoinMarketOrder): string {
   return t('thinkingCoins.orders.unknownProduct')
 }
 
-function paymentLabel(order: ThinkingCoinMarketOrder): string {
+function paymentLabel(order: MarketOrderSnapshot): string {
   if (order.payment_method === 'alipay') {
     return t('thinkingCoins.personal.alipay')
   }
@@ -71,33 +80,32 @@ function shortTradeNo(value: string): string {
 async function copyTradeNo(value: string) {
   try {
     await navigator.clipboard.writeText(value)
+    notify.successKey('thinkingCoins.admin.orderCopied')
   } catch {
-    // Ignore clipboard failures; the full number is still visible via title.
+    notify.errorKey('thinkingCoins.admin.orderCopyFailed')
   }
 }
 
-async function loadOrders() {
-  loading.value = true
-  loadError.value = ''
-  try {
-    orders.value = await fetchMyMarketOrders()
-  } catch (error) {
+watch(
+  [visible, () => props.revision],
+  async ([open], _, onCleanup) => {
     orders.value = []
-    loadError.value = error instanceof Error ? error.message : t('thinkingCoins.orders.loadFailed')
-  } finally {
-    loading.value = false
-  }
-}
-
-watch(visible, (open) => {
-  if (open) {
-    void loadOrders()
-  }
-})
-
-function close() {
-  visible.value = false
-}
+    loading.value = open
+    loadError.value = false
+    if (!open) return
+    const controller = new AbortController()
+    onCleanup(() => controller.abort())
+    try {
+      const rows = await fetchMyMarketOrders(controller.signal)
+      if (!controller.signal.aborted) orders.value = rows
+    } catch {
+      if (!controller.signal.aborted) loadError.value = true
+    } finally {
+      if (!controller.signal.aborted) loading.value = false
+    }
+  },
+  { immediate: true }
+)
 </script>
 
 <template>
@@ -109,7 +117,6 @@ function close() {
     destroy-on-close
     :show-close="false"
     class="tc-orders-dialog"
-    @closed="close"
   >
     <template #header>
       <div class="tc-orders-head">
@@ -120,7 +127,7 @@ function close() {
           type="button"
           class="tc-orders-close"
           :aria-label="t('common.close')"
-          @click="close"
+          @click="visible = false"
         >
           <X class="h-4 w-4" />
         </button>
@@ -129,21 +136,20 @@ function close() {
 
     <div class="tc-orders-body">
       <section class="tc-orders-block">
-        <p class="tc-orders-label">
-          <I18nText k="thinkingCoins.orders.currentPlan" />
-        </p>
-        <div class="tc-orders-plan">
-          {{ currentPlanName }}
-        </div>
-      </section>
-
-      <section class="tc-orders-block">
-        <p class="tc-orders-label">
+        <div class="tc-orders-label flex items-center justify-between">
           <I18nText k="thinkingCoins.orders.paymentRecords" />
-        </p>
+          <button
+            type="button"
+            class="underline"
+            :disabled="loading"
+            @click="emit('refresh')"
+          >
+            <I18nText k="common.refresh" />
+          </button>
+        </div>
 
         <div
-          v-if="loading && orders.length === 0"
+          v-if="loading"
           class="tc-orders-empty"
         >
           <Loader2 class="h-4 w-4 animate-spin" />
@@ -154,7 +160,7 @@ function close() {
           v-else-if="loadError"
           class="tc-orders-empty tc-orders-empty--error"
         >
-          {{ loadError }}
+          <I18nText k="thinkingCoins.orders.loadFailed" />
         </div>
 
         <div
@@ -201,7 +207,7 @@ function close() {
               >
                 <td>{{ productLabel(order) }}</td>
                 <td>{{ typeLabel(order) }}</td>
-                <td>{{ formatOrderYuan(order.amount_minor) }}</td>
+                <td>{{ formatOrderPrice(order.amount_minor, order.currency) }}</td>
                 <td>{{ formatTime(order.paid_at || order.created_at) }}</td>
                 <td>
                   <button
@@ -278,16 +284,6 @@ function close() {
   margin: 0 0 0.5rem;
   font-size: 0.8125rem;
   color: #78716c;
-}
-
-.tc-orders-plan {
-  border: 1px solid #e7e5e4;
-  border-radius: 0.85rem;
-  background: #fff;
-  padding: 0.9rem 1rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #1c1917;
 }
 
 .tc-orders-empty {

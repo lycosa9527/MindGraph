@@ -2,13 +2,18 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any
+
+import pytest
 
 from services.markets.alipay_common import (
     PAGE_PAY_PRODUCT_CODE,
-    PAGE_PAY_TIMEOUT_EXPRESS,
     markets_return_url,
+    minor_to_yuan_str,
     page_pay_subject,
+    verify_notify_amount,
+    yuan_str_to_minor,
 )
 from services.markets.alipay_page_pay import build_page_pay_form_html
 from services.markets.alipay_settings import (
@@ -16,11 +21,7 @@ from services.markets.alipay_settings import (
     ALIPAY_GATEWAY_SANDBOX,
     AlipayEnvConfig,
 )
-from services.markets.alipay_trade_query import (
-    _parse_query_payload,
-    alipay_trade_state,
-    query_paid_trade_fields,
-)
+from services.markets.alipay_trade_query import alipay_trade_state, query_paid_trade_fields
 
 
 def _cfg(*, sandbox: bool = False) -> AlipayEnvConfig:
@@ -84,6 +85,7 @@ def test_build_page_pay_form_sets_v3_required_fields(monkeypatch: Any) -> None:
         subject="模板/测试&标题",
         notify_url="https://example.com/api/markets/payments/alipay/notify",
         return_url="https://example.com/template?alipay=return&order_id=9",
+        expires_at=datetime(2027, 1, 1, 20, 30),
     )
     assert "<form" in html
     assert captured["http_method"] == "POST"
@@ -92,23 +94,30 @@ def test_build_page_pay_form_sets_v3_required_fields(monkeypatch: Any) -> None:
     assert model.total_amount == "19.90"
     assert model.product_code == PAGE_PAY_PRODUCT_CODE
     assert model.product_code == "FAST_INSTANT_TRADE_PAY"
-    assert model.timeout_express == PAGE_PAY_TIMEOUT_EXPRESS
-    assert model.timeout_express == "15m"
+    assert model.time_expire == "2027-01-02 04:30:00"
+    assert model.timeout_express is None
     assert model.subject == "模板 测试 标题"
     assert model.integration_type == "PCWEB"
     assert captured["notify_url"].endswith("/api/markets/payments/alipay/notify")
     assert "order_id=9" in captured["return_url"]
 
 
-def test_parse_cert_mode_query_wrapper() -> None:
-    """Test parse cert mode query wrapper."""
-    wrapped = (
-        'prefix {"alipay_trade_query_response":{"code":"40004",'
-        '"sub_code":"ACQ.TRADE_NOT_EXIST"},"alipay_cert_sn":"abc","sign":"x"}'
-    )
-    body = _parse_query_payload(wrapped)
-    assert body is not None
-    assert body["sub_code"] == "ACQ.TRADE_NOT_EXIST"
+def test_integer_fen_formatting_and_exact_payment_parsing() -> None:
+    """Whole yuan and one decimal place are valid. Formatting never uses floats."""
+    assert minor_to_yuan_str(9007199254740993) == "90071992547409.93"
+    assert minor_to_yuan_str(1) == "0.01"
+    assert yuan_str_to_minor("20") == 2000
+    assert yuan_str_to_minor("19.9") == 1990
+    assert not verify_notify_amount("0.00", 0)
+
+
+@pytest.mark.parametrize(
+    "amount", ["19.901", "19.900", "1.99e1", "NaN", "Infinity", "-19.90", "1_9.90", "９", "9" * 5000]
+)
+def test_reject_invalid_gateway_prices(amount: str) -> None:
+    """Do not round non-payment input into an order amount."""
+    assert yuan_str_to_minor(amount) is None
+    assert not verify_notify_amount(amount, 1990)
 
 
 def test_query_paid_trade_fields() -> None:
@@ -134,4 +143,5 @@ def test_alipay_trade_state_matches_buyer_outcomes() -> None:
     assert alipay_trade_state({"code": "10000", "trade_status": "TRADE_SUCCESS"}) == "paid"
     assert alipay_trade_state({"code": "10000", "trade_status": "TRADE_FINISHED"}) == "paid"
     assert alipay_trade_state({"code": "10000", "trade_status": "TRADE_CLOSED"}) == "closed"
-    assert alipay_trade_state({"code": "40004", "sub_code": "ACQ.SYSTEM_ERROR"}) == "failed"
+    assert alipay_trade_state({"code": "40004", "sub_code": "ACQ.SYSTEM_ERROR"}) is None
+    assert alipay_trade_state({"code": "40004", "sub_code": "ACQ.INVALID_PARAMETER"}) == "failed"

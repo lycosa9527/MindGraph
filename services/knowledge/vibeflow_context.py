@@ -17,6 +17,7 @@ import logging
 import re
 from typing import Any, Dict, List
 
+from services.knowledge.package_rag_scope import PackageRagScope
 from services.knowledge.section_query import parse_section_hint
 from services.knowledge.vibeflow_rrf import reciprocal_rank_fusion
 from services.knowledge.vibeflow_store import load_package_manifest, read_object_text
@@ -167,9 +168,10 @@ def _vector_extra_texts(
     return texts
 
 
-def personal_context_block(user_id: int, package_id: int, query: str) -> str:
+def personal_context_block(user_id: int, scope: PackageRagScope, query: str) -> str:
     """Return outline text plus fused vector sections for one branch label."""
-    entries = load_package_manifest(user_id, package_id)
+    package_id = scope.package_id
+    entries = load_package_manifest(user_id, scope)
     outline = _outline_entries(query, entries)
     vector = vector_section_entries(user_id, package_id, query, entries)
     outline_keys = [str(entry.get("key") or "") for entry in outline if entry.get("key")]

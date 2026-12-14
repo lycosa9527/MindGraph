@@ -122,7 +122,7 @@ async def chat_handoff_status(
     code: str = Query(..., min_length=6, max_length=6),
     current_user: User = Depends(get_current_user),
 ):
-    """Read pairing + document indexing status for the web panel."""
+    """Read pairing and ingest status, independent of later document indexing."""
     identifier = get_rate_limit_identifier(current_user, http_request)
     await check_endpoint_rate_limit("chat_handoff_status", identifier, max_requests=120, window_seconds=60)
 
@@ -202,8 +202,8 @@ async def ingest_chat_handoff(
     identifier = get_rate_limit_identifier(current_user, http_request)
     await check_endpoint_rate_limit("chat_handoff_ingest", identifier, max_requests=20, window_seconds=600)
 
-    record = await claim_handoff_for_ingest(request.code, current_user.id)
-    if not record:
+    claim = await claim_handoff_for_ingest(request.code, current_user.id)
+    if not claim:
         existing = await load_handoff(request.code)
         if not existing:
             raise HTTPException(status_code=404, detail="Pairing code not found or expired")
@@ -211,13 +211,13 @@ async def ingest_chat_handoff(
             raise HTTPException(status_code=403, detail="Pairing code user mismatch")
         raise HTTPException(status_code=409, detail="Pairing code already used")
 
-    service = KnowledgePackageService(db, current_user.id)
-    package = await service.get_package(record.package_id)
-    if not package:
-        await update_handoff_status(request.code, "failed")
-        raise HTTPException(status_code=404, detail="Package not found")
-
+    document = None
     try:
+        service = KnowledgePackageService(db, current_user.id)
+        package = await service.get_package(claim.package_id)
+        if not package:
+            raise HTTPException(status_code=404, detail="Package not found")
+
         if request.messages:
             body = normalize_chat_messages(
                 request.messages,
@@ -235,10 +235,7 @@ async def ingest_chat_handoff(
         else:
             raise HTTPException(status_code=400, detail="content or messages required")
 
-        extra_metadata: dict[str, object] = {
-            "chat_platform": request.platform,
-            "handoff_code": request.code,
-        }
+        extra_metadata: dict[str, object] = {"chat_platform": request.platform}
         if request.source_export_name:
             extra_metadata["source_export_name"] = request.source_export_name.strip()
         if message_count is not None:
@@ -247,7 +244,7 @@ async def ingest_chat_handoff(
         if package.source == "doc_summary":
             ingest = DocSummaryIngestService(db, current_user.id)
             document = await ingest.ingest_text(
-                record.package_id,
+                claim.package_id,
                 content=body,
                 title=request.chat_title,
                 source_kind=request.platform,
@@ -256,31 +253,33 @@ async def ingest_chat_handoff(
             )
         else:
             document = await service.add_text_source(
-                record.package_id,
+                claim.package_id,
                 content=body,
                 title=request.chat_title,
                 source_kind=request.platform,
                 language=request.language,
                 extra_metadata=extra_metadata,
             )
-        await update_handoff_status(request.code, "done", document.id)
-        logger.info(
-            "[ChatHandoff] Ingested doc_id=%s package=%s user=%s",
-            document.id,
-            record.package_id,
-            current_user.id,
-        )
-        return _document_to_response(document)
     except DocSummaryContentTooLongError as exc:
-        await update_handoff_status(request.code, "failed")
         raise HTTPException(
             status_code=413,
             detail=content_too_long_detail(char_count=exc.char_count),
         ) from exc
     except ValueError as exc:
-        await update_handoff_status(request.code, "failed")
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except DATABASE_ERRORS as exc:
-        await update_handoff_status(request.code, "failed")
         logger.error("[ChatHandoff] ingest failed: %s", exc)
         raise HTTPException(status_code=500, detail="Ingest failed") from exc
+    finally:
+        if document is None:
+            await update_handoff_status(claim, "failed")
+        else:
+            await update_handoff_status(claim, "done", document.id)
+
+    logger.info(
+        "[ChatHandoff] Ingested doc_id=%s package=%s user=%s",
+        document.id,
+        claim.package_id,
+        current_user.id,
+    )
+    return _document_to_response(document)

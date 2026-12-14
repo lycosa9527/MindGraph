@@ -10,68 +10,41 @@ import base64
 import logging
 from typing import Any, Mapping
 
-from cryptography.exceptions import InvalidSignature
-from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.exceptions import InvalidSignature, UnsupportedAlgorithm
+from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding
-from cryptography.hazmat.primitives.asymmetric.rsa import RSAPublicKey
+
+from services.markets.alipay_certs import load_rsa_public_key
+from services.markets.alipay_common import get_notify_str
 
 logger = logging.getLogger(__name__)
 
 
 def _build_sign_message(params: Mapping[str, Any]) -> bytes:
     """Build the string Alipay signs for async notify (sorted key=value)."""
-    filtered: dict[str, str] = {}
-    for key, raw in params.items():
-        if key in ("sign", "sign_type"):
-            continue
-        if raw is None or raw == "":
-            continue
-        if isinstance(raw, (list, tuple)) and raw:
-            value = raw[0] if isinstance(raw[0], str) else str(raw[0])
-        else:
-            value = str(raw)
-        filtered[str(key)] = value
-    pairs = sorted(filtered.items(), key=lambda item: item[0])
-    text = "&".join(f"{k}={v}" for k, v in pairs)
+    text = "&".join(
+        f"{key}={value}"
+        for key in sorted(params)
+        if key not in ("sign", "sign_type") and (value := get_notify_str(params, key))
+    )
     return text.encode("utf-8")
 
 
-def _load_public_key(pem_or_b64: str):
-    """Load public key."""
-    raw = pem_or_b64.strip()
-    if "BEGIN PUBLIC KEY" in raw or "BEGIN RSA PUBLIC KEY" in raw:
-        return serialization.load_pem_public_key(raw.encode("utf-8"))
-    wrapped = (
-        "-----BEGIN PUBLIC KEY-----\n"
-        + "\n".join(raw[i : i + 64] for i in range(0, len(raw), 64))
-        + "\n-----END PUBLIC KEY-----"
-    )
-    return serialization.load_pem_public_key(wrapped.encode("utf-8"))
+def verify_rsa2(message: bytes, sign: str, alipay_public_key_material: str) -> bool:
+    """Verify an RSA2 signature over the exact Alipay message bytes."""
+    try:
+        signature = base64.b64decode(sign, validate=True)
+        public_key = load_rsa_public_key(alipay_public_key_material)
+        public_key.verify(signature, message, padding.PKCS1v15(), hashes.SHA256())
+    except (InvalidSignature, ValueError, TypeError, UnsupportedAlgorithm):
+        return False
+    return True
 
 
 def verify_async_notify(params: Mapping[str, Any], alipay_public_key_material: str) -> bool:
     """Return True if ``sign`` matches RSA2 (SHA256) over sorted parameters."""
-    sign = params.get("sign")
-    if not sign or not isinstance(sign, str):
+    sign = get_notify_str(params, "sign")
+    if not sign or get_notify_str(params, "sign_type") != "RSA2":
+        logger.warning("[Markets] Missing Alipay signature or unsupported sign_type")
         return False
-    sign_type = str(params.get("sign_type", "")).upper()
-    if sign_type and "RSA2" not in sign_type:
-        logger.warning("[Markets] Unsupported Alipay sign_type: %s", sign_type)
-        return False
-    message = _build_sign_message(params)
-    try:
-        signature = base64.b64decode(sign)
-        public_key = _load_public_key(alipay_public_key_material)
-        if not isinstance(public_key, RSAPublicKey):
-            logger.warning("[Markets] Alipay public key is not RSA")
-            return False
-        public_key.verify(
-            signature,
-            message,
-            padding.PKCS1v15(),
-            hashes.SHA256(),
-        )
-        return True
-    except (InvalidSignature, ValueError, TypeError) as exc:
-        logger.warning("[Markets] Alipay notify verify failed: %s", exc)
-        return False
+    return verify_rsa2(_build_sign_message(params), sign, alipay_public_key_material)

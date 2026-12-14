@@ -1,7 +1,7 @@
 /**
  * Live layout positions after the leftover-edit + Kitty/voice add path.
  * Uses the real Pinia store and v2 column engine (no Vue Flow).
- * Optional PG suite reads tmp/pg_voice_add_layout/*.json (gitignored).
+ * Reuse the PG soft-load exports, or read tmp/pg_voice_add_layout/*.json.
  */
 import { createPinia, setActivePinia } from 'pinia'
 
@@ -12,32 +12,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { applyVoiceDiagramAddNodes } from '@/composables/editor/diagramVoiceMutations'
 import { useDiagramStore } from '@/stores/diagram'
 import { computeMindMapDisplayLayout } from '@/stores/diagram/mindMapDisplayLayout'
-import { useFeatureFlagsStore } from '@/stores/featureFlags'
 import { useUIStore } from '@/stores/ui'
 import type { DiagramNode } from '@/types'
-
-function enableMindMapV2Canvas(): void {
-  const flagsStore = useFeatureFlagsStore()
-  flagsStore.flags = {
-    external_base_url: '',
-    feature_showcase: false,
-    feature_knowledge_space: false,
-    feature_library: false,
-    feature_smart_response: false,
-    feature_teacher_usage: false,
-    feature_workshop_chat: false,
-    feature_markets: false,
-    feature_mindbot: false,
-    feature_mindmate_export: false,
-    feature_kitty_agent: false,
-    feature_auth_pixel_battle: false,
-    feature_test_server_banner: false,
-    feature_thinking_coins: false,
-    workshop_chat_preview_org_ids: [],
-    feature_org_access: {},
-  }
-  useUIStore().mindMapCanvasMode = 'v2'
-}
 
 type Box = { id: string; x1: number; y1: number; x2: number; y2: number }
 
@@ -99,7 +75,7 @@ describe('mind map voice/Kitty add layout positions', () => {
   beforeEach(() => {
     stubBrowser()
     setActivePinia(createPinia())
-    enableMindMapV2Canvas()
+    useUIStore().mindMapCanvasMode = 'v2'
   })
 
   it('voice add after leftover topic edit places the branch beside the topic', () => {
@@ -172,7 +148,8 @@ type PgFixture = {
   spec: Record<string, unknown>
 }
 
-const PG_DIR = resolve(__dirname, '../../tmp/pg_voice_add_layout')
+const PG_DIR =
+  process.env.PG_MINDMAP_SOFT_DIR ?? resolve(__dirname, '../../tmp/pg_voice_add_layout')
 const PROBE = '__kitty_add_probe__'
 
 function loadPgFixtures(): PgFixture[] {
@@ -205,7 +182,7 @@ describe.runIf(pgFixtures.length > 0)('PG mind maps: leftover edit + voice add p
   beforeEach(() => {
     stubBrowser()
     setActivePinia(createPinia())
-    enableMindMapV2Canvas()
+    useUIStore().mindMapCanvasMode = 'v2'
   })
 
   for (const fixture of pgFixtures) {

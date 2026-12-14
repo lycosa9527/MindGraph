@@ -23,13 +23,12 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from fastapi import Request
-from sqlalchemy import create_engine, func, select, text
-from sqlalchemy.exc import ProgrammingError
+from sqlalchemy import create_engine, select, text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import sessionmaker
 
 from config import db_sessions
-from config.database_alembic import run_alembic_upgrade as _run_alembic_upgrade_impl
+from config.database_alembic import run_alembic_upgrade
 from config.db_pool_budget import (
     ADMIN_RESERVE_CONNECTIONS,
     DEFAULT_ASYNC_MAX_OVERFLOW,
@@ -41,10 +40,10 @@ from config.db_pool_budget import (
     connection_demand,
     per_process_connections,
     uvicorn_worker_slots,
+    validate_pool_limits,
 )
 from models.domain.registry import Base, Organization
 from services.diagram.postgres_text import pg_json_dumps
-from services.redis.redis_client import RedisOps, get_redis, is_redis_available
 from services.utils.error_types import DATABASE_ERRORS
 from utils.auth.auth_resolution import AUTH_CONTEXT_USER_ATTR
 from utils.db.rls_context import (
@@ -52,7 +51,6 @@ from utils.db.rls_context import (
     bind_session_rls_context,
     register_rls_listeners,
     reset_rls_context,
-    resolve_rls_context_for_transaction,
     rls_sync_session,
     set_rls_context,
 )
@@ -141,6 +139,7 @@ async_max_overflow = int(
 sync_pool_size = int(os.getenv("DATABASE_SYNC_POOL_SIZE", str(DEFAULT_SYNC_POOL_SIZE)))
 sync_max_overflow = int(os.getenv("DATABASE_SYNC_MAX_OVERFLOW", str(DEFAULT_SYNC_MAX_OVERFLOW)))
 pool_timeout = int(os.getenv("DATABASE_POOL_TIMEOUT", str(DEFAULT_POOL_TIMEOUT)))
+validate_pool_limits(async_pool_size, async_max_overflow, sync_pool_size, sync_max_overflow, pool_timeout)
 
 # ---------------------------------------------------------------------------
 # Per-connection PostgreSQL safety settings (G1 from db-tuning audit).
@@ -220,7 +219,6 @@ db_sessions.engine = engine
 # targets that cannot use async.  All FastAPI routes must use AsyncSessionLocal.
 SyncSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 db_sessions.SyncSessionLocal = SyncSessionLocal
-SessionLocal = SyncSessionLocal  # backward-compat alias (will be removed)
 
 # ---------------------------------------------------------------------------
 # Async engine & session factory  (native async via psycopg3)
@@ -261,8 +259,8 @@ def _seed_organizations_if_empty() -> None:
 def _seed_organizations_if_empty_with_session(db) -> None:
     """Seed logic using an open sync session (migrate/system RLS context)."""
     try:
-        org_count = db.execute(select(func.count()).select_from(Organization)).scalar_one()
-        if org_count != 0:
+        db.execute(text("SELECT pg_advisory_xact_lock(hashtextextended('mindgraph:seed_orgs', 0))"))
+        if db.execute(select(Organization.id).limit(1)).first() is not None:
             logger.info("Organizations already exist, skipping seed")
             return
 
@@ -318,91 +316,12 @@ def _seed_organizations_if_empty_with_session(db) -> None:
     except DATABASE_ERRORS as e:
         logger.error("Error seeding database: %s", e)
         db.rollback()
+        raise
 
 
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent
 _ALEMBIC_INI = str(_PROJECT_ROOT / "alembic.ini")
 _ALEMBIC_SCRIPT_DIR = str(_PROJECT_ROOT / "alembic")
-_MIGRATION_LOCK_KEY = "lock:mindgraph:alembic_migration"
-# Baseline create_all can run far longer than two minutes; lock must outlive the migration.
-_MIGRATION_LOCK_TTL = 3600
-_MIGRATION_WAIT_INTERVAL_SEC = 2.0
-_MIGRATION_WAIT_MAX_ATTEMPTS = 1800
-
-
-class _MigrationLockState:
-    """Alembic migration Redis lock holder (no global keyword)."""
-
-    lock_id: str | None = None
-
-
-def _get_alembic_version_num() -> str | None:
-    """Return ``alembic_version.version_num`` or None if missing or unreadable.
-
-    Uses plain SQL instead of Alembic's MigrationContext so workers that are
-    waiting on a Redis migration lock do not emit Alembic INFO logs every poll
-    (``Context impl PostgresqlImpl`` / ``Will assume transactional DDL``).
-    """
-    try:
-        with engine.connect() as conn:
-            result = conn.execute(text("SELECT version_num FROM alembic_version LIMIT 1"))
-            row = result.fetchone()
-            return str(row[0]) if row else None
-    except DATABASE_ERRORS:
-        return None
-
-
-def _acquire_migration_lock() -> bool:
-    """Try to acquire a Redis SETNX lock for migration exclusivity.
-
-    Returns True if this process should run the migration, False if another
-    worker already holds the lock.  Falls back to True (run anyway) when
-    Redis is unavailable (single-worker or dev setup).
-    """
-    if not is_redis_available():
-        return True
-
-    redis = get_redis()
-    if redis is None:
-        return True
-
-    lock_id = f"{os.getpid()}:{os.urandom(4).hex()}"
-    acquired = redis.set(
-        _MIGRATION_LOCK_KEY,
-        lock_id,
-        nx=True,
-        ex=_MIGRATION_LOCK_TTL,
-    )
-    if acquired:
-        _MigrationLockState.lock_id = lock_id
-        logger.info("[Database] Migration lock acquired (id %s)", lock_id)
-        return True
-
-    logger.info("[Database] Migration lock held by another worker — waiting for completion")
-    return False
-
-
-def _release_migration_lock() -> None:
-    """Release the Redis migration lock using compare-and-delete.
-
-    Only deletes the key when its value matches the lock_id stored at
-    acquisition time, so a worker that outlasts its own TTL cannot
-    accidentally evict a lock legitimately held by a different worker.
-    """
-    if not _MigrationLockState.lock_id:
-        return
-
-    if not is_redis_available():
-        _MigrationLockState.lock_id = None
-        return
-
-    lock_id = _MigrationLockState.lock_id
-    _MigrationLockState.lock_id = None
-
-    try:
-        RedisOps.compare_and_delete(_MIGRATION_LOCK_KEY, lock_id)
-    except DATABASE_ERRORS as exc:
-        logger.debug("[Database] Migration lock release (non-critical): %s", exc)
 
 
 def _pool_demand_for_this_process() -> tuple[int, int, int, int]:
@@ -436,20 +355,20 @@ def _check_pool_vs_max_connections() -> None:
     175.
     """
     demand, workers, celery_slots, per_process = _pool_demand_for_this_process()
-    try:
-        with engine.connect() as conn:
-            row = conn.execute(text("SHOW max_connections")).fetchone()
-            if row is None:
-                return
-            pg_max = int(row[0])
-    except DATABASE_ERRORS as exc:
-        logger.debug("[Database] Could not query max_connections: %s", exc)
-        return
+    with engine.connect() as conn:
+        pg_max, reserved = conn.execute(
+            text(
+                "SELECT current_setting('max_connections')::int, "
+                "current_setting('superuser_reserved_connections')::int "
+                "+ coalesce(current_setting('reserved_connections', true)::int, 0)"
+            )
+        ).one()
+    demand += reserved - SUPERUSER_RESERVED_CONNECTIONS
     if demand > pg_max:
         raise RuntimeError(
             f"Connection pool overflow: {workers} uvicorn + {celery_slots} celery "
             f"× {per_process} connections + {ADMIN_RESERVE_CONNECTIONS} admin "
-            f"+ {SUPERUSER_RESERVED_CONNECTIONS} superuser = {demand}, "
+            f"+ {reserved} PostgreSQL reserved = {demand}, "
             f"but max_connections = {pg_max}. Lower DATABASE_*_POOL_SIZE / "
             f"DATABASE_*_MAX_OVERFLOW or raise POSTGRESQL_MAX_CONNECTIONS."
         )
@@ -461,29 +380,6 @@ def _check_pool_vs_max_connections() -> None:
         demand,
         pg_max,
     )
-
-
-def _ensure_pg_extensions() -> None:
-    """Best-effort optional PostgreSQL extensions (same set as Alembic revision 0031).
-
-    Runs after migrations so the schema is current; ``IF NOT EXISTS`` keeps this
-    cheap when Alembic already created the extensions. Privilege errors are logged
-    and ignored so application roles without ``CREATE EXTENSION`` can still start.
-    """
-    extension_sql = (
-        "CREATE EXTENSION IF NOT EXISTS pg_stat_statements",
-        "CREATE EXTENSION IF NOT EXISTS pg_trgm",
-    )
-    try:
-        with engine.connect() as conn:
-            for sql in extension_sql:
-                try:
-                    with conn.begin_nested():
-                        conn.execute(text(sql))
-                except ProgrammingError as exc:
-                    logger.warning("[Database] Could not run %r (continuing): %s", sql, exc)
-    except DATABASE_ERRORS as exc:
-        logger.debug("[Database] Could not ensure PostgreSQL extensions: %s", exc)
 
 
 def init_db(seed_organizations: bool = True):
@@ -504,12 +400,16 @@ def init_db(seed_organizations: bool = True):
     )
 
     try:
-        _run_alembic_upgrade()
+        run_alembic_upgrade(
+            alembic_ini=_ALEMBIC_INI,
+            alembic_script_dir=_ALEMBIC_SCRIPT_DIR,
+            project_root=_PROJECT_ROOT,
+            engine=engine,
+        )
     except DATABASE_ERRORS as exc:
         logger.error("[Database] Alembic migration failed: %s", exc, exc_info=True)
         raise
 
-    _ensure_pg_extensions()
     _check_pool_vs_max_connections()
 
     if not seed_organizations:
@@ -517,16 +417,6 @@ def init_db(seed_organizations: bool = True):
         return
 
     _seed_organizations_if_empty()
-
-
-def get_db_sync():
-    """Sync dependency — Celery / scripts; uses context var set by caller or deny default."""
-    ctx = resolve_rls_context_for_transaction()
-    with rls_sync_session(ctx) as db:
-        yield db
-
-
-get_db = get_db_sync  # backward-compat alias (will be removed)
 
 
 async def get_async_db(request: Request):
@@ -688,21 +578,3 @@ async def close_db():
     """Close both sync and async database connections (call on shutdown)."""
     engine.dispose()
     await async_engine.dispose()
-
-
-def _run_alembic_upgrade() -> None:
-    """Apply pending Alembic migrations if the DB is behind head."""
-    _run_alembic_upgrade_impl(
-        database_url=DATABASE_URL,
-        alembic_ini=_ALEMBIC_INI,
-        alembic_script_dir=_ALEMBIC_SCRIPT_DIR,
-        project_root=_PROJECT_ROOT,
-        engine=engine,
-        migration_lock_key=_MIGRATION_LOCK_KEY,
-        migration_lock_ttl=_MIGRATION_LOCK_TTL,
-        migration_wait_interval_sec=_MIGRATION_WAIT_INTERVAL_SEC,
-        migration_wait_max_attempts=_MIGRATION_WAIT_MAX_ATTEMPTS,
-        get_alembic_version_num=_get_alembic_version_num,
-        acquire_migration_lock=_acquire_migration_lock,
-        release_migration_lock=_release_migration_lock,
-    )

@@ -162,6 +162,8 @@ def _pieces_from_outline(
         prefix = text[:first].strip()
         if prefix:
             pieces.extend(_pieces_from_windows(prefix))
+    # Ordinals belong to the final OSS folder, including any preamble windows.
+    ordinals = {"document": len(pieces)}
     seen: dict[str, int] = {}
     for section in sections:
         number = section.section_number if section.section_number and section.section_number != "0" else ""
@@ -169,14 +171,14 @@ def _pieces_from_outline(
         seen[folder] = seen.get(folder, 0) + 1
         if seen[folder] > 1 and number in {"", "0"}:
             folder = _safe_number(f"{folder}-{seen[folder]}")
-        bodies = _split_oversized(section.body)
-        for index, body in enumerate(bodies, start=1):
+        for body in _split_oversized(section.body):
+            ordinals[folder] = ordinals.get(folder, 0) + 1
             pieces.append(
                 VibeflowPiece(
                     section_number=folder,
                     title=section.title,
                     text=body,
-                    index=index,
+                    index=ordinals[folder],
                 )
             )
     return pieces

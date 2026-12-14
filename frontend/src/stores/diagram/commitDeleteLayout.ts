@@ -1,4 +1,5 @@
 import type { DiagramNode } from '@/types'
+import { readMindMapAdornments } from '@/utils/mindMapAdornments'
 
 import {
   recalculateBraceMapLayout,
@@ -20,10 +21,13 @@ function laidOutNodes(ctx: DiagramContext): DiagramNode[] | null {
   const diagramType = ctx.type.value
   if (!data?.nodes || !diagramType) return null
   const dimensions = ctx.nodeDimensions.value
-  if (diagramType === 'circle_map') return recalculateCircleMapLayout(data.nodes, dimensions)
-  if (diagramType === 'bubble_map') return recalculateBubbleMapLayout(data.nodes, dimensions)
+  const adornments = readMindMapAdornments(data)
+  if (diagramType === 'circle_map')
+    return recalculateCircleMapLayout(data.nodes, dimensions, adornments)
+  if (diagramType === 'bubble_map')
+    return recalculateBubbleMapLayout(data.nodes, dimensions, adornments)
   if (diagramType === 'brace_map') {
-    return recalculateBraceMapLayout(data.nodes, data.connections ?? [], dimensions)
+    return recalculateBraceMapLayout(data.nodes, data.connections ?? [], dimensions, adornments)
   }
   if (diagramType === 'bridge_map') return recalculateBridgeMapLayout(data.nodes, dimensions)
   return null

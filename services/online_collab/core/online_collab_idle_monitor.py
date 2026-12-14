@@ -165,15 +165,11 @@ async def destroy_and_stop_db_for_idle(
 
     logger.warning(
         "[OnlineCollabMgr] destroy_and_stop_db: stop returned False "
-        "code=%s reason=%s diagram_id=%s — clearing idle_scores entry",
+        "code=%s reason=%s diagram_id=%s — retaining idle score for retry",
         code,
         reason,
         diagram_id,
     )
-    try:
-        await redis.zrem(idle_scores_key(), code)
-    except (RedisError, OSError, TypeError, RuntimeError):
-        pass
 
 
 async def evaluate_stale_code(manager: _IdleKickTarget, code: str, now: int) -> None:

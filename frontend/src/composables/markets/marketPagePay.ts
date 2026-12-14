@@ -3,7 +3,7 @@
  */
 import { apiRequest, parseApiErrorDetail } from '@/utils/apiClient'
 
-export const MARKET_PAY_NEED_LOGIN = 'MARKET_PAY_NEED_LOGIN'
+const GATEWAYS = ['https://openapi.alipay.com', 'https://openapi-sandbox.dl.alipaydev.com']
 
 export interface MarketOrderSnapshot {
   id: number
@@ -15,85 +15,81 @@ export interface MarketOrderSnapshot {
   status: string
   amount_minor: number
   currency: string
+  subscription_id?: number | null
+  created_at: string
   payment_method?: string | null
   paid_at?: string | null
   alipay_state?: string | null
 }
 
-export function formatListingYuan(priceMinor: number): string {
-  return `¥${(priceMinor / 100).toFixed(2)}`
+export class MarketPayError extends Error {
+  constructor(
+    readonly status: number,
+    message: string
+  ) {
+    super(message)
+  }
 }
 
 export function parseAlipayReturnOrderId(query: Record<string, unknown>): number | null {
+  if (query.alipay !== 'return') return null
   const raw = query.order_id
-  const value = Array.isArray(raw) ? raw[0] : raw
+  const value = Array.isArray(raw) && raw.length === 1 ? raw[0] : raw
+  if (typeof value !== 'string' || !/^[1-9]\d*$/.test(value)) return null
   const parsed = Number(value)
-  if (!Number.isInteger(parsed) || parsed < 1) {
-    return null
-  }
-  return parsed
+  return Number.isSafeInteger(parsed) ? parsed : null
 }
 
-export function isAlipayReturnQuery(query: Record<string, unknown>): boolean {
-  return query.alipay === 'return' || parseAlipayReturnOrderId(query) !== null
-}
-
-export function writeAlipayPagePayForm(html: string): void {
-  const holder = document.createElement('div')
-  holder.innerHTML = html
-  const form = holder.querySelector('form')
-  if (!(form instanceof HTMLFormElement)) {
-    throw new Error('支付宝未返回支付表单')
+/** Only copy the gateway URL and SDK fields, not its auto-submit script or target. */
+export function writeAlipayPagePayForm(html: string): HTMLFormElement {
+  const source = new DOMParser().parseFromString(html, 'text/html').querySelector('form')
+  const action = source?.getAttribute('action')
+  if (!source || !action || source.method.toLowerCase() !== 'post') {
+    throw new Error('Invalid checkout form')
   }
-  form.querySelectorAll('script').forEach((node) => node.remove())
+  const url = new URL(action)
+  if (!GATEWAYS.includes(url.origin) || url.pathname !== '/gateway.do') {
+    throw new Error('Invalid checkout gateway')
+  }
+  const form = document.createElement('form')
+  form.method = 'post'
+  form.action = action
+  form.target = '_self'
+  for (const field of source.querySelectorAll<HTMLInputElement>('input[name]')) {
+    const input = document.createElement('input')
+    input.type = 'hidden'
+    input.name = field.name
+    input.value = field.value
+    form.appendChild(input)
+  }
+  if (!form.childElementCount) throw new Error('Empty checkout form')
   form.hidden = true
   document.body.appendChild(form)
-  form.submit()
+  try {
+    HTMLFormElement.prototype.submit.call(form)
+    return form
+  } catch (error) {
+    form.remove()
+    throw error
+  }
 }
 
-export async function createMarketOrder(listingId: number): Promise<MarketOrderSnapshot> {
-  const response = await apiRequest('/api/markets/orders', {
-    method: 'POST',
-    body: JSON.stringify({ listing_id: listingId }),
+export async function paymentRequest(path: string, options: RequestInit): Promise<Response> {
+  const response = await apiRequest(path, options)
+  if (!response.ok) {
+    const payload = await response.json().catch(() => null)
+    throw new MarketPayError(response.status, parseApiErrorDetail(payload, response.statusText))
+  }
+  return response
+}
+
+export async function fetchMarketOrder(
+  orderId: number,
+  signal: AbortSignal
+): Promise<MarketOrderSnapshot> {
+  const response = await paymentRequest(`/api/markets/orders/${orderId}`, {
+    signal,
+    cache: 'no-store',
   })
-  if (response.status === 401) {
-    throw new Error(MARKET_PAY_NEED_LOGIN)
-  }
-  if (!response.ok) {
-    const payload = await response.json().catch(() => null)
-    throw new Error(parseApiErrorDetail(payload, '无法创建订单'))
-  }
-  return (await response.json()) as MarketOrderSnapshot
-}
-
-export async function fetchMarketOrder(orderId: number): Promise<MarketOrderSnapshot> {
-  const response = await apiRequest(`/api/markets/orders/${orderId}`)
-  if (response.status === 401) {
-    throw new Error(MARKET_PAY_NEED_LOGIN)
-  }
-  if (!response.ok) {
-    const payload = await response.json().catch(() => null)
-    throw new Error(parseApiErrorDetail(payload, '无法查询订单'))
-  }
-  return (await response.json()) as MarketOrderSnapshot
-}
-
-export async function startMarketPagePay(
-  listingId: number,
-  renderForm: (html: string) => void = writeAlipayPagePayForm
-): Promise<void> {
-  const order = await createMarketOrder(listingId)
-  const response = await apiRequest(`/api/markets/orders/${order.id}/pay`, { method: 'POST' })
-  if (response.status === 401) {
-    throw new Error(MARKET_PAY_NEED_LOGIN)
-  }
-  if (!response.ok) {
-    const payload = await response.json().catch(() => null)
-    throw new Error(parseApiErrorDetail(payload, '无法发起支付宝支付'))
-  }
-  const html = await response.text()
-  if (!html.includes('<form')) {
-    throw new Error('支付宝未返回支付表单')
-  }
-  renderForm(html)
+  return response.json()
 }

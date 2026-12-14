@@ -8,9 +8,7 @@ All Rights Reserved
 Proprietary License
 """
 
-import asyncio
 import logging
-import time
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple, cast
@@ -31,15 +29,10 @@ from services.library.library_path_utils import (
     resolve_library_path,
 )
 from services.library.redis_cache import LibraryRedisCache
-from services.utils.error_types import REDIS_ERRORS
+from services.utils.error_types import DATABASE_ERRORS, FILE_IO_ERRORS, REDIS_ERRORS
 from utils.db.rls_context import RlsContext, scoped_rls_context
 
 logger = logging.getLogger(__name__)
-
-_document_metadata_cache: Dict[int, Dict[str, Any]] = {}
-_cache_lock = asyncio.Lock()
-CACHE_TTL_SECONDS = 600
-CACHE_MAX_SIZE = 1000
 
 
 class LibraryDocumentMixin:
@@ -114,48 +107,8 @@ class LibraryDocumentMixin:
             "page_size": page_size,
         }
 
-    async def get_document(self, document_id: int, use_cache: bool = True) -> Optional[LibraryDocument]:
-        """
-        Get a single library document with optional caching.
-
-        Uses multi-layer caching:
-        1. Redis cache (shared across servers)
-        2. In-memory cache (per-process)
-        3. Database query (fallback)
-
-        Args:
-            document_id: Document ID
-            use_cache: If True, use caching layers (default: True)
-
-        Returns:
-            LibraryDocument instance or None
-        """
-        if not use_cache:
-            result = await self.db.execute(
-                select(LibraryDocument).where(LibraryDocument.id == document_id, LibraryDocument.is_active)
-            )
-            return result.scalar_one_or_none()
-
-        try:
-            redis_cache = LibraryRedisCache()
-            cached_metadata = await redis_cache.get_document_metadata(document_id)
-
-            if cached_metadata:
-                logger.debug("[Library] Redis cache hit for document %s", document_id)
-        except REDIS_ERRORS as exc:
-            logger.debug("[Library] Redis cache check failed: %s", exc)
-            cached_metadata = None
-
-        if not cached_metadata:
-            async with _cache_lock:
-                cached = _document_metadata_cache.get(document_id)
-                if cached:
-                    cache_age = time.time() - cached["cached_at"]
-                    if cache_age < CACHE_TTL_SECONDS:
-                        cached_metadata = cached["data"]
-                    else:
-                        _document_metadata_cache.pop(document_id, None)
-
+    async def get_document(self, document_id: int, use_cache: bool = False) -> Optional[LibraryDocument]:
+        """Load the ORM row. Only image serving consumes cached metadata."""
         result = await self.db.execute(
             select(LibraryDocument).where(LibraryDocument.id == document_id, LibraryDocument.is_active)
         )
@@ -175,98 +128,15 @@ class LibraryDocumentMixin:
                 await redis_cache.cache_document_metadata(document_id, metadata)
             except REDIS_ERRORS as exc:
                 logger.debug("[Library] Redis cache write failed: %s", exc)
-
-            await self._cache_document_metadata(document_id, document)
-
         return document
 
-    async def _cache_document_metadata(self, document_id: int, document: LibraryDocument) -> None:
-        """
-        Cache document metadata for fast image serving.
-
-        Args:
-            document_id: Document ID
-            document: LibraryDocument instance
-        """
-        async with _cache_lock:
-            if len(_document_metadata_cache) >= CACHE_MAX_SIZE:
-                sorted_items = sorted(
-                    _document_metadata_cache.items(),
-                    key=lambda x: x[1].get("cached_at", 0),
-                )
-                evict_count = max(1, CACHE_MAX_SIZE // 10)
-                for doc_id, _ in sorted_items[:evict_count]:
-                    _document_metadata_cache.pop(doc_id, None)
-                logger.debug(
-                    "[Library] Cache evicted %s entries (size: %s, max: %s)",
-                    evict_count,
-                    len(_document_metadata_cache),
-                    CACHE_MAX_SIZE,
-                )
-
-            _document_metadata_cache[document_id] = {
-                "data": {
-                    "id": document.id,
-                    "pages_dir_path": document.pages_dir_path,
-                    "total_pages": document.total_pages,
-                    "use_images": document.use_images,
-                    "is_active": document.is_active,
-                    "title": document.title,
-                },
-                "cached_at": time.time(),
-            }
-
     async def get_cached_document_metadata(self, document_id: int) -> Optional[Dict[str, Any]]:
-        """
-        Get cached document metadata without DB query.
-
-        Checks Redis cache first (shared), then in-memory cache (per-process).
-
-        Args:
-            document_id: Document ID
-
-        Returns:
-            Cached metadata dict or None if not cached or expired
-        """
-        try:
-            redis_cache = LibraryRedisCache()
-            cached = await redis_cache.get_document_metadata(document_id)
-            if cached:
-                logger.debug("[Library] Redis cache hit for document metadata %s", document_id)
-                return cached
-        except REDIS_ERRORS as exc:
-            logger.debug("[Library] Redis cache check failed: %s", exc)
-
-        async with _cache_lock:
-            cached = _document_metadata_cache.get(document_id)
-            if not cached:
-                return None
-
-            cache_age = time.time() - cached["cached_at"]
-            if cache_age >= CACHE_TTL_SECONDS:
-                _document_metadata_cache.pop(document_id, None)
-                return None
-
-            return cached["data"]
+        """Read shared metadata only: process-local copies outlive remote deletes."""
+        return await LibraryRedisCache().get_document_metadata(document_id)
 
     async def invalidate_document_cache(self, document_id: int) -> None:
-        """
-        Invalidate cached document metadata.
-
-        Invalidates both Redis cache (shared) and in-memory cache (per-process).
-
-        Args:
-            document_id: Document ID
-        """
-        try:
-            redis_cache = LibraryRedisCache()
-            await redis_cache.invalidate_document(document_id)
-        except REDIS_ERRORS as exc:
-            logger.debug("[Library] Redis cache invalidation failed: %s", exc)
-
-        async with _cache_lock:
-            _document_metadata_cache.pop(document_id, None)
-        logger.debug("Invalidated cache for document %s", document_id)
+        """Invalidate image metadata after the document commit."""
+        await LibraryRedisCache().invalidate_document(document_id)
 
     async def increment_views(self, document_id: int) -> None:
         """
@@ -287,7 +157,7 @@ class LibraryDocumentMixin:
                 "[Library] Document view incremented",
                 extra={"document_id": document_id},
             )
-        except REDIS_ERRORS:
+        except DATABASE_ERRORS:
             await self.db.rollback()
             raise
 
@@ -366,7 +236,7 @@ class LibraryDocumentMixin:
                     img.size[1],
                 )
                 return result_path
-        except REDIS_ERRORS as exc:
+        except FILE_IO_ERRORS as exc:
             logger.error(
                 "[Library] Failed to process cover image %s: %s",
                 source_image_path,
@@ -440,8 +310,7 @@ class LibraryDocumentMixin:
         document.updated_at = datetime.now(UTC)
         try:
             await self.db.commit()
-            await self.db.refresh(document)
-        except REDIS_ERRORS:
+        except DATABASE_ERRORS:
             await self.db.rollback()
             raise
 
@@ -478,8 +347,7 @@ class LibraryDocumentMixin:
         existing_doc.updated_at = datetime.now(UTC)
         try:
             await self.db.commit()
-            await self.db.refresh(existing_doc)
-        except REDIS_ERRORS:
+        except DATABASE_ERRORS:
             await self.db.rollback()
             raise
         await self.invalidate_document_cache(cast(int, existing_doc.id))
@@ -526,8 +394,7 @@ class LibraryDocumentMixin:
         self.db.add(new_doc)
         try:
             await self.db.commit()
-            await self.db.refresh(new_doc)
-        except REDIS_ERRORS:
+        except DATABASE_ERRORS:
             await self.db.rollback()
             raise
 
@@ -538,8 +405,7 @@ class LibraryDocumentMixin:
                 new_doc.cover_image_path = cover_image_path
                 try:
                     await self.db.commit()
-                    await self.db.refresh(new_doc)
-                except REDIS_ERRORS:
+                except DATABASE_ERRORS:
                     await self.db.rollback()
                     raise
 
@@ -632,7 +498,7 @@ class LibraryDocumentMixin:
         Returns:
             Updated LibraryDocument instance or None
         """
-        document = await self.get_document(document_id)
+        document = await self.get_document(document_id, use_cache=False)
         if not document:
             return None
 
@@ -646,8 +512,7 @@ class LibraryDocumentMixin:
         document.updated_at = datetime.now(UTC)
         try:
             await self.db.commit()
-            await self.db.refresh(document)
-        except REDIS_ERRORS:
+        except DATABASE_ERRORS:
             await self.db.rollback()
             raise
 
@@ -665,7 +530,7 @@ class LibraryDocumentMixin:
         Returns:
             True if deleted, False if not found
         """
-        document = await self.get_document(document_id)
+        document = await self.get_document(document_id, use_cache=False)
         if not document:
             return False
 
@@ -673,7 +538,7 @@ class LibraryDocumentMixin:
         document.updated_at = datetime.now(UTC)
         try:
             await self.db.commit()
-        except REDIS_ERRORS:
+        except DATABASE_ERRORS:
             await self.db.rollback()
             raise
 

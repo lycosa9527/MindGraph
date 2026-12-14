@@ -10,11 +10,22 @@ On every application startup, `init_db()` automatically:
 1. Compares the database's current Alembic revision against the latest
    migration on disk.
 2. If they match — logs "Schema is up to date" and skips (fast no-op).
-3. If migrations are pending — acquires a Redis distributed lock (so only
-   one Gunicorn worker runs DDL), executes `alembic upgrade head`, and
-   releases the lock.  Other workers wait and then verify the schema is
-   current.
-4. Seeds initial organization data if the table is empty.
+3. If migrations are pending, runs `alembic upgrade head` and verifies the
+   runtime database reached that revision. CLI and worker upgrades take the
+   same PostgreSQL advisory lock before reading the starting revision. The
+   lock survives per-revision commits and ends when the DDL connection closes.
+   The lock wait is capped at one hour; Redis is not involved.
+4. Checks connection capacity and serializes first-time organization seeding
+   with a separate transaction lock.
+
+Use a direct PostgreSQL or session-pooled `DATABASE_MIGRATION_URL` to the
+same database as `DATABASE_URL`. Transaction pooling cannot preserve a
+session lock. Run one migration job before rolling out workers when upgrading
+from the old Redis lock protocol; older workers do not take the new lock.
+
+Test a clean install with `python -m pytest -q tests/db/test_fresh_migrations.py`
+on Linux with `pg_virtualenv` and `redis-server`. It creates disposable services
+and checks concurrent migration, ORM column coverage, and cache writeback.
 
 **You do not need to run `alembic upgrade head` manually** — the app handles
 it.  However, you can still run it from the CLI for debugging or CI pipelines.

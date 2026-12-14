@@ -3,7 +3,7 @@
 Covers the pieces that keep diagram completion scoped to a package's documents
 instead of the whole library:
 
-* ``resolve_diagram_rag_scope`` — returns only completed package doc IDs.
+* Package scope resolvers — keep published personal sources available during replacement.
 * ``rag_context_state`` — suppresses implicit whole-library RAG.
 * Keyword filter builders — translate a ``document_id`` *list* into a
   "match any of these docs" clause.
@@ -12,26 +12,20 @@ instead of the whole library:
 from __future__ import annotations
 
 from typing import cast
+from unittest.mock import patch
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from services.knowledge import vibeflow_store
+from services.knowledge.keyword_search_service import _append_document_id_clause
 from services.knowledge.package_rag_scope import (
     PackageRagScope,
     personal_package_id_for_scope,
     resolve_diagram_rag_scope,
+    resolve_package_rag_scope_by_id,
 )
-from services.knowledge.keyword_search_service import _append_document_id_clause
 from services.llm.rag_context_state import is_implicit_rag_suppressed, suppress_implicit_rag
-
-
-class _FakeScalars:
-    def __init__(self, items):
-        self._items = items
-
-    def all(self):
-        """Return the canned scalar list."""
-        return self._items
 
 
 class _FakeResult:
@@ -43,16 +37,16 @@ class _FakeResult:
         """Return the canned scalar value."""
         return self._scalar
 
-    def scalars(self):
-        """Return a scalars proxy over the canned list."""
-        return _FakeScalars(self._scalars_list)
+    def __iter__(self):
+        return iter(self._scalars_list)
 
 
 class _FakeSession:
     """Async session stub that returns canned results in call order."""
 
-    def __init__(self, results):
+    def __init__(self, results, source=None):
         self._results = list(results)
+        self._source = source
         self.calls = 0
 
     async def execute(self, _stmt):
@@ -61,9 +55,9 @@ class _FakeSession:
         self.calls += 1
         return result
 
-    async def get(self, _model, _ident):
-        """Package source is empty unless a test supplies a batch."""
-        return None
+    async def scalar(self, _statement):
+        """Return the package source."""
+        return self._source
 
 
 @pytest.mark.asyncio
@@ -75,19 +69,73 @@ async def test_resolve_scope_none_without_package():
 
 
 @pytest.mark.asyncio
-async def test_resolve_scope_returns_completed_docs():
-    """A linked package resolves to its completed document IDs."""
+@pytest.mark.parametrize("source", [None, "doc_summary"])
+async def test_resolve_scope_returns_completed_docs(source: str | None):
+    """Non-personal packages still use only completed documents, even with OSS metadata."""
     session = _FakeSession(
         [
             _FakeResult(scalar=7),
-            _FakeResult(scalars_list=[11, 12, 13]),
-            _FakeResult(scalar=0),
-        ]
+            _FakeResult(
+                scalars_list=[
+                    (11, "completed", None, None),
+                    (12, "completed", "rev", True),
+                    (13, "failed", "old", True),
+                ]
+            ),
+        ],
+        source=source,
     )
     scope = await resolve_diagram_rag_scope(cast(AsyncSession, session), user_id=1, diagram_id="d1")
     assert scope is not None
-    assert scope == PackageRagScope(package_id=7, document_ids=[11, 12, 13])
+    assert scope == PackageRagScope(
+        package_id=7, source=source or "", document_ids=[11, 12], revisions={12: "rev"}, open_count=1
+    )
     assert scope.has_corpus is True
+    assert personal_package_id_for_scope(scope) is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("source", ["knowledge_space", "canvas", "chrome_extension"])
+@pytest.mark.parametrize("status", ["pending", "processing", "failed"])
+async def test_replacement_keeps_published_manifests(source: str, status: str):
+    """Both an immutable revision and a legacy publication still select their previous OSS keys."""
+    session = _FakeSession(
+        [_FakeResult(scalar=7), _FakeResult(scalars_list=[(11, status, "old", None), (12, status, None, True)])],
+        source=source,
+    )
+    scope = await resolve_diagram_rag_scope(cast(AsyncSession, session), user_id=1, diagram_id="d1")
+    assert scope is not None
+    assert scope == PackageRagScope(package_id=7, source=source, document_ids=[11, 12], revisions={11: "old"})
+    assert scope.has_corpus
+    assert personal_package_id_for_scope(scope) == 7
+    with patch.object(vibeflow_store, "read_object_text", return_value="[]") as read:
+        vibeflow_store.load_package_manifest(1, scope)
+    assert [call.args[0] for call in read.call_args_list] == [
+        vibeflow_store.toc_object_key(1, 7, 11, "old"),
+        vibeflow_store.toc_object_key(1, 7, 12),
+    ]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("status", ["pending", "processing", "failed"])
+async def test_unpublished_file_blocks_personal_folder(status: str):
+    """A first upload blocks both generation and context retrieval, even alongside a published replacement."""
+    session = _FakeSession(
+        [
+            _FakeResult(scalar=7),
+            _FakeResult(
+                scalars_list=[(11, "completed", None, None), (12, "failed", "old", True), (13, status, None, False)]
+            ),
+        ],
+        source="canvas",
+    )
+    scope = await resolve_package_rag_scope_by_id(cast(AsyncSession, session), user_id=1, package_id=7)
+    assert scope is not None
+    assert scope == PackageRagScope(
+        package_id=7, source="canvas", document_ids=[11, 12], revisions={12: "old"}, open_count=1
+    )
+    assert not scope.has_corpus
+    assert personal_package_id_for_scope(scope) is None
 
 
 def test_scope_empty_corpus_flag():

@@ -23,8 +23,10 @@ Proprietary License
 from __future__ import annotations
 
 import inspect
+import math
 import os
 from typing import Any
+from urllib.parse import urlsplit
 
 from redis.asyncio.connection import AbstractConnection as AsyncAbstractConnection
 from redis.maint_notifications import MaintNotificationsConfig
@@ -34,6 +36,30 @@ _DISABLED_MAINT_NOTIFICATIONS = MaintNotificationsConfig(enabled=False)
 _ASYNC_MAINT_NOTIFICATIONS_SUPPORTED = (
     "maint_notifications_config" in inspect.signature(AsyncAbstractConnection.__init__).parameters
 )
+
+
+def redis_log_endpoint(url: str) -> str:
+    """Describe a Redis endpoint without logging userinfo, socket paths or query options."""
+    try:
+        parsed = urlsplit(url)
+        if parsed.scheme == "unix":
+            return "unix://[socket]"
+        host = parsed.hostname
+        if parsed.scheme in {"redis", "rediss"} and host:
+            if ":" in host:
+                host = f"[{host}]"
+            return f"{parsed.scheme}://{host}:{parsed.port or 6379}"
+    except ValueError:
+        pass
+    return "[invalid Redis endpoint]"
+
+
+def redis_timeout(name: str, default: float = 5.0) -> float:
+    """Both pools accept fractional seconds and require bounded, positive timeouts."""
+    timeout = float(os.getenv(name, str(default)))
+    if not math.isfinite(timeout) or timeout <= 0:
+        raise ValueError(f"{name} must be finite and positive")
+    return timeout
 
 
 def async_maint_notifications_supported() -> bool:

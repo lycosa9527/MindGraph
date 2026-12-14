@@ -2,6 +2,7 @@ import { FORMAT_BRUSH_KEYS } from '@/composables/canvasToolbar/formatBrushStyle'
 import type { Connection, DiagramNode, NodeStyle } from '@/types'
 
 import { LEARNING_SHEET_BLANK_TEXT, isLearningSheetBlankDisplayText } from '../specLoader/utils'
+import { typographyStyleWatchDeps } from './thinkingMapTypographyRelayout'
 
 const STRUCTURAL_SESSION_KEYS = [
   '_node_styles',
@@ -60,9 +61,17 @@ function carriedHold(node: DiagramNode): Record<string, number> {
   return hold
 }
 
-/** Text that decides a node's painted size; equal signatures can reuse a measured box. */
+/** Compare label and typography, not loader-generated dimensions or paint colors. */
 export function nodeLabelSignature(node: DiagramNode): string {
-  return `${node.text ?? ''}\u0001${node.textSecondary ?? ''}`
+  const style = node.style
+  return JSON.stringify([
+    node.text ?? '',
+    node.textSecondary ?? '',
+    ...typographyStyleWatchDeps(style),
+    style?.nodeShape,
+    style?.borderWidth,
+    style?.noWrap,
+  ])
 }
 
 /**

@@ -8,17 +8,19 @@ Proprietary License
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from typing import Any, Mapping
 
+from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import lazyload
 
-from repositories.markets_repo import MarketSubscriptionRepository
-from services.markets.alipay_common import get_notify_str, utc_now_naive, verify_notify_app_id
+from models.domain.markets import MarketSubscription
+from services.markets.alipay_agreement_unsign import unsign_agreement
+from services.markets.alipay_common import get_notify_str, utc_now_naive, verify_notify_app_id, verify_notify_seller_id
 from services.markets.alipay_notify import verify_async_notify
 from services.markets.alipay_settings import AlipayEnvConfig
-from services.markets.entitlement_service import grant_or_extend_entitlement
-from services.markets.subscription_service import subscription_period_end
 
 logger = logging.getLogger(__name__)
 
@@ -28,77 +30,86 @@ async def apply_agreement_notify(
     params: Mapping[str, Any],
     cfg: AlipayEnvConfig,
 ) -> str:
-    """Apply agreement notify."""
+    """Bind or cancel an agreement. Only a paid trade grants access."""
     if not verify_async_notify(params, cfg.alipay_public_key):
         logger.warning("[Markets] Agreement notify rejected: bad signature")
         return "fail"
     if not verify_notify_app_id(params, cfg):
         logger.warning("[Markets] Agreement notify rejected: app_id mismatch")
         return "fail"
+    if "seller_id" in params and not verify_notify_seller_id(params, cfg.seller_id):
+        logger.warning("[Markets] Agreement notify rejected: seller_id mismatch")
+        return "fail"
 
     notify_type = (get_notify_str(params, "notify_type") or "").lower()
-    if notify_type == "dut_user_sign":
-        return await _apply_user_sign(session, params)
-    if notify_type == "dut_user_unsign":
-        return await _apply_user_unsign(session, params)
-    logger.warning("[Markets] Agreement notify ignored: notify_type=%s", notify_type)
-    return "success"
-
-
-async def _apply_user_sign(session: AsyncSession, params: Mapping[str, Any]) -> str:
-    """Apply user sign."""
+    if notify_type not in ("dut_user_sign", "dut_user_unsign"):
+        return "success"
+    signing = notify_type == "dut_user_sign"
     status = (get_notify_str(params, "status") or "").upper()
-    if status and status != "NORMAL":
+    if signing and status and status != "NORMAL":
         return "success"
 
     external_agreement_no = get_notify_str(params, "external_agreement_no")
     agreement_no = get_notify_str(params, "agreement_no")
-    if not external_agreement_no or not agreement_no:
-        logger.warning("[Markets] Agreement sign notify missing ids")
+    if (
+        (signing and (not external_agreement_no or not agreement_no))
+        or (external_agreement_no and (len(external_agreement_no) > 64 or not external_agreement_no.strip()))
+        or (agreement_no and (len(agreement_no) > 128 or not agreement_no.strip()))
+    ):
+        logger.warning("[Markets] Invalid agreement identifiers")
         return "fail"
-
-    repo = MarketSubscriptionRepository(session)
-    sub = await repo.get_by_external_agreement_no(external_agreement_no)
+    sub = await _lock_agreement(session, external_agreement_no, agreement_no)
     if sub is None:
-        logger.warning("[Markets] Agreement sign unknown external_agreement_no=%s", external_agreement_no)
+        logger.warning("[Markets] Unknown or conflicting agreement identifiers")
         return "fail"
-    if sub.status == "active" and sub.alipay_agreement_id == agreement_no:
+
+    needs_binding = agreement_no and not sub.alipay_agreement_id
+    needs_cancellation = not signing and sub.status != "cancelled"
+    if not needs_binding and not needs_cancellation:
         return "success"
+    if signing and sub.status == "cancelled" and agreement_no:
+        # The user cancelled a pending intent while the sign form was still open.
+        # Close the remote mandate before acknowledging the late sign.
+        try:
+            await asyncio.to_thread(unsign_agreement, cfg=cfg, agreement_no=agreement_no)
+        except RuntimeError:
+            logger.warning("[Markets] Late sign unsign failed for subscription %s", sub.id)
+            return "fail"
 
-    now = utc_now_naive()
-    sub.alipay_agreement_id = agreement_no
-    sub.status = "active"
-    sub.started_at = sub.started_at or now
-    sub.current_period_end = subscription_period_end(sub.listing, start=now)
-
-    await grant_or_extend_entitlement(
-        session,
-        user_id=sub.user_id,
-        listing_id=sub.listing_id,
-        expires_at=sub.current_period_end,
-        subscription_id=sub.id,
-    )
+    if needs_cancellation:
+        sub.status = "cancelled"
+        sub.cancelled_at = utc_now_naive()
+    if needs_binding:
+        sub.alipay_agreement_id = agreement_no
     await session.commit()
     return "success"
 
 
-async def _apply_user_unsign(session: AsyncSession, params: Mapping[str, Any]) -> str:
-    """Apply user unsign."""
-    agreement_no = get_notify_str(params, "agreement_no")
-    external_agreement_no = get_notify_str(params, "external_agreement_no")
-    repo = MarketSubscriptionRepository(session)
-    sub = None
+async def _lock_agreement(
+    session: AsyncSession, external_agreement_no: str | None, agreement_no: str | None
+) -> MarketSubscription | None:
+    """Lock both possible matches in a stable order; never rebind an identifier."""
+    matches = []
+    if external_agreement_no:
+        matches.append(MarketSubscription.external_agreement_no == external_agreement_no)
     if agreement_no:
-        sub = await repo.get_by_agreement_id(agreement_no)
-    if sub is None and external_agreement_no:
-        sub = await repo.get_by_external_agreement_no(external_agreement_no)
-    if sub is None:
-        logger.warning("[Markets] Agreement unsign unknown agreement")
-        return "fail"
-    if sub.status == "cancelled":
-        return "success"
-
-    sub.status = "cancelled"
-    sub.cancelled_at = utc_now_naive()
-    await session.commit()
-    return "success"
+        matches.append(MarketSubscription.alipay_agreement_id == agreement_no)
+    if not matches:
+        return None
+    rows = await session.scalars(
+        select(MarketSubscription)
+        .options(lazyload("*"))
+        .where(or_(*matches))
+        .order_by(MarketSubscription.id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
+    subscriptions = rows.all()
+    if len(subscriptions) != 1:
+        return None
+    sub = subscriptions[0]
+    if external_agreement_no and external_agreement_no != sub.external_agreement_no:
+        return None
+    if agreement_no and sub.alipay_agreement_id and agreement_no != sub.alipay_agreement_id:
+        return None
+    return sub

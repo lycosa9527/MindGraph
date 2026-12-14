@@ -10,19 +10,14 @@ import { mindMapBranchNumberMapFromData } from '@/utils/mindMapBranchNumbering'
 import {
   type MindMapBranchPaintBox,
   createMindMapBranchPaintIndex,
-  mindMapBranchPaintBox,
 } from '@/utils/mindMapBranchPaintBox'
 import { isMindMapLabelMeasureTrusted } from '@/utils/mindMapTextWrap'
 
+import { measureMindMapNodeBox } from '../specLoader/mindMap'
 import {
-  estimateNumberedBranchWidth,
-  estimateTopicNodeHeight,
-  estimateTopicNodeWidth,
-  measureNumberedBranchHeight,
-  measureNumberedBranchUnderlineHeight,
-} from '../specLoader/mindMap'
-import { withMindMapBranchSecondaryBox } from '../specLoader/mindMapMeasurements'
-import { isLearningSheetBlankDisplayText } from '../specLoader/utils'
+  isLearningSheetBlankedNode,
+  learningSheetLayoutText,
+} from '../specLoader/mindMapLearningSheet'
 import type { DiagramContext } from './types'
 
 function paintedMeasureStyle(
@@ -79,65 +74,18 @@ export function applyMindMapTextEditBox(
   const currentNode = data.nodes[nodeIndex]
   if (!currentNode) return
 
-  const nodeData = currentNode.data as { hidden?: boolean; hiddenAnswer?: string } | undefined
-  const newText = currentNode.text ?? ''
   const diagramData = data as {
     isLearningSheet?: boolean
     is_learning_sheet?: boolean
   }
   const isLearningSheetActive =
     diagramData.isLearningSheet === true || diagramData.is_learning_sheet === true
-  const isLearningSheetBlankUpdate =
-    isLearningSheetActive &&
-    typeof nodeData?.hiddenAnswer === 'string' &&
-    nodeData.hiddenAnswer.trim().length > 0 &&
-    (nodeData?.hidden === true || isLearningSheetBlankDisplayText(newText))
-  if (isLearningSheetBlankUpdate) return
+  if (isLearningSheetActive && isLearningSheetBlankedNode(currentNode)) return
 
-  const box = mindMapBranchPaintBox(
-    currentNode,
-    data.connections,
-    data._mindmap_diagram_style as string | undefined
-  )
-  const nodeStyle = paintedMeasureStyle(currentNode, data, box)
-  const shape = box.shape
-
-  if (nodeId === 'topic') {
-    const freshWidth = estimateTopicNodeWidth(newText, nodeStyle)
-    const freshHeight = estimateTopicNodeHeight(newText, nodeStyle)
-    data.nodes[nodeIndex] = {
-      ...currentNode,
-      data: {
-        ...currentNode.data,
-        estimatedWidth: freshWidth,
-        estimatedHeight: freshHeight,
-      },
-    }
-    ctx.scheduleMindMapRecalc()
-    return
-  }
-
-  const numberMap = mindMapBranchNumberMapFromData(data)
-  const prefix = numberMap.get(nodeId) ?? ''
-  const { width: freshWidth, height: freshHeight } = branchWrapBox(
-    currentNode,
-    newText,
-    prefix,
-    nodeStyle,
-    shape
-  )
-  data.nodes[nodeIndex] = {
-    ...currentNode,
-    data: {
-      ...currentNode.data,
-      estimatedWidth: freshWidth,
-      estimatedHeight: freshHeight,
-    },
-  }
-  // Estimate now, so restack does not wait on the editor box. X keeps this
-  // wrap box when a later DOM width was measured under a different rule.
-  ctx.mindMapNodeHeights.value[nodeId] = freshHeight
-  ctx.mindMapNodeWidths.value[nodeId] = freshWidth
+  const { width, height } = createMindMapBoxMeasurer(data)(currentNode)
+  data.nodes[nodeIndex] = withWrapBox(currentNode, width, height)
+  ctx.mindMapNodeHeights.value[nodeId] = height
+  ctx.mindMapNodeWidths.value[nodeId] = width
   ctx.scheduleMindMapRecalc()
 }
 
@@ -158,55 +106,37 @@ export function nodesWithMindMapWrapBoxes(
   data: DiagramData,
   options?: { reuseStored?: boolean }
 ): DiagramNode[] {
+  const measure = createMindMapBoxMeasurer(data)
+  return nodes.map((node) => {
+    if (options?.reuseStored && hasStoredWrapBox(node)) return node
+    const size = measure(node, true)
+    return size ? withWrapBox(node, size.width, size.height) : node
+  })
+}
+
+/** Build the depth and numbering indexes once per layout or preset change. */
+export function createMindMapBoxMeasurer(data: DiagramData) {
   const numberMap = mindMapBranchNumberMapFromData(data)
   const paintOf = createMindMapBranchPaintIndex(
     data.connections,
     data._mindmap_diagram_style as string | undefined
   )
-  return nodes.map((node) => {
-    if (options?.reuseStored && hasStoredWrapBox(node)) return node
+  function measure(node: DiagramNode): { width: number; height: number }
+  function measure(node: DiagramNode, allowStored: true): { width: number; height: number } | null
+  function measure(node: DiagramNode, allowStored = false) {
     const box = paintOf(node)
     const nodeStyle = paintedMeasureStyle(node, data, box)
-    const shape = box.shape
-    if (node.id === 'topic' || node.type === 'topic') {
-      return withWrapBox(
-        node,
-        estimateTopicNodeWidth(node.text ?? '', nodeStyle, shape),
-        estimateTopicNodeHeight(node.text ?? '', nodeStyle)
-      )
-    }
-    const text = node.text ?? ''
     const prefix = numberMap.get(node.id) ?? ''
-    if (keepStoredWrapBox(node, text, prefix, nodeStyle)) return node
-    const { width, height } = branchWrapBox(node, text, prefix, nodeStyle, shape)
-    return withWrapBox(node, width, height)
-  })
-}
-
-/** Branch layout box: label wrap plus the bilingual gloss painted under it. */
-function branchWrapBox(
-  node: DiagramNode,
-  text: string,
-  prefix: string,
-  nodeStyle: NodeStyle,
-  shape: MindMapBranchPaintBox['shape']
-): { width: number; height: number } {
-  const primary = {
-    width: estimateNumberedBranchWidth(text, prefix, node.id, nodeStyle, shape),
-    height:
-      shape === 'underline'
-        ? measureNumberedBranchUnderlineHeight(text, prefix, node.id, nodeStyle)
-        : measureNumberedBranchHeight(text, prefix, node.id, nodeStyle),
+    if (
+      allowStored &&
+      node.id !== 'topic' &&
+      node.type !== 'topic' &&
+      keepStoredWrapBox(node, learningSheetLayoutText(node), prefix, nodeStyle)
+    )
+      return null
+    return measureMindMapNodeBox(node, prefix, nodeStyle, box.shape)
   }
-  return withMindMapBranchSecondaryBox(primary, text, prefix, node.textSecondary, {
-    nodeId: node.id,
-    shape,
-    font: {
-      fontSize: estimatorFontSize(nodeStyle),
-      fontWeight: nodeStyle.fontWeight != null ? String(nodeStyle.fontWeight) : undefined,
-      fontFamily: nodeStyle.fontFamily,
-    },
-  })
+  return measure
 }
 
 function withWrapBox(node: DiagramNode, width: number, height: number): DiagramNode {

@@ -23,7 +23,7 @@ from __future__ import annotations
 import logging
 from typing import Any, Dict
 
-from redis.exceptions import RedisError, ResponseError
+from redis.exceptions import NoScriptError, RedisError, ResponseError
 
 from services.redis.redis_async_client import get_async_redis
 
@@ -41,8 +41,13 @@ _SCRIPTS: Dict[str, str] = {
     # KEYS[1] = participants hash key
     # ARGV[1] = str(user_id)   ARGV[2] = str(max_cap)
     # ARGV[3] = str(ttl_sec)   ARGV[4] = str(now_unix)
-    # Returns: 1 = already in (re-joined), 0 = newly added, -1 = room full
+    # Workshop only: KEYS[2..4] = active, closing, binding; ARGV[5] = diagram id.
+    # Returns: 1 = already in (re-joined), 0 = newly added, -1 = room full, -2 = retired
     JOIN_CAP_SCRIPT_NAME: """
+if #KEYS > 1 and (redis.call('EXISTS', KEYS[2]) == 0 or redis.call('EXISTS', KEYS[3]) == 1
+    or redis.call('GET', KEYS[4]) ~= ARGV[5]) then
+  return -2
+end
 local key    = KEYS[1]
 local member = ARGV[1]
 local cap    = tonumber(ARGV[2])
@@ -166,13 +171,13 @@ async def evalsha_with_reload(
     try:
         return await redis.evalsha(sha, numkeys, *args)
     except ResponseError as exc:
-        if "NOSCRIPT" not in str(exc):
+        if not isinstance(exc, NoScriptError) and "NOSCRIPT" not in str(exc):
             raise
         logger.warning("[CollabScripts] NOSCRIPT for %s — reloading", name)
         try:
             sha = await redis.script_load(script_body)
             _SHA[name] = sha
-            return await redis.evalsha(sha, numkeys, *args)
         except (RedisError, OSError) as reload_exc:
             logger.error("[CollabScripts] Reload failed for %s, using EVAL: %s", name, reload_exc)
             return await _eval_fallback()
+        return await redis.evalsha(sha, numkeys, *args)
