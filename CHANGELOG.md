@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.245] - 2026-12-15
+
+> **Students can submit Learning Space homework on the mobile canvas, and Chinese UI chrome stays Chinese after 界面语言 is set to 中文.**
+
+### Added
+
+- **学习空间手机提交** — Opening homework from `/m/learning-space` lands on `/m/canvas` with the same assignment session as desktop. A compact strip under the icon toolbar has back, title, 要求, and a small 提交作业 / 重新提交 control. Confirm flushes the diagram, then submits, then returns to `/m/learning-space`. Closed and locked submissions stay disabled with the existing labels.
+
+### Fixed
+
+- **中文界面文案** — Account and other `I18nText` chrome no longer stay on English when the interface language is already 中文. Switching language reloads that locale catalog, and label lookup follows the loaded messages instead of a brittle own-property check.
+
+### Tests
+
+- [`frontend/tests/homeworkCanvasRoute.spec.ts`](frontend/tests/homeworkCanvasRoute.spec.ts), [`frontend/tests/mobileHomeworkSubmitChrome.spec.ts`](frontend/tests/mobileHomeworkSubmitChrome.spec.ts), and [`frontend/tests/translateForUiLocale.spec.ts`](frontend/tests/translateForUiLocale.spec.ts) cover route sync, mobile submit chrome, and Chinese account labels. [`frontend/e2e/learning-space-mobile-submit.spec.ts`](frontend/e2e/learning-space-mobile-submit.spec.ts) is the mobile viewport path when a student session is available.
+
 ## [5.180.244] - 2026-12-12
 
 > **A teacher can put submitted diagrams on the classroom screen from the assignment wall.**
