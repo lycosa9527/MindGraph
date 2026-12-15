@@ -189,6 +189,10 @@ export function useMobileCanvasRouteLoader(options: UseMobileCanvasRouteLoaderOp
         llmResultsStore.restoreFromSaved(llmResults, diagram.diagram_type, specForLoad)
       }
       applyOpenedDiagramTitle(diagram.title)
+      if (homeworkCanvas.isActive) {
+        homeworkCanvas.markDraftHydrated()
+        void homeworkCanvas.bindDraftDiagram(diagramId, { force: true })
+      }
       eventBus.emit('diagram:loaded_from_library', {
         diagramId,
         diagramType: diagram.diagram_type,
@@ -234,6 +238,16 @@ export function useMobileCanvasRouteLoader(options: UseMobileCanvasRouteLoaderOp
     replayKittyPendingCanvasAction()
     await featureFlagsStore.fetchFlags()
     await savedDiagramsStore.fetchDiagrams()
+
+    // Homework activate is async from the shared route watcher; finish it before
+    // loading the draft so markDraftHydrated / bindDraft see an active session.
+    const homeworkId = homeworkCanvas.parseRouteAssignmentId(route.query.assignmentId)
+    if (homeworkId != null) {
+      homeworkCanvas.setReturnPath(route.path)
+      if (homeworkCanvas.assignmentId !== homeworkId) {
+        await homeworkCanvas.activate(homeworkId)
+      }
+    }
 
     const diagramIdRaw = route.query.diagramId ?? route.query.diagram_id
     const diagramId = typeof diagramIdRaw === 'string' ? diagramIdRaw : undefined

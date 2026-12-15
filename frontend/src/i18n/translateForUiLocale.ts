@@ -7,7 +7,10 @@ type GlobalTForLocale = (
   options: { locale: LocaleCode }
 ) => string
 
+type GlobalTeForLocale = (key: string, locale: LocaleCode) => boolean
+
 const globalTForLocale = i18n.global.t as GlobalTForLocale
+const globalTeForLocale = i18n.global.te as GlobalTeForLocale
 
 /**
  * vue-i18n JIT compile throws SyntaxError on a literal `@` (linked-message
@@ -21,6 +24,19 @@ function translateOrKey(key: string, locale: LocaleCode, params: Record<string, 
     if (err instanceof SyntaxError) return key
     throw err
   }
+}
+
+function localeHasKey(key: string, locale: LocaleCode): boolean {
+  try {
+    if (globalTeForLocale(key, locale)) return true
+  } catch {
+    // te() can throw on some broken catalogs; fall through to bag probe.
+  }
+  const bundle = i18n.global.getLocaleMessage(locale) as Record<string, unknown> | undefined
+  if (!bundle) return false
+  // Prefer `in` over hasOwnProperty: vue-i18n may wrap catalogs so own-property
+  // checks miss keys that still resolve through te()/t().
+  return key in bundle
 }
 
 /**
@@ -40,8 +56,7 @@ export function translateForUiLocale(
   if (!isLocaleLoaded(locale)) {
     return translateOrKey(key, 'en', safeParams)
   }
-  const bundle = i18n.global.getLocaleMessage(locale) as Record<string, unknown>
-  if (bundle && Object.prototype.hasOwnProperty.call(bundle, key)) {
+  if (localeHasKey(key, locale)) {
     return translateOrKey(key, locale, safeParams)
   }
   return translateOrKey(key, 'en', safeParams)
@@ -53,8 +68,7 @@ export function uiMessageExists(key: string, locale: LocaleCode): boolean {
   const locales: LocaleCode[] = locale === 'en' ? ['en'] : [locale, 'en']
   for (const code of locales) {
     if (!isLocaleLoaded(code)) continue
-    const bundle = i18n.global.getLocaleMessage(code) as Record<string, unknown>
-    if (bundle && Object.prototype.hasOwnProperty.call(bundle, key)) return true
+    if (localeHasKey(key, code)) return true
   }
   return false
 }

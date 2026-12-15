@@ -6,6 +6,7 @@ import { computed, ref, type InjectionKey } from 'vue'
 import { defineStore } from 'pinia'
 
 import { assignmentAllowsResubmit } from '@/composables/learningSpace/lsHelpers'
+import { parseHomeworkAssignmentId } from '@/composables/learningSpace/homeworkCanvasRoutePlan'
 import { useAuthStore } from '@/stores/auth'
 import {
   type LearningAiPermissions,
@@ -134,10 +135,7 @@ export const useLearningAssignmentCanvasStore = defineStore('learningAssignmentC
   }
 
   function parseRouteAssignmentId(raw: unknown): number | null {
-    const value = Array.isArray(raw) ? raw[0] : raw
-    if (typeof value !== 'string' && typeof value !== 'number') return null
-    const n = Number(value)
-    return Number.isFinite(n) && n > 0 ? Math.trunc(n) : null
+    return parseHomeworkAssignmentId(raw)
   }
 
   return {

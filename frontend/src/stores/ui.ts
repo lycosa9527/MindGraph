@@ -8,7 +8,12 @@ import { defineStore } from 'pinia'
 
 import { eventBus } from '@/composables/core/useEventBus'
 import { E_BLACKBOARD_OPTIMIZE_KEY } from '@/config/canvasInputMode'
-import { htmlLangForLocale, loadLocaleMessages, setI18nLocale } from '@/i18n'
+import {
+  htmlLangForLocale,
+  invalidateLocaleMessages,
+  loadLocaleMessages,
+  setI18nLocale,
+} from '@/i18n'
 import { authPageSecondaryLocale } from '@/i18n/authPageBilingual'
 import type { LocaleCode, PromptOutputLanguageCode } from '@/i18n/locales'
 import {
@@ -420,6 +425,9 @@ export const useUIStore = defineStore('ui', () => {
       keepPresenterDistinct()
     }
     const seq = languageSwitchSeq
+    // Drop a stale in-memory catalog before reload. Lazy zh chunks can look
+    // "loaded" after HMR while I18nText still resolves account chrome to English.
+    invalidateLocaleMessages(newLanguage)
     void loadLocaleMessages(newLanguage)
       .then(() => {
         if (seq !== languageSwitchSeq) {

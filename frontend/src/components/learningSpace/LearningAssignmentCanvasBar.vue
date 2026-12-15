@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /**
  * Lightweight homework chrome on the MindGraph canvas.
+ * Desktop keeps a full strip; mobile uses a compact single row.
  */
 import { computed, inject, ref } from 'vue'
 import { useRouter } from 'vue-router'
@@ -19,6 +20,13 @@ import {
 } from '@/stores/learningAssignmentCanvas'
 import '@/styles/learning-space.css'
 import { submitStudentAssignment } from '@/utils/learningSpaceApi'
+
+const props = withDefaults(
+  defineProps<{
+    compact?: boolean
+  }>(),
+  { compact: false }
+)
 
 const { t } = useLanguage()
 const notify = useNotifications()
@@ -92,32 +100,54 @@ function onBack(): void {
   <div
     v-if="lsCanvas.isActive"
     class="ls-canvas-strip"
+    :class="{ 'ls-canvas-strip--compact': props.compact }"
   >
     <button
       type="button"
       class="ls-canvas-strip__back"
+      :aria-label="t('learningSpace.backToLearningSpace')"
       @click="onBack"
     >
-      <ArrowLeft :size="14" />
-      <I18nText k="learningSpace.backToLearningSpace" />
+      <ArrowLeft :size="props.compact ? 18 : 14" />
+      <span
+        v-if="!props.compact"
+        class="ls-canvas-strip__back-text"
+      >
+        <I18nText k="learningSpace.backToLearningSpace" />
+      </span>
     </button>
     <div class="ls-canvas-strip__title">{{ title }}</div>
     <div class="ls-canvas-strip__actions">
       <button
         type="button"
-        class="ls-btn ls-btn--ghost ls-btn--sm"
+        class="ls-btn ls-btn--ghost ls-btn--sm ls-canvas-strip__req"
+        :aria-label="t('learningSpace.viewRequirements')"
         @click="showRequirements = true"
       >
-        <FileText :size="14" />
-        <I18nText k="learningSpace.viewRequirements" />
+        <FileText
+          v-if="!props.compact"
+          :size="14"
+        />
+        <span v-if="!props.compact">
+          <I18nText k="learningSpace.viewRequirements" />
+        </span>
+        <span
+          v-else
+          class="ls-canvas-strip__req-short"
+        >
+          <I18nText k="learningSpace.requirementsShort" />
+        </span>
       </button>
       <button
         type="button"
-        class="ls-btn ls-btn--primary ls-btn--sm"
+        class="ls-btn ls-btn--primary ls-btn--sm ls-canvas-strip__submit"
         :disabled="submitDisabled"
         @click="onSubmit"
       >
-        <Send :size="14" />
+        <Send
+          v-if="!props.compact"
+          :size="14"
+        />
         {{ submitLabel }}
       </button>
     </div>
@@ -179,18 +209,62 @@ function onBack(): void {
   gap: 0.3rem;
 }
 
-@media (max-width: 640px) {
-  .ls-canvas-strip {
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
+.ls-canvas-strip--compact {
+  height: 44px;
+  gap: 0.35rem;
+  padding: 0 0.5rem 0 0.25rem;
+  border-top: none;
+  border-bottom: 1px solid #eef0f4;
+  background: #fff;
+}
 
-  .ls-canvas-strip__title {
-    flex-basis: 100%;
-  }
+.ls-canvas-strip--compact .ls-canvas-strip__back {
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+  border-radius: 8px;
+  color: #4b5563;
+  padding: 0;
+}
 
-  .ls-canvas-strip__actions {
-    margin-left: auto;
-  }
+.ls-canvas-strip--compact .ls-canvas-strip__title {
+  font-size: 0.8125rem;
+  color: #1f2937;
+}
+
+.ls-canvas-strip--compact .ls-canvas-strip__actions {
+  gap: 0.25rem;
+}
+
+.ls-canvas-strip--compact .ls-canvas-strip__req {
+  height: 28px;
+  min-height: 28px;
+  padding: 0 0.5rem;
+  border: none;
+  background: transparent;
+  color: #5b5ce2;
+  font-size: 0.75rem;
+  font-weight: 650;
+  box-shadow: none;
+}
+
+.ls-canvas-strip--compact .ls-canvas-strip__req-short {
+  line-height: 1;
+}
+
+.ls-canvas-strip--compact .ls-canvas-strip__submit {
+  height: 28px;
+  min-height: 28px;
+  padding: 0 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  box-shadow: none;
+}
+
+.ls-canvas-strip--compact .ls-canvas-strip__submit:disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+  opacity: 1;
 }
 </style>

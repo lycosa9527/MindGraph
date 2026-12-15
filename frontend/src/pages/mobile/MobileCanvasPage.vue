@@ -22,6 +22,7 @@ import DiagramShareReadonlyBar from '@/components/canvas/DiagramShareReadonlyBar
 import MindMapAiToolIcon from '@/components/canvas/MindMapAiToolIcon.vue'
 import MindMapWaterfallPanel from '@/components/canvas/MindMapWaterfallPanel.vue'
 import DiagramCanvasHost from '@/components/diagram/DiagramCanvasHost.vue'
+import LearningAssignmentCanvasBar from '@/components/learningSpace/LearningAssignmentCanvasBar.vue'
 import MobileCanvasExportButton from '@/components/mobile/MobileCanvasExportButton.vue'
 import MobileLearningSheetButton from '@/components/mobile/MobileLearningSheetButton.vue'
 import { DiagramBrainstormPanel, RootConceptModal } from '@/components/panels'
@@ -52,6 +53,7 @@ import {
 import { DiagramSessionKey } from '@/composables/diagram/useDiagramSession'
 import { useDiagramAutoSave } from '@/composables/editor/useDiagramAutoSave'
 import { useKittyVoiceSelectionBus } from '@/composables/kitty/useKittyVoiceSelectionBus'
+import { useHomeworkCanvasRoute } from '@/composables/learningSpace/useHomeworkCanvasRoute'
 import { useLearningAiGate } from '@/composables/learningSpace/useLearningAiGate'
 import { useMindMapV2Chrome } from '@/composables/mindMap/useMindMapV2Chrome'
 import { publishMobileCanvasHeaderSaveStatus } from '@/composables/mobile/mobileCanvasHeaderSaveStatus'
@@ -72,7 +74,10 @@ import {
 } from '@/stores'
 import { useConceptMapFocusReviewStore } from '@/stores/conceptMapFocusReview'
 import { useConceptMapRootConceptReviewStore } from '@/stores/conceptMapRootConceptReview'
-import { useLearningAssignmentCanvasStore } from '@/stores/learningAssignmentCanvas'
+import {
+  homeworkCanvasFlushKey,
+  useLearningAssignmentCanvasStore,
+} from '@/stores/learningAssignmentCanvas'
 import { useMindMapSubgraphPreviewStore } from '@/stores/mindMapSubgraphPreview'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
 import { useTrainingStore } from '@/stores/training'
@@ -105,7 +110,36 @@ const { startSession: startDiagramBrainstormSession } = getDiagramBrainstorm({
 
 const { handleAIGenerate, handleConceptGeneration, isAIGenerating } = useCanvasToolbarApps()
 useTrainingCanvasGenerate(handleAIGenerate)
-const diagramAutoSave = useDiagramAutoSave()
+const lsCanvas = useLearningAssignmentCanvasStore()
+useHomeworkCanvasRoute()
+const diagramAutoSave = useDiagramAutoSave({
+  getTargetDiagramId: () => {
+    const fromQuery = route.query.diagramId ?? route.query.diagram_id
+    const queryId = typeof fromQuery === 'string' && fromQuery ? fromQuery : null
+    const homeworkId = lsCanvas.assignment?.submission?.diagram_id ?? null
+    const activeId = savedDiagramsStore.activeDiagramId
+    if (lsCanvas.isActive) {
+      if (!lsCanvas.draftHydrated) return null
+      if (lsCanvas.isSubmitted) return null
+      if (activeId) return activeId
+      if (homeworkId) return homeworkId
+      return queryId
+    }
+    return activeId || queryId
+  },
+  onSaved: ({ diagramId }) => {
+    if (!diagramId || !lsCanvas.isActive) return
+    void lsCanvas.bindDraftDiagram(diagramId).catch((err: unknown) => {
+      console.error('[LearningSpace] Failed to bind homework draft', err)
+    })
+  },
+})
+provide(homeworkCanvasFlushKey, async () => {
+  const result = await diagramAutoSave.flushOnLeave()
+  if (result.reason === 'error') {
+    throw new Error('homework diagram save failed')
+  }
+})
 const previewStore = useMindMapSubgraphPreviewStore()
 const inlineRecCoordinator = useInlineRecommendationsCoordinator()
 useNodeActions()
@@ -119,7 +153,6 @@ const useMindMapV2 = useMindMapV2Chrome()
 const fitViewOnInit = computed(() => !isConceptMap.value && !useMindMapV2.value)
 
 const { showCanvasAiFeatures } = useLearningAiGate()
-const lsCanvas = useLearningAssignmentCanvasStore()
 watchHomeworkLearningSheet()
 
 const {
@@ -406,6 +439,14 @@ onUnmounted(() => {
           </button>
         </template>
       </div>
+    </div>
+
+    <div
+      v-if="lsCanvas.isActive"
+      data-testid="mobile-homework-submit-bar"
+      class="mobile-homework-submit-bar shrink-0"
+    >
+      <LearningAssignmentCanvasBar compact />
     </div>
 
     <!-- Diagram canvas with touch support (only this area is pannable/zoomable) -->

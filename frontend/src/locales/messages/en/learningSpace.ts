@@ -175,6 +175,7 @@ export default {
   'learningSpace.eval.infoExtract': 'Information extraction',
   'learningSpace.eval.classify': 'Classify & organize',
   'learningSpace.viewRequirements': 'Requirements',
+  'learningSpace.requirementsShort': 'Info',
   'learningSpace.goReview': 'Review',
   'learningSpace.reviewed': 'Reviewed',
   'learningSpace.reviewByDimension': 'Score by dimension',

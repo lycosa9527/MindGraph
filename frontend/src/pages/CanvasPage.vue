@@ -143,6 +143,7 @@ import { useKittyDesktopLlmModelPublish } from '@/composables/kitty/useKittyDesk
 import { useKittyDesktopSelectionPublish } from '@/composables/kitty/useKittyDesktopSelectionPublish'
 import { useKittyDesktopVoicePhase } from '@/composables/kitty/useKittyDesktopVoicePhase'
 import { useKittyVoiceSelectionBus } from '@/composables/kitty/useKittyVoiceSelectionBus'
+import { useHomeworkCanvasRoute } from '@/composables/learningSpace/useHomeworkCanvasRoute'
 import { useLearningAiGate } from '@/composables/learningSpace/useLearningAiGate'
 import { requestClassroomStop } from '@/composables/mindMap/classroomCommands'
 import { createSlideRemoteDesktopPlay } from '@/composables/mindMap/createSlideRemoteDesktopPlay'
@@ -233,6 +234,7 @@ const canvasInputMode = computed(() =>
 const authStore = useAuthStore()
 const savedDiagramsStore = useSavedDiagramsStore()
 const learningAssignmentCanvas = useLearningAssignmentCanvasStore()
+useHomeworkCanvasRoute()
 const llmResultsStore = useLLMResultsStore()
 const panelsStore = usePanelsStore()
 const { promptLanguage, t, currentLanguage } = useLanguage()
@@ -1307,29 +1309,8 @@ watch(
   }
 )
 
-watch(
-  () => route.query.assignmentId,
-  (raw) => {
-    const id = learningAssignmentCanvas.parseRouteAssignmentId(raw)
-    if (id != null) {
-      void learningAssignmentCanvas.activate(id)
-    } else if (learningAssignmentCanvas.isActive) {
-      learningAssignmentCanvas.clear()
-    }
-  }
-)
-
 onMounted(async () => {
   await ensureFontsForLanguageCode(uiStore.promptLanguage)
-
-  const routeAssignmentId = learningAssignmentCanvas.parseRouteAssignmentId(
-    route.query.assignmentId
-  )
-  if (routeAssignmentId != null) {
-    await learningAssignmentCanvas.activate(routeAssignmentId)
-  } else {
-    learningAssignmentCanvas.clear()
-  }
 
   // Initialize inline recommendations coordinator (topic updates, pane click, etc.)
   inlineRecCoordinator.setup()

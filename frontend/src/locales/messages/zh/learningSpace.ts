@@ -178,6 +178,7 @@ export default {
   'learningSpace.eval.infoExtract': '信息提取',
   'learningSpace.eval.classify': '分类整理',
   'learningSpace.viewRequirements': '作业要求',
+  'learningSpace.requirementsShort': '要求',
   'learningSpace.goReview': '去评阅',
   'learningSpace.reviewed': '已评阅',
   'learningSpace.reviewByDimension': '按维度评分',

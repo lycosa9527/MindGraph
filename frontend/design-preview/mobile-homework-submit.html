@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>学习空间 · 手机提交条设计预览</title>
+  <style>
+    :root {
+      --indigo: #5b5ce2;
+      --indigo-hover: #4b4bd4;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --canvas: #f3f4f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #e8eaf0;
+      color: var(--ink);
+    }
+    .page {
+      display: grid;
+      grid-template-columns: 390px 280px;
+      gap: 28px;
+      justify-content: center;
+      align-items: start;
+      padding: 28px 20px 48px;
+    }
+    .note {
+      grid-column: 1 / -1;
+      max-width: 698px;
+      margin: 0 auto;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #374151;
+    }
+    .phone {
+      width: 390px;
+      height: 844px;
+      background: #fff;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgb(15 23 42 / 0.18);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .header {
+      height: 48px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+    .header-left, .header-right { display: flex; align-items: center; gap: 4px; }
+    .header-right { justify-content: flex-end; }
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #6b7280;
+      display: grid;
+      place-items: center;
+    }
+    .header h1 { margin: 0; font-size: 16px; font-weight: 650; }
+    .save-status { font-size: 11px; color: #9ca3af; font-weight: 600; }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 6px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+    .tool {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      border-radius: 10px;
+      padding: 6px 2px;
+      color: #374151;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+    }
+    .tool.primary { background: #4f46e5; color: #fff; }
+    .tool svg { width: 18px; height: 18px; }
+    .homework {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 8px 0 4px;
+      background: #fff;
+      border-bottom: 1px solid #eef0f4;
+    }
+    .back {
+      width: 32px;
+      height: 32px;
+      flex: none;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #4b5563;
+      display: grid;
+      place-items: center;
+    }
+    .title {
+      min-width: 0;
+      flex: 1;
+      font-size: 13px;
+      font-weight: 650;
+      color: #1f2937;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .link {
+      flex: none;
+      height: 28px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #5b5ce2;
+      font-size: 12px;
+      font-weight: 650;
+    }
+    .submit-pill {
+      flex: none;
+      height: 28px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 999px;
+      background: #5b5ce2;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 650;
+    }
+    .submit-pill:disabled {
+      background: #f3f4f6;
+      color: #9ca3af;
+    }
+    .btn {
+      min-height: 40px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 650;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn.ghost {
+      background: #fff;
+      color: #374151;
+      border: 1px solid #e5e7eb;
+    }
+    .btn.primary {
+      background: #5b5ce2;
+      color: #fff;
+      border: 0;
+    }
+    .canvas {
+      flex: 1;
+      min-height: 0;
+      background:
+        radial-gradient(circle at 1px 1px, #e5e7eb 1px, transparent 0) 0 0 / 22px 22px,
+        var(--canvas);
+      position: relative;
+    }
+    .map {
+      position: absolute;
+      inset: 72px 24px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+    .node {
+      background: #fff;
+      border: 1.5px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 650;
+      box-shadow: 0 1px 2px rgb(15 23 42 / 0.06);
+    }
+    .node.root { background: #eef2ff; border-color: #818cf8; }
+    .row { display: flex; gap: 16px; }
+    .zoom {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .zoom button {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      background: #fff;
+      color: #374151;
+    }
+    .bottom {
+      height: 56px;
+      border-top: 1px solid var(--line);
+      background: rgb(255 255 255 / 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+    }
+    .chip {
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #fff;
+      padding: 0 12px;
+      font-size: 12px;
+      color: #374151;
+    }
+    .sheet {
+      position: absolute;
+      inset: 0;
+      background: rgb(15 23 42 / 0.4);
+      display: flex;
+      align-items: flex-end;
+    }
+    .sheet[hidden] { display: none; }
+    .sheet-card {
+      width: 100%;
+      background: #fff;
+      border-radius: 22px 22px 0 0;
+      padding: 10px 18px 24px;
+      box-shadow: 0 -12px 40px rgb(15 23 42 / 0.12);
+    }
+    .handle {
+      width: 36px;
+      height: 4px;
+      border-radius: 99px;
+      background: #e5e7eb;
+      margin: 4px auto 14px;
+    }
+    .sheet-card h2 { margin: 0 0 8px; font-size: 18px; letter-spacing: -0.02em; }
+    .sheet-card p { margin: 0 0 18px; color: #4b5563; font-size: 14px; line-height: 1.6; }
+    .sheet-actions { display: flex; gap: 8px; }
+    .sheet-actions .btn { flex: 1; }
+    .panel h2 { margin: 0 0 8px; font-size: 16px; }
+    .panel p { margin: 0 0 14px; color: #4b5563; font-size: 13px; line-height: 1.5; }
+    .state {
+      width: 100%;
+      text-align: left;
+      border: 1px solid #e5e7eb;
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .state strong { display: block; font-size: 14px; }
+    .state span { display: block; margin-top: 2px; color: #6b7280; font-size: 12px; }
+    .state.active { border-color: var(--indigo); box-shadow: 0 0 0 2px rgb(91 92 226 / 0.15); }
+    @media (max-width: 760px) {
+      .page { grid-template-columns: 1fr; }
+      .phone { width: min(390px, 100%); height: min(844px, 100vh); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <p class="note">这是设计预览，不接真实作业。作业操作是工具栏下的一行：返回、标题、要求、小号提交。画布尽量留给图。</p>
+    <div class="phone" id="phone">
+      <header class="header">
+        <div class="header-left">
+          <button class="icon-btn" aria-label="返回" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="icon-btn" aria-label="首页" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+          </button>
+        </div>
+        <h1>MindGraph</h1>
+        <div class="header-right"><span class="save-status">已保存</span></div>
+      </header>
+      <div class="toolbar" aria-label="画布工具">
+        <button class="tool" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v4h8"/><path d="M8 14h8M8 18h5"/></svg>保存</button>
+        <button class="tool" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>添加</button>
+        <button class="tool" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V5h6v2M8 7l1 13h6l1-13"/></svg>删除</button>
+        <button class="tool primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.6 4.8L18 9.2l-4.4 1.4L12 16l-1.6-5.4L6 9.2l4.4-1.4z"/></svg>AI生成</button>
+        <button class="tool" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v4M12 17v4M4.9 6.5l2.8 2.8M16.3 14.7l2.8 2.8M3 12h4M17 12h4"/></svg>头脑风暴</button>
+      </div>
+      <section class="homework" aria-label="作业操作">
+        <button class="back" type="button" aria-label="返回学习空间">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="title" id="assignment-title">光合作用的过程</div>
+        <button class="link" type="button">要求</button>
+        <button class="submit-pill" id="submit" type="button">提交作业</button>
+      </section>
+      <div class="canvas">
+        <div class="map">
+          <div class="node root">光合作用</div>
+          <div class="row">
+            <div class="node">光反应</div>
+            <div class="node">暗反应</div>
+          </div>
+        </div>
+        <div class="zoom">
+          <button type="button" aria-label="适配画面">⛶</button>
+          <button type="button" aria-label="撤销">↶</button>
+        </div>
+      </div>
+      <footer class="bottom">
+        <button class="chip" type="button">模型</button>
+        <span>
+          <button class="chip" type="button">学习单</button>
+          <button class="chip" type="button">导出</button>
+        </span>
+      </footer>
+      <div class="sheet" id="sheet" hidden>
+        <div class="sheet-card">
+          <div class="handle"></div>
+          <h2 id="sheet-title">提交作业</h2>
+          <p id="sheet-body">提交后教师将批改打分。确定提交吗？</p>
+          <div class="sheet-actions">
+            <button class="btn ghost" id="cancel" type="button">取消</button>
+            <button class="btn primary" id="confirm" type="button">提交作业</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="panel">
+      <h2>学生状态</h2>
+      <p>切换后只改作业条上的按钮。顶栏工具保持不动。</p>
+      <button class="state active" type="button" data-state="open">
+        <strong>进行中</strong>
+        <span>主按钮「提交作业」，可以点</span>
+      </button>
+      <button class="state" type="button" data-state="resubmit">
+        <strong>允许重新提交</strong>
+        <span>主按钮「重新提交」</span>
+      </button>
+      <button class="state" type="button" data-state="submitted">
+        <strong>已提交</strong>
+        <span>按钮为「已提交」，不可点</span>
+      </button>
+      <button class="state" type="button" data-state="closed">
+        <strong>已截止</strong>
+        <span>按钮为「作业已截止」，不可点</span>
+      </button>
+    </aside>
+  </div>
+  <script>
+    const states = {
+      open: { label: '提交作业', disabled: false, confirm: '提交后老师将进行批改与打分，确认提交？' },
+      resubmit: { label: '重新提交', disabled: false, confirm: '将用当前画布内容覆盖已提交版本，老师评价会清空，是否继续？' },
+      submitted: { label: '已提交', disabled: true, confirm: '' },
+      closed: { label: '作业已截止', disabled: true, confirm: '' },
+    }
+    const submit = document.getElementById('submit')
+    const sheet = document.getElementById('sheet')
+    let current = 'open'
+    function apply(name) {
+      current = name
+      const state = states[name]
+      submit.textContent = state.label
+      submit.disabled = state.disabled
+      document.querySelectorAll('.state').forEach((button) => {
+        button.classList.toggle('active', button.dataset.state === name)
+      })
+    }
+    document.querySelectorAll('.state').forEach((button) => {
+      button.addEventListener('click', () => apply(button.dataset.state))
+    })
+    submit.addEventListener('click', () => {
+      if (submit.disabled) return
+      document.getElementById('sheet-title').textContent = states[current].label
+      document.getElementById('sheet-body').textContent = states[current].confirm
+      document.getElementById('confirm').textContent = states[current].label
+      sheet.hidden = false
+    })
+    document.getElementById('cancel').addEventListener('click', () => { sheet.hidden = true })
+    document.getElementById('confirm').addEventListener('click', () => { sheet.hidden = true })
+    apply('open')
+  </script>
+</body>
+</html>

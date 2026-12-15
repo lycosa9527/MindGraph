@@ -7,6 +7,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 
 import { useResizeObserver } from '@vueuse/core'
 
+import { i18n, localeCatalogRevision } from '@/i18n'
 import { besideFitScale } from '@/i18n/besideFitScale'
 import { resolveBilingual } from '@/i18n/resolveBilingual'
 import type { BilingualCopy } from '@/i18n/resolveBilingual'
@@ -44,6 +45,9 @@ const props = withDefaults(
 )
 
 const copy = computed((): BilingualCopy => {
+  // Re-render when a lazy catalog lands or vue-i18n locale catches up with Pinia.
+  void localeCatalogRevision.value
+  void (i18n.global.locale as { value: string }).value
   const locale = useUIStore().language
   if (!uiMessageExists(props.k, locale)) {
     if (props.fallbackKey) return resolveBilingual(props.fallbackKey, props.params)
