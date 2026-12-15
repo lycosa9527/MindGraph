@@ -11,9 +11,9 @@ Protocol (server → browser):
   {"type": "stopped"}
   {"type": "error", "code": "...", "message": "..."}
 
-Fun-ASR realtime does not return speaker ids or a resume voiceprint. Requested
-diarization and ``speaker_context_id`` stay on the session log only. Each
-committed line is speaker 0 so the existing transcript UI still has one talker.
+When ``diarization_enabled`` is true, the session is handed to the Tencent
+speaker engine (``16k_zh_en_speaker_2.0``), which returns ``speaker_id``.
+Fun-ASR realtime stays the path when diarization is off; it has no speaker ids.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
@@ -39,6 +39,7 @@ from services.features.tencent_asr_v2_sentences import (
     TencentAsrTranscriptStore,
     snapshot_browser_payload,
 )
+from services.features.voice_notes_speaker_relay import run_voice_notes_speaker_relay
 from services.features.voice_notes_usage import settle_voice_notes_usage
 from services.kitty.asr.audio_format import is_silent_asr_provider_error
 from services.kitty.asr.fun_asr_realtime import FunAsrRealtimeClient
@@ -64,7 +65,7 @@ def voice_notes_error_json(code: str, message: str) -> str:
 
 
 def voice_notes_diarization_enabled(start_msg: dict[str, Any]) -> bool:
-    """Parse 区分说话人 from the bootstrap frame (logged; Fun-ASR ignores it)."""
+    """Parse 区分说话人 from the bootstrap frame."""
     raw = start_msg.get("diarization_enabled")
     if isinstance(raw, bool):
         return raw
@@ -124,7 +125,17 @@ async def run_voice_notes_asr_relay(
     rate_limiter: Optional[WebsocketMessageRateLimiter] = None,
     max_inbound_text_bytes: int = DEFAULT_MAX_WS_TEXT_BYTES,
 ) -> None:
-    """Relay authenticated browser PCM to DashScope Fun-ASR realtime."""
+    """Relay authenticated browser PCM to Fun-ASR, or the speaker engine."""
+    if diarization_enabled:
+        await run_voice_notes_speaker_relay(
+            client_ws,
+            user=user,
+            speaker_context_id=speaker_context_id,
+            rate_limiter=rate_limiter,
+            max_inbound_text_bytes=max_inbound_text_bytes,
+        )
+        return
+
     client: Optional[FunAsrRealtimeClient] = None
     stopped_emitted = False
     pcm_bytes = 0

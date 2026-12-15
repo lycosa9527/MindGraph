@@ -18,6 +18,7 @@ from services.features.mindmate_seminar.ws_registry import (
     enqueue_text,
     enqueue_transcript_resync,
     force_disconnect_local_room,
+    force_disconnect_local_user,
     frame_must_be_delivered,
     schedule_close_slow_consumer,
 )
@@ -34,6 +35,8 @@ logger = logging.getLogger(__name__)
 
 ROOM_IDLE_CLOSE_CODE = 4010
 SESSION_ENDED_CLOSE_CODE = 4011
+SEMINAR_LEFT_CLOSE_CODE = 4012
+SEMINAR_MEMBER_LEFT_TYPE = "seminar_member_left"
 
 
 def _envelope(code: str, mode: str, data_str: str, exclude_user_id: Optional[int] = None) -> Dict[str, Any]:
@@ -120,6 +123,16 @@ async def _dispatch_local(room_key: str, data_str: str, exclude_user_id: Optiona
                 close_reason="session ended by host",
             )
             return
+        if msg_type == SEMINAR_MEMBER_LEFT_TYPE:
+            raw_user = message.get("user_id")
+            if isinstance(raw_user, int) and not isinstance(raw_user, bool):
+                await force_disconnect_local_user(
+                    raw_code,
+                    raw_user,
+                    close_code=SEMINAR_LEFT_CLOSE_CODE,
+                    close_reason="left seminar",
+                )
+            return
     await _push_local(room_key, data_str, exclude_user_id)
 
 
@@ -141,6 +154,14 @@ async def broadcast_to_others(code: str, sender_id: int, message: Dict[str, Any]
         await _publish_fanout(code, _envelope(code, "others", data_str, sender_id), data_str, sender_id)
         return
     await _dispatch_local(room_key, data_str, sender_id)
+
+
+async def disconnect_seminar_member_sockets(code: str, user_id: int) -> None:
+    """Close this person's sockets in the room. Everyone else stays connected."""
+    await broadcast_to_all(
+        code,
+        {"type": SEMINAR_MEMBER_LEFT_TYPE, "user_id": int(user_id)},
+    )
 
 
 async def deliver_fanout_envelope(envelope: Dict[str, Any]) -> None:

@@ -13,8 +13,10 @@ from datetime import UTC, datetime
 from sqlalchemy import select
 
 from models.domain.mindmate_seminar import MindmateSeminarMember, MindmateSeminarSession
+from services.features.mindmate_seminar.face_chat_files import release_face_chat_for_user
 from services.features.mindmate_seminar.group_members import actor_is_seminar_leader
 from services.features.mindmate_seminar.manager_access import get_mindmate_seminar_manager
+from services.features.mindmate_seminar.ws_broadcast import disconnect_seminar_member_sockets
 from utils.db.session_open import system_rls_session
 
 logger = logging.getLogger(__name__)
@@ -74,5 +76,16 @@ async def leave_live_seminar(user_id: int, session_id: str) -> str:
         code = session.code
         await db.commit()
     await get_mindmate_seminar_manager().remove_participant(code, user_id)
+    await release_face_chat_for_user(code, user_id)
+    await disconnect_seminar_member_sockets(code, user_id)
     logger.info("[MindmateSeminar] left session=%s code=%s user=%s", session_id, code, user_id)
     return "ok"
+
+
+async def member_has_left(session_id: str, user_id: int) -> bool:
+    """True when this person already left and has not joined again."""
+    if not session_id or user_id <= 0:
+        return False
+    async with system_rls_session() as db:
+        member = await db.get(MindmateSeminarMember, (session_id, int(user_id)))
+    return member is not None and member.left_at is not None

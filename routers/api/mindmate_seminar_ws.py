@@ -18,6 +18,7 @@ from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
 from models.domain.auth import User
+from services.features.mindmate_seminar.face_chat_files import face_chat_join_state
 from services.features.mindmate_seminar.manager_access import get_mindmate_seminar_manager
 from services.features.mindmate_seminar.member_record import record_collab_member
 from services.features.mindmate_seminar.message_cursor import read_latest_collab_message_id
@@ -421,6 +422,9 @@ async def mindmate_seminar_websocket(websocket: WebSocket, code: str) -> None:
             }
             if resume_token:
                 joined_payload["resume_token"] = resume_token
+            face_chat = await face_chat_join_state(session)
+            if face_chat is not None:
+                joined_payload["face_chat"] = face_chat
             # Queue the baseline before fan-out is accepted, so a live
             # user_message cannot land ahead of an older snapshot.
             _send_client(handle, joined_payload)

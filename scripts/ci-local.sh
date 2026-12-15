@@ -424,7 +424,7 @@ run_frontend() {
     tests/mindMapRibbonChrome.spec.ts tests/useMindMapRibbonState.spec.ts \
     tests/toolbarLabelAbbreviation.spec.ts tests/toolbarLabelCollapse.spec.ts \
     tests/authBootstrapDedupe.spec.ts     tests/formatGalleryLanguageMenuLabel.spec.ts \
-    tests/voiceNotesMarkdown.spec.ts tests/voiceNotesTranscript.spec.ts \
+    tests/voiceNotesMarkdown.spec.ts tests/voiceNotesTranscript.spec.ts tests/voiceNotesAudioWav.spec.ts \
     tests/voiceNotesSaveStatus.spec.ts tests/mobileVoiceNotesFinish.spec.ts \
     tests/mobileCanvasFloatControls.spec.ts \
     tests/authRedirect.spec.ts \
@@ -442,7 +442,7 @@ run_frontend() {
     tests/trainingRemoteView.spec.ts tests/mobileRouterRedirects.spec.ts \
     tests/mindmateWelcomeLayout.spec.ts \
     tests/mindmateSeminarLibrarySave.spec.ts \
-    tests/mindmateSeminarHome.spec.ts tests/mindmateSeminarArtifacts.spec.ts tests/mindmateSeminarDocPane.spec.ts tests/mindmateSeminarGroup.spec.ts tests/mindmateSeminarHighlights.spec.ts tests/seminarQuestionSwap.spec.ts tests/seminarFilePreview.spec.ts \
+    tests/mindmateSeminarHome.spec.ts tests/mindmateSeminarArtifacts.spec.ts tests/mindmateSeminarDocPane.spec.ts tests/mindmateSeminarGroup.spec.ts tests/mindmateSeminarHighlights.spec.ts tests/seminarQuestionSwap.spec.ts tests/seminarFilePreview.spec.ts tests/seminarFaceChatDocument.spec.ts tests/seminarFaceChatLive.spec.ts tests/seminarFaceChatReview.spec.ts \
     tests/mindmateSeminarRoleSelect.spec.ts \
     tests/seminarCustomRoles.spec.ts \
     tests/mindmateContinueSession.spec.ts \

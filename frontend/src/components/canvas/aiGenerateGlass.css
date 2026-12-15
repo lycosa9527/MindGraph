@@ -16,12 +16,7 @@
       rgb(255 255 255 / 0.96) 40%,
       #ffffff 100%
     ),
-    linear-gradient(
-      90deg,
-      rgb(226 236 248) 0%,
-      rgb(234 232 246) 48%,
-      rgb(242 236 248) 100%
-    );
+    linear-gradient(90deg, rgb(226 236 248) 0%, rgb(234 232 246) 48%, rgb(242 236 248) 100%);
   --ai-ribbon-fill: linear-gradient(90deg, #3b82f6 0%, #7c5cbf 100%);
   --el-dialog-padding-primary: 0px;
   overflow: hidden;
@@ -70,6 +65,28 @@
   width: 100%;
   min-height: 118px;
   padding: 22px 10.5rem 18px 88px;
+}
+
+.ai-glass-hero--minimizable {
+  padding-right: 13rem;
+}
+
+.ai-glass-hero__minimize {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: rgb(255 255 255 / 0.92);
+  cursor: pointer;
+}
+
+.ai-glass-hero__minimize:hover {
+  background: rgb(255 255 255 / 0.18);
+  color: #fff;
 }
 
 .ai-brainstorm-panel.ai-gen-shell .ai-glass-hero,

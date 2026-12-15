@@ -40,6 +40,7 @@ _RETAINED_FRAME_TYPES = frozenset(
         "session_closing",
         "user_joined",
         "user_left",
+        "face_chat_status",
         "read_cursor",
         "read_cursors",
         "resync",
@@ -126,18 +127,21 @@ def frame_must_be_delivered(data_str: str) -> bool:
     return payload.get("type") in _RETAINED_FRAME_TYPES
 
 
-def _is_stream_chunk(item: tuple[str, str]) -> bool:
+def _text_frame_type(item: tuple[str, str]) -> str:
     if item[0] != "text":
-        return False
+        return ""
     try:
         payload = json.loads(item[1])
     except json.JSONDecodeError:
-        return False
-    return isinstance(payload, dict) and payload.get("type") == "ai_message_chunk"
+        return ""
+    if not isinstance(payload, dict):
+        return ""
+    kind = payload.get("type")
+    return kind if isinstance(kind, str) else ""
 
 
-def _drop_one_stream_chunk(handle: MindmateSeminarWsHandle) -> bool:
-    """Free one queue slot by discarding an AI stream chunk. Returns False if none exist."""
+def _drop_one_frame_type(handle: MindmateSeminarWsHandle, frame_type: str) -> bool:
+    """Free one queue slot by discarding one frame of this type."""
     kept: list[tuple[str, str]] = []
     dropped = False
     while True:
@@ -145,7 +149,7 @@ def _drop_one_stream_chunk(handle: MindmateSeminarWsHandle) -> bool:
             item = handle.send_queue.get_nowait()
         except asyncio.QueueEmpty:
             break
-        if not dropped and _is_stream_chunk(item):
+        if not dropped and _text_frame_type(item) == frame_type:
             dropped = True
             continue
         kept.append(item)
@@ -169,7 +173,13 @@ def enqueue_text(handle: MindmateSeminarWsHandle, data_str: str, *, critical: bo
     try:
         handle.send_queue.put_nowait(item)
     except asyncio.QueueFull:
-        if not critical or not _drop_one_stream_chunk(handle):
+        replaced = False
+        live = _text_frame_type(item) == "face_chat_live"
+        if live and _drop_one_frame_type(handle, "face_chat_live"):
+            replaced = True
+        elif critical and _drop_one_frame_type(handle, "ai_message_chunk"):
+            replaced = True
+        if not replaced:
             logger.warning(
                 "[MindmateSeminarWS] outbound queue full critical=%s",
                 critical,
@@ -247,6 +257,30 @@ async def _close_handle(handle: MindmateSeminarWsHandle, close_code: int, close_
 async def close_superseded_connection(previous: MindmateSeminarWsHandle) -> None:
     """Close a duplicate tab socket (canvas collab parity: 4003)."""
     await _close_handle(previous, 4003, "replaced_by_new_session")
+
+
+async def force_disconnect_local_user(
+    code: str,
+    user_id: int,
+    *,
+    close_code: int,
+    close_reason: str,
+) -> None:
+    """Close one person's socket. The room and the other people stay up."""
+    key = room_key_for_code(code)
+    bucket = ACTIVE_CONNECTIONS.get(key)
+    if not bucket:
+        return
+    handle = bucket.get(int(user_id))
+    if handle is None:
+        return
+    await _close_handle(handle, close_code, close_reason)
+    logger.debug(
+        "[MindmateSeminarWS] force disconnect user=%s code=%s close=%s",
+        user_id,
+        normalize_collab_code(code),
+        close_code,
+    )
 
 
 async def force_disconnect_local_room(code: str, *, close_code: int, close_reason: str) -> None:

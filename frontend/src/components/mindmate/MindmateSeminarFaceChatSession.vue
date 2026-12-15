@@ -1,22 +1,26 @@
 <script setup lang="ts">
 /**
- * In-seminar face-to-face recorder. Uses the mobile voice-notes sheet,
+ * In-seminar face-to-face recorder. Opens the same full modal as 录音总结,
  * writes the transcript to seminar COS while the mic is open, then
- * drafts a minutes card the room can post.
+ * drafts a minutes card the room can post. Minimize parks the transcript
+ * in the lower half of the app sidebar.
  */
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { onBeforeUnmount, ref, watch } from 'vue'
 
 import { ElDialog } from 'element-plus'
 
+import MindmateSeminarFaceChatRecorder from '@/components/mindmate/MindmateSeminarFaceChatRecorder.vue'
 import MindmateSeminarSummaryPreview from '@/components/mindmate/MindmateSeminarSummaryPreview.vue'
-import MobileVoiceNotesSheet, {
-  type VoiceNotesSheetSession,
-} from '@/components/voiceNotes/MobileVoiceNotesSheet.vue'
 import { useLanguage, useNotifications } from '@/composables'
 import { upsertSeminarServerArtifact } from '@/composables/mindmate/mindmateSeminarChrome'
+import {
+  seminarFaceChatDocked,
+  setSeminarFaceChatDocked,
+} from '@/composables/mindmate/seminarFaceChatDock'
 import { draftFaceChatSummary } from '@/composables/mindmate/seminarFaceChatSummary'
 import { confirmHideVoiceNotesWhileRecording } from '@/composables/voiceNotes/confirmVoiceNotesModalClose'
 import { useVoiceNotesStore } from '@/stores/voiceNotes'
+import { beginFaceChatAudioCapture, takeFaceChatAudioWav } from '@/utils/faceChatAudioCapture'
 import {
   type SeminarSummaryCardModel,
   seminarMinutesMessage,
@@ -24,8 +28,10 @@ import {
 } from '@/utils/mindmateSeminarCards'
 import {
   claimSeminarFaceChat,
+  publishSeminarFaceChatLive,
   releaseSeminarFaceChat,
   saveSeminarFaceChat,
+  saveSeminarFaceChatAudio,
 } from '@/utils/mindmateSeminarFolder'
 import { composeFaceChatDocument, faceChatFilename } from '@/utils/seminarFaceChatDocument'
 
@@ -53,28 +59,23 @@ const notify = useNotifications()
 const voiceNotes = useVoiceNotesStore()
 
 const step = ref<'record' | 'preview'>('record')
+const armed = ref(false)
 const generating = ref(false)
 const filename = ref('')
 const fileId = ref('')
+const freshFile = ref(false)
 const startedAt = ref('')
 const draft = ref<SeminarSummaryCardModel | null>(null)
 const closed = ref(false)
 let abort: AbortController | null = null
 let sessionTicket = 0
 let recorderToken = ''
+let releaseTask: Promise<void> | null = null
+let settleTask: Promise<void> | null = null
+const LIVE_SHARE_MS = 2000
 let beatTimer: number | null = null
-
-const persisting = computed(() => voiceNotes.ingesting)
-const busy = computed(() => generating.value || voiceNotes.ingesting || voiceNotes.stopping)
-
-const sheetSession: VoiceNotesSheetSession = {
-  busy,
-  generating,
-  persisting,
-  voiceNotes,
-  stopRecordingOnly: () => voiceNotes.stopRecording('user'),
-  generateMindmap: () => generateSummary(),
-}
+let liveShareTimer: number | null = null
+let lastSharedText = ''
 
 function speakerNames(): string[] {
   const seen = new Set<string>()
@@ -96,6 +97,33 @@ function stopBeat(): void {
   if (beatTimer === null) return
   window.clearInterval(beatTimer)
   beatTimer = null
+}
+
+function stopLiveShare(): void {
+  if (liveShareTimer === null) return
+  window.clearTimeout(liveShareTimer)
+  liveShareTimer = null
+}
+
+function scheduleLiveShare(text: string): void {
+  stopLiveShare()
+  liveShareTimer = window.setTimeout(() => {
+    liveShareTimer = null
+    void pushLiveShare(text)
+  }, LIVE_SHARE_MS)
+}
+
+async function pushLiveShare(text: string): Promise<void> {
+  const sessionId = props.sessionId
+  const token = recorderToken
+  const trimmed = text.trim()
+  if (!sessionId || !token || !trimmed || trimmed === lastSharedText) return
+  lastSharedText = trimmed
+  try {
+    await publishSeminarFaceChatLive(sessionId, { content: trimmed, token })
+  } catch {
+    lastSharedText = ''
+  }
 }
 
 function startBeat(): void {
@@ -133,7 +161,9 @@ async function sink(markdown: string): Promise<void> {
       filename: filename.value,
       fileId: fileId.value,
       token: recorderToken,
+      fresh: freshFile.value && !fileId.value,
     })
+    freshFile.value = false
     fileId.value = saved.id
     upsertSeminarServerArtifact(saved)
   } catch {
@@ -168,6 +198,9 @@ async function persistSummary(model: SeminarSummaryCardModel): Promise<boolean> 
 }
 
 async function begin(): Promise<void> {
+  armed.value = false
+  if (settleTask) await settleTask
+  if (!props.open || closed.value) return
   const mine = ++sessionTicket
   const sessionId = props.sessionId
   if (!sessionId) {
@@ -180,24 +213,6 @@ async function begin(): Promise<void> {
     emit('close')
     return
   }
-  const token = crypto.randomUUID()
-  try {
-    await claimSeminarFaceChat(sessionId, token)
-  } catch (error) {
-    const busy = error instanceof Error && error.message.includes('face_chat_busy')
-    notify.warningKey(busy ? 'mindmate.faceChat.busy' : 'mindmate.faceChat.saveFailed')
-    emit('close')
-    return
-  }
-  if (mine !== sessionTicket) {
-    try {
-      await releaseSeminarFaceChat(sessionId, token)
-    } catch {
-      /* the lock expires on its own */
-    }
-    return
-  }
-  recorderToken = token
   if (voiceNotes.enabled) {
     await voiceNotes.exit()
   }
@@ -205,9 +220,11 @@ async function begin(): Promise<void> {
     await dropHold()
     return
   }
+  setSeminarFaceChatDocked(false)
   step.value = 'record'
   draft.value = null
   fileId.value = ''
+  freshFile.value = false
   startedAt.value = new Date().toISOString()
   filename.value = faceChatFilename(new Date(), t('mindmate.faceChat.notesTitle'))
   voiceNotes.setTranscriptSink(sink)
@@ -219,12 +236,82 @@ async function begin(): Promise<void> {
     if (stillMine) emit('close')
     return
   }
-  startBeat()
-  await voiceNotes.startRecording()
-  if (mine !== sessionTicket || closed.value) {
-    if (voiceNotes.enabled) await voiceNotes.exit()
-    await dropHold()
+  armed.value = true
+}
+
+async function beginRecording(): Promise<void> {
+  if (!armed.value || closed.value) return
+  if (releaseTask) await releaseTask
+  if (!armed.value || closed.value) return
+  const sessionId = props.sessionId
+  if (!sessionId) {
+    notify.warningKey('mindmate.collabNotConnected')
+    return
   }
+  if (!recorderToken) {
+    const token = crypto.randomUUID()
+    try {
+      await claimSeminarFaceChat(sessionId, token)
+    } catch (error) {
+      const busy = error instanceof Error && error.message.includes('face_chat_busy')
+      notify.warningKey(busy ? 'mindmate.faceChat.busy' : 'mindmate.faceChat.saveFailed')
+      return
+    }
+    if (closed.value) {
+      try {
+        await releaseSeminarFaceChat(sessionId, token)
+      } catch {
+        /* the lock expires on its own */
+      }
+      return
+    }
+    recorderToken = token
+    startBeat()
+  }
+  beginFaceChatAudioCapture()
+  await voiceNotes.startRecording()
+  if (closed.value || !captureLive()) {
+    await endHold()
+    return
+  }
+  prepareNextTake()
+}
+
+function captureLive(): boolean {
+  return voiceNotes.recording || voiceNotes.paused || voiceNotes.stopping || voiceNotes.connecting
+}
+
+function holdBusy(): boolean {
+  return captureLive() || voiceNotes.ingesting
+}
+
+async function storeRecording(wav: Blob | null, parentId: string, token: string): Promise<void> {
+  const sessionId = props.sessionId
+  if (!wav || !parentId || !token || !sessionId) return
+  try {
+    await saveSeminarFaceChatAudio(sessionId, { fileId: parentId, token, wav })
+  } catch {
+    notify.warningKey('mindmate.faceChat.saveFailed')
+  }
+}
+
+function endHold(): Promise<void> {
+  if (releaseTask) return releaseTask
+  const wav = takeFaceChatAudioWav()
+  const parentId = fileId.value
+  const token = recorderToken
+  const task = (async () => {
+    try {
+      await storeRecording(wav, parentId, token)
+    } finally {
+      await dropHold()
+    }
+  })()
+  releaseTask = task
+  void task.finally(() => {
+    if (releaseTask === task) releaseTask = null
+  })
+  return task
 }
 
 async function generateSummary(): Promise<void> {
@@ -266,6 +353,7 @@ async function generateSummary(): Promise<void> {
     const saved = await persistSummary(model)
     if (!saved) return
     draft.value = model
+    setSeminarFaceChatDocked(false)
     step.value = 'preview'
   } catch (error) {
     if (error instanceof Error && error.name === 'AbortError') return
@@ -275,22 +363,49 @@ async function generateSummary(): Promise<void> {
   }
 }
 
+function minimize(): void {
+  setSeminarFaceChatDocked(true)
+}
+
+function prepareNextTake(): void {
+  if (!fileId.value) return
+  fileId.value = ''
+  freshFile.value = true
+  filename.value = faceChatFilename(new Date(), t('mindmate.faceChat.notesTitle'))
+}
+
 async function shutdown(): Promise<void> {
+  if (settleTask) {
+    closed.value = true
+    armed.value = false
+    await settleTask
+    return
+  }
   if (closed.value) return
   closed.value = true
+  armed.value = false
+  stopLiveShare()
+  lastSharedText = ''
+  setSeminarFaceChatDocked(false)
   sessionTicket += 1
   abort?.abort()
-  const owned = recorderToken !== ''
-  try {
-    if (owned && voiceNotes.enabled) {
-      if (step.value === 'record' && !voiceNotes.hasActiveCapture) {
-        await voiceNotes.flushTranscriptIfEdited()
+  const task = (async () => {
+    try {
+      if (voiceNotes.enabled) {
+        if (step.value === 'record' && !voiceNotes.hasActiveCapture) {
+          await voiceNotes.flushTranscriptIfEdited()
+        }
+        await voiceNotes.exit()
       }
-      await voiceNotes.exit()
+    } finally {
+      await endHold()
     }
-  } finally {
-    await dropHold()
-  }
+  })()
+  settleTask = task
+  void task.finally(() => {
+    if (settleTask === task) settleTask = null
+  })
+  await task
 }
 
 async function finish(send: boolean): Promise<void> {
@@ -337,6 +452,19 @@ function onEdit(model: SeminarSummaryCardModel): void {
   draft.value = model
 }
 
+watch(holdBusy, (busy, wasBusy) => {
+  if (!wasBusy || busy || !recorderToken) return
+  void endHold()
+})
+
+watch(
+  () => voiceNotes.transcriptText,
+  (text) => {
+    if (!recorderToken || closed.value) return
+    scheduleLiveShare(text)
+  }
+)
+
 watch(
   () => props.open,
   (isOpen, wasOpen) => {
@@ -355,13 +483,24 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+  <MindmateSeminarFaceChatRecorder
+    v-if="open && step === 'record'"
+    :visible="!seminarFaceChatDocked"
+    :session-id="sessionId"
+    :ready="armed"
+    :generating="generating"
+    :persisting="voiceNotes.ingesting"
+    @minimize="minimize"
+    @start="beginRecording"
+    @request-close="onBeforeClose"
+    @generate="generateSummary"
+  />
   <ElDialog
-    :model-value="open"
+    :model-value="open && step === 'preview'"
     width="min(480px, 96vw)"
     align-center
     append-to-body
-    class="mm-face-session-dialog mm-seminar-swiss"
-    :class="{ 'is-preview': step === 'preview' }"
+    class="mm-face-session-dialog mm-seminar-swiss is-preview"
     :before-close="onBeforeClose"
     :close-on-click-modal="false"
   >
@@ -370,17 +509,8 @@ onBeforeUnmount(() => {
         <I18nText k="mindmate.faceChat.title" />
       </h2>
     </template>
-    <div
-      v-if="step === 'record'"
-      class="mm-face-session"
-    >
-      <MobileVoiceNotesSheet
-        :session="sheetSession"
-        generate-label-key="mindmate.faceChat.generate"
-      />
-    </div>
     <MindmateSeminarSummaryPreview
-      v-else-if="draft"
+      v-if="draft"
       :model="draft"
       @update="onEdit"
     />
@@ -445,13 +575,6 @@ onBeforeUnmount(() => {
 
 .mm-face-session-dialog .el-dialog__footer {
   padding: 8px 16px 16px;
-}
-
-.mm-face-session {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-height: 0;
 }
 
 .mm-face-session__title {

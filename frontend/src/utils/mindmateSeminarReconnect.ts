@@ -7,7 +7,7 @@ export const MINDMATE_COLLAB_RECONNECT = {
   BASE_DELAY_MS: 1000,
   MAX_DELAY_MS: 30000,
   JITTER_MS: 1000,
-  NO_RECONNECT_CLOSE_CODES: new Set<number>([1000, 1008, 4003, 4010, 4011, 4029]),
+  NO_RECONNECT_CLOSE_CODES: new Set<number>([1000, 1008, 4003, 4010, 4011, 4012, 4029]),
 } as const
 
 export function computeMindmateSeminarReconnectDelayMs(attempt: number): number {
@@ -59,4 +59,28 @@ export function mindmateSeminarPermanentFailureLocaleKey(
     return 'mindmate.collabConnectionDenied'
   }
   return 'mindmate.collabConnectionDenied'
+}
+
+/**
+ * A refused socket must leave the rejoin list.
+ * Auth and a down collaboration service can succeed on the next reload.
+ */
+export function seminarCloseRetiresJoin(closeCode: number, reason: string): boolean {
+  if (closeCode === 4003 || closeCode === 4029) {
+    return true
+  }
+  if (closeCode !== 1008) {
+    return false
+  }
+  const normalized = reason.trim().toLowerCase()
+  if (
+    normalized.includes('unauthorized') ||
+    normalized.includes('invalid token') ||
+    normalized.includes('authentication') ||
+    normalized.includes('no authentication') ||
+    normalized.includes('unavailable')
+  ) {
+    return false
+  }
+  return true
 }

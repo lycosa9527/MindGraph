@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   computeMindmateSeminarReconnectDelayMs,
   mindmateSeminarPermanentFailureLocaleKey,
+  seminarCloseRetiresJoin,
   shouldScheduleMindmateSeminarReconnect,
 } from '@/utils/mindmateSeminarReconnect'
 import { shouldReconnectMindmateSeminar } from '@/utils/mindmateSeminarSessions'
@@ -22,6 +23,10 @@ describe('shouldReconnectMindmateSeminar', () => {
 
   it('does not reconnect after policy violation 1008', () => {
     expect(shouldReconnectMindmateSeminar(1008)).toBe(false)
+  })
+
+  it('does not reconnect after the member left 4012', () => {
+    expect(shouldReconnectMindmateSeminar(4012)).toBe(false)
   })
 
   it('does not reconnect after connection cap 4029', () => {
@@ -57,5 +62,22 @@ describe('mindmateSeminarReconnect helpers', () => {
 
   it('maps connection limit close code', () => {
     expect(mindmateSeminarPermanentFailureLocaleKey(4029, '')).toBe('mindmate.collabConnectionLimit')
+  })
+})
+
+describe('seminarCloseRetiresJoin', () => {
+  it('drops a dead room, a duplicate tab, and the connection cap', () => {
+    expect(seminarCloseRetiresJoin(1008, 'Invalid room')).toBe(true)
+    expect(seminarCloseRetiresJoin(1008, 'Access denied')).toBe(true)
+    expect(seminarCloseRetiresJoin(1008, 'Rate limited')).toBe(true)
+    expect(seminarCloseRetiresJoin(4003, 'replaced_by_new_session')).toBe(true)
+    expect(seminarCloseRetiresJoin(4029, 'Too many connections')).toBe(true)
+  })
+
+  it('keeps a join that can succeed after reload', () => {
+    expect(seminarCloseRetiresJoin(1008, 'Unauthorized')).toBe(false)
+    expect(seminarCloseRetiresJoin(1008, 'Collaboration service unavailable')).toBe(false)
+    expect(seminarCloseRetiresJoin(1006, '')).toBe(false)
+    expect(seminarCloseRetiresJoin(4012, 'left seminar')).toBe(false)
   })
 })

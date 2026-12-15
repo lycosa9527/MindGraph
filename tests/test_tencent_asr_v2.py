@@ -79,7 +79,7 @@ def test_signed_url_sorts_params_and_urlencodes_signature() -> None:
     assert query["needvad"] == ["1"]
     assert query["result_mod"] == ["1"]
     assert query["enable_speaker_context"] == ["1"]
-    assert "speaker_diarization" not in query
+    assert query["speaker_diarization"] == ["1"]
     assert "speaker_context_id" not in query
     keys_without_sig = [part.split("=", 1)[0] for part in parsed.query.split("&") if not part.startswith("signature=")]
     assert keys_without_sig == sorted(keys_without_sig)
@@ -126,6 +126,7 @@ def test_signed_url_reuses_speaker_context_id() -> None:
     )
     query = parse_qs(urlparse(url).query, keep_blank_values=True)
     assert query["enable_speaker_context"] == ["1"]
+    assert query["speaker_diarization"] == ["1"]
     assert query["speaker_context_id"] == ["vp-24h-abc"]
 
 
@@ -153,7 +154,7 @@ def test_resolve_engine_speaker_toggle() -> None:
 
 
 def test_legacy_speaker_url_sends_diarization_flag() -> None:
-    """16k_zh_en_speaker (meeting guide) needs speaker_diarization=1."""
+    """16k_zh_en_speaker also sends speaker_diarization with the context flag."""
     url = build_tencent_asr_v2_signed_url(
         TencentAsrCredentials(app_id="125922001", secret_id="AKIDtest", secret_key="unit-secret"),
         TencentAsrHandshake(

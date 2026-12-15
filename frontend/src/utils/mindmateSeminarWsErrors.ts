@@ -51,6 +51,7 @@ export function mindmateSeminarDisconnectShouldNotify(
   if (
     closeCode === 4010 ||
     closeCode === 4011 ||
+    closeCode === 4012 ||
     closeCode === 4003 ||
     closeCode === 1008 ||
     closeCode === 4029

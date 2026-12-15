@@ -10,6 +10,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 
 from routers.api.voice_notes_ws import VOICE_NOTES_MAX_WS_MESSAGES_PER_SECOND
+from services.features.tencent_asr_v2_sentences import TencentAsrSentence
 from services.features.voice_notes_asr_bridge import (
     ASR_CONFIG_USER_MESSAGE,
     ASR_RELAY_USER_MESSAGE,
@@ -163,8 +164,9 @@ async def test_voice_notes_relay_settles_usage_for_user() -> None:
 
 
 @pytest.mark.asyncio
-async def test_voice_notes_relay_passes_diarization_flag() -> None:
-    """Fun-ASR starts even when the browser still sends Tencent speaker flags."""
+async def test_voice_notes_diarization_uses_tencent_speaker_ids() -> None:
+    """A diarization session uses the Tencent speaker engine and keeps speaker ids."""
+    sent: list[str] = []
     captured: dict[str, Any] = {}
 
     def fake_ctor(**kwargs: Any) -> MagicMock:
@@ -174,32 +176,50 @@ async def test_voice_notes_relay_passes_diarization_flag() -> None:
         client.send_pcm = AsyncMock()
         client.finish = AsyncMock()
         client.close = AsyncMock()
+        client.speaker_context_id = "vp-1"
         return client
 
     with (
         patch(
-            "services.features.voice_notes_asr_bridge.FunAsrRealtimeClient",
+            "services.features.voice_notes_speaker_relay.TencentAsrV2Client",
             side_effect=fake_ctor,
         ),
         patch(
-            "services.features.voice_notes_asr_bridge.receive_websocket_text_frame",
+            "services.features.voice_notes_speaker_relay.receive_websocket_text_frame",
             return_value=json.dumps({"type": "stop"}),
         ),
         patch(
-            "services.features.voice_notes_asr_bridge.safe_websocket_send_text",
-            new_callable=AsyncMock,
+            "services.features.voice_notes_speaker_relay.safe_websocket_send_text",
+            side_effect=lambda _ws, text: sent.append(text),
         ),
+        patch(
+            "services.features.voice_notes_asr_bridge.FunAsrRealtimeClient",
+        ) as fun_asr,
     ):
         await run_voice_notes_asr_relay(
             MagicMock(),
             diarization_enabled=True,
             speaker_context_id="vp-24h-abc",
         )
+        await captured["on_snapshot"](
+            [
+                TencentAsrSentence(
+                    text="我们开始吧",
+                    sentence_id=1,
+                    speaker_id=1,
+                    is_final=True,
+                    start_time=0,
+                    end_time=800,
+                )
+            ]
+        )
 
-    assert "on_partial" in captured
-    assert "on_error" in captured
-    assert "speaker_diarization" not in captured
-    assert "speaker_context_id" not in captured
+    fun_asr.assert_not_called()
+    assert captured["speaker_diarization"] is True
+    assert captured["speaker_context_id"] == "vp-24h-abc"
+    snapshots = [json.loads(item) for item in sent if json.loads(item)["type"] == "snapshot"]
+    assert snapshots[-1]["sentences"][0]["speaker_id"] == 1
+    assert snapshots[-1]["speaker_context_id"] == "vp-1"
 
 
 def test_voice_notes_config_error_ignores_task_timeout() -> None:

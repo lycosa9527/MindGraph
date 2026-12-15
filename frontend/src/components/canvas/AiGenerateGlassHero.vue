@@ -5,7 +5,7 @@
  */
 import { type Component, computed } from 'vue'
 
-import { MessageSquare, Sparkles } from '@lucide/vue'
+import { MessageSquare, Minus, Sparkles } from '@lucide/vue'
 
 import AiGenerateGlassHeroBadge from '@/components/canvas/AiGenerateGlassHeroBadge.vue'
 import AiGenerateGlassHeroGlyphs from '@/components/canvas/AiGenerateGlassHeroGlyphs.vue'
@@ -39,6 +39,8 @@ const props = withDefaults(
   defineProps<{
     variant?: AiGlassHeroVariant
     showClose?: boolean
+    showMinimize?: boolean
+    minimizeLabel?: string
     compact?: boolean
     ribbon?: string
     title?: string
@@ -53,6 +55,8 @@ const props = withDefaults(
   }>(),
   {
     showClose: true,
+    showMinimize: false,
+    minimizeLabel: '',
     compact: false,
     ribbon: '',
     title: '',
@@ -65,7 +69,7 @@ const props = withDefaults(
   }
 )
 
-const emit = defineEmits<{ close: [] }>()
+const emit = defineEmits<{ close: []; minimize: [] }>()
 
 const { t } = useLanguage()
 
@@ -121,6 +125,9 @@ const heroClass = computed(() => {
   if (props.compact) {
     classes.push('ai-glass-hero--compact')
   }
+  if (props.showMinimize) {
+    classes.push('ai-glass-hero--minimizable')
+  }
   return classes
 })
 
@@ -167,6 +174,7 @@ const showAudience = computed(() =>
     </div>
 
     <div class="ai-glass-hero__corner">
+      <slot name="leading" />
       <span class="ai-glass-hero__ribbon">
         <I18nText
           v-if="ribbonMessageKey"
@@ -174,6 +182,18 @@ const showAudience = computed(() =>
         />
         <template v-else>{{ copy.ribbon }}</template>
       </span>
+      <button
+        v-if="showMinimize"
+        type="button"
+        class="ai-glass-hero__minimize"
+        :aria-label="minimizeLabel"
+        @click="emit('minimize')"
+      >
+        <Minus
+          :size="16"
+          :stroke-width="2"
+        />
+      </button>
       <MindMapSidePanelCloseButton
         v-if="showClose"
         @close="emit('close')"

@@ -72,6 +72,7 @@ from services.features.mindmate_seminar.redis_keys import (
     start_lock_key,
 )
 from services.features.mindmate_seminar.redis_mirror import mirror_live_session_fields
+from services.features.mindmate_seminar.seminar_leave import member_has_left
 from services.features.mindmate_seminar.visibility import user_may_join_mindmate_seminar
 from services.features.mindmate_seminar.ws_broadcast import broadcast_to_all
 from services.online_collab.core.online_collab_code import (
@@ -450,6 +451,7 @@ class MindmateSeminarManager:
             return None, "still_live"
         if not await self._validate_join_permissions(session, user_id, enroll_with_code=True):
             return None, "forbidden"
+        await record_collab_member(session.id, user_id)
         return await self._session_payload(session), None
 
     async def _closed_group_allows(self, session: MindmateSeminarSession, user_id: int) -> bool:
@@ -538,15 +540,21 @@ class MindmateSeminarManager:
         if not await self._closed_group_allows(session, user_id):
             return False
         if await seminar_room_is_closed(session.id, session.visibility):
-            return True
-        async with user_rls_session(user_id, organization_id=session.organization_id) as db:
-            return await user_may_join_mindmate_seminar(
-                db,
-                visibility=session.visibility,
-                owner_user_id=session.owner_user_id,
-                owner_org_id=session.organization_id,
-                joiner_id=user_id,
-            )
+            allowed = True
+        else:
+            async with user_rls_session(user_id, organization_id=session.organization_id) as db:
+                allowed = await user_may_join_mindmate_seminar(
+                    db,
+                    visibility=session.visibility,
+                    owner_user_id=session.owner_user_id,
+                    owner_org_id=session.organization_id,
+                    joiner_id=user_id,
+                )
+        if not allowed or int(user_id) == int(session.owner_user_id):
+            return allowed
+        if await member_has_left(session.id, user_id):
+            return False
+        return True
 
     async def _session_payload(self, session: MindmateSeminarSession) -> Dict[str, Any]:
         count = await self.participant_count(session.code)

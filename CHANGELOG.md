@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.274] - 2026-12-15
+
+> **记录面聊 records one in-person conversation, shares it with the seminar, and keeps the notes, the audio, and the “正在记录” banner on the same session.**
+
+### Added
+
+- **记录面聊** — The button opens the recorder. The microphone starts only from the record button. Speakers are separated while the conversation is still going. The spoken transcript and the WAV are saved together, one file per take. Everyone else in that seminar sees the text and “正在记录”. Minimize docks the transcript in the sidebar and recording continues. After stop, the notes stay open as 纪要, 时间轴, and 逐字稿 in the generation language. History lists earlier takes. A notice asks you to wait while those three drafts are written.
+
+### Fixed
+
+- **记录面聊 session** — Stop, a microphone that never starts, a dropped socket, and close upload the audio and then release the lock, so “正在记录” does not stay up. The next take does not overwrite the previous file. Leaving the seminar drops that person's lock and tells the room recording stopped. Each open seminar keeps its own live notes, and only the seminar on screen shows them. When the socket is busy, the newest transcript snapshot replaces the older one and a chat line is kept. A backend restart clears recorder locks left by the previous process.
+
+### Tests
+
+- [`frontend/tests/seminarFaceChatReview.spec.ts`](frontend/tests/seminarFaceChatReview.spec.ts), [`frontend/tests/seminarFaceChatLive.spec.ts`](frontend/tests/seminarFaceChatLive.spec.ts), [`frontend/tests/seminarFaceChatDocument.spec.ts`](frontend/tests/seminarFaceChatDocument.spec.ts), and [`frontend/tests/voiceNotesAudioWav.spec.ts`](frontend/tests/voiceNotesAudioWav.spec.ts) cover the notes, the per-room live state, and the WAV.
+- [`tests/test_seminar_face_chat_file.py`](tests/test_seminar_face_chat_file.py), [`tests/test_face_chat_template_prompts.py`](tests/test_face_chat_template_prompts.py), [`tests/test_mindmate_seminar_ttl_leave.py`](tests/test_mindmate_seminar_ttl_leave.py), and [`tests/test_mindmate_seminar_ws_broadcast.py`](tests/test_mindmate_seminar_ws_broadcast.py) cover the saved file, the lock released on leave, and the newest transcript snapshot.
+
 ## [5.180.273] - 2026-12-15
 
 > **A MindMate diagram is filed in the library of the person who asked, including when production draws it for Bayi, a seminar, or MindBot.**

@@ -53,7 +53,11 @@ if (/navigateFallback:\s*['"`]/.test(viteConfig)) {
   )
 }
 
-if (/PWA_PRECACHE_GLOB_PATTERNS = \[[\s\S]*?'index\.html'/.test(viteConfig)) {
+const precacheList = viteConfig.match(/const PWA_PRECACHE_GLOB_PATTERNS = \[([\s\S]*?)\]/)
+if (!precacheList) {
+  throw new Error('vite.config.ts must define PWA_PRECACHE_GLOB_PATTERNS for icon precache')
+}
+if (precacheList[1].includes('index.html')) {
   throw new Error('vite PWA precache must not include index.html (per-request CSP)')
 }
 

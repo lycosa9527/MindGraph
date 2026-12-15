@@ -38,6 +38,7 @@ describe('mindmateSeminarDisconnectShouldNotify', () => {
   it('suppresses lifecycle close codes', () => {
     expect(mindmateSeminarDisconnectShouldNotify(4010, false, false)).toBe('none')
     expect(mindmateSeminarDisconnectShouldNotify(4011, false, false)).toBe('none')
+    expect(mindmateSeminarDisconnectShouldNotify(4012, false, false)).toBe('none')
     expect(mindmateSeminarDisconnectShouldNotify(4003, false, false)).toBe('none')
   })
 

@@ -61,6 +61,7 @@ async def test_leave_live_seminar_sets_left_at_for_joiner() -> None:
     fake_db.commit = AsyncMock()
     manager = MagicMock()
     manager.remove_participant = AsyncMock()
+    sockets = AsyncMock()
     with (
         patch(
             "services.features.mindmate_seminar.seminar_leave.system_rls_session",
@@ -74,8 +75,18 @@ async def test_leave_live_seminar_sets_left_at_for_joiner() -> None:
             "services.features.mindmate_seminar.seminar_leave.get_mindmate_seminar_manager",
             return_value=manager,
         ),
+        patch(
+            "services.features.mindmate_seminar.seminar_leave.disconnect_seminar_member_sockets",
+            sockets,
+        ),
+        patch(
+            "services.features.mindmate_seminar.seminar_leave.release_face_chat_for_user",
+            AsyncMock(),
+        ) as release_face,
     ):
         result = await leave_live_seminar(4, "sess-1")
     assert result == "ok"
     assert member.left_at is not None
     manager.remove_participant.assert_awaited_once_with("ABC-DEF", 4)
+    release_face.assert_awaited_once_with("ABC-DEF", 4)
+    sockets.assert_awaited_once_with("ABC-DEF", 4)

@@ -4,6 +4,8 @@
 import { authFetch } from '@/utils/api'
 import { COLLAB_HISTORY_SYNC_PAGES, insertMissingCollabMessages } from '@/utils/mindmateSeminarGap'
 
+export const SEMINAR_HISTORY_PAGE_LIMIT = 200
+
 export function seminarMessagesUrl(sessionId: string): string {
   return `/api/mindmate/seminar/${encodeURIComponent(sessionId)}/messages`
 }
@@ -14,6 +16,7 @@ export async function pullMindmateSeminarHistory<T extends { id?: number }>(opti
   stillCurrent: () => boolean
   gapFill: { current: Promise<void> | null }
   applyRows: (rows: T[]) => void
+  onPage?: (page: { rows: T[]; hasMore: boolean }) => void
 }): Promise<boolean> {
   if (!options.sessionId || !options.stillCurrent()) {
     return false
@@ -33,7 +36,7 @@ export async function pullMindmateSeminarHistory<T extends { id?: number }>(opti
           return
         }
         const response = await authFetch(
-          `${seminarMessagesUrl(options.sessionId)}?after_id=${cursor}&limit=200`
+          `${seminarMessagesUrl(options.sessionId)}?after_id=${cursor}&limit=${SEMINAR_HISTORY_PAGE_LIMIT}`
         )
         if (!response.ok) {
           return
@@ -48,8 +51,10 @@ export async function pullMindmateSeminarHistory<T extends { id?: number }>(opti
           return
         }
         options.applyRows(rows)
+        const hasMore = data.has_more !== false && rows.length >= SEMINAR_HISTORY_PAGE_LIMIT
+        options.onPage?.({ rows, hasMore })
         const lastId = rows[rows.length - 1]?.id
-        if (data.has_more === false || rows.length < 200 || typeof lastId !== 'number') {
+        if (!hasMore || typeof lastId !== 'number') {
           outcome.ok = true
           return
         }
