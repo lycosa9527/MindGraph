@@ -237,6 +237,9 @@ run_backend() {
     tests/test_security_production_hardening.py \
     tests/test_csrf_protection.py \
     tests/services/test_client_abort_asgi.py \
+    tests/test_kitty_lane_send.py \
+    tests/test_slides_remote_wake.py \
+    tests/test_training_remote_wake.py \
     tests/test_startup_banner.py \
     tests/test_privacy_policy_static.py \
     tests/test_privacy_policy_http.py \

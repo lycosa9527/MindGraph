@@ -29,6 +29,7 @@ from services.features.workshop_chat_presence_store import PRESENCE_SOURCE_WORKS
 from services.features.ws_redis_fanout_config import is_ws_fanout_enabled
 from services.features.ws_redis_fanout_publish_core import publish_chat_fanout_async
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from utils.ws_limits import WS_PUSH_SEND_ERRORS
 
 
 def _dumps(obj: Any) -> str:
@@ -532,7 +533,7 @@ class ChatConnectionManager:
             if websocket.client_state == WebSocketState.CONNECTED:
                 await websocket.send_text(data)
                 return True
-        except BACKGROUND_INFRA_ERRORS:
+        except WS_PUSH_SEND_ERRORS:
             logger.debug("[ChatWS] Failed to send to user %d", user_id)
         return False
 

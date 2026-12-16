@@ -7,6 +7,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from fastapi.websockets import WebSocketState
+from starlette.websockets import WebSocketDisconnect
 
 from services.features.slides_remote.constants import COMMAND_PENDING_TYPE, SNAPSHOT_TYPE
 from services.features.slides_remote.wake_fanout import (
@@ -89,6 +90,19 @@ async def test_ws_manager_skips_disconnected() -> None:
     dead.send_text.assert_not_called()
     manager.disconnect(4, live)
     assert manager.desktop_count(4) == 0
+
+
+@pytest.mark.asyncio
+async def test_ws_manager_ignores_peer_gone_while_connected() -> None:
+    """A socket can still read CONNECTED when send raises WebSocketDisconnect."""
+    manager = SlidesRemoteWsManager()
+    live = MagicMock()
+    live.client_state = WebSocketState.CONNECTED
+    live.send_text = AsyncMock(side_effect=WebSocketDisconnect(code=1006))
+    manager.connect(4, live)
+    delivered = await manager.send_to_user(4, slides_command_pending_payload())
+    assert delivered == 0
+    manager.disconnect(4, live)
 
 
 @pytest.mark.asyncio

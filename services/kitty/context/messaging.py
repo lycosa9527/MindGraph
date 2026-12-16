@@ -7,7 +7,7 @@ Proprietary License
 
 from typing import Any, Dict, List, Optional
 
-from fastapi import WebSocket, WebSocketDisconnect
+from fastapi import WebSocket
 
 from models.domain.messages import Language
 
@@ -17,6 +17,7 @@ from utils.prompt_locale import (
     output_language_instruction,
     resolve_output_language,
 )
+from utils.ws_limits import WS_CLIENT_GONE_ERRORS
 
 from services.diagram_edit.transport.kitty_ws import (
     MULTI_STEP_SUPPRESS_DIAGRAM_CHAT_KEY,
@@ -206,16 +207,17 @@ async def safe_websocket_send(websocket: WebSocket, message: Dict[str, Any]) -> 
                 return False
         await websocket.send_json(guard_user_visible(message))
         return True
-    except WebSocketDisconnect:
-        logger.debug("WebSocket closed, cannot send message")
+    except WS_CLIENT_GONE_ERRORS as exc:
+        if isinstance(exc, RuntimeError) and "close" not in str(exc).lower():
+            logger.error("Error sending WebSocket message: %s", exc)
+            raise
+        logger.debug("WebSocket closed, cannot send message: %s", exc)
         return False
-    except (RuntimeError, ConnectionError, AttributeError) as e:
-        # Handle various WebSocket closed errors
-        if "close" in str(e).lower() or "closed" in str(e).lower():
-            logger.debug("WebSocket closed, cannot send message: %s", e)
+    except AttributeError as exc:
+        if "close" in str(exc).lower():
+            logger.debug("WebSocket closed, cannot send message: %s", exc)
             return False
-        # Re-raise other exceptions
-        logger.error("Error sending WebSocket message: %s", e)
+        logger.error("Error sending WebSocket message: %s", exc)
         raise
 
 

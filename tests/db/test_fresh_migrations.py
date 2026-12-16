@@ -50,6 +50,7 @@ from services.online_collab.redis import redis8_features
 from services.online_collab.spec import online_collab_live_spec_ops as live
 from services.redis import redis_async_ops, redis_token_buffer
 from services.redis.cache import redis_cache_loader, redis_diagram_cache, redis_org_cache, redis_user_cache
+from tests.db.repair_knowledge_space_user_unique import exercise_missing_knowledge_space_user_unique
 from tests.isolated_redis import isolated_redis
 from utils.auth.api_keys import consume_api_key_request, generate_api_key
 from utils.auth.mindbot_token_stats import mindbot_totals_for_org_ids
@@ -91,6 +92,7 @@ def _verify_disposable_database() -> None:
             current = {column["name"] for column in columns.get((table.schema, table.name), [])}
             missing = set(table.columns.keys()) - current
             assert not missing, (table.name, missing)
+        exercise_missing_knowledge_space_user_unique(conn)
     engine.dispose()
     # Keep the disposable cluster's libpq transport, but exercise the actual
     # runtime grants and RLS policies rather than PostgreSQL's superuser bypass.

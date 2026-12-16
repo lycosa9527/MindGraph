@@ -68,6 +68,7 @@ from utils.ws_limits import (
     DEFAULT_MAX_WS_MESSAGES_PER_SECOND,
     DEFAULT_MAX_WS_TEXT_BYTES,
     MAX_COLLAB_INBOUND_JSON_DEPTH,
+    WS_CLIENT_GONE_ERRORS,
     WebsocketMessageRateLimiter,
     collab_json_exceeds_depth,
     inbound_text_exceeds_limit,
@@ -82,13 +83,10 @@ SEMINAR_SOCKET_INGRESS = frozenset({"ping", "socket_ping", "read"})
 
 _WRITER_SEND_TIMEOUT_SEC = 5.0
 _WRITER_SEND_ERRORS = (
+    *WS_CLIENT_GONE_ERRORS,
     TimeoutError,
-    ConnectionError,
-    OSError,
-    RuntimeError,
     AssertionError,
     TypeError,
-    WebSocketDisconnect,
 )
 
 
@@ -132,7 +130,7 @@ def _closed_socket_runtime_error(exc: BaseException) -> bool:
 
 async def _close_websocket(websocket: WebSocket, code: int, reason: str) -> None:
     """Close the socket. A client that already left is not an application error."""
-    with suppress(RuntimeError, OSError, WebSocketDisconnect):
+    with suppress(*WS_CLIENT_GONE_ERRORS):
         await websocket.close(code=code, reason=reason)
 
 

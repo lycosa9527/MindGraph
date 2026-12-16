@@ -25,6 +25,7 @@ from utils.collab_ws_origin import (
     canvas_collab_websocket_origin_is_allowed,
     load_collab_ws_allowed_origins_env,
 )
+from utils.ws_limits import WS_CLIENT_GONE_ERRORS, close_websocket_quietly
 
 logger = logging.getLogger(__name__)
 
@@ -40,31 +41,31 @@ async def diagram_share_socket(websocket: WebSocket, diagram_id: str) -> None:
     """Editor sends spec snapshots. Viewers receive them."""
     user, auth_error = await authenticate_websocket_user(websocket)
     if auth_error or user is None:
-        await websocket.close(code=4001, reason="Authentication failed")
+        await close_websocket_quietly(websocket, 4001, "Authentication failed")
         return
     allowed = load_collab_ws_allowed_origins_env()
     if not canvas_collab_websocket_origin_is_allowed(websocket.headers, allowed):
-        await websocket.close(code=1008, reason="Cross-origin share is not allowed")
+        await close_websocket_quietly(websocket, 1008, "Cross-origin share is not allowed")
         return
     if await maybe_close_websocket_for_vpn_cn_geo(websocket):
         return
     if not _DIAGRAM_ID_RE.fullmatch(diagram_id):
-        await websocket.close(code=4000, reason="Invalid diagram id")
+        await close_websocket_quietly(websocket, 4000, "Invalid diagram id")
         return
     tab_id = (websocket.query_params.get("tab_id") or "").strip()
     if not _TAB_ID_RE.fullmatch(tab_id):
-        await websocket.close(code=4000, reason="Invalid tab id")
+        await close_websocket_quietly(websocket, 4000, "Invalid tab id")
         return
     access = await library_access(int(user.id), diagram_id)
     if access.role == "none":
-        await websocket.close(code=4003, reason="Diagram not shared with this user")
+        await close_websocket_quietly(websocket, 4003, "Diagram not shared with this user")
         return
     await websocket.accept()
     replaced = attach_share_socket(diagram_id, tab_id, int(user.id), websocket)
     if replaced is not None:
         try:
             await replaced.close(code=4000, reason="Replaced")
-        except (WebSocketDisconnect, RuntimeError, OSError) as exc:
+        except WS_CLIENT_GONE_ERRORS as exc:
             logger.debug("[DiagramShareWS] replaced socket close failed: %s", exc)
     try:
         while True:

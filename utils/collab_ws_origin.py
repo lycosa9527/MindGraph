@@ -21,6 +21,7 @@ from utils.public_https_url import (
     normalize_external_base_url,
     strip_leading_http_schemes,
 )
+from utils.ws_limits import WS_CLIENT_GONE_ERRORS
 
 logger = logging.getLogger(__name__)
 
@@ -172,6 +173,6 @@ async def close_ws_if_origin_disallowed(websocket: Any, context: str) -> bool:
     )
     try:
         await websocket.close(code=1008, reason="Cross-origin connection is not allowed")
-    except (RuntimeError, OSError, ConnectionError) as exc:
+    except WS_CLIENT_GONE_ERRORS as exc:
         logger.debug("[%s] origin-reject close failed: %s", context, exc)
     return True

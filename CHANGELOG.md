@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.275] - 2026-12-16
+
+> **A live socket whose peer has already left is a missed frame, and the first knowledge-space upload can use ON CONFLICT on a database that was missing the unique user index.**
+
+### Fixed
+
+- **Live sockets** — Sending or closing after the other side has gone is ignored. Starlette raises `WebSocketDisconnect`, sometimes still wrapping `ClientDisconnected`, while the socket still looks connected. Canvas speech, live translate, voice notes, diagram share, seminar, workshop collaboration, workshop chat, Kitty, slides remote, training remote, and MindMate notify treat that as a missed frame. An HTTP handler that hits the same disconnect answers quietly instead of logging `Exception in ASGI application`.
+- **Knowledge space** — Migration `0196` gives each user one knowledge space. A database stamped at `0001` can have only the ordinary `user_id` index, so the first upload's `ON CONFLICT (user_id)` returned HTTP 500. Duplicate spaces are merged, a colliding file name is prefixed, and `knowledge_spaces_user_id_key` is added when a usable unique index is missing. An invalid, deferrable, or partial unique index is replaced. Downgrade keeps the constraint.
+
+### Changed
+
+- **CrowdSec blocklist** — The committed baseline address list is refreshed.
+
+### Tests
+
+- [`tests/services/test_client_abort_asgi.py`](tests/services/test_client_abort_asgi.py) covers an HTTP handler that raises `WebSocketDisconnect`.
+- [`tests/test_kitty_lane_send.py`](tests/test_kitty_lane_send.py), [`tests/test_slides_remote_wake.py`](tests/test_slides_remote_wake.py), and [`tests/test_training_remote_wake.py`](tests/test_training_remote_wake.py) cover a push to a socket that is still marked connected and then disconnects.
+- [`tests/db/test_fresh_migrations.py`](tests/db/test_fresh_migrations.py) covers repairing a knowledge space that has only the non-unique user index.
+
 ## [5.180.274] - 2026-12-15
 
 > **记录面聊 records one in-person conversation, shares it with the seminar, and keeps the notes, the audio, and the “正在记录” banner on the same session.**

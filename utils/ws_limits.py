@@ -15,11 +15,16 @@ from collections import deque
 from collections.abc import Mapping
 from typing import Any, Optional
 
+from starlette.requests import ClientDisconnect
 from starlette.websockets import WebSocket, WebSocketDisconnect
+from uvicorn.protocols.utils import ClientDisconnected
 from websockets.exceptions import ConnectionClosed, ConnectionClosedError, ConnectionClosedOK
 
-# Client-gone failures that should not surface as application faults.
-_WS_CLIENT_GONE_ERRORS: tuple[type[BaseException], ...] = (
+from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+
+# Peer already left. Newer Starlette wraps ``ClientDisconnected`` as
+# ``WebSocketDisconnect``; older Starlette lets ``ClientDisconnected`` out.
+WS_CLIENT_GONE_ERRORS: tuple[type[BaseException], ...] = (
     RuntimeError,
     ConnectionError,
     OSError,
@@ -27,6 +32,14 @@ _WS_CLIENT_GONE_ERRORS: tuple[type[BaseException], ...] = (
     ConnectionClosed,
     ConnectionClosedError,
     ConnectionClosedOK,
+    ClientDisconnect,
+    ClientDisconnected,
+)
+
+# Best-effort pushes. A gone socket is a missed frame, not a failed HTTP request.
+WS_PUSH_SEND_ERRORS: tuple[type[BaseException], ...] = (
+    *WS_CLIENT_GONE_ERRORS,
+    *BACKGROUND_INFRA_ERRORS,
 )
 
 
@@ -87,7 +100,18 @@ async def safe_websocket_send_text(websocket: WebSocket, text: str) -> None:
     """Send a text frame; ignore failures when the client has already gone away."""
     try:
         await websocket.send_text(text)
-    except _WS_CLIENT_GONE_ERRORS:
+    except WS_CLIENT_GONE_ERRORS:
+        pass
+
+
+async def close_websocket_quietly(websocket: WebSocket, code: int = 1000, reason: str = "") -> None:
+    """Close the socket. A peer that has already left is ignored."""
+    try:
+        if reason:
+            await websocket.close(code=code, reason=reason)
+        else:
+            await websocket.close(code=code)
+    except WS_CLIENT_GONE_ERRORS:
         pass
 
 

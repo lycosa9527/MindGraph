@@ -17,7 +17,7 @@ from fastapi import WebSocket
 from fastapi.websockets import WebSocketState
 
 from services.features.mindmate_seminar.redis_keys import fanout_room_key, normalize_collab_code
-from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from utils.ws_limits import WS_PUSH_SEND_ERRORS
 
 logger = logging.getLogger(__name__)
 
@@ -250,7 +250,7 @@ async def _close_handle(handle: MindmateSeminarWsHandle, close_code: int, close_
     try:
         if handle.websocket.client_state == WebSocketState.CONNECTED:
             await handle.websocket.close(code=close_code, reason=close_reason)
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except WS_PUSH_SEND_ERRORS as exc:
         logger.debug("[MindmateSeminarWS] close failed: %s", exc)
 
 

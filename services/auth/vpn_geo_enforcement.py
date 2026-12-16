@@ -38,6 +38,7 @@ from utils.auth.config import (
 from utils.auth.connection_types import HttpOrWebSocket
 from utils.auth.user_tokens import validate_user_token
 from utils.cn_mobile import is_cn_mainland_mobile
+from utils.ws_limits import close_websocket_quietly
 
 logger = logging.getLogger(__name__)
 _WS_CLOSE_REASON_MAX = 120
@@ -332,5 +333,5 @@ async def maybe_close_websocket_for_vpn_cn_geo(websocket: WebSocket) -> bool:
         reason = Messages.error("vpn_cn_session_terminated", lang=lang)
     if len(reason) > _WS_CLOSE_REASON_MAX:
         reason = reason[:_WS_CLOSE_REASON_MAX]
-    await websocket.close(code=4403, reason=reason)
+    await close_websocket_quietly(websocket, 4403, reason)
     return True

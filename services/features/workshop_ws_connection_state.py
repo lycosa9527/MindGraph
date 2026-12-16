@@ -30,7 +30,7 @@ from dataclasses import dataclass, field
 from types import SimpleNamespace
 from typing import Callable, Dict, Literal, Optional, Tuple, Union, cast
 
-from fastapi import WebSocket, WebSocketDisconnect
+from fastapi import WebSocket
 
 from models.domain.auth import User
 from services.features.workshop_ws_collab_disconnect_api import finalize_canvas_collab_disconnect
@@ -46,6 +46,7 @@ from services.infrastructure.monitoring.ws_metrics import (
     record_ws_writer_task_failed,
 )
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from utils.ws_limits import WS_CLIENT_GONE_ERRORS, WS_PUSH_SEND_ERRORS
 
 logger = logging.getLogger(__name__)
 
@@ -162,13 +163,10 @@ async def _writer_loop(handle: AnyHandle) -> None:
                 len(body) if isinstance(body, (bytes, str)) else 0,
             )
         except (
+            *WS_CLIENT_GONE_ERRORS,
             TimeoutError,
-            ConnectionError,
-            OSError,
-            RuntimeError,
             AssertionError,
             TypeError,
-            WebSocketDisconnect,
         ) as send_exc:
             logger.debug(
                 "[WSFanout] writer_loop send error — closing code=%s user=%s kind=%s: %s",
@@ -248,7 +246,7 @@ async def _evict_slow_consumer(handle: AnyHandle, reason: str) -> None:
     try:
         async with asyncio.timeout(1.0):
             await handle.websocket.close(code=4014, reason="slow consumer evicted")
-    except BACKGROUND_INFRA_ERRORS:
+    except WS_PUSH_SEND_ERRORS:
         pass
     try:
         user_stub = cast(User, SimpleNamespace(id=handle.user_id))

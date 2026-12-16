@@ -27,6 +27,7 @@ from utils.ws_context import ws_managed_session
 from utils.ws_limits import (
     DEFAULT_MAX_WS_MESSAGES_PER_SECOND,
     DEFAULT_MAX_WS_TEXT_BYTES,
+    WS_CLIENT_GONE_ERRORS,
     WebsocketMessageRateLimiter,
     inbound_text_exceeds_limit,
 )
@@ -55,7 +56,7 @@ async def slides_remote_websocket(websocket: WebSocket) -> None:
     if auth_err or not user:
         try:
             await websocket.close(code=1008, reason=auth_err or "Unauthorized")
-        except (RuntimeError, OSError):
+        except WS_CLIENT_GONE_ERRORS:
             pass
         return
 

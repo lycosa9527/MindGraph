@@ -69,6 +69,7 @@ from utils.collab_ws_origin import (
 from utils.ws_context import ws_managed_session
 from utils.ws_limits import (
     DEFAULT_MAX_WS_MESSAGES_PER_SECOND,
+    WS_PUSH_SEND_ERRORS,
     WebsocketMessageRateLimiter,
 )
 
@@ -158,7 +159,7 @@ async def canvas_collab_websocket(
                 code=1013,
                 reason="Collaboration temporarily disabled",
             )
-        except BACKGROUND_INFRA_ERRORS as exc:
+        except WS_PUSH_SEND_ERRORS as exc:
             logger.debug("[WorkshopWS] Close on collab-disabled: %s", exc)
         return
 
@@ -168,10 +169,13 @@ async def canvas_collab_websocket(
 
     norm_code = normalize_canvas_collab_code(code)
     if norm_code is None:
-        await websocket.close(
-            code=1008,
-            reason="Invalid presentation code format",
-        )
+        try:
+            await websocket.close(
+                code=1008,
+                reason="Invalid presentation code format",
+            )
+        except WS_PUSH_SEND_ERRORS as exc:
+            logger.debug("[WorkshopWS] invalid-code close skipped: %s", exc)
         logger.warning(
             "[WorkshopWS] Invalid presentation code format: %s",
             code.strip().upper(),
@@ -188,10 +192,13 @@ async def canvas_collab_websocket(
         except BACKGROUND_INFRA_ERRORS as exc:
             logger.debug("[WorkshopWS] origin metric skipped: %s", exc)
         logger.warning("[WorkshopWS] Origin rejected for user_id=%s", user.id)
-        await websocket.close(
-            code=1008,
-            reason="Cross-origin collaboration is not allowed",
-        )
+        try:
+            await websocket.close(
+                code=1008,
+                reason="Cross-origin collaboration is not allowed",
+            )
+        except WS_PUSH_SEND_ERRORS as exc:
+            logger.debug("[WorkshopWS] origin-reject close skipped: %s", exc)
         return
 
     if await _close_ws_if_vpn_cn_geo(websocket):
@@ -218,7 +225,7 @@ async def canvas_collab_websocket(
         )
         try:
             await websocket.close(code=1011, reason="Internal error")
-        except BACKGROUND_INFRA_ERRORS as close_exc:
+        except WS_PUSH_SEND_ERRORS as close_exc:
             logger.debug("[CanvasCollabWS] close after join error: %s", close_exc)
         return
     if not resolved:
@@ -273,7 +280,7 @@ async def canvas_collab_websocket(
             if previous_handle is not None and previous_handle.websocket is not websocket:
                 try:
                     await previous_handle.websocket.close(code=4003, reason="replaced_by_new_session")
-                except BACKGROUND_INFRA_ERRORS as exc:
+                except WS_PUSH_SEND_ERRORS as exc:
                     logger.debug("[WorkshopWS] Close superseded socket failed: %s", exc)
                 await teardown_superseded_connection(code, user.id, previous_handle)
                 await clear_editor_state_for_superseded_session(code, user)
@@ -295,7 +302,7 @@ async def canvas_collab_websocket(
                 )
                 try:
                     await websocket.close(code=4011, reason="handshake_failed")
-                except BACKGROUND_INFRA_ERRORS:
+                except WS_PUSH_SEND_ERRORS:
                     pass
                 raise
 
