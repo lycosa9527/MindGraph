@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.246] - 2026-12-16
+
+> **Teachers can preview the full student Learning Space shell from the class tab, read-only and in sync with the real student UI.**
+
+### Added
+
+- **教师预览学生端** — On 班级, 预览学生端 opens the same student shell (首页 / 班级作业 / 我的作品集) for the selected class. Layout follows the teacher’s current device (`/learning-space` or `/m/learning-space`). Assignments are adapted from the teacher list; open/submit stays blocked; portfolio shows a preview empty state. Esc or 退出预览 returns to the class tab.
+
+### Tests
+
+- [`frontend/tests/studentPreviewAdapter.spec.ts`](frontend/tests/studentPreviewAdapter.spec.ts), [`frontend/tests/learningSpacePreviewStore.spec.ts`](frontend/tests/learningSpacePreviewStore.spec.ts), and [`frontend/tests/learningSpaceStudentPreview.spec.ts`](frontend/tests/learningSpaceStudentPreview.spec.ts) cover adapter, store gates, and chrome. [`frontend/e2e/learning-space-teacher-student-preview.spec.ts`](frontend/e2e/learning-space-teacher-student-preview.spec.ts) exercises the live stack when `PLAYWRIGHT_STORAGE_STATE` is set.
+
 ## [5.180.245] - 2026-12-15
 
 > **Students can submit Learning Space homework on the mobile canvas, and Chinese UI chrome stays Chinese after 界面语言 is set to 中文.**

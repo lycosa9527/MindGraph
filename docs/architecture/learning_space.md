@@ -125,6 +125,10 @@ flowchart TB
 
 任课教师与助教在某次作业的「已提交作品墙」标题行打开作品展示。名单、顺序、分栏比例、轮播间隔和是否在播都只留在这次打开的页面里，不写入作业。图继续用提交预览接口，只读查看。对比按张数撑满右侧，依次和轮播在画面左右边缘翻页。学生端没有这个入口。置顶仍然只影响作品墙排序。
 
+### 教师预览学生端
+
+在 **班级** 页签点「预览学生端」：复用真实学员壳（首页 / 班级作业 / 我的作品集），用教师侧该班作业列表适配成学员视图。版式跟随教师当前入口（电脑 `/learning-space` 或手机 `/m/learning-space`），不做「电脑+手机」双预览或手动切换。预览只读——不能打开可写作业画布、不能提交；作品集显示预览空态文案。Esc 或「退出预览」回到教师班级页。不冒充真实学生，也不拉同学作品墙。作业列表在进入预览时拉取；发布新作业后需退出再进（或刷新）才会看到。
+
 ---
 
 ## 学员端
@@ -206,11 +210,12 @@ RLS：按学校隔离。`rls_org_visible(organization_id)`，外加任课教师 
 
 | 路径 | 用途 |
 |---|---|
-| `pages/LearningSpacePage.vue` | 教师 / 学员壳 |
-| `components/learningSpace/*` | 布置、要求、批改、状态、顶栏 |
+| `pages/LearningSpacePage.vue` | 教师 / 学员壳（含预览整壳） |
+| `components/learningSpace/*` | 布置、要求、批改、状态、顶栏、学生预览 chrome |
+| `composables/learningSpace/studentPreviewAdapter.ts` | 教师作业 → 学员预览列表 |
 | `components/admin/AdminLearningSpace*.vue` | 管理试点与班级 |
 | `utils/learningSpaceApi.ts` | 前端 API |
-| `stores/learningSpace.ts` | 教师/学员壳：异步加载，`learningSpace:refresh` 刷新 |
+| `stores/learningSpace.ts` | 教师/学员壳 + 预览会话门控 |
 | `stores/learningAssignmentCanvas.ts` | 作业画布上下文 |
 | `composables/learningSpace/useLearningAiGate.ts` | 画布 AI 门禁 |
 | `locales/messages/zh/learningSpace.ts` | 文案（中文为源） |

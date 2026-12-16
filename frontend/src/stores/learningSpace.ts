@@ -28,6 +28,7 @@ import {
   submissionIsReviewed,
   unsubmittedTopicRows,
 } from '@/composables/learningSpace/lsHelpers'
+import { buildPreviewStudentAssignments } from '@/composables/learningSpace/studentPreviewAdapter'
 import { i18n } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
 import { useLearningAssignmentCanvasStore } from '@/stores/learningAssignmentCanvas'
@@ -124,6 +125,9 @@ export const useLearningSpaceStore = defineStore('learningSpace', () => {
   const assignmentFilter = ref<AssignmentFilter>('all')
   const assignmentQuery = ref('')
   const preferTeacherShell = ref(true)
+  const previewMode = ref(false)
+  const previewClassId = ref<number | null>(null)
+  const previewReturnTeacherTab = ref<TeacherTab>('dashboard')
 
   const showCreateForm = ref(false)
   const showSubmissionStatus = ref(false)
@@ -147,11 +151,22 @@ export const useLearningSpaceStore = defineStore('learningSpace', () => {
     () =>
       context.value?.must_change_password === true || authStore.user?.mustChangePassword === true
   )
+  const isStudentPreview = computed(() => previewMode.value && previewClassId.value != null)
   const isStudent = computed(
-    () => canLearn.value && (!canReview.value || !preferTeacherShell.value)
+    () =>
+      isStudentPreview.value ||
+      (canLearn.value && (!canReview.value || !preferTeacherShell.value))
   )
-  const isPilot = computed(() => canReview.value && (!canLearn.value || preferTeacherShell.value))
+  const isPilot = computed(
+    () =>
+      !isStudentPreview.value &&
+      canReview.value &&
+      (!canLearn.value || preferTeacherShell.value)
+  )
   const showLsHeader = computed(() => isStudent.value || isPilot.value || loading.value)
+  const previewClass = computed(
+    () => classes.value.find((row) => row.id === previewClassId.value) ?? null
+  )
   const showShellSwitch = computed(() => canLearn.value && canReview.value)
 
   const navRole = computed(() => (navBlocked.value ? null : (context.value?.role ?? null)))
@@ -247,6 +262,7 @@ export const useLearningSpaceStore = defineStore('learningSpace', () => {
     } as LearningSubmission
   })
   const myPortfolio = computed(() => {
+    if (isStudentPreview.value) return []
     const uid = authStore.user?.id
     if (uid == null) return []
     const fromWall = classWall.value.filter((row) => Number(row.student_user_id) === Number(uid))
@@ -472,6 +488,50 @@ export const useLearningSpaceStore = defineStore('learningSpace', () => {
     studentAssignmentFilter.value = 'all'
     showReview.value = false
     reviewSubmission.value = null
+    previewMode.value = false
+    previewClassId.value = null
+    previewReturnTeacherTab.value = 'dashboard'
+  }
+
+  async function enterStudentPreview(classId: number | null | undefined): Promise<void> {
+    if (classId == null || !Number.isFinite(Number(classId))) return
+    const id = Number(classId)
+    previewReturnTeacherTab.value = teacherTab.value
+    previewMode.value = true
+    previewClassId.value = id
+    studentTab.value = 'home'
+    studentDetailId.value = null
+    studentAssignmentFilter.value = 'all'
+    classWall.value = []
+    selectedClassId.value = id
+    try {
+      const res = await listTeacherAssignments(id)
+      teacherAssignments.value = Array.isArray(res.items) ? res.items : []
+      studentAssignments.value = buildPreviewStudentAssignments(teacherAssignments.value, id)
+    } catch {
+      studentAssignments.value = []
+      notify.errorKey('learningSpace.loadFailed')
+    }
+  }
+
+  async function exitStudentPreview(): Promise<void> {
+    if (!previewMode.value) return
+    const returnTab = previewReturnTeacherTab.value
+    previewMode.value = false
+    previewClassId.value = null
+    studentDetailId.value = null
+    if (contextCanLearn(context.value, authStore.user?.role)) {
+      await loadStudentAssignmentsIfReady()
+    } else {
+      studentAssignments.value = []
+      classWall.value = []
+    }
+    teacherTab.value = returnTab
+    if (returnTab === 'classes' && selectedClassId.value != null) {
+      void loadClassRoster(selectedClassId.value)
+    } else if (returnTab === 'assignments') {
+      void loadTeacherAssignments()
+    }
   }
 
   function attach(): void {
@@ -633,6 +693,10 @@ export const useLearningSpaceStore = defineStore('learningSpace', () => {
   }
 
   async function openStudentAssignment(assignment: LearningAssignment): Promise<void> {
+    if (isStudentPreview.value) {
+      notify.warningKey('learningSpace.previewReadOnly')
+      return
+    }
     if (!studentCanOpenAssignment(assignment)) {
       notify.warningKey('learningSpace.homeworkClosed')
       return
@@ -750,6 +814,10 @@ export const useLearningSpaceStore = defineStore('learningSpace', () => {
     assignmentFilter,
     assignmentQuery,
     preferTeacherShell,
+    previewMode,
+    previewClassId,
+    previewClass,
+    isStudentPreview,
     showCreateForm,
     showSubmissionStatus,
     showRequirements,
@@ -794,6 +862,8 @@ export const useLearningSpaceStore = defineStore('learningSpace', () => {
     setStudentTab,
     goStudentAssignments,
     setShellMode,
+    enterStudentPreview,
+    exitStudentPreview,
     goTeacherAssignments,
     goTeacherClasses,
     selectClass,

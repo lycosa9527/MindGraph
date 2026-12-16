@@ -614,14 +614,25 @@ async function onDelete(assignment: LearningAssignment): Promise<void> {
         <h1><I18nText k="learningSpace.tabClasses" /></h1>
         <p><I18nText k="learningSpace.classesPageHint" /></p>
       </div>
-      <button
-        v-if="canOpenClassAdmin"
-        type="button"
-        class="ls-btn ls-btn--primary"
-        @click="ls.goCreateClass()"
-      >
-        <I18nText k="learningSpace.createClass" />
-      </button>
+      <div class="ls-page-head__actions">
+        <button
+          type="button"
+          class="ls-btn ls-btn--primary"
+          data-testid="learning-preview-student-shell"
+          :disabled="selectedClassId == null"
+          @click="ls.enterStudentPreview(selectedClassId)"
+        >
+          <I18nText k="learningSpace.previewStudentShell" />
+        </button>
+        <button
+          v-if="canOpenClassAdmin"
+          type="button"
+          class="ls-btn ls-btn--primary"
+          @click="ls.goCreateClass()"
+        >
+          <I18nText k="learningSpace.createClass" />
+        </button>
+      </div>
     </div>
     <p
       v-if="!classes.length"

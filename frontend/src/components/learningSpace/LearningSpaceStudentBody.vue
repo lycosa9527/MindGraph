@@ -44,6 +44,8 @@ const {
   studentCanViewDetailWall,
   detailClassWall,
   myDetailSubmission,
+  isStudentPreview,
+  previewClass,
 } = storeToRefs(ls)
 
 const studentAssignmentFilters = [
@@ -53,9 +55,12 @@ const studentAssignmentFilters = [
   { id: 'urgent', labelKey: 'learningSpace.metricUrgent' },
 ] as const
 
-const userName = computed(
-  () => authStore.user?.username || authStore.user?.phone || t('learningSpace.userFallback')
-)
+const userName = computed(() => {
+  if (isStudentPreview.value) return t('learningSpace.previewStudentName')
+  return authStore.user?.username || authStore.user?.phone || t('learningSpace.userFallback')
+})
+
+const homeClass = computed(() => previewClass.value ?? context.value?.class ?? null)
 const greetKey = computed(() => {
   const label = greetHourLabel(beijingHour())
   if (label === 'morning') return 'learningSpace.greetMorning'
@@ -81,7 +86,7 @@ function statusLabel(status: string | undefined): string {
             :params="{ name: userName }"
           />
         </h1>
-        <p v-if="context?.class">{{ context.class.name }} · {{ context.class.class_code }}</p>
+        <p v-if="homeClass">{{ homeClass.name }} · {{ homeClass.class_code }}</p>
       </div>
     </div>
     <div class="ls-metrics">
@@ -250,9 +255,12 @@ function statusLabel(status: string | undefined): string {
             <I18nText k="learningSpace.viewRequirements" />
           </button>
           <button
-            v-if="studentCanOpenAssignment(studentDetail)"
+            v-if="studentCanOpenAssignment(studentDetail) || isStudentPreview"
             type="button"
             class="ls-btn ls-btn--primary ls-btn--sm"
+            data-testid="learning-student-do-homework"
+            :disabled="isStudentPreview"
+            :title="isStudentPreview ? t('learningSpace.previewReadOnly') : undefined"
             @click="ls.openStudentAssignment(studentDetail)"
           >
             <I18nText
@@ -352,8 +360,11 @@ function statusLabel(status: string | undefined): string {
     <p
       v-if="!myPortfolio.length"
       class="ls-empty"
+      data-testid="learning-preview-works-empty"
     >
-      <I18nText k="learningSpace.noWorks" />
+      <I18nText
+        :k="isStudentPreview ? 'learningSpace.previewWorksEmpty' : 'learningSpace.noWorks'"
+      />
     </p>
     <div
       v-else

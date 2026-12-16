@@ -12,6 +12,7 @@ import LearningSpaceHeader from '@/components/learningSpace/LearningSpaceHeader.
 import LearningSpaceRequirementsModal from '@/components/learningSpace/LearningSpaceRequirementsModal.vue'
 import LearningSpaceReviewModal from '@/components/learningSpace/LearningSpaceReviewModal.vue'
 import LearningSpaceStudentBody from '@/components/learningSpace/LearningSpaceStudentBody.vue'
+import LearningSpaceStudentPreviewChrome from '@/components/learningSpace/LearningSpaceStudentPreviewChrome.vue'
 import LearningSpaceSubmissionStatusModal from '@/components/learningSpace/LearningSpaceSubmissionStatusModal.vue'
 import LearningSpaceTeacherBody from '@/components/learningSpace/LearningSpaceTeacherBody.vue'
 import { swissGlassConfirm, useLanguage, useNotifications } from '@/composables'
@@ -26,6 +27,7 @@ const {
   loading,
   isStudent,
   isPilot,
+  isStudentPreview,
   showLsHeader,
   teacherTab,
   studentTab,
@@ -48,6 +50,12 @@ const {
   showRequirements,
   reqAssignment,
 } = storeToRefs(ls)
+
+function onPreviewKeydown(event: KeyboardEvent): void {
+  if (event.key === 'Escape' && isStudentPreview.value) {
+    void ls.exitStudentPreview()
+  }
+}
 
 const newPassword = ref('')
 const confirmPassword = ref('')
@@ -89,86 +97,109 @@ async function onReturnSubmission(submissionId: number): Promise<void> {
 
 onMounted(() => {
   ls.attach()
+  window.addEventListener('keydown', onPreviewKeydown)
 })
 
 onUnmounted(() => {
+  window.removeEventListener('keydown', onPreviewKeydown)
   ls.detach()
 })
 </script>
 
 <template>
   <div class="ls-app">
-    <LearningSpaceHeader
-      v-if="showLsHeader"
-      :mode="isStudent ? 'student' : 'teacher'"
-      :teacher-tab="teacherTab"
-      :student-tab="studentTab"
-      :tab-badge="isStudent ? studentTodoCount : teacherAssignmentCount"
-      :show-shell-switch="showShellSwitch"
-      @update:teacher-tab="ls.setTeacherTab"
-      @update:student-tab="ls.setStudentTab"
-      @update:mode="ls.setShellMode"
-    />
-
-    <div class="ls-app__body">
-      <div class="ls-app__inner">
-        <p
-          v-if="loading"
-          class="ls-muted"
-        >
-          <I18nText k="common.loading" />
-        </p>
-
-        <section
-          v-else-if="isStudent && mustChangePassword"
-          class="ls-gate"
-        >
-          <h2><I18nText k="learningSpace.changePasswordTitle" /></h2>
-          <p class="ls-muted"><I18nText k="learningSpace.changePasswordHint" /></p>
-          <div
-            class="ls-form-grid"
-            style="margin-top: 1rem"
-          >
-            <label class="ls-field">
-              <I18nText k="auth.modal.newPassword" />
-              <input
-                v-model="newPassword"
-                type="password"
-                autocomplete="new-password"
-              />
-            </label>
-            <label class="ls-field">
-              <I18nText k="auth.modal.confirmPassword" />
-              <input
-                v-model="confirmPassword"
-                type="password"
-                autocomplete="new-password"
-              />
-            </label>
-            <button
-              type="button"
-              class="ls-btn ls-btn--primary"
-              :disabled="
-                changingPassword || newPassword.length < 6 || newPassword !== confirmPassword
-              "
-              @click="onChangePassword"
-            >
-              <I18nText k="learningSpace.savePassword" />
-            </button>
-          </div>
-        </section>
-
-        <LearningSpaceTeacherBody v-else-if="isPilot" />
-        <LearningSpaceStudentBody v-else-if="isStudent" />
-
-        <section
-          v-else-if="!loading"
-          class="ls-empty"
-        >
-          <I18nText k="learningSpace.noAccess" />
-        </section>
+    <LearningSpaceStudentPreviewChrome v-if="isStudentPreview">
+      <LearningSpaceHeader
+        v-if="showLsHeader"
+        mode="student"
+        :teacher-tab="teacherTab"
+        :student-tab="studentTab"
+        :tab-badge="studentTodoCount"
+        :show-shell-switch="false"
+        @update:teacher-tab="ls.setTeacherTab"
+        @update:student-tab="ls.setStudentTab"
+        @update:mode="ls.setShellMode"
+      />
+      <div class="ls-app__body">
+        <div class="ls-app__inner">
+          <LearningSpaceStudentBody />
+        </div>
       </div>
-    </div>
+    </LearningSpaceStudentPreviewChrome>
+
+    <template v-else>
+      <LearningSpaceHeader
+        v-if="showLsHeader"
+        :mode="isStudent ? 'student' : 'teacher'"
+        :teacher-tab="teacherTab"
+        :student-tab="studentTab"
+        :tab-badge="isStudent ? studentTodoCount : teacherAssignmentCount"
+        :show-shell-switch="showShellSwitch"
+        @update:teacher-tab="ls.setTeacherTab"
+        @update:student-tab="ls.setStudentTab"
+        @update:mode="ls.setShellMode"
+      />
+
+      <div class="ls-app__body">
+        <div class="ls-app__inner">
+          <p
+            v-if="loading"
+            class="ls-muted"
+          >
+            <I18nText k="common.loading" />
+          </p>
+
+          <section
+            v-else-if="isStudent && mustChangePassword"
+            class="ls-gate"
+          >
+            <h2><I18nText k="learningSpace.changePasswordTitle" /></h2>
+            <p class="ls-muted"><I18nText k="learningSpace.changePasswordHint" /></p>
+            <div
+              class="ls-form-grid"
+              style="margin-top: 1rem"
+            >
+              <label class="ls-field">
+                <I18nText k="auth.modal.newPassword" />
+                <input
+                  v-model="newPassword"
+                  type="password"
+                  autocomplete="new-password"
+                />
+              </label>
+              <label class="ls-field">
+                <I18nText k="auth.modal.confirmPassword" />
+                <input
+                  v-model="confirmPassword"
+                  type="password"
+                  autocomplete="new-password"
+                />
+              </label>
+              <button
+                type="button"
+                class="ls-btn ls-btn--primary"
+                :disabled="
+                  changingPassword || newPassword.length < 6 || newPassword !== confirmPassword
+                "
+                @click="onChangePassword"
+              >
+                <I18nText k="learningSpace.savePassword" />
+              </button>
+            </div>
+          </section>
+
+          <LearningSpaceTeacherBody v-else-if="isPilot" />
+          <LearningSpaceStudentBody v-else-if="isStudent" />
+
+          <section
+            v-else-if="!loading"
+            class="ls-empty"
+          >
+            <I18nText k="learningSpace.noAccess" />
+          </section>
+        </div>
+      </div>
+    </template>
 
     <LearningSpaceAssignModal
       v-model="showCreateForm"

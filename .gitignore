@@ -297,6 +297,14 @@ frontend/public/downloads/mindgraph-file-reader.zip
 frontend/public/fonts/*
 !frontend/public/fonts/README.md
 
+# Playwright local auth + isolated e2e deps (optional; not in CI)
+frontend/e2e/.auth/
+frontend/e2e/node_modules/
+frontend/e2e/test-results/
+frontend/e2e/playwright-report/
+frontend/test-results/
+frontend/playwright-report/
+
 # Wan I2V / T2I scratch (mp4s, frames, stills, task ids)
 .wan-work/
 scripts/training_roles/.work/

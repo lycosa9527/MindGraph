@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>学习空间 · 整壳学生端预览（设计效果）</title>
+  <style>
+    :root {
+      --indigo: #5b5ce2;
+      --indigo-soft: #eef0ff;
+      --indigo-ring: #c7c9f8;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #e8eaef;
+      --bg: #f4f5f7;
+      --surface: #fff;
+      --shadow: 0 1px 2px rgb(17 24 39 / 0.04), 0 4px 16px rgb(17 24 39 / 0.03);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: #e8eaf0;
+    }
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      display: grid;
+      gap: 14px;
+    }
+    .intro {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #374151;
+    }
+    .intro h1 { margin: 0 0 6px; font-size: 18px; }
+    .steps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .steps button {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .steps button.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #fff;
+    }
+
+    .shell {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse 80% 50% at 100% -10%, rgb(91 92 226 / 0.06), transparent 55%),
+        var(--bg);
+      min-height: 760px;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+
+    /* Teacher header */
+    .hdr {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 16px 0;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .brand { font-size: 13px; font-weight: 700; }
+    .tabs {
+      display: flex;
+      gap: 3px;
+      background: rgb(255 255 255 / 0.75);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 3px;
+    }
+    .tab {
+      border: 0;
+      background: transparent;
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab.active {
+      background: #fff;
+      color: var(--indigo);
+      box-shadow: var(--shadow);
+    }
+
+    .main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 16px 28px;
+    }
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .page-head h2 { margin: 0 0 4px; font-size: 20px; }
+    .page-head p { margin: 0; font-size: 13px; color: var(--muted); }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 650;
+      color: #374151;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #fff;
+    }
+    .btn-preview {
+      border-color: var(--indigo-ring);
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      position: relative;
+    }
+    .callout {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 230px;
+      background: #111827;
+      color: #f9fafb;
+      font-size: 12px;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 10px;
+      z-index: 6;
+      box-shadow: 0 12px 28px rgb(0 0 0 / 0.25);
+    }
+    .callout::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      right: 40px;
+      width: 12px;
+      height: 12px;
+      background: #111827;
+      transform: rotate(45deg);
+    }
+
+    .class-row { display: grid; grid-template-columns: 220px 1fr; gap: 12px; }
+    @media (max-width: 720px) { .class-row { grid-template-columns: 1fr; } }
+    .class-card {
+      text-align: left;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+    .class-card.active { border-color: var(--indigo-ring); box-shadow: 0 0 0 2px var(--indigo-soft); }
+    .class-card strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .class-card span { font-size: 12px; color: var(--muted); }
+    .roster {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+    .roster h3 { margin: 0 0 8px; font-size: 14px; }
+    .roster table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .roster th, .roster td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+    .roster th { color: var(--muted); font-weight: 600; }
+
+    /* Preview mode */
+    .preview-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 10px 16px 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #111827;
+      color: #f9fafb;
+      font-size: 13px;
+    }
+    .shell.previewing .preview-banner { display: flex; }
+    .shell.previewing .teacher-only { display: none !important; }
+    .shell.previewing .student-shell { display: block; }
+    .student-shell { display: none; }
+    .banner-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+    .banner-left .sub { color: #d1d5db; }
+    .seg {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: #374151;
+      gap: 2px;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #9ca3af;
+      cursor: pointer;
+    }
+    .seg button.active { background: #fff; color: #111; }
+    .exit {
+      border: 0;
+      background: #fff;
+      color: #111;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stu-frame {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 16px 24px;
+      transition: max-width 0.2s ease;
+    }
+    .shell.phone .stu-frame {
+      max-width: 390px;
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+    .shell.phone .stu-metrics {
+      grid-template-columns: 1fr 1fr;
+    }
+    .shell.phone .stu-head {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .shell.phone .stu-actions { justify-content: stretch; }
+    .shell.phone .stu-actions .btn { flex: 1; text-align: center; }
+    .shell.phone .asg-grid { grid-template-columns: 1fr; }
+
+    .stu-tabs { margin-bottom: 12px; }
+    .stu-head h2 { margin: 0 0 4px; font-size: 20px; }
+    .stu-head p { margin: 0; font-size: 13px; color: var(--muted); }
+    .stu-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .metric {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+    .metric .label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .metric .value { font-size: 22px; font-weight: 700; margin-top: 4px; color: var(--indigo); }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+    .pill {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pill.active { background: var(--indigo-soft); color: var(--indigo); border-color: var(--indigo-ring); }
+
+    .asg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .asg {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+    .asg h3 { margin: 0 0 6px; font-size: 15px; }
+    .asg p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .asg .row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 8px; }
+    .chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fff7ed;
+      color: #c2410c;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .empty {
+      background: #fff;
+      border: 1px dashed #d1d5db;
+      border-radius: 14px;
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .detail { display: none; }
+    .detail.show { display: block; }
+    .list-view.hide { display: none; }
+    .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-disabled {
+      background: #c7c9f8 !important;
+      border-color: #c7c9f8 !important;
+      color: #fff !important;
+      cursor: not-allowed;
+    }
+    .panel { display: none; }
+    .panel.show { display: block; }
+
+    .note-bar {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #6b7280;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="intro">
+      <h1>整壳预览效果 · 该班完整学生端</h1>
+      <p>
+        入口在教师「班级」页。点开后整页换成学生壳（首页 / 班级作业 / 我的作品），复用学生端结构；
+        顶栏预览条可切电脑版 / 手机版（同一套界面，宽度与排版不同）。「去做作业」在预览里不可提交。
+      </p>
+      <div class="steps">
+        <button type="button" class="active" data-step="1">① 入口：班级页</button>
+        <button type="button" data-step="2">② 预览 · 电脑版首页</button>
+        <button type="button" data-step="3">③ 班级作业列表</button>
+        <button type="button" data-step="4">④ 作业详情</button>
+        <button type="button" data-step="5">⑤ 手机版</button>
+        <button type="button" data-step="6">⑥ 我的作品（空）</button>
+      </div>
+    </div>
+
+    <div class="shell" id="shell">
+      <div class="preview-banner">
+        <div class="banner-left">
+          <strong>正在预览学生端</strong>
+          <span class="sub">· 三年级 1 班 · 仅供查看</span>
+          <div class="seg" id="seg">
+            <button type="button" class="active" data-mode="desk">电脑版</button>
+            <button type="button" data-mode="phone">手机版</button>
+          </div>
+        </div>
+        <button type="button" class="exit" id="btn-exit">退出预览</button>
+      </div>
+
+      <!-- Teacher chrome -->
+      <div class="hdr teacher-only">
+        <div class="brand">学习空间</div>
+        <div class="tabs">
+          <span class="tab">工作台</span>
+          <span class="tab">作业</span>
+          <span class="tab active">班级</span>
+        </div>
+      </div>
+
+      <div class="main teacher-only" id="teacher-classes">
+        <div class="page-head">
+          <div>
+            <h2>班级</h2>
+            <p>查看花名册与班级码。预览学生端看该班完整学习空间。</p>
+          </div>
+          <button type="button" class="btn btn-preview" id="btn-enter">
+            预览学生端
+            <div class="callout" id="callout">主入口：班级页，对应当前选中班级。无班级时禁用。</div>
+          </button>
+        </div>
+        <div class="class-row">
+          <div>
+            <button type="button" class="class-card active">
+              <strong>三年级 1 班</strong>
+              <span>班级码 AB12 · 28 人</span>
+            </button>
+            <button type="button" class="class-card" style="margin-top:8px;opacity:.75">
+              <strong>三年级 2 班</strong>
+              <span>班级码 CD34 · 26 人</span>
+            </button>
+          </div>
+          <div class="roster">
+            <h3>花名册 · 三年级 1 班</h3>
+            <table>
+              <thead><tr><th>姓名</th><th>身份</th></tr></thead>
+              <tbody>
+                <tr><td>张三</td><td>班级学生</td></tr>
+                <tr><td>李四</td><td>班级学生</td></tr>
+                <tr><td>王五</td><td>导入学员</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student shell (preview) -->
+      <div class="student-shell" id="student-shell">
+        <div class="hdr">
+          <div class="brand">学习空间</div>
+          <div class="tabs" id="stu-tabs">
+            <button type="button" class="tab active" data-stab="home">首页</button>
+            <button type="button" class="tab" data-stab="asg">班级作业</button>
+            <button type="button" class="tab" data-stab="works">我的作品</button>
+          </div>
+        </div>
+
+        <div class="stu-frame">
+          <div class="panel show" id="panel-home">
+            <div class="stu-head">
+              <h2>早上好，预览同学</h2>
+              <p>三年级 1 班 · AB12</p>
+            </div>
+            <div class="stu-metrics">
+              <div class="metric"><div class="label">待完成</div><div class="value">2</div></div>
+              <div class="metric"><div class="label">已提交</div><div class="value">1</div></div>
+              <div class="metric"><div class="label">我的作品</div><div class="value">0</div></div>
+              <div class="metric"><div class="label">即将截止</div><div class="value">1</div></div>
+            </div>
+            <p class="note-bar">指标由该班已发布作业推导，不是某个真实学生账号。</p>
+          </div>
+
+          <div class="panel" id="panel-asg">
+            <div class="list-view" id="asg-list">
+              <div class="stu-head">
+                <h2>班级作业</h2>
+                <p>查看本班作业并完成提交</p>
+              </div>
+              <div class="pills">
+                <span class="pill active">全部</span>
+                <span class="pill">待完成</span>
+                <span class="pill">已提交</span>
+                <span class="pill">紧急</span>
+              </div>
+              <div class="asg-grid">
+                <article class="asg" data-open-detail>
+                  <h3>水循环概念图</h3>
+                  <p>截止：2026-12-20 23:59</p>
+                  <div class="row">
+                    <span class="chip">未开始</span>
+                    <button type="button" class="btn btn-primary" style="padding:6px 10px;font-size:12px">查看作业</button>
+                  </div>
+                </article>
+                <article class="asg" data-open-detail>
+                  <h3>植物分类树状图</h3>
+                  <p>截止：2026-12-18 18:00</p>
+                  <div class="row">
+                    <span class="chip">未开始</span>
+                    <button type="button" class="btn btn-primary" style="padding:6px 10px;font-size:12px">查看作业</button>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="detail" id="asg-detail">
+              <button type="button" class="btn" id="btn-back-list" style="margin-bottom:10px;border:0;background:transparent;color:var(--indigo);padding:0">‹ 返回列表</button>
+              <div class="stu-head stu-head--detail" style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
+                <div>
+                  <div class="chip">未开始</div>
+                  <h2 style="margin-top:8px">水循环概念图</h2>
+                  <p>概念图 · 截止 2026-12-20 23:59 · 发布人 试点教师测试</p>
+                </div>
+                <div class="detail-actions stu-actions">
+                  <button type="button" class="btn">查看要求</button>
+                  <button type="button" class="btn btn-primary btn-disabled" disabled>去做作业</button>
+                </div>
+              </div>
+              <div class="asg" style="margin-top:12px;cursor:default">
+                <h3 style="font-size:13px">作业说明</h3>
+                <p style="margin-top:6px;font-size:13px;color:#374151">用概念图画出水的三态变化与常见过程，标出蒸发、凝结、降水。</p>
+              </div>
+              <div class="empty" style="margin-top:10px;padding:14px">提交后可在班级作品墙查看同学作品。预览不加载真实提交。</div>
+            </div>
+          </div>
+
+          <div class="panel" id="panel-works">
+            <div class="stu-head">
+              <h2>我的作品</h2>
+              <p>已提交并保留在作品集中的图示</p>
+            </div>
+            <div class="empty" style="margin-top:14px">
+              预览模式不展示真实学生作品。<br />退出预览后，学生账号登录可看到本人作品集。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const shell = document.getElementById('shell')
+    const callout = document.getElementById('callout')
+    const stepBtns = document.querySelectorAll('.steps button')
+    const stuTabs = document.getElementById('stu-tabs')
+    const panels = {
+      home: document.getElementById('panel-home'),
+      asg: document.getElementById('panel-asg'),
+      works: document.getElementById('panel-works'),
+    }
+    const asgList = document.getElementById('asg-list')
+    const asgDetail = document.getElementById('asg-detail')
+
+    function setMode(mode) {
+      document.querySelectorAll('#seg button').forEach((b) => {
+        b.classList.toggle('active', b.dataset.mode === mode)
+      })
+      shell.classList.toggle('phone', mode === 'phone')
+    }
+
+    function setStuTab(id) {
+      stuTabs.querySelectorAll('.tab').forEach((t) => {
+        t.classList.toggle('active', t.dataset.stab === id)
+      })
+      Object.entries(panels).forEach(([key, el]) => {
+        el.classList.toggle('show', key === id)
+      })
+      if (id !== 'asg') {
+        asgList.classList.remove('hide')
+        asgDetail.classList.remove('show')
+      }
+    }
+
+    function enterPreview() {
+      shell.classList.add('previewing')
+      callout.style.display = 'none'
+      setStuTab('home')
+      setMode('desk')
+    }
+
+    function exitPreview() {
+      shell.classList.remove('previewing')
+      shell.classList.remove('phone')
+      setMode('desk')
+      callout.style.display = 'block'
+      asgList.classList.remove('hide')
+      asgDetail.classList.remove('show')
+    }
+
+    function setStep(step) {
+      stepBtns.forEach((b) => b.classList.toggle('active', b.dataset.step === step))
+      if (step === '1') {
+        exitPreview()
+        return
+      }
+      enterPreview()
+      if (step === '2') {
+        setStuTab('home')
+        setMode('desk')
+      } else if (step === '3') {
+        setStuTab('asg')
+        setMode('desk')
+        asgList.classList.remove('hide')
+        asgDetail.classList.remove('show')
+      } else if (step === '4') {
+        setStuTab('asg')
+        setMode('desk')
+        asgList.classList.add('hide')
+        asgDetail.classList.add('show')
+      } else if (step === '5') {
+        setStuTab('home')
+        setMode('phone')
+      } else if (step === '6') {
+        setStuTab('works')
+        setMode('desk')
+      }
+    }
+
+    document.getElementById('btn-enter').addEventListener('click', () => {
+      enterPreview()
+      stepBtns.forEach((b) => b.classList.toggle('active', b.dataset.step === '2'))
+    })
+    document.getElementById('btn-exit').addEventListener('click', () => {
+      exitPreview()
+      stepBtns.forEach((b) => b.classList.toggle('active', b.dataset.step === '1'))
+    })
+    document.getElementById('seg').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-mode]')
+      if (btn) setMode(btn.dataset.mode)
+    })
+    stuTabs.addEventListener('click', (e) => {
+      const tab = e.target.closest('.tab[data-stab]')
+      if (tab) setStuTab(tab.dataset.stab)
+    })
+    document.querySelectorAll('[data-open-detail]').forEach((el) => {
+      el.addEventListener('click', () => {
+        asgList.classList.add('hide')
+        asgDetail.classList.add('show')
+        stepBtns.forEach((b) => b.classList.toggle('active', b.dataset.step === '4'))
+      })
+    })
+    document.getElementById('btn-back-list').addEventListener('click', () => {
+      asgList.classList.remove('hide')
+      asgDetail.classList.remove('show')
+      stepBtns.forEach((b) => b.classList.toggle('active', b.dataset.step === '3'))
+    })
+    stepBtns.forEach((b) => b.addEventListener('click', () => setStep(b.dataset.step)))
+  </script>
+</body>
+</html>

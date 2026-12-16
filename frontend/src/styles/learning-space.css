@@ -2646,3 +2646,55 @@ textarea.ls-control {
   justify-content: space-between;
   gap: 0.5rem;
 }
+
+/* Teacher whole-shell student preview */
+.ls-student-preview {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.ls-student-preview__banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  margin: 0.75rem 1.5rem 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.75rem;
+  background: #111827;
+  color: #f9fafb;
+  font-size: 0.8125rem;
+  z-index: 25;
+}
+
+.ls-student-preview__banner-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.ls-student-preview__banner-sub {
+  color: #d1d5db;
+}
+
+.ls-student-preview__exit {
+  background: #fff !important;
+  color: #111827 !important;
+  border-color: #fff !important;
+  flex-shrink: 0;
+}
+
+.ls-student-preview__frame {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+}

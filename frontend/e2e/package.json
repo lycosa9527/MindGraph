@@ -1,0 +1,9 @@
+{
+  "name": "mindgraph-frontend-e2e",
+  "private": true,
+  "description": "Optional isolated Playwright deps (not part of frontend CI npm ci).",
+  "type": "module",
+  "dependencies": {
+    "@playwright/test": "1.57.0"
+  }
+}

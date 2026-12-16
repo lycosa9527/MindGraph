@@ -292,6 +292,9 @@ export default defineConfig({
       '@vue-flow/core',
       '@vue-flow/background',
       '@vue-flow/minimap',
+      // Learning Space deadline field. Without this, the first /learning-space
+      // visit discovers the date-picker CSS, then Vite reloads the whole page.
+      'element-plus/es/components/date-picker/style/css',
     ],
     // 插入公式: do not prebundle mathlive into .vite/deps/mathlive.js — that
     // URL 404s/504s when the dep cache is stale (WSL /mnt vs ~/src).
