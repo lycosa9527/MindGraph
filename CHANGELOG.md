@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Tests
 
 - [`frontend/tests/studentPreviewAdapter.spec.ts`](frontend/tests/studentPreviewAdapter.spec.ts), [`frontend/tests/learningSpacePreviewStore.spec.ts`](frontend/tests/learningSpacePreviewStore.spec.ts), and [`frontend/tests/learningSpaceStudentPreview.spec.ts`](frontend/tests/learningSpaceStudentPreview.spec.ts) cover adapter, store gates, and chrome. [`frontend/e2e/learning-space-teacher-student-preview.spec.ts`](frontend/e2e/learning-space-teacher-student-preview.spec.ts) exercises the live stack when `PLAYWRIGHT_STORAGE_STATE` is set.
-- [`frontend/tests/classAdminForm.spec.ts`](frontend/tests/classAdminForm.spec.ts), [`frontend/e2e/learning-space-create-class.spec.ts`](frontend/e2e/learning-space-create-class.spec.ts), and [`frontend/e2e/learning-space-create-class-permissions.spec.ts`](frontend/e2e/learning-space-create-class-permissions.spec.ts) cover in-shell create/import and who sees the buttons.
+- [`frontend/tests/classAdminForm.spec.ts`](frontend/tests/classAdminForm.spec.ts), [`frontend/e2e/learning-space-frontend-create-class.spec.ts`](frontend/e2e/learning-space-frontend-create-class.spec.ts), and [`frontend/e2e/learning-space-create-class-permissions.spec.ts`](frontend/e2e/learning-space-create-class-permissions.spec.ts) cover in-shell create/import and who sees the buttons.
 - [`frontend/tests/learningShowcaseChromeCollapse.spec.ts`](frontend/tests/learningShowcaseChromeCollapse.spec.ts) covers showcase chrome collapse and expand.
 
 ## [5.180.245] - 2026-12-15
