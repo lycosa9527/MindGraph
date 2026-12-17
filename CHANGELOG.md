@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.278] - 2026-12-17
+
+> **MindSchool caption translation asks Chrome only for languages its on-device translator publishes.**
+
+### Fixed
+
+- **Caption languages** — Opening a lesson no longer asks Chrome to translate into every interface language. Chrome logged a warning for each language it cannot translate, and those choices never appeared. The menu now offers the published Translator languages, including Traditional Chinese as `zh-Hant`.
+
+### Tests
+
+- [`frontend/tests/courseCaptionLanguages.spec.ts`](frontend/tests/courseCaptionLanguages.spec.ts) covers the published-language filter and the Traditional Chinese tag.
+
 ## [5.180.277] - 2026-12-17
 
 > **MindSchool lesson segments load from the CDN after the server checks how far the learner has watched.**

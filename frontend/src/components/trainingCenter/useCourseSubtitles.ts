@@ -2,8 +2,13 @@ import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vu
 
 import { useElementSize } from '@vueuse/core'
 
-import { SUPPORTED_UI_LOCALES } from '@/i18n/supportedUiLocales'
 import type { LessonCue } from '@/utils/trainingCenterStudy'
+
+import {
+  captionTranslationLocales,
+  chromeCanTranslate,
+  chromeTranslatorTag,
+} from './courseCaptionLanguages'
 
 interface LanguagePair {
   sourceLanguage: string
@@ -54,18 +59,20 @@ export function useCourseSubtitles(
 
   onMounted(async () => {
     if (!api || typeof VTTCue === 'undefined') return
-    const choices = SUPPORTED_UI_LOCALES.filter((item) => item.enabled && item.code !== 'zh')
+    const choices = captionTranslationLocales()
     const supported = await Promise.all(
-      choices.map(async ({ code }) => {
+      choices.map(async ({ tag }) => {
         try {
-          const result = await api.availability(pair(code))
+          const result = await api.availability(pair(tag))
           return ['available', 'downloadable', 'downloading'].includes(result)
         } catch {
           return false
         }
       })
     )
-    targets.value = choices.filter((_, index) => supported[index])
+    targets.value = choices
+      .filter((_, index) => supported[index])
+      .map(({ code, nativeName }) => ({ code, nativeName }))
   })
 
   function reset() {
@@ -121,14 +128,14 @@ export function useCourseSubtitles(
   async function chooseLanguage(code: string) {
     reset()
     enabled.value = true
-    if (code === 'zh' || !api) return
+    if (code === 'zh' || !api || !chromeCanTranslate(code)) return
     language.value = code
     state.value = 'loading'
     controller = new AbortController()
     const { signal } = controller
     try {
       // Creation may download a language pack and must start inside the user's gesture.
-      const session = await api.create({ ...pair(code), signal })
+      const session = await api.create({ ...pair(chromeTranslatorTag(code)), signal })
       if (signal.aborted) {
         session.destroy()
         return
