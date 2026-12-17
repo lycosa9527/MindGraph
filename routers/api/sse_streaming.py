@@ -64,6 +64,7 @@ from services.mindmate.chain_of_thought import (
     MindmateThinkingGate,
     organization_shows_chain_of_thought,
 )
+from services.mindmate.scoped_chat import ScopedChat
 from services.mindmate.teaching_design_flag import (
     is_teaching_instruction_text,
     mindmate_meta_from_workflow_chunk,
@@ -90,12 +91,16 @@ async def _prestream_dify_user(
     current_user: Optional[User],
     request: Request,
     req: AIAssistantRequest,
+    scope: ScopedChat | None,
 ) -> str:
     """Resolve the Dify user, then close the session before the stream starts."""
     if current_user is None:
         return req.user_id
     async with request_rls_session(current_user, request) as db:
         await assert_student_ai_capability(db, current_user, request, "conversational_edit")
+        if scope is not None:
+            # The server verified the continuation. Do not probe web or MindBot history.
+            return scope.dify_user_id
         if not hasattr(current_user, "id"):
             return req.user_id
         try:
@@ -140,6 +145,20 @@ async def ai_assistant_stream(
     This is the CRITICAL endpoint for supporting 100+ concurrent SSE connections.
     Uses AsyncDifyClient for non-blocking streaming.
     """
+    return await mindmate_stream_response(req, request, current_user, x_language=x_language)
+
+
+async def mindmate_stream_response(
+    req: AIAssistantRequest,
+    request: Request,
+    current_user: Optional[User],
+    *,
+    x_language: Optional[str],
+    scope: ScopedChat | None = None,
+) -> StreamingResponse:
+    """Shared MindMate turn. Only trusted server callers can supply a private scope."""
+    if scope is not None and current_user is None:
+        raise HTTPException(status_code=401, detail="Authentication required")
 
     # Get language for error messages
     accept_language = request.headers.get("Accept-Language", "")
@@ -147,7 +166,7 @@ async def ai_assistant_stream(
 
     # Reads finish and the session closes here. The Dify body must not keep a
     # transaction open past idle_in_transaction_session_timeout.
-    dify_user_id = await _prestream_dify_user(current_user, request, req)
+    dify_user_id = await _prestream_dify_user(current_user, request, req, scope)
 
     # Get message
     message = req.message.strip()
@@ -169,7 +188,8 @@ async def ai_assistant_stream(
 
     # Handle Dify conversation opener trigger
     # When message is "start" with no conversation_id, this triggers Dify's opener
-    if message.lower() == "start" and not req.conversation_id:
+    is_opener = scope is None and message.lower() == "start" and not req.conversation_id
+    if is_opener:
         logger.debug("[MindMate] Conversation opener triggered for user %s", req.user_id)
         logger.debug("[MindMate] Dify will respond with configured opening message")
 
@@ -196,8 +216,8 @@ async def ai_assistant_stream(
         dify_client.api_url,
     )
 
-    message_preview = message[:50] + "..."
-    logger.debug("AI assistant request from user %s: %s", req.user_id, message_preview)
+    if scope is None:
+        logger.debug("AI assistant request from user %s: %s...", req.user_id, message[:50])
 
     # Get user info for token tracking
     user_id_for_tracking = None
@@ -209,13 +229,14 @@ async def ai_assistant_stream(
     stream_inputs: Dict[str, Any] = dict(req.inputs or {})
     apply_diagram_input(stream_inputs)
     stream_inputs["mg_dify_user"] = dify_user_id
-    if req.conversation_id:
-        stream_inputs["mg_conversation_id"] = req.conversation_id
+    turn_id = stream_target.upstream_conversation_id if scope is not None else req.conversation_id
+    if turn_id:
+        stream_inputs["mg_conversation_id"] = turn_id
     await apply_persona_inputs_for_organization_id(stream_inputs, organization_id_for_dify)
     apply_turn_output_language(stream_inputs, current_user, req.language)
 
     show_chain_of_thought = False
-    if organization_id_for_dify is not None:
+    if scope is None and organization_id_for_dify is not None:
         cached_org = await org_cache.get_by_id(organization_id_for_dify)
         show_chain_of_thought = organization_shows_chain_of_thought(cached_org)
     thinking_gate = MindmateThinkingGate(show_chain_of_thought)
@@ -226,7 +247,7 @@ async def ai_assistant_stream(
             dify_user_id=dify_user_id,
             user_id=int(current_user.id),
             organization_id=organization_id_for_tracking,
-            conversation_id=req.conversation_id,
+            conversation_id=turn_id,
         )
 
     async def generate():
@@ -261,18 +282,7 @@ async def ai_assistant_stream(
         reply_parts: list[str] = []
         handoff_hold = HomeLibraryHandoffHold()
         emitted_teaching_meta = False
-        skip_activity_log = message.lower() == "start" and not req.conversation_id
-
-        try:
-            await mindmate_streaming_begin()
-            streaming_counter_held = True
-        except BACKGROUND_INFRA_ERRORS:
-            logger.exception(
-                "[STREAM] mindmate_streaming_begin failed after stream_open | user=%s",
-                req.user_id,
-            )
-            yield _internal_error_sse(lang)
-            return
+        scoped_end: dict[str, str] | None = None
 
         if user_id_for_tracking is not None:
             try:
@@ -304,6 +314,8 @@ async def ai_assistant_stream(
                 return
 
         try:
+            await mindmate_streaming_begin()
+            streaming_counter_held = True
             client = dify_client
 
             dify_files = None
@@ -320,8 +332,8 @@ async def ai_assistant_stream(
                 files_count = len(dify_files)
                 logger.debug("[STREAM] Attached %s files to request", files_count)
 
-            message_preview = message[:50] + "..."
-            logger.debug("[STREAM] Starting async stream_chat for message: %s", message_preview)
+            if scope is None:
+                logger.debug("[STREAM] Starting async stream_chat for message: %s...", message[:50])
             # A 主服务器 conversation id is unknown on 备用服务器. The resolver drops
             # it for that turn. A thread that already lives on the chosen server,
             # including one opened on 备用服务器 during the outage, keeps its id.
@@ -344,7 +356,8 @@ async def ai_assistant_stream(
                     continue
                 chunk_count += 1
                 event_type = chunk.get("event", "unknown")
-                logger.debug("[STREAM] Received chunk %s: %s", chunk_count, event_type)
+                if scope is None:
+                    logger.debug("[STREAM] Received chunk %s: %s", chunk_count, event_type)
 
                 chunk_conversation_id = chunk.get("conversation_id")
                 if chunk_conversation_id and chunk_conversation_id != captured_conversation_id:
@@ -361,6 +374,15 @@ async def ai_assistant_stream(
                             organization_id=organization_id_for_tracking,
                             conversation_id=captured_conversation_id,
                         )
+
+                if scope is not None:
+                    # Workflow nodes, thoughts, errors and metadata can echo all Start
+                    # inputs. Only pass visible text and a signed continuation to the UI.
+                    if event_type == "error":
+                        yield _internal_error_sse(lang)
+                        return
+                    if event_type not in ("message", "message_replace", "message_end"):
+                        continue
 
                 if event_type == "message_replace":
                     thinking_gate.on_message_replace()
@@ -386,6 +408,11 @@ async def ai_assistant_stream(
                             if visible:
                                 reply_parts.append(visible)
                             chunk = {**chunk, "answer": visible}
+                        if scope is not None:
+                            yield f"data: {json.dumps({'event': event_type, 'answer': visible})}\n\n"
+                            continue
+                    elif scope is not None:
+                        continue
 
                 if event_type == "message_end":
                     leftover = handoff_hold.flush()
@@ -397,7 +424,7 @@ async def ai_assistant_stream(
                                 "event": "message",
                                 "answer": rewritten,
                             }
-                            if captured_conversation_id:
+                            if scope is None and captured_conversation_id:
                                 preface_save["conversation_id"] = captured_conversation_id
                             yield f"data: {json.dumps(preface_save, ensure_ascii=False)}\n\n"
                     extra_thinking = thinking_gate.closing_thinking_delta()
@@ -407,20 +434,27 @@ async def ai_assistant_stream(
                             "event": "message",
                             "answer": extra_thinking,
                         }
-                        if captured_conversation_id:
+                        if scope is None and captured_conversation_id:
                             preface["conversation_id"] = captured_conversation_id
                         yield f"data: {json.dumps(preface, ensure_ascii=False)}\n\n"
-                    metadata = chunk.get("metadata", {})
-                    usage = metadata.get("usage", {})
-                    if usage:
+                    metadata = chunk.get("metadata")
+                    usage = metadata.get("usage") if isinstance(metadata, dict) else None
+                    if isinstance(usage, dict) and usage:
                         captured_usage = usage
-                        logger.debug("[STREAM] Captured Dify usage: %s", usage)
+                        if scope is None:
+                            logger.debug("[STREAM] Captured Dify usage: %s", usage)
+                    if scope is not None:
+                        scoped_end = {"event": "message_end"}
+                        owner_id = captured_conversation_id or turn_id
+                        if owner_id:
+                            scoped_end["conversation_id"] = scope.sign_conversation(owner_id, stream_target.server)
+                        continue
 
                 if event_type == "error" and dify_stream_chunk_is_upstream_outage(chunk):
                     outage_code = mindmate_upstream_error_code(on_backup=on_backup_server)
                     chunk = {**chunk, "error_type": outage_code}
                 yield f"data: {json.dumps(chunk)}\n\n"
-                if not emitted_teaching_meta:
+                if scope is None and not emitted_teaching_meta:
                     meta_event = mindmate_meta_from_workflow_chunk(chunk)
                     if meta_event:
                         yield f"data: {json.dumps(meta_event)}\n\n"
@@ -433,10 +467,14 @@ async def ai_assistant_stream(
                 if rewritten_tail:
                     reply_parts.append(rewritten_tail)
                     tail_event: Dict[str, Any] = {"event": "message", "answer": rewritten_tail}
-                    if captured_conversation_id:
+                    if scope is None and captured_conversation_id:
                         tail_event["conversation_id"] = captured_conversation_id
                     yield f"data: {json.dumps(tail_event, ensure_ascii=False)}\n\n"
-            if not emitted_teaching_meta and is_teaching_instruction_text("".join(reply_parts)):
+            if scope is not None and scoped_end is None:
+                no_chunk_response_sent = True
+                yield _internal_error_sse(lang)
+                return
+            if scope is None and not emitted_teaching_meta and is_teaching_instruction_text("".join(reply_parts)):
                 yield f"data: {json.dumps(mindmate_meta_payload())}\n\n"
 
             activity_total_tokens: Optional[int] = None
@@ -456,7 +494,7 @@ async def ai_assistant_stream(
                         usage_snapshot = build_mindmate_usage_snapshot(
                             user_id=int(user_id_for_tracking),
                             organization_id=organization_id_for_tracking,
-                            conversation_id=captured_conversation_id or req.conversation_id,
+                            conversation_id=captured_conversation_id or turn_id,
                             input_tokens=int(input_tokens),
                             output_tokens=int(output_tokens),
                             total_tokens=int(total_tokens) if total_tokens is not None else None,
@@ -472,7 +510,7 @@ async def ai_assistant_stream(
                             request_type="mindmate",
                             user_id=user_id_for_tracking,
                             organization_id=organization_id_for_tracking,
-                            conversation_id=captured_conversation_id or req.conversation_id,
+                            conversation_id=captured_conversation_id or turn_id,
                             endpoint_path="/api/ai_assistant/stream",
                             response_time=response_time,
                             success=True,
@@ -505,17 +543,20 @@ async def ai_assistant_stream(
                 except BACKGROUND_INFRA_ERRORS as coin_error:
                     logger.warning("[STREAM] Thinking coin settle failed: %s", coin_error)
 
-            if user_id_for_tracking and not skip_activity_log:
+            if user_id_for_tracking and not is_opener:
                 schedule_user_usage_activity(
                     user_id=int(user_id_for_tracking),
                     organization_id=organization_id_for_tracking,
                     source="mindmate",
                     action="chat_turn",
                     prompt_preview=message,
-                    reply_preview="".join(reply_parts) or None,
-                    conversation_id=captured_conversation_id or req.conversation_id,
+                    reply_preview=None if scope is not None else "".join(reply_parts) or None,
+                    conversation_id=captured_conversation_id or turn_id,
                     total_tokens=activity_total_tokens,
                 )
+
+            if scoped_end is not None:
+                yield f"data: {json.dumps(scoped_end)}\n\n"
 
             if chunk_count == 0:
                 logger.warning(
@@ -543,11 +584,10 @@ async def ai_assistant_stream(
             raise
 
         except BACKGROUND_INFRA_ERRORS as exc:
-            logger.error(
-                "[STREAM] AI assistant streaming error: %s",
-                exc,
-                exc_info=True,
-            )
+            if scope is not None:
+                logger.error("[STREAM] Private MindMate stream failed: %s", type(exc).__name__)
+            else:
+                logger.error("[STREAM] AI assistant streaming error: %s", exc, exc_info=True)
             yield _internal_error_sse(lang)
             no_chunk_response_sent = True
 
@@ -565,7 +605,7 @@ async def ai_assistant_stream(
         generate(),
         media_type="text/event-stream",
         headers={
-            "Cache-Control": "no-cache",
+            "Cache-Control": "private, no-store" if scope is not None else "no-cache",
             "X-Accel-Buffering": "no",
             "Connection": "keep-alive",
         },

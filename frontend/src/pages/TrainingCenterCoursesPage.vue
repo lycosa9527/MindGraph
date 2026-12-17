@@ -1,32 +1,62 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 
 import I18nText from '@/components/common/I18nText.vue'
-import TrainingCenterAuthor from '@/components/trainingCenter/TrainingCenterAuthor.vue'
-import { useNotifications } from '@/composables/core/useNotifications'
-import { type CenterProgram, fetchTrainingProgram } from '@/utils/trainingCenterApi'
+import CourseLanding from '@/components/trainingCenter/CourseLanding.vue'
+import {
+  type CenterActivity,
+  type CenterProgram,
+  fetchTrainingHistory,
+  fetchTrainingProgram,
+} from '@/utils/trainingCenterApi'
+import { lessonLocation } from '@/utils/trainingCenterNavigation'
+import { selectCourse } from '@/utils/trainingCenterProgress'
 
 const router = useRouter()
-const notify = useNotifications()
+const route = useRoute()
 const program = ref<CenterProgram | null>(null)
+const history = ref<CenterActivity[] | null>(null)
 const loading = ref(true)
+const historyLoading = ref(false)
 
 const visible = computed(() => program.value?.courses ?? [])
+const selected = computed(() => selectCourse(visible.value, route.query.course))
+
+async function loadHistory(): Promise<void> {
+  historyLoading.value = true
+  try {
+    history.value = (await fetchTrainingHistory()).items
+  } catch {
+    history.value = null
+  } finally {
+    historyLoading.value = false
+  }
+}
 
 async function load(): Promise<void> {
   loading.value = true
   try {
     program.value = await fetchTrainingProgram()
+    if (visible.value.length) void loadHistory()
   } catch {
-    notify.errorKey('trainingCenter.loadFailed')
+    program.value = null
   } finally {
     loading.value = false
   }
 }
 
-function openLesson(lessonId: string): void {
-  void router.push(`/certification/courses/${lessonId}`)
+function choose(course: string): void {
+  void router.replace({ query: { ...route.query, course } })
+}
+
+async function openLesson(lessonId: string): Promise<void> {
+  const course = visible.value.find((item) => item.lessons.some((lesson) => lesson.id === lessonId))
+  if (!course) return
+  if (route.query.course !== course.id) {
+    await router.replace({ query: { ...route.query, course: course.id } })
+  }
+  await router.push(lessonLocation(lessonId))
 }
 
 onMounted(() => {
@@ -35,85 +65,47 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="center-page">
-    <h1><I18nText k="trainingCenter.coursesTitle" /></h1>
-    <p><I18nText k="trainingCenter.coursesIntro" /></p>
-    <p v-if="loading"><I18nText k="certification.loading" /></p>
-    <p v-else-if="visible.length === 0"><I18nText k="trainingCenter.coursesEmpty" /></p>
-    <section
-      v-for="course in visible"
-      :key="course.id"
+  <div class="min-h-0 flex-1">
+    <div
+      class="course-space"
+      tabindex="0"
     >
-      <h2>{{ course.title }}</h2>
-      <p v-if="course.summary">{{ course.summary }}</p>
-      <ul>
-        <li
-          v-for="lesson in course.lessons"
-          :key="lesson.id"
+      <div class="course-shell">
+        <p
+          v-if="loading"
+          role="status"
         >
+          <I18nText k="certification.loading" />
+        </p>
+        <div
+          v-else-if="!program"
+          role="alert"
+        >
+          <p><I18nText k="trainingCenter.loadFailed" /></p>
           <button
             type="button"
-            @click="openLesson(lesson.id)"
+            class="course-action"
+            @click="load"
           >
-            {{ lesson.title }}
+            <I18nText k="trainingCenter.retry" />
           </button>
-          <span v-if="lesson.complete"><I18nText k="trainingCenter.complete" /></span>
-          <span v-else>
-            <I18nText
-              k="trainingCenter.progress"
-              :params="{
-                done: Math.round(lesson.credited_ms / 60000),
-                total: Math.round(lesson.required_ms / 60000),
-              }"
-            />
-          </span>
-        </li>
-      </ul>
-    </section>
-    <TrainingCenterAuthor
-      v-if="program?.author"
-      :program="program"
-      @saved="load"
-    />
+        </div>
+        <p v-else-if="!selected">
+          <I18nText k="trainingCenter.coursesEmpty" />
+        </p>
+        <CourseLanding
+          v-else
+          :courses="visible"
+          :selected="selected"
+          :history="history"
+          :history-loading="historyLoading"
+          @choose="choose"
+          @open="openLesson"
+          @retry-history="loadHistory"
+        />
+      </div>
+    </div>
   </div>
 </template>
 
-<style scoped>
-.center-page {
-  height: 100%;
-  overflow: auto;
-  padding: 24px;
-  background: #fafaf9;
-}
-
-.center-page h1 {
-  margin: 0 0 8px;
-  font-size: 22px;
-}
-
-.center-page h2 {
-  margin: 24px 0 8px;
-  font-size: 16px;
-}
-
-.center-page p {
-  margin: 0 0 12px;
-  max-width: 40rem;
-}
-
-.center-page ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-width: 40rem;
-}
-
-.center-page li {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-</style>
+<style src="@/components/trainingCenter/courseSpace.css"></style>

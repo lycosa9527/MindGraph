@@ -1,355 +1,312 @@
 <script setup lang="ts">
-/**
- * Author bank. Draw counts save only when the pool is large enough to shuffle.
- */
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
+import { onBeforeRouteLeave } from 'vue-router'
 
+import { useEventListener } from '@vueuse/core'
+
+import { CheckCircle2, CircleAlert, RefreshCw, Shuffle, SlidersHorizontal } from '@lucide/vue'
+
+import QuestionBank from '@/components/certification/QuestionBank.vue'
+import '@/components/certification/assessment.css'
+import '@/components/certification/management.css'
 import I18nText from '@/components/common/I18nText.vue'
-import { useNotifications } from '@/composables/core/useNotifications'
+import { useLanguage } from '@/composables/core/useLanguage'
 import {
   type CertLibrary,
   type CertOverlap,
-  addCertQuestion,
   fetchCertLibrary,
   fetchCertOverlap,
-  retireCertQuestion,
   saveCertBlueprint,
 } from '@/utils/certificationApi'
 
-const notify = useNotifications()
-
+const { t } = useLanguage()
 const library = ref<CertLibrary | null>(null)
+const loading = ref(true)
+const failed = ref(false)
+const saving = ref(false)
+const editing = ref(false)
+const bankBusy = ref(false)
+const busy = computed(() => saving.value || bankBusy.value)
 const overlap = ref<CertOverlap | null>(null)
-const busy = ref(false)
-const topic = ref('theory')
-const familyKey = ref('')
-const stemZh = ref('')
-const stemEn = ref('')
-const choiceZh = ref(['', '', '', ''])
-const correctIndex = ref(0)
-const passPercent = ref(80)
-const minutes = ref(20)
-const theoryCount = ref(3)
-const platformCount = ref(2)
+const errorKey = ref('')
+const saved = ref(false)
+const fields = [
+  { name: 'pass_percent', key: 'certification.passMark', max: 100 },
+  { name: 'minutes', key: 'trainingCenter.durationMinutes', max: 120 },
+] as const
 
-function explain(error: unknown): void {
-  const code = error instanceof Error ? error.message : ''
-  if (code === 'pool_too_small') {
-    notify.errorKey('certification.poolShort')
-    return
+function values(exam: CertLibrary['exam']) {
+  return {
+    pass_percent: exam.pass_percent,
+    minutes: exam.time_limit_seconds / 60,
   }
-  if (code === 'bad_question') {
-    notify.errorKey('certification.badQuestion')
-    return
-  }
-  notify.errorKey('certification.loadFailed')
+}
+const draft = ref<ReturnType<typeof values>>()
+const dirty = computed(() => {
+  if (!library.value || !draft.value) return false
+  const original = values(library.value.exam)
+  return fields.some(({ name }) => original[name] !== draft.value?.[name])
+})
+
+onBeforeRouteLeave(() => {
+  if (busy.value) return false
+  return (!dirty.value && !editing.value) || window.confirm(t('certification.discard'))
+})
+useEventListener(window, 'beforeunload', (event) => {
+  if (dirty.value || editing.value || busy.value) event.preventDefault()
+})
+
+function resetFeedback(): void {
+  overlap.value = null
+  errorKey.value = ''
+  saved.value = false
+}
+
+function resetDraft(): void {
+  if (library.value) draft.value = values(library.value.exam)
+  resetFeedback()
 }
 
 async function load(): Promise<void> {
+  loading.value = true
+  failed.value = false
+  resetFeedback()
   try {
-    library.value = await fetchCertLibrary()
-    const exam = library.value.exam
-    passPercent.value = exam.pass_percent
-    minutes.value = Math.round(exam.time_limit_seconds / 60)
-    theoryCount.value = exam.theory_count
-    platformCount.value = exam.platform_count
-  } catch (error) {
-    explain(error)
-  }
-}
-
-async function saveExam(): Promise<void> {
-  busy.value = true
-  try {
-    await saveCertBlueprint({
-      pass_percent: passPercent.value,
-      time_limit_seconds: minutes.value * 60,
-      theory_count: theoryCount.value,
-      platform_count: platformCount.value,
-    })
-    notify.successKey('certification.saved')
-    await load()
-  } catch (error) {
-    explain(error)
+    const data = await fetchCertLibrary()
+    // Refreshing the bank must not discard an unsaved blueprint.
+    if (!dirty.value) draft.value = values(data.exam)
+    library.value = data
+  } catch {
+    failed.value = true
   } finally {
-    busy.value = false
+    loading.value = false
   }
 }
 
-async function add(): Promise<void> {
-  busy.value = true
+async function run(action: 'save' | 'sample'): Promise<void> {
+  if (!library.value || !draft.value || busy.value || failed.value || loading.value) return
+  if (action === 'sample' ? dirty.value : !dirty.value) return
+  saving.value = true
+  resetFeedback()
   try {
-    await addCertQuestion({
-      topic: topic.value,
-      family_key: familyKey.value.trim(),
-      stem_zh: stemZh.value.trim(),
-      stem_en: stemEn.value.trim() || stemZh.value.trim(),
-      choices: choiceZh.value.map((text) => ({ zh: text.trim(), en: text.trim() })),
-      correct_index: correctIndex.value,
-    })
-    familyKey.value = ''
-    stemZh.value = ''
-    stemEn.value = ''
-    choiceZh.value = ['', '', '', '']
-    notify.successKey('certification.saved')
-    await load()
+    if (action === 'sample') {
+      overlap.value = await fetchCertOverlap()
+    } else {
+      const { minutes, ...rules } = draft.value
+      const update = { ...rules, time_limit_seconds: Math.round(minutes * 60) }
+      await saveCertBlueprint(update)
+      Object.assign(library.value.exam, update)
+      resetDraft()
+      await load()
+      saved.value = true
+    }
   } catch (error) {
-    explain(error)
+    errorKey.value =
+      error instanceof Error && error.message === 'lesson_bank_unavailable'
+        ? 'certification.lessonBankUnavailable'
+        : 'certification.actionFailed'
   } finally {
-    busy.value = false
+    saving.value = false
   }
 }
 
-async function retire(questionId: string): Promise<void> {
-  busy.value = true
-  try {
-    await retireCertQuestion(questionId)
-    await load()
-  } catch (error) {
-    explain(error)
-  } finally {
-    busy.value = false
-  }
-}
-
-async function sample(): Promise<void> {
-  busy.value = true
-  try {
-    overlap.value = await fetchCertOverlap()
-  } catch (error) {
-    explain(error)
-  } finally {
-    busy.value = false
-  }
-}
-
-onMounted(() => {
-  void load()
-})
+onMounted(load)
 </script>
 
 <template>
-  <div class="cert-page">
-    <header>
-      <h1><I18nText k="certification.libraryTitle" /></h1>
-      <p><I18nText k="certification.libraryHint" /></p>
-    </header>
-
-    <section
-      v-if="library"
-      class="cert-card"
+  <div class="min-h-0 flex-1">
+    <div
+      class="course-space"
+      tabindex="0"
     >
-      <p>{{ library.exam.title }}</p>
-      <label>
-        <I18nText k="certification.passMark" />
-        <input
-          v-model.number="passPercent"
-          type="number"
-          min="1"
-          max="100"
-        />
-      </label>
-      <label>
-        <I18nText k="certification.minutes" />
-        <input
-          v-model.number="minutes"
-          type="number"
-          min="1"
-          max="120"
-        />
-      </label>
-      <label>
-        <I18nText k="certification.drawTheory" />
-        <input
-          v-model.number="theoryCount"
-          type="number"
-          min="1"
-          max="20"
-        />
-      </label>
-      <label>
-        <I18nText k="certification.drawPlatform" />
-        <input
-          v-model.number="platformCount"
-          type="number"
-          min="1"
-          max="20"
-        />
-      </label>
-      <button
-        type="button"
-        :disabled="busy"
-        @click="saveExam"
-      >
-        <I18nText k="certification.saveBlueprint" />
-      </button>
-      <button
-        type="button"
-        :disabled="busy"
-        @click="sample"
-      >
-        <I18nText k="certification.overlap" />
-      </button>
-      <p v-if="overlap">
-        <I18nText
-          k="certification.overlapResult"
-          :params="{ n: overlap.max_shared, size: overlap.paper_size }"
-        />
-      </p>
-    </section>
-
-    <section class="cert-card">
-      <h2><I18nText k="certification.addQuestion" /></h2>
-      <label>
-        <I18nText k="certification.topic" />
-        <select v-model="topic">
-          <option value="theory"><I18nText k="certification.topicTheory" /></option>
-          <option value="platform"><I18nText k="certification.topicPlatform" /></option>
-        </select>
-      </label>
-      <label>
-        <I18nText k="certification.family" />
-        <input
-          v-model="familyKey"
-          type="text"
-          maxlength="40"
-        />
-      </label>
-      <label>
-        <I18nText k="certification.stemZh" />
-        <input
-          v-model="stemZh"
-          type="text"
-          maxlength="400"
-        />
-      </label>
-      <label>
-        <I18nText k="certification.stemEn" />
-        <input
-          v-model="stemEn"
-          type="text"
-          maxlength="400"
-        />
-      </label>
-      <label
-        v-for="(_choice, index) in choiceZh"
-        :key="index"
-      >
-        <I18nText
-          k="certification.choice"
-          :params="{ n: index + 1 }"
-        />
-        <input
-          v-model="choiceZh[index]"
-          type="text"
-          maxlength="200"
-        />
-        <input
-          v-model="correctIndex"
-          type="radio"
-          :value="index"
-          name="correct"
-        />
-        <I18nText k="certification.correct" />
-      </label>
-      <button
-        type="button"
-        :disabled="busy"
-        @click="add"
-      >
-        <I18nText k="certification.addQuestion" />
-      </button>
-    </section>
-
-    <ul>
-      <li
-        v-for="question in library?.questions ?? []"
-        :key="question.id"
-      >
-        <div>
-          <strong>{{ question.stem_zh }}</strong>
-          <span>{{ question.topic }} · {{ question.family_key }} · {{ question.status }}</span>
-        </div>
-        <button
-          v-if="question.status === 'active'"
-          type="button"
-          :disabled="busy"
-          @click="retire(question.id)"
+      <div class="course-shell assessment manage-assessment">
+        <h1><I18nText k="certification.manageTitle" /></h1>
+        <p
+          v-if="loading"
+          role="status"
         >
-          <I18nText k="certification.retire" />
-        </button>
-      </li>
-    </ul>
+          <I18nText k="certification.loading" />
+        </p>
+        <div
+          v-if="failed"
+          role="alert"
+          class="course-panel notice"
+        >
+          <I18nText k="certification.loadFailed" />
+          <button
+            type="button"
+            class="course-action"
+            @click="load"
+          >
+            <RefreshCw :size="16" /><I18nText k="trainingCenter.retry" />
+          </button>
+        </div>
+        <fieldset
+          v-if="library"
+          class="workspace"
+          :disabled="loading || busy || failed"
+          :aria-busy="loading || busy"
+        >
+          <form
+            v-if="draft"
+            class="course-panel blueprint"
+            @submit.prevent="run('save')"
+            @input="resetFeedback"
+          >
+            <h2><SlidersHorizontal :size="19" /><I18nText k="certification.blueprint" /></h2>
+            <div class="summary">
+              <h3>{{ library.exam.title }}</h3>
+              <div class="readiness">
+                <CheckCircle2
+                  v-if="library.exam.ready"
+                  :size="17"
+                />
+                <CircleAlert
+                  v-else
+                  :size="17"
+                />
+                <I18nText
+                  :k="
+                    library.exam.ready
+                      ? 'certification.ready'
+                      : 'certification.lessonBankUnavailable'
+                  "
+                />
+              </div>
+            </div>
+            <div class="pair">
+              <label
+                v-for="field in fields"
+                :key="field.name"
+              >
+                <span>
+                  <I18nText :k="field.key" />
+                  <template v-if="field.name === 'pass_percent'"> (%)</template>
+                </span>
+                <input
+                  v-model.number="draft[field.name]"
+                  :name="field.name"
+                  type="number"
+                  required
+                  min="1"
+                  :max="field.max"
+                  :step="field.name === 'minutes' ? 'any' : 1"
+                />
+              </label>
+            </div>
+            <p class="capacity">
+              <I18nText
+                k="certification.lessonDraw"
+                :params="{
+                  lessons: library.exam.lesson_count,
+                  pool: library.exam.pool_size,
+                  n: library.exam.question_count,
+                }"
+              />
+            </p>
+            <p
+              v-if="errorKey"
+              role="alert"
+            >
+              <I18nText :k="errorKey" />
+            </p>
+            <p
+              v-else-if="saved"
+              role="status"
+            >
+              <I18nText k="certification.saved" />
+            </p>
+            <div class="controls">
+              <button
+                type="submit"
+                class="course-action"
+                :disabled="!dirty"
+              >
+                <I18nText k="certification.saveBlueprint" />
+              </button>
+              <button
+                v-if="dirty"
+                type="button"
+                class="outline-action"
+                @click="resetDraft"
+              >
+                <I18nText k="trainingCenter.discardVideos" />
+              </button>
+              <button
+                v-else
+                type="button"
+                class="outline-action"
+                :disabled="!library.exam.ready"
+                @click="run('sample')"
+              >
+                <Shuffle :size="16" /><I18nText k="certification.overlap" />
+              </button>
+            </div>
+            <p
+              v-if="overlap"
+              role="status"
+            >
+              <I18nText
+                k="certification.overlapResult"
+                :params="{ n: overlap.max_shared, size: overlap.paper_size }"
+              />
+            </p>
+          </form>
+          <QuestionBank
+            :questions="library.questions"
+            @busy="bankBusy = $event"
+            @editing="editing = $event"
+            @saved="load"
+          />
+        </fieldset>
+      </div>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.cert-page {
-  height: 100%;
-  overflow: auto;
-  padding: 24px;
-  background: #fafaf9;
-}
-
-.cert-page h1,
-.cert-page h2 {
-  margin: 0 0 8px;
-  font-size: 22px;
-}
-
-.cert-page h2 {
-  font-size: 16px;
-}
-
-.cert-page p {
-  margin: 0 0 12px;
-  max-width: 40rem;
-}
-
-.cert-card,
-.cert-page li {
-  background: #fff;
-  border: 1px solid #e7e5e4;
-  border-radius: 10px;
-  padding: 12px;
-  max-width: 40rem;
-  margin-bottom: 12px;
-}
-
-.cert-card label,
-.cert-page li {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  margin: 8px 0;
-}
-
-.cert-page ul {
-  list-style: none;
+.workspace {
+  border: 0;
   margin: 0;
   padding: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(340px, 38%) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
 }
-
-.cert-page li div {
+.blueprint {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.summary {
+  padding: 20px;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 10% 0%, #2e68df, transparent 86%),
+    linear-gradient(125deg, #103794, #152354);
+  color: white;
+}
+.summary h3 {
+  font-size: 20px;
+  line-height: 1.35;
+}
+.readiness {
+  margin-top: 12px;
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  flex: 1;
+  align-items: center;
+  gap: 8px;
+  color: #daf6ff;
 }
-
-.cert-page button {
-  border: 1px solid #e7e5e4;
-  background: #fff;
-  border-radius: 8px;
-  padding: 8px 12px;
-  cursor: pointer;
+.capacity {
+  border-block: 1px solid var(--line);
+  padding-block: 14px;
+  font-size: 13px;
 }
-
-.cert-page input[type='text'],
-.cert-page input[type='number'],
-.cert-page select {
-  border: 1px solid #e7e5e4;
-  border-radius: 8px;
-  padding: 6px 8px;
+@container (max-width: 890px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 </style>

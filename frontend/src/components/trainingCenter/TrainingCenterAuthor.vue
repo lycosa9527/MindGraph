@@ -1,43 +1,67 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref, watch } from 'vue'
+
+import { ListVideo, Plus, Save, Trash2, Video } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useNotifications } from '@/composables/core/useNotifications'
 import {
   type CenterProgram,
-  createTrainingCourse,
   createTrainingLesson,
-  deleteTrainingCourse,
   deleteTrainingLesson,
   saveTrainingChapters,
-  saveTrainingSettings,
-  updateTrainingCourse,
 } from '@/utils/trainingCenterApi'
 import { formatChapterLines, parseChapterLines } from '@/utils/trainingCenterChapters'
 
 const props = defineProps<{
   program: CenterProgram
+  courseId: string
+  local: boolean
+  disabled: boolean
 }>()
 
 const emit = defineEmits<{
   saved: []
+  dirty: [value: boolean]
+  busy: [value: boolean]
 }>()
 
 const { t } = useLanguage()
 const notify = useNotifications()
-const courseTitle = ref('')
-const courseSummary = ref('')
-const lessonCourseId = ref('')
+const lessons = computed(
+  () => props.program.courses.find((course) => course.id === props.courseId)?.lessons ?? []
+)
 const lessonTitle = ref('')
 const vodMediaId = ref('')
 const durationMinutes = ref(0)
 const chapterLessonId = ref('')
 const chapterText = ref('')
-const certificateTitle = ref(props.program.settings?.certificate_title ?? '')
-const issuerName = ref(props.program.settings?.issuer_name ?? '')
-const watchPercent = ref(props.program.settings?.watch_percent ?? props.program.watch_percent)
 const busy = ref(false)
+const lessonDirty = computed(
+  () => !!(lessonTitle.value || vodMediaId.value || durationMinutes.value)
+)
+const canPublish = computed(() => !!lessonTitle.value.trim() && !!vodMediaId.value.trim())
+const selected = computed(() => lessons.value.find((item) => item.id === chapterLessonId.value))
+const savedChapters = computed(() => formatChapterLines(selected.value?.chapters ?? []))
+const chaptersDirty = computed(() => chapterText.value !== savedChapters.value)
+const chapters = computed(() => parseChapterLines(chapterText.value))
+
+watch(
+  lessons,
+  (rows) => {
+    if (!selected.value) chapterLessonId.value = rows[0]?.id ?? ''
+    chapterText.value = savedChapters.value
+  },
+  { immediate: true }
+)
+watch(chapterLessonId, () => {
+  chapterText.value = savedChapters.value
+})
+watch(
+  () => lessonDirty.value || chaptersDirty.value,
+  (value) => emit('dirty', value)
+)
 
 function fail(error: unknown): void {
   const code = error instanceof Error ? error.message : ''
@@ -45,11 +69,13 @@ function fail(error: unknown): void {
     notify.errorKey('trainingCenter.chapterHint')
     return
   }
-  notify.errorKey('trainingCenter.loadFailed')
+  notify.errorKey('training.builder.saveFailed')
 }
 
 async function run(task: () => Promise<unknown>): Promise<void> {
+  if (busy.value || props.disabled) return
   busy.value = true
+  emit('busy', true)
   try {
     await task()
     notify.successKey('trainingCenter.saved')
@@ -58,312 +84,207 @@ async function run(task: () => Promise<unknown>): Promise<void> {
     fail(error)
   } finally {
     busy.value = false
+    emit('busy', false)
   }
 }
 
-function addCourse(): void {
-  void run(() =>
-    createTrainingCourse({
-      title: courseTitle.value,
-      summary: courseSummary.value,
-      status: 'draft',
-    })
-  )
-}
-
-function publish(
-  courseId: string,
-  title: string,
-  summary: string,
-  status: string,
-  sortOrder: number
-): void {
-  const next = status === 'published' ? 'draft' : 'published'
-  void run(() =>
-    updateTrainingCourse(courseId, { title, summary, status: next, sort_order: sortOrder })
-  )
-}
-
-function removeCourse(courseId: string): void {
-  if (!window.confirm(t('trainingCenter.delete'))) return
-  void run(() => deleteTrainingCourse(courseId))
-}
-
-function removeLesson(lessonId: string): void {
+function removeLesson(): void {
+  const lesson = selected.value
+  if (!props.local || !lesson || chaptersDirty.value) return
   if (!window.confirm(t('trainingCenter.deleteLesson'))) return
-  void run(() => deleteTrainingLesson(lessonId))
+  void run(() => deleteTrainingLesson(lesson.id))
+}
+
+function clearLesson(): void {
+  lessonTitle.value = ''
+  vodMediaId.value = ''
+  durationMinutes.value = 0
 }
 
 function addLesson(): void {
-  void run(() =>
-    createTrainingLesson({
-      course_id: lessonCourseId.value,
-      title: lessonTitle.value,
+  if (!props.local || !canPublish.value || chaptersDirty.value) return
+  void run(async () => {
+    const lesson = await createTrainingLesson({
+      course_id: props.courseId,
+      title: lessonTitle.value.trim(),
       vod_media_id: vodMediaId.value.trim(),
       duration_ms: Math.max(0, Math.round(durationMinutes.value * 60 * 1000)),
       status: 'published',
     })
-  )
-}
-
-function loadChapters(): void {
-  const lesson = props.program.courses
-    .flatMap((course) => course.lessons)
-    .find((item) => item.id === chapterLessonId.value)
-  chapterText.value = lesson ? formatChapterLines(lesson.chapters) : ''
+    clearLesson()
+    chapterLessonId.value = lesson.id
+  })
 }
 
 function saveChapters(): void {
-  const chapters = parseChapterLines(chapterText.value)
-  if (chapters == null) {
-    notify.errorKey('trainingCenter.chapterHint')
-    return
-  }
-  void run(() => saveTrainingChapters(chapterLessonId.value, chapters))
-}
-
-function saveSettings(): void {
-  void run(() =>
-    saveTrainingSettings({
-      certificate_title: certificateTitle.value,
-      issuer_name: issuerName.value,
-      watch_percent: watchPercent.value,
-    })
-  )
+  const lesson = selected.value
+  const rows = chapters.value
+  if (!lesson || !rows || !chaptersDirty.value || lessonDirty.value) return
+  void run(() => saveTrainingChapters(lesson.id, rows))
 }
 </script>
 
 <template>
-  <section class="center-author">
-    <h2><I18nText k="trainingCenter.authorTitle" /></h2>
-
-    <form @submit.prevent="addCourse">
-      <label>
-        <I18nText k="trainingCenter.courseTitle" />
-        <input
-          v-model="courseTitle"
-          type="text"
-          required
-        />
-      </label>
-      <label>
-        <I18nText k="trainingCenter.courseSummary" />
-        <input
-          v-model="courseSummary"
-          type="text"
-        />
-      </label>
-      <button
-        type="submit"
-        :disabled="busy"
+  <section
+    v-if="local || lessons.length"
+    class="lessons"
+    :class="{ split: local && lessons.length }"
+  >
+    <form
+      v-if="local"
+      class="course-panel add-lesson"
+      @submit.prevent="addLesson"
+    >
+      <fieldset
+        class="form-panel"
+        :disabled="disabled || busy || chaptersDirty"
       >
-        <I18nText k="trainingCenter.addCourse" />
-      </button>
-    </form>
-
-    <ul>
-      <li
-        v-for="course in program.courses"
-        :key="course.id"
-      >
-        <span>{{ course.title }}</span>
-        <button
-          type="button"
-          :disabled="busy"
-          @click="
-            publish(course.id, course.title, course.summary, course.status, course.sort_order)
-          "
-        >
-          <I18nText
-            :k="course.status === 'published' ? 'trainingCenter.draft' : 'trainingCenter.publish'"
+        <h2 class="form-heading"><Video :size="19" /><I18nText k="trainingCenter.addLesson" /></h2>
+        <label>
+          <I18nText k="trainingCenter.lessonTitle" />
+          <input
+            v-model="lessonTitle"
+            type="text"
+            maxlength="200"
+            required
           />
-        </button>
-        <button
-          type="button"
-          :disabled="busy"
-          @click="removeCourse(course.id)"
-        >
-          <I18nText k="trainingCenter.remove" />
-        </button>
-        <ul>
-          <li
-            v-for="lesson in course.lessons"
-            :key="lesson.id"
+        </label>
+        <label>
+          <I18nText k="trainingCenter.vodMediaId" />
+          <input
+            v-model="vodMediaId"
+            type="text"
+            maxlength="128"
+            required
+          />
+        </label>
+        <label>
+          <I18nText k="trainingCenter.durationMinutes" />
+          <input
+            v-model.number="durationMinutes"
+            type="number"
+            min="0"
+            max="480"
+            step="1"
+          />
+        </label>
+        <div class="form-actions">
+          <button
+            type="submit"
+            class="course-action"
+            :disabled="!canPublish"
           >
-            <span>{{ lesson.title }}</span>
-            <button
-              type="button"
-              :disabled="busy"
-              @click="removeLesson(lesson.id)"
+            <Plus :size="16" /><I18nText k="trainingCenter.addLesson" />
+          </button>
+          <button
+            v-if="lessonDirty"
+            class="secondary"
+            type="button"
+            @click="clearLesson"
+          >
+            <I18nText k="common.cancel" />
+          </button>
+        </div>
+      </fieldset>
+    </form>
+
+    <form
+      v-if="lessons.length"
+      class="course-panel chapters"
+      @submit.prevent="saveChapters"
+    >
+      <fieldset
+        class="form-panel"
+        :disabled="disabled || busy || lessonDirty"
+      >
+        <h2 class="form-heading">
+          <ListVideo :size="19" /><I18nText k="trainingCenter.chapterLines" />
+        </h2>
+        <label>
+          <I18nText k="trainingCenter.lessonTitle" />
+          <select
+            v-model="chapterLessonId"
+            required
+            :disabled="chaptersDirty"
+          >
+            <option
+              v-for="lesson in lessons"
+              :key="lesson.id"
+              :value="lesson.id"
             >
-              <I18nText k="trainingCenter.remove" />
-            </button>
-          </li>
-        </ul>
-      </li>
-    </ul>
-
-    <form @submit.prevent="addLesson">
-      <label>
-        <I18nText k="trainingCenter.courseTitle" />
-        <select
-          v-model="lessonCourseId"
-          required
-        >
-          <option
-            v-for="course in program.courses"
-            :key="course.id"
-            :value="course.id"
+              {{ lesson.lecture_title ? `${lesson.lecture_title} · ` : '' }}{{ lesson.title }}
+            </option>
+          </select>
+        </label>
+        <div>
+          <textarea
+            v-model="chapterText"
+            rows="5"
+            :aria-label="t('trainingCenter.chapterLines')"
+            aria-describedby="chapter-hint"
+            :aria-invalid="!chapters"
+          />
+          <p
+            id="chapter-hint"
+            class="form-hint"
           >
-            {{ course.title }}
-          </option>
-        </select>
-      </label>
-      <label>
-        <I18nText k="trainingCenter.lessonTitle" />
-        <input
-          v-model="lessonTitle"
-          type="text"
-          required
-        />
-      </label>
-      <label>
-        <I18nText k="trainingCenter.vodMediaId" />
-        <input
-          v-model="vodMediaId"
-          type="text"
-        />
-      </label>
-      <label>
-        <I18nText k="trainingCenter.durationMinutes" />
-        <input
-          v-model.number="durationMinutes"
-          type="number"
-          min="0"
-          step="1"
-        />
-      </label>
-      <button
-        type="submit"
-        :disabled="busy"
-      >
-        <I18nText k="trainingCenter.addLesson" />
-      </button>
-    </form>
-
-    <form @submit.prevent="saveChapters">
-      <label>
-        <I18nText k="trainingCenter.chapterLines" />
-        <select
-          v-model="chapterLessonId"
-          required
-          @change="loadChapters"
-        >
-          <option
-            v-for="lesson in program.courses.flatMap((course) => course.lessons)"
-            :key="lesson.id"
-            :value="lesson.id"
+            <I18nText k="trainingCenter.chapterHint" />
+          </p>
+        </div>
+        <div class="form-actions">
+          <button
+            type="submit"
+            class="course-action"
+            :disabled="!chaptersDirty || !chapters"
           >
-            {{ lesson.title }}
-          </option>
-        </select>
-      </label>
-      <p><I18nText k="trainingCenter.chapterHint" /></p>
-      <textarea
-        v-model="chapterText"
-        rows="6"
-      />
-      <button
-        type="submit"
-        :disabled="busy || !chapterLessonId"
-      >
-        <I18nText k="trainingCenter.saveChapters" />
-      </button>
-    </form>
-
-    <form @submit.prevent="saveSettings">
-      <h3><I18nText k="trainingCenter.settingsTitle" /></h3>
-      <label>
-        <I18nText k="trainingCenter.certificateName" />
-        <input
-          v-model="certificateTitle"
-          type="text"
-          required
-        />
-      </label>
-      <label>
-        <I18nText k="trainingCenter.issuer" />
-        <input
-          v-model="issuerName"
-          type="text"
-          required
-        />
-      </label>
-      <label>
-        <I18nText k="trainingCenter.watchPercent" />
-        <input
-          v-model.number="watchPercent"
-          type="number"
-          min="50"
-          max="100"
-          required
-        />
-      </label>
-      <button
-        type="submit"
-        :disabled="busy"
-      >
-        <I18nText k="trainingCenter.save" />
-      </button>
+            <Save :size="16" /><I18nText k="trainingCenter.saveChapters" />
+          </button>
+          <button
+            v-if="chaptersDirty"
+            type="button"
+            class="secondary"
+            @click="chapterText = savedChapters"
+          >
+            <I18nText k="common.cancel" />
+          </button>
+          <button
+            v-if="local && selected"
+            type="button"
+            class="secondary danger"
+            :aria-label="`${t('trainingCenter.remove')} · ${selected.title}`"
+            :disabled="chaptersDirty"
+            @click="removeLesson"
+          >
+            <Trash2 :size="16" /><I18nText k="trainingCenter.remove" />
+          </button>
+        </div>
+      </fieldset>
     </form>
   </section>
 </template>
 
 <style scoped>
-.center-author {
-  margin-top: 32px;
-  max-width: 40rem;
+.lessons {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
 }
-
-.center-author form {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 16px 0;
+.chapters textarea[aria-invalid='true'] {
+  border-color: #b43722;
 }
-
-.center-author label {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.chapters textarea[aria-invalid='true'] + p {
+  color: #b43722;
 }
-
-.center-author input,
-.center-author select,
-.center-author textarea {
-  font: inherit;
-  padding: 6px 8px;
-}
-
-.center-author ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.center-author li {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-}
-
-.center-author li ul {
-  flex-basis: 100%;
-  margin: 0;
-  padding-left: 16px;
+@container (min-width: 820px) {
+  .split {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+  .lessons:not(.split) .add-lesson .form-panel {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .form-heading,
+  .form-actions {
+    grid-column: 1 / -1;
+  }
 }
 </style>

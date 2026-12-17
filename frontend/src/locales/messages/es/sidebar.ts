@@ -248,4 +248,6 @@ export default {
   'sidebar.certificationLibrary': 'Question bank',
   'sidebar.trainingCenterCourses': 'Courses',
   'sidebar.trainingCenterCertificate': 'Certificate',
+  'sidebar.mindSchoolAdmin': 'Administration',
+  'sidebar.trainingCenterManage': 'Course management',
 } as const

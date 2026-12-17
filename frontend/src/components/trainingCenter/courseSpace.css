@@ -1,0 +1,88 @@
+.course-space {
+  --accent: #2055cf;
+  --muted: #556783;
+  --line: #dfe6f0;
+  box-sizing: border-box;
+  height: 100%;
+  overflow: auto;
+  container-type: inline-size;
+  color: #152440;
+  background: #f5f7fb;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.course-space .course-shell {
+  max-width: 1200px;
+  margin: auto;
+  padding: clamp(16px, 3cqi, 40px) clamp(14px, 3cqi, 36px) 48px;
+}
+.course-space .course-panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 4px 12px #162e5d05;
+  min-width: 0;
+}
+.course-space :is(button, select):not(:disabled) {
+  cursor: pointer;
+}
+.course-space :is(button, a, select, video, input, textarea, summary):focus-visible {
+  outline: 3px solid #4796fa;
+  outline-offset: 2px;
+}
+.course-space .course-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 10px;
+  background-color: var(--accent);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+.course-space .course-action:not(:disabled):hover {
+  background-color: #1642ad;
+}
+.course-space .course-action:disabled {
+  cursor: not-allowed;
+  background: #e6ecf5;
+  color: #52637d;
+}
+.course-space .course-input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #c8d3e2;
+  background: white;
+  color: #152440;
+  font: inherit;
+  font-weight: 400;
+}
+.course-space .course-heading {
+  margin-bottom: 20px;
+}
+.course-space .course-heading h1 {
+  margin: 0;
+  font-size: 22px;
+}
+.course-space .course-heading p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+.course-space .course-notice {
+  padding: 32px 18px;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  color: var(--muted);
+}
+.course-space .course-shell svg.lucide {
+  flex-shrink: 0;
+}

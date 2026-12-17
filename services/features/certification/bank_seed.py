@@ -8,7 +8,18 @@ from __future__ import annotations
 
 from typing import Any
 
+from services.features.certification.draw import SlotSpec
+
 SEED_EXAM_ID = "6f2a1c90-ce01-4000-8000-00000000ce01"
+LESSON_SLOT = SlotSpec("lesson", 50)
+LEGACY_EXAM_TITLE = {
+    "zh": "思维教学与平台认证",
+    "en": "Thinking-map and platform certificate",
+}
+LESSON_EXAM_TITLE = {
+    "zh": "创新教学设计与思维发展",
+    "en": "Innovative Instructional Design and Thinking Development",
+}
 
 _MAPS: dict[str, tuple[str, str]] = {
     "double": ("双气泡图", "Double bubble map"),
@@ -274,14 +285,11 @@ def seed_questions() -> list[dict[str, Any]]:
 
 
 def seed_exam() -> dict[str, Any]:
-    """The one teacher exam the bank is sized for."""
+    """Initial settings for the shared lesson exam. Existing exam IDs stay valid."""
     return {
         "id": SEED_EXAM_ID,
-        "title": {"zh": "思维教学与平台认证", "en": "Thinking-map and platform certificate"},
+        "title": LESSON_EXAM_TITLE,
         "pass_percent": 80,
         "time_limit_seconds": 1200,
-        "slots": [
-            {"topic": "theory", "count": 3},
-            {"topic": "platform", "count": 2},
-        ],
+        "slots": [{"topic": LESSON_SLOT.topic, "count": LESSON_SLOT.count}],
     }

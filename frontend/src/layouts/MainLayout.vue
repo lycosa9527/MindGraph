@@ -58,8 +58,8 @@ const hideAppSidebar = computed(
     (isAdminPublicDashboardRoute(route) && canViewSettingsSubtab('public_dashboard'))
 )
 
-/** Guests see a login overlay on main routes; sidebar stays clear. */
-const shouldBlurGuestMain = computed(() => isGuest.value)
+/** The public certificate lookup is usable without signing in. */
+const shouldBlurGuestMain = computed(() => isGuest.value && route.name !== 'CertificateVerify')
 
 /**
  * Overlay ICP when it would steal chat/canvas viewport:

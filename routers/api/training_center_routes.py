@@ -6,99 +6,208 @@ list and the certificate that waits for both the hours and a passing sitting.
 
 from __future__ import annotations
 
-from typing import Any, NoReturn
+import asyncio
+from typing import Annotated, Any, Literal, NoReturn
 
-from fastapi import APIRouter, Depends, HTTPException, Response
-from pydantic import BaseModel
+from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, Response, UploadFile
+from fastapi.responses import StreamingResponse
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from models.domain.auth import User
-from routers.api.certification_routes import can_author_certification, can_sit_certification
+from models.domain.training_center import DEFAULT_SERIAL_PREFIX
+from routers.api.certification_routes import can_sit_certification, require_certification_manager
+from routers.api.helpers import check_endpoint_rate_limit, get_rate_limit_identifier
+from routers.api.training_center_chat import LessonChatBody, lesson_chat_stream
+from services.features.certification.numbers import PREFIX_PATTERN
+from services.features.training_center.course_cover import MAX_COVER_BYTES
+from services.features.training_center.credit import PLAYBACK_RATES
 from services.features.training_center.errors import TrainingCenterError
+from services.features.training_center.hls_access import RENDITIONS, iter_hls_body, segment_name_ok
+from services.features.training_center.lesson_quiz import QuizAnswer, lesson_quiz
+from services.features.training_center.pdf import TemplateId, certificate_sample
 from services.features.training_center.store import (
     beat_lesson,
     certificate_pdf,
     certificate_status,
     delete_course,
     delete_lesson,
+    ensure_settings,
     lesson_detail,
+    lesson_key,
+    lesson_playlist,
+    list_history,
     list_program,
+    open_lesson_segment,
     play_lesson,
+    read_course_cover,
     replace_chapters,
     save_course,
+    save_course_cover,
     save_lesson,
+    save_outline,
     save_settings,
 )
+from services.features.training_center.study import lesson_study, map_destination
 from services.features.training_center.validate import (
+    MAX_CHAPTERS,
+    MAX_DURATION_MS,
     clean_chapters,
     clean_duration_ms,
     clean_label,
-    clean_position,
-    clean_session,
     clean_status,
     clean_summary,
     clean_title,
     clean_watch_percent,
 )
+from services.features.training_center.zgq_outline import SECTIONS, OutlineLesson
 from utils.auth import get_current_user
+from utils.auth.roles import is_expert, is_superadmin
 from utils.db.session_open import system_rls_session
-
-router = APIRouter(prefix="/certification/center", tags=["training-center"])
 
 _STATUS = {
     "not_found": 404,
     "session_held": 409,
+    "outline_conflict": 409,
+    "catalog_unavailable": 503,
+    "certificate_unavailable": 503,
+    "shared_course": 409,
     "not_ready": 409,
     "no_video": 409,
+    "quiz_locked": 403,
+    "quiz_changed": 409,
+    "quiz_unavailable": 503,
+    "transcript_unavailable": 503,
+    "stale_map": 409,
     "vod_unconfigured": 409,
+    "ahead": 403,
+    "bad_cover": 400,
+    "cover_failed": 409,
+}
+
+_PRIVATE = {
+    "Cache-Control": "private, no-store",
+    "X-Content-Type-Options": "nosniff",
+    "Cross-Origin-Resource-Policy": "same-origin",
+}
+_REQUEST_LIMITS = {
+    "get_lesson_media": 240,
+    "get_certificate_pdf": 10,
+    "post_course_cover": 6,
+    "post_beat": 120,
+    "post_lesson_quiz": 60,
+    "post_map_jump": 30,
+    "post_chat": 12,
+    "post_play": 20,
 }
 
 
-class CourseBody(BaseModel):
+async def _course_request(request: Request, response: Response, current_user: User = Depends(get_current_user)) -> None:
+    """Apply private response defaults and per-account budgets across all lesson IDs."""
+    if request.headers.get("sec-fetch-site") == "cross-site":
+        raise HTTPException(status_code=403, detail="forbidden")
+    response.headers.update(_PRIVATE)
+    endpoint = request.scope["route"].name
+    default = 90 if request.method == "GET" else 30
+    await check_endpoint_rate_limit(
+        f"training_center_{endpoint}",
+        get_rate_limit_identifier(current_user, request),
+        max_requests=_REQUEST_LIMITS.get(endpoint, default),
+        window_seconds=60,
+    )
+
+
+router = APIRouter(prefix="/certification/center", tags=["training-center"], dependencies=[Depends(_course_request)])
+_SessionId = Annotated[str, Field(pattern=r"^[A-Za-z0-9_-]{8,36}$")]
+_Revision = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+_Order = Annotated[int, Field(ge=0, le=1000)]
+
+
+class _CourseInput(BaseModel):
+    """Only explicitly declared client fields can enter course mutations."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, str_strip_whitespace=True)
+
+
+class CourseBody(_CourseInput):
     """A course shell. Lessons are added on their own."""
 
     title: str
     summary: str = ""
     status: str = "draft"
-    sort_order: int = 0
+    sort_order: _Order = 0
 
 
-class LessonBody(BaseModel):
+class OutlineBody(_CourseInput):
+    """The complete ordered list of managed lesson metadata from the author program."""
+
+    revision: _Revision
+    lessons: list[OutlineLesson] = Field(min_length=len(SECTIONS), max_length=len(SECTIONS))
+
+
+class LessonBody(_CourseInput):
     """One video inside a course."""
 
-    course_id: str
+    course_id: str = Field(min_length=1, max_length=36)
     title: str
-    vod_media_id: str = ""
+    vod_media_id: str = Field(default="", max_length=128)
     duration_ms: int = 0
     status: str = "draft"
-    sort_order: int = 0
+    sort_order: _Order = 0
 
 
-class ChapterBody(BaseModel):
+class ChapterBody(_CourseInput):
     """One dot on the play line."""
 
     title: str
     start_ms: int
 
 
-class ChaptersBody(BaseModel):
+class ChaptersBody(_CourseInput):
     """The full set of dots. Missing rows are removed."""
 
-    chapters: list[ChapterBody]
+    chapters: list[ChapterBody] = Field(max_length=MAX_CHAPTERS)
 
 
-class SettingsBody(BaseModel):
+class CertificateDesign(_CourseInput):
+    """Only design fields are editable; the service supplies holder, date and number."""
+
+    certificate_title: str = Field(min_length=1, max_length=80)
+    issuer_name: str = Field(min_length=1, max_length=80)
+    template_id: TemplateId = "classic"
+    serial_prefix: str = Field(default=DEFAULT_SERIAL_PREFIX, max_length=8, pattern=PREFIX_PATTERN)
+
+
+class SettingsBody(CertificateDesign):
     """Wording on the PDF and the share of each lesson that must be watched."""
 
-    certificate_title: str
-    issuer_name: str
     watch_percent: int
 
 
-class BeatBody(BaseModel):
+class MapJumpBody(_CourseInput):
+    """A reference to a specific published map, not an arbitrary playhead."""
+
+    session_id: _SessionId
+    revision: _Revision
+    node_id: str = Field(min_length=1, max_length=128)
+
+
+class BeatBody(_CourseInput):
     """Where the playhead is, and which tab is playing."""
 
-    session_id: str
-    position_ms: int
+    session_id: _SessionId
+    position_ms: int = Field(ge=0, le=MAX_DURATION_MS)
+    rate_percent: int = 100
+    release: bool = False
+    seek: bool = False
+
+    @model_validator(mode="after")
+    def check_action(self) -> BeatBody:
+        """Release and seek are distinct playback transitions."""
+        if self.release and self.seek:
+            raise ValueError("Choose one playback action")
+        if self.rate_percent not in PLAYBACK_RATES:
+            raise ValueError("Unsupported playback speed")
+        return self
 
 
 def _raise(error: TrainingCenterError) -> NoReturn:
@@ -106,7 +215,7 @@ def _raise(error: TrainingCenterError) -> NoReturn:
 
 
 def _author(user: User) -> bool:
-    return can_author_certification(user)
+    return is_expert(user) or is_superadmin(user)
 
 
 def _require_sitter(user: User) -> None:
@@ -127,10 +236,44 @@ async def get_program(current_user: User = Depends(get_current_user)) -> dict[st
         return await list_program(db, int(current_user.id), author=_author(current_user))
 
 
+@router.post("/lessons/{lesson_id}/quiz")
+async def post_lesson_quiz(
+    lesson_id: str,
+    answer: QuizAnswer | None = None,
+    current_user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    """An empty request opens or resumes this learner's quiz. Answers advance one question."""
+    _require_sitter(current_user)
+    async with system_rls_session() as db:
+        try:
+            return await lesson_quiz(db, int(current_user.id), lesson_id, answer)
+        except TrainingCenterError as error:
+            _raise(error)
+
+
+@router.get("/history")
+async def get_history(
+    limit: Annotated[int, Query(ge=1, le=50)] = 5,
+    current_user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    """This learner's latest visible starts, resumes and completions."""
+    _require_sitter(current_user)
+    async with system_rls_session() as db:
+        return await list_history(db, int(current_user.id), author=_author(current_user), limit=limit)
+
+
+@router.get("/settings")
+async def get_settings(current_user: User = Depends(get_current_user)) -> SettingsBody:
+    """Read the certificate wording and watch threshold outside the course catalog."""
+    require_certification_manager(current_user)
+    async with system_rls_session() as db:
+        return SettingsBody.model_validate(await ensure_settings(db), from_attributes=True)
+
+
 @router.put("/settings")
 async def put_settings(body: SettingsBody, current_user: User = Depends(get_current_user)) -> dict[str, Any]:
     """Certificate title, issuer, and the required watch share."""
-    _require_author(current_user)
+    require_certification_manager(current_user)
     try:
         title = clean_label(body.certificate_title)
         issuer = clean_label(body.issuer_name)
@@ -138,8 +281,38 @@ async def put_settings(body: SettingsBody, current_user: User = Depends(get_curr
     except TrainingCenterError as error:
         _raise(error)
     async with system_rls_session() as db:
-        await save_settings(db, certificate_title=title, issuer_name=issuer, watch_percent=percent)
+        await save_settings(
+            db,
+            certificate_title=title,
+            issuer_name=issuer,
+            watch_percent=percent,
+            template_id=body.template_id,
+            serial_prefix=body.serial_prefix,
+        )
     return {"ok": True}
+
+
+@router.post("/certificate/preview")
+async def post_certificate_preview(
+    body: CertificateDesign,
+    output: Literal["jpeg", "pdf"] = "jpeg",
+    current_user: User = Depends(get_current_user),
+) -> Response:
+    """Render an unregistered sample without saving settings or issuing a credential."""
+    require_certification_manager(current_user)
+    try:
+        payload = await asyncio.to_thread(
+            certificate_sample,
+            title=body.certificate_title,
+            issuer=body.issuer_name,
+            template_id=body.template_id,
+            serial_prefix=body.serial_prefix,
+            pdf=output == "pdf",
+        )
+    except TrainingCenterError as error:
+        _raise(error)
+    media_type = "application/pdf" if output == "pdf" else "image/jpeg"
+    return Response(content=payload, media_type=media_type, headers=_PRIVATE)
 
 
 @router.post("/courses")
@@ -191,6 +364,52 @@ async def patch_course(
         except TrainingCenterError as error:
             _raise(error)
     return {"id": saved}
+
+
+@router.put("/courses/{course_id}/outline")
+async def put_outline(
+    course_id: str, body: OutlineBody, current_user: User = Depends(get_current_user)
+) -> dict[str, str]:
+    """Share a managed course outline through COS, without publishing media."""
+    _require_author(current_user)
+    async with system_rls_session() as db:
+        try:
+            revision = await save_outline(db, course_id, body.revision, body.lessons)
+        except TrainingCenterError as error:
+            _raise(error)
+    return {"revision": revision}
+
+
+@router.post("/courses/{course_id}/cover")
+async def post_course_cover(
+    course_id: str,
+    file: UploadFile = File(...),
+    current_user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    """Replace the course cover. The browser does not choose the object key."""
+    _require_author(current_user)
+    try:
+        raw = await file.read(MAX_COVER_BYTES + 1)
+    finally:
+        await file.close()
+    async with system_rls_session() as db:
+        try:
+            await save_course_cover(db, course_id, raw)
+        except TrainingCenterError as error:
+            _raise(error)
+    return {"ok": True}
+
+
+@router.get("/courses/{course_id}/cover")
+async def get_course_cover(course_id: str, current_user: User = Depends(get_current_user)) -> Response:
+    """The cover image. A draft cover is only for someone who can edit courses."""
+    _require_sitter(current_user)
+    async with system_rls_session() as db:
+        try:
+            raw, media_type = await read_course_cover(db, course_id, author=_author(current_user))
+        except TrainingCenterError as error:
+            _raise(error)
+    return Response(content=raw, media_type=media_type, headers=_PRIVATE)
 
 
 @router.delete("/courses/{course_id}")
@@ -306,6 +525,96 @@ async def get_lesson(lesson_id: str, current_user: User = Depends(get_current_us
             _raise(error)
 
 
+@router.get("/lessons/{lesson_id}/study")
+async def get_study(
+    lesson_id: str, response: Response, current_user: User = Depends(get_current_user)
+) -> dict[str, Any]:
+    """Timed captions and optional study map for the visible lesson."""
+    _require_sitter(current_user)
+    response.headers.update(_PRIVATE)
+    try:
+        return await lesson_study(lesson_id, author=_author(current_user))
+    except TrainingCenterError as error:
+        _raise(error)
+
+
+@router.post("/lessons/{lesson_id}/chat")
+async def post_chat(
+    lesson_id: str, body: LessonChatBody, request: Request, current_user: User = Depends(get_current_user)
+) -> StreamingResponse:
+    """Start a learner-initiated MindMate turn in this lesson only."""
+    _require_sitter(current_user)
+    try:
+        response = await lesson_chat_stream(request, current_user, lesson_id, body, author=_author(current_user))
+        response.headers.update(_PRIVATE)
+        return response
+    except TrainingCenterError as error:
+        _raise(error)
+
+
+@router.post("/lessons/{lesson_id}/map-jump")
+async def post_map_jump(
+    lesson_id: str, body: MapJumpBody, current_user: User = Depends(get_current_user)
+) -> dict[str, Any]:
+    """Move the playback anchor to a validated point without crediting the skipped gap."""
+    _require_sitter(current_user)
+    author = _author(current_user)
+    try:
+        target = await map_destination(lesson_id, body.revision, body.node_id, author=author)
+        async with system_rls_session() as db:
+            return await beat_lesson(
+                db,
+                int(current_user.id),
+                lesson_id,
+                author=author,
+                session_id=body.session_id,
+                position_ms=target,
+                release=False,
+                seek=True,
+                map_target_ms=target,
+            )
+    except TrainingCenterError as error:
+        _raise(error)
+
+
+@router.get("/lessons/{lesson_id}/media/{asset:path}")
+async def get_lesson_media(
+    lesson_id: str,
+    asset: str,
+    current_user: User = Depends(get_current_user),
+) -> Response:
+    """Playlist, key, or one segment. The MP4 address never leaves the server."""
+    _require_sitter(current_user)
+    author = _author(current_user)
+    quality, separator, asset = asset.rpartition("/")
+    if separator and quality not in RENDITIONS:
+        raise HTTPException(status_code=404, detail="not_found")
+    if asset == "index.m3u8":
+        async with system_rls_session() as db:
+            try:
+                text = await lesson_playlist(db, lesson_id, author=author, quality=quality)
+            except TrainingCenterError as error:
+                _raise(error)
+        return Response(content=text, media_type="application/vnd.apple.mpegurl", headers=_PRIVATE)
+    if asset == "key":
+        async with system_rls_session() as db:
+            try:
+                raw = await lesson_key(db, lesson_id, author=author, quality=quality)
+            except TrainingCenterError as error:
+                _raise(error)
+        return Response(content=raw, media_type="application/octet-stream", headers=_PRIVATE)
+    if not segment_name_ok(asset):
+        raise HTTPException(status_code=404, detail="not_found")
+    async with system_rls_session() as db:
+        try:
+            handle = await open_lesson_segment(
+                db, int(current_user.id), lesson_id, asset, author=author, quality=quality
+            )
+        except TrainingCenterError as error:
+            _raise(error)
+    return StreamingResponse(iter_hls_body(handle), media_type="video/mp2t", headers=_PRIVATE)
+
+
 @router.post("/lessons/{lesson_id}/play")
 async def post_play(lesson_id: str, current_user: User = Depends(get_current_user)) -> dict[str, Any]:
     """Play token for TCPlayer."""
@@ -325,11 +634,6 @@ async def post_beat(
 ) -> dict[str, Any]:
     """Report the playhead. Hours move only when the clock agrees."""
     _require_sitter(current_user)
-    try:
-        session_id = clean_session(body.session_id)
-        position_ms = clean_position(body.position_ms)
-    except TrainingCenterError as error:
-        _raise(error)
     async with system_rls_session() as db:
         try:
             return await beat_lesson(
@@ -337,8 +641,11 @@ async def post_beat(
                 int(current_user.id),
                 lesson_id,
                 author=_author(current_user),
-                session_id=session_id,
-                position_ms=position_ms,
+                session_id=body.session_id,
+                position_ms=body.position_ms,
+                release=body.release,
+                seek=body.seek,
+                rate_percent=body.rate_percent,
             )
         except TrainingCenterError as error:
             _raise(error)
@@ -364,5 +671,5 @@ async def get_certificate_pdf(current_user: User = Depends(get_current_user)) ->
     return Response(
         content=payload,
         media_type="application/pdf",
-        headers={"Content-Disposition": "attachment; filename=certificate.pdf"},
+        headers={**_PRIVATE, "Content-Disposition": "attachment; filename=certificate.pdf"},
     )

@@ -87,6 +87,10 @@ def _verify_disposable_database() -> None:
         assert conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == head
         assert conn.execute(text("SELECT to_regclass('ix_diagrams_spec_gin')")).scalar_one()
         assert not conn.execute(text("SELECT to_regclass('mindmate_collab_sessions')")).scalar_one()
+        activity_policies = conn.scalars(
+            text("SELECT cmd FROM pg_policies WHERE schemaname = 'public' AND tablename = 'training_center_activities'")
+        )
+        assert sorted(activity_policies) == ["DELETE", "INSERT", "SELECT", "UPDATE"]
         columns = inspect(conn).get_multi_columns()
         for table in Base.metadata.tables.values():
             current = {column["name"] for column in columns.get((table.schema, table.name), [])}

@@ -10,6 +10,14 @@ from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.domain.certification import CertAttempt, CertCertificate, CertExam
+from models.domain.training_center import (
+    DEFAULT_CERTIFICATE_ISSUER,
+    DEFAULT_CERTIFICATE_TITLE,
+    DEFAULT_SERIAL_PREFIX,
+    SETTINGS_ID,
+    TrainingCenterSettings,
+)
+from services.features.certification.bank_seed import LEGACY_EXAM_TITLE, LESSON_EXAM_TITLE, LESSON_SLOT, SEED_EXAM_ID
 from services.features.certification.errors import CertError
 from services.features.certification.numbers import make_certificate_number
 from services.features.certification.sitting import (
@@ -70,6 +78,16 @@ def write_sitting(attempt: CertAttempt, state: Sitting) -> None:
     attempt.submitted_at = state.submitted_at
 
 
+def exam_title(exam: CertExam, locale: str, paper_size: int | None = LESSON_SLOT.count) -> str:
+    """Both tracks share an ID. Use the frozen paper, not today's editable blueprint."""
+    title = exam.title
+    if exam.id == SEED_EXAM_ID and paper_size is not None and isinstance(title, dict) and title:
+        # Older installations may have only one language. Preserve any custom wording.
+        if any(title.items() <= seed.items() for seed in (LEGACY_EXAM_TITLE, LESSON_EXAM_TITLE)):
+            title = LESSON_EXAM_TITLE if paper_size == LESSON_SLOT.count else LEGACY_EXAM_TITLE
+    return localized_text(title, locale)
+
+
 def question_payload(attempt: CertAttempt, exam: CertExam, locale: str) -> dict[str, Any]:
     """One question, the clock, and the lease. The rest of the paper stays on the server."""
     paper = list(attempt.paper or [])
@@ -79,7 +97,7 @@ def question_payload(attempt: CertAttempt, exam: CertExam, locale: str) -> dict[
         "kind": "question",
         "attempt_id": attempt.id,
         "exam_id": exam.id,
-        "title": localized_text(exam.title, locale),
+        "title": exam_title(exam, locale, len(paper)),
         "expires_at": aware(attempt.expires_at).isoformat(),
         "index": cursor + 1,
         "total": len(paper),
@@ -91,14 +109,14 @@ def question_payload(attempt: CertAttempt, exam: CertExam, locale: str) -> dict[
 
 
 async def result_body(db: AsyncSession, attempt: CertAttempt) -> dict[str, Any]:
-    """Score and, when one was issued, the public number. Item review stays withheld."""
+    """The score stays final, but only a still-active credential appears on the result."""
     number = None
     if attempt.passed:
-        cert = (
-            await db.execute(select(CertCertificate).where(CertCertificate.attempt_id == attempt.id))
-        ).scalar_one_or_none()
-        if cert is not None:
-            number = cert.public_number
+        number = await db.scalar(
+            select(CertCertificate.public_number).where(
+                CertCertificate.attempt_id == attempt.id, CertCertificate.status == "active"
+            )
+        )
     return {
         "kind": "result",
         "ended": attempt.status,
@@ -110,10 +128,10 @@ async def result_body(db: AsyncSession, attempt: CertAttempt) -> dict[str, Any]:
     }
 
 
-async def _fresh_number(db: AsyncSession) -> str:
-    number = make_certificate_number()
+async def _fresh_number(db: AsyncSession, prefix: str) -> str:
+    number = make_certificate_number(prefix)
     while (await db.execute(select(CertCertificate.id).where(CertCertificate.public_number == number))).first():
-        number = make_certificate_number()
+        number = make_certificate_number(prefix)
     return number
 
 
@@ -128,22 +146,34 @@ async def _issue_certificate(db: AsyncSession, attempt: CertAttempt, holder_name
         .values(status="revoked")
     )
     name = (holder_name or "教师").strip()[:100]
-    db.add(
-        CertCertificate(
-            id=str(uuid.uuid4()),
-            public_number=await _fresh_number(db),
-            user_id=attempt.user_id,
-            exam_id=attempt.exam_id,
-            attempt_id=attempt.id,
-            holder_name=name or "教师",
-            issued_at=now,
-            status="active",
-        )
+    school = attempt.exam_id == SEED_EXAM_ID
+    settings = await db.get(TrainingCenterSettings, SETTINGS_ID) if school else None
+    prefix = settings.serial_prefix if settings else DEFAULT_SERIAL_PREFIX
+    certificate = CertCertificate(
+        id=str(uuid.uuid4()),
+        public_number=await _fresh_number(db, prefix),
+        user_id=attempt.user_id,
+        exam_id=attempt.exam_id,
+        attempt_id=attempt.id,
+        holder_name=name or "教师",
+        issued_at=now,
+        status="active",
     )
+    if school:
+        certificate.certificate_title = settings.certificate_title if settings else DEFAULT_CERTIFICATE_TITLE
+        certificate.issuer_name = settings.issuer_name if settings else DEFAULT_CERTIFICATE_ISSUER
+        certificate.template_id = settings.template_id if settings else "classic"
+    db.add(certificate)
 
 
 async def _locked(db: AsyncSession, user_id: int, attempt_id: str) -> CertAttempt | None:
-    stmt = select(CertAttempt).where(CertAttempt.id == attempt_id, CertAttempt.user_id == user_id).with_for_update()
+    # A resume may already have loaded the row before another request closed it.
+    stmt = (
+        select(CertAttempt)
+        .where(CertAttempt.id == attempt_id, CertAttempt.user_id == user_id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
     return (await db.execute(stmt)).scalar_one_or_none()
 
 
@@ -222,6 +252,7 @@ async def sweep_open(db: AsyncSession, user_id: int, holder_name: str) -> list[d
                 select(CertAttempt)
                 .where(CertAttempt.user_id == user_id, CertAttempt.status == "open")
                 .with_for_update()
+                .execution_options(populate_existing=True)
             )
         )
         .scalars()
@@ -229,12 +260,11 @@ async def sweep_open(db: AsyncSession, user_id: int, holder_name: str) -> list[d
     )
     closed: list[dict[str, Any]] = []
     for attempt in rows:
-        before = attempt.status
         state = reduce_sitting(sitting_from(attempt), now, "check", None)
         if state.status == "open":
             continue
         write_sitting(attempt, state)
-        if before == "open" and should_issue(state):
+        if should_issue(state):
             await _issue_certificate(db, attempt, holder_name, now)
         await db.flush()
         closed.append(await result_body(db, attempt))

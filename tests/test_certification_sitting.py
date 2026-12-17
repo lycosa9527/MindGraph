@@ -166,6 +166,19 @@ def test_clock_expiry_scores_saved_answers_and_can_pass() -> None:
     assert should_issue(closed) is True
 
 
+@pytest.mark.parametrize(("last_seen", "ended"), [(21, "abandoned"), (20, "expired")])
+def test_late_sweep_uses_first_deadline(last_seen: int, ended: str) -> None:
+    """A delayed catalog check cannot turn a previously abandoned sitting into a pass."""
+    now = datetime(2026, 1, 1, tzinfo=UTC)
+    sitting = _sitting(now)
+    sitting.answers = {"q1": "a", "q2": "d"}
+    sitting.seen_at = sitting.expires_at - timedelta(seconds=last_seen)
+    closed = reduce_sitting(sitting, sitting.expires_at + timedelta(hours=1), "check", None)
+    assert closed.status == ended
+    assert closed.score_percent == 100
+    assert should_issue(closed) == (ended == "expired")
+
+
 def test_a_catalog_check_does_not_extend_the_lease() -> None:
     """Listing exams must not count as a heartbeat."""
     now = datetime(2026, 1, 1, tzinfo=UTC)

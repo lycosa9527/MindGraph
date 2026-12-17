@@ -3,6 +3,7 @@
  */
 import { useUIStore } from '@/stores/ui'
 import { apiRequestJson } from '@/utils/apiClient'
+import { beijingDateKey, parseApiInstant } from '@/utils/beijingClock'
 
 export interface CertExamCard {
   id: string
@@ -10,6 +11,8 @@ export interface CertExamCard {
   pass_percent: number
   time_limit_seconds: number
   question_count: number
+  lesson_count?: number
+  pool_size?: number
   ready: boolean
   open_attempt_id: string | null
 }
@@ -72,8 +75,35 @@ export interface CertVerify {
   number: string
   holder_name: string
   title: string
+  certificate_title?: string
+  issuer_name?: string
   issued_at: string
   status: string
+}
+
+export interface CertificateRecords {
+  items: CertVerify[]
+  total: number
+}
+
+export function certificateDate(issuedAt: string): string {
+  const date = parseApiInstant(issuedAt)
+  return date ? beijingDateKey(date) : '—'
+}
+
+export function fetchCertificateRecords(
+  q: string,
+  offset: number,
+  limit: number
+): Promise<CertificateRecords> {
+  const params = new URLSearchParams({ q, offset: String(offset), limit: String(limit) })
+  return apiRequestJson(`/api/certification/certificates?${params}`)
+}
+
+export function revokeCertificate(number: string): Promise<{ ok: boolean }> {
+  return apiRequestJson(`/api/certification/certificates/${encodeURIComponent(number)}/revoke`, {
+    method: 'POST',
+  })
 }
 
 export interface CertLibraryQuestion {
@@ -81,6 +111,9 @@ export interface CertLibraryQuestion {
   topic: string
   family_key: string
   stem_zh: string
+  stem_en: string
+  choices: { id: string; zh: string; en: string }[]
+  correct_choice_id: string
   status: string
 }
 
@@ -90,8 +123,9 @@ export interface CertLibrary {
     title: string
     pass_percent: number
     time_limit_seconds: number
-    theory_count: number
-    platform_count: number
+    question_count: number
+    lesson_count: number
+    pool_size: number
     ready: boolean
   }
   questions: CertLibraryQuestion[]
@@ -154,8 +188,6 @@ export function retireCertQuestion(questionId: string): Promise<{ ok: boolean }>
 export function saveCertBlueprint(body: {
   pass_percent: number
   time_limit_seconds: number
-  theory_count: number
-  platform_count: number
 }): Promise<{ ok: boolean }> {
   return apiRequestJson('/api/certification/library/blueprint', {
     method: 'PUT',
@@ -171,9 +203,10 @@ export async function verifyCertificate(number: string): Promise<CertVerify> {
   const language = useUIStore().language
   const response = await fetch(`/api/certification/verify/${encodeURIComponent(number)}`, {
     headers: { 'X-Language': language },
+    cache: 'no-store',
   })
   if (!response.ok) {
-    throw new Error('not_found')
+    throw new Error(response.status === 404 ? 'not_found' : 'unavailable')
   }
   return (await response.json()) as CertVerify
 }

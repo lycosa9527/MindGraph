@@ -5,6 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.276] - 2026-12-17
+
+> **迈特学院 (MindSchool) brings 30 lessons, interactive study tools, assessment and verifiable certificates together for 创新教学设计与思维发展.**
+
+### Added
+
+- **Course player** — Open a lesson to start playback. Follow the summary, ask MindMate about the transcript, search timed captions, or jump to a topic from the thinking map. Captions start enabled. The player offers speed controls, on-device translation where supported, and quality selection when multiple renditions are available.
+- **Lesson progress** — The ring around each lesson number tracks unique viewing. Replays and skipped sections do not earn extra credit. At 95% coverage the 20-question quiz unlocks; answering every question completes the lesson. Playback ending opens 本课考核. 素养评测 groups quizzes by course and resumes the same attempt.
+- **Certificate exam** — Each new paper draws 50 distinct questions from 600 shared lesson questions and shuffles the choices. Refreshing resumes the saved paper. The default pass mark is 80% and the time limit is 20 minutes.
+- **Administration** — Superadmins switch between assessment, course and certificate management in 后台管理. Three certificate templates support sample previews, custom wording, serial prefixes, QR verification and revocation. Downloading the completion PDF requires a passing exam and completion of all published lessons.
+
+### Changed
+
+- **Shared content** — Course media, outlines, transcripts, summaries, maps and quizzes live in course-specific private COS folders. New uploads start as drafts. Progress, attempts and issued certificates stay in each deployment's database. Deploy the frontend and backend together with migrations `0197`–`0204`; see the [course rollout guide](docs/architecture/course_study_tabs.md).
+- **CrowdSec** — Refreshed the committed baseline address list.
+
+### Fixed
+
+- Restoring a cached page no longer leaves playback disabled. Retrying a failed map load preserves the open conversation. A stale exam lock no longer blocks sign-in.
+- Local video courses can be edited without the shared catalog. Incomplete videos cannot be published, and removing shared lessons from a complete catalog preserves watches without leaving the lessons required for completion.
+- Fresh PostgreSQL installations can replay the activity policies without a duplicate-policy error. Existing exam papers, historical certificate titles and older serial numbers remain valid.
+
+### Tests
+
+- Added MindSchool playback, quiz, assessment and certificate tests to local and GitHub CI, plus [fresh PostgreSQL migration coverage](tests/db/test_fresh_migrations.py).
+
 ## [5.180.275] - 2026-12-16
 
 > **A live socket whose peer has already left is a missed frame, and the first knowledge-space upload can use ON CONFLICT on a database that was missing the unique user index.**

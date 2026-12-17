@@ -499,7 +499,7 @@ onUnmounted(() => {
         >
           <component
             :is="Component"
-            :key="route.path"
+            :key="route.meta.viewKey ?? route.path"
           />
         </transition>
       </router-view>

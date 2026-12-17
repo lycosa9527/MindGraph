@@ -33,6 +33,7 @@ import { useFeatureFlags } from '@/composables/core/useFeatureFlags'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useMindMateBranding } from '@/composables/mindmate/useMindMateBranding'
 import { isPaidSchoolTier } from '@/constants/schoolTier'
+import { centerMenu } from '@/router/trainingCenter'
 import { useAuthStore } from '@/stores/auth'
 import { useLearningSpaceStore } from '@/stores/learningSpace'
 import { useMindMateStore } from '@/stores/mindmate'
@@ -632,35 +633,6 @@ export function useAppSidebar() {
     }
   }
 
-  function certificationSubItemClass(name: 'exam' | 'courses' | 'certificate' | 'library') {
-    const path = router.currentRoute.value.path
-    const active =
-      name === 'library'
-        ? path.startsWith('/certification/library')
-        : name === 'courses'
-          ? path.startsWith('/certification/courses')
-          : name === 'certificate'
-            ? path.startsWith('/certification/certificate')
-            : path === '/certification'
-    return { 'is-active': active }
-  }
-
-  function navigateCertificationSub(name: 'exam' | 'courses' | 'certificate' | 'library') {
-    if (name === 'library' && !canAuthorCertification.value) return
-    expandedPanel.value = 'certification'
-    const target =
-      name === 'library'
-        ? '/certification/library'
-        : name === 'courses'
-          ? '/certification/courses'
-          : name === 'certificate'
-            ? '/certification/certificate'
-            : '/certification'
-    if (router.currentRoute.value.path !== target) {
-      void router.push(target)
-    }
-  }
-
   function navItemClass(mode: string) {
     return {
       'nav-item--collapsed': isCollapsed.value,
@@ -887,19 +859,12 @@ export function useAppSidebar() {
       Boolean(studentLearningClassId.value)
   )
 
-  const showCertificationNav = computed(
-    () =>
-      featureCertification.value &&
-      isAuthenticated.value &&
-      !isLearningSpaceStudent.value &&
-      (authStore.isTeacher ||
-        authStore.isSchoolAdmin ||
-        authStore.isSuperAdmin ||
-        authStore.isExpert)
+  const certificationItems = computed(() =>
+    featureCertification.value && isAuthenticated.value && !isLearningSpaceStudent.value
+      ? centerMenu(authStore, router.currentRoute.value.name)
+      : []
   )
-  const canAuthorCertification = computed(
-    () => featureCertification.value && authStore.canAuthorCourses && isAuthenticated.value
-  )
+  const showCertificationNav = computed(() => certificationItems.value.length > 0)
 
   async function refreshLearningSpaceNav(): Promise<void> {
     await learningSpaceStore.ensureContext(
@@ -933,7 +898,7 @@ export function useAppSidebar() {
     featureTraining,
     showTrainingNav,
     showCertificationNav,
-    canAuthorCertification,
+    certificationItems,
     canAuthorCourses,
     featureStudentLearningSpace,
     showLearningSpaceNav,
@@ -1025,8 +990,6 @@ export function useAppSidebar() {
     trainingSubItemClass,
     navigateTrainingSub,
     certificationExpanded,
-    certificationSubItemClass,
-    navigateCertificationSub,
     navItemClass,
     showPanel,
   }

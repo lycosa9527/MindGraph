@@ -16,6 +16,7 @@ exceeds the bank; a sitting cannot open until this bar is met.
 from __future__ import annotations
 
 import random
+from collections import Counter
 from dataclasses import dataclass
 
 MIN_POOL_FACTOR = 3
@@ -56,42 +57,52 @@ class PaperSlot:
     choice_order: tuple[str, ...]
 
 
-def _eligible(items: list[BankItem], topic: str, used_families: set[str]) -> list[BankItem]:
-    return [item for item in items if item.topic == topic and item.family_key not in used_families]
+def _family_draw(items: list[BankItem], slots: list[SlotSpec], rng: random.Random | None) -> list[list[BankItem]]:
+    """Choose one bucket per question, preserving enough families for the other topic."""
+    if not slots:
+        raise PoolTooSmall("empty")
+    used: set[str] = set()
+    buckets: list[list[BankItem]] = []
+    for index, slot in enumerate(slots):
+        grouped: dict[str, list[BankItem]] = {}
+        for item in items:
+            if item.topic == slot.topic and item.family_key not in used:
+                grouped.setdefault(item.family_key, []).append(item)
+        if (
+            slot.count < 1
+            or len(grouped) < slot.count
+            or sum(map(len, grouped.values())) < slot.count * MIN_POOL_FACTOR
+        ):
+            raise PoolTooSmall(slot.topic)
+        families = list(grouped)
+        if rng is not None:
+            rng.shuffle(families)
+        if index + 1 < len(slots):
+            following = slots[index + 1]
+            sizes = Counter(item.family_key for item in items if item.topic == following.topic)
+            reserved = used.union(families[: slot.count])
+            available = [size for key, size in sizes.items() if key not in reserved]
+            if len(available) < following.count or sum(available) < following.count * MIN_POOL_FACTOR:
+                # For the two-topic blueprint, consume the fewest shared variants possible.
+                families.sort(key=sizes.__getitem__)
+        for family in families[: slot.count]:
+            buckets.append(grouped[family])
+            used.add(family)
+    return buckets
 
 
 def blueprint_block(items: list[BankItem], slots: list[SlotSpec]) -> str | None:
     """Topic that cannot be drawn, or None when every slot can be filled."""
-    used: set[str] = set()
-    for slot in slots:
-        eligible = _eligible(items, slot.topic, used)
-        families = {item.family_key for item in eligible}
-        if len(eligible) < slot.count * MIN_POOL_FACTOR or len(families) < slot.count:
-            return slot.topic
-        for family in sorted(families)[: slot.count]:
-            used.add(family)
+    try:
+        _family_draw(items, slots, None)
+    except PoolTooSmall as error:
+        return error.topic
     return None
 
 
 def draw_paper(items: list[BankItem], slots: list[SlotSpec], rng: random.Random) -> list[PaperSlot]:
     """Freeze one paper. The same rng sequence always yields the same paper."""
-    blocked = blueprint_block(items, slots)
-    if blocked is not None:
-        raise PoolTooSmall(blocked)
-    used: set[str] = set()
-    picked: list[BankItem] = []
-    for slot in slots:
-        grouped: dict[str, list[BankItem]] = {}
-        for item in _eligible(items, slot.topic, used):
-            grouped.setdefault(item.family_key, []).append(item)
-        families = list(grouped)
-        rng.shuffle(families)
-        chosen = families[: slot.count]
-        for family in chosen:
-            bucket = list(grouped[family])
-            rng.shuffle(bucket)
-            picked.append(bucket[0])
-            used.add(family)
+    picked = [rng.choice(bucket) for bucket in _family_draw(items, slots, rng)]
     rng.shuffle(picked)
     paper: list[PaperSlot] = []
     for item in picked:

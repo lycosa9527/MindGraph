@@ -240,6 +240,7 @@ run_backend() {
     tests/test_kitty_lane_send.py \
     tests/test_slides_remote_wake.py \
     tests/test_training_remote_wake.py \
+    tests/test_training_center*.py tests/test_certification*.py \
     tests/test_startup_banner.py \
     tests/test_privacy_policy_static.py \
     tests/test_privacy_policy_http.py \
@@ -370,6 +371,9 @@ run_frontend() {
 
   log "Typecheck (vue-tsc)"
   npm run check:types
+
+  log "Vitest (MindSchool)"
+  npx vitest run tests/trainingCenter*.spec.ts tests/certification*.spec.ts
 
   log "Vitest (workshop reconnect + diagram meta + classroom)"
   npx vitest run tests/useWorkshopReconnect.spec.ts tests/mindmateDiagramMeta.spec.ts \

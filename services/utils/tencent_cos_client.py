@@ -376,6 +376,8 @@ def upload_bytes(
     log_prefix: str = "[COS]",
     content_type: Optional[str] = None,
     acl: Optional[str] = None,
+    forbid_overwrite: bool = False,
+    if_match: Optional[str] = None,
 ) -> bool:
     """Upload raw bytes to COS.
 
@@ -396,6 +398,10 @@ def upload_bytes(
             params["ContentType"] = content_type
         if acl:
             params["ACL"] = acl
+        if forbid_overwrite:
+            params["ForbidOverwrite"] = "true"
+        if if_match:
+            params["IfMatch"] = if_match
         return client.put_object(**params)
 
     try:

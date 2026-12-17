@@ -59,6 +59,7 @@ from models.domain.training import (
 )
 from models.domain.certification import CertAttempt, CertCertificate, CertExam, CertQuestion
 from models.domain.training_center import (
+    TrainingCenterActivity,
     TrainingCenterChapter,
     TrainingCenterCourse,
     TrainingCenterLesson,
@@ -256,6 +257,7 @@ __all__ = [
     "TrainingCenterLesson",
     "TrainingCenterChapter",
     "TrainingCenterWatch",
+    "TrainingCenterActivity",
     "UserDropdownItem",
     "UserLibraryDemo",
     "ClipLesson",

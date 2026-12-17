@@ -8,13 +8,11 @@ export interface ChapterDraft {
 }
 
 function parseClock(raw: string): number | null {
-  const text = raw.trim()
-  if (/^\d+$/.test(text)) return Number(text) * 1000
-  const match = /^(\d+):(\d{2})$/.exec(text)
+  const match = /^(?:(\d+):([0-5]\d)|(\d+))(?:\.(\d{1,3}))?$/.exec(raw)
   if (!match) return null
-  const seconds = Number(match[2])
-  if (seconds > 59) return null
-  return (Number(match[1]) * 60 + seconds) * 1000
+  const seconds = match[3] ? Number(match[3]) : Number(match[1]) * 60 + Number(match[2])
+  const start = seconds * 1000 + Number((match[4] ?? '').padEnd(3, '0'))
+  return start <= 8 * 3600_000 ? start : null
 }
 
 export function parseChapterLines(text: string): ChapterDraft[] | null {
@@ -22,11 +20,11 @@ export function parseChapterLines(text: string): ChapterDraft[] | null {
   for (const line of text.split('\n')) {
     const trimmed = line.trim()
     if (!trimmed) continue
-    const space = trimmed.indexOf(' ')
+    const space = trimmed.search(/\s/)
     if (space <= 0) return null
     const start = parseClock(trimmed.slice(0, space))
     const title = trimmed.slice(space + 1).trim()
-    if (start == null || !title) return null
+    if (start == null || !title || [...title].length > 80 || rows.length >= 40) return null
     rows.push({ title, start_ms: start })
   }
   return rows
@@ -39,7 +37,9 @@ export function formatChapterLines(chapters: ChapterDraft[]): string {
       const minutes = Math.floor(total / 60)
       const seconds = total % 60
       const clock = minutes > 0 ? `${minutes}:${String(seconds).padStart(2, '0')}` : String(total)
-      return `${clock} ${chapter.title}`
+      const fraction = chapter.start_ms % 1000
+      const suffix = fraction ? `.${String(fraction).padStart(3, '0')}` : ''
+      return `${clock}${suffix} ${chapter.title}`
     })
     .join('\n')
 }

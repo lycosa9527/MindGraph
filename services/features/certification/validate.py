@@ -28,7 +28,26 @@ def text_allows_shuffle(value: str) -> bool:
 def _clean_text(value: object, limit: int) -> str:
     if not isinstance(value, str):
         return ""
-    return value.strip()[:limit]
+    text = value.strip()
+    return text if len(text) <= limit else ""
+
+
+def _clean_choices(raw_choices: object) -> list[dict[str, str]] | None:
+    if not isinstance(raw_choices, list) or not _CHOICE_MIN <= len(raw_choices) <= _CHOICE_MAX:
+        return None
+    choices: list[dict[str, str]] = []
+    for index, item in enumerate(raw_choices):
+        if not isinstance(item, dict):
+            return None
+        zh_text = _clean_text(item.get("zh"), 200)
+        en_text = _clean_text(item.get("en") or zh_text, 200)
+        if not all(text and text_allows_shuffle(text) for text in (zh_text, en_text)):
+            return None
+        choices.append({"id": f"c{index + 1}", "zh": zh_text, "en": en_text})
+    for language in ("zh", "en"):
+        if len({choice[language].casefold() for choice in choices}) != len(choices):
+            return None
+    return choices
 
 
 def clean_question(raw: dict[str, Any]) -> dict[str, Any] | None:
@@ -36,29 +55,14 @@ def clean_question(raw: dict[str, Any]) -> dict[str, Any] | None:
     topic = _clean_text(raw.get("topic"), 20)
     family_key = _clean_text(raw.get("family_key"), 40)
     stem_zh = _clean_text(raw.get("stem_zh"), 400)
-    stem_en = _clean_text(raw.get("stem_en"), 400)
+    stem_en = _clean_text(raw.get("stem_en") or stem_zh, 400)
     if topic not in TOPICS or not family_key or not stem_zh or not stem_en:
         return None
     if not text_allows_shuffle(stem_zh) or not text_allows_shuffle(stem_en):
         return None
-    raw_choices = raw.get("choices")
-    if not isinstance(raw_choices, list) or not _CHOICE_MIN <= len(raw_choices) <= _CHOICE_MAX:
-        return None
-    choices: list[dict[str, str]] = []
-    seen: set[str] = set()
-    for index, item in enumerate(raw_choices):
-        if not isinstance(item, dict):
-            return None
-        zh_text = _clean_text(item.get("zh"), 200)
-        en_text = _clean_text(item.get("en"), 200) or zh_text
-        if not zh_text or not text_allows_shuffle(zh_text) or not text_allows_shuffle(en_text):
-            return None
-        if zh_text.casefold() in seen:
-            return None
-        seen.add(zh_text.casefold())
-        choices.append({"id": f"c{index + 1}", "zh": zh_text, "en": en_text})
-    correct_index = raw.get("correct_index")
-    if not isinstance(correct_index, int) or not 0 <= correct_index < len(choices):
+    choices = _clean_choices(raw.get("choices"))
+    correct_index = _real_int(raw.get("correct_index"))
+    if not choices or correct_index is None or not 0 <= correct_index < len(choices):
         return None
     return {
         "topic": topic,
@@ -75,25 +79,14 @@ def _real_int(value: object) -> int | None:
     return value
 
 
-def clean_blueprint(raw: dict[str, Any]) -> dict[str, Any] | None:
-    """Pass mark, time limit, and one draw count per topic."""
+def clean_blueprint(raw: dict[str, Any]) -> dict[str, int] | None:
+    """Validate the two editable certificate exam settings."""
     pass_percent = _real_int(raw.get("pass_percent"))
     time_limit = _real_int(raw.get("time_limit_seconds"))
-    theory_count = _real_int(raw.get("theory_count"))
-    platform_count = _real_int(raw.get("platform_count"))
-    if pass_percent is None or time_limit is None or theory_count is None or platform_count is None:
+    if pass_percent is None or time_limit is None:
         return None
     if not 1 <= pass_percent <= 100:
         return None
     if not 60 <= time_limit <= 7200:
         return None
-    if not 1 <= theory_count <= 20 or not 1 <= platform_count <= 20:
-        return None
-    return {
-        "pass_percent": pass_percent,
-        "time_limit_seconds": time_limit,
-        "slots": [
-            {"topic": "theory", "count": theory_count},
-            {"topic": "platform", "count": platform_count},
-        ],
-    }
+    return {"pass_percent": pass_percent, "time_limit_seconds": time_limit}

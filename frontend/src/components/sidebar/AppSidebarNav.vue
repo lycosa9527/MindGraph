@@ -307,6 +307,7 @@ const mindmateUnreadLabel = computed(() => {
         <I18nTooltip
           v-if="!s.isLearningSpaceStudent && s.showCertificationNav"
           k="sidebar.certification"
+          primary-only
           placement="right"
           :disabled="!s.isCollapsed"
         >
@@ -323,7 +324,10 @@ const mindmateUnreadLabel = computed(() => {
               v-if="!s.isCollapsed"
               class="nav-label admin-menu-title"
             >
-              <I18nText k="sidebar.certification" />
+              <I18nText
+                k="sidebar.certification"
+                primary-only
+              />
               <ChevronDown
                 class="admin-expand-chevron"
                 :class="{ 'admin-expand-chevron--open': s.certificationExpanded }"
@@ -342,37 +346,15 @@ const mindmateUnreadLabel = computed(() => {
             class="admin-subnav"
           >
             <button
+              v-for="item in s.certificationItems"
+              :key="item.name"
               type="button"
               class="nav-subitem"
-              :class="s.certificationSubItemClass('exam')"
-              @click="s.navigateCertificationSub('exam')"
+              :class="{ 'is-active': item.active }"
+              :aria-current="item.active ? 'page' : undefined"
+              @click="$router.push(item.path)"
             >
-              <I18nText k="sidebar.certificationExam" />
-            </button>
-            <button
-              type="button"
-              class="nav-subitem"
-              :class="s.certificationSubItemClass('courses')"
-              @click="s.navigateCertificationSub('courses')"
-            >
-              <I18nText k="sidebar.trainingCenterCourses" />
-            </button>
-            <button
-              type="button"
-              class="nav-subitem"
-              :class="s.certificationSubItemClass('certificate')"
-              @click="s.navigateCertificationSub('certificate')"
-            >
-              <I18nText k="sidebar.trainingCenterCertificate" />
-            </button>
-            <button
-              v-if="s.canAuthorCertification"
-              type="button"
-              class="nav-subitem"
-              :class="s.certificationSubItemClass('library')"
-              @click="s.navigateCertificationSub('library')"
-            >
-              <I18nText k="sidebar.certificationLibrary" />
+              <I18nText :k="item.label" />
             </button>
           </div>
         </transition>

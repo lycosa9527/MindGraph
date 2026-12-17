@@ -2060,7 +2060,7 @@ export default {
   'admin.adminActivities.action.billing.pay': '發起了支付',
   'admin.adminActivities.action.billing.subscribe': '發起了訂閱',
   'admin.adminActivities.action.billing.cancel': '取消了訂閱',
-  'admin.feature.certification': '培訓中心',
+  'admin.feature.certification': '邁特學院',
   'admin.feature.certificationHint':
     '素養評測、不可快進的課程視頻，以及看完並通過後下載的證書。默認關閉。',
 } as const

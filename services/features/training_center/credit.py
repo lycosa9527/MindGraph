@@ -2,13 +2,50 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+
+from services.features.training_center.errors import TrainingCenterError
 
 HEARTBEAT_MS = 15_000
 SLACK_MS = 3_000
 CONTINUOUS_MS = 2_000
 STALE_MS = 20_000
 _CAP_MS = HEARTBEAT_MS + SLACK_MS
+END_ROUNDING_MS = 250
+PLAYBACK_RATES = (50, 75, 100, 125, 150, 175, 200)
+
+type Ranges = tuple[tuple[int, int], ...]
+
+
+def merge_ranges(ranges: Ranges, start: int, end: int) -> Ranges:
+    """Union a single played interval with sorted, disjoint, half-open ranges."""
+    if end <= start:
+        return ranges
+    merged = []
+    for index, (left, right) in enumerate(ranges):
+        if right < start:
+            merged.append((left, right))
+        elif end < left:
+            return (*merged, (start, end), *ranges[index:])
+        else:
+            start, end = min(start, left), max(end, right)
+    return (*merged, (start, end))
+
+
+def first_gap(ranges: Ranges, duration_ms: int) -> int | None:
+    """The earliest unplayed instant; unknown durations cannot be complete."""
+    prefix = ranges[0][1] if ranges and ranges[0][0] == 0 else 0
+    return None if 0 < duration_ms <= prefix else prefix
+
+
+def covered_ms(ranges: Ranges, duration_ms: int) -> int:
+    """Do not count a shortened lesson's archived tail against an earlier gap."""
+    return sum(min(end, duration_ms) - start for start, end in ranges if start < duration_ms)
+
+
+def can_replay(ranges: Ranges, position: int) -> bool:
+    """Include the first gap (zero or a range end) and every watched boundary."""
+    return position == 0 or any(start <= position <= end for start, end in ranges)
 
 
 @dataclass(frozen=True)
@@ -20,6 +57,7 @@ class WatchClock:
     last_position_ms: int
     last_beat_ms: int | None
     session_id: str
+    watched_ranges: Ranges | None = None
 
 
 @dataclass(frozen=True)
@@ -73,56 +111,92 @@ def _replace(
     )
 
 
+def _coverage_beat(
+    clock: WatchClock,
+    ranges: Ranges,
+    position: int,
+    duration: int,
+    now: int,
+    session_id: str,
+    *,
+    reanchor: bool,
+    map_target_ms: int | None,
+    rate_percent: int,
+) -> BeatDecision:
+    """A bookmark can be beyond any watched interval. Never use it as proof of earlier coverage."""
+    last = clock.last_position_ms
+    snap = None
+    previous = clock.last_beat_ms if clock.last_beat_ms is not None else now
+    if map_target_ms is not None:
+        position = snap = _bound(map_target_ms, duration)
+    elif reanchor or position < last:
+        if not can_replay(ranges, position) and position != last:
+            position = snap = last
+    elif position > last:
+        delta = position - last
+        elapsed = (delta * 100 + rate_percent - 1) // rate_percent
+        if elapsed > min(_CAP_MS, now - previous + SLACK_MS) or now <= previous:
+            position = snap = last
+        else:
+            # Carry network jitter forward instead of awarding fresh slack with every sample.
+            now = max(now, previous + elapsed)
+            if 0 < duration - position <= END_ROUNDING_MS:
+                position = duration
+            ranges = merge_ranges(ranges, last, position)
+    nxt = replace(
+        clock,
+        credited_ms=covered_ms(ranges, duration),
+        max_position_ms=max(clock.max_position_ms, position),
+        last_position_ms=position,
+        last_beat_ms=max(now, previous),
+        session_id=session_id,
+        watched_ranges=ranges,
+    )
+    return BeatDecision(nxt, True, snap)
+
+
 def apply_beat(
     clock: WatchClock,
     now_ms: int,
     session_id: str,
     position_ms: int,
     duration_ms: int,
+    *,
+    seek: bool = False,
+    map_target_ms: int | None = None,
+    rate_percent: int = 100,
 ) -> BeatDecision:
     """Credit only time that moved with the wall clock. Another live tab is ignored."""
+    if rate_percent not in PLAYBACK_RATES or (clock.watched_ranges is None and rate_percent != 100):
+        raise TrainingCenterError("bad_rate")
     position = _bound(position_ms, duration_ms)
     now = int(now_ms)
-    if clock.session_id and clock.session_id != session_id:
-        age = STALE_MS + 1 if clock.last_beat_ms is None else now - clock.last_beat_ms
-        if age < STALE_MS:
-            return BeatDecision(clock, False, None)
-        snap = None
-        anchor = position
-        if position > clock.max_position_ms + CONTINUOUS_MS:
-            anchor = clock.max_position_ms
-            snap = clock.max_position_ms
-        nxt = _replace(
-            credited_ms=clock.credited_ms,
-            max_position_ms=clock.max_position_ms,
-            last_position_ms=anchor,
-            last_beat_ms=now,
-            session_id=session_id,
-            duration_ms=duration_ms,
-        )
-        return BeatDecision(nxt, True, snap)
+    takeover = bool(clock.session_id and clock.session_id != session_id)
+    wall = STALE_MS + 1 if clock.last_beat_ms is None else max(0, now - clock.last_beat_ms)
+    if takeover and wall < STALE_MS:
+        return BeatDecision(clock, False, None)
 
-    if clock.last_beat_ms is None:
-        snap = None
-        anchor = position
-        if position > clock.max_position_ms + CONTINUOUS_MS:
-            anchor = clock.max_position_ms
-            snap = clock.max_position_ms
-        nxt = _replace(
-            credited_ms=clock.credited_ms,
-            max_position_ms=clock.max_position_ms,
-            last_position_ms=anchor,
-            last_beat_ms=now,
-            session_id=session_id,
-            duration_ms=duration_ms,
+    if clock.watched_ranges is not None:
+        # A pause followed by a late release can report the same rounded media end twice.
+        if not seek and clock.last_position_ms == duration_ms and 0 < duration_ms - position <= END_ROUNDING_MS:
+            position = duration_ms
+        return _coverage_beat(
+            clock,
+            clock.watched_ranges,
+            min(position, duration_ms),
+            duration_ms,
+            now,
+            session_id,
+            reanchor=seek or takeover or wall > _CAP_MS,
+            map_target_ms=map_target_ms,
+            rate_percent=rate_percent,
         )
-        return BeatDecision(nxt, True, snap)
 
-    wall = max(0, now - clock.last_beat_ms)
-    if wall > _CAP_MS:
+    if seek or takeover or wall > _CAP_MS:
+        # A replay seek moves the bookmark without adding credit or extending the watched range.
         snap = None
         anchor = position
-        if position > clock.max_position_ms + CONTINUOUS_MS:
+        if position > clock.max_position_ms + (0 if seek else CONTINUOUS_MS):
             anchor = clock.max_position_ms
             snap = clock.max_position_ms
         nxt = _replace(

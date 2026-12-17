@@ -5,6 +5,7 @@ import { type RouteRecordRaw, createRouter, createWebHistory } from 'vue-router'
 
 import { refreshOfficeEmbedLayout, useMobileDetect } from '@/composables/core/useMobileDetect'
 import { consumeTrainingDeckNavigation } from '@/composables/training/trainingDeckNav'
+import { canOpenCenterPage, trainingCenterRoutes } from '@/router/trainingCenter'
 import { useAuthStore } from '@/stores/auth'
 import { useFeatureFlagsStore } from '@/stores/featureFlags'
 import { useUIStore } from '@/stores/ui'
@@ -273,62 +274,7 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/pages/LearningSpacePage.vue'),
     meta: { requiresAuth: true, layout: 'mobile', ...pageTitle('learningSpace') },
   },
-  {
-    path: '/certification',
-    name: 'Certification',
-    component: () => import('@/pages/CertificationPage.vue'),
-    meta: {
-      requiresAuth: true,
-      requiresCertification: true,
-      layout: 'main',
-      ...pageTitle('certification'),
-    },
-  },
-  {
-    path: '/certification/courses',
-    name: 'TrainingCenterCourses',
-    component: () => import('@/pages/TrainingCenterCoursesPage.vue'),
-    meta: {
-      requiresAuth: true,
-      requiresCertification: true,
-      layout: 'main',
-      ...pageTitle('trainingCenterCourses'),
-    },
-  },
-  {
-    path: '/certification/courses/:lessonId',
-    name: 'TrainingCenterLesson',
-    component: () => import('@/pages/TrainingCenterLessonPage.vue'),
-    meta: {
-      requiresAuth: true,
-      requiresCertification: true,
-      layout: 'main',
-      ...pageTitle('trainingCenterLesson'),
-    },
-  },
-  {
-    path: '/certification/certificate',
-    name: 'TrainingCenterCertificate',
-    component: () => import('@/pages/TrainingCenterCertificatePage.vue'),
-    meta: {
-      requiresAuth: true,
-      requiresCertification: true,
-      layout: 'main',
-      ...pageTitle('trainingCenterCertificate'),
-    },
-  },
-  {
-    path: '/certification/library',
-    name: 'CertificationLibrary',
-    component: () => import('@/pages/CertificationLibraryPage.vue'),
-    meta: {
-      requiresAuth: true,
-      requiresCertification: true,
-      requiresCertAuthor: true,
-      layout: 'main',
-      ...pageTitle('certification'),
-    },
-  },
+  ...trainingCenterRoutes,
   {
     path: '/certificate/:number',
     name: 'CertificateVerify',
@@ -528,6 +474,9 @@ router.beforeEach(async (to, from) => {
 
     const isAuthenticated = await authStore.checkAuth()
     if (!isAuthenticated) {
+      // A persisted lock must not redirect sign-in back to the protected exam.
+      // After sign-in the exam page restores the lock from the server's open sitting.
+      if (certExamLock.value) setCertExamLock(false)
       if (hadUserBeforeCheck && to.name !== 'Auth') {
         authStore.handleTokenExpired(undefined, to.fullPath)
         return false
@@ -586,17 +535,10 @@ router.beforeEach(async (to, from) => {
 
   if (to.meta.requiresCertification) {
     await featureFlagsStore.fetchFlags()
-    const canSit =
-      authStore.isTeacher || authStore.isSchoolAdmin || authStore.isSuperAdmin || authStore.isExpert
-    if (!featureFlagsStore.getFeatureCertification() || !canSit) {
-      setCertExamLock(false)
-      return { name: 'MindMate' }
-    }
-  }
-
-  if (to.meta.requiresCertAuthor) {
-    await featureFlagsStore.fetchFlags()
-    if (!featureFlagsStore.getFeatureCertification() || !authStore.canAuthorCourses) {
+    if (
+      !featureFlagsStore.getFeatureCertification() ||
+      !canOpenCenterPage(authStore, to.meta.centerAccess)
+    ) {
       setCertExamLock(false)
       return { name: 'MindMate' }
     }

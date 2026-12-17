@@ -124,6 +124,7 @@ _FORCED_TABLES = frozenset(
         "thinking_coin_settings",
         "thinking_coin_wallets",
         "token_usage",
+        "training_center_activities",
         "training_center_chapters",
         "training_center_courses",
         "training_center_lessons",

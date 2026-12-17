@@ -2035,6 +2035,6 @@ export default {
   'admin.adminActivities.action.billing.pay': '发起了支付',
   'admin.adminActivities.action.billing.subscribe': '发起了订阅',
   'admin.adminActivities.action.billing.cancel': '取消了订阅',
-  'admin.feature.certification': '培训中心',
+  'admin.feature.certification': '迈特学院',
   'admin.feature.certificationHint': '素养评测、不可快进的课程视频，以及看完并通过后下载的证书。默认关闭。',
 } as const

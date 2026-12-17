@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import secrets
 from typing import Any
 
 from services.features.certification.draw import PaperSlot
@@ -14,12 +15,15 @@ def freeze_paper(questions_by_id: dict[str, dict[str, Any]], slots: list[PaperSl
     for slot in slots:
         question = questions_by_id[slot.question_id]
         by_id = {str(choice["id"]): choice for choice in question["choices"]}
+        # Bank IDs repeat across questions. A delayed save or double submit must
+        # never be interpreted as an answer to the next question.
+        ids = {key: secrets.token_hex(12) for key in slot.choice_order}
         frozen.append(
             {
                 "question_id": slot.question_id,
                 "stem": question["stem"],
-                "choices": [by_id[choice_id] for choice_id in slot.choice_order],
-                "correct_choice_id": question["correct_choice_id"],
+                "choices": [{**by_id[key], "id": ids[key]} for key in slot.choice_order],
+                "correct_choice_id": ids[question["correct_choice_id"]],
             }
         )
     return frozen

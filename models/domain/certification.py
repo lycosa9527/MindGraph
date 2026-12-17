@@ -99,11 +99,14 @@ class CertCertificate(Base):
     __tablename__ = "cert_certificates"
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=generate_cert_uuid)
-    public_number: Mapped[str] = mapped_column(String(20), nullable=False, unique=True, index=True)
+    public_number: Mapped[str] = mapped_column(String(24), nullable=False, unique=True, index=True)
     user_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id"), nullable=False, index=True)
     exam_id: Mapped[str] = mapped_column(String(36), ForeignKey("cert_exams.id"), nullable=False)
     attempt_id: Mapped[str] = mapped_column(String(36), ForeignKey("cert_attempts.id"), nullable=False, unique=True)
     holder_name: Mapped[str] = mapped_column(String(100), nullable=False)
+    certificate_title: Mapped[str | None] = mapped_column(String(80))
+    issuer_name: Mapped[str | None] = mapped_column(String(80))
+    template_id: Mapped[str | None] = mapped_column(String(16))
     issued_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, default=lambda: datetime.now(UTC)
     )

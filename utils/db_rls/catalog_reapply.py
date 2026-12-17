@@ -108,6 +108,7 @@ _SYSTEM_TABLES = (
     "training_center_lessons",
     "training_center_chapters",
     "training_center_watches",
+    "training_center_activities",
 )
 _CLASSROOM_TABLES = ("mind_classroom_jobs", "mind_classroom_slides")
 _ZHIHUI_TABLES = ("zhihui_conversations", "zhihui_generations")

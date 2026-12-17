@@ -6,7 +6,7 @@ import random
 
 import pytest
 
-from services.features.certification.bank_seed import seed_exam, seed_questions
+from services.features.certification.bank_seed import seed_questions
 from services.features.certification.draw import (
     BankItem,
     PaperSlot,
@@ -36,8 +36,7 @@ def _items() -> list[BankItem]:
 
 
 def _slots() -> list[SlotSpec]:
-    exam = seed_exam()
-    return [SlotSpec(topic=slot["topic"], count=slot["count"]) for slot in exam["slots"]]
+    return [SlotSpec("theory", 3), SlotSpec("platform", 2)]
 
 
 def _family_of(question_id: str) -> str:
@@ -48,7 +47,7 @@ def _family_of(question_id: str) -> str:
 
 
 def test_seed_bank_meets_the_draw() -> None:
-    """The starter bank can feed the seeded 3+2 blueprint."""
+    """The independent local bank can still feed a legacy 3+2 blueprint."""
     assert blueprint_block(_items(), _slots()) is None
 
 
@@ -97,6 +96,26 @@ def test_small_bank_is_refused() -> None:
     assert blueprint_block(thin, slots) == "theory"
 
 
+@pytest.mark.parametrize("shared", ["a", "z"])
+def test_shared_family_never_shortens_a_paper(shared: str) -> None:
+    """A shared family must be left for the topic with no alternative, regardless of draw order."""
+    items = [
+        BankItem("t1", "theory", shared, ("a", "b")),
+        BankItem("t2", "theory", "only-theory", ("a", "b")),
+        BankItem("t3", "theory", "only-theory", ("a", "b")),
+        *(BankItem(f"p{i}", "platform", shared, ("a", "b")) for i in range(3)),
+    ]
+    slots = [SlotSpec("theory", 1), SlotSpec("platform", 1)]
+    assert blueprint_block(items, slots) is None
+    for seed in range(10):
+        ids = {row.question_id for row in draw_paper(items, slots, random.Random(seed))}
+        assert len(ids) == 2 and "t1" not in ids
+    impossible = [items[0]] * 3 + items[3:]
+    assert blueprint_block(impossible, slots) == "platform"
+    with pytest.raises(PoolTooSmall):
+        draw_paper(impossible, slots, random.Random(1))
+
+
 def test_public_paper_hides_the_key_and_score_uses_ids() -> None:
     """A neighbor shouting the first option does not match a shuffled key."""
     question = {
@@ -110,9 +129,12 @@ def test_public_paper_hides_the_key_and_score_uses_ids() -> None:
     frozen = freeze_paper({"q": question}, [PaperSlot("q", ("wrong", "right"))])
     shown = public_paper(frozen, "zh")
     assert "correct_choice_id" not in shown[0]
-    assert [choice["id"] for choice in shown[0]["choices"]] == ["wrong", "right"]
-    assert score_paper(frozen, {"q": "wrong"}, 80) == (0, False)
-    assert score_paper(frozen, {"q": "right"}, 80) == (100, True)
+    wrong, right = shown[0]["choices"]
+    assert [wrong["text"], right["text"]] == ["错", "对"]
+    assert score_paper(frozen, {"q": "right"}, 80) == (0, False)
+    assert score_paper(frozen, {"q": wrong["id"]}, 80) == (0, False)
+    assert score_paper(frozen, {"q": right["id"]}, 80) == (100, True)
+    assert public_paper(frozen, "en")[0]["choices"][1]["id"] == right["id"]
 
 
 def test_letter_position_wording_is_rejected() -> None:
@@ -140,6 +162,29 @@ def test_certificate_number_check_character() -> None:
     assert parse_certificate_number(number.lower()) == number
     broken = number[:-1] + ("0" if number[-1] != "0" else "1")
     assert parse_certificate_number(broken) is None
+
+
+@pytest.mark.parametrize("prefix", ["MS", "MG-T", "MS-2026", "A1-B2-C3", "ABCDEFGH"])
+def test_public_serial_round_trip(prefix: str) -> None:
+    """Changing the issuing prefix cannot invalidate a previously issued number."""
+    number = make_certificate_number(prefix)
+    assert number.startswith(prefix + "-") and len(number) == len(prefix) + 16
+    assert [len(group) for group in number.rsplit("-", 3)[1:]] == [4, 4, 5]
+    assert parse_certificate_number(number.lower()) == number
+    assert parse_certificate_number(f"{prefix}-0000-DEMO-00000") is None
+    assert parse_certificate_number(f"{prefix}-DEMO-00000") is None
+    assert parse_certificate_number(f"{prefix}-0000-00000") == f"{prefix}-0000-00000"
+
+
+def test_compact_and_ambiguous_serial_numbers() -> None:
+    """Year-like prefix components must not be mistaken for the extra random group."""
+    assert parse_certificate_number("MGT000000000") == "MG-T-0000-00000"
+    assert parse_certificate_number("0000-00000") == "MG-T-0000-00000"
+    assert parse_certificate_number("MGT0000000000000") == "MG-T-0000-0000-00000"
+    assert parse_certificate_number("MS-2026-0000-00000") == "MS-2026-0000-00000"
+    assert parse_certificate_number("MS-2026-0000-0000A") == "MS-2026-0000-0000A"
+    assert parse_certificate_number("MS-2026-0000-00001") is None
+    assert parse_certificate_number("MS-2026-0000-0000-00000") == "MS-2026-0000-0000-00000"
 
 
 def test_overlap_counts_shared_ids() -> None:

@@ -6,17 +6,18 @@ question at a time. A pass returns a public number, never which items were corre
 
 from __future__ import annotations
 
-from typing import Any, NoReturn
+from typing import Annotated, Any, NoReturn
 
-from fastapi import APIRouter, Depends, HTTPException, Request
-from pydantic import BaseModel
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
+from pydantic import BaseModel, ConfigDict, StrictInt
 
 from models.domain.auth import User
 from services.features.certification.attempts import beat_attempt, next_attempt
+from services.features.certification.errors import CertError
 from services.features.certification.repository import (
-    CertError,
     add_question,
     library_state,
+    list_certificates,
     list_exams,
     retire_question,
     revoke_certificate,
@@ -29,12 +30,18 @@ from utils.auth import get_current_user
 from utils.auth.roles import is_expert, is_school_admin, is_superadmin, is_teacher
 from utils.db.session_open import system_rls_session
 
-router = APIRouter(prefix="/certification", tags=["certification"])
+
+async def _no_store(response: Response) -> None:
+    """Do not cache questions, answer keys, or verification results that can be revoked."""
+    response.headers["Cache-Control"] = "private, no-store"
+
+
+router = APIRouter(prefix="/certification", tags=["certification"], dependencies=[Depends(_no_store)])
 
 _STATUS = {
     "not_found": 404,
     "pool_too_small": 409,
-    "expired": 409,
+    "lesson_bank_unavailable": 503,
     "bad_question": 400,
     "bad_choice": 400,
 }
@@ -52,18 +59,17 @@ class QuestionBody(BaseModel):
     topic: str
     family_key: str
     stem_zh: str
-    stem_en: str
+    stem_en: str = ""
     choices: list[dict[str, str]]
-    correct_index: int
+    correct_index: StrictInt
 
 
 class BlueprintBody(BaseModel):
-    """How many items to draw, and the bar for a pass."""
+    """The question source and draw size are fixed for the course exam."""
 
-    pass_percent: int
-    time_limit_seconds: int
-    theory_count: int
-    platform_count: int
+    model_config = ConfigDict(extra="forbid")
+    pass_percent: StrictInt
+    time_limit_seconds: StrictInt
 
 
 def _locale(request: Request) -> str:
@@ -77,13 +83,14 @@ def _holder_name(user: User) -> str:
 
 
 def can_sit_certification(user: object) -> bool:
-    """Teachers sit the exam. Authors may sit a dry run. Students do not."""
+    """Allow teachers, school admins, experts and superadmins to learn and sit exams."""
     return is_teacher(user) or is_school_admin(user) or is_expert(user) or is_superadmin(user)
 
 
-def can_author_certification(user: object) -> bool:
-    """Same pair who author training courses."""
-    return is_superadmin(user) or is_expert(user)
+def require_certification_manager(user: User) -> None:
+    """Only superadmins manage the question bank, credentials and certificate settings."""
+    if not is_superadmin(user):
+        raise HTTPException(status_code=403, detail="forbidden")
 
 
 def _raise(error: CertError) -> NoReturn:
@@ -92,11 +99,6 @@ def _raise(error: CertError) -> NoReturn:
 
 def _require_sitter(user: User) -> None:
     if not can_sit_certification(user):
-        raise HTTPException(status_code=403, detail="forbidden")
-
-
-def _require_author(user: User) -> None:
-    if not can_author_certification(user):
         raise HTTPException(status_code=403, detail="forbidden")
 
 
@@ -196,8 +198,8 @@ async def get_verify(number: str, request: Request) -> dict[str, Any]:
 
 @router.get("/library")
 async def get_library(request: Request, current_user: User = Depends(get_current_user)) -> dict[str, Any]:
-    """Question bank and the current blueprint, for authors."""
-    _require_author(current_user)
+    """Question bank and the current blueprint, including the answer key."""
+    require_certification_manager(current_user)
     async with system_rls_session() as db:
         return await library_state(db, _locale(request))
 
@@ -208,7 +210,7 @@ async def post_question(
     current_user: User = Depends(get_current_user),
 ) -> dict[str, str]:
     """Add one item. Shuffle-unsafe wording is rejected."""
-    _require_author(current_user)
+    require_certification_manager(current_user)
     async with system_rls_session() as db:
         try:
             question_id = await add_question(db, body.model_dump())
@@ -220,7 +222,7 @@ async def post_question(
 @router.post("/library/questions/{question_id}/retire")
 async def post_retire(question_id: str, current_user: User = Depends(get_current_user)) -> dict[str, bool]:
     """Retire one item. Papers already drawn keep their copy."""
-    _require_author(current_user)
+    require_certification_manager(current_user)
     async with system_rls_session() as db:
         try:
             await retire_question(db, question_id)
@@ -231,8 +233,8 @@ async def post_retire(question_id: str, current_user: User = Depends(get_current
 
 @router.put("/library/blueprint")
 async def put_blueprint(body: BlueprintBody, current_user: User = Depends(get_current_user)) -> dict[str, bool]:
-    """Save draw counts when the bank is large enough."""
-    _require_author(current_user)
+    """Save the time limit and pass mark for future sittings."""
+    require_certification_manager(current_user)
     async with system_rls_session() as db:
         try:
             await save_blueprint(db, body.model_dump())
@@ -244,7 +246,7 @@ async def put_blueprint(body: BlueprintBody, current_user: User = Depends(get_cu
 @router.get("/library/overlap")
 async def get_overlap(current_user: User = Depends(get_current_user)) -> dict[str, int]:
     """Worst shared-item count across a sample of papers. The papers themselves stay hidden."""
-    _require_author(current_user)
+    require_certification_manager(current_user)
     async with system_rls_session() as db:
         try:
             return await sample_overlap(db)
@@ -252,10 +254,24 @@ async def get_overlap(current_user: User = Depends(get_current_user)) -> dict[st
             _raise(error)
 
 
+@router.get("/certificates")
+async def get_certificates(
+    request: Request,
+    offset: Annotated[int, Query(ge=0, le=1_000_000)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+    q: Annotated[str, Query(max_length=100, pattern=r"^[^\x00]*$")] = "",
+    current_user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    """Search issued and revoked credentials by public number or holder name."""
+    require_certification_manager(current_user)
+    async with system_rls_session() as db:
+        return await list_certificates(db, _locale(request), offset=offset, limit=limit, q=q)
+
+
 @router.post("/certificates/{number}/revoke")
 async def post_revoke(number: str, current_user: User = Depends(get_current_user)) -> dict[str, bool]:
     """Revoke a number. The public page still resolves it."""
-    _require_author(current_user)
+    require_certification_manager(current_user)
     async with system_rls_session() as db:
         try:
             await revoke_certificate(db, number)

@@ -41,11 +41,11 @@ def seen_mark(sitting: Sitting) -> datetime:
 
 
 def close_reason(now: datetime, expires_at: datetime, seen_at: datetime) -> str | None:
-    """Clock first, then the lease. A missed lease fails even when the answers would pass."""
+    """A lease missed before the deadline stays missed even if nobody checks until later."""
+    if min(now, expires_at) - seen_at > timedelta(seconds=LEASE_SECONDS):
+        return "abandoned"
     if now > expires_at:
         return "expired"
-    if now - seen_at > timedelta(seconds=LEASE_SECONDS):
-        return "abandoned"
     return None
 
 
@@ -72,14 +72,9 @@ def finish(sitting: Sitting, reason: str, now: datetime) -> Sitting:
     percent, passed = score_paper(sitting.paper, sitting.answers, sitting.pass_percent)
     if reason == "abandoned":
         passed = False
-    status = "submitted"
-    if reason == "abandoned":
-        status = "abandoned"
-    elif reason == "expired":
-        status = "expired"
     return replace(
         sitting,
-        status=status,
+        status=reason,
         score_percent=percent,
         passed=passed,
         submitted_at=now,
