@@ -834,6 +834,23 @@
   box-shadow: var(--ls-shadow);
 }
 
+.ls-roster__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ls-roster__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 720;
+}
+
+.ls-roster__head .ls-muted {
+  margin: 0.35rem 0 0;
+}
+
 .ls-roster__login-how {
   margin: 0.35rem 0 0;
 }

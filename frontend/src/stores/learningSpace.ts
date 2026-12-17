@@ -130,6 +130,8 @@ export const useLearningSpaceStore = defineStore('learningSpace', () => {
   const previewReturnTeacherTab = ref<TeacherTab>('dashboard')
 
   const showCreateForm = ref(false)
+  const showCreateClassModal = ref(false)
+  const showImportStudentsModal = ref(false)
   const showSubmissionStatus = ref(false)
   const showRequirements = ref(false)
   const reqAssignment = ref<LearningAssignment | null>(null)
@@ -146,7 +148,12 @@ export const useLearningSpaceStore = defineStore('learningSpace', () => {
   const canLearn = computed(() => contextCanLearn(context.value, authStore.user?.role))
   const canReview = computed(() => contextCanReview(context.value))
   const canPublish = computed(() => context.value?.can_publish === true)
-  const canOpenClassAdmin = computed(() => context.value?.can_manage_classes === true)
+  const canOpenClassAdmin = computed(() => {
+    const ctx = context.value
+    if (ctx?.can_manage_classes !== true) return false
+    // Experts keep class create/import on the admin panel only.
+    return ctx.role !== 'expert'
+  })
   const mustChangePassword = computed(
     () =>
       context.value?.must_change_password === true || authStore.user?.mustChangePassword === true
@@ -623,7 +630,55 @@ export const useLearningSpaceStore = defineStore('learningSpace', () => {
   }
 
   function goCreateClass(): void {
-    void router.push({ path: '/admin', query: { tab: 'learning_space', subtab: 'classes' } })
+    if (!canOpenClassAdmin.value) return
+    showCreateClassModal.value = true
+  }
+
+  function closeCreateClassModal(): void {
+    showCreateClassModal.value = false
+  }
+
+  function openImportStudents(): void {
+    if (!canOpenClassAdmin.value) return
+    if (selectedClassId.value == null) return
+    showImportStudentsModal.value = true
+  }
+
+  function closeImportStudentsModal(): void {
+    showImportStudentsModal.value = false
+  }
+
+  async function onStudentsImported(): Promise<void> {
+    const classId = selectedClassId.value
+    if (classId == null) return
+    try {
+      const res = await listTeacherClasses()
+      classes.value = Array.isArray(res.items) ? res.items : []
+      keepClassSelection(classes.value)
+    } catch {
+      // Roster refresh below still runs for the selected class.
+    }
+    await loadClassRoster(classId)
+  }
+
+  async function onClassCreated(created: {
+    id: number
+    name: string
+    class_code: string
+    teacher_user_id: number
+  }): Promise<void> {
+    closeCreateClassModal()
+    try {
+      const res = await listTeacherClasses()
+      classes.value = Array.isArray(res.items) ? res.items : []
+    } catch {
+      classes.value = []
+    }
+    teacherTab.value = 'classes'
+    selectedAssignmentId.value = null
+    if (classes.value.some((row) => row.id === created.id)) {
+      await selectClass(created.id)
+    }
   }
 
   function openCreateAssignment(): void {
@@ -819,6 +874,8 @@ export const useLearningSpaceStore = defineStore('learningSpace', () => {
     previewClass,
     isStudentPreview,
     showCreateForm,
+    showCreateClassModal,
+    showImportStudentsModal,
     showSubmissionStatus,
     showRequirements,
     reqAssignment,
@@ -872,6 +929,11 @@ export const useLearningSpaceStore = defineStore('learningSpace', () => {
     openStudentDetail,
     closeStudentDetail,
     goCreateClass,
+    closeCreateClassModal,
+    onClassCreated,
+    openImportStudents,
+    closeImportStudentsModal,
+    onStudentsImported,
     openCreateAssignment,
     onAssignmentCreated,
     openRequirements,

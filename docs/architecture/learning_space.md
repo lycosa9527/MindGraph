@@ -30,8 +30,9 @@ flowchart TB
 | 导入学员 | 「导入已有帐号」写入 membership `learner` | 原手机号 / 邮箱 | 是 | 否 | 否 |
 | 助教 | 编辑班级 → 添加助教，`assistant` | 原帐号 | 否（本班） | 是 | 是（本班；只能删除自己发布的） |
 | 任课教师 | 已启用试点，且为本班 `teacher_user_id` | 原帐号 | 否（除非另班学员） | 是 | 是 |
-| 超级管理员 | 平台帐号 | 原帐号 | — | 可查看并批改全部班级作业（布置/删除不随超级管理员身份放开） | 侧栏进入学习空间，看到全部班级、作业与提交；建班仍走管理面板 |
-| 教研员 / 专家 / 学校管理员 | 平台或学校帐号 | 原帐号 | — | 否（除非另是本班教师/助教） | 管理面板建班（`tab.learning_space.edit`）；教师端「创建班级」只是进该页 |
+| 超级管理员 | 平台帐号 | 原帐号 | — | 可查看并批改全部班级作业（布置/删除不随超级管理员身份放开） | 侧栏进入学习空间，看到全部班级、作业与提交；可在产品壳页内建班与花名册导入 |
+| 教研员 / 学校管理员 | 平台或学校帐号 | 原帐号 | — | 否（除非另是本班教师/助教） | `can_manage_classes` 为真时，产品壳页内建班与花名册导入（不跳转 `/admin`）；学校管理员仅本组织 |
+| 专家 | 平台帐号（邀请学校） | 原帐号 | — | 否（除非另是本班教师/助教） | 建班与导入学生**仅**在管理面板 → 学习空间；产品壳不展示建班/导入入口（邀请学校 RLS 与面板一致） |
 
 班级学生侧栏**只保留** MindGraph 与学习空间。开关短暂失效时，学生仍能进学习空间；其它身份需要开关打开。
 
@@ -91,6 +92,7 @@ flowchart TB
 - **工作台：** 待批改、未交、进行中作业等摘要；布置入口（任课教师与助教）。
 - **作业：** 列表、筛选、打开提交墙、批改。
 - **班级：** 花名册、班级码（给学生登录）。支持「移出班级」；移出后班级学生帐号清空 `learning_class_id`，导入学员删除 `learning_class_memberships` 记录，均无法再访问学习空间产品模块。
+- **产品壳建班与导入（`can_manage_classes`）：** 超级管理员、教研员、学校管理员在教师壳内可直接操作，不再跳转管理面板。页头或班级空态点「创建班级」打开页内弹窗（`LearningSpaceCreateClassModal`，复用 `POST /admin/classes` 与试点教师列表）；选中班级后，花名册区点「导入学生」打开 `LearningSpaceImportStudentsModal`（复用管理面板导入 preview/commit API）。试点教师无 `can_manage_classes`，不显示上述按钮。专家仍只在管理面板学习空间子页建班与导入。
 - **学生管理：** 管理面板 → 学习空间 → 学生管理。跨班级查看班级学生与导入学员，支持筛选、移出、重置班级学生密码。班级学生帐号（`role=student`）不计入「用户管理」统计与默认列表。
 
 ### 布置作业
@@ -198,7 +200,7 @@ RLS：按学校隔离。`rls_org_visible(organization_id)`，外加任课教师 
 
 **学员：** 作业列表、班级作品墙、打开作业、绑定草稿、提交；班级学生改密。
 
-**公共：** `GET /me/context`（`role`、`can_learn`、`can_review`、`can_publish`、`can_manage_classes`）。教师端由试点 / 助教决定；建班只走管理后台（`tab.learning_space.edit` + 面板 RLS）。教师 API 用登录用户 RLS，不提升为 system。`GET /ai-permissions/{id}`。
+**公共：** `GET /me/context`（`role`、`can_learn`、`can_review`、`can_publish`、`can_manage_classes`）。`can_manage_classes` 来自 `tab.learning_space.edit`（超管、教研员、专家、校管在 API 层均为真）；产品壳建班/导入按钮对专家隐藏，其余有权限身份走页内弹窗并调用管理面板同款 admin 路由（面板 RLS 不变）。试点教师仅有 `can_publish` / `can_review`。教师业务 API 用登录用户 RLS，不提升为 system。`GET /ai-permissions/{id}`。
 
 学员作业接口同时接受班级学生与 `learner`。布置与批改允许本班任课教师和助教。任课教师可删除本班作业；助教只能删除自己发布的作业。重置班级学生密码仍只给试点任课教师。作业卡片带发布人姓名；批改写入 `reviewed_by`，卡片显示批改人。
 
@@ -211,7 +213,7 @@ RLS：按学校隔离。`rls_org_visible(organization_id)`，外加任课教师 
 | 路径 | 用途 |
 |---|---|
 | `pages/LearningSpacePage.vue` | 教师 / 学员壳（含预览整壳） |
-| `components/learningSpace/*` | 布置、要求、批改、状态、顶栏、学生预览 chrome |
+| `components/learningSpace/*` | 布置、要求、批改、状态、顶栏、学生预览 chrome、页内建班/导入弹窗 |
 | `composables/learningSpace/studentPreviewAdapter.ts` | 教师作业 → 学员预览列表 |
 | `components/admin/AdminLearningSpace*.vue` | 管理试点与班级 |
 | `utils/learningSpaceApi.ts` | 前端 API |

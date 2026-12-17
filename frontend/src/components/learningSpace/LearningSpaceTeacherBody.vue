@@ -9,6 +9,8 @@ import { storeToRefs } from 'pinia'
 
 import { AlertTriangle, ArrowLeft, Clock3, FileText, Users } from '@lucide/vue'
 
+import LearningSpaceCreateClassModal from '@/components/learningSpace/LearningSpaceCreateClassModal.vue'
+import LearningSpaceImportStudentsModal from '@/components/learningSpace/LearningSpaceImportStudentsModal.vue'
 import LearningSpaceCreditLine from '@/components/learningSpace/LearningSpaceCreditLine.vue'
 import LearningSpaceGlassesCard from '@/components/learningSpace/LearningSpaceGlassesCard.vue'
 import I18nText from '@/components/common/I18nText.vue'
@@ -42,6 +44,8 @@ const {
   canPublish,
   publishableClasses,
   canOpenClassAdmin,
+  showCreateClassModal,
+  showImportStudentsModal,
   teacherMetrics,
   assignmentFilter,
   assignmentQuery,
@@ -673,15 +677,28 @@ async function onDelete(assignment: LearningAssignment): Promise<void> {
       v-if="selectedClass"
       class="ls-roster"
     >
-      <h2 style="margin: 0; font-size: 1.05rem; font-weight: 720">
-        {{ selectedClass.name }} — <I18nText k="learningSpace.rosterTitle" />
-      </h2>
-      <p class="ls-muted">
-        <I18nText
-          k="learningSpace.rosterLoginHint"
-          :params="{ n: classStudents.length || selectedClass.student_count }"
-        />
-      </p>
+      <div class="ls-roster__head">
+        <div>
+          <h2 class="ls-roster__title">
+            {{ selectedClass.name }} — <I18nText k="learningSpace.rosterTitle" />
+          </h2>
+          <p class="ls-muted">
+            <I18nText
+              k="learningSpace.rosterLoginHint"
+              :params="{ n: classStudents.length || selectedClass.student_count }"
+            />
+          </p>
+        </div>
+        <button
+          v-if="canOpenClassAdmin"
+          type="button"
+          class="ls-btn ls-btn--sm"
+          data-testid="learning-import-students-open"
+          @click="ls.openImportStudents()"
+        >
+          <I18nText k="learningSpace.importStudentsTitle" />
+        </button>
+      </div>
       <p class="ls-muted ls-roster__login-how">
         <I18nText k="learningSpace.rosterLoginHow" />
       </p>
@@ -752,4 +769,16 @@ async function onDelete(assignment: LearningAssignment): Promise<void> {
       </p>
     </section>
   </template>
+
+  <LearningSpaceCreateClassModal
+    v-model="showCreateClassModal"
+    @created="ls.onClassCreated"
+  />
+  <LearningSpaceImportStudentsModal
+    v-if="selectedClass"
+    v-model="showImportStudentsModal"
+    :class-id="selectedClass.id"
+    :class-name="selectedClass.name"
+    @imported="ls.onStudentsImported"
+  />
 </template>

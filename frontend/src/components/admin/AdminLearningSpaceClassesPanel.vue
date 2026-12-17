@@ -39,6 +39,7 @@ import {
   runAdminAccountImport,
   runAdminImport,
 } from '@/utils/learningSpaceApi'
+import { parseStudentNameLines } from '@/composables/learningSpace/classAdminForm'
 import { userRoleLabel } from '@/utils/userRoleDisplay'
 
 const CLASS_CODE_RE = /^[A-Za-z0-9]{4,16}$/
@@ -121,13 +122,6 @@ const filteredClasses = computed(() => {
     return true
   })
 })
-
-function parseNames(text: string): string[] {
-  return text
-    .split(/[\n,，;；]+/)
-    .map((s) => s.trim())
-    .filter(Boolean)
-}
 
 function pilotLabel(pilot: LearningPilot): string {
   const name = pilot.teacher_name?.trim() || '—'
@@ -476,7 +470,7 @@ async function onCopyCode(code: string): Promise<void> {
 
 async function onPreviewImport(): Promise<void> {
   if (actionClass.value == null) return
-  const names = parseNames(importNamesText.value)
+  const names = parseStudentNameLines(importNamesText.value)
   if (names.length === 0) {
     notify.warningKey('admin.learningSpace.enterNames')
     return
@@ -491,7 +485,7 @@ async function onPreviewImport(): Promise<void> {
 
 async function onRunImport(): Promise<void> {
   if (actionClass.value == null) return
-  const names = parseNames(importNamesText.value)
+  const names = parseStudentNameLines(importNamesText.value)
   if (names.length === 0) {
     notify.warningKey('admin.learningSpace.enterNames')
     return
@@ -521,7 +515,7 @@ function accountImportPayload(): { phones?: string[]; user_ids?: number[] } | nu
     }
     return { user_ids: [...accountSelectedIds.value] }
   }
-  const phones = parseNames(accountPhonesText.value)
+  const phones = parseStudentNameLines(accountPhonesText.value)
   if (phones.length === 0) {
     notify.warningKey('admin.learningSpace.enterPhones')
     return null
@@ -599,7 +593,7 @@ function removeAssistant(userId: number): void {
 
 async function onAddAssistant(): Promise<void> {
   if (actionClass.value == null) return
-  const phones = parseNames(assistantPhone.value)
+  const phones = parseStudentNameLines(assistantPhone.value)
   if (phones.length === 0) {
     notify.warningKey('admin.learningSpace.enterPhones')
     return
