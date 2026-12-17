@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>作品展示 · 顶栏折叠（设计效果）</title>
+  <style>
+    :root {
+      --indigo: #5b5ce2;
+      --indigo-soft: #eef0ff;
+      --indigo-ring: #c7c9f8;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #e8eaef;
+      --bg: #f4f5f7;
+      --surface: #fff;
+      --stone-200: #e7e5e4;
+      --stone-500: #78716c;
+      --stone-700: #44403c;
+      --stone-900: #1c1917;
+      --shadow: 0 1px 2px rgb(17 24 39 / 0.04), 0 4px 16px rgb(17 24 39 / 0.03);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: #e5e7eb;
+    }
+    .page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+    .intro {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #374151;
+    }
+    .intro h1 { margin: 0 0 4px; font-size: 17px; }
+    .intro p { margin: 0; }
+    .intro .note {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-ring);
+      border-radius: 10px;
+      color: #3730a3;
+      font-size: 12.5px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .actions button {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .actions button.on {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #fff;
+    }
+
+    .frame {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 720px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      box-shadow: var(--shadow);
+      transition: grid-template-columns 0.22s ease;
+    }
+    .frame.sidebar-collapsed {
+      grid-template-columns: 0 1fr;
+    }
+    .frame.sidebar-collapsed .sidebar {
+      width: 0;
+      padding: 0;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+      border: 0;
+    }
+
+    /* App sidebar — light stone, matches AppSidebar */
+    .sidebar {
+      background: #fff;
+      color: var(--stone-900);
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      width: 240px;
+      border-right: 1px solid var(--stone-200);
+      transition: opacity 0.18s ease, width 0.22s ease;
+    }
+    .sidebar .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--stone-200);
+      font-weight: 650;
+      font-size: 16px;
+    }
+    .sidebar .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .sidebar .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--stone-900);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .nav-item {
+      margin: 4px 10px;
+      border: 0;
+      background: transparent;
+      color: #78716c;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: default;
+    }
+    .nav-item.on {
+      background: #f5f5f4;
+      color: var(--stone-900);
+    }
+
+    /* Icon-only collapse — matches .sidebar-header-collapse (el-button text circle) */
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #57534e;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .icon-btn:hover {
+      background: #f5f5f4;
+      color: #1c1917;
+    }
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    /* Expand when collapsed — matches .ls-app__sidebar-toggle / ShowcasePage */
+    .icon-btn--bordered {
+      width: 2.15rem;
+      height: 2.15rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .icon-btn--bordered:hover {
+      background: #f8fafc;
+      border-color: #d1d5db;
+      color: var(--ink);
+    }
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 100% -10%, rgb(91 92 226 / 0.06), transparent 55%),
+        var(--bg);
+      position: relative;
+    }
+
+    /* === Collapsible chrome (red box in screenshot) === */
+    .chrome {
+      flex-shrink: 0;
+      overflow: hidden;
+      max-height: 140px;
+      opacity: 1;
+      transition:
+        max-height 0.28s ease,
+        opacity 0.2s ease,
+        transform 0.28s ease;
+      transform: translateY(0);
+    }
+    .frame.chrome-collapsed .chrome {
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+    }
+
+    .ls-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px 0;
+      flex-wrap: wrap;
+      max-width: 1080px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .ls-brand {
+      font-weight: 750;
+      font-size: 15px;
+    }
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: #f3f4f6;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--muted);
+    }
+    .tab.on { background: var(--indigo); color: #fff; }
+    .badge {
+      display: inline-block;
+      min-width: 1.1rem;
+      padding: 0 5px;
+      margin-left: 4px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--indigo);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .tab.on .badge { background: rgb(255 255 255 / 0.25); color: #fff; }
+
+    .chrome-collapse-wrap {
+      margin-left: auto;
+    }
+
+    .back-row {
+      padding: 10px 16px 8px;
+      max-width: 1080px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .back {
+      border: 0;
+      background: transparent;
+      color: #2563eb;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .body {
+      flex: 1;
+      min-height: 0;
+      padding: 8px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .page-head__title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .page-head h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+    /* Expand appears beside title when chrome collapsed — same as LS / Showcase */
+    .chrome-expand {
+      display: none;
+    }
+    .frame.chrome-collapsed .chrome-expand {
+      display: inline-flex;
+    }
+    .page-head__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .btn--primary {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #fff;
+    }
+    .btn--ghost:hover { background: #f8fafc; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      flex: 1;
+      align-content: start;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .frame { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+    }
+    .card .art {
+      flex: 1;
+      min-height: 120px;
+      background:
+        linear-gradient(135deg, #dbeafe 0%, #fff 40%, #ffedd5 100%);
+      position: relative;
+    }
+    .card .art::after {
+      content: '';
+      position: absolute;
+      inset: 28% 18%;
+      border: 2px solid #60a5fa;
+      border-radius: 40% 40% 40% 40% / 50% 50% 50% 50%;
+      opacity: 0.55;
+    }
+    .card .name {
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 650;
+      border-top: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="intro">
+      <h1>作品展示 · 顶栏折叠设计</h1>
+      <p>
+        折叠范围：学习空间顶栏（品牌 + 工作台/作业/班级）+「返回作品墙」。
+        作业标题与模式按钮保留。折叠/展开按钮对齐现有侧栏：仅图标，无文案；
+        折叠用圆形透明按钮（同侧栏 <code>PanelLeftClose</code>），展开用圆角描边按钮（同 <code>ls-app__sidebar-toggle</code> / Showcase）。
+      </p>
+      <div class="note">
+        仅作品展示态提供折叠。展开后恢复完整导航；折叠不退出展示、不隐藏模式切换。
+      </div>
+      <div class="actions">
+        <button type="button" class="on" id="btn-chrome-expanded">顶栏展开</button>
+        <button type="button" id="btn-chrome-collapsed">顶栏折叠</button>
+        <button type="button" id="btn-sidebar">切换侧栏折叠</button>
+      </div>
+    </section>
+
+    <div class="frame" id="frame">
+      <aside class="sidebar" aria-label="应用侧栏">
+        <div class="brand">
+          <div class="brand-left">
+            <span class="logo" aria-hidden="true">M</span>
+            <span>迈特教研</span>
+          </div>
+          <!-- Matches AppSidebar: text circle + PanelLeftClose, no label text -->
+          <button
+            type="button"
+            class="icon-btn"
+            id="sidebar-collapse"
+            title="收起侧边栏"
+            aria-label="收起侧边栏"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <path d="M9 3v18" />
+              <path d="m16 15-3-3 3-3" />
+            </svg>
+          </button>
+        </div>
+        <div class="nav-item">MindGraph</div>
+        <div class="nav-item">MindMate</div>
+        <div class="nav-item on">学习空间</div>
+      </aside>
+
+      <div class="main">
+        <div class="chrome" id="chrome">
+          <div class="ls-header">
+            <div class="ls-brand">学习空间</div>
+            <div class="tabs">
+              <div class="tab">工作台</div>
+              <div class="tab on">作业 <span class="badge">6</span></div>
+              <div class="tab">班级</div>
+            </div>
+            <!-- Same icon-btn chrome as sidebar collapse; PanelTopClose for top chrome -->
+            <div class="chrome-collapse-wrap">
+              <button
+                type="button"
+                class="icon-btn"
+                id="chrome-collapse"
+                title="收起导航栏"
+                aria-label="收起导航栏"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="18" height="18" x="3" y="3" rx="2" />
+                  <path d="M3 9h18" />
+                  <path d="m15 14-3-3-3 3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="back-row">
+            <button type="button" class="back">← 返回作品墙</button>
+          </div>
+        </div>
+
+        <div class="body">
+          <div class="page-head">
+            <div class="page-head__title-row">
+              <!-- Matches LearningSpaceHeader expand: bordered rounded + PanelTopOpen -->
+              <button
+                type="button"
+                class="icon-btn icon-btn--bordered chrome-expand"
+                id="chrome-expand"
+                title="展开导航栏"
+                aria-label="展开导航栏"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="18" height="18" x="3" y="3" rx="2" />
+                  <path d="M3 9h18" />
+                  <path d="m15 14-3 3-3-3" />
+                </svg>
+              </button>
+              <h1>比较植物细胞和动物细胞</h1>
+            </div>
+            <div class="page-head__actions">
+              <button type="button" class="btn btn--primary">对比展示</button>
+              <button type="button" class="btn">依次展示</button>
+              <button type="button" class="btn">轮播演讲</button>
+              <button type="button" class="btn btn--ghost">退出全屏</button>
+            </div>
+          </div>
+          <div class="grid">
+            <div class="card"><div class="art"></div><div class="name">王一</div></div>
+            <div class="card"><div class="art"></div><div class="name">王二</div></div>
+            <div class="card"><div class="art"></div><div class="name">王四</div></div>
+            <div class="card"><div class="art"></div><div class="name">王三</div></div>
+            <div class="card"><div class="art"></div><div class="name">王五</div></div>
+            <div class="card"><div class="art"></div><div class="name">张三</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const frame = document.getElementById('frame')
+    const btnExp = document.getElementById('btn-chrome-expanded')
+    const btnCol = document.getElementById('btn-chrome-collapsed')
+    const btnSide = document.getElementById('btn-sidebar')
+
+    function setChrome(collapsed) {
+      frame.classList.toggle('chrome-collapsed', collapsed)
+      btnExp.classList.toggle('on', !collapsed)
+      btnCol.classList.toggle('on', collapsed)
+    }
+
+    document.getElementById('chrome-collapse').addEventListener('click', () => setChrome(true))
+    document.getElementById('chrome-expand').addEventListener('click', () => setChrome(false))
+    btnExp.addEventListener('click', () => setChrome(false))
+    btnCol.addEventListener('click', () => setChrome(true))
+    btnSide.addEventListener('click', () => {
+      frame.classList.toggle('sidebar-collapsed')
+    })
+    document.getElementById('sidebar-collapse').addEventListener('click', () => {
+      frame.classList.add('sidebar-collapsed')
+    })
+  </script>
+</body>
+</html>

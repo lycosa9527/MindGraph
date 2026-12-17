@@ -4,7 +4,7 @@
  * Async loads run from actions. The open page reloads on `learningSpace:refresh`
  * (sidebar re-entry) and `auth:login_success`. Selection does not watch itself.
  */
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
 import { defineStore } from 'pinia'
@@ -140,6 +140,8 @@ export const useLearningSpaceStore = defineStore('learningSpace', () => {
   const reviewMode = ref<'edit' | 'view'>('edit')
   const reviewSubmission = ref<LearningSubmission | null>(null)
   const changingPassword = ref(false)
+  const showcaseStageOpen = ref(false)
+  const showcaseChromeCollapsed = ref(false)
 
   let shellGen = 0
   let classGen = 0
@@ -619,7 +621,32 @@ export const useLearningSpaceStore = defineStore('learningSpace', () => {
   function closeAssignmentDetail(): void {
     selectedAssignmentId.value = null
     submissions.value = []
+    closeShowcaseStage()
   }
+
+  function openShowcaseStage(): void {
+    showcaseStageOpen.value = true
+    showcaseChromeCollapsed.value = false
+  }
+
+  function closeShowcaseStage(): void {
+    showcaseStageOpen.value = false
+    showcaseChromeCollapsed.value = false
+  }
+
+  function setShowcaseChromeCollapsed(collapsed: boolean): void {
+    if (!showcaseStageOpen.value) return
+    showcaseChromeCollapsed.value = collapsed
+  }
+
+  function toggleShowcaseChrome(): void {
+    if (!showcaseStageOpen.value) return
+    showcaseChromeCollapsed.value = !showcaseChromeCollapsed.value
+  }
+
+  watch(selectedAssignmentId, (assignmentId) => {
+    if (assignmentId == null) closeShowcaseStage()
+  })
 
   function openStudentDetail(assignmentId: number): void {
     studentDetailId.value = assignmentId
@@ -884,6 +911,8 @@ export const useLearningSpaceStore = defineStore('learningSpace', () => {
     reviewMode,
     reviewSubmission,
     changingPassword,
+    showcaseStageOpen,
+    showcaseChromeCollapsed,
     canLearn,
     canReview,
     canPublish,
@@ -926,6 +955,10 @@ export const useLearningSpaceStore = defineStore('learningSpace', () => {
     selectClass,
     openAssignmentDetail,
     closeAssignmentDetail,
+    openShowcaseStage,
+    closeShowcaseStage,
+    setShowcaseChromeCollapsed,
+    toggleShowcaseChrome,
     openStudentDetail,
     closeStudentDetail,
     goCreateClass,

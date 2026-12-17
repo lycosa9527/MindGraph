@@ -4,6 +4,10 @@
  * Selection, order, split, and playback stay in this page.
  */
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+
+import { ArrowLeft, PanelLeftOpen, PanelTopOpen } from '@lucide/vue'
+import { storeToRefs } from 'pinia'
 
 import I18nText from '@/components/common/I18nText.vue'
 import ShowcaseInlineDiagramPreview from '@/components/showcase/ShowcaseInlineDiagramPreview.vue'
@@ -24,6 +28,8 @@ import {
   toggleSelected,
   type ShowcaseMode,
 } from '@/composables/learningSpace/useLearningShowcaseDeck'
+import { useLearningSpaceStore } from '@/stores/learningSpace'
+import { useUIStore } from '@/stores/ui'
 import { fetchSubmissionPreview, type LearningSubmission } from '@/utils/learningSpaceApi'
 
 const props = defineProps<{
@@ -36,6 +42,17 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useLanguage()
+const route = useRoute()
+const uiStore = useUIStore()
+const ls = useLearningSpaceStore()
+const { showcaseChromeCollapsed } = storeToRefs(ls)
+
+const showSidebarExpand = computed(
+  () =>
+    showcaseChromeCollapsed.value &&
+    uiStore.sidebarCollapsed &&
+    !route.path.startsWith('/m/'),
+)
 
 const mode = ref<ShowcaseMode>('compare')
 const selectedIds = ref<number[]>([])
@@ -197,17 +214,44 @@ function previewFailed(id: number): boolean {
 <template>
   <div
     class="ls-showcase"
+    :class="{ 'ls-showcase--chrome-collapsed': showcaseChromeCollapsed }"
     data-testid="learning-showcase-stage"
   >
+    <div class="ls-showcase__nav">
+      <button
+        type="button"
+        class="ls-back"
+        data-testid="learning-showcase-back"
+        @click="emit('back')"
+      >
+        <ArrowLeft :size="15" />
+        <I18nText k="learningSpace.showcaseBack" />
+      </button>
+    </div>
+
     <div class="ls-showcase__head">
-      <div>
+      <div class="ls-showcase__title-row">
         <button
+          v-if="showSidebarExpand"
           type="button"
-          class="ls-back"
-          data-testid="learning-showcase-back"
-          @click="emit('back')"
+          class="ls-app__sidebar-toggle"
+          data-testid="learning-showcase-sidebar-expand"
+          :title="t('sidebar.expandSidebar')"
+          :aria-label="t('sidebar.expandSidebar')"
+          @click="uiStore.toggleSidebar()"
         >
-          <I18nText k="learningSpace.showcaseBack" />
+          <PanelLeftOpen :size="18" />
+        </button>
+        <button
+          v-if="showcaseChromeCollapsed"
+          type="button"
+          class="ls-app__sidebar-toggle"
+          data-testid="learning-showcase-chrome-expand"
+          :title="t('learningSpace.showcaseExpandChrome')"
+          :aria-label="t('learningSpace.showcaseExpandChrome')"
+          @click="ls.setShowcaseChromeCollapsed(false)"
+        >
+          <PanelTopOpen :size="18" />
         </button>
         <h1>{{ title }}</h1>
       </div>
@@ -444,18 +488,63 @@ function previewFailed(id: number): boolean {
 </template>
 
 <style scoped>
+.ls-showcase {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 0;
+}
+
+.ls-showcase__nav {
+  margin-bottom: 0.55rem;
+  overflow: hidden;
+  max-height: 2.5rem;
+  opacity: 1;
+  transition:
+    max-height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    margin 0.28s ease;
+}
+
+.ls-showcase--chrome-collapsed .ls-showcase__nav {
+  max-height: 0;
+  opacity: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
 .ls-showcase__head {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 14px;
 }
 
+.ls-showcase--chrome-collapsed .ls-showcase__head {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ls-border, #e8eaef);
+}
+
+.ls-showcase__title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
 .ls-showcase__head h1 {
-  margin: 8px 0 0;
-  font-size: 1.15rem;
+  margin: 0;
+  font-size: 1.28rem;
   font-weight: 720;
+  letter-spacing: -0.025em;
+  color: var(--ls-ink, #111827);
+  line-height: 1.25;
+}
+
+.ls-showcase--chrome-collapsed .ls-showcase__head h1 {
+  font-size: 1.35rem;
 }
 
 .ls-showcase__tools {
@@ -471,6 +560,7 @@ function previewFailed(id: number): boolean {
   border: 1px solid var(--ls-border, #e8eaef);
   border-radius: 999px;
   background: var(--ls-surface, #fff);
+  box-shadow: 0 1px 2px rgb(17 24 39 / 0.04);
 }
 
 .ls-showcase__modes button {

@@ -34,6 +34,8 @@ const {
   teacherAssignmentCount,
   studentTodoCount,
   showShellSwitch,
+  showcaseStageOpen,
+  showcaseChromeCollapsed,
   mustChangePassword,
   changingPassword,
   context,
@@ -107,7 +109,10 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="ls-app">
+  <div
+    class="ls-app"
+    :class="{ 'ls-app--showcase-chrome-collapsed': showcaseStageOpen && showcaseChromeCollapsed }"
+  >
     <LearningSpaceStudentPreviewChrome v-if="isStudentPreview">
       <LearningSpaceHeader
         v-if="showLsHeader"

@@ -36,7 +36,6 @@ const { t } = useLanguage()
 const notify = useNotifications()
 const authStore = useAuthStore()
 const resettingStudentId = ref<number | null>(null)
-const showcaseOpen = ref(false)
 const ls = useLearningSpaceStore()
 const {
   teacherTab,
@@ -46,6 +45,7 @@ const {
   canOpenClassAdmin,
   showCreateClassModal,
   showImportStudentsModal,
+  showcaseStageOpen,
   teacherMetrics,
   assignmentFilter,
   assignmentQuery,
@@ -494,10 +494,10 @@ async function onDelete(assignment: LearningAssignment): Promise<void> {
 
     <template v-else-if="selectedAssignment">
       <LearningSpaceShowcaseStage
-        v-if="showcaseOpen"
+        v-if="showcaseStageOpen"
         :title="selectedAssignment.title"
         :submissions="wallSubmissions"
-        @back="showcaseOpen = false"
+        @back="ls.closeShowcaseStage()"
       />
       <template v-else>
       <button
@@ -556,7 +556,7 @@ async function onDelete(assignment: LearningAssignment): Promise<void> {
           type="button"
           class="ls-btn ls-btn--sm ls-showcase-open"
           data-testid="learning-showcase-open"
-          @click="showcaseOpen = true"
+          @click="ls.openShowcaseStage()"
         >
           <I18nText k="learningSpace.showcaseOpen" />
         </button>

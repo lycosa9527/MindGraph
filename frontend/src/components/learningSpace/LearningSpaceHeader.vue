@@ -12,12 +12,15 @@ import {
   Home,
   LayoutDashboard,
   PanelLeftOpen,
+  PanelTopClose,
   Waypoints,
 } from '@lucide/vue'
+import { storeToRefs } from 'pinia'
 
 import { useLanguage } from '@/composables'
 import type { StudentTab, TeacherTab } from '@/composables/learningSpace/lsHelpers'
 import { useAuthStore } from '@/stores'
+import { useLearningSpaceStore } from '@/stores/learningSpace'
 import { useUIStore } from '@/stores/ui'
 
 const props = defineProps<{
@@ -40,10 +43,20 @@ const { t } = useLanguage()
 const route = useRoute()
 const authStore = useAuthStore()
 const uiStore = useUIStore()
+const ls = useLearningSpaceStore()
+const { showcaseStageOpen, showcaseChromeCollapsed } = storeToRefs(ls)
 
 const showRoleTip = ref(false)
 
-const showSidebarExpand = computed(() => uiStore.sidebarCollapsed && !route.path.startsWith('/m/'))
+const showSidebarExpand = computed(
+  () =>
+    uiStore.sidebarCollapsed &&
+    !route.path.startsWith('/m/') &&
+    !(showcaseStageOpen.value && showcaseChromeCollapsed.value),
+)
+const showChromeCollapse = computed(
+  () => showcaseStageOpen.value && !showcaseChromeCollapsed.value,
+)
 
 const teacherTabs: { id: TeacherTab; icon: typeof LayoutDashboard; labelKey: string }[] = [
   { id: 'dashboard', icon: LayoutDashboard, labelKey: 'learningSpace.tabDashboard' },
@@ -237,6 +250,18 @@ watch(
           </span>
         </button>
       </nav>
+
+      <button
+        v-if="showChromeCollapse"
+        type="button"
+        class="ls-app__chrome-collapse"
+        data-testid="learning-showcase-chrome-collapse"
+        :title="t('learningSpace.showcaseCollapseChrome')"
+        :aria-label="t('learningSpace.showcaseCollapseChrome')"
+        @click="ls.setShowcaseChromeCollapsed(true)"
+      >
+        <PanelTopClose :size="18" />
+      </button>
     </div>
   </header>
 </template>

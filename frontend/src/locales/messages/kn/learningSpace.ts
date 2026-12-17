@@ -198,6 +198,8 @@ export default {
   'learningSpace.submissionsBoard': 'ಸಲ್ಲಿಸಿದ ಕೆಲಸದ ಗೋಡೆ',
   'learningSpace.showcaseOpen': 'Present work',
   'learningSpace.showcaseBack': 'Back to the wall',
+  'learningSpace.showcaseCollapseChrome': 'Collapse navigation',
+  'learningSpace.showcaseExpandChrome': 'Expand navigation',
   'learningSpace.showcasePick': 'Submissions',
   'learningSpace.showcaseSelected': '{n} selected',
   'learningSpace.showcaseSelectAll': 'Select all',

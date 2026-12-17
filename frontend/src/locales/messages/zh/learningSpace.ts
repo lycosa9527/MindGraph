@@ -201,6 +201,8 @@ export default {
   'learningSpace.submissionsBoard': '已提交作品墙',
   'learningSpace.showcaseOpen': '作品展示',
   'learningSpace.showcaseBack': '返回作品墙',
+  'learningSpace.showcaseCollapseChrome': '收起导航栏',
+  'learningSpace.showcaseExpandChrome': '展开导航栏',
   'learningSpace.showcasePick': '本次提交',
   'learningSpace.showcaseSelected': '已选 {n}',
   'learningSpace.showcaseSelectAll': '全选',
