@@ -50,6 +50,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   (e: 'update:homeMode', mode: 'dialogue' | 'seminar'): void
+  (e: 'openSeminarDemo'): void
   (e: 'edit', message: MindMateMessage): void
   (e: 'cancelEdit'): void
   (e: 'saveEdit', content: string): void
@@ -177,6 +178,7 @@ watch(
         :show-mode-switch="showModeSwitch"
         :home-mode="homeMode"
         @update:home-mode="emit('update:homeMode', $event)"
+        @open-seminar-demo="emit('openSeminarDemo')"
       />
     </div>
 

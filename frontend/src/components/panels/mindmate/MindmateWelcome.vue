@@ -25,6 +25,7 @@ const props = withDefaults(
 
 const emit = defineEmits<{
   (e: 'update:homeMode', mode: 'dialogue' | 'seminar'): void
+  (e: 'openSeminarDemo'): void
 }>()
 
 const authStore = useAuthStore()
@@ -82,8 +83,7 @@ const leadSecondary = computed(() =>
       <div class="welcome-copy">
         <div class="welcome-title">{{ greetText }}</div>
         <div class="welcome-subtitle">
-          <span>{{ leadPrimary.before }}</span
-          ><span
+          <span>{{ leadPrimary.before }}</span><span
             v-if="leadPrimary.name"
             class="welcome-agent"
             >{{ leadPrimary.name }}</span
@@ -93,8 +93,7 @@ const leadSecondary = computed(() =>
           v-if="leadSecondary"
           class="welcome-subtitle-alt"
         >
-          <span>{{ leadSecondary.before }}</span
-          ><span
+          <span>{{ leadSecondary.before }}</span><span
             v-if="leadSecondary.name"
             class="welcome-agent"
             >{{ leadSecondary.name }}</span
@@ -110,6 +109,15 @@ const leadSecondary = computed(() =>
         :mode="homeMode"
         @update:mode="emit('update:homeMode', $event)"
       />
+      <button
+        v-if="homeMode === 'seminar'"
+        type="button"
+        class="mm-seminar-demo-btn"
+        aria-label="示例研讨"
+        @click="emit('openSeminarDemo')"
+      >
+        示
+      </button>
     </div>
   </div>
 
@@ -126,8 +134,7 @@ const leadSecondary = computed(() =>
       <div class="welcome-panel-copy">
         <div class="welcome-title">{{ greetText }}</div>
         <div class="welcome-subtitle">
-          <span>{{ leadPrimary.before }}</span
-          ><span
+          <span>{{ leadPrimary.before }}</span><span
             v-if="leadPrimary.name"
             class="welcome-agent"
             >{{ leadPrimary.name }}</span
@@ -137,8 +144,7 @@ const leadSecondary = computed(() =>
           v-if="leadSecondary"
           class="welcome-subtitle-alt"
         >
-          <span>{{ leadSecondary.before }}</span
-          ><span
+          <span>{{ leadSecondary.before }}</span><span
             v-if="leadSecondary.name"
             class="welcome-agent"
             >{{ leadSecondary.name }}</span
@@ -214,8 +220,43 @@ const leadSecondary = computed(() =>
 
 .welcome-mode-row {
   display: flex;
+  align-items: center;
   justify-content: center;
+  gap: 10px;
   width: 100%;
+}
+
+.mm-seminar-demo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-top: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #e7e5e4;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+  color: #44403c;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mm-seminar-demo-btn:hover {
+  background: #f5f5f4;
+}
+
+:global(.dark) .mm-seminar-demo-btn {
+  border-color: #44403c;
+  background: #1c1917;
+  color: #e7e5e4;
+  box-shadow: none;
+}
+
+:global(.dark) .mm-seminar-demo-btn:hover {
+  background: #292524;
 }
 
 .welcome-hero {

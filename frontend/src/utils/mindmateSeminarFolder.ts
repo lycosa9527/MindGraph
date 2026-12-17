@@ -172,6 +172,44 @@ export {
 
 const seminarFileMetaCache = new Map<string, SeminarBackgroundFile>()
 const seminarFileMetaRevision = ref(0)
+const seminarLocalDocuments = new Map<string, { blob: Blob; text: string }>()
+
+function seminarLocalDocumentKey(sessionId: string, fileId: string): string {
+  return `${sessionId.trim()}:${fileId.trim()}`
+}
+
+/** Replay shelf: open and download this file without a seminar upload. */
+export function rememberSeminarLocalDocument(
+  sessionId: string,
+  file: SeminarBackgroundFile,
+  body: Blob | string
+): void {
+  const key = seminarLocalDocumentKey(sessionId, file.id)
+  if (!key || key.startsWith(':') || key.endsWith(':')) {
+    return
+  }
+  rememberSeminarBackgroundFile(sessionId, file)
+  if (typeof body === 'string') {
+    seminarLocalDocuments.set(key, {
+      blob: new Blob([body], { type: 'text/plain;charset=utf-8' }),
+      text: body,
+    })
+    return
+  }
+  seminarLocalDocuments.set(key, { blob: body, text: '' })
+}
+
+export function forgetSeminarLocalDocuments(sessionId: string): void {
+  const prefix = `${sessionId.trim()}:`
+  if (prefix === ':') {
+    return
+  }
+  for (const key of seminarLocalDocuments.keys()) {
+    if (key.startsWith(prefix)) {
+      seminarLocalDocuments.delete(key)
+    }
+  }
+}
 
 const RENAMED_EXT_RE = /\.[A-Za-z0-9]{1,8}$/
 
@@ -484,6 +522,10 @@ async function fetchSeminarBackgroundBytes(
   kind: 'content' | 'download',
   signal?: AbortSignal
 ): Promise<Blob> {
+  const local = seminarLocalDocuments.get(seminarLocalDocumentKey(sessionId, fileId))
+  if (local) {
+    return local.blob
+  }
   const response = await apiGet(
     `/api/mindmate/seminar/background-files/${encodeURIComponent(fileId)}/${kind}?session_id=${encodeURIComponent(sessionId)}`,
     signal ? { signal } : {}
@@ -567,11 +609,33 @@ export function seminarPreviewFromResponse(
   return { kind: 'pdf', data: body }
 }
 
+async function localSeminarPreview(local: {
+  blob: Blob
+  text: string
+}): Promise<SeminarPreviewPayload> {
+  const type = local.blob.type.toLowerCase()
+  const head = new Uint8Array(await local.blob.slice(0, 5).arrayBuffer())
+  const isPdf =
+    type.includes('pdf') ||
+    (head[0] === 0x25 && head[1] === 0x50 && head[2] === 0x44 && head[3] === 0x46)
+  if (isPdf) {
+    return { kind: 'pdf', data: new Uint8Array(await local.blob.arrayBuffer()) }
+  }
+  if (local.text) {
+    return { kind: 'text', text: local.text }
+  }
+  throw new Error('local_office_preview')
+}
+
 export async function fetchSeminarBackgroundPreview(
   sessionId: string,
   fileId: string,
   signal?: AbortSignal
 ): Promise<SeminarPreviewPayload> {
+  const local = seminarLocalDocuments.get(seminarLocalDocumentKey(sessionId, fileId))
+  if (local) {
+    return localSeminarPreview(local)
+  }
   const response = await apiGet(
     `/api/mindmate/seminar/background-files/${encodeURIComponent(fileId)}/preview?session_id=${encodeURIComponent(sessionId)}`,
     signal ? { signal } : {}

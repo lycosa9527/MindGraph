@@ -312,3 +312,6 @@ scripts/desktop_pet/.work/
 clients/desktop-pet/dist/
 clients/desktop-pet/assets/**/*.webp
 frontend/public/auth-hero/*.mp4
+
+# Local seminar-demo source documents (user materials, not shipped)
+frontend/public/seminar-demo/

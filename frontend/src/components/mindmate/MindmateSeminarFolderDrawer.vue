@@ -2,7 +2,7 @@
 /**
  * Shared folder for seminar background files.
  */
-import { onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 
 import { ElDropdown, ElDropdownItem, ElDropdownMenu, ElMessageBox } from 'element-plus'
 
@@ -39,6 +39,8 @@ const props = withDefaults(
     sessionId: string
     /** Hide chrome when mounted inside the seminar task pane. */
     embedded?: boolean
+    /** When set, show these documents and do not load the shelf from the server. */
+    previewFiles?: SeminarBackgroundFile[]
   }>(),
   {
     embedded: false,
@@ -74,7 +76,14 @@ function openPicker(): void {
   input.click()
 }
 
+const previewShelf = computed(() => props.previewFiles != null)
+
 async function reload(): Promise<void> {
+  if (props.previewFiles) {
+    files.value = [...props.previewFiles]
+    loading.value = false
+    return
+  }
   const seq = ++reloadSeq
   if (!props.sessionId) {
     files.value = []
@@ -234,7 +243,7 @@ onMounted(() => {
 })
 
 watch(
-  () => [props.sessionId, seminarFolderReloadToken.value] as const,
+  () => [props.sessionId, seminarFolderReloadToken.value, props.previewFiles] as const,
   () => {
     void reload()
   }
@@ -272,7 +281,7 @@ watch(
       />
     </p>
     <div
-      v-if="!seminarSpectator"
+      v-if="!seminarSpectator && !previewShelf"
       class="mm-folder-side__upload"
     >
       <input
@@ -361,7 +370,7 @@ watch(
           />
         </button>
         <ElDropdown
-          v-if="!seminarSpectator"
+          v-if="!seminarSpectator && !previewShelf"
           trigger="click"
           popper-class="mm-folder-side__menu"
           @command="(cmd: string) => onCommand(cmd, file)"

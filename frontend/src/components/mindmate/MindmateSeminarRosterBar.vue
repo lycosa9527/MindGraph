@@ -23,6 +23,8 @@ const props = defineProps<{
   isHost?: boolean
   selfUserId?: number
   busy?: boolean
+  /** Replay roster is already seeded; hovering must not reload it from the server. */
+  staticRoster?: boolean
 }>()
 
 const rosterMembers = computed(() =>
@@ -43,6 +45,9 @@ const popover = ref<{ keepOpen: () => void; scheduleClose: () => void } | null>(
 function openPopover(): void {
   popoverOpen.value = true
   popover.value?.keepOpen()
+  if (props.staticRoster) {
+    return
+  }
   const sessionId = seminarGroupSessionId.value
   if (sessionId) {
     void loadSeminarGroupRoster(sessionId)
