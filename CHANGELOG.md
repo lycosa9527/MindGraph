@@ -5,17 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [5.180.246] - 2026-12-16
+## [5.180.246] - 2026-12-17
 
-> **Teachers can preview the full student Learning Space shell from the class tab, read-only and in sync with the real student UI.**
+> **Learning Space teacher shell: preview the student UI, create a class and import students in-product, and fold the showcase chrome for more stage room.**
 
 ### Added
 
 - **教师预览学生端** — On 班级, 预览学生端 opens the same student shell (首页 / 班级作业 / 我的作品集) for the selected class. Layout follows the teacher’s current device (`/learning-space` or `/m/learning-space`). Assignments are adapted from the teacher list; open/submit stays blocked; portfolio shows a preview empty state. Esc or 退出预览 returns to the class tab.
+- **前台建班与导入学生** — Accounts with `can_manage_classes` (超级管理员 / 教研员 / 学校管理员) create a class from the teacher shell and import students from the roster header, reusing the admin class and import APIs. Pilots keep 预览学生端 and do not get manage buttons. Experts still create and import only in the admin Learning Space panel.
+- **作品展示顶栏折叠** — During 作品展示, an icon-only control folds the Learning Space header and 返回作品墙 (same button language as the app sidebar). The assignment title and mode pills stay; expand restores the chrome. Collapsing the chrome while the app sidebar is closed also keeps a sidebar expand control beside the title.
 
 ### Tests
 
 - [`frontend/tests/studentPreviewAdapter.spec.ts`](frontend/tests/studentPreviewAdapter.spec.ts), [`frontend/tests/learningSpacePreviewStore.spec.ts`](frontend/tests/learningSpacePreviewStore.spec.ts), and [`frontend/tests/learningSpaceStudentPreview.spec.ts`](frontend/tests/learningSpaceStudentPreview.spec.ts) cover adapter, store gates, and chrome. [`frontend/e2e/learning-space-teacher-student-preview.spec.ts`](frontend/e2e/learning-space-teacher-student-preview.spec.ts) exercises the live stack when `PLAYWRIGHT_STORAGE_STATE` is set.
+- [`frontend/tests/classAdminForm.spec.ts`](frontend/tests/classAdminForm.spec.ts), [`frontend/e2e/learning-space-create-class.spec.ts`](frontend/e2e/learning-space-create-class.spec.ts), and [`frontend/e2e/learning-space-create-class-permissions.spec.ts`](frontend/e2e/learning-space-create-class-permissions.spec.ts) cover in-shell create/import and who sees the buttons.
+- [`frontend/tests/learningShowcaseChromeCollapse.spec.ts`](frontend/tests/learningShowcaseChromeCollapse.spec.ts) covers showcase chrome collapse and expand.
 
 ## [5.180.245] - 2026-12-15
 
