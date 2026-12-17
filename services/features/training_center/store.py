@@ -524,6 +524,32 @@ async def lesson_key(db: AsyncSession, lesson_id: str, *, author: bool, quality:
     return raw
 
 
+async def lesson_segment_object_key(
+    db: AsyncSession,
+    user_id: int,
+    lesson_id: str,
+    name: str,
+    *,
+    author: bool,
+    quality: str = "",
+) -> str:
+    """COS key of one segment inside the watch window. Playlists and keys are not segments."""
+    if not segment_name_ok(name):
+        raise TrainingCenterError("not_found")
+    key, fields, percent = await _shared_file(db, lesson_id, author=author)
+    prefix = hls_prefix(key, quality)
+    watch = await db.get(TrainingCenterWatch, (user_id, lesson_id))
+    rule = LessonRequirement.from_fields(fields, percent)
+    clock = rule.clock(watch)
+    await release_open_transaction(db)
+    parsed = await asyncio.to_thread(load_hls_playlist, prefix)
+    if parsed is None or name not in parsed.starts or not prefix:
+        raise TrainingCenterError("not_found")
+    if not segment_allowed(parsed.starts[name], clock, rule.duration_ms):
+        raise TrainingCenterError("ahead")
+    return f"{prefix}{name}"
+
+
 async def open_lesson_segment(
     db: AsyncSession,
     user_id: int,
@@ -534,20 +560,9 @@ async def open_lesson_segment(
     quality: str = "",
 ) -> Any:
     """A readable segment body for a permitted playback or replay window."""
-    if not segment_name_ok(name):
-        raise TrainingCenterError("not_found")
-    key, fields, percent = await _shared_file(db, lesson_id, author=author)
-    prefix = hls_prefix(key, quality)
-    watch = await db.get(TrainingCenterWatch, (user_id, lesson_id))
-    rule = LessonRequirement.from_fields(fields, percent)
-    clock = rule.clock(watch)
-    await release_open_transaction(db)
-    parsed = await asyncio.to_thread(load_hls_playlist, prefix)
-    if parsed is None or name not in parsed.starts:
-        raise TrainingCenterError("not_found")
-    if not segment_allowed(parsed.starts[name], clock, rule.duration_ms):
-        raise TrainingCenterError("ahead")
-    handle = await asyncio.to_thread(open_hls_segment, prefix, name)
+    object_key = await lesson_segment_object_key(db, user_id, lesson_id, name, author=author, quality=quality)
+    folder, _, name = object_key.rpartition("/")
+    handle = await asyncio.to_thread(open_hls_segment, f"{folder}/", name)
     if handle is None:
         raise TrainingCenterError("no_video")
     return handle

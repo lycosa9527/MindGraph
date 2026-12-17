@@ -18,6 +18,7 @@ import {
   playTrainingLesson,
   trainingLessonMediaPath,
 } from '@/utils/trainingCenterApi'
+import { CdnSegmentLoader } from '@/utils/trainingCenterCdnSegment'
 import { consumeLessonAutoplay, lessonLocation } from '@/utils/trainingCenterNavigation'
 import { COURSE_SPEEDS, type CourseMedia, trackLesson } from '@/utils/trainingCenterPlayback'
 import {
@@ -195,6 +196,7 @@ async function openMedia(detail: CenterLesson, gen: number): Promise<CourseMedia
         maxMaxBufferLength: 120,
         backBufferLength: 30,
         startFragPrefetch: false,
+        fLoader: CdnSegmentLoader,
         xhrSetup(xhr) {
           xhr.withCredentials = true
         },

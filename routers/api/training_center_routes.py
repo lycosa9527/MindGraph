@@ -10,7 +10,7 @@ import asyncio
 from typing import Annotated, Any, Literal, NoReturn
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, Response, UploadFile
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, RedirectResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from models.domain.auth import User
@@ -19,10 +19,11 @@ from routers.api.certification_routes import can_sit_certification, require_cert
 from routers.api.helpers import check_endpoint_rate_limit, get_rate_limit_identifier
 from routers.api.training_center_chat import LessonChatBody, lesson_chat_stream
 from services.features.certification.numbers import PREFIX_PATTERN
+from services.features.training_center.cdn_media import segment_cdn_url
 from services.features.training_center.course_cover import MAX_COVER_BYTES
 from services.features.training_center.credit import PLAYBACK_RATES
 from services.features.training_center.errors import TrainingCenterError
-from services.features.training_center.hls_access import RENDITIONS, iter_hls_body, segment_name_ok
+from services.features.training_center.hls_access import RENDITIONS, iter_hls_body, open_segment_body, segment_name_ok
 from services.features.training_center.lesson_quiz import QuizAnswer, lesson_quiz
 from services.features.training_center.pdf import TemplateId, certificate_sample
 from services.features.training_center.store import (
@@ -35,9 +36,9 @@ from services.features.training_center.store import (
     lesson_detail,
     lesson_key,
     lesson_playlist,
+    lesson_segment_object_key,
     list_history,
     list_program,
-    open_lesson_segment,
     play_lesson,
     read_course_cover,
     replace_chapters,
@@ -581,9 +582,14 @@ async def post_map_jump(
 async def get_lesson_media(
     lesson_id: str,
     asset: str,
+    request: Request,
     current_user: User = Depends(get_current_user),
 ) -> Response:
-    """Playlist, key, or one segment. The MP4 address never leaves the server."""
+    """Playlist, key, or one segment. The MP4 address never leaves the server.
+
+    A player that already holds a signed address sends ``X-MG-Segment-Source: origin``
+    when that fetch fails, and this route then streams the bytes.
+    """
     _require_sitter(current_user)
     author = _author(current_user)
     quality, separator, asset = asset.rpartition("/")
@@ -607,11 +613,25 @@ async def get_lesson_media(
         raise HTTPException(status_code=404, detail="not_found")
     async with system_rls_session() as db:
         try:
-            handle = await open_lesson_segment(
+            object_key = await lesson_segment_object_key(
                 db, int(current_user.id), lesson_id, asset, author=author, quality=quality
             )
         except TrainingCenterError as error:
             _raise(error)
+    try:
+        signed = segment_cdn_url(object_key)
+    except ValueError:
+        signed = None
+    origin_bytes = request.headers.get("x-mg-segment-source", "").strip().lower() == "origin"
+    accept = request.headers.get("accept", "")
+    if signed and not origin_bytes and "application/json" in accept:
+        return JSONResponse({"url": signed}, headers=_PRIVATE)
+    if signed and not origin_bytes:
+        return RedirectResponse(url=signed, status_code=302, headers=_PRIVATE)
+    try:
+        handle = await open_segment_body(object_key)
+    except TrainingCenterError as error:
+        _raise(error)
     return StreamingResponse(iter_hls_body(handle), media_type="video/mp2t", headers=_PRIVATE)
 
 

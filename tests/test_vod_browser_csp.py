@@ -19,6 +19,13 @@ from services.infrastructure.http import middleware as middleware_module
 INDEX_HTML = Path(__file__).resolve().parents[1] / "frontend" / "index.html"
 
 
+@pytest.fixture(autouse=True)
+def course_cdn_disabled(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Keep this file on the CDN-off policy. A developer .env must not change it."""
+    monkeypatch.delenv("CDN_MEDIA_HOST", raising=False)
+    monkeypatch.delenv("CDN_MEDIA_AUTH_KEY", raising=False)
+
+
 def test_vod_connect_sources_cover_upload_api_and_parks() -> None:
     """SDK control plane and the parks PrepareUploadUGC returned are listed."""
     sources = vod_browser_connect_sources()

@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.277] - 2026-12-17
+
+> **MindSchool lesson segments load from the CDN after the server checks how far the learner has watched.**
+
+### Added
+
+- **Lesson CDN** — Each segment request still checks the watch window on the app. The player then loads the bytes from a short-lived Type A address on `media.mindspringedu.com`. Playlists and the decryption key stay on the app, so a quiz, a key, or the source MP4 is never signed. If the browser cannot fetch that address, the app streams the segment. Set `CDN_MEDIA_HOST` and `CDN_MEDIA_AUTH_KEY` on test and production, deploy the frontend and backend together, and restart. Leave both unset to keep streaming every segment from the app. The CDN must authenticate every file and allow `https://www.mindspringedu.com`, `https://test.mindspringedu.com`, and `https://bayi.mindspringedu.com`. See the [course rollout guide](docs/architecture/course_study_tabs.md).
+
+### Tests
+
+- [`tests/test_training_center_cdn.py`](tests/test_training_center_cdn.py) covers Type A signing, the redirect, the JSON address, the origin fallback, and the page policy.
+- [`frontend/tests/trainingCenterCdnSegment.spec.ts`](frontend/tests/trainingCenterCdnSegment.spec.ts) covers the cookie-free CDN fetch, a whole-segment request, and the origin fallback.
+
 ## [5.180.276] - 2026-12-17
 
 > **迈特学院 (MindSchool) brings 30 lessons, interactive study tools, assessment and verifiable certificates together for 创新教学设计与思维发展.**

@@ -209,6 +209,14 @@ MP4 and fallback HLS intact. All servers reading this bucket see the new levels.
 - Keep media private and serve playlists, keys and segments through the course
   routes. Server-credited playback is a progress measure, not proof of attention
   or a substitute for a graded assessment. Check the exam gate separately.
+- Segment bytes can come from `media.mindspringedu.com` after the watch-window
+  check. Set `CDN_MEDIA_HOST` and `CDN_MEDIA_AUTH_KEY` together (Type A, parameter
+  `sign`, every file, about 180 seconds) and deploy the player with the API.
+  Leave both unset to keep streaming from the app. Playlists and the AES key
+  stay on the app. The CDN response must allow
+  `https://www.mindspringedu.com`, `https://test.mindspringedu.com`, and
+  `https://bayi.mindspringedu.com`. A browser that cannot fetch the signed
+  address asks the app for the bytes.
 
 ## Manual checks on desktop and mobile
 

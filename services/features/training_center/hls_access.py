@@ -1,9 +1,10 @@
 """
 HLS playback for a shared lesson.
 
-The browser receives a same-origin playlist, a key, and 10-second segments.
-It never receives the MP4 or a COS address. Buffering a map destination
-does not grant access to every earlier segment.
+The browser receives a same-origin playlist and key. A segment is streamed
+from this server, or redirected to a signed CDN URL when that host is
+configured. It never receives the MP4 or a COS address. Buffering a map
+destination does not grant access to every earlier segment.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
@@ -21,6 +22,7 @@ from threading import Lock
 from typing import Any, Optional
 
 from services.features.training_center.credit import WatchClock, first_gap
+from services.features.training_center.errors import TrainingCenterError
 from services.features.training_center.shared_catalog import object_key_allowed
 from services.utils.tencent_cos_client import get_object_bytes, head_object, open_object_stream
 
@@ -204,6 +206,15 @@ def open_hls_segment(prefix: str, name: str) -> Optional[Any]:
     if not segment_name_ok(name):
         return None
     return open_object_stream(f"{prefix}{name}", log_prefix="[TrainingCenter]")
+
+
+async def open_segment_body(object_key: str) -> Any:
+    """A readable body for a segment key this server already authorized."""
+    folder, _, name = object_key.rpartition("/")
+    handle = await asyncio.to_thread(open_hls_segment, f"{folder}/", name)
+    if handle is None:
+        raise TrainingCenterError("no_video")
+    return handle
 
 
 async def iter_hls_body(handle: Any) -> AsyncIterator[bytes]:

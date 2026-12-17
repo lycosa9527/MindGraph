@@ -20,6 +20,13 @@ from utils.auth.connection_types import HttpOrWebSocket
 from utils.auth.tokens import decode_access_token
 
 
+@pytest.fixture(autouse=True)
+def course_cdn_disabled(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Keep this file on the CDN-off policy. A developer .env must not change it."""
+    monkeypatch.delenv("CDN_MEDIA_HOST", raising=False)
+    monkeypatch.delenv("CDN_MEDIA_AUTH_KEY", raising=False)
+
+
 @pytest.mark.asyncio
 async def test_is_session_valid_fail_closed_on_redis_error() -> None:
     """Redis errors during session validation must deny access."""
