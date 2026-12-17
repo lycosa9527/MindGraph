@@ -280,7 +280,8 @@ export default {
   'learningSpace.previewExit': '退出預覽',
   'learningSpace.previewReadOnly': '預覽模式不可作答或提交',
   'learningSpace.previewStudentName': '同學',
-  'learningSpace.previewWorksEmpty': '預覽模式不展示真實學生作品。退出預覽後，學生賬號可查看本人作品集。',
+  'learningSpace.previewWorksEmpty':
+    '預覽模式不展示真實學生作品。退出預覽後，學生賬號可查看本人作品集。',
   'learningSpace.noClassesYet': '還沒有班級。先創建班級並導入學生後，即可佈置作業。',
   'learningSpace.tabSettings': '設置',
   'learningSpace.tabHome': '首頁',
