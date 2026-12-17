@@ -10,6 +10,7 @@ import {
   type DiagramSaveGuardState,
   buildDiagramSaveGuardState,
   flushDiagramSaveWithFeedback,
+  recordManualSaveSnapshot,
 } from '@/composables/editor/diagramSaveFeedback'
 import type { useDiagramAutoSave } from '@/composables/editor/useDiagramAutoSave'
 import type { useAuthStore } from '@/stores/auth'
@@ -66,8 +67,8 @@ export function useMobileCanvasToolbar(options: UseMobileCanvasToolbarOptions) {
     }
     isSaving.value = true
     try {
-      await flushDiagramSaveWithFeedback({
-        flush: () => diagramAutoSave.flush({ bypassSuppressGuard: true }),
+      const result = await flushDiagramSaveWithFeedback({
+        flush: () => diagramAutoSave.flush({ bypassSuppressGuard: true, forcePersist: true }),
         guardState:
           saveGuardState?.() ??
           buildDiagramSaveGuardState({
@@ -81,6 +82,7 @@ export function useMobileCanvasToolbar(options: UseMobileCanvasToolbarOptions) {
         notifyWarning: (message) => notifyWarning(message),
         onSlotsFull: () => notifyWarning(translate('notification.slotsFull', '图示槽位已满')),
       })
+      recordManualSaveSnapshot(result)
     } finally {
       isSaving.value = false
     }

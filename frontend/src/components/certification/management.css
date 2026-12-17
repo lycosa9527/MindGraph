@@ -1,0 +1,48 @@
+.manage-assessment .course-panel {
+  padding: clamp(18px, 2cqi, 24px);
+  container-type: inline-size;
+}
+.manage-assessment h2,
+.manage-assessment .controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.manage-assessment h2 svg {
+  color: var(--accent);
+}
+.manage-assessment label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  font-weight: 500;
+  gap: 8px;
+}
+.manage-assessment :is(input:not([type='radio']), textarea, select) {
+  box-sizing: border-box;
+  background: white;
+  font: inherit;
+  font-weight: 400;
+  border: 1px solid #c5d1e4;
+  border-radius: 10px;
+  padding: 9px 10px;
+  min-height: 42px;
+  min-width: 0;
+  width: 100%;
+  color: #152440;
+}
+.manage-assessment textarea {
+  resize: vertical;
+}
+.manage-assessment .pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@container (max-width: 290px) {
+  .manage-assessment .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

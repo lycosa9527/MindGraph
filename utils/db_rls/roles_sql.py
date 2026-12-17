@@ -22,6 +22,8 @@ def build_create_roles_sql(app_password: str, migrate_password: str) -> str:
     return f"""
 DO $$
 BEGIN
+    -- Role provisioning can run before Alembic acquires its DDL lock.
+    PERFORM pg_advisory_xact_lock(hashtextextended('mindgraph:bootstrap_roles', 0));
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'mindgraph_app') THEN
         CREATE ROLE mindgraph_app LOGIN PASSWORD '{app_pw}';
     END IF;

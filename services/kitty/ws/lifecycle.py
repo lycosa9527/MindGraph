@@ -67,6 +67,7 @@ from utils.auth_ws import authenticate_websocket_user
 from utils.ws_limits import (
     DEFAULT_MAX_WS_MESSAGES_PER_SECOND,
     DEFAULT_MAX_WS_TEXT_BYTES,
+    WS_PUSH_SEND_ERRORS,
     WebsocketMessageRateLimiter,
     kitty_ws_idle_timeout_seconds,
     kitty_ws_max_json_depth,
@@ -75,6 +76,17 @@ from utils.ws_limits import (
 
 
 _WS_CLOSE_REASON_MAX = 123
+
+
+async def _close_kitty_socket(websocket: WebSocket, code: int = 1000, reason: str = "") -> None:
+    """Close a Kitty socket. A peer that already left is not an error."""
+    try:
+        if reason:
+            await websocket.close(code=code, reason=reason[:_WS_CLOSE_REASON_MAX])
+        else:
+            await websocket.close(code=code)
+    except WS_PUSH_SEND_ERRORS as exc:
+        logger.debug("Kitty websocket close skipped code=%s: %s", code, exc)
 
 
 @dataclass(slots=True)
@@ -105,11 +117,8 @@ async def reject_kitty_websocket(
             await websocket.accept()
     except BACKGROUND_INFRA_ERRORS as exc:
         logger.debug("Kitty WS accept before reject skipped: %s", exc)
-    try:
-        if websocket.client_state == WebSocketState.CONNECTED:
-            await websocket.close(code=code, reason=clipped)
-    except BACKGROUND_INFRA_ERRORS as exc:
-        logger.debug("Kitty WS reject close skipped: %s", exc)
+    if websocket.client_state == WebSocketState.CONNECTED:
+        await _close_kitty_socket(websocket, code, clipped)
 
 
 async def authenticate_kitty_websocket(
@@ -190,13 +199,13 @@ async def receive_kitty_start_message(websocket: WebSocket) -> Optional[dict[str
         return None
     except ValueError:
         record_kitty_ws_inbound_reject()
-        await websocket.close(code=4409, reason="Invalid start frame")
+        await _close_kitty_socket(websocket, 4409, "Invalid start frame")
         return None
 
     if start_msg.get("type") != "start":
         logger.warning("Invalid start message type: %s", start_msg.get("type"))
         await safe_websocket_send(websocket, {"type": "error", "error": "Expected start message"})
-        await websocket.close()
+        await _close_kitty_socket(websocket)
         return None
     return start_msg
 
@@ -244,7 +253,7 @@ async def prepare_diagram_voice_lock(
             for existing_ws in peers_to_close:
                 try:
                     await existing_ws.close(code=1001, reason="Diagram session ended")
-                except (RuntimeError, ConnectionError, AttributeError) as exc:
+                except WS_PUSH_SEND_ERRORS as exc:
                     logger.debug("Error closing existing WebSocket: %s", exc)
                 try:
                     if diagram_session_id in active_websockets:
@@ -377,7 +386,7 @@ async def start_kitty_session(
             diagram_session_id,
             start_client_lane,
         )
-        await websocket.close(code=1008, reason="Session not found")
+        await _close_kitty_socket(websocket, 1008, "Session not found")
         return None
     if start_ts is not None:
         session["_kitty_redis_seen_ts"] = start_ts
@@ -391,7 +400,7 @@ async def start_kitty_session(
             diagram_session_id,
             start_client_lane,
         )
-        await websocket.close(code=1013, reason="Kitty session coordination unavailable")
+        await _close_kitty_socket(websocket, 1013, "Kitty session coordination unavailable")
         return None
 
     await hub.set_kitty_runtime(
@@ -463,7 +472,7 @@ async def run_kitty_client_message_loop(
                     voice_session_id,
                 )
                 record_kitty_ws_rate_limit_close()
-                await websocket.close(code=1008, reason="Rate limit exceeded")
+                await _close_kitty_socket(websocket, 1008, "Rate limit exceeded")
                 return
 
             try:
@@ -534,10 +543,7 @@ async def run_kitty_idle_watchdog(
             )
             record_kitty_ws_idle_timeout_close()
             await hub.preempt_idle_timeout(diagram_session_id, int(current_user.id))
-            try:
-                await websocket.close(code=4408, reason="Idle timeout")
-            except (RuntimeError, ConnectionError, AttributeError) as exc:
-                logger.debug("Kitty idle timeout websocket close: %s", exc)
+            await _close_kitty_socket(websocket, 4408, "Idle timeout")
             return
 
 

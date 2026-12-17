@@ -30,7 +30,7 @@ import {
   promptSeminarBackgroundRename,
   rememberSeminarBackgroundFile,
   renameSeminarBackgroundFile,
-  seminarFolderErrorKey,
+  seminarFileFailureMessage,
   uploadSeminarBackgroundFile,
 } from '@/utils/mindmateSeminarFolder'
 
@@ -119,7 +119,7 @@ async function onPick(event: Event): Promise<void> {
     notify.successKey('mindmate.folder.uploaded')
   } catch (error) {
     console.error('[SeminarFolder] upload failed', error)
-    notify.errorKey(seminarFolderErrorKey(error))
+    notify.error(seminarFileFailureMessage(error, 'upload'))
   } finally {
     uploading.value = false
   }
@@ -176,7 +176,7 @@ async function renameFile(file: SeminarBackgroundFile): Promise<void> {
     bumpSeminarFolderReload()
   } catch (error) {
     showRenamedFile(file, previous)
-    notify.errorKey(seminarFolderErrorKey(error))
+    notify.error(seminarFileFailureMessage(error, 'rename'))
   }
 }
 
@@ -188,7 +188,7 @@ async function togglePin(file: SeminarBackgroundFile): Promise<void> {
     )
     bumpSeminarFolderReload()
   } catch (error) {
-    notify.errorKey(seminarFolderErrorKey(error))
+    notify.error(seminarFileFailureMessage(error, 'pin'))
   }
 }
 
@@ -211,7 +211,7 @@ async function removeFile(file: SeminarBackgroundFile): Promise<void> {
     if (error === 'cancel' || error === 'close') {
       return
     }
-    notify.errorKey(seminarFolderErrorKey(error))
+    notify.error(seminarFileFailureMessage(error, 'delete'))
   }
 }
 

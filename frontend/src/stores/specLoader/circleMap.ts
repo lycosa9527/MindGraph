@@ -17,12 +17,7 @@ import {
   stampCircleContextData,
   takeCircleMapStableId,
 } from '@/utils/circleMapIdentity'
-import {
-  polarToPosition,
-  ringNodeDiskRadius,
-  ringNodeOutlinePackR,
-  ringNodePlacement,
-} from '@/utils/layout/radial'
+import { polarToPosition, ringNodeDiskRadius, ringNodePlacement } from '@/utils/layout/radial'
 import { textWithIconAdornment } from '@/utils/mindMapAdornments'
 import { thinkingMapStampedBranchColor } from '@/utils/thinkingMapChrome'
 
@@ -109,23 +104,25 @@ export function recalculateCircleMapLayout(
     topicR: topicROverride,
     uniformContextR: uniformContextROverride,
   })
-  const topicPackR = topicNode
-    ? ringNodeOutlinePackR(topicNode.style?.nodeShape, topicR, nodeDimensions[topicNode.id])
-    : topicR
-  let contextPackR = uniformContextR
-  if (contextNodes.length > 0) {
-    const hasCircleBody = contextNodes.some((node) => node.style?.nodeShape !== 'underline')
-    contextPackR = hasCircleBody ? uniformContextR : 0
-    for (const node of contextNodes) {
-      contextPackR = Math.max(
-        contextPackR,
-        ringNodeOutlinePackR(node.style?.nodeShape, uniformContextR, nodeDimensions[node.id])
-      )
-    }
-    if (contextPackR <= 0) contextPackR = uniformContextR
-  }
+  const topicPlacement = ringNodePlacement(
+    topicNode?.style?.nodeShape,
+    topicR,
+    topicNode ? nodeDimensions[topicNode.id] : undefined,
+    Boolean(topicNode && adornments[topicNode.id]?.imageUrl)
+  )
+  const placements = contextNodes.map((node) =>
+    ringNodePlacement(
+      node.style?.nodeShape,
+      uniformContextR,
+      nodeDimensions[node.id],
+      Boolean(adornments[node.id]?.imageUrl)
+    )
+  )
+  const contextPackR = nodeCount
+    ? Math.max(...placements.map(({ packR }) => packR))
+    : uniformContextR
   const layout = {
-    ...circleMapRingGeometry(nodeCount, topicPackR, contextPackR),
+    ...circleMapRingGeometry(nodeCount, topicPlacement.packR, contextPackR),
     topicR,
     uniformContextR,
   }
@@ -147,11 +144,7 @@ export function recalculateCircleMapLayout(
   })
 
   if (topicNode) {
-    const {
-      halfX: topicHalfX,
-      halfY: topicHalfY,
-      packed: topicPacked,
-    } = ringNodePlacement(topicNode.style?.nodeShape, layout.topicR, nodeDimensions[topicNode.id])
+    const { halfX: topicHalfX, halfY: topicHalfY, packed: topicPacked } = topicPlacement
     const { size: _topicSize, ...topicRest } = topicNode.style || {}
     const topicStyle = topicPacked
       ? {
@@ -178,11 +171,7 @@ export function recalculateCircleMapLayout(
 
   if (nodeCount > 0) {
     contextNodes.forEach((node, index) => {
-      const {
-        halfX,
-        halfY,
-        packed: contextPacked,
-      } = ringNodePlacement(node.style?.nodeShape, layout.uniformContextR, nodeDimensions[node.id])
+      const { halfX, halfY, packed: contextPacked } = placements[index]
       const slot = polarToPosition(
         index,
         nodeCount,

@@ -38,7 +38,7 @@ router = APIRouter()
 
 @router.get("/dm/conversations")
 async def list_dm_conversations(
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """List DM conversations."""
@@ -51,7 +51,7 @@ async def search_dm_messages(
     q: str,
     request: Request,
     limit: int = 40,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Search within the 1:1 DM narrow (same partner only)."""
@@ -77,7 +77,7 @@ async def get_dm_messages(
     anchor: int = 0,
     num_before: int = 50,
     num_after: int = 0,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Get DM message history with a user (same org only)."""
@@ -96,7 +96,7 @@ async def get_dm_messages(
 @router.post("/dm/{partner_id}/read")
 async def mark_dm_read(
     partner_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Mark all messages from this partner as read without loading history."""
@@ -110,7 +110,7 @@ async def send_dm(
     partner_id: int,
     body: SendDMRequest,
     request: Request,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Send a direct message (same org only)."""

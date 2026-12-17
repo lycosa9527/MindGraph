@@ -1,6 +1,6 @@
 """Voice Notes usage: daily-cap / thinking-coin preflight + ASR token settle.
 
-Tencent ASR V2 is billed by audio duration upstream. We map PCM seconds to a
+DashScope Fun-ASR is billed by audio duration upstream. We map PCM seconds to a
 token proxy so sessions count toward ``USER_DAILY_TOKEN_CAP`` and appear in
 ``token_usage`` like other paid AI features.
 
@@ -35,7 +35,8 @@ from utils.auth.connection_types import HttpOrWebSocket
 logger = logging.getLogger(__name__)
 
 VOICE_NOTES_REQUEST_TYPE = "voice_notes_asr"
-VOICE_NOTES_MODEL_ALIAS = "tencent-asr-v2"
+VOICE_NOTES_MODEL_ALIAS = "fun-asr-realtime"
+VOICE_NOTES_SPEAKER_MODEL_ALIAS = "tencent-asr-v2"
 VOICE_NOTES_ENDPOINT_PATH = "/api/ws/voice-notes"
 
 # 16 kHz mono PCM16
@@ -114,6 +115,7 @@ async def settle_voice_notes_usage(
     transcript_chars: int,
     started_at: float,
     success: bool = True,
+    model_alias: str = VOICE_NOTES_MODEL_ALIAS,
 ) -> int:
     """Record ASR proxy tokens + thinking-coin debit when applicable.
 
@@ -134,7 +136,7 @@ async def settle_voice_notes_usage(
     try:
         tracker = get_token_tracker()
         await tracker.track_usage(
-            model_alias=VOICE_NOTES_MODEL_ALIAS,
+            model_alias=model_alias,
             input_tokens=input_tokens,
             output_tokens=output_tokens,
             total_tokens=total_tokens,
@@ -166,7 +168,7 @@ async def settle_voice_notes_usage(
                     "request_type": VOICE_NOTES_REQUEST_TYPE,
                     "endpoint_path": VOICE_NOTES_ENDPOINT_PATH,
                 },
-                VOICE_NOTES_MODEL_ALIAS,
+                model_alias,
                 response_time,
                 success=True,
             )

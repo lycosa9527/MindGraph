@@ -167,6 +167,32 @@ async def aggregate_mindbot_token_totals(
     }
 
 
+async def mindbot_totals_for_org_ids(db: AsyncSession, org_ids: list[int]) -> dict[int, TokenPeriodTotals]:
+    """Load the visible organizations' totals in one query, keyed by stable ID."""
+    if not org_ids:
+        return {}
+    rows = await db.execute(
+        select(
+            MindbotUsageEvent.organization_id,
+            sa_sum(_effective_input_expr()).label("input_tokens"),
+            sa_sum(_effective_output_expr()).label("output_tokens"),
+            sa_sum(_effective_total_expr()).label("total_tokens"),
+            sql_count(MindbotUsageEvent.id).label("request_count"),
+        )
+        .where(_mindbot_usage_filters(), MindbotUsageEvent.organization_id.in_(org_ids))
+        .group_by(MindbotUsageEvent.organization_id)
+    )
+    return {
+        row.organization_id: TokenPeriodTotals(
+            input_tokens=int(row.input_tokens or 0),
+            output_tokens=int(row.output_tokens or 0),
+            total_tokens=int(row.total_tokens or 0),
+            request_count=int(row.request_count),
+        )
+        for row in rows
+    }
+
+
 async def aggregate_mindbot_tokens_by_org(
     db: AsyncSession,
     created_since: Optional[datetime] = None,

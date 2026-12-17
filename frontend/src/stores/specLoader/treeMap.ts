@@ -41,7 +41,7 @@ import {
   measureTreeMapNodeBox,
 } from '@/utils/treeMapNodeBox'
 
-import { learningSheetLayoutText } from './mindMapLearningSheet'
+import { learningSheetLayoutSecondary, learningSheetLayoutText } from './mindMapLearningSheet'
 import {
   collectTreeMapNodeMeasureSpecs,
   collectTreeMapSpecMeasureSpecs,
@@ -315,10 +315,6 @@ function recalculateTreeMapLayoutMeasured(
   nodeDimensions: Record<string, { width: number; height: number }>,
   adornments: MindMapAdornmentsByPath = {}
 ): DiagramNode[] {
-  if (!Array.isArray(nodes) || nodes.length === 0) {
-    return nodes
-  }
-
   const topicIdx = nodes.findIndex((n) => n.id === TREE_TOPIC_NODE_ID && n.type === 'topic')
   if (topicIdx === -1) {
     return nodes
@@ -330,7 +326,11 @@ function recalculateTreeMapLayoutMeasured(
   const topicText = labelOf(topicNode)
 
   const topicDims = resolveTreeMapBox(TREE_TOPIC_NODE_ID, nodeDimensions, () =>
-    measureTreeMapTopicDimensions(topicText, topicNode.style, topicNode.textSecondary)
+    measureTreeMapTopicDimensions(
+      topicText,
+      topicNode.style,
+      learningSheetLayoutSecondary(topicNode)
+    )
   )
 
   const topicY = topicNode.position?.y ?? DEFAULT_PADDING
@@ -392,7 +392,7 @@ function recalculateTreeMapLayoutMeasured(
   const labelBox = dimLabel
     ? resolveTreeMapDimensionLabelBox(
         labelOf(dimLabel),
-        dimLabel.textSecondary,
+        learningSheetLayoutSecondary(dimLabel),
         nodeDimensions['dimension-label']
       )
     : null

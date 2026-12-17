@@ -312,7 +312,14 @@ export function trackLocalMindmateSeminarSession(row: LocalMindmateSeminarSessio
 }
 
 export function shouldReconnectMindmateSeminar(code: number): boolean {
-  if (code === 4010 || code === 4011 || code === 4003 || code === 1008 || code === 4029) {
+  if (
+    code === 4010 ||
+    code === 4011 ||
+    code === 4012 ||
+    code === 4003 ||
+    code === 1008 ||
+    code === 4029
+  ) {
     return false
   }
   return code !== 1000

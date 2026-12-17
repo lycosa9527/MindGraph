@@ -8,7 +8,6 @@ Proprietary License
 
 from __future__ import annotations
 
-import asyncio
 import json
 import logging
 from typing import Any, Dict, Optional
@@ -107,7 +106,7 @@ async def publish_export_job_progress(job_id: int, job_dict: dict) -> None:
 
 
 async def publish_export_job_control(job_id: int, action: str) -> None:
-    """Notify the Celery worker to pause, cancel, or resume promptly."""
+    """Notify stream subscribers; workers check committed state and run identity."""
     redis = get_async_redis()
     if redis is None:
         return
@@ -141,84 +140,3 @@ def decrement_sse_connection(user_id: int) -> None:
 def sse_connection_count(user_id: int) -> int:
     """Return how many SSE streams this user currently holds."""
     return _active_sse_connections.get(user_id, 0)
-
-
-class ExportJobControlState:
-    """In-process control flags fed by Redis pub/sub inside the Celery worker."""
-
-    def __init__(self, job_id: int) -> None:
-        self.job_id = int(job_id)
-        self.pause_requested = False
-        self.cancel_requested = False
-        self._reader_task: Optional[asyncio.Task[None]] = None
-        self._pubsub = None
-
-    def should_stop(self) -> bool:
-        """Return True when pause or cancel was signaled."""
-        return self.pause_requested or self.cancel_requested
-
-    async def start(self) -> None:
-        """Subscribe to control messages for this job."""
-        redis = get_async_redis()
-        if redis is None:
-            return
-        channel = export_job_channel(self.job_id)
-        pubsub = redis.pubsub()
-        self._pubsub = pubsub
-        await pubsub.subscribe(channel)
-
-        async def _reader() -> None:
-            try:
-                async for message in pubsub.listen():
-                    if message is None or message.get("type") != "message":
-                        continue
-                    text = decode_pubsub_data(message.get("data"))
-                    if not text:
-                        continue
-                    try:
-                        data = json.loads(text)
-                    except json.JSONDecodeError:
-                        continue
-                    if data.get("type") != "control":
-                        continue
-                    action = str(data.get("action") or "")
-                    if action == "pause":
-                        self.pause_requested = True
-                    elif action == "cancel":
-                        self.cancel_requested = True
-                    elif action == "resume":
-                        self.pause_requested = False
-                        self.cancel_requested = False
-            except (RedisError, OSError, RuntimeError, ValueError) as exc:
-                logger.debug(
-                    "[MindMateExport] control listener stopped job=%s: %s",
-                    self.job_id,
-                    exc,
-                )
-
-        self._reader_task = asyncio.create_task(
-            _reader(),
-            name=f"mindmate-export-control-{self.job_id}",
-        )
-
-    async def stop(self) -> None:
-        """Unsubscribe and cancel the background reader."""
-        if self._reader_task is not None:
-            self._reader_task.cancel()
-            try:
-                await self._reader_task
-            except asyncio.CancelledError:
-                pass
-            self._reader_task = None
-        if self._pubsub is not None:
-            try:
-                channel = export_job_channel(self.job_id)
-                await self._pubsub.unsubscribe(channel)
-                await self._pubsub.aclose()
-            except (RedisError, OSError, RuntimeError, AttributeError) as exc:
-                logger.debug(
-                    "[MindMateExport] control pubsub close job=%s: %s",
-                    self.job_id,
-                    exc,
-                )
-            self._pubsub = None

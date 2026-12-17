@@ -7,6 +7,7 @@ import logging
 from datetime import UTC, datetime
 
 from sqlalchemy import select
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -20,6 +21,7 @@ from services.features.training.courses.constants import (
     DOUBLE_BUBBLE_TITLE,
 )
 from services.features.training.courses.cover_png import build_double_bubble_cover_png
+from services.features.training.courses.published import is_published, publish_course
 from services.features.training.storage.backend import put_bytes
 from services.features.training.storage.keys import build_object_key
 from services.features.training.training_logger import bilingual_label, log_training
@@ -89,17 +91,21 @@ async def _ensure_seed_cover(db: AsyncSession, course: TrainingCourse) -> None:
     )
 
 
-async def ensure_double_bubble_seed(db: AsyncSession) -> TrainingCourse:
-    """Create the default tutorial once; later author edits are kept."""
+async def _load_seed(db: AsyncSession) -> TrainingCourse | None:
     result = await db.execute(
         select(TrainingCourse)
         .where(TrainingCourse.id == DOUBLE_BUBBLE_COURSE_ID)
         .options(selectinload(TrainingCourse.steps), selectinload(TrainingCourse.assets))
+        .execution_options(populate_existing=True)
     )
-    course = result.scalar_one_or_none()
-    now = datetime.now(UTC)
-    if course is None:
-        course = TrainingCourse(
+    return result.scalar_one_or_none()
+
+
+async def _insert_seed_row(db: AsyncSession, now: datetime) -> bool:
+    """True when this process created the row. Another worker seeding at once makes it a no-op."""
+    result = await db.execute(
+        insert(TrainingCourse)
+        .values(
             id=DOUBLE_BUBBLE_COURSE_ID,
             owner_id=None,
             title=DOUBLE_BUBBLE_TITLE,
@@ -109,10 +115,24 @@ async def ensure_double_bubble_seed(db: AsyncSession) -> TrainingCourse:
             created_at=now,
             updated_at=now,
         )
-        db.add(course)
-        await db.flush()
+        .on_conflict_do_nothing(index_elements=[TrainingCourse.id])
+        .returning(TrainingCourse.id)
+    )
+    return result.scalar_one_or_none() is not None
+
+
+async def ensure_double_bubble_seed(db: AsyncSession) -> TrainingCourse | None:
+    """Create the default tutorial once; later author edits are kept."""
+    course = await _load_seed(db)
+    now = datetime.now(UTC)
+    if course is None:
+        created = await _insert_seed_row(db, now)
+        course = await _load_seed(db)
+        if not created or course is None:
+            return course
         _append_seed_step(course)
         await _ensure_seed_cover(db, course)
+        publish_course(course, now)
         await db.flush()
         log_training(
             logger,
@@ -131,14 +151,18 @@ async def ensure_double_bubble_seed(db: AsyncSession) -> TrainingCourse:
     wrote_cover = course.cover_asset_id is None and not any(row.role == "cover" for row in course.assets)
     if wrote_cover:
         await _ensure_seed_cover(db, course)
+    published = course.status == "ready" and not is_published(course)
+    if published:
+        publish_course(course, now)
     await db.flush()
-    if appended_step or wrote_cover:
+    if appended_step or wrote_cover or published:
         log_training(
             logger,
             "seed_course_repaired",
             course_id=course.id,
             appended_step=appended_step,
             wrote_cover=wrote_cover,
+            published=published,
         )
     return course
 

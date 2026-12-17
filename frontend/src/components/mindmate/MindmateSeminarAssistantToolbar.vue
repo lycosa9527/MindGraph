@@ -147,7 +147,7 @@ function onHighlight(): void {
     >
       <ElButton
         text
-        class="action-btn-lg"
+        class="action-btn-lg mm-seminar-highlight-pin"
         :class="{ 'is-set': highlightState !== 'none' }"
         @click="onHighlight"
       >

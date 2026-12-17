@@ -7,6 +7,10 @@ import { onMounted, onUnmounted, ref, watch } from 'vue'
 import I18nText from '@/components/common/I18nText.vue'
 import MindmateSeminarMessageRow from '@/components/mindmate/MindmateSeminarMessageRow.vue'
 import { useLanguage, useNotifications } from '@/composables'
+import {
+  beginSeminarTranscriptLoad,
+  finishSeminarTranscriptLoad,
+} from '@/composables/mindmate/seminarLoadToast'
 import { useMindMateBranding } from '@/composables/mindmate/useMindMateBranding'
 import type { MindmateSeminarMessage } from '@/composables/mindmate/useMindmateSeminar'
 import { useAuthStore } from '@/stores/auth'
@@ -58,7 +62,13 @@ function showMessageTime(index: number): boolean {
   return !sameCollabMessageMinute(createdAt, previousCreatedAt)
 }
 
+let loadGeneration = 0
+let activeTranscriptLoad = 0
+
 async function loadTranscript(sessionId: string): Promise<void> {
+  const generation = ++loadGeneration
+  const transcriptLoad = beginSeminarTranscriptLoad()
+  activeTranscriptLoad = transcriptLoad
   loading.value = true
   messages.value = []
   title.value = ''
@@ -68,6 +78,9 @@ async function loadTranscript(sessionId: string): Promise<void> {
     const response = await authFetch(
       `/api/mindmate/seminar/my/library/${encodeURIComponent(sessionId)}`
     )
+    if (generation !== loadGeneration) {
+      return
+    }
     if (!response.ok) {
       notify.errorKey('mindmate.collabSavedOpenFailed')
       return
@@ -80,8 +93,10 @@ async function loadTranscript(sessionId: string): Promise<void> {
       code?: string
       owner_user_id?: number
     }
+    if (generation !== loadGeneration) {
+      return
+    }
     title.value = data.session?.title?.trim() || t('mindmate.collabSavedLibraryTitle')
-    messages.value = Array.isArray(data.messages) ? data.messages : []
     truncated.value = Boolean(data.truncated)
     emit('ownership', data.session?.owned === true)
     if (data.live && data.code) {
@@ -92,10 +107,18 @@ async function loadTranscript(sessionId: string): Promise<void> {
         ownerUserId: data.owner_user_id,
       })
     }
-  } catch {
-    notify.errorKey('mindmate.collabSavedOpenFailed')
-  } finally {
+    const rows = Array.isArray(data.messages) ? data.messages : []
+    messages.value = rows
     loading.value = false
+  } catch {
+    if (generation === loadGeneration) {
+      notify.errorKey('mindmate.collabSavedOpenFailed')
+    }
+  } finally {
+    finishSeminarTranscriptLoad(transcriptLoad)
+    if (generation === loadGeneration) {
+      loading.value = false
+    }
   }
 }
 
@@ -113,6 +136,8 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  loadGeneration += 1
+  finishSeminarTranscriptLoad(activeTranscriptLoad)
   window.removeEventListener(MINDMATE_COLLAB_LIBRARY_CHANGED_EVENT, onLibraryChanged)
 })
 

@@ -6,6 +6,12 @@ export interface TrainingTopicOption {
   item_a?: string | null
   item_b?: string | null
   prompt?: string | null
+  /** Finished diagram from preload. Selecting the set shows this at once. */
+  spec?: Record<string, unknown> | null
+  /** Keywords this spec was generated for. A later edit drops the picture. */
+  spec_key?: string | null
+  /** Entrance for this set. Empty means the row is already on the card. */
+  anim?: TrainingOverlayAnim | null
 }
 
 export type TrainingSpotlightShape = 'circle' | 'rect'
@@ -74,6 +80,7 @@ export type TrainingAnimEffect =
   | 'fadeOut'
   | 'flyOut'
   | 'zoomOut'
+  | 'ring'
 /** When an animation starts: on a click, with the one before it, or after it (default). */
 export type TrainingAnimStart = 'click' | 'with' | 'after'
 
@@ -88,9 +95,11 @@ export interface TrainingOverlayAnim {
   start?: TrainingAnimStart
 }
 
-/** Entrance for one diagram node. Shares the play order with slide objects. */
+/** Entrance for one diagram node or a canvas control. Shares the play order with slide objects. */
 export interface TrainingNodeAnim extends TrainingOverlayAnim {
   node: string
+  /** Visible name of a canvas control, kept so the animation column can show it. */
+  label?: string
 }
 
 export interface TrainingStepOverlay {
@@ -119,6 +128,10 @@ export interface TrainingStepOverlay {
   italic?: boolean
   ink?: string
   stroke?: string
+  /** Text-box fill. `none` is clear; a hex colour replaces the cream bubble. */
+  fill?: string
+  /** Drop shadow. `false` removes the bubble's own shadow. */
+  shadow?: boolean
   glyph?: string
   role?: string
   /** Uploaded mascot WebP. Playback fills src from this id. */
@@ -126,8 +139,6 @@ export interface TrainingStepOverlay {
   src?: string | null
   depth?: TrainingRoleDepth
   text?: string
-  /** Guided-reading node this mark belongs to. Absent marks stay on the slide. */
-  node_id?: string
   /** Uploaded picture placed like a mascot, kept distinct from a WebP mascot. */
   link?: 'image'
   /** Text box placed by a slide layout (版式). */
@@ -181,9 +192,12 @@ export interface TrainingSubtitle {
   position: TrainingSubtitlePosition
   size: TrainingSubtitleSize
   look: TrainingSubtitleLook
+  /** Ink. Absent means the look's own default. */
+  color?: string
 }
 
-export type TrainingSlideLayout = 'diagram' | 'title' | 'title-sub' | 'side' | 'caption'
+export type TrainingSlideLayout =
+  'diagram' | 'title-slide' | 'title' | 'title-sub' | 'side' | 'caption'
 export type TrainingSlideSlot = 'title' | 'subtitle' | 'body' | 'caption'
 
 export interface TrainingCourseStep {
@@ -191,10 +205,12 @@ export interface TrainingCourseStep {
   position: number
   type: 'canvas' | 'slide' | 'video' | 'page'
   diagram_type?: string | null
-  /** Voiceover subtitle style. Absent means the default look. */
+  /** Subtitle style for the line the glasses speak. Absent means the default look. */
   subtitle?: TrainingSubtitle | null
   /** Where the diagram sits on the page. Absent means it fills the page. */
   diagram_box?: TrainingBox | null
+  /** The slide is the live canvas, with its top and bottom toolbars, not a diagram box. */
+  full_canvas?: boolean
   /** Slide layout (版式). Absent means the diagram fills the page. */
   layout?: TrainingSlideLayout | null
   /** Kept in the builder, skipped when the course plays. */
@@ -206,6 +222,17 @@ export interface TrainingCourseStep {
   asset_url?: string | null
   voice_asset_id?: string | null
   voice_url?: string | null
+  /** Script for the slide voiceover. Separate from the line the glasses speak. */
+  voice_line?: string | null
+  /** Speech rate used the last time the slide voiceover was generated. */
+  voice_rate?: number | null
+  /** DashScope voice that read the slide voiceover. */
+  voice_name?: string | null
+  /** Subtitle style for the slide voiceover. Absent means the default look. */
+  voice_subtitle?: TrainingSubtitle | null
+  /** Recording the glasses speak. Separate from the slide voiceover. */
+  glasses_voice_asset_id?: string | null
+  glasses_voice_url?: string | null
   music_asset_id?: string | null
   music_url?: string | null
   thumb_id?: string | null
@@ -222,29 +249,48 @@ export interface TrainingCourseStep {
   mindmap_canvas_mode?: 'legacy' | 'v2' | null
   modal_key?: string | null
   focus_key?: string | null
-  ui_lock?: string | null
   notes?: string | null
   /** Line MindGlass shows and speaks when it scans this slide's code. */
   glasses_line?: string | null
-  /** ``clockwise`` swooshes bubbles in. ``stages`` plays a double bubble. ``highlight`` pulses chosen nodes. */
-  glasses_reveal?: '' | 'clockwise' | 'highlight' | 'stages' | null
+  /** How the whole diagram enters. The choices depend on the diagram type. */
+  glasses_reveal?: string | null
   /** Draw the play code on this slide. */
   glasses_qr?: boolean
   /** Milliseconds between bubbles when the animation plays. */
   glasses_pace?: number | null
   /** How this slide enters. Empty means it appears at once. */
   transition?: TrainingSlideTransition | null
+  /** `click` waits for a click between animations. Absent plays them through. */
+  anim_advance?: 'auto' | 'click' | '' | null
   /** Entrances for individual diagram nodes on a canvas slide. */
   node_anims?: TrainingNodeAnim[] | null
-  /** Speech rate used the last time the voiceover was generated. */
+  /** Speech rate used the last time the glasses voiceover was generated. */
   glasses_rate?: number | null
-  /** Guided reading, drag-to-build, or a node quiz. Absent means off. */
+  /** DashScope voice that read the glasses line. */
+  glasses_voice_name?: string | null
+  /** Drag-to-build practice. Absent means off. */
   interact?: TrainingInteract | null
+  /** Diagram type students fill in during class. Absent means the exercise is off. */
+  interact_diagram?: string | null
+  /** Two diagrams the class votes between. Absent means the slide has no vote. */
+  vote?: TrainingVote | null
   /** Saved canvas spec for this slide. Reloads the same nodes and edges. */
   diagram_spec?: Record<string, unknown> | null
 }
 
-export type TrainingInteractMode = 'read' | 'drag' | 'quiz'
+/** One side of a left-versus-right vote. */
+export interface TrainingVoteSide {
+  diagram_type: string
+  diagram_spec?: Record<string, unknown> | null
+}
+
+/** Left and right diagrams shown together, with a vote box under them. */
+export interface TrainingVote {
+  left: TrainingVoteSide
+  right: TrainingVoteSide
+}
+
+export type TrainingInteractMode = 'drag'
 
 export interface TrainingInteractBlank {
   node_id: string
@@ -253,38 +299,11 @@ export interface TrainingInteractBlank {
   hint?: string
 }
 
-export interface TrainingInteractChoice {
-  id: string
-  label: string
-  correct: boolean
-}
-
-export interface TrainingInteractQuiz {
-  node_id: string
-  prompt: string
-  choices: TrainingInteractChoice[]
-}
-
-export type TrainingInteractExtraKind = 'note' | 'mascot' | 'video' | 'image'
-
-export interface TrainingInteractNodeExtra {
-  node_id: string
-  kinds: TrainingInteractExtraKind[]
-  /** Library video that plays when the walk reaches this node. */
-  vod_media_id?: string | null
-}
-
 export interface TrainingInteract {
   mode: TrainingInteractMode
-  read_order: string[]
   blanks: TrainingInteractBlank[]
-  quizzes: TrainingInteractQuiz[]
-  /** Teacher committed the walk order. Playback uses guided reading. */
+  /** Teacher picked the blanks. Playback holds the slide until the diagram is built. */
   sequence_saved: boolean
-  /** Live playback position in read_order. Not stored on the course. */
-  play_index?: number
-  /** Video linked to a walk node. Notes, mascots, and pictures live on overlays. */
-  node_extras: TrainingInteractNodeExtra[]
 }
 
 export interface TrainingCourse {
@@ -300,6 +319,12 @@ export interface TrainingCourse {
   first_step?: TrainingCourseStep | null
   steps?: TrainingCourseStep[]
   updated_at?: string | null
+  /** When the author last published. Classes play that copy; null is never published. */
+  published_at?: string | null
+  /** The draft differs from what classes play. Only on the builder (draft) payload. */
+  unpublished_changes?: boolean
+  /** Counts draft saves. A save sends it back so an older tab cannot overwrite newer work. */
+  draft_version?: number
 }
 
 export interface TrainingSnapshot {

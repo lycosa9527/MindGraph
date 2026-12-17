@@ -1,5 +1,6 @@
 import { computed, ref } from 'vue'
 
+import { bridgeMapEditIds } from '@/utils/bridgeMapIdentity'
 import { isMindMapBranchId } from '@/utils/mindMapLocation'
 import type { MindMapBranchSpec } from '@/utils/mindMapSubgraphMerge'
 
@@ -64,7 +65,13 @@ export function useCopyPasteSlice(ctx: DiagramContext, deps: CopyPasteDeleteDeps
   }
 
   function cutSelectedNodes(explicitNodeIds?: string[]): boolean {
-    if (!copySelectedNodes(explicitNodeIds)) return false
+    let ids = resolveCopyNodeIds(explicitNodeIds)
+    if (ctx.type.value === 'bridge_map') {
+      const nodes = data.value?.nodes ?? []
+      ids = [...new Set(ids.flatMap((id) => bridgeMapEditIds(nodes, id)))]
+      if (!ids.length) return false
+    }
+    if (!copySelectedNodes(ids)) return false
     const clip = hierarchicalClipboard.value
     if (!clip) return false
     deleteNodesForClipboard(clip.sourceNodeIds)
@@ -87,13 +94,6 @@ export function useCopyPasteSlice(ctx: DiagramContext, deps: CopyPasteDeleteDeps
       deps.removeBraceMapNodes(nodeIds)
       return
     }
-    if (diagramType === 'flow_map') {
-      nodeIds.forEach((id) => {
-        deps.removeNode(id)
-      })
-      return
-    }
-
     nodeIds.forEach((id) => {
       deps.removeNode(id)
     })

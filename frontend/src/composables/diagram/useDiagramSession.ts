@@ -13,10 +13,34 @@ export const DiagramSessionKey: InjectionKey<DiagramSession> = Symbol('DiagramSe
  * Resolve the nearest provided diagram session, or the editor Pinia store.
  * Prefer an explicit provide from CanvasPage / DiagramSessionProvider.
  */
+let paintProxy: DiagramSession | null = null
+
+/** Forwards every read to the session that is current at that moment. */
+function livePaintSession(): DiagramSession {
+  if (paintProxy) return paintProxy
+  const proxy = new Proxy({} as DiagramSession, {
+    get(_target, prop) {
+      const session = resolvePaintDiagramSession()
+      const value = Reflect.get(session, prop, session) as unknown
+      if (typeof value === 'function') return (value as (...args: never[]) => unknown).bind(session)
+      return value
+    },
+    set(_target, prop, value) {
+      const session = resolvePaintDiagramSession() as unknown as Record<PropertyKey, unknown>
+      session[prop] = value
+      return true
+    },
+  })
+  paintProxy = proxy
+  return proxy
+}
+
 export function useDiagramSession(): DiagramSession {
   const injected = inject(DiagramSessionKey, null)
   if (injected) return injected
-  return resolvePaintDiagramSession()
+  // The course ribbon mounts outside the slide and the session is replaced
+  // when the slide changes. A one-time lookup would keep talking to the editor store.
+  return livePaintSession()
 }
 
 /**

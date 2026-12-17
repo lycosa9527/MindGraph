@@ -30,7 +30,7 @@ export function createCanvasInputMode() {
 
   /**
    * The device row wins when this page has not changed the segment.
-   * A choice made before login is written so a classroom board is recorded.
+   * A choice made before login is written so tablet / board is recorded.
    */
   async function hydrateCanvasInputFromDevice(): Promise<void> {
     const editsAtStart = localEdits

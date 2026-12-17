@@ -140,6 +140,27 @@ run_backend() {
   log "Pytest (focused + collab)"
   pytest -q \
     tests/test_redis_connection_options.py \
+    tests/test_db_pool_budget.py tests/scripts/test_migration_urls.py \
+    tests/test_rls_catalog_reapply.py tests/test_cache_session_closes_before_redis.py \
+    tests/test_entity_cache_consistency.py tests/test_user_cache_hash_refresh.py \
+    tests/test_redis_retry.py tests/test_redis_circuit_breaker.py \
+    tests/test_redis_async_loop_reuse.py tests/test_redis_startup_config.py \
+    tests/test_diagram_cache_durability.py tests/test_diagram_cache_postgres.py \
+    tests/test_redis_token_buffer_flush.py tests/auth/test_api_key_usage_stats.py \
+    tests/db/test_fresh_migrations.py tests/db/test_transaction_boundaries.py \
+    tests/db/test_feature_transaction_boundaries.py tests/test_mindmate_export_classroom_jobs.py \
+    tests/test_knowledge_document_transactions.py tests/test_doc_summary_storage_conflict.py \
+    tests/test_vibeflow_publication_content.py tests/test_document_quota.py tests/test_document_filenames.py \
+    tests/test_package_readiness.py tests/test_knowledge_settings.py tests/test_knowledge_settings_api.py \
+    tests/test_doc_summary_session.py tests/test_doc_summary_storage.py tests/test_workshop_diagram_put.py \
+    tests/test_chat_handoff_lifecycle.py tests/test_chat_handoff_ingest.py \
+    tests/test_chat_handoff_api.py tests/test_chat_handoff_revoke.py \
+    tests/test_knowledge_publication.py tests/test_file_center_rag_scope.py tests/test_vibeflow_cut.py \
+    tests/test_doc_summary_temp.py tests/test_personal_knowledge_log.py tests/test_package_rag_wiki_context.py \
+    tests/test_doc_summary_package_generate_session.py tests/test_doc_summary_extracted_access.py \
+    tests/test_workshop_persistence_order.py tests/test_workshop_update_idempotency.py \
+    tests/test_online_collab_hardening.py tests/test_live_spec_pipeline_commands.py \
+    tests/test_online_collab_redis_key_helpers.py tests/test_mindmate_stream_session_release.py \
     tests/test_collab_ws_json_limits.py \
     tests/test_workshop_update_flush_gate.py \
     tests/test_workshop_ws_integration.py \
@@ -158,6 +179,9 @@ run_backend() {
     tests/test_mindmate_seminar_brief_edit.py \
     tests/test_mindmate_seminar_background_files.py \
     tests/test_mindmate_seminar_background_preview.py \
+    tests/test_seminar_cos_sync.py \
+    tests/test_seminar_disk_names.py \
+    tests/test_seminar_disk_cache_cleanup.py \
     tests/test_mindmate_seminar_dify_stream.py \
     tests/test_mindmate_seminar_mention.py \
     tests/test_seminar_message.py \
@@ -213,6 +237,10 @@ run_backend() {
     tests/test_security_production_hardening.py \
     tests/test_csrf_protection.py \
     tests/services/test_client_abort_asgi.py \
+    tests/test_kitty_lane_send.py \
+    tests/test_slides_remote_wake.py \
+    tests/test_training_remote_wake.py \
+    tests/test_training_center*.py tests/test_certification*.py \
     tests/test_startup_banner.py \
     tests/test_privacy_policy_static.py \
     tests/test_privacy_policy_http.py \
@@ -296,6 +324,7 @@ run_backend() {
     tests/test_training_routes.py \
     tests/test_training_storage_keys.py \
     tests/test_training_course_routes.py \
+    tests/test_training_course_serialize.py \
     tests/test_training_vod_steps.py \
     tests/test_vod_folders.py \
     tests/test_vod_catalog_routes.py \
@@ -343,6 +372,9 @@ run_frontend() {
   log "Typecheck (vue-tsc)"
   npm run check:types
 
+  log "Vitest (MindSchool)"
+  npx vitest run tests/trainingCenter*.spec.ts tests/certification*.spec.ts
+
   log "Vitest (workshop reconnect + diagram meta + classroom)"
   npx vitest run tests/useWorkshopReconnect.spec.ts tests/mindmateDiagramMeta.spec.ts \
     tests/useMindClassroomLecture.spec.ts tests/useMindClassroomLectureQueue.spec.ts \
@@ -380,7 +412,8 @@ run_frontend() {
     tests/multiFlowMapLayout.spec.ts \
     tests/resolveBilingual.spec.ts \
     tests/orgGenerationCache.spec.ts \
-    tests/branchMoveHitTest.spec.ts tests/mindMapDropPreviewShapes.spec.ts \
+    tests/branchMoveHitTest.spec.ts tests/branchMoveDropHit.spec.ts \
+    tests/mindMapDropPreviewShapes.spec.ts \
     tests/mindMapSeparation.spec.ts tests/mindMapLoadPreserveSides.spec.ts \
     tests/mindMapNodeUid.spec.ts tests/mindMapSubgraphMerge.spec.ts \
     tests/mindMapStringChildrenAudit.spec.ts \
@@ -398,8 +431,10 @@ run_frontend() {
     tests/mindMapRibbonChrome.spec.ts tests/useMindMapRibbonState.spec.ts \
     tests/toolbarLabelAbbreviation.spec.ts tests/toolbarLabelCollapse.spec.ts \
     tests/authBootstrapDedupe.spec.ts     tests/formatGalleryLanguageMenuLabel.spec.ts \
-    tests/voiceNotesMarkdown.spec.ts tests/voiceNotesTranscript.spec.ts \
+    tests/voiceNotesMarkdown.spec.ts tests/voiceNotesTranscript.spec.ts tests/voiceNotesAudioWav.spec.ts \
     tests/voiceNotesSaveStatus.spec.ts tests/mobileVoiceNotesFinish.spec.ts \
+    tests/mobileCanvasFloatControls.spec.ts \
+    tests/authRedirect.spec.ts \
     tests/hasPersistedAuthUser.spec.ts \
     tests/applyTrainingSnapshot.spec.ts tests/trainingStore.spec.ts \
     tests/trainingClient.spec.ts tests/useTrainingFollow.spec.ts \
@@ -414,7 +449,7 @@ run_frontend() {
     tests/trainingRemoteView.spec.ts tests/mobileRouterRedirects.spec.ts \
     tests/mindmateWelcomeLayout.spec.ts \
     tests/mindmateSeminarLibrarySave.spec.ts \
-    tests/mindmateSeminarHome.spec.ts tests/mindmateSeminarArtifacts.spec.ts tests/mindmateSeminarDocPane.spec.ts tests/mindmateSeminarGroup.spec.ts tests/mindmateSeminarHighlights.spec.ts tests/seminarFilePreview.spec.ts \
+    tests/mindmateSeminarHome.spec.ts tests/mindmateSeminarArtifacts.spec.ts tests/mindmateSeminarDocPane.spec.ts tests/mindmateSeminarGroup.spec.ts tests/mindmateSeminarHighlights.spec.ts tests/seminarQuestionSwap.spec.ts tests/seminarFilePreview.spec.ts tests/seminarFaceChatDocument.spec.ts tests/seminarFaceChatLive.spec.ts tests/seminarFaceChatReview.spec.ts \
     tests/mindmateSeminarRoleSelect.spec.ts \
     tests/seminarCustomRoles.spec.ts \
     tests/mindmateContinueSession.spec.ts \

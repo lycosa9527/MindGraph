@@ -33,7 +33,8 @@ export default {
   'collab.previousSessionsStopped': '已結束您在其它圖示上的 {n} 場協同會話。',
   'collab.saveFailed': '保存失敗',
   'collab.scanToJoin': '掃碼加入',
-  'collab.schoolDescActive': '校內協同已開啟。同事請在 MindGraph 首頁打開「協同 → 校內協同」，在列表中選擇此圖示加入（無需輸入邀請碼）。',
+  'collab.schoolDescActive':
+    '校內協同已開啟。同事請在 MindGraph 首頁打開「協同 → 校內協同」，在列表中選擇此圖示加入（無需輸入邀請碼）。',
   'collab.schoolStarted': '校內協同已開啟，同事可在「協同 → 校內協同」中加入',
   'collab.sectionNetwork': '共同協同（邀請碼）',
   'collab.sectionSchool': '校內協同',
@@ -155,7 +156,8 @@ export default {
   'workshop.gearMenu': '選項',
   'workshop.generalChat': '綜合討論',
   'workshop.inbox': '收件箱',
-  'workshop.inboxHintPickChannel': '在側欄打開課題組、課例或私信即可閱讀與回覆。隨時可通過「視圖 → 收件箱」回到此頁。',
+  'workshop.inboxHintPickChannel':
+    '在側欄打開課題組、課例或私信即可閱讀與回覆。隨時可通過「視圖 → 收件箱」回到此頁。',
   'workshop.inboxSummaryTitle': '你的收件箱',
   'workshop.inboxUnreadChannels': '頻道內未讀',
   'workshop.inboxUnreadDms': '私信未讀',
@@ -181,7 +183,8 @@ export default {
   'workshop.loadMore': '加載更多',
   'workshop.mainChannelStream': '主頻道',
   'workshop.manageTeachingGroups': '管理教研組',
-  'workshop.manageTeachingGroupsBlurb': '可添加或歸檔教研組，設置公開或私有，修改名稱與簡介，調整列表順序，複製教研組作為模板，並邀請同事加入。發帖權限與通知等請使用「高級設置」。歸檔後全校成員將不再看到該組。',
+  'workshop.manageTeachingGroupsBlurb':
+    '可添加或歸檔教研組，設置公開或私有，修改名稱與簡介，調整列表順序，複製教研組作為模板，並邀請同事加入。發帖權限與通知等請使用「高級設置」。歸檔後全校成員將不再看到該組。',
   'workshop.manageUser': '管理此用戶',
   'workshop.markAllReadChannel': '將全部消息標為已讀',
   'workshop.markAsRead': '標記為已讀',
@@ -220,7 +223,8 @@ export default {
   'workshop.noTopicsYet': '暫無話題',
   'workshop.numberedList': '有序列表',
   'workshop.notifications': '通知',
-  'workshop.notificationsSettingsBlurb': '提及與新消息的瀏覽器通知取決於系統設置。也可在各頻道的設置中分別開啟桌面與郵件提醒。',
+  'workshop.notificationsSettingsBlurb':
+    '提及與新消息的瀏覽器通知取決於系統設置。也可在各頻道的設置中分別開啟桌面與郵件提醒。',
   'workshop.offline': '離線',
   'workshop.online': '在線',
   'workshop.openMainChannelStream': '主頻道',
@@ -229,7 +233,7 @@ export default {
   'workshop.personalMenu': '個人菜單',
   'workshop.preview': '預覽',
   'workshop.previewEmpty': '沒有可預覽的內容',
-  'workshop.phase2RoadmapGroupsAlerts': '後續計劃：{\'@\'}群組、關鍵詞提醒、消息編輯歷史策略。',
+  'workshop.phase2RoadmapGroupsAlerts': "後續計劃：{'@'}群組、關鍵詞提醒、消息編輯歷史策略。",
   'workshop.phase2RoadmapMovePreview': '後續計劃：單條消息移動、鏈接預覽、更豐富的跨頻道動態。',
   'workshop.phase2RoadmapPlatform': '平臺待辦：增量同步、移動推送、郵件摘要、機器人與 Webhook。',
   'workshop.pickColleagueToInvite': '請選擇要邀請的同事。',
@@ -239,7 +243,8 @@ export default {
   'workshop.policyMembersOnly': '僅成員',
   'workshop.postingPolicy': '發佈權限',
   'workshop.preferences': '偏好設置',
-  'workshop.preferencesSettingsBlurb': '語言與界面偏好適用於整個應用。更多研習社協作相關選項將陸續在此提供。',
+  'workshop.preferencesSettingsBlurb':
+    '語言與界面偏好適用於整個應用。更多研習社協作相關選項將陸續在此提供。',
   'workshop.presenceActive': '在線',
   'workshop.presenceIdle': '離開',
   'workshop.presenceOffline': '離線',
@@ -248,7 +253,8 @@ export default {
   'workshop.publicChannels': '公開頻道',
   'workshop.quote': '引用',
   'workshop.quoteMessage': '引用消息',
-  'workshop.readOnlyProfileBlurb': '同事的檔案以簡化視圖顯示。管理員可使用「管理用戶」打開後臺用戶列表。',
+  'workshop.readOnlyProfileBlurb':
+    '同事的檔案以簡化視圖顯示。管理員可使用「管理用戶」打開後臺用戶列表。',
   'workshop.recentDmActivity': '最近私信',
   'workshop.recentTopics': '最近話題',
   'workshop.renameTopic': '重命名話題',
@@ -285,7 +291,8 @@ export default {
   'workshop.strikethrough': '刪除線',
   'workshop.table': '表格',
   'workshop.switchSchool': '切換學校',
-  'workshop.teachingGroupLandingHint': '本教研組下的課例與會話。點擊課例進入頻道，或點擊會話進入對應話題。',
+  'workshop.teachingGroupLandingHint':
+    '本教研組下的課例與會話。點擊課例進入頻道，或點擊會話進入對應話題。',
   'workshop.teachingGroupMembers': '成員',
   'workshop.teachingGroupNameRequired': '請填寫教研組名稱。',
   'workshop.teachingGroupNoLessons': '該教研組下還沒有課例。',
@@ -316,11 +323,14 @@ export default {
   'workshop.viewProfile': '查看個人資料',
   'workshop.viewingSchool': '當前查看：{0}',
   'workshop.views': '視圖',
-  'workshop.welcomeChannelsBody': '系統裡的「頻道」多對應現實中的課題組或教研組：按學科或項目劃一塊協作空間（如下方示例中的數學課題組、英語課題組），界定成員與討論範圍。',
+  'workshop.welcomeChannelsBody':
+    '系統裡的「頻道」多對應現實中的課題組或教研組：按學科或項目劃一塊協作空間（如下方示例中的數學課題組、英語課題組），界定成員與討論範圍。',
   'workshop.welcomeChannelsTitle': '課題組 / 教研組',
-  'workshop.welcomeConversationsBody': '在課例裡可建多個帶標題的會話，例如教學設計、課堂實施、反思改進等，把不同議題分開，避免混在一條時間線裡。',
+  'workshop.welcomeConversationsBody':
+    '在課例裡可建多個帶標題的會話，例如教學設計、課堂實施、反思改進等，把不同議題分開，避免混在一條時間線裡。',
   'workshop.welcomeConversationsTitle': '會話（話題）',
-  'workshop.welcomeExampleCaption': '以下為虛構示例，便於理解：數學課題組、英語課題組各自下設課例與會話主題。',
+  'workshop.welcomeExampleCaption':
+    '以下為虛構示例，便於理解：數學課題組、英語課題組各自下設課例與會話主題。',
   'workshop.welcomeExampleConvLabel': '會話',
   'workshop.welcomeExampleGroupEnglish': '英語課題組',
   'workshop.welcomeExampleGroupMath': '數學課題組',
@@ -339,10 +349,13 @@ export default {
   'workshop.welcomeExampleMsgLabel': '每個會話裡是同事們逐條發送的消息',
   'workshop.welcomeExampleOrg': '晨曦中學',
   'workshop.welcomeHowTitle': '概念與層級關係',
-  'workshop.welcomeIntro': '研習社是面向學校的協作空間：發佈公告、開展課例研究，並把討論結構化地組織在教學場景旁邊。',
-  'workshop.welcomeLessonStudyBody': '課例一般掛在某個課題組下，圍繞具體一節課做磨課、觀課與反思；可帶進度狀態，也可關聯思維圖示。',
+  'workshop.welcomeIntro':
+    '研習社是面向學校的協作空間：發佈公告、開展課例研究，並把討論結構化地組織在教學場景旁邊。',
+  'workshop.welcomeLessonStudyBody':
+    '課例一般掛在某個課題組下，圍繞具體一節課做磨課、觀課與反思；可帶進度狀態，也可關聯思維圖示。',
   'workshop.welcomeLessonStudyTitle': '課例研究',
-  'workshop.welcomeMessagesBody': '消息是會話或頻道時間線裡的單條發言；回覆、{\'@\'}同事、附件等都體現在消息上。',
+  'workshop.welcomeMessagesBody':
+    "消息是會話或頻道時間線裡的單條發言；回覆、{'@'}同事、附件等都體現在消息上。",
   'workshop.welcomeMessagesTitle': '消息',
   'workshop.welcomeSubtitle': '在 MindGraph 上與校內同事協作',
   'workshop.welcomeTitle': '歡迎使用研習社',
@@ -360,7 +373,8 @@ export default {
   'workshopCanvas.connectionClosedReason': '在線協作連接已斷開：{reason}',
   'workshopCanvas.editingNode': '{username} {emoji} 正在編輯此節點',
   'workshopCanvas.errorGeneric': '在線協作錯誤',
-  'workshopCanvas.updatePartialFiltered': '部分編輯未同步（{count} 個節點）：其他協作者正在編輯這些節點。',
+  'workshopCanvas.updatePartialFiltered':
+    '部分編輯未同步（{count} 個節點）：其他協作者正在編輯這些節點。',
   'workshopCanvas.reconnectFailed': '在線協作重連失敗，請刷新頁面重試',
   'workshopCanvas.resyncWaiting': '圖稿同步比對預期更久，正在重試；若編輯異常請嘗試刷新頁面。',
   'workshopCanvas.returnedHomeIdle': '空閒時間過長已斷開協作，已返回首頁',
@@ -370,7 +384,8 @@ export default {
   'workshopCanvas.usersLeft': '{count} 位用戶已離開',
   'workshopCanvas.wsError': '在線協作連接錯誤，請檢查網絡連接',
   'workshopCanvas.returnedHomeRoomIdle': '本會話圖示長時間無協作編輯，協同已自動結束並已返回首頁',
-  'workshopCanvas.roomIdleWarningToast': '圖示長時間未有協作編輯——倒計時結束前若無人編輯圖示，協同將自動結束。',
+  'workshopCanvas.roomIdleWarningToast':
+    '圖示長時間未有協作編輯——倒計時結束前若無人編輯圖示，協同將自動結束。',
   'workshopCanvas.otherTabCollaborationActive': '該賬號在另一標籤頁或窗口中繼續在線協作。',
   'workshopCanvas.joinQrAlt': '加入在線協作的二維碼',
-} as const
+}

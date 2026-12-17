@@ -18,6 +18,7 @@ from services.diagram_shares.fanout_listener import (
     start_diagram_share_fanout_listener,
     stop_diagram_share_fanout_listener,
 )
+from services.features.mindmate_seminar.face_chat_files import clear_face_chat_locks_after_restart
 from services.features.slides_remote.wake_listener import (
     await_slides_remote_wake_listener_stopped,
     start_slides_remote_wake_listener,
@@ -119,6 +120,7 @@ async def lifespan_init_redis_phase(is_main_worker: bool) -> None:
             log_ip_reputation_startup_summary()
         if is_main_worker:
             logger.debug("Redis initialized successfully")
+        await clear_face_chat_locks_after_restart()
         loop = asyncio.get_running_loop()
         try:
             start_ws_fanout_listener(loop)

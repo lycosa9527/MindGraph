@@ -83,6 +83,10 @@ async def test_process_conversation_image_ocr_fallback() -> None:
             new=AsyncMock(return_value=vision),
         ),
         patch(
+            "services.knowledge.conversation_image.channel_vision_text",
+            new=AsyncMock(return_value=None),
+        ),
+        patch(
             "services.knowledge.conversation_image._ocr_image_bytes",
             return_value="Hello from photo",
         ),
@@ -239,6 +243,10 @@ async def test_process_conversation_image_persist_failure_raises() -> None:
         patch(
             "services.knowledge.conversation_image.detect_and_rebuild_mindmap_from_image",
             new=AsyncMock(return_value=vision),
+        ),
+        patch(
+            "services.knowledge.conversation_image.channel_vision_text",
+            new=AsyncMock(return_value=None),
         ),
         patch(
             "services.knowledge.conversation_image._ocr_image_bytes",

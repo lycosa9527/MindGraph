@@ -29,10 +29,6 @@ export function getLastMindMapSiblingInsertFailure(): MindMapSiblingInsertFailur
   return lastFailure
 }
 
-export function getLastMindMapSiblingInsertAttempt(): Record<string, unknown> | null {
-  return lastAttempt
-}
-
 export function recordMindMapSiblingInsertAttempt(details: Record<string, unknown>): void {
   lastAttempt = { ...details, at: Date.now() }
   lastFailure = null

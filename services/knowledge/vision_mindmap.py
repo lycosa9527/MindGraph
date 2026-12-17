@@ -1,6 +1,6 @@
 """Vision mind-map detect + structure rebuild via DashScope multimodal.
 
-Uses ``DASHSCOPE_VISION_MODEL`` (default ``qwen3.6-flash``) to decide whether an
+Uses ``DASHSCOPE_VISION_MODEL`` (default ``qwen3.8-flash``) to decide whether an
 image is a hand-drawn / photographed mind map (circles, bubbles, radial layout)
 and, when it is, reconstruct a ``topic`` + nested ``children`` JSON spec.
 
@@ -23,10 +23,16 @@ from config.dashscope_urls import build_dashscope_headers
 from config.settings import config
 from prompts import get_prompt
 from services.knowledge.document_ocr import parse_dashscope_multimodal_text
+from services.llm.channel_media import channel_vision_text
 from services.utils.error_types import HTTP_CLIENT_ERRORS, JSON_PARSE_ERRORS
 
 # Auto-detect threshold: below this, treat as a normal document photo.
 MINDMAP_CONFIDENCE_THRESHOLD = 0.55
+_MINDMAP_USER_TEXT = (
+    "Detect whether this image is a mind map / concept map "
+    "with a visible radial or hierarchical layout. "
+    "If yes, rebuild the exact node hierarchy as JSON."
+)
 
 VISION_MINDMAP_CALL_ERRORS: tuple[type[BaseException], ...] = (
     *HTTP_CLIENT_ERRORS,
@@ -177,13 +183,7 @@ def dashscope_vision_mindmap(
                     "role": "user",
                     "content": [
                         {"image": f"data:{resolved_mime};base64,{image_base64}"},
-                        {
-                            "text": (
-                                "Detect whether this image is a mind map / concept map "
-                                "with a visible radial or hierarchical layout. "
-                                "If yes, rebuild the exact node hierarchy as JSON."
-                            )
-                        },
+                        {"text": _MINDMAP_USER_TEXT},
                     ],
                 },
             ]
@@ -208,8 +208,22 @@ async def detect_and_rebuild_mindmap_from_image(
     image_bytes: bytes,
     mime_type: str = "image/jpeg",
     language: str = "zh",
+    user_id: Optional[int] = None,
+    organization_id: Optional[int] = None,
 ) -> VisionMindmapResult:
-    """Async wrapper around the blocking DashScope vision call."""
+    """Use the member or school model when one is on, otherwise DashScope."""
+    system_prompt = get_prompt("mind_map", language, "vision_handdrawn") or ""
+    if system_prompt:
+        raw = await channel_vision_text(
+            system=system_prompt,
+            user_text=_MINDMAP_USER_TEXT,
+            image_bytes=image_bytes,
+            mime_type=mime_type,
+            user_id=user_id,
+            organization_id=organization_id,
+        )
+        if raw is not None:
+            return parse_vision_mindmap_payload(raw)
     return await asyncio.to_thread(
         dashscope_vision_mindmap,
         image_bytes,

@@ -178,7 +178,6 @@ Join rate limiting (per user + per IP) is performed by a single atomic Lua scrip
 | `COLLAB_JSON_THREAD_OFFLOAD_BYTES` | `65536` | Payload size threshold for thread-pool JSON offloading |
 | `WORKSHOP_FANOUT_SHARD_CONCURRENCY` | `50` | Max concurrent shard tasks in fanout delivery |
 | `WORKSHOP_SLOW_CONSUMER_EVICT` | `1` | Evict slow consumers on queue full |
-| `DATABASE_POOL_HARD_ASSERT` | `0` | Abort startup when worker_count × pool_size > max_connections |
 | `DATABASE_QUERY_CACHE_SIZE` | `1200` | SQLAlchemy compiled-statement LRU size |
 
 ---
@@ -211,10 +210,10 @@ When `COLLAB_REDIS_TIMESERIES=1`, all counters are also forwarded to Redis TimeS
 io_method = worker          # async worker I/O (default in PG18)
 # io_method = io_uring      # on Linux 5.1+ with io_uring support
 
-max_connections = 150       # must exceed worker_count × async_pool_size
+max_connections = 100       # pool budget fits this; managed clusters may raise it to 175
 effective_cache_size = 12GB # 75% of RAM on a dedicated PG host
 checkpoint_completion_target = 0.9
 max_wal_size = 4GB
 ```
 
-MindGraph defaults: 4 workers × 25 connections = 100; `max_connections = 150` leaves headroom for admin/monitoring sessions.
+MindGraph defaults: 4 uvicorn workers and 4 Celery children, 10 connections each, plus admin and superuser reserve, stay under `max_connections = 100`. A managed cluster at 175 has additional room.

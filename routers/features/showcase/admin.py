@@ -658,7 +658,8 @@ async def admin_refresh_cover(
         )
 
     org_id = getattr(current_user, "organization_id", None)
-    enqueued = enqueue_teaching_design_cover(
+    enqueued = await asyncio.to_thread(
+        enqueue_teaching_design_cover,
         post_id=post_id,
         user_id=int(current_user.id),
         attachment_key=attachment_key,

@@ -30,7 +30,7 @@ async def extension_extract_pdf_text(
     max_pages: int = Form(4),
     image_based: bool = Form(False),
     current_user: Optional[User] = Depends(get_current_user_or_api_key),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> dict[str, Any]:
     """Return embedded text, or vision-OCR text when the PDF pages are images."""
     if current_user is not None:

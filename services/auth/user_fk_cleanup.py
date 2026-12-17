@@ -51,7 +51,8 @@ from models.domain.user_api_token import UserAPIToken
 from models.domain.user_usage_stats import UserUsageStats
 from models.domain.workshop_chat import ChatTopic
 from services.online_collab.core.purge_user_collab import purge_user_from_active_collab
-from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from services.redis.cache.redis_user_cache import user_cache
+from services.utils.error_types import BACKGROUND_INFRA_ERRORS, REDIS_ERRORS
 from utils.db.rls_context import RlsContext, scoped_rls_context
 
 logger = logging.getLogger(__name__)
@@ -173,14 +174,13 @@ async def _delete_workshop_for_user(db: AsyncSession, user_id: int) -> None:
     await db.execute(text("DELETE FROM user_topic_preferences WHERE user_id = :uid"), uid)
     await db.execute(text("DELETE FROM channel_members WHERE user_id = :uid"), uid)
 
-    for _ in range(12):
-        await db.execute(
-            text(
-                "UPDATE chat_messages SET parent_id = NULL WHERE parent_id IN "
-                "(SELECT id FROM chat_messages WHERE sender_id = :uid)"
-            ),
-            uid,
-        )
+    await db.execute(
+        text(
+            "UPDATE chat_messages SET parent_id = NULL WHERE parent_id IN "
+            "(SELECT id FROM chat_messages WHERE sender_id = :uid)"
+        ),
+        uid,
+    )
     await db.execute(text("DELETE FROM chat_messages WHERE sender_id = :uid"), uid)
     await db.execute(delete(ChatTopic).where(ChatTopic.created_by == user_id))
 
@@ -236,13 +236,21 @@ async def delete_user_fk_dependent_rows(db: AsyncSession, user_id: int) -> None:
     RLS, so an admin panel session would match zero rows and the user delete
     would then fail on a foreign key. The caller's context is restored after.
     """
-    try:
-        purge_user_from_active_collab(user_id)
-    except BACKGROUND_INFRA_ERRORS:
-        pass
-
     async with scoped_rls_context(db, RlsContext.system_bootstrap()):
         await _delete_user_rows(db, user_id)
+
+
+async def evict_deleted_user(user_id: int, phone: str | None, email: str | None) -> None:
+    """Remove worker-local and Redis state only after the delete commits."""
+    try:
+        purge_user_from_active_collab(user_id)
+    except BACKGROUND_INFRA_ERRORS as exc:
+        logger.warning("Editor cleanup failed for deleted user %s: %s", user_id, exc)
+    try:
+        if not await user_cache.invalidate(user_id, phone, email, deleted=True):
+            logger.warning("User cache unavailable after deleting user %s", user_id)
+    except REDIS_ERRORS as exc:
+        logger.warning("Cache cleanup failed for deleted user %s: %s", user_id, exc)
 
 
 async def _delete_user_rows(db: AsyncSession, user_id: int) -> None:
@@ -265,10 +273,18 @@ async def _delete_user_rows(db: AsyncSession, user_id: int) -> None:
     await db.execute(delete(Diagram).where(Diagram.user_id == user_id))
     await _delete_thinking_coins_for_user(db, user_id)
 
-    await _delete_community_for_user(db, user_id)
+    # Legacy dumps may still have these FK families. They are not part of
+    # the current ORM baseline and referencing a missing table aborts PG.
+    legacy = await db.execute(
+        text("SELECT to_regclass('community_posts') IS NOT NULL, to_regclass('debate_sessions') IS NOT NULL")
+    )
+    has_community, has_debates = legacy.one()
+    if has_community:
+        await _delete_community_for_user(db, user_id)
     await _delete_school_zone_for_user(db, user_id)
     await _delete_library_for_user(db, user_id)
-    await _delete_debate_for_user(db, user_id)
+    if has_debates:
+        await _delete_debate_for_user(db, user_id)
 
     ks = (await db.execute(select(KnowledgeSpace).where(KnowledgeSpace.user_id == user_id))).scalar_one_or_none()
     if ks is not None:

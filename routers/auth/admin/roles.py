@@ -21,7 +21,7 @@ from config.database import get_async_db
 from models.domain.auth import Organization, User
 from models.domain.messages import Language, Messages
 from services.redis.cache.redis_user_cache import user_cache
-from services.utils.error_types import REDIS_ERRORS
+from services.utils.error_types import DATABASE_ERRORS, REDIS_ERRORS
 from utils.auth.config import ADMIN_PHONES, ADMIN_USER_IDS
 from utils.auth.role_constants import (
     ROLE_EXPERT,
@@ -92,7 +92,7 @@ def _user_for_admin_env_token(user_pool: dict[int, User], token: str) -> User | 
 
 @router.get("/admin/admins", dependencies=[Depends(require_settings_roles)])
 async def list_admins(
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     List all users with superadmin role in database (ADMIN ONLY).
@@ -181,7 +181,7 @@ def _mask_user_phone(phone: str | None) -> str:
 @router.get("/admin/platform-role-members", dependencies=[Depends(require_settings_roles)])
 async def list_platform_role_members(
     role: str = Query(..., description="platform_bd or expert"),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     List users with a platform-tier role (platform_bd or expert) for role control.
@@ -216,7 +216,7 @@ async def update_user_role(
     user_id: int,
     role: str = Query(..., description="New canonical role slug"),
     scope: AdminScope = Depends(require_settings_roles),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """
@@ -276,8 +276,7 @@ async def update_user_role(
     user.role = role
     try:
         await db.commit()
-        await db.refresh(user)
-    except REDIS_ERRORS as e:
+    except DATABASE_ERRORS as e:
         await db.rollback()
         logger.error("[Auth] Failed to update user role ID %s: %s", user_id, e)
         raise HTTPException(

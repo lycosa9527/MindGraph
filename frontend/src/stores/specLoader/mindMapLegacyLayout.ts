@@ -47,8 +47,7 @@ export function layoutMindMapSideLegacy(
   rankSeparation: number,
   nodes: DiagramNode[],
   connections: Connection[],
-  startHandleIndex: number,
-  _totalBranches: number
+  startHandleIndex: number
 ): void {
   if (branches.length === 0) return
 

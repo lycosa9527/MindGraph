@@ -7,21 +7,28 @@ import {
   TRAINING_DRAG_MARK_OK_MS,
   bindTrainingDragSurface,
   clearTrainingDragMarks,
-  clearTrainingDragSurface,
+  closeTrainingDragHint,
+  dragExerciseComplete,
+  dragExerciseHolding,
   noteTrainingDragWrongDrop,
-  setTrainingDragPicking,
   trainingDragBlankIds,
   trainingDragDropActive,
   trainingDragDropOnNode,
   trainingDragFilledIds,
   trainingDragHint,
-  trainingDragKnockActive,
-  trainingDragKnockNode,
   trainingDragMarks,
-  trainingDragPicking,
 } from '@/composables/training/trainingDragKnock'
-import { toggleInteractBlank } from '@/composables/training/trainingInteract'
+import { hostActivityReady } from '@/composables/training/trainingHostAdvance'
+import { readInteract, writeInteract } from '@/composables/training/trainingInteract'
+import { ensureDragPracticeAnim } from '@/config/trainingElementAnims'
 import type { TrainingCourseStep, TrainingInteractBlank } from '@/types/training'
+
+function resetDragSurface(): void {
+  trainingDragDropActive.value = false
+  bindTrainingDragSurface(null)
+  closeTrainingDragHint()
+  clearTrainingDragMarks()
+}
 
 function dragStep(blanks: TrainingInteractBlank[], saved = true): TrainingCourseStep {
   return {
@@ -30,11 +37,8 @@ function dragStep(blanks: TrainingInteractBlank[], saved = true): TrainingCourse
     page_key: 'canvas',
     interact: {
       mode: 'drag',
-      read_order: [],
       blanks,
-      quizzes: [],
       sequence_saved: saved,
-      node_extras: [],
     },
   }
 }
@@ -42,11 +46,11 @@ function dragStep(blanks: TrainingInteractBlank[], saved = true): TrainingCourse
 describe('trainingDragKnock', () => {
   beforeEach(() => {
     vi.useFakeTimers()
-    clearTrainingDragSurface()
+    resetDragSurface()
   })
 
   afterEach(() => {
-    clearTrainingDragSurface()
+    resetDragSurface()
     vi.useRealTimers()
   })
 
@@ -88,39 +92,65 @@ describe('trainingDragKnock', () => {
     trainingDragDropActive.value = true
     expect(trainingDragDropOnNode('a', '别的')).toBe(false)
     noteTrainingDragWrongDrop('a')
-    expect(trainingDragHint.value).toEqual({
-      nodeId: 'a',
-      text: '想想主题',
-      editable: false,
-    })
+    expect(trainingDragHint.value).toEqual({ nodeId: 'a', text: '想想主题' })
   })
 
-  it('keeps the diagram blanks on the same list the dock shows', () => {
+  it('follows the blanks drag practice writes onto the bound slide', () => {
     const row = reactive(dragStep([], false))
     bindTrainingDragSurface(row)
     expect(trainingDragBlankIds.value).toEqual([])
-    toggleInteractBlank(row, { id: 'n1', text: '子项1.1' })
+    const current = readInteract(row)
+    if (!current) throw new Error('drag interact missing')
+    writeInteract(row, { ...current, blanks: [{ node_id: 'n1', answer: '子项1.1' }] })
     expect(trainingDragBlankIds.value).toEqual(['n1'])
-    toggleInteractBlank(row, { id: 'n2', text: '分支4' })
+    writeInteract(row, {
+      ...current,
+      blanks: [
+        { node_id: 'n1', answer: '子项1.1' },
+        { node_id: 'n2', answer: '分支4' },
+      ],
+    })
     expect(trainingDragBlankIds.value).toEqual(['n1', 'n2'])
   })
 
-  it('ignores hammer clicks until drag-to-build is on', () => {
-    expect(trainingDragKnockNode('a')).toBe(false)
-    trainingDragKnockActive.value = true
-    expect(trainingDragKnockNode('a')).toBe(false)
+  it('moves the class on once the drag exercise or every student diagram is in', () => {
+    const step = dragStep([
+      { node_id: 'a', answer: '冰' },
+      { node_id: 'b', answer: '水' },
+    ])
+    ensureDragPracticeAnim(step)
+    trainingDragDropActive.value = true
+    expect(hostActivityReady(step, [], [])).toBe('')
+    trainingDragFilledIds.value = ['a', 'b']
+    expect(hostActivityReady(step, [], [])).toBe('drag')
+    const diagram = dragStep([])
+    diagram.interact = undefined
+    diagram.interact_diagram = 'tree_map'
+    expect(hostActivityReady(diagram, [{ user_id: 2 }], [2, 3])).toBe('')
+    expect(hostActivityReady(diagram, [{ user_id: 2 }, { user_id: 3 }], [2, 3])).toBe('diagram')
+    diagram.anim_advance = 'click'
+    expect(hostActivityReady(diagram, [{ user_id: 2 }, { user_id: 3 }], [2, 3])).toBe('')
   })
 
-  it('turns the hammer off after finish picking and clears drop marks', () => {
-    trainingDragKnockActive.value = true
+  it('holds the slide until the drag exercise on the animation list is finished', () => {
+    const step = dragStep([
+      { node_id: 'a', answer: '冰' },
+      { node_id: 'b', answer: '水' },
+    ])
+    trainingDragDropActive.value = true
+    expect(dragExerciseHolding(step)).toBe(false)
+    ensureDragPracticeAnim(step)
+    expect(dragExerciseHolding(step)).toBe(true)
+    trainingDragFilledIds.value = ['a']
+    expect(dragExerciseHolding(step)).toBe(true)
+    trainingDragFilledIds.value = ['a', 'b']
+    expect(dragExerciseHolding(step)).toBe(false)
+    expect(dragExerciseComplete(step)).toBe(true)
+  })
+
+  it('clears drop marks', () => {
     trainingDragMarks.value = { a: true }
-    setTrainingDragPicking(false)
-    expect(trainingDragPicking.value).toBe(false)
-    expect(trainingDragKnockActive.value).toBe(false)
-    expect(trainingDragKnockNode('a')).toBe(false)
     clearTrainingDragMarks()
     expect(trainingDragMarks.value).toEqual({})
-    setTrainingDragPicking(true)
-    expect(trainingDragPicking.value).toBe(true)
   })
 })

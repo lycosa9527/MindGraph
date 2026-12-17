@@ -377,7 +377,7 @@ async def translate_node_label(
     req: TranslateNodeLabelRequest,
     request: Request,
     current_user: Optional[User] = Depends(get_current_user_or_api_key),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Translate a single diagram node label using DashScope ``qwen3.8-flash``.
@@ -489,7 +489,7 @@ async def translate_diagram_labels(
     req: TranslateDiagramLabelsRequest,
     request: Request,
     current_user: Optional[User] = Depends(get_current_user_or_api_key),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Translate many diagram labels (node and connection text) in batched LLM calls.
@@ -603,7 +603,7 @@ async def translate_diagram_labels_stream(
     req: TranslateDiagramLabelsRequest,
     request: Request,
     current_user: Optional[User] = Depends(get_current_user_or_api_key),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Stream translated labels as NDJSON (progressive UX): start, item rows, done.

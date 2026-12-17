@@ -3,9 +3,9 @@ import { isEditablePlaceholderLabel } from '@/stores/diagram/diagramDefaultLabel
 import {
   distributeBranchesClockwise,
   findBranchByNodeId,
-  nodesAndConnectionsToMindMapSpec,
+  type nodesAndConnectionsToMindMapSpec,
 } from '@/stores/specLoader/mindMap'
-import type { Connection, DiagramNode } from '@/types'
+import type { Connection } from '@/types'
 import { coerceMindMapBranch } from '@/utils/mindMapNodeUid'
 import {
   isMindMapSubgraphDebugEnabled,
@@ -204,27 +204,4 @@ export function mergeGeneratedBranchesIntoSpec(
     })
   }
   return spec
-}
-
-export function buildMindMapSpecFromDiagram(
-  nodes: DiagramNode[],
-  connections: Connection[]
-): MindMapSpecSnapshot {
-  return nodesAndConnectionsToMindMapSpec(nodes, connections)
-}
-
-/** Direct child node ids under an anchor that still carry placeholder labels. */
-export function collectMindMapPlaceholderChildIds(
-  nodes: DiagramNode[],
-  connections: Connection[],
-  anchorNodeId: string
-): string[] {
-  const nodeMap = new Map(nodes.map((n) => [n.id, n]))
-  return connections
-    .filter((c) => c.source === anchorNodeId)
-    .map((c) => c.target)
-    .filter((id) => {
-      const label = nodeMap.get(id)?.text ?? ''
-      return isMindMapPlaceholderChildLabel(label)
-    })
 }

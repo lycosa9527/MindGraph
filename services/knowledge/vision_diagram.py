@@ -27,12 +27,14 @@ from services.knowledge.vision_diagram_spec import (
     sanitize_diagram_spec,
     topic_from_diagram_spec,
 )
+from services.llm.channel_media import channel_vision_text
 
 # Same bar as the mind-map detector: below this, do not offer an import.
 DIAGRAM_CONFIDENCE_THRESHOLD = 0.55
 
 # The image import that was checked against the desktop samples.
 VISION_DIAGRAM_MODEL = "qwen3.8-flash"
+_DIAGRAM_USER_TEXT = "Name the diagram type and copy every visible label. Return JSON only."
 
 
 @dataclass(frozen=True)
@@ -165,7 +167,7 @@ def dashscope_vision_diagram(
                     "role": "user",
                     "content": [
                         {"image": f"data:{resolved_mime};base64,{image_base64}"},
-                        {"text": ("Name the diagram type and copy every visible label. Return JSON only.")},
+                        {"text": _DIAGRAM_USER_TEXT},
                     ],
                 },
             ]
@@ -188,8 +190,20 @@ async def detect_and_rebuild_diagram_from_image(
     image_bytes: bytes,
     mime_type: str = "image/jpeg",
     language: str = "zh",
+    user_id: Optional[int] = None,
+    organization_id: Optional[int] = None,
 ) -> VisionDiagramResult:
-    """Async wrapper around the blocking DashScope vision call."""
+    """Use the member or school model when one is on, otherwise DashScope."""
+    raw = await channel_vision_text(
+        system=_prompt_for(language),
+        user_text=_DIAGRAM_USER_TEXT,
+        image_bytes=image_bytes,
+        mime_type=mime_type,
+        user_id=user_id,
+        organization_id=organization_id,
+    )
+    if raw is not None:
+        return parse_vision_diagram_payload(raw)
     return await asyncio.to_thread(
         dashscope_vision_diagram,
         image_bytes,

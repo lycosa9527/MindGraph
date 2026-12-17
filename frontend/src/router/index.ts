@@ -5,11 +5,14 @@ import { type RouteRecordRaw, createRouter, createWebHistory } from 'vue-router'
 
 import { refreshOfficeEmbedLayout, useMobileDetect } from '@/composables/core/useMobileDetect'
 import { consumeTrainingDeckNavigation } from '@/composables/training/trainingDeckNav'
+import { canOpenCenterPage, trainingCenterRoutes } from '@/router/trainingCenter'
 import { useAuthStore } from '@/stores/auth'
 import { useFeatureFlagsStore } from '@/stores/featureFlags'
 import { useUIStore } from '@/stores/ui'
 import { canSeeMobileOrgManagement } from '@/utils/adminCapabilities'
+import { authPageBypassPath, siteRootPath } from '@/utils/authRedirect'
 import { CANVAS_ENTRY_PATH_KEY } from '@/utils/canvasBackNavigation'
+import { certExamLock, isCertExamPath, setCertExamLock } from '@/utils/certificationLock'
 import { clientShellLock } from '@/utils/clientShellLock'
 import {
   isMobileRoutePath,
@@ -33,7 +36,7 @@ function pageTitle(segment: string): { titleKey: string } {
 /**
  * Route auth (see `beforeEach`):
  * - `requiresAuth`: guests are sent to `/auth?redirect=…`; expired sessions use the login modal.
- * - `guestOnly`: `/auth` — signed-in users are sent to MindMate landing.
+ * - `guestOnly`: `/auth` — signed-in users are sent to the gallery, the phone hub, or learning space.
  * - Public main-layout: `/mindmate`, `/library`, …
  */
 
@@ -164,7 +167,7 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/pages/TrainingBuilderPage.vue'),
     meta: {
       requiresAuth: true,
-      requiresTrainingLead: true,
+      requiresCourseAuthor: true,
       layout: 'main',
       ...pageTitle('training'),
     },
@@ -175,7 +178,7 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/pages/TrainingBuilderEditorPage.vue'),
     meta: {
       requiresAuth: true,
-      requiresTrainingLead: true,
+      requiresCourseAuthor: true,
       layout: 'main',
       ...pageTitle('training'),
     },
@@ -271,6 +274,13 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/pages/LearningSpacePage.vue'),
     meta: { requiresAuth: true, layout: 'mobile', ...pageTitle('learningSpace') },
   },
+  ...trainingCenterRoutes,
+  {
+    path: '/certificate/:number',
+    name: 'CertificateVerify',
+    component: () => import('@/pages/CertificateVerifyPage.vue'),
+    meta: { layout: 'main', ...pageTitle('certificateVerify') },
+  },
   {
     path: '/clip-teaching',
     name: 'ClipTeaching',
@@ -358,6 +368,9 @@ const router = createRouter({
 
 // Navigation guards
 router.beforeEach(async (to, from) => {
+  if (certExamLock.value && !isCertExamPath(to.path)) {
+    return { path: '/certification' }
+  }
   if (consumeTrainingDeckNavigation(to.path, to.query.type)) return false
   const authStore = useAuthStore()
   const featureFlagsStore = useFeatureFlagsStore()
@@ -384,16 +397,16 @@ router.beforeEach(async (to, from) => {
     clearWorkshopSessionStorage()
   }
 
-  // Landing `/`: guests → auth; signed-in → mobile hub or MindMate (desktop)
+  // Landing `/`: guests → auth; signed-in → hub on a phone, gallery (or learning space) on desktop.
   if (to.name === 'Main') {
     const isAuthenticated = await authStore.checkAuth()
     if (!isAuthenticated) {
       return { path: '/auth', query: to.query as Record<string, string> }
     }
-    if (isMobile.value) {
-      return { path: '/m', query: to.query as Record<string, string> }
+    return {
+      path: siteRootPath(authStore.user?.role, isMobile.value),
+      query: to.query as Record<string, string>,
     }
-    return { name: 'MindMate' }
   }
 
   if (to.name === 'Admin' && to.query.tab === 'mindbot') {
@@ -461,6 +474,9 @@ router.beforeEach(async (to, from) => {
 
     const isAuthenticated = await authStore.checkAuth()
     if (!isAuthenticated) {
+      // A persisted lock must not redirect sign-in back to the protected exam.
+      // After sign-in the exam page restores the lock from the server's open sitting.
+      if (certExamLock.value) setCertExamLock(false)
       if (hadUserBeforeCheck && to.name !== 'Auth') {
         authStore.handleTokenExpired(undefined, to.fullPath)
         return false
@@ -468,7 +484,7 @@ router.beforeEach(async (to, from) => {
       return { path: '/auth', query: { redirect: to.fullPath } }
     }
     await featureFlagsStore.fetchFlags()
-    if (featureFlagsStore.getFeatureTraining()) {
+    if (featureFlagsStore.getFeatureTraining() && !certExamLock.value) {
       const required = await requiredTrainingRedirect(to.path, authStore.user?.id)
       if (required) return required
     }
@@ -506,6 +522,24 @@ router.beforeEach(async (to, from) => {
       if (to.path.startsWith('/m/')) {
         return { path: '/m' }
       }
+      return { name: 'MindMate' }
+    }
+  }
+
+  if (to.meta.requiresCourseAuthor) {
+    await featureFlagsStore.fetchFlags()
+    if (!featureFlagsStore.getFeatureTraining() || !authStore.canAuthorCourses) {
+      return { name: 'MindMate' }
+    }
+  }
+
+  if (to.meta.requiresCertification) {
+    await featureFlagsStore.fetchFlags()
+    if (
+      !featureFlagsStore.getFeatureCertification() ||
+      !canOpenCenterPage(authStore, to.meta.centerAccess)
+    ) {
+      setCertExamLock(false)
       return { name: 'MindMate' }
     }
   }
@@ -586,13 +620,9 @@ router.beforeEach(async (to, from) => {
     if (isAuthenticated) {
       const trainingAuth = to.name === 'Auth' && String(to.query.training || '') === '1'
       if (!trainingAuth) {
-        if (authStore.user?.role === 'student') {
-          return { path: isMobile.value ? '/m/learning-space' : '/learning-space' }
+        return {
+          path: authPageBypassPath(authStore.user?.role, isMobile.value),
         }
-        if (isMobile.value) {
-          return { path: '/m' }
-        }
-        return { name: 'MindMate' }
       }
     }
     if (to.name === 'Auth') {

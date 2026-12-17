@@ -68,6 +68,11 @@ def printed_diagram_outline(spec: Any) -> str:
     return text.strip()[:_OUTLINE_LIMIT]
 
 
+def learning_sheet_prompt(reference: str) -> str:
+    """Prompt for one photographed learning sheet, including the printed diagram."""
+    return _prompt_for(reference)
+
+
 def _prompt_for(reference: str) -> str:
     printed = reference.strip()
     if not printed:

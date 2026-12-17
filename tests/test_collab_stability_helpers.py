@@ -19,9 +19,12 @@ from utils.collab_ws_origin import (
 class _OriginSocket:
     """Minimal socket for the production CSWSH close path."""
 
-    def __init__(self, origin: str) -> None:
-        """Store the Origin header the browser sent."""
-        self.headers = Headers({"origin": origin})
+    def __init__(self, origin: str, host: str = "") -> None:
+        """Store the Origin and Host headers the browser sent."""
+        pairs = {"origin": origin}
+        if host:
+            pairs["host"] = host
+        self.headers = Headers(pairs)
         self.closed: list[tuple[int, str]] = []
 
     async def close(self, code: int = 1000, reason: str = "") -> None:
@@ -110,6 +113,64 @@ def test_www_and_mg_allowed_whenever_policy_is_on(monkeypatch: pytest.MonkeyPatc
     assert canvas_collab_websocket_origin_is_allowed(other, allowed) is False
 
 
+def test_this_servers_https_host_is_allowed(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A deployment accepts its own page even when the allowlist names another host."""
+    monkeypatch.delenv("COLLAB_WS_ALLOW_MISSING_ORIGIN", raising=False)
+    monkeypatch.delenv("EXTERNAL_BASE_URL", raising=False)
+    monkeypatch.setenv("COLLAB_WS_ALLOWED_ORIGINS", "https://app.example.com")
+    allowed = load_collab_ws_allowed_origins_env()
+    bayi = Headers(
+        {
+            "origin": "https://bayi.mindspringedu.com",
+            "host": "bayi.mindspringedu.com",
+        }
+    )
+    explicit_port = Headers(
+        {
+            "origin": "https://bayi.mindspringedu.com",
+            "host": "bayi.mindspringedu.com:443",
+        }
+    )
+    spoofed_forwarded = Headers(
+        {
+            "origin": "https://evil.example",
+            "host": "bayi.mindspringedu.com",
+            "x-forwarded-host": "evil.example",
+        }
+    )
+    cross = Headers(
+        {
+            "origin": "https://bayi.mindspringedu.com",
+            "host": "www.mindspringedu.com",
+        }
+    )
+    plaintext = Headers(
+        {
+            "origin": "http://bayi.mindspringedu.com",
+            "host": "bayi.mindspringedu.com",
+        }
+    )
+    loopback = Headers(
+        {
+            "origin": "http://localhost:9527",
+            "host": "localhost:9527",
+        }
+    )
+    other_port = Headers(
+        {
+            "origin": "http://localhost:3000",
+            "host": "localhost:9527",
+        }
+    )
+    assert canvas_collab_websocket_origin_is_allowed(bayi, allowed) is True
+    assert canvas_collab_websocket_origin_is_allowed(explicit_port, allowed) is True
+    assert canvas_collab_websocket_origin_is_allowed(spoofed_forwarded, allowed) is False
+    assert canvas_collab_websocket_origin_is_allowed(cross, allowed) is False
+    assert canvas_collab_websocket_origin_is_allowed(plaintext, allowed) is False
+    assert canvas_collab_websocket_origin_is_allowed(loopback, allowed) is True
+    assert canvas_collab_websocket_origin_is_allowed(other_port, allowed) is False
+
+
 @pytest.mark.asyncio
 async def test_production_www_origin_is_not_closed(monkeypatch: pytest.MonkeyPatch) -> None:
     """The logged www upgrade must pass even when the allowlist names neither host."""
@@ -124,6 +185,20 @@ async def test_production_www_origin_is_not_closed(monkeypatch: pytest.MonkeyPat
     assert await close_ws_if_origin_disallowed(evil, "MindmateNotify") is True
     assert not logged.closed
     assert not folded.closed
+    assert evil.closed == [(1008, "Cross-origin connection is not allowed")]
+
+
+@pytest.mark.asyncio
+async def test_bayi_origin_on_bayi_host_is_not_closed(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The logged bayi upgrade is this server, even when the allowlist names www."""
+    monkeypatch.delenv("COLLAB_WS_ALLOW_MISSING_ORIGIN", raising=False)
+    monkeypatch.delenv("EXTERNAL_BASE_URL", raising=False)
+    monkeypatch.setenv("COLLAB_WS_ALLOWED_ORIGINS", "https://www.mindspringedu.com")
+    logged = _OriginSocket("https://bayi.mindspringedu.com", host="bayi.mindspringedu.com")
+    evil = _OriginSocket("https://evil.example", host="bayi.mindspringedu.com")
+    assert await close_ws_if_origin_disallowed(logged, "MindmateNotify") is False
+    assert await close_ws_if_origin_disallowed(evil, "SlideRemote") is True
+    assert not logged.closed
     assert evil.closed == [(1008, "Cross-origin connection is not allowed")]
 
 

@@ -57,6 +57,12 @@ const emit = defineEmits<{
             >
               <I18nText k="training.builder.systemBadge" />
             </span>
+            <span
+              v-if="!course.published_at"
+              class="training-course-card__badge is-draft"
+            >
+              <I18nText k="training.courseDraftBadge" />
+            </span>
           </h3>
           <p>{{ course.description }}</p>
         </button>
@@ -144,6 +150,10 @@ const emit = defineEmits<{
   color: #78716c;
   font-size: 0.68rem;
   font-weight: 600;
+}
+.training-course-card__badge.is-draft {
+  border-color: #fcd34d;
+  color: #b45309;
 }
 .training-course-card p {
   margin: 0.25rem 0 0;

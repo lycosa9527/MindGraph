@@ -13,14 +13,19 @@ describe('mobile homework submit chrome', () => {
   it('mobile canvas syncs the homework route', () => {
     const page = readSrc('src/pages/mobile/MobileCanvasPage.vue')
     const desktop = readSrc('src/pages/CanvasPage.vue')
+    const loader = readSrc('src/composables/mobile/useMobileCanvasRouteLoader.ts')
     expect(page).toContain('useHomeworkCanvasRoute()')
     expect(desktop).toContain('useHomeworkCanvasRoute()')
-    expect(desktop).not.toContain('learningAssignmentCanvas.activate(')
+    expect(desktop).toContain('await learningAssignmentCanvas.activate(homeworkId)')
+    expect(loader).toContain('await homeworkCanvas.activate(homeworkId)')
   })
 
   it('places the homework submit bar outside the icon toolbar', () => {
     const page = readSrc('src/pages/mobile/MobileCanvasPage.vue')
-    const toolbar = page.slice(page.indexOf('class="mobile-toolbar'), page.indexOf('class="canvas-area'))
+    const toolbar = page.slice(
+      page.indexOf('class="mobile-toolbar'),
+      page.indexOf('class="canvas-area')
+    )
     expect(toolbar).not.toContain('learningSpace.submit')
     const barAt = page.indexOf('data-testid="mobile-homework-submit-bar"')
     const canvasAt = page.indexOf('class="canvas-area')

@@ -19,6 +19,7 @@ import secrets
 import shutil
 import tempfile
 from pathlib import Path
+from typing import Literal
 
 from models.common import LLMModel
 from services.knowledge.audio_transcription import transcribe_audio_file
@@ -102,6 +103,38 @@ def video_lesson_root() -> Path:
     root = Path(tempfile.gettempdir()) / "mindgraph-video-lesson"
     root.mkdir(parents=True, exist_ok=True)
     return root
+
+
+def video_transcript_markdown(title: str, transcript: str) -> str:
+    """Speech as the markdown document stored for 文档生成.
+
+    A heading is added once. A transcript that is already a markdown document
+    is kept, so the mind map and COS receive the same text.
+    """
+    body = (transcript or "").strip()
+    if not body:
+        return ""
+    if body.startswith("# "):
+        return body
+    heading = " ".join((title or "").split())[:80] or "视频转写"
+    return f"# {heading}\n\n{body}"
+
+
+def video_mindmap_binding(
+    source_kind: str,
+    title: str,
+    transcript: str,
+) -> tuple[str, Literal["web", "document"], Literal["web", "video"]]:
+    """Return the markdown, the generation prompt, and the COS source.
+
+    A soundtrack is one markdown document. The mind map uses the document
+    prompt, the same one as 文档生成. COS records the source as video so the
+    canvas locks the diagram as a document.
+    """
+    text = (transcript or "").strip()
+    if source_kind == "video":
+        return video_transcript_markdown(title, text), "document", "video"
+    return text, "web", "web"
 
 
 def asr_language_hints(language: str) -> list[str]:
@@ -296,6 +329,7 @@ async def create_video_lesson_job(
     title: str,
     teacher_name: str,
     language: str,
+    purpose: str = "lesson",
 ) -> str:
     """Save the upload and return a job id. Transcription runs after the response."""
     code = audio_payload_code(len(raw))
@@ -317,8 +351,10 @@ async def create_video_lesson_job(
         "title": title[:200],
         "teacher_name": teacher_name[:80],
         "language": (language or "zh")[:16],
+        "purpose": purpose if purpose == "transcript" else "lesson",
         "work_dir": str(work),
         "docx_path": "",
+        "transcript": "",
     }
     if not await _write_job(job_id, record):
         _remove_tree(work)
@@ -398,7 +434,7 @@ async def _write_docx(job_id: str, record: dict[str, object], transcript: str, w
 
 
 async def run_video_lesson_job(job_id: str) -> None:
-    """Transcribe the saved upload and write the docx. Safe to run after the HTTP response."""
+    """Transcribe the saved upload. A lesson plan continues into the docx. A transcript job stops here."""
     record = await _read_job(job_id)
     if record is None:
         logger.warning("[VideoLesson] missing job %s", job_id)
@@ -432,6 +468,16 @@ async def run_video_lesson_job(job_id: str) -> None:
         audio_path.unlink(missing_ok=True)
     except OSError as exc:
         logger.info("[VideoLesson] audio cleanup failed: %s", exc)
+    if str(record.get("purpose") or "lesson") == "transcript":
+        wrote = await _merge(
+            job_id,
+            stage="done",
+            error="",
+            transcript=video_transcript_markdown(str(record.get("title") or ""), text[:_TRANSCRIPT_CHARS]),
+        )
+        if not wrote:
+            await _fail(job_id, "redis_unavailable")
+        return
     await _merge(job_id, stage="writing")
     try:
         await _write_docx(job_id, record, text, work)
@@ -443,11 +489,14 @@ async def run_video_lesson_job(job_id: str) -> None:
 async def read_video_lesson_status(job_id: str, user_id: int) -> dict[str, str]:
     """Stage the popup polls. The temp path stays on the server."""
     record = await _job_for_user(job_id, user_id)
-    return {
+    payload = {
         "stage": str(record.get("stage") or "error"),
         "error": str(record.get("error") or ""),
         "title": str(record.get("title") or ""),
     }
+    if str(record.get("purpose") or "") == "transcript" and payload["stage"] == "done":
+        payload["transcript"] = str(record.get("transcript") or "")
+    return payload
 
 
 async def read_video_lesson_docx(job_id: str, user_id: int) -> tuple[Path, str]:

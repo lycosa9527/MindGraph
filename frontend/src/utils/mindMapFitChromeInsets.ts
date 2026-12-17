@@ -41,6 +41,13 @@ export function resolveDiagramFitChromeInsetsPx(
   }
 }
 
+export function diagramHasTreeMapAlternativeDimensions(type: string | null, data: unknown): boolean {
+  if (type !== 'tree_map' || !data || typeof data !== 'object') return false
+  if (!('alternative_dimensions' in data)) return false
+  const altDims = (data as { alternative_dimensions?: unknown }).alternative_dimensions
+  return Array.isArray(altDims) && altDims.some((item) => typeof item === 'string' && item.trim())
+}
+
 function resolveFitTopPx(input: DiagramFitChromeInsetsInput): number {
   if (input.ribbonChrome) {
     return FIT_PADDING.STANDARD_PX

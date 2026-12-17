@@ -160,6 +160,14 @@ class FeaturesConfigMixin:
         return self._get_cached_value("FEATURE_TRAINING", "False").lower() == "true"
 
     @property
+    def FEATURE_CERTIFICATION(self):
+        """Enable the teacher certification exam (question bank, per-person papers).
+
+        Disabled by default. Set FEATURE_CERTIFICATION=True in .env to enable.
+        """
+        return self._get_cached_value("FEATURE_CERTIFICATION", "False").lower() == "true"
+
+    @property
     def FEATURE_VOD(self):
         """Enable the admin online video library (在线视频库).
 
@@ -220,9 +228,10 @@ class FeaturesConfigMixin:
 
     @property
     def FEATURE_MARKETS(self):
-        """Enable Market (市场) catalog, orders, and Alipay checkout.
+        """Enable the Market (市场) catalog.
 
-        Disabled by default. Set FEATURE_MARKETS=True in .env to enable.
+        Thinking-coin Alipay packs keep /api/markets up when FEATURE_THINKING_COINS
+        is on, even if this flag is off. Disabled by default.
         """
         return self._get_cached_value("FEATURE_MARKETS", "False").lower() == "true"
 

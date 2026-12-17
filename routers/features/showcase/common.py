@@ -12,7 +12,7 @@ from typing import Optional, Set
 
 from fastapi import HTTPException, UploadFile, status
 from pydantic import BaseModel, Field
-from sqlalchemy import or_, select, update
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import joinedload
 from sqlalchemy.orm.attributes import flag_modified
@@ -38,7 +38,7 @@ from services.showcase.media_status import (
 )
 from services.showcase.post_delete import delete_showcase_post_rows, showcase_post_still_exists
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS, DATABASE_ERRORS
-from utils.db.rls_context import RlsContext, apply_rls_context_async, rls_async_session
+from utils.db.rls_context import RlsContext, apply_rls_context_async, rls_async_session, scoped_rls_context
 
 from .author_payload import author_payload as _author_payload
 from .author_payload import load_public_author_profiles as _load_public_author_profiles
@@ -342,52 +342,30 @@ async def _review_case_post_handler(
 async def _increment_approved_post_views(post_id: str) -> int | None:
     """Bump views under system bootstrap — RLS post UPDATE is author/panel-only."""
     async with rls_async_session(RlsContext.system_bootstrap()) as bump_db:
-        row = (
+        new_count = (
             await bump_db.execute(
-                select(ShowcasePost.views_count).where(
-                    ShowcasePost.id == post_id,
-                    ShowcasePost.status == "approved",
-                )
+                update(ShowcasePost)
+                .where(ShowcasePost.id == post_id, ShowcasePost.status == "approved")
+                .values(views_count=ShowcasePost.views_count + 1)
+                .returning(ShowcasePost.views_count)
             )
         ).scalar_one_or_none()
-        if row is None:
-            return None
-        new_count = int(row) + 1
-        await bump_db.execute(update(ShowcasePost).where(ShowcasePost.id == post_id).values(views_count=new_count))
         await bump_db.commit()
-        return new_count
+        return None if new_count is None else int(new_count)
 
 
-async def _read_approved_post_likes_count(post_id: str) -> int | None:
-    async with rls_async_session(RlsContext.system_bootstrap()) as bump_db:
-        row = (
-            await bump_db.execute(
-                select(ShowcasePost.likes_count).where(
-                    ShowcasePost.id == post_id,
-                    ShowcasePost.status == "approved",
-                )
+async def _adjust_approved_post_likes_count(db: AsyncSession, post_id: str, delta: int) -> int | None:
+    """Adjust the locked post in the caller's transaction; post UPDATE requires elevated RLS."""
+    async with scoped_rls_context(db, RlsContext.system_bootstrap()):
+        new_count = (
+            await db.execute(
+                update(ShowcasePost)
+                .where(ShowcasePost.id == post_id, ShowcasePost.status == "approved")
+                .values(likes_count=func.greatest(ShowcasePost.likes_count + delta, 0))
+                .returning(ShowcasePost.likes_count)
             )
         ).scalar_one_or_none()
-        return None if row is None else int(row)
-
-
-async def _adjust_approved_post_likes_count(post_id: str, delta: int) -> int | None:
-    """Adjust likes_count under system bootstrap — RLS post UPDATE is author/panel-only."""
-    async with rls_async_session(RlsContext.system_bootstrap()) as bump_db:
-        row = (
-            await bump_db.execute(
-                select(ShowcasePost.likes_count).where(
-                    ShowcasePost.id == post_id,
-                    ShowcasePost.status == "approved",
-                )
-            )
-        ).scalar_one_or_none()
-        if row is None:
-            return None
-        new_count = max(0, int(row) + delta)
-        await bump_db.execute(update(ShowcasePost).where(ShowcasePost.id == post_id).values(likes_count=new_count))
-        await bump_db.commit()
-        return new_count
+        return None if new_count is None else int(new_count)
 
 
 def _format_gallery_items(spec: dict | None, post_id: str) -> list[dict]:

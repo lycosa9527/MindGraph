@@ -297,6 +297,27 @@ def celery_worker_concurrency() -> int:
     return min(value, _MAX_WORKER_CONCURRENCY)
 
 
+def _broker_visibility_timeout() -> int:
+    """Broker visibility timeout from ``CELERY_VISIBILITY_TIMEOUT`` (default 2 h)."""
+    raw = os.getenv("CELERY_VISIBILITY_TIMEOUT", "7200").strip()
+    try:
+        return max(3600, int(raw))
+    except ValueError:
+        return 7200
+
+
+def _drop_inherited_db_pools() -> None:
+    """Forget DB connections copied from the parent on fork without closing them.
+
+    The parent still owns those sockets; closing them here would break it.
+    """
+    database = sys.modules.get("config.database")
+    if database is None:
+        return
+    database.engine.dispose(close=False)
+    database.async_engine.sync_engine.dispose(close=False)
+
+
 # Create Celery app
 celery_app = Celery(
     "mindgraph",
@@ -323,6 +344,9 @@ celery_app.conf.update(
     # Task execution settings
     task_acks_late=True,  # Acknowledge after task completes (reliability)
     task_reject_on_worker_lost=True,  # Requeue if worker crashes
+    # Redis redelivers an unacked task after this many seconds; with acks_late it
+    # must exceed the longest hard time limit (41 min) or long tasks run twice.
+    broker_transport_options={"visibility_timeout": _broker_visibility_timeout()},
     # Worker settings
     worker_prefetch_multiplier=1,  # One task at a time per worker (for long-running tasks)
     worker_concurrency=celery_worker_concurrency(),
@@ -579,6 +603,7 @@ def on_worker_process_init(_sender=None, **_kwargs):
     )
     logger.info("[Celery] Initializing services in worker process...")
 
+    _drop_inherited_db_pools()
     _init_worker_services()
 
     # Warm Showcase LO CJK fonts before cover jobs hit the soft time limit.

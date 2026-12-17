@@ -32,6 +32,7 @@ import { buildPreviewStudentAssignments } from '@/composables/learningSpace/stud
 import { i18n } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
 import { useLearningAssignmentCanvasStore } from '@/stores/learningAssignmentCanvas'
+import { canvasEditorPathForRoute } from '@/utils/canvasBackNavigation'
 import {
   type LearningAssignment,
   type LearningClassRow,
@@ -151,10 +152,10 @@ export const useLearningSpaceStore = defineStore('learningSpace', () => {
   const canReview = computed(() => contextCanReview(context.value))
   const canPublish = computed(() => context.value?.can_publish === true)
   const canOpenClassAdmin = computed(() => {
-    const ctx = context.value
-    if (ctx?.can_manage_classes !== true) return false
-    // Experts keep class create/import on the admin panel only.
-    return ctx.role !== 'expert'
+    if (context.value?.can_manage_classes !== true) return false
+    // Context role becomes pilot_teacher when an expert is also a pilot.
+    // Experts still create and import only on the admin panel.
+    return authStore.user?.role !== 'expert'
   })
   const mustChangePassword = computed(
     () =>
@@ -163,14 +164,11 @@ export const useLearningSpaceStore = defineStore('learningSpace', () => {
   const isStudentPreview = computed(() => previewMode.value && previewClassId.value != null)
   const isStudent = computed(
     () =>
-      isStudentPreview.value ||
-      (canLearn.value && (!canReview.value || !preferTeacherShell.value))
+      isStudentPreview.value || (canLearn.value && (!canReview.value || !preferTeacherShell.value))
   )
   const isPilot = computed(
     () =>
-      !isStudentPreview.value &&
-      canReview.value &&
-      (!canLearn.value || preferTeacherShell.value)
+      !isStudentPreview.value && canReview.value && (!canLearn.value || preferTeacherShell.value)
   )
   const showLsHeader = computed(() => isStudent.value || isPilot.value || loading.value)
   const previewClass = computed(
@@ -505,6 +503,7 @@ export const useLearningSpaceStore = defineStore('learningSpace', () => {
   async function enterStudentPreview(classId: number | null | undefined): Promise<void> {
     if (classId == null || !Number.isFinite(Number(classId))) return
     const id = Number(classId)
+    if (!classes.value.some((row) => row.id === id)) return
     previewReturnTeacherTab.value = teacherTab.value
     previewMode.value = true
     previewClassId.value = id
@@ -644,8 +643,8 @@ export const useLearningSpaceStore = defineStore('learningSpace', () => {
     showcaseChromeCollapsed.value = !showcaseChromeCollapsed.value
   }
 
-  watch(selectedAssignmentId, (assignmentId) => {
-    if (assignmentId == null) closeShowcaseStage()
+  watch(selectedAssignmentId, () => {
+    closeShowcaseStage()
   })
 
   function openStudentDetail(assignmentId: number): void {
@@ -697,9 +696,9 @@ export const useLearningSpaceStore = defineStore('learningSpace', () => {
     closeCreateClassModal()
     try {
       const res = await listTeacherClasses()
-      classes.value = Array.isArray(res.items) ? res.items : []
+      if (Array.isArray(res.items)) classes.value = res.items
     } catch {
-      classes.value = []
+      notify.errorKey('learningSpace.loadFailed')
     }
     teacherTab.value = 'classes'
     selectedAssignmentId.value = null
@@ -785,10 +784,10 @@ export const useLearningSpaceStore = defineStore('learningSpace', () => {
     }
     try {
       const res = await openStudentAssignmentRequest(assignment.id)
-      const fromMobile = router.currentRoute.value.path.startsWith('/m/')
-      canvas.setReturnPath(fromMobile ? '/m/learning-space' : '/learning-space')
+      const here = router.currentRoute.value.path
+      canvas.setReturnPath(here)
       await router.push({
-        path: '/canvas',
+        path: canvasEditorPathForRoute(here),
         query: {
           assignmentId: String(assignment.id),
           diagramId: res.submission.diagram_id,

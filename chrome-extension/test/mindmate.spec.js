@@ -337,7 +337,7 @@ describe("mindmate compose page context", () => {
     expect(msg).toContain("Q:Explain this lesson");
     expect(msg.indexOf("Q:Explain this lesson")).toBeLessThan(msg.indexOf("GUIDANCE"));
     expect(msg.indexOf("Q:Explain this lesson")).toBeLessThan(msg.indexOf("## Section"));
-    expect(msg.length).toBeLessThanOrEqual(5000);
+    expect(msg.length).toBeLessThanOrEqual(48000);
   });
 
   it("maps extract source codes to Dify-facing labels", () => {
@@ -648,6 +648,12 @@ describe("canvas diagram link helpers", () => {
     );
     expect(shared.resolveMindGraphSettings({ baseUrl: "https://mg.mindspringedu.com/" }).baseUrl).toBe(
       "https://www.mindspringedu.com",
+    );
+    expect(shared.resolveMindGraphSettings({ baseUrlPresetId: "bayi" }).baseUrl).toBe(
+      "https://bayi.mindspringedu.com",
+    );
+    expect(shared.resolveMindGraphSettings({ baseUrl: "https://bayi.mindspringedu.com/" }).baseUrl).toBe(
+      "https://bayi.mindspringedu.com",
     );
     expect(shared.resolveMindGraphSettings({ baseUrlPresetId: "test" }).baseUrl).toBe(
       "https://test.mindspringedu.com",

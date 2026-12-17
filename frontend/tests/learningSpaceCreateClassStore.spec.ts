@@ -1,5 +1,18 @@
 import { createPinia, setActivePinia } from 'pinia'
+
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { useAuthStore } from '@/stores/auth'
+import { useLearningSpaceStore } from '@/stores/learningSpace'
+import type { LearningSpaceContext } from '@/utils/learningSpaceApi'
+
+vi.mock('@/composables/core/notifications', () => ({
+  notify: {
+    warningKey: vi.fn(),
+    errorKey: vi.fn(),
+    successKey: vi.fn(),
+  },
+}))
 
 const routerPush = vi.fn()
 const listTeacherClasses = vi.fn()
@@ -28,9 +41,6 @@ vi.mock('@/utils/learningSpaceApi', async () => {
     listTeacherStudents: (...args: unknown[]) => listTeacherStudents(...args),
   }
 })
-
-import { useLearningSpaceStore } from '@/stores/learningSpace'
-import type { LearningSpaceContext } from '@/utils/learningSpaceApi'
 
 function managerContext(): LearningSpaceContext {
   return {
@@ -73,6 +83,22 @@ describe('learningSpace create class modal store', () => {
     store.goCreateClass()
 
     expect(store.showCreateClassModal).toBe(true)
+    expect(routerPush).not.toHaveBeenCalled()
+  })
+
+  it('goCreateClass stays closed for an expert account', () => {
+    const store = useLearningSpaceStore()
+    const auth = useAuthStore()
+    auth.user = { ...(auth.user ?? {}), role: 'expert' } as typeof auth.user
+    store.context = {
+      role: 'pilot_teacher',
+      can_manage_classes: true,
+      can_review: true,
+    }
+
+    store.goCreateClass()
+
+    expect(store.showCreateClassModal).toBe(false)
     expect(routerPush).not.toHaveBeenCalled()
   })
 
@@ -162,5 +188,34 @@ describe('learningSpace create class modal store', () => {
     expect(store.teacherTab).toBe('classes')
     expect(store.selectedClassId).toBe(1)
     expect(listTeacherClasses).toHaveBeenCalledTimes(1)
+  })
+
+  it('onClassCreated keeps the current class list when refresh fails', async () => {
+    const store = useLearningSpaceStore()
+    store.context = managerContext()
+    store.classes = [
+      {
+        id: 1,
+        name: 'Existing',
+        class_code: 'OLD',
+        student_count: 3,
+        status: 'active',
+        can_publish: true,
+        is_owner: true,
+      },
+    ]
+    store.selectedClassId = 1
+    listTeacherClasses.mockRejectedValue(new Error('offline'))
+
+    await store.onClassCreated({
+      id: 99,
+      name: 'Missing',
+      class_code: 'NEW',
+      teacher_user_id: 1,
+    })
+
+    expect(store.classes).toHaveLength(1)
+    expect(store.classes[0]?.id).toBe(1)
+    expect(store.selectedClassId).toBe(1)
   })
 })

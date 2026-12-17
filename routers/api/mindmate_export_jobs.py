@@ -12,9 +12,11 @@ import logging
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import List, Optional
+from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from fastapi.responses import FileResponse
+from kombu.exceptions import OperationalError
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -61,12 +63,44 @@ def _job_to_dict(job: MindmateExportJob) -> dict:
     return export_job_to_dict(job)
 
 
+async def _dispatch_job(db: AsyncSession, job: MindmateExportJob, lang: Language) -> str:
+    """Commit a new run identity before publishing, without holding a broker-spanning lock."""
+    paused_at = job.paused_at
+    resuming = job.status == "paused"
+    task_id = str(uuid4())
+    job.status = "pending"
+    job.paused_at = None
+    job.error_message = None
+    job.celery_task_id = task_id
+    await db.commit()
+    job_id = int(job.id)
+    try:
+        run_mindmate_export_job.apply_async(args=(job_id, int(job.created_by_user_id)), task_id=task_id)
+    except (*BACKGROUND_INFRA_ERRORS, OperationalError) as exc:
+        # The broker may have delivered the message before reporting a failure.
+        current = await get_job(db, job_id, for_update=True)
+        if current and current.status == "pending" and current.celery_task_id == task_id:
+            current.status = "paused" if resuming else "failed"
+            current.paused_at = paused_at
+            current.error_message = f"Background worker unavailable: {exc}"[:2000]
+            await db.commit()
+            await publish_export_job_progress(job_id, _job_to_dict(current))
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail=Messages.error("invalid_request", lang),
+            ) from exc
+        await db.commit()
+    await db.refresh(job)
+    await db.commit()
+    return task_id
+
+
 @router.get("/jobs")
 async def list_export_jobs(
     request: Request,
     limit: int = Query(default=20, ge=1, le=50),
     current_user: User = Depends(require_mindmate_export_access),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Recent export jobs for the current admin."""
     rows = (
@@ -95,7 +129,7 @@ async def create_export_job(
     request: Request,
     body: CreateExportJobBody,
     current_user: User = Depends(require_mindmate_export_access),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Create and dispatch a background MindMate export job."""
@@ -153,22 +187,7 @@ async def create_export_job(
         expires_at=expires_at_from_now(),
     )
     db.add(job)
-    await db.commit()
-    await db.refresh(job)
-
-    try:
-        task = run_mindmate_export_job.delay(int(job.id), int(current_user.id))
-    except BACKGROUND_INFRA_ERRORS as exc:
-        job.status = "failed"
-        job.error_message = f"Background worker unavailable: {exc}"[:2000]
-        await db.commit()
-        await publish_export_job_progress(int(job.id), _job_to_dict(job))
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail=Messages.error("invalid_request", lang),
-        ) from exc
-    job.celery_task_id = str(task.id)
-    await db.commit()
+    task_id = await _dispatch_job(db, job, lang)
 
     security_log.data_export(
         "MindMate export job created",
@@ -179,7 +198,7 @@ async def create_export_job(
         scope=export_scope,
         fmt=fmt,
         user_count=user_count,
-        celery_task_id=str(task.id),
+        celery_task_id=task_id,
     )
     logger.info(
         "[MindMateExportJob] job=%s created user=%s org=%s scope=%s fmt=%s users=%s",
@@ -198,7 +217,7 @@ async def create_export_job(
 async def get_export_job(
     job_id: int,
     current_user: User = Depends(require_mindmate_export_access),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Return one export job for the current admin."""
@@ -226,7 +245,7 @@ async def stream_export_job(
 async def get_export_job_verification(
     job_id: int,
     current_user: User = Depends(require_mindmate_export_access),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Return verification report for one export job."""
@@ -248,11 +267,11 @@ async def pause_export_job(
     request: Request,
     job_id: int,
     current_user: User = Depends(require_mindmate_export_access),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Pause a running export job at the next batch boundary."""
-    job = await get_job(db, job_id)
+    job = await get_job(db, job_id, for_update=True)
     if job is None or int(job.created_by_user_id) != int(current_user.id):
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -284,37 +303,22 @@ async def resume_export_job(
     request: Request,
     job_id: int,
     current_user: User = Depends(require_mindmate_export_access),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Resume a paused export job from its checkpoint."""
-    job = await get_job(db, job_id)
+    job = await get_job(db, job_id, for_update=True)
     if job is None or int(job.created_by_user_id) != int(current_user.id):
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=Messages.error("invalid_request", lang),
         )
-    if job.status != "paused":
+    if job.status != "paused" or job.cancel_requested_at is not None:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=Messages.error("invalid_request", lang),
         )
-    job.status = "running"
-    job.paused_at = None
-    await db.commit()
-    try:
-        task = run_mindmate_export_job.delay(int(job.id), int(current_user.id))
-    except BACKGROUND_INFRA_ERRORS as exc:
-        job.status = "paused"
-        job.error_message = f"Background worker unavailable: {exc}"[:2000]
-        await db.commit()
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail=Messages.error("invalid_request", lang),
-        ) from exc
-    job.celery_task_id = str(task.id)
-    job.error_message = None
-    await db.commit()
+    task_id = await _dispatch_job(db, job, lang)
     job_dict = _job_to_dict(job)
     await publish_export_job_control(job_id, "resume")
     await publish_export_job_progress(job_id, job_dict)
@@ -323,7 +327,7 @@ async def resume_export_job(
         user_id=int(current_user.id),
         ip=get_client_ip(request),
         job_id=int(job.id),
-        celery_task_id=str(task.id),
+        celery_task_id=task_id,
     )
     logger.info("[MindMateExportJob] job=%s resumed by user=%s", job_id, current_user.id)
     return {"job": job_dict}
@@ -334,11 +338,11 @@ async def cancel_export_job(
     request: Request,
     job_id: int,
     current_user: User = Depends(require_mindmate_export_access),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Cancel a pending, running, or paused export job."""
-    job = await get_job(db, job_id)
+    job = await get_job(db, job_id, for_update=True)
     if job is None or int(job.created_by_user_id) != int(current_user.id):
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -370,7 +374,7 @@ async def download_export_job(
     request: Request,
     job_id: int,
     current_user: User = Depends(require_mindmate_export_access),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Download the artifact for a completed export job."""

@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, shallowRef, useTemplateRef } from 'vue'
 
-import { ChevronDown, ChevronUp, Play, X } from '@lucide/vue'
+import { ChevronDown, ChevronUp, Play, Trash2, X } from '@lucide/vue'
 
+import TrainingAnimGlyph from '@/components/training/TrainingAnimGlyph.vue'
 import TrainingStoneSelect from '@/components/training/TrainingStoneSelect.vue'
 import { useLanguage } from '@/composables/core/useLanguage'
-import { ensureOverlayId } from '@/composables/training/trainingBuilderSteps'
+import { voiceSyncSet } from '@/config/trainingAnimSync'
 import {
   type TrainingDiagramReveal,
   diagramRevealOptions,
@@ -17,7 +18,12 @@ import {
   TRAINING_ANIM_EFFECTS,
   TRAINING_ANIM_STARTS,
   TRAINING_NODE_ANIM_EFFECTS,
+  type TrainingAnimAdvance,
   type TrainingAnimNode,
+  VOICE_ANIM_ID,
+  WHOLE_DIAGRAM_ANIM_ID,
+  animAdvance,
+  animColumnRows,
   animEffectLabelKey,
   animRoster,
   animStart,
@@ -25,6 +31,7 @@ import {
   nextAnimOrder,
   nodeIdOfAnimKey,
 } from '@/config/trainingElementAnims'
+import { galleryCardType } from '@/config/trainingGalleryCards'
 import type {
   TrainingAnimEffect,
   TrainingAnimStart,
@@ -33,24 +40,44 @@ import type {
 } from '@/types/training'
 
 const SPEED_CHOICES = [500, 1000, 1500, 2000]
+const CARD_EFFECTS = [
+  'none',
+  'pulse',
+  'zoom',
+  'fade',
+  'fly',
+  'float',
+  'teeter',
+  'box',
+  'ring',
+] as const satisfies readonly TrainingAnimEffect[]
+const CARD_EFFECT_LABEL: Partial<Record<TrainingAnimEffect, string>> = {
+  pulse: 'training.builder.animPulseCard',
+  zoom: 'training.builder.animEnlarge',
+  teeter: 'training.builder.animSway',
+  box: 'training.builder.animHighlight',
+  ring: 'training.builder.animRing',
+}
 
 const props = withDefaults(
   defineProps<{
     step: TrainingCourseStep
     selectedId?: string | null
     nodes?: readonly TrainingAnimNode[]
+    embedded?: boolean
   }>(),
-  { selectedId: null, nodes: () => [] }
+  { selectedId: null, nodes: () => [], embedded: false }
 )
 
 const emit = defineEmits<{
   close: []
-  select: [id: string]
+  select: [id: string | null]
   assign: [value: { id: string; anim: TrainingOverlayAnim | null }]
   reorder: [delta: number]
   place: [value: { id: string; index: number }]
   reveal: [value: { reveal: TrainingDiagramReveal; pace: number }]
   preview: []
+  advance: [value: TrainingAnimAdvance]
 }>()
 
 const GRAB_PX = 4
@@ -68,6 +95,21 @@ const rows = computed(() => animRoster(props.step, props.nodes))
 const isDiagram = computed(() => props.step.type === 'canvas' || props.step.page_key === 'canvas')
 const reveal = computed(() => readDiagramReveal(props.step))
 const revealOptions = computed(() => diagramRevealOptions(props.step.diagram_type))
+const FIT_DIAGRAMS = new Set([
+  'brace_map',
+  'flow_map',
+  'multi_flow_map',
+  'bridge_map',
+  'mindmap',
+  'mind_map',
+  'concept_map',
+])
+const diagramHintKey = computed(() => {
+  if (!reveal.value.mode) return 'training.builder.animPickNode'
+  if (props.step.diagram_type === 'tree_map') return 'training.builder.animDiagramTreeHint'
+  if (FIT_DIAGRAMS.has(props.step.diagram_type || '')) return 'training.builder.animDiagramFitHint'
+  return 'training.builder.animDiagramHint'
+})
 const paceChoices = computed(() => diagramRevealPaces(reveal.value.pace))
 const listed = computed(() => {
   let number = 0
@@ -76,6 +118,50 @@ const listed = computed(() => {
     number += 1
     return { ...row, number }
   })
+})
+const wholeSelected = computed(() => props.selectedId === WHOLE_DIAGRAM_ANIM_ID)
+const wholeVisible = computed(
+  () => isDiagram.value && (wholeSelected.value || Boolean(reveal.value.mode))
+)
+const advanceMode = computed(() => animAdvance(props.step))
+const voiceOn = computed(() => voiceSyncSet(props.step))
+const voiceSelected = computed(() => props.selectedId === VOICE_ANIM_ID)
+const column = computed(() => {
+  const picked = animColumnRows(listed.value, props.selectedId)
+  const shifted = picked.map((row) =>
+    row.number
+      ? { ...row, slot: row.number - 1, number: row.number + (voiceOn.value ? 1 : 0) }
+      : { ...row, slot: undefined }
+  )
+  const voice = voiceOn.value
+    ? [
+        {
+          id: VOICE_ANIM_ID,
+          labelKey: 'training.builder.glassVoiceover',
+          detail: clipLine(props.step.voice_line),
+          glyph: 'voice' as const,
+          anim: null,
+          number: 1,
+          voice: true,
+          slot: undefined,
+        },
+      ]
+    : []
+  const rows = [...voice, ...shifted]
+  if (!wholeVisible.value) return rows
+  return [
+    {
+      id: WHOLE_DIAGRAM_ANIM_ID,
+      labelKey: 'training.builder.animDiagram',
+      detail: '',
+      glyph: 'diagram' as const,
+      anim: null,
+      number: 0,
+      voice: false,
+      slot: undefined,
+    },
+    ...rows,
+  ]
 })
 const selected = computed(() => rows.value.find((row) => row.id === props.selectedId) || null)
 const effect = computed(() => selected.value?.anim?.effect || 'none')
@@ -105,22 +191,32 @@ const revealSelect = computed(() =>
 const paceSelect = computed(() =>
   paceChoices.value.map((ms) => ({ value: String(ms), label: seconds(ms) }))
 )
-const selectedIsNode = computed(() =>
-  Boolean(props.selectedId && nodeIdOfAnimKey(props.selectedId))
+const selectedNodeId = computed(() => (props.selectedId ? nodeIdOfAnimKey(props.selectedId) : null))
+const selectedIsCard = computed(() =>
+  Boolean(selectedNodeId.value && galleryCardType(selectedNodeId.value))
 )
-const effectChoices = computed<readonly TrainingAnimEffect[]>(() =>
-  selectedIsNode.value ? TRAINING_NODE_ANIM_EFFECTS : TRAINING_ANIM_EFFECTS
-)
+const selectedIsChrome = computed(() => Boolean(props.selectedId?.startsWith('chrome:')))
+const selectedIsNode = computed(() => Boolean(selectedNodeId.value))
+const effectChoices = computed<readonly TrainingAnimEffect[]>(() => {
+  if (selectedIsCard.value || selectedIsChrome.value) return CARD_EFFECTS
+  return selectedIsNode.value ? TRAINING_NODE_ANIM_EFFECTS : TRAINING_ANIM_EFFECTS
+})
 const effectSelect = computed(() =>
-  effectChoices.value.map((item) => ({
-    value: item,
-    label: t(animEffectLabelKey(item)),
-    labelKey: animEffectLabelKey(item),
-  }))
+  effectChoices.value.map((item) => {
+    const labelKey =
+      ((selectedIsCard.value || selectedIsChrome.value) && CARD_EFFECT_LABEL[item]) ||
+      animEffectLabelKey(item)
+    return {
+      value: item,
+      label: t(labelKey),
+      labelKey,
+      swatch: item,
+    }
+  })
 )
 const start = computed(() => animStart(selected.value?.anim))
 const startSelect = computed(() =>
-  TRAINING_ANIM_STARTS.filter((item) => !selectedIsNode.value || item !== 'click').map((item) => ({
+  TRAINING_ANIM_STARTS.map((item) => ({
     value: item,
     label: t(animStartLabelKey(item)),
     labelKey: animStartLabelKey(item),
@@ -128,25 +224,6 @@ const startSelect = computed(() =>
 )
 const speedSelect = computed(() =>
   speedChoices.value.map((ms) => ({ value: String(ms), label: seconds(ms) }))
-)
-
-watch(
-  () => props.step.overlays,
-  (overlays) => {
-    for (const overlay of overlays || []) ensureOverlayId(overlay)
-  },
-  { immediate: true }
-)
-
-watch(
-  listed,
-  (next) => {
-    if (!next.length) return
-    if (props.selectedId && next.some((row) => row.id === props.selectedId)) return
-    const first = next[0]
-    if (first?.id) emit('select', first.id)
-  },
-  { immediate: true }
 )
 
 function assign(next: TrainingOverlayAnim | null): void {
@@ -206,6 +283,28 @@ function onPace(value: string): void {
   if (reveal.value.mode) setReveal(reveal.value.mode, Number(value))
 }
 
+function clipLine(value: string | null | undefined): string {
+  return (value || '').replace(/\s+/g, ' ').trim().slice(0, 16)
+}
+
+function setAdvance(next: TrainingAnimAdvance): void {
+  if (next !== advanceMode.value) emit('advance', next)
+}
+
+function effectLabel(row: { id: string; anim: TrainingOverlayAnim | null }): string {
+  if (row.id === VOICE_ANIM_ID) return 'training.builder.voiceSyncShort'
+  if (row.id === WHOLE_DIAGRAM_ANIM_ID) {
+    const option = revealOptions.value.find((item) => item.value === reveal.value.mode)
+    return option?.labelKey || 'training.builder.animNone'
+  }
+  const effect = row.anim?.effect || 'none'
+  const nodeId = nodeIdOfAnimKey(row.id)
+  if ((nodeId && galleryCardType(nodeId)) || row.id.startsWith('chrome:')) {
+    return CARD_EFFECT_LABEL[effect] || animEffectLabelKey(effect)
+  }
+  return animEffectLabelKey(effect)
+}
+
 function seconds(ms: number): string {
   return `${(ms / 1000).toFixed(2)}s`
 }
@@ -223,8 +322,11 @@ function dropIndexAt(clientY: number): number {
   return nodes.length
 }
 
-function onGrab(row: { id: string; anim: TrainingOverlayAnim | null }, event: PointerEvent): void {
-  if (!row.anim || !row.id || event.button !== 0) return
+function onGrab(
+  row: { id: string; anim: TrainingOverlayAnim | null; voice?: boolean },
+  event: PointerEvent
+): void {
+  if (row.voice || !row.anim || !row.id || event.button !== 0) return
   swallowClick = false
   dragId.value = row.id
   dropAt.value = -1
@@ -257,6 +359,25 @@ function onGrabEnd(event: PointerEvent): void {
   emit('place', { id, index })
 }
 
+function canRemove(row: {
+  id: string
+  anim: TrainingOverlayAnim | null
+  voice?: boolean
+}): boolean {
+  if (row.voice) return false
+  if (row.anim) return true
+  return row.id === WHOLE_DIAGRAM_ANIM_ID && Boolean(reveal.value.mode)
+}
+
+function removeRow(id: string): void {
+  if (id === WHOLE_DIAGRAM_ANIM_ID) {
+    emit('reveal', { reveal: '', pace: reveal.value.pace })
+  } else {
+    emit('assign', { id, anim: null })
+  }
+  if (props.selectedId === id) emit('select', null)
+}
+
 function onRowClick(id: string): void {
   if (swallowClick) {
     swallowClick = false
@@ -267,8 +388,14 @@ function onRowClick(id: string): void {
 </script>
 
 <template>
-  <aside class="anim-column">
-    <header class="anim-column__head">
+  <aside
+    class="anim-column"
+    :class="{ 'is-embedded': embedded }"
+  >
+    <header
+      v-if="!embedded"
+      class="anim-column__head"
+    >
       <h2 class="anim-column__title">
         <I18nText
           primary-only
@@ -288,7 +415,18 @@ function onRowClick(id: string): void {
       </button>
     </header>
     <div
-      v-if="isDiagram"
+      v-if="voiceSelected"
+      class="anim-column__settings"
+    >
+      <p class="anim-column__hint">
+        <I18nText
+          primary-only
+          k="training.builder.animVoiceHint"
+        />
+      </p>
+    </div>
+    <div
+      v-else-if="wholeSelected && isDiagram"
       class="anim-column__settings anim-column__settings--diagram"
     >
       <label class="anim-column__field">
@@ -323,11 +461,14 @@ function onRowClick(id: string): void {
       <p class="anim-column__hint">
         <I18nText
           primary-only
-          :k="reveal.mode ? 'training.builder.animDiagramHint' : 'training.builder.animPickNode'"
+          :k="diagramHintKey"
         />
       </p>
     </div>
-    <div class="anim-column__settings">
+    <div
+      v-else
+      class="anim-column__settings"
+    >
       <label class="anim-column__field">
         <span class="anim-column__label">
           <I18nText
@@ -336,9 +477,10 @@ function onRowClick(id: string): void {
           />
         </span>
         <TrainingStoneSelect
-          :model-value="effect"
+          :model-value="selected ? effect : ''"
           :options="effectSelect"
           :disabled="!selected"
+          :placeholder="t('training.builder.animModify')"
           :aria-label="t('training.builder.animModify')"
           @change="onEffect"
         />
@@ -351,9 +493,10 @@ function onRowClick(id: string): void {
           />
         </span>
         <TrainingStoneSelect
-          :model-value="start"
+          :model-value="selected?.anim ? start : ''"
           :options="startSelect"
           :disabled="!selected?.anim"
+          :placeholder="t('training.builder.animStart')"
           :aria-label="t('training.builder.animStart')"
           @change="onStart"
         />
@@ -366,9 +509,10 @@ function onRowClick(id: string): void {
           />
         </span>
         <TrainingStoneSelect
-          :model-value="String(duration)"
+          :model-value="selected?.anim ? String(duration) : ''"
           :options="speedSelect"
           :disabled="!selected?.anim"
+          :placeholder="t('training.builder.transitionSpeed')"
           :aria-label="t('training.builder.transitionSpeed')"
           @change="onSpeed"
         />
@@ -381,7 +525,7 @@ function onRowClick(id: string): void {
       :aria-label="t('training.builder.animObjects')"
     >
       <p
-        v-if="!listed.length"
+        v-if="!column.length"
         class="anim-column__empty"
       >
         <I18nText
@@ -389,20 +533,23 @@ function onRowClick(id: string): void {
           k="training.builder.animEmpty"
         />
       </p>
-      <button
-        v-for="row in listed"
+      <div
+        v-for="row in column"
         :key="row.id"
-        type="button"
         class="anim-column__row"
+        tabindex="0"
         :class="{
           'is-on': row.id === selectedId,
           'is-sortable': Boolean(row.anim),
           'is-drag': dragId === row.id && dragging,
-          'is-before': dragging && row.number > 0 && dropAt === row.number - 1,
+          'is-before': dragging && row.slot != null && dropAt === row.slot,
           'is-after':
-            dragging && row.number > 0 && dropAt === animatedCount && row.number === animatedCount,
+            dragging &&
+            row.slot != null &&
+            dropAt === animatedCount &&
+            row.slot === animatedCount - 1,
         }"
-        :data-order="row.number ? row.number - 1 : undefined"
+        :data-order="row.slot"
         role="option"
         :aria-selected="row.id === selectedId"
         @pointerdown="onGrab(row, $event)"
@@ -410,12 +557,14 @@ function onRowClick(id: string): void {
         @pointerup="onGrabEnd"
         @pointercancel="onGrabEnd"
         @click="onRowClick(row.id)"
+        @keydown.enter.prevent="onRowClick(row.id)"
       >
         <span
           class="anim-column__num"
           :class="{ 'is-idle': !row.number }"
           >{{ row.number || '' }}</span
         >
+        <TrainingAnimGlyph :glyph="row.glyph" />
         <span class="anim-column__name">
           <span
             class="anim-column__kind"
@@ -440,10 +589,25 @@ function onRowClick(id: string): void {
           </span>
           <I18nText
             primary-only
-            :k="animEffectLabelKey(row.anim?.effect || 'none')"
+            :k="effectLabel(row)"
           />
         </span>
-      </button>
+        <span class="anim-column__remove-slot">
+          <button
+            v-if="canRemove(row)"
+            type="button"
+            class="anim-column__remove"
+            :aria-label="t('common.delete')"
+            @pointerdown.stop
+            @click.stop="removeRow(row.id)"
+          >
+            <Trash2
+              :size="13"
+              aria-hidden="true"
+            />
+          </button>
+        </span>
+      </div>
     </div>
     <footer class="anim-column__foot">
       <div class="anim-column__reorder">
@@ -505,6 +669,32 @@ function onRowClick(id: string): void {
           k="training.builder.animAuto"
         />
       </label>
+      <div
+        class="anim-column__advance"
+        role="group"
+        :aria-label="t('training.builder.animAdvanceAuto')"
+      >
+        <button
+          type="button"
+          :class="{ 'is-on': advanceMode === 'auto' }"
+          @click="setAdvance('auto')"
+        >
+          <I18nText
+            primary-only
+            k="training.builder.animAdvanceAuto"
+          />
+        </button>
+        <button
+          type="button"
+          :class="{ 'is-on': advanceMode === 'click' }"
+          @click="setAdvance('click')"
+        >
+          <I18nText
+            primary-only
+            k="training.builder.animAdvanceClick"
+          />
+        </button>
+      </div>
     </footer>
   </aside>
 </template>

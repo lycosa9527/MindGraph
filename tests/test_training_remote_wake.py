@@ -6,6 +6,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from fastapi.websockets import WebSocketState
+from starlette.websockets import WebSocketDisconnect
 
 from services.features.training.constants import SNAPSHOT_TYPE
 from services.features.training.wake_fanout import (
@@ -86,3 +87,16 @@ async def test_ws_manager_skips_disconnected() -> None:
     assert sent == 1
     live.send_text.assert_awaited_once()
     dead.send_text.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_ws_manager_ignores_peer_gone_while_connected() -> None:
+    """A socket can still read CONNECTED when send raises WebSocketDisconnect."""
+    manager = TrainingRemoteWsManager()
+    live = MagicMock()
+    live.client_state = WebSocketState.CONNECTED
+    live.send_text = AsyncMock(side_effect=WebSocketDisconnect(code=1006))
+    manager.connect(3, live)
+    sent = await manager.send_to_user(3, training_snapshot_frame({"state": "none"}))
+    assert sent == 0
+    manager.disconnect(3, live)

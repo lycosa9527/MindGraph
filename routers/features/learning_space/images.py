@@ -55,7 +55,7 @@ async def upload_instruction_image(
     class_id: int | None = Form(None),
     file: UploadFile = File(...),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Store an instruction image on COS (local fallback only when COS is off)."""
     if class_id is not None:
@@ -109,7 +109,7 @@ async def download_instruction_image(
     index: int,
     proxy: bool = Query(False),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Access-checked image: 302 to COS when possible, otherwise stream bytes."""
     if index < 0 or index > 5:
@@ -172,7 +172,7 @@ async def _respond_stored_image(raw: object) -> Response:
 async def download_assignment_thumbnail(
     assignment_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Template card image for an assignment."""
     assignment = await get_assignment(db, assignment_id)
@@ -186,7 +186,7 @@ async def download_reference_thumbnail(
     assignment_id: int,
     index: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Look-only reference diagram card image."""
     if index < 0:
@@ -206,7 +206,7 @@ async def download_reference_thumbnail(
 async def download_submission_thumbnail(
     submission_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Submitted homework card image."""
     submission = await db.get(LearningSubmission, submission_id)

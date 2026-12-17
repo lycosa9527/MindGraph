@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   alignMarks,
   distributeMarks,
+  dropLoneGroups,
   groupMarks,
   markBounds,
   reorderMarks,
@@ -60,6 +61,32 @@ describe('align and distribute', () => {
     const rows = [emoji(10, 0), emoji(80, 0), emoji(20, 0)]
     distributeMarks(rows, 'horizontal')
     expect(rows.map((row) => row.x)).toEqual([10, 80, 45])
+  })
+
+  it('leaves equal gaps between boxes of different widths', () => {
+    const box = (x: number, w: number): TrainingStepOverlay => ({
+      kind: 'shape',
+      x,
+      y: 50,
+      w,
+      h: 10,
+    })
+    const rows = [box(10, 20), box(90, 20), box(30, 10)]
+    distributeMarks(rows, 'horizontal')
+    expect(rows.map((row) => row.x)).toEqual([10, 90, 50])
+  })
+})
+
+describe('groups', () => {
+  it('drops a group that is down to one object', () => {
+    const [a, b, c] = [
+      emoji(1, 1, { group: 'g1' }),
+      emoji(2, 2, { group: 'g1' }),
+      emoji(3, 3, { group: 'g2' }),
+    ]
+    const step = page([a, b, c])
+    dropLoneGroups(step)
+    expect([a.group, b.group, c.group]).toEqual(['g1', 'g1', undefined])
   })
 })
 

@@ -10,7 +10,7 @@
   const API_MESSAGE_MAX_LEN =
     MindGraphShared && typeof MindGraphShared.MINDMATE_API_MESSAGE_MAX_LEN === "number"
       ? MindGraphShared.MINDMATE_API_MESSAGE_MAX_LEN
-      : 5000;
+      : 48000;
 
   /**
    * @param {string | null} conversationId

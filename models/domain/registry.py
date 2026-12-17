@@ -22,6 +22,7 @@ from models.domain.user_api_token import UserAPIToken
 from models.domain.token_usage import TokenUsage
 from models.domain.thinking_coin import (
     ThinkingCoinCheckin,
+    ThinkingCoinCoupon,
     ThinkingCoinDailyActivity,
     ThinkingCoinEarnTask,
     ThinkingCoinLedger,
@@ -55,6 +56,15 @@ from models.domain.training import (
     TrainingCourseAsset,
     TrainingCourseCompletion,
     TrainingCourseStep,
+)
+from models.domain.certification import CertAttempt, CertCertificate, CertExam, CertQuestion
+from models.domain.training_center import (
+    TrainingCenterActivity,
+    TrainingCenterChapter,
+    TrainingCenterCourse,
+    TrainingCenterLesson,
+    TrainingCenterSettings,
+    TrainingCenterWatch,
 )
 from models.domain.library_demo import UserLibraryDemo
 from models.domain.user_dropdown import UserDropdownItem
@@ -150,6 +160,7 @@ __all__ = [
     "UpdateNotificationDismissed",
     "TokenUsage",
     "ThinkingCoinCheckin",
+    "ThinkingCoinCoupon",
     "ThinkingCoinDailyActivity",
     "ThinkingCoinEarnTask",
     "ThinkingCoinLedger",
@@ -237,6 +248,16 @@ __all__ = [
     "TrainingCourseStep",
     "TrainingCourseAsset",
     "TrainingCourseCompletion",
+    "CertQuestion",
+    "CertExam",
+    "CertAttempt",
+    "CertCertificate",
+    "TrainingCenterSettings",
+    "TrainingCenterCourse",
+    "TrainingCenterLesson",
+    "TrainingCenterChapter",
+    "TrainingCenterWatch",
+    "TrainingCenterActivity",
     "UserDropdownItem",
     "UserLibraryDemo",
     "ClipLesson",

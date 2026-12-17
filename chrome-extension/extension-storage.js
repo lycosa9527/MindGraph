@@ -16,6 +16,12 @@
   /** @type {string} */
   const SMARTEDU_TOKEN_SYNCED_AT_KEY = "smarteduAccessTokenSyncedAt";
 
+  /** @type {string} */
+  const SMARTEDU_MAC_KEY = "smarteduMacKey";
+
+  /** @type {string} */
+  const SMARTEDU_DIFF_KEY = "smarteduAuthDiff";
+
   /** Lesson-platform ND_UC_AUTH tokens typically expire within ~7 days. */
   const SMARTEDU_TOKEN_MAX_AGE_MS = 8 * 24 * 60 * 60 * 1000;
 
@@ -85,7 +91,49 @@
    * @returns {Promise<void>}
    */
   async function clearSmartEduToken() {
-    await chrome.storage.local.remove([SMARTEDU_TOKEN_KEY, SMARTEDU_TOKEN_SYNCED_AT_KEY]);
+    await chrome.storage.local.remove([
+      SMARTEDU_TOKEN_KEY,
+      SMARTEDU_TOKEN_SYNCED_AT_KEY,
+      SMARTEDU_MAC_KEY,
+      SMARTEDU_DIFF_KEY,
+    ]);
+  }
+
+  /**
+   * @param {{ accessToken: string, macKey: string, diff?: number }} session
+   * @returns {Promise<void>}
+   */
+  async function persistSmartEduAuthSession(session) {
+    const accessToken = session && typeof session.accessToken === "string" ? session.accessToken.trim() : "";
+    const macKey = session && typeof session.macKey === "string" ? session.macKey.trim() : "";
+    if (!accessToken || !macKey) {
+      return;
+    }
+    const diffNum = Number(session.diff);
+    await chrome.storage.local.set({
+      [SMARTEDU_TOKEN_KEY]: accessToken,
+      [SMARTEDU_MAC_KEY]: macKey,
+      [SMARTEDU_DIFF_KEY]: Number.isFinite(diffNum) ? diffNum : 0,
+      [SMARTEDU_TOKEN_SYNCED_AT_KEY]: Date.now(),
+    });
+  }
+
+  /**
+   * @returns {Promise<{ accessToken: string, macKey: string, diff: number } | null>}
+   */
+  async function getSmartEduAuthSession() {
+    const token = await getSmartEduTokenIfFresh();
+    if (!token) {
+      return null;
+    }
+    const stored = await chrome.storage.local.get([SMARTEDU_MAC_KEY, SMARTEDU_DIFF_KEY]);
+    const macKey = typeof stored[SMARTEDU_MAC_KEY] === "string" ? stored[SMARTEDU_MAC_KEY].trim() : "";
+    const diff = stored[SMARTEDU_DIFF_KEY];
+    return {
+      accessToken: token,
+      macKey,
+      diff: typeof diff === "number" && Number.isFinite(diff) ? diff : 0,
+    };
   }
 
   /**
@@ -122,6 +170,8 @@
   MindGraphExtensionStorage.isUnauthorizedHttpStatus = isUnauthorizedHttpStatus;
   MindGraphExtensionStorage.clearSmartEduToken = clearSmartEduToken;
   MindGraphExtensionStorage.persistSmartEduToken = persistSmartEduToken;
+  MindGraphExtensionStorage.persistSmartEduAuthSession = persistSmartEduAuthSession;
+  MindGraphExtensionStorage.getSmartEduAuthSession = getSmartEduAuthSession;
   MindGraphExtensionStorage.getSmartEduTokenIfFresh = getSmartEduTokenIfFresh;
   MindGraphExtensionStorage.clearSmartEduTokenIfUnauthorized = clearSmartEduTokenIfUnauthorized;
   global.MindGraphExtensionStorage = MindGraphExtensionStorage;

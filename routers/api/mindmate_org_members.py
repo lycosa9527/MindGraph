@@ -57,7 +57,7 @@ async def list_mindmate_org_members(
     offset: int = Query(default=0, ge=0),
     org_id: Optional[int] = Query(default=None, ge=1),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> OrgMembersPage:
     """List school colleagues for the seminar picker, including the caller."""
     identifier = get_rate_limit_identifier(current_user, request)

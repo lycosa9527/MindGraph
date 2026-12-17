@@ -13,8 +13,8 @@ Features:
 
 Key Schema:
 - diagram:{user_id}:{diagram_id} -> JSON diagram data
-- diagrams:user:{user_id}:meta -> Sorted set (score=updated_at, member=diagram_id)
 - diagrams:user:{user_id}:list -> Cached list for fast fetching
+- diagrams:user:{user_id}:list:gen -> Token replaced on every list invalidation
 
 Author: lycosa9527
 Made by: MindSpring Team
@@ -26,45 +26,44 @@ Proprietary License
 
 import json
 import logging
-import time
 from datetime import UTC, datetime
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Optional, Sequence, Tuple
 
-import orjson
-from sqlalchemy import desc, select, text
+from redis.exceptions import ResponseError
+from sqlalchemy import delete, select
 from sqlalchemy import update as sa_update
-from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 from models.domain.diagram_folders import DiagramFolder
 from models.domain.diagrams import Diagram
+from services.diagram.postgres_text import diagram_payload_needs_nul_strip, postgres_diagram_payload
 from services.redis.cache._redis_diagram_cache_helpers import (
     CACHE_TTL,
     DIAGRAM_KEY,
-    MAX_SPEC_SIZE_KB,
-    SYNC_BATCH_SIZE,
-    SYNC_INTERVAL,
-    USER_LIST_KEY,
-    USER_META_KEY,
-    _redis_json_set_paths,
-    count_diagrams_from_db,
+    QUOTA_CHECK_ERROR,
     diagram_spec_size_error,
 )
-from services.diagram.source_channel import list_items_missing_source_channel_field
-from services.diagram_shares.access import annotate_library_shares, items_missing_share_role
-from services.diagram.postgres_text import diagram_payload_needs_nul_strip, postgres_diagram_payload
-from services.diagram.spec_coerce import coerce_diagram_spec
-from services.redis.cache.diagram_new_id import assign_id_for_new_diagram
-from services.redis.cache.diagram_save_errors import STALE_ACCOUNT_SAVE_ERROR, describe_diagram_db_error
+from services.redis.cache._redis_diagram_db import (
+    create_diagram_row,
+    load_diagram_row,
+    update_diagram_meta_row,
+    update_diagram_row,
+)
+from services.redis.cache._redis_diagram_list import (
+    cache_generation,
+    fill_detail_cache,
+    fill_list_cache,
+    invalidate_cache,
+    list_key,
+    load_diagram_list,
+    paginate_diagram_list,
+    read_cached_list,
+)
 from services.redis.cache.redis_cache_stampede import with_stampede_lock
 from services.redis.redis_async_client import get_async_redis
 from services.redis.redis_client import is_redis_available
 from services.utils.error_types import DATABASE_ERRORS, REDIS_ERRORS
 from services.utils.typing_helpers import result_rowcount
-from utils.auth.school_tier import (
-    format_diagram_save_limit_error,
-    is_unlimited_diagram_limit,
-    max_diagrams_for_user_id,
-)
+from utils.auth.school_tier import max_diagrams_for_user_id
 from utils.db.session_open import user_rls_session
 
 logger = logging.getLogger(__name__)
@@ -81,55 +80,25 @@ class RedisDiagramCache:
     """
 
     def __init__(self):
-        """init  ."""
-        self._total_synced: int = 0
-        self._total_errors: int = 0
+        """Log the configured expiry without connecting to Redis."""
         logger.info(
             "[DiagramCache] Initialized: cache_ttl=%ss (tier-based diagram caps)",
             CACHE_TTL,
         )
 
-    def _use_redis(self) -> bool:
-        """Check if Redis is available."""
-        return is_redis_available()
+    def _redis_client(self) -> Any:
+        """A missing or misconfigured cache must not block a database write."""
+        if not is_redis_available():
+            return None
+        try:
+            return get_async_redis()
+        except REDIS_ERRORS as exc:
+            logger.warning("[DiagramCache] Redis client unavailable: %s", exc)
+            return None
 
     def _get_diagram_key(self, user_id: int, diagram_id: str) -> str:
         """Get Redis key for a diagram."""
         return DIAGRAM_KEY.format(user_id=user_id, diagram_id=diagram_id)
-
-    def _get_user_meta_key(self, user_id: int) -> str:
-        """Get Redis key for user's diagram metadata."""
-        return USER_META_KEY.format(user_id=user_id)
-
-    def _get_user_list_key(self, user_id: int) -> str:
-        """Get Redis key for user's cached diagram list."""
-        return USER_LIST_KEY.format(user_id=user_id)
-
-    async def count_user_diagrams(
-        self,
-        user_id: int,
-        organization_id: Optional[int] = None,
-    ) -> int:
-        """
-        Count user's diagrams (non-deleted).
-
-        Uses Redis only when the meta sorted-set key exists, ensuring
-        an evicted / expired key does not report 0 and bypass the quota.
-        Falls back to database when Redis is unavailable or key is missing.
-        """
-        if self._use_redis():
-            redis = get_async_redis()
-            if redis:
-                try:
-                    meta_key = self._get_user_meta_key(user_id)
-                    if await redis.exists(meta_key):
-                        count = await redis.zcard(meta_key)
-                        if count is not None:
-                            return count
-                except REDIS_ERRORS as exc:
-                    logger.warning("[DiagramCache] Redis count failed: %s", exc)
-
-        return await count_diagrams_from_db(user_id, organization_id)
 
     async def _resolve_diagram_cap(
         self,
@@ -191,35 +160,18 @@ class RedisDiagramCache:
             return False, None, size_error
         # spec_json is not used further; SQLAlchemy handles JSONB serialization.
 
-        is_new = diagram_id is None
-        diagram_cap = await self._resolve_diagram_cap(user_id, max_per_user, organization_id)
-
-        if is_new:
-            current_count = 0
-            if not is_unlimited_diagram_limit(diagram_cap):
-                current_count = await self.count_user_diagrams(user_id, organization_id)
-            diagram_id, quota_error = assign_id_for_new_diagram(diagram_cap, current_count)
-            if quota_error:
-                return False, None, quota_error
-            if diagram_id is None:
-                return False, None, "Failed to assign diagram id"
-
+        redis = self._redis_client()
+        generation = await cache_generation(redis, user_id) if redis is not None else None
         now = datetime.now(UTC)
-        now_ts = now.timestamp()
-
-        # For updates, get existing data to preserve created_at and is_pinned
-        existing_data = None
-        if not is_new:
-            existing_data = await self.get_diagram(user_id, diagram_id)
-            if not existing_data:
-                return False, None, "Diagram not found"
-
-        # Write-through: Write to database FIRST.
-        # Pass the dict directly — SQLAlchemy serialises JSONB columns automatically.
-        if is_new:
-            db_success, db_error = await self._create_in_database(
+        if diagram_id is None:
+            try:
+                diagram_cap = await self._resolve_diagram_cap(user_id, max_per_user, organization_id)
+            except DATABASE_ERRORS as exc:
+                logger.error("[DiagramCache] Diagram cap lookup failed: %s", exc)
+                return False, None, QUOTA_CHECK_ERROR
+            diagram_data, db_error = await create_diagram_row(
                 user_id,
-                diagram_id,
+                diagram_cap,
                 title,
                 diagram_type,
                 spec,
@@ -232,7 +184,7 @@ class RedisDiagramCache:
                 dify_user_key=dify_user_key,
             )
         else:
-            db_success, db_error = await self._update_in_database(
+            diagram_data, db_error = await update_diagram_row(
                 diagram_id,
                 user_id,
                 title,
@@ -242,157 +194,21 @@ class RedisDiagramCache:
                 organization_id,
             )
 
-        if not db_success:
+        if diagram_data is None:
             return False, diagram_id, db_error or "Failed to save diagram to database"
 
-        # Build diagram data for Redis cache
-        diagram_data = {
-            "id": diagram_id,
-            "user_id": user_id,
-            "title": title,
-            "diagram_type": diagram_type,
-            "spec": spec,
-            "language": language,
-            "thumbnail": thumbnail,
-            "created_at": existing_data["created_at"] if existing_data else now.isoformat(),
-            "updated_at": now.isoformat(),
-            "is_deleted": False,
-            "is_pinned": existing_data.get("is_pinned", False) if existing_data else False,
-            "folder_id": existing_data.get("folder_id") if existing_data else None,
-            "knowledge_package_id": existing_data.get("knowledge_package_id") if existing_data else None,
-        }
-
-        # Then update Redis cache — all four Redis operations in a single pipeline.
-        if self._use_redis():
-            redis = get_async_redis()
-            if redis:
-                diagram_key = self._get_diagram_key(user_id, diagram_id)
-                try:
-                    meta_key = self._get_user_meta_key(user_id)
-                    list_key = self._get_user_list_key(user_id)
-
-                    async with redis.pipeline(transaction=False) as pipe:
-                        # DELETE before JSON.SET to clear any stale key with wrong type.
-                        pipe.delete(diagram_key)
-                        pipe.json().set(diagram_key, "$", diagram_data)
-                        pipe.expire(diagram_key, CACHE_TTL)
-                        pipe.zadd(meta_key, {str(diagram_id): now_ts})
-                        pipe.expire(meta_key, CACHE_TTL)
-                        pipe.delete(list_key)
-                        await pipe.execute()
-
-                    action = "Created" if is_new else "Updated"
-                    logger.debug(
-                        "[DiagramCache] %s diagram %s for user %s (write-through)",
-                        action,
-                        diagram_id,
-                        user_id,
-                    )
-                except REDIS_ERRORS as e:
-                    logger.warning(
-                        "[DiagramCache] Redis cache update failed (diagram saved to database): %s",
-                        e,
-                    )
-                    # Drop the key so the next GET falls through to Postgres
-                    # instead of serving a stale pre-write blob.
-                    try:
-                        await redis.delete(diagram_key)
-                    except REDIS_ERRORS as delete_exc:
-                        logger.warning(
-                            "[DiagramCache] Redis diagram key delete after cache write failure failed: %s",
-                            delete_exc,
-                        )
-
+        diagram_id = str(diagram_data["id"])
+        if redis is None:
+            return True, diagram_id, None
+        if generation is not None:
+            try:
+                key = self._get_diagram_key(user_id, diagram_id)
+                await fill_detail_cache(redis, user_id, key, diagram_data, generation, committed=True)
+                return True, diagram_id, None
+            except REDIS_ERRORS as exc:
+                logger.warning("[DiagramCache] Redis write failed after database commit: %s", exc)
+        await invalidate_cache(redis, user_id, [self._get_diagram_key(user_id, diagram_id)])
         return True, diagram_id, None
-
-    async def _create_in_database(
-        self,
-        user_id: int,
-        diagram_id: str,
-        title: str,
-        diagram_type: str,
-        spec: Dict[str, Any],
-        language: str,
-        thumbnail: Optional[str],
-        created_at: datetime,
-        organization_id: Optional[int] = None,
-        *,
-        source_channel: Optional[str] = None,
-        conversation_id: Optional[str] = None,
-        dify_user_key: Optional[str] = None,
-    ) -> Tuple[bool, Optional[str]]:
-        """Create new diagram in database using INSERT ... RETURNING to confirm in one query."""
-        try:
-            async with user_rls_session(user_id, organization_id) as db:
-                try:
-                    owner = await db.execute(text("SELECT id FROM users WHERE id = :uid"), {"uid": user_id})
-                    if owner.scalar_one_or_none() is None:
-                        return False, STALE_ACCOUNT_SAVE_ERROR
-                    values: Dict[str, Any] = {
-                        "id": diagram_id,
-                        "user_id": user_id,
-                        "title": title,
-                        "diagram_type": diagram_type,
-                        "spec": spec,
-                        "language": language,
-                        "thumbnail": thumbnail,
-                        "created_at": created_at,
-                        "updated_at": created_at,
-                        "is_deleted": False,
-                    }
-                    if source_channel:
-                        values["source_channel"] = source_channel.strip()[:32]
-                    if conversation_id:
-                        values["conversation_id"] = conversation_id.strip()[:128]
-                    if dify_user_key:
-                        values["dify_user_key"] = dify_user_key.strip()[:256]
-                    stmt = pg_insert(Diagram).values(**values).returning(Diagram.id)
-                    result = await db.execute(stmt)
-                    await db.commit()
-                    if result.scalar_one_or_none() == diagram_id:
-                        return True, None
-                    return False, "Failed to save diagram to database"
-                except DATABASE_ERRORS as exc:
-                    await db.rollback()
-                    logger.error("[DiagramCache] Database create failed: %s", exc)
-                    return False, describe_diagram_db_error(exc)
-        except DATABASE_ERRORS as exc:
-            logger.error("[DiagramCache] Database connection failed: %s", exc)
-            return False, describe_diagram_db_error(exc)
-
-    async def _update_meta_only_in_database(
-        self,
-        diagram_id: str,
-        user_id: int,
-        title: str,
-        thumbnail: Optional[str],
-        updated_at: datetime,
-    ) -> bool:
-        """Update title/thumbnail only (spec column untouched)."""
-        try:
-            async with user_rls_session(user_id) as db:
-                try:
-                    stmt = (
-                        sa_update(Diagram)
-                        .where(Diagram.id == diagram_id, Diagram.user_id == user_id)
-                        .values(
-                            title=title,
-                            thumbnail=thumbnail,
-                            updated_at=updated_at,
-                        )
-                    )
-                    result = await db.execute(stmt)
-                    if result_rowcount(result) == 0:
-                        return False
-                    await db.commit()
-                    return True
-                except DATABASE_ERRORS as exc:
-                    await db.rollback()
-                    logger.error("[DiagramCache] meta-only DB update failed: %s", exc)
-                    return False
-        except DATABASE_ERRORS as exc:
-            logger.error("[DiagramCache] meta-only DB connection failed: %s", exc)
-            return False
 
     async def update_diagram_meta_only(
         self,
@@ -407,75 +223,14 @@ class RedisDiagramCache:
         Safe for title-only PUTs and live workshops: avoids rewriting ``spec``
         from a possibly stale cache-aside blob.
         """
-        existing = await self.get_diagram(user_id, diagram_id)
-        if not existing:
-            return False, "Diagram not found"
         if diagram_payload_needs_nul_strip(title, "", thumbnail):
             title, _, thumbnail = postgres_diagram_payload(title, {}, thumbnail)
         now = datetime.now(UTC)
-        ok = await self._update_meta_only_in_database(
-            diagram_id,
-            user_id,
-            title,
-            thumbnail,
-            now,
-        )
-        if not ok:
-            return False, "Failed to update diagram metadata"
-
-        if self._use_redis():
-            redis = get_async_redis()
-            if redis:
-                try:
-                    diagram_key = self._get_diagram_key(user_id, diagram_id)
-                    list_key = self._get_user_list_key(user_id)
-                    async with redis.pipeline(transaction=False) as pipe:
-                        pipe.delete(diagram_key)
-                        pipe.delete(list_key)
-                        await pipe.execute()
-                except REDIS_ERRORS as exc:
-                    logger.warning(
-                        "[DiagramCache] meta-only cache invalidate failed: %s",
-                        exc,
-                    )
+        updated, error = await update_diagram_meta_row(diagram_id, user_id, title, thumbnail, now)
+        if not updated:
+            return False, error
+        await self.invalidate_diagram(user_id, diagram_id)
         return True, None
-
-    async def _update_in_database(
-        self,
-        diagram_id: str,
-        user_id: int,
-        title: str,
-        spec: Dict[str, Any],
-        thumbnail: Optional[str],
-        updated_at: datetime,
-        organization_id: Optional[int] = None,
-    ) -> Tuple[bool, Optional[str]]:
-        """Update diagram in database."""
-        try:
-            async with user_rls_session(user_id, organization_id) as db:
-                try:
-                    stmt = (
-                        sa_update(Diagram)
-                        .where(Diagram.id == diagram_id, Diagram.user_id == user_id)
-                        .values(
-                            title=title,
-                            spec=spec,
-                            thumbnail=thumbnail,
-                            updated_at=updated_at,
-                        )
-                    )
-                    result = await db.execute(stmt)
-                    if result_rowcount(result) == 0:
-                        return False, "Diagram not found"
-                    await db.commit()
-                    return True, None
-                except DATABASE_ERRORS as exc:
-                    await db.rollback()
-                    logger.error("[DiagramCache] Database update failed: %s", exc)
-                    return False, describe_diagram_db_error(exc)
-        except DATABASE_ERRORS as exc:
-            logger.error("[DiagramCache] Database connection failed: %s", exc)
-            return False, describe_diagram_db_error(exc)
 
     async def get_diagram(self, user_id: int, diagram_id: str) -> Optional[Dict[str, Any]]:
         """
@@ -483,129 +238,56 @@ class RedisDiagramCache:
 
         Returns diagram data or None if not found.
         """
-        # Try Redis first (cache-aside pattern)
-        if self._use_redis():
-            redis = get_async_redis()
-            if redis:
-                diagram_key = self._get_diagram_key(user_id, diagram_id)
-                try:
-                    # Pipeline JSON.GET + EXPIRE in a single round-trip.
-                    async with redis.pipeline(transaction=False) as pipe:
-                        pipe.json().get(diagram_key, "$")
-                        pipe.expire(diagram_key, CACHE_TTL)
-                        results = await pipe.execute()
-
-                    json_result = results[0]
-                    if json_result:
-                        diagram = json_result[0] if isinstance(json_result, list) else json_result
-                        if diagram is not None:
-                            if not diagram.get("is_deleted", False):
-                                return diagram
-                            return None
-
-                except REDIS_ERRORS as exc:
-                    logger.warning("[DiagramCache] Redis get failed: %s", exc)
-                    # Stale key with wrong type — remove it so the cache-aside
-                    # write in _load_from_database can succeed with JSON type.
-                    try:
-                        await redis.delete(diagram_key)
-                    except REDIS_ERRORS:
-                        pass
-
-        # Fallback to database (cache-aside pattern)
-        return await self._load_from_database(user_id, diagram_id)
-
-    async def _read_cached_diagram(self, user_id: int, diagram_id: str) -> Optional[Dict[str, Any]]:
-        """Re-read cached diagram JSON without DB fallback (G6 loser path)."""
-        if not self._use_redis():
-            return None
-        redis = get_async_redis()
-        if redis is None:
-            return None
+        redis = self._redis_client()
         diagram_key = self._get_diagram_key(user_id, diagram_id)
-        try:
-            json_result = await redis.json().get(diagram_key, "$")
-        except REDIS_ERRORS:
-            return None
-        if not json_result:
-            return None
-        diagram = json_result[0] if isinstance(json_result, list) else json_result
-        if not isinstance(diagram, dict):
-            return None
-        if diagram.get("is_deleted", False):
-            return None
-        return diagram
 
-    async def _query_diagram_from_db(self, user_id: int, diagram_id: str) -> Optional[Dict[str, Any]]:
-        """Inner DB load — runs under the stampede lock when one was acquired."""
-        try:
-            async with user_rls_session(user_id) as db:
-                result = await db.execute(
-                    select(Diagram).where(
-                        Diagram.id == diagram_id,
-                        Diagram.user_id == user_id,
-                        Diagram.is_deleted.is_(False),
-                    )
-                )
-                diagram = result.scalar_one_or_none()
+        async def load() -> Optional[Dict[str, Any]]:
+            generation = await cache_generation(redis, user_id) if redis is not None else None
+            try:
+                data = await load_diagram_row(user_id, diagram_id)
+            except DATABASE_ERRORS as exc:
+                logger.error("[DiagramCache] Database load failed: %s", exc)
+                return None
+            if data is not None and generation is not None:
+                try:
+                    await fill_detail_cache(redis, user_id, diagram_key, data, generation)
+                except REDIS_ERRORS as exc:
+                    logger.debug("[DiagramCache] Redis cache-aside write failed: %s", exc)
+            return data
 
-                if not diagram:
+        if redis is None:
+            return await load()
+
+        async def read() -> Optional[Dict[str, Any]]:
+            try:
+                result = await redis.json().get(diagram_key, "$")
+                if not result:
                     return None
-
-                spec = coerce_diagram_spec(getattr(diagram, "spec", None))
-
-                created_at_val = getattr(diagram, "created_at", None)
-                updated_at_val = getattr(diagram, "updated_at", None)
-                diagram_data = {
-                    "id": getattr(diagram, "id", ""),
-                    "user_id": getattr(diagram, "user_id", 0),
-                    "title": getattr(diagram, "title", ""),
-                    "diagram_type": getattr(diagram, "diagram_type", ""),
-                    "spec": spec,
-                    "language": getattr(diagram, "language", "zh"),
-                    "thumbnail": getattr(diagram, "thumbnail", None),
-                    "created_at": (created_at_val.isoformat() if created_at_val is not None else None),
-                    "updated_at": (updated_at_val.isoformat() if updated_at_val is not None else None),
-                    "is_deleted": getattr(diagram, "is_deleted", False),
-                    "is_pinned": getattr(diagram, "is_pinned", False),
-                    "folder_id": getattr(diagram, "folder_id", None),
-                    "knowledge_package_id": getattr(diagram, "knowledge_package_id", None),
-                }
-
-            if self._use_redis():
-                redis = get_async_redis()
-                if redis:
-                    try:
-                        diagram_key = self._get_diagram_key(user_id, diagram_id)
-                        meta_key = self._get_user_meta_key(user_id)
-                        updated_ts = updated_at_val.timestamp() if updated_at_val is not None else time.time()
-
-                        async with redis.pipeline(transaction=False) as pipe:
-                            pipe.delete(diagram_key)
-                            pipe.json().set(diagram_key, "$", diagram_data)
-                            pipe.expire(diagram_key, CACHE_TTL)
-                            pipe.zadd(meta_key, {str(diagram_id): updated_ts})
-                            pipe.expire(meta_key, CACHE_TTL)
-                            await pipe.execute()
-                    except REDIS_ERRORS as exc:
-                        logger.debug("[DiagramCache] Redis cache-aside write failed: %s", exc)
-
-            return diagram_data
-        except REDIS_ERRORS as e:
-            logger.error("[DiagramCache] Database load failed: %s", e)
+                diagram = result[0] if isinstance(result, list) else result
+                if (
+                    isinstance(diagram, dict)
+                    and diagram.get("id") == diagram_id
+                    and diagram.get("user_id") == user_id
+                    and not diagram.get("is_deleted")
+                    and isinstance(diagram.get("spec"), dict)
+                    and {"title", "diagram_type"}.issubset(diagram)
+                ):
+                    return diagram
+            except REDIS_ERRORS as exc:
+                logger.warning("[DiagramCache] Redis get failed: %s", exc)
+                if not isinstance(exc, ResponseError) or "WRONGTYPE" not in str(exc):
+                    return None
+            # Invalid payload or an older key with the wrong Redis type.
+            try:
+                await redis.delete(diagram_key)
+            except REDIS_ERRORS as exc:
+                logger.debug("[DiagramCache] Dropping invalid detail failed: %s", exc)
             return None
 
-    async def _load_from_database(self, user_id: int, diagram_id: str) -> Optional[Dict[str, Any]]:
-        """Load diagram from database, protected against cache stampedes (G6)."""
-        cache_key = self._get_diagram_key(user_id, diagram_id)
-
-        async def _loader() -> Optional[Dict[str, Any]]:
-            return await self._query_diagram_from_db(user_id, diagram_id)
-
-        async def _reader() -> Optional[Dict[str, Any]]:
-            return await self._read_cached_diagram(user_id, diagram_id)
-
-        return await with_stampede_lock(cache_key, _loader, _reader)
+        cached = await read()
+        if cached is not None:
+            return cached
+        return await with_stampede_lock(diagram_key, load, read)
 
     async def list_diagrams(
         self,
@@ -627,116 +309,31 @@ class RedisDiagramCache:
         """
         diagram_cap = await self._resolve_diagram_cap(user_id, max_per_user)
         if source_channel:
-            items = await self._load_list_from_database(
-                user_id,
-                source_channel=source_channel,
-            )
-            items.sort(
-                key=lambda x: (x.get("is_pinned", False), x.get("updated_at", "") or ""),
-                reverse=True,
-            )
-            return self._paginate_diagram_list(items, page, page_size, diagram_cap)
+            items = await load_diagram_list(user_id, source_channel=source_channel)
+            return paginate_diagram_list(items or [], page, page_size, diagram_cap)
 
-        list_key = self._get_user_list_key(user_id)
-        items: Optional[List[Dict[str, Any]]] = None
-
-        # Try Redis cache first
-        if self._use_redis():
-            redis = get_async_redis()
-            if redis:
-                try:
-                    cached = await redis.get(list_key)
-                    if cached:
-                        data = json.loads(cached)
-                        cached_items = data.get("items", [])
-                        share_ready = not items_missing_share_role(cached_items)
-                        channel_ready = not list_items_missing_source_channel_field(cached_items)
-                        if share_ready and channel_ready:
-                            items = cached_items
-                except REDIS_ERRORS as e:
-                    logger.warning("[DiagramCache] Redis list cache read failed: %s", e)
-
+        redis = self._redis_client()
+        if redis is None:
+            return paginate_diagram_list(await load_diagram_list(user_id) or [], page, page_size, diagram_cap)
+        items = await read_cached_list(redis, user_id)
         if items is None:
-            items = await self._load_list_from_database(user_id)
-            items.sort(
-                key=lambda x: (x.get("is_pinned", False), x.get("updated_at", "") or ""),
-                reverse=True,
-            )
-            if self._use_redis():
-                redis = get_async_redis()
-                if redis:
-                    try:
-                        cache_data = {"items": items, "total": len(items)}
-                        await redis.set(list_key, orjson.dumps(cache_data), ex=CACHE_TTL)
-                    except REDIS_ERRORS as e:
-                        logger.warning("[DiagramCache] Redis list cache write failed: %s", e)
+            items = await self._load_library(redis, user_id)
+        return paginate_diagram_list(items or [], page, page_size, diagram_cap)
 
-        return self._paginate_diagram_list(items, page, page_size, diagram_cap)
+    async def _load_library(self, redis: Any, user_id: int) -> Optional[list[Dict[str, Any]]]:
+        """Share the cache miss between login preload and concurrent library requests."""
 
-    def _paginate_diagram_list(
-        self,
-        items: List[Dict[str, Any]],
-        page: int,
-        page_size: int,
-        diagram_cap: Optional[int],
-    ) -> Dict[str, Any]:
-        """Slice an already-filtered, already-sorted list."""
-        total = len(items)
-        offset = (page - 1) * page_size
-        paginated = items[offset : offset + page_size]
-        return {
-            "diagrams": paginated,
-            "total": total,
-            "page": page,
-            "page_size": page_size,
-            "has_more": offset + len(paginated) < total,
-            "max_diagrams": diagram_cap,
-        }
+        async def load() -> Optional[list[Dict[str, Any]]]:
+            generation = await cache_generation(redis, user_id)
+            items = await load_diagram_list(user_id)
+            if items is not None:
+                await fill_list_cache(redis, user_id, items, generation)
+            return items
 
-    async def _load_list_from_database(
-        self,
-        user_id: int,
-        source_channel: Optional[str] = None,
-    ) -> List[Dict[str, Any]]:
-        """Load diagram list metadata from database."""
-        try:
-            async with user_rls_session(user_id) as db:
-                conditions = [
-                    Diagram.user_id == user_id,
-                    Diagram.is_deleted.is_(False),
-                ]
-                if source_channel:
-                    conditions.append(Diagram.source_channel == source_channel)
-                result = await db.execute(
-                    select(Diagram).where(*conditions).order_by(desc(Diagram.is_pinned), desc(Diagram.updated_at))
-                )
-                diagrams = result.scalars().all()
+        async def read() -> Optional[list[Dict[str, Any]]]:
+            return await read_cached_list(redis, user_id)
 
-                items = []
-                for d in diagrams:
-                    updated_at_val = getattr(d, "updated_at", None)
-                    expires_at_val = getattr(d, "workshop_expires_at", None)
-                    items.append(
-                        {
-                            "id": getattr(d, "id", ""),
-                            "title": getattr(d, "title", ""),
-                            "diagram_type": getattr(d, "diagram_type", ""),
-                            "thumbnail": getattr(d, "thumbnail", None),
-                            "updated_at": (updated_at_val.isoformat() if updated_at_val is not None else None),
-                            "is_pinned": getattr(d, "is_pinned", False),
-                            "folder_id": getattr(d, "folder_id", None),
-                            "source_channel": getattr(d, "source_channel", None),
-                            "workshop_code": getattr(d, "workshop_code", None) or None,
-                            "workshop_expires_at": (expires_at_val.isoformat() if expires_at_val is not None else None),
-                            "share_role": "owner",
-                            "shared": False,
-                        }
-                    )
-                await annotate_library_shares(db, user_id, items, source_channel)
-                return items
-        except REDIS_ERRORS as e:
-            logger.error("[DiagramCache] Database list load failed: %s", e)
-            return []
+        return await with_stampede_lock(list_key(user_id), load, read)
 
     async def delete_diagram(self, user_id: int, diagram_id: str) -> Tuple[bool, Optional[str]]:
         """
@@ -750,66 +347,28 @@ class RedisDiagramCache:
         try:
             async with user_rls_session(user_id) as db:
                 try:
+                    owned = (Diagram.id == diagram_id, Diagram.user_id == user_id)
                     result = await db.execute(
-                        select(Diagram).where(Diagram.id == diagram_id, Diagram.user_id == user_id)
-                    )
-                    diagram = result.scalar_one_or_none()
-
-                    if not diagram:
-                        return False, "Diagram not found"
-
-                    if getattr(diagram, "is_deleted", False):
-                        return True, None
-
-                    await db.execute(
                         sa_update(Diagram)
-                        .where(Diagram.id == diagram_id, Diagram.user_id == user_id)
+                        .where(*owned, Diagram.is_deleted.is_(False))
                         .values(is_deleted=True, updated_at=now)
                     )
+                    if result_rowcount(result) == 0:
+                        # A retry after a failed invalidation must drop stale cache entries too.
+                        found = await db.execute(select(Diagram.id).where(*owned))
+                        if found.scalar_one_or_none() is None:
+                            return False, "Diagram not found"
                     await db.commit()
-                except REDIS_ERRORS as e:
+                except DATABASE_ERRORS as e:
                     await db.rollback()
                     logger.error("[DiagramCache] Database delete failed: %s", e)
                     return False, "Failed to delete diagram"
-        except REDIS_ERRORS as e:
+        except DATABASE_ERRORS as e:
             logger.error("[DiagramCache] Database connection failed: %s", e)
             return False, "Database error"
 
-        # Then update Redis cache
-        diagram_key = self._get_diagram_key(user_id, diagram_id)
-        if self._use_redis():
-            redis = get_async_redis()
-            if redis:
-                try:
-                    meta_key = self._get_user_meta_key(user_id)
-                    list_key = self._get_user_list_key(user_id)
-
-                    # Attempt targeted JSON field update — avoids reading the full blob.
-                    # If the key doesn't exist as JSON (cache miss) we skip the update;
-                    # the next read will load from DB with is_deleted=True and skip caching.
-                    await _redis_json_set_paths(
-                        redis,
-                        diagram_key,
-                        [("$.is_deleted", True), ("$.updated_at", now.isoformat())],
-                        CACHE_TTL,
-                    )
-
-                    async with redis.pipeline(transaction=False) as pipe:
-                        pipe.zrem(meta_key, str(diagram_id))
-                        pipe.delete(list_key)
-                        await pipe.execute()
-
-                    logger.debug(
-                        "[DiagramCache] Deleted diagram %s for user %s (write-through)",
-                        diagram_id,
-                        user_id,
-                    )
-                except REDIS_ERRORS as e:
-                    logger.warning(
-                        "[DiagramCache] Redis cache update failed (diagram deleted in database): %s",
-                        e,
-                    )
-
+        await self.invalidate_diagram(user_id, diagram_id)
+        logger.debug("[DiagramCache] Deleted diagram %s for user %s", diagram_id, user_id)
         return True, None
 
     async def duplicate_diagram(
@@ -825,12 +384,6 @@ class RedisDiagramCache:
         Returns:
             Tuple of (success, new_diagram_id, error_message)
         """
-        diagram_cap = await self._resolve_diagram_cap(user_id, max_per_user, organization_id)
-        if not is_unlimited_diagram_limit(diagram_cap):
-            current_count = await self.count_user_diagrams(user_id, organization_id)
-            if current_count >= diagram_cap:
-                return False, None, format_diagram_save_limit_error(diagram_cap)
-
         # Get original diagram
         original = await self.get_diagram(user_id, diagram_id)
         if not original:
@@ -841,7 +394,7 @@ class RedisDiagramCache:
         if len(new_title) > 200:
             new_title = new_title[:197] + "..."
 
-        success, new_id, error = await self.save_diagram(
+        return await self.save_diagram(
             user_id=user_id,
             diagram_id=None,  # Create new
             title=new_title,
@@ -849,11 +402,9 @@ class RedisDiagramCache:
             spec=original["spec"],
             language=original.get("language", "zh"),
             thumbnail=original.get("thumbnail"),
-            max_per_user=diagram_cap,
+            max_per_user=max_per_user,
             organization_id=organization_id,
         )
-
-        return success, new_id, error
 
     async def pin_diagram(self, user_id: int, diagram_id: str, pinned: bool) -> Tuple[bool, Optional[str]]:
         """
@@ -885,43 +436,15 @@ class RedisDiagramCache:
                     if result_rowcount(result) == 0:
                         return False, "Diagram not found"
                     await db.commit()
-                except REDIS_ERRORS as e:
+                except DATABASE_ERRORS as e:
                     await db.rollback()
                     logger.error("[DiagramCache] Database pin failed: %s", e)
                     return False, "Failed to update diagram"
-        except REDIS_ERRORS as e:
+        except DATABASE_ERRORS as e:
             logger.error("[DiagramCache] Pin connection failed: %s", e)
             return False, "Database error"
 
-        # Then update Redis cache using targeted JSON path updates — no full blob read needed.
-        diagram_key = self._get_diagram_key(user_id, diagram_id)
-        if self._use_redis():
-            redis = get_async_redis()
-            if redis:
-                try:
-                    list_key = self._get_user_list_key(user_id)
-
-                    await _redis_json_set_paths(
-                        redis,
-                        diagram_key,
-                        [("$.is_pinned", pinned), ("$.updated_at", now.isoformat())],
-                        CACHE_TTL,
-                    )
-                    await redis.delete(list_key)
-
-                    action = "Pinned" if pinned else "Unpinned"
-                    logger.debug(
-                        "[DiagramCache] %s diagram %s for user %s (write-through)",
-                        action,
-                        diagram_id,
-                        user_id,
-                    )
-                except REDIS_ERRORS as e:
-                    logger.warning(
-                        "[DiagramCache] Redis cache update failed (pin saved to database): %s",
-                        e,
-                    )
-
+        await self.invalidate_diagram(user_id, diagram_id)
         return True, None
 
     async def move_diagram_to_folder(
@@ -968,28 +491,7 @@ class RedisDiagramCache:
             logger.error("[DiagramCache] move to folder connection failed: %s", exc)
             return False, "Database error"
 
-        diagram_key = self._get_diagram_key(user_id, diagram_id)
-        if self._use_redis():
-            redis = get_async_redis()
-            if redis:
-                try:
-                    list_key = self._get_user_list_key(user_id)
-                    await _redis_json_set_paths(
-                        redis,
-                        diagram_key,
-                        [
-                            ("$.folder_id", folder_id),
-                            ("$.updated_at", now.isoformat()),
-                        ],
-                        CACHE_TTL,
-                    )
-                    await redis.delete(list_key)
-                except REDIS_ERRORS as exc:
-                    logger.warning(
-                        "[DiagramCache] Redis cache update failed (folder move saved to DB): %s",
-                        exc,
-                    )
-
+        await self.invalidate_diagram(user_id, diagram_id)
         return True, None
 
     async def delete_diagram_folder(
@@ -1001,139 +503,61 @@ class RedisDiagramCache:
         try:
             async with user_rls_session(user_id) as db:
                 try:
-                    result = await db.execute(
-                        select(DiagramFolder).where(
-                            DiagramFolder.id == folder_id,
-                            DiagramFolder.user_id == user_id,
-                        )
-                    )
-                    folder = result.scalar_one_or_none()
-                    if not folder:
+                    # Block new FK references until the set of keys to invalidate is final.
+                    owned = (DiagramFolder.id == folder_id, DiagramFolder.user_id == user_id)
+                    result = await db.execute(select(DiagramFolder.id).where(*owned).with_for_update())
+                    if result.scalar_one_or_none() is None:
                         return False, "Folder not found"
-                    await db.delete(folder)
+                    filed = await db.execute(
+                        select(Diagram.id).where(Diagram.folder_id == folder_id, Diagram.user_id == user_id)
+                    )
+                    filed_ids = [str(diagram_id) for diagram_id in filed.scalars().all()]
+                    await db.execute(delete(DiagramFolder).where(*owned))
                     await db.commit()
-                except REDIS_ERRORS as exc:
+                except DATABASE_ERRORS as exc:
                     await db.rollback()
                     logger.error("[DiagramCache] delete folder DB failed: %s", exc)
                     return False, "Failed to delete folder"
-        except REDIS_ERRORS as exc:
+        except DATABASE_ERRORS as exc:
             logger.error("[DiagramCache] delete folder connection failed: %s", exc)
             return False, "Database error"
 
-        if self._use_redis():
-            redis = get_async_redis()
-            if redis:
-                try:
-                    list_key = self._get_user_list_key(user_id)
-                    await redis.delete(list_key)
-                except REDIS_ERRORS as exc:
-                    logger.warning(
-                        "[DiagramCache] Redis list invalidate failed after folder delete: %s",
-                        exc,
-                    )
-
+        # ON DELETE SET NULL cleared folder_id on these rows; their cached blobs still carry it.
+        await self.invalidate_diagrams(user_id, filed_ids)
         return True, None
 
-    async def flush(self):
-        """No-op for write-through pattern (no background sync needed)."""
-        logger.debug("[DiagramCache] Flush called (write-through pattern, no-op)")
-
     async def preload_user_diagrams(self, user_id: int) -> bool:
+        """Warm the user's library list in Redis after login (fire-and-forget).
+
+        Returns True when the list is cached afterwards (or already was).
         """
-        Preload user's diagram list into Redis cache.
-
-        Called after login for instant library access.
-        Non-blocking - should be called as fire-and-forget.
-
-        Args:
-            user_id: User ID to preload diagrams for
-
-        Returns:
-            True if preload succeeded, False otherwise
-        """
-        list_key = self._get_user_list_key(user_id)
-
-        # Skip if already cached
-        if self._use_redis():
-            redis = get_async_redis()
-            if redis and await redis.exists(list_key):
-                logger.debug(
-                    "[DiagramCache] Preload skipped for user %s - already cached",
-                    user_id,
-                )
-                return True
-
-        # Load from database and cache
+        redis = self._redis_client()
+        if redis is None:
+            return False
         try:
-            items = await self._load_list_from_database(user_id)
-
-            # Cache in Redis
-            if self._use_redis():
-                redis = get_async_redis()
-                if redis:
-                    cache_data = {"items": items, "total": len(items)}
-                    await redis.set(list_key, orjson.dumps(cache_data), ex=CACHE_TTL)
-                    logger.debug(
-                        "[DiagramCache] Preloaded %s diagrams for user %s",
-                        len(items),
-                        user_id,
-                    )
-
-            return True
-        except REDIS_ERRORS as e:
-            logger.warning("[DiagramCache] Preload failed for user %s: %s", user_id, e)
+            if await redis.exists(list_key(user_id)):
+                return True
+            items = await self._load_library(redis, user_id)
+            return items is not None and bool(await redis.exists(list_key(user_id)))
+        except REDIS_ERRORS as exc:
+            logger.warning("[DiagramCache] Preload failed for user %s: %s", user_id, exc)
             return False
 
     async def invalidate_user_list(self, user_id: int) -> None:
-        """Delete the cached diagram list for a user (e.g. after workshop start/stop)."""
-        if not self._use_redis():
-            return
-        redis = get_async_redis()
-        if not redis:
-            return
-        try:
-            await redis.delete(self._get_user_list_key(user_id))
-        except REDIS_ERRORS as exc:
-            logger.warning("[DiagramCache] invalidate_user_list failed user=%s: %s", user_id, exc)
+        """Drop the cached diagram list for a user (e.g. after workshop start/stop)."""
+        await self.invalidate_diagrams(user_id, [])
 
     async def invalidate_diagram(self, user_id: int, diagram_id: str) -> None:
-        """Delete per-diagram Redis key and user list cache (e.g. after collab flush)."""
-        if not self._use_redis():
-            return
-        redis = get_async_redis()
-        if not redis:
-            return
-        try:
-            diagram_key = self._get_diagram_key(user_id, diagram_id)
-            list_key = self._get_user_list_key(user_id)
-            async with redis.pipeline(transaction=False) as pipe:
-                pipe.delete(diagram_key)
-                pipe.delete(list_key)
-                await pipe.execute()
-        except REDIS_ERRORS as exc:
-            logger.warning(
-                "[DiagramCache] invalidate_diagram failed user=%s diagram=%s: %s",
-                user_id,
-                diagram_id,
-                exc,
-            )
+        """Drop one cached diagram and the user's list (e.g. after collab flush)."""
+        await self.invalidate_diagrams(user_id, [diagram_id])
 
-    def get_stats(self) -> Dict[str, Any]:
-        """Get cache statistics."""
-        stats = {
-            "storage": "redis" if self._use_redis() else "database_only",
-            "total_synced": self._total_synced,
-            "total_errors": self._total_errors,
-            "config": {
-                "cache_ttl": CACHE_TTL,
-                "sync_interval": SYNC_INTERVAL,
-                "sync_batch_size": SYNC_BATCH_SIZE,
-                "diagram_caps": "tier_based",
-                "max_spec_size_kb": MAX_SPEC_SIZE_KB,
-            },
-        }
-
-        return stats
+    async def invalidate_diagrams(self, user_id: int, diagram_ids: Sequence[str]) -> None:
+        """Drop cached diagrams and the user's list in one round trip."""
+        redis = self._redis_client()
+        if redis is None:
+            return
+        keys = [self._get_diagram_key(user_id, diagram_id) for diagram_id in diagram_ids]
+        await invalidate_cache(redis, user_id, keys)
 
 
 class _DiagramCacheState:

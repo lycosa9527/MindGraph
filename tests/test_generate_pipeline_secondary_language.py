@@ -57,6 +57,7 @@ def test_workflow_kwargs_are_accepted_by_stream_and_json_paths() -> None:
         "endpoint_path": "/api/generate_graph/stream",
         "generation_instructions": None,
         "is_learning_sheet": None,
+        "secondary_language": "zh",
     }
     kwargs = _build_workflow_kwargs(req, prepared)
     pipeline_params = set(inspect.signature(run_generate_pipeline).parameters)

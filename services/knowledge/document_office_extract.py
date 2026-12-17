@@ -11,67 +11,57 @@ Proprietary License
 from __future__ import annotations
 
 import csv
+import zlib
+from collections.abc import Iterator
 from typing import Any, List, Optional
+from zipfile import BadZipFile
 
 from services.knowledge.markdown_tables import rows_to_markdown_table, sheet_to_markdown
 from services.utils.error_types import FILE_IO_ERRORS
 
 
-class _DocxOxmlApi:
-    """Optional python-docx OXMl helpers for ordered paragraph/table walks."""
-
-    qn: Any = None
-    table: Any = None
-    paragraph: Any = None
-    available: bool = False
-
-
-_DOCX_OXML = _DocxOxmlApi()
+_docx_errors: tuple[type[Exception], ...] = (
+    BadZipFile,
+    zlib.error,
+    KeyError,
+    IndexError,
+    AttributeError,
+    TypeError,
+    RuntimeError,
+)
 try:
-    from docx.oxml.ns import qn as _docx_qn_import
-    from docx.table import Table as _docx_table_import
-    from docx.text.paragraph import Paragraph as _docx_paragraph_import
-
-    _DOCX_OXML.qn = _docx_qn_import
-    _DOCX_OXML.table = _docx_table_import
-    _DOCX_OXML.paragraph = _docx_paragraph_import
-    _DOCX_OXML.available = True
+    from docx.exceptions import PythonDocxError
+    from docx.opc.exceptions import OpcError
+    from docx.oxml.exceptions import XmlchemyError
+    from lxml.etree import XMLSyntaxError
 except ImportError:
     pass
+else:
+    _docx_errors += (PythonDocxError, OpcError, XmlchemyError, XMLSyntaxError)
+
+
+def iter_docx_blocks(document_cls: Any, file_path: str, *, include_styles: bool = False) -> Iterator[tuple[str, str]]:
+    """Yield Markdown and optional paragraph style in Word body order."""
+    try:
+        doc = document_cls(file_path)
+        for block in doc.iter_inner_content():
+            style_name = ""
+            if hasattr(block, "rows"):
+                rows = [[cell.text for cell in row.cells] for row in block.rows]
+                text = rows_to_markdown_table(rows)
+            else:
+                text = block.text.strip()
+                if text and include_styles:
+                    style_name = getattr(block.style, "name", "") or ""
+            if text:
+                yield text, style_name
+    except _docx_errors as exc:
+        raise ValueError("Invalid DOCX document") from exc
 
 
 def extract_docx_markdown(document_cls: Any, file_path: str) -> str:
     """Extract paragraphs and tables from a DOCX as markdown."""
-    doc = document_cls(file_path)
-    parts: List[str] = []
-
-    body = getattr(getattr(doc, "element", None), "body", None)
-    if body is not None and _DOCX_OXML.available:
-        for child in body.iterchildren():
-            tag = child.tag
-            if tag == _DOCX_OXML.qn("w:p"):
-                paragraph = _DOCX_OXML.paragraph(child, doc)
-                text = paragraph.text.strip()
-                if text:
-                    parts.append(text)
-            elif tag == _DOCX_OXML.qn("w:tbl"):
-                table = _DOCX_OXML.table(child, doc)
-                rows = [[cell.text for cell in row.cells] for row in table.rows]
-                md_table = rows_to_markdown_table(rows)
-                if md_table:
-                    parts.append(md_table)
-        if parts:
-            return "\n\n".join(parts)
-
-    for paragraph in doc.paragraphs:
-        if paragraph.text.strip():
-            parts.append(paragraph.text.strip())
-    for table in doc.tables:
-        rows = [[cell.text for cell in row.cells] for row in table.rows]
-        md_table = rows_to_markdown_table(rows)
-        if md_table:
-            parts.append(md_table)
-    return "\n\n".join(parts)
+    return "\n\n".join(text for text, _ in iter_docx_blocks(document_cls, file_path))
 
 
 def extract_pptx_markdown(presentation_cls: Any, file_path: str) -> str:

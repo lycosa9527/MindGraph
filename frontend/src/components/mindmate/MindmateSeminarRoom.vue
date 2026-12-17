@@ -15,7 +15,7 @@ import MindmateFileChipTrack from '@/components/mindmate/MindmateFileChipTrack.v
 import MindmateSeminarBreadcrumb from '@/components/mindmate/MindmateSeminarBreadcrumb.vue'
 import MindmateSeminarBriefStrip from '@/components/mindmate/MindmateSeminarBriefStrip.vue'
 import MindmateSeminarComposerTools from '@/components/mindmate/MindmateSeminarComposerTools.vue'
-import MindmateSeminarFaceChatCard from '@/components/mindmate/MindmateSeminarFaceChatCard.vue'
+import MindmateSeminarFaceChatLive from '@/components/mindmate/MindmateSeminarFaceChatLive.vue'
 import MindmateSeminarFaceChatSession from '@/components/mindmate/MindmateSeminarFaceChatSession.vue'
 import MindmateSeminarFaces from '@/components/mindmate/MindmateSeminarFaces.vue'
 import MindmateSeminarMessageRow from '@/components/mindmate/MindmateSeminarMessageRow.vue'
@@ -50,6 +50,7 @@ import {
   mindmateSeminarLiveCovers,
   useLiveMindmateSeminar,
 } from '@/composables/mindmate/mindmateSeminarLiveSession'
+import { setSeminarFaceChatDocked } from '@/composables/mindmate/seminarFaceChatDock'
 import {
   loadSeminarGroupRoster,
   seminarGroupMembers as sharedGroupMembers,
@@ -86,7 +87,7 @@ import {
 import {
   seminarBubblePlainText,
   seminarCiteMessageBlock,
-  seminarFolderErrorKey,
+  seminarFileFailureMessage,
   seminarMessageFileToken,
   uploadSeminarBackgroundFile,
 } from '@/utils/mindmateSeminarFolder'
@@ -193,6 +194,9 @@ const {
   seedRoom,
   loadOlderMessages,
   retryConnection,
+  startTranscriptLoad,
+  releaseTranscriptLoad,
+  awaitingOpeningSnapshot,
   readCursors,
 } = useLiveMindmateSeminar(normalizedCode.value, {
   onSessionEnded: (reason) => {
@@ -248,7 +252,6 @@ watch(
   { immediate: true }
 )
 
-const faceChatOpen = ref(false)
 const faceChatLive = ref(false)
 const summaryOpen = ref(false)
 const summaryPreselect = ref<string[]>([])
@@ -267,7 +270,7 @@ const mentionCandidates = computed((): MindmateMentionCandidate[] => {
   const agent: MindmateMentionCandidate = {
     id: 'agent-mindmate',
     name: agentName,
-    avatar: '✨',
+    avatar: mindmateAvatarUrl.value,
     kind: 'agent',
   }
   const people = mentionRoster.members.value.map((member) => ({
@@ -280,6 +283,8 @@ const mentionCandidates = computed((): MindmateMentionCandidate[] => {
 })
 
 let joinGeneration = 0
+let joinAbort: AbortController | null = null
+let joinKept = false
 let roomEndNotified = false
 const stoppingRoom = ref(false)
 const leavingRoom = ref(false)
@@ -323,7 +328,8 @@ const inputPlaceholder = computed(() => {
   if (mindgraphTagged.value) {
     return t('mindmate.composer.mindgraphHint', '输入生成思维图示的指令，如：用双气泡图对比...')
   }
-  return t('mindmate.collabInputPlaceholderSeminar', '发送消息或@MindMate ')
+  const agentName = mindmateAgentName.value.trim() || 'MindMate'
+  return t('mindmate.collabInputPlaceholderSeminar', { agentName })
 })
 const citations = seminarComposerCitations
 
@@ -358,6 +364,10 @@ const headerSubtitle = computed(() => {
   return `${normalizedCode.value} · ${room.value?.visibility || ''}`
 })
 
+function isJoinAbort(error: unknown): boolean {
+  return (error instanceof DOMException || error instanceof Error) && error.name === 'AbortError'
+}
+
 async function joinRoomAndConnect(): Promise<void> {
   const code = normalizedCode.value
   if (!code) {
@@ -372,9 +382,19 @@ async function joinRoomAndConnect(): Promise<void> {
   }
   if (mindmateSeminarLiveCovers(code)) {
     rememberJoinedCollabRoom(code)
+    if (messages.value.length === 0 && awaitingOpeningSnapshot()) {
+      startTranscriptLoad()
+    }
+    joinKept = true
     return
   }
+  joinKept = false
   const generation = ++joinGeneration
+  joinAbort?.abort()
+  const abort = new AbortController()
+  joinAbort = abort
+  startTranscriptLoad()
+  let keepTranscriptLoad = false
   if (viewActive) {
     joining.value = true
   }
@@ -383,6 +403,7 @@ async function joinRoomAndConnect(): Promise<void> {
       `/api/mindmate/seminar/join?code=${encodeURIComponent(code)}`,
       {
         method: 'POST',
+        signal: abort.signal,
       }
     )
     if (generation !== joinGeneration) {
@@ -464,13 +485,21 @@ async function joinRoomAndConnect(): Promise<void> {
     })
     connect()
     rememberJoinedCollabRoom(code)
-  } catch {
+    joinKept = true
+    keepTranscriptLoad = true
+  } catch (error) {
+    if (generation !== joinGeneration || isJoinAbort(error)) {
+      return
+    }
     dropLiveCollabRoom(code)
     if (viewActive) {
       notify.errorKey('mindgraphLanding.networkErrorJoin')
       emit('ended', 'left')
     }
   } finally {
+    if (!keepTranscriptLoad && generation === joinGeneration) {
+      releaseTranscriptLoad()
+    }
     if (viewActive) {
       joining.value = false
     }
@@ -488,6 +517,11 @@ function locateHighlightMessage(messageId: number): void {
 
 onUnmounted(() => {
   viewActive = false
+  joinGeneration += 1
+  joinAbort?.abort()
+  if (!joinKept) {
+    releaseTranscriptLoad()
+  }
   seminarSpectator.value = false
   setSeminarLiveMessages([])
   setSeminarMessageLocator(null)
@@ -554,6 +588,9 @@ async function leaveRoom() {
       return
     }
     dropLiveCollabRoom(code)
+    if (roomEndNotified) {
+      return
+    }
     teardownMindmateSeminarClient(code, { removeFromHistory: true })
     emit('ended', 'left')
     notify.successKey('mindmate.collabLeft')
@@ -713,11 +750,10 @@ function onSeminarVoice(): void {
   if (isSpectator.value) {
     return
   }
-  faceChatOpen.value = true
-}
-
-function startFaceChat(): void {
-  faceChatOpen.value = false
+  if (faceChatLive.value) {
+    setSeminarFaceChatDocked(false)
+    return
+  }
   faceChatLive.value = true
 }
 
@@ -843,7 +879,7 @@ async function uploadRoomFiles(files: File[]): Promise<void> {
     bumpSeminarFolderReload()
     notify.successKey('mindmate.folder.uploaded')
   } catch (error) {
-    notify.errorKey(seminarFolderErrorKey(error))
+    notify.error(seminarFileFailureMessage(error, 'upload'))
   } finally {
     uploadingFiles.value = false
   }
@@ -938,7 +974,7 @@ async function handleSend() {
       }
     } catch (error) {
       seminarComposerCitations.value = [...cited, ...seminarComposerCitations.value]
-      notify.errorKey(seminarFolderErrorKey(error))
+      notify.error(seminarFileFailureMessage(error, 'upload'))
       return
     } finally {
       attachingFiles.value = false
@@ -970,6 +1006,14 @@ function handleRegenerate(prompt: string | undefined): void {
     return
   }
   sendSeminarMessage(text, { toMindmate: true })
+}
+
+function handleReplaceQuestion(prompt: string): void {
+  const text = prompt.trim()
+  if (!text || !canSend.value || joining.value || isSpectator.value) {
+    return
+  }
+  sendSeminarMessage(ensureMindmateMention(text, mindmateAgentName.value), { toMindmate: true })
 }
 
 function handleFeedback(key: string, clicked: 'like' | 'dislike'): void {
@@ -1370,6 +1414,7 @@ watch(seminarHighlightNotices, () => {
                 :show-time="row.showTime"
                 @save-brief="saveBriefCard"
                 @regenerate="handleRegenerate(row.userPrompt)"
+                @replace-question="handleReplaceQuestion"
                 @share="shareTranscript"
                 @feedback="handleFeedback(row.key, $event)"
                 @reply="quoteReply"
@@ -1380,6 +1425,8 @@ watch(seminarHighlightNotices, () => {
           </div>
         </div>
       </div>
+
+      <MindmateSeminarFaceChatLive :suppress="faceChatLive" />
 
       <div
         class="mindmate-seminar-room__input shrink-0 bg-white mt-auto min-w-0 w-full"
@@ -1548,12 +1595,6 @@ watch(seminarHighlightNotices, () => {
       :session-id="room?.sessionId || ''"
       @close="summaryOpen = false"
       @send="postSummary"
-    />
-
-    <MindmateSeminarFaceChatCard
-      :open="faceChatOpen"
-      @close="faceChatOpen = false"
-      @start="startFaceChat"
     />
 
     <MindmateSeminarFaceChatSession

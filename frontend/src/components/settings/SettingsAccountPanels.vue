@@ -2,24 +2,29 @@
 /**
  * Account, security, and plugin tabs. Nested dialogs stay mounted while Settings is open.
  */
-import { computed, toRef } from 'vue'
+import { computed, ref, toRef, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
-import { Loader2 } from '@lucide/vue'
+import { Brain, FileText, KeyRound, Loader2 } from '@lucide/vue'
 
+import chromeLogo from '@/assets/plugin-logos/chrome.svg'
+import wechatLogo from '@/assets/plugin-logos/wechat.svg'
+import workbuddyLogo from '@/assets/plugin-logos/workbuddy.svg'
 import ApiTokenModal from '@/components/auth/ApiTokenModal.vue'
 import AvatarSelectModal from '@/components/auth/AvatarSelectModal.vue'
 import ChangePasswordForm from '@/components/auth/ChangePasswordForm.vue'
 import ChangePhoneModal from '@/components/auth/ChangePhoneModal.vue'
 import DingTalkPairModal from '@/components/auth/DingTalkPairModal.vue'
-import GlassesBindModal from '@/components/settings/GlassesBindModal.vue'
 import LoginDevicesModal from '@/components/auth/LoginDevicesModal.vue'
 import OAuthQrLoginModal from '@/components/auth/OAuthQrLoginModal.vue'
 import SetPasswordWithSmsModal from '@/components/auth/SetPasswordWithSmsModal.vue'
 import I18nText from '@/components/common/I18nText.vue'
+import SwissGlassDialog from '@/components/common/SwissGlassDialog.vue'
+import GlassesBindModal from '@/components/settings/GlassesBindModal.vue'
 
 import SettingsAccountBindings from './SettingsAccountBindings.vue'
 import SettingsClientShellSection from './SettingsClientShellSection.vue'
+import SettingsModelsPanel from './SettingsModelsPanel.vue'
 import { type AccountSettingsSection, useAccountSettings } from './useAccountSettings'
 
 const props = defineProps<{
@@ -34,6 +39,24 @@ const emit = defineEmits<{
 
 const router = useRouter()
 const form = useAccountSettings(toRef(props, 'open'), () => emit('success'))
+const showModels = ref(false)
+
+const personalModel = computed(() => {
+  const user = form.authStore.user
+  if (!user?.personalLlmEnabled) {
+    return ''
+  }
+  return (user.personalLlmModel || '').trim()
+})
+
+watch(
+  () => props.open,
+  (open) => {
+    if (!open) {
+      showModels.value = false
+    }
+  }
+)
 
 const showChangePasswordForm = computed(() => !form.isBayiSsoSubject && !form.needsSetLoginPassword)
 
@@ -196,52 +219,115 @@ function openBrowserPluginPage(): void {
 
     <div
       v-show="section === 'plugins'"
-      class="space-y-4 user-settings-tab-pad"
+      class="space-y-3 user-settings-tab-pad"
     >
       <div class="language-settings-swiss__kicker">
         <I18nText k="auth.accountPlugin" />
       </div>
-      <div class="flex flex-col gap-2">
+      <div class="plugin-card-grid">
         <a
           v-if="form.canUseApiToken"
-          class="mind-map-side-rail-btn mind-map-side-rail-btn--secondary w-full"
+          class="plugin-card"
           :href="form.openclawSkillZipUrl"
           :title="form.t('auth.downloadOpenclawSkillHint')"
           download
         >
-          <I18nText k="auth.downloadOpenclawSkill" />
+          <span class="plugin-card__icon plugin-card__icon--logo">
+            <img
+              :src="workbuddyLogo"
+              alt=""
+            />
+          </span>
+          <I18nText
+            k="auth.downloadOpenclawSkill"
+            dense
+            align="center"
+          />
         </a>
         <button
           v-if="form.canUseChromeExtension"
           type="button"
-          class="mind-map-side-rail-btn mind-map-side-rail-btn--secondary w-full"
+          class="plugin-card"
           @click="openBrowserPluginPage"
         >
-          <I18nText k="auth.downloadChromeExtension" />
+          <span class="plugin-card__icon plugin-card__icon--logo">
+            <img
+              :src="chromeLogo"
+              alt=""
+            />
+          </span>
+          <I18nText
+            k="auth.downloadChromeExtension"
+            dense
+            align="center"
+          />
         </button>
         <a
           v-if="form.featureWordAddin && form.canUseChromeExtension"
-          class="mind-map-side-rail-btn mind-map-side-rail-btn--secondary w-full"
+          class="plugin-card"
           :href="form.wordAddinZipUrl"
           download
         >
-          <I18nText k="auth.downloadWordAddin" />
+          <span class="plugin-card__icon plugin-card__icon--word">
+            <FileText />
+          </span>
+          <I18nText
+            k="auth.downloadWordAddin"
+            dense
+            align="center"
+          />
         </a>
         <a
-          class="mind-map-side-rail-btn mind-map-side-rail-btn--secondary w-full"
+          class="plugin-card"
           :href="form.fileReaderZipUrl"
           :title="form.t('auth.downloadFileReaderHint')"
           download
         >
-          <I18nText k="auth.downloadFileReader" />
+          <span class="plugin-card__icon plugin-card__icon--logo">
+            <img
+              :src="wechatLogo"
+              alt=""
+            />
+          </span>
+          <I18nText
+            k="auth.downloadFileReader"
+            dense
+            align="center"
+          />
         </a>
         <button
           v-if="form.canUseApiToken"
           type="button"
-          class="mind-map-side-rail-btn mind-map-side-rail-btn--secondary w-full"
+          class="plugin-card"
           @click="form.showApiTokenModal = true"
         >
-          <I18nText k="auth.apiTokenButton" />
+          <span class="plugin-card__icon plugin-card__icon--token">
+            <KeyRound />
+          </span>
+          <I18nText
+            k="auth.apiTokenButton"
+            dense
+            align="center"
+          />
+        </button>
+        <button
+          type="button"
+          class="plugin-card"
+          @click="showModels = true"
+        >
+          <span class="plugin-card__icon plugin-card__icon--model">
+            <Brain />
+          </span>
+          <I18nText
+            k="settings.models.open"
+            dense
+            align="center"
+          />
+          <span
+            v-if="personalModel"
+            class="plugin-card__meta"
+            >{{ personalModel }}</span
+          >
         </button>
       </div>
     </div>
@@ -277,6 +363,19 @@ function openBrowserPluginPage(): void {
       :linked-staff-id="form.dingtalkStaffMasked"
       @completed="form.handleDingtalkBindCompleted"
     />
+    <SwissGlassDialog
+      v-model="showModels"
+      :ribbon="form.t('settings.tabs.plugins')"
+      ribbon-key="settings.tabs.plugins"
+      :title="form.t('settings.models.open')"
+      title-key="settings.models.open"
+      :line1="form.t('settings.models.hint')"
+      line1-key="settings.models.hint"
+      width="min(36rem, 96vw)"
+      dialog-class="language-settings-swiss"
+    >
+      <SettingsModelsPanel />
+    </SwissGlassDialog>
     <GlassesBindModal
       v-model="form.showGlassesBindModal"
       @completed="form.handleGlassesBindCompleted"
@@ -324,6 +423,135 @@ function openBrowserPluginPage(): void {
   .account-name-field--prompt {
     animation: none;
     background: #2563eb;
+  }
+}
+
+.plugin-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.625rem;
+}
+
+.plugin-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 7.15rem;
+  margin: 0;
+  padding: 0.85rem 0.6rem 0.7rem;
+  border: 1px solid rgb(255 255 255 / 0.9);
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.72);
+  box-shadow:
+    inset 0 0 0 1px rgb(226 232 240 / 0.9),
+    0 1px 2px rgb(15 23 42 / 0.04);
+  color: var(--ai-ink, #1f2937);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.plugin-card:hover {
+  border-color: #fff;
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 1px rgb(226 232 240 / 0.95),
+    0 8px 18px rgb(15 23 42 / 0.06);
+}
+
+.plugin-card:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.plugin-card :deep(.i18n-label) {
+  width: 100%;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.plugin-card__icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  color: #fff;
+}
+
+.plugin-card__icon :deep(svg) {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.plugin-card__icon--logo {
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+}
+
+.plugin-card__icon--logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.plugin-card__icon--word {
+  background: #4f46e5;
+}
+
+.plugin-card__icon--token {
+  background: #57534e;
+}
+
+.plugin-card__icon--model {
+  background: var(--ai-ribbon-fill, linear-gradient(90deg, #3b82f6 0%, #7c5cbf 100%));
+}
+
+.plugin-card__meta {
+  max-width: 100%;
+  margin-top: -0.2rem;
+  overflow: hidden;
+  color: var(--lang-settings-muted, #78716c);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:global(.dark) .plugin-card {
+  border-color: rgb(255 255 255 / 0.16);
+  background: rgb(15 23 42 / 0.35);
+  color: #f8fafc;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+:global(.dark) .plugin-card:hover {
+  border-color: rgb(255 255 255 / 0.28);
+  background: rgb(255 255 255 / 0.1);
+}
+
+:global(.dark) .plugin-card__meta {
+  color: #94a3b8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plugin-card {
+    transition: none;
   }
 }
 </style>

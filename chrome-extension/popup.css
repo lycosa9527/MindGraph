@@ -169,6 +169,10 @@ body {
   max-width: 26em;
 }
 
+.capture-seminar {
+  margin: 12px 0 0;
+}
+
 .actions {
   display: flex;
   flex-direction: row;
@@ -176,6 +180,25 @@ body {
   justify-content: center;
   align-items: center;
   gap: 12px;
+}
+
+.generate-video {
+  flex: 1 0 100%;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.generate-video[hidden] {
+  display: none;
+}
+
+.generate-video-title {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .btn {
@@ -341,6 +364,12 @@ body {
   font-size: 12px;
   color: var(--ink);
   cursor: pointer;
+}
+
+.field-select:disabled {
+  cursor: default;
+  color: var(--ink);
+  background: var(--line);
 }
 
 .field-hint {

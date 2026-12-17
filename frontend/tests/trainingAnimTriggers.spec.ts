@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { elementMotionMap, nodeAnimKey } from '@/config/trainingElementAnims'
+import { elementMotionMap, interactionAutoplays, nodeAnimKey } from '@/config/trainingElementAnims'
 import type { TrainingCourseStep, TrainingOverlayAnim } from '@/types/training'
 
 function slide(anims: Array<Partial<TrainingOverlayAnim>>): TrainingCourseStep {
@@ -39,7 +39,41 @@ describe('animation triggers', () => {
     expect(flat.o1?.click).toBeUndefined()
   })
 
-  it('never holds a diagram node for a click', () => {
+  it('leaves an automatic animation on the slide even when the slide waits for a click to leave', () => {
+    const step = slide([{}, { start: 'with' }, {}])
+    step.anim_advance = 'click'
+    step.node_anims = [{ node: 'n1', effect: 'fade', duration: 400, order: 3 }]
+    const map = elementMotionMap(step, { clicks: true })
+    expect(map.o0?.click).toBeUndefined()
+    expect(map.o1).toMatchObject({ delay: 0 })
+    expect(map.o1?.click).toBeUndefined()
+    expect(map.o2?.click).toBeUndefined()
+    expect(map[nodeAnimKey('n1')]?.click).toBeUndefined()
+  })
+
+  it('plays a drag exercise and a student diagram without a click between animations', () => {
+    const step = slide([{ start: 'click' }, {}])
+    step.interact = {
+      mode: 'drag',
+      read_order: [],
+      blanks: [{ node_id: 'n1', answer: '茶' }],
+      sequence_saved: true,
+      node_extras: [],
+    }
+    expect(interactionAutoplays(step)).toBe(true)
+    const played = elementMotionMap(step, { clicks: !interactionAutoplays(step) })
+    expect(played.o0?.click).toBeUndefined()
+    expect(played.o1?.delay).toBe(500)
+    step.anim_advance = 'click'
+    expect(interactionAutoplays(step)).toBe(false)
+    step.anim_advance = 'auto'
+    step.interact = undefined
+    step.interact_diagram = 'tree_map'
+    expect(interactionAutoplays(step)).toBe(true)
+    expect(interactionAutoplays(slide([{ start: 'click' }]))).toBe(false)
+  })
+
+  it('holds a diagram node that starts on click', () => {
     const step: TrainingCourseStep = {
       position: 0,
       type: 'canvas',
@@ -47,6 +81,6 @@ describe('animation triggers', () => {
       node_anims: [{ node: 'n1', effect: 'fade', duration: 500, order: 0, start: 'click' }],
     }
     const map = elementMotionMap(step, { clicks: true })
-    expect(map[nodeAnimKey('n1')]?.click).toBeUndefined()
+    expect(map[nodeAnimKey('n1')]).toMatchObject({ click: 1, delay: 0 })
   })
 })

@@ -114,6 +114,25 @@ function nodeHeightForLayout(node: DiagramNode, nodeHeights?: Record<string, num
   return nodeLayoutHeight(node)
 }
 
+/** Collapsed roots still paint, but their descendants neither occupy space nor move. */
+export function buildVisibleMindMapChildrenMap(
+  connections: Connection[],
+  collapsedNodeIds?: ReadonlySet<string>
+): Map<string, string[]> {
+  const children = buildMindMapTreeChildrenMap(connections)
+  if (!collapsedNodeIds?.size) return children
+  const stack = [...collapsedNodeIds]
+  while (stack.length) {
+    const id = stack.pop()
+    if (id == null) continue
+    const kids = children.get(id)
+    if (!kids) continue
+    children.delete(id)
+    stack.push(...kids)
+  }
+  return children
+}
+
 /**
  * Rigid-translate one side so its L1 connection-anchor midpoint lines up with
  * the topic anchor. Relative gaps from Enter stay intact (whole pack slides).
@@ -125,18 +144,17 @@ export function centerMindMapSidePackOnTopic(
   connections: Connection[],
   side: 'l' | 'r',
   nodeHeights?: Record<string, number>,
-  diagramStyleId?: string | null
+  diagramStyleId?: string | null,
+  collapsedNodeIds?: ReadonlySet<string>
 ): DiagramNode[] {
   const topic = nodes.find((node) => node.id === 'topic')
   if (!topic?.position) return nodes
 
   const wanted = side === 'l' ? 'left' : 'right'
-  const l1Ids = connections
-    .filter(
-      (conn) =>
-        conn.source === 'topic' && mindMapNodeSide(conn.target, { nodes, connections }) === wanted
-    )
-    .map((conn) => conn.target)
+  const children = buildVisibleMindMapChildrenMap(connections, collapsedNodeIds)
+  const l1Ids = (children.get('topic') ?? []).filter(
+    (id) => mindMapNodeSide(id, { nodes, connections }) === wanted
+  )
   if (l1Ids.length === 0) return nodes
 
   const nodeById = new Map(nodes.map((node) => [node.id, node]))
@@ -158,12 +176,11 @@ export function centerMindMapSidePackOnTopic(
   const delta = topicAnchor - sideMid
   if (Math.abs(delta) < 0.5) return nodes
 
-  return nodes.map((node) => {
-    if (!node.position || mindMapNodeSide(node.id, { node, nodes, connections }) !== wanted) {
-      return node
-    }
-    return withShiftedY(node, delta)
-  })
+  const pack = new Set(l1Ids)
+  for (const id of l1Ids) {
+    for (const child of collectDescendantIds(id, children)) pack.add(child)
+  }
+  return nodes.map((node) => (pack.has(node.id) ? withShiftedY(node, delta) : node))
 }
 
 /** Center left and right packs independently on the topic (classic mind-map balance). */
@@ -171,10 +188,25 @@ export function centerMindMapSidePacksOnTopic(
   nodes: DiagramNode[],
   connections: Connection[],
   nodeHeights?: Record<string, number>,
-  diagramStyleId?: string | null
+  diagramStyleId?: string | null,
+  collapsedNodeIds?: ReadonlySet<string>
 ): DiagramNode[] {
-  const left = centerMindMapSidePackOnTopic(nodes, connections, 'l', nodeHeights, diagramStyleId)
-  return centerMindMapSidePackOnTopic(left, connections, 'r', nodeHeights, diagramStyleId)
+  const left = centerMindMapSidePackOnTopic(
+    nodes,
+    connections,
+    'l',
+    nodeHeights,
+    diagramStyleId,
+    collapsedNodeIds
+  )
+  return centerMindMapSidePackOnTopic(
+    left,
+    connections,
+    'r',
+    nodeHeights,
+    diagramStyleId,
+    collapsedNodeIds
+  )
 }
 
 /**
@@ -190,7 +222,7 @@ export function centerMindMapChildrenGroupsOnParents(
   collapsedNodeIds: ReadonlySet<string> = new Set<string>(),
   diagramStyleId?: string | null
 ): DiagramNode[] {
-  const childrenMap = buildChildrenMap(connections)
+  const childrenMap = buildVisibleMindMapChildrenMap(connections, collapsedNodeIds)
   const parentIds = [...childrenMap.keys()].filter((id) => id !== 'topic')
   if (parentIds.length === 0) return nodes
 
@@ -202,7 +234,6 @@ export function centerMindMapChildrenGroupsOnParents(
 
   let result = nodes
   for (const parentId of parentIds) {
-    if (collapsedNodeIds.has(parentId)) continue
     result = centerOneParentChildrenGroup(
       result,
       parentId,
@@ -243,7 +274,13 @@ export function settleMindMapPreserveYLayout(
       diagramStyleId
     )
   }
-  return centerMindMapSidePacksOnTopic(result, connections, nodeHeights, diagramStyleId)
+  return centerMindMapSidePacksOnTopic(
+    result,
+    connections,
+    nodeHeights,
+    diagramStyleId,
+    collapsedNodeIds
+  )
 }
 
 /**
@@ -260,19 +297,19 @@ export function resolveMindMapSiblingSubtreeOverlaps(
   collapsedNodeIds: ReadonlySet<string> = new Set<string>(),
   diagramStyleId?: string | null
 ): DiagramNode[] {
-  const childrenMap = buildChildrenMap(connections)
+  const childrenMap = buildVisibleMindMapChildrenMap(connections, collapsedNodeIds)
   let result = nodes
 
   // Deeper packs first, then L1 sides (fans may grow after inner pushes + re-center).
   const parents = [...childrenMap.keys()]
-    .filter((id) => id !== 'topic' && !collapsedNodeIds.has(id))
+    .filter((id) => id !== 'topic')
     .sort(
       (a, b) =>
         mindMapNodeDepth(b, { nodes, connections }) - mindMapNodeDepth(a, { nodes, connections })
     )
 
   for (const parentId of parents) {
-    const kids = (childrenMap.get(parentId) ?? []).filter((id) => !collapsedNodeIds.has(id))
+    const kids = childrenMap.get(parentId) ?? []
     if (kids.length < 2) continue
     result = resolveSiblingListOverlaps(
       result,
@@ -308,18 +345,6 @@ export function resolveMindMapSiblingSubtreeOverlaps(
     'branch'
   )
   return result
-}
-
-/**
- * @deprecated Prefer {@link centerMindMapSidePacksOnTopic} — moving only the topic
- * leaves uneven side packs visually off-center.
- */
-export function recenterMindMapTopicToL1Midpoint(
-  nodes: DiagramNode[],
-  connections: Connection[],
-  nodeHeights?: Record<string, number>
-): DiagramNode[] {
-  return centerMindMapSidePacksOnTopic(nodes, connections, nodeHeights)
 }
 
 function nodeLayoutHeight(node: DiagramNode): number {
@@ -360,10 +385,7 @@ function nodeConnectionAnchorY(
 ): number | null {
   if (!node.position) return null
   const height = nodeHeightForLayout(node, nodeHeights)
-  const shape = resolveMindMapNodeShape(
-    { id: node.id, type: node.type ?? 'branch', style: node.style },
-    diagramStyleId
-  )
+  const shape = resolveMindMapNodeShape(node, diagramStyleId)
   return mindMapConnectionAnchorY(node.position.y, height, shape)
 }
 
@@ -406,10 +428,6 @@ function centerOneParentChildrenGroup(
   })
 }
 
-function buildChildrenMap(connections: Connection[]): Map<string, string[]> {
-  return buildMindMapTreeChildrenMap(connections)
-}
-
 function collectDescendantIds(rootId: string, childrenMap: Map<string, string[]>): string[] {
   const out: string[] = []
   const stack = [...(childrenMap.get(rootId) ?? [])]
@@ -447,10 +465,7 @@ function nodeShapeForLayout(
   diagramStyleId?: string | null
 ): NodeShape {
   if (!node) return 'rounded'
-  return resolveMindMapNodeShape(
-    { id: node.id, type: node.type ?? 'branch', style: node.style },
-    diagramStyleId
-  )
+  return resolveMindMapNodeShape(node, diagramStyleId)
 }
 
 /** Shape of the node that owns the bottom AABB edge of a subtree. */
@@ -591,6 +606,7 @@ export function applyMindMapIncrementalTopLevelSiblingLayout(
     crossBranchGap?: number
     nodeHeights?: Record<string, number>
     diagramStyleId?: string | null
+    collapsedNodeIds?: ReadonlySet<string>
   }
 ): DiagramNode[] {
   const beforeByUid = new Map<string, { x: number; y: number }>()
@@ -622,7 +638,7 @@ export function applyMindMapIncrementalTopLevelSiblingLayout(
 
   if (!mindMapNodeSide(anchorId, { nodes, connections })) return nodes
 
-  const childrenMap = buildChildrenMap(connections)
+  const childrenMap = buildVisibleMindMapChildrenMap(connections, options.collapsedNodeIds)
   const nodeById = new Map(nodes.map((node) => [node.id, node]))
   const anchorBounds = subtreeVerticalBounds(anchorId, nodeById, childrenMap, options.nodeHeights)
   const newNode = nodeById.get(newId)
@@ -690,7 +706,13 @@ export function applyMindMapIncrementalTopLevelSiblingLayout(
   })
 
   // Keep Enter gaps; slide each side pack so it centers on the topic.
-  return centerMindMapSidePacksOnTopic(nodes, connections, options.nodeHeights)
+  return centerMindMapSidePacksOnTopic(
+    nodes,
+    connections,
+    options.nodeHeights,
+    options.diagramStyleId,
+    options.collapsedNodeIds
+  )
 }
 
 /**
@@ -713,7 +735,7 @@ export function applyMindMapL1HeightDeltaShift(
 
   if (!mindMapNodeSide(changedL1Id, { node: changed, nodes, connections })) return nodes
 
-  const childrenMap = buildChildrenMap(connections)
+  const childrenMap = buildMindMapTreeChildrenMap(connections)
   const anchorY = changed.position.y
   const idsToShift = new Set<string>()
 
@@ -824,7 +846,7 @@ export function applyMindMapIncrementalDeleteLayout(
   }
   const heightsForLayout = { ...options.nodeHeights, ...afterHeights }
 
-  const beforeChildren = buildChildrenMap(beforeConnections)
+  const beforeChildren = buildMindMapTreeChildrenMap(beforeConnections)
   const beforeById = new Map(beforeNodes.map((node) => [node.id, node]))
   const deletedRoots = collectDeletedSubtreeRoots(options.deletedNodeIds, beforeChildren)
 
@@ -846,7 +868,7 @@ export function applyMindMapIncrementalDeleteLayout(
       beforeConnections.find((connection) => connection.target === deletedId)?.source ?? 'topic'
     const siblings = beforeChildren.get(parentId) ?? []
     const deletedY = deletedNode.position.y
-    const afterChildren = buildChildrenMap(afterConnections)
+    const afterChildren = buildMindMapTreeChildrenMap(afterConnections)
     const shiftIds = new Set<string>()
 
     for (const sibId of siblings) {

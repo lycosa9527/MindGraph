@@ -1,4 +1,5 @@
 import { pdfjsFactoryUrls } from '@/utils/pdfjsFactoryUrls'
+import { installPromiseTryPolyfill } from '@/utils/promiseTryPolyfill'
 
 type PdfJsApi = Pick<typeof import('pdfjs-dist'), 'getDocument' | 'GlobalWorkerOptions'>
 type PdfDocument = Awaited<ReturnType<PdfJsApi['getDocument']>['promise']>
@@ -8,6 +9,7 @@ let workerConfigured = false
 
 function loadPdfJs(): Promise<PdfJsApi> {
   if (!pdfJsApi) {
+    installPromiseTryPolyfill()
     pdfJsApi = import('pdfjs-dist')
   }
   return pdfJsApi
@@ -16,7 +18,7 @@ function loadPdfJs(): Promise<PdfJsApi> {
 function ensurePdfWorker(GlobalWorkerOptions: PdfJsApi['GlobalWorkerOptions']): void {
   if (workerConfigured) return
   const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
-  GlobalWorkerOptions.workerSrc = `${base}pdf.worker.min.mjs`
+  GlobalWorkerOptions.workerSrc = `${base}pdf.worker.entry.mjs`
   workerConfigured = true
 }
 

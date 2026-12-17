@@ -28,6 +28,7 @@ import type { useDiagramAutoSave } from '@/composables/editor/useDiagramAutoSave
 import type { useInlineRecommendationsCoordinator } from '@/composables/editor/useInlineRecommendationsCoordinator'
 import { replayKittyPendingCanvasAction } from '@/composables/kitty/useKittyMobileHubActionBridge'
 import { studentHomeworkDiagramTitle } from '@/composables/learningSpace/lsHelpers'
+import { paintInteractEditSpec } from '@/composables/training/trainingInteractCanvas'
 import { IMPORT_SPEC_KEY } from '@/config'
 import { loadDiagramFontsForSpec } from '@/fonts/diagramSpecFonts'
 import { ensureFontsForLanguageCode } from '@/fonts/promptLanguageFonts'
@@ -239,14 +240,12 @@ export function useMobileCanvasRouteLoader(options: UseMobileCanvasRouteLoaderOp
     await featureFlagsStore.fetchFlags()
     await savedDiagramsStore.fetchDiagrams()
 
-    // Homework activate is async from the shared route watcher; finish it before
-    // loading the draft so markDraftHydrated / bindDraft see an active session.
+    // The route watcher starts activate() without awaiting it. Join that fetch
+    // before the draft load so the title and draft bind see the assignment.
     const homeworkId = homeworkCanvas.parseRouteAssignmentId(route.query.assignmentId)
     if (homeworkId != null) {
       homeworkCanvas.setReturnPath(route.path)
-      if (homeworkCanvas.assignmentId !== homeworkId) {
-        await homeworkCanvas.activate(homeworkId)
-      }
+      await homeworkCanvas.activate(homeworkId)
     }
 
     const diagramIdRaw = route.query.diagramId ?? route.query.diagram_id
@@ -339,6 +338,10 @@ export function useMobileCanvasRouteLoader(options: UseMobileCanvasRouteLoaderOp
         setSelectedChartType: (name) => uiStore.setSelectedChartType(name),
         hasDiagramData: Boolean(diagramStore.data),
       })
+      paintInteractEditSpec(
+        (spec, diagramType) => diagramStore.loadFromSpec(spec, diagramType),
+        typeFromUrl
+      )
       return
     }
 

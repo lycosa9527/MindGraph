@@ -188,28 +188,6 @@
   background: #ef4444;
 }
 
-.mobile-zoom-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  border: 1px solid #e5e7eb;
-  background: rgba(255, 255, 255, 0.95);
-  color: #374151;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-}
-
-.mobile-zoom-btn:active {
-  background: #f3f4f6;
-}
-
-.mobile-zoom-btn:disabled {
-  opacity: 0.45;
-  color: #9ca3af;
-}
-
 .toolbar-label {
   font-size: 10px;
   line-height: 1.2;

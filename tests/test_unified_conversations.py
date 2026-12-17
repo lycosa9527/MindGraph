@@ -498,7 +498,6 @@ async def test_resolve_dify_user_raises_when_no_identity_matches(
 
     async def _fake_resolve(_db, target, conversation_id, dify_user, **_kwargs):
         del _db, target, conversation_id, dify_user, _kwargs
-        return None
 
     monkeypatch.setattr(
         "services.dify.unified_conversations.build_user_dify_targets",

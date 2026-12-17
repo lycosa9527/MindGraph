@@ -31,7 +31,7 @@ async def pin_superadmin_learning_space_rls(request: Request, db: AsyncSession) 
 async def get_learning_space_db(
     request: Request,
     _bound: None = Depends(bind_superadmin_learning_space_rls),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> AsyncIterator[AsyncSession]:
     """Request session. Superadmin panel read is pinned before and on the open transaction."""
     await pin_superadmin_learning_space_rls(request, db)

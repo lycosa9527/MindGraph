@@ -10,15 +10,18 @@ import { ElTable } from 'element-plus'
 import { Loading, UserFilled } from '@element-plus/icons-vue'
 
 import AdminRoleAddMemberDialog from '@/components/admin/AdminRoleAddMemberDialog.vue'
+import { useLanguage } from '@/composables'
 import { ROLE_CONTROL_TABS, isRoleControlTab } from '@/composables/admin/adminRoleControlNav'
 import { useAdminAccess } from '@/composables/admin/useAdminAccess'
 import { useAdminEventBus } from '@/composables/admin/useAdminEventBus'
-import { useAdminRoleControl } from '@/composables/admin/useAdminRoleControl'
-import type { RoleMemberRow } from '@/composables/admin/useAdminRoleControl'
+import { type RoleMemberRow, useAdminRoleControl } from '@/composables/admin/useAdminRoleControl'
 import { useAdminPanelStore } from '@/stores'
+import { formatBeijingDateTime } from '@/utils/formatBeijingDateTime'
 
 const route = useRoute()
 const router = useRouter()
+const { isZh } = useLanguage()
+const dateTimeLocale = computed(() => (isZh.value ? 'zh-CN' : 'en-US'))
 const { canEditTab } = useAdminAccess()
 const adminPanel = useAdminPanelStore()
 const { on: onAdminEvent } = useAdminEventBus('AdminRolesTab')
@@ -44,6 +47,12 @@ const {
   searchUsersToAdd,
   tabLabel,
 } = useAdminRoleControl()
+
+function registrationTimeLabel(row: RoleMemberRow): string {
+  if (isEnvRow(row)) return '—'
+  if (!row.created_at?.trim()) return '—'
+  return formatBeijingDateTime(row.created_at, dateTimeLocale.value)
+}
 
 const canEdit = computed(() => canEditTab('settings'))
 const showSchoolColumn = computed(() => activeTab.value === 'school_admin')
@@ -218,7 +227,7 @@ onUnmounted(() => {
           <I18nText k="admin.registrationTime" />
         </template>
         <template #default="{ row }">
-          {{ isEnvRow(row as RoleMemberRow) ? '—' : row.created_at || '—' }}
+          {{ registrationTimeLabel(row as RoleMemberRow) }}
         </template>
       </el-table-column>
       <el-table-column

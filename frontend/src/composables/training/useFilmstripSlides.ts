@@ -1,6 +1,6 @@
 /**
  * Slide list editing, PowerPoint style: Ctrl / Shift-click to pick several slides,
- * shortcuts while the list has focus, and the right-click menu.
+ * shortcuts while the list has focus (Ctrl+M anywhere), and the right-click menu.
  */
 import { type Ref, onMounted, onUnmounted, ref, watch } from 'vue'
 
@@ -116,7 +116,14 @@ export function useFilmstripSlides(options: {
   function runCommand(kind: SlideCommandKind): void {
     menu.value = null
     if (options.readonly() && kind !== 'copy') return
-    options.run({ kind, indices: picked() })
+    const indices = picked()
+    options.run({ kind, indices })
+    if (kind !== 'up' && kind !== 'down') return
+    const delta = kind === 'up' ? -1 : 1
+    const edge = kind === 'up' ? 0 : options.count() - 1
+    if (indices.includes(edge)) return
+    picks.value = indices.map((index) => index + delta)
+    anchor += delta
   }
 
   function stepTo(index: number, extend: boolean): void {
@@ -132,10 +139,15 @@ export function useFilmstripSlides(options: {
   }
 
   function onKey(event: KeyboardEvent): void {
-    if (!active || isTypingTarget(event.target)) return
+    if (!options.rootRef.value?.offsetParent || isTypingTarget(event.target)) return
     if (event.target instanceof Element && event.target.closest('[role="dialog"]')) return
     const action = filmstripKeyAction(event)
     if (!action) return
+    if (
+      !active &&
+      !(action.kind === 'command' && action.command === 'new' && event.key !== 'Enter')
+    )
+      return
     event.preventDefault()
     if (action.kind === 'command') runCommand(action.command)
     else if (action.kind === 'selectAll') picks.value = range(0, options.count() - 1)
@@ -161,14 +173,21 @@ export function useFilmstripSlides(options: {
     active = Boolean(options.rootRef.value?.contains(target))
   }
 
+  function onDocFocus(event: FocusEvent): void {
+    const target = event.target
+    if (target instanceof Element && !options.rootRef.value?.contains(target)) active = false
+  }
+
   onMounted(() => {
     document.addEventListener('pointerdown', onDocPointer)
-    window.addEventListener('keydown', onKey)
+    document.addEventListener('focusin', onDocFocus)
+    window.addEventListener('keydown', onKey, true)
   })
 
   onUnmounted(() => {
     document.removeEventListener('pointerdown', onDocPointer)
-    window.removeEventListener('keydown', onKey)
+    document.removeEventListener('focusin', onDocFocus)
+    window.removeEventListener('keydown', onKey, true)
   })
 
   return { picks, menu, picked, isPicked, onPick, openMenu, runCommand }

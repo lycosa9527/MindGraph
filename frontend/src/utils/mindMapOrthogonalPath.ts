@@ -11,14 +11,6 @@ export const MINDMAP_CONNECTOR_FLAT_DY = 10
 /** Minimum horizontal bus offset from the topic edge before the vertical trunk. */
 export const MINDMAP_TOPIC_TRUNK_MIN_OFFSET = 28
 
-export type MindMapOrthogonalPathOptions = {
-  maxRadius?: number
-  turnRatio?: number
-  flatDyThreshold?: number
-  /** Shared vertical trunk X for sibling stagger routing */
-  trunkX?: number
-}
-
 export type MindMapBracketBusOptions = {
   maxRadius?: number
   flatDyThreshold?: number
@@ -289,99 +281,6 @@ export function buildMindMapBracketBusPath(
     roundDespiteFlat
   )
   return `${spine} ${stubs}`
-}
-
-/**
- * Build an H → V → H orthogonal path with Q-rounded corners (rightward flow).
- * For leftward flow, sx = -1 mirrors the same logic.
- */
-export function buildMindMapOrthogonalPath(
-  fromX: number,
-  fromY: number,
-  toX: number,
-  toY: number,
-  options: MindMapOrthogonalPathOptions = {}
-): string {
-  const dx = toX - fromX
-  const dy = toY - fromY
-  const flatThreshold = options.flatDyThreshold ?? MINDMAP_CONNECTOR_FLAT_DY
-
-  const midX = options.trunkX ?? fromX + dx * (options.turnRatio ?? MINDMAP_CONNECTOR_TURN_RATIO)
-
-  if (Math.abs(dx) < 0.5) {
-    return `M ${fromX} ${fromY} L ${toX} ${toY}`
-  }
-
-  // Nearly collinear with parent — flat horizontal avoids corner kinks on the shared bus.
-  if (Math.abs(dy) < flatThreshold) {
-    return `M ${fromX} ${fromY} L ${midX} ${fromY} L ${toX} ${fromY}`
-  }
-
-  if (Math.abs(dy) < 0.5) {
-    return `M ${fromX} ${fromY} L ${midX} ${fromY} L ${toX} ${toY}`
-  }
-
-  const sx = dx >= 0 ? 1 : -1
-  const sy = dy >= 0 ? 1 : -1
-
-  const maxRadius = options.maxRadius ?? MINDMAP_CONNECTOR_MAX_RADIUS
-  const absDy = Math.abs(dy)
-  let r1 = clampRadius(maxRadius, midX - fromX, dy)
-  let r2 = clampRadius(maxRadius, toX - midX, dy)
-
-  // Prevent overlapping corner arcs on short vertical legs (avoids visible "kinks").
-  if (absDy > 0.5 && r1 + r2 > absDy) {
-    const scale = absDy / (r1 + r2)
-    r1 *= scale
-    r2 *= scale
-  }
-
-  const parts: string[] = [`M ${fromX} ${fromY}`]
-
-  if (r1 <= 0 && r2 <= 0) {
-    parts.push(`L ${midX} ${fromY}`, `L ${midX} ${toY}`, `L ${toX} ${toY}`)
-    return parts.join(' ')
-  }
-
-  if (r1 > 0) {
-    parts.push(`L ${midX - sx * r1} ${fromY}`)
-    parts.push(`Q ${midX} ${fromY} ${midX} ${fromY + sy * r1}`)
-  } else {
-    parts.push(`L ${midX} ${fromY}`)
-  }
-
-  if (r2 > 0) {
-    parts.push(`L ${midX} ${toY - sy * r2}`)
-    parts.push(`Q ${midX} ${toY} ${midX + sx * r2} ${toY}`)
-  } else {
-    parts.push(`L ${midX} ${toY}`)
-  }
-
-  parts.push(`L ${toX} ${toY}`)
-  return parts.join(' ')
-}
-
-/**
- * Topic → branch uses the same bracket-bus topology as inner edges.
- */
-export function buildMindMapTopicBranchPath(
-  topicX: number,
-  topicY: number,
-  targetX: number,
-  targetY: number,
-  trunkX: number,
-  siblingYs: number[] = [],
-  options: MindMapBracketBusOptions = {}
-): string {
-  return buildMindMapBracketBusPath(
-    topicX,
-    topicY,
-    targetX,
-    targetY,
-    trunkX,
-    siblingYs.length > 0 ? siblingYs : [targetY],
-    options
-  )
 }
 
 /**

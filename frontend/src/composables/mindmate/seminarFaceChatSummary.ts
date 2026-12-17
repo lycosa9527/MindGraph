@@ -23,6 +23,7 @@ export async function draftFaceChatSummary(input: {
   scope: string
   author: string
   zh: boolean
+  language: string
   startedAt: string
   signal?: AbortSignal
 }): Promise<SeminarSummaryCardModel | null> {
@@ -40,6 +41,7 @@ export async function draftFaceChatSummary(input: {
     input.sessionId,
     {
       zh: input.zh,
+      language: input.language,
       topic: base.topic,
       goals: input.goals,
       speakers: input.speakers.join('、'),

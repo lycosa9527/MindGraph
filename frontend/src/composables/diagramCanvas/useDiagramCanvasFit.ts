@@ -1,5 +1,5 @@
 import type { Ref } from 'vue'
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { ref, watch } from 'vue'
 
 import {
   type GraphNode,
@@ -14,6 +14,7 @@ import {
   type OpenCanvasFrameNode,
   frameNodesInOpenCanvas,
 } from '@/composables/diagramCanvas/openCanvasNodeFrame'
+import { bindTightFitBoxResize } from '@/composables/diagramCanvas/tightFitResize'
 import { isDragPracticeSplitOpen } from '@/composables/mindMap/useDragPractice'
 import { useMindMapV2Chrome } from '@/composables/mindMap/useMindMapV2Chrome'
 import { ANIMATION, CANVAS, FIT_PADDING, PANEL, ZOOM } from '@/config/uiConfig'
@@ -31,6 +32,7 @@ import {
 import { computePanToKeepNodeInSafeFraction } from '@/utils/mindMapEnsureNodeVisible'
 import {
   type DiagramFitChromeInsets,
+  diagramHasTreeMapAlternativeDimensions,
   formatFitPaddingPx,
   resolveDiagramFitChromeInsetsPx,
 } from '@/utils/mindMapFitChromeInsets'
@@ -120,44 +122,14 @@ export function useDiagramCanvasFit(options: {
   let fitAfterLoadTimeoutId: ReturnType<typeof setTimeout> | null = null
   let pendingFitAfterMindMapBulk = false
   let pendingFitAfterTreeMapMeasure = false
-  let tightFitResizeObserver: ResizeObserver | null = null
-  let tightFitResizeTimer: ReturnType<typeof setTimeout> | null = null
-  let tightFitBoxW = 0
-  let tightFitBoxH = 0
   const fitEventUnsubscribers: Array<() => void> = []
-
-  function disconnectTightFitResize(): void {
-    tightFitResizeObserver?.disconnect()
-    tightFitResizeObserver = null
-    if (tightFitResizeTimer) {
-      clearTimeout(tightFitResizeTimer)
-      tightFitResizeTimer = null
-    }
-  }
-
-  function bindTightFitResize(el: HTMLElement): void {
-    disconnectTightFitResize()
-    if (!tightFit.value || typeof ResizeObserver === 'undefined') return
-    tightFitBoxW = el.clientWidth
-    tightFitBoxH = el.clientHeight
-    tightFitResizeObserver = new ResizeObserver(() => {
-      const node = canvasContainer.value
-      if (!node || !tightFit.value || !hasInitialFitDoneForDiagram.value) return
-      if (getNodes().length === 0) return
-      const width = node.clientWidth
-      const height = node.clientHeight
-      if (width < 8 || height < 8) return
-      if (Math.abs(width - tightFitBoxW) < 12 && Math.abs(height - tightFitBoxH) < 12) return
-      tightFitBoxW = width
-      tightFitBoxH = height
-      if (tightFitResizeTimer) clearTimeout(tightFitResizeTimer)
-      tightFitResizeTimer = setTimeout(() => {
-        tightFitResizeTimer = null
-        fitToFullCanvas(false)
-      }, 60)
-    })
-    tightFitResizeObserver.observe(el)
-  }
+  bindTightFitBoxResize(
+    tightFit,
+    canvasContainer,
+    () => hasInitialFitDoneForDiagram.value,
+    () => getNodes().length > 0,
+    () => fitToFullCanvas(false)
+  )
 
   function clearFitAfterLoadTimer(): void {
     if (fitAfterLoadTimeoutId != null) {
@@ -275,17 +247,9 @@ export function useDiagramCanvasFit(options: {
     viewBus.emit('view:zoom_changed', {
       zoom: viewport.zoom,
       zoomPercent: Math.round(viewport.zoom * 100),
+      x: viewport.x,
+      y: viewport.y,
     })
-  }
-
-  function hasTreeMapAlternativeDimensions(): boolean {
-    if (diagramStore.type !== 'tree_map') return false
-    const data = diagramStore.data
-    if (!data || typeof data !== 'object' || !('alternative_dimensions' in data)) {
-      return false
-    }
-    const altDims = (data as { alternative_dimensions?: unknown }).alternative_dimensions
-    return Array.isArray(altDims) && altDims.some((d) => typeof d === 'string' && d.trim())
   }
 
   function getFitChromeInsets(): DiagramFitChromeInsets {
@@ -297,15 +261,12 @@ export function useDiagramCanvasFit(options: {
       presentationRailOpen.value &&
       presentationToolIsNotTimer.value &&
       presentationSideToolbarVisible.value
-    const insets = resolveDiagramFitChromeInsetsPx({
+    return resolveDiagramFitChromeInsetsPx({
       ribbonChrome: mindMapV2Chrome.value,
       conceptMap: diagramStore.type === 'concept_map',
-      treeMapAltDims: hasTreeMapAlternativeDimensions(),
+      treeMapAltDims: diagramHasTreeMapAlternativeDimensions(diagramStore.type, diagramStore.data),
       presentationRailVisible: railVisible,
     })
-    const dock = document.querySelector('.interact-dock')
-    if (!(dock instanceof HTMLElement)) return insets
-    return { ...insets, right: insets.right + Math.round(dock.getBoundingClientRect().width) }
   }
 
   function fitPaddingFromInsets(insets: DiagramFitChromeInsets): Padding {
@@ -320,11 +281,13 @@ export function useDiagramCanvasFit(options: {
   function runChromeFitView(padding: Padding, animate: boolean): void {
     const duration = animate ? ANIMATION.DURATION_NORMAL : 0
     const zoomClamp = tightFit.value ? { minZoom: ZOOM.TIGHT_FIT_MIN } : {}
-    const ink = serpentineFitInkBounds(
-      diagramStore.type,
-      canvasContainer.value,
-      getNodes() as DiagramExportFlowNode[]
-    )
+    const container = canvasContainer.value
+    const nodes = getNodes() as DiagramExportFlowNode[]
+    const ink = tightFit.value
+      ? container
+        ? measureDiagramExportFlowBounds(container, nodes)
+        : null
+      : serpentineFitInkBounds(diagramStore.type, container, nodes)
     if (ink) {
       void fitBounds(ink, { padding, duration, ...zoomClamp })
       return
@@ -735,22 +698,9 @@ export function useDiagramCanvasFit(options: {
     pendingFitAfterMindMapBulk = false
     pendingFitAfterTreeMapMeasure = false
     clearFitAfterLoadTimer()
-    disconnectTightFitResize()
     fitEventUnsubscribers.forEach((unsub) => unsub())
     fitEventUnsubscribers.length = 0
   }
-
-  onMounted(() => {
-    if (canvasContainer.value) bindTightFitResize(canvasContainer.value)
-  })
-
-  watch(canvasContainer, (el) => {
-    if (el) bindTightFitResize(el)
-  })
-
-  onBeforeUnmount(() => {
-    disconnectTightFitResize()
-  })
 
   watch(
     () => nodesLength.value,

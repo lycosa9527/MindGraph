@@ -1,8 +1,16 @@
-"""Prev/next walks the guided-reading order, then course slides."""
+"""Prev/next moves one shown slide per click."""
 
 from routers.api.training_play_routes import _step_extras
 from services.features.training.payloads import command_etag, snapshot_from_session
-from services.features.training.play_advance import resolve_play_cursor
+from services.features.training.play_advance import live_step_index, resolve_play_cursor
+
+
+def test_live_step_follows_the_slide_after_a_republish() -> None:
+    """Slides inserted before the live one do not jump the class to another slide."""
+    steps = [{"id": "new"}, {"id": "a"}, {"id": "b"}]
+    assert live_step_index(steps, {"step_id": "a", "step_index": 0}) == 1
+    assert live_step_index(steps, {"step_id": "gone", "step_index": 9}) == 2
+    assert live_step_index(steps, {"step_index": 1}) == 1
 
 
 def test_resolve_play_cursor_ignores_legacy_mark_steps() -> None:
@@ -11,43 +19,26 @@ def test_resolve_play_cursor_ignores_legacy_mark_steps() -> None:
         {"mark_step": 1, "mark_steps": 3, "overlays": [{"step": 2}, {"step": 3}]},
         {"mark_step": 1, "mark_steps": 1, "overlays": []},
     ]
-    assert resolve_play_cursor(steps, 0, steps[0], 1) == (1, None)
-    assert resolve_play_cursor(steps, 1, steps[1], -1) == (0, None)
-    assert resolve_play_cursor(steps, 1, steps[1], 1) == (1, None)
+    assert resolve_play_cursor(steps, 0, 1) == 1
+    assert resolve_play_cursor(steps, 1, -1) == 0
+    assert resolve_play_cursor(steps, 1, 1) == 1
 
 
-def test_resolve_play_cursor_walks_a_saved_order_before_the_next_slide() -> None:
-    """A committed node list is the slide's play sequence."""
-    slide = {
-        "interact": {
-            "mode": "read",
-            "sequence_saved": True,
-            "read_order": ["a", "b", "c"],
-            "play_index": 0,
-        },
-    }
+def test_resolve_play_cursor_ignores_a_retired_reading_order() -> None:
+    """A slide saved with a guided-reading list no longer holds the teacher on it."""
+    slide = {"interact": {"mode": "read", "sequence_saved": True, "read_order": ["a", "b"]}}
     steps = [slide, {}]
-    assert resolve_play_cursor(steps, 0, slide, 1) == (0, 1)
-    slide["interact"]["play_index"] = 2
-    assert resolve_play_cursor(steps, 0, slide, 1) == (1, 0)
-    assert resolve_play_cursor(steps, 1, steps[1], -1) == (0, 2)
+    assert resolve_play_cursor(steps, 0, 1) == 1
+    assert resolve_play_cursor(steps, 1, -1) == 0
 
 
-def test_resolve_play_cursor_finishes_the_order_then_the_strip() -> None:
-    """A slide keeps the teacher until the order list is done, then the filmstrip continues."""
-    slide = {
-        "interact": {
-            "mode": "read",
-            "sequence_saved": True,
-            "read_order": ["a", "b"],
-            "play_index": 0,
-        },
-    }
-    steps = [slide, {}, {}]
-    assert resolve_play_cursor(steps, 0, slide, 1) == (0, 1)
-    slide["interact"]["play_index"] = 1
-    assert resolve_play_cursor(steps, 0, slide, 1) == (1, 0)
-    assert resolve_play_cursor(steps, 1, steps[1], 1) == (2, None)
+def test_resolve_play_cursor_skips_hidden_slides() -> None:
+    """Hidden slides stay in the course but the slide show steps over them."""
+    steps = [{}, {"hidden": True}, {}, {"hidden": True}]
+    assert resolve_play_cursor(steps, 0, 1) == 2
+    assert resolve_play_cursor(steps, 2, -1) == 0
+    assert resolve_play_cursor(steps, 2, 1) == 2
+    assert resolve_play_cursor([], 3, 1) == 0
 
 
 def test_command_etag_is_per_session() -> None:

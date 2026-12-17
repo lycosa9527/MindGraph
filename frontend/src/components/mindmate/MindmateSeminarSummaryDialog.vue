@@ -11,6 +11,7 @@ import { Check, Clock, List, SquareCheck, Star } from '@lucide/vue'
 
 import { useLanguage, useNotifications } from '@/composables'
 import type { SeminarHighlight } from '@/composables/mindmate/mindmateSeminarChrome'
+import { useMindMateBranding } from '@/composables/mindmate/useMindMateBranding'
 import type { MindmateSeminarMessage } from '@/composables/mindmate/useMindmateSeminar'
 import { type SeminarBriefRole, seminarBriefRoleLabel } from '@/utils/mindmateSeminarBrief'
 import {
@@ -23,6 +24,7 @@ import {
 } from '@/utils/mindmateSeminarCards'
 import { collabMessageRowKey } from '@/utils/mindmateSeminarDisplay'
 import type { SeminarGroupMember } from '@/utils/mindmateSeminarGroup'
+import { seminarHighlightQuotesForMinutes } from '@/utils/mindmateSeminarHighlights'
 import {
   type MinutesSource,
   type SeminarMinutesScope,
@@ -68,8 +70,9 @@ const emit = defineEmits<{
   (e: 'send', payload: { content: string; scope: SeminarMinutesScope }): void
 }>()
 
-const { t, isZh } = useLanguage()
+const { t, isZh, promptLanguage } = useLanguage()
 const notify = useNotifications()
+const { displayName: mindmateAgentName } = useMindMateBranding()
 
 const step = ref<'pick' | 'preview'>('pick')
 const mode = ref<SeminarMinutesScope>('all')
@@ -93,7 +96,7 @@ const sources = computed<MinutesSource[]>(() =>
         key: collabMessageRowKey(message, index),
         author:
           message.role === 'assistant'
-            ? 'MindMate'
+            ? mindmateAgentName.value.trim() || 'MindMate'
             : message.username?.trim() || t('mindmate.highlights.you'),
         preview: content.replace(/\s+/g, ' ').slice(0, 72),
         content,
@@ -218,15 +221,7 @@ async function generate(): Promise<void> {
   abort = new AbortController()
   const people = minutesPeople(selected.value, props.members, roleLabel)
   const files = [...new Set(selected.value.flatMap((row) => mentionedFileNames(row.content)))]
-  const quotes = props.highlights
-    .filter((item) => {
-      if (item.messageId && selected.value.some((row) => row.messageId === item.messageId)) {
-        return true
-      }
-      return selected.value.some((row) => item.text && row.content.includes(item.text))
-    })
-    .map((item) => `${item.authorName}：${item.text}`)
-    .slice(0, 3)
+  const quotes = seminarHighlightQuotesForMinutes(props.highlights)
   const transcript = selected.value.map((row) => `${row.author}：${row.content}`).join('\n\n')
   const base = emptySeminarSummary(scopeLabel.value)
   base.topic = props.topic.trim()
@@ -243,6 +238,7 @@ async function generate(): Promise<void> {
       props.sessionId,
       {
         zh: isZh.value,
+        language: promptLanguage.value,
         topic: base.topic,
         goals: props.goals,
         speakers: people.speakers

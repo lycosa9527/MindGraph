@@ -53,6 +53,7 @@ def test_build_store_zip_includes_presence_marker() -> None:
     entry = next(item for item in manifest["content_scripts"] if "presence-mark.js" in item["js"])
     assert entry["run_at"] == "document_start"
     assert "https://www.mindspringedu.com/*" in entry["matches"]
+    assert "https://bayi.mindspringedu.com/*" in entry["matches"]
     assert "https://mg.mindspringedu.com/*" in entry["matches"]
 
 

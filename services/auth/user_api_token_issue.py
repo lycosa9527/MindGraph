@@ -68,8 +68,8 @@ async def issue_user_api_token(db: AsyncSession, user: User) -> IssuedUserApiTok
 
     result = await db.execute(select(UserAPIToken).where(UserAPIToken.user_id == user.id))
     existing = result.scalar_one_or_none()
+    old_token_hash = existing.token_hash if existing else None
     if existing:
-        await user_token_cache.invalidate_by_token_hash_64(existing.token_hash)
         existing.token_hash = token_hash_full
         existing.token_ciphertext = ciphertext
         existing.expires_at = expires_at
@@ -90,6 +90,8 @@ async def issue_user_api_token(db: AsyncSession, user: User) -> IssuedUserApiTok
         db.add(row)
 
     await db.commit()
+    if old_token_hash:
+        await user_token_cache.invalidate_by_token_hash_64(old_token_hash)
     await db.refresh(row)
     await user_token_cache.set_from_row(raw, row)
     return IssuedUserApiToken(

@@ -20,6 +20,17 @@ def test_merge_order_covers_folder_and_activity_fks() -> None:
     names = ordered_table_names()
     assert names.index("diagram_folders") < names.index("diagrams")
     assert names.index("document_batches") < names.index("diagrams")
+    assert TABLE_MERGE_CONFIG["document_batches"]["deferred_fk_remaps"]["diagram_id"] == "diagrams"
+    assert TABLE_MERGE_CONFIG["organizations"]["deferred_fk_remaps"]["invited_by_user_id"] == "users"
+    assert TABLE_MERGE_CONFIG["users"]["deferred_fk_remaps"]["learning_class_id"] == "learning_classes"
+    assert "learning_class_id" not in TABLE_MERGE_CONFIG["users"]["fk_remaps"]
+    assert names.index("users") < names.index("learning_classes")
+    assert names.index("learning_classes") < names.index("learning_assignments")
+    assert names.index("learning_assignments") < names.index("learning_submissions")
+    assert names.index("vod_media") < names.index("clip_lessons")
+    assert names.index("maite_problems") < names.index("maite_inquiry_sessions")
+    assert names.index("maite_decompose_submissions") < names.index("maite_diagnosis_results")
+    assert names.index("maite_diagnosis_results") < names.index("maite_remedy_tasks")
     assert names.index("diagrams") < names.index("user_usage_activities")
     assert names.index("diagrams") < names.index("chat_channels")
 

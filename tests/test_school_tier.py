@@ -417,6 +417,7 @@ def test_redis_org_cache_roundtrips_extra_member_seats():
     assert payload["teaching_design_template_key"] == ""
     assert payload["mindmate_agent_alias"] == "小思"
     assert payload["show_chain_of_thought_oto"] == "1"
+    assert payload["expires_clock"] == "utc"
     assert payload["show_chain_of_thought_cross_org_group"] == "1"
     hash_schema_current = getattr(cache, "_hash_schema_current")
     assert hash_schema_current(payload) is True
@@ -431,6 +432,8 @@ def test_redis_org_cache_roundtrips_extra_member_seats():
 
     legacy_alias = {key: value for key, value in payload.items() if key != "show_chain_of_thought_oto"}
     assert hash_schema_current(legacy_alias) is False
+    stale_clock = {key: value for key, value in payload.items() if key != "expires_clock"}
+    assert hash_schema_current(stale_clock) is False
 
     payload["teaching_design_template_key"] = "bundled"
     pinned = deserialize_org(cast(dict[bytes | str, bytes | str], payload))

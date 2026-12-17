@@ -634,7 +634,7 @@ async def admin_reset_password(
 @router.get("/teacher/classes")
 async def teacher_list_classes(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Classes owned by an enabled pilot, plus classes they assist. Superadmins see all."""
     classes = await classes_visible_to_staff(db, current_user)
@@ -672,7 +672,7 @@ async def teacher_list_classes(
 async def teacher_list_students(
     class_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """List students and enrolled members in the class."""
     learning_class = await get_class_for_staff(
@@ -695,7 +695,7 @@ async def teacher_list_students(
 async def teacher_reset_password(
     student_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Teacher resets a student in their class."""
     student = await db.get(User, student_id)
@@ -711,7 +711,7 @@ async def teacher_reset_password(
 async def teacher_create_assignment(
     body: AssignmentCreate,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Create homework from a teacher-owned template diagram."""
     learning_class = await get_class_for_publisher(db, body.class_id, current_user)
@@ -809,7 +809,7 @@ async def teacher_create_assignment(
 async def teacher_delete_assignment(
     assignment_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Delete a published or draft assignment (and cascaded submissions)."""
     assignment = await get_assignment(db, assignment_id)
@@ -823,7 +823,7 @@ async def teacher_delete_assignment(
 async def teacher_list_assignments(
     class_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """List assignments for a class."""
     await get_class_for_staff(db, class_id, int(current_user.id), allow_archived=True, actor=current_user)
@@ -840,7 +840,7 @@ async def teacher_list_assignments(
 @router.get("/teacher/assignments")
 async def teacher_list_visible_assignments(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Dashboard metrics for visible classes. Full homework stays on the class route."""
     classes = await classes_visible_to_staff(db, current_user)
@@ -852,7 +852,7 @@ async def teacher_list_visible_assignments(
 async def teacher_list_submissions(
     assignment_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Submission board for an assignment."""
     assignment = await get_assignment(db, assignment_id)
@@ -871,7 +871,7 @@ async def teacher_list_submissions(
 async def teacher_return_submission(
     submission_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Return submission for revision."""
     submission = await db.get(LearningSubmission, submission_id)
@@ -888,7 +888,7 @@ async def teacher_extend_due(
     submission_id: int,
     body: ExtendDueRequest,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Per-student deadline extension."""
     submission = await db.get(LearningSubmission, submission_id)
@@ -905,7 +905,7 @@ async def teacher_save_review(
     submission_id: int,
     body: SubmissionReviewRequest,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Save rubric / comment for a student submission."""
     submission = await db.get(LearningSubmission, submission_id)
@@ -931,7 +931,7 @@ async def teacher_save_review(
 async def submission_preview(
     submission_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Preview a submitted work (teacher of class, or classmate student)."""
     submission = await db.get(LearningSubmission, submission_id)
@@ -964,7 +964,7 @@ async def submission_preview(
 async def assignment_template_preview(
     assignment_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Preview the teacher template diagram for requirements / attachments."""
     assignment = await get_assignment(db, assignment_id)
@@ -977,7 +977,7 @@ async def assignment_reference_preview(
     assignment_id: int,
     diagram_id: str,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Opened look-only reference diagram: spec for the live canvas, thumbnail stays an image."""
     assignment = await get_assignment(db, assignment_id)
@@ -993,7 +993,7 @@ async def assignment_reference_preview(
 @router.get("/student/assignments")
 async def student_list_assignments(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Assignments for classroom students and enrolled learners."""
     class_ids = await learner_class_ids(db, current_user)
@@ -1037,7 +1037,7 @@ async def student_list_assignments(
 @router.get("/student/class-wall")
 async def student_class_wall(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Class work wall: all submitted classmate works (with teacher reviews)."""
     class_ids = await learner_class_ids(db, current_user)
@@ -1092,7 +1092,7 @@ async def student_class_wall(
 async def student_open_assignment(
     assignment_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Open or create the student diagram for an assignment."""
     assignment = await get_assignment(db, assignment_id)
@@ -1116,7 +1116,7 @@ async def student_bind_draft_diagram(
     assignment_id: int,
     body: DraftDiagramBindRequest,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Keep homework pointed at the diagram the student just saved."""
     assignment = await get_assignment(db, assignment_id)
@@ -1134,7 +1134,7 @@ async def student_bind_draft_diagram(
 async def student_submit_assignment(
     assignment_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Submit homework snapshot."""
     assignment = await get_assignment(db, assignment_id)
@@ -1180,7 +1180,7 @@ async def student_change_password(
 @router.get("/me/context")
 async def learning_space_context(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Role context for Learning Space UI."""
     learner_ids = await class_ids_for_membership_role(db, int(current_user.id), MEMBERSHIP_ROLE_LEARNER)
@@ -1232,7 +1232,7 @@ async def learning_space_context(
 async def get_assignment_ai_permissions(
     assignment_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
 ):
     """Return AI flags (and brief assignment) for canvas homework mode."""
     assignment = await get_assignment(db, assignment_id)

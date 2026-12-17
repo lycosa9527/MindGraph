@@ -1,17 +1,42 @@
 /**
  * Popup UI — i18n via extension-locales.js (43 picker languages).
- * The Language setting also drives mind map generation language (via the service worker).
+ * After sign-in, the account language drives this panel, diagrams, and MindMate together.
  */
 
-/* global MindGraphShared, MindGraphMindMate, MindGraphExtensionStorage, MindGraphExtensionLocales, MindGraphCapturePanel */
+/* global MindGraphShared, MindGraphMindMate, MindGraphExtensionStorage, MindGraphExtensionLocales, MindGraphAccountLanguage, MindGraphCapturePanel, MindGraphPopupJob */
 
 const STAGE_I18N = {
   reading: "stageReadingPage",
+  downloading: "videoLessonDownloading",
+  extracting: "videoLessonExtracting",
+  uploading: "videoLessonUploading",
+  transcribing: "videoLessonTranscribing",
   sending: "stageSending",
   serverProcessing: "stageServerProcessing",
   receiving: "stageReceiving",
   saving: "stageSaving",
 };
+
+const VIDEO_STAGE_WIDTH_PCT = {
+  reading: 8,
+  downloading: 24,
+  extracting: 36,
+  uploading: 46,
+  transcribing: 62,
+  sending: 74,
+  serverProcessing: 86,
+  receiving: 94,
+  saving: 100,
+};
+
+const VIDEO_PROGRESS_STAGES = {
+  downloading: true,
+  extracting: true,
+  uploading: true,
+  transcribing: true,
+};
+
+let generateFromVideo = false;
 
 const EXTRACT_STAGE_I18N = {
   preparing: "extractStagePreparing",
@@ -39,6 +64,8 @@ const STAGE_WIDTH_PCT = {
 
 /** Effective picker code after Match browser is resolved. */
 let i18nMode = "en";
+/** False once /api/auth/me says this account cannot use Simplified Chinese. */
+let allowSimplifiedChinese = true;
 
 const VERIFY_TIMEOUT_MS = MindGraphShared.VERIFY_TIMEOUT_MS;
 
@@ -59,8 +86,9 @@ function userFacingError(code) {
   if (!code) {
     return t("errExtractFailed");
   }
-  if (code.startsWith("err")) {
-    return t(code);
+  const text = t(code);
+  if (text && text !== code) {
+    return text;
   }
   return code;
 }
@@ -100,10 +128,34 @@ function notifyGenerateError(statusElement, messageKey) {
  * Progress bar + label; used by the SW progress port while generating.
  * @param {string} stage
  */
-function setProgressStage(stage) {
-  const key = STAGE_I18N[stage] || EXTRACT_STAGE_I18N[stage];
-  const pct = STAGE_WIDTH_PCT[stage] ?? EXTRACT_STAGE_WIDTH_PCT[stage];
+function setProgressStage(stage, extra) {
+  const fromVideo = (extra && extra.video === true) || VIDEO_PROGRESS_STAGES[stage] === true;
+  if (fromVideo) {
+    generateFromVideo = true;
+  }
+  const widths = generateFromVideo ? VIDEO_STAGE_WIDTH_PCT : STAGE_WIDTH_PCT;
+  let key = STAGE_I18N[stage] || EXTRACT_STAGE_I18N[stage];
+  if (stage === "reading" && extra && extra.video === true) {
+    key = "videoLessonReading";
+  }
+  const pct = widths[stage] ?? EXTRACT_STAGE_WIDTH_PCT[stage];
   applyProgressStage(document.getElementById("progress-stage"), document.getElementById("progress-fill"), key, pct);
+  if (stage !== "downloading" || !extra || !key) {
+    return;
+  }
+  const clip = globalThis.MindGraphVideoDownloadStatus;
+  const detail = clip
+    ? clip.formatClipProgress({
+        active: true,
+        received: extra.received,
+        total: extra.total,
+        speed: extra.speed,
+      })
+    : "";
+  const stageEl = document.getElementById("progress-stage");
+  if (detail && stageEl) {
+    stageEl.textContent = `${t(key)} ${detail}`;
+  }
 }
 
 /**
@@ -126,7 +178,22 @@ function applyProgressStage(elStage, elFill, key, pct) {
  * Progress bar for the Download tab extract flow.
  * @param {string} stage
  */
-function setDownloadExtractProgressStage(stage) {
+function setDownloadExtractProgressStage(stage, detail) {
+  const total = detail && typeof detail.total === "number" ? detail.total : 0;
+  const done = detail && typeof detail.done === "number" ? detail.done : 0;
+  if (total > 0) {
+    const elStage = document.getElementById("download-progress-stage");
+    const elFill = document.getElementById("download-progress-fill");
+    if (elStage) {
+      elStage.textContent = `${done}/${total}`;
+    }
+    if (elFill) {
+      const pct = Math.max(0, Math.min(100, Math.round((done / total) * 100)));
+      elFill.style.width = `${pct}%`;
+      elFill.classList.add("is-active");
+    }
+    return;
+  }
   const key = EXTRACT_STAGE_I18N[stage];
   const pct = EXTRACT_STAGE_WIDTH_PCT[stage];
   applyProgressStage(
@@ -201,6 +268,18 @@ function updateLocalServerWarning(selectEl, warningEl) {
 /**
  * @param {HTMLSelectElement} selectEl
  */
+/**
+ * @param {string | null | undefined} stored
+ * @returns {string}
+ */
+function uiLanguageForAccount(stored) {
+  const mode = MindGraphExtensionLocales.normalizeUiLanguage(stored);
+  if (!allowSimplifiedChinese && mode === "zh") {
+    return "en";
+  }
+  return mode;
+}
+
 function populateUiLanguageSelect(selectEl) {
   if (!selectEl) {
     return;
@@ -210,7 +289,7 @@ function populateUiLanguageSelect(selectEl) {
   auto.value = "auto";
   auto.textContent = t("optionLangAuto");
   selectEl.appendChild(auto);
-  MindGraphExtensionLocales.LOCALES.forEach((entry) => {
+  MindGraphExtensionLocales.pickerLocales(allowSimplifiedChinese).forEach((entry) => {
     const opt = document.createElement("option");
     opt.value = entry.code;
     opt.textContent = entry.nativeName;
@@ -269,7 +348,7 @@ function setStatus(el, text, kind) {
  * @param {string} baseUrl
  * @param {string} account
  * @param {string} token
- * @returns {Promise<{ ok: true } | { ok: false, error: string }>}
+ * @returns {Promise<{ ok: true, allowsSimplifiedChinese: boolean, accountLanguage: { uiLanguage: string, promptLanguage: string, allowsSimplifiedChinese: boolean } | null } | { ok: false, error: string }>}
  */
 async function verifyCredentials(baseUrl, account, token) {
   const origin = baseUrl.replace(/\/+$/, "");
@@ -289,7 +368,20 @@ async function verifyCredentials(baseUrl, account, token) {
     }));
     clearTimeout(timeoutId);
     if (res.ok) {
-      return { ok: true };
+      let accountLanguage = null;
+      try {
+        const body = await res.json();
+        if (body && typeof body === "object") {
+          accountLanguage = await MindGraphAccountLanguage.remember(body, chrome.i18n.getUILanguage());
+        }
+      } catch (err) {
+        console.error("[MindGraph] auth/me language policy", err);
+      }
+      return {
+        ok: true,
+        allowsSimplifiedChinese: accountLanguage ? accountLanguage.allowsSimplifiedChinese : true,
+        accountLanguage,
+      };
     }
     const detail = await MindGraphShared.parseErrorDetailFromResponse(res);
     return { ok: false, error: t("errApi", [String(res.status), detail]) };
@@ -441,11 +533,23 @@ async function startPopup() {
   let mindmatePanel = null;
   /** @type {{ onTabShown?: () => void } | null} */
   let capturePanel = null;
+  /** @type {{ refresh: () => Promise<void>, includeVideo: () => boolean, setBusy: (busy: boolean) => void } | null} */
+  let generateVideo = null;
 
   function loadSettingsFields() {
     setStatus(settingsStatus, "", "");
     chrome.storage.local.get(
-      ["baseUrl", "baseUrlPresetId", "account", "token", "saveAs", "uiLanguage", "pngWidth", "pngHeight"],
+      [
+        "baseUrl",
+        "baseUrlPresetId",
+        "account",
+        "token",
+        "saveAs",
+        "uiLanguage",
+        "languageFromAccount",
+        "pngWidth",
+        "pngHeight",
+      ],
       (data) => {
         populateBaseUrlSelect(
           fieldBaseUrl,
@@ -458,7 +562,12 @@ async function startPopup() {
         fieldAccount.value = data.account || "";
         fieldToken.value = data.token || "";
         fieldSaveAs.checked = Boolean(data.saveAs);
-        fieldUiLanguage.value = MindGraphExtensionLocales.normalizeUiLanguage(data.uiLanguage);
+        fieldUiLanguage.value = uiLanguageForAccount(data.uiLanguage);
+        fieldUiLanguage.disabled = data.languageFromAccount === true;
+        const languageHint = document.getElementById("field-ui-language-hint");
+        if (languageHint) {
+          languageHint.hidden = data.languageFromAccount !== true;
+        }
         if (typeof data.pngWidth === "number") {
           fieldPngWidth.value = String(data.pngWidth);
         } else {
@@ -502,6 +611,12 @@ async function startPopup() {
     tabSettings.setAttribute("aria-selected", tab === "settings" ? "true" : "false");
     if (tab === "generate") {
       await refreshLibraryLinkForActiveTab();
+      if (generateVideo) {
+        void generateVideo.refresh();
+      }
+    }
+    if (window.MindGraphPopupJob) {
+      void window.MindGraphPopupJob.saveTab(tab);
     }
     if (tab === "download") {
       await loadExtractPreview();
@@ -574,6 +689,17 @@ async function startPopup() {
     historyListEl: document.getElementById("mindmate-history-list"),
   });
 
+  if (window.MindGraphSeminarSendPanel) {
+    window.MindGraphSeminarSendPanel.init({
+      t,
+      statusEl: document.getElementById("capture-status"),
+      getActiveTab: async () => {
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+        return tab;
+      },
+    });
+  }
+
   const btnStartCapture = document.getElementById("btn-start-capture");
   const captureStatus = document.getElementById("capture-status");
   const linkCapturedDiagram = document.getElementById("link-captured-diagram");
@@ -593,24 +719,154 @@ async function startPopup() {
     });
   }
 
+  const popupJobs = window.MindGraphPopupJob
+    ? window.MindGraphPopupJob.bindPopup({
+        t,
+        setStatus,
+        setProgressStage,
+        setDownloadExtractProgressStage,
+        setProgressVisible,
+        setDownloadProgressVisible,
+        setMainTabsDisabled,
+        showDiagram: showGeneratedDiagramLink,
+        userFacingError,
+      })
+    : null;
+
+  generateVideo = window.MindGraphGenerateVideo ? window.MindGraphGenerateVideo.init() : null;
+
   const openedForCapture = new URLSearchParams(window.location.search).get("capture") === "1";
-  if (capturePanel && (openedForCapture || (await capturePanel.captureIsActive()))) {
+  const captureOn = Boolean(capturePanel && (openedForCapture || (await capturePanel.captureIsActive())));
+  const lessonOn = Boolean(capturePanel && (await capturePanel.lessonIsActive()));
+  const clipOn = Boolean(capturePanel && (await capturePanel.clipIsActive()));
+  let jobSnap = null;
+  try {
+    jobSnap = await chrome.runtime.sendMessage({ type: "POPUP_JOB_SNAPSHOT" });
+  } catch (err) {
+    console.info("[MindGraph] popup job", err && err.message);
+  }
+  const generateOn = Boolean(jobSnap && jobSnap.ok === true && jobSnap.generate && jobSnap.generate.active === true);
+  const extractOn = Boolean(jobSnap && jobSnap.ok === true && jobSnap.extract && jobSnap.extract.active === true);
+  if (captureOn || lessonOn) {
     await switchMainTab("capture");
+  } else if (generateVideo) {
+    void generateVideo.refresh();
   }
 
+  /**
+   * @param {string | undefined} baseUrl
+   * @param {string | undefined} account
+   * @param {string | undefined} token
+   * @returns {Promise<void>}
+   */
+  /**
+   * @param {{ uiLanguage: string, promptLanguage: string, allowsSimplifiedChinese: boolean } | null} accountLanguage
+   * @returns {Promise<void>}
+   */
+  async function showSyncedLanguage(accountLanguage) {
+    if (!accountLanguage) {
+      return;
+    }
+    allowSimplifiedChinese = accountLanguage.allowsSimplifiedChinese !== false;
+    const next = uiLanguageForAccount(accountLanguage.uiLanguage);
+    fieldUiLanguage.disabled = true;
+    const languageHint = document.getElementById("field-ui-language-hint");
+    if (languageHint) {
+      languageHint.hidden = false;
+    }
+    if (fieldUiLanguage.value === next && i18nMode === next) {
+      return;
+    }
+    await initI18n();
+    applyLocaleToDocument();
+    populateBaseUrlSelect(fieldBaseUrl, fieldBaseUrl.value);
+    updateLocalServerWarning(fieldBaseUrl, fieldLocalServerWarning);
+    fieldUiLanguage.disabled = true;
+    populateUiLanguageSelect(fieldUiLanguage);
+    fieldUiLanguage.value = next;
+    fieldUiLanguage.disabled = true;
+    applyI18n();
+    if (capturePanel && capturePanel.onTabShown) {
+      capturePanel.onTabShown();
+    }
+    await updateTokenExpiresHint(
+      readBaseUrlFromSelect(fieldBaseUrl),
+      fieldAccount.value,
+      fieldToken.value,
+      fieldTokenExpires,
+    );
+  }
+
+  async function refreshSimplifiedChinesePolicy(baseUrl, account, token) {
+    const origin = MindGraphShared.normalizeBaseUrl(baseUrl || "");
+    const acc = (account || "").trim();
+    const tok = (token || "").trim();
+    if (!origin || !acc || !tok) {
+      return;
+    }
+    const verified = await verifyCredentials(origin, acc, tok);
+    if (!verified.ok) {
+      return;
+    }
+    await showSyncedLanguage(verified.accountLanguage);
+  }
+
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== "local") {
+      return;
+    }
+    if (!changes.uiLanguage && !changes.languageFromAccount && !changes.allowsSimplifiedChinese) {
+      return;
+    }
+    chrome.storage.local.get(
+      ["uiLanguage", "promptLanguage", "allowsSimplifiedChinese", "languageFromAccount"],
+      (data) => {
+        if (!data || data.languageFromAccount !== true) {
+          return;
+        }
+        void showSyncedLanguage({
+          uiLanguage: typeof data.uiLanguage === "string" ? data.uiLanguage : "en",
+          promptLanguage: typeof data.promptLanguage === "string" ? data.promptLanguage : "en",
+          allowsSimplifiedChinese: data.allowsSimplifiedChinese !== false,
+        });
+      },
+    );
+  });
+
+  const storedLanguage = await chrome.storage.local.get([
+    "uiLanguage",
+    "allowsSimplifiedChinese",
+    "languageFromAccount",
+    "baseUrl",
+    "account",
+    "token",
+  ]);
+  allowSimplifiedChinese = storedLanguage.allowsSimplifiedChinese !== false;
+  if (!allowSimplifiedChinese && MindGraphExtensionLocales.normalizeUiLanguage(storedLanguage.uiLanguage) === "zh") {
+    await chrome.storage.local.set({ uiLanguage: "en" });
+    await initI18n();
+  }
   applyLocaleToDocument();
   populateBaseUrlSelect(fieldBaseUrl);
   updateLocalServerWarning(fieldBaseUrl, fieldLocalServerWarning);
   populateUiLanguageSelect(fieldUiLanguage);
-  const storedLang = (await chrome.storage.local.get("uiLanguage")).uiLanguage;
-  fieldUiLanguage.value = MindGraphExtensionLocales.normalizeUiLanguage(storedLang);
+  fieldUiLanguage.value = uiLanguageForAccount(storedLanguage.uiLanguage);
+  fieldUiLanguage.disabled = storedLanguage.languageFromAccount === true;
+  const storedLanguageHint = document.getElementById("field-ui-language-hint");
+  if (storedLanguageHint) {
+    storedLanguageHint.hidden = storedLanguage.languageFromAccount !== true;
+  }
   applyI18n();
+  void refreshSimplifiedChinesePolicy(storedLanguage.baseUrl, storedLanguage.account, storedLanguage.token);
   void MindGraphExtensionStorage.pruneStaleExtensionStorage();
 
   /**
    * @param {boolean} visible
    */
   function setProgressVisible(visible) {
+    if (!visible) {
+      generateFromVideo = false;
+    }
     if (!progressWrap) {
       return;
     }
@@ -636,6 +892,9 @@ async function startPopup() {
   });
 
   fieldUiLanguage.addEventListener("change", async () => {
+    if (fieldUiLanguage.disabled) {
+      return;
+    }
     const v = fieldUiLanguage.value;
     await chrome.storage.local.set({ uiLanguage: v });
     await initI18n();
@@ -686,6 +945,8 @@ async function startPopup() {
         await MindGraphExtensionStorage.clearMindMateThread();
       }
 
+      allowSimplifiedChinese = verified.allowsSimplifiedChinese !== false;
+      const accountLanguage = verified.accountLanguage;
       const wn = fieldPngWidth.value.trim() === "" ? Number.NaN : parseInt(fieldPngWidth.value, 10);
       const hn = fieldPngHeight.value.trim() === "" ? Number.NaN : parseInt(fieldPngHeight.value, 10);
       const payload = {
@@ -694,8 +955,15 @@ async function startPopup() {
         account,
         token,
         saveAs: fieldSaveAs.checked,
-        uiLanguage: fieldUiLanguage.value,
+        uiLanguage: accountLanguage
+          ? accountLanguage.uiLanguage
+          : uiLanguageForAccount(fieldUiLanguage.value),
+        allowsSimplifiedChinese: allowSimplifiedChinese,
       };
+      if (accountLanguage) {
+        payload.promptLanguage = accountLanguage.promptLanguage;
+        payload.languageFromAccount = true;
+      }
       if (Number.isFinite(wn) && wn >= 400 && wn <= 4000) {
         payload.pngWidth = wn;
       }
@@ -739,8 +1007,14 @@ async function startPopup() {
       applyLocaleToDocument();
       populateBaseUrlSelect(fieldBaseUrl, MindGraphShared.resolveBaseUrlPresetId(baseUrl));
       updateLocalServerWarning(fieldBaseUrl, fieldLocalServerWarning);
+      fieldUiLanguage.disabled = Boolean(accountLanguage);
       populateUiLanguageSelect(fieldUiLanguage);
       fieldUiLanguage.value = String(payload.uiLanguage);
+      fieldUiLanguage.disabled = Boolean(accountLanguage);
+      const savedLanguageHint = document.getElementById("field-ui-language-hint");
+      if (savedLanguageHint) {
+        savedLanguageHint.hidden = !accountLanguage;
+      }
       applyI18n();
       if (capturePanel && capturePanel.onTabShown) {
         capturePanel.onTabShown();
@@ -872,6 +1146,19 @@ async function startPopup() {
   const downloadProgressFill = document.getElementById("download-progress-fill");
   const downloadProgressStage = document.getElementById("download-progress-stage");
 
+  if (activeMainTab !== "capture") {
+    if (clipOn || extractOn) {
+      await switchMainTab("download");
+    } else if (generateOn) {
+      await switchMainTab("generate");
+    } else if (window.MindGraphPopupJob) {
+      await switchMainTab(await window.MindGraphPopupJob.readTab());
+    }
+  }
+  if (popupJobs) {
+    await popupJobs.paint();
+  }
+
   /** @type {Array<object>} */
   let previewSmartEduAssets = [];
 
@@ -893,6 +1180,7 @@ async function startPopup() {
     const host = preview.host || { id: "generic", label: "网页", engine: "dom-article" };
     const resolvedPageUrl = preview.pageUrl || tab.url || "";
     if (host.id === "generic") {
+      docExtractSection.hidden = true;
       const videoBlock = document.getElementById("download-video");
       if (downloadUnsupported && (!videoBlock || videoBlock.hidden)) {
         downloadUnsupported.hidden = false;
@@ -928,6 +1216,9 @@ async function startPopup() {
       const docAssets = Array.isArray(preview.assets) ? preview.assets : [];
       if (docAssets.length) {
         renderSmartEduAssetChecklist(docAssets);
+      } else if (smarteduAssetList) {
+        smarteduAssetList.textContent = "";
+        previewSmartEduAssets = [];
       }
     }
     docExtractSection.hidden = false;
@@ -954,6 +1245,9 @@ async function startPopup() {
   function scheduleExtractPreviewRefresh() {
     if (activeMainTab === "generate") {
       void refreshLibraryLinkForActiveTab();
+      if (generateVideo) {
+        void generateVideo.refresh();
+      }
     }
     if (activeMainTab !== "download") {
       return;
@@ -972,7 +1266,7 @@ async function startPopup() {
 
   chrome.tabs.onActivated.addListener(scheduleExtractPreviewRefresh);
   chrome.tabs.onUpdated.addListener((_tabId, changeInfo) => {
-    if (changeInfo.url || changeInfo.status === "complete") {
+    if (changeInfo.url) {
       scheduleExtractPreviewRefresh();
     }
   });
@@ -999,7 +1293,8 @@ async function startPopup() {
       const span = document.createElement("span");
       span.className = "field-row-label";
       const name = asset.title || asset.alias || `Asset ${idx + 1}`;
-      span.textContent = asset.localKind === "m3u8" ? `${name} · MP4` : name;
+      const kindSuffix = asset.localKind === "m3u8" ? " · MP4" : asset.localKind === "page-images" ? " · ZIP" : "";
+      span.textContent = `${name}${kindSuffix}`;
       label.appendChild(box);
       label.appendChild(span);
       smarteduAssetList.appendChild(label);
@@ -1021,7 +1316,53 @@ async function startPopup() {
   }
 
   /**
+   * @param {string | undefined} url
+   * @returns {boolean}
+   */
+  function isSmartEduPageUrl(url) {
+    try {
+      const host = new URL(url || "").hostname.toLowerCase();
+      return host === "smartedu.cn" || host.endsWith(".smartedu.cn");
+    } catch {
+      return false;
+    }
+  }
+
+  /**
+   * @param {chrome.tabs.Tab} tab
+   * @returns {object}
+   */
+  function smartEduFallbackPreview(tab) {
+    return {
+      host: { id: "smartedu", label: "国家智慧教育", engine: "api-binary", prep: [] },
+      title: tab.title || "",
+      assets: [],
+      smarteduTokenSet: false,
+      pageUrl: tab.url || "",
+    };
+  }
+
+  /**
+   * @param {chrome.tabs.Tab} tab
+   * @returns {Promise<object | null>}
+   */
+  function requestExtractPreview(tab) {
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => resolve(null), 12000);
+      chrome.runtime.sendMessage(
+        { type: "PREVIEW_EXTRACT", pageUrl: tab.url, tabId: tab.id },
+        (res) => {
+          clearTimeout(timer);
+          void chrome.runtime.lastError;
+          resolve(res || null);
+        },
+      );
+    });
+  }
+
+  /**
    * Show extract UI when the active tab matches a known host (not generic-only).
+   * SmartEdu paints immediately; the asset list fills when preview returns.
    * @returns {Promise<void>}
    */
   async function loadExtractPreview() {
@@ -1030,24 +1371,18 @@ async function startPopup() {
     }
     const generation = extractPreviewGeneration + 1;
     extractPreviewGeneration = generation;
-    if (smarteduPanel) {
-      smarteduPanel.hidden = true;
-    }
     if (docExtractPages) {
       docExtractPages.hidden = true;
     }
     if (downloadUnsupported) {
       downloadUnsupported.hidden = true;
     }
-    if (docExtractActiveTab) {
-      docExtractActiveTab.textContent = "";
-    }
-    docExtractSection.hidden = true;
     const tab = await getActiveContentTab();
     if (generation !== extractPreviewGeneration) {
       return;
     }
     if (!tab?.id || !tab.url || MindGraphShared.isRestrictedTabUrl(tab.url)) {
+      docExtractSection.hidden = true;
       if (downloadUnsupported) {
         downloadUnsupported.hidden = false;
       }
@@ -1058,21 +1393,30 @@ async function startPopup() {
       applyExtractPreview(extractPreviewCache, tab);
       return;
     }
-    const preview = await new Promise((resolve) => {
-      chrome.runtime.sendMessage(
-        { type: "PREVIEW_EXTRACT", pageUrl: tab.url, tabId: tab.id },
-        (res) => {
-          void chrome.runtime.lastError;
-          resolve(res || { host: { id: "generic" } });
-        },
-      );
-    });
+    if (isSmartEduPageUrl(tab.url)) {
+      docExtractSection.hidden = false;
+      if (smarteduPanel) {
+        smarteduPanel.hidden = false;
+      }
+      docExtractDetected.textContent = t("statusWorking");
+      if (docExtractTitle) {
+        docExtractTitle.textContent = tab.title || "";
+      }
+    } else {
+      docExtractSection.hidden = true;
+    }
+    const preview = await requestExtractPreview(tab);
     if (generation !== extractPreviewGeneration) {
       return;
     }
+    const resolved = preview && preview.host
+      ? preview
+      : isSmartEduPageUrl(tab.url)
+        ? smartEduFallbackPreview(tab)
+        : { host: { id: "generic" }, pageUrl: tab.url };
     extractPreviewCacheKey = cacheKey;
-    extractPreviewCache = preview;
-    applyExtractPreview(preview, tab);
+    extractPreviewCache = resolved;
+    applyExtractPreview(resolved, tab);
   }
 
   if (btnSyncSmartEduToken) {
@@ -1191,7 +1535,8 @@ async function startPopup() {
             return;
           }
           if (msg.type === "extractProgress" && typeof msg.stage === "string") {
-            setDownloadExtractProgressStage(msg.stage);
+            const detail = typeof msg.total === "number" ? { done: msg.done, total: msg.total } : undefined;
+            setDownloadExtractProgressStage(msg.stage, detail);
           } else if (msg.type === "extractResult") {
             finish(msg);
           }
@@ -1226,6 +1571,7 @@ async function startPopup() {
         notifyGenerateError(statusEl, "errSettingsIncomplete");
         return;
       }
+      generateFromVideo = false;
       setProgressVisible(true);
       if (progressFill) {
         progressFill.style.width = "0%";
@@ -1234,7 +1580,13 @@ async function startPopup() {
       if (progressStage) {
         progressStage.textContent = t("statusWorking");
       }
-      btnGenerate.disabled = true;
+      const setGenerateBusy = (busy) => {
+        btnGenerate.disabled = busy;
+        if (generateVideo) {
+          generateVideo.setBusy(busy);
+        }
+      };
+      setGenerateBusy(true);
       setMainTabsDisabled(true);
 
       let port;
@@ -1263,7 +1615,7 @@ async function startPopup() {
           return;
         }
         if (msg.type === "progress" && typeof msg.stage === "string" && STAGE_I18N[msg.stage]) {
-          setProgressStage(msg.stage);
+          setProgressStage(msg.stage, msg);
         } else if (msg.type === "result") {
           completed = true;
           cleanup();
@@ -1282,7 +1634,7 @@ async function startPopup() {
             console.error("[MindGraph] generate failed", msg.error);
             setStatus(statusEl, userFacingError(msg.error), "err");
           }
-          btnGenerate.disabled = false;
+          setGenerateBusy(false);
           setMainTabsDisabled(false);
         }
       };
@@ -1301,7 +1653,7 @@ async function startPopup() {
             : t("errPortDisconnected"),
           "err",
         );
-        btnGenerate.disabled = false;
+        setGenerateBusy(false);
         setMainTabsDisabled(false);
       };
 
@@ -1312,21 +1664,24 @@ async function startPopup() {
         console.error("[MindGraph] tabs.query", e);
         setProgressVisible(false);
         setStatus(statusEl, e?.message || String(e), "err");
-        btnGenerate.disabled = false;
+        setGenerateBusy(false);
         setMainTabsDisabled(false);
         return;
       }
       if (!tab?.id) {
         setProgressVisible(false);
         setStatus(statusEl, t("errNoTab"), "err");
-        btnGenerate.disabled = false;
+        setGenerateBusy(false);
         setMainTabsDisabled(false);
         return;
       }
 
       await MindGraphShared.pingServiceWorker();
 
-      const connectName = `${MindGraphShared.MINDMAP_GENERATE_PORT}-${tab.id}`;
+      const connectName = MindGraphShared.mindmapGeneratePortName(
+        tab.id,
+        Boolean(generateVideo && generateVideo.includeVideo()),
+      );
       try {
         port = chrome.runtime.connect({ name: connectName });
       } catch (e) {
@@ -1336,7 +1691,7 @@ async function startPopup() {
           e?.message ? `${t("errPortDisconnected")} (${e.message})` : t("errPortDisconnected"),
           "err",
         );
-        btnGenerate.disabled = false;
+        setGenerateBusy(false);
         setMainTabsDisabled(false);
         return;
       }

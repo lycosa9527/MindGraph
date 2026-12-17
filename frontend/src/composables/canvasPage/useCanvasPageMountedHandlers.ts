@@ -1,11 +1,10 @@
 /**
  * useCanvasPageMountedHandlers
  *
- * Registers the three large ``eventBus.onWithOwner`` blocks that belong to
- * CanvasPage's ``onMounted`` lifecycle:
- *   - snapshot:requested  → snapshot capture flow (guests skipped during collab)
+ * Registers CanvasPage ``eventBus.onWithOwner`` blocks:
  *   - node_editor:tab_pressed → concept-map focus and root-concept review
  *   - diagramBrainstorm:opened  → AI brainstorm session start
+ * History capture lives in ``useDiagramSnapshotCapture`` (desktop and mobile).
  *
  * All listeners are registered under the ``'CanvasPage'`` owner so they are
  * torn down by ``eventBus.removeAllListenersForOwner('CanvasPage')`` in
@@ -13,16 +12,13 @@
  */
 import { type ComputedRef, nextTick, onMounted } from 'vue'
 
-import { useLanguage, useNotifications, useSnapshotHistory } from '@/composables'
+import { useNotifications, useSnapshotHistory } from '@/composables'
+import { useDiagramSnapshotCapture } from '@/composables/canvasPage/useDiagramSnapshotCapture'
 import { eventBus } from '@/composables/core/useEventBus'
-import { canMutateDiagramSnapshots } from '@/composables/editor/diagramSnapshotVersions'
-import { SAVE } from '@/config'
 import { useAuthStore, useDiagramStore } from '@/stores'
 import { useConceptMapFocusReviewStore } from '@/stores/conceptMapFocusReview'
 import { useConceptMapRootConceptReviewStore } from '@/stores/conceptMapRootConceptReview'
-import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
 import { getTopicRootConceptTargetId } from '@/utils/conceptMapTopicRootEdge'
-import { getDiagramPersistBaseSpec } from '@/utils/diagramPersistBaseSpec'
 
 export function useCanvasPageMountedHandlers(options: {
   snapshotHistory: ReturnType<typeof useSnapshotHistory>
@@ -31,70 +27,15 @@ export function useCanvasPageMountedHandlers(options: {
 }) {
   const { snapshotHistory, startDiagramBrainstormSession, isDiagramOwner } = options
 
+  useDiagramSnapshotCapture({ snapshotHistory, isDiagramOwner })
+
   const diagramStore = useDiagramStore()
-  const savedDiagramsStore = useSavedDiagramsStore()
   const authStore = useAuthStore()
   const focusReviewStore = useConceptMapFocusReviewStore()
   const rootConceptReviewStore = useConceptMapRootConceptReviewStore()
   const notify = useNotifications()
-  const { t } = useLanguage()
 
   onMounted(() => {
-    // ── snapshot:requested ────────────────────────────────────────────────
-    eventBus.onWithOwner(
-      'snapshot:requested',
-      async (data) => {
-        if (
-          !canMutateDiagramSnapshots({
-            collabSessionActive: diagramStore.collabSessionActive,
-            isDiagramOwner: isDiagramOwner?.value,
-          })
-        ) {
-          return
-        }
-        const diagramId = savedDiagramsStore.activeDiagramId
-        if (!diagramId) return
-        const spec = getDiagramPersistBaseSpec()
-        if (!spec) return
-        const result = await snapshotHistory.takeSnapshot(diagramId, spec)
-        if (!result) return
-        if (result.ok) {
-          if (!data.silent) {
-            notify.successKey('canvas.toolbar.snapshotTaken', { n: result.snapshot.version_number })
-          }
-          return
-        }
-        const { status, message } = result
-        if (status === 413) {
-          notify.errorKey('canvas.toolbar.snapshotTooLarge', { max: SAVE.MAX_SPEC_SIZE_KB })
-          return
-        }
-        if (status === 429) {
-          notify.errorKey('canvas.toolbar.snapshotRateLimited')
-          return
-        }
-        if (status === 404) {
-          notify.errorKey('canvas.toolbar.snapshotDiagramNotFound')
-          return
-        }
-        if (status === 409) {
-          const hint = message.toLowerCase()
-          if (hint.includes('save the diagram') || hint.includes('saved to the database')) {
-            notify.errorKey('canvas.toolbar.snapshotSaveFirst')
-          } else {
-            notify.error(message || t('canvas.toolbar.snapshotConflict'))
-          }
-          return
-        }
-        if (message) {
-          notify.error(message)
-          return
-        }
-        notify.errorKey('canvas.toolbar.snapshotFailed')
-      },
-      'CanvasPage'
-    )
-
     // ── node_editor:tab_pressed ──────────────────────────────────────────
     eventBus.onWithOwner(
       'node_editor:tab_pressed',

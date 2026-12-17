@@ -10,7 +10,6 @@ from datetime import UTC, datetime
 from typing import Optional, Sequence
 
 from sqlalchemy import func, or_, select
-from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from models.domain.markets import (
@@ -20,17 +19,34 @@ from models.domain.markets import (
     MarketPayment,
     MarketSubscription,
 )
-from models.domain.auth import User
-
 from .base import BaseRepository
+
+CATALOG_KINDS = ("template", "course", "subscription_plan")
 
 
 class MarketListingRepository(BaseRepository[MarketListing]):
+    """Sellable market listings; internal coin quotes and seeded demos are not SKUs."""
+
     model = MarketListing
+
+    @staticmethod
+    def _catalog():
+        return select(MarketListing).where(
+            MarketListing.is_active.is_(True),
+            MarketListing.listing_kind.in_(CATALOG_KINDS),
+            ~MarketListing.slug.startswith("demo-"),
+            MarketListing.price_minor > 0,
+            MarketListing.currency == "CNY",
+        )
+
+    async def get_sellable(self, listing_id: int) -> Optional[MarketListing]:
+        """Use the same catalog rules at checkout and when browsing."""
+        return (await self.session.execute(self._catalog().where(MarketListing.id == listing_id))).scalar_one_or_none()
 
     async def list_active(
         self,
         *,
+        include_subscriptions: bool = False,
         listing_kind: Optional[str] = None,
         scene: Optional[str] = None,
         subject: Optional[str] = None,
@@ -44,7 +60,9 @@ class MarketListingRepository(BaseRepository[MarketListing]):
         Prefer ``after_id`` (id of the last row returned) over ``offset`` for
         keyset pagination; ``offset`` remains for backwards compatibility.
         """
-        stmt = select(MarketListing).where(MarketListing.is_active.is_(True))
+        stmt = self._catalog()
+        if not include_subscriptions:
+            stmt = stmt.where(MarketListing.listing_kind != "subscription_plan")
         if listing_kind:
             stmt = stmt.where(MarketListing.listing_kind == listing_kind)
         if scene and scene != "全部":
@@ -61,18 +79,29 @@ class MarketListingRepository(BaseRepository[MarketListing]):
         result = await self.session.execute(stmt)
         return result.scalars().all()
 
-    async def get_by_slug(self, slug: str) -> Optional[MarketListing]:
+
+class MarketOrderRepository(BaseRepository[MarketOrder]):
+    """Buyer order history and settlement lookups."""
+
+    model = MarketOrder
+
+    async def lock_by_out_trade_no(self, out_trade_no: str) -> Optional[MarketOrder]:
+        """Refresh stale ORM state after waiting for another settlement transaction."""
         result = await self.session.execute(
-            select(MarketListing).where(MarketListing.slug == slug, MarketListing.is_active.is_(True))
+            select(MarketOrder)
+            .where(MarketOrder.out_trade_no == out_trade_no)
+            .with_for_update()
+            .execution_options(populate_existing=True)
         )
         return result.scalar_one_or_none()
 
-
-class MarketOrderRepository(BaseRepository[MarketOrder]):
-    model = MarketOrder
-
-    async def get_by_out_trade_no(self, out_trade_no: str) -> Optional[MarketOrder]:
-        result = await self.session.execute(select(MarketOrder).where(MarketOrder.out_trade_no == out_trade_no))
+    async def get_for_buyer(self, order_id: int, user_id: int) -> Optional[MarketOrder]:
+        """Load the order and listing only for the specified buyer."""
+        result = await self.session.execute(
+            select(MarketOrder)
+            .where(MarketOrder.id == order_id, MarketOrder.user_id == user_id)
+            .execution_options(populate_existing=True)
+        )
         return result.scalar_one_or_none()
 
     async def list_for_user(
@@ -89,7 +118,10 @@ class MarketOrderRepository(BaseRepository[MarketOrder]):
             conditions.append(MarketOrder.id < before_id)
         stmt = (
             select(MarketOrder)
-            .options(selectinload(MarketOrder.listing))
+            .options(
+                selectinload(MarketOrder.listing),
+                selectinload(MarketOrder.payment),
+            )
             .where(*conditions)
             .order_by(MarketOrder.id.desc())
             .limit(limit)
@@ -128,6 +160,7 @@ class MarketOrderRepository(BaseRepository[MarketOrder]):
         return result.scalars().all()
 
     async def count_admin(self, *, status: Optional[str] = None) -> int:
+        """Count orders for the admin summary."""
         stmt = select(func.count()).select_from(MarketOrder)
         if status:
             stmt = stmt.where(MarketOrder.status == status)
@@ -136,41 +169,25 @@ class MarketOrderRepository(BaseRepository[MarketOrder]):
 
 
 class MarketPaymentRepository(BaseRepository[MarketPayment]):
+    """Lookup of previously settled gateway transactions."""
+
     model = MarketPayment
 
-    async def get_by_notify_id(self, notify_id: str) -> Optional[MarketPayment]:
-        if not notify_id:
-            return None
-        result = await self.session.execute(select(MarketPayment).where(MarketPayment.notify_id == notify_id))
-        return result.scalar_one_or_none()
+    async def already_recorded(self, trade_no: str, notify_id: str | None) -> bool:
+        """An unsettled order cannot use an already recorded trade or delivery."""
+        match = MarketPayment.trade_no == trade_no
+        if notify_id:
+            match = or_(match, MarketPayment.notify_id == notify_id)
+        return await self.exists(match)
 
 
 class MarketEntitlementRepository(BaseRepository[MarketEntitlement]):
+    """Access grants from settled orders."""
+
     model = MarketEntitlement
 
-    @staticmethod
-    def is_row_active(row: Optional[MarketEntitlement]) -> bool:
-        if row is None:
-            return False
-        if row.expires_at is None:
-            return True
-        now = datetime.now(UTC).replace(tzinfo=None)
-        return row.expires_at > now
-
-    async def get_for_user_listing(self, user_id: int, listing_id: int) -> Optional[MarketEntitlement]:
-        result = await self.session.execute(
-            select(MarketEntitlement).where(
-                MarketEntitlement.user_id == user_id,
-                MarketEntitlement.listing_id == listing_id,
-            )
-        )
-        return result.scalar_one_or_none()
-
-    async def has_entitlement(self, user_id: int, listing_id: int) -> bool:
-        row = await self.get_for_user_listing(user_id, listing_id)
-        return self.is_row_active(row)
-
     async def list_active_for_user(self, user_id: int) -> Sequence[MarketEntitlement]:
+        """List unexpired purchases."""
         now = datetime.now(UTC).replace(tzinfo=None)
         result = await self.session.execute(
             select(MarketEntitlement)
@@ -185,9 +202,12 @@ class MarketEntitlementRepository(BaseRepository[MarketEntitlement]):
 
 
 class MarketSubscriptionRepository(BaseRepository[MarketSubscription]):
+    """Subscription intent and agreement lookups."""
+
     model = MarketSubscription
 
     async def get_open_for_user_listing(self, user_id: int, listing_id: int) -> Optional[MarketSubscription]:
+        """Find the most recent unclosed intent."""
         result = await self.session.execute(
             select(MarketSubscription)
             .options(selectinload(MarketSubscription.listing))
@@ -201,23 +221,19 @@ class MarketSubscriptionRepository(BaseRepository[MarketSubscription]):
         )
         return result.scalar_one_or_none()
 
-    async def get_by_external_agreement_no(self, external_agreement_no: str) -> Optional[MarketSubscription]:
-        result = await self.session.execute(
-            select(MarketSubscription)
-            .options(selectinload(MarketSubscription.listing))
-            .where(MarketSubscription.external_agreement_no == external_agreement_no)
-        )
-        return result.scalar_one_or_none()
-
     async def get_by_agreement_id(self, agreement_no: str) -> Optional[MarketSubscription]:
+        """Serialize charges and cancellation on the agreement."""
         result = await self.session.execute(
             select(MarketSubscription)
             .options(selectinload(MarketSubscription.listing))
             .where(MarketSubscription.alipay_agreement_id == agreement_no)
+            .with_for_update()
+            .execution_options(populate_existing=True)
         )
         return result.scalar_one_or_none()
 
     async def list_for_user(self, user_id: int) -> Sequence[MarketSubscription]:
+        """List buyer subscriptions newest first."""
         result = await self.session.execute(
             select(MarketSubscription)
             .options(selectinload(MarketSubscription.listing))
@@ -246,20 +262,3 @@ class MarketSubscriptionRepository(BaseRepository[MarketSubscription]):
             stmt = stmt.offset(offset)
         result = await self.session.execute(stmt)
         return result.scalars().all()
-
-
-class MarketUserLookup:
-    """Minimal user fields for admin responses."""
-
-    @staticmethod
-    async def get_email_or_phone(session: AsyncSession, user_id: int) -> Optional[str]:
-        result = await session.execute(select(User.email, User.phone).where(User.id == user_id))
-        row = result.one_or_none()
-        if row is None:
-            return None
-        email, phone = row[0], row[1]
-        if email:
-            return str(email)
-        if phone:
-            return str(phone)
-        return None

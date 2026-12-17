@@ -29,6 +29,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   select: [overlay: TrainingStepOverlay]
   remove: [overlay: TrainingStepOverlay]
+  contextmenu: [index: number, event: MouseEvent]
 }>()
 
 const rootRef = ref<HTMLElement | null>(null)
@@ -235,6 +236,7 @@ onUnmounted(() => {
         ]"
         :style="{ ...holeStyle(row.overlay), ...motionStyle(row.overlay) }"
         @pointerdown="startDrag(row.index, $event)"
+        @contextmenu="emit('contextmenu', row.index, $event)"
       />
       <div
         v-for="row in spots"

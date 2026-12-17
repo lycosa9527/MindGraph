@@ -21,7 +21,6 @@ from models.requests.requests_knowledge_space import (
     DocSummarySessionClearRequest,
     DocSummarySessionStartRequest,
 )
-from models.responses import PackageResponse
 from services.knowledge.chat_handoff_service import revoke_waiting_handoffs_for_package
 from services.knowledge.doc_summary_ingest import DOC_SUMMARY_SOURCE, DocSummaryIngestService
 from services.knowledge.doc_summary_limits import (
@@ -29,6 +28,7 @@ from services.knowledge.doc_summary_limits import (
     storage_conflict_detail,
 )
 from services.knowledge.knowledge_package_service import KnowledgePackageService
+from services.knowledge.package_status import package_to_response
 from services.monitoring.module_activity import schedule_module_activity
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS, DATABASE_ERRORS
 from utils.auth import get_current_user
@@ -59,23 +59,6 @@ class DocSummaryExtractedContentResponse(BaseModel):
     source_filename: Optional[str] = None
 
 
-def _package_response(package: Any, stats: dict) -> PackageResponse:
-    total = stats.get("total", 0)
-    completed = stats.get("completed", 0)
-    status = "empty" if total == 0 else ("completed" if completed >= total else "processing")
-    return PackageResponse(
-        id=package.id,
-        name=package.name,
-        diagram_id=package.diagram_id,
-        source=package.source,
-        status=status,
-        document_count=total,
-        completed_count=completed,
-        created_at=package.created_at.isoformat(),
-        updated_at=package.updated_at.isoformat(),
-    )
-
-
 async def resolve_owned_extracted(
     *,
     db: AsyncSession,
@@ -100,7 +83,9 @@ async def resolve_owned_extracted(
 
     ingest = DocSummaryIngestService(db, user_id)
     try:
-        markdown = await ingest.fetch_package_markdown(package_id)
+        extract = await ingest.fetch_package_extract(package_id)
+    except OSError as exc:
+        raise HTTPException(status_code=503, detail="Storage temporarily unavailable") from exc
     except DocSummaryStorageConflictError as exc:
         return {
             "allowed": True,
@@ -112,9 +97,7 @@ async def resolve_owned_extracted(
             "storage_conflict": True,
         }
 
-    documents = await ingest.list_package_documents(package_id)
-    completed = next((doc for doc in documents if doc.status == "completed"), None)
-    if completed is None or not markdown:
+    if not extract:
         return {
             "allowed": True,
             "reason": "no_extracted_content",
@@ -122,7 +105,7 @@ async def resolve_owned_extracted(
             "has_content": False,
         }
 
-    meta = completed.doc_metadata or {}
+    markdown, meta = extract
     return {
         "allowed": True,
         "package_id": package_id,
@@ -130,7 +113,7 @@ async def resolve_owned_extracted(
         "storage": meta.get("storage"),
         "has_content": True,
         "markdown": markdown,
-        "source_filename": meta.get("source_filename") or completed.file_name,
+        "source_filename": meta.get("source_filename"),
     }
 
 
@@ -139,7 +122,7 @@ async def start_doc_summary_session(
     request: DocSummarySessionStartRequest,
     http_request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Resume or create the Document Summary package for the current canvas session."""
     service = KnowledgePackageService(db, current_user.id)
@@ -164,8 +147,7 @@ async def start_doc_summary_session(
             diagram_id=request.diagram_id,
         )
         stats_map = await service.get_package_stats([package.id])
-        stats = stats_map.get(package.id, {"total": 0, "completed": 0})
-        return _package_response(package, stats)
+        return package_to_response(package, current_user.id, stats_map.get(package.id, {}))
     except ValueError as exc:
         detail = str(exc)
         if detail == "No Document Summary package for this session":
@@ -180,7 +162,7 @@ async def start_doc_summary_session(
 async def clear_doc_summary_session(
     request: DocSummarySessionClearRequest,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Delete the Document Summary package for a canvas reset (COS extract included)."""
     service = KnowledgePackageService(db, current_user.id)
@@ -214,7 +196,7 @@ async def clear_doc_summary_session(
 async def authorize_extracted_access(
     package_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Ask: is this caller allowed to use this package's extracted COS object?"""
     try:
@@ -255,13 +237,15 @@ async def get_extracted_markdown(
     package_id: int,
     ingest_source: Optional[str] = Query(default=None, max_length=32),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Return extracted markdown only after ownership checks out (server-side COS fetch)."""
     if ingest_source == "voice_notes":
         try:
             ingest = DocSummaryIngestService(db, current_user.id)
-            markdown = await ingest.fetch_source_markdown(package_id, "voice_notes")
+            extract = await ingest.fetch_package_extract(package_id, "voice_notes")
+        except OSError as exc:
+            raise HTTPException(status_code=503, detail="Storage temporarily unavailable") from exc
         except DocSummaryStorageConflictError as exc:
             raise HTTPException(
                 status_code=409,
@@ -280,11 +264,11 @@ async def get_extracted_markdown(
                 exc,
             )
             raise HTTPException(status_code=500, detail="Fetch failed") from exc
-        if not markdown:
+        if not extract:
             raise HTTPException(status_code=404, detail="No extracted content in package yet")
         return DocSummaryExtractedContentResponse(
             package_id=package_id,
-            markdown=markdown,
+            markdown=extract[0],
         )
 
     try:

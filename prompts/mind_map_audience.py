@@ -20,45 +20,45 @@ MIND_MAP_AUDIENCE_ZH: dict[str, Optional[str]] = {
     "general": None,
     "primary": (
         "请按「小学」专业程度生成内容。\n"
+        "节点：每个节点只写高度概括的短语（名词或名词短语），禁止完整句子和解释。各专业程度字数同一量级，差异只在术语。\n"
         "用语：只用日常具体词，禁止术语、抽象概念名和英文缩写。\n"
-        "句子：短句；每条宜在十余字内，能朗读给小学生听。\n"
         "前提：只假设生活常识，不假设任何学科基础。\n"
-        "深度：能指认、举例、说“是什么”；不要原理、分类框架或因果链。"
+        "深度：只选能指认的事物和例子；不要原理、分类框架或因果链。"
     ),
     "junior": (
         "请按「初中」专业程度生成内容。\n"
-        "用语：清晰白话；可少量学科词，首次出现用生活说法带过。\n"
-        "句子：短到中等，一层意思一句。\n"
+        "节点：每个节点只写高度概括的短语（名词或名词短语），禁止完整句子和解释。各专业程度字数同一量级，差异只在术语。\n"
+        "用语：清晰白话；可少量学科词，不另加解释。\n"
         "前提：假设义务教育常识，不假设高中专项。\n"
-        "深度：覆盖是什么、简单分类与直接用途；少谈争议与理论模型。"
+        "深度：选「是什么、简单分类、直接用途」；少选争议与理论模型。"
     ),
     "senior": (
         "请按「高中」专业程度生成内容。\n"
+        "节点：每个节点只写高度概括的短语（名词或名词短语），禁止完整句子和解释。各专业程度字数同一量级，差异只在术语。\n"
         "用语：可用规范学科用语，少科普铺垫。\n"
-        "句子：完整，把概念关系写清楚。\n"
         "前提：假设高中该科常见概念。\n"
-        "深度：抽象完整；写清因果、对比与适用条件；不要大学论文腔。"
+        "深度：用因果、对比、适用条件对应的学科术语命名；不要大学论文腔。"
     ),
     "university": (
         "请按「大学」专业程度生成内容。\n"
+        "节点：每个节点只写高度概括的短语（名词或名词短语），禁止完整句子和解释。各专业程度字数同一量级，差异只在术语。\n"
         "用语：用学科术语与理论视角，不必解释入门词。\n"
-        "句子：按论证组织，可稍长。\n"
         "前提：假设本科通识与该科基础。\n"
-        "深度：按学科框架写机制、证据与限度；可点出模型或流派，避免中小学教案口吻。"
+        "深度：选机制、证据、限度、模型或流派的名称；避免中小学教案口吻。"
     ),
     "adult": (
         "请按「成人」专业程度生成内容。\n"
+        "节点：每个节点只写高度概括的短语（名词或名词短语），禁止完整句子和解释。各专业程度字数同一量级，差异只在术语。\n"
         "用语：清晰专业，少课堂口吻。\n"
-        "句子：直接，面向做事。\n"
         "前提：假设职场常识，不假设学历阶梯。\n"
-        "深度：侧重场景、决策与利弊；少定理推导与考试知识点罗列。"
+        "深度：选场景、决策、利弊对应的术语；少选定理与考点。"
     ),
     "expert": (
         "请按「专家」专业程度生成内容。\n"
+        "节点：每个节点只写高度概括的短语（名词或名词短语），禁止完整句子和解释。各专业程度字数同一量级，差异只在术语。\n"
         "用语：领域术语，禁止科普开场。\n"
-        "句子：密、准、短，去掉过渡句。\n"
         "前提：假设同行背景。\n"
-        "深度：写机制、边界、争议与反例；不要定义课、类比故事或教学脚手架。"
+        "深度：选机制、边界、争议、反例对应的术语；不要定义、类比故事或教学脚手架。"
     ),
 }
 
@@ -67,48 +67,62 @@ MIND_MAP_AUDIENCE_EN: dict[str, Optional[str]] = {
     "general": None,
     "primary": (
         "Write this content for a primary-school classroom.\n"
+        "Nodes: every node is a highly compressed phrase (a noun or noun phrase). "
+        "Never a full sentence or an explanation. Keep the same length at every level; "
+        "levels differ only in the terms.\n"
         "Voice: everyday concrete words only — no jargon, abstract labels, or acronyms.\n"
-        "Length: short sentences; each line should be easy to read aloud to a child.\n"
         "Assume: daily life only. Do not assume any subject background.\n"
-        "Depth: name things and give examples. No mechanisms, taxonomies, or cause-and-effect chains."
+        "Depth: choose things a child can point to, and examples. "
+        "No mechanisms, taxonomies, or cause-and-effect chains."
     ),
     "junior": (
         "Write this content for a middle-school classroom.\n"
-        "Voice: clear everyday language. A light subject word is fine if you gloss it on first use.\n"
-        "Length: short to medium sentences; one idea per sentence.\n"
+        "Nodes: every node is a highly compressed phrase (a noun or noun phrase). "
+        "Never a full sentence or an explanation. Keep the same length at every level; "
+        "levels differ only in the terms.\n"
+        "Voice: clear everyday language. A few subject words are fine. Do not add a gloss.\n"
         "Assume: general compulsory-education knowledge. Do not assume high-school specialization.\n"
-        "Depth: what it is, simple grouping, and direct use. Little debate or theoretical models."
+        "Depth: choose what it is, a simple grouping, or a direct use. "
+        "Few debates or theoretical models."
     ),
     "senior": (
         "Write this content for a high-school classroom.\n"
+        "Nodes: every node is a highly compressed phrase (a noun or noun phrase). "
+        "Never a full sentence or an explanation. Keep the same length at every level; "
+        "levels differ only in the terms.\n"
         "Voice: standard subject terminology is fine. Skip popular-science padding.\n"
-        "Length: complete sentences that make relationships explicit.\n"
         "Assume: common high-school concepts in the subject.\n"
-        "Depth: be abstract and complete — cause and effect, contrast, and when it applies. "
+        "Depth: name cause and effect, contrast, and conditions of use with subject terms. "
         "Not a university paper."
     ),
     "university": (
         "Write this content for a university course.\n"
+        "Nodes: every node is a highly compressed phrase (a noun or noun phrase). "
+        "Never a full sentence or an explanation. Keep the same length at every level; "
+        "levels differ only in the terms.\n"
         "Voice: disciplinary and academic terms. Do not define introductory words.\n"
-        "Length: organize as an argument; slightly longer sentences are fine.\n"
         "Assume: undergraduate literacy and the basics of the field.\n"
-        "Depth: use a disciplinary frame — mechanism, evidence, and limits. Name models or schools. "
+        "Depth: choose names for mechanisms, evidence, limits, models, or schools. "
         "No K–12 lesson tone."
     ),
     "adult": (
         "Write this content for adult professionals at work.\n"
+        "Nodes: every node is a highly compressed phrase (a noun or noun phrase). "
+        "Never a full sentence or an explanation. Keep the same length at every level; "
+        "levels differ only in the terms.\n"
         "Voice: clear and professional. Little classroom tone.\n"
-        "Length: direct and action-oriented.\n"
         "Assume: workplace common sense. Do not assume a school-stage ladder.\n"
-        "Depth: scenarios, decisions, and trade-offs. Little theorem-proving or exam-point lists."
+        "Depth: choose terms for scenarios, decisions, and trade-offs. Few theorems or exam points."
     ),
     "expert": (
         "Write this content for an expert peer.\n"
+        "Nodes: every node is a highly compressed phrase (a noun or noun phrase). "
+        "Never a full sentence or an explanation. Keep the same length at every level; "
+        "levels differ only in the terms.\n"
         "Voice: domain terminology. No popular-science opening.\n"
-        "Length: dense, precise, and short. Drop transition filler.\n"
         "Assume: a colleague in the field.\n"
-        "Depth: mechanisms, bounds, disagreements, and counterexamples. "
-        "No definition lessons, analogy stories, or teaching scaffolds."
+        "Depth: choose terms for mechanisms, bounds, disagreements, and counterexamples. "
+        "No definitions, analogy stories, or teaching scaffolds."
     ),
 }
 

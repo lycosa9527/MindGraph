@@ -100,7 +100,7 @@ export function useKittyDesktopActionPoll(): void {
     return featureFlagsStore.getFeatureKittyAgent()
   }
 
-  /** Elect a desktop poll leader only when this surface could actually poll. */
+  /** Hold the wake stream only on a signed-in desktop tab. */
   function pollLeaderEligible(): boolean {
     return (
       kittyFeatureEnabled() &&

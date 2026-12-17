@@ -6,7 +6,7 @@ import {
   resolveDoubleBubbleAddSelectionKind,
 } from '@/utils/doubleBubbleAddHandles'
 
-/** Match `.double-bubble-add-overlay__btn` base size (before e-blackboard scale). */
+/** Match `.double-bubble-add-overlay__btn` base size. */
 const ADD_HANDLE_SIZE = 16
 
 export type DoubleBubbleAddHandlePosition = DoubleBubbleAddHandleLayout
@@ -17,7 +17,7 @@ export function useDoubleBubbleAddPosition(options: {
   selectionKind: Ref<ReturnType<typeof resolveDoubleBubbleAddSelectionKind>>
   /** When false, handles hide immediately (no rAF delay). */
   enabled: Ref<boolean>
-  /** 1 = default; 2 = classroom board. */
+  /** Branch controls stay at 1x in every input mode. */
   controlScale?: Ref<number>
 }) {
   const handles = ref<DoubleBubbleAddHandlePosition[]>([])

@@ -4,10 +4,9 @@ import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import type { BranchMoveGhostPreview } from '@/composables/editor/useBranchMoveDrag'
 import type { DropTarget } from '@/composables/editor/useBranchMoveDrag'
 import { resolveMindMapNodeShape } from '@/config/mindMapDiagramStyles'
-import { orderFlowStepNodes, resolveFlowMapOrientation } from '@/stores/specLoader/flowMapSubsteps'
+import { flowStepInsertionAxis } from '@/stores/specLoader/flowMapSerpentine'
 import type { DiagramNode, NodeStyle } from '@/types'
 import type { MindGraphNode } from '@/types/vueflow'
-import { FLOW_TOPIC_NODE_ID } from '@/utils/flowMapIdentity'
 import { isSessionMindMapV2VisualDesignActive } from '@/utils/mindMapCanvasMode'
 import { type NodeShape, nodeShapeBorderRadius } from '@/utils/nodeShapeStyle'
 
@@ -17,9 +16,6 @@ import {
   TOPIC_NODE_HEIGHT,
   TOPIC_NODE_WIDTH,
 } from './conceptMapLinkPreviewGeometry'
-
-/** Dashed stroke weight; underline targets use this as the rule thickness. */
-const DROP_PREVIEW_STROKE = 4
 
 interface NodeWithDimensions {
   dimensions?: { width?: number; height?: number }
@@ -196,6 +192,20 @@ export function getDropTargetShapeClass(
   return ''
 }
 
+/**
+ * Shape class for the drop preview. Nesting (the dashed box) stays a box on
+ * underline children so it does not collapse into a second insertion line.
+ */
+export function dropPreviewShapeClass(
+  node: MindGraphNode | undefined,
+  targetType: DropTarget['type']
+): string {
+  if (!node) return ''
+  const shape = getDropTargetShapeClass(node)
+  if (shape === 'is-underline' && (targetType === 'child' || targetType === 'topic')) return ''
+  return shape
+}
+
 export function getBranchMoveGhostStyle(state: {
   cursorPos: { x: number; y: number } | null
   ghost: BranchMoveGhostPreview | null
@@ -257,13 +267,13 @@ export function getDropTargetStyle(
 
   if (target.type === 'before' || target.type === 'after') {
     const session = useDiagramSession()
-    const flowNodes = session.data?.nodes ?? []
-    const flowTopic = flowNodes.find((n) => n.id === FLOW_TOPIC_NODE_ID)
-    const flowHorizontal =
-      session.type === 'flow_map' &&
-      resolveFlowMapOrientation(flowTopic ?? {}, orderFlowStepNodes(flowNodes)) === 'horizontal'
-    if (flowHorizontal) {
-      const x = target.type === 'before' ? node.position.x - 2 : node.position.x + nodeW - 2
+    const axis =
+      session.type === 'flow_map'
+        ? flowStepInsertionAxis(session.data?.nodes ?? [])(target.nodeId)
+        : 'vertical'
+    if (axis !== 'vertical') {
+      const left = target.type === (axis === 'rtl' ? 'after' : 'before')
+      const x = left ? node.position.x - 2 : node.position.x + nodeW - 2
       return {
         position: 'absolute',
         left: `${x}px`,
@@ -291,19 +301,6 @@ export function getDropTargetStyle(
   }
 
   const borderRadius = getDropPreviewBorderRadius(node)
-  const shapeClass = getDropTargetShapeClass(node)
-
-  if (shapeClass === 'is-underline') {
-    return {
-      position: 'absolute',
-      left: `${node.position.x}px`,
-      top: `${node.position.y + nodeH - DROP_PREVIEW_STROKE}px`,
-      width: `${nodeW}px`,
-      height: `${DROP_PREVIEW_STROKE}px`,
-      borderRadius: '0px',
-      pointerEvents: 'none',
-    }
-  }
 
   const baseStyle: Record<string, string> = {
     position: 'absolute',

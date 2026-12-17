@@ -28,12 +28,13 @@ import json
 import logging
 from collections.abc import Mapping
 from datetime import UTC, datetime
-from typing import Any, Dict, List, Optional, cast
+from typing import Any, Dict, List, Optional
 
 from sqlalchemy import select
 
 from models.domain.auth import User
 from services.redis.cache.redis_cache_stampede import with_stampede_lock
+from services.redis.cache.redis_hash_fill import EntityHash, invalidate_hash, read_index, warm_hashes
 from services.redis import keys as _keys
 from services.redis.redis_async_client import get_async_redis
 from services.redis.redis_client import is_redis_available
@@ -73,9 +74,6 @@ class UserCache:
     Provides fast user lookups with automatic database fallback.
     Uses write-through pattern: database is source of truth, Redis is cache.
     """
-
-    def __init__(self):
-        """Initialize UserCache instance."""
 
     def _serialize_user(self, user: User) -> Dict[str, str]:
         """
@@ -140,11 +138,7 @@ class UserCache:
         user = User()
         user.id = int(normalized.get("id", "0"))
         user.phone = normalized.get("phone") or None
-        if user.phone == "":
-            user.phone = None
         user.email = normalized.get("email") or None
-        if user.email == "":
-            user.email = None
         user.password_hash = normalized.get("password_hash") or ""
         user.name = normalized.get("name") or None
         org_id_val = normalized.get("organization_id")
@@ -221,56 +215,47 @@ class UserCache:
         return user
 
     async def _read_cached_by_id(self, user_id: int) -> Optional[User]:
-        """Re-read cached user hash by ID without DB fallback (G6 loser path)."""
-        redis = get_async_redis()
-        if redis is None:
+        """Read a current hash only. Leave PostgreSQL fallback to the caller."""
+        if not is_redis_available():
             return None
+        key = _keys.USER_BY_ID.format(user_id=user_id)
         try:
-            cached = await redis.hgetall(_keys.USER_BY_ID.format(user_id=user_id))
-        except REDIS_ERRORS:
-            return None
-        if not cached:
-            return None
-        try:
-            if user_cache_hash_needs_refresh(cached):
+            redis = get_async_redis()
+            if redis is None:
                 return None
-            return self._deserialize_user(cached)
-        except REDIS_ERRORS:
-            return None
-        except (KeyError, ValueError, TypeError):
-            return None
+            cached = await redis.hgetall(key)
+            if not cached:
+                return None
+            if not user_cache_hash_needs_refresh(cached):
+                row = self._deserialize_user(cached)
+                if row.id == user_id:
+                    return row
+            await redis.delete(key)
+        except REDIS_ERRORS as exc:
+            logger.debug("[UserCache] Read failed for ID %s: %s", user_id, exc)
+        return None
 
     async def _read_cached_by_phone(self, phone: str) -> Optional[User]:
-        """Re-read cached user via phone index (G6 loser path)."""
-        redis = get_async_redis()
-        if redis is None:
+        """Validate the secondary index against the cached phone."""
+        if not is_redis_available():
             return None
-        try:
-            user_id_str = await redis.get(_keys.USER_BY_PHONE.format(phone=phone))
-        except REDIS_ERRORS:
-            return None
-        if not user_id_str:
-            return None
-        try:
-            return await self._read_cached_by_id(int(user_id_str))
-        except (ValueError, TypeError):
-            return None
+        return await read_index(
+            get_async_redis(),
+            _keys.USER_BY_PHONE.format(phone=phone),
+            self._read_cached_by_id,
+            lambda row: row.phone == phone,
+        )
 
     async def _read_cached_by_email(self, email: str) -> Optional[User]:
-        """Re-read cached user via email index (G6 loser path)."""
-        redis = get_async_redis()
-        if redis is None:
+        """Validate the secondary index against the cached email."""
+        if not is_redis_available():
             return None
-        try:
-            user_id_str = await redis.get(_keys.USER_BY_EMAIL.format(email=email))
-        except REDIS_ERRORS:
-            return None
-        if not user_id_str:
-            return None
-        try:
-            return await self._read_cached_by_id(int(user_id_str))
-        except (ValueError, TypeError):
-            return None
+        return await read_index(
+            get_async_redis(),
+            _keys.USER_BY_EMAIL.format(email=email),
+            self._read_cached_by_id,
+            lambda row: row.email == email,
+        )
 
     async def _query_database(
         self,
@@ -301,7 +286,7 @@ class UserCache:
                 return None
 
         if user is not None:
-            await self.cache_user(user)
+            await self.cache_user_if_absent(user)
         return user
 
     async def _load_from_database(
@@ -348,289 +333,67 @@ class UserCache:
         return await with_stampede_lock(cache_key, _loader, _reader)
 
     async def get_by_id(self, user_id: int) -> Optional[User]:
-        """
-        Get user by ID with cache lookup and database fallback.
-
-        Args:
-            user_id: User ID
-
-        Returns:
-            User object or None if not found
-        """
-        if not is_redis_available():
-            logger.debug(
-                "[UserCache] Redis unavailable, loading user ID %s from database",
-                user_id,
-            )
-            return await self._load_from_database(user_id=user_id)
-
-        redis = get_async_redis()
-        if not redis:
-            return await self._load_from_database(user_id=user_id)
-
-        try:
-            key = _keys.USER_BY_ID.format(user_id=user_id)
-            cached = await redis.hgetall(key)
-
-            if cached:
-                try:
-                    # Legacy student hashes omitted Learning Space fields; refresh once.
-                    if user_cache_hash_needs_refresh(cached):
-                        return await self._load_from_database(user_id=user_id)
-                    user = self._deserialize_user(cached)
-                    return user
-                except (KeyError, ValueError, TypeError) as e:
-                    logger.error(
-                        "[UserCache] Corrupted cache for user ID %s: %s",
-                        user_id,
-                        e,
-                        exc_info=True,
-                    )
-                    try:
-                        await redis.delete(key)
-                    except REDIS_ERRORS as exc:
-                        logger.debug(
-                            "Corrupted user cache entry deletion failed for user ID %s: %s",
-                            user_id,
-                            exc,
-                        )
-                    return await self._load_from_database(user_id=user_id)
-        except REDIS_ERRORS as exc:
-            logger.warning(
-                "[UserCache] Redis error for user ID %s, falling back to database: %s",
-                user_id,
-                exc,
-            )
-            return await self._load_from_database(user_id=user_id)
-
-        logger.debug("[UserCache] Cache miss for user ID %s, loading from database", user_id)
-        return await self._load_from_database(user_id=user_id)
-
-    async def get_by_email(self, email: str) -> Optional[User]:
-        """
-        Get user by normalized email with cache lookup and database fallback.
-
-        Args:
-            email: Normalized lowercase email
-
-        Returns:
-            User object or None if not found
-        """
-        if not is_redis_available():
-            return await self._load_from_database(email=email)
-
-        redis = get_async_redis()
-        if not redis:
-            return await self._load_from_database(email=email)
-
-        try:
-            index_key = _keys.USER_BY_EMAIL.format(email=email)
-            user_id_str = await redis.get(index_key)
-
-            if user_id_str:
-                try:
-                    user_id = int(user_id_str)
-                    return await self.get_by_id(user_id)
-                except (ValueError, TypeError):
-                    try:
-                        await redis.delete(index_key)
-                    except REDIS_ERRORS as exc:
-                        logger.debug("Corrupted user email index deletion failed: %s", exc)
-                    return await self._load_from_database(email=email)
-        except REDIS_ERRORS as exc:
-            logger.warning(
-                "[UserCache] Redis error for email lookup, falling back to database: %s",
-                exc,
-            )
-            return await self._load_from_database(email=email)
-
-        return await self._load_from_database(email=email)
+        """Load by primary key with a database fallback."""
+        cached = await self._read_cached_by_id(user_id)
+        return cached if cached is not None else await self._load_from_database(user_id=user_id)
 
     async def get_by_phone(self, phone: str) -> Optional[User]:
-        """
-        Get user by phone number with cache lookup and database fallback.
+        """Load by phone; a stale or missing index must query that same column."""
+        cached = await self._read_cached_by_phone(phone)
+        return cached if cached is not None else await self._load_from_database(phone=phone)
 
-        Args:
-            phone: Phone number
+    async def get_by_email(self, email: str) -> Optional[User]:
+        """Load by email; a stale or missing index must query that same column."""
+        cached = await self._read_cached_by_email(email)
+        return cached if cached is not None else await self._load_from_database(email=email)
 
-        Returns:
-            User object or None if not found
-        """
-        if not is_redis_available():
-            phone_masked = phone[:3] + "***" + phone[-4:]
-            logger.debug(
-                "[UserCache] Redis unavailable, loading user by phone %s from database",
-                phone_masked,
-            )
-            return await self._load_from_database(phone=phone)
-
-        redis = get_async_redis()
-        if not redis:
-            return await self._load_from_database(phone=phone)
-
-        try:
-            index_key = _keys.USER_BY_PHONE.format(phone=phone)
-            user_id_str = await redis.get(index_key)
-
-            if user_id_str:
-                try:
-                    user_id = int(user_id_str)
-                    return await self.get_by_id(user_id)
-                except (ValueError, TypeError) as e:
-                    phone_masked = phone[:3] + "***" + phone[-4:]
-                    logger.error(
-                        "[UserCache] Invalid user ID in phone index for %s: %s",
-                        phone_masked,
-                        e,
-                    )
-                    try:
-                        await redis.delete(index_key)
-                    except REDIS_ERRORS as exc:
-                        logger.debug("Corrupted user phone index deletion failed: %s", exc)
-                    return await self._load_from_database(phone=phone)
-        except REDIS_ERRORS as e:
-            phone_masked = phone[:3] + "***" + phone[-4:]
-            logger.warning(
-                "[UserCache] Redis error for phone %s, falling back to database: %s",
-                phone_masked,
-                e,
-            )
-            return await self._load_from_database(phone=phone)
-
-        phone_masked = phone[:3] + "***" + phone[-4:]
-        logger.debug("[UserCache] Cache miss for phone %s, loading from database", phone_masked)
-        return await self._load_from_database(phone=phone)
+    def _entry(self, user: User) -> EntityHash:
+        """Derive lookup keys from the exact fields stored in the hash."""
+        fields = self._serialize_user(user)
+        indexes: dict[str, str] = {}
+        if fields["phone"]:
+            indexes["phone"] = _keys.USER_BY_PHONE.format(phone=fields["phone"])
+        if fields["email"]:
+            indexes["email"] = _keys.USER_BY_EMAIL.format(email=fields["email"])
+        return EntityHash(_keys.USER_BY_ID.format(user_id=fields["id"]), fields, indexes, USER_CACHE_TTL)
 
     async def cache_user(self, user: User) -> bool:
-        """
-        Cache user in Redis (non-blocking).
-
-        Writes the user hash and phone index in a single pipeline
-        to avoid multiple round-trips.
-
-        Args:
-            user: User SQLAlchemy model instance
-
-        Returns:
-            True if cached successfully, False otherwise
-        """
+        """Publish a committed row and its current indexes atomically."""
         if not is_redis_available():
-            logger.debug("[UserCache] Redis unavailable, skipping cache write")
             return False
-
-        redis_client = get_async_redis()
-        if not redis_client:
-            logger.debug("[UserCache] Redis client unavailable, skipping cache write")
-            return False
-
         try:
-            user_dict = self._serialize_user(user)
-            user_key = _keys.USER_BY_ID.format(user_id=user.id)
-
-            async with redis_client.pipeline(transaction=False) as pipe:
-                # DELETE before HSET to clear any stale key with wrong type.
-                pipe.delete(user_key)
-                pipe.hset(user_key, mapping=cast(Mapping[Any, Any], user_dict))
-                pipe.expire(user_key, USER_CACHE_TTL)
-                if user.phone:
-                    phone_index_key = _keys.USER_BY_PHONE.format(phone=user.phone)
-                    pipe.set(phone_index_key, str(user.id), ex=USER_CACHE_TTL)
-                user_email = getattr(user, "email", None)
-                if user_email:
-                    email_index_key = _keys.USER_BY_EMAIL.format(email=user_email)
-                    pipe.set(email_index_key, str(user.id), ex=USER_CACHE_TTL)
-                await pipe.execute()
-
-            phone_prefix = user.phone[:3] if user.phone and len(user.phone) >= 3 else "***"
-            phone_suffix = user.phone[-4:] if user.phone and len(user.phone) >= 4 else ""
-            phone_masked = phone_prefix + "***" + phone_suffix
-            logger.debug("[UserCache] Cached user ID %s (phone: %s)", user.id, phone_masked)
-
-            return True
+            return await self._entry(user).store(get_async_redis(), replace=True)
         except REDIS_ERRORS as exc:
-            logger.warning("[UserCache] Failed to cache user ID %s: %s", user.id, exc)
+            logger.warning("[UserCache] Write failed for ID %s: %s", user.id, exc)
+            return False
+
+    async def cache_user_if_absent(self, user: User) -> bool:
+        """Fill a cache miss without overwriting a concurrent writer."""
+        if not is_redis_available():
+            return False
+        try:
+            return await self._entry(user).store(get_async_redis(), replace=False)
+        except REDIS_ERRORS as exc:
+            logger.warning("[UserCache] Fill failed for ID %s: %s", user.id, exc)
             return False
 
     async def bulk_cache_users(self, users: List[User]) -> int:
-        """Cache many users in a single Redis pipeline (G9).
+        """Warm a page of rows using the same conditions as read-through fills."""
+        return await warm_hashes(get_async_redis(), (self._entry(row) for row in users))
 
-        Used by the startup cache loader to amortise the per-user round-trip
-        cost: one ``MULTI`` round-trip per *batch* instead of one per user.
-        Returns the number of users we attempted to write — the caller is
-        expected to compare against ``len(users)`` to detect partial failure.
-
-        Behaves like ``cache_user`` per record (delete-then-hset, plus phone
-        and email indexes when present), but keeps the entire batch in a
-        single non-transactional pipeline so a single bad record cannot abort
-        the rest.
-        """
-        if not users:
-            return 0
-        if not is_redis_available():
-            logger.debug("[UserCache] Redis unavailable, skipping bulk cache write")
-            return 0
-        redis_client = get_async_redis()
-        if not redis_client:
-            logger.debug("[UserCache] Redis client unavailable, skipping bulk cache write")
-            return 0
-
-        prepared: List[tuple] = []
-        for user in users:
-            try:
-                prepared.append(
-                    (
-                        int(user.id),
-                        self._serialize_user(user),
-                        getattr(user, "phone", None),
-                        getattr(user, "email", None),
-                    )
-                )
-            except REDIS_ERRORS as exc:
-                logger.warning(
-                    "[UserCache] Skipping user %s in bulk write: %s",
-                    getattr(user, "id", "?"),
-                    exc,
-                )
-
-        if not prepared:
-            return 0
-
-        try:
-            async with redis_client.pipeline(transaction=False) as pipe:
-                for user_id, user_dict, phone, email in prepared:
-                    user_key = _keys.USER_BY_ID.format(user_id=user_id)
-                    pipe.delete(user_key)
-                    pipe.hset(user_key, mapping=cast(Mapping[Any, Any], user_dict))
-                    pipe.expire(user_key, USER_CACHE_TTL)
-                    if phone:
-                        pipe.set(
-                            _keys.USER_BY_PHONE.format(phone=phone),
-                            str(user_id),
-                            ex=USER_CACHE_TTL,
-                        )
-                    if email:
-                        pipe.set(
-                            _keys.USER_BY_EMAIL.format(email=email),
-                            str(user_id),
-                            ex=USER_CACHE_TTL,
-                        )
-                await pipe.execute()
-        except REDIS_ERRORS as exc:
-            logger.warning("[UserCache] Bulk pipeline execute failed: %s", exc)
-            return 0
-
-        return len(prepared)
-
-    async def invalidate(self, user_id: int, phone: Optional[str] = None, email: Optional[str] = None) -> bool:
+    async def invalidate(
+        self, user_id: int, phone: Optional[str] = None, email: Optional[str] = None, *, deleted: bool = False
+    ) -> bool:
         """
         Invalidate user cache entries (non-blocking).
 
-        Deletes the user hash and phone index in a single pipeline.
+        Atomically remove the hash and only indexes still owned by this user.
 
         Args:
             user_id: User ID
             phone: Phone number
             email: Normalized email
+            deleted: Block stale fills for one cache lifetime after a hard delete.
 
         Returns:
             True if invalidated successfully, False otherwise
@@ -651,7 +414,7 @@ class UserCache:
             if email:
                 keys_to_delete.append(_keys.USER_BY_EMAIL.format(email=email))
 
-            await redis_client.delete(*keys_to_delete)
+            await invalidate_hash(redis_client, keys_to_delete, user_id, USER_CACHE_TTL if deleted else 0)
 
             logger.info("[UserCache] Invalidated cache for user ID %s", user_id)
             return True

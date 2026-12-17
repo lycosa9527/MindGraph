@@ -117,7 +117,7 @@ def ensure_migrate_database_privileges(
             conn.commit()
         schema_ok = True
     except DATABASE_ERRORS as exc:
-        logger.debug("Migrate DDL probe failed (%s): %s", migrate_url, exc)
+        logger.debug("Migrate DDL probe failed: %s", exc)
     finally:
         engine.dispose()
 
@@ -243,7 +243,7 @@ def ensure_postgresql_extensions(
     """
     Create pg_stat_statements and pg_trgm as superuser (app roles cannot).
 
-    Matches Alembic rev 0031 and config.database ``_ensure_pg_extensions``.
+    Matches Alembic rev 0031.
     """
     if _postgresql_extensions_installed(base_url):
         return True, "PostgreSQL extensions already installed"
@@ -420,7 +420,7 @@ def _admin_url_for_database(dbname: str) -> str | None:
                 conn.execute(text("SELECT 1"))
             return url
         except DATABASE_ERRORS as exc:
-            logger.debug("Admin connect failed for %s: %s", url, exc)
+            logger.debug("Admin connect failed: %s", exc)
         finally:
             engine.dispose()
     return None
@@ -695,20 +695,21 @@ def try_bootstrap_rls_roles(runtime_url: str | None = None) -> tuple[bool, str]:
         return True, sudo_msg
 
     last_error = ""
+    dbname = make_url(base_url).database
     for admin_url in admin_url_candidates(base_url):
-        label = make_url(admin_url).username or "admin"
+        target = make_url(admin_url).set(database=dbname)
+        label = target.username or "admin"
+        engine = create_engine(target, poolclass=NullPool, pool_pre_ping=True)
         try:
-            engine = create_engine(admin_url, poolclass=NullPool, pool_pre_ping=True)
-            with engine.connect() as conn:
-                conn.execute(text("SELECT 1"))
             bootstrap_rls_roles_with_engine(engine)
-            engine.dispose()
             if _verify_roles_created(base_url):
                 return True, f"Created RLS roles using {label}"
             last_error = f"{label}: roles still missing after bootstrap"
         except DATABASE_ERRORS as exc:
             last_error = f"{label}: {exc}"
-            logger.debug("Admin URL failed (%s): %s", admin_url, exc)
+            logger.debug("Admin connection failed (%s): %s", label, exc)
+        finally:
+            engine.dispose()
 
     hint = (
         "Enter your Linux password when sudo prompts, or set "
@@ -747,20 +748,6 @@ def ensure_rls_roles_exist(runtime_url: str | None = None) -> tuple[bool, str]:
                 return False, msg
             logger.info("%s", msg)
             bootstrap_msg = msg
-        else:
-            bypass_ok, bypass_msg = ensure_migrate_role_bypassrls(base_url)
-            if not bypass_ok:
-                logger.error("%s", bypass_msg)
-                return False, bypass_msg
-            priv_ok, priv_msg = ensure_migrate_database_privileges(base_url)
-            if not priv_ok:
-                logger.error("%s", priv_msg)
-                return False, priv_msg
-            ext_ok, ext_msg = ensure_postgresql_extensions(base_url)
-            if not ext_ok:
-                logger.error("%s", ext_msg)
-                return False, ext_msg
-            return True, bootstrap_msg
     bypass_ok, bypass_msg = ensure_migrate_role_bypassrls(base_url)
     if not bypass_ok:
         logger.error("%s", bypass_msg)
@@ -769,10 +756,6 @@ def ensure_rls_roles_exist(runtime_url: str | None = None) -> tuple[bool, str]:
     if not priv_ok:
         logger.error("%s", priv_msg)
         return False, priv_msg
-    ext_ok, ext_msg = ensure_postgresql_extensions(base_url)
-    if not ext_ok:
-        logger.error("%s", ext_msg)
-        return False, ext_msg
     return True, bootstrap_msg
 
 

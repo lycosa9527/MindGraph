@@ -10,6 +10,7 @@ API_TYPE_PLATFORM = "dashscope_volcengine"
 API_TYPE_OPENAI_CHAT = "openai_chat"
 API_TYPE_OPENAI_RESPONSES = "openai_responses"
 API_TYPE_ANTHROPIC = "anthropic_messages"
+API_TYPE_GEMINI = "gemini"
 
 CUSTOM_LLM_API_TYPES = frozenset(
     {
@@ -25,6 +26,7 @@ CUSTOM_LLM_OVERRIDE_TYPES = frozenset(
         API_TYPE_OPENAI_CHAT,
         API_TYPE_OPENAI_RESPONSES,
         API_TYPE_ANTHROPIC,
+        API_TYPE_GEMINI,
     }
 )
 

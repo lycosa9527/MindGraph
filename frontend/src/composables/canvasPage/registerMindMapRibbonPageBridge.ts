@@ -6,7 +6,7 @@ import { type Ref } from 'vue'
 import { eventBus } from '@/composables/core/useEventBus'
 
 export function registerMindMapRibbonPageBridge(options: {
-  handleSaveKey: (options?: { recordHistory?: boolean }) => void | Promise<void>
+  handleSaveKey: () => void | Promise<void>
   handleSnapshotRecall: (version: number) => void
   handleSnapshotDelete: (version: number) => void
   handleSnapshotRename: (version: number) => void

@@ -175,7 +175,7 @@ async def _retrieve_chunks_for_scope(
             top_k,
         )
         return []
-    block = await asyncio.to_thread(personal_context_block, user_id, scope.package_id, query)
+    block = await asyncio.to_thread(personal_context_block, user_id, scope, query)
     if not block:
         return []
     logger.info(

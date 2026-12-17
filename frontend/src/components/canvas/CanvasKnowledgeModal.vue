@@ -20,20 +20,20 @@ import {
   usePackageDetail,
   usePackages,
 } from '@/composables/fileCenter/useFileCenter'
+import { useKnowledgeUploads } from '@/composables/fileCenter/useKnowledgeUploads'
 import '@/styles/settings-language-swiss.css'
-import { MAX_FILES_PER_PACKAGE, MAX_KNOWLEDGE_FILE_BYTES } from '@/utils/knowledgePackageLimit'
+import { MAX_FILES_PER_PACKAGE } from '@/utils/knowledgePackageLimit'
 import { folderIsReady, folderWorkTone } from '@/utils/knowledgeWorkTone'
 
 const open = defineModel<boolean>('open', { required: true })
 
-const MAX_FILE_BYTES = MAX_KNOWLEDGE_FILE_BYTES
-const ALLOWED_EXTENSIONS = ['pdf', 'docx', 'txt', 'md', 'jpg', 'jpeg', 'png']
 const FOLDER_CLICK_MS = 220
 
 const { t } = useLanguage()
 const { selectedPackageId, chooseFolder } = useDiagramKnowledgeSelection()
 const packagesQuery = usePackages()
-const { createPackage, uploadFile, deleteSource, startProcessing } = useFileCenterMutations()
+const mutations = useFileCenterMutations()
+const { createPackage, deleteSource } = mutations
 
 const openedId = shallowRef<number | null>(null)
 const pickedDocId = shallowRef<number | null>(null)
@@ -54,6 +54,7 @@ const openedPackage = computed(
 const defaultFolderId = computed(() => folders.value[0]?.id ?? null)
 const detailQuery = usePackageDetail(openedId)
 const documents = computed(() => detailQuery.data.value?.documents ?? [])
+const { uploadDisabled, storeFiles, onPick } = useKnowledgeUploads(openedId, documents, mutations)
 const loading = computed(
   () => packagesQuery.isLoading.value || (openedId.value !== null && detailQuery.isLoading.value)
 )
@@ -130,23 +131,6 @@ onBeforeUnmount(() => {
   clearFolderClick()
 })
 
-function extensionOf(name: string): string {
-  const parts = name.split('.')
-  return parts.length > 1 ? (parts.pop() ?? '').toLowerCase() : ''
-}
-
-function rejectFile(file: File): boolean {
-  if (file.size > MAX_FILE_BYTES) {
-    notify.errorKey('settings.knowledge.fileTooLarge')
-    return true
-  }
-  if (!ALLOWED_EXTENSIONS.includes(extensionOf(file.name))) {
-    notify.errorKey('settings.knowledge.unsupportedType')
-    return true
-  }
-  return false
-}
-
 function pickUploads(): void {
   if (openedId.value === null) return
   if (documents.value.length >= MAX_FILES_PER_PACKAGE) {
@@ -154,41 +138,6 @@ function pickUploads(): void {
     return
   }
   fileInput.value?.click()
-}
-
-async function storeFiles(files: File[]): Promise<void> {
-  const id = openedId.value
-  if (id === null || files.length === 0 || uploadFile.isPending.value) return
-  let room = MAX_FILES_PER_PACKAGE - documents.value.length
-  let stored = 0
-  for (const file of files) {
-    if (room <= 0) {
-      notify.errorKey('settings.knowledge.folderFull')
-      break
-    }
-    if (rejectFile(file)) continue
-    try {
-      await uploadFile.mutateAsync({ packageId: id, file })
-      room -= 1
-      stored += 1
-    } catch {
-      return
-    }
-  }
-  if (stored === 0) return
-  try {
-    await startProcessing.mutateAsync(id)
-    notify.successKey('knowledgeSpace.uploadSuccessProcessing')
-  } catch {
-    return
-  }
-}
-
-function onPick(event: Event): void {
-  const input = event.target as HTMLInputElement
-  const files = Array.from(input.files ?? [])
-  input.value = ''
-  void storeFiles(files)
 }
 
 async function deletePicked(): Promise<void> {
@@ -258,11 +207,7 @@ function onPanelDrop(event: DragEvent): void {
           :loading="loading"
           :documents="documents"
           :picked-id="pickedDocId"
-          :upload-disabled="
-            uploadFile.isPending.value ||
-            startProcessing.isPending.value ||
-            documents.length >= MAX_FILES_PER_PACKAGE
-          "
+          :upload-disabled="uploadDisabled"
           :delete-disabled="pickedDocId === null || deleteSource.isPending.value"
           :placeholder="t('settings.knowledge.defaultPackage')"
           @back="goBack"

@@ -2,7 +2,8 @@
 MindBot Dify client and chat inputs, aligned with web MindMate.
 
 Org-linked bots use the live MindMate resolver (active server, failover, org
-timeout). Every turn sends the same three Start variables as web chat.
+timeout). Every turn sends the same persona Start variables as web chat, and Simplified Chinese
+as the output language.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
@@ -19,7 +20,9 @@ from clients.dify import AsyncDifyClient
 from models.domain.mindbot_config import OrganizationMindbotConfig
 from services.dify.org_dify_inputs import apply_persona_inputs_for_organization_id
 from services.dify.org_mindmate_client import resolve_mindmate_dify_client
+from services.dify.output_language_inputs import OUTPUT_LANGUAGE_NAME_KEY
 from utils.db.session_open import system_rls_session
+from utils.prompt_output_languages import OUTPUT_LANGUAGE_ENGLISH_NAMES
 
 logger = logging.getLogger(__name__)
 
@@ -68,8 +71,9 @@ async def mindbot_dify_chat_inputs(
     Build Dify ``inputs`` for one MindBot turn.
 
     Extra keys from ``dify_inputs_json`` are kept. ``mg_dify_user``,
-    ``mg_conversation_id``, and the three persona Start variables are written
-    the same way as web MindMate, and they overwrite any spoofed copies.
+    ``mg_conversation_id``, the persona Start variables, and the output-language
+    name overwrite spoofed copies. MindBot serves mainland DingTalk schools, so
+    every turn asks for Simplified Chinese whether or not the sender is linked.
     """
     parsed = _parse_dify_inputs_json(getattr(cfg, "dify_inputs_json", None))
     inputs: dict[str, Any] = dict(parsed) if parsed else {}
@@ -78,4 +82,5 @@ async def mindbot_dify_chat_inputs(
     if conversation_id:
         inputs["mg_conversation_id"] = conversation_id
     await apply_persona_inputs_for_organization_id(inputs, cfg.organization_id)
+    inputs[OUTPUT_LANGUAGE_NAME_KEY] = OUTPUT_LANGUAGE_ENGLISH_NAMES["zh"]
     return inputs

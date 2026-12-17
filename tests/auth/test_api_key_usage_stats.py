@@ -5,17 +5,20 @@ from __future__ import annotations
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
+from sqlalchemy.exc import SQLAlchemyError
 
 from utils.auth import api_key_usage_stats, api_keys
 from utils.auth.api_key_usage_stats import GENERATE_DINGTALK_ENDPOINT
 
 
 def test_generate_dingtalk_endpoint_constant() -> None:
+    """The aggregation filter must match the public diagram endpoint."""
     assert GENERATE_DINGTALK_ENDPOINT == "/api/generate_dingtalk"
 
 
 @pytest.mark.asyncio
 async def test_dingtalk_request_counts_by_api_key_id_maps_rows() -> None:
+    """Map grouped request counts without another lookup per key."""
     row_a = MagicMock()
     row_a.api_key_id = 3
     row_a.request_count = 12
@@ -35,20 +38,15 @@ async def test_dingtalk_request_counts_by_api_key_id_maps_rows() -> None:
 
 
 @pytest.mark.asyncio
-async def test_track_api_key_usage_falls_back_when_redis_incr_returns_zero() -> None:
-    cached = {"id": 9, "key": "mg_test", "name": "t"}
-    fake_cache = MagicMock()
-    fake_cache.get = AsyncMock(return_value=cached)
-    fake_cache.incr_usage = AsyncMock(return_value=0)
-    original_cache = api_keys._api_key_cache
-    api_keys._api_key_cache = fake_cache
-    api_keys._persist_api_key_usage_to_db = AsyncMock(return_value=True)
-
+async def test_counter_commit_failure_is_not_replayed() -> None:
+    """No request may proceed on an unconfirmed commit."""
+    result = MagicMock()
+    result.one_or_none.return_value = MagicMock(id=9)
     db = AsyncMock()
-    try:
-        await api_keys.track_api_key_usage("mg_test", db)
-    finally:
-        api_keys._api_key_cache = original_cache
-
-    api_keys._persist_api_key_usage_to_db.assert_awaited_once_with("mg_test", db)
-    fake_cache.incr_usage.assert_awaited_once_with(9)
+    db.execute.return_value = result
+    db.commit.side_effect = SQLAlchemyError("lost reply")
+    with pytest.raises(SQLAlchemyError):
+        await api_keys.consume_api_key_request("test", db)
+    db.execute.assert_awaited_once()
+    db.commit.assert_awaited_once()
+    db.rollback.assert_awaited_once()

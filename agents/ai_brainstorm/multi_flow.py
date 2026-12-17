@@ -238,11 +238,11 @@ class MultiFlowBrainstormGenerator(BaseBrainstormGenerator):
 你能够绘制复流程图，分析一个中心事件的因果关系。
 思维方式：找出导致该事件发生的原因和因素。
 1. 从多个角度分析原因
-2. 简洁明了，不要使用长句
+2. 每个节点是高度概括的短语，禁止完整句子
 3. 使用名词短语描述各种导致事件发生的因素
 4. 原因可以是直接原因或间接原因
 
-要求：每个原因要简洁明了，可以超过4个字，但不要太长，避免完整句子。只输出原因文本，每行一个，不要编号。
+要求：每个原因只写高度概括的短语，禁止完整句子和解释。只输出原因文本，每行一个，不要编号。
 
 生成{count}个原因："""
         else:
@@ -253,12 +253,11 @@ Educational Context: {context_desc}
 You can draw a multi-flow map to analyze cause-and-effect relationships of a central event.
 Thinking approach: Identify factors that CAUSED this event to happen.
 1. Analyze causes from multiple angles
-2. Be concise and clear, avoid long sentences
+2. Every node is a highly compressed phrase. Never a full sentence.
 3. Use noun phrases to describe various factors that led to the event
 4. Causes can be direct or indirect
 
-Requirements: Each cause should be concise and clear. More than 4 words is allowed,
-but avoid long sentences. Use short phrases, not full sentences.
+Requirements: Every cause is a highly compressed phrase. Never a full sentence or an explanation.
 Output only the cause text, one per line, no numbering.
 
 Generate {count} causes:"""
@@ -287,11 +286,11 @@ Generate {count} causes:"""
 你能够绘制复流程图，分析一个中心事件的因果关系。
 思维方式：找出该事件导致的结果和影响。
 1. 从多个角度分析结果
-2. 简洁明了，不要使用长句
+2. 每个节点是高度概括的短语，禁止完整句子
 3. 使用名词短语描述事件产生的各种影响和后果
 4. 结果可以是直接结果或间接结果
 
-要求：每个结果要简洁明了，可以超过4个字，但不要太长，避免完整句子。只输出结果文本，每行一个，不要编号。
+要求：每个结果只写高度概括的短语，禁止完整句子和解释。只输出结果文本，每行一个，不要编号。
 
 生成{count}个结果："""
         else:
@@ -302,12 +301,11 @@ Educational Context: {context_desc}
 You can draw a multi-flow map to analyze cause-and-effect relationships of a central event.
 Thinking approach: Identify outcomes and impacts RESULTING from this event.
 1. Analyze effects from multiple angles
-2. Be concise and clear, avoid long sentences
+2. Every node is a highly compressed phrase. Never a full sentence.
 3. Use noun phrases to describe various outcomes and consequences of the event
 4. Effects can be immediate or long-term
 
-Requirements: Each effect should be concise and clear. More than 4 words is allowed,
-but avoid long sentences. Use short phrases, not full sentences.
+Requirements: Every effect is a highly compressed phrase. Never a full sentence or an explanation.
 Output only the effect text, one per line, no numbering.
 
 Generate {count} effects:"""

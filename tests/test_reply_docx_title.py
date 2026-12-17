@@ -6,7 +6,7 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from services.mindmate.reply_docx import resolve_reply_docx_stem
+from services.mindmate.reply_docx import _fallback_title, resolve_reply_docx_stem
 from services.mindmate.reply_markdown_docx import reply_docx_filename
 
 
@@ -101,3 +101,10 @@ async def test_model_title_keeps_a_trailing_period_and_a_label() -> None:
             organization_id=1,
         )
     assert stem == "从记忆走向理解"
+
+
+def test_fallback_title_follows_output_language() -> None:
+    """Overseas Traditional and English accounts never get a Simplified filename."""
+    assert _fallback_title("plain", "zh") == "研讨文档"
+    assert _fallback_title("teaching", "zh-hant") == "教學設計"
+    assert _fallback_title("plain", "en") == "Seminar document"

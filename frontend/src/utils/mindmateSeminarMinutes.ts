@@ -15,6 +15,7 @@ import {
   parseSeminarSummaryCard,
 } from '@/utils/mindmateSeminarCards'
 import type { SeminarGroupMember } from '@/utils/mindmateSeminarGroup'
+import { SEMINAR_MINUTES_QUOTES_LIMIT } from '@/utils/mindmateSeminarHighlights'
 
 const FILE_TOKEN = /\[\[sf:[0-9a-fA-F-]{36}\|([^\]]*)\]\]/g
 
@@ -245,7 +246,7 @@ export function parseMinutesDraft(raw: string): Partial<SeminarSummaryCardModel>
       open: minutesLines(minutesFieldText(parsed.open)),
       materials: minutesLines(minutesFieldText(parsed.materials)),
       tasks: minutesLines(minutesFieldText(parsed.tasks)),
-      quotes: minutesLines(minutesFieldText(parsed.quotes)).slice(0, 3),
+      quotes: minutesLines(minutesFieldText(parsed.quotes)).slice(0, SEMINAR_MINUTES_QUOTES_LIMIT),
     }
   } catch {
     return null
@@ -269,6 +270,8 @@ export const SEMINAR_MINUTES_TRANSCRIPT_LIMIT = 48000
 
 export interface SeminarMinutesDraftRequest {
   zh: boolean
+  /** Account output language (registry code). The minutes are written in it. */
+  language: string
   topic: string
   goals: string[]
   speakers: string
@@ -309,12 +312,13 @@ export async function requestSeminarMinutesDraft(
       method: 'POST',
       body: JSON.stringify({
         zh: body.zh,
+        language: body.language,
         topic: body.topic.trim().slice(0, 200),
         goals: clipLines(body.goals, 12, 200),
         speakers: body.speakers.trim().slice(0, 2000),
         observers: body.observers.trim().slice(0, 2000),
         files: clipLines(body.files, 30, 180),
-        quotes: clipLines(body.quotes, 3, 400),
+        quotes: clipLines(body.quotes, SEMINAR_MINUTES_QUOTES_LIMIT, 400),
         transcript: body.transcript.trim().slice(-SEMINAR_MINUTES_TRANSCRIPT_LIMIT),
       }),
       signal,

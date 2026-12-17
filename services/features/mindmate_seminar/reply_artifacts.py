@@ -9,10 +9,12 @@ from sqlalchemy import select
 
 from models.domain.auth import User
 from models.domain.mindmate_seminar import MindmateSeminarMessage, MindmateSeminarSession
+from services.dify.output_language_inputs import account_output_language
 from services.features.mindmate_seminar.background_files import (
     find_reply_artifact,
     save_generated_background_file,
 )
+from services.features.mindmate_seminar.seminar_file_storage import seminar_file_failure_reason
 from services.features.mindmate_seminar.manager_access import get_mindmate_seminar_manager
 from services.features.mindmate_seminar.ws_broadcast import broadcast_to_all
 from services.mindmate.reply_docx import build_archived_reply_docx
@@ -52,16 +54,16 @@ async def _assistant_reply(session_id: str, message_id: int) -> tuple[str, str |
         return message.content, user_prompt
 
 
-async def _uploader(user_id: int) -> tuple[int | None, str | None]:
+async def _uploader(user_id: int) -> tuple[int | None, str | None, str]:
     async with system_rls_session() as db:
         user = await db.get(User, user_id)
     if user is None:
-        return None, None
+        return None, None, account_output_language(None)
     organization_id = getattr(user, "organization_id", None)
     name = getattr(user, "name", None)
     teacher = name.strip() if isinstance(name, str) and name.strip() else None
     org_id = int(organization_id) if organization_id is not None else None
-    return org_id, teacher
+    return org_id, teacher, account_output_language(user)
 
 
 async def archive_assistant_reply(
@@ -76,13 +78,14 @@ async def archive_assistant_reply(
     if existing is not None:
         return existing
     markdown, user_prompt = await _assistant_reply(session.id, message_id)
-    organization_id, teacher_name = await _uploader(uploader_user_id)
+    organization_id, teacher_name, output_language = await _uploader(uploader_user_id)
     payload, filename = await build_archived_reply_docx(
         markdown,
         user_prompt=user_prompt,
         user_id=uploader_user_id,
         organization_id=organization_id,
         teacher_name=teacher_name,
+        output_language=output_language,
     )
     saved = await save_generated_background_file(
         session,
@@ -113,12 +116,25 @@ async def _archive_teaching_reply(
             uploader_user_id=uploader_user_id,
             room_code=code,
         )
-    except _ARCHIVE_ERRORS:
+    except _ARCHIVE_ERRORS as exc:
+        reason = seminar_file_failure_reason(exc)
         logger.warning(
-            "[SeminarArtifact] teaching-design archive failed session=%s message=%s",
+            "[SeminarArtifact] teaching-design archive failed session=%s message=%s reason=%s",
             session_id,
             message_id,
-            exc_info=True,
+            reason,
+            exc_info=reason
+            not in {
+                "name_too_long",
+                "upload_failed",
+                "file_too_large",
+                "file_type",
+                "file_limit",
+                "permission_denied",
+                "missing",
+                "empty_reply",
+                "reply_too_large",
+            },
         )
 
 
@@ -127,7 +143,10 @@ def _consume_archive_task(task: asyncio.Task[None]) -> None:
         return
     error = task.exception()
     if error is not None:
-        logger.warning("[SeminarArtifact] archive task failed: %s", error)
+        logger.warning(
+            "[SeminarArtifact] archive task failed reason=%s",
+            seminar_file_failure_reason(error),
+        )
 
 
 def schedule_teaching_reply_artifact(

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/main.ts!",
+    "src/components.d.ts!",
+    "src/locales/messages/**/*.ts!",
+    "scripts/**/*.{ts,mjs}",
+    "i18n-google/**/*.{ts,mjs}"
+  ],
+  "project": [
+    "src/**/*.{ts,vue}!",
+    "scripts/**/*.{ts,mjs}",
+    "i18n-google/**/*.{ts,mjs}",
+    "vite/**/*.ts",
+    "vite-plugins/**/*.ts"
+  ],
+  "ignoreDependencies": ["tailwindcss"],
+  "ignoreBinaries": ["reg"],
+  "ignoreExportsUsedInFile": true
+}

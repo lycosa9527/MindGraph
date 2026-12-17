@@ -23,6 +23,7 @@ from services.llm.error_parsers.org_custom_llm_error_parser import (
     parse_error_json,
     raise_org_custom_llm_http_error,
 )
+from services.llm.openai_chat_wire import dump_tool_calls, take_openai_extras
 from services.llm.org_custom_llm_constants import API_TYPE_OPENAI_CHAT
 from services.llm.org_custom_llm_urls import openai_chat_base_url
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
@@ -48,7 +49,8 @@ class OrgOpenAIChatClient:
         max_tokens: int = 1000,
         **kwargs: Any,
     ) -> Dict[str, Any]:
-        """POST official chat.completions and return {content, usage}."""
+        """POST official chat.completions and return {content, usage, tool_calls}."""
+        extras = take_openai_extras(kwargs)
         response_format = kwargs.pop("response_format", None)
         del kwargs
         create_kwargs: Dict[str, Any] = {
@@ -56,6 +58,7 @@ class OrgOpenAIChatClient:
             "messages": as_openai_chat_messages(messages),
             "temperature": self.default_temperature if temperature is None else temperature,
             "max_tokens": max_tokens,
+            **extras,
         }
         apply_structured_output(create_kwargs, response_format, model=self.model_name)
         try:
@@ -68,19 +71,22 @@ class OrgOpenAIChatClient:
             self._raise_status_error(exc)
         except BACKGROUND_INFRA_ERRORS as exc:
             raise LLMTimeoutError(str(exc)) from exc
-        content = ""
-        if completion.choices:
-            content = completion.choices[0].message.content or ""
-        if not content:
+        message = completion.choices[0].message if completion.choices else None
+        content = (getattr(message, "content", None) or "") if message is not None else ""
+        tool_calls = dump_tool_calls(message) if message is not None else None
+        if not content and not tool_calls:
             raise LLMProviderError(
                 "OpenAI Chat returned empty content",
                 provider=_PROVIDER,
                 error_code="empty_content",
             )
-        return {
+        result: Dict[str, Any] = {
             "content": content,
             "usage": extract_usage_from_openai_completion(completion),
         }
+        if tool_calls:
+            result["tool_calls"] = tool_calls
+        return result
 
     async def probe(self) -> None:
         """Official ping: HTTP success is enough (max_tokens=1 may be empty)."""
@@ -110,6 +116,7 @@ class OrgOpenAIChatClient:
     ) -> AsyncGenerator[Dict[str, Any], None]:
         """Stream official chat.completions tokens."""
         del enable_thinking
+        extras = take_openai_extras(kwargs)
         response_format = kwargs.pop("response_format", None)
         del kwargs
         create_kwargs: Dict[str, Any] = {
@@ -118,6 +125,7 @@ class OrgOpenAIChatClient:
             "temperature": self.default_temperature if temperature is None else temperature,
             "max_tokens": max_tokens,
             "stream": True,
+            **extras,
         }
         apply_structured_output(create_kwargs, response_format, model=self.model_name)
         try:

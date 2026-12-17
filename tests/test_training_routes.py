@@ -16,11 +16,10 @@ from models.domain.auth import User
 from routers.api.training_routes import (
     create_session,
     get_command,
-    navigate_session,
     session_heartbeat,
     session_roster,
 )
-from services.features.training.payloads import NavigateBody, StartSessionBody
+from services.features.training.payloads import StartSessionBody
 from services.features.training.session_store import TrainingSessionError
 from services.infrastructure.http.feature_gate import feature_flag_gate
 
@@ -116,19 +115,6 @@ async def test_start_requires_matching_confirm_count() -> None:
     detail = cast(dict[str, object], exc.value.detail)
     assert detail["code"] == "confirm_mismatch"
     assert detail["teacher_total"] == 9
-
-
-@pytest.mark.asyncio
-async def test_navigate_rejects_unknown_diagram_type() -> None:
-    """Free URLs and unknown types are not accepted."""
-    with pytest.raises(HTTPException) as exc:
-        await navigate_session(
-            "sess-1",
-            NavigateBody(diagram_type="/mindmate"),
-            org_id=10,
-            current_user=_user("superadmin", org_id=None),
-        )
-    assert exc.value.status_code == 400
 
 
 @pytest.mark.asyncio

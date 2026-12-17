@@ -13,6 +13,8 @@ import {
   trainingSteerMode,
 } from '@/composables/training/applyTrainingSnapshot'
 import { applyTrainingUiTarget } from '@/composables/training/applyTrainingUiTarget'
+import { requestTrainingStep } from '@/composables/training/trainingCommands'
+import { watchHostActivityAdvance } from '@/composables/training/trainingHostAdvance'
 import { applyTrainingUiLock } from '@/composables/training/trainingUiLock'
 import { useAuthStore } from '@/stores/auth'
 import { useTrainingStore } from '@/stores/training'
@@ -29,6 +31,24 @@ export function useTrainingSessionEngine(): void {
   const router = useRouter()
   const route = useRoute()
   let stopConfirmOpen = false
+
+  watchHostActivityAdvance({
+    active: () =>
+      training.snapshot.state === 'live' &&
+      training.snapshot.instructor_id != null &&
+      training.snapshot.instructor_id === myUserId(),
+    step: () => training.snapshot.step,
+    orgId: () => training.snapshot.org_id ?? null,
+    studentIds: () =>
+      training.rosterRows.map((row) => row.user_id).filter((id) => id !== myUserId()),
+    loadRoster: () => {
+      void training.fetchRoster()
+    },
+    advance: () => {
+      if (training.busy) return
+      requestTrainingStep(1)
+    },
+  })
 
   function myUserId(): number {
     return Number(authStore.user?.id)
@@ -61,11 +81,10 @@ export function useTrainingSessionEngine(): void {
     }
     const moved = await applyTrainingNavigate(router, route.path, snap)
     const step = snap.step
-    if (moved || step?.modal_key || step?.focus_key || step?.ui_lock) {
+    if (moved || step?.modal_key || step?.focus_key) {
       await applyTrainingUiTarget({
         modalKey: step?.modal_key,
         focusKey: step?.focus_key,
-        uiLock: step?.ui_lock,
       })
     } else {
       applyTrainingUiLock(null)
@@ -212,7 +231,7 @@ export function useTrainingSessionEngine(): void {
     (payload) => {
       const currentlyFree = trainingSteerMode(training.snapshot) === 'free'
       const next = payload.free ?? !currentlyFree
-      if (next === currentlyFree) return
+      if (next && currentlyFree) return
       if (next) {
         void steer(() => training.freeSession(true))
         return

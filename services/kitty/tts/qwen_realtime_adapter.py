@@ -31,6 +31,7 @@ from services.kitty.tts.cosyvoice_realtime import (
     ErrorCallback,
     split_cosyvoice_text,
 )
+from services.llm.channel_media import emit_member_tts
 from services.tts.qwen_realtime_events import (
     build_qwen_session_finish,
     build_qwen_session_update,
@@ -67,6 +68,10 @@ class QwenRealtimeKittyTtsClient:
         """Connect, append text, finish session, forward PCM chunks."""
         message = str(text or "").strip()
         if not message or self._cancel:
+            return
+        if await emit_member_tts(message, self._on_audio):
+            if self._on_done and not self._cancel:
+                await self._on_done()
             return
         api_key = resolve_dashscope_api_key()
         if not api_key:

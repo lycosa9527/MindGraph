@@ -64,7 +64,10 @@ from services.kitty.context.library_refresh import (
     should_skip_library_refresh,
     throttled_refresh_voice_context_from_library,
 )
-from services.kitty.context.messaging import resolve_voice_interaction_language
+from services.kitty.context.messaging import (
+    resolve_voice_interaction_language,
+    resolve_voice_output_language,
+)
 from services.kitty.infra.desktop.kitty_voice_phase_fanout import fanout_voice_phase_from_session
 from services.kitty.infra.control.kitty_workflow_trace import kitty_wf_log
 from services.kitty.infra.redis.kitty_session_redis import (
@@ -616,6 +619,7 @@ async def run_typed_agent_loop(
         snapshot=snapshot,
         recent=memory.compact_for_loop(current_user_text=text, lang=lang),
         lang=lang,
+        output_language=resolve_voice_output_language(context),
         pending_clarify_note=pending_note,
     )
     user_id, organization_id = _session_user_ids(voice_session_id)

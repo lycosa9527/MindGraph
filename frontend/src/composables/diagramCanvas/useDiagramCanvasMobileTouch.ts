@@ -81,19 +81,6 @@ export function nextTouchGesturePhase(
   return 'idle'
 }
 
-function maxCentroidMove(start: { x: number; y: number }, touches: TouchList): number {
-  if (touches.length === 0) {
-    return 0
-  }
-  let x = 0
-  let y = 0
-  for (let i = 0; i < touches.length; i += 1) {
-    x += touches[i].clientX
-    y += touches[i].clientY
-  }
-  return Math.hypot(x / touches.length - start.x, y / touches.length - start.y)
-}
-
 type SlashStroke = { points: TouchPoint[]; startedAt: number }
 
 function isEditableTarget(target: EventTarget | null): boolean {
@@ -142,14 +129,14 @@ export function useDiagramCanvasMobileTouch(options: {
   branchMove: BranchMove
   /**
    * Phone mobile: true — 1-finger pane pan.
-   * Desktop e-blackboard: false — 1-finger is tap/select; 2-finger drag/pinch pans (+ zooms).
+   * Tablet / board: false — 1-finger is tap/select; 2-finger drag/pinch pans (+ zooms).
    */
   allowSingleFingerPan: () => boolean
   /** Two-finger horizontal swipe flips slides instead of panning. */
   canPageSwipe?: () => boolean
-  /** Classroom board: zoom reset, slide swipe, three- and four-finger shortcuts. */
+  /** Tablet / board: zoom reset and slide swipe. Three- and four-finger shortcuts stay off. */
   boardGestures?: () => boolean
-  /** Mouse and classroom board: finger slash adds or deletes nodes. */
+  /** Mouse and tablet / board: finger slash adds or deletes nodes. */
   slashGestures?: () => boolean
   /** Concept-map pane double-tap adds a node; skip fit-view there. */
   canFitOnDoubleTap?: () => boolean
@@ -205,8 +192,7 @@ export function useDiagramCanvasMobileTouch(options: {
     let longPressTouch: Touch | null = null
     let longPressTarget: EventTarget | null = null
 
-    let multiStart: { x: number; y: number; at: number; count: number } | null = null
-    let multiLast: { x: number; y: number } | null = null
+    let multiStart = false
     let slashStroke: SlashStroke | null = null
 
     function slashGesturesEnabled(): boolean {
@@ -240,7 +226,27 @@ export function useDiagramCanvasMobileTouch(options: {
       longPressTarget = null
     }
 
-    function beginPanFromTouch(touch: Touch, markMoved: boolean): void {
+    /** Still finger on empty canvas opens the menu. A move cancels it and pans or taps. */
+    function armEmptyLongPress(touch: Touch, target: EventTarget | null): void {
+      clearLongPress()
+      longPressTouch = touch
+      longPressTarget = target
+      longPressTimer = setTimeout(() => {
+        if (!singleFingerPaneSession || singleFingerPaneSession.hasMoved) return
+        const held = longPressTouch
+        const heldTarget = longPressTarget
+        clearLongPress()
+        singleFingerPaneSession.hasMoved = true
+        isPanning = false
+        if (held) dispatchContextMenu(held, heldTarget)
+      }, TOUCH_GESTURE.LONG_PRESS_MS)
+    }
+
+    function beginPanFromTouch(
+      touch: Touch,
+      markMoved: boolean,
+      target: EventTarget | null = null
+    ): void {
       const vp = getViewport()
       isPanning = true
       singleFingerPaneSession = { hasMoved: markMoved }
@@ -249,28 +255,16 @@ export function useDiagramCanvasMobileTouch(options: {
       panStartVpX = vp.x
       panStartVpY = vp.y
       panStartZoom = vp.zoom
+      if (!markMoved) armEmptyLongPress(touch, target)
     }
 
-    /** Track 1-finger pane tap without moving the viewport (e-blackboard select UX). */
+    /** Track 1-finger pane tap without moving the viewport (tablet / board select). */
     function beginPaneTapSession(touch: Touch, target: EventTarget | null): void {
       isPanning = false
       singleFingerPaneSession = { hasMoved: false }
       panStartX = touch.clientX
       panStartY = touch.clientY
-      longPressTouch = touch
-      longPressTarget = target
-      longPressTimer = setTimeout(() => {
-        if (!singleFingerPaneSession || singleFingerPaneSession.hasMoved) {
-          return
-        }
-        const held = longPressTouch
-        const heldTarget = longPressTarget
-        clearLongPress()
-        singleFingerPaneSession.hasMoved = true
-        if (held) {
-          dispatchContextMenu(held, heldTarget)
-        }
-      }, TOUCH_GESTURE.LONG_PRESS_MS)
+      armEmptyLongPress(touch, target)
     }
 
     function beginTwoFinger(t0: Touch, t1: Touch): void {
@@ -291,7 +285,7 @@ export function useDiagramCanvasMobileTouch(options: {
       pinchStartVpY = vp.y
     }
 
-    function beginMultiFinger(touches: TouchList): void {
+    function beginMultiFinger(): void {
       singleFingerPaneSession = null
       slashStroke = null
       isPanning = false
@@ -299,19 +293,7 @@ export function useDiagramCanvasMobileTouch(options: {
       clearLongPress()
       pinchStartDist = 0
       twoFingerLock = 'undecided'
-      let x = 0
-      let y = 0
-      for (let i = 0; i < touches.length; i += 1) {
-        x += touches[i].clientX
-        y += touches[i].clientY
-      }
-      multiStart = {
-        x: x / touches.length,
-        y: y / touches.length,
-        at: Date.now(),
-        count: touches.length,
-      }
-      multiLast = { x: multiStart.x, y: multiStart.y }
+      multiStart = true
     }
 
     function applyPinchViewport(t0: Touch, t1: Touch): void {
@@ -345,8 +327,7 @@ export function useDiagramCanvasMobileTouch(options: {
       clearLongPress()
       isPanning = false
       singleFingerPaneSession = null
-      multiStart = null
-      multiLast = null
+      multiStart = false
       slashStroke = null
     }
 
@@ -429,40 +410,13 @@ export function useDiagramCanvasMobileTouch(options: {
       resetAllGestureState()
     }
 
-    function finishMultiFinger(remaining: TouchList): void {
-      if (!multiStart) {
-        resetAllGestureState()
-        return
-      }
-      if (!boardShortcutsEnabled()) {
-        resetAllGestureState()
-        return
-      }
-      const elapsed = Date.now() - multiStart.at
-      const move = maxCentroidMove(multiStart, remaining)
-      const start = multiStart
-      if (start.count >= 4 && isStationaryMultiTap(Math.max(move, twoFingerMaxMove), elapsed)) {
-        eventBus.emit('mindmap:outline_toggle_requested', {})
-        resetAllGestureState()
-        return
-      }
-      if (start.count === 3) {
-        const end = multiLast ?? {
-          x: remaining.length > 0 ? remaining[0].clientX : start.x,
-          y: remaining.length > 0 ? remaining[0].clientY : start.y,
-        }
-        const swipe = classifySwipe(end.x - start.x, end.y - start.y)
-        if (swipe === 'left') {
-          eventBus.emit('history:undo_requested', {})
-        } else if (swipe === 'right') {
-          eventBus.emit('history:redo_requested', {})
-        }
-      }
+    function finishMultiFinger(): void {
       resetAllGestureState()
     }
 
     function onTouchStart(e: TouchEvent): void {
       if (canvasFrozen?.()) return
+      if (e.touches.length === 1 && Reflect.get(e.touches[0], 'touchType') === 'stylus') return
       if (conceptMapLinkChaseActive.value) {
         return
       }
@@ -470,17 +424,17 @@ export function useDiagramCanvasMobileTouch(options: {
         return
       }
       if (e.touches.length >= 4) {
-        beginMultiFinger(e.touches)
+        beginMultiFinger()
         e.stopPropagation()
         return
       }
       if (e.touches.length === 3) {
-        beginMultiFinger(e.touches)
+        beginMultiFinger()
         e.stopPropagation()
         return
       }
       if (e.touches.length >= 2) {
-        multiStart = null
+        multiStart = false
         beginTwoFinger(e.touches[0], e.touches[1])
         e.stopPropagation()
         return
@@ -507,7 +461,7 @@ export function useDiagramCanvasMobileTouch(options: {
           return
         }
         if (allowSingleFingerPan()) {
-          beginPanFromTouch(e.touches[0], false)
+          beginPanFromTouch(e.touches[0], false, e.target)
         } else {
           beginPaneTapSession(e.touches[0], e.target)
         }
@@ -525,14 +479,6 @@ export function useDiagramCanvasMobileTouch(options: {
       if (multiStart && e.touches.length >= 3) {
         e.preventDefault()
         e.stopPropagation()
-        twoFingerMaxMove = Math.max(twoFingerMaxMove, maxCentroidMove(multiStart, e.touches))
-        let x = 0
-        let y = 0
-        for (let i = 0; i < e.touches.length; i += 1) {
-          x += e.touches[i].clientX
-          y += e.touches[i].clientY
-        }
-        multiLast = { x: x / e.touches.length, y: y / e.touches.length }
         return
       }
 
@@ -617,7 +563,7 @@ export function useDiagramCanvasMobileTouch(options: {
 
       if (phase === 'four' || phase === 'three') {
         if (multiStart && e.touches.length === 0) {
-          finishMultiFinger(e.changedTouches)
+          finishMultiFinger()
         }
         return
       }
@@ -630,7 +576,7 @@ export function useDiagramCanvasMobileTouch(options: {
       }
 
       if (multiStart && e.touches.length === 0) {
-        finishMultiFinger(e.changedTouches)
+        finishMultiFinger()
         return
       }
 
@@ -671,13 +617,20 @@ export function useDiagramCanvasMobileTouch(options: {
       resetAllGestureState()
     }
 
+    function onSelectStart(event: Event): void {
+      if (isEditableTarget(event.target)) return
+      event.preventDefault()
+    }
+
     el.addEventListener('touchstart', onTouchStart, { capture: true, passive: true })
+    el.addEventListener('selectstart', onSelectStart)
     el.addEventListener('touchmove', onTouchMove, { capture: true, passive: false })
     el.addEventListener('touchend', onTouchEnd, { capture: true, passive: false })
     el.addEventListener('touchcancel', onTouchCancel, { capture: true, passive: true })
 
     mobileTouchCleanup.value = () => {
       clearLongPress()
+      el.removeEventListener('selectstart', onSelectStart)
       el.removeEventListener('touchstart', onTouchStart, { capture: true })
       el.removeEventListener('touchmove', onTouchMove, { capture: true })
       el.removeEventListener('touchend', onTouchEnd, { capture: true })
@@ -737,6 +690,7 @@ export function useDiagramCanvasMobileTouch(options: {
 
     function onPointerUp(event: PointerEvent): void {
       if (!stroke || event.pointerId !== stroke.pointerId) return
+      if (event.pointerType === 'mouse' && event.button !== 0) return
       pushPoint(event.clientX, event.clientY, 1)
       const points = stroke.points
       const elapsed = Date.now() - stroke.startedAt
@@ -754,7 +708,8 @@ export function useDiagramCanvasMobileTouch(options: {
 
     function onPointerDown(event: PointerEvent): void {
       if (canvasFrozen?.()) return
-      if (event.pointerType !== 'mouse' || event.button !== 0) return
+      const precisePointer = event.pointerType === 'mouse' || event.pointerType === 'pen'
+      if (!precisePointer || event.button !== 0) return
       // Ctrl-drag is rubber-band select; a plain left-drag stays the slash.
       if (event.ctrlKey) return
       if (allowMouseSlash && !allowMouseSlash()) return

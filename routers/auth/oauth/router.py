@@ -42,9 +42,10 @@ from services.auth.oauth.oauth_post_login import (
 )
 from services.auth.oauth.oauth_state_redis import consume_oauth_state, mint_oauth_state
 from services.auth.oauth.org_resolve import resolve_org_by_invitation_code
-from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from services.utils.error_types import BACKGROUND_INFRA_ERRORS, DATABASE_ERRORS
 from utils.db.rls_context import RlsContext, scoped_rls_context
 from utils.db.rls_request import bind_system_bootstrap_rls_dependency
+from utils.db.session_open import release_open_transaction
 
 logger = logging.getLogger(__name__)
 
@@ -180,7 +181,7 @@ def _redirect_from_http_exception(
 async def get_oauth_providers(
     invite: str = Query(""),
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Public: enabled OAuth providers. Invite is required for DingTalk."""
     if not oauth_surface_enabled():
@@ -221,7 +222,7 @@ async def wechat_login_start(
     invite: str = Query(""),
     mode: str = Query(OAUTH_MODE_LOGIN),
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Mint state and return WxLogin parameters.
 
@@ -238,9 +239,10 @@ async def wechat_login_start(
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="organization_not_found")
         org_id = org.id
     service = OauthLoginService(db)
-    await service.assert_provider_enabled(org_id, OAUTH_PROVIDER_WECHAT)
+    row = await service.assert_provider_enabled(org_id, OAUTH_PROVIDER_WECHAT)
     require_wechat_callback_url()
-    flags = resolve_provider_flags(await service.get_org_config(org_id))
+    flags = resolve_provider_flags(row)
+    await release_open_transaction(db)
     state = await mint_oauth_state(
         organization_id=org_id,
         provider=OAUTH_PROVIDER_WECHAT,
@@ -258,16 +260,17 @@ async def wechat_login_start(
 @router.get("/wechat/bind/start", response_model=OauthStartResponse)
 async def wechat_bind_start(
     current_user: User = Depends(get_current_user),
-    _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Authenticated: start WeChat bind flow."""
     if not current_user.organization_id:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="no_organization")
     service = OauthLoginService(db)
-    await service.assert_provider_enabled(current_user.organization_id, OAUTH_PROVIDER_WECHAT)
+    async with scoped_rls_context(db, RlsContext.system_bootstrap()):
+        row = await service.assert_provider_enabled(current_user.organization_id, OAUTH_PROVIDER_WECHAT)
     require_wechat_callback_url()
-    flags = resolve_provider_flags(await service.get_org_config(current_user.organization_id))
+    flags = resolve_provider_flags(row)
+    await release_open_transaction(db)
     state = await mint_oauth_state(
         organization_id=int(current_user.organization_id),
         provider=OAUTH_PROVIDER_WECHAT,
@@ -288,7 +291,7 @@ async def wechat_oauth_callback(
     code: Optional[str] = Query(None),
     state: Optional[str] = Query(None),
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """WeChat redirect callback after scan."""
     if not code or not state:
@@ -347,7 +350,7 @@ async def wechat_oauth_callback(
             organization_id=payload.organization_id,
             exc=exc,
         )
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except DATABASE_ERRORS + BACKGROUND_INFRA_ERRORS as exc:
         await db.rollback()
         logger.error("WeChat callback failed: %s", exc, exc_info=True)
         _log_oauth_redirect_error(
@@ -363,7 +366,7 @@ async def wechat_oauth_callback(
 async def dingtalk_login_start(
     invite: str = Query(..., min_length=1),
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Mint state and return DTFrameLogin parameters."""
     org = await resolve_org_by_invitation_code(db, invite)
@@ -373,6 +376,7 @@ async def dingtalk_login_start(
     row = await service.require_dingtalk_config(org.id)
     flags = resolve_provider_flags(row)
     use_corp = bool((row.dingtalk_corp_id or "").strip())
+    await release_open_transaction(db)
     state = await mint_oauth_state(
         organization_id=org.id,
         provider=OAUTH_PROVIDER_DINGTALK,
@@ -390,16 +394,17 @@ async def dingtalk_login_start(
 @router.get("/dingtalk/bind/start", response_model=OauthStartResponse)
 async def dingtalk_bind_start(
     current_user: User = Depends(get_current_user),
-    _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Authenticated: start DingTalk bind flow."""
     if not current_user.organization_id:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="no_organization")
     service = OauthLoginService(db)
-    row = await service.require_dingtalk_config(current_user.organization_id)
+    async with scoped_rls_context(db, RlsContext.system_bootstrap()):
+        row = await service.require_dingtalk_config(current_user.organization_id)
     flags = resolve_provider_flags(row)
     use_corp = bool((row.dingtalk_corp_id or "").strip())
+    await release_open_transaction(db)
     state = await mint_oauth_state(
         organization_id=int(current_user.organization_id),
         provider=OAUTH_PROVIDER_DINGTALK,
@@ -474,7 +479,7 @@ async def _complete_dingtalk_flow(
         if json_response:
             raise OauthLoginService.map_value_error(exc) from exc
         return _oauth_failure_redirect(payload.mode, error)
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except DATABASE_ERRORS + BACKGROUND_INFRA_ERRORS as exc:
         await db.rollback()
         logger.error("DingTalk complete failed: %s", exc, exc_info=True)
         _log_oauth_redirect_error(
@@ -497,7 +502,7 @@ async def dingtalk_complete_post(
     request: Request,
     response: Response,
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Primary DingTalk login/bind completion from JS callback."""
     if not dingtalk_feature_enabled():
@@ -519,7 +524,7 @@ async def dingtalk_callback_get(
     auth_code: Optional[str] = Query(None, alias="authCode"),
     state: Optional[str] = Query(None),
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Fallback DingTalk redirect callback."""
     if not auth_code or not state:
@@ -539,7 +544,7 @@ async def dingtalk_bind_complete_post(
     request: Request,
     response: Response,
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """DingTalk bind completion from JS callback (alias)."""
     if not dingtalk_feature_enabled():
@@ -557,7 +562,7 @@ async def dingtalk_bind_complete_post(
 @router.get("/links", response_model=OauthLinksResponse)
 async def get_oauth_links(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Return OAuth link status for account bindings UI."""
     if not oauth_surface_enabled():
@@ -595,7 +600,7 @@ async def get_oauth_links(
 async def delete_oauth_link(
     provider: str,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Self-unbind OAuth provider."""
     if provider == OAUTH_PROVIDER_WECHAT:

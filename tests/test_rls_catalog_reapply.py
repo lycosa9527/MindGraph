@@ -1,10 +1,10 @@
-"""The reapply catalog matches every table the 0166 dump forced row security on."""
+"""The reapply catalog covers restored and subsequently migrated tables."""
 
 from __future__ import annotations
 
 from utils.db_rls.catalog_reapply import catalog_table_names
 
-# Tables with FORCE ROW LEVEL SECURITY in mindgraph.postgresql.20261108_023802.
+# Restored tables plus the forced tables introduced after revision 0166.
 _FORCED_TABLES = frozenset(
     {
         "admin_activity_log",
@@ -117,16 +117,27 @@ _FORCED_TABLES = frozenset(
         "starred_messages",
         "teacher_usage_config",
         "thinking_coin_checkins",
+        "thinking_coin_coupons",
         "thinking_coin_daily_activity",
         "thinking_coin_earn_tasks",
         "thinking_coin_ledger",
         "thinking_coin_settings",
         "thinking_coin_wallets",
         "token_usage",
+        "training_center_activities",
+        "training_center_chapters",
+        "training_center_courses",
+        "training_center_lessons",
+        "training_center_settings",
+        "training_center_watches",
         "training_course_assets",
         "training_course_completions",
         "training_course_steps",
         "training_courses",
+        "cert_attempts",
+        "cert_certificates",
+        "cert_exams",
+        "cert_questions",
         "update_notification_dismissed",
         "update_notifications",
         "user_activity_log",

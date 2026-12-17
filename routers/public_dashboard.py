@@ -192,7 +192,7 @@ async def get_dashboard_stats(
     request: Request,
     _scope: AdminScope = Depends(require_settings_public_dashboard_short_lived),
     _dashboard_rls: None = Depends(bind_dashboard_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> Dict[str, Any]:
     """Live user counts plus token totals for the national data center."""
     await check_dashboard_rate_limit(request, "stats", max_requests=60, window_seconds=60)

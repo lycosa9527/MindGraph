@@ -24,7 +24,7 @@ from services.kitty.session.one_sentence_session_pg import (
     record_session_turn_metadata,
 )
 from services.kitty.session.one_sentence_turn_activity import schedule_one_sentence_turn_activity
-from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from services.utils.error_types import DATABASE_ERRORS
 from utils.db.session_open import system_rls_session
 
 logger = logging.getLogger(__name__)
@@ -117,7 +117,7 @@ async def persist_one_sentence_turn_pg(
                 org_scalar = result.scalar_one_or_none()
                 if org_scalar is not None:
                     org_id = int(org_scalar)
-        except BACKGROUND_INFRA_ERRORS as exc:
+        except DATABASE_ERRORS as exc:
             logger.debug("[OneSentencePG] org lookup failed user=%s: %s", user_id, exc)
 
     session_id = await ensure_one_sentence_session(
@@ -175,7 +175,7 @@ async def persist_one_sentence_turn_pg(
                     (row.request_id or "-")[:12],
                 )
             return inserted
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except DATABASE_ERRORS as exc:
         logger.warning(
             "[OneSentencePG] persist failed scope=%s turn=%s: %s",
             scope[:16],
@@ -223,7 +223,7 @@ async def list_one_sentence_turns_pg(
             else:
                 rows = await repo.list_for_scope(scope=scope, user_id=user_id, limit=limit)
             return [serialize_turn_row(row) for row in rows]
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except DATABASE_ERRORS as exc:
         logger.warning("[OneSentencePG] list failed scope=%s: %s", scope[:16], exc)
         return []
 
@@ -246,7 +246,7 @@ async def list_one_sentence_diagram_activity_pg(
                 actions_only=actions_only,
             )
             return [serialize_turn_row(row) for row in rows]
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except DATABASE_ERRORS as exc:
         logger.warning(
             "[OneSentencePG] diagram activity list failed diagram=%s: %s",
             str(diagram_id)[:16],

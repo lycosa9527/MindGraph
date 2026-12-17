@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import time
-from typing import Optional, Sequence
+from dataclasses import dataclass
+from typing import Any, Optional, Sequence
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -28,10 +29,56 @@ from utils.auth.thinking_coin_config import (
 _CACHE_TTL_SEC = 30.0
 
 
+@dataclass(frozen=True)
+class EarnTaskSnapshot:
+    """Earn-task fields copied while the loading session is still open.
+
+    The process cache must not keep ``ThinkingCoinEarnTask`` instances.
+    Closing that session detaches them, and a later rollback expires them, so
+    the next wallet read raises ``DetachedInstanceError`` on ``task.id``.
+    """
+
+    id: int
+    slug: str
+    title: str
+    subtitle: Optional[str]
+    title_en: Optional[str]
+    subtitle_en: Optional[str]
+    reward_amount: int
+    monthly_cap: Optional[int]
+    handler_key: str
+    action_config: Optional[dict[str, Any]]
+    sort_order: int
+    is_active: bool
+    is_system: bool
+
+
+def _snapshot_task(row: ThinkingCoinEarnTask) -> EarnTaskSnapshot:
+    """Copy loaded columns so the cache survives session close."""
+    raw_config = row.action_config
+    config = dict(raw_config) if isinstance(raw_config, dict) else None
+    monthly = row.monthly_cap
+    return EarnTaskSnapshot(
+        id=int(row.id),
+        slug=str(row.slug),
+        title=str(row.title),
+        subtitle=row.subtitle,
+        title_en=row.title_en,
+        subtitle_en=row.subtitle_en,
+        reward_amount=int(row.reward_amount),
+        monthly_cap=int(monthly) if monthly is not None else None,
+        handler_key=str(row.handler_key),
+        action_config=config,
+        sort_order=int(row.sort_order),
+        is_active=bool(row.is_active),
+        is_system=bool(row.is_system),
+    )
+
+
 class _TaskRegistryCacheHolder:
     """Singleton holder for short-lived task/settings cache entries."""
 
-    tasks: tuple[float, list[ThinkingCoinEarnTask]] | None = None
+    tasks: tuple[float, list[EarnTaskSnapshot]] | None = None
     settings: tuple[float, dict[str, int]] | None = None
 
 
@@ -41,7 +88,7 @@ def invalidate_task_cache() -> None:
     _TaskRegistryCacheHolder.settings = None
 
 
-async def load_all_tasks(db: AsyncSession) -> list[ThinkingCoinEarnTask]:
+async def load_all_tasks(db: AsyncSession) -> list[EarnTaskSnapshot]:
     """All earn tasks ordered for admin."""
     now = time.monotonic()
     cached = _TaskRegistryCacheHolder.tasks
@@ -61,18 +108,18 @@ async def load_all_tasks(db: AsyncSession) -> list[ThinkingCoinEarnTask]:
         .scalars()
         .all()
     )
-    tasks = list(rows)
+    tasks = [_snapshot_task(row) for row in rows]
     _TaskRegistryCacheHolder.tasks = (now, tasks)
     return tasks
 
 
-async def load_active_tasks(db: AsyncSession) -> list[ThinkingCoinEarnTask]:
+async def load_active_tasks(db: AsyncSession) -> list[EarnTaskSnapshot]:
     """Active earn tasks for user-facing UI."""
     tasks = await load_all_tasks(db)
     return [task for task in tasks if task.is_active]
 
 
-async def get_task_by_slug(db: AsyncSession, slug: str) -> Optional[ThinkingCoinEarnTask]:
+async def get_task_by_slug(db: AsyncSession, slug: str) -> Optional[EarnTaskSnapshot]:
     """Resolve task by slug."""
     tasks = await load_all_tasks(db)
     for task in tasks:
@@ -122,14 +169,14 @@ async def get_cost_for_request_type(db: AsyncSession, request_type: str) -> int:
     return settings.get(SETTING_COST_DIAGRAM, THINKING_COIN_COST_DIAGRAM_GEN_DEFAULT)
 
 
-def task_request_type(task: ThinkingCoinEarnTask) -> Optional[str]:
+def task_request_type(task: EarnTaskSnapshot) -> Optional[str]:
     """Extract request_type from usage_daily task config."""
     config = task.action_config or {}
     raw = config.get("request_type")
     return str(raw) if raw else None
 
 
-def task_client_event_key(task: ThinkingCoinEarnTask) -> Optional[str]:
+def task_client_event_key(task: EarnTaskSnapshot) -> Optional[str]:
     """Extract event_key from client_event task config."""
     config = task.action_config or {}
     raw = config.get("event_key")
@@ -137,11 +184,11 @@ def task_client_event_key(task: ThinkingCoinEarnTask) -> Optional[str]:
 
 
 def tasks_for_client_event(
-    tasks: Sequence[ThinkingCoinEarnTask],
+    tasks: Sequence[EarnTaskSnapshot],
     event_key: str,
-) -> list[ThinkingCoinEarnTask]:
+) -> list[EarnTaskSnapshot]:
     """Active client_event tasks matching event_key."""
-    matched: list[ThinkingCoinEarnTask] = []
+    matched: list[EarnTaskSnapshot] = []
     for task in tasks:
         if not task.is_active or task.handler_key != HANDLER_CLIENT_EVENT:
             continue
@@ -152,7 +199,7 @@ def tasks_for_client_event(
 
 
 def task_usage_context_matches(
-    task: ThinkingCoinEarnTask,
+    task: EarnTaskSnapshot,
     *,
     is_learning_sheet: bool | None = None,
 ) -> bool:
@@ -166,13 +213,13 @@ def task_usage_context_matches(
 
 
 def tasks_for_request_type(
-    tasks: Sequence[ThinkingCoinEarnTask],
+    tasks: Sequence[EarnTaskSnapshot],
     request_type: str,
     *,
     is_learning_sheet: bool | None = None,
-) -> list[ThinkingCoinEarnTask]:
+) -> list[EarnTaskSnapshot]:
     """Active usage_daily tasks matching request_type and optional context flags."""
-    matched: list[ThinkingCoinEarnTask] = []
+    matched: list[EarnTaskSnapshot] = []
     for task in tasks:
         if not task.is_active or task.handler_key != HANDLER_USAGE_DAILY:
             continue

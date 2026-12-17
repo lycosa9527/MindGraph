@@ -20,7 +20,7 @@ export interface KittyAgentContext {
   diagram_data: Record<string, unknown>
   diagram_library_id?: string | null
   diagram_display_title?: string
-  interaction_language?: 'zh' | 'en'
+  interaction_language?: string
   one_sentence_phase?: 'create' | 'edit'
   diagram_write_lock?: { holder: 'llm' | 'tool' | null }
   /** Active multi-LLM pill: qwen | deepseek | doubao (null clears). */

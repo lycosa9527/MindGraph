@@ -12,6 +12,10 @@ import { Copy, Loader2, Settings, Users } from '@lucide/vue'
 import I18nText from '@/components/common/I18nText.vue'
 import SwissGlassDialog from '@/components/common/SwissGlassDialog.vue'
 import { useDiagramSpecForPersist, useLanguage, useNotifications } from '@/composables'
+import {
+  applyThinkingCoinMutation,
+  extractThinkingCoinsFooter,
+} from '@/composables/auth/useThinkingCoinSync'
 import { eventBus } from '@/composables/core/useEventBus'
 import { useDiagramStore } from '@/stores'
 import { useAuthStore } from '@/stores/auth'
@@ -307,6 +311,7 @@ async function startWorkshopWithId(diagramId: string) {
     })
     if (response.ok) {
       const data = await response.json()
+      applyThinkingCoinMutation(extractThinkingCoinsFooter(data as Record<string, unknown>))
       workshopCode.value = data.code
       sessionVisibility.value = visibility
       isActive.value = true

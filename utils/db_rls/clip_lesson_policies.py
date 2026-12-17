@@ -58,6 +58,8 @@ def _enable(table: str) -> bool:
 
 
 def _policy(table: str, suffix: str, command: str, expression: str, *, check: bool) -> None:
+    # The catalog refresh in 0167 also runs on fresh ORM-created clip tables.
+    op.execute(sa.text(f'DROP POLICY IF EXISTS "{table}_{suffix}" ON "{table}"'))
     if check and command == "INSERT":
         op.execute(sa.text(f'CREATE POLICY "{table}_{suffix}" ON "{table}" FOR INSERT WITH CHECK ({expression})'))
         return

@@ -71,8 +71,10 @@ async def insert_unique_named_row(
     space_id: int,
     desired_name: str,
     build: Callable[[str], T],
+    *,
+    commit: bool = True,
 ) -> T:
-    """INSERT a row, retrying with a new suffix if ``uq_space_filename`` races."""
+    """Retry name collisions. File-backed inserts defer commit until bytes are staged."""
     extra_taken: set[str] = set()
     last_error: IntegrityError | None = None
     for _ in range(_INSERT_RETRIES):
@@ -80,15 +82,23 @@ async def insert_unique_named_row(
         taken.update(extra_taken)
         name = next_unique_file_name(desired_name, taken)
         row = build(name)
-        db.add(row)
         try:
-            await db.commit()
-            await db.refresh(row)
+            if commit:
+                db.add(row)
+                await db.commit()
+            else:
+                # A filename collision must not drop the outer quota and folder locks.
+                async with db.begin_nested():
+                    db.add(row)
+                    await db.flush()
+            # Async sessions retain INSERT defaults. A post-commit refresh
+            # would open another transaction and could retry a durable insert.
             return row
         except IntegrityError as exc:
             last_error = exc
             extra_taken.add(name)
-            await db.rollback()
+            if commit:
+                await db.rollback()
     if last_error is None:
         raise RuntimeError("unique file name insert failed")
     raise last_error

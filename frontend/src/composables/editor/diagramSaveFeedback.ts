@@ -1,3 +1,4 @@
+import { eventBus } from '@/composables/core/useEventBus'
 import type { SaveFlushResult } from '@/composables/editor/useDiagramAutoSave'
 
 export type DiagramSaveBlockReason =
@@ -92,14 +93,20 @@ export function saveFlushFailureMessageKey(result: SaveFlushResult): string | nu
 }
 
 /**
- * History rows are manual checkpoints only. Autosave, leave flush, and the
- * title-row status click persist the library row but must not add a version.
+ * A successful explicit save records one history version.
+ * Autosave and leave flush persist the library row and do not call this.
  */
-export function shouldRecordManualSaveSnapshot(
-  result: SaveFlushResult,
-  recordHistory: boolean
-): boolean {
-  return recordHistory && result.saved === true
+export function shouldRecordManualSaveSnapshot(result: SaveFlushResult): boolean {
+  return result.saved === true
+}
+
+export function requestManualSaveSnapshot(): void {
+  eventBus.emit('snapshot:requested', { silent: true })
+}
+
+export function recordManualSaveSnapshot(result: SaveFlushResult): void {
+  if (!shouldRecordManualSaveSnapshot(result)) return
+  requestManualSaveSnapshot()
 }
 
 export interface DiagramSaveFlushFeedbackOptions {

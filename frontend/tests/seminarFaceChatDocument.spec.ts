@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   composeFaceChatDocument,
   faceChatFilename,
+  faceChatVisibleText,
   isSeminarFaceChatFile,
 } from '@/utils/seminarFaceChatDocument'
 
@@ -32,6 +33,11 @@ describe('seminar face-chat documents', () => {
         notesHeading: '面聊记录',
       })
     ).toBe('# 面聊总结\n\n讨论了导入问题。\n\n# 面聊记录\n\n说话人1：你好')
+  })
+
+  it('hides the voice-notes comment when the room shows the notes', () => {
+    const markdown = '说话人1：你好\n<!-- mg-voice-notes:1\n{"savedAt":1}\n-->'
+    expect(faceChatVisibleText(markdown)).toBe('说话人1：你好')
   })
 
   it('tells face-chat files apart from other artifacts', () => {

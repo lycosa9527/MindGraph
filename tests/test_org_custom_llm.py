@@ -174,6 +174,41 @@ def test_stream_and_responses_envelopes_use_official_types() -> None:
         raise_org_custom_llm_http_error(429, "Too Many Requests", provider="openai_responses")
 
 
+def test_platform_billing_and_key_codes_keep_their_kind() -> None:
+    """DashScope arrears, Zhipu balance, and a Gemini key use the documented codes."""
+    with pytest.raises(LLMQuotaExhaustedError) as arrears:
+        raise_org_custom_llm_http_error(
+            400,
+            '{"error":{"code":"Arrearage","message":"Access denied, account is in good standing."}}',
+            provider="openai_chat",
+        )
+    assert getattr(arrears.value, "failure_kind", "") == "insufficient_quota"
+    with pytest.raises(LLMQuotaExhaustedError) as balance:
+        raise_org_custom_llm_http_error(
+            429,
+            '{"error":{"code":"1113","message":"余额不足或无可用资源包"}}',
+            provider="openai_chat",
+        )
+    assert getattr(balance.value, "failure_kind", "") == "insufficient_quota"
+    with pytest.raises(LLMQuotaExhaustedError) as funds:
+        raise_org_custom_llm_http_error(
+            400,
+            '{"error":{"message":"Insufficient Balance"}}',
+            provider="openai_chat",
+        )
+    assert getattr(funds.value, "failure_kind", "") == "insufficient_quota"
+    with pytest.raises(LLMAccessDeniedError) as gemini_key:
+        raise_org_custom_llm_http_error(
+            400,
+            (
+                '{"error":{"code":400,"message":"API key not valid. Please pass a valid API key.",'
+                '"status":"INVALID_ARGUMENT"}}'
+            ),
+            provider="gemini",
+        )
+    assert getattr(gemini_key.value, "failure_kind", "") == "invalid_api_key"
+
+
 def test_split_anthropic_lifts_system_role() -> None:
     """Official Messages API has no system role inside messages."""
     system_text, turns = split_anthropic_messages(

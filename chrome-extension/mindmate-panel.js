@@ -204,7 +204,7 @@
       const maxMarkdownChars =
         typeof MindGraphMindMate.API_MESSAGE_MAX_LEN === "number"
           ? MindGraphMindMate.API_MESSAGE_MAX_LEN
-          : 5000;
+          : 48000;
       const options = { maxMarkdownChars };
       if (
         MindGraphExtensionStorage &&
@@ -817,11 +817,15 @@
       streamingBubbleId = appendMessage("", "assistant");
 
       const route = activeConversationRoute;
+      const outputLanguage = global.MindGraphAccountLanguage
+        ? await global.MindGraphAccountLanguage.mindMateLanguage()
+        : "";
       const result = await MindGraphMindMate.streamMessage(creds, {
         message: resolved.message,
         userId: difyUserId,
         difyUser: route && route.difyUser,
         server: route && route.server,
+        language: outputLanguage,
         conversationId,
         signal: abortController.signal,
         onConversationId: (id) => {

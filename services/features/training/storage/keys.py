@@ -50,6 +50,31 @@ MIME_SUFFIX = {
     "audio/webm": ".webm",
 }
 
+_SUFFIX_MEDIA = {
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+    ".pdf": "application/pdf",
+    ".mp4": "video/mp4",
+    ".m4v": "video/mp4",
+    ".mov": "video/quicktime",
+    ".mp3": "audio/mpeg",
+    ".m4a": "audio/mp4",
+    ".wav": "audio/wav",
+}
+
+
+def media_type_for_key(logical_key: str) -> str:
+    """Content type for a course file. WebM under voice or music is audio."""
+    suffix = Path(logical_key).suffix.lower()
+    if suffix == ".webm":
+        normalized = logical_key.replace("\\", "/")
+        if "/voice/" in normalized or "/music/" in normalized:
+            return "audio/webm"
+        return "video/webm"
+    return _SUFFIX_MEDIA.get(suffix, "application/octet-stream")
+
 
 def normalize_ext(suffix: str) -> str:
     """Return a dotted lowercase suffix or raise."""
@@ -60,15 +85,15 @@ def normalize_ext(suffix: str) -> str:
 
 
 def suffix_for_upload(filename: str, content_type: str) -> str:
-    """Prefer the filename suffix; fall back to the declared MIME type."""
-    suffix = Path(filename).suffix
-    if suffix:
-        return normalize_ext(suffix)
+    """The checked MIME type decides, so the file is served as what it is; else the filename."""
     mime = content_type.split(";")[0].strip().lower()
     mapped = MIME_SUFFIX.get(mime)
-    if mapped is None:
+    if mapped is not None:
+        return mapped
+    suffix = Path(filename).suffix
+    if not suffix:
         raise ValueError(f"Invalid file suffix: {filename or content_type}")
-    return mapped
+    return normalize_ext(suffix)
 
 
 def require_course_id(course_id: str) -> str:

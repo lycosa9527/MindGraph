@@ -15,10 +15,22 @@ from services.online_collab.spec.online_collab_live_spec_ops import (
 class _FakePipeline:
     """Captures pipeline commands; returns a fixed ``execute()`` result list."""
 
-    def __init__(self, execute_results):
+    def __init__(self, execute_results, version):
         """init  ."""
         self._execute_results = execute_results
         self.records = []
+        self.version = version
+
+    async def watch(self, *keys):
+        """All room ownership and mutation keys are fenced."""
+        assert len(keys) == 4
+
+    async def mget(self, *_keys):
+        """An active, non-closing session."""
+        return "diagram-id", None, "active"
+
+    def multi(self):
+        """Begin the atomic write."""
 
     async def __aenter__(self):
         """aenter  ."""
@@ -30,6 +42,8 @@ class _FakePipeline:
 
     def execute_command(self, *args):
         """Execute command."""
+        if args[0] == "JSON.GET":
+            return AsyncMock(return_value=str(self.version))()
         self.records.append(("execute_command", args))
         return self
 
@@ -54,22 +68,14 @@ class _FakePipeline:
 
 
 @pytest.mark.asyncio
-async def test_mutate_granular_json_merge_pipeline(monkeypatch):
+async def test_mutate_granular_json_merge_pipeline():
     """Test mutate granular json merge pipeline."""
     current = {"v": 1, "nodes": [], "type": "mindmap"}
-    # Pipeline for a granular update (no deletions): JSON.MERGE, expire(key),
-    # sadd(ck_key), expire(ck_key), incr(seq_key) — 5 commands, no NUMINCRBY.
-    fake = _FakePipeline(
-        [True, True, 1, True, 42],
-    )
+    fake = _FakePipeline([True, True, 1, True, 42, True, True], current["v"])
     redis = MagicMock()
     redis.pipeline = MagicMock(side_effect=lambda **_: fake)
     redis.set = AsyncMock()
 
-    monkeypatch.setattr(
-        "services.online_collab.spec.online_collab_live_spec_ops.collab_hash_tags_enabled",
-        lambda: False,
-    )
     with (
         patch(
             "services.online_collab.spec.online_collab_live_spec_ops.json_get_live_spec",
@@ -114,22 +120,20 @@ async def test_mutate_granular_json_merge_pipeline(monkeypatch):
     assert rec[2][0] == "sadd"
     assert rec[3][0] == "expire"
     assert rec[4][0] == "incr"
+    assert rec[5][1] == rec[4][1]
+    redis.pipeline.assert_called_once_with(transaction=True)
     redis.set.assert_awaited_once()
 
 
 @pytest.mark.asyncio
-async def test_mutate_full_replace_json_set_pipeline(monkeypatch):
+async def test_mutate_full_replace_json_set_pipeline():
     """Test mutate full replace json set pipeline."""
     current = {"v": 5, "nodes": [{"id": "old"}], "type": "mindmap"}
-    fake = _FakePipeline([True, True, 1, True, 99])
+    fake = _FakePipeline([True, True, 1, True, 99, True, True], current["v"])
     redis = MagicMock()
     redis.pipeline = MagicMock(side_effect=lambda **_: fake)
     redis.set = AsyncMock()
 
-    monkeypatch.setattr(
-        "services.online_collab.spec.online_collab_live_spec_ops.collab_hash_tags_enabled",
-        lambda: False,
-    )
     replacement = {"type": "mindmap", "nodes": []}
     with patch(
         "services.online_collab.spec.online_collab_live_spec_ops.json_get_live_spec",

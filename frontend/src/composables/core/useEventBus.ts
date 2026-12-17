@@ -425,7 +425,18 @@ export type EventTypes = {
   'training:topic_apply_requested': { option: TrainingTopicOption }
   'training:modal_open_requested': { key: string }
   'training:modal_close_requested': Record<string, never>
+  'training:anim_target_requested': { id: string; label: string }
+  'training:object_edit_requested': { id: string }
+  'training:diagram_frame_command': { command: 'format' | 'fit' | 'delete' | 'interact' }
+  'training:drag_practice_ready': { blanks: { node_id: string; answer: string }[] }
   'training:roster_invalidate': Record<string, never>
+  'training:lan_signal': {
+    from: number
+    kind: 'offer' | 'answer' | 'ice'
+    body: string
+    sessionId: string
+  }
+  'training:pack_ready': { urls: string[]; sessionId: string }
 
   // One-sentence mini-chat (Pinia SoT + cooperators)
   'oneSentence:request_queued': {
@@ -510,6 +521,7 @@ export type EventTypes = {
   'view:zoom_in_requested': Record<string, never>
   'view:zoom_out_requested': Record<string, never>
   'view:zoom_set_requested': { zoom: number }
+  'view:viewport_apply_requested': { x: number; y: number; zoom: number }
   'view:fit_to_window_requested': {
     animate?: boolean
     /** Allowed to run on desktop concept map (toolbar / explicit user action). */
@@ -561,6 +573,8 @@ export type EventTypes = {
     level?: number
     zoom?: number
     zoomPercent?: number
+    x?: number
+    y?: number
   }
   'view:pan_changed': { translateX?: number; translateY?: number; panX?: number; panY?: number }
   'view:fit_completed': {
@@ -654,6 +668,7 @@ export type EventTypes = {
   'mindmate:stream_error': { error: string | undefined; error_type?: string; message?: string }
   'thinking_coins:insufficient': Record<string, never>
   'thinking_coins:focus_school': Record<string, never>
+  'thinking_coins:config_updated': Record<string, never>
   'thinking_coins:mutation': import('@/types/thinkingCoins').ThinkingCoinMutationPayload
   'mindmate:file_uploaded': { file: unknown }
   'mindmate:file_received': { id?: string; type?: string; url?: string; belongs_to?: string }

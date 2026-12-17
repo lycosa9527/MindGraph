@@ -1,16 +1,20 @@
-"""Unit tests for collab Redis key helpers (no Redis I/O)."""
+"""Workshop key formats and ownership-checked purge on disposable Redis."""
 
 from __future__ import annotations
-
-from typing import Any, AsyncIterator
 
 import pytest
 
 from services.online_collab.redis.online_collab_redis_keys import (
     client_op_dedupe_key,
+    code_to_diagram_key,
+    idle_scores_key,
+    live_spec_key,
     purge_online_collab_redis_keys,
+    registry_org_key,
     resync_rate_limit_key,
+    session_meta_key,
 )
+from tests.isolated_redis import isolated_redis
 
 
 def test_resync_rate_limit_key_stable_shape(monkeypatch):
@@ -29,78 +33,20 @@ def test_client_op_dedupe_truncates_long_id(monkeypatch):
     assert len(key) < len(long_id) + 80
 
 
-class _FailingPipeline:
-    """_FailingPipeline helper."""
-
-    def delete(self, *_keys: str) -> "_FailingPipeline":
-        """Delete."""
-        return self
-
-    async def execute(self) -> None:
-        """Execute."""
-        raise RuntimeError("cross-slot")
-
-    async def __aenter__(self) -> "_FailingPipeline":
-        """aenter  ."""
-        return self
-
-    async def __aexit__(self, _exc_type: Any, _exc: Any, _tb: Any) -> bool:
-        """aexit  ."""
-        return False
-
-
-class _PurgeRedis:
-    """_PurgeRedis helper."""
-
-    def __init__(self) -> None:
-        """init  ."""
-        self.unlinked: list[str] = []
-        self.deleted: list[str] = []
-        self.zrem_calls: list[tuple[str, str]] = []
-        self.srem_calls: list[tuple[str, str]] = []
-
-    async def hgetall(self, _key: str) -> dict[bytes, bytes]:
-        """Hgetall."""
-        return {b"org_id": b"88", b"visibility": b"organization"}
-
-    def pipeline(self, **_kwargs: Any) -> _FailingPipeline:
-        """Pipeline."""
-        return _FailingPipeline()
-
-    async def unlink(self, key: str) -> int:
-        """Unlink."""
-        self.unlinked.append(key)
-        return 1
-
-    async def delete(self, key: str) -> int:
-        """Delete."""
-        self.deleted.append(key)
-        return 1
-
-    async def zrem(self, key: str, code: str) -> int:
-        """Zrem."""
-        self.zrem_calls.append((key, code))
-        return 1
-
-    async def srem(self, key: str, code: str) -> int:
-        """Srem."""
-        self.srem_calls.append((key, code))
-        return 1
-
-    async def scan_iter(self, **_kwargs: Any) -> AsyncIterator[str]:
-        """Scan iter."""
-        for item in ():
-            yield item
-
-
 @pytest.mark.asyncio
-async def test_purge_cleans_global_indexes_after_room_key_fallback(monkeypatch):
-    """Test purge cleans global indexes after room key fallback."""
+async def test_purge_cleans_global_indexes_only_for_current_binding(monkeypatch):
+    """A delayed cleanup must not purge a reused room or its global indexes."""
     monkeypatch.setenv("COLLAB_REDIS_HASH_TAGS", "1")
-    redis = _PurgeRedis()
-
-    await purge_online_collab_redis_keys(redis, "ABC-123")
-
-    assert redis.unlinked
-    assert redis.zrem_calls == [("workshop:idle_scores", "ABC-123")]
-    assert ("workshop:registry:org:{88}", "ABC-123") in redis.srem_calls
+    code = "ABC-123"
+    async with isolated_redis() as redis:
+        await redis.set(live_spec_key(code), "edits")
+        await redis.execute_command("HSET", session_meta_key(code), "org_id", "88", "visibility", "organization")
+        await redis.execute_command("ZADD", idle_scores_key(), 1, code)
+        await redis.execute_command("SADD", registry_org_key(88), code)
+        assert not await purge_online_collab_redis_keys(redis, code, "old")
+        await redis.set(code_to_diagram_key(code), "new")
+        assert not await purge_online_collab_redis_keys(redis, code, "old")
+        assert await redis.get(live_spec_key(code)) == "edits"
+        assert await redis.exists(idle_scores_key(), registry_org_key(88)) == 2
+        assert await purge_online_collab_redis_keys(redis, code, "new")
+        assert not await redis.exists(live_spec_key(code), idle_scores_key(), registry_org_key(88))

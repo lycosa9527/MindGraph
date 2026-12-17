@@ -5,49 +5,680 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [5.180.246] - 2026-12-17
+## [5.180.279] - 2026-12-17
 
-> **Learning Space teacher shell: preview the student UI, create a class and import students in-product, and fold the showcase chrome for more stage room.**
-
-### Added
-
-- **教师预览学生端** — On 班级, 预览学生端 opens the same student shell (首页 / 班级作业 / 我的作品集) for the selected class. Layout follows the teacher’s current device (`/learning-space` or `/m/learning-space`). Assignments are adapted from the teacher list; open/submit stays blocked; portfolio shows a preview empty state. Esc or 退出预览 returns to the class tab.
-- **前台建班与导入学生** — Accounts with `can_manage_classes` (超级管理员 / 教研员 / 学校管理员) create a class from the teacher shell and import students from the roster header, reusing the admin class and import APIs. Pilots keep 预览学生端 and do not get manage buttons. Experts still create and import only in the admin Learning Space panel.
-- **作品展示顶栏折叠** — During 作品展示, an icon-only control folds the Learning Space header and 返回作品墙 (same button language as the app sidebar). The assignment title and mode pills stay; expand restores the chrome. Collapsing the chrome while the app sidebar is closed also keeps a sidebar expand control beside the title.
-
-### Tests
-
-- [`frontend/tests/studentPreviewAdapter.spec.ts`](frontend/tests/studentPreviewAdapter.spec.ts), [`frontend/tests/learningSpacePreviewStore.spec.ts`](frontend/tests/learningSpacePreviewStore.spec.ts), and [`frontend/tests/learningSpaceStudentPreview.spec.ts`](frontend/tests/learningSpaceStudentPreview.spec.ts) cover adapter, store gates, and chrome. [`frontend/e2e/learning-space-teacher-student-preview.spec.ts`](frontend/e2e/learning-space-teacher-student-preview.spec.ts) exercises the live stack when `PLAYWRIGHT_STORAGE_STATE` is set.
-- [`frontend/tests/classAdminForm.spec.ts`](frontend/tests/classAdminForm.spec.ts), [`frontend/e2e/learning-space-frontend-create-class.spec.ts`](frontend/e2e/learning-space-frontend-create-class.spec.ts), and [`frontend/e2e/learning-space-create-class-permissions.spec.ts`](frontend/e2e/learning-space-create-class-permissions.spec.ts) cover in-shell create/import and who sees the buttons.
-- [`frontend/tests/learningShowcaseChromeCollapse.spec.ts`](frontend/tests/learningShowcaseChromeCollapse.spec.ts) covers showcase chrome collapse and expand.
-
-## [5.180.245] - 2026-12-15
-
-> **Students can submit Learning Space homework on the mobile canvas, and Chinese UI chrome stays Chinese after 界面语言 is set to 中文.**
+> **Learning Space: submit homework on the mobile canvas, preview the student shell, create a class and import students in the product, and fold the showcase chrome.**
 
 ### Added
 
 - **学习空间手机提交** — Opening homework from `/m/learning-space` lands on `/m/canvas` with the same assignment session as desktop. A compact strip under the icon toolbar has back, title, 要求, and a small 提交作业 / 重新提交 control. Confirm flushes the diagram, then submits, then returns to `/m/learning-space`. Closed and locked submissions stay disabled with the existing labels.
+- **教师预览学生端** — On 班级, 预览学生端 opens the same student shell (首页 / 班级作业 / 我的作品集) for the selected class. Layout follows the teacher's current device (`/learning-space` or `/m/learning-space`). Assignments are adapted from the teacher list; open/submit stays blocked; the class wall and portfolio stay empty. Esc or 退出预览 returns to the class tab.
+- **前台建班与导入学生** — Accounts with `can_manage_classes` except 专家 create a class from the teacher shell and import students from the roster header, reusing the admin class and import APIs. Pilots keep 预览学生端 and do not get manage buttons. Experts still create and import only in the admin Learning Space panel.
+- **作品展示顶栏折叠** — During 作品展示, an icon-only control folds the Learning Space header and 返回作品墙. The assignment title and mode pills stay; expand restores the chrome. Collapsing the chrome while the app sidebar is closed also keeps a sidebar expand control beside the title.
 
 ### Fixed
 
-- **中文界面文案** — Account and other `I18nText` chrome no longer stay on English when the interface language is already 中文. Switching language reloads that locale catalog, and label lookup follows the loaded messages instead of a brittle own-property check.
+- **中文界面文案** — Account and other `I18nText` chrome no longer stay on English when the interface language is already 中文. Switching language reloads that locale catalog, and label lookup follows the loaded messages.
+- **手机作业会话** — The mobile canvas waits for the shared homework session before loading the draft, so the submit bar binds the diagram that was just opened. Leaving `/m/learning-space` opens `/m/canvas` directly.
 
 ### Tests
 
-- [`frontend/tests/homeworkCanvasRoute.spec.ts`](frontend/tests/homeworkCanvasRoute.spec.ts), [`frontend/tests/mobileHomeworkSubmitChrome.spec.ts`](frontend/tests/mobileHomeworkSubmitChrome.spec.ts), and [`frontend/tests/translateForUiLocale.spec.ts`](frontend/tests/translateForUiLocale.spec.ts) cover route sync, mobile submit chrome, and Chinese account labels. [`frontend/e2e/learning-space-mobile-submit.spec.ts`](frontend/e2e/learning-space-mobile-submit.spec.ts) is the mobile viewport path when a student session is available.
+- [`frontend/tests/homeworkCanvasRoute.spec.ts`](frontend/tests/homeworkCanvasRoute.spec.ts), [`frontend/tests/mobileHomeworkSubmitChrome.spec.ts`](frontend/tests/mobileHomeworkSubmitChrome.spec.ts), and [`frontend/tests/translateForUiLocale.spec.ts`](frontend/tests/translateForUiLocale.spec.ts) cover route sync, mobile submit chrome, and Chinese account labels.
+- [`frontend/tests/studentPreviewAdapter.spec.ts`](frontend/tests/studentPreviewAdapter.spec.ts), [`frontend/tests/learningSpacePreviewStore.spec.ts`](frontend/tests/learningSpacePreviewStore.spec.ts), and [`frontend/tests/learningSpaceStudentPreview.spec.ts`](frontend/tests/learningSpaceStudentPreview.spec.ts) cover the student preview.
+- [`frontend/tests/classAdminForm.spec.ts`](frontend/tests/classAdminForm.spec.ts), [`frontend/tests/learningSpaceCreateClassStore.spec.ts`](frontend/tests/learningSpaceCreateClassStore.spec.ts), and [`frontend/tests/learningSpaceImportStudentsStore.spec.ts`](frontend/tests/learningSpaceImportStudentsStore.spec.ts) cover in-shell create and import. Experts do not get those buttons.
+- [`frontend/tests/learningShowcaseChromeCollapse.spec.ts`](frontend/tests/learningShowcaseChromeCollapse.spec.ts) covers showcase chrome collapse and expand.
 
-## [5.180.244] - 2026-12-12
+## [5.180.278] - 2026-12-17
+
+> **MindSchool caption translation asks Chrome only for languages its on-device translator publishes.**
+
+### Fixed
+
+- **Caption languages** — Opening a lesson no longer asks Chrome to translate into every interface language. Chrome logged a warning for each language it cannot translate, and those choices never appeared. The menu now offers the published Translator languages, including Traditional Chinese as `zh-Hant`.
+
+### Tests
+
+- [`frontend/tests/courseCaptionLanguages.spec.ts`](frontend/tests/courseCaptionLanguages.spec.ts) covers the published-language filter and the Traditional Chinese tag.
+
+## [5.180.277] - 2026-12-17
+
+> **MindSchool lesson segments load from the CDN after the server checks how far the learner has watched.**
+
+### Added
+
+- **Lesson CDN** — Each segment request still checks the watch window on the app. The player then loads the bytes from a short-lived Type A address on `media.mindspringedu.com`. Playlists and the decryption key stay on the app, so a quiz, a key, or the source MP4 is never signed. If the browser cannot fetch that address, the app streams the segment. Set `CDN_MEDIA_HOST` and `CDN_MEDIA_AUTH_KEY` on test and production, deploy the frontend and backend together, and restart. Leave both unset to keep streaming every segment from the app. The CDN must authenticate every file and allow `https://www.mindspringedu.com`, `https://test.mindspringedu.com`, and `https://bayi.mindspringedu.com`. See the [course rollout guide](docs/architecture/course_study_tabs.md).
+
+### Tests
+
+- [`tests/test_training_center_cdn.py`](tests/test_training_center_cdn.py) covers Type A signing, the redirect, the JSON address, the origin fallback, and the page policy.
+- [`frontend/tests/trainingCenterCdnSegment.spec.ts`](frontend/tests/trainingCenterCdnSegment.spec.ts) covers the cookie-free CDN fetch, a whole-segment request, and the origin fallback.
+
+## [5.180.276] - 2026-12-17
+
+> **迈特学院 (MindSchool) brings 30 lessons, interactive study tools, assessment and verifiable certificates together for 创新教学设计与思维发展.**
+
+### Added
+
+- **Course player** — Open a lesson to start playback. Follow the summary, ask MindMate about the transcript, search timed captions, or jump to a topic from the thinking map. Captions start enabled. The player offers speed controls, on-device translation where supported, and quality selection when multiple renditions are available.
+- **Lesson progress** — The ring around each lesson number tracks unique viewing. Replays and skipped sections do not earn extra credit. At 95% coverage the 20-question quiz unlocks; answering every question completes the lesson. Playback ending opens 本课考核. 素养评测 groups quizzes by course and resumes the same attempt.
+- **Certificate exam** — Each new paper draws 50 distinct questions from 600 shared lesson questions and shuffles the choices. Refreshing resumes the saved paper. The default pass mark is 80% and the time limit is 20 minutes.
+- **Administration** — Superadmins switch between assessment, course and certificate management in 后台管理. Three certificate templates support sample previews, custom wording, serial prefixes, QR verification and revocation. Downloading the completion PDF requires a passing exam and completion of all published lessons.
+
+### Changed
+
+- **Shared content** — Course media, outlines, transcripts, summaries, maps and quizzes live in course-specific private COS folders. New uploads start as drafts. Progress, attempts and issued certificates stay in each deployment's database. Deploy the frontend and backend together with migrations `0197`–`0204`; see the [course rollout guide](docs/architecture/course_study_tabs.md).
+- **CrowdSec** — Refreshed the committed baseline address list.
+
+### Fixed
+
+- Restoring a cached page no longer leaves playback disabled. Retrying a failed map load preserves the open conversation. A stale exam lock no longer blocks sign-in.
+- Local video courses can be edited without the shared catalog. Incomplete videos cannot be published, and removing shared lessons from a complete catalog preserves watches without leaving the lessons required for completion.
+- Fresh PostgreSQL installations can replay the activity policies without a duplicate-policy error. Existing exam papers, historical certificate titles and older serial numbers remain valid.
+
+### Tests
+
+- Added MindSchool playback, quiz, assessment and certificate tests to local and GitHub CI, plus [fresh PostgreSQL migration coverage](tests/db/test_fresh_migrations.py).
+
+## [5.180.275] - 2026-12-16
+
+> **A live socket whose peer has already left is a missed frame, and the first knowledge-space upload can use ON CONFLICT on a database that was missing the unique user index.**
+
+### Fixed
+
+- **Live sockets** — Sending or closing after the other side has gone is ignored. Starlette raises `WebSocketDisconnect`, sometimes still wrapping `ClientDisconnected`, while the socket still looks connected. Canvas speech, live translate, voice notes, diagram share, seminar, workshop collaboration, workshop chat, Kitty, slides remote, training remote, and MindMate notify treat that as a missed frame. An HTTP handler that hits the same disconnect answers quietly instead of logging `Exception in ASGI application`.
+- **Knowledge space** — Migration `0196` gives each user one knowledge space. A database stamped at `0001` can have only the ordinary `user_id` index, so the first upload's `ON CONFLICT (user_id)` returned HTTP 500. Duplicate spaces are merged, a colliding file name is prefixed, and `knowledge_spaces_user_id_key` is added when a usable unique index is missing. An invalid, deferrable, or partial unique index is replaced. Downgrade keeps the constraint.
+
+### Changed
+
+- **CrowdSec blocklist** — The committed baseline address list is refreshed.
+
+### Tests
+
+- [`tests/services/test_client_abort_asgi.py`](tests/services/test_client_abort_asgi.py) covers an HTTP handler that raises `WebSocketDisconnect`.
+- [`tests/test_kitty_lane_send.py`](tests/test_kitty_lane_send.py), [`tests/test_slides_remote_wake.py`](tests/test_slides_remote_wake.py), and [`tests/test_training_remote_wake.py`](tests/test_training_remote_wake.py) cover a push to a socket that is still marked connected and then disconnects.
+- [`tests/db/test_fresh_migrations.py`](tests/db/test_fresh_migrations.py) covers repairing a knowledge space that has only the non-unique user index.
+
+## [5.180.274] - 2026-12-15
+
+> **记录面聊 records one in-person conversation, shares it with the seminar, and keeps the notes, the audio, and the “正在记录” banner on the same session.**
+
+### Added
+
+- **记录面聊** — The button opens the recorder. The microphone starts only from the record button. Speakers are separated while the conversation is still going. The spoken transcript and the WAV are saved together, one file per take. Everyone else in that seminar sees the text and “正在记录”. Minimize docks the transcript in the sidebar and recording continues. After stop, the notes stay open as 纪要, 时间轴, and 逐字稿 in the generation language. History lists earlier takes. A notice asks you to wait while those three drafts are written.
+
+### Fixed
+
+- **记录面聊 session** — Stop, a microphone that never starts, a dropped socket, and close upload the audio and then release the lock, so “正在记录” does not stay up. The next take does not overwrite the previous file. Leaving the seminar drops that person's lock and tells the room recording stopped. Each open seminar keeps its own live notes, and only the seminar on screen shows them. When the socket is busy, the newest transcript snapshot replaces the older one and a chat line is kept. A backend restart clears recorder locks left by the previous process.
+
+### Tests
+
+- [`frontend/tests/seminarFaceChatReview.spec.ts`](frontend/tests/seminarFaceChatReview.spec.ts), [`frontend/tests/seminarFaceChatLive.spec.ts`](frontend/tests/seminarFaceChatLive.spec.ts), [`frontend/tests/seminarFaceChatDocument.spec.ts`](frontend/tests/seminarFaceChatDocument.spec.ts), and [`frontend/tests/voiceNotesAudioWav.spec.ts`](frontend/tests/voiceNotesAudioWav.spec.ts) cover the notes, the per-room live state, and the WAV.
+- [`tests/test_seminar_face_chat_file.py`](tests/test_seminar_face_chat_file.py), [`tests/test_face_chat_template_prompts.py`](tests/test_face_chat_template_prompts.py), [`tests/test_mindmate_seminar_ttl_leave.py`](tests/test_mindmate_seminar_ttl_leave.py), and [`tests/test_mindmate_seminar_ws_broadcast.py`](tests/test_mindmate_seminar_ws_broadcast.py) cover the saved file, the lock released on leave, and the newest transcript snapshot.
+
+## [5.180.273] - 2026-12-15
+
+> **A MindMate diagram is filed in the library of the person who asked, including when production draws it for Bayi, a seminar, or MindBot.**
+
+### Fixed
+
+- **Diagram library owner** — Production still draws the PNG. When that server does not have the account, the reply carries the Dify user key, the numeric id when the key is `mg_user_<id>` (including `bayi_mg_user_<id>`), and the diagram spec. Web MindMate, seminar, and MindBot on the home server remove that block and save the diagram for the person whose turn it is. A carried account id is saved only for that account. A seminar room id is saved for the person who asked, and a MindBot staff id is saved for the linked user. The spec is kept on the home server so another seminar participant can copy it. No new Dify workflow variable is required. A Bayi thread opened before `bayi_mg_user_<id>` still uses its old id until a new conversation.
+
+### Tests
+
+- [`tests/test_home_library_handoff.py`](tests/test_home_library_handoff.py) covers the carried account id, a mismatched user, a seminar asker, and a block split across chunks.
+
+## [5.180.272] - 2026-12-15
+
+> **A Bayi MindMate diagram is no longer billed as production user 1.**
+
+### Fixed
+
+- **Bayi MindMate identity** — A phone account on the Bayi server sends `bayi_mg_user_<id>` to Dify. Production still treats `prod_mg_user_<id>` as its own user, so the shared prefix `prod` was charging Demo User (trial, no wallet, diagram price 5). MindMate then showed “思维币不足（当前 0，本次需要 5）”. Vendor UUID logins stay UUIDs. A thread already opened as `prod_mg_user_<id>` keeps that id; a new chat uses `bayi_mg_user_<id>`. Bayi still lists the older threads.
+
+### Tests
+
+- [`tests/utils/test_dify_mindmate_user_id.py`](tests/utils/test_dify_mindmate_user_id.py) and [`tests/test_dify_user_key.py`](tests/test_dify_user_key.py) cover the Bayi id and that a production install does not resolve it.
+
+## [5.180.271] - 2026-12-14
+
+> **Signing in works again behind a proxy with the default 4 KB header buffer, on a server that turns on captcha, COS, and online video together.**
+
+### Fixed
+
+- **Login behind a proxy** — Password login, SMS login, and session refresh no longer come back as 502 with “网络错误”. With Tencent captcha, COS, `COS_DOMAIN`, and `FEATURE_VOD` all on, the page security policy plus five session cookies came to about 4.6 KB of headers. nginx's default `proxy_buffer_size` holds 4 KB, so the proxy logged `upstream sent too big header` and dropped a login the server had already finished. JSON replies now carry `default-src 'none'; frame-ancestors 'none'`, which brings a login reply to about 1.5 KB. The browser does not apply a policy sent with JSON. HTML pages keep the full policy, so captcha, WeChat QR, COS, and video still load.
+
+### Tests
+
+- [`tests/test_vod_browser_csp.py`](tests/test_vod_browser_csp.py) covers a JSON login reply with every policy feature on.
+
+## [5.180.270] - 2026-12-14
+
+> **素养评测 adds a course player that credits only time actually watched, and a mind map can open MindManager and iMindMap files.**
+
+### Added
+
+- **培训中心** — Under 素养评测, 课程学习 lists published courses and 获取证书 waits for the hours and a passing literacy exam. A lesson plays its cloud video in one page; another page is told the video is already playing. Playback may creep forward, a jump past the watched range snaps back, and a chapter click cannot skip ahead. The server credits the heartbeats it accepts and does not count a jump as hours. A lesson with no duration never finishes. The certificate PDF downloads when every published lesson has its required share (default 90%) and an active literacy certificate exists. An author can add courses and lessons, publish or return them to draft, set chapter marks, and edit the certificate title, issuer, and required share. Migration `0195` creates the tables. The default title is 人工智能素养培训证书.
+- **Mind map files** — Import also accepts MindManager `.mmap` and `.xmmap`, and iMindMap `.imx`, beside XMind, FreeMind `.mm`, and EdrawMind `.emmx`. XMind summaries, links, images, and relationship lines become braces, adornments, and association lines. Notes and tasks are left out. A side recorded in the file stays left or right.
+
+### Changed
+
+- **浏览器扩展 0.4.39** — The server list includes `bayi.mindspringedu.com`. An open page on that host still shares the account language with the extension, and the install marker runs there.
+- **Collaboration sockets** — When `COLLAB_WS_ALLOWED_ORIGINS` is set, an HTTPS `Origin` whose host matches this request's `Host` is accepted, so Bayi and test work without being listed if the proxy keeps `Host $host`. `https://www.mindspringedu.com` and `https://mg.mindspringedu.com` stay accepted. `X-Forwarded-Host` is not an allow signal. Plain `http` on a public host stays rejected. A rejection log includes `host=`.
+- **Object storage** — `COS_DOMAIN` names the custom host for presigned URLs, public avatars, and the browser content-security policy. The default `{bucket}.cos.{region}.myqcloud.com` host stays allowed so older links still load. The page policy allows `https://cosbucket.mindspringedu.com`. An OSS endpoint outside `*.aliyuncs.com` is the bucket's custom domain, and the client does not prefix the bucket name again.
+
+### Tests
+
+- [`tests/test_training_center_credit.py`](tests/test_training_center_credit.py) and [`frontend/tests/trainingCenterSeek.spec.ts`](frontend/tests/trainingCenterSeek.spec.ts) cover credited watch time and the playhead snap.
+- [`tests/test_training_center_pdf.py`](tests/test_training_center_pdf.py) covers the certificate PDF.
+- [`frontend/tests/mindMapFileImport.spec.ts`](frontend/tests/mindMapFileImport.spec.ts) covers MindManager, iMindMap, and the association lines.
+- [`tests/test_collab_stability_helpers.py`](tests/test_collab_stability_helpers.py) covers an origin that matches this request's host.
+- [`tests/test_csp_cos_browser_hosts.py`](tests/test_csp_cos_browser_hosts.py), [`tests/services/test_tencent_cos_client.py`](tests/services/test_tencent_cos_client.py), [`tests/services/test_user_avatar_image.py`](tests/services/test_user_avatar_image.py), [`tests/services/test_org_mindmate_avatar_cos.py`](tests/services/test_org_mindmate_avatar_cos.py), and [`tests/services/test_oss_backup_store.py`](tests/services/test_oss_backup_store.py) cover the custom storage hosts.
+- [`chrome-extension/test/account-language.spec.js`](chrome-extension/test/account-language.spec.js), [`chrome-extension/test/mindmate.spec.js`](chrome-extension/test/mindmate.spec.js), and [`chrome-extension/test/presence-mark.spec.js`](chrome-extension/test/presence-mark.spec.js) cover the Bayi server.
+
+## [5.180.269] - 2026-12-14
+
+> **An Alipay pack still settles if the buyer never comes back, and a thinking map keeps the box it measured when it is edited or opened again.**
+
+### Fixed
+
+- **Thinking-coin checkout** — The wallet and the upgrade cards share one cashier in the same window. Coming back from Alipay waits until the stored order is paid, then credits the wallet once. The same quote submitted again within 15 minutes keeps the merchant number, and reopening the cashier does not extend that deadline. A charge Alipay confirms after the local checkout expired still settles once. A success that conflicts with a closed trade is held for review and does not issue coins or access.
+- **Payment records** — Migration `0194` refuses duplicate trade numbers, notify ids, and agreement ids, and allows one open subscription per person and listing. A thinking-coin purchase writes one ledger credit. A paid pack whose credit does not match the order is flagged `coin_credit_mismatch` and is not adjusted by the migration. Workers query due checkouts every 30 seconds; the first lookup is due after two minutes. After 24 hours an unresolved trade is closed for statement review. See [`docs/architecture/alipay_operations.md`](docs/architecture/alipay_operations.md).
+- **Knowledge files** — An extract left in processing for 15 minutes can be retried. A failed replacement keeps the previous searchable version. An upload that is too large, the wrong type, or past the package file limit is refused before it is stored.
+- **Workshop save** — A newer unsaved edit is not overwritten by an older save, and repeating the same update does not apply it twice.
+- **Thinking maps and mind maps** — Measuring one label no longer shrinks the next bubble, oval, or flow step. Reopening a mind map does not carry a fractional offset into the next alignment, and wrapped text uses the height it will paint. Enter, collapse, summary, and paste keep a branch with its icons and summary. A new child is measured from its own label and font. A flow step keeps its secondary line when it moves, and a picture stays clear of the next step. A bridge pair is cut, pasted, and deleted together. A tree leaf stays on its category after a second load. A brace label clears the last part. Restacking a double-bubble picture does not shrink the ovals or drift.
+- **API-key counters** — Each accepted request updates PostgreSQL in one commit. The Redis usage flush is removed. Pause API-key traffic and let the old flush finish before this deploy. See [`docs/db-tuning.md`](docs/db-tuning.md).
+
+### Changed
+
+- **Caches** — User, organization, and diagram rows stay in PostgreSQL. A Redis fill is best effort and is not proof that the transaction committed.
+- **Subscriptions** — New recurring signups stay off until `ALIPAY_RECURRING_COLLECTION_ENABLED` is true. Existing agreements can still be viewed and cancelled. Live checkout needs the seller PID unless the app certificate names it, a complete certificate bundle or a public-key pair, and an HTTPS notify origin with no path.
+- **CI** — The backend job installs PostgreSQL and Redis and runs the disposable-database and cache tests with the focused suite.
+
+### Tests
+
+- [`tests/test_markets_checkout.py`](tests/test_markets_checkout.py), [`tests/test_markets_postgres.py`](tests/test_markets_postgres.py), [`tests/test_alipay_sdk.py`](tests/test_alipay_sdk.py), and [`frontend/tests/thinkingCoinPayment.spec.ts`](frontend/tests/thinkingCoinPayment.spec.ts) cover checkout, settlement, and the return credit.
+- [`tests/db/test_fresh_migrations.py`](tests/db/test_fresh_migrations.py), [`tests/db/test_transaction_boundaries.py`](tests/db/test_transaction_boundaries.py), [`tests/test_knowledge_document_transactions.py`](tests/test_knowledge_document_transactions.py), [`tests/test_workshop_persistence_order.py`](tests/test_workshop_persistence_order.py), and [`tests/test_entity_cache_consistency.py`](tests/test_entity_cache_consistency.py) cover migrations, transactions, knowledge files, workshop saves, and cache consistency.
+- [`frontend/tests/layoutMeasurementIsolation.spec.ts`](frontend/tests/layoutMeasurementIsolation.spec.ts), [`frontend/tests/mindMapStructuralEdits.spec.ts`](frontend/tests/mindMapStructuralEdits.spec.ts), [`frontend/tests/mapLayoutRoundTrip.spec.ts`](frontend/tests/mapLayoutRoundTrip.spec.ts), [`frontend/tests/flowMapEditing.spec.ts`](frontend/tests/flowMapEditing.spec.ts), and [`frontend/tests/thinkingMapLayoutInvariants.spec.ts`](frontend/tests/thinkingMapLayoutInvariants.spec.ts) cover measurement isolation and map edits.
+
+## [5.180.268] - 2026-12-14
+
+> **A diagram inserted in the course builder stays at the size it was fitted to, and a SmartEdu teaching-design page sent to a seminar uploads as that lesson file.**
+
+### Fixed
+
+- **Course builder diagram** — Inserting a diagram no longer keeps shrinking it. The slide frame waits until the opening fit finishes, and tightening the frame onto the ink does not fit that canvas again.
+- **浏览器扩展 0.4.38** — Send to seminar reads the highlighted SmartEdu resource, so a teaching-design page with a large page image is the lesson file rather than a video. The download opens the page's signing session first.
+
+### Tests
+
+- [`frontend/tests/trainingDiagramFrame.spec.ts`](frontend/tests/trainingDiagramFrame.spec.ts) covers waiting out the opening fit and ignoring a resize inside the slide frame.
+- [`chrome-extension/test/seminar-send.spec.js`](chrome-extension/test/seminar-send.spec.js) covers a teaching-design page that also shows a large image.
+
+## [5.180.267] - 2026-12-12
+
+> **The browser extension can send a SmartEdu pick into a seminar, and a textbook download is one zip of the page images.**
+
+### Added
+
+- **浏览器扩展 0.4.37** — On the Capture tab, joined seminars sit under the buttons. Send to seminar uses the same picker as capture. A video player posts a card with the title, link, and thumbnail. A SmartEdu document viewer uploads that one file. A knowledge-exercise question is sent as the question text. On the Download tab, a SmartEdu textbook saves as one zip of the public page images, and the popup counts each page, such as 40/166.
+- **Extension language** — An open MindGraph page tells the extension the account interface language and the prompt language, so the popup follows that account.
+- **MindMate language** — A chat turn can name its output language. A turn that omits it still uses the account language. An overseas account still cannot receive Simplified Chinese.
+
+### Tests
+
+- [`chrome-extension/test/seminar-send.spec.js`](chrome-extension/test/seminar-send.spec.js), [`chrome-extension/test/doc-extract.spec.js`](chrome-extension/test/doc-extract.spec.js), [`chrome-extension/test/account-language.spec.js`](chrome-extension/test/account-language.spec.js), [`frontend/tests/mindmateSeminarHome.spec.ts`](frontend/tests/mindmateSeminarHome.spec.ts), and [`tests/test_mindmate_output_language.py`](tests/test_mindmate_output_language.py) cover seminar send, the textbook zip, account language, the video card, and a per-turn output language.
+
+## [5.180.266] - 2026-12-12
 
 > **A teacher can put submitted diagrams on the classroom screen from the assignment wall.**
 
 ### Added
 
-- **作品展示** — On an assignment's 已提交作品墙, a teacher or assistant opens 作品展示 beside the section title. The deck stays in that page: pick order, split, interval, and playback are not saved on the assignment. Diagrams come from the existing submission preview. Compare fills the stage (1, 2, 3, 4, or three columns). Sequence and carousel turn only at the left and right edges. The interval is 5–120 seconds, step 5, default 20, and changing it restarts the wait. Fullscreen hides the filmstrip and restores the previous split. Students have no entry. Pin still only sorts the wall. A diagram is fitted to its cell so the whole figure stays visible when more works are added.
+- **作品展示** — On an assignment's 已提交作品墙, a teacher or assistant opens 作品展示 beside the section title. The deck stays in that page: pick order, split, interval, and playback are not saved on the assignment. Diagrams come from the existing submission preview. Compare fills the stage (1, 2, 3, 4, or three columns). Sequence and carousel turn only at the left and right edges. The interval is 5–120 seconds, step 5, default 20, and changing it restarts the wait. Fullscreen hides the filmstrip and restores the previous split. Students have no entry. Pin still only sorts the wall. A diagram is fitted to its cell so the whole figure stays visible when more works are added. Leaving the assignment closes the stage.
 
 ### Tests
 
 - [`frontend/tests/learningShowcaseDeck.spec.ts`](frontend/tests/learningShowcaseDeck.spec.ts), [`frontend/tests/learningShowcaseEntry.spec.ts`](frontend/tests/learningShowcaseEntry.spec.ts), [`frontend/tests/learningShowcasePick.spec.ts`](frontend/tests/learningShowcasePick.spec.ts), [`frontend/tests/learningShowcaseSplit.spec.ts`](frontend/tests/learningShowcaseSplit.spec.ts), [`frontend/tests/showcasePreviewCache.spec.ts`](frontend/tests/showcasePreviewCache.spec.ts), [`frontend/tests/learningShowcaseCompare.spec.ts`](frontend/tests/learningShowcaseCompare.spec.ts), [`frontend/tests/learningShowcaseSequence.spec.ts`](frontend/tests/learningShowcaseSequence.spec.ts), [`frontend/tests/learningShowcaseCarousel.spec.ts`](frontend/tests/learningShowcaseCarousel.spec.ts), and [`frontend/tests/learningShowcaseFullscreen.spec.ts`](frontend/tests/learningShowcaseFullscreen.spec.ts) cover the deck rules and the stage.
+
+## [5.180.265] - 2026-12-12
+
+> **Thinking-coin checkout stays available without the Markets tab. A closed invite task stays off the earn list, and a school's MindMate name shows in the seminar.**
+
+### Changed
+
+- **Orders and payment** — The admin sidebar no longer has 订单与付费. An old `billing` link opens Thinking coin orders. The Markets flag describes the catalog. Thinking-coin Alipay packs keep `/api/markets` open when `FEATURE_THINKING_COINS` is on, even if `FEATURE_MARKETS` is off, including Alipay's notify callback. Startup still requires the Alipay app id, notify URL, and certificates for that checkout. The Thinking coin admin tab stays hidden while that flag is off.
+- **Thinking-coin publish** — Saving settings returns the catalog that was stored. An open earn page and the personal plan cards reload after publish, and again when the browser tab becomes visible.
+- **Invite task** — Turning off 邀请好友注册 removes it from 思维币获取 and the sidebar promo. The page no longer inserts that card when the wallet omits it.
+- **Gift card** — The mark is M. The footer stays at the bottom of the card, and the amount and title sit higher. A new coupon defaults to three calendar months.
+- **Seminar agent** — The composer hint, the @ picker avatar, and the minutes author use the school's MindMate name and avatar.
+
+### Tests
+
+- [`tests/test_feature_flag_hot_reload.py`](tests/test_feature_flag_hot_reload.py) and [`tests/test_startup_env_requirements.py`](tests/test_startup_env_requirements.py) cover `/api/markets` when thinking coins are on, and the Alipay startup hint.
+- [`frontend/tests/sidebarThinkingCoinTaskPromo.spec.ts`](frontend/tests/sidebarThinkingCoinTaskPromo.spec.ts) and [`frontend/tests/thinkingCoinsUpgradeUi.spec.ts`](frontend/tests/thinkingCoinsUpgradeUi.spec.ts) cover earn lists that no longer invent an invite card.
+
+## [5.180.264] - 2026-12-11
+
+> **A teacher can open one HTML file and draw. No login, no AI. Diagrams stay in that browser.**
+
+### Added
+
+- **Teacher handout** — `npm run build:teacher-html` writes `frontend/dist-teacher/mindgraph-teacher.html` (that folder is not committed). Double-click opens the gallery and the canvas. History is IndexedDB (`mindgraph-teacher`), so copying the file does not copy diagrams. The signed-in app does not enter this mode.
+- **What stays** — Chinese and English, the system font stack, formulas, `.mg` import, a picture on a node, and export to PDF or an image.
+- **What is left out** — Login, MindMate, 思维讲堂, collaboration, hand-drawn image import, the research and AI ribbon tabs, and the ICP line. The classroom remote stays closed until the status-bar button opens it. On a concept map, the on-screen keyboard sits above the status bar.
+
+### Changed
+
+- **Status bar** — The bottom bar does not shrink. When the AI controls are hidden, zoom stays on the right.
+
+## [5.180.263] - 2026-12-11
+
+> **Clocks show Beijing time. A thinking-coin pack keeps the coins promised at checkout, and the purchase page no longer says it is a test.**
+
+### Fixed
+
+- **Beijing time** — Registration time and the other clocks were eight hours ahead. On a UTC+8 server, an aware UTC timestamp was stored as Beijing digits, and the screen treated those digits as UTC. Every database connection now sets `TimeZone=UTC`. Migration `0192` subtracts eight hours from naive timestamps when the server boot zone is a fixed UTC+8 zone. Learning Space, glasses binds, payment times, subscription periods, entitlement expiry, and workshop expiry stay as stored, because those writers already saved UTC digits. Migration `0193` moves only a school expiry stored as `23:59:59` (the last second of a Beijing day) to `15:59:59` UTC. New school expiries are saved as UTC digits. Organization cache hashes from the old clock reload from the database.
+- **Displayed clocks** — Role registration, seminar start, clip comments, snapshot labels, API-token expiry, MindMate export day ranges, ZhiHui history groups, course-builder dates, lesson-study deadlines, the test-server banner day, and the default school expiry date use Asia/Shanghai.
+
+### Changed
+
+- **Thinking-coin purchase** — The personal tab no longer shows the test badge or the “do not pay” warning. Monthly and annual rows stay on the page and are not sold as a one-time pack. Checkout freezes the coin count on `market_orders.granted_coins` (migration `0191`). A later price change does not reprice an open order or the original 1-yuan listing. A pending checkout older than the 15-minute Alipay window is closed. Alipay certificates that Java 11 wrote with an illegal NULL parameter load in cryptography.
+
+### Tests
+
+- [`tests/test_naive_timestamp_shift.py`](tests/test_naive_timestamp_shift.py) covers the UTC session and which columns the eight-hour shift must leave alone.
+- [`frontend/tests/beijingClock.spec.ts`](frontend/tests/beijingClock.spec.ts), [`frontend/tests/testServerBanner.spec.ts`](frontend/tests/testServerBanner.spec.ts), and [`frontend/tests/trainingInsert.spec.ts`](frontend/tests/trainingInsert.spec.ts) cover Beijing day keys and course-builder times.
+- [`tests/test_thinking_coin_alipay_topup.py`](tests/test_thinking_coin_alipay_topup.py), [`tests/test_thinking_coin_plan_catalog.py`](tests/test_thinking_coin_plan_catalog.py), [`tests/test_alipay_certs.py`](tests/test_alipay_certs.py), and [`frontend/tests/thinkingCoinTopup.spec.ts`](frontend/tests/thinkingCoinTopup.spec.ts) cover the frozen coin count, closed checkouts, and certificate loading.
+
+## [5.180.262] - 2026-12-11
+
+> **A mind-map drop lands on the node under the pointer. A phone hold moves the node instead of selecting the text, sign-in opens the gallery, and an explicit save keeps a history version.**
+
+### Fixed
+
+- **Mind-map drop slots** — A point on a node belongs to that node. The finger pad no longer lets one child steal the next child's dashed box. On a short child, most of the text is the nest slot and the lines stay in the gaps. Nesting onto an underline child draws a dashed box around the node. The dashed stroke is 3px.
+- **Phone drag** — iOS no longer selects the label during the hold. The ghost and the slot sit above the fingertip. Lifting before the finger moves, or with no slot in view, puts the node back. A still hold on empty canvas opens the menu. A move still pans.
+
+### Changed
+
+- **Sign-in home** — A phone with no deeper target opens the gallery (`/m/mindgraph`). Desktop opens `/mindgraph`. Students open learning space. `/` on a phone stays the module hub. A signed-in visit to `/auth` follows the same split.
+- **History versions** — An explicit save records one history version on desktop and on the phone. Autosave and the leave flush do not. The timestamp in the phone header is that save.
+- **Mobile canvas** — The professional-content level control is on the phone canvas. The phone hub lists MindMate, then learning space.
+
+### Tests
+
+- [`frontend/tests/branchMoveDropHit.spec.ts`](frontend/tests/branchMoveDropHit.spec.ts) covers child slots that the pad used to steal.
+- [`frontend/tests/authRedirect.spec.ts`](frontend/tests/authRedirect.spec.ts) covers the gallery, the phone hub, and learning space.
+- [`frontend/tests/diagramSaveFlow.spec.ts`](frontend/tests/diagramSaveFlow.spec.ts), [`frontend/tests/mindMapDropPreviewShapes.spec.ts`](frontend/tests/mindMapDropPreviewShapes.spec.ts), [`frontend/tests/mindMapRibbonChrome.spec.ts`](frontend/tests/mindMapRibbonChrome.spec.ts), and [`frontend/tests/mobileCanvasFloatControls.spec.ts`](frontend/tests/mobileCanvasFloatControls.spec.ts) cover the explicit-save snapshot, the dashed box, and the phone canvas.
+
+## [5.180.261] - 2026-12-11
+
+> **A request holds at most one database connection and gives it back when the handler returns. Redis caches follow the database instead of racing it, buffered usage survives a database outage, and older browsers open PDFs again.**
+
+### Fixed
+
+- **Connection exhaustion** — The 11 December storm (`remaining connection slots are reserved`, `idle-in-transaction timeout`) traced to two patterns.
+  - **Session lifetime.** Every `Depends(get_async_db)` and `Depends(get_learning_space_db)` now declares `scope="function"`. The session closes when the handler returns, not after the body has streamed through the middleware to the client. AI streams, file downloads, thumbnails, and slow clients no longer pin a pooled connection.
+  - **Nested checkouts.** Code that opens a second session now ends the request's read transaction first. This covers the MindMate conversation list, message, rename, and delete routes, seminar invite rosters, class rosters, and clip-lesson video attach and play. A request never holds one connection while waiting for another.
+  - **Dify endpoints.** Dify servers for an export or history target are read from the school row the caller already loaded. `resolve_all_dify_servers` and `resolve_org_dify_servers_strict` are removed.
+- **Seminar badge** — `/api/mindmate/seminar/unread-summary` opens no database session when the user has no live rooms.
+- **PDF preview on older browsers** — pdf.js 6 calls `Promise.try`, which arrived in Chrome 128 and Safari 18.2. The page polyfills it before pdf.js loads. The worker loads through `public/pdf.worker.entry.mjs`, which polyfills first and re-exports the untouched worker.
+- **Thinking-coins wallet errors** — A failed wallet or ledger load shows 「无法加载思维币，请稍后重试」 instead of an unhandled rejection. "Load more" no longer skips a ledger page after a failed load.
+- **Buffered token usage** — A failed flush to PostgreSQL puts the batch back and the worker keeps running. Shutdown drains the buffer with a bounded wait (`TOKEN_TRACKER_SHUTDOWN_FLUSH_TIMEOUT`, default 20 s). Records from the Redis stream are inserted once by stream entry id. Migration `0190` adds `token_usage.stream_entry_id`.
+- **Cache consistency** — User, organization, API-key, personal-token, feature-access, and diagram caches are invalidated after the commit, not before. A reader that loaded a row before a write fills the cache only when the key is missing, so it cannot put the older row back. Revoked personal tokens and edited or deleted API keys stop working at once.
+- **Diagram cache** — Diagram lists invalidate through a generation counter. The per-user quota counts rows in PostgreSQL instead of a partial Redis set. Writes go to PostgreSQL first, so the Redis-to-database diagram sync and its shutdown flush are removed, along with `DIAGRAM_SYNC_INTERVAL` and `DIAGRAM_SYNC_BATCH_SIZE`.
+- **Atomic writes** — Error groups, pinned conversations, OAuth links, and teacher usage stats use `ON CONFLICT` upserts or savepoints, so concurrent requests no longer fail on a duplicate key.
+- **Glasses playback** — Slide cues use the async Redis client and `GETDEL`, so a cue is read and cleared in one step and the event loop is not blocked.
+- **Redis resilience** — Each error is retried by one layer only: the client reconnects on connection errors with backoff, and the wrappers retry timeouts only for idempotent commands. A circuit-breaker probe that never reports is replaced after one cooldown. The async pool waits up to `REDIS_ASYNC_POOL_TIMEOUT` seconds for a free connection.
+- **Celery** — The broker visibility timeout (`CELERY_VISIBILITY_TIMEOUT`, default 2 h) exceeds the longest task limit, so long tasks are not delivered twice. Forked workers drop the parent's pooled connections without closing them.
+
+### Changed
+
+- **Redis eviction** — The default policy is `noeviction`. Live collaboration specs, sessions, and the token stream are not in PostgreSQL yet.
+- **`npm run i18n:build-zhtw`** — The script keeps reviewed Taiwan wording. It converts only missing keys, values still in Simplified Chinese or English, and zh values edited since `HEAD`. `--keys=` refreshes named keys and `--all` regenerates everything. Banners and formatting follow the shared i18n helpers and prettier. `--check` runs in `check:scripts`. The earlier version wrote zh banners into zh-tw and left prettier-wrapped values in Simplified Chinese. This sync converts 228 such values and 25 values whose zh text had changed.
+
+### Tests
+
+- [`tests/test_db_dependency_scope.py`](tests/test_db_dependency_scope.py) fails when a session dependency is declared without `scope="function"`.
+- [`frontend/tests/promiseTryPolyfill.spec.ts`](frontend/tests/promiseTryPolyfill.spec.ts) and [`frontend/tests/renderPdfPreview.spec.ts`](frontend/tests/renderPdfPreview.spec.ts) cover the polyfill and the worker entry order.
+- [`tests/test_redis_token_buffer_flush.py`](tests/test_redis_token_buffer_flush.py), [`tests/test_redis_circuit_breaker.py`](tests/test_redis_circuit_breaker.py), [`tests/test_diagram_cache_durability.py`](tests/test_diagram_cache_durability.py), [`tests/test_glasses_play.py`](tests/test_glasses_play.py), and [`tests/test_glasses_remote.py`](tests/test_glasses_remote.py) cover the flush, breaker, cache, and cue changes.
+
+## [5.180.260] - 2026-12-11
+
+> **Every diagram node stays a short phrase. Stages differ in the terms, not the length. Thinking-coin tasks stay readable after the session closes, and the database pool fits 100 connections.**
+
+### Changed
+
+- **Diagram nodes** — Mind maps, thinking maps, and brainstorm maps ask for a highly compressed phrase on every node: a noun, an adjective, or a noun phrase. A full sentence or an explanation is refused. Primary through expert, and each school stage, keep the same node length. They differ only in the terms: everyday words, a few subject words, standard subject terms, theory names, workplace terms, or domain terminology.
+- **Connection pools** — Each process keeps 6 async connections plus 2 overflow, and 1 sync connection plus 1 overflow. Four API workers and four Celery children, plus 10 admin sessions and 3 superuser slots, need 93 connections and fit PostgreSQL `max_connections` of 100. Startup reads `SHOW max_connections` and refuses to boot when the pools do not fit. `DATABASE_POOL_HARD_ASSERT` is removed. See `config/db_pool_budget.py`.
+
+### Fixed
+
+- **Thinking-coin wallet** — Earn tasks are cached as plain snapshots copied while the loading session is still open. A later wallet or ledger read uses those copies, so closing the session no longer raises `DetachedInstanceError` on `task.id`.
+
+### Tests
+
+- [`tests/test_mind_map_audience.py`](tests/test_mind_map_audience.py), [`frontend/tests/mindMapAudience.spec.ts`](frontend/tests/mindMapAudience.spec.ts), and [`frontend/tests/aiContentLevels.spec.ts`](frontend/tests/aiContentLevels.spec.ts) cover the shared node-length rule and the stage wording.
+- [`tests/test_thinking_coin_task_registry.py`](tests/test_thinking_coin_task_registry.py) and [`tests/test_thinking_coin_ledger_enrichment.py`](tests/test_thinking_coin_ledger_enrichment.py) cover the snapshot cache and ledger titles.
+- [`tests/test_db_pool_budget.py`](tests/test_db_pool_budget.py) covers worker slots and the connection demand that must fit `max_connections`.
+
+## [5.180.259] - 2026-12-11
+
+> **Thinking-coin gift cards ship in batches, and the upgrade page sells the plans an admin publishes.**
+
+### Added
+
+- **Gift coupons** — Admins issue thinking-coin codes in batches, with a card name, face value, expiry, and creator. The list is one row per batch, with unused and redeemed counts and a status of unused, redeeming, redeemed, or void.
+- **Copy for customers** — A batch action copies a thank-you note that includes the unused codes, or copies the codes alone.
+- **Redeem preview** — A member enters a code, sees the 迈特教研 gift card, then confirms. The coins land in lasting balance.
+- **Admin hub** — Thinking coins in the management panel cover a dashboard, trial users, orders, coupons, and the plan catalog.
+- **Plan catalog** — Published personal plans stay editable from admin and drive the upgrade page. The built-in pack is 9.9 yuan for 200 coins until an admin changes it.
+- **Referral and drag practice** — A completed registration can credit the inviter. Starting a drag practice can credit the daily drag-practice task. Migrations `0187`, `0188`, and `0189`.
+
+### Changed
+
+- **Personal checkout** — The upgrade page opens Alipay for a published plan. The earlier test field (1 yuan = 100 coins, presets 1 / 5 / 10) is no longer the form people fill in. An order already sent at that test rate still credits 100 coins per yuan.
+
+### Fixed
+
+- **Coupon lookup** — Redeem and preview load the coupon through a system session, so a buyer's row policy no longer hides every code.
+
+### Tests
+
+- [`tests/test_thinking_coin_coupon_redeem.py`](tests/test_thinking_coin_coupon_redeem.py) covers preview, redeem, used, and expired codes.
+- [`tests/test_thinking_coin_insight.py`](tests/test_thinking_coin_insight.py), [`tests/test_thinking_coin_plan_catalog.py`](tests/test_thinking_coin_plan_catalog.py), and [`tests/test_thinking_coin_referral_earn.py`](tests/test_thinking_coin_referral_earn.py) cover the admin insight, plan catalog, and referral earn paths.
+- [`tests/test_thinking_coin_alipay_topup.py`](tests/test_thinking_coin_alipay_topup.py) covers the pack price and the older whole-yuan orders.
+
+## [5.180.258] - 2026-12-11
+
+> **MindBot always asks MindMate for Simplified Chinese.**
+
+### Changed
+
+- **MindBot output language** — Every DingTalk turn sends `mg_output_language_name` = `Simplified Chinese`, whether or not the sender has a linked MindGraph account. Before, an unlinked sender sent no language and the reply followed the question. A `mg_output_language_name` in the bot's extra inputs JSON is overwritten.
+
+## [5.180.257] - 2026-12-11
+
+> **MindMate sends one language variable, and diagrams it draws from chat follow the account's language.**
+
+### Changed
+
+- **MindMate output language** — Only `mg_output_language_name` is sent (for example `Japanese` or `Traditional Chinese`). The registry code `mg_output_language` is retired; remove it from the chatflow Start node. See [`docs/architecture/mindmate_dify_persona_inputs.md`](docs/architecture/mindmate_dify_persona_inputs.md).
+
+### Fixed
+
+- **Diagrams from MindMate chat** — `/api/generate_dingtalk` accepts the English language name the chatflow forwards, and a blank value means Chinese. Before, every name was rejected. Dify calls this endpoint with an API key, so it now applies the resolved account's overseas rule: an overseas teacher's diagram and its saved title are in Traditional Chinese.
+- **Bilingual diagram cache** — The shared cache keys on the second language after the overseas rule. A mainland and an overseas teacher in one school no longer receive each other's Simplified or Traditional copy.
+
+## [5.180.256] - 2026-12-11
+
+> **Every AI text feature is told the account's output language before it writes. Overseas accounts get Traditional Chinese wherever Simplified would have appeared.**
+
+### Added
+
+- **MindMate output language** — Web chat, the canvas panel, seminar replies, and MindBot send `mg_output_language` and `mg_output_language_name` from the account. See [`docs/architecture/mindmate_dify_persona_inputs.md`](docs/architecture/mindmate_dify_persona_inputs.md). The chatflow has to read the name in its system prompt.
+- **Teacher certification** — Behind `FEATURE_CERTIFICATION` (default off). Each sitting draws its own paper from the question bank and shows one question at a time. Leaving the exam stays locked until the attempt ends. A pass returns a public certificate number that anyone can check at `/certificate/<number>`. Authors manage the bank at `/certification/library`. Migrations `0185` and `0186`.
+- **Live class room** — Followers raise a hand, ask, comment, or send danmu and emoji across every screen. The phone remote keeps the chat as a pill.
+- **Vote slide** — A course slide can show two diagrams side by side. Each follower picks one, and the teacher watches the counts move.
+
+### Changed
+
+- **Overseas Chinese** — Traditional Chinese replaces Simplified at registration, at login, in Settings, and for the presenter line. It no longer falls back to English. The Chrome extension sends `zh-hant` for generation; its own interface uses English because it has no Traditional catalog.
+- **Kitty** — Voice and text prompts end with the account output language instead of choosing between Chinese and English from the interface. A diagram Kitty saves to the library keeps that language.
+- **Seminar minutes and face-chat summary** — The page sends the output language, and the prompt names it.
+- **Showcase AI copy** — Teaching and diagram copy follow the account output language instead of always writing Chinese.
+- **Other text features** — The extension PNG endpoint, the second language of a bilingual diagram, voice notes (web and watch), the File Center wiki, and the archived reply's fallback file name all follow the output language.
+- **Tablets** — A tablet keeps its saved canvas segment, and a saved phone profile becomes tablet / board. Mind map branch controls stay at normal size on the board.
+- **Gesture guide** — Mouse rows explain clicks. Double-tap to fit is touch only.
+
+### Fixed
+
+- **Split words in streamed replies** — Seminar, web chat, and MindBot no longer convert each streamed piece to Traditional on its own. A word split across two pieces came out wrong, such as 頭發 for 頭髮.
+- **Collapsed mind map branches** — Hidden children no longer push their neighbours or bend edges.
+- **Wheel click as Back** — Mice that report the wheel click as Back or Forward no longer leave the canvas in the middle of a drag.
+
+### Tests
+
+- [`tests/test_mindmate_output_language.py`](tests/test_mindmate_output_language.py) covers the language pair, including overseas `zh` becoming `zh-hant`.
+- [`tests/auth/test_user_session_prefs.py`](tests/auth/test_user_session_prefs.py) and [`frontend/tests/overseasTraditionalChinese.spec.ts`](frontend/tests/overseasTraditionalChinese.spec.ts) cover overseas Simplified becoming Traditional.
+- [`tests/test_package_wiki_compiler.py`](tests/test_package_wiki_compiler.py), [`tests/test_reply_docx_title.py`](tests/test_reply_docx_title.py), and [`tests/test_mindmate_seminar_minutes_draft.py`](tests/test_mindmate_seminar_minutes_draft.py) cover the output language in prompts and file names.
+- [`tests/test_certification_draw.py`](tests/test_certification_draw.py), [`tests/test_certification_sitting.py`](tests/test_certification_sitting.py), and [`frontend/tests/certificationLock.spec.ts`](frontend/tests/certificationLock.spec.ts) cover papers, sittings, and the exam lock.
+- [`tests/test_training_vote.py`](tests/test_training_vote.py), [`tests/test_training_room_chat.py`](tests/test_training_room_chat.py), [`frontend/tests/trainingVote.spec.ts`](frontend/tests/trainingVote.spec.ts), and [`frontend/tests/trainingRoom.spec.ts`](frontend/tests/trainingRoom.spec.ts) cover the vote and the room.
+- [`frontend/tests/mindMapV2SubtreeExtent.spec.ts`](frontend/tests/mindMapV2SubtreeExtent.spec.ts), [`frontend/tests/mindMapV2PaintAnchorY.spec.ts`](frontend/tests/mindMapV2PaintAnchorY.spec.ts), and [`frontend/tests/useCanvasMouseButtonGuard.spec.ts`](frontend/tests/useCanvasMouseButtonGuard.spec.ts) cover the layout and mouse fixes.
+
+## [5.180.255] - 2026-12-09
+
+> **A paid school version shows its own MindMate. Trial, including an expired subscription, shows MindMate.**
+
+### Changed
+
+- **Privatization** — 基础教研版, 标准教研版, and 校本共建版 are privatized from the school version alone. The saved agent name, avatar, and a dedicated Dify key no longer decide it. 体验版 is not privatized.
+- **What people see** — Login and the account session omit the saved name and avatar on 体验版, so the sidebar, MindMate page, and ribbon show MindMate. A paid version shows the saved name and avatar.
+- **What MindMate receives** — Chat and a seminar @-mention use the saved name and alias only on a paid version. Trial sends MindMate and does not match a custom @-name.
+- **Admin copy** — The agent name and alias hints say that a paid version shows the saved name and that trial always shows MindMate.
+
+### Tests
+
+- [`tests/test_org_privatization.py`](tests/test_org_privatization.py) covers a paid version, trial, an unknown version, and an expired subscription.
+- [`tests/test_org_dify_inputs.py`](tests/test_org_dify_inputs.py) and [`tests/test_mindmate_seminar_mention.py`](tests/test_mindmate_seminar_mention.py) cover the name sent to MindMate and which @-names match.
+- [`frontend/tests/orgPrivatization.spec.ts`](frontend/tests/orgPrivatization.spec.ts) covers the admin table falling back to the school version.
+
+## [5.180.254] - 2026-12-09
+
+> **A seminar can pin one selected sentence, and each exam question can be replaced on its own.**
+
+### Added
+
+- **选中一句加入精华** — Selecting a sentence in a seminar reply shows 「加入精华」. That sentence is saved by itself. The same reply can contribute several sentences. The drawer lists each one with who said it and the topic.
+- **换这道** — The button appears only when the teacher asked for questions, in any subject, including 「出一组题目」 and 「出一些题目」. A numbered lesson or rubric does not get it, and 「我没让你出题」 does not count as asking. Each top-level question has its own button: 「题目一」 or 「第1题」, including a bold heading. When those headings are present, the inner `1.` `2.` `3.` stay inside that question and do not get a button. A paper that is only `1.` `2.` `3.` still has one button per item. The request rewrites only that question. Other replies are unchanged.
+
+### Changed
+
+- **Minutes quotes** — A minutes draft can carry 12 highlight lines, with the speaker and the topic, instead of 3.
+- **Waiting @MindMate** — A call made while a reply is still running waits. Each waiting line is answered in order. A line that does not fit in the waiting list is told the room is still answering.
+
+### Fixed
+
+- **Cut highlights** — A reply that was stored only up to the old length cap is lengthened when the full reply is pinned again. A short selected sentence stays as its own excerpt.
+
+### Tests
+
+- [`frontend/tests/seminarQuestionSwap.spec.ts`](frontend/tests/seminarQuestionSwap.spec.ts) covers which replies get 「换这道」, and keeps numbered steps inside 「题目一」.
+- [`tests/test_mindmate_seminar_highlights.py`](tests/test_mindmate_seminar_highlights.py) covers several excerpts from one reply, and a reply that was cut at the old cap.
+- [`tests/test_seminar_message.py`](tests/test_seminar_message.py) covers two queued @MindMate lines both starting.
+
+## [5.180.253] - 2026-12-09
+
+> **A course stays a draft until the author publishes it. Classes, glasses, and the avatar menu play that copy, and the same course can leave as a SCORM 1.2 package.**
+
+### Added
+
+- **Publish** — Autosave writes the draft. **发布** freezes the slides a class plays. A later edit stays unpublished until the next publish. Title, description, and cover stay live catalog fields. A second editor window is asked to reload when the draft has already moved on.
+- **SCORM 1.2** — Export downloads a package a learning platform can play on its own. The package uses the published version. Hidden slides stay in the zip and are skipped during playback. Diagrams stay editable in MindGraph.
+- **Personal library** — A slide can take a snapshot of a diagram from the author's library. Later edits stay on the slide.
+- **Full canvas** — A slide can show its diagram as the live canvas, with the top and bottom toolbars. The boxed diagram stays the default.
+- **Try the interaction** — The builder opens a student window on a copy. Hand-ins come back as 学生 1, 学生 2, and can be starred. The slide itself stays put.
+- **Animation targets** — A right-click on a label, button, node, or bottom button adds it to the animation. Playback can advance on its own or wait for a click. Narration stays on the synced times. A filled drag exercise, or a student diagram saved by everyone else in the class, moves the instructor's computer on when that slide is set to auto play.
+
+### Changed
+
+- **What a class sees** — A live class and the bound glasses play the published slides and skip hidden ones. The builder preview still plays the draft, hidden slides included. The avatar menu lists a function only when its course is published. A course a class is still playing cannot be deleted until that class ends.
+- **Slide objects** — A right-click on the page background pastes. One object can be edited and formatted. A selection can be arranged.
+- **Drag practice** — The canvas setup and the course interaction column share the same choices. Starting a practice hands the blanks to the course.
+- **Voice notes** — The web page and the Word add-in send the microphone to DashScope Fun-ASR realtime.
+- **PostgreSQL merge** — A nullable foreign key that must wait for its parent table is cleared on insert, then written back after that table is merged.
+- **Blocklist** — The committed CrowdSec baseline is refreshed.
+- **Dead-code check** — `npm run check:deadcode` runs knip.
+
+### Tests
+
+- [`tests/test_training_published.py`](tests/test_training_published.py), [`tests/test_training_scorm_pack.py`](tests/test_training_scorm_pack.py), and [`frontend/tests/trainingBuilderPublish.spec.ts`](frontend/tests/trainingBuilderPublish.spec.ts) cover a frozen published copy and a SCORM package of that copy.
+- [`frontend/tests/trainingLibraryInsert.spec.ts`](frontend/tests/trainingLibraryInsert.spec.ts), [`frontend/tests/trainingInteractRehearsal.spec.ts`](frontend/tests/trainingInteractRehearsal.spec.ts), [`frontend/tests/trainingAnimTargetMenu.spec.ts`](frontend/tests/trainingAnimTargetMenu.spec.ts), and [`frontend/tests/trainingMarkMenu.spec.ts`](frontend/tests/trainingMarkMenu.spec.ts) cover a library snapshot, a try-out hand-in, an animation target, and the object menu.
+- [`tests/test_voice_notes_asr.py`](tests/test_voice_notes_asr.py) covers Fun-ASR. [`tests/test_glasses_play.py`](tests/test_glasses_play.py) covers glasses on the published slides. [`tests/test_pg_merge_deferred_fk.py`](tests/test_pg_merge_deferred_fk.py) covers the deferred foreign key.
+
+## [5.180.252] - 2026-12-08
+
+> **A member can point text AI at their own model, and switch back to MindGraph without losing the saved key.**
+
+### Added
+
+- **Custom model** — Plugins includes **设定自定义大模型**. The menu lists the Chinese token-plan platforms, then **第三方模型平台**. The first row is **使用 MindGraph 平台设置**. Choosing it turns the personal channel off and keeps the saved address, key, and model for later.
+- **Connection test** — Save stays off until **测试连接** succeeds. **获取模型** fills the chat, speech-to-text, and text-to-speech lists from that host. Volcengine asks for the endpoint id in **推理接入点**.
+- **School LAN** — A third-party address may be a campus server such as `http://192.168.1.20:8000/v1`, `10.x`, or `172.16–31.x`. Cloud metadata addresses are still rejected.
+
+### Changed
+
+- **Channel order** — Canvas generation, autocomplete, brainstorm, MindMate, translate, explain, lesson text, Kitty text, showcase copy, and one-shot image reading use the member channel, then the school channel, then MindGraph. The canvas model menu shows only that model, already selected, with that platform’s logo. Embeddings, rerank, file OCR, and file transcription stay on MindGraph.
+- **Speech** — A saved text-to-speech model is used when that host serves `/audio/speech`.
+- **Defaults** — Flash, vision, and showcase copy use `qwen3.8-flash`. Omni uses `qwen3.8-omni-flash-realtime` with voice Tina.
+- **Saved key** — The member key is sealed with a fresh salt before it is stored. Settings shows that a key is saved and does not show any of its characters. A blank key field keeps the stored key.
+
+### Tests
+
+- [`tests/test_personal_llm.py`](tests/test_personal_llm.py) covers a saved channel, a paused channel that keeps its key, a campus LAN address, and rejection of a metadata address.
+
+## [5.180.251] - 2026-12-08
+
+> **The personal upgrade tab pays thinking coins through Alipay's PC checkout.**
+
+### Changed
+
+- **Thinking coins** — The personal tab offers Alipay, selected, and WeChat Pay, which stays unavailable. Alipay opens the PC cashier. An unpaid order closes after 15 minutes. Coins are credited when Alipay's signed notice, or a later trade query, reports the payment and the amount and merchant match the order. The test price is still 1 yuan = 100 coins.
+
+### Tests
+
+- [`tests/test_markets_page_pay.py`](tests/test_markets_page_pay.py) covers the PC cashier product code and the 15-minute close time.
+- [`tests/test_markets_b2c_subscription.py`](tests/test_markets_b2c_subscription.py) covers rejecting a notice for a different merchant.
+- [`tests/test_alipay_certs.py`](tests/test_alipay_certs.py) covers reading the merchant id from the app certificate.
+- [`tests/test_thinking_coin_alipay_topup.py`](tests/test_thinking_coin_alipay_topup.py) covers the test rate and a one-time credit.
+
+## [5.180.250] - 2026-12-07
+
+> **Chrome extension 0.4.35 reads a Bilibili soundtrack and lets MindMate take a longer message.**
+
+### Changed
+
+- **Bilibili** — A watch page shows the video checkbox. The soundtrack comes from the player’s signed address, including the nano player that no longer publishes `__playinfo__`.
+- **Watch pages** — YouTube, TikTok, Douyin, Vimeo, Dailymotion, and the other listed players count as a video before the player tag appears. Vimeo and Dailymotion load their public player config when the page has not stored it yet.
+- **MindMate length** — A MindMate message and a canvas diagram brief can be 48,000 characters. The old cut was 5,000.
+- **Extension 0.4.35** — [`chrome-extension/manifest.json`](chrome-extension/manifest.json) and [`chrome-extension/VERSION`](chrome-extension/VERSION).
+
+### Tests
+
+- [`chrome-extension/test/video-platforms.spec.js`](chrome-extension/test/video-platforms.spec.js) and [`chrome-extension/test/video-mindmap.spec.js`](chrome-extension/test/video-mindmap.spec.js) cover Bilibili’s signed address and the checkbox on a watch page.
+- [`tests/test_org_dify_inputs.py`](tests/test_org_dify_inputs.py), [`frontend/tests/mindmateDiagramBrief.spec.ts`](frontend/tests/mindmateDiagramBrief.spec.ts), and [`chrome-extension/test/mindmate.spec.js`](chrome-extension/test/mindmate.spec.js) cover the 48,000-character cut.
+
+## [5.180.249] - 2026-12-06
+
+> **拖拽练习 is on the Teaching tab and the classroom remote again.**
+
+### Fixed
+
+- **Drag practice** — The Teaching tab and the classroom remote show **拖拽练习** again. The course **互动** tab keeps it as its own action.
+
+## [5.180.248] - 2026-12-06
+
+> **Chrome extension 0.4.34 turns a page video or a newspaper clipping into a mind map, and a long page is no longer cut at 32,000 characters.**
+
+### Added
+
+- **Video mind map** — On a page with a soundtrack, the Mind map tab shows a checkbox. It starts unticked. Ticking it downloads the audio, transcribes it, and builds the map from that transcript the same way as a document. The transcript is stored as markdown. Unticked Generate still reads the page. The context menu and the keyboard shortcut stay on the page text.
+- **Text clipping** — Capture still imports a thinking map or mind map as that diagram. A picture with words, such as a newspaper clipping, is read and turned into a mind map. A picture with no words says so.
+
+### Changed
+
+- **Page extract** — A web page, pasted text, an uploaded document, and text read from an image keep up to 900,000 characters, the same ceiling as document generation.
+- **Download tab** — The lead includes video. The capture bar, the result toast, and the system notification use the language chosen in the extension, and the bar uses the extension’s black and red.
+- **Extension 0.4.34** — [`chrome-extension/manifest.json`](chrome-extension/manifest.json) and [`chrome-extension/VERSION`](chrome-extension/VERSION).
+
+### Fixed
+
+- **Chinese players** — The soundtrack reader uses the address Haokan, AcFun, Tencent, Mango, iQiyi, Kuaishou, and Xigua publish.
+- **Vision miss** — A failed diagram read still tries the words in the picture, unless the vision key itself is missing.
+
+### Tests
+
+- [`tests/test_extension_video_lesson.py`](tests/test_extension_video_lesson.py) and [`tests/test_chrome_doc_summary_persist.py`](tests/test_chrome_doc_summary_persist.py) cover a video transcript stored as a document.
+- [`tests/test_extension_diagram_import.py`](tests/test_extension_diagram_import.py) covers a clipping read as text, a picture with no words, and a missing vision key.
+- [`tests/test_canvas_document_mindmap_request.py`](tests/test_canvas_document_mindmap_request.py) covers a page longer than the old 32,000-character cut.
+- [`chrome-extension/test/video-mindmap.spec.js`](chrome-extension/test/video-mindmap.spec.js), [`chrome-extension/test/video-platforms.spec.js`](chrome-extension/test/video-platforms.spec.js), and [`chrome-extension/test/capture-geometry.spec.js`](chrome-extension/test/capture-geometry.spec.js) cover the checkbox, the player addresses, and the capture bar.
+
+## [5.180.247] - 2026-12-06
+
+> **A seminar file whose preview name does not fit is removed from the server instead of being sent to cloud storage.**
+
+### Fixed
+
+- **Seminar file sweep** — The hourly cleanup no longer stops on a lesson file whose preview name is longer than the disk allows. That local copy is deleted once it has been idle for a day, and it is not uploaded. A file opened in the last day stays so its preview can finish. The name in the room does not change.
+
+### Tests
+
+- [`tests/test_seminar_cos_sync.py`](tests/test_seminar_cos_sync.py) covers leaving a fresh copy in place and deleting an idle one, without an upload.
+- [`tests/test_seminar_disk_cache_cleanup.py`](tests/test_seminar_disk_cache_cleanup.py) covers the same choice when the cache directory is swept.
+- [`tests/test_seminar_disk_names.py`](tests/test_seminar_disk_names.py) covers the production lesson title overflowing the preview name.
+
+## [5.180.246] - 2026-12-06
+
+> **Signed-in pages stay up on browsers that cannot share one Kitty wake stream across tabs.**
+
+### Fixed
+
+- **Kitty wake leader** — WeChat and Safari 14 have no way for tabs to elect a single holder of the desktop wake stream. The page announced itself as that holder before the subscription existed, then announced again, until the tab ran out of stack on every signed-in page. The announcement now waits until the subscription is stored. Browsers that can elect a tab still use one stream.
+
+### Removed
+
+- **25-second pairing wait** — The unused long-poll constant is gone. The desktop tab still wakes from the event stream and pops the action queue once.
+
+### Tests
+
+- [`frontend/tests/useKittyDesktopActionPollLeader.spec.ts`](frontend/tests/useKittyDesktopActionPollLeader.spec.ts) covers leadership arriving after subscribe returns, a teardown that drops a pending notice, and one wake stream on a signed-in desktop tab when tab election is unavailable.
+
+## [5.180.245] - 2026-12-06
+
+> **A seminar file that cannot be saved or opened says what failed, and why.**
+
+### Fixed
+
+- **Long file names** — A Chinese title no longer stops the room from storing or syncing that file. The name on disk and in storage stays short enough to keep its preview; the name people see does not change. One file that cannot be written does not stop the rest.
+- **File toasts** — Upload, rename, pin, delete, preview, download, turning a reply into a document, and archive name the action and the reason: no permission, the file is gone, the name is too long, the file is over 20 MB, the format is unsupported, the extension cannot change, the folder is full, preview is unavailable, or conversion failed.
+- **Preview pane** — The same reason stays on the page. A conversion failure still says to try again or download the file.
+- **Logs** — Those failures are recorded as a reason, so the log names the case instead of a raw system error.
+
+### Tests
+
+- [`tests/test_seminar_disk_names.py`](tests/test_seminar_disk_names.py) covers a long Chinese preview name staying within the filesystem limit, and a reason code instead of the raw system error.
+- [`frontend/tests/mindmateSeminarFileErrors.spec.ts`](frontend/tests/mindmateSeminarFileErrors.spec.ts) covers an action paired with its reason, and which archive failures are retried.
+
+## [5.180.244] - 2026-12-04
+
+> **A course downloads once, a new slide starts blank, and the phone remote stays with that slide.**
+
+### Added
+
+- **Course pack** — Starting a course downloads the slide files and shows a toast with live speed. After that, playback uses the local copy. Teachers on the same campus network can copy the pack from one another.
+- **空白** — The module menu starts on 空白. A new slide uses the 标题和图示 layout. MindGraph and MindMate stay in the menu for when you want those pages.
+- **Slide voiceover** — A slide recording and its captions are separate from the glasses line. Preview plays the recording with the captions.
+- **互动图示** — 解锁 lets students leave the slide and edit the diagram. 拉取 brings them back and submits the diagram they were drawing.
+- **属性 and 动画** — A selected object opens fill, line, shadow, and stacking. Diagrams can appear by group, step, branch, or pair, and a voiceover can be matched to that order.
+- **视频库** — Search, upload, folder, and place a clip on a slide.
+- **吉祥物** — Shoot a green-screen mascot onto the slide.
+- **封面** — Generate a cover from the course title and description.
+
+### Changed
+
+- **Rename and delete** — Only a superadmin can rename or delete a course. The seeded system course still cannot be deleted.
+- **Phone remote** — The host stays on the remote. A blank slide is what the class sees, and the teacher list calls it 空白. MindGraph and MindMate slides still open those pages. Coming back online rejoins the live course.
+
+### Fixed
+
+- **Voice file** — Course audio is served with an audio type, so preview can play the recording. A file saved without one is played from a typed copy.
+
+### Tests
+
+- [`tests/test_training_media_pack.py`](tests/test_training_media_pack.py), [`tests/test_training_lan_pack.py`](tests/test_training_lan_pack.py), and [`frontend/tests/coursePackCache.spec.ts`](frontend/tests/coursePackCache.spec.ts) cover the course pack and a campus copy.
+- [`tests/test_training_permissions.py`](tests/test_training_permissions.py) and [`tests/test_training_course_routes.py`](tests/test_training_course_routes.py) cover superadmin rename and delete.
+- [`frontend/tests/applyTrainingSnapshot.spec.ts`](frontend/tests/applyTrainingSnapshot.spec.ts), [`frontend/tests/trainingFriendLine.spec.ts`](frontend/tests/trainingFriendLine.spec.ts), and [`frontend/tests/useTrainingFollow.spec.ts`](frontend/tests/useTrainingFollow.spec.ts) cover a blank slide on the class stage, the remote staying put, and rejoining after a drop.
+- [`tests/test_training_storage_keys.py`](tests/test_training_storage_keys.py), [`tests/test_training_vod_library.py`](tests/test_training_vod_library.py), and [`tests/test_training_mascot_clip.py`](tests/test_training_mascot_clip.py) cover audio types, the video library, and a mascot clip.
 
 ## [5.180.243] - 2026-12-03
 
@@ -150,7 +781,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - New frontend specs cover slide keys, slide objects (pictures, shapes, tables, cell shading, the line shape, format painter), rotation, animation triggers, element animations, voiceover sync, subtitles, transitions, slide layouts, slide styles, text formatting, the text box frame, find and replace, undo history, mark keys, and arrange.
 - [`tests/test_training_course_routes.py`](tests/test_training_course_routes.py) and [`tests/test_training_slide_style.py`](tests/test_training_slide_style.py) cover saved node animations, layouts, and backgrounds.
-
 ## [5.180.239] - 2026-12-02
 
 > **Download MP4 can save the film the player already exposed on more sites.**

@@ -152,6 +152,96 @@
   }
 
   /**
+   * A watch URL is a video page even before the player inserts a tag or a file.
+   * Homepages and ordinary posts stay out.
+   * @param {string} host
+   * @param {string} href
+   * @returns {boolean}
+   */
+  function isWatchHref(host, href) {
+    const name = String(host || "").toLowerCase();
+    let path = "";
+    let search = "";
+    try {
+      const url = new URL(String(href || ""));
+      path = url.pathname;
+      search = url.search;
+    } catch {
+      return false;
+    }
+    if (name === "youtu.be") {
+      return /^\/[\w-]{6,}/.test(path);
+    }
+    if (name === "youtube.com" || name.endsWith(".youtube.com") || name.endsWith("youtube-nocookie.com")) {
+      return path === "/watch" || path.startsWith("/shorts/") || path.startsWith("/embed/");
+    }
+    if (name.endsWith("tiktok.com")) {
+      return /\/video\/\d+/.test(path);
+    }
+    if (name.endsWith("douyin.com") || name.endsWith("iesdouyin.com")) {
+      return /\/video\/\d+/.test(path) || /[?&]modal_id=\d+/.test(search);
+    }
+    if (name.endsWith("vimeo.com")) {
+      return /^\/(?:video\/)?\d{5,}/.test(path);
+    }
+    if (name.endsWith("dailymotion.com")) {
+      return /^\/video\/[a-z0-9]+/i.test(path);
+    }
+    if (name === "dai.ly") {
+      return /^\/[a-z0-9]+/i.test(path);
+    }
+    if (name.endsWith("bilibili.com")) {
+      return /\/video\/(?:BV[0-9A-Za-z]+|av\d+)/.test(path);
+    }
+    if (name === "v.qq.com") {
+      return /^\/x\/(?:cover|page)\//.test(path);
+    }
+    if (name.endsWith("youku.com")) {
+      return path.includes("/v_show/id_") || path.startsWith("/video/");
+    }
+    if (name.endsWith("iqiyi.com")) {
+      return /^\/[vwa]_/.test(path);
+    }
+    if (name === "haokan.baidu.com") {
+      return path === "/v" || path.startsWith("/v/");
+    }
+    if (name.endsWith("acfun.cn")) {
+      return path.startsWith("/v/");
+    }
+    if (name.endsWith("mgtv.com")) {
+      return path.startsWith("/b/");
+    }
+    if (name.endsWith("kuaishou.com")) {
+      return path.startsWith("/short-video/") || path.startsWith("/fw/photo/");
+    }
+    if (name.endsWith("ixigua.com")) {
+      return /^\/\d{6,}/.test(path);
+    }
+    if (name.endsWith("weibo.com") && (name.startsWith("video.") || path.startsWith("/tv/"))) {
+      return true;
+    }
+    if (name === "v.redd.it") {
+      return path.length > 1;
+    }
+    if (name.endsWith("twitch.tv")) {
+      return /\/videos\/\d+/.test(path) || /\/clip\/[^/]+/.test(path) || name.startsWith("clips.");
+    }
+    if (name.endsWith("loom.com")) {
+      return path.startsWith("/share/");
+    }
+    if (name.endsWith("streamable.com")) {
+      return /^\/[a-z0-9]{4,}$/i.test(path);
+    }
+    if (name.endsWith("instagram.com")) {
+      return /^\/(?:reel|reels|tv)\//.test(path);
+    }
+    if (name.endsWith("facebook.com") || name === "fb.watch" || name.endsWith(".fb.watch")) {
+      return name === "fb.watch" || name.endsWith(".fb.watch") || /^\/(?:reel|watch|videos)\//.test(path);
+    }
+    return false;
+  }
+
+  /**
    * @param {Window | null} page
    * @returns {{ win: Window | null, doc: Document | null, host: string, href: string }}
    */
@@ -282,6 +372,7 @@
     stripPlayback,
     parsedUrl,
     hostKind,
+    isWatchHref,
     contextOf,
     readWindow,
     readScript,

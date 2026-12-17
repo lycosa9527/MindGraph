@@ -15,7 +15,7 @@
    * @property {string} format
    * @property {string} downloadUrl
    * @property {boolean} selected
-   * @property {string} [localKind] pdf | mp4 | m3u8 | office
+   * @property {string} [localKind] pdf | mp4 | m3u8 | office | page-images
    * @property {number} [pageCount]
    */
 

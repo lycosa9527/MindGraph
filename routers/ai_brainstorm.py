@@ -159,7 +159,7 @@ async def start_ai_brainstorm(
     req: AiBrainstormStartRequest,
     request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Initialize AI brainstorm and fire the Express LLM.

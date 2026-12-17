@@ -48,6 +48,7 @@ from services.features.workshop_ws_shutdown_constants import (
     SESSION_ENDED_SHUTDOWN_TYPE,
 )
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from utils.ws_limits import WS_PUSH_SEND_ERRORS
 
 logger = logging.getLogger(__name__)
 
@@ -84,14 +85,7 @@ async def _close_one_handle(
     try:
         if handle.websocket.client_state == WebSocketState.CONNECTED:
             await handle.websocket.close(code=close_code, reason=close_reason)
-    except (
-        AssertionError,
-        ConnectionError,
-        OSError,
-        RuntimeError,
-        TypeError,
-        ValueError,
-    ) as exc:
+    except (*WS_PUSH_SEND_ERRORS, AssertionError) as exc:
         logger.warning(
             "[WorkshopWS] %s close failed user=%s workshop=%s: %s",
             reason,

@@ -1,6 +1,6 @@
 /**
  * Double-bubble positions follow measured boxes once a node carries an image.
- * Text-only maps keep the loader geometry. An image node uses the larger of the
+ * Text-only maps retain clear loader columns. An image node uses the larger of the
  * DOM box and the text box plus the shared image frame, then columns restack.
  */
 import { DEFAULT_COLUMN_SPACING, DEFAULT_PADDING } from '@/composables/diagrams/layoutConfig'
@@ -8,16 +8,22 @@ import type { DiagramNode, MindMapAdornmentsByPath } from '@/types'
 import {
   DOUBLE_BUBBLE_LEFT_TOPIC_ID,
   DOUBLE_BUBBLE_RIGHT_TOPIC_ID,
+  isDoubleBubbleTopicId,
   readDoubleBubbleIndex,
   readDoubleBubbleRole,
 } from '@/utils/doubleBubbleMapIdentity'
+import { IMAGE_DISK_MIN_DIAMETER } from '@/utils/layout/radial'
 import {
   NODE_IMAGE_FRAME_MIN_WIDTH,
   NODE_IMAGE_GAP,
   NODE_IMAGE_THUMB_HEIGHT,
 } from '@/utils/nodeImageFrame'
 
-import { expandDoubleBubbleNodesForIcons } from './doubleBubbleMap'
+import {
+  clearDoubleBubbleColumns,
+  doubleBubbleTopicWidth,
+  expandDoubleBubbleNodesForIcons,
+} from './doubleBubbleMap'
 
 const SIM_GAP = 12
 const DIFF_GAP = 10
@@ -30,6 +36,9 @@ function positive(value: unknown): number | undefined {
 
 function textBox(node: DiagramNode): Box {
   const size = positive(node.style?.size)
+  if (size && isDoubleBubbleTopicId(node.id)) {
+    return { width: doubleBubbleTopicWidth(node), height: size }
+  }
   const width = positive(node.style?.width) ?? size ?? 80
   const height = positive(node.style?.height) ?? size ?? 40
   return { width, height }
@@ -42,13 +51,27 @@ function resolvedBox(
 ): Box {
   const text = textBox(node)
   const measured = nodeDimensions[node.id]
-  let width = measured && measured.width > 0 ? measured.width : text.width
-  let height = measured && measured.height > 0 ? measured.height : text.height
-  if (imageNodeIds.has(node.id)) {
-    width = Math.max(width, NODE_IMAGE_FRAME_MIN_WIDTH)
-    height = Math.max(height, text.height + NODE_IMAGE_THUMB_HEIGHT + NODE_IMAGE_GAP)
+  const topic = isDoubleBubbleTopicId(node.id)
+  // A non-image topic reports its intrinsic label, not its fixed outer disk.
+  if (!imageNodeIds.has(node.id)) {
+    if (topic) return text
+    return {
+      width: positive(measured?.width) ?? text.width,
+      height: positive(measured?.height) ?? text.height,
+    }
   }
-  return { width, height }
+  const disk = topic && !node.style?.nodeShape
+  return {
+    width: Math.max(
+      positive(measured?.width) ?? text.width,
+      disk ? IMAGE_DISK_MIN_DIAMETER : NODE_IMAGE_FRAME_MIN_WIDTH
+    ),
+    height: Math.max(
+      positive(measured?.height) ?? 0,
+      text.height + NODE_IMAGE_THUMB_HEIGHT + NODE_IMAGE_GAP,
+      disk ? IMAGE_DISK_MIN_DIAMETER : 0
+    ),
+  }
 }
 
 function columnHeight(boxes: Box[], gap: number): number {
@@ -88,7 +111,7 @@ function placeColumn(
 
 /**
  * Restack a double bubble map around image nodes.
- * Returns the input array unchanged when no node has an image.
+ * Text-only maps need only horizontal clearance for wide pills and oval topics.
  */
 export function recalculateDoubleBubbleMapLayout(
   nodes: DiagramNode[],
@@ -108,7 +131,8 @@ function layoutMeasuredDoubleBubble(
   nodeDimensions: Record<string, { width: number; height: number }>,
   imageNodeIds: ReadonlySet<string>
 ): DiagramNode[] {
-  if (imageNodeIds.size === 0 || nodes.length === 0) return nodes
+  if (imageNodeIds.size === 0) return clearDoubleBubbleColumns(nodes)
+  if (nodes.length === 0) return nodes
 
   const boxes = new Map<string, Box>()
   for (const node of nodes) {

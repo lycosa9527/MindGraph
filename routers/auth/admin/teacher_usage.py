@@ -120,7 +120,7 @@ def _get_group_key(tier1: str | None, tier2: str | None) -> str:
 
 @router.get("/admin/teacher-usage", dependencies=[Depends(require_settings_teacher_usage)])
 async def get_teacher_usage(
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> dict[str, Any]:
     """Get teacher engagement classification (ADMIN ONLY).
 
@@ -287,7 +287,7 @@ async def get_teacher_usage(
     dependencies=[Depends(require_settings_teacher_usage)],
 )
 async def get_teacher_usage_users(
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     page: int = Query(1, ge=1, description="Page number"),
     page_size: int = Query(50, ge=1, le=100, description="Items per page"),
 ) -> dict[str, Any]:
@@ -395,7 +395,7 @@ async def get_teacher_usage_users(
 )
 async def get_user_weekly_tokens(
     user_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> dict[str, Any]:
     """Get weekly token usage for a specific user (ADMIN ONLY)."""
     user = (
@@ -440,7 +440,7 @@ async def get_user_weekly_tokens(
 )
 async def get_user_detail(
     user_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> dict[str, Any]:
     """Get user detail with usage metrics and token stats (ADMIN ONLY)."""
     user = (
@@ -609,7 +609,7 @@ async def get_user_detail(
 
 @router.get("/admin/teacher-usage/config", dependencies=[Depends(require_settings_teacher_usage)])
 async def get_teacher_usage_config(
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> dict[str, Any]:
     """Get classification thresholds (ADMIN ONLY)."""
     return await get_classification_config_async(db)
@@ -618,7 +618,7 @@ async def get_teacher_usage_config(
 @router.put("/admin/teacher-usage/config", dependencies=[Depends(require_settings_teacher_usage)])
 async def put_teacher_usage_config(
     body: ClassificationThresholds,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> dict[str, Any]:
     """Update classification thresholds (ADMIN ONLY)."""
     thresholds = {
@@ -647,7 +647,7 @@ async def _run_recompute(db: AsyncSession) -> tuple[int, int]:
 
 @router.post("/admin/teacher-usage/recompute", dependencies=[Depends(require_settings_teacher_usage)])
 async def post_teacher_usage_recompute(
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> dict[str, Any]:
     """Recompute all teacher classifications (ADMIN ONLY). Run after config change."""
     success, failed = await _run_recompute(db)

@@ -16,10 +16,12 @@ import {
 } from '@/composables/admin/adminDataCenterViews'
 import { defaultFeatureDevSubtab } from '@/composables/admin/adminFeatureDevNav'
 import { defaultShowcaseSubtab } from '@/composables/admin/adminShowcaseNav'
+import { resolveThinkingCoinAdminSubtab } from '@/composables/admin/adminThinkingCoinNav'
 import { useAdminAccess } from '@/composables/admin/useAdminAccess'
 import { useAdminFeatureDevNav } from '@/composables/admin/useAdminFeatureDevNav'
 import { useAdminPanelTabs } from '@/composables/admin/useAdminPanelTabs'
 import { useAdminSettingsNav } from '@/composables/admin/useAdminSettingsNav'
+import { useAdminThinkingCoinNav } from '@/composables/admin/useAdminThinkingCoinNav'
 import {
   loadThinkingCoinsWallet,
   thinkingCoinsWalletScopeKey as resolveThinkingCoinsWalletScopeKey,
@@ -31,12 +33,14 @@ import { useFeatureFlags } from '@/composables/core/useFeatureFlags'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useMindMateBranding } from '@/composables/mindmate/useMindMateBranding'
 import { isPaidSchoolTier } from '@/constants/schoolTier'
+import { centerMenu } from '@/router/trainingCenter'
 import { useAuthStore } from '@/stores/auth'
 import { useLearningSpaceStore } from '@/stores/learningSpace'
 import { useMindMateStore } from '@/stores/mindmate'
 import type { SavedDiagram } from '@/stores/savedDiagrams'
 import { useUIStore } from '@/stores/ui'
 import { useZhihuiHistoryStore } from '@/stores/zhihuiHistory'
+import { isTeacherOffline } from '@/teacher/runtime'
 import type { ThinkingCoinEarnTask } from '@/types/thinkingCoins'
 import { getShowcasePendingCount } from '@/utils/apiClient'
 import { userCanAccessMindbotAdmin } from '@/utils/mindbotAccess'
@@ -79,6 +83,7 @@ export function useAppSidebar() {
     featureMindmateExport,
     featureWorkshopChat,
     featureTraining,
+    featureCertification,
     featureVod,
     featureClipTeaching,
     featureMindbot,
@@ -118,6 +123,7 @@ export function useAppSidebar() {
     }
     if (path.startsWith('/workshop-chat')) return 'workshop-chat'
     if (path.startsWith('/training')) return 'training'
+    if (path.startsWith('/certification')) return 'certification'
     if (path.startsWith('/thinking-coins')) return 'thinking-coins'
     return ''
   })
@@ -344,7 +350,10 @@ export function useAppSidebar() {
     admin: '/admin',
     'workshop-chat': '/workshop-chat',
     training: '/training',
+    certification: '/certification',
   }
+
+  const thinkingCoinNav = useAdminThinkingCoinNav({ currentAdminTab })
 
   const settingsNav = useAdminSettingsNav({
     canViewSettingsSubtab,
@@ -382,6 +391,10 @@ export function useAppSidebar() {
     }
     if (tabName === 'settings') {
       query.subtab = settingsNav.currentSettingsSubtab.value ?? 'roles'
+    }
+    if (tabName === 'thinking_coins') {
+      const raw = router.currentRoute.value.query.subtab
+      query.subtab = resolveThinkingCoinAdminSubtab(typeof raw === 'string' ? raw : null)
     }
     if (tabName === 'showcase') {
       query.subtab =
@@ -603,6 +616,7 @@ export function useAppSidebar() {
 
   const workshopExpanded = computed(() => expandedPanel.value === 'workshop-chat')
   const trainingExpanded = computed(() => expandedPanel.value === 'training')
+  const certificationExpanded = computed(() => expandedPanel.value === 'certification')
 
   function trainingSubItemClass(name: 'courses' | 'builder') {
     const path = router.currentRoute.value.path
@@ -611,6 +625,7 @@ export function useAppSidebar() {
   }
 
   function navigateTrainingSub(name: 'courses' | 'builder') {
+    if (name === 'builder' && !canAuthorCourses.value) return
     expandedPanel.value = 'training'
     const target = name === 'builder' ? '/training/builder' : '/training'
     if (router.currentRoute.value.path !== target) {
@@ -638,6 +653,10 @@ export function useAppSidebar() {
   watch(
     [currentMode, isAuthenticated],
     ([mode, authenticated], previous) => {
+      if (isTeacherOffline() && mode === 'mindgraph') {
+        expandedPanel.value = 'mindgraph'
+        return
+      }
       const justLoggedIn = Boolean(authenticated && previous && !previous[1])
       const autoOpenMindHistory = (mode === 'mindmate' || mode === 'mindgraph') && !authenticated
       if (autoOpenMindHistory || (mode === 'zhihui' && showZhihuiNav.value)) {
@@ -675,6 +694,11 @@ export function useAppSidebar() {
       if (path.startsWith('/training')) {
         expandedPanel.value = 'training'
       } else if (expandedPanel.value === 'training') {
+        expandedPanel.value = null
+      }
+      if (path.startsWith('/certification')) {
+        expandedPanel.value = 'certification'
+      } else if (expandedPanel.value === 'certification') {
         expandedPanel.value = null
       }
       if (!path.startsWith('/workshop-chat') && expandedPanel.value === 'workshop-chat') {
@@ -737,6 +761,24 @@ export function useAppSidebar() {
   })
   onScopeDispose(offThinkingCoinMutation)
 
+  const offThinkingCoinConfigUpdated = eventBus.on('thinking_coins:config_updated', () => {
+    void refreshThinkingCoinEarnTasks()
+  })
+  onScopeDispose(offThinkingCoinConfigUpdated)
+
+  function onThinkingCoinVisibilityChange(): void {
+    if (typeof document === 'undefined' || document.visibilityState !== 'visible') {
+      return
+    }
+    void refreshThinkingCoinEarnTasks()
+  }
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', onThinkingCoinVisibilityChange)
+    onScopeDispose(() => {
+      document.removeEventListener('visibilitychange', onThinkingCoinVisibilityChange)
+    })
+  }
+
   const offShowcaseUpdated = eventBus.on('admin:showcase_updated', () => {
     void refreshShowcasePendingCount()
   })
@@ -762,6 +804,9 @@ export function useAppSidebar() {
   const showMindmateSeminarSessions = computed(() => isAuthenticated.value)
   const showTrainingNav = computed(
     () => featureTraining.value && authStore.isPlatformLevel && isAuthenticated.value
+  )
+  const canAuthorCourses = computed(
+    () => featureTraining.value && authStore.canAuthorCourses && isAuthenticated.value
   )
 
   const learningSpaceStore = useLearningSpaceStore()
@@ -814,6 +859,13 @@ export function useAppSidebar() {
       Boolean(studentLearningClassId.value)
   )
 
+  const certificationItems = computed(() =>
+    featureCertification.value && isAuthenticated.value && !isLearningSpaceStudent.value
+      ? centerMenu(authStore, router.currentRoute.value.name)
+      : []
+  )
+  const showCertificationNav = computed(() => certificationItems.value.length > 0)
+
   async function refreshLearningSpaceNav(): Promise<void> {
     await learningSpaceStore.ensureContext(
       featureStudentLearningSpace.value && isAuthenticated.value
@@ -845,6 +897,9 @@ export function useAppSidebar() {
     showMindmateSeminarSessions,
     featureTraining,
     showTrainingNav,
+    showCertificationNav,
+    certificationItems,
+    canAuthorCourses,
     featureStudentLearningSpace,
     showLearningSpaceNav,
     isLearningSpaceStudent,
@@ -881,6 +936,11 @@ export function useAppSidebar() {
     navigateFeatureDevSubtab: featureDevNav.navigateFeatureDevSubtab,
     toggleFeatureDevNav: featureDevNav.toggleFeatureDevNav,
     featureDevSubItemClass: featureDevNav.featureDevSubItemClass,
+    thinkingCoinNavExpanded: thinkingCoinNav.thinkingCoinNavExpanded,
+    thinkingCoinNavItems: thinkingCoinNav.thinkingCoinNavItems,
+    navigateThinkingCoinSubtab: thinkingCoinNav.navigateThinkingCoinSubtab,
+    toggleThinkingCoinNav: thinkingCoinNav.toggleThinkingCoinNav,
+    thinkingCoinSubItemClass: thinkingCoinNav.thinkingCoinSubItemClass,
     settingsNavExpanded: settingsNav.settingsNavExpanded,
     currentSettingsSubtab: settingsNav.currentSettingsSubtab,
     settingsNavItems: settingsNav.settingsNavItems,
@@ -929,6 +989,7 @@ export function useAppSidebar() {
     trainingExpanded,
     trainingSubItemClass,
     navigateTrainingSub,
+    certificationExpanded,
     navItemClass,
     showPanel,
   }

@@ -42,15 +42,12 @@ _STATUS = {
 async def upload_user_avatar_image(
     file: UploadFile = File(...),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Replace the signed-in user's avatar with a public COS image URL."""
     if not avatar_photos_enabled():
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="unavailable")
-    result = await db.execute(select(User).where(User.id == current_user.id))
-    user = result.scalar_one_or_none()
-    if not user:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+    user_id = current_user.id
 
     try:
         raw = await file.read(AVATAR_MAX_UPLOAD_BYTES + 1)
@@ -58,33 +55,34 @@ async def upload_user_avatar_image(
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="invalid") from exc
 
     try:
-        url = await asyncio.to_thread(publish_user_avatar_png, user.id, raw)
+        url = await asyncio.to_thread(publish_user_avatar_png, user_id, raw)
     except AvatarImageError as exc:
         code = _STATUS.get(exc.code, status.HTTP_400_BAD_REQUEST)
         raise HTTPException(status_code=code, detail=exc.code) from exc
+
+    result = await db.execute(select(User).where(User.id == user_id).with_for_update())
+    user = result.scalar_one_or_none()
+    if not user:
+        await db.rollback()
+        await asyncio.to_thread(release_replaced_avatar, url, None)
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
 
     previous_avatar = user.avatar
     user.avatar = url
     try:
         await db.commit()
-        await db.refresh(user)
-        await user_cache.invalidate(user.id, user.phone, getattr(user, "email", None))
-        await user_cache.cache_user(user)
-        logger.info("User %s updated photo avatar", user.id)
-    except REDIS_ERRORS as exc:
-        await db.rollback()
-        logger.error("Failed to cache photo avatar for user %s: %s", current_user.id, exc)
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Failed to update avatar",
-        ) from exc
     except DATABASE_ERRORS as exc:
         await db.rollback()
-        logger.error("Failed to store photo avatar for user %s: %s", current_user.id, exc)
+        logger.error("Failed to store photo avatar for user %s: %s", user_id, exc)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Failed to update avatar",
         ) from exc
 
+    try:
+        await user_cache.invalidate(user_id, user.phone, user.email)
+        await user_cache.cache_user(user)
+    except REDIS_ERRORS as exc:
+        logger.warning("Photo committed but user cache update failed for %s: %s", user_id, exc)
     await asyncio.to_thread(release_replaced_avatar, previous_avatar, user.avatar)
     return {"avatar": user.avatar}

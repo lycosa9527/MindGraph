@@ -158,7 +158,7 @@ sequenceDiagram
 
   U->>API: POST /student/assignments/{id}/open
   API-->>U: assignment + diagram_id
-  U->>C: /canvas?assignmentId=&diagramId=
+  U->>C: /canvas or /m/canvas ?assignmentId=&diagramId=
   C->>API: GET /ai-permissions/{id}
   Note over C: 水合完成后再绑定草稿
   C->>API: POST .../draft（自动保存）

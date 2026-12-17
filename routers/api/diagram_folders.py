@@ -73,7 +73,7 @@ async def list_diagram_folders(
 async def create_diagram_folder(
     req: DiagramFolderCreateRequest,
     request: Request,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user=Depends(get_current_user),
 ):
     """Create a new diagram archive folder."""
@@ -116,7 +116,7 @@ async def update_diagram_folder(
     folder_id: str,
     req: DiagramFolderUpdateRequest,
     request: Request,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user=Depends(get_current_user),
 ):
     """Rename a diagram archive folder."""
@@ -156,33 +156,15 @@ async def update_diagram_folder(
 async def delete_diagram_folder(
     folder_id: str,
     request: Request,
-    db: AsyncSession = Depends(get_async_db),
     current_user=Depends(get_current_user),
 ):
     """Delete a folder; diagrams inside become uncategorized (folder_id SET NULL)."""
     identifier = get_rate_limit_identifier(current_user, request)
     await check_endpoint_rate_limit("diagram_folders", identifier, max_requests=60, window_seconds=60)
 
-    result = await db.execute(
-        select(DiagramFolder).where(
-            DiagramFolder.id == folder_id,
-            DiagramFolder.user_id == current_user.id,
-        )
-    )
-    folder = result.scalar_one_or_none()
-    if not folder:
-        raise HTTPException(status_code=404, detail="Folder not found")
-
-    try:
-        await db.delete(folder)
-        await db.commit()
-    except SQLAlchemyError as exc:
-        await db.rollback()
-        logger.error("[DiagramFolders] delete failed folder=%s: %s", folder_id, exc)
-        raise HTTPException(status_code=500, detail="Failed to delete folder") from exc
-
-    cache = get_diagram_cache()
-    await cache.invalidate_user_list(current_user.id)
+    deleted, error = await get_diagram_cache().delete_diagram_folder(int(current_user.id), folder_id)
+    if not deleted:
+        raise HTTPException(status_code=404 if error == "Folder not found" else 500, detail=error)
 
     logger.info("[DiagramFolders] Deleted folder %s for user %s", folder_id, current_user.id)
     return {"success": True, "message": "Folder deleted"}

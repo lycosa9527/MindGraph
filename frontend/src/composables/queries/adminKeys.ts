@@ -70,15 +70,6 @@ export const adminKeys = {
       [...adminKeys.all, 'mindbot', 'usage-thread-events', orgId, params ?? {}] as const,
   },
 
-  markets: {
-    all: () => [...adminKeys.all, 'markets'] as const,
-    stats: () => [...adminKeys.all, 'markets', 'stats'] as const,
-    orders: (limit?: number) => [...adminKeys.all, 'markets', 'orders', limit ?? 200] as const,
-    listings: (limit?: number) => [...adminKeys.all, 'markets', 'listings', limit ?? 500] as const,
-    subscriptions: (limit?: number) =>
-      [...adminKeys.all, 'markets', 'subscriptions', limit ?? 200] as const,
-  },
-
   roles: {
     all: () => [...adminKeys.all, 'roles'] as const,
     admins: () => [...adminKeys.all, 'roles', 'admins'] as const,

@@ -5,8 +5,11 @@ import type { ThinkingCoinEarnTask } from '@/types/thinkingCoins'
 
 export const SIDEBAR_TASK_PROMO_ROTATE_MS = 5_000
 
-export type SidebarPromoSlide =
-  { key: string; kind: 'task'; task: ThinkingCoinEarnTask } | { key: string; kind: 'invite' }
+export type SidebarPromoSlide = {
+  key: string
+  kind: 'task'
+  task: ThinkingCoinEarnTask
+}
 
 export function thinkingCoinPromoTaskPool(tasks: ThinkingCoinEarnTask[]): ThinkingCoinEarnTask[] {
   if (tasks.length === 0) {
@@ -25,21 +28,14 @@ export function taskIsReferralPromo(task: ThinkingCoinEarnTask): boolean {
   return slug.includes('referral') || slug.includes('invite')
 }
 
-/** Earn tasks plus a synthetic invite slide when no referral task exists. */
+/** Active wallet earn tasks only — inactive referral is omitted by the API. */
 export function buildSidebarPromoSlides(tasks: ThinkingCoinEarnTask[]): SidebarPromoSlide[] {
   const pool = thinkingCoinPromoTaskPool(tasks)
-  const slides: SidebarPromoSlide[] = pool.map((task) => ({
+  return pool.map((task) => ({
     key: `task-${task.id}`,
-    kind: 'task',
+    kind: 'task' as const,
     task,
   }))
-  if (!pool.some(taskIsReferralPromo)) {
-    slides.push({ key: 'invite', kind: 'invite' })
-  }
-  if (slides.length === 0) {
-    return [{ key: 'invite', kind: 'invite' }]
-  }
-  return slides
 }
 
 export function nextThinkingCoinPromoIndex(current: number, length: number): number {

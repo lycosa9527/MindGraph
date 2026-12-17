@@ -1,7 +1,7 @@
 /* global MG_CLIENT_ID, mgAuthStatus, mgBaseUrl, mgHydratePrefs, mgLoadPrefs, mgT */
 /**
  * Dedicated Voice Notes session for the Word add-in dialog.
- * Mic → WS /api/ws/voice-notes (mgat_ + account query) → Tencent ASR V2.
+ * Mic → WS /api/ws/voice-notes (mgat_ + account query) → DashScope Fun-ASR.
  */
 
 var MG_VOICE_TARGET_RATE = 16000

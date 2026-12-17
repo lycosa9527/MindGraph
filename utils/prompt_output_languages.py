@@ -40,6 +40,9 @@ def _load_registry() -> tuple[frozenset[str], dict[str, str]]:
 PROMPT_OUTPUT_LANGUAGE_CODES: frozenset[str]
 OUTPUT_LANGUAGE_ENGLISH_NAMES: dict[str, str]
 PROMPT_OUTPUT_LANGUAGE_CODES, OUTPUT_LANGUAGE_ENGLISH_NAMES = _load_registry()
+OUTPUT_LANGUAGE_CODES_BY_NAME: dict[str, str] = {
+    name.lower(): code for code, name in OUTPUT_LANGUAGE_ENGLISH_NAMES.items()
+}
 
 
 def is_prompt_output_language(code: str) -> bool:
@@ -48,3 +51,13 @@ def is_prompt_output_language(code: str) -> bool:
         return False
     normalized = code.lower().strip()
     return normalized in PROMPT_OUTPUT_LANGUAGE_CODES
+
+
+def prompt_output_language_code(value: str) -> str | None:
+    """Registry code for a code or English name (e.g. ``Traditional Chinese``); None if unknown."""
+    if not isinstance(value, str):
+        return None
+    lowered = value.strip().lower()
+    if lowered in PROMPT_OUTPUT_LANGUAGE_CODES:
+        return lowered
+    return OUTPUT_LANGUAGE_CODES_BY_NAME.get(lowered)

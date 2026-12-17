@@ -24,6 +24,15 @@ def _isolated_storage(tmp_path, monkeypatch):
     return tmp_path
 
 
+def _account_language(monkeypatch, code: str) -> None:
+    """Stub the account output-language lookup (no database)."""
+
+    async def _lookup(_user_id):
+        return code
+
+    monkeypatch.setattr(compiler, "account_output_language_for_user_id", _lookup)
+
+
 def test_parse_pages_extracts_valid_pages():
     """A well-formed JSON response yields page dicts with slugs."""
     response = '```json\n{"pages": [{"action": "create", "slug": "overview", "title": "T", "body_md": "B"}]}\n```'
@@ -197,6 +206,7 @@ async def test_compile_spine_subject_standard(monkeypatch):
         return f"note-{calls['n']}"
 
     monkeypatch.setattr(compiler.llm_service, "chat", _fake_chat)
+    _account_language(monkeypatch, "zh")
 
     ok = await compiler.compile_package_wiki(cast(AsyncSession, session), user_id=1, package_id=9, document_id=42)
     assert ok is True
@@ -221,12 +231,33 @@ async def test_compile_package_wiki_end_to_end(monkeypatch):
         return '{"pages": [{"action": "create", "slug": "overview", "title": "Overview", "body_md": "Notes."}]}'
 
     monkeypatch.setattr(compiler.llm_service, "chat", _fake_chat)
+    _account_language(monkeypatch, "en")
 
     ok = await compiler.compile_package_wiki(cast(AsyncSession, session), user_id=1, package_id=9, document_id=42)
     assert ok is True
 
     index = store.list_pages(1, 9)
     assert any(page["slug"] == "overview" for page in index)
+
+
+@pytest.mark.asyncio
+async def test_compile_follows_account_output_language(monkeypatch):
+    """The wiki is written in the account language, not the document language."""
+    package = SimpleNamespace(id=9, name="Deep Learning", user_id=1)
+    document = SimpleNamespace(id=42, language="zh", file_name="book.pdf", doc_metadata={"page_title": "Book"})
+    session = _FakeSession(package, document, chunk_texts=["Intro to CNNs."])
+    seen: dict = {}
+
+    async def _fake_chat(*_args, **kwargs):
+        seen["system"] = kwargs.get("system_message", "")
+        return '{"pages": [{"action": "create", "slug": "overview", "title": "Overview", "body_md": "Notes."}]}'
+
+    monkeypatch.setattr(compiler.llm_service, "chat", _fake_chat)
+    _account_language(monkeypatch, "zh-hant")
+
+    ok = await compiler.compile_package_wiki(cast(AsyncSession, session), user_id=1, package_id=9, document_id=42)
+    assert ok is True
+    assert "繁體中文" in seen["system"]
 
 
 @pytest.mark.asyncio

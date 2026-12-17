@@ -14,7 +14,7 @@ Goals
 * Identical method names / return types / failure semantics to
   ``RedisOperations``, so migrating callers is a mechanical
   ``RedisOps.foo(...)`` → ``await AsyncRedisOps.foo(...)`` change.
-* Same retry-on-transient policy with exponential backoff.
+* Same retry policy: retry transient failures on safe reads only.
 * No global state of its own — everything routes through
   :func:`services.redis.redis_async_client.get_async_redis`.
 
@@ -39,7 +39,6 @@ from collections.abc import Mapping
 from functools import wraps
 from typing import Any, Awaitable, Callable, Dict, List, Optional, TypeVar, cast
 
-import redis.asyncio as aioredis
 from redis.exceptions import ConnectionError as RedisConnectionError
 from redis.exceptions import ResponseError as RedisResponseError
 from redis.exceptions import TimeoutError as RedisTimeoutError
@@ -48,10 +47,12 @@ from services.redis.redis_async_client import get_async_redis
 from services.redis.redis_circuit_breaker import get_breaker as _get_breaker
 from services.redis.redis_circuit_breaker import is_breaker_enabled as _breaker_enabled
 from services.redis.redis_client import (
-    is_redis_available,
+    GETDEL_FALLBACK,
+    is_redis_available as _is_redis_available,
     redis_delex_enabled,
     set_redis_delex_enabled,
 )
+from services.redis.redis_retry import failure_default, retryable_error, unknown_command
 from services.utils.error_types import REDIS_ERRORS
 from services.utils.typing_helpers import redis_decode, redis_hash_to_str, redis_list_to_str
 
@@ -65,19 +66,11 @@ _RETRY_MAX_ATTEMPTS = 3
 _RETRY_BASE_DELAY = 0.05  # seconds; tighter than sync because await is cheap
 
 
-def _is_redis_available() -> bool:
-    """Return sync-side Redis availability (True when state is not yet initialised)."""
-    try:
-        return bool(is_redis_available())
-    except REDIS_ERRORS:
-        return True
+def _with_async_retry(operation_name: str, default_return: Any = None, *, idempotent: bool = True):
+    """Async equivalent of :func:`services.redis.redis_retry.with_retry`.
 
-
-def _with_async_retry(operation_name: str, default_return: Any = None):
-    """Async equivalent of :func:`services.redis.redis_client._with_retry`.
-
-    Retries only on transient connection / timeout errors so logic bugs
-    (wrong type, missing key) surface immediately.
+    Both connection errors and timeouts can mean a reply was lost after
+    Redis applied the operation. Only retry calls safe to repeat.
 
     Short-circuits with ``default_return`` when the shared :class:`_RedisState`
     flag reports Redis unavailable (G3).  This eliminates ~350 ms of
@@ -89,60 +82,53 @@ def _with_async_retry(operation_name: str, default_return: Any = None):
         @wraps(func)
         async def wrapper(*args, **kwargs):
             if not _is_redis_available():
-                return default_return
+                return failure_default(default_return)
 
             # G8: per-process breaker — short-circuits when Redis is wedged
             # so the async event loop does not pay 3x retries per request.
             breaker = _get_breaker() if _breaker_enabled() else None
-            if breaker is not None and not breaker.allow_request():
-                return default_return
+            generation = breaker.acquire() if breaker is not None else None
+            if breaker is not None and generation is None:
+                return failure_default(default_return)
 
             last_error: Optional[Exception] = None
             for attempt in range(_RETRY_MAX_ATTEMPTS):
                 try:
                     result = await func(*args, **kwargs)
                     if breaker is not None:
-                        breaker.record_success()
+                        breaker.record_success(generation)
                     return result
                 except (RedisConnectionError, RedisTimeoutError) as exc:
                     last_error = exc
-                    if attempt < _RETRY_MAX_ATTEMPTS - 1:
-                        delay = _RETRY_BASE_DELAY * (2**attempt)
-                        await asyncio.sleep(delay)
-                        logger.debug(
-                            "[RedisAsync] %s retry %d/%d after %.2fs",
-                            operation_name,
-                            attempt + 1,
-                            _RETRY_MAX_ATTEMPTS,
-                            delay,
-                        )
+                    if not idempotent or not retryable_error(exc) or attempt >= _RETRY_MAX_ATTEMPTS - 1:
+                        break
+                    delay = _RETRY_BASE_DELAY * (2**attempt)
+                    await asyncio.sleep(delay)
+                    logger.debug(
+                        "[RedisAsync] %s retry %d/%d after %.2fs",
+                        operation_name,
+                        attempt + 1,
+                        _RETRY_MAX_ATTEMPTS,
+                        delay,
+                    )
                 except REDIS_ERRORS as exc:
+                    if breaker is not None and isinstance(exc, RedisResponseError):
+                        breaker.record_success(generation)
                     logger.warning("[RedisAsync] %s failed: %s", operation_name, exc)
-                    return default_return
+                    return failure_default(default_return)
 
             if breaker is not None:
-                breaker.record_failure()
+                breaker.record_failure(generation)
             logger.warning(
-                "[RedisAsync] %s failed after %d retries: %s",
+                "[RedisAsync] %s failed: %s",
                 operation_name,
-                _RETRY_MAX_ATTEMPTS,
                 last_error,
             )
-            return default_return
+            return failure_default(default_return)
 
         return wrapper
 
     return decorator
-
-
-def _client() -> aioredis.Redis:
-    """Resolve the shared async client lazily on every call.
-
-    Re-resolving each time keeps the wrapper resilient to ``close_async_redis``
-    being invoked between operations (e.g. during graceful shutdown drain).
-    """
-
-    return get_async_redis()
 
 
 class AsyncRedisOperations:
@@ -155,15 +141,15 @@ class AsyncRedisOperations:
 
     # ---------- Strings / generic key ops ----------
     @staticmethod
-    @_with_async_retry("SET", default_return=False)
+    @_with_async_retry("SET", default_return=False, idempotent=False)
     async def set_with_ttl(key: str, value: str, ttl_seconds: int) -> bool:
         """SET key value EX ttl. Returns True on success."""
 
-        await _client().set(key, value, ex=ttl_seconds)
+        await get_async_redis().set(key, value, ex=ttl_seconds)
         return True
 
     @staticmethod
-    @_with_async_retry("SET NX", default_return=True)
+    @_with_async_retry("SET NX", default_return=True, idempotent=False)
     async def set_with_ttl_if_not_exists(key: str, value: str, ttl_seconds: int) -> bool:
         """SET key NX EX — atomic create-if-absent.
 
@@ -173,7 +159,7 @@ class AsyncRedisOperations:
         swallow legitimate work.
         """
 
-        result = await _client().set(key, value, ex=ttl_seconds, nx=True)
+        result = await get_async_redis().set(key, value, ex=ttl_seconds, nx=True)
         return bool(result)
 
     @staticmethod
@@ -181,40 +167,36 @@ class AsyncRedisOperations:
     async def get(key: str) -> Optional[str]:
         """GET key. None on miss or transient error."""
 
-        return redis_decode(await _client().get(key))
+        return redis_decode(await get_async_redis().get(key))
 
     @staticmethod
-    @_with_async_retry("DELETE", default_return=False)
+    @_with_async_retry("DELETE", default_return=False, idempotent=False)
     async def delete(key: str) -> bool:
         """DEL key."""
 
-        await _client().delete(key)
+        await get_async_redis().delete(key)
         return True
 
     @staticmethod
-    @_with_async_retry("GETDEL", default_return=None)
+    @_with_async_retry("GETDEL", default_return=None, idempotent=False)
     async def get_and_delete(key: str) -> Optional[str]:
         """GETDEL key (Redis >= 6.2) with GET+DEL fallback for older servers."""
 
-        client = _client()
+        client = get_async_redis()
         try:
             return redis_decode(await client.getdel(key))
         except RedisResponseError as exc:
-            if "GETDEL" not in str(exc).upper():
+            if not unknown_command(exc, "GETDEL"):
                 raise
-            async with client.pipeline(transaction=True) as pipe:
-                pipe.get(key)
-                pipe.delete(key)
-                results = await pipe.execute()
-            return redis_decode(results[0])
+            return redis_decode(await client.eval(GETDEL_FALLBACK, 1, key))
 
     @staticmethod
-    @_with_async_retry("INCR", default_return=None)
+    @_with_async_retry("INCR", default_return=None, idempotent=False)
     async def increment(key: str, ttl_seconds: Optional[int] = None) -> Optional[int]:
         """INCR + EXPIRE NX in a single pipeline."""
 
-        client = _client()
-        async with client.pipeline(transaction=False) as pipe:
+        client = get_async_redis()
+        async with client.pipeline(transaction=True) as pipe:
             pipe.incr(key)
             if ttl_seconds:
                 pipe.expire(key, ttl_seconds, nx=True)
@@ -222,7 +204,7 @@ class AsyncRedisOperations:
         return int(results[0]) if results else None
 
     @staticmethod
-    @_with_async_retry("INCRBYFLOAT", default_return=None)
+    @_with_async_retry("INCRBYFLOAT", default_return=None, idempotent=False)
     async def increment_float(
         key: str,
         amount: float,
@@ -230,8 +212,8 @@ class AsyncRedisOperations:
     ) -> Optional[float]:
         """INCRBYFLOAT + optional EXPIRE NX in a single pipeline."""
 
-        client = _client()
-        async with client.pipeline(transaction=False) as pipe:
+        client = get_async_redis()
+        async with client.pipeline(transaction=True) as pipe:
             pipe.incrbyfloat(key, amount)
             if ttl_seconds:
                 pipe.expire(key, ttl_seconds, nx=True)
@@ -243,41 +225,42 @@ class AsyncRedisOperations:
     async def get_ttl(key: str) -> int:
         """TTL key. ``-1`` = no TTL, ``-2`` = key missing."""
 
-        result = await _client().ttl(key)
+        result = await get_async_redis().ttl(key)
         return int(result) if result is not None else -2
 
     @staticmethod
-    @_with_async_retry("EXPIRE", default_return=False)
+    @_with_async_retry("EXPIRE", default_return=False, idempotent=False)
     async def set_ttl(key: str, ttl_seconds: int) -> bool:
         """EXPIRE key ttl on an existing key."""
 
-        await _client().expire(key, ttl_seconds)
-        return True
+        return bool(await get_async_redis().expire(key, ttl_seconds))
 
     @staticmethod
     @_with_async_retry("EXISTS", default_return=False)
     async def exists(key: str) -> bool:
         """EXISTS key — coerced to bool."""
 
-        result = await _client().exists(key)
+        result = await get_async_redis().exists(key)
         return bool(result and int(result) > 0)
 
     # ---------- Lists ----------
     @staticmethod
-    @_with_async_retry("RPUSH", default_return=False)
+    @_with_async_retry("RPUSH", default_return=False, idempotent=False)
     async def list_push(key: str, value: str) -> bool:
         """RPUSH key value."""
 
-        await _client().rpush(key, value)
+        await get_async_redis().rpush(key, value)
         return True
 
     @staticmethod
-    @_with_async_retry("LRANGE+LTRIM", default_return=[])
+    @_with_async_retry("LRANGE+LTRIM", default_return=[], idempotent=False)
     async def list_pop_many(key: str, count: int) -> List[str]:
         """Atomic LRANGE 0..count-1 + LTRIM count..-1 in one pipeline."""
 
-        client = _client()
-        async with client.pipeline(transaction=False) as pipe:
+        if count <= 0:
+            return []
+        client = get_async_redis()
+        async with client.pipeline(transaction=True) as pipe:
             pipe.lrange(key, 0, count - 1)
             pipe.ltrim(key, count, -1)
             results = await pipe.execute()
@@ -288,7 +271,7 @@ class AsyncRedisOperations:
     async def list_length(key: str) -> int:
         """LLEN key."""
 
-        result = await _client().llen(key)
+        result = await get_async_redis().llen(key)
         return int(result or 0)
 
     @staticmethod
@@ -296,16 +279,16 @@ class AsyncRedisOperations:
     async def list_range(key: str, start: int, end: int) -> List[str]:
         """LRANGE key start end."""
 
-        raw_items = await _client().lrange(key, start, end) or []
+        raw_items = await get_async_redis().lrange(key, start, end) or []
         return redis_list_to_str(list(raw_items))
 
     # ---------- Sorted sets ----------
     @staticmethod
-    @_with_async_retry("ZADD", default_return=False)
+    @_with_async_retry("ZADD", default_return=False, idempotent=False)
     async def sorted_set_add(key: str, member: str, score: float) -> bool:
         """ZADD key score member."""
 
-        await _client().zadd(key, {member: score})
+        await get_async_redis().zadd(key, {member: score})
         return True
 
     @staticmethod
@@ -317,11 +300,11 @@ class AsyncRedisOperations:
     ) -> int:
         """ZCOUNT key min max."""
 
-        result = await _client().zcount(key, min_score, max_score)
+        result = await get_async_redis().zcount(key, min_score, max_score)
         return int(result or 0)
 
     @staticmethod
-    @_with_async_retry("ZREMRANGEBYSCORE", default_return=0)
+    @_with_async_retry("ZREMRANGEBYSCORE", default_return=0, idempotent=False)
     async def sorted_set_remove_by_score(
         key: str,
         min_score: float,
@@ -329,16 +312,16 @@ class AsyncRedisOperations:
     ) -> int:
         """ZREMRANGEBYSCORE key min max."""
 
-        result = await _client().zremrangebyscore(key, min_score, max_score)
+        result = await get_async_redis().zremrangebyscore(key, min_score, max_score)
         return int(result or 0)
 
     # ---------- Hashes ----------
     @staticmethod
-    @_with_async_retry("HSET", default_return=False)
+    @_with_async_retry("HSET", default_return=False, idempotent=False)
     async def hash_set(key: str, mapping: Dict[str, str]) -> bool:
         """HSET key field1 value1 ..."""
 
-        await _client().hset(key, mapping=cast(Mapping[Any, Any], mapping))
+        await get_async_redis().hset(key, mapping=cast(Mapping[Any, Any], mapping))
         return True
 
     @staticmethod
@@ -346,26 +329,26 @@ class AsyncRedisOperations:
     async def hash_get_all(key: str) -> Dict[str, str]:
         """HGETALL key — empty dict on miss/error."""
 
-        raw_hash = await _client().hgetall(key) or {}
+        raw_hash = await get_async_redis().hgetall(key) or {}
         return redis_hash_to_str(dict(raw_hash))
 
     @staticmethod
-    @_with_async_retry("HDEL", default_return=0)
+    @_with_async_retry("HDEL", default_return=0, idempotent=False)
     async def hash_delete(key: str, *fields: str) -> int:
         """HDEL key field1 field2 ..."""
 
-        result = await _client().hdel(key, *fields)
+        result = await get_async_redis().hdel(key, *fields)
         return int(result or 0)
 
     # ---------- Sets ----------
     @staticmethod
-    @_with_async_retry("SADD", default_return=False)
+    @_with_async_retry("SADD", default_return=False, idempotent=False)
     async def set_add(key: str, member: str, ttl_seconds: Optional[int] = None) -> bool:
         """SADD member; optionally refresh key TTL in the same round-trip."""
 
-        client = _client()
+        client = get_async_redis()
         if ttl_seconds is not None:
-            async with client.pipeline(transaction=False) as pipe:
+            async with client.pipeline(transaction=True) as pipe:
                 pipe.sadd(key, member)
                 pipe.expire(key, ttl_seconds)
                 await pipe.execute()
@@ -374,11 +357,11 @@ class AsyncRedisOperations:
         return True
 
     @staticmethod
-    @_with_async_retry("SREM", default_return=False)
+    @_with_async_retry("SREM", default_return=False, idempotent=False)
     async def set_remove(key: str, member: str) -> bool:
         """SREM member from set."""
 
-        await _client().srem(key, member)
+        await get_async_redis().srem(key, member)
         return True
 
     @staticmethod
@@ -386,7 +369,7 @@ class AsyncRedisOperations:
     async def set_members(key: str) -> List[str]:
         """SMEMBERS — decoded to str list."""
 
-        raw = await _client().smembers(key)
+        raw = await get_async_redis().smembers(key)
         return redis_list_to_str(list(raw or []))
 
     # ---------- Atomic patterns ----------
@@ -399,7 +382,7 @@ class AsyncRedisOperations:
         Both paths take exactly one network round-trip.
         """
 
-        client = _client()
+        client = get_async_redis()
         delex_enabled = redis_delex_enabled()
 
         if delex_enabled:
@@ -408,7 +391,8 @@ class AsyncRedisOperations:
                     warnings.simplefilter("ignore", UserWarning)
                     # Must use redis-py's delex(name, ifeq=...) — not raw
                     # DELEX key value (server expects DELEX key IFEQ value).
-                    return bool(await client.delex(key, expected_value))
+                    pending = client.delex(key, expected_value)
+                return bool(await pending)
             except (RedisConnectionError, RedisTimeoutError) as exc:
                 logger.warning(
                     "[RedisAsync] compare_and_delete connection error for %s: %s",
@@ -417,6 +401,9 @@ class AsyncRedisOperations:
                 )
                 return False
             except RedisResponseError as exc:
+                if not unknown_command(exc, "DELEX"):
+                    logger.warning("[RedisAsync] DELEX failed: %s", exc)
+                    return False
                 logger.warning(
                     "[RedisAsync] DELEX rejected by server (%s); disabling for this process",
                     exc,
@@ -428,6 +415,7 @@ class AsyncRedisOperations:
                     key[:20],
                     exc,
                 )
+                return False
 
         try:
             result = await client.eval(
@@ -458,7 +446,7 @@ class AsyncRedisOperations:
         equals ``expected_value`` (single Lua round-trip).
         """
 
-        client = _client()
+        client = get_async_redis()
         try:
             result = await client.eval(
                 "if redis.call('get',KEYS[1])==ARGV[1] then "
@@ -485,7 +473,7 @@ class AsyncRedisOperations:
 
         keys: List[str] = []
         try:
-            client = _client()
+            client = get_async_redis()
             async for key in client.scan_iter(match=pattern, count=100):
                 keys.append(key)
                 if len(keys) >= count:
@@ -499,14 +487,14 @@ class AsyncRedisOperations:
     async def ping() -> bool:
         """PING — True if Redis is reachable."""
 
-        return bool(await cast(Awaitable[bool], _client().ping()))
+        return bool(await cast(Awaitable[bool], get_async_redis().ping()))
 
     @staticmethod
     async def info(section: Optional[str] = None) -> Dict[str, Any]:
         """INFO [section] — empty dict on error to keep callers branch-free."""
 
         try:
-            client = _client()
+            client = get_async_redis()
             return dict(await (client.info(section) if section else client.info()) or {})
         except REDIS_ERRORS as exc:
             logger.warning("[RedisAsync] INFO failed: %s", exc)

@@ -24,10 +24,10 @@ Proprietary License
 import inspect
 import logging
 import os
-import time
+import threading
 import warnings
-from functools import wraps
-from typing import Any, Callable, Dict, List, Optional, TypeVar
+from contextlib import ExitStack
+from typing import Any, Dict, List, Optional
 
 import redis
 from redis import asyncio as redis_async
@@ -39,34 +39,31 @@ from services.infrastructure.utils.launch_commands import (
     error_footer_launch_reference,
     lines_redis_connection_failed,
 )
-from services.redis.redis_circuit_breaker import get_breaker as _get_breaker
-from services.redis.redis_circuit_breaker import is_breaker_enabled as _breaker_enabled
-from services.redis.redis_connection_options import redis_connection_options
+from services.redis.redis_connection_options import redis_connection_options, redis_log_endpoint, redis_timeout
+from services.redis.redis_retry import build_client_retry, probe_server_version, unknown_command, with_retry
 from services.utils.error_types import REDIS_ERRORS
 
 logger = logging.getLogger(__name__)
 
-# Type variable for generic return type
-T = TypeVar("T")
+# A transaction would still execute DEL after a GET wrong-type error.
+GETDEL_FALLBACK = "local v=redis.call('GET',KEYS[1]); if v then redis.call('DEL',KEYS[1]) end; return v"
 
 
 class _RedisState:
     """Manages Redis connection state to avoid global variables."""
 
-    _available = False
+    lifecycle_lock = threading.Lock()
     _client: Optional[Any] = None
 
     @classmethod
     def set_client(cls, client: Any) -> None:
         """Set the Redis client."""
         cls._client = client
-        cls._available = True
 
     @classmethod
     def clear_client(cls) -> None:
         """Clear the Redis client."""
         cls._client = None
-        cls._available = False
 
     @classmethod
     def get_client(cls) -> Optional[Any]:
@@ -76,75 +73,11 @@ class _RedisState:
     @classmethod
     def is_available(cls) -> bool:
         """Check if Redis is available."""
-        return cls._available
+        return cls._client is not None
 
 
 # Error message width
 _ERROR_WIDTH = 70
-
-# Retry configuration
-_RETRY_MAX_ATTEMPTS = 3
-_RETRY_BASE_DELAY = 0.1  # seconds
-
-
-def _with_retry(operation_name: str, default_return: Any = None):
-    """
-    Decorator for Redis operations with retry logic.
-
-    Retries on transient connection/timeout errors with exponential backoff.
-    Only retries on redis.ConnectionError and redis.TimeoutError.
-
-    Args:
-        operation_name: Name for logging (e.g., "SET", "GET")
-        default_return: Value to return after all retries fail
-    """
-
-    def decorator(func: Callable) -> Callable:
-        @wraps(func)
-        def wrapper(*args, **kwargs):
-            # G8: short-circuit when the per-process breaker is OPEN so a
-            # downed Redis cannot multiply tail latency by the worker count.
-            breaker = _get_breaker() if _breaker_enabled() else None
-            if breaker is not None and not breaker.allow_request():
-                return default_return
-
-            last_error = None
-            for attempt in range(_RETRY_MAX_ATTEMPTS):
-                try:
-                    result = func(*args, **kwargs)
-                    if breaker is not None:
-                        breaker.record_success()
-                    return result
-                except (RedisPyConnectionError, RedisPyTimeoutError) as e:
-                    last_error = e
-                    if attempt < _RETRY_MAX_ATTEMPTS - 1:
-                        delay = _RETRY_BASE_DELAY * (2**attempt)
-                        time.sleep(delay)
-                        logger.debug(
-                            "[Redis] %s retry %d/%d after %.1fs",
-                            operation_name,
-                            attempt + 1,
-                            _RETRY_MAX_ATTEMPTS,
-                            delay,
-                        )
-                except REDIS_ERRORS as e:
-                    # Non-retryable error (data type mismatch, etc.)
-                    logger.warning("[Redis] %s failed: %s", operation_name, e)
-                    return default_return
-
-            if breaker is not None:
-                breaker.record_failure()
-            logger.warning(
-                "[Redis] %s failed after %d retries: %s",
-                operation_name,
-                _RETRY_MAX_ATTEMPTS,
-                last_error,
-            )
-            return default_return
-
-        return wrapper
-
-    return decorator
 
 
 def _log_redis_error(title: str, details: List[str]) -> None:
@@ -189,10 +122,9 @@ def _get_redis_config() -> Dict[str, Any]:
     """Get Redis configuration from environment."""
     return {
         "url": os.getenv("REDIS_URL", "redis://localhost:6379/0"),
-        "max_connections": int(os.getenv("REDIS_MAX_CONNECTIONS", "50")),
-        "socket_timeout": int(os.getenv("REDIS_SOCKET_TIMEOUT", "5")),
-        "socket_connect_timeout": int(os.getenv("REDIS_SOCKET_CONNECT_TIMEOUT", "5")),
-        "retry_on_timeout": os.getenv("REDIS_RETRY_ON_TIMEOUT", "true").lower() == "true",
+        "max_connections": max(1, int(os.getenv("REDIS_MAX_CONNECTIONS", "50"))),
+        "socket_timeout": redis_timeout("REDIS_SOCKET_TIMEOUT"),
+        "socket_connect_timeout": redis_timeout("REDIS_SOCKET_CONNECT_TIMEOUT"),
     }
 
 
@@ -227,7 +159,6 @@ class _RedisCapabilities:
     ``init_redis_sync`` calls :func:`_apply_redis_startup_config`.
     """
 
-    version: tuple = (0, 0, 0)
     delex: bool = False  # Redis 8.4+ DELEX command for compare-and-delete
     idmpauto: bool = False  # Redis 8.6+ XADD IDMPAUTO (redis-py idmpauto= + id=*)
 
@@ -254,9 +185,11 @@ def _apply_redis7_runtime_tuning(redis_client: Any) -> None:
         "slowlog-log-slower-than": "10000",
         "slowlog-max-len": "256",
     }
+    applied = 0
     for cfg_key, cfg_val in runtime_settings.items():
         try:
             redis_client.config_set(cfg_key, cfg_val)
+            applied += 1
         except REDIS_ERRORS as exc:
             logger.debug(
                 "[Redis] CONFIG SET %s=%s skipped (%s)",
@@ -264,9 +197,7 @@ def _apply_redis7_runtime_tuning(redis_client: Any) -> None:
                 cfg_val,
                 exc,
             )
-    logger.info(
-        "[Redis] Applied runtime tuning: lazyfree=*, activedefrag, latency-monitor-threshold=100ms",
-    )
+    logger.info("[Redis] Applied %d/%d runtime settings", applied, len(runtime_settings))
 
 
 def _apply_redis_aof_config(redis_client: Any) -> None:
@@ -310,7 +241,7 @@ def _apply_redis_aof_config(redis_client: Any) -> None:
         except REDIS_ERRORS as exc:
             logger.info(
                 "[Redis] CONFIG REWRITE skipped (%s). "
-                "AOF remains active until Redis restarts; edit redis.conf to persist.",
+                "Verify persistence settings in redis.conf or the provider console.",
                 exc,
             )
 
@@ -323,8 +254,6 @@ def _apply_redis_startup_config(redis_client: Any, redis_version: str) -> None:
     All options are overridable via environment variables.
     """
     version_tuple = _parse_redis_version(redis_version)
-    _RedisCapabilities.version = version_tuple
-    _RedisCapabilities.delex = version_tuple >= (8, 4, 0)
     client_idmp = _redis_py_supports_xadd_idmpauto()
     if version_tuple >= (8, 6, 0) and not client_idmp:
         _log_redis_error(
@@ -341,10 +270,9 @@ def _apply_redis_startup_config(redis_client: Any, redis_version: str) -> None:
             ],
         )
         raise RedisStartupError("redis-py does not support XADD idmpauto=; required for Redis 8.6+") from None
-    _RedisCapabilities.idmpauto = version_tuple >= (8, 6, 0) and client_idmp
 
     if version_tuple >= (8, 6, 0):
-        policy = os.getenv("REDIS_EVICTION_POLICY", "volatile-lru")
+        policy = os.getenv("REDIS_EVICTION_POLICY", "noeviction")
         try:
             redis_client.config_set("maxmemory-policy", policy)
             logger.info("[Redis] Eviction policy set to '%s'", policy)
@@ -363,7 +291,7 @@ def _apply_redis_startup_config(redis_client: Any, redis_version: str) -> None:
             )
     else:
         logger.debug(
-            "[Redis] Version %s < 8.6 — skipping volatile-lru and key-memory-histograms",
+            "[Redis] Version %s < 8.6 — skipping eviction policy and key-memory-histograms",
             redis_version,
         )
 
@@ -373,6 +301,8 @@ def _apply_redis_startup_config(redis_client: Any, redis_version: str) -> None:
         _apply_redis7_runtime_tuning(redis_client)
 
     _apply_redis_aof_config(redis_client)
+    _RedisCapabilities.delex = version_tuple >= (8, 4, 0)
+    _RedisCapabilities.idmpauto = version_tuple >= (8, 6, 0) and client_idmp
 
 
 def redis_delex_enabled() -> bool:
@@ -395,57 +325,61 @@ def init_redis_sync() -> bool:
         True if Redis is available.
 
     Raises:
-        SystemExit: Application will exit if Redis is unavailable.
+        RedisStartupError: Redis configuration or connectivity failed.
     """
-    config = _get_redis_config()
-    redis_url = config["url"]
-
-    logger.info("[Redis] Connecting to %s...", redis_url)
-
+    endpoint = "[Redis configuration]"
     try:
-        redis_client = redis.from_url(
-            redis_url,
-            encoding="utf-8",
-            decode_responses=True,
-            max_connections=config["max_connections"],
-            socket_timeout=config["socket_timeout"],
-            socket_connect_timeout=config["socket_connect_timeout"],
-            retry_on_timeout=config["retry_on_timeout"],
-            **redis_connection_options(),
-        )
-
-        # Test connection
-        redis_client.ping()
-
-        # Get server info
-        info = redis_client.info("server")
-        redis_version = info.get("redis_version", "unknown")
-
-        _RedisState.set_client(redis_client)
-        logger.info("[Redis] Connected successfully (version: %s)", redis_version)
-
-        _apply_redis_startup_config(redis_client, redis_version)
-        return True
-
+        config = _get_redis_config()
+        endpoint = redis_log_endpoint(config["url"])
+        logger.info("[Redis] Connecting to %s...", endpoint)
+        with _RedisState.lifecycle_lock, ExitStack() as pending:
+            redis_client = redis.from_url(
+                config["url"],
+                encoding="utf-8",
+                decode_responses=True,
+                max_connections=config["max_connections"],
+                socket_timeout=config["socket_timeout"],
+                socket_connect_timeout=config["socket_connect_timeout"],
+                retry=build_client_retry(),
+                **redis_connection_options(),
+            )
+            pending.callback(_close_client, redis_client)
+            redis_version = probe_server_version(redis_client)
+            _apply_redis_startup_config(redis_client, redis_version)
+            previous = _RedisState.get_client()
+            _RedisState.set_client(redis_client)
+            pending.pop_all()
+            if previous is not None and previous is not redis_client:
+                _close_client(previous)
     except REDIS_ERRORS as exc:
+        # URL parsing and connection errors can include the original credentials.
+        error = type(exc).__name__
         _log_redis_error(
             title="REDIS CONNECTION FAILED",
-            details=lines_redis_connection_failed(redis_url, str(exc)),
+            details=lines_redis_connection_failed(endpoint, error),
         )
-        raise RedisStartupError(f"Failed to connect to Redis: {exc}") from exc
+        raise RedisStartupError(f"Failed to connect to Redis: {error}") from None
+    logger.info("[Redis] Connected successfully (version: %s)", redis_version)
+    return True
 
 
-def close_redis_sync():
-    """Close Redis connection gracefully (synchronous)."""
-    redis_client = _RedisState.get_client()
-    if redis_client:
-        try:
-            redis_client.close()
-            logger.info("[Redis] Connection closed")
-        except REDIS_ERRORS as e:
-            logger.warning("[Redis] Error closing connection: %s", e)
+def _close_client(client: Any) -> None:
+    """Release an owned sync pool, preserving any startup exception."""
+    try:
+        client.close()
+    except REDIS_ERRORS as exc:
+        logger.warning("[Redis] Error closing connection: %s", exc)
 
-    _RedisState.clear_client()
+
+def close_redis_sync() -> None:
+    """Detach the client before closing the owned pool."""
+    with _RedisState.lifecycle_lock:
+        redis_client = _RedisState.get_client()
+        _RedisState.clear_client()
+        _RedisCapabilities.delex = False
+        _RedisCapabilities.idmpauto = False
+        if redis_client is not None:
+            _close_client(redis_client)
 
 
 def is_redis_available() -> bool:
@@ -463,21 +397,16 @@ def get_redis():
     return _RedisState.get_client()
 
 
-def get_redis_mode() -> str:
-    """Get current Redis mode. Always 'external' (Redis required)."""
-    return "external"
-
-
 class RedisOperations:
     """
     High-level Redis operations with error handling and retry logic.
 
     Thread-safe: Uses synchronous Redis client.
-    Retry: Transient connection/timeout errors are retried with exponential backoff.
+    Retry only safe reads after connection errors or timeouts.
     """
 
     @staticmethod
-    @_with_retry("SET", default_return=False)
+    @with_retry("SET", default_return=False, idempotent=False)
     def set_with_ttl(key: str, value: str, ttl_seconds: int) -> bool:
         """Set a key with TTL. Returns True on success."""
         redis_client = _RedisState.get_client()
@@ -487,7 +416,7 @@ class RedisOperations:
         return True
 
     @staticmethod
-    @_with_retry("SET", default_return=True)
+    @with_retry("SET", default_return=True, idempotent=False)
     def set_with_ttl_if_not_exists(key: str, value: str, ttl_seconds: int) -> bool:
         """
         SET key NX EX — atomic create-if-absent.
@@ -503,7 +432,7 @@ class RedisOperations:
         return bool(result)
 
     @staticmethod
-    @_with_retry("GET", default_return=None)
+    @with_retry("GET", default_return=None)
     def get(key: str) -> Optional[str]:
         """Get a key value. Returns None if not found or on error."""
         redis_client = _RedisState.get_client()
@@ -512,7 +441,7 @@ class RedisOperations:
         return redis_client.get(key)
 
     @staticmethod
-    @_with_retry("DELETE", default_return=False)
+    @with_retry("DELETE", default_return=False, idempotent=False)
     def delete(key: str) -> bool:
         """Delete a key. Returns True on success."""
         redis_client = _RedisState.get_client()
@@ -522,30 +451,21 @@ class RedisOperations:
         return True
 
     @staticmethod
-    @_with_retry("GETDEL", default_return=None)
+    @with_retry("GETDEL", default_return=None, idempotent=False)
     def get_and_delete(key: str) -> Optional[str]:
         """Atomically get and delete a key (GETDEL on Redis >= 6.2, else GET+DEL)."""
         redis_client = _RedisState.get_client()
         if not _RedisState.is_available() or not redis_client:
-            logger.debug("[Redis] get_and_delete: Redis unavailable for key: %s", key)
             return None
         try:
             return redis_client.getdel(key)
         except RedisPyResponseError as exc:
-            if "GETDEL" not in str(exc).upper():
-                logger.warning("[Redis] get_and_delete failed for key %s: %s", key, exc)
-                return None
-            pipe = redis_client.pipeline(transaction=True)
-            pipe.get(key)
-            pipe.delete(key)
-            results = pipe.execute()
-            return results[0]
-        except REDIS_ERRORS as exc:
-            logger.warning("[Redis] get_and_delete failed for key %s: %s", key, exc)
-            return None
+            if not unknown_command(exc, "GETDEL"):
+                raise
+            return redis_client.eval(GETDEL_FALLBACK, 1, key)
 
     @staticmethod
-    @_with_retry("INCR", default_return=None)
+    @with_retry("INCR", default_return=None, idempotent=False)
     def increment(key: str, ttl_seconds: Optional[int] = None) -> Optional[int]:
         """Increment a counter. Optionally set TTL on first increment."""
         redis_client = _RedisState.get_client()
@@ -559,7 +479,7 @@ class RedisOperations:
         return results[0]
 
     @staticmethod
-    @_with_retry("INCRBYFLOAT", default_return=None)
+    @with_retry("INCRBYFLOAT", default_return=None, idempotent=False)
     def increment_float(key: str, amount: float, ttl_seconds: Optional[int] = None) -> Optional[float]:
         """Increment a float counter by amount. Optionally set TTL on first increment."""
         redis_client = _RedisState.get_client()
@@ -573,7 +493,7 @@ class RedisOperations:
         return results[0]
 
     @staticmethod
-    @_with_retry("TTL", default_return=-2)
+    @with_retry("TTL", default_return=-2)
     def get_ttl(key: str) -> int:
         """Get remaining TTL of a key. Returns -1 if no TTL, -2 if key doesn't exist."""
         redis_client = _RedisState.get_client()
@@ -582,17 +502,16 @@ class RedisOperations:
         return redis_client.ttl(key)
 
     @staticmethod
-    @_with_retry("EXPIRE", default_return=False)
+    @with_retry("EXPIRE", default_return=False, idempotent=False)
     def set_ttl(key: str, ttl_seconds: int) -> bool:
         """Set TTL on existing key."""
         redis_client = _RedisState.get_client()
         if not _RedisState.is_available() or not redis_client:
             return False
-        redis_client.expire(key, ttl_seconds)
-        return True
+        return bool(redis_client.expire(key, ttl_seconds))
 
     @staticmethod
-    @_with_retry("EXISTS", default_return=False)
+    @with_retry("EXISTS", default_return=False)
     def exists(key: str) -> bool:
         """Check if key exists."""
         redis_client = _RedisState.get_client()
@@ -605,7 +524,7 @@ class RedisOperations:
     # ========================================================================
 
     @staticmethod
-    @_with_retry("RPUSH", default_return=False)
+    @with_retry("RPUSH", default_return=False, idempotent=False)
     def list_push(key: str, value: str) -> bool:
         """Push value to end of list (RPUSH)."""
         redis_client = _RedisState.get_client()
@@ -615,9 +534,11 @@ class RedisOperations:
         return True
 
     @staticmethod
-    @_with_retry("LRANGE+LTRIM", default_return=[])
+    @with_retry("LRANGE+LTRIM", default_return=[], idempotent=False)
     def list_pop_many(key: str, count: int) -> List[str]:
         """Atomically pop up to count items from start of list."""
+        if count <= 0:
+            return []
         redis_client = _RedisState.get_client()
         if not _RedisState.is_available() or not redis_client:
             return []
@@ -628,7 +549,7 @@ class RedisOperations:
         return results[0] or []
 
     @staticmethod
-    @_with_retry("LLEN", default_return=0)
+    @with_retry("LLEN", default_return=0)
     def list_length(key: str) -> int:
         """Get list length."""
         redis_client = _RedisState.get_client()
@@ -637,7 +558,7 @@ class RedisOperations:
         return redis_client.llen(key) or 0
 
     @staticmethod
-    @_with_retry("LRANGE", default_return=[])
+    @with_retry("LRANGE", default_return=[])
     def list_range(key: str, start: int, end: int) -> List[str]:
         """Get list elements from start to end index."""
         redis_client = _RedisState.get_client()
@@ -650,7 +571,7 @@ class RedisOperations:
     # ========================================================================
 
     @staticmethod
-    @_with_retry("ZADD", default_return=False)
+    @with_retry("ZADD", default_return=False, idempotent=False)
     def sorted_set_add(key: str, member: str, score: float) -> bool:
         """Add member to sorted set with score."""
         redis_client = _RedisState.get_client()
@@ -660,7 +581,7 @@ class RedisOperations:
         return True
 
     @staticmethod
-    @_with_retry("ZCOUNT", default_return=0)
+    @with_retry("ZCOUNT", default_return=0)
     def sorted_set_count_in_range(key: str, min_score: float, max_score: float) -> int:
         """Count members in sorted set within score range."""
         redis_client = _RedisState.get_client()
@@ -669,7 +590,7 @@ class RedisOperations:
         return redis_client.zcount(key, min_score, max_score) or 0
 
     @staticmethod
-    @_with_retry("ZREMRANGEBYSCORE", default_return=0)
+    @with_retry("ZREMRANGEBYSCORE", default_return=0, idempotent=False)
     def sorted_set_remove_by_score(key: str, min_score: float, max_score: float) -> int:
         """Remove members from sorted set by score range."""
         redis_client = _RedisState.get_client()
@@ -682,7 +603,7 @@ class RedisOperations:
     # ========================================================================
 
     @staticmethod
-    @_with_retry("HSET", default_return=False)
+    @with_retry("HSET", default_return=False, idempotent=False)
     def hash_set(key: str, mapping: Dict[str, str]) -> bool:
         """Set multiple hash fields."""
         redis_client = _RedisState.get_client()
@@ -692,7 +613,7 @@ class RedisOperations:
         return True
 
     @staticmethod
-    @_with_retry("HGETALL", default_return={})
+    @with_retry("HGETALL", default_return={})
     def hash_get_all(key: str) -> Dict[str, str]:
         """Get all hash fields."""
         redis_client = _RedisState.get_client()
@@ -701,7 +622,7 @@ class RedisOperations:
         return redis_client.hgetall(key) or {}
 
     @staticmethod
-    @_with_retry("HDEL", default_return=0)
+    @with_retry("HDEL", default_return=0, idempotent=False)
     def hash_delete(key: str, *fields: str) -> int:
         """Delete hash fields."""
         redis_client = _RedisState.get_client()
@@ -718,9 +639,7 @@ class RedisOperations:
         """Atomically delete ``key`` only when its value equals ``expected_value``.
 
         Uses DELEX on Redis >= 8.4 (capability detected once at startup),
-        otherwise an equivalent single-round-trip Lua script. Behaviour is
-        identical across versions; the per-call try/except for DELEX has
-        been removed so connection errors surface immediately.
+        otherwise an equivalent single-round-trip Lua script.
 
         Returns True if the key was deleted, False if value did not match or
         the key did not exist.
@@ -742,8 +661,9 @@ class RedisOperations:
                 )
                 return False
             except RedisPyResponseError as exc:
-                # Capability marker was wrong (very rare) — disable for the
-                # rest of the process and fall through to the Lua path.
+                if not unknown_command(exc, "DELEX"):
+                    logger.warning("[Redis] DELEX failed: %s", exc)
+                    return False
                 logger.warning(
                     "[Redis] DELEX rejected by server (%s); disabling for this process",
                     exc,
@@ -791,7 +711,7 @@ class RedisOperations:
             return []
 
     @staticmethod
-    @_with_retry("PING", default_return=False)
+    @with_retry("PING", default_return=False)
     def ping() -> bool:
         """Test Redis connection."""
         redis_client = _RedisState.get_client()

@@ -40,6 +40,7 @@ def _request() -> AIAssistantRequest:
         dify_user=None,
         files=None,
         inputs=None,
+        language=None,
         auto_generate_name=True,
         workflow_id=None,
         trace_id=None,
@@ -49,6 +50,7 @@ def _request() -> AIAssistantRequest:
 def _enter_stream_patches(stack: ExitStack, stream_target: SimpleNamespace) -> None:
     stack.enter_context(patch("routers.api.sse_streaming.assert_student_ai_capability", new_callable=AsyncMock))
     stack.enter_context(patch("routers.api.sse_streaming.track_module_activity", new_callable=AsyncMock))
+    stack.enter_context(patch("routers.api.sse_streaming.org_cache.get_by_id", AsyncMock(return_value=None)))
     stack.enter_context(
         patch(
             "routers.api.sse_streaming.resolve_mindmate_dify_stream_short_lived",

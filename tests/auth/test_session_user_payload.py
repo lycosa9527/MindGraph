@@ -13,6 +13,13 @@ from routers.auth.session_user_payload import (
     thinking_coins_session_summary,
 )
 
+_PERSONAL_LLM_OFF = {
+    "personal_llm_enabled": False,
+    "personal_llm_model": None,
+    "personal_llm_provider": None,
+    "personal_llm_api_type": None,
+}
+
 
 def _session_user() -> User:
     """Minimal user for session payload tests."""
@@ -120,10 +127,15 @@ async def test_session_user_payload_includes_thinking_coins() -> None:
             "routers.auth.session_user_payload.session_custom_llm_fields_for_org_id",
             AsyncMock(return_value={"custom_llm_enabled": False, "custom_llm_model": None}),
         ),
+        patch(
+            "routers.auth.session_user_payload.session_personal_llm_fields_for_user_id",
+            AsyncMock(return_value=_PERSONAL_LLM_OFF),
+        ),
     ):
         payload = await build_session_user_payload(db, user, org)
 
     assert payload["id"] == 6
+    assert payload["personal_llm_enabled"] is False
     assert payload["thinking_coins"] == {"balance": 12, "eligible": True}
     assert payload["daily_tokens"] == {"cap": 0, "used_today": 0, "remaining_today": 0}
     tokens.assert_awaited_once_with(6)
@@ -154,6 +166,10 @@ async def test_session_user_payload_loads_custom_llm_from_config_not_redis_org()
             "routers.auth.session_user_payload.session_custom_llm_fields_for_org_id",
             AsyncMock(return_value=overlay),
         ) as loader,
+        patch(
+            "routers.auth.session_user_payload.session_personal_llm_fields_for_user_id",
+            AsyncMock(return_value=_PERSONAL_LLM_OFF),
+        ),
         patch(
             "routers.auth.session_user_payload.organization_session_payload",
             return_value={"id": 5, "custom_llm_enabled": True, "custom_llm_model": "校本大模型"},

@@ -19,6 +19,7 @@ from config.database import get_async_db
 from models.domain.auth import User
 from models.domain.messages import Language, Messages
 from models.requests.requests_auth import RegisterOverseasRequest
+from routers.auth.referral_credit import credit_referrer_after_signup
 from services.auth.geo_cn_mainland_cookie import json_forbidden_cn_geo
 from services.auth.geoip_country import overseas_email_registration_allowed
 from services.auth.vpn_geo_enforcement import record_vpn_login_geo
@@ -51,6 +52,7 @@ from .dependencies import get_language_dependency
 from .email import verify_and_consume_email_code
 from .helpers import auth_session_json_metadata, commit_user_with_retry, issue_new_auth_cookies, track_user_activity
 from .session_user_payload import build_session_user_payload
+from .user_session_prefs import overseas_registration_ui_language
 
 logger = logging.getLogger(__name__)
 
@@ -63,7 +65,7 @@ async def register_overseas(
     http_request: Request,
     response: Response,
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """
@@ -140,11 +142,12 @@ async def register_overseas(
         # Account mark. OVERSEAS_SIMPLIFIED_CHINESE=true turns the script back on.
         allows_simplified_chinese=False,
         email_login_whitelisted_from_cn=False,
-        ui_language="en",
+        ui_language=overseas_registration_ui_language(lang),
     )
 
     db.add(new_user)
     retry_count = await commit_user_with_retry(db, new_user, max_retries=5, lang=lang)
+    await credit_referrer_after_signup(db, request.referrer_user_id, int(new_user.id))
 
     session_manager = get_session_manager()
     token = create_access_token(new_user)

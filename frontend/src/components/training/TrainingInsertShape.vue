@@ -1,22 +1,18 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
-
-import { Minus, Plus } from '@lucide/vue'
+import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
 
 import TrainingMarkClose from '@/components/training/TrainingMarkClose.vue'
 import TrainingMarkHandles from '@/components/training/TrainingMarkHandles.vue'
-import TrainingStoneSelect from '@/components/training/TrainingStoneSelect.vue'
+import TrainingObjectBar from '@/components/training/TrainingObjectBar.vue'
 import TrainingTextColorField from '@/components/training/TrainingTextColorField.vue'
+import { eventBus } from '@/composables/core/useEventBus'
 import { useLanguage } from '@/composables/core/useLanguage'
+import type { MarkOrder } from '@/composables/training/trainingMarkArrange'
 import { insertShapeBox, insertShapeForm, shapeCornerRadius } from '@/config/trainingInsert'
 import {
-  SHAPE_DASHES,
   SHAPE_FILL_DEFAULT,
   SHAPE_STROKE_DEFAULT,
-  SHAPE_WEIGHTS,
-  shapeDash,
   shapeDashArray,
-  shapeDashLabelKey,
   shapeFill,
   shapeHasFill,
   shapeHasStroke,
@@ -34,6 +30,7 @@ const props = defineProps<{
   overlay: TrainingStepOverlay
   editable?: boolean
   selected?: boolean
+  painting?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -43,6 +40,8 @@ const emit = defineEmits<{
   rotate: [event: PointerEvent]
   close: []
   change: [patch: Partial<TrainingStepOverlay>]
+  arrange: [order: MarkOrder]
+  paint: []
 }>()
 
 const { t } = useLanguage()
@@ -53,14 +52,7 @@ const colorPanel = ref<'ink' | 'stroke' | null>(null)
 const editing = ref(false)
 const textRef = ref<HTMLElement | null>(null)
 
-const weightOptions = SHAPE_WEIGHTS.map((value) => ({ value: String(value), label: `${value} px` }))
-const dashOptions = computed(() =>
-  SHAPE_DASHES.map((value) => ({
-    value,
-    label: t(shapeDashLabelKey(value)),
-    labelKey: shapeDashLabelKey(value),
-  }))
-)
+const barSide = computed(() => ((props.overlay.x ?? 50) > 78 ? 'left' : 'right'))
 const textStyle = computed(() => ({
   color: shapeTextColor(props.overlay),
   fontSize: `${shapeTextSize(props.overlay)}px`,
@@ -89,12 +81,9 @@ function pickColor(kind: 'ink' | 'stroke', color: string): void {
   emit('change', { [kind]: color })
 }
 
-function bumpText(delta: number): void {
-  emit('change', { size: Math.min(40, Math.max(10, shapeTextSize(props.overlay) + delta)) })
-}
-
+/** A line has no text box, so it never starts typing. */
 async function startEdit(): Promise<void> {
-  if (!props.editable) return
+  if (!props.editable || form.value === 'line') return
   editing.value = true
   await nextTick()
   const el = textRef.value
@@ -107,6 +96,12 @@ async function startEdit(): Promise<void> {
   selection?.removeAllRanges()
   selection?.addRange(range)
 }
+
+const stopEdit = eventBus.on('training:object_edit_requested', (payload) => {
+  if (payload.id === props.overlay.id) void startEdit()
+})
+
+onUnmounted(stopEdit)
 
 function commitText(): void {
   const el = textRef.value
@@ -132,69 +127,40 @@ function onTextKey(event: KeyboardEvent): void {
     @pointerdown="editing ? undefined : emit('drag', $event)"
     @dblclick="startEdit"
   >
-    <div
+    <TrainingObjectBar
       v-if="editable && selected && !editing"
-      class="mark-bar"
-      @pointerdown.stop
+      :painting="painting"
+      :side="barSide"
       @dblclick.stop
+      @arrange="emit('arrange', $event)"
+      @paint="emit('paint')"
     >
       <TrainingTextColorField
         v-if="form !== 'line'"
-        kind="ink"
-        :label="t('training.builder.shapeFill')"
+        kind="stroke"
+        panel="side"
+        :label="t('training.builder.propsFill')"
         :value="shapeHasFill(overlay) ? shapeFill(overlay) : SHAPE_FILL_DEFAULT"
         :open="colorPanel === 'ink'"
         allow-none
         :none="!shapeHasFill(overlay)"
-        none-label-key="training.builder.shapeNoFill"
+        none-label-key="training.builder.propsFillNone"
         @toggle="toggleColor('ink')"
         @pick="pickColor('ink', $event)"
       />
       <TrainingTextColorField
         kind="stroke"
-        :label="t('training.builder.shapeLine')"
+        panel="side"
+        :label="t('training.builder.propsLine')"
         :value="shapeHasStroke(overlay) ? shapeStroke(overlay) : SHAPE_STROKE_DEFAULT"
         :open="colorPanel === 'stroke'"
         allow-none
         :none="!shapeHasStroke(overlay)"
+        none-label-key="training.builder.propsLineNone"
         @toggle="toggleColor('stroke')"
         @pick="pickColor('stroke', $event)"
       />
-      <TrainingStoneSelect
-        class="mark-bar__select"
-        :model-value="String(shapeWeight(overlay))"
-        :options="weightOptions"
-        :aria-label="t('training.builder.shapeWeight')"
-        @change="emit('change', { weight: Number($event) })"
-      />
-      <TrainingStoneSelect
-        class="mark-bar__select"
-        :model-value="shapeDash(overlay)"
-        :options="dashOptions"
-        :aria-label="t('training.builder.shapeDash')"
-        @change="emit('change', { dash: $event as TrainingStepOverlay['dash'] })"
-      />
-      <span class="mark-bar__rule" />
-      <button
-        type="button"
-        class="mark-bar__btn"
-        :title="t('training.builder.textSmaller')"
-        :aria-label="t('training.builder.textSmaller')"
-        @click="bumpText(-2)"
-      >
-        <Minus />
-      </button>
-      <span class="mark-bar__size">{{ shapeTextSize(overlay) }}</span>
-      <button
-        type="button"
-        class="mark-bar__btn"
-        :title="t('training.builder.textLarger')"
-        :aria-label="t('training.builder.textLarger')"
-        @click="bumpText(2)"
-      >
-        <Plus />
-      </button>
-    </div>
+    </TrainingObjectBar>
     <svg
       class="insert-shape__svg"
       viewBox="0 0 100 100"

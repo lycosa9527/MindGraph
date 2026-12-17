@@ -12,6 +12,7 @@ from typing import Optional
 
 from utils.chinese_language_policy import (
     canonical_generation_language,
+    coerce_generation_language,
     simplified_chinese_forbidden,
 )
 from utils.prompt_output_languages import (
@@ -36,6 +37,17 @@ def is_chinese_prompt_shell_language(language: str) -> bool:
     if lo in ("zh-hant", "zh-tw", "zh-hk", "zh-mo"):
         return True
     return False
+
+
+def resolve_output_language(requested: Optional[str], fallback: str = "zh") -> str:
+    """
+    Registry code for one request under the bound account policy.
+
+    Empty uses ``fallback``. Overseas accounts get ``zh-hant`` for ``zh``.
+    Codes outside the registry become English.
+    """
+    code = coerce_generation_language((requested or "").strip() or fallback)
+    return code if is_prompt_output_language(code) else "en"
 
 
 def template_lang_for_registry(lang: str) -> str:

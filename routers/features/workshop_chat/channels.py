@@ -67,7 +67,7 @@ async def list_org_members(
     q: Optional[str] = None,
     limit: int = _ORG_MEMBER_LIMIT_DEFAULT,
     offset: int = 0,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """List members in the user's organization (including the current user).
@@ -109,7 +109,7 @@ async def initialize_default_channels_get():
 
 @router.post("/channels/initialize", status_code=status.HTTP_200_OK)
 async def initialize_default_channels(
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Seed the global announce channel and org-level default channels.
@@ -146,7 +146,7 @@ async def initialize_default_channels(
 @router.put("/channels/teaching-groups/order")
 async def reorder_teaching_groups(
     body: ReorderTeachingGroupsRequest,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(require_admin_or_manager),
 ):
     """Set sidebar order for all top-level teaching groups in the org."""
@@ -175,7 +175,7 @@ async def reorder_teaching_groups(
 async def list_channels(
     request: Request,
     org_id: Optional[int] = None,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """List channels in the user's organization.
@@ -205,7 +205,7 @@ async def list_channels(
 @router.post("/channels", status_code=status.HTTP_201_CREATED)
 async def create_channel(
     body: CreateChannelRequest,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(require_admin_or_manager),
 ):
     """Create a channel — group or lesson-study (admin or org manager).
@@ -236,7 +236,7 @@ async def create_channel(
 async def update_channel(
     channel_id: int,
     body: UpdateChannelRequest,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Update a channel (manager or owner only, same org)."""
@@ -263,7 +263,7 @@ async def update_channel(
 @router.post("/channels/{channel_id}/read")
 async def mark_channel_read(
     channel_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Advance the current user's read waterline to the latest channel message."""
@@ -278,7 +278,7 @@ async def mark_channel_read(
 @router.delete("/channels/{channel_id}")
 async def archive_channel(
     channel_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Soft-archive a channel (hidden from lists; messages stay stored)."""
@@ -291,7 +291,7 @@ async def archive_channel(
 @router.delete("/channels/{channel_id}/permanent")
 async def delete_channel(
     channel_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Permanently delete a channel and, for a teaching group, its lesson studies."""
@@ -312,7 +312,7 @@ async def delete_channel(
 @router.post("/channels/{channel_id}/join")
 async def join_channel(
     channel_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Join a channel (must be in same org)."""
@@ -324,7 +324,7 @@ async def join_channel(
 @router.post("/channels/{channel_id}/leave")
 async def leave_channel(
     channel_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Leave a channel."""
@@ -336,7 +336,7 @@ async def leave_channel(
 @router.get("/channels/{channel_id}/members")
 async def get_channel_members(
     channel_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """List members of a channel (must belong to same org)."""
@@ -348,7 +348,7 @@ async def get_channel_members(
 async def invite_channel_member(
     channel_id: int,
     body: InviteChannelMemberRequest,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Add an organization member to a channel (managers / creators)."""
@@ -403,7 +403,7 @@ async def invite_channel_member(
 )
 async def duplicate_teaching_group(
     channel_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Duplicate a top-level teaching group (settings only; no lesson-study children)."""
@@ -444,7 +444,7 @@ async def duplicate_teaching_group(
 @router.post("/channels/{channel_id}/mute")
 async def toggle_mute(
     channel_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Toggle mute state for the current user's channel subscription."""
@@ -461,7 +461,7 @@ async def toggle_mute(
 @router.post("/channels/{channel_id}/pin")
 async def toggle_pin(
     channel_id: int,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Toggle pin-to-top state for the current user's channel subscription."""
@@ -479,7 +479,7 @@ async def toggle_pin(
 async def update_preferences(
     channel_id: int,
     body: UpdateMemberPrefsRequest,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Update the current user's per-channel preferences (color, notifications)."""
@@ -507,7 +507,7 @@ async def update_preferences(
 async def update_permissions(
     channel_id: int,
     body: UpdateChannelPermissionsRequest,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Update channel-level settings (type, posting policy, default flag).

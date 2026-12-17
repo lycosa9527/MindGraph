@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * Voiceover sync: subtitle phrases on the left, the slide's entrances on the right.
- * Link an entrance to a phrase and it starts when that phrase is spoken.
+ * Voiceover sync: entrances stay in the order set on the animation tab.
+ * Match lines them up, in that order, with the slide voiceover.
  */
 import { computed, onUnmounted, ref, watch } from 'vue'
 
@@ -13,6 +13,7 @@ import { useLanguage } from '@/composables'
 import { voiceRecordingSeconds } from '@/composables/training/voiceSubtitleClock'
 import {
   type VoicePhrase,
+  matchAnimsToVoice,
   retimeAnimSync,
   syncAnimToPhrase,
   voicePhrases,
@@ -53,7 +54,7 @@ const audioRef = ref<HTMLAudioElement | null>(null)
 let clockStart = 0
 let clockTimer = 0
 
-const line = computed(() => (props.step?.glasses_line || '').trim())
+const line = computed(() => (props.step?.voice_line || '').trim())
 const phrases = computed<VoicePhrase[]>(() =>
   totalSeconds.value > 0 ? voicePhrases(line.value, totalSeconds.value) : []
 )
@@ -127,7 +128,7 @@ async function measure(): Promise<void> {
   const step = props.step
   if (!step) return
   const recorded = await voiceRecordingSeconds(step.voice_url)
-  totalSeconds.value = recorded ?? estimateSpeechSeconds(line.value, step.glasses_rate || 1)
+  totalSeconds.value = recorded ?? estimateSpeechSeconds(line.value, step.voice_rate || 1)
   if (props.step && retimeAnimSync(props.step, phrases.value)) emit('changed')
 }
 
@@ -167,6 +168,11 @@ async function play(): Promise<void> {
   }, 100)
 }
 
+function match(): void {
+  if (!props.step) return
+  if (matchAnimsToVoice(props.step, phrases.value)) emit('changed')
+}
+
 function onCue(id: string, value: string): void {
   if (!props.step) return
   const index = value === '' ? -1 : Number(value)
@@ -175,7 +181,7 @@ function onCue(id: string, value: string): void {
 }
 
 watch(
-  () => [props.open, props.step?.glasses_line, props.step?.voice_url] as const,
+  () => [props.open, props.step?.voice_line, props.step?.voice_url] as const,
   ([open]) => {
     stop()
     if (open) void measure()
@@ -189,8 +195,8 @@ onUnmounted(stop)
 <template>
   <SwissGlassDialog
     v-model="visible"
-    :ribbon="t('training.builder.ribbonGlass')"
-    ribbon-key="training.builder.ribbonGlass"
+    :ribbon="t('training.builder.ribbonAnim')"
+    ribbon-key="training.builder.ribbonAnim"
     :title="t('training.builder.voiceSync')"
     title-key="training.builder.voiceSync"
     :line1="t('training.builder.voiceSyncHint')"
@@ -225,6 +231,14 @@ onUnmounted(stop)
             k="training.builder.voiceSyncPlay"
           />
         </button>
+        <button
+          type="button"
+          class="mind-map-side-rail-btn mind-map-side-rail-btn--primary"
+          :disabled="!phrases.length || !rows.length"
+          @click="match"
+        >
+          <I18nText k="training.builder.voiceSyncMatch" />
+        </button>
         <span class="voice-sync__clock">
           {{ clock((elapsed ?? 0) * 1000) }} / {{ clock(totalSeconds * 1000) }}
         </span>
@@ -236,35 +250,6 @@ onUnmounted(stop)
         />
       </div>
       <div class="voice-sync__cols">
-        <section class="voice-sync__col">
-          <h4 class="voice-sync__head"><I18nText k="training.builder.subtitle" /></h4>
-          <p
-            v-if="!phrases.length"
-            class="voice-sync__empty"
-          >
-            <I18nText k="training.builder.voiceSyncNoLine" />
-          </p>
-          <ol
-            v-else
-            class="voice-sync__list"
-          >
-            <li
-              v-for="phrase in phrases"
-              :key="phrase.index"
-              class="voice-sync__phrase"
-              :class="{ 'is-live': phrase.index === livePhrase }"
-            >
-              <span class="voice-sync__time">{{ clock(phrase.start) }}</span>
-              <span class="voice-sync__text">{{ phrase.text }}</span>
-              <span
-                v-for="label in rowsForPhrase(phrase.index)"
-                :key="label"
-                class="voice-sync__chip"
-                >{{ label }}</span
-              >
-            </li>
-          </ol>
-        </section>
         <section class="voice-sync__col">
           <h4 class="voice-sync__head"><I18nText k="training.builder.ribbonAnim" /></h4>
           <p
@@ -296,6 +281,36 @@ onUnmounted(stop)
                 :disabled="!phrases.length"
                 @change="onCue(row.id, $event)"
               />
+            </li>
+          </ol>
+        </section>
+        <section class="voice-sync__col">
+          <h4 class="voice-sync__head"><I18nText k="training.builder.voice" /></h4>
+          <p
+            v-if="!phrases.length"
+            class="voice-sync__empty"
+          >
+            <I18nText k="training.builder.voiceSyncNoLine" />
+          </p>
+          <ol
+            v-else
+            class="voice-sync__list"
+          >
+            <li
+              v-for="phrase in phrases"
+              :key="phrase.index"
+              class="voice-sync__phrase"
+              :class="{ 'is-live': phrase.index === livePhrase }"
+            >
+              <span class="voice-sync__order">{{ phrase.index + 1 }}</span>
+              <span class="voice-sync__time">{{ clock(phrase.start) }}</span>
+              <span class="voice-sync__text">{{ phrase.text }}</span>
+              <span
+                v-for="label in rowsForPhrase(phrase.index)"
+                :key="label"
+                class="voice-sync__chip"
+                >{{ label }}</span
+              >
             </li>
           </ol>
         </section>

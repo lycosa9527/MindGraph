@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
 
-import { editInMarkFrame, markRotateVar, markRotation, turnMark } from '@/config/trainingMarkRotate'
+import {
+  editInMarkFrame,
+  markRotateVar,
+  markRotation,
+  snapLineEnd,
+  turnMark,
+} from '@/config/trainingMarkRotate'
 import { resizeTextBubbleFrom } from '@/config/trainingTextBubbles'
 import type { TrainingStepOverlay } from '@/types/training'
 
@@ -30,5 +36,14 @@ describe('slide object rotation', () => {
     expect(overlay.h).toBeCloseTo(15)
     expect(overlay.x).toBeCloseTo(47.5)
     expect(overlay.y).toBeCloseTo(47.5)
+  })
+
+  it('keeps a Shift-dragged arrow end on 15° steps from the other end', () => {
+    const flat = snapLineEnd(10, 50, 60, 52)
+    expect(flat.x).toBeCloseTo(60.03, 1)
+    expect(flat.y).toBeCloseTo(50)
+    const upright = snapLineEnd(50, 10, 51, 60)
+    expect(upright.x).toBeCloseTo(50)
+    expect(snapLineEnd(5, 5, 5, 5)).toEqual({ x: 5, y: 5 })
   })
 })

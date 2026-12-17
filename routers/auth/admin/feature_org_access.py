@@ -31,7 +31,7 @@ router = APIRouter()
 @router.get("/admin/feature-org-access")
 async def get_feature_org_access_admin(
     scope: AdminScope = Depends(require_settings_features),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Return all feature access rules (admin only)."""
     data = await load_feature_org_access_session(db)
@@ -44,7 +44,7 @@ async def put_feature_org_access_admin(
     body: Dict[str, FeatureOrgAccessEntry],
     http_request: Request,
     scope: AdminScope = Depends(require_settings_features),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Replace feature access rules (admin only)."""
     try:

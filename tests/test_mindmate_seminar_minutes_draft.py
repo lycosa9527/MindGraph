@@ -17,7 +17,7 @@ from services.features.mindmate_seminar.minutes_draft import (
 
 def _draft() -> MinutesDraftInput:
     return MinutesDraftInput(
-        zh=True,
+        language="zh",
         topic="导入环节",
         goals=["先改导入"],
         speakers="王雅萱（组长）",
@@ -60,6 +60,19 @@ def test_prompt_keeps_the_transcript_and_asks_for_json() -> None:
     assert "先改导入" in prompt
     assert "框架.pdf" in prompt
     assert "这节课的导入太长" in prompt
+    assert "已标精华" in prompt
+    assert "王雅萱：先改导入" in prompt
+
+
+def test_prompt_names_the_output_language() -> None:
+    """Traditional keeps the Chinese shell; Japanese uses English instructions and asks for Japanese."""
+    base = _draft()
+    traditional = build_minutes_prompt(MinutesDraftInput(**{**base.__dict__, "language": "zh-hant"}))
+    assert "只输出 JSON" in traditional
+    assert "Traditional Chinese" in traditional
+    japanese = build_minutes_prompt(MinutesDraftInput(**{**base.__dict__, "language": "ja"}))
+    assert "Write seminar minutes as JSON only" in japanese
+    assert "Japanese" in japanese
 
 
 def test_prompt_keeps_the_end_of_a_long_transcript() -> None:
@@ -68,7 +81,7 @@ def test_prompt_keeps_the_end_of_a_long_transcript() -> None:
     tail = "乙：最后决定先改导入。"
     prompt = build_minutes_prompt(
         MinutesDraftInput(
-            zh=True,
+            language="zh",
             topic="",
             goals=[],
             speakers="",

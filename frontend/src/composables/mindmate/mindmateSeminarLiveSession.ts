@@ -14,6 +14,7 @@ import {
   rememberJoinedCollabRoom,
   setEmbeddedCollabRoomCode,
 } from '@/composables/mindmate/mindmateSeminarEmbeddedBridge'
+import { clearSeminarFaceChatLive } from '@/composables/mindmate/seminarFaceChatLive'
 import {
   type MindmateSeminarMessage,
   useMindmateSeminar,
@@ -30,7 +31,7 @@ import {
 } from '@/utils/mindmateSeminarTeardown'
 import type { MindmateSeminarConnectionStatus } from '@/utils/mindmateSeminarWsErrors'
 
-type SessionEndedReason = 'expired' | 'host'
+type SessionEndedReason = 'expired' | 'host' | 'left'
 type CollabSession = ReturnType<typeof useMindmateSeminar>
 
 interface LiveRoom {
@@ -88,12 +89,55 @@ function finishRoom(key: string, reason: SessionEndedReason): void {
   if (showing) {
     visibleKey = null
     clearSeminarFaces()
+    clearSeminarFaceChatLive()
     for (const handler of [...entry.endedListeners]) {
       handler(reason)
     }
   }
   if (embeddedMatches(entry.code)) {
     setEmbeddedCollabRoomCode(null)
+  }
+}
+
+/** Drop a refused join so the next reload does not dial it. The open view can still retry. */
+function retireJoinedRoom(key: string): void {
+  const entry = rooms.get(key)
+  if (!entry) {
+    return
+  }
+  forgetJoinedCollabRoom(entry.code)
+  if (visibleKey === key) {
+    return
+  }
+  rooms.delete(key)
+  releaseRoom(entry)
+}
+
+/** This person left. Close their socket here and take the seminar off the sidebar. */
+function retireLeftSeminar(key: string): void {
+  const entry = rooms.get(key)
+  if (!entry) {
+    return
+  }
+  const code = entry.code
+  const listeners = [...entry.endedListeners]
+  const showing = visibleKey === key
+  rooms.delete(key)
+  forgetJoinedCollabRoom(code)
+  removeLocalMindmateSeminarSessionByCode(code)
+  if (showing) {
+    visibleKey = null
+    clearSeminarFaces()
+    clearSeminarFaceChatLive()
+  }
+  if (embeddedMatches(code)) {
+    setEmbeddedCollabRoomCode(null)
+  }
+  releaseRoom(entry)
+  if (showing) {
+    for (const handler of listeners) {
+      handler('left')
+    }
   }
 }
 
@@ -110,6 +154,7 @@ function closeAllLiveCollabRooms(): void {
   }
   setEmbeddedCollabRoomCode(null)
   clearSeminarFaces()
+  clearSeminarFaceChatLive()
 }
 
 function armAuthWatch(): void {
@@ -159,6 +204,9 @@ function ensureRoom(code: string): LiveRoom {
       seedMessages: () => entry.seedMessages(),
       isForeground: () => visibleKey === key,
       onSessionEnded: (reason) => finishRoom(key, reason),
+      onJoinRetired: () => retireJoinedRoom(key),
+      onMemberLeft: () => retireLeftSeminar(key),
+      onSocketLive: () => rememberJoinedCollabRoom(rooms.get(key)?.code ?? code),
     })
   )
   if (!created) {
@@ -215,6 +263,7 @@ export function dropLiveCollabRoom(code: string): void {
   if (visibleKey === key) {
     visibleKey = null
     clearSeminarFaces()
+    clearSeminarFaceChatLive()
   }
 }
 
@@ -252,6 +301,7 @@ export function useLiveMindmateSeminar(
     entry.seedMessages = view.seedMessages
   }
   entry.session.publishSeminarFaces()
+  entry.session.publishSeminarFaceChat()
   const onEnded = view.onSessionEnded
   if (onEnded) {
     entry.endedListeners.add(onEnded)
@@ -263,6 +313,21 @@ export function useLiveMindmateSeminar(
     if (visibleKey === key) {
       visibleKey = null
     }
+    const current = rooms.get(key)
+    if (!current) {
+      return
+    }
+    const stillJoined = loadJoinedCollabRooms().some((item) => roomKey(item) === key)
+    const covered = collabSocketCoversCode(
+      current.code,
+      current.session.connectionStatus.value,
+      current.code
+    )
+    if (stillJoined || covered) {
+      return
+    }
+    rooms.delete(key)
+    releaseRoom(current)
   })
   return entry.session
 }

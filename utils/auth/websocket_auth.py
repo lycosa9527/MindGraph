@@ -98,7 +98,7 @@ async def get_current_user_ws(websocket) -> User:
             if user:
                 db.expunge(user)
                 if _redis.user_cache:
-                    await _redis.user_cache.cache_user(user)
+                    await _redis.user_cache.cache_user_if_absent(user)
 
         if not user:
             await websocket.close(code=4001, reason="User not found")

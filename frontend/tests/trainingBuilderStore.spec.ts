@@ -2,7 +2,7 @@ import { createPinia, setActivePinia } from 'pinia'
 
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { blankPageStep } from '@/composables/training/trainingBuilderSteps'
+import { blankPageStep, cloneTrainingStep } from '@/composables/training/trainingBuilderSteps'
 import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
 import type { TrainingCourse } from '@/types/training'
 
@@ -28,9 +28,11 @@ describe('trainingBuilder store', () => {
     store.applyCourse(course())
     expect(store.title).toBe('双气泡')
     expect(store.steps).toHaveLength(2)
-    expect(store.current?.page_key).toBe('mindgraph')
+    expect(store.current?.page_key).toBeNull()
     store.applyCourse(course({ steps: [] }))
     expect(store.steps).toHaveLength(1)
+    expect(store.steps[0]?.layout).toBe('title')
+    expect(store.steps[0]?.page_key).toBeNull()
     expect(store.selected).toBe(0)
   })
 
@@ -41,16 +43,6 @@ describe('trainingBuilder store', () => {
     store.removeStepAt(1)
     expect(store.steps).toHaveLength(1)
     expect(store.selected).toBe(0)
-  })
-
-  it('turns the current page into a slide when an image is attached', () => {
-    const store = useTrainingBuilderStore()
-    store.applyCourse(course())
-    store.setCurrentAsset('slide-1', '/api/training/assets/slide.png')
-    expect(store.current?.type).toBe('slide')
-    expect(store.current?.page_key).toBeNull()
-    expect(store.current?.asset_id).toBe('slide-1')
-    expect(store.thumbs[0]).toBe('/api/training/assets/slide.png')
   })
 
   it('inserts image slides at the current index', () => {
@@ -79,21 +71,21 @@ describe('trainingBuilder store', () => {
     store.setSelected(0)
     expect(store.insertBlankAfterCurrent()).toBe(1)
     expect(store.steps).toHaveLength(3)
+    expect(store.steps[1]?.layout).toBe('title')
+    expect(store.steps[1]?.page_key).toBeNull()
     expect(store.selected).toBe(1)
     expect(store.steps.map((step) => step.position)).toEqual([0, 1, 2])
   })
 
-  it('duplicates a slide after itself without its server id', () => {
+  it('inserts copied slides with their saved thumbnail', () => {
     const store = useTrainingBuilderStore()
-    const first = { ...blankPageStep(0), id: 's1', notes: 'hello' }
+    const first = { ...blankPageStep(0), id: 's1', notes: 'hello', thumb_url: '/thumb.png' }
     store.applyCourse(course({ steps: [first, blankPageStep(1)] }))
-    store.writeThumb(0, '/thumb.png', 'key-0')
-    expect(store.duplicateStepAt(0)).toBe(1)
+    expect(store.insertCreatedSteps(1, [cloneTrainingStep(first)])).toBe(1)
     expect(store.steps[1]).toMatchObject({ notes: 'hello', position: 1 })
     expect(store.steps[1].id).toBeUndefined()
-    expect(store.steps[1]).not.toBe(store.steps[0])
     expect(store.thumbs.slice(0, 2)).toEqual(['/thumb.png', '/thumb.png'])
-    expect(store.thumbKeys[1]).toBe('key-0')
+    expect(store.thumbKeys[1]).toBe('')
     expect(store.selected).toBe(1)
   })
 

@@ -410,6 +410,15 @@ onUnmounted(() => {
           >
             {{ roleLabel(item.authorName) }}
           </span>
+          <span
+            v-if="item.topic"
+            class="mm-highlight-card__topic"
+          >
+            <I18nText
+              k="mindmate.highlights.topic"
+              :params="{ topic: item.topic }"
+            />
+          </span>
           <time
             v-if="formatWhen(item.messageAt || item.createdAt)"
             class="mm-highlight-card__time"
@@ -484,95 +493,104 @@ onUnmounted(() => {
           class="mm-highlight-zoom__sizer"
           @click.self="closePreview"
         >
-        <article
-          class="mm-highlight-zoom__card"
-          role="dialog"
-          aria-modal="true"
-          :aria-label="t('mindmate.highlights.title')"
-        >
-          <header class="mm-highlight-zoom__top">
-            <span
-              class="mm-highlight-card__avatar"
-              :style="{
-                background: seminarAvatarTone(preview.authorName).background,
-                color: seminarAvatarTone(preview.authorName).color,
-              }"
-              aria-hidden="true"
-            >
-              {{ seminarAvatarSurname(preview.authorName) }}
-            </span>
-            <span class="mm-highlight-zoom__name">{{ preview.authorName }}</span>
-            <span
-              v-if="roleLabel(preview.authorName)"
-              class="mm-highlight-card__role"
-            >
-              {{ roleLabel(preview.authorName) }}
-            </span>
-            <time
-              v-if="formatWhen(preview.messageAt || preview.createdAt)"
-              class="mm-highlight-card__time"
-              :datetime="preview.messageAt || preview.createdAt"
-            >
-              {{ formatWhen(preview.messageAt || preview.createdAt) }}
-            </time>
-            <button
-              type="button"
-              class="mm-highlight-zoom__close"
-              :aria-label="t('common.close')"
-              @click="closePreview"
-            >
-              <X
-                :size="16"
+          <article
+            class="mm-highlight-zoom__card"
+            role="dialog"
+            aria-modal="true"
+            :aria-label="t('mindmate.highlights.title')"
+          >
+            <header class="mm-highlight-zoom__top">
+              <span
+                class="mm-highlight-card__avatar"
+                :style="{
+                  background: seminarAvatarTone(preview.authorName).background,
+                  color: seminarAvatarTone(preview.authorName).color,
+                }"
                 aria-hidden="true"
-              />
-            </button>
-          </header>
-          <!-- eslint-disable vue/no-v-html -- DOMPurify in renderRichMarkdownHtml pipeline -->
-          <div
-            class="mm-highlight-zoom__text mindmate-seminar-room__markdown"
-            v-html="previewBodyHtml"
-          />
-          <!-- eslint-enable vue/no-v-html -->
-          <footer class="mm-highlight-card__foot">
-            <span
-              v-if="preview.createdByName"
-              class="mm-highlight-card__from"
-            >
-              <I18nText
-                k="mindmate.highlights.createdBy"
-                :params="{ name: preview.createdByName }"
-              />
-            </span>
-            <span class="mm-highlight-card__actions">
-              <button
-                v-if="preview.messageId"
-                type="button"
-                class="mm-highlight-card__locate"
-                :aria-label="t('mindmate.highlights.locate')"
-                :title="t('mindmate.highlights.locate')"
-                @click="locate(preview.messageId)"
               >
-                <MapPin
-                  :size="14"
+                {{ seminarAvatarSurname(preview.authorName) }}
+              </span>
+              <span class="mm-highlight-zoom__name">{{ preview.authorName }}</span>
+              <span
+                v-if="roleLabel(preview.authorName)"
+                class="mm-highlight-card__role"
+              >
+                {{ roleLabel(preview.authorName) }}
+              </span>
+              <span
+                v-if="preview.topic"
+                class="mm-highlight-card__topic"
+              >
+                <I18nText
+                  k="mindmate.highlights.topic"
+                  :params="{ topic: preview.topic }"
+                />
+              </span>
+              <time
+                v-if="formatWhen(preview.messageAt || preview.createdAt)"
+                class="mm-highlight-card__time"
+                :datetime="preview.messageAt || preview.createdAt"
+              >
+                {{ formatWhen(preview.messageAt || preview.createdAt) }}
+              </time>
+              <button
+                type="button"
+                class="mm-highlight-zoom__close"
+                :aria-label="t('common.close')"
+                @click="closePreview"
+              >
+                <X
+                  :size="16"
                   aria-hidden="true"
                 />
               </button>
-              <button
-                v-if="canRemove(preview)"
-                type="button"
-                class="mm-highlight-card__remove"
-                :aria-label="t('mindmate.highlights.remove')"
-                :title="t('mindmate.highlights.remove')"
-                @click="remove(preview)"
+            </header>
+            <!-- eslint-disable vue/no-v-html -- DOMPurify in renderRichMarkdownHtml pipeline -->
+            <div
+              class="mm-highlight-zoom__text mindmate-seminar-room__markdown"
+              v-html="previewBodyHtml"
+            />
+            <!-- eslint-enable vue/no-v-html -->
+            <footer class="mm-highlight-card__foot">
+              <span
+                v-if="preview.createdByName"
+                class="mm-highlight-card__from"
               >
-                <Trash2
-                  :size="14"
-                  aria-hidden="true"
+                <I18nText
+                  k="mindmate.highlights.createdBy"
+                  :params="{ name: preview.createdByName }"
                 />
-              </button>
-            </span>
-          </footer>
-        </article>
+              </span>
+              <span class="mm-highlight-card__actions">
+                <button
+                  v-if="preview.messageId"
+                  type="button"
+                  class="mm-highlight-card__locate"
+                  :aria-label="t('mindmate.highlights.locate')"
+                  :title="t('mindmate.highlights.locate')"
+                  @click="locate(preview.messageId)"
+                >
+                  <MapPin
+                    :size="14"
+                    aria-hidden="true"
+                  />
+                </button>
+                <button
+                  v-if="canRemove(preview)"
+                  type="button"
+                  class="mm-highlight-card__remove"
+                  :aria-label="t('mindmate.highlights.remove')"
+                  :title="t('mindmate.highlights.remove')"
+                  @click="remove(preview)"
+                >
+                  <Trash2
+                    :size="14"
+                    aria-hidden="true"
+                  />
+                </button>
+              </span>
+            </footer>
+          </article>
         </div>
       </div>
     </Teleport>
@@ -605,13 +623,15 @@ onUnmounted(() => {
 .mm-highlight-side.is-embedded {
   width: 100%;
   max-width: none;
-  height: auto;
-  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+  flex: 1 1 0;
   border-left: none;
 }
 
 .mm-highlight-side__header {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -640,6 +660,7 @@ onUnmounted(() => {
 }
 
 .mm-highlight-side__hint {
+  flex-shrink: 0;
   margin: 0;
   padding: 8px 14px 0;
   font-size: 11px;
@@ -650,6 +671,7 @@ onUnmounted(() => {
 
 .mm-highlight-side__filters {
   display: flex;
+  flex-shrink: 0;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
@@ -729,11 +751,12 @@ onUnmounted(() => {
   margin: 0;
   padding: 12px 12px 8px;
   display: flex;
-  flex: 1 1 auto;
+  flex: 1 1 0;
   flex-direction: column;
   gap: 10px;
   min-height: 0;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .mm-highlight-card {
@@ -787,6 +810,20 @@ onUnmounted(() => {
   color: #7c6fe8;
   font-size: 11px;
   font-weight: 600;
+}
+
+.mm-highlight-card__topic {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #f4f4f5;
+  color: #57534e;
+  font-size: 11px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .mm-highlight-card__time {

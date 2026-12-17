@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import Generator
 from pathlib import Path
 from types import SimpleNamespace
@@ -25,6 +26,10 @@ from services.knowledge.extension_video_lesson import (
     VIDEO_LESSON_ASR_MODEL,
     VIDEO_LESSON_LLM_MODEL,
     limit_lesson_stages,
+    read_video_lesson_status,
+    run_video_lesson_job,
+    video_mindmap_binding,
+    video_transcript_markdown,
 )
 from services.mindmate.teaching_design_models import (
     ActivityStage,
@@ -72,6 +77,26 @@ def _override_user_and_db() -> None:
         yield None
 
     app.dependency_overrides[get_async_db] = _db_override
+
+
+def test_transcript_markdown_is_the_document_stored_for_a_video() -> None:
+    """The soundtrack becomes one markdown document, and a second wrap does not add another heading."""
+    document = video_transcript_markdown("睡眠课", "老师讲了睡眠。")
+    assert document == "# 睡眠课\n\n老师讲了睡眠。"
+    assert video_transcript_markdown("其他", document) == document
+    assert video_transcript_markdown("", "只有正文") == "# 视频转写\n\n只有正文"
+    content, prompt_kind, persist_kind = video_mindmap_binding("video", "睡眠课", "老师讲了睡眠。")
+    assert content == document
+    assert prompt_kind == "document"
+    assert persist_kind == "video"
+    again, prompt_again, persist_again = video_mindmap_binding("video", "其他", document)
+    assert again == document
+    assert prompt_again == "document"
+    assert persist_again == "video"
+    plain, web_prompt, web_persist = video_mindmap_binding("web", "页面", "  正文  ")
+    assert plain == "正文"
+    assert web_prompt == "web"
+    assert web_persist == "web"
 
 
 def test_video_lesson_uses_the_current_dashscope_models() -> None:
@@ -256,6 +281,153 @@ def test_route_accepts_audio_and_returns_a_job(client: TestClient) -> None:
     assert response.status_code == 202
     assert response.json()["job_id"] == "job-12345678"
     run_job.assert_awaited_once_with("job-12345678")
+
+
+def test_route_starts_a_transcript_job(client: TestClient) -> None:
+    """A mind map asks for speech only. The lesson-plan writer is not started from this flag."""
+    _override_user_and_db()
+    with (
+        patch(
+            "routers.api.extension_video_lesson.check_endpoint_rate_limit",
+            new_callable=AsyncMock,
+        ),
+        patch(
+            "routers.api.extension_video_lesson.create_video_lesson_job",
+            new_callable=AsyncMock,
+            return_value="job-12345678",
+        ) as create_job,
+        patch(
+            "routers.api.extension_video_lesson.run_video_lesson_job",
+            new_callable=AsyncMock,
+        ),
+    ):
+        response = client.post(
+            "/api/extension/video_teaching_design",
+            files={"file": ("lesson.m4a", _M4A, "audio/mp4")},
+            data={"language": "zh", "page_title": "睡眠课", "purpose": "transcript"},
+        )
+    assert response.status_code == 202
+    assert create_job.await_args is not None
+    assert create_job.await_args.kwargs["purpose"] == "transcript"
+
+
+def test_route_rejects_an_unknown_purpose(client: TestClient) -> None:
+    """Only a lesson plan or a transcript may be requested."""
+    _override_user_and_db()
+    with patch(
+        "routers.api.extension_video_lesson.check_endpoint_rate_limit",
+        new_callable=AsyncMock,
+    ):
+        response = client.post(
+            "/api/extension/video_teaching_design",
+            files={"file": ("lesson.m4a", _M4A, "audio/mp4")},
+            data={"language": "zh", "purpose": "mindmap"},
+        )
+    assert response.status_code == 400
+    assert response.json()["detail"] == "invalid_purpose"
+
+
+def test_status_includes_the_transcript_for_a_finished_mindmap_job() -> None:
+    """The mind map tab polls until the spoken text is ready."""
+    record = {
+        "purpose": "transcript",
+        "stage": "done",
+        "error": "",
+        "title": "睡眠",
+        "transcript": "老师讲了睡眠。",
+    }
+    with patch(
+        "services.knowledge.extension_video_lesson._job_for_user",
+        new_callable=AsyncMock,
+        return_value=record,
+    ):
+        body = asyncio.run(read_video_lesson_status("job-12345678", 42))
+    assert body["transcript"] == "老师讲了睡眠。"
+    assert body["stage"] == "done"
+
+
+def test_status_omits_the_transcript_until_speech_is_ready() -> None:
+    """A running job and a lesson plan never return the spoken text."""
+    running = {
+        "purpose": "transcript",
+        "stage": "transcribing",
+        "error": "",
+        "title": "睡眠",
+        "transcript": "",
+    }
+    lesson = {
+        "purpose": "lesson",
+        "stage": "done",
+        "error": "",
+        "title": "睡眠",
+        "transcript": "secret",
+    }
+    with patch(
+        "services.knowledge.extension_video_lesson._job_for_user",
+        new_callable=AsyncMock,
+        side_effect=[running, lesson],
+    ):
+        pending = asyncio.run(read_video_lesson_status("job-12345678", 42))
+        finished = asyncio.run(read_video_lesson_status("job-12345678", 42))
+    assert "transcript" not in pending
+    assert "transcript" not in finished
+
+
+def test_transcript_job_stores_speech_and_skips_the_lesson_plan(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Ticking the video box transcribes. It does not write the teaching-design document."""
+    work = tmp_path / "job"
+    work.mkdir()
+    audio = work / "lesson.m4a"
+    audio.write_bytes(b"ID3" + b"x" * 16)
+    record = {
+        "purpose": "transcript",
+        "language": "zh",
+        "title": "睡眠",
+        "user_id": 42,
+        "work_dir": str(work),
+    }
+    monkeypatch.setattr("services.knowledge.extension_video_lesson.video_lesson_root", lambda: tmp_path)
+    merge = AsyncMock(return_value=True)
+    with (
+        patch("services.knowledge.extension_video_lesson._read_job", new_callable=AsyncMock, return_value=record),
+        patch("services.knowledge.extension_video_lesson.lesson_audio_path", return_value=audio),
+        patch("services.knowledge.extension_video_lesson.transcribe_audio_file", return_value="老师讲了睡眠。"),
+        patch("services.knowledge.extension_video_lesson._merge", merge),
+        patch("services.knowledge.extension_video_lesson._write_docx", new_callable=AsyncMock) as write_docx,
+    ):
+        asyncio.run(run_video_lesson_job("job-12345678"))
+    write_docx.assert_not_called()
+    assert merge.await_args is not None
+    assert merge.await_args.kwargs["stage"] == "done"
+    assert merge.await_args.kwargs["transcript"] == "# 睡眠\n\n老师讲了睡眠。"
+
+
+def test_lesson_job_still_writes_the_plan(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Export lesson plan still fills the teaching-design document after speech."""
+    work = tmp_path / "job"
+    work.mkdir()
+    audio = work / "lesson.m4a"
+    audio.write_bytes(b"ID3" + b"x" * 16)
+    record = {
+        "purpose": "lesson",
+        "language": "zh",
+        "title": "睡眠",
+        "user_id": 42,
+        "work_dir": str(work),
+    }
+    monkeypatch.setattr("services.knowledge.extension_video_lesson.video_lesson_root", lambda: tmp_path)
+    with (
+        patch("services.knowledge.extension_video_lesson._read_job", new_callable=AsyncMock, return_value=record),
+        patch("services.knowledge.extension_video_lesson.lesson_audio_path", return_value=audio),
+        patch("services.knowledge.extension_video_lesson.transcribe_audio_file", return_value="老师讲了睡眠。"),
+        patch("services.knowledge.extension_video_lesson._merge", new_callable=AsyncMock, return_value=True),
+        patch("services.knowledge.extension_video_lesson._write_docx", new_callable=AsyncMock) as write_docx,
+    ):
+        asyncio.run(run_video_lesson_job("job-12345678"))
+    write_docx.assert_awaited()
 
 
 def test_status_rejects_a_short_job_id(client: TestClient) -> None:

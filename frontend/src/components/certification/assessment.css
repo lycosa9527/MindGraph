@@ -1,0 +1,66 @@
+.course-space .assessment {
+  --inset: clamp(18px, 2.8cqi, 32px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.assessment :is(h1, h2, h3, p, ul) {
+  margin: 0;
+}
+.assessment h1 {
+  font-size: 22px;
+}
+.assessment h2 {
+  font-size: 18px;
+}
+.assessment p {
+  color: var(--muted);
+}
+.assessment p .i18n-label {
+  line-height: 1.65;
+}
+.assessment .course-panel {
+  padding: var(--inset);
+}
+.assessment .notice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.assessment [role='alert'] {
+  color: #aa3818;
+}
+.assessment .outline-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+}
+.assessment .outline-action:not(:disabled):hover {
+  border-color: currentColor;
+  background: #f5f8ff;
+}
+.assessment .outline-action:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+.assessment input[type='radio'] {
+  accent-color: var(--accent);
+  width: 18px;
+  height: 18px;
+  flex: none;
+  cursor: pointer;
+  margin: 0;
+}
+.assessment :is(h1, h2)[tabindex='-1']:focus {
+  outline: none;
+}

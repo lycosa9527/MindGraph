@@ -3,6 +3,7 @@
  * One subtitle phrase drawn over its box. Sizes follow the box height so the caption
  * reads the same on the builder page, a projector, or the style preview.
  */
+import { subtitleInk } from '@/config/trainingSubtitles'
 import type { TrainingSubtitle } from '@/types/training'
 
 defineProps<{
@@ -21,6 +22,7 @@ defineProps<{
       v-if="text"
       class="subtitle-caption"
       :class="[`subtitle-caption--${subtitle.look}`, `subtitle-caption--${subtitle.size}`]"
+      :style="{ color: subtitleInk(subtitle) }"
     >
       {{ text }}
     </p>
@@ -62,10 +64,8 @@ defineProps<{
   padding: 0.25em 0.8em;
   border-radius: 0.25em;
   background: rgb(0 0 0 / 0.66);
-  color: #fff;
 }
 .subtitle-caption--outline {
-  color: #fff;
   font-weight: 700;
   text-shadow:
     0 0 2px #000,
@@ -80,7 +80,6 @@ defineProps<{
   border: 1px solid #e7e5e4;
   border-radius: 0.6em;
   background: #fff;
-  color: #1c1917;
   box-shadow: 0 6px 20px rgb(28 25 23 / 0.18);
 }
 </style>

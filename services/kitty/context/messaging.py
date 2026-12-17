@@ -7,11 +7,17 @@ Proprietary License
 
 from typing import Any, Dict, List, Optional
 
-from fastapi import WebSocket, WebSocketDisconnect
+from fastapi import WebSocket
 
 from models.domain.messages import Language
 
-from utils.chinese_language_policy import guard_user_visible, simplified_chinese_forbidden
+from utils.chinese_language_policy import guard_user_visible
+from utils.prompt_locale import (
+    is_chinese_prompt_shell_language,
+    output_language_instruction,
+    resolve_output_language,
+)
+from utils.ws_limits import WS_CLIENT_GONE_ERRORS
 
 from services.diagram_edit.transport.kitty_ws import (
     MULTI_STEP_SUPPRESS_DIAGRAM_CHAT_KEY,
@@ -201,16 +207,17 @@ async def safe_websocket_send(websocket: WebSocket, message: Dict[str, Any]) -> 
                 return False
         await websocket.send_json(guard_user_visible(message))
         return True
-    except WebSocketDisconnect:
-        logger.debug("WebSocket closed, cannot send message")
+    except WS_CLIENT_GONE_ERRORS as exc:
+        if isinstance(exc, RuntimeError) and "close" not in str(exc).lower():
+            logger.error("Error sending WebSocket message: %s", exc)
+            raise
+        logger.debug("WebSocket closed, cannot send message: %s", exc)
         return False
-    except (RuntimeError, ConnectionError, AttributeError) as e:
-        # Handle various WebSocket closed errors
-        if "close" in str(e).lower() or "closed" in str(e).lower():
-            logger.debug("WebSocket closed, cannot send message: %s", e)
+    except AttributeError as exc:
+        if "close" in str(exc).lower():
+            logger.debug("WebSocket closed, cannot send message: %s", exc)
             return False
-        # Re-raise other exceptions
-        logger.error("Error sending WebSocket message: %s", e)
+        logger.error("Error sending WebSocket message: %s", exc)
         raise
 
 
@@ -463,15 +470,20 @@ async def send_kitty_diagram_update(
     return sent
 
 
-def resolve_voice_interaction_language(context: Dict[str, Any]) -> Language:
-    """Omni instruction language: default Chinese unless client sets English UI."""
+def resolve_voice_output_language(context: Dict[str, Any]) -> str:
+    """
+    Registry code Kitty must write in.
+
+    The client sends the account's output language. Missing means Chinese.
+    Unknown codes fall back to English. Overseas accounts get ``zh-hant`` for ``zh``.
+    """
     raw = context.get("interaction_language")
-    if raw is None:
-        return "zh"
-    lang = str(raw).strip().lower()
-    if lang.startswith("en"):
-        return "en"
-    return "zh"
+    return resolve_output_language(str(raw) if raw is not None else None)
+
+
+def resolve_voice_interaction_language(context: Dict[str, Any]) -> Language:
+    """Shell language for Kitty prompts and acks: Chinese for any Chinese script, otherwise English."""
+    return "zh" if is_chinese_prompt_shell_language(resolve_voice_output_language(context)) else "en"
 
 
 def build_voice_instructions(
@@ -602,16 +614,9 @@ When the user asks to change the diagram, give a **one short sentence** acknowle
   for a longer explanation.
 - **Spoken, not essay:** no long intros, fillers ("Let me think"), or repeating the whole question.
 - **Direct:** answer first, then optionally one follow-up if helpful.
-- Prefer a **neutral, professional** tone; skip enthusiasm padding and emojis.
-
-**Default to English** for spoken and written replies; if the user clearly uses another language
-(e.g. Chinese), respond in that language naturally."""
+- Prefer a **neutral, professional** tone; skip enthusiasm padding and emojis."""
 
     else:
-        if simplified_chinese_forbidden():
-            chinese_default = "**預設請使用繁體中文**進行口語和文字回覆；僅當使用者**明確**使用其他語言（如英語）時，再用該語言自然回覆。"
-        else:
-            chinese_default = "**默认请使用简体中文**进行口语和文字回复；仅当用户**明确**使用其他语言（如英语）时，再用该语言自然回复。"
         instructions = f"""你是 MindGraph 面向 K12 课堂的智能助手。
 
 【当前图示】
@@ -643,12 +648,11 @@ When the user asks to change the diagram, give a **one short sentence** acknowle
 - **默认极简**：绝大多数回复 **一至两句**，口语控制在约 **40 字以内**；用户明确要求展开时再加长。
 - **勿冗长寒暄**：少说「我是你的助手」「让我想想看」；**不重复复述**用户整句话。
 - **先答要点**：开门见山；需要时可再补一句点拨。
-- 语气稳重、克制，少用堆砌形容词和表情包式语气。
-
-{chinese_default}"""
+- 语气稳重、克制，少用堆砌形容词和表情包式语气。"""
 
     return (
         instructions
+        + output_language_instruction(resolve_voice_output_language(context))
         + KITTY_DIAGRAM_CATALOG_PROMPT
         + KITTY_VOICE_COMMAND_PROMPT
         + (

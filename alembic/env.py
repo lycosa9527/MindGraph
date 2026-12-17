@@ -15,6 +15,7 @@ from alembic import context
 from alembic.operations import Operations
 
 from config.database import DATABASE_MIGRATION_URL, _normalise_db_url
+from config.database_alembic import lock_migration_session
 from models.domain.registry import Base
 
 config = context.config
@@ -31,7 +32,8 @@ def _alembic_database_url() -> str:
     return DATABASE_MIGRATION_URL
 
 
-config.set_main_option("sqlalchemy.url", _alembic_database_url())
+# ConfigParser treats % in URL-encoded connection parameters as interpolation.
+config.set_main_option("sqlalchemy.url", _alembic_database_url().replace("%", "%%"))
 
 target_metadata = Base.metadata
 
@@ -97,23 +99,28 @@ def run_migrations_online() -> None:
     database_url = config.get_main_option("sqlalchemy.url")
     if database_url is None:
         raise RuntimeError("sqlalchemy.url is not configured for Alembic migrations")
-    _install_idempotent_schema_ops()
     connectable = create_engine(
         database_url,
         poolclass=pool.NullPool,
     )
 
-    with connectable.connect() as connection:
-        context.configure(
-            connection=connection,
-            target_metadata=target_metadata,
-            compare_type=True,
-            transaction_per_migration=True,
-        )
-        with context.begin_transaction():
-            context.run_migrations()
-
-    connectable.dispose()
+    try:
+        with connectable.connect() as connection:
+            lock_migration_session(connection)
+            _install_idempotent_schema_ops()
+            context.configure(
+                connection=connection,
+                target_metadata=target_metadata,
+                compare_type=True,
+                transaction_per_migration=True,
+            )
+            with context.begin_transaction():
+                context.run_migrations()
+    finally:
+        Operations.add_column = _ORIG_ADD_COLUMN
+        Operations.create_index = _ORIG_CREATE_INDEX
+        setattr(Operations, "create_table", _ORIG_CREATE_TABLE)
+        connectable.dispose()
 
 
 if context.is_offline_mode():

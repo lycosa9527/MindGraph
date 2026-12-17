@@ -14,7 +14,7 @@ import { useAiContentLevelStore, useMindClassroomStore } from '@/stores'
 export function bindClassroomPrepToSettings(): void {
   const classroomStore = useMindClassroomStore()
   const aiLevelStore = useAiContentLevelStore()
-  const { currentLanguage } = useLanguage()
+  const { promptLanguage } = useLanguage()
   watch(
     () =>
       [
@@ -24,7 +24,7 @@ export function bindClassroomPrepToSettings(): void {
         classroomStore.slideStyle,
         classroomStore.tone,
         aiLevelStore.level,
-        currentLanguage.value,
+        promptLanguage.value,
       ] as const,
     () => {
       void invalidatePreparedForSettingsChange()

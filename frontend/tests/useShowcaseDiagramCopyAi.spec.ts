@@ -121,7 +121,7 @@ describe('useShowcaseDiagramCopyAi', () => {
         const result = {
           description: '图示简介',
           classroomApplication: '课堂应用',
-          model: 'qwen3.7-flash',
+          model: 'qwen3.8-flash',
         }
         handlers.onDone?.(result)
         return result
@@ -181,7 +181,7 @@ describe('useShowcaseDiagramCopyAi', () => {
         const result = {
           description: '图片简介',
           classroomApplication: '图片课堂应用',
-          model: 'qwen3.7-flash',
+          model: 'qwen3.8-flash',
         }
         handlers.onDone?.(result)
         return result

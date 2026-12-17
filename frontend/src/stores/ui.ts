@@ -27,12 +27,15 @@ import { translateForUiLocale } from '@/i18n/translateForUiLocale'
 import {
   BILINGUAL_UI_KEY,
   PRESENTER_UI_LOCALE_KEY,
+  allowedPromptLanguage,
+  allowedUiLocale,
   complementaryUiLocale,
   defaultPresenterUiLocale,
 } from '@/stores/bilingualUiPrefs'
 import { createCanvasInputMode } from '@/stores/canvasInputModeState'
 import { computeIsMobileClient } from '@/utils/isMobileClient'
 import { isOfficeEmbedDesktop } from '@/utils/officeEmbed'
+import { publishExtensionAccountLanguage } from '@/utils/extensionAccountLanguage'
 import { notifySimplifiedChineseUnsupported } from '@/utils/simplifiedChineseNotice'
 
 export type Theme = 'light' | 'dark' | 'system'
@@ -364,6 +367,7 @@ export const useUIStore = defineStore('ui', () => {
     // Apply theme
     applyTheme()
     setupMediaQueryListener()
+    announceExtensionLanguage()
   }
 
   function removeListeners(): void {
@@ -394,11 +398,11 @@ export const useUIStore = defineStore('ui', () => {
     }
   }
 
-  function setLanguage(newLanguage: Language): void {
-    if (!languagePolicyAllowZh.value && newLanguage === 'zh') {
+  function setLanguage(requested: Language): void {
+    if (!languagePolicyAllowZh.value && requested === 'zh') {
       notifySimplifiedChineseUnsupported(language.value)
-      return
     }
+    const newLanguage = allowedUiLocale(requested, languagePolicyAllowZh.value)
     if (matchPromptToUi.value) {
       const matched = matchedPromptLanguageForUiLocale(newLanguage)
       if (matched !== null && promptLanguage.value !== matched) {
@@ -438,6 +442,7 @@ export const useUIStore = defineStore('ui', () => {
       .catch(() => {
         // Keep fallbackLocale (`en`) rather than crashing the shell.
       })
+    announceExtensionLanguage()
   }
 
   function keepPresenterDistinct(): void {
@@ -463,11 +468,11 @@ export const useUIStore = defineStore('ui', () => {
     }
   }
 
-  function setPromptLanguage(lang: PromptLanguage): void {
-    if (!languagePolicyAllowZh.value && lang === 'zh') {
+  function setPromptLanguage(requested: PromptLanguage): void {
+    if (!languagePolicyAllowZh.value && requested === 'zh') {
       notifySimplifiedChineseUnsupported(language.value)
-      return
     }
+    const lang = allowedPromptLanguage(requested, languagePolicyAllowZh.value) as PromptLanguage
     const next = bilingualUiEnabled.value
       ? (matchedPromptLanguageForUiLocale(language.value) ?? lang)
       : lang
@@ -476,6 +481,7 @@ export const useUIStore = defineStore('ui', () => {
     }
     promptLanguage.value = next
     localStorage.setItem(PROMPT_LANGUAGE_KEY, next)
+    announceExtensionLanguage()
   }
 
   function setMatchPromptToUi(value: boolean): void {
@@ -485,6 +491,7 @@ export const useUIStore = defineStore('ui', () => {
     }
     matchPromptToUi.value = next
     localStorage.setItem(MATCH_PROMPT_TO_UI_KEY, next ? '1' : '0')
+    announceExtensionLanguage()
   }
 
   function setUiLanguageExplicit(value: boolean): void {
@@ -497,21 +504,33 @@ export const useUIStore = defineStore('ui', () => {
     localStorage.setItem(BROWSER_LOCALE_HINT_KEY, value ? '1' : '0')
   }
 
+  function announceExtensionLanguage(): void {
+    publishExtensionAccountLanguage({
+      uiLanguage: language.value,
+      promptLanguage: promptLanguage.value,
+      matchPromptToUi: matchPromptToUi.value,
+      allowsSimplifiedChinese: languagePolicyAllowZh.value,
+    })
+  }
+
   function setLanguagePolicyAllowZh(allow: boolean): void {
     languagePolicyAllowZh.value = allow
     if (allow) {
+      announceExtensionLanguage()
       return
     }
-    if (presenterUiLocale.value === 'zh') {
-      setPresenterUiLocale('en')
-    }
     if (language.value === 'zh') {
-      setLanguage('en')
+      setLanguage(allowedUiLocale('zh', false))
     }
     if (promptLanguage.value === 'zh') {
-      promptLanguage.value = 'en'
-      localStorage.setItem(PROMPT_LANGUAGE_KEY, 'en')
+      const traditional = allowedPromptLanguage('zh', false) as PromptLanguage
+      promptLanguage.value = traditional
+      localStorage.setItem(PROMPT_LANGUAGE_KEY, traditional)
     }
+    if (presenterUiLocale.value === 'zh') {
+      setPresenterUiLocale(allowedUiLocale('zh', false))
+    }
+    announceExtensionLanguage()
   }
 
   function setBilingualUiEnabled(value: boolean): void {
@@ -540,7 +559,7 @@ export const useUIStore = defineStore('ui', () => {
     const next: Language = isValidLanguage(value)
       ? value
       : defaultPresenterUiLocale(languagePolicyAllowZh.value)
-    let coerced: Language = !languagePolicyAllowZh.value && next === 'zh' ? 'en' : next
+    let coerced: Language = allowedUiLocale(next, languagePolicyAllowZh.value)
     if (bilingualUiEnabled.value && coerced === language.value) {
       const alt = complementaryUiLocale(language.value, languagePolicyAllowZh.value)
       if (alt !== coerced) {

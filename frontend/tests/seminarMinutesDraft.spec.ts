@@ -16,6 +16,7 @@ describe('requestSeminarMinutesDraft', () => {
     vi.mocked(apiRequestJson).mockResolvedValue({ text: '{"consensus":["先改导入"]}' })
     const text = await requestSeminarMinutesDraft('room 1', {
       zh: true,
+      language: 'zh-hant',
       topic: '导入',
       goals: ['先改导入'],
       speakers: '王雅萱',
@@ -28,8 +29,13 @@ describe('requestSeminarMinutesDraft', () => {
     const [url, options] = vi.mocked(apiRequestJson).mock.calls[0]
     expect(url).toBe('/api/mindmate/seminar/room%201/minutes')
     expect(options).toMatchObject({ method: 'POST' })
-    const body = JSON.parse(String(options?.body)) as { transcript: string; zh: boolean }
+    const body = JSON.parse(String(options?.body)) as {
+      transcript: string
+      zh: boolean
+      language: string
+    }
     expect(body.zh).toBe(true)
+    expect(body.language).toBe('zh-hant')
     expect(body.transcript).toBe('王雅萱：先改导入')
   })
 })

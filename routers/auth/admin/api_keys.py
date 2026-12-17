@@ -25,7 +25,6 @@ from config.database import get_async_db
 from models.domain.auth import APIKey
 from models.domain.messages import Messages
 from models.domain.token_usage import TokenUsage
-from services.redis.cache.redis_api_key_cache import api_key_cache
 from services.utils.error_types import DATABASE_ERRORS
 from utils.auth import generate_api_key
 from utils.auth.admin_scope import AdminScope
@@ -50,57 +49,36 @@ def mask_api_key_for_display(raw_key: str) -> str:
 async def list_api_keys_admin(
     _request: Request,
     _scope: AdminScope = Depends(require_settings_tokens),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     _lang: str = Depends(get_language_dependency),
 ) -> List[Dict[str, Any]]:
     """List all API keys with usage stats (ADMIN ONLY)"""
     keys = (await db.execute(select(APIKey).order_by(APIKey.created_at.desc()))).scalars().all()
 
-    external_counts_by_key: Dict[int, Dict[str, int]] = {}
-    try:
-        external_counts_by_key = await external_api_request_counts_by_api_key_id(db)
-    except DATABASE_ERRORS as e:
-        logger.debug("External API key usage not available: %s", e)
-
-    token_stats_by_key: Dict[int, Dict[str, int]] = {}
-    try:
-        for key in keys:
-            key_token_stats = (
-                await db.execute(
-                    select(
-                        sa_sum(TokenUsage.input_tokens).label("input_tokens"),
-                        sa_sum(TokenUsage.output_tokens).label("output_tokens"),
-                        sa_sum(TokenUsage.total_tokens).label("total_tokens"),
-                    ).where(TokenUsage.api_key_id == key.id, TokenUsage.success)
-                )
-            ).first()
-
-            if key_token_stats:
-                token_stats_by_key[key.id] = {
-                    "input_tokens": int(key_token_stats.input_tokens or 0),
-                    "output_tokens": int(key_token_stats.output_tokens or 0),
-                    "total_tokens": int(key_token_stats.total_tokens or 0),
-                }
-            else:
-                token_stats_by_key[key.id] = {
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "total_tokens": 0,
-                }
-    except DATABASE_ERRORS as e:
-        logger.debug("TokenUsage not available: %s", e)
-        for key in keys:
-            token_stats_by_key[key.id] = {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "total_tokens": 0,
-            }
+    external_counts_by_key = await external_api_request_counts_by_api_key_id(db)
+    rows = await db.execute(
+        select(
+            TokenUsage.api_key_id,
+            sa_sum(TokenUsage.input_tokens).label("input_tokens"),
+            sa_sum(TokenUsage.output_tokens).label("output_tokens"),
+            sa_sum(TokenUsage.total_tokens).label("total_tokens"),
+        )
+        .where(TokenUsage.api_key_id.isnot(None), TokenUsage.success)
+        .group_by(TokenUsage.api_key_id)
+    )
+    token_stats_by_key = {
+        row.api_key_id: {
+            "input_tokens": int(row.input_tokens or 0),
+            "output_tokens": int(row.output_tokens or 0),
+            "total_tokens": int(row.total_tokens or 0),
+        }
+        for row in rows
+    }
 
     result = []
     for key in keys:
         token_stats = token_stats_by_key.get(key.id, {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0})
-        pending_usage = await api_key_cache.get_pending_usage(key.id)
-        effective_usage = int(key.usage_count or 0) + pending_usage
+        effective_usage = int(key.usage_count or 0)
 
         ext_counts = external_counts_by_key.get(
             key.id,
@@ -136,7 +114,7 @@ async def create_api_key_admin(
     request_body: dict,
     _http_request: Request,
     _scope: AdminScope = Depends(require_settings_tokens),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: str = Depends(get_language_dependency),
 ) -> Dict[str, Any]:
     """Create new API key (ADMIN ONLY)"""
@@ -149,17 +127,8 @@ async def create_api_key_admin(
         error_msg = Messages.error("name_required", lang)
         raise HTTPException(status_code=400, detail=error_msg)
 
-    key = await generate_api_key(name, description, quota_limit, db)
-
-    if expires_days:
-        key_record = (await db.execute(select(APIKey).where(APIKey.key == key))).scalars().first()
-        if key_record:
-            key_record.expires_at = datetime.now(timezone.utc) + timedelta(days=expires_days)
-            try:
-                await db.commit()
-            except DATABASE_ERRORS:
-                await db.rollback()
-                raise
+    expires_at = datetime.now(timezone.utc) + timedelta(days=expires_days) if expires_days else None
+    key = await generate_api_key(name, description, quota_limit, db, expires_at=expires_at)
 
     return {
         "message": Messages.success("api_key_created", lang),
@@ -176,11 +145,11 @@ async def update_api_key_admin(
     request_body: dict,
     _http_request: Request,
     _scope: AdminScope = Depends(require_settings_tokens),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: str = Depends(get_language_dependency),
 ) -> Dict[str, Any]:
     """Update API key settings (ADMIN ONLY)"""
-    key_record = (await db.execute(select(APIKey).where(APIKey.id == key_id))).scalars().first()
+    key_record = (await db.execute(select(APIKey).where(APIKey.id == key_id).with_for_update())).scalars().first()
     if not key_record:
         error_msg = Messages.error("api_key_not_found", lang)
         raise HTTPException(status_code=404, detail=error_msg)
@@ -219,11 +188,11 @@ async def delete_api_key_admin(
     key_id: int,
     _request: Request,
     _scope: AdminScope = Depends(require_settings_tokens),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: str = Depends(get_language_dependency),
 ) -> Dict[str, str]:
     """Delete/revoke API key (ADMIN ONLY)"""
-    key_record = (await db.execute(select(APIKey).where(APIKey.id == key_id))).scalars().first()
+    key_record = (await db.execute(select(APIKey).where(APIKey.id == key_id).with_for_update())).scalars().first()
     if not key_record:
         error_msg = Messages.error("api_key_not_found", lang)
         raise HTTPException(status_code=404, detail=error_msg)
@@ -244,11 +213,11 @@ async def toggle_api_key_admin(
     key_id: int,
     _request: Request,
     _scope: AdminScope = Depends(require_settings_tokens),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: str = Depends(get_language_dependency),
 ) -> Dict[str, Any]:
     """Toggle API key active status (ADMIN ONLY)"""
-    key_record = (await db.execute(select(APIKey).where(APIKey.id == key_id))).scalars().first()
+    key_record = (await db.execute(select(APIKey).where(APIKey.id == key_id).with_for_update())).scalars().first()
     if not key_record:
         error_msg = Messages.error("api_key_not_found", lang)
         raise HTTPException(status_code=404, detail=error_msg)

@@ -156,26 +156,25 @@ watch(
         :icon-only="tight"
       />
     </div>
-    <div
-      v-if="showCanvasAiFeatures"
-      class="mm-status__center"
-    >
-      <CanvasToolbarMindMapAudiencePicker
-        anchor="bottom"
-        hide-guide
-        :compact="tight"
-      />
-      <span
-        v-if="!tight"
-        class="mm-status__label"
-      >
-        <I18nText k="canvas.ribbon.aiModel" />
-      </span>
-      <CanvasLlmMenuDropdown />
-      <CanvasToolbarMindMapAiGenerate
-        tooltip-placement="top"
-        :short="tight"
-      />
+    <div class="mm-status__center">
+      <template v-if="showCanvasAiFeatures">
+        <CanvasToolbarMindMapAudiencePicker
+          anchor="bottom"
+          hide-guide
+          :compact="tight"
+        />
+        <span
+          v-if="!tight"
+          class="mm-status__label"
+        >
+          <I18nText k="canvas.ribbon.aiModel" />
+        </span>
+        <CanvasLlmMenuDropdown />
+        <CanvasToolbarMindMapAiGenerate
+          tooltip-placement="top"
+          :short="tight"
+        />
+      </template>
     </div>
     <div class="mm-status__right mm-status__zoom">
       <CanvasDiagramTranslateLangPicker v-if="showCanvasAiFeatures" />

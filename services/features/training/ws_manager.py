@@ -13,7 +13,7 @@ from typing import Dict, Set
 from fastapi import WebSocket
 from fastapi.websockets import WebSocketState
 
-from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from utils.ws_limits import WS_PUSH_SEND_ERRORS
 
 logger = logging.getLogger(__name__)
 
@@ -76,7 +76,7 @@ class TrainingRemoteWsManager:
                 return False
             await websocket.send_text(payload)
             return True
-        except BACKGROUND_INFRA_ERRORS as exc:
+        except WS_PUSH_SEND_ERRORS as exc:
             logger.debug("[TrainingRemote] ws send failed user=%s: %s", user_id, exc)
             return False
 

@@ -53,7 +53,7 @@ class LLMLoadBalancer:
 
     # Fixed model mappings (for non-load-balanced models)
     FIXED_MODEL_MAP = {
-        # Logical models (frontend buttons); DashScope model id comes from env (e.g. qwen3.6-flash).
+        # Logical models (frontend buttons); DashScope model id comes from env (e.g. qwen3.8-flash).
         "qwen": "qwen",
         # Canvas Express: DashScope deepseek-v4.1-flash only (never Volcengine).
         "express": "express",

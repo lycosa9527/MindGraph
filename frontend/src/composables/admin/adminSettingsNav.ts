@@ -12,7 +12,6 @@ export type SettingsSubtab =
   | 'performance'
   | 'library'
   | 'errors'
-  | 'thinking_coins'
   | 'public_dashboard'
   | 'teaching_design'
   | 'user_dropdown'
@@ -37,7 +36,6 @@ export const SETTINGS_NAV_ITEMS: readonly SettingsNavItem[] = [
   { kind: 'leaf', name: 'cos', labelKey: 'admin.cos.tab' },
   { kind: 'leaf', name: 'performance', labelKey: 'admin.performance.tab' },
   { kind: 'leaf', name: 'errors', labelKey: 'admin.errors.tab' },
-  { kind: 'leaf', name: 'thinking_coins', labelKey: 'thinkingCoins.admin.tab' },
   { kind: 'leaf', name: 'public_dashboard', labelKey: 'admin.publicDashboard.tab' },
   { kind: 'leaf', name: 'library', labelKey: 'admin.library' },
 ]

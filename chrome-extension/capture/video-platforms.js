@@ -276,6 +276,40 @@
   }
 
   /**
+   * @param {object} ctx
+   * @returns {Promise<object | null>}
+   */
+  async function collectVimeoAsync(ctx) {
+    const match = String(ctx.href || "").match(/vimeo\.com\/(?:video\/)?(\d{5,})/);
+    if (!match) {
+      return null;
+    }
+    const res = await fetch(`https://player.vimeo.com/video/${match[1]}/config`, { credentials: "omit" });
+    if (!res || !res.ok) {
+      return null;
+    }
+    return pickVimeoFilm(await res.json());
+  }
+
+  /**
+   * @param {object} ctx
+   * @returns {Promise<object | null>}
+   */
+  async function collectDailymotionAsync(ctx) {
+    const match = String(ctx.href || "").match(/dailymotion\.com\/video\/([a-z0-9]+)|dai\.ly\/([a-z0-9]+)/i);
+    const id = match ? match[1] || match[2] : "";
+    if (!id) {
+      return null;
+    }
+    const res = await fetch(`https://www.dailymotion.com/player/metadata/video/${id}`, { credentials: "omit" });
+    if (!res || !res.ok) {
+      return null;
+    }
+    const body = await res.json();
+    return pickDailymotionFilm(body && body.metadata ? body : { metadata: body });
+  }
+
+  /**
    * Douyin detail API when the open page has not published a file yet.
    * @param {Window | null} page
    * @returns {Promise<object | null>}
@@ -286,7 +320,41 @@
       return ready;
     }
     const ctx = contextOf(page);
-    if (hostKind(ctx.host) === "douyin") {
+    if (String(ctx.host || "").includes("bilibili.com")) {
+      const bili = global.MindGraphVideoBilibili;
+      if (bili && typeof bili.collectFilm === "function") {
+        try {
+          const film = await bili.collectFilm(ctx.win);
+          if (film && film.saveVideoUrl) {
+            return film;
+          }
+        } catch {
+          /* the watch page still counts as a video */
+        }
+      }
+    }
+    const kind = hostKind(ctx.host);
+    if (kind === "vimeo") {
+      try {
+        const film = await collectVimeoAsync(ctx);
+        if (film && film.saveVideoUrl) {
+          return film;
+        }
+      } catch {
+        /* the watch page still counts as a video */
+      }
+    }
+    if (kind === "dailymotion") {
+      try {
+        const film = await collectDailymotionAsync(ctx);
+        if (film && film.saveVideoUrl) {
+          return film;
+        }
+      } catch {
+        /* the watch page still counts as a video */
+      }
+    }
+    if (kind === "douyin") {
       const byte = global.MindGraphVideoByte;
       const path = String(ctx.href || "").match(/\/video\/(\d{6,})/);
       const modal = String(ctx.href || "").match(/[?&]modal_id=(\d{6,})/);

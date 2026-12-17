@@ -54,8 +54,6 @@ def rooms_from_counts(
 
 
 async def _count_unread(db: AsyncSession, user_id: int, session_ids: list[str]) -> dict[str, tuple[int, int]]:
-    if not session_ids:
-        return {}
     newer_than_cursor = MindmateSeminarMessage.id > func.coalesce(MindmateSeminarReadCursor.last_read_message_id, 0)
     from_someone_else = ~and_(
         MindmateSeminarMessage.role == "user",
@@ -88,6 +86,8 @@ async def summarize_live_unread(user_id: int) -> dict[str, Any]:
     """Unread summary for seminars this user hosts or has accepted."""
     sessions = await get_mindmate_seminar_manager().list_accessible_live_sessions(user_id)
     session_ids = [str(session["session_id"]) for session in sessions if session.get("session_id")]
+    if not session_ids:
+        return rooms_from_counts(sessions, {})
     async with user_rls_session(user_id) as db:
         counts = await _count_unread(db, user_id, session_ids)
     return rooms_from_counts(sessions, counts)

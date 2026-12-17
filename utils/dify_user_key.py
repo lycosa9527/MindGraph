@@ -13,7 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from models.domain.auth import User
 from repositories.dingtalk_staff_link_repo import DingtalkStaffLinkRepository
 from utils.auth import AUTH_MODE
-from utils.dify_mindmate_user_id import mindmate_dify_user_prefix
+from utils.dify_mindmate_user_id import BAYI_MG_USER_PREFIX, mindmate_dify_user_prefix
 
 logger = logging.getLogger(__name__)
 
@@ -37,6 +37,14 @@ def parse_mindbot_dify_key(raw: str) -> tuple[Optional[int], Optional[str]]:
     return org_id, staff[:128]
 
 
+def _accepted_mg_user_prefixes() -> set[str]:
+    """Prefixes this install may resolve. Bayi also owns ``bayi``."""
+    install = mindmate_dify_user_prefix()
+    if AUTH_MODE == "bayi":
+        return {install, BAYI_MG_USER_PREFIX}
+    return {install}
+
+
 def parse_mg_user_id(raw: str) -> Optional[int]:
     """Return user pk from ``mg_user_{id}`` or this install's ``{prefix}_mg_user_{id}``."""
     text = (raw or "").strip()
@@ -44,7 +52,7 @@ def parse_mg_user_id(raw: str) -> Optional[int]:
     if not match:
         return None
     prefix = match.group("prefix") or ""
-    if prefix and prefix != mindmate_dify_user_prefix():
+    if prefix and prefix not in _accepted_mg_user_prefixes():
         return None
     try:
         uid = int(match.group("uid"))

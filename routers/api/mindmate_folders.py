@@ -125,7 +125,7 @@ async def list_mindmate_folders(
 async def create_mindmate_folder(
     req: MindmateFolderCreateRequest,
     request: Request,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user=Depends(get_current_user),
 ):
     """Create a MindMate archive folder."""
@@ -162,7 +162,7 @@ async def update_mindmate_folder(
     folder_id: str,
     req: MindmateFolderUpdateRequest,
     request: Request,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user=Depends(get_current_user),
 ):
     """Rename a MindMate archive folder."""
@@ -195,7 +195,7 @@ async def update_mindmate_folder(
 async def delete_mindmate_folder(
     folder_id: str,
     request: Request,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user=Depends(get_current_user),
 ):
     """Delete a folder. Conversations inside become uncategorized."""
@@ -229,7 +229,7 @@ async def move_mindmate_conversation(
     conversation_id: str,
     req: MindmateMoveFolderRequest,
     request: Request,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user=Depends(get_current_user),
 ):
     """Assign a Dify conversation to a folder, or clear that assignment."""

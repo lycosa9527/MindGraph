@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
 import { applySlideLayout } from '@/composables/training/trainingSlideLayout'
-import { TRAINING_FULL_BOX, clampDiagramBox, diagramBox } from '@/config/trainingSlideLayouts'
+import {
+  TRAINING_FULL_BOX,
+  TRAINING_SLIDE_LAYOUTS,
+  clampDiagramBox,
+  diagramBox,
+  layoutShowsDiagram,
+} from '@/config/trainingSlideLayouts'
 import { keepTextBubbleOnPage } from '@/config/trainingTextBubbles'
 import type { TrainingCourseStep } from '@/types/training'
 
@@ -15,6 +21,24 @@ function canvasStep(): TrainingCourseStep {
 }
 
 describe('applySlideLayout', () => {
+  it('lists the title slide first, with no diagram', () => {
+    expect(TRAINING_SLIDE_LAYOUTS[0]?.id).toBe('title-slide')
+    expect(layoutShowsDiagram('title-slide')).toBe(false)
+    expect(layoutShowsDiagram(null)).toBe(true)
+  })
+
+  it('places a centered title and subtitle and hides the diagram', () => {
+    const step = canvasStep()
+    applySlideLayout(step, 'title-slide')
+    expect(step.layout).toBe('title-slide')
+    expect(step.diagram_box).toBeNull()
+    expect(step.overlays?.find((row) => row.slot === 'title')).toMatchObject({
+      align: 'center',
+      bold: true,
+    })
+    expect(step.overlays?.some((row) => row.slot === 'subtitle')).toBe(true)
+  })
+
   it('adds an empty title box and shrinks the diagram region', () => {
     const step = canvasStep()
     applySlideLayout(step, 'title')

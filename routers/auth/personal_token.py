@@ -42,7 +42,7 @@ router = APIRouter(tags=["Authentication"])
 async def create_user_api_token(
     request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ) -> dict[str, Any]:
     """Create or replace the single user API token (mgat_). Session-JWT only."""
@@ -70,7 +70,7 @@ async def create_user_api_token(
 @router.get("/api-token")
 async def get_user_api_token_status(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ) -> dict[str, Any]:
     """Return metadata and the raw token when ciphertext is stored."""
@@ -108,15 +108,16 @@ async def get_user_api_token_status(
 @router.delete("/api-token")
 async def revoke_user_api_token(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> dict[str, Any]:
     """Revoke the user's API token."""
     result = await db.execute(select(UserAPIToken).where(UserAPIToken.user_id == current_user.id))
     row = result.scalar_one_or_none()
     if not row:
         return {"ok": True, "revoked": False}
-    await user_token_cache.invalidate_by_token_hash_64(row.token_hash)
+    token_hash = row.token_hash
     row.is_active = False
     row.token_ciphertext = None
     await db.commit()
+    await user_token_cache.invalidate_by_token_hash_64(token_hash)
     return {"ok": True, "revoked": True}

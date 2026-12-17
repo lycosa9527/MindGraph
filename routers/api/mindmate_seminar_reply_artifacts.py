@@ -16,11 +16,13 @@ from services.features.mindmate_seminar.background_files import (
 )
 from services.features.mindmate_seminar.group_members import user_observes_seminar
 from services.features.mindmate_seminar.reply_artifacts import archive_assistant_reply
+from services.features.mindmate_seminar.seminar_file_storage import seminar_file_failure_reason
 from services.features.mindmate_seminar.transcript_visuals import (
     list_transcript_visuals,
     merge_diagram_visuals,
 )
 from services.mindmate.teaching_design_template_store import DOCX_READ_ERRORS
+from services.utils.error_types import DATABASE_ERRORS
 from utils.auth import get_current_user
 
 router = APIRouter()
@@ -35,6 +37,9 @@ _STATUS = {
     "file_too_large": status.HTTP_400_BAD_REQUEST,
     "file_type": status.HTTP_400_BAD_REQUEST,
     "file_limit": status.HTTP_400_BAD_REQUEST,
+    "name_too_long": status.HTTP_400_BAD_REQUEST,
+    "permission_denied": status.HTTP_403_FORBIDDEN,
+    "upload_failed": status.HTTP_503_SERVICE_UNAVAILABLE,
 }
 
 
@@ -101,15 +106,42 @@ async def create_seminar_reply_artifact(
             room_code=session.code,
         )
     except ValueError as exc:
-        raise _http_error(exc) from exc
-    except (FileNotFoundError, *DOCX_READ_ERRORS) as exc:
-        logger.exception(
-            "[SeminarArtifact] docx build failed session=%s message=%s",
+        logger.warning(
+            "[SeminarArtifact] archive rejected session=%s message=%s reason=%s",
             session_id,
             body.message_id,
+            exc,
+        )
+        raise _http_error(exc) from exc
+    except (FileNotFoundError, *DOCX_READ_ERRORS) as exc:
+        reason = seminar_file_failure_reason(exc)
+        if reason in {"name_too_long", "permission_denied"}:
+            logger.warning(
+                "[SeminarArtifact] archive rejected session=%s message=%s reason=%s",
+                session_id,
+                body.message_id,
+                reason,
+            )
+            raise HTTPException(status_code=_STATUS[reason], detail=reason) from exc
+        logger.warning(
+            "[SeminarArtifact] docx build failed session=%s message=%s reason=%s",
+            session_id,
+            body.message_id,
+            reason,
         )
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="reply_docx_failed",
+        ) from exc
+    except DATABASE_ERRORS as exc:
+        logger.exception(
+            "[SeminarArtifact] archive failed session=%s message=%s reason=%s",
+            session_id,
+            body.message_id,
+            seminar_file_failure_reason(exc),
+        )
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="upload_failed",
         ) from exc
     return saved

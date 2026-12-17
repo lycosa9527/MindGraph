@@ -22,6 +22,7 @@ from typing import Any, Awaitable, Callable, Optional
 
 from clients.dify import AsyncDifyClient, DifyFile
 from services.diagram.generation_session_registry import register_generation_session
+from services.diagram.home_library_handoff import apply_home_library_handoff
 from services.mindbot.core.chain_of_thought_policy import effective_show_chain_of_thought
 from services.mindbot.core.dify_stream import (
     mindbot_consume_dify_stream_batched,
@@ -78,6 +79,19 @@ from services.mindbot.platforms.dingtalk.cards.streaming_qps import (
 from utils.env_helpers import env_bool
 
 logger = logging.getLogger(__name__)
+
+
+async def _file_home_library_handoff(text: str, ctx: DifyReplyContext) -> str:
+    """Save a cross-host diagram into the linked user's library and drop the block."""
+    linked = ctx.linked_user_id
+    actor = linked if isinstance(linked, int) and linked > 0 else None
+    org_raw = ctx.cfg.organization_id
+    org_id = org_raw if isinstance(org_raw, int) and org_raw > 0 else None
+    return await apply_home_library_handoff(
+        text,
+        actor_user_id=actor,
+        organization_id=org_id,
+    )
 
 
 def _tracker_detail_for_full_send_fail(route: str, token_failed: bool) -> str:
@@ -327,30 +341,21 @@ async def run_streaming_dify_branch(
         on_conversation_id=_register_generation_session_for_conv,
     )
     full_str = full if isinstance(full, str) else ""
+    use_cum_for_reply = not err_tok and ((card_state.created and card_state.use_card) or card_state.buffer_only)
+    reply_source = card_state.cum if use_cum_for_reply else full_str
     formatted_pre_enrich = format_mindbot_reply_for_dingtalk(
-        full_str,
+        reply_source,
         show_chain_of_thought=eff_show_cot,
         chain_of_thought_max_chars=int(cfg.chain_of_thought_max_chars),
         native_reasoning=native_reasoning,
     )
+    formatted_pre_enrich = await _file_home_library_handoff(formatted_pre_enrich, ctx)
     formatted_full = await enrich_dingtalk_reply_with_library_save_notice(formatted_pre_enrich)
     plain_stream_notice_prefix = extract_prepended_library_save_notice(
         formatted_pre_enrich,
         formatted_full,
     )
-    use_cum_for_reply = not err_tok and ((card_state.created and card_state.use_card) or card_state.buffer_only)
-    reply_text = (
-        format_mindbot_reply_for_dingtalk(
-            card_state.cum,
-            show_chain_of_thought=eff_show_cot,
-            chain_of_thought_max_chars=int(cfg.chain_of_thought_max_chars),
-            native_reasoning=native_reasoning,
-        )
-        if use_cum_for_reply
-        else formatted_full
-    )
-    if use_cum_for_reply:
-        reply_text = await enrich_dingtalk_reply_with_library_save_notice(reply_text)
+    reply_text = formatted_full
     tracker_complete_recorded = False
     skip_terminal_mark_complete = False
     # Cross-org buffer path: send the complete accumulated response as one message.
@@ -634,6 +639,7 @@ async def run_blocking_send_branch(
         chain_of_thought_max_chars=int(cfg.chain_of_thought_max_chars),
         native_reasoning=native_blocking,
     )
+    answer = await _file_home_library_handoff(answer, ctx)
     answer = await enrich_dingtalk_reply_with_library_save_notice(answer)
     new_conv = (resp or {}).get("conversation_id")
     dify_cid_block: Optional[str] = None

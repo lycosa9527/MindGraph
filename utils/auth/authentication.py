@@ -41,7 +41,7 @@ except ImportError:
 from services.infrastructure.utils.log_user_context import bind_log_user
 from utils.db.rls_context import RlsContext, rls_async_session
 
-from .api_keys import get_api_key_record, track_api_key_usage, validate_api_key
+from .api_keys import consume_api_key_request
 from .auth_resolution import AUTH_CONTEXT_USER_ATTR, raise_if_org_locked_or_expired_async
 from .config import AUTH_MODE, JWT_ALGORITHM
 from .enterprise_mode import get_enterprise_user
@@ -246,7 +246,7 @@ async def get_user_from_cookie(token: str, db: AsyncSession) -> Optional[User]:
             if user:
                 db.expunge(user)
                 if _redis.user_cache:
-                    await _redis.user_cache.cache_user(user)
+                    await _redis.user_cache.cache_user_if_absent(user)
         return user
 
     except JWTError as e:
@@ -340,33 +340,13 @@ async def get_current_user_or_api_key(
 
     if api_key:
         async with rls_async_session(RlsContext.system_bootstrap()) as db:
-            if await validate_api_key(api_key, db):
-                key_record = await get_api_key_record(api_key, db)
-
-                if key_record:
-                    if request and hasattr(request, "state"):
-                        request.state.api_key_id = key_record.id
-                        request.state.api_key_name = key_record.name
-                        logger.debug(
-                            "[Auth] Stored API key ID %d in request state",
-                            key_record.id,
-                        )
-                    else:
-                        logger.warning("[Auth] Request state not available, cannot store api_key_id")
-
-                    await track_api_key_usage(api_key, db)
-                    endpoint = request.url.path if request else "unknown"
-                    logger.info(
-                        "[Auth] Valid API key access: %s (ID: %d) [%s]",
-                        key_record.name,
-                        key_record.id,
-                        endpoint,
-                    )
-                else:
-                    logger.warning("[Auth] API key validated but record not found in database")
-                    await track_api_key_usage(api_key, db)
-                    logger.info("[Auth] Valid API key access (record lookup failed)")
-
+            identity = await consume_api_key_request(api_key, db)
+            if identity is not None:
+                key_id, key_name = identity
+                if request and hasattr(request, "state"):
+                    request.state.api_key_id = key_id
+                    request.state.api_key_name = key_name
+                logger.info("[Auth] API request counted for key id=%s", key_id)
                 return None
 
     raise HTTPException(

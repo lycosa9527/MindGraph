@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * This slide's voiceover auto-plays. The glasses speak it.
+ * Cue the glasses to speak this slide. The slide voiceover is a different recording.
  */
 import { Play, Square } from '@lucide/vue'
 
@@ -25,7 +25,7 @@ const { t } = useLanguage()
     :class="{ 'is-playing': playing, 'voice-glasses--aside': aside }"
     :aria-pressed="playing"
     :aria-label="playing ? t('training.stop') : t('training.builder.glassReveal')"
-    :title="t('training.builder.glassVoiceover')"
+    :title="t('training.builder.glassVoice')"
     @pointerdown.stop
     @click.stop="emit('toggle')"
   >
@@ -47,7 +47,7 @@ const { t } = useLanguage()
       aria-hidden="true"
     />
     <span class="voice-glasses__lens voice-glasses__lens--read">
-      <I18nText k="training.builder.glassVoiceover" />
+      <I18nText k="training.builder.glassVoice" />
     </span>
   </button>
 </template>

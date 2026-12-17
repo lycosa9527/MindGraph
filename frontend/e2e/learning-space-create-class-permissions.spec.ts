@@ -5,9 +5,7 @@ import path from 'node:path'
 /**
  * Pilot teacher: preview allowed; create class + import students hidden.
  *
- * Mint (repo root, backend on :9527):
- *   python scripts/mint_playwright_ls_pilot_storage.py
- * Run from frontend/e2e:
+ * Run from frontend/e2e with a logged-in pilot storage file:
  *   PLAYWRIGHT_STORAGE_STATE=.auth/pilot-teacher.json PLAYWRIGHT_BASE_URL=http://127.0.0.1:41732 \
  *     node node_modules/@playwright/test/cli.js test learning-space-create-class-permissions.spec.ts
  */
@@ -55,7 +53,7 @@ test.describe('试点教师班级管理权限', () => {
   test.beforeAll(() => {
     if (!fs.existsSync(path.resolve(storageStatePath))) {
       throw new Error(
-        `缺少试点教师 storage：${storageStatePath}。请运行 python scripts/mint_playwright_ls_pilot_storage.py`,
+        `缺少试点教师 storage：${storageStatePath}。设置 PLAYWRIGHT_STORAGE_STATE 为已登录试点教师会话。`,
       )
     }
   })

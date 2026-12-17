@@ -46,6 +46,7 @@ import { isBubbleMapAttributeNode } from '@/utils/bubbleMapIdentity'
 import { isCircleMapContextNode } from '@/utils/circleMapIdentity'
 import { DIAGRAM_NODE_FONT_STACK } from '@/utils/diagramNodeFontStack'
 import { readDoubleBubbleRole } from '@/utils/doubleBubbleMapIdentity'
+import { IMAGE_DISK_MIN_DIAMETER } from '@/utils/layout/radial'
 import { learningSheetLocksMeasuredFrame } from '@/utils/learningSheetBlankFrame'
 import { readNodeAdornment, textWithIconAdornment } from '@/utils/mindMapAdornments'
 import {
@@ -75,6 +76,7 @@ const isTextReadonly = useDiagramNodeTextReadonly(() => props.data.hidden === tr
 
 const topicBorderPx = MIND_MAP_GEOMETRY.borderWidth
 const contextBorderPx = MIND_MAP_GEOMETRY.borderWidth
+const imageDiskMinSize = `${IMAGE_DISK_MIN_DIAMETER}px`
 
 /**
  * Context labels use `px-2` on a border-box display, so that padding sits inside max-width.
@@ -444,6 +446,9 @@ const nodeStyle = computed(() => {
 
 const circleNodeStyle = computed(() => [
   fitBox(nodeStyle.value),
+  hasImage.value && !props.data.style?.nodeShape && !isCapsuleNode.value
+    ? { minWidth: imageDiskMinSize, minHeight: imageDiskMinSize }
+    : {},
   learningSheetLocksMeasuredFrame(props.data.style?.nodeShape, isCapsuleNode.value)
     ? blankFrame.value
     : {},
@@ -496,24 +501,19 @@ const branchMove = inject<{
     isEditing: boolean,
     clientX?: number,
     clientY?: number,
-    fromTouch?: boolean
+    fromTouch?: boolean,
+    mouseButton?: number
   ) => boolean
-  onBranchMovePointerUp: () => void
+  onBranchMovePointerUp: (mouseButton?: number) => void
 }>('branchMove', { onBranchMovePointerDown: () => false, onBranchMovePointerUp: () => {} })
 
 const supportsBranchMove = computed(() => {
   if (isTopicNode.value) return false
   const dt = diagramStore.type
-  if (dt === 'bubble_map')
-    return isBubbleMapAttributeNode({
-      id: props.id,
-      type: (props.data?.nodeType as string) ?? props.type,
-    })
-  if (dt === 'circle_map')
-    return isCircleMapContextNode({
-      id: props.id,
-      type: (props.data?.nodeType as string) ?? props.type,
-    })
+  // Vue Flow maps a bubble to the "circle" renderer; identity uses the diagram type.
+  const node = props.data.originalNode ?? { id: props.id, type: props.data.nodeType }
+  if (dt === 'bubble_map') return isBubbleMapAttributeNode(node)
+  if (dt === 'circle_map') return isCircleMapContextNode(node)
   if (dt === 'double_bubble_map') {
     return readDoubleBubbleRole({ id: props.id, data: props.data }) != null
   }
@@ -522,7 +522,14 @@ const supportsBranchMove = computed(() => {
 
 function handleBranchMovePointerDown(event: MouseEvent): void {
   if (supportsBranchMove.value) {
-    branchMove.onBranchMovePointerDown(props.id, isEditing.value, event.clientX, event.clientY)
+    branchMove.onBranchMovePointerDown(
+      props.id,
+      isEditing.value,
+      event.clientX,
+      event.clientY,
+      false,
+      event.button
+    )
   }
 }
 
@@ -541,9 +548,9 @@ function handleBranchMoveTouchStart(event: TouchEvent): void {
   }
 }
 
-function handleBranchMovePointerUp(): void {
+function handleBranchMovePointerUp(event: MouseEvent): void {
   if (supportsBranchMove.value) {
-    branchMove.onBranchMovePointerUp()
+    branchMove.onBranchMovePointerUp(event.button)
   }
 }
 </script>
@@ -663,8 +670,6 @@ function handleBranchMovePointerUp(): void {
   ) {
   aspect-ratio: 1 !important;
   border-radius: 50% !important;
-  min-width: 184px;
-  min-height: 184px;
   flex-direction: column;
   align-items: center;
   overflow: visible;

@@ -5,6 +5,7 @@ import { Crop, RotateCcw } from '@lucide/vue'
 
 import TrainingMarkClose from '@/components/training/TrainingMarkClose.vue'
 import TrainingMarkHandles from '@/components/training/TrainingMarkHandles.vue'
+import { courseAssetUrl } from '@/composables/training/coursePackCache'
 import { imageInnerStyle, imageIsCropped, resetImageCrop } from '@/config/trainingImageMark'
 import { insertShapeBox } from '@/config/trainingInsert'
 import type { TextBoxEdge } from '@/config/trainingTextBubbles'
@@ -27,6 +28,7 @@ const emit = defineEmits<{
 
 const cropping = ref(false)
 const inner = computed(() => imageInnerStyle(props.overlay))
+const src = computed(() => courseAssetUrl(props.overlay.src))
 
 watch(
   () => props.selected,
@@ -86,18 +88,18 @@ function onHandle(event: PointerEvent, edge: TextBoxEdge): void {
       </button>
     </div>
     <img
-      v-if="cropping && overlay.src"
+      v-if="cropping && src"
       class="insert-image__ghost"
-      :src="overlay.src"
+      :src="src"
       :style="inner"
       alt=""
       draggable="false"
     />
     <div class="insert-image__clip">
       <img
-        v-if="overlay.src"
+        v-if="src"
         class="insert-image__img"
-        :src="overlay.src"
+        :src="src"
         :style="inner"
         alt=""
         draggable="false"

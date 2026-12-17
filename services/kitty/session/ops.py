@@ -10,8 +10,6 @@ import uuid
 from datetime import datetime
 from typing import Any, Dict, Optional
 
-from starlette.websockets import WebSocketDisconnect
-
 from services.agent_hub.scope_lifecycle import (
     configure_kitty_control_state,
     configure_kitty_scope_cleanup,
@@ -24,6 +22,7 @@ from services.kitty.session.one_sentence_session_pg import soft_close_one_senten
 from services.kitty.session.runtime_state import active_websockets, logger, voice_sessions
 from services.kitty.session.session_teardown import teardown_session_event_handlers
 from services.kitty.audio.session_bridge import teardown_session_audio
+from utils.ws_limits import WS_CLIENT_GONE_ERRORS
 
 
 def get_agent_session_id(voice_session_id: str) -> str:
@@ -221,7 +220,7 @@ async def cleanup_voice_by_diagram_session(diagram_session_id: str) -> bool:
                 else:
                     # Fallback: try to close anyway (for non-FastAPI WebSocket implementations)
                     await ws.close(code=1001, reason="Diagram session ended")
-            except (WebSocketDisconnect, RuntimeError, ConnectionError, AttributeError) as e:
+            except (*WS_CLIENT_GONE_ERRORS, AttributeError) as e:
                 logger.debug("Error closing WebSocket (may already be closed): %s", e)
             finally:
                 # CRITICAL: Always remove from list, even if close failed

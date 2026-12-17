@@ -6,18 +6,23 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
-import { ArrowLeft, PanelLeftOpen, PanelTopOpen } from '@lucide/vue'
 import { storeToRefs } from 'pinia'
 
+import { ArrowLeft, PanelLeftOpen, PanelTopOpen } from '@lucide/vue'
+
 import I18nText from '@/components/common/I18nText.vue'
-import ShowcaseInlineDiagramPreview from '@/components/showcase/ShowcaseInlineDiagramPreview.vue'
 import LearningSpaceThumbCover from '@/components/learningSpace/LearningSpaceThumbCover.vue'
+import ShowcaseInlineDiagramPreview from '@/components/showcase/ShowcaseInlineDiagramPreview.vue'
 import { useLanguage } from '@/composables'
-import { createPreviewCache, type ShowcasePreview } from '@/composables/learningSpace/showcasePreviewCache'
+import {
+  type ShowcasePreview,
+  createPreviewCache,
+} from '@/composables/learningSpace/showcasePreviewCache'
 import {
   SHOWCASE_DEFAULT_INTERVAL,
   SHOWCASE_DEFAULT_RATIO,
   SHOWCASE_EDGE_PX,
+  type ShowcaseMode,
   advanceIndex,
   bumpInterval,
   carouselTick,
@@ -26,11 +31,10 @@ import {
   compareGrid,
   selectAll,
   toggleSelected,
-  type ShowcaseMode,
 } from '@/composables/learningSpace/useLearningShowcaseDeck'
 import { useLearningSpaceStore } from '@/stores/learningSpace'
 import { useUIStore } from '@/stores/ui'
-import { fetchSubmissionPreview, type LearningSubmission } from '@/utils/learningSpaceApi'
+import { type LearningSubmission, fetchSubmissionPreview } from '@/utils/learningSpaceApi'
 
 const props = defineProps<{
   title: string
@@ -48,10 +52,7 @@ const ls = useLearningSpaceStore()
 const { showcaseChromeCollapsed } = storeToRefs(ls)
 
 const showSidebarExpand = computed(
-  () =>
-    showcaseChromeCollapsed.value &&
-    uiStore.sidebarCollapsed &&
-    !route.path.startsWith('/m/'),
+  () => showcaseChromeCollapsed.value && uiStore.sidebarCollapsed && !route.path.startsWith('/m/')
 )
 
 const mode = ref<ShowcaseMode>('compare')
@@ -78,7 +79,7 @@ const cache = createPreviewCache(async (submissionId) => {
 
 const catalogIds = computed(() => props.submissions.map((row) => row.id))
 const allSelected = computed(
-  () => catalogIds.value.length > 0 && selectedIds.value.length === catalogIds.value.length,
+  () => catalogIds.value.length > 0 && selectedIds.value.length === catalogIds.value.length
 )
 const safeIndex = computed(() => {
   if (selectedIds.value.length === 0) return 0
@@ -89,7 +90,7 @@ const grid = computed(() => compareGrid(selectedIds.value.length))
 const showEdges = computed(() => mode.value !== 'compare' && selectedIds.value.length > 1)
 const showPrevEdge = computed(() => showEdges.value && safeIndex.value > 0)
 const showNextEdge = computed(
-  () => showEdges.value && safeIndex.value < selectedIds.value.length - 1,
+  () => showEdges.value && safeIndex.value < selectedIds.value.length - 1
 )
 const splitStyle = computed(() => {
   if (fullscreen.value) return { gridTemplateColumns: '1fr' }
@@ -134,22 +135,32 @@ function changeInterval(direction: -1 | 1): void {
   resetAnchor()
 }
 
+let splitMove: ((ev: PointerEvent) => void) | null = null
+let splitUp: (() => void) | null = null
+
+function endSplitDrag(): void {
+  if (splitMove) window.removeEventListener('pointermove', splitMove)
+  if (splitUp) window.removeEventListener('pointerup', splitUp)
+  splitMove = null
+  splitUp = null
+}
+
 function onSplitterDown(event: PointerEvent): void {
   const split = splitEl.value
   if (!split) return
+  endSplitDrag()
   const originX = event.clientX
   const origin = splitRatio.value
-  const move = (ev: PointerEvent) => {
+  splitMove = (ev: PointerEvent) => {
     const width = split.getBoundingClientRect().width
     if (width <= 0) return
     splitRatio.value = clampSplitRatio(origin + (ev.clientX - originX) / width, width)
   }
-  const up = () => {
-    window.removeEventListener('pointermove', move)
-    window.removeEventListener('pointerup', up)
+  splitUp = () => {
+    endSplitDrag()
   }
-  window.addEventListener('pointermove', move)
-  window.addEventListener('pointerup', up)
+  window.addEventListener('pointermove', splitMove)
+  window.addEventListener('pointerup', splitUp)
 }
 
 async function ensurePreview(id: number): Promise<void> {
@@ -173,7 +184,7 @@ watch(
   () => {
     for (const id of idsToLoad()) void ensurePreview(id)
   },
-  { immediate: true },
+  { immediate: true }
 )
 
 function tick(): void {
@@ -198,6 +209,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   if (timer) clearInterval(timer)
+  endSplitDrag()
 })
 
 function previewOf(id: number): ShowcasePreview | null {
@@ -294,7 +306,10 @@ function previewFailed(id: number): boolean {
             −5
           </button>
           <strong data-testid="learning-showcase-interval">
-            <I18nText k="learningSpace.showcaseSeconds" :params="{ n: intervalSeconds }" />
+            <I18nText
+              k="learningSpace.showcaseSeconds"
+              :params="{ n: intervalSeconds }"
+            />
           </strong>
           <button
             type="button"
@@ -308,13 +323,18 @@ function previewFailed(id: number): boolean {
             class="ls-btn ls-btn--primary ls-btn--sm"
             @click="playing = !playing"
           >
-            <I18nText :k="playing ? 'learningSpace.showcasePause' : 'learningSpace.showcaseStart'" />
+            <I18nText
+              :k="playing ? 'learningSpace.showcasePause' : 'learningSpace.showcaseStart'"
+            />
           </button>
           <span
             v-if="playing"
             data-testid="learning-showcase-remaining"
           >
-            <I18nText k="learningSpace.showcaseNextIn" :params="{ n: Math.max(1, Math.ceil(remainMs / 1000)) }" />
+            <I18nText
+              k="learningSpace.showcaseNextIn"
+              :params="{ n: Math.max(1, Math.ceil(remainMs / 1000)) }"
+            />
           </span>
         </div>
       </div>
@@ -334,7 +354,11 @@ function previewFailed(id: number): boolean {
         <div class="ls-showcase__film-head">
           <span>
             <I18nText k="learningSpace.showcasePick" />
-            · <I18nText k="learningSpace.showcaseSelected" :params="{ n: selectedIds.length }" />
+            ·
+            <I18nText
+              k="learningSpace.showcaseSelected"
+              :params="{ n: selectedIds.length }"
+            />
           </span>
           <button
             type="button"
@@ -342,7 +366,9 @@ function previewFailed(id: number): boolean {
             @click="onSelectAll"
           >
             <I18nText
-              :k="allSelected ? 'learningSpace.showcaseClearAll' : 'learningSpace.showcaseSelectAll'"
+              :k="
+                allSelected ? 'learningSpace.showcaseClearAll' : 'learningSpace.showcaseSelectAll'
+              "
             />
           </button>
         </div>
@@ -387,7 +413,11 @@ function previewFailed(id: number): boolean {
           @click="fullscreen = !fullscreen"
         >
           <I18nText
-            :k="fullscreen ? 'learningSpace.showcaseExitFullscreen' : 'learningSpace.showcaseFullscreen'"
+            :k="
+              fullscreen
+                ? 'learningSpace.showcaseExitFullscreen'
+                : 'learningSpace.showcaseFullscreen'
+            "
           />
         </button>
         <p
@@ -423,7 +453,9 @@ function previewFailed(id: number): boolean {
             </div>
             <figcaption>
               {{ submissionById(id)?.student_name }}
-              <span v-if="previewFailed(id)"> · <I18nText k="learningSpace.showcasePreviewFailed" /></span>
+              <span v-if="previewFailed(id)">
+                · <I18nText k="learningSpace.showcasePreviewFailed"
+              /></span>
             </figcaption>
           </figure>
         </div>

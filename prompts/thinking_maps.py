@@ -514,7 +514,8 @@ Please output a JSON object containing the following fields:
 topic: "{topic}" (MUST match the topic mentioned in the user request EXACTLY if provided)
 attributes: ["Feature1", "Feature2", "Feature3", "Feature4", "Feature5", "Feature6", "Feature7", "Feature8"]
 
-Requirements: Each characteristic should be concise and clear. Use adjectives or adjectival phrases to describe the central topic. More than 4 words is allowed, but avoid long sentences. Use short phrases, not full sentences.
+Requirements: Every node is a highly compressed phrase (a noun, adjective, or noun phrase).
+Never a full sentence or an explanation.
 
 Please ensure the JSON format is correct, do not include any code block markers.
 """
@@ -532,7 +533,7 @@ BUBBLE_MAP_GENERATION_ZH = """
 topic: "{topic}"（如果需求中明确指定主题，必须完全匹配）
 attributes: ["特征1", "特征2", "特征3", "特征4", "特征5", "特征6", "特征7", "特征8"]
 
-要求：每个特征要简洁明了，使用形容词或形容词短语对中心词进行描述，可以超过4个字，但不要太长，避免完整句子。
+要求：每个节点只写高度概括的短语（名词、形容词或名词短语），禁止完整句子和解释。
 
 请确保JSON格式正确，不要包含任何代码块标记。
 """
@@ -548,7 +549,7 @@ Please generate a JSON specification for a double bubble map.
 
 You can draw a double bubble map to compare two central topics and output their similarities and differences.
 1. Compare from multiple angles
-2. Be concise and clear, avoid long sentences
+2. Every node is a highly compressed phrase. Never a full sentence.
 3. Differences should correspond one-to-one. For example, when comparing apples and bananas, if left_differences: "Feature1" is red, then right_differences: "Feature1" must be yellow, both belonging to the color dimension.
 
 Please output a JSON object containing the following fields:
@@ -560,7 +561,8 @@ right_differences: ["Feature1", "Feature2", "Feature3", "Feature4", "Feature5"]
 
 Those five fields are the primary object. left_differences and right_differences have the same length and pair by index.
 
-Requirements: Each characteristic should be concise and clear. More than 4 words is allowed, but avoid long sentences. Use short phrases, not full sentences.
+Requirements: Every node is a highly compressed phrase (a noun, adjective, or noun phrase).
+Never a full sentence or an explanation.
 
 IMPORTANT: Output ONLY valid JSON. Do not include code block markers (```json or ```), markdown formatting, or explanatory text. Do not ask for clarification or more information.
 """
@@ -571,7 +573,7 @@ DOUBLE_BUBBLE_MAP_GENERATION_ZH = """
 请生成一个双气泡图的JSON规范。
 你能够绘制双气泡图，对两个中心词进行对比，输出他们的相同点和不同点。
 1. 从多个角度进行对比
-2. 简洁明了，不要使用长句
+2. 每个节点是高度概括的短语，禁止完整句子
 3. 不同点要一一对应，如对比苹果和香蕉，left_differences: "特点1"是红色，那么right_differences: "特点1"必须是黄色，都属于颜色维度。
 请输出一个包含以下字段的JSON对象：
 left: "{left_topic}"
@@ -582,7 +584,7 @@ right_differences: ["特点1", "特点2", "特点3", "特点4", "特点5"]
 
 这五个字段构成主对象。left_differences 与 right_differences 长度相同，并按位置一一对应。
 
-要求：每个特征要简洁明了，可以超过4个字，但不要太长，避免完整句子。
+要求：每个节点只写高度概括的短语（名词、形容词或名词短语），禁止完整句子和解释。
 
 重要：只输出有效的JSON。不要包含代码块标记（```json或```）、markdown格式或解释性文字。不要询问更多信息或要求澄清。
 """
@@ -605,7 +607,8 @@ Please output a JSON object containing the following fields:
 topic: "{topic}" (MUST match the topic mentioned in the user request EXACTLY if provided)
 context: ["Feature1", "Feature2", "Feature3", "Feature4", "Feature5", "Feature6", "Feature7", "Feature8"]
 
-Requirements: Each characteristic should be concise and clear. More than 4 words is allowed, but avoid long sentences. Use short phrases, not full sentences.
+Requirements: Every node is a highly compressed phrase (a noun, adjective, or noun phrase).
+Never a full sentence or an explanation.
 
 Please ensure the JSON format is correct, do not include any code block markers.
 """
@@ -623,7 +626,7 @@ CIRCLE_MAP_GENERATION_ZH = """
 topic: "{topic}"（如果需求中明确指定主题，必须完全匹配）
 context: ["特征1", "特征2", "特征3", "特征4", "特征5", "特征6", "特征7", "特征8"]
 
-要求：每个特征要简洁明了，可以超过4个字，但不要太长，避免完整句子。
+要求：每个节点只写高度概括的短语（名词、形容词或名词短语），禁止完整句子和解释。
 
 请确保JSON格式正确，不要包含任何代码块标记。
 """
@@ -678,9 +681,9 @@ CRITICAL: If the user request contains a quoted topic (e.g., "about 'Transportat
 IMPORTANT: Generate fresh, meaningful content for categories and items. Do not use placeholder text like "Category 1", "Item 1", etc.
 
 Requirements:
-- Generate 4-6 main categories with clear, descriptive names
-- Each category should have 2-6 items that are specific and detailed
-- Use concise, clear language - avoid long sentences
+- Generate 4-6 main categories named with specific terms, not placeholders
+- Each category should have 2-6 items, each a short phrase
+- Every node is a highly compressed phrase. Never a full sentence or an explanation.
 - Ensure logical topic-to-category-to-item relationships using ONE consistent dimension
 - The "dimension" field must clearly describe the classification approach used
 - ALL categories and items must follow the SAME dimension (e.g., if using "Habitat", all categories must be habitat types)
@@ -757,9 +760,9 @@ alternative_dimensions: ["维度1", "维度2", "维度3", "维度4"]
 请生成全新的、有意义的类别和条目内容，不要使用占位符文本如"类别一"、"条目一"等。每个字符串只写一种语言。
 
 要求：
-- 生成4-6个主要类别，名称清晰、描述性强
-- 每个类别应有2-6个条目，具体且详细
-- 使用简洁、清晰的语言，避免长句
+- 生成4-6个主要类别，用具体术语命名，不要占位词
+- 每个类别应有2-6个条目，同样是短语
+- 每个节点只写高度概括的短语，禁止完整句子和解释
 - 确保使用一个一致的维度来建立逻辑的主题→类别→条目关系
 - "dimension"字段必须清楚地描述所使用的分类方法
 - 所有类别和条目必须遵循相同的维度（例如，如果使用"栖息地"，所有类别必须是栖息地类型）
@@ -1029,9 +1032,9 @@ CRITICAL: If the user request contains a quoted topic (e.g., "about 'Transportat
 IMPORTANT: Generate fresh, meaningful content for parts and subparts. Do not use placeholder text like "Part1", "Subpart1.1", etc.
 
 Requirements:
-- Generate 3-6 main parts with clear, descriptive names
-- Each part should have 2-5 subparts that are specific and detailed
-- Use concise, clear language - avoid long sentences
+- Generate 3-6 main parts named with specific terms, not placeholders
+- Each part should have 2-5 subparts, each a short phrase
+- Every node is a highly compressed phrase. Never a full sentence or an explanation.
 - Ensure logical whole-to-part relationships using ONE consistent dimension
 - The "dimension" field must clearly describe the decomposition approach used
 - ALL parts and subparts must follow the SAME dimension (e.g., if using "Physical Parts", all items must be physical components)
@@ -1099,9 +1102,9 @@ alternative_dimensions: ["维度1", "维度2", "维度3", "维度4"]
 请生成全新的、有意义的部分和子部分内容，不要使用占位符文本如"部分1"、"子部分1.1"等。每个字符串只写一种语言。
 
 要求：
-- 生成3-6个主要部分，名称清晰、描述性强
-- 每个部分应有2-5个子部分，具体且详细
-- 使用简洁、清晰的语言，避免长句
+- 生成3-6个主要部分，用具体术语命名，不要占位词
+- 每个部分应有2-5个子部分，同样是短语
+- 每个节点只写高度概括的短语，禁止完整句子和解释
 - 确保使用一个一致的维度来建立逻辑的整体→部分→子部分关系
 - "dimension"字段必须清楚地描述所使用的拆解方法
 - 所有部分和子部分必须遵循相同的维度（例如，如果使用"物理部件"，所有项目必须是物理组件）

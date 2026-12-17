@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * Canvas model menu. Closed state is the current pick — Express with the
- * DeepSeek mark until the user chooses another model.
+ * Canvas model menu. Express is the closed state until a member or school
+ * model replaces the list.
  */
 import { ElDropdown, ElDropdownItem, ElDropdownMenu } from 'element-plus'
 

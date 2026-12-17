@@ -6,6 +6,7 @@ import { computed, defineAsyncComponent, inject, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 
 import {
+  BadgeCheck,
   BookOpen,
   ChevronDown,
   Clapperboard,
@@ -24,6 +25,7 @@ import I18nText from '@/components/common/I18nText.vue'
 import I18nTooltip from '@/components/common/I18nTooltip.vue'
 import { useSeminarUnreadSummary } from '@/composables/mindmate/useSeminarUnreadSummary'
 import { appSidebarInjectionKey } from '@/composables/sidebar/useAppSidebar'
+import { isTeacherOffline } from '@/teacher/runtime'
 
 const ChatHistory = defineAsyncComponent(() => import('./ChatHistory.vue'))
 const DiagramHistory = defineAsyncComponent(() => import('./DiagramHistory.vue'))
@@ -32,6 +34,7 @@ const WorkshopChatHistory = defineAsyncComponent(() => import('./WorkshopChatHis
 const ZhiHuiHistory = defineAsyncComponent(() => import('./ZhiHuiHistory.vue'))
 
 const NAV_ICON_SIZE = 18
+const teacherOffline = isTeacherOffline()
 
 const _raw = inject(appSidebarInjectionKey)
 if (!_raw) {
@@ -104,115 +107,118 @@ const mindmateUnreadLabel = computed(() => {
           </div>
         </transition>
 
-        <I18nTooltip
-          v-if="!s.isLearningSpaceStudent && s.mindMateLabelKey"
-          k="sidebar.mindMate"
-          primary-only
-          placement="right"
-          :disabled="!s.isCollapsed"
-        >
-          <div
-            class="nav-item"
-            :class="s.navItemClass('mindmate')"
-            @click="s.setMode('mindmate')"
+        <template v-if="!teacherOffline">
+          <I18nTooltip
+            v-if="!s.isLearningSpaceStudent && s.mindMateLabelKey"
+            k="sidebar.mindMate"
+            primary-only
+            placement="right"
+            :disabled="!s.isCollapsed"
           >
-            <MessageSquare
-              class="nav-icon"
-              :size="NAV_ICON_SIZE"
-            />
-            <span
-              v-if="!s.isCollapsed"
-              class="nav-label"
+            <div
+              class="nav-item"
+              :class="s.navItemClass('mindmate')"
+              @click="s.setMode('mindmate')"
             >
-              <I18nText
-                k="sidebar.mindMate"
-                primary-only
+              <MessageSquare
+                class="nav-icon"
+                :size="NAV_ICON_SIZE"
               />
               <span
-                v-if="mindmateUnreadLabel"
-                class="nav-item-badge"
+                v-if="!s.isCollapsed"
+                class="nav-label"
               >
-                {{ mindmateUnreadLabel }}
+                <I18nText
+                  k="sidebar.mindMate"
+                  primary-only
+                />
+                <span
+                  v-if="mindmateUnreadLabel"
+                  class="nav-item-badge"
+                >
+                  {{ mindmateUnreadLabel }}
+                </span>
               </span>
-            </span>
-          </div>
-        </I18nTooltip>
-        <el-tooltip
-          v-else-if="!s.isLearningSpaceStudent"
-          :content="s.mindMateNavLabel"
-          placement="right"
-          :disabled="!s.isCollapsed"
-        >
-          <div
-            class="nav-item"
-            :class="s.navItemClass('mindmate')"
-            @click="s.setMode('mindmate')"
+            </div>
+          </I18nTooltip>
+          <el-tooltip
+            v-else-if="!s.isLearningSpaceStudent"
+            :content="s.mindMateNavLabel"
+            placement="right"
+            :disabled="!s.isCollapsed"
           >
-            <MessageSquare
-              class="nav-icon"
-              :size="NAV_ICON_SIZE"
-            />
-            <span
-              v-if="!s.isCollapsed"
-              class="nav-label"
+            <div
+              class="nav-item"
+              :class="s.navItemClass('mindmate')"
+              @click="s.setMode('mindmate')"
             >
-              {{ s.mindMateNavLabel }}
+              <MessageSquare
+                class="nav-icon"
+                :size="NAV_ICON_SIZE"
+              />
               <span
-                v-if="mindmateUnreadLabel"
-                class="nav-item-badge"
+                v-if="!s.isCollapsed"
+                class="nav-label"
               >
-                {{ mindmateUnreadLabel }}
+                {{ s.mindMateNavLabel }}
+                <span
+                  v-if="mindmateUnreadLabel"
+                  class="nav-item-badge"
+                >
+                  {{ mindmateUnreadLabel }}
+                </span>
               </span>
-            </span>
-          </div>
-        </el-tooltip>
-        <transition name="panel-slide">
-          <div
-            v-if="!s.isLearningSpaceStudent && s.showPanel('mindmate')"
-            class="sidebar-panel sidebar-panel--fill"
-          >
-            <ChatHistory
-              compact
-              :initial-visible-limit="mindmatePageChatHistoryLimit"
-              :show-collab-sessions="s.showMindmateSeminarSessions"
-            />
-          </div>
-        </transition>
+            </div>
+          </el-tooltip>
+          <transition name="panel-slide">
+            <div
+              v-if="!s.isLearningSpaceStudent && s.showPanel('mindmate')"
+              class="sidebar-panel sidebar-panel--fill"
+            >
+              <ChatHistory
+                compact
+                :initial-visible-limit="mindmatePageChatHistoryLimit"
+                :show-collab-sessions="s.showMindmateSeminarSessions"
+              />
+            </div>
+          </transition>
 
-        <!-- ZhiHui (智绘) — hidden from sidebar for now; /zhihui stays reachable -->
-        <I18nTooltip
-          v-if="!s.isLearningSpaceStudent && s.showZhihuiNav"
-          k="sidebar.zhihui"
-          placement="right"
-          :disabled="!s.isCollapsed"
-        >
-          <div
-            class="nav-item"
-            :class="s.navItemClass('zhihui')"
-            @click="s.setMode('zhihui')"
+          <!-- ZhiHui (智绘) — hidden from sidebar for now; /zhihui stays reachable -->
+          <I18nTooltip
+            v-if="!s.isLearningSpaceStudent && s.showZhihuiNav"
+            k="sidebar.zhihui"
+            placement="right"
+            :disabled="!s.isCollapsed"
           >
-            <Wand2
-              class="nav-icon"
-              :size="NAV_ICON_SIZE"
-            />
-            <span
-              v-if="!s.isCollapsed"
-              class="nav-label"
-              ><I18nText k="sidebar.zhihui"
-            /></span>
-          </div>
-        </I18nTooltip>
-        <transition name="panel-slide">
-          <div
-            v-if="!s.isLearningSpaceStudent && s.showZhihuiNav && s.showPanel('zhihui')"
-            class="sidebar-panel sidebar-panel--fill"
-          >
-            <ZhiHuiHistory />
-          </div>
-        </transition>
+            <div
+              class="nav-item"
+              :class="s.navItemClass('zhihui')"
+              @click="s.setMode('zhihui')"
+            >
+              <Wand2
+                class="nav-icon"
+                :size="NAV_ICON_SIZE"
+              />
+              <span
+                v-if="!s.isCollapsed"
+                class="nav-label"
+                ><I18nText k="sidebar.zhihui"
+              /></span>
+            </div>
+          </I18nTooltip>
+          <transition name="panel-slide">
+            <div
+              v-if="!s.isLearningSpaceStudent && s.showZhihuiNav && s.showPanel('zhihui')"
+              class="sidebar-panel sidebar-panel--fill"
+            >
+              <ZhiHuiHistory />
+            </div>
+          </transition>
+        </template>
       </div>
 
       <div
+        v-if="!teacherOffline"
         class="sidebar-nav-rest"
         :class="{
           'sidebar-nav-rest--below-history':
@@ -287,12 +293,68 @@ const mindmateUnreadLabel = computed(() => {
               <I18nText k="sidebar.trainingCourses" />
             </button>
             <button
+              v-if="s.canAuthorCourses"
               type="button"
               class="nav-subitem"
               :class="s.trainingSubItemClass('builder')"
               @click="s.navigateTrainingSub('builder')"
             >
               <I18nText k="sidebar.trainingBuilder" />
+            </button>
+          </div>
+        </transition>
+
+        <I18nTooltip
+          v-if="!s.isLearningSpaceStudent && s.showCertificationNav"
+          k="sidebar.certification"
+          primary-only
+          placement="right"
+          :disabled="!s.isCollapsed"
+        >
+          <div
+            class="nav-item"
+            :class="s.navItemClass('certification')"
+            @click="s.setMode('certification')"
+          >
+            <BadgeCheck
+              class="nav-icon"
+              :size="NAV_ICON_SIZE"
+            />
+            <span
+              v-if="!s.isCollapsed"
+              class="nav-label admin-menu-title"
+            >
+              <I18nText
+                k="sidebar.certification"
+                primary-only
+              />
+              <ChevronDown
+                class="admin-expand-chevron"
+                :class="{ 'admin-expand-chevron--open': s.certificationExpanded }"
+              />
+            </span>
+          </div>
+        </I18nTooltip>
+        <transition name="admin-slide">
+          <div
+            v-if="
+              !s.isLearningSpaceStudent &&
+              s.certificationExpanded &&
+              !s.isCollapsed &&
+              s.showCertificationNav
+            "
+            class="admin-subnav"
+          >
+            <button
+              v-for="item in s.certificationItems"
+              :key="item.name"
+              type="button"
+              class="nav-subitem"
+              :class="{ 'is-active': item.active }"
+              :aria-current="item.active ? 'page' : undefined"
+              @click="$router.push(item.path)"
+            >
+              <I18nText :k="item.label" />
             </button>
           </div>
         </transition>
@@ -550,6 +612,35 @@ const mindmateUnreadLabel = computed(() => {
                     class="nav-subitem nav-subitem--nested"
                     :class="s.featureDevSubItemClass(item.name)"
                     @click="s.navigateFeatureDevSubtab(item.name)"
+                  >
+                    <span class="admin-subitem-label"><I18nText :k="item.labelKey" /></span>
+                  </button>
+                </div>
+              </template>
+              <template v-else-if="tab.name === 'thinking_coins'">
+                <button
+                  type="button"
+                  class="nav-subitem nav-subitem--parent"
+                  :class="s.adminSubItemClass('thinking_coins')"
+                  @click="s.toggleThinkingCoinNav()"
+                >
+                  <span class="admin-subitem-label"><I18nText :k="tab.labelKey" /></span>
+                  <ChevronDown
+                    class="admin-expand-chevron admin-expand-chevron--nested"
+                    :class="{ 'admin-expand-chevron--open': s.thinkingCoinNavExpanded }"
+                  />
+                </button>
+                <div
+                  v-if="s.thinkingCoinNavExpanded"
+                  class="admin-subnav-nested"
+                >
+                  <button
+                    v-for="item in s.thinkingCoinNavItems"
+                    :key="item.name"
+                    type="button"
+                    class="nav-subitem nav-subitem--nested"
+                    :class="s.thinkingCoinSubItemClass(item.name)"
+                    @click="s.navigateThinkingCoinSubtab(item.name)"
                   >
                     <span class="admin-subitem-label"><I18nText :k="item.labelKey" /></span>
                   </button>

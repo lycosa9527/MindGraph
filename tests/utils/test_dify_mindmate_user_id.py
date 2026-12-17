@@ -29,11 +29,16 @@ def test_standard_mode_uses_prefixed_mg_user_pk(monkeypatch: pytest.MonkeyPatch)
 
 
 def test_bayi_phone_login_uses_prefixed_mg_user_pk(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Phone login on /auth is not a vendor UUID, so Dify uses the install prefix."""
+    """Phone login on a Bayi install is namespaced so another server cannot claim it."""
     monkeypatch.setattr(mod, "AUTH_MODE", "bayi")
-    monkeypatch.setenv("MINDMATE_DIFY_USER_PREFIX", "dev_roy")
+    monkeypatch.setenv("MINDMATE_DIFY_USER_PREFIX", "prod")
     user = _user("13800138000", pk=1)
-    assert mod.mindmate_dify_user_id(user) == "dev_roy_mg_user_1"
+    assert mod.mindmate_dify_user_id(user) == "bayi_mg_user_1"
+    assert mod.mindmate_dify_user_aliases(user) == [
+        "bayi_mg_user_1",
+        "prod_mg_user_1",
+        "mg_user_1",
+    ]
 
 
 def test_prefix_appends_legacy_alias(monkeypatch: pytest.MonkeyPatch) -> None:

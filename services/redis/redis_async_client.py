@@ -2,8 +2,8 @@
 Shared async Redis client (``redis.asyncio``) for the whole application.
 =======================================================================
 
-This module is the single source of truth for the **process-wide async
-Redis connection pool**.  Historically each subsystem (mindbot, web routes,
+This module owns **one async Redis connection pool per event loop**.
+Historically each subsystem (mindbot, web routes,
 session) either used the synchronous client wrapped in ``asyncio.to_thread``
 or maintained its own ad-hoc async pool — both approaches add latency,
 duplicate retry/timeout configuration and waste connections.
@@ -43,15 +43,21 @@ import logging
 import os
 import socket
 import sys
-from typing import Awaitable, Optional, cast
+from contextvars import Context
+from typing import Awaitable, cast
 
 import redis.asyncio as aioredis
 from redis.asyncio.retry import Retry as AsyncRetry
-from redis.backoff import ExponentialBackoff
+from redis.backoff import NoBackoff
 from redis.exceptions import ConnectionError as RedisConnectionError
 from redis.exceptions import TimeoutError as RedisTimeoutError
 
-from services.redis.redis_connection_options import enable_resp3_default, redis_async_connection_options
+from services.redis.redis_connection_options import (
+    enable_resp3_default,
+    redis_async_connection_options,
+    redis_log_endpoint,
+    redis_timeout,
+)
 from services.utils.error_types import REDIS_ERRORS
 from utils.env_helpers import env_int
 
@@ -70,8 +76,6 @@ logger = logging.getLogger(__name__)
 #   256 is the recommended minimum for 500-editor rooms; 512 for peak safety.
 _DEFAULT_MAX_CONNECTIONS = 256
 _DEFAULT_HEALTH_CHECK_INTERVAL = 30  # seconds
-_DEFAULT_SOCKET_TIMEOUT = 5.0
-_DEFAULT_SOCKET_CONNECT_TIMEOUT = 5.0
 
 
 def _enable_keepalive_default() -> bool:
@@ -110,14 +114,13 @@ def _build_keepalive_options() -> dict[int, int]:
 
 
 class _AsyncRedisState:
-    """Encapsulates module-level state to keep ``global`` out of call sites."""
+    """Each loop creates and removes only its own entry, without yielding."""
 
-    client: Optional[aioredis.Redis] = None
-    loop: Optional[asyncio.AbstractEventLoop] = None
+    pools: dict[asyncio.AbstractEventLoop, tuple[aioredis.Redis, asyncio.Task[None]]] = {}
 
 
 def _build_async_client() -> aioredis.Redis:
-    """Construct the singleton async Redis pool.
+    """Construct the current event loop's async Redis pool.
 
     ``redis.asyncio.from_url`` allocates the pool object eagerly but does not
     open any sockets until the first command, so this is cheap.
@@ -126,10 +129,11 @@ def _build_async_client() -> aioredis.Redis:
     url = os.getenv("REDIS_URL", "redis://localhost:6379/0")
     max_conn = max(1, env_int("REDIS_ASYNC_MAX_CONNECTIONS", _DEFAULT_MAX_CONNECTIONS))
     health_check = max(1, env_int("REDIS_HEALTH_CHECK_INTERVAL", _DEFAULT_HEALTH_CHECK_INTERVAL))
-    socket_timeout = float(os.getenv("REDIS_SOCKET_TIMEOUT", str(_DEFAULT_SOCKET_TIMEOUT)))
-    connect_timeout = float(os.getenv("REDIS_SOCKET_CONNECT_TIMEOUT", str(_DEFAULT_SOCKET_CONNECT_TIMEOUT)))
+    socket_timeout = get_async_redis_socket_timeout()
+    connect_timeout = redis_timeout("REDIS_SOCKET_CONNECT_TIMEOUT")
 
-    retry = AsyncRetry(ExponentialBackoff(cap=1.0, base=0.05), retries=2)
+    # A dropped reply is ambiguous, even for ConnectionError. Retry only safe reads in AsyncRedisOps.
+    retry = AsyncRetry(NoBackoff(), retries=0)
 
     socket_keepalive = _enable_keepalive_default()
     keepalive_options = _build_keepalive_options() if socket_keepalive else {}
@@ -139,9 +143,7 @@ def _build_async_client() -> aioredis.Redis:
         "max_connections": max_conn,
         "socket_timeout": socket_timeout,
         "socket_connect_timeout": connect_timeout,
-        "retry_on_timeout": True,
         "retry": retry,
-        "retry_on_error": [RedisConnectionError, RedisTimeoutError],
         "health_check_interval": health_check,
         "socket_keepalive": socket_keepalive,
     }
@@ -155,11 +157,16 @@ def _build_async_client() -> aioredis.Redis:
     kwargs.update(async_sch_opts)
     sch_label = "disabled" if async_sch_opts else "redis-py-default"
 
-    client = aioredis.from_url(url, **kwargs)
+    # Blocking pool: a burst past max_connections waits for a free connection
+    # instead of failing immediately with "Too many connections".
+    pool_timeout = redis_timeout("REDIS_ASYNC_POOL_TIMEOUT")
+    pool = aioredis.BlockingConnectionPool.from_url(url, timeout=pool_timeout, **kwargs)
+    client = aioredis.Redis.from_pool(pool)
     logger.info(
-        "[RedisAsync] Pool ready (url=%s, max_conn=%d, RESP%d, health=%ds, keepalive=%s, sch=%s)",
-        url,
+        "[RedisAsync] Pool ready (url=%s, max_conn=%d, pool_timeout=%.1fs, RESP%d, health=%ds, keepalive=%s, sch=%s)",
+        redis_log_endpoint(url),
         max_conn,
+        pool_timeout,
         kwargs.get("protocol", 2),
         health_check,
         socket_keepalive,
@@ -168,33 +175,31 @@ def _build_async_client() -> aioredis.Redis:
     return client
 
 
-def get_async_redis() -> aioredis.Redis:
-    """Return the process-wide async Redis client, creating it on first call.
-
-    Must be called from the event loop (not from worker threads).  See the
-    ``redis.asyncio`` docs for thread-safety constraints.
-
-    Celery prefork children call ``asyncio.run`` per task. Rebuild the client
-    when the running loop is not the one that created it, otherwise publish
-    fails with ``Event loop is closed``.
-    """
-
-    running: Optional[asyncio.AbstractEventLoop]
+async def _close_on_loop_shutdown() -> None:
+    """Celery's asyncio.run cancels pending tasks before closing the owning loop."""
     try:
-        running = asyncio.get_running_loop()
+        await asyncio.Future()
+    finally:
+        entry = _AsyncRedisState.pools.get(asyncio.get_running_loop())
+        if entry is not None and entry[1] is asyncio.current_task():
+            await close_async_redis()
+
+
+def get_async_redis() -> aioredis.Redis:
+    """Share a pool within one event loop; transports cannot cross loop boundaries."""
+    try:
+        loop = asyncio.get_running_loop()
     except RuntimeError:
-        running = None
-    if (
-        _AsyncRedisState.client is not None
-        and _AsyncRedisState.loop is not None
-        and _AsyncRedisState.loop is not running
-    ):
-        _AsyncRedisState.client = None
-        _AsyncRedisState.loop = None
-    if _AsyncRedisState.client is None:
-        _AsyncRedisState.client = _build_async_client()
-        _AsyncRedisState.loop = running
-    return _AsyncRedisState.client
+        # Synchronous construction has no owning loop. The caller owns this client.
+        return _build_async_client()
+    entry = _AsyncRedisState.pools.get(loop)
+    if entry is None:
+        client = _build_async_client()
+        # Do not retain the first request's context for the lifetime of the worker.
+        cleanup = loop.create_task(_close_on_loop_shutdown(), name="redis-pool-cleanup", context=Context())
+        entry = (client, cleanup)
+        _AsyncRedisState.pools[loop] = entry
+    return entry[0]
 
 
 def get_async_redis_socket_timeout() -> float:
@@ -204,37 +209,36 @@ def get_async_redis_socket_timeout() -> float:
     (or a dedicated client) to avoid ``Timeout reading from ...`` errors.
     """
 
-    return float(os.getenv("REDIS_SOCKET_TIMEOUT", str(_DEFAULT_SOCKET_TIMEOUT)))
+    return redis_timeout("REDIS_SOCKET_TIMEOUT")
 
 
 async def async_ping(timeout: float = 1.0) -> bool:
     """Return ``True`` when the async pool can round-trip a PING within ``timeout``.
 
-    Used by the readiness probe and the ``compare_and_delete`` fallback path
-    so we never block startup on a partially-available Redis.
+    Includes pool-construction failures so readiness degrades cleanly.
     """
 
-    client = get_async_redis()
     try:
+        client = get_async_redis()
         return bool(await asyncio.wait_for(cast(Awaitable[bool], client.ping()), timeout=timeout))
     except (asyncio.TimeoutError, RedisConnectionError, RedisTimeoutError) as exc:
         logger.warning("[RedisAsync] ping failed: %s", exc)
         return False
     except REDIS_ERRORS as exc:
-        logger.warning("[RedisAsync] unexpected ping error: %s", exc)
+        logger.warning("[RedisAsync] unexpected ping error: %s", type(exc).__name__)
         return False
 
 
 async def close_async_redis() -> None:
-    """Close the connection pool — call once during application shutdown."""
+    """Detach the current loop's pool before awaiting disconnect."""
 
-    client = _AsyncRedisState.client
-    if client is None:
+    entry = _AsyncRedisState.pools.pop(asyncio.get_running_loop(), None)
+    if entry is None:
         return
+    client, cleanup = entry
+    if cleanup is not asyncio.current_task():
+        cleanup.cancel()
     try:
         await client.aclose()
     except REDIS_ERRORS as exc:
         logger.warning("[RedisAsync] close error: %s", exc)
-    finally:
-        _AsyncRedisState.client = None
-        _AsyncRedisState.loop = None

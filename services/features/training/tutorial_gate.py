@@ -14,14 +14,10 @@ from sqlalchemy import and_, or_, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from models.domain.training import TrainingCourse, TrainingCourseCompletion, TrainingCourseStep
+from models.domain.training import TrainingCourse, TrainingCourseCompletion
+from services.features.training.courses.learner_access import published_flag
+from services.features.training.courses.published import is_published, published_steps
 from services.features.training.courses.serialize import serialize_course
-
-READY = "ready"
-
-
-def _flagged_course_ids(flag: str) -> Any:
-    return select(TrainingCourseStep.course_id).where(TrainingCourseStep.payload[flag].astext == "true").distinct()
 
 
 async def pending_required_course(db: AsyncSession, user_id: int) -> Optional[TrainingCourse]:
@@ -34,12 +30,12 @@ async def pending_required_course(db: AsyncSession, user_id: int) -> Optional[Tr
         )
         .exists()
     )
-    mandatory = TrainingCourse.id.in_(_flagged_course_ids("mandatory"))
-    always_play = TrainingCourse.id.in_(_flagged_course_ids("always_play"))
+    mandatory = published_flag("mandatory")
+    always_play = published_flag("always_play")
     stmt = (
         select(TrainingCourse)
         .where(
-            TrainingCourse.status == READY,
+            TrainingCourse.published.isnot(None),
             or_(and_(mandatory, ~completed), always_play),
         )
         .order_by(TrainingCourse.created_at.asc(), TrainingCourse.id.asc())
@@ -51,27 +47,19 @@ async def pending_required_course(db: AsyncSession, user_id: int) -> Optional[Tr
 async def required_course_payload(db: AsyncSession, user_id: int, locale: str) -> Optional[dict[str, Any]]:
     """Serialized course, or None when nothing is outstanding."""
     course = await pending_required_course(db, user_id)
-    if course is None or not course.steps:
+    if course is None or not published_steps(course):
         return None
-    return serialize_course(course, locale=locale, include_steps=True)
+    return serialize_course(course, locale=locale, include_steps=True, published=True, notes=False)
 
 
 async def _is_gate_ready(db: AsyncSession, course_id: str) -> bool:
     course = await db.get(TrainingCourse, course_id)
-    if course is None or course.status != READY:
+    if course is None or not is_published(course):
         return False
-    found = await db.scalar(
-        select(TrainingCourseStep.id)
-        .where(
-            TrainingCourseStep.course_id == course_id,
-            or_(
-                TrainingCourseStep.payload["mandatory"].astext == "true",
-                TrainingCourseStep.payload["always_play"].astext == "true",
-            ),
-        )
-        .limit(1)
+    return any(
+        step.payload.get("mandatory") is True or step.payload.get("always_play") is True
+        for step in published_steps(course)
     )
-    return found is not None
 
 
 async def complete_required_course(db: AsyncSession, user_id: int, course_id: str) -> None:

@@ -9,6 +9,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 
 import { ElAvatar, ElButton, ElIcon } from 'element-plus'
+import 'element-plus/es/components/avatar/style/css'
 
 import { Loading } from '@element-plus/icons-vue'
 
@@ -18,10 +19,14 @@ import mindgraphLogo from '@/assets/mindgraph-logo-md.png'
 import I18nText from '@/components/common/I18nText.vue'
 import { useLanguage, useNotifications } from '@/composables'
 import { useBrowserPluginInstalled } from '@/composables/browserPluginPresence'
+import { VALID_DIAGRAM_TYPES } from '@/composables/canvasPage/diagramTypeMaps'
+import { normalizeDiagramTypeKey } from '@/composables/canvasPage/newCanvasBootstrap'
 import { executeLandingPrompt } from '@/composables/mindgraph/runLandingPromptGeneration'
 import { useLandingGenerateGraph } from '@/composables/mindgraph/useLandingGenerateGraph'
+import { galleryAnimSelected, pickGalleryCard } from '@/composables/training/galleryCardPick'
 import { useTrainingDeckNav } from '@/composables/training/trainingDeckNav'
 import { isTrainingInlineHost } from '@/composables/training/trainingInlineHost'
+import { useGalleryCardPress } from '@/composables/training/useGalleryCardPress'
 import {
   LANDING_PROMPT_EXAMPLE_KEYS,
   LANDING_PROMPT_MAX_LENGTH,
@@ -32,6 +37,8 @@ import {
 import { useAuthStore, useUIStore } from '@/stores'
 import { useLiveTranslationStore } from '@/stores/liveTranslation'
 import type { SavedDiagram } from '@/stores/savedDiagrams'
+import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
+import { isTeacherOffline } from '@/teacher/runtime'
 import type { DiagramType } from '@/types'
 import { LIVE_TRANSLATE_LANGUAGES } from '@/utils/translateLanguages'
 
@@ -40,11 +47,23 @@ import IntlDiagramDropdown from './IntlDiagramDropdown.vue'
 import MindGraphCollabPanel from './MindGraphCollabPanel.vue'
 import MindGraphLanguageSwitcher from './MindGraphLanguageSwitcher.vue'
 
+const teacherOffline = isTeacherOffline()
 const route = useRoute()
 const router = useRouter()
 const deckNav = useTrainingDeckNav()
 const { t } = useLanguage()
 const inSlide = isTrainingInlineHost()
+const builder = useTrainingBuilderStore()
+const {
+  holdingType,
+  onPointerDown: onCardPointerDown,
+  onPointerUp: onCardPointerUp,
+  onPointerLeave: onCardPointerLeave,
+  swallowClick: swallowCardClick,
+} = useGalleryCardPress({
+  active: () => Boolean(deckNav && inSlide && builder.current && !builder.previewing),
+  openDiagram: (type) => deckNav?.openDiagram(type),
+})
 const browserPluginInstalled = useBrowserPluginInstalled()
 const authStore = useAuthStore()
 const uiStore = useUIStore()
@@ -128,6 +147,7 @@ function stopExampleRotation(): void {
 }
 
 async function handlePromptSubmit() {
+  if (deckNav && builder.previewing) return
   await executeLandingPrompt({
     text: promptText.value,
     t,
@@ -145,6 +165,11 @@ async function handlePromptSubmit() {
       endGeneration,
       releaseRun,
       isCurrentRun,
+    },
+    onOpenCanvas: (diagramType) => {
+      if (!deckNav) return false
+      deckNav.openDiagram(diagramType)
+      return true
     },
     onStart: stopExampleRotation,
     onFinish: startExampleRotation,
@@ -178,11 +203,18 @@ function handleClickOutside(event: MouseEvent) {
   }
 }
 
+function savedDiagramCanvasType(diagram: SavedDiagram): DiagramType | null {
+  const type = normalizeDiagramTypeKey(diagram.diagram_type)
+  if (!type || !VALID_DIAGRAM_TYPES.includes(type as DiagramType)) return null
+  return type as DiagramType
+}
+
 function handleDiagramSelect(diagram: SavedDiagram) {
   showDropdown.value = false
   cancelInFlightGeneration()
+  const canvasType = savedDiagramCanvasType(diagram)
   if (deckNav) {
-    deckNav.openDiagram('mindmap')
+    if (!builder.previewing && canvasType) deckNav.openDiagram(canvasType)
     return
   }
   nextTick(() => {
@@ -200,12 +232,18 @@ onUnmounted(() => {
 
 // ── Card click ──
 
+function onCardClick(item: { type: DiagramType }, event: MouseEvent): void {
+  if (swallowCardClick(event)) return
+  handleCardClick(item, event)
+}
+
 function handleCardClick(item: { type: DiagramType }, event?: MouseEvent) {
-  const raw = event?.target
-  if (deckNav) {
-    deckNav.openDiagram(item.type)
+  if (deckNav && inSlide && builder.current) {
+    if (!builder.previewing) pickGalleryCard(item.type)
     return
   }
+  const raw = event?.target
+  if (deckNav) return
   if (raw instanceof Element && raw.closest('.builder-stage')) return
   cancelInFlightGeneration()
   const zhName = TYPE_TO_ZH_NAME[item.type]
@@ -217,8 +255,10 @@ function handleCardClick(item: { type: DiagramType }, event?: MouseEvent) {
 const collabPanelRef = ref<InstanceType<typeof MindGraphCollabPanel> | null>(null)
 
 onMounted(() => {
-  document.addEventListener('mousedown', handleClickOutside)
-  startExampleRotation()
+  if (!teacherOffline) {
+    document.addEventListener('mousedown', handleClickOutside)
+    startExampleRotation()
+  }
   const joinWorkshopCode = route.query.join_workshop as string | undefined
   if (!joinWorkshopCode) {
     return
@@ -242,11 +282,11 @@ onMounted(() => {
       :aria-label="t('sidebar.expandSidebar')"
       @click="uiStore.toggleSidebar()"
     >
-      <PanelLeftOpen class="w-[18px] h-[18px]" />
+      <PanelLeftOpen class="w-4.5 h-4.5" />
     </el-button>
     <div class="intl-landing-chrome">
       <button
-        v-if="!browserPluginInstalled"
+        v-if="!teacherOffline && !browserPluginInstalled"
         type="button"
         class="intl-plugin-entry"
         @click="openBrowserPlugin"
@@ -266,7 +306,10 @@ onMounted(() => {
           />
         </span>
       </button>
-      <MindGraphCollabPanel ref="collabPanelRef" />
+      <MindGraphCollabPanel
+        v-if="!teacherOffline"
+        ref="collabPanelRef"
+      />
       <MindGraphLanguageSwitcher variant="floating" />
       <ElDropdown
         v-if="authStore.isAdmin"
@@ -285,7 +328,7 @@ onMounted(() => {
           :aria-label="t('canvas.translation.aria')"
           class="intl-translate-btn__trigger"
         >
-          <Globe class="w-[17px] h-[17px]" />
+          <Globe class="w-4.25 h-4.25" />
         </ElButton>
         <template #dropdown>
           <ElDropdownMenu>
@@ -348,6 +391,7 @@ onMounted(() => {
 
       <!-- Pill-shaped prompt bar + dropdown -->
       <div
+        v-if="!teacherOffline"
         ref="promptSectionRef"
         class="intl-prompt-section"
       >
@@ -446,8 +490,16 @@ onMounted(() => {
             v-for="item in eightThinkingMapCards"
             :key="item.type"
             class="intl-card"
+            :class="{
+              'is-anim-picked': galleryAnimSelected === item.type,
+              'is-holding': holdingType === item.type,
+            }"
             :data-training-target="`diagram-${item.type}`"
-            @click="handleCardClick(item, $event)"
+            @pointerdown="onCardPointerDown(item.type, $event)"
+            @pointerup="onCardPointerUp"
+            @pointercancel="onCardPointerUp"
+            @pointerleave="onCardPointerLeave"
+            @click="onCardClick(item, $event)"
           >
             <div class="intl-card-preview">
               <DiagramPreviewSvg :type="item.type" />
@@ -474,8 +526,16 @@ onMounted(() => {
             v-for="item in advancedDiagramCards"
             :key="item.type"
             class="intl-card"
+            :class="{
+              'is-anim-picked': galleryAnimSelected === item.type,
+              'is-holding': holdingType === item.type,
+            }"
             :data-training-target="`diagram-${item.type}`"
-            @click="handleCardClick(item, $event)"
+            @pointerdown="onCardPointerDown(item.type, $event)"
+            @pointerup="onCardPointerUp"
+            @pointercancel="onCardPointerUp"
+            @pointerleave="onCardPointerLeave"
+            @click="onCardClick(item, $event)"
           >
             <div class="intl-card-preview">
               <DiagramPreviewSvg :type="item.type" />
@@ -1119,6 +1179,13 @@ onMounted(() => {
 
 .intl-card:active {
   transform: translateY(-2px);
+}
+
+.intl-card.is-anim-picked,
+.intl-card.is-anim-picked:hover,
+.intl-card.is-holding,
+.intl-card.is-holding:hover {
+  border-color: #1c1917;
 }
 
 .intl-card-preview {

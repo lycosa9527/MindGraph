@@ -27,7 +27,6 @@ import {
   takeFlowMapStableId,
 } from '@/utils/flowMapIdentity'
 import {
-  type FlowSubstepArrangement,
   normalizeFlowSubstepArrangement,
   resolveFlowMapSubstepArrangement,
 } from '@/utils/flowMapSubstepArrangement'
@@ -49,6 +48,7 @@ import {
   placeFlowSerpentine,
 } from './flowMapSerpentine'
 import {
+  type FlowMapStepSpec,
   type FlowSubstepEntry,
   orderFlowStepNodes,
   resolveFlowMapOrientation,
@@ -67,10 +67,6 @@ function flowNodeTypography(node: DiagramNode | undefined): FlowPillFont {
   }
 }
 
-function estimateFlowPill(text: string, role: FlowPillRole, font: FlowPillFont = {}) {
-  return measureFlowRolePill(text, role, font)
-}
-
 function flowBoxHeight(
   node: DiagramNode,
   role: FlowPillRole,
@@ -78,19 +74,10 @@ function flowBoxHeight(
   label = learningSheetLayoutText(node)
 ): number {
   const typ = flowNodeTypography(node)
-  const box = estimateFlowPill(label, role, typ)
+  const box = measureFlowRolePill(label, role, typ)
   const estimated =
     box.boxHeight + flowSecondaryExtraHeight(label, learningSheetLayoutSecondary(node), role, typ)
   return measuredBoxExtent(measured, estimated, FLOW_MAP_PILL_HEIGHT)
-}
-
-/** Width used to center a pill. The estimate is a stand-in until the border box exists. */
-function flowCenteringWidth(
-  measured: number | undefined,
-  estimated: number,
-  floor = FLOW_MAP_PILL_WIDTH
-): number {
-  return measuredBoxExtent(measured, estimated, floor)
 }
 
 function effectiveFlowWidth(
@@ -101,9 +88,9 @@ function effectiveFlowWidth(
   nodeDimensions: Record<string, { width: number; height: number }>
 ): number {
   const floor = role === 'substep' ? FLOW_SUBSTEP_PILL_MIN_WIDTH : FLOW_MAP_PILL_WIDTH
-  return flowCenteringWidth(
+  return measuredBoxExtent(
     nodeDimensions[nodeId]?.width,
-    estimateFlowPill(text, role, font).boxWidth,
+    measureFlowRolePill(text, role, font).boxWidth,
     floor
   )
 }
@@ -121,8 +108,8 @@ const FLOW_VERTICAL_STEP_X = DEFAULT_CENTER_X - FLOW_MAP_PILL_WIDTH / 2
  * - Vertical layout: stack step (and substep) groups under the topic using
  *   measured heights so wrapped text does not overlap, then center the topic
  *   over the step column.
- * The topic keeps its X (horizontal) or Y (vertical) and vertical steps keep
- * their X; everything else is derived, so running the layout on its own output
+ * The topic keeps its X (horizontal) or Y (vertical). Everything else
+ * is derived, so running the layout on its own output
  * does not move any node.
  */
 export function recalculateFlowMapLayout(
@@ -136,8 +123,6 @@ export function recalculateFlowMapLayout(
 
   const topicNode = nodes.find((n) => n.id === FLOW_TOPIC_NODE_ID)
   if (!topicNode) return nodes
-
-  const topicDims = nodeDimensions[FLOW_TOPIC_NODE_ID]
 
   const stepNodes = orderFlowStepNodes(nodes)
   if (stepNodes.length === 0) return nodes
@@ -171,25 +156,18 @@ export function recalculateFlowMapLayout(
       const subWidths = groupSubsteps.map((sub) => sub.width)
       const subHeights = groupSubsteps.map((sub) => sub.height)
       const rowW = flowSubstepRowWidth(subWidths)
-      // Intrinsic text width only — never the previously forced stretch from DOM measure.
-      const textStepW = estimateFlowPill(
-        flowLabel(stepNode),
-        'step',
-        flowNodeTypography(stepNode)
-      ).boxWidth
-      const measuredStepW = nodeDimensions[stepNode.id]?.width
-      // Trust a measured width when it looks like real text (narrower than the row).
-      const contentStepW =
-        measuredStepW != null &&
-        measuredStepW > textStepW &&
-        (groupSubsteps.length === 0 || measuredStepW < rowW - 1)
-          ? measuredStepW
-          : textStepW
-      // Row mode: stretch the step pill to cover its substep row.
-      const stepW =
-        substepArrangement === 'row' && groupSubsteps.length > 0
-          ? Math.max(contentStepW, rowW)
-          : widthOf(stepNode, 'step')
+      // Image boxes release the forced row width in FlowNode, so their DOM width
+      // is intrinsic. Ignore the previous row stretch when measuring plain steps.
+      const stretchToRow =
+        substepArrangement === 'row' &&
+        groupSubsteps.length > 0 &&
+        !adornments[stepNode.id]?.imageUrl
+      const stepW = stretchToRow
+        ? Math.max(
+            measureFlowRolePill(flowLabel(stepNode), 'step', flowNodeTypography(stepNode)).boxWidth,
+            rowW
+          )
+        : widthOf(stepNode, 'step')
       const footprintWidth =
         substepArrangement === 'row'
           ? Math.max(stepW, rowW)
@@ -204,7 +182,7 @@ export function recalculateFlowMapLayout(
       return {
         stepNode,
         stepW,
-        stretchToRow: substepArrangement === 'row' && groupSubsteps.length > 0,
+        stretchToRow,
         stepH: heightOf(stepNode, 'step'),
         groupSubsteps,
         footprintWidth,
@@ -212,12 +190,7 @@ export function recalculateFlowMapLayout(
       }
     })
 
-    const topicEstW = estimateFlowPill(
-      flowLabel(topicNode),
-      'topic',
-      flowNodeTypography(topicNode)
-    ).boxWidth
-    const effectiveTopicW = flowCenteringWidth(topicDims?.width, topicEstW)
+    const effectiveTopicW = widthOf(topicNode, 'topic')
 
     const placed = placeFlowSerpentine(
       groups.map((group) => ({
@@ -285,15 +258,19 @@ export function recalculateFlowMapLayout(
       width: widthOf(sub, 'substep'),
       height: heightOf(sub, 'substep'),
     }))
-    const estimatedW = estimateFlowPill(
+    const estimatedW = measureFlowRolePill(
       flowLabel(stepNode),
       'step',
       flowNodeTypography(stepNode)
     ).boxWidth
     const measuredW = nodeDimensions[stepNode.id]?.width
-    // Drop leftover row-stretch measures (much wider than the label).
+    // Only text-only steps can retain a previous row's stretch measurement.
     const stepW =
-      measuredW != null && measuredW <= estimatedW + MEASURED_BOX_COLLAPSE_SLACK_PX * 2
+      measuredW != null &&
+      Number.isFinite(measuredW) &&
+      measuredW > 0 &&
+      (adornments[stepNode.id]?.imageUrl ||
+        measuredW <= estimatedW + MEASURED_BOX_COLLAPSE_SLACK_PX * 2)
         ? measuredW
         : estimatedW
     return {
@@ -419,28 +396,29 @@ function flowSubstepEdge(
  */
 export function loadFlowMapSpec(spec: Record<string, unknown>): SpecLoaderResult {
   // Steps can be strings or objects with text property
-  const rawSteps = (spec.steps as Array<string | { id?: string; text: string }>) || []
+  const rawSteps = (spec.steps as Array<string | FlowMapStepSpec>) || []
   const orientation = (spec.orientation as 'horizontal' | 'vertical') || 'horizontal'
   const substepArrangement = normalizeFlowSubstepArrangement(spec.substepArrangement)
   const substepsData = (spec.substeps as FlowSubstepEntry[]) || []
   const title = (spec.title as string) || ''
 
+  // Resolve pins against the original IDs before replacing legacy IDs with UUIDs.
+  const originalSteps = rawSteps.map<FlowMapStepSpec>((step) =>
+    typeof step === 'string' ? { text: step } : step
+  )
+  const substepsByStep = resolveFlowSubstepsForSteps(originalSteps, substepsData)
   const claimedIds = new Set<string>([FLOW_TOPIC_NODE_ID])
-  const steps = rawSteps.map((step) => {
-    if (typeof step === 'string') {
-      return { id: takeFlowMapStableId(claimedIds), text: step }
-    }
-    return { id: takeFlowMapStableId(claimedIds, step.id), text: step.text }
-  })
-
-  const substepsByStep = resolveFlowSubstepsForSteps(steps, substepsData)
+  const steps = originalSteps.map((step) => ({
+    id: takeFlowMapStableId(claimedIds, step.id),
+    text: step.text,
+  }))
 
   const isVertical = orientation === 'vertical'
   const nodes: DiagramNode[] = []
   const connections: Connection[] = []
 
   // Topic seed; the layout pass moves it once there is a step to align with.
-  const topicBox = estimateFlowPill(title, 'topic')
+  const topicBox = measureFlowRolePill(title, 'topic')
   nodes.push({
     id: FLOW_TOPIC_NODE_ID,
     text: title,
@@ -490,5 +468,3 @@ export function loadFlowMapSpec(spec: Record<string, unknown>): SpecLoaderResult
     metadata: { orientation, substepArrangement },
   }
 }
-
-export type { FlowSubstepArrangement }

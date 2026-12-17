@@ -21,9 +21,6 @@ import {
   flowMapChildBelongsToStep,
   isFlowMapStepNode,
   isFlowMapSubstepNode,
-  readFlowParentStepId,
-  readFlowStepIndex,
-  readFlowSubstepIndex,
 } from '@/utils/flowMapIdentity'
 import {
   isMultiFlowCauseNode,
@@ -37,14 +34,33 @@ import {
   recalculateCircleMapLayout,
 } from '../specLoader'
 import {
+  type FlowMapStepSpec,
   type FlowSubstepEntry,
-  findFlowSubstepEntry,
   moveFlowMapCollectedStep,
   moveFlowMapParallelSlot,
   swapFlowMapCollectedSteps,
 } from '../specLoader/flowMapSubsteps'
 import { emitCtxEvent } from './events'
 import { type DiagramContext, STRUCTURAL_SPEC_RELOAD } from './types'
+
+/** buildFlowMapSpecFromNodes supplies a dense mirror, including empty translations. */
+type FlowSecondary = { steps: string[]; substeps: Array<{ substeps: string[] }> }
+
+function swapSlots<T>(left: T[], i: number, right: T[], j: number): void {
+  const item = left[i]
+  left[i] = right[j]
+  right[j] = item
+}
+
+/** The collector returns one group per visible step, even when the saved indices have gaps. */
+function flowSlot(groups: FlowSubstepEntry[], id: string): { step: number; child: number } | null {
+  for (const [step, group] of groups.entries()) {
+    if (group.stepId === id) return { step, child: -1 }
+    const child = group.substeps.findIndex((item) => typeof item !== 'string' && item.id === id)
+    if (child >= 0) return { step, child }
+  }
+  return null
+}
 
 function writeSwappedLabel(
   node: DiagramNode,
@@ -202,63 +218,6 @@ export function useNodeSwapOpsSlice(ctx: DiagramContext) {
     return false
   }
 
-  function swapFlowMapNodes(sourceId: string, targetId: string): boolean {
-    const spec = ctx.buildFlowMapSpecFromNodes()
-    if (!spec || !ctx.data.value) return false
-    const steps = spec.steps as Array<string | { id?: string; text: string }>
-    const substepsList = spec.substeps as FlowSubstepEntry[]
-    const srcNode = ctx.data.value.nodes.find((n) => n.id === sourceId)
-    const tgtNode = ctx.data.value.nodes.find((n) => n.id === targetId)
-    if (!srcNode || !tgtNode) return false
-
-    const stepLabel = (step: string | { id?: string; text: string }): string =>
-      typeof step === 'string' ? step : step.text
-
-    if (isFlowMapStepNode(srcNode) && isFlowMapStepNode(tgtNode)) {
-      const si = readFlowStepIndex(srcNode)
-      const ti = readFlowStepIndex(tgtNode)
-      if (si >= 0 && si < steps.length && ti >= 0 && ti < steps.length) {
-        swapFlowMapCollectedSteps(steps, substepsList, si, ti)
-        return ctx.loadFromSpec(spec, 'flow_map', STRUCTURAL_SPEC_RELOAD)
-      }
-      return false
-    }
-
-    if (isFlowMapSubstepNode(srcNode) && isFlowMapSubstepNode(tgtNode)) {
-      const srcStep = readFlowStepIndex(srcNode)
-      const srcSub = readFlowSubstepIndex(srcNode)
-      const tgtStep = readFlowStepIndex(tgtNode)
-      const tgtSub = readFlowSubstepIndex(tgtNode)
-      if (srcStep < steps.length && tgtStep < steps.length && srcSub >= 0 && tgtSub >= 0) {
-        const srcEntry = findFlowSubstepEntry(
-          substepsList,
-          stepLabel(steps[srcStep]),
-          srcStep,
-          readFlowParentStepId(srcNode) ?? undefined
-        )
-        const tgtEntry = findFlowSubstepEntry(
-          substepsList,
-          stepLabel(steps[tgtStep]),
-          tgtStep,
-          readFlowParentStepId(tgtNode) ?? undefined
-        )
-        if (
-          srcEntry &&
-          tgtEntry &&
-          srcSub < srcEntry.substeps.length &&
-          tgtSub < tgtEntry.substeps.length
-        ) {
-          const tmp = srcEntry.substeps[srcSub]
-          srcEntry.substeps[srcSub] = tgtEntry.substeps[tgtSub]
-          tgtEntry.substeps[tgtSub] = tmp
-          return ctx.loadFromSpec(spec, 'flow_map', STRUCTURAL_SPEC_RELOAD)
-        }
-      }
-      return false
-    }
-    return false
-  }
-
   function moveFlowMapNode(
     sourceId: string,
     targetId: string,
@@ -266,69 +225,41 @@ export function useNodeSwapOpsSlice(ctx: DiagramContext) {
   ): boolean {
     const spec = ctx.buildFlowMapSpecFromNodes()
     if (!spec || !ctx.data.value) return false
-    const steps = spec.steps as Array<string | { id?: string; text: string }>
-    const substepsList = spec.substeps as FlowSubstepEntry[]
-    const srcNode = ctx.data.value.nodes.find((n) => n.id === sourceId)
-    const tgtNode = ctx.data.value.nodes.find((n) => n.id === targetId)
-    const stepLabel = (step: string | { id?: string; text: string }): string =>
-      typeof step === 'string' ? step : step.text
-
-    let success: boolean
-
-    if (
-      srcNode &&
-      tgtNode &&
-      isFlowMapStepNode(srcNode) &&
-      isFlowMapStepNode(tgtNode) &&
-      (placement === 'before' || placement === 'after')
-    ) {
-      const si = readFlowStepIndex(srcNode)
-      const ti = readFlowStepIndex(tgtNode)
-      if (si < 0 || ti < 0 || si >= steps.length || ti >= steps.length) return false
-      const insertAt = moveFlowMapCollectedStep(steps, substepsList, si, ti, placement)
-      if (insertAt == null) return false
-      const secondary = spec.secondary as
-        { steps?: string[]; substeps?: Array<{ substeps?: string[] }> } | undefined
-      if (secondary?.steps) moveFlowMapParallelSlot(secondary.steps, si, insertAt)
-      if (secondary?.substeps) moveFlowMapParallelSlot(secondary.substeps, si, insertAt)
-      success = ctx.loadFromSpec(spec, 'flow_map', STRUCTURAL_SPEC_RELOAD)
-    } else if (srcNode && tgtNode && isFlowMapSubstepNode(srcNode) && isFlowMapStepNode(tgtNode)) {
-      const srcStepIdx = readFlowStepIndex(srcNode)
-      const srcSubIdx = readFlowSubstepIndex(srcNode)
-      const tgtStepIdx = readFlowStepIndex(tgtNode)
-
-      if (srcStepIdx === tgtStepIdx) return false
-      if (srcStepIdx >= steps.length || tgtStepIdx >= steps.length || srcSubIdx < 0) return false
-
-      const srcStepText = stepLabel(steps[srcStepIdx])
-      const tgtStepText = stepLabel(steps[tgtStepIdx])
-      const srcEntry = findFlowSubstepEntry(
-        substepsList,
-        srcStepText,
-        srcStepIdx,
-        readFlowParentStepId(srcNode) ?? undefined
-      )
-      if (!srcEntry || srcSubIdx >= srcEntry.substeps.length) return false
-
-      const [movedText] = srcEntry.substeps.splice(srcSubIdx, 1)
-
-      const tgtEntry = findFlowSubstepEntry(substepsList, tgtStepText, tgtStepIdx, tgtNode.id)
-      if (tgtEntry) {
-        tgtEntry.substeps.push(movedText)
+    const steps = spec.steps as FlowMapStepSpec[]
+    const groups = spec.substeps as FlowSubstepEntry[]
+    const secondary = spec.secondary as FlowSecondary | undefined
+    const from = flowSlot(groups, sourceId)
+    const to = flowSlot(groups, targetId)
+    if (!from || !to || sourceId === targetId) return false
+    if (from.child < 0) {
+      if (to.child >= 0) return false
+      if (placement) {
+        const index = moveFlowMapCollectedStep(steps, groups, from.step, to.step, placement)
+        if (index == null) return false
+        if (secondary) {
+          moveFlowMapParallelSlot(secondary.steps, from.step, index)
+          moveFlowMapParallelSlot(secondary.substeps, from.step, index)
+        }
       } else {
-        substepsList.push({
-          step: tgtStepText,
-          stepId: tgtNode.id,
-          stepIndex: tgtStepIdx,
-          substeps: [movedText],
-        })
+        swapFlowMapCollectedSteps(steps, groups, from.step, to.step)
+        if (secondary) {
+          swapSlots(secondary.steps, from.step, secondary.steps, to.step)
+          swapSlots(secondary.substeps, from.step, secondary.substeps, to.step)
+        }
       }
-
-      success = ctx.loadFromSpec(spec, 'flow_map', STRUCTURAL_SPEC_RELOAD)
     } else {
-      success = swapFlowMapNodes(sourceId, targetId)
+      if (to.child < 0 && from.step === to.step) return false
+      const moveChild = <T>(source: T[], target: T[]): void => {
+        if (to.child < 0) target.push(...source.splice(from.child, 1))
+        else swapSlots(source, from.child, target, to.child)
+      }
+      moveChild(groups[from.step].substeps, groups[to.step].substeps)
+      if (secondary) {
+        moveChild(secondary.substeps[from.step].substeps, secondary.substeps[to.step].substeps)
+      }
     }
 
+    const success = ctx.loadFromSpec(spec, 'flow_map', STRUCTURAL_SPEC_RELOAD)
     if (success) {
       if (ctx.data.value?._customPositions) ctx.data.value._customPositions = {}
       ctx.selectedNodes.value = []

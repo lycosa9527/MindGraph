@@ -85,7 +85,7 @@ async def register_device(
     body: DeviceRegisterRequest,
     _secret: None = Depends(_require_device_registration_secret),
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Register a new ESP32 watch device (requires ``X-Device-Registration-Secret``)."""
     result = await db.execute(select(Device).where(Device.watch_id == body.watch_id))
@@ -110,7 +110,7 @@ async def register_device(
 async def list_devices(
     status_filter: Optional[str] = None,
     _scope: AdminScope = Depends(require_settings_smart_response),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """List all devices (superadmin only — Smart Response admin panel)."""
     stmt = select(Device).options(selectinload(Device.student))
@@ -133,7 +133,7 @@ async def list_devices(
 @router.get("/unassigned", response_model=List[DeviceResponse])
 async def list_unassigned_devices(
     _scope: AdminScope = Depends(require_settings_smart_response),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """List unassigned devices (superadmin only)."""
     result = await db.execute(select(Device).where(Device.status == "unassigned"))
@@ -144,7 +144,7 @@ async def list_unassigned_devices(
 async def get_device(
     watch_id: str,
     _current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Get device details (authenticated; visible per org/student RLS)."""
     result = await db.execute(select(Device).options(selectinload(Device.student)).where(Device.watch_id == watch_id))
@@ -166,7 +166,7 @@ async def assign_device(
     watch_id: str,
     body: DeviceAssignRequest,
     _scope: AdminScope = Depends(require_settings_smart_response),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Assign device to student (superadmin only)."""
     result = await db.execute(select(Device).where(Device.watch_id == watch_id))
@@ -202,7 +202,7 @@ async def assign_device(
 async def unassign_device(
     watch_id: str,
     _scope: AdminScope = Depends(require_settings_smart_response),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Unassign device from student (superadmin only)."""
     result = await db.execute(select(Device).where(Device.watch_id == watch_id))
@@ -240,7 +240,7 @@ async def get_device_status(
     watch_id: str,
     _secret: None = Depends(_require_device_registration_secret),
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Get device status for watch polling (requires ``X-Device-Registration-Secret``)."""
     result = await db.execute(select(Device).where(Device.watch_id == watch_id))

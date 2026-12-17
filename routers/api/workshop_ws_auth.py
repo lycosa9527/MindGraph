@@ -30,6 +30,7 @@ from services.online_collab.redis.online_collab_redis_keys import code_to_diagra
 from services.redis.redis_async_client import get_async_redis
 from services.utils.error_types import REDIS_ERRORS
 from utils.auth_ws import authenticate_websocket_user
+from utils.ws_limits import close_websocket_quietly
 
 logger = logging.getLogger(__name__)
 
@@ -116,7 +117,7 @@ async def authenticate_canvas_collab_user(
         except REDIS_ERRORS as exc:
             logger.debug("Failed to record auth failure metric: %s", exc)
         logger.warning("[CanvasCollabWS] Auth failed: %s", auth_error or "unknown")
-        await websocket.close(code=4001, reason="Authentication failed")
+        await close_websocket_quietly(websocket, 4001, "Authentication failed")
         return None, auth_error or "unknown"
     logger.info("[CanvasCollabWS] authenticated user_id=%s", user.id)
     return user, None
@@ -153,9 +154,10 @@ async def resolve_canvas_collab_join(
     if not has_verified_resume:
         rate_msg = await check_canvas_collab_join_rate_limits(int(user.id), websocket)
     if rate_msg:
-        await websocket.close(
-            code=1008,
-            reason="Too many join attempts; wait and retry",
+        await close_websocket_quietly(
+            websocket,
+            1008,
+            "Too many join attempts; wait and retry",
         )
         logger.warning(
             "[CanvasCollabWS] Join rate limited user_id=%s",
@@ -173,9 +175,10 @@ async def resolve_canvas_collab_join(
             user.id,
             norm_code,
         )
-        await websocket.close(
-            code=1008,
-            reason="Collaboration session ended or invalid code",
+        await close_websocket_quietly(
+            websocket,
+            1008,
+            "Collaboration session ended or invalid code",
         )
         return None
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onUnmounted, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
 
 import { storeToRefs } from 'pinia'
 
@@ -13,17 +14,28 @@ import TrainingBuilderStage from '@/components/training/TrainingBuilderStage.vue
 import TrainingBuilderToolbar from '@/components/training/TrainingBuilderToolbar.vue'
 import TrainingCourseExportDialog from '@/components/training/TrainingCourseExportDialog.vue'
 import TrainingFindReplaceDialog from '@/components/training/TrainingFindReplaceDialog.vue'
+import TrainingInteractPane from '@/components/training/TrainingInteractPane.vue'
+import TrainingPropsPane from '@/components/training/TrainingPropsPane.vue'
+import TrainingSideColumn, {
+  type TrainingSideTab,
+} from '@/components/training/TrainingSideColumn.vue'
 import TrainingTeacherPreview from '@/components/training/TrainingTeacherPreview.vue'
 import { useLanguage } from '@/composables'
+import { eventBus } from '@/composables/core/useEventBus'
 import {
-  builderDiagramSession,
-  focusBuilderDiagramNode,
-  isBoundToStep,
-} from '@/composables/training/builderDiagramBridge'
-import { readFocusNodeId } from '@/composables/training/trainingInteract'
+  closeDragPracticeSetup,
+  dragPracticeSetupOpen,
+  exitDragPractice,
+  isDragPracticeSplitOpen,
+} from '@/composables/mindMap/useDragPractice'
+import { builderDiagramSession, isBoundToStep } from '@/composables/training/builderDiagramBridge'
+import { DIAGRAM_FRAME_ID } from '@/composables/training/diagramBoxPick'
+import { listenForInteractTries } from '@/composables/training/trainingInteractRehearsal'
+import { playJumpIndex } from '@/composables/training/trainingPlayCursor'
 import { glassesHoldVoice } from '@/composables/training/useGlassesSlidePlay'
 import { useTrainingAnimEditor } from '@/composables/training/useTrainingAnimEditor'
 import { useTrainingBuilderSession } from '@/composables/training/useTrainingBuilderSession'
+import { useTrainingBuilderShortcuts } from '@/composables/training/useTrainingBuilderShortcuts'
 import { useTrainingSlideCommands } from '@/composables/training/useTrainingSlideCommands'
 import { type InsertShapeForm, tableSize } from '@/config/trainingInsert'
 import { TRAINING_TEXT_STROKE_NONE } from '@/config/trainingTextBubbles'
@@ -32,25 +44,105 @@ import type { TrainingInsertField, TrainingSlideTransition } from '@/types/train
 import { assignTrainingStepField } from '@/utils/trainingStepPatch'
 
 const { t } = useLanguage()
+listenForInteractTries()
+const router = useRouter()
 const builder = useTrainingBuilderStore()
 const railCollapsed = ref(false)
+const sideOpen = ref(false)
+const sideTab = ref<TrainingSideTab>('props')
 const transitionPreview = ref(0)
 const {
   animPreview,
   animPane,
+  animPanePreserve,
   selectedMarkId,
   animNodes,
   onAnim,
   onAnimOrder,
   onAnimPlace,
+  onAnimAdvance,
   onReveal,
   onAnimPreview,
 } = useTrainingAnimEditor()
+
+watch(animPane, (open) => {
+  if (!open) return
+  sideOpen.value = true
+  sideTab.value = 'anim'
+})
+
+function syncAnimMode(): void {
+  const wantAnim = sideOpen.value && sideTab.value === 'anim'
+  if (wantAnim === animPane.value) return
+  if (wantAnim) animPanePreserve.value = Boolean(selectedMarkId.value)
+  animPane.value = wantAnim
+}
+
+function onSideTab(tab: TrainingSideTab): void {
+  sideTab.value = tab
+  syncAnimMode()
+}
+
+function closeSide(): void {
+  sideOpen.value = false
+  animPane.value = false
+  if (dragPracticeSetupOpen.value) closeDragPracticeSetup()
+  if (isDragPracticeSplitOpen()) exitDragPractice()
+}
+
+function onAnimPane(open: boolean): void {
+  if (!open) {
+    closeSide()
+    return
+  }
+  sideOpen.value = true
+  sideTab.value = 'anim'
+  if (!animPane.value) animPane.value = true
+}
+
+function openDiagramProperties(): void {
+  selectedMarkId.value = DIAGRAM_FRAME_ID
+  sideOpen.value = true
+  sideTab.value = 'props'
+  syncAnimMode()
+}
+
+function onDiagramFrameCommand(payload: {
+  command: 'format' | 'fit' | 'delete' | 'interact'
+}): void {
+  if (payload.command === 'format') {
+    openDiagramProperties()
+    return
+  }
+  if (payload.command === 'delete' && selectedMarkId.value === DIAGRAM_FRAME_ID) {
+    selectedMarkId.value = null
+  }
+}
+
+const stopDiagramFrame = eventBus.on('training:diagram_frame_command', onDiagramFrameCommand)
+onUnmounted(stopDiagramFrame)
+
+function onSelectMark(id: string | null): void {
+  selectedMarkId.value = id
+  if (!id) return
+  const wasOpen = sideOpen.value
+  sideOpen.value = true
+  const overlay = builder.current?.overlays?.find((row) => row.id === id)
+  const styled =
+    overlay?.kind === 'text' ||
+    overlay?.kind === 'shape' ||
+    overlay?.kind === 'table' ||
+    overlay?.kind === 'image'
+  if (styled || !wasOpen) sideTab.value = 'props'
+  syncAnimMode()
+}
+
 const {
   steps,
   selected,
   busy,
   infoOpen,
+  courseId,
   previewing,
   previewFree,
   thumbs,
@@ -60,6 +152,16 @@ const {
   previewCanPrev,
   previewCanNext,
 } = storeToRefs(builder)
+
+watch(
+  () => !previewing.value && (dragPracticeSetupOpen.value || isDragPracticeSplitOpen()),
+  (open) => {
+    if (!open) return
+    sideOpen.value = true
+    sideTab.value = 'interact'
+    syncAnimMode()
+  }
+)
 
 const title = computed({
   get: () => builder.title,
@@ -79,7 +181,6 @@ const {
   selectStep,
   addSlide,
   removeStep,
-  duplicateStep,
   moveStep,
   onUpload,
   addImageSlides,
@@ -88,12 +189,13 @@ const {
   onInsertPicture,
   previewMove,
   onTopicsDrop,
-  onLockArm,
-  onLock,
   saveLabel,
   saveTone,
+  publishState,
+  publish,
 } = session
 const { canPaste: canPasteSlides, runSlideCommand } = useTrainingSlideCommands(session)
+useTrainingBuilderShortcuts({ save, selectStep })
 
 function onTransition(value: TrainingSlideTransition | null): void {
   const step = builder.current
@@ -110,19 +212,10 @@ function onTransitionAll(): void {
   builder.wake()
 }
 
-function onHideSlide(index: number): void {
-  const step = builder.steps[index]
-  if (step) assignTrainingStepField(step, 'hidden', !step.hidden)
-}
-
 /** Home / End skip hidden slides; a typed number may open a hidden one, as in PowerPoint. */
 function onPreviewJump(target: number | 'first' | 'last'): void {
-  const shown = builder.steps.flatMap((step, index) => (step.hidden ? [] : [index]))
-  let index = target
-  if (target === 'first') index = shown[0] ?? -1
-  else if (target === 'last') index = shown[shown.length - 1] ?? -1
-  if (typeof index !== 'number' || index < 0 || index >= builder.steps.length) return
-  void selectStep(index)
+  const index = playJumpIndex(builder.steps, target)
+  if (index >= 0) void selectStep(index)
 }
 
 function onTransitionPreview(): void {
@@ -131,11 +224,6 @@ function onTransitionPreview(): void {
 
 function fitPlayCanvas(): void {
   const step = builder.current
-  const nodeId = step ? readFocusNodeId(step) : null
-  if (nodeId) {
-    focusBuilderDiagramNode(nodeId, step)
-    return
-  }
   if (!isBoundToStep(step)) return
   builderDiagramSession.value?.viewBus.emit('view:fit_to_canvas_requested', {
     animate: true,
@@ -172,6 +260,11 @@ function onInsertComment(): void {
   builder.addCurrentOverlay('text', { form: 'box', text: '', stroke: '#f59e0b' })
 }
 
+function onDeleted(): void {
+  builder.setInfoOpen(false)
+  void router.push({ name: 'TrainingBuilder' })
+}
+
 function onVodResize(size: { width: number; height: number }): void {
   const step = builder.current
   if (!step) return
@@ -189,9 +282,10 @@ function onVodResize(size: { width: number; height: number }): void {
       v-if="current"
       v-show="!previewing"
       :step="current"
-      :previewing="previewing"
+      :selected-id="selectedMarkId"
       :save-label="saveLabel"
       :save-tone="saveTone"
+      :publish-state="publishState"
       :anim-pane="animPane"
       @awake="builder.wake()"
       @page="builder.applyCurrentPage($event)"
@@ -213,15 +307,14 @@ function onVodResize(size: { width: number; height: number }): void {
         })
       "
       @image="onInsertPicture"
-      @lock-arm="onLockArm"
-      @lock="onLock(selected)"
       @save="save"
+      @publish="publish"
       @info="builder.setInfoOpen(true)"
       @preview="builder.togglePreview()"
       @transition="onTransition"
       @transition-preview="onTransitionPreview"
       @transition-all="onTransitionAll"
-      @anim-pane="animPane = $event"
+      @anim-pane="onAnimPane"
     />
     <TrainingBuilderInfoDialog
       v-model:open="infoOpen"
@@ -229,8 +322,11 @@ function onVodResize(size: { width: number; height: number }): void {
       v-model:description="description"
       v-model:menu-label="menuLabel"
       :busy="busy"
+      :system="builder.isSystem"
+      :course-id="courseId"
       @cover="onUpload('cover', $event)"
       @save="save"
+      @deleted="onDeleted"
     />
     <TrainingFindReplaceDialog @go="selectStep" />
     <TrainingCourseExportDialog :select="selectStep" />
@@ -247,12 +343,8 @@ function onVodResize(size: { width: number; height: number }): void {
         @add="addSlide"
         @images="addImageSlides"
         @remove="removeStep"
-        @duplicate="duplicateStep"
-        @hide="onHideSlide"
         @slides="runSlideCommand"
         @move="moveStep"
-        @lock-arm="onLockArm"
-        @lock="onLock"
         @update:collapsed="railCollapsed = $event"
       />
       <section
@@ -265,15 +357,12 @@ function onVodResize(size: { width: number; height: number }): void {
           :thumb="stageThumb"
           :hibernated="hibernated"
           :playing="previewing"
-          :play-audio="
-            !glassesHoldVoice &&
-            (!previewing || current.page_key === 'canvas' || current.type === 'canvas')
-          "
+          :play-audio="!previewing && !glassesHoldVoice"
           :can-next="previewCanNext"
           :transition-preview="transitionPreview"
           :anim-preview="animPreview"
           :selected-mark="selectedMarkId"
-          @select-mark="selectedMarkId = $event"
+          @select-mark="onSelectMark"
           @wake="builder.wake()"
           @topics="onTopicsDrop"
           @resize="onVodResize"
@@ -303,25 +392,46 @@ function onVodResize(size: { width: number; height: number }): void {
           </template>
         </TrainingBuilderNotes>
       </section>
-      <TrainingAnimPane
-        v-if="current && animPane && !previewing"
-        :step="current"
-        :selected-id="selectedMarkId"
-        :nodes="animNodes"
-        @close="animPane = false"
-        @select="selectedMarkId = $event"
-        @assign="onAnim"
-        @reorder="onAnimOrder"
-        @place="onAnimPlace"
-        @reveal="onReveal"
-        @preview="onAnimPreview"
-      />
+      <TrainingSideColumn
+        v-if="current && sideOpen && !previewing"
+        :tab="sideTab"
+        @tab="onSideTab"
+        @close="closeSide"
+      >
+        <TrainingPropsPane
+          v-show="sideTab === 'props'"
+          :step="current"
+          :selected-id="selectedMarkId"
+          @awake="builder.wake()"
+        />
+        <TrainingAnimPane
+          v-show="sideTab === 'anim'"
+          embedded
+          :step="current"
+          :selected-id="selectedMarkId"
+          :nodes="animNodes"
+          @close="closeSide"
+          @select="selectedMarkId = $event"
+          @assign="onAnim"
+          @reorder="onAnimOrder"
+          @place="onAnimPlace"
+          @reveal="onReveal"
+          @preview="onAnimPreview"
+          @advance="onAnimAdvance"
+        />
+        <TrainingInteractPane
+          v-show="sideTab === 'interact'"
+          mode="author"
+          :step="current"
+        />
+      </TrainingSideColumn>
       <TrainingTeacherPreview
         v-if="previewing && current"
         :step="current"
         :can-prev="previewCanPrev"
         :can-next="previewCanNext"
         :free="previewFree"
+        stage-behind
         @close="builder.setPreviewing(false)"
         @prev="previewMove(-1)"
         @next="previewMove(1)"

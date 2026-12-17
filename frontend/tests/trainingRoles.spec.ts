@@ -40,5 +40,6 @@ describe('trainingRoles', () => {
     const overlay: TrainingStepOverlay = { kind: 'role', x: 80, y: 70, w: 20 }
     resizeRoleWidth(overlay, 86)
     expect(overlay.w).toBe(16)
+    expect(overlay.x).toBe(78)
   })
 })

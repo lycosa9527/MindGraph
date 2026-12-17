@@ -38,7 +38,7 @@ import { useDiagramImport } from '@/composables/editor/useDiagramImport'
 import { appSidebarInjectionKey } from '@/composables/sidebar/useAppSidebar'
 import { toggleQuickAccessRemote } from '@/composables/sidebar/useQuickAccessRemote'
 import { useSidebarThinkingCoinTaskPromo } from '@/composables/sidebar/useSidebarThinkingCoinTaskPromo'
-import { useSidebarUserMenuLock } from '@/composables/sidebar/useSidebarUserMenuLock'
+import { refreshUserDropdownMenu } from '@/composables/sidebar/useUserDropdownMenu'
 import { usePwaInstall } from '@/composables/usePwaInstall'
 import { useVoiceNotesStore } from '@/stores/voiceNotes'
 import { isMindGraphLandingPath } from '@/utils/canvasBackNavigation'
@@ -56,9 +56,9 @@ if (!sidebarCtx) {
   throw new Error('AppSidebarAccountFooter must be used inside AppSidebar')
 }
 const s = reactive(sidebarCtx)
-const dropdownRef = ref<{ handleOpen?: () => void; handleClose?: () => void } | null>(null)
-const collapsedDropdownRef = ref<{ handleOpen?: () => void; handleClose?: () => void } | null>(null)
-const { onUserMenuVisible } = useSidebarUserMenuLock(dropdownRef, collapsedDropdownRef)
+function onUserMenuVisible(open: boolean): void {
+  if (open) void refreshUserDropdownMenu()
+}
 const route = useRoute()
 const voiceNotesStore = useVoiceNotesStore()
 const showShareSiteModal = ref(false)
@@ -68,8 +68,7 @@ const { openPicker: openDemoMode } = useLibraryDemo()
 const showMindGraphGalleryImport = computed(() => isMindGraphLandingPath(route.path))
 const { showPwaInstall, handlePwaInstall } = usePwaInstall((key) => s.t(key))
 const { promoTitle, promoReward, taskPromoKey, showInviteAccent } = useSidebarThinkingCoinTaskPromo(
-  sidebarCtx.thinkingCoinEarnTasks,
-  () => s.t('thinkingCoins.invitePromo')
+  sidebarCtx.thinkingCoinEarnTasks
 )
 
 const PLATFORM_QUICK_GUIDE_URL = 'https://365.kdocs.cn/l/caSETdpB0Akg'
@@ -213,7 +212,6 @@ function handleVoiceNotes(): void {
 
       <el-dropdown
         v-if="!menuOnly"
-        ref="dropdownRef"
         trigger="click"
         placement="top-end"
         popper-class="user-dropdown-popper"
@@ -341,7 +339,6 @@ function handleVoiceNotes(): void {
       <!-- Floating chip when the sidebar itself is not on the page. -->
       <el-dropdown
         v-else
-        ref="collapsedDropdownRef"
         trigger="click"
         placement="top-end"
         popper-class="user-dropdown-popper"

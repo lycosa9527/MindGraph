@@ -28,18 +28,19 @@ Proprietary License
 import logging
 from collections.abc import Mapping
 from datetime import UTC, datetime
-from typing import Any, Dict, List, Optional, cast
+from typing import Any, Dict, List, Optional
 
+from redis.exceptions import WatchError
 from sqlalchemy import select
 
-from models.domain.auth import Organization
+from models.domain.auth import EXTRA_MEMBER_SEATS_MAX, Organization
 from services.redis.cache.redis_cache_stampede import with_stampede_lock
+from services.redis.cache.redis_hash_fill import EntityHash, invalidate_hash, read_index, warm_hashes
 from services.redis import keys as _keys
 from services.redis.redis_async_client import get_async_redis
 from services.redis.redis_client import is_redis_available
-from services.utils.error_types import REDIS_ERRORS
+from services.utils.error_types import DATABASE_ERRORS, REDIS_ERRORS
 from services.utils.typing_helpers import redis_hash_to_str
-from utils.auth.school_tier_defs import EXTRA_MEMBER_SEATS_MAX
 from utils.db.session_open import system_rls_session
 
 logger = logging.getLogger(__name__)
@@ -47,6 +48,18 @@ ORG_CACHE_TTL = _keys.TTL_ORG
 # Hashes written before this field existed must miss and reload, or @-mentions
 # keep a blank alias until the 24h TTL expires.
 _ORG_HASH_SCHEMA_FIELD = "show_chain_of_thought_oto"
+# Bumped when expires_at moved to UTC digits, so a hash from the old clock reloads.
+_ORG_EXPIRES_CLOCK_FIELD = "expires_clock"
+
+
+def _org_keys(org_id: int, code: str | None, invite_code: str | None) -> list[str]:
+    """Return the primary hash followed by any previous lookup keys."""
+    keys = [_keys.ORG_BY_ID.format(org_id=org_id)]
+    if code:
+        keys.append(_keys.ORG_BY_CODE.format(code=code))
+    if invite_code:
+        keys.append(_keys.ORG_BY_INVITE.format(invite_code=invite_code))
+    return keys
 
 
 class OrganizationCache:
@@ -56,9 +69,6 @@ class OrganizationCache:
     Provides fast organization lookups with automatic database fallback.
     Uses write-through pattern: database is source of truth, Redis is cache.
     """
-
-    def __init__(self):
-        """Initialize OrganizationCache instance."""
 
     def _serialize_org(self, org: Organization) -> Dict[str, str]:
         """
@@ -84,6 +94,7 @@ class OrganizationCache:
             "invitation_code": str(getattr(org, "invitation_code", None) or ""),
             "created_at": created_at_val.isoformat() if created_at_val else "",
             "expires_at": expires_at_val.isoformat() if expires_at_val else "",
+            _ORG_EXPIRES_CLOCK_FIELD: "utc",
             "is_active": "1" if is_active_val else "0",
             "school_tier": str(getattr(org, "school_tier", None) or "trial"),
             "extra_member_seats": str(int(getattr(org, "extra_member_seats", 0) or 0)),
@@ -99,7 +110,8 @@ class OrganizationCache:
 
     def _hash_schema_current(self, data: Mapping[Any, Any]) -> bool:
         """False when a cached hash predates the current org fields."""
-        return _ORG_HASH_SCHEMA_FIELD in redis_hash_to_str(data)
+        normalized = redis_hash_to_str(data)
+        return _ORG_HASH_SCHEMA_FIELD in normalized and _ORG_EXPIRES_CLOCK_FIELD in normalized
 
     def _deserialize_org(self, data: dict[bytes | str, bytes | str]) -> Organization:
         """
@@ -180,52 +192,47 @@ class OrganizationCache:
         return org
 
     async def _read_cached_by_id(self, org_id: int) -> Optional[Organization]:
-        """Re-read cached org hash by ID without DB fallback (G6 loser path)."""
-        redis = get_async_redis()
-        if redis is None:
+        """Read a current hash only. Leave PostgreSQL fallback to the caller."""
+        if not is_redis_available():
             return None
+        key = _keys.ORG_BY_ID.format(org_id=org_id)
         try:
-            cached = await redis.hgetall(_keys.ORG_BY_ID.format(org_id=org_id))
-        except REDIS_ERRORS:
-            return None
-        if not cached or not self._hash_schema_current(cached):
-            return None
-        try:
-            return self._deserialize_org(cached)
-        except REDIS_ERRORS:
-            return None
+            redis = get_async_redis()
+            if redis is None:
+                return None
+            cached = await redis.hgetall(key)
+            if not cached:
+                return None
+            if self._hash_schema_current(cached):
+                row = self._deserialize_org(cached)
+                if row.id == org_id:
+                    return row
+            await redis.delete(key)
+        except REDIS_ERRORS as exc:
+            logger.debug("[OrganizationCache] Read failed for ID %s: %s", org_id, exc)
+        return None
 
     async def _read_cached_by_code(self, code: str) -> Optional[Organization]:
-        """Re-read cached org via code index (G6 loser path)."""
-        redis = get_async_redis()
-        if redis is None:
+        """Validate the secondary index against the cached code."""
+        if not is_redis_available():
             return None
-        try:
-            org_id_str = await redis.get(_keys.ORG_BY_CODE.format(code=code))
-        except REDIS_ERRORS:
-            return None
-        if not org_id_str:
-            return None
-        try:
-            return await self._read_cached_by_id(int(org_id_str))
-        except (ValueError, TypeError):
-            return None
+        return await read_index(
+            get_async_redis(),
+            _keys.ORG_BY_CODE.format(code=code),
+            self._read_cached_by_id,
+            lambda row: row.code == code,
+        )
 
     async def _read_cached_by_invite(self, invite_code: str) -> Optional[Organization]:
-        """Re-read cached org via invitation index (G6 loser path)."""
-        redis = get_async_redis()
-        if redis is None:
+        """Validate the secondary index against the cached invitation_code."""
+        if not is_redis_available():
             return None
-        try:
-            org_id_str = await redis.get(_keys.ORG_BY_INVITE.format(invite_code=invite_code))
-        except REDIS_ERRORS:
-            return None
-        if not org_id_str:
-            return None
-        try:
-            return await self._read_cached_by_id(int(org_id_str))
-        except (ValueError, TypeError):
-            return None
+        return await read_index(
+            get_async_redis(),
+            _keys.ORG_BY_INVITE.format(invite_code=invite_code),
+            self._read_cached_by_id,
+            lambda row: row.invitation_code == invite_code,
+        )
 
     async def _query_database(
         self,
@@ -302,316 +309,62 @@ class OrganizationCache:
         return await with_stampede_lock(cache_key, _loader, _reader)
 
     async def get_by_id(self, org_id: int) -> Optional[Organization]:
-        """
-        Get organization by ID with cache lookup and database fallback.
-
-        Args:
-            org_id: Organization ID
-
-        Returns:
-            Organization object or None if not found
-        """
-        if not is_redis_available():
-            logger.debug("[OrgCache] Redis unavailable, loading org ID %s from database", org_id)
-            return await self._load_from_database(org_id=org_id)
-
-        redis = get_async_redis()
-        if not redis:
-            return await self._load_from_database(org_id=org_id)
-
-        try:
-            key = _keys.ORG_BY_ID.format(org_id=org_id)
-            cached = await redis.hgetall(key)
-
-            if cached and not self._hash_schema_current(cached):
-                logger.debug(
-                    "[OrgCache] Stale org hash for ID %s, reloading from database",
-                    org_id,
-                )
-                return await self._load_from_database(org_id=org_id)
-
-            if cached:
-                try:
-                    org = self._deserialize_org(cached)
-                    return org
-                except (KeyError, ValueError, TypeError) as e:
-                    logger.error(
-                        "[OrgCache] Corrupted cache for org ID %s: %s",
-                        org_id,
-                        e,
-                        exc_info=True,
-                    )
-                    try:
-                        await redis.delete(key)
-                    except REDIS_ERRORS as exc:
-                        logger.debug(
-                            "Corrupted org cache entry deletion failed for org ID %s: %s",
-                            org_id,
-                            exc,
-                        )
-                    return await self._load_from_database(org_id=org_id)
-        except REDIS_ERRORS as exc:
-            logger.warning(
-                "[OrgCache] Redis error for org ID %s, falling back to database: %s",
-                org_id,
-                exc,
-            )
-            return await self._load_from_database(org_id=org_id)
-
-        logger.debug("[OrgCache] Cache miss for org ID %s, loading from database", org_id)
-        return await self._load_from_database(org_id=org_id)
+        """Load by primary key with a database fallback."""
+        cached = await self._read_cached_by_id(org_id)
+        return cached if cached is not None else await self._load_from_database(org_id=org_id)
 
     async def get_by_code(self, code: str) -> Optional[Organization]:
-        """
-        Get organization by code with cache lookup and database fallback.
-
-        Args:
-            code: Organization code
-
-        Returns:
-            Organization object or None if not found
-        """
-        if not is_redis_available():
-            logger.debug(
-                "[OrgCache] Redis unavailable, loading org by code %s from database",
-                code,
-            )
-            return await self._load_from_database(code=code)
-
-        redis = get_async_redis()
-        if not redis:
-            return await self._load_from_database(code=code)
-
-        try:
-            index_key = _keys.ORG_BY_CODE.format(code=code)
-            org_id_str = await redis.get(index_key)
-
-            if org_id_str:
-                try:
-                    org_id = int(org_id_str)
-                    return await self.get_by_id(org_id)
-                except (ValueError, TypeError) as e:
-                    logger.error("[OrgCache] Invalid org ID in code index for %s: %s", code, e)
-                    try:
-                        await redis.delete(index_key)
-                    except REDIS_ERRORS as exc:
-                        logger.debug(
-                            "Corrupted org code index deletion failed for code %s: %s",
-                            code,
-                            exc,
-                        )
-                    return await self._load_from_database(code=code)
-        except REDIS_ERRORS as e:
-            logger.warning(
-                "[OrgCache] Redis error for code %s, falling back to database: %s",
-                code,
-                e,
-            )
-            return await self._load_from_database(code=code)
-
-        logger.debug("[OrgCache] Cache miss for org code %s, loading from database", code)
-        return await self._load_from_database(code=code)
+        """Load by code; a stale or missing index must query that same column."""
+        cached = await self._read_cached_by_code(code)
+        return cached if cached is not None else await self._load_from_database(code=code)
 
     async def get_by_invitation_code(self, invite_code: str) -> Optional[Organization]:
-        """
-        Get organization by invitation code with cache lookup and database fallback.
+        """Load by invitation_code; a stale or missing index must query that same column."""
+        cached = await self._read_cached_by_invite(invite_code)
+        return cached if cached is not None else await self._load_from_database(invite_code=invite_code)
 
-        Args:
-            invite_code: Invitation code
-
-        Returns:
-            Organization object or None if not found
-        """
-        if not is_redis_available():
-            masked_invite = f"{invite_code[:8]}***" if len(invite_code) >= 8 else "***"
-            logger.debug(
-                "[OrgCache] Redis unavailable, loading org by invitation code %s from database",
-                masked_invite,
-            )
-            return await self._load_from_database(invite_code=invite_code)
-
-        redis = get_async_redis()
-        if not redis:
-            return await self._load_from_database(invite_code=invite_code)
-
-        try:
-            index_key = _keys.ORG_BY_INVITE.format(invite_code=invite_code)
-            org_id_str = await redis.get(index_key)
-
-            if org_id_str:
-                try:
-                    org_id = int(org_id_str)
-                    return await self.get_by_id(org_id)
-                except (ValueError, TypeError) as e:
-                    masked_invite = f"{invite_code[:8]}***" if len(invite_code) >= 8 else "***"
-                    logger.error(
-                        "[OrgCache] Invalid org ID in invite index for %s: %s",
-                        masked_invite,
-                        e,
-                    )
-                    try:
-                        await redis.delete(index_key)
-                    except REDIS_ERRORS as exc:
-                        logger.debug("Corrupted org invite index deletion failed: %s", exc)
-                    return await self._load_from_database(invite_code=invite_code)
-        except REDIS_ERRORS as e:
-            masked_invite = f"{invite_code[:8]}***" if len(invite_code) >= 8 else "***"
-            logger.warning(
-                "[OrgCache] Redis error for invitation code %s, falling back to database: %s",
-                masked_invite,
-                e,
-            )
-            return await self._load_from_database(invite_code=invite_code)
-
-        masked_invite = f"{invite_code[:8]}***" if len(invite_code) >= 8 else "***"
-        logger.debug(
-            "[OrgCache] Cache miss for invitation code %s, loading from database",
-            masked_invite,
-        )
-        return await self._load_from_database(invite_code=invite_code)
+    def _entry(self, org: Organization) -> EntityHash:
+        """Derive lookup keys from the exact fields stored in the hash."""
+        fields = self._serialize_org(org)
+        indexes: dict[str, str] = {}
+        if fields["code"]:
+            indexes["code"] = _keys.ORG_BY_CODE.format(code=fields["code"])
+        if fields["invitation_code"]:
+            indexes["invitation_code"] = _keys.ORG_BY_INVITE.format(invite_code=fields["invitation_code"])
+        return EntityHash(_keys.ORG_BY_ID.format(org_id=fields["id"]), fields, indexes, ORG_CACHE_TTL)
 
     async def cache_org(self, org: Organization) -> bool:
-        """
-        Cache organization in Redis (non-blocking).
-
-        Writes the org hash and all lookup indexes in a single pipeline
-        to avoid multiple round-trips.
-
-        Args:
-            org: Organization SQLAlchemy model instance
-
-        Returns:
-            True if cached successfully, False otherwise
-        """
+        """Fill from a read or creation without overwriting a later update."""
         if not is_redis_available():
-            logger.debug("[OrgCache] Redis unavailable, skipping cache write")
             return False
-
-        redis_client = get_async_redis()
-        if not redis_client:
-            logger.debug("[OrgCache] Redis client unavailable, skipping cache write")
-            return False
-
         try:
-            org_dict = self._serialize_org(org)
-
-            org_id = int(getattr(org, "id", 0))
-            org_code = getattr(org, "code", None)
-            org_invite = getattr(org, "invitation_code", None)
-
-            org_key = _keys.ORG_BY_ID.format(org_id=org_id)
-
-            async with redis_client.pipeline(transaction=False) as pipe:
-                # DELETE before HSET to clear any stale key with wrong type.
-                pipe.delete(org_key)
-                pipe.hset(org_key, mapping=cast(Mapping[Any, Any], org_dict))
-                pipe.expire(org_key, ORG_CACHE_TTL)
-                if org_code:
-                    pipe.set(_keys.ORG_BY_CODE.format(code=org_code), str(org_id), ex=ORG_CACHE_TTL)
-                if org_invite:
-                    pipe.set(
-                        _keys.ORG_BY_INVITE.format(invite_code=org_invite),
-                        str(org_id),
-                        ex=ORG_CACHE_TTL,
-                    )
-                await pipe.execute()
-
-            if org_invite and len(org_invite) >= 8:
-                masked_invite = f"{org_invite[:8]}***"
-            else:
-                masked_invite = "***"
-            logger.debug(
-                "[OrgCache] Cached org indexes: code %s, invite %s -> ID %s",
-                org_code,
-                masked_invite,
-                org_id,
-            )
-
-            return True
+            return await self._entry(org).store(get_async_redis(), replace=False)
         except REDIS_ERRORS as exc:
-            logger.warning("[OrgCache] Failed to cache org ID %s: %s", getattr(org, "id", "?"), exc)
+            logger.warning("[OrganizationCache] Fill failed for ID %s: %s", org.id, exc)
             return False
 
     async def bulk_cache_orgs(self, orgs: List[Organization]) -> int:
-        """Cache many organizations in a single Redis pipeline (G9).
-
-        Mirror of :meth:`RedisUserCache.bulk_cache_users` for the org cache.
-        Issues one ``MULTI`` round-trip per *batch* (delete + hset + expire +
-        code/invite indexes) so the startup loader is bounded by network
-        latency once per batch instead of once per row.
-        """
-        if not orgs:
-            return 0
-        if not is_redis_available():
-            logger.debug("[OrgCache] Redis unavailable, skipping bulk cache write")
-            return 0
-        redis_client = get_async_redis()
-        if not redis_client:
-            logger.debug("[OrgCache] Redis client unavailable, skipping bulk cache write")
-            return 0
-
-        prepared: List[tuple] = []
-        for org in orgs:
-            try:
-                prepared.append(
-                    (
-                        int(getattr(org, "id", 0)),
-                        self._serialize_org(org),
-                        getattr(org, "code", None),
-                        getattr(org, "invitation_code", None),
-                    )
-                )
-            except REDIS_ERRORS as exc:
-                logger.warning(
-                    "[OrgCache] Skipping org %s in bulk write: %s",
-                    getattr(org, "id", "?"),
-                    exc,
-                )
-
-        if not prepared:
-            return 0
-
-        try:
-            async with redis_client.pipeline(transaction=False) as pipe:
-                for org_id, org_dict, code, invite in prepared:
-                    org_key = _keys.ORG_BY_ID.format(org_id=org_id)
-                    pipe.delete(org_key)
-                    pipe.hset(org_key, mapping=cast(Mapping[Any, Any], org_dict))
-                    pipe.expire(org_key, ORG_CACHE_TTL)
-                    if code:
-                        pipe.set(
-                            _keys.ORG_BY_CODE.format(code=code),
-                            str(org_id),
-                            ex=ORG_CACHE_TTL,
-                        )
-                    if invite:
-                        pipe.set(
-                            _keys.ORG_BY_INVITE.format(invite_code=invite),
-                            str(org_id),
-                            ex=ORG_CACHE_TTL,
-                        )
-                await pipe.execute()
-        except REDIS_ERRORS as exc:
-            logger.warning("[OrgCache] Bulk pipeline execute failed: %s", exc)
-            return 0
-
-        return len(prepared)
+        """Warm a page of rows using the same conditions as read-through fills."""
+        return await warm_hashes(get_async_redis(), (self._entry(row) for row in orgs))
 
     async def invalidate(
         self,
         org_id: int,
         code: Optional[str] = None,
         invite_code: Optional[str] = None,
+        *,
+        deleted: bool = False,
     ) -> bool:
         """
         Invalidate organization cache entries (non-blocking).
 
-        Deletes org hash and all lookup indexes in a single DELETE command.
+        Atomically remove the hash and only indexes still owned by this organization.
 
         Args:
             org_id: Organization ID (always delete main hash)
             code: Organization code for index deletion (use pre-update value)
             invite_code: Invitation code for index deletion (use pre-update value)
+            deleted: Block stale fills for one cache lifetime after a hard delete.
 
         Returns:
             True if invalidated successfully, False otherwise
@@ -625,13 +378,8 @@ class OrganizationCache:
             return False
 
         try:
-            keys_to_delete = [_keys.ORG_BY_ID.format(org_id=org_id)]
-            if code:
-                keys_to_delete.append(_keys.ORG_BY_CODE.format(code=code))
-            if invite_code:
-                keys_to_delete.append(_keys.ORG_BY_INVITE.format(invite_code=invite_code))
-
-            await redis_client.delete(*keys_to_delete)
+            keys_to_delete = _org_keys(org_id, code, invite_code)
+            await invalidate_hash(redis_client, keys_to_delete, org_id, ORG_CACHE_TTL if deleted else 0)
             logger.info("[OrgCache] Invalidated cache for org ID %s", org_id)
             return True
         except REDIS_ERRORS as exc:
@@ -639,20 +387,34 @@ class OrganizationCache:
             return False
 
     async def write_through(self, org: Organization, old_code: Optional[str], old_invite: Optional[str]) -> bool:
-        """
-        Write-through: invalidate old entries then cache updated org.
-        Call only after successful db.commit(). Database is source of truth.
+        """Publish the current committed row, never the request's pre-edit snapshot.
 
-        Args:
-            org: Session-attached Organization after db.refresh()
-            old_code: Code before update (for index invalidation)
-            old_invite: Invitation code before update (for index invalidation)
-
-        Returns:
-            True if cache updated successfully
+        Watch before reading PostgreSQL so a delayed publisher cannot undo a
+        newer publication. On contention reload once, then let the caller evict.
         """
-        await self.invalidate(int(getattr(org, "id", 0)), old_code, old_invite)
-        return await self.cache_org(org)
+        if not is_redis_available():
+            return False
+        org_id = org.id
+        keys = _org_keys(org_id, old_code, old_invite)
+        for _ in range(2):
+            try:
+                async with get_async_redis().pipeline(transaction=True) as pipe:
+                    await pipe.watch(keys[0])
+                    async with system_rls_session() as db:
+                        current = await db.get(Organization, org_id)
+                    if current is None:
+                        return False
+                    pipe.multi()
+                    await invalidate_hash(pipe, keys, org_id, 0)
+                    await self._entry(current).store(pipe, replace=True)
+                    results = await pipe.execute()
+                    return bool(results[-1])
+            except WatchError:
+                continue
+            except (*DATABASE_ERRORS, *REDIS_ERRORS) as exc:
+                logger.warning("[OrgCache] Failed to publish committed org ID %s: %s", org_id, exc)
+                return False
+        return False
 
     async def recover_after_failed_write_through(
         self,

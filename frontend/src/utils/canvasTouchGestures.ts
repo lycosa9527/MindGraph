@@ -1,6 +1,5 @@
 /**
- * Classroom IFP / e-blackboard multi-touch classification.
- * No rotate — pinch, pan, swipe, tap, hold, and node slashes.
+ * Touch classification for pinch, pan, swipe, tap, hold, and node slashes.
  */
 
 export const TOUCH_GESTURE = {
@@ -218,7 +217,7 @@ function slashCrossesNode(
   return xMid !== null && xMid >= rect.left - pad && xMid <= rect.right + pad
 }
 
-/** Classroom board: either horizontal direction deletes; either vertical direction adds a sibling. */
+/** Tablet / board and mouse: either horizontal direction deletes; either vertical direction adds a sibling. */
 function slashActionOf(dx: number, dy: number): NodeSlashAction | null {
   const absX = Math.abs(dx)
   const absY = Math.abs(dy)
@@ -230,7 +229,7 @@ function slashActionOf(dx: number, dy: number): NodeSlashAction | null {
 }
 
 /**
- * Classroom-board cut.
+ * Tablet / board and mouse cut.
  * Left or right deletes every node it crosses. Up or down adds one same-level node
  * on the first node the stroke hits. Null when it is not a cut.
  */
@@ -267,7 +266,7 @@ const SLASH_TRAIL_COLOR: Record<NodeSlashAction, string> = {
   sibling: '#14b8a6',
 }
 
-/** Brief stroke so a classroom slash is visible after the finger lifts. */
+/** Brief stroke so a slash is visible after the finger or pointer lifts. */
 export function flashNodeSlash(
   host: HTMLElement,
   points: TouchPoint[],

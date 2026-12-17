@@ -504,11 +504,10 @@ auto-complete - user has dimension but no topic (generate topic and children)
 
         rag_context_block = ""
         package_rag_active = False
-        personal_package_id = None
+        scope = None
         if user_id and (diagram_id or knowledge_package_id):
             try:
                 async with user_rls_session(int(user_id)) as scope_db:
-                    scope = None
                     if diagram_id:
                         scope = await resolve_diagram_rag_scope(scope_db, int(user_id), str(diagram_id))
                     # A saved diagram's column wins. The request id only fills a
@@ -519,8 +518,7 @@ auto-complete - user has dimension but no topic (generate topic and children)
                             int(user_id),
                             int(knowledge_package_id),
                         )
-                personal_package_id = personal_package_id_for_scope(scope)
-                if personal_package_id is not None:
+                if personal_package_id_for_scope(scope) is not None:
                     use_rag = False
                     package_rag_active = True
                 elif rag_document_ids or use_rag or rag_top_k:
@@ -528,11 +526,11 @@ auto-complete - user has dimension but no topic (generate topic and children)
             except LLM_PIPELINE_ERRORS as e:
                 logger.warning("[RAG] Failed to resolve package scope for diagram %s: %s", diagram_id, e)
 
-        if personal_package_id is not None and user_id:
+        if package_rag_active and scope is not None and user_id:
             rag_context_block = await asyncio.to_thread(
                 personal_context_block,
                 int(user_id),
-                int(personal_package_id),
+                scope,
                 expand_label or generation_prompt,
             )
 

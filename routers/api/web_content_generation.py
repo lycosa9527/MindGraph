@@ -44,12 +44,14 @@ from services.features.voice_notes_markdown import strip_voice_notes_markdown_me
 from services.knowledge.document_processor import DocumentProcessor
 from services.knowledge.doc_summary_ingest import DocSummaryIngestService
 from services.knowledge.doc_summary_limits import (
+    DOC_SUMMARY_MAX_INPUT_CHARS,
     DocSummaryContentTooLongError,
     DocSummaryStorageConflictError,
     content_exceeds_model_input,
     content_too_long_detail,
     storage_conflict_detail,
 )
+from services.knowledge.extension_video_lesson import video_mindmap_binding
 from services.knowledge.vision_mindmap import (
     VISION_MINDMAP_CALL_ERRORS,
     detect_and_rebuild_mindmap_from_image,
@@ -341,17 +343,19 @@ async def persist_doc_summary_web_extract_for_diagram(
     page_url: Optional[str],
     language: Optional[str],
     http_request_id: Optional[str],
+    source_kind: str = "web",
 ) -> None:
-    """Bind web extract to the diagram's Document Summary session (COS + PG).
+    """Bind the mind map source to the diagram's Document Summary session.
 
-    Best-effort: never raises to the PNG response path. Failures are logged so
-    the mind-map download still succeeds when extract persistence fails.
+    A page stays a web extract. A video transcript is stored as a document.
+    Best-effort: a store failure does not fail the PNG response.
     """
     text = (page_content or "").strip()
     if not text or not diagram_id:
         return
 
-    title = (page_title or "").strip() or "web"
+    kind = "video" if source_kind == "video" else "web"
+    title = (page_title or "").strip() or ("视频转写" if kind == "video" else "web")
     try:
         async with user_rls_session(user_id) as db:
             packages = KnowledgePackageService(db, user_id)
@@ -365,19 +369,21 @@ async def persist_doc_summary_web_extract_for_diagram(
                 package_id=package.id,
                 content=text,
                 title=title,
-                source_kind="web",
+                source_kind=kind,
                 page_url=page_url,
                 language=language,
             )
         logger.info(
-            "[DocSummary] Web extract stored for diagram=%s package user=%s request_id=%s",
+            "[DocSummary] Extract stored source=%s diagram=%s package user=%s request_id=%s",
+            kind,
             diagram_id,
             user_id,
             http_request_id or "none",
         )
     except _DOC_SUMMARY_WEB_PERSIST_ERRORS as exc:
         logger.warning(
-            "[DocSummary] Web extract store failed diagram=%s user=%s request_id=%s: %s",
+            "[DocSummary] Extract store failed source=%s diagram=%s user=%s request_id=%s: %s",
+            kind,
             diagram_id,
             user_id,
             http_request_id or "none",
@@ -400,7 +406,7 @@ async def generate_from_web_content(
     req: WebContentGenerateRequest,
     request: Request,
     current_user: Optional[User] = Depends(get_current_user_or_api_key),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Generate a mind map specification from extracted web page text (mind map only).
@@ -429,7 +435,7 @@ async def canvas_generate_mindmap_from_document(
     req: CanvasDocumentMindmapRequest,
     request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Canvas document summary panel — text paste, uploaded doc, or web URL."""
     await assert_student_ai_capability(db, current_user, request, "file_generate")
@@ -456,7 +462,7 @@ async def canvas_generate_mindmap_from_document_file(
     language: str = Form("zh"),
     diagram_type: Optional[str] = Form(None),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Canvas document summary panel — extract PDF/DOCX text then generate the open diagram type."""
     await assert_student_ai_capability(db, current_user, request, "file_generate")
@@ -487,7 +493,7 @@ async def canvas_generate_mindmap_from_document_file(
 
         page_title = (file.filename or "Document").strip()[:500]
         return await _generate_mindmap_from_resolved_content(
-            page_content=extracted.strip()[:32000],
+            page_content=extracted.strip()[:DOC_SUMMARY_MAX_INPUT_CHARS],
             language=language,
             content_format="text/plain",
             page_title=page_title,
@@ -515,11 +521,11 @@ async def canvas_generate_mindmap_from_image(
     generation_instructions: Optional[str] = Form(None),
     diagram_type: Optional[str] = Form(None),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Vision auto-detect hand-drawn mind maps; else OCR text then generate.
 
-    When the image is a mind/concept map, ``qwen3.6-flash`` (``DASHSCOPE_VISION_MODEL``)
+    When the image is a mind/concept map, ``qwen3.8-flash`` (``DASHSCOPE_VISION_MODEL``)
     rebuilds ``topic`` + ``children``. Otherwise falls back to OCR → text generation.
     Optional ``diagram_id`` + ``apply_to_library`` writes the rebuilt spec to the library
     and wakes desktop Kitty to reload.
@@ -618,7 +624,7 @@ async def canvas_generate_mindmap_from_image(
             raise HTTPException(status_code=422, detail="No text extracted from image")
 
         generated = await _generate_mindmap_from_resolved_content(
-            page_content=extracted.strip()[:32000],
+            page_content=extracted.strip()[:DOC_SUMMARY_MAX_INPUT_CHARS],
             language=language,
             content_format="text/plain",
             page_title=page_title,
@@ -649,7 +655,7 @@ async def canvas_generate_mindmap_from_package(
     req: GenerateMindmapFromPackageRequest,
     request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Generate mind map from a Document Summary package (extracted markdown or RAG)."""
     await assert_student_ai_capability(db, current_user, request, "file_generate")
@@ -663,8 +669,8 @@ async def canvas_generate_mindmap_from_package(
     rag_scope = None
 
     try:
-        async with actor_rls_session(current_user) as db:
-            pkg_service = KnowledgePackageService(db, user_id)
+        async with actor_rls_session(current_user) as session:
+            pkg_service = KnowledgePackageService(session, user_id)
             package = await pkg_service.resolve_package_for_mindmap_generate(
                 package_id=int(req.package_id) if req.package_id else None,
                 diagram_id=str(req.diagram_id) if req.diagram_id else None,
@@ -672,7 +678,7 @@ async def canvas_generate_mindmap_from_package(
 
             # Document Summary lite: collect extract metas only (COS/LLM outside session).
             if package is not None and package.source == "doc_summary":
-                ingest_service = DocSummaryIngestService(db, user_id)
+                ingest_service = DocSummaryIngestService(session, user_id)
                 lite_package_id = int(package.id)
                 lite_candidates = await ingest_service.list_completed_extract_candidates(lite_package_id)
                 path = "lite"
@@ -684,10 +690,10 @@ async def canvas_generate_mindmap_from_package(
             elif not config.FEATURE_KNOWLEDGE_SPACE:
                 raise HTTPException(status_code=403, detail="Knowledge Space is disabled")
             elif req.package_id:
-                rag_scope = await resolve_package_rag_scope_by_id(db, user_id, int(req.package_id))
+                rag_scope = await resolve_package_rag_scope_by_id(session, user_id, int(req.package_id))
                 path = "rag"
             else:
-                rag_scope = await resolve_diagram_rag_scope(db, user_id, str(req.diagram_id))
+                rag_scope = await resolve_diagram_rag_scope(session, user_id, str(req.diagram_id))
                 path = "rag"
     except ValueError as exc:
         logger.warning("[DocSummary] generate resolve denied user=%s: %s", user_id, exc)
@@ -702,18 +708,19 @@ async def canvas_generate_mindmap_from_package(
     if path == "lite":
         assert lite_package_id is not None
         try:
-            markdown = await DocSummaryIngestService.read_candidates_markdown(
+            extract = await DocSummaryIngestService.read_candidates_markdown(
                 lite_package_id,
                 lite_candidates,
             )
         except DocSummaryStorageConflictError as exc:
             if exc.document_id is not None:
                 try:
-                    async with actor_rls_session(current_user) as db:
-                        ingest_service = DocSummaryIngestService(db, user_id)
+                    async with actor_rls_session(current_user) as session:
+                        ingest_service = DocSummaryIngestService(session, user_id)
                         await ingest_service.reconcile_conflict_document(
                             exc.package_id,
                             exc.document_id,
+                            exc.object_id,
                         )
                 except (ValueError, *DATABASE_ERRORS) as reconcile_exc:
                     logger.error(
@@ -721,6 +728,7 @@ async def canvas_generate_mindmap_from_package(
                         user_id,
                         reconcile_exc,
                     )
+                    raise HTTPException(status_code=503, detail="Storage temporarily unavailable") from reconcile_exc
             raise HTTPException(
                 status_code=409,
                 detail=storage_conflict_detail(
@@ -735,8 +743,9 @@ async def canvas_generate_mindmap_from_package(
                 detail="Storage temporarily unavailable",
             ) from exc
 
-        if not markdown:
+        if not extract:
             raise HTTPException(status_code=422, detail="No extracted content in package yet")
+        markdown, _ = extract
         if content_exceeds_model_input(len(markdown)):
             raise HTTPException(
                 status_code=413,
@@ -862,10 +871,16 @@ async def web_content_mindmap_png(
             persist_usage=False,
         )
 
+    page_content, prompt_kind, persist_kind = video_mindmap_binding(
+        req.source_kind,
+        req.page_title or "",
+        req.page_content,
+    )
+    language = coerce_generation_language(req.language, page_content, req.page_title or "")
     agent = WebContentMindMapAgent(model="express")
     result = await agent.generate_from_page_content(
-        page_content=req.page_content.strip(),
-        language=req.language,
+        page_content=page_content,
+        language=language,
         content_format=req.content_format,
         page_title=req.page_title,
         page_url=req.page_url,
@@ -874,6 +889,7 @@ async def web_content_mindmap_png(
         request_type="diagram_generation",
         endpoint_path="/api/web_content_mindmap_png",
         http_request_id=http_request_id,
+        source_kind=prompt_kind,
     )
 
     if not result.get("success"):
@@ -905,7 +921,7 @@ async def web_content_mindmap_png(
             user_id,
             title,
             diagram_data,
-            req.language,
+            language,
             http_request_id,
             organization_id,
             source_channel=save_source,
@@ -960,11 +976,12 @@ async def web_content_mindmap_png(
         await persist_doc_summary_web_extract_for_diagram(
             user_id=int(user_id),
             diagram_id=saved_diagram_id,
-            page_content=req.page_content,
+            page_content=page_content,
             page_title=req.page_title,
             page_url=req.page_url,
-            language=req.language,
+            language=language,
             http_request_id=http_request_id,
+            source_kind=persist_kind,
         )
 
     return Response(

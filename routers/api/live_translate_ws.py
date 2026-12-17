@@ -21,7 +21,6 @@ All Rights Reserved
 Proprietary License
 """
 
-import contextlib
 import json
 import logging
 
@@ -39,6 +38,7 @@ from utils.ws_limits import (
     DEFAULT_MAX_WS_MESSAGES_PER_SECOND,
     DEFAULT_MAX_WS_TEXT_BYTES,
     WebsocketMessageRateLimiter,
+    close_websocket_quietly,
     inbound_text_exceeds_limit,
     receive_websocket_text_frame,
     safe_websocket_send_text,
@@ -66,12 +66,12 @@ async def canvas_translate_websocket(websocket: WebSocket) -> None:
     user, auth_error = await authenticate_websocket_user(websocket)
     if auth_error or user is None:
         logger.warning("[CanvasTranslate] Auth rejected: %s", auth_error)
-        await websocket.close(code=4001, reason=auth_error or "Authentication failed")
+        await close_websocket_quietly(websocket, 4001, auth_error or "Authentication failed")
         return
 
     if not is_admin(user):
         logger.warning("[CanvasTranslate] Non-admin access denied for user_id=%s", user.id)
-        await websocket.close(code=4003, reason="Admin access required")
+        await close_websocket_quietly(websocket, 4003, "Admin access required")
         return
 
     if await close_ws_if_origin_disallowed(websocket, "CanvasTranslate"):
@@ -89,10 +89,8 @@ async def canvas_translate_websocket(websocket: WebSocket) -> None:
         return
     except BACKGROUND_INFRA_ERRORS:
         logger.exception("[CanvasTranslate] Unhandled error after accept")
-        with contextlib.suppress(Exception):
-            await safe_websocket_send_text(websocket, translate_error_json("internal", "Translation session error"))
-        with contextlib.suppress(Exception):
-            await websocket.close(code=1011)
+        await safe_websocket_send_text(websocket, translate_error_json("internal", "Translation session error"))
+        await close_websocket_quietly(websocket, 1011)
 
 
 async def _canvas_translate_session(websocket: WebSocket, user: object) -> None:
@@ -106,24 +104,24 @@ async def _canvas_translate_session(websocket: WebSocket, user: object) -> None:
 
     if inbound_text_exceeds_limit(raw, DEFAULT_MAX_WS_TEXT_BYTES):
         await safe_websocket_send_text(websocket, translate_error_json("too_large", "Message too large"))
-        await websocket.close(code=1009)
+        await close_websocket_quietly(websocket, 1009)
         return
 
     try:
         start_msg = json.loads(raw)
     except json.JSONDecodeError:
         await safe_websocket_send_text(websocket, translate_error_json("invalid_json", "Invalid JSON"))
-        await websocket.close(code=4400)
+        await close_websocket_quietly(websocket, 4400)
         return
 
     if start_msg.get("type") != "start":
         await safe_websocket_send_text(websocket, translate_error_json("bad_start", "Expected type start"))
-        await websocket.close(code=4400)
+        await close_websocket_quietly(websocket, 4400)
         return
 
     if not rate_limiter.allow():
         await safe_websocket_send_text(websocket, translate_error_json("rate_limit", "Too many messages"))
-        await websocket.close(code=8429)
+        await close_websocket_quietly(websocket, 8429)
         return
 
     source_lang, target_lang = _parse_start_options(start_msg)

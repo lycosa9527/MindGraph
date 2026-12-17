@@ -28,8 +28,7 @@ from services.auth.tsec.config import (
 )
 from services.features.vod.credentials import vod_credentials_configured
 from services.infrastructure.process.fatal_process_exit import fatal_startup_exit
-from services.markets.alipay_certs import cert_bundle_present
-from services.markets.alipay_settings import resolve_alipay_cert_dir
+from services.markets.alipay_settings import alipay_config_problems
 from utils.dify_mindmate_user_id import describe_mindmate_dify_user_prefix_error
 from utils.public_hosts import CANONICAL_PUBLIC_ORIGIN
 
@@ -191,26 +190,25 @@ def _oauth_gaps() -> list[StartupEnvGap]:
 
 
 def _markets_gap() -> StartupEnvGap | None:
-    if not _truthy("FEATURE_MARKETS"):
+    markets_on = _truthy("FEATURE_MARKETS")
+    thinking_coins_on = _truthy("FEATURE_THINKING_COINS")
+    if not markets_on and not thinking_coins_on:
         return None
-    missing: list[str] = []
-    app_id = _raw("ALIPAY_APP_ID")
-    if _unusable("ALIPAY_APP_ID"):
-        missing.append("ALIPAY_APP_ID")
-    if _unusable("ALIPAY_NOTIFY_BASE_URL"):
-        missing.append("ALIPAY_NOTIFY_BASE_URL=https://your-public-host")
-    keys_ready = not _unusable("ALIPAY_APP_PRIVATE_KEY") and not _unusable("ALIPAY_ALIPAY_PUBLIC_KEY")
-    certs_ready = bool(app_id) and not _is_template(app_id) and cert_bundle_present(resolve_alipay_cert_dir(), app_id)
-    if not keys_ready and not certs_ready:
-        missing.append("data/alipay-certs/ (or ALIPAY_APP_PRIVATE_KEY + ALIPAY_ALIPAY_PUBLIC_KEY)")
+    missing = alipay_config_problems()
     if not missing:
         return None
+    flag_label = "FEATURE_MARKETS" if markets_on else "FEATURE_THINKING_COINS"
+    off_hint = (
+        "  Or set FEATURE_MARKETS=False and FEATURE_THINKING_COINS=False"
+        if markets_on and thinking_coins_on
+        else ("  Or set FEATURE_MARKETS=False" if markets_on else "  Or set FEATURE_THINKING_COINS=False")
+    )
     return StartupEnvGap(
-        "FEATURE_MARKETS",
+        flag_label,
         (
-            "Markets checkout is on. Alipay 电脑网站支付 needs these in .env.",
+            "Alipay 电脑网站支付 is required for Markets and/or thinking-coin packs.",
             *(f"  {item}" for item in missing),
-            "  Or set FEATURE_MARKETS=False",
+            off_hint,
         ),
     )
 

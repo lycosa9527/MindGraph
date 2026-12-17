@@ -76,28 +76,29 @@ async def ensure_queued_dispatch(job_id: str, task_name: str) -> str:
     if action == "wait":
         return "queued"
     if action == "fail" or workers_register_task(task_name) is False:
-        await mark_job_failed(job_id, WORKER_MISSING_MSG)
+        status = await mark_job_failed(job_id, WORKER_MISSING_MSG, expected_status="queued")
         log_classroom_celery(
             "error",
             job_id=job_id,
-            status="failed",
+            status=status,
             detail="reason=worker_missing_or_timeout",
         )
-        return "failed"
+        return status
     try:
         task_id = send_classroom_task(task_name, job_id)
     except BACKGROUND_INFRA_ERRORS as exc:
         logger.warning("[MindClassroom] Kick failed job=%s err=%s", job_id, exc)
         return "queued"
     if task_id:
-        await mark_job_queued(job_id, celery_task_id=task_id)
+        status = await mark_job_queued(job_id, celery_task_id=task_id)
         log_classroom_celery(
             "kick",
             job_id=job_id,
             celery_task_id=task_id,
-            status="queued",
+            status=status,
             detail=f"task={task_name}",
         )
+        return status
     return "queued"
 
 

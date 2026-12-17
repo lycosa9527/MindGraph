@@ -409,12 +409,10 @@ async def test_pop_wait_chunks_blpop_under_socket_timeout(
 
         async def lpop(self, _key: str) -> None:
             """Lpop."""
-            return None
 
         async def blpop(self, _key: str, timeout: int = 0) -> None:
             """Blpop."""
             self.blpop_timeouts.append(timeout)
-            return None
 
     fake = _QueueRedis()
     clock = {"now": 100.0}
@@ -422,7 +420,6 @@ async def test_pop_wait_chunks_blpop_under_socket_timeout(
     async def blpop_advance(_key: str, timeout: int = 0) -> None:
         fake.blpop_timeouts.append(timeout)
         clock["now"] += float(timeout)
-        return None
 
     monkeypatch.setattr(queue, "get_async_redis", lambda: fake)
     monkeypatch.setattr(queue, "get_async_redis_socket_timeout", lambda: 5.0)

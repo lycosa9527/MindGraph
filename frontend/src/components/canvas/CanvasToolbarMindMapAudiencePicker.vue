@@ -2,47 +2,21 @@
 /**
  * Mind-map toolbar「专业内容」picker — extracted from CanvasToolbarMindMap.
  */
-import { type Component, computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 import { storeToRefs } from 'pinia'
 
 import { ElPopover } from 'element-plus'
 
-import {
-  Award,
-  BookOpen,
-  Briefcase,
-  Check,
-  ChevronDown,
-  GraduationCap,
-  Landmark,
-  School,
-  Sparkles,
-  X,
-} from '@lucide/vue'
+import { ChevronDown, X } from '@lucide/vue'
 
+import ProfessionalContentLevelMenu from '@/components/canvas/ProfessionalContentLevelMenu.vue'
 import I18nText from '@/components/common/I18nText.vue'
 import { useCollabGuestAiGate } from '@/composables/collab/useCollabGuestAiGate'
 import { useLanguage } from '@/composables/core/useLanguage'
-import { useNotifications } from '@/composables/core/useNotifications'
-import {
-  AI_CONTENT_LEVEL_COLORS,
-  AI_CONTENT_LEVEL_IDS,
-  type AiContentLevelId,
-  DEFAULT_AI_CONTENT_LEVEL,
-} from '@/config/aiContentLevels'
-import { useAiContentLevelStore, useSavedDiagramsStore } from '@/stores'
+import { useProfessionalContentLevelOptions } from '@/composables/mindMap/audience/useProfessionalContentLevelOptions'
+import { useAiContentLevelStore } from '@/stores'
 import { flexRowSparePx, nextProLevelTagExpanded } from '@/utils/proLevelTagFit'
-
-const AI_CONTENT_LEVEL_ICONS: Record<AiContentLevelId, Component> = {
-  general: Sparkles,
-  primary: School,
-  junior: BookOpen,
-  senior: GraduationCap,
-  university: Landmark,
-  adult: Briefcase,
-  expert: Award,
-}
 
 const props = withDefaults(
   defineProps<{
@@ -58,15 +32,9 @@ const props = withDefaults(
 const popoverPlacement = computed(() => (props.anchor === 'bottom' ? 'top-start' : 'bottom-start'))
 
 const { t } = useLanguage()
-const notify = useNotifications()
 const { aiBlockedByCollab, notifyCollabGuestAiBlocked } = useCollabGuestAiGate()
-const savedDiagramsStore = useSavedDiagramsStore()
 const aiContentLevelStore = useAiContentLevelStore()
-const {
-  level: proContentLevel,
-  userSet: proContentUserSet,
-  showFirstRunGuide,
-} = storeToRefs(aiContentLevelStore)
+const { userSet: proContentUserSet, showFirstRunGuide } = storeToRefs(aiContentLevelStore)
 
 const proContentPanelOpen = ref(false)
 const proContentGuideReady = ref(false)
@@ -76,21 +44,7 @@ const proContentAnchorRect = ref<DOMRect | null>(null)
 const proLevelTagFull = ref(false)
 let proLevelFitObserver: ResizeObserver | null = null
 
-const proContentLevelOptions = computed(() =>
-  AI_CONTENT_LEVEL_IDS.map((id) => ({
-    id,
-    title: t(`canvas.toolbar.professionalContent.level.${id}.title`),
-    description: t(`canvas.toolbar.professionalContent.level.${id}.description`),
-    color: AI_CONTENT_LEVEL_COLORS[id],
-    icon: AI_CONTENT_LEVEL_ICONS[id],
-  }))
-)
-
-const proContentActiveOption = computed(
-  () =>
-    proContentLevelOptions.value.find((option) => option.id === proContentLevel.value) ??
-    proContentLevelOptions.value[0]
-)
+const { activeOption: proContentActiveOption } = useProfessionalContentLevelOptions()
 
 const showProContentHintLabel = computed(() => !props.compact && !proContentUserSet.value)
 
@@ -248,6 +202,13 @@ function bindProLevelTagFit(): void {
   syncProLevelTagWidth()
 }
 
+function onProContentMenuClose(reason?: 'escape'): void {
+  proContentPanelOpen.value = false
+  if (reason === 'escape') {
+    proContentAnchor.value?.focus()
+  }
+}
+
 function onProContentClick(event: MouseEvent): void {
   if (!aiBlockedByCollab.value) return
   event.preventDefault()
@@ -279,75 +240,6 @@ onBeforeUnmount(() => {
   unbindProContentGuideListeners()
   unbindProLevelTagFit()
 })
-
-function proContentDiagramKey(): string {
-  return aiContentLevelStore.diagramKey(savedDiagramsStore.activeDiagramId)
-}
-
-function proContentLevelTitle(id: AiContentLevelId): string {
-  return t(`canvas.toolbar.professionalContent.level.${id}.title`)
-}
-
-async function handleProContentPick(id: AiContentLevelId): Promise<void> {
-  if (aiBlockedByCollab.value) {
-    notifyCollabGuestAiBlocked()
-    proContentPanelOpen.value = false
-    return
-  }
-  if (id === proContentLevel.value && aiContentLevelStore.userSet) {
-    proContentPanelOpen.value = false
-    return
-  }
-
-  const diagramKey = proContentDiagramKey()
-  const generatedAt = aiContentLevelStore.getGeneratedLevel(diagramKey)
-  const saved = await aiContentLevelStore.setLevel(id)
-  proContentPanelOpen.value = false
-  if (!saved) {
-    return
-  }
-
-  if (generatedAt && generatedAt !== id) {
-    notify.infoKey('canvas.toolbar.professionalContent.notify.afterGenerated', {
-      current: proContentLevelTitle(generatedAt),
-      next: proContentLevelTitle(id),
-    })
-    return
-  }
-
-  if (id === DEFAULT_AI_CONTENT_LEVEL) {
-    notify.infoKey('canvas.toolbar.professionalContent.notify.preferenceGeneral')
-    return
-  }
-
-  notify.infoKey('canvas.toolbar.professionalContent.notify.preference', {
-    level: proContentLevelTitle(id),
-  })
-}
-
-function handleProContentKeydown(event: KeyboardEvent, id: AiContentLevelId): void {
-  if (event.key === 'Escape') {
-    event.preventDefault()
-    proContentPanelOpen.value = false
-    proContentAnchor.value?.focus()
-    return
-  }
-  const currentIndex = AI_CONTENT_LEVEL_IDS.indexOf(id)
-  let nextIndex: number | null = null
-  if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
-    nextIndex = (currentIndex + 1) % AI_CONTENT_LEVEL_IDS.length
-  } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
-    nextIndex = (currentIndex - 1 + AI_CONTENT_LEVEL_IDS.length) % AI_CONTENT_LEVEL_IDS.length
-  } else if (event.key === 'Home') {
-    nextIndex = 0
-  } else if (event.key === 'End') {
-    nextIndex = AI_CONTENT_LEVEL_IDS.length - 1
-  }
-  if (nextIndex === null) return
-  event.preventDefault()
-  const listbox = (event.currentTarget as HTMLElement).closest('[role="listbox"]')
-  listbox?.querySelectorAll<HTMLElement>('[role="option"]')[nextIndex]?.focus()
-}
 </script>
 
 <template>
@@ -410,50 +302,7 @@ function handleProContentKeydown(event: KeyboardEvent, id: AiContentLevelId): vo
       </button>
     </template>
 
-    <div
-      class="mm-pro-panel"
-      role="listbox"
-      :aria-label="t('canvas.toolbar.professionalContent.panelTitle')"
-    >
-      <div class="mm-pro-panel__eyebrow">
-        <I18nText k="canvas.toolbar.professionalContent.panelTitle" />
-      </div>
-      <div class="mm-pro-panel__list">
-        <button
-          v-for="option in proContentLevelOptions"
-          :key="option.id"
-          type="button"
-          class="mm-pro-level"
-          :class="{ 'is-active': option.id === proContentLevel }"
-          role="option"
-          :aria-selected="option.id === proContentLevel"
-          :tabindex="option.id === proContentLevel ? 0 : -1"
-          @click="handleProContentPick(option.id)"
-          @keydown="handleProContentKeydown($event, option.id)"
-        >
-          <span
-            class="mm-pro-icon"
-            :style="{
-              color: option.color,
-              backgroundColor: `color-mix(in srgb, ${option.color} 16%, transparent)`,
-            }"
-            aria-hidden="true"
-          >
-            <component
-              :is="option.icon"
-              class="mm-pro-icon__svg"
-            />
-          </span>
-          <span class="mm-pro-level__title">{{ option.title }}</span>
-          <span class="mm-pro-level__hint">{{ option.description }}</span>
-          <Check
-            v-if="option.id === proContentLevel"
-            class="mm-pro-level__check"
-            aria-hidden="true"
-          />
-        </button>
-      </div>
-    </div>
+    <ProfessionalContentLevelMenu @close="onProContentMenuClose" />
   </ElPopover>
 
   <Teleport to="body">

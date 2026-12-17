@@ -99,6 +99,16 @@ describe('workshop messages with a literal @', () => {
     expect(roadmapEn).toContain('@group')
     expect(roadmapEn).not.toContain("{'@'}")
     expect(translateForUiLocale('mindmate.collabInputPlaceholder', 'zh')).toContain('@MindMate')
+    expect(
+      translateForUiLocale('mindmate.collabInputPlaceholderSeminar', 'zh', {
+        agentName: 'MindMate',
+      })
+    ).toBe('发送消息或@MindMate ')
+    expect(
+      translateForUiLocale('mindmate.collabInputPlaceholderSeminar', 'en', {
+        agentName: 'MindMate',
+      })
+    ).toBe('Send a message or @MindMate ')
     expect(translateForUiLocale('admin.emailPlaceholder', 'zh')).toBe('name@example.com')
 
     setActivePinia(createPinia())

@@ -26,6 +26,7 @@ import {
 } from '@/utils/savedLoginCredentials'
 import { SCHOOL_EXPIRED_CODE, emitSchoolExpiredFromPayload } from '@/utils/schoolExpiredLockout'
 import { takeStudentRelogin } from '@/utils/studentRelogin'
+import { storedReferrerUserId } from '@/utils/thinkingCoinReferrer'
 
 export type LoginModalViewState = 'login' | 'register' | 'sms-login' | 'forgot-password'
 
@@ -721,6 +722,7 @@ export function useLoginModal(
             captcha: proof.captcha,
             captcha_id: proof.captcha_id,
             outside_mainland_acknowledged: true,
+            referrer_user_id: storedReferrerUserId(),
           }),
         })
         const data = await response.json().catch(() => ({}))
@@ -787,6 +789,7 @@ export function useLoginModal(
           invitation_code: invitationCode,
           captcha: proof.captcha,
           captcha_id: proof.captcha_id,
+          referrer_user_id: storedReferrerUserId(),
         }),
       })
 

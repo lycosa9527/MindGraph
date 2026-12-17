@@ -13,7 +13,7 @@ from typing import Any, Dict, FrozenSet, Optional
 from fastapi.websockets import WebSocketState
 
 from services.kitty.session.runtime_state import voice_sessions
-from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from utils.ws_limits import WS_PUSH_SEND_ERRORS
 
 logger = logging.getLogger(__name__)
 
@@ -43,7 +43,7 @@ async def _safe_send(websocket: Any, body: Dict[str, Any]) -> bool:
             return False
         await websocket.send_json(body)
         return True
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except WS_PUSH_SEND_ERRORS as exc:
         logger.debug("[KittyLaneSend] ws send failed: %s", exc)
         return False
 

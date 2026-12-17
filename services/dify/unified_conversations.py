@@ -74,9 +74,11 @@ class UnifiedConversation:
     mindbot_config_id: Optional[int] = None
 
 
-async def _load_org(org_id: int) -> Optional[Organization]:
-    async with system_rls_session() as db:
-        return (await db.execute(select(Organization).where(Organization.id == org_id))).scalar_one_or_none()
+async def _load_org(db: AsyncSession, org_id: int) -> Optional[Organization]:
+    """Load an org across tenants without holding two pooled connections at once."""
+    await release_open_transaction(db)
+    async with system_rls_session() as system_db:
+        return (await system_db.execute(select(Organization).where(Organization.id == org_id))).scalar_one_or_none()
 
 
 def _client_for_endpoint(endpoint: ExportDifyEndpoint) -> AsyncDifyClient:
@@ -96,7 +98,7 @@ async def _endpoints_for_target(
     if org_id > 0:
         org = org_by_id.get(org_id)
         if org is None:
-            org = await _load_org(org_id)
+            org = await _load_org(db, org_id)
             if org is not None:
                 org_by_id[org_id] = org
         if org is not None:
@@ -242,7 +244,7 @@ async def list_unified_conversations(
         org_by_id: dict[int, Organization] = {}
         org_id = int(target.organization_id)
         if org_id > 0:
-            org = await _load_org(org_id)
+            org = await _load_org(db, org_id)
             if org is not None:
                 org_by_id[org_id] = org
         endpoints = await _endpoints_for_target(db, target, org_by_id)
@@ -267,7 +269,7 @@ async def list_unified_conversations(
     page_size = max(1, min(limit, 100))
     org_by_id = {}
     for org_id in {int(target.organization_id) for target in targets if int(target.organization_id) > 0}:
-        org = await _load_org(org_id)
+        org = await _load_org(db, org_id)
         if org is not None:
             org_by_id[org_id] = org
 
@@ -326,7 +328,7 @@ async def _resolve_endpoint_for_conversation(
     org_id = int(target.organization_id)
     org: Optional[Organization] = None
     if org_id > 0:
-        org = await _load_org(org_id)
+        org = await _load_org(db, org_id)
         if org is None:
             return None
         if server_hint is not None or mindbot_config_id_hint is not None:
@@ -521,7 +523,7 @@ async def resolve_client_for_dify_user(
         client = await resolve_mindmate_dify_client(db, None)
         return client, hint
 
-    org = await _load_org(org_id)
+    org = await _load_org(db, org_id)
     if org is None:
         client = await resolve_mindmate_dify_client(db, org_id)
         return client, hint

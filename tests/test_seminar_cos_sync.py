@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import time
 from pathlib import Path
 
 import pytest
@@ -44,6 +46,61 @@ def test_mirror_uploads_the_file_and_its_preview(monkeypatch: pytest.MonkeyPatch
 
     assert mirror_seminar_disk_copy("2026/10/ab_notes.docx", "application/octet-stream") == 2
     assert seen == ["file:application/octet-stream:notes.docx", "preview:notes.docx.preview.pdf"]
+
+
+_LESSON_DOCX = (
+    "2154f452bad6_我已经给你上传了课文内容和关于这篇课文的教参资料-"
+    "请结合课文-教参和最新的初中英语新课标-先为本节课设计三个教学目标-"
+    "分别要符合学习理解-应用实践-迁移创新三个.docx"
+)
+
+
+def _forbid_upload(*_args: object, **_kwargs: object) -> bool:
+    raise AssertionError("should not upload")
+
+
+def _patch_mirror_target(monkeypatch: pytest.MonkeyPatch, disk: Path) -> None:
+    monkeypatch.setattr(
+        "services.features.mindmate_seminar.seminar_cos_sync.seminar_disk_path",
+        lambda _key: disk,
+    )
+    monkeypatch.setattr(
+        "services.features.mindmate_seminar.seminar_cos_sync.mirror_local_seminar_file_sync",
+        _forbid_upload,
+    )
+    monkeypatch.setattr(
+        "services.features.mindmate_seminar.seminar_cos_sync.mirror_cached_preview_pdf_sync",
+        _forbid_upload,
+    )
+
+
+def test_mirror_keeps_a_fresh_local_copy_whose_preview_name_does_not_fit(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    """A preview opened just now is left on disk and is not uploaded."""
+    disk = tmp_path / _LESSON_DOCX
+    disk.write_bytes(b"doc")
+    assert len(f"{disk.name}.preview.pdf".encode("utf-8")) > 255
+    _patch_mirror_target(monkeypatch, disk)
+
+    assert mirror_seminar_disk_copy(f"2026/11/{_LESSON_DOCX}", "application/octet-stream") == 0
+    assert disk.is_file()
+
+
+def test_mirror_deletes_a_stale_local_copy_whose_preview_name_does_not_fit(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    """The production lesson title is removed once it is idle, and is not uploaded."""
+    disk = tmp_path / _LESSON_DOCX
+    disk.write_bytes(b"doc")
+    stamped = time.time() - 200_000
+    os.utime(disk, (stamped, stamped))
+    _patch_mirror_target(monkeypatch, disk)
+
+    assert mirror_seminar_disk_copy(f"2026/11/{_LESSON_DOCX}", "application/octet-stream") == 0
+    assert not disk.is_file()
 
 
 def test_mirror_keeps_the_source_when_the_preview_upload_fails(

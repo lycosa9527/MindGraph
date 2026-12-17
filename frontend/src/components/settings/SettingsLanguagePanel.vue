@@ -23,7 +23,11 @@ import {
   matchedPromptLanguageForUiLocale,
 } from '@/i18n/locales'
 import { useAuthStore } from '@/stores/auth'
-import { complementaryUiLocale } from '@/stores/bilingualUiPrefs'
+import {
+  allowedPromptLanguage,
+  allowedUiLocale,
+  complementaryUiLocale,
+} from '@/stores/bilingualUiPrefs'
 import type { Language, PromptLanguage } from '@/stores/ui'
 import { useUIStore } from '@/stores/ui'
 import '@/styles/settings-language-swiss.css'
@@ -134,23 +138,12 @@ const multiscriptFontFamily = MULTISCRIPT_SANS_STACK
  * While browsing, OS fonts fill unsupported scripts (product tradeoff).
  */
 function loadDraftsFromStore(): void {
-  let ui = uiStore.language
-  let pr = uiStore.promptLanguage
-  if (!allowSimplifiedChinesePicker.value) {
-    if (ui === 'zh') {
-      ui = 'en'
-    }
-    if (pr === 'zh') {
-      pr = 'en'
-    }
-  }
-  draftUi.value = ui
-  draftPrompt.value = pr
+  const allowZh = allowSimplifiedChinesePicker.value
+  draftUi.value = allowedUiLocale(uiStore.language, allowZh)
+  draftPrompt.value = allowedPromptLanguage(uiStore.promptLanguage, allowZh) as PromptLanguage
   draftCanvasInputMode.value = uiStore.canvasInputMode
   draftBilingualUiEnabled.value = uiStore.bilingualUiEnabled
-  const presenterLocale = uiStore.presenterUiLocale
-  draftPresenterUiLocale.value =
-    !allowSimplifiedChinesePicker.value && presenterLocale === 'zh' ? 'en' : presenterLocale
+  draftPresenterUiLocale.value = allowedUiLocale(uiStore.presenterUiLocale, allowZh)
   matchPromptToInterface.value = uiStore.matchPromptToUi
 }
 

@@ -9,14 +9,13 @@
  * Modal: @/components/common/SwissWarningModal.vue
  */
 import { isGuestAuthPath } from '@/utils/authRedirect'
+import { beijingDateKey } from '@/utils/beijingClock'
 
 export const TEST_SERVER_BANNER_DAY_KEY = 'mg_test_server_banner_day'
 
+/** Beijing calendar day. The banner resets at 00:00 Asia/Shanghai. */
 export function localCalendarDayKey(date: Date = new Date()): string {
-  const year = date.getFullYear()
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  return `${year}-${month}-${day}`
+  return beijingDateKey(date)
 }
 
 export function hasShownTestServerBannerToday(): boolean {

@@ -2,12 +2,9 @@ import { afterEach, describe, expect, it } from 'vitest'
 
 import {
   applyTrainingUiLock,
-  armTrainingUiLock,
-  captureOpenTrainingUiLock,
   pushTrainingLockScope,
   registerTrainingUiLock,
   releaseTrainingUiLock,
-  takeArmedTrainingUiLock,
 } from '@/composables/training/trainingUiLock'
 
 describe('trainingUiLock', () => {
@@ -17,33 +14,14 @@ describe('trainingUiLock', () => {
     for (const stop of stops) stop()
     stops.length = 0
     releaseTrainingUiLock()
-    takeArmedTrainingUiLock()
   })
 
-  it('remembers a list that closes before the lock click lands', () => {
-    let open = false
-    stops.push(
-      registerTrainingUiLock({
-        key: 'mindgraph-language',
-        isOpen: () => open,
-        setOpen: (next) => {
-          open = next
-        },
-      })
-    )
-    open = true
-    armTrainingUiLock()
-    open = false
-    expect(captureOpenTrainingUiLock()).toBeNull()
-    expect(takeArmedTrainingUiLock()).toBe('mindgraph-language')
-  })
-
-  it('opens a list that mounts after the step is applied, then forgets it', () => {
+  it('opens a panel that mounts after the step is applied, then forgets it', () => {
     const seen: boolean[] = []
-    applyTrainingUiLock('mindgraph-language')
+    applyTrainingUiLock('account')
     stops.push(
       registerTrainingUiLock({
-        key: 'mindgraph-language',
+        key: 'account',
         isOpen: () => false,
         setOpen: (next) => {
           seen.push(next)
@@ -55,7 +33,7 @@ describe('trainingUiLock', () => {
     const later: boolean[] = []
     stops.push(
       registerTrainingUiLock({
-        key: 'mindgraph-language',
+        key: 'account',
         isOpen: () => false,
         setOpen: (next) => {
           later.push(next)
@@ -65,12 +43,12 @@ describe('trainingUiLock', () => {
     expect(later).toEqual([])
   })
 
-  it('applies a lock only inside the deck shell that is on screen', () => {
+  it('applies a panel only inside the deck shell that is on screen', () => {
     const outer: boolean[] = []
     const inner: boolean[] = []
     stops.push(
       registerTrainingUiLock({
-        key: 'user-dropdown',
+        key: 'account',
         isOpen: () => false,
         setOpen: (next) => {
           outer.push(next)
@@ -79,7 +57,7 @@ describe('trainingUiLock', () => {
     )
     stops.push(
       registerTrainingUiLock({
-        key: 'user-dropdown',
+        key: 'account',
         scope: 'deck-a',
         isOpen: () => true,
         setOpen: (next) => {
@@ -89,9 +67,10 @@ describe('trainingUiLock', () => {
     )
     const releaseScope = pushTrainingLockScope('deck-a')
     stops.push(releaseScope)
-    expect(captureOpenTrainingUiLock()).toBe('user-dropdown')
-    applyTrainingUiLock(null)
+    applyTrainingUiLock('account')
     expect(outer).toEqual([])
-    expect(inner).toEqual([false])
+    expect(inner).toEqual([true])
+    applyTrainingUiLock(null)
+    expect(inner).toEqual([true, false])
   })
 })

@@ -10,12 +10,18 @@ import { ElButton } from 'element-plus'
 import { PanelLeftOpen } from '@lucide/vue'
 
 import AppSidebar from '@/components/sidebar/AppSidebar.vue'
+import TrainingAnimTargetMenu from '@/components/training/TrainingAnimTargetMenu.vue'
 import TrainingCanvasPreview from '@/components/training/TrainingCanvasPreview.vue'
 import TrainingCanvasVoiceBadge from '@/components/training/TrainingCanvasVoiceBadge.vue'
 import TrainingDiagramBoxChrome from '@/components/training/TrainingDiagramBoxChrome.vue'
 import TrainingSlideAudio from '@/components/training/TrainingSlideAudio.vue'
+import TrainingVoteLayout from '@/components/training/TrainingVoteLayout.vue'
+import { eventBus } from '@/composables/core/useEventBus'
 import { useLanguage } from '@/composables/core/useLanguage'
+import { builderDiagramSession } from '@/composables/training/builderDiagramBridge'
 import { builderSlideSidebarClosed } from '@/composables/training/builderSlideChrome'
+import { diagramFrameSelected } from '@/composables/training/diagramBoxPick'
+import { diagramFrameReady } from '@/composables/training/diagramFramePlacement'
 import {
   type TrainingDeckTarget,
   applyDeckPage,
@@ -23,6 +29,7 @@ import {
   provideTrainingDeckNav,
   pushTrainingDeckSink,
 } from '@/composables/training/trainingDeckNav'
+import { stepUsesFullCanvas } from '@/composables/training/trainingFullCanvas'
 import {
   TRAINING_DIALOG_HOST,
   provideTrainingInlineHost,
@@ -33,11 +40,12 @@ import {
   applyTrainingUiLock,
   pushTrainingLockScope,
 } from '@/composables/training/trainingUiLock'
+import { readVote } from '@/composables/training/trainingVote'
 import { startVoiceSubtitle, voiceSubtitleKey } from '@/composables/training/voiceSubtitleClock'
 import { trainingLivePage } from '@/config/trainingPageLive'
 import type { TrainingPageKey } from '@/config/trainingPages'
 import { slideBackgroundStyle } from '@/config/trainingSlideBackground'
-import { boxStyle, diagramBox } from '@/config/trainingSlideLayouts'
+import { boxStyle, diagramBox, layoutShowsDiagram } from '@/config/trainingSlideLayouts'
 import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
 import type { TrainingCourseStep } from '@/types/training'
 import { apiRequest } from '@/utils/apiClient'
@@ -54,25 +62,80 @@ const props = withDefaults(
     authoring?: boolean
     /** Null keeps playback audible and the builder quiet until the editor asks. */
     playAudio?: boolean | null
+    /** Speak the slide recording. Preview does this; the glasses path stays quiet. */
+    voiceAutoplay?: boolean
     step?: TrainingCourseStep | null
     courseId?: string | null
     /** Use the builder slide's sidebar instead of starting open. */
     useBuilderChrome?: boolean
   }>(),
-  { authoring: false, step: null, playAudio: null, courseId: null, useBuilderChrome: false }
+  {
+    authoring: false,
+    step: null,
+    playAudio: null,
+    voiceAutoplay: false,
+    courseId: null,
+    useBuilderChrome: false,
+  }
 )
 
 const regionStyle = computed(() => boxStyle(diagramBox(props.step)))
+const showsDiagram = computed(() => layoutShowsDiagram(props.step?.layout))
+const hasVote = computed(() => Boolean(readVote(props.step)))
+const fullCanvas = computed(() => stepUsesFullCanvas(props.step))
+
+const SLIDE_SELECTION_KEEP = [
+  '.vue-flow__node',
+  '.vue-flow__edge',
+  '.node-floating-toolbar',
+  '.node-floating-toolbar-popper',
+  '.mm-summary-overlay',
+  '.mg-association-stroke',
+  '.diagram-box__grip',
+  '.diagram-box__hit',
+  '.diagram-box__size',
+  '.canvas-preview__zoom',
+  '.context-menu',
+  '.ne-bubble',
+  'button',
+  'a',
+  'input',
+  'textarea',
+  'select',
+  '.el-popper',
+  '[contenteditable="true"]',
+].join(', ')
+
+function onSlideEmptyClick(event: MouseEvent): void {
+  if (!props.authoring || !props.interactive || builder.previewing) return
+  const target = event.target
+  if (!(target instanceof Element) || target.closest(SLIDE_SELECTION_KEEP)) return
+  const session = builderDiagramSession.value
+  if (!target.closest('.vue-flow')) eventBus.emit('canvas:pane_clicked', {})
+  if (session && (session.selectedNodes.length > 0 || session.selectedConnectionId)) {
+    session.clearSelection()
+  }
+  if (!fullCanvas.value) diagramFrameSelected.value = true
+}
 const pageBackground = computed(() => slideBackgroundStyle(props.step))
 const mainEl = ref<HTMLElement | null>(null)
 
 const shouldPlayAudio = computed(() =>
   props.playAudio === null ? !props.authoring : props.playAudio
 )
+const emit = defineEmits<{ voice: [playing: boolean] }>()
 const voicePlaying = ref(false)
+
+function onSlideVoice(playing: boolean): void {
+  voicePlaying.value = playing
+  emit('voice', playing)
+}
 const audioRef = useTemplateRef<{ toggleVoice: () => Promise<void> }>('audioRef')
 
 const builder = useTrainingBuilderStore()
+const voteEditable = computed(() =>
+  Boolean(props.authoring && props.interactive && !builder.previewing)
+)
 
 async function onVoiceToggle(): Promise<void> {
   const courseId = (props.courseId || builder.courseId || '').trim()
@@ -113,7 +176,7 @@ const livePage = computed(() => trainingLivePage(shownPage.value))
 const isCanvas = computed(() => shownPage.value === 'canvas')
 const showVoiceBadge = computed(() => {
   if (!props.authoring || !props.step) return false
-  const file = (props.step.voice_url || '').trim()
+  const file = (props.step.glasses_voice_url || '').trim()
   const line = (props.step.glasses_line || '').trim()
   return Boolean(file || line)
 })
@@ -137,10 +200,10 @@ watch(
 )
 
 watch(
-  () => [props.step?.ui_lock, props.step?.modal_key, props.step?.id] as const,
-  ([lock, modal]) => {
+  () => [props.step?.modal_key, props.step?.id] as const,
+  ([modal]) => {
     if (props.authoring) return
-    applyTrainingUiLock(lock || modal || null)
+    applyTrainingUiLock(modal || null)
   },
   { immediate: true }
 )
@@ -161,6 +224,7 @@ function openPage(pageKey: TrainingPageKey, diagramType?: string | null): void {
 }
 
 function backFromCanvas(): void {
+  if (fullCanvas.value) return
   const back = entry.value === 'canvas' ? 'mindgraph' : entry.value
   openPage(back, null)
 }
@@ -176,7 +240,7 @@ const releaseSink = pushTrainingDeckSink((target) => {
 })
 
 watch(
-  () => props.step?.voice_url,
+  () => props.step?.glasses_voice_url,
   () => {
     voicePlaying.value = false
   }
@@ -203,6 +267,7 @@ onUnmounted(() => {
   >
     <div class="live-shell">
       <AppSidebar
+        v-show="!fullCanvas"
         class="live-shell__side"
         :collapsed="sidebarClosed"
         @toggle-collapsed="toggleSlideSidebar"
@@ -212,6 +277,7 @@ onUnmounted(() => {
         class="live-shell__main"
         :class="{ 'live-shell__main--slide': isCanvas }"
         :style="isCanvas ? pageBackground : undefined"
+        @click="onSlideEmptyClick"
       >
         <TrainingCanvasVoiceBadge
           v-if="showVoiceBadge"
@@ -220,7 +286,7 @@ onUnmounted(() => {
           @toggle="onVoiceToggle"
         />
         <ElButton
-          v-if="sidebarClosed"
+          v-if="sidebarClosed && !fullCanvas"
           text
           circle
           class="live-shell__expand"
@@ -229,24 +295,41 @@ onUnmounted(() => {
           @click="sidebarClosed = false"
         >
           <PanelLeftOpen
-            class="h-[18px] w-[18px]"
+            class="h-4.5 w-4.5"
             aria-hidden="true"
           />
         </ElButton>
         <div
-          v-if="isCanvas"
+          v-if="isCanvas && hasVote && step"
+          class="live-frame__region live-frame__region--full"
+        >
+          <TrainingVoteLayout
+            :step="step"
+            :interactive="voteEditable"
+          />
+        </div>
+        <div
+          v-else-if="isCanvas && (showsDiagram || fullCanvas)"
           class="live-frame__region"
-          :style="regionStyle"
+          :class="{ 'live-frame__region--full': fullCanvas }"
+          :style="fullCanvas ? undefined : regionStyle"
         >
           <TrainingCanvasPreview
             :diagram-type="shownDiagram"
             :interactive="interactive"
             :publish-bridge="authoring"
-            :follow-walk="!authoring"
+            :full-canvas="fullCanvas"
             :step="step"
           />
           <TrainingDiagramBoxChrome
-            v-if="authoring && interactive && step && !builder.previewing"
+            v-if="
+              !fullCanvas &&
+              authoring &&
+              interactive &&
+              step &&
+              diagramFrameReady &&
+              !builder.previewing
+            "
             :step="step"
             :host="mainEl"
           />
@@ -266,12 +349,17 @@ onUnmounted(() => {
         </div>
       </div>
     </div>
+    <TrainingAnimTargetMenu
+      v-if="authoring && !builder.previewing"
+      :root="frameEl"
+    />
     <TrainingSlideAudio
       v-if="step && (shouldPlayAudio || showVoiceBadge)"
       ref="audioRef"
       :step="step"
       :autoplay="shouldPlayAudio"
-      @playing="voicePlaying = $event"
+      :voice-autoplay="voiceAutoplay"
+      @playing="onSlideVoice"
     />
   </div>
 </template>
@@ -307,6 +395,9 @@ onUnmounted(() => {
 }
 .live-frame__region {
   position: absolute;
+}
+.live-frame__region--full {
+  inset: 0;
 }
 .live-shell__expand {
   position: absolute;

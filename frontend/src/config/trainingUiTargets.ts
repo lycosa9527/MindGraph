@@ -177,7 +177,3 @@ export function trainingFocusSelector(focusKey: string | null | undefined): stri
 export function isTrainingFocusKey(key: string | null | undefined): boolean {
   return Boolean(trainingFocusDef(key))
 }
-
-export function shouldBlockTrainingAuthoringClick(key: string): boolean {
-  return key.startsWith('diagram-')
-}

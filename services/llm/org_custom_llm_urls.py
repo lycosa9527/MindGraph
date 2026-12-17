@@ -38,7 +38,12 @@ def normalize_api_root(raw: str) -> str:
 
 
 def validated_api_root(raw: str) -> str:
-    """Return a usable http(s) API root, or empty when the school URL is unsafe."""
+    """Return a usable http(s) API root, or empty when the URL is unsafe.
+
+    Campus LAN addresses stay. A school server at ``http://192.168.1.20:8000/v1``,
+    ``10.x``, ``172.16–31.x``, or a local hostname is a real endpoint. Cloud
+    metadata hosts are not.
+    """
     root = normalize_api_root(raw)
     if not root:
         return ""
@@ -64,6 +69,28 @@ def openai_responses_url(raw: str) -> str:
     if not root:
         return ""
     return f"{root}/responses"
+
+
+GEMINI_DEFAULT_ROOT = "https://generativelanguage.googleapis.com/v1beta"
+
+
+def gemini_root(raw: str) -> str:
+    """Gemini API root. A blank value uses the public generateContent host."""
+    if not (raw or "").strip():
+        return GEMINI_DEFAULT_ROOT
+    return validated_api_root(raw)
+
+
+def gemini_action_url(raw: str, model: str, stream: bool) -> str:
+    """Official ``models/{model}:generateContent`` URL."""
+    name = (model or "").strip()
+    if name.startswith("models/"):
+        name = name.split("/", 1)[1]
+    action = "streamGenerateContent" if stream else "generateContent"
+    url = f"{gemini_root(raw)}/models/{name}:{action}"
+    if stream:
+        return f"{url}?alt=sse"
+    return url
 
 
 def anthropic_messages_url(raw: str) -> str:

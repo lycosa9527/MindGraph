@@ -5,6 +5,7 @@ from typing import Any
 from models.domain.auth import User
 from services.utils.quick_access_prompts import clean_quick_access_prompt_overrides
 from utils.chinese_language_policy import user_allows_simplified_chinese
+from utils.ui_languages import UI_LANGUAGE_CODES
 
 
 def _bool_pref(user: User, name: str, default: bool) -> bool:
@@ -50,8 +51,22 @@ def language_preference_patch_fields(user: User) -> dict[str, Any]:
     }
 
 
+OVERSEAS_CHINESE_UI_LANGUAGE = "zh-tw"
+OVERSEAS_CHINESE_PROMPT_LANGUAGE = "zh-hant"
+
+
+def overseas_registration_ui_language(request_language: str) -> str:
+    """Interface language saved for a new overseas account. Chinese becomes Traditional."""
+    code = (request_language or "").strip().lower()
+    if code == "zh":
+        return OVERSEAS_CHINESE_UI_LANGUAGE
+    if code in UI_LANGUAGE_CODES:
+        return code
+    return "en"
+
+
 def coerce_overseas_ui_language_prefs(user: User) -> bool:
-    """Rewrite zh UI prefs when Simplified Chinese is not allowed.
+    """Move Simplified Chinese prefs to Traditional Chinese when Simplified is not allowed.
 
     Returns True when any column changed so callers can persist once.
     """
@@ -59,12 +74,17 @@ def coerce_overseas_ui_language_prefs(user: User) -> bool:
         return False
     changed = False
     if (user.ui_language or "").lower() == "zh":
-        user.ui_language = "en"
+        user.ui_language = OVERSEAS_CHINESE_UI_LANGUAGE
         changed = True
     if (user.prompt_language or "").lower() == "zh":
-        user.prompt_language = "en"
+        user.prompt_language = OVERSEAS_CHINESE_PROMPT_LANGUAGE
         changed = True
-    if (getattr(user, "presenter_ui_locale", None) or "").lower() == "zh":
-        user.presenter_ui_locale = "en"
+    presenter = (getattr(user, "presenter_ui_locale", None) or "").lower()
+    if presenter == "zh":
+        presenter = OVERSEAS_CHINESE_UI_LANGUAGE
         changed = True
+    if changed and presenter and presenter == (user.ui_language or "").lower():
+        presenter = "en"
+    if changed and presenter:
+        user.presenter_ui_locale = presenter
     return changed

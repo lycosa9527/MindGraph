@@ -127,7 +127,7 @@ async def _org_has_mindbot(db: AsyncSession, organization_id: int) -> bool:
 @router.post("/dingtalk-bind/start", response_model=DingtalkBindStartResponse)
 async def dingtalk_bind_start(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> DingtalkBindStartResponse:
     """Mint a single-use bind session for the current user."""
     org_id = getattr(current_user, "organization_id", None)
@@ -201,7 +201,7 @@ async def dingtalk_bind_start(
 @router.post("/dingtalk-bind/unbind/start", response_model=DingtalkBindStartResponse)
 async def dingtalk_unbind_start(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> DingtalkBindStartResponse:
     """Mint a single-use unbind pair session for the linked user."""
     org_id = getattr(current_user, "organization_id", None)
@@ -399,7 +399,7 @@ async def dingtalk_bind_room_code(
 @router.get("/dingtalk-bind/status", response_model=DingtalkBindStatusResponse)
 async def dingtalk_bind_status(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> DingtalkBindStatusResponse:
     """Poll bind status for account modal."""
     org_id = getattr(current_user, "organization_id", None)

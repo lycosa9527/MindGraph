@@ -194,6 +194,7 @@ defineExpose({ getSavePayload })
       <div class="flex-1 min-w-0 max-w-2xl space-y-2">
         <p class="mindbot-swiss-hint text-xs m-0 leading-relaxed">
           <I18nText k="admin.customLlm.hint" />
+          <I18nText k="admin.customLlm.memberOverride" />
         </p>
         <AdminMindbotSwissSegmented
           v-model="apiType"

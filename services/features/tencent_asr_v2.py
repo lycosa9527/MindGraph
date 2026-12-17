@@ -6,7 +6,8 @@ Signature: HMAC-SHA1 of ``asr.cloud.tencent.com/asr/v2/<appid>?{sorted params}``
 (no ``wss://``), Base64, then URL-encode ``+`` / ``=``.
 
 Realtime 大模型2.0 engines on 35682: ``16k_zh_en_2.0`` and
-``16k_zh_en_speaker_2.0`` (话者分离 is on by default for the speaker SKU).
+``16k_zh_en_speaker_2.0``. ``enable_speaker_context`` is rejected unless
+``speaker_diarization=1`` is sent on the same handshake.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
@@ -178,8 +179,7 @@ def build_tencent_asr_v2_query_params(
         "voice_id": handshake.voice_id,
     }
     if handshake.speaker_diarization:
-        if handshake.engine_model_type != TENCENT_ASR_ENGINE_SPEAKER:
-            params["speaker_diarization"] = "1"
+        params["speaker_diarization"] = "1"
         params["enable_speaker_context"] = "1"
         context_id = normalize_speaker_context_id(handshake.speaker_context_id)
         if context_id:

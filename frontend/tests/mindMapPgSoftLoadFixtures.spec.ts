@@ -2,25 +2,19 @@
  * Loads fixtures exported by scripts/validate_mindmap_soft_load_from_pg.py
  * and exercises the real frontend soft/hard load paths.
  *
- * Skip (pass) when fixtures are missing so CI without local PG stays green.
+ * Set PG_MINDMAP_SOFT_DIR for private exports. Skip when no local fixtures are configured.
  */
-import { createPinia, setActivePinia } from 'pinia'
-
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
 import { loadSpecForDiagramType } from '@/stores/specLoader'
-import { useUIStore } from '@/stores/ui'
+import { MINDMAP_LEGACY_ID_DATA_KEY } from '@/utils/mindMapIdentityMigrate'
 
-const FIXTURE_DIR = resolve(__dirname, '../../tmp/mindmap_soft_load_e2e/fixtures')
+const FIXTURE_DIR =
+  process.env.PG_MINDMAP_SOFT_DIR ?? resolve(__dirname, '../../tmp/mindmap_soft_load_e2e/fixtures')
 
-type FixtureFile = {
-  id: string
-  title: string
-  diagram_type?: string
-  spec: Record<string, unknown>
-}
+type FixtureFile = { spec: Record<string, unknown> }
 
 function loadFixtures(): FixtureFile[] {
   if (!existsSync(FIXTURE_DIR)) return []
@@ -37,73 +31,45 @@ function loadFixtures(): FixtureFile[] {
 const fixtures = loadFixtures()
 
 describe('PG mind-map soft load fixtures', () => {
-  beforeEach(() => {
-    setActivePinia(createPinia())
-    vi.stubGlobal('localStorage', {
-      getItem: vi.fn(() => null),
-      setItem: vi.fn(),
-      removeItem: vi.fn(),
-      clear: vi.fn(),
-      length: 0,
-      key: vi.fn(() => null),
-    })
-    vi.stubGlobal(
-      'matchMedia',
-      vi.fn(() => ({
-        matches: false,
-        media: '',
-        onchange: null,
-        addListener: vi.fn(),
-        addEventListener: vi.fn(),
-        removeListener: vi.fn(),
-        removeEventListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      }))
-    )
-    useUIStore().mindMapCanvasMode = 'v2'
-  })
-
-  it('has fixtures from PG export (run validate_mindmap_soft_load_from_pg.py first)', () => {
-    if (fixtures.length === 0) {
-      console.warn(
-        `[skip-detail] No fixtures at ${FIXTURE_DIR}. ` +
-          'Run: PYTHONPATH=. python scripts/validate_mindmap_soft_load_from_pg.py --limit 15'
-      )
-    }
-    // Soft assertion: when fixtures exist we exercise them below; when absent this still passes.
-    expect(true).toBe(true)
-  })
-
-  it.runIf(fixtures.length > 0)(
+  it.runIf(fixtures.length > 0 || Boolean(process.env.PG_MINDMAP_SOFT_DIR))(
     `soft-loads ${fixtures.length} real PG mind maps without reshuffling positions`,
     () => {
+      expect(fixtures.length).toBeGreaterThan(0)
       for (const fixture of fixtures) {
-        const soft = loadSpecForDiagramType(fixture.spec, 'mindmap', {
+        const soft = loadSpecForDiagramType(structuredClone(fixture.spec), 'mindmap', {
+          mindMapCanvasMode: 'v2',
           preferLaidOutMindMapNodes: true,
         })
         const stampedNodes = fixture.spec.nodes as Array<{
           id?: string
           position?: { x?: number; y?: number }
         }>
-        expect(soft.nodes.length).toBeGreaterThanOrEqual(3)
+        expect(soft.nodes).toHaveLength(stampedNodes.length)
         expect(soft.nodes.some((n) => n.id === 'topic')).toBe(true)
 
+        const byId = new Map(stampedNodes.map((node) => [node.id, node.position]))
         for (const node of soft.nodes) {
-          const stamped = stampedNodes.find((n) => n.id === node.id)
-          if (!stamped?.position || !node.position) continue
-          expect(node.position.x).toBe(stamped.position.x)
-          expect(node.position.y).toBe(stamped.position.y)
+          const legacy = node.data?.[MINDMAP_LEGACY_ID_DATA_KEY]
+          const position =
+            byId.get(node.id) ?? (typeof legacy === 'string' ? byId.get(legacy) : undefined)
+          expect(position).toBeDefined()
+          expect(node.position).toEqual(position)
         }
 
-        const hard = loadSpecForDiagramType(fixture.spec, 'mindmap')
+        const hard = loadSpecForDiagramType(fixture.spec, 'mindmap', {
+          mindMapCanvasMode: 'v2',
+          preferLaidOutMindMapNodes: false,
+        })
         expect(hard.nodes.some((n) => n.id === 'topic')).toBe(true)
         expect(hard.connections.length).toBeGreaterThan(0)
 
-        const softIds = new Set(soft.connections.flatMap((c) => [c.source, c.target]))
-        for (const id of softIds) {
-          expect(soft.nodes.some((n) => n.id === id)).toBe(true)
+        for (const { nodes, connections } of [soft, hard]) {
+          const ids = new Set(nodes.map((node) => node.id))
+          expect(ids.size).toBe(nodes.length)
+          expect(connections.every((c) => ids.has(c.source) && ids.has(c.target))).toBe(true)
         }
       }
-    }
+    },
+    30000
   )
 })

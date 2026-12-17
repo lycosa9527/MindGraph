@@ -18,24 +18,19 @@ import {
   usePackageDetail,
   usePackages,
 } from '@/composables/fileCenter/useFileCenter'
+import { useKnowledgeUploads } from '@/composables/fileCenter/useKnowledgeUploads'
 import { apiRequestJson } from '@/utils/apiClient'
-import {
-  MAX_FILES_PER_PACKAGE,
-  MAX_KNOWLEDGE_FILE_BYTES,
-  MAX_KNOWLEDGE_PACKAGES,
-} from '@/utils/knowledgePackageLimit'
+import { MAX_FILES_PER_PACKAGE, MAX_KNOWLEDGE_PACKAGES } from '@/utils/knowledgePackageLimit'
 import { folderWorkTone } from '@/utils/knowledgeWorkTone'
 
 import SettingsKnowledgeBrowser from './SettingsKnowledgeBrowser.vue'
 
-const MAX_FILE_BYTES = MAX_KNOWLEDGE_FILE_BYTES
-const ALLOWED_EXTENSIONS = ['pdf', 'docx', 'txt', 'md', 'jpg', 'jpeg', 'png']
 const FOLDER_CLICK_MS = 220
 
 const { t } = useLanguage()
 const packagesQuery = usePackages()
-const { createPackage, updatePackage, deletePackage, uploadFile, deleteSource, startProcessing } =
-  useFileCenterMutations()
+const mutations = useFileCenterMutations()
+const { createPackage, updatePackage, deletePackage, deleteSource } = mutations
 
 const menuRoot = ref<HTMLElement | null>(null)
 const fileInput = ref<HTMLInputElement | null>(null)
@@ -74,6 +69,7 @@ const openedPackage = computed(
 const packageId = computed(() => openedId.value)
 const detailQuery = usePackageDetail(packageId)
 const documents = computed(() => detailQuery.data.value?.documents ?? [])
+const { uploadDisabled, storeFiles, onPick } = useKnowledgeUploads(openedId, documents, mutations)
 const loading = computed(
   () => packagesQuery.isLoading.value || (packageId.value !== null && detailQuery.isLoading.value)
 )
@@ -359,23 +355,6 @@ async function deletePicked(): Promise<void> {
   if (await removeDocument(id)) pickedDocId.value = null
 }
 
-function extensionOf(name: string): string {
-  const parts = name.split('.')
-  return parts.length > 1 ? (parts.pop() ?? '').toLowerCase() : ''
-}
-
-function rejectFile(file: File): boolean {
-  if (file.size > MAX_FILE_BYTES) {
-    notify.errorKey('settings.knowledge.fileTooLarge')
-    return true
-  }
-  if (!ALLOWED_EXTENSIONS.includes(extensionOf(file.name))) {
-    notify.errorKey('settings.knowledge.unsupportedType')
-    return true
-  }
-  return false
-}
-
 function onPanelMenu(event: MouseEvent): void {
   if (openedId.value === null || event.target instanceof HTMLInputElement) return
   event.preventDefault()
@@ -395,41 +374,6 @@ function pickUploads(): void {
     return
   }
   fileInput.value?.click()
-}
-
-async function storeFiles(files: File[]): Promise<void> {
-  const id = openedId.value
-  if (id === null || files.length === 0 || uploadFile.isPending.value) return
-  let room = MAX_FILES_PER_PACKAGE - documents.value.length
-  let stored = 0
-  for (const file of files) {
-    if (room <= 0) {
-      notify.errorKey('settings.knowledge.folderFull')
-      break
-    }
-    if (rejectFile(file)) continue
-    try {
-      await uploadFile.mutateAsync({ packageId: id, file })
-      room -= 1
-      stored += 1
-    } catch {
-      return
-    }
-  }
-  if (stored === 0) return
-  try {
-    await startProcessing.mutateAsync(id)
-    notify.successKey('knowledgeSpace.uploadSuccessProcessing')
-  } catch {
-    return
-  }
-}
-
-function onPick(event: Event): void {
-  const input = event.target as HTMLInputElement
-  const files = Array.from(input.files ?? [])
-  input.value = ''
-  void storeFiles(files)
 }
 
 function onPanelDragOver(event: DragEvent): void {
@@ -501,11 +445,7 @@ onBeforeUnmount(() => {
         :loading="loading"
         :documents="documents"
         :picked-id="pickedDocId"
-        :upload-disabled="
-          uploadFile.isPending.value ||
-          startProcessing.isPending.value ||
-          documents.length >= MAX_FILES_PER_PACKAGE
-        "
+        :upload-disabled="uploadDisabled"
         :delete-disabled="pickedDocId === null || deleteSource.isPending.value"
         :placeholder="t('settings.knowledge.defaultPackage')"
         @back="goBack"
@@ -563,7 +503,11 @@ onBeforeUnmount(() => {
             v-else
             class="knowledge-settings__caption"
           >
-            <template v-if="draftName">{{ draftName }}</template><I18nText v-else k="settings.knowledge.defaultPackage" />
+            <template v-if="draftName">{{ draftName }}</template>
+            <I18nText
+              v-else
+              k="settings.knowledge.defaultPackage"
+            />
           </span>
           <span class="knowledge-settings__badge">
             <I18nText k="settings.knowledge.defaultBadge" />
@@ -728,11 +672,7 @@ onBeforeUnmount(() => {
           type="button"
           class="knowledge-settings__menu-item"
           role="menuitem"
-          :disabled="
-            uploadFile.isPending.value ||
-            startProcessing.isPending.value ||
-            documents.length >= MAX_FILES_PER_PACKAGE
-          "
+          :disabled="uploadDisabled"
           @click="pickUploads"
         >
           <I18nText k="settings.knowledge.uploadFiles" />

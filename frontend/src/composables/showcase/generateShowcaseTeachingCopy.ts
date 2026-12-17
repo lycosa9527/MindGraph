@@ -97,7 +97,7 @@ function resultFromPayload(data: Record<string, unknown>): ShowcaseTeachingCopyR
     description: readOptionalString(data.description) ?? '',
     designHighlights: readOptionalString(data.design_highlights) ?? '',
     teachingReflection: readOptionalString(data.teaching_reflection) ?? '',
-    model: readOptionalString(data.model) ?? 'qwen3.7-flash',
+    model: readOptionalString(data.model) ?? 'qwen3.8-flash',
   }
 }
 
@@ -129,7 +129,7 @@ async function generateShowcaseTeachingCopy(
     designHighlights: typeof data.design_highlights === 'string' ? data.design_highlights : '',
     teachingReflection:
       typeof data.teaching_reflection === 'string' ? data.teaching_reflection : '',
-    model: typeof data.model === 'string' ? data.model : 'qwen3.7-flash',
+    model: typeof data.model === 'string' ? data.model : 'qwen3.8-flash',
   }
 }
 

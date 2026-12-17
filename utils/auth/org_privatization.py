@@ -8,26 +8,22 @@ Proprietary License
 
 from __future__ import annotations
 
-from typing import Any, Optional, cast
+from typing import Any
 
 from models.domain.auth import Organization
+from utils.auth.school_tier_defs import SCHOOL_TIER_TRIAL
+from utils.auth.school_tier_effective import effective_school_tier_for_org
 
 
-def organization_is_privatized(org: Organization) -> bool:
+def organization_is_privatized(org: object) -> bool:
     """
-    True when the org meets all MindMate privatization criteria.
+    True when the school's effective version is a paid tier.
 
-    Privatized only when all of:
-    - custom agent name (mindmate_agent_name)
-    - uploaded agent avatar (mindmate_agent_avatar_url)
-    - dedicated Dify credentials (dify_api_base_url and dify_api_key)
+    体验版 (trial), including an expired subscription, is not privatized.
+    基础教研版, 标准教研版, and 校本共建版 are. Agent name, avatar, and Dify
+    credentials are not part of this check.
     """
-    agent_name = (cast(Optional[str], getattr(org, "mindmate_agent_name", None)) or "").strip()
-    avatar_url = (cast(Optional[str], getattr(org, "mindmate_agent_avatar_url", None)) or "").strip()
-    dify_url = (cast(Optional[str], getattr(org, "dify_api_base_url", None)) or "").strip()
-    dify_key = (cast(Optional[str], getattr(org, "dify_api_key", None)) or "").strip()
-    has_dedicated_dify = bool(dify_url and dify_key)
-    return bool(agent_name and avatar_url and has_dedicated_dify)
+    return effective_school_tier_for_org(org) != SCHOOL_TIER_TRIAL
 
 
 def org_privatization_list_field(org: Organization) -> dict[str, Any]:

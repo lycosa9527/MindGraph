@@ -55,12 +55,15 @@ export function isMindMapTreeConnection(connection: ConnectionLike): boolean {
 export function buildMindMapTreeChildrenMap(
   connections: readonly ConnectionLike[]
 ): Map<string, string[]> {
+  return childrenFromParents(buildMindMapTreeParentMap(connections))
+}
+
+function childrenFromParents(parents: Map<string, string>): Map<string, string[]> {
   const map = new Map<string, string[]>()
-  for (const connection of connections) {
-    if (!isMindMapTreeConnection(connection)) continue
-    const kids = map.get(connection.source)
-    if (kids) kids.push(connection.target)
-    else map.set(connection.source, [connection.target])
+  for (const [child, parent] of parents) {
+    const kids = map.get(parent)
+    if (kids) kids.push(child)
+    else map.set(parent, [child])
   }
   return map
 }
@@ -145,20 +148,59 @@ export function mindMapSideFromHandle(handle: string | undefined): MindMapSide |
   return null
 }
 
-function parentOfMap(connections: readonly ConnectionLike[]): Map<string, string> {
+/** Normal layouts emit each parent before its children. Keep that path a single pass. */
+export function buildMindMapTreeParentMap(
+  connections: readonly ConnectionLike[]
+): Map<string, string> {
   const parentOf = new Map<string, string>()
   for (const connection of connections) {
     if (!isMindMapTreeConnection(connection)) continue
-    parentOf.set(connection.target, connection.source)
+    const { source, target } = connection
+    if (target === MINDMAP_TOPIC_ID || source === target) continue
+    if (parentOf.has(target) || (source !== MINDMAP_TOPIC_ID && !parentOf.has(source))) {
+      return resolveUnorderedParents(connections)
+    }
+    parentOf.set(target, source)
   }
   return parentOf
+}
+
+/** Walk from roots in sibling order. Backlinks and rootless cycles are not tree edges. */
+function resolveUnorderedParents(connections: readonly ConnectionLike[]): Map<string, string> {
+  const outgoing = new Map<string, string[]>()
+  const targets = new Set<string>()
+  for (const edge of connections) {
+    if (!isMindMapTreeConnection(edge)) continue
+    const { source, target } = edge
+    if (target === MINDMAP_TOPIC_ID || source === target) continue
+    targets.add(target)
+    const kids = outgoing.get(source)
+    if (kids) kids.push(target)
+    else outgoing.set(source, [target])
+  }
+  const parents = new Map<string, string>()
+  // Prefer the topic tree, but preserve independent subtrees during partial edits.
+  const roots = new Set([MINDMAP_TOPIC_ID])
+  for (const id of outgoing.keys()) if (!targets.has(id)) roots.add(id)
+  for (const root of roots) {
+    const queue = [root]
+    for (let i = 0; i < queue.length; i++) {
+      const parent = queue[i]
+      for (const child of outgoing.get(parent) ?? []) {
+        if (parents.has(child)) continue
+        parents.set(child, parent)
+        queue.push(child)
+      }
+    }
+  }
+  return parents
 }
 
 export function mindMapTreeParentId(
   connections: readonly ConnectionLike[],
   nodeId: string
 ): string | null {
-  return parentOfMap(connections).get(nodeId) ?? null
+  return buildMindMapTreeParentMap(connections).get(nodeId) ?? null
 }
 
 function l1AncestorId(nodeId: string, parentOf: Map<string, string>): string | null {
@@ -176,7 +218,7 @@ export function mindMapNodeDepthFromConnections(
   connections: readonly ConnectionLike[]
 ): number | null {
   if (nodeId === MINDMAP_TOPIC_ID) return 0
-  const parentOf = parentOfMap(connections)
+  const parentOf = buildMindMapTreeParentMap(connections)
   let depth = 0
   let current: string | undefined = nodeId
   while (current && current !== MINDMAP_TOPIC_ID) {
@@ -190,7 +232,7 @@ export function mindMapNodeDepthFromConnections(
 
 export function isMindMapL1(nodeId: string, connections: readonly ConnectionLike[]): boolean {
   if (nodeId === MINDMAP_TOPIC_ID) return false
-  const parentOf = parentOfMap(connections)
+  const parentOf = buildMindMapTreeParentMap(connections)
   return parentOf.get(nodeId) === MINDMAP_TOPIC_ID
 }
 
@@ -208,7 +250,7 @@ export function mindMapNodeSide(
 
   const connections = options?.connections
   if (connections && connections.length > 0) {
-    const parentOf = parentOfMap(connections)
+    const parentOf = buildMindMapTreeParentMap(connections)
     const l1Id = l1AncestorId(nodeId, parentOf)
     if (l1Id) {
       const l1Node = options?.nodes?.find((item) => item.id === l1Id)
@@ -284,8 +326,8 @@ export function mindMapLocationPathKey(
   const side = mindMapNodeSide(nodeId, { connections, nodes: options?.nodes })
   if (!side) return null
 
-  const parentOf = parentOfMap(connections)
-  const childMap = buildMindMapTreeChildrenMap(connections)
+  const parentOf = buildMindMapTreeParentMap(connections)
+  const childMap = childrenFromParents(parentOf)
 
   const indices: number[] = []
   let current: string | undefined = nodeId
@@ -300,17 +342,6 @@ export function mindMapLocationPathKey(
   }
 
   return `${mindMapSideToChar(side)}/${indices.join('/')}`
-}
-
-export function resolveMindMapDepthFromIdOrData(
-  nodeId: string,
-  nodeOrData?: NodeLike | NodeDataLike
-): number {
-  return mindMapNodeDepth(nodeId, {
-    nodeData: nodeDataFromUnknown(nodeOrData),
-    node:
-      nodeOrData && typeof nodeOrData === 'object' && 'id' in nodeOrData ? nodeOrData : undefined,
-  })
 }
 
 export function resolveMindMapSideFromIdOrData(

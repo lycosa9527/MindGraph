@@ -1,9 +1,10 @@
 import type { Router } from 'vue-router'
 
 import { VALID_DIAGRAM_TYPES } from '@/composables/canvasPage/diagramTypeMaps'
+import { readVote } from '@/composables/training/trainingVote'
 import { trainingPagePath } from '@/config/trainingPages'
 import type { DiagramType } from '@/types'
-import type { TrainingCourseStep, TrainingSnapshot, TrainingTopicOption } from '@/types/training'
+import type { TrainingCourseStep, TrainingSnapshot } from '@/types/training'
 import { canvasEditorPathForRoute } from '@/utils/canvasBackNavigation'
 
 export function shouldAcceptTrainingSnapshot(
@@ -72,6 +73,26 @@ export function liveLessonStep(
   return snapshot.step ?? null
 }
 
+/** A course slide the class watches at 16:9. Canvas opens from 点击编辑 or 解锁. */
+export function followerClassSlide(
+  snapshot: TrainingSnapshot,
+  userId: number | null | undefined,
+  opts: { builder?: boolean; editing?: boolean }
+): TrainingCourseStep | null {
+  if (opts.builder || opts.editing) return null
+  if (snapshot.state !== 'live' && snapshot.state !== 'paused') return null
+  if (snapshot.pull_users === false || !snapshot.course_id) return null
+  const step = snapshot.step
+  const mine = Number(userId)
+  const host = Number(snapshot.instructor_id)
+  if (mine > 0 && host > 0 && mine === host) return readVote(step) ? (step ?? null) : null
+  if (!step) return null
+  if (step.type === 'slide' || step.type === 'video') return step
+  if (step.type === 'canvas' || step.page_key === 'canvas') return step
+  if (step.type === 'page' && !step.page_key) return step
+  return null
+}
+
 export function liveLessonCoversMedia(step: TrainingCourseStep | null | undefined): boolean {
   if (!step?.asset_url) return false
   return step.type === 'slide' || step.type === 'video'
@@ -81,6 +102,7 @@ export function stepPullsUsers(snapshot: TrainingSnapshot): boolean {
   if (snapshot.pull_users === false) return false
   const step = snapshot.step
   if (step?.type === 'slide' || step?.type === 'video') return false
+  if (step?.type === 'canvas' || step?.page_key === 'canvas') return false
   if (step?.page_key) return true
   return Boolean(snapshot.diagram_type || step?.diagram_type)
 }
@@ -107,6 +129,8 @@ export function trainingFreeLockLocation(
   snapshot: TrainingSnapshot
 ): { path: string; query?: Record<string, string> } | null {
   const step = snapshot.step
+  const diagram = step?.interact_diagram
+  if (diagram) return trainingCanvasLocation(routePath, diagram)
   if (step?.type === 'slide' || step?.type === 'video') return null
   return trainingStepLocation(routePath, snapshot)
 }
@@ -157,6 +181,7 @@ export function trainingStepLocation(
   routePath: string,
   snapshot: TrainingSnapshot
 ): { path: string; query?: Record<string, string> } | null {
+  if (readVote(snapshot.step)) return null
   const pageKey = snapshot.step?.page_key
   const diagramType = snapshot.diagram_type || snapshot.step?.diagram_type || ''
   if (pageKey === 'canvas' || (!pageKey && diagramType)) {
@@ -195,13 +220,4 @@ export async function applyTrainingNavigate(
   }
   await router.push(target)
   return true
-}
-
-export function chipTopicOverride(option: TrainingTopicOption): string {
-  const left = (option.item_a || '').trim()
-  const right = (option.item_b || '').trim()
-  if (left && right) {
-    return `${left} vs ${right}`
-  }
-  return (option.prompt || option.label || '').trim()
 }

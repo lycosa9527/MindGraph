@@ -217,7 +217,11 @@ def resolve_generation_cache_lookup(prepared: dict[str, Any]) -> Optional[tuple[
         existing_analogies=getattr(req, "existing_analogies", None),
         reference_branches=getattr(req, "reference_branches", None),
         existing_branch_children=getattr(req, "existing_branch_children", None),
-        secondary_language=getattr(req, "secondary_language", None),
+        secondary_language=(
+            prepared["secondary_language"]
+            if "secondary_language" in prepared
+            else getattr(req, "secondary_language", None)
+        ),
     )
     return org_id, fingerprint
 

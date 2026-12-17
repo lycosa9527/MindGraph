@@ -6,16 +6,22 @@ import { type MaybeRefOrGetter, computed, toValue } from 'vue'
 
 import { VALID_DIAGRAM_TYPES } from '@/composables/canvasPage/diagramTypeMaps'
 import { useLanguage } from '@/composables/core/useLanguage'
-import { applyModalKey, applyPageKey } from '@/composables/training/trainingBuilderSteps'
+import {
+  applyBlankSlide,
+  applyModalKey,
+  applyPageKey,
+  placeTrainingDiagram,
+} from '@/composables/training/trainingBuilderSteps'
+import { applySlideLayout } from '@/composables/training/trainingSlideLayout'
 import {
   type TrainingPageKey,
   trainingModuleKey,
   visibleTrainingModules,
 } from '@/config/trainingPages'
+import { layoutShowsDiagram } from '@/config/trainingSlideLayouts'
 import { trainingModalsForPage } from '@/config/trainingUiTargets'
 import { useFeatureFlagsStore } from '@/stores/featureFlags'
 import type { TrainingCourseStep } from '@/types/training'
-import { assignTrainingStepField } from '@/utils/trainingStepPatch'
 
 const BUILDER_DIAGRAM_TYPES = VALID_DIAGRAM_TYPES.filter((type) => type !== 'mind_map')
 
@@ -27,11 +33,16 @@ export function useBuilderSlideModule(stepSource: MaybeRefOrGetter<TrainingCours
   const isCanvas = computed(() => step.value.page_key === 'canvas' || step.value.type === 'canvas')
   const selectedModule = computed(() => trainingModuleKey(step.value.page_key) || '')
   const moduleValue = computed(() => {
-    if (selectedModule.value) return selectedModule.value
-    if (step.value.type === 'slide' || step.value.type === 'video') return ''
-    return 'mindgraph'
+    const key = step.value.page_key
+    if (step.value.type === 'slide' || step.value.type === 'video') {
+      return trainingModuleKey(key) || ''
+    }
+    if (!key || key === 'canvas') return 'blank'
+    return trainingModuleKey(key) || 'blank'
   })
-  const showDiagrams = computed(() => moduleValue.value === 'mindgraph')
+  const showDiagrams = computed(
+    () => moduleValue.value === 'blank' || moduleValue.value === 'mindgraph'
+  )
 
   const enabledModules = computed(() => {
     const open = new Set<string>()
@@ -41,12 +52,13 @@ export function useBuilderSlideModule(stepSource: MaybeRefOrGetter<TrainingCours
     return open
   })
 
-  const moduleOptions = computed(() =>
-    visibleTrainingModules(enabledModules.value, step.value.page_key).map((page) => ({
+  const moduleOptions = computed(() => [
+    { value: 'blank', label: String(t('training.builder.moduleBlank')) },
+    ...visibleTrainingModules(enabledModules.value, step.value.page_key).map((page) => ({
       value: page.key,
       label: String(t(page.labelKey)),
-    }))
-  )
+    })),
+  ])
 
   const modalOptions = computed(() => {
     const pageKey = selectedModule.value || step.value.page_key || 'mindgraph'
@@ -72,17 +84,22 @@ export function useBuilderSlideModule(stepSource: MaybeRefOrGetter<TrainingCours
     })),
   ])
 
-  function moduleChange(value: string): TrainingPageKey | null {
-    const next = value as TrainingPageKey
-    if (trainingModuleKey(step.value.page_key) === next) return null
-    return next
+  function moduleChange(value: string): TrainingPageKey | 'blank' | null {
+    const key = step.value.page_key
+    if (value === 'blank') {
+      if (!key || key === 'canvas') return null
+      return 'blank'
+    }
+    if (key === value) return null
+    return value as TrainingPageKey
   }
 
   function applyModal(value: string): void {
     const current = step.value
+    const opensCanvas = moduleValue.value === 'mindgraph' || moduleValue.value === 'blank'
     if (
       value === 'online-collab' &&
-      moduleValue.value === 'mindgraph' &&
+      opensCanvas &&
       current.page_key !== 'canvas' &&
       current.type !== 'canvas'
     ) {
@@ -94,11 +111,11 @@ export function useBuilderSlideModule(stepSource: MaybeRefOrGetter<TrainingCours
   function applyDiagram(value: string): void {
     const current = step.value
     if (!value) {
-      applyPageKey(current, 'mindgraph')
+      if (current.page_key === 'canvas' || current.type === 'canvas') applyBlankSlide(current)
       return
     }
-    applyPageKey(current, 'canvas')
-    assignTrainingStepField(current, 'diagram_type', value === 'mind_map' ? 'mindmap' : value)
+    if (!layoutShowsDiagram(current.layout)) applySlideLayout(current, 'title')
+    placeTrainingDiagram(current, value)
   }
 
   return {

@@ -168,7 +168,7 @@ async def list_documents(
     page_size: int = Query(20, ge=1, le=100),
     search: Optional[str] = Query(None),
     _current_user: Optional[User] = Depends(get_optional_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     List all library documents.
@@ -185,7 +185,7 @@ async def list_documents(
 async def get_document(
     document_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Get a single library document.
@@ -232,7 +232,7 @@ async def get_document_page_image(
     document_id: int,
     page_number: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Serve page image for image-based documents.
@@ -316,7 +316,7 @@ async def get_document_page_image(
 async def register_book(
     data: BookRegisterRequest,
     scope: AdminScope = Depends(require_settings_library),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Register a book folder as a library document (admin only).
@@ -384,7 +384,7 @@ async def register_book(
 async def register_books_batch(
     data: BookRegisterBatchRequest,
     scope: AdminScope = Depends(require_settings_library),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Register multiple book folders at once (admin only).
@@ -479,7 +479,7 @@ async def update_document(
     document_id: int,
     data: DocumentUpdate,
     scope: AdminScope = Depends(require_settings_library),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Update document metadata (admin only, for future admin panel).
@@ -503,7 +503,7 @@ async def upload_cover_image(
     document_id: int,
     file: UploadFile = File(...),
     scope: AdminScope = Depends(require_settings_library),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Upload/update cover image (admin only, for future admin panel).
@@ -573,7 +573,7 @@ async def upload_cover_image(
 async def get_cover_image(
     document_id: int,
     _current_user: Optional[User] = Depends(get_optional_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Serve cover image.
@@ -614,7 +614,7 @@ async def get_cover_image(
 async def delete_document(
     document_id: int,
     scope: AdminScope = Depends(require_settings_library),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Delete a document (admin only, for future admin panel).

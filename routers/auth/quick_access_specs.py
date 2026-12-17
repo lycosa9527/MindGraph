@@ -53,7 +53,7 @@ class QuickAccessSpecSave(BaseModel):
 @router.get("/quick-access-specs")
 async def read_quick_access_specs(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Built-in demo diagrams plus this account's edited-prompt diagrams."""
     result = await db.execute(select(User).where(User.id == current_user.id))
@@ -68,7 +68,7 @@ async def read_quick_access_specs(
 async def save_quick_access_spec(
     body: QuickAccessSpecSave,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Store the diagram produced for one edited inspiration prompt."""
     entry = body.cleaned()
@@ -77,20 +77,20 @@ async def save_quick_access_spec(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="quick-access spec must name a known prompt and a diagram",
         )
-    result = await db.execute(select(User).where(User.id == current_user.id))
+    result = await db.execute(select(User).where(User.id == current_user.id).with_for_update())
     user = result.scalar_one_or_none()
     if not user:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
     current = clean_quick_access_saved_specs(getattr(user, "quick_access_prompt_specs", None))
     current[body.key] = entry
     user.quick_access_prompt_specs = current
+    user_id = user.id
     try:
         await db.commit()
-        await db.refresh(user)
     except DATABASE_ERRORS as exc:
         logger.error(
             "Failed to save quick-access spec for user %s: %s",
-            user.id,
+            user_id,
             exc,
             exc_info=True,
         )
@@ -105,7 +105,7 @@ async def save_quick_access_spec(
     except REDIS_ERRORS as exc:
         logger.warning(
             "Saved quick-access spec for user %s but the session cache did not refresh: %s",
-            user.id,
+            user_id,
             exc,
         )
     saved = clean_quick_access_saved_specs(getattr(user, "quick_access_prompt_specs", None))

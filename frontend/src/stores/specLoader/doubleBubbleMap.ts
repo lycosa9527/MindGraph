@@ -2,7 +2,7 @@
  * Double Bubble Map Loader
  * Text-adaptive radii and capsule dimensions. This loader is the layout source.
  * Supports _doubleBubbleMapNodeSizes for empty-node saved radii.
- * _doubleBubbleMeasureHints (fontSize/fontWeight per node id) drives radii when users customize typography.
+ * _doubleBubbleMeasureHints carries the painted typography across a relayout.
  * Similarities stay default blue; difference pairs use mindmap color palette (same color for left-diff and right-diff).
  */
 import {
@@ -23,10 +23,11 @@ import {
   takeDoubleBubbleMapStableId,
 } from '@/utils/doubleBubbleMapIdentity'
 import { textWithIconAdornment } from '@/utils/mindMapAdornments'
+import { CIRCLE_MAP_OVAL_WIDTH_RATIO } from '@/utils/nodeShapeStyle'
 import { thinkingMapStampedBranchColor } from '@/utils/thinkingMapChrome'
 
 import { learningSheetLayoutSecondary, learningSheetLayoutText } from './mindMapLearningSheet'
-import { doubleBubbleDiffRequiredRadius, doubleBubbleRequiredRadius } from './textMeasurement'
+import { doubleBubbleRequiredRadius } from './textMeasurement'
 import type { SpecLoaderResult } from './types'
 
 /** Vertical center of the first item when a column is centered on `centerY`. */
@@ -53,6 +54,74 @@ function capsuleFromRadius(radius: number): { width: number; height: number } {
 
 function columnRadius(radii: number[]): number {
   return radii.length > 0 ? Math.max(...radii) : 0
+}
+
+/** CircleNode stretches only topic disks, never capsules. */
+export function doubleBubbleTopicWidth(node: DiagramNode): number {
+  const ratio = node.style?.nodeShape === 'oval' ? CIRCLE_MAP_OVAL_WIDTH_RATIO : 1
+  return (node.style?.size ?? 0) * ratio
+}
+
+const COLUMN_CLEARANCE = 8
+
+/** Extra column space for a pill next to a disk, in either order. */
+function columnShortfall(topic: DiagramNode, pill: DiagramNode, pillOnRight: boolean): number {
+  if (!topic.position || !pill.position || !topic.style?.size || !pill.style?.width) return 0
+  const gap = pillOnRight
+    ? pill.position.x - (topic.position.x + doubleBubbleTopicWidth(topic))
+    : topic.position.x - (pill.position.x + pill.style.width)
+  if (gap > 0) return 0
+  // Even-length columns straddle the topic. Their bounding boxes can intersect
+  // while the round ends still clear one another. Keep those slots in place.
+  const roundTopic = !topic.style.nodeShape || topic.style.nodeShape === 'oval'
+  const roundPill = !pill.style.nodeShape || pill.style.nodeShape === 'oval'
+  if (roundTopic && roundPill && pill.style.height) {
+    const topicR = topic.style.size / 2
+    const endR = pill.style.height / 2
+    const dy = topic.position.y + topicR - (pill.position.y + endR)
+    const dx = Math.max(0, gap + topicR + endR)
+    if (Math.hypot(dx, dy) > topicR + endR) return 0
+  }
+  return COLUMN_CLEARANCE - gap
+}
+
+/**
+ * The nominal columns use text radii. Capsules paint wider than their diameter,
+ * and a topic can become an oval after load. Move only columns to the right of
+ * an actual collision, keeping the left margin and paired row heights intact.
+ */
+export function clearDoubleBubbleColumns(nodes: DiagramNode[]): DiagramNode[] {
+  const left = nodes.find((node) => node.id === DOUBLE_BUBBLE_LEFT_TOPIC_ID)
+  const right = nodes.find((node) => node.id === DOUBLE_BUBBLE_RIGHT_TOPIC_ID)
+  if (!left?.position || !right?.position) return nodes
+  let leftShift = 0
+  let middleShift = 0
+  let rightShift = 0
+  let outerShift = 0
+  for (const node of nodes) {
+    const role = readDoubleBubbleRole(node)
+    if (role === 'leftDiff') {
+      leftShift = Math.max(leftShift, columnShortfall(left, node, false))
+    } else if (role === 'similarity') {
+      middleShift = Math.max(middleShift, columnShortfall(left, node, true))
+      rightShift = Math.max(rightShift, columnShortfall(right, node, false))
+    } else if (role === 'rightDiff') {
+      outerShift = Math.max(outerShift, columnShortfall(right, node, true))
+    }
+  }
+  middleShift += leftShift
+  // There may be no similarities to hold the topics apart.
+  const leftEdge = left.position.x + leftShift + doubleBubbleTopicWidth(left)
+  rightShift = Math.max(rightShift + middleShift, leftEdge + COLUMN_CLEARANCE - right.position.x)
+  outerShift += rightShift
+  if (!outerShift) return nodes
+  const shifts = { leftDiff: 0, similarity: middleShift, rightDiff: outerShift }
+  return nodes.map((node) => {
+    const role = readDoubleBubbleRole(node)
+    const dx = role ? shifts[role] : node === right ? rightShift : node === left ? leftShift : 0
+    if (!dx || !node.position) return node
+    return { ...node, position: { ...node.position, x: node.position.x + dx } }
+  })
 }
 
 /** Layout from per-column radii. Difference columns size independently. */
@@ -141,18 +210,24 @@ export interface DoubleBubbleNodeSizes {
 export interface DoubleBubbleMeasureHint {
   fontSize?: number
   fontWeight?: string
+  fontFamily?: string
 }
 
 function styleFromMeasureHint(hint: DoubleBubbleMeasureHint | undefined): {
   fontSize?: number
   fontWeight?: 'normal' | 'bold'
+  fontFamily?: string
 } {
   if (!hint) return {}
+  const { fontSize, fontFamily } = hint
   const fontWeight =
     hint.fontWeight === 'bold' || hint.fontWeight === 'normal' ? hint.fontWeight : undefined
   return {
-    ...(hint.fontSize != null ? { fontSize: hint.fontSize } : {}),
+    ...(typeof fontSize === 'number' && Number.isFinite(fontSize) && fontSize > 0
+      ? { fontSize }
+      : {}),
     ...(fontWeight != null ? { fontWeight } : {}),
+    ...(typeof fontFamily === 'string' && fontFamily.trim() ? { fontFamily } : {}),
   }
 }
 
@@ -195,8 +270,13 @@ export function loadDoubleBubbleMapSpec(spec: Record<string, unknown>): SpecLoad
 
   const padding = DEFAULT_PADDING
 
-  const leftHint = hints[DOUBLE_BUBBLE_LEFT_TOPIC_ID]
-  const rightHint = hints[DOUBLE_BUBBLE_RIGHT_TOPIC_ID]
+  const leftHint = styleFromMeasureHint(hints[DOUBLE_BUBBLE_LEFT_TOPIC_ID])
+  const rightHint = styleFromMeasureHint(hints[DOUBLE_BUBBLE_RIGHT_TOPIC_ID])
+  const itemHints = (items: { id?: string }[], stem: string) =>
+    items.map(({ id }, i) => styleFromMeasureHint((id && hints[id]) || hints[`${stem}-${i}`]))
+  const simHints = itemHints(similarities, 'similarity')
+  const leftHints = itemHints(leftDifferences, 'left-diff')
+  const rightHints = itemHints(rightDifferences, 'right-diff')
 
   // Topic radii (text-adaptive; empty uses saved)
   const mirror = readSecondaryMirror(spec)
@@ -213,27 +293,23 @@ export function loadDoubleBubbleMapSpec(spec: Record<string, unknown>): SpecLoad
   const leftTopicR = doubleBubbleRequiredRadius(left, {
     isTopic: true,
     savedRadius: sizes.leftTopicR,
-    fontSize: leftHint?.fontSize,
-    fontWeight: leftHint?.fontWeight,
+    ...leftHint,
     secondary: leftSecondary,
   })
   const rightTopicR = doubleBubbleRequiredRadius(right, {
     isTopic: true,
     savedRadius: sizes.rightTopicR,
-    fontSize: rightHint?.fontSize,
-    fontWeight: rightHint?.fontWeight,
+    ...rightHint,
     secondary: rightSecondary,
   })
   const topicR = Math.max(leftTopicR, rightTopicR)
 
   // Similarity radii → unified simR
   const simRadii = similarities.map((item, i) => {
-    const h = hints[item.id ?? `similarity-${i}`]
     return doubleBubbleRequiredRadius(item.text, {
       isTopic: false,
       savedRadius: sizes.simRadii?.[i],
-      fontSize: h?.fontSize,
-      fontWeight: h?.fontWeight,
+      ...simHints[i],
       secondary: similaritySecondary[i],
     })
   })
@@ -241,18 +317,18 @@ export function loadDoubleBubbleMapSpec(spec: Record<string, unknown>): SpecLoad
 
   // Each difference column uses its own longest label. The other side does not stretch it.
   const leftDiffRadii = leftDifferences.map((item, i) => {
-    const h = hints[item.id ?? `left-diff-${i}`]
-    return doubleBubbleDiffRequiredRadius(item.text, sizes.leftDiffRadii?.[i], {
-      fontSize: h?.fontSize,
-      fontWeight: h?.fontWeight,
+    return doubleBubbleRequiredRadius(item.text, {
+      isTopic: false,
+      savedRadius: sizes.leftDiffRadii?.[i],
+      ...leftHints[i],
       secondary: leftDiffSecondary[i],
     })
   })
   const rightDiffRadii = rightDifferences.map((item, i) => {
-    const h = hints[item.id ?? `right-diff-${i}`]
-    return doubleBubbleDiffRequiredRadius(item.text, sizes.rightDiffRadii?.[i], {
-      fontSize: h?.fontSize,
-      fontWeight: h?.fontWeight,
+    return doubleBubbleRequiredRadius(item.text, {
+      isTopic: false,
+      savedRadius: sizes.rightDiffRadii?.[i],
+      ...rightHints[i],
       secondary: rightDiffSecondary[i],
     })
   })
@@ -280,7 +356,7 @@ export function loadDoubleBubbleMapSpec(spec: Record<string, unknown>): SpecLoad
     ...(leftSecondary ? { textSecondary: leftSecondary } : {}),
     type: 'topic',
     position: { x: layout.leftTopicX - topicR, y: layout.centerY - topicR },
-    style: { size: topicR * 2, noWrap: true, ...styleFromMeasureHint(leftHint) },
+    style: { size: topicR * 2, noWrap: true, ...leftHint },
   })
 
   // Right topic (circle)
@@ -290,7 +366,7 @@ export function loadDoubleBubbleMapSpec(spec: Record<string, unknown>): SpecLoad
     ...(rightSecondary ? { textSecondary: rightSecondary } : {}),
     type: 'topic',
     position: { x: layout.rightTopicX - topicR, y: layout.centerY - topicR },
-    style: { size: topicR * 2, noWrap: true, ...styleFromMeasureHint(rightHint) },
+    style: { size: topicR * 2, noWrap: true, ...rightHint },
   })
 
   // Similarities (capsules)
@@ -303,7 +379,6 @@ export function loadDoubleBubbleMapSpec(spec: Record<string, unknown>): SpecLoad
   similarities.forEach((sim, index) => {
     const cy = simStartY + index * layout.simVerticalSpacing
     const simId = takeDoubleBubbleMapStableId(claimedIds, sim.id)
-    const simHint = hints[sim.id ?? simId] ?? hints[`similarity-${index}`]
     nodes.push({
       id: simId,
       text: sim.text,
@@ -321,7 +396,7 @@ export function loadDoubleBubbleMapSpec(spec: Record<string, unknown>): SpecLoad
         height: layout.simCap.height,
         size: simR * 2,
         noWrap: true,
-        ...styleFromMeasureHint(simHint),
+        ...simHints[index],
       },
     })
     const similarityStroke = MIND_MAP_RAINBOW_TOPIC_COLORS.topicBorderColor
@@ -371,7 +446,6 @@ export function loadDoubleBubbleMapSpec(spec: Record<string, unknown>): SpecLoad
     const leftGloss = leftDiffSecondary[index]
     const pairColor = thinkingMapStampedBranchColor(index)
     const leftId = takeDoubleBubbleMapStableId(claimedIds, diff.id)
-    const leftDiffHint = hints[diff.id ?? leftId] ?? hints[`left-diff-${index}`]
     nodes.push({
       id: leftId,
       text: diff.text,
@@ -391,7 +465,7 @@ export function loadDoubleBubbleMapSpec(spec: Record<string, unknown>): SpecLoad
         noWrap: true,
         backgroundColor: pairColor.fill,
         borderColor: pairColor.border,
-        ...styleFromMeasureHint(leftDiffHint),
+        ...leftHints[index],
       },
     })
     connections.push({
@@ -412,7 +486,6 @@ export function loadDoubleBubbleMapSpec(spec: Record<string, unknown>): SpecLoad
     const rightGloss = rightDiffSecondary[index]
     const pairColor = thinkingMapStampedBranchColor(index)
     const rightId = takeDoubleBubbleMapStableId(claimedIds, diff.id)
-    const rightDiffHint = hints[diff.id ?? rightId] ?? hints[`right-diff-${index}`]
     nodes.push({
       id: rightId,
       text: diff.text,
@@ -432,7 +505,7 @@ export function loadDoubleBubbleMapSpec(spec: Record<string, unknown>): SpecLoad
         noWrap: true,
         backgroundColor: pairColor.fill,
         borderColor: pairColor.border,
-        ...styleFromMeasureHint(rightDiffHint),
+        ...rightHints[index],
       },
     })
     connections.push({
@@ -448,27 +521,21 @@ export function loadDoubleBubbleMapSpec(spec: Record<string, unknown>): SpecLoad
     })
   })
 
-  return { nodes, connections }
-}
-
-function doubleBubbleMeasureFont(node: DiagramNode): { fontSize?: number; fontWeight?: string } {
-  const fontSize = typeof node.style?.fontSize === 'number' ? node.style.fontSize : undefined
-  const weight = node.style?.fontWeight
-  const fontWeight = typeof weight === 'string' ? weight : undefined
-  return { fontSize, fontWeight }
+  return { nodes: clearDoubleBubbleColumns(nodes), connections }
 }
 
 /** Radius of the label with a leading icon, matching a typed emoji. */
 function doubleBubbleNodeRadius(node: DiagramNode, adornments: MindMapAdornmentsByPath): number {
   const text = textWithIconAdornment(learningSheetLayoutText(node), adornments[node.id])
-  const { fontSize, fontWeight } = doubleBubbleMeasureFont(node)
   const secondary = learningSheetLayoutSecondary(node)
   const isTopic =
     node.id === DOUBLE_BUBBLE_LEFT_TOPIC_ID || node.id === DOUBLE_BUBBLE_RIGHT_TOPIC_ID
-  if (isTopic || readDoubleBubbleRole(node) === 'similarity') {
-    return doubleBubbleRequiredRadius(text, { isTopic, fontSize, fontWeight, secondary })
-  }
-  return doubleBubbleDiffRequiredRadius(text, undefined, { fontSize, fontWeight, secondary })
+  return doubleBubbleRequiredRadius(text, {
+    isTopic,
+    savedRadius: (node.style?.size ?? 0) / 2,
+    ...styleFromMeasureHint(node.style),
+    secondary,
+  })
 }
 
 function nodesByIndex(list: DiagramNode[]): DiagramNode[] {
@@ -484,9 +551,17 @@ export function expandDoubleBubbleNodesForIcons(
   adornments: MindMapAdornmentsByPath = {}
 ): DiagramNode[] {
   if (!nodes.some((node) => (adornments[node.id]?.icon ?? '').trim())) return nodes
+  return resizeDoubleBubbleLabels(nodes, adornments)
+}
 
+/** A label edit can shrink a column. An icon overlay can only expand its base layout. */
+export function resizeDoubleBubbleLabels(
+  nodes: DiagramNode[],
+  iconOverlay?: MindMapAdornmentsByPath
+): DiagramNode[] {
   const leftTopic = nodes.find((node) => node.id === DOUBLE_BUBBLE_LEFT_TOPIC_ID)
   const rightTopic = nodes.find((node) => node.id === DOUBLE_BUBBLE_RIGHT_TOPIC_ID)
+  if (!leftTopic || !rightTopic) return nodes
   const similarities = nodesByIndex(
     nodes.filter((node) => readDoubleBubbleRole(node) === 'similarity')
   )
@@ -495,16 +570,15 @@ export function expandDoubleBubbleNodesForIcons(
     nodes.filter((node) => readDoubleBubbleRole(node) === 'rightDiff')
   )
 
-  const halfSize = (node: DiagramNode | undefined): number => (node?.style?.size ?? 0) / 2
-  const grownRadius = (node: DiagramNode): number =>
-    Math.max(doubleBubbleNodeRadius(node, adornments), halfSize(node))
-  const topicR = Math.max(
-    leftTopic ? grownRadius(leftTopic) : 0,
-    rightTopic ? grownRadius(rightTopic) : 0
-  )
-  const simR = similarities.length > 0 ? Math.max(...similarities.map(grownRadius)) : 30
-  const leftDiffR = columnRadius(leftDiffs.map(grownRadius))
-  const rightDiffR = columnRadius(rightDiffs.map(grownRadius))
+  const halfSize = (node: DiagramNode): number => (node.style?.size ?? 0) / 2
+  const radius = (node: DiagramNode): number => {
+    const measured = doubleBubbleNodeRadius(node, iconOverlay ?? {})
+    return iconOverlay ? Math.max(measured, halfSize(node)) : measured
+  }
+  const topicR = Math.max(radius(leftTopic), radius(rightTopic))
+  const simR = similarities.length > 0 ? Math.max(...similarities.map(radius)) : 30
+  const leftDiffR = columnRadius(leftDiffs.map(radius))
+  const rightDiffR = columnRadius(rightDiffs.map(radius))
 
   const columnHalf = (list: DiagramNode[]): number =>
     list.reduce((max, node) => Math.max(max, halfSize(node)), 0)
@@ -513,7 +587,7 @@ export function expandDoubleBubbleNodesForIcons(
     simR <= columnHalf(similarities) + 0.5 &&
     leftDiffR <= columnHalf(leftDiffs) + 0.5 &&
     rightDiffR <= columnHalf(rightDiffs) + 0.5
-  if (fits) return nodes
+  if (iconOverlay && fits) return nodes
 
   const layout = computeLayout(
     similarities.length,
@@ -530,20 +604,16 @@ export function expandDoubleBubbleNodesForIcons(
     placed.set(node.id, { position: { x, y }, style })
   }
 
-  if (leftTopic) {
-    place(leftTopic, layout.leftTopicX - topicR, layout.centerY - topicR, {
-      ...leftTopic.style,
-      size: topicR * 2,
-      noWrap: true,
-    })
-  }
-  if (rightTopic) {
-    place(rightTopic, layout.rightTopicX - topicR, layout.centerY - topicR, {
-      ...rightTopic.style,
-      size: topicR * 2,
-      noWrap: true,
-    })
-  }
+  place(leftTopic, layout.leftTopicX - topicR, layout.centerY - topicR, {
+    ...leftTopic.style,
+    size: topicR * 2,
+    noWrap: true,
+  })
+  place(rightTopic, layout.rightTopicX - topicR, layout.centerY - topicR, {
+    ...rightTopic.style,
+    size: topicR * 2,
+    noWrap: true,
+  })
 
   const simStartY = columnAnchorY(
     similarities.length,
@@ -600,9 +670,10 @@ export function expandDoubleBubbleNodesForIcons(
     )
   })
 
-  return nodes.map((node) => {
+  const resized = nodes.map((node) => {
     const next = placed.get(node.id)
     if (!next) return node
     return { ...node, position: next.position, style: next.style }
   })
+  return iconOverlay ? resized : clearDoubleBubbleColumns(resized)
 }

@@ -128,9 +128,10 @@ async def test_activity_sse_gate_is_once_per_second() -> None:
 
 
 def test_sanitize_activity_page_key_allows_known_pages() -> None:
-    """Activity page keys stay on the course catalog plus slide/video."""
+    """Activity page keys stay on the course catalog plus slide, video, and blank."""
     assert sanitize_activity_page_key("mindmate") == "mindmate"
     assert sanitize_activity_page_key("slide") == "slide"
+    assert sanitize_activity_page_key("blank") == "blank"
     assert sanitize_activity_page_key("/evil") is None
 
 

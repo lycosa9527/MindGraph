@@ -17,40 +17,20 @@ import {
 import { buildSidebarPromoSlides } from '@/composables/sidebar/sidebarThinkingCoinTaskPromo'
 import type { ThinkingCoinEarnTask } from '@/types/thinkingCoins'
 
-export const UPGRADE_PAGE_INVITE_REWARD_DEFAULT = 100
-
-export type UpgradePageTaskCard =
-  | { key: string; kind: 'task'; task: ThinkingCoinEarnTask; themeIndex: number }
-  | {
-      key: string
-      kind: 'invite'
-      themeIndex: number
-      rewardAmount: number
-      titleKey: 'thinkingCoins.inviteRegister'
-    }
-
-/** All earn tasks from the wallet API, plus invite when referral is inactive. */
-export function buildUpgradePageTaskCards(tasks: ThinkingCoinEarnTask[]): UpgradePageTaskCard[] {
-  return buildSidebarPromoSlides(tasks).map((slide, themeIndex) => {
-    if (slide.kind === 'task') {
-      return { ...slide, themeIndex }
-    }
-    return {
-      key: slide.key,
-      kind: 'invite',
-      themeIndex,
-      rewardAmount: UPGRADE_PAGE_INVITE_REWARD_DEFAULT,
-      titleKey: 'thinkingCoins.inviteRegister',
-    }
-  })
+export type UpgradePageTaskCard = {
+  key: string
+  kind: 'task'
+  task: ThinkingCoinEarnTask
+  themeIndex: number
 }
 
-export const PERSONAL_PLAN_TIERS = ['trial', 'monthly', 'sub', 'annual'] as const
-
-export type PersonalPlanTier = (typeof PERSONAL_PLAN_TIERS)[number]
-
-/** Temporary: hide personal subscription plans; school edition only. */
-export const SHOW_PERSONAL_SUBSCRIPTION_TAB = false
+/** Active earn tasks from the wallet API (pending first). */
+export function buildUpgradePageTaskCards(tasks: ThinkingCoinEarnTask[]): UpgradePageTaskCard[] {
+  return buildSidebarPromoSlides(tasks).map((slide, themeIndex) => ({
+    ...slide,
+    themeIndex,
+  }))
+}
 
 export type TaskTheme = {
   card: string
@@ -111,8 +91,11 @@ export function taskIcon(slug: string): Component {
 }
 
 export function taskIsActionable(task: ThinkingCoinEarnTask): boolean {
-  if (task.coming_soon || task.slug === 'publish_case') {
+  if (task.coming_soon) {
     return false
+  }
+  if (task.handler_key === 'copy_referral_link') {
+    return true
   }
   if (task.handler_key === 'navigate') {
     return true
@@ -124,40 +107,4 @@ export function taskIsActionable(task: ThinkingCoinEarnTask): boolean {
     return false
   }
   return false
-}
-
-export function planBadgeKeys(tier: PersonalPlanTier): string[] {
-  if (tier === 'monthly') {
-    return ['thinkingCoins.plan.badge.monthlyCoins']
-  }
-  if (tier === 'sub') {
-    return ['thinkingCoins.plan.badge.monthlyCoins', 'thinkingCoins.plan.badge.trialMultiplier']
-  }
-  if (tier === 'annual') {
-    return ['thinkingCoins.plan.badge.annualCoins', 'thinkingCoins.plan.badge.annualSave']
-  }
-  return []
-}
-
-export function planFeatureKeys(tier: PersonalPlanTier): string[] {
-  const common = ['thinkingCoins.plan.feature.nonAi', 'thinkingCoins.plan.feature.showcase']
-  if (tier === 'trial') {
-    return [
-      'thinkingCoins.plan.feature.trialCoins',
-      'thinkingCoins.plan.feature.trialDiagrams',
-      ...common,
-    ]
-  }
-  if (tier === 'monthly' || tier === 'sub') {
-    return [
-      'thinkingCoins.plan.feature.paidCoins800',
-      ...common,
-      'thinkingCoins.plan.feature.storage1gb',
-    ]
-  }
-  return [
-    'thinkingCoins.plan.feature.paidCoins900',
-    ...common,
-    'thinkingCoins.plan.feature.storage2gb',
-  ]
 }

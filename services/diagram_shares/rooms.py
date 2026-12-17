@@ -13,11 +13,11 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 
-from fastapi import WebSocket, WebSocketDisconnect
+from fastapi import WebSocket
+
+from utils.ws_limits import WS_CLIENT_GONE_ERRORS
 
 logger = logging.getLogger(__name__)
-
-_CLOSE_ERRORS = (WebSocketDisconnect, RuntimeError, OSError)
 
 
 @dataclass
@@ -56,7 +56,7 @@ def detach_share_socket(diagram_id: str, tab_id: str, websocket: WebSocket) -> N
 async def _close_socket(websocket: WebSocket, code: int, reason: str) -> None:
     try:
         await websocket.close(code=code, reason=reason)
-    except _CLOSE_ERRORS as exc:
+    except WS_CLIENT_GONE_ERRORS as exc:
         logger.debug("[DiagramShareWS] close failed: %s", exc)
 
 
@@ -92,6 +92,6 @@ async def relay_share_spec(diagram_id: str, from_tab: str, payload: str) -> None
             continue
         try:
             await entry.websocket.send_text(payload)
-        except _CLOSE_ERRORS as exc:
+        except WS_CLIENT_GONE_ERRORS as exc:
             logger.debug("[DiagramShareWS] drop viewer tab=%s: %s", tab_id, exc)
             detach_share_socket(diagram_id, tab_id, entry.websocket)

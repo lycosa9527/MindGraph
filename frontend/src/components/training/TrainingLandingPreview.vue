@@ -3,7 +3,11 @@ import { computed } from 'vue'
 
 import TrainingBuilderFilmstrip from '@/components/training/TrainingBuilderFilmstrip.vue'
 import TrainingTeacherPreview from '@/components/training/TrainingTeacherPreview.vue'
-import { advancePlayCursor, canAdvancePlayCursor } from '@/composables/training/trainingPlayCursor'
+import {
+  advancePlayCursor,
+  canAdvancePlayCursor,
+  playJumpIndex,
+} from '@/composables/training/trainingPlayCursor'
 import type { TrainingCourse } from '@/types/training'
 
 const props = defineProps<{
@@ -24,6 +28,11 @@ const canNext = computed(() => canAdvancePlayCursor(steps.value, props.index, 1)
 
 function move(delta: number): void {
   emit('index', advancePlayCursor(steps.value, props.index, delta))
+}
+
+function jump(target: number | 'first' | 'last'): void {
+  const index = playJumpIndex(steps.value, target)
+  if (index >= 0) emit('index', index)
 }
 </script>
 
@@ -49,6 +58,7 @@ function move(delta: number): void {
         @close="emit('close')"
         @prev="move(-1)"
         @next="move(1)"
+        @jump="jump"
       />
     </div>
   </div>

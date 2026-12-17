@@ -21,6 +21,11 @@ import {
   settingsSubtabLabelKey,
 } from '@/composables/admin/adminSettingsNav'
 import { resolveShowcaseSubtab, showcaseSubtabLabelKey } from '@/composables/admin/adminShowcaseNav'
+import {
+  isThinkingCoinOverviewView,
+  resolveThinkingCoinAdminSubtab,
+  thinkingCoinAdminSubtabLabelKey,
+} from '@/composables/admin/adminThinkingCoinNav'
 import { useAdminAccess } from '@/composables/admin/useAdminAccess'
 import { useFeatureFlags } from '@/composables/core/useFeatureFlags'
 import { useAdminOrganizations } from '@/composables/queries'
@@ -148,6 +153,24 @@ export function useAdminHeaderBreadcrumb(options: {
         }
         return [tabSegment, { labelKey: subtabLabelKey }]
       }
+    }
+
+    if (options.activeTab.value === 'thinking_coins') {
+      const raw = options.route.query.subtab
+      const subtabName = resolveThinkingCoinAdminSubtab(typeof raw === 'string' ? raw : null)
+      if (isThinkingCoinOverviewView(subtabName)) {
+        return [
+          tabSegment,
+          { labelKey: 'thinkingCoins.admin.navDashboard' },
+          {
+            labelKey:
+              subtabName === 'users'
+                ? 'thinkingCoins.admin.segmentUsers'
+                : 'thinkingCoins.admin.segmentDashboard',
+          },
+        ]
+      }
+      return [tabSegment, { labelKey: thinkingCoinAdminSubtabLabelKey(subtabName) }]
     }
 
     if (options.activeTab.value === 'showcase') {

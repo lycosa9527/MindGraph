@@ -14,6 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from models.domain.auth import User
 from routers.auth.dependencies import get_current_user
 from routers.features.learning_space.deps import get_learning_space_db
+from services.features.training.permissions import can_lead_any_training
 from services.learning_space.glasses_bind import (
     clear_wearer_bind,
     start_wearer_bind,
@@ -32,7 +33,7 @@ from services.learning_space.glasses_play import (
     queue_voice_cue,
     take_queued_recording,
 )
-from services.redis.redis_client import get_redis
+from services.redis.redis_async_client import get_async_redis
 from services.learning_space.glasses_remote import drain_glasses_remote, enqueue_glasses_remote
 from services.learning_space.glasses_service import (
     accept_sheet_photo,
@@ -79,9 +80,9 @@ class FollowCommand(BaseModel):
 
     course_id: str = ""
     index: int = -1
-    read: int = 0
     done: bool = False
     org_id: int = 0
+    live: bool = False
 
 
 class VoiceCueCommand(BaseModel):
@@ -94,7 +95,7 @@ class VoiceCueCommand(BaseModel):
 @router.post("/glasses/sheets")
 async def mint_glasses_sheet(
     body: SheetMintRequest,
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Mint or reuse the QR UUID for this account's diagram."""
@@ -110,7 +111,7 @@ async def mint_glasses_sheet(
 @router.post("/glasses/sheets/copies")
 async def assign_glasses_sheet_copies(
     body: SheetCopiesRequest,
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Give each student in the class the next sequence number on this sheet."""
@@ -126,7 +127,7 @@ async def assign_glasses_sheet_copies(
 @router.get("/glasses/sheets/copies")
 async def glasses_sheet_copies(
     qr_payload: str = "",
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Which numbered pages exist, and which ones the glasses have photographed."""
@@ -135,7 +136,7 @@ async def glasses_sheet_copies(
 
 @router.get("/glasses/captures")
 async def list_glasses_captures(
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """List this account's sheet photos and OCR state."""
@@ -145,7 +146,7 @@ async def list_glasses_captures(
 @router.get("/glasses/captures/{capture_id}/image")
 async def glasses_capture_image(
     capture_id: int,
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Original photo for one capture this account owns."""
@@ -192,9 +193,10 @@ async def post_glasses_follow(
         int(current_user.id),
         body.course_id,
         body.index,
-        body.read,
         done=body.done,
         organization_id=body.org_id,
+        live=body.live,
+        catalog=can_lead_any_training(current_user),
     )
     if not published:
         return Response(status_code=503)
@@ -280,7 +282,7 @@ async def post_glasses_voice_cue(
 ):
     """Queue this slide's glasses recording for the bound pair."""
     owner = int(current_user.id)
-    if not queue_voice_cue(get_redis(), owner, body.course_id, body.index):
+    if not await queue_voice_cue(get_async_redis(), owner, body.course_id, body.index):
         return Response(status_code=503)
     await publish_glasses_event(owner, "voice")
     return {"ok": True}
@@ -299,10 +301,11 @@ async def get_glasses_voice_cue(token: str = Header(default="", alias="X-Glasses
 async def get_glasses_voice(
     course: str = Query(default=""),
     index: int = Query(default=0, ge=0),
+    live: bool = Query(default=False),
     token: str = Header(default="", alias="X-Glasses-Token"),
 ):
     """The slide recording, for the glasses that are bound to its owner."""
-    audio = await glasses_voice_bytes(token, course, index)
+    audio = await glasses_voice_bytes(token, course, index, live=live)
     if not audio:
         return Response(status_code=404)
     return Response(content=audio, media_type="audio/mpeg", headers={"Cache-Control": "no-store"})
@@ -310,7 +313,7 @@ async def get_glasses_voice(
 
 @router.post("/glasses/bind")
 async def start_glasses_bind(
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Mint the QR shown in Settings for this account."""
@@ -320,7 +323,7 @@ async def start_glasses_bind(
 @router.get("/glasses/bind")
 async def glasses_bind_state(
     token: str = "",
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Whether the glasses have photographed this account's QR."""
@@ -329,7 +332,7 @@ async def glasses_bind_state(
 
 @router.post("/glasses/bind/unbind")
 async def unbind_glasses(
-    db: AsyncSession = Depends(get_learning_space_db),
+    db: AsyncSession = Depends(get_learning_space_db, scope="function"),
     current_user: User = Depends(get_current_user),
 ):
     """Remove the glasses link from this account."""

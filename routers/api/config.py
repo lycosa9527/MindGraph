@@ -82,6 +82,7 @@ class FeatureFlagsResponse(BaseModel):
     feature_teacher_usage: bool
     feature_workshop_chat: bool
     feature_training: bool = False
+    feature_certification: bool = False
     feature_vod: bool = False
     feature_clip_teaching: bool = False
     feature_student_learning_space: bool = True
@@ -138,6 +139,7 @@ async def get_feature_flags(
         feature_teacher_usage=config.FEATURE_TEACHER_USAGE,
         feature_workshop_chat=workshop_chat_flag,
         feature_training=config.FEATURE_TRAINING,
+        feature_certification=config.FEATURE_CERTIFICATION,
         feature_vod=config.FEATURE_VOD,
         feature_clip_teaching=config.FEATURE_CLIP_TEACHING,
         feature_student_learning_space=config.FEATURE_STUDENT_LEARNING_SPACE,

@@ -10,12 +10,19 @@ from __future__ import annotations
 from typing import Any, Dict, List, Literal
 
 from services.kitty.agent_loop.results import encode_tool_content
+from utils.prompt_locale import output_language_instruction
 
 LoopMode = Literal["edit", "general"]
 
 
-def build_system_prompt(mode: LoopMode, *, lang: str) -> str:
-    """Short identity only — tool schemas carry when-to-use."""
+def build_system_prompt(mode: LoopMode, *, lang: str, output_language: str | None = None) -> str:
+    """Short identity plus the account's output language. Tool schemas carry when-to-use."""
+    footer = output_language_instruction(output_language or lang)
+    return _system_identity(mode, lang=lang) + footer
+
+
+def _system_identity(mode: LoopMode, *, lang: str) -> str:
+    """Identity text in the Chinese or English shell."""
     if lang == "en":
         if mode == "edit":
             return (
@@ -114,11 +121,15 @@ def build_initial_messages(
     snapshot: str,
     recent: str,
     lang: str,
+    output_language: str | None = None,
     pending_clarify_note: str = "",
 ) -> List[Dict[str, Any]]:
     """system + user transcript for the first ``chat_raw`` call."""
     return [
-        {"role": "system", "content": build_system_prompt(mode, lang=lang)},
+        {
+            "role": "system",
+            "content": build_system_prompt(mode, lang=lang, output_language=output_language),
+        },
         {
             "role": "user",
             "content": build_user_turn(

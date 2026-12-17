@@ -95,6 +95,23 @@ export function beijingDayStartMs(now: Date = new Date()): number {
   return Date.parse(`${wall.year}-${wall.month}-${wall.day}T00:00:00+08:00`)
 }
 
+/** `YYYY-MM-DD` for the Beijing calendar day that contains `date`. */
+export function beijingDateKey(date: Date = new Date()): string {
+  const wall = beijingWallClock(date)
+  return `${wall.year}-${wall.month}-${wall.day}`
+}
+
+/** Same Beijing month and day, shifted by whole years. Feb 29 rolls forward. */
+export function beijingDatePlusYears(years: number, date: Date = new Date()): string {
+  const wall = beijingWallClock(date)
+  const shifted = new Date(
+    Date.UTC(Number(wall.year) + years, Number(wall.month) - 1, Number(wall.day))
+  )
+  const month = String(shifted.getUTCMonth() + 1).padStart(2, '0')
+  const day = String(shifted.getUTCDate()).padStart(2, '0')
+  return `${shifted.getUTCFullYear()}-${month}-${day}`
+}
+
 export function beijingRecentDayStarts(now: Date = new Date()): {
   todayStart: number
   yesterdayStart: number

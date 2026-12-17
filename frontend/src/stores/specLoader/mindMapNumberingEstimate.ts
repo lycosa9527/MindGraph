@@ -12,15 +12,9 @@ import {
   createMindMapBranchPaintIndex,
 } from '@/utils/mindMapBranchPaintBox'
 import { resolveMindMapBranchBodyMaxWidthPx } from '@/utils/mindMapTextWrap'
-import { resolveNodeShape } from '@/utils/nodeShapeStyle'
 
-import {
-  estimateNumberedBranchWidth,
-  measureNumberedBranchHeight,
-  measureNumberedBranchUnderlineHeight,
-} from './mindMap'
+import { measureMindMapNodeBox } from './mindMap'
 import { learningSheetLayoutText } from './mindMapLearningSheet'
-import { hasCustomMindMapTypography } from './mindMapTypographyMeasure'
 import {
   type BoxMeasureSpec,
   type NowrapMeasureSpec,
@@ -30,11 +24,7 @@ import {
   plainTextNowrapKey,
   withPlainTextMeasureLookup,
 } from './plainTextMeasureBatch'
-import { diagramLabelLikelyNeedsRenderedMeasure, measureTextWidth } from './textMeasurement'
-import { computeScriptAwareMaxWidth } from './textMeasurementFallback'
-
-const BRANCH_TEXT_MAX = 200
-const BALANCE_PADDING = 5
+import { diagramLabelLikelyNeedsRenderedMeasure } from './textMeasurement'
 
 export type MindMapBranchSize = {
   width: number
@@ -109,39 +99,15 @@ function nowrapSpecs(
     const text = learningSheetLayoutText(node)
     const prefix = numberMap.get(node.id) ?? ''
     const font = measureFont(node, paintOf)
+    const family = font.fontFamily ?? MIND_MAP_GEOMETRY.fontFamily
+    const measured = { ...font, fontWeight: labelMeasureWeight(font.fontWeight) }
+    rememberNowrap(specs, seen, text, measured, family)
     if (prefix) {
-      const family = font.fontFamily ?? MIND_MAP_GEOMETRY.fontFamily
-      const measured = { ...font, fontWeight: labelMeasureWeight(font.fontWeight) }
-      rememberNowrap(specs, seen, text, measured, family)
       rememberNowrap(specs, seen, prefix, measured, family)
       rememberNowrap(specs, seen, `${prefix} ${text}`.trim(), measured, family)
-      continue
     }
-    rememberNowrap(specs, seen, text, font, font.fontFamily ?? DIAGRAM_NODE_FONT_STACK)
   }
   return specs
-}
-
-/** Same wrap column as the v2 branch height estimators, using cached nowrap widths. */
-function wrapMaxWidth(text: string, prefix: string, node: DiagramNode, font: MeasureFont): number {
-  if (prefix) {
-    return resolveMindMapBranchBodyMaxWidthPx(text, prefix, font.fontSize, {
-      fontWeight: font.fontWeight,
-      fontFamily: font.fontFamily,
-    })
-  }
-  const wrapThreshold = computeScriptAwareMaxWidth(text, BRANCH_TEXT_MAX)
-  if (typeof document === 'undefined') return wrapThreshold
-  const measured = measureTextWidth(text, font.fontSize, {
-    fontWeight: font.fontWeight,
-    fontFamily: font.fontFamily,
-  })
-  if (hasCustomMindMapTypography(node.style)) {
-    return measured > wrapThreshold ? BRANCH_TEXT_MAX : wrapThreshold
-  }
-  if (measured <= wrapThreshold) return wrapThreshold
-  const lineCount = Math.ceil(measured / BRANCH_TEXT_MAX)
-  return Math.min(Math.ceil(measured / lineCount) + BALANCE_PADDING, BRANCH_TEXT_MAX)
 }
 
 function boxSpecs(
@@ -156,13 +122,8 @@ function boxSpecs(
     const text = (learningSheetLayoutText(node) || '').trim()
     if (!text || diagramLabelLikelyNeedsRenderedMeasure(text)) continue
     const prefix = numberMap.get(node.id) ?? ''
-    const underlineCustom =
-      !prefix &&
-      resolveNodeShape(node.style, true) === 'underline' &&
-      hasCustomMindMapTypography(node.style)
-    if (underlineCustom) continue
     const font = measureFont(node, paintOf)
-    const maxWidth = wrapMaxWidth(text, prefix, node, font)
+    const maxWidth = resolveMindMapBranchBodyMaxWidthPx(text, prefix, font.fontSize, font)
     const fontFamily = font.fontFamily ?? DIAGRAM_NODE_FONT_STACK
     const key = plainTextBoxKey(text, font.fontSize, font.fontWeight, fontFamily, maxWidth, 0, 0)
     if (seen.has(key)) continue
@@ -181,19 +142,6 @@ function boxSpecs(
   return specs
 }
 
-function branchHeight(
-  node: DiagramNode,
-  text: string,
-  prefix: string,
-  box: MindMapBranchPaintBox
-): number {
-  const style = paintedStyle(node, box)
-  if (box.shape === 'underline') {
-    return measureNumberedBranchUnderlineHeight(text, prefix, node.id, style)
-  }
-  return measureNumberedBranchHeight(text, prefix, node.id, style)
-}
-
 export function estimateMindMapBranchSizes(
   nodes: DiagramNode[],
   numberMap: Map<string, string>,
@@ -209,19 +157,9 @@ export function estimateMindMapBranchSizes(
   withPlainTextMeasureLookup(widths, boxes, () => {
     for (const node of nodes) {
       if (isTopic(node)) continue
-      const text = learningSheetLayoutText(node)
       const prefix = numberMap.get(node.id) ?? ''
       const box = paintOf(node)
-      sizes.set(node.id, {
-        width: estimateNumberedBranchWidth(
-          text,
-          prefix,
-          node.id,
-          paintedStyle(node, box),
-          box.shape
-        ),
-        height: branchHeight(node, text, prefix, box),
-      })
+      sizes.set(node.id, measureMindMapNodeBox(node, prefix, paintedStyle(node, box), box.shape))
     }
   })
   return sizes

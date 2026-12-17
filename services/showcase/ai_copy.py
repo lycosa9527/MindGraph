@@ -1,7 +1,7 @@
 """
 Showcase teaching-design AI copy: extract document text then draft case fields.
 
-Uses DashScope ``qwen3.7-flash`` with an education-focused prompt (思维发展型课堂).
+Uses DashScope ``qwen3.8-flash`` with an education-focused prompt (思维发展型课堂).
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
@@ -20,7 +20,7 @@ from services.knowledge.document_processor import get_document_processor
 from services.llm import llm_service
 from services.utils.error_types import JSON_PARSE_ERRORS, LLM_PIPELINE_ERRORS
 from utils.chinese_language_policy import guard_user_visible
-from utils.prompt_locale import append_traditional_output_rule
+from utils.prompt_locale import output_language_instruction
 
 # Canonical output keys → accepted aliases in model JSON.
 # teaching_reflection is intentionally omitted: teachers fill it manually.
@@ -36,7 +36,7 @@ _FIELD_ALIASES: dict[str, tuple[str, ...]] = {
 
 logger = logging.getLogger(__name__)
 
-SHOWCASE_AI_COPY_MODEL = "qwen3.7-flash"
+SHOWCASE_AI_COPY_MODEL = "qwen3.8-flash"
 SHOWCASE_AI_COPY_MAX_INPUT_CHARS = 32000
 SHOWCASE_AI_COPY_MAX_FIELD_CHARS = 1200
 # Per-field target (~200) × 2 fields ≈ 400 字 total.
@@ -45,7 +45,7 @@ SHOWCASE_AI_COPY_TARGET_CHARS_TOTAL = 400
 
 _SYSTEM_PROMPT_ZH = """\
 你是面向中小学教师的思维发展型课堂教研助手（MindGraph 案例广场）。用户会提供一份教学设计\
-（或课件）文档正文，请据此撰写可直接发布的中文文案。平台强调「思维可视化 + 思维策略」，\
+（或课件）文档正文，请据此撰写可直接发布的文案（语言见文末说明）。平台强调「思维可视化 + 思维策略」，\
 文案必须写出具体图示与思维类型，不能只写空泛目标。
 
 读者是忙碌的中小学老师：用语要口语化、好读、好懂，减轻阅读负担。
@@ -68,7 +68,7 @@ _SYSTEM_PROMPT_ZH = """\
 - 仅输出一个 JSON 对象（不要代码围栏、不要额外说明）。
 - 字段仅两项：description（教学设计简介）、design_highlights（设计亮点）。\
 不要输出教学反思或其他字段（教学反思由教师本人填写）。
-- 每个字段写成一整段连贯中文（完整句子），不要分条、不要项目符号、不要用换行罗列；\
+- 每个字段写成一整段连贯文字（完整句子），不要分条、不要项目符号、不要用换行罗列；\
 在段落里自然写清「图示/工具 + 思维类型 + 作用」。
 - 字数硬性目标：教学设计简介、设计亮点各约 200 字（建议 190–210 字），\
 两字段合计约 400 字；不要明显偏短，也不要某一字段独长。
@@ -280,8 +280,9 @@ async def generate_teaching_design_copy(
     user_id: Optional[int],
     organization_id: Optional[int],
     endpoint_path: str,
+    output_language: str = "zh",
 ) -> Dict[str, str]:
-    """Call qwen3.7-flash and return intro/highlights (reflection left empty)."""
+    """Call qwen3.8-flash and return intro/highlights (reflection left empty)."""
     user_prompt = _build_teaching_copy_user_prompt(
         document_text=document_text,
         title=title,
@@ -291,7 +292,7 @@ async def generate_teaching_design_copy(
     try:
         raw = await llm_service.chat(
             prompt=user_prompt,
-            system_message=append_traditional_output_rule(_SYSTEM_PROMPT_ZH),
+            system_message=_SYSTEM_PROMPT_ZH + output_language_instruction(output_language),
             model="qwen",
             temperature=0.45,
             max_tokens=1600,
@@ -327,9 +328,10 @@ async def stream_teaching_design_copy(
     user_id: Optional[int],
     organization_id: Optional[int],
     endpoint_path: str,
+    output_language: str = "zh",
 ) -> AsyncIterator[Dict[str, Any]]:
     """
-    Stream qwen3.7-flash teaching-copy as SSE-ready event dicts.
+    Stream qwen3.8-flash teaching-copy as SSE-ready event dicts.
 
     Yields ``fields`` snapshots while tokens arrive, then ``done`` with
     normalized fields, or ``error`` on failure.
@@ -345,7 +347,7 @@ async def stream_teaching_design_copy(
     try:
         async for chunk in llm_service.chat_stream(
             prompt=user_prompt,
-            system_message=append_traditional_output_rule(_SYSTEM_PROMPT_ZH),
+            system_message=_SYSTEM_PROMPT_ZH + output_language_instruction(output_language),
             model="qwen",
             temperature=0.45,
             max_tokens=1600,

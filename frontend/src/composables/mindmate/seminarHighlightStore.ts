@@ -18,6 +18,10 @@ export const seminarHighlights = ref<SeminarHighlight[]>([])
 
 let highlightsLoadToken = 0
 
+function invalidateHighlightLoads(): void {
+  highlightsLoadToken += 1
+}
+
 function highlightsStorageKey(sessionId: string): string {
   return `mindmate.seminar.highlights.${sessionId}`
 }
@@ -167,6 +171,7 @@ export async function addSeminarHighlight(
       messageId: entry.messageId,
       messageAt: entry.messageAt,
     })
+    invalidateHighlightLoads()
     upsertSeminarHighlight(saved)
     return saved
   } catch {
@@ -179,6 +184,7 @@ export async function removeSeminarHighlight(sessionId: string, id: string): Pro
   dropSeminarHighlight(id)
   try {
     await deleteSeminarHighlightApi(sessionId, id)
+    invalidateHighlightLoads()
   } catch {
     seminarHighlights.value = previous
   }

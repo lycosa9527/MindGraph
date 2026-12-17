@@ -2,6 +2,8 @@ import { onUnmounted, watch } from 'vue'
 
 import {
   builderDiagramNodes,
+  builderDiagramSession,
+  builderDiagramSpecEpoch,
   isBoundToStep,
 } from '@/composables/training/builderDiagramBridge'
 import {
@@ -16,12 +18,17 @@ import {
 import { flushPublishedBuilderSpec } from '@/composables/training/trainingCanvasSpec'
 import {
   captureTrainingStage,
+  trainingStageHost,
+  trainingStageReady,
   trainingStepThumbKey,
 } from '@/composables/training/trainingStageThumb'
 import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
 import type { TrainingCourseStep } from '@/types/training'
 
 const CAPTURE_DELAY_MS = 400
+const READY_WAIT_MS = 350
+const READY_TRIES = 10
+const CAPTURE_TRIES = 2
 
 export function useTrainingBuilderThumbs(): {
   rememberIfNeeded: () => Promise<void>
@@ -31,8 +38,56 @@ export function useTrainingBuilderThumbs(): {
   let timer = 0
   let generation = 0
 
+  function sleep(ms: number): Promise<void> {
+    return new Promise((resolve) => {
+      window.setTimeout(resolve, ms)
+    })
+  }
+
   function liveNodeFingerprint(): string {
+    const nodes = builderDiagramSession.value?.data?.nodes
+    if (Array.isArray(nodes) && nodes.length) {
+      return nodes
+        .map((node) => {
+          const x = Math.round(node.position?.x || 0)
+          const y = Math.round(node.position?.y || 0)
+          return `${node.id}:${node.text}:${x}:${y}`
+        })
+        .join('|')
+    }
     return builderDiagramNodes.value.map((node) => `${node.id}:${node.text}`).join('|')
+  }
+
+  function slidePainted(step: TrainingCourseStep, host: HTMLElement): boolean {
+    const drawsDiagram = step.page_key === 'canvas' || step.type === 'canvas'
+    if (!drawsDiagram) return trainingStageReady(host)
+    return host.querySelectorAll('.vue-flow__node').length > 0
+  }
+
+  async function takeThumb(
+    index: number,
+    step: TrainingCourseStep,
+    captureKey: string,
+    token: number
+  ): Promise<void> {
+    let shots = 0
+    for (let attempt = 0; attempt < READY_TRIES && shots < CAPTURE_TRIES; attempt += 1) {
+      if (token !== generation || !builder.awake) return
+      const host = trainingStageHost()
+      if (!acceptLiveCapture(index, step) || !host || !slidePainted(step, host)) {
+        await sleep(READY_WAIT_MS)
+        continue
+      }
+      shots += 1
+      const url = await captureTrainingStage()
+      if (token !== generation || !url || !acceptLiveCapture(index, step)) {
+        await sleep(READY_WAIT_MS)
+        continue
+      }
+      builder.writeThumb(index, url, captureKey)
+      await persistThumbAt(index, url, captureKey)
+      return
+    }
   }
 
   function acceptLiveCapture(index: number, step: TrainingCourseStep | null): boolean {
@@ -74,14 +129,14 @@ export function useTrainingBuilderThumbs(): {
     const step = builder.current
     const captureKey = trainingStepThumbKey(step)
     const token = (generation += 1)
-    const url = await captureTrainingStage()
-    if (token !== generation || !url || !acceptLiveCapture(index, step)) return
-    builder.writeThumb(index, url, captureKey)
-    await persistThumbAt(index, url, captureKey)
+    if (!step) return
+    await takeThumb(index, step, captureKey, token)
   }
 
+  /** The slide show draws the stage mid-animation, so a picture taken then is half built. */
   async function rememberIfNeeded(): Promise<void> {
     if (
+      !builder.previewing &&
       shouldRecaptureThumb(
         builder.thumbs[builder.selected],
         builder.thumbKeys[builder.selected],
@@ -110,30 +165,32 @@ export function useTrainingBuilderThumbs(): {
       await persistThumbAt(
         index,
         url,
-        builder.thumbKeys[index] || trainingStepThumbKey(builder.steps[index]),
-        false
+        builder.thumbKeys[index] || trainingStepThumbKey(builder.steps[index])
       )
     }
   }
 
   function scheduleThumb(): void {
-    if (!builder.awake) return
     window.clearTimeout(timer)
+    if (!builder.awake || builder.previewing) return
     const index = builder.selected
     const step = builder.current
     const captureKey = trainingStepThumbKey(step)
     const token = (generation += 1)
     timer = window.setTimeout(() => {
-      void captureTrainingStage().then((url) => {
-        if (token !== generation || !url || !acceptLiveCapture(index, step)) return
-        builder.writeThumb(index, url, captureKey)
-        void persistThumbAt(index, url, captureKey)
-      })
+      if (!step || builder.previewing) return
+      void takeThumb(index, step, captureKey, token)
     }, CAPTURE_DELAY_MS)
   }
 
   watch(
-    () => [builder.selected, trainingStepThumbKey(builder.current), liveNodeFingerprint()] as const,
+    () =>
+      [
+        builder.selected,
+        trainingStepThumbKey(builder.current),
+        liveNodeFingerprint(),
+        builderDiagramSpecEpoch.value,
+      ] as const,
     scheduleThumb
   )
 

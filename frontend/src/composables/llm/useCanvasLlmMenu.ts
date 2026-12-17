@@ -1,6 +1,6 @@
 /**
  * Canvas model menu shared by the desktop status bar and the mobile canvas.
- * Express (DeepSeek mark) stays the default. A school model replaces the list.
+ * Express stays the default. A member or school model replaces that list.
  */
 import { type ComputedRef, computed } from 'vue'
 
@@ -8,12 +8,7 @@ import { useCanvasDiagramTranslate } from '@/composables/canvasToolbar/useCanvas
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useCanvasLlmModelNames } from '@/composables/llm/useCanvasLlmModelNames'
 import { useOrgCustomLlm } from '@/composables/llm/useOrgCustomLlm'
-import {
-  CANVAS_LLM_MENU,
-  type CanvasLlmLogo,
-  canvasLlmLogo,
-  canvasMenuModelLabel,
-} from '@/config/canvasLlmMenu'
+import { CANVAS_LLM_MENU, type CanvasLlmLogo, canvasMenuModelLabel } from '@/config/canvasLlmMenu'
 import { useLLMResultsStore } from '@/stores'
 import { selectCanvasLlmModel } from '@/stores/llmMenuChoice'
 
@@ -35,7 +30,7 @@ export function useCanvasLlmMenu(): CanvasLlmMenuApi {
   const llmResultsStore = useLLMResultsStore()
   const { leaveTranslatePreview } = useCanvasDiagramTranslate()
   const { t } = useLanguage()
-  const { customLlmEnabled, displayNameForModel } = useOrgCustomLlm()
+  const { customLlmEnabled, customLlmLogo, displayNameForModel } = useOrgCustomLlm()
   const { names: canvasModelNames } = useCanvasLlmModelNames()
 
   const llmMenu = computed<CanvasLlmMenuRow[]>(() => {
@@ -45,7 +40,7 @@ export function useCanvasLlmMenu(): CanvasLlmMenuApi {
           id: 'qwen',
           label: displayNameForModel('qwen'),
           model: '',
-          logo: canvasLlmLogo('qwen'),
+          logo: customLlmLogo.value,
         },
       ]
     }
@@ -58,11 +53,14 @@ export function useCanvasLlmMenu(): CanvasLlmMenuApi {
   })
 
   const selectedLlm = computed(() => {
+    if (customLlmEnabled.value) {
+      return 'qwen'
+    }
     const current = llmResultsStore.canvasModelChoice
     if (current && llmMenu.value.some((item) => item.id === current)) {
       return current
     }
-    return customLlmEnabled.value ? 'qwen' : 'express'
+    return 'express'
   })
 
   const selectedLlmRow = computed(

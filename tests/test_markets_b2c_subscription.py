@@ -12,6 +12,7 @@ from services.markets.alipay_common import (
     listing_billing_interval,
     verify_notify_amount,
     verify_notify_app_id,
+    verify_notify_seller_id,
     yuan_str_to_minor,
 )
 from services.markets.alipay_settings import AlipayEnvConfig
@@ -51,6 +52,15 @@ def test_verify_notify_app_id() -> None:
     assert verify_notify_app_id({"app_id": cfg.app_id}, cfg) is True
     assert verify_notify_app_id({"app_id": "other"}, cfg) is False
     assert verify_notify_app_id({}, cfg) is True
+
+
+def test_verify_notify_seller_id() -> None:
+    """A trade notice must name the merchant on the app certificate."""
+    expected = "2088000000000001"
+    assert verify_notify_seller_id({"seller_id": expected}, expected) is True
+    assert verify_notify_seller_id({"seller_id": "2088000000000002"}, expected) is False
+    assert verify_notify_seller_id({}, expected) is True
+    assert verify_notify_seller_id({"seller_id": "2088000000000002"}, "") is True
 
 
 def test_add_billing_period_month() -> None:

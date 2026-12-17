@@ -20,6 +20,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from config.settings import config
 from models.domain.knowledge_space import KnowledgeSpace
+from services.knowledge.document_quota import ensure_space
 
 RETRIEVAL_METHODS = frozenset({"semantic", "keyword", "hybrid"})
 MIN_CHUNK_SIZE = 100
@@ -188,9 +189,8 @@ def apply_settings_update(
 
 async def get_space_settings(db: AsyncSession, user_id: int) -> EffectiveKnowledgeSettings:
     """Load effective settings for a user (empty overrides when no space yet)."""
-    result = await db.execute(select(KnowledgeSpace).where(KnowledgeSpace.user_id == user_id))
-    space = result.scalar_one_or_none()
-    return effective_settings(space.processing_rules if space else None)
+    rules = await db.scalar(select(KnowledgeSpace.processing_rules).where(KnowledgeSpace.user_id == user_id))
+    return effective_settings(rules)
 
 
 async def update_space_settings(
@@ -204,12 +204,8 @@ async def update_space_settings(
     chunk_overlap: int,
 ) -> SettingsUpdateResult:
     """Create or update the user's knowledge space settings."""
-    result = await db.execute(select(KnowledgeSpace).where(KnowledgeSpace.user_id == user_id))
-    space = result.scalar_one_or_none()
-    if space is None:
-        space = KnowledgeSpace(user_id=user_id)
-        db.add(space)
-        await db.flush()
+    space = await ensure_space(db, user_id)
+    await db.refresh(space, ["processing_rules"], with_for_update=True)
 
     new_rules, reindex_required = apply_settings_update(
         space.processing_rules,

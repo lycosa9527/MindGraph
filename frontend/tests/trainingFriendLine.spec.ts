@@ -42,6 +42,15 @@ describe('training friend line', () => {
         })
       )
     ).toBe('slide')
+    expect(
+      trainingActivityPageKey(
+        '/m/training',
+        snapshot({
+          diagram_type: null,
+          step: { position: 1, type: 'page', page_key: null },
+        })
+      )
+    ).toBe('blank')
   })
 
   it('formats name / page / topic like the classic friends list', () => {
@@ -63,6 +72,11 @@ describe('training friend line', () => {
         key === 'training.pageSlide' ? 'Slide' : key
       )
     ).toBe('4 / Slide / —')
+    expect(
+      trainingFriendLine({ user_id: 5, page_key: 'blank' }, (key) =>
+        key === 'training.builder.moduleBlank' ? 'Blank' : key
+      )
+    ).toBe('5 / Blank / —')
   })
 
   it('jumps to a friend’s page even without a diagram type', () => {
@@ -73,6 +87,7 @@ describe('training friend line', () => {
     })
     expect(target?.step?.page_key).toBe('library')
     expect(trainingFriendJumpSnapshot(live, { user_id: 8, page_key: 'slide' })).toBeNull()
+    expect(trainingFriendJumpSnapshot(live, { user_id: 8, page_key: 'blank' })).toBeNull()
     expect(trainingFriendJumpSnapshot(live, { user_id: 8 })).toBeNull()
   })
 })

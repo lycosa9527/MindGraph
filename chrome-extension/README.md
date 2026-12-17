@@ -128,7 +128,7 @@ You can install in **both** Chrome and Edge on the same PC — each browser keep
 
 ## Settings
 
-- **Server** — Dropdown: **`www.mindspringedu.com`** (production), **`test.mindspringedu.com`**, or **`localhost:9527`** (local dev). Stored as full `http`/`https` origin after save. A saved `mg.mindspringedu.com` origin maps to production on load.
+- **Server** — Dropdown: **`www.mindspringedu.com`** (production), **`bayi.mindspringedu.com`**, **`test.mindspringedu.com`**, or **`localhost:9527`** (local dev). Stored as full `http`/`https` origin after save. A saved `mg.mindspringedu.com` origin maps to production on load.
 - **Account (phone)** — Same value as **`X-MG-Account`** for API tokens.
 - **API token** — `mgat_…` from the app (**账户信息** → **API Token**). After save, a line under the token shows **valid-until** from **`GET /api/auth/api-token`** (metadata only; same auth headers as `/me`).
 
@@ -172,7 +172,7 @@ Errors from **page** scripts (e.g. news sites) appear in that **page’s** DevTo
 - Privacy policy (web + browser extension): **`/privacy`** or **`/privacy-policy.html`** on your MindGraph server (e.g. `https://test.mindspringedu.com/privacy` after backend deploy, or `https://test.mindspringedu.com/privacy-policy.html` from dist only). Must be **static HTML** for Chrome Web Store (no SPA shell). Extension appendix: `#browser-extension`.
 - Credentials (`mgat_` token, phone account, server preset) are stored in **`chrome.storage.local`** on this device (unencrypted, same as typical extensions). Use disk encryption, a trusted browser profile, and **revoke API tokens** on shared machines (MindGraph web app → account → API token).
 - **Wireshark / network sniffing:**
-  - **www.mindspringedu.com** and **test.mindspringedu.com** use **HTTPS** — Bearer tokens and request bodies are encrypted in transit.
+  - **www.mindspringedu.com**, **bayi.mindspringedu.com**, and **test.mindspringedu.com** use **HTTPS** — Bearer tokens and request bodies are encrypted in transit.
   - **localhost:9527** uses **HTTP** — tokens and page content sent to the API are **plaintext on the wire**. The Settings server dropdown shows a warning when local is selected; use only on a trusted dev machine.
 - **SmartEdu downloads** append `accessToken=` to some CDN URLs (required by SmartEdu). Do not share download links; tokens are cleared from extension storage on 401.
 - **Host permissions:** MindGraph API origins are listed explicitly in `manifest.json`. `https://*/*` and `http://*/*` remain for document extract fetches to ~25 third-party document hosts and SmartEdu CDNs (`*.smartedu.cn`, `*.cbern.com.cn`, etc.). Details: [`HOST_PERMISSIONS.md`](HOST_PERMISSIONS.md).
@@ -184,7 +184,7 @@ Errors from **page** scripts (e.g. news sites) appear in that **page’s** DevTo
 1. Open a normal **http** or **https** web page (internal `chrome://` pages and most non-web URLs are blocked; built-in PDF / `file://` are not supported).
 2. Click the extension icon → **Generate**, or right-click the page → **Generate mind map PNG**, or use the optional keyboard shortcut.
 3. After a successful library save, the link under the button opens **this mind map** on canvas; on any other page it opens **your library** (`/library`). One page is remembered for the browser session (`chrome.storage.session`).
-4. **Mixed capture:** DOM/selection markdown is merged with PDFs found on the page (up to three `.pdf` links, fetched with your login). Image-only PDFs and thin canvas readers go through server OCR (`/api/extension/extract_pdf_text`), then everything is sent as one markdown payload to the mind-map API (32k cap). Optional: select text first to prioritize a passage as the web section.
+4. **Mixed capture:** DOM/selection markdown is merged with PDFs found on the page (up to three `.pdf` links, fetched with your login). Image-only PDFs and thin canvas readers go through server OCR (`/api/extension/extract_pdf_text`), then everything is sent as one markdown payload to the mind-map API (900k character cap, about the model input budget). Optional: select text first to prioritize a passage as the web section.
 
 The server must be reachable from your machine and Playwright must be able to render the Vue app for PNG export.
 
@@ -196,7 +196,7 @@ On supported Chinese education and document sites (~26 hosts — see [`doc-extra
 
 ## MindMate (popup tab)
 
-- **包含当前网页内容** — On the **first message** of a new chat, when checked, the extension runs the same **doc-extract** pipeline used for PDF download (prep, scroll, site engines), exports **markdown**, and prepends it to your question (API limit **5000** characters total).
+- **包含当前网页内容** — On the **first message** of a new chat, when checked, the extension runs the same **doc-extract** pipeline used for PDF download (prep, scroll, site engines), exports **markdown**, and prepends it to your question (API limit **48,000** characters total).
 - **CNKI / 百度文库 / 道客巴巴 / …** — Supported hosts from doc-extract: tries PDF download → text, embedded PDF.js reader text, then page text layers with auto page-flip. Allow a few seconds for **正在读取页面内容…** before sending.
 - **国家智慧教育 SmartEdu** — On a `classActivity` or `qualityCourse` lesson page with **包含当前网页内容**, the extension fetches lesson metadata, **downloads all PDF assets in memory** (课件 / 教学设计 / 学习任务单 / 课后练习 — the classroom video is not read as text), extracts text from each PDF, and merges them into one markdown message. A quality course uses `courseId` and the open `classHourId`. You must be logged in on SmartEdu (token auto-syncs from `*.smartedu.cn` tabs).
 - **Selection first** — Highlight text on the page before sending; that selection is used instead of the full document.
@@ -215,7 +215,7 @@ On supported Chinese education and document sites (~26 hosts — see [`doc-extra
 | **360doc / 知乎 / CSDN / …** | HTML article | DOM `innerText` / markdown | Full text when page exposes copyable DOM. |
 | **协作文档** (腾讯/Docs/语雀/飞书) | HTML | DOM article | Depends on page structure. |
 
-**Not supported for automatic text:** video (m3u8), raw **docx/pptx/xlsx** binaries without PDF/text transcode, OCR from canvas images. **Selection always works** when you highlight text on the page.
+**Not supported for automatic text:** a video soundtrack is not read as page text. The Download tab saves an MP4 when the page exposes one, and the Mind map tab can transcribe that soundtrack into the diagram. Raw **docx/pptx/xlsx** binaries without a PDF or text transcode, and OCR from canvas images, are also out of scope. **Selection always works** when you highlight text on the page.
 
 **Progress stages:** preparing → scrolling (lazy pages) → collecting → assembling → downloading.
 

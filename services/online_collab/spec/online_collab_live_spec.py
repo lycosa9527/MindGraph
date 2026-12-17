@@ -37,9 +37,10 @@ from services.diagram.thinking_map_patterns import (
     is_thinking_map_diagram_type,
     normalize_diagram_type,
 )
+from services.online_collab.lifecycle.online_collab_expiry import persistence_ttl
 from services.online_collab.spec.online_collab_live_spec_json import (
     json_get_live_spec,
-    json_set_live_spec,
+    json_seed_live_spec,
 )
 
 logger = logging.getLogger(__name__)
@@ -478,18 +479,6 @@ async def read_live_spec(redis: Any, code: str) -> dict[str, Any] | None:
     return await json_get_live_spec(redis, code)
 
 
-async def write_live_spec(
-    redis: Any,
-    code: str,
-    doc: dict[str, Any],
-    ttl_sec: int,
-) -> None:
-    """Persist live spec with session-aligned TTL (RedisJSON only)."""
-    ttl = max(1, min(int(ttl_sec), 86400 * 14))
-    if not await json_set_live_spec(redis, code, doc, ttl):
-        raise RuntimeError(f"live_spec JSON.SET failed code={code}")
-
-
 async def seed_live_spec_from_diagram(
     redis: Any,
     code: str,
@@ -502,5 +491,5 @@ async def seed_live_spec_from_diagram(
         parsed["type"] = diagram.diagram_type
     _migrate_live_spec(parsed)
     parsed["v"] = 1
-    await write_live_spec(redis, code, parsed, ttl_sec)
-    return parsed
+    ttl = persistence_ttl(min(int(ttl_sec), 86400 * 14))
+    return await json_seed_live_spec(redis, code, diagram.id, parsed, ttl)

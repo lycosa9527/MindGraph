@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 import TrainingSlidePreview from '@/components/training/TrainingSlidePreview.vue'
 import { useNotifications } from '@/composables'
-import { applyTrainingUiLock, releaseTrainingUiLock } from '@/composables/training/trainingUiLock'
 import type { TrainingCourse, TrainingCourseStep } from '@/types/training'
 import {
   clearRequiredTrainingCache,
@@ -21,17 +20,6 @@ const finishing = ref(false)
 const steps = computed(() => course.value?.steps || [])
 const step = computed<TrainingCourseStep | null>(() => steps.value[index.value] || null)
 const last = computed(() => index.value >= steps.value.length - 1)
-
-watch(
-  () => step.value?.ui_lock ?? null,
-  (key) => {
-    applyTrainingUiLock(key)
-  }
-)
-
-onUnmounted(() => {
-  releaseTrainingUiLock()
-})
 
 function onNext(): void {
   if (last.value) {
@@ -89,8 +77,7 @@ onMounted(async () => {
   >
     <header class="required-course__bar">
       <h1>
-        <template v-if="course.title">{{ course.title }}</template
-        ><I18nText
+        <template v-if="course.title">{{ course.title }}</template><I18nText
           v-else
           k="training.required.title"
         />

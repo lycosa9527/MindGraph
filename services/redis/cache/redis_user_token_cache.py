@@ -1,7 +1,7 @@
 """Redis cache for user-scoped API tokens (mgat_ prefix).
 
 Key: usertoken:hash:{sha256(raw)[:32]} -> JSON {user_id, expires_at, is_active, token_hash_full}
-TTL: 90 days (aligned with default token lifetime).
+TTL: 5 minutes (``TTL_USER_TOKEN``). Writers invalidate after commit.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
@@ -50,23 +50,6 @@ class _UserTokenCache:
                 return json.loads(raw)
         except REDIS_ERRORS as exc:
             logger.debug("[UserTokenCache] get failed: %s", exc)
-        return None
-
-    async def get_by_token_hash_64(self, token_hash_64: str) -> dict[str, Any] | None:
-        """Get by token hash 64."""
-        if not is_redis_available():
-            return None
-        redis = get_async_redis()
-        if not redis:
-            return None
-        sh = _short_hash_from_full_token_hash(token_hash_64)
-        cache_key = _keys.USER_TOKEN_BY_HASH.format(hash=sh)
-        try:
-            raw = await redis.get(cache_key)
-            if raw:
-                return json.loads(raw)
-        except REDIS_ERRORS as exc:
-            logger.debug("[UserTokenCache] get_by_token_hash_64 failed: %s", exc)
         return None
 
     async def set_from_row(self, raw_token: str, row: Any) -> None:

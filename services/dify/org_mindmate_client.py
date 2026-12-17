@@ -23,13 +23,10 @@ from services.dify.dify_global_servers import (
     effective_configured_dify_servers,
     effective_server_credentials,
     global_dify_main_url,
-    global_dify_servers,
     global_dify_slot_credentials,
 )
 from services.dify.dify_health_logging import LOG_PREFIX, org_label, server_label
 from services.dify.dify_servers import (
-    DifyServerCreds,
-    configured_dify_servers,
     failover_enabled,
     partner_for_configured_slots,
     primary_server_no,
@@ -201,37 +198,6 @@ async def select_stream_dify_server(
         chosen = owner
     notify = using_backup_after_main_outage(org, chosen) and chosen != owner
     return chosen, notify
-
-
-async def resolve_org_dify_servers_strict(organization_id: int) -> list[DifyServerCreds]:
-    """
-    Org-only Dify servers with no global fallback.
-
-    Returns an empty list when the organization row is missing or has no
-    per-server credentials configured.
-    """
-    async with system_rls_session() as db:
-        org = await _load_org(db, organization_id)
-    if org is None:
-        return []
-    return configured_dify_servers(org)
-
-
-async def resolve_all_dify_servers(organization_id: Optional[int]) -> list[DifyServerCreds]:
-    """
-    Every effective Dify server for an org (used by export to query both).
-
-    School overrides win. A blank 主服务器 or 备用服务器 uses Dify main or
-    Dify backup when the backup pair is set. Otherwise falls back to Dify main.
-    """
-    if organization_id is not None:
-        async with system_rls_session() as db:
-            org = await _load_org(db, organization_id)
-        if org is not None:
-            effective = effective_configured_dify_servers(org)
-            if effective:
-                return effective
-    return global_dify_servers()
 
 
 async def _resolve_mindmate_dify(

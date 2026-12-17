@@ -38,7 +38,6 @@ export { useCanvasKittyDesktopPairing } from './kitty/useCanvasKittyDesktopPairi
 export { useKittyDesktopRemoteSync } from './kitty/useKittyDesktopRemoteSync'
 export { useKittyDesktopLiveSpecSync } from './kitty/useKittyDesktopLiveSpecSync'
 export { useKittyDesktopDiagramUpdateBridge } from './kitty/useKittyDesktopDiagramUpdateBridge'
-export { KITTY_DESKTOP_PAIR_WAIT_SEC } from './kitty/runKittyIntervalPoll'
 export {
   buildKittyDiagramContext,
   buildKittyContextPreferStore,

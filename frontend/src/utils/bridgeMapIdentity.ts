@@ -91,6 +91,22 @@ export function findBridgePairSide<T extends { id?: string; data?: Record<string
   )
 }
 
+/** A complete analogy is one edit. A loose or duplicated word is safe to edit on its own. */
+export function bridgeMapEditIds(nodes: readonly DiagramNode[], nodeId: string): string[] {
+  const node = nodes.find((item) => item.id === nodeId)
+  if (!node || !isBridgeMapPairNode(node)) return []
+  const index = readBridgePairIndex(node)
+  const side = readBridgePairSide(node)
+  if (index < 0 || !side) return [nodeId]
+  const members = nodes.filter(
+    (item) => readBridgePairIndex(item) === index && isBridgeMapPairNode(item)
+  )
+  const mate = members.find(
+    (item) => readBridgePairSide(item) === (side === 'left' ? 'right' : 'left')
+  )
+  return members.length === 2 && mate ? [nodeId, mate.id] : [nodeId]
+}
+
 export function bridgeMapIdentityAliases(nodes: readonly DiagramNode[]): Record<string, string> {
   return thinkingMapAliasesFromKeys(nodes, BRIDGE_MAP_UID_DATA_KEY, BRIDGE_MAP_LEGACY_ID_DATA_KEY)
 }
@@ -119,8 +135,8 @@ function leftoverBridgeRef(node: DiagramNode): {
 }
 
 function stampBridgeNode(node: DiagramNode): DiagramNode {
-  if (isBridgeMapReservedId(node.id) || !isBridgeMapPairNode(node)) return node
   const leftover = leftoverBridgeRef(node)
+  if (isBridgeMapReservedId(node.id) || (!leftover && !isBridgeMapPairNode(node))) return node
   const stampedIndex = readBridgePairIndex(node)
   const pairIndex = stampedIndex >= 0 ? stampedIndex : (leftover?.pairIndex ?? -1)
   const side = readBridgePairSide(node) ?? leftover?.side

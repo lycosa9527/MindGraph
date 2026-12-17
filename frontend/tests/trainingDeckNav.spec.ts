@@ -5,6 +5,7 @@ import {
   applyDeckPage,
   armTrainingDeckNavigation,
   consumeTrainingDeckNavigation,
+  deliverTrainingDeckNavigation,
   pushTrainingDeckSink,
   trainingPageFromLocation,
 } from '@/composables/training/trainingDeckNav'
@@ -56,5 +57,21 @@ describe('trainingDeckNav', () => {
       window.setTimeout(resolve, 0)
     })
     expect(consumeTrainingDeckNavigation('/canvas', 'circle_map')).toBe(false)
+  })
+
+  it('writes a page onto the slide when the click is outside the frame', () => {
+    const seen: string[] = []
+    expect(deliverTrainingDeckNavigation({ pageKey: 'canvas', diagramType: 'bubble_map' })).toBe(
+      false
+    )
+    releases.push(
+      pushTrainingDeckSink((target) => {
+        seen.push(`${target.pageKey}:${target.diagramType}`)
+      })
+    )
+    expect(deliverTrainingDeckNavigation({ pageKey: 'canvas', diagramType: 'bubble_map' })).toBe(
+      true
+    )
+    expect(seen).toEqual(['canvas:bubble_map'])
   })
 })

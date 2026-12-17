@@ -8,7 +8,9 @@ import { Edit3, MoreHorizontal, Trash2 } from '@lucide/vue'
 import { useLanguage, useNotifications } from '@/composables'
 import { swissGlassConfirm } from '@/composables/common/useSwissGlassConfirm'
 import { promptSwissGlassName } from '@/composables/sidebar/promptSwissGlassName'
+import { courseDeleteFailureKey } from '@/composables/training/trainingCourseDelete'
 import { titleAfterRename } from '@/composables/training/trainingCourseTitle'
+import { useAuthStore } from '@/stores/auth'
 import type { TrainingCourse } from '@/types/training'
 import { deleteTrainingCourse, saveTrainingCourse } from '@/utils/trainingApi'
 
@@ -23,20 +25,8 @@ const emit = defineEmits<{
 
 const { t } = useLanguage()
 const notify = useNotifications()
+const authStore = useAuthStore()
 const busy = ref(false)
-
-const DELETE_DENIED: Record<string, 'training.course.systemLocked' | 'training.course.ownerOnly'> =
-  {
-    'System courses cannot be deleted': 'training.course.systemLocked',
-    'Only the owner may delete this course': 'training.course.ownerOnly',
-  }
-
-function deleteFailureKey(
-  error: unknown
-): 'training.course.systemLocked' | 'training.course.ownerOnly' | 'training.course.deleteFailed' {
-  const message = error instanceof Error ? error.message : ''
-  return DELETE_DENIED[message] ?? 'training.course.deleteFailed'
-}
 
 async function renameCourse(): Promise<void> {
   const course = props.course
@@ -82,7 +72,7 @@ async function removeCourse(): Promise<void> {
     notify.successKey('training.course.deleted')
     emit('deleted', course.id)
   } catch (error: unknown) {
-    notify.errorKey(deleteFailureKey(error))
+    notify.errorKey(courseDeleteFailureKey(error))
   } finally {
     busy.value = false
   }
@@ -94,12 +84,18 @@ function onCommand(command: string | number | Record<string, unknown>): void {
     void renameCourse()
     return
   }
-  if (command === 'delete') void removeCourse()
+  if (command !== 'delete') return
+  if (props.course.is_system) {
+    notify.errorKey('training.course.systemLocked')
+    return
+  }
+  void removeCourse()
 }
 </script>
 
 <template>
   <div
+    v-if="authStore.isSuperAdmin"
     class="training-course-menu"
     @click.stop
   >
@@ -126,7 +122,6 @@ function onCommand(command: string | number | Record<string, unknown>): void {
             <I18nText k="sidebar.actions.rename" />
           </ElDropdownItem>
           <ElDropdownItem
-            v-if="!course.is_system"
             command="delete"
             divided
             class="user-dropdown-item--logout"

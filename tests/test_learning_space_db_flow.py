@@ -8,7 +8,6 @@ import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any
 
 import pytest
 from fastapi import HTTPException
@@ -17,6 +16,7 @@ from sqlalchemy.exc import IntegrityError
 
 import config.database as _database_bootstrap
 from models.domain.auth import User
+from models.domain.diagrams import Diagram
 from models.domain.learning_space import (
     ASSIGNMENT_STATUS_ACTIVE,
     ASSIGNMENT_STATUS_DRAFT,
@@ -75,45 +75,6 @@ pytestmark = [
 
 _MARK = "ZZLSHW"
 _EMAIL_SUFFIX = "@test.learning.local"
-
-
-class _FakeDiagramCache:
-    """In-memory diagram cache so homework open/submit does not need Redis."""
-
-    def __init__(self) -> None:
-        self.store: dict[tuple[int, str], dict[str, Any]] = {}
-        self.n = 0
-
-    async def get_diagram(self, user_id: int, diagram_id: str) -> dict[str, Any] | None:
-        """Return a stored diagram payload."""
-        return self.store.get((int(user_id), str(diagram_id)))
-
-    async def save_diagram(self, **kwargs: Any) -> tuple[bool, str, None]:
-        """Store a new diagram and return its id."""
-        self.n += 1
-        new_id = str(kwargs.get("diagram_id") or f"zzls-{self.n}-{uuid.uuid4().hex[:8]}")
-        owner = int(kwargs["user_id"])
-        self.store[(owner, new_id)] = {
-            "title": kwargs.get("title"),
-            "diagram_type": kwargs.get("diagram_type") or "mind_map",
-            "spec": kwargs.get("spec") or {"topic": "t", "children": []},
-            "language": kwargs.get("language") or "zh",
-            "thumbnail": kwargs.get("thumbnail"),
-        }
-        return True, new_id, None
-
-    async def update_diagram_meta_only(
-        self,
-        user_id: int,
-        diagram_id: str,
-        title: str,
-        thumbnail: str | None,
-    ) -> None:
-        """Rename a stored diagram without rewriting the spec."""
-        row = self.store.get((int(user_id), str(diagram_id)))
-        if row is not None:
-            row["title"] = title
-            row["thumbnail"] = thumbnail
 
 
 def _sys() -> RlsContext:
@@ -203,11 +164,11 @@ async def _cleanup() -> None:
 
 @asynccontextmanager
 async def _learning_space_world(monkeypatch: pytest.MonkeyPatch):
-    """Throwaway teacher / assistant / outsider, two schools, fake diagram cache."""
+    """Throwaway teacher / assistant / outsider, two schools, PostgreSQL-only diagrams."""
     await _cleanup()
     org_a, org_b = await _two_orgs()
-    cache = _FakeDiagramCache()
-    monkeypatch.setattr("services.learning_space.assignments.get_diagram_cache", lambda: cache)
+    monkeypatch.setattr("services.redis.cache.redis_diagram_cache.is_redis_available", lambda: False)
+    monkeypatch.setattr("services.learning_space.assignments.enqueue_submit_thumbnail", lambda *_args: None)
     async with rls_async_session(_sys()) as session:
         teacher = await _make_user(session, org_id=org_a, tag="teacher")
         assistant = await _make_user(session, org_id=org_a, tag="assistant")
@@ -548,7 +509,7 @@ async def _test_class_code_unique_race(world: SimpleNamespace) -> None:
 
 
 async def test_submission_unique_race(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Concurrent open of the same homework collapses to one submission row."""
+    """Concurrent opens create exactly one submission and one library diagram."""
     async with _learning_space_world(monkeypatch) as world:
         await _test_submission_unique_race(world)
 
@@ -600,12 +561,18 @@ async def _test_submission_unique_race(world: SimpleNamespace) -> None:
     first, second = await asyncio.gather(_open(), _open())
     assert first == second
     async with rls_async_session(_sys()) as session:
-        count = (
-            await session.execute(
-                select(LearningSubmission.id).where(LearningSubmission.assignment_id == assignment_id)
+        bindings = (
+            (
+                await session.execute(
+                    select(LearningSubmission.diagram_id).where(LearningSubmission.assignment_id == assignment_id)
+                )
             )
-        ).all()
-        assert len(count) == 1
+            .scalars()
+            .all()
+        )
+        diagrams = (await session.execute(select(Diagram.id).where(Diagram.user_id == student_id))).scalars().all()
+        assert len(bindings) == 1
+        assert diagrams == bindings
 
 
 async def test_import_accounts_by_user_ids_and_candidates(monkeypatch: pytest.MonkeyPatch) -> None:

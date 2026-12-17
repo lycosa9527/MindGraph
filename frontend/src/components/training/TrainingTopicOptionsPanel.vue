@@ -6,15 +6,17 @@ import { ElButton } from 'element-plus'
 import { ListChecks } from '@lucide/vue'
 
 import { useLanguage } from '@/composables'
+import { syncTopicsCard } from '@/composables/training/trainingBuilderSteps'
 import {
   TRAINING_TOPICS_DRAG,
   TRAINING_TOPIC_OPTION_MAX,
+  diagramTopicSlots,
   draftsFromStep,
   normalizeTopicOptions,
   setTrainingTopicsDragLive,
-  stepUsesDualTopics,
   topicOptionDraft,
 } from '@/composables/training/trainingTopicOptions'
+import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
 import type { TrainingCourseStep, TrainingTopicOption } from '@/types/training'
 import { assignTrainingStepField } from '@/utils/trainingStepPatch'
 
@@ -23,12 +25,34 @@ const props = defineProps<{
 }>()
 
 const { t } = useLanguage()
+const builder = useTrainingBuilderStore()
 const open = ref(false)
 const drafts = ref<TrainingTopicOption[]>([])
 let dragged = false
 
-const dual = computed(() => stepUsesDualTopics(props.step))
+const slots = computed(() => diagramTopicSlots(props.step.diagram_type))
+const paired = computed(() => slots.value.length > 1)
 const count = computed(() => (props.step.topic_options || []).length)
+const hint = computed(() => {
+  const type = (props.step.diagram_type || '').replace('mind_map', 'mindmap')
+  const key = `diagramTemplates.${type}`
+  const body = String(t(key))
+  if (!body || body === key) {
+    return String(
+      paired.value ? t('training.builder.topicDualHint') : t('training.builder.topicSingleHint')
+    )
+  }
+  return body.replace(/【([^】]+)】/g, (_match, slot: string) => {
+    const labelKey = `landing.template.slot.${slot}`
+    const label = String(t(labelKey))
+    return label === labelKey ? slot : label
+  })
+})
+
+function fieldOf(index: number): 'prompt' | 'item_a' | 'item_b' {
+  if (!paired.value) return 'prompt'
+  return index === 0 ? 'item_a' : 'item_b'
+}
 
 function beginEdit(): void {
   if (dragged) {
@@ -59,13 +83,13 @@ function onDragEnd(): void {
 
 function addRow(): void {
   if (drafts.value.length >= TRAINING_TOPIC_OPTION_MAX) return
-  drafts.value = [...drafts.value, topicOptionDraft(drafts.value.length, dual.value)]
+  drafts.value = [...drafts.value, topicOptionDraft(drafts.value.length, paired.value)]
 }
 
 function removeRow(index: number): void {
   drafts.value = drafts.value.filter((_, row) => row !== index)
   if (!drafts.value.length) {
-    drafts.value = [topicOptionDraft(0, dual.value)]
+    drafts.value = [topicOptionDraft(0, paired.value)]
   }
 }
 
@@ -73,14 +97,19 @@ function apply(): void {
   assignTrainingStepField(
     props.step,
     'topic_options',
-    normalizeTopicOptions(drafts.value, dual.value)
+    normalizeTopicOptions(drafts.value, slots.value)
   )
+  syncTopicsCard(props.step)
+  builder.wake()
   open.value = false
 }
 
-watch(dual, () => {
-  if (open.value) drafts.value = draftsFromStep(props.step)
-})
+watch(
+  () => `${props.step.diagram_type || ''}|${slots.value.join(',')}`,
+  () => {
+    if (open.value) drafts.value = draftsFromStep(props.step)
+  }
+)
 </script>
 
 <template>
@@ -111,37 +140,18 @@ watch(dual, () => {
       v-if="open"
       class="topic-panel__sheet"
     >
-      <p class="topic-panel__hint">
-        <I18nText
-          v-if="dual"
-          k="training.builder.topicDualHint"
-        /><I18nText
-          v-else
-          k="training.builder.topicSingleHint"
-        />
-      </p>
+      <p class="topic-panel__hint">{{ hint }}</p>
       <div
         v-for="(row, index) in drafts"
         :key="row.id || index"
         class="topic-panel__row"
       >
-        <template v-if="dual">
-          <input
-            v-model="row.item_a"
-            class="topic-panel__field"
-            :placeholder="t('training.itemA')"
-          />
-          <input
-            v-model="row.item_b"
-            class="topic-panel__field"
-            :placeholder="t('training.itemB')"
-          />
-        </template>
         <input
-          v-else
-          v-model="row.prompt"
+          v-for="(slot, slotIndex) in slots"
+          :key="slot"
+          v-model="row[fieldOf(slotIndex)]"
           class="topic-panel__field"
-          :placeholder="t('training.builder.topicSingle')"
+          :placeholder="t(`landing.template.slot.${slot}`)"
         />
         <button
           type="button"
@@ -176,6 +186,7 @@ watch(dual, () => {
 <style scoped>
 .topic-panel {
   position: relative;
+  display: inline-flex;
 }
 .topic-panel__btn {
   cursor: grab;

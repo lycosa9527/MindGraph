@@ -1,15 +1,26 @@
 /**
- * When the glasses start speaking a slide, the screen starts that slide's subtitles.
- * Runs are keyed `${courseId}:${index}` so every surface showing the slide agrees.
+ * Slide voiceover and the glasses line each keep their own caption clock.
+ * A glasses run is keyed `${courseId}:${index}`. A slide run is keyed `slide:${stepId}:${index}`.
  */
 import { ref } from 'vue'
+
+export type VoiceChannel = 'slide' | 'glasses'
 
 export interface VoiceSubtitleRun {
   key: string
   startedAt: number
 }
 
-export const voiceSubtitleRun = ref<VoiceSubtitleRun | null>(null)
+const channels = {
+  slide: ref<VoiceSubtitleRun | null>(null),
+  glasses: ref<VoiceSubtitleRun | null>(null),
+}
+
+/** Captions for the line the glasses are speaking. */
+export const voiceSubtitleRun = channels.glasses
+
+/** Captions for the slide voiceover playing on this computer. */
+export const slideVoiceSubtitleRun = channels.slide
 
 const METADATA_TIMEOUT_MS = 4000
 const durations = new Map<string, number | null>()
@@ -18,19 +29,25 @@ export function voiceSubtitleKey(courseId: string | null | undefined, index: num
   return `${(courseId || '').trim()}:${index}`
 }
 
+export function slideVoiceKey(stepId: string | null | undefined, index: number): string {
+  return `slide:${(stepId || '').trim()}:${index}`
+}
+
 /** Two surfaces announcing the same slide together count as one start. */
 const RESTART_GUARD_MS = 1000
 
-export function startVoiceSubtitle(key: string): void {
+export function startVoiceSubtitle(key: string, channel: VoiceChannel = 'glasses'): void {
   const now = performance.now()
-  const run = voiceSubtitleRun.value
+  const holder = channels[channel]
+  const run = holder.value
   if (run?.key === key && now - run.startedAt < RESTART_GUARD_MS) return
-  voiceSubtitleRun.value = { key, startedAt: now }
+  holder.value = { key, startedAt: now }
 }
 
-export function stopVoiceSubtitle(key?: string): void {
-  if (key && voiceSubtitleRun.value?.key !== key) return
-  voiceSubtitleRun.value = null
+export function stopVoiceSubtitle(key?: string, channel: VoiceChannel = 'glasses'): void {
+  const holder = channels[channel]
+  if (key && holder.value?.key !== key) return
+  holder.value = null
 }
 
 /** Length of a recording in seconds, or null when the browser cannot read it. */

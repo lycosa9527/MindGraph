@@ -14,7 +14,8 @@ import logging
 import re
 from datetime import UTC, datetime
 
-from sqlalchemy import select, update
+from sqlalchemy import case, func
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import SQLAlchemyError
 
 from models.domain.error_event import ErrorEvent, ErrorGroup
@@ -36,6 +37,9 @@ _SENSITIVE_PATTERNS = (
 
 _MAX_MESSAGE_LEN = 4000
 _MAX_STACK_LEN = 16000
+
+_SEVERITY_RANKS = {"debug": 0, "info": 1, "warning": 2, "error": 3, "critical": 4}
+_DEFAULT_SEVERITY_RANK = 3
 
 
 def _fire_and_forget(coro) -> None:
@@ -108,45 +112,46 @@ def _normalize_record(record: ErrorRecord) -> ErrorRecord:
     )
 
 
+def _severity_rank_sql(column):
+    return case(_SEVERITY_RANKS, value=func.lower(column), else_=_DEFAULT_SEVERITY_RANK)
+
+
 async def _persist_record(record: ErrorRecord) -> int | None:
     now = datetime.now(UTC)
     async with system_rls_session() as session:
-        group_result = await session.execute(select(ErrorGroup).where(ErrorGroup.fingerprint == record.fingerprint))
-        group = group_result.scalar_one_or_none()
-        if group is None:
-            group = ErrorGroup(
-                fingerprint=record.fingerprint or "",
-                severity=record.severity,
-                source=record.source,
-                component=record.component,
-                exception_type=record.exception_type,
-                sample_message=record.message,
-                occurrence_count=1,
-                first_seen_at=now,
-                last_seen_at=now,
-            )
-            session.add(group)
-            await session.flush()
-        else:
-            new_count = group.occurrence_count + 1
-            new_severity = record.severity
-            if _severity_rank(record.severity) > _severity_rank(group.severity):
-                group.severity = new_severity
-            await session.execute(
-                update(ErrorGroup)
-                .where(ErrorGroup.id == group.id)
-                .values(
-                    occurrence_count=new_count,
-                    last_seen_at=now,
-                    sample_message=record.message,
-                    component=record.component,
-                    exception_type=record.exception_type,
-                )
-            )
-            await session.refresh(group)
+        insert_stmt = pg_insert(ErrorGroup).values(
+            fingerprint=record.fingerprint or "",
+            severity=record.severity,
+            source=record.source,
+            component=record.component,
+            exception_type=record.exception_type,
+            sample_message=record.message,
+            occurrence_count=1,
+            first_seen_at=now,
+            last_seen_at=now,
+        )
+        excluded = insert_stmt.excluded
+        upsert = insert_stmt.on_conflict_do_update(
+            index_elements=[ErrorGroup.fingerprint],
+            set_={
+                "occurrence_count": ErrorGroup.occurrence_count + 1,
+                "last_seen_at": excluded.last_seen_at,
+                "sample_message": excluded.sample_message,
+                "component": excluded.component,
+                "exception_type": excluded.exception_type,
+                "severity": case(
+                    (
+                        _severity_rank_sql(excluded.severity) > _severity_rank_sql(ErrorGroup.severity),
+                        excluded.severity,
+                    ),
+                    else_=ErrorGroup.severity,
+                ),
+            },
+        ).returning(ErrorGroup.id)
+        group_id = (await session.execute(upsert)).scalar_one()
 
         event = ErrorEvent(
-            group_id=group.id,
+            group_id=group_id,
             fingerprint=record.fingerprint or "",
             severity=record.severity,
             source=record.source,
@@ -164,11 +169,6 @@ async def _persist_record(record: ErrorRecord) -> int | None:
         session.add(event)
         await session.commit()
         return event.id
-
-
-def _severity_rank(severity: str) -> int:
-    ranks = {"debug": 0, "info": 1, "warning": 2, "error": 3, "critical": 4}
-    return ranks.get(severity.lower(), 3)
 
 
 async def record_error_async(record: ErrorRecord) -> int | None:

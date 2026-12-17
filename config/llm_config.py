@@ -57,7 +57,7 @@ class LLMConfigMixin:
     @property
     def QWEN_MODEL_CLASSIFICATION(self):
         """Model for classification tasks. A superadmin override replaces env."""
-        return self._with_routing_override("QWEN_MODEL_CLASSIFICATION", "qwen3.6-flash")
+        return self._with_routing_override("QWEN_MODEL_CLASSIFICATION", "qwen3.8-flash")
 
     def _with_routing_override(self, key: str, default: str) -> str:
         """Prefer a superadmin Redis override, then the env cache."""
@@ -69,7 +69,7 @@ class LLMConfigMixin:
     @property
     def QWEN_MODEL_GENERATION(self):
         """Model for generation tasks (higher quality)."""
-        return self._with_routing_override("QWEN_MODEL_GENERATION", "qwen3.6-flash")
+        return self._with_routing_override("QWEN_MODEL_GENERATION", "qwen3.8-flash")
 
     @property
     def QWEN_FLASH_MODEL(self):

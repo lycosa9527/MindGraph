@@ -75,21 +75,26 @@ async def get_cached_map() -> Optional[Dict[str, FeatureOrgAccessEntry]]:
     return result
 
 
-async def set_cached_map(data: Dict[str, FeatureOrgAccessEntry]) -> None:
-    """Store the map in Redis with TTL (refreshed on every admin write)."""
+async def set_cached_map(data: Dict[str, FeatureOrgAccessEntry], *, only_if_absent: bool = False) -> bool:
+    """Store the map in Redis with TTL; True when the value was written.
+
+    Cache-aside readers pass ``only_if_absent`` so a map read before an admin
+    commit cannot overwrite the map that admin write stored afterwards.
+    """
     if not is_redis_available():
-        return
+        return False
     redis = get_async_redis()
     if not redis:
-        return
+        return False
     try:
         payload = {k: v.model_dump() for k, v in data.items()}
         text = json.dumps(payload, sort_keys=True, ensure_ascii=False)
-        await redis.set(CACHE_KEY, text, ex=CACHE_TTL_SECONDS)
+        return bool(await redis.set(CACHE_KEY, text, ex=CACHE_TTL_SECONDS, nx=only_if_absent))
     except (TypeError, ValueError) as exc:
         logger.warning("Failed to serialize feature org access cache: %s", exc)
     except REDIS_ERRORS as exc:
         logger.debug("Feature access cache write failed: %s", exc)
+    return False
 
 
 async def invalidate_cached_map() -> None:

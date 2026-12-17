@@ -108,7 +108,6 @@ import {
   noteTrainingDragWrongDrop,
   trainingDragDropActive,
   trainingDragDropOnNode,
-  trainingDragKnockActive,
 } from '@/composables/training/trainingDragKnock'
 import type {
   CanvasExportAnswerMode,
@@ -178,7 +177,7 @@ interface Props {
   panOnDragButtons?: number[] | null
   /**
    * Laptop: one finger selects, two fingers pan when the screen is touch.
-   * Mobile: one finger pans. Classroom board: two fingers pan, slash, larger targets.
+   * Mobile: one finger pans. Tablet / board: one finger drags, two fingers pan, slash.
    */
   inputMode?: CanvasInputMode
   /** Two-finger horizontal swipe flips mind-map slides (when the slide HUD is up). */
@@ -378,7 +377,7 @@ watch(
   { immediate: true }
 )
 
-/** Mobile page, classroom board, or a laptop with a touch screen. */
+/** Phone page, tablet / board, or a laptop with a touch screen. */
 const canvasTouchGesturesActive = computed(
   () =>
     enableTouchPanPinch.value ||
@@ -457,10 +456,7 @@ function onCanvasPaste(event: ClipboardEvent): void {
 
 const { isPickActive: isLearningSheetPickActive } = useLearningSheetCustomMode()
 const hammerPickCursor = LEARNING_SHEET_HAMMER_CURSOR
-const hammerCursorOn = computed(
-  () =>
-    isLearningSheetPickActive.value || dragPracticePicking.value || trainingDragKnockActive.value
-)
+const hammerCursorOn = computed(() => isLearningSheetPickActive.value || dragPracticePicking.value)
 useLearningSheetPickKeyboard()
 useDragPracticeKeyboard()
 

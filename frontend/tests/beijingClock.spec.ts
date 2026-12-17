@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 
 import {
   beijingCalendarDaysBetween,
+  beijingDateKey,
+  beijingDatePlusYears,
   beijingDayStartMs,
   beijingHour,
   formatInBeijing,
@@ -32,6 +34,11 @@ describe('beijingClock', () => {
     expect(
       formatInBeijing(wall, 'en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' })
     ).toBe('2026-10-22')
+  })
+
+  it('labels a Beijing calendar day and a year later', () => {
+    expect(beijingDateKey(new Date('2026-07-09T16:00:00Z'))).toBe('2026-07-10')
+    expect(beijingDatePlusYears(1, new Date('2026-07-09T16:00:00Z'))).toBe('2027-07-10')
   })
 
   it('counts calendar days from Beijing midnight', () => {

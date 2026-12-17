@@ -11,26 +11,16 @@ Proprietary License
 
 from __future__ import annotations
 
-import logging
 from typing import Any
 
 from sqlalchemy import select
-from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.domain.auth import User
 from models.domain.diagrams import Diagram
 from services.auth.expert_school_binding import user_is_bound_to_org
-from services.online_collab.lifecycle.online_collab_expiry import is_online_collab_expired
-from services.online_collab.lifecycle.online_collab_session_fields import (
-    backfill_online_collab_expiry_if_needed,
-    clear_online_collab_session_fields,
-)
-from services.online_collab.redis.online_collab_redis_keys import purge_online_collab_redis_keys
 from utils.auth.role_constants import SCHOOL_ADMIN_ROLES, SUPERADMIN_ROLES
 from utils.auth.roles import is_expert
-
-logger = logging.getLogger(__name__)
 
 ONLINE_COLLAB_VISIBILITY_ORGANIZATION = "organization"
 ONLINE_COLLAB_VISIBILITY_NETWORK = "network"
@@ -122,36 +112,3 @@ async def viewer_may_see_online_collab_code(
     if vis == ONLINE_COLLAB_VISIBILITY_NETWORK:
         return False
     return await user_may_join_diagram_online_collab(db, diagram, viewer_id)
-
-
-async def clear_expired_online_collab_session(
-    diagram: Diagram,
-    db: AsyncSession,
-    redis: Any,
-) -> bool:
-    """
-    If the workshop session is expired, purge Redis keys and clear DB fields.
-
-    Returns:
-        True if the session was cleared, False if not expired or missing.
-    """
-    await backfill_online_collab_expiry_if_needed(diagram, db)
-    if not diagram.workshop_code:
-        return False
-    if not diagram.workshop_expires_at:
-        return False
-    if not is_online_collab_expired(diagram.workshop_expires_at):
-        return False
-    code = diagram.workshop_code
-    await purge_online_collab_redis_keys(redis, code)
-    clear_online_collab_session_fields(diagram)
-    try:
-        await db.commit()
-    except SQLAlchemyError:
-        await db.rollback()
-        raise
-    logger.info(
-        "[WorkshopVisibilityHelpers] Cleared expired workshop for diagram %s",
-        diagram.id,
-    )
-    return True

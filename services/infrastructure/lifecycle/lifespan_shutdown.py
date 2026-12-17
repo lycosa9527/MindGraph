@@ -38,8 +38,6 @@ from services.online_collab.spec.online_collab_live_flush import (
 from services.online_collab.spec.online_collab_live_spec_shutdown import (
     flush_all_live_specs_on_shutdown,
 )
-from services.redis.cache.redis_api_key_usage_flush import flush_api_key_usage_to_db
-from services.redis.cache.redis_diagram_cache import get_diagram_cache
 from services.redis.redis_token_buffer import get_token_tracker
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS, DATABASE_ERRORS, REDIS_ERRORS
 from services.utils.update_notifier import update_notifier
@@ -69,11 +67,11 @@ class LifespanBackgroundTasks:
     cos_mirror_task: Optional[asyncio.Task] = None
     process_monitor_task: Optional[asyncio.Task] = None
     health_monitor_task: Optional[asyncio.Task] = None
-    api_key_usage_flush_task: Optional[asyncio.Task] = None
     dify_health_poller_task: Optional[asyncio.Task] = None
     export_cleanup_task: Optional[asyncio.Task] = None
     submit_thumbnail_task: Optional[asyncio.Task] = None
     submit_thumbnail_stop: Optional[asyncio.Event] = None
+    payment_reconciliation_task: Optional[asyncio.Task] = None
 
 
 async def run_lifespan_shutdown(
@@ -85,6 +83,13 @@ async def run_lifespan_shutdown(
     """Run the full teardown sequence formerly inline in lifespan()."""
     fastapi_app.state.is_shutting_down = True
     await asyncio.sleep(0.1)
+
+    if holdings.payment_reconciliation_task:
+        holdings.payment_reconciliation_task.cancel()
+        try:
+            await holdings.payment_reconciliation_task
+        except asyncio.CancelledError:
+            pass
 
     try:
         await mindbot_task_drain(
@@ -252,21 +257,6 @@ async def run_lifespan_shutdown(
         if is_main_worker:
             logger.warning("Failed to flush update notifier: %s", exc)
 
-    if holdings.api_key_usage_flush_task:
-        holdings.api_key_usage_flush_task.cancel()
-        try:
-            await holdings.api_key_usage_flush_task
-        except asyncio.CancelledError:
-            pass
-
-    try:
-        flushed = await flush_api_key_usage_to_db()
-        if is_main_worker and flushed:
-            logger.info("API key usage flushed (%s key(s))", flushed)
-    except (*BACKGROUND_INFRA_ERRORS, *DATABASE_ERRORS) as exc:
-        if is_main_worker:
-            logger.warning("Failed to flush API key usage: %s", exc)
-
     try:
         token_tracker = get_token_tracker()
         await token_tracker.flush()
@@ -275,15 +265,6 @@ async def run_lifespan_shutdown(
     except (*BACKGROUND_INFRA_ERRORS, *REDIS_ERRORS) as exc:
         if is_main_worker:
             logger.warning("Failed to flush TokenTracker: %s", exc)
-
-    try:
-        diagram_cache = get_diagram_cache()
-        await diagram_cache.flush()
-        if is_main_worker:
-            logger.info("Diagram cache flushed")
-    except (*BACKGROUND_INFRA_ERRORS, *REDIS_ERRORS) as exc:
-        if is_main_worker:
-            logger.warning("Failed to flush diagram cache: %s", exc)
 
     try:
         await shutdown_sms_service()

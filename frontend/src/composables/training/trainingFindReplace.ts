@@ -120,13 +120,10 @@ export function replaceHit(
   matchCase = false
 ): boolean {
   const text = readSpot(steps, hit)
-  const found = text.slice(hit.start, hit.start + query.length)
+  const end = hit.start + hit.match.length
+  const found = text.slice(hit.start, end)
   if (!query || !sameText(found, query, matchCase)) return false
-  writeSpot(
-    steps,
-    hit,
-    text.slice(0, hit.start) + replacement + text.slice(hit.start + query.length)
-  )
+  writeSpot(steps, hit, text.slice(0, hit.start) + replacement + text.slice(end))
   return true
 }
 

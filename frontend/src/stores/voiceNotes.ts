@@ -1,5 +1,5 @@
 /**
- * Voice Notes — Tencent ASR V2 realtime → Document Summary markdown.
+ * Voice Notes — DashScope Fun-ASR realtime → Document Summary markdown.
  *
  * Session stoppers: max 60m duration, 2m silence auto-stop, mic lost,
  * WS drop / auth fail / started timeout, pagehide. Soft pause freezes silence.
@@ -52,11 +52,13 @@ import {
   fetchLockedDiagramSourceKind,
   isDiagramSourceKindLocked,
 } from '@/utils/diagramSourceKind'
+import { faceChatAudioCaptureActive, noteFaceChatPcm } from '@/utils/faceChatAudioCapture'
 import {
   VOICE_NOTES_SPEECH_RMS_THRESHOLD,
   VOICE_NOTES_TARGET_SAMPLE_RATE,
+  arrayBufferToBase64,
   float32Rms,
-  float32ToPcm16Base64,
+  float32ToPcm16,
 } from '@/utils/voiceNotesAudio'
 import { loadVoiceNotesConversation } from '@/utils/voiceNotesConversationRestore'
 import { serializeVoiceNotesMarkdown } from '@/utils/voiceNotesMarkdown'
@@ -359,7 +361,7 @@ export const useVoiceNotesStore = defineStore('voiceNotes', () => {
       llmResultsStore.getResultsForPersistence(),
       SAVE.MAX_SPEC_WITH_LLM_RESULTS_KB
     )
-    const lang = String(uiStore.promptLanguage || uiStore.language || 'zh').split('-')[0] || 'zh'
+    const lang = String(uiStore.promptLanguage || 'zh')
     const diagramType = diagramStore.type || 'mindmap'
     const title = getDefaultDiagramName(diagramType, uiStore.language)
     const saved = await savedDiagramsStore.saveDiagram(title, diagramType, spec, lang)
@@ -464,8 +466,7 @@ export const useVoiceNotesStore = defineStore('voiceNotes', () => {
         if (preferred) {
           return bindToDiagram(preferred, titleForDiagram(preferred))
         }
-        const lang =
-          String(uiStore.promptLanguage || uiStore.language || 'zh').split('-')[0] || 'zh'
+        const lang = String(uiStore.promptLanguage || 'zh')
         const template = defaultTemplateForUi('mindmap', uiStore)
         if (!template) {
           notify.warningKey('auth.voiceNotes.bootstrapFailed')
@@ -817,9 +818,12 @@ export const useVoiceNotesStore = defineStore('voiceNotes', () => {
       }
       const sock = wsRef.value
       if (!sock || sock.readyState !== WebSocket.OPEN || !sessionReady.value) return
-      const audioB64 = float32ToPcm16Base64(inputData, ctx.sampleRate)
+      const pcm = float32ToPcm16(inputData, ctx.sampleRate)
+      if (faceChatAudioCaptureActive()) noteFaceChatPcm(pcm)
       try {
-        sock.send(JSON.stringify({ type: 'append', audio: audioB64 }))
+        sock.send(
+          JSON.stringify({ type: 'append', audio: arrayBufferToBase64(pcm.buffer as ArrayBuffer) })
+        )
       } catch {
         /* ignore */
       }
@@ -1063,7 +1067,7 @@ export const useVoiceNotesStore = defineStore('voiceNotes', () => {
 
     ingesting.value = true
     try {
-      const lang = String(uiStore.promptLanguage || 'zh').split('-')[0] || 'zh'
+      const lang = String(uiStore.promptLanguage || 'zh')
       await apiRequestJson(`${DOC_SUMMARY_PACKAGES_BASE}/${pkgId}/documents/ingest-text`, {
         method: 'POST',
         body: JSON.stringify({

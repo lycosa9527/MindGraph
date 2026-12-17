@@ -12,6 +12,7 @@ export function trainingActivityPageKey(
   if (pulled && step) {
     if (step.type === 'slide' || step.type === 'video') return step.type
     if (step.page_key) return step.page_key
+    if (step.type === 'page') return 'blank'
   }
   return trainingPageKeyFromPath(routePath)
 }
@@ -38,6 +39,7 @@ export function trainingFriendPageLabel(
   const key = trainingFriendPageKey(row)
   if (key === 'slide') return translate('training.pageSlide')
   if (key === 'video') return translate('training.pageVideo')
+  if (key === 'blank') return translate('training.builder.moduleBlank')
   const page = trainingPageDef(key)
   if (page) return translate(page.labelKey)
   return TRAINING_FRIEND_EMPTY
@@ -56,7 +58,7 @@ export function trainingFriendJumpSnapshot(
 ): TrainingSnapshot | null {
   const pageKey = trainingFriendPageKey(row)
   const type = row.diagram_type || snapshot.diagram_type || null
-  if (pageKey === 'slide' || pageKey === 'video') return null
+  if (pageKey === 'slide' || pageKey === 'video' || pageKey === 'blank') return null
   if (!pageKey && !type) return null
   return {
     ...snapshot,

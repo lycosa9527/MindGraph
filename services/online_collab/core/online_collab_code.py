@@ -22,7 +22,11 @@ from services.online_collab.lifecycle.online_collab_visibility_helpers import (
     ONLINE_COLLAB_VISIBILITY_ORGANIZATION,
     ONLINE_COLLAB_VISIBILITY_PRIVATE,
 )
-from services.online_collab.redis.online_collab_redis_keys import code_to_diagram_key
+from services.online_collab.redis.online_collab_redis_keys import (
+    code_to_diagram_key,
+    live_spec_key,
+    session_closing_key,
+)
 from services.online_collab.redis.redis8_features import (
     bloom_add_online_collab_code,
     bloom_may_contain_online_collab_code,
@@ -103,18 +107,15 @@ async def _allocate_unique_online_collab_code(redis: Any) -> Optional[str]:
     """
     Pick a code with no existing code_to_diagram mapping, or None.
 
-    Optionally uses COLLAB bloom backend for faster negative checks.
+    A negative Bloom lookup cannot rule out a retained or closing room.
     """
     for _ in range(10):
         candidate = generate_online_collab_code()
-        bloom_hit = await bloom_may_contain_online_collab_code(candidate)
-        if bloom_hit:
-            if await redis.get(code_to_diagram_key(candidate)):
-                continue
-        elif bloom_hit is False:
-            await bloom_add_online_collab_code(candidate)
-            return candidate
-        if not await redis.get(code_to_diagram_key(candidate)):
+        if await bloom_may_contain_online_collab_code(candidate):
+            continue
+        if not await redis.exists(
+            code_to_diagram_key(candidate), live_spec_key(candidate), session_closing_key(candidate)
+        ):
             await bloom_add_online_collab_code(candidate)
             return candidate
     return None

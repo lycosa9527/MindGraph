@@ -15,8 +15,8 @@ import logging
 import os
 from contextlib import asynccontextmanager, contextmanager
 from contextvars import ContextVar, Token
-from dataclasses import dataclass, field
-from typing import Any, AsyncIterator, Iterator, Mapping, Optional
+from dataclasses import dataclass, fields
+from typing import Any, AsyncIterator, Iterator, Optional
 
 from sqlalchemy import event, text
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -52,9 +52,6 @@ def _rls_strict_enabled() -> bool:
     return not config.debug
 
 
-_APP_PREFIX = "app."
-
-
 @dataclass(frozen=True)
 class RlsContext:
     """Maps to PostgreSQL current_setting('app.*', true) keys."""
@@ -69,7 +66,6 @@ class RlsContext:
     allow_global_channels: bool = False
     panel_global_read: bool = False
     actor_user_id: Optional[int] = None
-    extra: Mapping[str, str] = field(default_factory=dict)
 
     def session_vars(self) -> dict[str, str]:
         """Keys without app. prefix — values are strings for set_config."""
@@ -92,7 +88,6 @@ class RlsContext:
             out["panel_global_read"] = "1"
         if self.actor_user_id is not None:
             out["actor_user_id"] = str(int(self.actor_user_id))
-        out.update(self.extra)
         return out
 
     @classmethod
@@ -183,7 +178,10 @@ def resolve_rls_context_for_transaction() -> RlsContext:
     return RlsContext.deny_default()
 
 
-_SET_CONFIG_SQL = text("SELECT set_config(:key, :value, true)")
+# One round trip per context change. Reset omitted settings to PostgreSQL's
+# empty custom-GUC value so a narrower scope cannot inherit earlier flags.
+_EMPTY_SETTINGS = {("rls_mode" if f.name == "mode" else f.name): "" for f in fields(RlsContext)}
+_SET_CONFIG_SQL = text("SELECT " + ", ".join(f"set_config('app.{key}', :{key}, true)" for key in _EMPTY_SETTINGS))
 _SESSION_RLS_KEY = "rls_context"
 
 
@@ -207,11 +205,7 @@ async def apply_rls_context_async(session: AsyncSession, ctx: Optional[RlsContex
         effective = ctx
     else:
         effective = resolve_rls_context_for_session(session.sync_session)
-    for key, value in effective.session_vars().items():
-        await session.execute(
-            _SET_CONFIG_SQL,
-            {"key": f"{_APP_PREFIX}{key}", "value": value},
-        )
+    await session.execute(_SET_CONFIG_SQL, _EMPTY_SETTINGS | effective.session_vars())
 
 
 @asynccontextmanager
@@ -224,8 +218,8 @@ async def scoped_rls_context(session: AsyncSession, ctx: RlsContext) -> AsyncIte
     run ``set_config``, and the caller's rollback starts a fresh one.
     """
     pinned = session.info.get(_SESSION_RLS_KEY)
-    await apply_rls_context_async(session, ctx)
     try:
+        await apply_rls_context_async(session, ctx)
         yield session
     finally:
         if isinstance(pinned, RlsContext):
@@ -238,11 +232,7 @@ async def scoped_rls_context(session: AsyncSession, ctx: RlsContext) -> AsyncIte
 def apply_rls_context_sync(connection: Any, ctx: Optional[RlsContext] = None) -> None:
     """Apply rls context sync."""
     effective = ctx if ctx is not None else resolve_rls_context_for_transaction()
-    for key, value in effective.session_vars().items():
-        connection.execute(
-            _SET_CONFIG_SQL,
-            {"key": f"{_APP_PREFIX}{key}", "value": value},
-        )
+    connection.execute(_SET_CONFIG_SQL, _EMPTY_SETTINGS | effective.session_vars())
 
 
 def _after_begin_apply_rls(session: Session, _transaction, connection) -> None:

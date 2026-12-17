@@ -21,9 +21,9 @@ import { useUIStore } from './stores/ui'
 // Styles
 import './styles/arkweb.css'
 import './styles/index.css'
-import './styles/training-stone-popper.css'
-import './styles/training-stone-menu.css'
 import './styles/training-mark-bar.css'
+import './styles/training-stone-menu.css'
+import './styles/training-stone-popper.css'
 import { setAppQueryClient } from './utils/appQueryClient'
 import { installArkWebDocumentClass, installVisualViewportCssVars } from './utils/arkWebClient'
 import { isGuestAuthPath } from './utils/authRedirect'
@@ -34,6 +34,9 @@ import { installModalTwoFingerScroll } from './utils/modalTwoFingerScroll'
 import { syncOfficeEmbedFromSearch } from './utils/officeEmbed'
 import { bindPwaInstallListeners } from './utils/pwaInstall'
 import { reloadForStaleChunk } from './utils/staleChunkReload'
+import { captureReferrerFromSearch } from './utils/thinkingCoinReferrer'
+
+captureReferrerFromSearch()
 
 // pdfjs-dist reads Iterator.prototype.join; classic pwa-install-early.js also
 // installs this before any module.

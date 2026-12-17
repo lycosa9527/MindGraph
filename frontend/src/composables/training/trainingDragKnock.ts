@@ -1,40 +1,33 @@
 /**
  * Drag-to-build on a course slide.
- * The hammer knocks nodes out while editing. Preview drops grade those nodes.
+ * Drag practice picks the blanks while editing. Preview drops grade those nodes.
  */
-import { computed, ref, shallowRef } from 'vue'
+import { computed, ref, shallowRef, watch } from 'vue'
 
 import { readInteract } from '@/composables/training/trainingInteract'
+import {
+  DRAG_PRACTICE_ANIM_ID,
+  animAdvance,
+  elementMotionMap,
+  elementMotionSpan,
+  readStepAnim,
+} from '@/config/trainingElementAnims'
 import type { TrainingCourseStep } from '@/types/training'
 
-export const trainingDragKnockActive = ref(false)
-/** Teacher is choosing blanks with the hammer. Off after 完成选择. */
-export const trainingDragPicking = ref(true)
 export const trainingDragDropActive = ref(false)
 /** Last drop on a knocked-out node: true matches the stored answer. */
 export const trainingDragMarks = ref<Record<string, boolean>>({})
-export const trainingDragHint = ref<{
-  nodeId: string
-  text: string
-  editable: boolean
-} | null>(null)
+export const trainingDragHint = ref<{ nodeId: string; text: string } | null>(null)
 /** Correct drops keep the wording on the node after the check fades. */
 export const trainingDragFilledIds = ref<string[]>([])
 
 const trainingDragStep = shallowRef<TrainingCourseStep | null>(null)
 const trainingDragPlayLocked = ref(false)
 
-const KNOCK_DELAY_MS = 400
 export const TRAINING_DRAG_MARK_OK_MS = 10_000
 export const TRAINING_DRAG_MARK_BAD_MS = 5_000
 
 const markTimers = new Map<string, number>()
-
-type KnockHandler = (nodeId: string) => void
-
-let onKnock: KnockHandler | null = null
-let knockTimer: number | null = null
-let knockNodeId: string | null = null
 
 function dragBlanks() {
   const interact = trainingDragStep.value ? readInteract(trainingDragStep.value) : null
@@ -59,30 +52,77 @@ export const trainingDragHints = computed(() => {
   return hints
 })
 
+let boundStepKey = ''
+
 /** Bind the live course step so the diagram and the list share the same blanks. */
 export function bindTrainingDragSurface(step: TrainingCourseStep | null, playLocked = false): void {
+  const key = step ? `${step.id || ''}:${step.position}` : ''
+  if (key !== boundStepKey) {
+    boundStepKey = key
+    clearTrainingDragMarks()
+  }
   trainingDragPlayLocked.value = playLocked
   trainingDragStep.value = step
 }
 
-export function registerTrainingDragKnock(handler: KnockHandler): () => void {
-  onKnock = handler
-  return () => {
-    if (onKnock === handler) onKnock = null
-  }
+function dragExerciseIds(step: TrainingCourseStep | null | undefined): string[] {
+  if (!step || !trainingDragDropActive.value) return []
+  if (!readStepAnim(step, DRAG_PRACTICE_ANIM_ID)) return []
+  const interact = readInteract(step)
+  if (!interact || interact.mode !== 'drag' || interact.sequence_saved !== true) return []
+  return interact.blanks.map((row) => row.node_id).filter((id) => id)
 }
 
-export function cancelTrainingDragKnock(): void {
-  if (knockTimer !== null) window.clearTimeout(knockTimer)
-  knockTimer = null
-  knockNodeId = null
+/** The slide stays put until every blank in the animation's drag exercise is filled. */
+export function dragExerciseHolding(step: TrainingCourseStep | null | undefined): boolean {
+  const ids = dragExerciseIds(step)
+  if (!ids.length) return false
+  const filled = new Set(trainingDragFilledIds.value)
+  return ids.some((id) => !filled.has(id))
 }
 
-export function setTrainingDragPicking(on: boolean): void {
-  trainingDragPicking.value = on
-  if (on) return
-  cancelTrainingDragKnock()
-  trainingDragKnockActive.value = false
+/** Every blank in the registered drag exercise has been placed. */
+export function dragExerciseComplete(step: TrainingCourseStep | null | undefined): boolean {
+  const ids = dragExerciseIds(step)
+  if (!ids.length) return false
+  const filled = new Set(trainingDragFilledIds.value)
+  return ids.every((id) => filled.has(id))
+}
+
+/** Auto playback has something to finish: a voiceover, a drag exercise, or an entrance. */
+function slidePlaysItself(step: TrainingCourseStep): boolean {
+  if ((step.voice_url || '').trim()) return true
+  const interact = readInteract(step)
+  const savedDrag =
+    interact?.mode === 'drag' &&
+    interact.sequence_saved === true &&
+    interact.blanks.some((row) => row.node_id)
+  if (savedDrag && readStepAnim(step, DRAG_PRACTICE_ANIM_ID)) return true
+  return elementMotionSpan(elementMotionMap(step)) > 0
+}
+
+/**
+ * Auto playback leaves once the caller says the slide is finished and no
+ * drag blank is still open. A slide with nothing to play stays for a click.
+ * Click playback stays on the next click.
+ */
+export function watchAutoSlideLeave(
+  step: () => TrainingCourseStep | null | undefined,
+  finished: () => boolean,
+  leave: () => void
+): void {
+  watch(
+    () => {
+      const current = step()
+      if (!current || animAdvance(current) !== 'auto') return false
+      if (!slidePlaysItself(current)) return false
+      if (dragExerciseHolding(current)) return false
+      return finished()
+    },
+    (ready) => {
+      if (ready) leave()
+    }
+  )
 }
 
 function clearMarkTimer(nodeId: string): void {
@@ -115,25 +155,9 @@ function scheduleMarkClear(nodeId: string, delayMs: number): void {
   )
 }
 
-/** True when the hammer owns the click. A double-click cancels the knock. */
-export function trainingDragKnockNode(nodeId: string): boolean {
-  if (!trainingDragKnockActive.value || !trainingDragPicking.value || !onKnock || !nodeId) {
-    return false
-  }
-  cancelTrainingDragKnock()
-  knockNodeId = nodeId
-  knockTimer = window.setTimeout(() => {
-    knockTimer = null
-    const id = knockNodeId
-    knockNodeId = null
-    if (id && trainingDragKnockActive.value) onKnock?.(id)
-  }, KNOCK_DELAY_MS)
-  return true
-}
-
-export function openTrainingDragHint(nodeId: string, text: string, editable: boolean): void {
+function openTrainingDragHint(nodeId: string, text: string): void {
   if (!nodeId) return
-  trainingDragHint.value = { nodeId, text, editable }
+  trainingDragHint.value = { nodeId, text }
 }
 
 export function closeTrainingDragHint(): void {
@@ -145,7 +169,7 @@ export function noteTrainingDragWrongDrop(nodeId: string): void {
   if (!trainingDragDropActive.value) return
   if (!trainingDragBlankIds.value.includes(nodeId)) return
   if (trainingDragFilledIds.value.includes(nodeId)) return
-  openTrainingDragHint(nodeId, trainingDragHints.value[nodeId] ?? '', false)
+  openTrainingDragHint(nodeId, trainingDragHints.value[nodeId] ?? '')
 }
 
 export function trainingDragDropOnNode(nodeId: string, given: string): boolean {
@@ -158,14 +182,4 @@ export function trainingDragDropOnNode(nodeId: string, given: string): boolean {
   if (ok) trainingDragFilledIds.value = [...trainingDragFilledIds.value, nodeId]
   scheduleMarkClear(nodeId, ok ? TRAINING_DRAG_MARK_OK_MS : TRAINING_DRAG_MARK_BAD_MS)
   return ok
-}
-
-export function clearTrainingDragSurface(): void {
-  cancelTrainingDragKnock()
-  trainingDragKnockActive.value = false
-  trainingDragPicking.value = true
-  trainingDragDropActive.value = false
-  bindTrainingDragSurface(null)
-  closeTrainingDragHint()
-  clearTrainingDragMarks()
 }

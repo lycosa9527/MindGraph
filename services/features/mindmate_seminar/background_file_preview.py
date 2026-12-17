@@ -36,6 +36,8 @@ from services.features.mindmate_seminar.seminar_file_storage import (
     put_preview_pdf_sync,
     read_seminar_bytes_sync,
     release_seminar_preview_cache_sync,
+    seminar_file_failure_reason,
+    seminar_preview_basename,
     seminar_preview_failure_marker,
     seminar_preview_scratch_path,
     seminar_preview_work_dir,
@@ -49,7 +51,6 @@ from utils.db.session_open import system_rls_session
 
 logger = logging.getLogger(__name__)
 
-_PREVIEW_SUFFIX = ".preview.pdf"
 _PDF_MEDIA = "application/pdf"
 _TEXT_MEDIA = "text/plain; charset=utf-8"
 
@@ -65,7 +66,7 @@ class SeminarFilePreview:
 
 def preview_cache_path(source: Path) -> Path:
     """Stable PDF cache path beside the uploaded bytes."""
-    return source.with_name(f"{source.name}{_PREVIEW_SUFFIX}")
+    return source.with_name(seminar_preview_basename(source.name))
 
 
 def _materialize_source(storage_key: str) -> Path:
@@ -73,14 +74,29 @@ def _materialize_source(storage_key: str) -> Path:
     source = seminar_disk_path(storage_key)
     if source is None:
         raise ValueError("preview_missing")
-    if source.is_file():
+    try:
+        ready = source.is_file()
+    except OSError as exc:
+        reason = seminar_file_failure_reason(exc)
+        logger.warning("[SeminarFiles] preview source unreadable key=%s reason=%s", storage_key, reason)
+        if reason in {"name_too_long", "permission_denied"}:
+            raise ValueError(reason) from exc
+        raise ValueError("preview_failed") from exc
+    if ready:
         mirror_local_seminar_file_sync(storage_key, source)
         return source
     data = read_seminar_bytes_sync(storage_key, max_bytes=MAX_BACKGROUND_BYTES)
     if not data:
         raise ValueError("preview_missing")
     source.parent.mkdir(parents=True, exist_ok=True)
-    source.write_bytes(data)
+    try:
+        source.write_bytes(data)
+    except OSError as exc:
+        reason = seminar_file_failure_reason(exc)
+        logger.warning("[SeminarFiles] preview cache write failed key=%s reason=%s", storage_key, reason)
+        if reason in {"name_too_long", "permission_denied"}:
+            raise ValueError(reason) from exc
+        raise ValueError("preview_failed") from exc
     return source
 
 
@@ -88,8 +104,12 @@ def _store_preview_pdf(storage_key: str, cached: Path) -> None:
     """Best-effort COS copy of a converted PDF. The local file is still served."""
     try:
         put_preview_pdf_sync(storage_key, cached.read_bytes())
-    except ValueError as exc:
-        logger.warning("[SeminarFiles] preview COS put failed key=%s err=%s", storage_key, exc)
+    except (OSError, ValueError) as exc:
+        logger.warning(
+            "[SeminarFiles] preview COS put failed key=%s reason=%s",
+            storage_key,
+            seminar_file_failure_reason(exc),
+        )
 
 
 def _source_digest(source: Path) -> str:
@@ -135,7 +155,11 @@ def _remember_preview_failure(source: Path) -> None:
     try:
         marker.write_text(_source_digest(source), encoding="utf-8")
     except OSError as exc:
-        logger.debug("[SeminarFiles] preview failure marker skipped file=%s err=%s", source.name, exc)
+        logger.debug(
+            "[SeminarFiles] preview failure marker skipped file=%s reason=%s",
+            source.name,
+            seminar_file_failure_reason(exc),
+        )
 
 
 def _convert_preview_pdf(source: Path, filename: str, cached: Path, suffix: str) -> None:
@@ -155,7 +179,18 @@ def _convert_preview_pdf(source: Path, filename: str, cached: Path, suffix: str)
     except (OSError, RuntimeError, ValueError) as exc:
         tmp.unlink(missing_ok=True)
         _remember_rejected_document(source, exc)
-        logger.warning("[SeminarFiles] preview convert failed file=%s err=%s", filename, exc)
+        if isinstance(exc, OSError):
+            logger.warning(
+                "[SeminarFiles] preview convert failed file=%s reason=%s",
+                filename,
+                seminar_file_failure_reason(exc),
+            )
+        else:
+            logger.warning(
+                "[SeminarFiles] preview convert failed file=%s reason=convert_failed detail=%s",
+                filename,
+                exc,
+            )
         raise ValueError("preview_failed") from exc
     finally:
         shutil.rmtree(work, ignore_errors=True)
@@ -225,7 +260,13 @@ def _load_preview_bytes_sync(storage_key: str, filename: str) -> SeminarFilePrev
         )
     except ValueError as exc:
         detail = str(exc)
-        if detail in {"preview_missing", "preview_unsupported", "room_not_found"}:
+        if detail in {
+            "preview_missing",
+            "preview_unsupported",
+            "room_not_found",
+            "name_too_long",
+            "permission_denied",
+        }:
             raise
         fallback = _text_fallback(source, filename)
         if fallback is not None:

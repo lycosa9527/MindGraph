@@ -19,6 +19,7 @@ from services.llm.error_parsers.org_custom_llm_error_parser import (
     raise_org_custom_llm_stream_error,
 )
 from services.llm.org_custom_llm_constants import API_TYPE_OPENAI_RESPONSES
+from services.llm.vision_content import responses_content
 from services.llm.org_custom_llm_urls import openai_responses_url
 
 logger = logging.getLogger(__name__)
@@ -64,20 +65,22 @@ def _output_text(data: Dict[str, Any]) -> str:
     return "".join(chunks)
 
 
-def messages_to_responses_input(messages: List[Dict[str, Any]]) -> List[Dict[str, str]]:
+def messages_to_responses_input(messages: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """Map MindGraph chat messages to official Responses ``input`` items."""
-    items: List[Dict[str, str]] = []
+    items: List[Dict[str, Any]] = []
     for message in messages:
         role = str(message.get("role") or "user")
         if role not in {"system", "user", "assistant", "developer"}:
             role = "user"
         content = message.get("content")
-        if isinstance(content, str):
-            text = content
+        if isinstance(content, list):
+            mapped = responses_content(content)
+        elif isinstance(content, str):
+            mapped = content
         else:
-            text = json.dumps(content, ensure_ascii=False) if content is not None else ""
-        if text:
-            items.append({"role": role, "content": text})
+            mapped = json.dumps(content, ensure_ascii=False) if content is not None else ""
+        if mapped:
+            items.append({"role": role, "content": mapped})
     if not items:
         items.append({"role": "user", "content": "ping"})
     return items

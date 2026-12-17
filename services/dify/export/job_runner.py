@@ -10,9 +10,12 @@ from __future__ import annotations
 
 import logging
 from datetime import UTC, datetime
-from typing import Optional, cast
+from typing import cast
+from uuid import uuid4
 
+from celery import current_task
 from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.domain.mindmate_export_job import MindmateExportJob
 from services.auth.security_logger import security_log
@@ -26,7 +29,6 @@ from services.dify.export.collect_service import (
 from services.dify.export.raw_collect_backend import ExportSourceRouter
 from services.dify.export.export_config import USER_BATCH_SIZE
 from services.dify.export.job_events import (
-    ExportJobControlState,
     export_job_to_dict,
     publish_export_job_progress,
 )
@@ -43,7 +45,6 @@ from services.dify.export.job_storage import (
     load_summaries_jsonl,
     load_target_results_jsonl,
     load_warnings_jsonl,
-    unlink_partial_jsonl,
     write_artifact,
 )
 from services.dify.export.target_resolution import (
@@ -67,7 +68,6 @@ from utils.db.rls_context import RlsContext, rls_async_session
 logger = logging.getLogger(__name__)
 
 MESSAGE_BATCH = 25
-TERMINAL_CANCEL = frozenset({"cancelled", "failed", "failed_verification"})
 
 
 def _parse_scope(raw: str) -> ExportScope:
@@ -76,27 +76,17 @@ def _parse_scope(raw: str) -> ExportScope:
     return "whole"
 
 
-async def _refresh_job(db, job_id: int) -> Optional[MindmateExportJob]:
-    return (await db.execute(select(MindmateExportJob).where(MindmateExportJob.id == int(job_id)))).scalar_one_or_none()
-
-
-async def _should_stop(
-    db,
-    job_id: int,
-    control: ExportJobControlState,
-) -> bool:
-    if control.should_stop():
-        return True
-    job = await _refresh_job(db, job_id)
-    if job is None:
-        return True
-    if job.status in TERMINAL_CANCEL:
-        return True
-    if job.status == "paused":
-        return True
-    if job.cancel_requested_at is not None:
-        return True
-    return False
+async def _owns_run(db: AsyncSession, job_id: int, task_id: str, *, lock: bool = False) -> bool:
+    """Bypass the identity map; pause followed by resume also invalidates this run."""
+    stmt = select(MindmateExportJob.id).where(
+        MindmateExportJob.id == job_id,
+        MindmateExportJob.status == "running",
+        MindmateExportJob.cancel_requested_at.is_(None),
+        MindmateExportJob.celery_task_id == task_id,
+    )
+    if lock:
+        stmt = stmt.with_for_update()
+    return await db.scalar(stmt) is not None
 
 
 async def _update_progress(
@@ -118,30 +108,31 @@ async def _update_progress(
 async def run_export_job(job_id: int, user_id: int) -> None:
     """Execute one export job (called from Celery)."""
     logger.info("[MindMateExportJob] job=%s started user=%s", job_id, user_id)
-    try:
-        await _run_export_job_inner(job_id, user_id)
-    except (*BACKGROUND_INFRA_ERRORS, *DATABASE_ERRORS, OSError, ValueError, RuntimeError) as exc:
-        logger.error("[MindMateExportJob] job=%s failed: %s", job_id, exc, exc_info=True)
-        async with rls_async_session(RlsContext.for_celery_user(user_id)) as db:
-            job = await get_job(db, job_id)
-            if job is not None:
-                job.status = "failed"
-                job.error_message = str(exc)[:2000]
-                job.updated_at = datetime.now(UTC)
-                await db.commit()
-                await publish_export_job_progress(job_id, export_job_to_dict(job))
-
-
-async def _run_export_job_inner(job_id: int, user_id: int) -> None:
-    """Execute one export job (called from Celery)."""
-    control = ExportJobControlState(job_id)
-    await control.start()
+    delivery_id = getattr(getattr(current_task, "request", None), "id", None)
+    task_id = None
     try:
         async with rls_async_session(RlsContext.for_celery_user(user_id)) as db:
-            job = await get_job(db, job_id)
-            if job is None:
-                logger.warning("[MindMateExportJob] job=%s not found", job_id)
+            job = await get_job(db, job_id, for_update=True)
+            if (
+                job is None
+                or job.created_by_user_id != user_id
+                or job.status != "pending"
+                or job.cancel_requested_at is not None
+                or (delivery_id and job.celery_task_id and delivery_id != job.celery_task_id)
+            ):
                 return
+            claim_id = str(delivery_id or job.celery_task_id or uuid4())
+            job.celery_task_id = claim_id
+            job.status = "running"
+            job.current_stage = "resolving_targets"
+            job.updated_at = datetime.now(UTC)
+            await db.commit()
+            task_id = claim_id
+            await publish_export_job_progress(job_id, export_job_to_dict(job))
+
+            async def _control() -> bool:
+                return await _owns_run(db, job_id, claim_id)
+
             filters = dict(job.filters or {})
             scope = _parse_scope(str(filters.get("scope") or "whole"))
             org_id_raw = filters.get("org_id")
@@ -152,11 +143,6 @@ async def _run_export_job_inner(job_id: int, user_id: int) -> None:
             fmt = str(filters.get("format") or "zip").lower()
             org_name = str(filters.get("org_name") or "Export")
 
-            job.status = "running"
-            job.current_stage = "resolving_targets"
-            job.updated_at = datetime.now(UTC)
-            await db.commit()
-            await publish_export_job_progress(job_id, export_job_to_dict(job))
             logger.info(
                 "[MindMateExportJob] job=%s running scope=%s org=%s fmt=%s",
                 job_id,
@@ -165,7 +151,6 @@ async def _run_export_job_inner(job_id: int, user_id: int) -> None:
                 fmt,
             )
 
-            users_total = await count_export_users(db, scope, org_id, user_ids)
             checkpoint = dict(job.checkpoint or {})
             after_user_id = checkpoint.get("last_user_id")
             after_user_id_int = int(after_user_id) if after_user_id is not None else None
@@ -173,6 +158,9 @@ async def _run_export_job_inner(job_id: int, user_id: int) -> None:
             targets_total = int(checkpoint.get("targets_total") or 0)
 
             if job.verification_expected is None:
+                users_total = await count_export_users(db, scope, org_id, user_ids)
+                if not await _owns_run(db, job_id, task_id, lock=True):
+                    return
                 job.verification_expected = build_scope_manifest(
                     scope=scope,
                     org_id=org_id,
@@ -184,36 +172,22 @@ async def _run_export_job_inner(job_id: int, user_id: int) -> None:
                     generated_at=int(datetime.now(UTC).timestamp()),
                 )
                 await db.commit()
+            else:
+                users_total = int(job.verification_expected["users_total"])
 
             all_collect = CollectResult()
             all_collect.warnings = await load_warnings_jsonl(job_id)
             all_collect.target_results = await load_target_results_jsonl(job_id)
             all_collect.partial_failures = int(checkpoint.get("partial_failures") or 0)
             all_collect.skipped_targets = int(checkpoint.get("skipped_targets") or 0)
-            messages_complete: dict[str, bool] = {}
-            users_done_at_start = int(checkpoint.get("users_done") or 0)
-            if users_done_at_start == 0:
+            messages_complete = dict.fromkeys(checkpoint.get("incomplete_messages") or [], False)
+            if users_done == 0:
                 source_router = ExportSourceRouter.bootstrap()
-                if source_router.warnings:
-                    all_collect.warnings.extend(source_router.warnings)
-                    await append_warnings_jsonl(job_id, source_router.warnings)
             else:
                 source_router = ExportSourceRouter.from_store()
 
             while users_done < users_total:
-                if await _should_stop(db, job_id, control):
-                    refreshed = await _refresh_job(db, job_id)
-                    if refreshed and (refreshed.cancel_requested_at is not None or control.cancel_requested):
-                        refreshed.status = "cancelled"
-                        await db.commit()
-                        await publish_export_job_progress(job_id, export_job_to_dict(refreshed))
-                        logger.info(
-                            "[MindMateExportJob] job=%s cancelled during user batch users_done=%s",
-                            job_id,
-                            users_done,
-                        )
-                    elif refreshed and (refreshed.status == "paused" or control.pause_requested):
-                        await publish_export_job_progress(job_id, export_job_to_dict(refreshed))
+                if not await _control():
                     return
 
                 page = await load_export_users_page(
@@ -240,11 +214,6 @@ async def _run_export_job_inner(job_id: int, user_id: int) -> None:
                     include_cross_org=include_cross_org,
                 )
                 targets_total += len(target_result.targets)
-                all_collect.warnings.extend(target_result.warnings)
-
-                async def _control() -> bool:
-                    return not await _should_stop(db, job_id, control)
-
                 options = CollectOptions(control=_control, source_router=source_router)
                 batch_collect = await collect_conversation_summaries_batch(
                     db,
@@ -254,6 +223,11 @@ async def _run_export_job_inner(job_id: int, user_id: int) -> None:
                     strict_org=scope != "all",
                     options=options,
                 )
+                # A collector may stop partway through scheduling a page. Only a
+                # still-owned run may append the batch and advance its cursor.
+                if not await _owns_run(db, job_id, task_id, lock=True):
+                    return
+                batch_collect.warnings[:0] = target_result.warnings
                 all_collect.summaries.extend(batch_collect.summaries)
                 all_collect.warnings.extend(batch_collect.warnings)
                 all_collect.target_results.extend(batch_collect.target_results)
@@ -270,7 +244,7 @@ async def _run_export_job_inner(job_id: int, user_id: int) -> None:
                 checkpoint["targets_total"] = targets_total
                 checkpoint["partial_failures"] = all_collect.partial_failures
                 checkpoint["skipped_targets"] = all_collect.skipped_targets
-                job.checkpoint = checkpoint
+                job.checkpoint = dict(checkpoint)
                 await _update_progress(
                     db,
                     job,
@@ -285,6 +259,8 @@ async def _run_export_job_inner(job_id: int, user_id: int) -> None:
                     },
                 )
 
+            if not await _owns_run(db, job_id, task_id, lock=True):
+                return
             expected = dict(job.verification_expected or {})
             expected["targets_total"] = targets_total
             job.verification_expected = expected
@@ -297,32 +273,28 @@ async def _run_export_job_inner(job_id: int, user_id: int) -> None:
 
             msg_done = await count_jsonl_lines(job_id)
             messages_offset = int(checkpoint.get("messages_summary_offset") or 0)
-            if messages_offset == 0 and msg_done == 0:
-                await unlink_partial_jsonl(job_id)
 
             for offset in range(messages_offset, len(summaries), MESSAGE_BATCH):
-                if await _should_stop(db, job_id, control):
-                    refreshed = await _refresh_job(db, job_id)
-                    if refreshed is not None:
-                        await publish_export_job_progress(job_id, export_job_to_dict(refreshed))
+                if not await _control():
                     return
                 chunk = summaries[offset : offset + MESSAGE_BATCH]
-
-                async def _control_msg() -> bool:
-                    return not await _should_stop(db, job_id, control)
 
                 conversations, msg_warnings, chunk_complete = await collect_messages_for_summaries(
                     db,
                     chunk,
                     strict_org=scope != "all",
-                    options=CollectOptions(control=_control_msg, source_router=source_router),
+                    options=CollectOptions(control=_control, source_router=source_router),
                 )
-                messages_complete.update(chunk_complete)
+                if not await _owns_run(db, job_id, task_id, lock=True):
+                    return
+                messages_complete.update({key: False for key, complete in chunk_complete.items() if not complete})
                 all_collect.warnings.extend(msg_warnings)
                 await append_conversations_jsonl(job_id, conversations)
-                msg_done = await count_jsonl_lines(job_id)
+                await append_warnings_jsonl(job_id, msg_warnings)
+                msg_done += len(conversations)
                 checkpoint["messages_summary_offset"] = offset + len(chunk)
-                job.checkpoint = checkpoint
+                checkpoint["incomplete_messages"] = list(messages_complete)
+                job.checkpoint = dict(checkpoint)
                 await _update_progress(
                     db,
                     job,
@@ -351,6 +323,8 @@ async def _run_export_job_inner(job_id: int, user_id: int) -> None:
             if source_router.store is not None:
                 report.actual["data_source"] = source_router.store.data_source_summary()
 
+            if not await _owns_run(db, job_id, task_id, lock=True):
+                return
             job.current_stage = "building_artifact"
             await db.commit()
             await publish_export_job_progress(job_id, export_job_to_dict(job))
@@ -366,19 +340,27 @@ async def _run_export_job_inner(job_id: int, user_id: int) -> None:
             )
             embed_report_in_bundle(bundle, report)
             artifact_file = artifact_path_for(job_id, fmt, base_name)
-            artifact_bytes = await write_artifact(bundle, fmt, artifact_file)
+            staging = artifact_file.with_suffix(f".{uuid4().hex}.tmp")
+            try:
+                artifact_bytes = await write_artifact(bundle, fmt, staging)
+                if not await _owns_run(db, job_id, task_id, lock=True):
+                    return
+                job.current_stage = "verifying"
+                await db.commit()
+                await publish_export_job_progress(job_id, export_job_to_dict(job))
 
-            job.current_stage = "verifying"
-            await db.commit()
-            await publish_export_job_progress(job_id, export_job_to_dict(job))
-
-            report = verify_artifact_integrity(
-                report,
-                artifact_bytes=artifact_bytes,
-                jsonl_line_count=await count_jsonl_lines(job_id),
-                bubble_count=sum(len(c.bubbles) for c in bundle.conversations),
-                verified_at=int(datetime.now(UTC).timestamp()),
-            )
+                report = verify_artifact_integrity(
+                    report,
+                    artifact_bytes=artifact_bytes,
+                    jsonl_line_count=await count_jsonl_lines(job_id),
+                    bubble_count=sum(len(c.bubbles) for c in bundle.conversations),
+                    verified_at=int(datetime.now(UTC).timestamp()),
+                )
+                if not await _owns_run(db, job_id, task_id, lock=True):
+                    return
+                staging.replace(artifact_file)
+            finally:
+                staging.unlink(missing_ok=True)
             job.verification_report = report.to_dict()
             job.artifact_sha256 = report.artifact_sha256
             job.artifact_path = str(artifact_file)
@@ -415,5 +397,20 @@ async def _run_export_job_inner(job_id: int, user_id: int) -> None:
                 start=start,
                 end=end,
             )
-    finally:
-        await control.stop()
+    except (*BACKGROUND_INFRA_ERRORS, *DATABASE_ERRORS) as exc:
+        logger.error("[MindMateExportJob] job=%s failed: %s", job_id, exc, exc_info=True)
+        if task_id is None:
+            raise
+        async with rls_async_session(RlsContext.for_celery_user(user_id)) as db:
+            job = await get_job(db, job_id, for_update=True)
+            if (
+                job is not None
+                and job.status == "running"
+                and job.celery_task_id == task_id
+                and job.cancel_requested_at is None
+            ):
+                job.status = "failed"
+                job.error_message = str(exc)[:2000]
+                job.updated_at = datetime.now(UTC)
+                await db.commit()
+                await publish_export_job_progress(job_id, export_job_to_dict(job))

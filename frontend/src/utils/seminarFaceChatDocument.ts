@@ -16,6 +16,12 @@ export function faceChatFilename(now: Date, stem: string): string {
   return `${safe}-${wall.year}${wall.month}${wall.day}-${wall.hour}${wall.minute}.md`
 }
 
+export function faceChatVisibleText(markdown: string): string {
+  const cut = markdown.search(/(?:^|\n)<!--\s*mg-voice-notes/)
+  const body = cut >= 0 ? markdown.slice(0, cut) : markdown
+  return body.trim()
+}
+
 export function composeFaceChatDocument(input: {
   transcript: string
   summary: string

@@ -29,6 +29,7 @@ import { useLanguage } from '@/composables/core/useLanguage'
 import { bilingualNotifyMessage } from '@/i18n/bilingualNotifyMessage'
 import { useAuthStore } from '@/stores/auth'
 import { useWorkshopChatStore } from '@/stores/workshopChat'
+import { parseApiInstant } from '@/utils/beijingClock'
 import { workshopChatHrefFromState } from '@/utils/workshopChatRoute'
 
 const props = defineProps<{
@@ -217,7 +218,7 @@ async function handleClearDeadline(): Promise<void> {
 
 function openDeadlineDialog(): void {
   const ch = channel.value
-  deadlineDraft.value = ch?.deadline ? new Date(ch.deadline) : new Date()
+  deadlineDraft.value = ch?.deadline ? (parseApiInstant(ch.deadline) ?? new Date()) : new Date()
   deadlineDialogVisible.value = true
   emit('update:visible', false)
 }

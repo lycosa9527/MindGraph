@@ -55,7 +55,7 @@ SET LOCAL through ``get_async_db_with_request_rls``. Do not open the
 request session before AdminScope RLS is bound — experts need panel mode
 for org INSERT (``rls_panel_org_invited_by_actor``).
 
-Long requests that do **not** use ``Depends(get_async_db)`` in the handler
+Long requests that do **not** use ``Depends(get_async_db, scope="function")`` in the handler
 (PG dump merge, admin log/realtime SSE, etc.) must use
 ``require_panel_capability_short_lived`` (or call ``release_open_transaction`` before
 slow I/O when the handler still needs a session afterward).
@@ -319,7 +319,7 @@ async def require_mindmate_export_access(
 
 async def get_async_db_with_request_rls(
     request: Request,
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> AsyncSession:
     """
     Apply ``request.state.rls_context`` on the open DB transaction.
@@ -476,7 +476,7 @@ def require_panel_capability_short_lived(capability: str):
     """
     Like ``require_panel_capability`` but uses ``get_admin_scope_short_lived``.
 
-    Auth-only gate for long-running routes that do not use ``Depends(get_async_db)``.
+    Auth-only gate for long-running routes that do not use ``Depends(get_async_db, scope="function")``.
     """
 
     def _dependency(

@@ -5,6 +5,8 @@
 import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
+import { storeToRefs } from 'pinia'
+
 import {
   BookOpen,
   ClipboardList,
@@ -15,7 +17,6 @@ import {
   PanelTopClose,
   Waypoints,
 } from '@lucide/vue'
-import { storeToRefs } from 'pinia'
 
 import { useLanguage } from '@/composables'
 import type { StudentTab, TeacherTab } from '@/composables/learningSpace/lsHelpers'
@@ -52,10 +53,10 @@ const showSidebarExpand = computed(
   () =>
     uiStore.sidebarCollapsed &&
     !route.path.startsWith('/m/') &&
-    !(showcaseStageOpen.value && showcaseChromeCollapsed.value),
+    !(showcaseStageOpen.value && showcaseChromeCollapsed.value)
 )
 const showChromeCollapse = computed(
-  () => showcaseStageOpen.value && !showcaseChromeCollapsed.value,
+  () => props.mode === 'teacher' && showcaseStageOpen.value && !showcaseChromeCollapsed.value
 )
 
 const teacherTabs: { id: TeacherTab; icon: typeof LayoutDashboard; labelKey: string }[] = [

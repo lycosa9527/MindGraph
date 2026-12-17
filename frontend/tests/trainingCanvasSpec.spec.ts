@@ -13,9 +13,11 @@ import {
 import {
   flushPublishedBuilderSpec,
   isTrainingDiagramSpec,
+  pinIncomingDiagramSpec,
   preferMindMapTreeIfRicher,
   readStepDiagramSpec,
   releaseBuilderDiagramBinding,
+  releaseIncomingDiagramSpec,
   shouldReplaceDiagramSpec,
   writeStepDiagramSpec,
 } from '@/composables/training/trainingCanvasSpec'
@@ -205,5 +207,27 @@ describe('trainingCanvasSpec', () => {
     expect(
       preferMindMapTreeIfRicher({ ...topicOnly, children: tree.children }).nodes
     ).toBeUndefined()
+  })
+
+  it('keeps an incoming library spec when the old canvas flushes', () => {
+    const step = canvasStep()
+    const session = asDiagramSession(
+      createDiagramSession({
+        mode: 'edit',
+        vueFlowId: 'test-course-pin',
+        emitDiagramEvents: false,
+      })
+    )
+    expect(session.loadDefaultTemplate('mindmap')).toBe(true)
+    const incoming = { type: 'bubble_map', topic: '个人图库' }
+    pinIncomingDiagramSpec(step, incoming)
+    step.diagram_spec = { type: 'mindmap', topic: '旧图' }
+    expect(writeStepDiagramSpec(step, session)).toBe(true)
+    expect(step.diagram_spec).toEqual(incoming)
+    expect(writeStepDiagramSpec(step, session)).toBe(false)
+    releaseIncomingDiagramSpec(step)
+    expect(writeStepDiagramSpec(step, session)).toBe(true)
+    expect(step.diagram_spec?.type).toBe('mindmap')
+    session.dispose()
   })
 })

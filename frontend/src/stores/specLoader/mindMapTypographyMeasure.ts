@@ -2,14 +2,10 @@
  * Mind-map DOM measurements when node style overrides font size/family/weight.
  * Used by learning-sheet hidden nodes and custom-styled branches.
  */
-import { BRANCH_NODE_HEIGHT } from '@/composables/diagrams/layoutConfig'
 import {
-  MINDMAP_UNDERLINE_STROKE_WIDTH,
   MIND_MAP_GEOMETRY,
-  computeMindMapUnderlineBoxMetrics,
   mindMapBranchFontSize,
   mindMapNodeHorizontalExtra,
-  mindMapUnderlineVerticalExtra,
 } from '@/config/mindMapGeometry'
 import type { NodeStyle } from '@/types'
 import { measureMindMapBranchPaintedBlockPx } from '@/utils/mindMapTextWrap'
@@ -22,7 +18,6 @@ import {
   measureTextDimensions,
   measureTextWidth,
 } from './textMeasurement'
-import { computeScriptAwareMaxWidth } from './textMeasurementFallback'
 
 export type MindMapMeasureTypography = Pick<
   NodeStyle,
@@ -65,25 +60,9 @@ function measureOpts(typography?: MindMapMeasureTypography, fontWeight = 'normal
   }
 }
 
-const BRANCH_BASE_MAX_TEXT_WIDTH = 200
-const BRANCH_BORDER_Y = MIND_MAP_GEOMETRY.borderWidth * 2
-const BRANCH_PADDING_Y = MIND_MAP_GEOMETRY.paddingY * 2
 const TOPIC_CJK_REGEX =
   /[\u4E00-\u9FFF\u3400-\u4DBF\uF900-\uFAFF\u3040-\u309F\u30A0-\u30FF\uAC00-\uD7AF]/g
 const TOPIC_BASE_MAX_TEXT_WIDTH = 300
-
-function computeWrapMaxWidth(
-  text: string,
-  wrapThreshold: number,
-  baseCap: number,
-  fontSize: number,
-  fontWeight = 'normal'
-): number {
-  if (typeof document === 'undefined') return wrapThreshold
-  const tw = measureTextWidth(text, fontSize, { fontWeight })
-  if (tw <= wrapThreshold) return wrapThreshold
-  return baseCap
-}
 
 export function hasCustomMindMapTypography(typography?: MindMapMeasureTypography): boolean {
   return Boolean(typography?.fontSize ?? typography?.fontFamily ?? typography?.fontWeight)
@@ -114,86 +93,7 @@ export function estimateNodeWidthWithTypography(
     fontWeight: weight,
     fontFamily: typography?.fontFamily,
   })
-  void nodeId
   return Math.max(minNodeWidth, block.width + nodeHorizontalExtra)
-}
-
-export function measureBranchNodeHeightWithTypography(
-  text: string,
-  nodeId?: string,
-  typography?: MindMapMeasureTypography
-): number {
-  if (!text) return BRANCH_NODE_HEIGHT
-  const branchFontSize = resolveBranchFontSize(nodeId, typography)
-  const fontWeight = resolveMeasureFontWeight(typography, 'normal')
-  const wrapThreshold = computeScriptAwareMaxWidth(text, BRANCH_BASE_MAX_TEXT_WIDTH)
-  const maxTextWidth = computeWrapMaxWidth(
-    text,
-    wrapThreshold,
-    BRANCH_BASE_MAX_TEXT_WIDTH,
-    branchFontSize,
-    fontWeight
-  )
-
-  if (diagramLabelLikelyNeedsRenderedMeasure(text)) {
-    const contentH = measureRenderedDiagramLabelHeight(text, branchFontSize, maxTextWidth, {
-      fontWeight,
-      fontFamily: typography?.fontFamily,
-    })
-    return Math.max(BRANCH_NODE_HEIGHT, Math.ceil(contentH + BRANCH_PADDING_Y + BRANCH_BORDER_Y))
-  }
-
-  const { height: textHeight } = measureTextDimensions(text, branchFontSize, {
-    maxWidth: maxTextWidth,
-    paddingX: 0,
-    paddingY: 0,
-    fontWeight,
-    fontFamily: typography?.fontFamily,
-  })
-  return Math.max(BRANCH_NODE_HEIGHT, textHeight + BRANCH_PADDING_Y + BRANCH_BORDER_Y)
-}
-
-/** Underline box metrics with optional typography overrides. */
-export function measureMindMapUnderlineBoxMetricsWithTypography(
-  text: string,
-  nodeId?: string,
-  typography?: MindMapMeasureTypography
-): { textBlockHeight: number; totalHeight: number; lineMidlineOffsetFromTop: number } {
-  const extra = mindMapUnderlineVerticalExtra()
-  const branchFontSize = resolveBranchFontSize(nodeId, typography)
-  const fontWeight = resolveMeasureFontWeight(typography, 'normal')
-  const minHeight = branchFontSize + extra
-  if (!text) {
-    const emptyMetrics = computeMindMapUnderlineBoxMetrics(branchFontSize)
-    const totalHeight = Math.max(minHeight, Math.ceil(emptyMetrics.totalHeight))
-    return {
-      textBlockHeight: branchFontSize,
-      totalHeight,
-      lineMidlineOffsetFromTop: totalHeight - MINDMAP_UNDERLINE_STROKE_WIDTH / 2,
-    }
-  }
-  const wrapThreshold = computeScriptAwareMaxWidth(text, BRANCH_BASE_MAX_TEXT_WIDTH)
-  const maxTextWidth = computeWrapMaxWidth(
-    text,
-    wrapThreshold,
-    BRANCH_BASE_MAX_TEXT_WIDTH,
-    branchFontSize,
-    fontWeight
-  )
-  const textBlockHeight = Math.max(
-    branchFontSize,
-    measureRenderedDiagramLabelHeight(text, branchFontSize, maxTextWidth, {
-      fontWeight,
-      fontFamily: typography?.fontFamily,
-    })
-  )
-  const { totalHeight: rawTotalHeight } = computeMindMapUnderlineBoxMetrics(textBlockHeight)
-  const totalHeight = Math.max(minHeight, Math.ceil(rawTotalHeight))
-  return {
-    textBlockHeight,
-    totalHeight,
-    lineMidlineOffsetFromTop: totalHeight - MINDMAP_UNDERLINE_STROKE_WIDTH / 2,
-  }
 }
 
 export function estimateTopicNodeWidthWithTypography(
@@ -245,26 +145,23 @@ export function estimateTopicNodeHeightWithTypography(
   if (painted) {
     return Math.max(MIND_MAP_GEOMETRY.minHeight, Math.round(painted.height + paddingY + borderY))
   }
-  const maxTextWidth = computeWrapMaxWidth(
-    text,
-    TOPIC_BASE_MAX_TEXT_WIDTH,
-    TOPIC_BASE_MAX_TEXT_WIDTH,
-    topicFontSize,
-    fontWeight
-  )
-
   if (diagramLabelLikelyNeedsRenderedMeasure(text)) {
-    const contentH = measureRenderedDiagramLabelHeight(text, topicFontSize, maxTextWidth, {
-      fontWeight,
-      fontFamily: typography?.fontFamily,
-    })
+    const contentH = measureRenderedDiagramLabelHeight(
+      text,
+      topicFontSize,
+      TOPIC_BASE_MAX_TEXT_WIDTH,
+      {
+        fontWeight,
+        fontFamily: typography?.fontFamily,
+      }
+    )
     return Math.max(MIND_MAP_GEOMETRY.minHeight, Math.ceil(contentH + paddingY + borderY))
   }
 
   const { height: textHeight } = measureTextDimensions(text, topicFontSize, {
     fontWeight,
     fontFamily: typography?.fontFamily,
-    maxWidth: maxTextWidth,
+    maxWidth: TOPIC_BASE_MAX_TEXT_WIDTH,
     paddingX: 0,
     paddingY: 0,
   })

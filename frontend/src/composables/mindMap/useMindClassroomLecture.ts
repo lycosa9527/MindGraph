@@ -143,7 +143,7 @@ export function teardownMindClassroomLecture(
 }
 
 export function useMindClassroomLecture(options: MindClassroomLectureOptions = {}) {
-  const { t, currentLanguage } = useLanguage()
+  const { t, currentLanguage, promptLanguage } = useLanguage()
   const { requireCapability } = useLearningAiGate()
   const diagramStore = useDiagramStore()
   const classroomStore = useMindClassroomStore()
@@ -307,7 +307,7 @@ export function useMindClassroomLecture(options: MindClassroomLectureOptions = {
     if (settings.audience_level !== aiLevelStore.level) return false
     if (
       classroomPrepLanguage(typeof settings.language === 'string' ? settings.language : 'zh') !==
-      classroomPrepLanguage(currentLanguage.value)
+      classroomPrepLanguage(promptLanguage.value)
     ) {
       return false
     }
@@ -459,7 +459,7 @@ export function useMindClassroomLecture(options: MindClassroomLectureOptions = {
     const data = diagramStore.data
     const generation = classroomStore.queueGeneration
     const mode = classroomStore.presentation
-    const language = currentLanguage.value.startsWith('zh') ? 'zh' : 'en'
+    const language = classroomPrepLanguage(promptLanguage.value)
     const saved = useSavedDiagramsStore()
     classroomStore.setJobState({
       status: 'queued',

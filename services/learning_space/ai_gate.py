@@ -24,7 +24,7 @@ from services.learning_space.access import (
 )
 from services.learning_space.passwords import ai_permission_allowed
 from utils.auth.roles import is_student
-from utils.db.session_open import user_rls_session
+from utils.db.session_open import release_open_transaction, user_rls_session
 
 logger = logging.getLogger(__name__)
 
@@ -89,7 +89,9 @@ async def assert_student_ai_capability(
     """
     For students, require an assignment context that grants ``capability``.
 
-    Non-students are no-ops.
+    Non-students are no-ops. Callers go on to LLM calls and SSE streams on the
+    same request-scoped session, so the gate's read transaction is ended here
+    and its pooled connection returned before that slow work starts.
     """
     await assert_student_ai_capability_for_assignment(
         db,
@@ -97,6 +99,7 @@ async def assert_student_ai_capability(
         resolve_assignment_id(request),
         capability,
     )
+    await release_open_transaction(db)
 
 
 async def assert_student_ai_capability_for_assignment(

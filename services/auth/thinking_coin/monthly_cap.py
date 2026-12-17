@@ -5,8 +5,9 @@ from __future__ import annotations
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from models.domain.thinking_coin import ThinkingCoinEarnTask, ThinkingCoinLedger
+from models.domain.thinking_coin import ThinkingCoinLedger
 from services.auth.thinking_coin.dates import beijing_month_utc_bounds
+from services.auth.thinking_coin.task_registry import EarnTaskSnapshot
 
 
 async def monthly_earn_count_for_task(db: AsyncSession, user_id: int, task_id: int) -> int:
@@ -32,7 +33,7 @@ async def monthly_earn_count_for_task(db: AsyncSession, user_id: int, task_id: i
 async def task_monthly_cap_reached(
     db: AsyncSession,
     user_id: int,
-    task: ThinkingCoinEarnTask,
+    task: EarnTaskSnapshot,
 ) -> bool:
     """True when the task has a monthly cap and the user reached it."""
     if task.monthly_cap is None:

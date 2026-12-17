@@ -30,7 +30,12 @@ from services.llm import llm_service
 from services.monitoring.module_activity import schedule_module_activity
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 from utils.auth import get_current_user, get_current_user_or_api_key
-from utils.chinese_language_policy import coerce_generation_language, guard_user_visible, sse_data
+from utils.chinese_language_policy import (
+    coerce_generation_language,
+    coerce_secondary_language,
+    guard_user_visible,
+    sse_data,
+)
 
 from .helpers import check_endpoint_rate_limit, get_rate_limit_identifier
 
@@ -51,6 +56,7 @@ async def _cached_multi_model_workflow(
     endpoint_path: str,
 ) -> dict[str, Any]:
     """Run the agent workflow, sharing the org generate_graph cache per model."""
+    secondary_language = coerce_secondary_language(getattr(req, "secondary_language", None), language)
     req_ns = SimpleNamespace(
         use_rag=False,
         rag_document_ids=None,
@@ -69,7 +75,7 @@ async def _cached_multi_model_workflow(
         diagram_type=SimpleNamespace(value=diagram_type) if diagram_type else None,
         dimension_preference=getattr(req, "dimension_preference", None),
         fixed_dimension=None,
-        secondary_language=getattr(req, "secondary_language", None),
+        secondary_language=secondary_language,
     )
     prepared = {
         "req": req_ns,
@@ -92,7 +98,7 @@ async def _cached_multi_model_workflow(
             user_id=user_id,
             organization_id=organization_id,
             endpoint_path=endpoint_path,
-            secondary_language=getattr(req, "secondary_language", None),
+            secondary_language=secondary_language,
         )
 
     return await load_or_generate_cached_result(prepared, _generate)

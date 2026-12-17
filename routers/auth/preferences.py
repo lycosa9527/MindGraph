@@ -17,7 +17,7 @@ from models.domain.auth import User
 from models.domain.messages import Language, Messages
 from models.requests.requests_auth import DiagramPreferencesUpdate, LanguagePreferencesUpdate
 from services.redis.cache.redis_user_cache import user_cache
-from services.utils.error_types import REDIS_ERRORS
+from services.utils.error_types import DATABASE_ERRORS
 from utils.auth import get_current_user
 from utils.chinese_language_policy import user_allows_simplified_chinese
 
@@ -33,7 +33,7 @@ router = APIRouter()
 async def update_language_preferences(
     body: LanguagePreferencesUpdate,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """
@@ -92,13 +92,13 @@ async def update_language_preferences(
             )
         user.presenter_ui_locale = body.presenter_ui_locale
 
+    user_id = user.id
     try:
         await db.commit()
-        await db.refresh(user)
-    except REDIS_ERRORS as exc:
+    except DATABASE_ERRORS as exc:
         logger.error(
             "Failed to save language preferences for user %s: %s",
-            user.id,
+            user_id,
             exc,
             exc_info=True,
         )
@@ -118,7 +118,7 @@ async def update_language_preferences(
 async def update_diagram_preferences(
     body: DiagramPreferencesUpdate,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Persist 学段, 专业程度, V3 ribbon defaults, and remote open state."""
     stage_set = "education_stage" in body.model_fields_set
@@ -171,13 +171,13 @@ async def update_diagram_preferences(
     if prompt_set:
         user.quick_access_prompt_overrides = body.quick_access_prompt_overrides
 
+    user_id = user.id
     try:
         await db.commit()
-        await db.refresh(user)
-    except REDIS_ERRORS as exc:
+    except DATABASE_ERRORS as exc:
         logger.error(
             "Failed to save diagram preferences for user %s: %s",
-            user.id,
+            user_id,
             exc,
             exc_info=True,
         )

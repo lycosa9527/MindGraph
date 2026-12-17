@@ -1,108 +1,125 @@
 <script setup lang="ts">
 /**
- * Glasses tab: the slide's voiceover, and syncing entrances to its subtitles.
- * Entrances themselves are set in the animation pane.
+ * Glasses tab: the voice the glasses speak, and the subtitle on the glasses.
+ * The slide voiceover is a different recording, edited on the media tab.
  */
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
+
+import { onClickOutside } from '@vueuse/core'
 
 import { ElButton } from 'element-plus'
 
-import { AudioLines, Mic } from '@lucide/vue'
+import { Captions, ChevronDown } from '@lucide/vue'
 
-import TrainingVoiceSyncModal from '@/components/training/TrainingVoiceSyncModal.vue'
 import TrainingVoiceoverModal from '@/components/training/TrainingVoiceoverModal.vue'
-import { useLanguage } from '@/composables'
-import { builderDiagramNodes, isBoundToStep } from '@/composables/training/builderDiagramBridge'
-import { voiceRecordingSeconds } from '@/composables/training/voiceSubtitleClock'
-import { retimeAnimSync, voicePhrases } from '@/config/trainingAnimSync'
-import { estimateSpeechSeconds, resolveSubtitle } from '@/config/trainingSubtitles'
+import { resolveSubtitle } from '@/config/trainingSubtitles'
 import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
-import type { TrainingCourseStep, TrainingSubtitle } from '@/types/training'
+import type { TrainingSubtitle } from '@/types/training'
 import { assignTrainingStepField } from '@/utils/trainingStepPatch'
 
-const { t } = useLanguage()
 const builder = useTrainingBuilderStore()
+const menuRef = ref<HTMLElement | null>(null)
+const menuOpen = ref(false)
+const voiceKind = ref<'glasses-voice' | 'glasses-subtitle'>('glasses-voice')
 const voiceOpen = ref(false)
-const syncOpen = ref(false)
 
-const hasLine = computed(() => Boolean((builder.current?.glasses_line || '').trim()))
-const syncNodes = computed(() => {
-  const step = builder.current
-  return step && isBoundToStep(step) ? builderDiagramNodes.value : []
+onClickOutside(menuRef, () => {
+  menuOpen.value = false
 })
 
-async function retime(step: TrainingCourseStep): Promise<void> {
-  const line = (step.glasses_line || '').trim()
-  const recorded = await voiceRecordingSeconds(step.voice_url)
-  const total = recorded ?? estimateSpeechSeconds(line, step.glasses_rate || 1)
-  if (retimeAnimSync(step, voicePhrases(line, total))) builder.wake()
+function openKind(kind: 'glasses-voice' | 'glasses-subtitle'): void {
+  menuOpen.value = false
+  voiceKind.value = kind
+  voiceOpen.value = true
 }
 
 function onVoiceApply(value: {
   line: string
   rate: number
+  voice: string
   asset: { id: string; url: string } | null
   subtitle: TrainingSubtitle
 }): void {
   const current = builder.current
   if (!current) return
   assignTrainingStepField(current, 'glasses_line', value.line)
-  assignTrainingStepField(current, 'glasses_rate', value.rate)
-  assignTrainingStepField(current, 'subtitle', value.subtitle)
-  if (value.asset) {
-    assignTrainingStepField(current, 'voice_asset_id', value.asset.id)
-    assignTrainingStepField(current, 'voice_url', value.asset.url)
+  if (voiceKind.value === 'glasses-subtitle') {
+    assignTrainingStepField(current, 'subtitle', value.subtitle)
+  } else {
+    assignTrainingStepField(current, 'glasses_rate', value.rate)
+    assignTrainingStepField(current, 'glasses_voice_name', value.voice)
+    if (value.asset) {
+      assignTrainingStepField(current, 'glasses_voice_asset_id', value.asset.id)
+      assignTrainingStepField(current, 'glasses_voice_url', value.asset.url)
+    }
   }
   builder.wake()
-  void retime(current)
 }
 </script>
 
 <template>
   <div class="builder-ribbon__tools">
-    <ElButton
-      size="small"
-      class="admin-swiss-btn"
-      @click="voiceOpen = true"
+    <div
+      ref="menuRef"
+      class="builder-toolbar__menu"
     >
-      <Mic
-        class="builder-ribbon__icon"
-        aria-hidden="true"
-      />
-      <I18nText k="training.builder.glassVoiceover" />
-    </ElButton>
-    <ElButton
-      size="small"
-      class="admin-swiss-btn"
-      :disabled="!hasLine"
-      :title="hasLine ? t('training.builder.voiceSync') : t('training.builder.voiceSyncNoLine')"
-      @click="syncOpen = true"
-    >
-      <AudioLines
-        class="builder-ribbon__icon"
-        aria-hidden="true"
-      />
-      <I18nText k="training.builder.voiceSyncShort" />
-    </ElButton>
+      <ElButton
+        size="small"
+        class="admin-swiss-btn"
+        @click="menuOpen = !menuOpen"
+      >
+        <Captions
+          class="builder-ribbon__icon"
+          aria-hidden="true"
+        />
+        <I18nText k="training.builder.glassMenu" />
+        <ChevronDown
+          class="builder-ribbon__icon"
+          aria-hidden="true"
+        />
+      </ElButton>
+      <div
+        v-if="menuOpen"
+        class="builder-toolbar__sheet glass-menu"
+      >
+        <button
+          type="button"
+          class="training-stone-menu__row"
+          @click="openKind('glasses-voice')"
+        >
+          <I18nText k="training.builder.glassVoice" />
+        </button>
+        <button
+          type="button"
+          class="training-stone-menu__row"
+          @click="openKind('glasses-subtitle')"
+        >
+          <I18nText k="training.builder.glassSubtitle" />
+        </button>
+      </div>
+    </div>
     <TrainingVoiceoverModal
       :open="voiceOpen"
+      :kind="voiceKind"
       :line="builder.current?.glasses_line || ''"
       :rate="builder.current?.glasses_rate || 1"
-      :voice-url="builder.current?.voice_url || ''"
+      :voice="builder.current?.glasses_voice_name || ''"
+      :voice-url="builder.current?.glasses_voice_url || ''"
       :course-id="builder.courseId"
       :subtitle="resolveSubtitle(builder.current)"
       @close="voiceOpen = false"
       @apply="onVoiceApply"
-    />
-    <TrainingVoiceSyncModal
-      :open="syncOpen"
-      :step="builder.current"
-      :nodes="syncNodes"
-      @close="syncOpen = false"
-      @changed="builder.wake()"
     />
   </div>
 </template>
 
 <style scoped src="@/styles/admin-swiss-controls.css"></style>
 <style scoped src="./trainingBuilderRibbon.css"></style>
+<style scoped>
+.glass-menu {
+  display: flex;
+  min-width: 11rem;
+  flex-direction: column;
+  padding: 0.3rem;
+}
+</style>

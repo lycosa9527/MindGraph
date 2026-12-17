@@ -80,6 +80,7 @@ import {
   diagramShareRole,
   leaveDiagramShareSession,
 } from '@/composables/canvas/diagramShareSession'
+import { useCanvasMouseButtonGuard } from '@/composables/canvas/useCanvasMouseButtonGuard'
 import { useClassroomRemoteVisibility } from '@/composables/canvas/useClassroomRemotePosition'
 import {
   applyCanvasKittySeedFromRoute,
@@ -161,6 +162,8 @@ import {
   setPresentationDiagramEditLocked,
   setPresentationFullscreenRoot,
 } from '@/composables/presentation/presentationDiagramEdit'
+import { paintInteractEditSpec } from '@/composables/training/trainingInteractCanvas'
+import { armInteractRehearsal } from '@/composables/training/trainingInteractRehearsal'
 import { useTrainingCanvasGenerate } from '@/composables/training/useTrainingCanvasGenerate'
 import { useTrainingCourseCanvas } from '@/composables/training/useTrainingCourseCanvas'
 import { IMPORT_SPEC_KEY, SAVE } from '@/config'
@@ -208,6 +211,7 @@ import { splitSavedLlmResultsFromSpec } from '@/stores/llmResultsPersist'
 import { useOneSentenceStore } from '@/stores/oneSentence'
 import { usePresentationPointerStore } from '@/stores/presentationPointer'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
+import { isTeacherOffline } from '@/teacher/runtime'
 import type { DiagramType } from '@/types'
 import type { MindMapPresentationToolId } from '@/types/diagram'
 import { MIND_MAP_PRESENTATION_EXPANDABLE_TOOLS } from '@/types/diagram'
@@ -311,6 +315,7 @@ const currentDiagramId = computed(() => savedDiagramsStore.activeDiagramId ?? nu
 const collabOverlayRef = ref<InstanceType<typeof CanvasCollabOverlay> | null>(null)
 
 function handleOpenCollab(mode: 'organization' | 'network' | 'stop') {
+  if (teacherOffline) return
   if (mode === 'stop') {
     void collabOverlayRef.value?.stopNow()
     return
@@ -649,6 +654,7 @@ const showConceptMapRibbonPickers = computed(() => {
 })
 
 const { showCanvasAiFeatures } = useLearningAiGate()
+const teacherOffline = isTeacherOffline()
 
 function sideToolAllowed(tool: string | null): boolean {
   if (!tool) return false
@@ -832,6 +838,8 @@ useKittyDesktopRemoteSync({
     updateContext: (ctx) => kittyCanvasOwner.kitty.updateContext(ctx),
   },
 })
+
+useCanvasMouseButtonGuard()
 
 useCanvasPageMountedHandlers({
   snapshotHistory,
@@ -1267,6 +1275,8 @@ function afterNewCanvasTypeBlank(typeFromUrl: DiagramType): void {
   void router.replace({ path: route.path, query: restQuery })
 }
 
+armInteractRehearsal(route.query)
+
 useNewCanvasTypeQueryBootstrap({
   route,
   setDiagramType: (type) => diagramStore.setDiagramType(type),
@@ -1275,6 +1285,7 @@ useNewCanvasTypeQueryBootstrap({
   setSelectedChartType: (name) => uiStore.setSelectedChartType(name),
   hasDiagramData: () => Boolean(diagramStore.data),
   afterBlankLoad: (type) => {
+    paintInteractEditSpec((spec, diagramType) => diagramStore.loadFromSpec(spec, diagramType), type)
     afterNewCanvasTypeBlank(type)
     courseCanvas.paint()
   },
@@ -1347,6 +1358,10 @@ onMounted(async () => {
         ? diagramIdRaw[0]
         : undefined
   if (diagramId) {
+    const homeworkId = learningAssignmentCanvas.parseRouteAssignmentId(route.query.assignmentId)
+    if (homeworkId != null) {
+      await learningAssignmentCanvas.activate(homeworkId)
+    }
     const loaded = await loadDiagramFromLibrary(String(diagramId))
     if (loaded) {
       if (learningAssignmentCanvas.isActive) {
@@ -1440,6 +1455,10 @@ onMounted(async () => {
       setSelectedChartType: (name) => uiStore.setSelectedChartType(name),
       hasDiagramData: Boolean(diagramStore.data),
     })
+    paintInteractEditSpec(
+      (spec, diagramType) => diagramStore.loadFromSpec(spec, diagramType),
+      typeFromUrl
+    )
     afterNewCanvasTypeBlank(typeFromUrl)
     courseCanvas.paint()
     return
@@ -1667,18 +1686,18 @@ onUnmounted(() => {
         :workshop-code="workshopCode"
         :is-collab-guest="isCollabGuest"
         :is-viewer="isViewer"
-        @save-requested="() => handleSaveKey({ recordHistory: false })"
+        @save-requested="() => handleSaveKey()"
       />
-      <LearningAssignmentCanvasBar />
+      <LearningAssignmentCanvasBar v-if="!teacherOffline" />
     </CanvasChrome>
 
     <LearningSheetExportNudge v-if="showLearningSheetExportNudge" />
     <LearningSheetFloatBar v-if="showLearningSheetExportNudge" />
-    <DragPracticeSetupModal />
+    <DragPracticeSetupModal v-if="!teacherOffline" />
 
     <!-- Collab UI: participant rail, session modal, active-session banner -->
     <CanvasCollabOverlay
-      v-if="!mindClassroomSlideDeck"
+      v-if="!teacherOffline && !mindClassroomSlideDeck"
       ref="collabOverlayRef"
       :workshop-code="workshopCode"
       :workshop-visibility="workshopVisibility"
@@ -1693,10 +1712,10 @@ onUnmounted(() => {
       @retryConnection="reconnect"
     />
 
-    <CanvasTranslateProgressBanner v-if="!mindClassroomSlideDeck" />
+    <CanvasTranslateProgressBanner v-if="!teacherOffline && !mindClassroomSlideDeck" />
 
     <KittyCanvasAnchor
-      v-if="!mindClassroomSlideDeck"
+      v-if="!teacherOffline && !mindClassroomSlideDeck"
       :visible="showKittyOnCanvas"
       :state="kittyVoicePhase"
       variant="fab"
@@ -1810,7 +1829,10 @@ onUnmounted(() => {
       <Transition name="mindmate-slide">
         <div
           v-if="
-            panelsStore.mindmatePanel.isOpen && !mindClassroomSlideDeck && !dragPracticeSplitOpen
+            showCanvasAiFeatures &&
+            panelsStore.mindmatePanel.isOpen &&
+            !mindClassroomSlideDeck &&
+            !dragPracticeSplitOpen
           "
           class="mindmate-panel-float fixed z-50 flex flex-col bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-xl overflow-hidden"
           :style="{

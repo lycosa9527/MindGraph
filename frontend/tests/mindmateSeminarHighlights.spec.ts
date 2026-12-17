@@ -9,6 +9,7 @@ import { apiRequestJson } from '@/utils/apiClient'
 import {
   MAX_SEMINAR_HIGHLIGHT_TEXT,
   extendsCutHighlight,
+  formatSeminarHighlightQuote,
   highlightDedupeKey,
   mapSeminarHighlight,
   resolveSeminarHighlightBodyText,
@@ -95,11 +96,13 @@ describe('mapSeminarHighlight', () => {
         created_by_user_id: 9,
         created_by_name: '吴',
         message_at: '2026-11-11T13:30:00+00:00',
+        topic: '导入环节',
       })
     ).toMatchObject({
       createdByUserId: 9,
       createdByName: '吴',
       authorName: 'MindMate',
+      topic: '导入环节',
     })
   })
 })
@@ -181,6 +184,38 @@ describe('loadSeminarHighlights', () => {
     expect(seminarHighlights.value.map((item) => item.id)).toEqual([own.id])
     expect(localStorage.getItem(CACHE_KEY)).toBeNull()
     expect(vi.mocked(apiRequestJson)).toHaveBeenCalledTimes(1)
+  })
+
+  it('keeps several excerpts from the same message', async () => {
+    const texts = ['先改导入', '板书要留白', '例题留时间']
+    vi.mocked(apiRequestJson).mockResolvedValueOnce({
+      items: texts.map((text, index) => ({
+        id: `hl-${index}`,
+        text,
+        author_name: own.authorName,
+        topic: '导入环节',
+        message_id: own.messageId,
+        created_at: own.createdAt,
+        created_by_user_id: own.createdByUserId,
+        created_by_name: own.createdByName,
+        message_at: own.messageAt,
+      })),
+    })
+    await loadSeminarHighlights('sess-1')
+    expect(seminarHighlights.value.map((item) => item.text)).toEqual(texts)
+    expect(seminarHighlights.value.every((item) => item.messageId === own.messageId)).toBe(true)
+  })
+})
+
+describe('formatSeminarHighlightQuote', () => {
+  it('stores speaker and topic with the excerpt', () => {
+    expect(
+      formatSeminarHighlightQuote({
+        authorName: '王雅萱',
+        topic: '导入环节',
+        text: '先改导入',
+      })
+    ).toBe('王雅萱 · 导入环节：先改导入')
   })
 })
 

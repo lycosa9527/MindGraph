@@ -41,7 +41,7 @@ async def test_user_cache_closes_session_before_redis_write() -> None:
         patch("services.redis.cache.redis_user_cache.is_redis_available", return_value=False),
         patch("services.redis.cache.redis_cache_stampede.is_redis_available", return_value=False),
         patch("services.redis.cache.redis_user_cache.user_rls_session", _session),
-        patch.object(cache, "cache_user", new=AsyncMock(side_effect=_cache_user)),
+        patch.object(cache, "cache_user_if_absent", new=AsyncMock(side_effect=_cache_user)),
     ):
         loaded = await cache.get_by_id(7)
 

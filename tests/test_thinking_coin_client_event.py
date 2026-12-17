@@ -5,6 +5,7 @@ from __future__ import annotations
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from services.auth.thinking_coin import client_event_earn as earn_mod
 from utils.auth.thinking_coin_config import HANDLER_CLIENT_EVENT
@@ -26,7 +27,7 @@ def _client_task(slug: str, event_key: str, reward: int = 10) -> MagicMock:
 async def test_client_event_credits_matching_task(monkeypatch: pytest.MonkeyPatch) -> None:
     """Matching event_key credits once."""
     task = _client_task("daily_mindmate_share", "mindmate_share")
-    db = AsyncMock()
+    db = AsyncMock(spec=AsyncSession)
 
     monkeypatch.setattr(earn_mod, "load_active_tasks", AsyncMock(return_value=[task]))
     monkeypatch.setattr(earn_mod, "_event_done_today", AsyncMock(return_value=False))
@@ -42,7 +43,7 @@ async def test_client_event_credits_matching_task(monkeypatch: pytest.MonkeyPatc
 @pytest.mark.asyncio
 async def test_client_event_skips_unknown_key(monkeypatch: pytest.MonkeyPatch) -> None:
     """Unknown event_key returns zero."""
-    db = AsyncMock()
+    db = AsyncMock(spec=AsyncSession)
     monkeypatch.setattr(earn_mod, "load_active_tasks", AsyncMock(return_value=[]))
 
     credited, slug = await earn_mod.try_client_event_earn(db, 1, "unknown")

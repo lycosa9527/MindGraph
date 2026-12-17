@@ -173,7 +173,7 @@ def _collect_disk_books(
 @router.get("/admin/scan")
 async def scan_library_folders(
     scope: AdminScope = Depends(require_settings_library),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Scan library storage directory and return all folder/document status (admin only).
@@ -227,7 +227,7 @@ async def scan_library_folders(
 @router.post("/admin/repair")
 async def repair_library_paths(
     scope: AdminScope = Depends(require_settings_library),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Fix stale pages_dir_path values stored in the database (admin only).
@@ -304,7 +304,7 @@ async def update_document_visibility(
     document_id: int,
     data: DocumentVisibilityUpdate,
     scope: AdminScope = Depends(require_settings_library),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Show or hide a library document (admin only).
@@ -435,7 +435,7 @@ def _execute_rename(folder_path: Path, plan: list) -> tuple:
 async def rename_book_pages(
     data: RenameRequest,
     scope: AdminScope = Depends(require_settings_library),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Rename page images in a book folder to sequential numbering (admin only).
@@ -518,7 +518,7 @@ async def rename_book_pages(
 async def generate_document_cover(
     document_id: int,
     scope: AdminScope = Depends(require_settings_library),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Generate (or regenerate) cover image from the first page of a book (admin only).
@@ -563,7 +563,7 @@ async def delete_document_record(
         description="When True, also remove the book folder and all page images from disk",
     ),
     scope: AdminScope = Depends(require_settings_library),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Delete a library document (admin only).

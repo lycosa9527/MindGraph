@@ -88,7 +88,6 @@ export interface MindMateConversation {
 
 export interface MindMateOptions {
   ownerId?: string
-  language?: string
   onMessageChunk?: (chunk: string) => void
   onMessageComplete?: () => void
   onError?: (error: string) => void
@@ -124,7 +123,6 @@ type DifyMessage = DifyHistoryMessage
 export function useMindMate(options: MindMateOptions = {}) {
   const {
     ownerId = `MindMate_${Date.now()}`,
-    language = 'en',
     onMessageChunk,
     onMessageComplete,
     onError,
@@ -138,7 +136,7 @@ export function useMindMate(options: MindMateOptions = {}) {
   const authStore = useAuthStore()
   const mindMateStore = useMindMateStore()
   const queryClient = useQueryClient()
-  const { t } = useLanguage()
+  const { t, promptLanguage } = useLanguage()
 
   // =========================================================================
   // Vue Query
@@ -157,7 +155,6 @@ export function useMindMate(options: MindMateOptions = {}) {
   const conversationId = ref<string | null>(null)
   const diagramSessionId = ref<string | null>(null)
   const hasGreeted = ref(false)
-  const currentLang = ref(language)
 
   // Streaming state
   const streamingBuffer = ref('')
@@ -623,6 +620,10 @@ export function useMindMate(options: MindMateOptions = {}) {
         message: message || (filesToSend.length > 0 ? 'Please analyze this file.' : ''),
         user_id: userId.value,
         conversation_id: conversationId.value,
+      }
+      const outputLanguage = String(promptLanguage.value || '').trim()
+      if (outputLanguage) {
+        requestBody.language = outputLanguage
       }
       if (conversationId.value) {
         const route = mindMateStore.getConversationRoute(conversationId.value)
@@ -1433,7 +1434,6 @@ export function useMindMate(options: MindMateOptions = {}) {
     diagramSessionId,
     hasGreeted,
     userId,
-    currentLang,
     pendingFiles,
     isUploading,
     isLoadingHistory,

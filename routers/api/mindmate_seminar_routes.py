@@ -190,7 +190,15 @@ async def start_collab_room(
     )
     if not payload:
         raise HTTPException(status_code=400, detail=error or "Failed to start room")
-    return {"success": True, **payload}
+    thinking_footer = None
+    async with actor_rls_session(current_user) as db:
+        org = await load_user_org(current_user)
+        start_mutation = await track_client_event(db, current_user, org, EVENT_WORKSHOP_JOIN)
+        thinking_footer = mutation_to_footer(start_mutation)
+    response = {"success": True, **payload}
+    if thinking_footer.get("eligible"):
+        response["thinking_coins"] = thinking_footer
+    return response
 
 
 @router.patch("/title")
@@ -295,7 +303,15 @@ async def reopen_collab_room(
         if error in {"not_found", "not_saved"}:
             raise HTTPException(status_code=404, detail="Saved seminar not found")
         raise HTTPException(status_code=400, detail=error or "Failed to start room")
-    return {"success": True, **payload}
+    thinking_footer = None
+    async with actor_rls_session(current_user) as db:
+        org = await load_user_org(current_user)
+        start_mutation = await track_client_event(db, current_user, org, EVENT_WORKSHOP_JOIN)
+        thinking_footer = mutation_to_footer(start_mutation)
+    response = {"success": True, **payload}
+    if thinking_footer.get("eligible"):
+        response["thinking_coins"] = thinking_footer
+    return response
 
 
 @router.post("/join")
@@ -455,7 +471,7 @@ async def list_collab_org_members(
     offset: int = Query(default=0, ge=0),
     org_id: Optional[int] = Query(default=None, ge=1),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """List school/org colleagues for the MindMate collab member panel."""
     identifier = get_rate_limit_identifier(current_user, request)

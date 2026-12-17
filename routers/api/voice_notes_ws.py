@@ -1,5 +1,5 @@
 """
-Authenticated WebSocket bridge for Voice Notes → Tencent ASR V2.
+Authenticated WebSocket bridge for Voice Notes → DashScope Fun-ASR realtime.
 
 Browser bootstrap (first frame):
   {"type": "start", "diarization_enabled": true}
@@ -17,7 +17,6 @@ Proprietary License
 
 from __future__ import annotations
 
-import contextlib
 import json
 import logging
 from typing import Any
@@ -56,7 +55,9 @@ from utils.db.session_open import actor_rls_session
 from utils.ws_context import ws_managed_session
 from utils.ws_limits import (
     DEFAULT_MAX_WS_TEXT_BYTES,
+    WS_PUSH_SEND_ERRORS,
     WebsocketMessageRateLimiter,
+    close_websocket_quietly,
     inbound_text_exceeds_limit,
     receive_websocket_text_frame,
     safe_websocket_send_text,
@@ -82,7 +83,7 @@ async def _reject_voice_notes_websocket(websocket: WebSocket, code: int, reason:
     try:
         if websocket.client_state == WebSocketState.CONNECTED:
             await websocket.close(code=code, reason=clipped)
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except WS_PUSH_SEND_ERRORS as exc:
         logger.debug("[VoiceNotesASR] reject close skipped: %s", exc)
 
 
@@ -96,7 +97,7 @@ def _ws_ui_language(websocket: WebSocket) -> Language:
 
 @router.websocket("/ws/voice-notes")
 async def voice_notes_websocket(websocket: WebSocket) -> None:
-    """Voice notes Tencent ASR V2 websocket."""
+    """Voice notes DashScope Fun-ASR websocket."""
     user, auth_error = await authenticate_websocket_user(websocket)
     if auth_error or user is None:
         logger.warning("[VoiceNotesASR] Auth rejected: %s", auth_error)
@@ -111,8 +112,9 @@ async def voice_notes_websocket(websocket: WebSocket) -> None:
     allowed = load_collab_ws_allowed_origins_env()
     if not canvas_collab_websocket_origin_is_allowed(websocket.headers, allowed):
         logger.warning(
-            "[VoiceNotesASR] WebSocket origin rejected (CSWSH guard) origin=%s",
+            "[VoiceNotesASR] WebSocket origin rejected (CSWSH guard) origin=%s host=%s",
             websocket.headers.get("origin"),
+            websocket.headers.get("host"),
         )
         await _reject_voice_notes_websocket(
             websocket,
@@ -142,13 +144,11 @@ async def voice_notes_websocket(websocket: WebSocket) -> None:
                 await assert_student_ai_capability_for_assignment(db, user, assignment_id, "voice_summary")
         except HTTPException as exc:
             detail = str(exc.detail) if exc.detail else "Voice notes not allowed"
-            with contextlib.suppress(Exception):
-                await safe_websocket_send_text(
-                    websocket,
-                    voice_notes_error_json("forbidden", detail[:_WS_CLOSE_REASON_MAX]),
-                )
-            with contextlib.suppress(Exception):
-                await websocket.close(code=4003)
+            await safe_websocket_send_text(
+                websocket,
+                voice_notes_error_json("forbidden", detail[:_WS_CLOSE_REASON_MAX]),
+            )
+            await close_websocket_quietly(websocket, 4003)
             return
 
     try:
@@ -157,17 +157,15 @@ async def voice_notes_websocket(websocket: WebSocket) -> None:
         return
     except BACKGROUND_INFRA_ERRORS:
         logger.exception("[VoiceNotesASR] Unhandled error after accept")
-        with contextlib.suppress(Exception):
-            await safe_websocket_send_text(
-                websocket,
-                voice_notes_error_json("internal", "Speech session error"),
-            )
-        with contextlib.suppress(Exception):
-            await websocket.close(code=1011)
+        await safe_websocket_send_text(
+            websocket,
+            voice_notes_error_json("internal", "Speech session error"),
+        )
+        await close_websocket_quietly(websocket, 1011)
 
 
 async def _voice_notes_session(websocket: WebSocket, user: Any) -> None:
-    """Handle bootstrap start frame then relay PCM to Tencent ASR V2."""
+    """Handle bootstrap start frame then relay PCM to DashScope Fun-ASR."""
     rate_limiter = WebsocketMessageRateLimiter(VOICE_NOTES_MAX_WS_MESSAGES_PER_SECOND)
 
     try:
@@ -180,7 +178,7 @@ async def _voice_notes_session(websocket: WebSocket, user: Any) -> None:
             websocket,
             voice_notes_error_json("too_large", "Message too large"),
         )
-        await websocket.close(code=1009)
+        await close_websocket_quietly(websocket, 1009)
         return
 
     try:
@@ -190,7 +188,7 @@ async def _voice_notes_session(websocket: WebSocket, user: Any) -> None:
             websocket,
             voice_notes_error_json("invalid_json", "Invalid JSON"),
         )
-        await websocket.close(code=4400)
+        await close_websocket_quietly(websocket, 4400)
         return
 
     if not isinstance(start_msg, dict) or start_msg.get("type") != "start":
@@ -198,7 +196,7 @@ async def _voice_notes_session(websocket: WebSocket, user: Any) -> None:
             websocket,
             voice_notes_error_json("bad_start", "Expected type start"),
         )
-        await websocket.close(code=4400)
+        await close_websocket_quietly(websocket, 4400)
         return
 
     if not rate_limiter.allow():
@@ -206,7 +204,7 @@ async def _voice_notes_session(websocket: WebSocket, user: Any) -> None:
             websocket,
             voice_notes_error_json("rate_limit", "Too many messages"),
         )
-        await websocket.close(code=8429)
+        await close_websocket_quietly(websocket, 8429)
         return
 
     lang = _ws_ui_language(websocket)
@@ -215,7 +213,7 @@ async def _voice_notes_session(websocket: WebSocket, user: Any) -> None:
     except (ThinkingCoinInsufficientError, UserDailyTokenCapExceededError) as exc:
         code, message = voice_notes_budget_error_payload(exc)
         await safe_websocket_send_text(websocket, voice_notes_error_json(code, message))
-        await websocket.close(code=4403, reason=message[:_WS_CLOSE_REASON_MAX])
+        await close_websocket_quietly(websocket, 4403, message[:_WS_CLOSE_REASON_MAX])
         return
 
     diarization_enabled = voice_notes_diarization_enabled(start_msg)

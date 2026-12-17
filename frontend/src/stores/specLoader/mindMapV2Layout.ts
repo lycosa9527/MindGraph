@@ -6,6 +6,7 @@ import {
   getMindMapDiagramStyleById,
   mindMapNodeShapeFromPreset,
 } from '@/config/mindMapDiagramStyles'
+import { mindMapBranchFontSize } from '@/config/mindMapGeometry'
 import type { Connection, DiagramNode } from '@/types'
 import {
   type MindMapNumberingGlyphStyle,
@@ -21,10 +22,9 @@ import type { NodeShape } from '@/utils/nodeShapeStyle'
 
 import type { MindMapBranchSpec } from './mindMapLegacyLayout'
 import {
-  estimateNodeWidthForCanvasMode,
   estimateNumberedBranchBoxWidth,
-  measureNumberedBranchHeightForCanvasMode,
-  measureNumberedUnderlineBoxMetrics,
+  measureBranchNodeHeightForCanvasMode,
+  measureMindMapUnderlineBoxMetrics,
   withMindMapBranchSecondaryBox,
 } from './mindMapMeasurements'
 
@@ -48,7 +48,6 @@ export function layoutMindMapSideV2(
   nodes: DiagramNode[],
   connections: Connection[],
   startHandleIndex: number,
-  _totalBranches: number,
   topicBorderColor: string,
   diagramStyleId?: string | null,
   numbering?: MindMapV2LayoutNumbering | null
@@ -89,19 +88,21 @@ export function layoutMindMapSideV2(
     const shape = mindMapNodeShapeFromPreset({ id, type: 'branch' }, diagramStyle, depth)
     const parts = [...ancestorParts, siblingIndex]
     const prefix = prefixForParts(parts)
-    const primaryWidth = prefix
-      ? estimateNumberedBranchBoxWidth(text, prefix, id, shape)
-      : estimateNodeWidthForCanvasMode(text, id, 'v2', shape)
+    // UUIDs do not encode depth. Use the same stamp as the live branch renderer.
+    const font = {
+      fontSize: mindMapBranchFontSize(id, { data: mindMapBranchDataFields(side, depth) }),
+    }
+    const primaryWidth = estimateNumberedBranchBoxWidth(text, prefix, id, shape, font)
     const primaryHeight =
       shape === 'underline'
-        ? measureNumberedUnderlineBoxMetrics(text, prefix, id).totalHeight
-        : measureNumberedBranchHeightForCanvasMode(text, prefix, id, 'v2')
+        ? measureMindMapUnderlineBoxMetrics(text, id, font, prefix).totalHeight
+        : measureBranchNodeHeightForCanvasMode(text, id, 'v2', font, prefix)
     const block = withMindMapBranchSecondaryBox(
       { width: primaryWidth, height: primaryHeight },
       text,
       prefix,
       b.textSecondary,
-      { nodeId: id, shape }
+      { nodeId: id, shape, font }
     )
     const estimatedWidth = block.width
     const estimatedHeight = block.height
@@ -193,28 +194,7 @@ export function layoutMindMapSideV2(
           y += mindMapAdaptiveSiblingGap(lastLeafShape(prev), firstLeafShape(node))
         }
       }
-      if (node.children.length === 0) {
-        yPos.set(node.id, y)
-        y += node.estimatedHeight
-      } else {
-        const childEnd = assignChildrenY(node.children, y)
-        const childrenSpan = childEnd - y
-
-        if (childrenSpan >= node.estimatedHeight) {
-          const firstChild = node.children[0]
-          const lastChild = node.children[node.children.length - 1]
-          const childTop = yPos.get(firstChild.id) ?? y
-          const childBottom = (yPos.get(lastChild.id) ?? y) + lastChild.estimatedHeight
-          const childCenter = (childTop + childBottom) / 2
-          yPos.set(node.id, childCenter - node.estimatedHeight / 2)
-          y = childEnd
-        } else {
-          const shift = (node.estimatedHeight - childrenSpan) / 2
-          shiftDescendantPositions(node, shift)
-          yPos.set(node.id, y)
-          y += node.estimatedHeight
-        }
-      }
+      y = layoutSubtreeFromTop(node, y)
     })
     return y
   }

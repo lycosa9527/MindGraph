@@ -18,11 +18,19 @@ import {
 } from '@/composables/mindmate/mindmateSeminarChrome'
 import { createCollabSocketHeartbeat } from '@/composables/mindmate/mindmateSeminarHeartbeat'
 import {
+  SEMINAR_HISTORY_PAGE_LIMIT,
   loadOlderSeminarPage,
   pullMindmateSeminarHistory,
   seminarMessagesUrl,
 } from '@/composables/mindmate/pullMindmateSeminarHistory'
+import { createSeminarFaceChatRoom } from '@/composables/mindmate/seminarFaceChatLive'
 import { loadSeminarGroupRoster } from '@/composables/mindmate/seminarGroupRoster'
+import {
+  beginSeminarTranscriptLoad,
+  finishSeminarTranscriptLoad,
+  noteSeminarTranscriptProgress,
+  seminarTranscriptLoadToken,
+} from '@/composables/mindmate/seminarLoadToast'
 import { showSeminarFaces } from '@/composables/mindmate/useMindmateSeminarFaces'
 import { useMindmateSeminarRead } from '@/composables/mindmate/useMindmateSeminarRead'
 import { useAuthStore } from '@/stores/auth'
@@ -57,6 +65,7 @@ import {
   MINDMATE_COLLAB_RECONNECT,
   computeMindmateSeminarReconnectDelayMs,
   mindmateSeminarPermanentFailureLocaleKey,
+  seminarCloseRetiresJoin,
   shouldScheduleMindmateSeminarReconnect,
 } from '@/utils/mindmateSeminarReconnect'
 import { shouldReconnectMindmateSeminar } from '@/utils/mindmateSeminarSessions'
@@ -100,9 +109,15 @@ function buildWsUrl(code: string, resumeToken?: string | null): string {
 
 export interface UseMindmateSeminarOptions {
   onSessionEnded?: (reason: 'expired' | 'host') => void
+  /** The server refused this join. Drop it so a reload does not dial again. */
+  onJoinRetired?: () => void
+  /** This person left. Close the socket and the sidebar row. */
+  onMemberLeft?: () => void
+  /** The socket is up. Keep the room on the rejoin list. */
+  onSocketLive?: () => void
   embedded?: boolean
   seedMessages?: () => MindmateSeminarMessage[]
-  /** When false, face updates stay on this room and do not replace the header. */
+  /** When false, face and face-chat updates stay on this room. */
   isForeground?: () => boolean
 }
 
@@ -127,6 +142,12 @@ export function useMindmateSeminar(
   const wsProtocolList: string[] = []
   const suppressReconnect = ref(false)
   const shutdownPending = ref(false)
+
+  function isForegroundRoom(): boolean {
+    return options.isForeground ? options.isForeground() : true
+  }
+
+  const faceChatRoom = createSeminarFaceChatRoom(isForegroundRoom)
 
   /** Set only at connect/reconnect time — not reactive to resumeToken while open. */
   const wsUrl = ref('')
@@ -223,6 +244,8 @@ export function useMindmateSeminar(
   const gapFill = { current: null as Promise<void> | null }
   let gapGeneration = 0
   let disposed = false
+  let ownedTranscriptLoad: number | null = null
+  let openingSnapshotSeen = false
   let socketSend: (data: string) => boolean = () => false
   let openSocket: () => void = () => {}
   let ignoreNextClose = false
@@ -244,6 +267,7 @@ export function useMindmateSeminar(
     disposed = true
     gapGeneration += 1
     heartbeat.stop()
+    releaseTranscriptLoad()
   })
 
   const { readCursors, noteReadCursorFrame, noteReadCursorList, resetReadCursors } =
@@ -254,9 +278,10 @@ export function useMindmateSeminar(
       send: (body) => socketSend(body),
     })
 
-  async function pullMessagesAfter(startAfter: number): Promise<boolean> {
+  async function pullMessagesAfter(startAfter: number, reportLoad = false): Promise<boolean> {
     const sessionId = room.value?.sessionId ?? ''
     const generation = gapGeneration
+    const loadTicket = reportLoad ? ownedTranscriptLoad : null
     return pullMindmateSeminarHistory<MindmateSeminarMessage>({
       sessionId,
       startAfter,
@@ -269,7 +294,20 @@ export function useMindmateSeminar(
           clearStreamingAssistant()
         }
       },
+      onPage: reportLoad
+        ? ({ hasMore }) => {
+            if (!hasMore || loadTicket == null || seminarTranscriptLoadToken() !== loadTicket) {
+              return
+            }
+            const loaded = savedMessageCount()
+            noteSeminarTranscriptProgress(loaded, loaded + SEMINAR_HISTORY_PAGE_LIMIT)
+          }
+        : undefined,
     })
+  }
+
+  function savedMessageCount(): number {
+    return messages.value.reduce((count, row) => (row.id != null ? count + 1 : count), 0)
   }
 
   async function pullMissingMessages(targetId: number): Promise<void> {
@@ -332,6 +370,14 @@ export function useMindmateSeminar(
       suppressReconnect.value = true
       connectionStatus.value = 'failed'
     }
+    if (
+      errorCode === 'dify_error' ||
+      errorCode === 'dify_main_unavailable' ||
+      errorCode === 'dify_backup_unavailable' ||
+      errorCode === 'mindmate_responding'
+    ) {
+      clearStreamingAssistant()
+    }
   }
 
   function notifyDisconnect(closeCode: number, reason: string): void {
@@ -347,6 +393,7 @@ export function useMindmateSeminar(
     }
     if (action === 'reconnect_failed') {
       connectionStatus.value = 'failed'
+      releaseTranscriptLoad()
       if (isForegroundRoom()) {
         notify.errorKey('mindmate.collabReconnectFailed')
       }
@@ -392,6 +439,7 @@ export function useMindmateSeminar(
       connectionStatus.value = 'connected'
       pendingReconnectFailedNotify = false
       heartbeat.start()
+      options.onSocketLive?.()
     },
     onDisconnected(_ws, event) {
       if (disposed) {
@@ -411,6 +459,7 @@ export function useMindmateSeminar(
       if (event.code === 4010) {
         shutdownPending.value = false
         connectionStatus.value = 'failed'
+        releaseTranscriptLoad()
         notify.warningKey('mindmate.seminarRoomEnded')
         if (options.onSessionEnded) {
           options.onSessionEnded('expired')
@@ -422,6 +471,7 @@ export function useMindmateSeminar(
       if (event.code === 4011) {
         shutdownPending.value = false
         connectionStatus.value = 'failed'
+        releaseTranscriptLoad()
         notify.infoKey('mindmate.collabRoomEndedHost')
         if (options.onSessionEnded) {
           options.onSessionEnded('host')
@@ -430,21 +480,41 @@ export function useMindmateSeminar(
         }
         return
       }
-      if (event.code === 4003) {
+      if (event.code === 4012) {
+        const foreground = isForegroundRoom()
         shutdownPending.value = false
         connectionStatus.value = 'failed'
-        if (isForegroundRoom()) {
+        releaseTranscriptLoad()
+        options.onMemberLeft?.()
+        if (foreground) {
+          notify.successKey('mindmate.collabLeft')
+        }
+        return
+      }
+      if (event.code === 4003) {
+        const foreground = isForegroundRoom()
+        shutdownPending.value = false
+        connectionStatus.value = 'failed'
+        releaseTranscriptLoad()
+        options.onJoinRetired?.()
+        if (foreground) {
           notify.infoKey('mindmate.collabDuplicateTab')
         }
         return
       }
       if (event.code === 1008 || event.code === 4029) {
+        const foreground = isForegroundRoom()
+        const reason = event.reason || ''
         shutdownPending.value = false
         connectionStatus.value = 'failed'
-        if (!isForegroundRoom()) {
+        releaseTranscriptLoad()
+        if (seminarCloseRetiresJoin(event.code, reason)) {
+          options.onJoinRetired?.()
+        }
+        if (!foreground) {
           return
         }
-        const localeKey = mindmateSeminarPermanentFailureLocaleKey(event.code, event.reason || '')
+        const localeKey = mindmateSeminarPermanentFailureLocaleKey(event.code, reason)
         if (localeKey) {
           notify.warningKey(localeKey)
         } else {
@@ -597,13 +667,19 @@ export function useMindmateSeminar(
     if (type === 'snapshot') {
       const rows = (parsed.messages as MindmateSeminarMessage[]) || []
       const priorMax = collabMaxSavedId(messages.value)
-      messages.value = mergeMindmateSeminarSnapshot(messages.value, rows)
       hasOlder.value = parsed.has_older === true
       clearStreamingAssistant()
-      const backfillAfter = collabSnapshotBackfillAfterId(priorMax, rows)
-      if (backfillAfter != null) {
-        void pullMessagesAfter(backfillAfter)
+      openingSnapshotSeen = true
+      const ticket = ownedTranscriptLoad
+      if (ticket == null || seminarTranscriptLoadToken() !== ticket) {
+        messages.value = mergeMindmateSeminarSnapshot(messages.value, rows)
+        const backfillAfter = collabSnapshotBackfillAfterId(priorMax, rows)
+        if (backfillAfter != null) {
+          void pullMessagesAfter(backfillAfter)
+        }
+        return
       }
+      void settleOpeningSnapshot(ticket, rows, priorMax)
       return
     }
     if (type === 'read_cursors') {
@@ -640,6 +716,18 @@ export function useMindmateSeminar(
         void loadSeminarHighlights(sessionId)
         void loadSeminarServerArtifacts(sessionId)
       }
+      const faceChat = parsed.face_chat
+      faceChatRoom.noteJoined(
+        faceChat && typeof faceChat === 'object' ? (faceChat as Record<string, unknown>) : null
+      )
+      return
+    }
+    if (type === 'face_chat_status') {
+      faceChatRoom.noteStatus(parsed)
+      return
+    }
+    if (type === 'face_chat_live') {
+      faceChatRoom.noteText(parsed)
       return
     }
     if (type === 'seminar_highlight') {
@@ -801,6 +889,7 @@ export function useMindmateSeminar(
       shutdownPending.value = true
       connected.value = false
       connectionStatus.value = 'failed'
+      releaseTranscriptLoad()
       notify.infoKey('mindmate.collabRoomClosing')
       return
     }
@@ -827,6 +916,8 @@ export function useMindmateSeminar(
     messages.value = []
     hasOlder.value = false
     room.value = null
+    openingSnapshotSeen = false
+    releaseTranscriptLoad()
     clearStreamingAssistant()
     lastOptimisticSendContent = null
     pendingReconnectFailedNotify = false
@@ -834,14 +925,11 @@ export function useMindmateSeminar(
     lastCloseCode = 1006
     connectionStatus.value = 'idle'
     clearLocalFaces()
+    faceChatRoom.clear()
     resetReadCursors()
   }
 
   const localFaces = ref<SeminarFace[]>([])
-
-  function isForegroundRoom(): boolean {
-    return options.isForeground ? options.isForeground() : true
-  }
 
   function publishSeminarFaces(): void {
     if (!isForegroundRoom()) {
@@ -886,6 +974,54 @@ export function useMindmateSeminar(
     }
   }
 
+  function awaitingOpeningSnapshot(): boolean {
+    return !openingSnapshotSeen
+  }
+
+  function startTranscriptLoad(): void {
+    if (ownedTranscriptLoad != null && seminarTranscriptLoadToken() === ownedTranscriptLoad) {
+      return
+    }
+    openingSnapshotSeen = false
+    ownedTranscriptLoad = beginSeminarTranscriptLoad()
+  }
+
+  function releaseTranscriptLoad(issued?: number): void {
+    if (ownedTranscriptLoad == null) {
+      return
+    }
+    if (issued != null && ownedTranscriptLoad !== issued) {
+      return
+    }
+    const ticket = ownedTranscriptLoad
+    ownedTranscriptLoad = null
+    finishSeminarTranscriptLoad(ticket)
+  }
+
+  async function settleOpeningSnapshot(
+    issued: number,
+    rows: MindmateSeminarMessage[],
+    priorMax: number
+  ): Promise<void> {
+    try {
+      if (disposed) {
+        return
+      }
+      messages.value = mergeMindmateSeminarSnapshot(messages.value, rows)
+      if (seminarTranscriptLoadToken() !== issued) {
+        return
+      }
+      const backfillAfter = collabSnapshotBackfillAfterId(priorMax, rows)
+      if (backfillAfter == null) {
+        return
+      }
+      noteSeminarTranscriptProgress(rows.length, rows.length + SEMINAR_HISTORY_PAGE_LIMIT)
+      await pullMessagesAfter(backfillAfter, true)
+    } finally {
+      releaseTranscriptLoad(issued)
+    }
+  }
+
   function connect() {
     const code = roomCode()
     if (!code) {
@@ -896,6 +1032,7 @@ export function useMindmateSeminar(
     pendingReconnectFailedNotify = false
     shutdownPending.value = false
     connectionStatus.value = 'connecting'
+    openingSnapshotSeen = false
     syncWsResumeProtocols()
     refreshWsUrlForConnect()
     applySeedMessages()
@@ -906,6 +1043,7 @@ export function useMindmateSeminar(
     disposed = true
     gapGeneration += 1
     heartbeat.stop()
+    releaseTranscriptLoad()
     clearStreamingAssistant()
     suppressReconnect.value = true
     close()
@@ -914,6 +1052,7 @@ export function useMindmateSeminar(
       connectionStatus.value = 'idle'
     }
     clearLocalFaces()
+    faceChatRoom.clear()
   }
 
   async function postSeminarLine(
@@ -1037,6 +1176,8 @@ export function useMindmateSeminar(
     if (!roomCode()) {
       return
     }
+    releaseTranscriptLoad()
+    startTranscriptLoad()
     disposed = false
     suppressReconnect.value = false
     pendingReconnectFailedNotify = false
@@ -1074,7 +1215,11 @@ export function useMindmateSeminar(
     loadOlderMessages,
     resetForRoomChange,
     retryConnection,
+    startTranscriptLoad,
+    releaseTranscriptLoad,
+    awaitingOpeningSnapshot,
     readCursors,
     publishSeminarFaces,
+    publishSeminarFaceChat: faceChatRoom.publish,
   }
 }

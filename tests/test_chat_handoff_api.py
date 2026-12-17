@@ -11,6 +11,7 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from config.database import get_async_db
 from routers.api.knowledge_space.chat_handoff import router
 from services.knowledge.chat_handoff_service import ChatHandoffRecord
 from utils.auth import get_current_user
@@ -35,9 +36,11 @@ def fixture_client() -> TestClient:
 
 @pytest.fixture(autouse=True)
 def clear_dependency_overrides() -> Generator[None, None, None]:
-    """Reset FastAPI dependency overrides before and after each test."""
+    """Keep HTTP tests independent of the configured database and Redis."""
     app.dependency_overrides.clear()
-    yield
+    app.dependency_overrides[get_async_db] = object
+    with patch("routers.api.knowledge_space.chat_handoff.check_endpoint_rate_limit", new_callable=AsyncMock):
+        yield
     app.dependency_overrides.clear()
 
 

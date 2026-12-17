@@ -11,6 +11,7 @@ Proprietary License
 
 from __future__ import annotations
 
+import errno
 import logging
 import shutil
 import time
@@ -41,6 +42,91 @@ _SCRATCH_TMP_SUFFIX = ".pdf.tmp"
 _WORK_DIR_PREFIX = ".preview-work-"
 _LOG = "[Seminar/COS]"
 _CACHE_MAX_AGE_SECONDS = 86400
+_DISK_NAME_MAX_BYTES = 255
+_VALUE_REASONS = frozenset(
+    {
+        "empty_reply",
+        "file_limit",
+        "file_too_large",
+        "file_type",
+        "name_too_long",
+        "permission_denied",
+        "preview_failed",
+        "preview_missing",
+        "preview_unsupported",
+        "reply_too_large",
+        "room_not_found",
+        "upload_failed",
+    }
+)
+
+
+def seminar_disk_name(name: str, *, reserve: int = 0, keep_tail: str = "") -> str:
+    """Basename that fits the filesystem name limit, keeping the start and suffix.
+
+    Linux rejects a path segment longer than 255 bytes. A Chinese title counted
+    in characters can still overflow that once a preview suffix is added.
+    ``keep_tail`` preserves a multi-part ending such as ``.preview.pdf``.
+    """
+    budget = max(_DISK_NAME_MAX_BYTES - max(reserve, 0), 1)
+    encoded = name.encode("utf-8")
+    if len(encoded) <= budget:
+        return name
+    tail = keep_tail or Path(name).suffix
+    tail_bytes = tail.encode("utf-8")
+    if not tail_bytes or len(tail_bytes) >= budget or not name.endswith(tail):
+        tail = ""
+        tail_bytes = b""
+    head = encoded[: budget - len(tail_bytes)].decode("utf-8", "ignore")
+    fitted = f"{head}{tail}"
+    while head and len(fitted.encode("utf-8")) > budget:
+        head = head[:-1]
+        fitted = f"{head}{tail}"
+    return fitted or tail or "file"
+
+
+def seminar_preview_basename(source_name: str) -> str:
+    """Preview PDF basename beside ``source_name``, still within the name limit."""
+    local = seminar_disk_name(source_name)
+    return seminar_disk_name(f"{local}{_PREVIEW_SUFFIX}", keep_tail=_PREVIEW_SUFFIX)
+
+
+def seminar_preview_name_overflows(name: str) -> bool:
+    """True when ``name`` plus ``.preview.pdf`` cannot be a directory entry."""
+    return len(f"{name}{_PREVIEW_SUFFIX}".encode("utf-8")) > _DISK_NAME_MAX_BYTES
+
+
+def seminar_file_failure_reason(exc: BaseException) -> str:
+    """Stable reason code for a seminar file failure. Never the raw errno text."""
+    if isinstance(exc, FileNotFoundError):
+        return "missing"
+    if isinstance(exc, PermissionError):
+        return "permission_denied"
+    if isinstance(exc, OSError):
+        if exc.errno == errno.ENAMETOOLONG:
+            return "name_too_long"
+        symbol = errno.errorcode.get(exc.errno or 0, "")
+        if symbol:
+            return symbol.lower()
+        return "io_error"
+    if isinstance(exc, ValueError):
+        text = str(exc).strip()
+        if text in _VALUE_REASONS:
+            return text
+        return "invalid"
+    return "error"
+
+
+def _fit_logical_key(logical_key: str) -> str:
+    """Shorten only the last segment so the stored key can be written locally."""
+    parent, sep, name = logical_key.rpartition("/")
+    fitted = seminar_disk_name(name)
+    if fitted == name:
+        return logical_key
+    logger.info("[SeminarFiles] storage basename shortened stored=%s", fitted)
+    if sep:
+        return f"{parent}/{fitted}"
+    return fitted
 
 
 def cos_seminar_enabled() -> bool:
@@ -70,7 +156,11 @@ def preview_object_key(storage_key: str) -> Optional[str]:
     logical = _cos_logical_key(storage_key)
     if logical is None:
         return None
-    return f"{logical}{_PREVIEW_SUFFIX}"
+    parent, sep, name = logical.rpartition("/")
+    fitted = seminar_preview_basename(name)
+    if sep:
+        return f"{parent}/{fitted}"
+    return fitted
 
 
 def put_seminar_bytes_sync(
@@ -80,7 +170,7 @@ def put_seminar_bytes_sync(
     static_root: Path,
 ) -> str:
     """Write bytes to COS or local disk. Returns the logical key to persist."""
-    key = assert_safe_logical_key(logical_key)
+    key = _fit_logical_key(assert_safe_logical_key(logical_key))
     if cos_seminar_enabled():
         uploaded = upload_bytes(
             data,
@@ -95,7 +185,14 @@ def put_seminar_bytes_sync(
         return key
     path = local_path_for_key(key, static_root)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(data)
+    try:
+        path.write_bytes(data)
+    except OSError as exc:
+        reason = seminar_file_failure_reason(exc)
+        logger.warning("[SeminarFiles] local put failed key=%s reason=%s", key, reason)
+        if reason in {"name_too_long", "permission_denied"}:
+            raise ValueError(reason) from exc
+        raise ValueError("upload_failed") from exc
     logger.info("[SeminarFiles] local put bytes=%s key=%s", len(data), key)
     return key
 
@@ -241,17 +338,72 @@ def _expired(path: Path, now: float, max_age_seconds: int) -> bool:
 
 def seminar_preview_work_dir(source: Path) -> Path:
     """LibreOffice scratch directory beside a seminar source file."""
-    return source.parent / f"{_WORK_DIR_PREFIX}{source.stem}"
+    stem = seminar_disk_name(source.stem, reserve=len(_WORK_DIR_PREFIX.encode("utf-8")))
+    return source.parent / f"{_WORK_DIR_PREFIX}{stem}"
 
 
 def seminar_preview_failure_marker(source: Path) -> Path:
     """Local note that this exact source could not be converted to PDF."""
-    return source.with_name(f"{source.name}{_PREVIEW_FAIL_SUFFIX}")
+    return source.with_name(seminar_disk_name(f"{source.name}{_PREVIEW_FAIL_SUFFIX}", keep_tail=_PREVIEW_FAIL_SUFFIX))
 
 
 def seminar_preview_scratch_path(pdf_path: Path) -> Path:
     """Atomic-replace temp written next to a preview PDF."""
-    return pdf_path.with_suffix(_SCRATCH_TMP_SUFFIX)
+    return pdf_path.with_name(seminar_disk_name(f"{pdf_path.stem}{_SCRATCH_TMP_SUFFIX}", keep_tail=_SCRATCH_TMP_SUFFIX))
+
+
+def _unlink_seminar_file(path: Path) -> bool:
+    """Remove one local file. A name the filesystem rejects is already absent."""
+    try:
+        if not path.is_file():
+            return False
+        path.unlink(missing_ok=True)
+    except OSError as exc:
+        if seminar_file_failure_reason(exc) == "name_too_long":
+            return False
+        logger.warning(
+            "[SeminarFiles] local copy remove failed name=%s reason=%s",
+            path.name,
+            seminar_file_failure_reason(exc),
+        )
+        return False
+    return True
+
+
+def discard_overlong_seminar_copy(
+    disk: Path,
+    *,
+    max_age_seconds: int = _CACHE_MAX_AGE_SECONDS,
+) -> int:
+    """Delete a stale local seminar file that cannot be mirrored.
+
+    Returns how many files were removed. A copy still inside the cache window
+    stays, so a preview that is open can finish. Nothing is sent to COS.
+    """
+    try:
+        source_ready = disk.is_file()
+    except OSError as exc:
+        if seminar_file_failure_reason(exc) != "name_too_long":
+            logger.warning(
+                "[SeminarFiles] local copy remove failed name=%s reason=%s",
+                disk.name,
+                seminar_file_failure_reason(exc),
+            )
+        return 0
+    if source_ready and not _expired(disk, time.time(), max_age_seconds):
+        return 0
+    preview = disk.with_name(seminar_preview_basename(disk.name))
+    targets = (
+        disk,
+        preview,
+        seminar_preview_failure_marker(disk),
+        seminar_preview_scratch_path(preview),
+    )
+    removed = 0
+    for path in targets:
+        if _unlink_seminar_file(path):
+            removed += 1
+    return removed
 
 
 def release_seminar_preview_cache_sync(storage_key: str, source: Path, pdf_path: Path) -> None:
@@ -272,6 +424,13 @@ def release_seminar_preview_cache_sync(storage_key: str, source: Path, pdf_path:
         source.unlink(missing_ok=True)
 
 
+def _overlong_source_name(path: Path) -> bool:
+    """True for an uploaded file whose preview sibling cannot be named."""
+    if path.name.endswith((_PREVIEW_SUFFIX, _PREVIEW_FAIL_SUFFIX, _SCRATCH_TMP_SUFFIX)):
+        return False
+    return seminar_preview_name_overflows(path.name)
+
+
 def cleanup_seminar_disk_cache(
     static_root: Path,
     max_age_seconds: int = _CACHE_MAX_AGE_SECONDS,
@@ -280,7 +439,8 @@ def cleanup_seminar_disk_cache(
 
     Preview PDFs, conversion-failure notes, and LibreOffice work dirs are
     regenerable. The uploaded bytes stay on disk when COS is off or the object
-    is not in the bucket yet.
+    is not in the bucket yet. A stale source whose preview name does not fit
+    is deleted instead of uploaded.
     """
     if not static_root.is_dir():
         return 0
@@ -305,7 +465,12 @@ def cleanup_seminar_disk_cache(
         removed += 1
 
     for path in files:
-        if not path.is_file() or not _expired(path, now, max_age_seconds):
+        if not path.is_file():
+            continue
+        if cos_seminar_enabled() and _overlong_source_name(path):
+            removed += discard_overlong_seminar_copy(path, max_age_seconds=max_age_seconds)
+            continue
+        if not _expired(path, now, max_age_seconds):
             continue
         if path.name.endswith(_SCRATCH_TMP_SUFFIX):
             path.unlink(missing_ok=True)
@@ -346,7 +511,7 @@ def delete_seminar_bytes_sync(storage_key: str, static_root: Path) -> None:
     if path is not None and path.is_file():
         path.unlink(missing_ok=True)
     if path is not None:
-        preview = path.with_name(f"{path.name}{_PREVIEW_SUFFIX}")
+        preview = path.with_name(seminar_preview_basename(path.name))
         if preview.is_file():
             preview.unlink(missing_ok=True)
         marker = seminar_preview_failure_marker(path)

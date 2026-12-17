@@ -20,7 +20,7 @@ def test_builder_matches_canvas_zh_primary() -> None:
     assert block is not None
     assert block.startswith("请按「小学」专业程度生成内容。")
     assert "用语：" in block
-    assert "句子：" in block
+    assert "节点：" in block
     assert "前提：" in block
     assert "深度：" in block
 

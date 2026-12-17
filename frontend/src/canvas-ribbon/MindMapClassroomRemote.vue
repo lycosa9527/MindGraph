@@ -68,6 +68,7 @@ import { useMindMateBranding } from '@/composables/mindmate/useMindMateBranding'
 import { DOC_SUMMARY_LITE_UI } from '@/config/docSummaryLite'
 import { useAuthStore, useMindClassroomStore } from '@/stores'
 import { useLearningAssignmentCanvasStore } from '@/stores/learningAssignmentCanvas'
+import { isTeacherOffline } from '@/teacher/runtime'
 import { retainEditOnExplainPointer } from '@/utils/nodeExplainTrigger'
 
 import './mindMapClassroomRemote.css'
@@ -418,14 +419,26 @@ const fileTools = computed<RemoteTool[]>(() => [
   },
 ])
 
+const teacherOffline = isTeacherOffline()
+const remoteTabs = computed(() =>
+  teacherOffline ? CLASSROOM_REMOTE_TABS.filter((tab) => tab !== 'ai') : CLASSROOM_REMOTE_TABS
+)
+const visibleTeachingTools = computed(() => {
+  if (!teacherOffline) {
+    return teachingTools.value
+  }
+  const hidden = new Set(['explain', 'mindmate', 'worksheet', 'classroom'])
+  return teachingTools.value.filter((tool) => !hidden.has(tool.id))
+})
+
 const activeTools = computed(() => {
   switch (position.activeTab.value) {
     case 'edit':
       return editTools.value
     case 'ai':
-      return aiTools.value
+      return teacherOffline ? viewTools.value : aiTools.value
     case 'teaching':
-      return teachingTools.value
+      return visibleTeachingTools.value
     case 'file':
       return fileTools.value
     default:
@@ -521,7 +534,7 @@ function onClose(): void {
       role="tablist"
     >
       <button
-        v-for="tab in CLASSROOM_REMOTE_TABS"
+        v-for="tab in remoteTabs"
         :key="tab"
         type="button"
         class="mm-remote__tab"

@@ -13,6 +13,10 @@
   height: 100%;
   pointer-events: none;
 }
+/* Same level as the other objects, so the slide's layer order stacks arrows too. */
+.step-marks__arrow {
+  z-index: 2;
+}
 .step-marks__label {
   position: absolute;
   z-index: 2;
@@ -108,8 +112,10 @@
   cursor: grab;
 }
 .step-marks__topics {
+  width: max-content;
+  max-width: min(88%, 32rem);
   pointer-events: auto;
-  max-width: min(16rem, 46%);
+  white-space: nowrap;
 }
 .step-marks__topics.is-static {
   pointer-events: none;

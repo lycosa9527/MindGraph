@@ -2,8 +2,9 @@
  * New-canvas model menu. One choice runs at a time. Express stays the default.
  * Legacy deepseek/doubao keys stay valid for saved diagrams and are not listed.
  */
+import type { LlmLogoName } from '@/config/llmLogos'
 
-export type CanvasLlmLogo = 'deepseek' | 'qwen' | 'zhipu' | 'doubao'
+export type CanvasLlmLogo = LlmLogoName
 
 export interface CanvasLlmMenuItem {
   id: string
@@ -28,20 +29,6 @@ export function canvasMenuModelLabel(
     return canvasMenuModelDisplayName(name.trim())
   }
   return fallback
-}
-
-/** Compact mark for a canvas model id. School override stays on the Qwen mark. */
-export function canvasLlmLogo(id: string): CanvasLlmLogo {
-  if (id === 'kimi') {
-    return 'zhipu'
-  }
-  if (id === 'doubao' || id === 'doubao21') {
-    return 'doubao'
-  }
-  if (id === 'express' || id === 'deepseek') {
-    return 'deepseek'
-  }
-  return 'qwen'
 }
 
 export const CANVAS_LLM_MENU: readonly CanvasLlmMenuItem[] = [

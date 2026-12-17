@@ -39,7 +39,7 @@ from services.infrastructure.ws.redis_collab_conn_cap import (
     release_collab_redis_socket_slot,
     try_acquire_collab_redis_socket_slot,
 )
-from utils.ws_limits import safe_websocket_send_text
+from utils.ws_limits import close_websocket_quietly, safe_websocket_send_text
 from utils.ws_session_registry import WsSession, _registry
 
 logger = logging.getLogger(__name__)
@@ -96,7 +96,7 @@ async def ws_managed_session(
                     websocket,
                     close_error_fn("connection_limit", "Connection limit reached"),
                 )
-            await websocket.close(code=4029, reason="Connection limit reached")
+            await close_websocket_quietly(websocket, 4029, "Connection limit reached")
             return
 
     if max_per_user_global is not None:
@@ -113,7 +113,7 @@ async def ws_managed_session(
                     websocket,
                     close_error_fn("connection_limit", "Too many connections"),
                 )
-            await websocket.close(code=4029, reason="Too many connections")
+            await close_websocket_quietly(websocket, 4029, "Too many connections")
             return
 
     redis_cap_acquired = False
@@ -129,7 +129,7 @@ async def ws_managed_session(
                         websocket,
                         close_error_fn("connection_limit", "Too many connections"),
                     )
-                await websocket.close(code=4029, reason="Too many connections")
+                await close_websocket_quietly(websocket, 4029, "Too many connections")
                 return
             redis_cap_acquired = True
 

@@ -190,70 +190,76 @@ export function mindMapSummaryOutwardRangeRect(
   }
 }
 
+type SummaryBranch = {
+  id: string
+  path: number[]
+  child: MindMapSummaryChildSpec
+  height: number
+  span: number
+  children: SummaryBranch[]
+}
+
+function columnSpan(branches: SummaryBranch[]): number {
+  return (
+    branches.reduce((sum, branch) => sum + branch.span, 0) +
+    Math.max(0, branches.length - 1) * MINDMAP_SUMMARY_CHILD_GAP_Y
+  )
+}
+
+/** Measure leaves first so two adjacent summaries cannot share a grandchild slot. */
+function measureSummaryBranches(
+  summaryId: string,
+  children: readonly MindMapSummaryChildSpec[] = [],
+  heights: Record<string, number>,
+  prefix: number[] = []
+): SummaryBranch[] {
+  return children.map((child, index) => {
+    const path = [...prefix, index]
+    const id = mindMapSummaryChildNodeId(summaryId, path)
+    const height = heights[id] ?? MIND_MAP_GEOMETRY.minHeight
+    const nested = measureSummaryBranches(summaryId, child.children, heights, path)
+    return { id, path, child, height, span: Math.max(height, columnSpan(nested)), children: nested }
+  })
+}
+
 function placeChildColumn(
   summaryId: string,
-  children: readonly MindMapSummaryChildSpec[] | undefined,
+  branches: SummaryBranch[],
   originX: number,
   originY: number,
   outward: 1 | -1,
   data: DiagramData | null | undefined,
   widths: Record<string, number>,
-  heights: Record<string, number>,
-  prefix: number[]
-): DiagramNode[] {
-  if (!children || children.length === 0) return []
-  const nodes: DiagramNode[] = []
-  const boxes: { height: number; width: number }[] = []
-  for (const [index] of children.entries()) {
-    const id = mindMapSummaryChildNodeId(summaryId, [...prefix, index])
-    boxes.push({
-      width: widths[id] ?? MIND_MAP_GEOMETRY.minWidth,
-      height: heights[id] ?? MIND_MAP_GEOMETRY.minHeight,
-    })
-  }
-  const totalH =
-    boxes.reduce((sum, box) => sum + box.height, 0) +
-    MINDMAP_SUMMARY_CHILD_GAP_Y * (boxes.length - 1)
-  let y = originY - totalH / 2
-  children.forEach((child, index) => {
-    const id = mindMapSummaryChildNodeId(summaryId, [...prefix, index])
-    const width = boxes[index].width
-    const height = boxes[index].height
+  nodes: DiagramNode[]
+): void {
+  let top = originY - columnSpan(branches) / 2
+  for (const { id, path, child, height, span, children } of branches) {
+    const width = widths[id] ?? MIND_MAP_GEOMETRY.minWidth
+    const center = top + span / 2
     const x = outward === 1 ? originX : originX - width
     nodes.push(
       makeSummaryNode(
         id,
         child.text,
         x,
-        y,
+        center - height / 2,
         summaryStyle(data, id),
         {
           summaryId,
-          summaryChildPath: [...prefix, index],
+          summaryChildPath: path,
           mindMapSide: outward === 1 ? 'right' : 'left',
-          mindMapDepth: prefix.length + 2,
+          mindMapDepth: path.length + 1,
         },
         child.textSecondary
       )
     )
     const nestedOriginX =
       outward === 1 ? x + width + MINDMAP_SUMMARY_CHILD_GAP_X : x - MINDMAP_SUMMARY_CHILD_GAP_X
-    nodes.push(
-      ...placeChildColumn(
-        summaryId,
-        child.children,
-        nestedOriginX,
-        y + height / 2,
-        outward,
-        data,
-        widths,
-        heights,
-        [...prefix, index]
-      )
-    )
-    y += height + MINDMAP_SUMMARY_CHILD_GAP_Y
-  })
-  return nodes
+    if (children.length) {
+      placeChildColumn(summaryId, children, nestedOriginX, center, outward, data, widths, nodes)
+    }
+    top += span + MINDMAP_SUMMARY_CHILD_GAP_Y
+  }
 }
 
 export function placeMindMapSummaryNodes(
@@ -329,18 +335,15 @@ export function placeMindMapSummaryNodes(
       side === 'right'
         ? rootX + rootW + MINDMAP_SUMMARY_CHILD_GAP_X
         : rootX - MINDMAP_SUMMARY_CHILD_GAP_X
-    placed.push(
-      ...placeChildColumn(
-        summary.id,
-        summary.children,
-        childOriginX,
-        rootY + rootH / 2,
-        outward,
-        data,
-        widths,
-        heights,
-        []
-      )
+    placeChildColumn(
+      summary.id,
+      measureSummaryBranches(summary.id, summary.children, heights),
+      childOriginX,
+      rootY + rootH / 2,
+      outward,
+      data,
+      widths,
+      placed
     )
   }
   return placed

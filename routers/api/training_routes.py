@@ -19,8 +19,15 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from models.domain.auth import User
 from routers.api.training_asset_routes import router as training_asset_router
 from routers.api.training_course_routes import router as training_course_router
+from routers.api.training_interact_diagram_routes import router as training_interact_diagram_router
+from routers.api.training_lan_pack_routes import router as training_lan_pack_router
 from routers.api.training_library_routes import router as training_library_router
+from routers.api.training_mascot_routes import router as training_mascot_router
+from routers.api.training_media_pack_routes import router as training_media_pack_router
 from routers.api.training_play_routes import router as training_play_router
+from routers.api.training_room_routes import router as training_room_router
+from routers.api.training_scorm_routes import router as training_scorm_router
+from routers.api.training_vote_routes import router as training_vote_router
 from services.features.training.activity_store import (
     activity_summary,
     clear_activity,
@@ -30,16 +37,12 @@ from services.features.training.activity_store import (
 )
 from services.features.training.constants import (
     GENERATE_STATES,
-    MAX_TOPIC_OPTIONS,
     ROSTER_PAGE_MAX,
     STATE_LIVE,
-    VALID_DIAGRAM_TYPES,
 )
 from services.features.training.orgs import count_org_teachers, list_leadable_orgs
 from services.features.training.payloads import (
     ActivityBody,
-    NavigateBody,
-    OptionsBody,
     StartSessionBody,
     command_etag,
     sanitize_activity_page_key,
@@ -52,7 +55,6 @@ from services.features.training.permissions import (
 )
 from services.features.training.session_store import (
     TrainingSessionError,
-    bump_and_save,
     end_session,
     get_instructor_pointer,
     get_session,
@@ -74,9 +76,16 @@ from utils.db.session_open import system_rls_session
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/training", tags=["training"])
 router.include_router(training_course_router)
+router.include_router(training_interact_diagram_router)
+router.include_router(training_vote_router)
+router.include_router(training_room_router)
+router.include_router(training_lan_pack_router)
 router.include_router(training_asset_router)
 router.include_router(training_play_router)
+router.include_router(training_scorm_router)
+router.include_router(training_media_pack_router)
 router.include_router(training_library_router)
+router.include_router(training_mascot_router)
 
 
 def _snapshot(session, user: User):
@@ -279,49 +288,6 @@ async def _owner_session(org_id: int, session_id: str, user: User) -> dict:
     if str(session.get("session_id")) != session_id:
         raise HTTPException(status_code=404, detail="Session not found")
     return session
-
-
-@router.post("/sessions/{session_id}/navigate")
-async def navigate_session(
-    session_id: str,
-    body: NavigateBody,
-    org_id: int = Query(...),
-    current_user: User = Depends(get_current_user),
-):
-    """Steer all org teachers to an allowlisted diagram type."""
-    if body.diagram_type not in VALID_DIAGRAM_TYPES:
-        raise HTTPException(status_code=400, detail="Diagram type is not allowed")
-    session = await _owner_session(org_id, session_id, current_user)
-    try:
-        updated = await bump_and_save(
-            session,
-            extra={"diagram_type": body.diagram_type},
-            rate_limit_steer=True,
-        )
-    except TrainingSessionError as exc:
-        raise _http_for_session_error(exc) from exc
-    await _publish_seq(org_id, updated)
-    return _snapshot(updated, current_user)
-
-
-@router.post("/sessions/{session_id}/options")
-async def set_options(
-    session_id: str,
-    body: OptionsBody,
-    org_id: int = Query(...),
-    current_user: User = Depends(get_current_user),
-):
-    """Replace topic chips."""
-    if len(body.options) > MAX_TOPIC_OPTIONS:
-        raise HTTPException(status_code=400, detail="Too many topic options")
-    session = await _owner_session(org_id, session_id, current_user)
-    options = [item.model_dump() for item in body.options]
-    try:
-        updated = await bump_and_save(session, extra={"topic_options": options}, rate_limit_steer=True)
-    except TrainingSessionError as exc:
-        raise _http_for_session_error(exc) from exc
-    await _publish_seq(org_id, updated)
-    return _snapshot(updated, current_user)
 
 
 @router.post("/sessions/{session_id}/pause")

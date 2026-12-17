@@ -46,7 +46,11 @@ from services.monitoring.module_activity import track_module_activity
 from services.infrastructure.http.llm_http_errors import is_user_llm_limit_error
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 from utils.auth import get_current_user_or_api_key, is_superadmin
-from utils.chinese_language_policy import coerce_generation_language, guard_user_visible
+from utils.chinese_language_policy import (
+    coerce_generation_language,
+    coerce_secondary_language,
+    guard_user_visible,
+)
 from utils.db.session_open import system_rls_session
 
 from .helpers import check_endpoint_rate_limit, get_rate_limit_identifier
@@ -124,7 +128,7 @@ def _build_workflow_kwargs(req: GenerateRequest, prepared: dict[str, Any]) -> di
             else (req.generation_instructions or "").strip() or None
         ),
         "is_learning_sheet": prepared.get("is_learning_sheet"),
-        "secondary_language": getattr(req, "secondary_language", None),
+        "secondary_language": prepared["secondary_language"],
     }
 
 
@@ -203,6 +207,7 @@ async def _prepare_generate_graph(
         "endpoint_path": endpoint_path,
         "generation_instructions": understood.generation_instructions,
         "is_learning_sheet": understood.is_learning_sheet,
+        "secondary_language": coerce_secondary_language(getattr(req, "secondary_language", None), language),
         "req": req,
         "current_user": current_user,
         "http_request": request,
@@ -437,7 +442,7 @@ async def generate_graph(
     request: Request,
     x_language: Optional[str] = None,
     current_user: Optional[User] = Depends(get_current_user_or_api_key),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Generate graph specification from user prompt using selected LLM model (async).
@@ -507,7 +512,7 @@ async def generate_graph_stream(
     request: Request,
     x_language: Optional[str] = None,
     current_user: Optional[User] = Depends(get_current_user_or_api_key),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     SSE stream: phase events (accepted/waiting/streaming) + final complete payload.

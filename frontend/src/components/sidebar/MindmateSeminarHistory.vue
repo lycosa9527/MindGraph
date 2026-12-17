@@ -164,12 +164,14 @@ function withoutUnjoinableRows(rows: CollabSessionRow[]): CollabSessionRow[] {
 async function pruneStaleLocalSessions(): Promise<void> {
   const orgKeys = new Set(orgSessions.value.map((s) => normalizeCode(s.code)))
   const survivors: CollabSessionRow[] = []
+  const dropCodes: string[] = []
   for (const row of localSessions.value) {
     const key = normalizeCode(row.code)
     if (
       wasMindmateSeminarCodeRecentlyEnded(row.code) ||
       isMindmateSeminarCodeUnjoinable(row.code)
     ) {
+      dropCodes.push(row.code)
       continue
     }
     if (orgKeys.has(key)) {
@@ -182,15 +184,21 @@ async function pruneStaleLocalSessions(): Promise<void> {
         `/api/mindmate/seminar/status?code=${encodeURIComponent(formatted)}`
       )
       if (!response.ok) {
+        dropCodes.push(row.code)
         continue
       }
       const status = (await response.json()) as { live?: boolean }
       if (status.live) {
         survivors.push({ ...row, live: true })
+      } else {
+        dropCodes.push(row.code)
       }
     } catch {
       survivors.push(row)
     }
+  }
+  for (const code of dropCodes) {
+    dropLiveCollabRoom(code)
   }
   if (survivors.length !== localSessions.value.length) {
     localSessions.value = survivors

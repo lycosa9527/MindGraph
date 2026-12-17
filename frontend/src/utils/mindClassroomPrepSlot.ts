@@ -14,13 +14,25 @@ export type MindClassroomPrepSettings = {
   tour_scope: string
   slide_style: string
   audience_level: string
-  language: 'zh' | 'en'
+  language: string
   llm_model: string
 }
 
-export function classroomPrepLanguage(raw: string | null | undefined): 'zh' | 'en' {
-  const cleaned = (raw || 'zh').trim().toLowerCase()
-  return cleaned.startsWith('zh') ? 'zh' : 'en'
+export function classroomPrepLanguage(raw: string | null | undefined): string {
+  const cleaned = (raw || 'zh').trim().toLowerCase().replace(/_/g, '-')
+  if (
+    cleaned === 'zh-tw' ||
+    cleaned === 'zh-hk' ||
+    cleaned === 'zh-mo' ||
+    cleaned === 'zh-hant' ||
+    cleaned.startsWith('zh-hant-')
+  ) {
+    return 'zh-hant'
+  }
+  if (cleaned === 'zh' || cleaned === 'zh-cn' || cleaned === 'zh-hans' || cleaned === 'zh-sg') {
+    return 'zh'
+  }
+  return cleaned || 'zh'
 }
 
 export type MindClassroomPrepSnapshot = {

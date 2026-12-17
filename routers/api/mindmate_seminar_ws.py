@@ -12,11 +12,13 @@ import asyncio
 import json
 import logging
 import os
+from contextlib import suppress
 from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
 from models.domain.auth import User
+from services.features.mindmate_seminar.face_chat_files import face_chat_join_state
 from services.features.mindmate_seminar.manager_access import get_mindmate_seminar_manager
 from services.features.mindmate_seminar.member_record import record_collab_member
 from services.features.mindmate_seminar.message_cursor import read_latest_collab_message_id
@@ -66,6 +68,7 @@ from utils.ws_limits import (
     DEFAULT_MAX_WS_MESSAGES_PER_SECOND,
     DEFAULT_MAX_WS_TEXT_BYTES,
     MAX_COLLAB_INBOUND_JSON_DEPTH,
+    WS_CLIENT_GONE_ERRORS,
     WebsocketMessageRateLimiter,
     collab_json_exceeds_depth,
     inbound_text_exceeds_limit,
@@ -80,13 +83,10 @@ SEMINAR_SOCKET_INGRESS = frozenset({"ping", "socket_ping", "read"})
 
 _WRITER_SEND_TIMEOUT_SEC = 5.0
 _WRITER_SEND_ERRORS = (
+    *WS_CLIENT_GONE_ERRORS,
     TimeoutError,
-    ConnectionError,
-    OSError,
-    RuntimeError,
     AssertionError,
     TypeError,
-    WebSocketDisconnect,
 )
 
 
@@ -130,10 +130,8 @@ def _closed_socket_runtime_error(exc: BaseException) -> bool:
 
 async def _close_websocket(websocket: WebSocket, code: int, reason: str) -> None:
     """Close the socket. A client that already left is not an application error."""
-    try:
+    with suppress(*WS_CLIENT_GONE_ERRORS):
         await websocket.close(code=code, reason=reason)
-    except (RuntimeError, OSError, WebSocketDisconnect):
-        return
 
 
 async def _abort_join(
@@ -422,6 +420,9 @@ async def mindmate_seminar_websocket(websocket: WebSocket, code: str) -> None:
             }
             if resume_token:
                 joined_payload["resume_token"] = resume_token
+            face_chat = await face_chat_join_state(session)
+            if face_chat is not None:
+                joined_payload["face_chat"] = face_chat
             # Queue the baseline before fan-out is accepted, so a live
             # user_message cannot land ahead of an older snapshot.
             _send_client(handle, joined_payload)

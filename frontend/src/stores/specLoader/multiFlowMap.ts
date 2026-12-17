@@ -132,6 +132,7 @@ export function recalculateMultiFlowMapLayout(
 
   // Extract event, causes, and effects from current nodes
   const eventNode = nodes.find((n) => n.id === MULTI_FLOW_EVENT_NODE_ID || n.type === 'topic')
+  if (!eventNode) return nodes
   const causeNodes = nodes
     .filter((n) => isMultiFlowCauseNode(n))
     .sort((a, b) => readMultiFlowIndex(a) - readMultiFlowIndex(b))
@@ -139,10 +140,8 @@ export function recalculateMultiFlowMapLayout(
     .filter((n) => isMultiFlowEffectNode(n))
     .sort((a, b) => readMultiFlowIndex(a) - readMultiFlowIndex(b))
 
-  const event = eventNode
-    ? textWithIconAdornment(learningSheetLayoutText(eventNode), adornments[eventNode.id])
-    : ''
-  const eventSecondary = eventNode ? learningSheetLayoutSecondary(eventNode).trim() : ''
+  const event = textWithIconAdornment(learningSheetLayoutText(eventNode), adornments[eventNode.id])
+  const eventSecondary = learningSheetLayoutSecondary(eventNode).trim()
 
   // Layout constants
   const centerX = DEFAULT_CENTER_X
@@ -167,11 +166,7 @@ export function recalculateMultiFlowMapLayout(
     return height
   }
 
-  const topicImageWidth = imageColumnWidth(
-    eventNode?.id ?? MULTI_FLOW_EVENT_NODE_ID,
-    nodeDimensions,
-    imageNodeIds
-  )
+  const topicImageWidth = imageColumnWidth(eventNode.id, nodeDimensions, imageNodeIds)
   const topicFontSize =
     typeof eventNode?.style?.fontSize === 'number'
       ? eventNode.style.fontSize
@@ -190,7 +185,9 @@ export function recalculateMultiFlowMapLayout(
       )
     : 0
   const actualTopicWidth = Math.max(
-    topicNodeWidth ?? estimateMultiFlowTopicWidth(event, eventNode?.style),
+    topicNodeWidth != null && Number.isFinite(topicNodeWidth) && topicNodeWidth > 0
+      ? topicNodeWidth
+      : estimateMultiFlowTopicWidth(event, eventNode.style),
     glossTopicWidth,
     topicImageWidth
   )
@@ -248,74 +245,41 @@ export function recalculateMultiFlowMapLayout(
   const causeYPositions = stackColumnYPositions(causeIds)
   const effectYPositions = stackColumnYPositions(effectIds)
 
-  const result: DiagramNode[] = []
-
-  // Event node - preserve style from original
-  const eventStyle = eventNode?.style ? { ...eventNode.style } : undefined
-  result.push({
-    id: MULTI_FLOW_EVENT_NODE_ID,
-    text: event,
-    ...(eventSecondary ? { textSecondary: eventSecondary } : {}),
-    type: 'topic',
-    position: { x: topicLeftEdge, y: centerY - getH(MULTI_FLOW_EVENT_NODE_ID) / 2 },
-    ...(eventStyle && { style: eventStyle }),
-  })
-
-  // Causes — keep ids; restamp column index for color / stack order.
-  causeNodes.forEach((node, index) => {
-    const color = thinkingMapStampedBranchColor(index)
-    const causeStyle = {
-      ...(node.style || {}),
-      width: uniformColumnWidth,
-      minWidth: uniformColumnWidth,
-      backgroundColor: node.style?.backgroundColor || color.fill,
-      borderColor: node.style?.borderColor || color.border,
-    }
-    result.push({
-      ...node,
-      id: node.id,
-      text: node.text,
-      type: 'flow',
-      position: {
-        x: topicLeftEdge - arrowSpacing - uniformColumnWidth,
-        y: causeYPositions[index],
-      },
-      data: stampMultiFlowData('cause', index, {
-        ...node.data,
-        [MULTI_FLOW_UID_DATA_KEY]: node.id,
-      }),
-      style: causeStyle,
+  function placeColumn(
+    column: DiagramNode[],
+    role: 'cause' | 'effect',
+    x: number,
+    ys: number[]
+  ): DiagramNode[] {
+    return column.map((node, index) => {
+      const color = thinkingMapStampedBranchColor(index)
+      return {
+        ...node,
+        type: 'flow',
+        position: { x, y: ys[index] },
+        data: stampMultiFlowData(role, index, { ...node.data, [MULTI_FLOW_UID_DATA_KEY]: node.id }),
+        style: {
+          ...node.style,
+          width: uniformColumnWidth,
+          minWidth: uniformColumnWidth,
+          backgroundColor: node.style?.backgroundColor || color.fill,
+          borderColor: node.style?.borderColor || color.border,
+        },
+      }
     })
-  })
+  }
 
-  // Effects — keep ids; restamp column index for color / stack order.
-  effectNodes.forEach((node, index) => {
-    const color = thinkingMapStampedBranchColor(index)
-    const effectStyle = {
-      ...(node.style || {}),
-      width: uniformColumnWidth,
-      minWidth: uniformColumnWidth,
-      backgroundColor: node.style?.backgroundColor || color.fill,
-      borderColor: node.style?.borderColor || color.border,
-    }
-    result.push({
-      ...node,
-      id: node.id,
-      text: node.text,
-      type: 'flow',
-      position: {
-        x: topicRightEdge + arrowSpacing,
-        y: effectYPositions[index],
-      },
-      data: stampMultiFlowData('effect', index, {
-        ...node.data,
-        [MULTI_FLOW_UID_DATA_KEY]: node.id,
-      }),
-      style: effectStyle,
-    })
-  })
-
-  return result
+  // The decorated label and hidden answers are measurement inputs, never display text.
+  return [
+    { ...eventNode, position: { x: topicLeftEdge, y: centerY - getH(eventNode.id) / 2 } },
+    ...placeColumn(
+      causeNodes,
+      'cause',
+      topicLeftEdge - arrowSpacing - uniformColumnWidth,
+      causeYPositions
+    ),
+    ...placeColumn(effectNodes, 'effect', topicRightEdge + arrowSpacing, effectYPositions),
+  ]
 }
 
 /**

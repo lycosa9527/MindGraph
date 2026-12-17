@@ -27,7 +27,6 @@ import {
   bubbleMapChildrenRadius,
   polarToPosition,
   ringNodeDiskRadius,
-  ringNodeOutlinePackR,
   ringNodePlacement,
 } from '@/utils/layout/radial'
 import { textWithIconAdornment } from '@/utils/mindMapAdornments'
@@ -36,7 +35,6 @@ import {
   MIND_MAP_TEXT_LINE_HEIGHT,
   measureThinkingMapLabelBlockPx,
 } from '@/utils/mindMapTextWrap'
-import type { NodeShape } from '@/utils/nodeShapeStyle'
 import { thinkingMapStampedBranchColor } from '@/utils/thinkingMapChrome'
 
 import { learningSheetLayoutSecondary, learningSheetLayoutText } from './mindMapLearningSheet'
@@ -124,15 +122,16 @@ function attributeBubbleRadius(
       Math.sqrt(boxWidth * boxWidth + boxHeight * boxHeight) / 2 + ATTRIBUTE_RADIUS_PADDING
     )
   }
-  return growRadiusForSecondary(Math.max(DEFAULT_CONTEXT_RADIUS, radius), secondary, fontSize)
+  return growRadiusForSecondary(
+    Math.max(DEFAULT_CONTEXT_RADIUS, radius),
+    secondary,
+    fontSize,
+    fontFamily
+  )
 }
 
 function defaultContextBubbleRadiusFromText(text: string, secondary?: string): number {
   return attributeBubbleRadius(text, CONTEXT_FONT_SIZE, false, DIAGRAM_NODE_FONT_STACK, secondary)
-}
-
-function bubbleShapePacksAsBox(shape: NodeShape | undefined): boolean {
-  return shape === 'rectangle' || shape === 'rounded' || shape === 'underline'
 }
 
 /**
@@ -195,38 +194,35 @@ export function recalculateBubbleMapLayout(
   const uniformRadius =
     bubbleNodes.length > 0 ? Math.max(DEFAULT_CONTEXT_RADIUS, ...radii) : DEFAULT_CONTEXT_RADIUS
 
-  const topicPackR = ringNodeOutlinePackR(topicStyle?.nodeShape, topicR, topicMeasured)
-  let childPackR = 0
-  for (const node of bubbleNodes) {
-    childPackR = Math.max(
-      childPackR,
-      ringNodeOutlinePackR(node.style?.nodeShape, uniformRadius, nodeDimensions[node.id])
+  const topicPlacement = ringNodePlacement(
+    topicStyle?.nodeShape,
+    topicR,
+    topicMeasured,
+    Boolean(topicNode && adornments[topicNode.id]?.imageUrl)
+  )
+  const placements = bubbleNodes.map((node) =>
+    ringNodePlacement(
+      node.style?.nodeShape,
+      uniformRadius,
+      nodeDimensions[node.id],
+      Boolean(adornments[node.id]?.imageUrl)
     )
-  }
-  if (childPackR <= 0) childPackR = uniformRadius
-  const packCustom =
-    topicPackR !== topicR ||
-    childPackR !== uniformRadius ||
-    bubbleShapePacksAsBox(topicStyle?.nodeShape) ||
-    bubbleNodes.some((node) => bubbleShapePacksAsBox(node.style?.nodeShape))
+  )
+  const childPackR = nodeCount ? Math.max(...placements.map(({ packR }) => packR)) : uniformRadius
   const childrenRadius = bubbleMapChildrenRadius(
     nodeCount,
     topicR,
     uniformRadius,
     uniformRadius,
     BUBBLE_TOPIC_TO_RING_GAP,
-    packCustom ? { packAsBox: true, topicPackR, childPackR } : undefined
+    { packAsBox: true, topicPackR: topicPlacement.packR, childPackR }
   )
 
   const result: DiagramNode[] = []
 
   if (topicNode) {
     const { noWrap: _noWrap, size: _topicSize, ...restStyle } = topicNode.style ?? {}
-    const {
-      halfX: topicHalfX,
-      halfY: topicHalfY,
-      packed: topicPacked,
-    } = ringNodePlacement(topicStyle?.nodeShape, topicR, topicMeasured)
+    const { halfX: topicHalfX, halfY: topicHalfY, packed: topicPacked } = topicPlacement
     result.push({
       ...topicNode,
       position: { x: Math.round(centerX - topicHalfX), y: Math.round(centerY - topicHalfY) },
@@ -244,11 +240,7 @@ export function recalculateBubbleMapLayout(
   }
 
   bubbleNodes.forEach((node, index) => {
-    const {
-      halfX: bubbleHalfX,
-      halfY: bubbleHalfY,
-      packed: bubblePacked,
-    } = ringNodePlacement(node.style?.nodeShape, uniformRadius, nodeDimensions[node.id])
+    const { halfX: bubbleHalfX, halfY: bubbleHalfY, packed: bubblePacked } = placements[index]
     const { x, y } = polarToPosition(
       index,
       nodeCount,
@@ -263,6 +255,7 @@ export function recalculateBubbleMapLayout(
     const { size: _bubbleSize, noWrap: _bubbleNoWrap, ...bubbleRest } = node.style ?? {}
     result.push({
       ...node,
+      type: 'bubble',
       position: pos,
       data: stampBubbleAttributeData(index, {
         ...node.data,

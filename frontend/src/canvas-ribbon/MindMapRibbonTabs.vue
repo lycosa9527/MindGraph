@@ -7,6 +7,7 @@ import MmToolbarLabel from '@/components/canvas/MmToolbarLabel.vue'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useLearningAiGate } from '@/composables/learningSpace/useLearningAiGate'
 import { useAuthStore } from '@/stores'
+import { isTeacherOffline } from '@/teacher/runtime'
 
 import MindMapRibbonAiMark from './MindMapRibbonAiMark.vue'
 import './mindMapRibbonTabs.css'
@@ -42,6 +43,7 @@ const { showCanvasAiFeatures } = useLearningAiGate()
 const visibleTabs = computed(() => {
   return MIND_MAP_RIBBON_TABS.filter((tab) => {
     if (authStore.user?.role === 'student' && tab === 'research') return false
+    if (isTeacherOffline() && tab === 'research') return false
     if (!showCanvasAiFeatures.value && tab === 'ai') return false
     return true
   })

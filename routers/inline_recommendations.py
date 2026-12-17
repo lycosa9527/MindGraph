@@ -177,7 +177,7 @@ async def start_inline_recommendations(
     req: InlineRecommendationsStartRequest,
     request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Start inline recommendations on Express.

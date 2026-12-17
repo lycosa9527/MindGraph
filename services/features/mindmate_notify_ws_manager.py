@@ -22,7 +22,7 @@ from services.features import workshop_chat_presence_store
 from services.features.workshop_chat_presence_store import PRESENCE_SOURCE_NOTIFY
 from services.features.ws_redis_fanout_config import is_ws_fanout_enabled
 from services.features.ws_redis_fanout_publish_core import publish_chat_fanout_async
-from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from utils.ws_limits import WS_PUSH_SEND_ERRORS
 
 logger = logging.getLogger(__name__)
 
@@ -43,7 +43,7 @@ class MindmateNotifyWsManager:
             try:
                 if previous.client_state == WebSocketState.CONNECTED:
                     await previous.close(code=4003, reason="replaced_by_new_session")
-            except BACKGROUND_INFRA_ERRORS as exc:
+            except WS_PUSH_SEND_ERRORS as exc:
                 logger.debug("[MindmateNotifyWS] close superseded failed: %s", exc)
 
     async def disconnect(
@@ -238,7 +238,7 @@ class MindmateNotifyWsManager:
                 return False
             await websocket.send_text(data)
             return True
-        except BACKGROUND_INFRA_ERRORS as exc:
+        except WS_PUSH_SEND_ERRORS as exc:
             logger.debug("[MindmateNotifyWS] send failed user=%s: %s", user_id, exc)
             return False
 

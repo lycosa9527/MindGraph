@@ -116,6 +116,7 @@ describe("MindGraph presence marker", () => {
     expect(entry.matches).toEqual([
       "https://mg.mindspringedu.com/*",
       "https://www.mindspringedu.com/*",
+      "https://bayi.mindspringedu.com/*",
       "https://test.mindspringedu.com/*",
       "http://localhost:9527/*",
       "http://127.0.0.1:9527/*",
@@ -141,5 +142,17 @@ describe("MindGraph presence marker", () => {
     expect(web).toContain(`'${EVENT}'`);
     expect(script).toContain(`"${ATTR}"`);
     expect(script).toContain(`"${EVENT}"`);
+  });
+
+  it("forwards the account language the site publishes", () => {
+    const web = fs.readFileSync(
+      path.resolve(repoRoot, "frontend/src/utils/extensionAccountLanguage.ts"),
+      "utf8",
+    );
+    const script = fs.readFileSync(scriptPath, "utf8");
+    expect(web).toContain("'data-mindgraph-account-language'");
+    expect(web).toContain("'mindgraph-account-language'");
+    expect(script).toContain('"data-mindgraph-account-language"');
+    expect(script).toContain('"mindgraph-account-language"');
   });
 });

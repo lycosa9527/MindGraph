@@ -33,7 +33,7 @@ async def create_bookmark(
     document_id: int,
     data: BookmarkCreate,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Create or update a bookmark for a document page.
@@ -82,7 +82,7 @@ async def create_bookmark(
 async def get_recent_bookmarks(
     limit: int = Query(50, ge=1, le=100),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Get recent bookmarks for the current user.
@@ -101,7 +101,7 @@ async def get_bookmark(
     document_id: int,
     page_number: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Get bookmark for a specific document page.
@@ -129,7 +129,7 @@ async def get_bookmark(
 async def get_bookmark_by_uuid(
     bookmark_uuid: str,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Get bookmark by UUID.
@@ -161,7 +161,7 @@ async def get_bookmark_by_uuid(
 async def delete_bookmark(
     bookmark_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Delete a bookmark.

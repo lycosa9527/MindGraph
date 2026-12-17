@@ -58,17 +58,17 @@ def bind_system_bootstrap_rls(request: Request) -> None:
 
 
 def bind_system_bootstrap_rls_dependency(request: Request) -> None:
-    """FastAPI dependency — declare before ``Depends(get_async_db)``."""
+    """FastAPI dependency — declare before ``Depends(get_async_db, scope="function")``."""
     bind_system_bootstrap_rls(request)
 
 
 def bind_public_org_list_rls_dependency(request: Request) -> None:
-    """Registration org dropdown — declare before ``Depends(get_async_db)``."""
+    """Registration org dropdown — declare before ``Depends(get_async_db, scope="function")``."""
     bind_public_org_list_rls(request)
 
 
 def bind_dashboard_rls_dependency(request: Request) -> None:
-    """National data center stats — declare before ``Depends(get_async_db)``."""
+    """National data center stats — declare before ``Depends(get_async_db, scope="function")``."""
     bind_dashboard_rls(request)
 
 
@@ -76,7 +76,7 @@ def bind_mindbot_callback_rls_from_path_dependency(
     request: Request,
     public_callback_token: str = Path(..., min_length=8, max_length=64),
 ) -> None:
-    """MindBot token route — set mindbot_service RLS before ``Depends(get_async_db)``."""
+    """MindBot token route — set mindbot_service RLS before ``Depends(get_async_db, scope="function")``."""
     token = public_callback_token.strip()
     bind_mindbot_callback_rls(
         request,

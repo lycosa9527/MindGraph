@@ -186,6 +186,7 @@ function onHandlePointerMove(event: PointerEvent): void {
 
 function finishHandleGesture(event: PointerEvent): void {
   if (dragPointerId.value !== event.pointerId) return
+  if (event.pointerType === 'mouse' && event.type === 'pointerup' && event.button !== 0) return
   const moved = dragMoved.value
   const live = associationCurveDrag.value
   dragPointerId.value = null

@@ -10,6 +10,7 @@ from sqlalchemy.orm import selectinload
 
 from models.domain.training import TrainingCourse
 from models.domain.user_dropdown import UserDropdownItem, generate_user_dropdown_id
+from services.features.training.courses.published import is_published
 from services.features.training.courses.repository import get_course
 from services.features.training.courses.serialize import localized_text, serialize_course
 
@@ -160,14 +161,14 @@ def menu_payload(items: list[UserDropdownItem], courses: list[TrainingCourse], l
 
 
 def public_menu_payload(items: list[UserDropdownItem], locale: str) -> dict[str, Any]:
-    """Signed-in menu: only functions that already link a course."""
-    linked = [item for item in items if item.course_id]
+    """Signed-in menu: only functions that link a published course."""
+    linked = [item for item in items if item.course_id and item.course is not None and is_published(item.course)]
     return {"items": [serialize_menu_item(item, locale) for item in linked]}
 
 
 def course_for_item(item: UserDropdownItem, locale: str) -> dict[str, Any]:
     """Walkthrough payload for a linked course."""
     course = item.course
-    if course is None or not item.course_id:
+    if course is None or not item.course_id or not is_published(course):
         raise ValueError("user_dropdown_course_missing")
-    return serialize_course(course, locale=locale, include_steps=True)
+    return serialize_course(course, locale=locale, include_steps=True, published=True, notes=False)

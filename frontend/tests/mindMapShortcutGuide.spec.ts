@@ -11,6 +11,7 @@ import {
   MIND_MAP_SHORTCUT_GUIDE_WIRED_ROW_IDS,
   resolveDiagramShortcutGuideRows,
   resolveMindMapShortcutGuideRows,
+  shortcutGuideHintKey,
   shortcutGuideRowsForBilingual,
 } from '@/config/mindMapShortcutGuide'
 
@@ -198,6 +199,29 @@ describe('mindMapShortcutGuide parity', () => {
 
     const normal = resolveMindMapShortcutGuideRows(false)
     expect(normal.map((row) => row.id)).toEqual(MIND_MAP_SHORTCUT_GUIDE_ROWS.map((row) => row.id))
+  })
+
+  it('uses Ctrl box-select only where slash owns the plain drag', () => {
+    const multi = MIND_MAP_SHORTCUT_GUIDE_ROWS.find((row) => row.id === 'multiSelect')
+    const pan = MIND_MAP_SHORTCUT_GUIDE_ROWS.find((row) => row.id === 'canvasPan')
+    if (multi?.kind !== 'hint' || pan?.kind !== 'hint') throw new Error('missing hint rows')
+    expect(shortcutGuideHintKey(multi, 'mouse')).toBe('canvas.shortcutGuide.multiSelectHint')
+    expect(shortcutGuideHintKey(multi, 'board')).toBe('canvas.shortcutGuide.multiSelectHint')
+    expect(shortcutGuideHintKey(multi, 'laptop')).toBe('canvas.shortcutGuide.multiSelectHintLaptop')
+    expect(shortcutGuideHintKey(multi, 'mobile')).toBe('canvas.shortcutGuide.multiSelectHintLaptop')
+    expect(shortcutGuideHintKey(pan, 'mouse')).toBe('canvas.gestureGuide.panHintMouse')
+    expect(shortcutGuideHintKey(pan, 'mobile')).toBe('canvas.gestureGuide.panHintMobile')
+    expect(shortcutGuideHintKey(pan, 'laptop')).toBe('canvas.gestureGuide.panHintWithWheel')
+    expect(shortcutGuideHintKey(pan, 'board')).toBe('canvas.gestureGuide.panHintWithWheel')
+    const copy = MIND_MAP_SHORTCUT_GUIDE_ROWS.find((row) => row.id === 'copy')
+    const cut = MIND_MAP_SHORTCUT_GUIDE_ROWS.find((row) => row.id === 'cut')
+    const paste = MIND_MAP_SHORTCUT_GUIDE_ROWS.find((row) => row.id === 'paste')
+    expect(copy?.kind).toBe('keys')
+    expect(cut?.kind).toBe('keys')
+    expect(paste?.kind).toBe('keys')
+    if (copy?.kind === 'keys') expect(copy.keys).toEqual(['Ctrl+C'])
+    if (cut?.kind === 'keys') expect(cut.keys).toEqual(['Ctrl+X'])
+    if (paste?.kind === 'keys') expect(paste.keys).toEqual(['Ctrl+V'])
   })
 })
 

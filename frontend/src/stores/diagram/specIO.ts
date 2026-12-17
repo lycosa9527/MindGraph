@@ -9,7 +9,6 @@ import {
   nodeHasMindMapThemeColors,
 } from '@/config/mindMapThemes'
 import { applyRainbowMindMapColors, isRainbowMindMapTheme } from '@/config/mindMapVibrantThemes'
-import { attachRemainingSecondary } from '@/diagramBilingual/attachRest'
 import { preloadDiagramLanguageCatalogs } from '@/diagramBilingual/insertLabel'
 import { readDiagramLanguages } from '@/diagramBilingual/mirror'
 import type { Connection, DiagramData, DiagramNode, DiagramType } from '@/types'
@@ -30,7 +29,9 @@ import {
   clearLlmExportAttribution,
   readLlmExportAttribution,
 } from '@/utils/llmExportWatermark'
+import { readMindMapAdornments } from '@/utils/mindMapAdornments'
 import { isMindMapV2FamilyMode, resolveSessionMindMapCanvasMode } from '@/utils/mindMapCanvasMode'
+import { materializeImportedMindMapAssociations } from '@/utils/mindMapFileImportAssociations'
 import { scheduleMindMapRelayoutWhenFontsLoad } from '@/utils/mindMapFontRelayout'
 import {
   collapseDuplicateMindMapNodes,
@@ -52,7 +53,12 @@ import {
   recalculateBubbleMapLayout,
   recalculateTreeMapLayout,
 } from '../specLoader'
-import { collectFlowMapSpecFromNodes } from '../specLoader/flowMapSubsteps'
+import type { DoubleBubbleMeasureHint } from '../specLoader/doubleBubbleMap'
+import {
+  collectFlowMapSpecFromNodes,
+  orderFlowStepNodes,
+  resolveFlowMapOrientation,
+} from '../specLoader/flowMapSubsteps'
 import {
   learningSheetLayoutSecondary,
   learningSheetLayoutText,
@@ -168,7 +174,6 @@ export function useSpecIOSlice(ctx: DiagramContext) {
       preferLaidOutMindMapNodes: options?.preferLaidOutMindMapNodes,
       mindMapCanvasMode: sessionCanvasMode,
     })
-    attachRemainingSecondary(diagramTypeValue, result.nodes, spec)
     preloadDiagramLanguageCatalogs(spec.languages)
 
     const savedCanvas = Array.isArray(spec.nodes) && spec.nodes.length > 0
@@ -254,7 +259,7 @@ export function useSpecIOSlice(ctx: DiagramContext) {
         ctx.mindMapNodeHeights.value = restacked.heights
         ctx.mindMapTopicActualWidth.value = restacked.topicWidth
         ctx.mindMapTopicBranchGaps.value = restacked.gaps
-        scheduleMindMapRelayoutWhenFontsLoad(() => ctx.scheduleMindMapRecalc())
+        scheduleMindMapRelayoutWhenFontsLoad(ctx.scheduleMindMapRecalc)
       }
 
       if (nodesToStore.length > 0) {
@@ -291,28 +296,25 @@ export function useSpecIOSlice(ctx: DiagramContext) {
     }
     if (diagramTypeValue === 'flow_map') {
       const topic = nodesToStore.find((n) => n.id === 'flow-topic')
-      const topicData = (topic?.data as Record<string, unknown> | undefined) ?? {}
-      const topicOri = topicData.orientation
+      const topicOri = topic?.data?.orientation
       const specOri = spec.orientation
-      const resolved =
+      const orientation =
         topicOri === 'vertical' || topicOri === 'horizontal'
           ? topicOri
           : specOri === 'vertical' || specOri === 'horizontal'
             ? specOri
-            : undefined
-      const arrangement = resolveFlowMapSubstepArrangement(topic, spec as Record<string, unknown>)
-      if (topic) {
-        const nextData: Record<string, unknown> = { ...topicData }
-        let dirty = false
-        if (resolved && topicOri !== resolved) {
-          nextData.orientation = resolved
-          dirty = true
-        }
-        if (topicData.substepArrangement !== arrangement) {
-          nextData.substepArrangement = arrangement
-          dirty = true
-        }
-        if (dirty) topic.data = nextData
+            : resolveFlowMapOrientation(topic, orderFlowStepNodes(nodesToStore))
+      const substepArrangement = resolveFlowMapSubstepArrangement(topic, spec)
+      result.metadata = { ...result.metadata, orientation, substepArrangement }
+      if (
+        topic &&
+        (topicOri !== orientation || topic.data?.substepArrangement !== substepArrangement)
+      ) {
+        nodesToStore = nodesToStore.map((node) =>
+          node === topic
+            ? { ...node, data: { ...node.data, orientation, substepArrangement } }
+            : node
+        )
       }
     }
 
@@ -373,6 +375,7 @@ export function useSpecIOSlice(ctx: DiagramContext) {
               '_import_hints',
               '_import_cmap_fit_view_pending',
               '_import_cmap_measured_relax_pending',
+              '_mindmap_import_associations',
               '_doubleBubbleMapNodeSizes',
               '_doubleBubbleMeasureHints',
               'secondary',
@@ -392,6 +395,7 @@ export function useSpecIOSlice(ctx: DiagramContext) {
 
     if (diagramTypeValue === 'mindmap' || diagramTypeValue === 'mind_map') {
       if (ctx.data.value) {
+        materializeImportedMindMapAssociations(ctx.data.value, spec._mindmap_import_associations)
         hydrateMindMapCanvasStylesOnLoad(ctx.data.value, sessionCanvasMode)
         resyncMindMapConnectionStrokeColorsForActiveMode(
           diagramTypeValue,
@@ -459,37 +463,26 @@ export function useSpecIOSlice(ctx: DiagramContext) {
       id: n.id,
       text: learningSheetLayoutText(n).trim(),
     }))
-    const radiusFromDom = (nodeId: string): number | undefined => {
-      const d = ctx.nodeDimensions.value[nodeId]
-      if (!d || d.width <= 0 || d.height <= 0) return undefined
-      return Math.max(d.width, d.height) / 2
+    // `size` is the original diameter. Painted capsules and ovals are wider;
+    // feeding their DOM width back as the diameter grows blanks on every rebuild.
+    const savedRadius = (node: DiagramNode): number | undefined => {
+      const size = node.style?.size
+      if (size != null && size > 0) return size / 2
+      const box = ctx.nodeDimensions.value[node.id] ?? node.style
+      if (!box?.width || !box.height) return undefined
+      return Math.min(box.width, box.height) / 2
     }
 
-    const getRadius = (n: { style?: { size?: number; width?: number; height?: number } }) => {
-      const s = n.style?.size
-      if (s != null && s > 0) return s / 2
-      const w = n.style?.width
-      const h = n.style?.height
-      if (w != null && h != null) return Math.min(w, h) / 2
-      return undefined
-    }
-
-    const mergedRadius = (nodeId: string, n: (typeof nodes)[0] | undefined): number | undefined => {
-      const domR = radiusFromDom(nodeId)
-      if (domR != null && domR > 0) return domR
-      return n != null ? getRadius(n) : undefined
-    }
-
-    const _doubleBubbleMeasureHints: Record<string, { fontSize?: number; fontWeight?: string }> = {}
+    const _doubleBubbleMeasureHints: Record<string, DoubleBubbleMeasureHint> = {}
 
     function addMeasureHint(nodeId: string, n: (typeof nodes)[0] | undefined): void {
       if (!n?.style) return
-      const fontSize = n.style.fontSize
-      const fontWeight = n.style.fontWeight
-      if (fontSize == null && fontWeight == null) return
-      const hint: { fontSize?: number; fontWeight?: string } = {}
+      const { fontSize, fontWeight, fontFamily } = n.style
+      if (fontSize == null && fontWeight == null && !fontFamily) return
+      const hint: DoubleBubbleMeasureHint = {}
       if (fontSize != null) hint.fontSize = fontSize
       if (fontWeight != null) hint.fontWeight = fontWeight
+      if (fontFamily) hint.fontFamily = fontFamily
       _doubleBubbleMeasureHints[nodeId] = hint
     }
 
@@ -501,19 +494,19 @@ export function useSpecIOSlice(ctx: DiagramContext) {
 
     const _doubleBubbleMapNodeSizes: Record<string, unknown> = {}
     if (leftNode) {
-      const r = mergedRadius(DOUBLE_BUBBLE_LEFT_TOPIC_ID, leftNode)
+      const r = savedRadius(leftNode)
       if (r != null) _doubleBubbleMapNodeSizes['leftTopicR'] = r
     }
     if (rightNode) {
-      const r = mergedRadius(DOUBLE_BUBBLE_RIGHT_TOPIC_ID, rightNode)
+      const r = savedRadius(rightNode)
       if (r != null) _doubleBubbleMapNodeSizes['rightTopicR'] = r
     }
-    const simRadii = simNodes.map((n) => mergedRadius(n.id, n))
+    const simRadii = simNodes.map(savedRadius)
     if (simRadii.some((r) => r != null)) _doubleBubbleMapNodeSizes['simRadii'] = simRadii
-    const leftDiffRadii = leftDiffNodes.map((n) => mergedRadius(n.id, n))
+    const leftDiffRadii = leftDiffNodes.map(savedRadius)
     if (leftDiffRadii.some((r) => r != null))
       _doubleBubbleMapNodeSizes['leftDiffRadii'] = leftDiffRadii
-    const rightDiffRadii = rightDiffNodes.map((n) => mergedRadius(n.id, n))
+    const rightDiffRadii = rightDiffNodes.map(savedRadius)
     if (rightDiffRadii.some((r) => r != null))
       _doubleBubbleMapNodeSizes['rightDiffRadii'] = rightDiffRadii
 
@@ -553,10 +546,18 @@ export function useSpecIOSlice(ctx: DiagramContext) {
     if (!ctx.data.value) return null
     let nodes = ctx.data.value.nodes
     if (ctx.type.value === 'bubble_map' && nodes.length > 0) {
-      nodes = recalculateBubbleMapLayout(nodes, ctx.nodeDimensions.value)
+      nodes = recalculateBubbleMapLayout(
+        nodes,
+        ctx.nodeDimensions.value,
+        readMindMapAdornments(ctx.data.value)
+      )
     }
     if (ctx.type.value === 'tree_map' && nodes.length > 0) {
-      nodes = recalculateTreeMapLayout(nodes, ctx.nodeDimensions.value)
+      nodes = recalculateTreeMapLayout(
+        nodes,
+        ctx.nodeDimensions.value,
+        readMindMapAdornments(ctx.data.value)
+      )
     }
     const spec: Record<string, unknown> = {
       type: ctx.type.value,
@@ -572,7 +573,11 @@ export function useSpecIOSlice(ctx: DiagramContext) {
       spec.substepArrangement = resolveFlowMapSubstepArrangement(topicNode, dataRoot)
     }
     const dataRecord = ctx.data.value as Record<string, unknown>
-    if (ctx.type.value === 'bridge_map' || ctx.type.value === 'tree_map') {
+    if (
+      ctx.type.value === 'bridge_map' ||
+      ctx.type.value === 'tree_map' ||
+      ctx.type.value === 'brace_map'
+    ) {
       if (dataRecord.dimension !== undefined) spec.dimension = dataRecord.dimension
       if (dataRecord.relating_factor !== undefined)
         spec.relating_factor = dataRecord.relating_factor
@@ -666,8 +671,10 @@ export function useSpecIOSlice(ctx: DiagramContext) {
     const orientation = dataRoot.orientation ?? 'horizontal'
     const substepArrangement = resolveFlowMapSubstepArrangement(topicNode, dataRoot)
     const byId = new Map(ctx.data.value.nodes.map((node) => [node.id, node]))
-    const lineOf = (id: string | undefined): string =>
-      String(byId.get(id ?? '')?.textSecondary ?? '').trim()
+    const lineOf = (id: string | undefined): string => {
+      const node = byId.get(id ?? '')
+      return node ? learningSheetLayoutSecondary(node).trim() : ''
+    }
     const secondary = {
       title: String(topicNode?.textSecondary ?? '').trim(),
       steps: collected.steps.map((step) => lineOf(step.id)),

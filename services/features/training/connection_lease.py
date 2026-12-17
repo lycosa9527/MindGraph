@@ -7,6 +7,8 @@ Proprietary License
 
 from __future__ import annotations
 
+from contextlib import suppress
+
 from services.features.training.activity_store import refresh_activity_lease
 from services.features.training.session_store import (
     TrainingSessionError,
@@ -37,7 +39,5 @@ async def refresh_user_connection_lease(user_id: int) -> None:
 
 async def _touch_owner(org_id: int, user_id: int) -> None:
     """Heartbeat when this user owns the org room; ignore everyone else."""
-    try:
+    with suppress(TrainingSessionError):
         await heartbeat(org_id, user_id)
-    except TrainingSessionError:
-        return

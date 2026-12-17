@@ -21,7 +21,7 @@ from models.domain.auth import User
 from models.domain.messages import Language, Messages, get_request_language
 from models.domain.user_api_token import UserAPIToken
 from services.redis.cache.redis_user_token_cache import user_token_cache
-from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from services.utils.error_types import DATABASE_ERRORS
 
 try:
     from services.redis.cache.redis_org_cache import org_cache
@@ -58,7 +58,7 @@ async def _load_user(user_id: int) -> Optional[User]:
         result = await db.execute(select(User).where(User.id == int(user_id)))
         row = result.scalar_one_or_none()
         if row and _redis.available and _redis.user_cache:
-            await _redis.user_cache.cache_user(row)
+            await _redis.user_cache.cache_user_if_absent(row)
         return row
 
 
@@ -149,13 +149,14 @@ async def validate_user_token(
             if not record:
                 raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid or expired token")
             user_id = record.user_id
-            await user_token_cache.set_from_row(token, record)
             record.last_used_at = datetime.now(UTC)
             try:
                 await db.commit()
-            except BACKGROUND_INFRA_ERRORS:
+            except DATABASE_ERRORS:
                 await db.rollback()
                 logger.debug("[UserToken] last_used_at update failed", exc_info=True)
+            else:
+                await user_token_cache.set_from_row(token, record)
 
     user = await _load_user(user_id)
     if not user:

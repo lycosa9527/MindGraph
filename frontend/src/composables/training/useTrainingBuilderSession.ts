@@ -15,22 +15,17 @@ import {
 import { cloneTrainingStep, uploadedSlideSteps } from '@/composables/training/trainingBuilderSteps'
 import { flushPublishedBuilderSpec } from '@/composables/training/trainingCanvasSpec'
 import { requestTrainingModalsClose } from '@/composables/training/trainingCommands'
-import {
-  applyTrainingUiLock,
-  armTrainingUiLock,
-  captureOpenTrainingUiLock,
-  releaseTrainingUiLock,
-  takeArmedTrainingUiLock,
-} from '@/composables/training/trainingUiLock'
+import { clearCopiedOverlay } from '@/composables/training/trainingMarkKeys'
+import { releaseTrainingUiLock } from '@/composables/training/trainingUiLock'
 import { uploadTrainingFile } from '@/composables/training/uploadTrainingFile'
 import { useTrainingAuthoringBind } from '@/composables/training/useTrainingAuthoringBind'
 import { useTrainingBuilderAutosave } from '@/composables/training/useTrainingBuilderAutosave'
 import { useTrainingBuilderHistory } from '@/composables/training/useTrainingBuilderHistory'
+import { useTrainingBuilderPublish } from '@/composables/training/useTrainingBuilderPublish'
 import { useTrainingBuilderSaveStatus } from '@/composables/training/useTrainingBuilderSaveStatus'
 import { useTrainingBuilderThumbs } from '@/composables/training/useTrainingBuilderThumbs'
 import { imageMarkSize, readPictureSize } from '@/config/trainingImageMark'
 import { TRAINING_TEXT_STROKE_NONE } from '@/config/trainingTextBubbles'
-import { TRAINING_MODALS } from '@/config/trainingUiTargets'
 import { useTrainingStore } from '@/stores/training'
 import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
 import type { TrainingCourseStep } from '@/types/training'
@@ -40,7 +35,6 @@ export type TrainingBuilderSessionApi = {
   selectStep: (index: number) => Promise<void>
   addSlide: () => Promise<void>
   removeStep: (index: number) => Promise<void>
-  duplicateStep: (index: number) => Promise<void>
   removeSteps: (indices: number[]) => Promise<void>
   copySteps: (indices: number[]) => TrainingCourseStep[]
   insertStepCopies: (sources: TrainingCourseStep[], at: number) => Promise<void>
@@ -52,10 +46,10 @@ export type TrainingBuilderSessionApi = {
   onAddText: () => void
   previewMove: (delta: number) => Promise<void>
   onTopicsDrop: (pos: { x: number; y: number }) => void
-  onLockArm: () => void
-  onLock: (index: number) => void
   saveLabel: ReturnType<typeof useTrainingBuilderSaveStatus>['saveLabel']
   saveTone: ReturnType<typeof useTrainingBuilderSaveStatus>['saveTone']
+  publishState: ReturnType<typeof useTrainingBuilderPublish>['publishState']
+  publish: () => Promise<void>
 }
 
 export function useTrainingBuilderSession(): TrainingBuilderSessionApi {
@@ -64,10 +58,13 @@ export function useTrainingBuilderSession(): TrainingBuilderSessionApi {
   const route = useRoute()
   const builder = useTrainingBuilderStore()
   const { rememberIfNeeded, persistAllPending } = useTrainingBuilderThumbs()
-  const { flush, markClean, syncState, lastSavedAt, isDirty } = useTrainingBuilderAutosave({
-    persistAllPending,
-  })
+  const { flush, persistBeforeLeave, markClean, syncState, lastSavedAt, isDirty } =
+    useTrainingBuilderAutosave({
+      persistAllPending,
+      onSaved: (course) => rememberPublish(course),
+    })
   const { saveLabel, saveTone } = useTrainingBuilderSaveStatus(syncState, lastSavedAt, isDirty)
+  const { publishState, rememberPublish, publish } = useTrainingBuilderPublish({ flush, isDirty })
 
   useTrainingAuthoringBind()
   requestTrainingModalsClose()
@@ -78,7 +75,6 @@ export function useTrainingBuilderSession(): TrainingBuilderSessionApi {
       selected: builder.selected,
       modal: builder.current?.modal_key ?? null,
       focus: builder.current?.focus_key ?? null,
-      lock: builder.current?.ui_lock ?? null,
     }),
     (next) => {
       if (!next.awake || !builder.courseId || !builder.current) return
@@ -86,19 +82,32 @@ export function useTrainingBuilderSession(): TrainingBuilderSessionApi {
         applyTrainingUiTarget({
           modalKey: next.modal,
           focusKey: next.focus,
-          uiLock: next.lock || next.modal,
+          uiLock: next.modal,
           hostModals: false,
         })
       )
     }
   )
 
+  let pendingSelect: number | null = null
+
+  /** The current slide is captured before leaving it; rapid picks land on the last one asked for. */
   async function selectStep(index: number): Promise<void> {
-    if (index === builder.selected) return
-    await rememberIfNeeded()
-    flushPublishedBuilderSpec()
-    builder.applySelectAwake(index, builder.steps[index])
-    builder.setSelected(index)
+    if (index === (pendingSelect ?? builder.selected)) return
+    const waiting = pendingSelect !== null
+    pendingSelect = index
+    if (waiting) return
+    let next: number
+    try {
+      await rememberIfNeeded()
+      flushPublishedBuilderSpec()
+    } finally {
+      next = pendingSelect ?? index
+      pendingSelect = null
+    }
+    if (next === builder.selected || !builder.steps[next]) return
+    builder.applySelectAwake(builder.steps[next])
+    builder.setSelected(next)
   }
 
   const history = useTrainingBuilderHistory(selectStep)
@@ -107,15 +116,6 @@ export function useTrainingBuilderSession(): TrainingBuilderSessionApi {
     await rememberIfNeeded()
     flushPublishedBuilderSpec()
     const at = builder.insertBlankAfterCurrent()
-    noteBuilderStepsInserted(at, 1)
-    syncBoundBuilderStep(builder.steps)
-  }
-
-  async function duplicateStep(index: number): Promise<void> {
-    if (!builder.steps[index]) return
-    await rememberIfNeeded()
-    flushPublishedBuilderSpec()
-    const at = builder.duplicateStepAt(index)
     noteBuilderStepsInserted(at, 1)
     syncBoundBuilderStep(builder.steps)
   }
@@ -219,14 +219,19 @@ export function useTrainingBuilderSession(): TrainingBuilderSessionApi {
       : t('training.builder.saveFailed')
   }
 
+  let savedMenuLabel = ''
+
   async function save(): Promise<void> {
     builder.setBusy(true)
     try {
       await rememberIfNeeded()
       await flush()
-      const label = await saveTrainingCourseMenu(builder.courseId, builder.menuLabel)
-      builder.setMenuLabel(label)
-      void refreshUserDropdownMenu()
+      if (builder.menuLabel.trim() !== savedMenuLabel) {
+        const label = await saveTrainingCourseMenu(builder.courseId, builder.menuLabel)
+        builder.setMenuLabel(label)
+        savedMenuLabel = label.trim()
+        void refreshUserDropdownMenu()
+      }
       builder.setInfoOpen(false)
       notify.successKey('training.builder.saved')
     } catch (error) {
@@ -275,34 +280,6 @@ export function useTrainingBuilderSession(): TrainingBuilderSessionApi {
     if (next !== builder.selected) await selectStep(next)
   }
 
-  function onLock(index: number): void {
-    const armed = takeArmedTrainingUiLock()
-    const step = builder.steps[index]
-    if (!step) return
-    if (step.ui_lock || step.modal_key) {
-      step.ui_lock = null
-      step.modal_key = null
-      if (index === builder.selected) {
-        applyTrainingUiLock(null)
-        requestTrainingModalsClose()
-      }
-      return
-    }
-    if (index !== builder.selected) {
-      notify.warningKey('training.builder.lockNeedStep')
-      return
-    }
-    const key = armed || captureOpenTrainingUiLock()
-    if (!key) {
-      notify.warningKey('training.builder.lockEmpty')
-      return
-    }
-    const modal = TRAINING_MODALS.some((item) => item.key === key)
-    if (modal) step.modal_key = key
-    else step.ui_lock = key
-    applyTrainingUiLock(key)
-  }
-
   function onTopicsDrop(pos: { x: number; y: number }): void {
     if (!builder.current) return
     builder.wake()
@@ -315,15 +292,18 @@ export function useTrainingBuilderSession(): TrainingBuilderSessionApi {
     () => String(route.params.courseId || ''),
     async (id) => {
       const token = (loadGeneration += 1)
-      flushPublishedBuilderSpec()
+      persistBeforeLeave()
       clearBuilderDiagramBinding()
+      clearCopiedOverlay()
       builder.reset()
       builder.setCourseId(id)
       if (!id) return
       const course = await fetchTrainingCourse(id)
       if (token !== loadGeneration) return
       builder.applyCourse(course)
-      markClean(course.updated_at)
+      savedMenuLabel = builder.menuLabel.trim()
+      markClean(course)
+      rememberPublish(course)
       history.resetHistory()
     },
     { immediate: true }
@@ -335,6 +315,7 @@ export function useTrainingBuilderSession(): TrainingBuilderSessionApi {
     if (useTrainingStore().snapshot.state !== 'live') releaseTrainingUiLock()
     flushPublishedBuilderSpec()
     clearBuilderDiagramBinding()
+    clearCopiedOverlay()
     builder.reset()
   })
 
@@ -342,7 +323,6 @@ export function useTrainingBuilderSession(): TrainingBuilderSessionApi {
     selectStep,
     addSlide,
     removeStep,
-    duplicateStep,
     removeSteps,
     copySteps,
     insertStepCopies,
@@ -354,9 +334,9 @@ export function useTrainingBuilderSession(): TrainingBuilderSessionApi {
     onInsertPicture,
     previewMove,
     onTopicsDrop,
-    onLockArm: armTrainingUiLock,
-    onLock,
     saveLabel,
     saveTone,
+    publishState,
+    publish,
   }
 }

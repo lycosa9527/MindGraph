@@ -247,6 +247,7 @@ function onPointerMove(e: PointerEvent) {
 
 function onPointerUp(e: PointerEvent) {
   if (!isDrawing.value) return
+  if (e.pointerType === 'mouse' && e.button !== 0) return
   isDrawing.value = false
   if (isEraser.value) {
     try {

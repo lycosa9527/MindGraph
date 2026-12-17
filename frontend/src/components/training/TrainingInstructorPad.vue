@@ -33,7 +33,7 @@ const canPrev = computed(() => canSteerLiveSnapshot(training.snapshot, -1))
 const canNext = computed(() => canSteerLiveSnapshot(training.snapshot, 1))
 
 function onMode(next: TrainingSteerMode): void {
-  if (next === trainingSteerMode(training.snapshot)) return
+  if (next === 'free' && next === trainingSteerMode(training.snapshot)) return
   requestTrainingFree(next === 'free')
 }
 
@@ -51,6 +51,7 @@ const { padStyle } = useTrainingPadAnchor(railOpen)
       :can-prev="canPrev"
       :can-next="canNext"
       :busy="training.busy"
+      :show-mode="Boolean(training.snapshot.step?.interact_diagram)"
       :mode="trainingSteerMode(training.snapshot)"
       @prev="requestTrainingStep(-1)"
       @next="requestTrainingStep(1)"

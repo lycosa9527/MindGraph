@@ -8,6 +8,7 @@ import {
   apiDelete,
   apiGet,
   apiPost,
+  apiRequest,
   apiRequestJson,
   apiUpload,
   parseApiErrorDetail,
@@ -21,8 +22,10 @@ import {
 import {
   parseSeminarBriefCard,
   parseSeminarSummaryCard,
+  parseSeminarVideoCard,
   seminarBriefPlainText,
   seminarSummaryPlainText,
+  seminarVideoPlainText,
 } from '@/utils/mindmateSeminarCards'
 
 export const SEMINAR_BACKGROUND_FILE_ACCEPT =
@@ -142,6 +145,10 @@ export function seminarBubblePlainText(content: string): string {
   if (brief) {
     return seminarBriefPlainText(brief)
   }
+  const video = parseSeminarVideoCard(raw)
+  if (video) {
+    return seminarVideoPlainText(video)
+  }
   const split = splitSeminarMessageFiles(raw)
   const text = split.text
     .replace(/!\[[^\]]*]\([^)]+\)/g, '')
@@ -162,28 +169,13 @@ export function formatSeminarFileSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
-export function seminarFolderErrorKey(error: unknown): string {
-  const message = error instanceof Error ? error.message : ''
-  const normalized = message.trim().toLowerCase()
-  if (
-    message === 'file_too_large' ||
-    normalized.includes('file_too_large') ||
-    normalized.includes('too large') ||
-    normalized.includes('413')
-  ) {
-    return 'mindmate.folder.tooLarge'
-  }
-  if (message === 'file_type' || normalized.includes('file_type')) {
-    return 'mindmate.folder.badType'
-  }
-  if (message === 'file_limit' || normalized.includes('file_limit')) {
-    return 'mindmate.folder.limit'
-  }
-  if (normalized.includes('forbidden') || normalized.includes('csrf')) {
-    return 'mindmate.folder.uploadFailed'
-  }
-  return 'mindmate.folder.uploadFailed'
-}
+export {
+  seminarFileFailureMessage,
+  seminarFileFailureRetries,
+  seminarFileNotice,
+  seminarFileReason,
+  type SeminarFileReason,
+} from '@/utils/mindmateSeminarFileErrors'
 
 const seminarFileMetaCache = new Map<string, SeminarBackgroundFile>()
 const seminarFileMetaRevision = ref(0)
@@ -379,9 +371,72 @@ export async function releaseSeminarFaceChat(sessionId: string, token: string): 
   })
 }
 
+export async function publishSeminarFaceChatLive(
+  sessionId: string,
+  body: { content: string; token: string }
+): Promise<void> {
+  await apiRequestJson(`/api/mindmate/seminar/${encodeURIComponent(sessionId)}/face-chat/live`, {
+    method: 'POST',
+    body: JSON.stringify({
+      content: body.content,
+      token: body.token,
+    }),
+  })
+}
+
+export interface SeminarFaceChatSessionItem {
+  id: string
+  filename: string
+  createdAt: string
+  sizeBytes: number
+}
+
+export async function listSeminarFaceChatSessions(
+  sessionId: string
+): Promise<SeminarFaceChatSessionItem[]> {
+  const payload = await apiRequestJson<{
+    items: { id: string; filename: string; created_at: string; size_bytes: number }[]
+  }>(`/api/mindmate/seminar/${encodeURIComponent(sessionId)}/face-chat/sessions`)
+  return (payload.items || []).map((item) => ({
+    id: item.id,
+    filename: item.filename,
+    createdAt: item.created_at,
+    sizeBytes: item.size_bytes,
+  }))
+}
+
+export async function readSeminarFaceChatText(sessionId: string, fileId: string): Promise<string> {
+  const response = await apiRequest(
+    `/api/mindmate/seminar/background-files/${encodeURIComponent(fileId)}/content?session_id=${encodeURIComponent(sessionId)}`
+  )
+  if (!response.ok) {
+    const payload = await response.json().catch(() => null)
+    throw new Error(parseApiErrorDetail(payload, response.statusText || 'read_failed'))
+  }
+  return response.text()
+}
+
+export async function saveSeminarFaceChatAudio(
+  sessionId: string,
+  body: { fileId: string; token: string; wav: Blob }
+): Promise<void> {
+  const form = new FormData()
+  form.append('file_id', body.fileId)
+  form.append('token', body.token)
+  form.append('audio', body.wav, `${body.fileId}.wav`)
+  const response = await apiRequest(
+    `/api/mindmate/seminar/${encodeURIComponent(sessionId)}/face-chat/audio`,
+    { method: 'PUT', body: form }
+  )
+  if (!response.ok) {
+    const payload = await response.json().catch(() => null)
+    throw new Error(parseApiErrorDetail(payload, response.statusText || 'upload_failed'))
+  }
+}
+
 export async function saveSeminarFaceChat(
   sessionId: string,
-  body: { content: string; filename: string; fileId: string; token: string }
+  body: { content: string; filename: string; fileId: string; token: string; fresh?: boolean }
 ): Promise<SeminarBackgroundFile> {
   const raw = await apiRequestJson<SeminarBackgroundFileRaw>(
     `/api/mindmate/seminar/${encodeURIComponent(sessionId)}/face-chat`,
@@ -392,6 +447,7 @@ export async function saveSeminarFaceChat(
         filename: body.filename,
         file_id: body.fileId,
         token: body.token,
+        fresh: Boolean(body.fresh),
       }),
     }
   )
@@ -504,7 +560,8 @@ async function fetchSeminarBackgroundBytes(
     signal ? { signal } : {}
   )
   if (!response.ok) {
-    throw new Error(kind)
+    const payload = await response.json().catch(() => null)
+    throw new Error(parseApiErrorDetail(payload, response.statusText || kind))
   }
   return response.blob()
 }

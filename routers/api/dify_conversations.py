@@ -14,11 +14,12 @@ Proprietary License
 """
 
 import logging
-from typing import NoReturn, Optional
+from typing import Any, NoReturn, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
 from sqlalchemy import select
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -111,7 +112,7 @@ async def list_conversations(
     last_id: Optional[str] = Query(None, description="Last conversation ID for pagination"),
     limit: int = Query(20, ge=1, le=100, description="Number of conversations to return"),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     List user's conversations from Dify.
@@ -177,7 +178,7 @@ async def delete_conversation(
         description="MindBot config id from conversation list",
     ),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Delete a conversation from Dify.
@@ -231,7 +232,7 @@ async def rename_conversation(
         description="MindBot config id from conversation list",
     ),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Rename a conversation or auto-generate a title.
@@ -282,7 +283,7 @@ async def get_conversation_messages(
         description="MindBot config id from conversation list",
     ),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Get messages for a specific conversation.
@@ -360,7 +361,7 @@ async def submit_message_feedback(
         description="MindBot config id from conversation list",
     ),
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Submit feedback (like/dislike) for a specific message.
@@ -410,7 +411,7 @@ async def submit_message_feedback(
 @router.get("/dify/pinned")
 async def list_pinned_conversations(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Get list of pinned conversation IDs for the current user.
@@ -448,7 +449,7 @@ async def toggle_pin_conversation(
     conversation_id: str,
     request: Optional[PinRequest] = None,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Toggle pin status for a conversation.
@@ -475,19 +476,23 @@ async def toggle_pin_conversation(
                 "message": "Conversation unpinned",
             }
 
-        pinned = PinnedConversation(user_id=current_user.id, conversation_id=conversation_id)
+        values: dict[str, Any] = {"user_id": current_user.id, "conversation_id": conversation_id}
         if request is not None:
             dify_user = (request.dify_user or "").strip()
             if dify_user:
-                pinned.dify_user = dify_user[:256]
+                values["dify_user"] = dify_user[:256]
             channel = (request.channel or "").strip()
             if channel:
-                pinned.channel = channel[:16]
+                values["channel"] = channel[:16]
             if request.server is not None and int(request.server) >= 1:
-                pinned.server = int(request.server)
+                values["server"] = int(request.server)
             if request.mindbot_config_id is not None and int(request.mindbot_config_id) >= 1:
-                pinned.mindbot_config_id = int(request.mindbot_config_id)
-        db.add(pinned)
+                values["mindbot_config_id"] = int(request.mindbot_config_id)
+        await db.execute(
+            pg_insert(PinnedConversation)
+            .values(**values)
+            .on_conflict_do_nothing(index_elements=["user_id", "conversation_id"])
+        )
         await db.commit()
         logger.info("User %s pinned conversation %s", current_user.id, conversation_id)
         return {

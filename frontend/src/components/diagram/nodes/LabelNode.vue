@@ -34,6 +34,7 @@ import {
   TREE_MAP_DIMENSION_LABEL_FONT_PX,
   TREE_MAP_DIMENSION_LABEL_MAX_TEXT_PX,
   braceMapDimensionLabelDisplayText,
+  dimensionLabelValueForStorage,
   thinkingMapDimensionLabelDisplayText,
 } from '@/utils/treeMapLabelLayout'
 
@@ -150,13 +151,23 @@ const isEditing = ref(false)
 function handleTextSave(newText: string, textSecondary?: string) {
   isEditing.value = false
   let text = newText
-  if (isBridgeDimension.value) {
+  if (textSecondary !== undefined) {
+    // The secondary editor sends the painted primary (possibly translated or a hint).
+    text = props.data.label || ''
+  } else if (isBridgeDimension.value) {
     const painted = bridgeMapDisplay.value
     if (painted?.isPlaceholder && newText.trim() === painted.value.trim()) {
       text = props.data.label || ''
     } else {
       text = bridgeDimensionValueForStorage(newText)
     }
+  } else if (isTreeMapDimension.value || props.data.diagramType === 'brace_map') {
+    text = dimensionLabelValueForStorage(
+      newText,
+      props.data.label || '',
+      isTreeMapDimension.value ? 'tree' : 'brace',
+      uiStore.language
+    )
   }
   eventBus.emit('node:text_updated', {
     nodeId: props.id,
@@ -206,6 +217,7 @@ function handleEditCancel() {
           render-markdown
           @save="handleTextSave"
           @cancel="handleEditCancel"
+          @close="handleEditCancel"
           @edit-start="isEditing = true"
         />
       </div>
@@ -227,6 +239,7 @@ function handleEditCancel() {
         render-markdown
         @save="handleTextSave"
         @cancel="handleEditCancel"
+        @close="handleEditCancel"
         @edit-start="isEditing = true"
       />
     </template>

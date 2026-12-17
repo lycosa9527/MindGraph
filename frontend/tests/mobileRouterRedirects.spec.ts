@@ -40,6 +40,10 @@ describe('mobileRouteRedirect', () => {
     expect(shouldSkipMobileRouteRedirect('/admin')).toBe(true)
     expect(shouldSkipMobileRouteRedirect('/dashboard/login')).toBe(true)
     expect(shouldSkipMobileRouteRedirect('/mindmate')).toBe(false)
+    expect(shouldSkipMobileRouteRedirect('/certification')).toBe(true)
+    expect(shouldSkipMobileRouteRedirect('/certification/library')).toBe(true)
+    expect(shouldSkipMobileRouteRedirect('/certificate/MG-T-1')).toBe(true)
+    expect(pathForLockedClientShell('/certification', 'mobile')).toBeNull()
   })
 
   it('moves a locked shell onto the matching route', () => {

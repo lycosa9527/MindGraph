@@ -1,7 +1,6 @@
 import { onMounted, onUnmounted } from 'vue'
 
-import { applyDiagramCardStep } from '@/composables/training/trainingBuilderSteps'
-import { isTrainingFocusKey, shouldBlockTrainingAuthoringClick } from '@/config/trainingUiTargets'
+import { isTrainingFocusKey } from '@/config/trainingUiTargets'
 import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
 
 export function useTrainingAuthoringBind(): void {
@@ -9,7 +8,7 @@ export function useTrainingAuthoringBind(): void {
 
   function onClick(event: MouseEvent): void {
     const step = builder.current
-    if (!step) return
+    if (!step || builder.previewing) return
     const raw = event.target
     if (!(raw instanceof Element)) return
     const el = raw.closest('[data-training-target]')
@@ -17,15 +16,13 @@ export function useTrainingAuthoringBind(): void {
     if (el.closest('[data-training-preview]')) return
     const key = el.getAttribute('data-training-target')
     if (!isTrainingFocusKey(key) || !key) return
-    if (applyDiagramCardStep(step, key)) {
+    // A gallery card opens its diagram on a hold. A click only picks an animation.
+    if (key.startsWith('diagram-')) {
       event.preventDefault()
       event.stopPropagation()
       return
     }
     step.focus_key = key
-    if (!shouldBlockTrainingAuthoringClick(key)) return
-    event.preventDefault()
-    event.stopPropagation()
   }
 
   onMounted(() => {

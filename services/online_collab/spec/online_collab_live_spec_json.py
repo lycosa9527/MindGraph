@@ -14,14 +14,19 @@ from __future__ import annotations
 
 import json
 import logging
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
 
 from redis.exceptions import RedisError
 
 from services.infrastructure.monitoring.ws_metrics import (
     record_ws_redisjson_failure_total,
 )
-from services.online_collab.redis.online_collab_redis_keys import live_spec_key
+from services.online_collab.redis.online_collab_redis_keys import (
+    code_to_diagram_key,
+    live_spec_key,
+    session_closing_key,
+    session_key,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -128,88 +133,37 @@ async def json_get_live_spec(redis: Any, code: str) -> Optional[Dict[str, Any]]:
     return parsed
 
 
-async def json_set_live_spec(
-    redis: Any,
-    code: str,
-    document: Dict[str, Any],
-    ttl_sec: int,
-) -> bool:
-    """Replace the full live-spec document and (re)apply TTL. Returns success."""
-    key = live_spec_key(code)
-    try:
-        async with redis.pipeline(transaction=True) as pipe:
-            pipe.execute_command("JSON.SET", key, "$", json.dumps(document))
-            pipe.expire(key, max(1, int(ttl_sec)))
-            await pipe.execute()
-        return True
-    except RedisError as exc:
-        logger.debug("[LiveSpecJSON] JSON.SET error code=%s: %s", code, exc)
-        _record_failure()
-        return False
+_SEED_IF_ACTIVE = """
+if redis.call('EXISTS', KEYS[2]) == 1 or redis.call('EXISTS', KEYS[3]) == 0
+    or redis.call('GET', KEYS[4]) ~= ARGV[1] then
+    return 0
+end
+if redis.call('JSON.SET', KEYS[1], '$', ARGV[2], 'NX') then
+    redis.call('EXPIRE', KEYS[1], ARGV[3])
+    redis.call('EXPIRE', KEYS[4], ARGV[3], 'GT')
+    return 1
+end
+return 2
+"""
 
 
-async def json_merge_patch(
-    redis: Any,
-    code: str,
-    patch: Dict[str, Any],
-    ttl_sec: int,
-) -> bool:
-    """
-    Apply an RFC 7396 ``JSON.MERGE`` patch in one round-trip.
-
-    Used for batched node/connection updates where the client has produced a
-    granular dict of changes. The root document's TTL is re-asserted so
-    repeated merges don't let the key expire mid-session.
-    """
-    key = live_spec_key(code)
-    try:
-        async with redis.pipeline(transaction=True) as pipe:
-            pipe.execute_command("JSON.MERGE", key, "$", json.dumps(patch))
-            pipe.expire(key, max(1, int(ttl_sec)))
-            await pipe.execute()
-        return True
-    except RedisError as exc:
-        logger.debug("[LiveSpecJSON] JSON.MERGE error code=%s: %s", code, exc)
-        _record_failure()
-        return False
-
-
-async def json_delete_node(redis: Any, code: str, node_id: str) -> bool:
-    """``JSON.DEL`` the first node with ``id == node_id``. No-op on miss."""
-    if not node_id:
-        return False
-    key = live_spec_key(code)
-    escaped = json.dumps(str(node_id))
-    path = f"$.nodes[?(@.id == {escaped})]"
-    try:
-        await redis.execute_command("JSON.DEL", key, path)
-        return True
-    except RedisError as exc:
-        logger.debug(
-            "[LiveSpecJSON] JSON.DEL node code=%s id=%s: %s",
-            code,
-            node_id,
-            exc,
-        )
-        _record_failure()
-        return False
-
-
-async def json_set_nodes(
-    redis: Any,
-    code: str,
-    nodes: List[Dict[str, Any]],
-    ttl_sec: int,
-) -> bool:
-    """Replace only the ``$.nodes`` array (no WATCH loop)."""
-    key = live_spec_key(code)
-    try:
-        async with redis.pipeline(transaction=True) as pipe:
-            pipe.execute_command("JSON.SET", key, "$.nodes", json.dumps(nodes))
-            pipe.expire(key, max(1, int(ttl_sec)))
-            await pipe.execute()
-        return True
-    except RedisError as exc:
-        logger.debug("[LiveSpecJSON] JSON.SET $.nodes code=%s: %s", code, exc)
-        _record_failure()
-        return False
+async def json_seed_live_spec(
+    redis: Any, code: str, diagram_id: str, document: Dict[str, Any], ttl_sec: int
+) -> Dict[str, Any]:
+    """Never overwrite a concurrent editor's snapshot, even after a failed JSON.GET."""
+    result = await redis.eval(
+        _SEED_IF_ACTIVE,
+        4,
+        live_spec_key(code),
+        session_closing_key(code),
+        session_key(code),
+        code_to_diagram_key(code),
+        diagram_id,
+        json.dumps(document),
+        ttl_sec,
+    )
+    if result == 1:
+        return document
+    if result == 2:
+        return await json_get_live_spec(redis, code) or {}
+    return {}

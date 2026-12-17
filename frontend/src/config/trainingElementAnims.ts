@@ -1,10 +1,11 @@
-import { insertShapeForm, insertShapeLabelKey } from '@/config/trainingInsert'
+import { type InsertShapeForm, insertShapeForm, insertShapeLabelKey } from '@/config/trainingInsert'
 import type {
   TrainingAnimEffect,
   TrainingAnimStart,
   TrainingCourseStep,
   TrainingOverlayAnim,
   TrainingStepOverlay,
+  TrainingTopicOption,
 } from '@/types/training'
 
 export const TRAINING_ANIM_EFFECTS = [
@@ -24,6 +25,13 @@ export const TRAINING_ANIM_EFFECTS = [
   'flyOut',
   'zoomOut',
 ] as const satisfies readonly TrainingAnimEffect[]
+
+const EXIT_EFFECTS: ReadonlySet<TrainingAnimEffect> = new Set(['fadeOut', 'flyOut', 'zoomOut'])
+
+/** True when the element ends hidden, so it must stay hidden once the slide settles. */
+export function isExitAnimEffect(effect: TrainingAnimEffect): boolean {
+  return EXIT_EFFECTS.has(effect)
+}
 
 /** Entrances only: diagram nodes cannot take emphasis or exit effects. */
 export const TRAINING_NODE_ANIM_EFFECTS: readonly TrainingAnimEffect[] = [
@@ -62,22 +70,73 @@ const EFFECT_LABEL: Record<TrainingAnimEffect, string> = {
   fadeOut: 'training.builder.animFadeOut',
   flyOut: 'training.builder.animFlyOut',
   zoomOut: 'training.builder.animZoomOut',
+  ring: 'training.builder.animRing',
 }
 
 const COMMENT_STROKE = '#f59e0b'
 const NODE_KEY_PREFIX = 'node:'
+const TOPIC_KEY_PREFIX = 'topic:'
+/** The whole drawn diagram, chosen by clicking its background. */
+export const WHOLE_DIAGRAM_ANIM_ID = 'diagram:whole'
+/** The slide voiceover, shown in the animation column once it is synced. */
+export const VOICE_ANIM_ID = 'voice:line'
+
+export type TrainingAnimAdvance = 'auto' | 'click'
+
+/** After this slide's own triggers finish: click waits to leave; anything else moves on. */
+export function animAdvance(step: TrainingCourseStep | null | undefined): TrainingAnimAdvance {
+  return step?.anim_advance === 'click' ? 'click' : 'auto'
+}
+
+/**
+ * Drag practice and a student diagram play their own animations.
+ * The slide moves on when that activity finishes, without a click for each one.
+ */
+export function interactionAutoplays(step: TrainingCourseStep | null | undefined): boolean {
+  if (!step || animAdvance(step) !== 'auto') return false
+  if ((step.interact_diagram || '').trim()) return true
+  const interact = step.interact
+  if (!interact || interact.mode !== 'drag' || interact.sequence_saved !== true) return false
+  return interact.blanks.some((row) => Boolean(row.node_id))
+}
 export const TRAINING_ANIM_DURATION_DEFAULT = 500
+
+/** Small mark drawn beside an animation row so the object kind is recognizable. */
+export type AnimRowGlyph =
+  | 'diagram'
+  | 'node'
+  | 'button'
+  | 'card'
+  | 'text'
+  | 'date'
+  | 'time'
+  | 'slide'
+  | 'comment'
+  | 'table'
+  | 'image'
+  | 'emoji'
+  | 'arrow'
+  | 'role'
+  | 'spotlight'
+  | 'topics'
+  | 'voice'
+  | `shape:${InsertShapeForm}`
 
 export interface TrainingAnimRosterRow {
   id: string
   labelKey: string
   detail: string
+  glyph: AnimRowGlyph
   anim: TrainingOverlayAnim | null
 }
 
 export interface TrainingAnimNode {
   id: string
   text: string
+  /** Replaces the generic "node" label. Gallery cards use their diagram name. */
+  labelKey?: string
+  /** Gallery cards are cards; every other diagram target is a node. */
+  glyph?: 'card' | 'node'
 }
 
 export interface TrainingElementMotion {
@@ -105,6 +164,30 @@ export function nodeAnimKey(nodeId: string): string {
 
 export function nodeIdOfAnimKey(key: string): string | null {
   return key.startsWith(NODE_KEY_PREFIX) ? key.slice(NODE_KEY_PREFIX.length) || null : null
+}
+
+/** Animation key for one topic set on the topic card. */
+export function topicAnimKey(optionId: string): string {
+  return `${TOPIC_KEY_PREFIX}${optionId}`
+}
+
+export function topicIdOfAnimKey(key: string): string | null {
+  return key.startsWith(TOPIC_KEY_PREFIX) ? key.slice(TOPIC_KEY_PREFIX.length) || null : null
+}
+
+export function isChromeAnimId(id: string): boolean {
+  return id.startsWith('chrome:')
+}
+
+/** Drag practice committed on a slide. Students finish it before the next slide. */
+export const DRAG_PRACTICE_ANIM_ID = 'interact:drag'
+
+export function isInteractAnimId(id: string): boolean {
+  return id.startsWith('interact:')
+}
+
+function keptAnimNode(node: string): boolean {
+  return isChromeAnimId(node) || isInteractAnimId(node)
 }
 
 export function elementAnimShift(width: number, height: number): { dx: number; dy: number } {
@@ -137,6 +220,7 @@ export function animStart(anim: TrainingOverlayAnim | null | undefined): Trainin
 
 function asEntrance(value: string): Exclude<TrainingAnimEffect, 'none'> | null {
   if (value === 'none') return null
+  if (value === 'ring') return 'ring'
   for (const effect of TRAINING_ANIM_EFFECTS) {
     if (effect === value && effect !== 'none') return effect
   }
@@ -183,19 +267,32 @@ export function readOverlayAnim(overlay: TrainingStepOverlay): TrainingOverlayAn
 export function animEntries(step: TrainingCourseStep): AnimEntry[] {
   const entries: AnimEntry[] = []
   for (const overlay of step.overlays || []) {
+    if (overlay.kind === 'topics') continue
     const anim = readOverlayAnim(overlay)
     if (overlay.id && anim) entries.push({ id: overlay.id, anim })
   }
+  for (const option of step.topic_options || []) {
+    const anim = readAnim(option.anim)
+    if (option.id && anim) entries.push({ id: topicAnimKey(option.id), anim })
+  }
   for (const row of step.node_anims || []) {
     const anim = readAnim(row)
-    if (row.node && anim) entries.push({ id: nodeAnimKey(row.node), anim })
+    if (!row.node || !anim) continue
+    const id = keptAnimNode(row.node) ? row.node : nodeAnimKey(row.node)
+    entries.push({ id, anim })
   }
   return entries.sort((left, right) => left.anim.order - right.anim.order)
 }
 
 export function readStepAnim(step: TrainingCourseStep, id: string): TrainingOverlayAnim | null {
+  if (keptAnimNode(id)) return readAnim((step.node_anims || []).find((row) => row.node === id))
   const nodeId = nodeIdOfAnimKey(id)
   if (nodeId) return readAnim((step.node_anims || []).find((row) => row.node === nodeId))
+  const topicId = topicIdOfAnimKey(id)
+  if (topicId) {
+    const option = (step.topic_options || []).find((row) => row.id === topicId)
+    return option ? readAnim(option.anim) : null
+  }
   const overlay = (step.overlays || []).find((row) => row.id === id)
   return overlay ? readOverlayAnim(overlay) : null
 }
@@ -203,18 +300,45 @@ export function readStepAnim(step: TrainingCourseStep, id: string): TrainingOver
 export function writeStepAnim(
   step: TrainingCourseStep,
   id: string,
-  anim: TrainingOverlayAnim | null
+  anim: TrainingOverlayAnim | null,
+  label?: string
 ): boolean {
+  if (keptAnimNode(id)) {
+    const previous = (step.node_anims || []).find((row) => row.node === id)
+    const rest = (step.node_anims || []).filter((row) => row.node !== id)
+    const kept = label || previous?.label || ''
+    step.node_anims = anim
+      ? [...rest, { ...anim, node: id, ...(kept ? { label: clip(kept) } : {}) }]
+      : rest
+    return true
+  }
   const nodeId = nodeIdOfAnimKey(id)
   if (nodeId) {
     const rest = (step.node_anims || []).filter((row) => row.node !== nodeId)
     step.node_anims = anim ? [...rest, { ...anim, node: nodeId }] : rest
     return true
   }
+  const topicId = topicIdOfAnimKey(id)
+  if (topicId) {
+    const option = (step.topic_options || []).find((row) => row.id === topicId)
+    if (!option) return false
+    option.anim = anim
+    return true
+  }
   const overlay = (step.overlays || []).find((row) => row.id === id)
   if (!overlay) return false
   overlay.anim = anim
   return true
+}
+
+/** Puts the drag exercise on the animation list once, at the end of the current order. */
+export function ensureDragPracticeAnim(step: TrainingCourseStep): void {
+  if (readStepAnim(step, DRAG_PRACTICE_ANIM_ID)) return
+  writeStepAnim(step, DRAG_PRACTICE_ANIM_ID, {
+    effect: 'appear',
+    duration: TRAINING_ANIM_DURATION_DEFAULT,
+    order: nextAnimOrder(step),
+  })
 }
 
 export function nextAnimOrder(step: TrainingCourseStep): number {
@@ -230,7 +354,7 @@ export function pruneNodeAnims(step: TrainingCourseStep, nodeIds: readonly strin
   const rows = step.node_anims
   if (!rows?.length) return false
   const keep = new Set(nodeIds)
-  const next = rows.filter((row) => keep.has(row.node))
+  const next = rows.filter((row) => keptAnimNode(row.node) || keep.has(row.node))
   if (next.length === rows.length) return false
   step.node_anims = next
   return true
@@ -239,32 +363,66 @@ export function pruneNodeAnims(step: TrainingCourseStep, nodeIds: readonly strin
 export function overlayAnimCaption(overlay: TrainingStepOverlay): {
   labelKey: string
   detail: string
+  glyph: AnimRowGlyph
 } {
   if (overlay.kind === 'text') {
-    if (overlay.field === 'date') return { labelKey: 'training.builder.insertDate', detail: '' }
-    if (overlay.field === 'time') return { labelKey: 'training.builder.insertTime', detail: '' }
-    if (overlay.field === 'slide')
-      return { labelKey: 'training.builder.insertSlideNumber', detail: '' }
-    if (overlay.form === 'box' && overlay.stroke === COMMENT_STROKE) {
-      return { labelKey: 'training.builder.insertComment', detail: clip(overlay.text) }
+    if (overlay.field === 'date')
+      return { labelKey: 'training.builder.insertDate', detail: '', glyph: 'date' }
+    if (overlay.field === 'time')
+      return { labelKey: 'training.builder.insertTime', detail: '', glyph: 'time' }
+    if (overlay.field === 'slide') {
+      return { labelKey: 'training.builder.insertSlideNumber', detail: '', glyph: 'slide' }
     }
-    return { labelKey: 'training.builder.insertTextBox', detail: clip(overlay.text) }
+    if (overlay.form === 'box' && overlay.stroke === COMMENT_STROKE) {
+      return {
+        labelKey: 'training.builder.insertComment',
+        detail: clip(overlay.text),
+        glyph: 'comment',
+      }
+    }
+    return { labelKey: 'training.builder.insertTextBox', detail: clip(overlay.text), glyph: 'text' }
   }
   if (overlay.kind === 'shape') {
+    const form = insertShapeForm(overlay.form)
     return {
-      labelKey: insertShapeLabelKey(insertShapeForm(overlay.form)),
+      labelKey: insertShapeLabelKey(form),
       detail: clip(overlay.text),
+      glyph: `shape:${form}`,
     }
   }
-  if (overlay.kind === 'table') return { labelKey: 'training.builder.insertTable', detail: '' }
-  if (overlay.kind === 'image') return { labelKey: 'training.builder.insertPicture', detail: '' }
-  if (overlay.kind === 'emoji')
-    return { labelKey: 'training.builder.insertSymbol', detail: overlay.glyph || '' }
-  if (overlay.kind === 'arrow') return { labelKey: 'training.builder.overlayArrow', detail: '' }
-  if (overlay.kind === 'role') return { labelKey: 'training.builder.mascot', detail: '' }
-  if (overlay.kind === 'spotlight')
-    return { labelKey: 'training.builder.toolSpotlight', detail: '' }
-  return { labelKey: 'training.builder.animTopics', detail: '' }
+  if (overlay.kind === 'table')
+    return { labelKey: 'training.builder.insertTable', detail: '', glyph: 'table' }
+  if (overlay.kind === 'image')
+    return { labelKey: 'training.builder.insertPicture', detail: '', glyph: 'image' }
+  if (overlay.kind === 'emoji') {
+    return {
+      labelKey: 'training.builder.insertSymbol',
+      detail: overlay.glyph || '',
+      glyph: 'emoji',
+    }
+  }
+  if (overlay.kind === 'arrow')
+    return { labelKey: 'training.builder.overlayArrow', detail: '', glyph: 'arrow' }
+  if (overlay.kind === 'role')
+    return { labelKey: 'training.builder.mascot', detail: '', glyph: 'role' }
+  if (overlay.kind === 'spotlight') {
+    return { labelKey: 'training.builder.toolSpotlight', detail: '', glyph: 'spotlight' }
+  }
+  if (overlay.kind === 'topics') {
+    return { labelKey: 'training.builder.topicLabel', detail: '', glyph: 'topics' }
+  }
+  return { labelKey: 'training.builder.animTopics', detail: '', glyph: 'topics' }
+}
+
+/**
+ * Rows the animation column shows. Saved animations stay. Everything else stays
+ * out until that object is the one the user clicked.
+ */
+export function animColumnRows<Row extends { id: string; anim: TrainingOverlayAnim | null }>(
+  rows: readonly Row[],
+  selectedId: string | null | undefined
+): Row[] {
+  return rows.filter((row) => row.anim || (selectedId != null && row.id === selectedId))
 }
 
 /** Animated rows first in play order, then the rest: slide objects, then diagram nodes. */
@@ -272,21 +430,55 @@ export function animRoster(
   step: TrainingCourseStep,
   nodes: readonly TrainingAnimNode[] = []
 ): TrainingAnimRosterRow[] {
-  const rows: TrainingAnimRosterRow[] = (step.overlays || []).map((overlay) => {
+  const rows: TrainingAnimRosterRow[] = []
+  for (const overlay of step.overlays || []) {
+    if (overlay.kind === 'topics') continue
     const caption = overlayAnimCaption(overlay)
-    return {
+    rows.push({
       id: overlay.id || '',
       labelKey: caption.labelKey,
       detail: caption.detail,
+      glyph: caption.glyph,
       anim: readOverlayAnim(overlay),
+    })
+  }
+  for (const option of step.topic_options || []) {
+    if (!option.id) continue
+    rows.push({
+      id: topicAnimKey(option.id),
+      labelKey: 'training.builder.topicLabel',
+      detail: topicAnimDetail(option),
+      glyph: 'topics',
+      anim: readAnim(option.anim),
+    })
+  }
+  for (const row of step.node_anims || []) {
+    if (isChromeAnimId(row.node)) {
+      rows.push({
+        id: row.node,
+        labelKey: 'training.builder.animChrome',
+        detail: clip(row.label || row.node.slice('chrome:'.length)),
+        glyph: 'button',
+        anim: readAnim(row),
+      })
+      continue
     }
-  })
+    if (!isInteractAnimId(row.node)) continue
+    rows.push({
+      id: row.node,
+      labelKey: 'canvas.dragPractice.title',
+      detail: '',
+      glyph: 'node',
+      anim: readAnim(row),
+    })
+  }
   for (const node of nodes) {
     const id = nodeAnimKey(node.id)
     rows.push({
       id,
-      labelKey: 'training.builder.animNode',
-      detail: clip(node.text),
+      labelKey: node.labelKey || 'training.builder.animNode',
+      detail: node.labelKey ? '' : clip(node.text),
+      glyph: node.glyph || 'node',
       anim: readStepAnim(step, id),
     })
   }
@@ -337,25 +529,23 @@ export function moveAnimOrder(step: TrainingCourseStep, id: string, toIndex: num
 }
 
 /**
- * When each animation starts. One synced to the voiceover starts at its phrase; "with"
- * starts alongside the one before; the rest follow the one before them. An "on click"
- * animation opens a new click group. With `clicks`, delays are relative to the group and
- * each motion carries its group; without, the groups simply play one after another.
- * Diagram nodes play when the slide opens, so a node never starts a click group.
+ * When each animation starts. "On click" waits for the next click. "With previous" starts
+ * alongside the one before it. Anything else plays on its own when the slide opens, after
+ * the one before it. With `clicks`, a click group waits; without, those groups play through.
+ * A voice cue (`at`) times the opening group.
  */
 export function elementMotionMap(
   step: TrainingCourseStep,
   options: { clicks?: boolean } = {}
 ): Record<string, TrainingElementMotion> {
+  const grouped = Boolean(options.clicks)
   const map: Record<string, TrainingElementMotion> = {}
   let base = 0
   let cursor = 0
   let lastStart = 0
   let click = 0
   for (const entry of animEntries(step)) {
-    const isNode = nodeIdOfAnimKey(entry.id) !== null
-    let start = animStart(entry.anim)
-    if (start === 'click' && isNode) start = 'after'
+    const start = animStart(entry.anim)
     if (start === 'click') {
       base += cursor
       click += 1
@@ -369,10 +559,10 @@ export function elementMotionMap(
     lastStart = delay
     const motion: TrainingElementMotion = {
       effect: entry.anim.effect,
-      delay: options.clicks ? delay : base + delay,
+      delay: grouped ? delay : base + delay,
       duration: entry.anim.duration,
     }
-    if (options.clicks && click > 0) motion.click = click
+    if (grouped && click > 0) motion.click = click
     map[entry.id] = motion
   }
   return map
@@ -384,6 +574,15 @@ export function elementMotionSpan(map: Record<string, TrainingElementMotion>): n
     end = Math.max(end, motion.delay + motion.duration)
   }
   return end
+}
+
+function topicAnimDetail(option: TrainingTopicOption): string {
+  const label = (option.label || '').trim()
+  if (label) return clip(label)
+  const left = (option.item_a || '').trim()
+  const right = (option.item_b || '').trim()
+  if (left && right) return clip(`${left} vs ${right}`)
+  return clip(option.prompt || left || right)
 }
 
 function clip(value: string | null | undefined): string {

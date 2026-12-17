@@ -70,7 +70,7 @@ async def send_sms_code(
     request: SendSMSCodeRequest,
     http_request: Request,
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    _db: AsyncSession = Depends(get_async_db),
+    _db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """
@@ -209,7 +209,7 @@ async def send_sms_code(
 async def verify_sms_code(
     request: VerifySMSCodeRequest,
     http_request: Request,
-    _db: AsyncSession = Depends(get_async_db),
+    _db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """
@@ -442,7 +442,7 @@ async def send_sms_code_for_login(
     request: SendSMSCodeSimpleRequest,
     http_request: Request,
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """
@@ -459,7 +459,7 @@ async def send_sms_code_for_reset(
     request: SendSMSCodeSimpleRequest,
     http_request: Request,
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """
@@ -476,7 +476,7 @@ async def send_sms_code_for_register(
     request: SendSMSCodeSimpleRequest,
     http_request: Request,
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """

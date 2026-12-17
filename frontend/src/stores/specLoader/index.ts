@@ -6,8 +6,10 @@
  * This separates the spec-to-data conversion logic from the store,
  * making it easier to maintain and test each diagram type independently.
  */
+import { attachRemainingSecondary } from '@/diagramBilingual/attachRest'
 import type { MindMapCanvasMode } from '@/stores/ui'
 import type { DiagramType, NodeStyle } from '@/types'
+import { readMindMapAdornments } from '@/utils/mindMapAdornments'
 import {
   collapseDuplicateMindMapNodes,
   migrateMindMapIdentityIds,
@@ -52,12 +54,22 @@ function applyThinkingMapIdentityMigrate(
     styles
   )
   if (!migrated) return result
-  const styleMeta = migrated.nodeStyles ? { _node_styles: migrated.nodeStyles } : undefined
+  let metadata = result.metadata
+  if (migrated.nodeStyles) metadata = { ...metadata, _node_styles: migrated.nodeStyles }
+  if (spec._mindmap_adornments && Object.keys(migrated.idMap).length) {
+    const entries = Object.entries(readMindMapAdornments(spec))
+    metadata = {
+      ...metadata,
+      _mindmap_adornments: Object.fromEntries(
+        entries.map(([id, value]) => [migrated.idMap[id] ?? id, value])
+      ),
+    }
+  }
   return {
     ...result,
     nodes: migrated.nodes,
     connections: migrated.connections,
-    metadata: styleMeta ? { ...(result.metadata || {}), ...styleMeta } : result.metadata,
+    metadata,
   }
 }
 
@@ -75,11 +87,8 @@ export {
   loadMindMapSpec,
   mindMapBranchesClockwiseOrder,
   nodesAndConnectionsToMindMapSpec,
-  normalizeMindMapHorizontalSymmetry,
   rebalanceMindMapBranchesAfterL1Delete,
-  rebalanceMindMapBranchesIfLeftOnly,
 } from './mindMap'
-export type { LoadMindMapSpecOptions } from './mindMap'
 export type { SpecLoaderResult } from './types'
 
 /** Optional flags for {@link loadSpecForDiagramType}. */
@@ -180,6 +189,8 @@ export function loadSpecForDiagramType(
     result = applyThinkingMapIdentityMigrate(spec, result, diagramType)
   }
 
+  // Attach the translation before blanking so both answers are captured together.
+  attachRemainingSecondary(diagramType, result.nodes, spec)
   return applyLearningSheetHiddenNodes(spec, result, diagramType)
 }
 

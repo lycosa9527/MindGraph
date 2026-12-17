@@ -35,7 +35,7 @@ const currentMode = computed<TrainingSteerMode>(() => props.mode)
 const showSteer = computed(() => props.showMode)
 
 function pickMode(next: TrainingSteerMode): void {
-  if (next === currentMode.value) return
+  if (next === 'free' && next === currentMode.value) return
   emit('mode', next)
 }
 </script>

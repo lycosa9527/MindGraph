@@ -97,6 +97,12 @@ async def start_workshop(
     }
     if expires_at is not None:
         payload["expires_at"] = expires_at.isoformat() + "Z"
+    async with actor_rls_session(current_user) as db:
+        org = await load_user_org(current_user)
+        start_mutation = await track_client_event(db, current_user, org, EVENT_WORKSHOP_JOIN)
+        coins_footer = mutation_to_footer(start_mutation)
+    if coins_footer.get("eligible"):
+        payload["thinking_coins"] = coins_footer
     return payload
 
 

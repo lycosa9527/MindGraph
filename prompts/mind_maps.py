@@ -74,11 +74,11 @@ CRITICAL Requirements:
 - Prioritize using mature educational theory frameworks to organize branch structure
 - Each node needs a text field. Do not invent node ids — the canvas assigns stable UUIDs
 - Branches should follow MECE principle (Mutually Exclusive, Collectively Exhaustive)
-- Sub-items should have hierarchy and instructional guidance significance
+- Sub-items name the next concept, and each one is a short phrase
 - NEVER put leaf concepts as direct children of topic — every main branch MUST have nested children[]
 - ALL children arrays must be properly closed with ]
 - ALL objects must be properly closed with }}
-- Use concise but educationally practical text
+- Every node is a highly compressed phrase. Never a full sentence or an explanation.
 - Ensure the JSON format is completely valid with no syntax errors"""
 )
 
@@ -133,11 +133,11 @@ MIND_MAP_AGENT_GENERATION_ZH = """你是一名专为提升教师思维教学水�
 - 优先运用成熟的教学理论框架来组织分支结构
 - 每个节点只需要 text 字段。不要自造节点 id，画布会分配稳定 UUID
 - 分支应该遵循MECE原则（相互独立，完全穷尽）
-- 子项应该具有层次性和教学指导意义
+- 子项是下一层概念，每一项同样是短语
 - 禁止把叶子概念直接挂在中心主题下——每个主分支必须包含嵌套的 children[]
 - 所有children数组必须用]正确闭合
 - 所有对象必须用}}正确闭合
-- 使用简洁但具有教学实践指导价值的文本
+- 每个节点只写高度概括的短语，禁止完整句子和解释
 - 确保JSON格式完全有效，没有语法错误"""
 
 # Web page / Chrome extension — source is extracted page text (plain or markdown), not a short user topic.
@@ -165,7 +165,7 @@ Rules:
   H1-equivalent from the content; if unclear, derive one concise educational label (do NOT paste the entire URL).
 - Exactly **4, 6, or 8** main branches (even count). Choose based on breadth of the substantive content. Use MECE where possible.
 - Apply pedagogy: you may use frameworks such as Bloom's Taxonomy, 4A, or inquiry cycles to organize branches when they fit the material.
-- Each node needs **text** only (no invented ids). Sub-items should support instruction.
+- Each node needs **text** only (no invented ids). Sub-items are short phrases for the next concept.
 - Ignore site chrome (menus, cookie banners, unrelated footers) when assigning branches.
 
 The user message will include optional Page URL and Page title, then the extracted content (plain text or markdown)."""
@@ -192,7 +192,7 @@ MIND_MAP_WEB_CONTENT_GENERATION_ZH = """你是面向教师的高级思维导图�
 - **topic**：用页面核心主题的简短标签；优先使用提供的页面标题或正文中的主标题；若不清，则概括一个简洁的教学主题（不要把整段 URL 当作 topic）。
 - 主分支必须为 **4、6 或 8** 个（偶数）。根据实质内容广度选择。尽量 MECE。
 - 可自然运用布鲁姆分类、4A、探究循环等框架组织分支。
-- 每个节点只需 **text**（不要自造 id），子项应具有教学指导意义。
+- 每个节点只需 **text**（不要自造 id），子项同样是短语，只标出下一层概念。
 - 分配分支时忽略网站导航、Cookie 条、与主题无关的页脚等。
 
 用户消息将包含可选的页面 URL、页面标题，以及提取的正文（纯文本或 Markdown）。"""
@@ -225,7 +225,7 @@ Rules:
   lessons, questions, or slides), group them into 4–8 themes and put the sections under those themes.
 - Every main branch must have at least one sub-item.
 - Cover the **whole** document — do not overweight the opening pages; balance early, middle, and late sections.
-- Sub-items should be concise instructional phrases (key ideas, not long quotes).
+- Sub-items are short phrases (key ideas, not long quotes).
 - Each node needs **text** only (no invented ids).
 - Ignore extraction noise (repeated headers/footers, page numbers) when assigning branches.
 
@@ -255,7 +255,7 @@ MIND_MAP_DOCUMENT_CONTENT_GENERATION_ZH = """你是面向教师的高级思维�
 - 主分支绝不能超过 8 个。文档的章节多于 8 个（或包含大量课时、题目、幻灯片等短条目）时，先归纳为 4～8 个主题，再把各章节放到对应主题下。
 - 每个主分支至少包含一个子项。
 - 覆盖**全文**——不要偏重开头，兼顾前、中、后部分的要点。
-- 子项用简洁、有教学价值的短语（关键观点，不要长段原文）。
+- 子项用高度概括的短语（关键观点，不要长段原文）。
 - 每个节点只需 **text**（不要自造 id）。
 - 分配分支时忽略页眉页脚、页码等提取噪音。
 
@@ -326,7 +326,7 @@ Rules:
 - Each child needs "text" only — do NOT include "children" on child nodes, and do not invent ids
 - Children must relate to the expanded node AND stay coherent with the central topic and reference branches
 - Do NOT duplicate labels already listed as existing children
-- Use concise educational phrasing (nouns or short phrases)"""
+- Use highly compressed phrases (nouns or noun phrases). Never a full sentence."""
 
 MIND_MAP_BRANCH_EXPAND_ZH = """你正在为一个已有思维导图的某个节点扩展直接子节点。
 
@@ -350,7 +350,7 @@ MIND_MAP_BRANCH_EXPAND_ZH = """你正在为一个已有思维导图的某个节�
 - 每个子节点只需要 "text" — 子节点上不要包含 "children"，不要自造 id
 - 子节点须与扩展节点相关，并与中心主题及参考分支保持整体一致
 - 不要重复用户已列出的已有子节点
-- 使用简洁、有教学价值的短语（名词或名词短语）"""
+- 使用高度概括的短语（名词或名词短语），禁止完整句子"""
 
 # Hand-drawn / photographed mind maps — vision detect + structure rebuild.
 MIND_MAP_VISION_HANDDRAWN_EN = """You are a vision system that reconstructs mind maps from photos or scans.

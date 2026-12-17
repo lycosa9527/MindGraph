@@ -18,16 +18,23 @@ import I18nText from '@/components/common/I18nText.vue'
 import UserSettingsModal from '@/components/settings/UserSettingsModal.vue'
 import OctoberUpdateModal from '@/components/training/OctoberUpdateModal.vue'
 import { eventBus } from '@/composables/core/useEventBus'
+import {
+  seminarFaceChatDocked,
+  setSeminarFaceChatDocked,
+} from '@/composables/mindmate/seminarFaceChatDock'
 import { appSidebarInjectionKey, useAppSidebar } from '@/composables/sidebar/useAppSidebar'
 import { useLogoSiteQrHover } from '@/composables/sidebar/useLogoSiteQrHover'
 import { isTrainingInlineHost } from '@/composables/training/trainingInlineHost'
 import { TRAINING_LOCK_SCOPE, registerTrainingUiLock } from '@/composables/training/trainingUiLock'
 import type { TrainingModalKey } from '@/config/trainingUiTargets'
+import { useUIStore } from '@/stores/ui'
+import { isTeacherOffline } from '@/teacher/runtime'
 import { isTrainingBuilderPath } from '@/utils/trainingClient'
 
 import AppSidebarAccountFooter from './AppSidebarAccountFooter.vue'
 import AppSidebarNav from './AppSidebarNav.vue'
 import LogoQrScanModal from './LogoQrScanModal.vue'
+import SeminarFaceChatNotesDock from './SeminarFaceChatNotesDock.vue'
 
 const props = defineProps<{
   /** Set by the course slide frame. Absent on the real app sidebar. */
@@ -38,9 +45,25 @@ const emit = defineEmits<{
   toggleCollapsed: []
 }>()
 
+const teacherOffline = isTeacherOffline()
 const sidebar = useAppSidebar()
+const uiStore = useUIStore()
 const route = useRoute()
 const inline = isTrainingInlineHost()
+let panelBeforeFaceNotes: string | null = null
+
+watch(seminarFaceChatDocked, (docked) => {
+  if (inline) return
+  if (docked) {
+    panelBeforeFaceNotes = sidebar.expandedPanel.value
+    sidebar.expandedPanel.value = null
+    if (uiStore.sidebarCollapsed) uiStore.setSidebarCollapsed(false)
+    return
+  }
+  if (sidebar.expandedPanel.value == null) {
+    sidebar.expandedPanel.value = panelBeforeFaceNotes
+  }
+})
 /** Course builder hosts the toggle in its own header. */
 const sidebarOwnsCollapse = computed(() => inline || !isTrainingBuilderPath(route.path))
 const lockScope = inject(TRAINING_LOCK_SCOPE, '')
@@ -49,6 +72,7 @@ const isClosed = computed(() => {
   if (!inline) return sidebar.isCollapsed.value
   return props.collapsed ?? localCollapsed.value
 })
+const faceNotesDocked = computed(() => seminarFaceChatDocked.value && !inline && !isClosed.value)
 
 function toggleCollapsed(): void {
   if (!inline) {
@@ -244,11 +268,12 @@ onBeforeUnmount(() => {
 <template>
   <div
     class="app-sidebar bg-stone-50 flex flex-col h-full min-h-0 shrink-0 overflow-hidden"
-    :class="
+    :class="[
       isClosed
         ? 'w-0 min-w-0 max-w-0 border-transparent pointer-events-none'
-        : 'w-[var(--mg-sidebar-width)] border-r border-stone-200'
-    "
+        : 'w-(--mg-sidebar-width) border-r border-stone-200',
+      { 'app-sidebar--face-notes': faceNotesDocked },
+    ]"
     :aria-hidden="isClosed"
   >
     <!-- Header: brand + collapse (expand when hidden is on the active page) -->
@@ -318,12 +343,16 @@ onBeforeUnmount(() => {
         :aria-label="sidebar.t('sidebar.collapseSidebar')"
         @click.stop="toggleCollapsed()"
       >
-        <PanelLeftClose class="w-[18px] h-[18px]" />
+        <PanelLeftClose class="w-4.5 h-4.5" />
       </el-button>
     </div>
 
     <AppSidebarNav />
-    <AppSidebarAccountFooter />
+    <SeminarFaceChatNotesDock
+      v-if="faceNotesDocked"
+      @expand="setSeminarFaceChatDocked(false)"
+    />
+    <AppSidebarAccountFooter v-if="!teacherOffline" />
 
     <!-- Modals -->
     <UserSettingsModal
@@ -354,6 +383,20 @@ onBeforeUnmount(() => {
     min-width 300ms ease-in-out,
     max-width 300ms ease-in-out,
     border-color 300ms ease-in-out;
+}
+
+.app-sidebar--face-notes :deep(.sidebar-nav-scroll) {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.app-sidebar--face-notes :deep(.sidebar-nav-main),
+.app-sidebar--face-notes :deep(.sidebar-nav-rest) {
+  flex: 0 0 auto;
+  overflow: visible;
+  min-height: auto;
 }
 
 .logo-link {

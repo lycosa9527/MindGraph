@@ -17,6 +17,7 @@ from typing import Any, Optional
 from services.features.training.constants import (
     ACTIVE_STATES,
     INSTRUCTOR_KEY,
+    INSTRUCTOR_KEY_PREFIX,
     ORG_SESSION_KEY,
     RECONCILE_GATE_SECONDS,
     RECONCILE_KEY,
@@ -105,6 +106,25 @@ async def get_instructor_pointer(user_id: int) -> Optional[dict[str, Any]]:
     except REDIS_ERRORS as exc:
         logger.debug("[Training] get_instructor_pointer failed: %s", exc)
         return None
+
+
+async def course_in_live_session(course_id: str) -> bool:
+    """A class somewhere is playing this course. Each host has one pointer key, so the scan stays small."""
+    try:
+        redis = get_async_redis()
+        if redis is None:
+            return False
+        async for key in redis.scan_iter(match=f"{INSTRUCTOR_KEY_PREFIX}*", count=200):
+            pointer = _decode(await redis.get(key))
+            org_id = pointer.get("org_id") if pointer else None
+            if not isinstance(org_id, int):
+                continue
+            session = _decode(await redis.get(_org_key(org_id)))
+            if session and is_active_session(session) and str(session.get("course_id") or "") == course_id:
+                return True
+    except REDIS_ERRORS as exc:
+        logger.debug("[Training] course_in_live_session failed: %s", exc)
+    return False
 
 
 def _session_pointer(session: dict[str, Any]) -> str:

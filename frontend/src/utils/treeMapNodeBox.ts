@@ -4,9 +4,11 @@
  * A longer label wraps at that column and the box grows with the lines.
  */
 import { NODE_MIN_DIMENSIONS } from '@/composables/diagrams/layoutConfig'
-import { stackedTextBlock } from '@/diagramBilingual/measure'
-import { measureTextWidth } from '@/stores/specLoader/textMeasurement'
-import { measureThinkingMapLabelBlockPx } from '@/utils/mindMapTextWrap'
+import { secondaryFontSize, secondaryLineBoxHeight } from '@/diagramBilingual/measure'
+import {
+  measureThinkingMapLabelBlockPx,
+  resolveThinkingMapDisplayMaxWidthPx,
+} from '@/utils/mindMapTextWrap'
 
 /** Category (L1) wrap cap. CJK scales this up via the shared column. */
 export const TREE_MAP_BRANCH_TEXT_CAP_PX = 200
@@ -53,11 +55,8 @@ export function measureTreeMapNodeBox(
   const border = treeMapNodeBorder(leaf, underline)
   const accent = !underline && leaf ? TREE_MAP_LEAF_ACCENT_INSET_PX : 0
   const cap = leaf ? TREE_MAP_LEAF_TEXT_CAP_PX : TREE_MAP_BRANCH_TEXT_CAP_PX
-  const fontWeight = options.fontWeight ?? 'normal'
-  const block = measureThinkingMapLabelBlockPx(text.trim() || ' ', options.fontSize, cap, {
-    fontWeight,
-    fontFamily: options.fontFamily,
-  })
+  const font = { fontWeight: options.fontWeight ?? 'normal', fontFamily: options.fontFamily }
+  const block = measureThinkingMapLabelBlockPx(text, options.fontSize, cap, font)
   const padY = underline ? 2 : TREE_MAP_NODE_PADDING_Y
   const width = Math.max(
     Math.ceil(block.width) +
@@ -69,33 +68,29 @@ export function measureTreeMapNodeBox(
   )
   const textHeight = Math.ceil(block.height) + padY * 2 + border * 2
   const height = underline ? textHeight : Math.max(textHeight, NODE_MIN_DIMENSIONS.branch.minHeight)
-  return finishTreeMapSecondary(width, height, options)
+  if (!options.secondary?.trim()) return { width, height }
+  const column = resolveThinkingMapDisplayMaxWidthPx(text, options.fontSize, cap, font)
+  const gloss = treeMapGlossBox(options.secondary, column, options.fontSize, options.fontFamily)
+  return {
+    width: Math.max(width, gloss.width + TREE_MAP_NODE_PADDING_X + accent + border * 2),
+    height: height + gloss.height,
+  }
 }
 
-function finishTreeMapSecondary(
-  width: number,
-  height: number,
-  options: TreeMapNodeMeasureOptions
+/** InlineEditableText wraps the normal-weight gloss inside the primary display column. */
+export function treeMapGlossBox(
+  gloss: string,
+  column: number,
+  fontSize: number,
+  fontFamily?: string
 ): { width: number; height: number } {
-  const gloss = (options.secondary ?? '').trim()
-  if (!gloss) return { width, height }
-  const glossWidth =
-    typeof document === 'undefined'
-      ? Math.ceil(gloss.length * options.fontSize * 0.75 * 0.6)
-      : measureTextWidth(gloss, options.fontSize * 0.75, {
-          fontWeight: options.fontWeight,
-          fontFamily: options.fontFamily,
-        })
-  const stacked = stackedTextBlock(
-    width,
-    height,
-    glossWidth + TREE_MAP_NODE_PADDING_X,
-    options.fontSize,
-    gloss
-  )
-  if (options.underline) return stacked
+  const block = measureThinkingMapLabelBlockPx(gloss, secondaryFontSize(fontSize), column, {
+    columnCeiling: column,
+    fontWeight: 'normal',
+    fontFamily,
+  })
   return {
-    width: Math.max(stacked.width, NODE_MIN_DIMENSIONS.branch.minWidth),
-    height: Math.max(stacked.height, NODE_MIN_DIMENSIONS.branch.minHeight),
+    width: Math.ceil(block.width),
+    height: block.lineCount * secondaryLineBoxHeight(fontSize),
   }
 }

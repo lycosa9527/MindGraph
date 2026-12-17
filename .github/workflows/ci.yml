@@ -1,4 +1,4 @@
-# MindGraph CI — lint plus the curated unit lists (integration tests stay opt-in).
+# MindGraph CI — curated tests, including disposable PostgreSQL and Redis.
 name: ci
 
 on:
@@ -11,16 +11,16 @@ jobs:
   backend:
     runs-on: ubuntu-24.04
     env:
-      # App import warns when this is unset. CI has no Postgres; the value only
-      # satisfies the explicit-config check.
+      # App import requires an explicit URL. The migration test overrides it
+      # in a subprocess with a private pg_virtualenv cluster.
       DATABASE_URL: postgresql://mindgraph_user:mindgraph_password@localhost:5432/mindgraph
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-      - name: Install system deps (QR bind)
-        run: sudo apt-get update && sudo apt-get install -y libzbar0
+      - name: Install system deps (QR bind and disposable database tests)
+        run: sudo apt-get update && sudo apt-get install -y libzbar0 postgresql postgresql-contrib redis-server
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Ruff (lint + format)
@@ -54,6 +54,27 @@ jobs:
       - name: Pytest (focused + collab)
         run: |
           pytest -q tests/test_redis_connection_options.py \
+            tests/test_db_pool_budget.py tests/scripts/test_migration_urls.py \
+            tests/test_rls_catalog_reapply.py tests/test_cache_session_closes_before_redis.py \
+            tests/test_entity_cache_consistency.py tests/test_user_cache_hash_refresh.py \
+            tests/test_redis_retry.py tests/test_redis_circuit_breaker.py \
+            tests/test_redis_async_loop_reuse.py tests/test_redis_startup_config.py \
+            tests/test_diagram_cache_durability.py tests/test_diagram_cache_postgres.py \
+            tests/test_redis_token_buffer_flush.py tests/auth/test_api_key_usage_stats.py \
+            tests/db/test_fresh_migrations.py tests/db/test_transaction_boundaries.py \
+            tests/db/test_feature_transaction_boundaries.py tests/test_mindmate_export_classroom_jobs.py \
+            tests/test_knowledge_document_transactions.py tests/test_doc_summary_storage_conflict.py \
+            tests/test_vibeflow_publication_content.py tests/test_document_quota.py tests/test_document_filenames.py \
+            tests/test_package_readiness.py tests/test_knowledge_settings.py tests/test_knowledge_settings_api.py \
+            tests/test_doc_summary_session.py tests/test_doc_summary_storage.py tests/test_workshop_diagram_put.py \
+            tests/test_chat_handoff_lifecycle.py tests/test_chat_handoff_ingest.py \
+            tests/test_chat_handoff_api.py tests/test_chat_handoff_revoke.py \
+            tests/test_knowledge_publication.py tests/test_file_center_rag_scope.py tests/test_vibeflow_cut.py \
+            tests/test_doc_summary_temp.py tests/test_personal_knowledge_log.py tests/test_package_rag_wiki_context.py \
+            tests/test_doc_summary_package_generate_session.py tests/test_doc_summary_extracted_access.py \
+            tests/test_workshop_persistence_order.py tests/test_workshop_update_idempotency.py \
+            tests/test_online_collab_hardening.py tests/test_live_spec_pipeline_commands.py \
+            tests/test_online_collab_redis_key_helpers.py tests/test_mindmate_stream_session_release.py \
             tests/test_collab_ws_json_limits.py tests/test_workshop_update_flush_gate.py \
             tests/test_workshop_ws_integration.py tests/test_online_collab_phase8.py \
             tests/test_workshop_collab_backend.py tests/test_online_collab_partial_jsonb.py \
@@ -63,7 +84,9 @@ jobs:
             tests/test_mindmate_seminar_backend.py \
             tests/test_mindmate_seminar_cited_files.py tests/test_mindmate_seminar_highlights.py \
             tests/test_mindmate_seminar_brief_edit.py tests/test_mindmate_seminar_background_files.py \
-            tests/test_mindmate_seminar_background_preview.py tests/test_mindmate_seminar_dify_stream.py \
+            tests/test_mindmate_seminar_background_preview.py tests/test_seminar_cos_sync.py \
+            tests/test_seminar_disk_names.py tests/test_seminar_disk_cache_cleanup.py \
+            tests/test_mindmate_seminar_dify_stream.py \
             tests/test_mindmate_seminar_mention.py tests/test_seminar_message.py \
             tests/test_seminar_office_text_preview.py tests/test_reply_docx_title.py \
             tests/test_reply_markdown_docx.py tests/test_legacy_office_convert.py \
@@ -93,7 +116,9 @@ jobs:
             tests/test_get_client_ip.py \
             tests/test_refresh_token_reuse.py tests/test_device_limit_kickoff.py tests/test_device_hash_refresh.py tests/test_session_live_redis.py tests/test_security_production_hardening.py \
             tests/test_csrf_protection.py \
-            tests/services/test_client_abort_asgi.py tests/test_startup_banner.py \
+            tests/services/test_client_abort_asgi.py tests/test_kitty_lane_send.py \
+            tests/test_slides_remote_wake.py tests/test_training_remote_wake.py tests/test_startup_banner.py \
+            tests/test_training_center*.py tests/test_certification*.py \
             tests/test_privacy_policy_static.py tests/test_privacy_policy_http.py \
             tests/test_workshop_chat_file_service.py tests/test_workshop_diagram_embed.py tests/test_chromium_version.py tests/test_workshop_announce_seed.py tests/test_workshop_archive_channel_children.py tests/test_workshop_tenant_isolation.py tests/db/test_rls_workshop_chat.py tests/test_dingtalk_bind_service.py \
             tests/test_showcase_helpers.py tests/test_celery_manager_stale.py tests/services/test_celery_health_check.py tests/test_showcase_create_response.py \
@@ -163,6 +188,7 @@ jobs:
             tests/test_training_routes.py \
             tests/test_training_storage_keys.py \
             tests/test_training_course_routes.py \
+            tests/test_training_course_serialize.py \
             tests/test_training_vod_steps.py \
             tests/test_vod_folders.py \
             tests/test_vod_catalog_routes.py \
@@ -209,8 +235,10 @@ jobs:
         run: npm audit --audit-level=high
       - name: Typecheck (vue-tsc)
         run: npm run check:types
+      - name: Vitest (MindSchool)
+        run: npx vitest run tests/trainingCenter*.spec.ts tests/certification*.spec.ts
       - name: Vitest (workshop reconnect + diagram meta + classroom)
-        run: npx vitest run tests/useWorkshopReconnect.spec.ts tests/mindmateDiagramMeta.spec.ts tests/useMindClassroomLecture.spec.ts tests/useMindClassroomLectureQueue.spec.ts tests/mindClassroomLaunchState.spec.ts tests/mindClassroomRemoteSteps.spec.ts tests/mindClassroomScript.spec.ts tests/mindClassroomPrepSlot.spec.ts tests/mindClassroomJobApi.spec.ts tests/warmupLectureTts.spec.ts tests/classroomDiagramJob.spec.ts tests/zhihuiDiagramProgress.spec.ts tests/unloadCanvasForLibrarySwitch.spec.ts tests/llmResultsPersist.spec.ts tests/llmResultsPersistAudit.spec.ts tests/llmResultsTeardown.spec.ts tests/diagramImportLlmSlots.spec.ts tests/handdrawnImportManual.spec.ts tests/mindMapFileImport.spec.ts tests/shouldFlushBeforeLibrarySwitch.spec.ts tests/mindMapIdentityMigrate.spec.ts tests/thinkingMapsIdentity.spec.ts tests/doubleBubbleMapDelete.spec.ts tests/doubleBubbleTopicHandles.spec.ts tests/multiFlowTopicHandles.spec.ts tests/useDiagramCanvasVueFlowUi.spec.ts tests/mindMapFitChromeInsets.spec.ts tests/thinkingMapsAutocompleteLayout.spec.ts tests/mindMapTextWrap.spec.ts tests/bubbleMapAttributeWrap.spec.ts tests/doubleBubbleMapLayout.spec.ts tests/flowMapIdentity.spec.ts tests/flowMapSubsteps.spec.ts tests/flowMapSerpentine.spec.ts tests/flowMapOverlap.spec.ts tests/bridgeMapSerpentine.spec.ts tests/bridgeMapOverlap.spec.ts tests/bridgeMapDimensionClearance.spec.ts tests/bilingualDefaultTemplate.spec.ts tests/bilingualInsertLabel.spec.ts tests/bilingualNodePaint.spec.ts tests/diagramBilingualMeasure.spec.ts tests/multiFlowMapLayout.spec.ts tests/resolveBilingual.spec.ts tests/orgGenerationCache.spec.ts tests/branchMoveHitTest.spec.ts tests/mindMapDropPreviewShapes.spec.ts tests/mindMapSeparation.spec.ts tests/mindMapLoadPreserveSides.spec.ts tests/mindMapNodeUid.spec.ts tests/mindMapSubgraphMerge.spec.ts tests/mindMapStringChildrenAudit.spec.ts tests/tsecCaptcha.spec.ts tests/positionTsecCaptcha.spec.ts tests/markdownKatexSanitize.spec.ts tests/mindmateDiagramPreviewCache.spec.ts tests/mindmateDiagramBrief.spec.ts tests/mindmateExtensionPageContext.spec.ts tests/canvasWorksheetText.spec.ts tests/worksheetDiagramCrop.spec.ts tests/loginRestoresUiLanguage.spec.ts tests/authLoginHero.spec.ts tests/normalizeAuthUser.spec.ts tests/treeMapAddHandles.spec.ts tests/treeMapSlides.spec.ts tests/treeMapMoveInsert.spec.ts tests/treeMapStructure.spec.ts tests/braceMapAddHandles.spec.ts tests/braceMapSlides.spec.ts tests/braceMapInsert.spec.ts tests/dragPractice.spec.ts tests/dragPracticeMatch.spec.ts tests/diagramSnapshotVersions.spec.ts tests/diagramInsertActions.spec.ts tests/diagramRibbonCapabilities.spec.ts tests/thinkingMapNodeShape.spec.ts tests/mindMapRibbonChrome.spec.ts tests/useMindMapRibbonState.spec.ts tests/toolbarLabelAbbreviation.spec.ts tests/toolbarLabelCollapse.spec.ts tests/authBootstrapDedupe.spec.ts tests/formatGalleryLanguageMenuLabel.spec.ts tests/voiceNotesMarkdown.spec.ts tests/voiceNotesTranscript.spec.ts tests/voiceNotesSaveStatus.spec.ts tests/mobileVoiceNotesFinish.spec.ts tests/hasPersistedAuthUser.spec.ts tests/applyTrainingSnapshot.spec.ts tests/trainingStore.spec.ts tests/trainingClient.spec.ts tests/useTrainingFollow.spec.ts tests/useTrainingHeartbeat.spec.ts tests/trainingPadAnchor.spec.ts tests/trainingCourses.spec.ts tests/trainingCourseTitle.spec.ts tests/trainingOverlayDrag.spec.ts tests/presentationSpotlight.spec.ts tests/applyTrainingUiTarget.spec.ts tests/trainingUiLock.spec.ts tests/trainingDeckNav.spec.ts tests/deliverExportFile.spec.ts tests/schoolDiagramCard.spec.ts tests/trainingStageThumb.spec.ts tests/trainingBuilderStore.spec.ts tests/trainingRoles.spec.ts tests/trainingTextBubbles.spec.ts tests/trainingPlayControls.spec.ts tests/requiredTrainingGate.spec.ts tests/trainingFriendLine.spec.ts tests/trainingRemoteView.spec.ts tests/mobileRouterRedirects.spec.ts tests/mindmateWelcomeLayout.spec.ts tests/mindmateSeminarLibrarySave.spec.ts tests/mindmateSeminarHome.spec.ts tests/mindmateSeminarArtifacts.spec.ts tests/mindmateSeminarDocPane.spec.ts tests/mindmateSeminarGroup.spec.ts tests/mindmateSeminarHighlights.spec.ts tests/seminarFilePreview.spec.ts tests/mindmateSeminarRoleSelect.spec.ts tests/seminarCustomRoles.spec.ts tests/mindmateContinueSession.spec.ts tests/mindmatePresenceSubscribe.spec.ts tests/workshopTopicChevron.spec.ts tests/workshopChannelTree.spec.ts tests/workshopInitializeOnce.spec.ts tests/workshopMessageLocalPatch.spec.ts tests/workshopComposeFormat.spec.ts tests/workshopDiagramEmbed.spec.ts tests/workshopMessageEditKeys.spec.ts tests/enqueueKittyDesktopExplainNode.spec.ts tests/kittyDesktopExplainNodeAction.spec.ts tests/kittyPendingCanvasAction.spec.ts tests/uploadTrainingFile.spec.ts tests/useCollabGuestAiGate.spec.ts tests/registerKittyDiagramMutationBusCollab.spec.ts tests/collabRemoteEchoFilter.spec.ts tests/applyCollabEditorPresence.spec.ts tests/adminDatabaseMergeOrphans.spec.ts tests/realDiagramRenderings.spec.ts
+        run: npx vitest run tests/useWorkshopReconnect.spec.ts tests/mindmateDiagramMeta.spec.ts tests/useMindClassroomLecture.spec.ts tests/useMindClassroomLectureQueue.spec.ts tests/mindClassroomLaunchState.spec.ts tests/mindClassroomRemoteSteps.spec.ts tests/mindClassroomScript.spec.ts tests/mindClassroomPrepSlot.spec.ts tests/mindClassroomJobApi.spec.ts tests/warmupLectureTts.spec.ts tests/classroomDiagramJob.spec.ts tests/zhihuiDiagramProgress.spec.ts tests/unloadCanvasForLibrarySwitch.spec.ts tests/llmResultsPersist.spec.ts tests/llmResultsPersistAudit.spec.ts tests/llmResultsTeardown.spec.ts tests/diagramImportLlmSlots.spec.ts tests/handdrawnImportManual.spec.ts tests/mindMapFileImport.spec.ts tests/shouldFlushBeforeLibrarySwitch.spec.ts tests/mindMapIdentityMigrate.spec.ts tests/thinkingMapsIdentity.spec.ts tests/doubleBubbleMapDelete.spec.ts tests/doubleBubbleTopicHandles.spec.ts tests/multiFlowTopicHandles.spec.ts tests/useDiagramCanvasVueFlowUi.spec.ts tests/mindMapFitChromeInsets.spec.ts tests/thinkingMapsAutocompleteLayout.spec.ts tests/mindMapTextWrap.spec.ts tests/bubbleMapAttributeWrap.spec.ts tests/doubleBubbleMapLayout.spec.ts tests/flowMapIdentity.spec.ts tests/flowMapSubsteps.spec.ts tests/flowMapSerpentine.spec.ts tests/flowMapOverlap.spec.ts tests/bridgeMapSerpentine.spec.ts tests/bridgeMapOverlap.spec.ts tests/bridgeMapDimensionClearance.spec.ts tests/bilingualDefaultTemplate.spec.ts tests/bilingualInsertLabel.spec.ts tests/bilingualNodePaint.spec.ts tests/diagramBilingualMeasure.spec.ts tests/multiFlowMapLayout.spec.ts tests/resolveBilingual.spec.ts tests/orgGenerationCache.spec.ts tests/branchMoveHitTest.spec.ts tests/branchMoveDropHit.spec.ts tests/mindMapDropPreviewShapes.spec.ts tests/mindMapSeparation.spec.ts tests/mindMapLoadPreserveSides.spec.ts tests/mindMapNodeUid.spec.ts tests/mindMapSubgraphMerge.spec.ts tests/mindMapStringChildrenAudit.spec.ts tests/tsecCaptcha.spec.ts tests/positionTsecCaptcha.spec.ts tests/markdownKatexSanitize.spec.ts tests/mindmateDiagramPreviewCache.spec.ts tests/mindmateDiagramBrief.spec.ts tests/mindmateExtensionPageContext.spec.ts tests/canvasWorksheetText.spec.ts tests/worksheetDiagramCrop.spec.ts tests/loginRestoresUiLanguage.spec.ts tests/authLoginHero.spec.ts tests/normalizeAuthUser.spec.ts tests/treeMapAddHandles.spec.ts tests/treeMapSlides.spec.ts tests/treeMapMoveInsert.spec.ts tests/treeMapStructure.spec.ts tests/braceMapAddHandles.spec.ts tests/braceMapSlides.spec.ts tests/braceMapInsert.spec.ts tests/dragPractice.spec.ts tests/dragPracticeMatch.spec.ts tests/diagramSnapshotVersions.spec.ts tests/diagramInsertActions.spec.ts tests/diagramRibbonCapabilities.spec.ts tests/thinkingMapNodeShape.spec.ts tests/mindMapRibbonChrome.spec.ts tests/useMindMapRibbonState.spec.ts tests/toolbarLabelAbbreviation.spec.ts tests/toolbarLabelCollapse.spec.ts tests/authBootstrapDedupe.spec.ts tests/formatGalleryLanguageMenuLabel.spec.ts tests/voiceNotesMarkdown.spec.ts tests/voiceNotesTranscript.spec.ts tests/voiceNotesAudioWav.spec.ts tests/voiceNotesSaveStatus.spec.ts tests/mobileVoiceNotesFinish.spec.ts tests/mobileCanvasFloatControls.spec.ts tests/authRedirect.spec.ts tests/hasPersistedAuthUser.spec.ts tests/applyTrainingSnapshot.spec.ts tests/trainingStore.spec.ts tests/trainingClient.spec.ts tests/useTrainingFollow.spec.ts tests/useTrainingHeartbeat.spec.ts tests/trainingPadAnchor.spec.ts tests/trainingCourses.spec.ts tests/trainingCourseTitle.spec.ts tests/trainingOverlayDrag.spec.ts tests/presentationSpotlight.spec.ts tests/applyTrainingUiTarget.spec.ts tests/trainingUiLock.spec.ts tests/trainingDeckNav.spec.ts tests/deliverExportFile.spec.ts tests/schoolDiagramCard.spec.ts tests/trainingStageThumb.spec.ts tests/trainingBuilderStore.spec.ts tests/trainingRoles.spec.ts tests/trainingTextBubbles.spec.ts tests/trainingPlayControls.spec.ts tests/requiredTrainingGate.spec.ts tests/trainingFriendLine.spec.ts tests/trainingRemoteView.spec.ts tests/mobileRouterRedirects.spec.ts tests/mindmateWelcomeLayout.spec.ts tests/mindmateSeminarLibrarySave.spec.ts tests/mindmateSeminarHome.spec.ts tests/mindmateSeminarArtifacts.spec.ts tests/mindmateSeminarDocPane.spec.ts tests/mindmateSeminarGroup.spec.ts tests/mindmateSeminarHighlights.spec.ts tests/seminarQuestionSwap.spec.ts tests/seminarFilePreview.spec.ts tests/seminarFaceChatDocument.spec.ts tests/seminarFaceChatLive.spec.ts tests/seminarFaceChatReview.spec.ts tests/mindmateSeminarRoleSelect.spec.ts tests/seminarCustomRoles.spec.ts tests/mindmateContinueSession.spec.ts tests/mindmatePresenceSubscribe.spec.ts tests/workshopTopicChevron.spec.ts tests/workshopChannelTree.spec.ts tests/workshopInitializeOnce.spec.ts tests/workshopMessageLocalPatch.spec.ts tests/workshopComposeFormat.spec.ts tests/workshopDiagramEmbed.spec.ts tests/workshopMessageEditKeys.spec.ts tests/enqueueKittyDesktopExplainNode.spec.ts tests/kittyDesktopExplainNodeAction.spec.ts tests/kittyPendingCanvasAction.spec.ts tests/uploadTrainingFile.spec.ts tests/useCollabGuestAiGate.spec.ts tests/registerKittyDiagramMutationBusCollab.spec.ts tests/collabRemoteEchoFilter.spec.ts tests/applyCollabEditorPresence.spec.ts tests/adminDatabaseMergeOrphans.spec.ts tests/realDiagramRenderings.spec.ts
 
   chrome-extension:
     runs-on: ubuntu-24.04

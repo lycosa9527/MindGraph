@@ -2,6 +2,7 @@
  * Canvas input profile. The settings segment is the only switch.
  * A touch laptop stays on laptop until the user picks another segment.
  */
+import { isTabletClient } from '@/utils/isMobileClient'
 
 export const CANVAS_INPUT_MODES = ['mouse', 'laptop', 'mobile', 'board'] as const
 
@@ -28,7 +29,7 @@ export function parseCanvasInputMode(value: string | null): CanvasInputMode | nu
   return null
 }
 
-/** Missing value is laptop. The old on toggle migrates to the classroom board. */
+/** Missing value is laptop. The old on toggle migrates to tablet / board. */
 export function readCanvasInputMode(storage: ModeStorage): CanvasInputMode {
   const stored = parseCanvasInputMode(storage.getItem(CANVAS_INPUT_MODE_KEY))
   if (stored) return stored
@@ -36,15 +37,20 @@ export function readCanvasInputMode(storage: ModeStorage): CanvasInputMode {
   return 'laptop'
 }
 
-/** Phone shell always uses the mobile profile, whatever the saved segment is. */
+/**
+ * A phone shell uses the mobile profile. A tablet keeps the saved segment,
+ * and a saved phone profile on a tablet becomes tablet / board.
+ */
 export function effectiveCanvasInputMode(
   stored: CanvasInputMode,
-  mobileShell: boolean
+  mobileShell: boolean,
+  tablet = isTabletClient()
 ): CanvasInputMode {
+  if (tablet) return stored === 'mobile' ? 'board' : stored
   return mobileShell ? 'mobile' : stored
 }
 
-/** Left-drag or finger slash adds and deletes nodes on mouse and the classroom board. */
+/** Left-drag or finger slash adds and deletes nodes on mouse and tablet / board. */
 export function canvasInputUsesSlash(mode: CanvasInputMode): boolean {
   return mode === 'mouse' || mode === 'board'
 }

@@ -40,10 +40,10 @@ export function setMindMapNodeAdornment(
 
   const all = readMindMapAdornments(data)
   const merged = mergeNodeAdornment(all[path], patch)
-  ctx.pushHistory(historyLabel)
   if (merged) all[path] = merged
   else delete all[path]
   writeMindMapAdornments(data, all)
+  ctx.pushHistory(historyLabel)
   requestDiagramLayoutRecalc(ctx)
   return true
 }
@@ -121,8 +121,8 @@ export function clearMindMapNodeAdornments(
 
   if (!touched) return 0
 
-  ctx.pushHistory(historyLabel)
   writeMindMapAdornments(data, all)
+  ctx.pushHistory(historyLabel)
   requestDiagramLayoutRecalc(ctx)
   return cleared
 }

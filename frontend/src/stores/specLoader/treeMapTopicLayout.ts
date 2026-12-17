@@ -16,6 +16,7 @@ import {
   isTreeMapLeafNode,
 } from '@/utils/treeMapIdentity'
 
+import { learningSheetLayoutSecondary, learningSheetLayoutText } from './mindMapLearningSheet'
 import {
   diagramLabelLikelyNeedsRenderedMeasure,
   measureRenderedDiagramLabelHeight,
@@ -123,8 +124,6 @@ export function treeMapTopicPositionFromLayout(
   return { x: DEFAULT_CENTER_X - topicWidth / 2, y: topicY }
 }
 
-export const TREE_MAP_TOPIC_LAYOUT_DEFAULT_HEIGHT = DEFAULT_NODE_HEIGHT
-
 /**
  * Apply measured topic size and shift categories/leaves/dimension label when height changes.
  */
@@ -135,9 +134,9 @@ export function applyTreeMapTopicLayoutToNodes(
 ): DiagramNode[] {
   const oldNode = nodes[topicIndex]
   const dims = measureTreeMapTopicDimensions(
-    mergedTopic.text,
+    learningSheetLayoutText(mergedTopic),
     mergedTopic.style,
-    mergedTopic.textSecondary
+    learningSheetLayoutSecondary(mergedTopic)
   )
   const oldH = oldNode.style?.height ?? DEFAULT_NODE_HEIGHT
   const deltaY = dims.height - oldH

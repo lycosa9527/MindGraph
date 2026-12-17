@@ -3,13 +3,14 @@
  * One seminar transcript row: peer / own / MindMate.
  * MindMate teaching-instruction markers become Word / canvas actions, not raw tags.
  */
-import { computed, onUnmounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import { storeToRefs } from 'pinia'
 
 import mindgraphLogo from '@/assets/mindgraph-logo-md.png'
 import seminarAssistantAvatar from '@/assets/seminar/seminar-assistant.svg'
+import I18nText from '@/components/common/I18nText.vue'
 import ImagePreviewModal from '@/components/common/ImagePreviewModal.vue'
 import MindmateMentionMenu from '@/components/mindmate/MindmateMentionMenu.vue'
 import MindmateSeminarAssistantToolbar from '@/components/mindmate/MindmateSeminarAssistantToolbar.vue'
@@ -18,7 +19,9 @@ import MindmateSeminarDiagramCard from '@/components/mindmate/MindmateSeminarDia
 import MindmateSeminarFileCard from '@/components/mindmate/MindmateSeminarFileCard.vue'
 import MindmateSeminarInfoCard from '@/components/mindmate/MindmateSeminarInfoCard.vue'
 import MindmateSeminarMessageStamp from '@/components/mindmate/MindmateSeminarMessageStamp.vue'
+import MindmateSeminarQuestionList from '@/components/mindmate/MindmateSeminarQuestionList.vue'
 import MindmateSeminarSummaryCard from '@/components/mindmate/MindmateSeminarSummaryCard.vue'
+import MindmateSeminarVideoCard from '@/components/mindmate/MindmateSeminarVideoCard.vue'
 import { useLanguage, useNotifications } from '@/composables'
 import {
   confirmCanvasLibraryDiagramOpen,
@@ -58,6 +61,7 @@ import {
   type SeminarBriefEditPayload,
   parseSeminarBriefCard,
   parseSeminarSummaryCard,
+  parseSeminarVideoCard,
 } from '@/utils/mindmateSeminarCards'
 import {
   collabDiagramSaveFailureKey,
@@ -76,15 +80,21 @@ import {
   fetchSeminarBackgroundBlob,
   isSeminarVoiceFilename,
   seminarBubblePlainText,
+  seminarFileFailureMessage,
+  seminarFileFailureRetries,
   splitSeminarMessageFiles,
 } from '@/utils/mindmateSeminarFolder'
-import { MAX_SEMINAR_HIGHLIGHT_TEXT, extendsCutHighlight } from '@/utils/mindmateSeminarHighlights'
+import {
+  MAX_SEMINAR_HIGHLIGHT_TEXT,
+  seminarBubbleSelectionText,
+} from '@/utils/mindmateSeminarHighlights'
 import { type CollabReadCursor, formatCollabMessageStamp } from '@/utils/mindmateSeminarRead'
 import {
   TEACHING_INSTRUCTION_KIND,
   stripTeachingDesignFlags,
 } from '@/utils/mindmateTeachingDesignFlag'
 import { seminarAvatarSurname, seminarAvatarTone } from '@/utils/seminarAvatarSurname'
+import { isSeminarQuestionPaper } from '@/utils/seminarQuestionSwap'
 
 const props = withDefaults(
   defineProps<{
@@ -120,6 +130,7 @@ const props = withDefaults(
 
 const emit = defineEmits<{
   (e: 'regenerate'): void
+  (e: 'replaceQuestion', prompt: string): void
   (e: 'share'): void
   (e: 'feedback', rating: 'like' | 'dislike'): void
   (e: 'reply', quote: { author: string; text: string }): void
@@ -259,6 +270,9 @@ const { html: renderedMarkdownHtml } = useRenderedMarkdown(() => messageBody.val
 })
 
 const isAssistant = computed(() => props.message.role === 'assistant')
+const questionPaper = computed(
+  () => isAssistant.value && isSeminarQuestionPaper(messageBody.value.text, props.userPrompt)
+)
 
 const showPersonAvatar = computed(() => props.live !== false)
 
@@ -317,51 +331,86 @@ const messageHighlights = computed(() => {
   return seminarHighlights.value.filter((item) => item.messageId === messageId)
 })
 
+const wholeBubbleText = computed(() =>
+  seminarBubblePlainText(messageBody.value.text).slice(0, MAX_SEMINAR_HIGHLIGHT_TEXT)
+)
+
+const mineWholeHighlight = computed(
+  () =>
+    messageHighlights.value.find(
+      (item) =>
+        item.createdByUserId === selfUserId.value &&
+        selfUserId.value > 0 &&
+        item.text === wholeBubbleText.value
+    ) ?? null
+)
+
 const highlightState = computed<'none' | 'mine' | 'other'>(() => {
-  const rows = messageHighlights.value
-  if (!rows.length) {
-    return 'none'
-  }
-  if (rows.some((item) => item.createdByUserId === selfUserId.value && selfUserId.value > 0)) {
+  if (mineWholeHighlight.value) {
     return 'mine'
   }
-  return 'other'
+  if (messageHighlights.value.length) {
+    return 'other'
+  }
+  return 'none'
 })
 
-async function pinHighlight(): Promise<void> {
-  const sessionId = props.sessionId?.trim()
-  if (!sessionId || seminarSpectator.value) {
+const excerptText = ref('')
+const excerptPos = ref({ x: 0, y: 0 })
+
+function hideExcerptPin(): void {
+  excerptText.value = ''
+}
+
+function captureExcerptPin(): void {
+  if (seminarSpectator.value || props.selectMode || props.message.streaming) {
+    hideExcerptPin()
     return
   }
-  const selection = window.getSelection()?.toString().trim() || ''
-  const anchor = window.getSelection()?.anchorNode
-  const inBubble = Boolean(selection && bubbleEl.value && anchor && bubbleEl.value.contains(anchor))
-  const fullReply = seminarBubblePlainText(props.message.content).slice(
-    0,
-    MAX_SEMINAR_HIGHLIGHT_TEXT
-  )
-  if (highlightState.value === 'mine') {
-    const mine = messageHighlights.value.filter((item) => item.createdByUserId === selfUserId.value)
-    const replaceCut =
-      !inBubble &&
-      mine.length > 0 &&
-      mine.every((item) => extendsCutHighlight(item.text, fullReply))
-    if (!replaceCut) {
-      await Promise.all(mine.map((item) => removeSeminarHighlight(sessionId, item.id)))
-      pushSeminarHighlightNotice(sessionId, {
-        kind: 'cancel',
-        ownMessage: false,
-        authorName: authStore.user?.username || t('mindmate.highlights.you'),
-      })
-      return
-    }
-  }
-  const text = inBubble ? selection : fullReply
+  const text = seminarBubbleSelectionText(bubbleEl.value)
   if (!text) {
+    hideExcerptPin()
+    return
+  }
+  const sel = window.getSelection()
+  if (!sel || sel.rangeCount === 0) {
+    hideExcerptPin()
+    return
+  }
+  const rect = sel.getRangeAt(0).getBoundingClientRect()
+  excerptText.value = text
+  excerptPos.value = {
+    x: Math.min(Math.max(12, rect.left + rect.width / 2), window.innerWidth - 12),
+    y: Math.max(8, rect.top - 8),
+  }
+}
+
+function onBubbleMouseUp(event: MouseEvent): void {
+  if (event.button !== 0) {
+    return
+  }
+  window.setTimeout(captureExcerptPin, 0)
+}
+
+function onExcerptPointerDown(event: Event): void {
+  const target = event.target
+  if (
+    target instanceof Element &&
+    target.closest('.mm-excerpt-pin, .mm-seminar-highlight-pin, .mm-bubble-actions__pin')
+  ) {
+    return
+  }
+  hideExcerptPin()
+}
+
+async function saveHighlight(text: string): Promise<void> {
+  const sessionId = props.sessionId?.trim()
+  const clipped = text.trim().slice(0, MAX_SEMINAR_HIGHLIGHT_TEXT)
+  if (!sessionId || !clipped || seminarSpectator.value) {
     return
   }
   const added = await addSeminarHighlight(sessionId, {
-    text: text.slice(0, MAX_SEMINAR_HIGHLIGHT_TEXT),
+    text: clipped,
     authorName: authorLabel(),
     messageId: props.message.id ?? null,
     createdByUserId: selfUserId.value || null,
@@ -380,6 +429,47 @@ async function pinHighlight(): Promise<void> {
   notify.successKey('mindmate.highlights.added')
 }
 
+async function pinExcerpt(): Promise<void> {
+  const text = excerptText.value
+  hideExcerptPin()
+  window.getSelection()?.removeAllRanges()
+  await saveHighlight(text)
+}
+
+async function pinHighlight(): Promise<void> {
+  const sessionId = props.sessionId?.trim()
+  if (!sessionId || seminarSpectator.value) {
+    return
+  }
+  const excerpt = excerptText.value.trim() || seminarBubbleSelectionText(bubbleEl.value)
+  if (excerpt) {
+    hideExcerptPin()
+    await saveHighlight(excerpt)
+    return
+  }
+  const mineWhole = mineWholeHighlight.value
+  if (mineWhole) {
+    await removeSeminarHighlight(sessionId, mineWhole.id)
+    pushSeminarHighlightNotice(sessionId, {
+      kind: 'cancel',
+      ownMessage: false,
+      authorName: authStore.user?.username || t('mindmate.highlights.you'),
+    })
+    return
+  }
+  await saveHighlight(wholeBubbleText.value)
+}
+
+onMounted(() => {
+  document.addEventListener('pointerdown', onExcerptPointerDown, true)
+  document.addEventListener('scroll', hideExcerptPin, true)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('pointerdown', onExcerptPointerDown, true)
+  document.removeEventListener('scroll', hideExcerptPin, true)
+})
+
 const ownDisplayName = computed(() => authStore.user?.username || props.message.username || '')
 
 const ownSurname = computed(() => seminarAvatarSurname(ownDisplayName.value))
@@ -397,6 +487,8 @@ const messageStamp = computed(() => formatCollabMessageStamp(props.message.creat
 const briefCard = computed(() => parseSeminarBriefCard(props.message.content))
 
 const summaryCard = computed(() => parseSeminarSummaryCard(props.message.content))
+
+const videoCard = computed(() => parseSeminarVideoCard(props.message.content))
 
 const showDiagramBubbleActions = computed(
   () => isAssistant.value && !summaryCard.value && sharedCanvasId.value !== null
@@ -532,8 +624,12 @@ watch(
       .then((file) => {
         upsertSeminarServerArtifact(file)
       })
-      .catch(() => {
-        teachingArchiveStarted.delete(messageId)
+      .catch((error: unknown) => {
+        if (seminarFileFailureRetries(error)) {
+          teachingArchiveStarted.delete(messageId)
+          return
+        }
+        notify.error(seminarFileFailureMessage(error, 'archive'))
       })
   },
   { immediate: true }
@@ -558,8 +654,8 @@ async function handleConvertToDocument(): Promise<void> {
       contentType: file.contentType,
     })
     notify.successKey('mindmate.convertToDocumentOk')
-  } catch {
-    notify.errorKey('mindmate.convertToDocumentFail')
+  } catch (error) {
+    notify.error(seminarFileFailureMessage(error, 'archive'))
   } finally {
     convertingDocument.value = false
   }
@@ -788,6 +884,7 @@ async function openInCanvas(): Promise<void> {
             : '',
           isAssistant || sharedCanvasId || messageBody.files.length ? '' : 'whitespace-pre-wrap',
         ]"
+        @mouseup="onBubbleMouseUp"
       >
         <div
           v-if="messageBody.files.length > 0"
@@ -826,7 +923,17 @@ async function openInCanvas(): Promise<void> {
           :opening="openingCanvas"
           @open="openInCanvas"
         />
+        <MindmateSeminarVideoCard
+          v-else-if="videoCard"
+          :model="videoCard"
+        />
         <!-- eslint-disable vue/no-v-html -- DOMPurify in renderRichMarkdownHtml pipeline -->
+        <MindmateSeminarQuestionList
+          v-else-if="questionPaper"
+          :text="messageBody.text"
+          :disabled="Boolean(regenerateDisabled) || seminarSpectator"
+          @replace="emit('replaceQuestion', $event)"
+        />
         <div
           v-else-if="isAssistant"
           class="mindmate-seminar-room__markdown"
@@ -901,6 +1008,20 @@ async function openInCanvas(): Promise<void> {
     :title="t('mindmate.imagePreview')"
     :image-url="previewImageUrl"
   />
+  <Teleport to="body">
+    <button
+      v-if="excerptText && !seminarSpectator && live !== false"
+      type="button"
+      class="mm-excerpt-pin"
+      :style="{ left: `${excerptPos.x}px`, top: `${excerptPos.y}px` }"
+      :aria-label="t('mindmate.bubble.pinSelected')"
+      @pointerdown.stop.prevent
+      @mousedown.stop.prevent
+      @click.stop="pinExcerpt"
+    >
+      <I18nText k="mindmate.bubble.pinSelected" />
+    </button>
+  </Teleport>
 </template>
 
 <style scoped>
@@ -961,6 +1082,11 @@ async function openInCanvas(): Promise<void> {
 
 .mindmate-seminar-room__msg-body {
   position: relative;
+}
+
+.mindmate-seminar-room__bubble {
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 .mindmate-seminar-room__msg-row--other:not(.mindmate-seminar-room__msg-row--assistant)
@@ -1297,5 +1423,27 @@ async function openInCanvas(): Promise<void> {
 .mindmate-seminar-room__markdown :deep(ol) {
   margin: 0 0 0.5em;
   padding-left: 1.25em;
+}
+</style>
+
+<style>
+.mm-excerpt-pin {
+  position: fixed;
+  z-index: 2400;
+  transform: translate(-50%, -100%);
+  margin-top: -6px;
+  padding: 5px 10px;
+  border: 1px solid #ece9f8;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(28, 25, 23, 0.12);
+  color: #5046e5;
+  font: 600 12px/1.2 inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mm-excerpt-pin:hover {
+  background: #f5f3ff;
 }
 </style>

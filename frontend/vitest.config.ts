@@ -13,6 +13,8 @@ const sharedResolve = {
   alias: {
     '@': resolve(__dirname, 'src'),
     '@data': resolve(__dirname, '../data'),
+    // Match Vite's browser entry. Node otherwise loads the UMD main as ESM without jsPDF.
+    'svg2pdf.js': resolve(__dirname, 'node_modules/svg2pdf.js/dist/svg2pdf.es.min.js'),
   },
 }
 const sharedTestOptions = {

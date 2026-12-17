@@ -49,7 +49,7 @@ def _stored_document(payload: object) -> LibraryDemoDocumentModel:
 @router.get("/library-demo", response_model=LibraryDemoDocumentModel)
 async def read_library_demo(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> LibraryDemoDocumentModel:
     """Return this account's demo lists, notes, and type styles."""
     row = await db.scalar(select(UserLibraryDemo).where(UserLibraryDemo.user_id == current_user.id))
@@ -62,7 +62,7 @@ async def read_library_demo(
 async def write_library_demo(
     body: dict[str, Any],
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> LibraryDemoDocumentModel:
     """Replace this account's demo document."""
     if len(json.dumps(body)) > _MAX_BODY_CHARS:

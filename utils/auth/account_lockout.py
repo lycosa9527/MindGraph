@@ -14,9 +14,12 @@ import logging
 from datetime import UTC, datetime, timedelta
 from typing import Tuple
 
+from sqlalchemy import update
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm.attributes import set_committed_value
 
-from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from models.domain.auth import User
+from services.utils.error_types import DATABASE_ERRORS, REDIS_ERRORS
 
 from .config import LOCKOUT_DURATION_MINUTES, MAX_LOGIN_ATTEMPTS
 
@@ -77,7 +80,7 @@ async def lock_account(user, db: AsyncSession) -> None:
     user.locked_until = datetime.now(UTC) + timedelta(minutes=LOCKOUT_DURATION_MINUTES)
     try:
         await db.commit()
-    except BACKGROUND_INFRA_ERRORS:
+    except DATABASE_ERRORS:
         await db.rollback()
         raise
 
@@ -86,7 +89,7 @@ async def lock_account(user, db: AsyncSession) -> None:
         try:
             await _user_cache.invalidate(user.id, user.phone, getattr(user, "email", None))
             await _user_cache.cache_user(user)
-        except BACKGROUND_INFRA_ERRORS as e:
+        except REDIS_ERRORS as e:
             logger.debug("[Auth] Failed to update cache after lock_account: %s", e)
 
     logger.warning("Account locked: %s", user.phone)
@@ -105,7 +108,7 @@ async def reset_failed_attempts(user, db: AsyncSession) -> None:
     user.last_login = datetime.now(UTC)
     try:
         await db.commit()
-    except BACKGROUND_INFRA_ERRORS:
+    except DATABASE_ERRORS:
         await db.rollback()
         raise
 
@@ -114,7 +117,7 @@ async def reset_failed_attempts(user, db: AsyncSession) -> None:
         try:
             await _user_cache.invalidate(user.id, user.phone, getattr(user, "email", None))
             await _user_cache.cache_user(user)
-        except BACKGROUND_INFRA_ERRORS as e:
+        except REDIS_ERRORS as e:
             logger.debug("[Auth] Failed to update cache after reset_failed_attempts: %s", e)
 
 
@@ -126,12 +129,21 @@ async def increment_failed_attempts(user, db: AsyncSession) -> None:
         user: User model object
         db: Async database session
     """
-    user.failed_login_attempts += 1
     try:
+        new_count = (
+            await db.execute(
+                update(User)
+                .where(User.id == user.id)
+                .values(failed_login_attempts=User.failed_login_attempts + 1)
+                .returning(User.failed_login_attempts)
+                .execution_options(synchronize_session=False)
+            )
+        ).scalar_one()
         await db.commit()
-    except BACKGROUND_INFRA_ERRORS:
+    except DATABASE_ERRORS:
         await db.rollback()
         raise
+    set_committed_value(user, "failed_login_attempts", int(new_count))
 
     if user.failed_login_attempts >= MAX_LOGIN_ATTEMPTS:
         await lock_account(user, db)
@@ -141,7 +153,7 @@ async def increment_failed_attempts(user, db: AsyncSession) -> None:
             try:
                 await _user_cache.invalidate(user.id, user.phone, getattr(user, "email", None))
                 await _user_cache.cache_user(user)
-            except BACKGROUND_INFRA_ERRORS as e:
+            except REDIS_ERRORS as e:
                 logger.debug(
                     "[Auth] Failed to update cache after increment_failed_attempts: %s",
                     e,

@@ -8,6 +8,7 @@ import { onUnmounted, ref, watch } from 'vue'
 
 import { useLearningAiGate } from '@/composables/learningSpace/useLearningAiGate'
 import { useAuthStore } from '@/stores'
+import { isTeacherOffline } from '@/teacher/runtime'
 import { authFetch } from '@/utils/api'
 
 import {
@@ -49,7 +50,7 @@ export function useMindMapRibbonState() {
   )
 
   function studentSafeRibbonTab(tab: MindMapRibbonTabId): MindMapRibbonTabId {
-    if (authStore.user?.role === 'student' && tab === 'research') {
+    if ((authStore.user?.role === 'student' || isTeacherOffline()) && tab === 'research') {
       return DEFAULT_MIND_MAP_RIBBON_TAB
     }
     if (!showCanvasAiFeatures.value && tab === 'ai') {

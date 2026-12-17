@@ -75,6 +75,11 @@ logs/*.pid
 
 # Runtime data directory (captcha storage, database files)
 data/**
+# Reviewed course map drafts are published to COS, never shipped in Git.
+/services/features/training_center/study_maps/
+# Local playback key downloads must stay out of the repository.
+/key
+enc.key
 !data/prompt_language_registry.json
 !data/abuseipdb/
 !data/abuseipdb/README.md
@@ -208,6 +213,7 @@ browsers/
 # Vue Frontend Build (v5.0.0+)
 # Ignore entire dist folder - build on server during deployment
 frontend/dist/
+frontend/dist-teacher/
 # vite-plugin-pwa dev service worker output (npm run dev:pwa)
 frontend/dev-dist/
 # vitest coverage reports (npm test -- --coverage)

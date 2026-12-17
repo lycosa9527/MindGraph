@@ -16,6 +16,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any, Optional, Set
 
 from sqlalchemy import func, select
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.domain.teacher_usage_config import (
@@ -263,43 +264,27 @@ async def compute_and_upsert_user_usage_stats_async(
         config = await get_classification_config_async(db)
         tier1, tier2 = _classify(metrics, config)
 
-        result = await db.execute(select(UserUsageStats).where(UserUsageStats.user_id == user_id))
-        existing = result.scalars().first()
-        if existing:
-            existing.active_days = metrics["active_days"]
-            existing.active_days_first10 = metrics["active_days_first10"]
-            existing.active_days_last25 = metrics["active_days_last25"]
-            existing.active_days_first25 = metrics["active_days_first25"]
-            existing.active_days_last14 = metrics["active_days_last14"]
-            existing.active_weeks = metrics["active_weeks"]
-            existing.active_weeks_first4 = metrics["active_weeks_first4"]
-            existing.active_weeks_last4 = metrics["active_weeks_last4"]
-            existing.max_zero_gap_days = metrics["max_zero_gap_days"]
-            existing.n_bursts = metrics["n_bursts"]
-            existing.internal_max_zero_gap_days = metrics["internal_max_zero_gap_days"]
-            existing.tier1 = tier1
-            existing.tier2 = tier2
-            existing.computed_at = datetime.now(timezone.utc)
-        else:
-            new_stats = UserUsageStats(
-                user_id=user_id,
-                active_days=metrics["active_days"],
-                active_days_first10=metrics["active_days_first10"],
-                active_days_last25=metrics["active_days_last25"],
-                active_days_first25=metrics["active_days_first25"],
-                active_days_last14=metrics["active_days_last14"],
-                active_weeks=metrics["active_weeks"],
-                active_weeks_first4=metrics["active_weeks_first4"],
-                active_weeks_last4=metrics["active_weeks_last4"],
-                max_zero_gap_days=metrics["max_zero_gap_days"],
-                n_bursts=metrics["n_bursts"],
-                internal_max_zero_gap_days=metrics["internal_max_zero_gap_days"],
-                tier1=tier1,
-                tier2=tier2,
-                computed_at=datetime.now(timezone.utc),
-            )
-            db.add(new_stats)
-
+        values = {
+            "active_days": metrics["active_days"],
+            "active_days_first10": metrics["active_days_first10"],
+            "active_days_last25": metrics["active_days_last25"],
+            "active_days_first25": metrics["active_days_first25"],
+            "active_days_last14": metrics["active_days_last14"],
+            "active_weeks": metrics["active_weeks"],
+            "active_weeks_first4": metrics["active_weeks_first4"],
+            "active_weeks_last4": metrics["active_weeks_last4"],
+            "max_zero_gap_days": metrics["max_zero_gap_days"],
+            "n_bursts": metrics["n_bursts"],
+            "internal_max_zero_gap_days": metrics["internal_max_zero_gap_days"],
+            "tier1": tier1,
+            "tier2": tier2,
+            "computed_at": datetime.now(timezone.utc),
+        }
+        await db.execute(
+            pg_insert(UserUsageStats)
+            .values(user_id=user_id, **values)
+            .on_conflict_do_update(index_elements=[UserUsageStats.user_id], set_=values)
+        )
         await db.commit()
         return True
     except DATABASE_ERRORS as e:

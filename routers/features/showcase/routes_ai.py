@@ -31,6 +31,7 @@ from pydantic import BaseModel, Field
 
 from models.domain.auth import User
 from routers.api.helpers import check_endpoint_rate_limit, get_rate_limit_identifier
+from services.dify.output_language_inputs import account_output_language
 from services.infrastructure.http.error_handler import (
     LLMAccessDeniedError,
     LLMContentFilterError,
@@ -41,6 +42,7 @@ from services.infrastructure.http.error_handler import (
 )
 from services.infrastructure.http.llm_http_errors import http_exception_for_llm_error
 from services.showcase.ai_copy import (
+    SHOWCASE_AI_COPY_MODEL,
     extract_document_text,
     generate_teaching_design_copy,
     stream_teaching_design_copy,
@@ -204,6 +206,7 @@ async def _stream_teaching_copy_events(
     grade: str,
     user_id: int | None,
     organization_id: int | None,
+    output_language: str,
     temp_path: Path,
 ) -> AsyncIterator[str]:
     """Yield SSE chunks; cancel LLM work when the client disconnects."""
@@ -220,6 +223,7 @@ async def _stream_teaching_copy_events(
                 grade=grade,
                 user_id=user_id,
                 organization_id=organization_id,
+                output_language=output_language,
                 endpoint_path=_STREAM_ENDPOINT_PATH,
             ):
                 if cancel_event.is_set():
@@ -309,6 +313,7 @@ async def generate_teaching_design_ai_copy(
                 grade=grade,
                 user_id=getattr(current_user, "id", None),
                 organization_id=getattr(current_user, "organization_id", None),
+                output_language=account_output_language(current_user),
                 endpoint_path=_ENDPOINT_PATH,
             )
         except (
@@ -325,7 +330,7 @@ async def generate_teaching_design_ai_copy(
             "description": fields["description"],
             "design_highlights": fields["design_highlights"],
             "teaching_reflection": fields["teaching_reflection"],
-            "model": "qwen3.7-flash",
+            "model": SHOWCASE_AI_COPY_MODEL,
         }
     finally:
         temp_path.unlink(missing_ok=True)
@@ -359,6 +364,7 @@ async def generate_teaching_design_ai_copy_stream(
             grade=grade,
             user_id=getattr(current_user, "id", None),
             organization_id=getattr(current_user, "organization_id", None),
+            output_language=account_output_language(current_user),
             temp_path=temp_path,
         ),
         media_type="text/event-stream",
@@ -503,6 +509,7 @@ async def _stream_diagram_copy_events(
     diagram_type: str,
     user_id: int | None,
     organization_id: int | None,
+    output_language: str,
 ) -> AsyncIterator[str]:
     """Yield SSE chunks for diagram AI copy; cancel on client disconnect."""
     queue: asyncio.Queue[dict[str, Any] | None] = asyncio.Queue()
@@ -519,6 +526,7 @@ async def _stream_diagram_copy_events(
                 diagram_type=diagram_type,
                 user_id=user_id,
                 organization_id=organization_id,
+                output_language=output_language,
                 endpoint_path=_DIAGRAM_STREAM_ENDPOINT_PATH,
             ):
                 if cancel_event.is_set():
@@ -604,6 +612,7 @@ async def generate_diagram_ai_copy(
             diagram_type=body.diagram_type,
             user_id=getattr(current_user, "id", None),
             organization_id=getattr(current_user, "organization_id", None),
+            output_language=account_output_language(current_user),
             endpoint_path=_DIAGRAM_ENDPOINT_PATH,
         )
     except (
@@ -619,7 +628,7 @@ async def generate_diagram_ai_copy(
     return {
         "description": fields["description"],
         "classroom_application": fields["classroom_application"],
-        "model": "qwen3.7-flash",
+        "model": SHOWCASE_AI_COPY_MODEL,
     }
 
 
@@ -645,6 +654,7 @@ async def generate_diagram_ai_copy_stream(
             diagram_type=body.diagram_type,
             user_id=getattr(current_user, "id", None),
             organization_id=getattr(current_user, "organization_id", None),
+            output_language=account_output_language(current_user),
         ),
         media_type="text/event-stream",
         headers={
@@ -680,6 +690,7 @@ async def generate_diagram_ai_copy_from_images(
             diagram_type=diagram_type,
             user_id=getattr(current_user, "id", None),
             organization_id=getattr(current_user, "organization_id", None),
+            output_language=account_output_language(current_user),
             endpoint_path=_DIAGRAM_IMAGES_ENDPOINT_PATH,
         )
     except (
@@ -695,7 +706,7 @@ async def generate_diagram_ai_copy_from_images(
     return {
         "description": fields["description"],
         "classroom_application": fields["classroom_application"],
-        "model": "qwen3.7-flash",
+        "model": SHOWCASE_AI_COPY_MODEL,
     }
 
 
@@ -725,6 +736,7 @@ async def generate_diagram_ai_copy_from_images_stream(
             diagram_type=diagram_type,
             user_id=getattr(current_user, "id", None),
             organization_id=getattr(current_user, "organization_id", None),
+            output_language=account_output_language(current_user),
         ),
         media_type="text/event-stream",
         headers={

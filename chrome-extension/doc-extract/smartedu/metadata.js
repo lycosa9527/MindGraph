@@ -403,6 +403,121 @@
   }
 
   /**
+   * @param {string} key
+   * @returns {number}
+   */
+  function previewSlideNumber(key) {
+    const match = /(\d+)/.exec(String(key || ""));
+    return match ? Number(match[1]) : 1000000000;
+  }
+
+  /**
+   * Public page images live on r1/r2/r3-ndr. Preview URLs name that directory.
+   * Private ti_storages are the same path on ndr-private and are not fetched.
+   * @param {string} raw
+   * @returns {string}
+   */
+  function publicImageFolderUrl(raw) {
+    let parsed;
+    try {
+      parsed = new URL(String(raw || ""));
+    } catch {
+      return "";
+    }
+    let host = parsed.hostname.replace("-private", "");
+    if (/^r[23]-/.test(host)) {
+      host = `r1-${host.slice(3)}`;
+    }
+    const path = parsed.pathname.replace(/\/\d+\.(?:jpe?g|png|webp)$/i, "").replace(/\/+$/, "");
+    if (!/\/transcode\/image$/i.test(path)) {
+      return "";
+    }
+    return `${parsed.protocol}//${host}${path}`;
+  }
+
+  /**
+   * @param {object} detailJson
+   * @returns {string}
+   */
+  function publicPageImageFolder(detailJson) {
+    const preview = detailJson && detailJson.custom_properties && detailJson.custom_properties.preview;
+    if (!preview || typeof preview !== "object") {
+      return "";
+    }
+    const keys = Object.keys(preview).sort((a, b) => previewSlideNumber(a) - previewSlideNumber(b));
+    for (let i = 0; i < keys.length; i += 1) {
+      const folder = publicImageFolderUrl(preview[keys[i]]);
+      if (folder) {
+        return folder;
+      }
+    }
+    return "";
+  }
+
+  /**
+   * Page count from the image folder, not the short preview slide list.
+   * @param {Array<object>} tiItems
+   * @returns {number}
+   */
+  function textbookImagePageCount(tiItems) {
+    let count = 0;
+    (tiItems || []).forEach((item) => {
+      const flag = String((item && item.ti_file_flag) || "").toLowerCase();
+      const format = String((item && item.ti_format) || "").toLowerCase();
+      if (flag.startsWith("thumbnail") || (flag !== "image" && format !== "folder")) {
+        return;
+      }
+      const pages = pageCountFromTiItem(item);
+      if (pages > count) {
+        count = pages;
+      }
+    });
+    return count;
+  }
+
+  /**
+   * Textbook readers show page images. The source PDF is a separate file.
+   * @param {Array<object>} tiItems
+   * @returns {string}
+   */
+  function textbookImageFolder(tiItems) {
+    let folder = "";
+    tiItems.forEach((item) => {
+      const picked = pickDownloadFromTiItem(item);
+      const url = String((picked && picked.url) || "").replace(/\/+$/, "");
+      const flag = String((item && item.ti_file_flag) || "").toLowerCase();
+      if (!url || flag.startsWith("thumbnail")) {
+        return;
+      }
+      if (flag === "image" || /\/transcode\/image$/i.test(url)) {
+        folder = url;
+      }
+    });
+    return folder;
+  }
+
+  /**
+   * Source files listed when a textbook has no public page-image folder.
+   * @param {object} item
+   * @param {{ url?: string, format?: string, localKind?: string }} picked
+   * @returns {boolean}
+   */
+  function isRootFileAsset(item, picked) {
+    if (!isListedAsset(picked)) {
+      return false;
+    }
+    const format = String((item && item.ti_format) || (picked && picked.format) || "").toLowerCase();
+    const flag = String((item && item.ti_file_flag) || "").toLowerCase();
+    if (format === "folder" || flag === "image" || flag.startsWith("thumbnail")) {
+      return false;
+    }
+    if ((picked && picked.localKind) === "pdf" || format === "pdf") {
+      return true;
+    }
+    return /\.(?:pdf|pptx?|docx?|xlsx?)(?:$|\?)/i.test(String((picked && picked.url) || ""));
+  }
+
+  /**
    * @param {object} detailJson
    * @param {string} [classHourId]
    * @returns {Array<object>}
@@ -471,26 +586,53 @@
 
     if (!rows.length && !hourAllow && detailJson && detailJson.ti_items) {
       const tiItems = Array.isArray(detailJson.ti_items) ? detailJson.ti_items : [];
-      tiItems.forEach((item, idx) => {
-        const picked = pickDownloadFromTiItem(item);
-        if (!isListedAsset(picked)) {
-          return;
-        }
-        const alias = String(item.alias || item.ti_type || `item_${idx}`);
-        const itemId = item.id ? String(item.id) : "";
-        if (claimDuplicateAsset(seenKeys, itemId, "", picked.url)) {
-          return;
-        }
-        const label = String(item.title || ALIAS_LABELS[alias] || alias);
+      const bookTitle = blockTitle(detailJson);
+      const fromItems = textbookImageFolder(tiItems);
+      const imageFolder = publicPageImageFolder(detailJson) || publicImageFolderUrl(fromItems) || fromItems;
+      if (imageFolder) {
         pushRow(
           {
-            id: String(item.id || `root-${idx}`),
+            id: "page-images",
+            alias: "page-images",
+            format: "jpg",
+            downloadUrl: imageFolder,
+            localKind: "page-images",
+            pageCount: textbookImagePageCount(tiItems),
+            selected: true,
+          },
+          bookTitle || "page images",
+          "",
+          "",
+        );
+      }
+      const downloadable = [];
+      if (!imageFolder) {
+        tiItems.forEach((item, idx) => {
+          const picked = pickDownloadFromTiItem(item);
+          if (!isRootFileAsset(item, picked)) {
+            return;
+          }
+          downloadable.push({ item, idx, picked });
+        });
+      }
+      const sourceFile = downloadable.find((row) => row.item && row.item.ti_is_source_file === true);
+      const chosen = sourceFile ? [sourceFile] : downloadable;
+      chosen.forEach((row) => {
+        const alias = String(row.item.alias || row.item.ti_file_flag || `item_${row.idx}`);
+        const itemId = row.item.id ? String(row.item.id) : "";
+        if (claimDuplicateAsset(seenKeys, itemId, "", row.picked.url)) {
+          return;
+        }
+        const label = String(row.item.title || bookTitle || ALIAS_LABELS[alias] || alias);
+        pushRow(
+          {
+            id: String(row.item.id || `root-${row.idx}`),
             alias,
-            format: picked.format,
-            downloadUrl: picked.url,
-            localKind: picked.localKind,
-            pageCount: picked.pageCount || 0,
-            selected: picked.localKind !== "m3u8",
+            format: row.picked.format,
+            downloadUrl: row.picked.url,
+            localKind: row.picked.localKind,
+            pageCount: row.picked.pageCount || 0,
+            selected: true,
           },
           label,
           "",
@@ -515,11 +657,9 @@
         Accept: "application/json",
         ...headers,
       },
+      signal: AbortSignal.timeout(12000),
     });
     if (!res.ok) {
-      if (res.status === 401 || res.status === 403) {
-        await MindGraphDocExtract.clearSmartEduToken();
-      }
       throw new Error(`SmartEdu metadata HTTP ${res.status}`);
     }
     const detailJson = await res.json();

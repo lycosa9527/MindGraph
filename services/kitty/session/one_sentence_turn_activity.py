@@ -22,7 +22,7 @@ from services.admin.user_usage_activity import (
     schedule_user_usage_activity,
 )
 from services.monitoring.module_activity import track_module_activity
-from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from services.utils.error_types import DATABASE_ERRORS, REDIS_ERRORS
 from utils.auth.roles import is_teacher
 from utils.db.session_open import system_rls_session
 
@@ -109,7 +109,7 @@ async def _log_teacher_activity(user_id: int, activity_type: str) -> None:
                 )
             )
             await session.commit()
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except DATABASE_ERRORS as exc:
         logger.debug("[OneSentenceActivity] teacher log failed user=%s: %s", user_id, exc)
 
 
@@ -134,7 +134,7 @@ async def record_one_sentence_turn_activity(
             scope=scope,
             session_id=track_session_id,
         )
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except REDIS_ERRORS as exc:
         logger.debug("[OneSentenceActivity] redis track failed user=%s: %s", user_id, exc)
 
     usage_action = _resolve_usage_action(turn)

@@ -15,7 +15,8 @@ from typing import Any, Dict, List, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from utils.prompt_output_languages import is_prompt_output_language
+from services.knowledge.doc_summary_limits import DOC_SUMMARY_MAX_INPUT_CHARS
+from utils.prompt_output_languages import is_prompt_output_language, prompt_output_language_code
 
 from ..common import DiagramType, LLMModel
 
@@ -25,6 +26,16 @@ def _validate_prompt_output_language(value: str) -> str:
     if not is_prompt_output_language(value):
         raise ValueError("Language must be a supported generation language code")
     return value
+
+
+def _validate_dify_output_language(value: str) -> str:
+    """Accept a registry code or the English name Dify sends; blank means the zh default."""
+    if not (value or "").strip():
+        return "zh"
+    code = prompt_output_language_code(value)
+    if code is None:
+        raise ValueError("Language must be a supported generation language code or English name")
+    return code
 
 
 def _coerce_prompt_output_language(value: str) -> str:
@@ -321,7 +332,10 @@ class GenerateDingTalkRequest(BaseModel):
     """Request model for /api/generate_dingtalk endpoint"""
 
     prompt: str = Field(..., min_length=1, description="Natural language description")
-    language: str = Field("zh", description="Language code (prompt output registry)")
+    language: str = Field(
+        "zh",
+        description="Language code or English name (prompt output registry); blank means zh",
+    )
     llm: Optional[LLMModel] = Field(LLMModel.EXPRESS, description="LLM model to use")
     diagram_type: Optional[DiagramType] = Field(None, description="Force specific diagram type")
     dimension_preference: Optional[str] = Field(None, description="Dimension preference hint")
@@ -349,8 +363,8 @@ class GenerateDingTalkRequest(BaseModel):
     @field_validator("language")
     @classmethod
     def validate_dingtalk_language(cls, value: str) -> str:
-        """Reject unknown generation language codes."""
-        return _validate_prompt_output_language(value)
+        """Normalize the Dify language name to a registry code."""
+        return _validate_dify_output_language(value)
 
     model_config = ConfigDict(json_schema_extra={"example": {"prompt": "比较猫和狗", "language": "zh"}})
 
@@ -361,17 +375,17 @@ class WebContentGenerateRequest(BaseModel):
     page_content: str = Field(
         ...,
         min_length=1,
-        max_length=32000,
+        max_length=DOC_SUMMARY_MAX_INPUT_CHARS,
         description="Extracted page text (plain or markdown)",
     )
     content_format: Literal["text/plain", "text/markdown"] = Field(
-        "text/plain",
+        default="text/plain",
         description="Whether page_content is plain text or markdown",
     )
-    page_title: Optional[str] = Field(None, max_length=500, description="Document title if available")
-    page_url: Optional[str] = Field(None, max_length=500, description="Page URL if available")
+    page_title: Optional[str] = Field(default=None, max_length=500, description="Document title if available")
+    page_url: Optional[str] = Field(default=None, max_length=500, description="Page URL if available")
     language: str = Field(
-        "zh",
+        default="zh",
         description="Language code for prompts and output (prompt output registry)",
     )
     diagram_type: Optional[str] = Field(
@@ -404,12 +418,20 @@ class WebContentMindmapPngRequest(WebContentGenerateRequest):
 
     width: Optional[int] = Field(1200, ge=400, le=4000, description="PNG width in pixels")
     height: Optional[int] = Field(800, ge=300, le=3000, description="PNG height in pixels")
+    source_kind: Literal["web", "video"] = Field(
+        "web",
+        description="web is a page extract. video is a soundtrack transcript stored as a document.",
+    )
 
 
 class CanvasDocumentMindmapRequest(BaseModel):
     """Canvas document summary panel — text paste, local file, or web URL fetch."""
 
-    page_content: str = Field(default="", max_length=32000, description="Document or pasted text")
+    page_content: str = Field(
+        default="",
+        max_length=DOC_SUMMARY_MAX_INPUT_CHARS,
+        description="Document or pasted text",
+    )
     content_format: Literal["text/plain", "text/markdown"] = Field(
         default="text/plain",
         description="Whether page_content is plain text or markdown",

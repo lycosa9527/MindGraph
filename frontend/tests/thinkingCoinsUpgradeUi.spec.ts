@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
 import {
-  UPGRADE_PAGE_INVITE_REWARD_DEFAULT,
   buildUpgradePageTaskCards,
   taskIsActionable,
 } from '@/composables/auth/thinkingCoinsUpgradeUi'
@@ -19,27 +18,23 @@ function task(
 }
 
 describe('buildUpgradePageTaskCards', () => {
-  it('lists all wallet tasks with pending first, then appends invite when no referral task', () => {
+  it('lists wallet tasks with pending first and does not invent an invite card', () => {
     const cards = buildUpgradePageTaskCards([
       task({ id: 3, slug: 'publish_case', title: '发布案例', completed_today: true }),
       task({ id: 1, slug: 'daily_checkin', title: '每日签到', completed_today: false }),
       task({ id: 9, slug: 'daily_mindmate', title: 'MindMate', completed_today: false }),
     ])
 
-    expect(cards).toHaveLength(4)
-    expect(cards.map((card) => (card.kind === 'task' ? card.task.slug : card.kind))).toEqual([
+    expect(cards).toHaveLength(3)
+    expect(cards.map((card) => card.task.slug)).toEqual([
       'daily_checkin',
       'daily_mindmate',
       'publish_case',
-      'invite',
     ])
-    expect(cards[3]?.kind).toBe('invite')
-    if (cards[3]?.kind === 'invite') {
-      expect(cards[3].rewardAmount).toBe(UPGRADE_PAGE_INVITE_REWARD_DEFAULT)
-    }
+    expect(cards.every((card) => card.kind === 'task')).toBe(true)
   })
 
-  it('skips synthetic invite when referral task is present', () => {
+  it('keeps referral only when the wallet still returns that active task', () => {
     const cards = buildUpgradePageTaskCards([
       task({ id: 1, slug: 'daily_checkin', title: '每日签到' }),
       task({ id: 2, slug: 'referral_register', title: '邀请好友注册', reward_amount: 100 }),
@@ -48,6 +43,7 @@ describe('buildUpgradePageTaskCards', () => {
 
     expect(cards.every((card) => card.kind === 'task')).toBe(true)
     expect(cards).toHaveLength(3)
+    expect(cards.some((card) => card.task.slug === 'referral_register')).toBe(true)
   })
 })
 

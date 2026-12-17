@@ -34,7 +34,7 @@ import type { MindMateMessage } from '@/stores/mindmateActiveThread'
 import { copyMindmateAssistantMessage } from '@/utils/copyMindmateMessage'
 
 const router = useRouter()
-const { promptLanguage, t } = useLanguage()
+const { t } = useLanguage()
 const notify = useNotifications()
 const authStore = useAuthStore()
 const mindMateStore = useMindMateStore()
@@ -49,7 +49,6 @@ const displayTitle = ref(displayName.value)
 const isTypingTitle = ref(false)
 
 const mindMate = useMindMate({
-  language: promptLanguage.value,
   onError: (error: string) => {
     notify.error(error)
   },

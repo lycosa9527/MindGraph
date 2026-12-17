@@ -6,9 +6,7 @@ import path from 'node:path'
  * Teacher whole-shell student preview against a live stack.
  * Requires PLAYWRIGHT_STORAGE_STATE (pilot teacher session) — no captcha bypass.
  *
- * Local mint (repo root, backend on :9527):
- *   python scripts/mint_playwright_ls_pilot_storage.py
- * Then from frontend/e2e (isolated @playwright/test):
+ * From frontend/e2e (isolated @playwright/test), with a logged-in pilot session:
  *   PLAYWRIGHT_STORAGE_STATE=.auth/pilot-teacher.json PLAYWRIGHT_BASE_URL=http://127.0.0.1:41732 \
  *     node node_modules/@playwright/test/cli.js test learning-space-teacher-student-preview.spec.ts
  */

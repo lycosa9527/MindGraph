@@ -42,6 +42,7 @@ vi.mock('@/composables/core/useLanguage', () => ({
   useLanguage: () => ({
     t: (key: string) => key,
     currentLanguage: { value: 'en' },
+    promptLanguage: { value: 'en' },
   }),
 }))
 

@@ -105,8 +105,9 @@ async def dispatch_author_spec(
     *,
     arguments_json: str,
     lang: str,
+    output_language: str = "",
 ) -> Dict[str, Any]:
-    """Validate a mind-map spec and save it to the library."""
+    """Validate a mind-map spec and save it to the library under the account's output language."""
     args = _parse_arguments(arguments_json)
     topic_raw = args.get("topic")
     topic = topic_raw.strip() if isinstance(topic_raw, str) else ""
@@ -134,7 +135,7 @@ async def dispatch_author_spec(
         title=title,
         diagram_type="mind_map",
         spec=spec,
-        language="en" if lang == "en" else "zh",
+        language=output_language or ("en" if lang == "en" else "zh"),
         organization_id=_session_org_id(voice_session_id),
         log_prefix="kitty_author_spec",
     )

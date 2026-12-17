@@ -11,7 +11,10 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from typing import Any, Optional, Sequence
 
+from sqlalchemy import case
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import lazyload
 
 from models.domain.markets import MarketEntitlement, MarketListing
 from repositories.markets_repo import MarketEntitlementRepository
@@ -21,11 +24,16 @@ def entitlement_expires_from_listing(listing: MarketListing, *, paid_at: datetim
     """Compute expiry for one-time SKUs with ``access_days`` in ``extra_json``."""
     extra = listing.extra_json or {}
     access_days = extra.get("access_days")
-    if isinstance(access_days, int) and access_days > 0:
+    if access_days is None:
+        return None
+    if isinstance(access_days, str) and access_days.isascii() and access_days.isdecimal():
+        access_days = int(access_days)
+    if isinstance(access_days, bool) or not isinstance(access_days, int) or access_days <= 0:
+        raise ValueError("access_days must be a positive number of days")
+    try:
         return paid_at + timedelta(days=access_days)
-    if isinstance(access_days, str) and access_days.isdigit():
-        return paid_at + timedelta(days=int(access_days))
-    return None
+    except OverflowError as exc:
+        raise ValueError("access_days exceeds the supported date range") from exc
 
 
 async def grant_or_extend_entitlement(
@@ -37,36 +45,31 @@ async def grant_or_extend_entitlement(
     order_id: Optional[int] = None,
     subscription_id: Optional[int] = None,
 ) -> MarketEntitlement:
-    """Grant or extend entitlement."""
-    repo = MarketEntitlementRepository(session)
-    existing = await repo.get_for_user_listing(user_id, listing_id)
-    if existing is None:
-        row = MarketEntitlement(
-            user_id=user_id,
-            listing_id=listing_id,
-            order_id=order_id,
-            subscription_id=subscription_id,
-            expires_at=expires_at,
-        )
-        session.add(row)
-        return row
+    """Atomically retain the longest grant and the payment that provided it."""
+    if subscription_id is not None and expires_at is None:
+        raise ValueError("A paid subscription requires a finite period end")
 
-    if order_id is not None:
-        existing.order_id = order_id
-    if subscription_id is not None:
-        existing.subscription_id = subscription_id
-    if expires_at is None:
-        existing.expires_at = None
-    elif existing.expires_at is None or expires_at > existing.expires_at:
-        existing.expires_at = expires_at
-    return existing
-
-
-async def user_has_active_entitlement(session: AsyncSession, user_id: int, listing_id: int) -> bool:
-    """User has active entitlement."""
-    repo = MarketEntitlementRepository(session)
-    row = await repo.get_for_user_listing(user_id, listing_id)
-    return repo.is_row_active(row)
+    grant = insert(MarketEntitlement).values(
+        user_id=user_id,
+        listing_id=listing_id,
+        order_id=order_id,
+        subscription_id=subscription_id,
+        expires_at=expires_at,
+    )
+    # NULL is perpetual access. A delayed shorter grant must not replace its source either.
+    current = MarketEntitlement.expires_at
+    incoming = grant.excluded.expires_at
+    extends = current.is_not(None) & (incoming.is_(None) | (incoming > current))
+    statement = grant.on_conflict_do_update(
+        index_elements=[MarketEntitlement.user_id, MarketEntitlement.listing_id],
+        set_={
+            "expires_at": case((extends, incoming), else_=current),
+            "order_id": case((extends, grant.excluded.order_id), else_=MarketEntitlement.order_id),
+            "subscription_id": case((extends, grant.excluded.subscription_id), else_=MarketEntitlement.subscription_id),
+        },
+    ).returning(MarketEntitlement)
+    result = await session.execute(statement.options(lazyload("*")), execution_options={"populate_existing": True})
+    return result.scalar_one()
 
 
 async def list_active_entitlements(session: AsyncSession, user_id: int) -> Sequence[MarketEntitlement]:

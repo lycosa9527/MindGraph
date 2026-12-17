@@ -305,7 +305,7 @@ function statusLabel(status: string | undefined): string {
         {{ studentDetail.instructions }}
       </p>
 
-      <section v-if="studentCanViewDetailWall">
+      <section v-if="studentCanViewDetailWall && !isStudentPreview">
         <div class="ls-section-title">
           <h2><I18nText k="learningSpace.assignmentWall" /></h2>
         </div>
@@ -342,10 +342,17 @@ function statusLabel(status: string | undefined): string {
         </div>
       </section>
       <p
-        v-else
+        v-else-if="!isStudentPreview"
         class="ls-empty"
       >
         <I18nText k="learningSpace.classWallSubmitFirst" />
+      </p>
+      <p
+        v-else
+        class="ls-empty"
+        data-testid="learning-preview-wall-empty"
+      >
+        <I18nText k="learningSpace.previewWorksEmpty" />
       </p>
     </template>
   </template>
@@ -383,8 +390,7 @@ function statusLabel(status: string | undefined): string {
           <LearningSpaceThumbCover :thumbnail-url="s.diagram_thumbnail" />
         </div>
         <div class="ls-thumb-card__name">
-          <template v-if="s.assignment_title">{{ s.assignment_title }}</template
-          ><I18nText
+          <template v-if="s.assignment_title">{{ s.assignment_title }}</template><I18nText
             v-else
             k="learningSpace.assignments"
           />

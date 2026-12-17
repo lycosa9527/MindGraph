@@ -91,10 +91,12 @@ class LLMService:
         organization_id: Optional[int],
         model: str,
         skip_load_balancing: bool,
+        user_id: Optional[int] = None,
     ) -> Tuple[Any, str, Optional[str], bool]:
-        """Resolve school override or platform client (skip LB when custom)."""
+        """Resolve member, then school, then the platform client."""
         return await resolve_chat_routing(
             organization_id=organization_id,
+            user_id=user_id,
             model=model,
             skip_load_balancing=skip_load_balancing,
             client_manager=self.client_manager,
@@ -342,6 +344,7 @@ class LLMService:
                 organization_id,
                 model,
                 skip_load_balancing,
+                user_id,
             )
 
             # Set timeout (per-model defaults)
@@ -555,6 +558,7 @@ class LLMService:
                 organization_id,
                 model,
                 skip_load_balancing,
+                user_id,
             )
 
             if timeout is None:
@@ -765,10 +769,12 @@ class LLMService:
                 len(chat_messages),
             )
 
+            routed_user_id = req_user_id if isinstance(req_user_id, int) and not isinstance(req_user_id, bool) else None
             client, actual_model, provider, used_custom = await self._route_chat_client(
-                req_org_id if isinstance(req_org_id, int) else None,
+                req_org_id if isinstance(req_org_id, int) and not isinstance(req_org_id, bool) else None,
                 model,
                 False,
+                routed_user_id,
             )
 
             # Set timeout
@@ -1002,6 +1008,7 @@ class LLMService:
                 organization_id,
                 model,
                 skip_load_balancing,
+                user_id,
             )
 
             # Build messages

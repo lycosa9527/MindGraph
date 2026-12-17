@@ -10,30 +10,27 @@ import { useFeatureFlags } from '@/composables/core/useFeatureFlags'
 
 export function useAdminPanelTabs(options?: { loadOnMount?: boolean }) {
   const {
-    featureMarkets,
     featureSmartResponse,
     featureTeacherUsage,
     featureKittyAgent,
     featureMindmateExport,
+    featureThinkingCoins,
     featureVod,
     featureStudentLearningSpace,
   } = useFeatureFlags()
-  const { can, canViewTab, canViewSettingsSubtab, loadCapabilities } = useAdminAccess()
+  const { canViewTab, canViewSettingsSubtab, loadCapabilities } = useAdminAccess()
 
   const tabs = computed(() => {
     let visible = ADMIN_PANEL_TAB_CONFIG.filter((tab) => canViewTab(tab.name))
-    if (!featureMarkets.value) {
-      visible = visible.filter((tab) => tab.name !== 'billing')
-    }
     // Showcase admin is capability-gated only (not hidden when FEATURE_SHOWCASE is off).
+    if (!featureThinkingCoins.value) {
+      visible = visible.filter((tab) => tab.name !== 'thinking_coins')
+    }
     if (!featureVod.value) {
       visible = visible.filter((tab) => tab.name !== 'vod')
     }
     if (!featureStudentLearningSpace.value) {
       visible = visible.filter((tab) => tab.name !== 'learning_space')
-    }
-    if (!can('tab.billing.view')) {
-      visible = visible.filter((tab) => tab.name !== 'billing')
     }
     const featureDevVisible = hasVisibleFeatureDevNav({
       canViewSettingsSubtab,

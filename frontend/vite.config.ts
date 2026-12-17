@@ -11,7 +11,7 @@ import { fileURLToPath } from 'url'
 import { VitePWA } from 'vite-plugin-pwa'
 import { visualizer } from 'rollup-plugin-visualizer'
 
-import { pdfjsStaticAssetsPlugin } from './vite/pdfjsStaticAssetsPlugin'
+import { pdfjsStaticAssetsPlugin } from './vite/pdfjsStaticAssetsPlugin.ts'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -272,6 +272,10 @@ function devCspConnectSrcPlugin(apiOrigin: string): Plugin {
 export default defineConfig({
   cacheDir,
   optimizeDeps: {
+    // The default scan is every HTML file except dist/. dist-teacher holds the
+    // inlined teacher build (~8MB). Rolldown fails to parse that bundle and
+    // then skips pre-bundling for the dev server.
+    entries: ['index.html', 'teacher.html', 'public/**/*.html'],
     include: [
       'markdown-it',
       '@vscode/markdown-it-katex',

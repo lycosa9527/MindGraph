@@ -13,6 +13,7 @@ from services.infrastructure.http.error_handler import (
     LLMProviderError,
     LLMQuotaExhaustedError,
     LLMRateLimitError,
+    LLMServiceError,
     LLMTimeoutError,
     is_llm_content_filter_text,
 )
@@ -26,13 +27,21 @@ OPENAI_QUOTA_CODES = frozenset(
         "organization_usage_limit_exceeded",
         "billing_not_active",
         "billing_hard_limit_reached",
+        "arrearage",
+        "accountoverdueerror",
+        "insufficient_balance",
+        "exceeded_current_quota_error",
+        "allocationquota.exceeded",
+        "1113",
     }
 )
 
 OPENAI_AUTH_CODES = frozenset(
     {
         "invalid_api_key",
+        "invalidapikey",
         "invalid_authentication",
+        "authenticationerror",
         "account_deactivated",
         "project_disabled",
     }
@@ -40,7 +49,12 @@ OPENAI_AUTH_CODES = frozenset(
 
 OPENAI_RATE_CODES = frozenset({"rate_limit_exceeded", "slow_down"})
 
-OPENAI_NOT_FOUND_CODES = frozenset({"model_not_found"})
+OPENAI_NOT_FOUND_CODES = frozenset(
+    {
+        "model_not_found",
+        "invalidendpointormodel.notfound",
+    }
+)
 
 OPENAI_PARAM_CODES = frozenset(
     {
@@ -109,8 +123,30 @@ def _error_type_and_code(error_obj: dict[str, Any]) -> tuple[str, str]:
     error_type = error_obj.get("type")
     error_code = error_obj.get("code")
     type_text = error_type.strip() if isinstance(error_type, str) else ""
-    code_text = error_code.strip() if isinstance(error_code, str) else ""
+    if isinstance(error_code, str):
+        code_text = error_code.strip()
+    elif isinstance(error_code, int):
+        code_text = str(error_code)
+    else:
+        code_text = ""
     return type_text, code_text
+
+
+def _status_name(error_obj: dict[str, Any]) -> str:
+    status = error_obj.get("status")
+    if isinstance(status, str):
+        return status.strip().lower()
+    return ""
+
+
+def _fail(exc: LLMServiceError, kind: str) -> NoReturn:
+    setattr(exc, "failure_kind", kind)
+    raise exc
+
+
+def _text_has(text: str, *needles: str) -> bool:
+    lowered = text.lower()
+    return any(needle in lowered for needle in needles)
 
 
 def raise_org_custom_llm_http_error(
@@ -132,53 +168,103 @@ def raise_org_custom_llm_http_error(
     if error_type in ANTHROPIC_TYPE_TO_STATUS and http_status < 400:
         resolved_status = ANTHROPIC_TYPE_TO_STATUS[error_type]
     code_for_logs = error_code or error_type or f"HTTP{resolved_status or 400}"
+    code_key = error_code.lower()
+    type_key = error_type.lower()
+    gemini_status = _status_name(error_obj)
+    bad_key = _text_has(
+        message,
+        "api key not valid",
+        "invalid api key",
+        "invalid api-key",
+        "incorrect api key",
+        "密钥无效",
+        "密钥不正确",
+        "身份验证失败",
+    )
+    overdue = _text_has(
+        message,
+        "arrearage",
+        "余额不足",
+        "额度不足",
+        "欠费",
+        "credit balance",
+        "insufficient balance",
+        "account overdue",
+        "exceeded your current quota",
+    )
+    missing_model = _text_has(message, "model not found", "model does not exist", "模型不存在")
 
-    if is_llm_content_filter_text(message) or error_code in {"content_filter", "content_policy"}:
-        raise LLMContentFilterError(message, user_message=message)
+    if is_llm_content_filter_text(message) or code_key in {"content_filter", "content_policy"}:
+        _fail(LLMContentFilterError(message, user_message=message), "content_filter")
 
     if (
-        error_code in OPENAI_AUTH_CODES
-        or error_type in {"authentication_error", "permission_error"}
+        code_key in OPENAI_AUTH_CODES
+        or type_key in {"authentication_error", "permission_error"}
+        or gemini_status in {"unauthenticated", "permission_denied"}
         or http_status in {401, 403}
+        or bad_key
     ):
-        raise LLMAccessDeniedError(message, provider=provider, error_code=code_for_logs)
+        _fail(
+            LLMAccessDeniedError(message, provider=provider, error_code=code_for_logs),
+            "invalid_api_key",
+        )
 
-    if error_code in OPENAI_NOT_FOUND_CODES or error_type == "not_found_error" or resolved_status == 404:
-        raise LLMModelNotFoundError(message, provider=provider, error_code=code_for_logs)
-
-    if (
-        error_code in OPENAI_QUOTA_CODES
-        or error_type in {"billing_error", "insufficient_quota"}
-        or resolved_status == 402
-    ):
-        raise LLMQuotaExhaustedError(message, provider=provider, error_code=code_for_logs)
-
-    if error_code in OPENAI_RATE_CODES or error_type == "rate_limit_error" or resolved_status == 429:
-        raise LLMRateLimitError(message)
-
-    if error_type == "timeout_error" or resolved_status == 504:
-        raise LLMTimeoutError(message)
-
-    if (
-        error_code in OPENAI_PARAM_CODES
-        or error_type in {"invalid_request_error", "request_too_large"}
-        or resolved_status in {400, 413}
-    ):
-        raise LLMInvalidParameterError(
-            message,
-            parameter=parameter,
-            error_code=code_for_logs,
-            provider=provider,
+    if code_key in OPENAI_NOT_FOUND_CODES or type_key == "not_found_error" or resolved_status == 404 or missing_model:
+        _fail(
+            LLMModelNotFoundError(message, provider=provider, error_code=code_for_logs),
+            "model_not_found",
         )
 
     if (
-        error_type in {"api_error", "overloaded_error", "service_unavailable_error", "server_error"}
-        or error_code in {"server_error", "server_is_overloaded"}
+        code_key in OPENAI_QUOTA_CODES
+        or type_key in {"billing_error", "insufficient_quota"}
+        or (gemini_status == "resource_exhausted" and overdue)
+        or resolved_status == 402
+        or overdue
+    ):
+        _fail(
+            LLMQuotaExhaustedError(message, provider=provider, error_code=code_for_logs),
+            "insufficient_quota",
+        )
+
+    if (
+        code_key in OPENAI_RATE_CODES
+        or type_key == "rate_limit_error"
+        or gemini_status == "resource_exhausted"
+        or resolved_status == 429
+    ):
+        _fail(LLMRateLimitError(message), "rate_limit")
+
+    if type_key == "timeout_error" or resolved_status == 504:
+        _fail(LLMTimeoutError(message), "timeout")
+
+    if (
+        code_key in OPENAI_PARAM_CODES
+        or type_key in {"invalid_request_error", "request_too_large"}
+        or gemini_status == "invalid_argument"
+        or resolved_status in {400, 413}
+    ):
+        _fail(
+            LLMInvalidParameterError(
+                message,
+                parameter=parameter,
+                error_code=code_for_logs,
+                provider=provider,
+            ),
+            "invalid_request",
+        )
+
+    if (
+        type_key in {"api_error", "overloaded_error", "service_unavailable_error", "server_error"}
+        or code_key in {"server_error", "server_is_overloaded"}
         or resolved_status >= 500
     ):
-        raise LLMProviderError(message, provider=provider, error_code=code_for_logs)
+        _fail(
+            LLMProviderError(message, provider=provider, error_code=code_for_logs),
+            "unavailable",
+        )
 
-    raise LLMProviderError(message, provider=provider, error_code=code_for_logs)
+    _fail(LLMProviderError(message, provider=provider, error_code=code_for_logs), "unknown")
 
 
 def raise_org_custom_llm_stream_error(payload: dict[str, Any], *, provider: str) -> NoReturn:

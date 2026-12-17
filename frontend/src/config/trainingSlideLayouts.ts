@@ -30,7 +30,8 @@ export interface SlotDef {
 interface LayoutDef {
   id: TrainingSlideLayout
   labelKey: string
-  region: TrainingLayoutRegion
+  /** Absent on a title slide: the page is only the text slots. */
+  region: TrainingLayoutRegion | null
   slots: SlotDef[]
 }
 
@@ -46,6 +47,15 @@ const TITLE: SlotDef = {
 }
 
 export const TRAINING_SLIDE_LAYOUTS: readonly LayoutDef[] = [
+  {
+    id: 'title-slide',
+    labelKey: 'training.builder.layoutTitleSlide',
+    region: null,
+    slots: [
+      { slot: 'title', x: 50, y: 38, w: 70, h: 14, size: 40, bold: true, align: 'center' },
+      { slot: 'subtitle', x: 50, y: 54, w: 56, h: 10, size: 20, align: 'center' },
+    ],
+  },
   {
     id: 'diagram',
     labelKey: 'training.builder.layoutDiagram',
@@ -93,6 +103,12 @@ export const TRAINING_SLOT_PLACEHOLDER: Record<TrainingSlideSlot, string> = {
 
 export function slideLayoutDef(id: string | null | undefined): LayoutDef | null {
   return TRAINING_SLIDE_LAYOUTS.find((row) => row.id === id) || null
+}
+
+/** A stored empty layout is the full-page diagram. A title slide has no diagram. */
+export function layoutShowsDiagram(layout: string | null | undefined): boolean {
+  if (!layout) return true
+  return Boolean(slideLayoutDef(layout)?.region)
 }
 
 export function regionToBox(region: TrainingLayoutRegion): TrainingBox {

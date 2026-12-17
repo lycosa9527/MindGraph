@@ -4,36 +4,31 @@
  * Replaces browser's default context menu with custom actions
  */
 import { computed, onUnmounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 
 import { useLanguage, useNotifications } from '@/composables'
 import { eventBus } from '@/composables/core/useEventBus'
 import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
-import {
-  BRANCH_NODE_HEIGHT,
-  DEFAULT_CENTER_Y,
-  DEFAULT_NODE_WIDTH,
-  DEFAULT_PADDING,
-} from '@/composables/diagrams/layoutConfig'
+import { nodeAnimKey } from '@/config/trainingElementAnims'
 import {
   type InsertLabel,
   diagramInsertLabel,
   insertLabelFields,
 } from '@/diagramBilingual/insertLabel'
 import { useUIStore } from '@/stores'
+import { appendBridgePairs } from '@/stores/diagram/bridgeMapEdits'
+import { emitCollabDeleteBlocked } from '@/stores/diagram/collabHelpers'
 import { doubleBubbleDeleteKeepWarningKey } from '@/stores/diagram/doubleBubbleMapOps'
 import { isProtectedClipboardNode } from '@/stores/diagram/hierarchicalClipboardExtract'
 import { isDiagramPresentationReadOnly } from '@/stores/diagram/presentationReadOnlyGuard'
 import type { DiagramNode, MindGraphNode } from '@/types'
-import {
-  isBridgeMapPairNode,
-  readBridgePairIndex,
-  takeBridgeMapStableId,
-} from '@/utils/bridgeMapIdentity'
+import { bridgeMapEditIds } from '@/utils/bridgeMapIdentity'
 import { takeBubbleMapStableId } from '@/utils/bubbleMapIdentity'
 import { takeCircleMapStableId } from '@/utils/circleMapIdentity'
 import { readDoubleBubbleRole } from '@/utils/doubleBubbleMapIdentity'
 import { isMultiFlowCauseNode, isMultiFlowEffectNode } from '@/utils/multiFlowMapIdentity'
 import { takeMultiFlowMapStableId } from '@/utils/multiFlowMapIdentity'
+import { isTrainingBuilderPath } from '@/utils/trainingClient'
 import {
   TREE_TOPIC_NODE_ID,
   isTreeMapCategoryNode,
@@ -72,6 +67,7 @@ const emit = defineEmits<{
 }>()
 
 const diagramStore = useDiagramSession()
+const route = useRoute()
 const uiStore = useUIStore()
 const { t } = useLanguage()
 const notify = useNotifications()
@@ -79,6 +75,20 @@ const menuRef = ref<HTMLElement | null>(null)
 
 function nodeLabel(key: string, named?: Record<string, unknown>): InsertLabel {
   return diagramInsertLabel(diagramStore.data?.languages, key, named)
+}
+
+function editIds(nodeId: string, destructive = false): string[] {
+  if (diagramStore.type !== 'bridge_map') return [nodeId]
+  const ids = bridgeMapEditIds(diagramStore.data?.nodes ?? [], nodeId)
+  if (
+    destructive &&
+    diagramStore.collabSessionActive &&
+    ids.some((id) => diagramStore.collabForeignLockedNodeIds.has(id))
+  ) {
+    emitCollabDeleteBlocked()
+    return []
+  }
+  return ids
 }
 
 function getDoubleBubbleGroupFromNode(
@@ -99,6 +109,7 @@ const menuItems = computed<MenuItem[]>(() => {
     const nodeData = node.data
     const isTopicNode = nodeData?.nodeType === 'topic'
     const isBoundaryNode = nodeData?.nodeType === 'boundary'
+    const isBridgeDimension = diagramStore.type === 'bridge_map' && node.id === 'dimension-label'
 
     items.push({
       label: t('diagram.contextMenu.edit'),
@@ -108,6 +119,20 @@ const menuItems = computed<MenuItem[]>(() => {
         eventBus.emit('node:edit_requested', { nodeId: node.id })
       },
     })
+
+    if (isTrainingBuilderPath(route.path)) {
+      const name = typeof node.data?.label === 'string' ? node.data.label : ''
+      items.push({
+        labelKey: 'training.builder.animAdd',
+        action: () => {
+          emit('close')
+          eventBus.emit('training:anim_target_requested', {
+            id: nodeAnimKey(node.id),
+            label: name.replace(/\s+/g, ' ').trim().slice(0, 24),
+          })
+        },
+      })
+    }
 
     items.push({
       label: t('diagram.contextMenu.lineBreak'),
@@ -139,6 +164,9 @@ const menuItems = computed<MenuItem[]>(() => {
           if (!deleted && keepKey) emit('close')
         } else if (diagramType === 'tree_map') {
           deleted = diagramStore.removeTreeMapNodes([node.id]) > 0
+        } else if (diagramType === 'bridge_map') {
+          const ids = editIds(node.id, true)
+          deleted = ids.length > 0 && ids.every((id) => diagramStore.removeNode(id))
         } else {
           deleted = diagramStore.removeNode(node.id)
         }
@@ -148,12 +176,18 @@ const menuItems = computed<MenuItem[]>(() => {
             diagramType !== 'mindmap' &&
             diagramType !== 'mind_map'
           ) {
-            diagramStore.pushHistory(t('diagram.history.deleteNode'))
+            diagramStore.pushHistory(
+              t(
+                diagramType === 'bridge_map'
+                  ? 'diagram.history.deleteAnalogyPair'
+                  : 'diagram.history.deleteNode'
+              )
+            )
           }
           emit('close')
         }
       },
-      disabled: isTopicNode || isBoundaryNode,
+      disabled: isTopicNode || isBoundaryNode || isBridgeDimension,
     })
 
     items.push({ divider: true })
@@ -302,14 +336,16 @@ const menuItems = computed<MenuItem[]>(() => {
       action: () => {
         const nodeId = props.node?.id
         if (nodeId) {
-          diagramStore.selectNodes([nodeId])
-          diagramStore.copySelectedNodes([nodeId])
+          const ids = editIds(nodeId)
+          if (!ids.length) return
+          diagramStore.selectNodes(ids)
+          diagramStore.copySelectedNodes(ids)
         } else {
           diagramStore.copySelectedNodes()
         }
         emit('close')
       },
-      disabled: props.target === 'node' ? false : !diagramStore.hasSelection,
+      disabled: props.target === 'node' ? isBridgeDimension : !diagramStore.hasSelection,
     })
 
     items.push({
@@ -318,8 +354,10 @@ const menuItems = computed<MenuItem[]>(() => {
       action: () => {
         const nodeId = props.node?.id
         if (nodeId) {
-          diagramStore.selectNodes([nodeId])
-          diagramStore.cutSelectedNodes([nodeId])
+          const ids = editIds(nodeId, true)
+          if (!ids.length) return
+          diagramStore.selectNodes(ids)
+          diagramStore.cutSelectedNodes(ids)
         } else {
           diagramStore.cutSelectedNodes()
         }
@@ -441,59 +479,7 @@ const menuItems = computed<MenuItem[]>(() => {
             emit('close')
             return
           }
-          const pairNodes = diagramStore.data.nodes.filter((n) => isBridgeMapPairNode(n))
-          let maxPairIndex = -1
-          pairNodes.forEach((node) => {
-            const pairIndex = readBridgePairIndex(node)
-            if (pairIndex > maxPairIndex) maxPairIndex = pairIndex
-          })
-          const newPairIndex = maxPairIndex + 1
-          const claimed = new Set(diagramStore.data.nodes.map((n) => n.id).filter(Boolean))
-          const centerY = DEFAULT_CENTER_Y
-          const gapBetweenPairs = 50
-          const verticalGap = 5
-          const nodeWidth = DEFAULT_NODE_WIDTH
-          const nodeHeight = BRANCH_NODE_HEIGHT
-          const gapFromLabelRight = 10
-          const estimatedLabelWidth = 100
-          const startX = DEFAULT_PADDING + estimatedLabelWidth + gapFromLabelRight
-          let nextX = startX
-          if (pairNodes.length > 0) {
-            const rightmostNode = pairNodes.reduce((rightmost, node) => {
-              if (!rightmost) return node
-              const rightmostX = rightmost.position?.x || 0
-              const nodeX = node.position?.x || 0
-              return nodeX > rightmostX ? node : rightmost
-            })
-            const rightmostX = rightmostNode.position?.x || startX
-            nextX = rightmostX + nodeWidth + gapBetweenPairs
-          }
-          const leftNodeY = centerY - verticalGap - nodeHeight
-          const rightNodeY = centerY + verticalGap
-          const leftNode: DiagramNode = {
-            id: takeBridgeMapStableId(claimed),
-            ...insertLabelFields(nodeLabel('diagram.contextMenu.bridgeItemA')),
-            type: 'branch',
-            position: { x: nextX, y: leftNodeY },
-            data: {
-              pairIndex: newPairIndex,
-              position: 'left',
-              diagramType: 'bridge_map',
-            },
-          }
-          const rightNode: DiagramNode = {
-            id: takeBridgeMapStableId(claimed),
-            ...insertLabelFields(nodeLabel('diagram.contextMenu.bridgeItemB')),
-            type: 'branch',
-            position: { x: nextX, y: rightNodeY },
-            data: {
-              pairIndex: newPairIndex,
-              position: 'right',
-              diagramType: 'bridge_map',
-            },
-          }
-          diagramStore.addNode(leftNode)
-          diagramStore.addNode(rightNode)
+          appendBridgePairs(diagramStore.data, diagramStore.nodeDimensions, diagramStore.addNode)
           diagramStore.pushHistory(t('diagram.history.addAnalogyPair'))
           emit('close')
         },

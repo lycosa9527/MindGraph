@@ -1,8 +1,17 @@
 /**
- * The order bubbles enter around a topic while a course slide opens.
+ * The order nodes enter while a course slide opens.
+ * A circle of bubbles is clockwise. A tree map follows its own columns.
  */
+import type { DiagramNode } from '@/types'
+import {
+  TREE_DIMENSION_LABEL_ID,
+  TREE_TOPIC_NODE_ID,
+  treeMapColumnsOf,
+} from '@/utils/treeMapIdentity'
 
 export type ClockPoint = { id: string; x: number; y: number }
+
+export type WindowPoint = { id: string; x: number; y: number }
 
 export type ShownLink = { id: string; source: string; target: string }
 
@@ -39,6 +48,82 @@ export function doubleBubbleRevealOrder(
     .sort(byRow)
     .map((node) => node.id)
   return { similarities, differences }
+}
+
+export interface TreeRevealGroup {
+  categoryId: string
+  memberIds: string[]
+}
+
+/** Topic and the classifying label, then each category with the members under it. */
+export function treeMapRevealPlan(nodes: readonly DiagramNode[]): {
+  opening: string[]
+  groups: TreeRevealGroup[]
+} {
+  const opening: string[] = []
+  for (const node of nodes) {
+    if (!node.id) continue
+    const opens =
+      node.id === TREE_TOPIC_NODE_ID || node.id === TREE_DIMENSION_LABEL_ID || node.type === 'topic'
+    if (opens && !opening.includes(node.id)) opening.push(node.id)
+  }
+  const groups = treeMapColumnsOf(nodes).flatMap((column) => {
+    const categoryId = column.category.id
+    if (!categoryId) return []
+    return [
+      {
+        categoryId,
+        memberIds: column.leaves.flatMap((leaf) => (leaf.id ? [leaf.id] : [])),
+      },
+    ]
+  })
+  return { opening, groups }
+}
+
+/**
+ * Column order from where the bubbles sit in the window.
+ * Null when the two topics are not apart, so the caller keeps the stored roles.
+ */
+export function doubleBubbleWindowOrder(
+  topics: readonly WindowPoint[],
+  bubbles: readonly WindowPoint[]
+): { similarities: string[]; differences: string[] } | null {
+  const placed = [...topics].sort((a, b) => a.x - b.x || a.y - b.y || a.id.localeCompare(b.id))
+  if (placed.length < 2) return null
+  const left = placed[0]
+  const right = placed[placed.length - 1]
+  if (!left || !right) return null
+  const span = right.x - left.x
+  if (span < 24) return null
+  const innerLeft = left.x + span * 0.18
+  const innerRight = right.x - span * 0.18
+  const mid = (left.x + right.x) / 2
+  const topicIds = new Set(placed.map((point) => point.id))
+  const similarities: WindowPoint[] = []
+  const leftDiffs: WindowPoint[] = []
+  const rightDiffs: WindowPoint[] = []
+  for (const bubble of bubbles) {
+    if (topicIds.has(bubble.id)) continue
+    if (bubble.x > innerLeft && bubble.x < innerRight) similarities.push(bubble)
+    else if (bubble.x < mid) leftDiffs.push(bubble)
+    else rightDiffs.push(bubble)
+  }
+  const byHeight = (a: WindowPoint, b: WindowPoint) => a.y - b.y || a.id.localeCompare(b.id)
+  similarities.sort(byHeight)
+  leftDiffs.sort(byHeight)
+  rightDiffs.sort(byHeight)
+  const differences: string[] = []
+  const rows = Math.max(leftDiffs.length, rightDiffs.length)
+  for (let index = 0; index < rows; index += 1) {
+    const leftId = leftDiffs[index]?.id
+    const rightId = rightDiffs[index]?.id
+    if (leftId) differences.push(leftId)
+    if (rightId) differences.push(rightId)
+  }
+  return {
+    similarities: similarities.map((point) => point.id),
+    differences,
+  }
 }
 
 function sideRank(role: DoubleBubbleRole | null): number {

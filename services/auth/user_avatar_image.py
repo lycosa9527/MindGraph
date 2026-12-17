@@ -8,17 +8,17 @@ from __future__ import annotations
 import os
 import time
 from io import BytesIO
-from urllib.parse import quote, unquote, urlparse
+from urllib.parse import unquote, urlparse
 
 from PIL import Image, ImageDraw, ImageOps, UnidentifiedImageError
 from PIL.Image import DecompressionBombError
 
 from config.cos_env_prefix import cos_feature_prefix
 from services.utils.tencent_cos_client import (
-    COS_BUCKET,
-    COS_REGION,
     cos_credentials_configured,
     cos_object_key,
+    cos_public_host_matches,
+    cos_public_object_url,
     delete_object,
     upload_bytes,
 )
@@ -60,20 +60,16 @@ def user_avatar_object_key(user_id: int) -> str:
 
 
 def public_avatar_url(object_key: str) -> str | None:
-    """Virtual-host URL the browser can load without an app proxy."""
-    if not COS_BUCKET or not COS_REGION:
-        return None
-    encoded = quote(object_key.lstrip("/"), safe="/")
-    return f"https://{COS_BUCKET}.cos.{COS_REGION}.myqcloud.com/{encoded}"
+    """Public URL the browser can load without an app proxy."""
+    return cos_public_object_url(object_key)
 
 
 def stored_avatar_object_key(value: str | None) -> str | None:
     """Return the COS key when ``value`` is one of our public avatar URLs."""
-    if not value or not COS_BUCKET or not COS_REGION:
+    if not value:
         return None
     parsed = urlparse(value.strip())
-    host = f"{COS_BUCKET}.cos.{COS_REGION}.myqcloud.com"
-    if parsed.scheme != "https" or parsed.netloc != host:
+    if parsed.scheme != "https" or not cos_public_host_matches(parsed.netloc):
         return None
     key = unquote(parsed.path.lstrip("/"))
     prefix = cos_feature_prefix(_AVATAR_FEATURE).strip("/") + "/"

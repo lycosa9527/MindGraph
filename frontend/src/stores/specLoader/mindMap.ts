@@ -5,14 +5,12 @@ import {
   DEFAULT_CENTER_X,
   DEFAULT_CENTER_Y,
   DEFAULT_MINDMAP_RANK_SEPARATION,
-  DEFAULT_NODE_WIDTH,
-  MINDMAP_TARGET_EXTENT,
 } from '@/composables/diagrams/layoutConfig'
 import {
   getMindMapDiagramStyleById,
   mindMapNodeShapeFromPreset,
 } from '@/config/mindMapDiagramStyles'
-import { resolveMindMapTopicBorderColor } from '@/config/mindMapGeometry'
+import { MIND_MAP_GEOMETRY, resolveMindMapTopicBorderColor } from '@/config/mindMapGeometry'
 import { stackedTextBlock } from '@/diagramBilingual/measure'
 import { stampMindMapSecondary } from '@/diagramBilingual/mindMapMirror'
 import {
@@ -33,6 +31,8 @@ import { hydrateMindMapBranchTree, readMindMapNodeUid } from '@/utils/mindMapNod
 import type { NodeShape } from '@/utils/nodeShapeStyle'
 
 import {
+  learningSheetLayoutSecondary,
+  learningSheetLayoutText,
   readLearningSheetBranchFromNode,
   stampLearningSheetBlanksFromBranches,
 } from './mindMapLearningSheet'
@@ -44,19 +44,16 @@ import {
   estimateTopicNodeHeightForCanvasMode,
   estimateTopicNodeWidthForCanvasMode,
   measureBranchNodeHeightForCanvasMode,
-  measureNumberedBranchHeightForCanvasMode,
-  measureNumberedUnderlineBoxMetrics,
+  measureMindMapUnderlineBoxMetrics,
   resolveMindMapMeasureShape,
+  withMindMapBranchSecondaryBox,
 } from './mindMapMeasurements'
-import { measureMindMapUnderlineBoxMetrics as measureMindMapUnderlineBoxMetricsForCanvasMode } from './mindMapMeasurements'
 import {
   type MindMapMeasureTypography,
   estimateNodeWidthWithTypography,
   estimateTopicNodeHeightWithTypography,
   estimateTopicNodeWidthWithTypography,
   hasCustomMindMapTypography,
-  measureBranchNodeHeightWithTypography,
-  measureMindMapUnderlineBoxMetricsWithTypography,
   resolveShapeFromMeasureStyle,
 } from './mindMapTypographyMeasure'
 import { layoutMindMapSideV2 } from './mindMapV2Layout'
@@ -129,12 +126,12 @@ export function measureNumberedBranchHeight(
   if (!prefix) {
     return measureBranchNodeHeight(label, nodeId, typography)
   }
-  return measureNumberedBranchHeightForCanvasMode(
+  return measureBranchNodeHeightForCanvasMode(
     label,
-    prefix,
     nodeId,
     'v2',
-    numberedFontFromTypography(typography)
+    numberedFontFromTypography(typography),
+    prefix
   )
 }
 
@@ -144,14 +141,11 @@ export function measureNumberedBranchUnderlineHeight(
   nodeId?: string,
   typography?: MindMapMeasureTypography
 ): number {
-  if (!prefix) {
-    return measureBranchNodeUnderlineHeight(label, nodeId, typography)
-  }
-  return measureNumberedUnderlineBoxMetrics(
+  return measureMindMapUnderlineBoxMetrics(
     label,
-    prefix,
     nodeId,
-    numberedFontFromTypography(typography)
+    numberedFontFromTypography(typography),
+    prefix
   ).totalHeight
 }
 
@@ -160,29 +154,13 @@ export function measureBranchNodeHeight(
   nodeId?: string,
   typography?: MindMapMeasureTypography
 ): number {
-  if (hasCustomMindMapTypography(typography)) {
-    return measureBranchNodeHeightWithTypography(text, nodeId, typography)
-  }
-  return measureBranchNodeHeightForCanvasMode(text, nodeId, activeCanvasMode())
-}
-
-export function measureBranchNodeUnderlineHeight(
-  text: string,
-  nodeId?: string,
-  typography?: MindMapMeasureTypography
-): number {
-  return measureMindMapUnderlineBoxMetrics(text, nodeId, typography).totalHeight
-}
-
-export function measureMindMapUnderlineBoxMetrics(
-  text: string,
-  nodeId?: string,
-  typography?: MindMapMeasureTypography
-): { textBlockHeight: number; totalHeight: number; lineMidlineOffsetFromTop: number } {
-  if (hasCustomMindMapTypography(typography)) {
-    return measureMindMapUnderlineBoxMetricsWithTypography(text, nodeId, typography)
-  }
-  return measureMindMapUnderlineBoxMetricsForCanvasMode(text, nodeId)
+  const mode = hasCustomMindMapTypography(typography) ? 'v2' : activeCanvasMode()
+  return measureBranchNodeHeightForCanvasMode(
+    text,
+    nodeId,
+    mode,
+    numberedFontFromTypography(typography)
+  )
 }
 
 export function estimateTopicNodeWidth(
@@ -301,81 +279,30 @@ export function rebalanceMindMapBranchesAfterL1Delete(
   }
 }
 
-/**
- * Normalize horizontal extent so left and right sides have equal curve length from center.
- */
-export function normalizeMindMapHorizontalSymmetry(
-  nodes: DiagramNode[],
-  centerX: number,
-  minExtent: number = DEFAULT_MINDMAP_RANK_SEPARATION
-): void {
-  const leftNodes = nodes.filter(
-    (n) => n.type === 'branch' && mindMapNodeSide(n.id, { node: n, nodes }) === 'left'
+/** The same painted box for edits, numbering, preset changes and canvas restacks. */
+export function measureMindMapNodeBox(
+  node: DiagramNode,
+  prefix: string,
+  style: MindMapMeasureTypography,
+  shape: NodeShape
+): { width: number; height: number } {
+  const text = learningSheetLayoutText(node)
+  const topic = node.id === 'topic' || node.type === 'topic'
+  const width = topic
+    ? estimateTopicNodeWidth(text, style, shape)
+    : estimateNumberedBranchWidth(text, prefix, node.id, style, shape)
+  const height = topic
+    ? estimateTopicNodeHeight(text, style)
+    : shape === 'underline'
+      ? measureNumberedBranchUnderlineHeight(text, prefix, node.id, style)
+      : measureNumberedBranchHeight(text, prefix, node.id, style)
+  return withMindMapBranchSecondaryBox(
+    { width, height },
+    text,
+    prefix,
+    learningSheetLayoutSecondary(node),
+    { nodeId: node.id, shape, font: numberedFontFromTypography(style) }
   )
-  const rightNodes = nodes.filter(
-    (n) => n.type === 'branch' && mindMapNodeSide(n.id, { node: n, nodes }) === 'right'
-  )
-
-  if (leftNodes.length === 0 && rightNodes.length === 0) return
-
-  const getNodeWidth = (node: DiagramNode): number =>
-    (node.data?.estimatedWidth as number) || DEFAULT_NODE_WIDTH
-  const getCenterX = (node: DiagramNode): number => (node.position?.x ?? 0) + getNodeWidth(node) / 2
-
-  function scaleNodeX(
-    node: DiagramNode,
-    topicCenterX: number,
-    scale: number,
-    side: 'left' | 'right'
-  ): void {
-    if (!node.position) return
-    const nodeWidth = getNodeWidth(node)
-    const center = getCenterX(node)
-    const distFromCenter = side === 'left' ? topicCenterX - center : center - topicCenterX
-    const newCenter =
-      side === 'left'
-        ? topicCenterX - distFromCenter * scale
-        : topicCenterX + distFromCenter * scale
-    node.position.x = newCenter - nodeWidth / 2
-  }
-
-  let leftExtent = leftNodes.length > 0 ? centerX - Math.min(...leftNodes.map(getCenterX)) : 0
-  let rightExtent = rightNodes.length > 0 ? Math.max(...rightNodes.map(getCenterX)) - centerX : 0
-
-  const currentExtent = Math.min(leftExtent, rightExtent) || Math.max(leftExtent, rightExtent)
-  if (currentExtent > 0 && currentExtent < MINDMAP_TARGET_EXTENT) {
-    const scale = MINDMAP_TARGET_EXTENT / currentExtent
-    leftNodes.forEach((node) => scaleNodeX(node, centerX, scale, 'left'))
-    rightNodes.forEach((node) => scaleNodeX(node, centerX, scale, 'right'))
-    leftExtent = leftExtent > 0 ? leftExtent * scale : 0
-    rightExtent = rightExtent > 0 ? rightExtent * scale : 0
-  }
-
-  const leftExpanded = leftExtent > 0 && leftExtent < minExtent
-  const rightExpanded = rightExtent > 0 && rightExtent < minExtent
-  if (leftExpanded) {
-    const scale = minExtent / leftExtent
-    leftNodes.forEach((node) => scaleNodeX(node, centerX, scale, 'left'))
-    leftExtent = minExtent
-  }
-  if (rightExpanded) {
-    const scale = minExtent / rightExtent
-    rightNodes.forEach((node) => scaleNodeX(node, centerX, scale, 'right'))
-    rightExtent = minExtent
-  }
-
-  const targetExtent = Math.max(leftExtent, rightExtent) || Math.min(leftExtent, rightExtent)
-  if (targetExtent <= 0) return
-
-  if (leftExtent > 0 && leftExtent < targetExtent) {
-    const scale = targetExtent / leftExtent
-    leftNodes.forEach((node) => scaleNodeX(node, centerX, scale, 'left'))
-  }
-
-  if (rightExtent > 0 && rightExtent < targetExtent) {
-    const scale = targetExtent / rightExtent
-    rightNodes.forEach((node) => scaleNodeX(node, centerX, scale, 'right'))
-  }
 }
 
 export function nodesAndConnectionsToMindMapSpec(
@@ -542,7 +469,7 @@ export function findBranchByNodeId(
   return null
 }
 
-export type LoadMindMapSpecOptions = {
+type LoadMindMapSpecOptions = {
   /**
    * Session-owned canvas mode. When omitted, falls back to the viewer UI preference
    * (editor mutation paths). Showcase / export must pass the session mode.
@@ -604,13 +531,25 @@ export function loadMindMapSpec(
   let topicWidth = estimateTopicNodeWidthForCanvasMode(topic, canvasMode, topicShape)
   let topicEstimatedHeight = estimateTopicNodeHeightForCanvasMode(topic, canvasMode)
   if (topicSecondary) {
-    const block = stackedTextBlock(
-      topicWidth,
-      topicEstimatedHeight,
-      Math.ceil(topicSecondary.length * 9),
-      16,
-      topicSecondary
-    )
+    const block = v2Visuals
+      ? withMindMapBranchSecondaryBox(
+          { width: topicWidth, height: topicEstimatedHeight },
+          topic,
+          '',
+          topicSecondary,
+          {
+            nodeId: 'topic',
+            shape: topicShape,
+            font: { fontSize: MIND_MAP_GEOMETRY.topicFontSize },
+          }
+        )
+      : stackedTextBlock(
+          topicWidth,
+          topicEstimatedHeight,
+          Math.ceil(topicSecondary.length * 9),
+          16,
+          topicSecondary
+        )
     topicWidth = block.width
     topicEstimatedHeight = block.height
   }
@@ -653,7 +592,6 @@ export function loadMindMapSpec(
       nodes,
       connections,
       0,
-      allBranches.length,
       topicBorderColor,
       diagramStyleId,
       layoutNumbering
@@ -668,7 +606,6 @@ export function loadMindMapSpec(
       nodes,
       connections,
       rightBranches.length,
-      allBranches.length,
       topicBorderColor,
       diagramStyleId,
       layoutNumbering
@@ -683,8 +620,7 @@ export function loadMindMapSpec(
       rankSeparation,
       nodes,
       connections,
-      0,
-      allBranches.length
+      0
     )
     layoutMindMapSideLegacy(
       leftBranches,
@@ -695,22 +631,8 @@ export function loadMindMapSpec(
       rankSeparation,
       nodes,
       connections,
-      rightBranches.length,
-      allBranches.length
+      rightBranches.length
     )
-  }
-
-  if (topicNode.position) {
-    const topicCurrentCenterX = topicNode.position.x + topicWidth / 2
-    const topicCurrentCenterY = topicNode.position.y + topicEstimatedHeight / 2
-    const offsetXToCenter = centerX - topicCurrentCenterX
-    const offsetYToCenter = centerY - topicCurrentCenterY
-    nodes.forEach((node) => {
-      if (node.position) {
-        node.position.x += offsetXToCenter
-        node.position.y += offsetYToCenter
-      }
-    })
   }
 
   stampLearningSheetBlanksFromBranches([...rightBranches, ...leftBranches], nodes)

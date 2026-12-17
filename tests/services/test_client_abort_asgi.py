@@ -5,6 +5,7 @@ from __future__ import annotations
 import pytest
 from starlette.requests import ClientDisconnect
 from starlette.testclient import TestClient
+from starlette.websockets import WebSocketDisconnect
 from uvicorn.protocols.utils import ClientDisconnected
 
 from services.infrastructure.http.client_abort import MindGraphFastAPI, is_client_abort
@@ -16,6 +17,7 @@ def test_is_client_abort_matches_starlette_no_response() -> None:
     assert is_client_abort(RuntimeError("No response returned."))
     assert is_client_abort(ClientDisconnect())
     assert is_client_abort(ClientDisconnected())
+    assert is_client_abort(WebSocketDisconnect(code=1006))
     assert not is_client_abort(RuntimeError("database connection failed"))
 
 
@@ -33,6 +35,20 @@ def test_client_abort_returns_204_and_does_not_raise() -> None:
         return {"ok": True}
 
     response = TestClient(app).get("/gone")
+
+    assert response.status_code == 204
+
+
+def test_websocket_disconnect_on_http_returns_204_and_does_not_raise() -> None:
+    """A gone socket during an HTTP handler must not be logged as an ASGI crash."""
+    app = MindGraphFastAPI()
+    setup_exception_handlers(app)
+
+    @app.get("/push")
+    async def push() -> dict[str, bool]:
+        raise WebSocketDisconnect(code=1006)
+
+    response = TestClient(app).get("/push")
 
     assert response.status_code == 204
 

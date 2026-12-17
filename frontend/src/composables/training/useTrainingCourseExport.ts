@@ -1,6 +1,7 @@
 /**
  * Exports a course as PDF or PowerPoint: each slide is shown on the builder stage,
  * captured at full HD without editing chrome, then written page by page.
+ * SCORM is built on the server from the published copy.
  */
 import { nextTick, ref } from 'vue'
 
@@ -10,8 +11,9 @@ import { builderExporting } from '@/composables/training/trainingBuilderPanels'
 import { raceCapture } from '@/composables/training/trainingStageThumb'
 import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
 import type { TrainingCourseStep } from '@/types/training'
+import { downloadTrainingScorm } from '@/utils/trainingApi'
 
-export type CourseExportFormat = 'pdf' | 'pptx'
+export type CourseExportFormat = 'pdf' | 'pptx' | 'scorm'
 
 export interface CourseExportOptions {
   format: CourseExportFormat
@@ -67,7 +69,7 @@ async function captureStage(): Promise<string | null> {
 
 export function courseExportFileName(title: string, format: CourseExportFormat): string {
   const base = title.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'course'
-  return `${base}.${format}`
+  return `${base}.${format === 'scorm' ? 'zip' : format}`
 }
 
 async function writePdf(shots: SlideShot[], fileName: string): Promise<void> {
@@ -116,6 +118,17 @@ export function useTrainingCourseExport(select: (index: number) => Promise<void>
 
   async function exportCourse(options: CourseExportOptions): Promise<boolean> {
     if (progress.value) return false
+    if (options.format === 'scorm') {
+      if (!builder.courseId) return false
+      progress.value = { done: 0, total: 1 }
+      try {
+        await downloadTrainingScorm(builder.courseId, courseExportFileName(builder.title, 'scorm'))
+        if (progress.value) progress.value = { done: 1, total: 1 }
+        return true
+      } finally {
+        progress.value = null
+      }
+    }
     const indices = builder.steps
       .map((step, index) => ({ step, index }))
       .filter((row) => options.includeHidden || !row.step.hidden)

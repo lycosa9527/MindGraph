@@ -6,7 +6,6 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { attachRemainingSecondary } from '@/diagramBilingual/attachRest'
 import {
   loadSpecForDiagramType,
   recalculateBraceMapLayout,
@@ -41,6 +40,7 @@ function idAliases(nodes: DiagramNode[]): Map<string, string> {
 function serialize(nodes: DiagramNode[], aliases: Map<string, string>): string[] {
   return nodes.map((node) => {
     const id = aliases.get(node.id) ?? (UUID_RE.test(node.id) ? 'unknown-uuid' : node.id)
+    if (!node.position) throw new Error(`Missing position for ${id}`)
     const w = round(node.style?.width)
     const h = round(node.style?.height)
     return `${id} ${node.type} @${round(node.position.x)},${round(node.position.y)} ${w}x${h}`
@@ -375,10 +375,9 @@ const BILINGUAL_SPECS: Record<
   },
 }
 
-/** specIO.loadFromSpec for a fresh spec: load, attach the mirror, relayout, then any shape restyle. */
+/** The loader attaches the mirror before worksheet blanking; specIO then performs relayout. */
 function loadBilingual(type: DiagramType, spec: Record<string, unknown>, shape?: string) {
   const result = loadSpecForDiagramType(structuredClone(spec), type)
-  attachRemainingSecondary(type, result.nodes, spec)
   const stored = relayoutLoadedSpecNodes(type, result, false)
   const nodes = shape
     ? stored.map((node) => ({ ...node, style: { ...node.style, nodeShape: shape } }) as DiagramNode)

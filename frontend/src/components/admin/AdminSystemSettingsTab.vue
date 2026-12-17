@@ -15,7 +15,6 @@ import AdminLlmControlTab from '@/components/admin/AdminLlmControlTab.vue'
 import AdminPerformanceTab from '@/components/admin/AdminPerformanceTab.vue'
 import AdminRolesTab from '@/components/admin/AdminRolesTab.vue'
 import AdminTeachingDesignTemplateTab from '@/components/admin/AdminTeachingDesignTemplateTab.vue'
-import AdminThinkingCoinsTab from '@/components/admin/AdminThinkingCoinsTab.vue'
 import AdminUserDropdownTab from '@/components/admin/AdminUserDropdownTab.vue'
 import {
   type SettingsSubtab,
@@ -100,7 +99,6 @@ watch(
     <AdminCosTab v-else-if="activeSubtab === 'cos'" />
     <AdminPerformanceTab v-else-if="activeSubtab === 'performance'" />
     <AdminErrorsTab v-else-if="activeSubtab === 'errors'" />
-    <AdminThinkingCoinsTab v-else-if="activeSubtab === 'thinking_coins'" />
     <AdminPublicDashboardTab v-else-if="activeSubtab === 'public_dashboard'" />
   </div>
 </template>

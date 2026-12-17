@@ -21,6 +21,7 @@ import {
   downloadSeminarBackgroundFile,
   fetchSeminarBackgroundBlob,
   fetchSeminarBackgroundFile,
+  seminarFileFailureMessage,
   seminarFilePreviewMode,
   seminarLiveFilename,
   shelveSeminarItem,
@@ -149,8 +150,8 @@ async function downloadFile(): Promise<void> {
       kind: meta.value?.kind ?? '',
       diagramId: meta.value?.diagramId ?? null,
     })
-  } catch {
-    notify.errorKey('mindmate.folder.loadFailed')
+  } catch (error) {
+    notify.error(seminarFileFailureMessage(error, 'download'))
   } finally {
     downloading.value = false
   }
@@ -170,8 +171,8 @@ async function shelveFile(destination: 'resource' | 'artifact'): Promise<void> {
     notify.successKey(
       destination === 'resource' ? 'mindmate.shelf.savedResource' : 'mindmate.shelf.savedArtifact'
     )
-  } catch {
-    notify.errorKey('mindmate.shelf.failed')
+  } catch (error) {
+    notify.error(seminarFileFailureMessage(error, 'shelf'))
   } finally {
     shelving.value = false
   }

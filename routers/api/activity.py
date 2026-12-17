@@ -42,7 +42,7 @@ async def log_diagram_export(
     req: DiagramExportLogRequest,
     request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> dict[str, Any]:
     """
     Log diagram export event for teacher usage analytics.

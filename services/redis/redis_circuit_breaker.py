@@ -4,12 +4,11 @@ Per-process Redis circuit breaker (G8 from db-tuning audit).
 
 Why
 ---
-``services/redis/redis_client.py`` and ``services/redis/redis_async_ops.py``
-already retry transient ``redis.ConnectionError`` / ``redis.TimeoutError``
-with bounded exponential backoff (3 attempts, max ~0.4 s).  That works
-beautifully for blip-style outages but turns into a self-DoS when Redis is
-genuinely down: every request pays the full retry budget before degrading,
-multiplying tail latency by the worker count.
+The Redis wrappers retry transient failures on safe reads with bounded
+exponential backoff. That works for
+blip-style outages but turns into a self-DoS when Redis is genuinely down:
+every request pays the full retry budget before degrading, multiplying tail
+latency by the worker count.
 
 A circuit breaker fixes this with a tiny state machine:
 
@@ -112,12 +111,14 @@ class RedisCircuitBreaker:
         failure_threshold: int = 5,
         cooldown_s: float = 10.0,
     ) -> None:
-        """init  ."""
+        """Start closed, with no failed requests."""
         self.failure_threshold = max(1, failure_threshold)
         self.cooldown_s = max(0.1, cooldown_s)
         self._state: _State = _State.CLOSED
         self._consecutive_failures: int = 0
         self._opened_at: float = 0.0
+        self._probe_started_at: float = 0.0
+        self._generation = 0
         self._lock = threading.Lock()
 
     # ------------------------------------------------------------------
@@ -129,42 +130,49 @@ class RedisCircuitBreaker:
         return self._state.value
 
     def allow_request(self) -> bool:
-        """Return ``True`` if a real Redis call should be attempted now.
+        """Return whether to attempt a call (legacy boolean interface)."""
+        return self.acquire() is not None
 
-        * CLOSED      → always True.
-        * OPEN        → True only once the cooldown elapses; transitions to
-                        HALF_OPEN and lets the probe through.
-        * HALF_OPEN   → False — only the probe acquired during the OPEN→
-                        HALF_OPEN transition is allowed; everyone else
-                        short-circuits while we wait for the probe verdict.
+    def acquire(self) -> int | None:
+        """Return the generation for reporting this result, or None to skip.
+
+        Only one HALF_OPEN probe is admitted per cooldown. Replacing a
+        cancelled or slow probe invalidates its eventual result.
         """
         with self._lock:
             if self._state is _State.CLOSED:
-                return True
+                return self._generation
 
-            if self._state is _State.OPEN:
-                if (time.monotonic() - self._opened_at) >= self.cooldown_s:
-                    self._state = _State.HALF_OPEN
-                    logger.info("[RedisBreaker] cooldown elapsed → HALF_OPEN (probe)")
-                    return True
-                return False
+            now = time.monotonic()
+            start = self._opened_at if self._state is _State.OPEN else self._probe_started_at
+            if now - start < self.cooldown_s:
+                return None
+            self._generation += 1
+            self._state = _State.HALF_OPEN
+            self._probe_started_at = now
+            logger.info("[RedisBreaker] cooldown elapsed → HALF_OPEN (probe)")
+            return self._generation
 
-            # HALF_OPEN: probe is already in flight, nobody else may pass.
-            return False
-
-    def record_success(self) -> None:
+    def record_success(self, generation: int | None = None) -> None:
         """Reset the failure counter and close the breaker if it was probing."""
         with self._lock:
-            if self._consecutive_failures or self._state is not _State.CLOSED:
-                self._consecutive_failures = 0
-                if self._state is not _State.CLOSED:
-                    logger.info("[RedisBreaker] probe succeeded → CLOSED")
-                self._state = _State.CLOSED
+            if generation is not None and generation != self._generation:
+                return
+            if self._state is not _State.CLOSED:
+                self._generation += 1
+                logger.info("[RedisBreaker] probe succeeded → CLOSED")
+            self._consecutive_failures = 0
+            self._state = _State.CLOSED
 
-    def record_failure(self) -> None:
+    def record_failure(self, generation: int | None = None) -> None:
         """Bump the failure counter and open the breaker once the threshold trips."""
         with self._lock:
+            if generation is not None and generation != self._generation:
+                return
+            if self._state is _State.OPEN:
+                return
             if self._state is _State.HALF_OPEN:
+                self._generation += 1
                 self._state = _State.OPEN
                 self._opened_at = time.monotonic()
                 logger.warning(
@@ -174,7 +182,8 @@ class RedisCircuitBreaker:
                 return
 
             self._consecutive_failures += 1
-            if self._state is _State.CLOSED and self._consecutive_failures >= self.failure_threshold:
+            if self._consecutive_failures >= self.failure_threshold:
+                self._generation += 1
                 self._state = _State.OPEN
                 self._opened_at = time.monotonic()
                 logger.warning(
@@ -214,12 +223,7 @@ class _BreakerState:
 
 
 def get_breaker() -> RedisCircuitBreaker:
-    """Lazy-init the per-process breaker singleton.
-
-    Lazy because some test environments import this module before the
-    ``REDIS_CIRCUIT_BREAKER_*`` env vars are set; the values are captured
-    at first access.
-    """
+    """Lazy-init the per-process singleton using import-time configuration."""
     if _BreakerState.instance is not None:
         return _BreakerState.instance
     with _BREAKER_INIT_LOCK:

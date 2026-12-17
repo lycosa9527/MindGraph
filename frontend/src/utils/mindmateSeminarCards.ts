@@ -2,9 +2,11 @@
  * Structured seminar cards stored inside collab message text.
  * The brief seed and a posted summary render as cards, not chat bubbles.
  */
+import { SEMINAR_MINUTES_QUOTES_LIMIT } from '@/utils/mindmateSeminarHighlights'
 
 export const SEMINAR_BRIEF_MARKER = '[[seminar-brief]]'
 export const SEMINAR_SUMMARY_MARKER = '[[seminar-summary]]'
+export const SEMINAR_VIDEO_MARKER = '[[seminar-video]]'
 
 const TOPIC_HEADERS = new Set(['教研主题', 'Seminar topic'])
 const GOAL_HEADERS = new Set(['教研目标', 'Seminar goals'])
@@ -308,7 +310,7 @@ export function parseSeminarSummaryCard(content: string): SeminarSummaryCardMode
     const open = asLines(parsed.open)
     const materials = asLines(parsed.materials)
     const tasks = asLines(parsed.tasks)
-    const quotes = asLines(parsed.quotes).slice(0, 3)
+    const quotes = asLines(parsed.quotes).slice(0, SEMINAR_MINUTES_QUOTES_LIMIT)
     const structured = Boolean(
       parsed.structured ||
       goals.length ||
@@ -359,7 +361,7 @@ export function seminarMinutesMessage(model: SeminarSummaryCardModel): string {
     open: model.open,
     materials: model.materials,
     tasks: model.tasks,
-    quotes: model.quotes.slice(0, 3),
+    quotes: model.quotes.slice(0, SEMINAR_MINUTES_QUOTES_LIMIT),
     author: model.author,
     structured: true,
   }
@@ -394,7 +396,10 @@ export function seminarSummaryPlainText(model: SeminarSummaryCardModel): string 
     sectionBlock('对照目标', goals),
     sectionBlock('共识', model.consensus),
     sectionBlock('分歧与未决', model.open),
-    sectionBlock('用到的材料', model.materials.filter((item) => !item.includes('[object Object]'))),
+    sectionBlock(
+      '用到的材料',
+      model.materials.filter((item) => !item.includes('[object Object]'))
+    ),
     sectionBlock('待办', model.tasks),
     sectionBlock('精华摘录', model.quotes),
     model.body.trim(),
@@ -415,4 +420,54 @@ export function seminarBriefPlainText(model: SeminarBriefCardModel): string {
   ]
     .filter(Boolean)
     .join('\n\n')
+}
+
+export interface SeminarVideoCardModel {
+  title: string
+  url: string
+  thumbnail: string
+}
+
+function httpLink(value: unknown): string {
+  if (typeof value !== 'string') {
+    return ''
+  }
+  const text = value.trim()
+  if (text.startsWith('https://') || text.startsWith('http://')) {
+    return text
+  }
+  return ''
+}
+
+/** A shared lesson film: title, watch link, and an optional poster. */
+export function parseSeminarVideoCard(content: string): SeminarVideoCardModel | null {
+  const text = (content || '').trim()
+  if (!text.startsWith(SEMINAR_VIDEO_MARKER)) {
+    return null
+  }
+  const raw = text.slice(SEMINAR_VIDEO_MARKER.length).trim()
+  let data: unknown
+  try {
+    data = JSON.parse(raw)
+  } catch {
+    return null
+  }
+  if (!data || typeof data !== 'object') {
+    return null
+  }
+  const row = data as { title?: unknown; url?: unknown; thumbnail?: unknown }
+  const url = httpLink(row.url)
+  if (!url) {
+    return null
+  }
+  const title = typeof row.title === 'string' ? row.title.trim() : ''
+  return {
+    title: title || url,
+    url,
+    thumbnail: httpLink(row.thumbnail),
+  }
+}
+
+export function seminarVideoPlainText(model: SeminarVideoCardModel): string {
+  return [model.title.trim(), model.url.trim()].filter(Boolean).join('\n')
 }

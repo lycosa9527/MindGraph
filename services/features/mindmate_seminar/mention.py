@@ -11,6 +11,8 @@ from __future__ import annotations
 import re
 from typing import Iterable, Optional
 
+from utils.auth.org_privatization import organization_is_privatized
+
 # @ or fullwidth ＠, not glued to an email local-part.
 _MENTION_LEAD = r"(?<![A-Za-z0-9_])"
 _MENTION_AT = r"[@＠]"
@@ -48,7 +50,9 @@ def _alias_pattern(alias: str) -> Optional[re.Pattern[str]]:
 
 
 def mention_aliases_from_org(org: object) -> tuple[str, ...]:
-    """Saved agent name and alias that should match @-mentions."""
+    """Saved agent name and alias that should match @-mentions on a paid school version."""
+    if not organization_is_privatized(org):
+        return ()
     found: list[str] = []
     for attr in ("mindmate_agent_name", "mindmate_agent_alias"):
         cleaned = str(getattr(org, attr, None) or "").strip()

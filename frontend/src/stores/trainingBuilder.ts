@@ -8,17 +8,18 @@ import {
 } from '@/composables/training/trainingBuilderHibernate'
 import {
   addOverlay,
+  applyBlankSlide,
   applyPageKey,
   blankPageStep,
-  cloneTrainingStep,
+  ensureOverlayId,
   insertStepsAt,
   moveStepTo,
   movedIndex,
   reindexTrainingSteps,
   selectedIndexAfterRemove,
 } from '@/composables/training/trainingBuilderSteps'
-import { interactReadCursor } from '@/composables/training/trainingInteract'
 import { advancePlayCursor, canAdvancePlayCursor } from '@/composables/training/trainingPlayCursor'
+import { applySlideLayout } from '@/composables/training/trainingSlideLayout'
 import { trainingStepThumbKey } from '@/composables/training/trainingStageThumb'
 import type { TrainingPageKey } from '@/config/trainingPages'
 import type { TrainingCourse, TrainingCourseStep, TrainingStepOverlay } from '@/types/training'
@@ -73,7 +74,6 @@ export const useTrainingBuilderStore = defineStore('trainingBuilder', () => {
 
   function setPreviewing(value: boolean): void {
     previewing.value = value
-    if (value) interactReadCursor.value = 0
     if (!value) previewFree.value = false
   }
 
@@ -85,23 +85,15 @@ export const useTrainingBuilderStore = defineStore('trainingBuilder', () => {
     previewFree.value = value
   }
 
-  function togglePreviewFree(): void {
-    previewFree.value = !previewFree.value
-  }
-
   function setSelected(index: number): void {
     selected.value = index
-  }
-
-  function setAwake(value: boolean): void {
-    awake.value = value
   }
 
   function wake(): void {
     awake.value = true
   }
 
-  function applySelectAwake(index: number, step: TrainingCourseStep | null | undefined): void {
+  function applySelectAwake(step: TrainingCourseStep | null | undefined): void {
     awake.value = shouldAwakeOnSelect(step)
   }
 
@@ -117,11 +109,13 @@ export const useTrainingBuilderStore = defineStore('trainingBuilder', () => {
     thumbKeys.value = keys
   }
 
+  function savedThumb(step: TrainingCourseStep): string | null {
+    if (step.thumb_url) return step.thumb_url
+    return isTrainingMediaStep(step) ? step.asset_url || null : null
+  }
+
   function hydrateFromSteps(rows: TrainingCourseStep[]): void {
-    thumbs.value = rows.map((step) => {
-      if (step.thumb_url) return step.thumb_url
-      return isTrainingMediaStep(step) ? step.asset_url || null : null
-    })
+    thumbs.value = rows.map(savedThumb)
     thumbKeys.value = rows.map((step, index) =>
       thumbs.value[index] ? trainingStepThumbKey(step) : ''
     )
@@ -156,16 +150,24 @@ export const useTrainingBuilderStore = defineStore('trainingBuilder', () => {
     description.value = course.description
     menuLabel.value = course.menu_label || ''
     steps.value = (course.steps || []).map((step) => ({ ...step }))
+    for (const step of steps.value)
+      for (const overlay of step.overlays || []) ensureOverlayId(overlay)
     if (!keepThumbs) hydrateFromSteps(steps.value)
     if (!steps.value.length) {
-      steps.value.push(blankPageStep(0))
-      applySelectAwake(0, steps.value[0])
+      steps.value.push(newBlankPage(0))
+      applySelectAwake(steps.value[0])
       selected.value = 0
     }
   }
 
+  function newBlankPage(position: number): TrainingCourseStep {
+    const step = blankPageStep(position)
+    applySlideLayout(step, 'title')
+    return step
+  }
+
   function pushBlankPage(): TrainingCourseStep {
-    const step = blankPageStep(steps.value.length)
+    const step = newBlankPage(steps.value.length)
     steps.value.push(step)
     return step
   }
@@ -176,44 +178,27 @@ export const useTrainingBuilderStore = defineStore('trainingBuilder', () => {
     removeThumb(index)
     if (!steps.value.length) {
       const step = pushBlankPage()
-      applySelectAwake(0, step)
+      applySelectAwake(step)
       selected.value = 0
       return 0
     }
     const next = selectedIndexAfterRemove(selected.value, index, steps.value.length)
     selected.value = next
-    applySelectAwake(next, steps.value[next])
+    applySelectAwake(steps.value[next])
     return next
   }
 
   function insertCreatedSteps(at: number, created: TrainingCourseStep[]): number {
     const inserted = insertStepsAt(steps.value, at, created)
-    insertThumbs(
-      inserted,
-      created.map((step) => step.asset_url || null)
-    )
-    applySelectAwake(inserted, created[0])
+    insertThumbs(inserted, created.map(savedThumb))
+    applySelectAwake(created[0])
     selected.value = inserted
     return inserted
   }
 
   function insertBlankAfterCurrent(): number {
     const at = steps.value.length ? selected.value + 1 : 0
-    return insertCreatedSteps(at, [blankPageStep(at)])
-  }
-
-  function duplicateStepAt(index: number): number {
-    const source = steps.value[index]
-    if (!source) return selected.value
-    const copy = cloneTrainingStep(source)
-    const at = insertStepsAt(steps.value, index + 1, [copy])
-    insertThumbs(at, [thumbs.value[index] ?? null])
-    const keys = thumbKeys.value.slice()
-    keys[at] = thumbKeys.value[index] ?? ''
-    thumbKeys.value = keys
-    applySelectAwake(at, copy)
-    selected.value = at
-    return at
+    return insertCreatedSteps(at, [newBlankPage(at)])
   }
 
   function moveStep(from: number, to: number): boolean {
@@ -231,20 +216,15 @@ export const useTrainingBuilderStore = defineStore('trainingBuilder', () => {
     return true
   }
 
-  function setCurrentAsset(assetId: string, assetUrl: string): void {
+  function applyCurrentPage(key: TrainingPageKey | 'blank'): void {
     const step = current.value
     if (!step) return
-    wake()
-    step.type = 'slide'
-    step.page_key = null
-    step.asset_id = assetId
-    step.asset_url = assetUrl
-    writeThumb(selected.value, assetUrl, '')
-  }
-
-  function applyCurrentPage(key: TrainingPageKey): void {
-    if (!current.value) return
-    applyPageKey(current.value, key)
+    if (key === 'blank') {
+      applyBlankSlide(step)
+      if (!step.layout) applySlideLayout(step, 'title')
+      return
+    }
+    applyPageKey(step, key)
   }
 
   function addCurrentOverlay(
@@ -305,9 +285,7 @@ export const useTrainingBuilderStore = defineStore('trainingBuilder', () => {
     setPreviewing,
     togglePreview,
     setPreviewFree,
-    togglePreviewFree,
     setSelected,
-    setAwake,
     wake,
     applySelectAwake,
     writeThumb,
@@ -318,9 +296,7 @@ export const useTrainingBuilderStore = defineStore('trainingBuilder', () => {
     removeStepAt,
     insertCreatedSteps,
     insertBlankAfterCurrent,
-    duplicateStepAt,
     moveStep,
-    setCurrentAsset,
     applyCurrentPage,
     addCurrentOverlay,
     previewIndex,

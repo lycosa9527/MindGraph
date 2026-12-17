@@ -36,6 +36,8 @@ export async function executeLandingPrompt(options: {
   onStart?: () => void
   onFinish?: () => void
   onApplied?: (applied: { diagramType: DiagramType; spec: Record<string, unknown> }) => void
+  /** Return true to keep the course slide and skip the canvas route. */
+  onOpenCanvas?: (diagramType: DiagramType) => boolean
 }): Promise<boolean> {
   const text = options.text.trim()
   if (!text || options.generation.isGenerating.value) {
@@ -91,12 +93,13 @@ export async function executeLandingPrompt(options: {
       return false
     }
     useLLMResultsStore().reset()
-    options.onApplied?.({
-      diagramType: outcome.diagramType as DiagramType,
-      spec,
-    })
+    const diagramType = outcome.diagramType as DiagramType
+    options.onApplied?.({ diagramType, spec })
     if (!options.generation.isCurrentRun(run.runId)) {
       return false
+    }
+    if (options.onOpenCanvas?.(diagramType)) {
+      return true
     }
     await options.router.push({ path: '/canvas' }).catch(() => undefined)
     return true

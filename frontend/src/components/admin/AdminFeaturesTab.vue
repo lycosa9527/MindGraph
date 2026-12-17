@@ -45,6 +45,7 @@ interface FeatureFlagsPayload extends AdminFeatureFlagsPayload {
   feature_teacher_usage: boolean
   feature_workshop_chat: boolean
   feature_training: boolean
+  feature_certification: boolean
   feature_vod: boolean
   feature_clip_teaching: boolean
   feature_student_learning_space: boolean
@@ -82,6 +83,12 @@ const ROWS: RowDef[] = [
     envKey: 'FEATURE_TRAINING',
     labelKey: 'admin.feature.training',
     hintKey: 'admin.feature.trainingHint',
+  },
+  {
+    apiKey: 'feature_certification',
+    envKey: 'FEATURE_CERTIFICATION',
+    labelKey: 'admin.feature.certification',
+    hintKey: 'admin.feature.certificationHint',
   },
   {
     apiKey: 'feature_vod',

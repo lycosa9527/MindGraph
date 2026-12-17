@@ -18,12 +18,13 @@ import asyncio
 import logging
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Callable, Dict, Optional, Set
+from typing import Any, Callable, Dict, List, Optional, Set
 
 from sqlalchemy import inspect, text
 from sqlalchemy.engine import Engine
 
 from services.admin.pg_merge_config import SKIP_TABLES, STATS_RECOMPUTE_TABLES, ordered_table_names
+from services.admin.pg_merge_deferred_fk import flush_deferred_for_table
 from services.admin.pg_merge_staging import (
     StagingArea,
     cleanup_orphan_staging_schemas,
@@ -217,11 +218,13 @@ def merge_pg_dump(dump_path: Path) -> Dict[str, Any]:
         results: Dict[str, Dict[str, int]] = {}
         file_warning = False
         stats_user_ids: Set[int] = set()
+        deferred_pending: List[Dict[str, Any]] = []
 
         try:
             for table_name in ordered_table_names():
                 if table_name not in staging_tables:
                     id_maps[table_name] = {}
+                    flush_deferred_for_table(live_engine, deferred_pending, id_maps, table_name)
                     continue
 
                 table_result = merge_table(
@@ -230,6 +233,8 @@ def merge_pg_dump(dump_path: Path) -> Dict[str, Any]:
                     live_engine,
                     id_maps,
                 )
+                deferred_pending.extend(table_result.get("_deferred_fk") or [])
+                flush_deferred_for_table(live_engine, deferred_pending, id_maps, table_name)
                 clean_result = {k: v for k, v in table_result.items() if not k.startswith("_")}
                 results[table_name] = clean_result
 

@@ -10,6 +10,7 @@ from fastapi import Request
 
 from agents.mind_maps.web_content_mind_map_agent import WebContentMindMapAgent
 from models.domain.auth import User
+from services.dify.output_language_inputs import account_output_language
 from services.features.voice_notes_markdown import (
     strip_voice_notes_markdown_meta,
     wrap_voice_notes_markdown,
@@ -98,7 +99,7 @@ async def _ensure_diagram(
         title=title,
         diagram_type="mindmap",
         spec=blank_watch_mindmap_spec(),
-        language="zh",
+        language=account_output_language(user),
         thumbnail=None,
         max_per_user=diagram_cap,
         organization_id=getattr(user, "organization_id", None),
@@ -123,7 +124,7 @@ async def _ingest_transcript(user: User, diagram_id: str, title: str, transcript
             content=wrap_voice_notes_markdown(transcript),
             title=title,
             source_kind="voice_notes",
-            language="zh",
+            language=account_output_language(user),
         )
 
 
@@ -137,7 +138,7 @@ async def _generate_and_persist(
     agent = WebContentMindMapAgent(model="express")
     result = await agent.generate_from_page_content(
         page_content=transcript,
-        language="zh",
+        language=account_output_language(user),
         content_format="text/markdown",
         page_title=title,
         page_url=None,

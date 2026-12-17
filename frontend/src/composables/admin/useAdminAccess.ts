@@ -130,6 +130,7 @@ export function useAdminAccess() {
       'invites',
       'billing',
       'showcase',
+      'thinking_coins',
       'settings',
       'feature_dev',
     ]

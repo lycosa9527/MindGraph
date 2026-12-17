@@ -4,12 +4,11 @@ import { computed } from 'vue'
 import { ElButton } from 'element-plus'
 
 import {
+  CircleCheck,
   Clapperboard,
-  FileDown,
   GalleryHorizontalEnd,
   Glasses,
   Info,
-  Paintbrush,
   PanelLeftClose,
   PanelLeftOpen,
   PenLine,
@@ -17,46 +16,42 @@ import {
   Presentation,
   Puzzle,
   Redo2,
-  Search,
   Sparkles,
-  Square,
+  Type,
   Undo2,
+  Upload,
 } from '@lucide/vue'
 
 import { useLanguage } from '@/composables'
 import {
   BUILDER_CANVAS_TABS_TARGET,
   builderCanvasRibbonHosted,
+  builderFullCanvas,
   builderRibbonToolOwner,
 } from '@/composables/training/builderCanvasRibbon'
-import {
-  builderCanPaint,
-  builderExportOpen,
-  builderFindOpen,
-  builderPainterArm,
-  builderPainting,
-} from '@/composables/training/trainingBuilderPanels'
 import { builderHistory } from '@/composables/training/useTrainingBuilderHistory'
+import type { TrainingBuilderPublishState } from '@/composables/training/useTrainingBuilderPublish'
 import { useUIStore } from '@/stores/ui'
 
 const props = defineProps<{
   tabs: readonly { id: string; labelKey: string }[]
   active: string
-  previewing?: boolean
-  readonly?: boolean
   saveLabel?: string
   saveTone?: 'saving' | 'dirty' | 'saved' | 'error'
+  publishState?: TrainingBuilderPublishState
 }>()
 
 const emit = defineEmits<{
   select: [id: string]
   save: []
+  publish: []
   info: []
   preview: []
 }>()
 
 const TAB_ICONS = {
   slide: Presentation,
+  edit: Type,
   marks: PenLine,
   transition: GalleryHorizontalEnd,
   anim: Sparkles,
@@ -75,15 +70,23 @@ const saveTitle = computed(() => {
   if (!props.saveLabel) return undefined
   return `${props.saveLabel} — ${t('canvas.topBar.autoSaveTitleSave')}`
 })
+const PUBLISH_HINTS = {
+  draft: 'training.builder.publishDraftHint',
+  changed: 'training.builder.publishChangesHint',
+  published: 'training.builder.publishedHint',
+  publishing: 'training.builder.publishing',
+} as const
+const publishHint = computed(() => t(PUBLISH_HINTS[props.publishState ?? 'draft']))
 const canvasHosted = builderCanvasRibbonHosted
 const history = builderHistory
 const courseTabsActive = computed(
-  () => !canvasHosted.value || builderRibbonToolOwner.value === 'course'
+  () => builderFullCanvas.value || !canvasHosted.value || builderRibbonToolOwner.value === 'course'
 )
 
 function tabIcon(id: string): (typeof TAB_ICONS)[keyof typeof TAB_ICONS] {
   if (
     id === 'slide' ||
+    id === 'edit' ||
     id === 'marks' ||
     id === 'transition' ||
     id === 'anim' ||
@@ -96,24 +99,14 @@ function tabIcon(id: string): (typeof TAB_ICONS)[keyof typeof TAB_ICONS] {
   return Presentation
 }
 
-function openFind(): void {
-  builderFindOpen.value = true
-}
-
-function armPainter(): void {
-  builderPainterArm.value += 1
-}
-
-function openExport(): void {
-  builderExportOpen.value = true
-}
-
 function onTabKey(event: KeyboardEvent): void {
   if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
   event.preventDefault()
   const current = props.tabs.findIndex((tab) => tab.id === props.active)
   const delta = event.key === 'ArrowRight' ? 1 : -1
-  const next = props.tabs[(current + delta + props.tabs.length) % props.tabs.length]
+  const count = props.tabs.length
+  const next =
+    props.tabs[current < 0 ? (delta > 0 ? 0 : count - 1) : (current + delta + count) % count]
   if (!next) return
   emit('select', next.id)
   const host = event.currentTarget
@@ -146,7 +139,7 @@ function onTabKey(event: KeyboardEvent): void {
       </button>
       <h1 class="ribbon-bar__title"><I18nText k="training.builder" /></h1>
       <span
-        v-if="saveLabel && !readonly"
+        v-if="saveLabel"
         class="ribbon-bar__save"
         :class="`is-${saveTone}`"
         :title="saveTitle"
@@ -155,7 +148,7 @@ function onTabKey(event: KeyboardEvent): void {
         {{ saveLabel }}
       </span>
       <div
-        v-if="history && !readonly && !previewing"
+        v-if="history"
         class="ribbon-bar__history"
       >
         <button
@@ -228,45 +221,6 @@ function onTabKey(event: KeyboardEvent): void {
       />
     </div>
     <div class="ribbon-bar__actions">
-      <template v-if="!readonly && !previewing">
-        <ElButton
-          text
-          class="ribbon-bar__action mark-painter-btn"
-          :class="{ 'is-on': builderPainting }"
-          :disabled="!builderCanPaint && !builderPainting"
-          :title="`${t('training.builder.formatPainter')} (Ctrl+Shift+C)`"
-          @click="armPainter"
-        >
-          <Paintbrush
-            :size="15"
-            aria-hidden="true"
-          />
-          <I18nText k="training.builder.formatPainter" />
-        </ElButton>
-        <ElButton
-          text
-          class="ribbon-bar__action"
-          :title="`${t('training.builder.findReplace')} (Ctrl+H)`"
-          @click="openFind"
-        >
-          <Search
-            :size="15"
-            aria-hidden="true"
-          />
-          <I18nText k="training.builder.find" />
-        </ElButton>
-        <ElButton
-          text
-          class="ribbon-bar__action"
-          @click="openExport"
-        >
-          <FileDown
-            :size="15"
-            aria-hidden="true"
-          />
-          <I18nText k="training.builder.export" />
-        </ElButton>
-      </template>
       <ElButton
         text
         class="ribbon-bar__action"
@@ -281,26 +235,40 @@ function onTabKey(event: KeyboardEvent): void {
       <ElButton
         text
         class="ribbon-bar__action ribbon-bar__action--preview"
-        :class="{ 'is-previewing': previewing }"
         @click="emit('preview')"
       >
-        <Square
-          v-if="previewing"
-          :size="15"
-          aria-hidden="true"
-        />
         <Play
+          :size="15"
+          aria-hidden="true"
+        />
+        <I18nText k="training.builder.preview" />
+      </ElButton>
+      <ElButton
+        text
+        class="ribbon-bar__action ribbon-bar__action--publish"
+        :class="`is-${publishState ?? 'draft'}`"
+        :title="publishHint"
+        :disabled="publishState === 'published' || publishState === 'publishing'"
+        @click="emit('publish')"
+      >
+        <CircleCheck
+          v-if="publishState === 'published'"
+          :size="15"
+          aria-hidden="true"
+        />
+        <Upload
           v-else
           :size="15"
           aria-hidden="true"
         />
         <I18nText
-          v-if="previewing"
-          k="training.builder.previewExit"
-        />
-        <I18nText
-          v-else
-          k="training.builder.preview"
+          :k="
+            publishState === 'published'
+              ? 'training.builder.published'
+              : publishState === 'publishing'
+                ? 'training.builder.publishing'
+                : 'training.builder.publish'
+          "
         />
       </ElButton>
     </div>
@@ -390,6 +358,7 @@ function onTabKey(event: KeyboardEvent): void {
   cursor: pointer;
 }
 .ribbon-bar__tab:hover:not(.is-active) {
+  border-radius: 10px 10px 0 0;
   background: rgb(255 255 255 / 0.7);
   color: #1f2937;
 }
@@ -425,6 +394,10 @@ function onTabKey(event: KeyboardEvent): void {
 .ribbon-bar__glyph--slide {
   background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
   box-shadow: 0 1px 2px rgb(37 99 235 / 0.35);
+}
+.ribbon-bar__glyph--edit {
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  box-shadow: 0 1px 2px rgb(217 119 6 / 0.35);
 }
 .ribbon-bar__glyph--marks {
   background: linear-gradient(135deg, #c084fc 0%, #e879f9 100%);
@@ -522,12 +495,21 @@ function onTabKey(event: KeyboardEvent): void {
   background: rgb(255 255 255 / 0.72);
   color: #1f2937;
 }
-.ribbon-bar__actions :deep(.mark-painter-btn.is-on) {
-  background: #e7e5e4;
-  color: #1c1917;
-}
 .ribbon-bar__actions :deep(.ribbon-bar__action--preview) {
   color: #15803d;
+}
+.ribbon-bar__actions :deep(.ribbon-bar__action--publish) {
+  color: #fff;
+  background: #2563eb;
+}
+.ribbon-bar__actions :deep(.ribbon-bar__action--publish:hover) {
+  color: #fff;
+  background: #1d4ed8;
+}
+.ribbon-bar__actions :deep(.ribbon-bar__action--publish.is-published),
+.ribbon-bar__actions :deep(.ribbon-bar__action--publish.is-published:hover) {
+  color: #15803d;
+  background: transparent;
 }
 :global(.dark) .ribbon-bar__tab {
   color: #e5e7eb;

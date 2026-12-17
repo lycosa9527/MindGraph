@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import logging
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional
 
+from services.knowledge.document_office_extract import iter_docx_blocks
 from services.knowledge.section_keys import build_section_key, chinese_numeral_to_int
 
 logger = logging.getLogger(__name__)
@@ -126,22 +128,24 @@ def extract_pdf_outline(file_path: str) -> List[StructureHeading]:
     return headings
 
 
-def extract_docx_headings(file_path: str) -> tuple[str, List[StructureHeading]]:
-    """Extract DOCX text and heading-style paragraph offsets."""
+def extract_docx_headings(
+    file_path: str, *, clean_block: Callable[[str], str] | None = None
+) -> tuple[str, List[StructureHeading]]:
+    """Measure heading offsets in the final, cleaned paragraph and table stream."""
     if not _docx_available or _docx_document_cls is None:
         raise ImportError("python-docx required for DOCX extraction")
 
-    doc = _docx_document_cls(file_path)
     text_parts: List[str] = []
     headings: List[StructureHeading] = []
     current_pos = 0
 
-    for paragraph in doc.paragraphs:
-        raw = paragraph.text
-        if not raw.strip():
+    for raw, style in iter_docx_blocks(_docx_document_cls, file_path, include_styles=True):
+        block = clean_block(raw).strip() if clean_block else raw
+        if not block:
             continue
-        style_name = (paragraph.style.name if paragraph.style else "").lower()
+        style_name = style.lower()
         if style_name.startswith(_HEADING_STYLE_PREFIX):
+            block = _normalize_title(block)
             level_text = style_name.replace(_HEADING_STYLE_PREFIX, "").strip() or "1"
             try:
                 level = int(level_text)
@@ -149,14 +153,14 @@ def extract_docx_headings(file_path: str) -> tuple[str, List[StructureHeading]]:
                 level = 1
             headings.append(
                 StructureHeading(
-                    title=_normalize_title(raw),
+                    title=block,
                     level=level,
                     char_position=current_pos,
                     source="docx_style",
                 )
             )
-        text_parts.append(raw)
-        current_pos += len(raw) + 2
+        text_parts.append(block)
+        current_pos += len(block) + 2
 
     return "\n\n".join(text_parts), headings
 

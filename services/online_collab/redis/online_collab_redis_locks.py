@@ -21,10 +21,14 @@ from typing import Any
 
 from redis.exceptions import RedisError
 
+from services.online_collab.redis.online_collab_client_op import CLIENT_OP_TTL_SEC, ClientOpReservation
 from services.online_collab.redis.online_collab_redis_keys import (
+    code_to_diagram_key,
     live_changed_keys_key,
     live_spec_key,
     live_write_lock_key,
+    session_closing_key,
+    session_key,
     snapshot_seq_key,
     tombstones_key,
 )
@@ -138,16 +142,30 @@ redis.register_function('mg_node_editing_set', function(keys, args)
   end
   return 1
 end)
--- mg_spec_granular_apply: atomic per-node/connection upsert + delete on the live spec.
+-- Versioned so an older worker reloading its library cannot silently ignore the reservation.
 -- Each node/connection patch is merged into its matching JSONPath element so that
 -- two workers editing *different* nodes never overwrite each other.
 -- KEYS[1] = live_spec_key  KEYS[2] = snapshot_seq_key
 -- KEYS[3] = live_changed_keys_key  KEYS[4] = tombstones_key
+-- KEYS[5..7] = closing flag, active session, diagram binding
+-- KEYS[8] = optional client operation reservation
 -- ARGV[1] = ttl_sec  ARGV[2] = nodes_json  ARGV[3] = connections_json
 -- ARGV[4] = deleted_node_ids_json  ARGV[5] = deleted_connection_ids_json
+-- ARGV[6] = expected diagram id
+-- ARGV[7..9] = pending token, consumed token, reservation TTL
 -- Returns {version, seq}.
-redis.register_function('mg_spec_granular_apply', function(keys, args)
+redis.register_function('mg_spec_granular_apply_v2', function(keys, args)
   local sk, seqk, ckk, tombk = keys[1], keys[2], keys[3], keys[4]
+  if redis.call('EXISTS', keys[5]) == 1 or redis.call('EXISTS', keys[6], sk) ~= 2
+      or redis.call('GET', keys[7]) ~= args[6] then
+    return redis.error_reply('workshop no longer writable')
+  end
+  if keys[8] then
+    if redis.call('GET', keys[8]) ~= args[7] then
+      return redis.error_reply('workshop operation no longer reserved')
+    end
+    redis.call('SET', keys[8], args[8], 'EX', args[9])
+  end
   local ttl = tonumber(args[1]) or 0
   local function jdec(s)
     if not s or s == '' then return {} end
@@ -248,6 +266,7 @@ redis.register_function('mg_spec_granular_apply', function(keys, args)
     redis.call('EXPIRE', sk,   ttl)
     redis.call('EXPIRE', ckk,  ttl)
     redis.call('EXPIRE', seqk, ttl)
+    redis.call('EXPIRE', keys[7], ttl, 'GT')
   end
   return {new_v, new_seq}
 end)
@@ -660,15 +679,17 @@ async def fcall_spec_granular_apply(
     connections: list[dict[str, Any]] | None,
     deleted_node_ids: list[str] | None,
     deleted_connection_ids: list[str] | None,
+    diagram_id: str,
+    reservation: ClientOpReservation | None = None,
 ) -> tuple[int, int] | None:
     """
-    FCALL mg_spec_granular_apply: atomic per-node/connection upsert + delete
+    FCALL mg_spec_granular_apply_v2: atomic per-node/connection upsert + delete
     on the live spec key, returning ``(version, seq)``.
 
     Each node/connection patch is applied via ``JSON.MERGE`` at the matching
     JSONPath so two workers editing different nodes never overwrite each other.
-    Returns ``None`` when FCALL is unavailable or the call fails; callers must
-    fall back to the Python read-modify-write path in that case.
+    Only fall back if FCALL is unavailable. A lost response may mean the
+    mutation already ran and must not trigger a second write.
     """
     use_fcall = await ensure_online_collab_functions_loaded(redis)
     if not use_fcall:
@@ -677,41 +698,35 @@ async def fcall_spec_granular_apply(
     conns_json = json.dumps(connections or [], ensure_ascii=False)
     del_nodes_json = json.dumps(deleted_node_ids or [], ensure_ascii=False)
     del_conns_json = json.dumps(deleted_connection_ids or [], ensure_ascii=False)
+    op_keys = [reservation.key] if reservation else []
+    op_args = [reservation.token, reservation.consumed_token, CLIENT_OP_TTL_SEC] if reservation else []
     try:
         result = await redis.execute_command(
             "FCALL",
-            "mg_spec_granular_apply",
-            4,
+            "mg_spec_granular_apply_v2",
+            7 + len(op_keys),
             live_spec_key(code),
             snapshot_seq_key(code),
             live_changed_keys_key(code),
             tombstones_key(code),
+            session_closing_key(code),
+            session_key(code),
+            code_to_diagram_key(code),
+            *op_keys,
             int(ttl_sec),
             nodes_json,
             conns_json,
             del_nodes_json,
             del_conns_json,
+            diagram_id,
+            *op_args,
         )
     except RedisError as exc:
         msg = str(exc).lower()
         if "function not found" in msg or "unknown command" in msg:
             _FUNCTIONS_LOADED_CELL[0] = False
-        logger.debug(
-            "[WorkshopLocks] mg_spec_granular_apply failed code=%s: %s",
-            code,
-            exc,
-        )
-        return None
-    except (OSError, RuntimeError, TypeError) as exc:
-        logger.debug(
-            "[WorkshopLocks] mg_spec_granular_apply error code=%s: %s",
-            code,
-            exc,
-        )
-        return None
+            return None
+        raise
     if not isinstance(result, (list, tuple)) or len(result) < 2:
-        return None
-    try:
-        return (int(result[0]), int(result[1]))
-    except (TypeError, ValueError):
-        return None
+        raise RedisError("Invalid workshop mutation response")
+    return (int(result[0]), int(result[1]))

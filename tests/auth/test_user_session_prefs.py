@@ -8,6 +8,7 @@ from models.requests.requests_auth import DiagramPreferencesUpdate, LanguagePref
 from routers.auth.user_session_prefs import (
     coerce_overseas_ui_language_prefs,
     language_preference_patch_fields,
+    overseas_registration_ui_language,
     user_preference_fields,
 )
 
@@ -96,17 +97,36 @@ def test_language_preference_patch_fields_are_the_settings_subset() -> None:
     assert payload["presenter_ui_locale"] == "ja"
 
 
-def test_coerce_overseas_rewrites_zh_presenter_locale() -> None:
-    """Overseas policy must rewrite presenter zh the same as UI language."""
+def test_coerce_overseas_moves_simplified_to_traditional(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Overseas Simplified Chinese becomes Traditional, and the presenter stays distinct."""
+    monkeypatch.setattr("utils.chinese_language_policy.overseas_simplified_chinese_enabled", lambda: False)
     user = User(id=3, password_hash="x")
     user.allows_simplified_chinese = False
     user.ui_language = "zh"
     user.prompt_language = "zh"
     user.presenter_ui_locale = "zh"
     assert coerce_overseas_ui_language_prefs(user) is True
-    assert user.ui_language == "en"
-    assert user.prompt_language == "en"
+    assert user.ui_language == "zh-tw"
+    assert user.prompt_language == "zh-hant"
     assert user.presenter_ui_locale == "en"
+
+    english = User(id=4, password_hash="x")
+    english.allows_simplified_chinese = False
+    english.ui_language = "en"
+    english.prompt_language = "zh"
+    english.presenter_ui_locale = "zh"
+    assert coerce_overseas_ui_language_prefs(english) is True
+    assert english.ui_language == "en"
+    assert english.prompt_language == "zh-hant"
+    assert english.presenter_ui_locale == "zh-tw"
+
+
+def test_overseas_registration_ui_language() -> None:
+    """A Chinese sign-up page saves Traditional Chinese. Other supported pages keep their language."""
+    assert overseas_registration_ui_language("zh") == "zh-tw"
+    assert overseas_registration_ui_language("zh-tw") == "zh-tw"
+    assert overseas_registration_ui_language("ja") == "ja"
+    assert overseas_registration_ui_language("zzz") == "en"
 
 
 def test_language_preferences_accepts_bilingual_fields() -> None:

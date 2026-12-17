@@ -10,6 +10,19 @@ import { isOfficeEmbedDesktop } from '@/utils/officeEmbed'
 
 const TOUCH_DEVICE_UA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i
 
+/**
+ * Tablet, not a phone. An iPad, an Android device without the Mobile token,
+ * an iPad pretending to be a Mac, or a HarmonyOS tablet.
+ */
+export function isTabletClient(userAgent?: string, maxTouchPoints?: number): boolean {
+  const ua = userAgent ?? (typeof navigator !== 'undefined' ? navigator.userAgent : '')
+  const points = maxTouchPoints ?? (typeof navigator !== 'undefined' ? navigator.maxTouchPoints : 0)
+  if (/iPad/i.test(ua)) return true
+  if (/Macintosh/i.test(ua) && points > 1) return true
+  if (/Android/i.test(ua) && !/Mobile/i.test(ua)) return true
+  return /\(Tablet;/i.test(ua)
+}
+
 /** True when user agent looks like a phone/tablet touch device. */
 export function isTouchDeviceUserAgent(userAgent?: string): boolean {
   const ua = userAgent ?? (typeof navigator !== 'undefined' ? navigator.userAgent : '')

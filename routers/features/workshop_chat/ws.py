@@ -58,6 +58,7 @@ from utils.ws_limits import (
     DEFAULT_MAX_WS_MESSAGES_PER_SECOND,
     DEFAULT_MAX_WS_TEXT_BYTES,
     WebsocketMessageRateLimiter,
+    close_websocket_quietly,
     inbound_text_exceeds_limit,
 )
 
@@ -133,7 +134,7 @@ async def chat_websocket(websocket: WebSocket):
     for same-origin clients). Per-topic read state: REST only.
     """
     if not config.FEATURE_WORKSHOP_CHAT:
-        await websocket.close(code=4403, reason="Workshop Chat feature is disabled")
+        await close_websocket_quietly(websocket, 4403, "Workshop Chat feature is disabled")
         return
     user, error = await authenticate_websocket_user(websocket)
     if not user:
@@ -141,7 +142,7 @@ async def chat_websocket(websocket: WebSocket):
             record_ws_auth_failure()
         except BACKGROUND_INFRA_ERRORS as exc:
             logger.debug("Failed to record auth failure metric: %s", exc)
-        await websocket.close(code=4001, reason=error or "Auth failed")
+        await close_websocket_quietly(websocket, 4001, error or "Auth failed")
         logger.warning("[ChatWS] Auth rejected: %s", error)
         return
 
@@ -157,7 +158,7 @@ async def chat_websocket(websocket: WebSocket):
             record_ws_auth_failure()
         except BACKGROUND_INFRA_ERRORS as exc:
             logger.debug("Failed to record access rejection metric: %s", exc)
-        await websocket.close(code=4003, reason="Elevated access required")
+        await close_websocket_quietly(websocket, 4003, "Elevated access required")
         logger.warning(
             "[ChatWS] User %d rejected (no workshop chat access)",
             user.id,

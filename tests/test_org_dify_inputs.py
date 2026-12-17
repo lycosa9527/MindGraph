@@ -10,10 +10,14 @@ from fastapi import HTTPException
 
 from models.domain.auth import Organization
 from routers.auth.admin.organization_mindmate_branding import apply_mindmate_branding_on_update
-from services.dify.org_dify_inputs import apply_diagram_input, apply_persona_inputs, persona_inputs_for_org
+from services.dify.org_dify_inputs import (
+    DIAGRAM_INPUT_MAX,
+    apply_diagram_input,
+    apply_persona_inputs,
+    persona_inputs_for_org,
+)
 
 _AVATAR = "/static/org_mindmate_avatars/2/avatar.png"
-_DIFY_URL = "https://dify.example.com/v1"
 
 
 def _org(**fields: object) -> Organization:
@@ -32,12 +36,11 @@ def _org(**fields: object) -> Organization:
 
 
 def _privatized(**fields: object) -> Organization:
-    """Organization that meets the privatization gate."""
+    """Paid school version. Persona uses the saved name; trial does not."""
     base: dict[str, object] = {
+        "school_tier": "standard",
         "mindmate_agent_name": "八一思行者",
         "mindmate_agent_avatar_url": _AVATAR,
-        "dify_api_base_url": _DIFY_URL,
-        "dify_api_key": "key",
         "name": "八一",
         "display_name": "北京市八一学校附属玉泉中学",
     }
@@ -163,10 +166,13 @@ def test_diagram_input_drops_blank_and_non_text() -> None:
 def test_diagram_input_clips_on_a_whole_line() -> None:
     """A brief past the message cap ends on the last complete line."""
     line = "分支：" + ("甲" * 80)
-    inputs: dict[str, object] = {"mg_diagram": "\n".join([line] * 80)}
+    source = "\n".join([line] * 700)
+    assert len(source) > DIAGRAM_INPUT_MAX
+    inputs: dict[str, object] = {"mg_diagram": source}
     apply_diagram_input(inputs)
     text = inputs["mg_diagram"]
     assert isinstance(text, str)
-    assert len(text) <= 5000
+    assert len(text) <= DIAGRAM_INPUT_MAX
+    assert len(text) < len(source)
     assert text.endswith("甲")
     assert all(row == line for row in text.split("\n"))

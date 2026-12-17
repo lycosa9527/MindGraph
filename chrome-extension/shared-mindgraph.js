@@ -5,11 +5,12 @@
 (function (global) {
   "use strict";
 
-  const MAX_PAGE_CHARS = 32000;
+  // Same ceiling as DOC_SUMMARY_MAX_INPUT_CHARS. Express accepts 1M input tokens.
+  const MAX_PAGE_CHARS = 900000;
   /** MindMate page capture default when caller omits max length. */
   const DEFAULT_MINDMATE_CAPTURE_CHARS = 8000;
-  /** Max composed user message length sent to MindMate (Dify). */
-  const MINDMATE_API_MESSAGE_MAX_LEN = 5000;
+  /** Max composed user message length sent to MindMate (Dify). Matches the server message cap. */
+  const MINDMATE_API_MESSAGE_MAX_LEN = 48000;
   const FETCH_TIMEOUT_MS = 180000;
   const VERIFY_TIMEOUT_MS = 60000;
   const DEFAULT_MINDGRAPH_BASE_URL = "https://www.mindspringedu.com";
@@ -18,6 +19,7 @@
   /** @type {readonly { id: string, url: string, labelKey: string }[]} */
   const BASE_URL_PRESETS = Object.freeze([
     { id: "production", url: "https://www.mindspringedu.com", labelKey: "baseUrlPresetProduction" },
+    { id: "bayi", url: "https://bayi.mindspringedu.com", labelKey: "baseUrlPresetBayi" },
     { id: "test", url: "https://test.mindspringedu.com", labelKey: "baseUrlPresetTest" },
     { id: "local", url: "http://localhost:9527", labelKey: "baseUrlPresetLocal" },
   ]);
@@ -92,7 +94,7 @@
 
   /**
    * Resolve stored settings or preset id to the canonical API origin for one of the
-   * three MindGraph servers (production, test, local).
+   * MindGraph servers (production, Bayi, test, local).
    * @param {string | undefined} storedUrlOrPresetId
    * @returns {string}
    */
@@ -339,6 +341,9 @@
       return null;
     }
     if (s === "zh-tw" || s === "zh-hk" || s === "zh-hant" || s === "zh-mo") {
+      if (allowedSet.has("zh-hant")) {
+        return "zh-hant";
+      }
       return allowedSet.has("zh") ? "zh" : null;
     }
     if (s === "zh-cn" || s === "zh-hans" || s === "zh-sg") {
@@ -389,7 +394,7 @@
         return "zh";
       }
       if (mode === "zh-tw" || mode === "zh_TW") {
-        return "zh";
+        return allowedSet.has("zh-hant") ? "zh-hant" : "zh";
       }
     }
     const fromBrowser = matchPromptLanguageCode(browserUiLang, allowedCodes);
@@ -410,6 +415,43 @@
     return base;
   }
 
+  /**
+   * Popup connects with the tab id in the port name so generation starts
+   * before the first message. `-video` means the user ticked the video box.
+   * @param {number} tabId
+   * @param {boolean} includeVideo
+   * @returns {string}
+   */
+  function mindmapGeneratePortName(tabId, includeVideo) {
+    const name = `${MINDMAP_GENERATE_PORT}-${tabId}`;
+    return includeVideo ? `${name}-video` : name;
+  }
+
+  /**
+   * @param {string} portName
+   * @returns {{ tabId: number, includeVideo: boolean } | null}
+   */
+  function parseMindmapGeneratePort(portName) {
+    const prefix = `${MINDMAP_GENERATE_PORT}-`;
+    if (typeof portName !== "string" || !portName.startsWith(prefix)) {
+      return null;
+    }
+    let rest = portName.slice(prefix.length);
+    let includeVideo = false;
+    if (rest.endsWith("-video")) {
+      includeVideo = true;
+      rest = rest.slice(0, -"-video".length);
+    }
+    if (!/^\d+$/.test(rest)) {
+      return null;
+    }
+    const tabId = parseInt(rest, 10);
+    if (tabId < 1) {
+      return null;
+    }
+    return { tabId, includeVideo };
+  }
+
   function buildPngRequestBody(payload, sizeOpts) {
     const body = {
       page_content: payload.page_content,
@@ -418,6 +460,9 @@
       page_url: payload.page_url || null,
       language: payload.language || "zh",
     };
+    if (payload.source_kind === "video") {
+      body.source_kind = "video";
+    }
     if (!sizeOpts) {
       return body;
     }
@@ -481,6 +526,8 @@
     parseErrorDetailFromResponse,
     isRestrictedTabUrl,
     isBrowserPdfTabUrl,
+    mindmapGeneratePortName,
+    parseMindmapGeneratePort,
     buildPngRequestBody,
     newRequestId,
     pingServiceWorker,

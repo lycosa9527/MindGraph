@@ -24,6 +24,7 @@ from models.domain.auth import Organization, User
 from models.domain.messages import Language, Messages
 from routers.auth.dependencies import get_language_dependency, require_mindmate_export_access
 from services.auth.security_logger import security_log
+from services.dify.dify_servers import configured_dify_servers
 from services.dify.export.collect_service import (
     CollectOptions,
     collect_conversation_summaries,
@@ -51,7 +52,6 @@ from services.dify.export.verify import (
     reconcile_collection,
     verify_artifact_integrity,
 )
-from services.dify.org_mindmate_client import resolve_org_dify_servers_strict
 from utils.auth.request_helpers import get_client_ip
 from utils.db.session_open import release_open_transaction
 
@@ -188,7 +188,7 @@ async def list_export_users(
     request: Request,
     org_id: Optional[int] = Query(default=None),
     current_user: User = Depends(require_mindmate_export_access),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """List org members eligible for conversation export."""
@@ -228,7 +228,7 @@ async def list_export_conversations(
     cursor: Optional[str] = Query(default=None),
     limit: int = Query(default=LIST_PAGE_DEFAULT, ge=1, le=LIST_PAGE_MAX),
     current_user: User = Depends(require_mindmate_export_access),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """List conversations for the selected export scope (paginated)."""
@@ -301,14 +301,14 @@ async def get_export_conversation_messages(
     channel: str = Query(default="web"),
     mindbot_config_id: Optional[int] = Query(default=None),
     current_user: User = Depends(require_mindmate_export_access),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Fetch a single conversation's bubbles from the endpoint it lives on."""
     resolved_org = int(org_id)
     org = await _ensure_org_exists(db, resolved_org, lang)
     if channel == "web":
-        servers = await resolve_org_dify_servers_strict(resolved_org)
+        servers = configured_dify_servers(org)
         valid_servers = {item.server for item in servers}
         if valid_servers and int(server) not in valid_servers:
             raise HTTPException(
@@ -361,7 +361,7 @@ async def download_export(
     end: Optional[int] = Query(default=None),
     export_format: str = Query(default="html", alias="format"),
     current_user: User = Depends(require_mindmate_export_access),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Download conversation history as HTML, JSON, or ZIP (sync, small scope only)."""

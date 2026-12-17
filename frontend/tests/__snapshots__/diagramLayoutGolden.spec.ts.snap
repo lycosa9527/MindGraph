@@ -443,8 +443,8 @@ exports[`diagram layout golden positions > bilingual tree: load, estimate recalc
     "tree-topic topic @340,40 120x48",
     "n1 branch @168.5,153 90x59",
     "n2 branch @168.5,236 90x51",
-    "n3 branch @54,297 319x51",
-    "n4 branch @168.5,358 90x51",
+    "n3 branch @54,297 319x64",
+    "n4 branch @168.5,371 90x51",
     "n5 branch @433,153 90x59",
     "n6 branch @433,236 90x51",
     "n7 branch @583,153 163x59",
@@ -456,8 +456,8 @@ exports[`diagram layout golden positions > bilingual tree: load, estimate recalc
     "tree-topic topic @340,40 120x48",
     "n1 branch @168.5,153 90x59",
     "n2 branch @168.5,236 90x51",
-    "n3 branch @54,297 319x51",
-    "n4 branch @168.5,358 90x51",
+    "n3 branch @54,297 319x64",
+    "n4 branch @168.5,371 90x51",
     "n5 branch @433,153 90x59",
     "n6 branch @433,236 90x51",
     "n7 branch @583,153 163x59",
@@ -654,19 +654,19 @@ exports[`diagram layout golden positions > circle: load, estimate recalc, measur
 exports[`diagram layout golden positions > circleSingle: load, estimate recalc, measured recalc 1`] = `
 {
   "estimated": [
-    "outer-boundary boundary @-489937180595860740,-489937180595860740 979874361191722200x979874361191722200",
+    "outer-boundary boundary @140,40 520x520",
     "topic center @340,240 -x-",
-    "n2 bubble @374,-489937180595860740 -x-",
+    "n2 bubble @344,63 -x-",
   ],
   "load": [
-    "outer-boundary boundary @-489937180595860740,-489937180595860740 979874361191722200x979874361191722200",
+    "outer-boundary boundary @140,40 520x520",
     "topic center @340,240 -x-",
-    "n2 bubble @374,-489937180595860740 -x-",
+    "n2 bubble @344,63 -x-",
   ],
   "measured": [
-    "outer-boundary boundary @-612421475744826100,-612421475744826200 1224842951489653000x1224842951489653000",
+    "outer-boundary boundary @110,10 580x580",
     "topic center @340,240 -x-",
-    "n2 bubble @367,-612421475744826200 -x-",
+    "n2 bubble @329,33 -x-",
   ],
 }
 `;
@@ -824,32 +824,32 @@ exports[`diagram layout golden positions > mindmap legacy: load 1`] = `
 
 exports[`diagram layout golden positions > mindmap v2: bilingual load 1`] = `
 [
-  "topic topic @355,272 -x-",
-  "n1 branch @497,243 -x-",
-  "n2 branch @639,209.5 -x-",
-  "n3 branch @639,258.5 -x-",
-  "n4 branch @497,343.5 -x-",
-  "n5 branch @207,276.5 -x-",
-  "n6 branch @65,278.5 -x-",
+  "topic topic @355,271 -x-",
+  "n1 branch @497,231 -x-",
+  "n2 branch @640,211 -x-",
+  "n3 branch @640,257 -x-",
+  "n4 branch @497,330 -x-",
+  "n5 branch @199,270.5 -x-",
+  "n6 branch @57,280 -x-",
 ]
 `;
 
 exports[`diagram layout golden positions > mindmap v2: load 1`] = `
 [
   "topic topic @355,279.5 -x-",
-  "n1 branch @497,232 -x-",
-  "n2 branch @660.16,194.5 -x-",
-  "n3 branch @660.16,230.5 -x-",
-  "n4 branch @497,317.5 -x-",
-  "n5 branch @660.16,319.5 -x-",
-  "n6 branch @497,371.5 -x-",
-  "n7 branch @183.04,207 -x-",
-  "n8 branch @41.04,209 -x-",
+  "n1 branch @497,217 -x-",
+  "n2 branch @660.16,190 -x-",
+  "n3 branch @660.16,223 -x-",
+  "n4 branch @497,302 -x-",
+  "n5 branch @660.16,310.5 -x-",
+  "n6 branch @497,366 -x-",
+  "n7 branch @183.04,208 -x-",
+  "n8 branch @41.04,216.5 -x-",
   "n9 branch @183.04,307 -x-",
-  "n10 branch @41.04,255 -x-",
-  "n11 branch @41.04,291 -x-",
-  "n12 branch @41.04,327 -x-",
-  "n13 branch @41.04,363 -x-",
+  "n10 branch @41.04,266 -x-",
+  "n11 branch @41.04,299 -x-",
+  "n12 branch @41.04,332 -x-",
+  "n13 branch @41.04,365 -x-",
 ]
 `;
 

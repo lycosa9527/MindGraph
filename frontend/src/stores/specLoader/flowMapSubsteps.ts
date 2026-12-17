@@ -4,7 +4,6 @@
 import {
   leftoverFlowStepIndexFromId,
   parseLeftoverFlowStepIndex,
-  parseLeftoverFlowSubstepRef,
   readFlowParentStepId,
   readFlowStepIndex,
   readFlowSubstepIndex,
@@ -36,18 +35,8 @@ export type FlowMapSpecNode = {
   data?: Record<string, unknown>
 }
 
-export function parseFlowStepIndex(nodeId: string): number {
-  return parseLeftoverFlowStepIndex(nodeId)
-}
-
 export function flowStepIndexFromNodeId(nodeId: string | undefined | null): number {
   return leftoverFlowStepIndexFromId(nodeId)
-}
-
-export function parseFlowSubstepRef(
-  nodeId: string
-): { stepIndex: number; subIndex: number } | null {
-  return parseLeftoverFlowSubstepRef(nodeId)
 }
 
 export function normalizeFlowSubstepItem(item: string | FlowMapSubstepItem): FlowMapSubstepItem {
@@ -100,7 +89,8 @@ export function resolveFlowSubstepsForSteps(
         return
       }
     }
-    const idx = entry.stepIndex
+    // String-only step lists can still carry positional pins in their child entries.
+    const idx = entry.stepIndex ?? parseLeftoverFlowStepIndex(entry.stepId ?? '')
     if (typeof idx !== 'number' || idx < 0 || idx >= steps.length || assigned.has(idx)) {
       return
     }
@@ -290,7 +280,6 @@ export function flowStepSortKey(node: FlowLayoutStepNode): number {
 export function orderFlowStepNodes<T extends FlowLayoutStepNode>(nodes: T[]): T[] {
   return nodes
     .filter((node) => node.type === 'flow')
-    .slice()
     .sort((left, right) => flowStepSortKey(left) - flowStepSortKey(right))
 }
 
@@ -308,7 +297,7 @@ export function substepsForFlowStep<T extends { id: string; data?: Record<string
     if (parentId) return parentId === stepNode.id
     return stepIdx >= 0 && readFlowStepIndex(node) === stepIdx
   })
-  return matched.slice().sort((left, right) => {
+  return matched.sort((left, right) => {
     const leftIdx = readFlowSubstepIndex(left)
     const rightIdx = readFlowSubstepIndex(right)
     return (leftIdx >= 0 ? leftIdx : 0) - (rightIdx >= 0 ? rightIdx : 0)

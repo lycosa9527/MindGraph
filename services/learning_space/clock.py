@@ -2,8 +2,9 @@
 
 Assignment columns are ``TIMESTAMP WITHOUT TIME ZONE``. Store a naive UTC
 wall clock. psycopg sends an aware datetime as ``timestamptz``, and PostgreSQL
-then keeps the session time zone's digits. API payloads add the UTC offset so
-clients can render Asia/Shanghai.
+then keeps the session time zone's digits. Connections force ``TimeZone=UTC``
+so those digits stay UTC. API payloads add the UTC offset so clients can
+render Asia/Shanghai.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved

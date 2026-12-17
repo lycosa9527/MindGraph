@@ -117,7 +117,7 @@ async def start_relationship_labels(
     req: RelationshipLabelsStartRequest,
     request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Start relationship label generation on Express.

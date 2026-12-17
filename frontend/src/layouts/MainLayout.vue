@@ -15,6 +15,8 @@ import { preloadMarkdownRendererForRoute } from '@/composables/core/useMarkdown'
 import { useTrainingBuilderSidebar } from '@/composables/training/useTrainingBuilderSidebar'
 import { useAuthStore } from '@/stores/auth'
 import { useUIStore } from '@/stores/ui'
+import { isTeacherOffline } from '@/teacher/runtime'
+import { certExamLock } from '@/utils/certificationLock'
 import { isAdminPublicDashboardRoute } from '@/utils/publicDashboardRoute'
 import { isTrainingBuilderPath } from '@/utils/trainingClient'
 
@@ -51,11 +53,13 @@ const isGuest = computed(() => !authStore.isAuthenticated)
 
 /** Full-bleed views: national dashboard map. */
 const hideAppSidebar = computed(
-  () => isAdminPublicDashboardRoute(route) && canViewSettingsSubtab('public_dashboard')
+  () =>
+    certExamLock.value ||
+    (isAdminPublicDashboardRoute(route) && canViewSettingsSubtab('public_dashboard'))
 )
 
-/** Guests see a login overlay on main routes; sidebar stays clear. */
-const shouldBlurGuestMain = computed(() => isGuest.value)
+/** The public certificate lookup is usable without signing in. */
+const shouldBlurGuestMain = computed(() => isGuest.value && route.name !== 'CertificateVerify')
 
 /**
  * Overlay ICP when it would steal chat/canvas viewport:
@@ -67,7 +71,7 @@ const overlayIcpOnLanding = computed(
 
 /** Course builder uses the full canvas; the filing number stays on other pages. */
 const showIcpFooter = computed(
-  () => !hideAppSidebar.value && !isTrainingBuilderPath(route.path)
+  () => !isTeacherOffline() && !hideAppSidebar.value && !isTrainingBuilderPath(route.path)
 )
 </script>
 
@@ -91,7 +95,7 @@ const showIcpFooter = computed(
           :aria-label="t('sidebar.expandSidebar')"
           @click="uiStore.toggleSidebar()"
         >
-          <PanelLeftOpen class="w-[18px] h-[18px]" />
+          <PanelLeftOpen class="w-4.5 h-4.5" />
         </el-button>
       </div>
       <div

@@ -20,7 +20,7 @@ from fastapi import HTTPException, status
 from sqlalchemy import select
 
 from models.domain.auth import Organization, User
-from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from services.utils.error_types import DATABASE_ERRORS
 
 try:
     from services.redis.cache.redis_org_cache import org_cache
@@ -78,8 +78,7 @@ async def get_enterprise_user() -> User:
             db.add(user)
             try:
                 await db.commit()
-                await db.refresh(user)
-            except BACKGROUND_INFRA_ERRORS:
+            except DATABASE_ERRORS:
                 await db.rollback()
                 raise
             logger.info("Created enterprise mode user")

@@ -2,27 +2,36 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import uuid
+from collections.abc import AsyncIterator
 from typing import Optional
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
-from fastapi.responses import FileResponse, RedirectResponse, Response
+from fastapi.responses import FileResponse, RedirectResponse, Response, StreamingResponse
 from pydantic import BaseModel, Field
 
 from config.settings import config
 from models.domain.auth import User
 from services.features.training.courses.constants import ROLE_MAX_BYTES, ROLE_MIME
+from services.features.training.courses.learner_access import learner_may_read
 from services.features.training.courses.repository import add_asset, get_course
-from services.features.training.permissions import can_lead_any_training, is_org_teacher_target
+from services.features.training.permissions import (
+    can_edit_training_course,
+    can_lead_any_training,
+    is_org_teacher_target,
+)
 from services.features.training.session_store import get_session
 from services.features.training.session_view import is_active_session
 from services.features.training.storage.backend import (
     cos_training_enabled,
     create_presigned_get,
     create_presigned_put,
+    delete_cos_object_async,
     get_bytes,
     head_object_async,
+    open_course_stream,
     put_bytes,
     storage_backend,
 )
@@ -42,6 +51,7 @@ from services.features.training.storage.keys import (
     build_object_key,
     course_id_from_key,
     is_scoped_course_object_key,
+    media_type_for_key,
     resolve_local_safe,
     suffix_for_upload,
     training_public_asset_url,
@@ -66,7 +76,7 @@ class AssetInitBody(BaseModel):
 
 
 def _require_author(user: User) -> None:
-    if not can_lead_any_training(user):
+    if not can_edit_training_course(user):
         raise HTTPException(status_code=403, detail="Training author access required")
 
 
@@ -180,6 +190,9 @@ async def complete_training_asset(
         if meta is None:
             raise HTTPException(status_code=400, detail="Object not found in course folder")
         size = int(meta.get("ContentLength") or 0)
+        if size > int(grant.get("max_bytes") or 0):
+            await delete_cos_object_async(key)
+            raise HTTPException(status_code=400, detail="File is too large")
 
     async with system_rls_session() as db:
         course = await get_course(db, course_id)
@@ -217,16 +230,16 @@ async def complete_training_asset(
 
 
 async def can_read_training_asset(user: User, course_id: str) -> bool:
-    """Authors always; teachers only during a live or paused session for this course."""
+    """Authors always; teachers during a live or paused session for this course;
+    anyone for a published required tutorial or avatar-menu walkthrough."""
     if can_lead_any_training(user):
         return True
     org_id = getattr(user, "organization_id", None)
-    if org_id is None or not is_org_teacher_target(user, int(org_id)):
-        return False
-    session = await get_session(int(org_id))
-    if session is None or not is_active_session(session):
-        return False
-    return str(session.get("course_id") or "") == course_id
+    if org_id is not None and is_org_teacher_target(user, int(org_id)):
+        session = await get_session(int(org_id))
+        if session is not None and is_active_session(session) and str(session.get("course_id") or "") == course_id:
+            return True
+    return await learner_may_read(course_id)
 
 
 async def can_read_packed_role(_user: User) -> bool:
@@ -267,10 +280,29 @@ async def _serve_packed_role(normalized: str, proxy: bool) -> Response:
     return _repo_packed_role_response(parsed)
 
 
+async def _iter_course_stream(handle: object) -> AsyncIterator[bytes]:
+    """Yield COS chunks and close the body when the client stops reading."""
+    reader = getattr(handle, "read", None)
+    try:
+        while callable(reader):
+            chunk = await asyncio.to_thread(reader, 65536)
+            if not chunk:
+                break
+            if isinstance(chunk, str):
+                chunk = chunk.encode()
+            if isinstance(chunk, bytes):
+                yield chunk
+    finally:
+        closer = getattr(handle, "close", None)
+        if callable(closer):
+            await asyncio.to_thread(closer)
+
+
 @router.get("/assets/{asset_path:path}")
 async def download_training_asset(
     asset_path: str,
     proxy: bool = Query(default=False),
+    stream: bool = Query(default=False),
     current_user: User = Depends(get_current_user),
 ):
     """AuthZ then 302 presigned GET, or local/proxy bytes."""
@@ -300,13 +332,22 @@ async def download_training_asset(
         path = resolve_local_safe(normalized)
     except ValueError as exc:
         raise HTTPException(status_code=404, detail="Not found") from exc
+    media_type = media_type_for_key(normalized)
     if path.is_file():
-        return FileResponse(path, headers=_ASSET_CACHE)
+        return FileResponse(path, media_type=media_type, headers=_ASSET_CACHE)
+    if stream is True:
+        handle = await asyncio.to_thread(open_course_stream, normalized)
+        if handle is not None:
+            return StreamingResponse(
+                _iter_course_stream(handle),
+                media_type=media_type,
+                headers=_ASSET_CACHE,
+            )
     data = await get_bytes(normalized)
     if data is None:
         raise HTTPException(status_code=404, detail="Not found")
     return Response(
         content=data,
-        media_type="application/octet-stream",
+        media_type=media_type,
         headers=_ASSET_CACHE,
     )

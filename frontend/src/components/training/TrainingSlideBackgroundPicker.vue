@@ -9,6 +9,7 @@ import { ElButton, ElPopover } from 'element-plus'
 import { Check, ImagePlus, PaintBucket, Trash2 } from '@lucide/vue'
 
 import { useLanguage, useNotifications } from '@/composables'
+import { courseAssetUrl } from '@/composables/training/coursePackCache'
 import { uploadTrainingFile } from '@/composables/training/uploadTrainingFile'
 import {
   TRAINING_BACKGROUND_SWATCHES,
@@ -37,11 +38,12 @@ const fileInput = ref<HTMLInputElement | null>(null)
 
 const current = computed(() => readSlideBackground(props.step))
 const color = computed(() => current.value?.color || '#ffffff')
+const pictureUrl = computed(() => courseAssetUrl(current.value?.image_url))
 const previewStyle = computed(() => ({
   backgroundColor: color.value,
-  ...(current.value?.image_url
+  ...(pictureUrl.value
     ? {
-        backgroundImage: `url("${current.value.image_url.replace(/"/g, '%22')}")`,
+        backgroundImage: `url("${pictureUrl.value.replace(/"/g, '%22')}")`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }

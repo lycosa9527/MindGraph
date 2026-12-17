@@ -1,5 +1,6 @@
 export const BUILDER_RIBBON_TABS = [
   { id: 'slide', labelKey: 'training.builder.ribbonSlide' },
+  { id: 'edit', labelKey: 'training.builder.ribbonEdit' },
   { id: 'marks', labelKey: 'training.builder.ribbonInsert' },
   { id: 'transition', labelKey: 'training.builder.ribbonTransition' },
   { id: 'anim', labelKey: 'training.builder.ribbonAnim' },

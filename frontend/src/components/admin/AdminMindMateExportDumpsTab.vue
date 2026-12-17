@@ -17,9 +17,15 @@ import {
   importMindMateExportDumps,
   uploadMindMateExportDumpZip,
 } from '@/composables/queries'
+import { formatInBeijing } from '@/utils/beijingClock'
 
 const { t } = useLanguage()
 const notify = useNotifications()
+
+function formatMergedAt(iso: string | null | undefined): string {
+  if (!iso) return '—'
+  return formatInBeijing(iso) || iso
+}
 
 const loading = ref(false)
 const uploading = ref(false)
@@ -244,7 +250,7 @@ onMounted(() => {
         </div>
         <div>
           <dt><I18nText k="admin.mindmateExport.dumps.libraryLastMerged" /></dt>
-          <dd>{{ block.library.last_merged_at ?? '—' }}</dd>
+          <dd>{{ formatMergedAt(block.library.last_merged_at) }}</dd>
         </div>
       </dl>
       <p

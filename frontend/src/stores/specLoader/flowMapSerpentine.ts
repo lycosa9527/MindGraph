@@ -11,10 +11,10 @@ import {
   FLOW_SUBSTEP_SPACING,
 } from '@/composables/diagrams/layoutConfig'
 import type { Connection, DiagramNode } from '@/types'
-import { FLOW_TOPIC_NODE_ID, isFlowMapStepNode, readFlowStepIndex } from '@/utils/flowMapIdentity'
+import { FLOW_TOPIC_NODE_ID } from '@/utils/flowMapIdentity'
 import { type SerpentineSlot, placeSerpentine, serpentineSlot } from '@/utils/layout/serpentine'
 
-import { resolveFlowMapOrientation } from './flowMapSubsteps'
+import { orderFlowStepNodes, resolveFlowMapOrientation } from './flowMapSubsteps'
 
 export interface FlowSerpentineBox {
   footprintWidth: number
@@ -46,6 +46,21 @@ const TOPIC_TO_FIRST_STEP: FlowEdgePorts = {
 
 export function flowStepSlot(index: number, perRow = FLOW_MAP_STEPS_PER_ROW): SerpentineSlot {
   return serpentineSlot(index, perRow)
+}
+
+export function isFlowReturnRow(index: number): boolean {
+  return index >= 0 && flowStepSlot(index).direction === 'rtl'
+}
+
+/** The same visible order as placement, even with gaps in saved step indices. */
+export function flowStepInsertionAxis(
+  nodes: DiagramNode[]
+): (id: string) => 'vertical' | 'ltr' | 'rtl' {
+  const topic = nodes.find((node) => node.id === FLOW_TOPIC_NODE_ID)
+  const steps = orderFlowStepNodes(nodes)
+  if (resolveFlowMapOrientation(topic, steps) === 'vertical') return () => 'vertical'
+  const slots = new Map(steps.map((node, index) => [node.id, index]))
+  return (id) => (isFlowReturnRow(slots.get(id) ?? -1) ? 'rtl' : 'ltr')
 }
 
 /** Extra height under a step once its substeps are stacked vertically. */
@@ -142,26 +157,19 @@ export function flowSerpentineStepPorts(sourceIndex: number, targetIndex: number
  * Point main-flow arrows along the serpentine. Substep branches are left alone.
  * Vertical flows stay top-to-bottom.
  */
-export function withFlowSerpentineHandles(
-  connection: Connection,
-  nodes: DiagramNode[]
-): Connection {
+export function createFlowHandleResolver(nodes: DiagramNode[]): (edge: Connection) => Connection {
   const topic = nodes.find((node) => node.id === FLOW_TOPIC_NODE_ID || node.type === 'topic')
-  const steps = nodes.filter((node) => isFlowMapStepNode(node))
-  const orientation = topic ? resolveFlowMapOrientation(topic, steps) : 'horizontal'
-  if (orientation === 'vertical') return connection
+  const steps = orderFlowStepNodes(nodes)
+  if (resolveFlowMapOrientation(topic, steps) === 'vertical') return (edge) => edge
 
-  const source = nodes.find((node) => node.id === connection.source)
-  const target = nodes.find((node) => node.id === connection.target)
-  if (!source || !target || !isFlowMapStepNode(target)) return connection
-
-  if (source.id === FLOW_TOPIC_NODE_ID || source.type === 'topic') {
-    return { ...connection, ...TOPIC_TO_FIRST_STEP }
+  // Match placement: saved step indices can have gaps, but rendered rows never do.
+  const slots = new Map(steps.map((node, index) => [node.id, index]))
+  return (edge) => {
+    const target = slots.get(edge.target)
+    if (target === undefined) return edge
+    if (edge.source === topic?.id) return { ...edge, ...TOPIC_TO_FIRST_STEP }
+    const source = slots.get(edge.source)
+    if (source === undefined) return edge
+    return { ...edge, ...flowSerpentineStepPorts(source, target) }
   }
-  if (!isFlowMapStepNode(source)) return connection
-
-  const sourceIndex = readFlowStepIndex(source)
-  const targetIndex = readFlowStepIndex(target)
-  if (sourceIndex < 0 || targetIndex < 0) return connection
-  return { ...connection, ...flowSerpentineStepPorts(sourceIndex, targetIndex) }
 }

@@ -173,16 +173,32 @@ export function resolveTreeMapAliasId(
   return leaf?.id ?? null
 }
 
-function parentFromConnections(nodeId: string, connections: Connection[]): string | null {
-  const incoming = connections.find((connection) => connection.target === nodeId)
-  return incoming && incoming.source !== TREE_TOPIC_NODE_ID ? incoming.source : null
+/** A tree connector points to the next sibling, not necessarily from a category. */
+function parentFromConnections(
+  nodeId: string,
+  incoming: Map<string, string>,
+  categoryIndexes: Map<string, number>
+): string | undefined {
+  const seen = new Set<string>()
+  let source = incoming.get(nodeId)
+  while (source && !seen.has(source)) {
+    if (categoryIndexes.has(source)) {
+      // Cache the resolved owner for the rest of a long sibling chain.
+      incoming.set(nodeId, source)
+      for (const id of seen) incoming.set(id, source)
+      return source
+    }
+    seen.add(source)
+    source = incoming.get(source)
+  }
+  return undefined
 }
 
 function leftoverTreeHint(node: DiagramNode): string {
   return readStampedString(node.data, TREE_MAP_LEGACY_ID_DATA_KEY) ?? node.id ?? ''
 }
 
-function stampTreeNode(node: DiagramNode, connections: Connection[]): DiagramNode {
+function stampTreeNode(node: DiagramNode): DiagramNode {
   if (isTreeMapReservedId(node.id)) return node
   const uid = readStampedString(node.data, TREE_MAP_UID_DATA_KEY) ?? node.id
   const leftoverHint = leftoverTreeHint(node)
@@ -202,15 +218,13 @@ function stampTreeNode(node: DiagramNode, connections: Connection[]): DiagramNod
   if (isTreeMapLeafNode(node) || leftoverLeaf) {
     const categoryIndex = readTreeCategoryIndex(node)
     const leafIndex = readTreeLeafIndex(node)
-    const parent =
-      readTreeParentCategoryId(node) ?? parentFromConnections(node.id, connections) ?? ''
     return {
       ...node,
       data: {
         ...stampTreeLeafData(
           categoryIndex >= 0 ? categoryIndex : (leftoverLeaf?.categoryIndex ?? 0),
           leafIndex >= 0 ? leafIndex : (leftoverLeaf?.leafIndex ?? 0),
-          parent,
+          readTreeParentCategoryId(node) ?? '',
           node.data
         ),
         [TREE_MAP_UID_DATA_KEY]: uid,
@@ -233,30 +247,34 @@ export function migrateTreeMapIdentityIds(
     isLeftoverTreeMapId,
     TREE_MAP_UID_DATA_KEY,
     TREE_MAP_LEGACY_ID_DATA_KEY,
-    (node) => node
+    stampTreeNode
   )
-  const categoryByLeftover = new Map<number, string>()
+  const categoryByIndex = new Map<number, string>()
+  const categoryIndexes = new Map<string, number>()
   for (const node of migrated.nodes) {
     if (!isTreeMapCategoryNode(node)) continue
     const index = readTreeCategoryIndex(node)
-    if (index >= 0) categoryByLeftover.set(index, node.id)
+    categoryIndexes.set(node.id, index)
+    categoryByIndex.set(index, node.id)
   }
+  const incoming = new Map(migrated.connections.map((edge) => [edge.target, edge.source]))
   const stamped = migrated.nodes.map((node) => {
-    if (!isTreeMapLeafNode(node)) return stampTreeNode(node, migrated.connections)
+    if (!isTreeMapLeafNode(node)) return node
     const parent = readTreeParentCategoryId(node)
-    const leftoverParent = parent && isLeftoverTreeMapId(parent) ? migrated.idMap[parent] : parent
-    const categoryIndex = readTreeCategoryIndex(node)
-    const fromIndex = categoryByLeftover.get(categoryIndex) ?? leftoverParent ?? ''
-    return stampTreeNode(
-      {
-        ...node,
-        data: {
-          ...node.data,
-          [TREE_PARENT_CATEGORY_ID_DATA_KEY]: fromIndex || parent || '',
-        },
-      },
-      migrated.connections
-    )
+    const mappedParent = parent && (migrated.idMap[parent] ?? parent)
+    const categoryId =
+      mappedParent && categoryIndexes.has(mappedParent)
+        ? mappedParent
+        : (parentFromConnections(node.id, incoming, categoryIndexes) ??
+          categoryByIndex.get(readTreeCategoryIndex(node)))
+    if (!categoryId) return node
+    const index = categoryIndexes.get(categoryId)
+    if (index === undefined || (categoryId === parent && index === readTreeCategoryIndex(node)))
+      return node
+    return {
+      ...node,
+      data: stampTreeLeafData(index, readTreeLeafIndex(node), categoryId, node.data),
+    }
   })
   return { ...migrated, nodes: stamped }
 }

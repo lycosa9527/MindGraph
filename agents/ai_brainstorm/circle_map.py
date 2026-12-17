@@ -58,7 +58,7 @@ class CircleMapBrainstormGenerator(BaseBrainstormGenerator):
 1. 能够从多个角度进行发散、联想，角度越广越好
 2. 特征词要尽可能简洁
 
-要求：每个特征要简洁明了，可以超过4个字，但不要太长，避免完整句子。
+要求：每个节点只写高度概括的短语，禁止完整句子和解释。
 
 只输出观察点文本，每行一个，不要编号。
 
@@ -74,9 +74,8 @@ Thinking approach: Association, Divergence
 1. Be able to diverge and associate from multiple angles, the wider the better
 2. Feature words should be as concise as possible
 
-Requirements: Each characteristic should be concise and clear. More than 4
-words is allowed, but avoid long sentences. Use short phrases, not full
-sentences.
+Requirements: Every node is a highly compressed phrase.
+Never a full sentence or an explanation.
 
 Output only the observation text, one per line, no numbering.
 

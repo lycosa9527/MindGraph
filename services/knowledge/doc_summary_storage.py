@@ -16,7 +16,6 @@ Proprietary License
 from __future__ import annotations
 
 import asyncio
-import json
 import logging
 import uuid
 from datetime import UTC, datetime
@@ -112,9 +111,10 @@ def _write_local(path: Path, markdown: str) -> None:
 
 
 def _read_local(path: Path) -> Optional[str]:
-    if not path.is_file():
+    try:
+        return path.read_text(encoding="utf-8")
+    except FileNotFoundError:
         return None
-    return path.read_text(encoding="utf-8")
 
 
 def store_extracted_markdown_sync(
@@ -162,110 +162,62 @@ def fetch_extracted_markdown_sync(doc_metadata: Optional[Dict[str, Any]]) -> Opt
         return None
 
     storage = doc_metadata.get("storage")
+    object_id = doc_metadata.get("object_id")
     if storage == STORAGE_COS:
         cos_key = doc_metadata.get("cos_key")
-        if not cos_key:
-            object_id = doc_metadata.get("object_id")
-            if object_id:
-                cos_key = build_cos_key(str(object_id))
-        if not cos_key:
-            return None
-        raw = get_object_bytes(cos_key, log_prefix="[DocSummary/COS]")
+        if not cos_key and object_id:
+            cos_key = build_cos_key(str(object_id))
+        if not isinstance(cos_key, str) or not cos_key.strip():
+            raise OSError("Missing COS extract location")
+        if doc_metadata.get("cos_bucket") and doc_metadata["cos_bucket"] != COS_BUCKET:
+            raise OSError("Extract belongs to a different COS bucket")
+        raw = get_object_bytes(cos_key, log_prefix="[DocSummary/COS]", raise_on_error=True)
         if raw is None:
+            if not doc_metadata.get("cos_key"):
+                raise OSError("Cannot confirm absence at an inferred COS location")
             return None
         return raw.decode("utf-8")
 
+    if storage not in (None, STORAGE_LOCAL) or doc_metadata.get("cos_key"):
+        raise OSError("Unknown extract storage")
     local_path = doc_metadata.get("local_path")
     if local_path:
         return _read_local(Path(local_path))
-    object_id = doc_metadata.get("object_id")
     if object_id:
-        return _read_local(build_local_fallback_path(str(object_id)))
+        text = _read_local(build_local_fallback_path(str(object_id)))
+        if text is None:
+            raise OSError("Cannot confirm absence at an inferred local path")
+        return text
+    if doc_metadata.get("doc_summary_lite") or storage == STORAGE_LOCAL:
+        raise OSError("Missing local extract location")
     return None
 
 
 async def fetch_extracted_markdown(doc_metadata: Optional[Dict[str, Any]]) -> Optional[str]:
-    """Async fetch from COS/local."""
-    return await asyncio.to_thread(fetch_extracted_markdown_sync, doc_metadata)
-
-
-def _redis_status_key(package_id: int) -> str:
-    return redis_keys.DOC_SUMMARY_PKG_STATUS.format(package_id=package_id)
-
-
-def _redis_text_key(package_id: int) -> str:
-    return redis_keys.DOC_SUMMARY_PKG_TEXT.format(package_id=package_id)
-
-
-async def set_package_status(package_id: int, status: str) -> None:
-    """Cache processing status for UI polling (legacy string form)."""
-    await set_package_extract_progress(package_id, status, status, 0 if status == "failed" else 50)
-
-
-async def set_package_extract_progress(
-    package_id: int,
-    status: str,
-    stage: str,
-    percent: int,
-) -> None:
-    """Cache extract status + stage + percent for UI polling."""
-    payload = json.dumps(
-        {
-            "status": status,
-            "stage": stage,
-            "percent": max(0, min(100, int(percent))),
-        }
-    )
-    await AsyncRedisOps.set_with_ttl(
-        _redis_status_key(package_id),
-        payload,
-        redis_keys.TTL_DOC_SUMMARY_STATUS,
-    )
-
-
-async def get_package_status(package_id: int) -> Optional[str]:
-    """Return cached package extract status string (legacy or JSON payload)."""
-    raw = await AsyncRedisOps.get(_redis_status_key(package_id))
-    if not raw:
-        return None
+    """Unreadable content is not proof of a missing object."""
     try:
-        data = json.loads(raw)
-    except (TypeError, json.JSONDecodeError):
-        return raw
-    if isinstance(data, dict):
-        status = data.get("status")
-        return str(status) if status is not None else None
-    return str(raw)
+        text = await asyncio.to_thread(fetch_extracted_markdown_sync, doc_metadata)
+    except UnicodeError as exc:
+        raise OSError("Invalid extract encoding") from exc
+    if text is not None and not text.strip():
+        raise OSError("Empty extract")
+    return text
 
 
-async def get_package_extract_progress(package_id: int) -> Optional[Dict[str, Any]]:
-    """Return ``{status, stage, percent}`` when Redis holds a progress payload."""
-    raw = await AsyncRedisOps.get(_redis_status_key(package_id))
-    if not raw:
-        return None
-    try:
-        data = json.loads(raw)
-    except (TypeError, json.JSONDecodeError):
-        return {"status": raw, "stage": raw, "percent": 0}
-    if isinstance(data, dict):
-        return {
-            "status": data.get("status"),
-            "stage": data.get("stage"),
-            "percent": int(data.get("percent") or 0),
-        }
-    return None
+def _redis_text_key(package_id: int, object_id: str) -> str:
+    return redis_keys.DOC_SUMMARY_PKG_TEXT.format(package_id=package_id, object_id=object_id)
 
 
-async def cache_extracted_text(package_id: int, markdown: str) -> None:
-    """Cache extracted markdown in Redis for fast regenerate."""
+async def cache_extracted_text(package_id: int, object_id: str, markdown: str) -> None:
+    """A late fill for an old object must never replace the current object's text."""
     text = markdown.strip()
-    if not text:
+    if not text or not object_id:
         return
     if len(text) > _REDIS_TEXT_CACHE_MAX_CHARS:
         # Oversized extracts stay on COS/local only.
         return
     await AsyncRedisOps.set_with_ttl(
-        _redis_text_key(package_id),
+        _redis_text_key(package_id, object_id),
         text,
         redis_keys.TTL_DOC_SUMMARY_TEXT,
     )
@@ -275,14 +227,17 @@ async def fetch_extracted_markdown_cached(
     package_id: int,
     doc_metadata: Optional[Dict[str, Any]],
 ) -> Optional[str]:
-    """Redis cache first, then COS/local."""
-    cached = await AsyncRedisOps.get(_redis_text_key(package_id))
-    if cached:
+    """Legacy extracts without immutable IDs bypass the cache."""
+    object_id = (doc_metadata or {}).get("object_id")
+    if not isinstance(object_id, str) or not object_id:
+        return await fetch_extracted_markdown(doc_metadata)
+    cached = await AsyncRedisOps.get(_redis_text_key(package_id, object_id))
+    if cached and cached.strip():
         return cached
 
     text = await fetch_extracted_markdown(doc_metadata)
     if text:
-        await cache_extracted_text(package_id, text)
+        await cache_extracted_text(package_id, object_id, text)
     return text
 
 
@@ -297,7 +252,10 @@ def delete_extracted_content_sync(doc_metadata: Optional[Dict[str, Any]]) -> Non
         if not cos_key and doc_metadata.get("object_id"):
             cos_key = build_cos_key(str(doc_metadata["object_id"]))
         if cos_key:
-            delete_object(cos_key)
+            if doc_metadata.get("cos_bucket") and doc_metadata["cos_bucket"] != COS_BUCKET:
+                raise OSError("Extract belongs to a different COS bucket")
+            if not delete_object(cos_key):
+                logger.warning("[DocSummary] COS cleanup pending key=%s", cos_key)
         return
 
     local_path = doc_metadata.get("local_path")
@@ -318,7 +276,9 @@ async def delete_extracted_content(doc_metadata: Optional[Dict[str, Any]]) -> No
     await asyncio.to_thread(delete_extracted_content_sync, doc_metadata)
 
 
-async def clear_package_redis(package_id: int) -> None:
-    """Drop cached status/text for a package."""
-    await AsyncRedisOps.delete(_redis_status_key(package_id))
-    await AsyncRedisOps.delete(_redis_text_key(package_id))
+async def clear_package_redis(package_id: int, object_id: str | None, *, clear_status: bool = True) -> None:
+    """Evict the retired object and, on deletion, any pre-upgrade progress key."""
+    if object_id:
+        await AsyncRedisOps.delete(_redis_text_key(package_id, object_id))
+    if clear_status:
+        await AsyncRedisOps.delete(redis_keys.DOC_SUMMARY_PKG_STATUS.format(package_id=package_id))

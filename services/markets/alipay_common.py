@@ -8,10 +8,11 @@ Proprietary License
 
 from __future__ import annotations
 
+import re
 from calendar import monthrange
 from datetime import UTC, datetime
-from decimal import Decimal, InvalidOperation
 from typing import Any, Mapping, Optional
+from urllib.parse import urlencode
 
 from services.markets.alipay_settings import AlipayEnvConfig
 
@@ -28,37 +29,47 @@ def page_pay_subject(raw: str) -> str:
     return " ".join(text.split())[:PAGE_PAY_SUBJECT_MAX]
 
 
-def markets_return_url(external_base: str, *, order_id: int | None = None) -> str | None:
+def markets_return_url(
+    external_base: str,
+    *,
+    order_id: int | None = None,
+    return_path: str = "/template",
+    extra_query: Optional[Mapping[str, str]] = None,
+) -> str | None:
     """Browser return after page pay. Payment result still comes from notify/query."""
     base = external_base.rstrip("/")
     if not base:
         return None
-    if order_id is None:
-        return f"{base}/template?alipay=return"
-    return f"{base}/template?alipay=return&order_id={order_id}"
+    path = return_path if return_path.startswith("/") else f"/{return_path}"
+    query: dict[str, str] = {"alipay": "return"}
+    if extra_query:
+        query.update({key: value for key, value in extra_query.items() if value})
+    if order_id is not None:
+        query["order_id"] = str(order_id)
+    return f"{base}{path}?{urlencode(query)}"
 
 
 def minor_to_yuan_str(price_minor: int) -> str:
-    """Minor to yuan str."""
-    return f"{price_minor / 100.0:.2f}"
+    """Format integer fen without rounding through a binary float."""
+    yuan, fen = divmod(abs(price_minor), 100)
+    return f"{'-' if price_minor < 0 else ''}{yuan}.{fen:02d}"
 
 
 def yuan_str_to_minor(total_amount: str) -> Optional[int]:
-    """Yuan str to minor."""
-    try:
-        value = Decimal(str(total_amount).strip())
-    except (InvalidOperation, ValueError):
+    """Parse a gateway price exactly; never round fractional fen to a match."""
+    if not isinstance(total_amount, str) or not re.fullmatch(r"[0-9]{1,11}(?:\.[0-9]{1,2})?", total_amount):
         return None
-    return int((value * 100).quantize(Decimal("1")))
+    yuan, _, fen = total_amount.partition(".")
+    return int(yuan) * 100 + int(fen.ljust(2, "0"))
 
 
 def get_notify_str(data: Mapping[str, Any], key: str) -> str | None:
-    """Get notify str."""
+    """Read a scalar or a single decoded form value."""
     raw = data.get(key)
+    if isinstance(raw, (list, tuple)):
+        raw = raw[0] if len(raw) == 1 else None
     if raw is None:
         return None
-    if isinstance(raw, (list, tuple)) and raw:
-        return str(raw[0])
     return str(raw)
 
 
@@ -68,14 +79,21 @@ def trade_notify_url(cfg: AlipayEnvConfig) -> str:
 
 
 def verify_notify_app_id(params: Mapping[str, Any], cfg: AlipayEnvConfig) -> bool:
-    """Verify notify app id."""
+    """Check the configured app ID. Only sandbox permits an absent ID."""
     app_id = get_notify_str(params, "app_id")
-    return app_id is None or app_id == cfg.app_id
+    return app_id == cfg.app_id or (cfg.sandbox and "app_id" not in params)
+
+
+def verify_notify_seller_id(params: Mapping[str, Any], expected_seller_id: str) -> bool:
+    """Compare a supplied PID. Only trade handlers require the field to be present."""
+    if not expected_seller_id:
+        return True
+    return "seller_id" not in params or get_notify_str(params, "seller_id") == expected_seller_id
 
 
 def verify_notify_amount(total_amount: str | None, expected_minor: int) -> bool:
     """Verify notify amount."""
-    if total_amount is None:
+    if total_amount is None or expected_minor <= 0:
         return False
     parsed = yuan_str_to_minor(total_amount)
     return parsed is not None and parsed == expected_minor

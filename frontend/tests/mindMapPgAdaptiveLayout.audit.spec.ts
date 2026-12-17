@@ -2,14 +2,10 @@
  * Live audit: load mind-map specs exported from Postgres, switch all five
  * 导图样式, and verify pairwise adaptive gap math + no overlaps.
  *
- * Fixtures: ../tmp_pg_mindmaps/*.json
+ * Fixtures: PG_MINDMAP_STYLE_DIR or ../tmp_pg_mindmaps/*.json
  * Skips when fixtures are absent.
  */
-import { createPinia, setActivePinia } from 'pinia'
-
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
-import { resolve } from 'node:path'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
 import {
   DEFAULT_MINDMAP_BRANCH_GAP,
@@ -18,70 +14,18 @@ import {
 import { mindMapAdaptiveBranchGap, mindMapAdaptiveSiblingGap } from '@/config/mindMapAdaptiveGaps'
 import { MIND_MAP_DIAGRAM_STYLES, type MindMapDiagramStyleId } from '@/config/mindMapDiagramStyles'
 import { recalculateMindMapV2ColumnPositions } from '@/stores/diagram/mindMapLayout'
-import { useFeatureFlagsStore } from '@/stores/featureFlags'
-import { loadMindMapSpec, nodesAndConnectionsToMindMapSpec } from '@/stores/specLoader/mindMap'
-import { useUIStore } from '@/stores/ui'
 import type { Connection, DiagramNode } from '@/types'
 import { isMindMapL1, mindMapNodeSide } from '@/utils/mindMapLocation'
 import { must } from '@/utils/must'
 import type { NodeShape } from '@/utils/nodeShapeStyle'
 
-const FIXTURE_DIR = resolve(__dirname, '../../tmp_pg_mindmaps')
+import {
+  loadMindMapFixture,
+  loadStyledFromSpec,
+  mindMapStyleFiles,
+} from './helpers/pgMindMapFixtures'
+
 const STYLES = MIND_MAP_DIAGRAM_STYLES.map((s) => s.id) as MindMapDiagramStyleId[]
-const FIXTURE_FILES = ['xiaomi.json', 'switch.json', 'formal_new.json', 'iphone.json'] as const
-
-function enableMindMapV2Canvas(): void {
-  const flagsStore = useFeatureFlagsStore()
-  flagsStore.flags = {
-    external_base_url: '',
-    feature_showcase: false,
-    feature_knowledge_space: false,
-    feature_library: false,
-    feature_smart_response: false,
-    feature_teacher_usage: false,
-    feature_workshop_chat: false,
-    feature_markets: false,
-    feature_mindbot: false,
-    feature_mindmate_export: false,
-    feature_kitty_agent: false,
-    feature_auth_pixel_battle: false,
-    feature_test_server_banner: false,
-    feature_wechat_login: false,
-    feature_dingtalk_login: false,
-    feature_word_addin: false,
-    feature_thinking_coins: false,
-    workshop_chat_preview_org_ids: [],
-    feature_org_access: {},
-  }
-  useUIStore().mindMapCanvasMode = 'v2'
-}
-
-function loadFixture(name: string): Record<string, unknown> {
-  const raw = readFileSync(resolve(FIXTURE_DIR, name), 'utf8').trim()
-  return JSON.parse(raw) as Record<string, unknown>
-}
-
-function loadStyledFromSpec(spec: Record<string, unknown>, style: MindMapDiagramStyleId) {
-  const nodes = spec.nodes as DiagramNode[] | undefined
-  const connections = (spec.connections as Connection[] | undefined) ?? []
-  if (nodes?.length) {
-    const tree = nodesAndConnectionsToMindMapSpec(nodes, connections)
-    return loadMindMapSpec({
-      topic: tree.topic,
-      leftBranches: tree.leftBranches,
-      rightBranches: tree.rightBranches,
-      preserveLeftRight: true,
-      _mindmap_diagram_style: style,
-    })
-  }
-  return loadMindMapSpec({
-    topic: (spec.topic as string) || (spec.central_topic as string) || '',
-    children: (spec.children as unknown[]) || [],
-    leftBranches: (spec.leftBranches as unknown[]) || (spec.left as unknown[]) || undefined,
-    rightBranches: (spec.rightBranches as unknown[]) || (spec.right as unknown[]) || undefined,
-    _mindmap_diagram_style: style,
-  })
-}
 
 function nodeHeight(n: DiagramNode): number {
   const h = n.data?.estimatedHeight
@@ -230,41 +174,10 @@ function heightsFromNodes(nodes: DiagramNode[]): Record<string, number> {
   return out
 }
 
-const hasFixtures =
-  existsSync(FIXTURE_DIR) && readdirSync(FIXTURE_DIR).some((f) => f.endsWith('.json'))
-
-describe.runIf(hasFixtures)('PG mind-map adaptive layout audit', () => {
-  beforeEach(() => {
-    setActivePinia(createPinia())
-    vi.stubGlobal('localStorage', {
-      getItem: vi.fn(() => null),
-      setItem: vi.fn(),
-      removeItem: vi.fn(),
-      clear: vi.fn(),
-      length: 0,
-      key: vi.fn(() => null),
-    })
-    vi.stubGlobal(
-      'matchMedia',
-      vi.fn(() => ({
-        matches: false,
-        media: '',
-        onchange: null,
-        addListener: vi.fn(),
-        addEventListener: vi.fn(),
-        removeListener: vi.fn(),
-        removeEventListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      }))
-    )
-    enableMindMapV2Canvas()
-  })
-
-  for (const file of FIXTURE_FILES) {
+describe('PG mind-map adaptive layout audit', () => {
+  for (const file of mindMapStyleFiles) {
     it(`${file}: all 5 styles — sibling gap math + underline tighter than formal`, () => {
-      const path = resolve(FIXTURE_DIR, file)
-      if (!existsSync(path)) return
-      const spec = loadFixture(file)
+      const spec = loadMindMapFixture(file)
       const spans: Partial<Record<MindMapDiagramStyleId, number>> = {}
       let totalPairs = 0
 
@@ -289,55 +202,58 @@ describe.runIf(hasFixtures)('PG mind-map adaptive layout audit', () => {
     })
   }
 
-  it('xiaomi.json: y-correct from spacious pinned Y compacts underline fans', () => {
-    const spec = loadFixture('xiaomi.json')
-    const nodes = (spec.nodes as DiagramNode[]).map((n) => ({ ...n }))
-    const connections = (spec.connections as Connection[]) ?? []
-    expect(nodes.length).toBeGreaterThan(10)
+  it.runIf(mindMapStyleFiles.includes('xiaomi.json'))(
+    'xiaomi.json: y-correct from spacious pinned Y compacts underline fans',
+    () => {
+      const spec = loadMindMapFixture('xiaomi.json')
+      const nodes = (spec.nodes as DiagramNode[]).map((n) => ({ ...n }))
+      const connections = (spec.connections as Connection[]) ?? []
+      expect(nodes.length).toBeGreaterThan(10)
 
-    for (const n of nodes) {
-      if (n.position && n.id !== 'topic') {
-        n.position = { ...n.position, y: n.position.y * 1.35 }
+      for (const n of nodes) {
+        if (n.position && n.id !== 'topic') {
+          n.position = { ...n.position, y: n.position.y * 1.35 }
+        }
+        n.style = { ...(n.style || {}), nodeShape: 'underline' }
       }
-      n.style = { ...(n.style || {}), nodeShape: 'underline' }
-    }
 
-    const heights = heightsFromNodes(nodes)
-    const beforeRight = sideSpan(nodes, 'r')
+      const heights = heightsFromNodes(nodes)
+      const beforeRight = sideSpan(nodes, 'r')
 
-    const { nodes: laidOut } = recalculateMindMapV2ColumnPositions(
-      nodes,
-      null,
-      {},
-      heights,
-      connections,
-      new Set(),
-      'underline'
-    )
-
-    const afterRight = sideSpan(laidOut, 'r')
-    console.log('[audit] xiaomi compact', { beforeRight, afterRight })
-    expect(afterRight).toBeLessThan(beforeRight)
-    expect(afterRight).toBeLessThan(beforeRight * 0.95)
-
-    assertSiblingGapMath(laidOut, connections, 'xiaomi/compact-underline')
-
-    const l1 = laidOut
-      .filter(
-        (n) =>
-          isMindMapL1(n.id, connections) && mindMapNodeSide(n.id, { nodes: laidOut }) === 'right'
+      const { nodes: laidOut } = recalculateMindMapV2ColumnPositions(
+        nodes,
+        null,
+        {},
+        heights,
+        connections,
+        new Set(),
+        'underline'
       )
-      .sort((a, b) => (a.position?.y ?? 0) - (b.position?.y ?? 0))[0]
-    expect(l1).toBeDefined()
-    const kids = laidOut
-      .filter((n) => connections.some((c) => c.source === must(l1).id && c.target === n.id))
-      .sort((a, b) => (a.position?.y ?? 0) - (b.position?.y ?? 0))
-    if (kids.length >= 2) {
-      const gap =
-        must(must(kids[1]).position).y -
-        (must(must(kids[0]).position).y + (heights[must(kids[0]).id] ?? 34))
-      expect(gap).toBeGreaterThanOrEqual(MINDMAP_UNDERLINE_SIBLING_GAP - 1)
-      expect(gap).toBeLessThan(DEFAULT_MINDMAP_BRANCH_GAP)
+
+      const afterRight = sideSpan(laidOut, 'r')
+      console.log('[audit] xiaomi compact', { beforeRight, afterRight })
+      expect(afterRight).toBeLessThan(beforeRight)
+      expect(afterRight).toBeLessThan(beforeRight * 0.95)
+
+      assertSiblingGapMath(laidOut, connections, 'xiaomi/compact-underline')
+
+      const l1 = laidOut
+        .filter(
+          (n) =>
+            isMindMapL1(n.id, connections) && mindMapNodeSide(n.id, { nodes: laidOut }) === 'right'
+        )
+        .sort((a, b) => (a.position?.y ?? 0) - (b.position?.y ?? 0))[0]
+      expect(l1).toBeDefined()
+      const kids = laidOut
+        .filter((n) => connections.some((c) => c.source === must(l1).id && c.target === n.id))
+        .sort((a, b) => (a.position?.y ?? 0) - (b.position?.y ?? 0))
+      if (kids.length >= 2) {
+        const gap =
+          must(must(kids[1]).position).y -
+          (must(must(kids[0]).position).y + (heights[must(kids[0]).id] ?? 34))
+        expect(gap).toBeGreaterThanOrEqual(MINDMAP_UNDERLINE_SIBLING_GAP - 1)
+        expect(gap).toBeLessThan(DEFAULT_MINDMAP_BRANCH_GAP)
+      }
     }
-  })
+  )
 })

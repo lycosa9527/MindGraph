@@ -45,7 +45,7 @@ from services.auth.school_user_create import (
     parse_school_member_batch,
     parse_school_member_input,
 )
-from services.auth.user_fk_cleanup import delete_user_fk_dependent_rows
+from services.auth.user_fk_cleanup import delete_user_fk_dependent_rows, evict_deleted_user
 from services.redis.cache.redis_org_cache import org_cache
 from services.redis.cache.redis_user_cache import user_cache
 from services.utils.error_types import DATABASE_ERRORS, REDIS_ERRORS
@@ -291,8 +291,6 @@ async def create_school_users_batch(
         failed = parse_failed + create_failed
         if created:
             await db.commit()
-            for user in created:
-                await db.refresh(user)
         else:
             await db.rollback()
     except HTTPException:
@@ -434,7 +432,6 @@ async def update_school_user(
 
     try:
         await db.commit()
-        await db.refresh(user)
     except IntegrityError as err:
         await db.rollback()
         if phone_will_change and last_requested_new_phone:
@@ -541,17 +538,7 @@ async def delete_school_user(
             detail=Messages.error("internal_error", lang=lang),
         ) from e
 
-    try:
-        await user_cache.invalidate(user_id, user_phone, getattr(user, "email", None))
-    except REDIS_ERRORS as e:
-        sd_log.warning(
-            "cache invalidate after school delete failed: %s",
-            e,
-            extra={
-                "sd_event": "school_user_delete_cache_failed",
-                "sd_error_type": type(e).__name__,
-            },
-        )
+    await evict_deleted_user(user_id, user_phone, user.email)
 
     sd_log.warning(
         "[SchoolDashboard] user deleted actor_phone=%s",
@@ -582,7 +569,6 @@ async def unlock_school_user(
     user.locked_until = None
     try:
         await db.commit()
-        await db.refresh(user)
     except DATABASE_ERRORS as e:
         await db.rollback()
         sd_log.error(

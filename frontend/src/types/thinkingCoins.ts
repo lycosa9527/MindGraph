@@ -62,6 +62,7 @@ export interface ThinkingCoinSettings {
   cost_mindmate_turn: number
   cost_diagram_gen: number
   cost_canvas_assist: number
+  catalog_json?: string | null
 }
 
 export interface AdminThinkingCoinTask {

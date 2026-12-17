@@ -2,22 +2,23 @@
 /**
  * Full-page step-through of a course. The slide is the real page, not a preview dialog.
  */
-import { computed, ref, useTemplateRef, watch } from 'vue'
+import { computed, onUnmounted, ref, useTemplateRef, watch } from 'vue'
 
-import TrainingDragChipTray from '@/components/training/TrainingDragChipTray.vue'
-import TrainingDragHintModal from '@/components/training/TrainingDragHintModal.vue'
-import TrainingPageLiveFrame from '@/components/training/TrainingPageLiveFrame.vue'
-import TrainingStepMarks from '@/components/training/TrainingStepMarks.vue'
-import TrainingVodPlayer from '@/components/training/TrainingVodPlayer.vue'
+import TrainingInteractPane from '@/components/training/TrainingInteractPane.vue'
+import TrainingPlaySlide from '@/components/training/TrainingPlaySlide.vue'
+import TrainingSideColumn from '@/components/training/TrainingSideColumn.vue'
+import TrainingSlideAudio from '@/components/training/TrainingSlideAudio.vue'
+import TrainingVoiceSubtitle from '@/components/training/TrainingVoiceSubtitle.vue'
 import { useLanguage } from '@/composables/core/useLanguage'
-import {
-  nodeVodId,
-  overlaysForReadNode,
-  readFocusNodeId,
-} from '@/composables/training/trainingInteract'
+import { dragExerciseHolding, watchAutoSlideLeave } from '@/composables/training/trainingDragKnock'
 import { playableSteps } from '@/composables/training/trainingPlayCursor'
 import { useElementAnims } from '@/composables/training/useElementAnims'
 import { useSlideEntrance } from '@/composables/training/useSlideEntrance'
+import {
+  slideVoiceKey,
+  startVoiceSubtitle,
+  stopVoiceSubtitle,
+} from '@/composables/training/voiceSubtitleClock'
 import type { TrainingCourse, TrainingCourseStep } from '@/types/training'
 
 const visible = defineModel<boolean>({ default: false })
@@ -29,28 +30,83 @@ const props = defineProps<{
 
 const { t } = useLanguage()
 const index = ref(0)
-const stageRef = useTemplateRef<HTMLElement>('stageRef')
+const playSlide = useTemplateRef<{ root: HTMLElement | null }>('playSlide')
 
 const steps = computed(() => playableSteps(props.course?.steps || []))
 const step = computed<TrainingCourseStep | null>(() => steps.value[index.value] || null)
 const last = computed(() => steps.value.length > 0 && index.value >= steps.value.length - 1)
-const focusNodeId = computed(() => (step.value ? readFocusNodeId(step.value) : null))
-const marks = computed(() =>
-  step.value ? overlaysForReadNode(step.value.overlays || [], focusNodeId.value) : []
-)
-const nodeVod = computed(() => (step.value ? nodeVodId(step.value, focusNodeId.value) : null))
 const { entranceClass, entranceStyle } = useSlideEntrance(
   () => step.value?.id || index.value,
   () => step.value?.transition
 )
-const { motions, advance } = useElementAnims(
+const { motions, advance, settled } = useElementAnims(
   () => step.value?.id || index.value,
   () => step.value,
   () => visible.value,
   0,
-  () => stageRef.value,
-  true
+  () => playSlide.value?.root ?? null
 )
+const clicksLeft = computed(() => Object.values(motions.value).some((motion) => motion.waiting))
+const dragHeld = computed(() => Boolean(step.value && dragExerciseHolding(step.value)))
+const voiceClear = ref(true)
+let voiceStep = ''
+const subtitleKey = computed(() =>
+  step.value ? slideVoiceKey(step.value.id, step.value.position) : ''
+)
+
+watch(
+  () => {
+    const current = step.value
+    const line = (current?.voice_line || '').trim()
+    if (!visible.value || !line) return ''
+    return subtitleKey.value
+  },
+  (key, previous) => {
+    if (previous) stopVoiceSubtitle(previous, 'slide')
+    if (key) startVoiceSubtitle(key, 'slide')
+  },
+  { immediate: true }
+)
+
+onUnmounted(() => {
+  if (subtitleKey.value) stopVoiceSubtitle(subtitleKey.value, 'slide')
+})
+
+watch(
+  () => `${step.value?.id || index.value}:${(step.value?.voice_url || '').trim()}`,
+  () => {
+    voiceStep = ''
+    voiceClear.value = !(step.value?.voice_url || '').trim()
+  },
+  { immediate: true }
+)
+
+function onVoice(playing: boolean): void {
+  const key = String(step.value?.id || index.value)
+  if (playing) {
+    voiceStep = key
+    voiceClear.value = false
+    return
+  }
+  if (voiceStep === '' || voiceStep === key) voiceClear.value = true
+}
+
+watchAutoSlideLeave(
+  () => step.value,
+  () => settled.value && voiceClear.value,
+  () => {
+    if (last.value) return
+    index.value += 1
+  }
+)
+const usesDrag = computed(() => {
+  const interact = step.value?.interact
+  return (
+    interact?.mode === 'drag' &&
+    interact.sequence_saved === true &&
+    (interact.blanks?.length ?? 0) > 0
+  )
+})
 
 watch(
   () => props.course?.id,
@@ -69,11 +125,21 @@ function close(): void {
 
 function onNext(): void {
   if (advance()) return
+  if (step.value && dragExerciseHolding(step.value)) return
   if (last.value) {
     close()
     return
   }
   index.value += 1
+}
+
+const STAGE_CLICK_SKIP =
+  'button, a, input, textarea, select, label, video, [contenteditable="true"], .live-frame'
+
+function onStageClick(event: MouseEvent): void {
+  const target = event.target
+  if (!(target instanceof Element) || target.closest(STAGE_CLICK_SKIP)) return
+  onNext()
 }
 </script>
 
@@ -124,49 +190,33 @@ function onNext(): void {
       </p>
       <div
         v-else-if="step"
-        ref="stageRef"
-        class="course-walkthrough__stage"
-        :class="[
-          entranceClass,
-          {
-            'course-walkthrough__stage--drag':
-              step.interact?.mode === 'drag' && step.interact.sequence_saved === true,
-          },
-        ]"
-        :style="entranceStyle"
+        class="course-walkthrough__body"
       >
-        <TrainingPageLiveFrame
-          :page-key="step.page_key"
-          :diagram-type="step.diagram_type"
+        <TrainingPlaySlide
+          v-if="step"
+          ref="playSlide"
           :step="step"
-          interactive
-        />
-        <TrainingDragChipTray
-          v-if="step.interact?.mode === 'drag' && step.interact.sequence_saved === true"
-          class="course-walkthrough__drag-list"
-          :step="step"
-        />
-        <TrainingDragHintModal
-          v-if="step.interact?.mode === 'drag' && step.interact.sequence_saved === true"
-        />
-        <TrainingStepMarks
-          :overlays="marks"
-          :step="step"
+          :index="index"
           :motions="motions"
-          portaled
-          remote-roles
-        />
-        <TrainingVodPlayer
-          v-if="nodeVod || step.vod_media_id"
-          class="course-walkthrough__player"
-          :media-id="nodeVod || step.vod_media_id || ''"
-          :autoplay="Boolean(step.vod_autoplay)"
-          :width="step.vod_width"
-          :height="step.vod_height"
-          :step-key="step.id || String(index)"
           :can-next="!last"
+          :entrance-class="entranceClass"
+          :entrance-style="entranceStyle"
+          @stage-click="onStageClick"
           @next="onNext"
         />
+        <TrainingSlideAudio
+          v-if="step"
+          :step="step"
+          voice-autoplay
+          @playing="onVoice"
+        />
+        <div class="course-walkthrough__subtitle">
+          <TrainingVoiceSubtitle
+            :step="step"
+            source="slide"
+            :run-key="subtitleKey"
+          />
+        </div>
         <footer class="course-walkthrough__actions">
           <button
             type="button"
@@ -177,6 +227,7 @@ function onNext(): void {
           </button>
           <button
             type="button"
+            :disabled="dragHeld && !clicksLeft"
             @click="onNext"
           >
             <I18nText
@@ -189,6 +240,18 @@ function onNext(): void {
             />
           </button>
         </footer>
+        <TrainingSideColumn
+          v-if="usesDrag"
+          class="course-walkthrough__side"
+          tab="interact"
+          :tabs="['interact']"
+          :closable="false"
+        >
+          <TrainingInteractPane
+            mode="play"
+            :step="step"
+          />
+        </TrainingSideColumn>
       </div>
     </div>
   </Teleport>
@@ -236,24 +299,22 @@ function onNext(): void {
   color: #fafaf9;
   cursor: pointer;
 }
-.course-walkthrough__stage {
+.course-walkthrough__body {
   position: relative;
+  display: flex;
   min-height: 0;
   flex: 1;
+  background: #e7e5e4;
 }
-.course-walkthrough__drag-list {
+.course-walkthrough__subtitle {
   position: absolute;
-  top: 4.25rem;
-  right: 0;
-  z-index: 6;
-  width: min(16rem, 42%);
-  max-height: calc(100% - 10rem);
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
 }
-.course-walkthrough__player {
-  position: absolute;
-  left: 0.75rem;
-  bottom: 3.5rem;
+.course-walkthrough__side {
   z-index: 5;
+  margin-left: auto;
 }
 .course-walkthrough__actions {
   position: absolute;

@@ -7,12 +7,9 @@ All Rights Reserved
 Proprietary License
 """
 
-import logging
-from typing import TYPE_CHECKING, Any, Optional
+from typing import TYPE_CHECKING, Any
 
 from config.cos_env_prefix import cos_feature_prefix
-
-logger = logging.getLogger(__name__)
 
 
 class KnowledgeConfigMixin:
@@ -34,50 +31,9 @@ class KnowledgeConfigMixin:
             raise NotImplementedError
 
     @property
-    def DASHSCOPE_EMBEDDING_MODEL(self) -> str:
-        """DashScope embedding model (text-embedding-v4 recommended)"""
-        return self._get_cached_value("DASHSCOPE_EMBEDDING_MODEL", "text-embedding-v4")
-
-    @property
-    def EMBEDDING_DIMENSIONS(self) -> Optional[int]:
-        """
-        Custom embedding dimensions (for v3, v4). Options: 64, 128, 256, 512, 768, 1024, 1536, 2048
-        Default: 768 for optimal compression ratio while maintaining quality
-        """
-        val = self._get_cached_value("EMBEDDING_DIMENSIONS", None)
-        if val is not None:
-            try:
-                dim = int(val)
-                valid_dims = [64, 128, 256, 512, 768, 1024, 1536, 2048]
-                if dim in valid_dims:
-                    return dim
-                logger.warning(
-                    "[Config] Invalid EMBEDDING_DIMENSIONS %s, must be one of %s",
-                    dim,
-                    valid_dims,
-                )
-            except (ValueError, TypeError):
-                logger.warning("[Config] Invalid EMBEDDING_DIMENSIONS value: %s", val)
-        return 768
-
-    @property
-    def EMBEDDING_OUTPUT_TYPE(self) -> str:
-        """Embedding output type: 'dense', 'sparse', or 'dense&sparse' (for v3, v4)"""
-        val = self._get_cached_value("EMBEDDING_OUTPUT_TYPE", "dense")
-        if val not in ["dense", "sparse", "dense&sparse"]:
-            logger.warning("[Config] Invalid EMBEDDING_OUTPUT_TYPE %s, using 'dense'", val)
-            return "dense"
-        return val
-
-    @property
     def DASHSCOPE_RERANK_MODEL(self) -> str:
         """DashScope rerank model (qwen3-rerank recommended)"""
         return self._get_cached_value("DASHSCOPE_RERANK_MODEL", "qwen3-rerank")
-
-    @property
-    def EMBEDDING_BATCH_SIZE(self) -> int:
-        """Batch size for embedding API calls"""
-        return int(self._get_cached_value("EMBEDDING_BATCH_SIZE", "50"))
 
     @property
     def DEFAULT_RETRIEVAL_METHOD(self) -> str:
@@ -138,10 +94,10 @@ class KnowledgeConfigMixin:
         """DashScope multimodal model for image OCR / understanding (document ingestion).
 
         Native vision-language model used by the document processor to read image
-        sources and OCR rasterized scanned-PDF pages. Defaults to ``qwen3.6-flash``;
+        sources and OCR rasterized scanned-PDF pages. Defaults to ``qwen3.8-flash``;
         override with ``DASHSCOPE_VISION_MODEL``.
         """
-        return self._get_cached_value("DASHSCOPE_VISION_MODEL", "qwen3.6-flash")
+        return self._get_cached_value("DASHSCOPE_VISION_MODEL", "qwen3.8-flash")
 
     @property
     def LIBREOFFICE_PATH(self) -> str:

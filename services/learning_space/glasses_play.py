@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import base64
 import json
-from typing import Any
+from typing import Any, Sequence
 
 from fastapi import HTTPException, status
 from sqlalchemy import select
@@ -19,12 +19,13 @@ from models.domain.auth import User
 from models.domain.learning_space import GlassesWearerBind
 from models.domain.training import TrainingCourse
 from services.features.training.courses.constants import optional_glasses_line, optional_glasses_reveal
+from services.features.training.courses.published import StepRow, is_published, published_steps
 from services.features.training.play_advance import resolve_play_cursor
 from services.features.training.session_store import get_session
 from services.features.training.storage.backend import get_bytes
 from services.learning_space.glasses_contract import sheet_id_from_payload
 from services.learning_space.glasses_events import publish_glasses_event
-from services.redis.redis_client import get_redis
+from services.redis.redis_async_client import get_async_redis
 from services.utils.error_types import REDIS_ERRORS
 from utils.db.session_open import system_rls_session
 
@@ -58,25 +59,23 @@ def follow_key(user_id: int) -> str:
     return f"{FOLLOW_PREFIX}{int(user_id)}"
 
 
-def store_play(redis: Any, user_id: int, body: dict[str, Any]) -> bool:
+async def store_play(redis: Any, user_id: int, body: dict[str, Any]) -> bool:
     """Keep the newest cue. False when Redis refuses."""
     if redis is None:
         return False
     try:
-        redis.set(play_key(user_id), json.dumps(body, ensure_ascii=False), ex=TTL_SECONDS)
+        await redis.set(play_key(user_id), json.dumps(body, ensure_ascii=False), ex=TTL_SECONDS)
     except REDIS_ERRORS:
         return False
     return True
 
 
-def take_play(redis: Any, user_id: int) -> dict[str, Any] | None:
-    """Read and clear the cue. None is the idle case."""
+async def take_play(redis: Any, user_id: int) -> dict[str, Any] | None:
+    """Read and clear the cue atomically. None is the idle case."""
     if redis is None:
         return None
-    key = play_key(user_id)
     try:
-        raw = redis.get(key)
-        redis.delete(key)
+        raw = await redis.getdel(play_key(user_id))
     except REDIS_ERRORS:
         return None
     if raw is None:
@@ -92,12 +91,12 @@ def take_play(redis: Any, user_id: int) -> dict[str, Any] | None:
     return parsed
 
 
-def load_cursor(redis: Any, user_id: int) -> dict[str, Any] | None:
+async def load_cursor(redis: Any, user_id: int) -> dict[str, Any] | None:
     """The playback cursor, or None when this account has not started a course."""
     if redis is None:
         return None
     try:
-        raw = redis.get(cursor_key(user_id))
+        raw = await redis.get(cursor_key(user_id))
     except REDIS_ERRORS:
         return None
     if isinstance(raw, bytes):
@@ -128,42 +127,42 @@ def _json_object(raw: Any) -> dict[str, Any] | None:
     return parsed
 
 
-def read_follow(redis: Any, user_id: int) -> dict[str, Any] | None:
+async def read_follow(redis: Any, user_id: int) -> dict[str, Any] | None:
     """The slide waiting for the glasses. None means the computer has not started a course."""
     if redis is None:
         return None
     try:
-        raw = redis.get(follow_key(user_id))
+        raw = await redis.get(follow_key(user_id))
     except REDIS_ERRORS:
         return None
     return _json_object(raw)
 
 
-def write_follow(redis: Any, user_id: int, body: dict[str, Any]) -> bool:
+async def write_follow(redis: Any, user_id: int, body: dict[str, Any]) -> bool:
     """Replace the slide the glasses should show. False when Redis refuses."""
     if redis is None:
         return False
     try:
-        redis.set(follow_key(user_id), json.dumps(body, ensure_ascii=False), ex=CURSOR_TTL_SECONDS)
+        await redis.set(follow_key(user_id), json.dumps(body, ensure_ascii=False), ex=CURSOR_TTL_SECONDS)
     except REDIS_ERRORS:
         return False
     return True
 
 
-def next_follow_seq(redis: Any, user_id: int) -> int:
+async def next_follow_seq(redis: Any, user_id: int) -> int:
     """The sequence number of the next slide the glasses have not shown yet."""
-    current = read_follow(redis, user_id)
+    current = await read_follow(redis, user_id)
     if current is None:
         return 1
     return _as_int(current.get("seq"), 0) + 1
 
 
-def clear_cursor(redis: Any, user_id: int) -> None:
+async def clear_cursor(redis: Any, user_id: int) -> None:
     """Forget the slide after the course stops."""
     if redis is None:
         return
     try:
-        redis.delete(cursor_key(user_id))
+        await redis.delete(cursor_key(user_id))
     except REDIS_ERRORS:
         return
 
@@ -178,7 +177,7 @@ def play_target_user(state: dict[str, Any] | None, wearer_id: int) -> int:
     return instructor
 
 
-def save_cursor(
+async def save_cursor(
     redis: Any,
     user_id: int,
     course_id: str,
@@ -191,12 +190,13 @@ def save_cursor(
     body: dict[str, Any] = {
         "course_id": course_id,
         "index": int(cursor["index"]),
-        "read": int(cursor["read"]),
     }
+    if cursor.get("live"):
+        body["live"] = True
     if instructor_id > 0:
         body["instructor_id"] = int(instructor_id)
     try:
-        redis.set(cursor_key(user_id), json.dumps(body), ex=CURSOR_TTL_SECONDS)
+        await redis.set(cursor_key(user_id), json.dumps(body), ex=CURSOR_TTL_SECONDS)
     except REDIS_ERRORS:
         return
 
@@ -212,26 +212,24 @@ def encode_recording(audio: bytes) -> str:
     return base64.standard_b64encode(audio).decode("ascii")
 
 
-def queue_voice_cue(redis: Any, user_id: int, course_id: str, index: int) -> bool:
+async def queue_voice_cue(redis: Any, user_id: int, course_id: str, index: int) -> bool:
     """Ask the bound glasses to play this slide's recording. False when Redis refuses."""
     if redis is None or index < 0:
         return False
     body = json.dumps({"course_id": course_id, "index": int(index)})
     try:
-        redis.set(f"{VOICE_CUE_PREFIX}{int(user_id)}", body, ex=VOICE_CUE_TTL_SECONDS)
+        await redis.set(f"{VOICE_CUE_PREFIX}{int(user_id)}", body, ex=VOICE_CUE_TTL_SECONDS)
     except REDIS_ERRORS:
         return False
     return True
 
 
-def take_voice_cue(redis: Any, user_id: int) -> tuple[str, int] | None:
+async def take_voice_cue(redis: Any, user_id: int) -> tuple[str, int] | None:
     """The recording the editor just asked the glasses to play. None is idle."""
     if redis is None:
         return None
-    key = f"{VOICE_CUE_PREFIX}{int(user_id)}"
     try:
-        raw = redis.get(key)
-        redis.delete(key)
+        raw = await redis.getdel(f"{VOICE_CUE_PREFIX}{int(user_id)}")
     except REDIS_ERRORS:
         return None
     if isinstance(raw, bytes):
@@ -251,9 +249,10 @@ def take_voice_cue(redis: Any, user_id: int) -> tuple[str, int] | None:
     return course_id, index
 
 
-def glasses_voice_path(course_id: str, index: int) -> str:
+def glasses_voice_path(course_id: str, index: int, *, live: bool = False) -> str:
     """Relative address of one slide's recording. The glasses add their bind token."""
-    return f"{VOICE_PREFIX}course={course_id}&index={int(index)}"
+    path = f"{VOICE_PREFIX}course={course_id}&index={int(index)}"
+    return f"{path}&live=1" if live else path
 
 
 def play_cue(payload: dict[str, Any], course_id: str, position: int) -> dict[str, Any]:
@@ -292,9 +291,15 @@ async def _bound_owner_id(token: str) -> int | None:
     return int(row.owner_user_id)
 
 
-async def _load_course_steps(owner: int, course_id: str) -> list[dict[str, Any]] | None:
+async def _load_course_steps(
+    owner: int,
+    course_id: str,
+    *,
+    live: bool = False,
+    shared: bool = False,
+) -> list[dict[str, Any]] | None:
     """Ordered slide payloads, or None when this account cannot play the course."""
-    rows = await _course_rows(owner, course_id)
+    rows = await _course_rows(owner, course_id, shared=shared, live=live)
     if rows is None:
         return None
     return [payload for payload, _voice_key in rows]
@@ -305,7 +310,7 @@ async def take_queued_recording(token: str) -> bytes | None:
     owner = await _bound_owner_id(token)
     if owner is None:
         return None
-    cue = take_voice_cue(get_redis(), owner)
+    cue = await take_voice_cue(get_async_redis(), owner)
     if cue is None:
         return None
     course_id, index = cue
@@ -319,15 +324,21 @@ def _follow_allows(packet: dict[str, Any] | None, course_id: str, index: int) ->
     return str(packet.get("course_id") or "") == course_id and _as_int(packet.get("position"), -1) == index
 
 
-async def glasses_voice_bytes(token: str, course_id: str, index: int) -> bytes | None:
+async def glasses_voice_bytes(
+    token: str,
+    course_id: str,
+    index: int,
+    *,
+    live: bool = False,
+) -> bytes | None:
     """The slide recording for a bound pair, or None when there is nothing to play."""
     if index < 0:
         return None
     owner = await _bound_owner_id(token)
     if owner is None:
         return None
-    shared = _follow_allows(read_follow(get_redis(), owner), course_id, index)
-    rows = await _course_rows(owner, course_id, shared=shared)
+    shared = _follow_allows(await read_follow(get_async_redis(), owner), course_id, index)
+    rows = await _course_rows(owner, course_id, shared=shared, live=live)
     if rows is None or index >= len(rows):
         return None
     voice_key = rows[index][1]
@@ -352,13 +363,27 @@ async def _bound_org_ids(organization_id: int) -> list[int]:
         return [int(row) for row in result.scalars().all()]
 
 
+def glasses_recording_key(payload: dict[str, Any], assets: dict[str, str]) -> str:
+    """Object key of the recording the glasses speak.
+
+    The slide voiceover lives on ``voice_asset_id`` and stays on the computer.
+    """
+    voice_id = str(payload.get("glasses_voice_asset_id") or "")
+    return assets.get(voice_id, "")
+
+
 async def _course_rows(
     owner: int,
     course_id: str,
     *,
     shared: bool = False,
+    live: bool = False,
 ) -> list[tuple[dict[str, Any], str]] | None:
-    """Each slide payload, and the object key of its recording when one was saved."""
+    """Each slide payload, and the object key of its recording when one was saved.
+
+    A live class plays the published slides it is showing, hidden ones skipped.
+    The builder preview plays the draft, hidden slides included.
+    """
     async with system_rls_session() as db:
         result = await db.execute(
             select(TrainingCourse)
@@ -368,15 +393,18 @@ async def _course_rows(
         course = result.scalar_one_or_none()
         if course is None or not (shared or _visible(course, owner)):
             return None
-        ordered = sorted(course.steps, key=lambda row: row.position)
+        if live and not is_published(course):
+            return None
+        ordered: Sequence[StepRow] = (
+            published_steps(course, playable=True) if live else sorted(course.steps, key=lambda row: row.position)
+        )
         assets = {asset.id: asset.logical_key or "" for asset in course.assets}
         rows: list[tuple[dict[str, Any], str]] = []
         for index, row in enumerate(ordered):
             payload = dict(row.payload or {})
-            voice_id = str(payload.get("voice_asset_id") or "")
-            voice_key = assets.get(voice_id, "")
+            voice_key = glasses_recording_key(payload, assets)
             if voice_key:
-                payload["voice_url"] = glasses_voice_path(course_id, index)
+                payload["voice_url"] = glasses_voice_path(course_id, index, live=live)
             rows.append((payload, voice_key))
     return rows
 
@@ -398,7 +426,6 @@ def _cue_for_cursor(
         base["reveal"] = ""
         base.pop("voice", None)
     base["action"] = action
-    base["read_index"] = cursor["read"]
     return base
 
 
@@ -443,7 +470,7 @@ async def _slide_audience(user_id: int, organization_id: int, course_id: str, *,
     return owners
 
 
-def _write_slide(
+async def _write_slide(
     redis: Any,
     caller: int,
     owners: list[int],
@@ -455,17 +482,17 @@ def _write_slide(
     """Store one slide for each bound account. False when the caller's own write fails."""
     wrote_caller = False
     for owner in owners:
-        seq = next_follow_seq(redis, owner)
+        seq = await next_follow_seq(redis, owner)
         body = dict(packet)
         body["seq"] = seq
-        if not write_follow(redis, owner, body):
+        if not await write_follow(redis, owner, body):
             if owner == caller:
                 return False
             continue
         if cursor is None:
-            clear_cursor(redis, owner)
+            await clear_cursor(redis, owner)
         else:
-            save_cursor(redis, owner, course_id, cursor, instructor_id)
+            await save_cursor(redis, owner, course_id, cursor, instructor_id)
         if owner == caller:
             wrote_caller = True
     return wrote_caller
@@ -475,33 +502,38 @@ async def publish_glasses_slide(
     user_id: int,
     course_id: str,
     index: int,
-    read: int,
     *,
     done: bool,
     organization_id: int = 0,
+    live: bool = False,
+    catalog: bool = False,
 ) -> bool:
-    """Tell the bound glasses which slide the computer is showing. False when that fails."""
-    redis = get_redis()
+    """Tell the bound glasses which slide the computer is showing. False when that fails.
+
+    ``live`` is a class playing the published copy; otherwise the builder previews the draft.
+    ``catalog`` is staff who may open any course in the shared catalog, not only their own.
+    """
+    redis = get_async_redis()
     clearing = index < 0 or not course_id
     owners = await _slide_audience(user_id, organization_id, course_id, clearing=clearing)
     if not owners:
         return True
     if clearing:
         packet = _follow_packet(0, active=False, done=True)
-        wrote = _write_slide(redis, user_id, owners, packet, "", None, 0)
+        wrote = await _write_slide(redis, user_id, owners, packet, "", None, 0)
         if wrote:
             await _notify_follow(owners)
         return wrote
-    steps = await _load_course_steps(user_id, course_id)
+    steps = await _load_course_steps(user_id, course_id, live=live, shared=catalog)
     if steps is None or index >= len(steps):
         return False
-    previous = load_cursor(redis, user_id)
+    previous = await load_cursor(redis, user_id)
     same_slide = (
         isinstance(previous, dict)
         and previous.get("course_id") == course_id
         and _as_int(previous.get("index"), -1) == index
     )
-    cursor = {"index": index, "read": read}
+    cursor: dict[str, Any] = {"index": index, "live": live}
     cue = _cue_for_cursor(
         steps,
         course_id,
@@ -514,8 +546,9 @@ async def publish_glasses_slide(
     if done:
         cue["display"] = PLAY_DONE
     packet = _follow_packet(0, active=True, done=done, cue=cue)
+    packet["live"] = live
     instructor = user_id if organization_id > 0 else 0
-    wrote = _write_slide(redis, user_id, owners, packet, course_id, cursor, instructor)
+    wrote = await _write_slide(redis, user_id, owners, packet, course_id, cursor, instructor)
     if wrote:
         await _notify_follow(owners)
     return wrote
@@ -537,7 +570,7 @@ async def glasses_follow_view(token: str, since: int) -> dict[str, Any] | None:
     owner = await _bound_owner_id(token)
     if owner is None:
         return None
-    packet = read_follow(get_redis(), owner)
+    packet = await read_follow(get_async_redis(), owner)
     if packet is None or _as_int(packet.get("seq"), 0) <= since:
         return None
     body = {
@@ -550,7 +583,12 @@ async def glasses_follow_view(token: str, since: int) -> dict[str, Any] | None:
         "position": _as_int(packet.get("position"), 0),
     }
     if packet.get("voice") and body["active"]:
-        audio = await glasses_voice_bytes(token, str(packet.get("course_id") or ""), body["position"])
+        audio = await glasses_voice_bytes(
+            token,
+            str(packet.get("course_id") or ""),
+            body["position"],
+            live=bool(packet.get("live")),
+        )
         if audio:
             body["voice_b64"] = encode_recording(audio)
     return body
@@ -563,8 +601,8 @@ async def enqueue_glasses_play(token: str, payload: str) -> dict[str, Any]:
     owner = await _bound_owner_id(token)
     if owner is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Glasses are not bound")
-    redis = get_redis()
-    loaded = load_cursor(redis, owner)
+    redis = get_async_redis()
+    loaded = await load_cursor(redis, owner)
     state = loaded if isinstance(loaded, dict) else {}
     course_id = str(state.get("course_id") or "")
     if not course_id:
@@ -573,41 +611,33 @@ async def enqueue_glasses_play(token: str, payload: str) -> dict[str, Any]:
         return {"ok": True, "accepted": False, "notice": "over", "display": PLAY_OVER}
     cue = {"action": "next", "course_id": course_id, "position": _as_int(state.get("index"), 0)}
     target = play_target_user(state, owner)
-    if not store_play(redis, target, cue):
+    if not await store_play(redis, target, cue):
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="Play queue is unavailable")
     await publish_glasses_event(target, "play")
     return {"ok": True, "accepted": True, "notice": "started", "display": PLAY_STARTED}
 
 
-def cursor_is_finished(steps: list[dict[str, Any]], index: int, read: int) -> bool:
+def cursor_is_finished(steps: list[dict[str, Any]], index: int) -> bool:
     """True when another tap would stay on this slide. That slide is the end of the course."""
     if not steps:
         return False
     at = min(max(index, 0), len(steps) - 1)
-    live = dict(steps[at])
-    interact = live.get("interact")
-    if isinstance(interact, dict):
-        copied = dict(interact)
-        copied["play_index"] = read
-        live["interact"] = copied
-    nxt, nxt_read = resolve_play_cursor(steps, at, live, 1)
-    landed = 0 if nxt_read is None else int(nxt_read)
-    return (nxt, landed) == (at, read)
+    return resolve_play_cursor(steps, at, 1) == at
 
 
 async def _tap_is_finished(owner: int, state: dict[str, Any]) -> bool:
     """The open course has nowhere left to go from this cursor."""
     course_id = str(state.get("course_id") or "")
-    steps = await _load_course_steps(owner, course_id)
+    shared = _follow_allows(await read_follow(get_async_redis(), owner), course_id, _as_int(state.get("index"), 0))
+    steps = await _load_course_steps(owner, course_id, live=bool(state.get("live")), shared=shared)
     if not steps:
         return False
     return cursor_is_finished(
         steps,
         _as_int(state.get("index"), 0),
-        _as_int(state.get("read"), 0),
     )
 
 
 async def drain_glasses_play(user_id: int) -> dict[str, Any]:
     """The cue waiting for the signed-in course builder. Null is the idle case."""
-    return {"play": take_play(get_redis(), int(user_id))}
+    return {"play": await take_play(get_async_redis(), int(user_id))}

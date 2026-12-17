@@ -10,7 +10,6 @@ from models.domain.auth import User
 from models.requests.requests_knowledge_space import KnowledgeSpaceSettingsUpdateRequest
 from models.responses import KnowledgeSpaceSettingsResponse, KnowledgeSpaceSettingsUpdateResponse
 from services.knowledge.knowledge_settings import get_space_settings, update_space_settings
-from services.knowledge.knowledge_space_service import KnowledgeSpaceService
 from services.utils.error_types import DATABASE_ERRORS
 from utils.auth import get_current_user
 
@@ -38,10 +37,9 @@ def _to_response(settings) -> KnowledgeSpaceSettingsResponse:
 @router.get("/settings")
 async def get_settings(
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Return effective Knowledge Space settings for the current user."""
-    await KnowledgeSpaceService(db, current_user.id).create_knowledge_space()
     settings = await get_space_settings(db, current_user.id)
     return _to_response(settings)
 
@@ -50,7 +48,7 @@ async def get_settings(
 async def update_settings(
     request: KnowledgeSpaceSettingsUpdateRequest,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Persist user retrieval/chunking preferences."""
     try:

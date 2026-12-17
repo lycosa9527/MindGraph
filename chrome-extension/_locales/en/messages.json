@@ -4,7 +4,7 @@
     "description": "Extension name"
   },
   "extDescription": {
-    "message": "Turn the current page into MindGraph mind maps, chat context, and document files via your MindGraph account.",
+    "message": "Turn the current page into mind maps, chat context, documents, and video files via your MindGraph account.",
     "description": "Extension description for store"
   },
   "browserActionTitle": {
@@ -264,7 +264,7 @@
     "description": "Download tab title"
   },
   "downloadTagline": {
-    "message": "Save PDFs and documents from supported sites (no video).",
+    "message": "Save PDFs, documents, and videos from supported sites.",
     "description": "Download tab subtitle"
   },
   "downloadUnsupportedPage": {
@@ -290,6 +290,10 @@
   "baseUrlPresetProduction": {
     "message": "www.mindspringedu.com",
     "description": "Production server preset"
+  },
+  "baseUrlPresetBayi": {
+    "message": "bayi.mindspringedu.com",
+    "description": "Bayi server preset"
   },
   "baseUrlPresetTest": {
     "message": "test.mindspringedu.com",
@@ -604,7 +608,7 @@
     "description": "PNG dimension placeholder"
   },
   "labelUiLanguage": {
-    "message": "Language (interface & mind map)",
+    "message": "Language",
     "description": "UI and API language for generated diagram"
   },
   "optionLangAuto": {
@@ -664,15 +668,67 @@
     "description": "Capture tab title"
   },
   "captureInstruction": {
-    "message": "On Xiaohongshu, Zhihu, or a blog, start capture. A blue box follows the element under your cursor. Click the mind map or diagram and MindGraph imports it into your library.",
+    "message": "Start capture. A red box follows the element under your cursor. Click a mind map, or any picture with text, such as a newspaper clipping. MindGraph imports it into your library.",
     "description": "Short instructions on the capture tab"
   },
   "btnStartCapture": {
     "message": "Start capture",
     "description": "Begins the on-page element picker"
   },
+  "captureSeminarLabel": {
+    "message": "Seminar",
+    "description": "Joined seminars at the top of the capture tab"
+  },
+  "btnSendToSeminar": {
+    "message": "Send to seminar",
+    "description": "Sends the open SmartEdu lesson to the selected seminar"
+  },
+  "seminarSendEmpty": {
+    "message": "You have not joined a live seminar",
+    "description": "Empty seminar list"
+  },
+  "seminarSendWorking": {
+    "message": "Sending to the seminar…",
+    "description": "Send in progress"
+  },
+  "seminarSendNeedAccount": {
+    "message": "Sign in to MindGraph in Settings first",
+    "description": "Extension has no MindGraph account"
+  },
+  "seminarSendNeedSeminar": {
+    "message": "Choose a seminar first",
+    "description": "No seminar selected"
+  },
+  "seminarSendNotLesson": {
+    "message": "Open a SmartEdu lesson, then send",
+    "description": "Current page is not a lesson"
+  },
+  "seminarSendNoMaterial": {
+    "message": "This lesson has no courseware or video to send",
+    "description": "No documents and no video"
+  },
+  "seminarSendNoMatch": {
+    "message": "Could not match this viewer to a lesson file",
+    "description": "The viewer did not match a lesson file"
+  },
+  "seminarSendNoQuestion": {
+    "message": "Could not read this question",
+    "description": "The exercise stem could not be read"
+  },
+  "seminarSendDone": {
+    "message": "Sent to the seminar",
+    "description": "Courseware uploaded, or the video link was posted"
+  },
+  "seminarSendFailed": {
+    "message": "Could not send to the seminar",
+    "description": "Upload or message failed"
+  },
+  "seminarSendPickerHint": {
+    "message": "Click what to send to the seminar. Esc cancels.",
+    "description": "Picker hint while choosing an item for the seminar"
+  },
   "capturePickerHint": {
-    "message": "Click the diagram. Esc cancels.",
+    "message": "Click a mind map, or a picture with text. Esc cancels.",
     "description": "Hint shown on the page while picking an element"
   },
   "capturePickerCancel": {
@@ -688,8 +744,8 @@
     "description": "Success after a captured diagram is saved"
   },
   "captureNotDiagram": {
-    "message": "No diagram found in that picture. Click the mind map or chart itself.",
-    "description": "Vision did not recognize a diagram"
+    "message": "No text found in that picture.",
+    "description": "The picture had no diagram and no readable text"
   },
   "captureVisionFailed": {
     "message": "Could not read that picture. Try again.",
@@ -728,8 +784,8 @@
     "description": "Capture step while the image is uploaded"
   },
   "captureStageRecognizing": {
-    "message": "Recognizing the diagram…",
-    "description": "Capture step while vision import runs"
+    "message": "Turning the picture into a mind map…",
+    "description": "Capture step while the picture becomes a mind map"
   },
   "videoLessonDetected": {
     "message": "Video detected",
@@ -838,5 +894,13 @@
   "videoLessonComplete": {
     "message": "Complete",
     "description": "Lesson export finished"
+  },
+  "generateIncludeVideo": {
+    "message": "Transcribe this video into the mind map",
+    "description": "Shown under Generate when the page has a video. Starts unticked. Ticking it downloads the audio, transcribes it, and builds the mind map from that transcript."
+  },
+  "languageFromAccountHint": {
+    "message": "This panel follows your MindGraph interface language. Diagrams and MindMate use your MindGraph output language.",
+    "description": "Shown after the account language replaces the local picker"
   }
 }

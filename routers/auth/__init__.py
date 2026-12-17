@@ -26,6 +26,7 @@ from . import (
     login_devices,
     login_hero,
     password,
+    personal_llm,
     personal_token,
     phone,
     preferences,
@@ -91,6 +92,7 @@ router.include_router(quick_access_specs.router)
 router.include_router(avatar.router)
 router.include_router(avatar_image.router)
 router.include_router(phone.router)
+router.include_router(personal_llm.router)
 router.include_router(personal_token.router)
 router.include_router(embed.router)
 router.include_router(thinking_coins.router)

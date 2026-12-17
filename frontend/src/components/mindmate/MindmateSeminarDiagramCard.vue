@@ -15,7 +15,7 @@ import {
   type SharedCanvasDiagramPreview,
   fetchSharedCanvasDiagramPreview,
 } from '@/utils/mindmateSeminarDiagramLibrary'
-import { shelveSeminarItem } from '@/utils/mindmateSeminarFolder'
+import { seminarFileFailureMessage, shelveSeminarItem } from '@/utils/mindmateSeminarFolder'
 
 const props = defineProps<{
   sessionId: string
@@ -104,8 +104,8 @@ async function shelveDiagram(destination: 'resource' | 'artifact'): Promise<void
     notify.successKey(
       destination === 'resource' ? 'mindmate.shelf.savedResource' : 'mindmate.shelf.savedArtifact'
     )
-  } catch {
-    notify.errorKey('mindmate.shelf.failed')
+  } catch (error) {
+    notify.error(seminarFileFailureMessage(error, 'shelf'))
   } finally {
     shelving.value = false
   }

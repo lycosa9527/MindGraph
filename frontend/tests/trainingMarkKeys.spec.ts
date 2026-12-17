@@ -8,6 +8,7 @@ import {
   markKeyAction,
   nudgeOverlay,
   placeOverlayCopies,
+  toggleMarkStyle,
 } from '@/composables/training/trainingMarkKeys'
 import type { TrainingCourseStep, TrainingStepOverlay } from '@/types/training'
 
@@ -56,9 +57,48 @@ describe('markKeyAction', () => {
     ).toEqual({ kind: 'order', how: 'back' })
   })
 
+  it('toggles bold and italic like PowerPoint across picked text and shapes', () => {
+    expect(markKeyAction(key({ key: 'b', ctrlKey: true }))).toEqual({
+      kind: 'style',
+      style: 'bold',
+    })
+    expect(markKeyAction(key({ key: 'i', metaKey: true }))).toEqual({
+      kind: 'style',
+      style: 'italic',
+    })
+    const text: TrainingStepOverlay = { kind: 'text', x: 0, y: 0, bold: true }
+    const shape: TrainingStepOverlay = { kind: 'shape', x: 0, y: 0 }
+    const emoji: TrainingStepOverlay = { kind: 'emoji', x: 0, y: 0 }
+    expect(toggleMarkStyle([emoji], 'bold')).toBe(false)
+    expect(toggleMarkStyle([text, shape, emoji], 'bold')).toBe(true)
+    expect([text.bold, shape.bold, emoji.bold]).toEqual([true, true, undefined])
+    toggleMarkStyle([text, shape], 'bold')
+    expect([text.bold, shape.bold]).toEqual([false, false])
+  })
+
+  it('nudges finer with Ctrl, as PowerPoint does', () => {
+    expect(markKeyAction(key({ key: 'ArrowLeft', ctrlKey: true }))).toEqual({
+      kind: 'nudge',
+      dx: -0.1,
+      dy: 0,
+    })
+  })
+
+  it('walks objects with Tab and edits with F2 or Enter', () => {
+    expect(markKeyAction(key({ key: 'Tab' }))).toEqual({ kind: 'cycle', back: false })
+    expect(markKeyAction(key({ key: 'Tab', shiftKey: true }))).toEqual({
+      kind: 'cycle',
+      back: true,
+    })
+    expect(markKeyAction(key({ key: 'F2' }))).toEqual({ kind: 'edit' })
+    expect(markKeyAction(key({ key: 'Enter' }))).toEqual({ kind: 'edit' })
+    expect(markKeyAction(key({ key: 'Enter', shiftKey: true }))).toBeNull()
+  })
+
   it('leaves other chords alone', () => {
     expect(markKeyAction(key({ key: 'z', ctrlKey: true }))).toBeNull()
-    expect(markKeyAction(key({ key: 'ArrowLeft', ctrlKey: true }))).toBeNull()
+    expect(markKeyAction(key({ key: 'ArrowLeft', ctrlKey: true, shiftKey: true }))).toBeNull()
+    expect(markKeyAction(key({ key: 'Tab', ctrlKey: true }))).toBeNull()
     expect(markKeyAction(key({ key: 'c' }))).toBeNull()
   })
 })
@@ -102,18 +142,23 @@ describe('copy and paste', () => {
     expect(source.slot).toBe('title')
   })
 
-  it('drops the guided-reading node when pasting onto another slide', () => {
-    const source: TrainingStepOverlay = { kind: 'emoji', glyph: '⭐', x: 10, y: 10, node_id: 'n1' }
+  it('pastes in place on another slide or after a cut, cascading each further paste', () => {
+    const source: TrainingStepOverlay = { kind: 'emoji', glyph: '⭐', x: 10, y: 10 }
     const home = page([source])
     const other = page()
     copyOverlays([source], home)
-    expect(placeOverlayCopies(home)[0]?.node_id).toBe('n1')
-    expect(placeOverlayCopies(other)[0]?.node_id).toBeUndefined()
+    expect(placeOverlayCopies(home).map((row) => row.x)).toEqual([13])
+    expect(placeOverlayCopies(home).map((row) => row.x)).toEqual([16])
+    expect(placeOverlayCopies(other).map((row) => row.x)).toEqual([10])
+    expect(placeOverlayCopies(other).map((row) => row.x)).toEqual([13])
+    copyOverlays([source], home, true)
+    expect(placeOverlayCopies(home).map((row) => row.x)).toEqual([10])
   })
 
-  it('never copies the slide topic panel', () => {
+  it('never copies the slide topic panel or the spotlight', () => {
     const topics: TrainingStepOverlay = { kind: 'topics', x: 10, y: 10 }
     expect(canCopyOverlay(topics)).toBe(false)
+    expect(canCopyOverlay({ kind: 'spotlight', x: 50, y: 50 })).toBe(false)
     expect(copyOverlays([topics])).toBe(false)
     expect(hasCopiedOverlay()).toBe(false)
     expect(placeOverlayCopies(page(), [topics])).toEqual([])

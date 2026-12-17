@@ -1,4 +1,4 @@
-/** One desktop tab per browser profile polls Kitty desktop pairing (BroadcastChannel). */
+/** One desktop tab per browser profile holds the Kitty wake stream (BroadcastChannel). */
 import { safeRandomUUID } from '@/utils/safeRandomUUID'
 
 const CHANNEL_NAME = 'mindgraph-kitty-desktop-poll-leader'
@@ -41,15 +41,39 @@ function isLeaderChannelMessage(value: unknown): value is LeaderChannelMessage {
 }
 
 /**
- * Returns teardown. Invokes ``onChange(true)`` when this tab should poll; ``false`` when follower.
- * Without BroadcastChannel support, always leader.
+ * This tab holds the wake stream when BroadcastChannel is missing.
+ * ``onChange(true)`` waits until after return. A sync callback re-enters the
+ * caller before it can store this teardown and overflows the stack.
+ */
+function bindAlwaysLeader(onChange: (isLeader: boolean) => void): () => void {
+  let announced = false
+  let disposed = false
+  queueMicrotask(() => {
+    if (disposed) {
+      return
+    }
+    announced = true
+    onChange(true)
+  })
+  return () => {
+    if (disposed) {
+      return
+    }
+    disposed = true
+    if (announced) {
+      onChange(false)
+    }
+  }
+}
+
+/**
+ * Returns teardown. Invokes ``onChange(true)`` when this tab should hold the wake stream;
+ * ``false`` when another tab holds it.
+ * Without BroadcastChannel support, this tab always holds it. That notice arrives after return.
  */
 export function createKittyDesktopPollLeader(onChange: (isLeader: boolean) => void): () => void {
   if (typeof BroadcastChannel === 'undefined') {
-    onChange(true)
-    return () => {
-      onChange(false)
-    }
+    return bindAlwaysLeader(onChange)
   }
 
   const tabId = safeRandomUUID()

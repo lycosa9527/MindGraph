@@ -192,6 +192,28 @@ describe('diagramExportContentBounds', () => {
     container.remove()
   })
 
+  it('includes an association curve that bows outside the node hull', () => {
+    const container = document.createElement('div')
+    mockClientRect(container, { left: 0, top: 0, width: 800, height: 600 })
+    const node = document.createElement('div')
+    node.className = 'vue-flow__node'
+    mockClientRect(node, { left: 120, top: 80, width: 160, height: 48 })
+    const curve = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+    curve.setAttribute('class', 'mg-association-stroke')
+    mockClientRect(curve, { left: 80, top: 40, width: 240, height: 140 })
+    container.append(node, curve)
+    document.body.appendChild(container)
+
+    const bounds = measureDiagramExportContentBounds(container, 8)
+    expect(bounds).toEqual({
+      left: 72,
+      top: 32,
+      width: 256,
+      height: 156,
+    })
+    container.remove()
+  })
+
   it('returns the same canvas when crop covers full image', () => {
     const source = document.createElement('canvas')
     source.width = 400

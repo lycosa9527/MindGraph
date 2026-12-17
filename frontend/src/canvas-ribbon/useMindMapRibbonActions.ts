@@ -139,10 +139,6 @@ export function useMindMapRibbonActions() {
     })
   }
 
-  function requestSnapshot(): void {
-    eventBus.emit('snapshot:requested', {})
-  }
-
   function recallSnapshot(versionNumber: number): void {
     eventBus.emit('snapshot:recall_requested', { versionNumber })
   }
@@ -256,7 +252,6 @@ export function useMindMapRibbonActions() {
     exportFormat,
     exportMenuItems: CANVAS_MINDMAP_EXPORT_MENU_ITEMS,
     requestWorksheetText,
-    requestSnapshot,
     restoreCurrentVersion,
     recallSnapshot,
     deleteSnapshot,

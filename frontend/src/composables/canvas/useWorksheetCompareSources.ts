@@ -9,6 +9,7 @@ import { CANVAS_LLM_MENU, canvasMenuModelDisplayName } from '@/config/canvasLlmM
 import { type WorksheetCompareSlot, worksheetCompareSlotKey } from '@/config/canvasWorksheetText'
 import { useSavedDiagramsStore } from '@/stores'
 import { useLLMResultsStore } from '@/stores/llmResults'
+import { formatInBeijing } from '@/utils/beijingClock'
 
 export type WorksheetCompareSourceOption = {
   value: string
@@ -59,7 +60,7 @@ export function useWorksheetCompareSources(enabled: Ref<boolean>) {
   const snapshotOptions = computed(() => {
     return snapshots.value.map((snap) => {
       const when = snap.created_at
-        ? new Date(snap.created_at).toLocaleString()
+        ? formatInBeijing(snap.created_at) || snap.created_at
         : `#${snap.version_number}`
       return {
         value: worksheetCompareSlotKey({

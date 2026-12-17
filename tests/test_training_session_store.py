@@ -45,6 +45,10 @@ class FakePipeline:
         """Queue an EXPIRE."""
         self.ops.append(("expire", key, ttl))
 
+    def sadd(self, key: str, *members: str) -> None:
+        """Queue an SADD."""
+        self.ops.append(("sadd", key, members))
+
     def delete(self, *keys: str) -> None:
         """Queue a DELETE."""
         self.ops.append(("delete", keys))
@@ -58,6 +62,8 @@ class FakePipeline:
                 await self.redis.hset(op[1], op[2], op[3])
             elif op[0] == "expire":
                 await self.redis.expire(op[1], op[2])
+            elif op[0] == "sadd":
+                await self.redis.sadd(op[1], *op[2])
             elif op[0] == "delete":
                 await self.redis.delete(*op[1])
         return [None] * len(self.ops)
@@ -76,6 +82,7 @@ class FakeRedis:
         self.values: dict[str, str] = {}
         self.hashes: dict[str, dict[str, str]] = {}
         self.published: list[tuple[str, str]] = []
+        self.sets: dict[str, set[str]] = {}
 
     async def get(self, key: str) -> Optional[str]:
         """Return a string value."""
@@ -179,6 +186,13 @@ class FakeRedis:
         """Pretend to set a TTL."""
         del key
         return bool(ttl)
+
+    async def sadd(self, key: str, *members: str) -> int:
+        """Add members to a set."""
+        bucket = self.sets.setdefault(key, set())
+        before = len(bucket)
+        bucket.update(str(member) for member in members)
+        return len(bucket) - before
 
     def pipeline(self, transaction: bool = False) -> FakePipeline:
         """Open a non-transactional pipeline."""

@@ -16,18 +16,23 @@ down_revision: Union[str, None] = "0076"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
-_TABLES = [table for table, _, _ in MINDMATE_COLLAB_TABLES]
+# The shared policy catalog also contains read cursors, created only in 0140.
+_TABLES = ("mindmate_collab_sessions", "mindmate_collab_messages")
 
 
 def upgrade() -> None:
+    """Enforce tenant policies on legacy collaboration sessions and messages."""
     bind = op.get_bind()
     if not sa.inspect(bind).has_table("mindmate_collab_sessions"):
         return
     for table, using_expr, check_expr in MINDMATE_COLLAB_TABLES:
+        if table not in _TABLES:
+            continue
         op.execute(sa.text(f'ALTER TABLE "{table}" ENABLE ROW LEVEL SECURITY'))
         op.execute(sa.text(f'ALTER TABLE "{table}" FORCE ROW LEVEL SECURITY'))
         _create_all_policy(table, f"{table}_tenant", using_expr, check_expr)
 
 
 def downgrade() -> None:
-    downgrade_policies_for_tables(_TABLES)
+    """Remove tenant policies from the two legacy collaboration tables."""
+    downgrade_policies_for_tables(list(_TABLES))

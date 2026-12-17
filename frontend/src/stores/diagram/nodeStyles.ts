@@ -29,20 +29,12 @@ import {
   resolveMindMapBranchNumberingPrefix,
 } from '@/utils/mindMapBranchNumbering'
 import { isSessionMindMapV2VisualDesignActive } from '@/utils/mindMapCanvasMode'
-import { resolveNodeShape } from '@/utils/nodeShapeStyle'
 import { restoreThinkingMapDefaultNodeColors } from '@/utils/thinkingMapNodePaint'
 
-import {
-  estimateNumberedBranchWidth,
-  estimateTopicNodeHeight,
-  estimateTopicNodeWidth,
-  measureNumberedBranchHeight,
-  measureNumberedBranchUnderlineHeight,
-} from '../specLoader/mindMap'
-import { learningSheetLayoutText } from '../specLoader/mindMapLearningSheet'
 import { estimateMindMapBranchSizes } from '../specLoader/mindMapNumberingEstimate'
 import { emitCtxEvent } from './events'
 import { snapshotMindMapCanvasBucket } from './mindMapCanvasModeSwitch'
+import { createMindMapBoxMeasurer } from './mindMapTextEditSize'
 import type { DiagramContext } from './types'
 
 export function useNodeStylesSlice(ctx: DiagramContext) {
@@ -85,47 +77,10 @@ export function useNodeStylesSlice(ctx: DiagramContext) {
     return node.type === 'topic' || node.type === 'center'
   }
 
-  function refreshMindMapNodeEstimatesAfterShapeChange(node: DiagramNode, nodeIndex: number): void {
-    if (!data.value?.nodes) return
-    const text = learningSheetLayoutText(node)
-    const mergedStyle = node.style
-
-    if (node.id === 'topic') {
-      data.value.nodes[nodeIndex] = {
-        ...node,
-        data: {
-          ...node.data,
-          estimatedWidth: estimateTopicNodeWidth(text, mergedStyle),
-          estimatedHeight: estimateTopicNodeHeight(text, mergedStyle),
-        },
-      }
-      ctx.mindMapTopicActualWidth.value = null
-    } else {
-      const numberMap = mindMapBranchNumberMapFromData(data.value)
-      const prefix = numberMap.get(node.id) ?? ''
-      const newShape = resolveNodeShape(mergedStyle, true)
-      const freshHeight =
-        newShape === 'underline'
-          ? measureNumberedBranchUnderlineHeight(text, prefix, node.id, mergedStyle)
-          : measureNumberedBranchHeight(text, prefix, node.id, mergedStyle)
-      data.value.nodes[nodeIndex] = {
-        ...node,
-        data: {
-          ...node.data,
-          estimatedWidth: estimateNumberedBranchWidth(text, prefix, node.id, mergedStyle),
-          estimatedHeight: freshHeight,
-        },
-      }
-    }
-
-    delete ctx.nodeDimensions.value[node.id]
-    delete ctx.mindMapNodeWidths.value[node.id]
-    delete ctx.mindMapNodeHeights.value[node.id]
-  }
-
   function applyMindMapDiagramStyleShapes(diagramStyleId: MindMapDiagramStyleId): void {
-    const nodes = data.value?.nodes
-    if (!nodes?.length) return
+    if (!data.value?.nodes.length) return
+    const nodes = data.value.nodes
+    const measure = createMindMapBoxMeasurer(data.value)
 
     const preset = getMindMapDiagramStyleById(diagramStyleId)
     let shapeChanged = false
@@ -142,8 +97,15 @@ export function useNodeStylesSlice(ctx: DiagramContext) {
         nodeShape: shape,
       }
       const updated = { ...node, style: mergedStyle }
-      nodes[nodeIndex] = updated
-      refreshMindMapNodeEstimatesAfterShapeChange(updated, nodeIndex)
+      const { width, height } = measure(updated)
+      nodes[nodeIndex] = {
+        ...updated,
+        data: { ...node.data, estimatedWidth: width, estimatedHeight: height },
+      }
+      if (node.id === 'topic') ctx.mindMapTopicActualWidth.value = null
+      delete ctx.nodeDimensions.value[node.id]
+      delete ctx.mindMapNodeWidths.value[node.id]
+      delete ctx.mindMapNodeHeights.value[node.id]
     })
 
     if (shapeChanged) {

@@ -320,7 +320,7 @@ async def login_by_xz(request: Request, token: Optional[str] = None):
                         logger.error("Bayi SSO: could not create or reuse the userId")
                         return RedirectResponse(url=_BAYI_SSO_FALLBACK_REDIRECT, status_code=303)
                     try:
-                        await user_cache.cache_user(bayi_user)
+                        await user_cache.cache_user_if_absent(bayi_user)
                     except REDIS_ERRORS as cache_err:
                         logger.debug(
                             "Failed to cache user after error recovery: %s",

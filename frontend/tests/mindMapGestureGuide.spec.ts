@@ -4,7 +4,8 @@ import type { CanvasInputMode } from '@/config/canvasInputMode'
 import { gestureGuideHint, gestureGuideRowsForMode } from '@/config/mindMapGestureGuide'
 
 const SLASH = ['slashDelete', 'slashSibling']
-const BOARD_SHORTCUTS = ['resetZoom', 'slideSwipe', 'undoRedo', 'tools']
+const BOARD_SHORTCUTS = ['resetZoom', 'slideSwipe']
+const RETIRED_SHORTCUTS = ['undoRedo', 'tools']
 
 describe('mindMapGestureGuide', () => {
   it('lists one column per segment and hides board shortcuts elsewhere', () => {
@@ -14,6 +15,7 @@ describe('mindMapGestureGuide', () => {
       const ids = rows.map((row) => row.id)
       expect(ids).toContain('dragDrop')
       expect(ids).toContain('pan')
+      expect(ids.includes('fitView')).toBe(mode !== 'mouse')
       expect(ids).not.toContain('rotate')
       expect(ids).not.toContain('slashChild')
       for (const row of rows) {
@@ -29,10 +31,11 @@ describe('mindMapGestureGuide', () => {
       } else {
         for (const id of BOARD_SHORTCUTS) expect(ids).not.toContain(id)
       }
+      for (const id of RETIRED_SHORTCUTS) expect(ids).not.toContain(id)
     }
   })
 
-  it('says one-finger pan on mobile and two-finger pan on laptop and the board', () => {
+  it('says one-finger pan on mobile and wheel or two-finger pan on laptop and the board', () => {
     const pan = (mode: CanvasInputMode) => {
       const row = gestureGuideRowsForMode(mode).find((item) => item.id === 'pan')
       if (!row) throw new Error('missing pan row')
@@ -40,7 +43,30 @@ describe('mindMapGestureGuide', () => {
     }
     expect(pan('mouse')).toBe('canvas.gestureGuide.panHintMouse')
     expect(pan('mobile')).toBe('canvas.gestureGuide.panHintMobile')
-    expect(pan('laptop')).toBe('canvas.gestureGuide.panHint')
-    expect(pan('board')).toBe('canvas.gestureGuide.panHint')
+    expect(pan('laptop')).toBe('canvas.gestureGuide.panHintWithWheel')
+    expect(pan('board')).toBe('canvas.gestureGuide.panHintWithWheel')
+  })
+
+  it('matches clicks, long-press drags, and wheel zoom to the mode that does them', () => {
+    const hint = (mode: CanvasInputMode, id: string) => {
+      const row = gestureGuideRowsForMode(mode).find((item) => item.id === id)
+      if (!row) throw new Error(`missing ${id} for ${mode}`)
+      return gestureGuideHint(row, mode)
+    }
+    expect(hint('mouse', 'tap')).toBe('canvas.gestureGuide.tapHintMouse')
+    expect(hint('laptop', 'tap')).toBe('canvas.gestureGuide.tapHint')
+    expect(hint('board', 'tap')).toBe('canvas.gestureGuide.tapHint')
+    expect(hint('mouse', 'editNode')).toBe('canvas.gestureGuide.editNodeHintMouse')
+    expect(hint('board', 'editNode')).toBe('canvas.gestureGuide.editNodeHint')
+    expect(hint('mouse', 'contextMenu')).toBe('canvas.gestureGuide.contextMenuHintMouse')
+    expect(hint('mobile', 'contextMenu')).toBe('canvas.gestureGuide.contextMenuHint')
+    expect(hint('board', 'contextMenu')).toBe('canvas.gestureGuide.contextMenuHint')
+    expect(hint('mouse', 'pinch')).toBe('canvas.gestureGuide.pinchHintMouse')
+    expect(hint('laptop', 'pinch')).toBe('canvas.gestureGuide.pinchHintLaptop')
+    expect(hint('board', 'pinch')).toBe('canvas.gestureGuide.pinchHintLaptop')
+    expect(hint('mobile', 'pinch')).toBe('canvas.gestureGuide.pinchHint')
+    expect(hint('mouse', 'dragDrop')).toBe('canvas.gestureGuide.dragDropHintLaptop')
+    expect(hint('board', 'dragDrop')).toBe('canvas.gestureGuide.dragDropHintTouch')
+    expect(hint('mobile', 'dragDrop')).toBe('canvas.gestureGuide.dragDropHintTouch')
   })
 })

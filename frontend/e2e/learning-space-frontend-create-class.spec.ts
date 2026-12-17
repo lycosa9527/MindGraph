@@ -5,9 +5,7 @@ import path from 'node:path'
 /**
  * Superadmin: create class + import students on /learning-space (not /admin).
  *
- * Mint (repo root, backend on :9527):
- *   python scripts/mint_playwright_ls_superadmin_storage.py
- * Run from frontend/e2e:
+ * Run from frontend/e2e with a logged-in superadmin storage file:
  *   PLAYWRIGHT_STORAGE_STATE=.auth/superadmin.json PLAYWRIGHT_BASE_URL=http://127.0.0.1:41732 \
  *     node node_modules/@playwright/test/cli.js test learning-space-frontend-create-class.spec.ts
  */
@@ -55,7 +53,7 @@ test.describe('学习空间前端创建班级与导入学生', () => {
   test.beforeAll(() => {
     if (!fs.existsSync(path.resolve(storageStatePath))) {
       throw new Error(
-        `缺少超级管理员 storage：${storageStatePath}。请运行 python scripts/mint_playwright_ls_superadmin_storage.py`,
+        `缺少超级管理员 storage：${storageStatePath}。设置 PLAYWRIGHT_STORAGE_STATE 为已登录超级管理员会话。`,
       )
     }
   })

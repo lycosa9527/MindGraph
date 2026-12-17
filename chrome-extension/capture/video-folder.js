@@ -86,9 +86,11 @@
   /**
    * @param {string} url
    * @param {string} name
+   * @param {{ onFile?: (declared: number) => void, onBytes?: (count: number) => void }} [hooks]
    * @returns {Promise<void>}
    */
-  async function streamUrl(url, name) {
+  async function streamUrl(url, name, hooks) {
+    const note = hooks || {};
     const controller = new AbortController();
     let timer = setTimeout(() => controller.abort(), STALL_MS);
     const arm = () => {
@@ -119,6 +121,8 @@
         await res.body.cancel();
         throw new Error("VIDEO_MP4_FAILED");
       }
+      const declared = Number(res.headers.get("content-length") || "0");
+      const known = Number.isFinite(declared) && declared > 0 ? declared : 0;
       const reader = res.body.getReader();
       let checked = false;
       while (true) {
@@ -133,8 +137,14 @@
             await reader.cancel();
             throw new Error("VIDEO_MP4_FAILED");
           }
+          if (typeof note.onFile === "function") {
+            note.onFile(known);
+          }
         }
         await writable.write(step.value);
+        if (typeof note.onBytes === "function") {
+          note.onBytes(step.value.byteLength);
+        }
       }
       if (!checked) {
         throw new Error("VIDEO_MP4_FAILED");
@@ -318,9 +328,10 @@
    * @param {string} audioUrl
    * @param {string} filename
    * @param {boolean} saveAs
+   * @param {{ onFile?: (declared: number) => void, onBytes?: (count: number) => void }} [hooks]
    * @returns {Promise<void>}
    */
-  async function saveCombined(videoUrl, audioUrl, filename, saveAs) {
+  async function saveCombined(videoUrl, audioUrl, filename, saveAs, hooks) {
     const stamp = Date.now();
     const videoName = `mg-video-${stamp}-0`;
     const audioName = audioUrl ? `mg-video-${stamp}-1` : "";
@@ -329,12 +340,12 @@
       throw new Error("VIDEO_MP4_FAILED");
     }
     try {
-      await streamUrl(videoUrl, videoName);
+      await streamUrl(videoUrl, videoName, hooks);
       if (!audioUrl) {
         await publishFile(videoName, filename, saveAs);
         return;
       }
-      await streamUrl(audioUrl, audioName);
+      await streamUrl(audioUrl, audioName, hooks);
       await muxStored(videoName, audioName, outName);
       await removeOpfs(videoName);
       await removeOpfs(audioName);

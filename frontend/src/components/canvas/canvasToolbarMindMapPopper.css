@@ -10,6 +10,8 @@
 }
 
 .mm-toolbar-popper--pro-content.el-popper {
+  /* Above canvas node chrome (5000). Element Plus writes z-index inline. */
+  z-index: 5100 !important;
   padding: 10px !important;
 }
 

@@ -31,7 +31,7 @@ const emit = defineEmits<{
   'update:busy': [busy: boolean]
 }>()
 
-const { t, currentLanguage } = useLanguage()
+const { t, promptLanguage } = useLanguage()
 const notify = useNotifications()
 const aiLevelStore = useAiContentLevelStore()
 const classroomStore = useMindClassroomStore()
@@ -158,8 +158,7 @@ async function startSlideJob(reuse: boolean): Promise<void> {
   starting.value = true
   pollGeneration += 1
   try {
-    const lang =
-      currentLanguage.value === 'zh' || currentLanguage.value.startsWith('zh') ? 'zh' : 'en'
+    const lang = promptLanguage.value
     const created = await enqueueMindClassroomJob({
       mode: 'slide_deck',
       diagram_id: props.diagramId,

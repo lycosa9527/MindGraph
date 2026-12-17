@@ -319,6 +319,11 @@ export function useDiagramAutoSave(options: UseDiagramAutoSaveOptions = {}) {
     if (!canPerformDiagramSave(buildSaveEligibility(saveOpts))) {
       return { ok: false, result: { saved: false, reason: 'skipped_guards' } }
     }
+    const tryFlag = route.query.interactTry
+    const tryingOut = tryFlag === '1' || (Array.isArray(tryFlag) && tryFlag[0] === '1')
+    if (tryingOut) {
+      return { ok: false, result: { saved: false, reason: 'skipped_guards' } }
+    }
     if (consecutiveSaveFailures >= MAX_CONSECUTIVE_SAVE_FAILURES) {
       return { ok: false, result: { saved: false, reason: 'error' } }
     }

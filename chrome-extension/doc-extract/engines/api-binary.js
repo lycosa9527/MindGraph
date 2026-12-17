@@ -77,16 +77,21 @@
         throw new Error("SMARTEDU_URL_INVALID");
       }
       postProgress("collecting");
-      const token = await resolveSmartEduToken(tabId, options && options.smarteduToken);
-      const authHeaders = MindGraphDocExtract.buildSmartEduAuthHeaders(token);
-      const meta = await MindGraphDocExtract.fetchSmartEduMetadata(
-        parsed.detailUrl,
-        authHeaders,
-        parsed.classHourId,
-      );
-      let assets = meta.assets;
-      if (options && options.smarteduAssets && options.smarteduAssets.length) {
-        assets = options.smarteduAssets;
+      const listed = options && Array.isArray(options.smarteduAssets) ? options.smarteduAssets : [];
+      const imageOnly = listed.length > 0 && listed.every((asset) => asset && asset.localKind === "page-images");
+      const token = imageOnly ? "" : await resolveSmartEduToken(tabId, options && options.smarteduToken);
+      if (!imageOnly && typeof MindGraphDocExtract.ensureSmartEduSigningSession === "function") {
+        await MindGraphDocExtract.ensureSmartEduSigningSession(tabId, token);
+      }
+      let assets = listed;
+      if (!assets.length) {
+        const authHeaders = MindGraphDocExtract.buildSmartEduAuthHeaders(token);
+        const meta = await MindGraphDocExtract.fetchSmartEduMetadata(
+          parsed.detailUrl,
+          authHeaders,
+          parsed.classHourId,
+        );
+        assets = meta.assets;
       }
       if (!assets.length) {
         throw new Error("SMARTEDU_NO_ASSETS");
@@ -95,7 +100,12 @@
       const downloads = await MindGraphDocExtract.downloadSmartEduAssets(
         assets,
         token,
-        () => {},
+        (done, total, label) => {
+          if (label === "page") {
+            postProgress("pages", { done, total });
+          }
+        },
+        tabId,
       );
       if (downloads.length === 1) {
         return downloads[0];

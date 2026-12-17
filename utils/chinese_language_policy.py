@@ -156,6 +156,15 @@ def coerce_generation_language(language: str, *text_fragments: str) -> str:
     return _language_without_simplified(lang, *text_fragments)
 
 
+def coerce_secondary_language(secondary: Any, primary: str) -> str | None:
+    """Second diagram language under the task policy. Same as the first means single-language."""
+    raw = str(secondary or "").strip()
+    if not raw:
+        return None
+    lang = coerce_generation_language(raw)
+    return None if lang == canonical_generation_language(primary) else lang
+
+
 def sse_data(payload: Any) -> str:
     """SSE data line with Simplified glyphs rewritten when the account forbids them."""
     return f"data: {json.dumps(guard_user_visible(payload))}\n\n"

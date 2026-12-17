@@ -1,6 +1,9 @@
+import { diagramRendersInLayoutCanvas } from '@/config/trainingDiagramFrame'
+import { pruneNodeAnims } from '@/config/trainingElementAnims'
 import { tableSize } from '@/config/trainingInsert'
 import type { TrainingPageKey } from '@/config/trainingPages'
 import { TRAINING_ROLE_WIDTH_DEFAULT, isTrainingRoleId } from '@/config/trainingRoles'
+import { regionToBox, slideLayoutDef } from '@/config/trainingSlideLayouts'
 import {
   TRAINING_TEXT_HEIGHT_DEFAULT,
   TRAINING_TEXT_SIZE_DEFAULT,
@@ -13,13 +16,22 @@ export function blankPageStep(position: number): TrainingCourseStep {
   return {
     position,
     type: 'page',
-    page_key: 'mindgraph',
+    page_key: null,
     pull_users: true,
     diagram_type: null,
     topic_options: [],
     overlays: [],
     notes: '',
   }
+}
+
+/** Leave an app page for an empty slide. A diagram slide is already blank. */
+export function applyBlankSlide(step: TrainingCourseStep): void {
+  step.page_key = null
+  if (step.type === 'canvas') step.type = 'page'
+  step.diagram_type = null
+  pruneNodeAnims(step, [])
+  pruneTrainingFocus(step)
 }
 
 export function blankSlideStep(position: number): TrainingCourseStep {
@@ -59,6 +71,25 @@ export function insertStepsAt(
   return at
 }
 
+const stepUids = new WeakMap<TrainingCourseStep, number>()
+let nextUid = 1
+
+/** Stable identity for a slide object, including slides the server has not saved yet. */
+export function trainingStepUid(step: TrainingCourseStep): number {
+  let uid = stepUids.get(step)
+  if (!uid) {
+    uid = nextUid
+    nextUid += 1
+    stepUids.set(step, uid)
+  }
+  return uid
+}
+
+/** Gives a restored slide object the identity of the slide it replaces. */
+export function adoptTrainingStepUid(step: TrainingCourseStep, uid: number): void {
+  stepUids.set(step, uid)
+}
+
 /** A fresh copy of a slide. The server gives it its own id on the next save. */
 export function cloneTrainingStep(step: TrainingCourseStep): TrainingCourseStep {
   const copy = JSON.parse(JSON.stringify(step)) as TrainingCourseStep
@@ -96,9 +127,20 @@ export function pruneTrainingFocus(step: TrainingCourseStep): void {
   if (step.focus_key && !options.some((item) => item.key === step.focus_key)) {
     step.focus_key = null
   }
-  if (step.ui_lock === 'mindgraph-language' && step.page_key !== 'mindgraph') {
-    step.ui_lock = null
+}
+
+/** Opens this diagram on the slide canvas. A type change drops the previous picture. */
+export function placeTrainingDiagram(step: TrainingCourseStep, diagramType: string): void {
+  const type = diagramType === 'mind_map' ? 'mindmap' : diagramType
+  if (step.diagram_type !== type) {
+    step.diagram_spec = null
+    pruneNodeAnims(step, [])
   }
+  applyPageKey(step, 'canvas')
+  step.diagram_type = type
+  if (!diagramRendersInLayoutCanvas(type)) return
+  const region = slideLayoutDef(step.layout)?.region
+  step.diagram_box = region ? regionToBox(region) : null
 }
 
 export function applyPageKey(step: TrainingCourseStep, key: TrainingPageKey): void {
@@ -109,6 +151,7 @@ export function applyPageKey(step: TrainingCourseStep, key: TrainingPageKey): vo
   } else if (step.type === 'canvas') {
     step.type = 'page'
     step.diagram_type = null
+    pruneNodeAnims(step, [])
   }
   pruneTrainingFocus(step)
 }
@@ -116,20 +159,6 @@ export function applyPageKey(step: TrainingCourseStep, key: TrainingPageKey): vo
 export function applyModalKey(step: TrainingCourseStep, key: string | null): void {
   step.modal_key = key || null
   pruneTrainingFocus(step)
-}
-
-export function canvasDiagramTypeFromFocusKey(key: string): string | null {
-  if (!key.startsWith('diagram-')) return null
-  const type = key.slice('diagram-'.length)
-  return type === 'mind_map' ? 'mindmap' : type
-}
-
-export function applyDiagramCardStep(step: TrainingCourseStep, focusKey: string): boolean {
-  const type = canvasDiagramTypeFromFocusKey(focusKey)
-  if (!type) return false
-  applyPageKey(step, 'canvas')
-  step.diagram_type = type
-  return true
 }
 
 export function addOverlay(
@@ -242,6 +271,19 @@ export function removeCourseOverlay(
   return true
 }
 
+/** Drop or clear the on-slide 主题 card so the saved choices can be picked. */
+export function syncTopicsCard(step: TrainingCourseStep): void {
+  const hasChoices = (step.topic_options || []).some((row) => (row.label || '').trim())
+  const overlays = step.overlays || []
+  const hasCard = overlays.some((row) => row.kind === 'topics')
+  if (!hasChoices) {
+    if (hasCard) step.overlays = overlays.filter((row) => row.kind !== 'topics')
+    return
+  }
+  if (hasCard) return
+  addOverlay(step, 'topics', { x: 16, y: 14 })
+}
+
 function placeTopicsOverlay(step: TrainingCourseStep, extra: Partial<TrainingStepOverlay>): void {
   const overlays = step.overlays || []
   const keep = overlays.find((row) => row.kind === 'topics')
@@ -283,18 +325,15 @@ export function stepSpotlight(step: TrainingCourseStep): TrainingStepOverlay | u
 export function trainingCourseWriteBody(
   title: string,
   description: string,
-  steps: TrainingCourseStep[],
-  status = 'ready'
+  steps: TrainingCourseStep[]
 ): {
   title: string
   description: string
-  status: string
   steps: TrainingCourseStep[]
 } {
   return {
     title,
     description,
-    status,
     steps: steps.map((step, index) => {
       const next = { ...step, position: index }
       const overlays = next.overlays || []
@@ -310,12 +349,9 @@ export function trainingCourseWriteBody(
       delete next.asset_url
       delete next.thumb_url
       delete next.voice_url
+      delete next.glasses_voice_url
       delete next.music_url
-      if (next.interact) {
-        const interact = { ...next.interact }
-        delete interact.play_index
-        next.interact = interact
-      }
+      next.full_canvas = Boolean(step.full_canvas)
       next.overlays = (next.overlays || []).map((row) => {
         const copy = { ...row }
         delete copy.src
@@ -335,7 +371,6 @@ export function trainingCourseFingerprint(
   return JSON.stringify({
     title: body.title,
     description: body.description,
-    status: body.status,
     steps: body.steps.map((step) => ({
       ...step,
       id: undefined,
@@ -351,6 +386,8 @@ function copySavedStepMeta(to: TrainingCourseStep, from: TrainingCourseStep): vo
   if (from.asset_url && !to.asset_url) to.asset_url = from.asset_url
   if (from.voice_asset_id) to.voice_asset_id = from.voice_asset_id
   if (from.voice_url) to.voice_url = from.voice_url
+  if (from.glasses_voice_asset_id) to.glasses_voice_asset_id = from.glasses_voice_asset_id
+  if (from.glasses_voice_url) to.glasses_voice_url = from.glasses_voice_url
   if (from.music_asset_id) to.music_asset_id = from.music_asset_id
   if (from.music_url) to.music_url = from.music_url
 }

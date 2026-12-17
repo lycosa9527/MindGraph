@@ -1,3 +1,5 @@
+import { beijingWallClock } from '@/utils/beijingClock'
+
 export type RoadmapColumn = 'now' | 'next' | 'later' | 'shipped'
 
 export interface RoadmapItem {
@@ -30,12 +32,22 @@ function targetOrder(value: string): number {
   return Number(match[1]) * 12 + Number(match[2])
 }
 
+function shiftMonth(
+  year: number,
+  monthIndex: number,
+  offset: number
+): { year: number; month: number } {
+  const index = year * 12 + monthIndex + offset
+  return { year: Math.floor(index / 12), month: (index % 12) + 1 }
+}
+
 export function roadmapTargetOptions(selected = '', anchor = new Date()): string[] {
-  const start = new Date(anchor.getFullYear(), anchor.getMonth() - 3, 1)
+  const wall = beijingWallClock(anchor)
+  const start = shiftMonth(Number(wall.year), Number(wall.month) - 1, -3)
   const options: string[] = []
   for (let offset = 0; offset < 18; offset += 1) {
-    const date = new Date(start.getFullYear(), start.getMonth() + offset, 1)
-    options.push(`${date.getFullYear()}年${date.getMonth() + 1}月`)
+    const date = shiftMonth(start.year, start.month - 1, offset)
+    options.push(`${date.year}年${date.month}月`)
   }
   if (TARGET_PATTERN.test(selected) && !options.includes(selected)) {
     options.push(selected)

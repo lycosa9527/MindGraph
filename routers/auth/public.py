@@ -92,7 +92,7 @@ async def get_auth_mode():
 @router.get("/organizations")
 async def list_organizations(
     _public_org_rls: None = Depends(bind_public_org_list_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
     Get list of all organizations (public endpoint for registration)

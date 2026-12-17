@@ -48,6 +48,20 @@ def test_explicit_migration_url_app_is_ignored(monkeypatch):
     assert users.count(urls.ROLE_APP) == 0
 
 
+def test_admin_fallback_targets_application_database(monkeypatch):
+    """The admin URL often names the postgres maintenance database."""
+    monkeypatch.setenv("PG_ADMIN_URL", "postgresql://admin@localhost/postgres")
+    candidates = urls.migration_url_candidates("postgresql://mindgraph_app@localhost/tenant")
+    assert {make_url(url).database for url, _ in candidates} == {"tenant"}
+
+
+def test_explicit_wrong_database_is_rejected(monkeypatch):
+    """Never migrate another database and report success to this application."""
+    monkeypatch.setenv("DATABASE_MIGRATION_URL", "postgresql://mindgraph_migrate@localhost/other")
+    with pytest.raises(ValueError, match="same database"):
+        urls.migration_url_candidates("postgresql://mindgraph_app@localhost/tenant")
+
+
 def test_url_for_dotenv_strips_driver_suffix():
     """Test url for dotenv strips driver suffix."""
     raw = "postgresql+psycopg://mindgraph_user:pw@localhost:5432/mindgraph"

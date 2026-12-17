@@ -348,6 +348,51 @@ describe("platform films", () => {
       performance: { getEntriesByType() { return []; } },
     })).toContain("itag=140");
   });
+
+  it("reads the soundtrack field each Chinese player actually publishes", () => {
+    const haokan = media.collectLessonTarget({
+      location: { hostname: "haokan.baidu.com", href: "https://haokan.baidu.com/v?vid=1" },
+      __PRELOADED_STATE__: {
+        curVideoMeta: {
+          html5_playurl: "https://baijiahao.baidu.com/s?id=1",
+          playurl: "https://vdept3.bdstatic.com/clip.mp4?auth_key=1",
+        },
+      },
+    });
+    expect(haokan).toBe("https://vdept3.bdstatic.com/clip.mp4?auth_key=1");
+    const acfun = media.collectLessonTarget({
+      location: { hostname: "www.acfun.cn", href: "https://www.acfun.cn/v/ac1" },
+      videoInfo: {
+        currentVideoInfo: {
+          ksPlayJson: JSON.stringify({
+            adaptationSet: [{ representation: [{ url: "https://tx-safety-video.acfun.cn/film.m3u8?pkey=1" }] }],
+          }),
+        },
+      },
+    });
+    expect(acfun).toBe("https://tx-safety-video.acfun.cn/film.m3u8?pkey=1");
+    const qq = media.collectLessonTarget({
+      location: { hostname: "v.qq.com", href: "https://v.qq.com/x/page/abc.html" },
+      __VINFO_DATA__: { playInfo: { url: "https://video.qq.com/clip.mp4" } },
+    });
+    expect(qq).toBe("https://video.qq.com/clip.mp4");
+    const mango = media.collectSaveTarget({
+      location: { hostname: "www.mgtv.com", href: "https://www.mgtv.com/b/1/2.html" },
+      VIDEOINFO: { stream: { url: "https://cdn.mgtv.com/clip.m3u8" } },
+    });
+    expect(mango.saveKind).toBe("hls");
+    expect(mango.saveVideoUrl).toBe("https://cdn.mgtv.com/clip.m3u8");
+    const kuaishou = media.collectLessonTarget({
+      location: { hostname: "www.kuaishou.com", href: "https://www.kuaishou.com/short-video/abc" },
+      __APOLLO_STATE__: { photo: { playurl: "https://v.kuaishou.com/clip.mp4" } },
+    });
+    expect(kuaishou).toBe("https://v.kuaishou.com/clip.mp4");
+    const iqiyi = media.collectLessonTarget({
+      location: { hostname: "www.iqiyi.com", href: "https://www.iqiyi.com/v_1.html" },
+      QiyiPlayerProphetData: { video: { url: "https://cache.video.iqiyi.com/clip.mp4" } },
+    });
+    expect(iqiyi).toBe("https://cache.video.iqiyi.com/clip.mp4");
+  });
 });
 
 describe("h264 and av1 on any page", () => {
@@ -444,6 +489,158 @@ describe("common player APIs", () => {
         '<script>"url":"https:\\/\\/v1.pinimg.com\\/videos\\/720p\\/clip.mp4"</script>',
       );
       expect(pin.saveVideoUrl).toBe("https://v1.pinimg.com/videos/720p/clip.mp4");
+    } finally {
+      globalThis.fetch = previous;
+    }
+  });
+});
+
+describe("watch pages", () => {
+  const urls = loadModule("capture/video-platform-url.js", "MindGraphVideoPlatformUrl");
+
+  it("counts a player page as a video and leaves the homepage alone", () => {
+    const pages = [
+      ["youtube.com", "https://www.youtube.com/watch?v=jNQXAC9IVRw", true],
+      ["youtube.com", "https://www.youtube.com/", false],
+      ["youtu.be", "https://youtu.be/jNQXAC9IVRw", true],
+      ["www.tiktok.com", "https://www.tiktok.com/@name/video/123456789012345", true],
+      ["www.douyin.com", "https://www.douyin.com/video/123456789012", true],
+      ["vimeo.com", "https://vimeo.com/76979871", true],
+      ["www.dailymotion.com", "https://www.dailymotion.com/video/x8k1k0a", true],
+      ["www.bilibili.com", "https://www.bilibili.com/video/BV1eJs86MEnX/", true],
+      ["v.qq.com", "https://v.qq.com/x/cover/abc/def.html", true],
+      ["v.youku.com", "https://v.youku.com/v_show/id_XMz.html", true],
+      ["www.iqiyi.com", "https://www.iqiyi.com/v_abc.html", true],
+      ["haokan.baidu.com", "https://haokan.baidu.com/v?vid=1", true],
+      ["www.acfun.cn", "https://www.acfun.cn/v/ac1", true],
+      ["www.mgtv.com", "https://www.mgtv.com/b/1/2.html", true],
+      ["www.kuaishou.com", "https://www.kuaishou.com/short-video/abc", true],
+      ["www.ixigua.com", "https://www.ixigua.com/7123456789012345678", true],
+      ["weibo.com", "https://weibo.com/tv/show/1", true],
+      ["v.redd.it", "https://v.redd.it/abc123", true],
+      ["www.reddit.com", "https://www.reddit.com/r/videos/comments/abc", false],
+      ["www.twitch.tv", "https://www.twitch.tv/name/clip/FunnyClip", true],
+      ["www.twitch.tv", "https://www.twitch.tv/name", false],
+      ["www.loom.com", "https://www.loom.com/share/abcdef", true],
+      ["streamable.com", "https://streamable.com/abc123", true],
+      ["www.instagram.com", "https://www.instagram.com/reel/abc/", true],
+      ["www.instagram.com", "https://www.instagram.com/", false],
+    ];
+    pages.forEach((item) => {
+      expect(urls.isWatchHref(item[0], item[1]), item[1]).toBe(item[2]);
+    });
+  });
+});
+
+describe("bilibili nano player", () => {
+  const bili = loadModule("capture/video-bilibili.js", "MindGraphVideoBilibili");
+  loadModule("capture/video-media.js", "MindGraphVideoMedia");
+
+  it("hashes the playurl signature", () => {
+    expect(bili.md5("abc")).toBe("900150983cd24fb0d6963f7d28e17f72");
+    const signed = bili.signQuery(
+      { bvid: "BV1eJs86MEnX", cid: 43743119654, qn: 80, fnver: 0, fnval: 4048, fourk: 1 },
+      "2590160e9f5142d4a501feda0490f3bd",
+      "34ba9c5c4a824b368e9c053be34016bd",
+      1796571572,
+    );
+    expect(signed).toContain("bvid=BV1eJs86MEnX");
+    expect(signed).toContain("wts=1796571572");
+    expect(signed).toMatch(/w_rid=[0-9a-f]{32}$/);
+  });
+
+  it("treats a BV watch page as a video when the player has not published a soundtrack", () => {
+    expect(bili.isWatchPage("www.bilibili.com", { bvid: "BV1eJs86MEnX", cid: 43743119654 }, "/video/BV1eJs86MEnX/")).toBe(true);
+    expect(bili.isWatchPage("www.bilibili.com", null, "/video/BV1eJs86MEnX/")).toBe(true);
+    expect(bili.isWatchPage("example.com", { bvid: "BV1eJs86MEnX", cid: 1 }, "/video/BV1eJs86MEnX/")).toBe(false);
+  });
+
+  it("keeps the audio segment the player already requested", () => {
+    const played = bili.pickPlayedDash([
+      "https://upos.bilivideo.com/a-1-80.m4s?deadline=1",
+      "https://upos.bilivideo.com/a-1-30232.m4s?deadline=1",
+      "https://upos.bilivideo.com/a-1-30280.m4s?deadline=1",
+      "https://upos.bilivideo.com/a-1-80.m4s?deadline=1&range=0-100",
+    ]);
+    expect(played.audioUrl).toBe("https://upos.bilivideo.com/a-1-30280.m4s?deadline=1");
+    expect(played.videoUrl).toBe("https://upos.bilivideo.com/a-1-80.m4s?deadline=1");
+  });
+
+  it("loads a Vimeo or Dailymotion film when the page has not published one", async () => {
+    const platforms = loadModule("capture/video-platforms.js", "MindGraphVideoPlatforms");
+    const previous = globalThis.fetch;
+    globalThis.fetch = async (url) => {
+      const text = String(url);
+      if (text.includes("player.vimeo.com")) {
+        return {
+          ok: true,
+          json: async () => ({
+            request: {
+              files: {
+                progressive: [{ url: "https://vod.akamaized.net/720.mp4", height: 720, mime: "video/mp4" }],
+              },
+            },
+          }),
+        };
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          qualities: {
+            380: [{ type: "video/mp4", url: "https://cdn.example/380.mp4" }],
+            720: [{ type: "video/mp4", url: "https://cdn.example/720.mp4" }],
+          },
+        }),
+      };
+    };
+    try {
+      const vimeo = await platforms.collectSaveAsync({
+        location: { hostname: "vimeo.com", href: "https://vimeo.com/76979871" },
+      });
+      expect(vimeo.saveVideoUrl).toBe("https://vod.akamaized.net/720.mp4");
+      const daily = await platforms.collectSaveAsync({
+        location: { hostname: "www.dailymotion.com", href: "https://www.dailymotion.com/video/x8k1k0a" },
+      });
+      expect(daily.saveVideoUrl).toBe("https://cdn.example/720.mp4");
+    } finally {
+      globalThis.fetch = previous;
+    }
+  });
+
+  it("asks Bilibili for the soundtrack when the page has no __playinfo__", async () => {
+    const previous = globalThis.fetch;
+    globalThis.fetch = async (url) => {
+      expect(String(url)).toContain("https://api.bilibili.com/x/player/wbi/playurl?");
+      expect(String(url)).toContain("bvid=BV1eJs86MEnX");
+      expect(String(url)).toContain("w_rid=");
+      return {
+        ok: true,
+        json: async () => ({
+          code: 0,
+          data: {
+            dash: {
+              video: [{ id: 80, height: 1080, bandwidth: 2000, codecs: "avc1.640032", baseUrl: "https://cdn.example/1080.m4s" }],
+              audio: [{ id: 30280, bandwidth: 192, baseUrl: "https://cdn.example/high.m4s" }],
+            },
+          },
+        }),
+      };
+    };
+    try {
+      const film = await bili.collectFilm({
+        __INITIAL_STATE__: {
+          bvid: "BV1eJs86MEnX",
+          cid: 43743119654,
+          defaultWbiKey: {
+            wbiImgKey: "2590160e9f5142d4a501feda0490f3bd",
+            wbiSubKey: "34ba9c5c4a824b368e9c053be34016bd",
+          },
+        },
+        performance: { getEntriesByType: () => [] },
+      });
+      expect(film.saveKind).toBe("dash");
+      expect(film.saveAudioUrl).toBe("https://cdn.example/high.m4s");
+      expect(film.saveVideoUrl).toBe("https://cdn.example/1080.m4s");
     } finally {
       globalThis.fetch = previous;
     }

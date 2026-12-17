@@ -13,6 +13,11 @@ from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 import config.database as database_bootstrap
+from models.domain.auth import Organization, User
+from models.domain.diagram_shares import DiagramShare
+from models.domain.diagrams import Diagram
+from models.domain.organization_oauth_config import OrganizationOauthConfig
+from models.domain.workshop_chat import DirectMessage
 from utils.db.rls_context import RlsContext, rls_async_session, scoped_rls_context
 
 pytestmark = pytest.mark.skipif(
@@ -63,67 +68,25 @@ async def _cleanup() -> None:
         await session.commit()
 
 
-async def _insert_teacher(session: AsyncSession, phone: str, org_id: int) -> int:
-    user_id = (
-        await session.execute(
-            text(
-                """
-                INSERT INTO users (
-                    phone, password_hash, name, organization_id, role, created_at,
-                    login_password_set, allows_simplified_chinese, email_login_whitelisted_from_cn
-                )
-                VALUES (
-                    :phone, 'hash', 'RLS tighten test', :org_id, 'teacher',
-                    now() AT TIME ZONE 'utc', false, true, false
-                )
-                RETURNING id
-                """
-            ),
-            {"phone": phone, "org_id": org_id},
-        )
-    ).scalar_one()
-    return int(user_id)
-
-
 async def _insert_seed(session: AsyncSession) -> _Seed:
-    org_id = (
-        await session.execute(
-            text(
-                "INSERT INTO organizations (code, name, created_at, is_active, school_tier) "
-                "VALUES (:code, 'RLS tighten test', now() AT TIME ZONE 'utc', true, 'trial') RETURNING id"
-            ),
-            {"code": _CODE},
-        )
-    ).scalar_one()
-    viewer_id = await _insert_teacher(session, _PHONES[0], org_id)
-    owner_id = await _insert_teacher(session, _PHONES[1], org_id)
-    peer_id = await _insert_teacher(session, _PHONES[2], org_id)
-    await session.execute(
-        text(
-            "INSERT INTO diagrams (id, user_id, title, diagram_type, spec) "
-            "VALUES (:d, :owner, 'RLS tighten', 'mindmap', '{}'::jsonb)"
-        ),
-        {"d": _DIAGRAM_ID, "owner": owner_id},
+    org = Organization(code=_CODE, name="RLS tighten test")
+    session.add(org)
+    await session.flush()
+    teachers = [
+        User(phone=phone, password_hash="hash", name="RLS tighten test", organization_id=org.id, role="teacher")
+        for phone in _PHONES
+    ]
+    session.add_all(teachers)
+    await session.flush()
+    viewer, owner, peer = teachers
+    session.add_all(
+        [
+            Diagram(id=_DIAGRAM_ID, user_id=owner.id, title="RLS tighten", diagram_type="mindmap", spec={}),
+            DirectMessage(sender_id=owner.id, recipient_id=peer.id, content="private"),
+            OrganizationOauthConfig(organization_id=org.id, dingtalk_login_app_secret="secret"),
+        ]
     )
-    await session.execute(
-        text(
-            """
-            INSERT INTO direct_messages (
-                sender_id, recipient_id, content, message_type, is_read, is_deleted, created_at
-            )
-            VALUES (:owner, :peer, 'private', 'text', false, false, now() AT TIME ZONE 'utc')
-            """
-        ),
-        {"owner": owner_id, "peer": peer_id},
-    )
-    await session.execute(
-        text(
-            "INSERT INTO organization_oauth_configs (organization_id, dingtalk_login_app_secret) "
-            "VALUES (:org_id, 'secret')"
-        ),
-        {"org_id": org_id},
-    )
-    return _Seed(org_id=int(org_id), viewer_id=viewer_id, owner_id=owner_id, peer_id=peer_id)
+    return _Seed(org_id=org.id, viewer_id=viewer.id, owner_id=owner.id, peer_id=peer.id)
 
 
 @pytest_asyncio.fixture(name="seed")
@@ -138,6 +101,7 @@ async def fixture_seed() -> AsyncIterator[_Seed]:
         yield seed
     finally:
         await _cleanup()
+        await database_bootstrap.async_engine.dispose()
 
 
 async def _count(ctx: RlsContext, sql: str, params: Mapping[str, object]) -> int:
@@ -159,10 +123,11 @@ async def test_same_school_teacher_cannot_read_unshared_diagram(seed: _Seed) -> 
 @pytest.mark.asyncio
 async def test_share_grants_read_but_not_write(seed: _Seed) -> None:
     """A share recipient can open the diagram but cannot change it."""
-    await _system_exec(
-        "INSERT INTO diagram_shares (diagram_id, grantee_user_id, shared_by_user_id) VALUES (:d, :v, :o)",
-        {"d": _DIAGRAM_ID, "v": seed.viewer_id, "o": seed.owner_id},
-    )
+    async with rls_async_session(RlsContext.system_bootstrap()) as session:
+        session.add(
+            DiagramShare(diagram_id=_DIAGRAM_ID, grantee_user_id=seed.viewer_id, shared_by_user_id=seed.owner_id)
+        )
+        await session.commit()
     viewer = _teacher(seed.viewer_id, seed.org_id)
     assert await _count(viewer, _DIAGRAM_COUNT, {"d": _DIAGRAM_ID}) == 1
     async with rls_async_session(viewer) as session:

@@ -27,7 +27,7 @@ router = APIRouter(tags=["doc-summary"])
 async def delete_document(
     document_id: int,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Delete a source that belongs to a Document Summary package."""
     ks_service = KnowledgeSpaceService(db, current_user.id)

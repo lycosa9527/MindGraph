@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Rename Tencent diarization slots. Menu merges a mistaken talker into another;
+ * Rename speaker slots. Menu merges a mistaken talker into another;
  * delete restores the default 说话人1 / 2 / 3 label (extra slots fold back).
  */
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'

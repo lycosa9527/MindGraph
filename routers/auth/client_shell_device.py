@@ -77,7 +77,7 @@ async def get_client_shell(
     request: Request,
     response: Response,
     _current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Return this browser's locked shell."""
     device_id = _device_id_for_request(request, response)
@@ -102,7 +102,7 @@ async def put_client_shell(
     request: Request,
     response: Response,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """Store this browser's shell with the signed-in user and device id."""
     device_id = _device_id_for_request(request, response)

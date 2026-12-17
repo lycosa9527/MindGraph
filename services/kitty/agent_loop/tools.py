@@ -50,7 +50,11 @@ from services.kitty.agent_loop.results import (
     ui_result_content,
 )
 from services.kitty.routing.stacked_job import utterance_has_stacked_job
-from services.kitty.context.messaging import resolve_voice_interaction_language, send_kitty_ws_action
+from services.kitty.context.messaging import (
+    resolve_voice_interaction_language,
+    resolve_voice_output_language,
+    send_kitty_ws_action,
+)
 from services.kitty.diagram.hub_bridge import try_sync_voice_diagram_to_hub
 from services.kitty.infra.desktop.kitty_desktop_wake_fanout import publish_kitty_selection_update
 from services.kitty.infra.desktop.kitty_voice_command_fanout import fanout_voice_command_from_session
@@ -309,11 +313,11 @@ async def dispatch_loop_tool(
 ) -> ToolDispatchResult:
     """Resolve identity, then Bus / UI / clarify. Never fake structural applied."""
     if name == "author_spec":
-        lang = resolve_voice_interaction_language(session_context)
         payload = await dispatch_author_spec(
             voice_session_id,
             arguments_json=arguments_json,
-            lang=lang,
+            lang=resolve_voice_interaction_language(session_context),
+            output_language=resolve_voice_output_language(session_context),
         )
         return ToolDispatchResult(
             payload=payload,

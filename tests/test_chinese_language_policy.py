@@ -9,6 +9,7 @@ from services.infrastructure.utils.log_user_context import bind_log_user, reset_
 from services.mind_classroom.prompts.mastery_prompts import build_axis_contract_block
 from utils.chinese_language_policy import (
     coerce_generation_language,
+    coerce_secondary_language,
     effective_language_for_thinking_user,
     guard_json_text,
     guard_user_visible,
@@ -17,6 +18,7 @@ from utils.chinese_language_policy import (
     user_allows_simplified_chinese,
 )
 from utils.prompt_locale import append_traditional_output_rule, output_language_instruction
+from utils.prompt_output_languages import prompt_output_language_code
 
 
 def _overseas() -> SimpleNamespace:
@@ -91,3 +93,24 @@ def test_classroom_contract_asks_for_traditional_only_for_zh_hant() -> None:
     simplified = build_axis_contract_block({"language": "zh", "diagram_type": "mindmap"})
     assert "繁體中文" in traditional
     assert "繁體中文" not in simplified
+
+
+def test_english_language_names_map_to_registry_codes() -> None:
+    """The MindMate chatflow forwards mg_output_language_name, so names must work like codes."""
+    assert prompt_output_language_code("Japanese ") == "ja"
+    assert prompt_output_language_code("Traditional Chinese") == "zh-hant"
+    assert prompt_output_language_code("simplified chinese") == "zh"
+    assert prompt_output_language_code("ja") == "ja"
+    assert prompt_output_language_code("Klingon") is None
+
+
+def test_overseas_second_diagram_language_is_traditional() -> None:
+    """Dual-language diagrams swap a zh second language for zh-hant, or drop it when it matches."""
+    token = bind_log_user(_overseas())
+    try:
+        assert coerce_secondary_language("zh", "en") == "zh-hant"
+        assert coerce_secondary_language("zh", "zh-hant") is None
+        assert coerce_secondary_language("en", coerce_generation_language("zh")) == "en"
+    finally:
+        reset_log_user(token)
+    assert coerce_secondary_language("zh", "en") == "zh"

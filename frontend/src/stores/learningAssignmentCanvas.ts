@@ -1,12 +1,12 @@
 /**
  * Learning-assignment canvas context (student homework mode on /canvas).
  */
-import { computed, ref, type InjectionKey } from 'vue'
+import { type InjectionKey, computed, ref } from 'vue'
 
 import { defineStore } from 'pinia'
 
-import { assignmentAllowsResubmit } from '@/composables/learningSpace/lsHelpers'
 import { parseHomeworkAssignmentId } from '@/composables/learningSpace/homeworkCanvasRoutePlan'
+import { assignmentAllowsResubmit } from '@/composables/learningSpace/lsHelpers'
 import { useAuthStore } from '@/stores/auth'
 import {
   type LearningAiPermissions,
@@ -18,7 +18,8 @@ import {
 export const MG_LEARNING_ASSIGNMENT_STORAGE_KEY = 'mg_learning_assignment_id'
 
 /** Persist the open homework diagram before the submission snapshot is taken. */
-export const homeworkCanvasFlushKey: InjectionKey<() => Promise<void>> = Symbol('homeworkCanvasFlush')
+export const homeworkCanvasFlushKey: InjectionKey<() => Promise<void>> =
+  Symbol('homeworkCanvasFlush')
 
 const GRANULAR_KEYS = [
   'topic_generate',
@@ -52,6 +53,9 @@ export const useLearningAssignmentCanvasStore = defineStore('learningAssignmentC
   const loadError = ref<string | null>(null)
   /** True after the bound homework diagram is on the canvas; blocks premature autosave. */
   const draftHydrated = ref(false)
+  /** Joins overlapping activate() calls so a second caller waits for the same fetch. */
+  let pendingActivation: { id: number; generation: number; promise: Promise<void> } | null = null
+  let activationGeneration = 0
 
   const isActive = computed(() => assignmentId.value != null)
   const isSubmitted = computed(() => assignment.value?.submission?.status === 'submitted')
@@ -83,24 +87,38 @@ export const useLearningAssignmentCanvasStore = defineStore('learningAssignmentC
   }
 
   async function activate(id: number): Promise<void> {
-    const sameOpen = assignmentId.value === id
-    assignmentId.value = id
-    writeAssignmentId(id)
-    if (!sameOpen) {
-      draftHydrated.value = false
-    }
-    loading.value = true
-    loadError.value = null
+    if (pendingActivation?.id === id) return pendingActivation.promise
+    if (assignmentId.value === id && assignment.value != null && !loading.value) return
+    const generation = activationGeneration + 1
+    activationGeneration = generation
+    const promise = (async () => {
+      const sameOpen = assignmentId.value === id
+      assignmentId.value = id
+      writeAssignmentId(id)
+      if (!sameOpen) {
+        draftHydrated.value = false
+      }
+      loading.value = true
+      loadError.value = null
+      try {
+        const res = await fetchAssignmentAiPermissions(id)
+        if (generation !== activationGeneration) return
+        permissions.value = res.ai_permissions
+        assignment.value = res.assignment
+      } catch (err) {
+        if (generation !== activationGeneration) return
+        loadError.value = err instanceof Error ? err.message : 'load failed'
+        permissions.value = null
+        assignment.value = null
+      } finally {
+        if (generation === activationGeneration) loading.value = false
+      }
+    })()
+    pendingActivation = { id, generation, promise }
     try {
-      const res = await fetchAssignmentAiPermissions(id)
-      permissions.value = res.ai_permissions
-      assignment.value = res.assignment
-    } catch (err) {
-      loadError.value = err instanceof Error ? err.message : 'load failed'
-      permissions.value = null
-      assignment.value = null
+      await promise
     } finally {
-      loading.value = false
+      if (pendingActivation?.promise === promise) pendingActivation = null
     }
   }
 
@@ -109,10 +127,13 @@ export const useLearningAssignmentCanvasStore = defineStore('learningAssignmentC
   }
 
   function clear(): void {
+    activationGeneration += 1
+    pendingActivation = null
     assignmentId.value = null
     assignment.value = null
     permissions.value = null
     loadError.value = null
+    loading.value = false
     draftHydrated.value = false
     returnPath.value = '/learning-space'
     writeAssignmentId(null)
@@ -121,6 +142,8 @@ export const useLearningAssignmentCanvasStore = defineStore('learningAssignmentC
   async function bindDraftDiagram(diagramId: string, opts?: { force?: boolean }): Promise<void> {
     const id = assignmentId.value
     if (id == null || !diagramId) return
+    if (pendingActivation?.id === id) await pendingActivation.promise
+    if (assignmentId.value !== id) return
     if (!opts?.force && !draftHydrated.value) return
     if (assignment.value?.submission?.diagram_id === diagramId) return
     const updated = await bindStudentDraftDiagram(id, diagramId)

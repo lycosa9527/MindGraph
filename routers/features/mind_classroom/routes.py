@@ -145,7 +145,7 @@ async def start_classroom_job(
     body: ClassroomJobRequest,
     request: Request,
     current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> dict[str, Any]:
     """Create a lecture job and enqueue Celery."""
     await assert_student_ai_capability(db, current_user, request, "mind_classroom")

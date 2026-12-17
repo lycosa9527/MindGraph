@@ -78,7 +78,10 @@ import {
   confirmMindmateSeminarLeave,
   confirmMindmateSeminarStop,
 } from '@/utils/mindmateSeminarConfirm'
-import { seminarFolderErrorKey, uploadSeminarBackgroundFile } from '@/utils/mindmateSeminarFolder'
+import {
+  seminarFileFailureMessage,
+  uploadSeminarBackgroundFile,
+} from '@/utils/mindmateSeminarFolder'
 import {
   addSeminarGroupMembers,
   removeSeminarGroupMember,
@@ -169,7 +172,7 @@ const emit = defineEmits<{
 // Computed for mode checks
 const isFullpageMode = computed(() => props.mode === 'fullpage')
 
-const { promptLanguage, t } = useLanguage()
+const { t } = useLanguage()
 const notify = useNotifications()
 const authStore = useAuthStore()
 const diagramStore = useDiagramStore()
@@ -198,7 +201,6 @@ const isTypingTitle = ref(false)
 
 // Use MindMate composable for SSE streaming
 const mindMate = useMindMate({
-  language: promptLanguage.value,
   onError: (error) => {
     notify.error(error)
   },
@@ -533,6 +535,7 @@ async function continueSavedSeminar(): Promise<void> {
       session_id?: string
       expires_at?: string | null
     }
+    applyThinkingCoinMutation(extractThinkingCoinsFooter(data as Record<string, unknown>))
     if (!data.code) {
       notify.errorKey('mindmate.collabStartFailed')
       return
@@ -863,7 +866,7 @@ async function uploadBriefResources(sessionId: string, files: File[]): Promise<b
       }
     }
     if (lastError != null) {
-      notify.errorKey(seminarFolderErrorKey(lastError))
+      notify.error(seminarFileFailureMessage(lastError, 'upload'))
       return false
     }
   }

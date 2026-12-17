@@ -21,6 +21,7 @@ import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import { CANVAS_OVERLAY_Z } from '@/config/uiConfig'
 import { loadLayoutForPreset } from '@/i18n/keyboardLayoutForUiLocale'
 import { useUIStore } from '@/stores/ui'
+import { isTeacherOffline } from '@/teacher/runtime'
 import { isEditableTextField } from '@/utils/virtualKeyboardChrome'
 import {
   hideSystemVirtualKeyboard,
@@ -44,6 +45,7 @@ const emit = defineEmits<{
 const { t } = useLanguage()
 const notify = useNotifications()
 const diagramStore = useDiagramSession()
+const teacherOffline = isTeacherOffline()
 const { language: uiLanguage } = storeToRefs(useUIStore())
 
 const keyboardMountRef = ref<HTMLDivElement | null>(null)
@@ -319,7 +321,10 @@ function closePanel(): void {
     <div
       v-show="modelValue"
       class="virtual-keyboard-dock pointer-events-none fixed inset-x-0 bottom-0 flex justify-center pb-[env(safe-area-inset-bottom,0px)] px-2"
-      :style="{ zIndex: CANVAS_OVERLAY_Z.VIRTUAL_KEYBOARD }"
+      :style="{
+        zIndex: CANVAS_OVERLAY_Z.VIRTUAL_KEYBOARD,
+        bottom: teacherOffline ? '40px' : undefined,
+      }"
       :aria-hidden="!modelValue"
     >
       <div

@@ -49,7 +49,7 @@ import {
   promptSeminarBackgroundRename,
   rememberSeminarBackgroundFile,
   renameSeminarBackgroundFile,
-  seminarFolderErrorKey,
+  seminarFileFailureMessage,
 } from '@/utils/mindmateSeminarFolder'
 import { isSeminarFaceChatFile } from '@/utils/seminarFaceChatDocument'
 
@@ -202,7 +202,7 @@ async function renameArtifact(file: SeminarBackgroundFile): Promise<void> {
     bumpSeminarFolderReload()
   } catch (error) {
     showRenamedArtifact(file, previous)
-    notify.errorKey(seminarFolderErrorKey(error))
+    notify.error(seminarFileFailureMessage(error, 'rename'))
   }
 }
 
@@ -212,7 +212,7 @@ async function pinArtifact(file: SeminarBackgroundFile): Promise<void> {
     upsertSeminarServerArtifact(saved)
     bumpSeminarFolderReload()
   } catch (error) {
-    notify.errorKey(seminarFolderErrorKey(error))
+    notify.error(seminarFileFailureMessage(error, 'pin'))
   }
 }
 
@@ -235,7 +235,7 @@ async function deleteArtifact(file: SeminarBackgroundFile): Promise<void> {
     if (error === 'cancel' || error === 'close') {
       return
     }
-    notify.errorKey(seminarFolderErrorKey(error))
+    notify.error(seminarFileFailureMessage(error, 'delete'))
   }
 }
 

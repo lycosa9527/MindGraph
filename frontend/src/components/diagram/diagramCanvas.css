@@ -117,11 +117,24 @@
   display: block !important;
 }
 
-/* Mobile / e-blackboard: browser must not scroll; custom touch owns pan/pinch */
+/* Mobile / e-blackboard: browser must not scroll; custom touch owns pan/pinch.
+ * iOS treats a still finger as text selection unless the callout is off. */
 .diagram-canvas.canvas-touch,
 .diagram-canvas.canvas-touch .vue-flow__viewport,
-.diagram-canvas.canvas-touch .vue-flow__node {
+.diagram-canvas.canvas-touch .vue-flow__node,
+.diagram-canvas.canvas-touch .inline-edit-display {
   touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.diagram-canvas.canvas-touch .inline-edit-input,
+.diagram-canvas.canvas-touch textarea,
+.diagram-canvas.canvas-touch input {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
 }
 
 /* Keep marquee hidden — touch pan/pinch owns the gesture */
@@ -632,7 +645,7 @@ html.mg-export-capturing .ls-session-bar {
   --_dp-d: 10px;
   --_dp-g: 8px;
   --_dp-p: calc(var(--_dp-d) + var(--_dp-g));
-  --_dp-w: 4px;
+  --_dp-w: 3px;
   --_dp-c: #3b82f6;
   /* `workshop-ants` keyframes read `--_ea-p`; alias so drop-preview marches correctly */
   --_ea-p: var(--_dp-p);

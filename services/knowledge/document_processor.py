@@ -44,10 +44,13 @@ _document_processor_state = _DocumentProcessorState()
 # Try to import language detection library
 _langdetect_fn: Any = None
 _langdetect_available = False
+_langdetect_errors = FILE_IO_ERRORS
 try:
     from langdetect import detect as _langdetect_detect
+    from langdetect.lang_detect_exception import LangDetectException
 
     _langdetect_fn = _langdetect_detect
+    _langdetect_errors += (LangDetectException,)
     _langdetect_available = True
 except ImportError:
     logger.warning("[DocumentProcessor] langdetect not available, language detection disabled")
@@ -436,7 +439,7 @@ class DocumentProcessor:
             lang_code = _langdetect_fn(sample)
             logger.debug("[DocumentProcessor] Detected language: %s", lang_code)
             return lang_code
-        except FILE_IO_ERRORS as exc:
+        except _langdetect_errors as exc:
             logger.debug("[DocumentProcessor] Language detection failed: %s", exc)
             return None
 

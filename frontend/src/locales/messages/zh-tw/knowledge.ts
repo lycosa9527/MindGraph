@@ -20,4 +20,4 @@ export default {
   'knowledge.pipelineBadge.wiki.notYet': '未開始',
   'knowledge.pipelineBadge.wiki.pending': '進行中',
   'knowledge.pipelineBadge.wiki.complete': '已完成',
-} as const
+}

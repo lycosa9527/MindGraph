@@ -31,17 +31,6 @@ def _use_cluster_hash_tags() -> bool:
     return os.getenv("COLLAB_REDIS_HASH_TAGS", "1") not in ("0", "false", "False", "")
 
 
-def collab_hash_tags_enabled() -> bool:
-    """
-    True when ``COLLAB_REDIS_HASH_TAGS=1`` so per-code keys share a cluster slot.
-
-    Callers that issue ``MULTI/EXEC`` across ``live_spec``, ``snapshot_seq``,
-    and ``live_changed_keys`` must use ``transaction=True`` only when this is
-    true (otherwise use non-transactional pipelines on Redis Cluster).
-    """
-    return _use_cluster_hash_tags()
-
-
 def _tag(value: Any) -> str:
     """Return ``{value}`` when cluster hash tags are enabled, else ``value``."""
     s = str(value)
@@ -287,21 +276,21 @@ def _decode_bytes(val: Any) -> str:
 # ---------------------------------------------------------------------------
 
 
-async def purge_online_collab_redis_keys(redis: Any, code: str) -> None:
+async def purge_online_collab_redis_keys(redis: Any, code: str, diagram_id: str) -> bool:
     """
     Remove all Redis keys for a workshop code.
 
     Steps:
       1. Read the session-meta hash (1 round-trip) to resolve org_id / visibility
          so the correct registry SET entry can be removed.
-      2. Pipeline-delete same-slot per-code keys.
+      2. Unlink same-slot per-code keys only for the expected diagram.
       3. Separately clean global indexes (ZSET/registry SETs). Those keys do not
          share the room hash slot on Redis Cluster, so they must not be included
          in the same MULTI/EXEC as tagged room keys.
-      3. Scan-delete per-user mutation_idle keys (requires scan; not pipelinable).
+      4. Scan-delete per-user mutation_idle keys (requires scan; not pipelinable).
     """
     if not redis:
-        return
+        return False
 
     meta: dict = {}
     try:
@@ -314,39 +303,43 @@ async def purge_online_collab_redis_keys(redis: Any, code: str) -> None:
     bound_raw = _decode_bytes(meta.get(b"bound_org_ids") or meta.get("bound_org_ids"))
 
     per_code_keys = [
+        code_to_diagram_key(code),
+        live_spec_key(code),
+        live_changed_keys_key(code),
         session_key(code),
         session_meta_key(code),
         diagram_key(code),
         participants_key(code),
-        code_to_diagram_key(code),
-        live_spec_key(code),
-        live_changed_keys_key(code),
         live_last_db_flush_key(code),
         live_flush_pending_key(code),
         room_last_collab_activity_key(code),
         room_idle_warning_sent_key(code),
         room_idle_kick_lock_key(code),
-        destroy_lock_key(code),
         snapshot_key(code),
         snapshot_seq_key(code),
         snapshot_leader_key(code),
         tombstones_key(code),
-        session_closing_key(code),
         live_write_lock_key(code),
         f"mg:ws:workshop:editors:{_tag(code)}",
         f"mg:ws:workshop:editors_h:{_tag(code)}",
     ]
-    try:
-        async with redis.pipeline(transaction=_use_cluster_hash_tags()) as pipe:
-            pipe.delete(*per_code_keys)
-            await pipe.execute()
-    except (RedisError, OSError, RuntimeError, TypeError) as exc:
-        logger.warning(
-            "[OnlineCollabRedisKeys] purge pipeline error code=%s: %s — per-key fallback",
-            code,
-            exc,
-        )
-        await _purge_keys_per_key_fallback(redis, per_code_keys)
+    # Never retry a failed ownership check with unconditional per-key deletes.
+    # The caller holds both leases until global index cleanup is finished.
+    removed = await redis.eval(
+        """
+        local owner = redis.call('GET', KEYS[1])
+        if owner and owner ~= ARGV[1] then return 0 end
+        if not owner and redis.call('EXISTS', KEYS[2], KEYS[3]) > 0 then return 0 end
+        redis.call('UNLINK', unpack(KEYS))
+        return 1
+        """,
+        len(per_code_keys),
+        *per_code_keys,
+        diagram_id,
+    )
+    if not removed:
+        logger.warning("[OnlineCollabRedisKeys] Refusing stale purge code=%s diagram=%s", code, diagram_id)
+        return False
 
     await _purge_global_indexes(redis, code, org_id_str, visibility, bound_raw)
 
@@ -369,6 +362,8 @@ async def purge_online_collab_redis_keys(redis: Any, code: str) -> None:
             code,
             exc,
         )
+
+    return True
 
 
 async def _purge_global_indexes(
@@ -441,24 +436,6 @@ async def _purge_unknown_org_registries(
             code,
             exc,
         )
-
-
-async def _purge_keys_per_key_fallback(redis: Any, keys: list) -> None:
-    """
-    Delete each key individually using UNLINK.
-
-    Used when the cluster returns MOVED for a multi-key pipeline command
-    (i.e., when hash tags are off and keys span multiple slots).
-    """
-    for key in keys:
-        try:
-            await redis.unlink(key)
-        except (RedisError, OSError, RuntimeError, TypeError, AttributeError) as exc:
-            logger.debug("[OnlineCollabRedisKeys] per-key UNLINK failed key=%s: %s", key, exc)
-            try:
-                await redis.delete(key)
-            except (RedisError, OSError, RuntimeError, TypeError, AttributeError):
-                pass
 
 
 async def _pipelined_unlink(redis: Any, keys: list) -> None:

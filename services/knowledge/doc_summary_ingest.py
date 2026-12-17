@@ -16,34 +16,36 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from contextlib import nullcontext
 from pathlib import Path
 from typing import Any, Dict, Optional
+from zipfile import BadZipFile
 
-from sqlalchemy import and_, select
+from sqlalchemy import and_, delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from models.domain.knowledge_space import DocumentBatch, KnowledgeDocument, KnowledgeSpace
+from models.domain.knowledge_space import DocumentBatch, KnowledgeDocument
 from services.knowledge.doc_summary_limits import (
     DOC_SUMMARY_MAX_FILE_BYTES,
     DocSummaryContentTooLongError,
     DocSummaryStorageConflictError,
     content_exceeds_model_input,
 )
+from services.knowledge.doc_summary_recovery import EXTRACT_INTERRUPTED, expire_abandoned_extracts, extract_heartbeat
 from services.knowledge.doc_summary_storage import (
     build_storage_metadata,
     cache_extracted_text,
     clear_package_redis,
     delete_extracted_content,
-    fetch_extracted_markdown,
     fetch_extracted_markdown_cached,
     new_object_id,
-    set_package_extract_progress,
-    set_package_status,
     store_extracted_markdown,
 )
 from services.knowledge.doc_summary_temp import remove_job_dir, write_upload_temp
+from services.knowledge.document_cleanup import DocumentCleanup, lock_package, lock_sources
 from services.knowledge.document_filenames import insert_unique_named_row
 from services.knowledge.document_processor import DocumentProcessor
+from services.knowledge.document_quota import ensure_space
 from services.knowledge.legacy_office_convert import convert_legacy_office, is_legacy_office_mime
 from services.redis.redis_distributed_lock import DistributedLock
 from services.utils.error_types import DATABASE_ERRORS, FILE_IO_ERRORS, REDIS_ERRORS
@@ -67,6 +69,7 @@ _STAGE_PERCENT = {
 }
 
 _DOC_SUMMARY_INGEST_ERRORS: tuple[type[Exception], ...] = (
+    BadZipFile,
     ImportError,
     AttributeError,
     KeyError,
@@ -119,9 +122,12 @@ class DocSummaryIngestService:
             raise ValueError("Document Summary extract already in progress")
         ready = False
         try:
-            documents = await self._package_documents(package_id)
+            documents = await self.list_package_documents(package_id)
             if any(document.status == "processing" for document in documents):
-                raise ValueError("Document Summary extract already in progress")
+                await expire_abandoned_extracts(self.db, owner_package=(self.user_id, package_id))
+                documents = await self.list_package_documents(package_id)
+                if any(document.status == "processing" for document in documents):
+                    raise ValueError("Document Summary extract already in progress")
             ready = True
             return lock
         finally:
@@ -164,17 +170,15 @@ class DocSummaryIngestService:
             except OSError:
                 pass
 
-        job_dir, job_file = write_upload_temp(
-            user_id=self.user_id,
-            package_id=package_id,
-            file_name=safe_name,
-            content=content,
-        )
-
         lock = await self._begin_exclusive_ingest(package_id)
         try:
-            await self._replace_existing_sources(package_id)
-            space = await self._ensure_space()
+            space = await ensure_space(self.db, self.user_id)
+            job_dir, job_file = write_upload_temp(
+                user_id=self.user_id,
+                package_id=package_id,
+                file_name=safe_name,
+                content=content,
+            )
 
             def _build_processing(name: str) -> KnowledgeDocument:
                 return KnowledgeDocument(
@@ -188,6 +192,7 @@ class DocSummaryIngestService:
                     processing_progress_percent=_STAGE_PERCENT["starting"],
                     batch_id=package_id,
                     doc_metadata={
+                        "doc_summary_lite": True,
                         "ingest_source": "upload",
                         "temp_job_dir": str(job_dir),
                         "temp_source_path": str(job_file),
@@ -198,7 +203,6 @@ class DocSummaryIngestService:
         finally:
             await lock.release()
 
-        await set_package_extract_progress(package_id, "processing", "starting", _STAGE_PERCENT["starting"])
         await release_open_transaction(self.db)
 
         asyncio.create_task(
@@ -240,10 +244,6 @@ class DocSummaryIngestService:
         safe_title = safe_upload_basename(title or source_kind or "source")
         lock = await self._begin_exclusive_ingest(package_id)
         try:
-            await set_package_status(package_id, "processing")
-            skip_replace = source_kind == "voice_notes"
-            if skip_replace:
-                await self._replace_sources_by_kind(package_id, "voice_notes")
             return await self.persist_extracted(
                 package_id=package_id,
                 markdown=text,
@@ -254,11 +254,7 @@ class DocSummaryIngestService:
                 page_url=page_url,
                 language=language,
                 extra_metadata=extra_metadata,
-                skip_replace=skip_replace,
             )
-        except _DOC_SUMMARY_INGEST_ERRORS:
-            await set_package_status(package_id, "failed")
-            raise
         finally:
             await lock.release()
 
@@ -278,23 +274,24 @@ class DocSummaryIngestService:
         if not self.is_doc_summary_package(package):
             raise ValueError("Package is not a Document Summary session")
 
-        documents = await self._package_documents(package_id)
+        documents = await self.list_package_documents(package_id)
         candidates: list[dict[str, Any]] = []
         for document in documents:
             if document.status != "completed":
                 continue
-            meta = document.doc_metadata or {}
+            meta = dict(document.doc_metadata or {})
             if ingest_source and meta.get("ingest_source") != ingest_source:
                 continue
-            candidates.append({"document_id": int(document.id), "meta": dict(meta)})
+            meta.setdefault("source_filename", document.file_name)
+            candidates.append({"document_id": int(document.id), "meta": meta})
         return candidates
 
     @staticmethod
     async def read_candidates_markdown(
         package_id: int,
         candidates: list[dict[str, Any]],
-    ) -> Optional[str]:
-        """Fetch markdown from Redis/COS using DB-collected candidates (no DB).
+    ) -> tuple[str, dict[str, Any]] | None:
+        """Return markdown with the matching candidate metadata (no DB).
 
         Raises :class:`DocSummaryStorageConflictError` with ``document_id`` when
         Postgres claims a blob that is missing — callers reconcile in a short session.
@@ -303,8 +300,8 @@ class DocSummaryIngestService:
             raw_meta = entry.get("meta")
             meta: dict[str, Any] = raw_meta if isinstance(raw_meta, dict) else {}
             text = await fetch_extracted_markdown_cached(package_id, meta)
-            if text and text.strip():
-                return text.strip()
+            if text is not None:
+                return text.strip(), meta
             if DocSummaryIngestService._metadata_claims_extract_blob(meta):
                 doc_id_raw = entry.get("document_id")
                 document_id = int(doc_id_raw) if doc_id_raw is not None else None
@@ -319,56 +316,49 @@ class DocSummaryIngestService:
         self,
         package_id: int,
         document_id: int,
+        object_id: str | None,
     ) -> None:
-        """Owner-scoped reconcile for a known document id after COS miss."""
-        documents = await self._package_documents(package_id)
-        document = next((row for row in documents if int(row.id) == int(document_id)), None)
-        if document is None:
-            raise ValueError(f"Document {document_id} not found in package {package_id}")
-        await self.reconcile_missing_extract(package_id, document)
+        """Only remove the same confirmed-missing reference, never its replacement."""
+        if not object_id:
+            raise OSError("Cannot reconcile an extract without an immutable object ID")
+        try:
+            package = await lock_package(self.db, self.user_id, package_id)
+            if not self.is_doc_summary_package(package):
+                raise ValueError("Package is not a Document Summary session")
+            document = await self.db.scalar(
+                select(KnowledgeDocument)
+                .where(
+                    KnowledgeDocument.id == document_id,
+                    KnowledgeDocument.batch_id == package_id,
+                    KnowledgeDocument.status == "completed",
+                )
+                .with_for_update()
+                .execution_options(populate_existing=True)
+            )
+            if not document or (document.doc_metadata or {}).get("object_id") != object_id:
+                raise OSError("Document Summary source changed during read")
+            await self.db.delete(document)
+            await self.db.commit()
+        except DATABASE_ERRORS:
+            await self.db.rollback()
+            raise
+        logger.warning(
+            "[DocSummary] Removed missing extract package=%s doc=%s object=%s", package_id, document_id, object_id
+        )
+        await clear_package_redis(package_id, object_id)
 
-    async def fetch_package_markdown(self, package_id: int) -> Optional[str]:
-        """Return extracted markdown for the owned doc_summary package.
-
-        Loads extract metadata in the current session, releases the open
-        transaction before COS/Redis I/O, then reconciles on PG/COS mismatch.
-        """
-        candidates = await self.list_completed_extract_candidates(package_id)
+    async def fetch_package_extract(
+        self, package_id: int, ingest_source: str | None = None
+    ) -> tuple[str, dict[str, Any]] | None:
+        """Read content and its metadata from the same snapshot, outside the SQL transaction."""
+        candidates = await self.list_completed_extract_candidates(package_id, ingest_source)
         await release_open_transaction(self.db)
         try:
             return await self.read_candidates_markdown(package_id, candidates)
         except DocSummaryStorageConflictError as exc:
-            if exc.document_id is None:
-                raise
-            await self.reconcile_conflict_document(package_id, exc.document_id)
+            if exc.document_id is not None:
+                await self.reconcile_conflict_document(package_id, exc.document_id, exc.object_id)
             raise
-
-    async def fetch_source_markdown(
-        self,
-        package_id: int,
-        ingest_source: str,
-    ) -> Optional[str]:
-        """Return COS/local markdown for one ingest source, skipping package cache."""
-        candidates = await self.list_completed_extract_candidates(
-            package_id,
-            ingest_source=ingest_source,
-        )
-        await release_open_transaction(self.db)
-        for entry in candidates:
-            raw_meta = entry.get("meta")
-            meta: dict[str, Any] = raw_meta if isinstance(raw_meta, dict) else {}
-            text = await fetch_extracted_markdown(meta)
-            if text and text.strip():
-                return text.strip()
-            if self._metadata_claims_extract_blob(meta):
-                doc_id_raw = entry.get("document_id")
-                document_id = int(doc_id_raw) if doc_id_raw is not None else None
-                raise DocSummaryStorageConflictError(
-                    package_id=package_id,
-                    object_id=str(meta.get("object_id") or "") or None,
-                    document_id=document_id,
-                )
-        return None
 
     @staticmethod
     def _metadata_claims_extract_blob(meta: dict) -> bool:
@@ -376,46 +366,6 @@ class DocSummaryIngestService:
         return bool(
             meta.get("object_id") or meta.get("cos_key") or meta.get("local_path") or meta.get("doc_summary_lite")
         )
-
-    async def reconcile_missing_extract(
-        self,
-        package_id: int,
-        document: KnowledgeDocument,
-    ) -> None:
-        """Owner-scoped cleanup when PG and COS/local storage disagree.
-
-        Deletes any residual COS/local object, clears Redis, and removes the
-        broken document row so the session returns to an empty upload state.
-        """
-        package = await self.get_package(package_id)
-        if not package or not self.is_doc_summary_package(package):
-            raise ValueError("Package is not a Document Summary session")
-        if document.batch_id != package_id:
-            raise ValueError("Document does not belong to this Document Summary package")
-
-        meta = document.doc_metadata or {}
-        logger.warning(
-            "[DocSummary] PG/COS mismatch — clearing extract package=%s doc=%s object_id=%s user=%s",
-            package_id,
-            document.id,
-            meta.get("object_id"),
-            self.user_id,
-        )
-        remove_job_dir(meta.get("temp_job_dir"))
-        await delete_extracted_content(meta)
-        await clear_package_redis(package_id)
-        await self.db.delete(document)
-        await self.db.commit()
-
-    async def delete_package_source(self, document: KnowledgeDocument) -> None:
-        """Remove extracted content and DB row for a doc_summary source."""
-        meta = document.doc_metadata or {}
-        remove_job_dir(meta.get("temp_job_dir"))
-        await delete_extracted_content(document.doc_metadata)
-        if document.batch_id is not None:
-            await clear_package_redis(document.batch_id)
-        await self.db.delete(document)
-        await self.db.commit()
 
     async def persist_extracted(
         self,
@@ -430,7 +380,6 @@ class DocSummaryIngestService:
         language: Optional[str] = None,
         extra_metadata: Optional[Dict[str, Any]] = None,
         existing_document: Optional[KnowledgeDocument] = None,
-        skip_replace: bool = False,
     ) -> KnowledgeDocument:
         """Store extracted markdown to COS and mark the package source completed."""
         text = markdown.strip()
@@ -439,14 +388,12 @@ class DocSummaryIngestService:
         if content_exceeds_model_input(len(text)):
             raise DocSummaryContentTooLongError(len(text))
 
-        if not skip_replace:
-            await self._replace_existing_sources(package_id)
-        space = await self._ensure_space()
         if existing_document is None:
+            space_id = (await ensure_space(self.db, self.user_id)).id
 
             def _build_extract(name: str) -> KnowledgeDocument:
                 return KnowledgeDocument(
-                    space_id=space.id,
+                    space_id=space_id,
                     file_name=name,
                     file_path="",
                     file_type=source_mime,
@@ -454,22 +401,28 @@ class DocSummaryIngestService:
                     status="processing",
                     batch_id=package_id,
                     language=language,
-                    doc_metadata={"ingest_source": ingest_source},
+                    doc_metadata={"doc_summary_lite": True, "ingest_source": ingest_source},
                 )
 
             document = await insert_unique_named_row(
                 self.db,
-                space.id,
+                space_id,
                 source_filename,
                 _build_extract,
             )
         else:
             document = existing_document
+        document_id = document.id
         unique_name = document.file_name or source_filename
 
         object_id = new_object_id()
-        storage_info = await store_extracted_markdown(text, object_id=object_id)
+        storage_info = None
+        retired: list[DocumentCleanup] = []
         try:
+            # File jobs already renew through conversion, extraction and storage.
+            heartbeat = extract_heartbeat(self.user_id, document_id) if existing_document is None else nullcontext()
+            async with heartbeat:
+                storage_info = await store_extracted_markdown(text, object_id=object_id)
             metadata = build_storage_metadata(
                 object_id=object_id,
                 markdown=text,
@@ -478,12 +431,11 @@ class DocSummaryIngestService:
                 ingest_source=ingest_source,
                 page_url=page_url,
             )
-            metadata.update(storage_info)
-            if extra_metadata:
-                metadata.update(extra_metadata)
+            metadata = {**(extra_metadata or {}), **metadata, **storage_info}
             # Never keep temp paths on the durable metadata blob.
             metadata.pop("temp_job_dir", None)
             metadata.pop("temp_source_path", None)
+            document, retired = await self._stage_replacement(package_id, document_id, ingest_source)
             document.doc_metadata = metadata
             document.file_path = ""
             document.status = "completed"
@@ -491,56 +443,87 @@ class DocSummaryIngestService:
             document.processing_progress_percent = 100
             document.error_message = None
             await self.db.commit()
-            await self.db.refresh(document)
-        except _DOC_SUMMARY_INGEST_ERRORS:
-            # COS/local was written before PG commit — delete orphan blob.
-            await delete_extracted_content(
-                {
-                    "storage": storage_info.get("storage"),
-                    "object_id": storage_info.get("object_id"),
-                    "cos_key": storage_info.get("cos_key"),
-                    "local_path": storage_info.get("local_path"),
-                }
-            )
-            raise
+        except (*_DOC_SUMMARY_INGEST_ERRORS, asyncio.CancelledError) as exc:
+            await self.db.rollback()
+            restored = await self._recover_extract(package_id, document_id, storage_info, existing_document is None)
+            if restored is None or isinstance(exc, asyncio.CancelledError):
+                raise
+            document = restored
+            metadata = document.doc_metadata or {}
 
-        await cache_extracted_text(package_id, text)
-        await set_package_extract_progress(package_id, "ready", "completed", 100)
+        for cleanup in retired:
+            await cleanup.retire(self.user_id, replacing=True)
+
+        # Async sessions retain committed attributes. No refresh or cache error
+        # may trigger orphan cleanup or downgrade a durable extract.
+        try:
+            await cache_extracted_text(package_id, metadata["object_id"], text)
+        except REDIS_ERRORS as exc:
+            logger.warning("[DocSummary] Cache update failed package=%s: %s", package_id, exc)
 
         logger.info(
             "[DocSummary] Stored extract package=%s doc_id=%s chars=%s user=%s storage=%s",
             package_id,
-            document.id,
+            document_id,
             metadata.get("extract_char_count"),
             self.user_id,
             metadata.get("storage"),
         )
         return document
 
-    async def _replace_existing_sources(self, package_id: int) -> None:
-        existing = await self._package_documents(package_id)
-        for document in existing:
-            meta = document.doc_metadata or {}
-            remove_job_dir(meta.get("temp_job_dir"))
-            await delete_extracted_content(document.doc_metadata)
-            await self.db.delete(document)
-        if existing:
+    async def _recover_extract(
+        self, package_id: int, document_id: int, storage_info: dict | None, reserved: bool
+    ) -> KnowledgeDocument | None:
+        """A lost COMMIT acknowledgement is not proof that the blob is orphaned."""
+        if storage_info:
+            # Lock so an in-flight commit finishes first. If PG is unreachable,
+            # leave the object in place for reconciliation.
+            saved = await self.db.scalar(
+                select(KnowledgeDocument)
+                .where(KnowledgeDocument.id == document_id, KnowledgeDocument.batch_id == package_id)
+                .with_for_update()
+                .execution_options(populate_existing=True)
+            )
+            if saved and (saved.doc_metadata or {}).get("object_id") == storage_info["object_id"]:
+                await self.db.commit()
+                return saved
+        if reserved:
+            # Synchronous ingest has no worker to finish a stranded reservation.
+            await self.db.execute(
+                delete(KnowledgeDocument).where(
+                    KnowledgeDocument.id == document_id,
+                    KnowledgeDocument.batch_id == package_id,
+                    KnowledgeDocument.status == "processing",
+                )
+            )
             await self.db.commit()
-        await clear_package_redis(package_id)
+        elif storage_info:
+            await self.db.rollback()
+        if storage_info:
+            await delete_extracted_content(storage_info)
+        return None
 
-    async def _replace_sources_by_kind(self, package_id: int, ingest_source: str) -> None:
-        existing = await self._package_documents(package_id)
-        removed = False
+    async def _stage_replacement(
+        self, package_id: int, document_id: int, ingest_source: str
+    ) -> tuple[KnowledgeDocument, list[DocumentCleanup]]:
+        """Publish the reservation and retire prior sources in the same SQL commit."""
+        package = await lock_package(self.db, self.user_id, package_id)
+        if not self.is_doc_summary_package(package):
+            raise ValueError("Package is not a Document Summary session")
+        existing = await lock_sources(self.db, self.user_id, package_id)
+        reservation = next((row for row in existing if row.id == document_id), None)
+        if not reservation or reservation.status != "processing":
+            raise ValueError("Extract reservation is no longer active")
+        retired = []
         for document in existing:
-            meta = document.doc_metadata or {}
-            if meta.get("ingest_source") != ingest_source:
+            if document.id == document_id:
                 continue
-            remove_job_dir(meta.get("temp_job_dir"))
-            await delete_extracted_content(document.doc_metadata)
-            await self.db.delete(document)
-            removed = True
-        if removed:
-            await self.db.commit()
+            if ingest_source == "voice_notes" and (document.doc_metadata or {}).get("ingest_source") != ingest_source:
+                continue
+            if document.id > document_id:
+                raise ValueError("Extract superseded by a newer source")
+            retired.append(await DocumentCleanup.stage(self.db, document))
+        return reservation, retired
 
     async def list_package_documents(self, package_id: int) -> list[KnowledgeDocument]:
         """List sources in a package (newest first)."""
@@ -548,22 +531,27 @@ class DocSummaryIngestService:
             select(KnowledgeDocument)
             .where(KnowledgeDocument.batch_id == package_id)
             .order_by(KnowledgeDocument.created_at.desc())
+            .execution_options(populate_existing=True)
         )
         return list(result.scalars().all())
 
-    async def _package_documents(self, package_id: int) -> list[KnowledgeDocument]:
-        return await self.list_package_documents(package_id)
 
-    async def _ensure_space(self) -> KnowledgeSpace:
-        result = await self.db.execute(select(KnowledgeSpace).where(KnowledgeSpace.user_id == self.user_id))
-        space = result.scalars().first()
-        if space:
-            return space
-        space = KnowledgeSpace(user_id=self.user_id)
-        self.db.add(space)
-        await self.db.commit()
-        await self.db.refresh(space)
-        return space
+async def _fail_file_extract(db: AsyncSession, package_id: int, document_id: int, message: str) -> None:
+    """Fail only the original still-active reservation, including on task cancellation."""
+    await db.rollback()
+    document = await db.get(KnowledgeDocument, document_id, with_for_update=True, populate_existing=True)
+    if document is None or document.status != "processing" or document.batch_id != package_id:
+        return
+    document.status = "failed"
+    document.processing_progress = "failed"
+    document.processing_progress_percent = 0
+    document.error_message = message
+    meta = dict(document.doc_metadata or {})
+    meta.pop("temp_job_dir", None)
+    meta.pop("temp_source_path", None)
+    document.doc_metadata = meta
+    document.file_path = ""
+    await db.commit()
 
 
 async def _run_file_extract_job(
@@ -579,29 +567,25 @@ async def _run_file_extract_job(
 ) -> None:
     """Background extract: convert if needed, extract, store markdown, cleanup temps."""
     try:
-        async with user_rls_session(user_id) as db:
+        async with extract_heartbeat(user_id, document_id, job_dir), user_rls_session(user_id) as db:
             service = DocSummaryIngestService(db, user_id)
-            document = await db.get(KnowledgeDocument, document_id)
-            if document is None:
-                logger.warning(
-                    "[DocSummary] Extract job skipped; document %s missing",
-                    document_id,
-                )
-                return
 
-            async def _progress(doc: KnowledgeDocument, stage: str) -> None:
+            async def _progress(stage: str) -> KnowledgeDocument:
+                doc = await db.get(KnowledgeDocument, document_id, with_for_update=True, populate_existing=True)
+                if doc is None or doc.status != "processing" or doc.batch_id != package_id:
+                    raise ValueError("Extract reservation is no longer active")
                 percent = _STAGE_PERCENT.get(stage, 50)
                 doc.processing_progress = stage
                 doc.processing_progress_percent = percent
-                doc.status = "processing"
                 await db.commit()
-                await set_package_extract_progress(package_id, "processing", stage, percent)
+                return doc
 
             extract_path = source_path
             extract_mime = file_type
+            failure: str | None = EXTRACT_INTERRUPTED
             try:
                 if is_legacy_office_mime(file_type):
-                    await _progress(document, "converting")
+                    await _progress("converting")
                     convert_dir = Path(job_dir) / "converted"
                     convert_dir.mkdir(parents=True, exist_ok=True)
                     converted_path, extract_mime = await asyncio.to_thread(
@@ -613,14 +597,11 @@ async def _run_file_extract_job(
                     extract_path = converted_path
 
                 if extract_mime in _IMAGE_MIMES or extract_mime == "application/pdf":
-                    await _progress(
-                        document,
-                        "ocr" if extract_mime in _IMAGE_MIMES else "extracting",
-                    )
+                    await _progress("ocr" if extract_mime in _IMAGE_MIMES else "extracting")
                 elif extract_mime.startswith(_AUDIO_MIME_PREFIX):
-                    await _progress(document, "transcribing")
+                    await _progress("transcribing")
                 else:
-                    await _progress(document, "extracting")
+                    await _progress("extracting")
 
                 await release_open_transaction(db)
                 extracted = await asyncio.to_thread(
@@ -631,17 +612,7 @@ async def _run_file_extract_job(
                 if not extracted or not extracted.strip():
                     raise ValueError("No text could be extracted from the file")
 
-                # User may have deleted the source while extract was running.
-                fresh = await db.get(KnowledgeDocument, document_id)
-                if fresh is None:
-                    logger.info(
-                        "[DocSummary] Extract aborted; document %s deleted mid-job",
-                        document_id,
-                    )
-                    return
-                document = fresh
-
-                await _progress(document, "storing")
+                document = await _progress("storing")
                 await service.persist_extracted(
                     package_id=package_id,
                     markdown=extracted,
@@ -650,29 +621,18 @@ async def _run_file_extract_job(
                     file_size=file_size,
                     ingest_source="upload",
                     existing_document=document,
-                    skip_replace=True,
                 )
+                failure = None
             except _DOC_SUMMARY_INGEST_ERRORS as exc:
+                failure = str(exc)[:500] or EXTRACT_INTERRUPTED
                 logger.warning(
                     "[DocSummary] Extract failed package=%s doc=%s: %s",
                     package_id,
                     document_id,
                     exc,
                 )
-                fresh = await db.get(KnowledgeDocument, document_id)
-                if fresh is None:
-                    return
-                document = fresh
-                document.status = "failed"
-                document.processing_progress = "failed"
-                document.processing_progress_percent = 0
-                document.error_message = str(exc)[:500]
-                meta = dict(document.doc_metadata or {})
-                meta.pop("temp_job_dir", None)
-                meta.pop("temp_source_path", None)
-                document.doc_metadata = meta
-                document.file_path = ""
-                await db.commit()
-                await set_package_extract_progress(package_id, "failed", "failed", 0)
+            finally:
+                if failure is not None:
+                    await _fail_file_extract(db, package_id, document_id, failure)
     finally:
         remove_job_dir(job_dir)

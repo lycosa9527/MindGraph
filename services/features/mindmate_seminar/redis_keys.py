@@ -71,6 +71,26 @@ def face_chat_lock_key(code: str) -> str:
     return f"{MINDMATE_COLLAB_REDIS_PREFIX}:face_chat:{normalize_collab_code(code)}"
 
 
+def face_chat_preview_key(code: str) -> str:
+    """Latest face-to-face transcript text fanned out to the room."""
+    return f"{MINDMATE_COLLAB_REDIS_PREFIX}:face_chat_preview:{normalize_collab_code(code)}"
+
+
+def face_chat_lock_scan_pattern() -> str:
+    """SCAN match for every seminar's face-to-face recorder lock."""
+    return f"{MINDMATE_COLLAB_REDIS_PREFIX}:face_chat:*"
+
+
+def face_chat_preview_scan_pattern() -> str:
+    """SCAN match for every seminar's shared face-to-face transcript."""
+    return f"{MINDMATE_COLLAB_REDIS_PREFIX}:face_chat_preview:*"
+
+
+def face_chat_sweep_key() -> str:
+    """Short lock so one worker clears orphaned recorders after a restart."""
+    return f"{MINDMATE_COLLAB_REDIS_PREFIX}:face_chat_sweep"
+
+
 def dify_stream_lock_key(code: str) -> str:
     """Redis lock key for single-writer Dify streaming."""
     return f"{MINDMATE_COLLAB_REDIS_PREFIX}:dify_stream:{normalize_collab_code(code)}"

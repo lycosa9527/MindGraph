@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { FLOW_MAP_ROW_GAP } from '@/composables/diagrams/layoutConfig'
 import { loadFlowMapSpec, recalculateFlowMapLayout } from '@/stores/specLoader/flowMap'
-import { flowStepSlot } from '@/stores/specLoader/flowMapSerpentine'
+import { createFlowHandleResolver, flowStepSlot } from '@/stores/specLoader/flowMapSerpentine'
 import type { DiagramNode } from '@/types'
 import { measureFlowRolePill } from '@/utils/flowPillBox'
 
@@ -22,6 +22,24 @@ function stepCenterX(node: DiagramNode): number {
 }
 
 describe('flow map serpentine', () => {
+  it('routes by the visible row after a deletion leaves a gap in saved indices', () => {
+    const loaded = loadFlowMapSpec({
+      title: 'Trip',
+      orientation: 'horizontal',
+      steps: ['A', 'B', 'C', 'D', 'E', 'F', 'G'],
+    })
+    const nodes = recalculateFlowMapLayout(loaded.nodes.filter((node) => node.text !== 'A'))
+    const resolve = createFlowHandleResolver(nodes)
+    const into = (label: string) => {
+      const target = byText(nodes, label)
+      const edge = loaded.connections.find((item) => item.target === target.id)
+      if (!edge) throw new Error(`missing edge into ${label}`)
+      return resolve(edge)
+    }
+    expect(into('F')).toMatchObject({ sourceHandle: 'right', targetHandle: 'left' })
+    expect(into('G')).toMatchObject({ sourceHandle: 'right', targetHandle: 'right-target' })
+  })
+
   it('keeps five steps on one row', () => {
     const loaded = loadFlowMapSpec({
       title: 'Trip',
@@ -102,6 +120,8 @@ describe('flow map serpentine', () => {
     expect(new Set(xs).size).toBe(1)
     const down = loaded.connections.find((edge) => edge.sourceHandle === 'left-source')
     expect(down).toBeUndefined()
+    const resolve = createFlowHandleResolver(loaded.nodes)
+    for (const edge of loaded.connections) expect(resolve(edge)).toBe(edge)
   })
 
   it('recalculates a measured map onto the same U-turn', () => {

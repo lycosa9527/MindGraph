@@ -4,7 +4,6 @@ import { isMobileRoutePath } from '@/utils/mobileRouteRedirect'
 import { isOfficeEmbedDesktop } from '@/utils/officeEmbed'
 
 export const TRAINING_RAIL_PAGE_SIZE = 50
-export const TRAINING_RAIL_WINDOW = 50
 /** Visible rows before the friends list scrolls. */
 export const TRAINING_RAIL_VISIBLE_ROWS = 15
 
@@ -25,10 +24,6 @@ export function emptyTrainingSnapshot(): TrainingSnapshot {
     pull_users: true,
   }
 }
-
-/** Above lesson marks (4200) and the instructor pad (4300). */
-export const TRAINING_DIALOG_Z = 4500
-
 export function isTrainingRemotePath(path: string): boolean {
   return path === '/m/training' || path.startsWith('/m/training/')
 }
@@ -85,8 +80,4 @@ export function isTrainingOwnerHeartbeat(
 ): boolean {
   if (!isPlatformLevel || !isActive || instructorId == null) return false
   return userId > 0 && userId === Number(instructorId)
-}
-
-export function windowedRosterRows<T>(rows: T[], windowSize = TRAINING_RAIL_WINDOW): T[] {
-  return rows.length > windowSize ? rows.slice(0, windowSize) : rows
 }

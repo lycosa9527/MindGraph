@@ -65,7 +65,7 @@ async def send_email_code(
     request: SendEmailCodeRequest,
     http_request: Request,
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
-    db: AsyncSession = Depends(get_async_db),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """
@@ -252,7 +252,7 @@ async def send_email_code(
 async def verify_email_code(
     request: VerifyEmailCodeRequest,
     http_request: Request,
-    _db: AsyncSession = Depends(get_async_db),
+    _db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):
     """Verify email code without consuming (peek). Rate-limited per email+purpose and per IP."""

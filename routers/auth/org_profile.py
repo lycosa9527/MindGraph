@@ -13,6 +13,7 @@ from typing import Any, Optional
 from services.auth.org_mindmate_avatar_cos import mindmate_avatar_url_for_client
 from services.llm.org_custom_config import session_custom_llm_fields
 from services.mindmate.chain_of_thought import organization_shows_chain_of_thought
+from utils.auth.org_privatization import organization_is_privatized
 from utils.auth.org_subscription import (
     effective_school_tier_for_org,
     is_org_subscription_expired,
@@ -64,13 +65,14 @@ def organization_session_payload(org, custom_llm: Optional[dict[str, Any]] = Non
     display_raw = getattr(org, "display_name", None)
     display_stripped = (str(display_raw).strip() if display_raw else "") or None
     tier = effective_school_tier_for_org(org)
+    show_persona = organization_is_privatized(org)
     return {
         "id": org.id,
         "code": org.code,
         "name": org.name,
         "display_name": display_stripped,
-        "mindmate_agent_name": _org_mindmate_agent_name(org),
-        "mindmate_agent_avatar_url": _org_mindmate_avatar_url(org),
+        "mindmate_agent_name": _org_mindmate_agent_name(org) if show_persona else None,
+        "mindmate_agent_avatar_url": _org_mindmate_avatar_url(org) if show_persona else None,
         "show_chain_of_thought": organization_shows_chain_of_thought(org),
         "school_tier": tier,
         "school_tier_features": school_tier_features_payload(tier),

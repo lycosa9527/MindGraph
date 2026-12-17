@@ -226,6 +226,10 @@ async def test_join_by_code_returns_payload_after_permission_check() -> None:
         patch.object(mgr, "session_is_closing", AsyncMock(return_value=False)),
         patch.object(mgr, "_validate_join_permissions", validate_mock),
         patch.object(mgr, "_session_payload", payload_mock),
+        patch(
+            "services.features.mindmate_seminar.manager.record_collab_member",
+            AsyncMock(),
+        ),
     ):
         payload, error = await mgr.join_by_code(2, "ABC-DEF")
 

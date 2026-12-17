@@ -2,7 +2,7 @@ import { type Ref, nextTick, onUnmounted, ref, watch } from 'vue'
 
 import { MINDMAP_UNDERLINE_STROKE_WIDTH } from '@/config/mindMapGeometry'
 
-/** Match `.mind-map-add-overlay__btn` base size (before e-blackboard scale). */
+/** Match `.mind-map-add-overlay__btn` base size. */
 const ADD_HANDLE_SIZE = 16
 /** Screen-space gap between underline bar and bottom + button (before handle radius). */
 const UNDERLINE_BOTTOM_HANDLE_GAP = 10
@@ -18,7 +18,7 @@ export function useMindMapDirectionalAddPosition(options: {
   selectedNodeId: Ref<string | null>
   /** When false, handles hide immediately (no rAF delay). */
   enabled: Ref<boolean>
-  /** 1 = default; 2 = classroom board (see `MIND_MAP_E_BLACKBOARD_CONTROL_SCALE`). */
+  /** Branch controls stay at 1x, including tablet / board. */
   controlScale?: Ref<number>
 }) {
   const handles = ref<DirectionalAddHandlePosition[]>([])

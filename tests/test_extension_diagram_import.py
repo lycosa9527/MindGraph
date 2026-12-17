@@ -111,23 +111,127 @@ async def test_import_saves_a_recognized_diagram() -> None:
     activity.assert_called_once()
 
 
-@pytest.mark.asyncio
-async def test_import_rejects_a_photo_that_is_not_a_diagram() -> None:
-    """The canvas reader declining the picture does not create a library row."""
-    missed = VisionDiagramResult(
+def _clip_text() -> VisionDiagramResult:
+    """A newspaper clipping: the vision reader does not see a diagram."""
+    return VisionDiagramResult(
         recognized=False,
         diagram_type="",
         confidence=0.2,
-        reason="portrait",
+        reason="printed article",
         spec=None,
         topic="",
         raw_text="{}",
+    )
+
+
+@pytest.mark.asyncio
+async def test_import_reads_a_clipping_when_it_is_not_a_diagram() -> None:
+    """A picture without a diagram is OCR'd and saved as a generated mind map."""
+    agent = AsyncMock()
+    agent.generate_from_page_content = AsyncMock(
+        return_value={
+            "success": True,
+            "spec": {"topic": "晨报", "children": [{"text": "天气"}]},
+        }
     )
     with (
         patch(
             "services.knowledge.extension_diagram_import.detect_and_rebuild_diagram_from_image",
             new_callable=AsyncMock,
-            return_value=missed,
+            return_value=_clip_text(),
+        ),
+        patch(
+            "services.knowledge.extension_diagram_import._read_clip_text",
+            return_value="晨报\n今日天气转凉。",
+        ),
+        patch(
+            "services.knowledge.extension_diagram_import.WebContentMindMapAgent",
+            return_value=agent,
+        ),
+        patch(
+            "services.knowledge.extension_diagram_import.try_save_diagram_to_library",
+            new_callable=AsyncMock,
+            return_value="diag-clip",
+        ) as save_mock,
+        patch("services.knowledge.extension_diagram_import.schedule_module_activity"),
+    ):
+        result = await import_captured_diagram(_request())
+    assert result["diagram_id"] == "diag-clip"
+    assert result["source"] == "ocr"
+    assert result["topic"] == "晨报"
+    assert save_mock.await_args is not None
+    assert save_mock.await_args.kwargs["diagram_type"] == "mind_map"
+    assert save_mock.await_args.kwargs["spec"]["topic"] == "晨报"
+    sent = agent.generate_from_page_content.await_args
+    assert sent is not None
+    assert sent.kwargs["source_kind"] == "document"
+    assert "今日天气" in sent.kwargs["page_content"]
+
+
+@pytest.mark.asyncio
+async def test_import_reads_text_when_diagram_recognition_fails() -> None:
+    """A vision transport error still OCRs the clipping."""
+    agent = AsyncMock()
+    agent.generate_from_page_content = AsyncMock(
+        return_value={"success": True, "spec": {"topic": "剪报", "children": [{"text": "标题"}]}}
+    )
+    with (
+        patch(
+            "services.knowledge.extension_diagram_import.detect_and_rebuild_diagram_from_image",
+            new_callable=AsyncMock,
+            side_effect=KeyError("choices"),
+        ),
+        patch(
+            "services.knowledge.extension_diagram_import._read_clip_text",
+            return_value="剪报标题",
+        ),
+        patch(
+            "services.knowledge.extension_diagram_import.WebContentMindMapAgent",
+            return_value=agent,
+        ),
+        patch(
+            "services.knowledge.extension_diagram_import.try_save_diagram_to_library",
+            new_callable=AsyncMock,
+            return_value="diag-fallback",
+        ),
+        patch("services.knowledge.extension_diagram_import.schedule_module_activity"),
+    ):
+        result = await import_captured_diagram(_request())
+    assert result["diagram_id"] == "diag-fallback"
+    assert result["source"] == "ocr"
+
+
+@pytest.mark.asyncio
+async def test_import_stops_when_the_vision_key_is_missing() -> None:
+    """A missing vision key is not reported as an empty clipping."""
+    with (
+        patch(
+            "services.knowledge.extension_diagram_import.detect_and_rebuild_diagram_from_image",
+            new_callable=AsyncMock,
+            side_effect=ValueError("401 Unauthorized"),
+        ),
+        patch(
+            "services.knowledge.extension_diagram_import._read_clip_text",
+        ) as ocr_mock,
+    ):
+        with pytest.raises(CapturedDiagramImportError) as caught:
+            await import_captured_diagram(_request())
+    assert caught.value.code == "vision_unauthorized"
+    ocr_mock.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_import_rejects_a_picture_with_no_text() -> None:
+    """A picture with no diagram and no readable words does not create a library row."""
+    with (
+        patch(
+            "services.knowledge.extension_diagram_import.detect_and_rebuild_diagram_from_image",
+            new_callable=AsyncMock,
+            return_value=_clip_text(),
+        ),
+        patch(
+            "services.knowledge.extension_diagram_import._read_clip_text",
+            return_value="",
         ),
         patch(
             "services.knowledge.extension_diagram_import.try_save_diagram_to_library",
