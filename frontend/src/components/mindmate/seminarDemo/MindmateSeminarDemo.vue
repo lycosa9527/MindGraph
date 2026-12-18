@@ -2,7 +2,7 @@
 /**
  * Read-only replay inside the real seminar shell: transcript rows, composer, and task pane.
  */
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 
 import mindgraphLogo from '@/assets/mindgraph-logo-md.png'
 import MindmateSeminarBriefStrip from '@/components/mindmate/MindmateSeminarBriefStrip.vue'
@@ -67,13 +67,12 @@ const { t } = useLanguage()
 const authStore = useAuthStore()
 const { displayName: mindmateName, avatarUrl: mindmateAvatarUrl } = useMindMateBranding('md')
 const inputPlaceholder = computed(() =>
-  t('mindmate.collabInputPlaceholderSeminar', '发送消息或@MindMate ')
+  t('mindmate.collabInputPlaceholderSeminar', { agentName: mindmateName.value })
 )
 const inputText = ref('')
 const mindmateTagged = ref(false)
 const mindgraphTagged = ref(false)
 const scrollEl = ref<HTMLElement | null>(null)
-const documentBodies = ref<Record<string, Blob>>({})
 const selfUserId = computed(() => Number(authStore.user?.id) || 0)
 
 const peopleById = new Map(SEMINAR_DEMO_PEOPLE.map((person) => [person.id, person]))
@@ -227,22 +226,30 @@ const demoMessages = computed(() =>
   scriptTranscript.value.flatMap((row) => (row.kind === 'message' ? [row.message] : []))
 )
 
-const members = computed<SeminarGroupMember[]>(() =>
-  SEMINAR_DEMO_PEOPLE.map((person) => ({
-    userId: person.userId,
-    name: person.name,
-    avatar: null,
-    role: person.role,
-    online: true,
-    isOwner: person.role === 'leader',
-    isLeader: person.role === 'leader',
-    pending: false,
-    joinedAt: '2026-03-18T06:00:00+08:00',
-    lastSeenAt: null,
-    organizationId: person.userId,
-    organizationName: person.organizationName,
-  }))
-)
+const members = computed<SeminarGroupMember[]>(() => {
+  const organizationIds = new Map<string, number>()
+  return SEMINAR_DEMO_PEOPLE.map((person) => {
+    let organizationId = organizationIds.get(person.organizationName)
+    if (organizationId == null) {
+      organizationId = organizationIds.size + 1
+      organizationIds.set(person.organizationName, organizationId)
+    }
+    return {
+      userId: person.userId,
+      name: person.name,
+      avatar: null,
+      role: person.role,
+      online: true,
+      isOwner: person.role === 'leader',
+      isLeader: person.role === 'leader',
+      pending: false,
+      joinedAt: '2026-03-18T06:00:00+08:00',
+      lastSeenAt: null,
+      organizationId,
+      organizationName: person.organizationName,
+    }
+  })
+})
 
 function rememberDemoDiagram(): void {
   rememberSharedCanvasDiagramPreview({
@@ -311,10 +318,7 @@ function seedChrome(): void {
   seminarSpectator.value = true
   for (const file of demoShelfFiles.value) {
     const source = SEMINAR_DEMO_DOCUMENTS.find((item) => item.id === file.id)
-    const body = documentBodies.value[file.id]
-    if (body && body.size > 0) {
-      rememberSeminarLocalDocument(SEMINAR_DEMO_SESSION_ID, file, body)
-    } else if (source) {
+    if (source) {
       rememberSeminarLocalDocument(SEMINAR_DEMO_SESSION_ID, file, source.text)
     }
   }
@@ -326,7 +330,7 @@ const demoShelfFiles = computed<SeminarBackgroundFile[]>(() =>
     id: file.id,
     filename: file.filename,
     contentType: file.contentType,
-    sizeBytes: documentBodies.value[file.id]?.size ?? new TextEncoder().encode(file.text).length,
+    sizeBytes: new TextEncoder().encode(file.text).length,
     uploaderName: file.uploaderName,
     pinned: false,
     pinnedAt: null,
@@ -338,28 +342,6 @@ const demoShelfFiles = computed<SeminarBackgroundFile[]>(() =>
     diagramId: null,
   }))
 )
-
-async function loadDemoDocuments(): Promise<void> {
-  const loaded: Record<string, Blob> = {}
-  await Promise.all(
-    SEMINAR_DEMO_DOCUMENTS.map(async (file) => {
-      if (!file.sourceUrl) {
-        return
-      }
-      try {
-        const response = await fetch(file.sourceUrl)
-        if (!response.ok) {
-          return
-        }
-        const bytes = await response.arrayBuffer()
-        loaded[file.id] = new Blob([bytes], { type: file.contentType })
-      } catch {
-        return
-      }
-    })
-  )
-  documentBodies.value = loaded
-}
 
 const mentionCandidates = computed((): MindmateMentionCandidate[] => {
   const agentName = mindmateName.value.trim() || 'MindMate'
@@ -403,12 +385,6 @@ watch(demoMessages, (messages) => {
 closeSeminarChrome()
 clearSeminarFaces()
 seedChrome()
-
-onMounted(() => {
-  void loadDemoDocuments().then(() => {
-    seedChrome()
-  })
-})
 
 onBeforeUnmount(() => {
   forgetSeminarLocalDocuments(SEMINAR_DEMO_SESSION_ID)

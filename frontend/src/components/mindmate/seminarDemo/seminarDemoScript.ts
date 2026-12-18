@@ -105,8 +105,6 @@ export interface SeminarDemoDocument {
   filename: string
   contentType: string
   uploaderName: string
-  /** Served copy of the original file. Missing file falls back to text. */
-  sourceUrl: string
   text: string
 }
 
@@ -116,7 +114,6 @@ export const SEMINAR_DEMO_DOCUMENTS: readonly SeminarDemoDocument[] = [
     filename: '《两小儿辩日》初版教学设计.docx',
     contentType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
     uploaderName: '李老师',
-    sourceUrl: '/seminar-demo/lesson.docx',
     text: [
       '课题：《两小儿辩日》',
       '学校：北京师范大学昌平附属学校',
@@ -132,7 +129,6 @@ export const SEMINAR_DEMO_DOCUMENTS: readonly SeminarDemoDocument[] = [
     filename: '教材《两小儿辩日》.pdf',
     contentType: 'application/pdf',
     uploaderName: '李老师',
-    sourceUrl: '/seminar-demo/textbook.pdf',
     text: [
       '孔子东游，见两小儿辩斗，问其故。',
       '',
@@ -150,7 +146,6 @@ export const SEMINAR_DEMO_DOCUMENTS: readonly SeminarDemoDocument[] = [
     filename: '思维发展型课堂的概念、要素与设计.pdf',
     contentType: 'application/pdf',
     uploaderName: '赵教授',
-    sourceUrl: '/seminar-demo/thinking-classroom.pdf',
     text: [
       '赵国庆、熊雅雯、王晓玲',
       '《思维发展型课堂的概念、要素与设计》，中国电化教育，2018。',
@@ -165,7 +160,6 @@ export const SEMINAR_DEMO_DOCUMENTS: readonly SeminarDemoDocument[] = [
     filename: '论思维可视化工具教学应用的原则和着力点.pdf',
     contentType: 'application/pdf',
     uploaderName: '赵教授',
-    sourceUrl: '/seminar-demo/thinking-tools.pdf',
     text: [
       '赵国庆、杨宣洋、熊雅雯',
       '《论思维可视化工具教学应用的原则和着力点》，2019。',

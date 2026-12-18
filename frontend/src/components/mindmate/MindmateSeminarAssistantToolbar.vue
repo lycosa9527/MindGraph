@@ -176,7 +176,7 @@ function onHighlight(): void {
     </I18nTooltip>
 
     <button
-      v-if="liveActions !== false && showConvertToDocument"
+      v-if="liveActions !== false && showConvertToDocument && !showcase"
       type="button"
       class="mindmate-stone-btn action-bar-canvas-btn"
       :class="{ 'is-busy': convertingDocument }"
@@ -194,7 +194,7 @@ function onHighlight(): void {
     </button>
 
     <button
-      v-if="showWordTemplateExport"
+      v-if="showWordTemplateExport && !showcase"
       type="button"
       class="mindmate-stone-btn action-bar-canvas-btn"
       :class="{ 'is-busy': exportingWord }"
@@ -212,7 +212,7 @@ function onHighlight(): void {
     </button>
 
     <ElButton
-      v-if="showCanvas"
+      v-if="showCanvas && !showcase"
       size="small"
       class="mindmate-canvas-btn action-bar-canvas-btn"
       :loading="openingCanvas"

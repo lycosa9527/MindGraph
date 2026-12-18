@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.281] - 2026-12-18
+
+> **The sample seminar stays on the prepared discussion and no longer asks the server for files or documents that were never shipped.**
+
+### Fixed
+
+- **Sample shelf** — Opening a shelf file always shows the prepared text. The sample no longer requests `/seminar-demo/` copies that are not part of the app.
+- **Sample actions** — Converting a reply to a document, exporting a Word template, or opening the sample map on the canvas does not call the server. Those controls are hidden in the sample. Saving a diagram from the artifact shelf still copies it into the library when you choose that.
+- **Composer and roster** — The sample placeholder names MindMate the same way a live seminar does. Teachers from the same school share one organization on the roster.
+
+### Tests
+
+- [`frontend/tests/seminarDemo.spec.ts`](frontend/tests/seminarDemo.spec.ts) still covers the fixed transcript, the double-bubble spec, and local shelf preview.
+
 ## [5.180.280] - 2026-12-18
 
 > **MindMate can open a finished sample seminar so a group can see what a teaching discussion looks like before starting a live one.**

@@ -17,13 +17,18 @@ import {
 } from '@/utils/mindmateSeminarDiagramLibrary'
 import { seminarFileFailureMessage, shelveSeminarItem } from '@/utils/mindmateSeminarFolder'
 
-const props = defineProps<{
-  sessionId: string
-  diagramId: string
-  caption: string
-  thumbnailUrl?: string | null
-  opening: boolean
-}>()
+const props = withDefaults(
+  defineProps<{
+    sessionId: string
+    diagramId: string
+    caption: string
+    thumbnailUrl?: string | null
+    opening: boolean
+    /** False for a replay: the map can be viewed, not opened on the canvas. */
+    allowOpen?: boolean
+  }>(),
+  { allowOpen: true }
+)
 
 const emit = defineEmits<{
   open: []
@@ -167,13 +172,17 @@ async function shelveDiagram(destination: 'resource' | 'artifact'): Promise<void
         <Maximize2 :size="14" />
       </span>
     </div>
-    <div class="mm-shared-diagram__actions">
+    <div
+      v-if="!seminarSpectator || allowOpen"
+      class="mm-shared-diagram__actions"
+    >
       <MindmateSeminarShelfMenu
         v-if="!seminarSpectator"
         :busy="shelving"
         @pick="shelveDiagram"
       />
       <button
+        v-if="allowOpen"
         type="button"
         :disabled="opening"
         @click.stop="emit('open')"

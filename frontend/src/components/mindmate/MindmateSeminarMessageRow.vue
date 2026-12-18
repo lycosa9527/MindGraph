@@ -646,7 +646,7 @@ watch(
 async function handleConvertToDocument(): Promise<void> {
   const sessionId = props.sessionId?.trim() ?? ''
   const messageId = props.message.id
-  if (!sessionId || messageId == null || convertBusy.value) {
+  if (props.showcase || !sessionId || messageId == null || convertBusy.value) {
     return
   }
   convertingDocument.value = true
@@ -670,6 +670,9 @@ async function handleConvertToDocument(): Promise<void> {
 }
 
 function handleExportWordTemplate(): void {
+  if (props.showcase) {
+    return
+  }
   void teachingDesignExport.exportAssistantMessage(
     {
       id: exportMessageId.value,
@@ -929,6 +932,7 @@ async function openInCanvas(): Promise<void> {
           :caption="userBubbleText"
           :thumbnail-url="sharedCanvasImage"
           :opening="openingCanvas"
+          :allow-open="!showcase"
           @open="openInCanvas"
         />
         <MindmateSeminarVideoCard
