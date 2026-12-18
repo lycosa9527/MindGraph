@@ -50,6 +50,32 @@ export type SharedCanvasDiagramPreview = {
   spec: Record<string, unknown>
 }
 
+const localDiagramPreviews = new Map<string, SharedCanvasDiagramPreview>()
+
+/** Keep a spec in this tab so the seminar card can render without a room share. */
+export function rememberSharedCanvasDiagramPreview(preview: SharedCanvasDiagramPreview): void {
+  const diagramId = preview.diagramId.trim()
+  if (!diagramId) {
+    return
+  }
+  localDiagramPreviews.set(diagramId, preview)
+}
+
+/** Spec kept in this browser for a diagram that has not been shared to a room yet. */
+export function peekSharedCanvasDiagramPreview(
+  diagramId: string
+): SharedCanvasDiagramPreview | null {
+  return localDiagramPreviews.get(diagramId.trim()) || null
+}
+
+export function forgetSharedCanvasDiagramPreview(diagramId: string): void {
+  const id = diagramId.trim()
+  if (!id) {
+    return
+  }
+  localDiagramPreviews.delete(id)
+}
+
 export async function fetchSharedCanvasDiagramPreview(
   sessionId: string,
   diagramId: string
@@ -58,6 +84,10 @@ export async function fetchSharedCanvasDiagramPreview(
   const diagram = diagramId.trim()
   if (!session || !diagram) {
     return null
+  }
+  const local = localDiagramPreviews.get(diagram)
+  if (local) {
+    return local
   }
   try {
     const response = await authFetch(

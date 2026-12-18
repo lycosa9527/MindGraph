@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.280] - 2026-12-18
+
+> **MindMate can open a finished sample seminar so a group can see what a teaching discussion looks like before starting a live one.**
+
+### Added
+
+- **Sample seminar** — On the MindMate home screen, switching to 群聊研讨 shows a demo button. It opens a fixed discussion of 《两小儿辩日》 in the real seminar layout: the brief, the transcript, the roster, the resource shelf, highlights, and artifacts. Nothing is sent to a live room.
+- **What the sample shows** — MindMate answers with a four-step teaching design and three thinking-tool plans. MindGraph shows a double-bubble map whose center topics are 小儿甲 and 小儿乙. The minutes are signed 教研助手. Shelf files open from the prepared text when a local copy is not on this machine.
+- **Read-only, with the controls in view** — A line above the composer says the sample is for reference and a real seminar starts from the home screen. The composer still shows @MindMate, MindGraph, voice, the summary, and the plus menu. Hovering a message still shows copy, reply, highlight, and share. Those controls do not post, edit, or invite.
+
+### Tests
+
+- [`frontend/tests/seminarDemo.spec.ts`](frontend/tests/seminarDemo.spec.ts) covers the fixed transcript, the double-bubble spec, and local shelf preview.
+
 ## [5.180.279] - 2026-12-17
 
 > **Learning Space: submit homework on the mobile canvas, preview the student shell, create a class and import students in the product, and fold the showcase chrome.**

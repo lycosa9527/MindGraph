@@ -31,9 +31,12 @@ const props = withDefaults(
     highlightState?: 'none' | 'mine' | 'other'
     /** Regenerate, feedback, and share belong to a live room. */
     liveActions?: boolean
+    /** Show reply, highlight, and share while the room stays read-only. */
+    showcase?: boolean
   }>(),
   {
     highlightState: 'none',
+    showcase: false,
   }
 )
 
@@ -124,7 +127,7 @@ function onHighlight(): void {
     </I18nTooltip>
 
     <I18nTooltip
-      v-if="liveActions !== false && !seminarSpectator"
+      v-if="liveActions !== false && (showcase || !seminarSpectator)"
       k="mindmate.bubble.reply"
       placement="top"
     >
@@ -141,7 +144,7 @@ function onHighlight(): void {
     </I18nTooltip>
 
     <I18nTooltip
-      v-if="liveActions !== false && !seminarSpectator"
+      v-if="liveActions !== false && (showcase || !seminarSpectator)"
       :k="highlightKey"
       placement="top"
     >
@@ -159,7 +162,7 @@ function onHighlight(): void {
     </I18nTooltip>
 
     <I18nTooltip
-      v-if="liveActions !== false && !seminarSpectator"
+      v-if="liveActions !== false && (showcase || !seminarSpectator)"
       k="mindmate.tooltip.share"
       placement="top"
     >

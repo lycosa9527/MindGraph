@@ -19,6 +19,8 @@ import MindmateSeminarMemberDialog from '@/components/mindmate/MindmateSeminarMe
 import MindmateSeminarRosterBar from '@/components/mindmate/MindmateSeminarRosterBar.vue'
 import MindmateSeminarShareDialog from '@/components/mindmate/MindmateSeminarShareDialog.vue'
 import MindmateSeminarStartPicker from '@/components/mindmate/MindmateSeminarStartPicker.vue'
+import MindmateSeminarDemo from '@/components/mindmate/seminarDemo/MindmateSeminarDemo.vue'
+import { SEMINAR_DEMO_TITLE } from '@/components/mindmate/seminarDemo/seminarDemoScript'
 import { useLanguage, useNotifications } from '@/composables'
 import {
   applyThinkingCoinMutation,
@@ -184,6 +186,13 @@ const teachingDesignExport = useTeachingDesignExportStore()
 const { exportingMessageId: exportingWordTemplateId } = storeToRefs(teachingDesignExport)
 
 const homeMode = ref<'dialogue' | 'seminar'>('dialogue')
+const seminarDemoOpen = ref(false)
+
+watch(homeMode, (mode) => {
+  if (mode !== 'seminar') {
+    seminarDemoOpen.value = false
+  }
+})
 const includeDiagramInfo = ref(true)
 const mindmateInputRef = ref<MindmateInputHandle | null>(null)
 const memberDialogOpen = ref(false)
@@ -356,7 +365,9 @@ const showHomeModeSwitch = computed(
 /**
  * Welcome toolbar「加入教研会」— visible for 开启对话 and 群聊研讨 alike.
  */
-const showJoinSeminarButton = computed(() => showWelcome.value && !isCollabChatroomMode.value)
+const showJoinSeminarButton = computed(
+  () => showWelcome.value && !isCollabChatroomMode.value && !seminarDemoOpen.value
+)
 
 const collabSessionTitle = computed(
   () => collabRoomTitle.value || mindMateStore.conversationTitle || t('mindmate.collabPill')
@@ -737,6 +748,7 @@ async function startNewConversation() {
     exitCollabChatroomMode()
   }
   savedSeminar.clear()
+  seminarDemoOpen.value = false
   // Keep 群聊研讨 selected when starting fresh from that mode.
   if (homeMode.value !== 'seminar') {
     homeMode.value = 'dialogue'
@@ -752,6 +764,7 @@ async function loadConversationFromHistory(convId: string) {
     exitCollabChatroomMode()
   }
   savedSeminar.clear()
+  seminarDemoOpen.value = false
   cancelShareSelect()
   await mindMate.loadConversation(convId)
 }
@@ -1438,14 +1451,17 @@ function isLastAssistantMessage(messageId: string): boolean {
     :class="{
       'border-l border-gray-200 dark:border-gray-700 shadow-lg': !isFullpageMode,
       'panel-mode': !isFullpageMode,
-      'welcome-mode': showWelcome,
+      'welcome-mode': showWelcome && !seminarDemoOpen,
     }"
   >
     <!-- Full page: expand when sidebar hidden + left-aligned title + new chat -->
     <div
       v-if="isFullpageMode"
       class="mindmate-fullpage-toolbar flex items-center h-12 px-3 gap-2 border-b border-stone-200 dark:border-gray-700 bg-white dark:bg-gray-800 shrink-0"
-      :class="{ 'mindmate-fullpage-toolbar--welcome': showWelcome && !isCollabChatroomMode }"
+      :class="{
+        'mindmate-fullpage-toolbar--welcome':
+          showWelcome && !isCollabChatroomMode && !seminarDemoOpen,
+      }"
     >
       <button
         v-if="uiStore.sidebarCollapsed && !inSlide"
@@ -1461,7 +1477,14 @@ function isLastAssistantMessage(messageId: string): boolean {
         />
       </button>
       <MindmateSeminarBreadcrumb
-        v-if="isCollabChatroomMode"
+        v-if="seminarDemoOpen"
+        class="flex-1 min-w-0 text-left"
+        tone="toolbar"
+        visibility="network"
+        :session-title="SEMINAR_DEMO_TITLE"
+      />
+      <MindmateSeminarBreadcrumb
+        v-else-if="isCollabChatroomMode"
         class="flex-1 min-w-0 text-left"
         tone="toolbar"
         :visibility="collabVisibility"
@@ -1482,7 +1505,7 @@ function isLastAssistantMessage(messageId: string): boolean {
         class="flex-1"
       />
       <MindmateSeminarPanel
-        v-if="!isCollabChatroomMode && !savedSeminar.sessionId.value"
+        v-if="!isCollabChatroomMode && !savedSeminar.sessionId.value && !seminarDemoOpen"
         ref="collabPanelRef"
         :in-conversation="inConversation"
         :conversation-title="mindMateStore.conversationTitle || displayTitle"
@@ -1493,7 +1516,15 @@ function isLastAssistantMessage(messageId: string): boolean {
       />
       <div class="mindmate-toolbar-actions flex items-center gap-1.5 shrink-0">
         <MindmateSeminarRosterBar
-          v-if="isCollabChatroomMode"
+          v-if="seminarDemoOpen"
+          static-roster
+          :members-open="seminarMembersPaneOpen"
+          :members="seminarGroupMembers"
+          :self-user-id="0"
+          @toggle-members="toggleSeminarMembersPane"
+        />
+        <MindmateSeminarRosterBar
+          v-else-if="isCollabChatroomMode"
           :members-open="seminarMembersPaneOpen"
           :members="seminarGroupMembers"
           :is-leader="isSeminarLeader"
@@ -1526,6 +1557,17 @@ function isLastAssistantMessage(messageId: string): boolean {
             dense
           />
         </el-button>
+        <button
+          v-if="seminarDemoOpen"
+          type="button"
+          class="mindmate-toolbar-text mindmate-toolbar-end shrink-0"
+          @click="seminarDemoOpen = false"
+        >
+          <I18nText
+            k="mindmate.collabLeaveSeminar"
+            dense
+          />
+        </button>
         <button
           v-if="canLeaveCollabSession"
           type="button"
@@ -1611,6 +1653,11 @@ function isLastAssistantMessage(messageId: string): boolean {
       @remove-member="onSeminarMemberRemove"
     />
 
+    <MindmateSeminarDemo
+      v-else-if="seminarDemoOpen"
+      class="flex-1 min-h-0 min-w-0"
+    />
+
     <template v-else>
       <div
         class="mindmate-stage"
@@ -1650,6 +1697,7 @@ function isLastAssistantMessage(messageId: string): boolean {
           :has-previous-user-message="hasPreviousUserMessage"
           :exporting-word-template-id="exportingWordTemplateId"
           @update:home-mode="homeMode = $event"
+          @open-seminar-demo="seminarDemoOpen = true"
           @edit="startEdit"
           @cancel-edit="cancelEdit"
           @save-edit="saveEdit"

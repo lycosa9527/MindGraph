@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Actions under a seminar bubble: copy, reply, highlight, share.
- * Peer bubbles reveal them on hover. Diagram replies keep them visible.
+ * Peer and diagram bubbles reveal them on hover.
  * Observers keep copy only.
  */
 import { computed } from 'vue'

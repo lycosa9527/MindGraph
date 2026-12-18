@@ -404,6 +404,7 @@ declare module 'vue' {
     MindmateSeminarBriefStrip: typeof import('./components/mindmate/MindmateSeminarBriefStrip.vue')['default']
     MindmateSeminarBubbleActions: typeof import('./components/mindmate/MindmateSeminarBubbleActions.vue')['default']
     MindmateSeminarComposerTools: typeof import('./components/mindmate/MindmateSeminarComposerTools.vue')['default']
+    MindmateSeminarDemo: typeof import('./components/mindmate/seminarDemo/MindmateSeminarDemo.vue')['default']
     MindmateSeminarDiagramCard: typeof import('./components/mindmate/MindmateSeminarDiagramCard.vue')['default']
     MindmateSeminarDocViewer: typeof import('./components/mindmate/MindmateSeminarDocViewer.vue')['default']
     MindmateSeminarEmbed: typeof import('./components/mindmate/MindmateSeminarEmbed.vue')['default']

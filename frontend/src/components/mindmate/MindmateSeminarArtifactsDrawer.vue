@@ -10,6 +10,7 @@ import { ElButton, ElDropdown, ElDropdownItem, ElDropdownMenu, ElMessageBox } fr
 import { ChevronDown, ExternalLink, FileText, MoreHorizontal, Quote, X } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
+import ShowcaseInlineDiagramPreview from '@/components/showcase/ShowcaseInlineDiagramPreview.vue'
 import { useLanguage, useNotifications } from '@/composables'
 import {
   applySeminarFileRename,
@@ -27,6 +28,7 @@ import {
   upsertSeminarServerArtifact,
 } from '@/composables/mindmate/mindmateSeminarChrome'
 import type { MindmateSeminarMessage } from '@/composables/mindmate/useMindmateSeminar'
+import { useAuthStore, useSavedDiagramsStore } from '@/stores'
 import {
   type SeminarDiagramArtifact,
   type SeminarDocumentArtifact,
@@ -39,6 +41,7 @@ import {
 } from '@/utils/mindmateSeminarArtifacts'
 import {
   collabDiagramSaveFailureKey,
+  peekSharedCanvasDiagramPreview,
   saveCollabDiagramToLibrary,
   saveSharedCanvasDiagram,
 } from '@/utils/mindmateSeminarDiagramLibrary'
@@ -69,8 +72,10 @@ const emit = defineEmits<{
   (e: 'close'): void
 }>()
 
-const { t } = useLanguage()
+const { t, promptLanguage } = useLanguage()
 const notify = useNotifications()
+const authStore = useAuthStore()
+const savedDiagrams = useSavedDiagramsStore()
 const savingId = ref('')
 const savedIds = ref<string[]>([])
 const openSections = ref({ files: true, diagrams: true, transcripts: true })
@@ -158,15 +163,24 @@ function toggleSection(key: 'files' | 'diagrams' | 'transcripts'): void {
   openSections.value = { ...openSections.value, [key]: !openSections.value[key] }
 }
 
+function diagramThumb(item: SeminarDiagramArtifact) {
+  const diagramId = (item.diagramId || '').trim()
+  if (!diagramId || item.imagePath) {
+    return null
+  }
+  return peekSharedCanvasDiagramPreview(diagramId)
+}
+
 function openDocument(doc: SeminarDocumentArtifact): void {
   if (doc.backgroundFileId) {
+    const file = artifactFile(doc)
     openSeminarDoc({
       id: seminarFileDocId(doc.backgroundFileId),
       kind: 'file',
       title: doc.title,
       fileId: doc.backgroundFileId,
-      filename: doc.title,
-      contentType: '',
+      filename: file?.filename || doc.title,
+      contentType: file?.contentType || '',
     })
     return
   }
@@ -320,6 +334,28 @@ async function saveDiagram(item: SeminarDiagramArtifact): Promise<void> {
   }
   savingId.value = target.id
   try {
+    const local = target.kind === 'canvas' ? peekSharedCanvasDiagramPreview(target.id) : null
+    if (local) {
+      if (!authStore.isAuthenticated) {
+        notify.warningKey('mindmate.openCanvasLoginRequired')
+        return
+      }
+      const saved = await savedDiagrams.saveDiagram(
+        local.title || diagramLabel(item.label),
+        local.diagramType,
+        local.spec,
+        promptLanguage.value,
+        null,
+        'mindmate'
+      )
+      if (!saved) {
+        notify.errorKey('mindmate.openCanvasFailed')
+        return
+      }
+      savedIds.value = [...savedIds.value, target.id]
+      notify.successKey('mindmate.artifacts.saved')
+      return
+    }
     const result =
       target.kind === 'canvas'
         ? await saveSharedCanvasDiagram(props.sessionId, target.id)
@@ -509,8 +545,16 @@ async function saveDiagram(item: SeminarDiagramArtifact): Promise<void> {
             class="mm-artifact-side__open"
             @click="openDiagram(item)"
           >
+            <ShowcaseInlineDiagramPreview
+              v-if="diagramThumb(item)"
+              class="mm-artifact-side__thumb mm-artifact-side__thumb--live"
+              browse
+              tight-fit
+              :spec="diagramThumb(item)?.spec || null"
+              :diagram-type="diagramThumb(item)?.diagramType"
+            />
             <img
-              v-if="item.imagePath && !thumbBroken(item.previewId)"
+              v-else-if="item.imagePath && !thumbBroken(item.previewId)"
               class="mm-artifact-side__thumb"
               :src="item.imagePath"
               alt=""
@@ -798,6 +842,18 @@ async function saveDiagram(item: SeminarDiagramArtifact): Promise<void> {
   border-radius: 7px;
   background: #fff;
   border: 1px solid #e7e5e4;
+}
+
+.mm-artifact-side__thumb--live {
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mm-artifact-side__thumb--live :deep(.showcase-inline-diagram-preview) {
+  width: 56px;
+  height: 40px;
+  min-height: 0;
+  background: #fff;
 }
 
 .mm-artifact-side__row :deep(.el-button) {

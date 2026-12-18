@@ -36,16 +36,28 @@ import {
   isSeminarBuiltinRole,
   seminarBriefRoleLabel,
 } from '@/utils/mindmateSeminarBrief'
+import type { SeminarBackgroundFile } from '@/utils/mindmateSeminarFolder'
 import type { SeminarGroupMember } from '@/utils/mindmateSeminarGroup'
 import { seminarAvatarSurname, seminarAvatarTone } from '@/utils/seminarAvatarSurname'
 
-const props = defineProps<{
-  sessionId: string
-  members: SeminarGroupMember[]
-  isLeader?: boolean
-  selfUserId?: number
-  busy?: boolean
-}>()
+const props = withDefaults(
+  defineProps<{
+    sessionId: string
+    members: SeminarGroupMember[]
+    isLeader?: boolean
+    selfUserId?: number
+    busy?: boolean
+    /** Static replay: keep seeded highlights, files, and artifacts off the network. */
+    preview?: boolean
+    previewFiles?: SeminarBackgroundFile[]
+  }>(),
+  {
+    isLeader: false,
+    selfUserId: 0,
+    busy: false,
+    preview: false,
+  }
+)
 
 const rosterMembers = computed(() =>
   seminarGroupMembers.value.length > 0 ? seminarGroupMembers.value : props.members
@@ -123,6 +135,9 @@ const paneTitleKey = computed(() => {
 watch(
   () => props.sessionId,
   (sessionId) => {
+    if (props.preview) {
+      return
+    }
     void loadSeminarHighlights(sessionId)
   },
   { immediate: true }
@@ -152,10 +167,15 @@ const visibleMembers = computed(() => {
 })
 
 function onNavClick(tab: SeminarTaskPaneTab): void {
-  if (tab === 'members' && props.sessionId) {
+  if (!props.preview && tab === 'members' && props.sessionId) {
     void loadSeminarGroupRoster(props.sessionId)
   }
-  if (tab === 'artifacts' && props.sessionId && seminarTaskPaneTab.value !== 'artifacts') {
+  if (
+    !props.preview &&
+    tab === 'artifacts' &&
+    props.sessionId &&
+    seminarTaskPaneTab.value !== 'artifacts'
+  ) {
     void loadSeminarServerArtifacts(props.sessionId)
   }
   toggleSeminarTaskPane(tab)
@@ -325,7 +345,7 @@ async function onRoleUpdate(member: SeminarGroupMember, role: SeminarBriefRole):
             </li>
           </ul>
           <button
-            v-if="!seminarSpectator"
+            v-if="!seminarSpectator && !preview"
             type="button"
             class="mm-task-pane__add"
             :disabled="busy"
@@ -337,8 +357,9 @@ async function onRoleUpdate(member: SeminarGroupMember, role: SeminarBriefRole):
         </div>
 
         <MindmateSeminarFolderDrawer
-          v-else-if="activeTab === 'files' && sessionId"
+          v-else-if="activeTab === 'files' && (preview || sessionId)"
           :session-id="sessionId"
+          :preview-files="preview ? previewFiles : undefined"
           embedded
           @close="closeSeminarTaskDrawer()"
         />

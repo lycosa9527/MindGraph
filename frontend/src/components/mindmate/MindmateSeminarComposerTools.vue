@@ -23,9 +23,14 @@ import { useLanguage } from '@/composables'
 import { seminarSpectator } from '@/composables/mindmate/mindmateSeminarChrome'
 import { SEMINAR_BACKGROUND_FILE_ACCEPT } from '@/utils/mindmateSeminarFolder'
 
-defineProps<{
-  agentName: string
-}>()
+const props = withDefaults(
+  defineProps<{
+    agentName: string
+    /** Show every composer chip, including when the room is read-only. */
+    showcase?: boolean
+  }>(),
+  { showcase: false }
+)
 
 const emit = defineEmits<{
   (e: 'mindgraph'): void
@@ -268,7 +273,9 @@ onBeforeUnmount(() => {
             role="menu"
           >
             <button
-              v-for="plugin in plugins.filter((item) => item.id !== 'summary' || !seminarSpectator)"
+              v-for="plugin in plugins.filter(
+                (item) => item.id !== 'summary' || props.showcase || !seminarSpectator
+              )"
               :key="plugin.id"
               type="button"
               class="mm-plus-menu__choice"
@@ -337,7 +344,7 @@ onBeforeUnmount(() => {
         />
       </button>
       <button
-        v-if="!seminarSpectator"
+        v-if="props.showcase || !seminarSpectator"
         type="button"
         class="mm-seminar-tools__chip"
         @click="emit('summary')"

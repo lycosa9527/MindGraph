@@ -116,6 +116,8 @@ const props = withDefaults(
     selected?: boolean
     briefEditable?: boolean
     briefSaving?: boolean
+    /** Show the full hover toolbar while the room stays read-only. */
+    showcase?: boolean
     /**
      * False when an earlier message in this clock minute already shows the time.
      * Default true: an omitted Boolean prop is cast to false.
@@ -125,6 +127,7 @@ const props = withDefaults(
   {
     live: true,
     showTime: true,
+    showcase: false,
   }
 )
 
@@ -608,7 +611,12 @@ const teachingArchiveStarted = new Set<number>()
 watch(
   () => {
     const messageId = props.message.id
-    if (!seminarArtifactsReady.value || !showWordTemplateExport.value || messageId == null) {
+    if (
+      props.showcase ||
+      !seminarArtifactsReady.value ||
+      !showWordTemplateExport.value ||
+      messageId == null
+    ) {
       return false
     }
     return !seminarServerArtifacts.value.some((file) => file.sourceMessageId === messageId)
@@ -699,7 +707,7 @@ async function resolveCanvasDiagramId(): Promise<string | null> {
 }
 
 async function openInCanvas(): Promise<void> {
-  if (openingCanvas.value) {
+  if (props.showcase || openingCanvas.value) {
     return
   }
   if (!authStore.isAuthenticated) {
@@ -950,7 +958,7 @@ async function openInCanvas(): Promise<void> {
         <MindmateSeminarBubbleActions
           v-if="live !== false"
           inline
-          :write-actions="!seminarSpectator"
+          :write-actions="!seminarSpectator || showcase"
           :highlight-state="highlightState"
           @copy="handleCopy"
           @reply="emitReply"
@@ -969,8 +977,8 @@ async function openInCanvas(): Promise<void> {
       </div>
       <MindmateSeminarBubbleActions
         v-if="showFloatingBubbleActions"
-        :persistent="showDiagramBubbleActions"
-        :write-actions="live !== false && !seminarSpectator"
+        :persistent="false"
+        :write-actions="live !== false && (!seminarSpectator || showcase)"
         :highlight-state="highlightState"
         @copy="handleCopy"
         @reply="emitReply"
@@ -980,6 +988,7 @@ async function openInCanvas(): Promise<void> {
       <MindmateSeminarAssistantToolbar
         v-if="isAssistant && !message.streaming && !summaryCard && !sharedCanvasId"
         :live-actions="live !== false"
+        :showcase="showcase"
         :can-regenerate="Boolean(userPrompt)"
         :regenerate-disabled="Boolean(regenerateDisabled)"
         :feedback="feedback"
@@ -1423,6 +1432,44 @@ async function openInCanvas(): Promise<void> {
 .mindmate-seminar-room__markdown :deep(ol) {
   margin: 0 0 0.5em;
   padding-left: 1.25em;
+}
+
+.mindmate-seminar-room__markdown :deep(h1),
+.mindmate-seminar-room__markdown :deep(h2),
+.mindmate-seminar-room__markdown :deep(h3),
+.mindmate-seminar-room__markdown :deep(h4) {
+  margin: 0.85em 0 0.35em;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.mindmate-seminar-room__markdown :deep(h1:first-child),
+.mindmate-seminar-room__markdown :deep(h2:first-child),
+.mindmate-seminar-room__markdown :deep(h3:first-child),
+.mindmate-seminar-room__markdown :deep(h4:first-child) {
+  margin-top: 0;
+}
+
+.mindmate-seminar-room__markdown :deep(hr) {
+  border: none;
+  border-top: 1px solid #e7e5e4;
+  margin: 0.85em 0;
+}
+
+.mindmate-seminar-room__markdown :deep(table) {
+  width: 100%;
+  margin: 0.5em 0;
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+
+.mindmate-seminar-room__markdown :deep(th),
+.mindmate-seminar-room__markdown :deep(td) {
+  border: 1px solid #e7e5e4;
+  padding: 0.35em 0.5em;
+  text-align: left;
+  vertical-align: top;
 }
 </style>
 
