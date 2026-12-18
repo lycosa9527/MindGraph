@@ -387,7 +387,6 @@ export default {
   'mindmate.home.modeSwitchLabel': 'Način rada MindMate',
   'mindmate.home.modeDialogue': 'Započnite razgovor',
   'mindmate.home.modeSeminar': 'Grupna chat rasprava',
-  'mindmate.home.seminarDemo': 'Demo',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Unesite temu seminara',

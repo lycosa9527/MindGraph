@@ -387,7 +387,6 @@ export default {
   'mindmate.home.modeSwitchLabel': 'MindMate โหมดมายด์เมท',
   'mindmate.home.modeDialogue': 'เริ่มการสนทนา',
   'mindmate.home.modeSeminar': 'การสนทนากลุ่มสนทนา',
-  'mindmate.home.seminarDemo': 'Demo',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'เข้าสู่หัวข้อสัมมนา',

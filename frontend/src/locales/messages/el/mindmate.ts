@@ -387,7 +387,6 @@ export default {
   'mindmate.home.modeSwitchLabel': 'Λειτουργία MindMate',
   'mindmate.home.modeDialogue': 'Ξεκινήστε μια συνομιλία',
   'mindmate.home.modeSeminar': 'Συζήτηση ομαδικής συνομιλίας',
-  'mindmate.home.seminarDemo': 'Demo',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Εισαγάγετε το θέμα του σεμιναρίου',

@@ -387,7 +387,6 @@ export default {
   'mindmate.home.modeSwitchLabel': 'MindMateモード',
   'mindmate.home.modeDialogue': '会話を始める',
   'mindmate.home.modeSeminar': 'グループチャットでのディスカッション',
-  'mindmate.home.seminarDemo': 'Demo',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'セミナーのトピックを入力してください',

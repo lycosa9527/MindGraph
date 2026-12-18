@@ -387,7 +387,6 @@ export default {
   'mindmate.home.modeSwitchLabel': 'Tryb MindMate',
   'mindmate.home.modeDialogue': 'Rozpocznij rozmowę',
   'mindmate.home.modeSeminar': 'Dyskusja na czacie grupowym',
-  'mindmate.home.seminarDemo': 'Demo',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Wpisz temat seminarium',

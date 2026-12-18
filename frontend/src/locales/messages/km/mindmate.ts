@@ -387,7 +387,6 @@ export default {
   'mindmate.home.modeSwitchLabel': 'របៀប MindMate',
   'mindmate.home.modeDialogue': 'ចាប់ផ្តើមការសន្ទនា',
   'mindmate.home.modeSeminar': 'ការពិភាក្សាជាក្រុម',
-  'mindmate.home.seminarDemo': 'Demo',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'បញ្ចូលប្រធានបទសិក្ខាសាលា',

@@ -387,7 +387,6 @@ export default {
   'mindmate.home.modeSwitchLabel': 'Chế độ MindMate',
   'mindmate.home.modeDialogue': 'Bắt đầu cuộc trò chuyện',
   'mindmate.home.modeSeminar': 'Thảo luận trò chuyện nhóm',
-  'mindmate.home.seminarDemo': 'Demo',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Nhập chủ đề hội thảo',

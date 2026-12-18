@@ -387,7 +387,6 @@ export default {
   'mindmate.home.modeSwitchLabel': 'MindMate மைண்ட்மேட் பயன்முறை',
   'mindmate.home.modeDialogue': 'உரையாடலைத் தொடங்குங்கள்',
   'mindmate.home.modeSeminar': 'குழு அரட்டை விவாதம்',
-  'mindmate.home.seminarDemo': 'Demo',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'கருத்தரங்கு தலைப்பை உள்ளிடவும்',

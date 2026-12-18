@@ -395,7 +395,6 @@ export default {
   'mindmate.home.modeSwitchLabel': 'MindMate 模式',
   'mindmate.home.modeDialogue': '开启对话',
   'mindmate.home.modeSeminar': '群聊研讨',
-  'mindmate.home.seminarDemo': '示',
   'mindmate.home.seminarDemoLabel': '示例研讨',
   'mindmate.seminarDemo.readonly': '教研示例仅供参考，首页开启教研会体验更多功能！',
   'mindmate.home.seminarPlaceholder': '输入研讨主题',

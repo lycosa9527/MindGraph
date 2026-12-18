@@ -387,7 +387,6 @@ export default {
   'mindmate.home.modeSwitchLabel': 'Mode MindMate',
   'mindmate.home.modeDialogue': 'Mulailah percakapan',
   'mindmate.home.modeSeminar': 'Diskusi obrolan grup',
-  'mindmate.home.seminarDemo': 'Demo',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Masukkan topik seminar',

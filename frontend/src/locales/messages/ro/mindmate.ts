@@ -387,7 +387,6 @@ export default {
   'mindmate.home.modeSwitchLabel': 'Modul MindMate',
   'mindmate.home.modeDialogue': 'Începeți o conversație',
   'mindmate.home.modeSeminar': 'Discuție prin chat de grup',
-  'mindmate.home.seminarDemo': 'Demo',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Introduceți subiectul seminarului',

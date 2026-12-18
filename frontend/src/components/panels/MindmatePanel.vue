@@ -193,6 +193,14 @@ watch(homeMode, (mode) => {
     seminarDemoOpen.value = false
   }
 })
+
+function openSeminarDemo(): void {
+  if (homeMode.value !== 'seminar') {
+    homeMode.value = 'seminar'
+  }
+  seminarDemoOpen.value = true
+}
+
 const includeDiagramInfo = ref(true)
 const mindmateInputRef = ref<MindmateInputHandle | null>(null)
 const memberDialogOpen = ref(false)
@@ -1697,7 +1705,7 @@ function isLastAssistantMessage(messageId: string): boolean {
           :has-previous-user-message="hasPreviousUserMessage"
           :exporting-word-template-id="exportingWordTemplateId"
           @update:home-mode="homeMode = $event"
-          @open-seminar-demo="seminarDemoOpen = true"
+          @open-seminar-demo="openSeminarDemo"
           @edit="startEdit"
           @cancel-edit="cancelEdit"
           @save-edit="saveEdit"

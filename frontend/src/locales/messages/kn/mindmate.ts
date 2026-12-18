@@ -387,7 +387,6 @@ export default {
   'mindmate.home.modeSwitchLabel': 'MindMate ಮೋಡ್',
   'mindmate.home.modeDialogue': 'ಸಂವಾದವನ್ನು ಪ್ರಾರಂಭಿಸಿ',
   'mindmate.home.modeSeminar': 'ಗುಂಪು ಚಾಟ್ ಚರ್ಚೆ',
-  'mindmate.home.seminarDemo': 'Demo',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'ಸೆಮಿನಾರ್ ವಿಷಯವನ್ನು ನಮೂದಿಸಿ',

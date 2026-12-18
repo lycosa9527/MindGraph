@@ -387,7 +387,6 @@ export default {
   'mindmate.home.modeSwitchLabel': 'MindMate మైండ్‌మేట్ మోడ్',
   'mindmate.home.modeDialogue': 'సంభాషణను ప్రారంభించండి',
   'mindmate.home.modeSeminar': 'గ్రూప్ చాట్ చర్చ',
-  'mindmate.home.seminarDemo': 'Demo',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'సెమినార్ అంశాన్ని నమోదు చేయండి',

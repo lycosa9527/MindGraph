@@ -110,13 +110,11 @@ const leadSecondary = computed(() =>
         @update:mode="emit('update:homeMode', $event)"
       />
       <button
-        v-if="homeMode === 'seminar'"
         type="button"
         class="mm-seminar-demo-btn"
-        :aria-label="t('mindmate.home.seminarDemoLabel')"
         @click="emit('openSeminarDemo')"
       >
-        <I18nText k="mindmate.home.seminarDemo" />
+        <I18nText k="mindmate.home.seminarDemoLabel" />
       </button>
     </div>
   </div>
@@ -230,17 +228,15 @@ const leadSecondary = computed(() =>
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 36px;
-  height: 36px;
   margin-top: 0;
-  padding: 0 10px;
-  border-radius: 50%;
+  padding: 10px 18px;
+  border-radius: 999px;
   border: 1px solid #e7e5e4;
   background: #fff;
   box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
   color: #44403c;
-  font-size: 14px;
-  line-height: 1;
+  font-size: 16px;
+  line-height: 1.2;
   cursor: pointer;
 }
 

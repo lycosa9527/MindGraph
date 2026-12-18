@@ -387,7 +387,6 @@ export default {
   'mindmate.home.modeSwitchLabel': 'Режим MindMate',
   'mindmate.home.modeDialogue': 'Начать разговор',
   'mindmate.home.modeSeminar': 'Обсуждение в групповом чате',
-  'mindmate.home.seminarDemo': 'Demo',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Введите тему семинара',

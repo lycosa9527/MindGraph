@@ -387,7 +387,6 @@ export default {
   'mindmate.home.modeSwitchLabel': 'MindMate မုဒ်',
   'mindmate.home.modeDialogue': 'စကားဝိုင်းတစ်ခု စတင်ပါ။',
   'mindmate.home.modeSeminar': 'Group chat ဆွေးနွေးခြင်း။',
-  'mindmate.home.seminarDemo': 'Demo',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'ဆွေးနွေးပွဲ ခေါင်းစဉ်ကို ထည့်သွင်းပါ။',

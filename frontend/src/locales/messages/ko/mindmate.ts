@@ -387,7 +387,6 @@ export default {
   'mindmate.home.modeSwitchLabel': 'MindMate 모드',
   'mindmate.home.modeDialogue': '대화 시작',
   'mindmate.home.modeSeminar': '그룹 채팅 토론',
-  'mindmate.home.seminarDemo': 'Demo',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': '세미나 주제를 입력하세요',

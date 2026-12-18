@@ -387,7 +387,6 @@ export default {
   'mindmate.home.modeSwitchLabel': 'MindMate මාදිලිය',
   'mindmate.home.modeDialogue': 'සංවාදයක් ආරම්භ කරන්න',
   'mindmate.home.modeSeminar': 'කණ්ඩායම් කතාබස් සාකච්ඡාව',
-  'mindmate.home.seminarDemo': 'Demo',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'සම්මන්ත්‍රණ මාතෘකාව ඇතුළත් කරන්න',

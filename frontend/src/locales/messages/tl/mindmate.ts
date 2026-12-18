@@ -387,7 +387,6 @@ export default {
   'mindmate.home.modeSwitchLabel': 'MindMate Mode',
   'mindmate.home.modeDialogue': 'Magsimula ng pag-uusap',
   'mindmate.home.modeSeminar': 'Panggrupong talakayan sa chat',
-  'mindmate.home.seminarDemo': 'Demo',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Ipasok ang paksa ng seminar',
