@@ -14,7 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from models.domain.auth import User
 from models.domain.clip_lesson import PREVIEW_FAILED, PREVIEW_PENDING, PREVIEW_READY, ClipLesson
 from services.features.clip_lessons.errors import ClipLessonError
-from services.features.clip_lessons.lessons import load_owned
+from services.features.clip_lessons.lessons import load_managed
 from services.features.clip_lessons.storage import (
     lesson_deck_key,
     lesson_preview_key,
@@ -47,8 +47,8 @@ def assert_pptx(data: bytes) -> None:
 
 async def store_deck(db: AsyncSession, user: User, lesson_id: str, data: bytes) -> str:
     """Save the PPTX and mark the preview pending. Returns the lesson id."""
+    lesson = await load_managed(db, user, lesson_id)
     assert_pptx(data)
-    lesson = await load_owned(db, user, lesson_id)
     key = lesson_deck_key(lesson.id)
     try:
         put_object(key, data, _PPTX_TYPE)

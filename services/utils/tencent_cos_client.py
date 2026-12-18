@@ -329,6 +329,7 @@ def upload_file(
     max_retries: int = 3,
     log_prefix: str = "[COS]",
     content_type: Optional[str] = None,
+    acl: Optional[str] = None,
 ) -> bool:
     """Upload a local file to COS."""
     client = get_cos_client()
@@ -351,6 +352,8 @@ def upload_file(
         }
         if content_type:
             params["ContentType"] = content_type
+        if acl:
+            params["ACL"] = acl
         return client.upload_file(**params)
 
     try:
@@ -562,9 +565,11 @@ def get_json(object_key: str) -> Optional[Dict[str, Any]]:
     return None
 
 
-def put_json(object_key: str, payload: Dict[str, Any]) -> bool:
+def put_json(object_key: str, payload: Dict[str, Any], *, acl: Optional[str] = None) -> bool:
     """Upload dict as JSON."""
     data = json.dumps(payload, indent=2).encode("utf-8")
+    if acl:
+        return upload_bytes(data, object_key, content_type="application/json", acl=acl)
     return upload_bytes(data, object_key)
 
 

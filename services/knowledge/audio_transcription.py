@@ -53,7 +53,7 @@ _TASK_PATH = "tasks/{task_id}"
 _POLL_INTERVAL_SEC = 5.0
 _MAX_POLL_SEC = 1800.0  # 30 minutes
 _TERMINAL_OK = "SUCCEEDED"
-_TERMINAL_STATES = frozenset({"SUCCEEDED", "FAILED", "CANCELED"})
+_TERMINAL_STATES = frozenset({"SUCCEEDED", "FAILED", "CANCELED", "UNKNOWN"})
 
 # httpx transport/status errors + JSON/shape errors for narrow excepts.
 _ASR_ERRORS: Tuple[Type[Exception], ...] = (
@@ -85,7 +85,7 @@ def _base_url() -> str:
     return config.DASHSCOPE_API_URL
 
 
-def _submit_task(
+def submit_transcription(
     client: httpx2.Client,
     file_url: str,
     language_hints: Optional[List[str]],
@@ -117,24 +117,41 @@ def _submit_task(
     return str(task_id)
 
 
-def _poll_task(client: httpx2.Client, task_id: str) -> Dict[str, Any]:
-    """Poll a transcription task until it reaches a terminal state; return output."""
+class TranscriptionFailed(ValueError):
+    """Terminal provider failure, unlike a transient error fetching an existing job."""
+
+
+def transcription_results(client: httpx2.Client, task_id: str) -> list[str] | None:
+    """Poll once. Return None while running, or links to the original timestamped JSON."""
     headers = build_dashscope_headers(
         _resolve_api_key(),
         workspace_id=config.DASHSCOPE_WORKSPACE_ID,
         content_type=None,
     )
     url = f"{_base_url()}{_TASK_PATH.format(task_id=task_id)}"
+    response = client.get(url, headers=headers)
+    if response.status_code in (404, 410):
+        raise TranscriptionFailed("DashScope ASR task no longer available")
+    response.raise_for_status()
+    output = response.json().get("output", {})
+    status = (output.get("task_status") or "").upper()
+    if status not in _TERMINAL_STATES:
+        return None
+    if status != _TERMINAL_OK:
+        raise TranscriptionFailed(f"DashScope ASR task {task_id} ended with status {status}")
+    urls = _collect_transcription_urls(output)
+    if not urls:
+        raise TranscriptionFailed(f"DashScope ASR task {task_id} produced no transcription URL")
+    return urls
+
+
+def _poll_task(client: httpx2.Client, task_id: str) -> list[str]:
+    """Wait synchronously for File Center ingestion."""
     deadline = time.time() + _MAX_POLL_SEC
     while True:
-        response = client.get(url, headers=headers)
-        response.raise_for_status()
-        output = response.json().get("output", {})
-        status = (output.get("task_status") or "").upper()
-        if status in _TERMINAL_STATES:
-            if status != _TERMINAL_OK:
-                raise ValueError(f"DashScope ASR task {task_id} ended with status {status}")
-            return output
+        urls = transcription_results(client, task_id)
+        if urls is not None:
+            return urls
         if time.time() > deadline:
             raise TimeoutError(f"DashScope ASR task {task_id} timed out after {_MAX_POLL_SEC:.0f}s")
         time.sleep(_POLL_INTERVAL_SEC)
@@ -180,11 +197,8 @@ def transcribe_audio_url(
 
     try:
         with httpx2.Client(timeout=60.0) as client:
-            task_id = _submit_task(client, file_url, language_hints, model)
-            output = _poll_task(client, task_id)
-            urls = _collect_transcription_urls(output)
-            if not urls:
-                raise ValueError(f"DashScope ASR task {task_id} produced no transcription URL")
+            task_id = submit_transcription(client, file_url, language_hints, model)
+            urls = _poll_task(client, task_id)
             text = "\n".join(_download_transcript_text(client, url) for url in urls).strip()
     except _ASR_ERRORS as exc:
         logger.error("[AudioASR] Transcription failed for %s: %s", file_url, exc)

@@ -1,264 +1,714 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 
-import ClipTeachingChapterRail from '@/components/clipTeaching/ClipTeachingChapterRail.vue'
+import { useElementSize, useFullscreen, useRafFn } from '@vueuse/core'
+
+import {
+  Captions,
+  LoaderCircle,
+  Maximize,
+  Minimize,
+  Pause,
+  Play,
+  RotateCcw,
+  Volume2,
+  VolumeX,
+} from '@lucide/vue'
+
+import I18nText from '@/components/common/I18nText.vue'
 import { useLanguage } from '@/composables/core/useLanguage'
-import { useNotifications } from '@/composables/core/useNotifications'
-import { playClipLesson } from '@/utils/clipTeachingApi'
-import { type TimelineChapter, clampPlayhead, playbackBounds } from '@/utils/clipTeachingTimeline'
+import type { ClipSlice } from '@/utils/clipTeachingApi'
+import {
+  type ClipClock,
+  clipSequence,
+  clockAt,
+  formatClock,
+  imageBounds,
+  sequenceLength,
+  sequencePosition,
+} from '@/utils/clipTeachingTimeline'
 
-interface Playable {
-  dispose: () => void
-  on: (event: string, handler: () => void) => void
-  currentTime: (seconds?: number) => number
-  duration: () => number
-  pause: () => void
-  play: () => Promise<void> | void
-}
+import { useClipMedia } from './useClipMedia'
 
 const props = defineProps<{
   lessonId: string
-  trimStartMs: number
-  trimEndMs: number | null
-  chapters: TimelineChapter[]
+  sourceVersion: number
+  slices: ClipSlice[]
+  sourceMode?: boolean
+  monitor?: boolean
+  videoHidden?: boolean
+  locked?: boolean
+  markers?: { id: number; ms: number; endMs: number | null; label: string; active: boolean }[]
+  chapters?: { id: number; ms: number; label: string; active: boolean }[]
+  caption?: string
 }>()
-
 const emit = defineEmits<{
-  time: [ms: number]
+  time: [clock: ClipClock]
+  duration: [ms: number]
+  marker: [id: number]
+  chapter: [id: number]
+  activate: []
 }>()
+const { t } = useLanguage()
+const container = ref<HTMLElement>()
+const { isFullscreen, toggle: toggleFullscreen, isSupported } = useFullscreen(container)
+const duration = ref(0)
+const clock = ref<ClipClock>({ sliceId: '', sequenceMs: 0, sourceMs: 0 })
+const playing = ref(false)
+const muted = defineModel<boolean>('muted', { default: false })
+const captionsEnabled = ref(true)
+const preview = ref<number>()
+const position = computed(() => preview.value ?? clock.value.sequenceMs)
+const rate = ref(1)
+const spans = computed(() =>
+  clipSequence(
+    props.sourceMode ? [{ id: '', title: '', start_ms: 0, end_ms: null }] : props.slices,
+    duration.value
+  )
+)
+const total = computed(() => sequenceLength(spans.value))
+const ready = computed(() => !failed.value && duration.value > 0 && total.value > 0)
+const activeIndex = computed(() => spans.value.findIndex((span) => span.id === clock.value.sliceId))
+const percent = (ms: number) => `${(100 * ms) / Math.max(total.value, 1)}%`
+let rangeEnd: number | undefined
 
-const { isZh } = useLanguage()
-const notify = useNotifications()
-const playerId = `mg-clip-${useId().replace(/:/g, '')}`
-const slot = ref(0)
-const localUrl = ref('')
-const localVideo = ref<HTMLVideoElement | null>(null)
-const currentMs = ref(0)
-const durationMs = ref(0)
-let player: Playable | null = null
-let generation = 0
+const { resume, pause: stopTick } = useRafFn(() => tick(), { immediate: false })
+const media = useClipMedia(props, {
+  metadata(ms) {
+    const element = media.video()
+    if (element) element.muted = muted.value
+    if (ms === duration.value) return
+    duration.value = ms
+    seek(clock.value.sequenceMs, playing.value)
+    emit('duration', ms)
+  },
+  playing(value) {
+    if (value && !playing.value) emit('activate')
+    playing.value = value
+    if (value) resume()
+    else stopTick()
+  },
+  reset() {
+    stopTick()
+    playing.value = false
+    if (!props.monitor) muted.value = false
+    rate.value = 1
+    duration.value = 0
+    preview.value = undefined
+    rangeEnd = undefined
+    clock.value = { sliceId: '', sequenceMs: 0, sourceMs: 0 }
+  },
+  tick: () => tick(),
+  ended: () => tick(true),
+})
+const { host, intrinsic, failed, buffered, waiting, seeking } = media
+const buffering = computed(() => seeking.value || (playing.value && waiting.value))
+// A downloaded frame can occur more than once, or not at all, in the edited sequence.
+const bufferedSpans = computed(() =>
+  spans.value.flatMap((span) =>
+    buffered.value.flatMap(([from, to]) => {
+      const start = Math.max(span.start, from)
+      const end = Math.min(span.end, to)
+      return end > start ? [{ offset: span.offset + start - span.start, length: end - start }] : []
+    })
+  )
+)
+const { width, height } = useElementSize(host)
+const picture = computed(() =>
+  imageBounds(width.value, height.value, intrinsic.value.width, intrinsic.value.height)
+)
 
-const bounds = computed(() => playbackBounds(props.trimStartMs, props.trimEndMs, durationMs.value))
-const ready = computed(() => durationMs.value > props.trimStartMs)
-
-function resolvedEnd(): number {
-  return bounds.value.endMs
+function publish(value: ClipClock) {
+  clock.value = value
+  emit('time', value)
 }
 
-function readSeconds(): number | null {
-  if (localVideo.value) return localVideo.value.currentTime
-  if (player) return player.currentTime()
-  return null
+function move(value: ClipClock) {
+  publish(value)
+  media.seek(value.sourceMs)
 }
 
-function writeSeconds(seconds: number): void {
-  if (localVideo.value) {
-    localVideo.value.currentTime = seconds
-    return
-  }
-  player?.currentTime(seconds)
-}
-
-function pauseMedia(): void {
-  if (localVideo.value) {
-    localVideo.value.pause()
-    return
-  }
-  player?.pause()
-}
-
-function playMedia(): void {
-  if (localVideo.value) {
-    void localVideo.value.play()
-    return
-  }
-  void player?.play()
-}
-
-function onTime(): void {
-  const seconds = readSeconds()
-  if (seconds == null || !Number.isFinite(seconds)) return
-  const current = Math.round(seconds * 1000)
-  currentMs.value = current
-  emit('time', current)
-  const decision = clampPlayhead(current, props.trimStartMs, resolvedEnd(), ready.value)
-  if (decision.seekMs != null) {
-    writeSeconds(decision.seekMs / 1000)
-    return
-  }
-  if (decision.pause) {
-    pauseMedia()
-  }
-}
-
-function onPlay(): void {
+function seek(ms: number, play = false, until?: number) {
+  preview.value = undefined
   if (!ready.value) return
-  const seconds = readSeconds()
-  if (seconds == null) return
-  if (seconds * 1000 >= resolvedEnd() - 80) {
-    writeSeconds(props.trimStartMs / 1000)
-  }
+  const target = clockAt(spans.value, Math.min(total.value - 1, ms))
+  if (!target) return
+  rangeEnd = until
+  if (!play) media.pause()
+  move(target)
+  if (play) void media.play()
 }
 
-function onMeta(): void {
-  const duration = localVideo.value ? localVideo.value.duration : player?.duration()
-  if (duration == null) return
-  durationMs.value = Number.isFinite(duration) ? Math.round(duration * 1000) : 0
-  const seconds = readSeconds()
-  if (ready.value && seconds != null && seconds * 1000 < props.trimStartMs) {
-    writeSeconds(props.trimStartMs / 1000)
-  }
-}
-
-function seek(ms: number): void {
-  writeSeconds(ms / 1000)
-  playMedia()
-}
-
-async function destroyPlayer(): Promise<void> {
-  if (player) {
-    player.dispose()
-    player = null
-  }
-  localUrl.value = ''
-  slot.value = 0
-  await nextTick()
-}
-
-async function loadPlayer(): Promise<void> {
-  const gen = ++generation
-  await destroyPlayer()
-  if (gen !== generation) return
-  try {
-    const token = await playClipLesson(props.lessonId)
-    if (gen !== generation) return
-    if (token.mode === 'local') {
-      localUrl.value = token.url
+function tick(ended = false) {
+  if (!ready.value || seeking.value) return
+  const span = spans.value[activeIndex.value]
+  if (!span) return
+  const sourceMs = media.position()
+  if (!Number.isFinite(sourceMs) || media.video()?.seeking) return
+  if (ended && sourceMs < duration.value - 100) return
+  const sequenceMs = span.offset + sourceMs - span.start
+  const boundary = Math.min(
+    span.end,
+    rangeEnd == null ? span.end : span.start + rangeEnd - span.offset
+  )
+  if (sourceMs >= boundary || (ended && sourceMs >= duration.value - 100)) {
+    const next = spans.value[activeIndex.value + 1]
+    if (rangeEnd != null || !next) {
+      media.pause()
+      rangeEnd = undefined
+      const stop = Math.max(span.start, boundary - 1)
+      if (clock.value.sourceMs !== stop) {
+        move({ sliceId: span.id, sourceMs: stop, sequenceMs: span.offset + stop - span.start })
+      }
       return
     }
-    slot.value = gen
-    await nextTick()
-    const loaded = await import('tcplayer.js')
-    await import('tcplayer.js/dist/tcplayer.min.css')
-    if (gen !== generation) return
-    const factory = loaded.default as unknown as (
-      id: string,
-      options: Record<string, unknown>
-    ) => Playable
-    player = factory(playerId, {
-      fileID: token.fileId,
-      appID: token.appId,
-      psign: token.psign,
-      licenseUrl: token.licenseUrl,
-      licenseKey: token.licenseKey,
-      language: isZh.value ? 'zh-CN' : 'en',
-      autoplay: false,
-      width: '100%',
-      height: '100%',
-      controlBar: { progressControl: false },
-    })
-    player.on('loadedmetadata', onMeta)
-    player.on('timeupdate', onTime)
-    player.on('play', onPlay)
-  } catch {
-    if (gen === generation) notify.errorKey('clipTeaching.playFailed')
+    if (!playing.value && !ended) return
+    if (!ended && span.end === next.start && sourceMs < next.end) {
+      publish({ sliceId: next.id, sequenceMs, sourceMs })
+      return
+    }
+    move({ sliceId: next.id, sequenceMs: next.offset, sourceMs: next.start })
+    if (ended || media.video()?.paused) void media.play()
+  } else if (
+    sourceMs >= span.start &&
+    sourceMs !== clock.value.sourceMs &&
+    (!playing.value || Math.abs(sourceMs - clock.value.sourceMs) >= 50)
+  ) {
+    publish({ sliceId: span.id, sourceMs, sequenceMs })
   }
+}
+
+function toggle() {
+  if (!ready.value || props.locked) return
+  if (playing.value) media.pause()
+  else if (clock.value.sequenceMs >= total.value - 1) seek(0, true)
+  else void media.play()
+}
+
+function toggleMute() {
+  muted.value = !muted.value
 }
 
 watch(
-  () => props.lessonId,
-  () => {
-    currentMs.value = 0
-    durationMs.value = 0
-    void loadPlayer()
+  muted,
+  (value) => {
+    const video = media.video()
+    if (video) video.muted = value
   },
-  { immediate: true }
+  { flush: 'sync' }
 )
 
-onBeforeUnmount(() => {
-  generation += 1
-  void destroyPlayer()
-})
+function scrub(event: Event, commit = false) {
+  if (props.locked || !(event.target instanceof HTMLInputElement)) return
+  if (commit) seek(event.target.valueAsNumber, playing.value)
+  else preview.value = event.target.valueAsNumber
+}
 
-defineExpose({ currentMs })
+watch(rate, (value) => {
+  const video = media.video()
+  if (video) video.playbackRate = value
+})
+watch(
+  () => props.locked,
+  (locked) => {
+    if (locked) {
+      preview.value = undefined
+      media.pause()
+    }
+  }
+)
+watch(
+  [() => props.sourceMode, () => props.slices],
+  () => {
+    if (!ready.value) {
+      media.pause()
+      return
+    }
+    const old = clock.value
+    const position = props.sourceMode
+      ? old.sourceMs
+      : sequencePosition(spans.value, old.sliceId, old.sourceMs)
+    seek(position ?? 0)
+  },
+  { deep: true }
+)
+
+defineExpose({ seek, pause: media.pause })
 </script>
 
 <template>
-  <div class="clip-player">
-    <video
-      v-if="localUrl"
-      ref="localVideo"
-      class="clip-player-stage"
-      :src="localUrl"
-      controls
-      playsinline
-      @loadedmetadata="onMeta"
-      @timeupdate="onTime"
-      @play="onPlay"
-    />
-    <video
-      v-else-if="slot"
-      :id="playerId"
-      :key="slot"
-      class="clip-player-stage"
-      preload="auto"
-      playsinline
-    />
-    <div
-      v-else
-      class="clip-player-stage"
-    />
-    <div class="clip-player-rail">
-      <p
-        v-if="chapters.length"
-        class="clip-player-chapter"
-      >
-        <I18nText k="clipTeaching.chapterHint" />
-      </p>
-      <ClipTeachingChapterRail
-        :chapters="chapters"
-        :start-ms="bounds.startMs"
-        :end-ms="bounds.endMs"
-        :current-ms="currentMs"
-        @seek="seek"
+  <div
+    ref="container"
+    class="clip-player"
+    @pointerdown="emit('activate')"
+    @keydown="emit('activate')"
+  >
+    <div class="stage">
+      <div
+        ref="host"
+        class="host"
+        :style="{ visibility: videoHidden ? 'hidden' : undefined }"
       />
+      <div
+        v-if="failed"
+        class="message"
+        role="alert"
+      >
+        <I18nText k="clipTeaching.playFailed" />
+        <button
+          type="button"
+          @click="media.load"
+        >
+          <I18nText k="clipTeaching.retry" />
+        </button>
+      </div>
+      <div
+        v-else-if="!ready"
+        class="message"
+      >
+        <I18nText :k="duration ? 'clipTeaching.noSlices' : 'clipTeaching.loading'" />
+      </div>
+      <button
+        v-else
+        class="surface"
+        type="button"
+        :disabled="locked"
+        :aria-label="t(playing ? 'clipTeaching.pause' : 'clipTeaching.play')"
+        @click="toggle"
+      >
+        <span v-if="!playing && !locked && !buffering && !clock.sequenceMs"
+          ><Play
+            :size="30"
+            fill="currentColor"
+        /></span>
+      </button>
+      <div
+        v-if="ready && buffering"
+        class="buffering"
+        role="status"
+        :aria-label="t('clipTeaching.buffering')"
+      >
+        <LoaderCircle
+          :size="34"
+          aria-hidden="true"
+        />
+      </div>
+      <div
+        v-if="ready && !failed"
+        class="picture"
+        :style="picture"
+      >
+        <div
+          v-if="captionsEnabled && caption?.trim()"
+          class="caption"
+          dir="auto"
+        >
+          {{ caption }}
+        </div>
+        <slot />
+      </div>
+    </div>
+    <div class="transport">
+      <div
+        class="timeline"
+        :class="{ 'has-chapters': chapters?.length }"
+        dir="ltr"
+      >
+        <div class="track">
+          <div
+            v-for="range in bufferedSpans"
+            :key="range.offset"
+            class="buffered"
+            :style="{ left: percent(range.offset), width: percent(range.length) }"
+          />
+          <div
+            class="progress"
+            :style="{ width: percent(position) }"
+          />
+          <i
+            v-for="span in spans.slice(1)"
+            :key="span.id"
+            :style="{ left: percent(span.offset) }"
+          />
+        </div>
+        <input
+          type="range"
+          min="0"
+          :max="total"
+          step="1"
+          :value="position"
+          :aria-label="t('clipTeaching.seek')"
+          :aria-valuetext="formatClock(position)"
+          :disabled="!ready || locked"
+          @input="scrub($event)"
+          @change="scrub($event, true)"
+          @pointercancel="preview = undefined"
+          @blur="preview = undefined"
+          @keydown.left.prevent="seek(clock.sequenceMs - 1000, playing)"
+          @keydown.right.prevent="seek(clock.sequenceMs + 1000, playing)"
+        />
+        <button
+          v-for="marker in markers"
+          :key="marker.id"
+          class="marker"
+          type="button"
+          :class="{ active: marker.active }"
+          :disabled="locked"
+          :style="{
+            left: percent(marker.ms),
+            width: percent((marker.endMs ?? marker.ms) - marker.ms),
+          }"
+          :title="marker.label"
+          :aria-label="marker.label"
+          @click="emit('marker', marker.id)"
+        />
+        <button
+          v-for="chapter in chapters"
+          :key="chapter.id"
+          class="chapter"
+          type="button"
+          :class="{ active: chapter.active }"
+          :disabled="!ready || locked"
+          :style="{ left: percent(chapter.ms) }"
+          :title="chapter.label"
+          :aria-label="chapter.label"
+          :aria-current="chapter.active ? 'time' : undefined"
+          @click="emit('chapter', chapter.id)"
+        />
+      </div>
+      <div class="controls">
+        <button
+          type="button"
+          :disabled="!ready || locked"
+          :aria-label="t(playing ? 'clipTeaching.pause' : 'clipTeaching.play')"
+          @click="toggle"
+        >
+          <Pause
+            v-if="playing"
+            :size="18"
+            fill="currentColor"
+          />
+          <RotateCcw
+            v-else-if="ready && clock.sequenceMs >= total - 1"
+            :size="18"
+          />
+          <Play
+            v-else
+            :size="18"
+            fill="currentColor"
+          />
+        </button>
+        <span
+          class="time"
+          dir="ltr"
+          >{{ formatClock(position) }} / {{ formatClock(total) }}</span
+        >
+        <select
+          v-model="rate"
+          :aria-label="t('clipTeaching.speed')"
+        >
+          <option
+            v-for="speed in [0.5, 0.75, 1, 1.25, 1.5, 2]"
+            :key="speed"
+            :value="speed"
+          >
+            {{ speed }}×
+          </option>
+        </select>
+        <button
+          v-if="caption !== undefined"
+          type="button"
+          :aria-label="t('clipTeaching.captions')"
+          :title="t('clipTeaching.captions')"
+          :aria-pressed="captionsEnabled"
+          @click="captionsEnabled = !captionsEnabled"
+        >
+          <Captions :size="20" />
+        </button>
+        <button
+          type="button"
+          :aria-label="t(muted ? 'clipTeaching.unmute' : 'clipTeaching.mute')"
+          @click="toggleMute"
+        >
+          <VolumeX
+            v-if="muted"
+            :size="19"
+          /><Volume2
+            v-else
+            :size="19"
+          />
+        </button>
+        <button
+          v-if="isSupported"
+          type="button"
+          :aria-label="t('clipTeaching.fullscreen')"
+          @click="toggleFullscreen"
+        >
+          <Minimize
+            v-if="isFullscreen"
+            :size="18"
+          /><Maximize
+            v-else
+            :size="18"
+          />
+        </button>
+      </div>
     </div>
   </div>
 </template>
 
 <style scoped>
 .clip-player {
-  position: relative;
-  background: #0c0a09;
-  border-radius: 12px;
+  background: #101a30;
+  color: white;
+  border-radius: 16px;
   overflow: hidden;
-  min-height: 280px;
-  aspect-ratio: 16 / 9;
+  min-width: 0;
 }
-
-.clip-player-stage {
+.clip-player:fullscreen {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0;
+}
+.clip-player:fullscreen .stage {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+}
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16/9;
+  width: 100%;
+  max-height: 65vh;
+  background: #070e1b;
+}
+.host,
+.surface,
+.message {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.host :deep(video),
+.host :deep(.video-js),
+.host :deep(.tcplayer) {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  background: #0c0a09;
 }
-
-.clip-player-rail {
+.host {
+  isolation: isolate;
+}
+.buffering {
   position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 46px;
-  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  background: #070e1b99;
+  border-radius: 50%;
+  pointer-events: none;
 }
-
-.clip-player-chapter {
-  margin: 0 0 4px;
-  color: #fff;
-  font-size: 12px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+@media (prefers-reduced-motion: no-preference) {
+  .buffering svg {
+    animation: spin 1s linear infinite;
+  }
 }
-
-.clip-player :deep(.vjs-progress-control) {
-  display: none;
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.picture {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  pointer-events: none;
+  container-type: inline-size;
+}
+.caption {
+  position: absolute;
+  inset: auto 5% 5%;
+  margin: auto;
+  width: fit-content;
+  max-width: 90%;
+  box-sizing: border-box;
+  padding: 0.15em 0.5em;
+  border-radius: 4px;
+  background: #000c;
+  text-align: center;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  font-size: clamp(14px, 3cqi, 36px);
+  line-height: 1.4;
+  pointer-events: none;
+  user-select: none;
+}
+.clip-player button,
+.controls select {
+  display: inline-grid;
+  place-items: center;
+  color: inherit;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+.message {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  background: #101a30;
+}
+.message button {
+  text-decoration: underline;
+}
+.surface span {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  background: #2055cfdf;
+  border-radius: 50%;
+}
+.transport {
+  padding: 0 16px 6px;
+}
+.timeline {
+  position: relative;
+  height: 26px;
+  display: flex;
+  align-items: center;
+}
+.timeline.has-chapters {
+  height: 42px;
+}
+.timeline.has-chapters .marker {
+  top: 4px;
+}
+.track {
+  height: 5px;
+  width: 100%;
+  background: #44506a;
+  position: relative;
+  border-radius: 4px;
+}
+.track i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #101a30;
+}
+.buffered {
+  position: absolute;
+  height: 100%;
+  background: #99a7be;
+  border-radius: 4px;
+}
+.progress {
+  position: relative;
+  background: #659bff;
+  height: 100%;
+  border-radius: 4px;
+}
+.timeline input {
+  position: absolute;
+  margin: 0;
+  inset: 0;
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.timeline input::-webkit-slider-thumb {
+  appearance: none;
+  background: white;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+}
+.timeline input::-moz-range-track {
+  background: transparent;
+}
+.timeline input::-moz-range-thumb {
+  background: white;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 0;
+}
+.timeline .marker {
+  position: absolute;
+  top: 0;
+  height: 9px;
+  min-width: 10px;
+  border-radius: 6px;
+  background: #ffc663;
+  transform: translateX(-4px);
+}
+.timeline .marker.active,
+.timeline .marker:hover {
+  background: #32e2cd;
+  box-shadow: 0 0 0 2px #fff;
+  z-index: 1;
+}
+.timeline .chapter {
+  position: absolute;
+  bottom: 0;
+  width: 20px;
+  height: 18px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.chapter::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c3a5ff;
+  box-shadow: 0 0 0 1px #101a30;
+}
+.chapter.active::before,
+.chapter:hover::before,
+.chapter:focus-visible::before {
+  background: #9861ff;
+  box-shadow: 0 0 0 2px white;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.controls button,
+.controls select {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 6px;
+}
+.controls button:hover,
+.controls select:hover {
+  background: #ffffff1f;
+}
+.controls button[aria-pressed='true'] {
+  color: #91bbff;
+  box-shadow: inset 0 -2px currentColor;
+}
+.controls select {
+  font-size: 13px;
+  color-scheme: dark;
+}
+.controls option {
+  background: #101a30;
+}
+.time {
+  margin-right: auto;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
 }
 </style>

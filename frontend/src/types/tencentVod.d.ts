@@ -21,6 +21,12 @@ declare module 'tcplayer.js/dist/tcplayer.min.css'
 declare module 'tcplayer.js' {
   interface TcPlayerInstance {
     dispose: () => void
+    on: (event: string, handler: () => void) => void
+    currentTime: (seconds?: number) => number
+    duration: () => number
+    buffered?: () => TimeRanges
+    pause: () => void
+    play: () => Promise<void> | void
   }
 
   function TCPlayer(
@@ -33,6 +39,14 @@ declare module 'tcplayer.js' {
       licenseKey?: string
       language?: string
       autoplay?: boolean
+      preload?: 'auto' | 'meta' | 'none'
+      hlsConfig?: {
+        maxBufferLength: number
+        maxMaxBufferLength: number
+        backBufferLength: number
+        startFragPrefetch: boolean
+      }
+      controls?: boolean
       muted?: boolean
       width?: string | number
       height?: string | number

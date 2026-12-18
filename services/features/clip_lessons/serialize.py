@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Optional
 
-from models.domain.clip_lesson import ClipLesson, ClipLessonChapter, ClipLessonComment
+from models.domain.clip_lesson import ClipLesson, ClipLessonChapter, ClipLessonComment, ClipLessonSlice
 
 
 def iso(value: datetime | None) -> str | None:
@@ -25,6 +25,8 @@ def lesson_payload(
     *,
     owner_name: str,
     viewer_id: int,
+    can_manage: bool,
+    slices: list[ClipLessonSlice],
     chapters: list[ClipLessonChapter],
     video_status: Optional[str],
     duration_ms: Optional[int],
@@ -37,6 +39,13 @@ def lesson_payload(
         "owner_id": row.owner_id,
         "owner_name": owner_name,
         "is_owner": row.owner_id == viewer_id,
+        "can_manage": can_manage,
+        "revision": row.revision,
+        "source_version": row.source_version,
+        "editing_finished": row.finished_revision is not None,
+        "slices": [
+            {"id": item.id, "title": item.title, "start_ms": item.start_ms, "end_ms": item.end_ms} for item in slices
+        ],
         "title": row.title,
         "vod_media_id": row.vod_media_id,
         "has_video": bool(row.vod_media_id or row.local_video_key),
@@ -53,13 +62,26 @@ def lesson_payload(
     }
 
 
-def lesson_summary(row: ClipLesson, *, owner_name: str, viewer_id: int) -> dict[str, object]:
+def lesson_summary(
+    row: ClipLesson,
+    *,
+    owner_name: str,
+    viewer_id: int,
+    can_manage: bool,
+    slice_count: int,
+    discussion_count: int,
+    sequence_duration_ms: int | None,
+) -> dict[str, object]:
     """List card."""
     return {
         "id": row.id,
         "owner_id": row.owner_id,
         "owner_name": owner_name,
         "is_owner": row.owner_id == viewer_id,
+        "can_manage": can_manage,
+        "slice_count": slice_count,
+        "discussion_count": discussion_count,
+        "sequence_duration_ms": sequence_duration_ms,
         "title": row.title,
         "has_video": bool(row.vod_media_id or row.local_video_key),
         "preview_status": row.preview_status,
@@ -80,6 +102,12 @@ def comment_payload(
         "user_id": row.user_id,
         "author_name": author_name,
         "body": row.body,
+        "slice_id": row.slice_id,
+        "source_version": row.source_version,
+        "start_ms": row.start_ms,
+        "end_ms": row.end_ms,
+        "tags": row.tags or [],
+        "marks": row.marks or [],
         "created_at": iso(row.created_at),
         "can_delete": can_delete,
         "replies": replies,

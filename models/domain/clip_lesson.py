@@ -1,4 +1,4 @@
-"""Clip-teaching lessons: one video, one deck, chapters, and org comments."""
+"""Clip teaching: one versioned recording, an ordered sequence, a deck and observations."""
 
 from __future__ import annotations
 
@@ -6,7 +6,18 @@ import uuid
 from datetime import UTC, datetime
 from typing import Optional
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Index, Integer, String, Text, UniqueConstraint
+from sqlalchemy import (
+    JSON,
+    Boolean,
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from models.domain.auth import Base
@@ -24,7 +35,7 @@ def generate_clip_lesson_id() -> str:
 
 
 class ClipLesson(Base):
-    """One teaching slice owned by a teacher and visible to their organization."""
+    """Organization lesson. The owner is the original creator, not an access grant."""
 
     __tablename__ = "clip_lessons"
 
@@ -32,6 +43,10 @@ class ClipLesson(Base):
     organization_id: Mapped[int] = mapped_column(Integer, ForeignKey("organizations.id"), nullable=False)
     owner_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id"), nullable=False)
     title: Mapped[str] = mapped_column(String(200), nullable=False)
+    revision: Mapped[int] = mapped_column(Integer, default=1, server_default="1")
+    source_version: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    # A title change advances revision but preserves the completion of the same cut.
+    finished_revision: Mapped[int | None] = mapped_column(Integer)
     vod_media_id: Mapped[Optional[str]] = mapped_column(
         String(36),
         ForeignKey("vod_media.id", ondelete="SET NULL"),
@@ -62,6 +77,43 @@ class ClipLesson(Base):
         Index("ix_clip_lessons_organization_id", "organization_id"),
         Index("ix_clip_lessons_owner_id", "owner_id"),
         Index("ix_clip_lessons_org_updated", "organization_id", "updated_at"),
+    )
+
+
+class ClipLessonAnalysis(Base):
+    """System-owned job and sequence-time results. Only catalog recordings share a cache key."""
+
+    __tablename__ = "clip_lesson_analyses"
+
+    recording: Mapped[str] = mapped_column(String(256), primary_key=True)
+    lesson_id: Mapped[str | None] = mapped_column(String(36), ForeignKey("clip_lessons.id", ondelete="CASCADE"))
+    # A shared cache entry outlives the lesson that dispatched its current worker.
+    claim_lesson_id: Mapped[str | None] = mapped_column(String(36))
+    claim_revision: Mapped[int | None] = mapped_column(Integer)
+    source_version: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(16))
+    job_id: Mapped[str] = mapped_column(String(36))
+    lease_until: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    task_id: Mapped[str | None] = mapped_column(String(128))
+    cues: Mapped[list[dict[str, int | str]]] = mapped_column(JSON)
+    activities: Mapped[list[dict[str, int | str]]] = mapped_column(JSON)
+
+
+class ClipLessonSlice(Base):
+    """One independently addressable occurrence in playback order."""
+
+    __tablename__ = "clip_lesson_slices"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=generate_clip_lesson_id)
+    lesson_id: Mapped[str] = mapped_column(String(36), ForeignKey("clip_lessons.id", ondelete="CASCADE"))
+    position: Mapped[int] = mapped_column(Integer)
+    title: Mapped[str] = mapped_column(String(200))
+    start_ms: Mapped[int] = mapped_column(Integer)
+    end_ms: Mapped[int | None] = mapped_column(Integer)
+
+    __table_args__ = (
+        UniqueConstraint("lesson_id", "position", name="uq_clip_lesson_slices_position"),
+        CheckConstraint("start_ms >= 0 AND (end_ms IS NULL OR end_ms > start_ms)", name="ck_clip_slice_range"),
     )
 
 
@@ -105,6 +157,13 @@ class ClipLessonComment(Base):
         nullable=True,
     )
     body: Mapped[str] = mapped_column(Text, nullable=False)
+    # Deliberately not a foreign key: removed occurrences keep their discussion history.
+    slice_id: Mapped[str | None] = mapped_column(String(36))
+    source_version: Mapped[int | None] = mapped_column(Integer)
+    start_ms: Mapped[int | None] = mapped_column(Integer)
+    end_ms: Mapped[int | None] = mapped_column(Integer)
+    tags: Mapped[list[str]] = mapped_column(JSON, default=list, server_default="[]")
+    marks: Mapped[list[dict[str, str | float]]] = mapped_column(JSON, default=list, server_default="[]")
     is_deleted: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC))
 

@@ -93,6 +93,7 @@ _FOLDER_TABLES = (
 )
 _SYSTEM_TABLES = (
     "user_dropdown_items",
+    "clip_lesson_analyses",
     "vod_folders",
     "vod_media",
     "training_courses",

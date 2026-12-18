@@ -294,6 +294,12 @@ const routes: RouteRecordRaw[] = [
     meta: { requiresAuth: true, layout: 'main', ...pageTitle('clipTeaching') },
   },
   {
+    path: '/clip-teaching/:id/edit',
+    name: 'ClipTeachingEditor',
+    component: () => import('@/pages/ClipTeachingEditorPage.vue'),
+    meta: { requiresAuth: true, layout: 'main', ...pageTitle('clipTeaching') },
+  },
+  {
     path: '/library',
     name: 'Library',
     component: () => import('@/pages/LibraryPage.vue'),
@@ -586,6 +592,18 @@ router.beforeEach(async (to, from) => {
   }
 
   // Check feature flags
+  if (to.path.startsWith('/clip-teaching')) {
+    if (
+      !featureFlagsStore.getFeatureClipTeaching() ||
+      !authStore.user?.schoolId ||
+      authStore.user.role === 'student'
+    ) {
+      return { name: 'MindMate' }
+    }
+    if (to.name === 'ClipTeachingEditor' && !authStore.isSchoolAdmin) {
+      return { name: 'ClipTeachingLesson', params: { id: to.params.id } }
+    }
+  }
   if (to.name === 'Showcase' && !featureFlagsStore.getFeatureShowcase()) {
     return { name: 'MindMate' }
   }

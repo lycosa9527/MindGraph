@@ -178,6 +178,15 @@ def should_serve_vue_spa() -> bool:
     return False
 
 
+class PublicStaticFiles(StaticFiles):
+    """Local clip recordings and decks require the organization-scoped API."""
+
+    def lookup_path(self, path: str) -> tuple[str, os.stat_result | None]:
+        if "clip-lessons" in Path(os.path.normpath(path)).parts:
+            return "", None
+        return super().lookup_path(path)
+
+
 def setup_static_files(app: FastAPI) -> None:
     """
     Mount /static for backend-generated content (announcement images, etc.).
@@ -187,7 +196,7 @@ def setup_static_files(app: FastAPI) -> None:
     """
     static_dir = Path(__file__).parent.parent.parent.parent / "static"
     if static_dir.exists():
-        app.mount("/static", StaticFiles(directory=str(static_dir)), name="static")
+        app.mount("/static", PublicStaticFiles(directory=str(static_dir)), name="static")
         logger.debug("Mounted /static for runtime uploads (announcements, etc.)")
     else:
         logger.warning(

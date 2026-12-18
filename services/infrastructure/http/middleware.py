@@ -108,9 +108,16 @@ def cos_auth_login_csp_enabled() -> bool:
     return bool(config.COS_AUTH_LOGIN_ENABLED) and cos_credentials_configured()
 
 
+def _clip_teaching_cos_enabled() -> bool:
+    """True when clip playback and upload go straight to the shared COS folder."""
+    return config.FEATURE_CLIP_TEACHING is True and cos_credentials_configured()
+
+
 def _browser_cos_connect_enabled() -> bool:
-    """True when the browser may PUT/GET private COS (Showcase, training, login)."""
-    return cos_showcase_enabled() or cos_training_enabled() or cos_auth_login_csp_enabled()
+    """True when the browser may PUT/GET private COS (Showcase, training, login, clips)."""
+    return (
+        cos_showcase_enabled() or cos_training_enabled() or cos_auth_login_csp_enabled() or _clip_teaching_cos_enabled()
+    )
 
 
 def _vod_feature_on() -> bool:

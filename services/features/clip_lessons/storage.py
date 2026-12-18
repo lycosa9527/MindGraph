@@ -1,30 +1,31 @@
-"""Deck bytes for a clip lesson.
+"""Clip video and deck bytes.
 
-``ENVIRONMENT=development`` (and ``dev``) writes ``static/clip-lessons``.
-Test and production upload to COS under ``COS_CLIP_TEACHING_PREFIX`` and do
-not keep a second copy on disk.
+Configured hosts store both on the shared COS prefix ``shared/clip-teaching``,
+the same way course modules share one folder across dev, test, and production.
+A process with no COS credentials falls back to ``static/clip-lessons``.
 """
 
 from __future__ import annotations
 
 import logging
-import os
 import re
+import uuid
 from pathlib import Path
 
-from config.settings import config
 from services.utils.tencent_cos_client import (
     cos_credentials_configured,
-    cos_object_key,
     delete_object,
+    generate_presigned_get_url,
+    generate_presigned_put_url,
     get_object_bytes,
+    head_object,
     upload_bytes,
 )
 
 logger = logging.getLogger(__name__)
 
 _KEY = re.compile(r"^clip-lessons/[0-9a-fA-F-]{36}/(deck\.pptx|preview\.pdf)$")
-_VIDEO_KEY = re.compile(r"^clip-lessons/[0-9a-fA-F-]{36}/video\.(mp4|webm|mov|ogg)$")
+_VIDEO_KEY = re.compile(r"^clip-lessons/[0-9a-fA-F-]{36}/video(?:-[0-9a-f]{32})?\.(mp4|webm|mov|ogg)$")
 _VIDEO_TYPES = {
     ".mp4": "video/mp4",
     ".webm": "video/webm",
@@ -32,7 +33,9 @@ _VIDEO_TYPES = {
     ".ogg": "video/ogg",
 }
 _ROOT = Path("static") / "clip-lessons"
-_LOCAL_ENVIRONMENTS = frozenset({"development", "dev"})
+SHARED_PREFIX = "shared/clip-teaching"
+_GET_TTL = 6 * 60 * 60
+_PUT_TTL = 2 * 60 * 60
 
 
 def lesson_deck_key(lesson_id: str) -> str:
@@ -51,26 +54,53 @@ def lesson_video_key(lesson_id: str, suffix: str) -> str:
     ext = ext.lower()
     if ext not in _VIDEO_TYPES:
         raise ValueError("Invalid clip-lesson video")
-    return f"clip-lessons/{lesson_id}/video{ext}"
+    return f"clip-lessons/{lesson_id}/video-{uuid.uuid4().hex}{ext}"
 
 
 def video_media_type(logical_key: str) -> str:
     """Content type for a stored local video."""
     _assert_key(logical_key)
-    ext = Path(logical_key).suffix.lower()
-    return _VIDEO_TYPES[ext]
+    media_type = _VIDEO_TYPES.get(Path(logical_key).suffix.lower())
+    if media_type is None:
+        raise ValueError("Invalid clip-lesson video")
+    return media_type
 
 
 def uses_local_disk() -> bool:
-    """True on a development machine. Test and production use COS."""
-    environment = os.getenv("ENVIRONMENT", "production").strip().lower()
-    return environment in _LOCAL_ENVIRONMENTS
+    """True only when this process cannot reach COS. Every configured host shares one folder."""
+    return not cos_credentials_configured()
 
 
 def full_clip_cos_key(logical_key: str) -> str:
-    """Bucket key under the clip-teaching prefix."""
+    """Bucket key under the shared clip-teaching prefix."""
     _assert_key(logical_key)
-    return cos_object_key(logical_key, prefix=config.COS_CLIP_TEACHING_PREFIX)
+    return f"{SHARED_PREFIX}/{logical_key}"
+
+
+def presign_clip_get(logical_key: str) -> str | None:
+    """Short-lived playback URL. The logical key stays out of the browser."""
+    return generate_presigned_get_url(full_clip_cos_key(logical_key), expired=_GET_TTL)
+
+
+def presign_clip_put(logical_key: str, content_type: str) -> str | None:
+    """Browser upload URL for one new recording."""
+    return generate_presigned_put_url(full_clip_cos_key(logical_key), expired=_PUT_TTL, content_type=content_type)
+
+
+def clip_object_size(logical_key: str) -> int | None:
+    """Byte size on COS, or None when the object is missing."""
+    meta = head_object(full_clip_cos_key(logical_key))
+    if not meta:
+        return None
+    raw = meta.get("Content-Length")
+    if raw is None:
+        raw = meta.get("ContentLength")
+    if isinstance(raw, bool) or not isinstance(raw, (int, str)):
+        return None
+    try:
+        return int(raw)
+    except ValueError:
+        return None
 
 
 def _assert_key(logical_key: str) -> None:
@@ -89,13 +119,11 @@ def _local_path(logical_key: str) -> Path:
 
 
 def write_local_video(logical_key: str, data: bytes) -> None:
-    """Write a development video. Other extensions for the same lesson are removed."""
+    """Stage a new video without touching the committed recording."""
     path = _local_path(logical_key)
     path.parent.mkdir(parents=True, exist_ok=True)
-    for sibling in path.parent.glob("video.*"):
-        if sibling.is_file() and sibling.resolve() != path:
-            sibling.unlink()
-    path.write_bytes(data)
+    with path.open("xb") as destination:
+        destination.write(data)
 
 
 def local_video_file(logical_key: str) -> Path:
@@ -138,7 +166,9 @@ def read_object(logical_key: str) -> bytes | None:
 
 
 def delete_object_key(logical_key: str) -> None:
-    """Remove a stored deck or preview. Missing objects are ignored."""
+    """Remove a private upload. The shared ``video.mp4`` name stays for every organization."""
+    if logical_key.endswith("/video.mp4"):
+        return
     if uses_local_disk():
         path = _local_path(logical_key)
         if path.is_file():

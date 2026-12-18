@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 
 import { LocateFixed, LockKeyhole, Search } from '@lucide/vue'
 
@@ -13,10 +13,11 @@ const props = defineProps<{
   cues: LessonCue[]
   activeId?: number
   visible: boolean
+  searchLabel?: string
   furthestMs: number
   ranges?: [number, number][]
 }>()
-const emit = defineEmits<{ seek: [ms: number] }>()
+const emit = defineEmits<{ seek: [ms: number]; select: [cue: LessonCue] }>()
 const { t } = useLanguage()
 const search = ref('')
 const follow = ref(true)
@@ -35,16 +36,22 @@ function resume() {
   follow.value = true
 }
 
-watch(
-  () => [props.activeId, props.visible, follow.value, search.value],
-  () => {
-    const box = list.value
-    if (!box || !props.visible || !follow.value || search.value) return
-    const row = box.querySelector<HTMLElement>('[aria-current="true"]')
-    if (row) box.scrollTop = row.offsetTop - (box.clientHeight - row.offsetHeight) / 2
-  },
-  { flush: 'post' }
-)
+function select(cue: LessonCue) {
+  emit('seek', cue.start_ms)
+  emit('select', cue)
+}
+
+function followCurrent() {
+  const box = list.value
+  if (!box || !props.visible || !follow.value || search.value) return
+  const row = box.querySelector<HTMLElement>('[aria-current="true"]')
+  if (row) box.scrollTop = row.offsetTop - (box.clientHeight - row.offsetHeight) / 2
+}
+
+onMounted(followCurrent)
+watch(() => [props.activeId, props.visible, follow.value, search.value], followCurrent, {
+  flush: 'post',
+})
 </script>
 
 <template>
@@ -55,8 +62,8 @@ watch(
         <input
           v-model="search"
           type="search"
-          :aria-label="t('trainingCenter.study.search')"
-          :placeholder="t('trainingCenter.study.search')"
+          :aria-label="searchLabel || t('trainingCenter.study.search')"
+          :placeholder="searchLabel || t('trainingCenter.study.search')"
           @input="follow = false"
         />
       </label>
@@ -83,10 +90,16 @@ watch(
         type="button"
         :disabled="locked(cue.start_ms)"
         :aria-current="cue.id === activeId ? 'true' : undefined"
-        @click="emit('seek', cue.start_ms)"
+        @click="select(cue)"
       >
         <time>{{ videoTime(cue.start_ms) }}</time>
-        <span>{{ cue.text }}</span>
+        <span
+          ><slot
+            name="line"
+            :cue="cue"
+            >{{ cue.text }}</slot
+          ></span
+        >
         <LockKeyhole
           v-if="locked(cue.start_ms)"
           :size="13"

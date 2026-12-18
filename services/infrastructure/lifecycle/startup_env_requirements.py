@@ -214,33 +214,46 @@ def _markets_gap() -> StartupEnvGap | None:
 
 
 def _vod_gap() -> StartupEnvGap | None:
-    vod_on = _truthy("FEATURE_VOD")
-    clip_on = _truthy("FEATURE_CLIP_TEACHING")
-    if not vod_on and not clip_on:
+    if not _truthy("FEATURE_VOD"):
         return None
     if vod_credentials_configured() and not _vod_secrets_are_templates():
         return None
-    if vod_on and clip_on:
-        title = "FEATURE_VOD"
-        opened = "Clip teaching and the online video library are on."
-        turn_off = "  Or set FEATURE_VOD=False and FEATURE_CLIP_TEACHING=False"
-    elif clip_on:
-        title = "FEATURE_CLIP_TEACHING"
-        opened = "Clip teaching is on."
-        turn_off = "  Or set FEATURE_CLIP_TEACHING=False"
-    else:
-        title = "FEATURE_VOD"
-        opened = "The online video library is on."
-        turn_off = "  Or set FEATURE_VOD=False"
     return StartupEnvGap(
-        title,
+        "FEATURE_VOD",
         (
-            f"{opened} Tencent VOD credentials are missing.",
+            "The online video library is on. Tencent VOD credentials are missing.",
             "  TENCENT_VOD_APP_ID=<VOD SubAppId>",
             "  TENCENT_VOD_PLAY_KEY=<default distribution play key>",
             "  TENCENT_VOD_SECRET_ID / TENCENT_VOD_SECRET_KEY",
             "    (or TENCENT_SMS_SECRET_ID / TENCENT_SMS_SECRET_KEY)",
-            turn_off,
+            "  Or set FEATURE_VOD=False",
+        ),
+    )
+
+
+def _clip_cos_ready() -> bool:
+    """True when clip video and decks can use the shared COS folder."""
+    bucket = _raw("COS_BUCKET").lower()
+    if not bucket or bucket in {"your-bucket-name-appid", "your-bucket-name"}:
+        return False
+    if _is_template(_raw("TENCENT_SMS_SECRET_ID")) or _is_template(_raw("TENCENT_SMS_SECRET_KEY")):
+        return False
+    region = os.getenv("COS_REGION")
+    return region is None or bool(region.strip())
+
+
+def _clip_teaching_gap() -> StartupEnvGap | None:
+    if not _truthy("FEATURE_CLIP_TEACHING"):
+        return None
+    if _clip_cos_ready():
+        return None
+    return StartupEnvGap(
+        "FEATURE_CLIP_TEACHING",
+        (
+            "Clip teaching is on. Shared COS storage is missing.",
+            "  COS_BUCKET=<bucket>",
+            "  TENCENT_SMS_SECRET_ID / TENCENT_SMS_SECRET_KEY",
+            "  Or set FEATURE_CLIP_TEACHING=False",
         ),
     )
 
@@ -351,6 +364,7 @@ def collect_startup_env_gaps() -> list[StartupEnvGap]:
         _smart_response_gap(),
         _markets_gap(),
         _vod_gap(),
+        _clip_teaching_gap(),
         _workshop_gap(),
         _captcha_gap(),
         _auth_mode_gap(),

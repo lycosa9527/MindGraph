@@ -19,6 +19,7 @@ const MOBILE_REDIRECT_SKIP_PREFIXES = [
   '/admin',
   '/certification',
   '/certificate',
+  '/clip-teaching',
 ] as const
 
 export function resolveMobileRouteRedirect(

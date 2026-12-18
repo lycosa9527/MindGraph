@@ -8,5 +8,5 @@
     "types": ["vite/client", "node"],
     "noEmit": true
   },
-  "include": ["./**/*.ts", "./**/*.tsx", "../src/env.d.ts"]
+  "include": ["./**/*.ts", "./**/*.tsx", "../src/env.d.ts", "../src/types/tencentVod.d.ts"]
 }

@@ -1,6 +1,67 @@
-/**
- * Playback window and chapter segments for the clip-teaching timeline.
- */
+import type { ClipSlice } from '@/utils/clipTeachingApi'
+
+export interface ClipClock {
+  sliceId: string
+  sourceMs: number
+  sequenceMs: number
+}
+
+export interface ClipSpan {
+  id: string
+  title: string
+  start: number
+  end: number
+  offset: number
+}
+
+/** Each occurrence has its own offset, even when two ranges are identical. */
+export function clipSequence(slices: ClipSlice[], duration: number): ClipSpan[] {
+  const spans: ClipSpan[] = []
+  let offset = 0
+  for (const slice of slices) {
+    const { startMs: start, endMs: end } = playbackBounds(slice.start_ms, slice.end_ms, duration)
+    if (end <= start) continue
+    spans.push({ id: slice.id, title: slice.title, start, end, offset })
+    offset += end - start
+  }
+  return spans
+}
+
+export function sequenceLength(spans: ClipSpan[]): number {
+  const last = spans[spans.length - 1]
+  return last ? last.offset + last.end - last.start : 0
+}
+
+/** Half-open spans: an exact cut belongs to the next occurrence. */
+export function clockAt(spans: ClipSpan[], ms: number): ClipClock | null {
+  const sequenceMs = Math.max(0, Math.min(ms, sequenceLength(spans)))
+  const span =
+    spans.find((item) => sequenceMs < item.offset + item.end - item.start) ??
+    spans[spans.length - 1]
+  if (!span) return null
+  return { sliceId: span.id, sequenceMs, sourceMs: span.start + sequenceMs - span.offset }
+}
+
+export function sequencePosition(
+  spans: ClipSpan[],
+  sliceId: string,
+  sourceMs: number
+): number | null {
+  const span = spans.find((item) => item.id === sliceId)
+  if (!span || sourceMs < span.start || sourceMs >= span.end) return null
+  return span.offset + sourceMs - span.start
+}
+
+export function imageBounds(
+  width: number,
+  height: number,
+  videoWidth: number,
+  videoHeight: number
+) {
+  if (!width || !height || !videoWidth || !videoHeight) return { width: '0px', height: '0px' }
+  const scale = Math.min(width / videoWidth, height / videoHeight)
+  return { width: `${videoWidth * scale}px`, height: `${videoHeight * scale}px` }
+}
 
 export interface TimelineChapter {
   id: string

@@ -88,7 +88,7 @@ export default {
   'admin.feature.vodHint': '管理面板中的線上視頻庫，供學校管理員瀏覽和上傳視頻。',
   'admin.feature.clipTeaching': '切片式教學',
   'admin.feature.clipTeachingHint':
-    '側欄中的切片課：上傳視頻、設置播放區間和章節，並配課件與評論。默認關閉。',
+    '學校管理員上傳課堂視頻並編排切片，同機構非學生成員可標記畫面、添加標籤和參與研討。默認關閉。',
   'admin.feature.studentLearningSpace': '學習空間',
   'admin.feature.studentLearningSpaceHint':
     '班級圖示作業：試點教師、建班導入、佈置與批改。默認開啟。',

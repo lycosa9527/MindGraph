@@ -325,6 +325,8 @@ const showQuickAccessRemote = computed(
     !isMobileAppPath(route.path) &&
     route.path !== '/export-render' &&
     route.path !== '/browser-plugin' &&
+    route.name !== 'ClipTeachingLesson' &&
+    route.name !== 'ClipTeachingEditor' &&
     !isMindgraphHeadlessExportSession()
 )
 

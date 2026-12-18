@@ -1,52 +1,27 @@
-"""Row-level security for clip-teaching lessons, chapters, and comments.
-
-Same-organization members can read. The lesson owner writes the lesson,
-chapters, and trim. Any member of that organization can insert a comment.
-The author or the lesson owner can update or delete a comment.
-"""
+"""Organization-only clip teaching: non-student viewers and school-admin editors."""
 
 from __future__ import annotations
 
 import sqlalchemy as sa
 from alembic import op
 
-LESSON_READ = "rls_is_system_mode() OR rls_org_visible(organization_id)"
-LESSON_WRITE = "rls_is_system_mode() OR (owner_id = rls_current_user_id() AND rls_org_visible(organization_id))"
-CHAPTER_READ = (
-    "rls_is_system_mode() OR EXISTS ("
-    "SELECT 1 FROM clip_lessons l "
-    "WHERE l.id = lesson_id AND rls_org_visible(l.organization_id)"
-    ")"
+_MEMBER = (
+    "rls_mode() = 'authenticated' AND rls_current_user_id() IS NOT NULL "
+    "AND organization_id = rls_current_org_id() AND rls_setting_text('app.role') NOT IN ('', 'student')"
 )
-CHAPTER_WRITE = (
-    "rls_is_system_mode() OR EXISTS ("
-    "SELECT 1 FROM clip_lessons l "
-    "WHERE l.id = lesson_id AND l.owner_id = rls_current_user_id() "
-    "AND rls_org_visible(l.organization_id)"
-    ")"
-)
-COMMENT_READ = CHAPTER_READ
-COMMENT_INSERT = (
-    "rls_is_system_mode() OR ("
-    "user_id = rls_current_user_id() AND EXISTS ("
-    "SELECT 1 FROM clip_lessons l "
-    "WHERE l.id = lesson_id AND rls_org_visible(l.organization_id)"
-    "))"
-)
-COMMENT_UPDATE = (
-    "rls_is_system_mode() OR ("
-    "EXISTS ("
-    "SELECT 1 FROM clip_lessons l "
-    "WHERE l.id = lesson_id AND rls_org_visible(l.organization_id)"
-    ") AND ("
-    "user_id = rls_current_user_id() OR EXISTS ("
-    "SELECT 1 FROM clip_lessons owner_lesson "
-    "WHERE owner_lesson.id = lesson_id "
-    "AND owner_lesson.owner_id = rls_current_user_id()"
-    ")))"
-)
+_ADMIN = "rls_setting_text('app.role') = 'school_admin'"
+LESSON_READ = f"rls_is_system_mode() OR ({_MEMBER})"
+LESSON_INSERT = f"rls_is_system_mode() OR ({_MEMBER} AND {_ADMIN} AND owner_id = rls_current_user_id())"
+LESSON_WRITE = f"rls_is_system_mode() OR ({_MEMBER} AND {_ADMIN})"
+# The subquery is itself subject to the parent lesson's SELECT policy.
+_VISIBLE = "EXISTS (SELECT 1 FROM clip_lessons l WHERE l.id = lesson_id)"
+CHILD_READ = f"rls_is_system_mode() OR {_VISIBLE}"
+CHILD_WRITE = f"rls_is_system_mode() OR ({_VISIBLE} AND {_ADMIN})"
+COMMENT_INSERT = f"rls_is_system_mode() OR ({_VISIBLE} AND user_id = rls_current_user_id())"
+COMMENT_UPDATE = f"rls_is_system_mode() OR ({_VISIBLE} AND (user_id = rls_current_user_id() OR {_ADMIN}))"
 
-_TABLES = ("clip_lessons", "clip_lesson_chapters", "clip_lesson_comments")
+_TIMELINES = ("clip_lesson_chapters", "clip_lesson_slices")
+_TABLES = ("clip_lessons", *_TIMELINES, "clip_lesson_comments")
 
 
 def _enable(table: str) -> bool:
@@ -78,16 +53,17 @@ def install_clip_lesson_policies() -> None:
     """Create the current policies. Skips a table that is not created yet."""
     if _enable("clip_lessons"):
         _policy("clip_lessons", "select", "SELECT", LESSON_READ, check=False)
-        _policy("clip_lessons", "write", "INSERT", LESSON_WRITE, check=True)
+        _policy("clip_lessons", "write", "INSERT", LESSON_INSERT, check=True)
         _policy("clip_lessons", "update", "UPDATE", LESSON_WRITE, check=True)
         _policy("clip_lessons", "delete", "DELETE", LESSON_WRITE, check=False)
-    if _enable("clip_lesson_chapters"):
-        _policy("clip_lesson_chapters", "select", "SELECT", CHAPTER_READ, check=False)
-        _policy("clip_lesson_chapters", "write", "INSERT", CHAPTER_WRITE, check=True)
-        _policy("clip_lesson_chapters", "update", "UPDATE", CHAPTER_WRITE, check=True)
-        _policy("clip_lesson_chapters", "delete", "DELETE", CHAPTER_WRITE, check=False)
+    for table in _TIMELINES:
+        if _enable(table):
+            _policy(table, "select", "SELECT", CHILD_READ, check=False)
+            _policy(table, "write", "INSERT", CHILD_WRITE, check=True)
+            _policy(table, "update", "UPDATE", CHILD_WRITE, check=True)
+            _policy(table, "delete", "DELETE", CHILD_WRITE, check=False)
     if _enable("clip_lesson_comments"):
-        _policy("clip_lesson_comments", "select", "SELECT", COMMENT_READ, check=False)
+        _policy("clip_lesson_comments", "select", "SELECT", CHILD_READ, check=False)
         _policy("clip_lesson_comments", "write", "INSERT", COMMENT_INSERT, check=True)
         _policy("clip_lesson_comments", "update", "UPDATE", COMMENT_UPDATE, check=True)
         _policy("clip_lesson_comments", "delete", "DELETE", COMMENT_UPDATE, check=False)

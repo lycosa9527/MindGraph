@@ -368,8 +368,5 @@ class LearningSpaceCosConfigMixin:
 
     @property
     def COS_CLIP_TEACHING_PREFIX(self) -> str:
-        """COS key prefix for clip decks. Default ``{env}/clip-teaching``."""
-        return cos_feature_prefix(
-            "clip-teaching",
-            self._get_cached_value("COS_CLIP_TEACHING_PREFIX", ""),
-        )
+        """Shared COS folder for clip video and decks. The same objects on every server."""
+        return "shared/clip-teaching"

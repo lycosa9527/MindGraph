@@ -93,7 +93,7 @@ export default {
   'meta.pageTitle.default': 'Mind Platform',
   'meta.pageTitle.knowledgeSpace': 'Knowledge space',
   'meta.pageTitle.learningSpace': 'Learning Space',
-  'meta.pageTitle.clipTeaching': 'Clip teaching',
+  'meta.pageTitle.clipTeaching': 'Thin Slices Technique',
   'meta.pageTitle.library': 'Library',
   'meta.pageTitle.libraryBookmark': 'Bookmark',
   'meta.pageTitle.libraryViewer': 'Library viewer',

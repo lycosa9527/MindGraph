@@ -371,8 +371,13 @@ CONTENT_MERGE_TABLES: Dict[str, Dict[str, Any]] = {
         "dedup_columns": ("lesson_id", "start_ms"),
         "fk_remaps": {"lesson_id": "clip_lessons"},
     },
-    "clip_lesson_comments": {
+    "clip_lesson_slices": {
         "order": 11,
+        "pk_type": "uuid",
+        "fk_remaps": {"lesson_id": "clip_lessons"},
+    },
+    "clip_lesson_comments": {
+        "order": 12,
         "pk_type": "serial",
         "dedup_columns": ("lesson_id", "user_id", "created_at", "body"),
         "fk_remaps": {"lesson_id": "clip_lessons", "user_id": "users"},

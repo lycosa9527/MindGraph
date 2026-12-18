@@ -68,7 +68,13 @@ from models.domain.training_center import (
 )
 from models.domain.library_demo import UserLibraryDemo
 from models.domain.user_dropdown import UserDropdownItem
-from models.domain.clip_lesson import ClipLesson, ClipLessonChapter, ClipLessonComment
+from models.domain.clip_lesson import (
+    ClipLesson,
+    ClipLessonAnalysis,
+    ClipLessonChapter,
+    ClipLessonComment,
+    ClipLessonSlice,
+)
 from models.domain.vod import VodFolder, VodMedia
 from models.domain.learning_space import (
     GlassesWearerBind,
@@ -261,8 +267,10 @@ __all__ = [
     "UserDropdownItem",
     "UserLibraryDemo",
     "ClipLesson",
+    "ClipLessonAnalysis",
     "ClipLessonChapter",
     "ClipLessonComment",
+    "ClipLessonSlice",
     "VodFolder",
     "VodMedia",
     "LearningPilotTeacher",

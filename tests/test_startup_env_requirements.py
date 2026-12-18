@@ -164,17 +164,20 @@ def test_sandbox_gateway_rejects_live_app_id(monkeypatch: pytest.MonkeyPatch) ->
     assert "ALIPAY_SANDBOX=false" in "\n".join(gaps[0].lines)
 
 
-def test_clip_teaching_names_vod_credentials(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Clip teaching uses the same Tencent VOD keys as the online library."""
+def test_clip_teaching_names_cos_credentials(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Clip video and decks live on shared COS, not Tencent VOD."""
     _ready_env(monkeypatch)
     monkeypatch.setenv("FEATURE_CLIP_TEACHING", "True")
-    monkeypatch.setenv("TENCENT_VOD_APP_ID", "")
-    monkeypatch.setenv("TENCENT_VOD_PLAY_KEY", "")
-    monkeypatch.setenv("TENCENT_VOD_SECRET_ID", "")
-    monkeypatch.setenv("TENCENT_VOD_SECRET_KEY", "")
+    monkeypatch.delenv("COS_BUCKET", raising=False)
+    monkeypatch.delenv("TENCENT_SMS_SECRET_ID", raising=False)
+    monkeypatch.delenv("TENCENT_SMS_SECRET_KEY", raising=False)
     gaps = gate.collect_startup_env_gaps()
     assert [gap.title for gap in gaps] == ["FEATURE_CLIP_TEACHING"]
-    assert "FEATURE_CLIP_TEACHING=False" in "\n".join(gaps[0].lines)
+    assert "COS_BUCKET" in "\n".join(gaps[0].lines)
+    monkeypatch.setenv("COS_BUCKET", "mindgraph-example-1")
+    monkeypatch.setenv("TENCENT_SMS_SECRET_ID", "AKIDexample")
+    monkeypatch.setenv("TENCENT_SMS_SECRET_KEY", "secret-example")
+    assert gate.collect_startup_env_gaps() == []
 
 
 def test_production_captcha_and_database(monkeypatch: pytest.MonkeyPatch) -> None:

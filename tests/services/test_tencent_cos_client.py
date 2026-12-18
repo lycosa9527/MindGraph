@@ -98,3 +98,16 @@ def test_upload_file_delegates_to_client(tmp_path: Path) -> None:
                 ok = tencent_cos_client.upload_file(local, "backups/test/sample.dump")
     assert ok is True
     mock_client.upload_file.assert_called_once()
+
+
+def test_private_clip_artifacts(tmp_path: Path) -> None:
+    """Generated audio and JSON must not inherit an overly broad bucket ACL."""
+    audio = tmp_path / "audio.mp3"
+    audio.write_bytes(b"audio")
+    client = MagicMock()
+    with patch.object(tencent_cos_client, "get_cos_client", return_value=client):
+        assert tencent_cos_client.upload_file(audio, "audio.mp3", acl="private")
+        assert tencent_cos_client.put_json("captions.json", {"cues": []}, acl="private")
+    assert client.upload_file.call_args.kwargs["ACL"] == "private"
+    assert client.put_object.call_args.kwargs["ACL"] == "private"
+    assert client.put_object.call_args.kwargs["ContentType"] == "application/json"

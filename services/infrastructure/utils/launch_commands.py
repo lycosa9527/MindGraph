@@ -285,7 +285,7 @@ def lines_startup_env_hint() -> list[str]:
         "  FEATURE_MARKETS / THINKING_COINS  ALIPAY_APP_ID, ALIPAY_NOTIFY_BASE_URL, certs or keys",
         "                                   Live ALIPAY_SELLER_ID unless supplied by app cert",
         "  FEATURE_VOD=True               TENCENT_VOD_APP_ID, TENCENT_VOD_PLAY_KEY, CAM keys",
-        "  FEATURE_CLIP_TEACHING=True     same Tencent VOD credentials",
+        "  FEATURE_CLIP_TEACHING=True     COS_BUCKET and TENCENT_SMS_SECRET_ID / TENCENT_SMS_SECRET_KEY",
         "  FEATURE_WORKSHOP_CHAT=True     COLLAB_FANOUT_ORIGIN_SECRET",
         "",
         "  cp env.example .env",

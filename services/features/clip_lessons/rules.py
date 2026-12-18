@@ -1,21 +1,91 @@
-"""Pure checks for trim, chapters, and comment replies."""
+"""Request constraints and domain rules for clip teaching."""
 
 from __future__ import annotations
 
 import uuid
 from dataclasses import dataclass
+from typing import Annotated, Literal
 
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+
+from models.domain.auth import User
 from services.features.clip_lessons.errors import ClipLessonError
+from utils.auth.roles import is_school_admin, is_student
 
 MAX_CHAPTERS = 40
 MAX_CHAPTER_TITLE = 80
 MAX_COMMENT_BODY = 2000
 MAX_LESSON_TITLE = 200
+MAX_INT = 2_147_483_647
+Milliseconds = Annotated[int, Field(strict=True, ge=0, le=MAX_INT)]
+Coordinate = Annotated[float, Field(strict=True, ge=0, le=1, allow_inf_nan=False)]
+Tag = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
+
+
+class SliceInput(BaseModel):
+    """An occurrence; only new descendants of persisted splits have a split origin."""
+
+    id: uuid.UUID
+    title: str = Field(min_length=1, max_length=MAX_LESSON_TITLE)
+    start_ms: Milliseconds
+    end_ms: Milliseconds | None
+    split_from: uuid.UUID | None = None
+
+
+class SequenceBody(BaseModel):
+    """Atomic title and ordered timeline edit."""
+
+    title: str = Field(min_length=1, max_length=MAX_LESSON_TITLE)
+    revision: int = Field(strict=True, ge=1, le=MAX_INT)
+    slices: list[SliceInput] = Field(max_length=500)
+
+
+class FrameMark(BaseModel):
+    """Coordinates relative to the visible video frame, not its container."""
+
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["pin", "arrow", "box"]
+    x: Coordinate
+    y: Coordinate
+    x2: Coordinate
+    y2: Coordinate
+
+
+class CommentBody(BaseModel):
+    """General discussion, a timed root or a plain-text reply."""
+
+    model_config = ConfigDict(extra="forbid")
+    body: str = Field(default="", max_length=MAX_COMMENT_BODY)
+    parent_id: int | None = Field(default=None, strict=True, ge=1, le=MAX_INT)
+    slice_id: uuid.UUID | None = None
+    source_version: int | None = Field(default=None, strict=True, ge=1, le=MAX_INT)
+    start_ms: Milliseconds | None = None
+    end_ms: Milliseconds | None = None
+    tags: list[Tag] = Field(default_factory=list, max_length=32)
+    marks: list[FrameMark] = Field(default_factory=list, max_length=100)
+
+    def validate_content(self) -> None:
+        """Only anchored roots can carry metadata or omit prose."""
+        anchored = self.slice_id is not None and self.source_version is not None and self.start_ms is not None
+        timed = any(value is not None for value in (self.slice_id, self.source_version, self.start_ms, self.end_ms))
+        if timed and (not anchored or self.parent_id is not None):
+            raise ClipLessonError("anchor_invalid")
+        if not anchored and (self.tags or self.marks):
+            raise ClipLessonError("anchor_invalid")
+        if not (self.tags or self.marks or self.body.strip()):
+            raise ClipLessonError("comment_invalid")
+
+
+def contains_time(start: int, end: int | None, point: int, until: int | None) -> bool:
+    """Test an observation against a half-open slice. Ranges may end at its boundary."""
+    if point < start or (end is not None and point >= end):
+        return False
+    return until is None or (point < until and (end is None or until <= end))
 
 
 @dataclass(frozen=True)
 class ChapterDraft:
-    """One chapter start the owner wants to save."""
+    """One legacy chapter start."""
 
     title: str
     start_ms: int
@@ -86,14 +156,6 @@ def normalize_title(value: str) -> str:
     return title
 
 
-def normalize_comment_body(value: str) -> str:
-    """Reject an empty or oversized comment."""
-    body = value.strip()
-    if not body or len(body) > MAX_COMMENT_BODY:
-        raise ClipLessonError("comment_invalid", 400)
-    return body
-
-
 def assert_reply_target(
     *,
     parent_lesson_id: str,
@@ -108,11 +170,23 @@ def assert_reply_target(
         raise ClipLessonError("reply_depth", 400)
 
 
-def can_edit_lesson(user_id: int, owner_id: int) -> bool:
-    """True when this user owns the lesson."""
-    return user_id == owner_id
+def require_organization_id(user: User) -> int:
+    """Only non-student members may enter the organization research room."""
+    if is_student(user):
+        raise ClipLessonError("forbidden", 403)
+    if user.organization_id is None:
+        raise ClipLessonError("organization_required", 403)
+    return int(user.organization_id)
 
 
-def can_delete_comment(user_id: int, owner_id: int, author_id: int) -> bool:
-    """The author and the lesson owner may remove a comment."""
-    return user_id in {author_id, owner_id}
+def require_manager(user: User) -> int:
+    """Check management before processing potentially large uploads."""
+    organization_id = require_organization_id(user)
+    if not is_school_admin(user):
+        raise ClipLessonError("forbidden", 403)
+    return organization_id
+
+
+def can_delete_comment(user: User, author_id: int) -> bool:
+    """In a visible lesson, authors and school admins may moderate."""
+    return int(user.id) == author_id or is_school_admin(user)
