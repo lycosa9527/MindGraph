@@ -696,6 +696,7 @@ async function handleWorksheetTextSave(payload: {
   layout: CanvasExportLayout
   answerMode: CanvasExportAnswerMode
   format: 'pdf' | 'worksheet_docx'
+  librarySave?: 'only'
   onExportFailed?: () => void
 }) {
   let comparePair: import('@/config/canvasWorksheetText').WorksheetComparePair | undefined
@@ -736,7 +737,8 @@ async function handleWorksheetTextSave(payload: {
     payload.format,
     payload.layout,
     payload.answerMode,
-    comparePair
+    comparePair,
+    payload.librarySave
   )
 }
 
@@ -1053,7 +1055,9 @@ defineExpose({
         :node-types="diagramCanvasNodeTypes"
         :edge-types="resolvedEdgeTypes"
         :default-viewport="{ x: 0, y: 0, zoom: diagramCanvasZoomConfig.default }"
-        :min-zoom="props.tightFit ? diagramCanvasZoomConfig.tightFitMin : diagramCanvasZoomConfig.min"
+        :min-zoom="
+          props.tightFit ? diagramCanvasZoomConfig.tightFitMin : diagramCanvasZoomConfig.min
+        "
         :max-zoom="diagramCanvasZoomConfig.max"
         :snap-grid="diagramCanvasGridConfig.snapSize"
         :nodes-draggable="nodesDraggable"

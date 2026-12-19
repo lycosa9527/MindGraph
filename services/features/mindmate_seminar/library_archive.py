@@ -1,5 +1,5 @@
 """
-Save a finished MindMate seminar into the history of everyone who joined.
+Keep MindMate seminars in each participant's library, live or ended.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
@@ -25,6 +25,7 @@ from services.features.mindmate_seminar.config import (
     MINDMATE_COLLAB_LIBRARY_LIST_LIMIT,
     MINDMATE_COLLAB_LIBRARY_MESSAGE_LIMIT,
 )
+from services.features.mindmate_seminar.library_cards import attach_library_card_fields
 from services.features.mindmate_seminar.message_history import serialize_message_row
 from services.features.mindmate_seminar.read_cursors import list_read_cursors
 from utils.db.session_open import system_rls_session, user_rls_session
@@ -92,12 +93,9 @@ def viewer_may_open_saved_seminar(
     *,
     owner_user_id: int,
     viewer_user_id: int,
-    library_saved_at: Optional[datetime],
     is_member: bool,
 ) -> bool:
-    """True when this person may open the finished seminar transcript."""
-    if library_saved_at is None:
-        return False
+    """True when this person may open a seminar they hosted or joined."""
     if viewer_user_id == owner_user_id:
         return True
     return is_member
@@ -115,6 +113,9 @@ def saved_seminar_summary(
         "visibility": session.visibility,
         "pinned": bool(session.library_pinned) if owned else False,
         "owned": owned,
+        "code": session.code,
+        "live": session.ended_at is None,
+        "started_at": _iso_timestamp(session.started_at),
         "ended_at": _iso_timestamp(session.ended_at),
         "library_saved_at": _iso_timestamp(session.library_saved_at),
     }
@@ -151,7 +152,7 @@ async def save_finished_seminar_for_owner(
 
 
 async def list_saved_seminars(user_id: int) -> List[Dict[str, Any]]:
-    """Return finished seminars this person hosted or accepted, newest save first.
+    """Return seminars this person hosted or accepted, live or ended.
 
     Uses a system session because a joiner is not the owner, and a network
     room is not visible to every joiner under the session row policy. The
@@ -177,14 +178,17 @@ async def list_saved_seminars(user_id: int) -> List[Dict[str, Any]]:
         )
         .exists()
     )
+    recency = func.coalesce(
+        MindmateSeminarSession.library_saved_at,
+        MindmateSeminarSession.ended_at,
+        MindmateSeminarSession.started_at,
+    )
     async with system_rls_session() as db:
         rows = (
             (
                 await db.execute(
                     select(MindmateSeminarSession)
                     .where(
-                        MindmateSeminarSession.library_saved_at.is_not(None),
-                        MindmateSeminarSession.ended_at.is_not(None),
                         or_(
                             MindmateSeminarSession.owner_user_id == user_id,
                             member_of,
@@ -192,7 +196,7 @@ async def list_saved_seminars(user_id: int) -> List[Dict[str, Any]]:
                     )
                     .order_by(
                         owner_pin.desc(),
-                        MindmateSeminarSession.library_saved_at.desc(),
+                        recency.desc(),
                     )
                     .limit(MINDMATE_COLLAB_LIBRARY_LIST_LIMIT),
                 )
@@ -200,7 +204,8 @@ async def list_saved_seminars(user_id: int) -> List[Dict[str, Any]]:
             .scalars()
             .all()
         )
-    return [saved_seminar_summary(row, user_id) for row in rows]
+    summaries = [saved_seminar_summary(row, user_id) for row in rows]
+    return await attach_library_card_fields(summaries, rows)
 
 
 async def _load_transcript(db: AsyncSession, session_id: str) -> Tuple[List[Dict[str, Any]], bool]:
@@ -259,7 +264,6 @@ async def load_saved_seminar(
         if not viewer_may_open_saved_seminar(
             owner_user_id=session.owner_user_id,
             viewer_user_id=user_id,
-            library_saved_at=session.library_saved_at,
             is_member=is_member,
         ):
             return None

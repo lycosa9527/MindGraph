@@ -224,6 +224,7 @@ class DiagramListItem(BaseModel):
     is_pinned: bool = Field(False, description="Whether diagram is pinned to top")
     workshop_active: bool = Field(False, description="Whether diagram has a live collab session")
     folder_id: Optional[str] = Field(None, description="Archive folder UUID, if assigned")
+    is_learning_sheet: bool = Field(False, description="True when the saved spec is a learning sheet")
     source_channel: Optional[str] = Field(None, description="Provenance channel")
     shared: bool = Field(False, description="True when this diagram is in more than one library")
     share_role: str = Field("owner", description="owner or recipient")
@@ -248,6 +249,7 @@ class DiagramFolderItem(BaseModel):
 
     id: str = Field(..., description="Folder UUID")
     name: str = Field(..., description="Folder display name")
+    style: str = Field("blue", description="Folder artwork color")
     sort_order: int = Field(0, description="User-defined ordering")
     diagram_count: int = Field(0, description="Number of diagrams in this folder")
     created_at: datetime = Field(..., description="Creation timestamp")
@@ -260,11 +262,31 @@ class DiagramFolderListResponse(BaseModel):
     folders: List[DiagramFolderItem] = Field(default_factory=list)
 
 
+class LibraryLearningSheetItem(BaseModel):
+    """Saved learning-sheet PDF or DOCX in My library."""
+
+    id: str = Field(..., description="Learning sheet UUID")
+    title: str = Field(..., description="Display title")
+    filename: str = Field(..., description="Download filename")
+    file_format: str = Field(..., description="pdf or docx")
+    byte_size: int = Field(..., description="File size in bytes")
+    diagram_id: Optional[str] = Field(None, description="Source diagram UUID")
+    created_at: datetime = Field(..., description="Creation timestamp")
+    updated_at: datetime = Field(..., description="Last update timestamp")
+
+
+class LibraryLearningSheetListResponse(BaseModel):
+    """List of saved learning-sheet files."""
+
+    sheets: List[LibraryLearningSheetItem] = Field(default_factory=list)
+
+
 class DiagramFolderResponse(BaseModel):
     """Single diagram archive folder."""
 
     id: str = Field(..., description="Folder UUID")
     name: str = Field(..., description="Folder display name")
+    style: str = Field("blue", description="Folder artwork color")
     sort_order: int = Field(0, description="User-defined ordering")
     created_at: datetime = Field(..., description="Creation timestamp")
     updated_at: datetime = Field(..., description="Last update timestamp")
@@ -275,6 +297,7 @@ class MindmateFolderItem(BaseModel):
 
     id: str = Field(..., description="Folder UUID")
     name: str = Field(..., description="Folder display name")
+    style: str = Field("blue", description="Folder artwork color")
     sort_order: int = Field(0, description="User-defined ordering")
     conversation_count: int = Field(0, description="Number of conversations in this folder")
     created_at: datetime = Field(..., description="Creation timestamp")
@@ -300,6 +323,7 @@ class MindmateFolderResponse(BaseModel):
 
     id: str = Field(..., description="Folder UUID")
     name: str = Field(..., description="Folder display name")
+    style: str = Field("blue", description="Folder artwork color")
     sort_order: int = Field(0, description="User-defined ordering")
     created_at: datetime = Field(..., description="Creation timestamp")
     updated_at: datetime = Field(..., description="Last update timestamp")

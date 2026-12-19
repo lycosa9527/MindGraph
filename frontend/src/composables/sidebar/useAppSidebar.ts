@@ -32,6 +32,7 @@ import { eventBus } from '@/composables/core/useEventBus'
 import { useFeatureFlags } from '@/composables/core/useFeatureFlags'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useMindMateBranding } from '@/composables/mindmate/useMindMateBranding'
+import { useSyncMindmateConversations } from '@/composables/sidebar/useSyncMindmateConversations'
 import { isPaidSchoolTier } from '@/constants/schoolTier'
 import { centerMenu } from '@/router/trainingCenter'
 import { useAuthStore } from '@/stores/auth'
@@ -40,7 +41,6 @@ import { useMindMateStore } from '@/stores/mindmate'
 import type { SavedDiagram } from '@/stores/savedDiagrams'
 import { useUIStore } from '@/stores/ui'
 import { useZhihuiHistoryStore } from '@/stores/zhihuiHistory'
-import { isTeacherOffline } from '@/teacher/runtime'
 import type { ThinkingCoinEarnTask } from '@/types/thinkingCoins'
 import { getShowcasePendingCount } from '@/utils/apiClient'
 import { userCanAccessMindbotAdmin } from '@/utils/mindbotAccess'
@@ -70,6 +70,7 @@ export function useAppSidebar() {
   const uiStore = useUIStore()
   const authStore = useAuthStore()
   const mindMateStore = useMindMateStore()
+  useSyncMindmateConversations()
   const { displayName: mindMateNavLabel, hasCustomAgentName: hasCustomMindMateName } =
     useMindMateBranding()
   const mindMateLabelKey = computed(() => (hasCustomMindMateName.value ? '' : 'sidebar.mindMate'))
@@ -111,6 +112,7 @@ export function useAppSidebar() {
     }
     if (path.startsWith('/showcase')) return 'showcase'
     if (path.startsWith('/zhihui')) return 'zhihui'
+    if (path.startsWith('/my-library')) return 'my-library'
     if (path.startsWith('/library')) return 'library'
     if (path.startsWith('/clip-teaching')) return 'clip-teaching'
     if (
@@ -526,6 +528,18 @@ export function useAppSidebar() {
       })
       return
     }
+    // MindGraph and MindMate stay single-click links. Their history lives
+    // under the module list and is not an accordion on the nav item.
+    if (index === 'mindgraph' || index === 'mindmate') {
+      if (expandedPanel.value === 'mindgraph' || expandedPanel.value === 'mindmate') {
+        expandedPanel.value = null
+      }
+      const historyRoute = routeMap[index]
+      if (historyRoute && !isOnRouteForMode(index)) {
+        void router.push(historyRoute)
+      }
+      return
+    }
     const targetRoute = routeMap[index]
     if (currentMode.value === index) {
       if (!isOnRouteForMode(index) && targetRoute) {
@@ -645,25 +659,22 @@ export function useAppSidebar() {
   }
 
   /**
-   * Keep MindMate / MindGraph / Mate Learning / ZhiHui / 研习社 history
-   * accordions in sync with the route: only one open. Signed-in MindMate /
-   * MindGraph / 研习社 do not auto-open; click the nav item to expand.
+   * ZhiHui and 研习社 still use one open panel. MindGraph and MindMate
+   * history is the recent list under the modules, so those panels stay closed.
    * Login closes a leftover guest panel.
    */
   watch(
     [currentMode, isAuthenticated],
     ([mode, authenticated], previous) => {
-      if (isTeacherOffline() && mode === 'mindgraph') {
-        expandedPanel.value = 'mindgraph'
-        return
+      if (expandedPanel.value === 'mindmate' || expandedPanel.value === 'mindgraph') {
+        expandedPanel.value = null
       }
       const justLoggedIn = Boolean(authenticated && previous && !previous[1])
-      const autoOpenMindHistory = (mode === 'mindmate' || mode === 'mindgraph') && !authenticated
-      if (autoOpenMindHistory || (mode === 'zhihui' && showZhihuiNav.value)) {
+      if (mode === 'zhihui' && showZhihuiNav.value) {
         expandedPanel.value = mode
         return
       }
-      if (mode === 'mindmate' || mode === 'mindgraph' || mode === 'workshop-chat') {
+      if (mode === 'workshop-chat') {
         if (justLoggedIn) {
           expandedPanel.value = null
         }

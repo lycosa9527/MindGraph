@@ -5,7 +5,8 @@
 
 export default {
   'aiModel.conceptAiOff': 'Click to enable AI relationship labels (multi-model)',
-  'aiModel.conceptAiOn': 'Povolené: Preťahovanie pripojení použije AI na generovanie štítkov vzťahov',
+  'aiModel.conceptAiOn':
+    'Povolené: Preťahovanie pripojení použije AI na generovanie štítkov vzťahov',
   'aiModel.enableAi': 'Povoliť AI',
   'aiModel.label': 'model AI',
   'aiModel.express': 'rýchlo',
@@ -24,22 +25,28 @@ export default {
   'aiModel.relationshipsBadge': 'vzťah',
   'aiModel.relationshipsTooltip': 'Pretiahnutím myšou vytvorte vzťahy',
   'aiModel.tabFocusBadge': 'Zameranie karty',
-  'aiModel.tabFocusTooltip': 'Počas úpravy otázky zamerania stlačte kláves Tab; potom použite číselné tlačidlá v spodnej časti s − / = Alternatíva',
+  'aiModel.tabFocusTooltip':
+    'Počas úpravy otázky zamerania stlačte kláves Tab; potom použite číselné tlačidlá v spodnej časti s − / = Alternatíva',
   'aiModel.tabFocusQuestionBadge': 'Problém so zameraním karty',
-  'aiModel.conceptMapFocusQuestionTabTooltip': 'Pri výbere alebo úprave zameranej otázky: Stlačením klávesu Tab vykonajte kontrolu AI (najskôr musíte napísať zameranú otázku s podstatným obsahom a prihlásiť sa).',
+  'aiModel.conceptMapFocusQuestionTabTooltip':
+    'Pri výbere alebo úprave zameranej otázky: Stlačením klávesu Tab vykonajte kontrolu AI (najskôr musíte napísať zameranú otázku s podstatným obsahom a prihlásiť sa).',
   'aiModel.tabContentRecBadge': 'Odporúčania obsahu karty',
   'aiModel.tabRelationshipRecBadge': 'Odporúčanie vzťahu tabulátora',
-  'aiModel.conceptMapConceptTabTooltip': 'Režim úprav (samostatný koncept): Stlačením klávesu Tab zobrazíte alternatívne znenie (predmet je už napísaný).',
-  'aiModel.conceptMapRelationshipTabTooltip': 'Režim úprav alebo s vybraným káblovým konceptom (režim výberu): Stlačením klávesu Tab zobrazíte alternatívy označenia vzťahu.',
+  'aiModel.conceptMapConceptTabTooltip':
+    'Režim úprav (samostatný koncept): Stlačením klávesu Tab zobrazíte alternatívne znenie (predmet je už napísaný).',
+  'aiModel.conceptMapRelationshipTabTooltip':
+    'Režim úprav alebo s vybraným káblovým konceptom (režim výberu): Stlačením klávesu Tab zobrazíte alternatívy označenia vzťahu.',
   'aiModel.tooltip.clickDeselect': 'Kliknutím zrušíte výber {name}',
   'aiModel.tooltip.clickSelect': 'Kliknutím vyberte {name}',
   'aiModel.tooltip.clickSwitch': 'Kliknutím prepnete na {name} výsledkov',
   'aiModel.tooltip.generating': '{name} Generuje sa...',
   'aiModel.tooltip.modelFailed': '{name} Generovanie zlyhalo',
   'aiModel.tooltip.showingResult': 'Aktuálne sa zobrazuje {name} výsledkov',
-  'aiModel.hostPickBadgeTooltip': 'Majiteľ domu upravuje ilustrovanú verziu tohto modelu (Zobrazenie viacerých modelov)',
+  'aiModel.hostPickBadgeTooltip':
+    'Majiteľ domu upravuje ilustrovanú verziu tohto modelu (Zobrazenie viacerých modelov)',
   'aiModel.hostPickBadgeAria': 'Majiteľ domu používa {name} Upraviť',
-  'autoComplete.conceptMapRealtime': 'Pojmová mapa používa návrhy vzťahov v reálnom čase, vytvorte vzťahy vytvorením odkazov',
+  'autoComplete.conceptMapRealtime':
+    'Pojmová mapa používa návrhy vzťahov v reálnom čase, vytvorte vzťahy vytvorením odkazov',
   'autoComplete.doubleBubbleNeedBothTopics': 'Pred generovaním vyplňte ľavú a pravú tému',
   'autoComplete.doubleBubbleTopicPair': '{left} a {right}',
   'autoComplete.enterTopicFirst': 'Najprv zadajte obsah predmetu',
@@ -51,16 +58,21 @@ export default {
   'autoComplete.selectDiagramType': 'Vyberte typ grafu',
   'conceptMapPicker.currentFocusQuestion': 'Aktuálne problémy so zameraním',
   'conceptMapPicker.currentRootConcept': 'súčasný koreňový koncept',
-  'conceptMapPicker.focusAlternativesHint': 'Otázky na alternatívne zameranie ({pageSize} položiek/stránka, vysoko prispôsobivé)',
-  'conceptMapPicker.rootAlternativesHint': 'Alternatívne koreňové koncepty ({pageSize} položiek/stránka, vysoko adaptívne)',
-  'conceptMapPicker.suggestionsEmpty': 'V súčasnosti neexistujú žiadne alternatívy. Môžete stlačiť = a vytiahnuť ďalšiu dávku.',
+  'conceptMapPicker.focusAlternativesHint':
+    'Otázky na alternatívne zameranie ({pageSize} položiek/stránka, vysoko prispôsobivé)',
+  'conceptMapPicker.rootAlternativesHint':
+    'Alternatívne koreňové koncepty ({pageSize} položiek/stránka, vysoko adaptívne)',
+  'conceptMapPicker.suggestionsEmpty':
+    'V súčasnosti neexistujú žiadne alternatívy. Môžete stlačiť = a vytiahnuť ďalšiu dávku.',
   'focusQuestion.alternativesAria': 'Otázky alternatívneho zamerania',
   'focusQuestion.cannotReadStream': 'Nedá sa prečítať stream návrhov',
   'focusQuestion.confirm': 'Potvrďte a zadajte plátno',
   'focusQuestion.emptyOwn': '(zatiaľ nezadané)',
-  'focusQuestion.help': 'Ústrednou otázkou je špecifická otázka, ktorú sa pojmová mapa pokúša vyriešiť alebo zodpovedať. Definuje doménu a rozsah pojmovej mapy. Napríklad, ak vytvoríte pojmovú mapu o „vode“, hlavnou otázkou môže byť „Aký je cyklus vody na Zemi?“ alebo "Aké sú fyzikálne vlastnosti vody?"',
+  'focusQuestion.help':
+    'Ústrednou otázkou je špecifická otázka, ktorú sa pojmová mapa pokúša vyriešiť alebo zodpovedať. Definuje doménu a rozsah pojmovej mapy. Napríklad, ak vytvoríte pojmovú mapu o „vode“, hlavnou otázkou môže byť „Aký je cyklus vody na Zemi?“ alebo "Aké sú fyzikálne vlastnosti vody?"',
   'focusQuestion.loadMoreFailed': 'Nepodarilo sa načítať ďalšie',
-  'focusQuestion.loginHint': 'Prihláste sa a použite AI na preskúmanie problémov so zameraním a získanie odporúčaní. Stále môžete najprv zadať svoju otázku a prejsť priamo na plátno.',
+  'focusQuestion.loginHint':
+    'Prihláste sa a použite AI na preskúmanie problémov so zameraním a získanie odporúčaní. Stále môžete najprv zadať svoju otázku a prejsť priamo na plátno.',
   'focusQuestion.needValidate': 'Najprv dokončite test alebo sa rozhodnite preskočiť AI',
   'focusQuestion.networkError': 'chyba siete',
   'focusQuestion.noResult': 'Žiadne výsledky',
@@ -68,30 +80,38 @@ export default {
   'focusQuestion.passLabel': 'prejsť',
   'focusQuestion.placeholder': 'Tu zadajte svoju zameranú otázku…',
   'focusQuestion.skip': 'preskočiť',
-  'focusQuestion.suggestionsEmpty': 'V súčasnosti neexistujú žiadne alternatívy. Môžete stlačiť = a vytiahnuť ďalšiu dávku.',
-  'focusQuestion.suggestionsHint': 'Alternatívne otázky (5 otázok/strana, - predchádzajúca strana = nasledujúca strana; posledná strana = načítať viac)',
+  'focusQuestion.suggestionsEmpty':
+    'V súčasnosti neexistujú žiadne alternatívy. Môžete stlačiť = a vytiahnuť ďalšiu dávku.',
+  'focusQuestion.suggestionsHint':
+    'Alternatívne otázky (5 otázok/strana, - predchádzajúca strana = nasledujúca strana; posledná strana = načítať viac)',
   'focusQuestion.suggestionsRequestFailed': 'Nepodarilo sa získať návrhy',
-  'focusQuestion.title': 'Štandardný vzor · Na akú hlavnú otázku sa snaží odpovedať táto pojmová mapa?',
+  'focusQuestion.title':
+    'Štandardný vzor · Na akú hlavnú otázku sa snaží odpovedať táto pojmová mapa?',
   'focusQuestion.tooShort': 'Zadajte aspoň pár slov na zameranie otázky',
   'focusQuestion.validate': 'Inšpekcia AI',
   'focusQuestion.validationRequestFailed': 'Žiadosť o overenie zlyhala',
   'focusQuestion.weakLabel': 'nepodarilo',
-  'mindmate.backupServerNotice': 'S hlavným serverom správ je niečo v neporiadku, preto ste na záložnom. Vráťte sa o niekoľko minút a vyzdvihnite si konverzáciu.',
-  'mindmate.mainServerDownRetry': 'Hlavný server správ môže byť nedostupný. Skúste to znova a záložný server sa použije automaticky.',
+  'mindmate.backupServerNotice':
+    'S hlavným serverom správ je niečo v neporiadku, preto ste na záložnom. Vráťte sa o niekoľko minút a vyzdvihnite si konverzáciu.',
+  'mindmate.mainServerDownRetry':
+    'Hlavný server správ môže byť nedostupný. Skúste to znova a záložný server sa použije automaticky.',
   'mindmate.backupServerFailed': 'Záložný server tiež nedokončil odpoveď. Skúste to znova neskôr.',
   'mindmate.networkRetry': 'Nenormálna sieť, skontrolujte sieť a skúste to znova.',
   'mindmate.replyCutOff': 'Odpoveď bola prerušená, skúste to znova.',
   'mindmate.serviceRetry': 'Táto žiadosť nebola dokončená. Skúste to znova.',
   'mindmate.noReply': 'Žiadna odpoveď. Skúste to znova.',
-  'mindmate.defaultSuggestion1': 'Aké kognitívne konflikty možno navrhnúť v lekcii „Paralelogramy“?',
+  'mindmate.defaultSuggestion1':
+    'Aké kognitívne konflikty možno navrhnúť v lekcii „Paralelogramy“?',
   'mindmate.defaultSuggestion10': 'Ako realizovať situačné vyučovanie na hodinách dejepisu?',
-  'mindmate.defaultSuggestion11': 'Akým otázkam bezpečnosti treba venovať pozornosť pri výučbe fyzikálnych experimentov?',
+  'mindmate.defaultSuggestion11':
+    'Akým otázkam bezpečnosti treba venovať pozornosť pri výučbe fyzikálnych experimentov?',
   'mindmate.defaultSuggestion12': 'Ako navrhnúť úlohy, ktoré spĺňajú kognitívne úrovne študentov?',
   'mindmate.defaultSuggestion2': 'Prosím, pomôžte mi vytvoriť inštruktážny dizajn pre "Dýchanie".',
   'mindmate.defaultSuggestion3': 'Aké mylné predstavy majú študenti o gravitácii?',
   'mindmate.defaultSuggestion4': 'Ako navrhnúť efektívnu triedu skupinového kooperatívneho učenia?',
   'mindmate.defaultSuggestion5': 'Ako zlepšiť vedecké bádateľské schopnosti študentov?',
-  'mindmate.defaultSuggestion6': 'Aké sú niektoré inovatívne metódy výučby čínskeho čítania na základnej škole?',
+  'mindmate.defaultSuggestion6':
+    'Aké sú niektoré inovatívne metódy výučby čínskeho čítania na základnej škole?',
   'mindmate.defaultSuggestion7': 'Ako prepojiť vyučovanie matematických pojmov s realitou života?',
   'mindmate.defaultSuggestion8': 'Ako rozvíjať zručnosti kritického myslenia študentov?',
   'mindmate.defaultSuggestion9': 'Aké sú účinné stratégie výučby počúvania angličtiny?',
@@ -105,10 +125,12 @@ export default {
   'mindmate.input.attachFile': 'Nahrajte obrázky, Word, PDF alebo PPT',
   'mindmate.input.dropHint': 'Uvoľnením nahráte súbor',
   'mindmate.input.unsupportedFile': 'Podporuje iba obrázky, Word, PDF alebo PPT',
-  'mindmate.input.docNotSupported': 'Formát .doc zatiaľ nie je podporovaný. Pred odovzdaním konvertujte súbor na .docx.',
+  'mindmate.input.docNotSupported':
+    'Formát .doc zatiaľ nie je podporovaný. Pred odovzdaním konvertujte súbor na .docx.',
   'mindmate.input.fileTooLarge': 'Súbor je príliš veľký, maximálna veľkosť je {limit}MB',
   'mindmate.input.placeholder': 'Zadajte svoju otázku',
-  'mindmate.input.canvasPlaceholder': 'Ak máte otázky týkajúce sa ikon, prepnite na informácie o ikone „Zahrnúť“.',
+  'mindmate.input.canvasPlaceholder':
+    'Ak máte otázky týkajúce sa ikon, prepnite na informácie o ikone „Zahrnúť“.',
   'mindmate.newChat': 'Nový rozhovor',
   'mindmate.goHome': 'Návrat na domovskú stránku MindMate',
   'mindmate.otherModules': 'Ďalšie funkčné moduly',
@@ -121,16 +143,26 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'Toto je diagram.',
-  'mindmate.diagramContext.purpose.circle_map': 'Kruhové diagramy sa používajú na vytvorenie asociácií okolo centrálneho slova.',
-  'mindmate.diagramContext.purpose.bubble_map': 'Bublinové grafy sa používajú na opis charakteristík objektu.',
-  'mindmate.diagramContext.purpose.double_bubble_map': 'Dvojbublinové grafy sa používajú na porovnanie podobností a rozdielov medzi dvoma vecami.',
-  'mindmate.diagramContext.purpose.tree_map': 'Stromové diagramy sa používajú na klasifikáciu vecí podľa kritéria.',
-  'mindmate.diagramContext.purpose.brace_map': 'Zátvorkové diagramy sa používajú na rozdelenie celku na jednotlivé časti.',
-  'mindmate.diagramContext.purpose.flow_map': 'Vývojové diagramy sa používajú na postupný zoznam krokov procesu.',
-  'mindmate.diagramContext.purpose.multi_flow_map': 'Na analýzu príčin a následkov udalosti sa používajú komplexné vývojové diagramy.',
-  'mindmate.diagramContext.purpose.bridge_map': 'Mostový diagram sa používa na znázornenie vzťahu pomocou súboru analógií.',
-  'mindmate.diagramContext.purpose.concept_map': 'Pojmové mapy sa používajú na usporiadanie pojmov a vzťahov medzi pojmami do znalostných štruktúr.',
-  'mindmate.diagramContext.purpose.mindmap': 'Myšlienkové mapy sa používajú na rozšírenie smerom von z ústrednej témy.',
+  'mindmate.diagramContext.purpose.circle_map':
+    'Kruhové diagramy sa používajú na vytvorenie asociácií okolo centrálneho slova.',
+  'mindmate.diagramContext.purpose.bubble_map':
+    'Bublinové grafy sa používajú na opis charakteristík objektu.',
+  'mindmate.diagramContext.purpose.double_bubble_map':
+    'Dvojbublinové grafy sa používajú na porovnanie podobností a rozdielov medzi dvoma vecami.',
+  'mindmate.diagramContext.purpose.tree_map':
+    'Stromové diagramy sa používajú na klasifikáciu vecí podľa kritéria.',
+  'mindmate.diagramContext.purpose.brace_map':
+    'Zátvorkové diagramy sa používajú na rozdelenie celku na jednotlivé časti.',
+  'mindmate.diagramContext.purpose.flow_map':
+    'Vývojové diagramy sa používajú na postupný zoznam krokov procesu.',
+  'mindmate.diagramContext.purpose.multi_flow_map':
+    'Na analýzu príčin a následkov udalosti sa používajú komplexné vývojové diagramy.',
+  'mindmate.diagramContext.purpose.bridge_map':
+    'Mostový diagram sa používa na znázornenie vzťahu pomocou súboru analógií.',
+  'mindmate.diagramContext.purpose.concept_map':
+    'Pojmové mapy sa používajú na usporiadanie pojmov a vzťahov medzi pojmami do znalostných štruktúr.',
+  'mindmate.diagramContext.purpose.mindmap':
+    'Myšlienkové mapy sa používajú na rozšírenie smerom von z ústrednej témy.',
   'mindmate.diagramContext.field.center': 'Centrálne slovo: {text}',
   'mindmate.diagramContext.field.topic': 'Predmet: {text}',
   'mindmate.diagramContext.field.whole': 'Celkovo: {text}',
@@ -160,13 +192,17 @@ export default {
   'mindmate.openInCanvas': 'Upraviť na plátne',
   'mindmate.openCanvasFailed': 'Nie je možné otvoriť mapu na plátne.',
   'mindmate.openCanvasLoginRequired': 'Pred otvorením mapy na plátne sa najprv prihláste.',
-  'mindmate.openCanvasNoLibraryId': 'Mapa nebola uložená do galérie. Najprv sa prihláste a skúste to znova.',
-  'mindmate.openCanvasSaveRetry': 'Mapu sa nepodarilo automaticky uložiť do galérie. Prosím, regenerujte; ak stále zlyhá, kontaktujte správcu.',
+  'mindmate.openCanvasNoLibraryId':
+    'Mapa nebola uložená do galérie. Najprv sa prihláste a skúste to znova.',
+  'mindmate.openCanvasSaveRetry':
+    'Mapu sa nepodarilo automaticky uložiť do galérie. Prosím, regenerujte; ak stále zlyhá, kontaktujte správcu.',
   'mindmate.openCanvasSwitchTitle': 'Prepnúť mapu',
-  'mindmate.openCanvasSwitchBody': 'Otvoriť „{target}“ na plátne? Aktuálne plátno je "{current}". Neuložené úpravy na aktuálnom plátne sa môžu stratiť.',
+  'mindmate.openCanvasSwitchBody':
+    'Otvoriť „{target}“ na plátne? Aktuálne plátno je "{current}". Neuložené úpravy na aktuálnom plátne sa môžu stratiť.',
   'mindmate.openCanvasSwitchOk': 'OTVORENÉ',
   'mindmate.diagramLibraryFull': 'Galéria je plná, odstráňte staré obrázky a skúste to znova.',
-  'mindmate.diagramPreviewExpired': 'Dočasný náhľadový obrázok bol vymazaný z vyrovnávacej pamäte prehliadača. Kliknutím na toto upozornenie alebo „Upraviť na plátne“ nižšie otvoríte mapu.',
+  'mindmate.diagramPreviewExpired':
+    'Dočasný náhľadový obrázok bol vymazaný z vyrovnávacej pamäte prehliadača. Kliknutím na toto upozornenie alebo „Upraviť na plátne“ nižšie otvoríte mapu.',
   'mindmate.tooltip.copy': 'kopírovať',
   'mindmate.tooltip.dislike': 'šliapnuť ďalej',
   'mindmate.tooltip.edit': 'upraviť',
@@ -175,24 +211,33 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'zdieľať',
   'mindmate.exportWordTemplate': 'Exportovať šablónu programu Word',
-  'mindmate.tooltip.exportWordTemplate': 'Exportujte podľa šablóny dizajnu výučby výučby v učebni pre rozvoj myslenia na normálnej univerzite v Pekingu',
+  'mindmate.tooltip.exportWordTemplate':
+    'Exportujte podľa šablóny dizajnu výučby výučby v učebni pre rozvoj myslenia na normálnej univerzite v Pekingu',
   'mindmate.exportWordTemplateOk': 'Inštruktážny dizajn Word bol exportovaný',
-  'mindmate.exportWordTemplateStarted': 'Návrh návodu Word sa generuje a po dokončení sa automaticky stiahne (túto stránku môžete opustiť)',
+  'mindmate.exportWordTemplateStarted':
+    'Návrh návodu Word sa generuje a po dokončení sa automaticky stiahne (túto stránku môžete opustiť)',
   'mindmate.exportWordTemplateFail': 'Export šablóny programu Word zlyhal, skúste to znova',
-  'mindmate.exportWordTemplateFailNotFlagged': 'Túto odpoveď nie je možné exportovať ako šablónu programu Word',
-  'mindmate.exportWordTemplateFailTooLarge': 'Obsah návrhu návodu je príliš dlhý a nemožno ho exportovať',
-  'mindmate.exportWordTemplateFailNetwork': 'Nenormálna sieť, sťahovanie programu Word nebolo dokončené, skúste to znova',
-  'mindmate.exportWordTemplateFailServer': 'Serveru sa nepodarilo vygenerovať Word, skúste to znova neskôr.',
+  'mindmate.exportWordTemplateFailNotFlagged':
+    'Túto odpoveď nie je možné exportovať ako šablónu programu Word',
+  'mindmate.exportWordTemplateFailTooLarge':
+    'Obsah návrhu návodu je príliš dlhý a nemožno ho exportovať',
+  'mindmate.exportWordTemplateFailNetwork':
+    'Nenormálna sieť, sťahovanie programu Word nebolo dokončené, skúste to znova',
+  'mindmate.exportWordTemplateFailServer':
+    'Serveru sa nepodarilo vygenerovať Word, skúste to znova neskôr.',
   'mindmate.convertToDocument': 'Previesť na dokument',
-  'mindmate.tooltip.convertToDocument': 'Uložte túto odpoveď ako Word a zahrňte ju do výskumných produktov',
+  'mindmate.tooltip.convertToDocument':
+    'Uložte túto odpoveď ako Word a zahrňte ju do výskumných produktov',
   'mindmate.convertToDocumentOk': 'Už zahrnuté produkty',
   'mindmate.untitled': 'nepomenovaná relácia',
   'mindmate.greetMorning': 'Dobré ráno, pani učiteľka {name}',
   'mindmate.greetAfternoon': 'Dobré popoludnie, pani učiteľka {name}',
   'mindmate.greetEvening': 'Dobrý večer, pani učiteľka {name}',
   'mindmate.welcomeLead': 'Som {agentName}, váš partner pri výučbe a výskume',
-  'mindmate.welcome': '{username} Dobrý deň, som {agentName}, váš premýšľajúci partner pri výučbe a výskume',
-  'mindmate.welcomeSubtitle': 'Platforma virtuálneho učiteľského a výskumného asistenta AI stimuluje myslenie kedykoľvek a kdekoľvek',
+  'mindmate.welcome':
+    '{username} Dobrý deň, som {agentName}, váš premýšľajúci partner pri výučbe a výskume',
+  'mindmate.welcomeSubtitle':
+    'Platforma virtuálneho učiteľského a výskumného asistenta AI stimuluje myslenie kedykoľvek a kdekoľvek',
   'aiBrainstorm.bridgeAnalogy': 'analogické slová',
   'aiBrainstorm.bridgeSource': 'pôvodné slovo',
   'aiBrainstorm.cancel': 'Zrušiť',
@@ -203,15 +248,19 @@ export default {
   'aiBrainstorm.error.couldNotGenerateBranches': 'Nepodarilo sa vytvoriť vetvu',
   'aiBrainstorm.error.createDiagramFirst': 'Najprv vytvorte ikonu',
   'aiBrainstorm.error.enterTopicText': 'Zadajte text pre uzol témy',
-  'aiBrainstorm.error.replacePlaceholder': 'Ak chcete nahradiť predvolený zástupný text, zadajte skutočný motív',
+  'aiBrainstorm.error.replacePlaceholder':
+    'Ak chcete nahradiť predvolený zástupný text, zadajte skutočný motív',
   'aiBrainstorm.fallbackTopicA': 'Téma A',
   'aiBrainstorm.fallbackTopicB': 'Téma B',
   'aiBrainstorm.finish': 'Dokončiť',
   'aiBrainstorm.generatingIdeas': 'Generujú sa nápady...',
   'aiBrainstorm.generatingProgress': 'Generuje sa... {count} prijaté',
-  'aiBrainstorm.helpDimension': 'Je možné vybrať iba 1 dimenziu, pokračujte kliknutím na tlačidlo „Ďalej“.',
-  'aiBrainstorm.helpFinish': 'Kliknutím vyberte uzol. Po dokončení výberu kliknite na tlačidlo „Dokončiť“ nižšie a pridajte ho k ikone.',
-  'aiBrainstorm.helpNext': 'Vyberte uzol a kliknite na tlačidlo "Ďalej", aby ste vygenerovali uzol ďalšej fázy.',
+  'aiBrainstorm.helpDimension':
+    'Je možné vybrať iba 1 dimenziu, pokračujte kliknutím na tlačidlo „Ďalej“.',
+  'aiBrainstorm.helpFinish':
+    'Kliknutím vyberte uzol. Po dokončení výberu kliknite na tlačidlo „Dokončiť“ nižšie a pridajte ho k ikone.',
+  'aiBrainstorm.helpNext':
+    'Vyberte uzol a kliknite na tlačidlo "Ďalej", aby ste vygenerovali uzol ďalšej fázy.',
   'aiBrainstorm.history.replaceAddNodes': 'Nahradiť/pridať uzly',
   'aiBrainstorm.loadMore': 'načítať viac',
   'aiBrainstorm.next': 'Ďalší krok',
@@ -268,7 +317,8 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'myšlienkovú mapu',
   'rootConceptModal.addBranchAria': 'pridať vetvu',
   'rootConceptModal.addBranchTooltip': 'Pridať vedomostnú vetvu (neopakovať existujúce)',
-  'rootConceptModal.helpFooter': 'Každá karta zodpovedá vetve vedomostí; koncepty môžu byť krížovo prepojené s koreňovými konceptmi a inými vetvami v diagrame. Pretiahnutím na plátno sa automaticky spojí s koreňovým konceptom.',
+  'rootConceptModal.helpFooter':
+    'Každá karta zodpovedá vetve vedomostí; koncepty môžu byť krížovo prepojené s koreňovými konceptmi a inými vetvami v diagrame. Pretiahnutím na plátno sa automaticky spojí s koreňovým konceptom.',
   'rootConceptModal.splittingLoading': 'Rozvetvenie vedomostí a generovanie konceptov...',
   'rootConceptModal.tabTitleRoot': 'Koreňový koncept: {text}',
   'rootConceptModal.title': 'koreňový koncept',
@@ -278,7 +328,8 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'Zúčastnite sa seminára na akademickej pôde',
   'mindmate.collabJoinPublicSeminar': 'Zúčastnite sa verejného seminára',
   'mindmate.collabStartSession': 'Začnite seminár',
-  'mindmate.collabStartSessionHint': 'Vyberte si jeden z historických rozhovorov a vyberte si medzi areálom alebo verejnými priestormi.',
+  'mindmate.collabStartSessionHint':
+    'Vyberte si jeden z historických rozhovorov a vyberte si medzi areálom alebo verejnými priestormi.',
   'mindmate.collabStartSessionScope': 'Rozsah seminára',
   'mindmate.collabStartSessionOrg': 'V kampuse',
   'mindmate.collabStartSessionPublic': 'verejnosti',
@@ -288,7 +339,8 @@ export default {
   'mindmate.collabLaunchOrg': 'Začalo sa výučbové a výskumné stretnutie v areáli školy',
   'mindmate.collabLaunchNetwork': 'Spustite verejnú konferenciu o výučbe a výskume',
   'mindmate.collabLaunchTooltip': 'Iniciujte vzdelávacie a výskumné stretnutie',
-  'mindmate.collabLaunchHistoryHint': 'Aktuálna konverzácia bude zaznamenaná ako história skupinového chatu a bude viditeľná pre členov.',
+  'mindmate.collabLaunchHistoryHint':
+    'Aktuálna konverzácia bude zaznamenaná ako história skupinového chatu a bude viditeľná pre členov.',
   'mindmate.collabChatroomBadge': 'Model konferencie výučby a výskumu',
   'mindmate.collabSeminarOrg': 'Výučbové a výskumné stretnutie na akademickej pôde',
   'mindmate.collabSeminarPublic': 'verejné vzdelávacie a výskumné združenie',
@@ -308,21 +360,27 @@ export default {
   'mindmate.seminarConsentAgree': 'Súhlaste s pripojením',
   'mindmate.seminarConsentDecline': 'Zatiaľ sa nepripájam',
   'mindmate.collabPokeSomeone': 'kolega',
-  'mindmate.collabPokeSent': 'Ak naň kliknete, dostanete pripomienku, keď bude druhá strana online.',
-  'mindmate.collabPokeOffline': 'Druhá strana momentálne nie je online. Uskutočnil sa pokus o odoslanie pripomienky.',
+  'mindmate.collabPokeSent':
+    'Ak naň kliknete, dostanete pripomienku, keď bude druhá strana online.',
+  'mindmate.collabPokeOffline':
+    'Druhá strana momentálne nie je online. Uskutočnil sa pokus o odoslanie pripomienky.',
   'mindmate.collabPokeFailed': 'Posunutie zlyhalo, skúste to znova neskôr',
-  'mindmate.collabInputPlaceholder': 'Pošlite správu alebo položte otázku AI pomocou {\'@\'}MindMate…',
+  'mindmate.collabInputPlaceholder':
+    "Pošlite správu alebo položte otázku AI pomocou {'@'}MindMate…",
   'mindmate.collabRecipientTabsLabel': 'objekt správy',
   'mindmate.collabRecipientAll': 'všetci',
   'mindmate.collabInputPlaceholderMindmate': 'Opýtajte sa AI otázky…',
   'mindmate.collabInputPlaceholderAll': 'Odoslať správu, viditeľná iba pre učiteľov…',
-  'mindmate.collabInputPlaceholderSeminar': 'Pošlite správu alebo {\'@\'}{agentName}',
-  'mindmate.collabInputHint': 'Bežné správy sú viditeľné iba pre učiteľov; {\'@\'}MindMate spustí odpovede AI (rovnaký kontext konverzácie)',
+  'mindmate.collabInputPlaceholderSeminar': "Pošlite správu alebo {'@'}{agentName}",
+  'mindmate.collabInputHint':
+    "Bežné správy sú viditeľné iba pre učiteľov; {'@'}MindMate spustí odpovede AI (rovnaký kontext konverzácie)",
   'mindmate.collabSharedPanelTitle': 'Pripojte sa k učiteľskej a výskumnej asociácii',
-  'mindmate.collabSharedCodeHint': 'Zadajte pozývací kód (xxx-xxx), aby ste sa pripojili k semináru MindMate druhej strany.',
+  'mindmate.collabSharedCodeHint':
+    'Zadajte pozývací kód (xxx-xxx), aby ste sa pripojili k semináru MindMate druhej strany.',
   'mindmate.collabStartOrg': 'Iniciujte miestnosť v kampuse',
   'mindmate.collabStartNetwork': 'Iniciujte a zdieľajte pozývacie kódy',
-  'mindmate.collabJoinByCode': 'Zadajte 6-miestny pozývací kód a pripojte sa k zdieľanej miestnosti MindMate.',
+  'mindmate.collabJoinByCode':
+    'Zadajte 6-miestny pozývací kód a pripojte sa k zdieľanej miestnosti MindMate.',
   'mindmate.collabParticipants': 'ľudí online',
   'mindmate.collabNoOrgSessions': 'V súčasnosti nie sú v areáli žiadne aktívne miestnosti',
   'mindmate.collabStarted': 'Bola vytvorená miestnosť pre spoluprácu',
@@ -338,7 +396,8 @@ export default {
   'mindmate.collabRoomClosing': 'Moderátorka ukončuje seminár...',
   'mindmate.collabConnectionDenied': 'Nedá sa pripojiť k tomuto semináru.',
   'mindmate.collabConnectionAuthFailed': 'Platnosť prihlásenia vypršala, prihláste sa znova.',
-  'mindmate.collabConnectionLimit': 'Príliš veľa spojení. Zatvorte ostatné karty a skúste to znova.',
+  'mindmate.collabConnectionLimit':
+    'Príliš veľa spojení. Zatvorte ostatné karty a skúste to znova.',
   'mindmate.collabDuplicateTab': 'Tento seminár je otvorený na inej karte',
   'mindmate.collabStreamAborted': 'Odpoveď bola prerušená',
   'mindmate.collabMindmateResponding': 'MindMate odpovedá, čakajte, prosím.',
@@ -352,7 +411,8 @@ export default {
   'mindmate.collabConnectionLost': 'Spojenie so seminárom bolo prerušené',
   'mindmate.collabConnectionClosed': 'spojenie uzavreté',
   'mindmate.collabConnectionClosedReason': 'Spojenie so seminárom uzavreté: {reason}',
-  'mindmate.collabReconnectFailed': 'Nedá sa znova pripojiť k semináru, obnovte stránku a skúste to znova',
+  'mindmate.collabReconnectFailed':
+    'Nedá sa znova pripojiť k semináru, obnovte stránku a skúste to znova',
   'mindmate.collabErrorRoomClosed': 'Seminár sa skončil a správa nebola odoslaná',
   'mindmate.collabErrorRateLimit': 'Odoslané príliš rýchlo, skúste to znova neskôr',
   'mindmate.collabErrorContentTooLong': 'Správa je príliš dlhá, skráťte ju a skúste to znova.',
@@ -377,7 +437,8 @@ export default {
   'mindmate.collabSavedRenamed': 'premenovaný',
   'mindmate.collabSavedRenameFailed': 'Premenovanie zlyhalo, skúste to znova neskôr',
   'mindmate.collabSavedDeleteTitle': 'Odstrániť seminár',
-  'mindmate.collabSavedDeleteConfirm': 'Naozaj chcete odstrániť tento seminár? Túto akciu nie je možné vrátiť späť.',
+  'mindmate.collabSavedDeleteConfirm':
+    'Naozaj chcete odstrániť tento seminár? Túto akciu nie je možné vrátiť späť.',
   'mindmate.collabSavedDeleted': 'Odstránené',
   'mindmate.collabSavedDeleteFailed': 'Odstránenie zlyhalo, skúste to znova neskôr',
   'mindmate.collabSavedPinFailed': 'Kód PIN sa nepodarilo aktualizovať, skúste to znova neskôr.',
@@ -388,7 +449,9 @@ export default {
   'mindmate.home.modeDialogue': 'Začnite konverzáciu',
   'mindmate.home.modeSeminar': 'Skupinová chatová diskusia',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
-  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.home.seminarDemoShortLabel': 'Demo',
+  'mindmate.seminarDemo.readonly':
+    'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Zadajte tému seminára',
   'mindmate.home.seminarSuggestLabel': 'Môžete začať takto:',
   'mindmate.home.seminarSuggestStart': 'Iniciovať výučbu a výskum na akademickej pôde',
@@ -414,8 +477,10 @@ export default {
   'mindmate.home.brief.participants': 'Účastníci',
   'mindmate.home.brief.visibilityOrg': 'Výučba a výskum na akademickej pôde',
   'mindmate.home.brief.visibilityNetwork': 'Medziškolské vyučovanie a výskum',
-  'mindmate.home.brief.orgHint': 'Členovia školy nemusia súhlasiť. Po zapnutí sa navzájom objavia priamo vo výučbe a výskume dejepisu.',
-  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint':
+    'Členovia školy nemusia súhlasiť. Po zapnutí sa navzájom objavia priamo vo výučbe a výskume dejepisu.',
+  'mindmate.home.brief.networkHint':
+    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'Zatiaľ žiadne pridelenie rolí',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'Žiadne zodpovedajúce osoby',
@@ -434,16 +499,22 @@ export default {
   'mindmate.home.brief.orgSearch': 'Hľadaj organizáciu',
   'mindmate.home.brief.orgSelectAll': 'Vybrať všetko',
   'mindmate.home.brief.orgClearAll': 'Jasné',
-  'mindmate.home.brief.orgInviteHint': 'Preverte ostatné organizácie a začiarknite políčko s pozvánkou pre učiteľov a pripojte sa, keď druhá strana súhlasí.',
-  'mindmate.home.brief.orgListEmpty': 'Momentálne neexistujú žiadne organizácie na filtrovanie, skúste to znova neskôr.',
-  'mindmate.home.brief.phoneInviteHint': 'Ak chcete vyhľadať a skontrolovať pozvánku, zadajte registrované mobilné telefónne číslo druhej strany. Druhá strana súhlasí s pripojením.',
-  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.orgInviteHint':
+    'Preverte ostatné organizácie a začiarknite políčko s pozvánkou pre učiteľov a pripojte sa, keď druhá strana súhlasí.',
+  'mindmate.home.brief.orgListEmpty':
+    'Momentálne neexistujú žiadne organizácie na filtrovanie, skúste to znova neskôr.',
+  'mindmate.home.brief.phoneInviteHint':
+    'Ak chcete vyhľadať a skontrolovať pozvánku, zadajte registrované mobilné telefónne číslo druhej strany. Druhá strana súhlasí s pripojením.',
+  'mindmate.home.brief.inviteCodeHint':
+    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'Vygenerujte kód pozvánky',
   'mindmate.home.brief.inviteCodeRefresh': 'Zmeňte inú',
   'mindmate.home.brief.inviteCopyMessage': 'Skopírujte text pozvánky',
-  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText':
+    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'Text pozvánky bol skopírovaný',
-  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart':
+    'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'Vyberte členov',
   'mindmate.home.brief.memberSelected': '{count} selected',
   'mindmate.home.brief.memberSelectedEmpty': 'Vľavo vyberte členov, ktorých chcete pozvať',
@@ -460,7 +531,8 @@ export default {
   'mindmate.home.brief.roleAssign': 'Pridelenie roly',
   'mindmate.home.brief.role.leader': 'Vedúci tímu',
   'mindmate.home.brief.transferLeaderTitle': 'Vedúci prestupového tímu',
-  'mindmate.home.brief.transferLeaderConfirm': 'Potvrdiť prenos vedúceho tímu do „{name}“? Po prevode stratíte práva na ukončenie seminárov, zmenu rolí a odstránenie členov.',
+  'mindmate.home.brief.transferLeaderConfirm':
+    'Potvrdiť prenos vedúceho tímu do „{name}“? Po prevode stratíte práva na ukončenie seminárov, zmenu rolí a odstránenie členov.',
   'mindmate.home.brief.role.leadPrep': 'hlavná záložná osoba',
   'mindmate.home.brief.role.coPrep': 'Podporovateľ',
   'mindmate.home.brief.role.expert': 'odborník',
@@ -475,7 +547,8 @@ export default {
   'mindmate.home.brief.resources': 'Príprava zdrojov',
   'mindmate.home.brief.optional': 'Voliteľné',
   'mindmate.home.brief.more': 'Ďalšie nastavenia',
-  'mindmate.home.brief.resourceHint': 'Môžete nahrať dokumenty alebo obrázky, ako sú učebné materiály, teoretické materiály, materiály k prípadom atď.',
+  'mindmate.home.brief.resourceHint':
+    'Môžete nahrať dokumenty alebo obrázky, ako sú učebné materiály, teoretické materiály, materiály k prípadom atď.',
   'mindmate.home.brief.upload': 'Nahrajte súbory',
   'mindmate.home.brief.skipResources': 'Zatiaľ sa nenahráva',
   'mindmate.home.brief.open': 'Začnite učiť a bádať',
@@ -484,11 +557,13 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'Najprv vyplňte: {parts}',
   'mindmate.home.memberDialogTitle': 'Vyberte zúčastnených učiteľov',
-  'mindmate.home.memberDialogHint': 'Po výbere kolegov vytvorte pedagogickú a výskumnú skupinu a pozvite ich na účasť na tomto seminári.',
+  'mindmate.home.memberDialogHint':
+    'Po výbere kolegov vytvorte pedagogickú a výskumnú skupinu a pozvite ich na účasť na tomto seminári.',
   'mindmate.home.memberDialogConfirm': 'Vytvorte pedagogickú a výskumnú skupinu',
   'mindmate.home.memberDialogEmpty': 'Nie sú žiadni pozvaní kolegovia',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint':
+    'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'Pridať do',
   'mindmate.home.groupInfo': 'Informácie o skupine',
   'mindmate.taskPane.members': 'členom',
@@ -499,7 +574,8 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'Vyhľadajte členov',
   'mindmate.highlights.title': 'Podstata skupiny',
-  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint':
+    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'Zatiaľ neexistuje žiadna skupinová podstata',
   'mindmate.highlights.pin': 'Nastaviť ako esenciu',
   'mindmate.highlights.added': 'Už sa zapojil do skupinovej podstaty',
@@ -509,11 +585,13 @@ export default {
   'mindmate.highlights.filterMine': 'Nastavil som {n}',
   'mindmate.highlights.locate': 'Nájdite miesto rozhovoru',
   'mindmate.highlights.createdBy': 'Vytvorené z · {name}',
-  'mindmate.highlights.removeHint': 'Základné správy môžu odstrániť iba vlastníci skupín a správcovia výučby a výskumu',
+  'mindmate.highlights.removeHint':
+    'Základné správy môžu odstrániť iba vlastníci skupín a správcovia výučby a výskumu',
   'mindmate.highlights.noticeSetOwn': 'Vaša správa bola nastavená ako odporúčaná správa',
   'mindmate.highlights.noticeSetOther': 'Správa {name} je nastavená ako zvýraznená správa',
   'mindmate.highlights.noticeCancelOwn': 'Vaša zvýraznená správa bola zrušená',
-  'mindmate.highlights.noticeCancelOther': 'Najdôležitejšie momenty používateľa {name} boli zrušené.',
+  'mindmate.highlights.noticeCancelOther':
+    'Najdôležitejšie momenty používateľa {name} boli zrušené.',
   'mindmate.highlights.cancelMine': 'Zrušiť skupinovú esenciu',
   'mindmate.highlights.expand': 'Rozbaliť',
   'mindmate.highlights.topic': 'Topic · {topic}',
@@ -521,16 +599,19 @@ export default {
   'mindmate.home.memberOffline': 'Offline',
   'mindmate.home.renameSeminar': 'Upravte názov učiteľského a výskumného združenia',
   'mindmate.home.renameSeminarPlaceholder': 'Zadajte názov vzdelávacieho seminára',
-  'mindmate.home.renameSeminarSaved': 'Názov vzdelávacieho a výskumného združenia bol aktualizovaný',
+  'mindmate.home.renameSeminarSaved':
+    'Názov vzdelávacieho a výskumného združenia bol aktualizovaný',
   'mindmate.home.renameSeminarFailed': 'Nie je možné aktualizovať názov vzdelávacieho seminára',
   'mindmate.home.inviteDialogTitle': 'Pozvať na účasť na seminári',
-  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint':
+    'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'Skopírujte odkaz na pozvánku',
   'mindmate.home.inviteCopyCode': 'Skopírujte kód pozvánky',
   'mindmate.home.inviteCopied': 'Odkaz na pozvánku bol skopírovaný',
   'mindmate.home.inviteCodeCopied': 'Pozývací kód bol skopírovaný',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint': 'Nahrajte podkladové materiály zdieľané pre tento seminár, aby ich mohol vidieť každý v miestnosti.',
+  'mindmate.folder.hint':
+    'Nahrajte podkladové materiály zdieľané pre tento seminár, aby ich mohol vidieť každý v miestnosti.',
   'mindmate.folder.upload': 'Nahrajte súbory',
   'mindmate.folder.uploaded': 'Boli pridané zdieľané zdroje',
   'mindmate.shelf.archive': 'Archív',
@@ -546,9 +627,12 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} odstránil „{title}“ z produktu',
   'mindmate.shelf.noticeRemovedResourceOwn': 'Odstránili ste „{title}“ zo zdroja',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} odstránil „{title}“ zo zdroja',
-  'mindmate.seminar.spectatorLead': 'Pozorujete a učíte sa. Môžete sledovať diskusie, otvárať materiály a ukladať obrázky iných ľudí na svoje vlastné plátno.',
-  'mindmate.seminar.spectatorLimit': 'Nemôže hovoriť, odpovedať, nahrávať, sťahovať, citovať alebo pozvať.',
-  'mindmate.seminar.spectatorFiles': 'Dá sa otvoriť na prezeranie, ale nedá sa stiahnuť ani upraviť.',
+  'mindmate.seminar.spectatorLead':
+    'Pozorujete a učíte sa. Môžete sledovať diskusie, otvárať materiály a ukladať obrázky iných ľudí na svoje vlastné plátno.',
+  'mindmate.seminar.spectatorLimit':
+    'Nemôže hovoriť, odpovedať, nahrávať, sťahovať, citovať alebo pozvať.',
+  'mindmate.seminar.spectatorFiles':
+    'Dá sa otvoriť na prezeranie, ale nedá sa stiahnuť ani upraviť.',
   'mindmate.highlights.export': 'zdieľať',
   'mindmate.highlights.exportAll': 'Zdieľať všetky',
   'mindmate.highlights.exportPick': 'Vyberte zdieľanie',
@@ -587,10 +671,12 @@ export default {
   'mindmate.artifacts.diagramFallback': 'Graf MindGraph',
   'mindmate.docViewer.title': 'Ukážka dokumentu',
   'mindmate.docViewer.download': 'stiahnuť',
-  'mindmate.docViewer.unsupported': 'Tento formát súboru momentálne nepodporuje online náhľad, stiahnite si ho a zobrazte ho.',
+  'mindmate.docViewer.unsupported':
+    'Tento formát súboru momentálne nepodporuje online náhľad, stiahnite si ho a zobrazte ho.',
   'mindmate.docViewer.loadFailed': 'Súbor sa nedá otvoriť',
   'mindmate.docViewer.converting': 'Konvertuje sa dokument na čítanie...',
-  'mindmate.docViewer.convertFailed': 'Konverzia dokumentu zlyhala, skúste to znova neskôr alebo si ho stiahnite a zobrazte',
+  'mindmate.docViewer.convertFailed':
+    'Konverzia dokumentu zlyhala, skúste to znova neskôr alebo si ho stiahnite a zobrazte',
   'mindmate.docViewer.cite': 'Citovať',
   'mindmate.docViewer.cited': 'Vstupné pole bolo pridané a bude zahrnuté pri odosielaní.',
   'mindmate.docViewer.fullscreen': 'celú obrazovku',
@@ -602,10 +688,12 @@ export default {
   'mindmate.folder.pin': 'pripnúť na vrch',
   'mindmate.folder.unpin': 'Odopnúť',
   'mindmate.folder.delete': 'vymazať',
-  'mindmate.folder.deleteConfirm': 'Naozaj chcete odstrániť „{name}“? Po odstránení sa už nedá obnoviť.',
+  'mindmate.folder.deleteConfirm':
+    'Naozaj chcete odstrániť „{name}“? Po odstránení sa už nedá obnoviť.',
   'mindmate.composer.more': 'Viac',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint': 'Zadajte pokyny na vygenerovanie myšlienkovej mapy, napríklad: porovnajte s dvojitým bublinovým grafom...',
+  'mindmate.composer.mindgraphHint':
+    'Zadajte pokyny na vygenerovanie myšlienkovej mapy, napríklad: porovnajte s dvojitým bublinovým grafom...',
   'mindmate.composer.mindmateTagHint': 'Ďalšia správa bude odoslaná MindMate',
   'mindmate.composer.voice': 'záznam rozhovoru',
   'mindmate.composer.voiceMessage': 'Podržte, aby ste mohli hovoriť',
@@ -618,7 +706,8 @@ export default {
   'mindmate.composer.voiceFailed': 'Nedá sa použiť mikrofón',
   'mindmate.faceChat.title': 'Zaznamenajte si offline osobné vyučovanie a výskum',
   'mindmate.faceChat.subtitle': 'Identifikujte hovoriacich kolegov a zdieľajte záznamy rozhovorov',
-  'mindmate.faceChat.scenes': 'Vhodné na stretnutia výučbových a výskumných skupín, semináre na prípravu lekcií, počúvanie a hodnotenie prednášok',
+  'mindmate.faceChat.scenes':
+    'Vhodné na stretnutia výučbových a výskumných skupín, semináre na prípravu lekcií, počúvanie a hodnotenie prednášok',
   'mindmate.faceChat.start': 'Spustite nahrávanie',
   'mindmate.faceChat.generate': 'Vytvorte súhrn',
   'mindmate.faceChat.saveFailed': 'História rozhovoru sa nedá uložiť',
@@ -713,14 +802,16 @@ export default {
   'mindmate.summary.collapse': 'zavrieť',
   'mindmate.summary.share': 'Zdieľať ako obrázok',
   'mindmate.summary.kept': 'Už zostal na tomto stroji',
-  'mindmate.summary.editHint': 'Každý stĺpec je možné po vygenerovaní zmeniť. Vo vydaných zápisniciach sa nezobrazia prázdne stĺpce.',
+  'mindmate.summary.editHint':
+    'Každý stĺpec je možné po vygenerovaní zmeniť. Vo vydaných zápisniciach sa nezobrazia prázdne stĺpce.',
   'mindmate.summary.pickHint': 'Vyberte rozsah správ, ktoré chcete zahrnúť do zápisnice',
   'mindmate.summary.allHint': 'Zhrňte všetky správy v tejto konverzácii',
   'mindmate.summary.sinceHint': 'Iba súhrnné nové správy od vydania poslednej minúty',
   'mindmate.summary.highlightsHint': 'Iba súhrnné správy označené ako nevyhnutné',
   'mindmate.summary.partHint': 'Manuálne vyberte správy, ktoré chcete zahrnúť',
   'mindmate.summary.previewTitle': 'Ukážka minút',
-  'mindmate.summary.previewHint': 'Každý stĺpec je možné upraviť kliknutím a po vykonaní zmien vybrať cieľ.',
+  'mindmate.summary.previewHint':
+    'Každý stĺpec je možné upraviť kliknutím a po vykonaní zmien vybrať cieľ.',
   'mindmate.summary.covered': 'Doba pokrytia',
   'mindmate.summary.range': 'rozsah',
   'mindmate.summary.edit': 'upraviť',
@@ -743,12 +834,14 @@ export default {
   'mindmate.summary.host': 'hostiteľ',
   'mindmate.summary.shareShort': 'zdieľať',
   'mindmate.summary.export': 'Exportovať',
-  'mindmate.summary.prompt': 'Napíšte zhrnutie konverzácie na základe poznámok k diskusii nižšie vrátane záverov, nezhôd a úloh. Výstupom je iba súhrnný text.',
+  'mindmate.summary.prompt':
+    'Napíšte zhrnutie konverzácie na základe poznámok k diskusii nižšie vrátane záverov, nezhôd a úloh. Výstupom je iba súhrnný text.',
   'mindmate.composer.summary': 'Zhrnutie konverzácie',
   'mindmate.composer.mindgraphPrompt': 'Usporiadajte túto diskusiu do myšlienkovej mapy.',
   'mindmate.composer.summaryPrompt': 'Zhrňte doterajší výskum: závery, rozdiely a úlohy.',
   'mindmate.composer.trace': 'Analýza stopy spolupráce',
-  'mindmate.composer.tracePrompt': 'Vykonajte, prosím, spoločnú analýzu sledovania založenú na doterajšej diskusii: označte, čo všetci zdieľali, kde sú rozdiely, dorozumenia, ktoré boli spoločne vybudované, a problémy, ktoré ešte neboli vyriešené.',
+  'mindmate.composer.tracePrompt':
+    'Vykonajte, prosím, spoločnú analýzu sledovania založenú na doterajšej diskusii: označte, čo všetci zdieľali, kde sú rozdiely, dorozumenia, ktoré boli spoločne vybudované, a problémy, ktoré ešte neboli vyriešené.',
   'mindmate.composer.agents': 'agent',
   'mindmate.composer.plugins': 'zásuvný modul',
   'mindmate.group.membersAdded': 'Pozvaní na seminár',
@@ -767,15 +860,19 @@ export default {
   'nodePalette.error.couldNotGenerateBranches': 'Nepodarilo sa vytvoriť vetvu',
   'nodePalette.error.createDiagramFirst': 'Najprv vytvorte ikonu',
   'nodePalette.error.enterTopicText': 'Zadajte text pre uzol témy',
-  'nodePalette.error.replacePlaceholder': 'Ak chcete nahradiť predvolený zástupný text, zadajte skutočný motív',
+  'nodePalette.error.replacePlaceholder':
+    'Ak chcete nahradiť predvolený zástupný text, zadajte skutočný motív',
   'nodePalette.fallbackTopicA': 'Téma A',
   'nodePalette.fallbackTopicB': 'Téma B',
   'nodePalette.finish': 'Dokončiť',
   'nodePalette.generatingIdeas': 'Generujú sa nápady...',
   'nodePalette.generatingProgress': 'Generuje sa... {count} prijaté',
-  'nodePalette.helpDimension': 'Je možné vybrať iba 1 dimenziu, pokračujte kliknutím na tlačidlo „Ďalej“.',
-  'nodePalette.helpFinish': 'Kliknutím vyberte uzol. Po dokončení výberu kliknite na tlačidlo „Dokončiť“ nižšie a pridajte ho k ikone.',
-  'nodePalette.helpNext': 'Vyberte uzol a kliknite na tlačidlo "Ďalej", aby ste vygenerovali uzol ďalšej fázy.',
+  'nodePalette.helpDimension':
+    'Je možné vybrať iba 1 dimenziu, pokračujte kliknutím na tlačidlo „Ďalej“.',
+  'nodePalette.helpFinish':
+    'Kliknutím vyberte uzol. Po dokončení výberu kliknite na tlačidlo „Dokončiť“ nižšie a pridajte ho k ikone.',
+  'nodePalette.helpNext':
+    'Vyberte uzol a kliknite na tlačidlo "Ďalej", aby ste vygenerovali uzol ďalšej fázy.',
   'nodePalette.history.replaceAddNodes': 'Nahradiť/pridať uzly',
   'nodePalette.loadMore': 'načítať viac',
   'nodePalette.next': 'Ďalší krok',

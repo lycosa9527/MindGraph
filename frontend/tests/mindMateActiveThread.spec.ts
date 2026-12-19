@@ -9,6 +9,7 @@ import {
   mapDifyMessagesToMindMate,
   sanitizeMessagesForStore,
   shouldApplyDifyHistory,
+  threadSnapshotForRestore,
   threadsContentEqual,
 } from '@/stores/mindmateActiveThread'
 
@@ -161,6 +162,26 @@ describe('useMindMateStore active thread lifecycle', () => {
     expect(store.activeThreadMessages).toHaveLength(0)
     expect(store.activeThreadConversationId).toBeNull()
     expect(store.activeThreadHasGreeted).toBe(false)
+  })
+
+  it('does not restore a leftover thread when another conversation is selected', () => {
+    setActivePinia(createPinia())
+    const store = useMindMateStore()
+    store.setActiveThread(
+      'conv-a',
+      [{ id: 'm1', role: 'user', content: 'old', timestamp: 1 }],
+      true
+    )
+    store.setCurrentConversation('conv-b', '新对话')
+
+    expect(
+      threadSnapshotForRestore(store.currentConversationId, (convId) =>
+        store.getActiveThread(convId)
+      )
+    ).toBeNull()
+    expect(
+      threadSnapshotForRestore(null, (convId) => store.getActiveThread(convId))?.conversationId
+    ).toBe('conv-a')
   })
 
   it('restore path works when only activeThreadConversationId is set', () => {

@@ -170,6 +170,21 @@ async def test_feature_flag_gate_does_not_block_kitty_prefix():
 
 
 @pytest.mark.asyncio
+async def test_feature_flag_gate_library_prefix_does_not_block_learning_sheets():
+    """My-library learning sheets are not the FEATURE_LIBRARY document catalog."""
+    call_next = AsyncMock(return_value=MagicMock(status_code=200))
+    with patch(
+        "services.infrastructure.http.feature_gate.config",
+        SimpleNamespace(FEATURE_LIBRARY=False),
+    ):
+        blocked = await feature_flag_gate(_request("/api/library/documents"), call_next)
+        allowed = await feature_flag_gate(_request("/api/library-learning-sheets"), call_next)
+    assert blocked.status_code == 404
+    assert allowed.status_code == 200
+    call_next.assert_awaited_once()
+
+
+@pytest.mark.asyncio
 async def test_feature_flag_gate_blocks_mcp_when_disabled():
     """MCP Streamable HTTP is gated when FEATURE_MCP_HTTP is off."""
     call_next = AsyncMock(return_value=MagicMock(status_code=200))

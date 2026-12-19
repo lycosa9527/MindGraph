@@ -24,23 +24,30 @@ export default {
   'aiModel.relationshipsBadge': 'Beziehungen',
   'aiModel.relationshipsTooltip': 'Ziehen, um Konzepte zu verknüpfen — KI generiert Beziehungen',
   'aiModel.tabFocusBadge': 'Tab-Fokus',
-  'aiModel.tabFocusTooltip': 'Tab beim Bearbeiten der Fokusfrage drücken zum Validieren; dann Alternativen in der Leiste wählen (− / =)',
+  'aiModel.tabFocusTooltip':
+    'Tab beim Bearbeiten der Fokusfrage drücken zum Validieren; dann Alternativen in der Leiste wählen (− / =)',
   'aiModel.tabFocusQuestionBadge': 'Tab — Fokusfrage',
-  'aiModel.conceptMapFocusQuestionTabTooltip': 'Während die Fokusfrage ausgewählt oder bearbeitet wird: Tab für KI-Prüfung (zuerst eine inhaltliche Frage eingeben; Anmeldung erforderlich).',
+  'aiModel.conceptMapFocusQuestionTabTooltip':
+    'Während die Fokusfrage ausgewählt oder bearbeitet wird: Tab für KI-Prüfung (zuerst eine inhaltliche Frage eingeben; Anmeldung erforderlich).',
   'aiModel.tabContentRecBadge': 'Tab — Inhalt',
   'aiModel.tabRelationshipRecBadge': 'Tab — Beziehung',
-  'aiModel.conceptMapConceptTabTooltip': 'Bearbeitungsmodus (isoliertes Konzept): Tab für alternative Formulierungen (Thema muss gesetzt sein).',
-  'aiModel.conceptMapRelationshipTabTooltip': 'Bearbeitungs- oder Auswahlmodus (verknüpftes Konzept): Tab für Beziehungsvorschläge zum Fokuslink.',
+  'aiModel.conceptMapConceptTabTooltip':
+    'Bearbeitungsmodus (isoliertes Konzept): Tab für alternative Formulierungen (Thema muss gesetzt sein).',
+  'aiModel.conceptMapRelationshipTabTooltip':
+    'Bearbeitungs- oder Auswahlmodus (verknüpftes Konzept): Tab für Beziehungsvorschläge zum Fokuslink.',
   'aiModel.tooltip.clickDeselect': 'Klicken zum Abwählen von {name}',
   'aiModel.tooltip.clickSelect': 'Klicken zum Auswählen von {name}',
   'aiModel.tooltip.clickSwitch': 'Klicken zum Wechseln zum {name}-Ergebnis',
   'aiModel.tooltip.generating': '{name} wird generiert …',
   'aiModel.tooltip.modelFailed': '{name}-Generierung fehlgeschlagen',
   'aiModel.tooltip.showingResult': 'Zeigt derzeit {name}-Ergebnis',
-  'aiModel.hostPickBadgeTooltip': 'Host bearbeitet die Diagrammversion dieses Modells (Multi-Modell-Ansicht)',
+  'aiModel.hostPickBadgeTooltip':
+    'Host bearbeitet die Diagrammversion dieses Modells (Multi-Modell-Ansicht)',
   'aiModel.hostPickBadgeAria': 'Host bearbeitet mit {name}',
-  'autoComplete.conceptMapRealtime': 'Concept Maps nutzen Echtzeit-Beziehungsvorschläge; Verknüpfungen erstellen zum Generieren',
-  'autoComplete.doubleBubbleNeedBothTopics': 'Bitte füllen Sie zuerst beide Themen (links und rechts) aus, bevor Sie generieren',
+  'autoComplete.conceptMapRealtime':
+    'Concept Maps nutzen Echtzeit-Beziehungsvorschläge; Verknüpfungen erstellen zum Generieren',
+  'autoComplete.doubleBubbleNeedBothTopics':
+    'Bitte füllen Sie zuerst beide Themen (links und rechts) aus, bevor Sie generieren',
   'autoComplete.doubleBubbleTopicPair': '{left} vs. {right}',
   'autoComplete.enterTopicFirst': 'Bitte geben Sie zuerst Themeninhalt ein',
   'autoComplete.generationFailedRetry': 'Generierung fehlgeschlagen, bitte erneut versuchen',
@@ -52,15 +59,18 @@ export default {
   'conceptMapPicker.currentFocusQuestion': 'Aktuelle Fokusfrage',
   'conceptMapPicker.currentRootConcept': 'Aktuelles Wurzelkonzept',
   'conceptMapPicker.focusAlternativesHint': 'Alternativen ({pageSize} pro Seite, adaptive Höhe)',
-  'conceptMapPicker.rootAlternativesHint': 'Wurzel-Alternativen ({pageSize} pro Seite, adaptive Höhe)',
+  'conceptMapPicker.rootAlternativesHint':
+    'Wurzel-Alternativen ({pageSize} pro Seite, adaptive Höhe)',
   'conceptMapPicker.suggestionsEmpty': 'Noch keine Vorschläge. = für mehr drücken.',
   'focusQuestion.alternativesAria': 'Alternative Fokusfragen',
   'focusQuestion.cannotReadStream': 'Vorschlagsstream konnte nicht gelesen werden',
   'focusQuestion.confirm': 'Bestätigen und Zeichenfläche öffnen',
   'focusQuestion.emptyOwn': '(leer)',
-  'focusQuestion.help': 'Eine Fokusfrage ist das konkrete Problem, das Ihre Map adressiert. Sie setzt den Rahmen — für eine Map über „Wasser“ könnten Beispiele sein: „Wie zirkuliert Wasser auf der Erde?“ oder „Welche physikalischen Eigenschaften hat Wasser?“',
+  'focusQuestion.help':
+    'Eine Fokusfrage ist das konkrete Problem, das Ihre Map adressiert. Sie setzt den Rahmen — für eine Map über „Wasser“ könnten Beispiele sein: „Wie zirkuliert Wasser auf der Erde?“ oder „Welche physikalischen Eigenschaften hat Wasser?“',
   'focusQuestion.loadMoreFailed': 'Mehr laden fehlgeschlagen',
-  'focusQuestion.loginHint': 'Melden Sie sich an, um mit KI zu validieren und Vorschläge zu erhalten. Sie können trotzdem eine Frage eingeben und fortfahren.',
+  'focusQuestion.loginHint':
+    'Melden Sie sich an, um mit KI zu validieren und Vorschläge zu erhalten. Sie können trotzdem eine Frage eingeben und fortfahren.',
   'focusQuestion.needValidate': 'KI-Prüfung ausführen oder KI zuerst überspringen',
   'focusQuestion.networkError': 'Netzwerkfehler',
   'focusQuestion.noResult': 'Kein Ergebnis',
@@ -69,34 +79,46 @@ export default {
   'focusQuestion.placeholder': 'Geben Sie Ihre Fokusfrage ein …',
   'focusQuestion.skip': 'Überspringen',
   'focusQuestion.suggestionsEmpty': 'Noch keine Vorschläge. = drücken für weitere Charge.',
-  'focusQuestion.suggestionsHint': 'Alternativen (5 pro Seite: − zurück, = weiter; auf letzter Seite lädt = mehr)',
+  'focusQuestion.suggestionsHint':
+    'Alternativen (5 pro Seite: − zurück, = weiter; auf letzter Seite lädt = mehr)',
   'focusQuestion.suggestionsRequestFailed': 'Vorschlagsanfrage fehlgeschlagen',
   'focusQuestion.title': 'Standardmodus · Welche Fokusfrage soll diese Concept Map beantworten?',
   'focusQuestion.tooShort': 'Bitte geben Sie eine kurze Fokusfrage ein',
   'focusQuestion.validate': 'KI-Prüfung',
   'focusQuestion.validationRequestFailed': 'Validierungsanfrage fehlgeschlagen',
   'focusQuestion.weakLabel': 'Schwach',
-  'mindmate.backupServerNotice': 'Mit dem Hauptnachrichtenserver stimmt etwas nicht, deshalb sind Sie auf dem Ersatzserver. Bitte kommen Sie in ein paar Minuten zurück, um das Gespräch abzurufen.',
-  'mindmate.mainServerDownRetry': 'Der Hauptnachrichtenserver ist möglicherweise nicht verfügbar. Bitte versuchen Sie es erneut und der Backup-Server wird automatisch verwendet.',
-  'mindmate.backupServerFailed': 'Auch der Backup-Server hat nicht zu Ende geantwortet. Bitte versuchen Sie es später noch einmal.',
-  'mindmate.networkRetry': 'Netzwerkanomalie. Bitte überprüfen Sie das Netzwerk und versuchen Sie es erneut.',
+  'mindmate.backupServerNotice':
+    'Mit dem Hauptnachrichtenserver stimmt etwas nicht, deshalb sind Sie auf dem Ersatzserver. Bitte kommen Sie in ein paar Minuten zurück, um das Gespräch abzurufen.',
+  'mindmate.mainServerDownRetry':
+    'Der Hauptnachrichtenserver ist möglicherweise nicht verfügbar. Bitte versuchen Sie es erneut und der Backup-Server wird automatisch verwendet.',
+  'mindmate.backupServerFailed':
+    'Auch der Backup-Server hat nicht zu Ende geantwortet. Bitte versuchen Sie es später noch einmal.',
+  'mindmate.networkRetry':
+    'Netzwerkanomalie. Bitte überprüfen Sie das Netzwerk und versuchen Sie es erneut.',
   'mindmate.replyCutOff': 'Antwort unterbrochen, bitte versuchen Sie es erneut.',
-  'mindmate.serviceRetry': 'Diese Anfrage wurde nicht abgeschlossen. Bitte versuchen Sie es erneut.',
+  'mindmate.serviceRetry':
+    'Diese Anfrage wurde nicht abgeschlossen. Bitte versuchen Sie es erneut.',
   'mindmate.noReply': 'Keine Antwort erhalten. Bitte versuchen Sie es erneut.',
-  'mindmate.defaultSuggestion1': 'Welche kognitiven Konflikte kann ich für eine Parallelogramm-Stunde entwerfen?',
+  'mindmate.defaultSuggestion1':
+    'Welche kognitiven Konflikte kann ich für eine Parallelogramm-Stunde entwerfen?',
   'mindmate.defaultSuggestion10': 'Wie nutze ich situatives Unterrichten im Geschichtsunterricht?',
-  'mindmate.defaultSuggestion11': 'Welche Sicherheitsaspekte sind bei Physikexperimenten zu beachten?',
-  'mindmate.defaultSuggestion12': 'Wie gestalte ich Hausaufgaben passend zum kognitiven Niveau der Schüler?',
-  'mindmate.defaultSuggestion2': 'Helfen Sie mir, einen Unterrichtsentwurf zur Zellatmung zu erstellen.',
+  'mindmate.defaultSuggestion11':
+    'Welche Sicherheitsaspekte sind bei Physikexperimenten zu beachten?',
+  'mindmate.defaultSuggestion12':
+    'Wie gestalte ich Hausaufgaben passend zum kognitiven Niveau der Schüler?',
+  'mindmate.defaultSuggestion2':
+    'Helfen Sie mir, einen Unterrichtsentwurf zur Zellatmung zu erstellen.',
   'mindmate.defaultSuggestion3': 'Welche Missverständnisse haben Schüler zur Schwerkraft?',
   'mindmate.defaultSuggestion4': 'Wie gestalte ich eine effektive Gruppenlernphase?',
-  'mindmate.defaultSuggestion5': 'Wie verbessere ich die naturwissenschaftliche Forschungskompetenz der Schüler?',
+  'mindmate.defaultSuggestion5':
+    'Wie verbessere ich die naturwissenschaftliche Forschungskompetenz der Schüler?',
   'mindmate.defaultSuggestion6': 'Welche innovativen Methoden gibt es für Leseförderung?',
   'mindmate.defaultSuggestion7': 'Wie verknüpfe ich Mathematik mit dem Alltag?',
   'mindmate.defaultSuggestion8': 'Wie entwickle ich kritisches Denken?',
   'mindmate.defaultSuggestion9': 'Welche Strategien sind effektiv für Hörverstehensunterricht?',
   'mindmate.canvasSuggestion1': 'Wie bringen Sie den Schülern dieses Diagramm bei?',
-  'mindmate.canvasSuggestion2': 'Welche Lehrverknüpfungen können mit diesem Diagramm gestaltet werden?',
+  'mindmate.canvasSuggestion2':
+    'Welche Lehrverknüpfungen können mit diesem Diagramm gestaltet werden?',
   'mindmate.canvasSuggestion3': 'Bewerten Sie dieses Bild',
   'mindmate.historyTitle': 'Konversationsverlauf',
   'mindmate.imagePreview': 'Bildvorschau',
@@ -105,10 +127,12 @@ export default {
   'mindmate.input.attachFile': 'Datei anhängen',
   'mindmate.input.dropHint': 'Zum Hochladen der Datei freigeben',
   'mindmate.input.unsupportedFile': 'Unterstützt nur Bilder, Word, PDF oder PPT',
-  'mindmate.input.docNotSupported': 'Das .doc-Format wird noch nicht unterstützt. Bitte konvertieren Sie die Datei vor dem Hochladen in .docx.',
+  'mindmate.input.docNotSupported':
+    'Das .doc-Format wird noch nicht unterstützt. Bitte konvertieren Sie die Datei vor dem Hochladen in .docx.',
   'mindmate.input.fileTooLarge': 'Die Datei ist zu groß. Die maximale Größe beträgt {limit}MB',
   'mindmate.input.placeholder': 'Geben Sie Ihre Frage ein …',
-  'mindmate.input.canvasPlaceholder': 'Wenn Sie Fragen zu Symbolen stellen, wechseln Sie bitte zu „Symbolinformationen einbeziehen“.',
+  'mindmate.input.canvasPlaceholder':
+    'Wenn Sie Fragen zu Symbolen stellen, wechseln Sie bitte zu „Symbolinformationen einbeziehen“.',
   'mindmate.newChat': 'Neuer Chat',
   'mindmate.goHome': 'Kehren Sie zur MindMate-Startseite zurück',
   'mindmate.otherModules': 'Andere Module',
@@ -121,16 +145,26 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'Dies ist ein Diagramm.',
-  'mindmate.diagramContext.purpose.circle_map': 'Kreisdiagramme werden verwendet, um Assoziationen rund um ein zentrales Wort zu entwickeln.',
-  'mindmate.diagramContext.purpose.bubble_map': 'Blasendiagramme werden verwendet, um die Eigenschaften eines Objekts zu beschreiben.',
-  'mindmate.diagramContext.purpose.double_bubble_map': 'Doppelblasendiagramme werden verwendet, um die Ähnlichkeiten und Unterschiede zwischen zwei Dingen zu vergleichen.',
-  'mindmate.diagramContext.purpose.tree_map': 'Baumdiagramme werden verwendet, um Dinge nach einem Kriterium zu klassifizieren.',
-  'mindmate.diagramContext.purpose.brace_map': 'Klammerdiagramme werden verwendet, um ein Ganzes in seine Bestandteile zu zerlegen.',
-  'mindmate.diagramContext.purpose.flow_map': 'Flussdiagramme werden verwendet, um die Schritte eines Prozesses der Reihe nach aufzulisten.',
-  'mindmate.diagramContext.purpose.multi_flow_map': 'Komplexe Flussdiagramme werden verwendet, um die Ursachen und Folgen eines Ereignisses zu analysieren.',
-  'mindmate.diagramContext.purpose.bridge_map': 'Ein Brückendiagramm wird verwendet, um eine Beziehung mithilfe einer Reihe von Analogien zu veranschaulichen.',
-  'mindmate.diagramContext.purpose.concept_map': 'Concept Maps werden verwendet, um Konzepte und die Beziehungen zwischen Konzepten in Wissensstrukturen zu organisieren.',
-  'mindmate.diagramContext.purpose.mindmap': 'Mindmaps werden verwendet, um ein zentrales Thema nach außen zu erweitern.',
+  'mindmate.diagramContext.purpose.circle_map':
+    'Kreisdiagramme werden verwendet, um Assoziationen rund um ein zentrales Wort zu entwickeln.',
+  'mindmate.diagramContext.purpose.bubble_map':
+    'Blasendiagramme werden verwendet, um die Eigenschaften eines Objekts zu beschreiben.',
+  'mindmate.diagramContext.purpose.double_bubble_map':
+    'Doppelblasendiagramme werden verwendet, um die Ähnlichkeiten und Unterschiede zwischen zwei Dingen zu vergleichen.',
+  'mindmate.diagramContext.purpose.tree_map':
+    'Baumdiagramme werden verwendet, um Dinge nach einem Kriterium zu klassifizieren.',
+  'mindmate.diagramContext.purpose.brace_map':
+    'Klammerdiagramme werden verwendet, um ein Ganzes in seine Bestandteile zu zerlegen.',
+  'mindmate.diagramContext.purpose.flow_map':
+    'Flussdiagramme werden verwendet, um die Schritte eines Prozesses der Reihe nach aufzulisten.',
+  'mindmate.diagramContext.purpose.multi_flow_map':
+    'Komplexe Flussdiagramme werden verwendet, um die Ursachen und Folgen eines Ereignisses zu analysieren.',
+  'mindmate.diagramContext.purpose.bridge_map':
+    'Ein Brückendiagramm wird verwendet, um eine Beziehung mithilfe einer Reihe von Analogien zu veranschaulichen.',
+  'mindmate.diagramContext.purpose.concept_map':
+    'Concept Maps werden verwendet, um Konzepte und die Beziehungen zwischen Konzepten in Wissensstrukturen zu organisieren.',
+  'mindmate.diagramContext.purpose.mindmap':
+    'Mindmaps werden verwendet, um ein zentrales Thema nach außen zu erweitern.',
   'mindmate.diagramContext.field.center': 'Zentrales Wort: {text}',
   'mindmate.diagramContext.field.topic': 'Betreff: {text}',
   'mindmate.diagramContext.field.whole': 'Gesamt: {text}',
@@ -159,14 +193,20 @@ export default {
   'mindmate.pluginDownload': 'Browser-Plugin installieren',
   'mindmate.openInCanvas': 'In Zeichenfläche bearbeiten',
   'mindmate.openCanvasFailed': 'Diagramm konnte nicht in der Zeichenfläche geöffnet werden.',
-  'mindmate.openCanvasLoginRequired': 'Melden Sie sich an, um dieses Diagramm in der Zeichenfläche zu öffnen.',
-  'mindmate.openCanvasNoLibraryId': 'Diagramm wurde nicht in Ihrer Bibliothek gespeichert. Melden Sie sich an und versuchen Sie es erneut.',
-  'mindmate.openCanvasSaveRetry': 'Diagramm konnte nicht automatisch in Ihrer Bibliothek gespeichert werden. Neu generieren; wenden Sie sich an Ihren Administrator, wenn es anhält.',
+  'mindmate.openCanvasLoginRequired':
+    'Melden Sie sich an, um dieses Diagramm in der Zeichenfläche zu öffnen.',
+  'mindmate.openCanvasNoLibraryId':
+    'Diagramm wurde nicht in Ihrer Bibliothek gespeichert. Melden Sie sich an und versuchen Sie es erneut.',
+  'mindmate.openCanvasSaveRetry':
+    'Diagramm konnte nicht automatisch in Ihrer Bibliothek gespeichert werden. Neu generieren; wenden Sie sich an Ihren Administrator, wenn es anhält.',
   'mindmate.openCanvasSwitchTitle': 'Diagramm wechseln',
-  'mindmate.openCanvasSwitchBody': '„{target}“ in der Zeichenfläche öffnen? Aktuelles Diagramm: „{current}“. Ungespeicherte Änderungen können verloren gehen.',
+  'mindmate.openCanvasSwitchBody':
+    '„{target}“ in der Zeichenfläche öffnen? Aktuelles Diagramm: „{current}“. Ungespeicherte Änderungen können verloren gehen.',
   'mindmate.openCanvasSwitchOk': 'Öffnen',
-  'mindmate.diagramLibraryFull': 'Diagrammbibliothek ist voll. Löschen Sie alte Diagramme und versuchen Sie es erneut.',
-  'mindmate.diagramPreviewExpired': 'Diese Vorschau ist nicht mehr im Browser-Cache — das temporäre Bild wurde gelöscht. Tippen Sie auf diesen Hinweis oder nutzen Sie unten „In Zeichenfläche bearbeiten“.',
+  'mindmate.diagramLibraryFull':
+    'Diagrammbibliothek ist voll. Löschen Sie alte Diagramme und versuchen Sie es erneut.',
+  'mindmate.diagramPreviewExpired':
+    'Diese Vorschau ist nicht mehr im Browser-Cache — das temporäre Bild wurde gelöscht. Tippen Sie auf diesen Hinweis oder nutzen Sie unten „In Zeichenfläche bearbeiten“.',
   'mindmate.tooltip.copy': 'Kopieren',
   'mindmate.tooltip.dislike': 'Gefällt mir nicht',
   'mindmate.tooltip.edit': 'Bearbeiten',
@@ -175,16 +215,24 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'Teilen',
   'mindmate.exportWordTemplate': 'Word-Vorlage exportieren',
-  'mindmate.tooltip.exportWordTemplate': 'Exportieren Sie gemäß der Entwurfsvorlage für die Denkentwicklung des Klassenzimmers und des Unterrichts der Beijing Normal University',
+  'mindmate.tooltip.exportWordTemplate':
+    'Exportieren Sie gemäß der Entwurfsvorlage für die Denkentwicklung des Klassenzimmers und des Unterrichts der Beijing Normal University',
   'mindmate.exportWordTemplateOk': 'Instructional Design Word wurde exportiert',
-  'mindmate.exportWordTemplateStarted': 'Anleitungsentwurf Word wird generiert und nach Fertigstellung automatisch heruntergeladen (Sie können diese Seite verlassen)',
-  'mindmate.exportWordTemplateFail': 'Der Export der Word-Vorlage ist fehlgeschlagen. Bitte versuchen Sie es erneut',
-  'mindmate.exportWordTemplateFailNotFlagged': 'Diese Antwort kann nicht als Word-Vorlage exportiert werden',
-  'mindmate.exportWordTemplateFailTooLarge': 'Der Inhalt des Lehrdesigns ist zu lang und kann nicht exportiert werden',
-  'mindmate.exportWordTemplateFailNetwork': 'Netzwerkanomalie, Word-Download wurde nicht abgeschlossen, bitte versuchen Sie es erneut',
-  'mindmate.exportWordTemplateFailServer': 'Der Server konnte Word nicht generieren. Bitte versuchen Sie es später erneut.',
+  'mindmate.exportWordTemplateStarted':
+    'Anleitungsentwurf Word wird generiert und nach Fertigstellung automatisch heruntergeladen (Sie können diese Seite verlassen)',
+  'mindmate.exportWordTemplateFail':
+    'Der Export der Word-Vorlage ist fehlgeschlagen. Bitte versuchen Sie es erneut',
+  'mindmate.exportWordTemplateFailNotFlagged':
+    'Diese Antwort kann nicht als Word-Vorlage exportiert werden',
+  'mindmate.exportWordTemplateFailTooLarge':
+    'Der Inhalt des Lehrdesigns ist zu lang und kann nicht exportiert werden',
+  'mindmate.exportWordTemplateFailNetwork':
+    'Netzwerkanomalie, Word-Download wurde nicht abgeschlossen, bitte versuchen Sie es erneut',
+  'mindmate.exportWordTemplateFailServer':
+    'Der Server konnte Word nicht generieren. Bitte versuchen Sie es später erneut.',
   'mindmate.convertToDocument': 'In Dokument konvertieren',
-  'mindmate.tooltip.convertToDocument': 'Speichern Sie diese Antwort als Word und fügen Sie sie in Forschungsprodukte ein',
+  'mindmate.tooltip.convertToDocument':
+    'Speichern Sie diese Antwort als Word und fügen Sie sie in Forschungsprodukte ein',
   'mindmate.convertToDocumentOk': 'Bereits enthaltene Produkte',
   'mindmate.untitled': 'Ohne Titel',
   'mindmate.greetMorning': 'Guten Morgen, Lehrer {name}',
@@ -192,7 +240,8 @@ export default {
   'mindmate.greetEvening': 'Guten Abend, Lehrer {name}',
   'mindmate.welcomeLead': 'Ich bin {agentName}, Ihr denkender Lehr- und Forschungspartner',
   'mindmate.welcome': 'Hallo {username}, ich bin {agentName}, Ihr Partner für Denkunterricht',
-  'mindmate.welcomeSubtitle': 'KI-Plattform für virtuellen Unterricht und Forschung — überall und jederzeit denken',
+  'mindmate.welcomeSubtitle':
+    'KI-Plattform für virtuellen Unterricht und Forschung — überall und jederzeit denken',
   'aiBrainstorm.bridgeAnalogy': 'Analogie',
   'aiBrainstorm.bridgeSource': 'Quelle',
   'aiBrainstorm.cancel': 'Abbrechen',
@@ -203,14 +252,16 @@ export default {
   'aiBrainstorm.error.couldNotGenerateBranches': 'Zweige konnten nicht generiert werden',
   'aiBrainstorm.error.createDiagramFirst': 'Bitte erstellen Sie zuerst ein Diagramm',
   'aiBrainstorm.error.enterTopicText': 'Bitte geben Sie Text für den Themenknoten ein',
-  'aiBrainstorm.error.replacePlaceholder': 'Bitte geben Sie ein echtes Thema ein und ersetzen Sie den Standardplatzhalter',
+  'aiBrainstorm.error.replacePlaceholder':
+    'Bitte geben Sie ein echtes Thema ein und ersetzen Sie den Standardplatzhalter',
   'aiBrainstorm.fallbackTopicA': 'Thema A',
   'aiBrainstorm.fallbackTopicB': 'Thema B',
   'aiBrainstorm.finish': 'Fertig',
   'aiBrainstorm.generatingIdeas': 'Ideen werden generiert …',
   'aiBrainstorm.generatingProgress': 'Wird generiert … {count} empfangen',
   'aiBrainstorm.helpDimension': 'Wählen Sie genau 1 Dimension, dann Weiter klicken.',
-  'aiBrainstorm.helpFinish': 'Knoten anklicken zum Auswählen, dann Fertig zum Hinzufügen zum Diagramm.',
+  'aiBrainstorm.helpFinish':
+    'Knoten anklicken zum Auswählen, dann Fertig zum Hinzufügen zum Diagramm.',
   'aiBrainstorm.helpNext': 'Knoten auswählen, dann Weiter für Knoten der zweiten Stufe.',
   'aiBrainstorm.history.replaceAddNodes': 'Knoten ersetzen/hinzufügen',
   'aiBrainstorm.loadMore': 'Mehr laden',
@@ -258,7 +309,8 @@ export default {
   'mindmate.shareSheet.messageCount': '{n}',
   'mindmate.shareSheet.highlighted': 'Wurde der Essenz hinzugefügt',
   'mindmate.shareSheet.qrLabel': 'Website-QR-Code',
-  'mindmate.shareSheet.qrHint': 'Scannen Sie den QR-Code, um auf die Lehr- und Forschungsplattform zuzugreifen',
+  'mindmate.shareSheet.qrHint':
+    'Scannen Sie den QR-Code, um auf die Lehr- und Forschungsplattform zuzugreifen',
   'mindmate.shareSheet.platform': 'Matt Lehr- und Forschungsplattform',
   'mindmate.shareSheet.imageAttachment': '[Bild]',
   'mindmate.shareSheet.imageNamed': '[Bild] {name}',
@@ -268,7 +320,8 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'Mindmap',
   'rootConceptModal.addBranchAria': 'Zweig hinzufügen',
   'rootConceptModal.addBranchTooltip': 'Zweig hinzufügen (Duplikate vermeiden)',
-  'rootConceptModal.helpFooter': 'Jeder Tab ist ein Wissenszweig; Konzepte können mit der Wurzel verknüpft und später querverbunden werden. Auf die Zeichenfläche ziehen für Auto-Verknüpfung zur Wurzel.',
+  'rootConceptModal.helpFooter':
+    'Jeder Tab ist ein Wissenszweig; Konzepte können mit der Wurzel verknüpft und später querverbunden werden. Auf die Zeichenfläche ziehen für Auto-Verknüpfung zur Wurzel.',
   'rootConceptModal.splittingLoading': 'Zweige werden aufgeteilt und Konzepte generiert …',
   'rootConceptModal.tabTitleRoot': 'Wurzelkonzept: {text}',
   'rootConceptModal.title': 'Wurzelkonzept',
@@ -278,7 +331,8 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'Schulseminar beitreten',
   'mindmate.collabJoinPublicSeminar': 'Öffentlichem Seminar beitreten',
   'mindmate.collabStartSession': 'Starten Sie ein Seminar',
-  'mindmate.collabStartSessionHint': 'Wählen Sie eines der historischen Gespräche und wählen Sie zwischen dem Campus oder öffentlichen Bereichen.',
+  'mindmate.collabStartSessionHint':
+    'Wählen Sie eines der historischen Gespräche und wählen Sie zwischen dem Campus oder öffentlichen Bereichen.',
   'mindmate.collabStartSessionScope': 'Seminarumfang',
   'mindmate.collabStartSessionOrg': 'Auf dem Campus',
   'mindmate.collabStartSessionPublic': 'öffentlich',
@@ -288,7 +342,8 @@ export default {
   'mindmate.collabLaunchOrg': 'Schul-Chatraum starten',
   'mindmate.collabLaunchNetwork': 'Öffentlichen Chatraum starten',
   'mindmate.collabLaunchTooltip': 'Chatraum starten',
-  'mindmate.collabLaunchHistoryHint': 'Die aktuelle Konversation wird als Gruppenchat-Verlauf aufgezeichnet und ist für Mitglieder sichtbar.',
+  'mindmate.collabLaunchHistoryHint':
+    'Die aktuelle Konversation wird als Gruppenchat-Verlauf aufgezeichnet und ist für Mitglieder sichtbar.',
   'mindmate.collabChatroomBadge': 'Chatraum-Modus',
   'mindmate.collabSeminarOrg': 'Schulseminar',
   'mindmate.collabSeminarPublic': 'Öffentliches Seminar',
@@ -309,20 +364,24 @@ export default {
   'mindmate.seminarConsentDecline': 'Noch nicht beigetreten',
   'mindmate.collabPokeSomeone': 'Ein Kollege',
   'mindmate.collabPokeSent': 'Anstupsen gesendet',
-  'mindmate.collabPokeOffline': 'Scheint offline zu sein; Anstupsen wurde ggf. in Warteschlange gestellt',
+  'mindmate.collabPokeOffline':
+    'Scheint offline zu sein; Anstupsen wurde ggf. in Warteschlange gestellt',
   'mindmate.collabPokeFailed': 'Anstupsen konnte nicht gesendet werden',
-  'mindmate.collabInputPlaceholder': 'Nachricht senden oder {\'@\'}MindMate für KI-Fragen …',
+  'mindmate.collabInputPlaceholder': "Nachricht senden oder {'@'}MindMate für KI-Fragen …",
   'mindmate.collabRecipientTabsLabel': 'Nachrichtenempfänger',
   'mindmate.collabRecipientAll': 'An alle',
   'mindmate.collabInputPlaceholderMindmate': 'KI fragen …',
   'mindmate.collabInputPlaceholderAll': 'Nachricht an Lehrkräfte in diesem Raum …',
-  'mindmate.collabInputPlaceholderSeminar': 'Senden Sie eine Nachricht oder {\'@\'}{agentName}',
-  'mindmate.collabInputHint': 'Normale Nachrichten nur für Lehrkräfte sichtbar; {\'@\'}MindMate löst KI aus (geteilte Konversation)',
+  'mindmate.collabInputPlaceholderSeminar': "Senden Sie eine Nachricht oder {'@'}{agentName}",
+  'mindmate.collabInputHint':
+    "Normale Nachrichten nur für Lehrkräfte sichtbar; {'@'}MindMate löst KI aus (geteilte Konversation)",
   'mindmate.collabSharedPanelTitle': 'Chatraum beitreten',
-  'mindmate.collabSharedCodeHint': 'Einladungscode (xxx-xxx) eingeben, um einem gemeinsamen MindMate-Chatraum beizutreten.',
+  'mindmate.collabSharedCodeHint':
+    'Einladungscode (xxx-xxx) eingeben, um einem gemeinsamen MindMate-Chatraum beizutreten.',
   'mindmate.collabStartOrg': 'Org-Raum starten',
   'mindmate.collabStartNetwork': 'Starten & Code teilen',
-  'mindmate.collabJoinByCode': '6-stelligen Einladungscode eingeben, um einem gemeinsamen MindMate-Raum beizutreten.',
+  'mindmate.collabJoinByCode':
+    '6-stelligen Einladungscode eingeben, um einem gemeinsamen MindMate-Raum beizutreten.',
   'mindmate.collabParticipants': 'Teilnehmer',
   'mindmate.collabNoOrgSessions': 'Keine aktiven Org-Räume',
   'mindmate.collabStarted': 'Kollaborationsraum gestartet',
@@ -333,12 +392,15 @@ export default {
   'mindmate.collabLeft': 'Habe das Seminar verlassen',
   'mindmate.collabLeaveFailed': 'Das Seminar konnte nicht verlassen werden',
   'mindmate.collabContinueSession': 'Gespräch fortsetzen',
-  'mindmate.seminarRoomEnded': 'Das Seminar ist seit 30 Tagen abgeschlossen und der Raum geschlossen',
+  'mindmate.seminarRoomEnded':
+    'Das Seminar ist seit 30 Tagen abgeschlossen und der Raum geschlossen',
   'mindmate.collabRoomEndedHost': 'Host hat den Kollaborationsraum beendet',
   'mindmate.collabRoomClosing': 'Der Host beendet dieses Seminar …',
   'mindmate.collabConnectionDenied': 'Verbindung zu diesem Seminar nicht möglich.',
-  'mindmate.collabConnectionAuthFailed': 'Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.',
-  'mindmate.collabConnectionLimit': 'Zu viele offene Verbindungen. Schließen Sie einen anderen Tab und versuchen Sie es erneut.',
+  'mindmate.collabConnectionAuthFailed':
+    'Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.',
+  'mindmate.collabConnectionLimit':
+    'Zu viele offene Verbindungen. Schließen Sie einen anderen Tab und versuchen Sie es erneut.',
   'mindmate.collabDuplicateTab': 'Dieses Seminar ist in einem anderen Tab oder Fenster geöffnet.',
   'mindmate.collabStreamAborted': 'Antwort unterbrochen',
   'mindmate.collabMindmateResponding': 'MindMate antwortet — bitte warten',
@@ -347,12 +409,14 @@ export default {
   'mindmate.collabJoining': 'Trete Kollaborationsraum bei …',
   'mindmate.seminar.transcriptLoading': 'Loading seminar messages, please wait',
   'mindmate.seminar.transcriptLoadProgress': '{loaded}/{total} messages loading, please wait',
-  'mindmate.collabNotConnected': 'Nicht mit dem Seminar verbunden. Bitte warten und erneut versuchen.',
+  'mindmate.collabNotConnected':
+    'Nicht mit dem Seminar verbunden. Bitte warten und erneut versuchen.',
   'mindmate.collabReconnecting': 'Verbindung verloren. Verbinde erneut …',
   'mindmate.collabConnectionLost': 'Vom Seminar getrennt',
   'mindmate.collabConnectionClosed': 'Verbindung geschlossen',
   'mindmate.collabConnectionClosedReason': 'Seminarverbindung geschlossen: {reason}',
-  'mindmate.collabReconnectFailed': 'Erneute Verbindung zum Seminar fehlgeschlagen. Bitte Seite aktualisieren.',
+  'mindmate.collabReconnectFailed':
+    'Erneute Verbindung zum Seminar fehlgeschlagen. Bitte Seite aktualisieren.',
   'mindmate.collabErrorRoomClosed': 'Das Seminar ist beendet. Ihre Nachricht wurde nicht gesendet.',
   'mindmate.collabErrorRateLimit': 'Sie senden Nachrichten zu schnell. Bitte warten.',
   'mindmate.collabErrorContentTooLong': 'Nachricht ist zu lang. Bitte kürzen.',
@@ -367,20 +431,27 @@ export default {
   'mindmate.collabReadBy': 'Lesen',
   'mindmate.collabReadNone': 'Es hat noch niemand gelesen',
   'mindmate.collabSaveLibraryDone': 'Seminar gespeichert',
-  'mindmate.collabSaveLibraryFailed': 'Speichern fehlgeschlagen. Bitte versuchen Sie es später noch einmal',
+  'mindmate.collabSaveLibraryFailed':
+    'Speichern fehlgeschlagen. Bitte versuchen Sie es später noch einmal',
   'mindmate.collabSavedLibraryTitle': 'Gespeicherte Seminare',
-  'mindmate.collabSavedReadOnly': 'Das Seminar ist abgeschlossen und das vollständige Gespräch finden Sie unten.',
+  'mindmate.collabSavedReadOnly':
+    'Das Seminar ist abgeschlossen und das vollständige Gespräch finden Sie unten.',
   'mindmate.collabSavedOpenFailed': 'Das gespeicherte Seminar konnte nicht geöffnet werden',
-  'mindmate.collabSavedTruncated': 'Das Gespräch ist länger, das aktuellste Transkript wird hier angezeigt.',
+  'mindmate.collabSavedTruncated':
+    'Das Gespräch ist länger, das aktuellste Transkript wird hier angezeigt.',
   'mindmate.collabSavedRenameTitle': 'Werkstatt umbenennen',
   'mindmate.collabSavedRenamePrompt': 'Geben Sie einen neuen Seminarnamen ein',
   'mindmate.collabSavedRenamed': 'umbenannt',
-  'mindmate.collabSavedRenameFailed': 'Das Umbenennen ist fehlgeschlagen. Bitte versuchen Sie es später noch einmal',
+  'mindmate.collabSavedRenameFailed':
+    'Das Umbenennen ist fehlgeschlagen. Bitte versuchen Sie es später noch einmal',
   'mindmate.collabSavedDeleteTitle': 'Seminar löschen',
-  'mindmate.collabSavedDeleteConfirm': 'Sind Sie sicher, dass Sie dieses Seminar löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.',
+  'mindmate.collabSavedDeleteConfirm':
+    'Sind Sie sicher, dass Sie dieses Seminar löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.',
   'mindmate.collabSavedDeleted': 'Gelöscht',
-  'mindmate.collabSavedDeleteFailed': 'Der Löschvorgang ist fehlgeschlagen. Bitte versuchen Sie es später noch einmal',
-  'mindmate.collabSavedPinFailed': 'Die PIN konnte nicht aktualisiert werden. Bitte versuchen Sie es später noch einmal.',
+  'mindmate.collabSavedDeleteFailed':
+    'Der Löschvorgang ist fehlgeschlagen. Bitte versuchen Sie es später noch einmal',
+  'mindmate.collabSavedPinFailed':
+    'Die PIN konnte nicht aktualisiert werden. Bitte versuchen Sie es später noch einmal.',
   'mindmate.dmDrawerTitle': 'Direktnachricht',
   'mindmate.dmDrawerPlaceholder': 'Nachricht eingeben …',
   'mindmate.dmSendFailed': 'Nachricht konnte nicht gesendet werden',
@@ -388,7 +459,9 @@ export default {
   'mindmate.home.modeDialogue': 'Beginnen Sie ein Gespräch',
   'mindmate.home.modeSeminar': 'Gruppenchat-Diskussion',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
-  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.home.seminarDemoShortLabel': 'Demo',
+  'mindmate.seminarDemo.readonly':
+    'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Seminarthema eingeben',
   'mindmate.home.seminarSuggestLabel': 'Sie können so beginnen:',
   'mindmate.home.seminarSuggestStart': 'Initiieren Sie Lehre und Forschung auf dem Campus',
@@ -414,12 +487,15 @@ export default {
   'mindmate.home.brief.participants': 'Teilnehmer',
   'mindmate.home.brief.visibilityOrg': 'Lehre und Forschung auf dem Campus',
   'mindmate.home.brief.visibilityNetwork': 'Schulübergreifende Lehre und Forschung',
-  'mindmate.home.brief.orgHint': 'Schulmitglieder müssen nicht zustimmen. Sobald sie aktiviert sind, erscheinen sie direkt in der Geschichtslehre und -forschung des jeweils anderen.',
-  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint':
+    'Schulmitglieder müssen nicht zustimmen. Sobald sie aktiviert sind, erscheinen sie direkt in der Geschichtslehre und -forschung des jeweils anderen.',
+  'mindmate.home.brief.networkHint':
+    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'Noch keine Rollenzuweisung',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'Keine passenden Personen',
-  'mindmate.home.brief.memberSearchMore': 'Geben Sie einen Namen ein, um nach weiteren Kollegen zu suchen',
+  'mindmate.home.brief.memberSearchMore':
+    'Geben Sie einen Namen ein, um nach weiteren Kollegen zu suchen',
   'mindmate.home.brief.memberAdd': 'Hinzufügen zu',
   'mindmate.home.brief.memberContacts': 'Ansprechpartner',
   'mindmate.home.brief.memberContactsSchool': 'Kollegen dieser Schule (optional)',
@@ -434,33 +510,44 @@ export default {
   'mindmate.home.brief.orgSearch': 'Suchorganisation',
   'mindmate.home.brief.orgSelectAll': 'Alles auswählen',
   'mindmate.home.brief.orgClearAll': 'Klar',
-  'mindmate.home.brief.orgInviteHint': 'Überprüfen Sie andere Organisationen, aktivieren Sie das Kästchen für die Lehrereinladung und treten Sie bei, nachdem die andere Partei zustimmt.',
-  'mindmate.home.brief.orgListEmpty': 'Derzeit sind keine Organisationen zum Filtern vorhanden. Bitte versuchen Sie es später noch einmal.',
-  'mindmate.home.brief.phoneInviteHint': 'Geben Sie die registrierte Mobiltelefonnummer der anderen Partei ein, um die Einladung zu suchen und zu überprüfen. Die andere Partei stimmt dem Beitritt zu.',
-  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.orgInviteHint':
+    'Überprüfen Sie andere Organisationen, aktivieren Sie das Kästchen für die Lehrereinladung und treten Sie bei, nachdem die andere Partei zustimmt.',
+  'mindmate.home.brief.orgListEmpty':
+    'Derzeit sind keine Organisationen zum Filtern vorhanden. Bitte versuchen Sie es später noch einmal.',
+  'mindmate.home.brief.phoneInviteHint':
+    'Geben Sie die registrierte Mobiltelefonnummer der anderen Partei ein, um die Einladung zu suchen und zu überprüfen. Die andere Partei stimmt dem Beitritt zu.',
+  'mindmate.home.brief.inviteCodeHint':
+    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'Einladungscode generieren',
   'mindmate.home.brief.inviteCodeRefresh': 'Ändere ein anderes',
   'mindmate.home.brief.inviteCopyMessage': 'Einladungstext kopieren',
-  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText':
+    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'Der Einladungstext wurde kopiert',
-  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart':
+    'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'Wählen Sie Mitglieder aus',
   'mindmate.home.brief.memberSelected': '{count} selected',
-  'mindmate.home.brief.memberSelectedEmpty': 'Wählen Sie links die Mitglieder aus, die Sie einladen möchten',
+  'mindmate.home.brief.memberSelectedEmpty':
+    'Wählen Sie links die Mitglieder aus, die Sie einladen möchten',
   'mindmate.home.brief.memberYou': 'ICH',
   'mindmate.home.brief.phonePlaceholder': 'Geben Sie Ihre 11-stellige Mobiltelefonnummer ein',
   'mindmate.home.brief.phoneSearch': 'Finden',
   'mindmate.home.brief.phoneAdd': 'Hinzufügen zu',
   'mindmate.home.brief.phoneAdded': 'Hinzugefügt',
-  'mindmate.home.brief.phoneEmpty': 'Das der Mobiltelefonnummer entsprechende Konto wurde nicht gefunden',
-  'mindmate.home.brief.phoneInvalid': 'Bitte geben Sie eine gültige 11-stellige Mobiltelefonnummer ein',
-  'mindmate.home.brief.phoneError': 'Die Suche ist fehlgeschlagen. Bitte versuchen Sie es später erneut',
+  'mindmate.home.brief.phoneEmpty':
+    'Das der Mobiltelefonnummer entsprechende Konto wurde nicht gefunden',
+  'mindmate.home.brief.phoneInvalid':
+    'Bitte geben Sie eine gültige 11-stellige Mobiltelefonnummer ein',
+  'mindmate.home.brief.phoneError':
+    'Die Suche ist fehlgeschlagen. Bitte versuchen Sie es später erneut',
   'mindmate.home.brief.phoneNoOrg': 'Nicht in der Schule eingeschrieben',
   'mindmate.home.brief.pendingConsent': 'Warten Sie, bis die andere Partei zustimmt',
   'mindmate.home.brief.roleAssign': 'Rollenzuweisung',
   'mindmate.home.brief.role.leader': 'Teamleiter',
   'mindmate.home.brief.transferLeaderTitle': 'Leiter des Transferteams',
-  'mindmate.home.brief.transferLeaderConfirm': 'Bestätigen, dass der Teamleiter an „{name}“ übertragen werden soll? Nach der Übertragung verlieren Sie das Recht, Seminare zu beenden, Rollen zu ändern und Mitglieder zu entfernen.',
+  'mindmate.home.brief.transferLeaderConfirm':
+    'Bestätigen, dass der Teamleiter an „{name}“ übertragen werden soll? Nach der Übertragung verlieren Sie das Recht, Seminare zu beenden, Rollen zu ändern und Mitglieder zu entfernen.',
   'mindmate.home.brief.role.leadPrep': 'Haupt-Ersatzperson',
   'mindmate.home.brief.role.coPrep': 'Fan',
   'mindmate.home.brief.role.expert': 'Experte',
@@ -471,11 +558,13 @@ export default {
   'mindmate.home.brief.role.custom': 'Anpassen',
   'mindmate.home.brief.role.customAdd': 'Benutzerdefinierte Rolle',
   'mindmate.home.brief.role.customPlaceholder': 'Geben Sie den Rollennamen ein',
-  'mindmate.home.brief.role.customHint': 'Sie können direkt einen benutzerdefinierten Rollennamen eingeben',
+  'mindmate.home.brief.role.customHint':
+    'Sie können direkt einen benutzerdefinierten Rollennamen eingeben',
   'mindmate.home.brief.resources': 'Ressourcenvorbereitung',
   'mindmate.home.brief.optional': 'Optional',
   'mindmate.home.brief.more': 'Weitere Einstellungen',
-  'mindmate.home.brief.resourceHint': 'Sie können Dokumente oder Bilder wie Lehrmaterialien, theoretische Materialien, Fallmaterialien usw. hochladen.',
+  'mindmate.home.brief.resourceHint':
+    'Sie können Dokumente oder Bilder wie Lehrmaterialien, theoretische Materialien, Fallmaterialien usw. hochladen.',
   'mindmate.home.brief.upload': 'Dateien hochladen',
   'mindmate.home.brief.skipResources': 'Noch nicht hochgeladen',
   'mindmate.home.brief.open': 'Beginnen Sie mit der Lehre und Forschung',
@@ -484,11 +573,13 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'Bitte füllen Sie zuerst aus: {parts}',
   'mindmate.home.memberDialogTitle': 'Wählen Sie teilnehmende Lehrer aus',
-  'mindmate.home.memberDialogHint': 'Bilden Sie nach der Auswahl der Kollegen eine Lehr- und Forschungsgruppe und laden Sie diese zur Teilnahme an diesem On-Campus-Seminar ein.',
+  'mindmate.home.memberDialogHint':
+    'Bilden Sie nach der Auswahl der Kollegen eine Lehr- und Forschungsgruppe und laden Sie diese zur Teilnahme an diesem On-Campus-Seminar ein.',
   'mindmate.home.memberDialogConfirm': 'Bilden Sie eine Lehr- und Forschungsgruppe',
   'mindmate.home.memberDialogEmpty': 'Keine Kollegen zum Einladen',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint':
+    'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'Hinzufügen zu',
   'mindmate.home.groupInfo': 'Gruppeninformationen',
   'mindmate.taskPane.members': 'Mitglied',
@@ -499,7 +590,8 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'Mitglieder suchen',
   'mindmate.highlights.title': 'Die Essenz der Gruppe',
-  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint':
+    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'Es gibt noch keine Gruppenessenz',
   'mindmate.highlights.pin': 'Als Essenz festlegen',
   'mindmate.highlights.added': 'Der Gruppe essential bereits beigetreten',
@@ -509,9 +601,12 @@ export default {
   'mindmate.highlights.filterMine': 'Ich habe {n} eingestellt',
   'mindmate.highlights.locate': 'Suchen Sie den Chat-Standort',
   'mindmate.highlights.createdBy': 'Erstellt von · {name}',
-  'mindmate.highlights.removeHint': 'Nur Gruppeninhaber und Lehr- und Forschungsadministratoren können wichtige Nachrichten entfernen',
-  'mindmate.highlights.noticeSetOwn': 'Ihre Nachricht wurde als hervorgehobene Nachricht festgelegt',
-  'mindmate.highlights.noticeSetOther': 'Die Nachricht von {name} ist als Hervorhebungsnachricht festgelegt',
+  'mindmate.highlights.removeHint':
+    'Nur Gruppeninhaber und Lehr- und Forschungsadministratoren können wichtige Nachrichten entfernen',
+  'mindmate.highlights.noticeSetOwn':
+    'Ihre Nachricht wurde als hervorgehobene Nachricht festgelegt',
+  'mindmate.highlights.noticeSetOther':
+    'Die Nachricht von {name} ist als Hervorhebungsnachricht festgelegt',
   'mindmate.highlights.noticeCancelOwn': 'Ihre Highlight-Nachricht wurde abgebrochen.',
   'mindmate.highlights.noticeCancelOther': 'Die Highlights von {name} wurden abgesagt.',
   'mindmate.highlights.cancelMine': 'Gruppenessenz abbrechen',
@@ -521,16 +616,19 @@ export default {
   'mindmate.home.memberOffline': 'Offline',
   'mindmate.home.renameSeminar': 'Ändern Sie den Namen des Lehr- und Forschungsverbundes',
   'mindmate.home.renameSeminarPlaceholder': 'Geben Sie den Namen des Lehrseminars ein',
-  'mindmate.home.renameSeminarSaved': 'Der Name des Lehr- und Forschungsverbundes wurde aktualisiert',
+  'mindmate.home.renameSeminarSaved':
+    'Der Name des Lehr- und Forschungsverbundes wurde aktualisiert',
   'mindmate.home.renameSeminarFailed': 'Der Name des Lehrseminars kann nicht aktualisiert werden',
   'mindmate.home.inviteDialogTitle': 'Laden Sie zum Seminar ein',
-  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint':
+    'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'Einladungslink kopieren',
   'mindmate.home.inviteCopyCode': 'Einladungscode kopieren',
   'mindmate.home.inviteCopied': 'Einladungslink kopiert',
   'mindmate.home.inviteCodeCopied': 'Der Einladungscode wurde kopiert',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint': 'Laden Sie Hintergrundmaterialien für dieses Seminar hoch, damit jeder im Raum sie sehen kann.',
+  'mindmate.folder.hint':
+    'Laden Sie Hintergrundmaterialien für dieses Seminar hoch, damit jeder im Raum sie sehen kann.',
   'mindmate.folder.upload': 'Dateien hochladen',
   'mindmate.folder.uploaded': 'Gemeinsame Ressourcen wurden hinzugefügt',
   'mindmate.shelf.archive': 'Archiv',
@@ -546,9 +644,12 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} hat „{title}“ aus dem Produkt entfernt',
   'mindmate.shelf.noticeRemovedResourceOwn': 'Sie haben „{title}“ aus der Ressource entfernt',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} hat „{title}“ aus der Ressource entfernt',
-  'mindmate.seminar.spectatorLead': 'Sie beobachten und lernen. Sie können Diskussionen verfolgen, Materialien öffnen und die Bilder anderer Personen auf Ihrer eigenen Leinwand speichern.',
-  'mindmate.seminar.spectatorLimit': 'Ich kann nicht sprechen, antworten, hochladen, herunterladen, zitieren oder einladen.',
-  'mindmate.seminar.spectatorFiles': 'Es kann zur Ansicht geöffnet, aber nicht heruntergeladen oder geändert werden.',
+  'mindmate.seminar.spectatorLead':
+    'Sie beobachten und lernen. Sie können Diskussionen verfolgen, Materialien öffnen und die Bilder anderer Personen auf Ihrer eigenen Leinwand speichern.',
+  'mindmate.seminar.spectatorLimit':
+    'Ich kann nicht sprechen, antworten, hochladen, herunterladen, zitieren oder einladen.',
+  'mindmate.seminar.spectatorFiles':
+    'Es kann zur Ansicht geöffnet, aber nicht heruntergeladen oder geändert werden.',
   'mindmate.highlights.export': 'Aktie',
   'mindmate.highlights.exportAll': 'Alle teilen',
   'mindmate.highlights.exportPick': 'Wählen Sie „Teilen“.',
@@ -587,25 +688,31 @@ export default {
   'mindmate.artifacts.diagramFallback': 'MindGraph-Diagramm',
   'mindmate.docViewer.title': 'Dokumentvorschau',
   'mindmate.docViewer.download': 'herunterladen',
-  'mindmate.docViewer.unsupported': 'Dieses Dateiformat unterstützt derzeit keine Online-Vorschau. Bitte laden Sie es herunter und sehen Sie es sich an.',
+  'mindmate.docViewer.unsupported':
+    'Dieses Dateiformat unterstützt derzeit keine Online-Vorschau. Bitte laden Sie es herunter und sehen Sie es sich an.',
   'mindmate.docViewer.loadFailed': 'Datei kann nicht geöffnet werden',
   'mindmate.docViewer.converting': 'Dokument wird zum Lesen konvertiert...',
-  'mindmate.docViewer.convertFailed': 'Die Konvertierung des Dokuments ist fehlgeschlagen. Bitte versuchen Sie es später noch einmal oder laden Sie es herunter und zeigen Sie es an',
+  'mindmate.docViewer.convertFailed':
+    'Die Konvertierung des Dokuments ist fehlgeschlagen. Bitte versuchen Sie es später noch einmal oder laden Sie es herunter und zeigen Sie es an',
   'mindmate.docViewer.cite': 'Zitat',
-  'mindmate.docViewer.cited': 'Das Eingabefeld wurde hinzugefügt und wird beim Senden mit einbezogen.',
+  'mindmate.docViewer.cited':
+    'Das Eingabefeld wurde hinzugefügt und wird beim Senden mit einbezogen.',
   'mindmate.docViewer.fullscreen': 'Vollbild',
   'mindmate.docViewer.exitFullscreen': 'Verlassen Sie den Vollbildmodus',
   'mindmate.folder.more': 'Weitere Aktionen',
   'mindmate.folder.rename': 'Umbenennen',
-  'mindmate.folder.renameHint': 'Geben Sie einen neuen Dateinamen ein (die Erweiterung muss gleich bleiben)',
+  'mindmate.folder.renameHint':
+    'Geben Sie einen neuen Dateinamen ein (die Erweiterung muss gleich bleiben)',
   'mindmate.folder.renameRequired': 'Bitte geben Sie einen Dateinamen ein',
   'mindmate.folder.pin': 'Nach oben stecken',
   'mindmate.folder.unpin': 'Lösen',
   'mindmate.folder.delete': 'löschen',
-  'mindmate.folder.deleteConfirm': 'Sind Sie sicher, dass Sie „{name}“ löschen möchten? Es kann nach dem Löschen nicht wiederhergestellt werden.',
+  'mindmate.folder.deleteConfirm':
+    'Sind Sie sicher, dass Sie „{name}“ löschen möchten? Es kann nach dem Löschen nicht wiederhergestellt werden.',
   'mindmate.composer.more': 'Mehr',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint': 'Geben Sie die Anweisungen ein, um eine Mindmap zu erstellen, z. B.: Vergleich mit einem Doppelblasendiagramm...',
+  'mindmate.composer.mindgraphHint':
+    'Geben Sie die Anweisungen ein, um eine Mindmap zu erstellen, z. B.: Vergleich mit einem Doppelblasendiagramm...',
   'mindmate.composer.mindmateTagHint': 'Die nächste Nachricht wird an MindMate gesendet',
   'mindmate.composer.voice': 'Interview aufzeichnen',
   'mindmate.composer.voiceMessage': 'Halten Sie gedrückt, um zu sprechen',
@@ -617,8 +724,10 @@ export default {
   'mindmate.composer.voiceTooShort': 'Die Aufnahme ist zu kurz',
   'mindmate.composer.voiceFailed': 'Mikrofon kann nicht verwendet werden',
   'mindmate.faceChat.title': 'Zeichnen Sie Offline-Präsenzunterricht und -Forschung auf',
-  'mindmate.faceChat.subtitle': 'Identifizieren Sie sprechende Kollegen und teilen Sie Interviewaufzeichnungen',
-  'mindmate.faceChat.scenes': 'Geeignet für Lehr- und Forschungsgruppentreffen, Seminare zur Unterrichtsvorbereitung sowie zum Anhören und Bewerten von Vorlesungen',
+  'mindmate.faceChat.subtitle':
+    'Identifizieren Sie sprechende Kollegen und teilen Sie Interviewaufzeichnungen',
+  'mindmate.faceChat.scenes':
+    'Geeignet für Lehr- und Forschungsgruppentreffen, Seminare zur Unterrichtsvorbereitung sowie zum Anhören und Bewerten von Vorlesungen',
   'mindmate.faceChat.start': 'Starten Sie die Aufnahme',
   'mindmate.faceChat.generate': 'Zusammenfassung erstellen',
   'mindmate.faceChat.saveFailed': 'Der Interviewverlauf konnte nicht gespeichert werden',
@@ -669,9 +778,11 @@ export default {
   'mindmate.faceChat.section.need': 'Need',
   'mindmate.faceChat.section.timeline': 'Timeline',
   'mindmate.briefCard.kicker': 'Informationen zu Lehre und Forschung',
-  'mindmate.briefCard.emptyGoals': 'Wenn Sie es noch nicht ausgefüllt haben, klicken Sie, um es hinzuzufügen.',
+  'mindmate.briefCard.emptyGoals':
+    'Wenn Sie es noch nicht ausgefüllt haben, klicken Sie, um es hinzuzufügen.',
   'mindmate.briefCard.emptyResources': 'Noch nicht hinzugefügt, klicken Sie zum Hinzufügen',
-  'mindmate.briefCard.saveFailed': 'Lehr- und Forschungsinformationen konnten nicht gespeichert werden',
+  'mindmate.briefCard.saveFailed':
+    'Lehr- und Forschungsinformationen konnten nicht gespeichert werden',
   'mindmate.summary.title': 'Zusammenfassung des Gesprächs',
   'mindmate.summary.all': 'Summarize every message',
   'mindmate.summary.part': 'Choose part of the chat',
@@ -686,7 +797,8 @@ export default {
   'mindmate.summary.pick': 'Bitte wählen Sie eine Nachricht aus, die Sie zusammenfassen möchten',
   'mindmate.summary.working': 'Zusammenfassend…',
   'mindmate.summary.failed': 'Zusammenfassung kann nicht erstellt werden',
-  'mindmate.summary.busy': 'Bitte warten Sie, bis die aktuelle Antwort beendet ist, bevor Sie sie senden',
+  'mindmate.summary.busy':
+    'Bitte warten Sie, bis die aktuelle Antwort beendet ist, bevor Sie sie senden',
   'mindmate.summary.scopeAll': 'Alle Neuigkeiten',
   'mindmate.summary.scopePart': '{n} Elemente ausgewählt',
   'mindmate.summary.cardTitle': 'Zusammenfassung des Gesprächs',
@@ -694,7 +806,8 @@ export default {
   'mindmate.summary.highlights': 'Marked highlights',
   'mindmate.summary.scopeSince': 'seit letzter Minute',
   'mindmate.summary.scopeHighlights': 'Essenz {n} Elemente',
-  'mindmate.summary.noHighlights': 'Es gibt noch kein Wesentliches, das zusammengefasst werden könnte',
+  'mindmate.summary.noHighlights':
+    'Es gibt noch kein Wesentliches, das zusammengefasst werden könnte',
   'mindmate.summary.author': 'Lehr- und Forschungsassistent',
   'mindmate.summary.cardKicker': 'Lehr- und Forschungsprotokoll',
   'mindmate.summary.topic': 'Thema',
@@ -713,14 +826,20 @@ export default {
   'mindmate.summary.collapse': 'schließen',
   'mindmate.summary.share': 'Als Bild teilen',
   'mindmate.summary.kept': 'Bereits auf dieser Maschine vorhanden',
-  'mindmate.summary.editHint': 'Jede Spalte kann nach der Generierung geändert werden. Leere Spalten werden im ausgegebenen Protokoll nicht angezeigt.',
-  'mindmate.summary.pickHint': 'Wählen Sie den Nachrichtenbereich aus, der in das Protokoll einbezogen werden soll',
+  'mindmate.summary.editHint':
+    'Jede Spalte kann nach der Generierung geändert werden. Leere Spalten werden im ausgegebenen Protokoll nicht angezeigt.',
+  'mindmate.summary.pickHint':
+    'Wählen Sie den Nachrichtenbereich aus, der in das Protokoll einbezogen werden soll',
   'mindmate.summary.allHint': 'Fassen Sie alle Nachrichten in dieser Konversation zusammen',
-  'mindmate.summary.sinceHint': 'Es werden nur aggregierte neue Nachrichten seit der letzten Minute ausgegeben',
-  'mindmate.summary.highlightsHint': 'Nur aggregierte Nachrichten, die als wesentlich markiert sind',
-  'mindmate.summary.partHint': 'Wählen Sie manuell die Nachrichten aus, die Sie einschließen möchten',
+  'mindmate.summary.sinceHint':
+    'Es werden nur aggregierte neue Nachrichten seit der letzten Minute ausgegeben',
+  'mindmate.summary.highlightsHint':
+    'Nur aggregierte Nachrichten, die als wesentlich markiert sind',
+  'mindmate.summary.partHint':
+    'Wählen Sie manuell die Nachrichten aus, die Sie einschließen möchten',
   'mindmate.summary.previewTitle': 'Protokollvorschau',
-  'mindmate.summary.previewHint': 'Sie können auf jede Spalte klicken, um sie zu bearbeiten, und dann das Ziel auswählen, nachdem Sie Änderungen vorgenommen haben.',
+  'mindmate.summary.previewHint':
+    'Sie können auf jede Spalte klicken, um sie zu bearbeiten, und dann das Ziel auswählen, nachdem Sie Änderungen vorgenommen haben.',
   'mindmate.summary.covered': 'Abdeckungszeit',
   'mindmate.summary.range': 'Umfang',
   'mindmate.summary.edit': 'bearbeiten',
@@ -728,7 +847,8 @@ export default {
   'mindmate.summary.quoteCount': 'Insgesamt {n} Artikel',
   'mindmate.summary.scopeAllCount': 'Alle Nachrichten · {n} insgesamt',
   'mindmate.summary.scopeSinceCount': 'Seit der letzten Minute · insgesamt {n}',
-  'mindmate.summary.scopeHighlightsCount': 'Bereits als Highlights festgelegt · Insgesamt {n} Elemente',
+  'mindmate.summary.scopeHighlightsCount':
+    'Bereits als Highlights festgelegt · Insgesamt {n} Elemente',
   'mindmate.summary.scopePartCount': 'Selbstausgewählte Nachrichten · Gesamt {n}',
   'mindmate.summary.ready': 'Generiert',
   'mindmate.summary.viewDetail': 'Überprüfen Sie die Details',
@@ -743,12 +863,15 @@ export default {
   'mindmate.summary.host': 'Gastgeber',
   'mindmate.summary.shareShort': 'Aktie',
   'mindmate.summary.export': 'Export',
-  'mindmate.summary.prompt': 'Bitte schreiben Sie eine Zusammenfassung des Gesprächs basierend auf den Diskussionsnotizen unten, einschließlich Schlussfolgerungen, Meinungsverschiedenheiten und To-Dos. Es wird nur der zusammenfassende Text ausgegeben.',
+  'mindmate.summary.prompt':
+    'Bitte schreiben Sie eine Zusammenfassung des Gesprächs basierend auf den Diskussionsnotizen unten, einschließlich Schlussfolgerungen, Meinungsverschiedenheiten und To-Dos. Es wird nur der zusammenfassende Text ausgegeben.',
   'mindmate.composer.summary': 'Zusammenfassung des Gesprächs',
   'mindmate.composer.mindgraphPrompt': 'Bitte organisieren Sie diese Diskussion in einer Mindmap.',
-  'mindmate.composer.summaryPrompt': 'Bitte fassen Sie die bisherige Forschung zusammen: Schlussfolgerungen, Unterschiede und Aufgaben.',
+  'mindmate.composer.summaryPrompt':
+    'Bitte fassen Sie die bisherige Forschung zusammen: Schlussfolgerungen, Unterschiede und Aufgaben.',
   'mindmate.composer.trace': 'Kollaborations-Trace-Analyse',
-  'mindmate.composer.tracePrompt': 'Führen Sie bitte eine gemeinsame Spurenanalyse auf der Grundlage der bisherigen Diskussion durch: Markieren Sie, was alle geteilt haben, wo die Unterschiede bestehen, welche Vereinbarungen gemeinsam getroffen wurden und welche Probleme noch nicht gelöst wurden.',
+  'mindmate.composer.tracePrompt':
+    'Führen Sie bitte eine gemeinsame Spurenanalyse auf der Grundlage der bisherigen Diskussion durch: Markieren Sie, was alle geteilt haben, wo die Unterschiede bestehen, welche Vereinbarungen gemeinsam getroffen wurden und welche Probleme noch nicht gelöst wurden.',
   'mindmate.composer.agents': 'Agent',
   'mindmate.composer.plugins': 'Plug-in',
   'mindmate.group.membersAdded': 'Eingeladen, am Seminar teilzunehmen',
@@ -767,14 +890,16 @@ export default {
   'nodePalette.error.couldNotGenerateBranches': 'Zweige konnten nicht generiert werden',
   'nodePalette.error.createDiagramFirst': 'Bitte erstellen Sie zuerst ein Diagramm',
   'nodePalette.error.enterTopicText': 'Bitte geben Sie Text für den Themenknoten ein',
-  'nodePalette.error.replacePlaceholder': 'Bitte geben Sie ein echtes Thema ein und ersetzen Sie den Standardplatzhalter',
+  'nodePalette.error.replacePlaceholder':
+    'Bitte geben Sie ein echtes Thema ein und ersetzen Sie den Standardplatzhalter',
   'nodePalette.fallbackTopicA': 'Thema A',
   'nodePalette.fallbackTopicB': 'Thema B',
   'nodePalette.finish': 'Fertig',
   'nodePalette.generatingIdeas': 'Ideen werden generiert …',
   'nodePalette.generatingProgress': 'Wird generiert … {count} empfangen',
   'nodePalette.helpDimension': 'Wählen Sie genau 1 Dimension, dann Weiter klicken.',
-  'nodePalette.helpFinish': 'Knoten anklicken zum Auswählen, dann Fertig zum Hinzufügen zum Diagramm.',
+  'nodePalette.helpFinish':
+    'Knoten anklicken zum Auswählen, dann Fertig zum Hinzufügen zum Diagramm.',
   'nodePalette.helpNext': 'Knoten auswählen, dann Weiter für Knoten der zweiten Stufe.',
   'nodePalette.history.replaceAddNodes': 'Knoten ersetzen/hinzufügen',
   'nodePalette.loadMore': 'Mehr laden',

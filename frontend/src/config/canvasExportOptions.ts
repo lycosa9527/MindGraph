@@ -10,6 +10,8 @@ export type CanvasExportLayout = 'landscape' | 'portrait'
 
 export type CanvasExportAnswerMode = 'include' | 'exclude'
 
+export type CanvasLibrarySaveMode = 'also' | 'only'
+
 export interface CanvasExportOptions {
   colorMode: CanvasExportColorMode
   layout: CanvasExportLayout
@@ -21,6 +23,11 @@ export interface CanvasExportOptions {
    * Not persisted to sessionStorage.
    */
   comparePair?: WorksheetComparePair
+  /**
+   * Runtime-only: also keep a library copy, or save without downloading.
+   * Not persisted to sessionStorage.
+   */
+  librarySave?: CanvasLibrarySaveMode
 }
 
 export const DEFAULT_CANVAS_EXPORT_OPTIONS: CanvasExportOptions = {
@@ -65,7 +72,7 @@ export function loadCanvasExportOptions(): CanvasExportOptions {
 export function saveCanvasExportOptions(options: CanvasExportOptions): void {
   try {
     // comparePair holds large data URLs — never persist it.
-    const { comparePair: _comparePair, ...persisted } = options
+    const { comparePair: _comparePair, librarySave: _librarySave, ...persisted } = options
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(persisted))
   } catch {
     /* ignore private mode / quota */

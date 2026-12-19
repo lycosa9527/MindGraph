@@ -300,6 +300,12 @@ const routes: RouteRecordRaw[] = [
     meta: { requiresAuth: true, layout: 'main', ...pageTitle('clipTeaching') },
   },
   {
+    path: '/my-library',
+    name: 'MyLibrary',
+    component: () => import('@/pages/MyResourceLibraryPage.vue'),
+    meta: { requiresAuth: true, layout: 'main', ...pageTitle('myLibrary') },
+  },
+  {
     path: '/library',
     name: 'Library',
     component: () => import('@/pages/LibraryPage.vue'),

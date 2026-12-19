@@ -1,40 +1,42 @@
 <script setup lang="ts">
 /**
- * Sidebar feature navigation and inline history accordion panels.
+ * Sidebar feature navigation. MindGraph and MindMate history sits under the modules.
  */
-import { computed, defineAsyncComponent, inject, reactive } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, defineAsyncComponent, inject, reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
 
 import {
   BadgeCheck,
   BookOpen,
   ChevronDown,
   Clapperboard,
-  ClipboardList,
   GraduationCap,
   LayoutGrid,
-  MessageSquare,
   MessagesSquare,
   Settings,
   UserPlus,
   Wand2,
-  Waypoints,
 } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
 import I18nTooltip from '@/components/common/I18nTooltip.vue'
 import { useSeminarUnreadSummary } from '@/composables/mindmate/useSeminarUnreadSummary'
 import { appSidebarInjectionKey } from '@/composables/sidebar/useAppSidebar'
+import { useSidebarNavIconMotion } from '@/composables/sidebar/useSidebarNavIconMotion'
 import { isTeacherOffline } from '@/teacher/runtime'
 
-const ChatHistory = defineAsyncComponent(() => import('./ChatHistory.vue'))
-const DiagramHistory = defineAsyncComponent(() => import('./DiagramHistory.vue'))
+import DiscussLineIcon from './DiscussLineIcon.vue'
+import FrostedFolderIcon from './FrostedFolderIcon.vue'
+import LearningSpaceNavIcon from './LearningSpaceNavIcon.vue'
+import MindMapNavIcon from './MindMapNavIcon.vue'
+import SidebarRecentHistory from './SidebarRecentHistory.vue'
+
 const LibraryCommentsHistory = defineAsyncComponent(() => import('./LibraryCommentsHistory.vue'))
 const WorkshopChatHistory = defineAsyncComponent(() => import('./WorkshopChatHistory.vue'))
 const ZhiHuiHistory = defineAsyncComponent(() => import('./ZhiHuiHistory.vue'))
 
-const NAV_ICON_SIZE = 18
 const teacherOffline = isTeacherOffline()
+const router = useRouter()
 
 const _raw = inject(appSidebarInjectionKey)
 if (!_raw) {
@@ -42,10 +44,8 @@ if (!_raw) {
 }
 const s = reactive(_raw)
 
-const route = useRoute()
-/** Fullpage `/mindmate`: show more chats in the sidebar by default (API returns up to 50). */
-const mindmatePageChatHistoryLimit = computed(() => (route.path.startsWith('/mindmate') ? 50 : 10))
 const { seminarUnreadTotal } = useSeminarUnreadSummary()
+const showMindmateHistory = computed(() => !teacherOffline && !s.isLearningSpaceStudent)
 const mindmateUnreadLabel = computed(() => {
   const n = seminarUnreadTotal.value
   if (n <= 0) {
@@ -53,10 +53,23 @@ const mindmateUnreadLabel = computed(() => {
   }
   return n > 99 ? '99+' : String(n)
 })
+const navIconSize = computed(() => (s.isCollapsed ? 22 : 18))
+const libraryIconSize = 30
+const navRoot = ref<HTMLElement | null>(null)
+useSidebarNavIconMotion(navRoot)
+const myLibraryOpen = computed(() => router.currentRoute.value.path === '/my-library')
+
+function openMyLibrary(): void {
+  if (myLibraryOpen.value) {
+    return
+  }
+  void router.push('/my-library')
+}
 </script>
 
 <template>
   <div
+    ref="navRoot"
     class="sidebar-nav-scroll"
     :class="{
       'sidebar-nav-scroll--collapsed': s.isCollapsed,
@@ -68,10 +81,7 @@ const mindmateUnreadLabel = computed(() => {
       <div
         class="sidebar-nav-mind-section"
         :class="{
-          'sidebar-nav-mind-section--expanded':
-            s.showPanel('mindmate') ||
-            s.showPanel('mindgraph') ||
-            (s.showZhihuiNav && s.showPanel('zhihui')),
+          'sidebar-nav-mind-section--expanded': s.showZhihuiNav && s.showPanel('zhihui'),
         }"
       >
         <I18nTooltip
@@ -85,9 +95,10 @@ const mindmateUnreadLabel = computed(() => {
             :class="s.navItemClass('mindgraph')"
             @click="s.setMode('mindgraph')"
           >
-            <Waypoints
+            <MindMapNavIcon
               class="nav-icon"
-              :size="NAV_ICON_SIZE"
+              :size="navIconSize"
+              :filled="s.currentMode === 'mindgraph'"
             />
             <span
               v-if="!s.isCollapsed"
@@ -98,14 +109,6 @@ const mindmateUnreadLabel = computed(() => {
             /></span>
           </div>
         </I18nTooltip>
-        <transition name="panel-slide">
-          <div
-            v-if="s.showPanel('mindgraph')"
-            class="sidebar-panel sidebar-panel--fill"
-          >
-            <DiagramHistory @select="s.handleDiagramSelect" />
-          </div>
-        </transition>
 
         <template v-if="!teacherOffline">
           <I18nTooltip
@@ -120,9 +123,10 @@ const mindmateUnreadLabel = computed(() => {
               :class="s.navItemClass('mindmate')"
               @click="s.setMode('mindmate')"
             >
-              <MessageSquare
+              <DiscussLineIcon
                 class="nav-icon"
-                :size="NAV_ICON_SIZE"
+                :size="navIconSize"
+                :filled="s.currentMode === 'mindmate'"
               />
               <span
                 v-if="!s.isCollapsed"
@@ -152,9 +156,10 @@ const mindmateUnreadLabel = computed(() => {
               :class="s.navItemClass('mindmate')"
               @click="s.setMode('mindmate')"
             >
-              <MessageSquare
+              <DiscussLineIcon
                 class="nav-icon"
-                :size="NAV_ICON_SIZE"
+                :size="navIconSize"
+                :filled="s.currentMode === 'mindmate'"
               />
               <span
                 v-if="!s.isCollapsed"
@@ -170,18 +175,6 @@ const mindmateUnreadLabel = computed(() => {
               </span>
             </div>
           </el-tooltip>
-          <transition name="panel-slide">
-            <div
-              v-if="!s.isLearningSpaceStudent && s.showPanel('mindmate')"
-              class="sidebar-panel sidebar-panel--fill"
-            >
-              <ChatHistory
-                compact
-                :initial-visible-limit="mindmatePageChatHistoryLimit"
-                :show-collab-sessions="s.showMindmateSeminarSessions"
-              />
-            </div>
-          </transition>
 
           <!-- ZhiHui (智绘) — hidden from sidebar for now; /zhihui stays reachable -->
           <I18nTooltip
@@ -197,7 +190,7 @@ const mindmateUnreadLabel = computed(() => {
             >
               <Wand2
                 class="nav-icon"
-                :size="NAV_ICON_SIZE"
+                :size="navIconSize"
               />
               <span
                 v-if="!s.isCollapsed"
@@ -221,10 +214,7 @@ const mindmateUnreadLabel = computed(() => {
         v-if="!teacherOffline"
         class="sidebar-nav-rest"
         :class="{
-          'sidebar-nav-rest--below-history':
-            s.showPanel('mindmate') ||
-            s.showPanel('mindgraph') ||
-            (s.showZhihuiNav && s.showPanel('zhihui')),
+          'sidebar-nav-rest--below-history': s.showZhihuiNav && s.showPanel('zhihui'),
         }"
       >
         <I18nTooltip
@@ -238,9 +228,10 @@ const mindmateUnreadLabel = computed(() => {
             :class="s.navItemClass('learning-space')"
             @click="s.setMode('learning-space')"
           >
-            <ClipboardList
+            <LearningSpaceNavIcon
               class="nav-icon"
-              :size="NAV_ICON_SIZE"
+              :size="navIconSize"
+              :filled="s.currentMode === 'learning-space'"
             />
             <span
               v-if="!s.isCollapsed"
@@ -263,7 +254,7 @@ const mindmateUnreadLabel = computed(() => {
           >
             <GraduationCap
               class="nav-icon"
-              :size="NAV_ICON_SIZE"
+              :size="navIconSize"
             />
             <span
               v-if="!s.isCollapsed"
@@ -318,7 +309,7 @@ const mindmateUnreadLabel = computed(() => {
           >
             <BadgeCheck
               class="nav-icon"
-              :size="NAV_ICON_SIZE"
+              :size="navIconSize"
             />
             <span
               v-if="!s.isCollapsed"
@@ -373,7 +364,7 @@ const mindmateUnreadLabel = computed(() => {
           >
             <LayoutGrid
               class="nav-icon"
-              :size="NAV_ICON_SIZE"
+              :size="navIconSize"
             />
             <span
               v-if="!s.isCollapsed"
@@ -397,7 +388,7 @@ const mindmateUnreadLabel = computed(() => {
           >
             <BookOpen
               class="nav-icon"
-              :size="NAV_ICON_SIZE"
+              :size="navIconSize"
             />
             <span
               v-if="!s.isCollapsed"
@@ -428,7 +419,7 @@ const mindmateUnreadLabel = computed(() => {
           >
             <Clapperboard
               class="nav-icon"
-              :size="NAV_ICON_SIZE"
+              :size="navIconSize"
             />
             <span
               v-if="!s.isCollapsed"
@@ -452,7 +443,7 @@ const mindmateUnreadLabel = computed(() => {
           >
             <MessagesSquare
               class="nav-icon"
-              :size="NAV_ICON_SIZE"
+              :size="navIconSize"
             />
             <span
               v-if="!s.isCollapsed"
@@ -494,7 +485,7 @@ const mindmateUnreadLabel = computed(() => {
           >
             <UserPlus
               class="nav-icon"
-              :size="NAV_ICON_SIZE"
+              :size="navIconSize"
             />
             <span
               v-if="!s.isCollapsed"
@@ -525,7 +516,7 @@ const mindmateUnreadLabel = computed(() => {
           >
             <Settings
               class="nav-icon"
-              :size="NAV_ICON_SIZE"
+              :size="navIconSize"
             />
             <span
               v-if="!s.isCollapsed"
@@ -694,7 +685,27 @@ const mindmateUnreadLabel = computed(() => {
           </div>
         </transition>
       </div>
+      <I18nTooltip
+        v-if="s.isCollapsed && s.isAuthenticated"
+        k="sidebar.recent.myLibrary"
+        placement="right"
+      >
+        <div
+          class="nav-item nav-item--collapsed nav-item--library"
+          :class="{ 'is-active': myLibraryOpen }"
+          @click="openMyLibrary"
+        >
+          <FrostedFolderIcon
+            class="nav-icon"
+            :size="libraryIconSize"
+          />
+        </div>
+      </I18nTooltip>
     </div>
+    <SidebarRecentHistory
+      v-if="!s.isCollapsed"
+      :show-mindmate="showMindmateHistory"
+    />
   </div>
 </template>
 
@@ -710,10 +721,9 @@ const mindmateUnreadLabel = computed(() => {
 }
 
 .sidebar-nav-main {
-  flex: 1 1 0;
-  min-height: 0;
-  overflow-x: hidden;
-  overflow-y: hidden;
+  flex: 0 0 auto;
+  max-height: none;
+  overflow: visible;
   display: flex;
   flex-direction: column;
 }
@@ -736,10 +746,8 @@ const mindmateUnreadLabel = computed(() => {
 }
 
 .sidebar-nav-rest {
-  flex: 1 1 0;
-  min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
+  flex: 0 0 auto;
+  overflow: visible;
 }
 
 .sidebar-nav-rest--below-history {
@@ -752,6 +760,8 @@ const mindmateUnreadLabel = computed(() => {
 }
 
 .sidebar-nav-scroll--collapsed .sidebar-nav-main {
+  flex: 1 1 auto;
+  max-height: none;
   overflow-y: auto;
 }
 
@@ -759,14 +769,14 @@ const mindmateUnreadLabel = computed(() => {
 .nav-item {
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 40px;
   height: auto;
-  padding: 8px 16px;
-  border-radius: 8px;
-  margin-bottom: 4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  margin-bottom: 2px;
   font-weight: 500;
   font-size: 14px;
-  color: #57534e;
+  color: #6b7280;
   cursor: pointer;
   transition:
     background-color 0.15s,
@@ -776,27 +786,42 @@ const mindmateUnreadLabel = computed(() => {
 }
 
 .nav-item:hover {
-  background-color: #f5f5f4;
-  color: #1c1917;
+  background-color: #f3f4f6;
+  color: #111827;
+}
+.nav-item:hover .nav-icon {
+  color: #6b7280;
 }
 .nav-item.is-active {
-  background-color: #1c1917;
-  color: white;
+  background-color: #f3f4f6;
+  color: #111827;
+  font-weight: 700;
 }
-.nav-item.is-active .nav-icon {
-  color: white;
+.nav-item.is-active .nav-icon,
+.nav-item.is-active:hover .nav-icon {
+  color: #111827;
+}
+
+.nav-item.is-active .nav-label :deep(.i18n-label__primary),
+.nav-subitem.is-active :deep(.i18n-label__primary) {
+  font-weight: 700;
 }
 .nav-item .nav-icon {
-  margin-right: 8px;
+  margin-right: 10px;
   flex-shrink: 0;
+  color: #9ca3af;
+  overflow: visible;
 }
 .nav-item--collapsed {
   justify-content: center;
   padding: 0;
-  height: 44px;
+  height: 42px;
 }
 .nav-item--collapsed .nav-icon {
   margin-right: 0;
+}
+.nav-item--library .nav-icon {
+  color: inherit;
 }
 
 .nav-label {
@@ -923,16 +948,16 @@ const mindmateUnreadLabel = computed(() => {
   display: flex;
   align-items: center;
   width: 100%;
-  min-height: 40px;
+  min-height: 34px;
   height: auto;
   text-align: left;
   border: none;
   background: transparent;
   border-radius: 8px;
-  padding: 4px 16px;
-  font-size: 14px;
+  padding: 4px 12px 4px 36px;
+  font-size: 13px;
   font-weight: 500;
-  color: #78716c;
+  color: #6b7280;
   cursor: pointer;
   transition:
     background-color 0.15s,
@@ -945,8 +970,9 @@ const mindmateUnreadLabel = computed(() => {
 }
 
 .nav-subitem.is-active {
-  background-color: #e7e5e4;
-  color: #1c1917;
+  background-color: #f3f4f6;
+  color: #111827;
+  font-weight: 700;
 }
 
 .admin-subitem-label {

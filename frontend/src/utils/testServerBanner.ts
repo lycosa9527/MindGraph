@@ -40,3 +40,24 @@ export function shouldShowTestServerBannerOnVisit(pathname?: string): boolean {
   }
   return !hasShownTestServerBannerToday()
 }
+
+/** Vite dev, or a page opened on this machine. */
+export function isLocalAppRuntime(hostname: string, isDev: boolean): boolean {
+  if (isDev) {
+    return true
+  }
+  return (
+    hostname === 'localhost' ||
+    hostname === '127.0.0.1' ||
+    hostname === '::1' ||
+    hostname === '[::1]'
+  )
+}
+
+export function shouldShowTestServerWatermark(
+  bannerEnabled: boolean,
+  hostname: string,
+  isDev: boolean
+): boolean {
+  return bannerEnabled && !isLocalAppRuntime(hostname, isDev)
+}

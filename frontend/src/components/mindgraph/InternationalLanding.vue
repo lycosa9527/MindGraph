@@ -13,7 +13,7 @@ import 'element-plus/es/components/avatar/style/css'
 
 import { Loading } from '@element-plus/icons-vue'
 
-import { Check, Globe, PanelLeftOpen } from '@lucide/vue'
+import { Check, Globe } from '@lucide/vue'
 
 import mindgraphLogo from '@/assets/mindgraph-logo-md.png'
 import I18nText from '@/components/common/I18nText.vue'
@@ -272,18 +272,6 @@ onMounted(() => {
 
 <template>
   <div class="intl-landing">
-    <el-button
-      v-if="uiStore.sidebarCollapsed && !inSlide"
-      text
-      circle
-      size="small"
-      class="intl-sidebar-toggle intl-sidebar-toggle--floating"
-      :title="t('sidebar.expandSidebar')"
-      :aria-label="t('sidebar.expandSidebar')"
-      @click="uiStore.toggleSidebar()"
-    >
-      <PanelLeftOpen class="w-4.5 h-4.5" />
-    </el-button>
     <div class="intl-landing-chrome">
       <button
         v-if="!teacherOffline && !browserPluginInstalled"
@@ -560,19 +548,6 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.intl-sidebar-toggle {
-  --el-button-text-color: #57534e;
-  --el-button-hover-text-color: #1c1917;
-  --el-button-hover-bg-color: #f5f5f4;
-}
-
-.intl-sidebar-toggle--floating {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  z-index: 20;
-}
-
 .intl-landing-chrome {
   position: absolute;
   top: 16px;

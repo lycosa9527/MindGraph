@@ -55,6 +55,7 @@ from services.redis.cache._redis_diagram_list import (
     invalidate_cache,
     list_key,
     load_diagram_list,
+    load_diagram_list_result,
     paginate_diagram_list,
     read_cached_list,
 )
@@ -325,8 +326,8 @@ class RedisDiagramCache:
 
         async def load() -> Optional[list[Dict[str, Any]]]:
             generation = await cache_generation(redis, user_id)
-            items = await load_diagram_list(user_id)
-            if items is not None:
+            items, cacheable = await load_diagram_list_result(user_id)
+            if items is not None and cacheable:
                 await fill_list_cache(redis, user_id, items, generation)
             return items
 
@@ -377,26 +378,22 @@ class RedisDiagramCache:
         diagram_id: str,
         max_per_user: Optional[int] = None,
         organization_id: Optional[int] = None,
+        language: Optional[str] = None,
     ) -> Tuple[bool, Optional[str], Optional[str]]:
         """
-        Duplicate an existing diagram.
+        Duplicate an existing diagram into the same archive folder.
 
         Returns:
             Tuple of (success, new_diagram_id, error_message)
         """
-        # Get original diagram
         original = await self.get_diagram(user_id, diagram_id)
         if not original:
             return False, None, "Original diagram not found"
 
-        # Create copy with new title
-        new_title = f"{original['title']} (Copy)"
-        if len(new_title) > 200:
-            new_title = new_title[:197] + "..."
-
-        return await self.save_diagram(
+        new_title = duplicated_diagram_title(str(original["title"]), language)
+        saved, new_id, save_error = await self.save_diagram(
             user_id=user_id,
-            diagram_id=None,  # Create new
+            diagram_id=None,
             title=new_title,
             diagram_type=original["diagram_type"],
             spec=original["spec"],
@@ -405,6 +402,24 @@ class RedisDiagramCache:
             max_per_user=max_per_user,
             organization_id=organization_id,
         )
+        if not saved or not new_id:
+            return saved, new_id, save_error
+
+        folder_id = original.get("folder_id")
+        if isinstance(folder_id, str) and folder_id:
+            moved, move_error = await self.move_diagram_to_folder(
+                user_id,
+                new_id,
+                folder_id,
+                organization_id,
+            )
+            if not moved:
+                logger.warning(
+                    "[DiagramCache] Duplicated diagram %s but folder copy failed: %s",
+                    new_id,
+                    move_error,
+                )
+        return True, new_id, None
 
     async def pin_diagram(self, user_id: int, diagram_id: str, pinned: bool) -> Tuple[bool, Optional[str]]:
         """
@@ -558,6 +573,15 @@ class RedisDiagramCache:
             return
         keys = [self._get_diagram_key(user_id, diagram_id) for diagram_id in diagram_ids]
         await invalidate_cache(redis, user_id, keys)
+
+
+def duplicated_diagram_title(title: str, language: Optional[str] = None) -> str:
+    """Return a copy title that stays within the 200-character column."""
+    suffix = " 副本" if language in ("zh", "zh-tw") else " (Copy)"
+    combined = f"{title}{suffix}"
+    if len(combined) <= 200:
+        return combined
+    return combined[:197] + "..."
 
 
 class _DiagramCacheState:

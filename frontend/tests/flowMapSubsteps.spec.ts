@@ -24,6 +24,10 @@ import {
 import { measureThinkingMapLabelBlockPx } from '@/utils/mindMapTextWrap'
 
 describe('flowMapSubsteps', () => {
+  it('defaults substep type to 14px', () => {
+    expect(FLOW_SUBSTEP_FONT_SIZE).toBe(14)
+  })
+
   it('collects substeps per step index when labels collide', () => {
     const spec = collectFlowMapSpecFromNodes([
       { id: 'flow-topic', type: 'topic', text: 'Process' },

@@ -12,7 +12,7 @@ import { ElButton, ElDialog, ElIcon } from 'element-plus'
 
 import { Plus } from '@element-plus/icons-vue'
 
-import { PanelLeftOpen, Share2, X } from '@lucide/vue'
+import { Share2, X } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
 import MindmateSeminarMemberDialog from '@/components/mindmate/MindmateSeminarMemberDialog.vue'
@@ -52,7 +52,6 @@ import { useMindmateSavedSeminar } from '@/composables/mindmate/useMindmateSaved
 import type { MindmateSeminarMessage } from '@/composables/mindmate/useMindmateSeminar'
 import { useMindmateSeminarFaces } from '@/composables/mindmate/useMindmateSeminarFaces'
 import { useConversations, usePinnedConversations } from '@/composables/queries'
-import { isTrainingInlineHost } from '@/composables/training/trainingInlineHost'
 import {
   useAuthStore,
   useDiagramStore,
@@ -60,7 +59,6 @@ import {
   useTeachingDesignExportStore,
 } from '@/stores'
 import type { MindMateMessage } from '@/stores/mindmateActiveThread'
-import { useUIStore } from '@/stores/ui'
 import { authFetch } from '@/utils/api'
 import { copyMindmateAssistantMessage } from '@/utils/copyMindmateMessage'
 import {
@@ -179,8 +177,6 @@ const notify = useNotifications()
 const authStore = useAuthStore()
 const diagramStore = useDiagramStore()
 const mindMateStore = useMindMateStore()
-const uiStore = useUIStore()
-const inSlide = isTrainingInlineHost()
 const { loadPhase: mindMateLoadPhase } = storeToRefs(mindMateStore)
 const teachingDesignExport = useTeachingDesignExportStore()
 const { exportingMessageId: exportingWordTemplateId } = storeToRefs(teachingDesignExport)
@@ -1471,19 +1467,6 @@ function isLastAssistantMessage(messageId: string): boolean {
           showWelcome && !isCollabChatroomMode && !seminarDemoOpen,
       }"
     >
-      <button
-        v-if="uiStore.sidebarCollapsed && !inSlide"
-        type="button"
-        class="mindmate-toolbar-icon shrink-0"
-        :title="t('sidebar.expandSidebar')"
-        :aria-label="t('sidebar.expandSidebar')"
-        @click="uiStore.toggleSidebar()"
-      >
-        <PanelLeftOpen
-          :size="16"
-          aria-hidden="true"
-        />
-      </button>
       <MindmateSeminarBreadcrumb
         v-if="seminarDemoOpen"
         class="flex-1 min-w-0 text-left"

@@ -154,3 +154,17 @@ export function shouldApplyDifyHistory(
   }
   return !threadsContentEqual(local, mapped)
 }
+
+/**
+ * Pick the in-memory thread to restore on MindMate mount.
+ * A selected conversation must not fall back to a leftover thread from another id.
+ */
+export function threadSnapshotForRestore(
+  preferredConvId: string | null,
+  getThread: (convId?: string | null) => ActiveThreadSnapshot | null
+): ActiveThreadSnapshot | null {
+  if (preferredConvId) {
+    return getThread(preferredConvId)
+  }
+  return getThread()
+}

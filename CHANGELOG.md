@@ -5,6 +5,40 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.283] - 2026-12-19
+
+> **Sidebar modules stay flat above a shared recent list. 我的成果库 stores diagrams, chats, seminars, and learning sheets in folders.**
+
+### Added
+
+- **最近记录** — Under every module, the sidebar lists MindGraph canvases, MindMate chats, and saved seminars as one timeline. Click a row to open that canvas, chat, or seminar. The title collapses the list. The filter narrows by MindGraph, MindMate, and diagram type. The first 12 rows show, then 显示更多. Opening MindMate or MindGraph filters the list to that module; leaving those modules returns to 全部.
+- **最近记录操作** — Each row keeps the previous hover menu: pin, rename, share a diagram you own, delete, end a live seminar you host, or leave a live seminar you joined. Diagram rows still show the live collaboration mark. Seminar rows still show unread counts. Folder filing stays out of this list.
+- **我的成果库** — The coral capsule beside the recent filter, and the frosted folder on the collapsed rail, open `/my-library`. 全部 mixes chats, seminars, diagrams, and learning sheets by time. 图示, 会话, and 教研会 keep their own panes. Search matches a name, type, folder, or keyword. Diagrams split into 图示画布 and 图示学习单. Seminars split into 正在进行 and 已结束. Seminar cards keep the school or cross-school mark and member names. Clicking a card opens the same canvas, chat, seminar, or sheet.
+- **成果库卡片** — Diagram cards show the type preview. Conversation and learning-sheet cards use 26px marks. The card menu pins, renames, and deletes. Diagrams also archive, export, and copy. Learning sheets open from the card and download or delete from the menu. Owned saved seminars can be pinned, renamed, or removed. Shared diagrams you received do not offer copy.
+- **文件夹** — Diagram and conversation folders sit above the unfiled list. Create a folder with a name and one of five colours. Click the folder name to rename it. The folder menu restyles or deletes it. Click the artwork to enter the folder. Drag a card onto a folder, or use 归档 / 移出文件夹. Diagram folders keep the mind-map paper art. Conversation folders use the five document-original note papers. Deploy migrations `0208` and `0210` with the app.
+- **图示学习单** — Canvas learning-sheet export can download, keep a copy in 我的成果库, or save only to 我的成果库. 图示学习单 opens the PDF or DOCX in the viewer. Deploy migration `0209`.
+- **导入与导出** — 图示 can import `.mg`, Markdown, XMind, Cmap, MindManager `.mmap` / `.xmmap`, or a JPG, PNG, or WebP sketch. The card export menu downloads MG, PNG, SVG, or PDF. An open folder receives the imported diagrams.
+- **复制图示** — Copying a saved diagram keeps it in the same folder. Chinese titles add 副本.
+- **侧边栏图标动效** — Module icons keep their current shape and colour, and play Kubai hover motion on the nav row.
+- **MindMate 模式图标** — The welcome switch uses Kubai line `message-circle` for 开启对话 and `user-group` for 群聊研讨. Hovering the tab plays the icon motion. The group icon is 20px.
+
+### Changed
+
+- **侧边栏结构** — MindGraph and MindMate open their pages on one click and no longer expand history under the nav item. 智绘, 图书馆, 研习社, 校本培训, and 管理面板 still expand their own lists. Module rows stay fixed; only 最近记录 scrolls. The scrollbar shows while the list is moving.
+- **侧边栏外观** — The rail is white with a lighter divider. The current module is a light gray pill. MindGraph uses the three-node map icon: outlines when idle, filled when selected. MindMate uses the line chat icon, with the front bubble filled when selected. 学习空间 uses the book icon, filled when selected. Other module icons stay gray and turn dark when selected. Nav icons are 18px when expanded and 22px when the rail is collapsed. Hovering an icon plays the Kubai motion without changing the artwork.
+- **收起侧边栏** — Collapse keeps a 64px rail instead of hiding the sidebar. Hovering the logo swaps it for the expand control. The collapsed rail keeps module icons, the 我的成果库 folder at 30px, and the account avatar. The account strip is shorter.
+- **成果库标题** — The page and sidebar entry are 我的成果库, with the line 管理人机协同产物，沉淀实践智慧 under the title. Title is 28px, primary tabs 18px, and secondary tabs 16px.
+- **示例研讨** — The sample-seminar control sits on the MindMate welcome row only in 群聊研讨, labeled 示, and lines up with that mode tab.
+- **流程图子步骤** — Unstyled flow-map substeps default to 14px type.
+
+### Tests
+
+- [`frontend/tests/recentHistory.spec.ts`](frontend/tests/recentHistory.spec.ts) and [`frontend/tests/sidebarNavIconMotion.spec.ts`](frontend/tests/sidebarNavIconMotion.spec.ts) cover recent-history filters, module auto-filter, and sidebar hover motion.
+- [`frontend/tests/myResourceLibrary.spec.ts`](frontend/tests/myResourceLibrary.spec.ts), [`frontend/tests/libraryFolderStyle.spec.ts`](frontend/tests/libraryFolderStyle.spec.ts), and [`frontend/tests/librarySeminarPresentation.spec.ts`](frontend/tests/librarySeminarPresentation.spec.ts) cover library grouping, folder art, and seminar cards.
+- [`frontend/tests/libraryFileImport.spec.ts`](frontend/tests/libraryFileImport.spec.ts), [`frontend/tests/exportSavedDiagram.spec.ts`](frontend/tests/exportSavedDiagram.spec.ts), [`frontend/tests/libraryLearningSheetPreview.spec.ts`](frontend/tests/libraryLearningSheetPreview.spec.ts), [`frontend/tests/libraryDiagramCopy.spec.ts`](frontend/tests/libraryDiagramCopy.spec.ts), and [`frontend/tests/savedDiagramsDuplicate.spec.ts`](frontend/tests/savedDiagramsDuplicate.spec.ts) cover import, export, learning-sheet preview, and diagram copy.
+- [`frontend/tests/mindmateHomeModeSwitch.spec.ts`](frontend/tests/mindmateHomeModeSwitch.spec.ts) covers the MindMate mode icons.
+- [`tests/test_diagram_duplicate.py`](tests/test_diagram_duplicate.py), [`tests/test_diagram_folder_style.py`](tests/test_diagram_folder_style.py), [`tests/test_mindmate_folder_style.py`](tests/test_mindmate_folder_style.py), and [`tests/test_library_learning_sheet.py`](tests/test_library_learning_sheet.py) cover copy titles, folder style, and learning-sheet storage.
+
 ## [5.180.282] - 2026-12-19
 
 > **School 资源空间 now counts user-generated files and text, and the school list shows each school's resource usage.**
@@ -47,6 +81,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [`frontend/tests/seminarDemo.spec.ts`](frontend/tests/seminarDemo.spec.ts) covers the fixed transcript, the double-bubble spec, and local shelf preview.
 
 ## [5.180.279] - 2026-12-17
+
+
 
 > **Learning Space: submit homework on the mobile canvas, preview the student shell, create a class and import students in the product, and fold the showcase chrome.**
 

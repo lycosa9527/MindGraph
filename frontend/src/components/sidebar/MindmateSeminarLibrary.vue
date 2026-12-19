@@ -18,7 +18,7 @@ import {
   MINDMATE_COLLAB_LIBRARY_CHANGED_EVENT,
   leaveSavedMindmateSeminar,
   notifyMindmateSeminarLibraryChanged,
-  openSavedMindmateSeminar,
+  openLibraryMindmateSeminar,
 } from '@/utils/mindmateSeminarLibrarySave'
 import { MINDMATE_COLLAB_SESSION_REMOVED_EVENT } from '@/utils/mindmateSeminarSessions'
 
@@ -27,6 +27,8 @@ interface SavedSeminarRow {
   title: string
   pinned?: boolean
   owned?: boolean
+  code?: string | null
+  ended_at?: string | null
 }
 
 const emit = defineEmits<{
@@ -217,7 +219,7 @@ onUnmounted(() => {
       :key="seminar.session_id"
       class="mindmate-seminar-library__row"
       :class="{ 'mindmate-seminar-library__row--active': isActive(seminar.session_id) }"
-      @click="openSavedMindmateSeminar(seminar.session_id)"
+      @click="openLibraryMindmateSeminar(seminar)"
     >
       <span class="mindmate-seminar-library__title">
         <Pin
@@ -225,8 +227,7 @@ onUnmounted(() => {
           class="mindmate-seminar-library__pin"
         />
         <span class="mindmate-seminar-library__name">
-          <template v-if="seminar.title">{{ seminar.title }}</template
-          ><I18nText
+          <template v-if="seminar.title">{{ seminar.title }}</template><I18nText
             v-else
             k="mindmate.collabSavedLibraryTitle"
           />

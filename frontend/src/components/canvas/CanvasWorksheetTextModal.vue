@@ -87,6 +87,7 @@ const emit = defineEmits<{
       layout: CanvasExportLayout
       answerMode: CanvasExportAnswerMode
       format: 'pdf' | 'worksheet_docx'
+      librarySave?: 'only'
       /** Called when compare capture fails so the modal can re-enable Export. */
       onExportFailed?: () => void
     },
@@ -547,7 +548,7 @@ function close() {
   visible.value = false
 }
 
-function commitExport(format: 'pdf' | 'worksheet_docx') {
+function commitExport(format: 'pdf' | 'worksheet_docx', librarySave?: 'only') {
   if (exportSubmitting.value) return
   // Deep-clone slots so a later seedDraftFromProps cannot mutate the export payload.
   const worksheetText: CanvasWorksheetTextOptions = {
@@ -567,6 +568,7 @@ function commitExport(format: 'pdf' | 'worksheet_docx') {
     layout: draftLayout.value,
     answerMode: sheetAnswerMode(),
     format,
+    librarySave,
     onExportFailed: () => {
       exportSubmitting.value = false
     },
@@ -581,6 +583,10 @@ function handleExportPdf() {
 
 function handleExportDocx() {
   commitExport('worksheet_docx')
+}
+
+function handleSaveToLibrary() {
+  commitExport('pdf', 'only')
 }
 
 async function handleReset() {
@@ -1103,6 +1109,14 @@ async function handleReset() {
             @click="close"
           >
             <I18nText k="canvas.worksheetText.cancel" />
+          </button>
+          <button
+            type="button"
+            class="mind-map-side-rail-btn mind-map-side-rail-btn--secondary min-w-22"
+            :disabled="exportSubmitting"
+            @click="handleSaveToLibrary"
+          >
+            <I18nText k="canvas.worksheetText.saveToLibrary" />
           </button>
           <button
             type="button"

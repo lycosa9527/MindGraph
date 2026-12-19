@@ -24,22 +24,28 @@ export default {
   'aiModel.relationshipsBadge': 'Hubungan',
   'aiModel.relationshipsTooltip': 'Seret untuk menghubungkan konsep—AI akan menghasilkan hubungan',
   'aiModel.tabFocusBadge': 'Fokus tab',
-  'aiModel.tabFocusTooltip': 'Tekan Tab saat mengedit pertanyaan fokus untuk memvalidasi; lalu pilih alternatif di bilah (− / =)',
+  'aiModel.tabFocusTooltip':
+    'Tekan Tab saat mengedit pertanyaan fokus untuk memvalidasi; lalu pilih alternatif di bilah (− / =)',
   'aiModel.tabFocusQuestionBadge': 'Tab — pertanyaan fokus',
-  'aiModel.conceptMapFocusQuestionTabTooltip': 'Saat pertanyaan fokus dipilih atau sedang diedit: tekan Tab untuk menjalankan pemeriksaan AI (masukkan pertanyaan substantif terlebih dahulu; perlu login).',
+  'aiModel.conceptMapFocusQuestionTabTooltip':
+    'Saat pertanyaan fokus dipilih atau sedang diedit: tekan Tab untuk menjalankan pemeriksaan AI (masukkan pertanyaan substantif terlebih dahulu; perlu login).',
   'aiModel.tabContentRecBadge': 'Tab — konten',
   'aiModel.tabRelationshipRecBadge': 'Tab — hubungan',
-  'aiModel.conceptMapConceptTabTooltip': 'Mode edit (konsep terisolasi): tekan Tab untuk susunan kata alternatif (topik harus disetel).',
-  'aiModel.conceptMapRelationshipTabTooltip': 'Mode edit atau mode pemilihan (konsep tertaut): tekan Tab untuk saran hubungan tautan fokus.',
+  'aiModel.conceptMapConceptTabTooltip':
+    'Mode edit (konsep terisolasi): tekan Tab untuk susunan kata alternatif (topik harus disetel).',
+  'aiModel.conceptMapRelationshipTabTooltip':
+    'Mode edit atau mode pemilihan (konsep tertaut): tekan Tab untuk saran hubungan tautan fokus.',
   'aiModel.tooltip.clickDeselect': 'Klik untuk membatalkan pilihan {name}',
   'aiModel.tooltip.clickSelect': 'Klik untuk memilih {name}',
   'aiModel.tooltip.clickSwitch': 'Klik untuk beralih ke hasil {name}',
   'aiModel.tooltip.generating': '{name} menghasilkan...',
   'aiModel.tooltip.modelFailed': 'Pembuatan {name} gagal',
   'aiModel.tooltip.showingResult': 'Saat ini menampilkan hasil {name}',
-  'aiModel.hostPickBadgeTooltip': 'Host sedang mengedit rajah versi model ini (tampilan multi-model)',
+  'aiModel.hostPickBadgeTooltip':
+    'Host sedang mengedit rajah versi model ini (tampilan multi-model)',
   'aiModel.hostPickBadgeAria': 'Host sedang mengedit menggunakan {name}',
-  'autoComplete.conceptMapRealtime': 'Peta konsep menggunakan saran hubungan waktu nyata; membuat tautan untuk menghasilkan',
+  'autoComplete.conceptMapRealtime':
+    'Peta konsep menggunakan saran hubungan waktu nyata; membuat tautan untuk menghasilkan',
   'autoComplete.doubleBubbleNeedBothTopics': 'Harap isi topik kiri dan kanan sebelum membuat',
   'autoComplete.doubleBubbleTopicPair': '{left} dan {right}',
   'autoComplete.enterTopicFirst': 'Sila masukkan konten topik terlebih dahulu',
@@ -52,15 +58,18 @@ export default {
   'conceptMapPicker.currentFocusQuestion': 'Pertanyaan fokus saat ini',
   'conceptMapPicker.currentRootConcept': 'Konsep akar saat ini',
   'conceptMapPicker.focusAlternativesHint': 'Alternatif ({pageSize} per halaman, tinggi adaptif)',
-  'conceptMapPicker.rootAlternativesHint': 'Alternatif root ({pageSize} per halaman, tinggi adaptif)',
+  'conceptMapPicker.rootAlternativesHint':
+    'Alternatif root ({pageSize} per halaman, tinggi adaptif)',
   'conceptMapPicker.suggestionsEmpty': 'Tiada lagi saran. Tekan = untuk lebih lanjut.',
   'focusQuestion.alternativesAria': 'Pertanyaan fokus alternatif',
   'focusQuestion.cannotReadStream': 'Tidak boleh membaca aliran saran',
   'focusQuestion.confirm': 'Konfirmasikan dan buka kanvas',
   'focusQuestion.emptyOwn': '(kosong)',
-  'focusQuestion.help': 'Pertanyaan fokus adalah masalah spesifik yang ditangani peta Anda. Hal ini menetapkan cakupan—untuk peta tentang “air”, contohnya adalah “Bagaimana siklus air di Bumi?” atau “Apa sifat fisik air?”',
+  'focusQuestion.help':
+    'Pertanyaan fokus adalah masalah spesifik yang ditangani peta Anda. Hal ini menetapkan cakupan—untuk peta tentang “air”, contohnya adalah “Bagaimana siklus air di Bumi?” atau “Apa sifat fisik air?”',
   'focusQuestion.loadMoreFailed': 'Tidak boleh memuat lebih banyak',
-  'focusQuestion.loginHint': 'Log masuk untuk memvalidasi dengan AI dan mendapatkan saran. Anda masih dapat memasukkan pertanyaan dan melanjutkan.',
+  'focusQuestion.loginHint':
+    'Log masuk untuk memvalidasi dengan AI dan mendapatkan saran. Anda masih dapat memasukkan pertanyaan dan melanjutkan.',
   'focusQuestion.needValidate': 'Jalankan pemeriksaan AI atau lewati AI terlebih dahulu',
   'focusQuestion.networkError': 'Ralat rangkaian',
   'focusQuestion.noResult': 'Tidak ada hasil',
@@ -69,34 +78,45 @@ export default {
   'focusQuestion.placeholder': 'Ketik pertanyaan fokus Anda…',
   'focusQuestion.skip': 'Melewati',
   'focusQuestion.suggestionsEmpty': 'Tiada lagi saran. Tekan = untuk mengambil kumpulan lainnya.',
-  'focusQuestion.suggestionsHint': 'Alternatif (5 per halaman: − prev, = next; at last page = memuat lebih banyak)',
+  'focusQuestion.suggestionsHint':
+    'Alternatif (5 per halaman: − prev, = next; at last page = memuat lebih banyak)',
   'focusQuestion.suggestionsRequestFailed': 'Permintaan saran gagal',
-  'focusQuestion.title': 'Mode standar · Pertanyaan fokus apa yang harus dijawab oleh peta konsep ini?',
+  'focusQuestion.title':
+    'Mode standar · Pertanyaan fokus apa yang harus dijawab oleh peta konsep ini?',
   'focusQuestion.tooShort': 'Sila masukkan pertanyaan fokus singkat',
   'focusQuestion.validate': 'Pemeriksaan AI',
   'focusQuestion.validationRequestFailed': 'Permintaan validasi gagal',
   'focusQuestion.weakLabel': 'Lemah',
-  'mindmate.backupServerNotice': 'Pelayan mesej utama ada masalah, jadi anda berada di pelayan sandaran. Sila kembali dalam beberapa minit untuk mendapatkan semula perbualan.',
-  'mindmate.mainServerDownRetry': 'Pelayan pemesejan utama mungkin tidak tersedia. Sila cuba lagi dan pelayan sandaran akan digunakan secara automatik.',
-  'mindmate.backupServerFailed': 'Pelayan sandaran juga tidak selesai membalas. Sila cuba lagi kemudian.',
+  'mindmate.backupServerNotice':
+    'Pelayan mesej utama ada masalah, jadi anda berada di pelayan sandaran. Sila kembali dalam beberapa minit untuk mendapatkan semula perbualan.',
+  'mindmate.mainServerDownRetry':
+    'Pelayan pemesejan utama mungkin tidak tersedia. Sila cuba lagi dan pelayan sandaran akan digunakan secara automatik.',
+  'mindmate.backupServerFailed':
+    'Pelayan sandaran juga tidak selesai membalas. Sila cuba lagi kemudian.',
   'mindmate.networkRetry': 'Keabnormalan rangkaian, sila semak rangkaian dan cuba lagi.',
   'mindmate.replyCutOff': 'Balas terganggu, sila cuba lagi.',
   'mindmate.serviceRetry': 'Permintaan ini tidak diselesaikan. Sila cuba lagi.',
   'mindmate.noReply': 'Tiada balasan diterima. Sila cuba lagi.',
-  'mindmate.defaultSuggestion1': 'Konflik kognitif apa yang dapat saya rancang untuk pelajaran jajaran genjang?',
-  'mindmate.defaultSuggestion10': 'Bagaimana cara menggunakan pengajaran situasional di kelas sejarah?',
-  'mindmate.defaultSuggestion11': 'Masalah keamanan apa yang harus diperhatikan dalam eksperimen fisika?',
-  'mindmate.defaultSuggestion12': 'Bagaimana merancang pekerjaan rumah yang sesuai dengan tingkat kognitif siswa?',
+  'mindmate.defaultSuggestion1':
+    'Konflik kognitif apa yang dapat saya rancang untuk pelajaran jajaran genjang?',
+  'mindmate.defaultSuggestion10':
+    'Bagaimana cara menggunakan pengajaran situasional di kelas sejarah?',
+  'mindmate.defaultSuggestion11':
+    'Masalah keamanan apa yang harus diperhatikan dalam eksperimen fisika?',
+  'mindmate.defaultSuggestion12':
+    'Bagaimana merancang pekerjaan rumah yang sesuai dengan tingkat kognitif siswa?',
   'mindmate.defaultSuggestion2': 'Bantu saya membuat rencana pelajaran untuk respirasi seluler.',
   'mindmate.defaultSuggestion3': 'Kesalahpahaman apa yang dimiliki siswa tentang gravitasi?',
   'mindmate.defaultSuggestion4': 'Bagaimana merancang sesi pembelajaran kelompok yang efektif?',
   'mindmate.defaultSuggestion5': 'Bagaimana cara meningkatkan keterampilan inkuiri ilmiah siswa?',
   'mindmate.defaultSuggestion6': 'Apa saja metode inovatif untuk pengajaran membaca?',
-  'mindmate.defaultSuggestion7': 'Bagaimana menghubungkan konsep matematika dengan kehidupan nyata?',
+  'mindmate.defaultSuggestion7':
+    'Bagaimana menghubungkan konsep matematika dengan kehidupan nyata?',
   'mindmate.defaultSuggestion8': 'Bagaimana cara mengembangkan keterampilan berfikir kritis?',
   'mindmate.defaultSuggestion9': 'Apa strategi efektif untuk pengajaran mendengarkan?',
   'mindmate.canvasSuggestion1': 'Bagaimanakah anda mengajar gambar rajah ini kepada pelajar?',
-  'mindmate.canvasSuggestion2': 'Apakah pautan pengajaran yang boleh direka bentuk dengan rajah ini?',
+  'mindmate.canvasSuggestion2':
+    'Apakah pautan pengajaran yang boleh direka bentuk dengan rajah ini?',
   'mindmate.canvasSuggestion3': 'Nilaikan imej ini',
   'mindmate.historyTitle': 'Sejarah Perbualan',
   'mindmate.imagePreview': 'Pratinjau Gambar',
@@ -105,10 +125,12 @@ export default {
   'mindmate.input.attachFile': 'Lampirkan berkas',
   'mindmate.input.dropHint': 'Keluarkan untuk memuat naik fail',
   'mindmate.input.unsupportedFile': 'Hanya menyokong imej, Word, PDF atau PPT',
-  'mindmate.input.docNotSupported': 'Format .doc belum disokong lagi. Sila tukar fail kepada .docx sebelum memuat naik.',
+  'mindmate.input.docNotSupported':
+    'Format .doc belum disokong lagi. Sila tukar fail kepada .docx sebelum memuat naik.',
   'mindmate.input.fileTooLarge': 'Fail terlalu besar, saiz maksimum ialah {limit}MB',
   'mindmate.input.placeholder': 'Ketik pertanyaan Anda...',
-  'mindmate.input.canvasPlaceholder': 'Jika anda bertanya soalan tentang ikon, sila tukar kepada maklumat ikon "Sertakan".',
+  'mindmate.input.canvasPlaceholder':
+    'Jika anda bertanya soalan tentang ikon, sila tukar kepada maklumat ikon "Sertakan".',
   'mindmate.newChat': 'Sembang Baru',
   'mindmate.goHome': 'Kembali ke Halaman Utama MindMate',
   'mindmate.otherModules': 'Modul lainnya',
@@ -121,16 +143,26 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'Ini adalah gambar rajah.',
-  'mindmate.diagramContext.purpose.circle_map': 'Gambar rajah bulatan digunakan untuk membangunkan perkaitan di sekeliling perkataan pusat.',
-  'mindmate.diagramContext.purpose.bubble_map': 'Carta buih digunakan untuk menerangkan ciri-ciri sesuatu objek.',
-  'mindmate.diagramContext.purpose.double_bubble_map': 'Carta gelembung berganda digunakan untuk membandingkan persamaan dan perbezaan antara dua perkara.',
-  'mindmate.diagramContext.purpose.tree_map': 'Gambar rajah pokok digunakan untuk mengelaskan sesuatu mengikut kriteria.',
-  'mindmate.diagramContext.purpose.brace_map': 'Gambar rajah kurungan digunakan untuk memecahkan keseluruhan kepada bahagian komponennya.',
-  'mindmate.diagramContext.purpose.flow_map': 'Carta alir digunakan untuk menyenaraikan langkah-langkah proses dalam urutan.',
-  'mindmate.diagramContext.purpose.multi_flow_map': 'Carta alir kompleks digunakan untuk menganalisis sebab dan akibat sesuatu peristiwa.',
-  'mindmate.diagramContext.purpose.bridge_map': 'Gambar rajah jambatan digunakan untuk menggambarkan hubungan menggunakan satu set analogi.',
-  'mindmate.diagramContext.purpose.concept_map': 'Peta konsep digunakan untuk menyusun konsep dan hubungan antara konsep ke dalam struktur pengetahuan.',
-  'mindmate.diagramContext.purpose.mindmap': 'Peta minda digunakan untuk mengembangkan ke luar daripada topik utama.',
+  'mindmate.diagramContext.purpose.circle_map':
+    'Gambar rajah bulatan digunakan untuk membangunkan perkaitan di sekeliling perkataan pusat.',
+  'mindmate.diagramContext.purpose.bubble_map':
+    'Carta buih digunakan untuk menerangkan ciri-ciri sesuatu objek.',
+  'mindmate.diagramContext.purpose.double_bubble_map':
+    'Carta gelembung berganda digunakan untuk membandingkan persamaan dan perbezaan antara dua perkara.',
+  'mindmate.diagramContext.purpose.tree_map':
+    'Gambar rajah pokok digunakan untuk mengelaskan sesuatu mengikut kriteria.',
+  'mindmate.diagramContext.purpose.brace_map':
+    'Gambar rajah kurungan digunakan untuk memecahkan keseluruhan kepada bahagian komponennya.',
+  'mindmate.diagramContext.purpose.flow_map':
+    'Carta alir digunakan untuk menyenaraikan langkah-langkah proses dalam urutan.',
+  'mindmate.diagramContext.purpose.multi_flow_map':
+    'Carta alir kompleks digunakan untuk menganalisis sebab dan akibat sesuatu peristiwa.',
+  'mindmate.diagramContext.purpose.bridge_map':
+    'Gambar rajah jambatan digunakan untuk menggambarkan hubungan menggunakan satu set analogi.',
+  'mindmate.diagramContext.purpose.concept_map':
+    'Peta konsep digunakan untuk menyusun konsep dan hubungan antara konsep ke dalam struktur pengetahuan.',
+  'mindmate.diagramContext.purpose.mindmap':
+    'Peta minda digunakan untuk mengembangkan ke luar daripada topik utama.',
   'mindmate.diagramContext.field.center': 'Perkataan tengah: {text}',
   'mindmate.diagramContext.field.topic': 'Subjek: {text}',
   'mindmate.diagramContext.field.whole': 'Keseluruhan: {text}',
@@ -160,13 +192,17 @@ export default {
   'mindmate.openInCanvas': 'Edit di kanvas',
   'mindmate.openCanvasFailed': 'Tidak boleh membuka rajah di kanvas.',
   'mindmate.openCanvasLoginRequired': 'Log masuk untuk membuka rajah ini di kanvas.',
-  'mindmate.openCanvasNoLibraryId': 'Rajah tidak disimpan ke perpustakaan Anda. Log masuk dan coba lagi.',
-  'mindmate.openCanvasSaveRetry': 'Tidak boleh menyimpan rajah ini ke perpustakaan Anda secara otomatis. Diperbarui; hubungi administrator Anda jika masalah terus berlanjut.',
+  'mindmate.openCanvasNoLibraryId':
+    'Rajah tidak disimpan ke perpustakaan Anda. Log masuk dan coba lagi.',
+  'mindmate.openCanvasSaveRetry':
+    'Tidak boleh menyimpan rajah ini ke perpustakaan Anda secara otomatis. Diperbarui; hubungi administrator Anda jika masalah terus berlanjut.',
   'mindmate.openCanvasSwitchTitle': 'Beralih rajah',
-  'mindmate.openCanvasSwitchBody': 'Buka “{target}” di kanvas? Rajah saat ini adalah “{current}”. Perubahan yang belum disimpan pada kanvas saat ini mungkin hilang.',
+  'mindmate.openCanvasSwitchBody':
+    'Buka “{target}” di kanvas? Rajah saat ini adalah “{current}”. Perubahan yang belum disimpan pada kanvas saat ini mungkin hilang.',
   'mindmate.openCanvasSwitchOk': 'Membuka',
   'mindmate.diagramLibraryFull': 'Perpustakaan rajah penuh. Padam rajah lama dan coba lagi.',
-  'mindmate.diagramPreviewExpired': 'Pratinjau ini tidak lagi ada di cache browser Anda—gambar sementara telah dipadam. Ketuk pemberitahuan ini atau gunakan «Edit di kanvas» di bawah untuk membuka rajah.',
+  'mindmate.diagramPreviewExpired':
+    'Pratinjau ini tidak lagi ada di cache browser Anda—gambar sementara telah dipadam. Ketuk pemberitahuan ini atau gunakan «Edit di kanvas» di bawah untuk membuka rajah.',
   'mindmate.tooltip.copy': 'Menyalin',
   'mindmate.tooltip.dislike': 'Benci',
   'mindmate.tooltip.edit': 'Sunting',
@@ -175,16 +211,22 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'Membagikan',
   'mindmate.exportWordTemplate': 'Eksport templat Word',
-  'mindmate.tooltip.exportWordTemplate': 'Eksport mengikut templat reka bentuk pengajaran bilik darjah pembangunan pemikiran Universiti Normal Beijing',
+  'mindmate.tooltip.exportWordTemplate':
+    'Eksport mengikut templat reka bentuk pengajaran bilik darjah pembangunan pemikiran Universiti Normal Beijing',
   'mindmate.exportWordTemplateOk': 'Word Design Instructional telah dieksport',
-  'mindmate.exportWordTemplateStarted': 'Reka bentuk pengajaran Word sedang dijana dan akan dimuat turun secara automatik selepas selesai (anda boleh meninggalkan halaman ini)',
+  'mindmate.exportWordTemplateStarted':
+    'Reka bentuk pengajaran Word sedang dijana dan akan dimuat turun secara automatik selepas selesai (anda boleh meninggalkan halaman ini)',
   'mindmate.exportWordTemplateFail': 'Gagal mengeksport templat Word, sila cuba lagi',
-  'mindmate.exportWordTemplateFailNotFlagged': 'Balasan ini tidak boleh dieksport sebagai templat Word',
-  'mindmate.exportWordTemplateFailTooLarge': 'Kandungan reka bentuk pengajaran terlalu panjang dan tidak boleh dieksport',
-  'mindmate.exportWordTemplateFailNetwork': 'Keabnormalan rangkaian, muat turun Word belum selesai, sila cuba lagi',
+  'mindmate.exportWordTemplateFailNotFlagged':
+    'Balasan ini tidak boleh dieksport sebagai templat Word',
+  'mindmate.exportWordTemplateFailTooLarge':
+    'Kandungan reka bentuk pengajaran terlalu panjang dan tidak boleh dieksport',
+  'mindmate.exportWordTemplateFailNetwork':
+    'Keabnormalan rangkaian, muat turun Word belum selesai, sila cuba lagi',
   'mindmate.exportWordTemplateFailServer': 'Pelayan gagal menjana Word, sila cuba sebentar lagi.',
   'mindmate.convertToDocument': 'Tukar kepada dokumen',
-  'mindmate.tooltip.convertToDocument': 'Simpan balasan ini sebagai Word dan masukkannya dalam produk penyelidikan',
+  'mindmate.tooltip.convertToDocument':
+    'Simpan balasan ini sebagai Word dan masukkannya dalam produk penyelidikan',
   'mindmate.convertToDocumentOk': 'Sudah termasuk produk',
   'mindmate.untitled': 'Tanpa tajuk',
   'mindmate.greetMorning': 'Selamat pagi, cikgu {name}',
@@ -192,7 +234,8 @@ export default {
   'mindmate.greetEvening': 'Selamat petang, cikgu {name}',
   'mindmate.welcomeLead': 'Saya {agentName}, rakan kongsi pengajaran dan penyelidikan anda',
   'mindmate.welcome': 'Halo {username}, saya {agentName}, rekan pengajar berfikir Anda',
-  'mindmate.welcomeSubtitle': 'Platform penelitian pengajaran virtual AI — berfikir di mana saja, kapan saja',
+  'mindmate.welcomeSubtitle':
+    'Platform penelitian pengajaran virtual AI — berfikir di mana saja, kapan saja',
   'aiBrainstorm.bridgeAnalogy': 'Analogi',
   'aiBrainstorm.bridgeSource': 'Sumber',
   'aiBrainstorm.cancel': 'Membatalkan',
@@ -203,14 +246,16 @@ export default {
   'aiBrainstorm.error.couldNotGenerateBranches': 'Tidak boleh menghasilkan cabang',
   'aiBrainstorm.error.createDiagramFirst': 'Sila buat rajahnya terlebih dahulu',
   'aiBrainstorm.error.enterTopicText': 'Sila masukkan teks untuk simpul topik',
-  'aiBrainstorm.error.replacePlaceholder': 'Sila masukkan topik sebenarnya, ganti placeholder default',
+  'aiBrainstorm.error.replacePlaceholder':
+    'Sila masukkan topik sebenarnya, ganti placeholder default',
   'aiBrainstorm.fallbackTopicA': 'Topik A',
   'aiBrainstorm.fallbackTopicB': 'Topik B',
   'aiBrainstorm.finish': 'Menyelesaikan',
   'aiBrainstorm.generatingIdeas': 'Menghasilkan ide...',
   'aiBrainstorm.generatingProgress': 'Menghasilkan... {count} diterima',
   'aiBrainstorm.helpDimension': 'Pilih tepat 1 dimensi saja, lalu klik Next untuk melanjutkan.',
-  'aiBrainstorm.helpFinish': 'Klik untuk memilih nod, lalu klik Selesai untuk menambahkan ke rajah.',
+  'aiBrainstorm.helpFinish':
+    'Klik untuk memilih nod, lalu klik Selesai untuk menambahkan ke rajah.',
   'aiBrainstorm.helpNext': 'Pilih nod, lalu klik Berikutnya untuk menghasilkan nod tahap kedua.',
   'aiBrainstorm.history.replaceAddNodes': 'Ganti/tambah nod',
   'aiBrainstorm.loadMore': 'Muat lebih banyak',
@@ -268,7 +313,8 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'peta minda',
   'rootConceptModal.addBranchAria': 'Tambahkan cabang',
   'rootConceptModal.addBranchTooltip': 'Tambahkan cabang (hindari duplikat)',
-  'rootConceptModal.helpFooter': 'Setiap tab adalah satu cabang pengetahuan; konsep dapat ditautkan ke akar dan kemudian dihubungkan secara silang. Seret ke kanvas untuk menautkan otomatis ke akar.',
+  'rootConceptModal.helpFooter':
+    'Setiap tab adalah satu cabang pengetahuan; konsep dapat ditautkan ke akar dan kemudian dihubungkan secara silang. Seret ke kanvas untuk menautkan otomatis ke akar.',
   'rootConceptModal.splittingLoading': 'Memisahkan cabang dan menghasilkan konsep…',
   'rootConceptModal.tabTitleRoot': 'Konsep dasar: {text}',
   'rootConceptModal.title': 'Konsep akar',
@@ -278,7 +324,8 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'Ikuti seminar sekolah',
   'mindmate.collabJoinPublicSeminar': 'Ikuti seminar publik',
   'mindmate.collabStartSession': 'Mulakan seminar',
-  'mindmate.collabStartSessionHint': 'Pilih salah satu perbualan bersejarah dan pilih antara di kampus atau kawasan awam.',
+  'mindmate.collabStartSessionHint':
+    'Pilih salah satu perbualan bersejarah dan pilih antara di kampus atau kawasan awam.',
   'mindmate.collabStartSessionScope': 'Skop seminar',
   'mindmate.collabStartSessionOrg': 'Di kampus',
   'mindmate.collabStartSessionPublic': 'awam',
@@ -288,7 +335,8 @@ export default {
   'mindmate.collabLaunchOrg': 'Mulai ruang sembang sekolah',
   'mindmate.collabLaunchNetwork': 'Mulai ruang sembang publik',
   'mindmate.collabLaunchTooltip': 'Mulai ruang sembang',
-  'mindmate.collabLaunchHistoryHint': 'Perbualan semasa akan direkodkan sebagai sejarah sembang kumpulan dan kelihatan kepada ahli.',
+  'mindmate.collabLaunchHistoryHint':
+    'Perbualan semasa akan direkodkan sebagai sejarah sembang kumpulan dan kelihatan kepada ahli.',
   'mindmate.collabChatroomBadge': 'Modus ruang sembang',
   'mindmate.collabSeminarOrg': 'Seminar sekolah',
   'mindmate.collabSeminarPublic': 'Seminar umum',
@@ -311,18 +359,21 @@ export default {
   'mindmate.collabPokeSent': 'Dorongan terkirim',
   'mindmate.collabPokeOffline': 'Mereka muncul offline; kami mengantri dorongan jika memungkinkan',
   'mindmate.collabPokeFailed': 'Tidak boleh mengirim dorongan',
-  'mindmate.collabInputPlaceholder': 'Kirim pesan, atau gunakan {\'@\'}MindMate untuk bertanya AI…',
+  'mindmate.collabInputPlaceholder': "Kirim pesan, atau gunakan {'@'}MindMate untuk bertanya AI…",
   'mindmate.collabRecipientTabsLabel': 'Penerima pesan',
   'mindmate.collabRecipientAll': 'Untuk semua',
   'mindmate.collabInputPlaceholderMindmate': 'Tanyakan pada AI…',
   'mindmate.collabInputPlaceholderAll': 'Kirim pesan kepada guru di ruangan ini…',
-  'mindmate.collabInputPlaceholderSeminar': 'Hantar mesej atau {\'@\'}{agentName}',
-  'mindmate.collabInputHint': 'Pesan biasa hanya terlihat guru; {\'@\'}MindMate memicu AI (perbualan bersama)',
+  'mindmate.collabInputPlaceholderSeminar': "Hantar mesej atau {'@'}{agentName}",
+  'mindmate.collabInputHint':
+    "Pesan biasa hanya terlihat guru; {'@'}MindMate memicu AI (perbualan bersama)",
   'mindmate.collabSharedPanelTitle': 'Bergabunglah dengan ruang sembang',
-  'mindmate.collabSharedCodeHint': 'Masukkan kode undangan (xxx-xxx) untuk bergabung ke chatroom MindMate bersama.',
+  'mindmate.collabSharedCodeHint':
+    'Masukkan kode undangan (xxx-xxx) untuk bergabung ke chatroom MindMate bersama.',
   'mindmate.collabStartOrg': 'Mulai ruang organisasi',
   'mindmate.collabStartNetwork': 'Mulai & bagikan kode',
-  'mindmate.collabJoinByCode': 'Masukkan kode undangan 6 karakter untuk bergabung ke ruang MindMate bersama.',
+  'mindmate.collabJoinByCode':
+    'Masukkan kode undangan 6 karakter untuk bergabung ke ruang MindMate bersama.',
   'mindmate.collabParticipants': 'peserta',
   'mindmate.collabNoOrgSessions': 'Tidak ada ruang organisasi yang aktif',
   'mindmate.collabStarted': 'Ruang kolaborasi dimulai',
@@ -347,12 +398,14 @@ export default {
   'mindmate.collabJoining': 'Bergabung dengan ruang kolaborasi…',
   'mindmate.seminar.transcriptLoading': 'Loading seminar messages, please wait',
   'mindmate.seminar.transcriptLoadProgress': '{loaded}/{total} messages loading, please wait',
-  'mindmate.collabNotConnected': 'Tidak ada hubungannya dengan seminar. Harap tunggu dan coba lagi.',
+  'mindmate.collabNotConnected':
+    'Tidak ada hubungannya dengan seminar. Harap tunggu dan coba lagi.',
   'mindmate.collabReconnecting': 'Koneksi terputus. Menghubungkan kembali…',
   'mindmate.collabConnectionLost': 'Terputus dari seminar',
   'mindmate.collabConnectionClosed': 'Koneksi ditutup',
   'mindmate.collabConnectionClosedReason': 'Koneksi seminar ditutup: {reason}',
-  'mindmate.collabReconnectFailed': 'Tidak boleh terhubung kembali ke seminar. Harap segarkan halaman.',
+  'mindmate.collabReconnectFailed':
+    'Tidak boleh terhubung kembali ke seminar. Harap segarkan halaman.',
   'mindmate.collabErrorRoomClosed': 'Seminar telah berakhir. Pesan Anda tidak terkirim.',
   'mindmate.collabErrorRateLimit': 'Anda mengirim pesan terlalu cepat. Harap tunggu.',
   'mindmate.collabErrorContentTooLong': 'Pesan terlalu panjang. Tolong persingkat.',
@@ -371,13 +424,15 @@ export default {
   'mindmate.collabSavedLibraryTitle': 'Seminar yang disimpan',
   'mindmate.collabSavedReadOnly': 'Seminar telah tamat, dan perbualan penuh ada di bawah.',
   'mindmate.collabSavedOpenFailed': 'Tidak dapat membuka seminar yang disimpan',
-  'mindmate.collabSavedTruncated': 'Perbualan lebih panjang, transkrip terbaharu ditunjukkan di sini.',
+  'mindmate.collabSavedTruncated':
+    'Perbualan lebih panjang, transkrip terbaharu ditunjukkan di sini.',
   'mindmate.collabSavedRenameTitle': 'Namakan semula bengkel',
   'mindmate.collabSavedRenamePrompt': 'Masukkan nama seminar baharu',
   'mindmate.collabSavedRenamed': 'dinamakan semula',
   'mindmate.collabSavedRenameFailed': 'Nama semula gagal, sila cuba lagi kemudian',
   'mindmate.collabSavedDeleteTitle': 'Padam seminar',
-  'mindmate.collabSavedDeleteConfirm': 'Adakah anda pasti mahu memadamkan seminar ini? Tindakan ini tidak boleh dibuat asal.',
+  'mindmate.collabSavedDeleteConfirm':
+    'Adakah anda pasti mahu memadamkan seminar ini? Tindakan ini tidak boleh dibuat asal.',
   'mindmate.collabSavedDeleted': 'Dipadamkan',
   'mindmate.collabSavedDeleteFailed': 'Pemadaman gagal, sila cuba lagi kemudian',
   'mindmate.collabSavedPinFailed': 'Tidak dapat mengemas kini pin, sila cuba sebentar lagi.',
@@ -388,7 +443,9 @@ export default {
   'mindmate.home.modeDialogue': 'Mulakan perbualan',
   'mindmate.home.modeSeminar': 'Perbincangan sembang kumpulan',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
-  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.home.seminarDemoShortLabel': 'Demo',
+  'mindmate.seminarDemo.readonly':
+    'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Masuk topik seminar',
   'mindmate.home.seminarSuggestLabel': 'Anda boleh mula seperti ini:',
   'mindmate.home.seminarSuggestStart': 'Memulakan pengajaran dan penyelidikan di kampus',
@@ -414,8 +471,10 @@ export default {
   'mindmate.home.brief.participants': 'Peserta',
   'mindmate.home.brief.visibilityOrg': 'Pengajaran dan penyelidikan di kampus',
   'mindmate.home.brief.visibilityNetwork': 'Pengajaran dan penyelidikan merentas sekolah',
-  'mindmate.home.brief.orgHint': 'Ahli sekolah tidak perlu bersetuju. Setelah dihidupkan, mereka akan muncul secara langsung dalam pengajaran dan penyelidikan sejarah masing-masing.',
-  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint':
+    'Ahli sekolah tidak perlu bersetuju. Setelah dihidupkan, mereka akan muncul secara langsung dalam pengajaran dan penyelidikan sejarah masing-masing.',
+  'mindmate.home.brief.networkHint':
+    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'Tiada tugasan peranan lagi',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'Tiada orang yang sepadan',
@@ -434,16 +493,22 @@ export default {
   'mindmate.home.brief.orgSearch': 'Organisasi carian',
   'mindmate.home.brief.orgSelectAll': 'Pilih semua',
   'mindmate.home.brief.orgClearAll': 'Jelas',
-  'mindmate.home.brief.orgInviteHint': 'Saring organisasi lain dan tandai kotak jemputan guru, dan sertai selepas pihak lain bersetuju.',
-  'mindmate.home.brief.orgListEmpty': 'Pada masa ini tiada organisasi untuk ditapis, sila cuba sebentar lagi.',
-  'mindmate.home.brief.phoneInviteHint': 'Masukkan nombor telefon bimbit berdaftar pihak lain untuk mencari dan menyemak jemputan. Pihak lain bersetuju untuk menyertai.',
-  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.orgInviteHint':
+    'Saring organisasi lain dan tandai kotak jemputan guru, dan sertai selepas pihak lain bersetuju.',
+  'mindmate.home.brief.orgListEmpty':
+    'Pada masa ini tiada organisasi untuk ditapis, sila cuba sebentar lagi.',
+  'mindmate.home.brief.phoneInviteHint':
+    'Masukkan nombor telefon bimbit berdaftar pihak lain untuk mencari dan menyemak jemputan. Pihak lain bersetuju untuk menyertai.',
+  'mindmate.home.brief.inviteCodeHint':
+    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'Hasilkan kod jemputan',
   'mindmate.home.brief.inviteCodeRefresh': 'Tukar satu lagi',
   'mindmate.home.brief.inviteCopyMessage': 'Salin teks jemputan',
-  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText':
+    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'Teks jemputan telah disalin',
-  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart':
+    'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'Pilih ahli',
   'mindmate.home.brief.memberSelected': '{count} selected',
   'mindmate.home.brief.memberSelectedEmpty': 'Pilih ahli yang anda ingin jemput dari sebelah kiri',
@@ -460,13 +525,15 @@ export default {
   'mindmate.home.brief.roleAssign': 'Tugasan peranan',
   'mindmate.home.brief.role.leader': 'Ketua pasukan',
   'mindmate.home.brief.transferLeaderTitle': 'Pemindahan ketua pasukan',
-  'mindmate.home.brief.transferLeaderConfirm': 'Sahkan untuk memindahkan ketua pasukan kepada "{name}"? Selepas pemindahan, anda akan kehilangan hak untuk menamatkan seminar, menukar peranan dan mengeluarkan ahli.',
+  'mindmate.home.brief.transferLeaderConfirm':
+    'Sahkan untuk memindahkan ketua pasukan kepada "{name}"? Selepas pemindahan, anda akan kehilangan hak untuk menamatkan seminar, menukar peranan dan mengeluarkan ahli.',
   'mindmate.home.brief.role.leadPrep': 'orang sandaran utama',
   'mindmate.home.brief.role.coPrep': 'Penyokong',
   'mindmate.home.brief.role.expert': 'pakar',
   'mindmate.home.brief.role.researcher': 'Felo Pengajaran dan Penyelidik',
   'mindmate.home.brief.role.observer': 'Perhatikan dan pelajari',
-  'mindmate.home.brief.role.observerHint': 'Hanya memerhati, tidak mengambil bahagian dalam perbincangan',
+  'mindmate.home.brief.role.observerHint':
+    'Hanya memerhati, tidak mengambil bahagian dalam perbincangan',
   'mindmate.home.brief.role.none': 'Tidak diperuntukkan',
   'mindmate.home.brief.role.custom': 'Sesuaikan',
   'mindmate.home.brief.role.customAdd': 'Peranan tersuai',
@@ -475,7 +542,8 @@ export default {
   'mindmate.home.brief.resources': 'Penyediaan sumber',
   'mindmate.home.brief.optional': 'Pilihan',
   'mindmate.home.brief.more': 'Lagi tetapan',
-  'mindmate.home.brief.resourceHint': 'Anda boleh memuat naik dokumen atau gambar seperti bahan pengajaran, bahan teori, bahan kes, dll.',
+  'mindmate.home.brief.resourceHint':
+    'Anda boleh memuat naik dokumen atau gambar seperti bahan pengajaran, bahan teori, bahan kes, dll.',
   'mindmate.home.brief.upload': 'Muat naik fail',
   'mindmate.home.brief.skipResources': 'Belum muat naik lagi',
   'mindmate.home.brief.open': 'Mulakan pengajaran dan penyelidikan',
@@ -484,11 +552,13 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'Sila isikan dahulu: {parts}',
   'mindmate.home.memberDialogTitle': 'Pilih guru yang mengambil bahagian',
-  'mindmate.home.memberDialogHint': 'Selepas memilih rakan sekerja, bentuk kumpulan pengajaran dan penyelidikan dan jemput mereka untuk menyertai seminar di kampus ini.',
+  'mindmate.home.memberDialogHint':
+    'Selepas memilih rakan sekerja, bentuk kumpulan pengajaran dan penyelidikan dan jemput mereka untuk menyertai seminar di kampus ini.',
   'mindmate.home.memberDialogConfirm': 'Bentuk kumpulan pengajaran dan penyelidikan',
   'mindmate.home.memberDialogEmpty': 'Tiada rakan sekerja untuk dijemput',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint':
+    'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'Tambah ke',
   'mindmate.home.groupInfo': 'Maklumat kumpulan',
   'mindmate.taskPane.members': 'ahli',
@@ -499,7 +569,8 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'Cari ahli',
   'mindmate.highlights.title': 'Intipati kumpulan',
-  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint':
+    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'Belum ada intipati kumpulan',
   'mindmate.highlights.pin': 'Tetapkan sebagai intipati',
   'mindmate.highlights.added': 'Sudah menyertai intipati kumpulan',
@@ -509,7 +580,8 @@ export default {
   'mindmate.highlights.filterMine': 'Saya menetapkan {n}',
   'mindmate.highlights.locate': 'Cari lokasi sembang',
   'mindmate.highlights.createdBy': 'Dicipta daripada · {name}',
-  'mindmate.highlights.removeHint': 'Hanya pemilik kumpulan dan pentadbir pengajaran dan penyelidikan boleh mengalih keluar mesej penting',
+  'mindmate.highlights.removeHint':
+    'Hanya pemilik kumpulan dan pentadbir pengajaran dan penyelidikan boleh mengalih keluar mesej penting',
   'mindmate.highlights.noticeSetOwn': 'Mesej anda telah ditetapkan sebagai mesej yang ditampilkan',
   'mindmate.highlights.noticeSetOther': 'Mesej {name} ditetapkan sebagai mesej kemuncak',
   'mindmate.highlights.noticeCancelOwn': 'Mesej sorotan anda telah dibatalkan.',
@@ -521,16 +593,19 @@ export default {
   'mindmate.home.memberOffline': 'Luar talian',
   'mindmate.home.renameSeminar': 'Ubah suai nama persatuan pengajaran dan penyelidikan',
   'mindmate.home.renameSeminarPlaceholder': 'Masukkan nama seminar pengajaran',
-  'mindmate.home.renameSeminarSaved': 'Nama persatuan pengajaran dan penyelidikan telah dikemas kini',
+  'mindmate.home.renameSeminarSaved':
+    'Nama persatuan pengajaran dan penyelidikan telah dikemas kini',
   'mindmate.home.renameSeminarFailed': 'Tidak dapat mengemaskini nama seminar pengajaran',
   'mindmate.home.inviteDialogTitle': 'Jemput sertai seminar',
-  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint':
+    'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'Salin pautan jemputan',
   'mindmate.home.inviteCopyCode': 'Salin kod jemputan',
   'mindmate.home.inviteCopied': 'Pautan jemputan disalin',
   'mindmate.home.inviteCodeCopied': 'Kod jemputan telah disalin',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint': 'Muat naik bahan latar belakang yang dikongsi untuk seminar ini supaya semua orang di dalam bilik dapat melihatnya.',
+  'mindmate.folder.hint':
+    'Muat naik bahan latar belakang yang dikongsi untuk seminar ini supaya semua orang di dalam bilik dapat melihatnya.',
   'mindmate.folder.upload': 'Muat naik fail',
   'mindmate.folder.uploaded': 'Sumber yang dikongsi telah ditambah',
   'mindmate.shelf.archive': 'Arkib',
@@ -546,9 +621,12 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} mengalih keluar "{title}" daripada produk',
   'mindmate.shelf.noticeRemovedResourceOwn': 'Anda mengalih keluar "{title}" daripada sumber',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} mengalih keluar "{title}" daripada sumber',
-  'mindmate.seminar.spectatorLead': 'Anda memerhati dan belajar. Anda boleh menonton perbincangan, membuka bahan dan menyimpan gambar orang lain ke kanvas anda sendiri.',
-  'mindmate.seminar.spectatorLimit': 'Tidak boleh bercakap, membalas, memuat naik, memuat turun, memetik atau menjemput.',
-  'mindmate.seminar.spectatorFiles': 'Ia boleh dibuka untuk tontonan, tetapi tidak boleh dimuat turun atau diubah suai.',
+  'mindmate.seminar.spectatorLead':
+    'Anda memerhati dan belajar. Anda boleh menonton perbincangan, membuka bahan dan menyimpan gambar orang lain ke kanvas anda sendiri.',
+  'mindmate.seminar.spectatorLimit':
+    'Tidak boleh bercakap, membalas, memuat naik, memuat turun, memetik atau menjemput.',
+  'mindmate.seminar.spectatorFiles':
+    'Ia boleh dibuka untuk tontonan, tetapi tidak boleh dimuat turun atau diubah suai.',
   'mindmate.highlights.export': 'kongsi',
   'mindmate.highlights.exportAll': 'Kongsi semua',
   'mindmate.highlights.exportPick': 'Pilih untuk berkongsi',
@@ -587,10 +665,12 @@ export default {
   'mindmate.artifacts.diagramFallback': 'Graf MindGraph',
   'mindmate.docViewer.title': 'Pratonton dokumen',
   'mindmate.docViewer.download': 'muat turun',
-  'mindmate.docViewer.unsupported': 'Format fail ini tidak menyokong pratonton dalam talian pada masa ini, sila muat turun dan lihatnya.',
+  'mindmate.docViewer.unsupported':
+    'Format fail ini tidak menyokong pratonton dalam talian pada masa ini, sila muat turun dan lihatnya.',
   'mindmate.docViewer.loadFailed': 'Tidak dapat membuka fail',
   'mindmate.docViewer.converting': 'Menukar dokumen untuk bacaan...',
-  'mindmate.docViewer.convertFailed': 'Penukaran dokumen gagal, sila cuba lagi kemudian atau muat turun dan lihat',
+  'mindmate.docViewer.convertFailed':
+    'Penukaran dokumen gagal, sila cuba lagi kemudian atau muat turun dan lihat',
   'mindmate.docViewer.cite': 'sebut harga',
   'mindmate.docViewer.cited': 'Kotak input telah ditambah dan akan disertakan semasa menghantar.',
   'mindmate.docViewer.fullscreen': 'skrin penuh',
@@ -602,10 +682,12 @@ export default {
   'mindmate.folder.pin': 'pin ke atas',
   'mindmate.folder.unpin': 'Nyahsemat',
   'mindmate.folder.delete': 'padam',
-  'mindmate.folder.deleteConfirm': 'Adakah anda pasti mahu memadamkan "{name}"? Ia tidak boleh dipulihkan selepas pemadaman.',
+  'mindmate.folder.deleteConfirm':
+    'Adakah anda pasti mahu memadamkan "{name}"? Ia tidak boleh dipulihkan selepas pemadaman.',
   'mindmate.composer.more': 'Lagi',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint': 'Masukkan arahan untuk menjana peta minda, seperti: bandingkan dengan carta buih berganda...',
+  'mindmate.composer.mindgraphHint':
+    'Masukkan arahan untuk menjana peta minda, seperti: bandingkan dengan carta buih berganda...',
   'mindmate.composer.mindmateTagHint': 'Mesej seterusnya akan dihantar kepada MindMate',
   'mindmate.composer.voice': 'rekod temu bual',
   'mindmate.composer.voiceMessage': 'Tahan untuk bercakap',
@@ -618,7 +700,8 @@ export default {
   'mindmate.composer.voiceFailed': 'Tidak dapat menggunakan mikrofon',
   'mindmate.faceChat.title': 'Rakam pengajaran dan penyelidikan secara bersemuka di luar talian',
   'mindmate.faceChat.subtitle': 'Kenal pasti rakan sekerja bercakap dan kongsi rekod temu duga',
-  'mindmate.faceChat.scenes': 'Sesuai untuk pengajaran dan mesyuarat kumpulan penyelidikan, seminar penyediaan pelajaran, dan pendengaran dan penilaian kuliah',
+  'mindmate.faceChat.scenes':
+    'Sesuai untuk pengajaran dan mesyuarat kumpulan penyelidikan, seminar penyediaan pelajaran, dan pendengaran dan penilaian kuliah',
   'mindmate.faceChat.start': 'Mula merakam',
   'mindmate.faceChat.generate': 'Hasilkan ringkasan',
   'mindmate.faceChat.saveFailed': 'Tidak dapat menyimpan sejarah temu duga',
@@ -713,14 +796,16 @@ export default {
   'mindmate.summary.collapse': 'dekat',
   'mindmate.summary.share': 'Kongsi sebagai imej',
   'mindmate.summary.kept': 'Sudah ditinggalkan pada mesin ini',
-  'mindmate.summary.editHint': 'Setiap lajur boleh ditukar selepas generasi. Lajur kosong tidak akan muncul dalam minit yang dikeluarkan.',
+  'mindmate.summary.editHint':
+    'Setiap lajur boleh ditukar selepas generasi. Lajur kosong tidak akan muncul dalam minit yang dikeluarkan.',
   'mindmate.summary.pickHint': 'Pilih julat mesej untuk disertakan dalam minit',
   'mindmate.summary.allHint': 'Ringkaskan semua mesej dalam perbualan ini',
   'mindmate.summary.sinceHint': 'Hanya agregat mesej baharu sejak minit terakhir dikeluarkan',
   'mindmate.summary.highlightsHint': 'Hanya mesej agregat yang ditandakan sebagai penting',
   'mindmate.summary.partHint': 'Pilih mesej yang ingin anda sertakan secara manual',
   'mindmate.summary.previewTitle': 'Pratonton minit',
-  'mindmate.summary.previewHint': 'Setiap lajur boleh diklik untuk mengedit, dan kemudian pilih destinasi selepas membuat perubahan.',
+  'mindmate.summary.previewHint':
+    'Setiap lajur boleh diklik untuk mengedit, dan kemudian pilih destinasi selepas membuat perubahan.',
   'mindmate.summary.covered': 'Masa perlindungan',
   'mindmate.summary.range': 'skop',
   'mindmate.summary.edit': 'edit',
@@ -743,12 +828,15 @@ export default {
   'mindmate.summary.host': 'tuan rumah',
   'mindmate.summary.shareShort': 'kongsi',
   'mindmate.summary.export': 'Eksport',
-  'mindmate.summary.prompt': 'Sila tulis ringkasan perbualan berdasarkan nota perbincangan di bawah, termasuk kesimpulan, perselisihan faham dan tugasan. Hanya teks ringkasan yang dikeluarkan.',
+  'mindmate.summary.prompt':
+    'Sila tulis ringkasan perbualan berdasarkan nota perbincangan di bawah, termasuk kesimpulan, perselisihan faham dan tugasan. Hanya teks ringkasan yang dikeluarkan.',
   'mindmate.composer.summary': 'Ringkasan perbualan',
   'mindmate.composer.mindgraphPrompt': 'Sila susun perbincangan ini ke dalam peta minda.',
-  'mindmate.composer.summaryPrompt': 'Sila ringkaskan penyelidikan setakat ini: kesimpulan, perbezaan dan tugasan.',
+  'mindmate.composer.summaryPrompt':
+    'Sila ringkaskan penyelidikan setakat ini: kesimpulan, perbezaan dan tugasan.',
   'mindmate.composer.trace': 'Analisis jejak kerjasama',
-  'mindmate.composer.tracePrompt': 'Sila lakukan analisis jejak kolaboratif berdasarkan perbincangan setakat ini: tandai perkara yang telah dikongsi semua orang, di mana perbezaannya, pemahaman yang telah dibina bersama dan isu yang belum diselesaikan.',
+  'mindmate.composer.tracePrompt':
+    'Sila lakukan analisis jejak kolaboratif berdasarkan perbincangan setakat ini: tandai perkara yang telah dikongsi semua orang, di mana perbezaannya, pemahaman yang telah dibina bersama dan isu yang belum diselesaikan.',
   'mindmate.composer.agents': 'ejen',
   'mindmate.composer.plugins': 'pemalam',
   'mindmate.group.membersAdded': 'Dijemput untuk menyertai seminar tersebut',
@@ -767,7 +855,8 @@ export default {
   'nodePalette.error.couldNotGenerateBranches': 'Tidak boleh menghasilkan cabang',
   'nodePalette.error.createDiagramFirst': 'Sila buat rajahnya terlebih dahulu',
   'nodePalette.error.enterTopicText': 'Sila masukkan teks untuk simpul topik',
-  'nodePalette.error.replacePlaceholder': 'Sila masukkan topik sebenarnya, ganti placeholder default',
+  'nodePalette.error.replacePlaceholder':
+    'Sila masukkan topik sebenarnya, ganti placeholder default',
   'nodePalette.fallbackTopicA': 'Topik A',
   'nodePalette.fallbackTopicB': 'Topik B',
   'nodePalette.finish': 'Menyelesaikan',

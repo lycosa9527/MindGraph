@@ -5,7 +5,8 @@
 
 export default {
   'aiModel.conceptAiOff': 'Click to enable AI relationship labels (multi-model)',
-  'aiModel.conceptAiOn': 'Aktiveret: Træk og slip forbindelser vil bruge AI til at generere relationsetiketter',
+  'aiModel.conceptAiOn':
+    'Aktiveret: Træk og slip forbindelser vil bruge AI til at generere relationsetiketter',
   'aiModel.enableAi': 'Aktiver AI',
   'aiModel.label': 'AI model',
   'aiModel.express': 'hurtig',
@@ -24,23 +25,30 @@ export default {
   'aiModel.relationshipsBadge': 'forhold',
   'aiModel.relationshipsTooltip': 'Træk og slip konceptlinjer for at skabe relationer',
   'aiModel.tabFocusBadge': 'Fanefokus',
-  'aiModel.tabFocusTooltip': 'Tryk på Tab, mens du redigerer fokusspørgsmålet; brug derefter de numeriske taster i bunden med − / = Alternativ',
+  'aiModel.tabFocusTooltip':
+    'Tryk på Tab, mens du redigerer fokusspørgsmålet; brug derefter de numeriske taster i bunden med − / = Alternativ',
   'aiModel.tabFocusQuestionBadge': 'Problem med fanefokus',
-  'aiModel.conceptMapFocusQuestionTabTooltip': 'Når du vælger eller redigerer et fokusspørgsmål: Tryk på Tab for at udføre AI-inspektion (du skal først skrive et fokusspørgsmål med indhold og logge på).',
+  'aiModel.conceptMapFocusQuestionTabTooltip':
+    'Når du vælger eller redigerer et fokusspørgsmål: Tryk på Tab for at udføre AI-inspektion (du skal først skrive et fokusspørgsmål med indhold og logge på).',
   'aiModel.tabContentRecBadge': 'Anbefalinger for faneindhold',
   'aiModel.tabRelationshipRecBadge': 'Anbefalet faneforhold',
-  'aiModel.conceptMapConceptTabTooltip': 'Redigeringstilstand (stand-alone koncept): Tryk på Tab for alternativ formulering (emnet er allerede skrevet).',
-  'aiModel.conceptMapRelationshipTabTooltip': 'Redigeringstilstand eller med et kablet koncept valgt (udvælgelsestilstand): Tryk på Tab for alternativer for relationsetiketter.',
+  'aiModel.conceptMapConceptTabTooltip':
+    'Redigeringstilstand (stand-alone koncept): Tryk på Tab for alternativ formulering (emnet er allerede skrevet).',
+  'aiModel.conceptMapRelationshipTabTooltip':
+    'Redigeringstilstand eller med et kablet koncept valgt (udvælgelsestilstand): Tryk på Tab for alternativer for relationsetiketter.',
   'aiModel.tooltip.clickDeselect': 'Klik for at fravælge {name}',
   'aiModel.tooltip.clickSelect': 'Klik for at vælge {name}',
   'aiModel.tooltip.clickSwitch': 'Klik for at skifte til {name} resultater',
   'aiModel.tooltip.generating': '{name} Genererer...',
   'aiModel.tooltip.modelFailed': '{name} Generering mislykkedes',
   'aiModel.tooltip.showingResult': 'Viser i øjeblikket {name} resultater',
-  'aiModel.hostPickBadgeTooltip': 'Husejeren redigerer en illustreret version af denne model (Multiple Model View)',
+  'aiModel.hostPickBadgeTooltip':
+    'Husejeren redigerer en illustreret version af denne model (Multiple Model View)',
   'aiModel.hostPickBadgeAria': 'Husejer bruger {name} Edit',
-  'autoComplete.conceptMapRealtime': 'Konceptkort bruger relationsforslag i realtid. Generer venligst relationer ved at oprette links',
-  'autoComplete.doubleBubbleNeedBothTopics': 'Udfyld venligst venstre og højre emner, før du genererer',
+  'autoComplete.conceptMapRealtime':
+    'Konceptkort bruger relationsforslag i realtid. Generer venligst relationer ved at oprette links',
+  'autoComplete.doubleBubbleNeedBothTopics':
+    'Udfyld venligst venstre og højre emner, før du genererer',
   'autoComplete.doubleBubbleTopicPair': '{left} og {right}',
   'autoComplete.enterTopicFirst': 'Indtast venligst emneindholdet først',
   'autoComplete.generationFailedRetry': 'Generering mislykkedes. Prøv venligst igen',
@@ -51,16 +59,21 @@ export default {
   'autoComplete.selectDiagramType': 'Vælg venligst diagramtype',
   'conceptMapPicker.currentFocusQuestion': 'Aktuelle fokusproblemer',
   'conceptMapPicker.currentRootConcept': 'nuværende rodkoncept',
-  'conceptMapPicker.focusAlternativesHint': 'Alternative fokusspørgsmål ({pageSize} elementer/side, meget adaptive)',
-  'conceptMapPicker.rootAlternativesHint': 'Alternative rodkoncepter ({pageSize} varer/side, meget adaptive)',
-  'conceptMapPicker.suggestionsEmpty': 'Der er i øjeblikket ingen alternativer. Du kan trykke på = for at trække endnu en batch.',
+  'conceptMapPicker.focusAlternativesHint':
+    'Alternative fokusspørgsmål ({pageSize} elementer/side, meget adaptive)',
+  'conceptMapPicker.rootAlternativesHint':
+    'Alternative rodkoncepter ({pageSize} varer/side, meget adaptive)',
+  'conceptMapPicker.suggestionsEmpty':
+    'Der er i øjeblikket ingen alternativer. Du kan trykke på = for at trække endnu en batch.',
   'focusQuestion.alternativesAria': 'Alternative fokusspørgsmål',
   'focusQuestion.cannotReadStream': 'Forslagsstrømmen kunne ikke læses',
   'focusQuestion.confirm': 'Bekræft og indtast lærred',
   'focusQuestion.emptyOwn': '(ikke indtastet endnu)',
-  'focusQuestion.help': 'Fokusspørgsmålet er det specifikke spørgsmål, som begrebskortet forsøger at løse eller besvare. Det definerer begrebskortets domæne og omfang. Hvis du for eksempel bygger et konceptkort om "vand", kan fokusspørgsmålet være "Hvad er vandets kredsløb på jorden?" eller "Hvad er de fysiske egenskaber ved vand?"',
+  'focusQuestion.help':
+    'Fokusspørgsmålet er det specifikke spørgsmål, som begrebskortet forsøger at løse eller besvare. Det definerer begrebskortets domæne og omfang. Hvis du for eksempel bygger et konceptkort om "vand", kan fokusspørgsmålet være "Hvad er vandets kredsløb på jorden?" eller "Hvad er de fysiske egenskaber ved vand?"',
   'focusQuestion.loadMoreFailed': 'Kunne ikke indlæse flere',
-  'focusQuestion.loginHint': 'Log ind for at bruge AI til at undersøge fokusproblemer og få anbefalinger. Du kan stadig indtaste dit spørgsmål først og gå direkte til lærredet.',
+  'focusQuestion.loginHint':
+    'Log ind for at bruge AI til at undersøge fokusproblemer og få anbefalinger. Du kan stadig indtaste dit spørgsmål først og gå direkte til lærredet.',
   'focusQuestion.needValidate': 'Udfyld venligst testen først, eller vælg at springe AI over',
   'focusQuestion.networkError': 'netværksfejl',
   'focusQuestion.noResult': 'Ingen resultater',
@@ -68,31 +81,45 @@ export default {
   'focusQuestion.passLabel': 'passere',
   'focusQuestion.placeholder': 'Indtast dit fokusspørgsmål her...',
   'focusQuestion.skip': 'hoppe over',
-  'focusQuestion.suggestionsEmpty': 'Der er i øjeblikket ingen alternativer. Du kan trykke på = for at trække endnu en batch.',
-  'focusQuestion.suggestionsHint': 'Alternative spørgsmål (5 spørgsmål/side, - forrige side = næste side; sidste side = indlæs mere)',
+  'focusQuestion.suggestionsEmpty':
+    'Der er i øjeblikket ingen alternativer. Du kan trykke på = for at trække endnu en batch.',
+  'focusQuestion.suggestionsHint':
+    'Alternative spørgsmål (5 spørgsmål/side, - forrige side = næste side; sidste side = indlæs mere)',
   'focusQuestion.suggestionsRequestFailed': 'Kunne ikke modtage forslag',
-  'focusQuestion.title': 'Standardmønster · Hvad er fokusspørgsmålet, som dette konceptkort forsøger at besvare?',
+  'focusQuestion.title':
+    'Standardmønster · Hvad er fokusspørgsmålet, som dette konceptkort forsøger at besvare?',
   'focusQuestion.tooShort': 'Indtast venligst mindst et par ord med fokusspørgsmål',
   'focusQuestion.validate': 'AI inspektion',
   'focusQuestion.validationRequestFailed': 'Bekræftelsesanmodning mislykkedes',
   'focusQuestion.weakLabel': 'mislykkedes',
-  'mindmate.backupServerNotice': 'Der er noget galt med den primære beskedserver, så du er på backupserveren. Kom tilbage om et par minutter for at hente samtalen.',
-  'mindmate.mainServerDownRetry': 'Hovedmeddelelsesserveren er muligvis ikke tilgængelig. Prøv igen, og backup-serveren vil automatisk blive brugt.',
-  'mindmate.backupServerFailed': 'Sikkerhedskopieringsserveren var heller ikke færdig med at svare. Prøv venligst igen senere.',
+  'mindmate.backupServerNotice':
+    'Der er noget galt med den primære beskedserver, så du er på backupserveren. Kom tilbage om et par minutter for at hente samtalen.',
+  'mindmate.mainServerDownRetry':
+    'Hovedmeddelelsesserveren er muligvis ikke tilgængelig. Prøv igen, og backup-serveren vil automatisk blive brugt.',
+  'mindmate.backupServerFailed':
+    'Sikkerhedskopieringsserveren var heller ikke færdig med at svare. Prøv venligst igen senere.',
   'mindmate.networkRetry': 'Netværksabnormitet, tjek venligst netværket og prøv igen.',
   'mindmate.replyCutOff': 'Svar afbrudt, prøv venligst igen.',
   'mindmate.serviceRetry': 'Denne anmodning blev ikke gennemført. Prøv venligst igen.',
   'mindmate.noReply': 'Intet svar modtaget. Prøv venligst igen.',
-  'mindmate.defaultSuggestion1': 'Hvilke kognitive konflikter kan udformes i lektionen "Parallelogrammer"?',
-  'mindmate.defaultSuggestion10': 'Hvordan udfører man situationsbestemt undervisning i historieklasse?',
-  'mindmate.defaultSuggestion11': 'Hvilke sikkerhedsspørgsmål skal man være opmærksom på i fysikeksperimentundervisning?',
-  'mindmate.defaultSuggestion12': 'Hvordan designes opgaver, der opfylder elevernes kognitive niveauer?',
-  'mindmate.defaultSuggestion2': 'Hjælp mig venligst med at generere et instruktionsdesign til "Åndedræt".',
+  'mindmate.defaultSuggestion1':
+    'Hvilke kognitive konflikter kan udformes i lektionen "Parallelogrammer"?',
+  'mindmate.defaultSuggestion10':
+    'Hvordan udfører man situationsbestemt undervisning i historieklasse?',
+  'mindmate.defaultSuggestion11':
+    'Hvilke sikkerhedsspørgsmål skal man være opmærksom på i fysikeksperimentundervisning?',
+  'mindmate.defaultSuggestion12':
+    'Hvordan designes opgaver, der opfylder elevernes kognitive niveauer?',
+  'mindmate.defaultSuggestion2':
+    'Hjælp mig venligst med at generere et instruktionsdesign til "Åndedræt".',
   'mindmate.defaultSuggestion3': 'Hvilke misforståelser har eleverne om gravitation?',
   'mindmate.defaultSuggestion4': 'Hvordan designer man en effektiv gruppekooperativ læringsklasse?',
-  'mindmate.defaultSuggestion5': 'Hvordan forbedrer man elevernes videnskabelige undersøgelsesevner?',
-  'mindmate.defaultSuggestion6': 'Hvad er nogle innovative metoder til kinesisk læseundervisning i folkeskolen?',
-  'mindmate.defaultSuggestion7': 'Hvordan forbinder man undervisningen i matematiske begreber med livets virkelighed?',
+  'mindmate.defaultSuggestion5':
+    'Hvordan forbedrer man elevernes videnskabelige undersøgelsesevner?',
+  'mindmate.defaultSuggestion6':
+    'Hvad er nogle innovative metoder til kinesisk læseundervisning i folkeskolen?',
+  'mindmate.defaultSuggestion7':
+    'Hvordan forbinder man undervisningen i matematiske begreber med livets virkelighed?',
   'mindmate.defaultSuggestion8': 'Hvordan udvikler man elevernes kritiske tænkning?',
   'mindmate.defaultSuggestion9': 'Hvad er nogle effektive strategier til at lære engelsk lytning?',
   'mindmate.canvasSuggestion1': 'Hvordan lærer du eleverne dette diagram?',
@@ -105,10 +132,12 @@ export default {
   'mindmate.input.attachFile': 'Upload billeder, Word, PDF eller PPT',
   'mindmate.input.dropHint': 'Slip for at uploade fil',
   'mindmate.input.unsupportedFile': 'Understøtter kun billeder, Word, PDF eller PPT',
-  'mindmate.input.docNotSupported': '.doc-formatet er ikke understøttet endnu. Konverter venligst filen til .docx før upload.',
+  'mindmate.input.docNotSupported':
+    '.doc-formatet er ikke understøttet endnu. Konverter venligst filen til .docx før upload.',
   'mindmate.input.fileTooLarge': 'Filen er for stor, den maksimale størrelse er {limit}MB',
   'mindmate.input.placeholder': 'Indtast venligst dit spørgsmål',
-  'mindmate.input.canvasPlaceholder': 'Hvis du stiller spørgsmål om ikoner, skal du skifte til "Inkluder" ikonoplysninger.',
+  'mindmate.input.canvasPlaceholder':
+    'Hvis du stiller spørgsmål om ikoner, skal du skifte til "Inkluder" ikonoplysninger.',
   'mindmate.newChat': 'Ny samtale',
   'mindmate.goHome': 'Vend tilbage til MindMate-hjemmesiden',
   'mindmate.otherModules': 'Andre funktionelle moduler',
@@ -121,16 +150,26 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'Dette er et diagram.',
-  'mindmate.diagramContext.purpose.circle_map': 'Cirkeldiagrammer bruges til at udvikle associationer omkring et centralt ord.',
-  'mindmate.diagramContext.purpose.bubble_map': 'Boblediagrammer bruges til at beskrive et objekts egenskaber.',
-  'mindmate.diagramContext.purpose.double_bubble_map': 'Dobbeltboblediagrammer bruges til at sammenligne ligheder og forskelle mellem to ting.',
-  'mindmate.diagramContext.purpose.tree_map': 'Trædiagrammer bruges til at klassificere ting efter et kriterium.',
-  'mindmate.diagramContext.purpose.brace_map': 'Bracketdiagrammer bruges til at opdele en helhed i dens bestanddele.',
-  'mindmate.diagramContext.purpose.flow_map': 'Flowdiagrammer bruges til at liste trinene i en proces i rækkefølge.',
-  'mindmate.diagramContext.purpose.multi_flow_map': 'Komplekse flowdiagrammer bruges til at analysere årsagerne og konsekvenserne af en hændelse.',
-  'mindmate.diagramContext.purpose.bridge_map': 'Et brodiagram bruges til at illustrere et forhold ved hjælp af et sæt analogier.',
-  'mindmate.diagramContext.purpose.concept_map': 'Begrebskort bruges til at organisere begreber og relationerne mellem begreber i vidensstrukturer.',
-  'mindmate.diagramContext.purpose.mindmap': 'Mindmaps bruges til at udvide udad fra et centralt emne.',
+  'mindmate.diagramContext.purpose.circle_map':
+    'Cirkeldiagrammer bruges til at udvikle associationer omkring et centralt ord.',
+  'mindmate.diagramContext.purpose.bubble_map':
+    'Boblediagrammer bruges til at beskrive et objekts egenskaber.',
+  'mindmate.diagramContext.purpose.double_bubble_map':
+    'Dobbeltboblediagrammer bruges til at sammenligne ligheder og forskelle mellem to ting.',
+  'mindmate.diagramContext.purpose.tree_map':
+    'Trædiagrammer bruges til at klassificere ting efter et kriterium.',
+  'mindmate.diagramContext.purpose.brace_map':
+    'Bracketdiagrammer bruges til at opdele en helhed i dens bestanddele.',
+  'mindmate.diagramContext.purpose.flow_map':
+    'Flowdiagrammer bruges til at liste trinene i en proces i rækkefølge.',
+  'mindmate.diagramContext.purpose.multi_flow_map':
+    'Komplekse flowdiagrammer bruges til at analysere årsagerne og konsekvenserne af en hændelse.',
+  'mindmate.diagramContext.purpose.bridge_map':
+    'Et brodiagram bruges til at illustrere et forhold ved hjælp af et sæt analogier.',
+  'mindmate.diagramContext.purpose.concept_map':
+    'Begrebskort bruges til at organisere begreber og relationerne mellem begreber i vidensstrukturer.',
+  'mindmate.diagramContext.purpose.mindmap':
+    'Mindmaps bruges til at udvide udad fra et centralt emne.',
   'mindmate.diagramContext.field.center': 'Centralt ord: {text}',
   'mindmate.diagramContext.field.topic': 'Emne: {text}',
   'mindmate.diagramContext.field.whole': 'Samlet: {text}',
@@ -160,13 +199,17 @@ export default {
   'mindmate.openInCanvas': 'Rediger i lærred',
   'mindmate.openCanvasFailed': 'Kan ikke åbne kortet i lærredet.',
   'mindmate.openCanvasLoginRequired': 'Log ind først, før du åbner kortet i lærredet.',
-  'mindmate.openCanvasNoLibraryId': 'Kortet blev ikke gemt i galleriet. Log ind først og prøv igen.',
-  'mindmate.openCanvasSaveRetry': 'Kortet kunne ikke gemmes automatisk i galleriet. Gendan venligst; hvis det stadig mislykkes, kontakt venligst administratoren.',
+  'mindmate.openCanvasNoLibraryId':
+    'Kortet blev ikke gemt i galleriet. Log ind først og prøv igen.',
+  'mindmate.openCanvasSaveRetry':
+    'Kortet kunne ikke gemmes automatisk i galleriet. Gendan venligst; hvis det stadig mislykkes, kontakt venligst administratoren.',
   'mindmate.openCanvasSwitchTitle': 'Skift kort',
-  'mindmate.openCanvasSwitchBody': 'Vil du åbne "{target}" i lærredet? Det aktuelle lærred er "{current}". Ikke-gemte ændringer på det aktuelle lærred kan gå tabt.',
+  'mindmate.openCanvasSwitchBody':
+    'Vil du åbne "{target}" i lærredet? Det aktuelle lærred er "{current}". Ikke-gemte ændringer på det aktuelle lærred kan gå tabt.',
   'mindmate.openCanvasSwitchOk': 'Åben',
   'mindmate.diagramLibraryFull': 'Galleriet er fyldt. Slet venligst gamle billeder og prøv igen.',
-  'mindmate.diagramPreviewExpired': 'Det midlertidige eksempelbillede er blevet ryddet fra browserens cache. Klik på denne meddelelse eller "Rediger i lærred" nedenfor for at åbne kortet.',
+  'mindmate.diagramPreviewExpired':
+    'Det midlertidige eksempelbillede er blevet ryddet fra browserens cache. Klik på denne meddelelse eller "Rediger i lærred" nedenfor for at åbne kortet.',
   'mindmate.tooltip.copy': 'kopi',
   'mindmate.tooltip.dislike': 'træde på',
   'mindmate.tooltip.edit': 'redigere',
@@ -175,24 +218,33 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'dele',
   'mindmate.exportWordTemplate': 'Eksporter Word-skabelon',
-  'mindmate.tooltip.exportWordTemplate': 'Eksport i henhold til Beijing Normal University tænkning udvikling klasseværelset undervisning design skabelon',
+  'mindmate.tooltip.exportWordTemplate':
+    'Eksport i henhold til Beijing Normal University tænkning udvikling klasseværelset undervisning design skabelon',
   'mindmate.exportWordTemplateOk': 'Instructional Design Word er blevet eksporteret',
-  'mindmate.exportWordTemplateStarted': 'Instruktionsdesign Word genereres og downloades automatisk efter afslutning (du kan forlade denne side)',
+  'mindmate.exportWordTemplateStarted':
+    'Instruktionsdesign Word genereres og downloades automatisk efter afslutning (du kan forlade denne side)',
   'mindmate.exportWordTemplateFail': 'Kunne ikke eksportere Word-skabelon. Prøv venligst igen',
-  'mindmate.exportWordTemplateFailNotFlagged': 'Dette svar kan ikke eksporteres som en Word-skabelon',
-  'mindmate.exportWordTemplateFailTooLarge': 'Instruktionsdesignindholdet er for langt og kan ikke eksporteres',
-  'mindmate.exportWordTemplateFailNetwork': 'Netværksabnormitet, Word-download er ikke fuldført, prøv venligst igen',
-  'mindmate.exportWordTemplateFailServer': 'Serveren kunne ikke generere Word. Prøv venligst igen senere.',
+  'mindmate.exportWordTemplateFailNotFlagged':
+    'Dette svar kan ikke eksporteres som en Word-skabelon',
+  'mindmate.exportWordTemplateFailTooLarge':
+    'Instruktionsdesignindholdet er for langt og kan ikke eksporteres',
+  'mindmate.exportWordTemplateFailNetwork':
+    'Netværksabnormitet, Word-download er ikke fuldført, prøv venligst igen',
+  'mindmate.exportWordTemplateFailServer':
+    'Serveren kunne ikke generere Word. Prøv venligst igen senere.',
   'mindmate.convertToDocument': 'Konverter til dokument',
-  'mindmate.tooltip.convertToDocument': 'Gem dette svar som Word og medtag det i forskningsprodukter',
+  'mindmate.tooltip.convertToDocument':
+    'Gem dette svar som Word og medtag det i forskningsprodukter',
   'mindmate.convertToDocumentOk': 'Allerede inkluderede produkter',
   'mindmate.untitled': 'unavngiven session',
   'mindmate.greetMorning': 'Godmorgen, lærer {name}',
   'mindmate.greetAfternoon': 'God eftermiddag, lærer {name}',
   'mindmate.greetEvening': 'Godaften, lærer {name}',
   'mindmate.welcomeLead': 'Jeg er {agentName}, din tænkende undervisnings- og forskningspartner',
-  'mindmate.welcome': '{username} Hej, jeg er {agentName}, din tænkende undervisnings- og forskningspartner',
-  'mindmate.welcomeSubtitle': 'AI virtuel undervisnings- og forskningsassistentplatform stimulerer tænkning når som helst og hvor som helst',
+  'mindmate.welcome':
+    '{username} Hej, jeg er {agentName}, din tænkende undervisnings- og forskningspartner',
+  'mindmate.welcomeSubtitle':
+    'AI virtuel undervisnings- og forskningsassistentplatform stimulerer tænkning når som helst og hvor som helst',
   'aiBrainstorm.bridgeAnalogy': 'analogiske ord',
   'aiBrainstorm.bridgeSource': 'oprindelige ord',
   'aiBrainstorm.cancel': 'Ophæve',
@@ -203,15 +255,18 @@ export default {
   'aiBrainstorm.error.couldNotGenerateBranches': 'Kunne ikke generere filial',
   'aiBrainstorm.error.createDiagramFirst': 'Opret et ikon først',
   'aiBrainstorm.error.enterTopicText': 'Indtast venligst tekst til emneknudepunktet',
-  'aiBrainstorm.error.replacePlaceholder': 'Indtast et rigtigt tema for at erstatte standardpladsholderteksten',
+  'aiBrainstorm.error.replacePlaceholder':
+    'Indtast et rigtigt tema for at erstatte standardpladsholderteksten',
   'aiBrainstorm.fallbackTopicA': 'Emne A',
   'aiBrainstorm.fallbackTopicB': 'Emne B',
   'aiBrainstorm.finish': 'Slutte',
   'aiBrainstorm.generatingIdeas': 'Generer ideer...',
   'aiBrainstorm.generatingProgress': 'Genererer... {count} modtaget',
   'aiBrainstorm.helpDimension': 'Kun 1 dimension kan vælges, klik på "Næste" for at fortsætte.',
-  'aiBrainstorm.helpFinish': 'Klik for at vælge noden. Når valget er gennemført, skal du klikke på "Udfør" nedenfor for at tilføje det til ikonet.',
-  'aiBrainstorm.helpNext': 'Vælg knudepunktet, og klik på "Næste" for at generere den næste faseknude.',
+  'aiBrainstorm.helpFinish':
+    'Klik for at vælge noden. Når valget er gennemført, skal du klikke på "Udfør" nedenfor for at tilføje det til ikonet.',
+  'aiBrainstorm.helpNext':
+    'Vælg knudepunktet, og klik på "Næste" for at generere den næste faseknude.',
   'aiBrainstorm.history.replaceAddNodes': 'Erstat/tilføj noder',
   'aiBrainstorm.loadMore': 'læs mere',
   'aiBrainstorm.next': 'Næste skridt',
@@ -258,7 +313,8 @@ export default {
   'mindmate.shareSheet.messageCount': '{n}',
   'mindmate.shareSheet.highlighted': 'Er blevet tilføjet til essensen',
   'mindmate.shareSheet.qrLabel': 'Hjemmeside QR-kode',
-  'mindmate.shareSheet.qrHint': 'Scan QR-koden for at få adgang til undervisnings- og forskningsplatformen',
+  'mindmate.shareSheet.qrHint':
+    'Scan QR-koden for at få adgang til undervisnings- og forskningsplatformen',
   'mindmate.shareSheet.platform': 'Matt Undervisnings- og forskningsplatform',
   'mindmate.shareSheet.imageAttachment': '[billede]',
   'mindmate.shareSheet.imageNamed': '[Billede] {name}',
@@ -268,7 +324,8 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'tankekort',
   'rootConceptModal.addBranchAria': 'tilføje gren',
   'rootConceptModal.addBranchTooltip': 'Tilføj en vidensgren (gentag ikke eksisterende)',
-  'rootConceptModal.helpFooter': 'Hver fane svarer til en vidensgren; begreber kan krydskobles til rodbegreber og andre grene i diagrammet. Hvis du trækker det til lærredet, forbindes det automatisk med rodkonceptet.',
+  'rootConceptModal.helpFooter':
+    'Hver fane svarer til en vidensgren; begreber kan krydskobles til rodbegreber og andre grene i diagrammet. Hvis du trækker det til lærredet, forbindes det automatisk med rodkonceptet.',
   'rootConceptModal.splittingLoading': 'Forgreningsviden og generering af koncepter...',
   'rootConceptModal.tabTitleRoot': 'Rodkoncept: {text}',
   'rootConceptModal.title': 'rod koncept',
@@ -278,7 +335,8 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'Deltag i et seminar på campus',
   'mindmate.collabJoinPublicSeminar': 'Deltag i et offentligt seminar',
   'mindmate.collabStartSession': 'Start et seminar',
-  'mindmate.collabStartSessionHint': 'Vælg en af ​​de historiske samtaler og vælg mellem on-campus eller offentlige områder.',
+  'mindmate.collabStartSessionHint':
+    'Vælg en af ​​de historiske samtaler og vælg mellem on-campus eller offentlige områder.',
   'mindmate.collabStartSessionScope': 'Seminarets omfang',
   'mindmate.collabStartSessionOrg': 'På campus',
   'mindmate.collabStartSessionPublic': 'offentlig',
@@ -288,7 +346,8 @@ export default {
   'mindmate.collabLaunchOrg': 'Lancerede et undervisnings- og forskningsmøde på campus',
   'mindmate.collabLaunchNetwork': 'Start en offentlig undervisnings- og forskningskonference',
   'mindmate.collabLaunchTooltip': 'Igangsætte et undervisnings- og forskningsmøde',
-  'mindmate.collabLaunchHistoryHint': 'Den aktuelle samtale vil blive optaget som gruppechathistorik og synlig for medlemmer.',
+  'mindmate.collabLaunchHistoryHint':
+    'Den aktuelle samtale vil blive optaget som gruppechathistorik og synlig for medlemmer.',
   'mindmate.collabChatroomBadge': 'Undervisnings- og forskningskonferencemodel',
   'mindmate.collabSeminarOrg': 'Undervisnings- og forskningsmøde på campus',
   'mindmate.collabSeminarPublic': 'offentlig undervisnings- og forskningsforening',
@@ -308,21 +367,27 @@ export default {
   'mindmate.seminarConsentAgree': 'Accepter at deltage',
   'mindmate.seminarConsentDecline': 'Er ikke med endnu',
   'mindmate.collabPokeSomeone': 'kollega',
-  'mindmate.collabPokeSent': 'Hvis du klikker på den, vil du modtage en påmindelse, når den anden part kommer online.',
-  'mindmate.collabPokeOffline': 'Den anden part er i øjeblikket ikke online. Der er gjort forsøg på at sende en rykker.',
+  'mindmate.collabPokeSent':
+    'Hvis du klikker på den, vil du modtage en påmindelse, når den anden part kommer online.',
+  'mindmate.collabPokeOffline':
+    'Den anden part er i øjeblikket ikke online. Der er gjort forsøg på at sende en rykker.',
   'mindmate.collabPokeFailed': 'Det lykkedes ikke at stikke, prøv venligst igen senere',
-  'mindmate.collabInputPlaceholder': 'Send en besked, eller stil AI et spørgsmål ved hjælp af {\'@\'}MindMate...',
+  'mindmate.collabInputPlaceholder':
+    "Send en besked, eller stil AI et spørgsmål ved hjælp af {'@'}MindMate...",
   'mindmate.collabRecipientTabsLabel': 'meddelelsesobjekt',
   'mindmate.collabRecipientAll': 'alle',
   'mindmate.collabInputPlaceholderMindmate': 'Stil AI-spørgsmålene...',
   'mindmate.collabInputPlaceholderAll': 'Send besked, kun synlig for lærere...',
-  'mindmate.collabInputPlaceholderSeminar': 'Send en besked eller {\'@\'}{agentName}',
-  'mindmate.collabInputHint': 'Almindelige beskeder er kun synlige for lærere; {\'@\'}MindMate vil udløse AI-svar (samme samtalekontekst)',
+  'mindmate.collabInputPlaceholderSeminar': "Send en besked eller {'@'}{agentName}",
+  'mindmate.collabInputHint':
+    "Almindelige beskeder er kun synlige for lærere; {'@'}MindMate vil udløse AI-svar (samme samtalekontekst)",
   'mindmate.collabSharedPanelTitle': 'Meld dig ind i undervisnings- og forskningsforeningen',
-  'mindmate.collabSharedCodeHint': 'Indtast invitationskoden (xxx-xxx) for at deltage i den anden parts MindMate-seminar.',
+  'mindmate.collabSharedCodeHint':
+    'Indtast invitationskoden (xxx-xxx) for at deltage i den anden parts MindMate-seminar.',
   'mindmate.collabStartOrg': 'Indled et lokale på campus',
   'mindmate.collabStartNetwork': 'Start og del invitationskoder',
-  'mindmate.collabJoinByCode': 'Indtast den 6-cifrede invitationskode for at deltage i det delte MindMate-rum.',
+  'mindmate.collabJoinByCode':
+    'Indtast den 6-cifrede invitationskode for at deltage i det delte MindMate-rum.',
   'mindmate.collabParticipants': 'mennesker online',
   'mindmate.collabNoOrgSessions': 'Der er i øjeblikket ingen aktive lokaler på campus',
   'mindmate.collabStarted': 'Der er oprettet samarbejdsrum',
@@ -333,12 +398,14 @@ export default {
   'mindmate.collabLeft': 'Forlod seminaret',
   'mindmate.collabLeaveFailed': 'Kunne ikke forlade seminaret',
   'mindmate.collabContinueSession': 'Fortsæt samtalen',
-  'mindmate.seminarRoomEnded': 'Seminaret har været gennemført i 30 dage, og lokalet har været lukket',
+  'mindmate.seminarRoomEnded':
+    'Seminaret har været gennemført i 30 dage, og lokalet har været lukket',
   'mindmate.collabRoomEndedHost': 'Værten har afsluttet samarbejdsrummet',
   'mindmate.collabRoomClosing': 'Oplægsholderen afslutter seminaret...',
   'mindmate.collabConnectionDenied': 'Kan ikke oprette forbindelse til dette seminar.',
   'mindmate.collabConnectionAuthFailed': 'Login er udløbet, log venligst ind igen.',
-  'mindmate.collabConnectionLimit': 'For mange forbindelser. Luk venligst andre faner og prøv igen.',
+  'mindmate.collabConnectionLimit':
+    'For mange forbindelser. Luk venligst andre faner og prøv igen.',
   'mindmate.collabDuplicateTab': 'Dette seminar er åbent i en anden fane',
   'mindmate.collabStreamAborted': 'Svar afbrudt',
   'mindmate.collabMindmateResponding': 'MindMate svarer, vent venligst.',
@@ -352,7 +419,8 @@ export default {
   'mindmate.collabConnectionLost': 'Forbindelsen til seminaret er blevet afbrudt',
   'mindmate.collabConnectionClosed': 'forbindelse lukket',
   'mindmate.collabConnectionClosedReason': 'Seminarforbindelse lukket: {reason}',
-  'mindmate.collabReconnectFailed': 'Kan ikke oprette forbindelse til seminaret igen. Opdater siden og prøv igen',
+  'mindmate.collabReconnectFailed':
+    'Kan ikke oprette forbindelse til seminaret igen. Opdater siden og prøv igen',
   'mindmate.collabErrorRoomClosed': 'Seminaret er afsluttet, og beskeden er ikke sendt',
   'mindmate.collabErrorRateLimit': 'Sendt for hurtigt, prøv venligst igen senere',
   'mindmate.collabErrorContentTooLong': 'Meddelelsen er for lang. Forkort den og prøv igen.',
@@ -377,7 +445,8 @@ export default {
   'mindmate.collabSavedRenamed': 'omdøbt',
   'mindmate.collabSavedRenameFailed': 'Omdøbning mislykkedes. Prøv venligst igen senere',
   'mindmate.collabSavedDeleteTitle': 'Slet seminar',
-  'mindmate.collabSavedDeleteConfirm': 'Er du sikker på, at du vil slette dette seminar? Denne handling kan ikke fortrydes.',
+  'mindmate.collabSavedDeleteConfirm':
+    'Er du sikker på, at du vil slette dette seminar? Denne handling kan ikke fortrydes.',
   'mindmate.collabSavedDeleted': 'Slettet',
   'mindmate.collabSavedDeleteFailed': 'Sletningen mislykkedes. Prøv venligst igen senere',
   'mindmate.collabSavedPinFailed': 'Kunne ikke opdatere pinkoden. Prøv venligst igen senere.',
@@ -388,7 +457,9 @@ export default {
   'mindmate.home.modeDialogue': 'Start en samtale',
   'mindmate.home.modeSeminar': 'Gruppe chat diskussion',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
-  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.home.seminarDemoShortLabel': 'Demo',
+  'mindmate.seminarDemo.readonly':
+    'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Indtast seminarets emne',
   'mindmate.home.seminarSuggestLabel': 'Du kan starte sådan her:',
   'mindmate.home.seminarSuggestStart': 'Igangsætte undervisning og forskning på campus',
@@ -414,8 +485,10 @@ export default {
   'mindmate.home.brief.participants': 'Deltagere',
   'mindmate.home.brief.visibilityOrg': 'Undervisning og forskning på campus',
   'mindmate.home.brief.visibilityNetwork': 'Undervisning og forskning på tværs af skoler',
-  'mindmate.home.brief.orgHint': 'Skolens medlemmer behøver ikke være enige. Når de er tændt, vil de optræde direkte i hinandens historieundervisning og forskning.',
-  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint':
+    'Skolens medlemmer behøver ikke være enige. Når de er tændt, vil de optræde direkte i hinandens historieundervisning og forskning.',
+  'mindmate.home.brief.networkHint':
+    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'Ingen rolletildeling endnu',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'Ingen matchende personer',
@@ -434,16 +507,22 @@ export default {
   'mindmate.home.brief.orgSearch': 'Søg organisation',
   'mindmate.home.brief.orgSelectAll': 'Vælg alle',
   'mindmate.home.brief.orgClearAll': 'Klar',
-  'mindmate.home.brief.orgInviteHint': 'Undersøg andre organisationer og marker lærerinvitationsfeltet, og tilmeld dig, når den anden part er indforstået.',
-  'mindmate.home.brief.orgListEmpty': 'Der er i øjeblikket ingen organisationer at filtrere, prøv venligst igen senere.',
-  'mindmate.home.brief.phoneInviteHint': 'Indtast den anden parts registrerede mobiltelefonnummer for at søge og kontrollere invitationen. Den anden part indvilliger i at deltage.',
-  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.orgInviteHint':
+    'Undersøg andre organisationer og marker lærerinvitationsfeltet, og tilmeld dig, når den anden part er indforstået.',
+  'mindmate.home.brief.orgListEmpty':
+    'Der er i øjeblikket ingen organisationer at filtrere, prøv venligst igen senere.',
+  'mindmate.home.brief.phoneInviteHint':
+    'Indtast den anden parts registrerede mobiltelefonnummer for at søge og kontrollere invitationen. Den anden part indvilliger i at deltage.',
+  'mindmate.home.brief.inviteCodeHint':
+    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'Generer invitationskode',
   'mindmate.home.brief.inviteCodeRefresh': 'Skift en anden',
   'mindmate.home.brief.inviteCopyMessage': 'Kopiér invitationsteksten',
-  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText':
+    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'Invitationsteksten er blevet kopieret',
-  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart':
+    'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'Vælg medlemmer',
   'mindmate.home.brief.memberSelected': '{count} selected',
   'mindmate.home.brief.memberSelectedEmpty': 'Vælg de medlemmer, du vil invitere, fra venstre',
@@ -452,7 +531,8 @@ export default {
   'mindmate.home.brief.phoneSearch': 'Finde',
   'mindmate.home.brief.phoneAdd': 'Tilføj til',
   'mindmate.home.brief.phoneAdded': 'Tilføjet',
-  'mindmate.home.brief.phoneEmpty': 'Kontoen, der svarer til mobiltelefonnummeret, blev ikke fundet',
+  'mindmate.home.brief.phoneEmpty':
+    'Kontoen, der svarer til mobiltelefonnummeret, blev ikke fundet',
   'mindmate.home.brief.phoneInvalid': 'Indtast venligst et gyldigt 11-cifret mobiltelefonnummer',
   'mindmate.home.brief.phoneError': 'Søgning mislykkedes. Prøv venligst igen senere',
   'mindmate.home.brief.phoneNoOrg': 'Ikke indskrevet i skolen',
@@ -460,7 +540,8 @@ export default {
   'mindmate.home.brief.roleAssign': 'Rolletildeling',
   'mindmate.home.brief.role.leader': 'Teamleder',
   'mindmate.home.brief.transferLeaderTitle': 'Transfer teamleder',
-  'mindmate.home.brief.transferLeaderConfirm': 'Bekræft at overføre teamlederen til "{name}"? Efter overførslen mister du rettighederne til at afslutte seminarer, ændre roller og fjerne medlemmer.',
+  'mindmate.home.brief.transferLeaderConfirm':
+    'Bekræft at overføre teamlederen til "{name}"? Efter overførslen mister du rettighederne til at afslutte seminarer, ændre roller og fjerne medlemmer.',
   'mindmate.home.brief.role.leadPrep': 'primær backup person',
   'mindmate.home.brief.role.coPrep': 'Supporter',
   'mindmate.home.brief.role.expert': 'ekspert',
@@ -475,7 +556,8 @@ export default {
   'mindmate.home.brief.resources': 'Ressourceforberedelse',
   'mindmate.home.brief.optional': 'Valgfri',
   'mindmate.home.brief.more': 'Flere indstillinger',
-  'mindmate.home.brief.resourceHint': 'Du kan uploade dokumenter eller billeder som undervisningsmaterialer, teoretiske materialer, sagsmaterialer mv.',
+  'mindmate.home.brief.resourceHint':
+    'Du kan uploade dokumenter eller billeder som undervisningsmaterialer, teoretiske materialer, sagsmaterialer mv.',
   'mindmate.home.brief.upload': 'Upload filer',
   'mindmate.home.brief.skipResources': 'Uploader ikke endnu',
   'mindmate.home.brief.open': 'Start undervisning og forskning',
@@ -484,11 +566,13 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'Udfyld venligst først: {parts}',
   'mindmate.home.memberDialogTitle': 'Vælg deltagende lærere',
-  'mindmate.home.memberDialogHint': 'Efter at have valgt kolleger, danne en undervisnings- og forskningsgruppe og invitere dem til at deltage i dette on-campus seminar.',
+  'mindmate.home.memberDialogHint':
+    'Efter at have valgt kolleger, danne en undervisnings- og forskningsgruppe og invitere dem til at deltage i dette on-campus seminar.',
   'mindmate.home.memberDialogConfirm': 'Dann en undervisnings- og forskningsgruppe',
   'mindmate.home.memberDialogEmpty': 'Ingen kolleger at invitere',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint':
+    'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'Tilføj til',
   'mindmate.home.groupInfo': 'Gruppeoplysninger',
   'mindmate.taskPane.members': 'medlem',
@@ -499,7 +583,8 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'Søg medlemmer',
   'mindmate.highlights.title': 'Essensen af ​​gruppen',
-  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint':
+    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'Der er endnu ingen gruppeessens',
   'mindmate.highlights.pin': 'Sæt som essens',
   'mindmate.highlights.added': 'Har allerede sluttet sig til gruppens essens',
@@ -509,7 +594,8 @@ export default {
   'mindmate.highlights.filterMine': 'Jeg indstillede {n}',
   'mindmate.highlights.locate': 'Find chatstedet',
   'mindmate.highlights.createdBy': 'Oprettet af · {name}',
-  'mindmate.highlights.removeHint': 'Kun gruppeejere og undervisnings- og forskningsadministratorer kan fjerne vigtige beskeder',
+  'mindmate.highlights.removeHint':
+    'Kun gruppeejere og undervisnings- og forskningsadministratorer kan fjerne vigtige beskeder',
   'mindmate.highlights.noticeSetOwn': 'Din besked er blevet indstillet som en fremhævet besked',
   'mindmate.highlights.noticeSetOther': '{name}s besked er indstillet som den fremhævede besked',
   'mindmate.highlights.noticeCancelOwn': 'Din fremhævede besked er blevet annulleret.',
@@ -524,13 +610,15 @@ export default {
   'mindmate.home.renameSeminarSaved': 'Undervisnings- og forskningsforeningens navn er opdateret',
   'mindmate.home.renameSeminarFailed': 'Kunne ikke opdatere navnet på undervisningsseminaret',
   'mindmate.home.inviteDialogTitle': 'Inviter til at deltage i seminaret',
-  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint':
+    'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'Kopiér invitationslinket',
   'mindmate.home.inviteCopyCode': 'Kopiér invitationskoden',
   'mindmate.home.inviteCopied': 'Invitationslinket er kopieret',
   'mindmate.home.inviteCodeCopied': 'Invitationskoden er blevet kopieret',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint': 'Upload baggrundsmateriale, der er delt til dette seminar, så alle i rummet kan se dem.',
+  'mindmate.folder.hint':
+    'Upload baggrundsmateriale, der er delt til dette seminar, så alle i rummet kan se dem.',
   'mindmate.folder.upload': 'Upload filer',
   'mindmate.folder.uploaded': 'Delte ressourcer er blevet tilføjet',
   'mindmate.shelf.archive': 'Arkiv',
@@ -546,9 +634,12 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} fjernede "{title}" fra produktet',
   'mindmate.shelf.noticeRemovedResourceOwn': 'Du fjernede "{title}" fra ressourcen',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} fjernede "{title}" fra ressourcen',
-  'mindmate.seminar.spectatorLead': 'Du observerer og lærer. Du kan se diskussioner, åbne materialer og gemme andres billeder på dit eget lærred.',
-  'mindmate.seminar.spectatorLimit': 'Kan ikke tale, svare, uploade, downloade, citere eller invitere.',
-  'mindmate.seminar.spectatorFiles': 'Den kan åbnes for visning, men den kan ikke downloades eller ændres.',
+  'mindmate.seminar.spectatorLead':
+    'Du observerer og lærer. Du kan se diskussioner, åbne materialer og gemme andres billeder på dit eget lærred.',
+  'mindmate.seminar.spectatorLimit':
+    'Kan ikke tale, svare, uploade, downloade, citere eller invitere.',
+  'mindmate.seminar.spectatorFiles':
+    'Den kan åbnes for visning, men den kan ikke downloades eller ændres.',
   'mindmate.highlights.export': 'dele',
   'mindmate.highlights.exportAll': 'Del alle',
   'mindmate.highlights.exportPick': 'Vælg at dele',
@@ -587,12 +678,15 @@ export default {
   'mindmate.artifacts.diagramFallback': 'MindGraph graf',
   'mindmate.docViewer.title': 'Forhåndsvisning af dokument',
   'mindmate.docViewer.download': 'download',
-  'mindmate.docViewer.unsupported': 'Dette filformat understøtter i øjeblikket ikke online forhåndsvisning, download venligst og se det.',
+  'mindmate.docViewer.unsupported':
+    'Dette filformat understøtter i øjeblikket ikke online forhåndsvisning, download venligst og se det.',
   'mindmate.docViewer.loadFailed': 'Kan ikke åbne filen',
   'mindmate.docViewer.converting': 'Konverterer dokument til læsning...',
-  'mindmate.docViewer.convertFailed': 'Dokumentkonvertering mislykkedes. Prøv venligst igen senere eller download og se',
+  'mindmate.docViewer.convertFailed':
+    'Dokumentkonvertering mislykkedes. Prøv venligst igen senere eller download og se',
   'mindmate.docViewer.cite': 'Citere',
-  'mindmate.docViewer.cited': 'Indtastningsboksen er tilføjet og vil blive inkluderet ved afsendelse.',
+  'mindmate.docViewer.cited':
+    'Indtastningsboksen er tilføjet og vil blive inkluderet ved afsendelse.',
   'mindmate.docViewer.fullscreen': 'fuld skærm',
   'mindmate.docViewer.exitFullscreen': 'Afslut fuld skærm',
   'mindmate.folder.more': 'Flere handlinger',
@@ -602,10 +696,12 @@ export default {
   'mindmate.folder.pin': 'pin til toppen',
   'mindmate.folder.unpin': 'Frigør',
   'mindmate.folder.delete': 'slette',
-  'mindmate.folder.deleteConfirm': 'Er du sikker på, at du vil slette "{name}"? Det kan ikke gendannes efter sletning.',
+  'mindmate.folder.deleteConfirm':
+    'Er du sikker på, at du vil slette "{name}"? Det kan ikke gendannes efter sletning.',
   'mindmate.composer.more': 'Mere',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint': 'Indtast instruktionerne for at generere et mindmap, såsom: sammenligne med et dobbelt boblediagram...',
+  'mindmate.composer.mindgraphHint':
+    'Indtast instruktionerne for at generere et mindmap, såsom: sammenligne med et dobbelt boblediagram...',
   'mindmate.composer.mindmateTagHint': 'Den næste besked vil blive sendt til MindMate',
   'mindmate.composer.voice': 'optage interview',
   'mindmate.composer.voiceMessage': 'Hold for at tale',
@@ -618,7 +714,8 @@ export default {
   'mindmate.composer.voiceFailed': 'Mikrofonen kan ikke bruges',
   'mindmate.faceChat.title': 'Optag offline undervisning og forskning ansigt til ansigt',
   'mindmate.faceChat.subtitle': 'Identificer talende kolleger og del interviewoptegnelser',
-  'mindmate.faceChat.scenes': 'Velegnet til undervisnings- og forskningsgruppemøder, lektionsforberedende seminarer og forelæsningslytning og evaluering',
+  'mindmate.faceChat.scenes':
+    'Velegnet til undervisnings- og forskningsgruppemøder, lektionsforberedende seminarer og forelæsningslytning og evaluering',
   'mindmate.faceChat.start': 'Start optagelsen',
   'mindmate.faceChat.generate': 'Generer oversigt',
   'mindmate.faceChat.saveFailed': 'Interviewhistorikken kunne ikke gemmes',
@@ -669,7 +766,8 @@ export default {
   'mindmate.faceChat.section.need': 'Need',
   'mindmate.faceChat.section.timeline': 'Timeline',
   'mindmate.briefCard.kicker': 'Undervisnings- og forskningsinformation',
-  'mindmate.briefCard.emptyGoals': 'Hvis du ikke har udfyldt det endnu, skal du klikke for at tilføje det.',
+  'mindmate.briefCard.emptyGoals':
+    'Hvis du ikke har udfyldt det endnu, skal du klikke for at tilføje det.',
   'mindmate.briefCard.emptyResources': 'Ikke tilføjet endnu, klik for at tilføje',
   'mindmate.briefCard.saveFailed': 'Kunne ikke gemme undervisnings- og forskningsoplysninger',
   'mindmate.summary.title': 'Samtaleoversigt',
@@ -713,14 +811,16 @@ export default {
   'mindmate.summary.collapse': 'tæt',
   'mindmate.summary.share': 'Del som billede',
   'mindmate.summary.kept': 'Allerede tilbage på denne maskine',
-  'mindmate.summary.editHint': 'Hver kolonne kan ændres efter generation. Tomme kolonner vises ikke i udsendte minutter.',
+  'mindmate.summary.editHint':
+    'Hver kolonne kan ændres efter generation. Tomme kolonner vises ikke i udsendte minutter.',
   'mindmate.summary.pickHint': 'Vælg rækken af ​​beskeder, der skal inkluderes i minutterne',
   'mindmate.summary.allHint': 'Opsummer alle beskeder i denne samtale',
   'mindmate.summary.sinceHint': 'Kun samlede nye beskeder siden sidste minut blev udstedt',
   'mindmate.summary.highlightsHint': 'Kun samlede beskeder er markeret som væsentlige',
   'mindmate.summary.partHint': 'Vælg manuelt de beskeder, du vil inkludere',
   'mindmate.summary.previewTitle': 'Forhåndsvisning af minutter',
-  'mindmate.summary.previewHint': 'Hver kolonne kan klikkes for at redigere, og derefter vælges destinationen efter at have foretaget ændringer.',
+  'mindmate.summary.previewHint':
+    'Hver kolonne kan klikkes for at redigere, og derefter vælges destinationen efter at have foretaget ændringer.',
   'mindmate.summary.covered': 'Dækningstid',
   'mindmate.summary.range': 'omfang',
   'mindmate.summary.edit': 'redigere',
@@ -728,7 +828,8 @@ export default {
   'mindmate.summary.quoteCount': 'I alt {n} varer',
   'mindmate.summary.scopeAllCount': 'Alle beskeder · {n} i alt',
   'mindmate.summary.scopeSinceCount': 'Siden sidste minut · {n} i alt',
-  'mindmate.summary.scopeHighlightsCount': 'Allerede indstillet som højdepunkter · I alt {n} elementer',
+  'mindmate.summary.scopeHighlightsCount':
+    'Allerede indstillet som højdepunkter · I alt {n} elementer',
   'mindmate.summary.scopePartCount': 'Selvvalgte beskeder · I alt {n}',
   'mindmate.summary.ready': 'Genereret',
   'mindmate.summary.viewDetail': 'tjek detaljerne',
@@ -743,19 +844,23 @@ export default {
   'mindmate.summary.host': 'vært',
   'mindmate.summary.shareShort': 'dele',
   'mindmate.summary.export': 'Eksportere',
-  'mindmate.summary.prompt': 'Skriv venligst et resumé af samtalen baseret på nedenstående diskussionsnotater, herunder konklusioner, uenigheder og gøremål. Kun oversigtsteksten udskrives.',
+  'mindmate.summary.prompt':
+    'Skriv venligst et resumé af samtalen baseret på nedenstående diskussionsnotater, herunder konklusioner, uenigheder og gøremål. Kun oversigtsteksten udskrives.',
   'mindmate.composer.summary': 'Samtaleoversigt',
   'mindmate.composer.mindgraphPrompt': 'Organiser venligst denne diskussion i et mindmap.',
-  'mindmate.composer.summaryPrompt': 'Opsummer venligst forskningen indtil videre: konklusioner, forskelle og gøremål.',
+  'mindmate.composer.summaryPrompt':
+    'Opsummer venligst forskningen indtil videre: konklusioner, forskelle og gøremål.',
   'mindmate.composer.trace': 'Samarbejdssporanalyse',
-  'mindmate.composer.tracePrompt': 'Lav venligst en kollaborativ sporanalyse baseret på diskussionen indtil videre: Marker, hvad alle har delt, hvor forskellene er, de forståelser, der er blevet bygget sammen, og de problemer, der endnu ikke er løst.',
+  'mindmate.composer.tracePrompt':
+    'Lav venligst en kollaborativ sporanalyse baseret på diskussionen indtil videre: Marker, hvad alle har delt, hvor forskellene er, de forståelser, der er blevet bygget sammen, og de problemer, der endnu ikke er løst.',
   'mindmate.composer.agents': 'agent',
   'mindmate.composer.plugins': 'plug-in',
   'mindmate.group.membersAdded': 'Inviteret til at deltage i seminaret',
   'mindmate.group.membersAddFailed': 'Kan ikke tilføje medlem',
   'mindmate.group.roleUpdateFailed': 'Rolle kan ikke ændres',
   'mindmate.group.memberRemoveFailed': 'Medlemmet kan ikke fjernes',
-  'aiModel.inlineRecTooltip': 'Når du har redigeret noden, skal du trykke på Tab for at få AI-anbefalinger',
+  'aiModel.inlineRecTooltip':
+    'Når du har redigeret noden, skal du trykke på Tab for at få AI-anbefalinger',
   'aiModel.tabRecBadge': 'Faneanbefaling',
   'nodePalette.bridgeAnalogy': 'analogiske ord',
   'nodePalette.bridgeSource': 'oprindelige ord',
@@ -767,15 +872,18 @@ export default {
   'nodePalette.error.couldNotGenerateBranches': 'Kunne ikke generere filial',
   'nodePalette.error.createDiagramFirst': 'Opret et ikon først',
   'nodePalette.error.enterTopicText': 'Indtast venligst tekst til emneknudepunktet',
-  'nodePalette.error.replacePlaceholder': 'Indtast et rigtigt tema for at erstatte standardpladsholderteksten',
+  'nodePalette.error.replacePlaceholder':
+    'Indtast et rigtigt tema for at erstatte standardpladsholderteksten',
   'nodePalette.fallbackTopicA': 'Emne A',
   'nodePalette.fallbackTopicB': 'Emne B',
   'nodePalette.finish': 'Slutte',
   'nodePalette.generatingIdeas': 'Generer ideer...',
   'nodePalette.generatingProgress': 'Genererer... {count} modtaget',
   'nodePalette.helpDimension': 'Kun 1 dimension kan vælges, klik på "Næste" for at fortsætte.',
-  'nodePalette.helpFinish': 'Klik for at vælge noden. Når valget er gennemført, skal du klikke på "Udfør" nedenfor for at tilføje det til ikonet.',
-  'nodePalette.helpNext': 'Vælg knudepunktet, og klik på "Næste" for at generere den næste faseknude.',
+  'nodePalette.helpFinish':
+    'Klik for at vælge noden. Når valget er gennemført, skal du klikke på "Udfør" nedenfor for at tilføje det til ikonet.',
+  'nodePalette.helpNext':
+    'Vælg knudepunktet, og klik på "Næste" for at generere den næste faseknude.',
   'nodePalette.history.replaceAddNodes': 'Erstat/tilføj noder',
   'nodePalette.loadMore': 'læs mere',
   'nodePalette.next': 'Næste skridt',

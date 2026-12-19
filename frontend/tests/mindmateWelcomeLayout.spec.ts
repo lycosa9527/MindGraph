@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-
 import { describe, expect, it } from 'vitest'
 
 import {
@@ -45,6 +44,11 @@ describe('mindmate welcome layout', () => {
     expect(welcomeLayoutCss).toContain('--mm-avatar: 96px')
     expect(welcomeVue).toContain(':size="96"')
     expect(welcomeVue).toContain(':size="72"')
+    expect(welcomeVue).toContain('v-if="homeMode === \'seminar\'"')
+    expect(welcomeVue).toContain('mindmate.home.seminarDemoShortLabel')
+    expect(welcomeVue).toContain('.mm-seminar-demo-btn')
+    expect(welcomeVue).toMatch(/\.mm-seminar-demo-btn \{[\s\S]*?margin-top: 5px/)
+    expect(welcomeVue).toMatch(/\.mm-seminar-demo-btn \{[\s\S]*?height: 40px/)
     expect(welcomeLayoutCss).not.toContain('--mm-avatar: 48px')
     expect(welcomeLayoutCss).toContain('--mm-title: 1.75rem')
     expect(welcomeLayoutCss).toContain('padding-top: clamp(48px, 12vh, 120px)')

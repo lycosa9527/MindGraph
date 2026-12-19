@@ -19,6 +19,7 @@ from models.domain.auth import OrganizationExpertBinding, User
 from models.domain.diagram_folders import DiagramFolder
 from models.domain.diagram_shares import DiagramShare
 from models.domain.diagrams import Diagram
+from services.diagram.learning_sheet_flag import spec_is_learning_sheet
 from services.diagram_shares.lease import drop_user_lease, lease_head
 from services.utils.error_types import DATABASE_ERRORS
 from services.utils.typing_helpers import result_rowcount
@@ -166,6 +167,7 @@ async def annotate_library_shares(
                     "updated_at": updated_at.isoformat() if updated_at is not None else None,
                     "is_pinned": bool(share.is_pinned),
                     "folder_id": share.folder_id,
+                    "is_learning_sheet": spec_is_learning_sheet(getattr(diagram, "spec", None)),
                     "source_channel": channel,
                     "workshop_code": getattr(diagram, "workshop_code", None) or None,
                     "workshop_expires_at": expires_at.isoformat() if expires_at is not None else None,

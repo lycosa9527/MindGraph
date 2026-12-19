@@ -75,6 +75,10 @@ import { applyLlmExportWatermarkToCanvas } from '@/utils/llmExportWatermark'
 import { mergeCanvasExportOptions } from '@/utils/mergeCanvasExportOptions'
 import { encodeMgFileContents } from '@/utils/mgInterchange'
 import {
+  persistWorksheetLibrarySave,
+  worksheetLibrarySaveMode,
+} from '@/utils/persistWorksheetLibrarySave'
+import {
   ZERO_WORKSHEET_DIAGRAM_CROP,
   worksheetDiagramCropFractions,
   worksheetDiagramCropIsActive,
@@ -94,10 +98,6 @@ function exportFilename(title: string, extension: string): string {
 async function handOffExportFile(blob: Blob, filename: string): Promise<boolean> {
   const result = await deliverExportFile(blob, filename)
   return result !== 'cancelled'
-}
-
-async function handOffPdf(pdf: jsPDF, filename: string): Promise<boolean> {
-  return handOffExportFile(pdf.output('blob'), filename)
 }
 
 function worksheetAnswerOptions(
@@ -145,6 +145,53 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
   function resolveExportOptions(exportOptions?: CanvasExportOptions): CanvasExportOptions {
     // Do not inject store worksheet into plain PDF — headers are opt-in on the payload.
     return mergeCanvasExportOptions(exportOptions)
+  }
+
+  async function finishWorksheetBlob(
+    blob: Blob,
+    filename: string,
+    exportOptions: CanvasExportOptions | undefined,
+    successKey: 'canvas.export.pdfSuccess' | 'canvas.export.docxSuccess'
+  ): Promise<boolean> {
+    const merged = resolveExportOptions(exportOptions)
+    const mode = worksheetLibrarySaveMode(merged)
+    let librarySaved = false
+    if (mode) {
+      const saved = await persistWorksheetLibrarySave(blob, filename, getTitle(), merged)
+      if (mode === 'only') {
+        if (saved === 'saved') {
+          notify.successKey('canvas.worksheetText.librarySaved')
+        } else {
+          notify.errorKey('canvas.worksheetText.librarySaveFailed')
+        }
+        return saved === 'saved'
+      }
+      librarySaved = saved === 'saved'
+      if (saved === 'failed') {
+        notify.warningKey('canvas.export.librarySaveFailed')
+      }
+    }
+    if (!(await handOffExportFile(blob, filename))) {
+      return false
+    }
+    notify.successKey(successKey)
+    if (librarySaved) {
+      notify.successKey('canvas.export.librarySaved')
+    }
+    return true
+  }
+
+  async function finishWorksheetPdf(
+    pdf: jsPDF,
+    filename: string,
+    exportOptions: CanvasExportOptions | undefined
+  ): Promise<boolean> {
+    return finishWorksheetBlob(
+      pdf.output('blob'),
+      filename,
+      exportOptions,
+      'canvas.export.pdfSuccess'
+    )
   }
 
   async function waitForExportFonts(): Promise<void> {
@@ -563,9 +610,8 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
       )
       if (comparePdf) {
         const filename = exportFilename(getTitle(), 'pdf')
-        if (!(await handOffPdf(comparePdf, filename))) return
+        if (!(await finishWorksheetPdf(comparePdf, filename, exportOptions))) return
         logDiagramExport(format)
-        notify.successKey('canvas.export.pdfSuccess')
         return
       }
       notify.errorKey('canvas.worksheetText.compareCaptureFailed')
@@ -582,9 +628,8 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
         exportOptions,
       })
       const filename = exportFilename(getTitle(), 'pdf')
-      if (!(await handOffPdf(pdf, filename))) return
+      if (!(await finishWorksheetPdf(pdf, filename, exportOptions))) return
       logDiagramExport(format)
-      notify.successKey('canvas.export.pdfSuccess')
       return
     }
 
@@ -601,10 +646,9 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
     const headerCapture = headerCaptureEarly
     const pdf = await buildA4PdfFromImages(captures, orientation, headerCapture, exportOptions)
     const filename = exportFilename(getTitle(), 'pdf')
-    if (!(await handOffPdf(pdf, filename))) return
+    if (!(await finishWorksheetPdf(pdf, filename, exportOptions))) return
 
     logDiagramExport(format)
-    notify.successKey('canvas.export.pdfSuccess')
   }
 
   async function exportAsPdf(format: string, exportOptions?: CanvasExportOptions): Promise<void> {
@@ -633,9 +677,8 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
           return
         }
         const filename = exportFilename(getTitle(), 'pdf')
-        if (!(await handOffPdf(comparePdf, filename))) return
+        if (!(await finishWorksheetPdf(comparePdf, filename, mergedOptions))) return
         logDiagramExport(format)
-        notify.successKey('canvas.export.pdfSuccess')
         return
       }
 
@@ -660,9 +703,8 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
           exportOptions: mergedOptions,
         })
         const filename = exportFilename(getTitle(), 'pdf')
-        if (!(await handOffPdf(pdf, filename))) return
+        if (!(await finishWorksheetPdf(pdf, filename, mergedOptions))) return
         logDiagramExport(format)
-        notify.successKey('canvas.export.pdfSuccess')
         return
       }
 
@@ -671,9 +713,8 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
       const headerCapture = await resolveWorksheetHeaderCapture(mergedOptions)
       const pdf = await buildA4PdfFromImages([capture], orientation, headerCapture, mergedOptions)
       const filename = exportFilename(getTitle(), 'pdf')
-      if (!(await handOffPdf(pdf, filename))) return
+      if (!(await finishWorksheetPdf(pdf, filename, mergedOptions))) return
       logDiagramExport(format)
-      notify.successKey('canvas.export.pdfSuccess')
     } catch (error) {
       console.error('PDF export failed:', error)
       notify.errorKey('canvas.export.pdfError')
@@ -808,9 +849,17 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
         throw new Error(`DOCX export failed (${response.status})`)
       }
       const docxBlob = await response.blob()
-      if (!(await handOffExportFile(docxBlob, exportFilename(title, 'docx')))) return
+      if (
+        !(await finishWorksheetBlob(
+          docxBlob,
+          exportFilename(title, 'docx'),
+          mergedOptions,
+          'canvas.export.docxSuccess'
+        ))
+      ) {
+        return
+      }
       logDiagramExport('worksheet_docx')
-      notify.successKey('canvas.export.docxSuccess')
     } catch (error) {
       console.error('Worksheet DOCX export failed:', error)
       notify.errorKey('canvas.export.docxError')

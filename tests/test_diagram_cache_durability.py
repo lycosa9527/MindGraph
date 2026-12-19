@@ -172,15 +172,17 @@ async def test_list_fill_skipped_when_invalidated_during_load() -> None:
     redis = _FakeRedis()
     stale_rows = [_list_row("old", "before save", "mindgraph", "2026-01-01T00:00:00")]
 
-    async def load_then_concurrent_save(_user_id: int, source_channel: str | None = None) -> list[dict[str, object]]:
+    async def load_then_concurrent_save(
+        _user_id: int, source_channel: str | None = None
+    ) -> tuple[list[dict[str, object]], bool]:
         del source_channel
         await cache.invalidate_user_list(7)
-        return list(stale_rows)
+        return list(stale_rows), True
 
     with (
         patch.object(cache, "_redis_client", return_value=redis),
         patch.object(cache, "_resolve_diagram_cap", new=AsyncMock(return_value=100)),
-        patch(f"{_CACHE_MODULE}.load_diagram_list", new=load_then_concurrent_save),
+        patch(f"{_CACHE_MODULE}.load_diagram_list_result", new=load_then_concurrent_save),
     ):
         result = await cache.list_diagrams(7, page=1, page_size=10)
 
@@ -193,11 +195,11 @@ async def test_preload_fills_list_once() -> None:
     """Login preload caches the list, and a second preload does not reload it."""
     cache = RedisDiagramCache()
     redis = _FakeRedis()
-    load_db = AsyncMock(return_value=[_list_row("m1", "circle", "mindgraph", "2026-01-01T00:00:00")])
+    load_db = AsyncMock(return_value=([_list_row("m1", "circle", "mindgraph", "2026-01-01T00:00:00")], True))
 
     with (
         patch.object(cache, "_redis_client", return_value=redis),
-        patch(f"{_CACHE_MODULE}.load_diagram_list", new=load_db),
+        patch(f"{_CACHE_MODULE}.load_diagram_list_result", new=load_db),
     ):
         assert await cache.preload_user_diagrams(7) is True
         assert await cache.preload_user_diagrams(7) is True
@@ -267,7 +269,7 @@ async def test_library_waiter_reuses_winning_empty_list(monkeypatch: pytest.Monk
         patch.object(cache, "_redis_client", return_value=redis),
         patch("services.redis.cache.redis_cache_stampede.is_redis_available", return_value=True),
         patch("services.redis.cache.redis_cache_stampede.get_async_redis", return_value=lock_client),
-        patch(f"{_CACHE_MODULE}.load_diagram_list") as load,
+        patch(f"{_CACHE_MODULE}.load_diagram_list_result") as load,
     ):
         assert (await cache.list_diagrams(7, max_per_user=20))["total"] == 0
     lock_client.exists.assert_awaited_once()
@@ -286,6 +288,7 @@ def _list_row(
         "diagram_type": "mind_map",
         "share_role": "owner",
         "source_channel": source_channel,
+        "is_learning_sheet": False,
         "is_pinned": False,
         "updated_at": updated_at,
     }
@@ -307,7 +310,7 @@ async def test_list_diagrams_rebuilds_cache_missing_source_channel_field() -> No
     with (
         patch.object(cache, "_redis_client", return_value=redis),
         patch.object(cache, "_resolve_diagram_cap", new=AsyncMock(return_value=100)),
-        patch(f"{_CACHE_MODULE}.load_diagram_list", new=AsyncMock(return_value=list(fresh))),
+        patch(f"{_CACHE_MODULE}.load_diagram_list_result", new=AsyncMock(return_value=(list(fresh), True))),
     ):
         result = await cache.list_diagrams(7, page=1, page_size=10)
 
@@ -427,7 +430,7 @@ async def test_malformed_list_then_failed_query_not_cached(bad_list: str) -> Non
         assert _LIST not in redis.data
     with (
         patch.object(cache, "_redis_client", return_value=redis),
-        patch(f"{_CACHE_MODULE}.load_diagram_list", return_value=[]) as load,
+        patch(f"{_CACHE_MODULE}.load_diagram_list_result", return_value=([], True)) as load,
     ):
         assert (await cache.list_diagrams(7, max_per_user=20))["total"] == 0
         assert (await cache.list_diagrams(7, max_per_user=20))["total"] == 0

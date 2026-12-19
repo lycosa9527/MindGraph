@@ -5,7 +5,8 @@
 
 export default {
   'aiModel.conceptAiOff': 'Click to enable AI relationship labels (multi-model)',
-  'aiModel.conceptAiOn': 'Ενεργοποιημένο: Η μεταφορά και η απόθεση συνδέσεων θα χρησιμοποιήσει το AI για τη δημιουργία ετικετών σχέσεων',
+  'aiModel.conceptAiOn':
+    'Ενεργοποιημένο: Η μεταφορά και η απόθεση συνδέσεων θα χρησιμοποιήσει το AI για τη δημιουργία ετικετών σχέσεων',
   'aiModel.enableAi': 'Ενεργοποίηση AI',
   'aiModel.label': 'μοντέλο AI',
   'aiModel.express': 'γρήγορα',
@@ -22,25 +23,33 @@ export default {
   'aiModel.cancelGeneration': 'Ακύρωση παραγωγής',
   'aiModel.readyCount': '{count} έτοιμο',
   'aiModel.relationshipsBadge': 'σχέση',
-  'aiModel.relationshipsTooltip': 'Σύρετε και αποθέστε γραμμές έννοιας για να δημιουργήσετε σχέσεις',
+  'aiModel.relationshipsTooltip':
+    'Σύρετε και αποθέστε γραμμές έννοιας για να δημιουργήσετε σχέσεις',
   'aiModel.tabFocusBadge': 'Εστίαση καρτελών',
-  'aiModel.tabFocusTooltip': 'Πατήστε Tab κατά την επεξεργασία της ερώτησης εστίασης. στη συνέχεια χρησιμοποιήστε τα αριθμητικά πλήκτρα στο κάτω μέρος με − / = Εναλλακτικό',
+  'aiModel.tabFocusTooltip':
+    'Πατήστε Tab κατά την επεξεργασία της ερώτησης εστίασης. στη συνέχεια χρησιμοποιήστε τα αριθμητικά πλήκτρα στο κάτω μέρος με − / = Εναλλακτικό',
   'aiModel.tabFocusQuestionBadge': 'Πρόβλημα εστίασης καρτέλας',
-  'aiModel.conceptMapFocusQuestionTabTooltip': 'Όταν επιλέγετε ή επεξεργάζεστε μια ερώτηση εστίασης: Πατήστε Tab για να πραγματοποιήσετε επιθεώρηση τεχνητής νοημοσύνης (πρέπει πρώτα να γράψετε μια ερώτηση εστίασης με ουσιαστικό περιεχόμενο και να συνδεθείτε).',
+  'aiModel.conceptMapFocusQuestionTabTooltip':
+    'Όταν επιλέγετε ή επεξεργάζεστε μια ερώτηση εστίασης: Πατήστε Tab για να πραγματοποιήσετε επιθεώρηση τεχνητής νοημοσύνης (πρέπει πρώτα να γράψετε μια ερώτηση εστίασης με ουσιαστικό περιεχόμενο και να συνδεθείτε).',
   'aiModel.tabContentRecBadge': 'Προτάσεις περιεχομένου καρτελών',
   'aiModel.tabRelationshipRecBadge': 'Πρόταση σχέσης καρτελών',
-  'aiModel.conceptMapConceptTabTooltip': 'Λειτουργία επεξεργασίας (αυτόνομη έννοια): Πατήστε Tab για εναλλακτική διατύπωση (το θέμα έχει ήδη γραφτεί).',
-  'aiModel.conceptMapRelationshipTabTooltip': 'Λειτουργία επεξεργασίας ή με επιλεγμένη ενσύρματη έννοια (λειτουργία επιλογής): Πατήστε Tab για εναλλακτικές ετικέτες σχέσης.',
+  'aiModel.conceptMapConceptTabTooltip':
+    'Λειτουργία επεξεργασίας (αυτόνομη έννοια): Πατήστε Tab για εναλλακτική διατύπωση (το θέμα έχει ήδη γραφτεί).',
+  'aiModel.conceptMapRelationshipTabTooltip':
+    'Λειτουργία επεξεργασίας ή με επιλεγμένη ενσύρματη έννοια (λειτουργία επιλογής): Πατήστε Tab για εναλλακτικές ετικέτες σχέσης.',
   'aiModel.tooltip.clickDeselect': 'Κάντε κλικ για να καταργήσετε την επιλογή {name}',
   'aiModel.tooltip.clickSelect': 'Κάντε κλικ για να επιλέξετε {name}',
   'aiModel.tooltip.clickSwitch': 'Κάντε κλικ για μετάβαση στα {name} αποτελέσματα',
   'aiModel.tooltip.generating': '{name} Δημιουργία...',
   'aiModel.tooltip.modelFailed': '{name} Η γενιά απέτυχε',
   'aiModel.tooltip.showingResult': 'Αυτήν τη στιγμή εμφανίζονται {name} αποτελέσματα',
-  'aiModel.hostPickBadgeTooltip': 'Ο ιδιοκτήτης του σπιτιού επεξεργάζεται μια εικονογραφημένη έκδοση αυτού του μοντέλου (Προβολή πολλαπλών μοντέλων)',
+  'aiModel.hostPickBadgeTooltip':
+    'Ο ιδιοκτήτης του σπιτιού επεξεργάζεται μια εικονογραφημένη έκδοση αυτού του μοντέλου (Προβολή πολλαπλών μοντέλων)',
   'aiModel.hostPickBadgeAria': 'Ο ιδιοκτήτης σπιτιού χρησιμοποιεί {name} Επεξεργασία',
-  'autoComplete.conceptMapRealtime': 'Ο εννοιολογικός χάρτης χρησιμοποιεί προτάσεις σχέσεων σε πραγματικό χρόνο, δημιουργήστε σχέσεις δημιουργώντας συνδέσμους',
-  'autoComplete.doubleBubbleNeedBothTopics': 'Συμπληρώστε το αριστερό και το δεξί θέμα πριν από τη δημιουργία',
+  'autoComplete.conceptMapRealtime':
+    'Ο εννοιολογικός χάρτης χρησιμοποιεί προτάσεις σχέσεων σε πραγματικό χρόνο, δημιουργήστε σχέσεις δημιουργώντας συνδέσμους',
+  'autoComplete.doubleBubbleNeedBothTopics':
+    'Συμπληρώστε το αριστερό και το δεξί θέμα πριν από τη δημιουργία',
   'autoComplete.doubleBubbleTopicPair': '{left} και {right}',
   'autoComplete.enterTopicFirst': 'Εισαγάγετε πρώτα το περιεχόμενο του θέματος',
   'autoComplete.generationFailedRetry': 'Η γενιά απέτυχε, δοκιμάστε ξανά',
@@ -51,52 +60,75 @@ export default {
   'autoComplete.selectDiagramType': 'Επιλέξτε τύπο γραφήματος',
   'conceptMapPicker.currentFocusQuestion': 'Τρέχοντα θέματα εστίασης',
   'conceptMapPicker.currentRootConcept': 'τρέχουσα ρίζα',
-  'conceptMapPicker.focusAlternativesHint': 'Εναλλακτικές ερωτήσεις εστίασης ({pageSize} στοιχεία/σελίδα, εξαιρετικά προσαρμοστικά)',
-  'conceptMapPicker.rootAlternativesHint': 'Εναλλακτικές έννοιες ρίζας ({pageSize} στοιχεία/σελίδα, εξαιρετικά προσαρμοστικό)',
-  'conceptMapPicker.suggestionsEmpty': 'Προς το παρόν δεν υπάρχουν εναλλακτικές λύσεις. Μπορείτε να πατήσετε = για να τραβήξετε άλλη παρτίδα.',
+  'conceptMapPicker.focusAlternativesHint':
+    'Εναλλακτικές ερωτήσεις εστίασης ({pageSize} στοιχεία/σελίδα, εξαιρετικά προσαρμοστικά)',
+  'conceptMapPicker.rootAlternativesHint':
+    'Εναλλακτικές έννοιες ρίζας ({pageSize} στοιχεία/σελίδα, εξαιρετικά προσαρμοστικό)',
+  'conceptMapPicker.suggestionsEmpty':
+    'Προς το παρόν δεν υπάρχουν εναλλακτικές λύσεις. Μπορείτε να πατήσετε = για να τραβήξετε άλλη παρτίδα.',
   'focusQuestion.alternativesAria': 'Εναλλακτικές ερωτήσεις εστίασης',
   'focusQuestion.cannotReadStream': 'Δεν είναι δυνατή η ανάγνωση της ροής προτάσεων',
   'focusQuestion.confirm': 'Επιβεβαιώστε και εισαγάγετε καμβά',
   'focusQuestion.emptyOwn': '(δεν έχει εισαχθεί ακόμα)',
-  'focusQuestion.help': 'Η εστιακή ερώτηση είναι η συγκεκριμένη ερώτηση που επιχειρεί να λύσει ή να απαντήσει ο εννοιολογικός χάρτης. Καθορίζει τον τομέα και το εύρος του εννοιολογικού χάρτη. Για παράδειγμα, εάν δημιουργήσετε έναν εννοιολογικό χάρτη για το "νερό", η ερώτηση εστίασης μπορεί να είναι "Ποιος είναι ο κύκλος του νερού στη γη;" ή "Ποιες είναι οι φυσικές ιδιότητες του νερού;"',
+  'focusQuestion.help':
+    'Η εστιακή ερώτηση είναι η συγκεκριμένη ερώτηση που επιχειρεί να λύσει ή να απαντήσει ο εννοιολογικός χάρτης. Καθορίζει τον τομέα και το εύρος του εννοιολογικού χάρτη. Για παράδειγμα, εάν δημιουργήσετε έναν εννοιολογικό χάρτη για το "νερό", η ερώτηση εστίασης μπορεί να είναι "Ποιος είναι ο κύκλος του νερού στη γη;" ή "Ποιες είναι οι φυσικές ιδιότητες του νερού;"',
   'focusQuestion.loadMoreFailed': 'Αποτυχία φόρτωσης περισσότερων',
-  'focusQuestion.loginHint': 'Συνδεθείτε για να χρησιμοποιήσετε την τεχνητή νοημοσύνη για να εξετάσετε θέματα εστίασης και να λάβετε προτάσεις. Μπορείτε ακόμα να εισάγετε πρώτα την ερώτησή σας και να μεταβείτε απευθείας στον καμβά.',
-  'focusQuestion.needValidate': 'Ολοκληρώστε πρώτα τη δοκιμή ή επιλέξτε να παραλείψετε την τεχνητή νοημοσύνη',
+  'focusQuestion.loginHint':
+    'Συνδεθείτε για να χρησιμοποιήσετε την τεχνητή νοημοσύνη για να εξετάσετε θέματα εστίασης και να λάβετε προτάσεις. Μπορείτε ακόμα να εισάγετε πρώτα την ερώτησή σας και να μεταβείτε απευθείας στον καμβά.',
+  'focusQuestion.needValidate':
+    'Ολοκληρώστε πρώτα τη δοκιμή ή επιλέξτε να παραλείψετε την τεχνητή νοημοσύνη',
   'focusQuestion.networkError': 'σφάλμα δικτύου',
   'focusQuestion.noResult': 'Κανένα αποτέλεσμα',
   'focusQuestion.pagingAria': 'Γυρίστε σελίδα',
   'focusQuestion.passLabel': 'πέρασμα',
   'focusQuestion.placeholder': 'Εισαγάγετε την ερώτηση εστίασής σας εδώ…',
   'focusQuestion.skip': 'πήδηξε πάνω',
-  'focusQuestion.suggestionsEmpty': 'Προς το παρόν δεν υπάρχουν εναλλακτικές λύσεις. Μπορείτε να πατήσετε = για να τραβήξετε άλλη παρτίδα.',
-  'focusQuestion.suggestionsHint': 'Εναλλακτικές ερωτήσεις (5 ερωτήσεις/σελίδα, - προηγούμενη σελίδα = επόμενη σελίδα, τελευταία σελίδα = φόρτωση περισσότερων)',
+  'focusQuestion.suggestionsEmpty':
+    'Προς το παρόν δεν υπάρχουν εναλλακτικές λύσεις. Μπορείτε να πατήσετε = για να τραβήξετε άλλη παρτίδα.',
+  'focusQuestion.suggestionsHint':
+    'Εναλλακτικές ερωτήσεις (5 ερωτήσεις/σελίδα, - προηγούμενη σελίδα = επόμενη σελίδα, τελευταία σελίδα = φόρτωση περισσότερων)',
   'focusQuestion.suggestionsRequestFailed': 'Αποτυχία λήψης προτάσεων',
-  'focusQuestion.title': 'Τυπικό μοτίβο · Ποια είναι η ερώτηση εστίασης που προσπαθεί να απαντήσει αυτός ο εννοιολογικός χάρτης;',
+  'focusQuestion.title':
+    'Τυπικό μοτίβο · Ποια είναι η ερώτηση εστίασης που προσπαθεί να απαντήσει αυτός ο εννοιολογικός χάρτης;',
   'focusQuestion.tooShort': 'Εισαγάγετε τουλάχιστον μερικές λέξεις εστίασης',
   'focusQuestion.validate': 'Επιθεώρηση AI',
   'focusQuestion.validationRequestFailed': 'Το αίτημα επαλήθευσης απέτυχε',
   'focusQuestion.weakLabel': 'αποτυχημένος',
-  'mindmate.backupServerNotice': 'Κάτι δεν πάει καλά με τον κύριο διακομιστή μηνυμάτων και είστε στον εφεδρικό. Επιστρέψτε σε λίγα λεπτά για να ανακτήσετε τη συνομιλία.',
-  'mindmate.mainServerDownRetry': 'Ο κύριος διακομιστής μηνυμάτων ενδέχεται να μην είναι διαθέσιμος. Δοκιμάστε ξανά και ο διακομιστής αντιγράφων ασφαλείας θα χρησιμοποιηθεί αυτόματα.',
-  'mindmate.backupServerFailed': 'Ο εφεδρικός διακομιστής επίσης δεν ολοκλήρωσε την απάντηση. Δοκιμάστε ξανά αργότερα.',
+  'mindmate.backupServerNotice':
+    'Κάτι δεν πάει καλά με τον κύριο διακομιστή μηνυμάτων και είστε στον εφεδρικό. Επιστρέψτε σε λίγα λεπτά για να ανακτήσετε τη συνομιλία.',
+  'mindmate.mainServerDownRetry':
+    'Ο κύριος διακομιστής μηνυμάτων ενδέχεται να μην είναι διαθέσιμος. Δοκιμάστε ξανά και ο διακομιστής αντιγράφων ασφαλείας θα χρησιμοποιηθεί αυτόματα.',
+  'mindmate.backupServerFailed':
+    'Ο εφεδρικός διακομιστής επίσης δεν ολοκλήρωσε την απάντηση. Δοκιμάστε ξανά αργότερα.',
   'mindmate.networkRetry': 'Ανωμαλία δικτύου, ελέγξτε το δίκτυο και δοκιμάστε ξανά.',
   'mindmate.replyCutOff': 'Η απάντηση διακόπηκε, δοκιμάστε ξανά.',
   'mindmate.serviceRetry': 'Αυτό το αίτημα δεν ολοκληρώθηκε. Δοκιμάστε ξανά.',
   'mindmate.noReply': 'Δεν ελήφθη απάντηση. Δοκιμάστε ξανά.',
-  'mindmate.defaultSuggestion1': 'Ποιες γνωστικές συγκρούσεις μπορούν να σχεδιαστούν στο μάθημα «Παραλληλόγραμμα»;',
-  'mindmate.defaultSuggestion10': 'Πώς να πραγματοποιήσετε τη διδασκαλία της κατάστασης στην τάξη της ιστορίας;',
-  'mindmate.defaultSuggestion11': 'Σε ποια θέματα ασφάλειας πρέπει να δίνεται προσοχή στη διδασκαλία πειραμάτων φυσικής;',
-  'mindmate.defaultSuggestion12': 'Πώς να σχεδιάσετε εργασίες που ανταποκρίνονται στα γνωστικά επίπεδα των μαθητών;',
-  'mindmate.defaultSuggestion2': 'Παρακαλώ βοηθήστε με να δημιουργήσω ένα εκπαιδευτικό σχέδιο για την "Αναπνοή".',
+  'mindmate.defaultSuggestion1':
+    'Ποιες γνωστικές συγκρούσεις μπορούν να σχεδιαστούν στο μάθημα «Παραλληλόγραμμα»;',
+  'mindmate.defaultSuggestion10':
+    'Πώς να πραγματοποιήσετε τη διδασκαλία της κατάστασης στην τάξη της ιστορίας;',
+  'mindmate.defaultSuggestion11':
+    'Σε ποια θέματα ασφάλειας πρέπει να δίνεται προσοχή στη διδασκαλία πειραμάτων φυσικής;',
+  'mindmate.defaultSuggestion12':
+    'Πώς να σχεδιάσετε εργασίες που ανταποκρίνονται στα γνωστικά επίπεδα των μαθητών;',
+  'mindmate.defaultSuggestion2':
+    'Παρακαλώ βοηθήστε με να δημιουργήσω ένα εκπαιδευτικό σχέδιο για την "Αναπνοή".',
   'mindmate.defaultSuggestion3': 'Ποιες λανθασμένες αντιλήψεις έχουν οι μαθητές για τη βαρύτητα;',
-  'mindmate.defaultSuggestion4': 'Πώς να σχεδιάσετε μια αποτελεσματική ομαδική συνεργατική τάξη μάθησης;',
-  'mindmate.defaultSuggestion5': 'Πώς να βελτιώσετε τις επιστημονικές διερευνητικές ικανότητες των μαθητών;',
-  'mindmate.defaultSuggestion6': 'Ποιες είναι μερικές καινοτόμες μέθοδοι για τη διδασκαλία της κινεζικής ανάγνωσης στο δημοτικό σχολείο;',
-  'mindmate.defaultSuggestion7': 'Πώς να συνδέσετε τη διδασκαλία των μαθηματικών εννοιών με την πραγματική ζωή;',
+  'mindmate.defaultSuggestion4':
+    'Πώς να σχεδιάσετε μια αποτελεσματική ομαδική συνεργατική τάξη μάθησης;',
+  'mindmate.defaultSuggestion5':
+    'Πώς να βελτιώσετε τις επιστημονικές διερευνητικές ικανότητες των μαθητών;',
+  'mindmate.defaultSuggestion6':
+    'Ποιες είναι μερικές καινοτόμες μέθοδοι για τη διδασκαλία της κινεζικής ανάγνωσης στο δημοτικό σχολείο;',
+  'mindmate.defaultSuggestion7':
+    'Πώς να συνδέσετε τη διδασκαλία των μαθηματικών εννοιών με την πραγματική ζωή;',
   'mindmate.defaultSuggestion8': 'Πώς να αναπτύξετε τις δεξιότητες κριτικής σκέψης των μαθητών;',
-  'mindmate.defaultSuggestion9': 'Ποιες είναι μερικές αποτελεσματικές στρατηγικές για τη διδασκαλία της αγγλικής ακρόασης;',
+  'mindmate.defaultSuggestion9':
+    'Ποιες είναι μερικές αποτελεσματικές στρατηγικές για τη διδασκαλία της αγγλικής ακρόασης;',
   'mindmate.canvasSuggestion1': 'Πώς διδάσκετε αυτό το διάγραμμα στους μαθητές;',
-  'mindmate.canvasSuggestion2': 'Ποιοι σύνδεσμοι διδασκαλίας μπορούν να σχεδιαστούν με αυτό το διάγραμμα;',
+  'mindmate.canvasSuggestion2':
+    'Ποιοι σύνδεσμοι διδασκαλίας μπορούν να σχεδιαστούν με αυτό το διάγραμμα;',
   'mindmate.canvasSuggestion3': 'Βαθμολογήστε αυτήν την εικόνα',
   'mindmate.historyTitle': 'Συνεδρία ιστορίας',
   'mindmate.imagePreview': 'Προεπισκόπηση εικόνας',
@@ -105,10 +137,12 @@ export default {
   'mindmate.input.attachFile': 'Μεταφορτώστε εικόνες, Word, PDF ή PPT',
   'mindmate.input.dropHint': 'Απελευθέρωση για μεταφόρτωση αρχείου',
   'mindmate.input.unsupportedFile': 'Υποστηρίζει μόνο εικόνες, Word, PDF ή PPT',
-  'mindmate.input.docNotSupported': 'Η μορφή .doc δεν υποστηρίζεται ακόμη. Μετατρέψτε το αρχείο σε .docx πριν το ανεβάσετε.',
+  'mindmate.input.docNotSupported':
+    'Η μορφή .doc δεν υποστηρίζεται ακόμη. Μετατρέψτε το αρχείο σε .docx πριν το ανεβάσετε.',
   'mindmate.input.fileTooLarge': 'Το αρχείο είναι πολύ μεγάλο, το μέγιστο μέγεθος είναι {limit}MB',
   'mindmate.input.placeholder': 'Εισαγάγετε την ερώτησή σας',
-  'mindmate.input.canvasPlaceholder': 'Εάν κάνετε ερωτήσεις σχετικά με εικονίδια, μεταβείτε στις πληροφορίες εικονιδίων "Συμπερίληψη".',
+  'mindmate.input.canvasPlaceholder':
+    'Εάν κάνετε ερωτήσεις σχετικά με εικονίδια, μεταβείτε στις πληροφορίες εικονιδίων "Συμπερίληψη".',
   'mindmate.newChat': 'Νέα συνομιλία',
   'mindmate.goHome': 'Επιστροφή στην αρχική σελίδα του MindMate',
   'mindmate.otherModules': 'Άλλες λειτουργικές μονάδες',
@@ -121,16 +155,26 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'Αυτό είναι ένα διάγραμμα.',
-  'mindmate.diagramContext.purpose.circle_map': 'Τα κυκλικά διαγράμματα χρησιμοποιούνται για την ανάπτυξη συσχετισμών γύρω από μια κεντρική λέξη.',
-  'mindmate.diagramContext.purpose.bubble_map': 'Τα διαγράμματα φυσαλίδων χρησιμοποιούνται για να περιγράψουν τα χαρακτηριστικά ενός αντικειμένου.',
-  'mindmate.diagramContext.purpose.double_bubble_map': 'Τα γραφήματα διπλής φυσαλίδας χρησιμοποιούνται για τη σύγκριση των ομοιοτήτων και των διαφορών μεταξύ δύο πραγμάτων.',
-  'mindmate.diagramContext.purpose.tree_map': 'Τα δεντροδιαγράμματα χρησιμοποιούνται για την ταξινόμηση των πραγμάτων σύμφωνα με ένα κριτήριο.',
-  'mindmate.diagramContext.purpose.brace_map': 'Τα διαγράμματα βραχίονα χρησιμοποιούνται για να σπάσουν ένα σύνολο στα συστατικά μέρη του.',
-  'mindmate.diagramContext.purpose.flow_map': 'Τα διαγράμματα ροής χρησιμοποιούνται για τη σειρά των βημάτων μιας διαδικασίας.',
-  'mindmate.diagramContext.purpose.multi_flow_map': 'Τα σύνθετα διαγράμματα ροής χρησιμοποιούνται για την ανάλυση των αιτιών και των συνεπειών ενός γεγονότος.',
-  'mindmate.diagramContext.purpose.bridge_map': 'Ένα διάγραμμα γέφυρας χρησιμοποιείται για να απεικονίσει μια σχέση χρησιμοποιώντας ένα σύνολο αναλογιών.',
-  'mindmate.diagramContext.purpose.concept_map': 'Οι εννοιολογικοί χάρτες χρησιμοποιούνται για την οργάνωση των εννοιών και των σχέσεων μεταξύ των εννοιών σε δομές γνώσης.',
-  'mindmate.diagramContext.purpose.mindmap': 'Οι νοητικοί χάρτες χρησιμοποιούνται για να επεκταθούν προς τα έξω από ένα κεντρικό θέμα.',
+  'mindmate.diagramContext.purpose.circle_map':
+    'Τα κυκλικά διαγράμματα χρησιμοποιούνται για την ανάπτυξη συσχετισμών γύρω από μια κεντρική λέξη.',
+  'mindmate.diagramContext.purpose.bubble_map':
+    'Τα διαγράμματα φυσαλίδων χρησιμοποιούνται για να περιγράψουν τα χαρακτηριστικά ενός αντικειμένου.',
+  'mindmate.diagramContext.purpose.double_bubble_map':
+    'Τα γραφήματα διπλής φυσαλίδας χρησιμοποιούνται για τη σύγκριση των ομοιοτήτων και των διαφορών μεταξύ δύο πραγμάτων.',
+  'mindmate.diagramContext.purpose.tree_map':
+    'Τα δεντροδιαγράμματα χρησιμοποιούνται για την ταξινόμηση των πραγμάτων σύμφωνα με ένα κριτήριο.',
+  'mindmate.diagramContext.purpose.brace_map':
+    'Τα διαγράμματα βραχίονα χρησιμοποιούνται για να σπάσουν ένα σύνολο στα συστατικά μέρη του.',
+  'mindmate.diagramContext.purpose.flow_map':
+    'Τα διαγράμματα ροής χρησιμοποιούνται για τη σειρά των βημάτων μιας διαδικασίας.',
+  'mindmate.diagramContext.purpose.multi_flow_map':
+    'Τα σύνθετα διαγράμματα ροής χρησιμοποιούνται για την ανάλυση των αιτιών και των συνεπειών ενός γεγονότος.',
+  'mindmate.diagramContext.purpose.bridge_map':
+    'Ένα διάγραμμα γέφυρας χρησιμοποιείται για να απεικονίσει μια σχέση χρησιμοποιώντας ένα σύνολο αναλογιών.',
+  'mindmate.diagramContext.purpose.concept_map':
+    'Οι εννοιολογικοί χάρτες χρησιμοποιούνται για την οργάνωση των εννοιών και των σχέσεων μεταξύ των εννοιών σε δομές γνώσης.',
+  'mindmate.diagramContext.purpose.mindmap':
+    'Οι νοητικοί χάρτες χρησιμοποιούνται για να επεκταθούν προς τα έξω από ένα κεντρικό θέμα.',
   'mindmate.diagramContext.field.center': 'Κεντρική λέξη: {text}',
   'mindmate.diagramContext.field.topic': 'Θέμα: {text}',
   'mindmate.diagramContext.field.whole': 'Συνολικά: {text}',
@@ -160,13 +204,18 @@ export default {
   'mindmate.openInCanvas': 'Επεξεργασία σε καμβά',
   'mindmate.openCanvasFailed': 'Δεν είναι δυνατό το άνοιγμα του χάρτη σε καμβά.',
   'mindmate.openCanvasLoginRequired': 'Συνδεθείτε πρώτα πριν ανοίξετε τον χάρτη στον καμβά.',
-  'mindmate.openCanvasNoLibraryId': 'Ο χάρτης δεν αποθηκεύτηκε στη συλλογή. Συνδεθείτε πρώτα και προσπαθήστε ξανά.',
-  'mindmate.openCanvasSaveRetry': 'Ο χάρτης απέτυχε να αποθηκευτεί αυτόματα στη συλλογή. Παρακαλώ αναγεννήστε. Εάν εξακολουθεί να αποτύχει, επικοινωνήστε με τον διαχειριστή.',
+  'mindmate.openCanvasNoLibraryId':
+    'Ο χάρτης δεν αποθηκεύτηκε στη συλλογή. Συνδεθείτε πρώτα και προσπαθήστε ξανά.',
+  'mindmate.openCanvasSaveRetry':
+    'Ο χάρτης απέτυχε να αποθηκευτεί αυτόματα στη συλλογή. Παρακαλώ αναγεννήστε. Εάν εξακολουθεί να αποτύχει, επικοινωνήστε με τον διαχειριστή.',
   'mindmate.openCanvasSwitchTitle': 'Εναλλαγή χάρτη',
-  'mindmate.openCanvasSwitchBody': 'Άνοιγμα "{target}" σε καμβά; Ο τρέχων καμβάς είναι "{current}". Οι μη αποθηκευμένες τροποποιήσεις στον τρέχοντα καμβά ενδέχεται να χαθούν.',
+  'mindmate.openCanvasSwitchBody':
+    'Άνοιγμα "{target}" σε καμβά; Ο τρέχων καμβάς είναι "{current}". Οι μη αποθηκευμένες τροποποιήσεις στον τρέχοντα καμβά ενδέχεται να χαθούν.',
   'mindmate.openCanvasSwitchOk': 'Ανοιχτό',
-  'mindmate.diagramLibraryFull': 'Η συλλογή είναι γεμάτη, διαγράψτε παλιές φωτογραφίες και δοκιμάστε ξανά.',
-  'mindmate.diagramPreviewExpired': 'Η προσωρινή εικόνα προεπισκόπησης διαγράφηκε από την προσωρινή μνήμη του προγράμματος περιήγησης. Κάντε κλικ σε αυτήν την ειδοποίηση ή "Επεξεργασία στον καμβά" παρακάτω για να ανοίξετε τον χάρτη.',
+  'mindmate.diagramLibraryFull':
+    'Η συλλογή είναι γεμάτη, διαγράψτε παλιές φωτογραφίες και δοκιμάστε ξανά.',
+  'mindmate.diagramPreviewExpired':
+    'Η προσωρινή εικόνα προεπισκόπησης διαγράφηκε από την προσωρινή μνήμη του προγράμματος περιήγησης. Κάντε κλικ σε αυτήν την ειδοποίηση ή "Επεξεργασία στον καμβά" παρακάτω για να ανοίξετε τον χάρτη.',
   'mindmate.tooltip.copy': 'αντίγραφο',
   'mindmate.tooltip.dislike': 'πατήσει επάνω',
   'mindmate.tooltip.edit': 'εκδίδω',
@@ -175,24 +224,34 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'μερίδιο',
   'mindmate.exportWordTemplate': 'Εξαγωγή προτύπου Word',
-  'mindmate.tooltip.exportWordTemplate': 'Εξαγωγή σύμφωνα με το πρότυπο σχεδίασης διδασκαλίας στην τάξη ανάπτυξης σκέψης του Κανονικού Πανεπιστημίου του Πεκίνου',
+  'mindmate.tooltip.exportWordTemplate':
+    'Εξαγωγή σύμφωνα με το πρότυπο σχεδίασης διδασκαλίας στην τάξη ανάπτυξης σκέψης του Κανονικού Πανεπιστημίου του Πεκίνου',
   'mindmate.exportWordTemplateOk': 'Το Word Instructional Design έχει εξαχθεί',
-  'mindmate.exportWordTemplateStarted': 'Εκπαιδευτικό σχέδιο Το Word δημιουργείται και θα ληφθεί αυτόματα μετά την ολοκλήρωση (μπορείτε να φύγετε από αυτήν τη σελίδα)',
+  'mindmate.exportWordTemplateStarted':
+    'Εκπαιδευτικό σχέδιο Το Word δημιουργείται και θα ληφθεί αυτόματα μετά την ολοκλήρωση (μπορείτε να φύγετε από αυτήν τη σελίδα)',
   'mindmate.exportWordTemplateFail': 'Αποτυχία εξαγωγής προτύπου Word, δοκιμάστε ξανά',
-  'mindmate.exportWordTemplateFailNotFlagged': 'Αυτή η απάντηση δεν μπορεί να εξαχθεί ως πρότυπο Word',
-  'mindmate.exportWordTemplateFailTooLarge': 'Το περιεχόμενο του εκπαιδευτικού σχεδιασμού είναι πολύ μεγάλο και δεν μπορεί να εξαχθεί',
-  'mindmate.exportWordTemplateFailNetwork': 'Ανωμαλία δικτύου, η λήψη του Word δεν ολοκληρώθηκε, δοκιμάστε ξανά',
-  'mindmate.exportWordTemplateFailServer': 'Ο διακομιστής απέτυχε να δημιουργήσει το Word, δοκιμάστε ξανά αργότερα.',
+  'mindmate.exportWordTemplateFailNotFlagged':
+    'Αυτή η απάντηση δεν μπορεί να εξαχθεί ως πρότυπο Word',
+  'mindmate.exportWordTemplateFailTooLarge':
+    'Το περιεχόμενο του εκπαιδευτικού σχεδιασμού είναι πολύ μεγάλο και δεν μπορεί να εξαχθεί',
+  'mindmate.exportWordTemplateFailNetwork':
+    'Ανωμαλία δικτύου, η λήψη του Word δεν ολοκληρώθηκε, δοκιμάστε ξανά',
+  'mindmate.exportWordTemplateFailServer':
+    'Ο διακομιστής απέτυχε να δημιουργήσει το Word, δοκιμάστε ξανά αργότερα.',
   'mindmate.convertToDocument': 'Μετατροπή σε έγγραφο',
-  'mindmate.tooltip.convertToDocument': 'Αποθηκεύστε αυτήν την απάντηση ως Word και συμπεριλάβετέ την σε ερευνητικά προϊόντα',
+  'mindmate.tooltip.convertToDocument':
+    'Αποθηκεύστε αυτήν την απάντηση ως Word και συμπεριλάβετέ την σε ερευνητικά προϊόντα',
   'mindmate.convertToDocumentOk': 'Περιλαμβάνονται ήδη προϊόντα',
   'mindmate.untitled': 'ανώνυμη συνεδρία',
   'mindmate.greetMorning': 'Καλημέρα δάσκαλε {name}',
   'mindmate.greetAfternoon': 'Καλησπέρα δάσκαλε {name}',
   'mindmate.greetEvening': 'Καλησπέρα δάσκαλε {name}',
-  'mindmate.welcomeLead': 'Είμαι ο {agentName}, ο σκεπτόμενος διδακτικός και ερευνητικός συνεργάτης σας',
-  'mindmate.welcome': '{username} Γεια σας, είμαι ο {agentName}, ο σκεπτόμενος συνεργάτης διδασκαλίας και έρευνας',
-  'mindmate.welcomeSubtitle': 'Η εικονική πλατφόρμα βοηθού διδασκαλίας και έρευνας AI διεγείρει τη σκέψη οποτεδήποτε και οπουδήποτε',
+  'mindmate.welcomeLead':
+    'Είμαι ο {agentName}, ο σκεπτόμενος διδακτικός και ερευνητικός συνεργάτης σας',
+  'mindmate.welcome':
+    '{username} Γεια σας, είμαι ο {agentName}, ο σκεπτόμενος συνεργάτης διδασκαλίας και έρευνας',
+  'mindmate.welcomeSubtitle':
+    'Η εικονική πλατφόρμα βοηθού διδασκαλίας και έρευνας AI διεγείρει τη σκέψη οποτεδήποτε και οπουδήποτε',
   'aiBrainstorm.bridgeAnalogy': 'λέξεις αναλογίας',
   'aiBrainstorm.bridgeSource': 'πρωτότυπη λέξη',
   'aiBrainstorm.cancel': 'Ματαίωση',
@@ -203,15 +262,19 @@ export default {
   'aiBrainstorm.error.couldNotGenerateBranches': 'Αποτυχία δημιουργίας κλάδου',
   'aiBrainstorm.error.createDiagramFirst': 'Δημιουργήστε πρώτα ένα εικονίδιο',
   'aiBrainstorm.error.enterTopicText': 'Εισαγάγετε κείμενο για τον κόμβο θέματος',
-  'aiBrainstorm.error.replacePlaceholder': 'Εισαγάγετε ένα πραγματικό θέμα για να αντικαταστήσετε το προεπιλεγμένο κείμενο κράτησης θέσης',
+  'aiBrainstorm.error.replacePlaceholder':
+    'Εισαγάγετε ένα πραγματικό θέμα για να αντικαταστήσετε το προεπιλεγμένο κείμενο κράτησης θέσης',
   'aiBrainstorm.fallbackTopicA': 'Θέμα Α',
   'aiBrainstorm.fallbackTopicB': 'Θέμα Β',
   'aiBrainstorm.finish': 'Φινίρισμα',
   'aiBrainstorm.generatingIdeas': 'Δημιουργία ιδεών...',
   'aiBrainstorm.generatingProgress': 'Δημιουργία... {count} ελήφθη',
-  'aiBrainstorm.helpDimension': 'Μπορεί να επιλεγεί μόνο 1 διάσταση, κάντε κλικ στο "Επόμενο" για να συνεχίσετε.',
-  'aiBrainstorm.helpFinish': 'Κάντε κλικ για να επιλέξετε τον κόμβο. Αφού ολοκληρωθεί η επιλογή, κάντε κλικ στο "Τέλος" παρακάτω για να την προσθέσετε στο εικονίδιο.',
-  'aiBrainstorm.helpNext': 'Επιλέξτε τον κόμβο και κάντε κλικ στο "Επόμενο" για να δημιουργήσετε τον κόμβο επόμενου σταδίου.',
+  'aiBrainstorm.helpDimension':
+    'Μπορεί να επιλεγεί μόνο 1 διάσταση, κάντε κλικ στο "Επόμενο" για να συνεχίσετε.',
+  'aiBrainstorm.helpFinish':
+    'Κάντε κλικ για να επιλέξετε τον κόμβο. Αφού ολοκληρωθεί η επιλογή, κάντε κλικ στο "Τέλος" παρακάτω για να την προσθέσετε στο εικονίδιο.',
+  'aiBrainstorm.helpNext':
+    'Επιλέξτε τον κόμβο και κάντε κλικ στο "Επόμενο" για να δημιουργήσετε τον κόμβο επόμενου σταδίου.',
   'aiBrainstorm.history.replaceAddNodes': 'Αντικατάσταση/προσθήκη κόμβων',
   'aiBrainstorm.loadMore': 'φορτώστε περισσότερο',
   'aiBrainstorm.next': 'Επόμενο βήμα',
@@ -258,7 +321,8 @@ export default {
   'mindmate.shareSheet.messageCount': '{n}',
   'mindmate.shareSheet.highlighted': 'Προστέθηκε στην ουσία',
   'mindmate.shareSheet.qrLabel': 'Κωδικός QR ιστότοπου',
-  'mindmate.shareSheet.qrHint': 'Σαρώστε τον κωδικό QR για πρόσβαση στην πλατφόρμα διδασκαλίας και έρευνας',
+  'mindmate.shareSheet.qrHint':
+    'Σαρώστε τον κωδικό QR για πρόσβαση στην πλατφόρμα διδασκαλίας και έρευνας',
   'mindmate.shareSheet.platform': 'Matt Teaching and Research Platform',
   'mindmate.shareSheet.imageAttachment': '[εικόνα]',
   'mindmate.shareSheet.imageNamed': '[Εικόνα] {name}',
@@ -268,7 +332,8 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'μυαλό χάρτη',
   'rootConceptModal.addBranchAria': 'προσθήκη υποκαταστήματος',
   'rootConceptModal.addBranchTooltip': 'Προσθήκη κλάδου γνώσης (μην επαναλάβετε τα υπάρχοντα)',
-  'rootConceptModal.helpFooter': 'Κάθε καρτέλα αντιστοιχεί σε έναν κλάδο γνώσης. Οι έννοιες μπορούν να διασταυρωθούν με έννοιες ρίζας και άλλους κλάδους στο διάγραμμα. Εάν το σύρετε στον καμβά, θα το συνδέσετε αυτόματα με τη βασική ιδέα.',
+  'rootConceptModal.helpFooter':
+    'Κάθε καρτέλα αντιστοιχεί σε έναν κλάδο γνώσης. Οι έννοιες μπορούν να διασταυρωθούν με έννοιες ρίζας και άλλους κλάδους στο διάγραμμα. Εάν το σύρετε στον καμβά, θα το συνδέσετε αυτόματα με τη βασική ιδέα.',
   'rootConceptModal.splittingLoading': 'Διακλάδωση γνώσης και δημιουργία εννοιών...',
   'rootConceptModal.tabTitleRoot': 'Έννοια ρίζας: {text}',
   'rootConceptModal.title': 'έννοια της ρίζας',
@@ -278,17 +343,20 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'Λάβετε μέρος σε ένα σεμινάριο στην πανεπιστημιούπολη',
   'mindmate.collabJoinPublicSeminar': 'Λάβετε μέρος σε ένα δημόσιο σεμινάριο',
   'mindmate.collabStartSession': 'Ξεκινήστε ένα σεμινάριο',
-  'mindmate.collabStartSessionHint': 'Επιλέξτε μία από τις ιστορικές συνομιλίες και επιλέξτε ανάμεσα στην πανεπιστημιούπολη ή στους κοινόχρηστους χώρους.',
+  'mindmate.collabStartSessionHint':
+    'Επιλέξτε μία από τις ιστορικές συνομιλίες και επιλέξτε ανάμεσα στην πανεπιστημιούπολη ή στους κοινόχρηστους χώρους.',
   'mindmate.collabStartSessionScope': 'Αντικείμενο σεμιναρίου',
   'mindmate.collabStartSessionOrg': 'Στην πανεπιστημιούπολη',
   'mindmate.collabStartSessionPublic': 'κοινό',
   'mindmate.collabStartSessionAction': 'μυημένος',
   'mindmate.collabStartSessionLoadFailed': 'Δεν είναι δυνατή η φόρτωση του ιστορικού συνομιλιών',
   'mindmate.collabStartSessionOpenFailed': 'Δεν είναι δυνατή η ανάγνωση της συνομιλίας',
-  'mindmate.collabLaunchOrg': 'Ξεκίνησε μια συνάντηση διδασκαλίας και έρευνας στην πανεπιστημιούπολη',
+  'mindmate.collabLaunchOrg':
+    'Ξεκίνησε μια συνάντηση διδασκαλίας και έρευνας στην πανεπιστημιούπολη',
   'mindmate.collabLaunchNetwork': 'Ξεκινήστε ένα δημόσιο συνέδριο διδασκαλίας και έρευνας',
   'mindmate.collabLaunchTooltip': 'Ξεκινήστε μια διδακτική και ερευνητική συνάντηση',
-  'mindmate.collabLaunchHistoryHint': 'Η τρέχουσα συνομιλία θα καταγραφεί ως ιστορικό ομαδικής συνομιλίας και θα είναι ορατή στα μέλη.',
+  'mindmate.collabLaunchHistoryHint':
+    'Η τρέχουσα συνομιλία θα καταγραφεί ως ιστορικό ομαδικής συνομιλίας και θα είναι ορατή στα μέλη.',
   'mindmate.collabChatroomBadge': 'Πρότυπο συνεδρίου διδασκαλίας και έρευνας',
   'mindmate.collabSeminarOrg': 'Διδακτική και ερευνητική συνάντηση στην πανεπιστημιούπολη',
   'mindmate.collabSeminarPublic': 'Δημόσια Διδακτική και Ερευνητική Ένωση',
@@ -308,23 +376,30 @@ export default {
   'mindmate.seminarConsentAgree': 'Συμφωνήστε να συμμετάσχετε',
   'mindmate.seminarConsentDecline': 'Δεν συμμετέχει ακόμα',
   'mindmate.collabPokeSomeone': 'συνάδελφος',
-  'mindmate.collabPokeSent': 'Εάν κάνετε κλικ σε αυτό, θα λάβετε μια υπενθύμιση όταν το άλλο μέρος συνδεθεί στο διαδίκτυο.',
-  'mindmate.collabPokeOffline': 'Το άλλο μέρος δεν είναι συνδεδεμένο αυτήν τη στιγμή. Έγινε προσπάθεια αποστολής υπενθύμισης.',
+  'mindmate.collabPokeSent':
+    'Εάν κάνετε κλικ σε αυτό, θα λάβετε μια υπενθύμιση όταν το άλλο μέρος συνδεθεί στο διαδίκτυο.',
+  'mindmate.collabPokeOffline':
+    'Το άλλο μέρος δεν είναι συνδεδεμένο αυτήν τη στιγμή. Έγινε προσπάθεια αποστολής υπενθύμισης.',
   'mindmate.collabPokeFailed': 'Απέτυχε το σπρώξιμο, δοκιμάστε ξανά αργότερα',
-  'mindmate.collabInputPlaceholder': 'Στείλτε ένα μήνυμα ή κάντε μια ερώτηση στο AI χρησιμοποιώντας {\'@\'}MindMate…',
+  'mindmate.collabInputPlaceholder':
+    "Στείλτε ένα μήνυμα ή κάντε μια ερώτηση στο AI χρησιμοποιώντας {'@'}MindMate…",
   'mindmate.collabRecipientTabsLabel': 'αντικείμενο μηνύματος',
   'mindmate.collabRecipientAll': 'καθένας',
   'mindmate.collabInputPlaceholderMindmate': 'Κάντε τις ερωτήσεις AI…',
   'mindmate.collabInputPlaceholderAll': 'Αποστολή μηνύματος, ορατό μόνο στους καθηγητές…',
-  'mindmate.collabInputPlaceholderSeminar': 'Στείλτε ένα μήνυμα ή {\'@\'}{agentName}',
-  'mindmate.collabInputHint': 'Τα συνηθισμένα μηνύματα είναι ορατά μόνο στους δασκάλους. Το {\'@\'}MindMate θα ενεργοποιήσει απαντήσεις τεχνητής νοημοσύνης (το ίδιο πλαίσιο συνομιλίας)',
+  'mindmate.collabInputPlaceholderSeminar': "Στείλτε ένα μήνυμα ή {'@'}{agentName}",
+  'mindmate.collabInputHint':
+    "Τα συνηθισμένα μηνύματα είναι ορατά μόνο στους δασκάλους. Το {'@'}MindMate θα ενεργοποιήσει απαντήσεις τεχνητής νοημοσύνης (το ίδιο πλαίσιο συνομιλίας)",
   'mindmate.collabSharedPanelTitle': 'Γίνετε μέλος του διδακτικού και ερευνητικού συλλόγου',
-  'mindmate.collabSharedCodeHint': 'Εισαγάγετε τον κωδικό πρόσκλησης (xxx-xxx) για να συμμετάσχετε στο σεμινάριο MindMate του άλλου μέρους.',
+  'mindmate.collabSharedCodeHint':
+    'Εισαγάγετε τον κωδικό πρόσκλησης (xxx-xxx) για να συμμετάσχετε στο σεμινάριο MindMate του άλλου μέρους.',
   'mindmate.collabStartOrg': 'Ξεκινήστε μια αίθουσα στην πανεπιστημιούπολη',
   'mindmate.collabStartNetwork': 'Εκκίνηση και κοινή χρήση κωδικών προσκλήσεων',
-  'mindmate.collabJoinByCode': 'Εισαγάγετε τον 6ψήφιο κωδικό πρόσκλησης για να εγγραφείτε στην κοινόχρηστη αίθουσα MindMate.',
+  'mindmate.collabJoinByCode':
+    'Εισαγάγετε τον 6ψήφιο κωδικό πρόσκλησης για να εγγραφείτε στην κοινόχρηστη αίθουσα MindMate.',
   'mindmate.collabParticipants': 'άνθρωποι στο διαδίκτυο',
-  'mindmate.collabNoOrgSessions': 'Αυτήν τη στιγμή δεν υπάρχουν ενεργά δωμάτια στην πανεπιστημιούπολη',
+  'mindmate.collabNoOrgSessions':
+    'Αυτήν τη στιγμή δεν υπάρχουν ενεργά δωμάτια στην πανεπιστημιούπολη',
   'mindmate.collabStarted': 'Δημιουργήθηκε αίθουσα συνεργασίας',
   'mindmate.collabStartFailed': 'Δεν είναι δυνατή η δημιουργία αίθουσας συνεργασίας',
   'mindmate.collabStopped': 'Η αίθουσα συνεργασίας έληξε',
@@ -333,12 +408,14 @@ export default {
   'mindmate.collabLeft': 'Έφυγε από το σεμινάριο',
   'mindmate.collabLeaveFailed': 'Αποτυχία αποχώρησης από το σεμινάριο',
   'mindmate.collabContinueSession': 'Συνεχίστε τη συνομιλία',
-  'mindmate.seminarRoomEnded': 'Το σεμινάριο έχει ολοκληρωθεί εδώ και 30 ημέρες και η αίθουσα έχει κλείσει',
+  'mindmate.seminarRoomEnded':
+    'Το σεμινάριο έχει ολοκληρωθεί εδώ και 30 ημέρες και η αίθουσα έχει κλείσει',
   'mindmate.collabRoomEndedHost': 'Ο οικοδεσπότης τερμάτισε την αίθουσα συνεργασίας',
   'mindmate.collabRoomClosing': 'Ο παρουσιαστής ολοκληρώνει το σεμινάριο…',
   'mindmate.collabConnectionDenied': 'Δεν είναι δυνατή η σύνδεση σε αυτό το σεμινάριο.',
   'mindmate.collabConnectionAuthFailed': 'Η σύνδεση έχει λήξει, παρακαλούμε συνδεθείτε ξανά.',
-  'mindmate.collabConnectionLimit': 'Πάρα πολλές συνδέσεις. Κλείστε άλλες καρτέλες και δοκιμάστε ξανά.',
+  'mindmate.collabConnectionLimit':
+    'Πάρα πολλές συνδέσεις. Κλείστε άλλες καρτέλες και δοκιμάστε ξανά.',
   'mindmate.collabDuplicateTab': 'Αυτό το σεμινάριο είναι ανοιχτό σε άλλη καρτέλα',
   'mindmate.collabStreamAborted': 'Η απάντηση διεκόπη',
   'mindmate.collabMindmateResponding': 'Το MindMate απαντά, περιμένετε.',
@@ -352,10 +429,12 @@ export default {
   'mindmate.collabConnectionLost': 'Η σύνδεση με το σεμινάριο έχει αποσυνδεθεί',
   'mindmate.collabConnectionClosed': 'σύνδεση κλειστή',
   'mindmate.collabConnectionClosedReason': 'Η σύνδεση σεμιναρίου έκλεισε: {reason}',
-  'mindmate.collabReconnectFailed': 'Δεν είναι δυνατή η επανασύνδεση στο σεμινάριο, ανανεώστε τη σελίδα και δοκιμάστε ξανά',
+  'mindmate.collabReconnectFailed':
+    'Δεν είναι δυνατή η επανασύνδεση στο σεμινάριο, ανανεώστε τη σελίδα και δοκιμάστε ξανά',
   'mindmate.collabErrorRoomClosed': 'Το σεμινάριο τελείωσε και το μήνυμα δεν έχει σταλεί',
   'mindmate.collabErrorRateLimit': 'Στάλθηκε πολύ γρήγορα, δοκιμάστε ξανά αργότερα',
-  'mindmate.collabErrorContentTooLong': 'Το μήνυμα είναι πολύ μεγάλο, συντομεύστε το και δοκιμάστε ξανά.',
+  'mindmate.collabErrorContentTooLong':
+    'Το μήνυμα είναι πολύ μεγάλο, συντομεύστε το και δοκιμάστε ξανά.',
   'mindmate.collabErrorMessageTooLarge': 'Το μήνυμα είναι πολύ μεγάλο και δεν μπορεί να σταλεί',
   'mindmate.collabErrorDify': 'Η απάντηση AI απέτυχε, δοκιμάστε ξανά αργότερα',
   'mindmate.collabErrorInvalidPayload': 'Μη έγκυρη μορφή μηνύματος',
@@ -369,15 +448,18 @@ export default {
   'mindmate.collabSaveLibraryDone': 'Το σεμινάριο αποθηκεύτηκε',
   'mindmate.collabSaveLibraryFailed': 'Αποτυχία αποθήκευσης, δοκιμάστε ξανά αργότερα',
   'mindmate.collabSavedLibraryTitle': 'Αποθηκευμένα σεμινάρια',
-  'mindmate.collabSavedReadOnly': 'Το σεμινάριο ολοκληρώθηκε και η πλήρης συζήτηση ακολουθεί παρακάτω.',
+  'mindmate.collabSavedReadOnly':
+    'Το σεμινάριο ολοκληρώθηκε και η πλήρης συζήτηση ακολουθεί παρακάτω.',
   'mindmate.collabSavedOpenFailed': 'Δεν είναι δυνατό το άνοιγμα του αποθηκευμένου σεμιναρίου',
-  'mindmate.collabSavedTruncated': 'Η συνομιλία είναι μεγαλύτερη, η πιο πρόσφατη μεταγραφή εμφανίζεται εδώ.',
+  'mindmate.collabSavedTruncated':
+    'Η συνομιλία είναι μεγαλύτερη, η πιο πρόσφατη μεταγραφή εμφανίζεται εδώ.',
   'mindmate.collabSavedRenameTitle': 'Μετονομασία εργαστηρίου',
   'mindmate.collabSavedRenamePrompt': 'Εισαγάγετε νέο όνομα σεμιναρίου',
   'mindmate.collabSavedRenamed': 'μετονομάστηκε',
   'mindmate.collabSavedRenameFailed': 'Η μετονομασία απέτυχε, δοκιμάστε ξανά αργότερα',
   'mindmate.collabSavedDeleteTitle': 'Διαγραφή σεμιναρίου',
-  'mindmate.collabSavedDeleteConfirm': 'Είστε βέβαιοι ότι θέλετε να διαγράψετε αυτό το σεμινάριο; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.',
+  'mindmate.collabSavedDeleteConfirm':
+    'Είστε βέβαιοι ότι θέλετε να διαγράψετε αυτό το σεμινάριο; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.',
   'mindmate.collabSavedDeleted': 'Διαγράφηκε',
   'mindmate.collabSavedDeleteFailed': 'Η διαγραφή απέτυχε, δοκιμάστε ξανά αργότερα',
   'mindmate.collabSavedPinFailed': 'Δεν είναι δυνατή η ενημέρωση του pin, δοκιμάστε ξανά αργότερα.',
@@ -388,10 +470,13 @@ export default {
   'mindmate.home.modeDialogue': 'Ξεκινήστε μια συνομιλία',
   'mindmate.home.modeSeminar': 'Συζήτηση ομαδικής συνομιλίας',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
-  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.home.seminarDemoShortLabel': 'Demo',
+  'mindmate.seminarDemo.readonly':
+    'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Εισαγάγετε το θέμα του σεμιναρίου',
   'mindmate.home.seminarSuggestLabel': 'Μπορείτε να ξεκινήσετε ως εξής:',
-  'mindmate.home.seminarSuggestStart': 'Ξεκινήστε τη διδασκαλία και την έρευνα στην πανεπιστημιούπολη',
+  'mindmate.home.seminarSuggestStart':
+    'Ξεκινήστε τη διδασκαλία και την έρευνα στην πανεπιστημιούπολη',
   'mindmate.home.seminarSuggestHistory': 'Ξεκίνησε από μια πρόσφατη συζήτηση',
   'mindmate.home.seminarSuggestJoin': 'Εγγραφείτε μέσω κωδικού πρόσκλησης',
   'mindmate.home.seminarTopicRequired': 'Εισαγάγετε πρώτα το θέμα του σεμιναρίου',
@@ -410,16 +495,20 @@ export default {
   'mindmate.bubble.cancelSelect': 'Ματαίωση',
   'mindmate.bubble.replying': 'Απάντηση {name}',
   'mindmate.home.brief.collapse': 'Σύμπτυξη θεμάτων και στόχων',
-  'mindmate.home.brief.goalPlaceholder': 'Παρακαλούμε εισάγετε τους διδακτικούς και ερευνητικούς στόχους...',
+  'mindmate.home.brief.goalPlaceholder':
+    'Παρακαλούμε εισάγετε τους διδακτικούς και ερευνητικούς στόχους...',
   'mindmate.home.brief.participants': 'Συμμετέχοντες',
   'mindmate.home.brief.visibilityOrg': 'Διδασκαλία και έρευνα στην πανεπιστημιούπολη',
   'mindmate.home.brief.visibilityNetwork': 'Διασχολική διδασκαλία και έρευνα',
-  'mindmate.home.brief.orgHint': 'Τα μέλη του σχολείου δεν χρειάζεται να συμφωνήσουν. Μόλις ενεργοποιηθούν, θα εμφανίζονται απευθείας ο ένας στη διδασκαλία και την έρευνα ιστορίας του άλλου.',
-  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint':
+    'Τα μέλη του σχολείου δεν χρειάζεται να συμφωνήσουν. Μόλις ενεργοποιηθούν, θα εμφανίζονται απευθείας ο ένας στη διδασκαλία και την έρευνα ιστορίας του άλλου.',
+  'mindmate.home.brief.networkHint':
+    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'Δεν υπάρχει ακόμη ανάθεση ρόλου',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'Δεν υπάρχουν άτομα που να ταιριάζουν',
-  'mindmate.home.brief.memberSearchMore': 'Εισαγάγετε ένα όνομα για αναζήτηση περισσότερων συναδέλφων',
+  'mindmate.home.brief.memberSearchMore':
+    'Εισαγάγετε ένα όνομα για αναζήτηση περισσότερων συναδέλφων',
   'mindmate.home.brief.memberAdd': 'Προσθήκη σε',
   'mindmate.home.brief.memberContacts': 'Υπεύθυνος επικοινωνίας',
   'mindmate.home.brief.memberContactsSchool': 'Συνάδελφοι από αυτό το σχολείο (προαιρετικό)',
@@ -434,25 +523,33 @@ export default {
   'mindmate.home.brief.orgSearch': 'Οργάνωση αναζήτησης',
   'mindmate.home.brief.orgSelectAll': 'Επιλέξτε όλα',
   'mindmate.home.brief.orgClearAll': 'Σαφής',
-  'mindmate.home.brief.orgInviteHint': 'Ελέγξτε άλλους οργανισμούς και επιλέξτε το πλαίσιο πρόσκλησης δασκάλου και εγγραφείτε αφού το άλλο μέρος συμφωνήσει.',
-  'mindmate.home.brief.orgListEmpty': 'Αυτήν τη στιγμή δεν υπάρχουν οργανισμοί για φιλτράρισμα, δοκιμάστε ξανά αργότερα.',
-  'mindmate.home.brief.phoneInviteHint': 'Εισαγάγετε τον εγγεγραμμένο αριθμό κινητού τηλεφώνου του άλλου μέρους για αναζήτηση και έλεγχο της πρόσκλησης. Το άλλο μέρος συμφωνεί να συμμετάσχει.',
-  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.orgInviteHint':
+    'Ελέγξτε άλλους οργανισμούς και επιλέξτε το πλαίσιο πρόσκλησης δασκάλου και εγγραφείτε αφού το άλλο μέρος συμφωνήσει.',
+  'mindmate.home.brief.orgListEmpty':
+    'Αυτήν τη στιγμή δεν υπάρχουν οργανισμοί για φιλτράρισμα, δοκιμάστε ξανά αργότερα.',
+  'mindmate.home.brief.phoneInviteHint':
+    'Εισαγάγετε τον εγγεγραμμένο αριθμό κινητού τηλεφώνου του άλλου μέρους για αναζήτηση και έλεγχο της πρόσκλησης. Το άλλο μέρος συμφωνεί να συμμετάσχει.',
+  'mindmate.home.brief.inviteCodeHint':
+    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'Δημιουργία κωδικού πρόσκλησης',
   'mindmate.home.brief.inviteCodeRefresh': 'Αλλάξτε ένα άλλο',
   'mindmate.home.brief.inviteCopyMessage': 'Αντιγραφή κειμένου πρόσκλησης',
-  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText':
+    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'Το κείμενο της πρόσκλησης έχει αντιγραφεί',
-  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart':
+    'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'Επιλέξτε μέλη',
   'mindmate.home.brief.memberSelected': '{count} selected',
-  'mindmate.home.brief.memberSelectedEmpty': 'Επιλέξτε τα μέλη που θέλετε να προσκαλέσετε από τα αριστερά',
+  'mindmate.home.brief.memberSelectedEmpty':
+    'Επιλέξτε τα μέλη που θέλετε να προσκαλέσετε από τα αριστερά',
   'mindmate.home.brief.memberYou': 'εγώ',
   'mindmate.home.brief.phonePlaceholder': 'Εισαγάγετε τον 11ψήφιο αριθμό του κινητού σας τηλεφώνου',
   'mindmate.home.brief.phoneSearch': 'Εύρημα',
   'mindmate.home.brief.phoneAdd': 'Προσθήκη σε',
   'mindmate.home.brief.phoneAdded': 'Προστέθηκε',
-  'mindmate.home.brief.phoneEmpty': 'Ο λογαριασμός που αντιστοιχεί στον αριθμό κινητού τηλεφώνου δεν βρέθηκε',
+  'mindmate.home.brief.phoneEmpty':
+    'Ο λογαριασμός που αντιστοιχεί στον αριθμό κινητού τηλεφώνου δεν βρέθηκε',
   'mindmate.home.brief.phoneInvalid': 'Εισαγάγετε έναν έγκυρο 11ψήφιο αριθμό κινητού τηλεφώνου',
   'mindmate.home.brief.phoneError': 'Η αναζήτηση απέτυχε, δοκιμάστε ξανά αργότερα',
   'mindmate.home.brief.phoneNoOrg': 'Δεν έχει εγγραφεί στο σχολείο',
@@ -460,7 +557,8 @@ export default {
   'mindmate.home.brief.roleAssign': 'Ανάθεση ρόλων',
   'mindmate.home.brief.role.leader': 'Αρχηγός ομάδας',
   'mindmate.home.brief.transferLeaderTitle': 'Αρχηγός ομάδας μεταγραφών',
-  'mindmate.home.brief.transferLeaderConfirm': 'Επιβεβαιώστε τη μεταφορά του αρχηγού της ομάδας στο "{name}"; Μετά τη μεταφορά, θα χάσετε τα δικαιώματα τερματισμού σεμιναρίων, αλλαγής ρόλων και αφαίρεσης μελών.',
+  'mindmate.home.brief.transferLeaderConfirm':
+    'Επιβεβαιώστε τη μεταφορά του αρχηγού της ομάδας στο "{name}"; Μετά τη μεταφορά, θα χάσετε τα δικαιώματα τερματισμού σεμιναρίων, αλλαγής ρόλων και αφαίρεσης μελών.',
   'mindmate.home.brief.role.leadPrep': 'κύριο εφεδρικό άτομο',
   'mindmate.home.brief.role.coPrep': 'Υποστηρικτής',
   'mindmate.home.brief.role.expert': 'εμπειρογνώμονας',
@@ -471,11 +569,13 @@ export default {
   'mindmate.home.brief.role.custom': 'Προσαρμογή',
   'mindmate.home.brief.role.customAdd': 'Προσαρμοσμένος ρόλος',
   'mindmate.home.brief.role.customPlaceholder': 'Εισαγάγετε όνομα ρόλου',
-  'mindmate.home.brief.role.customHint': 'Μπορείτε να εισαγάγετε απευθείας ένα προσαρμοσμένο όνομα ρόλου',
+  'mindmate.home.brief.role.customHint':
+    'Μπορείτε να εισαγάγετε απευθείας ένα προσαρμοσμένο όνομα ρόλου',
   'mindmate.home.brief.resources': 'Προετοιμασία πόρων',
   'mindmate.home.brief.optional': 'Προαιρετικός',
   'mindmate.home.brief.more': 'Περισσότερες ρυθμίσεις',
-  'mindmate.home.brief.resourceHint': 'Μπορείτε να ανεβάσετε έγγραφα ή εικόνες όπως διδακτικό υλικό, θεωρητικό υλικό, υλικό υπόθεσης κ.λπ.',
+  'mindmate.home.brief.resourceHint':
+    'Μπορείτε να ανεβάσετε έγγραφα ή εικόνες όπως διδακτικό υλικό, θεωρητικό υλικό, υλικό υπόθεσης κ.λπ.',
   'mindmate.home.brief.upload': 'Μεταφόρτωση αρχείων',
   'mindmate.home.brief.skipResources': 'Δεν γίνεται ακόμα μεταφόρτωση',
   'mindmate.home.brief.open': 'Ξεκινήστε τη διδασκαλία και την έρευνα',
@@ -484,11 +584,13 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'Συμπληρώστε πρώτα: {parts}',
   'mindmate.home.memberDialogTitle': 'Επιλέξτε εκπαιδευτικούς που συμμετέχουν',
-  'mindmate.home.memberDialogHint': 'Αφού επιλέξετε συναδέλφους, σχηματίστε μια διδακτική και ερευνητική ομάδα και προσκαλέστε τους να συμμετάσχουν σε αυτό το σεμινάριο στην πανεπιστημιούπολη.',
+  'mindmate.home.memberDialogHint':
+    'Αφού επιλέξετε συναδέλφους, σχηματίστε μια διδακτική και ερευνητική ομάδα και προσκαλέστε τους να συμμετάσχουν σε αυτό το σεμινάριο στην πανεπιστημιούπολη.',
   'mindmate.home.memberDialogConfirm': 'Δημιουργήστε μια διδακτική και ερευνητική ομάδα',
   'mindmate.home.memberDialogEmpty': 'Δεν υπάρχουν συνάδελφοι για πρόσκληση',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint':
+    'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'Προσθήκη σε',
   'mindmate.home.groupInfo': 'Πληροφορίες ομάδας',
   'mindmate.taskPane.members': 'μέλος',
@@ -499,7 +601,8 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'Αναζήτηση μελών',
   'mindmate.highlights.title': 'Η ουσία της ομάδας',
-  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint':
+    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'Δεν υπάρχει ακόμα ομαδική ουσία',
   'mindmate.highlights.pin': 'Ορίστε ως ουσία',
   'mindmate.highlights.added': 'Ήδη εντάχθηκε στην ομαδική ουσία',
@@ -509,7 +612,8 @@ export default {
   'mindmate.highlights.filterMine': 'Ρύθμισα {n}',
   'mindmate.highlights.locate': 'Εντοπίστε τη θέση συνομιλίας',
   'mindmate.highlights.createdBy': 'Δημιουργήθηκε από · {name}',
-  'mindmate.highlights.removeHint': 'Μόνο οι κάτοχοι ομάδων και οι διαχειριστές διδασκαλίας και έρευνας μπορούν να αφαιρέσουν βασικά μηνύματα',
+  'mindmate.highlights.removeHint':
+    'Μόνο οι κάτοχοι ομάδων και οι διαχειριστές διδασκαλίας και έρευνας μπορούν να αφαιρέσουν βασικά μηνύματα',
   'mindmate.highlights.noticeSetOwn': 'Το μήνυμά σας έχει οριστεί ως επιλεγμένο μήνυμα',
   'mindmate.highlights.noticeSetOther': 'Το μήνυμα του {name} έχει οριστεί ως μήνυμα επισήμανσης',
   'mindmate.highlights.noticeCancelOwn': 'Το μήνυμά σας με τις καλύτερες στιγμές ακυρώθηκε.',
@@ -521,16 +625,20 @@ export default {
   'mindmate.home.memberOffline': 'Εκτός σύνδεσης',
   'mindmate.home.renameSeminar': 'Τροποποίηση του ονόματος του διδακτικού και ερευνητικού συλλόγου',
   'mindmate.home.renameSeminarPlaceholder': 'Εισαγάγετε το όνομα του διδακτικού σεμιναρίου',
-  'mindmate.home.renameSeminarSaved': 'Το όνομα του διδακτικού και ερευνητικού συλλόγου έχει ενημερωθεί',
-  'mindmate.home.renameSeminarFailed': 'Δεν είναι δυνατή η ενημέρωση του ονόματος του διδακτικού σεμιναρίου',
+  'mindmate.home.renameSeminarSaved':
+    'Το όνομα του διδακτικού και ερευνητικού συλλόγου έχει ενημερωθεί',
+  'mindmate.home.renameSeminarFailed':
+    'Δεν είναι δυνατή η ενημέρωση του ονόματος του διδακτικού σεμιναρίου',
   'mindmate.home.inviteDialogTitle': 'Πρόσκληση για συμμετοχή στο σεμινάριο',
-  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint':
+    'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'Αντιγραφή συνδέσμου πρόσκλησης',
   'mindmate.home.inviteCopyCode': 'Αντιγραφή κωδικού πρόσκλησης',
   'mindmate.home.inviteCopied': 'Ο σύνδεσμος πρόσκλησης αντιγράφηκε',
   'mindmate.home.inviteCodeCopied': 'Ο κωδικός πρόσκλησης αντιγράφηκε',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint': 'Μεταφορτώστε υλικό φόντου που κοινοποιήθηκε για αυτό το σεμινάριο, ώστε όλοι στην αίθουσα να μπορούν να το δουν.',
+  'mindmate.folder.hint':
+    'Μεταφορτώστε υλικό φόντου που κοινοποιήθηκε για αυτό το σεμινάριο, ώστε όλοι στην αίθουσα να μπορούν να το δουν.',
   'mindmate.folder.upload': 'Μεταφόρτωση αρχείων',
   'mindmate.folder.uploaded': 'Προστέθηκαν κοινόχρηστοι πόροι',
   'mindmate.shelf.archive': 'Αρχείο',
@@ -546,9 +654,12 @@ export default {
   'mindmate.shelf.noticeRemovedOther': 'Ο {name} αφαίρεσε το "{title}" από το προϊόν',
   'mindmate.shelf.noticeRemovedResourceOwn': 'Καταργήσατε το "{title}" από τον πόρο',
   'mindmate.shelf.noticeRemovedResourceOther': 'Ο {name} αφαίρεσε το "{title}" από τον πόρο',
-  'mindmate.seminar.spectatorLead': 'Παρατηρείς και μαθαίνεις. Μπορείτε να παρακολουθήσετε συζητήσεις, να ανοίξετε υλικό και να αποθηκεύσετε φωτογραφίες άλλων στον δικό σας καμβά.',
-  'mindmate.seminar.spectatorLimit': 'Δεν είναι δυνατή η ομιλία, η απάντηση, η αποστολή, η λήψη, η προσφορά ή η πρόσκληση.',
-  'mindmate.seminar.spectatorFiles': 'Μπορεί να ανοίξει για προβολή, αλλά δεν μπορεί να ληφθεί ή να τροποποιηθεί.',
+  'mindmate.seminar.spectatorLead':
+    'Παρατηρείς και μαθαίνεις. Μπορείτε να παρακολουθήσετε συζητήσεις, να ανοίξετε υλικό και να αποθηκεύσετε φωτογραφίες άλλων στον δικό σας καμβά.',
+  'mindmate.seminar.spectatorLimit':
+    'Δεν είναι δυνατή η ομιλία, η απάντηση, η αποστολή, η λήψη, η προσφορά ή η πρόσκληση.',
+  'mindmate.seminar.spectatorFiles':
+    'Μπορεί να ανοίξει για προβολή, αλλά δεν μπορεί να ληφθεί ή να τροποποιηθεί.',
   'mindmate.highlights.export': 'μερίδιο',
   'mindmate.highlights.exportAll': 'Κοινή χρήση όλων',
   'mindmate.highlights.exportPick': 'Επιλέξτε για κοινή χρήση',
@@ -587,25 +698,31 @@ export default {
   'mindmate.artifacts.diagramFallback': 'Γράφημα MindGraph',
   'mindmate.docViewer.title': 'Προεπισκόπηση εγγράφου',
   'mindmate.docViewer.download': 'λήψη',
-  'mindmate.docViewer.unsupported': 'Αυτή η μορφή αρχείου δεν υποστηρίζει προς το παρόν προεπισκόπηση στο διαδίκτυο, πραγματοποιήστε λήψη και προβολή της.',
+  'mindmate.docViewer.unsupported':
+    'Αυτή η μορφή αρχείου δεν υποστηρίζει προς το παρόν προεπισκόπηση στο διαδίκτυο, πραγματοποιήστε λήψη και προβολή της.',
   'mindmate.docViewer.loadFailed': 'Δεν είναι δυνατό το άνοιγμα του αρχείου',
   'mindmate.docViewer.converting': 'Μετατροπή εγγράφου για ανάγνωση...',
-  'mindmate.docViewer.convertFailed': 'Η μετατροπή του εγγράφου απέτυχε. Δοκιμάστε ξανά αργότερα ή πραγματοποιήστε λήψη και προβολή',
+  'mindmate.docViewer.convertFailed':
+    'Η μετατροπή του εγγράφου απέτυχε. Δοκιμάστε ξανά αργότερα ή πραγματοποιήστε λήψη και προβολή',
   'mindmate.docViewer.cite': 'Παραθέτω',
-  'mindmate.docViewer.cited': 'Το πλαίσιο εισαγωγής έχει προστεθεί και θα συμπεριληφθεί κατά την αποστολή.',
+  'mindmate.docViewer.cited':
+    'Το πλαίσιο εισαγωγής έχει προστεθεί και θα συμπεριληφθεί κατά την αποστολή.',
   'mindmate.docViewer.fullscreen': 'πλήρη οθόνη',
   'mindmate.docViewer.exitFullscreen': 'Έξοδος από πλήρη οθόνη',
   'mindmate.folder.more': 'Περισσότερες ενέργειες',
   'mindmate.folder.rename': 'Μετονομάζω',
-  'mindmate.folder.renameHint': 'Εισαγάγετε ένα νέο όνομα αρχείου (η επέκταση πρέπει να παραμείνει ίδια)',
+  'mindmate.folder.renameHint':
+    'Εισαγάγετε ένα νέο όνομα αρχείου (η επέκταση πρέπει να παραμείνει ίδια)',
   'mindmate.folder.renameRequired': 'Εισαγάγετε ένα όνομα αρχείου',
   'mindmate.folder.pin': 'καρφίτσα στην κορυφή',
   'mindmate.folder.unpin': 'Ξεκαρφιτσώνω',
   'mindmate.folder.delete': 'διαγράφω',
-  'mindmate.folder.deleteConfirm': 'Είστε βέβαιοι ότι θέλετε να διαγράψετε το "{name}"; Δεν είναι δυνατή η επαναφορά του μετά τη διαγραφή.',
+  'mindmate.folder.deleteConfirm':
+    'Είστε βέβαιοι ότι θέλετε να διαγράψετε το "{name}"; Δεν είναι δυνατή η επαναφορά του μετά τη διαγραφή.',
   'mindmate.composer.more': 'Περισσότερο',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint': 'Εισαγάγετε τις οδηγίες για να δημιουργήσετε έναν νοητικό χάρτη, όπως: σύγκριση με ένα γράφημα διπλής φυσαλίδας...',
+  'mindmate.composer.mindgraphHint':
+    'Εισαγάγετε τις οδηγίες για να δημιουργήσετε έναν νοητικό χάρτη, όπως: σύγκριση με ένα γράφημα διπλής φυσαλίδας...',
   'mindmate.composer.mindmateTagHint': 'Το επόμενο μήνυμα θα σταλεί στο MindMate',
   'mindmate.composer.voice': 'εγγραφή συνέντευξης',
   'mindmate.composer.voiceMessage': 'Κρατήστε για να μιλήσετε',
@@ -616,9 +733,12 @@ export default {
   'mindmate.composer.voiceRecording': 'Εγγραφή',
   'mindmate.composer.voiceTooShort': 'Η εγγραφή είναι πολύ σύντομη',
   'mindmate.composer.voiceFailed': 'Δεν είναι δυνατή η χρήση του μικροφώνου',
-  'mindmate.faceChat.title': 'Καταγράψτε τη διδασκαλία και την έρευνα χωρίς σύνδεση πρόσωπο με πρόσωπο',
-  'mindmate.faceChat.subtitle': 'Προσδιορίστε συναδέλφους που μιλούν και μοιραστείτε αρχεία συνεντεύξεων',
-  'mindmate.faceChat.scenes': 'Κατάλληλο για διδακτικές και ερευνητικές συναντήσεις ομάδων, σεμινάρια προετοιμασίας μαθημάτων και ακρόαση και αξιολόγηση διαλέξεων',
+  'mindmate.faceChat.title':
+    'Καταγράψτε τη διδασκαλία και την έρευνα χωρίς σύνδεση πρόσωπο με πρόσωπο',
+  'mindmate.faceChat.subtitle':
+    'Προσδιορίστε συναδέλφους που μιλούν και μοιραστείτε αρχεία συνεντεύξεων',
+  'mindmate.faceChat.scenes':
+    'Κατάλληλο για διδακτικές και ερευνητικές συναντήσεις ομάδων, σεμινάρια προετοιμασίας μαθημάτων και ακρόαση και αξιολόγηση διαλέξεων',
   'mindmate.faceChat.start': 'Ξεκινήστε την εγγραφή',
   'mindmate.faceChat.generate': 'Δημιουργία περίληψης',
   'mindmate.faceChat.saveFailed': 'Δεν είναι δυνατή η αποθήκευση του ιστορικού των συνεντεύξεων',
@@ -669,7 +789,8 @@ export default {
   'mindmate.faceChat.section.need': 'Need',
   'mindmate.faceChat.section.timeline': 'Timeline',
   'mindmate.briefCard.kicker': 'Πληροφορίες διδασκαλίας και έρευνας',
-  'mindmate.briefCard.emptyGoals': 'Εάν δεν το έχετε συμπληρώσει ακόμα, κάντε κλικ για να το προσθέσετε.',
+  'mindmate.briefCard.emptyGoals':
+    'Εάν δεν το έχετε συμπληρώσει ακόμα, κάντε κλικ για να το προσθέσετε.',
   'mindmate.briefCard.emptyResources': 'Δεν έχει προστεθεί ακόμα, κάντε κλικ για προσθήκη',
   'mindmate.briefCard.saveFailed': 'Αποτυχία αποθήκευσης πληροφοριών διδασκαλίας και έρευνας',
   'mindmate.summary.title': 'Περίληψη συνομιλίας',
@@ -713,14 +834,19 @@ export default {
   'mindmate.summary.collapse': 'κοντά',
   'mindmate.summary.share': 'Κοινή χρήση ως εικόνα',
   'mindmate.summary.kept': 'Έχει μείνει ήδη σε αυτό το μηχάνημα',
-  'mindmate.summary.editHint': 'Κάθε στήλη μπορεί να αλλάξει μετά από γενιά. Οι κενές στήλες δεν θα εμφανίζονται στα εκδοθέντα λεπτά.',
+  'mindmate.summary.editHint':
+    'Κάθε στήλη μπορεί να αλλάξει μετά από γενιά. Οι κενές στήλες δεν θα εμφανίζονται στα εκδοθέντα λεπτά.',
   'mindmate.summary.pickHint': 'Επιλέξτε το εύρος των μηνυμάτων που θα συμπεριληφθούν στα λεπτά',
   'mindmate.summary.allHint': 'Συνοψίστε όλα τα μηνύματα σε αυτήν τη συνομιλία',
-  'mindmate.summary.sinceHint': 'Συγκεντρώνονται μόνο νέα μηνύματα από την τελευταία στιγμή που εκδόθηκε',
-  'mindmate.summary.highlightsHint': 'Μόνο συγκεντρωτικά μηνύματα που έχουν επισημανθεί ως απαραίτητα',
-  'mindmate.summary.partHint': 'Επιλέξτε με μη αυτόματο τρόπο τα μηνύματα που θέλετε να συμπεριλάβετε',
+  'mindmate.summary.sinceHint':
+    'Συγκεντρώνονται μόνο νέα μηνύματα από την τελευταία στιγμή που εκδόθηκε',
+  'mindmate.summary.highlightsHint':
+    'Μόνο συγκεντρωτικά μηνύματα που έχουν επισημανθεί ως απαραίτητα',
+  'mindmate.summary.partHint':
+    'Επιλέξτε με μη αυτόματο τρόπο τα μηνύματα που θέλετε να συμπεριλάβετε',
   'mindmate.summary.previewTitle': 'Προεπισκόπηση λεπτών',
-  'mindmate.summary.previewHint': 'Μπορείτε να κάνετε κλικ σε κάθε στήλη για επεξεργασία και, στη συνέχεια, να επιλέξετε τον προορισμό αφού κάνετε αλλαγές.',
+  'mindmate.summary.previewHint':
+    'Μπορείτε να κάνετε κλικ σε κάθε στήλη για επεξεργασία και, στη συνέχεια, να επιλέξετε τον προορισμό αφού κάνετε αλλαγές.',
   'mindmate.summary.covered': 'Χρόνος κάλυψης',
   'mindmate.summary.range': 'έκταση',
   'mindmate.summary.edit': 'εκδίδω',
@@ -743,19 +869,23 @@ export default {
   'mindmate.summary.host': 'πλήθος',
   'mindmate.summary.shareShort': 'μερίδιο',
   'mindmate.summary.export': 'Εξαγωγή',
-  'mindmate.summary.prompt': 'Γράψτε μια περίληψη της συνομιλίας με βάση τις σημειώσεις συζήτησης παρακάτω, συμπεριλαμβανομένων συμπερασμάτων, διαφωνιών και υποχρεώσεων. Εξάγεται μόνο το συνοπτικό κείμενο.',
+  'mindmate.summary.prompt':
+    'Γράψτε μια περίληψη της συνομιλίας με βάση τις σημειώσεις συζήτησης παρακάτω, συμπεριλαμβανομένων συμπερασμάτων, διαφωνιών και υποχρεώσεων. Εξάγεται μόνο το συνοπτικό κείμενο.',
   'mindmate.composer.summary': 'Περίληψη συνομιλίας',
   'mindmate.composer.mindgraphPrompt': 'Παρακαλώ οργανώστε αυτήν τη συζήτηση σε έναν χάρτη μυαλού.',
-  'mindmate.composer.summaryPrompt': 'Συνοψίστε τη μέχρι τώρα έρευνα: συμπεράσματα, διαφορές και εκκρεμότητες.',
+  'mindmate.composer.summaryPrompt':
+    'Συνοψίστε τη μέχρι τώρα έρευνα: συμπεράσματα, διαφορές και εκκρεμότητες.',
   'mindmate.composer.trace': 'Ανάλυση ιχνών συνεργασίας',
-  'mindmate.composer.tracePrompt': 'Κάντε μια συλλογική ανάλυση ιχνών με βάση τη μέχρι τώρα συζήτηση: σημειώστε τι έχει μοιραστεί ο καθένας, πού βρίσκονται οι διαφορές, οι κατανοήσεις που έχουν οικοδομηθεί μαζί και τα ζητήματα που δεν έχουν ακόμη επιλυθεί.',
+  'mindmate.composer.tracePrompt':
+    'Κάντε μια συλλογική ανάλυση ιχνών με βάση τη μέχρι τώρα συζήτηση: σημειώστε τι έχει μοιραστεί ο καθένας, πού βρίσκονται οι διαφορές, οι κατανοήσεις που έχουν οικοδομηθεί μαζί και τα ζητήματα που δεν έχουν ακόμη επιλυθεί.',
   'mindmate.composer.agents': 'μέσο',
   'mindmate.composer.plugins': 'plug-in',
   'mindmate.group.membersAdded': 'Προσκλήθηκε να συμμετάσχει στο σεμινάριο',
   'mindmate.group.membersAddFailed': 'Δεν είναι δυνατή η προσθήκη μέλους',
   'mindmate.group.roleUpdateFailed': 'Δεν είναι δυνατή η τροποποίηση του ρόλου',
   'mindmate.group.memberRemoveFailed': 'Δεν είναι δυνατή η κατάργηση μέλους',
-  'aiModel.inlineRecTooltip': 'Μετά την επεξεργασία του κόμβου, πατήστε Tab για να λάβετε προτάσεις τεχνητής νοημοσύνης',
+  'aiModel.inlineRecTooltip':
+    'Μετά την επεξεργασία του κόμβου, πατήστε Tab για να λάβετε προτάσεις τεχνητής νοημοσύνης',
   'aiModel.tabRecBadge': 'Πρόταση καρτέλας',
   'nodePalette.bridgeAnalogy': 'λέξεις αναλογίας',
   'nodePalette.bridgeSource': 'πρωτότυπη λέξη',
@@ -767,15 +897,19 @@ export default {
   'nodePalette.error.couldNotGenerateBranches': 'Αποτυχία δημιουργίας κλάδου',
   'nodePalette.error.createDiagramFirst': 'Δημιουργήστε πρώτα ένα εικονίδιο',
   'nodePalette.error.enterTopicText': 'Εισαγάγετε κείμενο για τον κόμβο θέματος',
-  'nodePalette.error.replacePlaceholder': 'Εισαγάγετε ένα πραγματικό θέμα για να αντικαταστήσετε το προεπιλεγμένο κείμενο κράτησης θέσης',
+  'nodePalette.error.replacePlaceholder':
+    'Εισαγάγετε ένα πραγματικό θέμα για να αντικαταστήσετε το προεπιλεγμένο κείμενο κράτησης θέσης',
   'nodePalette.fallbackTopicA': 'Θέμα Α',
   'nodePalette.fallbackTopicB': 'Θέμα Β',
   'nodePalette.finish': 'Φινίρισμα',
   'nodePalette.generatingIdeas': 'Δημιουργία ιδεών...',
   'nodePalette.generatingProgress': 'Δημιουργία... {count} ελήφθη',
-  'nodePalette.helpDimension': 'Μπορεί να επιλεγεί μόνο 1 διάσταση, κάντε κλικ στο "Επόμενο" για να συνεχίσετε.',
-  'nodePalette.helpFinish': 'Κάντε κλικ για να επιλέξετε τον κόμβο. Αφού ολοκληρωθεί η επιλογή, κάντε κλικ στο "Τέλος" παρακάτω για να την προσθέσετε στο εικονίδιο.',
-  'nodePalette.helpNext': 'Επιλέξτε τον κόμβο και κάντε κλικ στο "Επόμενο" για να δημιουργήσετε τον κόμβο επόμενου σταδίου.',
+  'nodePalette.helpDimension':
+    'Μπορεί να επιλεγεί μόνο 1 διάσταση, κάντε κλικ στο "Επόμενο" για να συνεχίσετε.',
+  'nodePalette.helpFinish':
+    'Κάντε κλικ για να επιλέξετε τον κόμβο. Αφού ολοκληρωθεί η επιλογή, κάντε κλικ στο "Τέλος" παρακάτω για να την προσθέσετε στο εικονίδιο.',
+  'nodePalette.helpNext':
+    'Επιλέξτε τον κόμβο και κάντε κλικ στο "Επόμενο" για να δημιουργήσετε τον κόμβο επόμενου σταδίου.',
   'nodePalette.history.replaceAddNodes': 'Αντικατάσταση/προσθήκη κόμβων',
   'nodePalette.loadMore': 'φορτώστε περισσότερο',
   'nodePalette.next': 'Επόμενο βήμα',

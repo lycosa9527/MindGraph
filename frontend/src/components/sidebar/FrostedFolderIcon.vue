@@ -1,0 +1,160 @@
+<script setup lang="ts">
+/**
+ * Orange folder with a white star. Glossy highlight and a soft glow
+ * match the frosted-glass resource icon.
+ */
+withDefaults(
+  defineProps<{
+    size?: number
+  }>(),
+  { size: 20 }
+)
+</script>
+
+<template>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    :width="size"
+    :height="size"
+    viewBox="0 0 32 32"
+    overflow="visible"
+    aria-hidden="true"
+    data-nav-motion="library"
+  >
+    <defs>
+      <linearGradient
+        id="mg-frost-folder"
+        x1="8"
+        y1="6"
+        x2="24"
+        y2="28"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop
+          offset="0"
+          stop-color="#FFC56B"
+        />
+        <stop
+          offset="0.42"
+          stop-color="#FF8A1C"
+        />
+        <stop
+          offset="1"
+          stop-color="#F25C00"
+        />
+      </linearGradient>
+      <linearGradient
+        id="mg-frost-glass"
+        x1="8"
+        y1="8"
+        x2="20"
+        y2="20"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop
+          offset="0"
+          stop-color="#FFFFFF"
+          stop-opacity="0.82"
+        />
+        <stop
+          offset="0.32"
+          stop-color="#FFFFFF"
+          stop-opacity="0.18"
+        />
+        <stop
+          offset="1"
+          stop-color="#FFFFFF"
+          stop-opacity="0"
+        />
+      </linearGradient>
+      <radialGradient
+        id="mg-frost-core"
+        cx="16"
+        cy="17"
+        r="8"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop
+          offset="0"
+          stop-color="#FFE6B0"
+          stop-opacity="0.95"
+        />
+        <stop
+          offset="0.7"
+          stop-color="#FF8A20"
+          stop-opacity="0"
+        />
+      </radialGradient>
+      <filter
+        id="mg-frost-glow"
+        x="-40%"
+        y="-40%"
+        width="180%"
+        height="180%"
+      >
+        <feGaussianBlur stdDeviation="0.9" />
+      </filter>
+      <clipPath id="mg-frost-clip">
+        <rect
+          x="8"
+          y="7.2"
+          width="8.6"
+          height="5.2"
+          rx="2"
+        />
+        <rect
+          x="6.2"
+          y="10.4"
+          width="19.6"
+          height="13.8"
+          rx="3.2"
+        />
+      </clipPath>
+    </defs>
+    <ellipse
+      cx="16"
+      cy="27.2"
+      rx="8.2"
+      ry="2"
+      fill="#FF8C2A"
+      opacity="0.45"
+      filter="url(#mg-frost-glow)"
+    />
+    <rect
+      x="8"
+      y="7.2"
+      width="8.6"
+      height="5.2"
+      rx="2"
+      fill="url(#mg-frost-folder)"
+    />
+    <rect
+      x="6.2"
+      y="10.4"
+      width="19.6"
+      height="13.8"
+      rx="3.2"
+      fill="url(#mg-frost-folder)"
+    />
+    <g clip-path="url(#mg-frost-clip)">
+      <ellipse
+        cx="12"
+        cy="12.2"
+        rx="8"
+        ry="5.2"
+        fill="url(#mg-frost-glass)"
+      />
+      <ellipse
+        cx="16"
+        cy="17"
+        rx="7.2"
+        ry="5.4"
+        fill="url(#mg-frost-core)"
+      />
+    </g>
+    <path
+      fill="#FFFFFF"
+      d="M16 13.05L16.97 15.87L19.95 15.92L17.57 17.71L18.44 20.56L16 18.85L13.56 20.56L14.43 17.71L12.05 15.92L15.03 15.87Z"
+    />
+  </svg>
+</template>

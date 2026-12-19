@@ -582,12 +582,27 @@ class DiagramFolderCreateRequest(BaseModel):
     """Request model for creating a diagram archive folder."""
 
     name: str = Field(..., min_length=1, max_length=100, description="Folder name")
+    style: Literal["blue", "orange", "green", "purple", "teal"] = Field(
+        default="blue",
+        description="Folder artwork color",
+    )
 
 
 class DiagramFolderUpdateRequest(BaseModel):
-    """Request model for renaming a diagram archive folder."""
+    """Request model for renaming a diagram archive folder or changing its artwork."""
 
-    name: str = Field(..., min_length=1, max_length=100, description="New folder name")
+    name: Optional[str] = Field(None, min_length=1, max_length=100, description="New folder name")
+    style: Optional[Literal["blue", "orange", "green", "purple", "teal"]] = Field(
+        None,
+        description="Folder artwork color",
+    )
+
+    @model_validator(mode="after")
+    def require_name_or_style(self) -> "DiagramFolderUpdateRequest":
+        """Reject an empty patch."""
+        if self.name is None and self.style is None:
+            raise ValueError("name or style is required")
+        return self
 
 
 class DiagramMoveFolderRequest(BaseModel):

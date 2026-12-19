@@ -24,13 +24,17 @@ export default {
   'aiModel.relationshipsBadge': 'සබඳතා',
   'aiModel.relationshipsTooltip': 'සංකල්ප සම්බන්ධ කිරීමට අදින්න - AI සම්බන්ධතා ජනනය කරයි',
   'aiModel.tabFocusBadge': 'ටැබ් අවධානය',
-  'aiModel.tabFocusTooltip': 'වලංගු කිරීම සඳහා නාභිගත ප්‍රශ්නය සංස්කරණය කරන අතරතුර Tab ඔබන්න; ඉන්පසු තීරුවේ විකල්ප තෝරන්න (- / =)',
+  'aiModel.tabFocusTooltip':
+    'වලංගු කිරීම සඳහා නාභිගත ප්‍රශ්නය සංස්කරණය කරන අතරතුර Tab ඔබන්න; ඉන්පසු තීරුවේ විකල්ප තෝරන්න (- / =)',
   'aiModel.tabFocusQuestionBadge': 'ටැබ් — අවධානය යොමු කරන ප්‍රශ්නය',
-  'aiModel.conceptMapFocusQuestionTabTooltip': 'නාභිගත ප්‍රශ්නය තෝරාගෙන හෝ සංස්කරණය කරමින් සිටින අතරතුර: AI පරීක්ෂාව ක්‍රියාත්මක කිරීමට Tab ඔබන්න (පළමුව වැදගත් ප්‍රශ්නයක් ඇතුළත් කරන්න; පුරනය වීම අවශ්‍යයි).',
+  'aiModel.conceptMapFocusQuestionTabTooltip':
+    'නාභිගත ප්‍රශ්නය තෝරාගෙන හෝ සංස්කරණය කරමින් සිටින අතරතුර: AI පරීක්ෂාව ක්‍රියාත්මක කිරීමට Tab ඔබන්න (පළමුව වැදගත් ප්‍රශ්නයක් ඇතුළත් කරන්න; පුරනය වීම අවශ්‍යයි).',
   'aiModel.tabContentRecBadge': 'ටැබ් - අන්තර්ගතය',
   'aiModel.tabRelationshipRecBadge': 'ටැබ් - සම්බන්ධතාවය',
-  'aiModel.conceptMapConceptTabTooltip': 'සංස්කරණ මාදිලිය (හුදකලා සංකල්පය): විකල්ප වචන සඳහා Tab ඔබන්න (මාතෘකාව සැකසිය යුතුය).',
-  'aiModel.conceptMapRelationshipTabTooltip': 'සංස්කරණ මාදිලිය හෝ තේරීම් මාදිලිය (සම්බන්ධිත සංකල්පය): නාභීය-සබැඳි සම්බන්ධතා යෝජනා සඳහා Tab ඔබන්න.',
+  'aiModel.conceptMapConceptTabTooltip':
+    'සංස්කරණ මාදිලිය (හුදකලා සංකල්පය): විකල්ප වචන සඳහා Tab ඔබන්න (මාතෘකාව සැකසිය යුතුය).',
+  'aiModel.conceptMapRelationshipTabTooltip':
+    'සංස්කරණ මාදිලිය හෝ තේරීම් මාදිලිය (සම්බන්ධිත සංකල්පය): නාභීය-සබැඳි සම්බන්ධතා යෝජනා සඳහා Tab ඔබන්න.',
   'aiModel.tooltip.clickDeselect': '{name} තේරීම ඉවත් කිරීමට ක්ලික් කරන්න',
   'aiModel.tooltip.clickSelect': '{name} තේරීමට ක්ලික් කරන්න',
   'aiModel.tooltip.clickSwitch': '{name} ප්රතිඵලය වෙත මාරු වීමට ක්ලික් කරන්න',
@@ -39,7 +43,8 @@ export default {
   'aiModel.tooltip.showingResult': 'දැනට {name} ප්‍රතිඵල පෙන්වයි',
   'aiModel.hostPickBadgeTooltip': 'සත්කාරක මෙම ආකෘතියේ රූප සටහනේ අනුවාදය සංස්කරණය කරයි (බහු මාදිලියේ දසුන)',
   'aiModel.hostPickBadgeAria': 'සත්කාරක {name} භාවිතයෙන් සංස්කරණය කරයි',
-  'autoComplete.conceptMapRealtime': 'සංකල්ප සිතියම් තත්‍ය කාලීන සම්බන්ධතා යෝජනා භාවිතා කරයි; උත්පාදනය කිරීමට සබැඳි සාදන්න',
+  'autoComplete.conceptMapRealtime':
+    'සංකල්ප සිතියම් තත්‍ය කාලීන සම්බන්ධතා යෝජනා භාවිතා කරයි; උත්පාදනය කිරීමට සබැඳි සාදන්න',
   'autoComplete.doubleBubbleNeedBothTopics': 'ජනනය කිරීමට පෙර කරුණාකර වම් සහ දකුණු මාතෘකා දෙකම පුරවන්න',
   'autoComplete.doubleBubbleTopicPair': '{left} එදිරිව {right}',
   'autoComplete.enterTopicFirst': 'කරුණාකර පළමුව මාතෘකා අන්තර්ගතය ඇතුළු කරන්න',
@@ -58,9 +63,11 @@ export default {
   'focusQuestion.cannotReadStream': 'යෝජනා ප්‍රවාහය කියවීමට නොහැකි විය',
   'focusQuestion.confirm': 'තහවුරු කර කැන්වසය විවෘත කරන්න',
   'focusQuestion.emptyOwn': '(හිස්)',
-  'focusQuestion.help': 'අවධානය යොමු කරන ප්‍රශ්නයක් වන්නේ ඔබේ සිතියම් ලිපිනයේ ඇති විශේෂිත ගැටලුවයි. එය විෂය පථය සකසයි - "ජලය" පිළිබඳ සිතියමක් සඳහා, උදාහරණ විය හැක්කේ "පෘථිවියේ ජල චක්‍රය කෙසේද?" හෝ "ජලයේ භෞතික ගුණාංග මොනවාද?"',
+  'focusQuestion.help':
+    'අවධානය යොමු කරන ප්‍රශ්නයක් වන්නේ ඔබේ සිතියම් ලිපිනයේ ඇති විශේෂිත ගැටලුවයි. එය විෂය පථය සකසයි - "ජලය" පිළිබඳ සිතියමක් සඳහා, උදාහරණ විය හැක්කේ "පෘථිවියේ ජල චක්‍රය කෙසේද?" හෝ "ජලයේ භෞතික ගුණාංග මොනවාද?"',
   'focusQuestion.loadMoreFailed': 'වැඩිපුර පැටවීමට නොහැකි විය',
-  'focusQuestion.loginHint': 'AI සමඟ වලංගු කිරීමට සහ යෝජනා ලබා ගැනීමට පුරනය වන්න. ඔබට තවමත් ප්‍රශ්නයක් ඇතුළත් කර ඉදිරියට යා හැක.',
+  'focusQuestion.loginHint':
+    'AI සමඟ වලංගු කිරීමට සහ යෝජනා ලබා ගැනීමට පුරනය වන්න. ඔබට තවමත් ප්‍රශ්නයක් ඇතුළත් කර ඉදිරියට යා හැක.',
   'focusQuestion.needValidate': 'පළමුව AI පරීක්ෂාව ධාවනය කරන්න හෝ AI මඟ හරින්න',
   'focusQuestion.networkError': 'ජාල දෝෂයකි',
   'focusQuestion.noResult': 'ප්‍රතිඵලයක් නෑ',
@@ -76,9 +83,12 @@ export default {
   'focusQuestion.validate': 'AI පරීක්ෂාව',
   'focusQuestion.validationRequestFailed': 'වලංගු කිරීමේ ඉල්ලීම අසාර්ථක විය',
   'focusQuestion.weakLabel': 'දුර්වලයි',
-  'mindmate.backupServerNotice': 'ප්‍රධාන පණිවිඩ සේවාදායකයේ ගැටලුවක් ඇත, එබැවින් ඔබ උපස්ථ සේවාදායකයේ සිටී. සංවාදය ලබා ගැනීමට මිනිත්තු කිහිපයකින් නැවත එන්න.',
-  'mindmate.mainServerDownRetry': 'ප්‍රධාන පණිවිඩ සේවාදායකය නොමැති විය හැක. කරුණාකර නැවත උත්සාහ කරන්න, එවිට උපස්ථ සේවාදායකය ස්වයංක්‍රීයව භාවිත වේ.',
-  'mindmate.backupServerFailed': 'උපස්ථ සේවාදායකය ද පිළිතුරු දීම අවසන් කළේ නැත. කරුණාකර පසුව නැවත උත්සාහ කරන්න.',
+  'mindmate.backupServerNotice':
+    'ප්‍රධාන පණිවිඩ සේවාදායකයේ ගැටලුවක් ඇත, එබැවින් ඔබ උපස්ථ සේවාදායකයේ සිටී. සංවාදය ලබා ගැනීමට මිනිත්තු කිහිපයකින් නැවත එන්න.',
+  'mindmate.mainServerDownRetry':
+    'ප්‍රධාන පණිවිඩ සේවාදායකය නොමැති විය හැක. කරුණාකර නැවත උත්සාහ කරන්න, එවිට උපස්ථ සේවාදායකය ස්වයංක්‍රීයව භාවිත වේ.',
+  'mindmate.backupServerFailed':
+    'උපස්ථ සේවාදායකය ද පිළිතුරු දීම අවසන් කළේ නැත. කරුණාකර පසුව නැවත උත්සාහ කරන්න.',
   'mindmate.networkRetry': 'ජාල අසාමාන්‍යතාවයක්, කරුණාකර ජාලය පරීක්ෂා කර නැවත උත්සාහ කරන්න.',
   'mindmate.replyCutOff': 'පිළිතුර බාධා විය, කරුණාකර නැවත උත්සාහ කරන්න.',
   'mindmate.serviceRetry': 'මෙම ඉල්ලීම සම්පූර්ණ කර නැත. කරුණාකර නැවත උත්සාහ කරන්න.',
@@ -105,10 +115,12 @@ export default {
   'mindmate.input.attachFile': 'ගොනුව අමුණන්න',
   'mindmate.input.dropHint': 'ගොනුව උඩුගත කිරීමට මුදා හරින්න',
   'mindmate.input.unsupportedFile': 'පින්තූර, Word, PDF හෝ PPT සඳහා පමණක් සහය දක්වයි',
-  'mindmate.input.docNotSupported': '.doc ආකෘතිය තවමත් සහය නොදක්වයි. කරුණාකර උඩුගත කිරීමට පෙර ගොනුව .docx වෙත පරිවර්තනය කරන්න.',
+  'mindmate.input.docNotSupported':
+    '.doc ආකෘතිය තවමත් සහය නොදක්වයි. කරුණාකර උඩුගත කිරීමට පෙර ගොනුව .docx වෙත පරිවර්තනය කරන්න.',
   'mindmate.input.fileTooLarge': 'ගොනුව විශාල වැඩියි, උපරිම ප්‍රමාණය {limit}MB වේ',
   'mindmate.input.placeholder': 'ඔබේ ප්‍රශ්නය ටයිප් කරන්න...',
-  'mindmate.input.canvasPlaceholder': 'ඔබ අයිකන පිළිබඳ ප්‍රශ්න අසන්නේ නම්, කරුණාකර "ඇතුළත් කරන්න" අයිකන තොරතුරු වෙත මාරු වන්න.',
+  'mindmate.input.canvasPlaceholder':
+    'ඔබ අයිකන පිළිබඳ ප්‍රශ්න අසන්නේ නම්, කරුණාකර "ඇතුළත් කරන්න" අයිකන තොරතුරු වෙත මාරු වන්න.',
   'mindmate.newChat': 'නව කතාබස්',
   'mindmate.goHome': 'MindMate මුල් පිටුව වෙත ආපසු යන්න',
   'mindmate.otherModules': 'වෙනත් මොඩියුල',
@@ -121,15 +133,22 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'මෙය රූප සටහනකි.',
-  'mindmate.diagramContext.purpose.circle_map': 'කේන්ද්‍රීය වචනයක් වටා ආශ්‍ර වර්ධනය කිරීමට කව රූප සටහන් භාවිතා කරයි.',
+  'mindmate.diagramContext.purpose.circle_map':
+    'කේන්ද්‍රීය වචනයක් වටා ආශ්‍ර වර්ධනය කිරීමට කව රූප සටහන් භාවිතා කරයි.',
   'mindmate.diagramContext.purpose.bubble_map': 'වස්තුවක ලක්ෂණ විස්තර කිරීමට බුබුලු ප්‍රස්ථාර භාවිතා කරයි.',
-  'mindmate.diagramContext.purpose.double_bubble_map': 'කරුණු දෙකක් අතර සමානකම් සහ වෙනස්කම් සංසන්දනය කිරීමට ද්විත්ව බුබුලු ප්‍රස්ථාර භාවිතා කරයි.',
+  'mindmate.diagramContext.purpose.double_bubble_map':
+    'කරුණු දෙකක් අතර සමානකම් සහ වෙනස්කම් සංසන්දනය කිරීමට ද්විත්ව බුබුලු ප්‍රස්ථාර භාවිතා කරයි.',
   'mindmate.diagramContext.purpose.tree_map': 'නිර්ණායකයකට අනුව දේවල් වර්ග කිරීමට ගස් රූප සටහන් භාවිතා කරයි.',
-  'mindmate.diagramContext.purpose.brace_map': 'සමස්තයක් එහි සංරචක කොටස් වලට කැඩීමට වරහන් රූප සටහන් භාවිතා කරයි.',
-  'mindmate.diagramContext.purpose.flow_map': 'ක්‍රියාවලියක පියවර අනුපිළිවෙලින් ලැයිස්තුගත කිරීමට ගැලීම් සටහන් භාවිතා වේ.',
-  'mindmate.diagramContext.purpose.multi_flow_map': 'සිදුවීමක හේතු සහ ප්‍රතිවිපාක විශ්ලේෂණය කිරීමට සංකීර්ණ ප්‍රවාහ ප්‍රස්ථාර භාවිතා කරයි.',
-  'mindmate.diagramContext.purpose.bridge_map': 'සාදෘශ්‍ය කට්ටලයක් භාවිතයෙන් සම්බන්ධතාවයක් නිරූපණය කිරීමට පාලම් රූප සටහනක් භාවිතා කරයි.',
-  'mindmate.diagramContext.purpose.concept_map': 'සංකල්ප සිතියම් භාවිතා කරනුයේ සංකල්ප සහ සංකල්ප අතර සම්බන්ධතා දැනුම ව්‍යුහයන් ලෙස සංවිධානය කිරීමට ය.',
+  'mindmate.diagramContext.purpose.brace_map':
+    'සමස්තයක් එහි සංරචක කොටස් වලට කැඩීමට වරහන් රූප සටහන් භාවිතා කරයි.',
+  'mindmate.diagramContext.purpose.flow_map':
+    'ක්‍රියාවලියක පියවර අනුපිළිවෙලින් ලැයිස්තුගත කිරීමට ගැලීම් සටහන් භාවිතා වේ.',
+  'mindmate.diagramContext.purpose.multi_flow_map':
+    'සිදුවීමක හේතු සහ ප්‍රතිවිපාක විශ්ලේෂණය කිරීමට සංකීර්ණ ප්‍රවාහ ප්‍රස්ථාර භාවිතා කරයි.',
+  'mindmate.diagramContext.purpose.bridge_map':
+    'සාදෘශ්‍ය කට්ටලයක් භාවිතයෙන් සම්බන්ධතාවයක් නිරූපණය කිරීමට පාලම් රූප සටහනක් භාවිතා කරයි.',
+  'mindmate.diagramContext.purpose.concept_map':
+    'සංකල්ප සිතියම් භාවිතා කරනුයේ සංකල්ප සහ සංකල්ප අතර සම්බන්ධතා දැනුම ව්‍යුහයන් ලෙස සංවිධානය කිරීමට ය.',
   'mindmate.diagramContext.purpose.mindmap': 'කේන්ද්‍රීය මාතෘකාවකින් පිටතට විහිදීමට මනස සිතියම් භාවිතා කරයි.',
   'mindmate.diagramContext.field.center': 'මධ්‍යම වචනය: {text}',
   'mindmate.diagramContext.field.topic': 'විෂය: {text}',
@@ -161,12 +180,15 @@ export default {
   'mindmate.openCanvasFailed': 'කැන්වසයේ රූප සටහන විවෘත කළ නොහැක.',
   'mindmate.openCanvasLoginRequired': 'මෙම රූප සටහන කැන්වසයේ විවෘත කිරීමට පුරන්න.',
   'mindmate.openCanvasNoLibraryId': 'රූප සටහන ඔබගේ පුස්තකාලයට සුරැකි නැත. පුරනය වී නැවත උත්සාහ කරන්න.',
-  'mindmate.openCanvasSaveRetry': 'මෙම රූප සටහන ස්වයංක්‍රීයව ඔබගේ පුස්තකාලයට සුරැකිය නොහැක. නැවත උත්පාදනය කරන්න; එය දිගටම පවතින්නේ නම් ඔබේ පරිපාලක අමතන්න.',
+  'mindmate.openCanvasSaveRetry':
+    'මෙම රූප සටහන ස්වයංක්‍රීයව ඔබගේ පුස්තකාලයට සුරැකිය නොහැක. නැවත උත්පාදනය කරන්න; එය දිගටම පවතින්නේ නම් ඔබේ පරිපාලක අමතන්න.',
   'mindmate.openCanvasSwitchTitle': 'ස්විච් රූප සටහන',
-  'mindmate.openCanvasSwitchBody': 'කැන්වසයේ "{target}" විවෘත කරන්නද? වත්මන් රූප සටහන "{current}" වේ. වත්මන් කැන්වසයේ නොසුරකින ලද වෙනස්කම් නැති විය හැක.',
+  'mindmate.openCanvasSwitchBody':
+    'කැන්වසයේ "{target}" විවෘත කරන්නද? වත්මන් රූප සටහන "{current}" වේ. වත්මන් කැන්වසයේ නොසුරකින ලද වෙනස්කම් නැති විය හැක.',
   'mindmate.openCanvasSwitchOk': 'විවෘත කරන්න',
   'mindmate.diagramLibraryFull': 'රූප සටහන් පුස්තකාලය පිරී ඇත. පැරණි රූප සටහන් මකා නැවත උත්සාහ කරන්න.',
-  'mindmate.diagramPreviewExpired': 'මෙම පෙරදසුන තවදුරටත් ඔබගේ බ්‍රවුසරයේ හැඹිලියේ නැත—තාවකාලික රූපය හිස් කර ඇත. රූප සටහන විවෘත කිරීමට මෙම දැන්වීම තට්ටු කරන්න හෝ පහතින් ඇති «කැන්වසයේ සංස්කරණය කරන්න» භාවිතා කරන්න.',
+  'mindmate.diagramPreviewExpired':
+    'මෙම පෙරදසුන තවදුරටත් ඔබගේ බ්‍රවුසරයේ හැඹිලියේ නැත—තාවකාලික රූපය හිස් කර ඇත. රූප සටහන විවෘත කිරීමට මෙම දැන්වීම තට්ටු කරන්න හෝ පහතින් ඇති «කැන්වසයේ සංස්කරණය කරන්න» භාවිතා කරන්න.',
   'mindmate.tooltip.copy': 'පිටපත් කරන්න',
   'mindmate.tooltip.dislike': 'අකමැතියි',
   'mindmate.tooltip.edit': 'සංස්කරණය කරන්න',
@@ -177,12 +199,15 @@ export default {
   'mindmate.exportWordTemplate': 'Word අච්චුව අපනයනය කරන්න',
   'mindmate.tooltip.exportWordTemplate': 'BNU චින්තන පන්තිකාමර පාඩම් සැලසුම් අච්චුව භාවිතයෙන් අපනයනය කරන්න',
   'mindmate.exportWordTemplateOk': 'පාඩම්-නිර්මාණ Word ගොනුව අපනයනය කරන ලදී',
-  'mindmate.exportWordTemplateStarted': 'පාඩම-නිර්මාණය Word ගොනුව උත්පාදනය කිරීම. එය සූදානම් වූ විට බාගත වනු ඇත - ඔබට මෙම පිටුව හැර යා හැක.',
+  'mindmate.exportWordTemplateStarted':
+    'පාඩම-නිර්මාණය Word ගොනුව උත්පාදනය කිරීම. එය සූදානම් වූ විට බාගත වනු ඇත - ඔබට මෙම පිටුව හැර යා හැක.',
   'mindmate.exportWordTemplateFail': 'වචන අච්චු නිර්යාත කිරීම අසාර්ථක විය, කරුණාකර නැවත උත්සාහ කරන්න',
   'mindmate.exportWordTemplateFailNotFlagged': 'මෙම පිළිතුර Word අච්චුවක් ලෙස නිර්යාත කළ නොහැක',
   'mindmate.exportWordTemplateFailTooLarge': 'පාඩම් නිර්මාණය අපනයනය කිරීමට දිග වැඩියි',
-  'mindmate.exportWordTemplateFailNetwork': 'ජාල දෝෂයකි. Word ගොනුව බාගත කිරීම අවසන් නොවීය. කරුණාකර නැවත උත්සාහ කරන්න.',
-  'mindmate.exportWordTemplateFailServer': 'සේවාදායකයට Word ගොනුව උත්පාදනය කළ නොහැකි විය. කරුණාකර පසුව නැවත උත්සාහ කරන්න.',
+  'mindmate.exportWordTemplateFailNetwork':
+    'ජාල දෝෂයකි. Word ගොනුව බාගත කිරීම අවසන් නොවීය. කරුණාකර නැවත උත්සාහ කරන්න.',
+  'mindmate.exportWordTemplateFailServer':
+    'සේවාදායකයට Word ගොනුව උත්පාදනය කළ නොහැකි විය. කරුණාකර පසුව නැවත උත්සාහ කරන්න.',
   'mindmate.convertToDocument': 'ලේඛනයට පරිවර්තනය කරන්න',
   'mindmate.tooltip.convertToDocument': 'මෙම පිළිතුර Word ලෙස සුරකින්න සහ පර්යේෂණ නිෂ්පාදනවලට ඇතුළත් කරන්න',
   'mindmate.convertToDocumentOk': 'දැනටමත් නිෂ්පාදන ඇතුළත් කර ඇත',
@@ -203,7 +228,8 @@ export default {
   'aiBrainstorm.error.couldNotGenerateBranches': 'ශාඛා උත්පාදනය කළ නොහැකි විය',
   'aiBrainstorm.error.createDiagramFirst': 'කරුණාකර පළමුව රූප සටහනක් සාදන්න',
   'aiBrainstorm.error.enterTopicText': 'කරුණාකර මාතෘකා නෝඩය සඳහා පෙළ ඇතුළත් කරන්න',
-  'aiBrainstorm.error.replacePlaceholder': 'කරුණාකර සැබෑ මාතෘකාවක් ඇතුළු කරන්න, පෙරනිමි තැන් දරන්නා ප්‍රතිස්ථාපනය කරන්න',
+  'aiBrainstorm.error.replacePlaceholder':
+    'කරුණාකර සැබෑ මාතෘකාවක් ඇතුළු කරන්න, පෙරනිමි තැන් දරන්නා ප්‍රතිස්ථාපනය කරන්න',
   'aiBrainstorm.fallbackTopicA': 'මාතෘකාව A',
   'aiBrainstorm.fallbackTopicB': 'මාතෘකාව බී',
   'aiBrainstorm.finish': 'අවසන් කරන්න',
@@ -268,7 +294,8 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'මනස සිතියම',
   'rootConceptModal.addBranchAria': 'ශාඛාව එකතු කරන්න',
   'rootConceptModal.addBranchTooltip': 'ශාඛාව එක් කරන්න (අනුපිටපත් වළකින්න)',
-  'rootConceptModal.helpFooter': 'සෑම ටැබයක්ම එක් දැනුම ශාඛාවකි; සංකල්ප මූලයට සම්බන්ධ කළ හැකි අතර පසුව හරස්-සබැඳිය හැක. මූලයට ස්වයංක්‍රීයව සම්බන්ධ කිරීමට කැන්වසය වෙත අදින්න.',
+  'rootConceptModal.helpFooter':
+    'සෑම ටැබයක්ම එක් දැනුම ශාඛාවකි; සංකල්ප මූලයට සම්බන්ධ කළ හැකි අතර පසුව හරස්-සබැඳිය හැක. මූලයට ස්වයංක්‍රීයව සම්බන්ධ කිරීමට කැන්වසය වෙත අදින්න.',
   'rootConceptModal.splittingLoading': 'අතු බෙදීම සහ සංකල්ප ජනනය කිරීම...',
   'rootConceptModal.tabTitleRoot': 'මූල සංකල්පය: {text}',
   'rootConceptModal.title': 'මූල සංකල්පය',
@@ -288,7 +315,8 @@ export default {
   'mindmate.collabLaunchOrg': 'පාසල් සංවාද කාමරය ආරම්භ කරන්න',
   'mindmate.collabLaunchNetwork': 'පොදු කතාබස් ආරම්භ කරන්න',
   'mindmate.collabLaunchTooltip': 'කතාමාලාව ආරම්භ කරන්න',
-  'mindmate.collabLaunchHistoryHint': 'වත්මන් සංවාදය සමූහ කතාබස් ඉතිහාසය ලෙස සටහන් කර සාමාජිකයින්ට දෘශ්‍යමාන වනු ඇත.',
+  'mindmate.collabLaunchHistoryHint':
+    'වත්මන් සංවාදය සමූහ කතාබස් ඉතිහාසය ලෙස සටහන් කර සාමාජිකයින්ට දෘශ්‍යමාන වනු ඇත.',
   'mindmate.collabChatroomBadge': 'චැට්රූම් මාදිලිය',
   'mindmate.collabSeminarOrg': 'පාසල් සම්මන්ත්‍රණය',
   'mindmate.collabSeminarPublic': 'මහජන සම්මන්ත්‍රණය',
@@ -311,15 +339,17 @@ export default {
   'mindmate.collabPokeSent': 'Nadge යවා ඇත',
   'mindmate.collabPokeOffline': 'ඒවා නොබැඳි ලෙස පෙනේ; හැකි නම් අපි පෝලිම් ගැසුවෙමු',
   'mindmate.collabPokeFailed': 'nudge යැවීමට නොහැකි විය',
-  'mindmate.collabInputPlaceholder': 'පණිවිඩයක් යවන්න, හෝ AI අසන්න {\'@\'}MindMate භාවිතා කරන්න…',
+  'mindmate.collabInputPlaceholder': "පණිවිඩයක් යවන්න, හෝ AI අසන්න {'@'}MindMate භාවිතා කරන්න…",
   'mindmate.collabRecipientTabsLabel': 'පණිවිඩ ලබන්නා',
   'mindmate.collabRecipientAll': 'සැමට',
   'mindmate.collabInputPlaceholderMindmate': 'AI ගෙන් විමසන්න...',
   'mindmate.collabInputPlaceholderAll': 'මෙම කාමරයේ සිටින ගුරුවරුන්ට පණිවිඩයක්...',
-  'mindmate.collabInputPlaceholderSeminar': 'පණිවිඩයක් හෝ {\'@\'}{agentName} යවන්න',
-  'mindmate.collabInputHint': 'සාමාන්‍ය පණිවිඩ ගුරුවරුන්ට පමණක්; {\'@\'}MindMate AI trigger කරයි (බෙදාගත් සංවාදය)',
+  'mindmate.collabInputPlaceholderSeminar': "පණිවිඩයක් හෝ {'@'}{agentName} යවන්න",
+  'mindmate.collabInputHint':
+    "සාමාන්‍ය පණිවිඩ ගුරුවරුන්ට පමණක්; {'@'}MindMate AI trigger කරයි (බෙදාගත් සංවාදය)",
   'mindmate.collabSharedPanelTitle': 'කතා කාමරයට සම්බන්ධ වන්න',
-  'mindmate.collabSharedCodeHint': 'බෙදාගත් MindMate chatroom එකට එක්වීමට ආරාධනා කේතය (xxx-xxx) ඇතුළත් කරන්න.',
+  'mindmate.collabSharedCodeHint':
+    'බෙදාගත් MindMate chatroom එකට එක්වීමට ආරාධනා කේතය (xxx-xxx) ඇතුළත් කරන්න.',
   'mindmate.collabStartOrg': 'ආයතන කාමරය ආරම්භ කරන්න',
   'mindmate.collabStartNetwork': 'කේතය ආරම්භ කරන්න සහ බෙදාගන්න',
   'mindmate.collabJoinByCode': 'බෙදාගත් MindMate room එකට එක්වීමට 6-අකුරු ආරාධනා කේතය ඇතුළත් කරන්න.',
@@ -377,7 +407,8 @@ export default {
   'mindmate.collabSavedRenamed': 'නැවත නම් කරන ලදී',
   'mindmate.collabSavedRenameFailed': 'නැවත නම් කිරීම අසාර්ථක විය, කරුණාකර පසුව නැවත උත්සාහ කරන්න',
   'mindmate.collabSavedDeleteTitle': 'සම්මන්ත්‍රණය මකන්න',
-  'mindmate.collabSavedDeleteConfirm': 'ඔබට මෙම සම්මන්ත්‍රණය මැකීමට අවශ්‍ය බව විශ්වාසද? මෙම ක්‍රියාව පසුගමනය කළ නොහැක.',
+  'mindmate.collabSavedDeleteConfirm':
+    'ඔබට මෙම සම්මන්ත්‍රණය මැකීමට අවශ්‍ය බව විශ්වාසද? මෙම ක්‍රියාව පසුගමනය කළ නොහැක.',
   'mindmate.collabSavedDeleted': 'මකා දමන ලදී',
   'mindmate.collabSavedDeleteFailed': 'මකාදැමීම අසාර්ථක විය, කරුණාකර පසුව නැවත උත්සාහ කරන්න',
   'mindmate.collabSavedPinFailed': 'පින් එක යාවත්කාලීන කිරීමට නොහැකි විය, කරුණාකර පසුව නැවත උත්සාහ කරන්න.',
@@ -388,7 +419,9 @@ export default {
   'mindmate.home.modeDialogue': 'සංවාදයක් ආරම්භ කරන්න',
   'mindmate.home.modeSeminar': 'කණ්ඩායම් කතාබස් සාකච්ඡාව',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
-  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.home.seminarDemoShortLabel': 'Demo',
+  'mindmate.seminarDemo.readonly':
+    'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'සම්මන්ත්‍රණ මාතෘකාව ඇතුළත් කරන්න',
   'mindmate.home.seminarSuggestLabel': 'ඔබට මේ ආකාරයට ආරම්භ කළ හැකිය:',
   'mindmate.home.seminarSuggestStart': 'කැම්පස් ඉගැන්වීම සහ පර්යේෂණ ආරම්භ කරන්න',
@@ -414,8 +447,10 @@ export default {
   'mindmate.home.brief.participants': 'සහභාගිවන්නන්',
   'mindmate.home.brief.visibilityOrg': 'කැම්පස් ඉගැන්වීම සහ පර්යේෂණ',
   'mindmate.home.brief.visibilityNetwork': 'හරස් පාසල් ඉගැන්වීම සහ පර්යේෂණ',
-  'mindmate.home.brief.orgHint': 'පාසල් සාමාජිකයන් එකඟ විය යුතු නැත. සක්‍රිය කළ පසු, ඔවුන් එකිනෙකාගේ ඉතිහාස ඉගැන්වීම් සහ පර්යේෂණවල සෘජුවම දිස් වනු ඇත.',
-  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint':
+    'පාසල් සාමාජිකයන් එකඟ විය යුතු නැත. සක්‍රිය කළ පසු, ඔවුන් එකිනෙකාගේ ඉතිහාස ඉගැන්වීම් සහ පර්යේෂණවල සෘජුවම දිස් වනු ඇත.',
+  'mindmate.home.brief.networkHint':
+    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'තවමත් කාර්ය භාරයක් නොමැත',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'ගැළපෙන අය නැත',
@@ -434,16 +469,21 @@ export default {
   'mindmate.home.brief.orgSearch': 'සෙවුම් සංවිධානය',
   'mindmate.home.brief.orgSelectAll': 'සියල්ල තෝරන්න',
   'mindmate.home.brief.orgClearAll': 'පැහැදිලියි',
-  'mindmate.home.brief.orgInviteHint': 'වෙනත් සංවිධාන තිරගත කර ගුරු ආරාධනා පෙට්ටිය පරීක්ෂා කර අනෙක් පාර්ශවය එකඟ වූ පසු සම්බන්ධ වන්න.',
+  'mindmate.home.brief.orgInviteHint':
+    'වෙනත් සංවිධාන තිරගත කර ගුරු ආරාධනා පෙට්ටිය පරීක්ෂා කර අනෙක් පාර්ශවය එකඟ වූ පසු සම්බන්ධ වන්න.',
   'mindmate.home.brief.orgListEmpty': 'දැනට පෙරීමට සංවිධාන නොමැත, කරුණාකර පසුව නැවත උත්සාහ කරන්න.',
-  'mindmate.home.brief.phoneInviteHint': 'ආරාධනා පත්‍රය සෙවීමට සහ පරීක්ෂා කිරීමට අනෙක් පාර්ශවයේ ලියාපදිංචි ජංගම දුරකථන අංකය ඇතුළත් කරන්න. අනෙක් පාර්ශවය එකතු වීමට එකඟ වේ.',
-  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.phoneInviteHint':
+    'ආරාධනා පත්‍රය සෙවීමට සහ පරීක්ෂා කිරීමට අනෙක් පාර්ශවයේ ලියාපදිංචි ජංගම දුරකථන අංකය ඇතුළත් කරන්න. අනෙක් පාර්ශවය එකතු වීමට එකඟ වේ.',
+  'mindmate.home.brief.inviteCodeHint':
+    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'ආරාධනා කේතය ජනනය කරන්න',
   'mindmate.home.brief.inviteCodeRefresh': 'තව එකක් වෙනස් කරන්න',
   'mindmate.home.brief.inviteCopyMessage': 'ආරාධනා පෙළ පිටපත් කරන්න',
-  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText':
+    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'ආරාධනා පාඨය පිටපත් කර ඇත',
-  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart':
+    'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'සාමාජිකයන් තෝරන්න',
   'mindmate.home.brief.memberSelected': '{count} selected',
   'mindmate.home.brief.memberSelectedEmpty': 'ඔබට වමේ සිට ආරාධනා කිරීමට අවශ්‍ය සාමාජිකයන් තෝරන්න',
@@ -460,7 +500,8 @@ export default {
   'mindmate.home.brief.roleAssign': 'භූමිකාව පැවරීම',
   'mindmate.home.brief.role.leader': 'කණ්ඩායම් නායක',
   'mindmate.home.brief.transferLeaderTitle': 'කණ්ඩායම් නායකයා මාරු කරන්න',
-  'mindmate.home.brief.transferLeaderConfirm': 'කණ්ඩායම් නායකයා "{name}" වෙත මාරු කිරීම තහවුරු කරන්නද? මාරුවෙන් පසු, සම්මන්ත්‍රණ අවසන් කිරීමට, භූමිකාවන් වෙනස් කිරීමට සහ සාමාජිකයින් ඉවත් කිරීමට ඔබට අයිතිය අහිමි වනු ඇත.',
+  'mindmate.home.brief.transferLeaderConfirm':
+    'කණ්ඩායම් නායකයා "{name}" වෙත මාරු කිරීම තහවුරු කරන්නද? මාරුවෙන් පසු, සම්මන්ත්‍රණ අවසන් කිරීමට, භූමිකාවන් වෙනස් කිරීමට සහ සාමාජිකයින් ඉවත් කිරීමට ඔබට අයිතිය අහිමි වනු ඇත.',
   'mindmate.home.brief.role.leadPrep': 'ප්රධාන උපස්ථ පුද්ගලයා',
   'mindmate.home.brief.role.coPrep': 'ආධාරකරු',
   'mindmate.home.brief.role.expert': 'විශේෂඥ',
@@ -475,7 +516,8 @@ export default {
   'mindmate.home.brief.resources': 'සම්පත් සකස් කිරීම',
   'mindmate.home.brief.optional': 'විකල්ප',
   'mindmate.home.brief.more': 'තවත් සැකසුම්',
-  'mindmate.home.brief.resourceHint': 'ඔබට ඉගැන්වීම් ද්‍රව්‍ය, න්‍යායාත්මක ද්‍රව්‍ය, සිද්ධි ද්‍රව්‍ය වැනි ලේඛන හෝ පින්තූර උඩුගත කළ හැකිය.',
+  'mindmate.home.brief.resourceHint':
+    'ඔබට ඉගැන්වීම් ද්‍රව්‍ය, න්‍යායාත්මක ද්‍රව්‍ය, සිද්ධි ද්‍රව්‍ය වැනි ලේඛන හෝ පින්තූර උඩුගත කළ හැකිය.',
   'mindmate.home.brief.upload': 'ගොනු උඩුගත කරන්න',
   'mindmate.home.brief.skipResources': 'තාම අප්ලෝඩ් කරන්නේ නෑ',
   'mindmate.home.brief.open': 'ඉගැන්වීම සහ පර්යේෂණ ආරම්භ කරන්න',
@@ -484,11 +526,13 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'කරුණාකර පළමුව පුරවන්න: {parts}',
   'mindmate.home.memberDialogTitle': 'සහභාගී වන ගුරුවරුන් තෝරන්න',
-  'mindmate.home.memberDialogHint': 'සගයන් තෝරා ගැනීමෙන් පසු, ඉගැන්වීම් සහ පර්යේෂණ කණ්ඩායමක් පිහිටුවා මෙම කැම්පස් සම්මන්ත්‍රණයට සහභාගී වන ලෙස ඔවුන්ට ආරාධනා කරන්න.',
+  'mindmate.home.memberDialogHint':
+    'සගයන් තෝරා ගැනීමෙන් පසු, ඉගැන්වීම් සහ පර්යේෂණ කණ්ඩායමක් පිහිටුවා මෙම කැම්පස් සම්මන්ත්‍රණයට සහභාගී වන ලෙස ඔවුන්ට ආරාධනා කරන්න.',
   'mindmate.home.memberDialogConfirm': 'ඉගැන්වීම් සහ පර්යේෂණ කණ්ඩායමක් සාදන්න',
   'mindmate.home.memberDialogEmpty': 'ආරාධනා කිරීමට සගයන් නැත',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint':
+    'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'වෙත එක් කරන්න',
   'mindmate.home.groupInfo': 'කණ්ඩායම් තොරතුරු',
   'mindmate.taskPane.members': 'සාමාජික',
@@ -499,7 +543,8 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'සාමාජිකයන් සොයන්න',
   'mindmate.highlights.title': 'කණ්ඩායමේ සාරය',
-  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint':
+    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'කණ්ඩායම් සාරය තවම නැහැ',
   'mindmate.highlights.pin': 'සාරය ලෙස සකසන්න',
   'mindmate.highlights.added': 'දැනටමත් කණ්ඩායම් සාරයට සම්බන්ධ වී ඇත',
@@ -509,7 +554,8 @@ export default {
   'mindmate.highlights.filterMine': 'මම {n} පිහිටෙව්වා',
   'mindmate.highlights.locate': 'කතාබස් ස්ථානය සොයා ගන්න',
   'mindmate.highlights.createdBy': '· {name} වෙතින් සාදන ලදී',
-  'mindmate.highlights.removeHint': 'අත්‍යවශ්‍ය පණිවිඩ ඉවත් කළ හැක්කේ කණ්ඩායම් හිමිකරුවන්ට සහ ඉගැන්වීම් සහ පර්යේෂණ පරිපාලකයන්ට පමණි',
+  'mindmate.highlights.removeHint':
+    'අත්‍යවශ්‍ය පණිවිඩ ඉවත් කළ හැක්කේ කණ්ඩායම් හිමිකරුවන්ට සහ ඉගැන්වීම් සහ පර්යේෂණ පරිපාලකයන්ට පමණි',
   'mindmate.highlights.noticeSetOwn': 'ඔබගේ පණිවිඩය විශේෂාංගගත පණිවිඩයක් ලෙස සකසා ඇත',
   'mindmate.highlights.noticeSetOther': '{name}ගේ පණිවිඩය උද්දීපන පණිවිඩය ලෙස සකසා ඇත',
   'mindmate.highlights.noticeCancelOwn': 'ඔබගේ උද්දීපනය කිරීමේ පණිවිඩය අවලංගු කර ඇත.',
@@ -524,13 +570,15 @@ export default {
   'mindmate.home.renameSeminarSaved': 'ඉගැන්වීම් හා පර්යේෂණ සංගමයේ නම යාවත්කාලීන කර ඇත',
   'mindmate.home.renameSeminarFailed': 'ඉගැන්වීමේ සම්මන්ත්‍රණයේ නම යාවත්කාලීන කළ නොහැක',
   'mindmate.home.inviteDialogTitle': 'සම්මන්ත්‍රණයට සම්බන්ධ වීමට ආරාධනා කරන්න',
-  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint':
+    'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'ආරාධනා සබැඳිය පිටපත් කරන්න',
   'mindmate.home.inviteCopyCode': 'ආරාධනා කේතය පිටපත් කරන්න',
   'mindmate.home.inviteCopied': 'ආරාධනා සබැඳිය පිටපත් කරන ලදී',
   'mindmate.home.inviteCodeCopied': 'ආරාධනා කේතය පිටපත් කර ඇත',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint': 'මෙම සම්මන්ත්‍රණය සඳහා බෙදා ගත් පසුබිම් ද්‍රව්‍ය උඩුගත කරන්න එවිට කාමරයේ සිටින සියලු දෙනාටම ඒවා දැකගත හැක.',
+  'mindmate.folder.hint':
+    'මෙම සම්මන්ත්‍රණය සඳහා බෙදා ගත් පසුබිම් ද්‍රව්‍ය උඩුගත කරන්න එවිට කාමරයේ සිටින සියලු දෙනාටම ඒවා දැකගත හැක.',
   'mindmate.folder.upload': 'ගොනු උඩුගත කරන්න',
   'mindmate.folder.uploaded': 'බෙදාගත් සම්පත් එකතු කර ඇත',
   'mindmate.shelf.archive': 'සංරක්ෂිතය',
@@ -546,8 +594,10 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} නිෂ්පාදනයෙන් "{title}" ඉවත් කරන ලදී',
   'mindmate.shelf.noticeRemovedResourceOwn': 'ඔබ "{title}" සම්පතෙන් ඉවත් කළා',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} "{title}" සම්පතෙන් ඉවත් කරන ලදී',
-  'mindmate.seminar.spectatorLead': 'ඔබ නිරීක්ෂණය කර ඉගෙන ගන්න. ඔබට සාකච්ඡා නැරඹීමට, ද්‍රව්‍ය විවෘත කිරීමට සහ වෙනත් පුද්ගලයින්ගේ පින්තූර ඔබේම කැන්වසයට සුරැකීමට හැකිය.',
-  'mindmate.seminar.spectatorLimit': 'කථා කිරීමට, පිළිතුරු දීමට, උඩුගත කිරීමට, බාගත කිරීමට, උපුටා දැක්වීමට හෝ ආරාධනා කිරීමට නොහැකිය.',
+  'mindmate.seminar.spectatorLead':
+    'ඔබ නිරීක්ෂණය කර ඉගෙන ගන්න. ඔබට සාකච්ඡා නැරඹීමට, ද්‍රව්‍ය විවෘත කිරීමට සහ වෙනත් පුද්ගලයින්ගේ පින්තූර ඔබේම කැන්වසයට සුරැකීමට හැකිය.',
+  'mindmate.seminar.spectatorLimit':
+    'කථා කිරීමට, පිළිතුරු දීමට, උඩුගත කිරීමට, බාගත කිරීමට, උපුටා දැක්වීමට හෝ ආරාධනා කිරීමට නොහැකිය.',
   'mindmate.seminar.spectatorFiles': 'එය නැරඹීම සඳහා විවෘත කළ හැකි නමුත් බාගත කිරීම හෝ වෙනස් කිරීම කළ නොහැක.',
   'mindmate.highlights.export': 'බෙදාගන්න',
   'mindmate.highlights.exportAll': 'සියල්ල බෙදා ගන්න',
@@ -587,10 +637,12 @@ export default {
   'mindmate.artifacts.diagramFallback': 'MindGraph ප්‍රස්තාරය',
   'mindmate.docViewer.title': 'ලේඛන පෙරදසුන',
   'mindmate.docViewer.download': 'බාගත කරන්න',
-  'mindmate.docViewer.unsupported': 'මෙම ගොනු ආකෘතිය දැනට සබැඳි පෙරදසුන සඳහා සහය නොදක්වයි, කරුණාකර එය බාගත කර බලන්න.',
+  'mindmate.docViewer.unsupported':
+    'මෙම ගොනු ආකෘතිය දැනට සබැඳි පෙරදසුන සඳහා සහය නොදක්වයි, කරුණාකර එය බාගත කර බලන්න.',
   'mindmate.docViewer.loadFailed': 'ගොනුව විවෘත කළ නොහැක',
   'mindmate.docViewer.converting': 'කියවීම සඳහා ලේඛනය පරිවර්තනය කරමින්...',
-  'mindmate.docViewer.convertFailed': 'ලේඛන පරිවර්තනය අසාර්ථක විය, කරුණාකර පසුව නැවත උත්සාහ කරන්න හෝ බාගත කර බලන්න',
+  'mindmate.docViewer.convertFailed':
+    'ලේඛන පරිවර්තනය අසාර්ථක විය, කරුණාකර පසුව නැවත උත්සාහ කරන්න හෝ බාගත කර බලන්න',
   'mindmate.docViewer.cite': 'උපුටා ගැනීම',
   'mindmate.docViewer.cited': 'ආදාන පෙට්ටිය එකතු කර ඇති අතර යැවීමේදී ඇතුළත් වේ.',
   'mindmate.docViewer.fullscreen': 'පුන් තිරය',
@@ -602,10 +654,12 @@ export default {
   'mindmate.folder.pin': 'ඉහළට පින් කරන්න',
   'mindmate.folder.unpin': 'ඇමුණුම ඉවත් කරන්න',
   'mindmate.folder.delete': 'මකා දමන්න',
-  'mindmate.folder.deleteConfirm': 'ඔබට "{name}" මැකීමට අවශ්‍ය බව විශ්වාසද? මකාදැමීමෙන් පසු එය යථා තත්ත්වයට පත් කළ නොහැක.',
+  'mindmate.folder.deleteConfirm':
+    'ඔබට "{name}" මැකීමට අවශ්‍ය බව විශ්වාසද? මකාදැමීමෙන් පසු එය යථා තත්ත්වයට පත් කළ නොහැක.',
   'mindmate.composer.more': 'තව',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint': 'මනස සිතියමක් ජනනය කිරීමට උපදෙස් ඇතුළු කරන්න, වැනි: ද්විත්ව බුබුලු ප්‍රස්ථාරයක් සමඟ සසඳන්න...',
+  'mindmate.composer.mindgraphHint':
+    'මනස සිතියමක් ජනනය කිරීමට උපදෙස් ඇතුළු කරන්න, වැනි: ද්විත්ව බුබුලු ප්‍රස්ථාරයක් සමඟ සසඳන්න...',
   'mindmate.composer.mindmateTagHint': 'මීළඟ පණිවිඩය MindMate වෙත යවනු ලැබේ',
   'mindmate.composer.voice': 'වාර්තා සම්මුඛ පරීක්ෂණය',
   'mindmate.composer.voiceMessage': 'කතා කිරීමට රැඳී සිටින්න',
@@ -618,7 +672,8 @@ export default {
   'mindmate.composer.voiceFailed': 'මයික්‍රෆෝනය භාවිත කළ නොහැක',
   'mindmate.faceChat.title': 'නොබැඳි මුහුණට මුහුණ ඉගැන්වීම සහ පර්යේෂණ වාර්තා කරන්න',
   'mindmate.faceChat.subtitle': 'කතා කරන සගයන් හඳුනාගෙන සම්මුඛ පරීක්ෂණ වාර්තා බෙදා ගන්න',
-  'mindmate.faceChat.scenes': 'ඉගැන්වීම් සහ පර්යේෂණ කණ්ඩායම් රැස්වීම්, පාඩම් සූදානම් කිරීමේ සම්මන්ත්‍රණ, සහ දේශන සවන්දීම සහ ඇගයීම සඳහා සුදුසු වේ',
+  'mindmate.faceChat.scenes':
+    'ඉගැන්වීම් සහ පර්යේෂණ කණ්ඩායම් රැස්වීම්, පාඩම් සූදානම් කිරීමේ සම්මන්ත්‍රණ, සහ දේශන සවන්දීම සහ ඇගයීම සඳහා සුදුසු වේ',
   'mindmate.faceChat.start': 'පටිගත කිරීම ආරම්භ කරන්න',
   'mindmate.faceChat.generate': 'සාරාංශයක් ජනනය කරන්න',
   'mindmate.faceChat.saveFailed': 'සම්මුඛ පරීක්ෂණ ඉතිහාසය සුරැකීමට නොහැක',
@@ -713,14 +768,16 @@ export default {
   'mindmate.summary.collapse': 'සමීප',
   'mindmate.summary.share': 'රූපයක් ලෙස බෙදා ගන්න',
   'mindmate.summary.kept': 'දැනටමත් මෙම යන්ත්‍රයේ ඉතිරිව ඇත',
-  'mindmate.summary.editHint': 'සෑම තීරුවක්ම පරම්පරාවෙන් පසු වෙනස් කළ හැකිය. නිකුත් කරන ලද මිනිත්තු වල හිස් තීරු දිස් නොවේ.',
+  'mindmate.summary.editHint':
+    'සෑම තීරුවක්ම පරම්පරාවෙන් පසු වෙනස් කළ හැකිය. නිකුත් කරන ලද මිනිත්තු වල හිස් තීරු දිස් නොවේ.',
   'mindmate.summary.pickHint': 'මිනිත්තුවලට ඇතුළත් කිරීමට පණිවිඩ පරාසය තෝරන්න',
   'mindmate.summary.allHint': 'මෙම සංවාදයේ ඇති සියලුම පණිවිඩ සාරාංශ කරන්න',
   'mindmate.summary.sinceHint': 'නිකුත් කළ අවසන් මොහොතේ සිට නව පණිවිඩ පමණක් එකතු කරන්න',
   'mindmate.summary.highlightsHint': 'අත්‍යවශ්‍ය ලෙස සලකුණු කර ඇති සමස්ථ පණිවිඩ පමණි',
   'mindmate.summary.partHint': 'ඔබට ඇතුළත් කිරීමට අවශ්‍ය පණිවිඩ හස්තීයව තෝරන්න',
   'mindmate.summary.previewTitle': 'මිනිත්තු පෙරදසුන',
-  'mindmate.summary.previewHint': 'එක් එක් තීරුව සංස්කරණය කිරීමට ක්ලික් කළ හැකි අතර, වෙනස්කම් සිදු කිරීමෙන් පසු ගමනාන්තය තෝරන්න.',
+  'mindmate.summary.previewHint':
+    'එක් එක් තීරුව සංස්කරණය කිරීමට ක්ලික් කළ හැකි අතර, වෙනස්කම් සිදු කිරීමෙන් පසු ගමනාන්තය තෝරන්න.',
   'mindmate.summary.covered': 'ආවරණ කාලය',
   'mindmate.summary.range': 'විෂය පථය',
   'mindmate.summary.edit': 'සංස්කරණය කරන්න',
@@ -743,12 +800,14 @@ export default {
   'mindmate.summary.host': 'සත්කාරක',
   'mindmate.summary.shareShort': 'බෙදාගන්න',
   'mindmate.summary.export': 'අපනයනය කරන්න',
-  'mindmate.summary.prompt': 'කරුණාකර නිගමන, එකඟ නොවීම් සහ කළ යුතු දේ ඇතුළුව පහත සාකච්ඡා සටහන් මත පදනම්ව සංවාදයේ සාරාංශයක් ලියන්න. සාරාංශ පෙළ පමණක් ප්‍රතිදානය වේ.',
+  'mindmate.summary.prompt':
+    'කරුණාකර නිගමන, එකඟ නොවීම් සහ කළ යුතු දේ ඇතුළුව පහත සාකච්ඡා සටහන් මත පදනම්ව සංවාදයේ සාරාංශයක් ලියන්න. සාරාංශ පෙළ පමණක් ප්‍රතිදානය වේ.',
   'mindmate.composer.summary': 'සංවාද සාරාංශය',
   'mindmate.composer.mindgraphPrompt': 'කරුණාකර මෙම සාකච්ඡාව මනස සිතියමකට සංවිධානය කරන්න.',
   'mindmate.composer.summaryPrompt': 'කරුණාකර මෙතෙක් පර්යේෂණ සාරාංශ කරන්න: නිගමන, වෙනස්කම් සහ කළ යුතු දේ.',
   'mindmate.composer.trace': 'සහයෝගිතා සොයාගැනීම් විශ්ලේෂණය',
-  'mindmate.composer.tracePrompt': 'කරුණාකර මෙතෙක් පැවති සාකච්ඡාව මත පදනම්ව සහයෝගී ලුහුබැඳීමේ විශ්ලේෂණයක් කරන්න: සියලු දෙනා බෙදාගත් දේ, වෙනස්කම් ඇති තැන, එකට ගොඩනගා ඇති අවබෝධය සහ තවමත් විසඳා නොමැති ගැටළු සලකුණු කරන්න.',
+  'mindmate.composer.tracePrompt':
+    'කරුණාකර මෙතෙක් පැවති සාකච්ඡාව මත පදනම්ව සහයෝගී ලුහුබැඳීමේ විශ්ලේෂණයක් කරන්න: සියලු දෙනා බෙදාගත් දේ, වෙනස්කම් ඇති තැන, එකට ගොඩනගා ඇති අවබෝධය සහ තවමත් විසඳා නොමැති ගැටළු සලකුණු කරන්න.',
   'mindmate.composer.agents': 'නියෝජිතයා',
   'mindmate.composer.plugins': 'ප්ලග් ඉන්',
   'mindmate.group.membersAdded': 'සම්මන්ත්‍රණයට සම්බන්ධ වෙන්න ආරාධනා කළා',
@@ -767,7 +826,8 @@ export default {
   'nodePalette.error.couldNotGenerateBranches': 'ශාඛා උත්පාදනය කළ නොහැකි විය',
   'nodePalette.error.createDiagramFirst': 'කරුණාකර පළමුව රූප සටහනක් සාදන්න',
   'nodePalette.error.enterTopicText': 'කරුණාකර මාතෘකා නෝඩය සඳහා පෙළ ඇතුළත් කරන්න',
-  'nodePalette.error.replacePlaceholder': 'කරුණාකර සැබෑ මාතෘකාවක් ඇතුළු කරන්න, පෙරනිමි තැන් දරන්නා ප්‍රතිස්ථාපනය කරන්න',
+  'nodePalette.error.replacePlaceholder':
+    'කරුණාකර සැබෑ මාතෘකාවක් ඇතුළු කරන්න, පෙරනිමි තැන් දරන්නා ප්‍රතිස්ථාපනය කරන්න',
   'nodePalette.fallbackTopicA': 'මාතෘකාව A',
   'nodePalette.fallbackTopicB': 'මාතෘකාව බී',
   'nodePalette.finish': 'අවසන් කරන්න',

@@ -6,6 +6,7 @@
 import { useQuery } from '@tanstack/vue-query'
 
 import { useAuthStore } from '@/stores/auth'
+import { authFetch } from '@/utils/api'
 import { difyConversationRouteQuerySuffix } from '@/utils/difyConversationRoute'
 
 import { difyKeys } from './difyKeys'
@@ -30,6 +31,7 @@ export interface DifyConversation {
   name: string
   created_at: number
   updated_at: number
+  is_pinned?: boolean
   channel?: 'web' | 'mindbot'
   dify_user?: string
   server?: number
@@ -55,10 +57,7 @@ function handle401Response(authStore: ReturnType<typeof useAuthStore>, message?:
 }
 
 async function fetchAppParameters(): Promise<DifyAppParameters> {
-  // Use credentials (token in httpOnly cookie)
-  const response = await fetch('/api/dify/app/parameters', {
-    credentials: 'same-origin',
-  })
+  const response = await authFetch('/api/dify/app/parameters')
 
   if (!response.ok) {
     if (response.status === 401) {
@@ -72,9 +71,7 @@ async function fetchAppParameters(): Promise<DifyAppParameters> {
 }
 
 async function fetchConversations(): Promise<DifyConversation[]> {
-  const response = await fetch('/api/dify/conversations?limit=50', {
-    credentials: 'same-origin',
-  })
+  const response = await authFetch('/api/dify/conversations?limit=100')
 
   if (!response.ok) {
     if (response.status === 401) {
@@ -89,9 +86,7 @@ async function fetchConversations(): Promise<DifyConversation[]> {
 }
 
 async function fetchPinnedConversations(): Promise<PinnedConversationsSnapshot> {
-  const response = await fetch('/api/dify/pinned', {
-    credentials: 'same-origin',
-  })
+  const response = await authFetch('/api/dify/pinned')
 
   if (!response.ok) {
     if (response.status === 401) {
@@ -139,11 +134,8 @@ async function fetchConversationMessages(
     mindbotConfigId?: number | null
   }
 ): Promise<DifyMessage[]> {
-  const response = await fetch(
-    `/api/dify/conversations/${convId}/messages?limit=100${difyConversationRouteQuerySuffix(options)}`,
-    {
-      credentials: 'same-origin',
-    }
+  const response = await authFetch(
+    `/api/dify/conversations/${convId}/messages?limit=100${difyConversationRouteQuerySuffix(options)}`
   )
 
   if (!response.ok) {

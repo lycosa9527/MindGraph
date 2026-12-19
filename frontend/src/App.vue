@@ -47,7 +47,10 @@ import { isMindgraphHeadlessExportSession } from '@/utils/headlessExportSession'
 import { privacyPageDocumentTitle, privacyPageHtmlLang } from '@/utils/privacyPageLocale'
 import { isAdminPublicDashboardRoute } from '@/utils/publicDashboardRoute'
 import type { SchoolExpiredInfo } from '@/utils/schoolExpiredLockout'
-import { shouldShowTestServerBannerOnVisit } from '@/utils/testServerBanner'
+import {
+  shouldShowTestServerBannerOnVisit,
+  shouldShowTestServerWatermark,
+} from '@/utils/testServerBanner'
 
 const notify = useNotifications()
 const { isMobile } = useMobileDetect()
@@ -207,6 +210,13 @@ const showSchoolExpired = ref(false)
 const schoolExpiredSchool = ref('')
 const schoolExpiredDate = ref('')
 const showTestServerWatermark = ref(false)
+const showTestServerWatermarkOnPage = computed(() =>
+  shouldShowTestServerWatermark(
+    showTestServerWatermark.value,
+    window.location.hostname,
+    import.meta.env.DEV
+  )
+)
 /** Login succeeded before feature flags finished loading. */
 const pendingLoginBanner = ref(false)
 const testServerFlagsReady = ref(false)
@@ -545,7 +555,7 @@ onUnmounted(() => {
       @confirm="onSchoolExpiredConfirm"
     />
 
-    <TestServerWatermark v-if="showTestServerWatermark" />
+    <TestServerWatermark v-if="showTestServerWatermarkOnPage" />
 
     <CanvasLiveSubtitleOverlay
       :visible="translationEnabled || translationConnecting"

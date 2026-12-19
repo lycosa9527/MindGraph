@@ -48,6 +48,11 @@ def _feature_enabled(attr_name: str) -> bool:
     return bool(getattr(config, attr_name, False))
 
 
+def _path_matches_prefix(path: str, prefix: str) -> bool:
+    """Match a route prefix on a path-segment boundary."""
+    return path == prefix or path.startswith(f"{prefix}/")
+
+
 def _oauth_shared_enabled() -> bool:
     """Shared /providers and /links stay up if either OAuth provider is on."""
     return _feature_enabled("FEATURE_DINGTALK_LOGIN") or _feature_enabled("FEATURE_WECHAT_LOGIN")
@@ -71,18 +76,18 @@ async def feature_flag_gate(request: Request, call_next):
             status_code=404,
             content={"detail": "Feature is disabled"},
         )
-    if path.startswith(_MARKETS_PREFIX) and not _markets_payments_enabled():
+    if _path_matches_prefix(path, _MARKETS_PREFIX) and not _markets_payments_enabled():
         return JSONResponse(
             status_code=404,
             content={"detail": "Feature is disabled"},
         )
     for prefix, attr in _PATH_FLAG_ATTRS:
-        if path.startswith(prefix) and not _feature_enabled(attr):
+        if _path_matches_prefix(path, prefix) and not _feature_enabled(attr):
             return JSONResponse(
                 status_code=404,
                 content={"detail": "Feature is disabled"},
             )
-    if path.startswith(_OAUTH_SHARED_PREFIX) and not _oauth_shared_enabled():
+    if _path_matches_prefix(path, _OAUTH_SHARED_PREFIX) and not _oauth_shared_enabled():
         return JSONResponse(
             status_code=404,
             content={"detail": "Feature is disabled"},

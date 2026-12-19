@@ -5,7 +5,8 @@
 
 export default {
   'aiModel.conceptAiOff': 'Click to enable AI relationship labels (multi-model)',
-  'aiModel.conceptAiOn': 'Omogućeno: veze povlačenjem i ispuštanjem koristit će AI za generiranje oznaka odnosa',
+  'aiModel.conceptAiOn':
+    'Omogućeno: veze povlačenjem i ispuštanjem koristit će AI za generiranje oznaka odnosa',
   'aiModel.enableAi': 'Omogući AI',
   'aiModel.label': 'AI model',
   'aiModel.express': 'brzo',
@@ -24,22 +25,28 @@ export default {
   'aiModel.relationshipsBadge': 'odnos',
   'aiModel.relationshipsTooltip': 'Povucite i ispustite konceptualne linije za stvaranje odnosa',
   'aiModel.tabFocusBadge': 'Fokus kartice',
-  'aiModel.tabFocusTooltip': 'Pritisnite Tab dok uređujete fokusno pitanje; zatim koristite numeričke tipke na dnu s − / = Alternativa',
+  'aiModel.tabFocusTooltip':
+    'Pritisnite Tab dok uređujete fokusno pitanje; zatim koristite numeričke tipke na dnu s − / = Alternativa',
   'aiModel.tabFocusQuestionBadge': 'Problem s fokusom kartice',
-  'aiModel.conceptMapFocusQuestionTabTooltip': 'Prilikom odabira ili uređivanja fokusnog pitanja: Pritisnite Tab za izvođenje AI inspekcije (najprije morate napisati fokusno pitanje sa sadržajnim sadržajem i prijaviti se).',
+  'aiModel.conceptMapFocusQuestionTabTooltip':
+    'Prilikom odabira ili uređivanja fokusnog pitanja: Pritisnite Tab za izvođenje AI inspekcije (najprije morate napisati fokusno pitanje sa sadržajnim sadržajem i prijaviti se).',
   'aiModel.tabContentRecBadge': 'Preporuke sadržaja kartice',
   'aiModel.tabRelationshipRecBadge': 'Preporuka odnosa kartica',
-  'aiModel.conceptMapConceptTabTooltip': 'Način uređivanja (samostalni koncept): pritisnite Tab za alternativni tekst (predmet je već napisan).',
-  'aiModel.conceptMapRelationshipTabTooltip': 'Način uređivanja ili s odabranim ožičenim konceptom (način odabira): Pritisnite Tab za alternative oznake odnosa.',
+  'aiModel.conceptMapConceptTabTooltip':
+    'Način uređivanja (samostalni koncept): pritisnite Tab za alternativni tekst (predmet je već napisan).',
+  'aiModel.conceptMapRelationshipTabTooltip':
+    'Način uređivanja ili s odabranim ožičenim konceptom (način odabira): Pritisnite Tab za alternative oznake odnosa.',
   'aiModel.tooltip.clickDeselect': 'Kliknite da poništite odabir {name}',
   'aiModel.tooltip.clickSelect': 'Kliknite za odabir {name}',
   'aiModel.tooltip.clickSwitch': 'Kliknite za prebacivanje na {name} rezultate',
   'aiModel.tooltip.generating': '{name} Generiranje...',
   'aiModel.tooltip.modelFailed': '{name} Generiranje nije uspjelo',
   'aiModel.tooltip.showingResult': 'Trenutno prikazuje {name} rezultata',
-  'aiModel.hostPickBadgeTooltip': 'Vlasnik kuće uređuje ilustriranu verziju ovog modela (prikaz više modela)',
+  'aiModel.hostPickBadgeTooltip':
+    'Vlasnik kuće uređuje ilustriranu verziju ovog modela (prikaz više modela)',
   'aiModel.hostPickBadgeAria': 'Vlasnik kuće koristi {name} Uredi',
-  'autoComplete.conceptMapRealtime': 'Konceptna karta koristi prijedloge odnosa u stvarnom vremenu, generirajte odnose stvaranjem veza',
+  'autoComplete.conceptMapRealtime':
+    'Konceptna karta koristi prijedloge odnosa u stvarnom vremenu, generirajte odnose stvaranjem veza',
   'autoComplete.doubleBubbleNeedBothTopics': 'Ispunite lijevu i desnu temu prije generiranja',
   'autoComplete.doubleBubbleTopicPair': '{left} i {right}',
   'autoComplete.enterTopicFirst': 'Prvo unesite sadržaj predmeta',
@@ -51,16 +58,21 @@ export default {
   'autoComplete.selectDiagramType': 'Odaberite vrstu grafikona',
   'conceptMapPicker.currentFocusQuestion': 'Trenutačni problemi s fokusom',
   'conceptMapPicker.currentRootConcept': 'trenutni koncept korijena',
-  'conceptMapPicker.focusAlternativesHint': 'Pitanja s alternativnim fokusom ({pageSize} stavki po stranici, vrlo prilagodljivo)',
-  'conceptMapPicker.rootAlternativesHint': 'Alternativni korijenski koncepti ({pageSize} stavki/stranica, vrlo prilagodljiv)',
-  'conceptMapPicker.suggestionsEmpty': 'Trenutno nema alternative. Možete pritisnuti = za povlačenje druge serije.',
+  'conceptMapPicker.focusAlternativesHint':
+    'Pitanja s alternativnim fokusom ({pageSize} stavki po stranici, vrlo prilagodljivo)',
+  'conceptMapPicker.rootAlternativesHint':
+    'Alternativni korijenski koncepti ({pageSize} stavki/stranica, vrlo prilagodljiv)',
+  'conceptMapPicker.suggestionsEmpty':
+    'Trenutno nema alternative. Možete pritisnuti = za povlačenje druge serije.',
   'focusQuestion.alternativesAria': 'Pitanja s alternativnim fokusom',
   'focusQuestion.cannotReadStream': 'Nije moguće pročitati tok prijedloga',
   'focusQuestion.confirm': 'Potvrdite i unesite platno',
   'focusQuestion.emptyOwn': '(još nije uneseno)',
-  'focusQuestion.help': 'Središnje pitanje je specifično pitanje koje konceptualna mapa pokušava riješiti ili odgovoriti. Definira domenu i opseg konceptualne karte. Na primjer, ako izgradite konceptualnu kartu o "vodi", fokusno pitanje može biti "Što je ciklus vode na zemlji?" ili "Koja su fizikalna svojstva vode?"',
+  'focusQuestion.help':
+    'Središnje pitanje je specifično pitanje koje konceptualna mapa pokušava riješiti ili odgovoriti. Definira domenu i opseg konceptualne karte. Na primjer, ako izgradite konceptualnu kartu o "vodi", fokusno pitanje može biti "Što je ciklus vode na zemlji?" ili "Koja su fizikalna svojstva vode?"',
   'focusQuestion.loadMoreFailed': 'Nije uspjelo učitavanje više',
-  'focusQuestion.loginHint': 'Prijavite se za korištenje AI za ispitivanje problema s fokusom i dobivanje preporuka. Još uvijek možete prvi unijeti svoje pitanje i otići izravno na platno.',
+  'focusQuestion.loginHint':
+    'Prijavite se za korištenje AI za ispitivanje problema s fokusom i dobivanje preporuka. Još uvijek možete prvi unijeti svoje pitanje i otići izravno na platno.',
   'focusQuestion.needValidate': 'Prvo dovršite test ili preskočite AI',
   'focusQuestion.networkError': 'mrežna greška',
   'focusQuestion.noResult': 'Nema rezultata',
@@ -68,31 +80,43 @@ export default {
   'focusQuestion.passLabel': 'proći',
   'focusQuestion.placeholder': 'Ovdje unesite svoje fokusno pitanje…',
   'focusQuestion.skip': 'preskočiti',
-  'focusQuestion.suggestionsEmpty': 'Trenutno nema alternative. Možete pritisnuti = za povlačenje druge serije.',
-  'focusQuestion.suggestionsHint': 'Alternativna pitanja (5 pitanja po stranici, - prethodna stranica = sljedeća stranica; zadnja stranica = učitaj više)',
+  'focusQuestion.suggestionsEmpty':
+    'Trenutno nema alternative. Možete pritisnuti = za povlačenje druge serije.',
+  'focusQuestion.suggestionsHint':
+    'Alternativna pitanja (5 pitanja po stranici, - prethodna stranica = sljedeća stranica; zadnja stranica = učitaj više)',
   'focusQuestion.suggestionsRequestFailed': 'Dohvaćanje prijedloga nije uspjelo',
-  'focusQuestion.title': 'Standardni obrazac · Koje je glavno pitanje na koje ova konceptualna karta pokušava odgovoriti?',
+  'focusQuestion.title':
+    'Standardni obrazac · Koje je glavno pitanje na koje ova konceptualna karta pokušava odgovoriti?',
   'focusQuestion.tooShort': 'Unesite barem nekoliko riječi fokusnog pitanja',
   'focusQuestion.validate': 'AI inspekcija',
   'focusQuestion.validationRequestFailed': 'Zahtjev za provjeru nije uspio',
   'focusQuestion.weakLabel': 'nije uspio',
-  'mindmate.backupServerNotice': 'Nešto nije u redu s glavnim poslužiteljem poruka, pa ste na pričuvnom. Vratite se za nekoliko minuta da preuzmete razgovor.',
-  'mindmate.mainServerDownRetry': 'Glavni poslužitelj za razmjenu poruka možda nije dostupan. Pokušajte ponovo i rezervni poslužitelj će se automatski koristiti.',
-  'mindmate.backupServerFailed': 'Rezervni poslužitelj također nije dovršio odgovor. Pokušajte ponovno kasnije.',
+  'mindmate.backupServerNotice':
+    'Nešto nije u redu s glavnim poslužiteljem poruka, pa ste na pričuvnom. Vratite se za nekoliko minuta da preuzmete razgovor.',
+  'mindmate.mainServerDownRetry':
+    'Glavni poslužitelj za razmjenu poruka možda nije dostupan. Pokušajte ponovo i rezervni poslužitelj će se automatski koristiti.',
+  'mindmate.backupServerFailed':
+    'Rezervni poslužitelj također nije dovršio odgovor. Pokušajte ponovno kasnije.',
   'mindmate.networkRetry': 'Mrežna nepravilnost, provjerite mrežu i pokušajte ponovno.',
   'mindmate.replyCutOff': 'Odgovor je prekinut, pokušajte ponovno.',
   'mindmate.serviceRetry': 'Ovaj zahtjev nije ispunjen. Molimo pokušajte ponovo.',
   'mindmate.noReply': 'Nije primljen odgovor. Molimo pokušajte ponovo.',
-  'mindmate.defaultSuggestion1': 'Koji se kognitivni sukobi mogu osmisliti u lekciji "Paralelogrami"?',
+  'mindmate.defaultSuggestion1':
+    'Koji se kognitivni sukobi mogu osmisliti u lekciji "Paralelogrami"?',
   'mindmate.defaultSuggestion10': 'Kako provoditi situacijsku nastavu u učionici povijesti?',
-  'mindmate.defaultSuggestion11': 'Na koje sigurnosne probleme treba obratiti pozornost u nastavi fizike?',
-  'mindmate.defaultSuggestion12': 'Kako osmisliti zadatke koji zadovoljavaju kognitivne razine učenika?',
-  'mindmate.defaultSuggestion2': 'Molim vas pomozite mi da generiram dizajn instrukcija za "Disanje".',
+  'mindmate.defaultSuggestion11':
+    'Na koje sigurnosne probleme treba obratiti pozornost u nastavi fizike?',
+  'mindmate.defaultSuggestion12':
+    'Kako osmisliti zadatke koji zadovoljavaju kognitivne razine učenika?',
+  'mindmate.defaultSuggestion2':
+    'Molim vas pomozite mi da generiram dizajn instrukcija za "Disanje".',
   'mindmate.defaultSuggestion3': 'Koje zablude učenici imaju o gravitaciji?',
   'mindmate.defaultSuggestion4': 'Kako osmisliti učinkovit grupni razred kooperativnog učenja?',
   'mindmate.defaultSuggestion5': 'Kako poboljšati znanstvene istraživačke sposobnosti učenika?',
-  'mindmate.defaultSuggestion6': 'Koje su neke od inovativnih metoda za poučavanje kineskog čitanja u osnovnoj školi?',
-  'mindmate.defaultSuggestion7': 'Kako nastavu matematičkih pojmova povezati sa životnom stvarnošću?',
+  'mindmate.defaultSuggestion6':
+    'Koje su neke od inovativnih metoda za poučavanje kineskog čitanja u osnovnoj školi?',
+  'mindmate.defaultSuggestion7':
+    'Kako nastavu matematičkih pojmova povezati sa životnom stvarnošću?',
   'mindmate.defaultSuggestion8': 'Kako kod učenika razviti vještine kritičkog mišljenja?',
   'mindmate.defaultSuggestion9': 'Koje su učinkovite strategije za poučavanje engleskog slušanja?',
   'mindmate.canvasSuggestion1': 'Kako ovaj dijagram podučavate učenicima?',
@@ -105,10 +129,12 @@ export default {
   'mindmate.input.attachFile': 'Učitajte slike, Word, PDF ili PPT',
   'mindmate.input.dropHint': 'Otpustite za učitavanje datoteke',
   'mindmate.input.unsupportedFile': 'Podržava samo slike, Word, PDF ili PPT',
-  'mindmate.input.docNotSupported': 'Format .doc još nije podržan. Pretvorite datoteku u .docx prije učitavanja.',
+  'mindmate.input.docNotSupported':
+    'Format .doc još nije podržan. Pretvorite datoteku u .docx prije učitavanja.',
   'mindmate.input.fileTooLarge': 'Datoteka je prevelika, maksimalna veličina je {limit}MB',
   'mindmate.input.placeholder': 'Unesite svoje pitanje',
-  'mindmate.input.canvasPlaceholder': 'Ako postavljate pitanja o ikonama, prebacite se na informacije o ikonama "Uključi".',
+  'mindmate.input.canvasPlaceholder':
+    'Ako postavljate pitanja o ikonama, prebacite se na informacije o ikonama "Uključi".',
   'mindmate.newChat': 'Novi razgovor',
   'mindmate.goHome': 'Povratak na početnu stranicu MindMate',
   'mindmate.otherModules': 'Ostali funkcionalni moduli',
@@ -121,16 +147,26 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'Ovo je dijagram.',
-  'mindmate.diagramContext.purpose.circle_map': 'Kružni dijagrami koriste se za razvijanje asocijacija oko središnje riječi.',
-  'mindmate.diagramContext.purpose.bubble_map': 'Mjehurasti grafikoni koriste se za opisivanje karakteristika objekta.',
-  'mindmate.diagramContext.purpose.double_bubble_map': 'Dijagrami s dvostrukim mjehurićima koriste se za usporedbu sličnosti i razlika između dviju stvari.',
-  'mindmate.diagramContext.purpose.tree_map': 'Dijagrami stabla koriste se za klasificiranje stvari prema kriteriju.',
-  'mindmate.diagramContext.purpose.brace_map': 'Dijagrami zagrada koriste se za rastavljanje cjeline na sastavne dijelove.',
-  'mindmate.diagramContext.purpose.flow_map': 'Dijagrami toka koriste se za popis koraka procesa u nizu.',
-  'mindmate.diagramContext.purpose.multi_flow_map': 'Složeni dijagrami toka koriste se za analizu uzroka i posljedica događaja.',
-  'mindmate.diagramContext.purpose.bridge_map': 'Dijagram premošćivanja koristi se za ilustraciju odnosa pomoću skupa analogija.',
-  'mindmate.diagramContext.purpose.concept_map': 'Konceptne mape koriste se za organiziranje koncepata i odnosa između pojmova u strukture znanja.',
-  'mindmate.diagramContext.purpose.mindmap': 'Mentalne karte koriste se za širenje središnje teme prema van.',
+  'mindmate.diagramContext.purpose.circle_map':
+    'Kružni dijagrami koriste se za razvijanje asocijacija oko središnje riječi.',
+  'mindmate.diagramContext.purpose.bubble_map':
+    'Mjehurasti grafikoni koriste se za opisivanje karakteristika objekta.',
+  'mindmate.diagramContext.purpose.double_bubble_map':
+    'Dijagrami s dvostrukim mjehurićima koriste se za usporedbu sličnosti i razlika između dviju stvari.',
+  'mindmate.diagramContext.purpose.tree_map':
+    'Dijagrami stabla koriste se za klasificiranje stvari prema kriteriju.',
+  'mindmate.diagramContext.purpose.brace_map':
+    'Dijagrami zagrada koriste se za rastavljanje cjeline na sastavne dijelove.',
+  'mindmate.diagramContext.purpose.flow_map':
+    'Dijagrami toka koriste se za popis koraka procesa u nizu.',
+  'mindmate.diagramContext.purpose.multi_flow_map':
+    'Složeni dijagrami toka koriste se za analizu uzroka i posljedica događaja.',
+  'mindmate.diagramContext.purpose.bridge_map':
+    'Dijagram premošćivanja koristi se za ilustraciju odnosa pomoću skupa analogija.',
+  'mindmate.diagramContext.purpose.concept_map':
+    'Konceptne mape koriste se za organiziranje koncepata i odnosa između pojmova u strukture znanja.',
+  'mindmate.diagramContext.purpose.mindmap':
+    'Mentalne karte koriste se za širenje središnje teme prema van.',
   'mindmate.diagramContext.field.center': 'Središnja riječ: {text}',
   'mindmate.diagramContext.field.topic': 'Predmet: {text}',
   'mindmate.diagramContext.field.whole': 'Ukupno: {text}',
@@ -160,13 +196,17 @@ export default {
   'mindmate.openInCanvas': 'Uredi na platnu',
   'mindmate.openCanvasFailed': 'Nije moguće otvoriti kartu u platnu.',
   'mindmate.openCanvasLoginRequired': 'Prvo se prijavite prije otvaranja karte u platnu.',
-  'mindmate.openCanvasNoLibraryId': 'Karta nije spremljena u galeriju. Prvo se prijavite i pokušajte ponovno.',
-  'mindmate.openCanvasSaveRetry': 'Karta se nije uspjela automatski spremiti u galeriju. Molimo regenerirajte; ako i dalje ne uspije, obratite se administratoru.',
+  'mindmate.openCanvasNoLibraryId':
+    'Karta nije spremljena u galeriju. Prvo se prijavite i pokušajte ponovno.',
+  'mindmate.openCanvasSaveRetry':
+    'Karta se nije uspjela automatski spremiti u galeriju. Molimo regenerirajte; ako i dalje ne uspije, obratite se administratoru.',
   'mindmate.openCanvasSwitchTitle': 'Promijeni kartu',
-  'mindmate.openCanvasSwitchBody': 'Otvoriti "{target}" na platnu? Trenutno platno je "{current}". Nespremljene izmjene na trenutnom platnu mogu se izgubiti.',
+  'mindmate.openCanvasSwitchBody':
+    'Otvoriti "{target}" na platnu? Trenutno platno je "{current}". Nespremljene izmjene na trenutnom platnu mogu se izgubiti.',
   'mindmate.openCanvasSwitchOk': 'Otvoriti',
   'mindmate.diagramLibraryFull': 'Galerija je puna, izbrišite stare slike i pokušajte ponovno.',
-  'mindmate.diagramPreviewExpired': 'Privremeni pregled slike izbrisan je iz predmemorije preglednika. Kliknite ovu obavijest ili "Uredi u Canvas" u nastavku da biste otvorili kartu.',
+  'mindmate.diagramPreviewExpired':
+    'Privremeni pregled slike izbrisan je iz predmemorije preglednika. Kliknite ovu obavijest ili "Uredi u Canvas" u nastavku da biste otvorili kartu.',
   'mindmate.tooltip.copy': 'kopirati',
   'mindmate.tooltip.dislike': 'nagaziti',
   'mindmate.tooltip.edit': 'urediti',
@@ -175,16 +215,22 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'udio',
   'mindmate.exportWordTemplate': 'Izvoz Word predloška',
-  'mindmate.tooltip.exportWordTemplate': 'Izvezite prema predlošku dizajna nastave u učionici za razvoj razmišljanja Pekinškog normalnog sveučilišta',
+  'mindmate.tooltip.exportWordTemplate':
+    'Izvezite prema predlošku dizajna nastave u učionici za razvoj razmišljanja Pekinškog normalnog sveučilišta',
   'mindmate.exportWordTemplateOk': 'Instructional Design Word je izvezen',
-  'mindmate.exportWordTemplateStarted': 'Dizajn instrukcija Word se generira i automatski će se preuzeti nakon završetka (možete napustiti ovu stranicu)',
+  'mindmate.exportWordTemplateStarted':
+    'Dizajn instrukcija Word se generira i automatski će se preuzeti nakon završetka (možete napustiti ovu stranicu)',
   'mindmate.exportWordTemplateFail': 'Izvoz Word predloška nije uspio, pokušajte ponovo',
-  'mindmate.exportWordTemplateFailNotFlagged': 'Ovaj se odgovor ne može izvesti kao Wordov predložak',
+  'mindmate.exportWordTemplateFailNotFlagged':
+    'Ovaj se odgovor ne može izvesti kao Wordov predložak',
   'mindmate.exportWordTemplateFailTooLarge': 'Sadržaj dizajna uputa je predug i ne može se izvesti',
-  'mindmate.exportWordTemplateFailNetwork': 'Mrežna nepravilnost, preuzimanje Worda nije dovršeno, pokušajte ponovno',
-  'mindmate.exportWordTemplateFailServer': 'Poslužitelj nije uspio generirati Word, pokušajte ponovno kasnije.',
+  'mindmate.exportWordTemplateFailNetwork':
+    'Mrežna nepravilnost, preuzimanje Worda nije dovršeno, pokušajte ponovno',
+  'mindmate.exportWordTemplateFailServer':
+    'Poslužitelj nije uspio generirati Word, pokušajte ponovno kasnije.',
   'mindmate.convertToDocument': 'Pretvori u dokument',
-  'mindmate.tooltip.convertToDocument': 'Spremite ovaj odgovor kao Word i uključite ga u proizvode za istraživanje',
+  'mindmate.tooltip.convertToDocument':
+    'Spremite ovaj odgovor kao Word i uključite ga u proizvode za istraživanje',
   'mindmate.convertToDocumentOk': 'Već uključeni proizvodi',
   'mindmate.untitled': 'neimenovana sesija',
   'mindmate.greetMorning': 'Dobro jutro, učiteljice {name}',
@@ -192,7 +238,8 @@ export default {
   'mindmate.greetEvening': 'Dobro veče, učiteljice {name}',
   'mindmate.welcomeLead': 'Ja sam {agentName}, vaš partner u nastavi i istraživanju',
   'mindmate.welcome': '{username} Bok, ja sam {agentName}, vaš partner u nastavi i istraživanju',
-  'mindmate.welcomeSubtitle': 'AI virtualna platforma za asistente u nastavi i istraživanju potiče razmišljanje bilo kada i bilo gdje',
+  'mindmate.welcomeSubtitle':
+    'AI virtualna platforma za asistente u nastavi i istraživanju potiče razmišljanje bilo kada i bilo gdje',
   'aiBrainstorm.bridgeAnalogy': 'analogne riječi',
   'aiBrainstorm.bridgeSource': 'izvorna riječ',
   'aiBrainstorm.cancel': 'Otkazati',
@@ -203,14 +250,16 @@ export default {
   'aiBrainstorm.error.couldNotGenerateBranches': 'Generiranje grane nije uspjelo',
   'aiBrainstorm.error.createDiagramFirst': 'Prvo izradite ikonu',
   'aiBrainstorm.error.enterTopicText': 'Unesite tekst za čvor teme',
-  'aiBrainstorm.error.replacePlaceholder': 'Unesite stvarnu temu da biste zamijenili zadani tekst rezerviranog mjesta',
+  'aiBrainstorm.error.replacePlaceholder':
+    'Unesite stvarnu temu da biste zamijenili zadani tekst rezerviranog mjesta',
   'aiBrainstorm.fallbackTopicA': 'Tema A',
   'aiBrainstorm.fallbackTopicB': 'Tema B',
   'aiBrainstorm.finish': 'Završiti',
   'aiBrainstorm.generatingIdeas': 'Generiranje ideja...',
   'aiBrainstorm.generatingProgress': 'Generiranje... {count} primljeno',
   'aiBrainstorm.helpDimension': 'Može se odabrati samo 1 dimenzija, kliknite "Dalje" za nastavak.',
-  'aiBrainstorm.helpFinish': 'Kliknite za odabir čvora. Nakon što je odabir dovršen, kliknite ispod "Završi" da biste ga dodali ikoni.',
+  'aiBrainstorm.helpFinish':
+    'Kliknite za odabir čvora. Nakon što je odabir dovršen, kliknite ispod "Završi" da biste ga dodali ikoni.',
   'aiBrainstorm.helpNext': 'Odaberite čvor i kliknite "Dalje" za generiranje čvora sljedeće faze.',
   'aiBrainstorm.history.replaceAddNodes': 'Zamijeni/dodaj čvorove',
   'aiBrainstorm.loadMore': 'učitati više',
@@ -258,7 +307,8 @@ export default {
   'mindmate.shareSheet.messageCount': '{n}',
   'mindmate.shareSheet.highlighted': 'Dodano je esenciji',
   'mindmate.shareSheet.qrLabel': 'QR kod web stranice',
-  'mindmate.shareSheet.qrHint': 'Skenirajte QR kod za pristup platformi za podučavanje i istraživanje',
+  'mindmate.shareSheet.qrHint':
+    'Skenirajte QR kod za pristup platformi za podučavanje i istraživanje',
   'mindmate.shareSheet.platform': 'Matt Teaching and Research Platform',
   'mindmate.shareSheet.imageAttachment': '[slika]',
   'mindmate.shareSheet.imageNamed': '[Slika] {name}',
@@ -268,7 +318,8 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'mapa uma',
   'rootConceptModal.addBranchAria': 'dodati granu',
   'rootConceptModal.addBranchTooltip': 'Dodajte granu znanja (ne ponavljajte postojeće)',
-  'rootConceptModal.helpFooter': 'Svaka kartica odgovara grani znanja; koncepti mogu biti unakrsno povezani s korijenskim konceptima i drugim granama u dijagramu. Povlačenjem na platno automatski ćete ga povezati s korijenskim konceptom.',
+  'rootConceptModal.helpFooter':
+    'Svaka kartica odgovara grani znanja; koncepti mogu biti unakrsno povezani s korijenskim konceptima i drugim granama u dijagramu. Povlačenjem na platno automatski ćete ga povezati s korijenskim konceptom.',
   'rootConceptModal.splittingLoading': 'Grananje znanja i generiranje koncepata...',
   'rootConceptModal.tabTitleRoot': 'Koncept korijena: {text}',
   'rootConceptModal.title': 'koncept korijena',
@@ -278,7 +329,8 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'Pridružite se seminaru na kampusu',
   'mindmate.collabJoinPublicSeminar': 'Pridružite se javnom seminaru',
   'mindmate.collabStartSession': 'Započnite seminar',
-  'mindmate.collabStartSessionHint': 'Odaberite jedan od povijesnih razgovora i birajte između kampusa ili javnih prostora.',
+  'mindmate.collabStartSessionHint':
+    'Odaberite jedan od povijesnih razgovora i birajte između kampusa ili javnih prostora.',
   'mindmate.collabStartSessionScope': 'Opseg seminara',
   'mindmate.collabStartSessionOrg': 'U kampusu',
   'mindmate.collabStartSessionPublic': 'javnost',
@@ -288,7 +340,8 @@ export default {
   'mindmate.collabLaunchOrg': 'Pokrenuo nastavni i istraživački sastanak na kampusu',
   'mindmate.collabLaunchNetwork': 'Pokrenuti javnu nastavnu i istraživačku konferenciju',
   'mindmate.collabLaunchTooltip': 'Pokrenite nastavni i istraživački sastanak',
-  'mindmate.collabLaunchHistoryHint': 'Trenutačni razgovor bit će snimljen kao povijest grupnog razgovora i vidljiv članovima.',
+  'mindmate.collabLaunchHistoryHint':
+    'Trenutačni razgovor bit će snimljen kao povijest grupnog razgovora i vidljiv članovima.',
   'mindmate.collabChatroomBadge': 'Model nastavno-istraživačke konferencije',
   'mindmate.collabSeminarOrg': 'Nastavni i istraživački sastanak na kampusu',
   'mindmate.collabSeminarPublic': 'javna nastavna i istraživačka udruga',
@@ -308,21 +361,27 @@ export default {
   'mindmate.seminarConsentAgree': 'Pristajem na pridruživanje',
   'mindmate.seminarConsentDecline': 'Još se ne pridružujem',
   'mindmate.collabPokeSomeone': 'kolega',
-  'mindmate.collabPokeSent': 'Ako ga kliknete, primit ćete podsjetnik kada druga strana dođe na mrežu.',
-  'mindmate.collabPokeOffline': 'Druga strana trenutno nije na mreži. Pokušano je slanje podsjetnika.',
+  'mindmate.collabPokeSent':
+    'Ako ga kliknete, primit ćete podsjetnik kada druga strana dođe na mrežu.',
+  'mindmate.collabPokeOffline':
+    'Druga strana trenutno nije na mreži. Pokušano je slanje podsjetnika.',
   'mindmate.collabPokeFailed': 'Probijanje nije uspjelo, pokušajte ponovno kasnije',
-  'mindmate.collabInputPlaceholder': 'Pošaljite poruku ili postavite pitanje umjetnoj inteligenciji koristeći {\'@\'}MindMate…',
+  'mindmate.collabInputPlaceholder':
+    "Pošaljite poruku ili postavite pitanje umjetnoj inteligenciji koristeći {'@'}MindMate…",
   'mindmate.collabRecipientTabsLabel': 'objekt poruke',
   'mindmate.collabRecipientAll': 'svi',
   'mindmate.collabInputPlaceholderMindmate': 'Postavite AI pitanja...',
   'mindmate.collabInputPlaceholderAll': 'Pošalji poruku, vidljivo samo nastavnicima...',
-  'mindmate.collabInputPlaceholderSeminar': 'Pošaljite poruku ili {\'@\'}{agentName}',
-  'mindmate.collabInputHint': 'Obične poruke vidljive su samo nastavnicima; {\'@\'}MindMate će pokrenuti AI odgovore (isti kontekst razgovora)',
+  'mindmate.collabInputPlaceholderSeminar': "Pošaljite poruku ili {'@'}{agentName}",
+  'mindmate.collabInputHint':
+    "Obične poruke vidljive su samo nastavnicima; {'@'}MindMate će pokrenuti AI odgovore (isti kontekst razgovora)",
   'mindmate.collabSharedPanelTitle': 'Uključite se u nastavno-istraživačku udrugu',
-  'mindmate.collabSharedCodeHint': 'Unesite pozivni kod (xxx-xxx) da biste se pridružili MindMate seminaru druge strane.',
+  'mindmate.collabSharedCodeHint':
+    'Unesite pozivni kod (xxx-xxx) da biste se pridružili MindMate seminaru druge strane.',
   'mindmate.collabStartOrg': 'Pokrenite sobu u kampusu',
   'mindmate.collabStartNetwork': 'Pokrenite i podijelite pozivne kodove',
-  'mindmate.collabJoinByCode': 'Unesite 6-znamenkasti pozivni kod za pridruživanje zajedničkoj MindMate sobi.',
+  'mindmate.collabJoinByCode':
+    'Unesite 6-znamenkasti pozivni kod za pridruživanje zajedničkoj MindMate sobi.',
   'mindmate.collabParticipants': 'ljudi online',
   'mindmate.collabNoOrgSessions': 'Trenutno nema aktivnih soba u kampusu',
   'mindmate.collabStarted': 'Stvorena je soba za suradnju',
@@ -352,7 +411,8 @@ export default {
   'mindmate.collabConnectionLost': 'Veza sa seminarom je prekinuta',
   'mindmate.collabConnectionClosed': 'veza zatvorena',
   'mindmate.collabConnectionClosedReason': 'Veza sa seminarom prekinuta: {reason}',
-  'mindmate.collabReconnectFailed': 'Nije moguće ponovno se povezati sa seminarom, osvježite stranicu i pokušajte ponovno',
+  'mindmate.collabReconnectFailed':
+    'Nije moguće ponovno se povezati sa seminarom, osvježite stranicu i pokušajte ponovno',
   'mindmate.collabErrorRoomClosed': 'Seminar je završio, a poruka nije poslana',
   'mindmate.collabErrorRateLimit': 'Poslano prebrzo, pokušajte ponovno kasnije',
   'mindmate.collabErrorContentTooLong': 'Poruka je predugačka, skratite je i pokušajte ponovno.',
@@ -377,7 +437,8 @@ export default {
   'mindmate.collabSavedRenamed': 'preimenovana',
   'mindmate.collabSavedRenameFailed': 'Preimenovanje nije uspjelo, pokušajte ponovno kasnije',
   'mindmate.collabSavedDeleteTitle': 'Izbriši seminar',
-  'mindmate.collabSavedDeleteConfirm': 'Jeste li sigurni da želite izbrisati ovaj seminar? Ova se radnja ne može poništiti.',
+  'mindmate.collabSavedDeleteConfirm':
+    'Jeste li sigurni da želite izbrisati ovaj seminar? Ova se radnja ne može poništiti.',
   'mindmate.collabSavedDeleted': 'Izbrisano',
   'mindmate.collabSavedDeleteFailed': 'Brisanje nije uspjelo, pokušajte ponovno kasnije',
   'mindmate.collabSavedPinFailed': 'Nije moguće ažurirati PIN, pokušajte ponovno kasnije.',
@@ -388,7 +449,9 @@ export default {
   'mindmate.home.modeDialogue': 'Započnite razgovor',
   'mindmate.home.modeSeminar': 'Grupna chat rasprava',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
-  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.home.seminarDemoShortLabel': 'Demo',
+  'mindmate.seminarDemo.readonly':
+    'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Unesite temu seminara',
   'mindmate.home.seminarSuggestLabel': 'Možete započeti ovako:',
   'mindmate.home.seminarSuggestStart': 'Pokrenite nastavu i istraživanje na kampusu',
@@ -414,8 +477,10 @@ export default {
   'mindmate.home.brief.participants': 'Sudionici',
   'mindmate.home.brief.visibilityOrg': 'Nastava i istraživanje na kampusu',
   'mindmate.home.brief.visibilityNetwork': 'Međuškolska nastava i istraživanje',
-  'mindmate.home.brief.orgHint': 'Članovi škole ne moraju se složiti. Jednom kada se uključe, pojavljivat će se izravno u međusobnom podučavanju i istraživanju povijesti.',
-  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint':
+    'Članovi škole ne moraju se složiti. Jednom kada se uključe, pojavljivat će se izravno u međusobnom podučavanju i istraživanju povijesti.',
+  'mindmate.home.brief.networkHint':
+    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'Još nema dodjele uloga',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'Nema odgovarajućih osoba',
@@ -434,19 +499,26 @@ export default {
   'mindmate.home.brief.orgSearch': 'Organizacija pretraživanja',
   'mindmate.home.brief.orgSelectAll': 'Odaberite sve',
   'mindmate.home.brief.orgClearAll': 'Jasan',
-  'mindmate.home.brief.orgInviteHint': 'Pregledajte druge organizacije i označite okvir s pozivnicom nastavnika te se pridružite nakon što druga strana pristane.',
-  'mindmate.home.brief.orgListEmpty': 'Trenutno nema organizacija za filtriranje, pokušajte ponovno kasnije.',
-  'mindmate.home.brief.phoneInviteHint': 'Unesite registrirani broj mobilnog telefona druge strane za pretraživanje i provjeru pozivnice. Druga strana se slaže pridružiti.',
-  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.orgInviteHint':
+    'Pregledajte druge organizacije i označite okvir s pozivnicom nastavnika te se pridružite nakon što druga strana pristane.',
+  'mindmate.home.brief.orgListEmpty':
+    'Trenutno nema organizacija za filtriranje, pokušajte ponovno kasnije.',
+  'mindmate.home.brief.phoneInviteHint':
+    'Unesite registrirani broj mobilnog telefona druge strane za pretraživanje i provjeru pozivnice. Druga strana se slaže pridružiti.',
+  'mindmate.home.brief.inviteCodeHint':
+    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'Generirajte pozivni kod',
   'mindmate.home.brief.inviteCodeRefresh': 'Promijenite još jednu',
   'mindmate.home.brief.inviteCopyMessage': 'Kopirajte tekst pozivnice',
-  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText':
+    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'Tekst pozivnice je kopiran',
-  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart':
+    'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'Odaberite članove',
   'mindmate.home.brief.memberSelected': '{count} selected',
-  'mindmate.home.brief.memberSelectedEmpty': 'S lijeve strane odaberite članove koje želite pozvati',
+  'mindmate.home.brief.memberSelectedEmpty':
+    'S lijeve strane odaberite članove koje želite pozvati',
   'mindmate.home.brief.memberYou': 'ja',
   'mindmate.home.brief.phonePlaceholder': 'Unesite svoj 11-znamenkasti broj mobilnog telefona',
   'mindmate.home.brief.phoneSearch': 'Pronaći',
@@ -460,7 +532,8 @@ export default {
   'mindmate.home.brief.roleAssign': 'Dodjela uloga',
   'mindmate.home.brief.role.leader': 'Vođa tima',
   'mindmate.home.brief.transferLeaderTitle': 'Vođa prijenosnog tima',
-  'mindmate.home.brief.transferLeaderConfirm': 'Želite li potvrditi prijenos vođe tima u "{name}"? Nakon prijenosa izgubit ćete prava prekidanja seminara, mijenjanja uloga i uklanjanja članova.',
+  'mindmate.home.brief.transferLeaderConfirm':
+    'Želite li potvrditi prijenos vođe tima u "{name}"? Nakon prijenosa izgubit ćete prava prekidanja seminara, mijenjanja uloga i uklanjanja članova.',
   'mindmate.home.brief.role.leadPrep': 'glavna pričuvna osoba',
   'mindmate.home.brief.role.coPrep': 'Navijač',
   'mindmate.home.brief.role.expert': 'stručnjak',
@@ -475,7 +548,8 @@ export default {
   'mindmate.home.brief.resources': 'Priprema resursa',
   'mindmate.home.brief.optional': 'Neobavezno',
   'mindmate.home.brief.more': 'Više postavki',
-  'mindmate.home.brief.resourceHint': 'Možete učitati dokumente ili slike kao što su nastavni materijali, teorijski materijali, materijali slučaja itd.',
+  'mindmate.home.brief.resourceHint':
+    'Možete učitati dokumente ili slike kao što su nastavni materijali, teorijski materijali, materijali slučaja itd.',
   'mindmate.home.brief.upload': 'Učitaj datoteke',
   'mindmate.home.brief.skipResources': 'Još se ne prenosi',
   'mindmate.home.brief.open': 'Počnite podučavati i istraživati',
@@ -484,11 +558,13 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'Prvo ispunite: {parts}',
   'mindmate.home.memberDialogTitle': 'Odaberite nastavnike koji sudjeluju',
-  'mindmate.home.memberDialogHint': 'Nakon odabira kolega, formirajte nastavnu i istraživačku grupu i pozovite ih da sudjeluju na ovom seminaru na kampusu.',
+  'mindmate.home.memberDialogHint':
+    'Nakon odabira kolega, formirajte nastavnu i istraživačku grupu i pozovite ih da sudjeluju na ovom seminaru na kampusu.',
   'mindmate.home.memberDialogConfirm': 'Formirati nastavno-istraživačku grupu',
   'mindmate.home.memberDialogEmpty': 'Nema kolega za pozivanje',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint':
+    'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'Dodaj u',
   'mindmate.home.groupInfo': 'Informacije o grupi',
   'mindmate.taskPane.members': 'član',
@@ -499,7 +575,8 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'Traži članove',
   'mindmate.highlights.title': 'Suština grupe',
-  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint':
+    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'Grupne esencije još nema',
   'mindmate.highlights.pin': 'Postavite kao esencija',
   'mindmate.highlights.added': 'Već sam se pridružio grupi essence',
@@ -509,7 +586,8 @@ export default {
   'mindmate.highlights.filterMine': 'postavio sam {n}',
   'mindmate.highlights.locate': 'Pronađite mjesto za chat',
   'mindmate.highlights.createdBy': 'Stvoreno iz · {name}',
-  'mindmate.highlights.removeHint': 'Samo vlasnici grupa i administratori nastave i istraživanja mogu ukloniti bitne poruke',
+  'mindmate.highlights.removeHint':
+    'Samo vlasnici grupa i administratori nastave i istraživanja mogu ukloniti bitne poruke',
   'mindmate.highlights.noticeSetOwn': 'Vaša je poruka postavljena kao istaknuta poruka',
   'mindmate.highlights.noticeSetOther': 'Poruka {name} postavljena je kao istaknuta poruka',
   'mindmate.highlights.noticeCancelOwn': 'Vaša istaknuta poruka je poništena.',
@@ -524,13 +602,15 @@ export default {
   'mindmate.home.renameSeminarSaved': 'Ažuriran je naziv nastavno-znanstvene udruge',
   'mindmate.home.renameSeminarFailed': 'Nije moguće ažurirati naziv nastavnog seminara',
   'mindmate.home.inviteDialogTitle': 'Poziv na sudjelovanje u seminaru',
-  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint':
+    'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'Kopiraj vezu pozivnice',
   'mindmate.home.inviteCopyCode': 'Kopirajte pozivni kod',
   'mindmate.home.inviteCopied': 'Veza pozivnice je kopirana',
   'mindmate.home.inviteCodeCopied': 'Pozivni kod je kopiran',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint': 'Učitajte pozadinske materijale koji se dijele za ovaj seminar kako bi ih svi u prostoriji mogli vidjeti.',
+  'mindmate.folder.hint':
+    'Učitajte pozadinske materijale koji se dijele za ovaj seminar kako bi ih svi u prostoriji mogli vidjeti.',
   'mindmate.folder.upload': 'Učitaj datoteke',
   'mindmate.folder.uploaded': 'Dodani su zajednički resursi',
   'mindmate.shelf.archive': 'Arhiva',
@@ -546,9 +626,12 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} je uklonio "{title}" iz proizvoda',
   'mindmate.shelf.noticeRemovedResourceOwn': 'Uklonili ste "{title}" iz resursa',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} je uklonio "{title}" iz resursa',
-  'mindmate.seminar.spectatorLead': 'Promatrate i učite. Možete gledati rasprave, otvarati materijale i spremati slike drugih ljudi na vlastito platno.',
-  'mindmate.seminar.spectatorLimit': 'Ne mogu govoriti, odgovarati, prenositi, preuzimati, citirati ili pozivati.',
-  'mindmate.seminar.spectatorFiles': 'Može se otvoriti za gledanje, ali se ne može preuzeti ili mijenjati.',
+  'mindmate.seminar.spectatorLead':
+    'Promatrate i učite. Možete gledati rasprave, otvarati materijale i spremati slike drugih ljudi na vlastito platno.',
+  'mindmate.seminar.spectatorLimit':
+    'Ne mogu govoriti, odgovarati, prenositi, preuzimati, citirati ili pozivati.',
+  'mindmate.seminar.spectatorFiles':
+    'Može se otvoriti za gledanje, ali se ne može preuzeti ili mijenjati.',
   'mindmate.highlights.export': 'udio',
   'mindmate.highlights.exportAll': 'Podijeli sve',
   'mindmate.highlights.exportPick': 'Odaberite dijeljenje',
@@ -587,10 +670,12 @@ export default {
   'mindmate.artifacts.diagramFallback': 'MindGraph grafikon',
   'mindmate.docViewer.title': 'Pregled dokumenta',
   'mindmate.docViewer.download': 'preuzeti',
-  'mindmate.docViewer.unsupported': 'Ovaj format datoteke trenutno ne podržava mrežni pregled, preuzmite ga i pogledajte.',
+  'mindmate.docViewer.unsupported':
+    'Ovaj format datoteke trenutno ne podržava mrežni pregled, preuzmite ga i pogledajte.',
   'mindmate.docViewer.loadFailed': 'Nije moguće otvoriti datoteku',
   'mindmate.docViewer.converting': 'Pretvaranje dokumenta za čitanje...',
-  'mindmate.docViewer.convertFailed': 'Pretvorba dokumenta nije uspjela, pokušajte ponovno kasnije ili preuzmite i pogledajte',
+  'mindmate.docViewer.convertFailed':
+    'Pretvorba dokumenta nije uspjela, pokušajte ponovno kasnije ili preuzmite i pogledajte',
   'mindmate.docViewer.cite': 'Citat',
   'mindmate.docViewer.cited': 'Okvir za unos je dodan i bit će uključen prilikom slanja.',
   'mindmate.docViewer.fullscreen': 'preko cijelog ekrana',
@@ -602,14 +687,17 @@ export default {
   'mindmate.folder.pin': 'pričvrstiti na vrh',
   'mindmate.folder.unpin': 'Otkvači',
   'mindmate.folder.delete': 'izbrisati',
-  'mindmate.folder.deleteConfirm': 'Jeste li sigurni da želite izbrisati "{name}"? Ne može se vratiti nakon brisanja.',
+  'mindmate.folder.deleteConfirm':
+    'Jeste li sigurni da želite izbrisati "{name}"? Ne može se vratiti nakon brisanja.',
   'mindmate.composer.more': 'Više',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint': 'Unesite upute za generiranje mentalne mape, kao što je: usporedite s dvostrukim mjehurićnim grafikonom...',
+  'mindmate.composer.mindgraphHint':
+    'Unesite upute za generiranje mentalne mape, kao što je: usporedite s dvostrukim mjehurićnim grafikonom...',
   'mindmate.composer.mindmateTagHint': 'Sljedeća poruka bit će poslana na MindMate',
   'mindmate.composer.voice': 'snimanje intervjua',
   'mindmate.composer.voiceMessage': 'Držite za govor',
-  'mindmate.composer.voiceHoldSend': 'Otpustite za slanje, prijeđite prstom prema gore za odustajanje',
+  'mindmate.composer.voiceHoldSend':
+    'Otpustite za slanje, prijeđite prstom prema gore za odustajanje',
   'mindmate.composer.voiceHoldCancel': 'Podignite prst da biste otkazali slanje',
   'mindmate.composer.voiceSend': 'Pošalji glas',
   'mindmate.composer.voiceCancel': 'Otkaži snimanje',
@@ -618,7 +706,8 @@ export default {
   'mindmate.composer.voiceFailed': 'Nije moguće koristiti mikrofon',
   'mindmate.faceChat.title': 'Snimajte izvanmrežno učenje i istraživanje licem u lice',
   'mindmate.faceChat.subtitle': 'Identificirajte kolege koji govore i podijelite zapise intervjua',
-  'mindmate.faceChat.scenes': 'Prikladno za sastanke nastavnih i istraživačkih grupa, seminare za pripremu lekcija te slušanje i evaluaciju predavanja',
+  'mindmate.faceChat.scenes':
+    'Prikladno za sastanke nastavnih i istraživačkih grupa, seminare za pripremu lekcija te slušanje i evaluaciju predavanja',
   'mindmate.faceChat.start': 'Započnite snimanje',
   'mindmate.faceChat.generate': 'Generiraj sažetak',
   'mindmate.faceChat.saveFailed': 'Nije moguće spremiti povijest intervjua',
@@ -713,14 +802,16 @@ export default {
   'mindmate.summary.collapse': 'zatvoriti',
   'mindmate.summary.share': 'Dijeli kao sliku',
   'mindmate.summary.kept': 'Već ostavljeno na ovom stroju',
-  'mindmate.summary.editHint': 'Svaki stupac se može mijenjati nakon generiranja. U izdanim zapisnicima neće se pojaviti prazni stupci.',
+  'mindmate.summary.editHint':
+    'Svaki stupac se može mijenjati nakon generiranja. U izdanim zapisnicima neće se pojaviti prazni stupci.',
   'mindmate.summary.pickHint': 'Odaberite raspon poruka koje želite uključiti u zapisnik',
   'mindmate.summary.allHint': 'Sažmi sve poruke u ovom razgovoru',
   'mindmate.summary.sinceHint': 'Samo skup novih poruka od izdavanja zadnje minute',
   'mindmate.summary.highlightsHint': 'Samo skupne poruke označene kao bitne',
   'mindmate.summary.partHint': 'Ručno odaberite poruke koje želite uključiti',
   'mindmate.summary.previewTitle': 'Pregled minuta',
-  'mindmate.summary.previewHint': 'Svaki se stupac može kliknuti za uređivanje, a zatim odabrati odredište nakon unošenja izmjena.',
+  'mindmate.summary.previewHint':
+    'Svaki se stupac može kliknuti za uređivanje, a zatim odabrati odredište nakon unošenja izmjena.',
   'mindmate.summary.covered': 'Vrijeme pokrivanja',
   'mindmate.summary.range': 'djelokrug',
   'mindmate.summary.edit': 'urediti',
@@ -743,19 +834,23 @@ export default {
   'mindmate.summary.host': 'domaćin',
   'mindmate.summary.shareShort': 'udio',
   'mindmate.summary.export': 'Izvoz',
-  'mindmate.summary.prompt': 'Napišite sažetak razgovora na temelju bilješki o raspravi u nastavku, uključujući zaključke, neslaganja i obaveze. Ispisuje se samo tekst sažetka.',
+  'mindmate.summary.prompt':
+    'Napišite sažetak razgovora na temelju bilješki o raspravi u nastavku, uključujući zaključke, neslaganja i obaveze. Ispisuje se samo tekst sažetka.',
   'mindmate.composer.summary': 'Sažetak razgovora',
   'mindmate.composer.mindgraphPrompt': 'Molimo organizirajte ovu raspravu u mentalnu mapu.',
-  'mindmate.composer.summaryPrompt': 'Sažeti dosadašnje istraživanje: zaključke, razlike i obaveze.',
+  'mindmate.composer.summaryPrompt':
+    'Sažeti dosadašnje istraživanje: zaključke, razlike i obaveze.',
   'mindmate.composer.trace': 'Analiza tragova suradnje',
-  'mindmate.composer.tracePrompt': 'Napravite kolaborativnu analizu tragova na temelju dosadašnje rasprave: označite što su svi podijelili, gdje su razlike, razumijevanja koja su zajedno izgrađena i pitanja koja još nisu riješena.',
+  'mindmate.composer.tracePrompt':
+    'Napravite kolaborativnu analizu tragova na temelju dosadašnje rasprave: označite što su svi podijelili, gdje su razlike, razumijevanja koja su zajedno izgrađena i pitanja koja još nisu riješena.',
   'mindmate.composer.agents': 'agent',
   'mindmate.composer.plugins': 'plug-in',
   'mindmate.group.membersAdded': 'Pozvani da se pridružite seminaru',
   'mindmate.group.membersAddFailed': 'Nije moguće dodati člana',
   'mindmate.group.roleUpdateFailed': 'Nije moguće promijeniti ulogu',
   'mindmate.group.memberRemoveFailed': 'Ne mogu ukloniti člana',
-  'aiModel.inlineRecTooltip': 'Nakon uređivanja čvora pritisnite Tab za dobivanje preporuka umjetne inteligencije',
+  'aiModel.inlineRecTooltip':
+    'Nakon uređivanja čvora pritisnite Tab za dobivanje preporuka umjetne inteligencije',
   'aiModel.tabRecBadge': 'Preporuka kartice',
   'nodePalette.bridgeAnalogy': 'analogne riječi',
   'nodePalette.bridgeSource': 'izvorna riječ',
@@ -767,14 +862,16 @@ export default {
   'nodePalette.error.couldNotGenerateBranches': 'Generiranje grane nije uspjelo',
   'nodePalette.error.createDiagramFirst': 'Prvo izradite ikonu',
   'nodePalette.error.enterTopicText': 'Unesite tekst za čvor teme',
-  'nodePalette.error.replacePlaceholder': 'Unesite stvarnu temu da biste zamijenili zadani tekst rezerviranog mjesta',
+  'nodePalette.error.replacePlaceholder':
+    'Unesite stvarnu temu da biste zamijenili zadani tekst rezerviranog mjesta',
   'nodePalette.fallbackTopicA': 'Tema A',
   'nodePalette.fallbackTopicB': 'Tema B',
   'nodePalette.finish': 'Završiti',
   'nodePalette.generatingIdeas': 'Generiranje ideja...',
   'nodePalette.generatingProgress': 'Generiranje... {count} primljeno',
   'nodePalette.helpDimension': 'Može se odabrati samo 1 dimenzija, kliknite "Dalje" za nastavak.',
-  'nodePalette.helpFinish': 'Kliknite za odabir čvora. Nakon što je odabir dovršen, kliknite ispod "Završi" da biste ga dodali ikoni.',
+  'nodePalette.helpFinish':
+    'Kliknite za odabir čvora. Nakon što je odabir dovršen, kliknite ispod "Završi" da biste ga dodali ikoni.',
   'nodePalette.helpNext': 'Odaberite čvor i kliknite "Dalje" za generiranje čvora sljedeće faze.',
   'nodePalette.history.replaceAddNodes': 'Zamijeni/dodaj čvorove',
   'nodePalette.loadMore': 'učitati više',

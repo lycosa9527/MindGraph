@@ -83,9 +83,17 @@ function fullItem(row: TeacherDiagramRecord) {
 }
 
 function folderItem(folder: TeacherFolderRecord, diagrams: TeacherDiagramRecord[]) {
+  const style =
+    folder.style === 'orange' ||
+    folder.style === 'green' ||
+    folder.style === 'purple' ||
+    folder.style === 'teal'
+      ? folder.style
+      : 'blue'
   return {
     id: folder.id,
     name: folder.name,
+    style,
     sort_order: folder.sort_order,
     diagram_count: diagrams.filter((row) => row.folder_id === folder.id).length,
     created_at: folder.created_at,
@@ -218,9 +226,17 @@ async function createFolder(init?: RequestInit): Promise<Response> {
   }
   const folders = await listFolderRecords()
   const stamp = nowIso()
+  const style =
+    payload.style === 'orange' ||
+    payload.style === 'green' ||
+    payload.style === 'purple' ||
+    payload.style === 'teal'
+      ? payload.style
+      : 'blue'
   const record: TeacherFolderRecord = {
     id: newId(),
     name,
+    style,
     sort_order: folders.reduce((max, folder) => Math.max(max, folder.sort_order), 0) + 1,
     created_at: stamp,
     updated_at: stamp,
@@ -237,10 +253,23 @@ async function renameFolder(id: string, init?: RequestInit): Promise<Response> {
   }
   const payload = await readJson(init)
   const name = typeof payload.name === 'string' ? payload.name.trim() : ''
-  if (!name) {
-    return jsonResponse({ detail: 'Folder name required' }, 400)
+  const style =
+    payload.style === 'orange' ||
+    payload.style === 'green' ||
+    payload.style === 'purple' ||
+    payload.style === 'teal' ||
+    payload.style === 'blue'
+      ? payload.style
+      : ''
+  if (!name && !style) {
+    return jsonResponse({ detail: 'Folder name or style required' }, 400)
   }
-  const next = { ...current, name, updated_at: nowIso() }
+  const next = {
+    ...current,
+    name: name || current.name,
+    style: style || current.style || 'blue',
+    updated_at: nowIso(),
+  }
   await putFolderRecord(next)
   return jsonResponse(folderItem(next, await listDiagramRecords()))
 }

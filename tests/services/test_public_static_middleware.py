@@ -276,6 +276,12 @@ def test_gzip_skips_seminar_preview_path() -> None:
     assert gzip_skips_path("/api/mindmate/seminar/background-files/abc/content") is False
 
 
+def test_gzip_skips_library_learning_sheet_file_path() -> None:
+    """Saved learning-sheet downloads have no .pdf suffix but still return file bytes."""
+    assert gzip_skips_path("/api/library-learning-sheets/abc/file") is True
+    assert gzip_skips_path("/api/library-learning-sheets") is False
+
+
 def test_selective_gzip_middleware_skips_seminar_preview() -> None:
     """Seminar Office/PDF preview must not be gzipped without Content-Encoding."""
     client = TestClient(_app_with_selective_gzip())

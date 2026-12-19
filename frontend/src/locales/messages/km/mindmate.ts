@@ -24,13 +24,17 @@ export default {
   'aiModel.relationshipsBadge': 'ទំនាក់ទំនង',
   'aiModel.relationshipsTooltip': 'អូស និងទម្លាក់បន្ទាត់គោលគំនិត ដើម្បីបង្កើតទំនាក់ទំនង',
   'aiModel.tabFocusBadge': 'ការផ្តោតអារម្មណ៍ផ្ទាំង',
-  'aiModel.tabFocusTooltip': 'ចុចថេប ខណៈពេលកែសម្រួលសំណួរផ្តោតអារម្មណ៍; បន្ទាប់មកប្រើគ្រាប់ចុចលេខនៅខាងក្រោមជាមួយ − / = ជម្មើសជំនួស',
+  'aiModel.tabFocusTooltip':
+    'ចុចថេប ខណៈពេលកែសម្រួលសំណួរផ្តោតអារម្មណ៍; បន្ទាប់មកប្រើគ្រាប់ចុចលេខនៅខាងក្រោមជាមួយ − / = ជម្មើសជំនួស',
   'aiModel.tabFocusQuestionBadge': 'បញ្ហាផ្តោតលើផ្ទាំង',
-  'aiModel.conceptMapFocusQuestionTabTooltip': 'នៅពេលជ្រើសរើស ឬកែសម្រួលសំណួរផ្តោតអារម្មណ៍៖ ចុចថេប ដើម្បីអនុវត្តការត្រួតពិនិត្យ AI (ដំបូងអ្នកត្រូវតែសរសេរសំណួរផ្តោតជាមួយនឹងខ្លឹមសារសំខាន់ៗ ហើយចូល)។',
+  'aiModel.conceptMapFocusQuestionTabTooltip':
+    'នៅពេលជ្រើសរើស ឬកែសម្រួលសំណួរផ្តោតអារម្មណ៍៖ ចុចថេប ដើម្បីអនុវត្តការត្រួតពិនិត្យ AI (ដំបូងអ្នកត្រូវតែសរសេរសំណួរផ្តោតជាមួយនឹងខ្លឹមសារសំខាន់ៗ ហើយចូល)។',
   'aiModel.tabContentRecBadge': 'ការណែនាំមាតិកាផ្ទាំង',
   'aiModel.tabRelationshipRecBadge': 'ការណែនាំទំនាក់ទំនងផ្ទាំង',
-  'aiModel.conceptMapConceptTabTooltip': 'របៀបកែសម្រួល (គោលគំនិតតែឯង)៖ ចុចផ្ទាំងសម្រាប់ពាក្យជំនួស (ប្រធានបទដែលបានសរសេររួចហើយ)។',
-  'aiModel.conceptMapRelationshipTabTooltip': 'របៀបកែសម្រួល ឬជាមួយគំនិតដែលមានខ្សែដែលបានជ្រើសរើស (របៀបជ្រើសរើស): ចុចថេបសម្រាប់ជម្រើសជំនួសស្លាកទំនាក់ទំនង។',
+  'aiModel.conceptMapConceptTabTooltip':
+    'របៀបកែសម្រួល (គោលគំនិតតែឯង)៖ ចុចផ្ទាំងសម្រាប់ពាក្យជំនួស (ប្រធានបទដែលបានសរសេររួចហើយ)។',
+  'aiModel.conceptMapRelationshipTabTooltip':
+    'របៀបកែសម្រួល ឬជាមួយគំនិតដែលមានខ្សែដែលបានជ្រើសរើស (របៀបជ្រើសរើស): ចុចថេបសម្រាប់ជម្រើសជំនួសស្លាកទំនាក់ទំនង។',
   'aiModel.tooltip.clickDeselect': 'ចុចដើម្បីដកការជ្រើសរើស {name}',
   'aiModel.tooltip.clickSelect': 'ចុចដើម្បីជ្រើសរើស {name}',
   'aiModel.tooltip.clickSwitch': 'ចុចដើម្បីប្តូរទៅលទ្ធផល {name}',
@@ -39,7 +43,8 @@ export default {
   'aiModel.tooltip.showingResult': 'បច្ចុប្បន្នកំពុងបង្ហាញលទ្ធផល {name}',
   'aiModel.hostPickBadgeTooltip': 'ម្ចាស់ផ្ទះកំពុងកែសម្រួលកំណែរូបភាពនៃគំរូនេះ (ទិដ្ឋភាពគំរូច្រើន)',
   'aiModel.hostPickBadgeAria': 'ម្ចាស់ផ្ទះកំពុងប្រើ {name} កែសម្រួល',
-  'autoComplete.conceptMapRealtime': 'ផែនទីគោលគំនិតប្រើប្រាស់ការផ្ដល់យោបល់ទំនាក់ទំនងតាមពេលវេលាជាក់ស្តែង សូមបង្កើតទំនាក់ទំនងដោយបង្កើតតំណភ្ជាប់',
+  'autoComplete.conceptMapRealtime':
+    'ផែនទីគោលគំនិតប្រើប្រាស់ការផ្ដល់យោបល់ទំនាក់ទំនងតាមពេលវេលាជាក់ស្តែង សូមបង្កើតទំនាក់ទំនងដោយបង្កើតតំណភ្ជាប់',
   'autoComplete.doubleBubbleNeedBothTopics': 'សូមបំពេញប្រធានបទខាងឆ្វេង និងខាងស្តាំ មុនពេលបង្កើត',
   'autoComplete.doubleBubbleTopicPair': '{left} និង {right}',
   'autoComplete.enterTopicFirst': 'សូមបញ្ចូលខ្លឹមសារប្រធានបទជាមុនសិន',
@@ -58,9 +63,11 @@ export default {
   'focusQuestion.cannotReadStream': 'មិនអាចអានស្ទ្រីមការណែនាំបានទេ។',
   'focusQuestion.confirm': 'បញ្ជាក់ និងបញ្ចូលផ្ទាំងក្រណាត់',
   'focusQuestion.emptyOwn': '(មិនទាន់ចូលទេ)',
-  'focusQuestion.help': 'សំណួរផ្តោតជាសំណួរជាក់លាក់ដែលផែនទីគំនិតព្យាយាមដោះស្រាយ ឬឆ្លើយ។ វាកំណត់ដែន និងវិសាលភាពនៃផែនទីគំនិត។ ឧទាហរណ៍ប្រសិនបើអ្នកបង្កើតផែនទីគំនិតអំពី "ទឹក" សំណួរផ្តោតអាចជា "តើវដ្តនៃទឹកនៅលើផែនដីគឺជាអ្វី?" ឬ "តើអ្វីជាលក្ខណៈសម្បត្តិរូបវន្តនៃទឹក?"',
+  'focusQuestion.help':
+    'សំណួរផ្តោតជាសំណួរជាក់លាក់ដែលផែនទីគំនិតព្យាយាមដោះស្រាយ ឬឆ្លើយ។ វាកំណត់ដែន និងវិសាលភាពនៃផែនទីគំនិត។ ឧទាហរណ៍ប្រសិនបើអ្នកបង្កើតផែនទីគំនិតអំពី "ទឹក" សំណួរផ្តោតអាចជា "តើវដ្តនៃទឹកនៅលើផែនដីគឺជាអ្វី?" ឬ "តើអ្វីជាលក្ខណៈសម្បត្តិរូបវន្តនៃទឹក?"',
   'focusQuestion.loadMoreFailed': 'បានបរាជ័យក្នុងការផ្ទុកបន្ថែមទៀត',
-  'focusQuestion.loginHint': 'ចូលដើម្បីប្រើ AI ដើម្បីពិនិត្យមើលបញ្ហាផ្តោតអារម្មណ៍ និងទទួលបានការណែនាំ។ អ្នកនៅតែអាចបញ្ចូលសំណួររបស់អ្នកជាមុន ហើយចូលទៅផ្ទាំងក្រណាត់ដោយផ្ទាល់។',
+  'focusQuestion.loginHint':
+    'ចូលដើម្បីប្រើ AI ដើម្បីពិនិត្យមើលបញ្ហាផ្តោតអារម្មណ៍ និងទទួលបានការណែនាំ។ អ្នកនៅតែអាចបញ្ចូលសំណួររបស់អ្នកជាមុន ហើយចូលទៅផ្ទាំងក្រណាត់ដោយផ្ទាល់។',
   'focusQuestion.needValidate': 'សូមបំពេញការធ្វើតេស្តជាមុន ឬជ្រើសរើសរំលង AI',
   'focusQuestion.networkError': 'កំហុសបណ្តាញ',
   'focusQuestion.noResult': 'គ្មានលទ្ធផល',
@@ -76,8 +83,10 @@ export default {
   'focusQuestion.validate': 'ការត្រួតពិនិត្យ AI',
   'focusQuestion.validationRequestFailed': 'សំណើផ្ទៀងផ្ទាត់បានបរាជ័យ',
   'focusQuestion.weakLabel': 'បរាជ័យ',
-  'mindmate.backupServerNotice': 'មានបញ្ហាជាមួយម៉ាស៊ីនមេសារចម្បង ហើយវាត្រូវបានប្តូរទៅម៉ាស៊ីនមេបម្រុងទុក។ សូមត្រលប់មកវិញក្នុងរយៈពេលពីរបីនាទី ដើម្បីទាញយកការសន្ទនាដើមរបស់អ្នក។',
-  'mindmate.mainServerDownRetry': 'ម៉ាស៊ីនមេផ្ញើសារសំខាន់ប្រហែលជាមិនអាចប្រើបានទេ។ សូមព្យាយាមម្តងទៀត ហើយម៉ាស៊ីនមេបម្រុងទុកនឹងត្រូវបានប្រើដោយស្វ័យប្រវត្តិ។',
+  'mindmate.backupServerNotice':
+    'មានបញ្ហាជាមួយម៉ាស៊ីនមេសារចម្បង ហើយវាត្រូវបានប្តូរទៅម៉ាស៊ីនមេបម្រុងទុក។ សូមត្រលប់មកវិញក្នុងរយៈពេលពីរបីនាទី ដើម្បីទាញយកការសន្ទនាដើមរបស់អ្នក។',
+  'mindmate.mainServerDownRetry':
+    'ម៉ាស៊ីនមេផ្ញើសារសំខាន់ប្រហែលជាមិនអាចប្រើបានទេ។ សូមព្យាយាមម្តងទៀត ហើយម៉ាស៊ីនមេបម្រុងទុកនឹងត្រូវបានប្រើដោយស្វ័យប្រវត្តិ។',
   'mindmate.backupServerFailed': 'ម៉ាស៊ីនមេបម្រុងទុកក៏មិនបានបញ្ចប់ការឆ្លើយតបដែរ។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។',
   'mindmate.networkRetry': 'ភាពមិនប្រក្រតីនៃបណ្តាញ សូមពិនិត្យមើលបណ្តាញ ហើយព្យាយាមម្តងទៀត។',
   'mindmate.replyCutOff': 'ការឆ្លើយតបត្រូវបានរំខាន សូមព្យាយាមម្តងទៀត។',
@@ -91,10 +100,12 @@ export default {
   'mindmate.defaultSuggestion3': 'តើ​សិស្ស​មាន​ការ​យល់​ខុស​អ្វី​ខ្លះ​អំពី​ទំនាញ​ផែនដី?',
   'mindmate.defaultSuggestion4': 'តើធ្វើដូចម្តេចដើម្បីរៀបចំថ្នាក់រៀនសហការជាក្រុមប្រកបដោយប្រសិទ្ធភាព?',
   'mindmate.defaultSuggestion5': 'តើធ្វើដូចម្តេចដើម្បីកែលម្អសមត្ថភាពស៊ើបអង្កេតវិទ្យាសាស្ត្ររបស់សិស្ស?',
-  'mindmate.defaultSuggestion6': 'តើ​មាន​វិធីសាស្ត្រ​ច្នៃប្រឌិត​អ្វីខ្លះ​សម្រាប់​ការ​បង្រៀន​អាន​ភាសា​ចិន​នៅ​ថ្នាក់​បឋមសិក្សា?',
+  'mindmate.defaultSuggestion6':
+    'តើ​មាន​វិធីសាស្ត្រ​ច្នៃប្រឌិត​អ្វីខ្លះ​សម្រាប់​ការ​បង្រៀន​អាន​ភាសា​ចិន​នៅ​ថ្នាក់​បឋមសិក្សា?',
   'mindmate.defaultSuggestion7': 'តើធ្វើដូចម្តេចដើម្បីភ្ជាប់ការបង្រៀននៃគំនិតគណិតវិទ្យាជាមួយការពិតនៃជីវិត?',
   'mindmate.defaultSuggestion8': 'តើធ្វើដូចម្តេចដើម្បីអភិវឌ្ឍជំនាញការគិតរិះគន់របស់សិស្ស?',
-  'mindmate.defaultSuggestion9': 'តើ​មាន​យុទ្ធសាស្ត្រ​អ្វី​ខ្លះ​ដែល​មាន​ប្រសិទ្ធភាព​សម្រាប់​ការ​បង្រៀន​ការ​ស្តាប់​ភាសា​អង់គ្លេស?',
+  'mindmate.defaultSuggestion9':
+    'តើ​មាន​យុទ្ធសាស្ត្រ​អ្វី​ខ្លះ​ដែល​មាន​ប្រសិទ្ធភាព​សម្រាប់​ការ​បង្រៀន​ការ​ស្តាប់​ភាសា​អង់គ្លេស?',
   'mindmate.canvasSuggestion1': 'តើអ្នកបង្រៀនដ្យាក្រាមនេះដល់សិស្សដោយរបៀបណា?',
   'mindmate.canvasSuggestion2': 'តើតំណភ្ជាប់ការបង្រៀនអ្វីខ្លះអាចត្រូវបានរចនាជាមួយដ្យាក្រាមនេះ?',
   'mindmate.canvasSuggestion3': 'វាយតម្លៃរូបភាពនេះ។',
@@ -105,7 +116,8 @@ export default {
   'mindmate.input.attachFile': 'បង្ហោះរូបភាព Word, PDF ឬ PPT',
   'mindmate.input.dropHint': 'ចេញដើម្បីផ្ទុកឡើងឯកសារ',
   'mindmate.input.unsupportedFile': 'គាំទ្រតែរូបភាព Word, PDF ឬ PPT ប៉ុណ្ណោះ។',
-  'mindmate.input.docNotSupported': 'ទម្រង់ .doc មិន​ត្រូវ​បាន​គាំទ្រ​នៅ​ឡើយ​ទេ។ សូមបំប្លែងឯកសារទៅជា .docx មុនពេលផ្ទុកឡើង។',
+  'mindmate.input.docNotSupported':
+    'ទម្រង់ .doc មិន​ត្រូវ​បាន​គាំទ្រ​នៅ​ឡើយ​ទេ។ សូមបំប្លែងឯកសារទៅជា .docx មុនពេលផ្ទុកឡើង។',
   'mindmate.input.fileTooLarge': 'ឯកសារមានទំហំធំពេក ទំហំអតិបរមាគឺ {limit}MB',
   'mindmate.input.placeholder': 'សូមបញ្ចូលសំណួររបស់អ្នក។',
   'mindmate.input.canvasPlaceholder': 'ប្រសិនបើអ្នកសួរសំណួរអំពីរូបតំណាង សូមប្តូរទៅព័ត៌មានរូបតំណាង "រួមបញ្ចូល"។',
@@ -123,13 +135,20 @@ export default {
   'mindmate.diagramContext.purpose.generic': 'នេះគឺជាដ្យាក្រាម។',
   'mindmate.diagramContext.purpose.circle_map': 'ដ្យាក្រាមរង្វង់ត្រូវបានប្រើដើម្បីបង្កើតទំនាក់ទំនងជុំវិញពាក្យកណ្តាល។',
   'mindmate.diagramContext.purpose.bubble_map': 'គំនូសតាងពពុះត្រូវបានប្រើដើម្បីពិពណ៌នាអំពីលក្ខណៈរបស់វត្ថុមួយ។',
-  'mindmate.diagramContext.purpose.double_bubble_map': 'គំនូសតាងពពុះទ្វេត្រូវបានប្រើដើម្បីប្រៀបធៀបភាពស្រដៀងគ្នា និងភាពខុសគ្នារវាងវត្ថុពីរ។',
-  'mindmate.diagramContext.purpose.tree_map': 'ដ្យាក្រាមមែកធាងត្រូវបានប្រើដើម្បីចាត់ថ្នាក់វត្ថុទៅតាមលក្ខណៈវិនិច្ឆ័យ។',
-  'mindmate.diagramContext.purpose.brace_map': 'ដ្យាក្រាមតង្កៀបត្រូវបានប្រើដើម្បីបំបែកទាំងមូលចូលទៅក្នុងផ្នែកសមាសភាគរបស់វា។',
-  'mindmate.diagramContext.purpose.flow_map': 'គំនូសតាងលំហូរត្រូវបានប្រើដើម្បីរាយបញ្ជីជំហាននៃដំណើរការតាមលំដាប់លំដោយ។',
-  'mindmate.diagramContext.purpose.multi_flow_map': 'គំនូសតាងលំហូរស្មុគស្មាញត្រូវបានប្រើដើម្បីវិភាគមូលហេតុ និងផលវិបាកនៃព្រឹត្តិការណ៍មួយ។',
-  'mindmate.diagramContext.purpose.bridge_map': 'ដ្យាក្រាមស្ពានត្រូវបានប្រើដើម្បីបង្ហាញពីទំនាក់ទំនងដោយប្រើប្រាស់សំណុំនៃភាពស្រដៀងគ្នា។',
-  'mindmate.diagramContext.purpose.concept_map': 'ផែនទីគំនិតត្រូវបានប្រើដើម្បីរៀបចំគំនិត និងទំនាក់ទំនងរវាងគំនិតទៅជារចនាសម្ព័ន្ធចំណេះដឹង។',
+  'mindmate.diagramContext.purpose.double_bubble_map':
+    'គំនូសតាងពពុះទ្វេត្រូវបានប្រើដើម្បីប្រៀបធៀបភាពស្រដៀងគ្នា និងភាពខុសគ្នារវាងវត្ថុពីរ។',
+  'mindmate.diagramContext.purpose.tree_map':
+    'ដ្យាក្រាមមែកធាងត្រូវបានប្រើដើម្បីចាត់ថ្នាក់វត្ថុទៅតាមលក្ខណៈវិនិច្ឆ័យ។',
+  'mindmate.diagramContext.purpose.brace_map':
+    'ដ្យាក្រាមតង្កៀបត្រូវបានប្រើដើម្បីបំបែកទាំងមូលចូលទៅក្នុងផ្នែកសមាសភាគរបស់វា។',
+  'mindmate.diagramContext.purpose.flow_map':
+    'គំនូសតាងលំហូរត្រូវបានប្រើដើម្បីរាយបញ្ជីជំហាននៃដំណើរការតាមលំដាប់លំដោយ។',
+  'mindmate.diagramContext.purpose.multi_flow_map':
+    'គំនូសតាងលំហូរស្មុគស្មាញត្រូវបានប្រើដើម្បីវិភាគមូលហេតុ និងផលវិបាកនៃព្រឹត្តិការណ៍មួយ។',
+  'mindmate.diagramContext.purpose.bridge_map':
+    'ដ្យាក្រាមស្ពានត្រូវបានប្រើដើម្បីបង្ហាញពីទំនាក់ទំនងដោយប្រើប្រាស់សំណុំនៃភាពស្រដៀងគ្នា។',
+  'mindmate.diagramContext.purpose.concept_map':
+    'ផែនទីគំនិតត្រូវបានប្រើដើម្បីរៀបចំគំនិត និងទំនាក់ទំនងរវាងគំនិតទៅជារចនាសម្ព័ន្ធចំណេះដឹង។',
   'mindmate.diagramContext.purpose.mindmap': 'ផែនទីគំនិតត្រូវបានប្រើដើម្បីពង្រីកខាងក្រៅពីប្រធានបទកណ្តាល។',
   'mindmate.diagramContext.field.center': 'ពាក្យកណ្តាល៖ {text}',
   'mindmate.diagramContext.field.topic': 'ប្រធានបទ៖ {text}',
@@ -161,12 +180,15 @@ export default {
   'mindmate.openCanvasFailed': 'មិនអាចបើកផែនទីក្នុងផ្ទាំងក្រណាត់បានទេ។',
   'mindmate.openCanvasLoginRequired': 'សូមចូលជាមុនសិន មុននឹងបើកផែនទីក្នុងផ្ទាំងក្រណាត់។',
   'mindmate.openCanvasNoLibraryId': 'ផែនទីមិនត្រូវបានរក្សាទុកក្នុងវិចិត្រសាលទេ។ សូមចូលជាមុន ហើយព្យាយាមម្តងទៀត។',
-  'mindmate.openCanvasSaveRetry': 'ផែនទីបានបរាជ័យក្នុងការរក្សាទុកដោយស្វ័យប្រវត្តិទៅក្នុងវិចិត្រសាល។ សូមបង្កើតឡើងវិញ; ប្រសិនបើវានៅតែបរាជ័យ សូមទាក់ទងអ្នកគ្រប់គ្រង។',
+  'mindmate.openCanvasSaveRetry':
+    'ផែនទីបានបរាជ័យក្នុងការរក្សាទុកដោយស្វ័យប្រវត្តិទៅក្នុងវិចិត្រសាល។ សូមបង្កើតឡើងវិញ; ប្រសិនបើវានៅតែបរាជ័យ សូមទាក់ទងអ្នកគ្រប់គ្រង។',
   'mindmate.openCanvasSwitchTitle': 'ប្តូរផែនទី',
-  'mindmate.openCanvasSwitchBody': 'បើក "{target}" នៅក្នុងផ្ទាំងក្រណាត់? ផ្ទាំងក្រណាត់បច្ចុប្បន្នគឺ "{current}" ។ ការកែប្រែដែលមិនបានរក្សាទុកនៅលើផ្ទាំងក្រណាត់បច្ចុប្បន្នអាចនឹងបាត់បង់។',
+  'mindmate.openCanvasSwitchBody':
+    'បើក "{target}" នៅក្នុងផ្ទាំងក្រណាត់? ផ្ទាំងក្រណាត់បច្ចុប្បន្នគឺ "{current}" ។ ការកែប្រែដែលមិនបានរក្សាទុកនៅលើផ្ទាំងក្រណាត់បច្ចុប្បន្នអាចនឹងបាត់បង់។',
   'mindmate.openCanvasSwitchOk': 'បើក',
   'mindmate.diagramLibraryFull': 'វិចិត្រសាលពេញហើយ សូមលុបរូបភាពចាស់ ហើយព្យាយាមម្តងទៀត។',
-  'mindmate.diagramPreviewExpired': 'រូបភាពមើលជាមុនបណ្តោះអាសន្នត្រូវបានសម្អាតចេញពីឃ្លាំងសម្ងាត់កម្មវិធីរុករក។ ចុចការជូនដំណឹងនេះ ឬ "កែសម្រួលក្នុងផ្ទាំងក្រណាត់" ខាងក្រោមដើម្បីបើកផែនទី។',
+  'mindmate.diagramPreviewExpired':
+    'រូបភាពមើលជាមុនបណ្តោះអាសន្នត្រូវបានសម្អាតចេញពីឃ្លាំងសម្ងាត់កម្មវិធីរុករក។ ចុចការជូនដំណឹងនេះ ឬ "កែសម្រួលក្នុងផ្ទាំងក្រណាត់" ខាងក្រោមដើម្បីបើកផែនទី។',
   'mindmate.tooltip.copy': 'ចម្លង',
   'mindmate.tooltip.dislike': 'បោះជំហានលើ',
   'mindmate.tooltip.edit': 'កែសម្រួល',
@@ -175,14 +197,17 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'ចែករំលែក',
   'mindmate.exportWordTemplate': 'នាំចេញគំរូពាក្យ',
-  'mindmate.tooltip.exportWordTemplate': 'នាំចេញយោងទៅតាមគំរូរចនាការបង្រៀនថ្នាក់រៀនរបស់សាកលវិទ្យាល័យ Beijing Normal',
+  'mindmate.tooltip.exportWordTemplate':
+    'នាំចេញយោងទៅតាមគំរូរចនាការបង្រៀនថ្នាក់រៀនរបស់សាកលវិទ្យាល័យ Beijing Normal',
   'mindmate.exportWordTemplateOk': 'ពាក្យរចនាបង្រៀនត្រូវបាននាំចេញ',
-  'mindmate.exportWordTemplateStarted': 'ការរចនាការបង្រៀន Word កំពុងត្រូវបានបង្កើត ហើយនឹងត្រូវបានទាញយកដោយស្វ័យប្រវត្តិបន្ទាប់ពីបញ្ចប់ (អ្នកអាចចាកចេញពីទំព័រនេះ)',
+  'mindmate.exportWordTemplateStarted':
+    'ការរចនាការបង្រៀន Word កំពុងត្រូវបានបង្កើត ហើយនឹងត្រូវបានទាញយកដោយស្វ័យប្រវត្តិបន្ទាប់ពីបញ្ចប់ (អ្នកអាចចាកចេញពីទំព័រនេះ)',
   'mindmate.exportWordTemplateFail': 'បរាជ័យក្នុងការនាំចេញគំរូ Word សូមព្យាយាមម្តងទៀត',
   'mindmate.exportWordTemplateFailNotFlagged': 'ការឆ្លើយតបនេះមិនអាចនាំចេញជាទម្រង់ Word បានទេ។',
   'mindmate.exportWordTemplateFailTooLarge': 'ខ្លឹមសារនៃការរចនាការបង្រៀនគឺវែងពេក ហើយមិនអាចនាំចេញបានទេ។',
   'mindmate.exportWordTemplateFailNetwork': 'បណ្តាញមិនប្រក្រតី ការទាញយក Word មិនបានបញ្ចប់ទេ សូមព្យាយាមម្តងទៀត',
-  'mindmate.exportWordTemplateFailServer': 'ម៉ាស៊ីនមេបានបរាជ័យក្នុងការបង្កើត Word សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។',
+  'mindmate.exportWordTemplateFailServer':
+    'ម៉ាស៊ីនមេបានបរាជ័យក្នុងការបង្កើត Word សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។',
   'mindmate.convertToDocument': 'បម្លែងទៅជាឯកសារ',
   'mindmate.tooltip.convertToDocument': 'រក្សាទុកការឆ្លើយតបនេះជា Word ហើយបញ្ចូលវាទៅក្នុងផលិតផលស្រាវជ្រាវ',
   'mindmate.convertToDocumentOk': 'រួមបញ្ចូលផលិតផលរួចហើយ',
@@ -210,7 +235,8 @@ export default {
   'aiBrainstorm.generatingIdeas': 'កំពុងបង្កើតគំនិត...',
   'aiBrainstorm.generatingProgress': 'កំពុងបង្កើត... {count} បានទទួល',
   'aiBrainstorm.helpDimension': 'មានតែវិមាត្រ 1 ប៉ុណ្ណោះដែលអាចជ្រើសរើសបាន សូមចុច "បន្ទាប់" ដើម្បីបន្ត។',
-  'aiBrainstorm.helpFinish': 'ចុចដើម្បីជ្រើសរើសថ្នាំង។ បន្ទាប់ពីការជ្រើសរើសត្រូវបានបញ្ចប់សូមចុច "Finish" ខាងក្រោមដើម្បីបន្ថែមវាទៅរូបតំណាង។',
+  'aiBrainstorm.helpFinish':
+    'ចុចដើម្បីជ្រើសរើសថ្នាំង។ បន្ទាប់ពីការជ្រើសរើសត្រូវបានបញ្ចប់សូមចុច "Finish" ខាងក្រោមដើម្បីបន្ថែមវាទៅរូបតំណាង។',
   'aiBrainstorm.helpNext': 'ជ្រើសរើសថ្នាំងហើយចុច "បន្ទាប់" ដើម្បីបង្កើតថ្នាំងដំណាក់កាលបន្ទាប់។',
   'aiBrainstorm.history.replaceAddNodes': 'ជំនួស/បន្ថែមថ្នាំង',
   'aiBrainstorm.loadMore': 'ផ្ទុកបន្ថែមទៀត',
@@ -268,7 +294,8 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'ផែនទីចិត្ត',
   'rootConceptModal.addBranchAria': 'បន្ថែមសាខា',
   'rootConceptModal.addBranchTooltip': 'បន្ថែម​សាខា​ចំណេះដឹង (កុំ​ធ្វើ​ឡើងវិញ​នូវ​សាខា​ដែលមានស្រាប់)',
-  'rootConceptModal.helpFooter': 'ផ្ទាំងនីមួយៗត្រូវគ្នាទៅនឹងផ្នែកចំណេះដឹង។ គោលគំនិតអាចត្រូវបានតភ្ជាប់ទៅគោលគំនិតឫសគល់ និងសាខាផ្សេងទៀតនៅក្នុងដ្យាក្រាម។ ការអូសវាទៅផ្ទាំងក្រណាត់នឹងភ្ជាប់វាដោយស្វ័យប្រវត្តិទៅនឹងគំនិតឫស។',
+  'rootConceptModal.helpFooter':
+    'ផ្ទាំងនីមួយៗត្រូវគ្នាទៅនឹងផ្នែកចំណេះដឹង។ គោលគំនិតអាចត្រូវបានតភ្ជាប់ទៅគោលគំនិតឫសគល់ និងសាខាផ្សេងទៀតនៅក្នុងដ្យាក្រាម។ ការអូសវាទៅផ្ទាំងក្រណាត់នឹងភ្ជាប់វាដោយស្វ័យប្រវត្តិទៅនឹងគំនិតឫស។',
   'rootConceptModal.splittingLoading': 'បណ្ដុះបណ្ដាលចំណេះដឹង និងបង្កើតគំនិត...',
   'rootConceptModal.tabTitleRoot': 'គោលគំនិតឫសគល់៖ {text}',
   'rootConceptModal.title': 'គំនិតឫស',
@@ -278,7 +305,8 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'ចូលរួមសិក្ខាសាលាក្នុងបរិវេណសាលា',
   'mindmate.collabJoinPublicSeminar': 'Join public seminar',
   'mindmate.collabStartSession': 'ចាប់ផ្តើមសិក្ខាសាលា',
-  'mindmate.collabStartSessionHint': 'ជ្រើសរើសការសន្ទនាជាប្រវត្តិសាស្ត្រមួយ ហើយជ្រើសរើសរវាងនៅបរិវេណសាលា ឬកន្លែងសាធារណៈ។',
+  'mindmate.collabStartSessionHint':
+    'ជ្រើសរើសការសន្ទនាជាប្រវត្តិសាស្ត្រមួយ ហើយជ្រើសរើសរវាងនៅបរិវេណសាលា ឬកន្លែងសាធារណៈ។',
   'mindmate.collabStartSessionScope': 'វិសាលភាពនៃសិក្ខាសាលា',
   'mindmate.collabStartSessionOrg': 'នៅក្នុងបរិវេណសាលា',
   'mindmate.collabStartSessionPublic': 'Public',
@@ -288,7 +316,8 @@ export default {
   'mindmate.collabLaunchOrg': 'បើកការប្រជុំបង្រៀន និងស្រាវជ្រាវក្នុងបរិវេណសាលា',
   'mindmate.collabLaunchNetwork': 'Start public chatroom',
   'mindmate.collabLaunchTooltip': 'ចាប់ផ្តើមការប្រជុំបង្រៀន និងស្រាវជ្រាវ',
-  'mindmate.collabLaunchHistoryHint': 'ការសន្ទនាបច្ចុប្បន្ននឹងត្រូវបានកត់ត្រាទុកជាប្រវត្តិជជែកជាក្រុម និងអាចមើលឃើញដោយសមាជិក។',
+  'mindmate.collabLaunchHistoryHint':
+    'ការសន្ទនាបច្ចុប្បន្ននឹងត្រូវបានកត់ត្រាទុកជាប្រវត្តិជជែកជាក្រុម និងអាចមើលឃើញដោយសមាជិក។',
   'mindmate.collabChatroomBadge': 'គំរូសន្និសីទការបង្រៀន និងស្រាវជ្រាវ',
   'mindmate.collabSeminarOrg': 'ការប្រជុំបង្រៀន និងស្រាវជ្រាវក្នុងបរិវេណសាលា',
   'mindmate.collabSeminarPublic': 'Public seminar',
@@ -309,17 +338,20 @@ export default {
   'mindmate.seminarConsentDecline': 'មិនទាន់ចូលរួមទេ។',
   'mindmate.collabPokeSomeone': 'មិត្តរួមការងារ',
   'mindmate.collabPokeSent': 'ប្រសិនបើអ្នកចុចវា អ្នកនឹងទទួលបានការរំលឹកនៅពេលដែលភាគីម្ខាងទៀតមកលើអ៊ីនធឺណិត។',
-  'mindmate.collabPokeOffline': 'បច្ចុប្បន្នភាគីម្ខាងទៀតមិនមានអ៊ីនធឺណិតទេ។ ការព្យាយាមមួយត្រូវបានធ្វើឡើងដើម្បីផ្ញើការរំលឹក។',
+  'mindmate.collabPokeOffline':
+    'បច្ចុប្បន្នភាគីម្ខាងទៀតមិនមានអ៊ីនធឺណិតទេ។ ការព្យាយាមមួយត្រូវបានធ្វើឡើងដើម្បីផ្ញើការរំលឹក។',
   'mindmate.collabPokeFailed': 'មិន​អាច​ចុច​បាន សូម​ព្យាយាម​ម្ដង​ទៀត​ពេល​ក្រោយ',
-  'mindmate.collabInputPlaceholder': 'ផ្ញើសារ ឬសួរសំណួរ AI ដោយប្រើ {\'@\'}MindMate…',
+  'mindmate.collabInputPlaceholder': "ផ្ញើសារ ឬសួរសំណួរ AI ដោយប្រើ {'@'}MindMate…",
   'mindmate.collabRecipientTabsLabel': 'វត្ថុសារ',
   'mindmate.collabRecipientAll': 'គ្រប់គ្នា',
   'mindmate.collabInputPlaceholderMindmate': 'សួរសំណួរ AI...',
   'mindmate.collabInputPlaceholderAll': 'ផ្ញើ​សារ​មើល​ឃើញ​តែ​គ្រូ…',
-  'mindmate.collabInputPlaceholderSeminar': 'ផ្ញើសារ ឬ {\'@\'}{agentName}',
-  'mindmate.collabInputHint': 'សារធម្មតាអាចមើលឃើញតែចំពោះគ្រូ។ {\'@\'}MindMate នឹងចាប់ផ្តើមការឆ្លើយតប AI (បរិបទនៃការសន្ទនាដូចគ្នា)',
+  'mindmate.collabInputPlaceholderSeminar': "ផ្ញើសារ ឬ {'@'}{agentName}",
+  'mindmate.collabInputHint':
+    "សារធម្មតាអាចមើលឃើញតែចំពោះគ្រូ។ {'@'}MindMate នឹងចាប់ផ្តើមការឆ្លើយតប AI (បរិបទនៃការសន្ទនាដូចគ្នា)",
   'mindmate.collabSharedPanelTitle': 'ចូលរួមជាមួយសមាគមបង្រៀន និងស្រាវជ្រាវ',
-  'mindmate.collabSharedCodeHint': 'បញ្ចូលលេខកូដអញ្ជើញ (xxx-xxx) ដើម្បីចូលរួមសិក្ខាសាលា MindMate របស់ភាគីម្ខាងទៀត។',
+  'mindmate.collabSharedCodeHint':
+    'បញ្ចូលលេខកូដអញ្ជើញ (xxx-xxx) ដើម្បីចូលរួមសិក្ខាសាលា MindMate របស់ភាគីម្ខាងទៀត។',
   'mindmate.collabStartOrg': 'ចាប់ផ្តើមបន្ទប់ក្នុងបរិវេណសាលា',
   'mindmate.collabStartNetwork': 'ចាប់ផ្តើម និងចែករំលែកលេខកូដអញ្ជើញ',
   'mindmate.collabJoinByCode': 'បញ្ចូលលេខកូដអញ្ជើញ 6 ខ្ទង់ ដើម្បីចូលរួមបន្ទប់ MindMate ដែលបានចែករំលែក។',
@@ -352,7 +384,8 @@ export default {
   'mindmate.collabConnectionLost': 'ការតភ្ជាប់ទៅសិក្ខាសាលាត្រូវបានផ្តាច់',
   'mindmate.collabConnectionClosed': 'ការតភ្ជាប់ត្រូវបានបិទ',
   'mindmate.collabConnectionClosedReason': 'ការតភ្ជាប់សិក្ខាសាលាបានបិទ៖ {reason}',
-  'mindmate.collabReconnectFailed': 'មិន​អាច​ភ្ជាប់​ទៅ​សិក្ខាសាលា​ឡើងវិញ​បាន​ទេ សូម​ផ្ទុក​ទំព័រ​ឡើងវិញ ហើយ​ព្យាយាម​ម្ដងទៀត។',
+  'mindmate.collabReconnectFailed':
+    'មិន​អាច​ភ្ជាប់​ទៅ​សិក្ខាសាលា​ឡើងវិញ​បាន​ទេ សូម​ផ្ទុក​ទំព័រ​ឡើងវិញ ហើយ​ព្យាយាម​ម្ដងទៀត។',
   'mindmate.collabErrorRoomClosed': 'សិក្ខាសាលាបានបញ្ចប់ហើយ សារមិនត្រូវបានផ្ញើទេ។',
   'mindmate.collabErrorRateLimit': 'បានផ្ញើលឿនពេក សូមព្យាយាមម្តងទៀតពេលក្រោយ',
   'mindmate.collabErrorContentTooLong': 'សារវែងពេក សូមបង្រួញវា ហើយព្យាយាមម្តងទៀត។',
@@ -388,7 +421,9 @@ export default {
   'mindmate.home.modeDialogue': 'ចាប់ផ្តើមការសន្ទនា',
   'mindmate.home.modeSeminar': 'ការពិភាក្សាជាក្រុម',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
-  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.home.seminarDemoShortLabel': 'Demo',
+  'mindmate.seminarDemo.readonly':
+    'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'បញ្ចូលប្រធានបទសិក្ខាសាលា',
   'mindmate.home.seminarSuggestLabel': 'អ្នកអាចចាប់ផ្តើមដូចនេះ៖',
   'mindmate.home.seminarSuggestStart': 'ចាប់ផ្តើមការបង្រៀន និងស្រាវជ្រាវក្នុងបរិវេណសាលា',
@@ -414,8 +449,10 @@ export default {
   'mindmate.home.brief.participants': 'អ្នកចូលរួម',
   'mindmate.home.brief.visibilityOrg': 'ការបង្រៀន និងស្រាវជ្រាវក្នុងបរិវេណសាលា',
   'mindmate.home.brief.visibilityNetwork': 'ការបង្រៀន និងស្រាវជ្រាវឆ្លងសាលា',
-  'mindmate.home.brief.orgHint': 'សមាជិកសាលាមិនចាំបាច់យល់ព្រមទេ។ នៅពេលបើក ពួកគេនឹងបង្ហាញដោយផ្ទាល់នៅក្នុងការបង្រៀន និងស្រាវជ្រាវប្រវត្តិសាស្ត្ររបស់គ្នាទៅវិញទៅមក។',
-  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint':
+    'សមាជិកសាលាមិនចាំបាច់យល់ព្រមទេ។ នៅពេលបើក ពួកគេនឹងបង្ហាញដោយផ្ទាល់នៅក្នុងការបង្រៀន និងស្រាវជ្រាវប្រវត្តិសាស្ត្ររបស់គ្នាទៅវិញទៅមក។',
+  'mindmate.home.brief.networkHint':
+    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'មិន​ទាន់​មាន​តួនាទី',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'គ្មានមនុស្សដែលត្រូវគ្នា។',
@@ -434,16 +471,21 @@ export default {
   'mindmate.home.brief.orgSearch': 'អង្គការស្វែងរក',
   'mindmate.home.brief.orgSelectAll': 'ជ្រើសរើសទាំងអស់។',
   'mindmate.home.brief.orgClearAll': 'ច្បាស់',
-  'mindmate.home.brief.orgInviteHint': 'ពិនិត្យស្ថាប័នផ្សេងទៀត ហើយពិនិត្យមើលប្រអប់អញ្ជើញគ្រូ ហើយចូលរួមបន្ទាប់ពីភាគីម្ខាងទៀតយល់ព្រម។',
+  'mindmate.home.brief.orgInviteHint':
+    'ពិនិត្យស្ថាប័នផ្សេងទៀត ហើយពិនិត្យមើលប្រអប់អញ្ជើញគ្រូ ហើយចូលរួមបន្ទាប់ពីភាគីម្ខាងទៀតយល់ព្រម។',
   'mindmate.home.brief.orgListEmpty': 'បច្ចុប្បន្នមិនមានស្ថាប័នណាមួយដែលត្រូវត្រងទេ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។',
-  'mindmate.home.brief.phoneInviteHint': 'បញ្ចូលលេខទូរស័ព្ទដែលបានចុះឈ្មោះរបស់ភាគីម្ខាងទៀត ដើម្បីស្វែងរក និងពិនិត្យមើលការអញ្ជើញ។ ភាគីម្ខាងទៀតយល់ព្រមចូលរួម។',
-  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.phoneInviteHint':
+    'បញ្ចូលលេខទូរស័ព្ទដែលបានចុះឈ្មោះរបស់ភាគីម្ខាងទៀត ដើម្បីស្វែងរក និងពិនិត្យមើលការអញ្ជើញ។ ភាគីម្ខាងទៀតយល់ព្រមចូលរួម។',
+  'mindmate.home.brief.inviteCodeHint':
+    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'បង្កើតលេខកូដអញ្ជើញ',
   'mindmate.home.brief.inviteCodeRefresh': 'ផ្លាស់ប្តូរមួយផ្សេងទៀត',
   'mindmate.home.brief.inviteCopyMessage': 'ចម្លងអត្ថបទអញ្ជើញ',
-  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText':
+    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'អត្ថបទ​អញ្ជើញ​ត្រូវ​បាន​ចម្លង',
-  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart':
+    'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'ជ្រើសរើសសមាជិក',
   'mindmate.home.brief.memberSelected': '{count} selected',
   'mindmate.home.brief.memberSelectedEmpty': 'ជ្រើសរើសសមាជិកដែលអ្នកចង់អញ្ជើញពីខាងឆ្វេង',
@@ -460,7 +502,8 @@ export default {
   'mindmate.home.brief.roleAssign': 'ការចាត់តាំងតួនាទី',
   'mindmate.home.brief.role.leader': 'ប្រធានក្រុម',
   'mindmate.home.brief.transferLeaderTitle': 'ផ្ទេរប្រធានក្រុម',
-  'mindmate.home.brief.transferLeaderConfirm': 'បញ្ជាក់ដើម្បីផ្ទេរប្រធានក្រុមទៅ "{name}"? បន្ទាប់ពីការផ្ទេរ អ្នកនឹងបាត់បង់សិទ្ធិក្នុងការបញ្ចប់សិក្ខាសាលា ផ្លាស់ប្តូរតួនាទី និងដកសមាជិកចេញ។',
+  'mindmate.home.brief.transferLeaderConfirm':
+    'បញ្ជាក់ដើម្បីផ្ទេរប្រធានក្រុមទៅ "{name}"? បន្ទាប់ពីការផ្ទេរ អ្នកនឹងបាត់បង់សិទ្ធិក្នុងការបញ្ចប់សិក្ខាសាលា ផ្លាស់ប្តូរតួនាទី និងដកសមាជិកចេញ។',
   'mindmate.home.brief.role.leadPrep': 'អ្នកបម្រុងទុកសំខាន់',
   'mindmate.home.brief.role.coPrep': 'អ្នកគាំទ្រ',
   'mindmate.home.brief.role.expert': 'អ្នកជំនាញ',
@@ -475,7 +518,8 @@ export default {
   'mindmate.home.brief.resources': 'ការរៀបចំធនធាន',
   'mindmate.home.brief.optional': 'ស្រេចចិត្ត',
   'mindmate.home.brief.more': 'ការកំណត់ច្រើនទៀត',
-  'mindmate.home.brief.resourceHint': 'អ្នកអាចបង្ហោះឯកសារ ឬរូបភាពដូចជា ឯកសារបង្រៀន សម្ភារៈទ្រឹស្តី ឯកសារករណីជាដើម។',
+  'mindmate.home.brief.resourceHint':
+    'អ្នកអាចបង្ហោះឯកសារ ឬរូបភាពដូចជា ឯកសារបង្រៀន សម្ភារៈទ្រឹស្តី ឯកសារករណីជាដើម។',
   'mindmate.home.brief.upload': 'ផ្ទុកឯកសារឡើង',
   'mindmate.home.brief.skipResources': 'មិន​ទាន់​បាន​បង្ហោះ',
   'mindmate.home.brief.open': 'ចាប់ផ្តើមការបង្រៀន និងស្រាវជ្រាវ',
@@ -484,11 +528,13 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'សូមបំពេញជាមុន៖ {parts}',
   'mindmate.home.memberDialogTitle': 'ជ្រើសរើសគ្រូដែលចូលរួម',
-  'mindmate.home.memberDialogHint': 'បន្ទាប់ពីជ្រើសរើសសហសេវិក បង្កើតក្រុមបង្រៀន និងស្រាវជ្រាវ ហើយអញ្ជើញពួកគេឱ្យចូលរួមក្នុងសិក្ខាសាលាក្នុងបរិវេណសាលានេះ។',
+  'mindmate.home.memberDialogHint':
+    'បន្ទាប់ពីជ្រើសរើសសហសេវិក បង្កើតក្រុមបង្រៀន និងស្រាវជ្រាវ ហើយអញ្ជើញពួកគេឱ្យចូលរួមក្នុងសិក្ខាសាលាក្នុងបរិវេណសាលានេះ។',
   'mindmate.home.memberDialogConfirm': 'បង្កើតក្រុមបង្រៀន និងស្រាវជ្រាវ',
   'mindmate.home.memberDialogEmpty': 'គ្មានមិត្តរួមការងារត្រូវអញ្ជើញទេ។',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint':
+    'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'បន្ថែមទៅ',
   'mindmate.home.groupInfo': 'ព័ត៌មានក្រុម',
   'mindmate.taskPane.members': 'សមាជិក',
@@ -499,7 +545,8 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'ស្វែងរកសមាជិក',
   'mindmate.highlights.title': 'ខ្លឹមសារនៃក្រុម',
-  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint':
+    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'មិនទាន់មានខ្លឹមសារនៃក្រុមនៅឡើយទេ',
   'mindmate.highlights.pin': 'កំណត់ជាខ្លឹមសារ',
   'mindmate.highlights.added': 'បាន​ចូល​រួម​ក្នុង​ក្រុម​ហើយ​',
@@ -509,7 +556,8 @@ export default {
   'mindmate.highlights.filterMine': 'ខ្ញុំបានកំណត់ {n}',
   'mindmate.highlights.locate': 'កំណត់ទីតាំងជជែក',
   'mindmate.highlights.createdBy': 'បង្កើតពី · {name}',
-  'mindmate.highlights.removeHint': 'មានតែម្ចាស់ក្រុម និងអ្នកគ្រប់គ្រងការបង្រៀន និងស្រាវជ្រាវប៉ុណ្ណោះដែលអាចលុបសារសំខាន់ៗចេញបាន។',
+  'mindmate.highlights.removeHint':
+    'មានតែម្ចាស់ក្រុម និងអ្នកគ្រប់គ្រងការបង្រៀន និងស្រាវជ្រាវប៉ុណ្ណោះដែលអាចលុបសារសំខាន់ៗចេញបាន។',
   'mindmate.highlights.noticeSetOwn': 'សាររបស់អ្នកត្រូវបានកំណត់ជាសារពិសេស',
   'mindmate.highlights.noticeSetOther': 'សាររបស់ {name} ត្រូវបានកំណត់ជាសារបន្លិច',
   'mindmate.highlights.noticeCancelOwn': 'សាររំលេចរបស់អ្នកត្រូវបានលុបចោល។',
@@ -524,13 +572,15 @@ export default {
   'mindmate.home.renameSeminarSaved': 'ឈ្មោះសមាគមបង្រៀន និងស្រាវជ្រាវត្រូវបានធ្វើបច្ចុប្បន្នភាព',
   'mindmate.home.renameSeminarFailed': 'មិនអាចធ្វើបច្ចុប្បន្នភាពឈ្មោះនៃសិក្ខាសាលាបង្រៀនបានទេ។',
   'mindmate.home.inviteDialogTitle': 'អញ្ជើញចូលរួមសិក្ខាសាលា',
-  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint':
+    'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'ចម្លងតំណអញ្ជើញ',
   'mindmate.home.inviteCopyCode': 'ចម្លងលេខកូដអញ្ជើញ',
   'mindmate.home.inviteCopied': 'បានចម្លងតំណអញ្ជើញ',
   'mindmate.home.inviteCodeCopied': 'លេខកូដអញ្ជើញត្រូវបានចម្លង',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint': 'ផ្ទុកឯកសារផ្ទៃខាងក្រោយដែលបានចែករំលែកសម្រាប់សិក្ខាសាលានេះ ដូច្នេះអ្នកគ្រប់គ្នានៅក្នុងបន្ទប់អាចមើលឃើញពួកគេ។',
+  'mindmate.folder.hint':
+    'ផ្ទុកឯកសារផ្ទៃខាងក្រោយដែលបានចែករំលែកសម្រាប់សិក្ខាសាលានេះ ដូច្នេះអ្នកគ្រប់គ្នានៅក្នុងបន្ទប់អាចមើលឃើញពួកគេ។',
   'mindmate.folder.upload': 'ផ្ទុកឯកសារឡើង',
   'mindmate.folder.uploaded': 'ធនធានដែលបានចែករំលែកត្រូវបានបន្ថែម',
   'mindmate.shelf.archive': 'បណ្ណសារ',
@@ -546,7 +596,8 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} បានដក "{title}" ចេញពីផលិតផល',
   'mindmate.shelf.noticeRemovedResourceOwn': 'អ្នកបានដក "{title}" ចេញពីធនធាន',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} បានដក "{title}" ចេញពីធនធាន',
-  'mindmate.seminar.spectatorLead': 'អ្នកសង្កេតនិងរៀន។ អ្នកអាចមើលការពិភាក្សា បើកឯកសារ និងរក្សាទុករូបភាពអ្នកដ៏ទៃទៅក្នុងផ្ទាំងក្រណាត់ផ្ទាល់ខ្លួនរបស់អ្នក។',
+  'mindmate.seminar.spectatorLead':
+    'អ្នកសង្កេតនិងរៀន។ អ្នកអាចមើលការពិភាក្សា បើកឯកសារ និងរក្សាទុករូបភាពអ្នកដ៏ទៃទៅក្នុងផ្ទាំងក្រណាត់ផ្ទាល់ខ្លួនរបស់អ្នក។',
   'mindmate.seminar.spectatorLimit': 'មិនអាចនិយាយ ឆ្លើយតប បង្ហោះ ទាញយក ដកស្រង់ ឬអញ្ជើញ។',
   'mindmate.seminar.spectatorFiles': 'វាអាចត្រូវបានបើកសម្រាប់មើល ប៉ុន្តែមិនអាចទាញយក ឬកែប្រែបានទេ។',
   'mindmate.highlights.export': 'ចែករំលែក',
@@ -602,7 +653,8 @@ export default {
   'mindmate.folder.pin': 'ខ្ទាស់ទៅកំពូល',
   'mindmate.folder.unpin': 'ដកខ្ទាស់',
   'mindmate.folder.delete': 'លុប',
-  'mindmate.folder.deleteConfirm': 'តើអ្នកប្រាកដថាចង់លុប "{name}" មែនទេ? វាមិនអាចស្ដារឡើងវិញបានទេបន្ទាប់ពីការលុប។',
+  'mindmate.folder.deleteConfirm':
+    'តើអ្នកប្រាកដថាចង់លុប "{name}" មែនទេ? វាមិនអាចស្ដារឡើងវិញបានទេបន្ទាប់ពីការលុប។',
   'mindmate.composer.more': 'ច្រើនទៀត',
   'mindmate.composer.mindgraph': 'MindGraph',
   'mindmate.composer.mindgraphHint': 'បញ្ចូលការណែនាំដើម្បីបង្កើតផែនទីគំនិត ដូចជា៖ ប្រៀបធៀបជាមួយគំនូសតាងពពុះទ្វេ...',
@@ -618,7 +670,8 @@ export default {
   'mindmate.composer.voiceFailed': 'មិនអាចប្រើមីក្រូហ្វូនបានទេ។',
   'mindmate.faceChat.title': 'កត់ត្រាការបង្រៀន និងស្រាវជ្រាវទល់មុខក្រៅបណ្តាញ',
   'mindmate.faceChat.subtitle': 'កំណត់អត្តសញ្ញាណមិត្តរួមការងារនិយាយ និងចែករំលែកកំណត់ត្រាសម្ភាសន៍',
-  'mindmate.faceChat.scenes': 'ស័ក្តិសមសម្រាប់ការប្រជុំជាក្រុម ការបង្រៀន និងស្រាវជ្រាវ សិក្ខាសាលារៀបចំមេរៀន និងការស្តាប់ និងវាយតម្លៃការបង្រៀន',
+  'mindmate.faceChat.scenes':
+    'ស័ក្តិសមសម្រាប់ការប្រជុំជាក្រុម ការបង្រៀន និងស្រាវជ្រាវ សិក្ខាសាលារៀបចំមេរៀន និងការស្តាប់ និងវាយតម្លៃការបង្រៀន',
   'mindmate.faceChat.start': 'ចាប់ផ្តើមថត',
   'mindmate.faceChat.generate': 'បង្កើតការសង្ខេប',
   'mindmate.faceChat.saveFailed': 'មិនអាចរក្សាទុកប្រវត្តិសម្ភាសន៍បានទេ។',
@@ -713,14 +766,16 @@ export default {
   'mindmate.summary.collapse': 'ជិត',
   'mindmate.summary.share': 'ចែករំលែកជារូបភាព',
   'mindmate.summary.kept': 'បានទុកនៅលើម៉ាស៊ីននេះរួចហើយ',
-  'mindmate.summary.editHint': 'ជួរនីមួយៗអាចត្រូវបានផ្លាស់ប្តូរបន្ទាប់ពីជំនាន់។ ជួរឈរទទេនឹងមិនបង្ហាញនៅក្នុងនាទីដែលបានចេញផ្សាយទេ។',
+  'mindmate.summary.editHint':
+    'ជួរនីមួយៗអាចត្រូវបានផ្លាស់ប្តូរបន្ទាប់ពីជំនាន់។ ជួរឈរទទេនឹងមិនបង្ហាញនៅក្នុងនាទីដែលបានចេញផ្សាយទេ។',
   'mindmate.summary.pickHint': 'ជ្រើសរើសជួរនៃសារដែលត្រូវបញ្ចូលក្នុងនាទី',
   'mindmate.summary.allHint': 'សង្ខេបសារទាំងអស់នៅក្នុងការសន្ទនានេះ។',
   'mindmate.summary.sinceHint': 'មានតែសារថ្មីសរុបចាប់តាំងពីនាទីចុងក្រោយត្រូវបានចេញ',
   'mindmate.summary.highlightsHint': 'មានតែសារសរុបប៉ុណ្ណោះដែលត្រូវបានសម្គាល់ថាចាំបាច់',
   'mindmate.summary.partHint': 'ជ្រើសរើសសារដែលអ្នកចង់បញ្ចូលដោយដៃ',
   'mindmate.summary.previewTitle': 'នាទីមើលជាមុន',
-  'mindmate.summary.previewHint': 'ជួរនីមួយៗអាចត្រូវបានចុចដើម្បីកែសម្រួល ហើយបន្ទាប់មកជ្រើសរើសទិសដៅបន្ទាប់ពីធ្វើការផ្លាស់ប្តូរ។',
+  'mindmate.summary.previewHint':
+    'ជួរនីមួយៗអាចត្រូវបានចុចដើម្បីកែសម្រួល ហើយបន្ទាប់មកជ្រើសរើសទិសដៅបន្ទាប់ពីធ្វើការផ្លាស់ប្តូរ។',
   'mindmate.summary.covered': 'ពេលវេលាគ្របដណ្តប់',
   'mindmate.summary.range': 'វិសាលភាព',
   'mindmate.summary.edit': 'កែសម្រួល',
@@ -743,12 +798,15 @@ export default {
   'mindmate.summary.host': 'ម្ចាស់ផ្ទះ',
   'mindmate.summary.shareShort': 'ចែករំលែក',
   'mindmate.summary.export': 'នាំចេញ',
-  'mindmate.summary.prompt': 'សូមសរសេរសេចក្តីសង្ខេបនៃការសន្ទនាដោយផ្អែកលើកំណត់ចំណាំការពិភាក្សាខាងក្រោម រួមទាំងការសន្និដ្ឋាន ការមិនយល់ស្រប និងការងារត្រូវធ្វើ។ មានតែអត្ថបទសង្ខេបប៉ុណ្ណោះដែលចេញ។',
+  'mindmate.summary.prompt':
+    'សូមសរសេរសេចក្តីសង្ខេបនៃការសន្ទនាដោយផ្អែកលើកំណត់ចំណាំការពិភាក្សាខាងក្រោម រួមទាំងការសន្និដ្ឋាន ការមិនយល់ស្រប និងការងារត្រូវធ្វើ។ មានតែអត្ថបទសង្ខេបប៉ុណ្ណោះដែលចេញ។',
   'mindmate.composer.summary': 'សង្ខេបការសន្ទនា',
   'mindmate.composer.mindgraphPrompt': 'សូមរៀបចំការពិភាក្សានេះទៅក្នុងផែនទីគំនិត។',
-  'mindmate.composer.summaryPrompt': 'សូមសង្ខេបការស្រាវជ្រាវរហូតមកដល់ពេលនេះ៖ ការសន្និដ្ឋាន ភាពខុសគ្នា និងការងារត្រូវធ្វើ។',
+  'mindmate.composer.summaryPrompt':
+    'សូមសង្ខេបការស្រាវជ្រាវរហូតមកដល់ពេលនេះ៖ ការសន្និដ្ឋាន ភាពខុសគ្នា និងការងារត្រូវធ្វើ។',
   'mindmate.composer.trace': 'ការវិភាគដាននៃការសហការ',
-  'mindmate.composer.tracePrompt': 'សូមធ្វើការវិភាគតាមដានរួមគ្នាដោយផ្អែកលើការពិភាក្សាកន្លងមក៖ សម្គាល់នូវអ្វីដែលមនុស្សគ្រប់គ្នាបានចែករំលែក ភាពខុសគ្នានៅទីណា ការយល់ដឹងដែលបានសាងសង់រួមគ្នា និងបញ្ហាដែលមិនទាន់ត្រូវបានដោះស្រាយ។',
+  'mindmate.composer.tracePrompt':
+    'សូមធ្វើការវិភាគតាមដានរួមគ្នាដោយផ្អែកលើការពិភាក្សាកន្លងមក៖ សម្គាល់នូវអ្វីដែលមនុស្សគ្រប់គ្នាបានចែករំលែក ភាពខុសគ្នានៅទីណា ការយល់ដឹងដែលបានសាងសង់រួមគ្នា និងបញ្ហាដែលមិនទាន់ត្រូវបានដោះស្រាយ។',
   'mindmate.composer.agents': 'ភ្នាក់ងារ',
   'mindmate.composer.plugins': 'ដោត',
   'mindmate.group.membersAdded': 'អញ្ជើញចូលរួមសិក្ខាសាលា',
@@ -774,7 +832,8 @@ export default {
   'nodePalette.generatingIdeas': 'កំពុងបង្កើតគំនិត...',
   'nodePalette.generatingProgress': 'កំពុងបង្កើត... {count} បានទទួល',
   'nodePalette.helpDimension': 'មានតែវិមាត្រ 1 ប៉ុណ្ណោះដែលអាចជ្រើសរើសបាន សូមចុច "បន្ទាប់" ដើម្បីបន្ត។',
-  'nodePalette.helpFinish': 'ចុចដើម្បីជ្រើសរើសថ្នាំង។ បន្ទាប់ពីការជ្រើសរើសត្រូវបានបញ្ចប់សូមចុច "Finish" ខាងក្រោមដើម្បីបន្ថែមវាទៅរូបតំណាង។',
+  'nodePalette.helpFinish':
+    'ចុចដើម្បីជ្រើសរើសថ្នាំង។ បន្ទាប់ពីការជ្រើសរើសត្រូវបានបញ្ចប់សូមចុច "Finish" ខាងក្រោមដើម្បីបន្ថែមវាទៅរូបតំណាង។',
   'nodePalette.helpNext': 'ជ្រើសរើសថ្នាំងហើយចុច "បន្ទាប់" ដើម្បីបង្កើតថ្នាំងដំណាក់កាលបន្ទាប់។',
   'nodePalette.history.replaceAddNodes': 'ជំនួស/បន្ថែមថ្នាំង',
   'nodePalette.loadMore': 'ផ្ទុកបន្ថែមទៀត',

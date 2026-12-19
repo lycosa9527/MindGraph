@@ -4,11 +4,10 @@
  * Selection, order, split, and playback stay in this page.
  */
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
 
 import { storeToRefs } from 'pinia'
 
-import { ArrowLeft, PanelLeftOpen, PanelTopOpen } from '@lucide/vue'
+import { ArrowLeft, PanelTopOpen } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
 import LearningSpaceThumbCover from '@/components/learningSpace/LearningSpaceThumbCover.vue'
@@ -33,7 +32,6 @@ import {
   toggleSelected,
 } from '@/composables/learningSpace/useLearningShowcaseDeck'
 import { useLearningSpaceStore } from '@/stores/learningSpace'
-import { useUIStore } from '@/stores/ui'
 import { type LearningSubmission, fetchSubmissionPreview } from '@/utils/learningSpaceApi'
 
 const props = defineProps<{
@@ -46,14 +44,8 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useLanguage()
-const route = useRoute()
-const uiStore = useUIStore()
 const ls = useLearningSpaceStore()
 const { showcaseChromeCollapsed } = storeToRefs(ls)
-
-const showSidebarExpand = computed(
-  () => showcaseChromeCollapsed.value && uiStore.sidebarCollapsed && !route.path.startsWith('/m/')
-)
 
 const mode = ref<ShowcaseMode>('compare')
 const selectedIds = ref<number[]>([])
@@ -243,17 +235,6 @@ function previewFailed(id: number): boolean {
 
     <div class="ls-showcase__head">
       <div class="ls-showcase__title-row">
-        <button
-          v-if="showSidebarExpand"
-          type="button"
-          class="ls-app__sidebar-toggle"
-          data-testid="learning-showcase-sidebar-expand"
-          :title="t('sidebar.expandSidebar')"
-          :aria-label="t('sidebar.expandSidebar')"
-          @click="uiStore.toggleSidebar()"
-        >
-          <PanelLeftOpen :size="18" />
-        </button>
         <button
           v-if="showcaseChromeCollapsed"
           type="button"

@@ -408,6 +408,7 @@ async def list_diagrams(
                 is_pinned=d.get("is_pinned", False),
                 workshop_active=workshop_active,
                 folder_id=d.get("folder_id"),
+                is_learning_sheet=bool(d.get("is_learning_sheet")),
                 source_channel=d.get("source_channel"),
                 shared=bool(d.get("shared")),
                 share_role=str(d.get("share_role") or "owner"),
@@ -666,6 +667,7 @@ async def duplicate_diagram(
         diagram_id,
         max_per_user=diagram_cap,
         organization_id=getattr(current_user, "organization_id", None),
+        language=lang,
     )
 
     if not success:

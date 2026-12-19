@@ -5,7 +5,8 @@
 
 export default {
   'aiModel.conceptAiOff': 'Click to enable AI relationship labels (multi-model)',
-  'aiModel.conceptAiOn': 'Activat: glisarea și plasarea conexiunilor va folosi AI pentru a genera etichete de relații',
+  'aiModel.conceptAiOn':
+    'Activat: glisarea și plasarea conexiunilor va folosi AI pentru a genera etichete de relații',
   'aiModel.enableAi': 'Activați AI',
   'aiModel.label': 'Model AI',
   'aiModel.express': 'rapid',
@@ -24,23 +25,30 @@ export default {
   'aiModel.relationshipsBadge': 'raport',
   'aiModel.relationshipsTooltip': 'Trageți și plasați linii de concept pentru a crea relații',
   'aiModel.tabFocusBadge': 'Focalizare filă',
-  'aiModel.tabFocusTooltip': 'Press Tab while editing the focus question; apoi utilizați tastele numerice din partea de jos cu − / = Alternativă',
+  'aiModel.tabFocusTooltip':
+    'Press Tab while editing the focus question; apoi utilizați tastele numerice din partea de jos cu − / = Alternativă',
   'aiModel.tabFocusQuestionBadge': 'Problemă cu focalizarea filei',
-  'aiModel.conceptMapFocusQuestionTabTooltip': 'Când selectați sau editați o întrebare focalizată: apăsați pe Tab pentru a efectua inspecția AI (mai întâi trebuie să scrieți o întrebare focalizată cu conținut de fond și să vă conectați).',
+  'aiModel.conceptMapFocusQuestionTabTooltip':
+    'Când selectați sau editați o întrebare focalizată: apăsați pe Tab pentru a efectua inspecția AI (mai întâi trebuie să scrieți o întrebare focalizată cu conținut de fond și să vă conectați).',
   'aiModel.tabContentRecBadge': 'Recomandări pentru conținutul filelor',
   'aiModel.tabRelationshipRecBadge': 'Recomandare pentru relația filelor',
-  'aiModel.conceptMapConceptTabTooltip': 'Mod de editare (concept autonom): apăsați pe Tab pentru o formulare alternativă (subiect deja scris).',
-  'aiModel.conceptMapRelationshipTabTooltip': 'Modul de editare sau cu un concept cu fir selectat (modul de selecție): Apăsați pe Tab pentru alternative de etichetă de relație.',
+  'aiModel.conceptMapConceptTabTooltip':
+    'Mod de editare (concept autonom): apăsați pe Tab pentru o formulare alternativă (subiect deja scris).',
+  'aiModel.conceptMapRelationshipTabTooltip':
+    'Modul de editare sau cu un concept cu fir selectat (modul de selecție): Apăsați pe Tab pentru alternative de etichetă de relație.',
   'aiModel.tooltip.clickDeselect': 'Faceți clic pentru a deselecta {name}',
   'aiModel.tooltip.clickSelect': 'Faceți clic pentru a selecta {name}',
   'aiModel.tooltip.clickSwitch': 'Faceți clic pentru a comuta la rezultatele {name}',
   'aiModel.tooltip.generating': '{name} Se generează...',
   'aiModel.tooltip.modelFailed': '{name} Generarea a eșuat',
   'aiModel.tooltip.showingResult': 'Se afișează în prezent {name} rezultate',
-  'aiModel.hostPickBadgeTooltip': 'Proprietarul editează o versiune ilustrată a acestui model (model multiplu)',
+  'aiModel.hostPickBadgeTooltip':
+    'Proprietarul editează o versiune ilustrată a acestui model (model multiplu)',
   'aiModel.hostPickBadgeAria': 'Proprietarul folosește {name} Edit',
-  'autoComplete.conceptMapRealtime': 'Harta conceptuală utilizează sugestii de relații în timp real, vă rugăm să generați relații prin crearea de link-uri',
-  'autoComplete.doubleBubbleNeedBothTopics': 'Vă rugăm să completați subiectele din stânga și din dreapta înainte de a genera',
+  'autoComplete.conceptMapRealtime':
+    'Harta conceptuală utilizează sugestii de relații în timp real, vă rugăm să generați relații prin crearea de link-uri',
+  'autoComplete.doubleBubbleNeedBothTopics':
+    'Vă rugăm să completați subiectele din stânga și din dreapta înainte de a genera',
   'autoComplete.doubleBubbleTopicPair': '{left} și {right}',
   'autoComplete.enterTopicFirst': 'Vă rugăm să introduceți mai întâi conținutul subiectului',
   'autoComplete.generationFailedRetry': 'Generarea a eșuat, vă rugăm să încercați din nou',
@@ -51,16 +59,21 @@ export default {
   'autoComplete.selectDiagramType': 'Vă rugăm să selectați tipul de diagramă',
   'conceptMapPicker.currentFocusQuestion': 'Probleme actuale de focalizare',
   'conceptMapPicker.currentRootConcept': 'conceptul actual de rădăcină',
-  'conceptMapPicker.focusAlternativesHint': 'Întrebări de focalizare alternativă ({pageSize} articole/pagină, foarte adaptabile)',
-  'conceptMapPicker.rootAlternativesHint': 'Concepte rădăcină alternative ({pageSize} articole/pagină, foarte adaptativ)',
-  'conceptMapPicker.suggestionsEmpty': 'Momentan nu există alternative. Puteți apăsa = pentru a trage un alt lot.',
+  'conceptMapPicker.focusAlternativesHint':
+    'Întrebări de focalizare alternativă ({pageSize} articole/pagină, foarte adaptabile)',
+  'conceptMapPicker.rootAlternativesHint':
+    'Concepte rădăcină alternative ({pageSize} articole/pagină, foarte adaptativ)',
+  'conceptMapPicker.suggestionsEmpty':
+    'Momentan nu există alternative. Puteți apăsa = pentru a trage un alt lot.',
   'focusQuestion.alternativesAria': 'Întrebări de focalizare alternativă',
   'focusQuestion.cannotReadStream': 'Nu se poate citi fluxul de sugestii',
   'focusQuestion.confirm': 'Confirmați și introduceți canvas',
   'focusQuestion.emptyOwn': '(nu a fost introdus inca)',
-  'focusQuestion.help': 'Întrebarea focală este întrebarea specifică la care harta conceptuală încearcă să o rezolve sau să răspundă. Acesta definește domeniul și domeniul de aplicare al hărții conceptuale. De exemplu, dacă construiți o hartă conceptuală despre „apă”, întrebarea centrală poate fi „Care este ciclul apei pe pământ?” sau "Care sunt proprietățile fizice ale apei?"',
+  'focusQuestion.help':
+    'Întrebarea focală este întrebarea specifică la care harta conceptuală încearcă să o rezolve sau să răspundă. Acesta definește domeniul și domeniul de aplicare al hărții conceptuale. De exemplu, dacă construiți o hartă conceptuală despre „apă”, întrebarea centrală poate fi „Care este ciclul apei pe pământ?” sau "Care sunt proprietățile fizice ale apei?"',
   'focusQuestion.loadMoreFailed': 'Nu s-au încărcat mai multe',
-  'focusQuestion.loginHint': 'Conectați-vă pentru a utiliza AI pentru a examina problemele de focalizare și pentru a obține recomandări. Puteți în continuare să introduceți prima întrebare și să mergeți direct la pânză.',
+  'focusQuestion.loginHint':
+    'Conectați-vă pentru a utiliza AI pentru a examina problemele de focalizare și pentru a obține recomandări. Puteți în continuare să introduceți prima întrebare și să mergeți direct la pânză.',
   'focusQuestion.needValidate': 'Vă rugăm să finalizați mai întâi testul sau alegeți să omiteți AI',
   'focusQuestion.networkError': 'eroare de rețea',
   'focusQuestion.noResult': 'Niciun rezultat',
@@ -68,33 +81,50 @@ export default {
   'focusQuestion.passLabel': 'pasa',
   'focusQuestion.placeholder': 'Introduceți întrebarea dvs. de focalizare aici...',
   'focusQuestion.skip': 'sari peste',
-  'focusQuestion.suggestionsEmpty': 'Momentan nu există alternative. Puteți apăsa = pentru a trage un alt lot.',
-  'focusQuestion.suggestionsHint': 'Întrebări alternative (5 întrebări/pagină, - pagina anterioară = pagina următoare; ultima pagină = încărcați mai multe)',
+  'focusQuestion.suggestionsEmpty':
+    'Momentan nu există alternative. Puteți apăsa = pentru a trage un alt lot.',
+  'focusQuestion.suggestionsHint':
+    'Întrebări alternative (5 întrebări/pagină, - pagina anterioară = pagina următoare; ultima pagină = încărcați mai multe)',
   'focusQuestion.suggestionsRequestFailed': 'S-au primit sugestii',
-  'focusQuestion.title': 'Model standard · Care este întrebarea centrală la care încearcă să răspundă această hartă conceptuală?',
-  'focusQuestion.tooShort': 'Vă rugăm să introduceți cel puțin câteva cuvinte de întrebare focalizată',
+  'focusQuestion.title':
+    'Model standard · Care este întrebarea centrală la care încearcă să răspundă această hartă conceptuală?',
+  'focusQuestion.tooShort':
+    'Vă rugăm să introduceți cel puțin câteva cuvinte de întrebare focalizată',
   'focusQuestion.validate': 'Inspecție AI',
   'focusQuestion.validationRequestFailed': 'Solicitarea de verificare a eșuat',
   'focusQuestion.weakLabel': 'a eșuat',
-  'mindmate.backupServerNotice': 'Este o problemă cu serverul principal de mesaje, așa că ești pe serverul de rezervă. Revino în câteva minute pentru a recupera conversația.',
-  'mindmate.mainServerDownRetry': 'Serverul principal de mesagerie poate fi indisponibil. Vă rugăm să încercați din nou și serverul de rezervă va fi utilizat automat.',
-  'mindmate.backupServerFailed': 'Nici serverul de rezervă nu a terminat de răspuns. Vă rugăm să încercați din nou mai târziu.',
+  'mindmate.backupServerNotice':
+    'Este o problemă cu serverul principal de mesaje, așa că ești pe serverul de rezervă. Revino în câteva minute pentru a recupera conversația.',
+  'mindmate.mainServerDownRetry':
+    'Serverul principal de mesagerie poate fi indisponibil. Vă rugăm să încercați din nou și serverul de rezervă va fi utilizat automat.',
+  'mindmate.backupServerFailed':
+    'Nici serverul de rezervă nu a terminat de răspuns. Vă rugăm să încercați din nou mai târziu.',
   'mindmate.networkRetry': 'Anormalitate în rețea, verificați rețeaua și încercați din nou.',
   'mindmate.replyCutOff': 'Răspunsul a fost întrerupt, vă rugăm să încercați din nou.',
-  'mindmate.serviceRetry': 'Această solicitare nu a fost finalizată. Vă rugăm să încercați din nou.',
+  'mindmate.serviceRetry':
+    'Această solicitare nu a fost finalizată. Vă rugăm să încercați din nou.',
   'mindmate.noReply': 'Niciun răspuns primit. Vă rugăm să încercați din nou.',
-  'mindmate.defaultSuggestion1': 'Ce conflicte cognitive pot fi proiectate la lecția „Paralelograme”?',
+  'mindmate.defaultSuggestion1':
+    'Ce conflicte cognitive pot fi proiectate la lecția „Paralelograme”?',
   'mindmate.defaultSuggestion10': 'Cum se realizează predarea situațională în sala de istorie?',
-  'mindmate.defaultSuggestion11': 'La ce probleme de siguranță ar trebui să se acorde atenție în predarea experimentelor de fizică?',
-  'mindmate.defaultSuggestion12': 'Cum să proiectați teme care să corespundă nivelurilor cognitive ale elevilor?',
-  'mindmate.defaultSuggestion2': 'Vă rog să mă ajutați să generez un design instrucțional pentru „Respirație”.',
+  'mindmate.defaultSuggestion11':
+    'La ce probleme de siguranță ar trebui să se acorde atenție în predarea experimentelor de fizică?',
+  'mindmate.defaultSuggestion12':
+    'Cum să proiectați teme care să corespundă nivelurilor cognitive ale elevilor?',
+  'mindmate.defaultSuggestion2':
+    'Vă rog să mă ajutați să generez un design instrucțional pentru „Respirație”.',
   'mindmate.defaultSuggestion3': 'Ce concepții greșite au elevii despre gravitație?',
-  'mindmate.defaultSuggestion4': 'Cum să proiectați o clasă eficientă de învățare cooperativă de grup?',
-  'mindmate.defaultSuggestion5': 'Cum să îmbunătățim abilitățile studenților de cercetare științifică?',
-  'mindmate.defaultSuggestion6': 'Care sunt câteva metode inovatoare pentru predarea citirii chineze în școala primară?',
-  'mindmate.defaultSuggestion7': 'Cum se conectează predarea conceptelor matematice cu realitatea vieții?',
+  'mindmate.defaultSuggestion4':
+    'Cum să proiectați o clasă eficientă de învățare cooperativă de grup?',
+  'mindmate.defaultSuggestion5':
+    'Cum să îmbunătățim abilitățile studenților de cercetare științifică?',
+  'mindmate.defaultSuggestion6':
+    'Care sunt câteva metode inovatoare pentru predarea citirii chineze în școala primară?',
+  'mindmate.defaultSuggestion7':
+    'Cum se conectează predarea conceptelor matematice cu realitatea vieții?',
   'mindmate.defaultSuggestion8': 'Cum se dezvoltă abilitățile de gândire critică ale elevilor?',
-  'mindmate.defaultSuggestion9': 'Care sunt câteva strategii eficiente pentru a preda limba engleză ascultare?',
+  'mindmate.defaultSuggestion9':
+    'Care sunt câteva strategii eficiente pentru a preda limba engleză ascultare?',
   'mindmate.canvasSuggestion1': 'Cum predați această diagramă studenților?',
   'mindmate.canvasSuggestion2': 'Ce legături didactice pot fi proiectate cu această diagramă?',
   'mindmate.canvasSuggestion3': 'Evaluează această imagine',
@@ -105,10 +135,12 @@ export default {
   'mindmate.input.attachFile': 'Încărcați imagini, Word, PDF sau PPT',
   'mindmate.input.dropHint': 'Eliberați pentru a încărca fișierul',
   'mindmate.input.unsupportedFile': 'Acceptă doar imagini, Word, PDF sau PPT',
-  'mindmate.input.docNotSupported': 'Formatul .doc nu este încă acceptat. Vă rugăm să convertiți fișierul în .docx înainte de a încărca.',
+  'mindmate.input.docNotSupported':
+    'Formatul .doc nu este încă acceptat. Vă rugăm să convertiți fișierul în .docx înainte de a încărca.',
   'mindmate.input.fileTooLarge': 'Fișierul este prea mare, dimensiunea maximă este de {limit}MB',
   'mindmate.input.placeholder': 'Vă rugăm să introduceți întrebarea dvs',
-  'mindmate.input.canvasPlaceholder': 'Dacă puneți întrebări despre pictograme, vă rugăm să comutați la „Includeți” informații despre pictograme.',
+  'mindmate.input.canvasPlaceholder':
+    'Dacă puneți întrebări despre pictograme, vă rugăm să comutați la „Includeți” informații despre pictograme.',
   'mindmate.newChat': 'Conversație nouă',
   'mindmate.goHome': 'Reveniți la pagina de pornire MindMate',
   'mindmate.otherModules': 'Alte module funcționale',
@@ -121,16 +153,26 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'Aceasta este o diagramă.',
-  'mindmate.diagramContext.purpose.circle_map': 'Diagramele circulare sunt folosite pentru a dezvolta asociații în jurul unui cuvânt central.',
-  'mindmate.diagramContext.purpose.bubble_map': 'Diagramele cu bule sunt folosite pentru a descrie caracteristicile unui obiect.',
-  'mindmate.diagramContext.purpose.double_bubble_map': 'Diagramele cu bule duble sunt folosite pentru a compara asemănările și diferențele dintre două lucruri.',
-  'mindmate.diagramContext.purpose.tree_map': 'Diagramele arborescente sunt folosite pentru a clasifica lucrurile în funcție de un criteriu.',
-  'mindmate.diagramContext.purpose.brace_map': 'Diagramele paranteze sunt folosite pentru a împărți un întreg în părțile sale componente.',
-  'mindmate.diagramContext.purpose.flow_map': 'Diagramele de flux sunt utilizate pentru a enumera pașii unui proces în secvență.',
-  'mindmate.diagramContext.purpose.multi_flow_map': 'Diagramele complexe sunt utilizate pentru a analiza cauzele și consecințele unui eveniment.',
-  'mindmate.diagramContext.purpose.bridge_map': 'O diagramă punte este folosită pentru a ilustra o relație folosind un set de analogii.',
-  'mindmate.diagramContext.purpose.concept_map': 'Hărțile conceptuale sunt folosite pentru a organiza conceptele și relațiile dintre concepte în structuri de cunoaștere.',
-  'mindmate.diagramContext.purpose.mindmap': 'Hărțile mentale sunt folosite pentru a se extinde în exterior de la un subiect central.',
+  'mindmate.diagramContext.purpose.circle_map':
+    'Diagramele circulare sunt folosite pentru a dezvolta asociații în jurul unui cuvânt central.',
+  'mindmate.diagramContext.purpose.bubble_map':
+    'Diagramele cu bule sunt folosite pentru a descrie caracteristicile unui obiect.',
+  'mindmate.diagramContext.purpose.double_bubble_map':
+    'Diagramele cu bule duble sunt folosite pentru a compara asemănările și diferențele dintre două lucruri.',
+  'mindmate.diagramContext.purpose.tree_map':
+    'Diagramele arborescente sunt folosite pentru a clasifica lucrurile în funcție de un criteriu.',
+  'mindmate.diagramContext.purpose.brace_map':
+    'Diagramele paranteze sunt folosite pentru a împărți un întreg în părțile sale componente.',
+  'mindmate.diagramContext.purpose.flow_map':
+    'Diagramele de flux sunt utilizate pentru a enumera pașii unui proces în secvență.',
+  'mindmate.diagramContext.purpose.multi_flow_map':
+    'Diagramele complexe sunt utilizate pentru a analiza cauzele și consecințele unui eveniment.',
+  'mindmate.diagramContext.purpose.bridge_map':
+    'O diagramă punte este folosită pentru a ilustra o relație folosind un set de analogii.',
+  'mindmate.diagramContext.purpose.concept_map':
+    'Hărțile conceptuale sunt folosite pentru a organiza conceptele și relațiile dintre concepte în structuri de cunoaștere.',
+  'mindmate.diagramContext.purpose.mindmap':
+    'Hărțile mentale sunt folosite pentru a se extinde în exterior de la un subiect central.',
   'mindmate.diagramContext.field.center': 'Cuvânt central: {text}',
   'mindmate.diagramContext.field.topic': 'Subiect: {text}',
   'mindmate.diagramContext.field.whole': 'Per total: {text}',
@@ -159,14 +201,20 @@ export default {
   'mindmate.pluginDownload': 'Instalați pluginul pentru browser',
   'mindmate.openInCanvas': 'Editați în pânză',
   'mindmate.openCanvasFailed': 'Nu se poate deschide harta în pânză.',
-  'mindmate.openCanvasLoginRequired': 'Vă rugăm să vă conectați mai întâi înainte de a deschide harta în pânză.',
-  'mindmate.openCanvasNoLibraryId': 'Harta nu a fost salvată în galerie. Vă rugăm să vă conectați mai întâi și să încercați din nou.',
-  'mindmate.openCanvasSaveRetry': 'Harta nu a reușit să fie salvată automat în galerie. Vă rugăm să regenerați; dacă tot eșuează, vă rugăm să contactați administratorul.',
+  'mindmate.openCanvasLoginRequired':
+    'Vă rugăm să vă conectați mai întâi înainte de a deschide harta în pânză.',
+  'mindmate.openCanvasNoLibraryId':
+    'Harta nu a fost salvată în galerie. Vă rugăm să vă conectați mai întâi și să încercați din nou.',
+  'mindmate.openCanvasSaveRetry':
+    'Harta nu a reușit să fie salvată automat în galerie. Vă rugăm să regenerați; dacă tot eșuează, vă rugăm să contactați administratorul.',
   'mindmate.openCanvasSwitchTitle': 'Schimbați harta',
-  'mindmate.openCanvasSwitchBody': 'Deschideți „{target}” în pânză? Pânza actuală este „{current}”. Modificările nesalvate ale pânzei curente se pot pierde.',
+  'mindmate.openCanvasSwitchBody':
+    'Deschideți „{target}” în pânză? Pânza actuală este „{current}”. Modificările nesalvate ale pânzei curente se pot pierde.',
   'mindmate.openCanvasSwitchOk': 'Deschide',
-  'mindmate.diagramLibraryFull': 'Galeria este plină, vă rugăm să ștergeți imaginile vechi și să încercați din nou.',
-  'mindmate.diagramPreviewExpired': 'Imaginea de previzualizare temporară a fost ștearsă din memoria cache a browserului. Faceți clic pe această notificare sau pe „Editați în canvas” de mai jos pentru a deschide harta.',
+  'mindmate.diagramLibraryFull':
+    'Galeria este plină, vă rugăm să ștergeți imaginile vechi și să încercați din nou.',
+  'mindmate.diagramPreviewExpired':
+    'Imaginea de previzualizare temporară a fost ștearsă din memoria cache a browserului. Faceți clic pe această notificare sau pe „Editați în canvas” de mai jos pentru a deschide harta.',
   'mindmate.tooltip.copy': 'copie',
   'mindmate.tooltip.dislike': 'calca pe',
   'mindmate.tooltip.edit': 'edita',
@@ -175,24 +223,32 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'împărtășește',
   'mindmate.exportWordTemplate': 'Exportați șablonul Word',
-  'mindmate.tooltip.exportWordTemplate': 'Export în conformitate cu șablonul de proiectare de predare la clasă de dezvoltare a gândirii de la Beijing Normal University',
+  'mindmate.tooltip.exportWordTemplate':
+    'Export în conformitate cu șablonul de proiectare de predare la clasă de dezvoltare a gândirii de la Beijing Normal University',
   'mindmate.exportWordTemplateOk': 'Instructional Design Word a fost exportat',
-  'mindmate.exportWordTemplateStarted': 'Design instrucțional Word este în curs de generare și va fi descărcat automat după finalizare (puteți părăsi această pagină)',
+  'mindmate.exportWordTemplateStarted':
+    'Design instrucțional Word este în curs de generare și va fi descărcat automat după finalizare (puteți părăsi această pagină)',
   'mindmate.exportWordTemplateFail': 'Nu s-a putut exporta șablonul Word, încercați din nou',
   'mindmate.exportWordTemplateFailNotFlagged': 'Acest răspuns nu poate fi exportat ca șablon Word',
-  'mindmate.exportWordTemplateFailTooLarge': 'Conținutul de design instrucțional este prea lung și nu poate fi exportat',
-  'mindmate.exportWordTemplateFailNetwork': 'Anormalitate de rețea, descărcarea Word nu a fost finalizată, vă rugăm să încercați din nou',
-  'mindmate.exportWordTemplateFailServer': 'Serverul nu a reușit să genereze Word, vă rugăm să încercați din nou mai târziu.',
+  'mindmate.exportWordTemplateFailTooLarge':
+    'Conținutul de design instrucțional este prea lung și nu poate fi exportat',
+  'mindmate.exportWordTemplateFailNetwork':
+    'Anormalitate de rețea, descărcarea Word nu a fost finalizată, vă rugăm să încercați din nou',
+  'mindmate.exportWordTemplateFailServer':
+    'Serverul nu a reușit să genereze Word, vă rugăm să încercați din nou mai târziu.',
   'mindmate.convertToDocument': 'Convertiți în document',
-  'mindmate.tooltip.convertToDocument': 'Salvați acest răspuns ca Word și includeți-l în produsele de cercetare',
+  'mindmate.tooltip.convertToDocument':
+    'Salvați acest răspuns ca Word și includeți-l în produsele de cercetare',
   'mindmate.convertToDocumentOk': 'Produse incluse deja',
   'mindmate.untitled': 'sesiune fără nume',
   'mindmate.greetMorning': 'Bună dimineața, profesor {name}',
   'mindmate.greetAfternoon': 'Bună ziua, profesor {name}',
   'mindmate.greetEvening': 'Bună seara, profesor {name}',
   'mindmate.welcomeLead': 'Sunt {agentName}, partenerul tău de gândire, predare și cercetare',
-  'mindmate.welcome': '{username} Bună, sunt {agentName}, partenerul tău de gândire, predare și cercetare',
-  'mindmate.welcomeSubtitle': 'Platforma virtuală de predare și cercetare AI stimulează gândirea oricând și oriunde',
+  'mindmate.welcome':
+    '{username} Bună, sunt {agentName}, partenerul tău de gândire, predare și cercetare',
+  'mindmate.welcomeSubtitle':
+    'Platforma virtuală de predare și cercetare AI stimulează gândirea oricând și oriunde',
   'aiBrainstorm.bridgeAnalogy': 'cuvinte de analogie',
   'aiBrainstorm.bridgeSource': 'cuvânt original',
   'aiBrainstorm.cancel': 'Anula',
@@ -203,15 +259,19 @@ export default {
   'aiBrainstorm.error.couldNotGenerateBranches': 'Nu s-a generat ramura',
   'aiBrainstorm.error.createDiagramFirst': 'Creați mai întâi o pictogramă',
   'aiBrainstorm.error.enterTopicText': 'Vă rugăm să introduceți text pentru nodul subiect',
-  'aiBrainstorm.error.replacePlaceholder': 'Introduceți o temă reală pentru a înlocui textul substituent implicit',
+  'aiBrainstorm.error.replacePlaceholder':
+    'Introduceți o temă reală pentru a înlocui textul substituent implicit',
   'aiBrainstorm.fallbackTopicA': 'Subiectul A',
   'aiBrainstorm.fallbackTopicB': 'Subiectul B',
   'aiBrainstorm.finish': 'Termina',
   'aiBrainstorm.generatingIdeas': 'Generarea de idei...',
   'aiBrainstorm.generatingProgress': 'Se generează... {count} primit',
-  'aiBrainstorm.helpDimension': 'Numai 1 dimensiune poate fi selectată, faceți clic pe „Următorul” pentru a continua.',
-  'aiBrainstorm.helpFinish': 'Faceți clic pentru a selecta nodul. După ce selecția este finalizată, faceți clic pe „Finish” de mai jos pentru a o adăuga la pictogramă.',
-  'aiBrainstorm.helpNext': 'Selectați nodul și faceți clic pe „Next” pentru a genera următorul nod de etapă.',
+  'aiBrainstorm.helpDimension':
+    'Numai 1 dimensiune poate fi selectată, faceți clic pe „Următorul” pentru a continua.',
+  'aiBrainstorm.helpFinish':
+    'Faceți clic pentru a selecta nodul. După ce selecția este finalizată, faceți clic pe „Finish” de mai jos pentru a o adăuga la pictogramă.',
+  'aiBrainstorm.helpNext':
+    'Selectați nodul și faceți clic pe „Next” pentru a genera următorul nod de etapă.',
   'aiBrainstorm.history.replaceAddNodes': 'Înlocuiți/adăugați noduri',
   'aiBrainstorm.loadMore': 'încărcați mai mult',
   'aiBrainstorm.next': 'Următorul pas',
@@ -258,7 +318,8 @@ export default {
   'mindmate.shareSheet.messageCount': '{n}',
   'mindmate.shareSheet.highlighted': 'A fost adăugat la esență',
   'mindmate.shareSheet.qrLabel': 'Cod QR de site',
-  'mindmate.shareSheet.qrHint': 'Scanați codul QR pentru a accesa platforma de predare și cercetare',
+  'mindmate.shareSheet.qrHint':
+    'Scanați codul QR pentru a accesa platforma de predare și cercetare',
   'mindmate.shareSheet.platform': 'Platforma de predare și cercetare Matt',
   'mindmate.shareSheet.imageAttachment': '[imagine]',
   'mindmate.shareSheet.imageNamed': '[Poza] {name}',
@@ -267,8 +328,10 @@ export default {
   'mindmate.shareSheet.fileFallback': 'document',
   'mindmate.shareSheet.diagramAttachment': 'harta mentală',
   'rootConceptModal.addBranchAria': 'adauga ramura',
-  'rootConceptModal.addBranchTooltip': 'Adăugați o ramură de cunoștințe (nu repetați cele existente)',
-  'rootConceptModal.helpFooter': 'Fiecare filă corespunde unei ramuri de cunoștințe; conceptele pot fi interconectate cu conceptele rădăcină și cu alte ramuri din diagramă. Tragerea acestuia pe pânză îl va conecta automat la conceptul rădăcină.',
+  'rootConceptModal.addBranchTooltip':
+    'Adăugați o ramură de cunoștințe (nu repetați cele existente)',
+  'rootConceptModal.helpFooter':
+    'Fiecare filă corespunde unei ramuri de cunoștințe; conceptele pot fi interconectate cu conceptele rădăcină și cu alte ramuri din diagramă. Tragerea acestuia pe pânză îl va conecta automat la conceptul rădăcină.',
   'rootConceptModal.splittingLoading': 'Ramificarea cunoștințelor și generarea de concepte...',
   'rootConceptModal.tabTitleRoot': 'Concept rădăcină: {text}',
   'rootConceptModal.title': 'conceptul de rădăcină',
@@ -278,7 +341,8 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'Alăturați-vă unui seminar la campus',
   'mindmate.collabJoinPublicSeminar': 'Alăturați-vă unui seminar public',
   'mindmate.collabStartSession': 'Începeți un seminar',
-  'mindmate.collabStartSessionHint': 'Alegeți una dintre conversațiile istorice și alegeți între zonele publice sau din campus.',
+  'mindmate.collabStartSessionHint':
+    'Alegeți una dintre conversațiile istorice și alegeți între zonele publice sau din campus.',
   'mindmate.collabStartSessionScope': 'Domeniul seminarului',
   'mindmate.collabStartSessionOrg': 'În campus',
   'mindmate.collabStartSessionPublic': 'public',
@@ -288,7 +352,8 @@ export default {
   'mindmate.collabLaunchOrg': 'Am lansat o întâlnire de predare și cercetare la campus',
   'mindmate.collabLaunchNetwork': 'Lansați o conferință publică de predare și cercetare',
   'mindmate.collabLaunchTooltip': 'Inițiază o întâlnire de predare și cercetare',
-  'mindmate.collabLaunchHistoryHint': 'Conversația curentă va fi înregistrată ca istoric de chat de grup și va fi vizibilă pentru membri.',
+  'mindmate.collabLaunchHistoryHint':
+    'Conversația curentă va fi înregistrată ca istoric de chat de grup și va fi vizibilă pentru membri.',
   'mindmate.collabChatroomBadge': 'Model de conferință de predare și cercetare',
   'mindmate.collabSeminarOrg': 'Întâlnire de predare și cercetare la campus',
   'mindmate.collabSeminarPublic': 'asociație publică de predare și cercetare',
@@ -308,21 +373,27 @@ export default {
   'mindmate.seminarConsentAgree': 'Sunteți de acord să vă alăturați',
   'mindmate.seminarConsentDecline': 'Nu te alătură încă',
   'mindmate.collabPokeSomeone': 'coleg',
-  'mindmate.collabPokeSent': 'Dacă dați clic pe el, veți primi un memento când cealaltă parte se va conecta.',
-  'mindmate.collabPokeOffline': 'Cealaltă parte nu este în prezent online. S-a încercat trimiterea unui memento.',
+  'mindmate.collabPokeSent':
+    'Dacă dați clic pe el, veți primi un memento când cealaltă parte se va conecta.',
+  'mindmate.collabPokeOffline':
+    'Cealaltă parte nu este în prezent online. S-a încercat trimiterea unui memento.',
   'mindmate.collabPokeFailed': 'Nu s-a putut introduce, vă rugăm să încercați din nou mai târziu',
-  'mindmate.collabInputPlaceholder': 'Trimiteți un mesaj sau puneți o întrebare AI utilizând {\'@\'}MindMate...',
+  'mindmate.collabInputPlaceholder':
+    "Trimiteți un mesaj sau puneți o întrebare AI utilizând {'@'}MindMate...",
   'mindmate.collabRecipientTabsLabel': 'obiect mesaj',
   'mindmate.collabRecipientAll': 'toată lumea',
   'mindmate.collabInputPlaceholderMindmate': 'Pune întrebări AI...',
   'mindmate.collabInputPlaceholderAll': 'Trimite mesaj, vizibil numai pentru profesori...',
-  'mindmate.collabInputPlaceholderSeminar': 'Trimiteți un mesaj sau {\'@\'}{agentName}',
-  'mindmate.collabInputHint': 'Mesajele obișnuite sunt vizibile numai pentru profesori; {\'@\'}MindMate va declanșa răspunsuri AI (același context de conversație)',
+  'mindmate.collabInputPlaceholderSeminar': "Trimiteți un mesaj sau {'@'}{agentName}",
+  'mindmate.collabInputHint':
+    "Mesajele obișnuite sunt vizibile numai pentru profesori; {'@'}MindMate va declanșa răspunsuri AI (același context de conversație)",
   'mindmate.collabSharedPanelTitle': 'Alăturați-vă asociației de predare și cercetare',
-  'mindmate.collabSharedCodeHint': 'Introdu codul de invitație (xxx-xxx) pentru a participa la seminarul MindMate al celeilalte părți.',
+  'mindmate.collabSharedCodeHint':
+    'Introdu codul de invitație (xxx-xxx) pentru a participa la seminarul MindMate al celeilalte părți.',
   'mindmate.collabStartOrg': 'Inițiază o cameră în campus',
   'mindmate.collabStartNetwork': 'Inițiază și distribuie coduri de invitație',
-  'mindmate.collabJoinByCode': 'Introdu codul de invitație din 6 cifre pentru a te alătura sălii comune MindMate.',
+  'mindmate.collabJoinByCode':
+    'Introdu codul de invitație din 6 cifre pentru a te alătura sălii comune MindMate.',
   'mindmate.collabParticipants': 'oameni online',
   'mindmate.collabNoOrgSessions': 'În prezent, nu există camere active în campus',
   'mindmate.collabStarted': 'Sala de colaborare a fost creată',
@@ -333,12 +404,14 @@ export default {
   'mindmate.collabLeft': 'A părăsit seminarul',
   'mindmate.collabLeaveFailed': 'Nu a reușit să părăsească seminarul',
   'mindmate.collabContinueSession': 'Continuați conversația',
-  'mindmate.seminarRoomEnded': 'Seminarul a fost finalizat timp de 30 de zile, iar sala a fost închisă',
+  'mindmate.seminarRoomEnded':
+    'Seminarul a fost finalizat timp de 30 de zile, iar sala a fost închisă',
   'mindmate.collabRoomEndedHost': 'Gazda a încheiat camera de colaborare',
   'mindmate.collabRoomClosing': 'Prezentatorul încheie seminarul...',
   'mindmate.collabConnectionDenied': 'Nu se poate conecta la acest seminar.',
   'mindmate.collabConnectionAuthFailed': 'Conectarea a expirat, vă rugăm să vă conectați din nou.',
-  'mindmate.collabConnectionLimit': 'Prea multe conexiuni. Închideți celelalte file și încercați din nou.',
+  'mindmate.collabConnectionLimit':
+    'Prea multe conexiuni. Închideți celelalte file și încercați din nou.',
   'mindmate.collabDuplicateTab': 'Acest seminar este deschis într-o altă filă',
   'mindmate.collabStreamAborted': 'Răspunsul întrerupt',
   'mindmate.collabMindmateResponding': 'MindMate răspunde, așteptați.',
@@ -347,12 +420,14 @@ export default {
   'mindmate.collabJoining': 'Se alătură camerei de colaborare...',
   'mindmate.seminar.transcriptLoading': 'Loading seminar messages, please wait',
   'mindmate.seminar.transcriptLoadProgress': '{loaded}/{total} messages loading, please wait',
-  'mindmate.collabNotConnected': 'Nu este conectat la seminar, vă rugăm să încercați din nou mai târziu',
+  'mindmate.collabNotConnected':
+    'Nu este conectat la seminar, vă rugăm să încercați din nou mai târziu',
   'mindmate.collabReconnecting': 'Deconectat, reconectare...',
   'mindmate.collabConnectionLost': 'Conexiunea la seminar a fost întreruptă',
   'mindmate.collabConnectionClosed': 'conexiunea închisă',
   'mindmate.collabConnectionClosedReason': 'Conexiunea la seminar a fost închisă: {reason}',
-  'mindmate.collabReconnectFailed': 'Nu se poate reconecta la seminar, vă rugăm să reîmprospătați pagina și să încercați din nou',
+  'mindmate.collabReconnectFailed':
+    'Nu se poate reconecta la seminar, vă rugăm să reîmprospătați pagina și să încercați din nou',
   'mindmate.collabErrorRoomClosed': 'Seminarul s-a încheiat și mesajul nu a fost trimis',
   'mindmate.collabErrorRateLimit': 'Trimis prea repede, vă rugăm să încercați din nou mai târziu',
   'mindmate.collabErrorContentTooLong': 'Mesajul este prea lung, scurtați-l și încercați din nou.',
@@ -371,16 +446,19 @@ export default {
   'mindmate.collabSavedLibraryTitle': 'Seminare salvate',
   'mindmate.collabSavedReadOnly': 'Seminarul s-a încheiat, iar conversația completă este mai jos.',
   'mindmate.collabSavedOpenFailed': 'Nu se poate deschide seminarul salvat',
-  'mindmate.collabSavedTruncated': 'Conversația este mai lungă, cea mai recentă transcriere este afișată aici.',
+  'mindmate.collabSavedTruncated':
+    'Conversația este mai lungă, cea mai recentă transcriere este afișată aici.',
   'mindmate.collabSavedRenameTitle': 'Redenumiți atelierul',
   'mindmate.collabSavedRenamePrompt': 'Introduceți un nou nume de seminar',
   'mindmate.collabSavedRenamed': 'redenumit',
   'mindmate.collabSavedRenameFailed': 'Redenumirea nu a reușit. Încercați din nou mai târziu',
   'mindmate.collabSavedDeleteTitle': 'Șterge seminarul',
-  'mindmate.collabSavedDeleteConfirm': 'Sigur doriți să ștergeți acest seminar? Această acțiune nu poate fi anulată.',
+  'mindmate.collabSavedDeleteConfirm':
+    'Sigur doriți să ștergeți acest seminar? Această acțiune nu poate fi anulată.',
   'mindmate.collabSavedDeleted': 'Șters',
   'mindmate.collabSavedDeleteFailed': 'Ștergerea nu a reușit. Încercați din nou mai târziu',
-  'mindmate.collabSavedPinFailed': 'Nu se poate actualiza codul, vă rugăm să încercați din nou mai târziu.',
+  'mindmate.collabSavedPinFailed':
+    'Nu se poate actualiza codul, vă rugăm să încercați din nou mai târziu.',
   'mindmate.dmDrawerTitle': 'mesaj privat',
   'mindmate.dmDrawerPlaceholder': 'Introdu mesajul...',
   'mindmate.dmSendFailed': 'Trimiterea mesajului a eșuat',
@@ -388,7 +466,9 @@ export default {
   'mindmate.home.modeDialogue': 'Începeți o conversație',
   'mindmate.home.modeSeminar': 'Discuție prin chat de grup',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
-  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.home.seminarDemoShortLabel': 'Demo',
+  'mindmate.seminarDemo.readonly':
+    'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Introduceți subiectul seminarului',
   'mindmate.home.seminarSuggestLabel': 'Poti incepe asa:',
   'mindmate.home.seminarSuggestStart': 'Inițiați predarea și cercetarea la campus',
@@ -410,12 +490,15 @@ export default {
   'mindmate.bubble.cancelSelect': 'Anula',
   'mindmate.bubble.replying': 'Răspunde {name}',
   'mindmate.home.brief.collapse': 'Restrânge subiectele și obiectivele',
-  'mindmate.home.brief.goalPlaceholder': 'Vă rugăm să introduceți obiectivele de predare și cercetare...',
+  'mindmate.home.brief.goalPlaceholder':
+    'Vă rugăm să introduceți obiectivele de predare și cercetare...',
   'mindmate.home.brief.participants': 'Participanții',
   'mindmate.home.brief.visibilityOrg': 'Predare și cercetare în campus',
   'mindmate.home.brief.visibilityNetwork': 'Predare și cercetare interșcolare',
-  'mindmate.home.brief.orgHint': 'Membrii școlii nu trebuie să fie de acord. Odată activate, acestea vor apărea direct în predarea și cercetarea istoriei fiecăruia.',
-  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint':
+    'Membrii școlii nu trebuie să fie de acord. Odată activate, acestea vor apărea direct în predarea și cercetarea istoriei fiecăruia.',
+  'mindmate.home.brief.networkHint':
+    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'Nicio atribuire de rol încă',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'Fără oameni care se potrivesc',
@@ -434,33 +517,43 @@ export default {
   'mindmate.home.brief.orgSearch': 'Caută organizație',
   'mindmate.home.brief.orgSelectAll': 'Selectați toate',
   'mindmate.home.brief.orgClearAll': 'Clar',
-  'mindmate.home.brief.orgInviteHint': 'Verificați alte organizații și bifați caseta de invitare a profesorilor și alăturați-vă după ce cealaltă parte este de acord.',
-  'mindmate.home.brief.orgListEmpty': 'În prezent, nu există organizații de filtrat, vă rugăm să încercați din nou mai târziu.',
-  'mindmate.home.brief.phoneInviteHint': 'Introduceți numărul de telefon mobil înregistrat al celeilalte părți pentru a căuta și a verifica invitația. Cealaltă parte este de acord să se alăture.',
-  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.orgInviteHint':
+    'Verificați alte organizații și bifați caseta de invitare a profesorilor și alăturați-vă după ce cealaltă parte este de acord.',
+  'mindmate.home.brief.orgListEmpty':
+    'În prezent, nu există organizații de filtrat, vă rugăm să încercați din nou mai târziu.',
+  'mindmate.home.brief.phoneInviteHint':
+    'Introduceți numărul de telefon mobil înregistrat al celeilalte părți pentru a căuta și a verifica invitația. Cealaltă parte este de acord să se alăture.',
+  'mindmate.home.brief.inviteCodeHint':
+    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'Generați codul de invitație',
   'mindmate.home.brief.inviteCodeRefresh': 'Schimbați altul',
   'mindmate.home.brief.inviteCopyMessage': 'Copiați textul invitației',
-  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText':
+    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'Textul invitației a fost copiat',
-  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart':
+    'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'Selectați membrii',
   'mindmate.home.brief.memberSelected': '{count} selected',
-  'mindmate.home.brief.memberSelectedEmpty': 'Selectați membrii pe care doriți să-i invitați din stânga',
+  'mindmate.home.brief.memberSelectedEmpty':
+    'Selectați membrii pe care doriți să-i invitați din stânga',
   'mindmate.home.brief.memberYou': 'eu',
   'mindmate.home.brief.phonePlaceholder': 'Introduceți numărul dvs. de telefon mobil din 11 cifre',
   'mindmate.home.brief.phoneSearch': 'Găsi',
   'mindmate.home.brief.phoneAdd': 'Adaugă la',
   'mindmate.home.brief.phoneAdded': 'Adăugat',
-  'mindmate.home.brief.phoneEmpty': 'Contul corespunzător numărului de telefon mobil nu a fost găsit',
-  'mindmate.home.brief.phoneInvalid': 'Vă rugăm să introduceți un număr de telefon mobil valid din 11 cifre',
+  'mindmate.home.brief.phoneEmpty':
+    'Contul corespunzător numărului de telefon mobil nu a fost găsit',
+  'mindmate.home.brief.phoneInvalid':
+    'Vă rugăm să introduceți un număr de telefon mobil valid din 11 cifre',
   'mindmate.home.brief.phoneError': 'Căutarea eșuată, vă rugăm să încercați din nou mai târziu',
   'mindmate.home.brief.phoneNoOrg': 'Neînscris la școală',
   'mindmate.home.brief.pendingConsent': 'Așteptați până când cealaltă parte este de acord',
   'mindmate.home.brief.roleAssign': 'Atribuirea rolurilor',
   'mindmate.home.brief.role.leader': 'Lider de echipă',
   'mindmate.home.brief.transferLeaderTitle': 'Liderul echipei de transfer',
-  'mindmate.home.brief.transferLeaderConfirm': 'Confirmați transferul liderului echipei la „{name}”? După transfer, veți pierde drepturile de a încheia seminarii, de a schimba roluri și de a elimina membri.',
+  'mindmate.home.brief.transferLeaderConfirm':
+    'Confirmați transferul liderului echipei la „{name}”? După transfer, veți pierde drepturile de a încheia seminarii, de a schimba roluri și de a elimina membri.',
   'mindmate.home.brief.role.leadPrep': 'persoana principală de rezervă',
   'mindmate.home.brief.role.coPrep': 'Suporter',
   'mindmate.home.brief.role.expert': 'expert',
@@ -475,7 +568,8 @@ export default {
   'mindmate.home.brief.resources': 'Pregătirea resurselor',
   'mindmate.home.brief.optional': 'Opțional',
   'mindmate.home.brief.more': 'Mai multe setări',
-  'mindmate.home.brief.resourceHint': 'Puteți încărca documente sau imagini precum materiale didactice, materiale teoretice, materiale de caz etc.',
+  'mindmate.home.brief.resourceHint':
+    'Puteți încărca documente sau imagini precum materiale didactice, materiale teoretice, materiale de caz etc.',
   'mindmate.home.brief.upload': 'Încărcați fișiere',
   'mindmate.home.brief.skipResources': 'Nu se încarcă încă',
   'mindmate.home.brief.open': 'Începeți predarea și cercetarea',
@@ -484,11 +578,13 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'Vă rugăm să completați mai întâi: {parts}',
   'mindmate.home.memberDialogTitle': 'Selectați profesorii participanți',
-  'mindmate.home.memberDialogHint': 'După selectarea colegilor, formați un grup de predare și cercetare și invitați-i să participe la acest seminar la campus.',
+  'mindmate.home.memberDialogHint':
+    'După selectarea colegilor, formați un grup de predare și cercetare și invitați-i să participe la acest seminar la campus.',
   'mindmate.home.memberDialogConfirm': 'Formați un grup de predare și cercetare',
   'mindmate.home.memberDialogEmpty': 'Fără colegi de invitat',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint':
+    'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'Adaugă la',
   'mindmate.home.groupInfo': 'Informații de grup',
   'mindmate.taskPane.members': 'membru',
@@ -499,7 +595,8 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'Căutați membri',
   'mindmate.highlights.title': 'Esența grupului',
-  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint':
+    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'Nu există încă o esență de grup',
   'mindmate.highlights.pin': 'Setați ca esență',
   'mindmate.highlights.added': 'S-a alăturat deja esenței grupului',
@@ -509,11 +606,13 @@ export default {
   'mindmate.highlights.filterMine': 'am setat {n}',
   'mindmate.highlights.locate': 'Găsiți locația de chat',
   'mindmate.highlights.createdBy': 'Creat din · {name}',
-  'mindmate.highlights.removeHint': 'Numai proprietarii de grupuri și administratorii de predare și cercetare pot elimina mesajele esențiale',
+  'mindmate.highlights.removeHint':
+    'Numai proprietarii de grupuri și administratorii de predare și cercetare pot elimina mesajele esențiale',
   'mindmate.highlights.noticeSetOwn': 'Mesajul dvs. a fost setat ca mesaj recomandat',
   'mindmate.highlights.noticeSetOther': 'Mesajul lui {name} este setat ca mesaj evidențiat',
   'mindmate.highlights.noticeCancelOwn': 'Mesajul dvs. evidențiat a fost anulat.',
-  'mindmate.highlights.noticeCancelOther': 'Cele mai importante momente ale lui {name} au fost anulate.',
+  'mindmate.highlights.noticeCancelOther':
+    'Cele mai importante momente ale lui {name} au fost anulate.',
   'mindmate.highlights.cancelMine': 'Anulează esența grupului',
   'mindmate.highlights.expand': 'Extinde',
   'mindmate.highlights.topic': 'Topic · {topic}',
@@ -521,16 +620,19 @@ export default {
   'mindmate.home.memberOffline': 'Offline',
   'mindmate.home.renameSeminar': 'Modificați denumirea asociației de predare și cercetare',
   'mindmate.home.renameSeminarPlaceholder': 'Introduceți numele seminarului de predare',
-  'mindmate.home.renameSeminarSaved': 'Denumirea asociației de predare și cercetare a fost actualizată',
+  'mindmate.home.renameSeminarSaved':
+    'Denumirea asociației de predare și cercetare a fost actualizată',
   'mindmate.home.renameSeminarFailed': 'Nu se poate actualiza numele seminarului de predare',
   'mindmate.home.inviteDialogTitle': 'Invitați să participați la seminar',
-  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint':
+    'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'Copiați linkul de invitație',
   'mindmate.home.inviteCopyCode': 'Copiați codul de invitație',
   'mindmate.home.inviteCopied': 'Linkul de invitație a fost copiat',
   'mindmate.home.inviteCodeCopied': 'Codul de invitație a fost copiat',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint': 'Încărcați materiale de fundal partajate pentru acest seminar, astfel încât toată lumea din sală să le poată vedea.',
+  'mindmate.folder.hint':
+    'Încărcați materiale de fundal partajate pentru acest seminar, astfel încât toată lumea din sală să le poată vedea.',
   'mindmate.folder.upload': 'Încărcați fișiere',
   'mindmate.folder.uploaded': 'Au fost adăugate resurse partajate',
   'mindmate.shelf.archive': 'Arhivă',
@@ -546,9 +648,11 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} a eliminat „{title}” din produs',
   'mindmate.shelf.noticeRemovedResourceOwn': 'Ați eliminat „{title}” din resursă',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} a eliminat „{title}” din resursă',
-  'mindmate.seminar.spectatorLead': 'Observați și învățați. Puteți urmări discuții, puteți deschide materiale și puteți salva imaginile altor persoane pe propria dvs. pânză.',
+  'mindmate.seminar.spectatorLead':
+    'Observați și învățați. Puteți urmări discuții, puteți deschide materiale și puteți salva imaginile altor persoane pe propria dvs. pânză.',
   'mindmate.seminar.spectatorLimit': 'Nu pot vorbi, răspunde, încărca, descărca, cita sau invita.',
-  'mindmate.seminar.spectatorFiles': 'Poate fi deschis pentru vizualizare, dar nu poate fi descărcat sau modificat.',
+  'mindmate.seminar.spectatorFiles':
+    'Poate fi deschis pentru vizualizare, dar nu poate fi descărcat sau modificat.',
   'mindmate.highlights.export': 'împărtășește',
   'mindmate.highlights.exportAll': 'Distribuie tot',
   'mindmate.highlights.exportPick': 'Alegeți să distribuiți',
@@ -587,25 +691,31 @@ export default {
   'mindmate.artifacts.diagramFallback': 'Graficul MindGraph',
   'mindmate.docViewer.title': 'Previzualizarea documentului',
   'mindmate.docViewer.download': 'descărcare',
-  'mindmate.docViewer.unsupported': 'Acest format de fișier nu acceptă în prezent previzualizarea online, vă rugăm să îl descărcați și să îl vizualizați.',
+  'mindmate.docViewer.unsupported':
+    'Acest format de fișier nu acceptă în prezent previzualizarea online, vă rugăm să îl descărcați și să îl vizualizați.',
   'mindmate.docViewer.loadFailed': 'Nu se poate deschide fișierul',
   'mindmate.docViewer.converting': 'Se convertește document pentru citire...',
-  'mindmate.docViewer.convertFailed': 'Conversia documentului a eșuat. Încercați din nou mai târziu sau descărcați și vizualizați',
+  'mindmate.docViewer.convertFailed':
+    'Conversia documentului a eșuat. Încercați din nou mai târziu sau descărcați și vizualizați',
   'mindmate.docViewer.cite': 'Citat',
-  'mindmate.docViewer.cited': 'Caseta de introducere a fost adăugată și va fi inclusă la trimitere.',
+  'mindmate.docViewer.cited':
+    'Caseta de introducere a fost adăugată și va fi inclusă la trimitere.',
   'mindmate.docViewer.fullscreen': 'ecran complet',
   'mindmate.docViewer.exitFullscreen': 'Ieșiți din ecranul complet',
   'mindmate.folder.more': 'Mai multe acțiuni',
   'mindmate.folder.rename': 'Redenumiți',
-  'mindmate.folder.renameHint': 'Introduceți un nou nume de fișier (extensia trebuie să rămână aceeași)',
+  'mindmate.folder.renameHint':
+    'Introduceți un nou nume de fișier (extensia trebuie să rămână aceeași)',
   'mindmate.folder.renameRequired': 'Vă rugăm să introduceți un nume de fișier',
   'mindmate.folder.pin': 'prindeți sus',
   'mindmate.folder.unpin': 'Anulați fixarea',
   'mindmate.folder.delete': 'şterge',
-  'mindmate.folder.deleteConfirm': 'Sigur doriți să ștergeți „{name}”? Nu poate fi restaurat după ștergere.',
+  'mindmate.folder.deleteConfirm':
+    'Sigur doriți să ștergeți „{name}”? Nu poate fi restaurat după ștergere.',
   'mindmate.composer.more': 'Mai mult',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint': 'Introduceți instrucțiunile pentru a genera o hartă mentală, cum ar fi: comparați cu o diagramă cu bule duble...',
+  'mindmate.composer.mindgraphHint':
+    'Introduceți instrucțiunile pentru a genera o hartă mentală, cum ar fi: comparați cu o diagramă cu bule duble...',
   'mindmate.composer.mindmateTagHint': 'Următorul mesaj va fi trimis către MindMate',
   'mindmate.composer.voice': 'înregistrarea interviului',
   'mindmate.composer.voiceMessage': 'Țineți să vorbiți',
@@ -617,8 +727,10 @@ export default {
   'mindmate.composer.voiceTooShort': 'Înregistrarea este prea scurtă',
   'mindmate.composer.voiceFailed': 'Nu se poate folosi microfonul',
   'mindmate.faceChat.title': 'Înregistrați predarea și cercetarea față în față offline',
-  'mindmate.faceChat.subtitle': 'Identificați colegii vorbitori și împărtășiți înregistrările interviurilor',
-  'mindmate.faceChat.scenes': 'Potrivit pentru întâlniri de grup de predare și cercetare, seminarii de pregătire a lecțiilor și ascultare și evaluare',
+  'mindmate.faceChat.subtitle':
+    'Identificați colegii vorbitori și împărtășiți înregistrările interviurilor',
+  'mindmate.faceChat.scenes':
+    'Potrivit pentru întâlniri de grup de predare și cercetare, seminarii de pregătire a lecțiilor și ascultare și evaluare',
   'mindmate.faceChat.start': 'Începeți înregistrarea',
   'mindmate.faceChat.generate': 'Generați un rezumat',
   'mindmate.faceChat.saveFailed': 'Nu se poate salva istoricul interviurilor',
@@ -686,7 +798,8 @@ export default {
   'mindmate.summary.pick': 'Vă rugăm să selectați un mesaj pentru a rezuma',
   'mindmate.summary.working': 'Rezumând…',
   'mindmate.summary.failed': 'Nu se poate genera rezumatul',
-  'mindmate.summary.busy': 'Vă rugăm să așteptați până când răspunsul curent este terminat înainte de a trimite',
+  'mindmate.summary.busy':
+    'Vă rugăm să așteptați până când răspunsul curent este terminat înainte de a trimite',
   'mindmate.summary.scopeAll': 'Toate noutățile',
   'mindmate.summary.scopePart': '{n} elemente selectate',
   'mindmate.summary.cardTitle': 'Rezumatul conversației',
@@ -713,14 +826,16 @@ export default {
   'mindmate.summary.collapse': 'aproape',
   'mindmate.summary.share': 'Distribuie ca imagine',
   'mindmate.summary.kept': 'Deja lăsat pe această mașină',
-  'mindmate.summary.editHint': 'Fiecare coloană poate fi schimbată după generare. Coloanele goale nu vor apărea în minutele emise.',
+  'mindmate.summary.editHint':
+    'Fiecare coloană poate fi schimbată după generare. Coloanele goale nu vor apărea în minutele emise.',
   'mindmate.summary.pickHint': 'Selectați intervalul de mesaje de inclus în proces-verbal',
   'mindmate.summary.allHint': 'Rezumați toate mesajele din această conversație',
   'mindmate.summary.sinceHint': 'Numai cumulați mesajele noi de când au fost emise ultimul minut',
   'mindmate.summary.highlightsHint': 'Numai mesajele agregate marcate ca esențiale',
   'mindmate.summary.partHint': 'Selectați manual mesajele pe care doriți să le includeți',
   'mindmate.summary.previewTitle': 'Previzualizarea minutelor',
-  'mindmate.summary.previewHint': 'Se poate face clic pe fiecare coloană pentru a edita și apoi alege destinația după efectuarea modificărilor.',
+  'mindmate.summary.previewHint':
+    'Se poate face clic pe fiecare coloană pentru a edita și apoi alege destinația după efectuarea modificărilor.',
   'mindmate.summary.covered': 'Timp de acoperire',
   'mindmate.summary.range': 'domeniul de aplicare',
   'mindmate.summary.edit': 'edita',
@@ -743,19 +858,24 @@ export default {
   'mindmate.summary.host': 'gazdă',
   'mindmate.summary.shareShort': 'împărtășește',
   'mindmate.summary.export': 'Export',
-  'mindmate.summary.prompt': 'Vă rugăm să scrieți un rezumat al conversației bazat pe notele de discuție de mai jos, inclusiv concluzii, dezacorduri și sarcini de făcut. Numai textul rezumat este afișat.',
+  'mindmate.summary.prompt':
+    'Vă rugăm să scrieți un rezumat al conversației bazat pe notele de discuție de mai jos, inclusiv concluzii, dezacorduri și sarcini de făcut. Numai textul rezumat este afișat.',
   'mindmate.composer.summary': 'Rezumatul conversației',
-  'mindmate.composer.mindgraphPrompt': 'Vă rugăm să organizați această discuție într-o hartă mentală.',
-  'mindmate.composer.summaryPrompt': 'Vă rugăm să rezumați cercetările de până acum: concluzii, diferențe și lucruri de făcut.',
+  'mindmate.composer.mindgraphPrompt':
+    'Vă rugăm să organizați această discuție într-o hartă mentală.',
+  'mindmate.composer.summaryPrompt':
+    'Vă rugăm să rezumați cercetările de până acum: concluzii, diferențe și lucruri de făcut.',
   'mindmate.composer.trace': 'Analiza urmelor de colaborare',
-  'mindmate.composer.tracePrompt': 'Vă rugăm să faceți o analiză de urmărire în colaborare bazată pe discuția de până acum: marcați ce a împărtășit toată lumea, unde sunt diferențele, înțelegerile care au fost construite împreună și problemele care nu au fost încă rezolvate.',
+  'mindmate.composer.tracePrompt':
+    'Vă rugăm să faceți o analiză de urmărire în colaborare bazată pe discuția de până acum: marcați ce a împărtășit toată lumea, unde sunt diferențele, înțelegerile care au fost construite împreună și problemele care nu au fost încă rezolvate.',
   'mindmate.composer.agents': 'agent',
   'mindmate.composer.plugins': 'plug-in',
   'mindmate.group.membersAdded': 'Invitat să participe la seminar',
   'mindmate.group.membersAddFailed': 'Nu se poate adăuga membru',
   'mindmate.group.roleUpdateFailed': 'Nu se poate modifica rolul',
   'mindmate.group.memberRemoveFailed': 'Nu se poate elimina membrul',
-  'aiModel.inlineRecTooltip': 'După editarea nodului, apăsați pe Tab pentru a obține recomandări AI',
+  'aiModel.inlineRecTooltip':
+    'După editarea nodului, apăsați pe Tab pentru a obține recomandări AI',
   'aiModel.tabRecBadge': 'Recomandare filă',
   'nodePalette.bridgeAnalogy': 'cuvinte de analogie',
   'nodePalette.bridgeSource': 'cuvânt original',
@@ -767,15 +887,19 @@ export default {
   'nodePalette.error.couldNotGenerateBranches': 'Nu s-a generat ramura',
   'nodePalette.error.createDiagramFirst': 'Creați mai întâi o pictogramă',
   'nodePalette.error.enterTopicText': 'Vă rugăm să introduceți text pentru nodul subiect',
-  'nodePalette.error.replacePlaceholder': 'Introduceți o temă reală pentru a înlocui textul substituent implicit',
+  'nodePalette.error.replacePlaceholder':
+    'Introduceți o temă reală pentru a înlocui textul substituent implicit',
   'nodePalette.fallbackTopicA': 'Subiectul A',
   'nodePalette.fallbackTopicB': 'Subiectul B',
   'nodePalette.finish': 'Termina',
   'nodePalette.generatingIdeas': 'Generarea de idei...',
   'nodePalette.generatingProgress': 'Se generează... {count} primit',
-  'nodePalette.helpDimension': 'Numai 1 dimensiune poate fi selectată, faceți clic pe „Următorul” pentru a continua.',
-  'nodePalette.helpFinish': 'Faceți clic pentru a selecta nodul. După ce selecția este finalizată, faceți clic pe „Finalizare” de mai jos pentru a o adăuga la pictogramă.',
-  'nodePalette.helpNext': 'Selectați nodul și faceți clic pe „Next” pentru a genera următorul nod de etapă.',
+  'nodePalette.helpDimension':
+    'Numai 1 dimensiune poate fi selectată, faceți clic pe „Următorul” pentru a continua.',
+  'nodePalette.helpFinish':
+    'Faceți clic pentru a selecta nodul. După ce selecția este finalizată, faceți clic pe „Finalizare” de mai jos pentru a o adăuga la pictogramă.',
+  'nodePalette.helpNext':
+    'Selectați nodul și faceți clic pe „Next” pentru a genera următorul nod de etapă.',
   'nodePalette.history.replaceAddNodes': 'Înlocuiți/adăugați noduri',
   'nodePalette.loadMore': 'încărcați mai mult',
   'nodePalette.next': 'Următorul pas',

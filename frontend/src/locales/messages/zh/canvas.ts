@@ -13,6 +13,8 @@ export default {
   'canvas.export.noDiagramData': '没有可导出的图示数据',
   'canvas.export.docxError': '文档导出失败，请重试',
   'canvas.export.docxSuccess': '文档导出成功',
+  'canvas.export.librarySaveFailed': '导出成功，但未能保存至资源库',
+  'canvas.export.librarySaved': '已存至我的成果库',
   'canvas.export.pdfError': 'PDF导出失败，请重试',
   'canvas.export.pdfSuccess': 'PDF导出成功',
   'canvas.export.clipboardFallback': '无法写入剪贴板，已改为下载 PNG',
@@ -32,7 +34,8 @@ export default {
   'canvas.exportOptions.layoutPortrait': '纵向',
   'canvas.worksheetText.cancel': '取消',
   'canvas.worksheetText.defaultInstruction': '在空白处补充对应内容，完善图示的整体结构',
-  'canvas.worksheetText.dragDiagramHint': '拖动图示移动位置，拖拽边角缩放，拖拽四边裁剪，或用下方按钮左对齐、居中、右对齐',
+  'canvas.worksheetText.dragDiagramHint':
+    '拖动图示移动位置，拖拽边角缩放，拖拽四边裁剪，或用下方按钮左对齐、居中、右对齐',
   'canvas.worksheetText.alignGroup': '图示对齐',
   'canvas.worksheetText.alignLeft': '左对齐',
   'canvas.worksheetText.alignRight': '右对齐',
@@ -71,6 +74,9 @@ export default {
   'canvas.worksheetText.previewLoading': '正在捕获图示…',
   'canvas.worksheetText.exportDocx': '导出文档',
   'canvas.worksheetText.exportPdf': '导出 PDF',
+  'canvas.worksheetText.saveToLibrary': '保存至资源库',
+  'canvas.worksheetText.librarySaved': '已保存至资源库',
+  'canvas.worksheetText.librarySaveFailed': '保存至资源库失败，请重试',
   'canvas.worksheetText.reset': '恢复默认',
   'canvas.worksheetText.save': '导出',
   'canvas.worksheetText.saved': '学习单文字设置已保存',
@@ -995,8 +1001,7 @@ export default {
   'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
     '有的分支补全好了，有的没成功。你可以再说一次「自动补全」。',
   'canvas.mindMapOneSentence.kittyWorking': '好的，正在处理…',
-  'canvas.mindMapOneSentence.kittyUnavailable':
-    'Kitty 暂不可用，请稍后重试。',
+  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty 暂不可用，请稍后重试。',
   'canvas.mindMapOneSentence.kittyConnectFailed':
     '暂时无法连接画布 Kitty。请确认电脑端已打开该导图，然后重试。',
   'canvas.mindMapOneSentence.clarifyChoices': '请选择一项',

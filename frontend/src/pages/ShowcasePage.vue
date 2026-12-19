@@ -14,7 +14,6 @@ import {
   Heart,
   Image as ImageIcon,
   LayoutTemplate,
-  PanelLeftOpen,
   Plus,
   Search,
   Star,
@@ -39,16 +38,12 @@ import { useLanguage } from '@/composables'
 import { showcaseCoverMediaPending } from '@/composables/admin/showcaseMediaStatus'
 import { eventBus } from '@/composables/core/useEventBus'
 import { useShowcaseMeta } from '@/composables/showcase/useShowcaseMeta'
-import { isTrainingInlineHost } from '@/composables/training/trainingInlineHost'
 import { useAuthStore } from '@/stores'
 import { useShowcaseStore } from '@/stores/showcase'
-import { useUIStore } from '@/stores/ui'
 import { type ShowcasePost, getShowcasePost, getShowcasePosts } from '@/utils/apiClient'
 
 const { t } = useLanguage()
-const inSlide = isTrainingInlineHost()
 const authStore = useAuthStore()
-const uiStore = useUIStore()
 const showcaseStore = useShowcaseStore()
 const { subjectOptions, gradeOptions } = useShowcaseMeta()
 
@@ -362,16 +357,6 @@ watch(searchQuery, () => {
         <!-- Header -->
         <div class="mb-3 flex items-center justify-between gap-4">
           <div class="flex min-w-0 items-start gap-2">
-            <button
-              v-if="uiStore.sidebarCollapsed && !inSlide"
-              type="button"
-              class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-gray-100 bg-white text-gray-600 transition-colors hover:bg-gray-50"
-              :title="t('sidebar.expandSidebar')"
-              :aria-label="t('sidebar.expandSidebar')"
-              @click="uiStore.toggleSidebar()"
-            >
-              <PanelLeftOpen class="h-[18px] w-[18px]" />
-            </button>
             <div class="min-w-0">
               <h1 class="text-xl font-bold text-gray-900"><I18nText k="showcase.title" /></h1>
               <p class="mt-0.5 truncate text-xs text-gray-500">

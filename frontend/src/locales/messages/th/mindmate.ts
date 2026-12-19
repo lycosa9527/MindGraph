@@ -26,11 +26,14 @@ export default {
   'aiModel.tabFocusBadge': 'โฟกัส Tab',
   'aiModel.tabFocusTooltip': 'กด Tab ขณะแก้ไขคำถามโฟกัสเพื่อตรวจสอบ แล้วเลือกทางเลือกในแถบ (− / =)',
   'aiModel.tabFocusQuestionBadge': 'Tab — คำถามโฟกัส',
-  'aiModel.conceptMapFocusQuestionTabTooltip': 'เมื่อเลือกหรือกำลังแก้ไขคำถามโฟกัส: กด Tab เพื่อตรวจด้วย AI (ใส่คำถามที่มีสาระก่อน ต้องเข้าสู่ระบบ)',
+  'aiModel.conceptMapFocusQuestionTabTooltip':
+    'เมื่อเลือกหรือกำลังแก้ไขคำถามโฟกัส: กด Tab เพื่อตรวจด้วย AI (ใส่คำถามที่มีสาระก่อน ต้องเข้าสู่ระบบ)',
   'aiModel.tabContentRecBadge': 'Tab — เนื้อหา',
   'aiModel.tabRelationshipRecBadge': 'Tab — ความสัมพันธ์',
-  'aiModel.conceptMapConceptTabTooltip': 'โหมดแก้ไข (แนวคิดเดี่ยว): กด Tab เพื่อถ้อยคำทางเลือก (ต้องตั้งหัวข้อแล้ว)',
-  'aiModel.conceptMapRelationshipTabTooltip': 'โหมดแก้ไขหรือเลือก (แนวคิดที่เชื่อมแล้ว): กด Tab เพื่อคำแนะนำความสัมพันธ์ลิงก์หลัก',
+  'aiModel.conceptMapConceptTabTooltip':
+    'โหมดแก้ไข (แนวคิดเดี่ยว): กด Tab เพื่อถ้อยคำทางเลือก (ต้องตั้งหัวข้อแล้ว)',
+  'aiModel.conceptMapRelationshipTabTooltip':
+    'โหมดแก้ไขหรือเลือก (แนวคิดที่เชื่อมแล้ว): กด Tab เพื่อคำแนะนำความสัมพันธ์ลิงก์หลัก',
   'aiModel.tooltip.clickDeselect': 'คลิกเพื่อเลิกเลือก {name}',
   'aiModel.tooltip.clickSelect': 'คลิกเพื่อเลือก {name}',
   'aiModel.tooltip.clickSwitch': 'คลิกเพื่อสลับไปผลของ {name}',
@@ -58,7 +61,8 @@ export default {
   'focusQuestion.cannotReadStream': 'อ่านสตรีมคำแนะนำไม่ได้',
   'focusQuestion.confirm': 'ยืนยันและเปิดแคนวาส',
   'focusQuestion.emptyOwn': '(ว่าง)',
-  'focusQuestion.help': 'คำถามโฟกัสคือประเด็นเฉพาะที่แผนที่ของคุณตอบ มันกำหนดขอบเขต—สำหรับแผนที่เกี่ยวกับ “น้ำ” ตัวอย่างเช่น “วัฏจักรน้ำบนโลกเป็นอย่างไร?” หรือ “สมบัติทางกายภาพของน้ำคืออะไร?”',
+  'focusQuestion.help':
+    'คำถามโฟกัสคือประเด็นเฉพาะที่แผนที่ของคุณตอบ มันกำหนดขอบเขต—สำหรับแผนที่เกี่ยวกับ “น้ำ” ตัวอย่างเช่น “วัฏจักรน้ำบนโลกเป็นอย่างไร?” หรือ “สมบัติทางกายภาพของน้ำคืออะไร?”',
   'focusQuestion.loadMoreFailed': 'โหลดเพิ่มไม่ได้',
   'focusQuestion.loginHint': 'เข้าสู่ระบบเพื่อตรวจด้วย AI และรับคำแนะนำ คุณยังพิมพ์คำถามแล้วดำเนินการต่อได้',
   'focusQuestion.needValidate': 'รันตรวจ AI หรือข้าม AI ก่อน',
@@ -76,8 +80,10 @@ export default {
   'focusQuestion.validate': 'ตรวจด้วย AI',
   'focusQuestion.validationRequestFailed': 'คำขอตรวจล้มเหลว',
   'focusQuestion.weakLabel': 'อ่อน',
-  'mindmate.backupServerNotice': 'เซิร์ฟเวอร์ข้อความหลักมีปัญหา จึงใช้งานเซิร์ฟเวอร์สำรองอยู่ โปรดกลับมาในอีกไม่กี่นาทีเพื่อดึงการสนทนากลับมา',
-  'mindmate.mainServerDownRetry': 'เซิร์ฟเวอร์ข้อความหลักอาจไม่พร้อมใช้งาน โปรดลองอีกครั้ง จากนั้นเซิร์ฟเวอร์สำรองจะถูกใช้โดยอัตโนมัติ',
+  'mindmate.backupServerNotice':
+    'เซิร์ฟเวอร์ข้อความหลักมีปัญหา จึงใช้งานเซิร์ฟเวอร์สำรองอยู่ โปรดกลับมาในอีกไม่กี่นาทีเพื่อดึงการสนทนากลับมา',
+  'mindmate.mainServerDownRetry':
+    'เซิร์ฟเวอร์ข้อความหลักอาจไม่พร้อมใช้งาน โปรดลองอีกครั้ง จากนั้นเซิร์ฟเวอร์สำรองจะถูกใช้โดยอัตโนมัติ',
   'mindmate.backupServerFailed': 'เซิร์ฟเวอร์สำรองยังตอบกลับไม่เสร็จอีกด้วย โปรดลองอีกครั้งในภายหลัง',
   'mindmate.networkRetry': 'เครือข่ายผิดปกติ โปรดตรวจสอบเครือข่ายแล้วลองอีกครั้ง',
   'mindmate.replyCutOff': 'การตอบกลับถูกขัดจังหวะ โปรดลองอีกครั้ง',
@@ -123,13 +129,16 @@ export default {
   'mindmate.diagramContext.purpose.generic': 'นี่คือแผนภาพ',
   'mindmate.diagramContext.purpose.circle_map': 'แผนภาพวงกลมใช้ในการพัฒนาการเชื่อมโยงรอบคำกลาง',
   'mindmate.diagramContext.purpose.bubble_map': 'แผนภูมิฟองใช้เพื่ออธิบายลักษณะของวัตถุ',
-  'mindmate.diagramContext.purpose.double_bubble_map': 'แผนภูมิฟองคู่ใช้เพื่อเปรียบเทียบความเหมือนและความแตกต่างระหว่างสองสิ่ง',
+  'mindmate.diagramContext.purpose.double_bubble_map':
+    'แผนภูมิฟองคู่ใช้เพื่อเปรียบเทียบความเหมือนและความแตกต่างระหว่างสองสิ่ง',
   'mindmate.diagramContext.purpose.tree_map': 'แผนผังต้นไม้ใช้ในการจำแนกสิ่งต่าง ๆ ตามเกณฑ์',
   'mindmate.diagramContext.purpose.brace_map': 'แผนภาพวงเล็บใช้เพื่อแบ่งทั้งหมดออกเป็นส่วนต่างๆ',
   'mindmate.diagramContext.purpose.flow_map': 'ผังงานใช้เพื่อแสดงรายการขั้นตอนของกระบวนการตามลำดับ',
-  'mindmate.diagramContext.purpose.multi_flow_map': 'ผังงานที่ซับซ้อนใช้เพื่อวิเคราะห์สาเหตุและผลที่ตามมาของเหตุการณ์',
+  'mindmate.diagramContext.purpose.multi_flow_map':
+    'ผังงานที่ซับซ้อนใช้เพื่อวิเคราะห์สาเหตุและผลที่ตามมาของเหตุการณ์',
   'mindmate.diagramContext.purpose.bridge_map': 'แผนภาพบริดจ์ใช้เพื่อแสดงความสัมพันธ์โดยใช้ชุดการเปรียบเทียบ',
-  'mindmate.diagramContext.purpose.concept_map': 'แผนที่แนวคิดใช้เพื่อจัดระเบียบแนวคิดและความสัมพันธ์ระหว่างแนวคิดให้เป็นโครงสร้างความรู้',
+  'mindmate.diagramContext.purpose.concept_map':
+    'แผนที่แนวคิดใช้เพื่อจัดระเบียบแนวคิดและความสัมพันธ์ระหว่างแนวคิดให้เป็นโครงสร้างความรู้',
   'mindmate.diagramContext.purpose.mindmap': 'แผนที่ความคิดใช้เพื่อขยายออกจากหัวข้อหลัก',
   'mindmate.diagramContext.field.center': 'คำกลาง: {text}',
   'mindmate.diagramContext.field.topic': 'เรื่อง: {text}',
@@ -163,10 +172,12 @@ export default {
   'mindmate.openCanvasNoLibraryId': 'ไดอะแกรมยังไม่ได้บันทึกลงห้องสมุด เข้าสู่ระบบแล้วลองอีกครั้ง',
   'mindmate.openCanvasSaveRetry': 'บันทึกไดอะแกรมนี้ไปห้องสมุดอัตโนมัติไม่ได้ สร้างใหม่ หากยังเกิด ให้ติดต่อผู้ดูแล',
   'mindmate.openCanvasSwitchTitle': 'สลับไดอะแกรม',
-  'mindmate.openCanvasSwitchBody': 'เปิด “{target}” ในแคนวาส? ไดอะแกรมปัจจุบันคือ “{current}” การเปลี่ยนแปลงที่ยังไม่บันทึกอาจหายไป',
+  'mindmate.openCanvasSwitchBody':
+    'เปิด “{target}” ในแคนวาส? ไดอะแกรมปัจจุบันคือ “{current}” การเปลี่ยนแปลงที่ยังไม่บันทึกอาจหายไป',
   'mindmate.openCanvasSwitchOk': 'เปิด',
   'mindmate.diagramLibraryFull': 'ห้องสมุดไดอะแกรมเต็ม ลบไดอะแกรมเก่าแล้วลองอีกครั้ง',
-  'mindmate.diagramPreviewExpired': 'ตัวอย่างนี้ไม่อยู่ในแคชเบราว์เซอร์แล้ว—รูปชั่วคราวถูกล้าง แตะประกาศนี้หรือใช้ «แก้ไขในแคนวาส» ด้านล่างเพื่อเปิดไดอะแกรม',
+  'mindmate.diagramPreviewExpired':
+    'ตัวอย่างนี้ไม่อยู่ในแคชเบราว์เซอร์แล้ว—รูปชั่วคราวถูกล้าง แตะประกาศนี้หรือใช้ «แก้ไขในแคนวาส» ด้านล่างเพื่อเปิดไดอะแกรม',
   'mindmate.tooltip.copy': 'คัดลอก',
   'mindmate.tooltip.dislike': 'ไม่ชอบ',
   'mindmate.tooltip.edit': 'แก้ไข',
@@ -175,13 +186,17 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'แชร์',
   'mindmate.exportWordTemplate': 'ส่งออกเทมเพลต Word',
-  'mindmate.tooltip.exportWordTemplate': 'ส่งออกตามเทมเพลตการออกแบบการสอนห้องเรียนการพัฒนาความคิดของ Beijing Normal University',
+  'mindmate.tooltip.exportWordTemplate':
+    'ส่งออกตามเทมเพลตการออกแบบการสอนห้องเรียนการพัฒนาความคิดของ Beijing Normal University',
   'mindmate.exportWordTemplateOk': 'คำออกแบบการเรียนการสอนได้ถูกส่งออกแล้ว',
-  'mindmate.exportWordTemplateStarted': 'การออกแบบการเรียนการสอน Word กำลังถูกสร้างขึ้นและจะถูกดาวน์โหลดโดยอัตโนมัติหลังจากเสร็จสิ้น (คุณสามารถออกจากหน้านี้ได้)',
+  'mindmate.exportWordTemplateStarted':
+    'การออกแบบการเรียนการสอน Word กำลังถูกสร้างขึ้นและจะถูกดาวน์โหลดโดยอัตโนมัติหลังจากเสร็จสิ้น (คุณสามารถออกจากหน้านี้ได้)',
   'mindmate.exportWordTemplateFail': 'ส่งออกเทมเพลต Word ไม่สำเร็จ โปรดลองอีกครั้ง',
   'mindmate.exportWordTemplateFailNotFlagged': 'การตอบกลับนี้ไม่สามารถส่งออกเป็นเทมเพลต Word ได้',
-  'mindmate.exportWordTemplateFailTooLarge': 'เนื้อหาการออกแบบการเรียนการสอนยาวเกินไปและไม่สามารถส่งออกได้',
-  'mindmate.exportWordTemplateFailNetwork': 'เครือข่ายทำงานผิดปกติ การดาวน์โหลด Word ยังไม่เสร็จสมบูรณ์ โปรดลองอีกครั้ง',
+  'mindmate.exportWordTemplateFailTooLarge':
+    'เนื้อหาการออกแบบการเรียนการสอนยาวเกินไปและไม่สามารถส่งออกได้',
+  'mindmate.exportWordTemplateFailNetwork':
+    'เครือข่ายทำงานผิดปกติ การดาวน์โหลด Word ยังไม่เสร็จสมบูรณ์ โปรดลองอีกครั้ง',
   'mindmate.exportWordTemplateFailServer': 'เซิร์ฟเวอร์ล้มเหลวในการสร้าง Word โปรดลองอีกครั้งในภายหลัง',
   'mindmate.convertToDocument': 'แปลงเป็นเอกสาร',
   'mindmate.tooltip.convertToDocument': 'บันทึกการตอบกลับนี้เป็น Word และรวมไว้ในผลิตภัณฑ์การวิจัย',
@@ -268,7 +283,8 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'แผนที่ความคิด',
   'rootConceptModal.addBranchAria': 'เพิ่มกิ่ง',
   'rootConceptModal.addBranchTooltip': 'เพิ่มกิ่ง (หลีกเลี่ยงซ้ำ)',
-  'rootConceptModal.helpFooter': 'แต่ละแท็บคือกิ่งความรู้หนึ่งกิ่ง แนวคิดเชื่อมกับรากและเชื่อมข้ามได้ภายหลัง ลากไปแคนวาสเพื่อเชื่อมกับรากอัตโนมัติ',
+  'rootConceptModal.helpFooter':
+    'แต่ละแท็บคือกิ่งความรู้หนึ่งกิ่ง แนวคิดเชื่อมกับรากและเชื่อมข้ามได้ภายหลัง ลากไปแคนวาสเพื่อเชื่อมกับรากอัตโนมัติ',
   'rootConceptModal.splittingLoading': 'กำลังแยกกิ่งและสร้างแนวคิด…',
   'rootConceptModal.tabTitleRoot': 'แนวคิดราก: {text}',
   'rootConceptModal.title': 'แนวคิดราก',
@@ -278,7 +294,8 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'เข้าร่วมสัมมนาโรงเรียน',
   'mindmate.collabJoinPublicSeminar': 'เข้าร่วมสัมมนาสาธารณะ',
   'mindmate.collabStartSession': 'เริ่มสัมมนา',
-  'mindmate.collabStartSessionHint': 'เลือกหนึ่งในการสนทนาทางประวัติศาสตร์และเลือกระหว่างในมหาวิทยาลัยหรือพื้นที่สาธารณะ',
+  'mindmate.collabStartSessionHint':
+    'เลือกหนึ่งในการสนทนาทางประวัติศาสตร์และเลือกระหว่างในมหาวิทยาลัยหรือพื้นที่สาธารณะ',
   'mindmate.collabStartSessionScope': 'ขอบเขตการสัมมนา',
   'mindmate.collabStartSessionOrg': 'ในวิทยาเขต',
   'mindmate.collabStartSessionPublic': 'สาธารณะ',
@@ -311,13 +328,13 @@ export default {
   'mindmate.collabPokeSent': 'ส่งการเตือนแล้ว',
   'mindmate.collabPokeOffline': 'ดูเหมือนออฟไลน์ เราจัดคิวการเตือนไว้หากทำได้',
   'mindmate.collabPokeFailed': 'ส่งการเตือนไม่ได้',
-  'mindmate.collabInputPlaceholder': 'ส่งข้อความ หรือใช้ {\'@\'}MindMate เพื่อถาม AI…',
+  'mindmate.collabInputPlaceholder': "ส่งข้อความ หรือใช้ {'@'}MindMate เพื่อถาม AI…",
   'mindmate.collabRecipientTabsLabel': 'ผู้รับข้อความ',
   'mindmate.collabRecipientAll': 'ถึงทุกคน',
   'mindmate.collabInputPlaceholderMindmate': 'ถาม AI…',
   'mindmate.collabInputPlaceholderAll': 'ส่งข้อความถึงครูในห้องนี้…',
-  'mindmate.collabInputPlaceholderSeminar': 'ส่งข้อความหรือ {\'@\'}{agentName}',
-  'mindmate.collabInputHint': 'ข้อความธรรมดาเห็นได้เฉพาะครู {\'@\'}MindMate เรียก AI (บทสนทนาร่วม)',
+  'mindmate.collabInputPlaceholderSeminar': "ส่งข้อความหรือ {'@'}{agentName}",
+  'mindmate.collabInputHint': "ข้อความธรรมดาเห็นได้เฉพาะครู {'@'}MindMate เรียก AI (บทสนทนาร่วม)",
   'mindmate.collabSharedPanelTitle': 'เข้าร่วมห้องแชท',
   'mindmate.collabSharedCodeHint': 'ใส่รหัสเชิญ (xxx-xxx) เพื่อเข้าร่วมห้องแชท MindMate ร่วม',
   'mindmate.collabStartOrg': 'เริ่มห้ององค์กร',
@@ -388,7 +405,9 @@ export default {
   'mindmate.home.modeDialogue': 'เริ่มการสนทนา',
   'mindmate.home.modeSeminar': 'การสนทนากลุ่มสนทนา',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
-  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.home.seminarDemoShortLabel': 'Demo',
+  'mindmate.seminarDemo.readonly':
+    'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'เข้าสู่หัวข้อสัมมนา',
   'mindmate.home.seminarSuggestLabel': 'คุณสามารถเริ่มต้นได้ดังนี้:',
   'mindmate.home.seminarSuggestStart': 'เริ่มต้นการสอนและการวิจัยในมหาวิทยาลัย',
@@ -414,8 +433,10 @@ export default {
   'mindmate.home.brief.participants': 'ผู้เข้าร่วม',
   'mindmate.home.brief.visibilityOrg': 'การสอนและการวิจัยในมหาวิทยาลัย',
   'mindmate.home.brief.visibilityNetwork': 'การสอนและการวิจัยข้ามโรงเรียน',
-  'mindmate.home.brief.orgHint': 'สมาชิกโรงเรียนไม่จำเป็นต้องเห็นด้วย เมื่อเปิดใช้งานแล้วจะปรากฏโดยตรงในการสอนและการวิจัยประวัติศาสตร์ของกันและกัน',
-  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint':
+    'สมาชิกโรงเรียนไม่จำเป็นต้องเห็นด้วย เมื่อเปิดใช้งานแล้วจะปรากฏโดยตรงในการสอนและการวิจัยประวัติศาสตร์ของกันและกัน',
+  'mindmate.home.brief.networkHint':
+    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'ยังไม่มีการกำหนดบทบาท',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'ไม่มีคนที่ตรงกัน',
@@ -434,16 +455,21 @@ export default {
   'mindmate.home.brief.orgSearch': 'องค์กรค้นหา',
   'mindmate.home.brief.orgSelectAll': 'เลือกทั้งหมด',
   'mindmate.home.brief.orgClearAll': 'ชัดเจน',
-  'mindmate.home.brief.orgInviteHint': 'คัดกรององค์กรอื่นๆ และทำเครื่องหมายในช่องคำเชิญของครู และเข้าร่วมหลังจากที่อีกฝ่ายยอมรับ',
+  'mindmate.home.brief.orgInviteHint':
+    'คัดกรององค์กรอื่นๆ และทำเครื่องหมายในช่องคำเชิญของครู และเข้าร่วมหลังจากที่อีกฝ่ายยอมรับ',
   'mindmate.home.brief.orgListEmpty': 'ขณะนี้ไม่มีองค์กรที่จะกรอง โปรดลองอีกครั้งในภายหลัง',
-  'mindmate.home.brief.phoneInviteHint': 'ป้อนหมายเลขโทรศัพท์มือถือที่ลงทะเบียนของอีกฝ่ายเพื่อค้นหาและตรวจสอบคำเชิญ อีกฝ่ายตกลงที่จะเข้าร่วม',
-  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.phoneInviteHint':
+    'ป้อนหมายเลขโทรศัพท์มือถือที่ลงทะเบียนของอีกฝ่ายเพื่อค้นหาและตรวจสอบคำเชิญ อีกฝ่ายตกลงที่จะเข้าร่วม',
+  'mindmate.home.brief.inviteCodeHint':
+    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'สร้างรหัสเชิญ',
   'mindmate.home.brief.inviteCodeRefresh': 'เปลี่ยนอันอื่น',
   'mindmate.home.brief.inviteCopyMessage': 'คัดลอกข้อความเชิญ',
-  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText':
+    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'คัดลอกข้อความเชิญแล้ว',
-  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart':
+    'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'เลือกสมาชิก',
   'mindmate.home.brief.memberSelected': '{count} selected',
   'mindmate.home.brief.memberSelectedEmpty': 'เลือกสมาชิกที่คุณต้องการเชิญจากด้านซ้าย',
@@ -460,7 +486,8 @@ export default {
   'mindmate.home.brief.roleAssign': 'การมอบหมายบทบาท',
   'mindmate.home.brief.role.leader': 'หัวหน้าทีม',
   'mindmate.home.brief.transferLeaderTitle': 'ย้ายหัวหน้าทีม',
-  'mindmate.home.brief.transferLeaderConfirm': 'ยืนยันย้ายหัวหน้าทีมไป "{name}" หรือไม่? หลังจากการโอน คุณจะสูญเสียสิทธิ์ในการยุติการสัมมนา เปลี่ยนบทบาท และถอดสมาชิกออก',
+  'mindmate.home.brief.transferLeaderConfirm':
+    'ยืนยันย้ายหัวหน้าทีมไป "{name}" หรือไม่? หลังจากการโอน คุณจะสูญเสียสิทธิ์ในการยุติการสัมมนา เปลี่ยนบทบาท และถอดสมาชิกออก',
   'mindmate.home.brief.role.leadPrep': 'บุคคลสำรองหลัก',
   'mindmate.home.brief.role.coPrep': 'ผู้สนับสนุน',
   'mindmate.home.brief.role.expert': 'ผู้เชี่ยวชาญ',
@@ -484,11 +511,13 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'กรุณากรอกก่อน: {parts}',
   'mindmate.home.memberDialogTitle': 'เลือกครูที่เข้าร่วม',
-  'mindmate.home.memberDialogHint': 'หลังจากเลือกเพื่อนร่วมงานแล้ว ให้จัดตั้งกลุ่มการสอนและการวิจัย และเชิญพวกเขาเข้าร่วมการสัมมนาในมหาวิทยาลัยนี้',
+  'mindmate.home.memberDialogHint':
+    'หลังจากเลือกเพื่อนร่วมงานแล้ว ให้จัดตั้งกลุ่มการสอนและการวิจัย และเชิญพวกเขาเข้าร่วมการสัมมนาในมหาวิทยาลัยนี้',
   'mindmate.home.memberDialogConfirm': 'จัดตั้งกลุ่มการสอนและการวิจัย',
   'mindmate.home.memberDialogEmpty': 'ไม่มีเพื่อนร่วมงานที่จะเชิญ',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint':
+    'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'เพิ่มไปที่',
   'mindmate.home.groupInfo': 'ข้อมูลกลุ่ม',
   'mindmate.taskPane.members': 'สมาชิก',
@@ -499,7 +528,8 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'ค้นหาสมาชิก',
   'mindmate.highlights.title': 'สาระสำคัญของกลุ่ม',
-  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint':
+    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'ยังไม่มีสาระสำคัญของกลุ่ม',
   'mindmate.highlights.pin': 'ตั้งเป็นสาระสำคัญ',
   'mindmate.highlights.added': 'เข้าร่วมกลุ่มสาระสำคัญแล้ว',
@@ -509,7 +539,8 @@ export default {
   'mindmate.highlights.filterMine': 'ฉันตั้งค่า {n}',
   'mindmate.highlights.locate': 'ค้นหาตำแหน่งการแชท',
   'mindmate.highlights.createdBy': 'สร้างจาก · {name}',
-  'mindmate.highlights.removeHint': 'มีเพียงเจ้าของกลุ่มและผู้บริหารการสอนและการวิจัยเท่านั้นที่สามารถลบข้อความสำคัญได้',
+  'mindmate.highlights.removeHint':
+    'มีเพียงเจ้าของกลุ่มและผู้บริหารการสอนและการวิจัยเท่านั้นที่สามารถลบข้อความสำคัญได้',
   'mindmate.highlights.noticeSetOwn': 'ข้อความของคุณถูกตั้งค่าเป็นข้อความเด่น',
   'mindmate.highlights.noticeSetOther': 'ข้อความของ {name} ถูกตั้งค่าเป็นข้อความไฮไลต์',
   'mindmate.highlights.noticeCancelOwn': 'ข้อความไฮไลต์ของคุณถูกยกเลิกแล้ว',
@@ -524,7 +555,8 @@ export default {
   'mindmate.home.renameSeminarSaved': 'ปรับปรุงชื่อสมาคมการสอนและการวิจัย',
   'mindmate.home.renameSeminarFailed': 'ไม่สามารถอัพเดทชื่องานสัมมนาการสอนได้',
   'mindmate.home.inviteDialogTitle': 'ขอเชิญเข้าร่วมสัมมนา',
-  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint':
+    'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'คัดลอกลิงก์คำเชิญ',
   'mindmate.home.inviteCopyCode': 'คัดลอกรหัสคำเชิญ',
   'mindmate.home.inviteCopied': 'คัดลอกลิงก์คำเชิญแล้ว',
@@ -546,7 +578,8 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} ลบ "{title}" ออกจากผลิตภัณฑ์',
   'mindmate.shelf.noticeRemovedResourceOwn': 'คุณลบ "{title}" ออกจากทรัพยากร',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} ลบ "{title}" ออกจากทรัพยากร',
-  'mindmate.seminar.spectatorLead': 'คุณสังเกตและเรียนรู้ คุณสามารถดูการอภิปราย เปิดสื่อ และบันทึกรูปภาพของผู้อื่นลงบนผืนผ้าใบของคุณเองได้',
+  'mindmate.seminar.spectatorLead':
+    'คุณสังเกตและเรียนรู้ คุณสามารถดูการอภิปราย เปิดสื่อ และบันทึกรูปภาพของผู้อื่นลงบนผืนผ้าใบของคุณเองได้',
   'mindmate.seminar.spectatorLimit': 'ไม่สามารถพูด ตอบกลับ อัพโหลด ดาวน์โหลด เสนอราคา หรือเชิญได้',
   'mindmate.seminar.spectatorFiles': 'สามารถเปิดดูได้ แต่ไม่สามารถดาวน์โหลดหรือแก้ไขได้',
   'mindmate.highlights.export': 'แบ่งปัน',
@@ -618,7 +651,8 @@ export default {
   'mindmate.composer.voiceFailed': 'ไม่สามารถใช้ไมโครโฟนได้',
   'mindmate.faceChat.title': 'บันทึกการสอนและการวิจัยแบบเห็นหน้ากันแบบออฟไลน์',
   'mindmate.faceChat.subtitle': 'ระบุเพื่อนร่วมงานที่พูดและแบ่งปันบันทึกการสัมภาษณ์',
-  'mindmate.faceChat.scenes': 'เหมาะสำหรับการประชุมกลุ่มการสอนและการวิจัย การสัมมนาเตรียมบทเรียน และการฟังบรรยายและประเมินผล',
+  'mindmate.faceChat.scenes':
+    'เหมาะสำหรับการประชุมกลุ่มการสอนและการวิจัย การสัมมนาเตรียมบทเรียน และการฟังบรรยายและประเมินผล',
   'mindmate.faceChat.start': 'เริ่มการบันทึก',
   'mindmate.faceChat.generate': 'สร้างบทสรุป',
   'mindmate.faceChat.saveFailed': 'ไม่สามารถบันทึกประวัติการสัมภาษณ์ได้',
@@ -743,12 +777,14 @@ export default {
   'mindmate.summary.host': 'เจ้าภาพ',
   'mindmate.summary.shareShort': 'แบ่งปัน',
   'mindmate.summary.export': 'ส่งออก',
-  'mindmate.summary.prompt': 'โปรดเขียนบทสรุปของการสนทนาตามบันทึกการสนทนาด้านล่าง รวมถึงข้อสรุป ความขัดแย้ง และสิ่งที่ต้องทำ ส่งออกเฉพาะข้อความสรุปเท่านั้น',
+  'mindmate.summary.prompt':
+    'โปรดเขียนบทสรุปของการสนทนาตามบันทึกการสนทนาด้านล่าง รวมถึงข้อสรุป ความขัดแย้ง และสิ่งที่ต้องทำ ส่งออกเฉพาะข้อความสรุปเท่านั้น',
   'mindmate.composer.summary': 'สรุปบทสนทนา',
   'mindmate.composer.mindgraphPrompt': 'กรุณาจัดการอภิปรายนี้ลงในแผนที่ความคิด',
   'mindmate.composer.summaryPrompt': 'โปรดสรุปการวิจัยจนถึงตอนนี้: ข้อสรุป ความแตกต่าง และสิ่งที่ต้องทำ',
   'mindmate.composer.trace': 'การวิเคราะห์การติดตามการทำงานร่วมกัน',
-  'mindmate.composer.tracePrompt': 'โปรดทำการวิเคราะห์การติดตามแบบร่วมมือกันตามการสนทนาจนถึงตอนนี้: ทำเครื่องหมายสิ่งที่ทุกคนแบ่งปัน ความแตกต่างอยู่ที่ไหน ความเข้าใจที่ถูกสร้างขึ้นร่วมกัน และปัญหาที่ยังไม่ได้รับการแก้ไข',
+  'mindmate.composer.tracePrompt':
+    'โปรดทำการวิเคราะห์การติดตามแบบร่วมมือกันตามการสนทนาจนถึงตอนนี้: ทำเครื่องหมายสิ่งที่ทุกคนแบ่งปัน ความแตกต่างอยู่ที่ไหน ความเข้าใจที่ถูกสร้างขึ้นร่วมกัน และปัญหาที่ยังไม่ได้รับการแก้ไข',
   'mindmate.composer.agents': 'ตัวแทน',
   'mindmate.composer.plugins': 'ปลั๊กอิน',
   'mindmate.group.membersAdded': 'ขอเชิญเข้าร่วมสัมมนา',

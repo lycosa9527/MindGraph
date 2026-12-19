@@ -53,6 +53,12 @@ describe('displayedNodeFontSize', () => {
   it('uses 16px for a mind-map branch that has no stored size', () => {
     expect(displayedNodeFontSize('mindmap', { id: 'branch-1', type: 'branch' }, {}, [])).toBe(16)
   })
+
+  it('uses 14px for a flow-map substep that has no stored size', () => {
+    expect(
+      displayedNodeFontSize('flow_map', { id: 'flow-substep-0-0', type: 'flowSubstep' }, {}, [])
+    ).toBe(14)
+  })
 })
 
 describe('floating toolbar font size', () => {

@@ -22,7 +22,7 @@ import {
 
 export const FLOW_TOPIC_FONT_SIZE = 18
 export const FLOW_STEP_FONT_SIZE = 16
-export const FLOW_SUBSTEP_FONT_SIZE = 12
+export const FLOW_SUBSTEP_FONT_SIZE = 14
 
 export type FlowPillRole = 'topic' | 'step' | 'substep'
 

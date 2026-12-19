@@ -24,22 +24,28 @@ export default {
   'aiModel.relationshipsBadge': 'Əlaqələr',
   'aiModel.relationshipsTooltip': 'Konseptləri bağlamaq üçün sürükləyin — AI əlaqələr yaradacaq',
   'aiModel.tabFocusBadge': 'Tab fokus',
-  'aiModel.tabFocusTooltip': 'Fokus sualını redaktə edərkən Tab basın; sonra paneldə alternativləri seçin (− / =)',
+  'aiModel.tabFocusTooltip':
+    'Fokus sualını redaktə edərkən Tab basın; sonra paneldə alternativləri seçin (− / =)',
   'aiModel.tabFocusQuestionBadge': 'Tab — fokus sualı',
-  'aiModel.conceptMapFocusQuestionTabTooltip': 'Fokus sualı seçilib və ya redaktə olunur: AI yoxlaması üçün Tab basın (əvvəlcə mənalı sual yazın; giriş tələb olunur).',
+  'aiModel.conceptMapFocusQuestionTabTooltip':
+    'Fokus sualı seçilib və ya redaktə olunur: AI yoxlaması üçün Tab basın (əvvəlcə mənalı sual yazın; giriş tələb olunur).',
   'aiModel.tabContentRecBadge': 'Tab — məzmun',
   'aiModel.tabRelationshipRecBadge': 'Tab — əlaqə',
-  'aiModel.conceptMapConceptTabTooltip': 'Redaktə rejimi (təcrid olunmuş konsept): alternativ ifadələr üçün Tab basın (mövzu təyin olunmalıdır).',
-  'aiModel.conceptMapRelationshipTabTooltip': 'Redaktə və ya seçim rejimi (bağlı konsept): fokus link əlaqə təklifləri üçün Tab basın.',
+  'aiModel.conceptMapConceptTabTooltip':
+    'Redaktə rejimi (təcrid olunmuş konsept): alternativ ifadələr üçün Tab basın (mövzu təyin olunmalıdır).',
+  'aiModel.conceptMapRelationshipTabTooltip':
+    'Redaktə və ya seçim rejimi (bağlı konsept): fokus link əlaqə təklifləri üçün Tab basın.',
   'aiModel.tooltip.clickDeselect': '{name} seçimini ləğv etmək üçün klikləyin',
   'aiModel.tooltip.clickSelect': '{name} seçmək üçün klikləyin',
   'aiModel.tooltip.clickSwitch': '{name} nəticəsinə keçmək üçün klikləyin',
   'aiModel.tooltip.generating': '{name} yaradır...',
   'aiModel.tooltip.modelFailed': '{name} generasiyası uğursuz oldu',
   'aiModel.tooltip.showingResult': 'Hazırda {name} nəticəsi göstərilir',
-  'aiModel.hostPickBadgeTooltip': 'Ev sahibi bu modelin diaqram versiyasını redaktə edir (çoxmodellı görünüş)',
+  'aiModel.hostPickBadgeTooltip':
+    'Ev sahibi bu modelin diaqram versiyasını redaktə edir (çoxmodellı görünüş)',
   'aiModel.hostPickBadgeAria': 'Ev sahibi {name} ilə redaktə edir',
-  'autoComplete.conceptMapRealtime': 'Konsept xəritələri real vaxt əlaqə təkliflərindən istifadə edir; yaratmaq üçün link qurun',
+  'autoComplete.conceptMapRealtime':
+    'Konsept xəritələri real vaxt əlaqə təkliflərindən istifadə edir; yaratmaq üçün link qurun',
   'autoComplete.doubleBubbleNeedBothTopics': 'Generasiyadan əvvəl sol və sağ mövzuları doldurun',
   'autoComplete.doubleBubbleTopicPair': '{left} və {right}',
   'autoComplete.enterTopicFirst': 'Əvvəlcə mövzu məzmununu daxil edin',
@@ -52,15 +58,18 @@ export default {
   'conceptMapPicker.currentFocusQuestion': 'Cari fokus sualı',
   'conceptMapPicker.currentRootConcept': 'Cari kök konsept',
   'conceptMapPicker.focusAlternativesHint': 'Alternativlər (səhifədə {pageSize}, uyğun hündürlük)',
-  'conceptMapPicker.rootAlternativesHint': 'Kök alternativləri (səhifədə {pageSize}, uyğun hündürlük)',
+  'conceptMapPicker.rootAlternativesHint':
+    'Kök alternativləri (səhifədə {pageSize}, uyğun hündürlük)',
   'conceptMapPicker.suggestionsEmpty': 'Hələ təklif yoxdur. Daha çox üçün = basın.',
   'focusQuestion.alternativesAria': 'Alternativ fokus sualları',
   'focusQuestion.cannotReadStream': 'Təklif axını oxuna bilmədi',
   'focusQuestion.confirm': 'Təsdiq et və kətanı aç',
   'focusQuestion.emptyOwn': '(boş)',
-  'focusQuestion.help': 'Fokus sualı xəritənizin cavab verdiyi konkret məsələdir. Əhatəni müəyyən edir — “su” haqqında xəritə üçün nümunələr: “Yerdə su necə dövran edir?” və ya “Suyun fiziki xassələri nələrdir?”',
+  'focusQuestion.help':
+    'Fokus sualı xəritənizin cavab verdiyi konkret məsələdir. Əhatəni müəyyən edir — “su” haqqında xəritə üçün nümunələr: “Yerdə su necə dövran edir?” və ya “Suyun fiziki xassələri nələrdir?”',
   'focusQuestion.loadMoreFailed': 'Daha çox yüklənmədi',
-  'focusQuestion.loginHint': 'AI ilə yoxlamaq və təklif almaq üçün daxil olun. Sual yazıb davam edə bilərsiniz.',
+  'focusQuestion.loginHint':
+    'AI ilə yoxlamaq və təklif almaq üçün daxil olun. Sual yazıb davam edə bilərsiniz.',
   'focusQuestion.needValidate': 'Əvvəlcə AI yoxlamasını işə salın və ya AI-ni keçin',
   'focusQuestion.networkError': 'Şəbəkə xətası',
   'focusQuestion.noResult': 'Nəticə yoxdur',
@@ -69,28 +78,38 @@ export default {
   'focusQuestion.placeholder': 'Fokus sualınızı yazın…',
   'focusQuestion.skip': 'Keç',
   'focusQuestion.suggestionsEmpty': 'Hələ təklif yoxdur. Növbəti partiya üçün = basın.',
-  'focusQuestion.suggestionsHint': 'Alternativlər (səhifədə 5: − əvvəlki, = növbəti; son səhifədə = daha çox yükləyir)',
+  'focusQuestion.suggestionsHint':
+    'Alternativlər (səhifədə 5: − əvvəlki, = növbəti; son səhifədə = daha çox yükləyir)',
   'focusQuestion.suggestionsRequestFailed': 'Təklif sorğusu uğursuz oldu',
-  'focusQuestion.title': 'Standart rejim · Bu konsept xəritəsi hansı fokus sualına cavab verməlidir?',
+  'focusQuestion.title':
+    'Standart rejim · Bu konsept xəritəsi hansı fokus sualına cavab verməlidir?',
   'focusQuestion.tooShort': 'Qısa fokus sualı daxil edin',
   'focusQuestion.validate': 'AI yoxlaması',
   'focusQuestion.validationRequestFailed': 'Yoxlama sorğusu uğursuz oldu',
   'focusQuestion.weakLabel': 'Zəif',
-  'mindmate.backupServerNotice': 'Əsas mesaj serverində problem var, ona görə ehtiyat serverdəsiniz. Zəhmət olmasa bir neçə dəqiqədən sonra qayıdıb söhbəti götürün.',
-  'mindmate.mainServerDownRetry': 'Əsas mesajlaşma serveri əlçatan olmaya bilər. Lütfən, yenidən cəhd edin və ehtiyat server avtomatik istifadə olunacaq.',
-  'mindmate.backupServerFailed': 'Yedək server də cavab verməyi bitirmədi. Daha sonra yenidən cəhd edin.',
+  'mindmate.backupServerNotice':
+    'Əsas mesaj serverində problem var, ona görə ehtiyat serverdəsiniz. Zəhmət olmasa bir neçə dəqiqədən sonra qayıdıb söhbəti götürün.',
+  'mindmate.mainServerDownRetry':
+    'Əsas mesajlaşma serveri əlçatan olmaya bilər. Lütfən, yenidən cəhd edin və ehtiyat server avtomatik istifadə olunacaq.',
+  'mindmate.backupServerFailed':
+    'Yedək server də cavab verməyi bitirmədi. Daha sonra yenidən cəhd edin.',
   'mindmate.networkRetry': 'Şəbəkə anormallığı, şəbəkəni yoxlayın və yenidən cəhd edin.',
   'mindmate.replyCutOff': 'Cavab kəsildi, yenidən cəhd edin.',
   'mindmate.serviceRetry': 'Bu sorğu tamamlanmadı. Yenidən cəhd edin.',
   'mindmate.noReply': 'Cavab alınmadı. Yenidən cəhd edin.',
-  'mindmate.defaultSuggestion1': 'Paraleloqram dərsi üçün hansı idraki konfliktlər dizayn edə bilərəm?',
+  'mindmate.defaultSuggestion1':
+    'Paraleloqram dərsi üçün hansı idraki konfliktlər dizayn edə bilərəm?',
   'mindmate.defaultSuggestion10': 'Tarix dərsində situasiya təlimindən necə istifadə etmək olar?',
-  'mindmate.defaultSuggestion11': 'Fizika təcrübələrində hansı təhlükəsizlik məsələlərinə diqqət yetirmək lazımdır?',
-  'mindmate.defaultSuggestion12': 'Şagirdlərin idraki səviyyəsinə uyğun ev tapşırığını necə dizayn etmək olar?',
+  'mindmate.defaultSuggestion11':
+    'Fizika təcrübələrində hansı təhlükəsizlik məsələlərinə diqqət yetirmək lazımdır?',
+  'mindmate.defaultSuggestion12':
+    'Şagirdlərin idraki səviyyəsinə uyğun ev tapşırığını necə dizayn etmək olar?',
   'mindmate.defaultSuggestion2': 'Hüceyrə tənəffüsü üçün dərs planı hazırlamağa kömək et.',
-  'mindmate.defaultSuggestion3': 'Şagirdlərin cazibə qüvvəsi haqqında hansı yanlış anlayışları var?',
+  'mindmate.defaultSuggestion3':
+    'Şagirdlərin cazibə qüvvəsi haqqında hansı yanlış anlayışları var?',
   'mindmate.defaultSuggestion4': 'Effektiv qrup öyrənmə sessiyasını necə dizayn etmək olar?',
-  'mindmate.defaultSuggestion5': 'Şagirdlərin elmi araşdırma bacarıqlarını necə inkişaf etdirmək olar?',
+  'mindmate.defaultSuggestion5':
+    'Şagirdlərin elmi araşdırma bacarıqlarını necə inkişaf etdirmək olar?',
   'mindmate.defaultSuggestion6': 'Oxu təlimində innovativ üsullar hansılardır?',
   'mindmate.defaultSuggestion7': 'Riyaziyyat anlayışlarını real həyatla necə bağlamaq olar?',
   'mindmate.defaultSuggestion8': 'Tənqidi düşünmə bacarıqlarını necə inkişaf etdirmək olar?',
@@ -105,10 +124,12 @@ export default {
   'mindmate.input.attachFile': 'Fayl əlavə et',
   'mindmate.input.dropHint': 'Faylı yükləmək üçün buraxın',
   'mindmate.input.unsupportedFile': 'Yalnız şəkilləri, Word, PDF və ya PPT-ni dəstəkləyir',
-  'mindmate.input.docNotSupported': '.doc formatı hələ dəstəklənmir. Yükləməzdən əvvəl faylı .docx-a çevirin.',
+  'mindmate.input.docNotSupported':
+    '.doc formatı hələ dəstəklənmir. Yükləməzdən əvvəl faylı .docx-a çevirin.',
   'mindmate.input.fileTooLarge': 'Fayl çox böyükdür, maksimum ölçü {limit}MB-dir',
   'mindmate.input.placeholder': 'Sualınızı yazın...',
-  'mindmate.input.canvasPlaceholder': 'Nişanlar haqqında suallar versəniz, lütfən, ikona məlumatı "Daxil et" seçiminə keçin.',
+  'mindmate.input.canvasPlaceholder':
+    'Nişanlar haqqında suallar versəniz, lütfən, ikona məlumatı "Daxil et" seçiminə keçin.',
   'mindmate.newChat': 'Yeni söhbət',
   'mindmate.goHome': 'MindMate Əsas Səhifəsinə qayıt',
   'mindmate.otherModules': 'Digər modullar',
@@ -121,16 +142,26 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'Bu diaqramdır.',
-  'mindmate.diagramContext.purpose.circle_map': 'Dairə diaqramları mərkəzi söz ətrafında assosiasiyalar yaratmaq üçün istifadə olunur.',
-  'mindmate.diagramContext.purpose.bubble_map': 'Bubble diaqramları obyektin xüsusiyyətlərini təsvir etmək üçün istifadə olunur.',
-  'mindmate.diagramContext.purpose.double_bubble_map': 'İki şey arasındakı oxşarlıqları və fərqləri müqayisə etmək üçün ikiqat qabarcıq qrafikləri istifadə olunur.',
-  'mindmate.diagramContext.purpose.tree_map': 'Ağac diaqramları şeyləri meyarlara görə təsnif etmək üçün istifadə olunur.',
-  'mindmate.diagramContext.purpose.brace_map': 'Mötərizə diaqramları bütövü onun tərkib hissələrinə bölmək üçün istifadə olunur.',
-  'mindmate.diagramContext.purpose.flow_map': 'Bir prosesin mərhələlərini ardıcıl olaraq sadalamaq üçün axın qrafiklərindən istifadə olunur.',
-  'mindmate.diagramContext.purpose.multi_flow_map': 'Mürəkkəb axın qrafikləri hadisənin səbəblərini və nəticələrini təhlil etmək üçün istifadə olunur.',
-  'mindmate.diagramContext.purpose.bridge_map': 'Körpü diaqramı bir sıra analogiyalardan istifadə edərək əlaqəni təsvir etmək üçün istifadə olunur.',
-  'mindmate.diagramContext.purpose.concept_map': 'Konsepsiya xəritələri anlayışları və anlayışlar arasındakı əlaqələri bilik strukturlarına təşkil etmək üçün istifadə olunur.',
-  'mindmate.diagramContext.purpose.mindmap': 'Ağıl xəritələri mərkəzi mövzudan kənara çıxmaq üçün istifadə olunur.',
+  'mindmate.diagramContext.purpose.circle_map':
+    'Dairə diaqramları mərkəzi söz ətrafında assosiasiyalar yaratmaq üçün istifadə olunur.',
+  'mindmate.diagramContext.purpose.bubble_map':
+    'Bubble diaqramları obyektin xüsusiyyətlərini təsvir etmək üçün istifadə olunur.',
+  'mindmate.diagramContext.purpose.double_bubble_map':
+    'İki şey arasındakı oxşarlıqları və fərqləri müqayisə etmək üçün ikiqat qabarcıq qrafikləri istifadə olunur.',
+  'mindmate.diagramContext.purpose.tree_map':
+    'Ağac diaqramları şeyləri meyarlara görə təsnif etmək üçün istifadə olunur.',
+  'mindmate.diagramContext.purpose.brace_map':
+    'Mötərizə diaqramları bütövü onun tərkib hissələrinə bölmək üçün istifadə olunur.',
+  'mindmate.diagramContext.purpose.flow_map':
+    'Bir prosesin mərhələlərini ardıcıl olaraq sadalamaq üçün axın qrafiklərindən istifadə olunur.',
+  'mindmate.diagramContext.purpose.multi_flow_map':
+    'Mürəkkəb axın qrafikləri hadisənin səbəblərini və nəticələrini təhlil etmək üçün istifadə olunur.',
+  'mindmate.diagramContext.purpose.bridge_map':
+    'Körpü diaqramı bir sıra analogiyalardan istifadə edərək əlaqəni təsvir etmək üçün istifadə olunur.',
+  'mindmate.diagramContext.purpose.concept_map':
+    'Konsepsiya xəritələri anlayışları və anlayışlar arasındakı əlaqələri bilik strukturlarına təşkil etmək üçün istifadə olunur.',
+  'mindmate.diagramContext.purpose.mindmap':
+    'Ağıl xəritələri mərkəzi mövzudan kənara çıxmaq üçün istifadə olunur.',
   'mindmate.diagramContext.field.center': 'Mərkəzi söz: {text}',
   'mindmate.diagramContext.field.topic': 'Mövzu: {text}',
   'mindmate.diagramContext.field.whole': 'Ümumi: {text}',
@@ -160,13 +191,18 @@ export default {
   'mindmate.openInCanvas': 'Kətanda redaktə et',
   'mindmate.openCanvasFailed': 'Diaqram kətanda açıla bilmədi.',
   'mindmate.openCanvasLoginRequired': 'Bu diaqramı kətanda açmaq üçün daxil olun.',
-  'mindmate.openCanvasNoLibraryId': 'Diaqram kitabxananıza saxlanılmayıb. Daxil olub yenidən cəhd edin.',
-  'mindmate.openCanvasSaveRetry': 'Bu diaqram kitabxananıza avtomatik saxlanılmadı. Yenidən yaradın; davam edərsə adminlə əlaqə saxlayın.',
+  'mindmate.openCanvasNoLibraryId':
+    'Diaqram kitabxananıza saxlanılmayıb. Daxil olub yenidən cəhd edin.',
+  'mindmate.openCanvasSaveRetry':
+    'Bu diaqram kitabxananıza avtomatik saxlanılmadı. Yenidən yaradın; davam edərsə adminlə əlaqə saxlayın.',
   'mindmate.openCanvasSwitchTitle': 'Diaqramı dəyiş',
-  'mindmate.openCanvasSwitchBody': '“{target}” kətanda açılsın? Cari diaqram “{current}”-dir. Cari kətandakı saxlanmamış dəyişikliklər itə bilər.',
+  'mindmate.openCanvasSwitchBody':
+    '“{target}” kətanda açılsın? Cari diaqram “{current}”-dir. Cari kətandakı saxlanmamış dəyişikliklər itə bilər.',
   'mindmate.openCanvasSwitchOk': 'Aç',
-  'mindmate.diagramLibraryFull': 'Diaqram kitabxanası doludur. Köhnə diaqramları silib yenidən cəhd edin.',
-  'mindmate.diagramPreviewExpired': 'Bu önbaxış artıq brauzer keşində deyil — müvəqqəti şəkil təmizlənib. Bu bildirişə toxunun və ya aşağıdakı «Kətanda redaktə et» ilə diaqramı açın.',
+  'mindmate.diagramLibraryFull':
+    'Diaqram kitabxanası doludur. Köhnə diaqramları silib yenidən cəhd edin.',
+  'mindmate.diagramPreviewExpired':
+    'Bu önbaxış artıq brauzer keşində deyil — müvəqqəti şəkil təmizlənib. Bu bildirişə toxunun və ya aşağıdakı «Kətanda redaktə et» ilə diaqramı açın.',
   'mindmate.tooltip.copy': 'Kopyala',
   'mindmate.tooltip.dislike': 'Bəyənmə',
   'mindmate.tooltip.edit': 'Redaktə et',
@@ -175,16 +211,22 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'Paylaş',
   'mindmate.exportWordTemplate': 'Word şablonunu ixrac edin',
-  'mindmate.tooltip.exportWordTemplate': 'Pekin Normal Universitetinin düşüncə inkişafı sinfi tədris dizayn şablonuna uyğun olaraq ixrac edin',
+  'mindmate.tooltip.exportWordTemplate':
+    'Pekin Normal Universitetinin düşüncə inkişafı sinfi tədris dizayn şablonuna uyğun olaraq ixrac edin',
   'mindmate.exportWordTemplateOk': 'Təlimat Dizayn Word proqramı ixrac edilmişdir',
-  'mindmate.exportWordTemplateStarted': 'Təlimat dizaynı Word yaradılır və tamamlandıqdan sonra avtomatik endiriləcək (bu səhifəni tərk edə bilərsiniz)',
+  'mindmate.exportWordTemplateStarted':
+    'Təlimat dizaynı Word yaradılır və tamamlandıqdan sonra avtomatik endiriləcək (bu səhifəni tərk edə bilərsiniz)',
   'mindmate.exportWordTemplateFail': 'Word şablonunu ixrac etmək alınmadı, yenidən cəhd edin',
   'mindmate.exportWordTemplateFailNotFlagged': 'Bu cavab Word şablonu kimi ixrac edilə bilməz',
-  'mindmate.exportWordTemplateFailTooLarge': 'Tədris dizaynının məzmunu çox uzundur və onu ixrac etmək mümkün deyil',
-  'mindmate.exportWordTemplateFailNetwork': 'Şəbəkə anormallığı, Word yükləməsi tamamlanmayıb, yenidən cəhd edin',
-  'mindmate.exportWordTemplateFailServer': 'Server Word yarada bilmədi, lütfən, sonra yenidən cəhd edin.',
+  'mindmate.exportWordTemplateFailTooLarge':
+    'Tədris dizaynının məzmunu çox uzundur və onu ixrac etmək mümkün deyil',
+  'mindmate.exportWordTemplateFailNetwork':
+    'Şəbəkə anormallığı, Word yükləməsi tamamlanmayıb, yenidən cəhd edin',
+  'mindmate.exportWordTemplateFailServer':
+    'Server Word yarada bilmədi, lütfən, sonra yenidən cəhd edin.',
   'mindmate.convertToDocument': 'Sənədə çevirin',
-  'mindmate.tooltip.convertToDocument': 'Bu cavabı Word kimi yadda saxlayın və tədqiqat məhsullarına daxil edin',
+  'mindmate.tooltip.convertToDocument':
+    'Bu cavabı Word kimi yadda saxlayın və tədqiqat məhsullarına daxil edin',
   'mindmate.convertToDocumentOk': 'Artıq daxil olan məhsullar',
   'mindmate.untitled': 'Adsız',
   'mindmate.greetMorning': 'Sabahınız xeyir müəllim {name}',
@@ -192,7 +234,8 @@ export default {
   'mindmate.greetEvening': 'Axşamınız xeyir müəllim {name}',
   'mindmate.welcomeLead': 'Mən {agentName}, sizin düşünən tədris və tədqiqat partnyorunuzam',
   'mindmate.welcome': 'Salam {username}, mən {agentName}, düşüncə tədrisi tərəfdaşınızam',
-  'mindmate.welcomeSubtitle': 'AI virtual tədris-tədqiqat platforması — istənilən yerdə, istənilən vaxt düşünün',
+  'mindmate.welcomeSubtitle':
+    'AI virtual tədris-tədqiqat platforması — istənilən yerdə, istənilən vaxt düşünün',
   'aiBrainstorm.bridgeAnalogy': 'Analogiya',
   'aiBrainstorm.bridgeSource': 'Mənbə',
   'aiBrainstorm.cancel': 'Ləğv et',
@@ -211,7 +254,8 @@ export default {
   'aiBrainstorm.generatingProgress': 'Yaradılır... {count} alındı',
   'aiBrainstorm.helpDimension': 'Yalnız 1 ölçü seçin, sonra davam etmək üçün Növbəti klikləyin.',
   'aiBrainstorm.helpFinish': 'Düyünləri seçin, sonra diaqrama əlavə etmək üçün Bitir klikləyin.',
-  'aiBrainstorm.helpNext': 'Düyünləri seçin, sonra ikinci mərhələ düyünləri yaratmaq üçün Növbəti klikləyin.',
+  'aiBrainstorm.helpNext':
+    'Düyünləri seçin, sonra ikinci mərhələ düyünləri yaratmaq üçün Növbəti klikləyin.',
   'aiBrainstorm.history.replaceAddNodes': 'Düyünləri əvəz et/əlavə et',
   'aiBrainstorm.loadMore': 'Daha çox yüklə',
   'aiBrainstorm.next': 'Növbəti',
@@ -258,7 +302,8 @@ export default {
   'mindmate.shareSheet.messageCount': '{n}',
   'mindmate.shareSheet.highlighted': 'Mahiyyətə əlavə edilmişdir',
   'mindmate.shareSheet.qrLabel': 'Saytın QR kodu',
-  'mindmate.shareSheet.qrHint': 'Tədris və tədqiqat platformasına daxil olmaq üçün QR kodunu skan edin',
+  'mindmate.shareSheet.qrHint':
+    'Tədris və tədqiqat platformasına daxil olmaq üçün QR kodunu skan edin',
   'mindmate.shareSheet.platform': 'Matt Tədris və Araşdırma Platforması',
   'mindmate.shareSheet.imageAttachment': '[şəkil]',
   'mindmate.shareSheet.imageNamed': '[Şəkil] {name}',
@@ -268,7 +313,8 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'ağıl xəritəsi',
   'rootConceptModal.addBranchAria': 'Budaq əlavə et',
   'rootConceptModal.addBranchTooltip': 'Budaq əlavə et (təkrarlardan çəkinin)',
-  'rootConceptModal.helpFooter': 'Hər tab bir bilik budağıdır; konseptlər kökə və sonradan bir-birinə bağlana bilər. Kətana sürükləyin — kökə avtomatik bağlanır.',
+  'rootConceptModal.helpFooter':
+    'Hər tab bir bilik budağıdır; konseptlər kökə və sonradan bir-birinə bağlana bilər. Kətana sürükləyin — kökə avtomatik bağlanır.',
   'rootConceptModal.splittingLoading': 'Budaqlar parçalanır və konseptlər yaradılır…',
   'rootConceptModal.tabTitleRoot': 'Kök konsept: {text}',
   'rootConceptModal.title': 'Kök konsept',
@@ -278,7 +324,8 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'Məktəb seminarına qoşul',
   'mindmate.collabJoinPublicSeminar': 'İctimai seminara qoşul',
   'mindmate.collabStartSession': 'Seminara başlayın',
-  'mindmate.collabStartSessionHint': 'Tarixi söhbətlərdən birini seçin və kampusda və ya ictimai yerlərdə seçim edin.',
+  'mindmate.collabStartSessionHint':
+    'Tarixi söhbətlərdən birini seçin və kampusda və ya ictimai yerlərdə seçim edin.',
   'mindmate.collabStartSessionScope': 'Seminarın əhatə dairəsi',
   'mindmate.collabStartSessionOrg': 'Kampusda',
   'mindmate.collabStartSessionPublic': 'ictimai',
@@ -288,7 +335,8 @@ export default {
   'mindmate.collabLaunchOrg': 'Məktəb söhbət otağını başlat',
   'mindmate.collabLaunchNetwork': 'İctimai söhbət otağını başlat',
   'mindmate.collabLaunchTooltip': 'Söhbət otağını başlat',
-  'mindmate.collabLaunchHistoryHint': 'Cari söhbət qrup çatı tarixçəsi kimi qeydə alınacaq və üzvlərə görünəcək.',
+  'mindmate.collabLaunchHistoryHint':
+    'Cari söhbət qrup çatı tarixçəsi kimi qeydə alınacaq və üzvlərə görünəcək.',
   'mindmate.collabChatroomBadge': 'Söhbət otağı rejimi',
   'mindmate.collabSeminarOrg': 'Məktəb seminarı',
   'mindmate.collabSeminarPublic': 'İctimai seminar',
@@ -311,18 +359,22 @@ export default {
   'mindmate.collabPokeSent': 'Dürtmə göndərildi',
   'mindmate.collabPokeOffline': 'Onlayn görünmürlər; mümkünsə dürtmə növbəyə alındı',
   'mindmate.collabPokeFailed': 'Dürtmə göndərilmədi',
-  'mindmate.collabInputPlaceholder': 'Mesaj göndərin və ya AI-yə sual vermək üçün {\'@\'}MindMate yazın…',
+  'mindmate.collabInputPlaceholder':
+    "Mesaj göndərin və ya AI-yə sual vermək üçün {'@'}MindMate yazın…",
   'mindmate.collabRecipientTabsLabel': 'Mesaj alıcısı',
   'mindmate.collabRecipientAll': 'Hamıya',
   'mindmate.collabInputPlaceholderMindmate': 'AI-yə soruşun…',
   'mindmate.collabInputPlaceholderAll': 'Bu otaqdakı müəllimlərə mesaj…',
-  'mindmate.collabInputPlaceholderSeminar': 'Mesaj və ya {\'@\'}{agentName} göndərin',
-  'mindmate.collabInputHint': 'Adi mesajlar yalnız müəllimlərə görünür; {\'@\'}MindMate AI-ni işə salır (paylaşılan söhbət)',
+  'mindmate.collabInputPlaceholderSeminar': "Mesaj və ya {'@'}{agentName} göndərin",
+  'mindmate.collabInputHint':
+    "Adi mesajlar yalnız müəllimlərə görünür; {'@'}MindMate AI-ni işə salır (paylaşılan söhbət)",
   'mindmate.collabSharedPanelTitle': 'Söhbət otağına qoşul',
-  'mindmate.collabSharedCodeHint': 'Paylaşılan MindMate söhbət otağına qoşulmaq üçün dəvət kodunu (xxx-xxx) daxil edin.',
+  'mindmate.collabSharedCodeHint':
+    'Paylaşılan MindMate söhbət otağına qoşulmaq üçün dəvət kodunu (xxx-xxx) daxil edin.',
   'mindmate.collabStartOrg': 'Təşkilat otağını başlat',
   'mindmate.collabStartNetwork': 'Başlat və kodu paylaş',
-  'mindmate.collabJoinByCode': 'Paylaşılan MindMate otağına qoşulmaq üçün 6 simvollu dəvət kodu daxil edin.',
+  'mindmate.collabJoinByCode':
+    'Paylaşılan MindMate otağına qoşulmaq üçün 6 simvollu dəvət kodu daxil edin.',
   'mindmate.collabParticipants': 'iştirakçı',
   'mindmate.collabNoOrgSessions': 'Aktiv təşkilat otağı yoxdur',
   'mindmate.collabStarted': 'Əməkdaşlıq otağı başladı',
@@ -377,7 +429,8 @@ export default {
   'mindmate.collabSavedRenamed': 'adı dəyişdirildi',
   'mindmate.collabSavedRenameFailed': 'Adını dəyişmək alınmadı, sonra yenidən cəhd edin',
   'mindmate.collabSavedDeleteTitle': 'Seminarı silin',
-  'mindmate.collabSavedDeleteConfirm': 'Bu seminarı silmək istədiyinizə əminsiniz? Bu əməliyyat geri qaytarıla bilməz.',
+  'mindmate.collabSavedDeleteConfirm':
+    'Bu seminarı silmək istədiyinizə əminsiniz? Bu əməliyyat geri qaytarıla bilməz.',
   'mindmate.collabSavedDeleted': 'Silindi',
   'mindmate.collabSavedDeleteFailed': 'Silinmə uğursuz oldu, sonra yenidən cəhd edin',
   'mindmate.collabSavedPinFailed': 'Pin-i güncəlləmək mümkün deyil, sonra yenidən cəhd edin.',
@@ -388,7 +441,9 @@ export default {
   'mindmate.home.modeDialogue': 'Söhbətə başlayın',
   'mindmate.home.modeSeminar': 'Qrup söhbəti',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
-  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.home.seminarDemoShortLabel': 'Demo',
+  'mindmate.seminarDemo.readonly':
+    'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Seminar mövzusunu daxil edin',
   'mindmate.home.seminarSuggestLabel': 'Bu şəkildə başlaya bilərsiniz:',
   'mindmate.home.seminarSuggestStart': 'Kampusda tədris və tədqiqata başlayın',
@@ -410,12 +465,15 @@ export default {
   'mindmate.bubble.cancelSelect': 'Ləğv et',
   'mindmate.bubble.replying': 'Cavab verin {name}',
   'mindmate.home.brief.collapse': 'Mövzuları və məqsədləri yığışdırın',
-  'mindmate.home.brief.goalPlaceholder': 'Zəhmət olmasa tədris və tədqiqat məqsədlərini daxil edin...',
+  'mindmate.home.brief.goalPlaceholder':
+    'Zəhmət olmasa tədris və tədqiqat məqsədlərini daxil edin...',
   'mindmate.home.brief.participants': 'İştirakçılar',
   'mindmate.home.brief.visibilityOrg': 'Kampusda tədris və tədqiqat',
   'mindmate.home.brief.visibilityNetwork': 'Məktəblərarası tədris və tədqiqat',
-  'mindmate.home.brief.orgHint': 'Məktəb üzvlərinin razılaşması lazım deyil. Yandırıldıqdan sonra onlar birbaşa bir-birlərinin tarix tədrisində və tədqiqatlarında görünəcəklər.',
-  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint':
+    'Məktəb üzvlərinin razılaşması lazım deyil. Yandırıldıqdan sonra onlar birbaşa bir-birlərinin tarix tədrisində və tədqiqatlarında görünəcəklər.',
+  'mindmate.home.brief.networkHint':
+    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'Hələ heç bir rol təyinatı yoxdur',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'Uyğun insanlar yoxdur',
@@ -434,16 +492,22 @@ export default {
   'mindmate.home.brief.orgSearch': 'Axtarış təşkilatı',
   'mindmate.home.brief.orgSelectAll': 'Hamısını seçin',
   'mindmate.home.brief.orgClearAll': 'Təmiz',
-  'mindmate.home.brief.orgInviteHint': 'Digər təşkilatları yoxlayın və müəllim dəvəti qutusunu yoxlayın və qarşı tərəf razılaşdıqdan sonra qoşulun.',
-  'mindmate.home.brief.orgListEmpty': 'Hazırda filtrasiya ediləcək təşkilat yoxdur, lütfən, sonra yenidən cəhd edin.',
-  'mindmate.home.brief.phoneInviteHint': 'Dəvəti axtarmaq və yoxlamaq üçün qarşı tərəfin qeydə alınmış mobil telefon nömrəsini daxil edin. Qarşı tərəf qoşulmağa razıdır.',
-  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.orgInviteHint':
+    'Digər təşkilatları yoxlayın və müəllim dəvəti qutusunu yoxlayın və qarşı tərəf razılaşdıqdan sonra qoşulun.',
+  'mindmate.home.brief.orgListEmpty':
+    'Hazırda filtrasiya ediləcək təşkilat yoxdur, lütfən, sonra yenidən cəhd edin.',
+  'mindmate.home.brief.phoneInviteHint':
+    'Dəvəti axtarmaq və yoxlamaq üçün qarşı tərəfin qeydə alınmış mobil telefon nömrəsini daxil edin. Qarşı tərəf qoşulmağa razıdır.',
+  'mindmate.home.brief.inviteCodeHint':
+    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'Dəvət kodu yaradın',
   'mindmate.home.brief.inviteCodeRefresh': 'Başqasını dəyişdirin',
   'mindmate.home.brief.inviteCopyMessage': 'Dəvət mətnini kopyalayın',
-  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText':
+    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'Dəvət mətni kopyalandı',
-  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart':
+    'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'Üzvləri seçin',
   'mindmate.home.brief.memberSelected': '{count} selected',
   'mindmate.home.brief.memberSelectedEmpty': 'Soldan dəvət etmək istədiyiniz üzvləri seçin',
@@ -453,14 +517,16 @@ export default {
   'mindmate.home.brief.phoneAdd': 'Əlavə et',
   'mindmate.home.brief.phoneAdded': 'Əlavə edilib',
   'mindmate.home.brief.phoneEmpty': 'Mobil telefon nömrəsinə uyğun hesab tapılmadı',
-  'mindmate.home.brief.phoneInvalid': 'Zəhmət olmasa etibarlı 11 rəqəmli mobil telefon nömrəsi daxil edin',
+  'mindmate.home.brief.phoneInvalid':
+    'Zəhmət olmasa etibarlı 11 rəqəmli mobil telefon nömrəsi daxil edin',
   'mindmate.home.brief.phoneError': 'Axtarış alınmadı, sonra yenidən cəhd edin',
   'mindmate.home.brief.phoneNoOrg': 'Məktəbə yazılmayıb',
   'mindmate.home.brief.pendingConsent': 'Qarşı tərəf razılaşana qədər gözləyin',
   'mindmate.home.brief.roleAssign': 'Rol təyinatı',
   'mindmate.home.brief.role.leader': 'Komanda lideri',
   'mindmate.home.brief.transferLeaderTitle': 'Transfer komandasının lideri',
-  'mindmate.home.brief.transferLeaderConfirm': 'Komanda liderini "{name}" üzərinə köçürmək təsdiqlənsin? Transferdən sonra siz seminarları bitirmək, rolları dəyişmək və üzvləri silmək hüquqlarınızı itirəcəksiniz.',
+  'mindmate.home.brief.transferLeaderConfirm':
+    'Komanda liderini "{name}" üzərinə köçürmək təsdiqlənsin? Transferdən sonra siz seminarları bitirmək, rolları dəyişmək və üzvləri silmək hüquqlarınızı itirəcəksiniz.',
   'mindmate.home.brief.role.leadPrep': 'əsas ehtiyat şəxs',
   'mindmate.home.brief.role.coPrep': 'Dəstəkçi',
   'mindmate.home.brief.role.expert': 'ekspert',
@@ -475,7 +541,8 @@ export default {
   'mindmate.home.brief.resources': 'Resursun hazırlanması',
   'mindmate.home.brief.optional': 'Könüllü',
   'mindmate.home.brief.more': 'Daha çox parametrlər',
-  'mindmate.home.brief.resourceHint': 'Tədris materialları, nəzəri materiallar, iş materialları və s. kimi sənədləri və ya şəkilləri yükləyə bilərsiniz.',
+  'mindmate.home.brief.resourceHint':
+    'Tədris materialları, nəzəri materiallar, iş materialları və s. kimi sənədləri və ya şəkilləri yükləyə bilərsiniz.',
   'mindmate.home.brief.upload': 'Faylları yükləyin',
   'mindmate.home.brief.skipResources': 'Hələ yüklənmir',
   'mindmate.home.brief.open': 'Tədris və tədqiqata başlayın',
@@ -484,11 +551,13 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'Zəhmət olmasa əvvəlcə doldurun: {parts}',
   'mindmate.home.memberDialogTitle': 'İştirak edən müəllimləri seçin',
-  'mindmate.home.memberDialogHint': 'Həmkarları seçdikdən sonra tədris və tədqiqat qrupu yaradın və onları kampusda keçirilən bu seminarda iştirak etməyə dəvət edin.',
+  'mindmate.home.memberDialogHint':
+    'Həmkarları seçdikdən sonra tədris və tədqiqat qrupu yaradın və onları kampusda keçirilən bu seminarda iştirak etməyə dəvət edin.',
   'mindmate.home.memberDialogConfirm': 'Tədris və tədqiqat qrupu yaradın',
   'mindmate.home.memberDialogEmpty': 'Dəvət etmək üçün həmkar yoxdur',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint':
+    'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'Əlavə et',
   'mindmate.home.groupInfo': 'Qrup məlumatı',
   'mindmate.taskPane.members': 'üzv',
@@ -499,7 +568,8 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'Üzvləri axtarın',
   'mindmate.highlights.title': 'Qrupun mahiyyəti',
-  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint':
+    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'Hələ qrup mahiyyəti yoxdur',
   'mindmate.highlights.pin': 'Əsas kimi təyin edin',
   'mindmate.highlights.added': 'Artıq qrup mahiyyətinə qoşulub',
@@ -509,7 +579,8 @@ export default {
   'mindmate.highlights.filterMine': '{n} təyin etdim',
   'mindmate.highlights.locate': 'Söhbət yerini tapın',
   'mindmate.highlights.createdBy': 'Yaradıb · {name}',
-  'mindmate.highlights.removeHint': 'Yalnız qrup sahibləri və tədris və tədqiqat administratorları vacib mesajları silə bilər',
+  'mindmate.highlights.removeHint':
+    'Yalnız qrup sahibləri və tədris və tədqiqat administratorları vacib mesajları silə bilər',
   'mindmate.highlights.noticeSetOwn': 'Mesajınız seçilmiş mesaj kimi təyin edilib',
   'mindmate.highlights.noticeSetOther': '{name} mesajı vurğulanan mesaj kimi təyin edilib',
   'mindmate.highlights.noticeCancelOwn': 'Vurğulanan mesajınız ləğv edildi.',
@@ -524,13 +595,15 @@ export default {
   'mindmate.home.renameSeminarSaved': 'Tədris-tədqiqat birliyinin adı yenilənib',
   'mindmate.home.renameSeminarFailed': 'Tədris seminarının adını yeniləmək mümkün deyil',
   'mindmate.home.inviteDialogTitle': 'Seminara qoşulmağa dəvət edin',
-  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint':
+    'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'Dəvət linkini kopyalayın',
   'mindmate.home.inviteCopyCode': 'Dəvət kodunu kopyalayın',
   'mindmate.home.inviteCopied': 'Dəvət linki kopyalandı',
   'mindmate.home.inviteCodeCopied': 'Dəvət kodu kopyalandı',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint': 'Bu seminar üçün paylaşılan fon materiallarını yükləyin ki, otaqdakı hər kəs onları görə bilsin.',
+  'mindmate.folder.hint':
+    'Bu seminar üçün paylaşılan fon materiallarını yükləyin ki, otaqdakı hər kəs onları görə bilsin.',
   'mindmate.folder.upload': 'Faylları yükləyin',
   'mindmate.folder.uploaded': 'Paylaşılan resurslar əlavə edildi',
   'mindmate.shelf.archive': 'Arxiv',
@@ -546,9 +619,12 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} "{title}" məhsuldan silindi',
   'mindmate.shelf.noticeRemovedResourceOwn': 'Siz resursdan "{title}" sildiniz',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} resursdan "{title}" silindi',
-  'mindmate.seminar.spectatorLead': 'Siz müşahidə edirsiniz və öyrənirsiniz. Siz müzakirələrə baxa, materialları aça və başqalarının şəkillərini öz kətanınıza saxlaya bilərsiniz.',
-  'mindmate.seminar.spectatorLimit': 'Danışmaq, cavab vermək, yükləmək, endirmək, sitat gətirmək və ya dəvət etmək mümkün deyil.',
-  'mindmate.seminar.spectatorFiles': 'O, baxmaq üçün açıla bilər, lakin endirilə və ya dəyişdirilə bilməz.',
+  'mindmate.seminar.spectatorLead':
+    'Siz müşahidə edirsiniz və öyrənirsiniz. Siz müzakirələrə baxa, materialları aça və başqalarının şəkillərini öz kətanınıza saxlaya bilərsiniz.',
+  'mindmate.seminar.spectatorLimit':
+    'Danışmaq, cavab vermək, yükləmək, endirmək, sitat gətirmək və ya dəvət etmək mümkün deyil.',
+  'mindmate.seminar.spectatorFiles':
+    'O, baxmaq üçün açıla bilər, lakin endirilə və ya dəyişdirilə bilməz.',
   'mindmate.highlights.export': 'paylaş',
   'mindmate.highlights.exportAll': 'Hamısını paylaşın',
   'mindmate.highlights.exportPick': 'Paylaşmaq üçün seçin',
@@ -587,10 +663,12 @@ export default {
   'mindmate.artifacts.diagramFallback': 'MindGraph qrafiki',
   'mindmate.docViewer.title': 'Sənədə baxış',
   'mindmate.docViewer.download': 'yükləyin',
-  'mindmate.docViewer.unsupported': 'Bu fayl formatı hazırda onlayn baxışı dəstəkləmir, lütfən, onu endirin və baxın.',
+  'mindmate.docViewer.unsupported':
+    'Bu fayl formatı hazırda onlayn baxışı dəstəkləmir, lütfən, onu endirin və baxın.',
   'mindmate.docViewer.loadFailed': 'Faylı açmaq mümkün deyil',
   'mindmate.docViewer.converting': 'Sənəd oxumaq üçün çevrilir...',
-  'mindmate.docViewer.convertFailed': 'Sənədin çevrilməsi uğursuz oldu, lütfən, sonra yenidən cəhd edin və ya endirin və baxın',
+  'mindmate.docViewer.convertFailed':
+    'Sənədin çevrilməsi uğursuz oldu, lütfən, sonra yenidən cəhd edin və ya endirin və baxın',
   'mindmate.docViewer.cite': 'Sitat',
   'mindmate.docViewer.cited': 'Daxiletmə qutusu əlavə edildi və göndərilərkən daxil ediləcək.',
   'mindmate.docViewer.fullscreen': 'tam ekran',
@@ -602,10 +680,12 @@ export default {
   'mindmate.folder.pin': 'yuxarıya yapışdırın',
   'mindmate.folder.unpin': 'Sancağı çıxarın',
   'mindmate.folder.delete': 'silin',
-  'mindmate.folder.deleteConfirm': '"{name}" silmək istədiyinizə əminsiniz? Silindikdən sonra onu bərpa etmək mümkün deyil.',
+  'mindmate.folder.deleteConfirm':
+    '"{name}" silmək istədiyinizə əminsiniz? Silindikdən sonra onu bərpa etmək mümkün deyil.',
   'mindmate.composer.more': 'Daha çox',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint': 'Ağıl xəritəsi yaratmaq üçün təlimatları daxil edin, məsələn: ikiqat qabarcıq qrafiki ilə müqayisə edin...',
+  'mindmate.composer.mindgraphHint':
+    'Ağıl xəritəsi yaratmaq üçün təlimatları daxil edin, məsələn: ikiqat qabarcıq qrafiki ilə müqayisə edin...',
   'mindmate.composer.mindmateTagHint': 'Növbəti mesaj MindMate-ə göndəriləcək',
   'mindmate.composer.voice': 'müsahibəni qeyd edin',
   'mindmate.composer.voiceMessage': 'Danışmaq üçün saxlayın',
@@ -617,8 +697,10 @@ export default {
   'mindmate.composer.voiceTooShort': 'Qeydiyyat çox qısadır',
   'mindmate.composer.voiceFailed': 'Mikrofondan istifadə etmək mümkün deyil',
   'mindmate.faceChat.title': 'Oflayn üz-üzə tədris və tədqiqatları qeyd edin',
-  'mindmate.faceChat.subtitle': 'Danışan həmkarları müəyyənləşdirin və müsahibə qeydlərini paylaşın',
-  'mindmate.faceChat.scenes': 'Tədris və tədqiqat qruplarının görüşləri, dərs hazırlığı seminarları, mühazirə dinləməsi və qiymətləndirilməsi üçün uyğundur',
+  'mindmate.faceChat.subtitle':
+    'Danışan həmkarları müəyyənləşdirin və müsahibə qeydlərini paylaşın',
+  'mindmate.faceChat.scenes':
+    'Tədris və tədqiqat qruplarının görüşləri, dərs hazırlığı seminarları, mühazirə dinləməsi və qiymətləndirilməsi üçün uyğundur',
   'mindmate.faceChat.start': 'Yazmağa başlayın',
   'mindmate.faceChat.generate': 'Xülasə yaradın',
   'mindmate.faceChat.saveFailed': 'Müsahibə tarixçəsini saxlamaq mümkün deyil',
@@ -713,14 +795,16 @@ export default {
   'mindmate.summary.collapse': 'yaxın',
   'mindmate.summary.share': 'Şəkil kimi paylaşın',
   'mindmate.summary.kept': 'Artıq bu maşında qalıb',
-  'mindmate.summary.editHint': 'Hər bir sütun nəsildən sonra dəyişdirilə bilər. Boş sütunlar verilən dəqiqələrdə görünməyəcək.',
+  'mindmate.summary.editHint':
+    'Hər bir sütun nəsildən sonra dəyişdirilə bilər. Boş sütunlar verilən dəqiqələrdə görünməyəcək.',
   'mindmate.summary.pickHint': 'Dəqiqələrə daxil ediləcək mesajların diapazonunu seçin',
   'mindmate.summary.allHint': 'Bu söhbətdəki bütün mesajları ümumiləşdirin',
   'mindmate.summary.sinceHint': 'Yalnız son dəqiqədən bəri yeni mesajları birləşdirin',
   'mindmate.summary.highlightsHint': 'Yalnız vacib olaraq qeyd edilən ümumi mesajlar',
   'mindmate.summary.partHint': 'Daxil etmək istədiyiniz mesajları əl ilə seçin',
   'mindmate.summary.previewTitle': 'Dəqiqələrə baxış',
-  'mindmate.summary.previewHint': 'Hər bir sütunu redaktə etmək üçün klikləmək olar və sonra dəyişiklik etdikdən sonra təyinatı seçin.',
+  'mindmate.summary.previewHint':
+    'Hər bir sütunu redaktə etmək üçün klikləmək olar və sonra dəyişiklik etdikdən sonra təyinatı seçin.',
   'mindmate.summary.covered': 'Əhatə müddəti',
   'mindmate.summary.range': 'əhatə dairəsi',
   'mindmate.summary.edit': 'redaktə et',
@@ -728,7 +812,8 @@ export default {
   'mindmate.summary.quoteCount': 'Cəmi {n} element',
   'mindmate.summary.scopeAllCount': 'Bütün mesajlar · {n} cəmi',
   'mindmate.summary.scopeSinceCount': 'Son dəqiqədən bəri · {n} cəmi',
-  'mindmate.summary.scopeHighlightsCount': 'Artıq vurğulananlar kimi təyin edilib · Cəmi {n} element',
+  'mindmate.summary.scopeHighlightsCount':
+    'Artıq vurğulananlar kimi təyin edilib · Cəmi {n} element',
   'mindmate.summary.scopePartCount': 'Öz-özünə seçilmiş mesajlar · Cəmi {n}',
   'mindmate.summary.ready': 'Yaradılmış',
   'mindmate.summary.viewDetail': 'detalları yoxlayın',
@@ -743,12 +828,16 @@ export default {
   'mindmate.summary.host': 'ev sahibi',
   'mindmate.summary.shareShort': 'paylaş',
   'mindmate.summary.export': 'İxrac',
-  'mindmate.summary.prompt': 'Zəhmət olmasa, nəticələr, fikir ayrılıqları və tapşırıqlar daxil olmaqla, aşağıdakı müzakirə qeydlərinə əsaslanaraq söhbətin xülasəsini yazın. Yalnız xülasə mətni çıxarılır.',
+  'mindmate.summary.prompt':
+    'Zəhmət olmasa, nəticələr, fikir ayrılıqları və tapşırıqlar daxil olmaqla, aşağıdakı müzakirə qeydlərinə əsaslanaraq söhbətin xülasəsini yazın. Yalnız xülasə mətni çıxarılır.',
   'mindmate.composer.summary': 'Söhbətin xülasəsi',
-  'mindmate.composer.mindgraphPrompt': 'Zəhmət olmasa, bu müzakirəni ağıl xəritəsi şəklində təşkil edin.',
-  'mindmate.composer.summaryPrompt': 'Zəhmət olmasa, indiyə qədər aparılan araşdırmaları ümumiləşdirin: nəticələr, fərqlər və görüləcək işlər.',
+  'mindmate.composer.mindgraphPrompt':
+    'Zəhmət olmasa, bu müzakirəni ağıl xəritəsi şəklində təşkil edin.',
+  'mindmate.composer.summaryPrompt':
+    'Zəhmət olmasa, indiyə qədər aparılan araşdırmaları ümumiləşdirin: nəticələr, fərqlər və görüləcək işlər.',
   'mindmate.composer.trace': 'Əməkdaşlıq izlərinin təhlili',
-  'mindmate.composer.tracePrompt': 'Zəhmət olmasa, indiyə qədər aparılan müzakirələrə əsaslanaraq birgə iz təhlili aparın: hamının nə paylaşdığını, fərqlərin harada olduğunu, birlikdə qurulan anlaşmaları və hələ də həll olunmamış məsələləri qeyd edin.',
+  'mindmate.composer.tracePrompt':
+    'Zəhmət olmasa, indiyə qədər aparılan müzakirələrə əsaslanaraq birgə iz təhlili aparın: hamının nə paylaşdığını, fərqlərin harada olduğunu, birlikdə qurulan anlaşmaları və hələ də həll olunmamış məsələləri qeyd edin.',
   'mindmate.composer.agents': 'agent',
   'mindmate.composer.plugins': 'plug-in',
   'mindmate.group.membersAdded': 'Seminara qoşulmağa dəvət olunub',
@@ -775,7 +864,8 @@ export default {
   'nodePalette.generatingProgress': 'Yaradılır... {count} alındı',
   'nodePalette.helpDimension': 'Yalnız 1 ölçü seçin, sonra davam etmək üçün Növbəti klikləyin.',
   'nodePalette.helpFinish': 'Düyünləri seçin, sonra diaqrama əlavə etmək üçün Bitir klikləyin.',
-  'nodePalette.helpNext': 'Düyünləri seçin, sonra ikinci mərhələ düyünləri yaratmaq üçün Növbəti klikləyin.',
+  'nodePalette.helpNext':
+    'Düyünləri seçin, sonra ikinci mərhələ düyünləri yaratmaq üçün Növbəti klikləyin.',
   'nodePalette.history.replaceAddNodes': 'Düyünləri əvəz et/əlavə et',
   'nodePalette.loadMore': 'Daha çox yüklə',
   'nodePalette.next': 'Növbəti',

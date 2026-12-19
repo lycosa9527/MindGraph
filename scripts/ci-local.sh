@@ -265,6 +265,12 @@ run_backend() {
     tests/test_pg_merge_log_coverage.py \
     tests/test_pg_merge_usage_activities.py \
     tests/test_diagram_folders_api.py \
+    tests/test_diagram_duplicate.py \
+    tests/test_diagram_folder_style.py \
+    tests/test_diagram_learning_sheet_flag.py \
+    tests/test_library_learning_sheet.py \
+    tests/test_local_conversation_fallback.py \
+    tests/test_mindmate_folder_style.py \
     tests/test_diagram_spec_size.py \
     tests/test_mind_classroom_tone_prompts.py \
     tests/test_mind_classroom_audience_prompts.py \
@@ -448,6 +454,11 @@ run_frontend() {
     tests/trainingPlayControls.spec.ts tests/requiredTrainingGate.spec.ts tests/trainingFriendLine.spec.ts \
     tests/trainingRemoteView.spec.ts tests/mobileRouterRedirects.spec.ts \
     tests/mindmateWelcomeLayout.spec.ts \
+    tests/mindmateHomeModeSwitch.spec.ts tests/recentHistory.spec.ts tests/sidebarNavIconMotion.spec.ts \
+    tests/myResourceLibrary.spec.ts tests/libraryFolderStyle.spec.ts tests/librarySeminarPresentation.spec.ts \
+    tests/libraryFileImport.spec.ts tests/exportSavedDiagram.spec.ts tests/libraryLearningSheetPreview.spec.ts \
+    tests/libraryDiagramCopy.spec.ts tests/savedDiagramsDuplicate.spec.ts tests/displayedNodeFontSize.spec.ts \
+    tests/mindMateActiveThread.spec.ts \
     tests/mindmateSeminarLibrarySave.spec.ts \
     tests/mindmateSeminarHome.spec.ts tests/mindmateSeminarArtifacts.spec.ts tests/mindmateSeminarDocPane.spec.ts tests/mindmateSeminarGroup.spec.ts tests/mindmateSeminarHighlights.spec.ts tests/seminarQuestionSwap.spec.ts tests/seminarFilePreview.spec.ts tests/seminarDemo.spec.ts tests/seminarFaceChatDocument.spec.ts tests/seminarFaceChatLive.spec.ts tests/seminarFaceChatReview.spec.ts \
     tests/mindmateSeminarRoleSelect.spec.ts \

@@ -1,8 +1,11 @@
 /**
  * Ending a seminar keeps the transcript for everyone who joined.
  */
+import { setEmbeddedCollabRoomCode } from '@/composables/mindmate/mindmateSeminarEmbeddedBridge'
 import router from '@/router'
+import { useMindMateStore } from '@/stores/mindmate'
 import { authFetch } from '@/utils/api'
+import { formatMindmateSeminarCode } from '@/utils/mindmateSeminarSessions'
 import { releaseMindmateSeminarClientState } from '@/utils/mindmateSeminarTeardown'
 
 export const MINDMATE_COLLAB_LIBRARY_CHANGED_EVENT = 'mindmate-seminar-library-changed'
@@ -52,6 +55,27 @@ export function openSavedMindmateSeminar(sessionId: string): void {
   void router.push({ path: '/mindmate', query: { saved_seminar: id } })
 }
 
+/** Open a library seminar: live rooms rejoin, ended rooms open the transcript. */
+export function openLibraryMindmateSeminar(seminar: {
+  session_id: string
+  ended_at?: string | null
+  code?: string | null
+}): void {
+  const live = !seminar.ended_at
+  const code = (seminar.code || '').trim()
+  if (live && code) {
+    const formatted = formatMindmateSeminarCode(code)
+    leaveSavedMindmateSeminar()
+    if (router.currentRoute.value.path.startsWith('/mindmate')) {
+      setEmbeddedCollabRoomCode(formatted)
+      return
+    }
+    void router.push({ path: '/mindmate/seminar', query: { code: formatted } })
+    return
+  }
+  openSavedMindmateSeminar(seminar.session_id)
+}
+
 /** Drop `saved_seminar` so a personal thread can replace the read-only transcript. */
 export function withoutSavedSeminarQuery<T extends Record<string, unknown>>(query: T): T | null {
   if (typeof query.saved_seminar !== 'string') {
@@ -83,6 +107,19 @@ export function focusPersonalMindmateThread(): void {
     return
   }
   leaveSavedMindmateSeminar()
+}
+
+/** Open a personal MindMate conversation from library or recent history. */
+export function openLibraryConversation(conversationId: string, title: string): void {
+  const id = conversationId.trim()
+  if (!id) {
+    return
+  }
+  focusPersonalMindmateThread()
+  useMindMateStore().setCurrentConversation(id, title)
+  if (!router.currentRoute.value.path.startsWith('/mindmate')) {
+    void router.push('/mindmate')
+  }
 }
 
 async function requestSaveFinishedSeminar(sessionId: string): Promise<boolean> {

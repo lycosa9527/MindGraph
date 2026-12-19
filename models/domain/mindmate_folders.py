@@ -12,7 +12,7 @@ Proprietary License
 from __future__ import annotations
 
 from datetime import UTC, datetime
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 import uuid
 
 from sqlalchemy import DateTime, ForeignKey, Index, Integer, String, UniqueConstraint
@@ -24,9 +24,26 @@ if TYPE_CHECKING:
     from models.domain.auth import User
 
 
+MindmateFolderStyle = Literal["blue", "orange", "green", "purple", "teal"]
+DEFAULT_MINDMATE_FOLDER_STYLE: MindmateFolderStyle = "blue"
+
+
 def generate_mindmate_folder_uuid() -> str:
     """Generate a UUID string for MindMate folder IDs."""
     return str(uuid.uuid4())
+
+
+def normalize_mindmate_folder_style(value: str | None) -> MindmateFolderStyle:
+    """Return a known folder artwork color, defaulting to blue."""
+    if value == "orange":
+        return "orange"
+    if value == "green":
+        return "green"
+    if value == "purple":
+        return "purple"
+    if value == "teal":
+        return "teal"
+    return DEFAULT_MINDMATE_FOLDER_STYLE
 
 
 class MindmateFolder(Base):
@@ -41,6 +58,11 @@ class MindmateFolder(Base):
         nullable=False,
     )
     name: Mapped[str] = mapped_column(String(100), nullable=False)
+    style: Mapped[str] = mapped_column(
+        String(16),
+        nullable=False,
+        default=DEFAULT_MINDMATE_FOLDER_STYLE,
+    )
     sort_order: Mapped[int] = mapped_column(Integer, default=0)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC))
     updated_at: Mapped[datetime] = mapped_column(

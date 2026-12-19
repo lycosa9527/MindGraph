@@ -26,11 +26,14 @@ export default {
   'aiModel.tabFocusBadge': 'Tab 焦点',
   'aiModel.tabFocusTooltip': '焦点質問編集中に Tab で検証；バーで候補を選択（− / =）',
   'aiModel.tabFocusQuestionBadge': 'Tab — 焦点質問',
-  'aiModel.conceptMapFocusQuestionTabTooltip': '焦点質問を選択または編集中：Tab で AI チェック（先に実質的な質問を入力；サインイン必要）。',
+  'aiModel.conceptMapFocusQuestionTabTooltip':
+    '焦点質問を選択または編集中：Tab で AI チェック（先に実質的な質問を入力；サインイン必要）。',
   'aiModel.tabContentRecBadge': 'Tab — 内容',
   'aiModel.tabRelationshipRecBadge': 'Tab — 関係',
-  'aiModel.conceptMapConceptTabTooltip': '編集モード（独立概念）：Tab で代替表現（トピック設定必須）。',
-  'aiModel.conceptMapRelationshipTabTooltip': '編集または選択モード（リンク概念）：Tab で焦点リンク関係の提案。',
+  'aiModel.conceptMapConceptTabTooltip':
+    '編集モード（独立概念）：Tab で代替表現（トピック設定必須）。',
+  'aiModel.conceptMapRelationshipTabTooltip':
+    '編集または選択モード（リンク概念）：Tab で焦点リンク関係の提案。',
   'aiModel.tooltip.clickDeselect': 'クリックで {name} の選択を解除',
   'aiModel.tooltip.clickSelect': 'クリックで {name} を選択',
   'aiModel.tooltip.clickSwitch': 'クリックで {name} の結果に切り替え',
@@ -39,7 +42,8 @@ export default {
   'aiModel.tooltip.showingResult': '現在 {name} の結果を表示',
   'aiModel.hostPickBadgeTooltip': 'ホストがこのモデル版の図を編集中（マルチモデル表示）',
   'aiModel.hostPickBadgeAria': 'ホストが {name} で編集中',
-  'autoComplete.conceptMapRealtime': 'コンセプトマップはリアルタイム関係提案を使用；リンクを作成して生成',
+  'autoComplete.conceptMapRealtime':
+    'コンセプトマップはリアルタイム関係提案を使用；リンクを作成して生成',
   'autoComplete.doubleBubbleNeedBothTopics': '生成前に左右両方のトピックを入力してください',
   'autoComplete.doubleBubbleTopicPair': '{left} および {right}',
   'autoComplete.enterTopicFirst': '先にトピック内容を入力してください',
@@ -58,9 +62,11 @@ export default {
   'focusQuestion.cannotReadStream': '提案ストリームを読み取れませんでした',
   'focusQuestion.confirm': '確認してキャンバスを開く',
   'focusQuestion.emptyOwn': '（空）',
-  'focusQuestion.help': '焦点質問はマップが扱う具体的な問題です。範囲を定めます — 「水」についてのマップなら「地球上の水循環は？」「水の物理的性質は？」など。',
+  'focusQuestion.help':
+    '焦点質問はマップが扱う具体的な問題です。範囲を定めます — 「水」についてのマップなら「地球上の水循環は？」「水の物理的性質は？」など。',
   'focusQuestion.loadMoreFailed': 'さらに読み込めませんでした',
-  'focusQuestion.loginHint': 'サインインすると AI 検証と提案が使えます。質問を入力して続行することもできます。',
+  'focusQuestion.loginHint':
+    'サインインすると AI 検証と提案が使えます。質問を入力して続行することもできます。',
   'focusQuestion.needValidate': '先に AI チェックを実行するか AI をスキップしてください',
   'focusQuestion.networkError': 'ネットワークエラー',
   'focusQuestion.noResult': '結果なし',
@@ -76,9 +82,12 @@ export default {
   'focusQuestion.validate': 'AI チェック',
   'focusQuestion.validationRequestFailed': '検証リクエストに失敗しました',
   'focusQuestion.weakLabel': '弱い',
-  'mindmate.backupServerNotice': 'メインのメッセージサーバーに問題があり、バックアップサーバーを使用しています。数分後に戻ると、以前の会話を取り出せます。',
-  'mindmate.mainServerDownRetry': 'メインのメッセージング サーバーが利用できない可能性があります。 もう一度お試しください。バックアップ サーバーが自動的に使用されます。',
-  'mindmate.backupServerFailed': 'バックアップサーバーも応答を完了していませんでした。 後でもう一度試してください。',
+  'mindmate.backupServerNotice':
+    'メインのメッセージサーバーに問題があり、バックアップサーバーを使用しています。数分後に戻ると、以前の会話を取り出せます。',
+  'mindmate.mainServerDownRetry':
+    'メインのメッセージング サーバーが利用できない可能性があります。 もう一度お試しください。バックアップ サーバーが自動的に使用されます。',
+  'mindmate.backupServerFailed':
+    'バックアップサーバーも応答を完了していませんでした。 後でもう一度試してください。',
   'mindmate.networkRetry': 'ネットワーク異常です。ネットワークを確認して再試行してください。',
   'mindmate.replyCutOff': '返信が中断されました。もう一度お試しください。',
   'mindmate.serviceRetry': 'このリクエストは完了しませんでした。 もう一度試してください。',
@@ -105,10 +114,12 @@ export default {
   'mindmate.input.attachFile': 'ファイルを添付',
   'mindmate.input.dropHint': 'リリースしてファイルをアップロードする',
   'mindmate.input.unsupportedFile': '画像、Word、PDF、または PPT のみをサポートします',
-  'mindmate.input.docNotSupported': '.doc 形式はまだサポートされていません。アップロードする前にファイルを .docx に変換してください。',
+  'mindmate.input.docNotSupported':
+    '.doc 形式はまだサポートされていません。アップロードする前にファイルを .docx に変換してください。',
   'mindmate.input.fileTooLarge': 'ファイルが大きすぎます。最大サイズは {limit}MB です',
   'mindmate.input.placeholder': '質問を入力…',
-  'mindmate.input.canvasPlaceholder': 'アイコンについて質問する場合は、アイコン情報を「含める」に切り替えてください。',
+  'mindmate.input.canvasPlaceholder':
+    'アイコンについて質問する場合は、アイコン情報を「含める」に切り替えてください。',
   'mindmate.newChat': '新しいチャット',
   'mindmate.goHome': 'MindMate ホームページに戻る',
   'mindmate.otherModules': 'その他のモジュール',
@@ -121,16 +132,26 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'これは図です。',
-  'mindmate.diagramContext.purpose.circle_map': '円図は、中心となる単語の周囲の関連付けを作成するために使用されます。',
-  'mindmate.diagramContext.purpose.bubble_map': 'バブル チャートは、オブジェクトの特性を説明するために使用されます。',
-  'mindmate.diagramContext.purpose.double_bubble_map': 'ダブル バブル チャートは、2 つのものの類似点と相違点を比較するために使用されます。',
-  'mindmate.diagramContext.purpose.tree_map': '樹形図は、基準に従って物事を分類するために使用されます。',
-  'mindmate.diagramContext.purpose.brace_map': 'ブラケット図は、全体を構成要素に分割するために使用されます。',
-  'mindmate.diagramContext.purpose.flow_map': 'フローチャートは、プロセスのステップを順番にリストするために使用されます。',
-  'mindmate.diagramContext.purpose.multi_flow_map': '複雑なフローチャートは、イベントの原因と結果を分析するために使用されます。',
-  'mindmate.diagramContext.purpose.bridge_map': 'ブリッジ図は、一連の類推を使用して関係を説明するために使用されます。',
-  'mindmate.diagramContext.purpose.concept_map': 'コンセプト マップは、コンセプトとコンセプト間の関係を知識構造に整理するために使用されます。',
-  'mindmate.diagramContext.purpose.mindmap': 'マインド マップは、中心的なトピックから外側に拡張するために使用されます。',
+  'mindmate.diagramContext.purpose.circle_map':
+    '円図は、中心となる単語の周囲の関連付けを作成するために使用されます。',
+  'mindmate.diagramContext.purpose.bubble_map':
+    'バブル チャートは、オブジェクトの特性を説明するために使用されます。',
+  'mindmate.diagramContext.purpose.double_bubble_map':
+    'ダブル バブル チャートは、2 つのものの類似点と相違点を比較するために使用されます。',
+  'mindmate.diagramContext.purpose.tree_map':
+    '樹形図は、基準に従って物事を分類するために使用されます。',
+  'mindmate.diagramContext.purpose.brace_map':
+    'ブラケット図は、全体を構成要素に分割するために使用されます。',
+  'mindmate.diagramContext.purpose.flow_map':
+    'フローチャートは、プロセスのステップを順番にリストするために使用されます。',
+  'mindmate.diagramContext.purpose.multi_flow_map':
+    '複雑なフローチャートは、イベントの原因と結果を分析するために使用されます。',
+  'mindmate.diagramContext.purpose.bridge_map':
+    'ブリッジ図は、一連の類推を使用して関係を説明するために使用されます。',
+  'mindmate.diagramContext.purpose.concept_map':
+    'コンセプト マップは、コンセプトとコンセプト間の関係を知識構造に整理するために使用されます。',
+  'mindmate.diagramContext.purpose.mindmap':
+    'マインド マップは、中心的なトピックから外側に拡張するために使用されます。',
   'mindmate.diagramContext.field.center': '中心的な単語: {text}',
   'mindmate.diagramContext.field.topic': '件名: {text}',
   'mindmate.diagramContext.field.whole': '全体: {text}',
@@ -160,13 +181,17 @@ export default {
   'mindmate.openInCanvas': 'キャンバスで編集',
   'mindmate.openCanvasFailed': 'キャンバスで図を開けませんでした。',
   'mindmate.openCanvasLoginRequired': 'キャンバスで開くにはサインインしてください。',
-  'mindmate.openCanvasNoLibraryId': '図がライブラリに保存されていません。サインインして再試行してください。',
-  'mindmate.openCanvasSaveRetry': '図をライブラリに自動保存できませんでした。再生成してください。続く場合は管理者に連絡してください。',
+  'mindmate.openCanvasNoLibraryId':
+    '図がライブラリに保存されていません。サインインして再試行してください。',
+  'mindmate.openCanvasSaveRetry':
+    '図をライブラリに自動保存できませんでした。再生成してください。続く場合は管理者に連絡してください。',
   'mindmate.openCanvasSwitchTitle': '図を切り替え',
-  'mindmate.openCanvasSwitchBody': 'キャンバスで「{target}」を開きますか？現在の図は「{current}」です。未保存の変更が失われる場合があります。',
+  'mindmate.openCanvasSwitchBody':
+    'キャンバスで「{target}」を開きますか？現在の図は「{current}」です。未保存の変更が失われる場合があります。',
   'mindmate.openCanvasSwitchOk': '開く',
   'mindmate.diagramLibraryFull': '図ライブラリが満杯です。古い図を削除して再試行してください。',
-  'mindmate.diagramPreviewExpired': 'プレビューはブラウザキャッシュにありません — 一時画像は消去されました。この通知をタップするか下の「キャンバスで編集」で開いてください。',
+  'mindmate.diagramPreviewExpired':
+    'プレビューはブラウザキャッシュにありません — 一時画像は消去されました。この通知をタップするか下の「キャンバスで編集」で開いてください。',
   'mindmate.tooltip.copy': 'コピー',
   'mindmate.tooltip.dislike': '低評価',
   'mindmate.tooltip.edit': '編集',
@@ -175,14 +200,21 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': '共有',
   'mindmate.exportWordTemplate': 'Word テンプレートをエクスポート',
-  'mindmate.tooltip.exportWordTemplate': '北京師範大学の思考開発教室の教育デザインテンプレートに従ってエクスポート',
+  'mindmate.tooltip.exportWordTemplate':
+    '北京師範大学の思考開発教室の教育デザインテンプレートに従ってエクスポート',
   'mindmate.exportWordTemplateOk': 'インストラクショナル デザイン Word がエクスポートされました',
-  'mindmate.exportWordTemplateStarted': 'インストラクショナル デザイン Word が生成されており、完了後に自動的にダウンロードされます (このページから離れても構いません)',
-  'mindmate.exportWordTemplateFail': 'Word テンプレートのエクスポートに失敗しました。もう一度お試しください。',
-  'mindmate.exportWordTemplateFailNotFlagged': 'この返信は Word テンプレートとしてエクスポートできません',
-  'mindmate.exportWordTemplateFailTooLarge': 'インストラクショナル デザインのコンテンツが長すぎるためエクスポートできません',
-  'mindmate.exportWordTemplateFailNetwork': 'ネットワーク異常。Wordのダウンロードが完了していません。もう一度お試しください。',
-  'mindmate.exportWordTemplateFailServer': 'サーバーは Word を生成できませんでした。後でもう一度試してください。',
+  'mindmate.exportWordTemplateStarted':
+    'インストラクショナル デザイン Word が生成されており、完了後に自動的にダウンロードされます (このページから離れても構いません)',
+  'mindmate.exportWordTemplateFail':
+    'Word テンプレートのエクスポートに失敗しました。もう一度お試しください。',
+  'mindmate.exportWordTemplateFailNotFlagged':
+    'この返信は Word テンプレートとしてエクスポートできません',
+  'mindmate.exportWordTemplateFailTooLarge':
+    'インストラクショナル デザインのコンテンツが長すぎるためエクスポートできません',
+  'mindmate.exportWordTemplateFailNetwork':
+    'ネットワーク異常。Wordのダウンロードが完了していません。もう一度お試しください。',
+  'mindmate.exportWordTemplateFailServer':
+    'サーバーは Word を生成できませんでした。後でもう一度試してください。',
   'mindmate.convertToDocument': 'ドキュメントに変換する',
   'mindmate.tooltip.convertToDocument': 'この返信を Word として保存し、研究成果物に含めます',
   'mindmate.convertToDocumentOk': 'すでに含まれている製品',
@@ -203,7 +235,8 @@ export default {
   'aiBrainstorm.error.couldNotGenerateBranches': 'ブランチを生成できませんでした',
   'aiBrainstorm.error.createDiagramFirst': '先に図を作成してください',
   'aiBrainstorm.error.enterTopicText': 'トピックノードにテキストを入力してください',
-  'aiBrainstorm.error.replacePlaceholder': '実際のトピックを入力し、デフォルトプレースホルダーを置き換えてください',
+  'aiBrainstorm.error.replacePlaceholder':
+    '実際のトピックを入力し、デフォルトプレースホルダーを置き換えてください',
   'aiBrainstorm.fallbackTopicA': 'トピック A',
   'aiBrainstorm.fallbackTopicB': 'トピック B',
   'aiBrainstorm.finish': '完了',
@@ -258,7 +291,8 @@ export default {
   'mindmate.shareSheet.messageCount': '{n}',
   'mindmate.shareSheet.highlighted': 'エッセンスに追加されました',
   'mindmate.shareSheet.qrLabel': 'ウェブサイトのQRコード',
-  'mindmate.shareSheet.qrHint': 'QR コードをスキャンして教育および研究プラットフォームにアクセスします',
+  'mindmate.shareSheet.qrHint':
+    'QR コードをスキャンして教育および研究プラットフォームにアクセスします',
   'mindmate.shareSheet.platform': 'マット教育および研究プラットフォーム',
   'mindmate.shareSheet.imageAttachment': '[写真]',
   'mindmate.shareSheet.imageNamed': '[写真] {name}',
@@ -268,7 +302,8 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'マインドマップ',
   'rootConceptModal.addBranchAria': 'ブランチを追加',
   'rootConceptModal.addBranchTooltip': 'ブランチを追加（重複を避ける）',
-  'rootConceptModal.helpFooter': '各タブが 1 つの知識ブランチ；概念はルートにリンクし後で相互リンク可能。キャンバスにドラッグでルートに自動リンク。',
+  'rootConceptModal.helpFooter':
+    '各タブが 1 つの知識ブランチ；概念はルートにリンクし後で相互リンク可能。キャンバスにドラッグでルートに自動リンク。',
   'rootConceptModal.splittingLoading': 'ブランチを分割して概念を生成中…',
   'rootConceptModal.tabTitleRoot': 'ルート概念：{text}',
   'rootConceptModal.title': 'ルート概念',
@@ -278,7 +313,8 @@ export default {
   'mindmate.collabJoinOrgSeminar': '校内セミナーに参加',
   'mindmate.collabJoinPublicSeminar': '公開セミナーに参加',
   'mindmate.collabStartSession': 'セミナーを始める',
-  'mindmate.collabStartSessionHint': '歴史的な会話の 1 つを選択し、キャンパス内または公共エリアから選択します。',
+  'mindmate.collabStartSessionHint':
+    '歴史的な会話の 1 つを選択し、キャンパス内または公共エリアから選択します。',
   'mindmate.collabStartSessionScope': 'セミナーの範囲',
   'mindmate.collabStartSessionOrg': 'キャンパス内',
   'mindmate.collabStartSessionPublic': '公共',
@@ -288,7 +324,8 @@ export default {
   'mindmate.collabLaunchOrg': '校内チャットルームを開始',
   'mindmate.collabLaunchNetwork': '公開チャットルームを開始',
   'mindmate.collabLaunchTooltip': 'チャットルームを開始',
-  'mindmate.collabLaunchHistoryHint': '現在の会話はグループ チャット履歴として記録され、メンバーに表示されます。',
+  'mindmate.collabLaunchHistoryHint':
+    '現在の会話はグループ チャット履歴として記録され、メンバーに表示されます。',
   'mindmate.collabChatroomBadge': 'チャットルームモード',
   'mindmate.collabSeminarOrg': '校内セミナー',
   'mindmate.collabSeminarPublic': '公開セミナー',
@@ -311,15 +348,16 @@ export default {
   'mindmate.collabPokeSent': 'ナッジを送信しました',
   'mindmate.collabPokeOffline': 'オフラインのようです；可能ならナッジをキューに入れました',
   'mindmate.collabPokeFailed': 'ナッジを送信できませんでした',
-  'mindmate.collabInputPlaceholder': 'メッセージを送信、または {\'@\'}MindMate で AI に質問…',
+  'mindmate.collabInputPlaceholder': "メッセージを送信、または {'@'}MindMate で AI に質問…",
   'mindmate.collabRecipientTabsLabel': 'メッセージ宛先',
   'mindmate.collabRecipientAll': '全員へ',
   'mindmate.collabInputPlaceholderMindmate': 'AI に質問…',
   'mindmate.collabInputPlaceholderAll': 'このルームの教師にメッセージ…',
-  'mindmate.collabInputPlaceholderSeminar': 'メッセージまたは {\'@\'}{agentName} を送信してください',
-  'mindmate.collabInputHint': '通常メッセージは教師のみ表示；{\'@\'}MindMate で AI（共有会話）',
+  'mindmate.collabInputPlaceholderSeminar': "メッセージまたは {'@'}{agentName} を送信してください",
+  'mindmate.collabInputHint': "通常メッセージは教師のみ表示；{'@'}MindMate で AI（共有会話）",
   'mindmate.collabSharedPanelTitle': 'チャットルームに参加',
-  'mindmate.collabSharedCodeHint': '招待コード（xxx-xxx）を入力して共有 MindMate チャットルームに参加。',
+  'mindmate.collabSharedCodeHint':
+    '招待コード（xxx-xxx）を入力して共有 MindMate チャットルームに参加。',
   'mindmate.collabStartOrg': '組織ルームを開始',
   'mindmate.collabStartNetwork': '開始してコードを共有',
   'mindmate.collabJoinByCode': '6 文字の招待コードを入力して共有 MindMate ルームに参加。',
@@ -377,7 +415,8 @@ export default {
   'mindmate.collabSavedRenamed': '名前が変更されました',
   'mindmate.collabSavedRenameFailed': '名前の変更に失敗しました。後でもう一度試してください',
   'mindmate.collabSavedDeleteTitle': 'セミナーの削除',
-  'mindmate.collabSavedDeleteConfirm': 'このセミナーを削除してもよろしいですか?この操作は元に戻すことができません。',
+  'mindmate.collabSavedDeleteConfirm':
+    'このセミナーを削除してもよろしいですか?この操作は元に戻すことができません。',
   'mindmate.collabSavedDeleted': '削除されました',
   'mindmate.collabSavedDeleteFailed': '削除に失敗しました。後でもう一度お試しください',
   'mindmate.collabSavedPinFailed': 'PIN を更新できません。後でもう一度お試しください。',
@@ -388,7 +427,9 @@ export default {
   'mindmate.home.modeDialogue': '会話を始める',
   'mindmate.home.modeSeminar': 'グループチャットでのディスカッション',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
-  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.home.seminarDemoShortLabel': 'Demo',
+  'mindmate.seminarDemo.readonly':
+    'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'セミナーのトピックを入力してください',
   'mindmate.home.seminarSuggestLabel': '次のように開始できます。',
   'mindmate.home.seminarSuggestStart': 'キャンパス内での教育と研究を開始する',
@@ -414,8 +455,10 @@ export default {
   'mindmate.home.brief.participants': '参加者',
   'mindmate.home.brief.visibilityOrg': 'キャンパス内での教育と研究',
   'mindmate.home.brief.visibilityNetwork': '学校を超えた教育と研究',
-  'mindmate.home.brief.orgHint': '学校のメンバーが同意する必要はありません。オンにすると、お互いの歴史の教育や研究に直接表示されます。',
-  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint':
+    '学校のメンバーが同意する必要はありません。オンにすると、お互いの歴史の教育や研究に直接表示されます。',
+  'mindmate.home.brief.networkHint':
+    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'まだ役割が割り当てられていません',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': '一致する人がいません',
@@ -434,16 +477,22 @@ export default {
   'mindmate.home.brief.orgSearch': '検索組織',
   'mindmate.home.brief.orgSelectAll': 'すべて選択',
   'mindmate.home.brief.orgClearAll': 'クリア',
-  'mindmate.home.brief.orgInviteHint': '他の団体を審査し、教師の招待ボックスにチェックを入れ、相手の同意を得てから参加してください。',
-  'mindmate.home.brief.orgListEmpty': '現在、フィルタリングする組織がありません。後でもう一度お試しください。',
-  'mindmate.home.brief.phoneInviteHint': '相手の登録携帯電話番号を入力して検索し、招待状を確認します。相手方は参加に同意します。',
-  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.orgInviteHint':
+    '他の団体を審査し、教師の招待ボックスにチェックを入れ、相手の同意を得てから参加してください。',
+  'mindmate.home.brief.orgListEmpty':
+    '現在、フィルタリングする組織がありません。後でもう一度お試しください。',
+  'mindmate.home.brief.phoneInviteHint':
+    '相手の登録携帯電話番号を入力して検索し、招待状を確認します。相手方は参加に同意します。',
+  'mindmate.home.brief.inviteCodeHint':
+    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': '招待コードを生成する',
   'mindmate.home.brief.inviteCodeRefresh': 'もう一つ変更してください',
   'mindmate.home.brief.inviteCopyMessage': '招待状のテキストをコピーする',
-  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText':
+    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': '招待状のテキストがコピーされました',
-  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart':
+    'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'メンバーを選択する',
   'mindmate.home.brief.memberSelected': '{count} selected',
   'mindmate.home.brief.memberSelectedEmpty': '招待したいメンバーを左から選択します',
@@ -460,7 +509,8 @@ export default {
   'mindmate.home.brief.roleAssign': '役割の割り当て',
   'mindmate.home.brief.role.leader': 'チームリーダー',
   'mindmate.home.brief.transferLeaderTitle': '異動チームリーダー',
-  'mindmate.home.brief.transferLeaderConfirm': 'チームリーダーを「{name}」に転送することを確認しますか?譲渡後は、セミナーの終了、役割の変更、メンバーの削除を行う権利を失います。',
+  'mindmate.home.brief.transferLeaderConfirm':
+    'チームリーダーを「{name}」に転送することを確認しますか?譲渡後は、セミナーの終了、役割の変更、メンバーの削除を行う権利を失います。',
   'mindmate.home.brief.role.leadPrep': 'メインバックアップ担当者',
   'mindmate.home.brief.role.coPrep': 'サポーター',
   'mindmate.home.brief.role.expert': '専門家',
@@ -475,7 +525,8 @@ export default {
   'mindmate.home.brief.resources': 'リソースの準備',
   'mindmate.home.brief.optional': 'オプション',
   'mindmate.home.brief.more': 'その他の設定',
-  'mindmate.home.brief.resourceHint': '教材、理論資料、事例資料などの文書や写真をアップロードできます。',
+  'mindmate.home.brief.resourceHint':
+    '教材、理論資料、事例資料などの文書や写真をアップロードできます。',
   'mindmate.home.brief.upload': 'ファイルをアップロードする',
   'mindmate.home.brief.skipResources': 'まだアップロードしていません',
   'mindmate.home.brief.open': '教育と研究を始める',
@@ -484,11 +535,13 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': '最初に入力してください: {parts}',
   'mindmate.home.memberDialogTitle': '参加教師を選択する',
-  'mindmate.home.memberDialogHint': '同僚を選択したら、教育研究グループを結成し、このキャンパス内セミナーに参加するよう招待します。',
+  'mindmate.home.memberDialogHint':
+    '同僚を選択したら、教育研究グループを結成し、このキャンパス内セミナーに参加するよう招待します。',
   'mindmate.home.memberDialogConfirm': '教育研究グループを結成する',
   'mindmate.home.memberDialogEmpty': '招待できる同僚がいない',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint':
+    'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'に追加',
   'mindmate.home.groupInfo': 'グループ情報',
   'mindmate.taskPane.members': 'メンバー',
@@ -499,7 +552,8 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'メンバーを検索する',
   'mindmate.highlights.title': 'グループの本質',
-  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint':
+    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'グループエッセンスはまだありません',
   'mindmate.highlights.pin': 'エッセンスとして設定',
   'mindmate.highlights.added': 'すでにグループエッセンスに参加しています',
@@ -509,9 +563,11 @@ export default {
   'mindmate.highlights.filterMine': '{n} を設定しました',
   'mindmate.highlights.locate': 'チャットの場所を特定する',
   'mindmate.highlights.createdBy': '作成元 · {name}',
-  'mindmate.highlights.removeHint': '重要なメッセージを削除できるのは、グループの所有者と教育および研究の管理者のみです',
+  'mindmate.highlights.removeHint':
+    '重要なメッセージを削除できるのは、グループの所有者と教育および研究の管理者のみです',
   'mindmate.highlights.noticeSetOwn': 'あなたのメッセージは注目のメッセージとして設定されました',
-  'mindmate.highlights.noticeSetOther': '{name} さんのメッセージがハイライトメッセージとして設定されます',
+  'mindmate.highlights.noticeSetOther':
+    '{name} さんのメッセージがハイライトメッセージとして設定されます',
   'mindmate.highlights.noticeCancelOwn': 'ハイライトメッセージはキャンセルされました。',
   'mindmate.highlights.noticeCancelOther': '{name} のハイライトはキャンセルされました。',
   'mindmate.highlights.cancelMine': 'グループエッセンスを解除する',
@@ -524,13 +580,15 @@ export default {
   'mindmate.home.renameSeminarSaved': '教育研究協会の名称を更新しました',
   'mindmate.home.renameSeminarFailed': '教育セミナーの名前を更新できません',
   'mindmate.home.inviteDialogTitle': 'セミナーに招待する',
-  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint':
+    'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': '招待リンクをコピーする',
   'mindmate.home.inviteCopyCode': '招待コードをコピーする',
   'mindmate.home.inviteCopied': '招待リンクがコピーされました',
   'mindmate.home.inviteCodeCopied': '招待コードがコピーされました',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint': 'このセミナーで共有される背景素材をアップロードして、部屋にいる全員が閲覧できるようにします。',
+  'mindmate.folder.hint':
+    'このセミナーで共有される背景素材をアップロードして、部屋にいる全員が閲覧できるようにします。',
   'mindmate.folder.upload': 'ファイルをアップロードする',
   'mindmate.folder.uploaded': '共有リソースが追加されました',
   'mindmate.shelf.archive': 'アーカイブ',
@@ -546,9 +604,12 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} が製品から「{title}」を削除しました',
   'mindmate.shelf.noticeRemovedResourceOwn': '「{title}」をリソースから削除しました',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} がリソースから「{title}」を削除しました',
-  'mindmate.seminar.spectatorLead': 'あなたは観察して学びます。 ディスカッションを見たり、資料を開いたり、他の人の写真を自分のキャンバスに保存したりできます。',
-  'mindmate.seminar.spectatorLimit': '発言、返信、アップロード、ダウンロード、引用、招待はできません。',
-  'mindmate.seminar.spectatorFiles': '開いて表示することはできますが、ダウンロードしたり変更したりすることはできません。',
+  'mindmate.seminar.spectatorLead':
+    'あなたは観察して学びます。 ディスカッションを見たり、資料を開いたり、他の人の写真を自分のキャンバスに保存したりできます。',
+  'mindmate.seminar.spectatorLimit':
+    '発言、返信、アップロード、ダウンロード、引用、招待はできません。',
+  'mindmate.seminar.spectatorFiles':
+    '開いて表示することはできますが、ダウンロードしたり変更したりすることはできません。',
   'mindmate.highlights.export': '共有',
   'mindmate.highlights.exportAll': 'すべて共有する',
   'mindmate.highlights.exportPick': '共有を選択してください',
@@ -587,17 +648,20 @@ export default {
   'mindmate.artifacts.diagramFallback': 'MindGraphグラフ',
   'mindmate.docViewer.title': 'ドキュメントのプレビュー',
   'mindmate.docViewer.download': 'ダウンロード',
-  'mindmate.docViewer.unsupported': 'このファイル形式は現在オンライン プレビューをサポートしていません。ダウンロードして表示してください。',
+  'mindmate.docViewer.unsupported':
+    'このファイル形式は現在オンライン プレビューをサポートしていません。ダウンロードして表示してください。',
   'mindmate.docViewer.loadFailed': 'ファイルを開けません',
   'mindmate.docViewer.converting': 'ドキュメントを読み取り用に変換しています...',
-  'mindmate.docViewer.convertFailed': 'ドキュメントの変換に失敗しました。後でもう一度試すか、ダウンロードして表示してください',
+  'mindmate.docViewer.convertFailed':
+    'ドキュメントの変換に失敗しました。後でもう一度試すか、ダウンロードして表示してください',
   'mindmate.docViewer.cite': '引用',
   'mindmate.docViewer.cited': '入力ボックスが追加され、送信時に同梱されます。',
   'mindmate.docViewer.fullscreen': '全画面表示',
   'mindmate.docViewer.exitFullscreen': '全画面表示を終了する',
   'mindmate.folder.more': 'さらなるアクション',
   'mindmate.folder.rename': '名前の変更',
-  'mindmate.folder.renameHint': '新しいファイル名を入力します (拡張子は同じままにする必要があります)',
+  'mindmate.folder.renameHint':
+    '新しいファイル名を入力します (拡張子は同じままにする必要があります)',
   'mindmate.folder.renameRequired': 'ファイル名を入力してください',
   'mindmate.folder.pin': '上にピン留めする',
   'mindmate.folder.unpin': '固定を解除する',
@@ -605,7 +669,8 @@ export default {
   'mindmate.folder.deleteConfirm': '「{name}」を削除してもよろしいですか?削除後は復元できません。',
   'mindmate.composer.more': 'もっと',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint': 'マインド マップを生成するための指示を入力します。たとえば、ダブル バブル チャートと比較します...',
+  'mindmate.composer.mindgraphHint':
+    'マインド マップを生成するための指示を入力します。たとえば、ダブル バブル チャートと比較します...',
   'mindmate.composer.mindmateTagHint': '次のメッセージは MindMate に送信されます',
   'mindmate.composer.voice': 'インタビューを記録する',
   'mindmate.composer.voiceMessage': '押し続けて話す',
@@ -618,7 +683,8 @@ export default {
   'mindmate.composer.voiceFailed': 'マイクが使用できない',
   'mindmate.faceChat.title': 'オフラインでの対面授業や研究を記録する',
   'mindmate.faceChat.subtitle': '発言する同僚を特定し、インタビュー記録を共有する',
-  'mindmate.faceChat.scenes': '教育・研究グループの会議、授業準備セミナー、講義の視聴・評価などに適しています。',
+  'mindmate.faceChat.scenes':
+    '教育・研究グループの会議、授業準備セミナー、講義の視聴・評価などに適しています。',
   'mindmate.faceChat.start': '録音を開始する',
   'mindmate.faceChat.generate': '概要の生成',
   'mindmate.faceChat.saveFailed': '面接履歴を保存できません',
@@ -713,7 +779,8 @@ export default {
   'mindmate.summary.collapse': '近い',
   'mindmate.summary.share': '画像として共有',
   'mindmate.summary.kept': 'すでにこのマシンに残っています',
-  'mindmate.summary.editHint': '各列は生成後に変更できます。 発行された議事録には空の列は表示されません。',
+  'mindmate.summary.editHint':
+    '各列は生成後に変更できます。 発行された議事録には空の列は表示されません。',
   'mindmate.summary.pickHint': '議事録に含めるメッセージの範囲を選択します',
   'mindmate.summary.allHint': 'この会話のすべてのメッセージを要約します',
   'mindmate.summary.sinceHint': '直前の発行以降の新しいメッセージのみを集約します',
@@ -728,7 +795,8 @@ export default {
   'mindmate.summary.quoteCount': '合計 {n} 個のアイテム',
   'mindmate.summary.scopeAllCount': 'すべてのメッセージ · 合計 {n}',
   'mindmate.summary.scopeSinceCount': '直前から · 合計 {n}',
-  'mindmate.summary.scopeHighlightsCount': 'すでにハイライトとして設定されています · 合計 {n} 個のアイテム',
+  'mindmate.summary.scopeHighlightsCount':
+    'すでにハイライトとして設定されています · 合計 {n} 個のアイテム',
   'mindmate.summary.scopePartCount': '自ら選択したメッセージ · 合計 {n}',
   'mindmate.summary.ready': '生成された',
   'mindmate.summary.viewDetail': '詳細を確認する',
@@ -743,12 +811,15 @@ export default {
   'mindmate.summary.host': 'ホスト',
   'mindmate.summary.shareShort': '共有',
   'mindmate.summary.export': '輸出',
-  'mindmate.summary.prompt': '以下のディスカッションメモに基づいて、結論、意見の相違、やるべきことなど、会話の概要を書いてください。 概要テキストのみが出力されます。',
+  'mindmate.summary.prompt':
+    '以下のディスカッションメモに基づいて、結論、意見の相違、やるべきことなど、会話の概要を書いてください。 概要テキストのみが出力されます。',
   'mindmate.composer.summary': '会話の要約',
   'mindmate.composer.mindgraphPrompt': 'この議論をマインドマップに整理してください。',
-  'mindmate.composer.summaryPrompt': 'これまでの研究を要約してください: 結論、相違点、やるべきこと。',
+  'mindmate.composer.summaryPrompt':
+    'これまでの研究を要約してください: 結論、相違点、やるべきこと。',
   'mindmate.composer.trace': 'コラボレーション追跡分析',
-  'mindmate.composer.tracePrompt': 'これまでの議論に基づいて共同追跡分析を行ってください。全員が共有したこと、相違点はどこにあるのか、一緒に構築された理解、まだ解決されていない問題にマークを付けてください。',
+  'mindmate.composer.tracePrompt':
+    'これまでの議論に基づいて共同追跡分析を行ってください。全員が共有したこと、相違点はどこにあるのか、一緒に構築された理解、まだ解決されていない問題にマークを付けてください。',
   'mindmate.composer.agents': 'エージェント',
   'mindmate.composer.plugins': 'プラグイン',
   'mindmate.group.membersAdded': 'セミナーに招待されました',
@@ -767,7 +838,8 @@ export default {
   'nodePalette.error.couldNotGenerateBranches': 'ブランチを生成できませんでした',
   'nodePalette.error.createDiagramFirst': '先に図を作成してください',
   'nodePalette.error.enterTopicText': 'トピックノードにテキストを入力してください',
-  'nodePalette.error.replacePlaceholder': '実際のトピックを入力し、デフォルトプレースホルダーを置き換えてください',
+  'nodePalette.error.replacePlaceholder':
+    '実際のトピックを入力し、デフォルトプレースホルダーを置き換えてください',
   'nodePalette.fallbackTopicA': 'トピック A',
   'nodePalette.fallbackTopicB': 'トピック B',
   'nodePalette.finish': '完了',

@@ -5,19 +5,13 @@
  */
 import { onMounted } from 'vue'
 
-import { Mic, PanelLeftOpen } from '@lucide/vue'
+import { Mic } from '@lucide/vue'
 
-import { useLanguage } from '@/composables'
-import { isTrainingInlineHost } from '@/composables/training/trainingInlineHost'
 import { useVoiceNotesSessionChrome } from '@/composables/voiceNotes/useVoiceNotesSessionChrome'
 import { useAuthStore } from '@/stores/auth'
-import { useUIStore } from '@/stores/ui'
 import { useVoiceNotesStore } from '@/stores/voiceNotes'
 
-const { t } = useLanguage()
-const inSlide = isTrainingInlineHost()
 const authStore = useAuthStore()
-const uiStore = useUIStore()
 const voiceNotes = useVoiceNotesStore()
 const { statusLabel, saveKind, statusClickable, onStatusClick } = useVoiceNotesSessionChrome()
 
@@ -32,16 +26,6 @@ onMounted(() => {
 <template>
   <div class="voice-notes-page flex flex-1 flex-col min-h-0 overflow-hidden bg-stone-50">
     <header class="flex h-14 shrink-0 items-center gap-2 border-b border-stone-200 bg-white px-4">
-      <button
-        v-if="uiStore.sidebarCollapsed && !inSlide"
-        type="button"
-        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-stone-100 bg-white text-stone-600 transition-colors hover:bg-stone-50"
-        :title="t('sidebar.expandSidebar')"
-        :aria-label="t('sidebar.expandSidebar')"
-        @click="uiStore.toggleSidebar()"
-      >
-        <PanelLeftOpen class="h-[18px] w-[18px]" />
-      </button>
       <div class="flex min-w-0 items-center gap-2">
         <Mic class="h-4 w-4 shrink-0 text-stone-700" />
         <h1 class="truncate text-sm font-semibold text-stone-800">

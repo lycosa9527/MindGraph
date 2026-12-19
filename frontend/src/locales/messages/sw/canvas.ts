@@ -13,9 +13,12 @@ export default {
   'canvas.export.noDiagramData': 'Hakuna data ya njama ya kusafirisha',
   'canvas.export.docxError': 'Uhamishaji wa hati umeshindwa, tafadhali jaribu tena',
   'canvas.export.docxSuccess': 'Hati imehamishwa',
+  'canvas.export.librarySaveFailed': 'Exported, but could not save to the library',
+  'canvas.export.librarySaved': 'Saved to My outcomes',
   'canvas.export.pdfError': 'Uhamishaji wa PDF umeshindwa, tafadhali jaribu tena',
   'canvas.export.pdfSuccess': 'Uhamishaji wa PDF umefaulu',
-  'canvas.export.clipboardFallback': 'Imeshindwa kuandika kwenye ubao wa kunakili, ilipakua PNG badala yake',
+  'canvas.export.clipboardFallback':
+    'Imeshindwa kuandika kwenye ubao wa kunakili, ilipakua PNG badala yake',
   'canvas.export.pngError': 'Uhamishaji wa PNG haukufaulu, tafadhali jaribu tena',
   'canvas.export.pngSuccess': 'Picha ya PNG imehamishwa',
   'canvas.export.svgError': 'Uhamishaji wa SVG haukufaulu, tafadhali jaribu tena',
@@ -31,7 +34,8 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'Mlalo',
   'canvas.exportOptions.layoutPortrait': 'picha',
   'canvas.worksheetText.cancel': 'Ghairi',
-  'canvas.worksheetText.defaultInstruction': 'Ongeza maudhui yanayolingana katika nafasi tupu ili kuboresha muundo wa jumla wa mchoro.',
+  'canvas.worksheetText.defaultInstruction':
+    'Ongeza maudhui yanayolingana katika nafasi tupu ili kuboresha muundo wa jumla wa mchoro.',
   'canvas.worksheetText.dragDiagramHint': 'Buruta ili kurekebisha nafasi · Buruta pembe ili kukuza',
   'canvas.worksheetText.alignGroup': 'Align diagram',
   'canvas.worksheetText.alignLeft': 'Align left',
@@ -40,8 +44,10 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Show a QR code at the bottom right of the sheet',
   'canvas.worksheetText.sheetQrFailed': 'Could not create the QR code. Please try again.',
   'canvas.worksheetText.classPersonal': 'Class set',
-  'canvas.worksheetText.classPersonalHint': 'Export one page per student, each with a numbered QR code',
-  'canvas.worksheetText.classPersonalFailed': 'Could not create the class sheets. Please try again.',
+  'canvas.worksheetText.classPersonalHint':
+    'Export one page per student, each with a numbered QR code',
+  'canvas.worksheetText.classPersonalFailed':
+    'Could not create the class sheets. Please try again.',
   'canvas.worksheetText.classPersonalEmpty': 'This class has no students',
   'canvas.worksheetText.classPersonalNone': 'There is no class to export',
   'canvas.worksheetText.centerDiagram': 'Center',
@@ -55,22 +61,29 @@ export default {
   'canvas.worksheetText.hide': 'kujificha',
   'canvas.worksheetText.instructionLabel': 'Maandishi ya maelezo',
   'canvas.worksheetText.instructionPrefix': 'Inahitaji:',
-  'canvas.worksheetText.modalHint': 'Kusafirisha PDF ni rahisi kwa uchapishaji; wakati wa kuhamisha hati, sehemu kama vile jina zinaweza kuhaririwa, na ikoni inabaki kuwa picha.',
-  'canvas.worksheetText.headerCaptureFailed': 'Uundaji wa kichwa cha laha ya utafiti haukufaulu na PDF isiyo na kichwa imehamishwa.',
+  'canvas.worksheetText.modalHint':
+    'Kusafirisha PDF ni rahisi kwa uchapishaji; wakati wa kuhamisha hati, sehemu kama vile jina zinaweza kuhaririwa, na ikoni inabaki kuwa picha.',
+  'canvas.worksheetText.headerCaptureFailed':
+    'Uundaji wa kichwa cha laha ya utafiti haukufaulu na PDF isiyo na kichwa imehamishwa.',
   'canvas.worksheetText.modalTitle': 'Export as DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'Jifunze hali moja',
   'canvas.worksheetText.learningSheetModeOn': 'washa',
   'canvas.worksheetText.learningSheetModeOff': 'kufungwa',
   'canvas.worksheetText.learningSheetPanelTitle': 'Soma kichwa kimoja',
-  'canvas.worksheetText.learningSheetPanelHint': 'Chaguo zifuatazo zinapatikana tu katika modi ya laha ya kusoma na itaonekana juu ya ikoni.',
+  'canvas.worksheetText.learningSheetPanelHint':
+    'Chaguo zifuatazo zinapatikana tu katika modi ya laha ya kusoma na itaonekana juu ya ikoni.',
   'canvas.worksheetText.exportSettings': 'Chaguzi za kuuza nje',
   'canvas.worksheetText.previewDiagram': 'Kielelezo',
-  'canvas.worksheetText.previewEmpty': 'Baada ya kuwasha uga, unaweza kuhakiki kichwa cha karatasi ya masomo.',
+  'canvas.worksheetText.previewEmpty':
+    'Baada ya kuwasha uga, unaweza kuhakiki kichwa cha karatasi ya masomo.',
   'canvas.worksheetText.previewFailed': 'Haiwezi kutoa onyesho la kuchungulia la picha.',
   'canvas.worksheetText.previewLabel': 'Hakiki',
   'canvas.worksheetText.previewLoading': 'Inanasa ikoni...',
   'canvas.worksheetText.exportDocx': 'Hamisha hati',
   'canvas.worksheetText.exportPdf': 'Hamisha PDF',
+  'canvas.worksheetText.saveToLibrary': 'Save to library',
+  'canvas.worksheetText.librarySaved': 'Saved to library',
+  'canvas.worksheetText.librarySaveFailed': 'Could not save to the library. Please try again.',
   'canvas.worksheetText.reset': 'Rejesha chaguomsingi',
   'canvas.worksheetText.save': 'Hamisha',
   'canvas.worksheetText.saved': 'Mipangilio ya maandishi ya laha ya utafiti imehifadhiwa',
@@ -94,17 +107,26 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Stacked',
   'canvas.worksheetText.compareSourceCurrent': 'Current canvas',
   'canvas.worksheetText.compareSnapshotOption': 'Version {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint': 'You can pick the current canvas; model results and history versions appear when available.',
-  'canvas.worksheetText.compareCaptureFailed': 'Could not build the compare worksheet. Please try again.',
+  'canvas.worksheetText.compareSourcesHint':
+    'You can pick the current canvas; model results and history versions appear when available.',
+  'canvas.worksheetText.compareCaptureFailed':
+    'Could not build the compare worksheet. Please try again.',
   'canvas.worksheetText.compareNeedTwo': 'Choose a source for both the left and right diagrams.',
-  'canvas.import.invalidFile': 'Faili ya grafu si sahihi, tafadhali chagua faili ya MG iliyosafirishwa na MindGraph au faili ya CMAP ya CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx.',
+  'canvas.import.invalidFile':
+    'Faili ya grafu si sahihi, tafadhali chagua faili ya MG iliyosafirishwa na MindGraph au faili ya CMAP ya CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx.',
   'canvas.import.parseError': 'Imeshindwa kuchanganua faili ya picha, tafadhali jaribu tena',
-  'canvas.import.cmapHeuristicSemantics': 'Faili hii ya CmapTools hutumia urejeshaji wa mfuatano wa maandishi ili kubaini uhusiano wa muunganisho. Tafadhali ithibitishe dhidi ya picha asili kwenye turubai.',
-  'canvas.import.cmapConnectionFallback': 'Mahusiano ya kisemantiki yanarejeshwa kulingana na miunganisho ya grafu ya IHMC badala ya vitu vya pendekezo.',
-  'canvas.import.cmapEmptyLayout': 'Viwianishi vya nodi hazijarejeshwa na mpangilio umetolewa kiotomatiki tena.',
-  'canvas.import.cmapLayoutLabelCollision': 'Lebo za dhana zinazorudiwa hushiriki nanga za mpangilio, na baadhi ya nafasi za uingizaji zinaweza kuwa si sahihi.',
-  'canvas.import.cmapLayoutFailed': 'Isipokuwa ilitokea katika uchanganuzi wa mpangilio, na viwianishi vimetolewa kiotomatiki badala yake.',
-  'canvas.reset.confirmBody': 'Je, una uhakika unataka kuweka upya? Uwakilishi wa sasa, palette ya nodi, na kila kitu kingine kitapotea na haiwezi kurejeshwa.',
+  'canvas.import.cmapHeuristicSemantics':
+    'Faili hii ya CmapTools hutumia urejeshaji wa mfuatano wa maandishi ili kubaini uhusiano wa muunganisho. Tafadhali ithibitishe dhidi ya picha asili kwenye turubai.',
+  'canvas.import.cmapConnectionFallback':
+    'Mahusiano ya kisemantiki yanarejeshwa kulingana na miunganisho ya grafu ya IHMC badala ya vitu vya pendekezo.',
+  'canvas.import.cmapEmptyLayout':
+    'Viwianishi vya nodi hazijarejeshwa na mpangilio umetolewa kiotomatiki tena.',
+  'canvas.import.cmapLayoutLabelCollision':
+    'Lebo za dhana zinazorudiwa hushiriki nanga za mpangilio, na baadhi ya nafasi za uingizaji zinaweza kuwa si sahihi.',
+  'canvas.import.cmapLayoutFailed':
+    'Isipokuwa ilitokea katika uchanganuzi wa mpangilio, na viwianishi vimetolewa kiotomatiki badala yake.',
+  'canvas.reset.confirmBody':
+    'Je, una uhakika unataka kuweka upya? Uwakilishi wa sasa, palette ya nodi, na kila kitu kingine kitapotea na haiwezi kurejeshwa.',
   'canvas.reset.confirmButton': 'weka upya',
   'canvas.reset.confirmTitle': 'Weka upya kwa kiolezo chaguo-msingi',
   'canvas.reset.warnSelectType': 'Haiwezi kuweka upya: Tafadhali chagua aina ya ikoni kwanza',
@@ -112,17 +134,22 @@ export default {
   'canvas.shortcutGuide.shortLabel': 'ufunguo wa njia ya mkato',
   'canvas.shortcutGuide.collapse': 'Kunja mwongozo wa njia ya mkato',
   'canvas.shortcutGuide.addChild': 'Ongeza nodi ya mtoto',
-  'canvas.shortcutGuide.addChildDesc': 'Ongeza haraka nodi za watoto kwenye nodi iliyochaguliwa kwa sasa.',
+  'canvas.shortcutGuide.addChildDesc':
+    'Ongeza haraka nodi za watoto kwenye nodi iliyochaguliwa kwa sasa.',
   'canvas.shortcutGuide.addSibling': 'Ongeza nodi ya ndugu',
-  'canvas.shortcutGuide.addSiblingDesc': 'Weka haraka nodi za ndugu kwa nodi iliyochaguliwa kwa sasa.',
+  'canvas.shortcutGuide.addSiblingDesc':
+    'Weka haraka nodi za ndugu kwa nodi iliyochaguliwa kwa sasa.',
   'canvas.shortcutGuide.editText': 'Hariri maandishi',
-  'canvas.shortcutGuide.editTextDesc': 'Piga simu moja kwa moja kisanduku cha ingizo kilichopo ili kurekebisha maandishi, bonyeza Enter au poteza mwelekeo ili kuhifadhi kiotomatiki na kukokotoa saizi mpya papo hapo.',
+  'canvas.shortcutGuide.editTextDesc':
+    'Piga simu moja kwa moja kisanduku cha ingizo kilichopo ili kurekebisha maandishi, bonyeza Enter au poteza mwelekeo ili kuhifadhi kiotomatiki na kukokotoa saizi mpya papo hapo.',
   'canvas.shortcutGuide.doubleClick': 'Bofya mara mbili ili kurekebisha maandishi',
   'canvas.shortcutGuide.deleteNode': 'Futa nodi',
-  'canvas.shortcutGuide.deleteNodeDesc': 'Ondoa haraka nodi iliyochaguliwa na matawi yake madogo (node ​​ya mizizi inalindwa dhidi ya kufutwa kwa bahati mbaya).',
+  'canvas.shortcutGuide.deleteNodeDesc':
+    'Ondoa haraka nodi iliyochaguliwa na matawi yake madogo (node ​​ya mizizi inalindwa dhidi ya kufutwa kwa bahati mbaya).',
   'canvas.shortcutGuide.arrowNav': 'Urambazaji wa vitufe vya mshale',
   'canvas.shortcutGuide.selectNav': 'Chagua urambazaji',
-  'canvas.shortcutGuide.arrowNavDesc': 'Injini inayoongoza katika tasnia ya kukokotoa jiometri ya Euclidean. Bila kujali hali ya kupanga, vitufe vya vishale vitaruka kiotomatiki na kuchagua kifundo cha karibu zaidi kulingana na viwianishi halisi vya pande mbili za nodi kwenye turubai, na kuleta hisia isiyo na mshono kama vile kuendesha programu asilia kwenye eneo-kazi.',
+  'canvas.shortcutGuide.arrowNavDesc':
+    'Injini inayoongoza katika tasnia ya kukokotoa jiometri ya Euclidean. Bila kujali hali ya kupanga, vitufe vya vishale vitaruka kiotomatiki na kuchagua kifundo cha karibu zaidi kulingana na viwianishi halisi vya pande mbili za nodi kwenye turubai, na kuleta hisia isiyo na mshono kama vile kuendesha programu asilia kwenye eneo-kazi.',
   'canvas.shortcutGuide.cancel': 'Ondoa uteuzi/Badilisha',
   'canvas.shortcutGuide.cancelDesc': 'Ondoa uteuzi au uhariri kwa mbofyo mmoja.',
   'canvas.shortcutGuide.undo': 'Tendua mabadiliko',
@@ -142,15 +169,13 @@ export default {
   'canvas.gestureGuide.collapse': 'Kunja mwongozo wa ishara',
   'canvas.gestureGuide.tap': 'Bofya ili kuchagua',
   'canvas.gestureGuide.tapHint': 'Gonga kwa kidole kimoja',
+  'canvas.gestureGuide.tapHintMouse': 'Click',
   'canvas.gestureGuide.dragDrop': 'Drag and drop',
   'canvas.gestureGuide.dragDropHintLaptop': 'Drag the node. Blue dashed outline.',
   'canvas.gestureGuide.dragDropHintTouch': 'Long-press, then drag. Blue dashed outline.',
   'canvas.gestureGuide.panHintMobile': 'One-finger drag',
   'canvas.gestureGuide.panHintMouse': 'Hold the mouse wheel',
   'canvas.gestureGuide.pinchHintMouse': 'Mouse wheel',
-  'canvas.gestureGuide.tapHintMouse': 'Click',
-  'canvas.gestureGuide.editNodeHintMouse': 'Double-click node',
-  'canvas.gestureGuide.contextMenuHintMouse': 'Right-click',
   'canvas.gestureGuide.pinchHintLaptop': 'Wheel or two-finger pinch',
   'canvas.gestureGuide.slashDeleteBoardHint': 'Slash left or right',
   'canvas.gestureGuide.slashDeleteMouseHint': 'Drag left or right',
@@ -163,12 +188,14 @@ export default {
   'canvas.gestureGuide.panHintWithWheel': 'Hold the wheel, or two-finger drag',
   'canvas.gestureGuide.editNode': 'Badilisha nodi',
   'canvas.gestureGuide.editNodeHint': 'Bonyeza mara mbili kwenye nodi',
+  'canvas.gestureGuide.editNodeHintMouse': 'Double-click node',
   'canvas.gestureGuide.fitView': 'Badilisha kwa skrini',
   'canvas.gestureGuide.fitViewHint': 'Bonyeza mara mbili kwenye nafasi tupu',
   'canvas.gestureGuide.resetZoom': 'Urejeshaji 100%',
   'canvas.gestureGuide.resetZoomHint': 'Gonga kwa vidole viwili',
   'canvas.gestureGuide.contextMenu': 'Fungua menyu',
   'canvas.gestureGuide.contextMenuHint': 'Bonyeza kwa muda mrefu',
+  'canvas.gestureGuide.contextMenuHintMouse': 'Right-click',
   'canvas.gestureGuide.slideSwipe': 'Badili slaidi',
   'canvas.gestureGuide.slideSwipeHint': 'Telezesha vidole viwili kushoto au kulia',
   'canvas.gestureGuide.slashDelete': 'Futa nodi',
@@ -186,12 +213,17 @@ export default {
   'canvas.toolbar.importHanddrawnInvalidType': 'Please choose a JPG, PNG, or WebP image.',
   'canvas.toolbar.importHanddrawnTooLarge': 'Image is too large. Maximum size is 10MB.',
   'canvas.toolbar.importHanddrawnProgress': 'Recognizing hand-drawn map…',
-  'canvas.toolbar.importHanddrawnSuccess': 'Hand-drawn map recognized and rebuilt as an editable mind map',
-  'canvas.toolbar.importHanddrawnNotDetected': 'No hand-drawn mind map detected. Try a clearer structural photo.',
-  'canvas.toolbar.importHanddrawnFailed': 'Could not recognize the hand-drawn map. Please try again.',
-  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
+  'canvas.toolbar.importHanddrawnSuccess':
+    'Hand-drawn map recognized and rebuilt as an editable mind map',
+  'canvas.toolbar.importHanddrawnNotDetected':
+    'No hand-drawn mind map detected. Try a clearer structural photo.',
+  'canvas.toolbar.importHanddrawnFailed':
+    'Could not recognize the hand-drawn map. Please try again.',
+  'canvas.toolbar.importHanddrawnApiUnauthorized':
+    'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
   'canvas.toolbar.importHanddrawnManualTitle': 'Uthibitisho wa Mwongozo',
-  'canvas.toolbar.importHanddrawnManualHint': 'Thibitisha aina ya ikoni inayotambuliwa na maandishi ya nodi, kisha uiingize kwenye turubai.',
+  'canvas.toolbar.importHanddrawnManualHint':
+    'Thibitisha aina ya ikoni inayotambuliwa na maandishi ya nodi, kisha uiingize kwenye turubai.',
   'canvas.toolbar.importHanddrawnManualType': 'Aina ya kielelezo',
   'canvas.toolbar.importHanddrawnManualImport': 'Ingiza turubai',
   'canvas.toolbar.importHanddrawnManualCancel': 'Ghairi',
@@ -211,7 +243,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'sababu',
   'canvas.toolbar.importHanddrawnFieldEffects': 'matokeo',
   'canvas.toolbar.importHanddrawnFieldOutline': 'tawi',
-  'canvas.toolbar.importHanddrawnOutlineHint': 'Kuna nodi moja kwa kila mstari, na nafasi mbili za kwanza kwenye mstari zinawakilisha ngazi inayofuata.',
+  'canvas.toolbar.importHanddrawnOutlineHint':
+    'Kuna nodi moja kwa kila mstari, na nafasi mbili za kwanza kwenye mstari zinawakilisha ngazi inayofuata.',
   'canvas.toolbar.importHanddrawnFieldStep': 'hatua',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'hatua ndogo',
   'canvas.toolbar.importHanddrawnAddStep': 'Ongeza hatua',
@@ -220,7 +253,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'jozi ya mlinganisho',
   'canvas.toolbar.importHanddrawnPairsHint': 'Kila mstari umeandikwa "kushoto | kulia".',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'uhusiano',
-  'canvas.toolbar.importHanddrawnRelationshipsHint': 'Kila mstari umeandikwa kama "mahali pa kuanzia | uhusiano | sehemu ya kumalizia".',
+  'canvas.toolbar.importHanddrawnRelationshipsHint':
+    'Kila mstari umeandikwa kama "mahali pa kuanzia | uhusiano | sehemu ya kumalizia".',
   'canvas.toolbar.importSuccess': 'Aikoni imeingizwa kwa mafanikio',
   'canvas.toolbar.flowStructureApplied': 'Structure mode updated',
   'canvas.toolbar.flowStructureVertical': 'Vertical layout',
@@ -256,15 +290,20 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'Zambarau',
   'canvas.toolbar.mindMapThemeRainbow': 'tawi la upinde wa mvua',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'classic',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'Katikati ya pembe ya kulia · Kiwango cha kona ya mviringo 1 · Pigia mstari kiwango cha 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
+    'Katikati ya pembe ya kulia · Kiwango cha kona ya mviringo 1 · Pigia mstari kiwango cha 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'pembe ya kulia',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Kituo cha Pembe ya Kulia · Pembe ya Kulia Kiwango cha 1 · Pembe ya Kulia Kiwango cha 2',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
+    'Kituo cha Pembe ya Kulia · Pembe ya Kulia Kiwango cha 1 · Pembe ya Kulia Kiwango cha 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'Bubble',
-  'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Kituo cha Bubble · Kiwango cha Bubble 1 · Pigia mstari kiwango cha 2',
+  'canvas.toolbar.mindMapDiagramStyleBubbleDesc':
+    'Kituo cha Bubble · Kiwango cha Bubble 1 · Pigia mstari kiwango cha 2',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'Piga mstari',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'Katikati ya pembe ya kulia · Pigia mstari kiwango cha 1 · Pigia mstari kiwango cha 2',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
+    'Katikati ya pembe ya kulia · Pigia mstari kiwango cha 1 · Pigia mstari kiwango cha 2',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'Pembe za mviringo laini',
-  'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'Kituo cha minofu · Kiwango cha duaradufu 1 · Pigia mstari kiwango cha 3',
+  'canvas.toolbar.mindMapDiagramStyleSoftDesc':
+    'Kituo cha minofu · Kiwango cha duaradufu 1 · Pigia mstari kiwango cha 3',
   'canvas.toolbar.mindMapThemeMorandi': 'Morandi wa kifahari',
   'canvas.toolbar.mindMapThemeNordicBlue': 'Classic Nordic Blue',
   'canvas.toolbar.mindMapThemeObsidianDark': 'Geek Giza',
@@ -300,14 +339,19 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI Generate',
   'canvas.toolbar.aiGenerateTooltip': 'Tengeneza kwa kuzingatia mada kuu',
   'canvas.toolbar.personalKnowledge': 'Personal knowledge',
-  'canvas.toolbar.personalKnowledgeTooltip': 'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
-  'canvas.knowledge.emptyIgnored': 'An empty folder, or a folder whose files are not finished, is not used for generation.',
+  'canvas.toolbar.personalKnowledgeTooltip':
+    'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
+  'canvas.knowledge.emptyIgnored':
+    'An empty folder, or a folder whose files are not finished, is not used for generation.',
   'canvas.toolbar.aiGenerating': 'Inazalisha...',
   'canvas.toolbar.professionalContent.label': 'Maudhui ya kitaaluma',
-  'canvas.toolbar.professionalContent.tooltip': 'Chagua ugumu wa hadhira kwa maudhui yanayozalishwa na AI',
-  'canvas.toolbar.professionalContent.panelTitle': 'Taaluma inayohitajika ya maudhui yanayotokana na AI',
+  'canvas.toolbar.professionalContent.tooltip':
+    'Chagua ugumu wa hadhira kwa maudhui yanayozalishwa na AI',
+  'canvas.toolbar.professionalContent.panelTitle':
+    'Taaluma inayohitajika ya maudhui yanayotokana na AI',
   'canvas.toolbar.professionalContent.guideTitle': 'Chagua ugumu wa hadhira kwanza',
-  'canvas.toolbar.professionalContent.guideBody': 'Bofya hapa ili kuchagua jukwaa au tukio, na maudhui kama vile kizazi cha AI, mabadiliko ya mazungumzo, n.k. yatapangwa kulingana na ugumu. Baada ya kuchagua, kitufe kitapokea lebo ya hatua ya kitaaluma.',
+  'canvas.toolbar.professionalContent.guideBody':
+    'Bofya hapa ili kuchagua jukwaa au tukio, na maudhui kama vile kizazi cha AI, mabadiliko ya mazungumzo, n.k. yatapangwa kulingana na ugumu. Baada ya kuchagua, kitufe kitapokea lebo ya hatua ya kitaaluma.',
   'canvas.toolbar.professionalContent.guideAction': 'kuchagua',
   'canvas.toolbar.professionalContent.guideDismiss': 'alijua',
   'canvas.toolbar.professionalContent.level.general.title': 'Universal',
@@ -324,12 +368,17 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'Matukio ya vitendo',
   'canvas.toolbar.professionalContent.level.expert.title': 'mtaalam',
   'canvas.toolbar.professionalContent.level.expert.description': 'Imesafishwa kwa kina',
-  'canvas.toolbar.professionalContent.notify.preference': 'Maudhui yanayofuata yanayotokana na AI yatalingana zaidi na kiwango cha uelewa wa hadhira "{level}"',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'Maudhui yanayofuata yanayotokana na AI yatakuwa katika mtindo wa "ulimwengu", bila vikwazo vya ziada vya ugumu.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated': 'Maudhui ya sasa ni "{current}" ugumu; katika siku zijazo, nitabonyeza "{next}" ili kukusaidia kuizalisha.',
-  'canvas.toolbar.professionalContent.audienceLine': 'Hadhira ya sasa: {level} (kutoka chini [Maudhui ya kitaaluma])',
+  'canvas.toolbar.professionalContent.notify.preference':
+    'Maudhui yanayofuata yanayotokana na AI yatalingana zaidi na kiwango cha uelewa wa hadhira "{level}"',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
+    'Maudhui yanayofuata yanayotokana na AI yatakuwa katika mtindo wa "ulimwengu", bila vikwazo vya ziada vya ugumu.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated':
+    'Maudhui ya sasa ni "{current}" ugumu; katika siku zijazo, nitabonyeza "{next}" ili kukusaidia kuizalisha.',
+  'canvas.toolbar.professionalContent.audienceLine':
+    'Hadhira ya sasa: {level} (kutoka chini [Maudhui ya kitaaluma])',
   'canvas.toolbar.educationStage': 'kipindi cha masomo',
-  'canvas.toolbar.educationStageTooltip': 'Chagua hatua ya kitaaluma ili kuathiri kina cha maudhui yanayozalishwa na AI.',
+  'canvas.toolbar.educationStageTooltip':
+    'Chagua hatua ya kitaaluma ili kuathiri kina cha maudhui yanayozalishwa na AI.',
   'canvas.toolbar.educationStageClear': 'Universal',
   'canvas.toolbar.educationStagePrimary': 'shule ya msingi',
   'canvas.toolbar.educationStageMiddle': 'shule ya upili',
@@ -359,8 +408,10 @@ export default {
   'canvas.toolbar.cannotGenerate': 'Haiwezi kuzalisha',
   'canvas.toolbar.causeAdded': 'nodi ya sababu imeongezwa',
   'canvas.toolbar.childAdded': 'Mtoto aliongeza',
-  'canvas.toolbar.collabAiBlocked': 'Katika hali ya ushirikiano, ni mmiliki wa aikoni pekee anayeweza kutumia kizazi cha AI',
-  'canvas.toolbar.collabGuestFeatureBlocked': 'Kipengele hiki hakipatikani unapojiunga kama mgeni mshiriki.',
+  'canvas.toolbar.collabAiBlocked':
+    'Katika hali ya ushirikiano, ni mmiliki wa aikoni pekee anayeweza kutumia kizazi cha AI',
+  'canvas.toolbar.collabGuestFeatureBlocked':
+    'Kipengele hiki hakipatikani unapojiunga kama mgeni mshiriki.',
   'canvas.toolbar.colorLabel': 'rangi',
   'canvas.toolbar.conceptGeneration': 'kuzalisha dhana',
   'canvas.toolbar.conceptMapModesDev': 'Kitendakazi cha hali ya ramani ya dhana kinatengenezwa',
@@ -381,11 +432,13 @@ export default {
   'canvas.toolbar.exit': 'acha',
   'canvas.toolbar.exitFullscreen': 'Ondoka kwenye skrini nzima',
   'canvas.toolbar.highlighter': 'kalamu ya mwangaza',
-  'canvas.toolbar.highlighterTooltip': 'Rangi ufafanuzi kwenye turubai na uifute kiotomatiki unapoondoka kwenye onyesho',
+  'canvas.toolbar.highlighterTooltip':
+    'Rangi ufafanuzi kwenye turubai na uifute kiotomatiki unapoondoka kwenye onyesho',
   'canvas.toolbar.highlighterChooseColor': 'rangi ya mwangaza',
   'canvas.toolbar.highlighterPaletteAria': 'Chagua rangi ya kiangazi',
   'canvas.toolbar.insertEquation': 'Weka fomula',
-  'canvas.toolbar.insertEquationTooltip': 'Weka fomula ya ndani ($...$) kwenye kielekezi; ikiwa sio kuhariri, ongeza kwa nodi iliyochaguliwa',
+  'canvas.toolbar.insertEquationTooltip':
+    'Weka fomula ya ndani ($...$) kwenye kielekezi; ikiwa sio kuhariri, ongeza kwa nodi iliyochaguliwa',
   'canvas.toolbar.insertEquationSelectNode': 'Tafadhali chagua nodi kwanza',
   'canvas.toolbar.insertEquationDialogTitle': 'Weka fomula',
   'canvas.toolbar.insertEquationLoading': 'Inapakia kihariri cha mlinganyo...',
@@ -419,7 +472,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'katikati',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
+  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=r 2',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2bh',
@@ -440,7 +493,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Sine theorem',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'Kosini(α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'Sine(α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
+  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Pembe mbili',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Muda wa pasi ya hesabu',
@@ -506,10 +559,12 @@ export default {
   'canvas.presentationTimer.exitTimer': 'acha',
   'canvas.presentationTimer.startPresenting': 'anza hotuba',
   'canvas.presentationTimer.closeHud': 'Funga kipima muda',
-  'canvas.cachedResult.notice': 'Matokeo ya akiba na utumie chaguo la kukokotoa tena ili kupata matokeo mapya',
+  'canvas.cachedResult.notice':
+    'Matokeo ya akiba na utumie chaguo la kukokotoa tena ili kupata matokeo mapya',
   'canvas.classroomRemote.ariaLabel': 'Zana ya Kuelea ya Darasani',
   'canvas.classroomRemote.formatPainter': 'Mchoraji wa Umbizo',
-  'canvas.classroomRemote.resetPosition': 'Bofya mara mbili upau wa kichwa ili kuweka upya nafasi na ukubwa',
+  'canvas.classroomRemote.resetPosition':
+    'Bofya mara mbili upau wa kichwa ili kuweka upya nafasi na ukubwa',
   'canvas.classroomRemote.resize': 'Buruta ili kubadilisha ukubwa',
   'canvas.classroomRemote.tabTopics': 'mandhari',
   'canvas.classroomRemote.tabView': 'mtazamo',
@@ -524,7 +579,8 @@ export default {
   'canvas.classroomRemote.topicsReset': 'Rejesha chaguomsingi',
   'canvas.classroomRemote.topicsTitle': 'Mandhari iliyowekwa mapema',
   'canvas.presentation.learningSheetConfirmTitle': 'Je, unaingia kwenye mchujo?',
-  'canvas.presentation.learningSheetConfirmBody': 'Bado unahariri mchoro wa mabano ya mtoano. Kuingia kwenye onyesho kutamaliza uhariri wa utupu, na maudhui yaliyowekwa wazi yatahifadhiwa. Ungependa kuendelea?',
+  'canvas.presentation.learningSheetConfirmBody':
+    'Bado unahariri mchoro wa mabano ya mtoano. Kuingia kwenye onyesho kutamaliza uhariri wa utupu, na maudhui yaliyowekwa wazi yatahifadhiwa. Ungependa kuendelea?',
   'canvas.presentation.learningSheetConfirmProceed': 'Nenda kuonyesha',
   'canvas.presentationContextMenu.laserPointer': 'pointer ya laser',
   'canvas.presentationContextMenu.spotlight': 'mwangaza',
@@ -579,10 +635,13 @@ export default {
   'canvas.subgraphPreview.generationFailed': 'Uzalishaji wa subgraph haukufaulu',
   'canvas.subgraphPreview.emptyResult': 'AI haikurudisha nodi za watoto zinazopatikana',
   'canvas.subgraphPreview.mergeFailed': 'Haiwezi kuunganisha taswira ndogo kwenye nodi ya sasa',
-  'canvas.subgraphPreview.enterNodeTextFirst': 'Tafadhali ingiza maandishi halali ya mada kwa nodi kwanza',
-  'canvas.subgraphPreview.topicNodeNotSupported': 'Tafadhali chagua nodi za matawi ili kutoa taswira ndogo',
+  'canvas.subgraphPreview.enterNodeTextFirst':
+    'Tafadhali ingiza maandishi halali ya mada kwa nodi kwanza',
+  'canvas.subgraphPreview.topicNodeNotSupported':
+    'Tafadhali chagua nodi za matawi ili kutoa taswira ndogo',
   'canvas.subgraphPreview.historyLabel': 'Uzalishaji wa akili wa subgraphs',
-  'canvas.toolbar.formatBrushActivated': 'Mtindo umenakiliwa, bofya nodi lengwa mara moja ili kuitumia. Bofya mara mbili Kichoraji cha Umbizo ili kukitumia mfululizo (Esc au bofya kwenye nafasi tupu ili kughairi)',
+  'canvas.toolbar.formatBrushActivated':
+    'Mtindo umenakiliwa, bofya nodi lengwa mara moja ili kuitumia. Bofya mara mbili Kichoraji cha Umbizo ili kukitumia mfululizo (Esc au bofya kwenye nafasi tupu ili kughairi)',
   'canvas.toolbar.formatBrushApplied': 'Umbizo limetumika kwa nodi {count}',
   'canvas.toolbar.formatBrushApplyFailed': 'Haiwezi kutumia umbizo kwa nodi zilizochaguliwa',
   'canvas.toolbar.formatBrushCancelled': 'Brashi ya umbizo imeghairiwa',
@@ -593,44 +652,60 @@ export default {
   'canvas.toolbar.layoutDirectionToggled': 'Mwelekeo wa mpangilio umebadilishwa',
   'canvas.toolbar.learningSheetRestored': 'Laha ya masomo imerejeshwa',
   'canvas.toolbar.moreAppConceptMapModes': 'muundo wa ramani ya dhana',
-  'canvas.toolbar.moreAppConceptMapModesDesc': 'Hivi sasa hali ya kawaida, modes zaidi zitatolewa hivi karibuni',
+  'canvas.toolbar.moreAppConceptMapModesDesc':
+    'Hivi sasa hali ya kawaida, modes zaidi zitatolewa hivi karibuni',
   'canvas.toolbar.moreAppLearningSheet': 'Mchoro wa mabano yenye mashimo',
-  'canvas.toolbar.moreAppLearningSheetDesc': 'Iache wazi bila mpangilio, ni njia nzuri ya kusoma na kukagua',
+  'canvas.toolbar.moreAppLearningSheetDesc':
+    'Iache wazi bila mpangilio, ni njia nzuri ya kusoma na kukagua',
   'canvas.toolbar.moreAppWaterfall': 'AI mawazo',
-  'canvas.toolbar.moreAppWaterfallDesc': 'Chagua kati ya nodi za bechi ili kufanya fikra zinazotofautiana na zenye muunganiko kuwa wazi',
+  'canvas.toolbar.moreAppWaterfallDesc':
+    'Chagua kati ya nodi za bechi ili kufanya fikra zinazotofautiana na zenye muunganiko kuwa wazi',
   'canvas.toolbar.moreAppSnapshot': 'Picha',
   'canvas.toolbar.moreAppSnapshotDesc': 'Hifadhi toleo la ikoni ya sasa (hadi 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'kutafsiri',
-  'canvas.toolbar.moreAppTranslateLabelDesc': 'Tumia AI kutafsiri nodi zote na lebo za unganisho kwenye mchoro kulingana na lugha ya kiolesura cha sasa',
+  'canvas.toolbar.moreAppTranslateLabelDesc':
+    'Tumia AI kutafsiri nodi zote na lebo za unganisho kwenye mchoro kulingana na lugha ya kiolesura cha sasa',
   'canvas.toolbar.translateLabelTitle': 'Aikoni ya tafsiri',
   'canvas.toolbar.translateLabelSource': 'Lebo zitatafsiriwa ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'lugha lengwa',
   'canvas.toolbar.translateLabelCancel': 'Ghairi',
   'canvas.toolbar.translateLabelConfirm': 'kutafsiri',
   'canvas.toolbar.translateLabelSelectOne': 'Tafadhali chagua nodi moja tu kabla ya kutafsiri',
-  'canvas.toolbar.translateLabelEmpty': 'Nodi iliyochaguliwa haina maandishi yanayoweza kutafsiriwa',
-  'canvas.toolbar.translateLabelDiagramEmpty': 'Aikoni ya sasa haina maandishi yanayoweza kutafsiriwa',
+  'canvas.toolbar.translateLabelEmpty':
+    'Nodi iliyochaguliwa haina maandishi yanayoweza kutafsiriwa',
+  'canvas.toolbar.translateLabelDiagramEmpty':
+    'Aikoni ya sasa haina maandishi yanayoweza kutafsiriwa',
   'canvas.toolbar.translateLabelAndMore': 'Kuna vipengee {n} ambavyo havijaonyeshwa...',
   'canvas.toolbar.translateLabelInProgress': 'Inatafsiri aikoni...',
   'canvas.toolbar.translateLabelBannerTitle': 'Aikoni ya kutafsiri',
-  'canvas.toolbar.translateLabelFallbackEnInfo': 'Lugha ya kiolesura cha sasa haitumiki kama lengo la utafsiri, na towe la Kiingereza litatumika.',
+  'canvas.toolbar.translateLabelFallbackEnInfo':
+    'Lugha ya kiolesura cha sasa haitumiki kama lengo la utafsiri, na towe la Kiingereza litatumika.',
   'canvas.toolbar.translateLabelFailed': 'Tafsiri imeshindwa, tafadhali jaribu tena baadaye',
   'canvas.toolbar.translateLabelDone': 'Tafsiri imekamilika',
   'canvas.toolbar.moreAppVirtualKeyboard': 'kibodi pepe',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'kibodi ya Kiingereza kwenye skrini; kwa Kichina na lugha zingine, tafadhali tumia mbinu ya ingizo ya mfumo',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc':
+    'kibodi ya Kiingereza kwenye skrini; kwa Kichina na lugha zingine, tafadhali tumia mbinu ya ingizo ya mfumo',
   'canvas.toolbar.virtualKeyboardClose': 'Funga kibodi',
-  'canvas.toolbar.virtualKeyboardFocusHint': 'Kuchagua nodi na kuiingiza moja kwa moja itafuta yaliyomo asili; unaweza pia kubofya lebo mara mbili ili kuingiza uhariri.',
+  'canvas.toolbar.virtualKeyboardFocusHint':
+    'Kuchagua nodi na kuiingiza moja kwa moja itafuta yaliyomo asili; unaweza pia kubofya lebo mara mbili ili kuingiza uhariri.',
   'canvas.toolbar.virtualKeyboardIme': 'Mbinu ya kuingiza mfumo',
-  'canvas.toolbar.virtualKeyboardImeHint': 'Tafadhali tumia kibodi halisi au kibodi ya mfumo ili kuingiza. Dirisha la mgombea hutolewa na mbinu ya kuingiza mfumo.',
+  'canvas.toolbar.virtualKeyboardImeHint':
+    'Tafadhali tumia kibodi halisi au kibodi ya mfumo ili kuingiza. Dirisha la mgombea hutolewa na mbinu ya kuingiza mfumo.',
   'canvas.toolbar.snapshotSaveFirst': 'Tafadhali hifadhi ikoni kwanza kisha upige picha',
   'canvas.toolbar.snapshotTaken': 'Picha {n} imehifadhiwa',
   'canvas.toolbar.snapshotFailed': 'Imeshindwa kuhifadhi picha, tafadhali jaribu tena',
-  'canvas.toolbar.snapshotTooLarge': 'Picha ni kubwa mno (kiwango cha juu zaidi {max} KB). Tafadhali kurahisisha maudhui ya picha na ujaribu tena.',
-  'canvas.toolbar.snapshotRateLimited': 'Operesheni ya kupiga picha ni ya mara kwa mara, tafadhali jaribu tena baadaye.',
-  'canvas.toolbar.snapshotDiagramNotFound': 'Hakuna ikoni iliyopatikana. Tafadhali onyesha upya ukurasa au ufungue kutoka kwenye maktaba.',
-  'canvas.library.diagramNotFound': 'Ikoni haijapatikana, huenda imefutwa. Tafadhali fungua ramani zingine kutoka kwa ghala.',
-  'canvas.library.saveBeforeSwitchFailed': 'Ramani ya sasa haiwezi kuhifadhiwa kabla ya kubadili, tafadhali baki hapa na ujaribu tena.',
-  'canvas.toolbar.snapshotConflict': 'Imeshindwa kuhifadhi muhtasari (mgogoro). Tafadhali jaribu tena.',
+  'canvas.toolbar.snapshotTooLarge':
+    'Picha ni kubwa mno (kiwango cha juu zaidi {max} KB). Tafadhali kurahisisha maudhui ya picha na ujaribu tena.',
+  'canvas.toolbar.snapshotRateLimited':
+    'Operesheni ya kupiga picha ni ya mara kwa mara, tafadhali jaribu tena baadaye.',
+  'canvas.toolbar.snapshotDiagramNotFound':
+    'Hakuna ikoni iliyopatikana. Tafadhali onyesha upya ukurasa au ufungue kutoka kwenye maktaba.',
+  'canvas.library.diagramNotFound':
+    'Ikoni haijapatikana, huenda imefutwa. Tafadhali fungua ramani zingine kutoka kwa ghala.',
+  'canvas.library.saveBeforeSwitchFailed':
+    'Ramani ya sasa haiwezi kuhifadhiwa kabla ya kubadili, tafadhali baki hapa na ujaribu tena.',
+  'canvas.toolbar.snapshotConflict':
+    'Imeshindwa kuhifadhi muhtasari (mgogoro). Tafadhali jaribu tena.',
   'canvas.toolbar.newAssociation': 'Muungano mpya',
   'canvas.toolbar.newAttribute': 'mali mpya',
   'canvas.toolbar.newBranch': 'tawi jipya',
@@ -656,19 +731,28 @@ export default {
   'canvas.toolbar.delete': 'kufuta',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'Tafadhali chagua tawi au nodi ndogo kwanza',
-  'canvas.toolbar.selectCategoryOrLeafDelete': 'Tafadhali chagua kategoria au nodi ya kipengee kidogo (nodi za mada haziwezi kufutwa)',
-  'canvas.toolbar.selectCauseOrEffectForAdd': 'Tafadhali chagua sababu au nodi ya matokeo kwanza (usichague tukio la kati), kisha ubonyeze Enter ili kuongeza kwenye safu wima sawa.',
-  'canvas.toolbar.selectTreeBranchForChild': 'Tafadhali chagua kategoria au ingizo chini ya kategoria ili kuongeza vipengee vidogo, au chagua mada ili kuongeza aina mpya',
+  'canvas.toolbar.selectCategoryOrLeafDelete':
+    'Tafadhali chagua kategoria au nodi ya kipengee kidogo (nodi za mada haziwezi kufutwa)',
+  'canvas.toolbar.selectCauseOrEffectForAdd':
+    'Tafadhali chagua sababu au nodi ya matokeo kwanza (usichague tukio la kati), kisha ubonyeze Enter ili kuongeza kwenye safu wima sawa.',
+  'canvas.toolbar.selectTreeBranchForChild':
+    'Tafadhali chagua kategoria au ingizo chini ya kategoria ili kuongeza vipengee vidogo, au chagua mada ili kuongeza aina mpya',
   'canvas.toolbar.selectNodesFirst': 'Tafadhali chagua nodi na ufanye kazi',
   'canvas.toolbar.nodeStyleFollow': 'kufuata nodi',
-  'canvas.toolbar.nodeStyleFollowHint': 'Inapowashwa, upau wa mtindo wa nodi hufuata nodi iliyochaguliwa; inapozimwa, inafichwa.',
+  'canvas.toolbar.nodeStyleFollowHint':
+    'Inapowashwa, upau wa mtindo wa nodi hufuata nodi iliyochaguliwa; inapozimwa, inafichwa.',
   'canvas.toolbar.selectNodesToDelete': 'Tafadhali chagua nodi ya kufuta kwanza',
-  'canvas.toolbar.selectPartForSubpart': 'Tafadhali chagua kwanza nodi ambayo ungependa kuongeza kifungu kidogo',
+  'canvas.toolbar.selectPartForSubpart':
+    'Tafadhali chagua kwanza nodi ambayo ungependa kuongeza kifungu kidogo',
   'canvas.toolbar.selectNodeForNextLevel': 'Please select a node to add the next level to',
-  'canvas.toolbar.selectPartThenEnter': 'Tafadhali chagua baadhi ya nodi na ubonyeze Enter ili kuongeza sehemu ndogo',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'Tafadhali chagua nodi ya kufanana au tofauti (nodi za mada haziwezi kufutwa)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'Tafadhali chagua nodi ya kufanana au tofauti kwanza',
-  'canvas.toolbar.selectStepForSubstep': 'Tafadhali chagua kwanza nodi ya hatua ambapo ungependa kuongeza hatua ndogo',
+  'canvas.toolbar.selectPartThenEnter':
+    'Tafadhali chagua baadhi ya nodi na ubonyeze Enter ili kuongeza sehemu ndogo',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
+    'Tafadhali chagua nodi ya kufanana au tofauti (nodi za mada haziwezi kufutwa)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
+    'Tafadhali chagua nodi ya kufanana au tofauti kwanza',
+  'canvas.toolbar.selectStepForSubstep':
+    'Tafadhali chagua kwanza nodi ya hatua ambapo ungependa kuongeza hatua ndogo',
   'canvas.toolbar.similarityWithIndex': 'Zinazofanana {n}',
   'canvas.toolbar.stepAdded': 'Hatua imeongezwa',
   'canvas.toolbar.styleApplied': 'Mtindo umetumika',
@@ -684,7 +768,8 @@ export default {
   'canvas.toolbar.substepAdded': 'Hatua ndogo imeongezwa',
   'canvas.toolbar.substepDefault1': 'Hatua ndogo{n}.1',
   'canvas.toolbar.substepDefault2': 'Hatua ndogo{n}.2',
-  'canvas.toolbar.switchedLearningSheetMode': 'Imebadilishwa kuwa modi ya mchoro wa mabano yenye mashimo',
+  'canvas.toolbar.switchedLearningSheetMode':
+    'Imebadilishwa kuwa modi ya mchoro wa mabano yenye mashimo',
   'canvas.toolbar.switchedToRegular': 'Imerudi kwa hali ya kawaida',
   'canvas.toolbar.tagHot': 'Maarufu',
   'canvas.toolbar.tagSoon': 'inakuja hivi karibuni',
@@ -718,7 +803,8 @@ export default {
   'canvas.topBar.schoolCollab': 'Ushirikiano wa chuo kikuu',
   'canvas.topBar.zhihuiUnavailable': 'Chati za Kuchora Mahiri hazipatikani kwa sasa',
   'canvas.topBar.zhihuiNeedMindmap': 'Mchoro unaauni ramani ya akili pekee',
-  'canvas.topBar.zhihuiSaveFailed': 'Imeshindwa kuhifadhi ramani na haiwezi kufungua ramani iliyotengenezwa.',
+  'canvas.topBar.zhihuiSaveFailed':
+    'Imeshindwa kuhifadhi ramani na haiwezi kufungua ramani iliyotengenezwa.',
   'canvas.topBar.sharedCollab': 'Shirikiana pamoja',
   'canvas.topBar.teachingDesign': 'MindMate AI',
   'canvas.subtitles.tooltip': 'Manukuu ya moja kwa moja (kipaza sauti)',
@@ -726,26 +812,31 @@ export default {
   'canvas.subtitles.listening': 'Inasikiliza...',
   'canvas.subtitles.micFailed': 'Haiwezi kutumia maikrofoni.',
   'canvas.subtitles.micUnavailable': 'Kivinjari cha sasa hakiwezi kutumia maikrofoni.',
-  'canvas.subtitles.wsError': 'Muunganisho wa manukuu umeshindwa, tafadhali angalia mtandao na hali ya kuingia.',
+  'canvas.subtitles.wsError':
+    'Muunganisho wa manukuu umeshindwa, tafadhali angalia mtandao na hali ya kuingia.',
   'canvas.subtitles.genericError': 'Hitilafu ya manukuu',
   'canvas.translation.tooltip': 'Tafsiri ya moja kwa moja (kipaza sauti)',
   'canvas.translation.aria': 'Badili tafsiri ya wakati halisi',
   'canvas.translation.listening': 'Inasikiliza kutafsiri...',
   'canvas.translation.micFailed': 'Haiwezi kutumia maikrofoni.',
   'canvas.translation.micUnavailable': 'Kivinjari cha sasa hakiwezi kutumia maikrofoni.',
-  'canvas.translation.wsError': 'Muunganisho wa tafsiri haukufaulu, tafadhali angalia mtandao na hali ya kuingia.',
+  'canvas.translation.wsError':
+    'Muunganisho wa tafsiri haukufaulu, tafadhali angalia mtandao na hali ya kuingia.',
   'canvas.translation.genericError': 'Hitilafu ya kutafsiri',
   'canvas.translation.start': 'Anza kutafsiri',
   'canvas.translation.stop': 'Acha kutafsiri',
   'canvas.topBar.snapshotRecallTooltip': 'Rejesha muhtasari {n}',
   'canvas.topBar.snapshotRecallTitle': 'Rejesha muhtasari',
-  'canvas.topBar.snapshotRecallConfirm': 'Ungependa kurejesha picha {n}? Mabadiliko ya sasa yatabadilishwa.',
+  'canvas.topBar.snapshotRecallConfirm':
+    'Ungependa kurejesha picha {n}? Mabadiliko ya sasa yatabadilishwa.',
   'canvas.topBar.snapshotRecallConfirmBtn': 'kupona',
   'canvas.topBar.snapshotRecallCancelBtn': 'Ghairi',
   'canvas.topBar.snapshotRecallHistory': 'Picha {n} kabla ya kurejesha',
   'canvas.topBar.snapshotRecallFailed': 'Urejeshaji wa picha umeshindwa, tafadhali jaribu tena',
-  'canvas.topBar.snapshotRecallNoDiagram': 'Tafadhali hifadhi ikoni kwenye ghala kwanza kisha urejeshe muhtasari.',
-  'canvas.topBar.snapshotRecallNoType': 'Aina ya ikoni bado haijawa tayari, tafadhali jaribu tena baadaye.',
+  'canvas.topBar.snapshotRecallNoDiagram':
+    'Tafadhali hifadhi ikoni kwenye ghala kwanza kisha urejeshe muhtasari.',
+  'canvas.topBar.snapshotRecallNoType':
+    'Aina ya ikoni bado haijawa tayari, tafadhali jaribu tena baadaye.',
   'canvas.topBar.snapshotDeleted': 'Picha imefutwa {n}',
   'canvas.topBar.snapshotDeleteFailed': 'Imeshindwa kufuta muhtasari, tafadhali jaribu tena',
   'canvas.topBar.snapshotBadgeTooltip': 'Bofya ili kurejesha muhtasari {n} · Ctrl+bofya ili kufuta',
@@ -802,7 +893,8 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'tawi',
   'canvas.mindMapSlideOverlay.region': 'Udhibiti wa onyesho la slaidi',
   'canvas.mindMapSlideOverlay.progress': 'Maendeleo ya slaidi, bofya ili kuruka',
-  'canvas.mindMapSlideOverlay.shortcuts': 'Bofya kwenye turubai au ubonyeze Nafasi/→ Ukurasa unaofuata · ← Ukurasa uliopita · Nyumbani/Mwisho/Ukurasa wa Mwisho · Esc ili kuondoka kwenye onyesho la slaidi',
+  'canvas.mindMapSlideOverlay.shortcuts':
+    'Bofya kwenye turubai au ubonyeze Nafasi/→ Ukurasa unaofuata · ← Ukurasa uliopita · Nyumbani/Mwisho/Ukurasa wa Mwisho · Esc ili kuondoka kwenye onyesho la slaidi',
   'canvas.mindMapSlideOverlay.exit': 'Ondoka kwa onyesho la slaidi',
   'canvas.mindMapSlideOverlay.collapse': 'Kunja upau wa kudhibiti',
   'canvas.mindMapSlideOverlay.expand': 'Panua upau wa kudhibiti',
@@ -815,15 +907,20 @@ export default {
   'canvasPage.collaborationFooterOwner': 'Ushirikiano wa mtandaoni kwa {username}',
   'canvasPage.collaborationFooterOwnerDiagram': '"{diagramTitle}" ikoni ya harambee ya {username}',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」Ushirikiano wa mtandaoni',
-  'canvasPage.collaborationFooterSchool': 'Ushirikiano wa chuo kikuu unaendelea—wenzake wanaweza kujiunga kutoka kwenye orodha ya mazungumzo.',
-  'canvasPage.collaborationFooterSchoolDiagram': 'Ushirikiano wa chuo "{diagramTitle}" unaendelea - wenzako wanaweza kujiunga kutoka kwenye orodha ya mazungumzo.',
-  'canvasPage.collabRoomIdleEnding': 'Ushirikiano wa aikoni utaisha kiotomatiki baada ya kutofanya kitu kwa takriban sekunde {seconds} - aikoni za kuhariri zinaweza kuchelewa',
+  'canvasPage.collaborationFooterSchool':
+    'Ushirikiano wa chuo kikuu unaendelea—wenzake wanaweza kujiunga kutoka kwenye orodha ya mazungumzo.',
+  'canvasPage.collaborationFooterSchoolDiagram':
+    'Ushirikiano wa chuo "{diagramTitle}" unaendelea - wenzako wanaweza kujiunga kutoka kwenye orodha ya mazungumzo.',
+  'canvasPage.collabRoomIdleEnding':
+    'Ushirikiano wa aikoni utaisha kiotomatiki baada ya kutofanya kitu kwa takriban sekunde {seconds} - aikoni za kuhariri zinaweza kuchelewa',
   'conceptMap.focus.noResult': 'Hakuna matokeo',
   'conceptMap.focus.validationRequestFailed': 'Ombi la uthibitishaji halikufaulu',
   'diagram.aiGenerating': 'AI...',
   'diagram.alternativeDimensions.braceTitle': 'Vipimo vingine vinavyowezekana vya mada hii:',
-  'diagram.alternativeDimensions.bridgeAnalogiesTitle': 'Analogi zingine zinazowezekana kwa mada hii:',
-  'diagram.alternativeDimensions.treeMapTitle': 'Vipimo vingine vinavyowezekana vya uainishaji kwa mada hii:',
+  'diagram.alternativeDimensions.bridgeAnalogiesTitle':
+    'Analogi zingine zinazowezekana kwa mada hii:',
+  'diagram.alternativeDimensions.treeMapTitle':
+    'Vipimo vingine vinavyowezekana vya uainishaji kwa mada hii:',
   'diagram.bridgeMap.alternativesEmpty': '[Mahusiano mbadala yataonyeshwa hapa]',
   'diagram.conceptMap.focusQuestionPrefix': 'Maswali ya kuzingatia:',
   'diagram.conceptMap.focusQuestionSuffix': 'Tafadhali ingia',
@@ -848,7 +945,8 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'Kuongeza kitendakazi cha nodi kunaendelezwa',
   'diagram.contextMenu.paste': 'Bandika',
   'diagram.contextMenu.warningCreateDiagramFirst': 'Tafadhali tengeneza ikoni kwanza',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'Tafadhali chagua nodi ya kufanana au tofauti kwanza',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff':
+    'Tafadhali chagua nodi ya kufanana au tofauti kwanza',
   'diagram.defaultNewConcept': 'dhana mpya',
   'diagram.dimension.classificationAz': 'Msingi wa uainishaji',
   'diagram.dimension.classificationEn': 'Msingi wa uainishaji',
@@ -873,31 +971,46 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'Kunja upau wa vidhibiti',
   'canvas.mindMapSideToolbar.outline': 'muhtasari wa kihierarkia',
   'canvas.mindMapSideToolbar.waterfall': 'AI mawazo',
-  'canvas.mindMapWaterfall.panelHint': 'Chagua nodi ili kutoa mapendekezo ya tawi na uyaburute kwenye turubai ili kuyaingiza.',
-  'canvas.mindMapWaterfall.emptyHint': 'Bado hakuna mapendekezo, tafadhali chagua nodi kwenye turubai kwanza au ubofye ili kuunda upya.',
-  'canvas.mindMapWaterfall.dragHint': 'Bofya chagua nyingi na uiburute kwenye nodi ya ramani ili kuingiza; iburute kwenye nafasi tupu ili kuiongeza kama tawi la kiwango cha kwanza.',
+  'canvas.mindMapWaterfall.panelHint':
+    'Chagua nodi ili kutoa mapendekezo ya tawi na uyaburute kwenye turubai ili kuyaingiza.',
+  'canvas.mindMapWaterfall.emptyHint':
+    'Bado hakuna mapendekezo, tafadhali chagua nodi kwenye turubai kwanza au ubofye ili kuunda upya.',
+  'canvas.mindMapWaterfall.dragHint':
+    'Bofya chagua nyingi na uiburute kwenye nodi ya ramani ili kuingiza; iburute kwenye nafasi tupu ili kuiongeza kama tawi la kiwango cha kwanza.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'Buruta katika nodi kutoka kwa mazungumzo ya AI',
-  'canvas.mindMapOneSentence.intro': 'Ingiza mada, au ueleze mahitaji ya kimuundo kama vile idadi ya matawi, vipimo vya uainishaji, hatua, n.k.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder': 'Kwa mfano: Mpango wa ziara ya siku tatu wa Beijing, matawi manne: mavazi, chakula, malazi na usafiri.',
+  'canvas.mindMapOneSentence.intro':
+    'Ingiza mada, au ueleze mahitaji ya kimuundo kama vile idadi ya matawi, vipimo vya uainishaji, hatua, n.k.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder':
+    'Kwa mfano: Mpango wa ziara ya siku tatu wa Beijing, matawi manne: mavazi, chakula, malazi na usafiri.',
   'canvas.mindMapOneSentence.examplesTitle': 'Msukumo uliopendekezwa',
   'canvas.mindMapOneSentence.generateButton': 'Anza kuzalisha',
-  'canvas.mindMapOneSentence.example1': 'Mpango wa kusafiri wa siku tatu wa Beijing, matawi manne: mavazi, chakula, malazi na usafiri',
-  'canvas.mindMapOneSentence.example2': 'Tumia SWOT kuchambua "uzinduzi wa bidhaa mpya": nguvu, udhaifu, fursa, vitisho',
-  'canvas.mindMapOneSentence.example3': 'Darasa la sayansi ya shule ya msingi "Mabadiliko ya Jimbo Tatu za Maji", lugha rahisi, si zaidi ya maneno 6 kwa kila ngazi',
+  'canvas.mindMapOneSentence.example1':
+    'Mpango wa kusafiri wa siku tatu wa Beijing, matawi manne: mavazi, chakula, malazi na usafiri',
+  'canvas.mindMapOneSentence.example2':
+    'Tumia SWOT kuchambua "uzinduzi wa bidhaa mpya": nguvu, udhaifu, fursa, vitisho',
+  'canvas.mindMapOneSentence.example3':
+    'Darasa la sayansi ya shule ya msingi "Mabadiliko ya Jimbo Tatu za Maji", lugha rahisi, si zaidi ya maneno 6 kwa kila ngazi',
   'canvas.mindMapOneSentence.suggestion.add_node': 'Ongeza tawi la Kichina',
-  'canvas.mindMapOneSentence.suggestion.update_node': 'Badilisha uchanganuzi wa vinywaji kuwa uchanganuzi wa vinywaji',
+  'canvas.mindMapOneSentence.suggestion.update_node':
+    'Badilisha uchanganuzi wa vinywaji kuwa uchanganuzi wa vinywaji',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'Badilisha 2.1 hadi chai ya kijani',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'Baada ya kuwezesha nambari, unaweza kusema "Badilisha 2.1 hadi..." "Badilisha ya 2 hadi..."',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint':
+    'Baada ya kuwezesha nambari, unaweza kusema "Badilisha 2.1 hadi..." "Badilisha ya 2 hadi..."',
   'canvas.mindMapOneSentence.suggestion.update_center': 'Mandhari inabadilishwa kuwa chai',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'Futa tawi la uchambuzi wa vinywaji',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'Kamilisha tawi la China',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'Nisaidie kukamilisha ramani',
-  'canvas.mindMapOneSentence.suggestion.set_content_level': 'Badilisha maudhui ya kitaaluma yawe ya jumla, shule ya msingi, shule ya upili ya vijana, shule ya upili, chuo kikuu, watu wazima au mtaalamu',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'Maudhui ya kitaalamu yamebadilishwa hadi {level}',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'Kiwango cha saba kinalingana na "Maudhui ya Kitaalam" chini',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'Washa nambari, Kichina, miduara, herufi au nambari za sura',
+  'canvas.mindMapOneSentence.suggestion.set_content_level':
+    'Badilisha maudhui ya kitaaluma yawe ya jumla, shule ya msingi, shule ya upili ya vijana, shule ya upili, chuo kikuu, watu wazima au mtaalamu',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
+    'Maudhui ya kitaalamu yamebadilishwa hadi {level}',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
+    'Kiwango cha saba kinalingana na "Maudhui ya Kitaalam" chini',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
+    'Washa nambari, Kichina, miduara, herufi au nambari za sura',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'Washa nambari ya {style}',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'Unaweza kusema "washa nambari za kidijitali" "washa nambari za Kichina"',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
+    'Unaweza kusema "washa nambari za kidijitali" "washa nambari za Kichina"',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'nambari',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'Kichina',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'mduara',
@@ -907,7 +1020,8 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'Nambari iliyofichwa',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'Eleza tawi hili la Uchina',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'Tambulisha nodi hii',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'Unaweza kusema "Eleza China" na "Tambulisha nodi hii"; baada ya kuchagua nodi, unaweza pia kusema "Tambulisha hii".',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
+    'Unaweza kusema "Eleza China" na "Tambulisha nodi hii"; baada ya kuchagua nodi, unaweza pia kusema "Tambulisha hii".',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Mwongozo wa Uendeshaji wa Node',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'Kunja mwongozo wa uendeshaji wa nodi',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'kwa jina',
@@ -918,54 +1032,88 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'Ingizo la sauti',
   'canvas.mindMapOneSentence.photoButton': 'Pakia picha',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 Picha',
-  'canvas.mindMapOneSentence.photoNeedsDiagram': 'Tafadhali hifadhi ikoni kwenye ghala kabla ya kupakia picha.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram':
+    'Tafadhali hifadhi ikoni kwenye ghala kabla ya kupakia picha.',
   'canvas.mindMapOneSentence.photoInvalidType': 'Tafadhali chagua picha ya JPG, PNG au WebP.',
   'canvas.mindMapOneSentence.photoTooLarge': 'Picha ni kubwa mno, isiyozidi MB 10.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'ramani ya akili',
-  'canvas.mindMapOneSentence.photoHanddrawnReply': 'Ramani ya mawazo iliyochorwa kwa mkono "{topic}" imetambuliwa. Imeundwa upya kwa turubai, muhtasari wa muundo umehifadhiwa kwa muhtasari wa hati.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'Ramani ya mawazo iliyochorwa kwa mkono "{topic}" imetambuliwa. Imeundwa upya katika turubai asilia, muhtasari wa muundo umehifadhiwa kwa muhtasari wa hati. Usawazishaji wa matunzio haujakamilika, tafadhali hifadhi au ujaribu tena.',
-  'canvas.mindMapOneSentence.photoOcrReply': 'Maandishi ya picha yanayotambulika:\n{excerpt}\n\nMaandishi kamili yamehifadhiwa katika muhtasari wa hati.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply':
+    'Ramani ya mawazo iliyochorwa kwa mkono "{topic}" imetambuliwa. Imeundwa upya kwa turubai, muhtasari wa muundo umehifadhiwa kwa muhtasari wa hati.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
+    'Ramani ya mawazo iliyochorwa kwa mkono "{topic}" imetambuliwa. Imeundwa upya katika turubai asilia, muhtasari wa muundo umehifadhiwa kwa muhtasari wa hati. Usawazishaji wa matunzio haujakamilika, tafadhali hifadhi au ujaribu tena.',
+  'canvas.mindMapOneSentence.photoOcrReply':
+    'Maandishi ya picha yanayotambulika:\n{excerpt}\n\nMaandishi kamili yamehifadhiwa katika muhtasari wa hati.',
   'canvas.mindMapOneSentence.photoFailed': 'Picha haiwezi kuchakatwa.',
-  'canvas.mindMapOneSentence.micDenied': 'Maikrofoni haipatikani, tafadhali angalia ruhusa za kivinjari',
+  'canvas.mindMapOneSentence.micDenied':
+    'Maikrofoni haipatikani, tafadhali angalia ruhusa za kivinjari',
   'canvas.mindMapOneSentence.ttsToggle': 'Soma swichi kwa sauti',
-  'canvas.mindMapOneSentence.kittyWelcome': 'Hujambo, niambie ni mchoro gani wa akili unataka kuchora, au niruhusu nikusaidie kuurekebisha baadaye.',
+  'canvas.mindMapOneSentence.kittyWelcome':
+    'Hujambo, niambie ni mchoro gani wa akili unataka kuchora, au niruhusu nikusaidie kuurekebisha baadaye.',
   'canvas.mindMapOneSentence.switchDiagramType': 'Sawa, inabadilisha hadi {type}…',
   'canvas.mindMapOneSentence.kittyGenerating': 'Sawa, inazalisha ramani...',
-  'canvas.mindMapOneSentence.kittyGenerateDone': 'Ramani imetolewa. Endelea kuchapa ili kurekebisha tawi au nodi.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed': 'Imeshindwa kutengeneza ramani, tafadhali jaribu tena au urekebishe maelezo.',
-  'canvas.mindMapOneSentence.kittyEditFailed': 'Imeshindwa kukamilisha urekebishaji, tafadhali jaribu tena kwa neno lingine.',
-  'canvas.mindMapOneSentence.kittyEditStale': 'Marekebisho haya hayakufanya kazi kwenye turubai (inaweza kuwa imeisha muda wake au hakuna mabadiliko), tafadhali jaribu tena.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Turubai imeshindwa kuthibitisha mabadiliko haya na ramani imesalia kama ilivyo.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'Faili ya ndani imerekebishwa, lakini ulandanishi umeshindwa. Tafadhali jaribu tena baadaye.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Usawazishaji wa turubai haukufaulu, tafadhali jaribu tena baadaye.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'Usawazishaji wa turubai haukufaulu ({detail}), tafadhali jaribu tena baadaye.',
-  'canvas.mindMapOneSentence.kittyEditBusy': 'Ramani inatolewa, tafadhali subiri hadi ikamilike kabla ya kufanya mabadiliko.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued': 'Matokeo ya {models} bado yanatolewa, na ombi lako litatekelezwa kiotomatiki baada ya kukamilika.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'Matokeo ya miundo mingine bado yanatolewa, na ombi lako litatekelezwa kiotomatiki baada ya kukamilika.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'Miundo mingine imekamilika na inaendelea kutekeleza ombi lako...',
+  'canvas.mindMapOneSentence.kittyGenerateDone':
+    'Ramani imetolewa. Endelea kuchapa ili kurekebisha tawi au nodi.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed':
+    'Imeshindwa kutengeneza ramani, tafadhali jaribu tena au urekebishe maelezo.',
+  'canvas.mindMapOneSentence.kittyEditFailed':
+    'Imeshindwa kukamilisha urekebishaji, tafadhali jaribu tena kwa neno lingine.',
+  'canvas.mindMapOneSentence.kittyEditStale':
+    'Marekebisho haya hayakufanya kazi kwenye turubai (inaweza kuwa imeisha muda wake au hakuna mabadiliko), tafadhali jaribu tena.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
+    'Turubai imeshindwa kuthibitisha mabadiliko haya na ramani imesalia kama ilivyo.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed':
+    'Faili ya ndani imerekebishwa, lakini ulandanishi umeshindwa. Tafadhali jaribu tena baadaye.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed':
+    'Usawazishaji wa turubai haukufaulu, tafadhali jaribu tena baadaye.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
+    'Usawazishaji wa turubai haukufaulu ({detail}), tafadhali jaribu tena baadaye.',
+  'canvas.mindMapOneSentence.kittyEditBusy':
+    'Ramani inatolewa, tafadhali subiri hadi ikamilike kabla ya kufanya mabadiliko.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued':
+    'Matokeo ya {models} bado yanatolewa, na ombi lako litatekelezwa kiotomatiki baada ya kukamilika.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
+    'Matokeo ya miundo mingine bado yanatolewa, na ombi lako litatekelezwa kiotomatiki baada ya kukamilika.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming':
+    'Miundo mingine imekamilika na inaendelea kutekeleza ombi lako...',
   'canvas.mindMapOneSentence.requestQueued': 'Kupanga foleni',
   'canvas.mindMapOneSentence.requestFailed': 'Haijakamilika',
-  'canvas.mindMapOneSentence.kittyEditAccessDenied': 'Kwa sasa huna ruhusa ya kurekebisha ramani hii.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'Ramani imesasishwa hivi punde na urekebishaji huu umekwisha muda wake. Tafadhali sema marekebisho yako tena.',
-  'canvas.mindMapOneSentence.kittyEditTimeout': 'Muda wa kurekebisha umekwisha na huenda ramani haijasasishwa. Tafadhali jaribu tena.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner': 'Turubai inayoweza kuhaririwa haiwezi kupatikana kwa sasa. Tafadhali thibitisha kuwa turubai imefunguliwa na ujaribu tena.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed': 'Samahani, nodi haikuweza kuongezwa. Tafadhali thibitisha jina na ujaribu tena.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'Samahani, nodi haiwezi kurekebishwa. Tafadhali thibitisha jina na ujaribu tena.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'Samahani, mada haikuweza kusasishwa. Tafadhali jaribu tena.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'Samahani, nodi haikuweza kufutwa. Tafadhali thibitisha jina na ujaribu tena.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'Samahani, hakuna kukamilisha kiotomatiki kwa tawi hili. Unaweza kusema "kamilisha kiotomatiki" tena.',
+  'canvas.mindMapOneSentence.kittyEditAccessDenied':
+    'Kwa sasa huna ruhusa ya kurekebisha ramani hii.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision':
+    'Ramani imesasishwa hivi punde na urekebishaji huu umekwisha muda wake. Tafadhali sema marekebisho yako tena.',
+  'canvas.mindMapOneSentence.kittyEditTimeout':
+    'Muda wa kurekebisha umekwisha na huenda ramani haijasasishwa. Tafadhali jaribu tena.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner':
+    'Turubai inayoweza kuhaririwa haiwezi kupatikana kwa sasa. Tafadhali thibitisha kuwa turubai imefunguliwa na ujaribu tena.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed':
+    'Samahani, nodi haikuweza kuongezwa. Tafadhali thibitisha jina na ujaribu tena.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
+    'Samahani, nodi haiwezi kurekebishwa. Tafadhali thibitisha jina na ujaribu tena.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed':
+    'Samahani, mada haikuweza kusasishwa. Tafadhali jaribu tena.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
+    'Samahani, nodi haikuweza kufutwa. Tafadhali thibitisha jina na ujaribu tena.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
+    'Samahani, hakuna kukamilisha kiotomatiki kwa tawi hili. Unaweza kusema "kamilisha kiotomatiki" tena.',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'Tawi hili limekamilika.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'Matawi haya yamekamilika.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'Baadhi ya matawi yamekamilika, na mengine hayajakamilika. Unaweza kusema "kamilisha kiotomatiki" tena.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
+    'Baadhi ya matawi yamekamilika, na mengine hayajakamilika. Unaweza kusema "kamilisha kiotomatiki" tena.',
   'canvas.mindMapOneSentence.kittyWorking': 'Sawa, inachakata...',
-  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
-  'canvas.mindMapOneSentence.kittyConnectFailed': 'Haiwezi kuunganisha kwenye canvas Kitty kwa sasa. Tafadhali thibitisha kuwa ramani imefunguliwa kwenye kompyuta na ujaribu tena.',
+  'canvas.mindMapOneSentence.kittyUnavailable':
+    'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
+  'canvas.mindMapOneSentence.kittyConnectFailed':
+    'Haiwezi kuunganisha kwenye canvas Kitty kwa sasa. Tafadhali thibitisha kuwa ramani imefunguliwa kwenye kompyuta na ujaribu tena.',
   'canvas.mindMapOneSentence.clarifyChoices': 'Tafadhali chagua moja',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Kitty ya simu ya mkononi imetambuliwa na inaunganishwa kwa picha hii. Tafadhali bonyeza na ushikilie ili kuzungumza au kuandika kwenye simu yako ya mkononi. Kuandika kwenye kompyuta kumesitishwa.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Kitty alifungua ramani nyingine kwenye simu yake ya mkononi. Tafadhali isawazishe kwenye simu yako, au fungua ramani hapa.',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'Tafadhali ingiza Kitty kwenye simu yako...',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
+    'Kitty ya simu ya mkononi imetambuliwa na inaunganishwa kwa picha hii. Tafadhali bonyeza na ushikilie ili kuzungumza au kuandika kwenye simu yako ya mkononi. Kuandika kwenye kompyuta kumesitishwa.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint':
+    'Kitty alifungua ramani nyingine kwenye simu yake ya mkononi. Tafadhali isawazishe kwenye simu yako, au fungua ramani hapa.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder':
+    'Tafadhali ingiza Kitty kwenye simu yako...',
   'canvas.mindMapNodeExplain.titleFallback': 'Maelezo ya nodi',
-  'canvas.mindMapNodeExplain.requestFailed': 'Imeshindwa kueleza kwa sasa, tafadhali jaribu tena baadaye.',
+  'canvas.mindMapNodeExplain.requestFailed':
+    'Imeshindwa kueleza kwa sasa, tafadhali jaribu tena baadaye.',
   'canvas.mindMapNodeExplain.thinking': 'Kufikiri',
   'canvas.mindMapNodeExplain.thinkingDone': 'Alimaliza kufikiria',
   'canvas.mindMapNodeExplain.pageStats': 'Imepata kurasa {found}, soma kurasa {fetched}',
@@ -982,17 +1130,22 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'Historia ya gumzo',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'Upakiaji wa faili',
   'canvas.mindMapDocumentSummary.tabPaste': 'Kubandika maandishi',
-  'canvas.mindMapDocumentSummary.pasteHintLite': 'Bandika kwenye karatasi, madokezo au dakika za mkutano na tutaboresha muundo na kutengeneza ramani ya mawazo.',
+  'canvas.mindMapDocumentSummary.pasteHintLite':
+    'Bandika kwenye karatasi, madokezo au dakika za mkutano na tutaboresha muundo na kutengeneza ramani ya mawazo.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'Historia ya gumzo',
-  'canvas.mindMapDocumentSummary.intro': 'Kuboresha pointi za msingi na kutoa ramani sahihi zaidi za mawazo',
+  'canvas.mindMapDocumentSummary.intro':
+    'Kuboresha pointi za msingi na kutoa ramani sahihi zaidi za mawazo',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'Bofya ili kupakia faili',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'Inasaidia PDF, Neno, PPT, Excel, maandishi, picha, sauti; Alama iliyotolewa pekee ndiyo inabakizwa',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint':
+    'Inasaidia PDF, Neno, PPT, Excel, maandishi, picha, sauti; Alama iliyotolewa pekee ndiyo inabakizwa',
   'canvas.mindMapDocumentSummary.invalidFileType': 'Aina hii ya faili haitumiki',
   'canvas.mindMapDocumentSummary.saveContent': 'Hifadhi maudhui',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Kunyakua na kuhifadhi',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'Inatambaa maudhui ya wavuti...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite': 'Bandika kiungo cha ukurasa wa wavuti wa umma na tutajaribu tuwezavyo kutambaa maandishi na kuyahifadhi kama Markdown.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'Kubandika kiungo moja kwa moja kutatambazwa na seva, na hali yako ya kuingia haiwezi kutumika. Baadhi ya kurasa zinazohitaji kuingia au ruhusa huenda zisirekodiwe kikamilifu. Kwa muhtasari kamili wa ukurasa wa wavuti, tafadhali tumia kiendelezi cha Chrome.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite':
+    'Bandika kiungo cha ukurasa wa wavuti wa umma na tutajaribu tuwezavyo kutambaa maandishi na kuyahifadhi kama Markdown.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
+    'Kubandika kiungo moja kwa moja kutatambazwa na seva, na hali yako ya kuingia haiwezi kutumika. Baadhi ya kurasa zinazohitaji kuingia au ruhusa huenda zisirekodiwe kikamilifu. Kwa muhtasari kamili wa ukurasa wa wavuti, tafadhali tumia kiendelezi cha Chrome.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Pakua kiendelezi cha Chrome',
   'canvas.mindMapDocumentSummary.statusExtracting': 'Inachimba...',
   'canvas.mindMapDocumentSummary.stageStarting': 'Katika maandalizi…',
@@ -1001,19 +1154,25 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'Inatambua maandishi ya picha...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'Inanukuu sauti...',
   'canvas.mindMapDocumentSummary.stageStoring': 'Inahifadhi matokeo ya uchimbaji...',
-  'canvas.mindMapDocumentSummary.replaceSourceHint': 'Kupakia tena kutachukua nafasi ya chanzo cha sasa cha picha hii',
+  'canvas.mindMapDocumentSummary.replaceSourceHint':
+    'Kupakia tena kutachukua nafasi ya chanzo cha sasa cha picha hii',
   'canvas.mindMapDocumentSummary.fromSource': 'Kutoka {name}',
   'canvas.mindMapDocumentSummary.deleteSource': 'Ondoa chanzo',
   'canvas.mindMapDocumentSummary.sourceDeleted': 'Chanzo kimefutwa na kinaweza kupakiwa tena',
   'canvas.mindMapDocumentSummary.extractStarted': 'Inachimbua maudhui...',
   'canvas.mindMapDocumentSummary.extractFailed': 'Haikuweza kutoa maandishi kutoka kwa faili hii',
-  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown iko tayari. Ramani za akili zinaweza kuzalishwa, au chanzo kinaweza kufutwa na kupakiwa tena.',
-  'canvas.mindMapDocumentSummary.deleteToRetry': 'Tafadhali futa chanzo hiki kabla ya kupakia, kubandika, au kubandika kiungo cha wavuti tena.',
-  'canvas.mindMapDocumentSummary.chatIntroLite': 'Pakua zana ya kusoma faili, weka msimbo wa kuoanisha, na utume historia ya mazungumzo ya WeChat au DingTalk kwenye chati hii.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint':
+    'Markdown iko tayari. Ramani za akili zinaweza kuzalishwa, au chanzo kinaweza kufutwa na kupakiwa tena.',
+  'canvas.mindMapDocumentSummary.deleteToRetry':
+    'Tafadhali futa chanzo hiki kabla ya kupakia, kubandika, au kubandika kiungo cha wavuti tena.',
+  'canvas.mindMapDocumentSummary.chatIntroLite':
+    'Pakua zana ya kusoma faili, weka msimbo wa kuoanisha, na utume historia ya mazungumzo ya WeChat au DingTalk kwenye chati hii.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'Historia ya gumzo imepokelewa',
-  'canvas.mindMapDocumentSummary.chatDoneLite': 'Historia ya gumzo imehifadhiwa na inaweza kuzalishwa kwa kubofya',
+  'canvas.mindMapDocumentSummary.chatDoneLite':
+    'Historia ya gumzo imehifadhiwa na inaweza kuzalishwa kwa kubofya',
   'canvas.mindMapDocumentSummary.corpusStatus': 'Vyanzo {completed}/{total} vilivyoorodheshwa',
-  'canvas.mindMapDocumentSummary.noSources': 'Bado hakuna chanzo, tafadhali kiongeze kwenye kichupo kilicho hapa chini.',
+  'canvas.mindMapDocumentSummary.noSources':
+    'Bado hakuna chanzo, tafadhali kiongeze kwenye kichupo kilicho hapa chini.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'Bado hakuna hifadhidata iliyoundwa',
   'canvas.mindMapDocumentSummary.addSource': 'ongeza chanzo',
   'canvas.mindMapDocumentSummary.addToCorpus': 'Ongeza kwenye hifadhidata',
@@ -1022,86 +1181,121 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Inaweka faharasa...',
   'canvas.mindMapDocumentSummary.statusFailed': 'kushindwa',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Nafasi ya maarifa haijawashwa',
-  'canvas.mindMapDocumentSummary.featureDisabledHint': 'Muhtasari wa hati unapatikana wakati kipengele cha Nafasi ya Maarifa kimewashwa.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint': 'Tafadhali hifadhi chati kwanza ili kuhusisha kifurushi na kuwezesha urejeshaji wa RAG.',
-  'canvas.mindMapDocumentSummary.chatIntro': 'Pakua zana ya kusoma faili, weka msimbo wa kuoanisha hapa chini, na utume rekodi za mazungumzo ya WeChat au DingTalk kwenye hifadhidata hii.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint':
+    'Muhtasari wa hati unapatikana wakati kipengele cha Nafasi ya Maarifa kimewashwa.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint':
+    'Tafadhali hifadhi chati kwanza ili kuhusisha kifurushi na kuwezesha urejeshaji wa RAG.',
+  'canvas.mindMapDocumentSummary.chatIntro':
+    'Pakua zana ya kusoma faili, weka msimbo wa kuoanisha hapa chini, na utume rekodi za mazungumzo ya WeChat au DingTalk kwenye hifadhidata hii.',
   'canvas.mindMapDocumentSummary.pairingCode': 'msimbo wa kuoanisha',
   'canvas.mindMapDocumentSummary.startPairingCode': 'Pata msimbo wa kuoanisha',
   'canvas.mindMapDocumentSummary.pairingExpires': 'Inatumika ndani ya dakika {minutes}',
   'canvas.mindMapDocumentSummary.downloadReader': 'Pakua Zana ya Kusoma Faili (Windows)',
   'canvas.mindMapDocumentSummary.chatWaiting': 'Inasubiri kupakiwa...',
-  'canvas.mindMapDocumentSummary.chatReceived': 'Historia ya gumzo imepokelewa na kuongezwa kwenye hifadhidata',
+  'canvas.mindMapDocumentSummary.chatReceived':
+    'Historia ya gumzo imepokelewa na kuongezwa kwenye hifadhidata',
   'canvas.mindMapDocumentSummary.chatIndexing': 'Inaorodhesha historia ya gumzo...',
   'canvas.mindMapDocumentSummary.chatDone': 'Historia ya gumzo imeongezwa kwenye hifadhidata',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'Imeshindwa kupakia au kuorodhesha, tafadhali onyesha upya msimbo wa kuoanisha na ujaribu tena',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed':
+    'Imeshindwa kupakia au kuorodhesha, tafadhali onyesha upya msimbo wa kuoanisha na ujaribu tena',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'Imeshindwa kuunda msimbo wa kuoanisha',
-  'canvas.mindMapDocumentSummary.chatExpired': 'Msimbo wa kuoanisha umekwisha muda, tafadhali onyesha upya ili upate msimbo mpya',
+  'canvas.mindMapDocumentSummary.chatExpired':
+    'Msimbo wa kuoanisha umekwisha muda, tafadhali onyesha upya ili upate msimbo mpya',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'Onyesha upya msimbo wa kuoanisha',
-  'canvas.mindMapDocumentSummary.sessionStartFailed': 'Imeshindwa kuanzisha kipindi cha muhtasari wa hati',
-  'canvas.mindMapDocumentSummary.imageTooLarge': 'Picha ni kubwa mno, tafadhali pakia faili ndani ya MB 10',
-  'canvas.mindMapDocumentSummary.generateNoCorpus': 'Tafadhali ongeza angalau chanzo kimoja kwanza, kisha ubofye Unda',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'Tafadhali pakia, bandika au tambaza maudhui ya wavuti kwanza, kisha ubofye Unda',
-  'canvas.mindMapDocumentSummary.collabDisabled': 'Haipatikani wakati wa ushirikiano wa moja kwa moja',
+  'canvas.mindMapDocumentSummary.sessionStartFailed':
+    'Imeshindwa kuanzisha kipindi cha muhtasari wa hati',
+  'canvas.mindMapDocumentSummary.imageTooLarge':
+    'Picha ni kubwa mno, tafadhali pakia faili ndani ya MB 10',
+  'canvas.mindMapDocumentSummary.generateNoCorpus':
+    'Tafadhali ongeza angalau chanzo kimoja kwanza, kisha ubofye Unda',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
+    'Tafadhali pakia, bandika au tambaza maudhui ya wavuti kwanza, kisha ubofye Unda',
+  'canvas.mindMapDocumentSummary.collabDisabled':
+    'Haipatikani wakati wa ushirikiano wa moja kwa moja',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'Chanzo kimeongezwa kwenye hifadhidata',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'Maudhui yamehifadhiwa, unaweza kubofya ili kuzalisha ramani ya mawazo',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite':
+    'Maudhui yamehifadhiwa, unaweza kubofya ili kuzalisha ramani ya mawazo',
   'canvas.mindMapDocumentSummary.ingestFailed': 'Imeshindwa kuongeza chanzo',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'Nyaraka za ndani:',
   'canvas.mindMapDocumentSummary.uploadDocHint': 'Bofya ili kupakia hati za Neno au PDF',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'Tutachanganua maudhui ya hati kiotomatiki na kuboresha muundo',
-  'canvas.mindMapDocumentSummary.pasteLabel': 'Au bandika kidokezo chochote kirefu cha maandishi moja kwa moja:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder': 'Unaweza kubandika kwa uhuru vipande vya insha, muhtasari wa kusoma, dakika za majadiliano ya kazi, hati za mahitaji, n.k. hapa. Tutakupangia safu kwa safu!',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint':
+    'Tutachanganua maudhui ya hati kiotomatiki na kuboresha muundo',
+  'canvas.mindMapDocumentSummary.pasteLabel':
+    'Au bandika kidokezo chochote kirefu cha maandishi moja kwa moja:',
+  'canvas.mindMapDocumentSummary.pastePlaceholder':
+    'Unaweza kubandika kwa uhuru vipande vya insha, muhtasari wa kusoma, dakika za majadiliano ya kazi, hati za mahitaji, n.k. hapa. Tutakupangia safu kwa safu!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'Pakia picha:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'Bofya ili kupakia picha za JPG, PNG',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'Ramani za mawazo zilizochorwa kwa mkono zitaundwa upya kiotomatiki kwenye turubai; picha za kawaida zitatoa maandishi.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'Ramani za mawazo zilizochorwa kwa mkono zimetambuliwa na kutengenezwa upya kuwa turubai',
-  'canvas.mindMapDocumentSummary.visionProgressDetecting': 'Inatambua ramani za mawazo zilizochorwa kwa mkono...',
-  'canvas.mindMapDocumentSummary.imageOcrHint': 'Inaauni picha zilizo na maandishi kama vile picha za skrini za vidokezo, picha za ubao mweupe na hati zilizochanganuliwa.',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint':
+    'Ramani za mawazo zilizochorwa kwa mkono zitaundwa upya kiotomatiki kwenye turubai; picha za kawaida zitatoa maandishi.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
+    'Ramani za mawazo zilizochorwa kwa mkono zimetambuliwa na kutengenezwa upya kuwa turubai',
+  'canvas.mindMapDocumentSummary.visionProgressDetecting':
+    'Inatambua ramani za mawazo zilizochorwa kwa mkono...',
+  'canvas.mindMapDocumentSummary.imageOcrHint':
+    'Inaauni picha zilizo na maandishi kama vile picha za skrini za vidokezo, picha za ubao mweupe na hati zilizochanganuliwa.',
   'canvas.mindMapDocumentSummary.removeImage': 'Ondoa picha',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'Kiungo cha wavuti:',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'Bandika kiungo kwa makala, blogu au ukurasa wa habari',
-  'canvas.mindMapDocumentSummary.webLinkHint': 'Tutatambaa maandishi ya ukurasa wa wavuti na kuyaongeza kwenye hifadhidata kwa indexing.',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
+    'Bandika kiungo kwa makala, blogu au ukurasa wa habari',
+  'canvas.mindMapDocumentSummary.webLinkHint':
+    'Tutatambaa maandishi ya ukurasa wa wavuti na kuyaongeza kwenye hifadhidata kwa indexing.',
   'canvas.mindMapDocumentSummary.generateButton': 'Tengeneza ramani za akili',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Ramani ya akili imetolewa',
-  'canvas.mindMapDocumentSummary.generateFailed': 'Kizazi kimeshindwa, tafadhali jaribu tena baadaye',
+  'canvas.mindMapDocumentSummary.generateFailed':
+    'Kizazi kimeshindwa, tafadhali jaribu tena baadaye',
   'canvas.mindMapDocumentSummary.loadFailed': 'Haiwezi kupakia ramani iliyotengenezwa',
   'canvas.mindMapDocumentSummary.emptyDocument': 'Tafadhali pakia hati au ubandike maandishi',
   'canvas.mindMapDocumentSummary.emptyUrl': 'Tafadhali ingiza kiungo cha wavuti',
   'canvas.mindMapDocumentSummary.invalidDocType': 'Inaauni faili za Word (.docx) na PDF pekee',
   'canvas.mindMapDocumentSummary.invalidImageType': 'Inaauni picha za JPG na PNG pekee',
-  'canvas.mindMapDocumentSummary.docTooLarge': 'Hati ni kubwa sana, tafadhali pakia faili ndani ya MB 20',
-  'canvas.mindMapDocumentSummary.pasteTooLong': 'Maandishi yaliyobandikwa yamezidi kikomo cha uingizaji wa muundo (takriban vibambo 900,000), tafadhali yafupishe na ujaribu tena.',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'Maandishi yaliyotolewa yanazidi kikomo cha ingizo cha muundo (takriban herufi 900,000 / tokeni za qwen3.6-flash 991K), tafadhali tumia hati fupi zaidi.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'Maandishi yaliyotolewa kutoka kwa faili hii ni marefu sana na hayawezi kutumwa kwa muundo. Tafadhali pakia hati fupi (maandishi yaliyotolewa ndani ya takriban vibambo 900,000)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared': 'Dondoo iliyohifadhiwa haikuwepo au haijasawazishwa na hifadhi na imeondolewa kiotomatiki. Tafadhali pakia tena au ubandike hati.',
-  'canvas.mindMapDocumentSummary.contentFiltered': 'Maudhui hayakufaulu ukaguzi wa usalama, tafadhali rekebisha maandishi na ujaribu tena.',
+  'canvas.mindMapDocumentSummary.docTooLarge':
+    'Hati ni kubwa sana, tafadhali pakia faili ndani ya MB 20',
+  'canvas.mindMapDocumentSummary.pasteTooLong':
+    'Maandishi yaliyobandikwa yamezidi kikomo cha uingizaji wa muundo (takriban vibambo 900,000), tafadhali yafupishe na ujaribu tena.',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel':
+    'Maandishi yaliyotolewa yanazidi kikomo cha ingizo cha muundo (takriban herufi 900,000 / tokeni za qwen3.6-flash 991K), tafadhali tumia hati fupi zaidi.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel':
+    'Maandishi yaliyotolewa kutoka kwa faili hii ni marefu sana na hayawezi kutumwa kwa muundo. Tafadhali pakia hati fupi (maandishi yaliyotolewa ndani ya takriban vibambo 900,000)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared':
+    'Dondoo iliyohifadhiwa haikuwepo au haijasawazishwa na hifadhi na imeondolewa kiotomatiki. Tafadhali pakia tena au ubandike hati.',
+  'canvas.mindMapDocumentSummary.contentFiltered':
+    'Maudhui hayakufaulu ukaguzi wa usalama, tafadhali rekebisha maandishi na ujaribu tena.',
   'canvas.mindMapSideToolbar.learningSheet': 'Mchoro wa mabano yenye mashimo',
   'canvas.mobile.learningSheet': 'karatasi ya kujifunza',
   'canvas.mobile.learningSheetCustomDesc': 'Bofya nodi ili kuitoa na ubofye tena ili kuirejesha.',
   'canvas.mindMapSideToolbar.oneSentence': 'Marekebisho ya mazungumzo',
   'canvas.mindMapSideToolbar.mindClassroom': 'Ukumbi wa mihadhara ya kufikiria',
   'canvas.mindClassroom.title': 'Ukumbi wa mihadhara ya kufikiria',
-  'canvas.mindClassroom.intro': 'Eleza kuzunguka ramani: Unaweza kuchagua ziara ya sauti kwenye turubai au maelezo ya safu wima mbili ya slaidi.',
+  'canvas.mindClassroom.intro':
+    'Eleza kuzunguka ramani: Unaweza kuchagua ziara ya sauti kwenye turubai au maelezo ya safu wima mbili ya slaidi.',
   'canvas.mindClassroom.lead': 'Hebu mwalimu wa AI azungumze nawe kuhusu ramani hii ya mawazo',
   'canvas.mindClassroom.mascotBubble': 'Ukumbi wa mihadhara ya kufikiri uko hapa!',
   'canvas.mindClassroom.mascotDismiss': 'Piga chini',
-  'canvas.mindClassroom.audienceLine': 'Hadhira ya sasa: {level} (kutoka chini [Maudhui ya kitaaluma])',
+  'canvas.mindClassroom.audienceLine':
+    'Hadhira ya sasa: {level} (kutoka chini [Maudhui ya kitaaluma])',
   'canvas.mindClassroom.start': 'Anza kueleza',
   'canvas.mindClassroom.startComingSoon': 'Coming soon — stay tuned',
-  'canvas.mindClassroom.startPreview': 'Imechaguliwa "{mastery}" · "{presentation}" · "{tone}" · Hadhira "{audience}". Baada ya kuingia, panga foleni ili kutoa maelezo ya mihadhara/mipango ya kufundisha; wageni hutumia violezo vya ndani.',
+  'canvas.mindClassroom.startPreview':
+    'Imechaguliwa "{mastery}" · "{presentation}" · "{tone}" · Hadhira "{audience}". Baada ya kuingia, panga foleni ili kutoa maelezo ya mihadhara/mipango ya kufundisha; wageni hutumia violezo vya ndani.',
   'canvas.mindClassroom.queue.queued': 'Tayari umejiunga na foleni ya mafunzo...',
   'canvas.mindClassroom.queue.planning': 'Inazalisha maelezo ya mihadhara/mipango ya kufundisha...',
   'canvas.mindClassroom.queue.transcriptBranch': 'Kuandika mipango ya somo kwa tawi {name}',
-  'canvas.mindClassroom.queue.transcriptRemaining': 'Kuandika mipango mingine ya somo ({done}/{total})',
+  'canvas.mindClassroom.queue.transcriptRemaining':
+    'Kuandika mipango mingine ya somo ({done}/{total})',
   'canvas.mindClassroom.queue.transcript': 'Kuandika maelezo ya mihadhara/mipango ya somo...',
   'canvas.mindClassroom.queue.generating': 'Inazalisha onyesho la slaidi...',
   'canvas.mindClassroom.queue.loadingVoice': 'Inapakia sauti...',
   'canvas.mindClassroom.queue.ready': 'Inaweza kuanza hotuba',
-  'canvas.mindClassroom.queue.readyHint': 'Vidokezo vya mihadhara/mipango ya somo iko tayari na hotuba inaweza kuanza.',
+  'canvas.mindClassroom.queue.readyHint':
+    'Vidokezo vya mihadhara/mipango ya somo iko tayari na hotuba inaweza kuanza.',
   'canvas.mindClassroom.queue.failed': 'Eleza kushindwa kwa maandalizi',
   'canvas.mindClassroom.queue.cancel': 'Ghairi foleni',
   'canvas.mindClassroom.queue.restart': 'Andika upya mipango ya somo',
-  'canvas.mindClassroom.queue.restartHint': 'Tengeneza upya vidokezo vya mihadhara/mipango ya somo kwa chaguo za sasa',
-  'canvas.mindClassroom.queue.guestHint': 'Wageni hutumia violezo vya ndani kwa maelezo; baada ya kuingia, injini hutoa maelezo ya mihadhara / mipango ya kufundisha.',
+  'canvas.mindClassroom.queue.restartHint':
+    'Tengeneza upya vidokezo vya mihadhara/mipango ya somo kwa chaguo za sasa',
+  'canvas.mindClassroom.queue.guestHint':
+    'Wageni hutumia violezo vya ndani kwa maelezo; baada ya kuingia, injini hutoa maelezo ya mihadhara / mipango ya kufundisha.',
   'canvas.mindClassroom.queue.loginRequired': 'Tafadhali ingia kwanza kabla ya kuanza maelezo.',
   'canvas.mindClassroom.queue.preparing': 'Inajiandaa kuelezea...',
   'canvas.mindClassroom.settings.masteryTitle': 'Jinsi ninavyoifahamu picha hii',
@@ -1110,15 +1304,20 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'Maandalizi na ufundishaji wa somo',
   'canvas.mindClassroom.settings.presentationTitle': 'Jinsi ninavyotaka maelezo yatolewe',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Ziara ya Sauti ya turubai',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'Zingatia maelezo ya sauti kwenye turubai ya ramani, chagua tawi kuu au nodi kwa nodi.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
+    'Zingatia maelezo ya sauti kwenye turubai ya ramani, chagua tawi kuu au nodi kwa nodi.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'Slaidi maelezo',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'AI hutengeneza slaidi, na ramani upande wa kushoto kwa kulinganisha na maelezo ya kugeuza ukurasa upande wa kulia.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'Chini ya maendeleo, itakuwa mtandaoni hivi karibuni',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
+    'AI hutengeneza slaidi, na ramani upande wa kushoto kwa kulinganisha na maelezo ya kugeuza ukurasa upande wa kulia.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
+    'Chini ya maendeleo, itakuwa mtandaoni hivi karibuni',
   'canvas.mindClassroom.settings.tourScopeTitle': 'Uzito wa ziara',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'Kwa tawi kuu',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'Matawi ya ngazi ya kwanza yanafundishwa hatua kwa hatua na rhythm ni imara zaidi.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
+    'Matawi ya ngazi ya kwanza yanafundishwa hatua kwa hatua na rhythm ni imara zaidi.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'Nodi kwa nodi',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'Nenda ndani kabisa katika kila nodi, inayofaa kwa usomaji wa kina.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc':
+    'Nenda ndani kabisa katika kila nodi, inayofaa kwa usomaji wa kina.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'Mtindo wa onyesho la slaidi',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'Slaidi za ulimwengu wote',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'ripoti ya ubao',
@@ -1136,10 +1335,12 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'kusoma kwa kina',
   'canvas.mindClassroom.settings.tone.examples': 'Mifano tajiri',
   'canvas.mindClassroom.settings.tone.exam_outline': 'Muhtasari wa mitihani',
-  'canvas.mindClassroom.lecture.needDiagram': 'Tafadhali tengeneza ramani ya mawazo kwenye turubai kabla ya kuanza maelezo.',
+  'canvas.mindClassroom.lecture.needDiagram':
+    'Tafadhali tengeneza ramani ya mawazo kwenye turubai kabla ya kuanza maelezo.',
   'canvas.mindClassroom.lecture.emptySteps': 'Hakuna nodi za kuelezea katika ramani ya sasa.',
   'canvas.mindClassroom.lecture.cancelled': 'Foleni ya mafunzo imeghairiwa.',
-  'canvas.mindClassroom.lecture.queueFailed': 'Maandalizi ya mafunzo yameshindwa, tafadhali jaribu tena baadaye.',
+  'canvas.mindClassroom.lecture.queueFailed':
+    'Maandalizi ya mafunzo yameshindwa, tafadhali jaribu tena baadaye.',
   'canvas.mindClassroom.lecture.pause': 'pause',
   'canvas.mindClassroom.lecture.resume': 'endelea',
   'canvas.mindClassroom.lecture.prev': 'Sehemu iliyotangulia',
@@ -1149,33 +1350,54 @@ export default {
   'canvas.mindClassroom.lecture.unmute': 'Anza kusoma kwa sauti',
   'canvas.mindClassroom.lecture.script.noBranches': 'Baadhi ya pointi',
   'canvas.mindClassroom.lecture.script.leafNode': 'Bado hakuna maelezo zaidi kuhusu tawi hili.',
-  'canvas.mindClassroom.lecture.script.overview.classroom': 'Habari, wanafunzi wenzangu. Leo tunajifunza karibu na "{topic}", tukikabili hadhira ya "{audience}", na kujitokeza kwa kasi ya "{mastery}". Picha nzima inajumuisha: {branches}. Angalia picha ya jumla kwanza, na kisha uipange kipande kwa kipande.',
-  'canvas.mindClassroom.lecture.script.overview.story': 'Kwanza fikiria "{topic}" kama kichwa cha hadithi. Inakabiliwa na "{audience}", tutatoka kwenye picha nzima hadi maelezo: kuna sura hizi katika hadithi-{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue': 'Hebu tuangalie "{topic}" pamoja kwanza. Kama ungekuwa "{audience}", ungeona sehemu gani kwanza? Taswira nzima inajumuisha: {branches}. Tulishuka tukiuliza maswali na kujibu maswali.',
-  'canvas.mindClassroom.lecture.script.overview.socratic': 'Usikimbilie kukariri hitimisho bado. Unakabiliwa na "{topic}", unafikiri ni kwa nini inafaa kutengeneza picha? Tunafuata kina cha "{mastery}" na kuuliza kutoka kwa matawi haya: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast': 'Angalia kwa haraka "{topic}" ({audience}). Kigogo: {branches}. Ifuatayo, fikia hatua moja baada ya nyingine.',
-  'canvas.mindClassroom.lecture.script.overview.close_read': 'Ufunguzi wa usomaji wa kina: Mandhari ni "{topic}". Tafadhali fahamu muundo wa jumla kwanza - {branches} - kisha uisome kwa makini katika kila tawi. Mpangilio wa hadhira: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples': 'Anza na mfano. Mandhari "{topic}" inaweza kufikiriwa kama tukio katika maisha au darasani; matawi ya picha nzima ni kama matukio tofauti: {branches}. Hadhira: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'Muhtasari wa pointi za majaribio: "{topic}". Rekodi mambo makuu kulingana na muhtasari——{branches}. Ugumu umeambatanishwa na "{audience}" na mdundo ni "{mastery}".',
-  'canvas.mindClassroom.lecture.script.branch.classroom': 'Tawi {index}/{total}: Angalia "{title}". Pia chini yake: {children}. Tafadhali rejelea nafasi ya ramani ili kuelewa jukumu la sehemu hii kwa ujumla.',
-  'canvas.mindClassroom.lecture.script.branch.story': 'Hadithi inafikia sura {index} "{title}". Imeonekana katika sura hii: {children}. Fikiria jinsi wanavyoendeleza njama ya jumla ya picha.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue': 'Hebu nikuulize hivi: Unapotaja "{title}", unafikiria nini? Mchoro unatoa: {children}. Hebu tulinganishe ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic': 'Swali la ufuatiliaji: Kwa nini "{title}" inahitaji kuwa tawi tofauti? Je, kuna uhusiano gani na sehemu ndogo ya "{children}"? Tafadhali jibu mwenyewe kwanza, na kisha urejelee ramani ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.overview.classroom':
+    'Habari, wanafunzi wenzangu. Leo tunajifunza karibu na "{topic}", tukikabili hadhira ya "{audience}", na kujitokeza kwa kasi ya "{mastery}". Picha nzima inajumuisha: {branches}. Angalia picha ya jumla kwanza, na kisha uipange kipande kwa kipande.',
+  'canvas.mindClassroom.lecture.script.overview.story':
+    'Kwanza fikiria "{topic}" kama kichwa cha hadithi. Inakabiliwa na "{audience}", tutatoka kwenye picha nzima hadi maelezo: kuna sura hizi katika hadithi-{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue':
+    'Hebu tuangalie "{topic}" pamoja kwanza. Kama ungekuwa "{audience}", ungeona sehemu gani kwanza? Taswira nzima inajumuisha: {branches}. Tulishuka tukiuliza maswali na kujibu maswali.',
+  'canvas.mindClassroom.lecture.script.overview.socratic':
+    'Usikimbilie kukariri hitimisho bado. Unakabiliwa na "{topic}", unafikiri ni kwa nini inafaa kutengeneza picha? Tunafuata kina cha "{mastery}" na kuuliza kutoka kwa matawi haya: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast':
+    'Angalia kwa haraka "{topic}" ({audience}). Kigogo: {branches}. Ifuatayo, fikia hatua moja baada ya nyingine.',
+  'canvas.mindClassroom.lecture.script.overview.close_read':
+    'Ufunguzi wa usomaji wa kina: Mandhari ni "{topic}". Tafadhali fahamu muundo wa jumla kwanza - {branches} - kisha uisome kwa makini katika kila tawi. Mpangilio wa hadhira: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples':
+    'Anza na mfano. Mandhari "{topic}" inaweza kufikiriwa kama tukio katika maisha au darasani; matawi ya picha nzima ni kama matukio tofauti: {branches}. Hadhira: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline':
+    'Muhtasari wa pointi za majaribio: "{topic}". Rekodi mambo makuu kulingana na muhtasari——{branches}. Ugumu umeambatanishwa na "{audience}" na mdundo ni "{mastery}".',
+  'canvas.mindClassroom.lecture.script.branch.classroom':
+    'Tawi {index}/{total}: Angalia "{title}". Pia chini yake: {children}. Tafadhali rejelea nafasi ya ramani ili kuelewa jukumu la sehemu hii kwa ujumla.',
+  'canvas.mindClassroom.lecture.script.branch.story':
+    'Hadithi inafikia sura {index} "{title}". Imeonekana katika sura hii: {children}. Fikiria jinsi wanavyoendeleza njama ya jumla ya picha.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue':
+    'Hebu nikuulize hivi: Unapotaja "{title}", unafikiria nini? Mchoro unatoa: {children}. Hebu tulinganishe ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic':
+    'Swali la ufuatiliaji: Kwa nini "{title}" inahitaji kuwa tawi tofauti? Je, kuna uhusiano gani na sehemu ndogo ya "{children}"? Tafadhali jibu mwenyewe kwanza, na kisha urejelee ramani ({index}/{total}).',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read': 'Soma "{title}" kwa umakini. Tafadhali soma taarifa za chini moja baada ya nyingine: {children}. Tawi hili liko katika aya {index}/{total}. Makini na maneno na kiwango.',
-  'canvas.mindClassroom.lecture.script.branch.examples': 'Toa mfano ili kusaidia kuelewa "{title}": unaweza kuifikiria kama tukio mahususi lenye {children} ndani yake. Tuko kwenye tawi {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'Sehemu ya majaribio {index}/{total}: "{title}". Alama za Chini: {children}. Unapokagua, kariri kichwa kwanza kisha ujaze maelezo.',
-  'canvas.mindClassroom.lecture.script.closing.first_look': 'Uhakiki wa jumla: Tumepata kujua mifupa ya "{topic}". Inapendekezwa kwamba uchanganue picha nzima tena, uweke alama alama mbili au tatu ambazo bado huzifahamu, na uanze kutoka hapo wakati ujao.',
-  'canvas.mindClassroom.lecture.script.closing.review': 'Kagua hitimisho: Je, unaweza kueleza tena mambo makuu kwa kufunga kitabu "{topic}"? Ikiwa sehemu moja itakwama, rudi tu kwenye sehemu kwenye ramani na uipitie tena.',
-  'canvas.mindClassroom.lecture.script.closing.teach': 'Maandalizi ya somo na kufunga: Unapofundisha "{topic}" hadi "{audience}", unaweza kufuata mlolongo wa ramani: ufunguzi - upanuzi - kufunga. Unaweza pia kugawanya tawi fulani katika maswali ya darasa.',
-  'canvas.mindMapSideToolbar.oneSentenceIntro': 'Tumia sentensi moja kuelezea mada au mahitaji ya urekebishaji, na utengeneze na urekebishe ramani kwa busara',
+  'canvas.mindClassroom.lecture.script.branch.close_read':
+    'Soma "{title}" kwa umakini. Tafadhali soma taarifa za chini moja baada ya nyingine: {children}. Tawi hili liko katika aya {index}/{total}. Makini na maneno na kiwango.',
+  'canvas.mindClassroom.lecture.script.branch.examples':
+    'Toa mfano ili kusaidia kuelewa "{title}": unaweza kuifikiria kama tukio mahususi lenye {children} ndani yake. Tuko kwenye tawi {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline':
+    'Sehemu ya majaribio {index}/{total}: "{title}". Alama za Chini: {children}. Unapokagua, kariri kichwa kwanza kisha ujaze maelezo.',
+  'canvas.mindClassroom.lecture.script.closing.first_look':
+    'Uhakiki wa jumla: Tumepata kujua mifupa ya "{topic}". Inapendekezwa kwamba uchanganue picha nzima tena, uweke alama alama mbili au tatu ambazo bado huzifahamu, na uanze kutoka hapo wakati ujao.',
+  'canvas.mindClassroom.lecture.script.closing.review':
+    'Kagua hitimisho: Je, unaweza kueleza tena mambo makuu kwa kufunga kitabu "{topic}"? Ikiwa sehemu moja itakwama, rudi tu kwenye sehemu kwenye ramani na uipitie tena.',
+  'canvas.mindClassroom.lecture.script.closing.teach':
+    'Maandalizi ya somo na kufunga: Unapofundisha "{topic}" hadi "{audience}", unaweza kufuata mlolongo wa ramani: ufunguzi - upanuzi - kufunga. Unaweza pia kugawanya tawi fulani katika maswali ya darasa.',
+  'canvas.mindMapSideToolbar.oneSentenceIntro':
+    'Tumia sentensi moja kuelezea mada au mahitaji ya urekebishaji, na utengeneze na urekebishe ramani kwa busara',
   'canvas.mindMapSideToolbar.documentSummary': 'Muhtasari wa hati',
-  'fileCenter.intro': 'Kifurushi ni mkusanyiko wa vyanzo vilivyopangwa kwa chati ya sasa. Unapoongeza faili, madokezo, au kurasa za wavuti, mchoro hukamilisha matawi kiotomatiki kulingana na vyanzo hivyo.',
+  'fileCenter.intro':
+    'Kifurushi ni mkusanyiko wa vyanzo vilivyopangwa kwa chati ya sasa. Unapoongeza faili, madokezo, au kurasa za wavuti, mchoro hukamilisha matawi kiotomatiki kulingana na vyanzo hivyo.',
   'fileCenter.defaultPackageName': 'Kifurushi cha data kisicho na jina',
   'fileCenter.packageNameLabel': 'Jina la kifurushi',
   'fileCenter.createPackage': 'Unda kifurushi',
   'fileCenter.deletePackage': 'Futa kifurushi',
-  'fileCenter.confirmDeletePackage': 'Ungependa kufuta kifurushi hiki na vyanzo vyake vyote? Kitendo hiki hakiwezi kutenduliwa.',
+  'fileCenter.confirmDeletePackage':
+    'Ungependa kufuta kifurushi hiki na vyanzo vyake vyote? Kitendo hiki hakiwezi kutenduliwa.',
   'fileCenter.corpusStatus': 'Vyanzo {completed}/{total} vilivyoorodheshwa',
   'fileCenter.noSources': 'Bado hakuna chanzo, tafadhali ongeza hapa chini.',
   'fileCenter.addSource': 'ongeza chanzo',
@@ -1186,8 +1408,10 @@ export default {
   'fileCenter.pasteTitlePlaceholder': 'Kichwa (si lazima)',
   'fileCenter.pastePlaceholder': 'Bandika madokezo au maandishi kama chanzo...',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
-  'fileCenter.webContentPlaceholder': 'Bandika au ingiza maandishi ya ukurasa wa wavuti kama chanzo...',
-  'fileCenter.saveDiagramForRag': 'Tafadhali hifadhi chati kwanza ili kuhusisha kifurushi na kuwezesha urejeshaji wa RAG.',
+  'fileCenter.webContentPlaceholder':
+    'Bandika au ingiza maandishi ya ukurasa wa wavuti kama chanzo...',
+  'fileCenter.saveDiagramForRag':
+    'Tafadhali hifadhi chati kwanza ili kuhusisha kifurushi na kuwezesha urejeshaji wa RAG.',
   'fileCenter.statusReady': 'Tayari · RAG imewezeshwa',
   'fileCenter.statusPending': 'Imeongezwa',
   'fileCenter.statusIndexing': 'Inaweka faharasa...',
@@ -1195,7 +1419,8 @@ export default {
   'fileCenter.statusFailed': 'kushindwa',
   'fileCenter.chunkingTooltip': 'Injini za chunking na njia (H = Hierarkia)',
   'fileCenter.featureDisabledTitle': 'Nafasi ya maarifa haijawashwa',
-  'fileCenter.featureDisabledHint': 'Muhtasari wa hati unapatikana wakati kipengele cha Nafasi ya Maarifa kimewashwa.',
+  'fileCenter.featureDisabledHint':
+    'Muhtasari wa hati unapatikana wakati kipengele cha Nafasi ya Maarifa kimewashwa.',
   'fileCenter.createFailed': 'Imeshindwa kuunda kifurushi',
   'fileCenter.updateFailed': 'Imeshindwa kusasisha kifurushi',
   'fileCenter.deleteFailed': 'Imeshindwa kufuta',
@@ -1204,10 +1429,14 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'Funga muhtasari',
   'canvas.mindMapSideToolbar.outlineEmpty': 'Bado hakuna maudhui ya nodi',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'AI kizazi cha akili',
-  'canvas.mindMapSideToolbar.outlineEditHint': 'Bofya mara mbili maandishi ya nodi ili kurekebisha moja kwa moja kwa wakati halisi.',
-  'canvas.mindMapSideToolbar.outlineIntro': 'Tumia muhtasari kuhariri muundo wa ramani, buruta na udondoshe ili kurekebisha mpangilio, na ubandike mistari mingi ili kuiongeza katika makundi.',
-  'canvas.mindMapSideToolbar.outlineDragHint': 'Buruta na uangushe ili kurekebisha mpangilio; weka juu/chini ya nodi ya uhamishaji wa ndugu, na uweke katikati kwa nodi ya mtoto',
-  'canvas.mindMapSideToolbar.outlinePasteHint': 'Baada ya kuchagua nodi na kubandika mistari mingi ya maandishi, nodi za kiwango sawa zinaweza kuongezwa kwa batches',
+  'canvas.mindMapSideToolbar.outlineEditHint':
+    'Bofya mara mbili maandishi ya nodi ili kurekebisha moja kwa moja kwa wakati halisi.',
+  'canvas.mindMapSideToolbar.outlineIntro':
+    'Tumia muhtasari kuhariri muundo wa ramani, buruta na udondoshe ili kurekebisha mpangilio, na ubandike mistari mingi ili kuiongeza katika makundi.',
+  'canvas.mindMapSideToolbar.outlineDragHint':
+    'Buruta na uangushe ili kurekebisha mpangilio; weka juu/chini ya nodi ya uhamishaji wa ndugu, na uweke katikati kwa nodi ya mtoto',
+  'canvas.mindMapSideToolbar.outlinePasteHint':
+    'Baada ya kuchagua nodi na kubandika mistari mingi ya maandishi, nodi za kiwango sawa zinaweza kuongezwa kwa batches',
   'canvas.mindMapPaste.inserted': '{count} nodi za ndugu zimeingizwa',
   'canvas.mindMapPaste.truncated': 'Kikomo kimepitwa, safu mlalo 50 pekee ndizo zilizoingizwa',
   'canvas.mindMapSideToolbar.realtimeSync': 'Usawazishaji wa wakati halisi',
@@ -1217,40 +1446,55 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'futa tawi',
   'canvas.mindMapSideToolbar.expandBranch': 'Panua tawi',
   'canvas.mindMapSideToolbar.collapseBranch': 'karibu tawi',
-  'canvas.mindMapSideToolbar.aiGenerateDesc': 'Kulingana na mada ya sasa, panua kwa akili muundo wa ramani ya mawazo katika sentensi moja.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc':
+    'Kulingana na mada ya sasa, panua kwa akili muundo wa ramani ya mawazo katika sentensi moja.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'Fungua mchoro wa mabano mashimo',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'Toka kwenye mchoro wa mabano ulio na mashimo',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'Rejesha kwa picha kamili',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'aikoni ya kurejesha',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'Rejesha itafuta picha ya sasa na picha kabla ya kuingia kwenye shimo. Vifundo vilivyo na mashimo vitajazwa ndani, na maandishi uliyobadilisha yatafunikwa. Ungependa kuendelea?',
-  'canvas.mindMapSideToolbar.learningSheetIntro': 'Chagua mbinu ya kuunda mchoro wa kiunzi usio na mashimo, unaofaa kwa mazoezi ya darasani na uhakiki.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
+    'Rejesha itafuta picha ya sasa na picha kabla ya kuingia kwenye shimo. Vifundo vilivyo na mashimo vitajazwa ndani, na maandishi uliyobadilisha yatafunikwa. Ungependa kuendelea?',
+  'canvas.mindMapSideToolbar.learningSheetIntro':
+    'Chagua mbinu ya kuunda mchoro wa kiunzi usio na mashimo, unaofaa kwa mazoezi ya darasani na uhakiki.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'Acha yote wazi',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'Isipokuwa kwa mada kuu, nodi zingine zote zimetengwa, na majibu ya marejeleo yanaonyeshwa chini ya mchoro.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
+    'Isipokuwa kwa mada kuu, nodi zingine zote zimetengwa, na majibu ya marejeleo yanaonyeshwa chini ya mchoro.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Futa nodi zote',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'Inaachwa wazi bila mpangilio',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'Mfumo hutoboa kiotomati takriban 20% ya nodi nasibu, na jibu la rejeleo linaonyeshwa chini ya mchoro.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} nodi zimetolewa nje · Esc ili kufungwa',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
+    'Mfumo hutoboa kiotomati takriban 20% ya nodi nasibu, na jibu la rejeleo linaonyeshwa chini ya mchoro.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
+    '{count} nodi zimetolewa nje · Esc ili kufungwa',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Uchimbaji mashimo maalum',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'Panya inageuka kuwa nyundo, bonyeza kwenye nodi ili kuifungua; bofya tena ili kurejesha.',
-  'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'Imefunguliwa · Vifundo {count} vimetoboka',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'Katika hali ya utupu · Tafadhali bofya nodi kwenye turubai',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
+    'Panya inageuka kuwa nyundo, bonyeza kwenye nodi ili kuifungua; bofya tena ili kurejesha.',
+  'canvas.mindMapSideToolbar.learningSheetActiveStatus':
+    'Imefunguliwa · Vifundo {count} vimetoboka',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
+    'Katika hali ya utupu · Tafadhali bofya nodi kwenye turubai',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'Hali maalum ya mtoano',
-  'canvas.mindMapSideToolbar.learningSheetPickHint': 'Bofya nodi ili kutoa shimo, bofya tena ili kurejesha · {count} imetolewa · Esc ili kuondoka',
+  'canvas.mindMapSideToolbar.learningSheetPickHint':
+    'Bofya nodi ili kutoa shimo, bofya tena ili kurejesha · {count} imetolewa · Esc ili kuondoka',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'Maliza',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'Nodi ya kati na nodi ya muundo haiwezi kufungwa',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
+    'Nodi ya kati na nodi ya muundo haiwezi kufungwa',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Mashimo ya nodi',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'Nasibu mashimo nje nodi',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'Rejesha maandishi ya nodi',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'Ficha majibu ya marejeleo',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'Weka majibu ya kumbukumbu',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'Inapofungwa, jibu halionyeshwi kwenye turubai katika eneo la mtoano',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
+    'Inapofungwa, jibu halionyeshwi kwenye turubai katika eneo la mtoano',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Majibu ya marejeleo ya turubai',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'onyesha',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'kujificha',
-  'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'Kitufe cha njia ya mkato: Ctrl + Shift + H',
+  'canvas.mindMapSideToolbar.learningSheetAnswersShortcut':
+    'Kitufe cha njia ya mkato: Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'Fungua MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle': 'Unda laha za masomo kwa mbofyo mmoja ili kufanya ukaguzi kuwa mzuri zaidi',
-  'canvas.toolbar.learningSheetExportNudgeDesc': 'Hamisha picha au PDF ili kuchapisha na kushiriki na wanafunzi kwa mazoezi.',
+  'canvas.toolbar.learningSheetExportNudgeTitle':
+    'Unda laha za masomo kwa mbofyo mmoja ili kufanya ukaguzi kuwa mzuri zaidi',
+  'canvas.toolbar.learningSheetExportNudgeDesc':
+    'Hamisha picha au PDF ili kuchapisha na kushiriki na wanafunzi kwa mazoezi.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'alijua',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'Usikumbushe tena',
   'diagram.flow.newCause': 'sababu mpya',
@@ -1329,9 +1573,12 @@ export default {
   'editor.unsavedChanges': 'Kuna mabadiliko ambayo hayajahifadhiwa',
   'editor.savedSuccess': 'kuokolewa',
   'editor.saveNeedsLogin': 'Tafadhali ingia na uhifadhi',
-  'editor.saveWaitForGeneration': 'Tafadhali subiri hadi kizazi cha AI kikamilike kabla ya kuhifadhi.',
-  'editor.saveBlockedSubgraphPreview': 'Tafadhali pitisha au utupe onyesho la kukagua picha ndogo ya AI kabla ya kuhifadhi.',
-  'editor.saveBlockedCollabActive': 'Hifadhi mabadiliko kwa kipindi cha ushirikiano wakati wa ushirikiano wa moja kwa moja',
+  'editor.saveWaitForGeneration':
+    'Tafadhali subiri hadi kizazi cha AI kikamilike kabla ya kuhifadhi.',
+  'editor.saveBlockedSubgraphPreview':
+    'Tafadhali pitisha au utupe onyesho la kukagua picha ndogo ya AI kabla ya kuhifadhi.',
+  'editor.saveBlockedCollabActive':
+    'Hifadhi mabadiliko kwa kipindi cha ushirikiano wakati wa ushirikiano wa moja kwa moja',
   'editor.saveBlockedCollabGuest': 'Ni mwenyeji pekee anayeweza kuokoa wakati wa ushirikiano',
   'editor.saveNothingToSave': 'Nothing to save yet',
   'editor.saveFailed': 'Imeshindwa kuhifadhi, tafadhali jaribu tena',
@@ -1341,7 +1588,8 @@ export default {
   'editor.redo': 'Rudia',
   'editor.saveDiagram': 'Hifadhi chati',
   'editor.selectDiagramType': 'Chagua aina ya chati',
-  'editor.slotsFull': 'Nafasi imejaa na uhifadhi otomatiki hauwezekani. Tafadhali futa aikoni zilizopo ili kuongeza nafasi.',
+  'editor.slotsFull':
+    'Nafasi imejaa na uhifadhi otomatiki hauwezekani. Tafadhali futa aikoni zilizopo ili kuongeza nafasi.',
   'editor.undo': 'Ghairi',
   'editor.zoomIn': 'kupanua',
   'editor.zoomOut': 'zoom nje',
@@ -1381,7 +1629,8 @@ export default {
   'landing.diagramGrid.tree_map.title': 'mchoro wa mti',
   'landing.diagramGrid.voice_notes.desc': 'Inarekodi ramani iliyotengenezwa',
   'landing.diagramGrid.voice_notes.title': 'Vidokezo vya sauti',
-  'landing.template.freePlaceholder': 'Eleza mada au mahitaji ya kimuundo, kama vile matawi, hatua, kategoria...au chagua kiolezo cha kielelezo kutoka hapa chini.',
+  'landing.template.freePlaceholder':
+    'Eleza mada au mahitaji ya kimuundo, kama vile matawi, hatua, kategoria...au chagua kiolezo cha kielelezo kutoka hapa chini.',
   'landing.template.slot.criterion': 'Vigezo vya uainishaji',
   'landing.template.slot.event': 'tukio',
   'landing.template.slot.itemA': 'Jambo A',
@@ -1397,14 +1646,16 @@ export default {
   'discovery.gallery.item3.title': 'Hatua za kutatua milinganyo ya quadratic ya kigezo kimoja',
   'discovery.gallery.item4.title': 'Uhusiano kati ya nguvu na shamba',
   'mindgraphLanding.cancel': 'Ghairi',
-  'mindgraphLanding.codeFormatInvalid': 'Umbizo la msimbo wa onyesho si sahihi (inapaswa kuwa xxx-xxx)',
+  'mindgraphLanding.codeFormatInvalid':
+    'Umbizo la msimbo wa onyesho si sahihi (inapaswa kuwa xxx-xxx)',
   'mindgraphLanding.codeIncomplete': 'Tafadhali weka msimbo kamili wa onyesho',
   'mindgraphLanding.collaborate': 'Ushirikiano',
   'mindgraphLanding.dialogSchoolTitle': 'Ushirikiano wa chuo kikuu',
   'mindgraphLanding.dialogSharedTitle': 'Shirikiana pamoja',
   'mindgraphLanding.import': 'kuagiza',
   'mindgraphLanding.languageMenuTitle': 'Lugha (kiolesura kilichosawazishwa na pato la AI)',
-  'mindgraphLanding.inputPlaceholder': 'Eleza ikoni yako, au chagua kiolezo mahususi cha ikoni hapa chini...',
+  'mindgraphLanding.inputPlaceholder':
+    'Eleza ikoni yako, au chagua kiolezo mahususi cha ikoni hapa chini...',
   'mindgraphLanding.join': 'kujiunga katika',
   'mindgraphLanding.joinFailed': 'Imeshindwa kujiunga',
   'mindgraphLanding.joinPresentationFailed': 'Imeshindwa kujiunga na onyesho',
@@ -1413,10 +1664,12 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'Haiwezi kupakia kipindi cha chuo kikuu',
   'mindgraphLanding.networkError': 'hitilafu ya mtandao',
   'mindgraphLanding.networkErrorJoin': 'Hitilafu ya mtandao, kuunganisha kumeshindwa',
-  'mindgraphLanding.orgSessionsEmpty': 'Kwa sasa hakuna vipindi vya ushirikiano kwenye chuo kikuu vya kujiunga (wenzake wanahitaji kuwasha "ushirikiano wa chuo kikuu").',
+  'mindgraphLanding.orgSessionsEmpty':
+    'Kwa sasa hakuna vipindi vya ushirikiano kwenye chuo kikuu vya kujiunga (wenzake wanahitaji kuwasha "ushirikiano wa chuo kikuu").',
   'mindgraphLanding.participantsOnline': '{n} watu mtandaoni',
   'mindgraphLanding.schoolCollab': 'Ushirikiano wa chuo kikuu',
-  'mindgraphLanding.sharedCodeHint': 'Weka msimbo wa mwaliko (xxx-xxx) ili kujiunga na kipindi cha ushirikiano cha mhusika mwingine.',
+  'mindgraphLanding.sharedCodeHint':
+    'Weka msimbo wa mwaliko (xxx-xxx) ili kujiunga na kipindi cha ushirikiano cha mhusika mwingine.',
   'mindgraphLanding.sharedCollab': 'Shirikiana pamoja',
   'mindgraphLanding.joinDiagramEdit': 'Ongeza kihariri ikoni',
   'mindgraphLanding.welcome': '{username}Hujambo, mimi ni msaidizi wa mchoro wa MindGraph AI',
@@ -1481,7 +1734,8 @@ export default {
   'canvas.ribbon.tip.docGenerate': 'Pakia faili au ubandike maandishi ili kutengeneza ramani',
   'canvas.ribbon.tip.webGenerate': 'Tambaza kurasa za wavuti na utengeneze ramani',
   'canvas.ribbon.tip.voiceSummary': 'Tengeneza ramani baada ya kurekodi',
-  'canvas.ribbon.tip.waterfall': 'Pendekeza matawi kwa nodi iliyochaguliwa - inaweza kuvutwa kwenye turubai',
+  'canvas.ribbon.tip.waterfall':
+    'Pendekeza matawi kwa nodi iliyochaguliwa - inaweza kuvutwa kwenye turubai',
   'canvas.ribbon.tip.oneSentence': 'Eleza mada au marekebisho katika sentensi moja',
   'canvas.ribbon.tip.aiSubgraph': 'Panua tawi dogo kutoka nodi iliyochaguliwa',
   'canvas.ribbon.tip.addChild': 'Ongeza mada ndogo chini ya nodi iliyochaguliwa',
@@ -1501,7 +1755,8 @@ export default {
   'canvas.ribbon.shareToSeminar': 'Share to seminar',
   'canvas.ribbon.shareToSeminarTip': 'Send this saved diagram to a live seminar',
   'canvas.ribbon.shareToSeminarEmpty': 'No live seminar',
-  'canvas.ribbon.shareToSeminarHint': 'Start or join a seminar in MindMate, then come back to share this diagram.',
+  'canvas.ribbon.shareToSeminarHint':
+    'Start or join a seminar in MindMate, then come back to share this diagram.',
   'canvas.ribbon.shareToSeminarConfirm': 'Share',
   'canvas.ribbon.shareToSeminarNote': 'Add a note (optional)',
   'canvas.ribbon.shareToSeminarDone': 'Shared to "{title}"',
@@ -1533,7 +1788,8 @@ export default {
   'canvas.ribbon.historyRenamed': 'Picha imebadilishwa jina',
   'canvas.ribbon.historyRenameFailed': 'Imeshindwa kubadilisha jina, tafadhali jaribu tena',
   'canvas.ribbon.historyDelete': 'Futa muhtasari',
-  'canvas.ribbon.historyDeleteConfirm': 'Je, una uhakika unataka kufuta "{name}"? Kitendo hiki hakiwezi kutenduliwa.',
+  'canvas.ribbon.historyDeleteConfirm':
+    'Je, una uhakika unataka kufuta "{name}"? Kitendo hiki hakiwezi kutenduliwa.',
   'canvas.ribbon.historyEmpty': 'Baada ya kuhifadhi, toleo la kihistoria litaonyeshwa hapa',
   'canvas.ribbon.historyRestoreUndo': 'Kabla ya kurejesha toleo la sasa',
   'canvas.ribbon.groupDanger': 'weka upya',
@@ -1566,28 +1822,36 @@ export default {
   'canvas.ribbon.docGenerate': 'Uzalishaji wa hati',
   'canvas.ribbon.webGenerate': 'Uzalishaji wa kiungo cha wavuti',
   'canvas.ribbon.voiceSummary': 'Muhtasari wa kurekodi',
-  'canvas.ribbon.sourceLocked': 'Ramani ya sasa imetumia {source} kama chanzo. Tafadhali unda ramani mpya kabla ya kubadilisha hadi mbinu nyingine ya kizazi.',
+  'canvas.ribbon.sourceLocked':
+    'Ramani ya sasa imetumia {source} kama chanzo. Tafadhali unda ramani mpya kabla ya kubadilisha hadi mbinu nyingine ya kizazi.',
   'canvas.ribbon.sourceKind.doc': 'hati',
   'canvas.ribbon.sourceKind.web': 'Kiungo cha wavuti',
   'canvas.ribbon.sourceKind.voice': 'kurekodi',
   'canvas.ribbon.assocLine': 'mstari unaohusishwa',
-  'canvas.ribbon.assocLineHint': 'Bofya kwenye nodi nyingine ili kuunganisha. Esc au turubai tupu ili kughairi.',
-  'canvas.ribbon.assocLineSameSide': 'Mistari ya ushirika inaweza tu kuunganisha nodi kwa upande mmoja',
+  'canvas.ribbon.assocLineHint':
+    'Bofya kwenye nodi nyingine ili kuunganisha. Esc au turubai tupu ili kughairi.',
+  'canvas.ribbon.assocLineSameSide':
+    'Mistari ya ushirika inaweza tu kuunganisha nodi kwa upande mmoja',
   'canvas.ribbon.assocLineDelete': 'Futa mistari inayohusiana',
   'canvas.ribbon.summary': 'muhtasari',
   'canvas.ribbon.insertImage': 'picha',
   'canvas.ribbon.insertIcon': 'ikoni',
   'canvas.ribbon.insertLink': 'Kiungo',
   'canvas.ribbon.makeLearningSheet': 'Tengeneza karatasi ya kusoma',
-  'canvas.ribbon.makeLearningSheetHint': 'Unda laha za masomo kwa mbofyo mmoja ili kufanya ukaguzi kuwa mzuri zaidi',
+  'canvas.ribbon.makeLearningSheetHint':
+    'Unda laha za masomo kwa mbofyo mmoja ili kufanya ukaguzi kuwa mzuri zaidi',
   'canvas.dragPractice.toolbar': 'Zoezi la kuvuta na kuacha',
-  'canvas.dragPractice.toolbarTip': 'Ukamilishaji wa kuvuta-dondosha darasani: kutoa mashimo kwa kujitegemea, kuburuta vipande vya maneno kwenye picha ili vikaguliwe.',
+  'canvas.dragPractice.toolbarTip':
+    'Ukamilishaji wa kuvuta-dondosha darasani: kutoa mashimo kwa kujitegemea, kuburuta vipande vya maneno kwenye picha ili vikaguliwe.',
   'canvas.dragPractice.title': 'Zoezi la kuvuta na kuacha',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint':
+    'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint': 'Bofya nodi ili kuifanya iwe tupu · {count} imechaguliwa · Bofya hapa chini ili kuanza ilipomaliza',
-  'canvas.dragPractice.pickThenStart': 'Tafadhali bofya kwenye nodi ili kuiweka kama nafasi tupu, kisha ubofye "Anza Mazoezi" upande wa kulia.',
+  'canvas.dragPractice.pickHint':
+    'Bofya nodi ili kuifanya iwe tupu · {count} imechaguliwa · Bofya hapa chini ili kuanza ilipomaliza',
+  'canvas.dragPractice.pickThenStart':
+    'Tafadhali bofya kwenye nodi ili kuiweka kama nafasi tupu, kisha ubofye "Anza Mazoezi" upande wa kulia.',
   'canvas.dragPractice.start': 'Anza kufanya mazoezi',
   'canvas.dragPractice.restart': 'anzisha upya',
   'canvas.dragPractice.restarted': 'Mazoezi yameanzishwa upya',
@@ -1595,16 +1859,19 @@ export default {
   'canvas.dragPractice.allDone': 'Yote yamekamilika, ya kushangaza!',
   'canvas.dragPractice.needBlanks': 'Tafadhali chagua angalau nafasi moja ya mazoezi kwanza',
   'canvas.dragPractice.fullBlankTitle': 'tupu nje yote',
-  'canvas.dragPractice.fullBlankDesc': 'Weka nodi ya kati na uweke iliyobaki kuwa tupu kabla ya kuanza.',
+  'canvas.dragPractice.fullBlankDesc':
+    'Weka nodi ya kati na uweke iliyobaki kuwa tupu kabla ya kuanza.',
   'canvas.dragPractice.randomTitle': 'mashimo bila mpangilio',
   'canvas.dragPractice.randomDesc': 'Anza kwa kuchagua nasibu baadhi ya nodi kama nafasi.',
   'canvas.dragPractice.customTitle': 'Bofya mwenyewe',
-  'canvas.dragPractice.customDesc': 'Bofya kwenye nafasi tupu kwenye turubai ili kuanza kufanya mazoezi',
+  'canvas.dragPractice.customDesc':
+    'Bofya kwenye nafasi tupu kwenye turubai ili kuanza kufanya mazoezi',
   'canvas.dragPractice.protectedNode': 'Nodi za katikati haziwezi kutumika kama nafasi za mazoezi',
   'canvas.dragPractice.emptyNode': 'Nodi tupu haziwezi kutumika kama nafasi za mazoezi',
   'canvas.ribbon.selectTwoNodes': 'Tafadhali chagua nodi mbili kwanza',
   'canvas.ribbon.insertComingSoon': 'Uwezo wa kuingiza utapatikana hivi karibuni',
-  'canvas.ribbon.summaryNeedSiblings': 'Tafadhali chagua nodi zinazofuatana chini ya nodi ya mzazi sawa',
+  'canvas.ribbon.summaryNeedSiblings':
+    'Tafadhali chagua nodi zinazofuatana chini ya nodi ya mzazi sawa',
   'canvas.ribbon.summaryDelete': 'Futa muhtasari',
   'canvas.ribbon.linkName': 'jina',
   'canvas.ribbon.linkUrl': 'Unganisha anwani',
@@ -1613,14 +1880,16 @@ export default {
   'canvas.ribbon.imageUrl': 'Anwani ya picha',
   'canvas.ribbon.imagePick': 'Chagua picha',
   'canvas.ribbon.imageInvalid': 'Tafadhali weka anwani sahihi ya picha au chagua faili',
-  'canvas.ribbon.imageTooLarge': 'Picha ni kubwa mno, tafadhali badilisha hadi faili ndogo au utumie URL',
+  'canvas.ribbon.imageTooLarge':
+    'Picha ni kubwa mno, tafadhali badilisha hadi faili ndogo au utumie URL',
   'canvas.ribbon.imageConfirm': 'ongeza picha',
   'canvas.ribbon.clearIcon': 'ondoa ikoni',
   'canvas.ribbon.openLink': 'fungua kiungo',
   'canvas.ribbon.enlargeImage': 'Bofya ili kupanua picha',
   'canvas.ribbon.aiHero.doc.ribbon': 'Uboreshaji wa hati',
   'canvas.ribbon.aiHero.doc.title': 'Pakia hati',
-  'canvas.ribbon.aiHero.doc.line1': 'Badilisha hati ziwe ramani za mawazo ili kuboresha kwa akili vipengele muhimu',
+  'canvas.ribbon.aiHero.doc.line1':
+    'Badilisha hati ziwe ramani za mawazo ili kuboresha kwa akili vipengele muhimu',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'Ukurasa wa wavuti wa kusoma ramani',
   'canvas.ribbon.aiHero.web.title': 'Unukuzi wa kiungo cha wavuti',
@@ -1629,34 +1898,41 @@ export default {
   'canvas.ribbon.aiHero.voice.ribbon': 'Kizalia cha mkutano',
   'canvas.ribbon.aiHero.voice.title': 'Washa kurekodi kwa wakati halisi',
   'canvas.ribbon.aiHero.voice.line1': 'Hotuba ya wakati halisi kwa maandishi',
-  'canvas.ribbon.aiHero.voice.line2': 'Tafsiri ya wakati mmoja na muhtasari wa akili wa mambo muhimu',
+  'canvas.ribbon.aiHero.voice.line2':
+    'Tafsiri ya wakati mmoja na muhtasari wa akili wa mambo muhimu',
   'canvas.ribbon.aiHero.chat.ribbon': 'Uingizaji wa gumzo',
   'canvas.ribbon.aiHero.chat.title': 'Ingiza historia ya gumzo',
   'canvas.ribbon.aiHero.chat.line1': 'Unganisha msomaji kwa kutumia msimbo wa kuoanisha',
   'canvas.ribbon.aiHero.chat.line2': 'Ingiza mazungumzo na utengeneze ramani kwa mbofyo mmoja',
   'canvas.ribbon.aiHero.classroom.ribbon': 'sanaa ya kujifunza',
   'canvas.ribbon.aiHero.classroom.title': 'Fungua Ukumbi wa Mihadhara ya Kufikiri',
-  'canvas.ribbon.aiHero.classroom.line1': 'Hebu mwalimu wa AI azungumze nawe kuhusu ramani hii ya mawazo',
+  'canvas.ribbon.aiHero.classroom.line1':
+    'Hebu mwalimu wa AI azungumze nawe kuhusu ramani hii ya mawazo',
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'Futa mabano',
   'canvas.ribbon.aiHero.learningSheet.title': 'Mchoro wa mabano yenye mashimo',
-  'canvas.ribbon.aiHero.learningSheet.line1': 'Chagua shimo la nasibu au maalum, linalofaa kwa mazoezi ya darasani na ukaguzi',
+  'canvas.ribbon.aiHero.learningSheet.line1':
+    'Chagua shimo la nasibu au maalum, linalofaa kwa mazoezi ya darasani na ukaguzi',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'bongo',
   'canvas.ribbon.aiHero.brainstorm.title': 'AI mawazo',
   'canvas.ribbon.aiHero.brainstorm.line1': 'Chagua nodi ili kutoa mapendekezo ya tawi',
-  'canvas.ribbon.aiHero.brainstorm.line2': 'Iangalie na uitumie kwenye ramani, au iburute hadi kwenye turubai.',
+  'canvas.ribbon.aiHero.brainstorm.line2':
+    'Iangalie na uitumie kwenye ramani, au iburute hadi kwenye turubai.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'Badilisha mazungumzo',
   'canvas.ribbon.aiHero.oneSentence.title': 'Marekebisho ya mazungumzo',
-  'canvas.ribbon.aiHero.oneSentence.line1': 'Eleza mada au ombi la marekebisho katika sentensi moja',
+  'canvas.ribbon.aiHero.oneSentence.line1':
+    'Eleza mada au ombi la marekebisho katika sentensi moja',
   'canvas.ribbon.aiHero.oneSentence.line2': 'Tengeneza na urekebishe ramani kwa busara',
   'canvas.ribbon.aiHero.link.ribbon': 'ingiza',
   'canvas.ribbon.aiHero.link.title': 'Ongeza kiungo',
-  'canvas.ribbon.aiHero.link.line1': 'Jina la onyesho la nodi, anwani kamili imefichwa kwenye ikoni ya kiungo',
+  'canvas.ribbon.aiHero.link.line1':
+    'Jina la onyesho la nodi, anwani kamili imefichwa kwenye ikoni ya kiungo',
   'canvas.ribbon.aiHero.link.line2': '',
   'canvas.hero.image.ribbon': 'ingiza',
   'canvas.hero.image.title': 'ongeza picha',
-  'canvas.hero.image.line1': 'Bandika anwani ya picha, au chagua faili kutoka kwa kompyuta yako ya karibu',
+  'canvas.hero.image.line1':
+    'Bandika anwani ya picha, au chagua faili kutoka kwa kompyuta yako ya karibu',
   'canvas.hero.image.line2': '',
   'canvas.hero.icon.ribbon': 'ingiza',
   'canvas.hero.icon.title': 'ongeza ikoni',
@@ -1664,15 +1940,18 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'ingiza',
   'canvas.hero.math.title': 'Weka fomula',
-  'canvas.hero.math.line1': 'Tumia kibodi cha fomula kuingiza LaTeX, na kisha uandike nodi baada ya uthibitisho.',
+  'canvas.hero.math.line1':
+    'Tumia kibodi cha fomula kuingiza LaTeX, na kisha uandike nodi baada ya uthibitisho.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'ushirikiano',
   'canvas.hero.collab.title': 'Ushirikiano wa mtandaoni',
-  'canvas.hero.collab.line1': 'Washa ushirikiano wa msimbo wa shule au msimbo wa mwaliko ili kuwaalika wenzako kurekebisha picha pamoja',
+  'canvas.hero.collab.line1':
+    'Washa ushirikiano wa msimbo wa shule au msimbo wa mwaliko ili kuwaalika wenzako kurekebisha picha pamoja',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'Hamisha',
   'canvas.hero.worksheet.title': 'Export as DOC/PDF',
-  'canvas.hero.worksheet.line1': 'Weka kichwa cha karatasi na chaguzi za karatasi, hakiki na usafirishaji',
+  'canvas.hero.worksheet.line1':
+    'Weka kichwa cha karatasi na chaguzi za karatasi, hakiki na usafirishaji',
   'canvas.hero.worksheet.line2': '',
   'canvas.hero.slotFull.ribbon': 'Matunzio',
   'canvas.hero.slotFull.title': 'Ghala imejaa',

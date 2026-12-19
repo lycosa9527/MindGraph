@@ -5,7 +5,8 @@
 
 export default {
   'aiModel.conceptAiOff': 'Click to enable AI relationship labels (multi-model)',
-  'aiModel.conceptAiOn': 'ဖွင့်ထားသည်- ချိတ်ဆက်မှုများကို ဆွဲချခြင်းနှင့် လွှတ်ချခြင်းသည် ဆက်ဆံရေးအညွှန်းများထုတ်လုပ်ရန် AI ကို အသုံးပြုပါမည်။',
+  'aiModel.conceptAiOn':
+    'ဖွင့်ထားသည်- ချိတ်ဆက်မှုများကို ဆွဲချခြင်းနှင့် လွှတ်ချခြင်းသည် ဆက်ဆံရေးအညွှန်းများထုတ်လုပ်ရန် AI ကို အသုံးပြုပါမည်။',
   'aiModel.enableAi': 'AI ကိုဖွင့်ပါ။',
   'aiModel.label': 'AI မော်ဒယ်',
   'aiModel.express': 'မြန်သည်။',
@@ -24,13 +25,17 @@ export default {
   'aiModel.relationshipsBadge': 'ဆက်စပ်မှု',
   'aiModel.relationshipsTooltip': 'ဆက်ဆံရေးများဖန်တီးရန် သဘောတရားလိုင်းများကို ဆွဲယူ၍ချပါ။',
   'aiModel.tabFocusBadge': 'တဘ်အာရုံစိုက်',
-  'aiModel.tabFocusTooltip': 'အာရုံစိုက်မေးခွန်းကို တည်းဖြတ်နေစဉ် တဘ်ကို နှိပ်ပါ။ ထို့နောက် − / = Alternative ဖြင့် အောက်ခြေရှိ ဂဏန်းခလုတ်များကို အသုံးပြုပါ။',
+  'aiModel.tabFocusTooltip':
+    'အာရုံစိုက်မေးခွန်းကို တည်းဖြတ်နေစဉ် တဘ်ကို နှိပ်ပါ။ ထို့နောက် − / = Alternative ဖြင့် အောက်ခြေရှိ ဂဏန်းခလုတ်များကို အသုံးပြုပါ။',
   'aiModel.tabFocusQuestionBadge': 'တဘ် အာရုံစူးစိုက်မှု ပြဿနာ',
-  'aiModel.conceptMapFocusQuestionTabTooltip': 'အာရုံစူးစိုက်မှုမေးခွန်းကို ရွေးချယ်ခြင်း သို့မဟုတ် တည်းဖြတ်သည့်အခါ- AI စစ်ဆေးခြင်းလုပ်ဆောင်ရန် Tab ကိုနှိပ်ပါ (သင်သည် အခြေခံအကြောင်းအရာဖြင့် အာရုံစူးစိုက်မှုမေးခွန်းကို ဦးစွာရေးသားပြီး လော့ဂ်အင်ဝင်ရမည်)။',
+  'aiModel.conceptMapFocusQuestionTabTooltip':
+    'အာရုံစူးစိုက်မှုမေးခွန်းကို ရွေးချယ်ခြင်း သို့မဟုတ် တည်းဖြတ်သည့်အခါ- AI စစ်ဆေးခြင်းလုပ်ဆောင်ရန် Tab ကိုနှိပ်ပါ (သင်သည် အခြေခံအကြောင်းအရာဖြင့် အာရုံစူးစိုက်မှုမေးခွန်းကို ဦးစွာရေးသားပြီး လော့ဂ်အင်ဝင်ရမည်)။',
   'aiModel.tabContentRecBadge': 'တဘ် အကြောင်းအရာ အကြံပြုချက်များ',
   'aiModel.tabRelationshipRecBadge': 'တဘ် ဆက်နွယ်မှု အကြံပြုချက်',
-  'aiModel.conceptMapConceptTabTooltip': 'တည်းဖြတ်မုဒ် (သီးသန့်အယူအဆ)- အခြားစကားလုံးအသုံးအနှုန်းအတွက် တက်ဘ်ကိုနှိပ်ပါ (ရေးပြီးသားအကြောင်းအရာ)။',
-  'aiModel.conceptMapRelationshipTabTooltip': 'မုဒ်ကို တည်းဖြတ်ပါ သို့မဟုတ် ကြိုးတပ်ထားသော အယူအဆဖြင့် ရွေးချယ်ထားသော (ရွေးချယ်မှုမုဒ်)- ဆက်နွယ်မှု အညွှန်းအစားထိုးများအတွက် တဘ်ကို နှိပ်ပါ။',
+  'aiModel.conceptMapConceptTabTooltip':
+    'တည်းဖြတ်မုဒ် (သီးသန့်အယူအဆ)- အခြားစကားလုံးအသုံးအနှုန်းအတွက် တက်ဘ်ကိုနှိပ်ပါ (ရေးပြီးသားအကြောင်းအရာ)။',
+  'aiModel.conceptMapRelationshipTabTooltip':
+    'မုဒ်ကို တည်းဖြတ်ပါ သို့မဟုတ် ကြိုးတပ်ထားသော အယူအဆဖြင့် ရွေးချယ်ထားသော (ရွေးချယ်မှုမုဒ်)- ဆက်နွယ်မှု အညွှန်းအစားထိုးများအတွက် တဘ်ကို နှိပ်ပါ။',
   'aiModel.tooltip.clickDeselect': '{name} ကို ဖြုတ်ရန် နှိပ်ပါ',
   'aiModel.tooltip.clickSelect': '{name} ကို ရွေးချယ်ရန် နှိပ်ပါ',
   'aiModel.tooltip.clickSwitch': 'ရလဒ် {name} သို့ပြောင်းရန် နှိပ်ပါ။',
@@ -39,7 +44,8 @@ export default {
   'aiModel.tooltip.showingResult': 'လက်ရှိ {name} ရလဒ်များကို ပြသနေသည်။',
   'aiModel.hostPickBadgeTooltip': 'အိမ်ပိုင်ရှင်သည် ဤမော်ဒယ်၏ သရုပ်ဖော်ဗားရှင်းကို တည်းဖြတ်နေသည် (Multiple Model View)',
   'aiModel.hostPickBadgeAria': 'အိမ်ပိုင်ရှင်သည် {name} တည်းဖြတ်ခြင်းကို အသုံးပြုနေသည်။',
-  'autoComplete.conceptMapRealtime': 'စိတ်ကူးမြေပုံသည် အချိန်နှင့်တစ်ပြေးညီ ဆက်ဆံရေးအကြံပြုချက်များကို အသုံးပြုသည်၊ ကျေးဇူးပြု၍ လင့်ခ်များဖန်တီးခြင်းဖြင့် ဆက်ဆံရေးကိုဖန်တီးပါ။',
+  'autoComplete.conceptMapRealtime':
+    'စိတ်ကူးမြေပုံသည် အချိန်နှင့်တစ်ပြေးညီ ဆက်ဆံရေးအကြံပြုချက်များကို အသုံးပြုသည်၊ ကျေးဇူးပြု၍ လင့်ခ်များဖန်တီးခြင်းဖြင့် ဆက်ဆံရေးကိုဖန်တီးပါ။',
   'autoComplete.doubleBubbleNeedBothTopics': 'မထုတ်လုပ်မီ ဘယ်ညာ ခေါင်းစဉ်များကို ဖြည့်ပါ။',
   'autoComplete.doubleBubbleTopicPair': '{left} နှင့် {right}',
   'autoComplete.enterTopicFirst': 'ကျေးဇူးပြု၍ အကြောင်းအရာ အကြောင်းအရာကို ဦးစွာ ထည့်သွင်းပါ။',
@@ -51,16 +57,20 @@ export default {
   'autoComplete.selectDiagramType': 'ကျေးဇူးပြု၍ ကားချပ်အမျိုးအစားကို ရွေးပါ။',
   'conceptMapPicker.currentFocusQuestion': 'လက်ရှိအာရုံစူးစိုက်မှုပြဿနာများ',
   'conceptMapPicker.currentRootConcept': 'လက်ရှိ root အယူအဆ',
-  'conceptMapPicker.focusAlternativesHint': 'အစားထိုး အာရုံစိုက်မေးခွန်းများ ({pageSize} အရာများ/စာမျက်နှာ၊ အလွန်လိုက်လျောညီထွေရှိသော)',
-  'conceptMapPicker.rootAlternativesHint': 'အစားထိုး အမြစ် သဘောတရားများ ({pageSize} အရာများ/စာမျက်နှာ၊ အလွန်လိုက်လျောညီထွေရှိသော)',
+  'conceptMapPicker.focusAlternativesHint':
+    'အစားထိုး အာရုံစိုက်မေးခွန်းများ ({pageSize} အရာများ/စာမျက်နှာ၊ အလွန်လိုက်လျောညီထွေရှိသော)',
+  'conceptMapPicker.rootAlternativesHint':
+    'အစားထိုး အမြစ် သဘောတရားများ ({pageSize} အရာများ/စာမျက်နှာ၊ အလွန်လိုက်လျောညီထွေရှိသော)',
   'conceptMapPicker.suggestionsEmpty': 'လက်ရှိတွင် အခြားရွေးချယ်စရာများ မရှိပါ။ အခြားအသုတ်ကို ဆွဲထုတ်ရန် = သင်နှိပ်နိုင်သည်။',
   'focusQuestion.alternativesAria': 'အစားထိုး အာရုံစိုက် မေးခွန်းများ',
   'focusQuestion.cannotReadStream': 'အကြံပြုချက်စီးကြောင်းကို ဖတ်၍မရပါ။',
   'focusQuestion.confirm': 'အတည်ပြုပြီး ကင်းဗတ်စ်ကို ထည့်ပါ။',
   'focusQuestion.emptyOwn': '(မဝင်ရသေးဘူး)',
-  'focusQuestion.help': 'အဓိကမေးခွန်းသည် အယူအဆမြေပုံကို ဖြေရှင်းရန် သို့မဟုတ် ဖြေရန် ကြိုးပမ်းသည့် သီးခြားမေးခွန်းဖြစ်သည်။ ၎င်းသည် အယူအဆမြေပုံ၏ ဒိုမိန်းနှင့် နယ်ပယ်ကို သတ်မှတ်သည်။ ဥပမာအားဖြင့်၊ အကယ်၍ သင်သည် "ရေနှင့်ပတ်သက်သော အယူအဆမြေပုံတစ်ခုကို တည်ဆောက်မည်ဆိုပါက" အာရုံစိုက်မေးခွန်းမှာ "မြေကြီးပေါ်ရှိ ရေစက်ဝန်းသည် အဘယ်နည်း။ ဒါမှမဟုတ် "ရေရဲ့ ရုပ်ပိုင်းဆိုင်ရာ ဂုဏ်သတ္တိတွေက ဘာတွေလဲ။"',
+  'focusQuestion.help':
+    'အဓိကမေးခွန်းသည် အယူအဆမြေပုံကို ဖြေရှင်းရန် သို့မဟုတ် ဖြေရန် ကြိုးပမ်းသည့် သီးခြားမေးခွန်းဖြစ်သည်။ ၎င်းသည် အယူအဆမြေပုံ၏ ဒိုမိန်းနှင့် နယ်ပယ်ကို သတ်မှတ်သည်။ ဥပမာအားဖြင့်၊ အကယ်၍ သင်သည် "ရေနှင့်ပတ်သက်သော အယူအဆမြေပုံတစ်ခုကို တည်ဆောက်မည်ဆိုပါက" အာရုံစိုက်မေးခွန်းမှာ "မြေကြီးပေါ်ရှိ ရေစက်ဝန်းသည် အဘယ်နည်း။ ဒါမှမဟုတ် "ရေရဲ့ ရုပ်ပိုင်းဆိုင်ရာ ဂုဏ်သတ္တိတွေက ဘာတွေလဲ။"',
   'focusQuestion.loadMoreFailed': 'နောက်ထပ်တင်ရန် မအောင်မြင်ပါ။',
-  'focusQuestion.loginHint': 'အာရုံစူးစိုက်မှုပြဿနာများကို စစ်ဆေးရန်နှင့် အကြံပြုချက်များရယူရန် AI ကိုအသုံးပြုရန် အကောင့်ဝင်ပါ။ သင့်မေးခွန်းကို ဦးစွာထည့်သွင်းပြီး ကင်းဗတ်စ်သို့ တိုက်ရိုက်သွားနိုင်ပါသည်။',
+  'focusQuestion.loginHint':
+    'အာရုံစူးစိုက်မှုပြဿနာများကို စစ်ဆေးရန်နှင့် အကြံပြုချက်များရယူရန် AI ကိုအသုံးပြုရန် အကောင့်ဝင်ပါ။ သင့်မေးခွန်းကို ဦးစွာထည့်သွင်းပြီး ကင်းဗတ်စ်သို့ တိုက်ရိုက်သွားနိုင်ပါသည်။',
   'focusQuestion.needValidate': 'ကျေးဇူးပြု၍ စာမေးပွဲကို ဦးစွာ အပြီးသတ်ပါ သို့မဟုတ် AI ကိုကျော်ရန် ရွေးချယ်ပါ။',
   'focusQuestion.networkError': 'ကွန်ရက် အမှားအယွင်း',
   'focusQuestion.noResult': 'ရလဒ်မရှိပါ။',
@@ -69,15 +79,18 @@ export default {
   'focusQuestion.placeholder': 'ဤနေရာတွင် သင်၏ အဓိကမေးခွန်းကို ထည့်သွင်းပါ...',
   'focusQuestion.skip': 'ခုန်ကျော်သည်',
   'focusQuestion.suggestionsEmpty': 'လက်ရှိတွင် အခြားရွေးချယ်စရာများ မရှိပါ။ အခြားအသုတ်ကို ဆွဲထုတ်ရန် = သင်နှိပ်နိုင်သည်။',
-  'focusQuestion.suggestionsHint': 'အစားထိုးမေးခွန်းများ (မေးခွန်း ၅ ခု/စာမျက်နှာ၊ - ယခင်စာမျက်နှာ = နောက်စာမျက်နှာ၊ နောက်ဆုံးစာမျက်နှာ = နောက်ထပ် တင်ပါ)',
+  'focusQuestion.suggestionsHint':
+    'အစားထိုးမေးခွန်းများ (မေးခွန်း ၅ ခု/စာမျက်နှာ၊ - ယခင်စာမျက်နှာ = နောက်စာမျက်နှာ၊ နောက်ဆုံးစာမျက်နှာ = နောက်ထပ် တင်ပါ)',
   'focusQuestion.suggestionsRequestFailed': 'အကြံပြုချက်များကို ရယူရန် မအောင်မြင်ပါ။',
   'focusQuestion.title': 'Standard Pattern · ဤအယူအဆမြေပုံကို ဖြေရန်ကြိုးစားနေသည့် အဓိကမေးခွန်းမှာ အဘယ်နည်း။',
   'focusQuestion.tooShort': 'ကျေးဇူးပြု၍ အာရုံစိုက်မေးခွန်း၏ စကားလုံးအချို့ကို အနည်းဆုံးထည့်ပါ။',
   'focusQuestion.validate': 'AI စစ်ဆေးခြင်း။',
   'focusQuestion.validationRequestFailed': 'အတည်ပြုရန် တောင်းဆိုမှု မအောင်မြင်ပါ။',
   'focusQuestion.weakLabel': 'မအောင်မြင်',
-  'mindmate.backupServerNotice': 'ပင်မမက်ဆေ့ဂျ်ဆာဗာတွင် ပြဿနာတစ်ခုရှိနေပြီး ၎င်းကို အရန်ဆာဗာသို့ ပြောင်းထားသည်။ သင့်မူရင်းစကားဝိုင်းကို ပြန်လည်ရယူရန် မိနစ်အနည်းငယ်အတွင်း ပြန်လာပါ။',
-  'mindmate.mainServerDownRetry': 'ပင်မစာတိုပေးပို့ခြင်းဆာဗာကို မရနိုင်ပါ။ ကျေးဇူးပြု၍ ထပ်စမ်းကြည့်ပါ၊ အရန်ဆာဗာကို အလိုအလျောက် အသုံးပြုပါမည်။',
+  'mindmate.backupServerNotice':
+    'ပင်မမက်ဆေ့ဂျ်ဆာဗာတွင် ပြဿနာတစ်ခုရှိနေပြီး ၎င်းကို အရန်ဆာဗာသို့ ပြောင်းထားသည်။ သင့်မူရင်းစကားဝိုင်းကို ပြန်လည်ရယူရန် မိနစ်အနည်းငယ်အတွင်း ပြန်လာပါ။',
+  'mindmate.mainServerDownRetry':
+    'ပင်မစာတိုပေးပို့ခြင်းဆာဗာကို မရနိုင်ပါ။ ကျေးဇူးပြု၍ ထပ်စမ်းကြည့်ပါ၊ အရန်ဆာဗာကို အလိုအလျောက် အသုံးပြုပါမည်။',
   'mindmate.backupServerFailed': 'မိတ္တူဆာဗာသည်လည်း စာပြန်ခြင်းမပြီးဆုံးပါ။ နောက်မှ ထပ်စမ်းကြည့်ပါ။',
   'mindmate.networkRetry': 'ကွန်ရက် မူမမှန်ခြင်း၊ ကွန်ရက်ကို စစ်ဆေးပြီး ထပ်စမ်းကြည့်ပါ။',
   'mindmate.replyCutOff': 'အကြောင်းပြန်ကြားခြင်း ပြတ်တောက်သွားသည်၊ ကျေးဇူးပြု၍ ထပ်စမ်းကြည့်ပါ။',
@@ -86,14 +99,16 @@ export default {
   'mindmate.defaultSuggestion1': 'သင်ခန်းစာ "Parlelograms" တွင် မည်သည့် သိမြင်မှုဆိုင်ရာ ပဋိပက္ခများကို ရေးဆွဲနိုင်သနည်း။',
   'mindmate.defaultSuggestion10': 'သမိုင်းစာသင်ခန်းတွင် အခြေအနေဆိုင်ရာ သင်ကြားမှုကို မည်သို့လုပ်ဆောင်မည်နည်း။',
   'mindmate.defaultSuggestion11': 'ရူပဗေဒစမ်းသပ်သင်ကြားမှုတွင် မည်သည့်ဘေးကင်းရေးပြဿနာများကို ဂရုပြုသင့်သနည်း။',
-  'mindmate.defaultSuggestion12': 'ကျောင်းသားများ၏ သိမြင်နိုင်စွမ်းအဆင့်နှင့် ကိုက်ညီသော assignments များကို မည်သို့ ဒီဇိုင်းဆွဲမည်နည်း။',
+  'mindmate.defaultSuggestion12':
+    'ကျောင်းသားများ၏ သိမြင်နိုင်စွမ်းအဆင့်နှင့် ကိုက်ညီသော assignments များကို မည်သို့ ဒီဇိုင်းဆွဲမည်နည်း။',
   'mindmate.defaultSuggestion2': '"Respiration" အတွက် သင်ကြားရေး ဒီဇိုင်းတစ်ခု ဖန်တီးပေးပါဦး။',
   'mindmate.defaultSuggestion3': 'ဆွဲငင်အားနဲ့ ပတ်သက်ပြီး ကျောင်းသားတွေမှာ ဘယ်လို လွဲမှားမှုတွေ ရှိနေလဲ။',
   'mindmate.defaultSuggestion4': 'ထိရောက်သော အုပ်စုပူးပေါင်းဆောင်ရွက်မှု သင်ကြားရေးအတန်းကို မည်သို့ ဒီဇိုင်းဆွဲမည်နည်း။',
   'mindmate.defaultSuggestion5': 'ကျောင်းသားများ၏ သိပ္ပံနည်းကျ စုံစမ်းမှုစွမ်းရည်ကို မည်သို့မြှင့်တင်မည်နည်း။',
   'mindmate.defaultSuggestion6': 'မူလတန်းကျောင်း တရုတ်စာဖတ်ခြင်းအတွက် ဆန်းသစ်သောနည်းလမ်းအချို့ကား အဘယ်နည်း။',
   'mindmate.defaultSuggestion7': 'သင်္ချာသဘောတရားများ သင်ကြားခြင်းကို ဘဝ၏ လက်တွေ့ဘဝနှင့် မည်သို့ချိတ်ဆက်နိုင်မည်နည်း။',
-  'mindmate.defaultSuggestion8': 'ကျောင်းသားများ၏ ဝေဖန်ပိုင်းခြားနိုင်သော တွေးခေါ်မှုစွမ်းရည်ကို မည်သို့တိုးတက်အောင်လုပ်မည်နည်း။',
+  'mindmate.defaultSuggestion8':
+    'ကျောင်းသားများ၏ ဝေဖန်ပိုင်းခြားနိုင်သော တွေးခေါ်မှုစွမ်းရည်ကို မည်သို့တိုးတက်အောင်လုပ်မည်နည်း။',
   'mindmate.defaultSuggestion9': 'အင်္ဂလိပ်စကား နားထောင်ခြင်းအတွက် ထိရောက်သော နည်းဗျူဟာအချို့ကား အဘယ်နည်း။',
   'mindmate.canvasSuggestion1': 'ဒီပုံကြမ်းကို ကျောင်းသားတွေကို ဘယ်လိုသင်ပေးမလဲ။',
   'mindmate.canvasSuggestion2': 'ဤပုံကြမ်းဖြင့် မည်သည့်သင်ကြားရေးလင့်ခ်များကို ရေးဆွဲနိုင်သနည်း။',
@@ -108,7 +123,8 @@ export default {
   'mindmate.input.docNotSupported': '.doc ဖော်မတ်ကို မပံ့ပိုးရသေးပါ။ ကျေးဇူးပြု၍ မတင်မီ ဖိုင်ကို .docx သို့ ပြောင်းပါ။',
   'mindmate.input.fileTooLarge': 'ဖိုင်သည် ကြီးလွန်းသည်၊ အများဆုံးအရွယ်အစားမှာ {limit}MB ဖြစ်သည်။',
   'mindmate.input.placeholder': 'သင့်မေးခွန်းကို ထည့်သွင်းပါ။',
-  'mindmate.input.canvasPlaceholder': 'အိုင်ကွန်များအကြောင်း မေးခွန်းများမေးပါက၊ ကျေးဇူးပြု၍ "Include" icon အချက်အလက်သို့ ပြောင်းပါ။',
+  'mindmate.input.canvasPlaceholder':
+    'အိုင်ကွန်များအကြောင်း မေးခွန်းများမေးပါက၊ ကျေးဇူးပြု၍ "Include" icon အချက်အလက်သို့ ပြောင်းပါ။',
   'mindmate.newChat': 'New Chat',
   'mindmate.goHome': 'MindMate ပင်မစာမျက်နှာသို့ ပြန်သွားရန်',
   'mindmate.otherModules': 'အခြားလုပ်ဆောင်နိုင်သော module များ',
@@ -121,15 +137,23 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'ဒါက ပုံတစ်ခုပါ။',
-  'mindmate.diagramContext.purpose.circle_map': 'စက်ဝိုင်းပုံချပ်များကို ဗဟိုစကားလုံးတဝိုက်တွင် ပေါင်းစည်းမှုများပြုလုပ်ရန် အသုံးပြုသည်။',
-  'mindmate.diagramContext.purpose.bubble_map': 'Bubble ဇယားများကို အရာဝတ္ထုတစ်ခု၏ လက္ခဏာများကို ဖော်ပြရန်အတွက် အသုံးပြုသည်။',
-  'mindmate.diagramContext.purpose.double_bubble_map': 'နှစ်ထပ်ပူဖောင်းဇယားများကို အရာနှစ်ခုကြားရှိ ဆင်တူယိုးမှားများနှင့် ကွာခြားချက်များကို နှိုင်းယှဉ်ရန် အသုံးပြုသည်။',
-  'mindmate.diagramContext.purpose.tree_map': 'စံသတ်မှတ်ချက်တစ်ခုအရ အရာများကို အမျိုးအစားခွဲရန် သစ်ပင်ပုံများကို အသုံးပြုသည်။',
-  'mindmate.diagramContext.purpose.brace_map': 'Bracket diagram တစ်ခုလုံးကို ၎င်း၏ အစိတ်အပိုင်း အစိတ်အပိုင်းများအဖြစ် ပိုင်းခြားရန် အသုံးပြုသည်။',
+  'mindmate.diagramContext.purpose.circle_map':
+    'စက်ဝိုင်းပုံချပ်များကို ဗဟိုစကားလုံးတဝိုက်တွင် ပေါင်းစည်းမှုများပြုလုပ်ရန် အသုံးပြုသည်။',
+  'mindmate.diagramContext.purpose.bubble_map':
+    'Bubble ဇယားများကို အရာဝတ္ထုတစ်ခု၏ လက္ခဏာများကို ဖော်ပြရန်အတွက် အသုံးပြုသည်။',
+  'mindmate.diagramContext.purpose.double_bubble_map':
+    'နှစ်ထပ်ပူဖောင်းဇယားများကို အရာနှစ်ခုကြားရှိ ဆင်တူယိုးမှားများနှင့် ကွာခြားချက်များကို နှိုင်းယှဉ်ရန် အသုံးပြုသည်။',
+  'mindmate.diagramContext.purpose.tree_map':
+    'စံသတ်မှတ်ချက်တစ်ခုအရ အရာများကို အမျိုးအစားခွဲရန် သစ်ပင်ပုံများကို အသုံးပြုသည်။',
+  'mindmate.diagramContext.purpose.brace_map':
+    'Bracket diagram တစ်ခုလုံးကို ၎င်း၏ အစိတ်အပိုင်း အစိတ်အပိုင်းများအဖြစ် ပိုင်းခြားရန် အသုံးပြုသည်။',
   'mindmate.diagramContext.purpose.flow_map': 'အစီအစဥ်တစ်ခု၏ အဆင့်များကို စာရင်းပြုစုရန် Flowcharts ကို အသုံးပြုသည်။',
-  'mindmate.diagramContext.purpose.multi_flow_map': 'ရှုပ်ထွေးသော စီးဆင်းမှုဇယားများကို ဖြစ်ရပ်တစ်ခု၏ အကြောင်းရင်းနှင့် အကျိုးဆက်များကို ခွဲခြမ်းစိတ်ဖြာရန် အသုံးပြုသည်။',
-  'mindmate.diagramContext.purpose.bridge_map': 'တူညီသောအတွဲများကို အသုံးပြု၍ ဆက်စပ်မှုတစ်ခုကို သရုပ်ဖော်ရန်အတွက် တံတားပုံသဏ္ဍာန်ကို အသုံးပြုသည်။',
-  'mindmate.diagramContext.purpose.concept_map': 'အယူအဆမြေပုံများကို အယူအဆများနှင့် သဘောတရားများကြားမှ အသိပညာတည်ဆောက်ပုံများအဖြစ် ဆက်စပ်မှုများကို စုစည်းရန် အသုံးပြုသည်။',
+  'mindmate.diagramContext.purpose.multi_flow_map':
+    'ရှုပ်ထွေးသော စီးဆင်းမှုဇယားများကို ဖြစ်ရပ်တစ်ခု၏ အကြောင်းရင်းနှင့် အကျိုးဆက်များကို ခွဲခြမ်းစိတ်ဖြာရန် အသုံးပြုသည်။',
+  'mindmate.diagramContext.purpose.bridge_map':
+    'တူညီသောအတွဲများကို အသုံးပြု၍ ဆက်စပ်မှုတစ်ခုကို သရုပ်ဖော်ရန်အတွက် တံတားပုံသဏ္ဍာန်ကို အသုံးပြုသည်။',
+  'mindmate.diagramContext.purpose.concept_map':
+    'အယူအဆမြေပုံများကို အယူအဆများနှင့် သဘောတရားများကြားမှ အသိပညာတည်ဆောက်ပုံများအဖြစ် ဆက်စပ်မှုများကို စုစည်းရန် အသုံးပြုသည်။',
   'mindmate.diagramContext.purpose.mindmap': 'စိတ်၏မြေပုံများကို ဗဟိုအကြောင်းအရာတစ်ခုမှ အပြင်သို့ချဲ့ထွင်ရန် အသုံးပြုသည်။',
   'mindmate.diagramContext.field.center': 'ဗဟိုစကားလုံး- {text}',
   'mindmate.diagramContext.field.topic': 'အကြောင်းအရာ- {text}',
@@ -161,12 +185,15 @@ export default {
   'mindmate.openCanvasFailed': 'ကင်းဗတ်တွင် မြေပုံကို ဖွင့်၍မရပါ။',
   'mindmate.openCanvasLoginRequired': 'ကင်းဗတ်တွင် မြေပုံကို မဖွင့်မီ ဦးစွာ လော့ဂ်အင်ဝင်ပါ။',
   'mindmate.openCanvasNoLibraryId': 'မြေပုံကို ပြခန်းတွင် မသိမ်းဆည်းပါ။ ကျေးဇူးပြု၍ ဦးစွာဝင်ရောက်ပြီး ထပ်စမ်းကြည့်ပါ။',
-  'mindmate.openCanvasSaveRetry': 'မြေပုံကို ပြခန်းတွင် အလိုအလျောက် သိမ်းဆည်း၍မရပါ။ ကျေးဇူးပြု၍ ပြန်ထုတ်ပါ။ အဆင်မပြေသေးပါက စီမံခန့်ခွဲသူကို ဆက်သွယ်ပါ။',
+  'mindmate.openCanvasSaveRetry':
+    'မြေပုံကို ပြခန်းတွင် အလိုအလျောက် သိမ်းဆည်း၍မရပါ။ ကျေးဇူးပြု၍ ပြန်ထုတ်ပါ။ အဆင်မပြေသေးပါက စီမံခန့်ခွဲသူကို ဆက်သွယ်ပါ။',
   'mindmate.openCanvasSwitchTitle': 'မြေပုံပြောင်းပါ။',
-  'mindmate.openCanvasSwitchBody': 'ကင်းဗတ်တွင် "{target}" ကို ဖွင့်မလား။ လက်ရှိ ပတ္တူသည် "{current}" ဖြစ်သည်။ လက်ရှိ ကင်းဗတ်စ်ရှိ မသိမ်းဆည်းရသေးသော ပြုပြင်မွမ်းမံမှုများ ပျောက်ဆုံးသွားနိုင်သည်။',
+  'mindmate.openCanvasSwitchBody':
+    'ကင်းဗတ်တွင် "{target}" ကို ဖွင့်မလား။ လက်ရှိ ပတ္တူသည် "{current}" ဖြစ်သည်။ လက်ရှိ ကင်းဗတ်စ်ရှိ မသိမ်းဆည်းရသေးသော ပြုပြင်မွမ်းမံမှုများ ပျောက်ဆုံးသွားနိုင်သည်။',
   'mindmate.openCanvasSwitchOk': 'ဖွင့်သည်။',
   'mindmate.diagramLibraryFull': 'ပြခန်း ပြည့်သွားပါပြီ၊ ကျေးဇူးပြု၍ ပုံဟောင်းများကို ဖျက်ပြီး ထပ်စမ်းကြည့်ပါ။',
-  'mindmate.diagramPreviewExpired': 'ယာယီအစမ်းကြည့်ပုံကို ဘရောက်ဆာ ကက်ရှ်မှ ရှင်းထားသည်။ မြေပုံကိုဖွင့်ရန် ဤသတိပေးချက်ကို နှိပ်ပါ သို့မဟုတ် အောက်ဖော်ပြပါ "Canvas in Edit" ကိုနှိပ်ပါ။',
+  'mindmate.diagramPreviewExpired':
+    'ယာယီအစမ်းကြည့်ပုံကို ဘရောက်ဆာ ကက်ရှ်မှ ရှင်းထားသည်။ မြေပုံကိုဖွင့်ရန် ဤသတိပေးချက်ကို နှိပ်ပါ သို့မဟုတ် အောက်ဖော်ပြပါ "Canvas in Edit" ကိုနှိပ်ပါ။',
   'mindmate.tooltip.copy': 'ကော်ပီ',
   'mindmate.tooltip.dislike': 'ခြေလှမ်း',
   'mindmate.tooltip.edit': 'တည်းဖြတ်ပါ။',
@@ -175,24 +202,31 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'မျှဝေပါ။',
   'mindmate.exportWordTemplate': 'Word နမူနာပုံစံကို ထုတ်ယူပါ။',
-  'mindmate.tooltip.exportWordTemplate': 'Beijing Normal University ၏ တွေးခေါ်မှု ဖွံ့ဖြိုးတိုးတက်ရေး စာသင်ခန်း သင်ကြားမှုပုံစံ ပုံစံခွက်အတိုင်း တင်ပို့ခြင်း။',
+  'mindmate.tooltip.exportWordTemplate':
+    'Beijing Normal University ၏ တွေးခေါ်မှု ဖွံ့ဖြိုးတိုးတက်ရေး စာသင်ခန်း သင်ကြားမှုပုံစံ ပုံစံခွက်အတိုင်း တင်ပို့ခြင်း။',
   'mindmate.exportWordTemplateOk': 'Instructional Design Word ကို တင်ပို့ပြီးပါပြီ။',
-  'mindmate.exportWordTemplateStarted': 'သင်ကြားရေး ဒီဇိုင်း Word ကို ထုတ်ပေးနေပြီး ပြီးစီးပြီးနောက် အလိုအလျောက် ဒေါင်းလုဒ်လုပ်မည် (ဤစာမျက်နှာမှ ထွက်သွားနိုင်သည်)',
+  'mindmate.exportWordTemplateStarted':
+    'သင်ကြားရေး ဒီဇိုင်း Word ကို ထုတ်ပေးနေပြီး ပြီးစီးပြီးနောက် အလိုအလျောက် ဒေါင်းလုဒ်လုပ်မည် (ဤစာမျက်နှာမှ ထွက်သွားနိုင်သည်)',
   'mindmate.exportWordTemplateFail': 'Word နမူနာပုံစံကို ထုတ်ယူ၍မရပါ၊ ထပ်စမ်းကြည့်ပါ။',
   'mindmate.exportWordTemplateFailNotFlagged': 'ဤပြန်ကြားချက်ကို Word နမူနာပုံစံအဖြစ် ထုတ်ယူ၍မရပါ။',
   'mindmate.exportWordTemplateFailTooLarge': 'သင်ကြားရေးဒီဇိုင်းအကြောင်းအရာသည် ရှည်လွန်းပြီး ထုတ်ယူ၍မရပါ။',
-  'mindmate.exportWordTemplateFailNetwork': 'ကွန်ရက် မူမမှန်ခြင်း၊ Word ဒေါင်းလုဒ် မပြီးသေးပါ၊ ကျေးဇူးပြု၍ ထပ်စမ်းကြည့်ပါ။',
-  'mindmate.exportWordTemplateFailServer': 'ဆာဗာသည် Word ကို ထုတ်လုပ်ရန် မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ နောက်မှ ထပ်ကြိုးစားပါ။',
+  'mindmate.exportWordTemplateFailNetwork':
+    'ကွန်ရက် မူမမှန်ခြင်း၊ Word ဒေါင်းလုဒ် မပြီးသေးပါ၊ ကျေးဇူးပြု၍ ထပ်စမ်းကြည့်ပါ။',
+  'mindmate.exportWordTemplateFailServer':
+    'ဆာဗာသည် Word ကို ထုတ်လုပ်ရန် မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ နောက်မှ ထပ်ကြိုးစားပါ။',
   'mindmate.convertToDocument': 'စာရွက်စာတမ်းအဖြစ်ပြောင်းပါ။',
-  'mindmate.tooltip.convertToDocument': 'ဤပြန်ကြားချက်ကို Word အဖြစ် သိမ်းဆည်းပြီး သုတေသန ထုတ်ကုန်များတွင် ထည့်သွင်းပါ။',
+  'mindmate.tooltip.convertToDocument':
+    'ဤပြန်ကြားချက်ကို Word အဖြစ် သိမ်းဆည်းပြီး သုတေသန ထုတ်ကုန်များတွင် ထည့်သွင်းပါ။',
   'mindmate.convertToDocumentOk': 'ထုတ်ကုန်များပါဝင်ပြီးဖြစ်သည်။',
   'mindmate.untitled': 'အမည်မဖော်ပြထားသော ကဏ္ဍ',
   'mindmate.greetMorning': 'မင်္ဂလာနံနက်ခင်းပါ ဆရာမ {name}',
   'mindmate.greetAfternoon': 'မင်္ဂလာညချမ်းပါ ဆရာမ {name}',
   'mindmate.greetEvening': 'မင်္ဂလာညချမ်းပါ ဆရာမ {name}',
   'mindmate.welcomeLead': 'ငါ {agentName} မင်းရဲ့တွေးခေါ်မှု သင်ကြားမှုနဲ့ သုတေသနလုပ်ဖော်ကိုင်ဖက်ပါ။',
-  'mindmate.welcome': '{username} မင်္ဂလာပါ၊ ငါ {agentName} မင်းရဲ့တွေးခေါ်မှုဆိုင်ရာ သင်ကြားမှုနဲ့ သုတေသနလုပ်ဖော်ကိုင်ဖက်ပါ။',
-  'mindmate.welcomeSubtitle': 'AI virtual သင်ကြားမှုနှင့် သုတေသနလက်ထောက်ပလက်ဖောင်းသည် အချိန်မရွေး နေရာမရွေး တွေးခေါ်မှုကို လှုံ့ဆော်ပေးသည်။',
+  'mindmate.welcome':
+    '{username} မင်္ဂလာပါ၊ ငါ {agentName} မင်းရဲ့တွေးခေါ်မှုဆိုင်ရာ သင်ကြားမှုနဲ့ သုတေသနလုပ်ဖော်ကိုင်ဖက်ပါ။',
+  'mindmate.welcomeSubtitle':
+    'AI virtual သင်ကြားမှုနှင့် သုတေသနလက်ထောက်ပလက်ဖောင်းသည် အချိန်မရွေး နေရာမရွေး တွေးခေါ်မှုကို လှုံ့ဆော်ပေးသည်။',
   'aiBrainstorm.bridgeAnalogy': 'ဥပမာ စကားလုံးများ',
   'aiBrainstorm.bridgeSource': 'မူရင်းစကားလုံး',
   'aiBrainstorm.cancel': 'လုပ်တော့',
@@ -268,7 +302,8 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'စိတ်မြေပုံ',
   'rootConceptModal.addBranchAria': 'ကိုင်းထည့်ပါ။',
   'rootConceptModal.addBranchTooltip': 'အသိပညာဌာနခွဲတစ်ခု ထည့်ပါ (ရှိပြီးသားအရာများကို ထပ်မထပ်ပါနှင့်)',
-  'rootConceptModal.helpFooter': 'တက်ဘ်တစ်ခုစီသည် အသိပညာဌာနခွဲတစ်ခုနှင့် သက်ဆိုင်သည်။ သဘောတရားများသည် အမြစ်အယူအဆများနှင့် ပုံသေပုံရှိ အခြားအကိုင်းအခက်များနှင့် ချိတ်ဆက်နိုင်သည်။ ၎င်းကို ကင်းဗတ်စ်သို့ ဆွဲယူခြင်းသည် ၎င်းကို အမြစ်အယူအဆနှင့် အလိုအလျောက် ချိတ်ဆက်ပေးမည်ဖြစ်သည်။',
+  'rootConceptModal.helpFooter':
+    'တက်ဘ်တစ်ခုစီသည် အသိပညာဌာနခွဲတစ်ခုနှင့် သက်ဆိုင်သည်။ သဘောတရားများသည် အမြစ်အယူအဆများနှင့် ပုံသေပုံရှိ အခြားအကိုင်းအခက်များနှင့် ချိတ်ဆက်နိုင်သည်။ ၎င်းကို ကင်းဗတ်စ်သို့ ဆွဲယူခြင်းသည် ၎င်းကို အမြစ်အယူအဆနှင့် အလိုအလျောက် ချိတ်ဆက်ပေးမည်ဖြစ်သည်။',
   'rootConceptModal.splittingLoading': 'အသိပညာ အကိုင်းအခက်များနှင့် အယူအဆများ ဖန်တီးခြင်း...',
   'rootConceptModal.tabTitleRoot': 'အမြစ်သဘောတရား- {text}',
   'rootConceptModal.title': 'root အယူအဆ',
@@ -278,7 +313,8 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'ကျောင်းဝင်းအတွင်း နှီးနှောဖလှယ်ပွဲကို တက်ရောက်ပါ။',
   'mindmate.collabJoinPublicSeminar': 'Join public seminar',
   'mindmate.collabStartSession': 'ဆွေးနွေးပွဲတစ်ခု စတင်ပါ။',
-  'mindmate.collabStartSessionHint': 'သမိုင်းဝင် စကားဝိုင်းများထဲမှ တစ်ခုကို ရွေးချယ်ပြီး ကျောင်းဝင်းအတွင်း သို့မဟုတ် အများသူငှာ နေရာများအကြား ရွေးချယ်ပါ။',
+  'mindmate.collabStartSessionHint':
+    'သမိုင်းဝင် စကားဝိုင်းများထဲမှ တစ်ခုကို ရွေးချယ်ပြီး ကျောင်းဝင်းအတွင်း သို့မဟုတ် အများသူငှာ နေရာများအကြား ရွေးချယ်ပါ။',
   'mindmate.collabStartSessionScope': 'ဆွေးနွေးပွဲနယ်ပယ်',
   'mindmate.collabStartSessionOrg': 'ကျောင်းဝင်းထဲမှာ',
   'mindmate.collabStartSessionPublic': 'Public',
@@ -288,7 +324,8 @@ export default {
   'mindmate.collabLaunchOrg': 'ကျောင်းဝင်းအတွင်း သင်ကြားရေးနှင့် သုတေသနအစည်းအဝေးကို စတင်ခဲ့ပါသည်။',
   'mindmate.collabLaunchNetwork': 'Start public chatroom',
   'mindmate.collabLaunchTooltip': 'သင်ကြားရေးနှင့် သုတေသနအစည်းအဝေးကို စတင်ပါ။',
-  'mindmate.collabLaunchHistoryHint': 'လက်ရှိ စကားဝိုင်းကို အဖွဲ့ချတ်မှတ်တမ်းအဖြစ် မှတ်တမ်းတင်ထားမည်ဖြစ်ပြီး အဖွဲ့ဝင်များက မြင်နိုင်မည်ဖြစ်သည်။',
+  'mindmate.collabLaunchHistoryHint':
+    'လက်ရှိ စကားဝိုင်းကို အဖွဲ့ချတ်မှတ်တမ်းအဖြစ် မှတ်တမ်းတင်ထားမည်ဖြစ်ပြီး အဖွဲ့ဝင်များက မြင်နိုင်မည်ဖြစ်သည်။',
   'mindmate.collabChatroomBadge': 'သင်ကြားရေးနှင့်သုတေသနညီလာခံပုံစံ',
   'mindmate.collabSeminarOrg': 'ကျောင်းဝင်းအတွင်း သင်ကြားရေးနှင့် သုတေသနတွေ့ဆုံပွဲ',
   'mindmate.collabSeminarPublic': 'Public seminar',
@@ -309,17 +346,20 @@ export default {
   'mindmate.seminarConsentDecline': 'မပါဝင်သေးဘူး။',
   'mindmate.collabPokeSomeone': 'လုပ်ဖော်ကိုင်ဖက်',
   'mindmate.collabPokeSent': '၎င်းကို နှိပ်ပါက အခြားသူသည် အွန်လိုင်းပေါ်ရောက်လာသည့်အခါ သတိပေးချက်တစ်ခု ရရှိမည်ဖြစ်သည်။',
-  'mindmate.collabPokeOffline': 'အခြားပါတီသည် လောလောဆယ် အွန်လိုင်းပေါ်တွင် မရှိပါ။ သတိပေးချက်တစ်ခု ပေးပို့ရန် ကြိုးပမ်းခဲ့သည်။',
+  'mindmate.collabPokeOffline':
+    'အခြားပါတီသည် လောလောဆယ် အွန်လိုင်းပေါ်တွင် မရှိပါ။ သတိပေးချက်တစ်ခု ပေးပို့ရန် ကြိုးပမ်းခဲ့သည်။',
   'mindmate.collabPokeFailed': 'ထိုးရန် မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ နောက်မှ ထပ်ကြိုးစားပါ။',
-  'mindmate.collabInputPlaceholder': 'မက်ဆေ့ခ်ျပို့ပါ သို့မဟုတ် {\'@\'}MindMate ကို အသုံးပြု၍ AI ကို မေးခွန်းတစ်ခုမေးပါ...',
+  'mindmate.collabInputPlaceholder': "မက်ဆေ့ခ်ျပို့ပါ သို့မဟုတ် {'@'}MindMate ကို အသုံးပြု၍ AI ကို မေးခွန်းတစ်ခုမေးပါ...",
   'mindmate.collabRecipientTabsLabel': 'message object',
   'mindmate.collabRecipientAll': 'လူတိုင်း',
   'mindmate.collabInputPlaceholderMindmate': 'AI မေးခွန်းများမေးပါ...',
   'mindmate.collabInputPlaceholderAll': 'မက်ဆေ့ချ်ပို့ပါ၊ ဆရာများသာမြင်နိုင်သည်...',
-  'mindmate.collabInputPlaceholderSeminar': 'မက်ဆေ့ခ်ျပို့ပါ သို့မဟုတ် {\'@\'}{agentName}',
-  'mindmate.collabInputHint': 'သာမန်စာများကို ဆရာများသာ မြင်နိုင်သည်၊ {\'@\'}MindMate သည် AI ပြန်စာများကို အစပျိုးပေးမည် (တူညီသော စကားဝိုင်းအကြောင်းအရာ)',
+  'mindmate.collabInputPlaceholderSeminar': "မက်ဆေ့ခ်ျပို့ပါ သို့မဟုတ် {'@'}{agentName}",
+  'mindmate.collabInputHint':
+    "သာမန်စာများကို ဆရာများသာ မြင်နိုင်သည်၊ {'@'}MindMate သည် AI ပြန်စာများကို အစပျိုးပေးမည် (တူညီသော စကားဝိုင်းအကြောင်းအရာ)",
   'mindmate.collabSharedPanelTitle': 'သင်ကြားရေးနှင့် သုတေသနအသင်းသို့ ဝင်ရောက်ပါ။',
-  'mindmate.collabSharedCodeHint': 'အခြားပါတီ၏ MindMate ဆွေးနွေးပွဲတွင် ပါဝင်ရန် ဖိတ်ကြားချက်ကုဒ် (xxx-xxx) ကို ထည့်ပါ။',
+  'mindmate.collabSharedCodeHint':
+    'အခြားပါတီ၏ MindMate ဆွေးနွေးပွဲတွင် ပါဝင်ရန် ဖိတ်ကြားချက်ကုဒ် (xxx-xxx) ကို ထည့်ပါ။',
   'mindmate.collabStartOrg': 'ကျောင်းဝင်းအတွင်းရှိ အခန်းကို စတင်ပါ။',
   'mindmate.collabStartNetwork': 'ဖိတ်ကြားချက်ကုဒ်များကို စတင်ပြီး မျှဝေပါ။',
   'mindmate.collabJoinByCode': 'မျှဝေထားသော MindMate အခန်းသို့ ပါဝင်ရန် ဂဏန်း 6 လုံး ဖိတ်ကြားချက်ကုဒ်ကို ထည့်ပါ။',
@@ -352,7 +392,8 @@ export default {
   'mindmate.collabConnectionLost': 'ဆွေးနွေးပွဲနှင့် ချိတ်ဆက်မှု ပြတ်တောက်သွားခဲ့သည်။',
   'mindmate.collabConnectionClosed': 'ချိတ်ဆက်မှုကို ပိတ်ထားသည်။',
   'mindmate.collabConnectionClosedReason': 'နှီးနှောဖလှယ်ပွဲ ချိတ်ဆက်မှု ပိတ်သည်- {reason}',
-  'mindmate.collabReconnectFailed': 'ဆွေးနွေးပွဲသို့ ပြန်လည်ချိတ်ဆက်၍မရပါ၊ ကျေးဇူးပြု၍ စာမျက်နှာကို ပြန်လည်စတင်ပြီး ထပ်စမ်းကြည့်ပါ။',
+  'mindmate.collabReconnectFailed':
+    'ဆွေးနွေးပွဲသို့ ပြန်လည်ချိတ်ဆက်၍မရပါ၊ ကျေးဇူးပြု၍ စာမျက်နှာကို ပြန်လည်စတင်ပြီး ထပ်စမ်းကြည့်ပါ။',
   'mindmate.collabErrorRoomClosed': 'နှီးနှောဖလှယ်ပွဲ ပြီးဆုံးသွားခဲ့ပြီး မက်ဆေ့ခ်ျ မပို့ရသေးပါ။',
   'mindmate.collabErrorRateLimit': 'ပို့လိုက်တာ အရမ်းမြန်ပါတယ်၊ ကျေးဇူးပြုပြီး နောက်မှ ထပ်ကြိုးစားပါ။',
   'mindmate.collabErrorContentTooLong': 'မက်ဆေ့ဂျ်သည် ရှည်လွန်းသည်၊ ၎င်းကို အတိုချုံ့ပြီး ထပ်စမ်းကြည့်ပါ။',
@@ -388,7 +429,9 @@ export default {
   'mindmate.home.modeDialogue': 'စကားဝိုင်းတစ်ခု စတင်ပါ။',
   'mindmate.home.modeSeminar': 'Group chat ဆွေးနွေးခြင်း။',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
-  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.home.seminarDemoShortLabel': 'Demo',
+  'mindmate.seminarDemo.readonly':
+    'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'ဆွေးနွေးပွဲ ခေါင်းစဉ်ကို ထည့်သွင်းပါ။',
   'mindmate.home.seminarSuggestLabel': 'သင်ဤကဲ့သို့စတင်နိုင်သည်-',
   'mindmate.home.seminarSuggestStart': 'ကျောင်းဝင်းအတွင်း သင်ကြားရေးနှင့် သုတေသနကို စတင်ပါ။',
@@ -414,8 +457,10 @@ export default {
   'mindmate.home.brief.participants': 'သင်တန်းသား',
   'mindmate.home.brief.visibilityOrg': 'ကျောင်းဝင်းအတွင်း သင်ကြားရေးနှင့် သုတေသန',
   'mindmate.home.brief.visibilityNetwork': 'ကျောင်းပြင်ပ သင်ကြားရေးနှင့် သုတေသန',
-  'mindmate.home.brief.orgHint': 'ကျောင်းအဖွဲ့ဝင်များက သဘောတူရန် မလိုအပ်ပါ။ ဖွင့်လိုက်သည်နှင့် ၎င်းတို့သည် အချင်းချင်း၏ သမိုင်းသင်ကြားရေးနှင့် သုတေသနတွင် တိုက်ရိုက်ပေါ်လာမည်ဖြစ်သည်။',
-  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint':
+    'ကျောင်းအဖွဲ့ဝင်များက သဘောတူရန် မလိုအပ်ပါ။ ဖွင့်လိုက်သည်နှင့် ၎င်းတို့သည် အချင်းချင်း၏ သမိုင်းသင်ကြားရေးနှင့် သုတေသနတွင် တိုက်ရိုက်ပေါ်လာမည်ဖြစ်သည်။',
+  'mindmate.home.brief.networkHint':
+    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'ရာထူးတာဝန်မရသေးပါ။',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'လိုက်ဖက်သောလူမရှိ။',
@@ -434,16 +479,21 @@ export default {
   'mindmate.home.brief.orgSearch': 'ရှာဖွေရေးအဖွဲ့အစည်း',
   'mindmate.home.brief.orgSelectAll': 'အားလုံးကို ရွေးပါ။',
   'mindmate.home.brief.orgClearAll': 'ရှင်းပါတယ်။',
-  'mindmate.home.brief.orgInviteHint': 'အခြားအဖွဲ့အစည်းများကို မျက်နှာပြင်ဖွင့်ပြီး ဆရာဖိတ်ကြားချက်ဘောက်စ်ကို စစ်ဆေးပြီး အခြားပါတီက သဘောတူပြီးနောက်တွင် ပါဝင်ပါ။',
+  'mindmate.home.brief.orgInviteHint':
+    'အခြားအဖွဲ့အစည်းများကို မျက်နှာပြင်ဖွင့်ပြီး ဆရာဖိတ်ကြားချက်ဘောက်စ်ကို စစ်ဆေးပြီး အခြားပါတီက သဘောတူပြီးနောက်တွင် ပါဝင်ပါ။',
   'mindmate.home.brief.orgListEmpty': 'လောလောဆယ် စစ်ထုတ်ရန် အဖွဲ့အစည်း မရှိသေးပါ၊ ကျေးဇူးပြု၍ နောက်မှ ထပ်ကြိုးစားပါ။',
-  'mindmate.home.brief.phoneInviteHint': 'ဖိတ်ကြားချက်ကို ရှာဖွေပြီး စစ်ဆေးရန် အခြားပါတီ၏ မှတ်ပုံတင်ထားသော မိုဘိုင်းဖုန်းနံပါတ်ကို ထည့်သွင်းပါ။ အခြားပါတီကလည်း ပူးပေါင်းရန် သဘောတူသည်။',
-  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.phoneInviteHint':
+    'ဖိတ်ကြားချက်ကို ရှာဖွေပြီး စစ်ဆေးရန် အခြားပါတီ၏ မှတ်ပုံတင်ထားသော မိုဘိုင်းဖုန်းနံပါတ်ကို ထည့်သွင်းပါ။ အခြားပါတီကလည်း ပူးပေါင်းရန် သဘောတူသည်။',
+  'mindmate.home.brief.inviteCodeHint':
+    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'ဖိတ်ကြားချက်ကုဒ်ကို ဖန်တီးပါ။',
   'mindmate.home.brief.inviteCodeRefresh': 'နောက်တစ်ခုပြောင်းပါ။',
   'mindmate.home.brief.inviteCopyMessage': 'ဖိတ်ကြားချက်စာသားကို ကူးယူပါ။',
-  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText':
+    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'ဖိတ်ကြားချက်စာသားကို ကူးယူလိုက်ပါပြီ။',
-  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart':
+    'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'အဖွဲ့ဝင်များကို ရွေးချယ်ပါ။',
   'mindmate.home.brief.memberSelected': '{count} selected',
   'mindmate.home.brief.memberSelectedEmpty': 'ဘယ်ဘက်မှ သင်ဖိတ်ကြားလိုသော အဖွဲ့ဝင်များကို ရွေးပါ။',
@@ -460,7 +510,8 @@ export default {
   'mindmate.home.brief.roleAssign': 'တာဝန်ကျရာနေရာ',
   'mindmate.home.brief.role.leader': 'အဖွဲ့ခေါင်းဆောင်',
   'mindmate.home.brief.transferLeaderTitle': 'အသင်းခေါင်းဆောင်ကို လွှဲပြောင်းပါ။',
-  'mindmate.home.brief.transferLeaderConfirm': 'အဖွဲ့ခေါင်းဆောင်ကို "{name}" သို့ လွှဲပြောင်းရန် အတည်ပြုမလား။ လွှဲပြောင်းပြီးနောက်၊ ဆွေးနွေးပွဲများကို အဆုံးသတ်ရန်၊ အခန်းကဏ္ဍများကို ပြောင်းလဲရန်နှင့် အဖွဲ့ဝင်များကို ဖယ်ရှားရန် အခွင့်အရေးဆုံးရှုံးသွားပါမည်။',
+  'mindmate.home.brief.transferLeaderConfirm':
+    'အဖွဲ့ခေါင်းဆောင်ကို "{name}" သို့ လွှဲပြောင်းရန် အတည်ပြုမလား။ လွှဲပြောင်းပြီးနောက်၊ ဆွေးနွေးပွဲများကို အဆုံးသတ်ရန်၊ အခန်းကဏ္ဍများကို ပြောင်းလဲရန်နှင့် အဖွဲ့ဝင်များကို ဖယ်ရှားရန် အခွင့်အရေးဆုံးရှုံးသွားပါမည်။',
   'mindmate.home.brief.role.leadPrep': 'ပင်မအရန်လူ',
   'mindmate.home.brief.role.coPrep': 'ထောက်ခံသူ',
   'mindmate.home.brief.role.expert': 'ကျွမ်းကျင်သူ',
@@ -475,7 +526,8 @@ export default {
   'mindmate.home.brief.resources': 'အရင်းအမြစ်ပြင်ဆင်မှု',
   'mindmate.home.brief.optional': 'ရွေးချယ်ခွင့်',
   'mindmate.home.brief.more': 'နောက်ထပ် ဆက်တင်များ',
-  'mindmate.home.brief.resourceHint': 'သင်ထောက်ကူပစ္စည်းများ၊ သီအိုရီဆိုင်ရာပစ္စည်းများ၊ ဖြစ်ရပ်မှန်ပစ္စည်းများစသည်ဖြင့် စာရွက်စာတမ်းများ သို့မဟုတ် ပုံများကို အပ်လုဒ်လုပ်နိုင်ပါသည်။',
+  'mindmate.home.brief.resourceHint':
+    'သင်ထောက်ကူပစ္စည်းများ၊ သီအိုရီဆိုင်ရာပစ္စည်းများ၊ ဖြစ်ရပ်မှန်ပစ္စည်းများစသည်ဖြင့် စာရွက်စာတမ်းများ သို့မဟုတ် ပုံများကို အပ်လုဒ်လုပ်နိုင်ပါသည်။',
   'mindmate.home.brief.upload': 'ဖိုင်များတင်ပါ။',
   'mindmate.home.brief.skipResources': 'မတင်ရသေးဘူး။',
   'mindmate.home.brief.open': 'သင်ကြားခြင်းနှင့် သုတေသန စတင်ပါ။',
@@ -484,11 +536,13 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'ကျေးဇူးပြု၍ ဦးစွာဖြည့်စွက်ပါ- {parts}',
   'mindmate.home.memberDialogTitle': 'ပါဝင်သည့် ဆရာများကို ရွေးချယ်ပါ။',
-  'mindmate.home.memberDialogHint': 'လုပ်ဖော်ကိုင်ဖက်များကို ရွေးချယ်ပြီးနောက်၊ သင်ကြားရေးနှင့် သုတေသနအဖွဲ့ကို ဖွဲ့စည်းပြီး ဤကျောင်းဝင်းအတွင်း ဆွေးနွေးပွဲတွင် ပါဝင်ရန် ဖိတ်ခေါ်ပါ။',
+  'mindmate.home.memberDialogHint':
+    'လုပ်ဖော်ကိုင်ဖက်များကို ရွေးချယ်ပြီးနောက်၊ သင်ကြားရေးနှင့် သုတေသနအဖွဲ့ကို ဖွဲ့စည်းပြီး ဤကျောင်းဝင်းအတွင်း ဆွေးနွေးပွဲတွင် ပါဝင်ရန် ဖိတ်ခေါ်ပါ။',
   'mindmate.home.memberDialogConfirm': 'သင်ကြားရေးနှင့် သုတေသနအဖွဲ့ကို ဖွဲ့စည်းပါ။',
   'mindmate.home.memberDialogEmpty': 'ဖိတ်ကြားရန် လုပ်ဖော်ကိုင်ဖက် မရှိပါ။',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint':
+    'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'ထည့်သည်',
   'mindmate.home.groupInfo': 'အဖွဲ့အချက်အလက်',
   'mindmate.taskPane.members': 'အဖွဲ့ဝင်',
@@ -499,7 +553,8 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'အဖွဲ့ဝင်များကို ရှာဖွေပါ။',
   'mindmate.highlights.title': 'အုပ်စု၏အနှစ်သာရ',
-  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint':
+    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'အုပ်စုအနှစ်သာရ မရှိသေးပါဘူး။',
   'mindmate.highlights.pin': 'အနှစ်သာရအဖြစ် သတ်မှတ်ပါ။',
   'mindmate.highlights.added': 'အမြုတေအဖွဲ့ထဲဝင်နေပြီ။',
@@ -509,7 +564,8 @@ export default {
   'mindmate.highlights.filterMine': 'ငါ {n} သတ်မှတ်ခဲ့သည်',
   'mindmate.highlights.locate': 'ချတ်တည်နေရာကိုရှာပါ။',
   'mindmate.highlights.createdBy': '· {name} မှ ဖန်တီးထားသည်',
-  'mindmate.highlights.removeHint': 'အဖွဲ့ပိုင်ရှင်များနှင့် သင်ကြားရေးနှင့် သုတေသန စီမံခန့်ခွဲသူများကသာ မရှိမဖြစ် စာတိုများကို ဖယ်ရှားနိုင်သည်။',
+  'mindmate.highlights.removeHint':
+    'အဖွဲ့ပိုင်ရှင်များနှင့် သင်ကြားရေးနှင့် သုတေသန စီမံခန့်ခွဲသူများကသာ မရှိမဖြစ် စာတိုများကို ဖယ်ရှားနိုင်သည်။',
   'mindmate.highlights.noticeSetOwn': 'သင့်စာကို အထူးအသားပေး မက်ဆေ့ဂျ်အဖြစ် သတ်မှတ်လိုက်ပါပြီ။',
   'mindmate.highlights.noticeSetOther': '{name} ၏မက်ဆေ့ချ်ကို မီးမောင်းထိုးပြသည့်မက်ဆေ့ဂျ်အဖြစ် သတ်မှတ်သည်။',
   'mindmate.highlights.noticeCancelOwn': 'သင်၏ အထူးအသားပေး မက်ဆေ့ဂျ်ကို ပယ်ဖျက်လိုက်ပါပြီ။',
@@ -524,13 +580,15 @@ export default {
   'mindmate.home.renameSeminarSaved': 'သင်ကြားရေးနှင့် သုတေသနအသင်းအမည်ကို မွမ်းမံပြီးပါပြီ။',
   'mindmate.home.renameSeminarFailed': 'သင်ကြားရေးဆွေးနွေးပွဲအမည်ကို အပ်ဒိတ်လုပ်၍မရပါ။',
   'mindmate.home.inviteDialogTitle': 'Seminar မှာ ပါဝင်ဖို့ ဖိတ်ခေါ်ပါတယ်။',
-  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint':
+    'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'ဖိတ်ကြားချက်လင့်ခ်ကို ကူးယူပါ။',
   'mindmate.home.inviteCopyCode': 'ဖိတ်ကြားချက်ကုဒ်ကို ကူးယူပါ။',
   'mindmate.home.inviteCopied': 'ဖိတ်ကြားချက်လင့်ခ်ကို ကူးယူထားသည်။',
   'mindmate.home.inviteCodeCopied': 'ဖိတ်ကြားချက်ကုဒ်ကို ကူးယူလိုက်ပါပြီ။',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint': 'ဤဆွေးနွေးပွဲအတွက် မျှဝေထားသော နောက်ခံပစ္စည်းများကို အခန်းအတွင်းရှိလူတိုင်း မြင်နိုင်စေရန် အပ်လုဒ်လုပ်ပါ။',
+  'mindmate.folder.hint':
+    'ဤဆွေးနွေးပွဲအတွက် မျှဝေထားသော နောက်ခံပစ္စည်းများကို အခန်းအတွင်းရှိလူတိုင်း မြင်နိုင်စေရန် အပ်လုဒ်လုပ်ပါ။',
   'mindmate.folder.upload': 'ဖိုင်များတင်ပါ။',
   'mindmate.folder.uploaded': 'မျှဝေထားသော အရင်းအမြစ်များကို ထည့်သွင်းထားသည်။',
   'mindmate.shelf.archive': 'မော်ကွန်း',
@@ -546,8 +604,10 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} ထုတ်ကုန်မှ "{title}" ကို ဖယ်ရှားခဲ့သည်။',
   'mindmate.shelf.noticeRemovedResourceOwn': 'သင်သည် "{title}" ကို အရင်းအမြစ်မှ ဖယ်ရှားခဲ့သည်။',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} အရင်းအမြစ်မှ "{title}" ကို ဖယ်ရှားခဲ့သည်။',
-  'mindmate.seminar.spectatorLead': 'လေ့လာသင်ယူပါ။ ဆွေးနွေးမှုများကို ကြည့်ရှုနိုင်သည်၊ အကြောင်းအရာများကို ဖွင့်ပြီး အခြားသူများ၏ပုံများကို သင့်ကိုယ်ပိုင် ကင်းဗတ်တွင် သိမ်းဆည်းနိုင်သည်။',
-  'mindmate.seminar.spectatorLimit': 'စကားပြောခြင်း၊ စာပြန်ခြင်း၊ အပ်လုဒ်လုပ်ခြင်း၊ ဒေါင်းလုဒ်လုပ်ခြင်း၊ ကိုးကားခြင်း သို့မဟုတ် ဖိတ်ကြားခြင်း မပြုလုပ်နိုင်ပါ။',
+  'mindmate.seminar.spectatorLead':
+    'လေ့လာသင်ယူပါ။ ဆွေးနွေးမှုများကို ကြည့်ရှုနိုင်သည်၊ အကြောင်းအရာများကို ဖွင့်ပြီး အခြားသူများ၏ပုံများကို သင့်ကိုယ်ပိုင် ကင်းဗတ်တွင် သိမ်းဆည်းနိုင်သည်။',
+  'mindmate.seminar.spectatorLimit':
+    'စကားပြောခြင်း၊ စာပြန်ခြင်း၊ အပ်လုဒ်လုပ်ခြင်း၊ ဒေါင်းလုဒ်လုပ်ခြင်း၊ ကိုးကားခြင်း သို့မဟုတ် ဖိတ်ကြားခြင်း မပြုလုပ်နိုင်ပါ။',
   'mindmate.seminar.spectatorFiles': '၎င်းကိုကြည့်ရှုရန် ဖွင့်နိုင်သော်လည်း ဒေါင်းလုဒ်လုပ်ခြင်း သို့မဟုတ် ပြုပြင်၍မရပါ။',
   'mindmate.highlights.export': 'မျှဝေပါ။',
   'mindmate.highlights.exportAll': 'အားလုံးမျှဝေပါ။',
@@ -587,10 +647,12 @@ export default {
   'mindmate.artifacts.diagramFallback': 'MindGraph ဂရပ်',
   'mindmate.docViewer.title': 'စာရွက်စာတမ်း အစမ်းကြည့်ရှုခြင်း။',
   'mindmate.docViewer.download': 'ဒေါင်းလုဒ်လုပ်ပါ။',
-  'mindmate.docViewer.unsupported': 'ဤဖိုင်ဖော်မတ်သည် လက်ရှိတွင် အွန်လိုင်းအစမ်းကြည့်ရှုခြင်းကို မပံ့ပိုးပါ၊ ကျေးဇူးပြု၍ ဒေါင်းလုဒ်လုပ်ပြီး ကြည့်ရှုပါ။',
+  'mindmate.docViewer.unsupported':
+    'ဤဖိုင်ဖော်မတ်သည် လက်ရှိတွင် အွန်လိုင်းအစမ်းကြည့်ရှုခြင်းကို မပံ့ပိုးပါ၊ ကျေးဇူးပြု၍ ဒေါင်းလုဒ်လုပ်ပြီး ကြည့်ရှုပါ။',
   'mindmate.docViewer.loadFailed': 'ဖိုင်ကိုဖွင့်၍မရပါ။',
   'mindmate.docViewer.converting': 'ဖတ်ရန် စာရွက်စာတမ်းကို ပြောင်းနေသည်...',
-  'mindmate.docViewer.convertFailed': 'စာရွက်စာတမ်း ပြောင်းလဲခြင်း မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ နောက်မှ ထပ်စမ်းကြည့်ပါ သို့မဟုတ် ဒေါင်းလုဒ်လုပ်ပြီး ကြည့်ရှုပါ။',
+  'mindmate.docViewer.convertFailed':
+    'စာရွက်စာတမ်း ပြောင်းလဲခြင်း မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ နောက်မှ ထပ်စမ်းကြည့်ပါ သို့မဟုတ် ဒေါင်းလုဒ်လုပ်ပြီး ကြည့်ရှုပါ။',
   'mindmate.docViewer.cite': 'ကိုးကား',
   'mindmate.docViewer.cited': 'ထည့်သွင်းမှု ဘောက်စ်ကို ထည့်သွင်းပြီး ပေးပို့သည့်အခါတွင် ထည့်သွင်းပေးမည်ဖြစ်သည်။',
   'mindmate.docViewer.fullscreen': 'မျက်နှာပြင်အပြည့်',
@@ -605,7 +667,8 @@ export default {
   'mindmate.folder.deleteConfirm': '"{name}" ကို ဖျက်လိုသည်မှာ သေချာပါသလား။ ဖျက်ပြီးနောက် ၎င်းကို ပြန်မရနိုင်ပါ။',
   'mindmate.composer.more': 'နောက်ထပ်',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint': 'စိတ်မြေပုံတစ်ခုဖန်တီးရန် ညွှန်ကြားချက်များကို ထည့်သွင်းပါ- နှစ်ထပ်ပူဖောင်းဇယားနှင့် နှိုင်းယှဉ်ပါ...',
+  'mindmate.composer.mindgraphHint':
+    'စိတ်မြေပုံတစ်ခုဖန်တီးရန် ညွှန်ကြားချက်များကို ထည့်သွင်းပါ- နှစ်ထပ်ပူဖောင်းဇယားနှင့် နှိုင်းယှဉ်ပါ...',
   'mindmate.composer.mindmateTagHint': 'နောက်ထပ် မက်ဆေ့ချ်ကို MindMate သို့ ပေးပို့ပါမည်။',
   'mindmate.composer.voice': 'အင်တာဗျူးမှတ်တမ်း',
   'mindmate.composer.voiceMessage': 'စကားပြောဖို့ ကိုင်ထားပါ။',
@@ -618,7 +681,8 @@ export default {
   'mindmate.composer.voiceFailed': 'မိုက်ခရိုဖုန်းကို သုံး၍မရပါ။',
   'mindmate.faceChat.title': 'အော့ဖ်လိုင်း မျက်နှာချင်းဆိုင် သင်ကြားမှုနှင့် သုတေသနကို မှတ်တမ်းတင်ပါ။',
   'mindmate.faceChat.subtitle': 'စကားပြောနေသော လုပ်ဖော်ကိုင်ဖက်များကို ဖော်ထုတ်ပြီး အင်တာဗျူးမှတ်တမ်းများကို မျှဝေပါ။',
-  'mindmate.faceChat.scenes': 'သင်ကြားရေးနှင့် သုတေသနအဖွဲ့ အစည်းအဝေးများ၊ သင်ခန်းစာပြင်ဆင်မှု ဆွေးနွေးပွဲများ၊ ဟောပြောပွဲ နားထောင်ခြင်းနှင့် အကဲဖြတ်ခြင်းတို့အတွက် သင့်လျော်သည်။',
+  'mindmate.faceChat.scenes':
+    'သင်ကြားရေးနှင့် သုတေသနအဖွဲ့ အစည်းအဝေးများ၊ သင်ခန်းစာပြင်ဆင်မှု ဆွေးနွေးပွဲများ၊ ဟောပြောပွဲ နားထောင်ခြင်းနှင့် အကဲဖြတ်ခြင်းတို့အတွက် သင့်လျော်သည်။',
   'mindmate.faceChat.start': 'စတင်ရိုက်ကူးပါ။',
   'mindmate.faceChat.generate': 'အနှစ်ချုပ်ကို ဖန်တီးပါ။',
   'mindmate.faceChat.saveFailed': 'အင်တာဗျူးမှတ်တမ်းကို သိမ်းဆည်း၍မရပါ။',
@@ -713,14 +777,16 @@ export default {
   'mindmate.summary.collapse': 'နီးစပ်',
   'mindmate.summary.share': 'ပုံအဖြစ်မျှဝေပါ။',
   'mindmate.summary.kept': 'ဒီစက်မှာ ကျန်နေပြီ။',
-  'mindmate.summary.editHint': 'ကော်လံတစ်ခုစီသည် မျိုးဆက်တစ်ခုပြီးတစ်ခု ပြောင်းလဲနိုင်သည်။ ထုတ်ပေးထားသော မိနစ်များတွင် ဗလာကော်လံများ ပေါ်လာမည်မဟုတ်ပါ။',
+  'mindmate.summary.editHint':
+    'ကော်လံတစ်ခုစီသည် မျိုးဆက်တစ်ခုပြီးတစ်ခု ပြောင်းလဲနိုင်သည်။ ထုတ်ပေးထားသော မိနစ်များတွင် ဗလာကော်လံများ ပေါ်လာမည်မဟုတ်ပါ။',
   'mindmate.summary.pickHint': 'မိနစ်များတွင် ထည့်သွင်းရန် မက်ဆေ့ချ်များ၏ အပိုင်းအခြားကို ရွေးပါ။',
   'mindmate.summary.allHint': 'ဤစကားဝိုင်းရှိ မက်ဆေ့ဂျ်အားလုံးကို အကျဉ်းချုပ်ပါ။',
   'mindmate.summary.sinceHint': 'နောက်ဆုံးမိနစ်ထုတ်ပြန်ကတည်းက စုစည်းထားသော မက်ဆေ့ဂျ်အသစ်များသာ',
   'mindmate.summary.highlightsHint': 'စုစည်းထားသော စာများကိုသာ မရှိမဖြစ်အဖြစ် သတ်မှတ်ထားသည်။',
   'mindmate.summary.partHint': 'သင်ပါဝင်လိုသော မက်ဆေ့ချ်များကို ကိုယ်တိုင်ရွေးချယ်ပါ။',
   'mindmate.summary.previewTitle': 'မိနစ်များကို အစမ်းကြည့်ရှုပါ။',
-  'mindmate.summary.previewHint': 'ကော်လံတစ်ခုစီကို တည်းဖြတ်ရန် နှိပ်နိုင်ပြီး အပြောင်းအလဲများ ပြုလုပ်ပြီးနောက် ဦးတည်ရာကို ရွေးချယ်ပါ။',
+  'mindmate.summary.previewHint':
+    'ကော်လံတစ်ခုစီကို တည်းဖြတ်ရန် နှိပ်နိုင်ပြီး အပြောင်းအလဲများ ပြုလုပ်ပြီးနောက် ဦးတည်ရာကို ရွေးချယ်ပါ။',
   'mindmate.summary.covered': 'လွှမ်းခြုံချိန်',
   'mindmate.summary.range': 'အတိုင်းအတာ',
   'mindmate.summary.edit': 'တည်းဖြတ်ပါ။',
@@ -743,12 +809,15 @@ export default {
   'mindmate.summary.host': 'အိမ်ရှင်',
   'mindmate.summary.shareShort': 'မျှဝေပါ။',
   'mindmate.summary.export': 'တင်ပို့ခြင်း။',
-  'mindmate.summary.prompt': 'ကောက်ချက်ချမှု၊ သဘောထားကွဲလွဲမှုများနှင့် လုပ်ဆောင်စရာများ အပါအဝင် အောက်ဖော်ပြပါ ဆွေးနွေးမှုမှတ်စုများအပေါ် အခြေခံ၍ စကားဝိုင်း၏ အကျဉ်းချုပ်ကို ရေးပါ။ အကျဉ်းချုပ် စာသားသာ ထွက်သည်။',
+  'mindmate.summary.prompt':
+    'ကောက်ချက်ချမှု၊ သဘောထားကွဲလွဲမှုများနှင့် လုပ်ဆောင်စရာများ အပါအဝင် အောက်ဖော်ပြပါ ဆွေးနွေးမှုမှတ်စုများအပေါ် အခြေခံ၍ စကားဝိုင်း၏ အကျဉ်းချုပ်ကို ရေးပါ။ အကျဉ်းချုပ် စာသားသာ ထွက်သည်။',
   'mindmate.composer.summary': 'စကားဝိုင်းအကျဉ်းချုပ်',
   'mindmate.composer.mindgraphPrompt': 'ကျေးဇူးပြု၍ ဤဆွေးနွေးချက်ကို စိတ်မြေပုံအဖြစ် စုစည်းပါ။',
-  'mindmate.composer.summaryPrompt': 'ကျေးဇူးပြု၍ ယခုအချိန်အထိ သုတေသနကို အကျဉ်းချုပ်ပါ- ကောက်ချက်၊ ကွဲပြားမှုနှင့် လုပ်စရာများ။',
+  'mindmate.composer.summaryPrompt':
+    'ကျေးဇူးပြု၍ ယခုအချိန်အထိ သုတေသနကို အကျဉ်းချုပ်ပါ- ကောက်ချက်၊ ကွဲပြားမှုနှင့် လုပ်စရာများ။',
   'mindmate.composer.trace': 'ပူးပေါင်းဆောင်ရွက်ခြင်း သဲလွန်စခွဲခြမ်းစိတ်ဖြာခြင်း။',
-  'mindmate.composer.tracePrompt': 'ကျေးဇူးပြု၍ ဆွေးနွေးချက်အပေါ် အခြေခံ၍ ယခုအချိန်အထိ ပူးပေါင်းလုပ်ဆောင်သည့် သဲလွန်စခွဲခြမ်းစိတ်ဖြာမှုကို ပြုလုပ်ပါ- လူတိုင်းမျှဝေခဲ့သည့်အရာများ၊ ကွဲပြားမှုများရှိနေသည့်နေရာ၊ အတူတကွတည်ဆောက်ထားသည့် နားလည်မှုများနှင့် မဖြေရှင်းရသေးသည့်ပြဿနာများကို အမှတ်အသားပြုပါ။',
+  'mindmate.composer.tracePrompt':
+    'ကျေးဇူးပြု၍ ဆွေးနွေးချက်အပေါ် အခြေခံ၍ ယခုအချိန်အထိ ပူးပေါင်းလုပ်ဆောင်သည့် သဲလွန်စခွဲခြမ်းစိတ်ဖြာမှုကို ပြုလုပ်ပါ- လူတိုင်းမျှဝေခဲ့သည့်အရာများ၊ ကွဲပြားမှုများရှိနေသည့်နေရာ၊ အတူတကွတည်ဆောက်ထားသည့် နားလည်မှုများနှင့် မဖြေရှင်းရသေးသည့်ပြဿနာများကို အမှတ်အသားပြုပါ။',
   'mindmate.composer.agents': 'အေးဂျင့်',
   'mindmate.composer.plugins': 'ဂင်',
   'mindmate.group.membersAdded': 'နှီးနှောဖလှယ်ပွဲသို့ တက်ရောက်ရန် ဖိတ်ကြားအပ်ပါသည်။',

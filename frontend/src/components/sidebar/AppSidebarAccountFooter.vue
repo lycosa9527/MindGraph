@@ -88,7 +88,7 @@ function handleVoiceNotes(): void {
 
 <template>
   <div
-    class="sidebar-account-footer border-t border-stone-200 relative shrink-0"
+    class="sidebar-account-footer border-t border-stone-100 relative shrink-0"
     :class="{ 'sidebar-account-footer--compact': menuOnly }"
   >
     <!-- Not authenticated: Show login button -->
@@ -202,10 +202,10 @@ function handleVoiceNotes(): void {
         >
           <button
             type="button"
-            class="flex w-full items-center justify-center rounded-xl bg-white p-2.5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_4px_14px_rgba(28,25,23,0.06)] transition-colors hover:bg-amber-50"
+            class="tc-sidebar-collapsed-btn flex w-full items-center justify-center rounded-xl bg-white p-2.5 shadow-[0_1px_2px_rgba(28,25,23,0.05),0_4px_14px_rgba(28,25,23,0.06)] transition-colors hover:bg-amber-50"
             @click="s.openThinkingCoinsUpgrade()"
           >
-            <Coins class="h-4 w-4 text-amber-600" />
+            <Coins class="h-5 w-5 text-amber-600" />
           </button>
         </el-tooltip>
       </div>
@@ -225,23 +225,27 @@ function handleVoiceNotes(): void {
         @visible-change="onUserMenuVisible"
       >
         <div
-          class="user-dropdown-trigger flex items-center justify-between cursor-pointer hover:bg-[#f5f5f4] transition-colors px-4 py-3 w-full"
+          class="user-dropdown-trigger flex items-center justify-between cursor-pointer hover:bg-[#f3f4f6] transition-colors px-3 py-2.5 w-full"
+          :class="{ 'user-dropdown-trigger--collapsed': s.isCollapsed }"
         >
-          <div class="flex items-center min-w-0 flex-1">
+          <div class="user-dropdown-identity flex items-center min-w-0 flex-1">
             <el-badge
               :value="0"
               :hidden="true"
               class="shrink-0"
             >
               <el-avatar
-                :size="40"
+                :size="s.isCollapsed ? 32 : 40"
                 :src="s.userAvatarSrc || undefined"
                 class="bg-stone-200 text-2xl mg-user-avatar-emoji"
               >
                 {{ s.userAvatar }}
               </el-avatar>
             </el-badge>
-            <div class="ml-3 min-w-0 flex-1">
+            <div
+              v-if="!s.isCollapsed"
+              class="ml-3 min-w-0 flex-1"
+            >
               <div class="flex items-center gap-1.5 min-w-0">
                 <div class="text-sm font-medium text-stone-900 truncate leading-tight min-w-0">
                   {{ s.userName }}
@@ -267,7 +271,10 @@ function handleVoiceNotes(): void {
               <SidebarOrgName />
             </div>
           </div>
-          <ChevronDown class="w-4 h-4 text-stone-400 shrink-0 ml-2" />
+          <ChevronDown
+            v-if="!s.isCollapsed"
+            class="w-4 h-4 text-stone-400 shrink-0 ml-2"
+          />
         </div>
         <template #dropdown>
           <el-dropdown-menu class="user-dropdown-menu max-h-[min(420px,70vh)] overflow-y-auto">
@@ -462,6 +469,23 @@ function handleVoiceNotes(): void {
     padding-top: 0.5rem;
     padding-bottom: 0.5rem;
   }
+}
+
+.user-dropdown-trigger--collapsed {
+  justify-content: center;
+  padding: 8px;
+}
+
+.user-dropdown-trigger--collapsed .user-dropdown-identity {
+  flex: none;
+  justify-content: center;
+}
+
+.tc-sidebar-collapsed-btn {
+  appearance: none;
+  border: 0;
+  outline: none;
+  background: #fff;
 }
 
 @media (max-height: 640px) {

@@ -87,6 +87,7 @@ _EXPERT_WRITE = (
 
 _FOLDER_TABLES = (
     "diagram_folders",
+    "library_learning_sheets",
     "mindmate_folders",
     "mindmate_conversation_folders",
     "user_library_demos",

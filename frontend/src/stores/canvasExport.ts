@@ -116,7 +116,8 @@ export const useCanvasExportStore = defineStore('canvasExport', () => {
     format: 'pdf' | 'worksheet_docx' = 'pdf',
     layout?: CanvasExportLayout,
     answerMode?: CanvasExportAnswerMode,
-    comparePair?: CanvasExportOptions['comparePair']
+    comparePair?: CanvasExportOptions['comparePair'],
+    librarySave?: CanvasExportOptions['librarySave']
   ): void {
     setWorksheetTextOptions(worksheetText)
     const nextLayout = layout ?? exportOptions.value.layout
@@ -133,6 +134,7 @@ export const useCanvasExportStore = defineStore('canvasExport', () => {
           answerMode: nextAnswerMode,
           worksheetText,
           comparePair,
+          librarySave,
         },
         worksheetText
       ),

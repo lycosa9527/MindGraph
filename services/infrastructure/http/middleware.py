@@ -219,6 +219,8 @@ def gzip_skips_path(path: str) -> bool:
         return True
     if path.startswith("/api/library/documents/") and "/file" in path:
         return True
+    if path.startswith("/api/library-learning-sheets/") and path.endswith("/file"):
+        return True
     return "/background-files/" in lower and lower.endswith("/preview")
 
 
@@ -643,7 +645,9 @@ async def ensure_pdf_range_support(request: Request, call_next):
     content_type = response.headers.get("Content-Type", "")
     path = request.url.path
 
-    if content_type == "application/pdf" or (path.startswith("/api/library/documents/") and "/file" in path):
+    learning_sheet_file = path.startswith("/api/library-learning-sheets/") and path.endswith("/file")
+    library_document_file = path.startswith("/api/library/documents/") and "/file" in path
+    if content_type == "application/pdf" or library_document_file or learning_sheet_file:
         # Ensure Accept-Ranges is set for range request support
         if "Accept-Ranges" not in response.headers:
             response.headers["Accept-Ranges"] = "bytes"

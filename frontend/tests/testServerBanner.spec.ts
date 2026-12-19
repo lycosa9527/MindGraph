@@ -6,6 +6,7 @@ import {
   localCalendarDayKey,
   markTestServerBannerShownToday,
   shouldShowTestServerBannerOnVisit,
+  shouldShowTestServerWatermark,
 } from '@/utils/testServerBanner'
 
 describe('testServerBanner', () => {
@@ -48,5 +49,12 @@ describe('testServerBanner', () => {
 
     vi.setSystemTime(new Date('2026-07-10T16:05:00Z'))
     expect(shouldShowTestServerBannerOnVisit()).toBe(true)
+  })
+
+  it('hides the watermark on a local run and keeps it on the test host', () => {
+    expect(shouldShowTestServerWatermark(true, 'localhost', true)).toBe(false)
+    expect(shouldShowTestServerWatermark(true, '127.0.0.1', false)).toBe(false)
+    expect(shouldShowTestServerWatermark(true, 'test.example.com', false)).toBe(true)
+    expect(shouldShowTestServerWatermark(false, 'test.example.com', false)).toBe(false)
   })
 })

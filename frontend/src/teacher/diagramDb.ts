@@ -25,6 +25,7 @@ export interface TeacherDiagramRecord {
 export interface TeacherFolderRecord {
   id: string
   name: string
+  style?: string
   sort_order: number
   created_at: string
   updated_at: string

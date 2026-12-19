@@ -398,6 +398,7 @@ export default {
   'mindmate.home.modeDialogue': '開啟對話',
   'mindmate.home.modeSeminar': '群聊研討',
   'mindmate.home.seminarDemoLabel': '示例研討',
+  'mindmate.home.seminarDemoShortLabel': '示',
   'mindmate.seminarDemo.readonly': '教研示例僅供參考，首頁開啟教研會體驗更多功能！',
   'mindmate.home.seminarPlaceholder': '輸入研討主題',
   'mindmate.home.seminarSuggestLabel': '可以這樣開始：',

@@ -5,7 +5,8 @@
 
 export default {
   'aiModel.conceptAiOff': 'Click to enable AI relationship labels (multi-model)',
-  'aiModel.conceptAiOn': 'Engedélyezve: A kapcsolatok húzása és eldobása mesterséges intelligenciát használ a kapcsolatcímkék létrehozásához',
+  'aiModel.conceptAiOn':
+    'Engedélyezve: A kapcsolatok húzása és eldobása mesterséges intelligenciát használ a kapcsolatcímkék létrehozásához',
   'aiModel.enableAi': 'AI engedélyezése',
   'aiModel.label': 'AI modell',
   'aiModel.express': 'gyors',
@@ -24,23 +25,30 @@ export default {
   'aiModel.relationshipsBadge': 'kapcsolat',
   'aiModel.relationshipsTooltip': 'Húzza át a fogalomvonalakat kapcsolatok létrehozásához',
   'aiModel.tabFocusBadge': 'Tabulátor fókusz',
-  'aiModel.tabFocusTooltip': 'Nyomja meg a Tab billentyűt a fókuszkérdés szerkesztése közben; majd használja az alul található számbillentyűket a − / = Alternatív gombbal',
+  'aiModel.tabFocusTooltip':
+    'Nyomja meg a Tab billentyűt a fókuszkérdés szerkesztése közben; majd használja az alul található számbillentyűket a − / = Alternatív gombbal',
   'aiModel.tabFocusQuestionBadge': 'A lapfókusz problémája',
-  'aiModel.conceptMapFocusQuestionTabTooltip': 'Fókuszkérdés kiválasztása vagy szerkesztése során: Nyomja meg a Tab billentyűt az AI-ellenőrzés végrehajtásához (először meg kell írnia egy érdemi tartalmú fókuszkérdést, és be kell jelentkeznie).',
+  'aiModel.conceptMapFocusQuestionTabTooltip':
+    'Fókuszkérdés kiválasztása vagy szerkesztése során: Nyomja meg a Tab billentyűt az AI-ellenőrzés végrehajtásához (először meg kell írnia egy érdemi tartalmú fókuszkérdést, és be kell jelentkeznie).',
   'aiModel.tabContentRecBadge': 'A lapok tartalmi ajánlásai',
   'aiModel.tabRelationshipRecBadge': 'Tab kapcsolati ajánlás',
-  'aiModel.conceptMapConceptTabTooltip': 'Szerkesztési mód (önálló koncepció): Nyomja meg a Tab gombot az alternatív megfogalmazáshoz (a tárgy már meg van írva).',
-  'aiModel.conceptMapRelationshipTabTooltip': 'Szerkesztési mód vagy vezetékes koncepció kiválasztása (kiválasztási mód): Nyomja meg a Tab gombot a kapcsolati címke alternatívákért.',
+  'aiModel.conceptMapConceptTabTooltip':
+    'Szerkesztési mód (önálló koncepció): Nyomja meg a Tab gombot az alternatív megfogalmazáshoz (a tárgy már meg van írva).',
+  'aiModel.conceptMapRelationshipTabTooltip':
+    'Szerkesztési mód vagy vezetékes koncepció kiválasztása (kiválasztási mód): Nyomja meg a Tab gombot a kapcsolati címke alternatívákért.',
   'aiModel.tooltip.clickDeselect': 'Kattintson a kijelölés törléséhez {name}',
   'aiModel.tooltip.clickSelect': 'Kattintson ide a {name} kiválasztásához',
   'aiModel.tooltip.clickSwitch': 'Kattintson a {name} eredményekre váltáshoz',
   'aiModel.tooltip.generating': '{name} Létrehozás...',
   'aiModel.tooltip.modelFailed': '{name} A generálás nem sikerült',
   'aiModel.tooltip.showingResult': 'Jelenleg {name} eredmény látható',
-  'aiModel.hostPickBadgeTooltip': 'A háztulajdonos a modell illusztrált változatát szerkeszti (több modell nézet)',
+  'aiModel.hostPickBadgeTooltip':
+    'A háztulajdonos a modell illusztrált változatát szerkeszti (több modell nézet)',
   'aiModel.hostPickBadgeAria': 'A háztulajdonos a {name} Szerkesztést használja',
-  'autoComplete.conceptMapRealtime': 'A koncepciótérkép valós idejű kapcsolati javaslatokat használ, ezért linkek létrehozásával generáljon kapcsolatokat',
-  'autoComplete.doubleBubbleNeedBothTopics': 'A generálás előtt töltse ki a bal és jobb oldali témát',
+  'autoComplete.conceptMapRealtime':
+    'A koncepciótérkép valós idejű kapcsolati javaslatokat használ, ezért linkek létrehozásával generáljon kapcsolatokat',
+  'autoComplete.doubleBubbleNeedBothTopics':
+    'A generálás előtt töltse ki a bal és jobb oldali témát',
   'autoComplete.doubleBubbleTopicPair': '{left} és {right}',
   'autoComplete.enterTopicFirst': 'Kérjük, először adja meg a tárgy tartalmát',
   'autoComplete.generationFailedRetry': 'A generálás nem sikerült, próbálkozzon újra',
@@ -51,48 +59,65 @@ export default {
   'autoComplete.selectDiagramType': 'Kérjük, válassza ki a diagram típusát',
   'conceptMapPicker.currentFocusQuestion': 'Aktuális fókuszproblémák',
   'conceptMapPicker.currentRootConcept': 'jelenlegi gyökérfogalom',
-  'conceptMapPicker.focusAlternativesHint': 'Alternatív fókuszú kérdések ({pageSize} elem/oldal, erősen adaptív)',
-  'conceptMapPicker.rootAlternativesHint': 'Alternatív gyökérfogalmak ({pageSize} elem/oldal, erősen adaptív)',
-  'conceptMapPicker.suggestionsEmpty': 'Jelenleg nincs alternatíva. A = megnyomásával újabb tételt húzhat.',
+  'conceptMapPicker.focusAlternativesHint':
+    'Alternatív fókuszú kérdések ({pageSize} elem/oldal, erősen adaptív)',
+  'conceptMapPicker.rootAlternativesHint':
+    'Alternatív gyökérfogalmak ({pageSize} elem/oldal, erősen adaptív)',
+  'conceptMapPicker.suggestionsEmpty':
+    'Jelenleg nincs alternatíva. A = megnyomásával újabb tételt húzhat.',
   'focusQuestion.alternativesAria': 'Alternatív fókuszú kérdések',
   'focusQuestion.cannotReadStream': 'A javaslatfolyam nem olvasható',
   'focusQuestion.confirm': 'Erősítse meg és adja meg a vászont',
   'focusQuestion.emptyOwn': '(még nincs beírva)',
-  'focusQuestion.help': 'A fókuszkérdés az a konkrét kérdés, amelyet a fogalomtérkép megkísérel megoldani vagy megválaszolni. Meghatározza a fogalomtérkép tartományát és hatókörét. Például, ha egy fogalomtérképet készít a „vízről”, a fókuszkérdés lehet „Milyen körforgásban zajlik a víz a Földön?” vagy "Mik a víz fizikai tulajdonságai?"',
+  'focusQuestion.help':
+    'A fókuszkérdés az a konkrét kérdés, amelyet a fogalomtérkép megkísérel megoldani vagy megválaszolni. Meghatározza a fogalomtérkép tartományát és hatókörét. Például, ha egy fogalomtérképet készít a „vízről”, a fókuszkérdés lehet „Milyen körforgásban zajlik a víz a Földön?” vagy "Mik a víz fizikai tulajdonságai?"',
   'focusQuestion.loadMoreFailed': 'Nem sikerült többet betölteni',
-  'focusQuestion.loginHint': 'Jelentkezzen be, hogy a mesterséges intelligencia segítségével megvizsgálja a fókuszproblémákat és javaslatokat kapjon. Továbbra is megadhatja először a kérdést, és közvetlenül a vászonra léphet.',
-  'focusQuestion.needValidate': 'Kérjük, először töltse ki a tesztet, vagy válassza az AI kihagyását',
+  'focusQuestion.loginHint':
+    'Jelentkezzen be, hogy a mesterséges intelligencia segítségével megvizsgálja a fókuszproblémákat és javaslatokat kapjon. Továbbra is megadhatja először a kérdést, és közvetlenül a vászonra léphet.',
+  'focusQuestion.needValidate':
+    'Kérjük, először töltse ki a tesztet, vagy válassza az AI kihagyását',
   'focusQuestion.networkError': 'hálózati hiba',
   'focusQuestion.noResult': 'Nincs eredmény',
   'focusQuestion.pagingAria': 'Lapozzon',
   'focusQuestion.passLabel': 'pass',
   'focusQuestion.placeholder': 'Írja be ide a fókuszkérdést…',
   'focusQuestion.skip': 'ugorj át',
-  'focusQuestion.suggestionsEmpty': 'Jelenleg nincs alternatíva. A = megnyomásával újabb tételt húzhat.',
-  'focusQuestion.suggestionsHint': 'Alternatív kérdések (5 kérdés/oldal, - előző oldal = következő oldal; utolsó oldal = több betöltése)',
+  'focusQuestion.suggestionsEmpty':
+    'Jelenleg nincs alternatíva. A = megnyomásával újabb tételt húzhat.',
+  'focusQuestion.suggestionsHint':
+    'Alternatív kérdések (5 kérdés/oldal, - előző oldal = következő oldal; utolsó oldal = több betöltése)',
   'focusQuestion.suggestionsRequestFailed': 'Nem sikerült a javaslatok lekérése',
-  'focusQuestion.title': 'Szabványos minta · Mi az a fókuszkérdés, amelyre ez a fogalomtérkép válaszol?',
+  'focusQuestion.title':
+    'Szabványos minta · Mi az a fókuszkérdés, amelyre ez a fogalomtérkép válaszol?',
   'focusQuestion.tooShort': 'Kérjük, írjon be legalább néhány szót a fókusz kérdésére',
   'focusQuestion.validate': 'AI vizsgálat',
   'focusQuestion.validationRequestFailed': 'Az ellenőrzési kérés sikertelen',
   'focusQuestion.weakLabel': 'sikertelen',
-  'mindmate.backupServerNotice': 'A fő üzenetszerverrel valami gond van, ezért a tartalék szerveren van. Néhány perc múlva térjen vissza a beszélgetésért.',
-  'mindmate.mainServerDownRetry': 'Előfordulhat, hogy a fő üzenetküldő szerver nem érhető el. Kérjük, próbálja újra, és a rendszer automatikusan használja a biztonsági mentési szervert.',
-  'mindmate.backupServerFailed': 'A tartalék szerver szintén nem fejezte be a választ. Kérjük, próbálja újra később.',
+  'mindmate.backupServerNotice':
+    'A fő üzenetszerverrel valami gond van, ezért a tartalék szerveren van. Néhány perc múlva térjen vissza a beszélgetésért.',
+  'mindmate.mainServerDownRetry':
+    'Előfordulhat, hogy a fő üzenetküldő szerver nem érhető el. Kérjük, próbálja újra, és a rendszer automatikusan használja a biztonsági mentési szervert.',
+  'mindmate.backupServerFailed':
+    'A tartalék szerver szintén nem fejezte be a választ. Kérjük, próbálja újra később.',
   'mindmate.networkRetry': 'Hálózati rendellenesség, ellenőrizze a hálózatot, és próbálja újra.',
   'mindmate.replyCutOff': 'A válasz megszakadt, próbálja újra.',
   'mindmate.serviceRetry': 'Ez a kérés nem fejeződött be. Kérjük, próbálja újra.',
   'mindmate.noReply': 'Nem érkezett válasz. Kérjük, próbálja újra.',
-  'mindmate.defaultSuggestion1': 'Milyen kognitív konfliktusokat lehet megtervezni a "Párhuzamok" leckében?',
+  'mindmate.defaultSuggestion1':
+    'Milyen kognitív konfliktusokat lehet megtervezni a "Párhuzamok" leckében?',
   'mindmate.defaultSuggestion10': 'Hogyan végezzünk szituációs tanítást a történelem tanteremben?',
-  'mindmate.defaultSuggestion11': 'Milyen biztonsági kérdésekre kell figyelni a fizikakísérletek tanítása során?',
-  'mindmate.defaultSuggestion12': 'Hogyan készítsünk olyan feladatokat, amelyek megfelelnek a tanulók kognitív szintjének?',
+  'mindmate.defaultSuggestion11':
+    'Milyen biztonsági kérdésekre kell figyelni a fizikakísérletek tanítása során?',
+  'mindmate.defaultSuggestion12':
+    'Hogyan készítsünk olyan feladatokat, amelyek megfelelnek a tanulók kognitív szintjének?',
   'mindmate.defaultSuggestion2': 'Kérem, segítsen létrehozni egy oktatótervet a „Respiration”-hoz.',
   'mindmate.defaultSuggestion3': 'Milyen tévhitei vannak a diákoknak a gravitációról?',
   'mindmate.defaultSuggestion4': 'Hogyan tervezzünk hatékony csoportos kooperatív tanulási órát?',
   'mindmate.defaultSuggestion5': 'Hogyan lehet javítani a tanulók tudományos kutatási képességeit?',
-  'mindmate.defaultSuggestion6': 'Milyen innovatív módszerek vannak az általános iskolai kínai olvasástanításhoz?',
-  'mindmate.defaultSuggestion7': 'Hogyan kapcsoljuk össze a matematikai fogalmak tanítását az élet valóságával?',
+  'mindmate.defaultSuggestion6':
+    'Milyen innovatív módszerek vannak az általános iskolai kínai olvasástanításhoz?',
+  'mindmate.defaultSuggestion7':
+    'Hogyan kapcsoljuk össze a matematikai fogalmak tanítását az élet valóságával?',
   'mindmate.defaultSuggestion8': 'Hogyan fejleszthető a tanulók kritikai gondolkodási készsége?',
   'mindmate.defaultSuggestion9': 'Milyen hatékony stratégiák vannak az angol hallgatás tanítására?',
   'mindmate.canvasSuggestion1': 'Hogyan tanítsd meg ezt a diagramot a diákoknak?',
@@ -105,10 +130,12 @@ export default {
   'mindmate.input.attachFile': 'Töltsön fel képeket, Word, PDF vagy PPT',
   'mindmate.input.dropHint': 'Fájl feltöltéséhez engedje el',
   'mindmate.input.unsupportedFile': 'Csak a képeket, Word, PDF vagy PPT támogatja',
-  'mindmate.input.docNotSupported': 'A .doc formátum még nem támogatott. Kérjük, a feltöltés előtt konvertálja a fájlt .docx formátumba.',
+  'mindmate.input.docNotSupported':
+    'A .doc formátum még nem támogatott. Kérjük, a feltöltés előtt konvertálja a fájlt .docx formátumba.',
   'mindmate.input.fileTooLarge': 'A fájl túl nagy, a maximális méret {limit}MB',
   'mindmate.input.placeholder': 'Kérjük, adja meg kérdését',
-  'mindmate.input.canvasPlaceholder': 'Ha kérdéseket tesz fel az ikonokkal kapcsolatban, kérjük, váltson a „Befoglalás” ikon információira.',
+  'mindmate.input.canvasPlaceholder':
+    'Ha kérdéseket tesz fel az ikonokkal kapcsolatban, kérjük, váltson a „Befoglalás” ikon információira.',
   'mindmate.newChat': 'Új beszélgetés',
   'mindmate.goHome': 'Vissza a MindMate kezdőlapjára',
   'mindmate.otherModules': 'Egyéb funkcionális modulok',
@@ -121,16 +148,26 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'Ez egy diagram.',
-  'mindmate.diagramContext.purpose.circle_map': 'A kördiagramokat a központi szó körüli asszociációk kialakítására használják.',
-  'mindmate.diagramContext.purpose.bubble_map': 'A buborékdiagramok egy objektum jellemzőinek leírására szolgálnak.',
-  'mindmate.diagramContext.purpose.double_bubble_map': 'A dupla buborékos diagramok két dolog közötti hasonlóságok és különbségek összehasonlítására szolgálnak.',
-  'mindmate.diagramContext.purpose.tree_map': 'A fa diagramok a dolgok egy kritérium szerinti osztályozására szolgálnak.',
-  'mindmate.diagramContext.purpose.brace_map': 'A zárójeles diagramok segítségével az egészet részekre bontják.',
-  'mindmate.diagramContext.purpose.flow_map': 'A folyamatábrák a folyamat lépéseinek egymás utáni felsorolására szolgálnak.',
-  'mindmate.diagramContext.purpose.multi_flow_map': 'Egy esemény okainak és következményeinek elemzésére összetett folyamatábrákat használnak.',
-  'mindmate.diagramContext.purpose.bridge_map': 'Egy híddiagramot használnak a kapcsolat bemutatására analógiák halmazának segítségével.',
-  'mindmate.diagramContext.purpose.concept_map': 'A fogalomtérképek a fogalmak és a fogalmak közötti kapcsolatok tudásstruktúrákba rendezésére szolgálnak.',
-  'mindmate.diagramContext.purpose.mindmap': 'A gondolattérképeket arra használják, hogy kiterjesszék a központi témát.',
+  'mindmate.diagramContext.purpose.circle_map':
+    'A kördiagramokat a központi szó körüli asszociációk kialakítására használják.',
+  'mindmate.diagramContext.purpose.bubble_map':
+    'A buborékdiagramok egy objektum jellemzőinek leírására szolgálnak.',
+  'mindmate.diagramContext.purpose.double_bubble_map':
+    'A dupla buborékos diagramok két dolog közötti hasonlóságok és különbségek összehasonlítására szolgálnak.',
+  'mindmate.diagramContext.purpose.tree_map':
+    'A fa diagramok a dolgok egy kritérium szerinti osztályozására szolgálnak.',
+  'mindmate.diagramContext.purpose.brace_map':
+    'A zárójeles diagramok segítségével az egészet részekre bontják.',
+  'mindmate.diagramContext.purpose.flow_map':
+    'A folyamatábrák a folyamat lépéseinek egymás utáni felsorolására szolgálnak.',
+  'mindmate.diagramContext.purpose.multi_flow_map':
+    'Egy esemény okainak és következményeinek elemzésére összetett folyamatábrákat használnak.',
+  'mindmate.diagramContext.purpose.bridge_map':
+    'Egy híddiagramot használnak a kapcsolat bemutatására analógiák halmazának segítségével.',
+  'mindmate.diagramContext.purpose.concept_map':
+    'A fogalomtérképek a fogalmak és a fogalmak közötti kapcsolatok tudásstruktúrákba rendezésére szolgálnak.',
+  'mindmate.diagramContext.purpose.mindmap':
+    'A gondolattérképeket arra használják, hogy kiterjesszék a központi témát.',
   'mindmate.diagramContext.field.center': 'Központi szó: {text}',
   'mindmate.diagramContext.field.topic': 'Tárgy: {text}',
   'mindmate.diagramContext.field.whole': 'Összességében: {text}',
@@ -159,14 +196,20 @@ export default {
   'mindmate.pluginDownload': 'Telepítse a böngésző beépülő modulját',
   'mindmate.openInCanvas': 'Szerkesztés vásznon',
   'mindmate.openCanvasFailed': 'A térkép nem nyitható meg a vásznon.',
-  'mindmate.openCanvasLoginRequired': 'Kérjük, először jelentkezzen be, mielőtt megnyitná a térképet a vásznon.',
-  'mindmate.openCanvasNoLibraryId': 'A térkép nem lett elmentve a galériába. Kérjük, először jelentkezzen be, és próbálja újra.',
-  'mindmate.openCanvasSaveRetry': 'A térképet nem sikerült automatikusan elmenteni a galériába. Kérjük, regenerálja; ha továbbra is sikertelen, forduljon a rendszergazdához.',
+  'mindmate.openCanvasLoginRequired':
+    'Kérjük, először jelentkezzen be, mielőtt megnyitná a térképet a vásznon.',
+  'mindmate.openCanvasNoLibraryId':
+    'A térkép nem lett elmentve a galériába. Kérjük, először jelentkezzen be, és próbálja újra.',
+  'mindmate.openCanvasSaveRetry':
+    'A térképet nem sikerült automatikusan elmenteni a galériába. Kérjük, regenerálja; ha továbbra is sikertelen, forduljon a rendszergazdához.',
   'mindmate.openCanvasSwitchTitle': 'Térkép váltása',
-  'mindmate.openCanvasSwitchBody': 'Megnyitja a „{target}” fájlt vásznon? Az aktuális vászon a következő: "{current}". Az aktuális vászon nem mentett módosításai elveszhetnek.',
+  'mindmate.openCanvasSwitchBody':
+    'Megnyitja a „{target}” fájlt vásznon? Az aktuális vászon a következő: "{current}". Az aktuális vászon nem mentett módosításai elveszhetnek.',
   'mindmate.openCanvasSwitchOk': 'Nyitott',
-  'mindmate.diagramLibraryFull': 'A galéria megtelt, kérjük, törölje a régi képeket és próbálja újra.',
-  'mindmate.diagramPreviewExpired': 'Az ideiglenes előnézeti kép törlődött a böngésző gyorsítótárából. Kattintson erre az értesítésre vagy lent a „Szerkesztés a Canvasban” lehetőségre a térkép megnyitásához.',
+  'mindmate.diagramLibraryFull':
+    'A galéria megtelt, kérjük, törölje a régi képeket és próbálja újra.',
+  'mindmate.diagramPreviewExpired':
+    'Az ideiglenes előnézeti kép törlődött a böngésző gyorsítótárából. Kattintson erre az értesítésre vagy lent a „Szerkesztés a Canvasban” lehetőségre a térkép megnyitásához.',
   'mindmate.tooltip.copy': 'másolat',
   'mindmate.tooltip.dislike': 'lépj tovább',
   'mindmate.tooltip.edit': 'szerkeszteni',
@@ -175,24 +218,32 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'részesedés',
   'mindmate.exportWordTemplate': 'Word-sablon exportálása',
-  'mindmate.tooltip.exportWordTemplate': 'Exportálás a Pekingi Normál Egyetem gondolkodásfejlesztési tantermi tanítási sablonja szerint',
+  'mindmate.tooltip.exportWordTemplate':
+    'Exportálás a Pekingi Normál Egyetem gondolkodásfejlesztési tantermi tanítási sablonja szerint',
   'mindmate.exportWordTemplateOk': 'Az Instructional Design Word exportálása megtörtént',
-  'mindmate.exportWordTemplateStarted': 'Oktatási tervezés A Word generálása folyamatban van, és a befejezés után automatikusan letöltődik (elhagyhatja ezt az oldalt)',
+  'mindmate.exportWordTemplateStarted':
+    'Oktatási tervezés A Word generálása folyamatban van, és a befejezés után automatikusan letöltődik (elhagyhatja ezt az oldalt)',
   'mindmate.exportWordTemplateFail': 'Nem sikerült exportálni a Word-sablont, próbálkozzon újra',
   'mindmate.exportWordTemplateFailNotFlagged': 'Ez a válasz nem exportálható Word-sablonként',
-  'mindmate.exportWordTemplateFailTooLarge': 'Az oktatási tervtartalom túl hosszú, és nem exportálható',
-  'mindmate.exportWordTemplateFailNetwork': 'Hálózati rendellenesség, a Word letöltése nem fejeződött be, próbálkozzon újra',
-  'mindmate.exportWordTemplateFailServer': 'A szerver nem tudta generálni a Word-öt. Kérjük, próbálja újra később.',
+  'mindmate.exportWordTemplateFailTooLarge':
+    'Az oktatási tervtartalom túl hosszú, és nem exportálható',
+  'mindmate.exportWordTemplateFailNetwork':
+    'Hálózati rendellenesség, a Word letöltése nem fejeződött be, próbálkozzon újra',
+  'mindmate.exportWordTemplateFailServer':
+    'A szerver nem tudta generálni a Word-öt. Kérjük, próbálja újra később.',
   'mindmate.convertToDocument': 'Konvertálás dokumentummá',
-  'mindmate.tooltip.convertToDocument': 'Mentse el ezt a választ Word néven, és foglalja bele a kutatási termékekbe',
+  'mindmate.tooltip.convertToDocument':
+    'Mentse el ezt a választ Word néven, és foglalja bele a kutatási termékekbe',
   'mindmate.convertToDocumentOk': 'Már bekerült termékek',
   'mindmate.untitled': 'névtelen munkamenet',
   'mindmate.greetMorning': 'Jó reggelt tanár {name}',
   'mindmate.greetAfternoon': 'Jó napot, tanár {name}',
   'mindmate.greetEvening': 'Jó estét, tanár {name}',
   'mindmate.welcomeLead': '{agentName} vagyok, az Ön gondolkodó oktató és kutató partnere',
-  'mindmate.welcome': '{username} Hello! {agentName} vagyok, az Ön gondolkodó oktató- és kutatópartnere',
-  'mindmate.welcomeSubtitle': 'Az AI virtuális oktatási és kutatási asszisztensi platform bármikor és bárhol ösztönzi a gondolkodást',
+  'mindmate.welcome':
+    '{username} Hello! {agentName} vagyok, az Ön gondolkodó oktató- és kutatópartnere',
+  'mindmate.welcomeSubtitle':
+    'Az AI virtuális oktatási és kutatási asszisztensi platform bármikor és bárhol ösztönzi a gondolkodást',
   'aiBrainstorm.bridgeAnalogy': 'analógia szavak',
   'aiBrainstorm.bridgeSource': 'eredeti szó',
   'aiBrainstorm.cancel': 'Mégsem',
@@ -203,15 +254,19 @@ export default {
   'aiBrainstorm.error.couldNotGenerateBranches': 'Nem sikerült létrehozni az ágat',
   'aiBrainstorm.error.createDiagramFirst': 'Kérjük, először hozzon létre egy ikont',
   'aiBrainstorm.error.enterTopicText': 'Kérjük, írjon be szöveget a téma csomópontjához',
-  'aiBrainstorm.error.replacePlaceholder': 'Adjon meg egy valós témát az alapértelmezett helyőrző szöveg helyére',
+  'aiBrainstorm.error.replacePlaceholder':
+    'Adjon meg egy valós témát az alapértelmezett helyőrző szöveg helyére',
   'aiBrainstorm.fallbackTopicA': 'A téma',
   'aiBrainstorm.fallbackTopicB': 'B téma',
   'aiBrainstorm.finish': 'Befejezés',
   'aiBrainstorm.generatingIdeas': 'Ötletek generálása...',
   'aiBrainstorm.generatingProgress': 'Létrehozás... {count} érkezett',
-  'aiBrainstorm.helpDimension': 'Csak 1 dimenzió választható ki, a folytatáshoz kattintson a "Tovább" gombra.',
-  'aiBrainstorm.helpFinish': 'Kattintson a csomópont kiválasztásához. A kijelölés befejezése után kattintson a lenti "Befejezés" gombra, hogy hozzáadja az ikonhoz.',
-  'aiBrainstorm.helpNext': 'Válassza ki a csomópontot, és kattintson a "Next" gombra a következő szakasz csomópontjának létrehozásához.',
+  'aiBrainstorm.helpDimension':
+    'Csak 1 dimenzió választható ki, a folytatáshoz kattintson a "Tovább" gombra.',
+  'aiBrainstorm.helpFinish':
+    'Kattintson a csomópont kiválasztásához. A kijelölés befejezése után kattintson a lenti "Befejezés" gombra, hogy hozzáadja az ikonhoz.',
+  'aiBrainstorm.helpNext':
+    'Válassza ki a csomópontot, és kattintson a "Next" gombra a következő szakasz csomópontjának létrehozásához.',
   'aiBrainstorm.history.replaceAddNodes': 'Csomópontok cseréje/hozzáadása',
   'aiBrainstorm.loadMore': 'töltsön be többet',
   'aiBrainstorm.next': 'Következő lépés',
@@ -233,7 +288,8 @@ export default {
   'panels.property.nodeTextPlaceholder': 'csomópont szövege',
   'panels.property.nodesSelected': 'csomópontok kiválasztva',
   'panels.property.selectNode': 'Jelöljön ki egy csomópontot a tulajdonságok szerkesztéséhez',
-  'panels.property.selectSingle': 'Jelöljön ki egyetlen csomópontot a tulajdonságok szerkesztéséhez',
+  'panels.property.selectSingle':
+    'Jelöljön ki egyetlen csomópontot a tulajdonságok szerkesztéséhez',
   'panels.property.text': 'szöveg',
   'panels.property.textColor': 'szöveg színe',
   'panels.share.clickToggle': 'Kattintson az üzenetre a kiválasztott állapot váltásához',
@@ -268,7 +324,8 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'gondolattérkép',
   'rootConceptModal.addBranchAria': 'ág hozzáadása',
   'rootConceptModal.addBranchTooltip': 'Adjon hozzá tudáságat (ne ismételje meg a meglévőket)',
-  'rootConceptModal.helpFooter': 'Minden lap egy tudáságnak felel meg; A fogalmak a diagram gyökérfogalmaival és más ágaival keresztbe kapcsolhatók. A vászonra húzva automatikusan a gyökérkoncepcióhoz kapcsolódik.',
+  'rootConceptModal.helpFooter':
+    'Minden lap egy tudáságnak felel meg; A fogalmak a diagram gyökérfogalmaival és más ágaival keresztbe kapcsolhatók. A vászonra húzva automatikusan a gyökérkoncepcióhoz kapcsolódik.',
   'rootConceptModal.splittingLoading': 'Ismeretek elágazása és fogalmak generálása...',
   'rootConceptModal.tabTitleRoot': 'Gyökér koncepció: {text}',
   'rootConceptModal.title': 'gyökér fogalom',
@@ -278,7 +335,8 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'Csatlakozzon egy egyetemi szemináriumhoz',
   'mindmate.collabJoinPublicSeminar': 'Csatlakozzon egy nyilvános szemináriumhoz',
   'mindmate.collabStartSession': 'Indítson el egy szemináriumot',
-  'mindmate.collabStartSessionHint': 'Válasszon egyet a történelmi beszélgetések közül, és válasszon az egyetemen vagy a nyilvános területek között.',
+  'mindmate.collabStartSessionHint':
+    'Válasszon egyet a történelmi beszélgetések közül, és válasszon az egyetemen vagy a nyilvános területek között.',
   'mindmate.collabStartSessionScope': 'A szeminárium hatóköre',
   'mindmate.collabStartSessionOrg': 'Az egyetemen',
   'mindmate.collabStartSessionPublic': 'nyilvános',
@@ -288,7 +346,8 @@ export default {
   'mindmate.collabLaunchOrg': 'Oktatói és kutatói találkozót indított az egyetemen',
   'mindmate.collabLaunchNetwork': 'Nyilvános oktatási és kutatási konferencia indítása',
   'mindmate.collabLaunchTooltip': 'Oktatói és kutatói értekezlet kezdeményezése',
-  'mindmate.collabLaunchHistoryHint': 'Az aktuális beszélgetést a rendszer csoportos csevegési előzményekként rögzíti, és a tagok láthatják.',
+  'mindmate.collabLaunchHistoryHint':
+    'Az aktuális beszélgetést a rendszer csoportos csevegési előzményekként rögzíti, és a tagok láthatják.',
   'mindmate.collabChatroomBadge': 'Oktatási és kutatási konferencia modell',
   'mindmate.collabSeminarOrg': 'Oktatói és kutatói találkozó az egyetemen',
   'mindmate.collabSeminarPublic': 'közoktatási és kutatói egyesület',
@@ -308,21 +367,27 @@ export default {
   'mindmate.seminarConsentAgree': 'Hozzájárul a csatlakozáshoz',
   'mindmate.seminarConsentDecline': 'Még nem csatlakozik',
   'mindmate.collabPokeSomeone': 'kolléga',
-  'mindmate.collabPokeSent': 'Ha rákattint, emlékeztetőt kap, amikor a másik fél online csatlakozik.',
-  'mindmate.collabPokeOffline': 'A másik fél jelenleg nem online. Kísérlet történt emlékeztető küldésére.',
+  'mindmate.collabPokeSent':
+    'Ha rákattint, emlékeztetőt kap, amikor a másik fél online csatlakozik.',
+  'mindmate.collabPokeOffline':
+    'A másik fél jelenleg nem online. Kísérlet történt emlékeztető küldésére.',
   'mindmate.collabPokeFailed': 'Nem sikerült beszúrni. Kérjük, próbálja újra később',
-  'mindmate.collabInputPlaceholder': 'Küldjön üzenetet, vagy tegyen fel kérdést az MI-nek a {\'@\'}MindMate segítségével…',
+  'mindmate.collabInputPlaceholder':
+    "Küldjön üzenetet, vagy tegyen fel kérdést az MI-nek a {'@'}MindMate segítségével…",
   'mindmate.collabRecipientTabsLabel': 'üzenet objektum',
   'mindmate.collabRecipientAll': 'mindenki',
   'mindmate.collabInputPlaceholderMindmate': 'Tegye fel az AI-kérdéseket…',
   'mindmate.collabInputPlaceholderAll': 'Üzenet küldése, csak a tanárok láthatják…',
-  'mindmate.collabInputPlaceholderSeminar': 'Küldj üzenetet vagy {\'@\'}{agentName}',
-  'mindmate.collabInputHint': 'A hétköznapi üzeneteket csak a tanárok láthatják; {\'@\'}A MindMate mesterséges intelligencia válaszokat indít el (ugyanaz a beszélgetési kontextus)',
+  'mindmate.collabInputPlaceholderSeminar': "Küldj üzenetet vagy {'@'}{agentName}",
+  'mindmate.collabInputHint':
+    "A hétköznapi üzeneteket csak a tanárok láthatják; {'@'}A MindMate mesterséges intelligencia válaszokat indít el (ugyanaz a beszélgetési kontextus)",
   'mindmate.collabSharedPanelTitle': 'Csatlakozzon az oktatói és kutatói egyesülethez',
-  'mindmate.collabSharedCodeHint': 'Írja be a meghívó kódját (xxx-xxx), hogy csatlakozzon a másik fél MindMate szemináriumához.',
+  'mindmate.collabSharedCodeHint':
+    'Írja be a meghívó kódját (xxx-xxx), hogy csatlakozzon a másik fél MindMate szemináriumához.',
   'mindmate.collabStartOrg': 'Kezdeményezz egy szobát az egyetemen',
   'mindmate.collabStartNetwork': 'Meghívókódok kezdeményezése és megosztása',
-  'mindmate.collabJoinByCode': 'Adja meg a 6 számjegyű meghívó kódot, hogy csatlakozzon a megosztott MindMate szobához.',
+  'mindmate.collabJoinByCode':
+    'Adja meg a 6 számjegyű meghívó kódot, hogy csatlakozzon a megosztott MindMate szobához.',
   'mindmate.collabParticipants': 'emberek online',
   'mindmate.collabNoOrgSessions': 'Jelenleg nincs aktív szoba az egyetemen',
   'mindmate.collabStarted': 'Együttműködési szoba létrejött',
@@ -338,7 +403,8 @@ export default {
   'mindmate.collabRoomClosing': 'Az előadó befejezi a szemináriumot…',
   'mindmate.collabConnectionDenied': 'Nem lehet csatlakozni ehhez a szemináriumhoz.',
   'mindmate.collabConnectionAuthFailed': 'A bejelentkezés lejárt, kérjük jelentkezzen be újra.',
-  'mindmate.collabConnectionLimit': 'Túl sok kapcsolat. Kérjük, zárja be a többi fület, és próbálja újra.',
+  'mindmate.collabConnectionLimit':
+    'Túl sok kapcsolat. Kérjük, zárja be a többi fület, és próbálja újra.',
   'mindmate.collabDuplicateTab': 'Ez a szeminárium egy másik lapon nyílik meg',
   'mindmate.collabStreamAborted': 'A válasz megszakadt',
   'mindmate.collabMindmateResponding': 'MindMate válaszol, kérjük, várjon.',
@@ -352,10 +418,12 @@ export default {
   'mindmate.collabConnectionLost': 'A szemináriumhoz való kapcsolat megszakadt',
   'mindmate.collabConnectionClosed': 'kapcsolat zárva',
   'mindmate.collabConnectionClosedReason': 'Szemináriumi kapcsolat lezárva: {reason}',
-  'mindmate.collabReconnectFailed': 'Nem lehet újra csatlakozni a szemináriumhoz. Kérjük, frissítse az oldalt, és próbálja újra',
+  'mindmate.collabReconnectFailed':
+    'Nem lehet újra csatlakozni a szemináriumhoz. Kérjük, frissítse az oldalt, és próbálja újra',
   'mindmate.collabErrorRoomClosed': 'A szeminárium véget ért, és az üzenetet nem küldték el',
   'mindmate.collabErrorRateLimit': 'Túl gyorsan küldték el, próbálja újra később',
-  'mindmate.collabErrorContentTooLong': 'Az üzenet túl hosszú, kérjük, rövidítse le, és próbálja újra.',
+  'mindmate.collabErrorContentTooLong':
+    'Az üzenet túl hosszú, kérjük, rövidítse le, és próbálja újra.',
   'mindmate.collabErrorMessageTooLarge': 'Az üzenet túl nagy, és nem küldhető el',
   'mindmate.collabErrorDify': 'Az AI válasz sikertelen, kérjük, próbálja újra később',
   'mindmate.collabErrorInvalidPayload': 'Érvénytelen üzenetformátum',
@@ -377,7 +445,8 @@ export default {
   'mindmate.collabSavedRenamed': 'átnevezték',
   'mindmate.collabSavedRenameFailed': 'Az átnevezés sikertelen, próbálkozzon újra később',
   'mindmate.collabSavedDeleteTitle': 'Szeminárium törlése',
-  'mindmate.collabSavedDeleteConfirm': 'Biztosan törli ezt a szemináriumot? Ez a művelet nem vonható vissza.',
+  'mindmate.collabSavedDeleteConfirm':
+    'Biztosan törli ezt a szemináriumot? Ez a művelet nem vonható vissza.',
   'mindmate.collabSavedDeleted': 'Törölve',
   'mindmate.collabSavedDeleteFailed': 'A törlés nem sikerült, kérjük, próbálja újra később',
   'mindmate.collabSavedPinFailed': 'Nem sikerült frissíteni a PIN-kódot, próbálkozzon újra később.',
@@ -388,7 +457,9 @@ export default {
   'mindmate.home.modeDialogue': 'Indítson el egy beszélgetést',
   'mindmate.home.modeSeminar': 'Csoportos chat beszélgetés',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
-  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.home.seminarDemoShortLabel': 'Demo',
+  'mindmate.seminarDemo.readonly':
+    'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Adja meg a szeminárium témáját',
   'mindmate.home.seminarSuggestLabel': 'Kezdheti így:',
   'mindmate.home.seminarSuggestStart': 'Kezdeményezze az egyetemi oktatást és kutatást',
@@ -414,8 +485,10 @@ export default {
   'mindmate.home.brief.participants': 'Résztvevők',
   'mindmate.home.brief.visibilityOrg': 'Oktatás és kutatás az egyetemen',
   'mindmate.home.brief.visibilityNetwork': 'Iskolákon átívelő oktatás és kutatás',
-  'mindmate.home.brief.orgHint': 'Az iskola tagjainak nem kell beleegyezniük. Bekapcsolás után közvetlenül megjelennek egymás történelemtanításában és kutatásában.',
-  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint':
+    'Az iskola tagjainak nem kell beleegyezniük. Bekapcsolás után közvetlenül megjelennek egymás történelemtanításában és kutatásában.',
+  'mindmate.home.brief.networkHint':
+    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'Még nincs szerepkiosztás',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'Nincsenek megfelelő emberek',
@@ -434,16 +507,22 @@ export default {
   'mindmate.home.brief.orgSearch': 'Szervezet keresése',
   'mindmate.home.brief.orgSelectAll': 'Válassza ki az összeset',
   'mindmate.home.brief.orgClearAll': 'Világos',
-  'mindmate.home.brief.orgInviteHint': 'Szűrje át a többi szervezetet, jelölje be a tanári meghívó négyzetet, és csatlakozzon, miután a másik fél beleegyezik.',
-  'mindmate.home.brief.orgListEmpty': 'Jelenleg nincs szűrendő szervezet. Kérjük, próbálja újra később.',
-  'mindmate.home.brief.phoneInviteHint': 'Írja be a másik fél regisztrált mobiltelefonszámát a kereséshez és a meghívó ellenőrzéséhez. A másik fél beleegyezik a csatlakozásba.',
-  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.orgInviteHint':
+    'Szűrje át a többi szervezetet, jelölje be a tanári meghívó négyzetet, és csatlakozzon, miután a másik fél beleegyezik.',
+  'mindmate.home.brief.orgListEmpty':
+    'Jelenleg nincs szűrendő szervezet. Kérjük, próbálja újra később.',
+  'mindmate.home.brief.phoneInviteHint':
+    'Írja be a másik fél regisztrált mobiltelefonszámát a kereséshez és a meghívó ellenőrzéséhez. A másik fél beleegyezik a csatlakozásba.',
+  'mindmate.home.brief.inviteCodeHint':
+    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'Meghívó kód létrehozása',
   'mindmate.home.brief.inviteCodeRefresh': 'Cserélj másikat',
   'mindmate.home.brief.inviteCopyMessage': 'Másolja a meghívó szövegét',
-  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText':
+    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'A meghívó szövege másolva',
-  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart':
+    'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'Válassza ki a tagokat',
   'mindmate.home.brief.memberSelected': '{count} selected',
   'mindmate.home.brief.memberSelectedEmpty': 'Válassza ki a meghívni kívánt tagokat a bal oldalon',
@@ -453,14 +532,16 @@ export default {
   'mindmate.home.brief.phoneAdd': 'Hozzáadás',
   'mindmate.home.brief.phoneAdded': 'Hozzáadva',
   'mindmate.home.brief.phoneEmpty': 'A mobiltelefonszámnak megfelelő fiók nem található',
-  'mindmate.home.brief.phoneInvalid': 'Kérjük, adjon meg egy érvényes 11 számjegyű mobiltelefonszámot',
+  'mindmate.home.brief.phoneInvalid':
+    'Kérjük, adjon meg egy érvényes 11 számjegyű mobiltelefonszámot',
   'mindmate.home.brief.phoneError': 'A keresés sikertelen, próbálja újra később',
   'mindmate.home.brief.phoneNoOrg': 'Nem iratkoztak be az iskolába',
   'mindmate.home.brief.pendingConsent': 'Várja meg, amíg a másik fél beleegyezik',
   'mindmate.home.brief.roleAssign': 'Szerepkiosztás',
   'mindmate.home.brief.role.leader': 'Csapatvezető',
   'mindmate.home.brief.transferLeaderTitle': 'Csapatvezető áthelyezése',
-  'mindmate.home.brief.transferLeaderConfirm': 'Megerősíti, hogy áthelyezi a csapatvezetőt a „{name}” címre? Az átvitelt követően elveszíti a szemináriumok befejezésének, a szerepek megváltoztatásának és a tagok eltávolításának jogát.',
+  'mindmate.home.brief.transferLeaderConfirm':
+    'Megerősíti, hogy áthelyezi a csapatvezetőt a „{name}” címre? Az átvitelt követően elveszíti a szemináriumok befejezésének, a szerepek megváltoztatásának és a tagok eltávolításának jogát.',
   'mindmate.home.brief.role.leadPrep': 'fő tartalék személy',
   'mindmate.home.brief.role.coPrep': 'Támogató',
   'mindmate.home.brief.role.expert': 'szakértő',
@@ -475,7 +556,8 @@ export default {
   'mindmate.home.brief.resources': 'Erőforrás előkészítés',
   'mindmate.home.brief.optional': 'Választható',
   'mindmate.home.brief.more': 'További beállítások',
-  'mindmate.home.brief.resourceHint': 'Feltölthet dokumentumokat vagy képeket, például tananyagokat, elméleti anyagokat, esetanyagokat stb.',
+  'mindmate.home.brief.resourceHint':
+    'Feltölthet dokumentumokat vagy képeket, például tananyagokat, elméleti anyagokat, esetanyagokat stb.',
   'mindmate.home.brief.upload': 'Fájlok feltöltése',
   'mindmate.home.brief.skipResources': 'Még nem tölt fel',
   'mindmate.home.brief.open': 'Kezdje el az oktatást és a kutatást',
@@ -484,11 +566,13 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'Kérjük, először töltse ki: {parts}',
   'mindmate.home.memberDialogTitle': 'Válassza ki a résztvevő tanárokat',
-  'mindmate.home.memberDialogHint': 'A kollégák kiválasztása után hozzon létre egy oktatói és kutatócsoportot, és hívja meg őket ezen az egyetemi szemináriumon.',
+  'mindmate.home.memberDialogHint':
+    'A kollégák kiválasztása után hozzon létre egy oktatói és kutatócsoportot, és hívja meg őket ezen az egyetemi szemináriumon.',
   'mindmate.home.memberDialogConfirm': 'Hozz létre egy oktatási és kutatócsoportot',
   'mindmate.home.memberDialogEmpty': 'Nincsenek meghívandó kollégák',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint':
+    'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'Hozzáadás',
   'mindmate.home.groupInfo': 'Csoportinformációk',
   'mindmate.taskPane.members': 'tag',
@@ -499,7 +583,8 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'Tagok keresése',
   'mindmate.highlights.title': 'A csoport lényege',
-  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint':
+    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'Csoportesszencia még nincs',
   'mindmate.highlights.pin': 'Állítsa be esszenciának',
   'mindmate.highlights.added': 'Már csatlakozott a csoport lényegéhez',
@@ -509,7 +594,8 @@ export default {
   'mindmate.highlights.filterMine': 'Beállítottam {n}',
   'mindmate.highlights.locate': 'Keresse meg a csevegés helyét',
   'mindmate.highlights.createdBy': 'Létrehozva: · {name}',
-  'mindmate.highlights.removeHint': 'Csak a csoporttulajdonosok, valamint az oktatási és kutatási rendszergazdák távolíthatják el a lényeges üzeneteket',
+  'mindmate.highlights.removeHint':
+    'Csak a csoporttulajdonosok, valamint az oktatási és kutatási rendszergazdák távolíthatják el a lényeges üzeneteket',
   'mindmate.highlights.noticeSetOwn': 'Üzenete kiemelt üzenetként lett beállítva',
   'mindmate.highlights.noticeSetOther': '{name} üzenete van beállítva kiemelt üzenetként',
   'mindmate.highlights.noticeCancelOwn': 'A kiemelt üzenetet törölték.',
@@ -524,13 +610,15 @@ export default {
   'mindmate.home.renameSeminarSaved': 'Frissült az oktatói és kutatói egyesület neve',
   'mindmate.home.renameSeminarFailed': 'Nem sikerült frissíteni a tanítási szeminárium nevét',
   'mindmate.home.inviteDialogTitle': 'Hívd meg a szemináriumra',
-  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint':
+    'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'Másolja a meghívó linkjét',
   'mindmate.home.inviteCopyCode': 'Másolja a meghívó kódját',
   'mindmate.home.inviteCopied': 'A meghívó linkje kimásolva',
   'mindmate.home.inviteCodeCopied': 'A meghívó kód kimásolása megtörtént',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint': 'Töltsön fel ehhez a szemináriumhoz megosztott háttéranyagokat, hogy a teremben mindenki láthassa azokat.',
+  'mindmate.folder.hint':
+    'Töltsön fel ehhez a szemináriumhoz megosztott háttéranyagokat, hogy a teremben mindenki láthassa azokat.',
   'mindmate.folder.upload': 'Fájlok feltöltése',
   'mindmate.folder.uploaded': 'Megosztott erőforrások hozzáadva',
   'mindmate.shelf.archive': 'Archívum',
@@ -545,10 +633,14 @@ export default {
   'mindmate.shelf.noticeRemovedOwn': 'Eltávolította a "{title}" elemet a termékből',
   'mindmate.shelf.noticeRemovedOther': '{name} eltávolította a "{title}" elemet a termékből',
   'mindmate.shelf.noticeRemovedResourceOwn': 'Eltávolította a „{title}” elemet az erőforrásból',
-  'mindmate.shelf.noticeRemovedResourceOther': '{name} eltávolította a "{title}" elemet az erőforrásból',
-  'mindmate.seminar.spectatorLead': 'Figyelsz és tanulsz. Megnézheti a beszélgetéseket, megnyithat anyagokat, és saját vásznára mentheti mások képeit.',
-  'mindmate.seminar.spectatorLimit': 'Nem lehet beszélni, válaszolni, feltölteni, letölteni, idézni vagy meghívni.',
-  'mindmate.seminar.spectatorFiles': 'Megtekintésre megnyitható, de letölteni vagy módosítani nem lehet.',
+  'mindmate.shelf.noticeRemovedResourceOther':
+    '{name} eltávolította a "{title}" elemet az erőforrásból',
+  'mindmate.seminar.spectatorLead':
+    'Figyelsz és tanulsz. Megnézheti a beszélgetéseket, megnyithat anyagokat, és saját vásznára mentheti mások képeit.',
+  'mindmate.seminar.spectatorLimit':
+    'Nem lehet beszélni, válaszolni, feltölteni, letölteni, idézni vagy meghívni.',
+  'mindmate.seminar.spectatorFiles':
+    'Megtekintésre megnyitható, de letölteni vagy módosítani nem lehet.',
   'mindmate.highlights.export': 'részesedés',
   'mindmate.highlights.exportAll': 'Ossza meg az összeset',
   'mindmate.highlights.exportPick': 'Válassza a megosztást',
@@ -587,25 +679,30 @@ export default {
   'mindmate.artifacts.diagramFallback': 'MindGraph grafikon',
   'mindmate.docViewer.title': 'Dokumentum előnézete',
   'mindmate.docViewer.download': 'letöltés',
-  'mindmate.docViewer.unsupported': 'Ez a fájlformátum jelenleg nem támogatja az online előnézetet, kérjük töltse le és tekintse meg.',
+  'mindmate.docViewer.unsupported':
+    'Ez a fájlformátum jelenleg nem támogatja az online előnézetet, kérjük töltse le és tekintse meg.',
   'mindmate.docViewer.loadFailed': 'A fájl nem nyitható meg',
   'mindmate.docViewer.converting': 'Dokumentum konvertálása olvasásra...',
-  'mindmate.docViewer.convertFailed': 'A dokumentum átalakítása nem sikerült, próbálkozzon újra később, vagy töltse le és tekintse meg',
+  'mindmate.docViewer.convertFailed':
+    'A dokumentum átalakítása nem sikerült, próbálkozzon újra később, vagy töltse le és tekintse meg',
   'mindmate.docViewer.cite': 'Idézet',
   'mindmate.docViewer.cited': 'A beviteli doboz hozzáadásra került, küldéskor is benne lesz.',
   'mindmate.docViewer.fullscreen': 'teljes képernyő',
   'mindmate.docViewer.exitFullscreen': 'Kilépés a teljes képernyőről',
   'mindmate.folder.more': 'További műveletek',
   'mindmate.folder.rename': 'Átnevezés',
-  'mindmate.folder.renameHint': 'Adjon meg egy új fájlnevet (a kiterjesztésnek változatlannak kell maradnia)',
+  'mindmate.folder.renameHint':
+    'Adjon meg egy új fájlnevet (a kiterjesztésnek változatlannak kell maradnia)',
   'mindmate.folder.renameRequired': 'Kérjük, adjon meg egy fájlnevet',
   'mindmate.folder.pin': 'tű tetejére',
   'mindmate.folder.unpin': 'Kibont',
   'mindmate.folder.delete': 'töröl',
-  'mindmate.folder.deleteConfirm': 'Biztosan törli a következőt: "{name}"? Törlés után nem lehet visszaállítani.',
+  'mindmate.folder.deleteConfirm':
+    'Biztosan törli a következőt: "{name}"? Törlés után nem lehet visszaállítani.',
   'mindmate.composer.more': 'Több',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint': 'Adja meg az utasításokat gondolattérkép létrehozásához, például: összehasonlítás dupla buborékdiagrammal...',
+  'mindmate.composer.mindgraphHint':
+    'Adja meg az utasításokat gondolattérkép létrehozásához, például: összehasonlítás dupla buborékdiagrammal...',
   'mindmate.composer.mindmateTagHint': 'A következő üzenetet elküldjük a MindMate-nek',
   'mindmate.composer.voice': 'felvétel interjú',
   'mindmate.composer.voiceMessage': 'Tartsa meg, hogy beszéljen',
@@ -617,8 +714,10 @@ export default {
   'mindmate.composer.voiceTooShort': 'A felvétel túl rövid',
   'mindmate.composer.voiceFailed': 'A mikrofon nem használható',
   'mindmate.faceChat.title': 'Rögzítse az offline, személyes oktatást és kutatást',
-  'mindmate.faceChat.subtitle': 'Azonosítsa a beszélő kollégákat, és ossza meg az interjúfelvételeket',
-  'mindmate.faceChat.scenes': 'Alkalmas oktatói és kutatócsoporti találkozókra, lecke-előkészítő szemináriumokra, előadások meghallgatására és értékelésére',
+  'mindmate.faceChat.subtitle':
+    'Azonosítsa a beszélő kollégákat, és ossza meg az interjúfelvételeket',
+  'mindmate.faceChat.scenes':
+    'Alkalmas oktatói és kutatócsoporti találkozókra, lecke-előkészítő szemináriumokra, előadások meghallgatására és értékelésére',
   'mindmate.faceChat.start': 'Indítsa el a felvételt',
   'mindmate.faceChat.generate': 'Összegzés létrehozása',
   'mindmate.faceChat.saveFailed': 'Nem sikerült menteni az interjú előzményeit',
@@ -686,7 +785,8 @@ export default {
   'mindmate.summary.pick': 'Kérjük, válasszon egy üzenetet az összegzéshez',
   'mindmate.summary.working': 'Összegzés…',
   'mindmate.summary.failed': 'Nem lehet összefoglalót létrehozni',
-  'mindmate.summary.busy': 'Kérjük, várja meg, amíg az aktuális válasz befejeződik, mielőtt elküldené',
+  'mindmate.summary.busy':
+    'Kérjük, várja meg, amíg az aktuális válasz befejeződik, mielőtt elküldené',
   'mindmate.summary.scopeAll': 'Minden hír',
   'mindmate.summary.scopePart': '{n} elem kiválasztva',
   'mindmate.summary.cardTitle': 'Beszélgetés összefoglalója',
@@ -713,14 +813,16 @@ export default {
   'mindmate.summary.collapse': 'közeli',
   'mindmate.summary.share': 'Megosztás képként',
   'mindmate.summary.kept': 'Már maradt ezen a gépen',
-  'mindmate.summary.editHint': 'Minden oszlop módosítható generálás után. Az üres oszlopok nem jelennek meg a kiadott jegyzőkönyvekben.',
+  'mindmate.summary.editHint':
+    'Minden oszlop módosítható generálás után. Az üres oszlopok nem jelennek meg a kiadott jegyzőkönyvekben.',
   'mindmate.summary.pickHint': 'Válassza ki a jegyzőkönyvbe foglalandó üzenetek körét',
   'mindmate.summary.allHint': 'Foglalja össze a beszélgetés összes üzenetét',
   'mindmate.summary.sinceHint': 'Csak az utolsó pillanat óta érkezett új üzenetek összesítése',
   'mindmate.summary.highlightsHint': 'Csak a lényegesként megjelölt összesített üzenetek',
   'mindmate.summary.partHint': 'Manuálisan válassza ki a felvenni kívánt üzeneteket',
   'mindmate.summary.previewTitle': 'Percek előnézete',
-  'mindmate.summary.previewHint': 'Mindegyik oszlopra kattintva szerkesztheti, majd a módosítások elvégzése után kiválaszthatja a célhelyet.',
+  'mindmate.summary.previewHint':
+    'Mindegyik oszlopra kattintva szerkesztheti, majd a módosítások elvégzése után kiválaszthatja a célhelyet.',
   'mindmate.summary.covered': 'Fedési idő',
   'mindmate.summary.range': 'hatálya',
   'mindmate.summary.edit': 'szerkeszteni',
@@ -743,19 +845,23 @@ export default {
   'mindmate.summary.host': 'házigazda',
   'mindmate.summary.shareShort': 'részesedés',
   'mindmate.summary.export': 'Export',
-  'mindmate.summary.prompt': 'Kérjük, írjon összefoglalót a beszélgetésről az alábbi megjegyzések alapján, beleértve a következtetéseket, a nézeteltéréseket és a teendőket. Csak az összefoglaló szöveg kerül kiadásra.',
+  'mindmate.summary.prompt':
+    'Kérjük, írjon összefoglalót a beszélgetésről az alábbi megjegyzések alapján, beleértve a következtetéseket, a nézeteltéréseket és a teendőket. Csak az összefoglaló szöveg kerül kiadásra.',
   'mindmate.composer.summary': 'Beszélgetés összefoglalója',
   'mindmate.composer.mindgraphPrompt': 'Kérem, rendezze ezt a beszélgetést gondolattérképbe.',
-  'mindmate.composer.summaryPrompt': 'Kérjük, foglalja össze az eddigi kutatásokat: következtetések, különbségek és teendők.',
+  'mindmate.composer.summaryPrompt':
+    'Kérjük, foglalja össze az eddigi kutatásokat: következtetések, különbségek és teendők.',
   'mindmate.composer.trace': 'Együttműködési nyomelemzés',
-  'mindmate.composer.tracePrompt': 'Kérem, készítsen egy együttműködési nyomelemzést az eddigi megbeszélések alapján: jelölje meg, hogy mindenki mit osztott meg, hol vannak a különbségek, a közösen kialakított megértések és a még meg nem oldott kérdések.',
+  'mindmate.composer.tracePrompt':
+    'Kérem, készítsen egy együttműködési nyomelemzést az eddigi megbeszélések alapján: jelölje meg, hogy mindenki mit osztott meg, hol vannak a különbségek, a közösen kialakított megértések és a még meg nem oldott kérdések.',
   'mindmate.composer.agents': 'ügynök',
   'mindmate.composer.plugins': 'plug-in',
   'mindmate.group.membersAdded': 'Meghívták a szemináriumra',
   'mindmate.group.membersAddFailed': 'Nem lehet tagot hozzáadni',
   'mindmate.group.roleUpdateFailed': 'A szerepkör nem módosítható',
   'mindmate.group.memberRemoveFailed': 'A tag nem távolítható el',
-  'aiModel.inlineRecTooltip': 'A csomópont szerkesztése után nyomja meg a Tab billentyűt az AI javaslatok megjelenítéséhez',
+  'aiModel.inlineRecTooltip':
+    'A csomópont szerkesztése után nyomja meg a Tab billentyűt az AI javaslatok megjelenítéséhez',
   'aiModel.tabRecBadge': 'Lapjavaslat',
   'nodePalette.bridgeAnalogy': 'analógia szavak',
   'nodePalette.bridgeSource': 'eredeti szó',
@@ -767,15 +873,19 @@ export default {
   'nodePalette.error.couldNotGenerateBranches': 'Nem sikerült létrehozni az ágat',
   'nodePalette.error.createDiagramFirst': 'Kérjük, először hozzon létre egy ikont',
   'nodePalette.error.enterTopicText': 'Kérjük, írjon be szöveget a téma csomópontjához',
-  'nodePalette.error.replacePlaceholder': 'Adjon meg egy valós témát az alapértelmezett helyőrző szöveg helyére',
+  'nodePalette.error.replacePlaceholder':
+    'Adjon meg egy valós témát az alapértelmezett helyőrző szöveg helyére',
   'nodePalette.fallbackTopicA': 'A téma',
   'nodePalette.fallbackTopicB': 'B téma',
   'nodePalette.finish': 'Befejezés',
   'nodePalette.generatingIdeas': 'Ötletek generálása...',
   'nodePalette.generatingProgress': 'Létrehozás... {count} érkezett',
-  'nodePalette.helpDimension': 'Csak 1 dimenzió választható ki, a folytatáshoz kattintson a "Tovább" gombra.',
-  'nodePalette.helpFinish': 'Kattintson a csomópont kiválasztásához. A kijelölés befejezése után kattintson a lenti "Befejezés" gombra, hogy hozzáadja az ikonhoz.',
-  'nodePalette.helpNext': 'Válassza ki a csomópontot, és kattintson a "Next" gombra a következő szakasz csomópontjának létrehozásához.',
+  'nodePalette.helpDimension':
+    'Csak 1 dimenzió választható ki, a folytatáshoz kattintson a "Tovább" gombra.',
+  'nodePalette.helpFinish':
+    'Kattintson a csomópont kiválasztásához. A kijelölés befejezése után kattintson a lenti "Befejezés" gombra, hogy hozzáadja az ikonhoz.',
+  'nodePalette.helpNext':
+    'Válassza ki a csomópontot, és kattintson a "Next" gombra a következő szakasz csomópontjának létrehozásához.',
   'nodePalette.history.replaceAddNodes': 'Csomópontok cseréje/hozzáadása',
   'nodePalette.loadMore': 'töltsön be többet',
   'nodePalette.next': 'Következő lépés',

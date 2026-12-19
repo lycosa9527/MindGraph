@@ -16,6 +16,7 @@ import orjson
 from sqlalchemy import select
 
 from models.domain.diagrams import Diagram
+from services.diagram.learning_sheet_flag import list_items_missing_learning_sheet_field
 from services.diagram.source_channel import list_items_missing_source_channel_field
 from services.diagram_shares.access import annotate_library_shares, items_missing_share_role
 from services.redis import keys as _keys
@@ -68,6 +69,7 @@ def _list_item(row: Any) -> Dict[str, Any]:
         "updated_at": updated_at.isoformat() if updated_at is not None else None,
         "is_pinned": row.is_pinned,
         "folder_id": row.folder_id,
+        "is_learning_sheet": row.learning_sheet_flag is True or row.learning_sheet_camel is True,
         "source_channel": row.source_channel,
         "workshop_code": row.workshop_code or None,
         "workshop_expires_at": expires_at.isoformat() if expires_at is not None else None,
@@ -76,11 +78,18 @@ def _list_item(row: Any) -> Dict[str, Any]:
     }
 
 
-async def load_diagram_list(user_id: int, source_channel: Optional[str] = None) -> Optional[List[Dict[str, Any]]]:
-    """Owned and shared library rows, or None on failure (never cache a failed read)."""
+async def load_diagram_list_result(
+    user_id: int, source_channel: Optional[str] = None
+) -> tuple[Optional[List[Dict[str, Any]]], bool]:
+    """Owned and shared library rows.
+
+    The second value is False when the owned rows loaded but share annotation
+    failed. Callers may still show those owned rows, and must not cache them.
+    """
     conditions = [Diagram.user_id == user_id, Diagram.is_deleted.is_(False)]
     if source_channel:
         conditions.append(Diagram.source_channel == source_channel)
+    cacheable = True
     try:
         async with user_rls_session(user_id) as db:
             result = await db.execute(
@@ -95,14 +104,33 @@ async def load_diagram_list(user_id: int, source_channel: Optional[str] = None) 
                     Diagram.source_channel,
                     Diagram.workshop_code,
                     Diagram.workshop_expires_at,
+                    Diagram.spec["is_learning_sheet"].as_boolean().label("learning_sheet_flag"),
+                    Diagram.spec["isLearningSheet"].as_boolean().label("learning_sheet_camel"),
                 ).where(*conditions)
             )
             items = [_list_item(row) for row in result.all()]
-            await annotate_library_shares(db, user_id, items, source_channel)
+            try:
+                await annotate_library_shares(db, user_id, items, source_channel)
+            except DATABASE_ERRORS as exc:
+                # Owned rows are already loaded. A share lookup failure must not
+                # turn the library into an empty list, and must not cache a list
+                # that is missing shared diagrams.
+                logger.warning("[DiagramCache] Share annotate skipped user=%s: %s", user_id, exc)
+                await db.rollback()
+                cacheable = False
+                for item in items:
+                    item["share_role"] = "owner"
+                    item["shared"] = False
     except DATABASE_ERRORS as exc:
         logger.error("[DiagramCache] Database list load failed: %s", exc)
-        return None
+        return None, False
     items.sort(key=lambda x: (x.get("is_pinned", False), x.get("updated_at", "") or ""), reverse=True)
+    return items, cacheable
+
+
+async def load_diagram_list(user_id: int, source_channel: Optional[str] = None) -> Optional[List[Dict[str, Any]]]:
+    """Owned and shared library rows, or None on failure (never cache a failed read)."""
+    items, _cacheable = await load_diagram_list_result(user_id, source_channel)
     return items
 
 
@@ -183,6 +211,7 @@ async def read_cached_list(redis: Any, user_id: int) -> Optional[List[Dict[str, 
             not isinstance(items, list)
             or items_missing_share_role(items)
             or list_items_missing_source_channel_field(items)
+            or list_items_missing_learning_sheet_field(items)
             or any(not {"id", "title", "diagram_type"}.issubset(item) for item in items)
         ):
             await redis.delete(key)

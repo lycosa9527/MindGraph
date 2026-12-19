@@ -4,12 +4,19 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 
 import { useAuthStore } from '@/stores/auth'
+import { authFetch } from '@/utils/api'
+import {
+  DEFAULT_LIBRARY_FOLDER_STYLE,
+  type LibraryFolderStyle,
+  normalizeFolderStyle,
+} from '@/utils/libraryFolderStyle'
 
 import { difyKeys } from './difyKeys'
 
 export interface MindmateFolder {
   id: string
   name: string
+  style: LibraryFolderStyle
   sort_order: number
   conversation_count: number
 }
@@ -22,6 +29,11 @@ export interface MindmateFolderAssignment {
 export interface MindmateFolderSnapshot {
   folders: MindmateFolder[]
   assignments: MindmateFolderAssignment[]
+}
+
+export interface MindmateFolderCreatePayload {
+  name: string
+  style?: LibraryFolderStyle
 }
 
 function handle401(message?: string): void {
@@ -42,6 +54,7 @@ function asFolder(row: unknown): MindmateFolder | null {
   return {
     id: item.id,
     name: item.name,
+    style: normalizeFolderStyle(item.style),
     sort_order: typeof item.sort_order === 'number' ? item.sort_order : 0,
     conversation_count: typeof item.conversation_count === 'number' ? item.conversation_count : 0,
   }
@@ -55,7 +68,7 @@ function asAssignment(row: unknown): MindmateFolderAssignment | null {
 }
 
 async function fetchMindmateFolders(): Promise<MindmateFolderSnapshot> {
-  const response = await fetch('/api/mindmate-folders', { credentials: 'same-origin' })
+  const response = await authFetch('/api/mindmate-folders')
   if (!response.ok) {
     if (response.status === 401) handle401()
     throw new Error('Failed to fetch MindMate folders')
@@ -72,12 +85,14 @@ async function fetchMindmateFolders(): Promise<MindmateFolderSnapshot> {
   return { folders, assignments }
 }
 
-async function createMindmateFolder(name: string): Promise<MindmateFolder> {
-  const response = await fetch('/api/mindmate-folders', {
+async function createMindmateFolder(
+  name: string,
+  style: LibraryFolderStyle = DEFAULT_LIBRARY_FOLDER_STYLE
+): Promise<MindmateFolder> {
+  const response = await authFetch('/api/mindmate-folders', {
     method: 'POST',
-    credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name }),
+    body: JSON.stringify({ name, style: normalizeFolderStyle(style) }),
   })
   if (!response.ok) {
     if (response.status === 401) handle401()
@@ -88,23 +103,35 @@ async function createMindmateFolder(name: string): Promise<MindmateFolder> {
   return created
 }
 
-async function renameMindmateFolder(folderId: string, name: string): Promise<void> {
-  const response = await fetch(`/api/mindmate-folders/${folderId}`, {
+async function patchMindmateFolder(
+  folderId: string,
+  patch: { name?: string; style?: LibraryFolderStyle }
+): Promise<void> {
+  const body: { name?: string; style?: LibraryFolderStyle } = {}
+  if (patch.name !== undefined) {
+    body.name = patch.name
+  }
+  if (patch.style !== undefined) {
+    body.style = normalizeFolderStyle(patch.style)
+  }
+  const response = await authFetch(`/api/mindmate-folders/${folderId}`, {
     method: 'PATCH',
-    credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name }),
+    body: JSON.stringify(body),
   })
   if (!response.ok) {
     if (response.status === 401) handle401()
-    throw new Error('Failed to rename folder')
+    throw new Error('Failed to update folder')
   }
 }
 
+async function renameMindmateFolder(folderId: string, name: string): Promise<void> {
+  await patchMindmateFolder(folderId, { name })
+}
+
 async function deleteMindmateFolder(folderId: string): Promise<void> {
-  const response = await fetch(`/api/mindmate-folders/${folderId}`, {
+  const response = await authFetch(`/api/mindmate-folders/${folderId}`, {
     method: 'DELETE',
-    credentials: 'same-origin',
   })
   if (!response.ok) {
     if (response.status === 401) handle401()
@@ -116,11 +143,10 @@ async function moveMindmateConversation(
   conversationId: string,
   folderId: string | null
 ): Promise<void> {
-  const response = await fetch(
+  const response = await authFetch(
     `/api/mindmate-folders/conversations/${encodeURIComponent(conversationId)}`,
     {
       method: 'PUT',
-      credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ folder_id: folderId }),
     }
@@ -144,7 +170,12 @@ export function useMindmateFolders() {
 export function useCreateMindmateFolder() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (name: string) => createMindmateFolder(name),
+    mutationFn: (payload: string | MindmateFolderCreatePayload) => {
+      if (typeof payload === 'string') {
+        return createMindmateFolder(payload)
+      }
+      return createMindmateFolder(payload.name, payload.style)
+    },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: difyKeys.mindmateFolders() })
     },
@@ -156,6 +187,17 @@ export function useRenameMindmateFolder() {
   return useMutation({
     mutationFn: ({ folderId, name }: { folderId: string; name: string }) =>
       renameMindmateFolder(folderId, name),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: difyKeys.mindmateFolders() })
+    },
+  })
+}
+
+export function useUpdateMindmateFolderStyle() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ folderId, style }: { folderId: string; style: LibraryFolderStyle }) =>
+      patchMindmateFolder(folderId, { style }),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: difyKeys.mindmateFolders() })
     },

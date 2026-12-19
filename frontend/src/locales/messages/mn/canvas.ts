@@ -13,6 +13,8 @@ export default {
   'canvas.export.noDiagramData': 'Экспорт хийх график өгөгдөл алга',
   'canvas.export.docxError': 'Баримт бичгийг экспорт хийж чадсангүй, дахин оролдоно уу',
   'canvas.export.docxSuccess': 'Баримт бичгийг амжилттай экспортлов',
+  'canvas.export.librarySaveFailed': 'Exported, but could not save to the library',
+  'canvas.export.librarySaved': 'Saved to My outcomes',
   'canvas.export.pdfError': 'PDF экспорт амжилтгүй, дахин оролдоно уу',
   'canvas.export.pdfSuccess': 'PDF экспорт амжилттай',
   'canvas.export.clipboardFallback': 'Түр санах ойд бичих боломжгүй, оронд нь PNG-г татсан',
@@ -31,8 +33,10 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'Хэвтээ',
   'canvas.exportOptions.layoutPortrait': 'хөрөг зураг',
   'canvas.worksheetText.cancel': 'Цуцлах',
-  'canvas.worksheetText.defaultInstruction': 'Диаграммын ерөнхий бүтцийг сайжруулахын тулд хоосон зайд харгалзах агуулгыг нэмнэ үү.',
-  'canvas.worksheetText.dragDiagramHint': 'Байрлалыг тохируулахын тулд чирнэ үү · Томруулахын тулд булангуудыг чирнэ үү',
+  'canvas.worksheetText.defaultInstruction':
+    'Диаграммын ерөнхий бүтцийг сайжруулахын тулд хоосон зайд харгалзах агуулгыг нэмнэ үү.',
+  'canvas.worksheetText.dragDiagramHint':
+    'Байрлалыг тохируулахын тулд чирнэ үү · Томруулахын тулд булангуудыг чирнэ үү',
   'canvas.worksheetText.alignGroup': 'Align diagram',
   'canvas.worksheetText.alignLeft': 'Align left',
   'canvas.worksheetText.alignRight': 'Align right',
@@ -40,8 +44,10 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Show a QR code at the bottom right of the sheet',
   'canvas.worksheetText.sheetQrFailed': 'Could not create the QR code. Please try again.',
   'canvas.worksheetText.classPersonal': 'Class set',
-  'canvas.worksheetText.classPersonalHint': 'Export one page per student, each with a numbered QR code',
-  'canvas.worksheetText.classPersonalFailed': 'Could not create the class sheets. Please try again.',
+  'canvas.worksheetText.classPersonalHint':
+    'Export one page per student, each with a numbered QR code',
+  'canvas.worksheetText.classPersonalFailed':
+    'Could not create the class sheets. Please try again.',
   'canvas.worksheetText.classPersonalEmpty': 'This class has no students',
   'canvas.worksheetText.classPersonalNone': 'There is no class to export',
   'canvas.worksheetText.centerDiagram': 'Center',
@@ -55,22 +61,29 @@ export default {
   'canvas.worksheetText.hide': 'нуугдах',
   'canvas.worksheetText.instructionLabel': 'Тодорхойлолтын текст',
   'canvas.worksheetText.instructionPrefix': 'Шаардах:',
-  'canvas.worksheetText.modalHint': 'PDF экспортлох нь хэвлэхэд тохиромжтой; Баримт бичгийг экспортлох үед нэр гэх мэт талбаруудыг засах боломжтой бөгөөд дүрс нь зураг хэвээр үлдэнэ.',
-  'canvas.worksheetText.headerCaptureFailed': 'Судалгааны хуудасны толгой хэсгийг үүсгэж чадсангүй, гарчиггүй PDF файлыг экспортоллоо.',
+  'canvas.worksheetText.modalHint':
+    'PDF экспортлох нь хэвлэхэд тохиромжтой; Баримт бичгийг экспортлох үед нэр гэх мэт талбаруудыг засах боломжтой бөгөөд дүрс нь зураг хэвээр үлдэнэ.',
+  'canvas.worksheetText.headerCaptureFailed':
+    'Судалгааны хуудасны толгой хэсгийг үүсгэж чадсангүй, гарчиггүй PDF файлыг экспортоллоо.',
   'canvas.worksheetText.modalTitle': 'Export as DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'Ганц горимд суралцах',
   'canvas.worksheetText.learningSheetModeOn': 'асаах',
   'canvas.worksheetText.learningSheetModeOff': 'хаалт',
   'canvas.worksheetText.learningSheetPanelTitle': 'Ганц толгойг судлах',
-  'canvas.worksheetText.learningSheetPanelHint': 'Дараах сонголтууд нь зөвхөн судалгааны хуудасны горимд байгаа бөгөөд дүрсний дээр гарч ирнэ.',
+  'canvas.worksheetText.learningSheetPanelHint':
+    'Дараах сонголтууд нь зөвхөн судалгааны хуудасны горимд байгаа бөгөөд дүрсний дээр гарч ирнэ.',
   'canvas.worksheetText.exportSettings': 'Экспортын сонголтууд',
   'canvas.worksheetText.previewDiagram': 'Дүрслэл',
-  'canvas.worksheetText.previewEmpty': 'Талбайг асаасны дараа та судалгааны хуудасны толгой хэсгийг урьдчилан харах боломжтой.',
+  'canvas.worksheetText.previewEmpty':
+    'Талбайг асаасны дараа та судалгааны хуудасны толгой хэсгийг урьдчилан харах боломжтой.',
   'canvas.worksheetText.previewFailed': 'График урьдчилан үзэх боломжгүй.',
   'canvas.worksheetText.previewLabel': 'Урьдчилан үзэх',
   'canvas.worksheetText.previewLoading': 'Дүрсийг авч байна...',
   'canvas.worksheetText.exportDocx': 'Экспортын баримт бичиг',
   'canvas.worksheetText.exportPdf': 'PDF экспортлох',
+  'canvas.worksheetText.saveToLibrary': 'Save to library',
+  'canvas.worksheetText.librarySaved': 'Saved to library',
+  'canvas.worksheetText.librarySaveFailed': 'Could not save to the library. Please try again.',
   'canvas.worksheetText.reset': 'Өгөгдмөлийг сэргээх',
   'canvas.worksheetText.save': 'Экспорт',
   'canvas.worksheetText.saved': 'Судалгааны хуудасны текстийн тохиргоог хадгаллаа',
@@ -94,17 +107,26 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Stacked',
   'canvas.worksheetText.compareSourceCurrent': 'Current canvas',
   'canvas.worksheetText.compareSnapshotOption': 'Version {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint': 'You can pick the current canvas; model results and history versions appear when available.',
-  'canvas.worksheetText.compareCaptureFailed': 'Could not build the compare worksheet. Please try again.',
+  'canvas.worksheetText.compareSourcesHint':
+    'You can pick the current canvas; model results and history versions appear when available.',
+  'canvas.worksheetText.compareCaptureFailed':
+    'Could not build the compare worksheet. Please try again.',
   'canvas.worksheetText.compareNeedTwo': 'Choose a source for both the left and right diagrams.',
-  'canvas.import.invalidFile': 'Буруу график файл, MindGraph-ийн экспортолсон MG файл эсвэл CmapTools-ын CMAP файлыг сонгоно уу, XMind .xmind, FreeMind .mm, EdrawMind .emmx.',
+  'canvas.import.invalidFile':
+    'Буруу график файл, MindGraph-ийн экспортолсон MG файл эсвэл CmapTools-ын CMAP файлыг сонгоно уу, XMind .xmind, FreeMind .mm, EdrawMind .emmx.',
   'canvas.import.parseError': 'Зургийн файлыг задлан шинжлэх боломжгүй байна, дахин оролдоно уу',
-  'canvas.import.cmapHeuristicSemantics': 'Энэ CmapTools файл нь холболтын хамаарлыг гаргахын тулд текст дарааллын регрессийг ашигладаг. Үүнийг зотон дээрх анхны зурагтай тулгаж баталгаажуулна уу.',
-  'canvas.import.cmapConnectionFallback': 'Сэтгэцийн харилцааг саналын объектоос илүү IHMC график холболт дээр үндэслэн сэргээдэг.',
-  'canvas.import.cmapEmptyLayout': 'Зангилааны координатыг сэргээгээгүй бөгөөд зохион байгуулалтыг дахин автоматаар үүсгэсэн.',
-  'canvas.import.cmapLayoutLabelCollision': 'Давхардсан концепцийн шошгууд нь байршлын зангууг хуваалцдаг бөгөөд зарим импортын байрлал буруу байж болно.',
-  'canvas.import.cmapLayoutFailed': 'Бүдүүвчийг задлахад онцгой тохиолдол гарсан бөгөөд оронд нь координатууд автоматаар үүсгэгдсэн.',
-  'canvas.reset.confirmBody': 'Та дахин тохируулахдаа итгэлтэй байна уу? Одоогийн дүрслэл, зангилааны палитр болон бусад бүх зүйл устах бөгөөд сэргээх боломжгүй.',
+  'canvas.import.cmapHeuristicSemantics':
+    'Энэ CmapTools файл нь холболтын хамаарлыг гаргахын тулд текст дарааллын регрессийг ашигладаг. Үүнийг зотон дээрх анхны зурагтай тулгаж баталгаажуулна уу.',
+  'canvas.import.cmapConnectionFallback':
+    'Сэтгэцийн харилцааг саналын объектоос илүү IHMC график холболт дээр үндэслэн сэргээдэг.',
+  'canvas.import.cmapEmptyLayout':
+    'Зангилааны координатыг сэргээгээгүй бөгөөд зохион байгуулалтыг дахин автоматаар үүсгэсэн.',
+  'canvas.import.cmapLayoutLabelCollision':
+    'Давхардсан концепцийн шошгууд нь байршлын зангууг хуваалцдаг бөгөөд зарим импортын байрлал буруу байж болно.',
+  'canvas.import.cmapLayoutFailed':
+    'Бүдүүвчийг задлахад онцгой тохиолдол гарсан бөгөөд оронд нь координатууд автоматаар үүсгэгдсэн.',
+  'canvas.reset.confirmBody':
+    'Та дахин тохируулахдаа итгэлтэй байна уу? Одоогийн дүрслэл, зангилааны палитр болон бусад бүх зүйл устах бөгөөд сэргээх боломжгүй.',
   'canvas.reset.confirmButton': 'дахин тохируулах',
   'canvas.reset.confirmTitle': 'Өгөгдмөл загвар руу дахин тохируулна уу',
   'canvas.reset.warnSelectType': 'Дахин тохируулах боломжгүй: Эхлээд дүрсний төрлийг сонгоно уу',
@@ -112,17 +134,22 @@ export default {
   'canvas.shortcutGuide.shortLabel': 'товчлолын товчлуур',
   'canvas.shortcutGuide.collapse': 'Товчлолын гарын авлагыг хураах',
   'canvas.shortcutGuide.addChild': 'Хүүхэд зангилаа нэмнэ үү',
-  'canvas.shortcutGuide.addChildDesc': 'Одоо сонгосон зангилаа руу хүүхдийн зангилааг хурдан нэмнэ үү.',
+  'canvas.shortcutGuide.addChildDesc':
+    'Одоо сонгосон зангилаа руу хүүхдийн зангилааг хурдан нэмнэ үү.',
   'canvas.shortcutGuide.addSibling': 'Ах дүүгийн зангилаа нэмнэ үү',
-  'canvas.shortcutGuide.addSiblingDesc': 'Сонгогдсон зангилааны хувьд ах дүүгийн зангилааг хурдан оруулна уу.',
+  'canvas.shortcutGuide.addSiblingDesc':
+    'Сонгогдсон зангилааны хувьд ах дүүгийн зангилааг хурдан оруулна уу.',
   'canvas.shortcutGuide.editText': 'Текст засварлах',
-  'canvas.shortcutGuide.editTextDesc': 'Текстийг өөрчлөхийн тулд оруулах талбарыг шууд дуудаж, Enter товчийг дарж эсвэл автоматаар хадгалж, шинэ хэмжээг даруй тооцоолно.',
+  'canvas.shortcutGuide.editTextDesc':
+    'Текстийг өөрчлөхийн тулд оруулах талбарыг шууд дуудаж, Enter товчийг дарж эсвэл автоматаар хадгалж, шинэ хэмжээг даруй тооцоолно.',
   'canvas.shortcutGuide.doubleClick': 'Текстийг өөрчлөхийн тулд давхар товшино уу',
   'canvas.shortcutGuide.deleteNode': 'Зангилаа устгах',
-  'canvas.shortcutGuide.deleteNodeDesc': 'Сонгосон зангилаа болон түүний дэд салбаруудыг хурдан устгана уу (үндэс зангилаа нь санамсаргүй устгахаас хамгаалагдсан).',
+  'canvas.shortcutGuide.deleteNodeDesc':
+    'Сонгосон зангилаа болон түүний дэд салбаруудыг хурдан устгана уу (үндэс зангилаа нь санамсаргүй устгахаас хамгаалагдсан).',
   'canvas.shortcutGuide.arrowNav': 'Сум товчлуурын навигаци',
   'canvas.shortcutGuide.selectNav': 'Навигацыг сонгоно уу',
-  'canvas.shortcutGuide.arrowNavDesc': 'Салбарын тэргүүлэгч Евклидийн геометрийн тооцооллын хөдөлгүүр. Бичгийн горимоос үл хамааран сумны товчлуурууд нь зотон дээрх зангилааны бодит физик хоёр хэмжээст координат дээр үндэслэн хамгийн ойрын хамгийн сайн зангилаа руу автоматаар шилжиж, сонгох бөгөөд энэ нь ширээний компьютер дээр уугуул программ хангамжийг ажиллуулж байгаа мэт саадгүй мэдрэмжийг авчирна.',
+  'canvas.shortcutGuide.arrowNavDesc':
+    'Салбарын тэргүүлэгч Евклидийн геометрийн тооцооллын хөдөлгүүр. Бичгийн горимоос үл хамааран сумны товчлуурууд нь зотон дээрх зангилааны бодит физик хоёр хэмжээст координат дээр үндэслэн хамгийн ойрын хамгийн сайн зангилаа руу автоматаар шилжиж, сонгох бөгөөд энэ нь ширээний компьютер дээр уугуул программ хангамжийг ажиллуулж байгаа мэт саадгүй мэдрэмжийг авчирна.',
   'canvas.shortcutGuide.cancel': 'Сонголтыг арилгах/засах',
   'canvas.shortcutGuide.cancelDesc': 'Сонголтыг арилгах эсвэл нэг товшилтоор засах.',
   'canvas.shortcutGuide.undo': 'Өөрчлөлтүүдийг буцаах',
@@ -142,15 +169,13 @@ export default {
   'canvas.gestureGuide.collapse': 'Зангаа зааврыг буулгах',
   'canvas.gestureGuide.tap': 'Сонгохын тулд товшино уу',
   'canvas.gestureGuide.tapHint': 'Нэг хуруугаараа товш',
+  'canvas.gestureGuide.tapHintMouse': 'Click',
   'canvas.gestureGuide.dragDrop': 'Drag and drop',
   'canvas.gestureGuide.dragDropHintLaptop': 'Drag the node. Blue dashed outline.',
   'canvas.gestureGuide.dragDropHintTouch': 'Long-press, then drag. Blue dashed outline.',
   'canvas.gestureGuide.panHintMobile': 'One-finger drag',
   'canvas.gestureGuide.panHintMouse': 'Hold the mouse wheel',
   'canvas.gestureGuide.pinchHintMouse': 'Mouse wheel',
-  'canvas.gestureGuide.tapHintMouse': 'Click',
-  'canvas.gestureGuide.editNodeHintMouse': 'Double-click node',
-  'canvas.gestureGuide.contextMenuHintMouse': 'Right-click',
   'canvas.gestureGuide.pinchHintLaptop': 'Wheel or two-finger pinch',
   'canvas.gestureGuide.slashDeleteBoardHint': 'Slash left or right',
   'canvas.gestureGuide.slashDeleteMouseHint': 'Drag left or right',
@@ -163,12 +188,14 @@ export default {
   'canvas.gestureGuide.panHintWithWheel': 'Hold the wheel, or two-finger drag',
   'canvas.gestureGuide.editNode': 'Зангилаа засах',
   'canvas.gestureGuide.editNodeHint': 'Зангилаа дээр давхар товшино уу',
+  'canvas.gestureGuide.editNodeHintMouse': 'Double-click node',
   'canvas.gestureGuide.fitView': 'Дэлгэцэнд дасан зохицох',
   'canvas.gestureGuide.fitViewHint': 'Хоосон зай дээр давхар товшино уу',
   'canvas.gestureGuide.resetZoom': '100% сэргээх',
   'canvas.gestureGuide.resetZoomHint': 'Хоёр хуруугаараа товш',
   'canvas.gestureGuide.contextMenu': 'Цэсийг нээх',
   'canvas.gestureGuide.contextMenuHint': 'Удаан дар',
+  'canvas.gestureGuide.contextMenuHintMouse': 'Right-click',
   'canvas.gestureGuide.slideSwipe': 'Слайд солих',
   'canvas.gestureGuide.slideSwipeHint': 'Хоёр хуруугаараа зүүн эсвэл баруун тийш шударна уу',
   'canvas.gestureGuide.slashDelete': 'Зангилаа устгах',
@@ -186,12 +213,17 @@ export default {
   'canvas.toolbar.importHanddrawnInvalidType': 'Please choose a JPG, PNG, or WebP image.',
   'canvas.toolbar.importHanddrawnTooLarge': 'Image is too large. Maximum size is 10MB.',
   'canvas.toolbar.importHanddrawnProgress': 'Recognizing hand-drawn map…',
-  'canvas.toolbar.importHanddrawnSuccess': 'Hand-drawn map recognized and rebuilt as an editable mind map',
-  'canvas.toolbar.importHanddrawnNotDetected': 'No hand-drawn mind map detected. Try a clearer structural photo.',
-  'canvas.toolbar.importHanddrawnFailed': 'Could not recognize the hand-drawn map. Please try again.',
-  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
+  'canvas.toolbar.importHanddrawnSuccess':
+    'Hand-drawn map recognized and rebuilt as an editable mind map',
+  'canvas.toolbar.importHanddrawnNotDetected':
+    'No hand-drawn mind map detected. Try a clearer structural photo.',
+  'canvas.toolbar.importHanddrawnFailed':
+    'Could not recognize the hand-drawn map. Please try again.',
+  'canvas.toolbar.importHanddrawnApiUnauthorized':
+    'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
   'canvas.toolbar.importHanddrawnManualTitle': 'Гараар баталгаажуулах',
-  'canvas.toolbar.importHanddrawnManualHint': 'Хүлээн зөвшөөрөгдсөн дүрсний төрөл болон зангилааны текстийг баталгаажуулж, дараа нь зотон руу импортлоорой.',
+  'canvas.toolbar.importHanddrawnManualHint':
+    'Хүлээн зөвшөөрөгдсөн дүрсний төрөл болон зангилааны текстийг баталгаажуулж, дараа нь зотон руу импортлоорой.',
   'canvas.toolbar.importHanddrawnManualType': 'Зургийн төрөл',
   'canvas.toolbar.importHanddrawnManualImport': 'Канвас импортлох',
   'canvas.toolbar.importHanddrawnManualCancel': 'Цуцлах',
@@ -211,7 +243,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'шалтгаан',
   'canvas.toolbar.importHanddrawnFieldEffects': 'үр дүн',
   'canvas.toolbar.importHanddrawnFieldOutline': 'салбар',
-  'canvas.toolbar.importHanddrawnOutlineHint': 'Нэг мөрөнд нэг зангилаа байх ба мөрний эхний хоёр зай нь дараагийн түвшинг илэрхийлнэ.',
+  'canvas.toolbar.importHanddrawnOutlineHint':
+    'Нэг мөрөнд нэг зангилаа байх ба мөрний эхний хоёр зай нь дараагийн түвшинг илэрхийлнэ.',
   'canvas.toolbar.importHanddrawnFieldStep': 'алхам',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'дэд алхам',
   'canvas.toolbar.importHanddrawnAddStep': 'Алхам нэмэх',
@@ -220,7 +253,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'аналоги хос',
   'canvas.toolbar.importHanddrawnPairsHint': 'Мөр бүрийг "зүүн | баруун" гэж бичнэ.',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'харилцаа',
-  'canvas.toolbar.importHanddrawnRelationshipsHint': 'Мөр бүрийг "эхлэх цэг | харилцаа | төгсгөлийн цэг" гэж бичнэ.',
+  'canvas.toolbar.importHanddrawnRelationshipsHint':
+    'Мөр бүрийг "эхлэх цэг | харилцаа | төгсгөлийн цэг" гэж бичнэ.',
   'canvas.toolbar.importSuccess': 'Дүрсийг амжилттай импортлов',
   'canvas.toolbar.flowStructureApplied': 'Structure mode updated',
   'canvas.toolbar.flowStructureVertical': 'Vertical layout',
@@ -256,15 +290,20 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'Нил ягаан',
   'canvas.toolbar.mindMapThemeRainbow': 'солонгын салбар',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'сонгодог',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'Зөв өнцгийн төв · Бөөрөнхий булангийн түвшин 1 · Доогуур зураас 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
+    'Зөв өнцгийн төв · Бөөрөнхий булангийн түвшин 1 · Доогуур зураас 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'зөв өнцөг',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Зөв өнцгийн төв · Зөв өнцгийн түвшин 1 · Зөв өнцгийн түвшин 2',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
+    'Зөв өнцгийн төв · Зөв өнцгийн түвшин 1 · Зөв өнцгийн түвшин 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'хөөс',
-  'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Хөөсний төв · Бөмбөлөг 1-р түвшин · 2-р түвшний доогуур зур',
+  'canvas.toolbar.mindMapDiagramStyleBubbleDesc':
+    'Хөөсний төв · Бөмбөлөг 1-р түвшин · 2-р түвшний доогуур зур',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'Доогуур зур',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'Зөв өнцгийн төв · 1-р түвшний доогуур зурж · 2-р түвшний доогуур зур',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
+    'Зөв өнцгийн төв · 1-р түвшний доогуур зурж · 2-р түвшний доогуур зур',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'Зөөлөн дугуйрсан булангууд',
-  'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'Булангийн төв · Зууван түвшин 1 · Доогуур зураас 3',
+  'canvas.toolbar.mindMapDiagramStyleSoftDesc':
+    'Булангийн төв · Зууван түвшин 1 · Доогуур зураас 3',
   'canvas.toolbar.mindMapThemeMorandi': 'Дэгжин Моранди',
   'canvas.toolbar.mindMapThemeNordicBlue': 'Сонгодог Нордикийн цэнхэр',
   'canvas.toolbar.mindMapThemeObsidianDark': 'Geek Dark',
@@ -300,14 +339,19 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI Generate',
   'canvas.toolbar.aiGenerateTooltip': 'Төв сэдэвт тулгуурлан үүсгэх',
   'canvas.toolbar.personalKnowledge': 'Personal knowledge',
-  'canvas.toolbar.personalKnowledgeTooltip': 'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
-  'canvas.knowledge.emptyIgnored': 'An empty folder, or a folder whose files are not finished, is not used for generation.',
+  'canvas.toolbar.personalKnowledgeTooltip':
+    'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
+  'canvas.knowledge.emptyIgnored':
+    'An empty folder, or a folder whose files are not finished, is not used for generation.',
   'canvas.toolbar.aiGenerating': 'Үүсгэж байна...',
   'canvas.toolbar.professionalContent.label': 'Мэргэжлийн контент',
-  'canvas.toolbar.professionalContent.tooltip': 'AI-ээр үүсгэсэн контентын хувьд үзэгчдийн хүндрэлийг сонгоно уу',
-  'canvas.toolbar.professionalContent.panelTitle': 'AI үүсгэсэн контентын хүссэн мэргэжлийн ур чадвар',
+  'canvas.toolbar.professionalContent.tooltip':
+    'AI-ээр үүсгэсэн контентын хувьд үзэгчдийн хүндрэлийг сонгоно уу',
+  'canvas.toolbar.professionalContent.panelTitle':
+    'AI үүсгэсэн контентын хүссэн мэргэжлийн ур чадвар',
   'canvas.toolbar.professionalContent.guideTitle': 'Эхлээд үзэгчдийн хүндрэлийг сонго',
-  'canvas.toolbar.professionalContent.guideBody': 'Энд дарж тайз эсвэл үзэгдэл сонгох ба AI үүсгэх, харилцан ярианы өөрчлөлт гэх мэт контентыг хүндрэлийн дагуу зохион байгуулна. Сонгосны дараа товчлуур нь академик тайзны шошгыг хүлээн авах болно.',
+  'canvas.toolbar.professionalContent.guideBody':
+    'Энд дарж тайз эсвэл үзэгдэл сонгох ба AI үүсгэх, харилцан ярианы өөрчлөлт гэх мэт контентыг хүндрэлийн дагуу зохион байгуулна. Сонгосны дараа товчлуур нь академик тайзны шошгыг хүлээн авах болно.',
   'canvas.toolbar.professionalContent.guideAction': 'сонгох',
   'canvas.toolbar.professionalContent.guideDismiss': 'мэдэж байсан',
   'canvas.toolbar.professionalContent.level.general.title': 'Бүх нийтийн',
@@ -324,12 +368,17 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'Практик хувилбарууд',
   'canvas.toolbar.professionalContent.level.expert.title': 'мэргэжилтэн',
   'canvas.toolbar.professionalContent.level.expert.description': 'Гүнзгийрүүлсэн',
-  'canvas.toolbar.professionalContent.notify.preference': 'AI-аар бий болгосон дараагийн контент нь "{level}" үзэгчдийн мэдлэгийн түвшинд илүү нийцэх болно.',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'Дараагийн хиймэл оюун ухаанаар үүсгэсэн контентууд нь "бүх нийтийн" хэв маягтай байх бөгөөд нэмэлт бэрхшээлийн хязгаарлалтгүй болно.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated': 'Одоогийн агуулга нь "{current}" хүндрэлтэй; Цаашид би "{next}" дээр дарж үүнийг үүсгэхэд тань туслах болно.',
-  'canvas.toolbar.professionalContent.audienceLine': 'Одоогийн үзэгчид: {level} (доороос [Мэргэжлийн контент])',
+  'canvas.toolbar.professionalContent.notify.preference':
+    'AI-аар бий болгосон дараагийн контент нь "{level}" үзэгчдийн мэдлэгийн түвшинд илүү нийцэх болно.',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
+    'Дараагийн хиймэл оюун ухаанаар үүсгэсэн контентууд нь "бүх нийтийн" хэв маягтай байх бөгөөд нэмэлт бэрхшээлийн хязгаарлалтгүй болно.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated':
+    'Одоогийн агуулга нь "{current}" хүндрэлтэй; Цаашид би "{next}" дээр дарж үүнийг үүсгэхэд тань туслах болно.',
+  'canvas.toolbar.professionalContent.audienceLine':
+    'Одоогийн үзэгчид: {level} (доороос [Мэргэжлийн контент])',
   'canvas.toolbar.educationStage': 'академик хугацаа',
-  'canvas.toolbar.educationStageTooltip': 'Хиймэл оюун ухаанаар үүсгэсэн агуулгын гүнд нөлөөлөх эрдэм шинжилгээний үе шатыг сонгоно уу.',
+  'canvas.toolbar.educationStageTooltip':
+    'Хиймэл оюун ухаанаар үүсгэсэн агуулгын гүнд нөлөөлөх эрдэм шинжилгээний үе шатыг сонгоно уу.',
   'canvas.toolbar.educationStageClear': 'Бүх нийтийн',
   'canvas.toolbar.educationStagePrimary': 'бага сургууль',
   'canvas.toolbar.educationStageMiddle': 'бага ахлах сургууль',
@@ -359,11 +408,14 @@ export default {
   'canvas.toolbar.cannotGenerate': 'Үүсгэх боломжгүй',
   'canvas.toolbar.causeAdded': 'Шалтгаан зангилаа нэмсэн',
   'canvas.toolbar.childAdded': 'Хүүхэд нэмсэн',
-  'canvas.toolbar.collabAiBlocked': 'Хамтран ажиллах горимд зөвхөн дүрс эзэмшигч нь AI үүсгэх боломжтой',
-  'canvas.toolbar.collabGuestFeatureBlocked': 'Хамтран ажиллах зочноор нэгдэх үед энэ онцлог боломжгүй.',
+  'canvas.toolbar.collabAiBlocked':
+    'Хамтран ажиллах горимд зөвхөн дүрс эзэмшигч нь AI үүсгэх боломжтой',
+  'canvas.toolbar.collabGuestFeatureBlocked':
+    'Хамтран ажиллах зочноор нэгдэх үед энэ онцлог боломжгүй.',
   'canvas.toolbar.colorLabel': 'өнгө',
   'canvas.toolbar.conceptGeneration': 'үзэл баримтлалыг бий болгох',
-  'canvas.toolbar.conceptMapModesDev': 'Үзэл баримтлалын газрын зургийн горимын функцийг боловсруулж байна',
+  'canvas.toolbar.conceptMapModesDev':
+    'Үзэл баримтлалын газрын зургийн горимын функцийг боловсруулж байна',
   'canvas.toolbar.createDiagramFirst': 'Эхлээд дүрс үүсгэнэ үү',
   'canvas.toolbar.deleteAnalogyPairHistory': 'Аналог хосыг устгах',
   'canvas.toolbar.deleteAttributeHistory': 'Атрибутыг устгах',
@@ -381,11 +433,13 @@ export default {
   'canvas.toolbar.exit': 'болих',
   'canvas.toolbar.exitFullscreen': 'Бүтэн дэлгэцээс гарах',
   'canvas.toolbar.highlighter': 'тодруулагч үзэг',
-  'canvas.toolbar.highlighterTooltip': 'Тайлбарыг зотон дээр будаж, демо хувилбараас гарах үед тэдгээрийг автоматаар арилгана',
+  'canvas.toolbar.highlighterTooltip':
+    'Тайлбарыг зотон дээр будаж, демо хувилбараас гарах үед тэдгээрийг автоматаар арилгана',
   'canvas.toolbar.highlighterChooseColor': 'тодруулагчийн өнгө',
   'canvas.toolbar.highlighterPaletteAria': 'Тодруулагчийн өнгө сонгох',
   'canvas.toolbar.insertEquation': 'Томъёо оруулах',
-  'canvas.toolbar.insertEquationTooltip': 'Курсор дээр шугаман томьёо ($...$) оруулах; Хэрэв засварлаагүй бол сонгосон зангилаа руу нэмнэ үү',
+  'canvas.toolbar.insertEquationTooltip':
+    'Курсор дээр шугаман томьёо ($...$) оруулах; Хэрэв засварлаагүй бол сонгосон зангилаа руу нэмнэ үү',
   'canvas.toolbar.insertEquationSelectNode': 'Эхлээд зангилаа сонгоно уу',
   'canvas.toolbar.insertEquationDialogTitle': 'Томъёо оруулах',
   'canvas.toolbar.insertEquationLoading': 'Тэгшитгэл засварлагчийг ачаалж байна...',
@@ -419,7 +473,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'дунд цэг',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
+  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2бц',
@@ -440,7 +494,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Синусын теорем',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'Косинус(α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'Синус(α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
+  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Давхар өнцөг',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Арифметик дамжих хугацаа',
@@ -506,10 +560,12 @@ export default {
   'canvas.presentationTimer.exitTimer': 'болих',
   'canvas.presentationTimer.startPresenting': 'яриа эхлүүлэх',
   'canvas.presentationTimer.closeHud': 'Таймерыг хаах',
-  'canvas.cachedResult.notice': 'Үр дүнг кэш хийж, шинэ үр дүнг авахын тулд функцийг дахин ашиглаарай',
+  'canvas.cachedResult.notice':
+    'Үр дүнг кэш хийж, шинэ үр дүнг авахын тулд функцийг дахин ашиглаарай',
   'canvas.classroomRemote.ariaLabel': 'Ангийн хөвөгч хэрэгсэл',
   'canvas.classroomRemote.formatPainter': 'Формат зураач',
-  'canvas.classroomRemote.resetPosition': 'Байрлал болон хэмжээг шинэчлэхийн тулд гарчгийн мөрөнд давхар товшино уу',
+  'canvas.classroomRemote.resetPosition':
+    'Байрлал болон хэмжээг шинэчлэхийн тулд гарчгийн мөрөнд давхар товшино уу',
   'canvas.classroomRemote.resize': 'Хэмжээ өөрчлөхийн тулд чирнэ үү',
   'canvas.classroomRemote.tabTopics': 'сэдэв',
   'canvas.classroomRemote.tabView': 'харах',
@@ -524,7 +580,8 @@ export default {
   'canvas.classroomRemote.topicsReset': 'Өгөгдмөлийг сэргээх',
   'canvas.classroomRemote.topicsTitle': 'Урьдчилан тохируулсан загварууд',
   'canvas.presentation.learningSheetConfirmTitle': 'Шалгалтанд орох уу?',
-  'canvas.presentation.learningSheetConfirmBody': 'Та хасагдах хаалт диаграмыг зассаар байна. Нэвтрүүлэгт орсноор ховилтой засвар дуусч, хонхойсон контент хадгалагдах болно. Үргэлжлүүлэх үү?',
+  'canvas.presentation.learningSheetConfirmBody':
+    'Та хасагдах хаалт диаграмыг зассаар байна. Нэвтрүүлэгт орсноор ховилтой засвар дуусч, хонхойсон контент хадгалагдах болно. Үргэлжлүүлэх үү?',
   'canvas.presentation.learningSheetConfirmProceed': 'Үзүүлэхээр яв',
   'canvas.presentationContextMenu.laserPointer': 'лазер заагч',
   'canvas.presentationContextMenu.spotlight': 'анхаарлын төв',
@@ -563,7 +620,8 @@ export default {
   'canvas.floatingToolbar.summaryLineDashed': 'тасархай шугам',
   'canvas.floatingToolbar.summaryLineDotted': 'тасархай шугам',
   'canvas.floatingToolbar.assocStyle': 'Холбоотой шугамын хэв маяг',
-  'canvas.floatingToolbar.assocCurveDrag': 'Радианыг тохируулахын тулд гурван цэгийн тойргийг чирнэ үү',
+  'canvas.floatingToolbar.assocCurveDrag':
+    'Радианыг тохируулахын тулд гурван цэгийн тойргийг чирнэ үү',
   'canvas.floatingToolbar.assocShape': 'Холбооны шугамын хэлбэр',
   'canvas.floatingToolbar.assocShapeCurve': 'муруй',
   'canvas.floatingToolbar.assocStartArrow': 'эхлэх сум',
@@ -579,10 +637,13 @@ export default {
   'canvas.subgraphPreview.generationFailed': 'Дэд график үүсгэж чадсангүй',
   'canvas.subgraphPreview.emptyResult': 'AI нь боломжтой хүүхдийн зангилааг буцааж өгөөгүй',
   'canvas.subgraphPreview.mergeFailed': 'Дэд графикийг одоогийн зангилаа руу нэгтгэх боломжгүй',
-  'canvas.subgraphPreview.enterNodeTextFirst': 'Эхлээд зангилаанд тохирох сэдвийн текстийг оруулна уу',
-  'canvas.subgraphPreview.topicNodeNotSupported': 'Дэд график үүсгэхийн тулд салбар зангилааг сонгоно уу',
+  'canvas.subgraphPreview.enterNodeTextFirst':
+    'Эхлээд зангилаанд тохирох сэдвийн текстийг оруулна уу',
+  'canvas.subgraphPreview.topicNodeNotSupported':
+    'Дэд график үүсгэхийн тулд салбар зангилааг сонгоно уу',
   'canvas.subgraphPreview.historyLabel': 'Ухаалаг дэд график үүсгэх',
-  'canvas.toolbar.formatBrushActivated': 'Загварыг хуулсан тул зорилтот цэг дээр нэг удаа товшино уу. Format Painter дээр давхар товшоод тасралтгүй хэрэглээрэй (Esc эсвэл цуцлахын тулд хоосон зай дээр дарна уу)',
+  'canvas.toolbar.formatBrushActivated':
+    'Загварыг хуулсан тул зорилтот цэг дээр нэг удаа товшино уу. Format Painter дээр давхар товшоод тасралтгүй хэрэглээрэй (Esc эсвэл цуцлахын тулд хоосон зай дээр дарна уу)',
   'canvas.toolbar.formatBrushApplied': 'Форматыг {count} зангилаанд ашигласан',
   'canvas.toolbar.formatBrushApplyFailed': 'Сонгосон зангилаанд форматыг ашиглах боломжгүй',
   'canvas.toolbar.formatBrushCancelled': 'Сойз форматыг цуцалсан',
@@ -593,15 +654,19 @@ export default {
   'canvas.toolbar.layoutDirectionToggled': 'Байршлын чиглэлийг өөрчилсөн',
   'canvas.toolbar.learningSheetRestored': 'Хичээлийн хуудас сэргээгдсэн',
   'canvas.toolbar.moreAppConceptMapModes': 'үзэл баримтлалын газрын зургийн загвар',
-  'canvas.toolbar.moreAppConceptMapModesDesc': 'Одоогоор стандарт горим, илүү олон горимууд удахгүй гарах болно',
+  'canvas.toolbar.moreAppConceptMapModesDesc':
+    'Одоогоор стандарт горим, илүү олон горимууд удахгүй гарах болно',
   'canvas.toolbar.moreAppLearningSheet': 'Нүхтэй хаалт диаграм',
-  'canvas.toolbar.moreAppLearningSheetDesc': 'Санамсаргүй байдлаар хоосон орхино уу, энэ нь судлах, хянах сайн арга юм',
+  'canvas.toolbar.moreAppLearningSheetDesc':
+    'Санамсаргүй байдлаар хоосон орхино уу, энэ нь судлах, хянах сайн арга юм',
   'canvas.toolbar.moreAppWaterfall': 'AI тархи довтолгоо',
-  'canvas.toolbar.moreAppWaterfallDesc': 'Дивергент болон нэгдмэл сэтгэлгээг тодорхой болгохын тулд багц зангилаанаас сонгоно уу',
+  'canvas.toolbar.moreAppWaterfallDesc':
+    'Дивергент болон нэгдмэл сэтгэлгээг тодорхой болгохын тулд багц зангилаанаас сонгоно уу',
   'canvas.toolbar.moreAppSnapshot': 'Хормын хувилбар',
   'canvas.toolbar.moreAppSnapshotDesc': 'Одоогийн дүрсний хувилбарыг хадгалах (10 хүртэл)',
   'canvas.toolbar.moreAppTranslateLabel': 'орчуулах',
-  'canvas.toolbar.moreAppTranslateLabelDesc': 'Диаграм дээрх бүх зангилаа болон холболтын шошгыг одоогийн интерфэйсийн хэлний дагуу орчуулахын тулд AI ашиглана уу',
+  'canvas.toolbar.moreAppTranslateLabelDesc':
+    'Диаграм дээрх бүх зангилаа болон холболтын шошгыг одоогийн интерфэйсийн хэлний дагуу орчуулахын тулд AI ашиглана уу',
   'canvas.toolbar.translateLabelTitle': 'Орчуулгын дүрс тэмдэг',
   'canvas.toolbar.translateLabelSource': 'Орчуулах хаягууд ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'зорилтот хэл',
@@ -613,24 +678,35 @@ export default {
   'canvas.toolbar.translateLabelAndMore': '{n} зүйл харагдахгүй байна...',
   'canvas.toolbar.translateLabelInProgress': 'Дүрсийг орчуулж байна...',
   'canvas.toolbar.translateLabelBannerTitle': 'Орчуулж буй дүрс',
-  'canvas.toolbar.translateLabelFallbackEnInfo': 'Одоогийн интерфэйсийн хэлийг орчуулгын зорилт болгон дэмждэггүй бөгөөд англи хэл дээрх гаралтыг ашиглах болно.',
+  'canvas.toolbar.translateLabelFallbackEnInfo':
+    'Одоогийн интерфэйсийн хэлийг орчуулгын зорилт болгон дэмждэггүй бөгөөд англи хэл дээрх гаралтыг ашиглах болно.',
   'canvas.toolbar.translateLabelFailed': 'Орчуулга амжилтгүй боллоо, дараа дахин оролдоно уу',
   'canvas.toolbar.translateLabelDone': 'Орчуулга дууссан',
   'canvas.toolbar.moreAppVirtualKeyboard': 'виртуал гар',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'Англи хэл дээрх дэлгэцийн гар; Хятад болон бусад хэлний хувьд системийн оруулах аргыг ашиглана уу',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc':
+    'Англи хэл дээрх дэлгэцийн гар; Хятад болон бусад хэлний хувьд системийн оруулах аргыг ашиглана уу',
   'canvas.toolbar.virtualKeyboardClose': 'Гарыг хаах',
-  'canvas.toolbar.virtualKeyboardFocusHint': 'Зангилаа сонгож, шууд оруулах нь анхны контентыг арилгах болно; Та мөн шошгон дээр давхар товшиж засварлах боломжтой.',
+  'canvas.toolbar.virtualKeyboardFocusHint':
+    'Зангилаа сонгож, шууд оруулах нь анхны контентыг арилгах болно; Та мөн шошгон дээр давхар товшиж засварлах боломжтой.',
   'canvas.toolbar.virtualKeyboardIme': 'Системийн оролтын арга',
-  'canvas.toolbar.virtualKeyboardImeHint': 'Оруулахдаа физик гар эсвэл системийн гарыг ашиглана уу. Нэр дэвшигчийн цонхыг системийн оролтын аргаар хангана.',
-  'canvas.toolbar.snapshotSaveFirst': 'Эхлээд дүрсийг хадгалаад дараа нь агшин зуурын зургийг авна уу',
+  'canvas.toolbar.virtualKeyboardImeHint':
+    'Оруулахдаа физик гар эсвэл системийн гарыг ашиглана уу. Нэр дэвшигчийн цонхыг системийн оролтын аргаар хангана.',
+  'canvas.toolbar.snapshotSaveFirst':
+    'Эхлээд дүрсийг хадгалаад дараа нь агшин зуурын зургийг авна уу',
   'canvas.toolbar.snapshotTaken': 'Зургийг {n} хадгалсан',
   'canvas.toolbar.snapshotFailed': 'Хормын хувилбарыг хадгалж чадсангүй, дахин оролдоно уу',
-  'canvas.toolbar.snapshotTooLarge': 'Хормын хувилбар хэт том байна (дээд тал нь {max} KB). Зургийн агуулгыг хялбарчлаад дахин оролдоно уу.',
-  'canvas.toolbar.snapshotRateLimited': 'Хэт ойр ойрхон зураг авах үйлдэл хийх тул дараа дахин оролдоно уу.',
-  'canvas.toolbar.snapshotDiagramNotFound': 'Ямар ч дүрс олдсонгүй. Хуудсыг шинэчлэх эсвэл номын сангаас нээнэ үү.',
-  'canvas.library.diagramNotFound': 'Дүрс олдсонгүй, устгасан байж магадгүй. Галерейгаас бусад газрын зургийг нээнэ үү.',
-  'canvas.library.saveBeforeSwitchFailed': 'Одоогийн газрын зургийг сэлгэхээс өмнө хадгалах боломжгүй, энд үлдэж дахин оролдоно уу.',
-  'canvas.toolbar.snapshotConflict': 'Хормын хувилбарыг хадгалах боломжгүй (зөрчил). Дахин оролдоно уу.',
+  'canvas.toolbar.snapshotTooLarge':
+    'Хормын хувилбар хэт том байна (дээд тал нь {max} KB). Зургийн агуулгыг хялбарчлаад дахин оролдоно уу.',
+  'canvas.toolbar.snapshotRateLimited':
+    'Хэт ойр ойрхон зураг авах үйлдэл хийх тул дараа дахин оролдоно уу.',
+  'canvas.toolbar.snapshotDiagramNotFound':
+    'Ямар ч дүрс олдсонгүй. Хуудсыг шинэчлэх эсвэл номын сангаас нээнэ үү.',
+  'canvas.library.diagramNotFound':
+    'Дүрс олдсонгүй, устгасан байж магадгүй. Галерейгаас бусад газрын зургийг нээнэ үү.',
+  'canvas.library.saveBeforeSwitchFailed':
+    'Одоогийн газрын зургийг сэлгэхээс өмнө хадгалах боломжгүй, энд үлдэж дахин оролдоно уу.',
+  'canvas.toolbar.snapshotConflict':
+    'Хормын хувилбарыг хадгалах боломжгүй (зөрчил). Дахин оролдоно уу.',
   'canvas.toolbar.newAssociation': 'Шинэ холбоо',
   'canvas.toolbar.newAttribute': 'шинэ өмч',
   'canvas.toolbar.newBranch': 'шинэ салбар',
@@ -656,19 +732,28 @@ export default {
   'canvas.toolbar.delete': 'устгах',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'Эхлээд салбар эсвэл дэд зангилааг сонгоно уу',
-  'canvas.toolbar.selectCategoryOrLeafDelete': 'Ангилал эсвэл дэд зүйлийн зангилаа сонгоно уу (сэдвийн зангилааг устгах боломжгүй)',
-  'canvas.toolbar.selectCauseOrEffectForAdd': 'Эхлээд шалтгаан эсвэл үр дүнгийн цэгийг сонгоно уу (завсрын үйл явдлыг бүү сонго), дараа нь ижил баганад нэмэхийн тулд Enter дарна уу.',
-  'canvas.toolbar.selectTreeBranchForChild': 'Дэд зүйл нэмэхийн тулд категори эсвэл категорийн доор оруулгыг сонгоно уу, эсвэл шинэ ангилал нэмэх сэдвийг сонгоно уу',
+  'canvas.toolbar.selectCategoryOrLeafDelete':
+    'Ангилал эсвэл дэд зүйлийн зангилаа сонгоно уу (сэдвийн зангилааг устгах боломжгүй)',
+  'canvas.toolbar.selectCauseOrEffectForAdd':
+    'Эхлээд шалтгаан эсвэл үр дүнгийн цэгийг сонгоно уу (завсрын үйл явдлыг бүү сонго), дараа нь ижил баганад нэмэхийн тулд Enter дарна уу.',
+  'canvas.toolbar.selectTreeBranchForChild':
+    'Дэд зүйл нэмэхийн тулд категори эсвэл категорийн доор оруулгыг сонгоно уу, эсвэл шинэ ангилал нэмэх сэдвийг сонгоно уу',
   'canvas.toolbar.selectNodesFirst': 'Зангилаа сонгоод ажиллуулна уу',
   'canvas.toolbar.nodeStyleFollow': 'зангилаа дагах',
-  'canvas.toolbar.nodeStyleFollowHint': 'Асаалттай үед зангилааны хэв маягийн мөр нь сонгосон зангилааг дагадаг; унтраасан үед энэ нь далд болно.',
+  'canvas.toolbar.nodeStyleFollowHint':
+    'Асаалттай үед зангилааны хэв маягийн мөр нь сонгосон зангилааг дагадаг; унтраасан үед энэ нь далд болно.',
   'canvas.toolbar.selectNodesToDelete': 'Эхлээд устгах цэгийг сонгоно уу',
-  'canvas.toolbar.selectPartForSubpart': 'Эхлээд дэд хэсэг нэмэхийг хүсч буй зангилаагаа сонгоно уу',
+  'canvas.toolbar.selectPartForSubpart':
+    'Эхлээд дэд хэсэг нэмэхийг хүсч буй зангилаагаа сонгоно уу',
   'canvas.toolbar.selectNodeForNextLevel': 'Please select a node to add the next level to',
-  'canvas.toolbar.selectPartThenEnter': 'Дэд хэсгүүдийг нэмэхийн тулд зарим зангилаа сонгоод Enter дарна уу',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'Ижил төстэй эсвэл ялгаатай зангилаа сонгоно уу (сэдвийн зангилааг устгах боломжгүй)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'Эхлээд ижил төстэй эсвэл ялгаатай цэгийг сонгоно уу',
-  'canvas.toolbar.selectStepForSubstep': 'Эхлээд дэд алхам нэмэхийг хүсэж буй алхамын зангилааг сонгоно уу',
+  'canvas.toolbar.selectPartThenEnter':
+    'Дэд хэсгүүдийг нэмэхийн тулд зарим зангилаа сонгоод Enter дарна уу',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
+    'Ижил төстэй эсвэл ялгаатай зангилаа сонгоно уу (сэдвийн зангилааг устгах боломжгүй)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
+    'Эхлээд ижил төстэй эсвэл ялгаатай цэгийг сонгоно уу',
+  'canvas.toolbar.selectStepForSubstep':
+    'Эхлээд дэд алхам нэмэхийг хүсэж буй алхамын зангилааг сонгоно уу',
   'canvas.toolbar.similarityWithIndex': 'Ижил төстэй байдал {n}',
   'canvas.toolbar.stepAdded': 'Алхам нэмсэн',
   'canvas.toolbar.styleApplied': 'Загвар хэрэглэсэн',
@@ -718,7 +803,8 @@ export default {
   'canvas.topBar.schoolCollab': 'Кампус доторх хамтын ажиллагаа',
   'canvas.topBar.zhihuiUnavailable': 'Ухаалаг зургийн диаграм одоогоор боломжгүй байна',
   'canvas.topBar.zhihuiNeedMindmap': 'Зураглал нь зөвхөн оюун ухааны зураглалыг дэмждэг',
-  'canvas.topBar.zhihuiSaveFailed': 'Газрын зургийг хадгалж чадсангүй, үүсгэсэн газрын зургийг нээж чадсангүй.',
+  'canvas.topBar.zhihuiSaveFailed':
+    'Газрын зургийг хадгалж чадсангүй, үүсгэсэн газрын зургийг нээж чадсангүй.',
   'canvas.topBar.sharedCollab': 'Хамтдаа хамтран ажилла',
   'canvas.topBar.teachingDesign': 'MindMate AI',
   'canvas.subtitles.tooltip': 'Шууд хадмал орчуулга (микрофон)',
@@ -726,29 +812,35 @@ export default {
   'canvas.subtitles.listening': 'Сонсож байна...',
   'canvas.subtitles.micFailed': 'Микрофон ашиглах боломжгүй.',
   'canvas.subtitles.micUnavailable': 'Одоогийн хөтөч микрофон ашиглах боломжгүй.',
-  'canvas.subtitles.wsError': 'Хадмал холболт амжилтгүй болсон тул сүлжээ болон нэвтрэх статусаа шалгана уу.',
+  'canvas.subtitles.wsError':
+    'Хадмал холболт амжилтгүй болсон тул сүлжээ болон нэвтрэх статусаа шалгана уу.',
   'canvas.subtitles.genericError': 'Хадмал орчуулгын алдаа',
   'canvas.translation.tooltip': 'Шууд орчуулга (микрофон)',
   'canvas.translation.aria': 'Бодит цагийн орчуулгыг сэлгэх',
   'canvas.translation.listening': 'Орчуулахыг сонсож байна...',
   'canvas.translation.micFailed': 'Микрофон ашиглах боломжгүй.',
   'canvas.translation.micUnavailable': 'Одоогийн хөтөч микрофон ашиглах боломжгүй.',
-  'canvas.translation.wsError': 'Орчуулгын холболт амжилтгүй болсон тул сүлжээ болон нэвтрэх статусаа шалгана уу.',
+  'canvas.translation.wsError':
+    'Орчуулгын холболт амжилтгүй болсон тул сүлжээ болон нэвтрэх статусаа шалгана уу.',
   'canvas.translation.genericError': 'Орчуулгын алдаа',
   'canvas.translation.start': 'Орчуулгыг эхлүүлэх',
   'canvas.translation.stop': 'Орчуулгыг зогсоо',
   'canvas.topBar.snapshotRecallTooltip': '{n} агшин зуурын зургийг сэргээх',
   'canvas.topBar.snapshotRecallTitle': 'Хормын хувилбарыг сэргээх',
-  'canvas.topBar.snapshotRecallConfirm': '{n} агшин зуурын зургийг сэргээх үү? Одоогийн өөрчлөлтүүд солигдох болно.',
+  'canvas.topBar.snapshotRecallConfirm':
+    '{n} агшин зуурын зургийг сэргээх үү? Одоогийн өөрчлөлтүүд солигдох болно.',
   'canvas.topBar.snapshotRecallConfirmBtn': 'сэргээх',
   'canvas.topBar.snapshotRecallCancelBtn': 'Цуцлах',
   'canvas.topBar.snapshotRecallHistory': 'Сэргээхээс өмнө {n} агшин зуурын зураг',
   'canvas.topBar.snapshotRecallFailed': 'Хормын хувилбарыг сэргээж чадсангүй, дахин оролдоно уу',
-  'canvas.topBar.snapshotRecallNoDiagram': 'Эхлээд дүрсийг галлерейд хадгалаад дараа нь агшин зуурын зургийг сэргээнэ үү.',
-  'canvas.topBar.snapshotRecallNoType': 'Дүрсийн төрөл хараахан бэлэн болоогүй байна, дараа дахин оролдоно уу.',
+  'canvas.topBar.snapshotRecallNoDiagram':
+    'Эхлээд дүрсийг галлерейд хадгалаад дараа нь агшин зуурын зургийг сэргээнэ үү.',
+  'canvas.topBar.snapshotRecallNoType':
+    'Дүрсийн төрөл хараахан бэлэн болоогүй байна, дараа дахин оролдоно уу.',
   'canvas.topBar.snapshotDeleted': 'Устгасан агшин зуурын зураг {n}',
   'canvas.topBar.snapshotDeleteFailed': 'Хормын хувилбарыг устгаж чадсангүй, дахин оролдоно уу',
-  'canvas.topBar.snapshotBadgeTooltip': 'Зургийг сэргээхийн тулд товшино уу {n} · Устгахын тулд Ctrl+ дарна уу',
+  'canvas.topBar.snapshotBadgeTooltip':
+    'Зургийг сэргээхийн тулд товшино уу {n} · Устгахын тулд Ctrl+ дарна уу',
   'canvas.topBar.snapshotRecallingTooltip': 'Зургийг сэргээж байна {n}…',
   'canvas.zoomControls.exitFullscreen': 'Бүтэн дэлгэцээс гарах',
   'canvas.zoomControls.fitCanvas': 'Зотон дээр дасан зохицох',
@@ -802,7 +894,8 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'салбар',
   'canvas.mindMapSlideOverlay.region': 'Слайд шоуны хяналт',
   'canvas.mindMapSlideOverlay.progress': 'Слайд явц, үсрэхийн тулд товшино уу',
-  'canvas.mindMapSlideOverlay.shortcuts': 'Слайд дээр дарж эсвэл Space/→ Дараагийн хуудас · ← Өмнөх хуудас · Нүүр/Төгсгөлийн Нүүр/Төгсгөлийн хуудас · Esc товчийг дарж слайд шоунаас гарна.',
+  'canvas.mindMapSlideOverlay.shortcuts':
+    'Слайд дээр дарж эсвэл Space/→ Дараагийн хуудас · ← Өмнөх хуудас · Нүүр/Төгсгөлийн Нүүр/Төгсгөлийн хуудас · Esc товчийг дарж слайд шоунаас гарна.',
   'canvas.mindMapSlideOverlay.exit': 'Слайд шоунаас гарах',
   'canvas.mindMapSlideOverlay.collapse': 'Хяналтын мөрийг буулгах',
   'canvas.mindMapSlideOverlay.expand': 'Хяналтын мөрийг өргөжүүлэх',
@@ -813,17 +906,22 @@ export default {
   'canvas.zoomControls.collabTurnOff': 'Онлайн хамтын ажиллагааг хаах',
   'canvasPage.collaborationFooter': 'Онлайн хамтын ажиллагаа',
   'canvasPage.collaborationFooterOwner': '{username}-д зориулсан онлайн хамтын ажиллагаа',
-  'canvasPage.collaborationFooterOwnerDiagram': '{username}-д зориулсан "{diagramTitle}" хамтын ажиллагааны дүрс тэмдэг',
+  'canvasPage.collaborationFooterOwnerDiagram':
+    '{username}-д зориулсан "{diagramTitle}" хамтын ажиллагааны дүрс тэмдэг',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」Онлайн хамтын ажиллагаа',
-  'canvasPage.collaborationFooterSchool': 'Кампус доторх хамтын ажиллагаа хийгдэж байна-хамт ажиллагсад харилцан ярианы жагсаалтаас нэгдэх боломжтой.',
-  'canvasPage.collaborationFooterSchoolDiagram': '"{diagramTitle}" оюутны хотхоны хамтын ажиллагаа явагдаж байна - хамт олон харилцан ярианы жагсаалтаас нэгдэх боломжтой.',
-  'canvasPage.collabRoomIdleEnding': 'Ойролцоогоор {seconds} секунд зогссоны дараа дүрсний хамтын ажиллагаа автоматаар дуусна - дүрсийг засварлах хугацааг хойшлуулж болно',
+  'canvasPage.collaborationFooterSchool':
+    'Кампус доторх хамтын ажиллагаа хийгдэж байна-хамт ажиллагсад харилцан ярианы жагсаалтаас нэгдэх боломжтой.',
+  'canvasPage.collaborationFooterSchoolDiagram':
+    '"{diagramTitle}" оюутны хотхоны хамтын ажиллагаа явагдаж байна - хамт олон харилцан ярианы жагсаалтаас нэгдэх боломжтой.',
+  'canvasPage.collabRoomIdleEnding':
+    'Ойролцоогоор {seconds} секунд зогссоны дараа дүрсний хамтын ажиллагаа автоматаар дуусна - дүрсийг засварлах хугацааг хойшлуулж болно',
   'conceptMap.focus.noResult': 'Үр дүн алга',
   'conceptMap.focus.validationRequestFailed': 'Баталгаажуулах хүсэлт амжилтгүй боллоо',
   'diagram.aiGenerating': 'AI...',
   'diagram.alternativeDimensions.braceTitle': 'Энэ сэдвийн бусад боломжит хэмжигдэхүүнүүд:',
   'diagram.alternativeDimensions.bridgeAnalogiesTitle': 'Энэ сэдвийн бусад боломжит аналогууд:',
-  'diagram.alternativeDimensions.treeMapTitle': 'Энэ сэдвийн бусад боломжит ангиллын хэмжигдэхүүнүүд:',
+  'diagram.alternativeDimensions.treeMapTitle':
+    'Энэ сэдвийн бусад боломжит ангиллын хэмжигдэхүүнүүд:',
   'diagram.bridgeMap.alternativesEmpty': '[Өөр харилцааг энд харуулах болно]',
   'diagram.conceptMap.focusQuestionPrefix': 'Анхаарах асуултууд:',
   'diagram.conceptMap.focusQuestionSuffix': 'Та оруулна уу',
@@ -848,7 +946,8 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'Зангилааны функцийг нэмж боловсруулж байна',
   'diagram.contextMenu.paste': 'Буулгах',
   'diagram.contextMenu.warningCreateDiagramFirst': 'Эхлээд дүрс үүсгэнэ үү',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'Эхлээд ижил төстэй эсвэл ялгаатай цэгийг сонгоно уу',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff':
+    'Эхлээд ижил төстэй эсвэл ялгаатай цэгийг сонгоно уу',
   'diagram.defaultNewConcept': 'шинэ үзэл баримтлал',
   'diagram.dimension.classificationAz': 'Ангиллын үндэс',
   'diagram.dimension.classificationEn': 'Ангиллын үндэс',
@@ -873,31 +972,47 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'Хэрэгслийн мөрийг буулгах',
   'canvas.mindMapSideToolbar.outline': 'шаталсан тойм',
   'canvas.mindMapSideToolbar.waterfall': 'AI тархи довтолгоо',
-  'canvas.mindMapWaterfall.panelHint': 'Салбарын зөвлөмжийг үүсгэх цэгийг сонгоод тэдгээрийг оруулахын тулд зураг руу чирнэ үү.',
-  'canvas.mindMapWaterfall.emptyHint': 'Одоогоор ямар ч санал байхгүй байна. Эхлээд зотон дээрх зангилаа сонгох эсвэл дахин үүсгэхийн тулд товшино уу.',
-  'canvas.mindMapWaterfall.dragHint': 'Олон сонголт дээр дарж, оруулахын тулд газрын зургийн зангилаа руу чирнэ үү; Үүнийг нэгдүгээр түвшний салбар болгон нэмэхийн тулд хоосон зай руу чирнэ үү.',
+  'canvas.mindMapWaterfall.panelHint':
+    'Салбарын зөвлөмжийг үүсгэх цэгийг сонгоод тэдгээрийг оруулахын тулд зураг руу чирнэ үү.',
+  'canvas.mindMapWaterfall.emptyHint':
+    'Одоогоор ямар ч санал байхгүй байна. Эхлээд зотон дээрх зангилаа сонгох эсвэл дахин үүсгэхийн тулд товшино уу.',
+  'canvas.mindMapWaterfall.dragHint':
+    'Олон сонголт дээр дарж, оруулахын тулд газрын зургийн зангилаа руу чирнэ үү; Үүнийг нэгдүгээр түвшний салбар болгон нэмэхийн тулд хоосон зай руу чирнэ үү.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'AI тархи довтолгооноос зангилаануудыг чир',
-  'canvas.mindMapOneSentence.intro': 'Сэдвийг оруулна уу, эсвэл салбаруудын тоо, ангиллын хэмжээс, алхам гэх мэт бүтцийн шаардлагуудыг тайлбарлана уу.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder': 'Тухайлбал: Бээжингийн гурван өдрийн аялалын төлөвлөгөө, хувцас, хоол, байр, унаа гэсэн дөрвөн салбар',
+  'canvas.mindMapOneSentence.intro':
+    'Сэдвийг оруулна уу, эсвэл салбаруудын тоо, ангиллын хэмжээс, алхам гэх мэт бүтцийн шаардлагуудыг тайлбарлана уу.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder':
+    'Тухайлбал: Бээжингийн гурван өдрийн аялалын төлөвлөгөө, хувцас, хоол, байр, унаа гэсэн дөрвөн салбар',
   'canvas.mindMapOneSentence.examplesTitle': 'Санал болгож буй урам зориг',
   'canvas.mindMapOneSentence.generateButton': 'үүсгэж эхлээрэй',
-  'canvas.mindMapOneSentence.example1': 'Бээжингийн гурван өдрийн аялалын төлөвлөгөө, хувцас, хоол, байр, унаа гэсэн дөрвөн салбар',
-  'canvas.mindMapOneSentence.example2': '"Шинэ бүтээгдэхүүн гаргах"-ыг шинжлэхийн тулд SWOT ашиглана уу: давуу тал, сул тал, боломж, аюул занал',
-  'canvas.mindMapOneSentence.example3': 'Бага сургуулийн байгалийн ухааны хичээл "Усны гурван төрийн өөрчлөлт", энгийн хэлээр, түвшин бүрт 6 үгээс илүүгүй',
+  'canvas.mindMapOneSentence.example1':
+    'Бээжингийн гурван өдрийн аялалын төлөвлөгөө, хувцас, хоол, байр, унаа гэсэн дөрвөн салбар',
+  'canvas.mindMapOneSentence.example2':
+    '"Шинэ бүтээгдэхүүн гаргах"-ыг шинжлэхийн тулд SWOT ашиглана уу: давуу тал, сул тал, боломж, аюул занал',
+  'canvas.mindMapOneSentence.example3':
+    'Бага сургуулийн байгалийн ухааны хичээл "Усны гурван төрийн өөрчлөлт", энгийн хэлээр, түвшин бүрт 6 үгээс илүүгүй',
   'canvas.mindMapOneSentence.suggestion.add_node': 'Хятад салбар нэмнэ үү',
-  'canvas.mindMapOneSentence.suggestion.update_node': 'Ундааны шинжилгээг ундааны шинжилгээ болгон өөрчлөх',
+  'canvas.mindMapOneSentence.suggestion.update_node':
+    'Ундааны шинжилгээг ундааны шинжилгээ болгон өөрчлөх',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': '2.1-ийг ногоон цай болгон өөрчил',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'Дугаарыг идэвхжүүлсний дараа та "2.1-ийг... болгож өөрчлөх" "2-рыг..." гэж хэлж болно.',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint':
+    'Дугаарыг идэвхжүүлсний дараа та "2.1-ийг... болгож өөрчлөх" "2-рыг..." гэж хэлж болно.',
   'canvas.mindMapOneSentence.suggestion.update_center': 'Сэдвийг цай болгон өөрчилсөн',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'Ундааны шинжилгээний салбарыг устгах',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'Хятад дахь салбарыг дуусга',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'Газрын зургийг дуусгахад тусална уу',
-  'canvas.mindMapOneSentence.suggestion.set_content_level': 'Мэргэжлийн агуулгыг ерөнхий, бага сургууль, дунд сургууль, ахлах сургууль, коллеж, насанд хүрэгчид эсвэл шинжээч болгон өөрчлөх',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'Мэргэжлийн контент {level} болж өөрчлөгдсөн',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'Долоо дахь түвшин нь доод талын "Мэргэжлийн контент"-тэй нийцдэг',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'Тоо, хятад хэл, тойрог, үсэг эсвэл бүлгийн дугаарыг идэвхжүүлнэ үү',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': '{style} дугаарыг идэвхжүүлнэ үү',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'Та "тоон дугаарлахыг идэвхжүүлэх" "хятад дугаарлахыг идэвхжүүлэх" гэж хэлж болно.',
+  'canvas.mindMapOneSentence.suggestion.set_content_level':
+    'Мэргэжлийн агуулгыг ерөнхий, бага сургууль, дунд сургууль, ахлах сургууль, коллеж, насанд хүрэгчид эсвэл шинжээч болгон өөрчлөх',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
+    'Мэргэжлийн контент {level} болж өөрчлөгдсөн',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
+    'Долоо дахь түвшин нь доод талын "Мэргэжлийн контент"-тэй нийцдэг',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
+    'Тоо, хятад хэл, тойрог, үсэг эсвэл бүлгийн дугаарыг идэвхжүүлнэ үү',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase':
+    '{style} дугаарыг идэвхжүүлнэ үү',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
+    'Та "тоон дугаарлахыг идэвхжүүлэх" "хятад дугаарлахыг идэвхжүүлэх" гэж хэлж болно.',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'тоо',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'Хятад',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'тойрог',
@@ -907,9 +1022,11 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'Нууцлагдсан дугаар',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'Хятадын энэ салбарыг тайлбарла',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'Энэ зангилааг танилцуулна уу',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'Та "Хятадыг тайлбарлах", "Энэ зангилааг танилцуулах" гэж хэлж болно; зангилаа сонгосны дараа та "Үүнийг нэвтрүүлэх" гэж хэлж болно.',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
+    'Та "Хятадыг тайлбарлах", "Энэ зангилааг танилцуулах" гэж хэлж болно; зангилаа сонгосны дараа та "Үүнийг нэвтрүүлэх" гэж хэлж болно.',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Зангилааны үйл ажиллагааны гарын авлага',
-  'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'Зангилааны үйл ажиллагааны гарын авлагыг буулгах',
+  'canvas.mindMapOneSentence.nodeActionGuide.collapse':
+    'Зангилааны үйл ажиллагааны гарын авлагыг буулгах',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'нэрээр',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.thisNode': 'энэ зангилаа',
   'canvas.mindMapOneSentence.inputPlaceholder': 'Сэдвийг тайлбарлах эсвэл хүсэлтийг өөрчлөх...',
@@ -918,54 +1035,86 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'Дуут оролт',
   'canvas.mindMapOneSentence.photoButton': 'Зураг байршуулах',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 Зураг',
-  'canvas.mindMapOneSentence.photoNeedsDiagram': 'Зургийг байршуулахаас өмнө дүрсийг галлерейд хадгална уу.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram':
+    'Зургийг байршуулахаас өмнө дүрсийг галлерейд хадгална уу.',
   'canvas.mindMapOneSentence.photoInvalidType': 'JPG, PNG эсвэл WebP зургийг сонгоно уу.',
   'canvas.mindMapOneSentence.photoTooLarge': 'Зураг хэт том, дээд тал нь 10MB.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'оюун ухааны газрын зураг',
-  'canvas.mindMapOneSentence.photoHanddrawnReply': '"{topic}" гараар зурсан оюун ухааны зураг илэрсэн. Зотон болгон дахин бүтээж, бүтцийн тоймыг баримт бичгийн хураангуй болгон хадгалсан.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': '"{topic}" гараар зурсан оюун ухааны зураг илэрсэн. Үндсэн зураг дээр дахин бүтээгдсэн, бүтцийн тоймыг баримт бичгийн хураангуй болгон хадгалсан. Галерейн синхрончлол дуусаагүй байна, хадгалах эсвэл дахин оролдоно уу.',
-  'canvas.mindMapOneSentence.photoOcrReply': 'Хүлээн зөвшөөрөгдсөн зургийн текст:\n{excerpt}\n\nБүрэн текстийг баримт бичгийн хураангуй хэсэгт хадгалсан.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply':
+    '"{topic}" гараар зурсан оюун ухааны зураг илэрсэн. Зотон болгон дахин бүтээж, бүтцийн тоймыг баримт бичгийн хураангуй болгон хадгалсан.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
+    '"{topic}" гараар зурсан оюун ухааны зураг илэрсэн. Үндсэн зураг дээр дахин бүтээгдсэн, бүтцийн тоймыг баримт бичгийн хураангуй болгон хадгалсан. Галерейн синхрончлол дуусаагүй байна, хадгалах эсвэл дахин оролдоно уу.',
+  'canvas.mindMapOneSentence.photoOcrReply':
+    'Хүлээн зөвшөөрөгдсөн зургийн текст:\n{excerpt}\n\nБүрэн текстийг баримт бичгийн хураангуй хэсэгт хадгалсан.',
   'canvas.mindMapOneSentence.photoFailed': 'Зургийг боловсруулах боломжгүй.',
   'canvas.mindMapOneSentence.micDenied': 'Микрофон байхгүй, хөтчийн зөвшөөрлийг шалгана уу',
   'canvas.mindMapOneSentence.ttsToggle': 'Чанга уншина уу',
-  'canvas.mindMapOneSentence.kittyWelcome': 'Сайн байна уу, та ямар оюуны диаграм зурахыг хүсч байгаагаа хэлээрэй, эсвэл дараа нь өөрчлөхөд тань тусална уу.',
+  'canvas.mindMapOneSentence.kittyWelcome':
+    'Сайн байна уу, та ямар оюуны диаграм зурахыг хүсч байгаагаа хэлээрэй, эсвэл дараа нь өөрчлөхөд тань тусална уу.',
   'canvas.mindMapOneSentence.switchDiagramType': 'За, {type} руу шилжиж байна...',
   'canvas.mindMapOneSentence.kittyGenerating': 'За, газрын зураг үүсгэж байна...',
-  'canvas.mindMapOneSentence.kittyGenerateDone': 'Газрын зураг үүсгэгдсэн. Салбар эсвэл зангилааг өөрчлөхийн тулд үргэлжлүүлэн бичнэ үү.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed': 'Газрын зураг үүсгэж чадсангүй. Дахин оролдох эсвэл тайлбарыг тохируулна уу.',
-  'canvas.mindMapOneSentence.kittyEditFailed': 'Өөрчлөлтийг дуусгах боломжгүй байна, өөр үгээр дахин оролдоно уу.',
-  'canvas.mindMapOneSentence.kittyEditStale': 'Энэ өөрчлөлт зураг дээр хүчин төгөлдөр болсонгүй (хугацаа нь дууссан эсвэл өөрчлөлт байхгүй байж магадгүй), дахин оролдоно уу.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Canvas энэ өөрчлөлтийг баталгаажуулж чадсангүй, газрын зураг хэвээрээ байна.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'Локал файлыг өөрчилсөн боловч синхрончлол амжилтгүй болсон. Дараа дахин оролдоно уу.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Канвас синк амжилтгүй болсон тул дараа дахин оролдоно уу.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'Канвас синхрончлол амжилтгүй болсон ({detail}), дараа дахин оролдоно уу.',
-  'canvas.mindMapOneSentence.kittyEditBusy': 'Газрын зургийг үүсгэж байна. Өөрчлөлт хийхээсээ өмнө зураг дуусах хүртэл хүлээнэ үү.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued': '{models}-ын үр дүн гарсаар байгаа бөгөөд таны хүсэлт дууссаны дараа автоматаар хэрэгжих болно.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'Бусад загваруудын үр дүн гарсаар байгаа бөгөөд таны хүсэлт дууссаны дараа автоматаар хэрэгжих болно.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'Бусад загварууд бэлэн болсон бөгөөд таны хүсэлтийг үргэлжлүүлэн гүйцэтгэж байна...',
+  'canvas.mindMapOneSentence.kittyGenerateDone':
+    'Газрын зураг үүсгэгдсэн. Салбар эсвэл зангилааг өөрчлөхийн тулд үргэлжлүүлэн бичнэ үү.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed':
+    'Газрын зураг үүсгэж чадсангүй. Дахин оролдох эсвэл тайлбарыг тохируулна уу.',
+  'canvas.mindMapOneSentence.kittyEditFailed':
+    'Өөрчлөлтийг дуусгах боломжгүй байна, өөр үгээр дахин оролдоно уу.',
+  'canvas.mindMapOneSentence.kittyEditStale':
+    'Энэ өөрчлөлт зураг дээр хүчин төгөлдөр болсонгүй (хугацаа нь дууссан эсвэл өөрчлөлт байхгүй байж магадгүй), дахин оролдоно уу.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
+    'Canvas энэ өөрчлөлтийг баталгаажуулж чадсангүй, газрын зураг хэвээрээ байна.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed':
+    'Локал файлыг өөрчилсөн боловч синхрончлол амжилтгүй болсон. Дараа дахин оролдоно уу.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed':
+    'Канвас синк амжилтгүй болсон тул дараа дахин оролдоно уу.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
+    'Канвас синхрончлол амжилтгүй болсон ({detail}), дараа дахин оролдоно уу.',
+  'canvas.mindMapOneSentence.kittyEditBusy':
+    'Газрын зургийг үүсгэж байна. Өөрчлөлт хийхээсээ өмнө зураг дуусах хүртэл хүлээнэ үү.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued':
+    '{models}-ын үр дүн гарсаар байгаа бөгөөд таны хүсэлт дууссаны дараа автоматаар хэрэгжих болно.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
+    'Бусад загваруудын үр дүн гарсаар байгаа бөгөөд таны хүсэлт дууссаны дараа автоматаар хэрэгжих болно.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming':
+    'Бусад загварууд бэлэн болсон бөгөөд таны хүсэлтийг үргэлжлүүлэн гүйцэтгэж байна...',
   'canvas.mindMapOneSentence.requestQueued': 'Дараалалд байна',
   'canvas.mindMapOneSentence.requestFailed': 'Дуусаагүй байна',
-  'canvas.mindMapOneSentence.kittyEditAccessDenied': 'Танд одоогоор энэ газрын зургийг өөрчлөх зөвшөөрөл байхгүй байна.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'Газрын зураг саяхан шинэчлэгдсэн бөгөөд энэ өөрчлөлтийн хугацаа дууссан. Өөрчлөлтөө дахин хэлнэ үү.',
-  'canvas.mindMapOneSentence.kittyEditTimeout': 'Энэ өөрчлөлтийн хугацаа дууссан бөгөөд газрын зураг шинэчлэгдээгүй байж магадгүй. Дахин оролдоно уу.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner': 'Засварлах боломжтой зураг одоогоор олдохгүй байна. Зураг нээлттэй байгаа эсэхийг баталгаажуулаад дахин оролдоно уу.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed': 'Уучлаарай, зангилаа нэмж чадсангүй. Нэрээ баталгаажуулаад дахин оролдоно уу.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'Уучлаарай, зангилааг өөрчлөх боломжгүй. Нэрээ баталгаажуулаад дахин оролдоно уу.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'Уучлаарай, сэдвийг шинэчлэх боломжгүй байна. Дахин оролдоно уу.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'Уучлаарай, зангилаа устгаж чадсангүй. Нэрээ баталгаажуулаад дахин оролдоно уу.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'Уучлаарай, энэ салбарт автоматаар бөглөх боломжгүй. Та дахин "автоматаар гүйцээх" гэж хэлж болно.',
+  'canvas.mindMapOneSentence.kittyEditAccessDenied':
+    'Танд одоогоор энэ газрын зургийг өөрчлөх зөвшөөрөл байхгүй байна.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision':
+    'Газрын зураг саяхан шинэчлэгдсэн бөгөөд энэ өөрчлөлтийн хугацаа дууссан. Өөрчлөлтөө дахин хэлнэ үү.',
+  'canvas.mindMapOneSentence.kittyEditTimeout':
+    'Энэ өөрчлөлтийн хугацаа дууссан бөгөөд газрын зураг шинэчлэгдээгүй байж магадгүй. Дахин оролдоно уу.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner':
+    'Засварлах боломжтой зураг одоогоор олдохгүй байна. Зураг нээлттэй байгаа эсэхийг баталгаажуулаад дахин оролдоно уу.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed':
+    'Уучлаарай, зангилаа нэмж чадсангүй. Нэрээ баталгаажуулаад дахин оролдоно уу.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
+    'Уучлаарай, зангилааг өөрчлөх боломжгүй. Нэрээ баталгаажуулаад дахин оролдоно уу.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed':
+    'Уучлаарай, сэдвийг шинэчлэх боломжгүй байна. Дахин оролдоно уу.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
+    'Уучлаарай, зангилаа устгаж чадсангүй. Нэрээ баталгаажуулаад дахин оролдоно уу.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
+    'Уучлаарай, энэ салбарт автоматаар бөглөх боломжгүй. Та дахин "автоматаар гүйцээх" гэж хэлж болно.',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'Энэ салбар дууссан.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'Эдгээр салбаруудыг барьж дуусгасан.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'Зарим салбарыг барьж дуусгасан бол зарим нь дуусаагүй байна. Та дахин "автоматаар гүйцээх" гэж хэлж болно.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
+    'Зарим салбарыг барьж дуусгасан бол зарим нь дуусаагүй байна. Та дахин "автоматаар гүйцээх" гэж хэлж болно.',
   'canvas.mindMapOneSentence.kittyWorking': 'За, боловсруулж байна...',
-  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
-  'canvas.mindMapOneSentence.kittyConnectFailed': 'Одоогоор Kitty-д холбогдох боломжгүй байна. Газрын зураг компьютер дээр нээлттэй байгаа эсэхийг шалгаад дахин оролдоно уу.',
+  'canvas.mindMapOneSentence.kittyUnavailable':
+    'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
+  'canvas.mindMapOneSentence.kittyConnectFailed':
+    'Одоогоор Kitty-д холбогдох боломжгүй байна. Газрын зураг компьютер дээр нээлттэй байгаа эсэхийг шалгаад дахин оролдоно уу.',
   'canvas.mindMapOneSentence.clarifyChoices': 'Нэгийг нь сонгоно уу',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Kitty гар утас илэрсэн бөгөөд энэ зурагтай холбогдож байна. Гар утсаараа ярих эсвэл бичихийн тулд удаан дарна уу. Компьютер дээр бичихийг түр зогсоосон.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Кити гар утсан дээрээ өөр газрын зураг нээв. Үүнийг утсан дээрээ синк хийх эсвэл газрын зургийг энд нээнэ үү.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
+    'Kitty гар утас илэрсэн бөгөөд энэ зурагтай холбогдож байна. Гар утсаараа ярих эсвэл бичихийн тулд удаан дарна уу. Компьютер дээр бичихийг түр зогсоосон.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint':
+    'Кити гар утсан дээрээ өөр газрын зураг нээв. Үүнийг утсан дээрээ синк хийх эсвэл газрын зургийг энд нээнэ үү.',
   'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'Утсандаа Kitty-д оруулна уу...',
   'canvas.mindMapNodeExplain.titleFallback': 'Зангилааны тайлбар',
-  'canvas.mindMapNodeExplain.requestFailed': 'Одоогоор тайлбарлах боломжгүй байна, дараа дахин оролдоно уу.',
+  'canvas.mindMapNodeExplain.requestFailed':
+    'Одоогоор тайлбарлах боломжгүй байна, дараа дахин оролдоно уу.',
   'canvas.mindMapNodeExplain.thinking': 'Бодож байна',
   'canvas.mindMapNodeExplain.thinkingDone': 'Бодож дууслаа',
   'canvas.mindMapNodeExplain.pageStats': '{found} хуудас олсон, {fetched} хуудсыг уншина уу',
@@ -982,17 +1131,22 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'Чатын түүх',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'Файл байршуулах',
   'canvas.mindMapDocumentSummary.tabPaste': 'Текст буулгах',
-  'canvas.mindMapDocumentSummary.pasteHintLite': 'Баримт бичиг, тэмдэглэл эсвэл хурлын тэмдэглэлд оруулаарай, бид бүтцийг сайжруулж, оюун санааны газрын зургийг гаргах болно.',
+  'canvas.mindMapDocumentSummary.pasteHintLite':
+    'Баримт бичиг, тэмдэглэл эсвэл хурлын тэмдэглэлд оруулаарай, бид бүтцийг сайжруулж, оюун санааны газрын зургийг гаргах болно.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'Чатын түүх',
-  'canvas.mindMapDocumentSummary.intro': 'Гол цэгүүдийг боловсронгуй болгож, илүү нарийвчлалтай оюун ухааны зураглалыг бий болгох',
+  'canvas.mindMapDocumentSummary.intro':
+    'Гол цэгүүдийг боловсронгуй болгож, илүү нарийвчлалтай оюун ухааны зураглалыг бий болгох',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'Файл байршуулахын тулд товшино уу',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'PDF, Word, PPT, Excel, текст, зураг, аудиог дэмждэг; зөвхөн олборлосон Markdown хадгалагдана',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint':
+    'PDF, Word, PPT, Excel, текст, зураг, аудиог дэмждэг; зөвхөн олборлосон Markdown хадгалагдана',
   'canvas.mindMapDocumentSummary.invalidFileType': 'Энэ файлын төрлийг дэмждэггүй',
   'canvas.mindMapDocumentSummary.saveContent': 'Агуулгыг хадгалах',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Барьж аваад хадгалаарай',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'Вэб контентыг мөлхөж байна...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite': 'Нийтийн вэб хуудасны холбоосыг буулгавал бид текстийг мөлхөж, Markdown болгон хадгалахыг хичээх болно.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'Холбоосыг шууд буулгахад сервер мөлхөх бөгөөд таны нэвтрэх статусыг ашиглах боломжгүй. Нэвтрэх эсвэл зөвшөөрөл шаарддаг зарим хуудсуудыг бүрэн авч чадахгүй байж магадгүй. Вэб хуудасны бүрэн агшин зургийг авахын тулд Chrome өргөтгөлийг ашиглана уу.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite':
+    'Нийтийн вэб хуудасны холбоосыг буулгавал бид текстийг мөлхөж, Markdown болгон хадгалахыг хичээх болно.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
+    'Холбоосыг шууд буулгахад сервер мөлхөх бөгөөд таны нэвтрэх статусыг ашиглах боломжгүй. Нэвтрэх эсвэл зөвшөөрөл шаарддаг зарим хуудсуудыг бүрэн авч чадахгүй байж магадгүй. Вэб хуудасны бүрэн агшин зургийг авахын тулд Chrome өргөтгөлийг ашиглана уу.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Chrome өргөтгөлийг татаж аваарай',
   'canvas.mindMapDocumentSummary.statusExtracting': 'Олж авч байна...',
   'canvas.mindMapDocumentSummary.stageStarting': 'Бэлтгэлд…',
@@ -1001,19 +1155,26 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'Зургийн текстийг таньж байна...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'Аудиог орчуулж байна...',
   'canvas.mindMapDocumentSummary.stageStoring': 'Олборлолтын үр дүнг хадгалж байна...',
-  'canvas.mindMapDocumentSummary.replaceSourceHint': 'Дахин байршуулснаар энэ зургийн одоогийн цорын ганц эх сурвалжийг солих болно',
+  'canvas.mindMapDocumentSummary.replaceSourceHint':
+    'Дахин байршуулснаар энэ зургийн одоогийн цорын ганц эх сурвалжийг солих болно',
   'canvas.mindMapDocumentSummary.fromSource': '{name}-аас',
   'canvas.mindMapDocumentSummary.deleteSource': 'Эх сурвалжийг устгах',
-  'canvas.mindMapDocumentSummary.sourceDeleted': 'Эх сурвалжийг устгасан бөгөөд дахин байршуулах боломжтой',
+  'canvas.mindMapDocumentSummary.sourceDeleted':
+    'Эх сурвалжийг устгасан бөгөөд дахин байршуулах боломжтой',
   'canvas.mindMapDocumentSummary.extractStarted': 'Агуулгыг задалж байна...',
   'canvas.mindMapDocumentSummary.extractFailed': 'Энэ файлаас текст задлах боломжгүй',
-  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown бэлэн боллоо. Оюун санааны газрын зураг үүсгэх эсвэл эх сурвалжийг устгаад дахин байршуулах боломжтой.',
-  'canvas.mindMapDocumentSummary.deleteToRetry': 'Вэб холбоосыг дахин байршуулах, буулгах, буулгахаас өмнө энэ эх сурвалжийг устгана уу.',
-  'canvas.mindMapDocumentSummary.chatIntroLite': 'Файл унших хэрэгслийг татаж аваад, хослуулах кодыг оруулаад WeChat эсвэл DingTalk чатын түүхийг энэ диаграм руу илгээнэ үү.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint':
+    'Markdown бэлэн боллоо. Оюун санааны газрын зураг үүсгэх эсвэл эх сурвалжийг устгаад дахин байршуулах боломжтой.',
+  'canvas.mindMapDocumentSummary.deleteToRetry':
+    'Вэб холбоосыг дахин байршуулах, буулгах, буулгахаас өмнө энэ эх сурвалжийг устгана уу.',
+  'canvas.mindMapDocumentSummary.chatIntroLite':
+    'Файл унших хэрэгслийг татаж аваад, хослуулах кодыг оруулаад WeChat эсвэл DingTalk чатын түүхийг энэ диаграм руу илгээнэ үү.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'Чатын түүхийг хүлээн авлаа',
-  'canvas.mindMapDocumentSummary.chatDoneLite': 'Чатын түүх хадгалагдсан бөгөөд товшиж үүсгэх боломжтой',
+  'canvas.mindMapDocumentSummary.chatDoneLite':
+    'Чатын түүх хадгалагдсан бөгөөд товшиж үүсгэх боломжтой',
   'canvas.mindMapDocumentSummary.corpusStatus': 'Индексжүүлсэн {completed}/{total} эх сурвалж',
-  'canvas.mindMapDocumentSummary.noSources': 'Одоогоор эх сурвалж байхгүй тул доорх таб руу нэмнэ үү.',
+  'canvas.mindMapDocumentSummary.noSources':
+    'Одоогоор эх сурвалж байхгүй тул доорх таб руу нэмнэ үү.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'Одоогоор мэдээллийн сан үүсгээгүй байна',
   'canvas.mindMapDocumentSummary.addSource': 'эх сурвалж нэмэх',
   'canvas.mindMapDocumentSummary.addToCorpus': 'Өгөгдлийн санд нэмэх',
@@ -1022,9 +1183,12 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Индексжүүлж байна...',
   'canvas.mindMapDocumentSummary.statusFailed': 'бүтэлгүйтсэн',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Мэдлэгийн орон зай идэвхжээгүй байна',
-  'canvas.mindMapDocumentSummary.featureDisabledHint': 'Мэдлэгийн орон зай функц идэвхжсэн үед баримт бичгийн хураангуйг харах боломжтой.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint': 'Багцыг холбож, RAG хайлтыг идэвхжүүлэхийн тулд эхлээд диаграмыг хадгална уу.',
-  'canvas.mindMapDocumentSummary.chatIntro': 'Файл унших хэрэглүүрийг татаж аваад доорх хосолсон кодыг оруулаад WeChat эсвэл DingTalk чатын бичлэгийг энэ мэдээллийн сан руу илгээнэ үү.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint':
+    'Мэдлэгийн орон зай функц идэвхжсэн үед баримт бичгийн хураангуйг харах боломжтой.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint':
+    'Багцыг холбож, RAG хайлтыг идэвхжүүлэхийн тулд эхлээд диаграмыг хадгална уу.',
+  'canvas.mindMapDocumentSummary.chatIntro':
+    'Файл унших хэрэглүүрийг татаж аваад доорх хосолсон кодыг оруулаад WeChat эсвэл DingTalk чатын бичлэгийг энэ мэдээллийн сан руу илгээнэ үү.',
   'canvas.mindMapDocumentSummary.pairingCode': 'хослуулах код',
   'canvas.mindMapDocumentSummary.startPairingCode': 'Хослуулах код авах',
   'canvas.mindMapDocumentSummary.pairingExpires': '{minutes} минутын дотор хүчинтэй',
@@ -1033,75 +1197,106 @@ export default {
   'canvas.mindMapDocumentSummary.chatReceived': 'Чатын түүхийг хүлээн авч мэдээллийн санд нэмсэн',
   'canvas.mindMapDocumentSummary.chatIndexing': 'Чатын түүхийг индексжүүлж байна...',
   'canvas.mindMapDocumentSummary.chatDone': 'Мэдээллийн санд чатын түүх нэмэгдсэн',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'Байршуулж эсвэл индексжүүлж чадсангүй. Хослуулах кодыг сэргээж, дахин оролдоно уу',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed':
+    'Байршуулж эсвэл индексжүүлж чадсангүй. Хослуулах кодыг сэргээж, дахин оролдоно уу',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'Хослуулах код үүсгэх боломжгүй',
-  'canvas.mindMapDocumentSummary.chatExpired': 'Хослуулах кодын хугацаа дууссан тул шинэ код авахын тулд дахин сэргээнэ үү',
+  'canvas.mindMapDocumentSummary.chatExpired':
+    'Хослуулах кодын хугацаа дууссан тул шинэ код авахын тулд дахин сэргээнэ үү',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'Хослуулах кодыг сэргээнэ үү',
-  'canvas.mindMapDocumentSummary.sessionStartFailed': 'Баримт бичгийн хураангуй сессийг эхлүүлэх боломжгүй',
-  'canvas.mindMapDocumentSummary.imageTooLarge': 'Зураг хэт том байна, 10MB дотор файл байршуулна уу',
-  'canvas.mindMapDocumentSummary.generateNoCorpus': 'Эхлээд дор хаяж нэг эх сурвалж нэмээд, Үүсгэх товчийг дарна уу',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'Эхлээд вэб контентыг байршуулах, буулгах эсвэл мөлхөж, дараа нь Үүсгэх дээр дарна уу',
+  'canvas.mindMapDocumentSummary.sessionStartFailed':
+    'Баримт бичгийн хураангуй сессийг эхлүүлэх боломжгүй',
+  'canvas.mindMapDocumentSummary.imageTooLarge':
+    'Зураг хэт том байна, 10MB дотор файл байршуулна уу',
+  'canvas.mindMapDocumentSummary.generateNoCorpus':
+    'Эхлээд дор хаяж нэг эх сурвалж нэмээд, Үүсгэх товчийг дарна уу',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
+    'Эхлээд вэб контентыг байршуулах, буулгах эсвэл мөлхөж, дараа нь Үүсгэх дээр дарна уу',
   'canvas.mindMapDocumentSummary.collabDisabled': 'Шууд хамтран ажиллах үед боломжгүй',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'Эх сурвалжийг мэдээллийн санд нэмсэн',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'Агуулга хадгалагдсан тул та дарж оюун ухааны газрын зураг үүсгэх боломжтой',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite':
+    'Агуулга хадгалагдсан тул та дарж оюун ухааны газрын зураг үүсгэх боломжтой',
   'canvas.mindMapDocumentSummary.ingestFailed': 'Эх сурвалжийг нэмж чадсангүй',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'Орон нутгийн баримт бичиг:',
-  'canvas.mindMapDocumentSummary.uploadDocHint': 'Word эсвэл PDF баримтуудыг байршуулахын тулд товшино уу',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'Бид баримт бичгийн агуулгыг автоматаар задлан шинжилж, бүтцийг сайжруулах болно',
-  'canvas.mindMapDocumentSummary.pasteLabel': 'Эсвэл дурын урт текст тэмдэглэлийг шууд буулгана уу:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder': 'Та эссений хэсгүүд, уншсан хураангуй, ажлын хэлэлцүүлгийн тэмдэглэл, шаардлагын баримт бичиг зэргийг энд чөлөөтэй оруулах боломжтой. Бид танд зориулж давхаргаар нь ангилах болно!',
+  'canvas.mindMapDocumentSummary.uploadDocHint':
+    'Word эсвэл PDF баримтуудыг байршуулахын тулд товшино уу',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint':
+    'Бид баримт бичгийн агуулгыг автоматаар задлан шинжилж, бүтцийг сайжруулах болно',
+  'canvas.mindMapDocumentSummary.pasteLabel':
+    'Эсвэл дурын урт текст тэмдэглэлийг шууд буулгана уу:',
+  'canvas.mindMapDocumentSummary.pastePlaceholder':
+    'Та эссений хэсгүүд, уншсан хураангуй, ажлын хэлэлцүүлгийн тэмдэглэл, шаардлагын баримт бичиг зэргийг энд чөлөөтэй оруулах боломжтой. Бид танд зориулж давхаргаар нь ангилах болно!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'Зураг байршуулах:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'JPG, PNG зургийг байршуулахын тулд дарна уу',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'Гараар зурсан оюун ухааны газрын зургийг зотон дээр автоматаар сэргээнэ; энгийн зургууд нь текстийг задлах болно.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'Гараар зурсан оюун ухааны газрын зургийг тодорхойлж, зотон болгон сэргээв',
-  'canvas.mindMapDocumentSummary.visionProgressDetecting': 'Гараар зурсан оюун ухааны газрын зургийг таних...',
-  'canvas.mindMapDocumentSummary.imageOcrHint': 'Тэмдэглэлийн дэлгэцийн агшин, самбарын зураг, сканнердсан баримт зэрэг текст агуулсан зургуудыг дэмждэг.',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint':
+    'Гараар зурсан оюун ухааны газрын зургийг зотон дээр автоматаар сэргээнэ; энгийн зургууд нь текстийг задлах болно.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
+    'Гараар зурсан оюун ухааны газрын зургийг тодорхойлж, зотон болгон сэргээв',
+  'canvas.mindMapDocumentSummary.visionProgressDetecting':
+    'Гараар зурсан оюун ухааны газрын зургийг таних...',
+  'canvas.mindMapDocumentSummary.imageOcrHint':
+    'Тэмдэглэлийн дэлгэцийн агшин, самбарын зураг, сканнердсан баримт зэрэг текст агуулсан зургуудыг дэмждэг.',
   'canvas.mindMapDocumentSummary.removeImage': 'Зургийг арилгах',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'Вэб холбоос:',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'Нийтлэл, блог эсвэл мэдээний хуудсанд холбоосыг буулгана уу',
-  'canvas.mindMapDocumentSummary.webLinkHint': 'Бид вэб хуудасны текстийг мөлхөж, индексжүүлэх зорилгоор мэдээллийн санд нэмнэ.',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
+    'Нийтлэл, блог эсвэл мэдээний хуудсанд холбоосыг буулгана уу',
+  'canvas.mindMapDocumentSummary.webLinkHint':
+    'Бид вэб хуудасны текстийг мөлхөж, индексжүүлэх зорилгоор мэдээллийн санд нэмнэ.',
   'canvas.mindMapDocumentSummary.generateButton': 'Оюун санааны газрын зураг үүсгэх',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Оюун санааны газрын зураг бий болсон',
   'canvas.mindMapDocumentSummary.generateFailed': 'Үүсгэх амжилтгүй, дараа дахин оролдоно уу',
   'canvas.mindMapDocumentSummary.loadFailed': 'Үүсгэсэн газрын зургийг ачаалах боломжгүй',
-  'canvas.mindMapDocumentSummary.emptyDocument': 'Баримт бичгийг байршуулах эсвэл текст буулгана уу',
+  'canvas.mindMapDocumentSummary.emptyDocument':
+    'Баримт бичгийг байршуулах эсвэл текст буулгана уу',
   'canvas.mindMapDocumentSummary.emptyUrl': 'Вэб холбоосыг оруулна уу',
   'canvas.mindMapDocumentSummary.invalidDocType': 'Зөвхөн Word (.docx) болон PDF файлуудыг дэмждэг',
   'canvas.mindMapDocumentSummary.invalidImageType': 'Зөвхөн JPG болон PNG зургийг дэмждэг',
-  'canvas.mindMapDocumentSummary.docTooLarge': 'Баримт бичиг хэт том байна, 20MB дотор файл байршуулна уу',
-  'canvas.mindMapDocumentSummary.pasteTooLong': 'Буулгасан текст загвар оруулах хязгаараас хэтэрсэн байна (ойролцоогоор 900,000 тэмдэгт), богиносгож, дахин оролдоно уу.',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'Татаж авсан текст нь загварын оруулах хязгаараас хэтэрсэн байна (ойролцоогоор 900,000 тэмдэгт / qwen3.6-flash 991K жетон), богино баримт бичгийг ашиглана уу.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'Энэ файлаас гаргаж авсан текст хэт урт тул загвар руу илгээх боломжгүй. Илүү богино баримт бичгийг байршуулна уу (ойролцоогоор 900,000 тэмдэгт дотор задалсан текст)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared': 'Хадгалсан хандалт байхгүй эсвэл хадгалах сантай синк хийгээгүй бөгөөд автоматаар цэвэрлэгдсэн. Please re-upload or paste the document.',
-  'canvas.mindMapDocumentSummary.contentFiltered': 'Агуулга аюулгүй байдлын шалгалтад амжилтгүй болсон тул текстийг өөрчилөөд дахин оролдоно уу.',
+  'canvas.mindMapDocumentSummary.docTooLarge':
+    'Баримт бичиг хэт том байна, 20MB дотор файл байршуулна уу',
+  'canvas.mindMapDocumentSummary.pasteTooLong':
+    'Буулгасан текст загвар оруулах хязгаараас хэтэрсэн байна (ойролцоогоор 900,000 тэмдэгт), богиносгож, дахин оролдоно уу.',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel':
+    'Татаж авсан текст нь загварын оруулах хязгаараас хэтэрсэн байна (ойролцоогоор 900,000 тэмдэгт / qwen3.6-flash 991K жетон), богино баримт бичгийг ашиглана уу.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel':
+    'Энэ файлаас гаргаж авсан текст хэт урт тул загвар руу илгээх боломжгүй. Илүү богино баримт бичгийг байршуулна уу (ойролцоогоор 900,000 тэмдэгт дотор задалсан текст)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared':
+    'Хадгалсан хандалт байхгүй эсвэл хадгалах сантай синк хийгээгүй бөгөөд автоматаар цэвэрлэгдсэн. Please re-upload or paste the document.',
+  'canvas.mindMapDocumentSummary.contentFiltered':
+    'Агуулга аюулгүй байдлын шалгалтад амжилтгүй болсон тул текстийг өөрчилөөд дахин оролдоно уу.',
   'canvas.mindMapSideToolbar.learningSheet': 'Нүхтэй хаалт диаграм',
   'canvas.mobile.learningSheet': 'сургалтын хуудас',
   'canvas.mobile.learningSheetCustomDesc': 'Зангилааг товшоод хонхойлгоод дахин дарж сэргээнэ үү.',
   'canvas.mindMapSideToolbar.oneSentence': 'Харилцан ярианы өөрчлөлт',
   'canvas.mindMapSideToolbar.mindClassroom': 'Сэтгэн бодох лекцийн танхим',
   'canvas.mindClassroom.title': 'Сэтгэн бодох лекцийн танхим',
-  'canvas.mindClassroom.intro': 'Газрын зургийн эргэн тойронд тайлбарла: Та зотон дуут аялал эсвэл давхар багана слайдын тайлбарыг сонгож болно.',
-  'canvas.mindClassroom.lead': 'Энэхүү оюун ухааны газрын зургийн талаар AI багш тантай ярилцахыг зөвшөөрнө үү',
+  'canvas.mindClassroom.intro':
+    'Газрын зургийн эргэн тойронд тайлбарла: Та зотон дуут аялал эсвэл давхар багана слайдын тайлбарыг сонгож болно.',
+  'canvas.mindClassroom.lead':
+    'Энэхүү оюун ухааны газрын зургийн талаар AI багш тантай ярилцахыг зөвшөөрнө үү',
   'canvas.mindClassroom.mascotBubble': 'Сэтгэлгээний лекцийн танхим энд байна!',
   'canvas.mindClassroom.mascotDismiss': 'Доод тал руу нь чангал',
   'canvas.mindClassroom.audienceLine': 'Одоогийн үзэгчид: {level} (доороос [Мэргэжлийн контент])',
   'canvas.mindClassroom.start': 'Тайлбарлаж эхэл',
   'canvas.mindClassroom.startComingSoon': 'Coming soon — stay tuned',
-  'canvas.mindClassroom.startPreview': 'Сонгогдсон "{mastery}" · "{presentation}" · "{tone}" · Үзэгчид "{audience}". Нэвтэрсэний дараа лекцийн тэмдэглэл/заах төлөвлөгөө гаргахын тулд дараалалд орох; зочдод орон нутгийн загваруудыг ашигладаг.',
+  'canvas.mindClassroom.startPreview':
+    'Сонгогдсон "{mastery}" · "{presentation}" · "{tone}" · Үзэгчид "{audience}". Нэвтэрсэний дараа лекцийн тэмдэглэл/заах төлөвлөгөө гаргахын тулд дараалалд орох; зочдод орон нутгийн загваруудыг ашигладаг.',
   'canvas.mindClassroom.queue.queued': 'Сургалтын дараалалд аль хэдийн орсон байна...',
   'canvas.mindClassroom.queue.planning': 'Лекцийн тэмдэглэл/заах төлөвлөгөө гаргаж байна...',
   'canvas.mindClassroom.queue.transcriptBranch': '{name} салбарын хичээлийн төлөвлөгөө бичих',
-  'canvas.mindClassroom.queue.transcriptRemaining': 'Бусад хичээлийн төлөвлөгөө бичих ({done}/{total})',
+  'canvas.mindClassroom.queue.transcriptRemaining':
+    'Бусад хичээлийн төлөвлөгөө бичих ({done}/{total})',
   'canvas.mindClassroom.queue.transcript': 'Лекцийн тэмдэглэл/хичээлийн төлөвлөгөө бичих...',
   'canvas.mindClassroom.queue.generating': 'Слайд шоу үүсгэж байна...',
   'canvas.mindClassroom.queue.loadingVoice': 'Дуу хоолойг ачаалж байна...',
   'canvas.mindClassroom.queue.ready': 'Лекц эхлэх боломжтой',
-  'canvas.mindClassroom.queue.readyHint': 'Лекцийн тэмдэглэл/хичээлийн төлөвлөгөө бэлэн болсон бөгөөд лекц эхлэх боломжтой.',
+  'canvas.mindClassroom.queue.readyHint':
+    'Лекцийн тэмдэглэл/хичээлийн төлөвлөгөө бэлэн болсон бөгөөд лекц эхлэх боломжтой.',
   'canvas.mindClassroom.queue.failed': 'Бэлтгэлийн бүтэлгүйтлийг тайлбарла',
   'canvas.mindClassroom.queue.cancel': 'Дараалалыг цуцлах',
   'canvas.mindClassroom.queue.restart': 'Хичээлийн төлөвлөгөөг дахин бичих',
-  'canvas.mindClassroom.queue.restartHint': 'Лекцийн тэмдэглэл/хичээлийн төлөвлөгөөг одоогийн сонголтоор сэргээнэ үү',
-  'canvas.mindClassroom.queue.guestHint': 'Жуулчид тайлбар хийхдээ орон нутгийн загваруудыг ашигладаг; нэвтэрсний дараа хөдөлгүүр нь лекцийн тэмдэглэл/заах төлөвлөгөө гаргадаг.',
+  'canvas.mindClassroom.queue.restartHint':
+    'Лекцийн тэмдэглэл/хичээлийн төлөвлөгөөг одоогийн сонголтоор сэргээнэ үү',
+  'canvas.mindClassroom.queue.guestHint':
+    'Жуулчид тайлбар хийхдээ орон нутгийн загваруудыг ашигладаг; нэвтэрсний дараа хөдөлгүүр нь лекцийн тэмдэглэл/заах төлөвлөгөө гаргадаг.',
   'canvas.mindClassroom.queue.loginRequired': 'Тайлбарыг эхлүүлэхийн өмнө нэвтэрнэ үү.',
   'canvas.mindClassroom.queue.preparing': 'Тайлбарлахад бэлдэж байна...',
   'canvas.mindClassroom.settings.masteryTitle': 'Би энэ зураг ямар их танил вэ',
@@ -1110,15 +1305,20 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'Хичээл бэлтгэх, заах',
   'canvas.mindClassroom.settings.presentationTitle': 'Тайлбарыг хэрхэн танилцуулахыг хүсч байна',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Canvas Voice Tour',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'Газрын зургийн зотон дээрх аудио тайлбар дээр анхаарлаа төвлөрүүлж, үндсэн салбар эсвэл зангилааг зангилаагаар сонгоно уу.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
+    'Газрын зургийн зотон дээрх аудио тайлбар дээр анхаарлаа төвлөрүүлж, үндсэн салбар эсвэл зангилааг зангилаагаар сонгоно уу.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'Слайд тайлбар',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'AI нь слайд үүсгэдэг бөгөөд харьцуулах зорилгоор зүүн талд газрын зураг, баруун талд нь хуудас эргүүлэх тайлбар байдаг.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'Хөгжиж байгаа тул удахгүй онлайн болно',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
+    'AI нь слайд үүсгэдэг бөгөөд харьцуулах зорилгоор зүүн талд газрын зураг, баруун талд нь хуудас эргүүлэх тайлбар байдаг.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
+    'Хөгжиж байгаа тул удахгүй онлайн болно',
   'canvas.mindClassroom.settings.tourScopeTitle': 'Аялал жуулчлалын нарийвчлал',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'Мастер салбараар',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'Нэгдүгээр түвшний салбаруудыг шат дараалан заадаг бөгөөд хэмнэл нь илүү тогтвортой байдаг.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
+    'Нэгдүгээр түвшний салбаруудыг шат дараалан заадаг бөгөөд хэмнэл нь илүү тогтвортой байдаг.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'Зангилаагаар зангилаа',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'Эрчимтэй уншихад тохиромжтой зангилаа бүрийг гүнзгийрүүл.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc':
+    'Эрчимтэй уншихад тохиромжтой зангилаа бүрийг гүнзгийрүүл.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'Слайд харуулах хэв маяг',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'Бүх нийтийн слайдууд',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'самбарын тайлан',
@@ -1136,10 +1336,13 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'эрчимтэй унших',
   'canvas.mindClassroom.settings.tone.examples': 'Баян жишээнүүд',
   'canvas.mindClassroom.settings.tone.exam_outline': 'Шалгалтын тойм',
-  'canvas.mindClassroom.lecture.needDiagram': 'Тайлбарыг эхлүүлэхийн өмнө зотон дээр оюун ухааны газрын зураг үүсгэнэ үү.',
-  'canvas.mindClassroom.lecture.emptySteps': 'Одоогийн газрын зураг дээр тайлбарлах цэг байхгүй байна.',
+  'canvas.mindClassroom.lecture.needDiagram':
+    'Тайлбарыг эхлүүлэхийн өмнө зотон дээр оюун ухааны газрын зураг үүсгэнэ үү.',
+  'canvas.mindClassroom.lecture.emptySteps':
+    'Одоогийн газрын зураг дээр тайлбарлах цэг байхгүй байна.',
   'canvas.mindClassroom.lecture.cancelled': 'Сургалтын дарааллыг цуцалсан.',
-  'canvas.mindClassroom.lecture.queueFailed': 'Сургалтын бэлтгэл амжилтгүй болсон тул дараа дахин оролдоно уу.',
+  'canvas.mindClassroom.lecture.queueFailed':
+    'Сургалтын бэлтгэл амжилтгүй болсон тул дараа дахин оролдоно уу.',
   'canvas.mindClassroom.lecture.pause': 'түр зогсоох',
   'canvas.mindClassroom.lecture.resume': 'үргэлжлүүл',
   'canvas.mindClassroom.lecture.prev': 'Өмнөх хэсэг',
@@ -1148,34 +1351,56 @@ export default {
   'canvas.mindClassroom.lecture.mute': 'Чанга уншихыг унтраа',
   'canvas.mindClassroom.lecture.unmute': 'Чанга уншиж эхэл',
   'canvas.mindClassroom.lecture.script.noBranches': 'Зарим оноо',
-  'canvas.mindClassroom.lecture.script.leafNode': 'Одоогоор энэ салбарын талаар дэлгэрэнгүй мэдээлэл алга байна.',
-  'canvas.mindClassroom.lecture.script.overview.classroom': 'Сайн байна уу, ангийнхан. Өнөөдөр бид "{topic}"-ийн эргэн тойронд суралцаж, "{audience}" үзэгчидтэй тулгарч, "{mastery}" хурдаар хөгжиж байна. Зургийг бүхэлд нь голчлон агуулна: {branches}. Эхлээд ерөнхий зургийг хараад дараа нь хэсэг хэсгээр нь ангил.',
-  'canvas.mindClassroom.lecture.script.overview.story': 'Эхлээд "{topic}"-г өгүүллэгийн гарчиг гэж бодоорой. "{audience}"-тэй тулгараад бид бүх зургаас нарийн ширийн зүйл рүү шилжих болно: өгүүллэгт эдгээр бүлгүүд байдаг-{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue': 'Эхлээд "{topic}"-г хамтдаа харцгаая. Хэрэв та "{audience}" байсан бол хамгийн түрүүнд ямар хэсгүүдийг анзаарах байсан бэ? Зургийг бүхэлд нь багтаасан болно: {branches}. Бид асуулт асууж, асуултад хариулсаар буулаа.',
-  'canvas.mindClassroom.lecture.script.overview.socratic': 'Дүгнэлтийг цээжлэх гэж бүү яар. "{topic}"-тэй тулгарсан тул та яагаад зураг хийх нь зүйтэй гэж бодож байна вэ? Бид "{mastery}"-ийн гүнийг дагаж, эдгээр салбаруудаас асууж байна: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast': '"{topic}" ({audience}) -г хурдан хараарай. Их бие: {branches}. Дараа нь нэг нэгээр нь цэгтээ хүр.',
-  'canvas.mindClassroom.lecture.script.overview.close_read': 'Эрчимжүүлсэн уншлагын нээлт: "{topic}" сэдэвтэй. Эхлээд ерөнхий бүтцийг ойлгоорой - {branches} - дараа нь салбар бүр дээр анхааралтай уншина уу. Үзэгчдийн тохиргоо: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples': 'Жишээгээр эхэлье. "{topic}" сэдвийг амьдрал эсвэл ангийн үзэгдэл гэж үзэж болно; Бүхэл бүтэн зургийн мөчрүүд нь өөр өөр дүр зураг шиг: {branches}. Үзэгчид: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'Туршилтын цэгүүдийн тойм: "{topic}". Тоймын дагуу гол санааг тэмдэглэнэ үү——{branches}. Хэцүү байдал нь "{audience}"-тэй нийцэж, хэмнэл нь "{mastery}".',
-  'canvas.mindClassroom.lecture.script.branch.classroom': 'Салбар {index}/{total}: "{title}"-ийг хар. Мөн доор нь: {children}. Энэ хэсгийн үүргийг бүхэлд нь ойлгохын тулд газрын зургийн байрлалыг харна уу.',
-  'canvas.mindClassroom.lecture.script.branch.story': 'Энэ түүх {index} "{title}" бүлэгт хүрдэг. Энэ бүлэгт гарсан: {children}. Тэд зургийн ерөнхий төлөвлөгөөг хэрхэн урагшлуулж байгааг бодоорой.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue': 'Би танаас асууя: Та "{title}" гэж хэлэхэд юу бодогддог вэ? Диаграмм нь: {children}. Харьцуулъя ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic': 'Дараах асуулт: "{title}" яагаад тусдаа салбар байх шаардлагатай вэ? Энэ нь "{children}" дэд зүйлтэй ямар холбоотой вэ? Эхлээд өөрөө хариулж, дараа нь газрын зураг ({index}/{total}) руу хандана уу.',
+  'canvas.mindClassroom.lecture.script.leafNode':
+    'Одоогоор энэ салбарын талаар дэлгэрэнгүй мэдээлэл алга байна.',
+  'canvas.mindClassroom.lecture.script.overview.classroom':
+    'Сайн байна уу, ангийнхан. Өнөөдөр бид "{topic}"-ийн эргэн тойронд суралцаж, "{audience}" үзэгчидтэй тулгарч, "{mastery}" хурдаар хөгжиж байна. Зургийг бүхэлд нь голчлон агуулна: {branches}. Эхлээд ерөнхий зургийг хараад дараа нь хэсэг хэсгээр нь ангил.',
+  'canvas.mindClassroom.lecture.script.overview.story':
+    'Эхлээд "{topic}"-г өгүүллэгийн гарчиг гэж бодоорой. "{audience}"-тэй тулгараад бид бүх зургаас нарийн ширийн зүйл рүү шилжих болно: өгүүллэгт эдгээр бүлгүүд байдаг-{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue':
+    'Эхлээд "{topic}"-г хамтдаа харцгаая. Хэрэв та "{audience}" байсан бол хамгийн түрүүнд ямар хэсгүүдийг анзаарах байсан бэ? Зургийг бүхэлд нь багтаасан болно: {branches}. Бид асуулт асууж, асуултад хариулсаар буулаа.',
+  'canvas.mindClassroom.lecture.script.overview.socratic':
+    'Дүгнэлтийг цээжлэх гэж бүү яар. "{topic}"-тэй тулгарсан тул та яагаад зураг хийх нь зүйтэй гэж бодож байна вэ? Бид "{mastery}"-ийн гүнийг дагаж, эдгээр салбаруудаас асууж байна: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast':
+    '"{topic}" ({audience}) -г хурдан хараарай. Их бие: {branches}. Дараа нь нэг нэгээр нь цэгтээ хүр.',
+  'canvas.mindClassroom.lecture.script.overview.close_read':
+    'Эрчимжүүлсэн уншлагын нээлт: "{topic}" сэдэвтэй. Эхлээд ерөнхий бүтцийг ойлгоорой - {branches} - дараа нь салбар бүр дээр анхааралтай уншина уу. Үзэгчдийн тохиргоо: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples':
+    'Жишээгээр эхэлье. "{topic}" сэдвийг амьдрал эсвэл ангийн үзэгдэл гэж үзэж болно; Бүхэл бүтэн зургийн мөчрүүд нь өөр өөр дүр зураг шиг: {branches}. Үзэгчид: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline':
+    'Туршилтын цэгүүдийн тойм: "{topic}". Тоймын дагуу гол санааг тэмдэглэнэ үү——{branches}. Хэцүү байдал нь "{audience}"-тэй нийцэж, хэмнэл нь "{mastery}".',
+  'canvas.mindClassroom.lecture.script.branch.classroom':
+    'Салбар {index}/{total}: "{title}"-ийг хар. Мөн доор нь: {children}. Энэ хэсгийн үүргийг бүхэлд нь ойлгохын тулд газрын зургийн байрлалыг харна уу.',
+  'canvas.mindClassroom.lecture.script.branch.story':
+    'Энэ түүх {index} "{title}" бүлэгт хүрдэг. Энэ бүлэгт гарсан: {children}. Тэд зургийн ерөнхий төлөвлөгөөг хэрхэн урагшлуулж байгааг бодоорой.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue':
+    'Би танаас асууя: Та "{title}" гэж хэлэхэд юу бодогддог вэ? Диаграмм нь: {children}. Харьцуулъя ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic':
+    'Дараах асуулт: "{title}" яагаад тусдаа салбар байх шаардлагатай вэ? Энэ нь "{children}" дэд зүйлтэй ямар холбоотой вэ? Эхлээд өөрөө хариулж, дараа нь газрын зураг ({index}/{total}) руу хандана уу.',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read': '"{title}"-г эрчимтэй уншаарай. Дэд мэдээллийг нэг нэгээр нь уншина уу: {children}. Энэ салбар нь {index}/{total}-д байгаа. Үг хэллэг, түвшинд анхаарлаа хандуулаарай.',
-  'canvas.mindClassroom.lecture.script.branch.examples': '"{title}"-г ойлгоход туслах жишээ өг: Та үүнийг {children} байгаа тодорхой дүр зураг гэж бодож болно. Бид {index}/{total} салбар дээр ажиллаж байна.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'Туршилтын цэг {index}/{total}: "{title}". Дэд оноо: {children}. Хянахдаа эхлээд гарчгийг цээжлээд дараа нь дэлгэрэнгүй мэдээллийг бөглөнө үү.',
-  'canvas.mindClassroom.lecture.script.closing.first_look': 'Ерөнхий тойм: Бид дөнгөж сая "{topic}" араг ястай танилцлаа. Зургийг бүхэлд нь дахин сканнердаж, өөрт тань үл мэдэгдэх хоёр, гурван цэгийг тэмдэглээд дараагийн удаа тэндээс эхлэхийг зөвлөж байна.',
-  'canvas.mindClassroom.lecture.script.closing.review': 'Дүгнэлт: Та "{topic}" номыг хааснаар гол санааг дахин хэлж чадах уу? Хэрэв нэг хэсэг гацвал газрын зураг дээрх хэсэг рүү буцаж очоод дахин гүйлгэ.',
-  'canvas.mindClassroom.lecture.script.closing.teach': 'Хичээлийн бэлтгэл ба хаалт: "{topic}" -ийг "{audience}"-д заахдаа газрын зургийн дарааллыг дагаж болно: нээх - өргөтгөх - хаах. Та мөн тодорхой салбарыг ангийн асуултуудад хувааж болно.',
-  'canvas.mindMapSideToolbar.oneSentenceIntro': 'Сэдвийг эсвэл өөрчлөх шаардлагыг тайлбарлахын тулд нэг өгүүлбэр ашиглан газрын зургийг ухаалгаар үүсгэж, тохируулаарай',
+  'canvas.mindClassroom.lecture.script.branch.close_read':
+    '"{title}"-г эрчимтэй уншаарай. Дэд мэдээллийг нэг нэгээр нь уншина уу: {children}. Энэ салбар нь {index}/{total}-д байгаа. Үг хэллэг, түвшинд анхаарлаа хандуулаарай.',
+  'canvas.mindClassroom.lecture.script.branch.examples':
+    '"{title}"-г ойлгоход туслах жишээ өг: Та үүнийг {children} байгаа тодорхой дүр зураг гэж бодож болно. Бид {index}/{total} салбар дээр ажиллаж байна.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline':
+    'Туршилтын цэг {index}/{total}: "{title}". Дэд оноо: {children}. Хянахдаа эхлээд гарчгийг цээжлээд дараа нь дэлгэрэнгүй мэдээллийг бөглөнө үү.',
+  'canvas.mindClassroom.lecture.script.closing.first_look':
+    'Ерөнхий тойм: Бид дөнгөж сая "{topic}" араг ястай танилцлаа. Зургийг бүхэлд нь дахин сканнердаж, өөрт тань үл мэдэгдэх хоёр, гурван цэгийг тэмдэглээд дараагийн удаа тэндээс эхлэхийг зөвлөж байна.',
+  'canvas.mindClassroom.lecture.script.closing.review':
+    'Дүгнэлт: Та "{topic}" номыг хааснаар гол санааг дахин хэлж чадах уу? Хэрэв нэг хэсэг гацвал газрын зураг дээрх хэсэг рүү буцаж очоод дахин гүйлгэ.',
+  'canvas.mindClassroom.lecture.script.closing.teach':
+    'Хичээлийн бэлтгэл ба хаалт: "{topic}" -ийг "{audience}"-д заахдаа газрын зургийн дарааллыг дагаж болно: нээх - өргөтгөх - хаах. Та мөн тодорхой салбарыг ангийн асуултуудад хувааж болно.',
+  'canvas.mindMapSideToolbar.oneSentenceIntro':
+    'Сэдвийг эсвэл өөрчлөх шаардлагыг тайлбарлахын тулд нэг өгүүлбэр ашиглан газрын зургийг ухаалгаар үүсгэж, тохируулаарай',
   'canvas.mindMapSideToolbar.documentSummary': 'Баримт бичгийн хураангуй',
-  'fileCenter.intro': 'Багц нь одоогийн графикт зориулан зохион байгуулагдсан эх сурвалжуудын цуглуулга юм. Файл, тэмдэглэл эсвэл вэб хуудас нэмэх үед диаграмм нь тэдгээр эх сурвалж дээр тулгуурлан салбаруудыг автоматаар дүүргэдэг.',
+  'fileCenter.intro':
+    'Багц нь одоогийн графикт зориулан зохион байгуулагдсан эх сурвалжуудын цуглуулга юм. Файл, тэмдэглэл эсвэл вэб хуудас нэмэх үед диаграмм нь тэдгээр эх сурвалж дээр тулгуурлан салбаруудыг автоматаар дүүргэдэг.',
   'fileCenter.defaultPackageName': 'Нэргүй дата багц',
   'fileCenter.packageNameLabel': 'Багцын нэр',
   'fileCenter.createPackage': 'Багц үүсгэх',
   'fileCenter.deletePackage': 'Багц устгах',
-  'fileCenter.confirmDeletePackage': 'Энэ багц болон түүний бүх эх сурвалжийг устгах уу? Энэ үйлдлийг буцаах боломжгүй.',
+  'fileCenter.confirmDeletePackage':
+    'Энэ багц болон түүний бүх эх сурвалжийг устгах уу? Энэ үйлдлийг буцаах боломжгүй.',
   'fileCenter.corpusStatus': 'Индексжүүлсэн {completed}/{total} эх сурвалж',
   'fileCenter.noSources': 'Одоогоор эх сурвалж байхгүй тул доор нэмнэ үү.',
   'fileCenter.addSource': 'эх сурвалж нэмэх',
@@ -1186,8 +1411,10 @@ export default {
   'fileCenter.pasteTitlePlaceholder': 'Гарчиг (заавал биш)',
   'fileCenter.pastePlaceholder': 'Тэмдэглэл эсвэл текстийг эх сурвалж болгон буулгах...',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
-  'fileCenter.webContentPlaceholder': 'Вэб хуудасны текстийг буулгах буюу эх сурвалж болгон оруулна уу...',
-  'fileCenter.saveDiagramForRag': 'Багцыг холбож, RAG хайлтыг идэвхжүүлэхийн тулд эхлээд диаграмыг хадгална уу.',
+  'fileCenter.webContentPlaceholder':
+    'Вэб хуудасны текстийг буулгах буюу эх сурвалж болгон оруулна уу...',
+  'fileCenter.saveDiagramForRag':
+    'Багцыг холбож, RAG хайлтыг идэвхжүүлэхийн тулд эхлээд диаграмыг хадгална уу.',
   'fileCenter.statusReady': 'Бэлэн · RAG идэвхжсэн',
   'fileCenter.statusPending': 'Нэмсэн',
   'fileCenter.statusIndexing': 'Индексжүүлж байна...',
@@ -1195,7 +1422,8 @@ export default {
   'fileCenter.statusFailed': 'бүтэлгүйтсэн',
   'fileCenter.chunkingTooltip': 'Хөдөлгүүр ба горимуудыг хуваах (H = шатлал)',
   'fileCenter.featureDisabledTitle': 'Мэдлэгийн орон зай идэвхжээгүй байна',
-  'fileCenter.featureDisabledHint': 'Мэдлэгийн орон зай функц идэвхжсэн үед баримт бичгийн хураангуйг харах боломжтой.',
+  'fileCenter.featureDisabledHint':
+    'Мэдлэгийн орон зай функц идэвхжсэн үед баримт бичгийн хураангуйг харах боломжтой.',
   'fileCenter.createFailed': 'Багц үүсгэж чадсангүй',
   'fileCenter.updateFailed': 'Багцыг шинэчилж чадсангүй',
   'fileCenter.deleteFailed': 'Устгаж чадсангүй',
@@ -1204,10 +1432,14 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'Тоймыг хаах',
   'canvas.mindMapSideToolbar.outlineEmpty': 'Одоогоор зангилааны контент алга',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'AI ухаалаг үе',
-  'canvas.mindMapSideToolbar.outlineEditHint': 'Зангилааны текстийг бодит цаг хугацаанд нь шууд өөрчлөхийн тулд давхар товшино уу.',
-  'canvas.mindMapSideToolbar.outlineIntro': 'Газрын зургийн бүтцийг засахын тулд тоймыг ашиглана уу, дарааллыг тохируулахын тулд чирж, буулгаж, багцаар нэмэхийн тулд олон мөрийг буулгана уу.',
-  'canvas.mindMapSideToolbar.outlineDragHint': 'Дарааллыг тохируулахын тулд чирж буулгах; Үүнийг ах дүү шилжүүлэн суулгах зангилааны дээр/доод, хүүхдийн зангилааны дунд байрлуулна',
-  'canvas.mindMapSideToolbar.outlinePasteHint': 'Зангилаа сонгож, текстийн олон мөрийг буулгасны дараа ижил түвшний зангилаануудыг багцаар нэмж болно.',
+  'canvas.mindMapSideToolbar.outlineEditHint':
+    'Зангилааны текстийг бодит цаг хугацаанд нь шууд өөрчлөхийн тулд давхар товшино уу.',
+  'canvas.mindMapSideToolbar.outlineIntro':
+    'Газрын зургийн бүтцийг засахын тулд тоймыг ашиглана уу, дарааллыг тохируулахын тулд чирж, буулгаж, багцаар нэмэхийн тулд олон мөрийг буулгана уу.',
+  'canvas.mindMapSideToolbar.outlineDragHint':
+    'Дарааллыг тохируулахын тулд чирж буулгах; Үүнийг ах дүү шилжүүлэн суулгах зангилааны дээр/доод, хүүхдийн зангилааны дунд байрлуулна',
+  'canvas.mindMapSideToolbar.outlinePasteHint':
+    'Зангилаа сонгож, текстийн олон мөрийг буулгасны дараа ижил түвшний зангилаануудыг багцаар нэмж болно.',
   'canvas.mindMapPaste.inserted': '{count} ах дүүсийн зангилаануудыг оруулсан',
   'canvas.mindMapPaste.truncated': 'Хязгаарлалт хэтэрсэн, зөвхөн эхний 50 мөрийг оруулсан',
   'canvas.mindMapSideToolbar.realtimeSync': 'Бодит цагийн синхрончлол',
@@ -1217,40 +1449,54 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'салбарыг устгах',
   'canvas.mindMapSideToolbar.expandBranch': 'Салбарыг өргөжүүлэх',
   'canvas.mindMapSideToolbar.collapseBranch': 'салбарыг хаах',
-  'canvas.mindMapSideToolbar.aiGenerateDesc': 'Одоогийн сэдэв дээр үндэслэн оюун ухааны газрын зургийн бүтцийг нэг өгүүлбэрээр ухаалгаар өргөжүүлээрэй.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc':
+    'Одоогийн сэдэв дээр үндэслэн оюун ухааны газрын зургийн бүтцийг нэг өгүүлбэрээр ухаалгаар өргөжүүлээрэй.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'Хөндий хаалт диаграммыг нээ',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'Хоосон хаалт диаграмаас гар',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'Бүтэн дүрсийг сэргээнэ үү',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'сэргээх дүрс',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'Сэргээх нь хөндий рүү орохын өмнө одоогийн зургийг зурган дээр дарж бичнэ. Хоосон зангилааг бөглөж, таны өөрчилсөн бичвэрийг далдлах болно. Үргэлжлүүлэх үү?',
-  'canvas.mindMapSideToolbar.learningSheetIntro': 'Ангид дадлага хийх, хянахад тохиромжтой, хонхорхойтой тавцангийн диаграмм үүсгэх аргыг сонго.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
+    'Сэргээх нь хөндий рүү орохын өмнө одоогийн зургийг зурган дээр дарж бичнэ. Хоосон зангилааг бөглөж, таны өөрчилсөн бичвэрийг далдлах болно. Үргэлжлүүлэх үү?',
+  'canvas.mindMapSideToolbar.learningSheetIntro':
+    'Ангид дадлага хийх, хянахад тохиромжтой, хонхорхойтой тавцангийн диаграмм үүсгэх аргыг сонго.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'Бүгдийг хоосон орхи',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'Төв сэдвээс бусад бүх зангилаанууд нь хонхойж, лавлагааны хариултуудыг диаграмын доор харуулав.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
+    'Төв сэдвээс бусад бүх зангилаанууд нь хонхойж, лавлагааны хариултуудыг диаграмын доор харуулав.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Бүх зангилаануудыг хөндийрүүлнэ',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'Санамсаргүй хоосон орхисон',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'Систем нь зангилааны 20 орчим хувийг санамсаргүй байдлаар автоматаар хөндийрүүлдэг бөгөөд диаграмын доор лавлагааны хариултыг харуулав.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} зангилаанууд нүхлэгдсэн байна · Хаах Esc',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
+    'Систем нь зангилааны 20 орчим хувийг санамсаргүй байдлаар автоматаар хөндийрүүлдэг бөгөөд диаграмын доор лавлагааны хариултыг харуулав.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
+    '{count} зангилаанууд нүхлэгдсэн байна · Хаах Esc',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Захиалгат хонхойлт',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'Хулгана нь алх болж хувирч, зангилаа дээр дарж хонхойлоорой; сэргээхийн тулд дахин товшино уу.',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
+    'Хулгана нь алх болж хувирч, зангилаа дээр дарж хонхойлоорой; сэргээхийн тулд дахин товшино уу.',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'Нээгдсэн · {count} зангилаануудыг цоолж',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'Хоосон горимд · Зотон дээрх зангилаа дээр дарна уу',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
+    'Хоосон горимд · Зотон дээрх зангилаа дээр дарна уу',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'Захиалгат нокаут горим',
-  'canvas.mindMapSideToolbar.learningSheetPickHint': 'Зангилааг дарж хонхойлгоно уу, сэргээхийн тулд дахин товшино уу · {count} цоорсон байна · Esc дээр дарна уу.',
+  'canvas.mindMapSideToolbar.learningSheetPickHint':
+    'Зангилааг дарж хонхойлгоно уу, сэргээхийн тулд дахин товшино уу · {count} цоорсон байна · Esc дээр дарна уу.',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'Дуусга',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'Төвийн зангилаа болон бүтцийн зангилаа нь хөндийрч болохгүй',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
+    'Төвийн зангилаа болон бүтцийн зангилаа нь хөндийрч болохгүй',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Зангилаануудыг хөндийрүүлнэ',
-  'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'Зангилааг санамсаргүй байдлаар хөндийрүүлнэ',
+  'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory':
+    'Зангилааг санамсаргүй байдлаар хөндийрүүлнэ',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'Зангилааны текстийг сэргээх',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'Лавлагааны хариултыг нуух',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'Лавлагааны хариултыг хадгал',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'Хаалттай үед хариулт нь нокаут хэсэгт байрлах зотон дээр харагдахгүй',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
+    'Хаалттай үед хариулт нь нокаут хэсэгт байрлах зотон дээр харагдахгүй',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Канвас лавлагааны хариултууд',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'шоу',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'нуугдах',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'Товчлолын товчлуур: Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'Нээлттэй MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle': 'Шүүмжийг илүү үр дүнтэй болгохын тулд нэг товшилтоор судалгааны хуудас үүсгээрэй',
-  'canvas.toolbar.learningSheetExportNudgeDesc': 'Дадлага хийхийн тулд хэвлэх, оюутнуудтай хуваалцахын тулд зураг эсвэл PDF файлуудыг экспортлох.',
+  'canvas.toolbar.learningSheetExportNudgeTitle':
+    'Шүүмжийг илүү үр дүнтэй болгохын тулд нэг товшилтоор судалгааны хуудас үүсгээрэй',
+  'canvas.toolbar.learningSheetExportNudgeDesc':
+    'Дадлага хийхийн тулд хэвлэх, оюутнуудтай хуваалцахын тулд зураг эсвэл PDF файлуудыг экспортлох.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'мэдэж байсан',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'Дахиж битгий сануул',
   'diagram.flow.newCause': 'шинэ шалтгаанууд',
@@ -1330,8 +1576,10 @@ export default {
   'editor.savedSuccess': 'хадгалсан',
   'editor.saveNeedsLogin': 'Та нэвтэрч хадгална уу',
   'editor.saveWaitForGeneration': 'Хадгалахаасаа өмнө AI-ийн үе дуусах хүртэл хүлээнэ үү.',
-  'editor.saveBlockedSubgraphPreview': 'Хадгалахаасаа өмнө AI-ийн дэд дүрсийг урьдчилан харах буюу татгалзана уу.',
-  'editor.saveBlockedCollabActive': 'Шууд хамтын ажиллагааны явцад өөрчлөлтүүдийг хамтын ажиллагааны сешнээр хадгал',
+  'editor.saveBlockedSubgraphPreview':
+    'Хадгалахаасаа өмнө AI-ийн дэд дүрсийг урьдчилан харах буюу татгалзана уу.',
+  'editor.saveBlockedCollabActive':
+    'Шууд хамтын ажиллагааны явцад өөрчлөлтүүдийг хамтын ажиллагааны сешнээр хадгал',
   'editor.saveBlockedCollabGuest': 'Хамтран ажиллах явцад зөвхөн хост хадгалах боломжтой',
   'editor.saveNothingToSave': 'Nothing to save yet',
   'editor.saveFailed': 'Хадгалж чадсангүй, дахин оролдоно уу',
@@ -1341,7 +1589,8 @@ export default {
   'editor.redo': 'Дахин хий',
   'editor.saveDiagram': 'Диаграмыг хадгалах',
   'editor.selectDiagramType': 'Диаграмын төрлийг сонгоно уу',
-  'editor.slotsFull': 'Зай дүүрсэн тул автоматаар хадгалах боломжгүй. Зай гаргахын тулд одоо байгаа дүрсүүдийг устгана уу.',
+  'editor.slotsFull':
+    'Зай дүүрсэн тул автоматаар хадгалах боломжгүй. Зай гаргахын тулд одоо байгаа дүрсүүдийг устгана уу.',
   'editor.undo': 'Цуцлах',
   'editor.zoomIn': 'томруулах',
   'editor.zoomOut': 'жижигрүүлэх',
@@ -1381,7 +1630,8 @@ export default {
   'landing.diagramGrid.tree_map.title': 'модны диаграм',
   'landing.diagramGrid.voice_notes.desc': 'Үүсгэсэн газрын зургийг бичиж байна',
   'landing.diagramGrid.voice_notes.title': 'Дуут тэмдэглэл',
-  'landing.template.freePlaceholder': 'Салбар, шат, категори гэх мэт сэдэв эсвэл бүтцийн шаардлагуудыг тайлбарлах эсвэл доороос зургийн загвар сонгох',
+  'landing.template.freePlaceholder':
+    'Салбар, шат, категори гэх мэт сэдэв эсвэл бүтцийн шаардлагуудыг тайлбарлах эсвэл доороос зургийн загвар сонгох',
   'landing.template.slot.criterion': 'Ангиллын шалгуур',
   'landing.template.slot.event': 'үйл явдал',
   'landing.template.slot.itemA': 'Зүйл А',
@@ -1404,7 +1654,8 @@ export default {
   'mindgraphLanding.dialogSharedTitle': 'Хамтдаа хамтран ажилла',
   'mindgraphLanding.import': 'импорт',
   'mindgraphLanding.languageMenuTitle': 'Хэл (AI гаралттай синхрончлогдсон интерфейс)',
-  'mindgraphLanding.inputPlaceholder': 'Өөрийн дүрсийг тайлбарлах эсвэл доороос тодорхой дүрсний загварыг сонгоно уу...',
+  'mindgraphLanding.inputPlaceholder':
+    'Өөрийн дүрсийг тайлбарлах эсвэл доороос тодорхой дүрсний загварыг сонгоно уу...',
   'mindgraphLanding.join': 'нэгдэх',
   'mindgraphLanding.joinFailed': 'Нэгдэж чадсангүй',
   'mindgraphLanding.joinPresentationFailed': 'Демо-д нэгдэж чадсангүй',
@@ -1413,10 +1664,12 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'Кампус доторх сессийг ачаалах боломжгүй',
   'mindgraphLanding.networkError': 'сүлжээний алдаа',
   'mindgraphLanding.networkErrorJoin': 'Сүлжээний алдаа, нэгдэж чадсангүй',
-  'mindgraphLanding.orgSessionsEmpty': 'Одоогоор нэгдэх кампус доторх хамтын ажиллагааны сесс байхгүй байна (хамт ажиллагсад "кампус доторх хамтын ажиллагааг" асаасан байх шаардлагатай).',
+  'mindgraphLanding.orgSessionsEmpty':
+    'Одоогоор нэгдэх кампус доторх хамтын ажиллагааны сесс байхгүй байна (хамт ажиллагсад "кампус доторх хамтын ажиллагааг" асаасан байх шаардлагатай).',
   'mindgraphLanding.participantsOnline': '{n} хүмүүс онлайн байна',
   'mindgraphLanding.schoolCollab': 'Кампус доторх хамтын ажиллагаа',
-  'mindgraphLanding.sharedCodeHint': 'Нөгөө талын хамтарсан хуралдаанд нэгдэхийн тулд урилгын кодыг (xxx-xxx) оруулна уу.',
+  'mindgraphLanding.sharedCodeHint':
+    'Нөгөө талын хамтарсан хуралдаанд нэгдэхийн тулд урилгын кодыг (xxx-xxx) оруулна уу.',
   'mindgraphLanding.sharedCollab': 'Хамтдаа хамтран ажилла',
   'mindgraphLanding.joinDiagramEdit': 'Дүрс засварлагч нэмнэ үү',
   'mindgraphLanding.welcome': '{username}Сайн байна уу, би MindGraph AI сэтгэхүйн диаграмын туслах',
@@ -1470,18 +1723,22 @@ export default {
   'canvas.ribbon.tabLearnHint': 'Зангилааны тайлбар, сэтгэх анги',
   'canvas.ribbon.tabTeachingHint': 'Ажлын хуудас ба жагсаал',
   'canvas.ribbon.tabResearchHint': 'Сургууль доторх болон сургууль хоорондын хамтын ажиллагаа',
-  'canvas.ribbon.tip.structure': 'Тэнцвэртэй эсвэл баруун тийш өсөн нэмэгдэж буй бүдүүвчийг асаах/унтраах',
+  'canvas.ribbon.tip.structure':
+    'Тэнцвэртэй эсвэл баруун тийш өсөн нэмэгдэж буй бүдүүвчийг асаах/унтраах',
   'canvas.ribbon.tip.save': 'Энэ оюун ухааны газрын зургийг хадгалж, түүхэн хувилбарыг бичээрэй',
   'canvas.ribbon.tip.reset': 'Зургийг цэвэрлээд хоосон газрын зураг руу буцна уу',
-  'canvas.ribbon.tip.formatPainter': 'Зангилааны хэв маягийг хуулж, бусад зангилаанууд дээр дарна уу',
+  'canvas.ribbon.tip.formatPainter':
+    'Зангилааны хэв маягийг хуулж, бусад зангилаанууд дээр дарна уу',
   'canvas.ribbon.tip.appearance': 'Өнгө болон газрын зургийн хэв маягийг өөрчлөх',
   'canvas.ribbon.tip.numbering': 'Мастер салбарын дугаарыг харуулах эсвэл нуух',
   'canvas.ribbon.tip.insert': 'Харилцааны шугам, хураангуй эсвэл томьёо нэмнэ үү',
   'canvas.ribbon.tip.topicGenerate': 'Төв сэдвээс бүхэл бүтэн газрын зураг үүсгэх',
-  'canvas.ribbon.tip.docGenerate': 'Газрын зураг үүсгэхийн тулд файл байршуулах эсвэл текстийг буулгана уу',
+  'canvas.ribbon.tip.docGenerate':
+    'Газрын зураг үүсгэхийн тулд файл байршуулах эсвэл текстийг буулгана уу',
   'canvas.ribbon.tip.webGenerate': 'Вэб хуудсуудыг мөлхөж, газрын зураг үүсгэх',
   'canvas.ribbon.tip.voiceSummary': 'Бичлэг хийсний дараа газрын зураг үүсгэх',
-  'canvas.ribbon.tip.waterfall': 'Сонгосон зангилааны салбаруудыг санал болгох - зотон дээр чирж болно',
+  'canvas.ribbon.tip.waterfall':
+    'Сонгосон зангилааны салбаруудыг санал болгох - зотон дээр чирж болно',
   'canvas.ribbon.tip.oneSentence': 'Сэдэв эсвэл өөрчлөлтийг нэг өгүүлбэрээр тайлбарлана уу',
   'canvas.ribbon.tip.aiSubgraph': 'Сонгосон зангилаанаас дэд салбарыг өргөжүүлэх',
   'canvas.ribbon.tip.addChild': 'Сонгосон зангилааны доор дэд сэдвийг нэмнэ үү',
@@ -1489,19 +1746,22 @@ export default {
   'canvas.ribbon.tip.deleteNode': 'Сонгосон зангилаа болон түүний хүүхэд зангилааг устгана уу',
   'canvas.ribbon.tip.import': 'Файлуудаас оюун ухааны газрын зургийг импортлох',
   'canvas.ribbon.tip.export': 'Зураг, баримт бичиг эсвэл хуваалцах хэлбэрээр экспортлох',
-  'canvas.ribbon.tip.learningSheet': 'Судалгааны хуудас үүсгэхийн тулд газрын зургаас зангилаануудыг сонго',
+  'canvas.ribbon.tip.learningSheet':
+    'Судалгааны хуудас үүсгэхийн тулд газрын зургаас зангилаануудыг сонго',
   'canvas.ribbon.tip.presentation': 'Энэ газрын зургийг бүтэн дэлгэцээр харуул',
   'canvas.ribbon.tip.explain': 'Сонгосон зангилаануудыг AI-д тайлбарлахыг зөвшөөрнө үү',
   'canvas.ribbon.tip.classroom': 'AI багш таныг энэ газрын зурагт чиглүүлээрэй',
   'canvas.ribbon.tip.collabOrg': 'Манай сургуулийн хамтран ажиллагсдаа хамт засварлахыг урь',
-  'canvas.ribbon.tip.collabCross': 'Энэ газрын зургийг засахын тулд сургууль даяар хамтран ажиллана уу',
+  'canvas.ribbon.tip.collabCross':
+    'Энэ газрын зургийг засахын тулд сургууль даяар хамтран ажиллана уу',
   'canvas.ribbon.tip.collabOff': 'Одоогийн хамтын ажиллагааны сессийг дуусгах',
   'canvas.ribbon.teachStudents': 'оюутнуудад хэлэх',
   'canvas.ribbon.teachStudentsTip': 'Та энэ схемийг оюутнуудад хэрхэн заадаг вэ?',
   'canvas.ribbon.shareToSeminar': 'Share to seminar',
   'canvas.ribbon.shareToSeminarTip': 'Send this saved diagram to a live seminar',
   'canvas.ribbon.shareToSeminarEmpty': 'No live seminar',
-  'canvas.ribbon.shareToSeminarHint': 'Start or join a seminar in MindMate, then come back to share this diagram.',
+  'canvas.ribbon.shareToSeminarHint':
+    'Start or join a seminar in MindMate, then come back to share this diagram.',
   'canvas.ribbon.shareToSeminarConfirm': 'Share',
   'canvas.ribbon.shareToSeminarNote': 'Add a note (optional)',
   'canvas.ribbon.shareToSeminarDone': 'Shared to "{title}"',
@@ -1533,7 +1793,8 @@ export default {
   'canvas.ribbon.historyRenamed': 'Зургийн нэрийг өөрчилсөн',
   'canvas.ribbon.historyRenameFailed': 'Нэрийг нь өөрчилж чадсангүй, дахин оролдоно уу',
   'canvas.ribbon.historyDelete': 'Зургийг устгах',
-  'canvas.ribbon.historyDeleteConfirm': 'Та "{name}"-г устгахдаа итгэлтэй байна уу? Энэ үйлдлийг буцаах боломжгүй.',
+  'canvas.ribbon.historyDeleteConfirm':
+    'Та "{name}"-г устгахдаа итгэлтэй байна уу? Энэ үйлдлийг буцаах боломжгүй.',
   'canvas.ribbon.historyEmpty': 'Хадгалсны дараа түүхэн хувилбар энд харагдах болно',
   'canvas.ribbon.historyRestoreUndo': 'Одоогийн хувилбарыг сэргээхээс өмнө',
   'canvas.ribbon.groupDanger': 'дахин тохируулах',
@@ -1566,12 +1827,14 @@ export default {
   'canvas.ribbon.docGenerate': 'Баримт бичиг үүсгэх',
   'canvas.ribbon.webGenerate': 'Вэб холбоос үүсгэх',
   'canvas.ribbon.voiceSummary': 'Бичлэгийн хураангуй',
-  'canvas.ribbon.sourceLocked': 'Одоогийн газрын зураг нь {source}-г эх сурвалж болгон ашигласан. Өөр үеийн арга руу шилжихээсээ өмнө шинэ газрын зураг үүсгэнэ үү.',
+  'canvas.ribbon.sourceLocked':
+    'Одоогийн газрын зураг нь {source}-г эх сурвалж болгон ашигласан. Өөр үеийн арга руу шилжихээсээ өмнө шинэ газрын зураг үүсгэнэ үү.',
   'canvas.ribbon.sourceKind.doc': 'баримт бичиг',
   'canvas.ribbon.sourceKind.web': 'Вэб холбоос',
   'canvas.ribbon.sourceKind.voice': 'бичлэг',
   'canvas.ribbon.assocLine': 'холбоотой шугам',
-  'canvas.ribbon.assocLineHint': 'Холбохын тулд өөр зангилаа дээр дарна уу. Цуцлахын тулд Esc эсвэл хоосон зураг.',
+  'canvas.ribbon.assocLineHint':
+    'Холбохын тулд өөр зангилаа дээр дарна уу. Цуцлахын тулд Esc эсвэл хоосон зураг.',
   'canvas.ribbon.assocLineSameSide': 'Холбооны шугамууд нь зөвхөн нэг талдаа зангилаа холбож болно',
   'canvas.ribbon.assocLineDelete': 'Холбоотой мөрүүдийг устгах',
   'canvas.ribbon.summary': 'хураангуй',
@@ -1579,15 +1842,20 @@ export default {
   'canvas.ribbon.insertIcon': 'дүрс',
   'canvas.ribbon.insertLink': 'Холбоос',
   'canvas.ribbon.makeLearningSheet': 'Хичээлийн хуудас хийх',
-  'canvas.ribbon.makeLearningSheetHint': 'Шүүмжийг илүү үр дүнтэй болгохын тулд нэг товшилтоор судалгааны хуудас үүсгээрэй',
+  'canvas.ribbon.makeLearningSheetHint':
+    'Шүүмжийг илүү үр дүнтэй болгохын тулд нэг товшилтоор судалгааны хуудас үүсгээрэй',
   'canvas.dragPractice.toolbar': 'Чирэх, буулгах дасгал',
-  'canvas.dragPractice.toolbarTip': 'Ангид чирж дуусгах: бие даан хөндийлж, үгийн хэсгүүдийг зураг руу чирэх, шалгах',
+  'canvas.dragPractice.toolbarTip':
+    'Ангид чирж дуусгах: бие даан хөндийлж, үгийн хэсгүүдийг зураг руу чирэх, шалгах',
   'canvas.dragPractice.title': 'Чирэх, буулгах дасгал',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint':
+    'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint': 'Зангилааг дарж хоосон болгох · {count} сонгосон · Дуусмагц эхлүүлэхийн тулд доор дарна уу',
-  'canvas.dragPractice.pickThenStart': 'Зангилаа дээр дарж үүнийг хоосон зай болгон тохируулаад баруун талд байгаа "Start Practice" дээр дарна уу.',
+  'canvas.dragPractice.pickHint':
+    'Зангилааг дарж хоосон болгох · {count} сонгосон · Дуусмагц эхлүүлэхийн тулд доор дарна уу',
+  'canvas.dragPractice.pickThenStart':
+    'Зангилаа дээр дарж үүнийг хоосон зай болгон тохируулаад баруун талд байгаа "Start Practice" дээр дарна уу.',
   'canvas.dragPractice.start': 'Дасгал хийж эхлээрэй',
   'canvas.dragPractice.restart': 'дахин эхлүүлэх',
   'canvas.dragPractice.restarted': 'Дасгал дахин эхэлсэн',
@@ -1595,16 +1863,21 @@ export default {
   'canvas.dragPractice.allDone': 'Бүгд хийгдсэн, гайхалтай!',
   'canvas.dragPractice.needBlanks': 'Эхлээд дор хаяж нэг дасгалын хэсгийг сонгоно уу',
   'canvas.dragPractice.fullBlankTitle': 'бүгдийг нь ховхлох',
-  'canvas.dragPractice.fullBlankDesc': 'Эхлэхээсээ өмнө төв зангилаагаа үлдээж, үлдсэн хэсгийг нь хоосон болго',
+  'canvas.dragPractice.fullBlankDesc':
+    'Эхлэхээсээ өмнө төв зангилаагаа үлдээж, үлдсэн хэсгийг нь хоосон болго',
   'canvas.dragPractice.randomTitle': 'санамсаргүй хөндий',
-  'canvas.dragPractice.randomDesc': 'Зарим зангилааг санамсаргүй байдлаар сул орон тоо болгон сонгож эхэл.',
+  'canvas.dragPractice.randomDesc':
+    'Зарим зангилааг санамсаргүй байдлаар сул орон тоо болгон сонгож эхэл.',
   'canvas.dragPractice.customTitle': 'Гараар дарна уу',
-  'canvas.dragPractice.customDesc': 'Дасгал хийж эхлэхийн тулд зураг дээрх хоосон зай дээр дарна уу',
-  'canvas.dragPractice.protectedNode': 'Төвийн зангилаануудыг дасгалын орон зай болгон ашиглах боломжгүй',
+  'canvas.dragPractice.customDesc':
+    'Дасгал хийж эхлэхийн тулд зураг дээрх хоосон зай дээр дарна уу',
+  'canvas.dragPractice.protectedNode':
+    'Төвийн зангилаануудыг дасгалын орон зай болгон ашиглах боломжгүй',
   'canvas.dragPractice.emptyNode': 'Хоосон зангилаануудыг дасгалын үүр болгон ашиглах боломжгүй',
   'canvas.ribbon.selectTwoNodes': 'Эхлээд хоёр зангилаа сонгоно уу',
   'canvas.ribbon.insertComingSoon': 'Оруулах чадвар удахгүй бэлэн болно',
-  'canvas.ribbon.summaryNeedSiblings': 'Нэг эх зангилааны доорх дараалсан зангилаануудыг сонгоно уу',
+  'canvas.ribbon.summaryNeedSiblings':
+    'Нэг эх зангилааны доорх дараалсан зангилаануудыг сонгоно уу',
   'canvas.ribbon.summaryDelete': 'Хураангуйг устгах',
   'canvas.ribbon.linkName': 'нэр',
   'canvas.ribbon.linkUrl': 'Холбоос хаяг',
@@ -1613,18 +1886,21 @@ export default {
   'canvas.ribbon.imageUrl': 'Зургийн хаяг',
   'canvas.ribbon.imagePick': 'Зураг сонгох',
   'canvas.ribbon.imageInvalid': 'Зургийн зөв хаяг оруулна уу эсвэл файл сонгоно уу',
-  'canvas.ribbon.imageTooLarge': 'Зураг хэт том байна, жижиг файл болгон өөрчлөх эсвэл URL хаягийг ашиглана уу',
+  'canvas.ribbon.imageTooLarge':
+    'Зураг хэт том байна, жижиг файл болгон өөрчлөх эсвэл URL хаягийг ашиглана уу',
   'canvas.ribbon.imageConfirm': 'зураг нэмэх',
   'canvas.ribbon.clearIcon': 'дүрсийг арилгах',
   'canvas.ribbon.openLink': 'холбоосыг нээх',
   'canvas.ribbon.enlargeImage': 'Зургийг томруулахын тулд товшино уу',
   'canvas.ribbon.aiHero.doc.ribbon': 'Баримт бичгийг боловсронгуй болгох',
   'canvas.ribbon.aiHero.doc.title': 'Баримт бичгийг байршуулах',
-  'canvas.ribbon.aiHero.doc.line1': 'Гол цэгүүдийг ухаалгаар боловсронгуй болгохын тулд баримт бичгийг оюун санааны зураг болгон хувирга',
+  'canvas.ribbon.aiHero.doc.line1':
+    'Гол цэгүүдийг ухаалгаар боловсронгуй болгохын тулд баримт бичгийг оюун санааны зураг болгон хувирга',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'Газрын зураг унших вэб хуудас',
   'canvas.ribbon.aiHero.web.title': 'Вэб холбоосыг галиглах',
-  'canvas.ribbon.aiHero.web.line1': 'Сүлжээний холболтыг оруулаад хураангуйг ухаалгаар сайжруулаарай',
+  'canvas.ribbon.aiHero.web.line1':
+    'Сүлжээний холболтыг оруулаад хураангуйг ухаалгаар сайжруулаарай',
   'canvas.ribbon.aiHero.web.line2': '',
   'canvas.ribbon.aiHero.voice.ribbon': 'Уулзалтын олдвор',
   'canvas.ribbon.aiHero.voice.title': 'Бодит цагийн бичлэгийг асаана уу',
@@ -1636,23 +1912,28 @@ export default {
   'canvas.ribbon.aiHero.chat.line2': 'Нэг товшилтоор харилцан яриа импортлох, газрын зураг үүсгэх',
   'canvas.ribbon.aiHero.classroom.ribbon': 'сурах олдвор',
   'canvas.ribbon.aiHero.classroom.title': 'Сэтгэн бодох лекцийн танхимыг нээнэ үү',
-  'canvas.ribbon.aiHero.classroom.line1': 'Энэхүү оюун ухааны газрын зургийн талаар AI багш тантай ярилцахыг зөвшөөрнө үү',
+  'canvas.ribbon.aiHero.classroom.line1':
+    'Энэхүү оюун ухааны газрын зургийн талаар AI багш тантай ярилцахыг зөвшөөрнө үү',
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'Хаалтанд нүх гарга',
   'canvas.ribbon.aiHero.learningSheet.title': 'Нүхтэй хаалт диаграм',
-  'canvas.ribbon.aiHero.learningSheet.line1': 'Ангид дадлага хийх, хянахад тохиромжтой санамсаргүй эсвэл өөрчилсөн хөндийг сонго',
+  'canvas.ribbon.aiHero.learningSheet.line1':
+    'Ангид дадлага хийх, хянахад тохиромжтой санамсаргүй эсвэл өөрчилсөн хөндийг сонго',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'тархины шуурга',
   'canvas.ribbon.aiHero.brainstorm.title': 'AI тархи довтолгоо',
   'canvas.ribbon.aiHero.brainstorm.line1': 'Салбарын саналыг үүсгэхийн тулд зангилаа сонгоно уу',
-  'canvas.ribbon.aiHero.brainstorm.line2': 'Үүнийг шалгаад газрын зураг дээр хэрэглээрэй, эсвэл зотон дээр чирнэ үү.',
+  'canvas.ribbon.aiHero.brainstorm.line2':
+    'Үүнийг шалгаад газрын зураг дээр хэрэглээрэй, эсвэл зотон дээр чирнэ үү.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'Харилцан яриаг өөрчлөх',
   'canvas.ribbon.aiHero.oneSentence.title': 'Харилцан ярианы өөрчлөлт',
-  'canvas.ribbon.aiHero.oneSentence.line1': 'Сэдэв эсвэл өөрчлөх хүсэлтийг нэг өгүүлбэрээр тайлбарлана уу',
+  'canvas.ribbon.aiHero.oneSentence.line1':
+    'Сэдэв эсвэл өөрчлөх хүсэлтийг нэг өгүүлбэрээр тайлбарлана уу',
   'canvas.ribbon.aiHero.oneSentence.line2': 'Газрын зургийг ухаалгаар үүсгэж, тохируулаарай',
   'canvas.ribbon.aiHero.link.ribbon': 'оруулах',
   'canvas.ribbon.aiHero.link.title': 'Холбоос нэмэх',
-  'canvas.ribbon.aiHero.link.line1': 'Зангилааны дэлгэцийн нэр, бүтэн хаяг нь холбоосын дүрс дээр нуугдаж байна',
+  'canvas.ribbon.aiHero.link.line1':
+    'Зангилааны дэлгэцийн нэр, бүтэн хаяг нь холбоосын дүрс дээр нуугдаж байна',
   'canvas.ribbon.aiHero.link.line2': '',
   'canvas.hero.image.ribbon': 'оруулах',
   'canvas.hero.image.title': 'зураг нэмэх',
@@ -1664,15 +1945,18 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'оруулах',
   'canvas.hero.math.title': 'Томъёо оруулах',
-  'canvas.hero.math.line1': 'Томъёоны гарыг ашиглан LaTeX-г оруулаад баталгаажуулсны дараа зангилаа бичнэ үү.',
+  'canvas.hero.math.line1':
+    'Томъёоны гарыг ашиглан LaTeX-г оруулаад баталгаажуулсны дараа зангилаа бичнэ үү.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'хамтын ажиллагаа',
   'canvas.hero.collab.title': 'Онлайн хамтын ажиллагаа',
-  'canvas.hero.collab.line1': 'Хамтран ажиллагсдаа зургийг хамтдаа өөрчлөхийг урихын тулд сургууль доторх эсвэл урилгын кодын хамтын ажиллагааг идэвхжүүлнэ үү.',
+  'canvas.hero.collab.line1':
+    'Хамтран ажиллагсдаа зургийг хамтдаа өөрчлөхийг урихын тулд сургууль доторх эсвэл урилгын кодын хамтын ажиллагааг идэвхжүүлнэ үү.',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'Экспорт',
   'canvas.hero.worksheet.title': 'Export as DOC/PDF',
-  'canvas.hero.worksheet.line1': 'Судалгааны хуудасны толгой хэсэг болон цаасны сонголтыг тохируулах, урьдчилан үзэх, экспортлох',
+  'canvas.hero.worksheet.line1':
+    'Судалгааны хуудасны толгой хэсэг болон цаасны сонголтыг тохируулах, урьдчилан үзэх, экспортлох',
   'canvas.hero.worksheet.line2': '',
   'canvas.hero.slotFull.ribbon': 'Галерей',
   'canvas.hero.slotFull.title': 'Галерей дүүрэн байна',

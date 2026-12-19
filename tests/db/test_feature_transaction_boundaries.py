@@ -196,9 +196,10 @@ async def test_failed_share_query_skips_cache_fill(fail_grants: bool, monkeypatc
         patch.object(redis_diagram_cache, "cache_generation", return_value="gen"),
         patch.object(redis_diagram_cache, "fill_list_cache") as fill,
     ):
-        await cache.list_diagrams(7, max_per_user=20)
+        listed = await cache.list_diagrams(7, max_per_user=20)
     assert db.execute.await_count == (2 if fail_grants else 3)
     fill.assert_not_awaited()
+    assert listed["total"] == 1
 
 
 async def test_start_releases_user_session_before_system_count() -> None:

@@ -2,7 +2,8 @@
 /**
  * MindMate home segmented control: personal chat vs group seminar.
  */
-import { MessageCircle, Users } from '@lucide/vue'
+import MessageCircle from 'kubai-icons-vue/line/icons/message-circle'
+import UserGroup from 'kubai-icons-vue/line/icons/user-group'
 
 import I18nText from '@/components/common/I18nText.vue'
 import { useLanguage } from '@/composables'
@@ -35,7 +36,7 @@ const { t } = useLanguage()
       <MessageCircle
         class="mm-home-mode__icon"
         :size="16"
-        aria-hidden="true"
+        trigger="parent"
       />
       <I18nText
         k="mindmate.home.modeDialogue"
@@ -50,10 +51,10 @@ const { t } = useLanguage()
       :aria-selected="mode === 'seminar'"
       @click="emit('update:mode', 'seminar')"
     >
-      <Users
-        class="mm-home-mode__icon"
-        :size="16"
-        aria-hidden="true"
+      <UserGroup
+        class="mm-home-mode__icon mm-home-mode__icon--seminar"
+        :size="20"
+        trigger="parent"
       />
       <I18nText
         k="mindmate.home.modeSeminar"
@@ -92,6 +93,7 @@ const { t } = useLanguage()
 
 .mm-home-mode__icon {
   flex: 0 0 auto;
+  color: inherit;
 }
 
 .mm-home-mode__btn.is-active {

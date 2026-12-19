@@ -31,7 +31,11 @@ import type {
   MindMateFile,
   MindMateMessage,
 } from '@/stores/mindmateActiveThread'
-import { mapDifyMessagesToMindMate, shouldApplyDifyHistory } from '@/stores/mindmateActiveThread'
+import {
+  mapDifyMessagesToMindMate,
+  shouldApplyDifyHistory,
+  threadSnapshotForRestore,
+} from '@/stores/mindmateActiveThread'
 import {
   appendDifyConversationRouteQuery,
   buildDifyConversationRouteSearchParams,
@@ -371,9 +375,9 @@ export function useMindMate(options: MindMateOptions = {}) {
   }
 
   function restoreActiveThread(): boolean {
-    const preferredConvId =
-      mindMateStore.currentConversationId ?? mindMateStore.activeThreadConversationId
-    const snapshot = resolveActiveThreadSnapshot(preferredConvId)
+    const snapshot = threadSnapshotForRestore(mindMateStore.currentConversationId, (convId) =>
+      mindMateStore.getActiveThread(convId)
+    )
     if (!snapshot) {
       return false
     }

@@ -12,6 +12,7 @@ from services.features.mindmate_seminar.library_archive import (
     saved_seminar_title_error,
     viewer_may_open_saved_seminar,
 )
+from services.features.mindmate_seminar.library_cards import library_card_members
 from services.features.mindmate_seminar.reopen_session import (
     reopen_block_reason,
     reopen_duration,
@@ -82,6 +83,9 @@ def test_saved_seminar_summary_includes_save_time() -> None:
     assert summary["title"] == "Grade 5 seminar"
     assert summary["library_saved_at"] == saved_at.isoformat()
     assert summary["ended_at"] == ended_at.isoformat()
+    assert summary["started_at"] == ended_at.isoformat()
+    assert summary["code"] == "ABC-DEF"
+    assert summary["live"] is False
     assert summary["pinned"] is False
     assert summary["owned"] is True
 
@@ -136,12 +140,10 @@ def test_only_the_owner_can_edit_a_saved_seminar() -> None:
 
 def test_a_joiner_can_open_a_saved_seminar() -> None:
     """History is for everyone who joined, not only the host."""
-    saved_at = datetime(2026, 9, 28, tzinfo=UTC)
     assert (
         viewer_may_open_saved_seminar(
             owner_user_id=7,
             viewer_user_id=8,
-            library_saved_at=saved_at,
             is_member=True,
         )
         is True
@@ -150,7 +152,6 @@ def test_a_joiner_can_open_a_saved_seminar() -> None:
         viewer_may_open_saved_seminar(
             owner_user_id=7,
             viewer_user_id=8,
-            library_saved_at=saved_at,
             is_member=False,
         )
         is False
@@ -159,7 +160,6 @@ def test_a_joiner_can_open_a_saved_seminar() -> None:
         viewer_may_open_saved_seminar(
             owner_user_id=7,
             viewer_user_id=7,
-            library_saved_at=saved_at,
             is_member=False,
         )
         is True
@@ -167,11 +167,10 @@ def test_a_joiner_can_open_a_saved_seminar() -> None:
     assert (
         viewer_may_open_saved_seminar(
             owner_user_id=7,
-            viewer_user_id=7,
-            library_saved_at=None,
+            viewer_user_id=8,
             is_member=True,
         )
-        is False
+        is True
     )
 
 
@@ -196,3 +195,16 @@ def test_only_the_owner_sees_the_pin() -> None:
     assert host["pinned"] is True
     assert guest["owned"] is False
     assert guest["pinned"] is False
+
+
+def test_library_card_members_keep_the_host_first() -> None:
+    """The roster starts with the host and does not list that person twice."""
+    members = library_card_members(
+        7,
+        "Host",
+        [(7, "Host"), (8, "Guest"), (9, None)],
+    )
+    assert [row["user_id"] for row in members] == [7, 8, 9]
+    assert members[0]["name"] == "Host"
+    assert members[1]["name"] == "Guest"
+    assert members[2]["name"] == "User 9"

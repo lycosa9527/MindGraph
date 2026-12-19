@@ -4,8 +4,10 @@
  */
 
 export default {
-  'aiModel.conceptAiOff': 'പ്രവർത്തനക്ഷമമാക്കാൻ ക്ലിക്കുചെയ്യുക: ബന്ധ ലേബലുകൾ സൃഷ്ടിക്കാൻ AI ഉപയോഗിക്കുക (ബാക്കെൻഡ് ഒന്നിലധികം മോഡലുകൾ)',
-  'aiModel.conceptAiOn': 'പ്രവർത്തനക്ഷമമാക്കി: കണക്ഷനുകൾ വലിച്ചിടുന്നതും വലിച്ചിടുന്നതും റിലേഷൻഷിപ്പ് ലേബലുകൾ സൃഷ്ടിക്കാൻ AI ഉപയോഗിക്കും',
+  'aiModel.conceptAiOff':
+    'പ്രവർത്തനക്ഷമമാക്കാൻ ക്ലിക്കുചെയ്യുക: ബന്ധ ലേബലുകൾ സൃഷ്ടിക്കാൻ AI ഉപയോഗിക്കുക (ബാക്കെൻഡ് ഒന്നിലധികം മോഡലുകൾ)',
+  'aiModel.conceptAiOn':
+    'പ്രവർത്തനക്ഷമമാക്കി: കണക്ഷനുകൾ വലിച്ചിടുന്നതും വലിച്ചിടുന്നതും റിലേഷൻഷിപ്പ് ലേബലുകൾ സൃഷ്ടിക്കാൻ AI ഉപയോഗിക്കും',
   'aiModel.enableAi': 'AI പ്രവർത്തനക്ഷമമാക്കുക',
   'aiModel.label': 'AI മോഡൽ',
   'aiModel.express': 'വേഗം',
@@ -24,22 +26,28 @@ export default {
   'aiModel.relationshipsBadge': 'ബന്ധം',
   'aiModel.relationshipsTooltip': 'ബന്ധങ്ങൾ സൃഷ്ടിക്കാൻ കൺസെപ്റ്റ് ലൈനുകൾ വലിച്ചിടുക',
   'aiModel.tabFocusBadge': 'ടാബ് ഫോക്കസ്',
-  'aiModel.tabFocusTooltip': 'ഫോക്കസ് ചോദ്യം എഡിറ്റ് ചെയ്യുമ്പോൾ ടാബ് അമർത്തുക; തുടർന്ന് − / = ഇതര ഉപയോഗിച്ച് ചുവടെയുള്ള സംഖ്യാ കീകൾ ഉപയോഗിക്കുക',
+  'aiModel.tabFocusTooltip':
+    'ഫോക്കസ് ചോദ്യം എഡിറ്റ് ചെയ്യുമ്പോൾ ടാബ് അമർത്തുക; തുടർന്ന് − / = ഇതര ഉപയോഗിച്ച് ചുവടെയുള്ള സംഖ്യാ കീകൾ ഉപയോഗിക്കുക',
   'aiModel.tabFocusQuestionBadge': 'ടാബ് ഫോക്കസ് പ്രശ്നം',
-  'aiModel.conceptMapFocusQuestionTabTooltip': 'ഒരു ഫോക്കസ് ചോദ്യം തിരഞ്ഞെടുക്കുമ്പോൾ അല്ലെങ്കിൽ എഡിറ്റ് ചെയ്യുമ്പോൾ: AI പരിശോധന നടത്താൻ ടാബ് അമർത്തുക (ആദ്യം കാര്യമായ ഉള്ളടക്കമുള്ള ഒരു ഫോക്കസ് ചോദ്യം എഴുതി ലോഗിൻ ചെയ്യണം).',
+  'aiModel.conceptMapFocusQuestionTabTooltip':
+    'ഒരു ഫോക്കസ് ചോദ്യം തിരഞ്ഞെടുക്കുമ്പോൾ അല്ലെങ്കിൽ എഡിറ്റ് ചെയ്യുമ്പോൾ: AI പരിശോധന നടത്താൻ ടാബ് അമർത്തുക (ആദ്യം കാര്യമായ ഉള്ളടക്കമുള്ള ഒരു ഫോക്കസ് ചോദ്യം എഴുതി ലോഗിൻ ചെയ്യണം).',
   'aiModel.tabContentRecBadge': 'ടാബ് ഉള്ളടക്ക നിർദ്ദേശങ്ങൾ',
   'aiModel.tabRelationshipRecBadge': 'ടാബ് ബന്ധം ശുപാർശ',
-  'aiModel.conceptMapConceptTabTooltip': 'എഡിറ്റ് മോഡ് (സ്റ്റാൻഡ്-എലോൺ കൺസെപ്റ്റ്): ഇതര പദങ്ങൾക്കായി ടാബ് അമർത്തുക (വിഷയം ഇതിനകം എഴുതിയത്).',
-  'aiModel.conceptMapRelationshipTabTooltip': 'എഡിറ്റ് മോഡ് അല്ലെങ്കിൽ തിരഞ്ഞെടുത്ത വയർഡ് കൺസെപ്റ്റ് ഉപയോഗിച്ച് (സെലക്ഷൻ മോഡ്): ബന്ധ ലേബൽ ഇതരമാർഗ്ഗങ്ങൾക്കായി ടാബ് അമർത്തുക.',
+  'aiModel.conceptMapConceptTabTooltip':
+    'എഡിറ്റ് മോഡ് (സ്റ്റാൻഡ്-എലോൺ കൺസെപ്റ്റ്): ഇതര പദങ്ങൾക്കായി ടാബ് അമർത്തുക (വിഷയം ഇതിനകം എഴുതിയത്).',
+  'aiModel.conceptMapRelationshipTabTooltip':
+    'എഡിറ്റ് മോഡ് അല്ലെങ്കിൽ തിരഞ്ഞെടുത്ത വയർഡ് കൺസെപ്റ്റ് ഉപയോഗിച്ച് (സെലക്ഷൻ മോഡ്): ബന്ധ ലേബൽ ഇതരമാർഗ്ഗങ്ങൾക്കായി ടാബ് അമർത്തുക.',
   'aiModel.tooltip.clickDeselect': '{name} തിരഞ്ഞെടുത്തത് മാറ്റാൻ ക്ലിക്കുചെയ്യുക',
   'aiModel.tooltip.clickSelect': '{name} തിരഞ്ഞെടുക്കാൻ ക്ലിക്ക് ചെയ്യുക',
   'aiModel.tooltip.clickSwitch': '{name} ഫലങ്ങളിലേക്ക് മാറാൻ ക്ലിക്ക് ചെയ്യുക',
   'aiModel.tooltip.generating': '{name} സൃഷ്ടിക്കുന്നു...',
   'aiModel.tooltip.modelFailed': '{name} ജനറേഷൻ പരാജയപ്പെട്ടു',
   'aiModel.tooltip.showingResult': 'നിലവിൽ {name} ഫലങ്ങൾ കാണിക്കുന്നു',
-  'aiModel.hostPickBadgeTooltip': 'വീട്ടുടമസ്ഥൻ ഈ മോഡലിൻ്റെ ഒരു ചിത്രീകരിച്ച പതിപ്പ് എഡിറ്റ് ചെയ്യുന്നു (മൾട്ടിപ്പിൾ മോഡൽ വ്യൂ)',
+  'aiModel.hostPickBadgeTooltip':
+    'വീട്ടുടമസ്ഥൻ ഈ മോഡലിൻ്റെ ഒരു ചിത്രീകരിച്ച പതിപ്പ് എഡിറ്റ് ചെയ്യുന്നു (മൾട്ടിപ്പിൾ മോഡൽ വ്യൂ)',
   'aiModel.hostPickBadgeAria': 'വീട്ടുടമസ്ഥൻ {name} എഡിറ്റ് ഉപയോഗിക്കുന്നു',
-  'autoComplete.conceptMapRealtime': 'കൺസെപ്റ്റ് മാപ്പ് തത്സമയ ബന്ധ നിർദ്ദേശങ്ങൾ ഉപയോഗിക്കുന്നു, ലിങ്കുകൾ സൃഷ്‌ടിച്ച് ബന്ധങ്ങൾ സൃഷ്‌ടിക്കുക',
+  'autoComplete.conceptMapRealtime':
+    'കൺസെപ്റ്റ് മാപ്പ് തത്സമയ ബന്ധ നിർദ്ദേശങ്ങൾ ഉപയോഗിക്കുന്നു, ലിങ്കുകൾ സൃഷ്‌ടിച്ച് ബന്ധങ്ങൾ സൃഷ്‌ടിക്കുക',
   'autoComplete.doubleBubbleNeedBothTopics': 'സൃഷ്ടിക്കുന്നതിന് മുമ്പ് ഇടത്, വലത് വിഷയങ്ങൾ പൂരിപ്പിക്കുക',
   'autoComplete.doubleBubbleTopicPair': '{left} കൂടാതെ {right}',
   'autoComplete.enterTopicFirst': 'വിഷയത്തിൻ്റെ ഉള്ളടക്കം ആദ്യം നൽകുക',
@@ -51,16 +59,19 @@ export default {
   'autoComplete.selectDiagramType': 'ദയവായി ചാർട്ട് തരം തിരഞ്ഞെടുക്കുക',
   'conceptMapPicker.currentFocusQuestion': 'നിലവിലെ ശ്രദ്ധാകേന്ദ്രമായ പ്രശ്നങ്ങൾ',
   'conceptMapPicker.currentRootConcept': 'നിലവിലെ റൂട്ട് ആശയം',
-  'conceptMapPicker.focusAlternativesHint': 'ഇതര ഫോക്കസ് ചോദ്യങ്ങൾ ({pageSize} ഇനങ്ങൾ/പേജ്, വളരെ അഡാപ്റ്റീവ്)',
+  'conceptMapPicker.focusAlternativesHint':
+    'ഇതര ഫോക്കസ് ചോദ്യങ്ങൾ ({pageSize} ഇനങ്ങൾ/പേജ്, വളരെ അഡാപ്റ്റീവ്)',
   'conceptMapPicker.rootAlternativesHint': 'ഇതര റൂട്ട് ആശയങ്ങൾ ({pageSize} ഇനങ്ങൾ/പേജ്, വളരെ അഡാപ്റ്റീവ്)',
   'conceptMapPicker.suggestionsEmpty': 'നിലവിൽ ബദലുകളൊന്നുമില്ല. നിങ്ങൾക്ക് മറ്റൊരു ബാച്ച് വലിക്കാൻ = അമർത്താം.',
   'focusQuestion.alternativesAria': 'ഇതര ഫോക്കസ് ചോദ്യങ്ങൾ',
   'focusQuestion.cannotReadStream': 'നിർദ്ദേശ സ്ട്രീം വായിക്കാനായില്ല',
   'focusQuestion.confirm': 'സ്ഥിരീകരിച്ച് ക്യാൻവാസ് നൽകുക',
   'focusQuestion.emptyOwn': '(ഇതുവരെ പ്രവേശിച്ചിട്ടില്ല)',
-  'focusQuestion.help': 'കൺസെപ്റ്റ് മാപ്പ് പരിഹരിക്കാനോ ഉത്തരം നൽകാനോ ശ്രമിക്കുന്ന നിർദ്ദിഷ്ട ചോദ്യമാണ് ഫോക്കൽ ചോദ്യം. കൺസെപ്റ്റ് മാപ്പിൻ്റെ ഡൊമെയ്‌നും വ്യാപ്തിയും ഇത് നിർവ്വചിക്കുന്നു. ഉദാഹരണത്തിന്, നിങ്ങൾ "ജലം" എന്നതിനെക്കുറിച്ച് ഒരു കൺസെപ്റ്റ് മാപ്പ് നിർമ്മിക്കുകയാണെങ്കിൽ, ഫോക്കസ് ചോദ്യം "ഭൂമിയിലെ ജലത്തിൻ്റെ ചക്രം എന്താണ്?" അല്ലെങ്കിൽ "ജലത്തിൻ്റെ ഭൗതിക ഗുണങ്ങൾ എന്തൊക്കെയാണ്?"',
+  'focusQuestion.help':
+    'കൺസെപ്റ്റ് മാപ്പ് പരിഹരിക്കാനോ ഉത്തരം നൽകാനോ ശ്രമിക്കുന്ന നിർദ്ദിഷ്ട ചോദ്യമാണ് ഫോക്കൽ ചോദ്യം. കൺസെപ്റ്റ് മാപ്പിൻ്റെ ഡൊമെയ്‌നും വ്യാപ്തിയും ഇത് നിർവ്വചിക്കുന്നു. ഉദാഹരണത്തിന്, നിങ്ങൾ "ജലം" എന്നതിനെക്കുറിച്ച് ഒരു കൺസെപ്റ്റ് മാപ്പ് നിർമ്മിക്കുകയാണെങ്കിൽ, ഫോക്കസ് ചോദ്യം "ഭൂമിയിലെ ജലത്തിൻ്റെ ചക്രം എന്താണ്?" അല്ലെങ്കിൽ "ജലത്തിൻ്റെ ഭൗതിക ഗുണങ്ങൾ എന്തൊക്കെയാണ്?"',
   'focusQuestion.loadMoreFailed': 'കൂടുതൽ ലോഡ് ചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു',
-  'focusQuestion.loginHint': 'ഫോക്കസ് പ്രശ്നങ്ങൾ പരിശോധിക്കാനും ശുപാർശകൾ നേടാനും AI ഉപയോഗിക്കാൻ സൈൻ ഇൻ ചെയ്യുക. നിങ്ങൾക്ക് ഇപ്പോഴും ആദ്യം നിങ്ങളുടെ ചോദ്യം നൽകുകയും ക്യാൻവാസിലേക്ക് നേരിട്ട് പോകുകയും ചെയ്യാം.',
+  'focusQuestion.loginHint':
+    'ഫോക്കസ് പ്രശ്നങ്ങൾ പരിശോധിക്കാനും ശുപാർശകൾ നേടാനും AI ഉപയോഗിക്കാൻ സൈൻ ഇൻ ചെയ്യുക. നിങ്ങൾക്ക് ഇപ്പോഴും ആദ്യം നിങ്ങളുടെ ചോദ്യം നൽകുകയും ക്യാൻവാസിലേക്ക് നേരിട്ട് പോകുകയും ചെയ്യാം.',
   'focusQuestion.needValidate': 'ആദ്യം ടെസ്റ്റ് പൂർത്തിയാക്കുക അല്ലെങ്കിൽ AI ഒഴിവാക്കാൻ തിരഞ്ഞെടുക്കുക',
   'focusQuestion.networkError': 'നെറ്റ്‌വർക്ക് പിശക്',
   'focusQuestion.noResult': 'ഫലങ്ങളൊന്നുമില്ല',
@@ -69,30 +80,37 @@ export default {
   'focusQuestion.placeholder': 'നിങ്ങളുടെ ഫോക്കസ് ചോദ്യം ഇവിടെ നൽകുക...',
   'focusQuestion.skip': 'ചാടുക',
   'focusQuestion.suggestionsEmpty': 'നിലവിൽ ബദലുകളൊന്നുമില്ല. നിങ്ങൾക്ക് മറ്റൊരു ബാച്ച് വലിക്കാൻ = അമർത്താം.',
-  'focusQuestion.suggestionsHint': 'ഇതര ചോദ്യങ്ങൾ (5 ചോദ്യങ്ങൾ/പേജ്, - മുൻ പേജ് = അടുത്ത പേജ്; അവസാന പേജ് = കൂടുതൽ ലോഡ് ചെയ്യുക)',
+  'focusQuestion.suggestionsHint':
+    'ഇതര ചോദ്യങ്ങൾ (5 ചോദ്യങ്ങൾ/പേജ്, - മുൻ പേജ് = അടുത്ത പേജ്; അവസാന പേജ് = കൂടുതൽ ലോഡ് ചെയ്യുക)',
   'focusQuestion.suggestionsRequestFailed': 'നിർദ്ദേശങ്ങൾ നേടുന്നതിൽ പരാജയപ്പെട്ടു',
   'focusQuestion.title': 'സ്റ്റാൻഡേർഡ് പാറ്റേൺ · ഈ കൺസെപ്റ്റ് മാപ്പ് ഉത്തരം നൽകാൻ ശ്രമിക്കുന്ന ഫോക്കസ് ചോദ്യമെന്താണ്?',
   'focusQuestion.tooShort': 'ഫോക്കസ് ചോദ്യത്തിൻ്റെ കുറച്ച് വാക്കുകളെങ്കിലും നൽകുക',
   'focusQuestion.validate': 'AI പരിശോധന',
   'focusQuestion.validationRequestFailed': 'സ്ഥിരീകരണ അഭ്യർത്ഥന പരാജയപ്പെട്ടു',
   'focusQuestion.weakLabel': 'പരാജയപ്പെട്ടു',
-  'mindmate.backupServerNotice': 'പ്രധാന സന്ദേശ സെർവറിൽ പ്രശ്നമുണ്ട്, അതിനാൽ നിങ്ങൾ ബാക്കപ്പ് സെർവറിലാണ്. സംഭാഷണം തിരികെ എടുക്കാൻ ഏതാനും മിനിറ്റുകൾക്ക് ശേഷം വീണ്ടും വരിക.',
-  'mindmate.mainServerDownRetry': 'പ്രധാന സന്ദേശമയയ്‌ക്കൽ സെർവർ ലഭ്യമല്ലായിരിക്കാം. ദയവായി വീണ്ടും ശ്രമിക്കുക, ബാക്കപ്പ് സെർവർ സ്വയമേവ ഉപയോഗിക്കപ്പെടും.',
-  'mindmate.backupServerFailed': 'ബാക്കപ്പ് സെർവറും മറുപടി നൽകുന്നത് പൂർത്തിയാക്കിയില്ല. ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക.',
+  'mindmate.backupServerNotice':
+    'പ്രധാന സന്ദേശ സെർവറിൽ പ്രശ്നമുണ്ട്, അതിനാൽ നിങ്ങൾ ബാക്കപ്പ് സെർവറിലാണ്. സംഭാഷണം തിരികെ എടുക്കാൻ ഏതാനും മിനിറ്റുകൾക്ക് ശേഷം വീണ്ടും വരിക.',
+  'mindmate.mainServerDownRetry':
+    'പ്രധാന സന്ദേശമയയ്‌ക്കൽ സെർവർ ലഭ്യമല്ലായിരിക്കാം. ദയവായി വീണ്ടും ശ്രമിക്കുക, ബാക്കപ്പ് സെർവർ സ്വയമേവ ഉപയോഗിക്കപ്പെടും.',
+  'mindmate.backupServerFailed':
+    'ബാക്കപ്പ് സെർവറും മറുപടി നൽകുന്നത് പൂർത്തിയാക്കിയില്ല. ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക.',
   'mindmate.networkRetry': 'നെറ്റ്‌വർക്ക് അസാധാരണത്വം, നെറ്റ്‌വർക്ക് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.',
   'mindmate.replyCutOff': 'മറുപടി തടസ്സപ്പെട്ടു, വീണ്ടും ശ്രമിക്കുക.',
   'mindmate.serviceRetry': 'ഈ അഭ്യർത്ഥന പൂർത്തിയായില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.',
   'mindmate.noReply': 'മറുപടി കിട്ടിയില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.',
-  'mindmate.defaultSuggestion1': '"സമാന്തരരേഖകൾ" എന്ന പാഠത്തിൽ എന്ത് വൈജ്ഞാനിക വൈരുദ്ധ്യങ്ങൾ രൂപകൽപ്പന ചെയ്യാൻ കഴിയും?',
+  'mindmate.defaultSuggestion1':
+    '"സമാന്തരരേഖകൾ" എന്ന പാഠത്തിൽ എന്ത് വൈജ്ഞാനിക വൈരുദ്ധ്യങ്ങൾ രൂപകൽപ്പന ചെയ്യാൻ കഴിയും?',
   'mindmate.defaultSuggestion10': 'ഹിസ്റ്ററി ക്ലാസ്റൂമിൽ സാഹചര്യപരമായ അദ്ധ്യാപനം എങ്ങനെ നടത്താം?',
   'mindmate.defaultSuggestion11': 'ഭൗതികശാസ്ത്ര പരീക്ഷണ അധ്യാപനത്തിൽ എന്ത് സുരക്ഷാ പ്രശ്‌നങ്ങളാണ് ശ്രദ്ധിക്കേണ്ടത്?',
-  'mindmate.defaultSuggestion12': 'വിദ്യാർത്ഥികളുടെ വൈജ്ഞാനിക തലങ്ങൾ നിറവേറ്റുന്ന അസൈൻമെൻ്റുകൾ എങ്ങനെ രൂപകൽപ്പന ചെയ്യാം?',
+  'mindmate.defaultSuggestion12':
+    'വിദ്യാർത്ഥികളുടെ വൈജ്ഞാനിക തലങ്ങൾ നിറവേറ്റുന്ന അസൈൻമെൻ്റുകൾ എങ്ങനെ രൂപകൽപ്പന ചെയ്യാം?',
   'mindmate.defaultSuggestion2': '"ശ്വാസോച്ഛ്വാസം" എന്നതിനായി ഒരു നിർദ്ദേശ ഡിസൈൻ സൃഷ്ടിക്കാൻ എന്നെ സഹായിക്കൂ.',
   'mindmate.defaultSuggestion3': 'ഗുരുത്വാകർഷണത്തെക്കുറിച്ച് വിദ്യാർത്ഥികൾക്ക് എന്ത് തെറ്റിദ്ധാരണകളുണ്ട്?',
   'mindmate.defaultSuggestion4': 'ഫലപ്രദമായ ഒരു ഗ്രൂപ്പ് സഹകരണ പഠന ക്ലാസ് എങ്ങനെ രൂപകൽപ്പന ചെയ്യാം?',
   'mindmate.defaultSuggestion5': 'വിദ്യാർത്ഥികളുടെ ശാസ്ത്രീയ അന്വേഷണ കഴിവുകൾ എങ്ങനെ മെച്ചപ്പെടുത്താം?',
   'mindmate.defaultSuggestion6': 'പ്രൈമറി സ്കൂൾ ചൈനീസ് വായന പഠിപ്പിക്കുന്നതിനുള്ള ചില നൂതന രീതികൾ ഏതാണ്?',
-  'mindmate.defaultSuggestion7': 'ഗണിതശാസ്ത്ര ആശയങ്ങളുടെ പഠിപ്പിക്കലിനെ ജീവിത യാഥാർത്ഥ്യവുമായി എങ്ങനെ ബന്ധിപ്പിക്കാം?',
+  'mindmate.defaultSuggestion7':
+    'ഗണിതശാസ്ത്ര ആശയങ്ങളുടെ പഠിപ്പിക്കലിനെ ജീവിത യാഥാർത്ഥ്യവുമായി എങ്ങനെ ബന്ധിപ്പിക്കാം?',
   'mindmate.defaultSuggestion8': 'വിദ്യാർത്ഥികളുടെ വിമർശനാത്മക ചിന്താശേഷി എങ്ങനെ വികസിപ്പിക്കാം?',
   'mindmate.defaultSuggestion9': 'ഇംഗ്ലീഷ് ലിസണിംഗ് പഠിപ്പിക്കുന്നതിനുള്ള ചില ഫലപ്രദമായ തന്ത്രങ്ങൾ ഏതൊക്കെയാണ്?',
   'mindmate.canvasSuggestion1': 'ഈ ഡയഗ്രം നിങ്ങൾ എങ്ങനെയാണ് വിദ്യാർത്ഥികളെ പഠിപ്പിക്കുന്നത്?',
@@ -105,10 +123,12 @@ export default {
   'mindmate.input.attachFile': 'ചിത്രങ്ങൾ, Word, PDF അല്ലെങ്കിൽ PPT എന്നിവ അപ്‌ലോഡ് ചെയ്യുക',
   'mindmate.input.dropHint': 'ഫയൽ അപ്‌ലോഡ് ചെയ്യാൻ റിലീസ് ചെയ്യുക',
   'mindmate.input.unsupportedFile': 'ഇമേജുകൾ, Word, PDF അല്ലെങ്കിൽ PPT എന്നിവ മാത്രം പിന്തുണയ്ക്കുന്നു',
-  'mindmate.input.docNotSupported': '.doc ഫോർമാറ്റ് ഇതുവരെ പിന്തുണയ്ക്കുന്നില്ല. അപ്‌ലോഡ് ചെയ്യുന്നതിന് മുമ്പ് ദയവായി ഫയൽ .docx-ലേക്ക് പരിവർത്തനം ചെയ്യുക.',
+  'mindmate.input.docNotSupported':
+    '.doc ഫോർമാറ്റ് ഇതുവരെ പിന്തുണയ്ക്കുന്നില്ല. അപ്‌ലോഡ് ചെയ്യുന്നതിന് മുമ്പ് ദയവായി ഫയൽ .docx-ലേക്ക് പരിവർത്തനം ചെയ്യുക.',
   'mindmate.input.fileTooLarge': 'ഫയൽ വളരെ വലുതാണ്, പരമാവധി വലുപ്പം {limit}MB ആണ്',
   'mindmate.input.placeholder': 'ദയവായി നിങ്ങളുടെ ചോദ്യം നൽകുക',
-  'mindmate.input.canvasPlaceholder': 'ഐക്കണുകളെ കുറിച്ച് നിങ്ങൾ ചോദ്യങ്ങൾ ചോദിക്കുകയാണെങ്കിൽ, ഐക്കൺ വിവരങ്ങളെ "ഉൾപ്പെടുത്തുക" എന്നതിലേക്ക് മാറുക.',
+  'mindmate.input.canvasPlaceholder':
+    'ഐക്കണുകളെ കുറിച്ച് നിങ്ങൾ ചോദ്യങ്ങൾ ചോദിക്കുകയാണെങ്കിൽ, ഐക്കൺ വിവരങ്ങളെ "ഉൾപ്പെടുത്തുക" എന്നതിലേക്ക് മാറുക.',
   'mindmate.newChat': 'പുതിയ സംഭാഷണം',
   'mindmate.goHome': 'MindMate ഹോം പേജിലേക്ക് മടങ്ങുക',
   'mindmate.otherModules': 'മറ്റ് ഫങ്ഷണൽ മൊഡ്യൂളുകൾ',
@@ -121,16 +141,26 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'ഇതൊരു ഡയഗ്രമാണ്.',
-  'mindmate.diagramContext.purpose.circle_map': 'ഒരു കേന്ദ്ര പദത്തിന് ചുറ്റുമുള്ള അസോസിയേഷനുകൾ വികസിപ്പിക്കുന്നതിന് സർക്കിൾ ഡയഗ്രമുകൾ ഉപയോഗിക്കുന്നു.',
-  'mindmate.diagramContext.purpose.bubble_map': 'ഒരു വസ്തുവിൻ്റെ സവിശേഷതകൾ വിവരിക്കാൻ ബബിൾ ചാർട്ടുകൾ ഉപയോഗിക്കുന്നു.',
-  'mindmate.diagramContext.purpose.double_bubble_map': 'രണ്ട് കാര്യങ്ങൾ തമ്മിലുള്ള സമാനതകളും വ്യത്യാസങ്ങളും താരതമ്യം ചെയ്യാൻ ഡബിൾ ബബിൾ ചാർട്ടുകൾ ഉപയോഗിക്കുന്നു.',
-  'mindmate.diagramContext.purpose.tree_map': 'ഒരു മാനദണ്ഡമനുസരിച്ച് വസ്തുക്കളെ തരംതിരിക്കാൻ ട്രീ ഡയഗ്രമുകൾ ഉപയോഗിക്കുന്നു.',
-  'mindmate.diagramContext.purpose.brace_map': 'ബ്രാക്കറ്റ് ഡയഗ്രമുകൾ മൊത്തത്തിൽ അതിൻ്റെ ഘടക ഭാഗങ്ങളായി വിഭജിക്കാൻ ഉപയോഗിക്കുന്നു.',
-  'mindmate.diagramContext.purpose.flow_map': 'ഒരു പ്രക്രിയയുടെ ഘട്ടങ്ങൾ ക്രമത്തിൽ ലിസ്റ്റ് ചെയ്യാൻ ഫ്ലോചാർട്ടുകൾ ഉപയോഗിക്കുന്നു.',
-  'mindmate.diagramContext.purpose.multi_flow_map': 'ഒരു സംഭവത്തിൻ്റെ കാരണങ്ങളും അനന്തരഫലങ്ങളും വിശകലനം ചെയ്യാൻ സങ്കീർണ്ണമായ ഫ്ലോ ചാർട്ടുകൾ ഉപയോഗിക്കുന്നു.',
-  'mindmate.diagramContext.purpose.bridge_map': 'ഒരു കൂട്ടം സാമ്യതകൾ ഉപയോഗിച്ച് ഒരു ബന്ധം ചിത്രീകരിക്കാൻ ഒരു ബ്രിഡ്ജ് ഡയഗ്രം ഉപയോഗിക്കുന്നു.',
-  'mindmate.diagramContext.purpose.concept_map': 'ആശയങ്ങളും ആശയങ്ങളും തമ്മിലുള്ള ബന്ധങ്ങളെ വിജ്ഞാന ഘടനകളാക്കി ക്രമീകരിക്കാൻ കൺസെപ്റ്റ് മാപ്പുകൾ ഉപയോഗിക്കുന്നു.',
-  'mindmate.diagramContext.purpose.mindmap': 'ഒരു കേന്ദ്ര വിഷയത്തിൽ നിന്ന് പുറത്തേക്ക് വികസിപ്പിക്കാൻ മൈൻഡ് മാപ്പുകൾ ഉപയോഗിക്കുന്നു.',
+  'mindmate.diagramContext.purpose.circle_map':
+    'ഒരു കേന്ദ്ര പദത്തിന് ചുറ്റുമുള്ള അസോസിയേഷനുകൾ വികസിപ്പിക്കുന്നതിന് സർക്കിൾ ഡയഗ്രമുകൾ ഉപയോഗിക്കുന്നു.',
+  'mindmate.diagramContext.purpose.bubble_map':
+    'ഒരു വസ്തുവിൻ്റെ സവിശേഷതകൾ വിവരിക്കാൻ ബബിൾ ചാർട്ടുകൾ ഉപയോഗിക്കുന്നു.',
+  'mindmate.diagramContext.purpose.double_bubble_map':
+    'രണ്ട് കാര്യങ്ങൾ തമ്മിലുള്ള സമാനതകളും വ്യത്യാസങ്ങളും താരതമ്യം ചെയ്യാൻ ഡബിൾ ബബിൾ ചാർട്ടുകൾ ഉപയോഗിക്കുന്നു.',
+  'mindmate.diagramContext.purpose.tree_map':
+    'ഒരു മാനദണ്ഡമനുസരിച്ച് വസ്തുക്കളെ തരംതിരിക്കാൻ ട്രീ ഡയഗ്രമുകൾ ഉപയോഗിക്കുന്നു.',
+  'mindmate.diagramContext.purpose.brace_map':
+    'ബ്രാക്കറ്റ് ഡയഗ്രമുകൾ മൊത്തത്തിൽ അതിൻ്റെ ഘടക ഭാഗങ്ങളായി വിഭജിക്കാൻ ഉപയോഗിക്കുന്നു.',
+  'mindmate.diagramContext.purpose.flow_map':
+    'ഒരു പ്രക്രിയയുടെ ഘട്ടങ്ങൾ ക്രമത്തിൽ ലിസ്റ്റ് ചെയ്യാൻ ഫ്ലോചാർട്ടുകൾ ഉപയോഗിക്കുന്നു.',
+  'mindmate.diagramContext.purpose.multi_flow_map':
+    'ഒരു സംഭവത്തിൻ്റെ കാരണങ്ങളും അനന്തരഫലങ്ങളും വിശകലനം ചെയ്യാൻ സങ്കീർണ്ണമായ ഫ്ലോ ചാർട്ടുകൾ ഉപയോഗിക്കുന്നു.',
+  'mindmate.diagramContext.purpose.bridge_map':
+    'ഒരു കൂട്ടം സാമ്യതകൾ ഉപയോഗിച്ച് ഒരു ബന്ധം ചിത്രീകരിക്കാൻ ഒരു ബ്രിഡ്ജ് ഡയഗ്രം ഉപയോഗിക്കുന്നു.',
+  'mindmate.diagramContext.purpose.concept_map':
+    'ആശയങ്ങളും ആശയങ്ങളും തമ്മിലുള്ള ബന്ധങ്ങളെ വിജ്ഞാന ഘടനകളാക്കി ക്രമീകരിക്കാൻ കൺസെപ്റ്റ് മാപ്പുകൾ ഉപയോഗിക്കുന്നു.',
+  'mindmate.diagramContext.purpose.mindmap':
+    'ഒരു കേന്ദ്ര വിഷയത്തിൽ നിന്ന് പുറത്തേക്ക് വികസിപ്പിക്കാൻ മൈൻഡ് മാപ്പുകൾ ഉപയോഗിക്കുന്നു.',
   'mindmate.diagramContext.field.center': 'കേന്ദ്ര വാക്ക്: {text}',
   'mindmate.diagramContext.field.topic': 'വിഷയം: {text}',
   'mindmate.diagramContext.field.whole': 'മൊത്തത്തിൽ: {text}',
@@ -161,12 +191,15 @@ export default {
   'mindmate.openCanvasFailed': 'ക്യാൻവാസിൽ മാപ്പ് തുറക്കാനായില്ല.',
   'mindmate.openCanvasLoginRequired': 'ക്യാൻവാസിൽ മാപ്പ് തുറക്കുന്നതിന് മുമ്പ് ദയവായി ആദ്യം ലോഗിൻ ചെയ്യുക.',
   'mindmate.openCanvasNoLibraryId': 'മാപ്പ് ഗാലറിയിൽ സംരക്ഷിച്ചില്ല. ആദ്യം ലോഗിൻ ചെയ്‌ത് വീണ്ടും ശ്രമിക്കുക.',
-  'mindmate.openCanvasSaveRetry': 'മാപ്പ് യാന്ത്രികമായി ഗാലറിയിൽ സംരക്ഷിക്കുന്നതിൽ പരാജയപ്പെട്ടു. ദയവായി പുനർജനിക്കുക; അത് ഇപ്പോഴും പരാജയപ്പെടുകയാണെങ്കിൽ, ദയവായി അഡ്മിനിസ്ട്രേറ്ററെ ബന്ധപ്പെടുക.',
+  'mindmate.openCanvasSaveRetry':
+    'മാപ്പ് യാന്ത്രികമായി ഗാലറിയിൽ സംരക്ഷിക്കുന്നതിൽ പരാജയപ്പെട്ടു. ദയവായി പുനർജനിക്കുക; അത് ഇപ്പോഴും പരാജയപ്പെടുകയാണെങ്കിൽ, ദയവായി അഡ്മിനിസ്ട്രേറ്ററെ ബന്ധപ്പെടുക.',
   'mindmate.openCanvasSwitchTitle': 'മാപ്പ് മാറുക',
-  'mindmate.openCanvasSwitchBody': 'ക്യാൻവാസിൽ "{target}" തുറക്കണോ? നിലവിലെ ക്യാൻവാസ് "{current}" ആണ്. നിലവിലെ ക്യാൻവാസിൽ സംരക്ഷിക്കാത്ത പരിഷ്‌ക്കരണങ്ങൾ നഷ്‌ടപ്പെട്ടേക്കാം.',
+  'mindmate.openCanvasSwitchBody':
+    'ക്യാൻവാസിൽ "{target}" തുറക്കണോ? നിലവിലെ ക്യാൻവാസ് "{current}" ആണ്. നിലവിലെ ക്യാൻവാസിൽ സംരക്ഷിക്കാത്ത പരിഷ്‌ക്കരണങ്ങൾ നഷ്‌ടപ്പെട്ടേക്കാം.',
   'mindmate.openCanvasSwitchOk': 'തുറക്കുക',
   'mindmate.diagramLibraryFull': 'ഗാലറി നിറഞ്ഞിരിക്കുന്നു, ദയവായി പഴയ ചിത്രങ്ങൾ ഇല്ലാതാക്കി വീണ്ടും ശ്രമിക്കുക.',
-  'mindmate.diagramPreviewExpired': 'ബ്രൗസർ കാഷെയിൽ നിന്ന് താൽക്കാലിക പ്രിവ്യൂ ചിത്രം മായ്‌ച്ചു. മാപ്പ് തുറക്കാൻ ഈ അറിയിപ്പ് അല്ലെങ്കിൽ ചുവടെയുള്ള "കാൻവാസിൽ എഡിറ്റ് ചെയ്യുക" ക്ലിക്ക് ചെയ്യുക.',
+  'mindmate.diagramPreviewExpired':
+    'ബ്രൗസർ കാഷെയിൽ നിന്ന് താൽക്കാലിക പ്രിവ്യൂ ചിത്രം മായ്‌ച്ചു. മാപ്പ് തുറക്കാൻ ഈ അറിയിപ്പ് അല്ലെങ്കിൽ ചുവടെയുള്ള "കാൻവാസിൽ എഡിറ്റ് ചെയ്യുക" ക്ലിക്ക് ചെയ്യുക.',
   'mindmate.tooltip.copy': 'പകർത്തുക',
   'mindmate.tooltip.dislike': 'ചവിട്ടുക',
   'mindmate.tooltip.edit': 'തിരുത്തുക',
@@ -175,14 +208,21 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'പങ്കിടുക',
   'mindmate.exportWordTemplate': 'Word ടെംപ്ലേറ്റ് കയറ്റുമതി ചെയ്യുക',
-  'mindmate.tooltip.exportWordTemplate': 'ബീജിംഗ് നോർമൽ യൂണിവേഴ്സിറ്റി ചിന്താ വികസന ക്ലാസ്റൂം ടീച്ചിംഗ് ഡിസൈൻ ടെംപ്ലേറ്റ് അനുസരിച്ച് കയറ്റുമതി ചെയ്യുക',
+  'mindmate.tooltip.exportWordTemplate':
+    'ബീജിംഗ് നോർമൽ യൂണിവേഴ്സിറ്റി ചിന്താ വികസന ക്ലാസ്റൂം ടീച്ചിംഗ് ഡിസൈൻ ടെംപ്ലേറ്റ് അനുസരിച്ച് കയറ്റുമതി ചെയ്യുക',
   'mindmate.exportWordTemplateOk': 'ഇൻസ്ട്രക്ഷണൽ ഡിസൈൻ വേഡ് കയറ്റുമതി ചെയ്തു',
-  'mindmate.exportWordTemplateStarted': 'പ്രബോധന രൂപകൽപന Word ജനറേറ്റുചെയ്യുന്നു, പൂർത്തിയാക്കിയ ശേഷം സ്വയമേവ ഡൗൺലോഡ് ചെയ്യപ്പെടും (നിങ്ങൾക്ക് ഈ പേജ് വിടാം)',
-  'mindmate.exportWordTemplateFail': 'Word ടെംപ്ലേറ്റ് കയറ്റുമതി ചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു, ദയവായി വീണ്ടും ശ്രമിക്കുക',
-  'mindmate.exportWordTemplateFailNotFlagged': 'ഈ മറുപടി ഒരു Word ടെംപ്ലേറ്റായി എക്‌സ്‌പോർട്ട് ചെയ്യാൻ കഴിയില്ല',
-  'mindmate.exportWordTemplateFailTooLarge': 'നിർദ്ദേശാധിഷ്ഠിത ഡിസൈൻ ഉള്ളടക്കം ദൈർഘ്യമേറിയതാണ്, കയറ്റുമതി ചെയ്യാൻ കഴിയില്ല',
-  'mindmate.exportWordTemplateFailNetwork': 'നെറ്റ്‌വർക്ക് അസാധാരണത്വം, വേഡ് ഡൗൺലോഡ് പൂർത്തിയായിട്ടില്ല, വീണ്ടും ശ്രമിക്കുക',
-  'mindmate.exportWordTemplateFailServer': 'Word സൃഷ്ടിക്കുന്നതിൽ സെർവർ പരാജയപ്പെട്ടു, ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക.',
+  'mindmate.exportWordTemplateStarted':
+    'പ്രബോധന രൂപകൽപന Word ജനറേറ്റുചെയ്യുന്നു, പൂർത്തിയാക്കിയ ശേഷം സ്വയമേവ ഡൗൺലോഡ് ചെയ്യപ്പെടും (നിങ്ങൾക്ക് ഈ പേജ് വിടാം)',
+  'mindmate.exportWordTemplateFail':
+    'Word ടെംപ്ലേറ്റ് കയറ്റുമതി ചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു, ദയവായി വീണ്ടും ശ്രമിക്കുക',
+  'mindmate.exportWordTemplateFailNotFlagged':
+    'ഈ മറുപടി ഒരു Word ടെംപ്ലേറ്റായി എക്‌സ്‌പോർട്ട് ചെയ്യാൻ കഴിയില്ല',
+  'mindmate.exportWordTemplateFailTooLarge':
+    'നിർദ്ദേശാധിഷ്ഠിത ഡിസൈൻ ഉള്ളടക്കം ദൈർഘ്യമേറിയതാണ്, കയറ്റുമതി ചെയ്യാൻ കഴിയില്ല',
+  'mindmate.exportWordTemplateFailNetwork':
+    'നെറ്റ്‌വർക്ക് അസാധാരണത്വം, വേഡ് ഡൗൺലോഡ് പൂർത്തിയായിട്ടില്ല, വീണ്ടും ശ്രമിക്കുക',
+  'mindmate.exportWordTemplateFailServer':
+    'Word സൃഷ്ടിക്കുന്നതിൽ സെർവർ പരാജയപ്പെട്ടു, ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക.',
   'mindmate.convertToDocument': 'പ്രമാണത്തിലേക്ക് പരിവർത്തനം ചെയ്യുക',
   'mindmate.tooltip.convertToDocument': 'ഈ മറുപടി Word ആയി സംരക്ഷിച്ച് ഗവേഷണ ഉൽപ്പന്നങ്ങളിൽ ഉൾപ്പെടുത്തുക',
   'mindmate.convertToDocumentOk': 'ഇതിനകം ഉൾപ്പെടുത്തിയ ഉൽപ്പന്നങ്ങൾ',
@@ -191,8 +231,10 @@ export default {
   'mindmate.greetAfternoon': 'ഗുഡ് ആഫ്റ്റർനൂൺ, ടീച്ചർ {name}',
   'mindmate.greetEvening': 'ഗുഡ് ഈവനിംഗ്, ടീച്ചർ {name}',
   'mindmate.welcomeLead': 'ഞാൻ {agentName} ആണ്, നിങ്ങളുടെ ചിന്താ പഠിപ്പിക്കലും ഗവേഷണ പങ്കാളിയുമാണ്',
-  'mindmate.welcome': '{username} ഹലോ, ഞാൻ {agentName} ആണ്, നിങ്ങളുടെ ചിന്താപരമായ അധ്യാപനവും ഗവേഷണ പങ്കാളിയുമാണ്',
-  'mindmate.welcomeSubtitle': 'AI വെർച്വൽ ടീച്ചിംഗ് ആൻഡ് റിസർച്ച് അസിസ്റ്റൻ്റ് പ്ലാറ്റ്ഫോം എപ്പോൾ വേണമെങ്കിലും എവിടെയും ചിന്തയെ ഉത്തേജിപ്പിക്കുന്നു',
+  'mindmate.welcome':
+    '{username} ഹലോ, ഞാൻ {agentName} ആണ്, നിങ്ങളുടെ ചിന്താപരമായ അധ്യാപനവും ഗവേഷണ പങ്കാളിയുമാണ്',
+  'mindmate.welcomeSubtitle':
+    'AI വെർച്വൽ ടീച്ചിംഗ് ആൻഡ് റിസർച്ച് അസിസ്റ്റൻ്റ് പ്ലാറ്റ്ഫോം എപ്പോൾ വേണമെങ്കിലും എവിടെയും ചിന്തയെ ഉത്തേജിപ്പിക്കുന്നു',
   'aiBrainstorm.bridgeAnalogy': 'സാമ്യമുള്ള വാക്കുകൾ',
   'aiBrainstorm.bridgeSource': 'യഥാർത്ഥ വാക്ക്',
   'aiBrainstorm.cancel': 'റദ്ദാക്കുക',
@@ -203,14 +245,16 @@ export default {
   'aiBrainstorm.error.couldNotGenerateBranches': 'ബ്രാഞ്ച് സൃഷ്ടിക്കുന്നതിൽ പരാജയപ്പെട്ടു',
   'aiBrainstorm.error.createDiagramFirst': 'ദയവായി ആദ്യം ഒരു ഐക്കൺ സൃഷ്‌ടിക്കുക',
   'aiBrainstorm.error.enterTopicText': 'വിഷയ നോഡിനായി ദയവായി വാചകം നൽകുക',
-  'aiBrainstorm.error.replacePlaceholder': 'സ്ഥിരസ്ഥിതി പ്ലെയ്‌സ്‌ഹോൾഡർ ടെക്‌സ്‌റ്റ് മാറ്റിസ്ഥാപിക്കുന്നതിന് ദയവായി ഒരു യഥാർത്ഥ തീം നൽകുക',
+  'aiBrainstorm.error.replacePlaceholder':
+    'സ്ഥിരസ്ഥിതി പ്ലെയ്‌സ്‌ഹോൾഡർ ടെക്‌സ്‌റ്റ് മാറ്റിസ്ഥാപിക്കുന്നതിന് ദയവായി ഒരു യഥാർത്ഥ തീം നൽകുക',
   'aiBrainstorm.fallbackTopicA': 'വിഷയം എ',
   'aiBrainstorm.fallbackTopicB': 'വിഷയം ബി',
   'aiBrainstorm.finish': 'പൂർത്തിയാക്കുക',
   'aiBrainstorm.generatingIdeas': 'ആശയങ്ങൾ സൃഷ്ടിക്കുന്നു...',
   'aiBrainstorm.generatingProgress': 'സൃഷ്ടിക്കുന്നു... {count} ലഭിച്ചു',
   'aiBrainstorm.helpDimension': '1 അളവ് മാത്രമേ തിരഞ്ഞെടുക്കാനാവൂ, തുടരാൻ "അടുത്തത്" ക്ലിക്ക് ചെയ്യുക.',
-  'aiBrainstorm.helpFinish': 'നോഡ് തിരഞ്ഞെടുക്കാൻ ക്ലിക്ക് ചെയ്യുക. തിരഞ്ഞെടുക്കൽ പൂർത്തിയായ ശേഷം, ഐക്കണിലേക്ക് ചേർക്കുന്നതിന് ചുവടെയുള്ള "പൂർത്തിയാക്കുക" ക്ലിക്കുചെയ്യുക.',
+  'aiBrainstorm.helpFinish':
+    'നോഡ് തിരഞ്ഞെടുക്കാൻ ക്ലിക്ക് ചെയ്യുക. തിരഞ്ഞെടുക്കൽ പൂർത്തിയായ ശേഷം, ഐക്കണിലേക്ക് ചേർക്കുന്നതിന് ചുവടെയുള്ള "പൂർത്തിയാക്കുക" ക്ലിക്കുചെയ്യുക.',
   'aiBrainstorm.helpNext': 'അടുത്ത ഘട്ട നോഡ് ജനറേറ്റ് ചെയ്യുന്നതിന് നോഡ് തിരഞ്ഞെടുത്ത് "അടുത്തത്" ക്ലിക്ക് ചെയ്യുക.',
   'aiBrainstorm.history.replaceAddNodes': 'നോഡുകൾ മാറ്റിസ്ഥാപിക്കുക/ചേർക്കുക',
   'aiBrainstorm.loadMore': 'കൂടുതൽ ലോഡ് ചെയ്യുക',
@@ -268,7 +312,8 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'മനസ്സിൻ്റെ ഭൂപടം',
   'rootConceptModal.addBranchAria': 'ശാഖ ചേർക്കുക',
   'rootConceptModal.addBranchTooltip': 'ഒരു വിജ്ഞാന ശാഖ ചേർക്കുക (നിലവിലുള്ളവ ആവർത്തിക്കരുത്)',
-  'rootConceptModal.helpFooter': 'ഓരോ ടാബും അറിവിൻ്റെ ഒരു ശാഖയുമായി പൊരുത്തപ്പെടുന്നു; ഡയഗ്രാമിലെ റൂട്ട് ആശയങ്ങളിലേക്കും മറ്റ് ശാഖകളിലേക്കും ആശയങ്ങൾ ക്രോസ്-കണക്ട് ചെയ്യാവുന്നതാണ്. ക്യാൻവാസിലേക്ക് വലിച്ചിടുന്നത് റൂട്ട് ആശയത്തിലേക്ക് സ്വയമേവ ബന്ധിപ്പിക്കും.',
+  'rootConceptModal.helpFooter':
+    'ഓരോ ടാബും അറിവിൻ്റെ ഒരു ശാഖയുമായി പൊരുത്തപ്പെടുന്നു; ഡയഗ്രാമിലെ റൂട്ട് ആശയങ്ങളിലേക്കും മറ്റ് ശാഖകളിലേക്കും ആശയങ്ങൾ ക്രോസ്-കണക്ട് ചെയ്യാവുന്നതാണ്. ക്യാൻവാസിലേക്ക് വലിച്ചിടുന്നത് റൂട്ട് ആശയത്തിലേക്ക് സ്വയമേവ ബന്ധിപ്പിക്കും.',
   'rootConceptModal.splittingLoading': 'അറിവിൻ്റെ ശാഖകൾ, ആശയങ്ങൾ സൃഷ്ടിക്കൽ...',
   'rootConceptModal.tabTitleRoot': 'റൂട്ട് ആശയം: {text}',
   'rootConceptModal.title': 'റൂട്ട് ആശയം',
@@ -278,7 +323,8 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'ഒരു കാമ്പസ് സെമിനാറിൽ ചേരുക',
   'mindmate.collabJoinPublicSeminar': 'ഒരു പൊതു സെമിനാറിൽ ചേരുക',
   'mindmate.collabStartSession': 'ഒരു സെമിനാർ ആരംഭിക്കുക',
-  'mindmate.collabStartSessionHint': 'ചരിത്രപരമായ സംഭാഷണങ്ങളിൽ ഒന്ന് തിരഞ്ഞെടുത്ത് കാമ്പസിലോ പൊതുസ്ഥലങ്ങളിലോ ഇടയ്‌ക്ക് തിരഞ്ഞെടുക്കുക.',
+  'mindmate.collabStartSessionHint':
+    'ചരിത്രപരമായ സംഭാഷണങ്ങളിൽ ഒന്ന് തിരഞ്ഞെടുത്ത് കാമ്പസിലോ പൊതുസ്ഥലങ്ങളിലോ ഇടയ്‌ക്ക് തിരഞ്ഞെടുക്കുക.',
   'mindmate.collabStartSessionScope': 'സെമിനാർ വ്യാപ്തി',
   'mindmate.collabStartSessionOrg': 'കാമ്പസിൽ',
   'mindmate.collabStartSessionPublic': 'പൊതു',
@@ -288,7 +334,8 @@ export default {
   'mindmate.collabLaunchOrg': 'കാമ്പസിൽ ടീച്ചിംഗ് ആൻഡ് റിസർച്ച് മീറ്റിംഗ് ആരംഭിച്ചു',
   'mindmate.collabLaunchNetwork': 'ഒരു പൊതു അധ്യാപന ഗവേഷണ സമ്മേളനം ആരംഭിക്കുക',
   'mindmate.collabLaunchTooltip': 'ഒരു അധ്യാപന, ഗവേഷണ യോഗം ആരംഭിക്കുക',
-  'mindmate.collabLaunchHistoryHint': 'നിലവിലെ സംഭാഷണം ഗ്രൂപ്പ് ചാറ്റ് ചരിത്രമായി രേഖപ്പെടുത്തുകയും അംഗങ്ങൾക്ക് ദൃശ്യമാവുകയും ചെയ്യും.',
+  'mindmate.collabLaunchHistoryHint':
+    'നിലവിലെ സംഭാഷണം ഗ്രൂപ്പ് ചാറ്റ് ചരിത്രമായി രേഖപ്പെടുത്തുകയും അംഗങ്ങൾക്ക് ദൃശ്യമാവുകയും ചെയ്യും.',
   'mindmate.collabChatroomBadge': 'അധ്യാപന ഗവേഷണ കോൺഫറൻസ് മാതൃക',
   'mindmate.collabSeminarOrg': 'കാമ്പസിലെ അധ്യാപന, ഗവേഷണ മീറ്റിംഗ്',
   'mindmate.collabSeminarPublic': 'പബ്ലിക് ടീച്ചിംഗ് ആൻഡ് റിസർച്ച് അസോസിയേഷൻ',
@@ -308,18 +355,22 @@ export default {
   'mindmate.seminarConsentAgree': 'ചേരാൻ സമ്മതിക്കുന്നു',
   'mindmate.seminarConsentDecline': 'ഇതുവരെ ചേരുന്നില്ല',
   'mindmate.collabPokeSomeone': 'സഹപ്രവർത്തകൻ',
-  'mindmate.collabPokeSent': 'നിങ്ങൾ അതിൽ ക്ലിക്ക് ചെയ്താൽ, മറ്റേ കക്ഷി ഓൺലൈനിൽ വരുമ്പോൾ നിങ്ങൾക്ക് ഒരു റിമൈൻഡർ ലഭിക്കും.',
+  'mindmate.collabPokeSent':
+    'നിങ്ങൾ അതിൽ ക്ലിക്ക് ചെയ്താൽ, മറ്റേ കക്ഷി ഓൺലൈനിൽ വരുമ്പോൾ നിങ്ങൾക്ക് ഒരു റിമൈൻഡർ ലഭിക്കും.',
   'mindmate.collabPokeOffline': 'മറ്റേ കക്ഷി നിലവിൽ ഓൺലൈനിലില്ല. ഒരു ഓർമ്മപ്പെടുത്തൽ അയക്കാൻ ശ്രമിച്ചിട്ടുണ്ട്.',
   'mindmate.collabPokeFailed': 'കുത്തുന്നത് പരാജയപ്പെട്ടു, ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക',
-  'mindmate.collabInputPlaceholder': '{\'@\'}MindMate ഉപയോഗിച്ച് ഒരു സന്ദേശം അയയ്‌ക്കുക അല്ലെങ്കിൽ AI-യോട് ഒരു ചോദ്യം ചോദിക്കുക...',
+  'mindmate.collabInputPlaceholder':
+    "{'@'}MindMate ഉപയോഗിച്ച് ഒരു സന്ദേശം അയയ്‌ക്കുക അല്ലെങ്കിൽ AI-യോട് ഒരു ചോദ്യം ചോദിക്കുക...",
   'mindmate.collabRecipientTabsLabel': 'സന്ദേശ വസ്തു',
   'mindmate.collabRecipientAll': 'എല്ലാവരും',
   'mindmate.collabInputPlaceholderMindmate': 'AI ചോദ്യങ്ങൾ ചോദിക്കൂ...',
   'mindmate.collabInputPlaceholderAll': 'സന്ദേശം അയയ്‌ക്കുക, അധ്യാപകർക്ക് മാത്രം ദൃശ്യമാണ്...',
-  'mindmate.collabInputPlaceholderSeminar': 'ഒരു സന്ദേശം അയയ്‌ക്കുക അല്ലെങ്കിൽ {\'@\'}{agentName}',
-  'mindmate.collabInputHint': 'സാധാരണ സന്ദേശങ്ങൾ അധ്യാപകർക്ക് മാത്രമേ കാണാനാകൂ; {\'@\'}MindMate AI മറുപടികൾ പ്രവർത്തനക്ഷമമാക്കും (അതേ സംഭാഷണ സന്ദർഭം)',
+  'mindmate.collabInputPlaceholderSeminar': "ഒരു സന്ദേശം അയയ്‌ക്കുക അല്ലെങ്കിൽ {'@'}{agentName}",
+  'mindmate.collabInputHint':
+    "സാധാരണ സന്ദേശങ്ങൾ അധ്യാപകർക്ക് മാത്രമേ കാണാനാകൂ; {'@'}MindMate AI മറുപടികൾ പ്രവർത്തനക്ഷമമാക്കും (അതേ സംഭാഷണ സന്ദർഭം)",
   'mindmate.collabSharedPanelTitle': 'ടീച്ചിംഗ് ആൻഡ് റിസർച്ച് അസോസിയേഷനിൽ ചേരുക',
-  'mindmate.collabSharedCodeHint': 'MindMate മറ്റേ കക്ഷിയുടെ മൈൻഡ്‌മേറ്റ് സെമിനാറിൽ ചേരാൻ ക്ഷണ കോഡ് (xxx-xxx) നൽകുക.',
+  'mindmate.collabSharedCodeHint':
+    'MindMate മറ്റേ കക്ഷിയുടെ മൈൻഡ്‌മേറ്റ് സെമിനാറിൽ ചേരാൻ ക്ഷണ കോഡ് (xxx-xxx) നൽകുക.',
   'mindmate.collabStartOrg': 'ഒരു കാമ്പസ് മുറി ആരംഭിക്കുക',
   'mindmate.collabStartNetwork': 'ക്ഷണ കോഡുകൾ ആരംഭിക്കുകയും പങ്കിടുകയും ചെയ്യുക',
   'mindmate.collabJoinByCode': 'പങ്കിട്ട MindMate റൂമിൽ ചേരാൻ 6 അക്ക ക്ഷണ കോഡ് നൽകുക.',
@@ -352,7 +403,8 @@ export default {
   'mindmate.collabConnectionLost': 'സെമിനാറിലേക്കുള്ള കണക്ഷൻ വിച്ഛേദിക്കപ്പെട്ടു',
   'mindmate.collabConnectionClosed': 'കണക്ഷൻ അടച്ചു',
   'mindmate.collabConnectionClosedReason': 'സെമിനാർ കണക്ഷൻ അവസാനിപ്പിച്ചു: {reason}',
-  'mindmate.collabReconnectFailed': 'സെമിനാറിലേക്ക് വീണ്ടും കണക്റ്റുചെയ്യാൻ കഴിയുന്നില്ല, ദയവായി പേജ് പുതുക്കി വീണ്ടും ശ്രമിക്കുക',
+  'mindmate.collabReconnectFailed':
+    'സെമിനാറിലേക്ക് വീണ്ടും കണക്റ്റുചെയ്യാൻ കഴിയുന്നില്ല, ദയവായി പേജ് പുതുക്കി വീണ്ടും ശ്രമിക്കുക',
   'mindmate.collabErrorRoomClosed': 'സെമിനാർ അവസാനിച്ചു, സന്ദേശം അയച്ചിട്ടില്ല',
   'mindmate.collabErrorRateLimit': 'വളരെ വേഗത്തിൽ അയച്ചു, ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക',
   'mindmate.collabErrorContentTooLong': 'സന്ദേശം ദൈർഘ്യമേറിയതാണ്, ദയവായി അത് ചുരുക്കി വീണ്ടും ശ്രമിക്കുക.',
@@ -371,13 +423,15 @@ export default {
   'mindmate.collabSavedLibraryTitle': 'സംരക്ഷിച്ച സെമിനാറുകൾ',
   'mindmate.collabSavedReadOnly': 'സെമിനാർ സമാപിച്ചു, സംഭാഷണത്തിൻ്റെ പൂർണ്ണരൂപം ചുവടെ.',
   'mindmate.collabSavedOpenFailed': 'സംരക്ഷിച്ച സെമിനാർ തുറക്കാനായില്ല',
-  'mindmate.collabSavedTruncated': 'സംഭാഷണം ദൈർഘ്യമേറിയതാണ്, ഏറ്റവും പുതിയ ട്രാൻസ്ക്രിപ്റ്റ് ഇവിടെ കാണിച്ചിരിക്കുന്നു.',
+  'mindmate.collabSavedTruncated':
+    'സംഭാഷണം ദൈർഘ്യമേറിയതാണ്, ഏറ്റവും പുതിയ ട്രാൻസ്ക്രിപ്റ്റ് ഇവിടെ കാണിച്ചിരിക്കുന്നു.',
   'mindmate.collabSavedRenameTitle': 'വർക്ക്ഷോപ്പിൻ്റെ പേര് മാറ്റുക',
   'mindmate.collabSavedRenamePrompt': 'പുതിയ സെമിനാറിൻ്റെ പേര് നൽകുക',
   'mindmate.collabSavedRenamed': 'പുനർനാമകരണം ചെയ്തു',
   'mindmate.collabSavedRenameFailed': 'പേരുമാറ്റൽ പരാജയപ്പെട്ടു, ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക',
   'mindmate.collabSavedDeleteTitle': 'സെമിനാർ ഇല്ലാതാക്കുക',
-  'mindmate.collabSavedDeleteConfirm': 'ഈ സെമിനാർ ഇല്ലാതാക്കണമെന്ന് തീർച്ചയാണോ? ഈ പ്രവർത്തനം പഴയപടിയാക്കാനാകില്ല.',
+  'mindmate.collabSavedDeleteConfirm':
+    'ഈ സെമിനാർ ഇല്ലാതാക്കണമെന്ന് തീർച്ചയാണോ? ഈ പ്രവർത്തനം പഴയപടിയാക്കാനാകില്ല.',
   'mindmate.collabSavedDeleted': 'ഇല്ലാതാക്കി',
   'mindmate.collabSavedDeleteFailed': 'ഇല്ലാതാക്കൽ പരാജയപ്പെട്ടു, ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക',
   'mindmate.collabSavedPinFailed': 'പിൻ അപ്ഡേറ്റ് ചെയ്യാൻ കഴിയുന്നില്ല, പിന്നീട് വീണ്ടും ശ്രമിക്കുക.',
@@ -388,7 +442,9 @@ export default {
   'mindmate.home.modeDialogue': 'ഒരു സംഭാഷണം ആരംഭിക്കുക',
   'mindmate.home.modeSeminar': 'ഗ്രൂപ്പ് ചാറ്റ് ചർച്ച',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
-  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.home.seminarDemoShortLabel': 'Demo',
+  'mindmate.seminarDemo.readonly':
+    'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'സെമിനാർ വിഷയം നൽകുക',
   'mindmate.home.seminarSuggestLabel': 'നിങ്ങൾക്ക് ഇതുപോലെ ആരംഭിക്കാം:',
   'mindmate.home.seminarSuggestStart': 'കാമ്പസിൽ അധ്യാപനവും ഗവേഷണവും ആരംഭിക്കുക',
@@ -414,8 +470,10 @@ export default {
   'mindmate.home.brief.participants': 'പങ്കെടുക്കുന്നവർ',
   'mindmate.home.brief.visibilityOrg': 'കാമ്പസിലെ അധ്യാപനവും ഗവേഷണവും',
   'mindmate.home.brief.visibilityNetwork': 'ക്രോസ്-സ്കൂൾ അധ്യാപനവും ഗവേഷണവും',
-  'mindmate.home.brief.orgHint': 'സ്കൂൾ അംഗങ്ങൾ സമ്മതിക്കേണ്ടതില്ല. ഒരിക്കൽ ഓണാക്കിയാൽ, അവർ പരസ്പരം ചരിത്ര അധ്യാപനത്തിലും ഗവേഷണത്തിലും നേരിട്ട് പ്രത്യക്ഷപ്പെടും.',
-  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint':
+    'സ്കൂൾ അംഗങ്ങൾ സമ്മതിക്കേണ്ടതില്ല. ഒരിക്കൽ ഓണാക്കിയാൽ, അവർ പരസ്പരം ചരിത്ര അധ്യാപനത്തിലും ഗവേഷണത്തിലും നേരിട്ട് പ്രത്യക്ഷപ്പെടും.',
+  'mindmate.home.brief.networkHint':
+    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'ഇതുവരെ റോൾ അസൈൻമെൻ്റൊന്നുമില്ല',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'പൊരുത്തപ്പെടുന്ന ആളുകളില്ല',
@@ -434,16 +492,22 @@ export default {
   'mindmate.home.brief.orgSearch': 'തിരയൽ ഓർഗനൈസേഷൻ',
   'mindmate.home.brief.orgSelectAll': 'എല്ലാം തിരഞ്ഞെടുക്കുക',
   'mindmate.home.brief.orgClearAll': 'ക്ലിയർ',
-  'mindmate.home.brief.orgInviteHint': 'മറ്റ് ഓർഗനൈസേഷനുകൾ സ്‌ക്രീൻ ചെയ്‌ത് അധ്യാപക ക്ഷണ ബോക്‌സ് പരിശോധിക്കുക, മറ്റ് കക്ഷി സമ്മതിച്ചതിന് ശേഷം ചേരുക.',
-  'mindmate.home.brief.orgListEmpty': 'ഫിൽട്ടർ ചെയ്യാൻ നിലവിൽ ഓർഗനൈസേഷനുകളൊന്നുമില്ല, ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക.',
-  'mindmate.home.brief.phoneInviteHint': 'ക്ഷണക്കത്ത് തിരയാനും പരിശോധിക്കാനും മറ്റേ കക്ഷിയുടെ രജിസ്റ്റർ ചെയ്ത മൊബൈൽ ഫോൺ നമ്പർ നൽകുക. മറ്റൊരു കക്ഷി ചേരാൻ സമ്മതിക്കുന്നു.',
-  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.orgInviteHint':
+    'മറ്റ് ഓർഗനൈസേഷനുകൾ സ്‌ക്രീൻ ചെയ്‌ത് അധ്യാപക ക്ഷണ ബോക്‌സ് പരിശോധിക്കുക, മറ്റ് കക്ഷി സമ്മതിച്ചതിന് ശേഷം ചേരുക.',
+  'mindmate.home.brief.orgListEmpty':
+    'ഫിൽട്ടർ ചെയ്യാൻ നിലവിൽ ഓർഗനൈസേഷനുകളൊന്നുമില്ല, ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക.',
+  'mindmate.home.brief.phoneInviteHint':
+    'ക്ഷണക്കത്ത് തിരയാനും പരിശോധിക്കാനും മറ്റേ കക്ഷിയുടെ രജിസ്റ്റർ ചെയ്ത മൊബൈൽ ഫോൺ നമ്പർ നൽകുക. മറ്റൊരു കക്ഷി ചേരാൻ സമ്മതിക്കുന്നു.',
+  'mindmate.home.brief.inviteCodeHint':
+    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'ക്ഷണ കോഡ് സൃഷ്ടിക്കുക',
   'mindmate.home.brief.inviteCodeRefresh': 'മറ്റൊന്ന് മാറ്റുക',
   'mindmate.home.brief.inviteCopyMessage': 'ക്ഷണ വാചകം പകർത്തുക',
-  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText':
+    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'ക്ഷണ വാചകം പകർത്തി',
-  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart':
+    'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'അംഗങ്ങളെ തിരഞ്ഞെടുക്കുക',
   'mindmate.home.brief.memberSelected': '{count} selected',
   'mindmate.home.brief.memberSelectedEmpty': 'ഇടതുവശത്ത് നിന്ന് ക്ഷണിക്കാൻ ആഗ്രഹിക്കുന്ന അംഗങ്ങളെ തിരഞ്ഞെടുക്കുക',
@@ -460,7 +524,8 @@ export default {
   'mindmate.home.brief.roleAssign': 'റോൾ അസൈൻമെൻ്റ്',
   'mindmate.home.brief.role.leader': 'ടീം ലീഡർ',
   'mindmate.home.brief.transferLeaderTitle': 'ട്രാൻസ്ഫർ ടീം ലീഡർ',
-  'mindmate.home.brief.transferLeaderConfirm': 'ടീം ലീഡറെ "{name}" എന്നതിലേക്ക് മാറ്റുന്നത് സ്ഥിരീകരിക്കണോ? കൈമാറ്റത്തിന് ശേഷം, സെമിനാറുകൾ അവസാനിപ്പിക്കുന്നതിനും റോളുകൾ മാറ്റുന്നതിനും അംഗങ്ങളെ നീക്കം ചെയ്യുന്നതിനുമുള്ള അവകാശങ്ങൾ നിങ്ങൾക്ക് നഷ്ടപ്പെടും.',
+  'mindmate.home.brief.transferLeaderConfirm':
+    'ടീം ലീഡറെ "{name}" എന്നതിലേക്ക് മാറ്റുന്നത് സ്ഥിരീകരിക്കണോ? കൈമാറ്റത്തിന് ശേഷം, സെമിനാറുകൾ അവസാനിപ്പിക്കുന്നതിനും റോളുകൾ മാറ്റുന്നതിനും അംഗങ്ങളെ നീക്കം ചെയ്യുന്നതിനുമുള്ള അവകാശങ്ങൾ നിങ്ങൾക്ക് നഷ്ടപ്പെടും.',
   'mindmate.home.brief.role.leadPrep': 'പ്രധാന ബാക്കപ്പ് വ്യക്തി',
   'mindmate.home.brief.role.coPrep': 'പിന്തുണക്കാരൻ',
   'mindmate.home.brief.role.expert': 'വിദഗ്ധൻ',
@@ -475,7 +540,8 @@ export default {
   'mindmate.home.brief.resources': 'വിഭവങ്ങൾ തയ്യാറാക്കൽ',
   'mindmate.home.brief.optional': 'ഓപ്ഷണൽ',
   'mindmate.home.brief.more': 'കൂടുതൽ ക്രമീകരണങ്ങൾ',
-  'mindmate.home.brief.resourceHint': 'അധ്യാപന സാമഗ്രികൾ, സൈദ്ധാന്തിക സാമഗ്രികൾ, കേസ് സാമഗ്രികൾ മുതലായവ പോലുള്ള പ്രമാണങ്ങളോ ചിത്രങ്ങളോ നിങ്ങൾക്ക് അപ്‌ലോഡ് ചെയ്യാൻ കഴിയും.',
+  'mindmate.home.brief.resourceHint':
+    'അധ്യാപന സാമഗ്രികൾ, സൈദ്ധാന്തിക സാമഗ്രികൾ, കേസ് സാമഗ്രികൾ മുതലായവ പോലുള്ള പ്രമാണങ്ങളോ ചിത്രങ്ങളോ നിങ്ങൾക്ക് അപ്‌ലോഡ് ചെയ്യാൻ കഴിയും.',
   'mindmate.home.brief.upload': 'ഫയലുകൾ അപ്‌ലോഡ് ചെയ്യുക',
   'mindmate.home.brief.skipResources': 'ഇതുവരെ അപ്‌ലോഡ് ചെയ്യുന്നില്ല',
   'mindmate.home.brief.open': 'അധ്യാപനവും ഗവേഷണവും ആരംഭിക്കുക',
@@ -484,11 +550,13 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'ആദ്യം പൂരിപ്പിക്കുക: {parts}',
   'mindmate.home.memberDialogTitle': 'പങ്കെടുക്കുന്ന അധ്യാപകരെ തിരഞ്ഞെടുക്കുക',
-  'mindmate.home.memberDialogHint': 'സഹപ്രവർത്തകരെ തിരഞ്ഞെടുത്ത ശേഷം, ഒരു ടീച്ചിംഗ് ആൻഡ് റിസർച്ച് ഗ്രൂപ്പ് രൂപീകരിച്ച് ഈ ഓൺ-കാമ്പസ് സെമിനാറിൽ പങ്കെടുക്കാൻ അവരെ ക്ഷണിക്കുക.',
+  'mindmate.home.memberDialogHint':
+    'സഹപ്രവർത്തകരെ തിരഞ്ഞെടുത്ത ശേഷം, ഒരു ടീച്ചിംഗ് ആൻഡ് റിസർച്ച് ഗ്രൂപ്പ് രൂപീകരിച്ച് ഈ ഓൺ-കാമ്പസ് സെമിനാറിൽ പങ്കെടുക്കാൻ അവരെ ക്ഷണിക്കുക.',
   'mindmate.home.memberDialogConfirm': 'ഒരു അധ്യാപന, ഗവേഷണ സംഘം രൂപീകരിക്കുക',
   'mindmate.home.memberDialogEmpty': 'ക്ഷണിക്കാൻ സഹപ്രവർത്തകരില്ല',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint':
+    'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'ഇതിലേക്ക് ചേർക്കുക',
   'mindmate.home.groupInfo': 'ഗ്രൂപ്പ് വിവരങ്ങൾ',
   'mindmate.taskPane.members': 'അംഗം',
@@ -499,7 +567,8 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'അംഗങ്ങളെ തിരയുക',
   'mindmate.highlights.title': 'ഗ്രൂപ്പിൻ്റെ സാരാംശം',
-  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint':
+    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'ഇതുവരെ ഗ്രൂപ്പ് സത്ത ഇല്ല',
   'mindmate.highlights.pin': 'സത്തയായി സജ്ജമാക്കുക',
   'mindmate.highlights.added': 'ഗ്രൂപ്പ് സത്തിൽ ഇതിനകം ചേർന്നു',
@@ -509,7 +578,8 @@ export default {
   'mindmate.highlights.filterMine': 'ഞാൻ {n} സജ്ജമാക്കി',
   'mindmate.highlights.locate': 'ചാറ്റ് ലൊക്കേഷൻ കണ്ടെത്തുക',
   'mindmate.highlights.createdBy': '· {name} ൽ നിന്ന് സൃഷ്‌ടിച്ചത്',
-  'mindmate.highlights.removeHint': 'ഗ്രൂപ്പ് ഉടമകൾക്കും ടീച്ചിംഗ്, റിസർച്ച് അഡ്മിനിസ്ട്രേറ്റർമാർക്കും മാത്രമേ അത്യാവശ്യ സന്ദേശങ്ങൾ നീക്കം ചെയ്യാനാകൂ',
+  'mindmate.highlights.removeHint':
+    'ഗ്രൂപ്പ് ഉടമകൾക്കും ടീച്ചിംഗ്, റിസർച്ച് അഡ്മിനിസ്ട്രേറ്റർമാർക്കും മാത്രമേ അത്യാവശ്യ സന്ദേശങ്ങൾ നീക്കം ചെയ്യാനാകൂ',
   'mindmate.highlights.noticeSetOwn': 'നിങ്ങളുടെ സന്ദേശം ഫീച്ചർ ചെയ്ത സന്ദേശമായി സജ്ജീകരിച്ചിരിക്കുന്നു',
   'mindmate.highlights.noticeSetOther': '{name} ൻ്റെ സന്ദേശം ഹൈലൈറ്റ് സന്ദേശമായി സജ്ജീകരിച്ചിരിക്കുന്നു',
   'mindmate.highlights.noticeCancelOwn': 'നിങ്ങളുടെ ഹൈലൈറ്റ് സന്ദേശം റദ്ദാക്കി.',
@@ -524,13 +594,15 @@ export default {
   'mindmate.home.renameSeminarSaved': 'ടീച്ചിംഗ് ആൻഡ് റിസർച്ച് അസോസിയേഷൻ്റെ പേര് അപ്ഡേറ്റ് ചെയ്തിട്ടുണ്ട്',
   'mindmate.home.renameSeminarFailed': 'ടീച്ചിംഗ് സെമിനാറിൻ്റെ പേര് അപ്ഡേറ്റ് ചെയ്യാനായില്ല',
   'mindmate.home.inviteDialogTitle': 'സെമിനാറിൽ ചേരാൻ ക്ഷണിക്കുക',
-  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint':
+    'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'ക്ഷണ ലിങ്ക് പകർത്തുക',
   'mindmate.home.inviteCopyCode': 'ക്ഷണ കോഡ് പകർത്തുക',
   'mindmate.home.inviteCopied': 'ക്ഷണ ലിങ്ക് പകർത്തി',
   'mindmate.home.inviteCodeCopied': 'ക്ഷണ കോഡ് പകർത്തി',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint': 'ഈ സെമിനാറിനായി പങ്കിട്ട പശ്ചാത്തല സാമഗ്രികൾ അപ്‌ലോഡ് ചെയ്യുക, അതുവഴി റൂമിലുള്ള എല്ലാവർക്കും അവ കാണാനാകും.',
+  'mindmate.folder.hint':
+    'ഈ സെമിനാറിനായി പങ്കിട്ട പശ്ചാത്തല സാമഗ്രികൾ അപ്‌ലോഡ് ചെയ്യുക, അതുവഴി റൂമിലുള്ള എല്ലാവർക്കും അവ കാണാനാകും.',
   'mindmate.folder.upload': 'ഫയലുകൾ അപ്‌ലോഡ് ചെയ്യുക',
   'mindmate.folder.uploaded': 'പങ്കിട്ട ഉറവിടങ്ങൾ ചേർത്തു',
   'mindmate.shelf.archive': 'ആർക്കൈവ്',
@@ -546,9 +618,12 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} ഉൽപ്പന്നത്തിൽ നിന്ന് "{title}" നീക്കം ചെയ്തു',
   'mindmate.shelf.noticeRemovedResourceOwn': 'നിങ്ങൾ ഉറവിടത്തിൽ നിന്ന് "{title}" നീക്കംചെയ്‌തു',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} ഉറവിടത്തിൽ നിന്ന് "{title}" നീക്കം ചെയ്തു',
-  'mindmate.seminar.spectatorLead': 'നിങ്ങൾ നിരീക്ഷിക്കുകയും പഠിക്കുകയും ചെയ്യുക. നിങ്ങൾക്ക് ചർച്ചകൾ കാണാനും മെറ്റീരിയലുകൾ തുറക്കാനും മറ്റുള്ളവരുടെ ചിത്രങ്ങൾ നിങ്ങളുടെ സ്വന്തം ക്യാൻവാസിൽ സംരക്ഷിക്കാനും കഴിയും.',
-  'mindmate.seminar.spectatorLimit': 'സംസാരിക്കാനോ മറുപടി നൽകാനോ അപ്‌ലോഡ് ചെയ്യാനോ ഡൗൺലോഡ് ചെയ്യാനോ ഉദ്ധരിക്കാനോ ക്ഷണിക്കാനോ കഴിയില്ല.',
-  'mindmate.seminar.spectatorFiles': 'ഇത് കാണാനായി തുറക്കാമെങ്കിലും ഡൗൺലോഡ് ചെയ്യാനോ പരിഷ്‌ക്കരിക്കാനോ കഴിയില്ല.',
+  'mindmate.seminar.spectatorLead':
+    'നിങ്ങൾ നിരീക്ഷിക്കുകയും പഠിക്കുകയും ചെയ്യുക. നിങ്ങൾക്ക് ചർച്ചകൾ കാണാനും മെറ്റീരിയലുകൾ തുറക്കാനും മറ്റുള്ളവരുടെ ചിത്രങ്ങൾ നിങ്ങളുടെ സ്വന്തം ക്യാൻവാസിൽ സംരക്ഷിക്കാനും കഴിയും.',
+  'mindmate.seminar.spectatorLimit':
+    'സംസാരിക്കാനോ മറുപടി നൽകാനോ അപ്‌ലോഡ് ചെയ്യാനോ ഡൗൺലോഡ് ചെയ്യാനോ ഉദ്ധരിക്കാനോ ക്ഷണിക്കാനോ കഴിയില്ല.',
+  'mindmate.seminar.spectatorFiles':
+    'ഇത് കാണാനായി തുറക്കാമെങ്കിലും ഡൗൺലോഡ് ചെയ്യാനോ പരിഷ്‌ക്കരിക്കാനോ കഴിയില്ല.',
   'mindmate.highlights.export': 'പങ്കിടുക',
   'mindmate.highlights.exportAll': 'എല്ലാം ഷെയർ ചെയ്യുക',
   'mindmate.highlights.exportPick': 'പങ്കിടാൻ തിരഞ്ഞെടുക്കുക',
@@ -587,10 +662,12 @@ export default {
   'mindmate.artifacts.diagramFallback': 'MindGraph മൈൻഡ് ഗ്രാഫ് ഗ്രാഫ്',
   'mindmate.docViewer.title': 'ഡോക്യുമെൻ്റ് പ്രിവ്യൂ',
   'mindmate.docViewer.download': 'ഡൗൺലോഡ് ചെയ്യുക',
-  'mindmate.docViewer.unsupported': 'ഈ ഫയൽ ഫോർമാറ്റ് നിലവിൽ ഓൺലൈൻ പ്രിവ്യൂ പിന്തുണയ്ക്കുന്നില്ല, ദയവായി ഇത് ഡൗൺലോഡ് ചെയ്ത് കാണുക.',
+  'mindmate.docViewer.unsupported':
+    'ഈ ഫയൽ ഫോർമാറ്റ് നിലവിൽ ഓൺലൈൻ പ്രിവ്യൂ പിന്തുണയ്ക്കുന്നില്ല, ദയവായി ഇത് ഡൗൺലോഡ് ചെയ്ത് കാണുക.',
   'mindmate.docViewer.loadFailed': 'ഫയൽ തുറക്കാനായില്ല',
   'mindmate.docViewer.converting': 'വായനയ്ക്കായി പ്രമാണം പരിവർത്തനം ചെയ്യുന്നു...',
-  'mindmate.docViewer.convertFailed': 'പ്രമാണ പരിവർത്തനം പരാജയപ്പെട്ടു, ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക അല്ലെങ്കിൽ ഡൗൺലോഡ് ചെയ്ത് കാണുക',
+  'mindmate.docViewer.convertFailed':
+    'പ്രമാണ പരിവർത്തനം പരാജയപ്പെട്ടു, ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക അല്ലെങ്കിൽ ഡൗൺലോഡ് ചെയ്ത് കാണുക',
   'mindmate.docViewer.cite': 'ഉദ്ധരണി',
   'mindmate.docViewer.cited': 'ഇൻപുട്ട് ബോക്സ് ചേർത്തു, അയയ്ക്കുമ്പോൾ ഉൾപ്പെടുത്തും.',
   'mindmate.docViewer.fullscreen': 'പൂർണ്ണ സ്ക്രീൻ',
@@ -602,10 +679,12 @@ export default {
   'mindmate.folder.pin': 'മുകളിലേക്ക് പിൻ ചെയ്യുക',
   'mindmate.folder.unpin': 'അൺപിൻ ചെയ്യുക',
   'mindmate.folder.delete': 'ഇല്ലാതാക്കുക',
-  'mindmate.folder.deleteConfirm': '"{name}" ഇല്ലാതാക്കണമെന്ന് തീർച്ചയാണോ? ഇല്ലാതാക്കിയ ശേഷം ഇത് പുനഃസ്ഥാപിക്കാൻ കഴിയില്ല.',
+  'mindmate.folder.deleteConfirm':
+    '"{name}" ഇല്ലാതാക്കണമെന്ന് തീർച്ചയാണോ? ഇല്ലാതാക്കിയ ശേഷം ഇത് പുനഃസ്ഥാപിക്കാൻ കഴിയില്ല.',
   'mindmate.composer.more': 'കൂടുതൽ',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint': 'ഒരു മൈൻഡ് മാപ്പ് സൃഷ്‌ടിക്കാനുള്ള നിർദ്ദേശങ്ങൾ നൽകുക, ഉദാഹരണത്തിന്: ഒരു ഇരട്ട ബബിൾ ചാർട്ടുമായി താരതമ്യം ചെയ്യുക...',
+  'mindmate.composer.mindgraphHint':
+    'ഒരു മൈൻഡ് മാപ്പ് സൃഷ്‌ടിക്കാനുള്ള നിർദ്ദേശങ്ങൾ നൽകുക, ഉദാഹരണത്തിന്: ഒരു ഇരട്ട ബബിൾ ചാർട്ടുമായി താരതമ്യം ചെയ്യുക...',
   'mindmate.composer.mindmateTagHint': 'അടുത്ത സന്ദേശം MindMate-ലേക്ക് അയയ്ക്കും',
   'mindmate.composer.voice': 'റെക്കോർഡ് അഭിമുഖം',
   'mindmate.composer.voiceMessage': 'സംസാരിക്കാൻ പിടിക്കുക',
@@ -618,7 +697,8 @@ export default {
   'mindmate.composer.voiceFailed': 'മൈക്രോഫോൺ ഉപയോഗിക്കാനാവുന്നില്ല',
   'mindmate.faceChat.title': 'ഓഫ്‌ലൈനിൽ മുഖാമുഖ അധ്യാപനവും ഗവേഷണവും രേഖപ്പെടുത്തുക',
   'mindmate.faceChat.subtitle': 'സംസാരിക്കുന്ന സഹപ്രവർത്തകരെ തിരിച്ചറിയുകയും അഭിമുഖ രേഖകൾ പങ്കിടുകയും ചെയ്യുക',
-  'mindmate.faceChat.scenes': 'അധ്യാപന, ഗവേഷണ ഗ്രൂപ്പ് മീറ്റിംഗുകൾ, പാഠം തയ്യാറാക്കൽ സെമിനാറുകൾ, പ്രഭാഷണങ്ങൾ കേൾക്കുന്നതിനും വിലയിരുത്തുന്നതിനും അനുയോജ്യം',
+  'mindmate.faceChat.scenes':
+    'അധ്യാപന, ഗവേഷണ ഗ്രൂപ്പ് മീറ്റിംഗുകൾ, പാഠം തയ്യാറാക്കൽ സെമിനാറുകൾ, പ്രഭാഷണങ്ങൾ കേൾക്കുന്നതിനും വിലയിരുത്തുന്നതിനും അനുയോജ്യം',
   'mindmate.faceChat.start': 'റെക്കോർഡിംഗ് ആരംഭിക്കുക',
   'mindmate.faceChat.generate': 'സംഗ്രഹം സൃഷ്ടിക്കുക',
   'mindmate.faceChat.saveFailed': 'അഭിമുഖ ചരിത്രം സംരക്ഷിക്കാനായില്ല',
@@ -713,14 +793,16 @@ export default {
   'mindmate.summary.collapse': 'അടുത്ത്',
   'mindmate.summary.share': 'ചിത്രമായി പങ്കിടുക',
   'mindmate.summary.kept': 'ഈ മെഷീനിൽ ഇതിനകം അവശേഷിക്കുന്നു',
-  'mindmate.summary.editHint': 'ഓരോ നിരയും തലമുറയ്ക്ക് ശേഷം മാറ്റാം. ഇഷ്യൂ ചെയ്ത മിനിറ്റുകളിൽ ശൂന്യമായ കോളങ്ങൾ ദൃശ്യമാകില്ല.',
+  'mindmate.summary.editHint':
+    'ഓരോ നിരയും തലമുറയ്ക്ക് ശേഷം മാറ്റാം. ഇഷ്യൂ ചെയ്ത മിനിറ്റുകളിൽ ശൂന്യമായ കോളങ്ങൾ ദൃശ്യമാകില്ല.',
   'mindmate.summary.pickHint': 'മിനിറ്റുകളിൽ ഉൾപ്പെടുത്തേണ്ട സന്ദേശങ്ങളുടെ ശ്രേണി തിരഞ്ഞെടുക്കുക',
   'mindmate.summary.allHint': 'ഈ സംഭാഷണത്തിലെ എല്ലാ സന്ദേശങ്ങളും സംഗ്രഹിക്കുക',
   'mindmate.summary.sinceHint': 'അവസാന നിമിഷം മുതൽ പുതിയ സന്ദേശങ്ങൾ മാത്രം സമാഹരിക്കുക',
   'mindmate.summary.highlightsHint': 'അത്യാവശ്യമെന്ന് അടയാളപ്പെടുത്തിയ സന്ദേശങ്ങൾ മാത്രം സംഗ്രഹിക്കുക',
   'mindmate.summary.partHint': 'നിങ്ങൾ ഉൾപ്പെടുത്താൻ ആഗ്രഹിക്കുന്ന സന്ദേശങ്ങൾ സ്വമേധയാ തിരഞ്ഞെടുക്കുക',
   'mindmate.summary.previewTitle': 'മിനിറ്റ് പ്രിവ്യൂ',
-  'mindmate.summary.previewHint': 'എഡിറ്റുചെയ്യാൻ ഓരോ നിരയിലും ക്ലിക്ക് ചെയ്യാം, തുടർന്ന് മാറ്റങ്ങൾ വരുത്തിയ ശേഷം ലക്ഷ്യസ്ഥാനം തിരഞ്ഞെടുക്കുക.',
+  'mindmate.summary.previewHint':
+    'എഡിറ്റുചെയ്യാൻ ഓരോ നിരയിലും ക്ലിക്ക് ചെയ്യാം, തുടർന്ന് മാറ്റങ്ങൾ വരുത്തിയ ശേഷം ലക്ഷ്യസ്ഥാനം തിരഞ്ഞെടുക്കുക.',
   'mindmate.summary.covered': 'കവറേജ് സമയം',
   'mindmate.summary.range': 'വ്യാപ്തി',
   'mindmate.summary.edit': 'തിരുത്തുക',
@@ -743,12 +825,15 @@ export default {
   'mindmate.summary.host': 'ഹോസ്റ്റ്',
   'mindmate.summary.shareShort': 'പങ്കിടുക',
   'mindmate.summary.export': 'കയറ്റുമതി',
-  'mindmate.summary.prompt': 'നിഗമനങ്ങൾ, വിയോജിപ്പുകൾ, ചെയ്യേണ്ട കാര്യങ്ങൾ എന്നിവ ഉൾപ്പെടെ ചുവടെയുള്ള ചർച്ചാ കുറിപ്പുകളെ അടിസ്ഥാനമാക്കി സംഭാഷണത്തിൻ്റെ ഒരു സംഗ്രഹം എഴുതുക. സംഗ്രഹ വാചകം മാത്രമാണ് ഔട്ട്പുട്ട്.',
+  'mindmate.summary.prompt':
+    'നിഗമനങ്ങൾ, വിയോജിപ്പുകൾ, ചെയ്യേണ്ട കാര്യങ്ങൾ എന്നിവ ഉൾപ്പെടെ ചുവടെയുള്ള ചർച്ചാ കുറിപ്പുകളെ അടിസ്ഥാനമാക്കി സംഭാഷണത്തിൻ്റെ ഒരു സംഗ്രഹം എഴുതുക. സംഗ്രഹ വാചകം മാത്രമാണ് ഔട്ട്പുട്ട്.',
   'mindmate.composer.summary': 'സംഭാഷണ സംഗ്രഹം',
   'mindmate.composer.mindgraphPrompt': 'ദയവായി ഈ ചർച്ച ഒരു മൈൻഡ് മാപ്പിൽ സംഘടിപ്പിക്കുക.',
-  'mindmate.composer.summaryPrompt': 'ഇതുവരെയുള്ള ഗവേഷണം സംഗ്രഹിക്കുക: നിഗമനങ്ങൾ, വ്യത്യാസങ്ങൾ, ചെയ്യേണ്ട കാര്യങ്ങൾ.',
+  'mindmate.composer.summaryPrompt':
+    'ഇതുവരെയുള്ള ഗവേഷണം സംഗ്രഹിക്കുക: നിഗമനങ്ങൾ, വ്യത്യാസങ്ങൾ, ചെയ്യേണ്ട കാര്യങ്ങൾ.',
   'mindmate.composer.trace': 'സഹകരണ ട്രെയ്സ് വിശകലനം',
-  'mindmate.composer.tracePrompt': 'ഇതുവരെയുള്ള ചർച്ചയെ അടിസ്ഥാനമാക്കി ദയവായി ഒരു സഹകരണ വിശകലനം നടത്തുക: എല്ലാവരും എന്താണ് പങ്കിട്ടത്, എവിടെയാണ് വ്യത്യാസങ്ങൾ, ഒരുമിച്ച് നിർമ്മിച്ച ധാരണകൾ, ഇതുവരെ പരിഹരിക്കപ്പെടാത്ത പ്രശ്നങ്ങൾ എന്നിവ അടയാളപ്പെടുത്തുക.',
+  'mindmate.composer.tracePrompt':
+    'ഇതുവരെയുള്ള ചർച്ചയെ അടിസ്ഥാനമാക്കി ദയവായി ഒരു സഹകരണ വിശകലനം നടത്തുക: എല്ലാവരും എന്താണ് പങ്കിട്ടത്, എവിടെയാണ് വ്യത്യാസങ്ങൾ, ഒരുമിച്ച് നിർമ്മിച്ച ധാരണകൾ, ഇതുവരെ പരിഹരിക്കപ്പെടാത്ത പ്രശ്നങ്ങൾ എന്നിവ അടയാളപ്പെടുത്തുക.',
   'mindmate.composer.agents': 'ഏജൻ്റ്',
   'mindmate.composer.plugins': 'പ്ലഗ്-ഇൻ',
   'mindmate.group.membersAdded': 'സെമിനാറിൽ ചേരാൻ ക്ഷണിച്ചു',
@@ -767,14 +852,16 @@ export default {
   'nodePalette.error.couldNotGenerateBranches': 'ബ്രാഞ്ച് സൃഷ്ടിക്കുന്നതിൽ പരാജയപ്പെട്ടു',
   'nodePalette.error.createDiagramFirst': 'ദയവായി ആദ്യം ഒരു ഐക്കൺ സൃഷ്‌ടിക്കുക',
   'nodePalette.error.enterTopicText': 'വിഷയ നോഡിനായി ദയവായി വാചകം നൽകുക',
-  'nodePalette.error.replacePlaceholder': 'സ്ഥിരസ്ഥിതി പ്ലെയ്‌സ്‌ഹോൾഡർ ടെക്‌സ്‌റ്റ് മാറ്റിസ്ഥാപിക്കുന്നതിന് ദയവായി ഒരു യഥാർത്ഥ തീം നൽകുക',
+  'nodePalette.error.replacePlaceholder':
+    'സ്ഥിരസ്ഥിതി പ്ലെയ്‌സ്‌ഹോൾഡർ ടെക്‌സ്‌റ്റ് മാറ്റിസ്ഥാപിക്കുന്നതിന് ദയവായി ഒരു യഥാർത്ഥ തീം നൽകുക',
   'nodePalette.fallbackTopicA': 'വിഷയം എ',
   'nodePalette.fallbackTopicB': 'വിഷയം ബി',
   'nodePalette.finish': 'പൂർത്തിയാക്കുക',
   'nodePalette.generatingIdeas': 'ആശയങ്ങൾ സൃഷ്ടിക്കുന്നു...',
   'nodePalette.generatingProgress': 'സൃഷ്ടിക്കുന്നു... {count} ലഭിച്ചു',
   'nodePalette.helpDimension': '1 അളവ് മാത്രമേ തിരഞ്ഞെടുക്കാനാവൂ, തുടരാൻ "അടുത്തത്" ക്ലിക്ക് ചെയ്യുക.',
-  'nodePalette.helpFinish': 'നോഡ് തിരഞ്ഞെടുക്കാൻ ക്ലിക്ക് ചെയ്യുക. തിരഞ്ഞെടുക്കൽ പൂർത്തിയായ ശേഷം, ഐക്കണിലേക്ക് ചേർക്കുന്നതിന് ചുവടെയുള്ള "പൂർത്തിയാക്കുക" ക്ലിക്കുചെയ്യുക.',
+  'nodePalette.helpFinish':
+    'നോഡ് തിരഞ്ഞെടുക്കാൻ ക്ലിക്ക് ചെയ്യുക. തിരഞ്ഞെടുക്കൽ പൂർത്തിയായ ശേഷം, ഐക്കണിലേക്ക് ചേർക്കുന്നതിന് ചുവടെയുള്ള "പൂർത്തിയാക്കുക" ക്ലിക്കുചെയ്യുക.',
   'nodePalette.helpNext': 'അടുത്ത ഘട്ട നോഡ് ജനറേറ്റ് ചെയ്യുന്നതിന് നോഡ് തിരഞ്ഞെടുത്ത് "അടുത്തത്" ക്ലിക്ക് ചെയ്യുക.',
   'nodePalette.history.replaceAddNodes': 'നോഡുകൾ മാറ്റിസ്ഥാപിക്കുക/ചേർക്കുക',
   'nodePalette.loadMore': 'കൂടുതൽ ലോഡ് ചെയ്യുക',

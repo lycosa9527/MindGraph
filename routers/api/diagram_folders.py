@@ -9,7 +9,11 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from config.database import get_async_db
-from models.domain.diagram_folders import DiagramFolder, generate_folder_uuid
+from models.domain.diagram_folders import (
+    DiagramFolder,
+    generate_folder_uuid,
+    normalize_diagram_folder_style,
+)
 from models.domain.diagrams import Diagram
 from models.requests.requests_diagram import (
     DiagramFolderCreateRequest,
@@ -31,8 +35,20 @@ def _folder_item(folder: DiagramFolder, diagram_count: int) -> DiagramFolderItem
     return DiagramFolderItem(
         id=folder.id,
         name=folder.name,
+        style=normalize_diagram_folder_style(folder.style),
         sort_order=folder.sort_order,
         diagram_count=diagram_count,
+        created_at=folder.created_at or datetime.now(UTC),
+        updated_at=folder.updated_at or datetime.now(UTC),
+    )
+
+
+def _folder_response(folder: DiagramFolder) -> DiagramFolderResponse:
+    return DiagramFolderResponse(
+        id=folder.id,
+        name=folder.name,
+        style=normalize_diagram_folder_style(folder.style),
+        sort_order=folder.sort_order,
         created_at=folder.created_at or datetime.now(UTC),
         updated_at=folder.updated_at or datetime.now(UTC),
     )
@@ -88,6 +104,7 @@ async def create_diagram_folder(
         id=generate_folder_uuid(),
         user_id=current_user.id,
         name=req.name.strip(),
+        style=req.style,
         sort_order=(max_sort or 0) + 1,
         created_at=now,
         updated_at=now,
@@ -102,13 +119,7 @@ async def create_diagram_folder(
     await db.refresh(folder)
 
     logger.info("[DiagramFolders] Created folder %s for user %s", folder.id, current_user.id)
-    return DiagramFolderResponse(
-        id=folder.id,
-        name=folder.name,
-        sort_order=folder.sort_order,
-        created_at=folder.created_at,
-        updated_at=folder.updated_at,
-    )
+    return _folder_response(folder)
 
 
 @router.patch("/diagram-folders/{folder_id}", response_model=DiagramFolderResponse)
@@ -119,7 +130,7 @@ async def update_diagram_folder(
     db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user=Depends(get_current_user),
 ):
-    """Rename a diagram archive folder."""
+    """Rename a diagram archive folder or change its artwork color."""
     identifier = get_rate_limit_identifier(current_user, request)
     await check_endpoint_rate_limit("diagram_folders", identifier, max_requests=60, window_seconds=60)
 
@@ -133,7 +144,10 @@ async def update_diagram_folder(
     if not folder:
         raise HTTPException(status_code=404, detail="Folder not found")
 
-    folder.name = req.name.strip()
+    if req.name is not None:
+        folder.name = req.name.strip()
+    if req.style is not None:
+        folder.style = req.style
     folder.updated_at = datetime.now(UTC)
     try:
         await db.commit()
@@ -143,13 +157,7 @@ async def update_diagram_folder(
         raise HTTPException(status_code=500, detail="Failed to update folder") from exc
     await db.refresh(folder)
 
-    return DiagramFolderResponse(
-        id=folder.id,
-        name=folder.name,
-        sort_order=folder.sort_order,
-        created_at=folder.created_at,
-        updated_at=folder.updated_at,
-    )
+    return _folder_response(folder)
 
 
 @router.delete("/diagram-folders/{folder_id}")

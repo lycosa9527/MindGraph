@@ -24,6 +24,10 @@ export function openSavedMindmateSeminar(): void {
   return undefined
 }
 
+export function openLibraryMindmateSeminar(): void {
+  return undefined
+}
+
 export function withoutSavedSeminarQuery<T extends Record<string, unknown>>(_query: T): T | null {
   return null
 }
@@ -33,6 +37,10 @@ export function leaveSavedMindmateSeminar(): void {
 }
 
 export function focusPersonalMindmateThread(): void {
+  return undefined
+}
+
+export function openLibraryConversation(): void {
   return undefined
 }
 

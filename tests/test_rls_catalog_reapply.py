@@ -76,6 +76,7 @@ _FORCED_TABLES = frozenset(
         "library_danmaku_likes",
         "library_danmaku_replies",
         "library_documents",
+        "library_learning_sheets",
         "maite_decompose_submissions",
         "maite_diagnosis_results",
         "maite_graph_node_progress",

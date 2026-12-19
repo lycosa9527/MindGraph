@@ -36,6 +36,11 @@ import {
   shouldStampLiveCanvasOntoLlmResult,
 } from '@/utils/diagramPersistBaseSpec'
 import { resolveDiagramTitleForSave } from '@/utils/diagramTitleForSave'
+import {
+  DEFAULT_LIBRARY_FOLDER_STYLE,
+  type LibraryFolderStyle,
+  normalizeFolderStyle,
+} from '@/utils/libraryFolderStyle'
 
 import { useAuthStore } from './auth'
 import { useDiagramStore } from './diagram'
@@ -185,6 +190,7 @@ export interface SavedDiagram {
   is_pinned: boolean
   workshop_active?: boolean
   folder_id?: string | null
+  is_learning_sheet?: boolean
   source_channel?: string | null
   shared?: boolean
   share_role?: 'owner' | 'recipient'
@@ -193,10 +199,18 @@ export interface SavedDiagram {
 export interface DiagramFolder {
   id: string
   name: string
+  style: LibraryFolderStyle
   sort_order: number
   diagram_count: number
   created_at: string
   updated_at: string
+}
+
+function asDiagramFolder(raw: DiagramFolder): DiagramFolder {
+  return {
+    ...raw,
+    style: normalizeFolderStyle(raw.style),
+  }
 }
 
 export interface DiagramFolderListResponse {
@@ -403,7 +417,7 @@ export const useSavedDiagramsStore = defineStore('savedDiagrams', () => {
 
         if (folderResponse.ok) {
           const folderData: DiagramFolderListResponse = await folderResponse.json()
-          folders.value = folderData.folders
+          folders.value = folderData.folders.map(asDiagramFolder)
         } else {
           foldersLoadFailed.value = true
         }
@@ -425,27 +439,25 @@ export const useSavedDiagramsStore = defineStore('savedDiagrams', () => {
     return fetchDiagramsPromise
   }
 
-  async function createFolder(name: string): Promise<DiagramFolder | null> {
+  async function createFolder(
+    name: string,
+    style: LibraryFolderStyle = DEFAULT_LIBRARY_FOLDER_STYLE
+  ): Promise<DiagramFolder | null> {
     if (!authStore.isAuthenticated) return null
     try {
       const response = await authFetch('/api/diagram-folders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: name.trim() }),
+        body: JSON.stringify({ name: name.trim(), style: normalizeFolderStyle(style) }),
       })
       if (!response.ok) {
         return null
       }
-      const created = (await response.json()) as {
-        id: string
-        name: string
-        sort_order: number
-        created_at: string
-        updated_at: string
-      }
+      const created = (await response.json()) as DiagramFolder
       const folder: DiagramFolder = {
         id: created.id,
         name: created.name,
+        style: normalizeFolderStyle(created.style ?? style),
         sort_order: created.sort_order,
         diagram_count: 0,
         created_at: created.created_at,
@@ -461,24 +473,48 @@ export const useSavedDiagramsStore = defineStore('savedDiagrams', () => {
     }
   }
 
-  async function renameFolder(folderId: string, name: string): Promise<boolean> {
+  async function patchFolder(
+    folderId: string,
+    patch: { name?: string; style?: LibraryFolderStyle }
+  ): Promise<boolean> {
     if (!authStore.isAuthenticated) return false
+    const body: { name?: string; style?: LibraryFolderStyle } = {}
+    if (patch.name !== undefined) {
+      body.name = patch.name.trim()
+    }
+    if (patch.style !== undefined) {
+      body.style = normalizeFolderStyle(patch.style)
+    }
     try {
       const response = await authFetch(`/api/diagram-folders/${folderId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: name.trim() }),
+        body: JSON.stringify(body),
       })
       if (!response.ok) return false
+      const updated = (await response.json()) as Partial<DiagramFolder>
       const entry = folders.value.find((f) => f.id === folderId)
       if (entry) {
-        entry.name = name.trim()
+        if (body.name !== undefined) {
+          entry.name = body.name
+        }
+        if (body.style !== undefined) {
+          entry.style = normalizeFolderStyle(updated.style ?? body.style)
+        }
       }
       return true
     } catch (e) {
-      console.error('[SavedDiagrams] Rename folder error:', e)
+      console.error('[SavedDiagrams] Update folder error:', e)
       return false
     }
+  }
+
+  async function renameFolder(folderId: string, name: string): Promise<boolean> {
+    return patchFolder(folderId, { name })
+  }
+
+  async function updateFolderStyle(folderId: string, style: LibraryFolderStyle): Promise<boolean> {
+    return patchFolder(folderId, { style })
   }
 
   async function deleteFolder(folderId: string): Promise<boolean> {
@@ -738,6 +774,7 @@ export const useSavedDiagramsStore = defineStore('savedDiagrams', () => {
         thumbnail: saved.thumbnail,
         updated_at: saved.updated_at,
         is_pinned: false,
+        is_learning_sheet: spec.is_learning_sheet === true || spec.isLearningSheet === true,
         source_channel: sourceChannel,
       })
       total.value++
@@ -826,6 +863,8 @@ export const useSavedDiagramsStore = defineStore('savedDiagrams', () => {
           diagram_type: updated.diagram_type,
           thumbnail: updated.thumbnail,
           updated_at: updated.updated_at,
+          is_learning_sheet:
+            updated.spec?.is_learning_sheet === true || updated.spec?.isLearningSheet === true,
         }
       }
 
@@ -904,6 +943,7 @@ export const useSavedDiagramsStore = defineStore('savedDiagrams', () => {
   async function duplicateDiagram(diagramId: string): Promise<SavedDiagramFull | null> {
     if (!authStore.isAuthenticated) return null
 
+    const source = diagrams.value.find((item) => item.id === diagramId)
     try {
       const response = await authFetch(`/api/diagrams/${diagramId}/duplicate`, {
         method: 'POST',
@@ -944,8 +984,13 @@ export const useSavedDiagramsStore = defineStore('savedDiagrams', () => {
         thumbnail: duplicated.thumbnail,
         updated_at: duplicated.updated_at,
         is_pinned: false,
+        folder_id: source?.folder_id ?? null,
+        share_role: 'owner',
+        is_learning_sheet:
+          duplicated.spec?.is_learning_sheet === true || duplicated.spec?.isLearningSheet === true,
       })
       total.value++
+      applyFolderCounts()
 
       return duplicated
     } catch (e) {
@@ -1261,6 +1306,7 @@ export const useSavedDiagramsStore = defineStore('savedDiagrams', () => {
 
     // Getters
     hasSaveLimit,
+    savedDiagramCount,
     canSaveMore,
     remainingSlots,
     isActiveDiagramSaved,
@@ -1270,6 +1316,7 @@ export const useSavedDiagramsStore = defineStore('savedDiagrams', () => {
     fetchDiagrams,
     createFolder,
     renameFolder,
+    updateFolderStyle,
     deleteFolder,
     moveDiagramToFolder,
     stopDiagramOnlineCollab,

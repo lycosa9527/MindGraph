@@ -26,11 +26,13 @@ export default {
   'aiModel.tabFocusBadge': 'Tab 초점',
   'aiModel.tabFocusTooltip': '초점 질문 편집 중 Tab으로 검증; 바에서 대안 선택(− / =)',
   'aiModel.tabFocusQuestionBadge': 'Tab — 초점 질문',
-  'aiModel.conceptMapFocusQuestionTabTooltip': '초점 질문이 선택되거나 편집 중일 때: Tab으로 AI 검사 실행(먼저 내용 있는 질문 입력; 로그인 필요).',
+  'aiModel.conceptMapFocusQuestionTabTooltip':
+    '초점 질문이 선택되거나 편집 중일 때: Tab으로 AI 검사 실행(먼저 내용 있는 질문 입력; 로그인 필요).',
   'aiModel.tabContentRecBadge': 'Tab — 내용',
   'aiModel.tabRelationshipRecBadge': 'Tab — 관계',
   'aiModel.conceptMapConceptTabTooltip': '편집 모드(단독 개념): Tab으로 대안 표현(주제 설정 필요).',
-  'aiModel.conceptMapRelationshipTabTooltip': '편집 또는 선택 모드(연결된 개념): Tab으로 초점 링크 관계 제안.',
+  'aiModel.conceptMapRelationshipTabTooltip':
+    '편집 또는 선택 모드(연결된 개념): Tab으로 초점 링크 관계 제안.',
   'aiModel.tooltip.clickDeselect': '클릭하여 {name} 선택 해제',
   'aiModel.tooltip.clickSelect': '클릭하여 {name} 선택',
   'aiModel.tooltip.clickSwitch': '클릭하여 {name} 결과로 전환',
@@ -39,7 +41,8 @@ export default {
   'aiModel.tooltip.showingResult': '현재 {name} 결과 표시 중',
   'aiModel.hostPickBadgeTooltip': '호스트가 이 모델 버전의 다이어그램을 편집 중(다중 모델 보기)',
   'aiModel.hostPickBadgeAria': '호스트가 {name}으로 편집 중',
-  'autoComplete.conceptMapRealtime': '개념 맵은 실시간 관계 제안을 사용합니다. 링크를 만들면 생성됩니다',
+  'autoComplete.conceptMapRealtime':
+    '개념 맵은 실시간 관계 제안을 사용합니다. 링크를 만들면 생성됩니다',
   'autoComplete.doubleBubbleNeedBothTopics': '생성 전에 좌우 주제를 모두 입력하세요',
   'autoComplete.doubleBubbleTopicPair': '{left} 및 {right}',
   'autoComplete.enterTopicFirst': '먼저 주제 내용을 입력하세요',
@@ -58,9 +61,11 @@ export default {
   'focusQuestion.cannotReadStream': '제안 스트림을 읽을 수 없습니다',
   'focusQuestion.confirm': '확인하고 캔버스 열기',
   'focusQuestion.emptyOwn': '(비어 있음)',
-  'focusQuestion.help': '초점 질문은 맵이 다루는 구체적 문제입니다. "물"에 대한 맵이라면 "지구에서 물은 어떻게 순환하나?" 또는 "물의 물리적 성질은?" 같은 예가 있습니다.',
+  'focusQuestion.help':
+    '초점 질문은 맵이 다루는 구체적 문제입니다. "물"에 대한 맵이라면 "지구에서 물은 어떻게 순환하나?" 또는 "물의 물리적 성질은?" 같은 예가 있습니다.',
   'focusQuestion.loadMoreFailed': '더 불러올 수 없습니다',
-  'focusQuestion.loginHint': 'AI 검증과 제안을 받으려면 로그인하세요. 질문을 입력하고 계속할 수도 있습니다.',
+  'focusQuestion.loginHint':
+    'AI 검증과 제안을 받으려면 로그인하세요. 질문을 입력하고 계속할 수도 있습니다.',
   'focusQuestion.needValidate': '먼저 AI 검사를 실행하거나 AI를 건너뛰세요',
   'focusQuestion.networkError': '네트워크 오류',
   'focusQuestion.noResult': '결과 없음',
@@ -69,15 +74,18 @@ export default {
   'focusQuestion.placeholder': '초점 질문을 입력하세요…',
   'focusQuestion.skip': '건너뛰기',
   'focusQuestion.suggestionsEmpty': '아직 제안이 없습니다. = 키로 다음 묶음을 가져오세요.',
-  'focusQuestion.suggestionsHint': '대안(페이지당 5개: − 이전, = 다음; 마지막 페이지에서 = 누르면 더 불러옴)',
+  'focusQuestion.suggestionsHint':
+    '대안(페이지당 5개: − 이전, = 다음; 마지막 페이지에서 = 누르면 더 불러옴)',
   'focusQuestion.suggestionsRequestFailed': '제안 요청에 실패했습니다',
   'focusQuestion.title': '표준 모드 · 이 개념 맵이 답해야 할 초점 질문은?',
   'focusQuestion.tooShort': '짧은 초점 질문을 입력하세요',
   'focusQuestion.validate': 'AI 검사',
   'focusQuestion.validationRequestFailed': '검증 요청에 실패했습니다',
   'focusQuestion.weakLabel': '약함',
-  'mindmate.backupServerNotice': '메인 메시지 서버에 문제가 있어 백업 서버를 사용 중입니다. 몇 분 뒤에 다시 오면 이전 대화를 가져올 수 있습니다.',
-  'mindmate.mainServerDownRetry': '기본 메시징 서버를 사용하지 못할 수 있습니다. 다시 시도하시면 백업 서버가 자동으로 사용됩니다.',
+  'mindmate.backupServerNotice':
+    '메인 메시지 서버에 문제가 있어 백업 서버를 사용 중입니다. 몇 분 뒤에 다시 오면 이전 대화를 가져올 수 있습니다.',
+  'mindmate.mainServerDownRetry':
+    '기본 메시징 서버를 사용하지 못할 수 있습니다. 다시 시도하시면 백업 서버가 자동으로 사용됩니다.',
   'mindmate.backupServerFailed': '백업 서버도 응답을 마치지 못했습니다. 나중에 다시 시도해 주세요.',
   'mindmate.networkRetry': '네트워크에 이상이 있습니다. 네트워크를 확인하신 후 다시 시도해 주세요.',
   'mindmate.replyCutOff': '답장이 중단되었습니다. 다시 시도해 주세요.',
@@ -105,10 +113,11 @@ export default {
   'mindmate.input.attachFile': '파일 첨부',
   'mindmate.input.dropHint': '파일을 업로드하려면 손을 떼세요.',
   'mindmate.input.unsupportedFile': '이미지, Word, PDF 또는 PPT만 지원합니다.',
-  'mindmate.input.docNotSupported': '.doc 형식은 아직 지원되지 않습니다. 업로드하기 전에 파일을 .docx로 변환하세요.',
+  'mindmate.input.docNotSupported':
+    '.doc 형식은 아직 지원되지 않습니다. 업로드하기 전에 파일을 .docx로 변환하세요.',
   'mindmate.input.fileTooLarge': '파일이 너무 큽니다. 최대 크기는 {limit}MB입니다.',
   'mindmate.input.placeholder': '질문을 입력하세요...',
-  'mindmate.input.canvasPlaceholder': '아이콘 관련 문의사항은 아이콘 정보 \'포함\'으로 전환해주세요.',
+  'mindmate.input.canvasPlaceholder': "아이콘 관련 문의사항은 아이콘 정보 '포함'으로 전환해주세요.",
   'mindmate.newChat': '새 대화',
   'mindmate.goHome': 'MindMate 홈 페이지로 돌아가기',
   'mindmate.otherModules': '다른 모듈',
@@ -121,16 +130,25 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': '이것은 다이어그램입니다.',
-  'mindmate.diagramContext.purpose.circle_map': '원 다이어그램은 중심 단어를 중심으로 연관성을 개발하는 데 사용됩니다.',
+  'mindmate.diagramContext.purpose.circle_map':
+    '원 다이어그램은 중심 단어를 중심으로 연관성을 개발하는 데 사용됩니다.',
   'mindmate.diagramContext.purpose.bubble_map': '버블 차트는 개체의 특성을 설명하는 데 사용됩니다.',
-  'mindmate.diagramContext.purpose.double_bubble_map': '이중 버블 차트는 두 항목 간의 유사점과 차이점을 비교하는 데 사용됩니다.',
-  'mindmate.diagramContext.purpose.tree_map': '트리 다이어그램은 기준에 따라 사물을 분류하는 데 사용됩니다.',
-  'mindmate.diagramContext.purpose.brace_map': '브래킷 다이어그램은 전체를 구성 요소 부분으로 나누는 데 사용됩니다.',
-  'mindmate.diagramContext.purpose.flow_map': '순서도는 프로세스의 단계를 순서대로 나열하는 데 사용됩니다.',
-  'mindmate.diagramContext.purpose.multi_flow_map': '복잡한 흐름도는 사건의 원인과 결과를 분석하는 데 사용됩니다.',
-  'mindmate.diagramContext.purpose.bridge_map': '브리지 다이어그램은 일련의 비유를 사용하여 관계를 설명하는 데 사용됩니다.',
-  'mindmate.diagramContext.purpose.concept_map': '개념 맵은 개념과 개념 간의 관계를 지식 구조로 구성하는 데 사용됩니다.',
-  'mindmate.diagramContext.purpose.mindmap': '마인드맵은 중심 주제에서 바깥쪽으로 확장하는 데 사용됩니다.',
+  'mindmate.diagramContext.purpose.double_bubble_map':
+    '이중 버블 차트는 두 항목 간의 유사점과 차이점을 비교하는 데 사용됩니다.',
+  'mindmate.diagramContext.purpose.tree_map':
+    '트리 다이어그램은 기준에 따라 사물을 분류하는 데 사용됩니다.',
+  'mindmate.diagramContext.purpose.brace_map':
+    '브래킷 다이어그램은 전체를 구성 요소 부분으로 나누는 데 사용됩니다.',
+  'mindmate.diagramContext.purpose.flow_map':
+    '순서도는 프로세스의 단계를 순서대로 나열하는 데 사용됩니다.',
+  'mindmate.diagramContext.purpose.multi_flow_map':
+    '복잡한 흐름도는 사건의 원인과 결과를 분석하는 데 사용됩니다.',
+  'mindmate.diagramContext.purpose.bridge_map':
+    '브리지 다이어그램은 일련의 비유를 사용하여 관계를 설명하는 데 사용됩니다.',
+  'mindmate.diagramContext.purpose.concept_map':
+    '개념 맵은 개념과 개념 간의 관계를 지식 구조로 구성하는 데 사용됩니다.',
+  'mindmate.diagramContext.purpose.mindmap':
+    '마인드맵은 중심 주제에서 바깥쪽으로 확장하는 데 사용됩니다.',
   'mindmate.diagramContext.field.center': '중심 단어: {text}',
   'mindmate.diagramContext.field.topic': '제목: {text}',
   'mindmate.diagramContext.field.whole': '전체: {text}',
@@ -160,13 +178,18 @@ export default {
   'mindmate.openInCanvas': '캔버스에서 편집',
   'mindmate.openCanvasFailed': '캔버스에서 다이어그램을 열 수 없습니다.',
   'mindmate.openCanvasLoginRequired': '캔버스에서 열려면 로그인하세요.',
-  'mindmate.openCanvasNoLibraryId': '다이어그램이 라이브러리에 저장되지 않았습니다. 로그인 후 다시 시도하세요.',
-  'mindmate.openCanvasSaveRetry': '라이브러리에 자동 저장하지 못했습니다. 다시 생성하세요. 계속되면 관리자에게 문의하세요.',
+  'mindmate.openCanvasNoLibraryId':
+    '다이어그램이 라이브러리에 저장되지 않았습니다. 로그인 후 다시 시도하세요.',
+  'mindmate.openCanvasSaveRetry':
+    '라이브러리에 자동 저장하지 못했습니다. 다시 생성하세요. 계속되면 관리자에게 문의하세요.',
   'mindmate.openCanvasSwitchTitle': '다이어그램 전환',
-  'mindmate.openCanvasSwitchBody': '캔버스에서 "{target}"을(를) 여시겠습니까? 현재 다이어그램은 "{current}"입니다. 저장하지 않은 변경 사항이 사라질 수 있습니다.',
+  'mindmate.openCanvasSwitchBody':
+    '캔버스에서 "{target}"을(를) 여시겠습니까? 현재 다이어그램은 "{current}"입니다. 저장하지 않은 변경 사항이 사라질 수 있습니다.',
   'mindmate.openCanvasSwitchOk': '열기',
-  'mindmate.diagramLibraryFull': '다이어그램 라이브러리가 가득 찼습니다. 오래된 다이어그램을 삭제하고 다시 시도하세요.',
-  'mindmate.diagramPreviewExpired': '미리보기가 브라우저 캐시에 더 이상 없습니다. 아래 «캔버스에서 편집»을 사용하거나 이 알림을 탭하세요.',
+  'mindmate.diagramLibraryFull':
+    '다이어그램 라이브러리가 가득 찼습니다. 오래된 다이어그램을 삭제하고 다시 시도하세요.',
+  'mindmate.diagramPreviewExpired':
+    '미리보기가 브라우저 캐시에 더 이상 없습니다. 아래 «캔버스에서 편집»을 사용하거나 이 알림을 탭하세요.',
   'mindmate.tooltip.copy': '복사',
   'mindmate.tooltip.dislike': '싫어요',
   'mindmate.tooltip.edit': '편집',
@@ -175,14 +198,18 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': '공유',
   'mindmate.exportWordTemplate': 'Word 템플릿 내보내기',
-  'mindmate.tooltip.exportWordTemplate': '베이징 사범 대학 사고 개발 교실 교육 디자인 템플릿에 따라 수출',
+  'mindmate.tooltip.exportWordTemplate':
+    '베이징 사범 대학 사고 개발 교실 교육 디자인 템플릿에 따라 수출',
   'mindmate.exportWordTemplateOk': '교육용 디자인 Word를 내보냈습니다.',
-  'mindmate.exportWordTemplateStarted': '교육용 디자인 Word가 생성 중이며 완료 후 자동으로 다운로드됩니다. (이 페이지를 떠나도 됩니다.)',
+  'mindmate.exportWordTemplateStarted':
+    '교육용 디자인 Word가 생성 중이며 완료 후 자동으로 다운로드됩니다. (이 페이지를 떠나도 됩니다.)',
   'mindmate.exportWordTemplateFail': 'Word 템플릿을 내보내지 못했습니다. 다시 시도해 주세요.',
   'mindmate.exportWordTemplateFailNotFlagged': '이 답글은 Word 템플릿으로 내보낼 수 없습니다.',
   'mindmate.exportWordTemplateFailTooLarge': '교육 설계 콘텐츠가 너무 길어서 내보낼 수 없습니다.',
-  'mindmate.exportWordTemplateFailNetwork': '네트워크 이상, 워드 다운로드가 완료되지 않았습니다. 다시 시도해 주세요.',
-  'mindmate.exportWordTemplateFailServer': '서버에서 Word를 생성하지 못했습니다. 나중에 다시 시도해 주세요.',
+  'mindmate.exportWordTemplateFailNetwork':
+    '네트워크 이상, 워드 다운로드가 완료되지 않았습니다. 다시 시도해 주세요.',
+  'mindmate.exportWordTemplateFailServer':
+    '서버에서 Word를 생성하지 못했습니다. 나중에 다시 시도해 주세요.',
   'mindmate.convertToDocument': '문서로 변환',
   'mindmate.tooltip.convertToDocument': '이 답변을 Word로 저장하고 연구 제품에 포함하세요.',
   'mindmate.convertToDocumentOk': '이미 포함된 제품',
@@ -268,7 +295,8 @@ export default {
   'mindmate.shareSheet.diagramAttachment': '마인드맵',
   'rootConceptModal.addBranchAria': '가지 추가',
   'rootConceptModal.addBranchTooltip': '가지 추가(중복 방지)',
-  'rootConceptModal.helpFooter': '각 탭은 하나의 지식 가지입니다. 개념은 루트에 연결되고 나중에 상호 연결할 수 있습니다. 캔버스로 드래그하면 루트에 자동 연결됩니다.',
+  'rootConceptModal.helpFooter':
+    '각 탭은 하나의 지식 가지입니다. 개념은 루트에 연결되고 나중에 상호 연결할 수 있습니다. 캔버스로 드래그하면 루트에 자동 연결됩니다.',
   'rootConceptModal.splittingLoading': '가지를 나누고 개념을 생성하는 중…',
   'rootConceptModal.tabTitleRoot': '루트 개념: {text}',
   'rootConceptModal.title': '루트 개념',
@@ -278,7 +306,8 @@ export default {
   'mindmate.collabJoinOrgSeminar': '학교 세미나 참여',
   'mindmate.collabJoinPublicSeminar': '공개 세미나 참여',
   'mindmate.collabStartSession': '세미나 시작',
-  'mindmate.collabStartSessionHint': '역사적인 대화 중 하나를 선택하고 캠퍼스 내 또는 공공 장소 중에서 선택하세요.',
+  'mindmate.collabStartSessionHint':
+    '역사적인 대화 중 하나를 선택하고 캠퍼스 내 또는 공공 장소 중에서 선택하세요.',
   'mindmate.collabStartSessionScope': '세미나 범위',
   'mindmate.collabStartSessionOrg': '캠퍼스 내',
   'mindmate.collabStartSessionPublic': '공공의',
@@ -288,7 +317,8 @@ export default {
   'mindmate.collabLaunchOrg': '학교 채팅방 시작',
   'mindmate.collabLaunchNetwork': '공개 채팅방 시작',
   'mindmate.collabLaunchTooltip': '채팅방 시작',
-  'mindmate.collabLaunchHistoryHint': '현재 대화는 그룹 채팅 기록으로 기록되며 회원들에게 공개됩니다.',
+  'mindmate.collabLaunchHistoryHint':
+    '현재 대화는 그룹 채팅 기록으로 기록되며 회원들에게 공개됩니다.',
   'mindmate.collabChatroomBadge': '채팅방 모드',
   'mindmate.collabSeminarOrg': '학교 세미나',
   'mindmate.collabSeminarPublic': '공개 세미나',
@@ -311,15 +341,17 @@ export default {
   'mindmate.collabPokeSent': '알림을 보냈습니다',
   'mindmate.collabPokeOffline': '오프라인으로 보입니다. 가능하면 알림을 대기열에 넣었습니다',
   'mindmate.collabPokeFailed': '알림을 보낼 수 없습니다',
-  'mindmate.collabInputPlaceholder': '메시지를 보내거나 {\'@\'}MindMate로 AI에게 질문하세요…',
+  'mindmate.collabInputPlaceholder': "메시지를 보내거나 {'@'}MindMate로 AI에게 질문하세요…",
   'mindmate.collabRecipientTabsLabel': '메시지 수신자',
   'mindmate.collabRecipientAll': '전체에게',
   'mindmate.collabInputPlaceholderMindmate': 'AI에게 질문…',
   'mindmate.collabInputPlaceholderAll': '이 방의 교사들에게 메시지…',
-  'mindmate.collabInputPlaceholderSeminar': '메시지를 보내거나 {\'@\'}{agentName}를 보내세요.',
-  'mindmate.collabInputHint': '일반 메시지는 교사만 볼 수 있습니다. {\'@\'}MindMate는 AI를 호출합니다(공유 대화)',
+  'mindmate.collabInputPlaceholderSeminar': "메시지를 보내거나 {'@'}{agentName}를 보내세요.",
+  'mindmate.collabInputHint':
+    "일반 메시지는 교사만 볼 수 있습니다. {'@'}MindMate는 AI를 호출합니다(공유 대화)",
   'mindmate.collabSharedPanelTitle': '채팅방 참여',
-  'mindmate.collabSharedCodeHint': '초대 코드(xxx-xxx)를 입력하여 공유 MindMate 채팅방에 참여하세요.',
+  'mindmate.collabSharedCodeHint':
+    '초대 코드(xxx-xxx)를 입력하여 공유 MindMate 채팅방에 참여하세요.',
   'mindmate.collabStartOrg': '기관 방 시작',
   'mindmate.collabStartNetwork': '시작하고 코드 공유',
   'mindmate.collabJoinByCode': '6자리 초대 코드를 입력하여 공유 MindMate 방에 참여하세요.',
@@ -371,13 +403,15 @@ export default {
   'mindmate.collabSavedLibraryTitle': '저장된 세미나',
   'mindmate.collabSavedReadOnly': '세미나는 종료되었으며, 전체 대화는 아래와 같습니다.',
   'mindmate.collabSavedOpenFailed': '저장된 세미나를 열 수 없습니다',
-  'mindmate.collabSavedTruncated': '대화가 길어졌습니다. 가장 최근의 대화 내용이 여기에 표시됩니다.',
+  'mindmate.collabSavedTruncated':
+    '대화가 길어졌습니다. 가장 최근의 대화 내용이 여기에 표시됩니다.',
   'mindmate.collabSavedRenameTitle': '워크숍 이름 바꾸기',
   'mindmate.collabSavedRenamePrompt': '새 세미나 이름을 입력하세요.',
   'mindmate.collabSavedRenamed': '이름이 변경됨',
   'mindmate.collabSavedRenameFailed': '이름을 바꾸지 못했습니다. 나중에 다시 시도해 주세요.',
   'mindmate.collabSavedDeleteTitle': '세미나 삭제',
-  'mindmate.collabSavedDeleteConfirm': '정말로 이 세미나를 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.',
+  'mindmate.collabSavedDeleteConfirm':
+    '정말로 이 세미나를 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.',
   'mindmate.collabSavedDeleted': '삭제됨',
   'mindmate.collabSavedDeleteFailed': '삭제하지 못했습니다. 나중에 다시 시도해 주세요.',
   'mindmate.collabSavedPinFailed': '핀을 업데이트할 수 없습니다. 나중에 다시 시도해 주세요.',
@@ -388,7 +422,9 @@ export default {
   'mindmate.home.modeDialogue': '대화 시작',
   'mindmate.home.modeSeminar': '그룹 채팅 토론',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
-  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.home.seminarDemoShortLabel': 'Demo',
+  'mindmate.seminarDemo.readonly':
+    'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': '세미나 주제를 입력하세요',
   'mindmate.home.seminarSuggestLabel': '다음과 같이 시작할 수 있습니다:',
   'mindmate.home.seminarSuggestStart': '캠퍼스 내 교육 및 연구 시작',
@@ -414,8 +450,10 @@ export default {
   'mindmate.home.brief.participants': '참가자들',
   'mindmate.home.brief.visibilityOrg': '캠퍼스 내 교육 및 연구',
   'mindmate.home.brief.visibilityNetwork': '학교 간 교육 및 연구',
-  'mindmate.home.brief.orgHint': '학교 구성원은 동의할 필요가 없습니다. 일단 켜면 서로의 역사 교육 및 연구에 직접 나타납니다.',
-  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint':
+    '학교 구성원은 동의할 필요가 없습니다. 일단 켜면 서로의 역사 교육 및 연구에 직접 나타납니다.',
+  'mindmate.home.brief.networkHint':
+    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': '아직 역할 할당이 없습니다.',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': '일치하는 사용자가 없습니다.',
@@ -434,16 +472,21 @@ export default {
   'mindmate.home.brief.orgSearch': '기관 검색',
   'mindmate.home.brief.orgSelectAll': '모두 선택',
   'mindmate.home.brief.orgClearAll': '분명한',
-  'mindmate.home.brief.orgInviteHint': '다른 기관을 선별하여 선생님 초대 박스를 체크하고, 상대방이 동의한 후 가입하세요.',
+  'mindmate.home.brief.orgInviteHint':
+    '다른 기관을 선별하여 선생님 초대 박스를 체크하고, 상대방이 동의한 후 가입하세요.',
   'mindmate.home.brief.orgListEmpty': '현재 필터링할 조직이 없습니다. 나중에 다시 시도해 주세요.',
-  'mindmate.home.brief.phoneInviteHint': '상대방의 등록된 휴대폰 번호를 입력하여 초대 내용을 검색하고 확인할 수 있습니다. 상대방이 참여에 동의합니다.',
-  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.phoneInviteHint':
+    '상대방의 등록된 휴대폰 번호를 입력하여 초대 내용을 검색하고 확인할 수 있습니다. 상대방이 참여에 동의합니다.',
+  'mindmate.home.brief.inviteCodeHint':
+    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': '초대 코드 생성',
   'mindmate.home.brief.inviteCodeRefresh': '다른 것으로 변경',
   'mindmate.home.brief.inviteCopyMessage': '초대 텍스트 복사',
-  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText':
+    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': '초대 텍스트가 복사되었습니다.',
-  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart':
+    'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': '멤버 선택',
   'mindmate.home.brief.memberSelected': '{count} selected',
   'mindmate.home.brief.memberSelectedEmpty': '왼쪽에서 초대하고 싶은 멤버를 선택하세요',
@@ -460,7 +503,8 @@ export default {
   'mindmate.home.brief.roleAssign': '역할 할당',
   'mindmate.home.brief.role.leader': '팀 리더',
   'mindmate.home.brief.transferLeaderTitle': '이적팀장',
-  'mindmate.home.brief.transferLeaderConfirm': '팀 리더를 \'{name}\'(으)로 이전하시겠습니까? 이전 후에는 세미나 종료, 역할 변경, 회원 제거 권한을 잃게 됩니다.',
+  'mindmate.home.brief.transferLeaderConfirm':
+    "팀 리더를 '{name}'(으)로 이전하시겠습니까? 이전 후에는 세미나 종료, 역할 변경, 회원 제거 권한을 잃게 됩니다.",
   'mindmate.home.brief.role.leadPrep': '주요 백업 담당자',
   'mindmate.home.brief.role.coPrep': '서포터',
   'mindmate.home.brief.role.expert': '전문가',
@@ -475,7 +519,8 @@ export default {
   'mindmate.home.brief.resources': '자원 준비',
   'mindmate.home.brief.optional': '선택 과목',
   'mindmate.home.brief.more': '추가 설정',
-  'mindmate.home.brief.resourceHint': '교재, 이론자료, 사례자료 등 문서나 사진을 업로드할 수 있습니다.',
+  'mindmate.home.brief.resourceHint':
+    '교재, 이론자료, 사례자료 등 문서나 사진을 업로드할 수 있습니다.',
   'mindmate.home.brief.upload': '파일 업로드',
   'mindmate.home.brief.skipResources': '아직 업로드되지 않음',
   'mindmate.home.brief.open': '교육 및 연구 시작',
@@ -484,11 +529,13 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': '먼저 작성해주세요: {parts}',
   'mindmate.home.memberDialogTitle': '참여 선생님을 선택하세요',
-  'mindmate.home.memberDialogHint': '동료를 선발한 후 교수 및 연구 그룹을 구성하여 이번 캠퍼스 세미나에 참여하도록 초대합니다.',
+  'mindmate.home.memberDialogHint':
+    '동료를 선발한 후 교수 및 연구 그룹을 구성하여 이번 캠퍼스 세미나에 참여하도록 초대합니다.',
   'mindmate.home.memberDialogConfirm': '교육 및 연구 그룹 구성',
   'mindmate.home.memberDialogEmpty': '초대할 동료가 없습니다.',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint':
+    'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': '다음에 추가',
   'mindmate.home.groupInfo': '그룹 정보',
   'mindmate.taskPane.members': '회원',
@@ -499,7 +546,8 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': '회원 검색',
   'mindmate.highlights.title': '그룹의 본질',
-  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint':
+    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': '아직 그룹 에센스가 없습니다.',
   'mindmate.highlights.pin': '에센스로 설정',
   'mindmate.highlights.added': '이미 그룹 에센스에 가입했습니다.',
@@ -509,7 +557,8 @@ export default {
   'mindmate.highlights.filterMine': '나는 {n}을(를) 설정했습니다',
   'mindmate.highlights.locate': '채팅 위치 찾기',
   'mindmate.highlights.createdBy': '다음에서 생성됨 · {name}',
-  'mindmate.highlights.removeHint': '그룹 소유자와 교육 및 연구 관리자만 필수 메시지를 삭제할 수 있습니다.',
+  'mindmate.highlights.removeHint':
+    '그룹 소유자와 교육 및 연구 관리자만 필수 메시지를 삭제할 수 있습니다.',
   'mindmate.highlights.noticeSetOwn': '귀하의 메시지가 추천 메시지로 설정되었습니다',
   'mindmate.highlights.noticeSetOther': '{name}님의 메시지가 하이라이트 메시지로 설정되었습니다',
   'mindmate.highlights.noticeCancelOwn': '하이라이트 메시지가 취소되었습니다.',
@@ -524,13 +573,15 @@ export default {
   'mindmate.home.renameSeminarSaved': '교직연구회 명칭이 변경되었습니다.',
   'mindmate.home.renameSeminarFailed': '교육 세미나의 이름을 업데이트할 수 없습니다.',
   'mindmate.home.inviteDialogTitle': '세미나에 초대합니다',
-  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint':
+    'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': '초대 링크 복사',
   'mindmate.home.inviteCopyCode': '초대 코드 복사',
   'mindmate.home.inviteCopied': '초대 링크가 복사되었습니다.',
   'mindmate.home.inviteCodeCopied': '초대코드가 복사되었습니다',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint': '이 세미나에 공유된 배경 자료를 업로드하여 회의실에 있는 모든 사람이 볼 수 있도록 하세요.',
+  'mindmate.folder.hint':
+    '이 세미나에 공유된 배경 자료를 업로드하여 회의실에 있는 모든 사람이 볼 수 있도록 하세요.',
   'mindmate.folder.upload': '파일 업로드',
   'mindmate.folder.uploaded': '공유 리소스가 추가되었습니다.',
   'mindmate.shelf.archive': '보관소',
@@ -545,10 +596,14 @@ export default {
   'mindmate.shelf.noticeRemovedOwn': '제품에서 "{title}"을(를) 제거했습니다.',
   'mindmate.shelf.noticeRemovedOther': '{name}이(가) 제품에서 "{title}"을(를) 제거했습니다.',
   'mindmate.shelf.noticeRemovedResourceOwn': '리소스에서 "{title}"을(를) 제거했습니다.',
-  'mindmate.shelf.noticeRemovedResourceOther': '{name}이(가) 리소스에서 "{title}"을(를) 제거했습니다.',
-  'mindmate.seminar.spectatorLead': '당신은 관찰하고 배웁니다. 토론을 보고, 자료를 열고, 다른 사람의 사진을 자신의 캔버스에 저장할 수 있습니다.',
-  'mindmate.seminar.spectatorLimit': '말하거나, 답장하거나, 업로드하거나, 다운로드하거나, 인용하거나, 초대할 수 없습니다.',
-  'mindmate.seminar.spectatorFiles': '보기 위해 열 수는 있지만 다운로드하거나 수정할 수는 없습니다.',
+  'mindmate.shelf.noticeRemovedResourceOther':
+    '{name}이(가) 리소스에서 "{title}"을(를) 제거했습니다.',
+  'mindmate.seminar.spectatorLead':
+    '당신은 관찰하고 배웁니다. 토론을 보고, 자료를 열고, 다른 사람의 사진을 자신의 캔버스에 저장할 수 있습니다.',
+  'mindmate.seminar.spectatorLimit':
+    '말하거나, 답장하거나, 업로드하거나, 다운로드하거나, 인용하거나, 초대할 수 없습니다.',
+  'mindmate.seminar.spectatorFiles':
+    '보기 위해 열 수는 있지만 다운로드하거나 수정할 수는 없습니다.',
   'mindmate.highlights.export': '공유하다',
   'mindmate.highlights.exportAll': '모두 공유',
   'mindmate.highlights.exportPick': '공유를 선택하세요',
@@ -587,10 +642,12 @@ export default {
   'mindmate.artifacts.diagramFallback': 'MindGraph 마인드그래프 그래프',
   'mindmate.docViewer.title': '문서 미리보기',
   'mindmate.docViewer.download': '다운로드',
-  'mindmate.docViewer.unsupported': '이 파일 형식은 현재 온라인 미리보기를 지원하지 않습니다. 다운로드하여 시청하시기 바랍니다.',
+  'mindmate.docViewer.unsupported':
+    '이 파일 형식은 현재 온라인 미리보기를 지원하지 않습니다. 다운로드하여 시청하시기 바랍니다.',
   'mindmate.docViewer.loadFailed': '파일을 열 수 없습니다.',
   'mindmate.docViewer.converting': '읽을 수 있도록 문서를 변환하는 중...',
-  'mindmate.docViewer.convertFailed': '문서 변환에 실패했습니다. 나중에 다시 시도하거나 다운로드하여 확인하세요.',
+  'mindmate.docViewer.convertFailed':
+    '문서 변환에 실패했습니다. 나중에 다시 시도하거나 다운로드하여 확인하세요.',
   'mindmate.docViewer.cite': '인용하다',
   'mindmate.docViewer.cited': '입력란이 추가되어 발송시 포함됩니다.',
   'mindmate.docViewer.fullscreen': '전체 화면',
@@ -602,10 +659,12 @@ export default {
   'mindmate.folder.pin': '상단에 고정',
   'mindmate.folder.unpin': '고정 해제',
   'mindmate.folder.delete': '삭제',
-  'mindmate.folder.deleteConfirm': '"{name}"을(를) 삭제하시겠습니까? 삭제 후에는 복원할 수 없습니다.',
+  'mindmate.folder.deleteConfirm':
+    '"{name}"을(를) 삭제하시겠습니까? 삭제 후에는 복원할 수 없습니다.',
   'mindmate.composer.more': '더',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint': '다음과 같은 마인드 맵 생성 지침을 입력하십시오. 이중 버블 차트와 비교...',
+  'mindmate.composer.mindgraphHint':
+    '다음과 같은 마인드 맵 생성 지침을 입력하십시오. 이중 버블 차트와 비교...',
   'mindmate.composer.mindmateTagHint': '다음 메시지는 MindMate로 전송됩니다',
   'mindmate.composer.voice': '녹음 인터뷰',
   'mindmate.composer.voiceMessage': '길게 눌러 말하세요',
@@ -618,7 +677,8 @@ export default {
   'mindmate.composer.voiceFailed': '마이크를 사용할 수 없습니다',
   'mindmate.faceChat.title': '오프라인 대면 교육 및 연구 기록',
   'mindmate.faceChat.subtitle': '말하는 동료 식별 및 인터뷰 기록 공유',
-  'mindmate.faceChat.scenes': '교육 및 연구 그룹 회의, 수업 준비 세미나, 강의 청취 및 평가에 적합합니다.',
+  'mindmate.faceChat.scenes':
+    '교육 및 연구 그룹 회의, 수업 준비 세미나, 강의 청취 및 평가에 적합합니다.',
   'mindmate.faceChat.start': '녹음 시작',
   'mindmate.faceChat.generate': '요약 생성',
   'mindmate.faceChat.saveFailed': '인터뷰 기록을 저장할 수 없습니다',
@@ -713,14 +773,16 @@ export default {
   'mindmate.summary.collapse': '닫다',
   'mindmate.summary.share': '이미지로 공유',
   'mindmate.summary.kept': '이 기계에는 이미 남아 있습니다.',
-  'mindmate.summary.editHint': '각 열은 생성 후 변경될 수 있습니다. 발행된 분에는 빈 열이 표시되지 않습니다.',
+  'mindmate.summary.editHint':
+    '각 열은 생성 후 변경될 수 있습니다. 발행된 분에는 빈 열이 표시되지 않습니다.',
   'mindmate.summary.pickHint': '회의록에 포함할 메시지 범위를 선택하세요.',
   'mindmate.summary.allHint': '이 대화의 모든 메시지를 요약합니다.',
   'mindmate.summary.sinceHint': '마지막 순간이 발행된 이후 새 메시지만 집계합니다.',
   'mindmate.summary.highlightsHint': '필수로 표시된 집계 메시지만',
   'mindmate.summary.partHint': '포함하려는 메시지를 수동으로 선택하세요.',
   'mindmate.summary.previewTitle': '분 미리보기',
-  'mindmate.summary.previewHint': '각 열을 클릭하여 편집할 수 있으며 변경 후 대상을 선택할 수 있습니다.',
+  'mindmate.summary.previewHint':
+    '각 열을 클릭하여 편집할 수 있으며 변경 후 대상을 선택할 수 있습니다.',
   'mindmate.summary.covered': '적용 시간',
   'mindmate.summary.range': '범위',
   'mindmate.summary.edit': '편집하다',
@@ -743,12 +805,15 @@ export default {
   'mindmate.summary.host': '주인',
   'mindmate.summary.shareShort': '공유하다',
   'mindmate.summary.export': '내보내다',
-  'mindmate.summary.prompt': '결론, 의견 차이, 해야 할 일 등을 포함하여 아래 토론 메모를 기반으로 대화 요약을 작성해 주세요. 요약 텍스트만 출력됩니다.',
+  'mindmate.summary.prompt':
+    '결론, 의견 차이, 해야 할 일 등을 포함하여 아래 토론 메모를 기반으로 대화 요약을 작성해 주세요. 요약 텍스트만 출력됩니다.',
   'mindmate.composer.summary': '대화 요약',
   'mindmate.composer.mindgraphPrompt': '이 토론을 마인드맵으로 정리해주세요.',
-  'mindmate.composer.summaryPrompt': '지금까지의 연구를 결론, 차이점, 해야 할 일 등으로 요약해 주십시오.',
+  'mindmate.composer.summaryPrompt':
+    '지금까지의 연구를 결론, 차이점, 해야 할 일 등으로 요약해 주십시오.',
   'mindmate.composer.trace': '협업 추적 분석',
-  'mindmate.composer.tracePrompt': '지금까지의 논의를 바탕으로 공동 추적 분석을 해보세요. 모두가 공유한 내용, 차이점이 있는 부분, 함께 쌓아온 이해, 아직 해결되지 않은 문제를 표시해 주세요.',
+  'mindmate.composer.tracePrompt':
+    '지금까지의 논의를 바탕으로 공동 추적 분석을 해보세요. 모두가 공유한 내용, 차이점이 있는 부분, 함께 쌓아온 이해, 아직 해결되지 않은 문제를 표시해 주세요.',
   'mindmate.composer.agents': '대리인',
   'mindmate.composer.plugins': '플러그인',
   'mindmate.group.membersAdded': '세미나에 초대되었습니다',

@@ -4,8 +4,10 @@
  */
 
 export default {
-  'aiModel.conceptAiOff': 'இயக்க கிளிக் செய்யவும்: உறவு லேபிள்களை உருவாக்க AI ஐப் பயன்படுத்தவும் (பின்னணி பல மாதிரிகள்)',
-  'aiModel.conceptAiOn': 'இயக்கப்பட்டது: இணைப்புகளை இழுத்து விடுவது உறவு லேபிள்களை உருவாக்க AI ஐப் பயன்படுத்தும்',
+  'aiModel.conceptAiOff':
+    'இயக்க கிளிக் செய்யவும்: உறவு லேபிள்களை உருவாக்க AI ஐப் பயன்படுத்தவும் (பின்னணி பல மாதிரிகள்)',
+  'aiModel.conceptAiOn':
+    'இயக்கப்பட்டது: இணைப்புகளை இழுத்து விடுவது உறவு லேபிள்களை உருவாக்க AI ஐப் பயன்படுத்தும்',
   'aiModel.enableAi': 'AI ஐ இயக்கு',
   'aiModel.label': 'AI மாதிரி',
   'aiModel.express': 'வேகமாக',
@@ -24,22 +26,28 @@ export default {
   'aiModel.relationshipsBadge': 'உறவு',
   'aiModel.relationshipsTooltip': 'உறவுகளை உருவாக்க கருத்து வரிகளை இழுத்து விடுங்கள்',
   'aiModel.tabFocusBadge': 'தாவல் கவனம்',
-  'aiModel.tabFocusTooltip': 'கவனம் கேள்வியைத் திருத்தும் போது Tab ஐ அழுத்தவும்; பின்னர் கீழே உள்ள எண் விசைகளை - / = மாற்று உடன் பயன்படுத்தவும்',
+  'aiModel.tabFocusTooltip':
+    'கவனம் கேள்வியைத் திருத்தும் போது Tab ஐ அழுத்தவும்; பின்னர் கீழே உள்ள எண் விசைகளை - / = மாற்று உடன் பயன்படுத்தவும்',
   'aiModel.tabFocusQuestionBadge': 'தாவல் கவனம் சிக்கல்',
-  'aiModel.conceptMapFocusQuestionTabTooltip': 'ஃபோகஸ் கேள்வியைத் தேர்ந்தெடுக்கும் போது அல்லது திருத்தும் போது: AI ஆய்வு செய்ய Tab ஐ அழுத்தவும் (நீங்கள் முதலில் முக்கிய உள்ளடக்கத்துடன் ஒரு ஃபோகஸ் கேள்வியை எழுதி உள்நுழைய வேண்டும்).',
+  'aiModel.conceptMapFocusQuestionTabTooltip':
+    'ஃபோகஸ் கேள்வியைத் தேர்ந்தெடுக்கும் போது அல்லது திருத்தும் போது: AI ஆய்வு செய்ய Tab ஐ அழுத்தவும் (நீங்கள் முதலில் முக்கிய உள்ளடக்கத்துடன் ஒரு ஃபோகஸ் கேள்வியை எழுதி உள்நுழைய வேண்டும்).',
   'aiModel.tabContentRecBadge': 'தாவல் உள்ளடக்க பரிந்துரைகள்',
   'aiModel.tabRelationshipRecBadge': 'தாவல் உறவு பரிந்துரை',
-  'aiModel.conceptMapConceptTabTooltip': 'திருத்து முறை (தனியான கருத்து): மாற்று வார்த்தைகளுக்கு Tab ஐ அழுத்தவும் (பொருள் ஏற்கனவே எழுதப்பட்டது).',
-  'aiModel.conceptMapRelationshipTabTooltip': 'திருத்து பயன்முறை அல்லது தேர்ந்தெடுக்கப்பட்ட கம்பி கருத்துடன் (தேர்வு முறை): உறவு லேபிள் மாற்றுகளுக்கு Tab ஐ அழுத்தவும்.',
+  'aiModel.conceptMapConceptTabTooltip':
+    'திருத்து முறை (தனியான கருத்து): மாற்று வார்த்தைகளுக்கு Tab ஐ அழுத்தவும் (பொருள் ஏற்கனவே எழுதப்பட்டது).',
+  'aiModel.conceptMapRelationshipTabTooltip':
+    'திருத்து பயன்முறை அல்லது தேர்ந்தெடுக்கப்பட்ட கம்பி கருத்துடன் (தேர்வு முறை): உறவு லேபிள் மாற்றுகளுக்கு Tab ஐ அழுத்தவும்.',
   'aiModel.tooltip.clickDeselect': '{name} தேர்வு நீக்க கிளிக் செய்யவும்',
   'aiModel.tooltip.clickSelect': '{name}ஐத் தேர்ந்தெடுக்க கிளிக் செய்யவும்',
   'aiModel.tooltip.clickSwitch': '{name} முடிவுகளுக்கு மாற கிளிக் செய்யவும்',
   'aiModel.tooltip.generating': '{name} உருவாக்குகிறது...',
   'aiModel.tooltip.modelFailed': '{name} தலைமுறை தோல்வியடைந்தது',
   'aiModel.tooltip.showingResult': 'தற்போது {name} முடிவுகளைக் காட்டுகிறது',
-  'aiModel.hostPickBadgeTooltip': 'வீட்டு உரிமையாளர் இந்த மாதிரியின் விளக்கப் பதிப்பைத் திருத்துகிறார் (பல மாதிரிக் காட்சி)',
+  'aiModel.hostPickBadgeTooltip':
+    'வீட்டு உரிமையாளர் இந்த மாதிரியின் விளக்கப் பதிப்பைத் திருத்துகிறார் (பல மாதிரிக் காட்சி)',
   'aiModel.hostPickBadgeAria': 'வீட்டு உரிமையாளர் {name} திருத்தத்தைப் பயன்படுத்துகிறார்',
-  'autoComplete.conceptMapRealtime': 'கருத்து வரைபடம் நிகழ்நேர உறவு பரிந்துரைகளைப் பயன்படுத்துகிறது, இணைப்புகளை உருவாக்குவதன் மூலம் உறவுகளை உருவாக்கவும்',
+  'autoComplete.conceptMapRealtime':
+    'கருத்து வரைபடம் நிகழ்நேர உறவு பரிந்துரைகளைப் பயன்படுத்துகிறது, இணைப்புகளை உருவாக்குவதன் மூலம் உறவுகளை உருவாக்கவும்',
   'autoComplete.doubleBubbleNeedBothTopics': 'உருவாக்கும் முன் இடது மற்றும் வலது தலைப்புகளை நிரப்பவும்',
   'autoComplete.doubleBubbleTopicPair': '{left} மற்றும் {right}',
   'autoComplete.enterTopicFirst': 'முதலில் பொருள் உள்ளடக்கத்தை உள்ளிடவும்',
@@ -51,16 +59,21 @@ export default {
   'autoComplete.selectDiagramType': 'விளக்கப்பட வகையைத் தேர்ந்தெடுக்கவும்',
   'conceptMapPicker.currentFocusQuestion': 'தற்போதைய கவனம் பிரச்சினைகள்',
   'conceptMapPicker.currentRootConcept': 'தற்போதைய மூல கருத்து',
-  'conceptMapPicker.focusAlternativesHint': 'மாற்று ஃபோகஸ் கேள்விகள் ({pageSize} உருப்படிகள்/பக்கம், மிகவும் தகவமைப்பு)',
-  'conceptMapPicker.rootAlternativesHint': 'மாற்று மூலக் கருத்துக்கள் ({pageSize} உருப்படிகள்/பக்கம், மிகவும் தகவமைப்பு)',
-  'conceptMapPicker.suggestionsEmpty': 'தற்போது மாற்று வழிகள் இல்லை. நீங்கள் மற்றொரு தொகுதி இழுக்க = அழுத்தலாம்.',
+  'conceptMapPicker.focusAlternativesHint':
+    'மாற்று ஃபோகஸ் கேள்விகள் ({pageSize} உருப்படிகள்/பக்கம், மிகவும் தகவமைப்பு)',
+  'conceptMapPicker.rootAlternativesHint':
+    'மாற்று மூலக் கருத்துக்கள் ({pageSize} உருப்படிகள்/பக்கம், மிகவும் தகவமைப்பு)',
+  'conceptMapPicker.suggestionsEmpty':
+    'தற்போது மாற்று வழிகள் இல்லை. நீங்கள் மற்றொரு தொகுதி இழுக்க = அழுத்தலாம்.',
   'focusQuestion.alternativesAria': 'மாற்று கவனம் கேள்விகள்',
   'focusQuestion.cannotReadStream': 'பரிந்துரை ஸ்ட்ரீமைப் படிக்க முடியவில்லை',
   'focusQuestion.confirm': 'உறுதிசெய்து கேன்வாஸை உள்ளிடவும்',
   'focusQuestion.emptyOwn': '(இன்னும் நுழையவில்லை)',
-  'focusQuestion.help': 'மையக் கேள்வி என்பது கருத்து வரைபடம் தீர்க்க அல்லது பதிலளிக்க முயற்சிக்கும் குறிப்பிட்ட கேள்வி. இது கருத்து வரைபடத்தின் டொமைன் மற்றும் நோக்கத்தை வரையறுக்கிறது. உதாரணமாக, நீங்கள் "நீர்" பற்றிய ஒரு கருத்து வரைபடத்தை உருவாக்கினால், "பூமியில் நீர் சுழற்சி என்ன?" அல்லது "நீரின் இயற்பியல் பண்புகள் என்ன?"',
+  'focusQuestion.help':
+    'மையக் கேள்வி என்பது கருத்து வரைபடம் தீர்க்க அல்லது பதிலளிக்க முயற்சிக்கும் குறிப்பிட்ட கேள்வி. இது கருத்து வரைபடத்தின் டொமைன் மற்றும் நோக்கத்தை வரையறுக்கிறது. உதாரணமாக, நீங்கள் "நீர்" பற்றிய ஒரு கருத்து வரைபடத்தை உருவாக்கினால், "பூமியில் நீர் சுழற்சி என்ன?" அல்லது "நீரின் இயற்பியல் பண்புகள் என்ன?"',
   'focusQuestion.loadMoreFailed': 'மேலும் ஏற்ற முடியவில்லை',
-  'focusQuestion.loginHint': 'ஃபோகஸ் சிக்கல்களை ஆராயவும் பரிந்துரைகளைப் பெறவும் AI ஐப் பயன்படுத்த உள்நுழையவும். நீங்கள் இன்னும் உங்கள் கேள்வியை முதலில் உள்ளிட்டு நேரடியாக கேன்வாஸுக்குச் செல்லலாம்.',
+  'focusQuestion.loginHint':
+    'ஃபோகஸ் சிக்கல்களை ஆராயவும் பரிந்துரைகளைப் பெறவும் AI ஐப் பயன்படுத்த உள்நுழையவும். நீங்கள் இன்னும் உங்கள் கேள்வியை முதலில் உள்ளிட்டு நேரடியாக கேன்வாஸுக்குச் செல்லலாம்.',
   'focusQuestion.needValidate': 'முதலில் சோதனையை முடிக்கவும் அல்லது AI ஐ தவிர்க்கவும்',
   'focusQuestion.networkError': 'பிணைய பிழை',
   'focusQuestion.noResult': 'முடிவுகள் இல்லை',
@@ -69,24 +82,31 @@ export default {
   'focusQuestion.placeholder': 'உங்கள் கவனம் கேள்வியை இங்கே உள்ளிடவும்…',
   'focusQuestion.skip': 'குதிக்க',
   'focusQuestion.suggestionsEmpty': 'தற்போது மாற்று வழிகள் இல்லை. நீங்கள் மற்றொரு தொகுதி இழுக்க = அழுத்தலாம்.',
-  'focusQuestion.suggestionsHint': 'மாற்று கேள்விகள் (5 கேள்விகள்/பக்கம், - முந்தைய பக்கம் = அடுத்த பக்கம்; கடைசி பக்கம் = மேலும் ஏற்றவும்)',
+  'focusQuestion.suggestionsHint':
+    'மாற்று கேள்விகள் (5 கேள்விகள்/பக்கம், - முந்தைய பக்கம் = அடுத்த பக்கம்; கடைசி பக்கம் = மேலும் ஏற்றவும்)',
   'focusQuestion.suggestionsRequestFailed': 'பரிந்துரைகளைப் பெற முடியவில்லை',
-  'focusQuestion.title': 'ஸ்டாண்டர்ட் பேட்டர்ன் · இந்த கான்செப்ட் மேப் என்ன கவனம் செலுத்தும் கேள்விக்கு பதிலளிக்க முயற்சிக்கிறது?',
+  'focusQuestion.title':
+    'ஸ்டாண்டர்ட் பேட்டர்ன் · இந்த கான்செப்ட் மேப் என்ன கவனம் செலுத்தும் கேள்விக்கு பதிலளிக்க முயற்சிக்கிறது?',
   'focusQuestion.tooShort': 'கவனம் செலுத்தும் கேள்விக்கான சில வார்த்தைகளையாவது உள்ளிடவும்',
   'focusQuestion.validate': 'AI ஆய்வு',
   'focusQuestion.validationRequestFailed': 'சரிபார்ப்பு கோரிக்கை தோல்வியடைந்தது',
   'focusQuestion.weakLabel': 'தோல்வியடைந்தது',
-  'mindmate.backupServerNotice': 'முதன்மை செய்தி சேவையகத்தில் சிக்கல் உள்ளது, எனவே நீங்கள் காப்பு சேவையகத்தில் உள்ளீர்கள். உரையாடலை மீட்டெடுக்க சில நிமிடங்களில் திரும்பி வாருங்கள்.',
-  'mindmate.mainServerDownRetry': 'முக்கிய செய்தி சேவையகம் கிடைக்காமல் இருக்கலாம். மீண்டும் முயற்சிக்கவும், காப்புப் பிரதி சேவையகம் தானாகப் பயன்படுத்தப்படும்.',
+  'mindmate.backupServerNotice':
+    'முதன்மை செய்தி சேவையகத்தில் சிக்கல் உள்ளது, எனவே நீங்கள் காப்பு சேவையகத்தில் உள்ளீர்கள். உரையாடலை மீட்டெடுக்க சில நிமிடங்களில் திரும்பி வாருங்கள்.',
+  'mindmate.mainServerDownRetry':
+    'முக்கிய செய்தி சேவையகம் கிடைக்காமல் இருக்கலாம். மீண்டும் முயற்சிக்கவும், காப்புப் பிரதி சேவையகம் தானாகப் பயன்படுத்தப்படும்.',
   'mindmate.backupServerFailed': 'காப்புப்பிரதி சேவையகமும் பதிலளிப்பதை முடிக்கவில்லை. பிறகு முயற்சிக்கவும்.',
   'mindmate.networkRetry': 'நெட்வொர்க் அசாதாரணம், நெட்வொர்க்கை சரிபார்த்து மீண்டும் முயற்சிக்கவும்.',
   'mindmate.replyCutOff': 'பதில் தடைபட்டது, மீண்டும் முயற்சிக்கவும்.',
   'mindmate.serviceRetry': 'இந்தக் கோரிக்கை நிறைவேறவில்லை. மீண்டும் முயற்சிக்கவும்.',
   'mindmate.noReply': 'பதில் வரவில்லை. மீண்டும் முயற்சிக்கவும்.',
-  'mindmate.defaultSuggestion1': '"இணை வரைபடங்கள்" பாடத்தில் என்ன அறிவாற்றல் முரண்பாடுகளை வடிவமைக்க முடியும்?',
+  'mindmate.defaultSuggestion1':
+    '"இணை வரைபடங்கள்" பாடத்தில் என்ன அறிவாற்றல் முரண்பாடுகளை வடிவமைக்க முடியும்?',
   'mindmate.defaultSuggestion10': 'வரலாற்று வகுப்பறையில் சூழ்நிலை கற்பித்தலை எவ்வாறு மேற்கொள்வது?',
-  'mindmate.defaultSuggestion11': 'இயற்பியல் சோதனைக் கற்பித்தலில் என்ன பாதுகாப்புச் சிக்கல்களுக்கு கவனம் செலுத்த வேண்டும்?',
-  'mindmate.defaultSuggestion12': 'மாணவர்களின் அறிவாற்றல் நிலைகளை பூர்த்தி செய்யும் பணிகளை எவ்வாறு வடிவமைப்பது?',
+  'mindmate.defaultSuggestion11':
+    'இயற்பியல் சோதனைக் கற்பித்தலில் என்ன பாதுகாப்புச் சிக்கல்களுக்கு கவனம் செலுத்த வேண்டும்?',
+  'mindmate.defaultSuggestion12':
+    'மாணவர்களின் அறிவாற்றல் நிலைகளை பூர்த்தி செய்யும் பணிகளை எவ்வாறு வடிவமைப்பது?',
   'mindmate.defaultSuggestion2': '"சுவாசம்" க்கான அறிவுறுத்தல் வடிவமைப்பை உருவாக்க எனக்கு உதவவும்.',
   'mindmate.defaultSuggestion3': 'புவியீர்ப்பு விசையைப் பற்றி மாணவர்களுக்கு என்ன தவறான கருத்துக்கள் உள்ளன?',
   'mindmate.defaultSuggestion4': 'பயனுள்ள குழு கூட்டுறவு கற்றல் வகுப்பை எவ்வாறு வடிவமைப்பது?',
@@ -105,10 +125,12 @@ export default {
   'mindmate.input.attachFile': 'படங்கள், Word, PDF அல்லது PPT ஆகியவற்றைப் பதிவேற்றவும்',
   'mindmate.input.dropHint': 'கோப்பை பதிவேற்ற விடுவிக்கவும்',
   'mindmate.input.unsupportedFile': 'படங்கள், Word, PDF அல்லது PPT ஆகியவற்றை மட்டுமே ஆதரிக்கிறது',
-  'mindmate.input.docNotSupported': '.doc வடிவம் இன்னும் ஆதரிக்கப்படவில்லை. பதிவேற்றும் முன் கோப்பை .docx ஆக மாற்றவும்.',
+  'mindmate.input.docNotSupported':
+    '.doc வடிவம் இன்னும் ஆதரிக்கப்படவில்லை. பதிவேற்றும் முன் கோப்பை .docx ஆக மாற்றவும்.',
   'mindmate.input.fileTooLarge': 'கோப்பு மிகப் பெரியது, அதிகபட்ச அளவு {limit}MB',
   'mindmate.input.placeholder': 'உங்கள் கேள்வியை உள்ளிடவும்',
-  'mindmate.input.canvasPlaceholder': 'ஐகான்களைப் பற்றி நீங்கள் கேள்விகளைக் கேட்டால், ஐகான் தகவலுக்கு "சேர்" என்பதற்கு மாறவும்.',
+  'mindmate.input.canvasPlaceholder':
+    'ஐகான்களைப் பற்றி நீங்கள் கேள்விகளைக் கேட்டால், ஐகான் தகவலுக்கு "சேர்" என்பதற்கு மாறவும்.',
   'mindmate.newChat': 'புதிய உரையாடல்',
   'mindmate.goHome': 'MindMate முகப்புப் பக்கத்துக்குத் திரும்பு',
   'mindmate.otherModules': 'பிற செயல்பாட்டு தொகுதிகள்',
@@ -121,16 +143,26 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'இது ஒரு வரைபடம்.',
-  'mindmate.diagramContext.purpose.circle_map': 'வட்ட வரைபடங்கள் மையச் சொல்லைச் சுற்றி தொடர்புகளை உருவாக்கப் பயன்படுகின்றன.',
-  'mindmate.diagramContext.purpose.bubble_map': 'ஒரு பொருளின் பண்புகளை விவரிக்க குமிழி விளக்கப்படங்கள் பயன்படுத்தப்படுகின்றன.',
-  'mindmate.diagramContext.purpose.double_bubble_map': 'இரண்டு விஷயங்களுக்கு இடையே உள்ள ஒற்றுமைகள் மற்றும் வேறுபாடுகளை ஒப்பிடுவதற்கு இரட்டை குமிழி விளக்கப்படங்கள் பயன்படுத்தப்படுகின்றன.',
-  'mindmate.diagramContext.purpose.tree_map': 'ஒரு அளவுகோலின் படி பொருட்களை வகைப்படுத்த மர வரைபடங்கள் பயன்படுத்தப்படுகின்றன.',
-  'mindmate.diagramContext.purpose.brace_map': 'அடைப்புக்குறி வரைபடங்கள் முழுவதையும் அதன் கூறு பகுதிகளாக உடைக்கப் பயன்படுகின்றன.',
-  'mindmate.diagramContext.purpose.flow_map': 'ஒரு செயல்முறையின் படிகளை வரிசையாக பட்டியலிட ஃப்ளோசார்ட்கள் பயன்படுத்தப்படுகின்றன.',
-  'mindmate.diagramContext.purpose.multi_flow_map': 'ஒரு நிகழ்வின் காரணங்களையும் விளைவுகளையும் பகுப்பாய்வு செய்ய சிக்கலான பாய்வு விளக்கப்படங்கள் பயன்படுத்தப்படுகின்றன.',
-  'mindmate.diagramContext.purpose.bridge_map': 'ஒப்புமைகளின் தொகுப்பைப் பயன்படுத்தி உறவை விளக்க ஒரு பாலம் வரைபடம் பயன்படுத்தப்படுகிறது.',
-  'mindmate.diagramContext.purpose.concept_map': 'கருத்து வரைபடங்கள் கருத்துக்கள் மற்றும் கருத்துகளுக்கு இடையிலான உறவுகளை அறிவு கட்டமைப்புகளாக ஒழுங்கமைக்கப் பயன்படுகின்றன.',
-  'mindmate.diagramContext.purpose.mindmap': 'மையத் தலைப்பிலிருந்து வெளிப்புறமாக விரிவடைய மன வரைபடங்கள் பயன்படுத்தப்படுகின்றன.',
+  'mindmate.diagramContext.purpose.circle_map':
+    'வட்ட வரைபடங்கள் மையச் சொல்லைச் சுற்றி தொடர்புகளை உருவாக்கப் பயன்படுகின்றன.',
+  'mindmate.diagramContext.purpose.bubble_map':
+    'ஒரு பொருளின் பண்புகளை விவரிக்க குமிழி விளக்கப்படங்கள் பயன்படுத்தப்படுகின்றன.',
+  'mindmate.diagramContext.purpose.double_bubble_map':
+    'இரண்டு விஷயங்களுக்கு இடையே உள்ள ஒற்றுமைகள் மற்றும் வேறுபாடுகளை ஒப்பிடுவதற்கு இரட்டை குமிழி விளக்கப்படங்கள் பயன்படுத்தப்படுகின்றன.',
+  'mindmate.diagramContext.purpose.tree_map':
+    'ஒரு அளவுகோலின் படி பொருட்களை வகைப்படுத்த மர வரைபடங்கள் பயன்படுத்தப்படுகின்றன.',
+  'mindmate.diagramContext.purpose.brace_map':
+    'அடைப்புக்குறி வரைபடங்கள் முழுவதையும் அதன் கூறு பகுதிகளாக உடைக்கப் பயன்படுகின்றன.',
+  'mindmate.diagramContext.purpose.flow_map':
+    'ஒரு செயல்முறையின் படிகளை வரிசையாக பட்டியலிட ஃப்ளோசார்ட்கள் பயன்படுத்தப்படுகின்றன.',
+  'mindmate.diagramContext.purpose.multi_flow_map':
+    'ஒரு நிகழ்வின் காரணங்களையும் விளைவுகளையும் பகுப்பாய்வு செய்ய சிக்கலான பாய்வு விளக்கப்படங்கள் பயன்படுத்தப்படுகின்றன.',
+  'mindmate.diagramContext.purpose.bridge_map':
+    'ஒப்புமைகளின் தொகுப்பைப் பயன்படுத்தி உறவை விளக்க ஒரு பாலம் வரைபடம் பயன்படுத்தப்படுகிறது.',
+  'mindmate.diagramContext.purpose.concept_map':
+    'கருத்து வரைபடங்கள் கருத்துக்கள் மற்றும் கருத்துகளுக்கு இடையிலான உறவுகளை அறிவு கட்டமைப்புகளாக ஒழுங்கமைக்கப் பயன்படுகின்றன.',
+  'mindmate.diagramContext.purpose.mindmap':
+    'மையத் தலைப்பிலிருந்து வெளிப்புறமாக விரிவடைய மன வரைபடங்கள் பயன்படுத்தப்படுகின்றன.',
   'mindmate.diagramContext.field.center': 'மைய வார்த்தை: {text}',
   'mindmate.diagramContext.field.topic': 'தலைப்பு: {text}',
   'mindmate.diagramContext.field.whole': 'ஒட்டுமொத்த: {text}',
@@ -160,13 +192,17 @@ export default {
   'mindmate.openInCanvas': 'கேன்வாஸில் திருத்தவும்',
   'mindmate.openCanvasFailed': 'கேன்வாஸில் வரைபடத்தைத் திறக்க முடியவில்லை.',
   'mindmate.openCanvasLoginRequired': 'வரைபடத்தை கேன்வாஸில் திறப்பதற்கு முன் முதலில் உள்நுழையவும்.',
-  'mindmate.openCanvasNoLibraryId': 'வரைபடம் கேலரியில் சேமிக்கப்படவில்லை. முதலில் உள்நுழைந்து மீண்டும் முயற்சிக்கவும்.',
-  'mindmate.openCanvasSaveRetry': 'வரைபடத்தை கேலரியில் தானாகச் சேமிக்க முடியவில்லை. தயவுசெய்து மீண்டும் உருவாக்குங்கள்; அது இன்னும் தோல்வியுற்றால், தயவுசெய்து நிர்வாகியைத் தொடர்பு கொள்ளவும்.',
+  'mindmate.openCanvasNoLibraryId':
+    'வரைபடம் கேலரியில் சேமிக்கப்படவில்லை. முதலில் உள்நுழைந்து மீண்டும் முயற்சிக்கவும்.',
+  'mindmate.openCanvasSaveRetry':
+    'வரைபடத்தை கேலரியில் தானாகச் சேமிக்க முடியவில்லை. தயவுசெய்து மீண்டும் உருவாக்குங்கள்; அது இன்னும் தோல்வியுற்றால், தயவுசெய்து நிர்வாகியைத் தொடர்பு கொள்ளவும்.',
   'mindmate.openCanvasSwitchTitle': 'வரைபடத்தை மாற்றவும்',
-  'mindmate.openCanvasSwitchBody': '"{target}" ஐ கேன்வாஸில் திறக்கவா? தற்போதைய கேன்வாஸ் "{current}". தற்போதைய கேன்வாஸில் சேமிக்கப்படாத மாற்றங்கள் இழக்கப்படலாம்.',
+  'mindmate.openCanvasSwitchBody':
+    '"{target}" ஐ கேன்வாஸில் திறக்கவா? தற்போதைய கேன்வாஸ் "{current}". தற்போதைய கேன்வாஸில் சேமிக்கப்படாத மாற்றங்கள் இழக்கப்படலாம்.',
   'mindmate.openCanvasSwitchOk': 'திற',
   'mindmate.diagramLibraryFull': 'கேலரி நிரம்பியுள்ளது, பழைய படங்களை நீக்கிவிட்டு மீண்டும் முயற்சிக்கவும்.',
-  'mindmate.diagramPreviewExpired': 'உலாவி தற்காலிக சேமிப்பில் இருந்து தற்காலிக மாதிரிக்காட்சி படம் அழிக்கப்பட்டது. வரைபடத்தைத் திறக்க, இந்த அறிவிப்பைக் கிளிக் செய்யவும் அல்லது கீழே உள்ள "கேன்வாஸில் திருத்து" என்பதைக் கிளிக் செய்யவும்.',
+  'mindmate.diagramPreviewExpired':
+    'உலாவி தற்காலிக சேமிப்பில் இருந்து தற்காலிக மாதிரிக்காட்சி படம் அழிக்கப்பட்டது. வரைபடத்தைத் திறக்க, இந்த அறிவிப்பைக் கிளிக் செய்யவும் அல்லது கீழே உள்ள "கேன்வாஸில் திருத்து" என்பதைக் கிளிக் செய்யவும்.',
   'mindmate.tooltip.copy': 'நகல்',
   'mindmate.tooltip.dislike': 'படி',
   'mindmate.tooltip.edit': 'திருத்தவும்',
@@ -175,13 +211,17 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'பங்கு',
   'mindmate.exportWordTemplate': 'வேர்ட் டெம்ப்ளேட்டை ஏற்றுமதி செய்யவும்',
-  'mindmate.tooltip.exportWordTemplate': 'பெய்ஜிங் நார்மல் யுனிவர்சிட்டி சிந்தனை மேம்பாட்டு வகுப்பறை கற்பித்தல் வடிவமைப்பு டெம்ப்ளேட்டின் படி ஏற்றுமதி செய்யவும்',
+  'mindmate.tooltip.exportWordTemplate':
+    'பெய்ஜிங் நார்மல் யுனிவர்சிட்டி சிந்தனை மேம்பாட்டு வகுப்பறை கற்பித்தல் வடிவமைப்பு டெம்ப்ளேட்டின் படி ஏற்றுமதி செய்யவும்',
   'mindmate.exportWordTemplateOk': 'அறிவுறுத்தல் வடிவமைப்பு வார்த்தை ஏற்றுமதி செய்யப்பட்டது',
-  'mindmate.exportWordTemplateStarted': 'அறிவுறுத்தல் வடிவமைப்பு வார்த்தை உருவாக்கப்படுகிறது மற்றும் முடிந்ததும் தானாகவே பதிவிறக்கப்படும் (நீங்கள் இந்தப் பக்கத்தை விட்டு வெளியேறலாம்)',
+  'mindmate.exportWordTemplateStarted':
+    'அறிவுறுத்தல் வடிவமைப்பு வார்த்தை உருவாக்கப்படுகிறது மற்றும் முடிந்ததும் தானாகவே பதிவிறக்கப்படும் (நீங்கள் இந்தப் பக்கத்தை விட்டு வெளியேறலாம்)',
   'mindmate.exportWordTemplateFail': 'Word டெம்ப்ளேட்டை ஏற்றுமதி செய்ய முடியவில்லை, மீண்டும் முயற்சிக்கவும்',
   'mindmate.exportWordTemplateFailNotFlagged': 'இந்த பதிலை Word டெம்ப்ளேட்டாக ஏற்றுமதி செய்ய முடியாது',
-  'mindmate.exportWordTemplateFailTooLarge': 'அறிவுறுத்தல் வடிவமைப்பு உள்ளடக்கம் மிக நீளமாக உள்ளது மற்றும் ஏற்றுமதி செய்ய முடியாது',
-  'mindmate.exportWordTemplateFailNetwork': 'நெட்வொர்க் அசாதாரணம், வேர்ட் பதிவிறக்கம் முடியவில்லை, மீண்டும் முயற்சிக்கவும்',
+  'mindmate.exportWordTemplateFailTooLarge':
+    'அறிவுறுத்தல் வடிவமைப்பு உள்ளடக்கம் மிக நீளமாக உள்ளது மற்றும் ஏற்றுமதி செய்ய முடியாது',
+  'mindmate.exportWordTemplateFailNetwork':
+    'நெட்வொர்க் அசாதாரணம், வேர்ட் பதிவிறக்கம் முடியவில்லை, மீண்டும் முயற்சிக்கவும்',
   'mindmate.exportWordTemplateFailServer': 'சேவையகம் Word ஐ உருவாக்கத் தவறிவிட்டது, பிறகு முயற்சிக்கவும்.',
   'mindmate.convertToDocument': 'ஆவணமாக மாற்றவும்',
   'mindmate.tooltip.convertToDocument': 'இந்த பதிலை Word ஆக சேமித்து, ஆராய்ச்சி தயாரிப்புகளில் சேர்க்கவும்',
@@ -191,8 +231,10 @@ export default {
   'mindmate.greetAfternoon': 'நல்ல மதியம், ஆசிரியர் {name}',
   'mindmate.greetEvening': 'மாலை வணக்கம், ஆசிரியர் {name}',
   'mindmate.welcomeLead': 'நான் {agentName}, உங்கள் சிந்தனை கற்பித்தல் மற்றும் ஆராய்ச்சி பங்குதாரர்',
-  'mindmate.welcome': '{username} வணக்கம், நான் {agentName}, உங்கள் சிந்தனை கற்பித்தல் மற்றும் ஆராய்ச்சி பங்குதாரர்',
-  'mindmate.welcomeSubtitle': 'AI மெய்நிகர் கற்பித்தல் மற்றும் ஆராய்ச்சி உதவி தளம் எந்த நேரத்திலும் எங்கும் சிந்திக்கத் தூண்டுகிறது',
+  'mindmate.welcome':
+    '{username} வணக்கம், நான் {agentName}, உங்கள் சிந்தனை கற்பித்தல் மற்றும் ஆராய்ச்சி பங்குதாரர்',
+  'mindmate.welcomeSubtitle':
+    'AI மெய்நிகர் கற்பித்தல் மற்றும் ஆராய்ச்சி உதவி தளம் எந்த நேரத்திலும் எங்கும் சிந்திக்கத் தூண்டுகிறது',
   'aiBrainstorm.bridgeAnalogy': 'ஒப்புமை வார்த்தைகள்',
   'aiBrainstorm.bridgeSource': 'அசல் வார்த்தை',
   'aiBrainstorm.cancel': 'ரத்து செய்',
@@ -209,9 +251,12 @@ export default {
   'aiBrainstorm.finish': 'முடிக்கவும்',
   'aiBrainstorm.generatingIdeas': 'யோசனைகளை உருவாக்குகிறது...',
   'aiBrainstorm.generatingProgress': 'உருவாக்குகிறது... {count} பெறப்பட்டது',
-  'aiBrainstorm.helpDimension': '1 பரிமாணத்தை மட்டுமே தேர்ந்தெடுக்க முடியும், தொடர "அடுத்து" என்பதைக் கிளிக் செய்யவும்.',
-  'aiBrainstorm.helpFinish': 'முனையைத் தேர்ந்தெடுக்க கிளிக் செய்யவும். தேர்வு முடிந்ததும், அதை ஐகானில் சேர்க்க கீழே உள்ள "பினிஷ்" என்பதைக் கிளிக் செய்யவும்.',
-  'aiBrainstorm.helpNext': 'அடுத்த கட்ட முனையை உருவாக்க முனையைத் தேர்ந்தெடுத்து "அடுத்து" என்பதைக் கிளிக் செய்யவும்.',
+  'aiBrainstorm.helpDimension':
+    '1 பரிமாணத்தை மட்டுமே தேர்ந்தெடுக்க முடியும், தொடர "அடுத்து" என்பதைக் கிளிக் செய்யவும்.',
+  'aiBrainstorm.helpFinish':
+    'முனையைத் தேர்ந்தெடுக்க கிளிக் செய்யவும். தேர்வு முடிந்ததும், அதை ஐகானில் சேர்க்க கீழே உள்ள "பினிஷ்" என்பதைக் கிளிக் செய்யவும்.',
+  'aiBrainstorm.helpNext':
+    'அடுத்த கட்ட முனையை உருவாக்க முனையைத் தேர்ந்தெடுத்து "அடுத்து" என்பதைக் கிளிக் செய்யவும்.',
   'aiBrainstorm.history.replaceAddNodes': 'முனைகளை மாற்றவும்/சேர்க்கவும்',
   'aiBrainstorm.loadMore': 'மேலும் ஏற்றவும்',
   'aiBrainstorm.next': 'அடுத்த படி',
@@ -268,7 +313,8 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'மன வரைபடம்',
   'rootConceptModal.addBranchAria': 'கிளை சேர்க்க',
   'rootConceptModal.addBranchTooltip': 'அறிவுக் கிளையைச் சேர்க்கவும் (ஏற்கனவே உள்ளவற்றை மீண்டும் செய்ய வேண்டாம்)',
-  'rootConceptModal.helpFooter': 'ஒவ்வொரு தாவலும் ஒரு அறிவுக் கிளைக்கு ஒத்திருக்கிறது; கான்செப்ட்களை ரூட் கான்செப்ட்கள் மற்றும் வரைபடத்தில் உள்ள மற்ற கிளைகளுடன் குறுக்கு இணைக்கலாம். அதை கேன்வாஸுக்கு இழுப்பது தானாகவே ரூட் கான்செப்டுடன் இணைக்கப்படும்.',
+  'rootConceptModal.helpFooter':
+    'ஒவ்வொரு தாவலும் ஒரு அறிவுக் கிளைக்கு ஒத்திருக்கிறது; கான்செப்ட்களை ரூட் கான்செப்ட்கள் மற்றும் வரைபடத்தில் உள்ள மற்ற கிளைகளுடன் குறுக்கு இணைக்கலாம். அதை கேன்வாஸுக்கு இழுப்பது தானாகவே ரூட் கான்செப்டுடன் இணைக்கப்படும்.',
   'rootConceptModal.splittingLoading': 'அறிவைப் பிரித்து கருத்துக்களை உருவாக்குதல்...',
   'rootConceptModal.tabTitleRoot': 'மூல கருத்து: {text}',
   'rootConceptModal.title': 'மூல கருத்து',
@@ -278,7 +324,8 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'வளாகத்தில் நடைபெறும் கருத்தரங்கில் சேரவும்',
   'mindmate.collabJoinPublicSeminar': 'பொது கருத்தரங்கில் சேரவும்',
   'mindmate.collabStartSession': 'கருத்தரங்கைத் தொடங்குங்கள்',
-  'mindmate.collabStartSessionHint': 'வரலாற்று உரையாடல்களில் ஒன்றைத் தேர்ந்தெடுத்து, வளாகம் அல்லது பொதுப் பகுதிகளுக்கு இடையே தேர்வு செய்யவும்.',
+  'mindmate.collabStartSessionHint':
+    'வரலாற்று உரையாடல்களில் ஒன்றைத் தேர்ந்தெடுத்து, வளாகம் அல்லது பொதுப் பகுதிகளுக்கு இடையே தேர்வு செய்யவும்.',
   'mindmate.collabStartSessionScope': 'கருத்தரங்கு நோக்கம்',
   'mindmate.collabStartSessionOrg': 'வளாகத்தில்',
   'mindmate.collabStartSessionPublic': 'பொது',
@@ -288,7 +335,8 @@ export default {
   'mindmate.collabLaunchOrg': 'வளாகத்தில் கற்பித்தல் மற்றும் ஆராய்ச்சிக் கூட்டத்தைத் தொடங்கினார்',
   'mindmate.collabLaunchNetwork': 'பொது கற்பித்தல் மற்றும் ஆராய்ச்சி மாநாட்டைத் தொடங்கவும்',
   'mindmate.collabLaunchTooltip': 'கற்பித்தல் மற்றும் ஆராய்ச்சி கூட்டத்தைத் தொடங்கவும்',
-  'mindmate.collabLaunchHistoryHint': 'தற்போதைய உரையாடல் குழு அரட்டை வரலாறாகப் பதிவுசெய்யப்பட்டு உறுப்பினர்களுக்குத் தெரியும்.',
+  'mindmate.collabLaunchHistoryHint':
+    'தற்போதைய உரையாடல் குழு அரட்டை வரலாறாகப் பதிவுசெய்யப்பட்டு உறுப்பினர்களுக்குத் தெரியும்.',
   'mindmate.collabChatroomBadge': 'கற்பித்தல் மற்றும் ஆராய்ச்சி மாநாட்டு மாதிரி',
   'mindmate.collabSeminarOrg': 'வளாகத்தில் கற்பித்தல் மற்றும் ஆராய்ச்சி கூட்டம்',
   'mindmate.collabSeminarPublic': 'பொது கற்பித்தல் மற்றும் ஆராய்ச்சி சங்கம்',
@@ -308,18 +356,23 @@ export default {
   'mindmate.seminarConsentAgree': 'சேர ஒப்புக்கொள்',
   'mindmate.seminarConsentDecline': 'இன்னும் சேரவில்லை',
   'mindmate.collabPokeSomeone': 'சக ஊழியர்',
-  'mindmate.collabPokeSent': 'நீங்கள் அதைக் கிளிக் செய்தால், மற்ற தரப்பினர் ஆன்லைனில் வரும்போது நினைவூட்டலைப் பெறுவீர்கள்.',
-  'mindmate.collabPokeOffline': 'மற்ற தரப்பினர் தற்போது ஆன்லைனில் இல்லை. நினைவூட்டல் அனுப்ப முயற்சி மேற்கொள்ளப்பட்டுள்ளது.',
+  'mindmate.collabPokeSent':
+    'நீங்கள் அதைக் கிளிக் செய்தால், மற்ற தரப்பினர் ஆன்லைனில் வரும்போது நினைவூட்டலைப் பெறுவீர்கள்.',
+  'mindmate.collabPokeOffline':
+    'மற்ற தரப்பினர் தற்போது ஆன்லைனில் இல்லை. நினைவூட்டல் அனுப்ப முயற்சி மேற்கொள்ளப்பட்டுள்ளது.',
   'mindmate.collabPokeFailed': 'குத்த முடியவில்லை, பிறகு முயற்சிக்கவும்',
-  'mindmate.collabInputPlaceholder': 'ஒரு செய்தியை அனுப்பவும் அல்லது {\'@\'}MindMate ஐப் பயன்படுத்தி AI யிடம் கேள்வி கேட்கவும்…',
+  'mindmate.collabInputPlaceholder':
+    "ஒரு செய்தியை அனுப்பவும் அல்லது {'@'}MindMate ஐப் பயன்படுத்தி AI யிடம் கேள்வி கேட்கவும்…",
   'mindmate.collabRecipientTabsLabel': 'செய்தி பொருள்',
   'mindmate.collabRecipientAll': 'அனைவரும்',
   'mindmate.collabInputPlaceholderMindmate': 'AI கேள்விகளைக் கேளுங்கள்…',
   'mindmate.collabInputPlaceholderAll': 'செய்தியை அனுப்பு, ஆசிரியர்களுக்கு மட்டுமே தெரியும்...',
-  'mindmate.collabInputPlaceholderSeminar': 'ஒரு செய்தியை அனுப்பவும் அல்லது {\'@\'}{agentName}',
-  'mindmate.collabInputHint': 'சாதாரண செய்திகள் ஆசிரியர்களுக்கு மட்டுமே தெரியும்; {\'@\'}MindMate AI பதில்களைத் தூண்டும் (அதே உரையாடல் சூழல்)',
+  'mindmate.collabInputPlaceholderSeminar': "ஒரு செய்தியை அனுப்பவும் அல்லது {'@'}{agentName}",
+  'mindmate.collabInputHint':
+    "சாதாரண செய்திகள் ஆசிரியர்களுக்கு மட்டுமே தெரியும்; {'@'}MindMate AI பதில்களைத் தூண்டும் (அதே உரையாடல் சூழல்)",
   'mindmate.collabSharedPanelTitle': 'கற்பித்தல் மற்றும் ஆராய்ச்சி சங்கத்தில் சேரவும்',
-  'mindmate.collabSharedCodeHint': 'மற்ற தரப்பினரின் MindMate கருத்தரங்கில் சேர அழைப்பிதழ் குறியீட்டை (xxx-xxx) உள்ளிடவும்.',
+  'mindmate.collabSharedCodeHint':
+    'மற்ற தரப்பினரின் MindMate கருத்தரங்கில் சேர அழைப்பிதழ் குறியீட்டை (xxx-xxx) உள்ளிடவும்.',
   'mindmate.collabStartOrg': 'வளாகத்தில் அறையைத் தொடங்கவும்',
   'mindmate.collabStartNetwork': 'அழைப்பிதழ் குறியீடுகளைத் தொடங்கி பகிரவும்',
   'mindmate.collabJoinByCode': 'பகிரப்பட்ட MindMate அறையில் சேர, 6 இலக்க அழைப்புக் குறியீட்டை உள்ளிடவும்.',
@@ -352,7 +405,8 @@ export default {
   'mindmate.collabConnectionLost': 'கருத்தரங்கிற்கான இணைப்பு துண்டிக்கப்பட்டது',
   'mindmate.collabConnectionClosed': 'இணைப்பு மூடப்பட்டது',
   'mindmate.collabConnectionClosedReason': 'கருத்தரங்கு இணைப்பு மூடப்பட்டது: {reason}',
-  'mindmate.collabReconnectFailed': 'கருத்தரங்கில் மீண்டும் இணைக்க முடியவில்லை, பக்கத்தைப் புதுப்பித்து மீண்டும் முயற்சிக்கவும்',
+  'mindmate.collabReconnectFailed':
+    'கருத்தரங்கில் மீண்டும் இணைக்க முடியவில்லை, பக்கத்தைப் புதுப்பித்து மீண்டும் முயற்சிக்கவும்',
   'mindmate.collabErrorRoomClosed': 'கருத்தரங்கு முடிந்து செய்தி அனுப்பப்படவில்லை',
   'mindmate.collabErrorRateLimit': 'மிக விரைவாக அனுப்பப்பட்டது, பிறகு முயற்சிக்கவும்',
   'mindmate.collabErrorContentTooLong': 'செய்தி மிக நீளமாக உள்ளது, அதைச் சுருக்கி மீண்டும் முயற்சிக்கவும்.',
@@ -377,7 +431,8 @@ export default {
   'mindmate.collabSavedRenamed': 'மறுபெயரிடப்பட்டது',
   'mindmate.collabSavedRenameFailed': 'மறுபெயரிட முடியவில்லை, பிறகு முயற்சிக்கவும்',
   'mindmate.collabSavedDeleteTitle': 'கருத்தரங்கை நீக்கு',
-  'mindmate.collabSavedDeleteConfirm': 'இந்தக் கருத்தரங்கை நிச்சயமாக நீக்க விரும்புகிறீர்களா? இந்தச் செயலைச் செயல்தவிர்க்க முடியாது.',
+  'mindmate.collabSavedDeleteConfirm':
+    'இந்தக் கருத்தரங்கை நிச்சயமாக நீக்க விரும்புகிறீர்களா? இந்தச் செயலைச் செயல்தவிர்க்க முடியாது.',
   'mindmate.collabSavedDeleted': 'நீக்கப்பட்டது',
   'mindmate.collabSavedDeleteFailed': 'நீக்குவது தோல்வியடைந்தது, பிறகு முயற்சிக்கவும்',
   'mindmate.collabSavedPinFailed': 'பின்னைப் புதுப்பிக்க முடியவில்லை, பிறகு முயற்சிக்கவும்.',
@@ -388,7 +443,9 @@ export default {
   'mindmate.home.modeDialogue': 'உரையாடலைத் தொடங்குங்கள்',
   'mindmate.home.modeSeminar': 'குழு அரட்டை விவாதம்',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
-  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.home.seminarDemoShortLabel': 'Demo',
+  'mindmate.seminarDemo.readonly':
+    'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'கருத்தரங்கு தலைப்பை உள்ளிடவும்',
   'mindmate.home.seminarSuggestLabel': 'நீங்கள் இப்படி ஆரம்பிக்கலாம்:',
   'mindmate.home.seminarSuggestStart': 'வளாகத்தில் கற்பித்தல் மற்றும் ஆராய்ச்சியைத் தொடங்கவும்',
@@ -414,8 +471,10 @@ export default {
   'mindmate.home.brief.participants': 'பங்கேற்பாளர்கள்',
   'mindmate.home.brief.visibilityOrg': 'வளாகத்தில் கற்பித்தல் மற்றும் ஆராய்ச்சி',
   'mindmate.home.brief.visibilityNetwork': 'குறுக்கு பள்ளி கற்பித்தல் மற்றும் ஆராய்ச்சி',
-  'mindmate.home.brief.orgHint': 'பள்ளி உறுப்பினர்கள் ஒப்புக்கொள்ள தேவையில்லை. இயக்கப்பட்டதும், அவை ஒருவருக்கொருவர் வரலாற்றுக் கற்பித்தல் மற்றும் ஆராய்ச்சியில் நேரடியாகத் தோன்றும்.',
-  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint':
+    'பள்ளி உறுப்பினர்கள் ஒப்புக்கொள்ள தேவையில்லை. இயக்கப்பட்டதும், அவை ஒருவருக்கொருவர் வரலாற்றுக் கற்பித்தல் மற்றும் ஆராய்ச்சியில் நேரடியாகத் தோன்றும்.',
+  'mindmate.home.brief.networkHint':
+    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'இன்னும் பங்கு ஒதுக்கப்படவில்லை',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'பொருந்தக்கூடிய நபர்கள் இல்லை',
@@ -434,19 +493,25 @@ export default {
   'mindmate.home.brief.orgSearch': 'தேடல் அமைப்பு',
   'mindmate.home.brief.orgSelectAll': 'அனைத்தையும் தேர்ந்தெடுக்கவும்',
   'mindmate.home.brief.orgClearAll': 'தெளிவு',
-  'mindmate.home.brief.orgInviteHint': 'மற்ற நிறுவனங்களைத் திரையிட்டு, ஆசிரியர் அழைப்புப் பெட்டியைச் சரிபார்த்து, மற்ற தரப்பினர் ஒப்புக்கொண்ட பிறகு சேரவும்.',
+  'mindmate.home.brief.orgInviteHint':
+    'மற்ற நிறுவனங்களைத் திரையிட்டு, ஆசிரியர் அழைப்புப் பெட்டியைச் சரிபார்த்து, மற்ற தரப்பினர் ஒப்புக்கொண்ட பிறகு சேரவும்.',
   'mindmate.home.brief.orgListEmpty': 'வடிகட்டுவதற்கு தற்போது எந்த நிறுவனமும் இல்லை, பிறகு முயற்சிக்கவும்.',
-  'mindmate.home.brief.phoneInviteHint': 'அழைப்பிதழைத் தேடிப் பார்க்க, மற்ற தரப்பினரின் பதிவுசெய்யப்பட்ட மொபைல் எண்ணை உள்ளிடவும். மற்ற தரப்பினரும் சேர ஒப்புக்கொள்கிறார்கள்.',
-  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.phoneInviteHint':
+    'அழைப்பிதழைத் தேடிப் பார்க்க, மற்ற தரப்பினரின் பதிவுசெய்யப்பட்ட மொபைல் எண்ணை உள்ளிடவும். மற்ற தரப்பினரும் சேர ஒப்புக்கொள்கிறார்கள்.',
+  'mindmate.home.brief.inviteCodeHint':
+    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'அழைப்பிதழ் குறியீட்டை உருவாக்கவும்',
   'mindmate.home.brief.inviteCodeRefresh': 'இன்னொன்றை மாற்றவும்',
   'mindmate.home.brief.inviteCopyMessage': 'அழைப்பிதழ் உரையை நகலெடுக்கவும்',
-  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText':
+    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'அழைப்பு உரை நகலெடுக்கப்பட்டது',
-  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart':
+    'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'உறுப்பினர்களைத் தேர்ந்தெடுக்கவும்',
   'mindmate.home.brief.memberSelected': '{count} selected',
-  'mindmate.home.brief.memberSelectedEmpty': 'நீங்கள் அழைக்க விரும்பும் உறுப்பினர்களை இடமிருந்து தேர்ந்தெடுக்கவும்',
+  'mindmate.home.brief.memberSelectedEmpty':
+    'நீங்கள் அழைக்க விரும்பும் உறுப்பினர்களை இடமிருந்து தேர்ந்தெடுக்கவும்',
   'mindmate.home.brief.memberYou': 'ஐ',
   'mindmate.home.brief.phonePlaceholder': 'உங்கள் 11 இலக்க மொபைல் எண்ணை உள்ளிடவும்',
   'mindmate.home.brief.phoneSearch': 'கண்டுபிடி',
@@ -460,7 +525,8 @@ export default {
   'mindmate.home.brief.roleAssign': 'பங்கு ஒதுக்கீடு',
   'mindmate.home.brief.role.leader': 'குழு தலைவர்',
   'mindmate.home.brief.transferLeaderTitle': 'குழுத் தலைவரை மாற்றவும்',
-  'mindmate.home.brief.transferLeaderConfirm': 'குழுத் தலைவரை "{name}"க்கு மாற்றுவதை உறுதிப்படுத்தவா? பரிமாற்றத்திற்குப் பிறகு, கருத்தரங்குகளை முடிப்பதற்கும், பாத்திரங்களை மாற்றுவதற்கும், உறுப்பினர்களை அகற்றுவதற்கும் நீங்கள் உரிமைகளை இழப்பீர்கள்.',
+  'mindmate.home.brief.transferLeaderConfirm':
+    'குழுத் தலைவரை "{name}"க்கு மாற்றுவதை உறுதிப்படுத்தவா? பரிமாற்றத்திற்குப் பிறகு, கருத்தரங்குகளை முடிப்பதற்கும், பாத்திரங்களை மாற்றுவதற்கும், உறுப்பினர்களை அகற்றுவதற்கும் நீங்கள் உரிமைகளை இழப்பீர்கள்.',
   'mindmate.home.brief.role.leadPrep': 'முக்கிய காப்பு நபர்',
   'mindmate.home.brief.role.coPrep': 'ஆதரவாளர்',
   'mindmate.home.brief.role.expert': 'நிபுணர்',
@@ -475,7 +541,8 @@ export default {
   'mindmate.home.brief.resources': 'வள தயாரிப்பு',
   'mindmate.home.brief.optional': 'விருப்பமானது',
   'mindmate.home.brief.more': 'மேலும் அமைப்புகள்',
-  'mindmate.home.brief.resourceHint': 'கற்பித்தல் பொருட்கள், தத்துவார்த்த பொருட்கள், வழக்குப் பொருட்கள் போன்ற ஆவணங்கள் அல்லது படங்களை நீங்கள் பதிவேற்றலாம்.',
+  'mindmate.home.brief.resourceHint':
+    'கற்பித்தல் பொருட்கள், தத்துவார்த்த பொருட்கள், வழக்குப் பொருட்கள் போன்ற ஆவணங்கள் அல்லது படங்களை நீங்கள் பதிவேற்றலாம்.',
   'mindmate.home.brief.upload': 'கோப்புகளைப் பதிவேற்றவும்',
   'mindmate.home.brief.skipResources': 'இன்னும் பதிவேற்றவில்லை',
   'mindmate.home.brief.open': 'கற்பித்தல் மற்றும் ஆராய்ச்சியைத் தொடங்குங்கள்',
@@ -484,11 +551,13 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'முதலில் நிரப்பவும்: {parts}',
   'mindmate.home.memberDialogTitle': 'பங்கேற்கும் ஆசிரியர்களைத் தேர்ந்தெடுக்கவும்',
-  'mindmate.home.memberDialogHint': 'சக ஊழியர்களைத் தேர்ந்தெடுத்த பிறகு, ஒரு கற்பித்தல் மற்றும் ஆராய்ச்சி குழுவை உருவாக்கி, இந்த வளாகக் கருத்தரங்கில் பங்கேற்க அவர்களை அழைக்கவும்.',
+  'mindmate.home.memberDialogHint':
+    'சக ஊழியர்களைத் தேர்ந்தெடுத்த பிறகு, ஒரு கற்பித்தல் மற்றும் ஆராய்ச்சி குழுவை உருவாக்கி, இந்த வளாகக் கருத்தரங்கில் பங்கேற்க அவர்களை அழைக்கவும்.',
   'mindmate.home.memberDialogConfirm': 'ஒரு கற்பித்தல் மற்றும் ஆராய்ச்சி குழுவை உருவாக்குங்கள்',
   'mindmate.home.memberDialogEmpty': 'அழைக்க சக ஊழியர்கள் இல்லை',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint':
+    'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'சேர்',
   'mindmate.home.groupInfo': 'குழு தகவல்',
   'mindmate.taskPane.members': 'உறுப்பினர்',
@@ -499,7 +568,8 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'உறுப்பினர்களைத் தேடுங்கள்',
   'mindmate.highlights.title': 'குழுவின் சாராம்சம்',
-  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint':
+    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'இன்னும் குழு சாரம் இல்லை',
   'mindmate.highlights.pin': 'சாரமாக அமைக்கவும்',
   'mindmate.highlights.added': 'ஏற்கனவே குழு சாரத்தில் சேர்ந்துள்ளார்',
@@ -509,7 +579,8 @@ export default {
   'mindmate.highlights.filterMine': 'நான் {n} அமைத்தேன்',
   'mindmate.highlights.locate': 'அரட்டை இருப்பிடத்தைக் கண்டறியவும்',
   'mindmate.highlights.createdBy': '· {name} இலிருந்து உருவாக்கப்பட்டது',
-  'mindmate.highlights.removeHint': 'குழு உரிமையாளர்கள் மற்றும் கற்பித்தல் மற்றும் ஆராய்ச்சி நிர்வாகிகள் மட்டுமே அத்தியாவசிய செய்திகளை அகற்ற முடியும்',
+  'mindmate.highlights.removeHint':
+    'குழு உரிமையாளர்கள் மற்றும் கற்பித்தல் மற்றும் ஆராய்ச்சி நிர்வாகிகள் மட்டுமே அத்தியாவசிய செய்திகளை அகற்ற முடியும்',
   'mindmate.highlights.noticeSetOwn': 'உங்கள் செய்தி சிறப்புச் செய்தியாக அமைக்கப்பட்டுள்ளது',
   'mindmate.highlights.noticeSetOther': '{name} இன் செய்தி சிறப்பம்சமாக அமைக்கப்பட்டுள்ளது',
   'mindmate.highlights.noticeCancelOwn': 'உங்கள் ஹைலைட் செய்தி ரத்துசெய்யப்பட்டது.',
@@ -524,13 +595,15 @@ export default {
   'mindmate.home.renameSeminarSaved': 'கற்பித்தல் மற்றும் ஆராய்ச்சி சங்கத்தின் பெயர் புதுப்பிக்கப்பட்டது',
   'mindmate.home.renameSeminarFailed': 'கற்பித்தல் கருத்தரங்கின் பெயரை புதுப்பிக்க முடியவில்லை',
   'mindmate.home.inviteDialogTitle': 'கருத்தரங்கில் சேர அழைக்கவும்',
-  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint':
+    'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'அழைப்பிதழ் இணைப்பை நகலெடுக்கவும்',
   'mindmate.home.inviteCopyCode': 'அழைப்பிதழ் குறியீட்டை நகலெடுக்கவும்',
   'mindmate.home.inviteCopied': 'அழைப்பிதழ் இணைப்பு நகலெடுக்கப்பட்டது',
   'mindmate.home.inviteCodeCopied': 'அழைப்புக் குறியீடு நகலெடுக்கப்பட்டது',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint': 'இந்தக் கருத்தரங்கிற்குப் பகிரப்பட்ட பின்னணிப் பொருட்களைப் பதிவேற்றவும், இதனால் அறையில் உள்ள அனைவரும் அவற்றைப் பார்க்க முடியும்.',
+  'mindmate.folder.hint':
+    'இந்தக் கருத்தரங்கிற்குப் பகிரப்பட்ட பின்னணிப் பொருட்களைப் பதிவேற்றவும், இதனால் அறையில் உள்ள அனைவரும் அவற்றைப் பார்க்க முடியும்.',
   'mindmate.folder.upload': 'கோப்புகளைப் பதிவேற்றவும்',
   'mindmate.folder.uploaded': 'பகிரப்பட்ட ஆதாரங்கள் சேர்க்கப்பட்டுள்ளன',
   'mindmate.shelf.archive': 'காப்பகம்',
@@ -546,9 +619,12 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} தயாரிப்பிலிருந்து "{title}" அகற்றப்பட்டது',
   'mindmate.shelf.noticeRemovedResourceOwn': '"{title}" ஐ ஆதாரத்திலிருந்து அகற்றியுள்ளீர்கள்',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} வளத்திலிருந்து "{title}" அகற்றப்பட்டது',
-  'mindmate.seminar.spectatorLead': 'நீங்கள் கவனித்து கற்றுக் கொள்ளுங்கள். நீங்கள் விவாதங்களைப் பார்க்கலாம், பொருட்களைத் திறக்கலாம் மற்றும் பிறரின் படங்களை உங்கள் சொந்த கேன்வாஸில் சேமிக்கலாம்.',
-  'mindmate.seminar.spectatorLimit': 'பேசவோ, பதிலளிக்கவோ, பதிவேற்றவோ, பதிவிறக்கவோ, மேற்கோள் காட்டவோ அல்லது அழைக்கவோ முடியாது.',
-  'mindmate.seminar.spectatorFiles': 'இது பார்வைக்காக திறக்கப்படலாம், ஆனால் பதிவிறக்கவோ அல்லது மாற்றவோ முடியாது.',
+  'mindmate.seminar.spectatorLead':
+    'நீங்கள் கவனித்து கற்றுக் கொள்ளுங்கள். நீங்கள் விவாதங்களைப் பார்க்கலாம், பொருட்களைத் திறக்கலாம் மற்றும் பிறரின் படங்களை உங்கள் சொந்த கேன்வாஸில் சேமிக்கலாம்.',
+  'mindmate.seminar.spectatorLimit':
+    'பேசவோ, பதிலளிக்கவோ, பதிவேற்றவோ, பதிவிறக்கவோ, மேற்கோள் காட்டவோ அல்லது அழைக்கவோ முடியாது.',
+  'mindmate.seminar.spectatorFiles':
+    'இது பார்வைக்காக திறக்கப்படலாம், ஆனால் பதிவிறக்கவோ அல்லது மாற்றவோ முடியாது.',
   'mindmate.highlights.export': 'பங்கு',
   'mindmate.highlights.exportAll': 'அனைத்தையும் பகிரவும்',
   'mindmate.highlights.exportPick': 'பகிர தேர்வு செய்யவும்',
@@ -587,10 +663,12 @@ export default {
   'mindmate.artifacts.diagramFallback': 'MindGraph மைண்ட் கிராஃப் வரைபடம்',
   'mindmate.docViewer.title': 'ஆவண முன்னோட்டம்',
   'mindmate.docViewer.download': 'பதிவிறக்கம்',
-  'mindmate.docViewer.unsupported': 'இந்தக் கோப்பு வடிவம் தற்போது ஆன்லைன் முன்னோட்டத்தை ஆதரிக்கவில்லை, தயவுசெய்து பதிவிறக்கம் செய்து பார்க்கவும்.',
+  'mindmate.docViewer.unsupported':
+    'இந்தக் கோப்பு வடிவம் தற்போது ஆன்லைன் முன்னோட்டத்தை ஆதரிக்கவில்லை, தயவுசெய்து பதிவிறக்கம் செய்து பார்க்கவும்.',
   'mindmate.docViewer.loadFailed': 'கோப்பைத் திறக்க முடியவில்லை',
   'mindmate.docViewer.converting': 'படிப்பதற்கு ஆவணத்தை மாற்றுகிறது...',
-  'mindmate.docViewer.convertFailed': 'ஆவணத்தை மாற்ற முடியவில்லை, பிறகு முயற்சிக்கவும் அல்லது பதிவிறக்கம் செய்து பார்க்கவும்',
+  'mindmate.docViewer.convertFailed':
+    'ஆவணத்தை மாற்ற முடியவில்லை, பிறகு முயற்சிக்கவும் அல்லது பதிவிறக்கம் செய்து பார்க்கவும்',
   'mindmate.docViewer.cite': 'மேற்கோள்',
   'mindmate.docViewer.cited': 'உள்ளீட்டு பெட்டி சேர்க்கப்பட்டுள்ளது மற்றும் அனுப்பும் போது சேர்க்கப்படும்.',
   'mindmate.docViewer.fullscreen': 'முழுத்திரை',
@@ -602,10 +680,12 @@ export default {
   'mindmate.folder.pin': 'மேலே முள்',
   'mindmate.folder.unpin': 'அன்பின்',
   'mindmate.folder.delete': 'நீக்கவும்',
-  'mindmate.folder.deleteConfirm': '"{name}" ஐ நிச்சயமாக நீக்க விரும்புகிறீர்களா? நீக்கிய பிறகு அதை மீட்டெடுக்க முடியாது.',
+  'mindmate.folder.deleteConfirm':
+    '"{name}" ஐ நிச்சயமாக நீக்க விரும்புகிறீர்களா? நீக்கிய பிறகு அதை மீட்டெடுக்க முடியாது.',
   'mindmate.composer.more': 'மேலும்',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint': 'மன வரைபடத்தை உருவாக்குவதற்கான வழிமுறைகளை உள்ளிடவும், அதாவது: இரட்டை குமிழி விளக்கப்படத்துடன் ஒப்பிடுக...',
+  'mindmate.composer.mindgraphHint':
+    'மன வரைபடத்தை உருவாக்குவதற்கான வழிமுறைகளை உள்ளிடவும், அதாவது: இரட்டை குமிழி விளக்கப்படத்துடன் ஒப்பிடுக...',
   'mindmate.composer.mindmateTagHint': 'அடுத்த செய்தி MindMate க்கு அனுப்பப்படும்',
   'mindmate.composer.voice': 'பதிவு நேர்காணல்',
   'mindmate.composer.voiceMessage': 'பேச பிடி',
@@ -618,7 +698,8 @@ export default {
   'mindmate.composer.voiceFailed': 'மைக்ரோஃபோனைப் பயன்படுத்த முடியவில்லை',
   'mindmate.faceChat.title': 'நேருக்கு நேர் கற்பித்தல் மற்றும் ஆராய்ச்சியை ஆஃப்லைனில் பதிவு செய்யவும்',
   'mindmate.faceChat.subtitle': 'பேசும் சக ஊழியர்களைக் கண்டறிந்து நேர்காணல் பதிவுகளைப் பகிரவும்',
-  'mindmate.faceChat.scenes': 'கற்பித்தல் மற்றும் ஆராய்ச்சி குழு கூட்டங்கள், பாடம் தயாரித்தல் கருத்தரங்குகள் மற்றும் விரிவுரை கேட்பதற்கும் மதிப்பீடு செய்வதற்கும் ஏற்றது',
+  'mindmate.faceChat.scenes':
+    'கற்பித்தல் மற்றும் ஆராய்ச்சி குழு கூட்டங்கள், பாடம் தயாரித்தல் கருத்தரங்குகள் மற்றும் விரிவுரை கேட்பதற்கும் மதிப்பீடு செய்வதற்கும் ஏற்றது',
   'mindmate.faceChat.start': 'பதிவைத் தொடங்கு',
   'mindmate.faceChat.generate': 'சுருக்கத்தை உருவாக்கவும்',
   'mindmate.faceChat.saveFailed': 'நேர்காணல் வரலாற்றைச் சேமிக்க முடியவில்லை',
@@ -713,14 +794,16 @@ export default {
   'mindmate.summary.collapse': 'நெருக்கமான',
   'mindmate.summary.share': 'படமாக பகிரவும்',
   'mindmate.summary.kept': 'இந்த இயந்திரத்தில் ஏற்கனவே விடப்பட்டுள்ளது',
-  'mindmate.summary.editHint': 'ஒவ்வொரு நெடுவரிசையையும் தலைமுறைக்குப் பிறகு மாற்றலாம். வழங்கப்பட்ட நிமிடங்களில் வெற்று நெடுவரிசைகள் தோன்றாது.',
+  'mindmate.summary.editHint':
+    'ஒவ்வொரு நெடுவரிசையையும் தலைமுறைக்குப் பிறகு மாற்றலாம். வழங்கப்பட்ட நிமிடங்களில் வெற்று நெடுவரிசைகள் தோன்றாது.',
   'mindmate.summary.pickHint': 'நிமிடங்களில் சேர்க்க வேண்டிய செய்திகளின் வரம்பைத் தேர்ந்தெடுக்கவும்',
   'mindmate.summary.allHint': 'இந்த உரையாடலில் உள்ள அனைத்து செய்திகளையும் சுருக்கவும்',
   'mindmate.summary.sinceHint': 'கடைசி நிமிடத்தில் இருந்து புதிய செய்திகளை மட்டும் ஒருங்கிணைக்கவும்',
   'mindmate.summary.highlightsHint': 'அவசியமானதாகக் குறிக்கப்பட்ட செய்திகளை மட்டும் திரட்டவும்',
   'mindmate.summary.partHint': 'நீங்கள் சேர்க்க விரும்பும் செய்திகளை கைமுறையாக தேர்ந்தெடுக்கவும்',
   'mindmate.summary.previewTitle': 'நிமிட முன்னோட்டம்',
-  'mindmate.summary.previewHint': 'திருத்துவதற்கு ஒவ்வொரு நெடுவரிசையையும் கிளிக் செய்து, மாற்றங்களைச் செய்த பிறகு இலக்கைத் தேர்வுசெய்யலாம்.',
+  'mindmate.summary.previewHint':
+    'திருத்துவதற்கு ஒவ்வொரு நெடுவரிசையையும் கிளிக் செய்து, மாற்றங்களைச் செய்த பிறகு இலக்கைத் தேர்வுசெய்யலாம்.',
   'mindmate.summary.covered': 'கவரேஜ் நேரம்',
   'mindmate.summary.range': 'நோக்கம்',
   'mindmate.summary.edit': 'திருத்தவும்',
@@ -728,7 +811,8 @@ export default {
   'mindmate.summary.quoteCount': 'மொத்த {n} உருப்படிகள்',
   'mindmate.summary.scopeAllCount': 'அனைத்து செய்திகளும் · மொத்தம் {n}',
   'mindmate.summary.scopeSinceCount': 'கடைசி நிமிடத்திலிருந்து · மொத்தம் {n}',
-  'mindmate.summary.scopeHighlightsCount': 'ஏற்கனவே சிறப்பம்சங்களாக அமைக்கப்பட்டுள்ளது · மொத்தம் {n} உருப்படிகள்',
+  'mindmate.summary.scopeHighlightsCount':
+    'ஏற்கனவே சிறப்பம்சங்களாக அமைக்கப்பட்டுள்ளது · மொத்தம் {n} உருப்படிகள்',
   'mindmate.summary.scopePartCount': 'சுயமாகத் தேர்ந்தெடுக்கப்பட்ட செய்திகள் · மொத்தம் {n}',
   'mindmate.summary.ready': 'உருவாக்கியது',
   'mindmate.summary.viewDetail': 'விவரங்களை சரிபார்க்கவும்',
@@ -743,12 +827,15 @@ export default {
   'mindmate.summary.host': 'புரவலன்',
   'mindmate.summary.shareShort': 'பங்கு',
   'mindmate.summary.export': 'ஏற்றுமதி',
-  'mindmate.summary.prompt': 'முடிவுகள், கருத்து வேறுபாடுகள் மற்றும் செய்ய வேண்டியவை உட்பட கீழே உள்ள விவாதக் குறிப்புகளின் அடிப்படையில் உரையாடலின் சுருக்கத்தை எழுதவும். சுருக்க உரை மட்டுமே வெளியீடு ஆகும்.',
+  'mindmate.summary.prompt':
+    'முடிவுகள், கருத்து வேறுபாடுகள் மற்றும் செய்ய வேண்டியவை உட்பட கீழே உள்ள விவாதக் குறிப்புகளின் அடிப்படையில் உரையாடலின் சுருக்கத்தை எழுதவும். சுருக்க உரை மட்டுமே வெளியீடு ஆகும்.',
   'mindmate.composer.summary': 'உரையாடல் சுருக்கம்',
   'mindmate.composer.mindgraphPrompt': 'இந்த விவாதத்தை மன வரைபடத்தில் ஒழுங்கமைக்கவும்.',
-  'mindmate.composer.summaryPrompt': 'தயவு செய்து இதுவரையிலான ஆராய்ச்சியை சுருக்கவும்: முடிவுகள், வேறுபாடுகள் மற்றும் செய்ய வேண்டியவை.',
+  'mindmate.composer.summaryPrompt':
+    'தயவு செய்து இதுவரையிலான ஆராய்ச்சியை சுருக்கவும்: முடிவுகள், வேறுபாடுகள் மற்றும் செய்ய வேண்டியவை.',
   'mindmate.composer.trace': 'ஒத்துழைப்பு தடய பகுப்பாய்வு',
-  'mindmate.composer.tracePrompt': 'இதுவரை நடந்த விவாதத்தின் அடிப்படையில் தயவு செய்து கூட்டுத் தடயப் பகுப்பாய்வைச் செய்யுங்கள்: அனைவரும் எதைப் பகிர்ந்து கொண்டார்கள், எங்கு வேறுபாடுகள் உள்ளன, ஒன்றாகக் கட்டமைக்கப்பட்ட புரிதல்கள் மற்றும் இன்னும் தீர்க்கப்படாத சிக்கல்களைக் குறிக்கவும்.',
+  'mindmate.composer.tracePrompt':
+    'இதுவரை நடந்த விவாதத்தின் அடிப்படையில் தயவு செய்து கூட்டுத் தடயப் பகுப்பாய்வைச் செய்யுங்கள்: அனைவரும் எதைப் பகிர்ந்து கொண்டார்கள், எங்கு வேறுபாடுகள் உள்ளன, ஒன்றாகக் கட்டமைக்கப்பட்ட புரிதல்கள் மற்றும் இன்னும் தீர்க்கப்படாத சிக்கல்களைக் குறிக்கவும்.',
   'mindmate.composer.agents': 'முகவர்',
   'mindmate.composer.plugins': 'செருகுநிரல்',
   'mindmate.group.membersAdded': 'கருத்தரங்கில் பங்கேற்க அழைப்பு விடுக்கப்பட்டுள்ளது',
@@ -773,9 +860,12 @@ export default {
   'nodePalette.finish': 'முடிக்கவும்',
   'nodePalette.generatingIdeas': 'யோசனைகளை உருவாக்குகிறது...',
   'nodePalette.generatingProgress': 'உருவாக்குகிறது... {count} பெறப்பட்டது',
-  'nodePalette.helpDimension': '1 பரிமாணத்தை மட்டுமே தேர்ந்தெடுக்க முடியும், தொடர "அடுத்து" என்பதைக் கிளிக் செய்யவும்.',
-  'nodePalette.helpFinish': 'முனையைத் தேர்ந்தெடுக்க கிளிக் செய்யவும். தேர்வு முடிந்ததும், அதை ஐகானில் சேர்க்க கீழே உள்ள "பினிஷ்" என்பதைக் கிளிக் செய்யவும்.',
-  'nodePalette.helpNext': 'அடுத்த கட்ட முனையை உருவாக்க முனையைத் தேர்ந்தெடுத்து "அடுத்து" என்பதைக் கிளிக் செய்யவும்.',
+  'nodePalette.helpDimension':
+    '1 பரிமாணத்தை மட்டுமே தேர்ந்தெடுக்க முடியும், தொடர "அடுத்து" என்பதைக் கிளிக் செய்யவும்.',
+  'nodePalette.helpFinish':
+    'முனையைத் தேர்ந்தெடுக்க கிளிக் செய்யவும். தேர்வு முடிந்ததும், அதை ஐகானில் சேர்க்க கீழே உள்ள "பினிஷ்" என்பதைக் கிளிக் செய்யவும்.',
+  'nodePalette.helpNext':
+    'அடுத்த கட்ட முனையை உருவாக்க முனையைத் தேர்ந்தெடுத்து "அடுத்து" என்பதைக் கிளிக் செய்யவும்.',
   'nodePalette.history.replaceAddNodes': 'முனைகளை மாற்றவும்/சேர்க்கவும்',
   'nodePalette.loadMore': 'மேலும் ஏற்றவும்',
   'nodePalette.next': 'அடுத்த படி',

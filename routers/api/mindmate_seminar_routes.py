@@ -605,7 +605,7 @@ async def list_my_saved_seminars(
     request: Request,
     current_user: User = Depends(get_current_user),
 ):
-    """List finished seminars the owner saved into their MindMate library."""
+    """List seminars this person hosted or joined, including live rooms."""
     identifier = get_rate_limit_identifier(current_user, request)
     await check_endpoint_rate_limit(
         "mindmate_seminar_library_list",

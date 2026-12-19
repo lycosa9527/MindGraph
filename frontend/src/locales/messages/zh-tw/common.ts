@@ -94,6 +94,7 @@ export default {
   'meta.pageTitle.learningSpace': '學習空間',
   'meta.pageTitle.clipTeaching': '切片式教學',
   'meta.pageTitle.library': '圖書館',
+  'meta.pageTitle.myLibrary': '我的成果庫',
   'meta.pageTitle.libraryBookmark': '書籤',
   'meta.pageTitle.libraryViewer': '閱讀',
   'meta.pageTitle.login': '登錄',

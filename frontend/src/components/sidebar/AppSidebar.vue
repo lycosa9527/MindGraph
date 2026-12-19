@@ -9,7 +9,7 @@ import { useRoute } from 'vue-router'
 
 import { ElButton } from 'element-plus'
 
-import { PanelLeftClose } from '@lucide/vue'
+import { PanelLeftClose, PanelLeftOpen } from '@lucide/vue'
 
 import LoginModal from '@/components/auth/LoginModal.vue'
 import ProductRoadmapModal from '@/components/auth/ProductRoadmapModal.vue'
@@ -73,6 +73,20 @@ const isClosed = computed(() => {
   return props.collapsed ?? localCollapsed.value
 })
 const faceNotesDocked = computed(() => seminarFaceChatDocked.value && !inline && !isClosed.value)
+const brandHovered = ref(false)
+const showCollapsedLogoExpand = computed(
+  () => isClosed.value && sidebarOwnsCollapse.value && brandHovered.value
+)
+
+function onBrandPointerEnter(): void {
+  brandHovered.value = true
+  onLogoPointerEnter()
+}
+
+function onBrandPointerLeave(): void {
+  brandHovered.value = false
+  onLogoPointerLeave()
+}
 
 function toggleCollapsed(): void {
   if (!inline) {
@@ -193,6 +207,7 @@ function onLogoClick(): void {
 }
 
 watch(isClosed, (closed) => {
+  brandHovered.value = false
   if (closed) closeLogoQrScan()
 })
 
@@ -267,32 +282,52 @@ onBeforeUnmount(() => {
 
 <template>
   <div
-    class="app-sidebar bg-stone-50 flex flex-col h-full min-h-0 shrink-0 overflow-hidden"
+    class="app-sidebar bg-white flex flex-col h-full min-h-0 shrink-0 overflow-hidden"
     :class="[
       isClosed
-        ? 'w-0 min-w-0 max-w-0 border-transparent pointer-events-none'
-        : 'w-(--mg-sidebar-width) border-r border-stone-200',
+        ? 'app-sidebar--collapsed w-(--mg-sidebar-collapsed-width) border-r border-stone-100'
+        : 'w-(--mg-sidebar-width) border-r border-stone-100',
       { 'app-sidebar--face-notes': faceNotesDocked },
     ]"
-    :aria-hidden="isClosed"
   >
-    <!-- Header: brand + collapse (expand when hidden is on the active page) -->
+    <!-- Header: brand + collapse. Collapsed rail shows expand when the logo is hovered. -->
     <div
       class="sidebar-header flex items-center justify-between gap-2 border-b border-stone-200 min-w-0"
-      :class="brandHeaderLayout === 'compact' ? 'px-4 py-3' : 'px-4 py-2.5'"
+      :class="
+        isClosed
+          ? 'sidebar-header--collapsed'
+          : brandHeaderLayout === 'compact'
+            ? 'px-4 py-3'
+            : 'px-4 py-2.5'
+      "
     >
       <div class="brand-block min-w-0 flex-1">
         <div
           class="logo-link flex items-center min-w-0 cursor-pointer hover:opacity-80 transition-opacity"
           :class="brandHeaderLayout === 'compact' ? 'gap-2' : 'gap-2.5'"
-          @pointerenter="onLogoPointerEnter"
-          @pointerleave="onLogoPointerLeave"
+          @pointerenter="onBrandPointerEnter"
+          @pointerleave="onBrandPointerLeave"
+          @focusin="brandHovered = true"
+          @focusout="brandHovered = false"
           @click="onLogoClick"
         >
+          <el-button
+            v-if="showCollapsedLogoExpand"
+            text
+            circle
+            size="small"
+            class="sidebar-header-collapse shrink-0"
+            :title="sidebar.t('sidebar.expandSidebar')"
+            :aria-label="sidebar.t('sidebar.expandSidebar')"
+            @click.stop="toggleCollapsed()"
+          >
+            <PanelLeftOpen class="w-4.5 h-4.5" />
+          </el-button>
           <div
+            v-else
             class="brand-logo bg-stone-900 flex items-center justify-center text-white font-semibold shrink-0"
             :class="
-              brandHeaderLayout === 'compact'
+              brandHeaderLayout === 'compact' || isClosed
                 ? 'w-7 h-7 rounded-lg text-sm'
                 : 'w-10 h-10 rounded-xl text-lg'
             "
@@ -301,13 +336,13 @@ onBeforeUnmount(() => {
             M
           </div>
           <span
-            v-if="brandHeaderLayout === 'compact'"
+            v-if="!isClosed && brandHeaderLayout === 'compact'"
             class="brand-title font-semibold text-lg text-stone-900 tracking-tight max-w-full"
           >
             <I18nText k="sidebar.brandTitle" />
           </span>
           <div
-            v-else
+            v-else-if="!isClosed"
             class="brand-text flex flex-col items-start justify-center min-w-0 flex-1 text-left leading-none gap-0"
           >
             <span
@@ -334,7 +369,7 @@ onBeforeUnmount(() => {
         </div>
       </div>
       <el-button
-        v-if="sidebarOwnsCollapse"
+        v-if="sidebarOwnsCollapse && !isClosed"
         text
         circle
         size="small"
@@ -378,6 +413,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .app-sidebar {
+  background: #fff;
   transition:
     width 300ms ease-in-out,
     min-width 300ms ease-in-out,
@@ -388,8 +424,7 @@ onBeforeUnmount(() => {
 .app-sidebar--face-notes :deep(.sidebar-nav-scroll) {
   flex: 1 1 0;
   min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: hidden;
 }
 
 .app-sidebar--face-notes :deep(.sidebar-nav-main),
@@ -397,6 +432,17 @@ onBeforeUnmount(() => {
   flex: 0 0 auto;
   overflow: visible;
   min-height: auto;
+}
+
+.sidebar-header--collapsed {
+  justify-content: center;
+  padding: 12px 8px;
+}
+
+.sidebar-header--collapsed .brand-block {
+  flex: none;
+  display: flex;
+  justify-content: center;
 }
 
 .logo-link {

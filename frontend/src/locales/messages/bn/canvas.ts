@@ -13,6 +13,8 @@ export default {
   'canvas.export.noDiagramData': 'রপ্তানি করার জন্য কোনো প্লট ডেটা নেই৷',
   'canvas.export.docxError': 'নথি রপ্তানি ব্যর্থ হয়েছে, আবার চেষ্টা করুন',
   'canvas.export.docxSuccess': 'দস্তাবেজ সফলভাবে রপ্তানি করা হয়েছে৷',
+  'canvas.export.librarySaveFailed': 'Exported, but could not save to the library',
+  'canvas.export.librarySaved': 'Saved to My outcomes',
   'canvas.export.pdfError': 'PDF রপ্তানি ব্যর্থ হয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন৷',
   'canvas.export.pdfSuccess': 'PDF রপ্তানি সফল হয়েছে',
   'canvas.export.clipboardFallback': 'ক্লিপবোর্ডে লিখতে অক্ষম, পরিবর্তে PNG ডাউনলোড করা হয়েছে৷',
@@ -31,7 +33,8 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'অনুভূমিক',
   'canvas.exportOptions.layoutPortrait': 'প্রতিকৃতি',
   'canvas.worksheetText.cancel': 'বাতিল করুন',
-  'canvas.worksheetText.defaultInstruction': 'ডায়াগ্রামের সামগ্রিক গঠন উন্নত করতে ফাঁকা জায়গায় সংশ্লিষ্ট বিষয়বস্তু যোগ করুন।',
+  'canvas.worksheetText.defaultInstruction':
+    'ডায়াগ্রামের সামগ্রিক গঠন উন্নত করতে ফাঁকা জায়গায় সংশ্লিষ্ট বিষয়বস্তু যোগ করুন।',
   'canvas.worksheetText.dragDiagramHint': 'অবস্থান সামঞ্জস্য করতে টেনে আনুন · জুম করতে কোণগুলি টেনে আনুন',
   'canvas.worksheetText.alignGroup': 'Align diagram',
   'canvas.worksheetText.alignLeft': 'Align left',
@@ -40,8 +43,10 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Show a QR code at the bottom right of the sheet',
   'canvas.worksheetText.sheetQrFailed': 'Could not create the QR code. Please try again.',
   'canvas.worksheetText.classPersonal': 'Class set',
-  'canvas.worksheetText.classPersonalHint': 'Export one page per student, each with a numbered QR code',
-  'canvas.worksheetText.classPersonalFailed': 'Could not create the class sheets. Please try again.',
+  'canvas.worksheetText.classPersonalHint':
+    'Export one page per student, each with a numbered QR code',
+  'canvas.worksheetText.classPersonalFailed':
+    'Could not create the class sheets. Please try again.',
   'canvas.worksheetText.classPersonalEmpty': 'This class has no students',
   'canvas.worksheetText.classPersonalNone': 'There is no class to export',
   'canvas.worksheetText.centerDiagram': 'Center',
@@ -55,22 +60,29 @@ export default {
   'canvas.worksheetText.hide': 'লুকান',
   'canvas.worksheetText.instructionLabel': 'বর্ণনা পাঠ্য',
   'canvas.worksheetText.instructionPrefix': 'প্রয়োজন:',
-  'canvas.worksheetText.modalHint': 'পিডিএফ রপ্তানি মুদ্রণের জন্য সুবিধাজনক; নথি রপ্তানি করার সময়, নামের মতো ক্ষেত্রগুলি সম্পাদনা করা যেতে পারে এবং আইকনটি একটি ছবি থাকে।',
-  'canvas.worksheetText.headerCaptureFailed': 'স্টাডি শিট হেডার জেনারেশন ব্যর্থ হয়েছে এবং হেডার ছাড়া একটি PDF এক্সপোর্ট করা হয়েছে।',
+  'canvas.worksheetText.modalHint':
+    'পিডিএফ রপ্তানি মুদ্রণের জন্য সুবিধাজনক; নথি রপ্তানি করার সময়, নামের মতো ক্ষেত্রগুলি সম্পাদনা করা যেতে পারে এবং আইকনটি একটি ছবি থাকে।',
+  'canvas.worksheetText.headerCaptureFailed':
+    'স্টাডি শিট হেডার জেনারেশন ব্যর্থ হয়েছে এবং হেডার ছাড়া একটি PDF এক্সপোর্ট করা হয়েছে।',
   'canvas.worksheetText.modalTitle': 'Export as DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'একক মোড অধ্যয়ন',
   'canvas.worksheetText.learningSheetModeOn': 'চালু',
   'canvas.worksheetText.learningSheetModeOff': 'বন্ধ',
   'canvas.worksheetText.learningSheetPanelTitle': 'একক শিরোনাম অধ্যয়ন',
-  'canvas.worksheetText.learningSheetPanelHint': 'নিম্নলিখিত বিকল্পগুলি শুধুমাত্র স্টাডি শিট মোডে উপলব্ধ এবং আইকনের উপরে প্রদর্শিত হবে।',
+  'canvas.worksheetText.learningSheetPanelHint':
+    'নিম্নলিখিত বিকল্পগুলি শুধুমাত্র স্টাডি শিট মোডে উপলব্ধ এবং আইকনের উপরে প্রদর্শিত হবে।',
   'canvas.worksheetText.exportSettings': 'রপ্তানি বিকল্প',
   'canvas.worksheetText.previewDiagram': 'ইলাস্ট্রেশন',
-  'canvas.worksheetText.previewEmpty': 'ফিল্ড চালু করার পর, আপনি স্টাডি শিট হেডারের পূর্বরূপ দেখতে পারেন।',
+  'canvas.worksheetText.previewEmpty':
+    'ফিল্ড চালু করার পর, আপনি স্টাডি শিট হেডারের পূর্বরূপ দেখতে পারেন।',
   'canvas.worksheetText.previewFailed': 'গ্রাফিক্যাল প্রিভিউ তৈরি করতে অক্ষম।',
   'canvas.worksheetText.previewLabel': 'পূর্বরূপ',
   'canvas.worksheetText.previewLoading': 'আইকন ক্যাপচার করা হচ্ছে...',
   'canvas.worksheetText.exportDocx': 'নথি রপ্তানি করুন',
   'canvas.worksheetText.exportPdf': 'পিডিএফ রপ্তানি করুন',
+  'canvas.worksheetText.saveToLibrary': 'Save to library',
+  'canvas.worksheetText.librarySaved': 'Saved to library',
+  'canvas.worksheetText.librarySaveFailed': 'Could not save to the library. Please try again.',
   'canvas.worksheetText.reset': 'ডিফল্ট পুনরুদ্ধার করুন',
   'canvas.worksheetText.save': 'রপ্তানি',
   'canvas.worksheetText.saved': 'স্টাডি শিট টেক্সট সেটিংস সংরক্ষণ করা হয়েছে',
@@ -94,17 +106,26 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Stacked',
   'canvas.worksheetText.compareSourceCurrent': 'Current canvas',
   'canvas.worksheetText.compareSnapshotOption': 'Version {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint': 'You can pick the current canvas; model results and history versions appear when available.',
-  'canvas.worksheetText.compareCaptureFailed': 'Could not build the compare worksheet. Please try again.',
+  'canvas.worksheetText.compareSourcesHint':
+    'You can pick the current canvas; model results and history versions appear when available.',
+  'canvas.worksheetText.compareCaptureFailed':
+    'Could not build the compare worksheet. Please try again.',
   'canvas.worksheetText.compareNeedTwo': 'Choose a source for both the left and right diagrams.',
-  'canvas.import.invalidFile': 'অবৈধ গ্রাফ ফাইল, অনুগ্রহ করে MindGraph দ্বারা এক্সপোর্ট করা MG ফাইল বা CmapTools-এর CMAP ফাইল নির্বাচন করুন, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
+  'canvas.import.invalidFile':
+    'অবৈধ গ্রাফ ফাইল, অনুগ্রহ করে MindGraph দ্বারা এক্সপোর্ট করা MG ফাইল বা CmapTools-এর CMAP ফাইল নির্বাচন করুন, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.parseError': 'ইমেজ ফাইল পার্স করতে অক্ষম, আবার চেষ্টা করুন',
-  'canvas.import.cmapHeuristicSemantics': 'এই CmapTools ফাইলটি সংযোগ সম্পর্ক নির্ণয় করতে পাঠ্য অনুক্রম রিগ্রেশন ব্যবহার করে। ক্যানভাসে আসল ছবির বিপরীতে এটি যাচাই করুন।',
-  'canvas.import.cmapConnectionFallback': 'প্রস্তাবিত বস্তুর পরিবর্তে IHMC গ্রাফ সংযোগের উপর ভিত্তি করে শব্দার্থিক সম্পর্ক পুনরুদ্ধার করা হয়।',
-  'canvas.import.cmapEmptyLayout': 'নোড স্থানাঙ্কগুলি পুনরুদ্ধার করা হয়নি এবং লেআউটটি আবার স্বয়ংক্রিয়ভাবে তৈরি করা হয়েছে।',
-  'canvas.import.cmapLayoutLabelCollision': 'ডুপ্লিকেট কনসেপ্ট ট্যাগ লেআউট অ্যাঙ্কর শেয়ার করে এবং কিছু ইম্পোর্ট পজিশন ভুল হতে পারে।',
-  'canvas.import.cmapLayoutFailed': 'লেআউট পার্সিং এ একটি ব্যতিক্রম ঘটেছে, এবং এর পরিবর্তে স্থানাঙ্কগুলি স্বয়ংক্রিয়ভাবে তৈরি হয়েছে।',
-  'canvas.reset.confirmBody': 'আপনি কি নিশ্চিত আপনি রিসেট করতে চান? বর্তমান উপস্থাপনা, নোড প্যালেট এবং অন্য সবকিছু হারিয়ে যাবে এবং পুনরুদ্ধার করা যাবে না।',
+  'canvas.import.cmapHeuristicSemantics':
+    'এই CmapTools ফাইলটি সংযোগ সম্পর্ক নির্ণয় করতে পাঠ্য অনুক্রম রিগ্রেশন ব্যবহার করে। ক্যানভাসে আসল ছবির বিপরীতে এটি যাচাই করুন।',
+  'canvas.import.cmapConnectionFallback':
+    'প্রস্তাবিত বস্তুর পরিবর্তে IHMC গ্রাফ সংযোগের উপর ভিত্তি করে শব্দার্থিক সম্পর্ক পুনরুদ্ধার করা হয়।',
+  'canvas.import.cmapEmptyLayout':
+    'নোড স্থানাঙ্কগুলি পুনরুদ্ধার করা হয়নি এবং লেআউটটি আবার স্বয়ংক্রিয়ভাবে তৈরি করা হয়েছে।',
+  'canvas.import.cmapLayoutLabelCollision':
+    'ডুপ্লিকেট কনসেপ্ট ট্যাগ লেআউট অ্যাঙ্কর শেয়ার করে এবং কিছু ইম্পোর্ট পজিশন ভুল হতে পারে।',
+  'canvas.import.cmapLayoutFailed':
+    'লেআউট পার্সিং এ একটি ব্যতিক্রম ঘটেছে, এবং এর পরিবর্তে স্থানাঙ্কগুলি স্বয়ংক্রিয়ভাবে তৈরি হয়েছে।',
+  'canvas.reset.confirmBody':
+    'আপনি কি নিশ্চিত আপনি রিসেট করতে চান? বর্তমান উপস্থাপনা, নোড প্যালেট এবং অন্য সবকিছু হারিয়ে যাবে এবং পুনরুদ্ধার করা যাবে না।',
   'canvas.reset.confirmButton': 'রিসেট',
   'canvas.reset.confirmTitle': 'ডিফল্ট টেমপ্লেটে রিসেট করুন',
   'canvas.reset.warnSelectType': 'রিসেট করতে অক্ষম: অনুগ্রহ করে প্রথমে আইকনের প্রকার নির্বাচন করুন',
@@ -114,15 +135,19 @@ export default {
   'canvas.shortcutGuide.addChild': 'চাইল্ড নোড যোগ করুন',
   'canvas.shortcutGuide.addChildDesc': 'বর্তমানে নির্বাচিত নোডে দ্রুত চাইল্ড নোড যোগ করুন।',
   'canvas.shortcutGuide.addSibling': 'ভাইবোন নোড যোগ করুন',
-  'canvas.shortcutGuide.addSiblingDesc': 'বর্তমানে নির্বাচিত নোডের জন্য ভাইবোন নোডগুলি দ্রুত সন্নিবেশ করান৷',
+  'canvas.shortcutGuide.addSiblingDesc':
+    'বর্তমানে নির্বাচিত নোডের জন্য ভাইবোন নোডগুলি দ্রুত সন্নিবেশ করান৷',
   'canvas.shortcutGuide.editText': 'পাঠ্য সম্পাদনা করুন',
-  'canvas.shortcutGuide.editTextDesc': 'টেক্সট পরিবর্তন করতে সরাসরি ইনপুট বক্সে কল করুন, স্বয়ংক্রিয়ভাবে সংরক্ষণ করতে এন্টার টিপুন বা ফোকাস হারান এবং তাৎক্ষণিকভাবে নতুন আকার গণনা করুন।',
+  'canvas.shortcutGuide.editTextDesc':
+    'টেক্সট পরিবর্তন করতে সরাসরি ইনপুট বক্সে কল করুন, স্বয়ংক্রিয়ভাবে সংরক্ষণ করতে এন্টার টিপুন বা ফোকাস হারান এবং তাৎক্ষণিকভাবে নতুন আকার গণনা করুন।',
   'canvas.shortcutGuide.doubleClick': 'পাঠ্য পরিবর্তন করতে ডাবল-ক্লিক করুন',
   'canvas.shortcutGuide.deleteNode': 'নোড মুছুন',
-  'canvas.shortcutGuide.deleteNodeDesc': 'নির্বাচিত নোড এবং এর উপ-শাখাগুলি দ্রুত সরান (রুট নোড দুর্ঘটনাজনিত মুছে ফেলার বিরুদ্ধে সুরক্ষিত)।',
+  'canvas.shortcutGuide.deleteNodeDesc':
+    'নির্বাচিত নোড এবং এর উপ-শাখাগুলি দ্রুত সরান (রুট নোড দুর্ঘটনাজনিত মুছে ফেলার বিরুদ্ধে সুরক্ষিত)।',
   'canvas.shortcutGuide.arrowNav': 'তীর কী নেভিগেশন',
   'canvas.shortcutGuide.selectNav': 'নেভিগেশন নির্বাচন করুন',
-  'canvas.shortcutGuide.arrowNavDesc': 'শিল্পের শীর্ষস্থানীয় ইউক্লিডীয় জ্যামিতি গণনা ইঞ্জিন। টাইপসেটিং মোড নির্বিশেষে, তীর কীগুলি স্বয়ংক্রিয়ভাবে লাফ দেবে এবং ক্যানভাসে নোডের প্রকৃত দ্বি-মাত্রিক স্থানাঙ্কের উপর ভিত্তি করে সবচেয়ে কাছের সেরা নোডটি নির্বাচন করবে, যা ডেস্কটপে নেটিভ সফ্টওয়্যার অপারেটিং করার মতো একটি বিরামহীন শাটল অনুভূতি নিয়ে আসবে।',
+  'canvas.shortcutGuide.arrowNavDesc':
+    'শিল্পের শীর্ষস্থানীয় ইউক্লিডীয় জ্যামিতি গণনা ইঞ্জিন। টাইপসেটিং মোড নির্বিশেষে, তীর কীগুলি স্বয়ংক্রিয়ভাবে লাফ দেবে এবং ক্যানভাসে নোডের প্রকৃত দ্বি-মাত্রিক স্থানাঙ্কের উপর ভিত্তি করে সবচেয়ে কাছের সেরা নোডটি নির্বাচন করবে, যা ডেস্কটপে নেটিভ সফ্টওয়্যার অপারেটিং করার মতো একটি বিরামহীন শাটল অনুভূতি নিয়ে আসবে।',
   'canvas.shortcutGuide.cancel': 'আনচেক/সম্পাদনা করুন',
   'canvas.shortcutGuide.cancelDesc': 'এক ক্লিকে আনচেক বা সম্পাদনা করুন।',
   'canvas.shortcutGuide.undo': 'পরিবর্তনগুলি পূর্বাবস্থায় ফেরান৷',
@@ -142,15 +167,13 @@ export default {
   'canvas.gestureGuide.collapse': 'অঙ্গভঙ্গি নির্দেশিকা সঙ্কুচিত করুন',
   'canvas.gestureGuide.tap': 'নির্বাচন করতে ক্লিক করুন',
   'canvas.gestureGuide.tapHint': 'এক আঙুল দিয়ে আলতো চাপুন',
+  'canvas.gestureGuide.tapHintMouse': 'Click',
   'canvas.gestureGuide.dragDrop': 'Drag and drop',
   'canvas.gestureGuide.dragDropHintLaptop': 'Drag the node. Blue dashed outline.',
   'canvas.gestureGuide.dragDropHintTouch': 'Long-press, then drag. Blue dashed outline.',
   'canvas.gestureGuide.panHintMobile': 'One-finger drag',
   'canvas.gestureGuide.panHintMouse': 'Hold the mouse wheel',
   'canvas.gestureGuide.pinchHintMouse': 'Mouse wheel',
-  'canvas.gestureGuide.tapHintMouse': 'Click',
-  'canvas.gestureGuide.editNodeHintMouse': 'Double-click node',
-  'canvas.gestureGuide.contextMenuHintMouse': 'Right-click',
   'canvas.gestureGuide.pinchHintLaptop': 'Wheel or two-finger pinch',
   'canvas.gestureGuide.slashDeleteBoardHint': 'Slash left or right',
   'canvas.gestureGuide.slashDeleteMouseHint': 'Drag left or right',
@@ -163,12 +186,14 @@ export default {
   'canvas.gestureGuide.panHintWithWheel': 'Hold the wheel, or two-finger drag',
   'canvas.gestureGuide.editNode': 'নোড সম্পাদনা করুন',
   'canvas.gestureGuide.editNodeHint': 'নোডে ডাবল ক্লিক করুন',
+  'canvas.gestureGuide.editNodeHintMouse': 'Double-click node',
   'canvas.gestureGuide.fitView': 'পর্দায় মানিয়ে নিন',
   'canvas.gestureGuide.fitViewHint': 'ফাঁকা জায়গায় ডাবল ক্লিক করুন',
   'canvas.gestureGuide.resetZoom': 'পুনরুদ্ধার 100%',
   'canvas.gestureGuide.resetZoomHint': 'দুই আঙ্গুল দিয়ে আলতো চাপুন',
   'canvas.gestureGuide.contextMenu': 'মেনু খুলুন',
   'canvas.gestureGuide.contextMenuHint': 'দীর্ঘ প্রেস',
+  'canvas.gestureGuide.contextMenuHintMouse': 'Right-click',
   'canvas.gestureGuide.slideSwipe': 'স্লাইড পরিবর্তন করুন',
   'canvas.gestureGuide.slideSwipeHint': 'দুই আঙুল দিয়ে বাম বা ডানদিকে সোয়াইপ করুন',
   'canvas.gestureGuide.slashDelete': 'নোড মুছুন',
@@ -186,12 +211,17 @@ export default {
   'canvas.toolbar.importHanddrawnInvalidType': 'Please choose a JPG, PNG, or WebP image.',
   'canvas.toolbar.importHanddrawnTooLarge': 'Image is too large. Maximum size is 10MB.',
   'canvas.toolbar.importHanddrawnProgress': 'Recognizing hand-drawn map…',
-  'canvas.toolbar.importHanddrawnSuccess': 'Hand-drawn map recognized and rebuilt as an editable mind map',
-  'canvas.toolbar.importHanddrawnNotDetected': 'No hand-drawn mind map detected. Try a clearer structural photo.',
-  'canvas.toolbar.importHanddrawnFailed': 'Could not recognize the hand-drawn map. Please try again.',
-  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
+  'canvas.toolbar.importHanddrawnSuccess':
+    'Hand-drawn map recognized and rebuilt as an editable mind map',
+  'canvas.toolbar.importHanddrawnNotDetected':
+    'No hand-drawn mind map detected. Try a clearer structural photo.',
+  'canvas.toolbar.importHanddrawnFailed':
+    'Could not recognize the hand-drawn map. Please try again.',
+  'canvas.toolbar.importHanddrawnApiUnauthorized':
+    'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
   'canvas.toolbar.importHanddrawnManualTitle': 'ম্যানুয়াল নিশ্চিতকরণ',
-  'canvas.toolbar.importHanddrawnManualHint': 'স্বীকৃত আইকন টাইপ এবং নোড টেক্সট নিশ্চিত করুন, এবং তারপর ক্যানভাসে আমদানি করুন।',
+  'canvas.toolbar.importHanddrawnManualHint':
+    'স্বীকৃত আইকন টাইপ এবং নোড টেক্সট নিশ্চিত করুন, এবং তারপর ক্যানভাসে আমদানি করুন।',
   'canvas.toolbar.importHanddrawnManualType': 'ইলাস্ট্রেশন টাইপ',
   'canvas.toolbar.importHanddrawnManualImport': 'ক্যানভাস আমদানি করুন',
   'canvas.toolbar.importHanddrawnManualCancel': 'বাতিল করুন',
@@ -211,7 +241,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'কারণ',
   'canvas.toolbar.importHanddrawnFieldEffects': 'ফলাফল',
   'canvas.toolbar.importHanddrawnFieldOutline': 'শাখা',
-  'canvas.toolbar.importHanddrawnOutlineHint': 'প্রতি লাইনে একটি নোড রয়েছে এবং লাইনের প্রথম দুটি স্পেস পরবর্তী স্তরের প্রতিনিধিত্ব করে।',
+  'canvas.toolbar.importHanddrawnOutlineHint':
+    'প্রতি লাইনে একটি নোড রয়েছে এবং লাইনের প্রথম দুটি স্পেস পরবর্তী স্তরের প্রতিনিধিত্ব করে।',
   'canvas.toolbar.importHanddrawnFieldStep': 'পদক্ষেপ',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'উপস্তর',
   'canvas.toolbar.importHanddrawnAddStep': 'পদক্ষেপ যোগ করুন',
@@ -220,7 +251,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'সাদৃশ্য জোড়া',
   'canvas.toolbar.importHanddrawnPairsHint': 'প্রতিটি লাইনে লেখা আছে "বাম | ডান"।',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'সম্পর্ক',
-  'canvas.toolbar.importHanddrawnRelationshipsHint': 'প্রতিটি লাইন "স্টার্টিং পয়েন্ট | সম্পর্ক | শেষ বিন্দু" হিসাবে লেখা হয়।',
+  'canvas.toolbar.importHanddrawnRelationshipsHint':
+    'প্রতিটি লাইন "স্টার্টিং পয়েন্ট | সম্পর্ক | শেষ বিন্দু" হিসাবে লেখা হয়।',
   'canvas.toolbar.importSuccess': 'আইকন সফলভাবে আমদানি করা হয়েছে৷',
   'canvas.toolbar.flowStructureApplied': 'Structure mode updated',
   'canvas.toolbar.flowStructureVertical': 'Vertical layout',
@@ -256,13 +288,15 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'বেগুনি',
   'canvas.toolbar.mindMapThemeRainbow': 'রংধনু শাখা',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'ক্লাসিক',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'সমকোণ কেন্দ্র · গোলাকার কোণার স্তর 1 · আন্ডারলাইন স্তর 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
+    'সমকোণ কেন্দ্র · গোলাকার কোণার স্তর 1 · আন্ডারলাইন স্তর 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'সমকোণ',
   'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'সমকোণ কেন্দ্র · সমকোণ স্তর 1 · সমকোণ স্তর 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'বুদবুদ',
   'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'বুদ্বুদ কেন্দ্র · বুদ্বুদ স্তর 1 · আন্ডারলাইন স্তর 2',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'আন্ডারলাইন করুন',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'সমকোণ কেন্দ্র · আন্ডারলাইন লেভেল 1 · আন্ডারলাইন লেভেল 2',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
+    'সমকোণ কেন্দ্র · আন্ডারলাইন লেভেল 1 · আন্ডারলাইন লেভেল 2',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'নরমভাবে বৃত্তাকার কোণগুলি',
   'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'ফিলেট কেন্দ্র · উপবৃত্ত স্তর 1 · আন্ডারলাইন স্তর 3',
   'canvas.toolbar.mindMapThemeMorandi': 'মার্জিত মোরান্ডি',
@@ -300,14 +334,17 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI Generate',
   'canvas.toolbar.aiGenerateTooltip': 'কেন্দ্রীয় থিমের উপর ভিত্তি করে তৈরি করুন',
   'canvas.toolbar.personalKnowledge': 'Personal knowledge',
-  'canvas.toolbar.personalKnowledgeTooltip': 'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
-  'canvas.knowledge.emptyIgnored': 'An empty folder, or a folder whose files are not finished, is not used for generation.',
+  'canvas.toolbar.personalKnowledgeTooltip':
+    'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
+  'canvas.knowledge.emptyIgnored':
+    'An empty folder, or a folder whose files are not finished, is not used for generation.',
   'canvas.toolbar.aiGenerating': 'তৈরি হচ্ছে...',
   'canvas.toolbar.professionalContent.label': 'পেশাগত বিষয়বস্তু',
   'canvas.toolbar.professionalContent.tooltip': 'AI-জেনারেটেড কন্টেন্টের জন্য দর্শকদের অসুবিধা বেছে নিন',
   'canvas.toolbar.professionalContent.panelTitle': 'এআই-উত্পন্ন সামগ্রীর কাঙ্ক্ষিত পেশাদারিত্ব',
   'canvas.toolbar.professionalContent.guideTitle': 'প্রথমে দর্শকদের অসুবিধা নির্বাচন করুন',
-  'canvas.toolbar.professionalContent.guideBody': 'একটি মঞ্চ বা দৃশ্য নির্বাচন করতে এখানে ক্লিক করুন এবং বিষয়বস্তু যেমন এআই জেনারেশন, সংলাপ পরিবর্তন ইত্যাদি অসুবিধা অনুযায়ী সংগঠিত হবে। নির্বাচন করার পরে, বোতামটি একাডেমিক স্টেজ লেবেল পাবে।',
+  'canvas.toolbar.professionalContent.guideBody':
+    'একটি মঞ্চ বা দৃশ্য নির্বাচন করতে এখানে ক্লিক করুন এবং বিষয়বস্তু যেমন এআই জেনারেশন, সংলাপ পরিবর্তন ইত্যাদি অসুবিধা অনুযায়ী সংগঠিত হবে। নির্বাচন করার পরে, বোতামটি একাডেমিক স্টেজ লেবেল পাবে।',
   'canvas.toolbar.professionalContent.guideAction': 'নির্বাচন করতে',
   'canvas.toolbar.professionalContent.guideDismiss': 'জানত',
   'canvas.toolbar.professionalContent.level.general.title': 'সর্বজনীন',
@@ -324,12 +361,17 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'ব্যবহারিক দৃশ্যকল্প',
   'canvas.toolbar.professionalContent.level.expert.title': 'বিশেষজ্ঞ',
   'canvas.toolbar.professionalContent.level.expert.description': 'গভীরভাবে পরিমার্জিত',
-  'canvas.toolbar.professionalContent.notify.preference': 'পরবর্তী AI-উত্পাদিত বিষয়বস্তু "{level}" শ্রোতা সচেতনতা স্তরের সাথে সঙ্গতিপূর্ণ হবে',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'পরবর্তী AI-উত্পাদিত বিষয়বস্তু একটি "সর্বজনীন" স্টাইলে হবে, কোনো অতিরিক্ত অসুবিধার সীমাবদ্ধতা থাকবে না।',
-  'canvas.toolbar.professionalContent.notify.afterGenerated': 'বর্তমান বিষয়বস্তু হল "{current}" অসুবিধা; ভবিষ্যতে, এটি তৈরিতে আপনাকে সহায়তা করার জন্য আমি "{next}" চাপব৷',
-  'canvas.toolbar.professionalContent.audienceLine': 'বর্তমান দর্শক: {level} (নীচ থেকে [পেশাদার সামগ্রী])',
+  'canvas.toolbar.professionalContent.notify.preference':
+    'পরবর্তী AI-উত্পাদিত বিষয়বস্তু "{level}" শ্রোতা সচেতনতা স্তরের সাথে সঙ্গতিপূর্ণ হবে',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
+    'পরবর্তী AI-উত্পাদিত বিষয়বস্তু একটি "সর্বজনীন" স্টাইলে হবে, কোনো অতিরিক্ত অসুবিধার সীমাবদ্ধতা থাকবে না।',
+  'canvas.toolbar.professionalContent.notify.afterGenerated':
+    'বর্তমান বিষয়বস্তু হল "{current}" অসুবিধা; ভবিষ্যতে, এটি তৈরিতে আপনাকে সহায়তা করার জন্য আমি "{next}" চাপব৷',
+  'canvas.toolbar.professionalContent.audienceLine':
+    'বর্তমান দর্শক: {level} (নীচ থেকে [পেশাদার সামগ্রী])',
   'canvas.toolbar.educationStage': 'একাডেমিক সময়কাল',
-  'canvas.toolbar.educationStageTooltip': 'AI-উত্পন্ন সামগ্রীর গভীরতাকে প্রভাবিত করতে একাডেমিক পর্যায়টি নির্বাচন করুন।',
+  'canvas.toolbar.educationStageTooltip':
+    'AI-উত্পন্ন সামগ্রীর গভীরতাকে প্রভাবিত করতে একাডেমিক পর্যায়টি নির্বাচন করুন।',
   'canvas.toolbar.educationStageClear': 'সর্বজনীন',
   'canvas.toolbar.educationStagePrimary': 'প্রাথমিক বিদ্যালয়',
   'canvas.toolbar.educationStageMiddle': 'জুনিয়র হাই স্কুল',
@@ -359,8 +401,10 @@ export default {
   'canvas.toolbar.cannotGenerate': 'তৈরি করতে অক্ষম',
   'canvas.toolbar.causeAdded': 'কারণ নোড যোগ করা হয়েছে',
   'canvas.toolbar.childAdded': 'শিশু যোগ করেছে',
-  'canvas.toolbar.collabAiBlocked': 'সহযোগিতামূলক মোডে, শুধুমাত্র আইকনের মালিক AI জেনারেশন ব্যবহার করতে পারবেন',
-  'canvas.toolbar.collabGuestFeatureBlocked': 'সহযোগী অতিথি হিসাবে যোগদান করার সময় এই বৈশিষ্ট্যটি উপলব্ধ নয়৷',
+  'canvas.toolbar.collabAiBlocked':
+    'সহযোগিতামূলক মোডে, শুধুমাত্র আইকনের মালিক AI জেনারেশন ব্যবহার করতে পারবেন',
+  'canvas.toolbar.collabGuestFeatureBlocked':
+    'সহযোগী অতিথি হিসাবে যোগদান করার সময় এই বৈশিষ্ট্যটি উপলব্ধ নয়৷',
   'canvas.toolbar.colorLabel': 'রঙ',
   'canvas.toolbar.conceptGeneration': 'ধারণা তৈরি করা',
   'canvas.toolbar.conceptMapModesDev': 'ধারণা মানচিত্র মোড ফাংশন উন্নয়নাধীন আছে',
@@ -381,11 +425,13 @@ export default {
   'canvas.toolbar.exit': 'প্রস্থান',
   'canvas.toolbar.exitFullscreen': 'পূর্ণ স্ক্রীন থেকে প্রস্থান করুন',
   'canvas.toolbar.highlighter': 'হাইলাইটার কলম',
-  'canvas.toolbar.highlighterTooltip': 'ক্যানভাসে টীকা প্রয়োগ করুন এবং ডেমো থেকে প্রস্থান করার সময় স্বয়ংক্রিয়ভাবে সেগুলি সাফ করুন',
+  'canvas.toolbar.highlighterTooltip':
+    'ক্যানভাসে টীকা প্রয়োগ করুন এবং ডেমো থেকে প্রস্থান করার সময় স্বয়ংক্রিয়ভাবে সেগুলি সাফ করুন',
   'canvas.toolbar.highlighterChooseColor': 'হাইলাইটার রঙ',
   'canvas.toolbar.highlighterPaletteAria': 'হাইলাইটার কালার বেছে নিন',
   'canvas.toolbar.insertEquation': 'সূত্র সন্নিবেশ করান',
-  'canvas.toolbar.insertEquationTooltip': 'কার্সারে একটি ইনলাইন সূত্র ($...$) সন্নিবেশ করান; যদি সম্পাদনা না হয়, নির্বাচিত নোডে যুক্ত করুন',
+  'canvas.toolbar.insertEquationTooltip':
+    'কার্সারে একটি ইনলাইন সূত্র ($...$) সন্নিবেশ করান; যদি সম্পাদনা না হয়, নির্বাচিত নোডে যুক্ত করুন',
   'canvas.toolbar.insertEquationSelectNode': 'প্রথমে একটি নোড নির্বাচন করুন',
   'canvas.toolbar.insertEquationDialogTitle': 'সূত্র সন্নিবেশ করান',
   'canvas.toolbar.insertEquationLoading': 'সমীকরণ সম্পাদক লোড হচ্ছে...',
@@ -419,7 +465,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'মধ্যবিন্দু',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
+  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2bh',
@@ -440,7 +486,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'সাইন উপপাদ্য',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'কোসাইন (α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'সাইন(α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
+  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'দ্বৈত কোণ',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'পাটিগণিত পাস মেয়াদ',
@@ -509,7 +555,8 @@ export default {
   'canvas.cachedResult.notice': 'ক্যাশে ফলাফল এবং নতুন ফলাফল পেতে আবার ফাংশন ব্যবহার করুন',
   'canvas.classroomRemote.ariaLabel': 'ক্লাসরুম ফ্লোটিং টুল',
   'canvas.classroomRemote.formatPainter': 'বিন্যাস পেইন্টার',
-  'canvas.classroomRemote.resetPosition': 'অবস্থান এবং আকার পুনরায় সেট করতে শিরোনাম বারে ডাবল-ক্লিক করুন',
+  'canvas.classroomRemote.resetPosition':
+    'অবস্থান এবং আকার পুনরায় সেট করতে শিরোনাম বারে ডাবল-ক্লিক করুন',
   'canvas.classroomRemote.resize': 'আকার পরিবর্তন করতে টেনে আনুন',
   'canvas.classroomRemote.tabTopics': 'থিম',
   'canvas.classroomRemote.tabView': 'দেখুন',
@@ -524,7 +571,8 @@ export default {
   'canvas.classroomRemote.topicsReset': 'ডিফল্ট পুনরুদ্ধার করুন',
   'canvas.classroomRemote.topicsTitle': 'প্রিসেট থিম',
   'canvas.presentation.learningSheetConfirmTitle': 'স্ক্রীনিং এ প্রবেশ করছেন?',
-  'canvas.presentation.learningSheetConfirmBody': 'আপনি এখনও নকআউট বন্ধনী ডায়াগ্রাম সম্পাদনা করছেন। শোতে প্রবেশ করা ফাঁপা-আউট সম্পাদনা শেষ হবে, এবং ফাঁপা-আউট বিষয়বস্তু বজায় রাখা হবে। চালিয়ে যান?',
+  'canvas.presentation.learningSheetConfirmBody':
+    'আপনি এখনও নকআউট বন্ধনী ডায়াগ্রাম সম্পাদনা করছেন। শোতে প্রবেশ করা ফাঁপা-আউট সম্পাদনা শেষ হবে, এবং ফাঁপা-আউট বিষয়বস্তু বজায় রাখা হবে। চালিয়ে যান?',
   'canvas.presentation.learningSheetConfirmProceed': 'দেখাতে যান',
   'canvas.presentationContextMenu.laserPointer': 'লেজার পয়েন্টার',
   'canvas.presentationContextMenu.spotlight': 'স্পটলাইট',
@@ -573,16 +621,19 @@ export default {
   'canvas.subgraphPreview.hint': 'এআই সাবগ্রাফ প্রিভিউ',
   'canvas.subgraphPreview.accept': 'দত্তক',
   'canvas.subgraphPreview.discard': 'অবচয়',
-  'canvas.subgraphPreview.previewReady': 'সাবগ্রাফ তৈরি করা হয়েছে, অনুগ্রহ করে এটি গ্রহণ করুন বা বাতিল করুন',
+  'canvas.subgraphPreview.previewReady':
+    'সাবগ্রাফ তৈরি করা হয়েছে, অনুগ্রহ করে এটি গ্রহণ করুন বা বাতিল করুন',
   'canvas.subgraphPreview.accepted': 'এআই সাবগ্রাফ গৃহীত',
   'canvas.subgraphPreview.discarded': 'অপ্রচলিত AI সাবগ্রাফ',
   'canvas.subgraphPreview.generationFailed': 'সাবগ্রাফ জেনারেশন ব্যর্থ হয়েছে',
   'canvas.subgraphPreview.emptyResult': 'AI উপলব্ধ চাইল্ড নোড ফেরত দেয়নি',
   'canvas.subgraphPreview.mergeFailed': 'বর্তমান নোডে সাবগ্রাফ মার্জ করতে অক্ষম৷',
   'canvas.subgraphPreview.enterNodeTextFirst': 'অনুগ্রহ করে প্রথমে নোডের জন্য বৈধ বিষয়ের পাঠ্য লিখুন',
-  'canvas.subgraphPreview.topicNodeNotSupported': 'অনুগ্রহ করে সাবগ্রাফ তৈরি করতে শাখা নোড নির্বাচন করুন',
+  'canvas.subgraphPreview.topicNodeNotSupported':
+    'অনুগ্রহ করে সাবগ্রাফ তৈরি করতে শাখা নোড নির্বাচন করুন',
   'canvas.subgraphPreview.historyLabel': 'সাবগ্রাফের বুদ্ধিমান প্রজন্ম',
-  'canvas.toolbar.formatBrushActivated': 'শৈলীটি অনুলিপি করা হয়েছে, এটি প্রয়োগ করতে একবার লক্ষ্য নোডে ক্লিক করুন। এটি ক্রমাগত প্রয়োগ করতে ফরম্যাট পেইন্টারে ডাবল-ক্লিক করুন (Esc বা বাতিল করতে ফাঁকা জায়গায় ক্লিক করুন)',
+  'canvas.toolbar.formatBrushActivated':
+    'শৈলীটি অনুলিপি করা হয়েছে, এটি প্রয়োগ করতে একবার লক্ষ্য নোডে ক্লিক করুন। এটি ক্রমাগত প্রয়োগ করতে ফরম্যাট পেইন্টারে ডাবল-ক্লিক করুন (Esc বা বাতিল করতে ফাঁকা জায়গায় ক্লিক করুন)',
   'canvas.toolbar.formatBrushApplied': 'ফর্ম্যাট {count} নোডগুলিতে প্রয়োগ করা হয়েছে৷',
   'canvas.toolbar.formatBrushApplyFailed': 'নির্বাচিত নোডগুলিতে বিন্যাস প্রয়োগ করতে অক্ষম৷',
   'canvas.toolbar.formatBrushCancelled': 'বিন্যাস ব্রাশ বাতিল করা হয়েছে৷',
@@ -595,13 +646,16 @@ export default {
   'canvas.toolbar.moreAppConceptMapModes': 'ধারণা মানচিত্র প্যাটার্ন',
   'canvas.toolbar.moreAppConceptMapModesDesc': 'বর্তমানে স্ট্যান্ডার্ড মোড, আরও মোড শীঘ্রই প্রকাশিত হবে',
   'canvas.toolbar.moreAppLearningSheet': 'ফাঁপা বন্ধনী চিত্র',
-  'canvas.toolbar.moreAppLearningSheetDesc': 'এলোমেলোভাবে এটি ফাঁকা রাখুন, এটি অধ্যয়ন এবং পর্যালোচনা করার একটি ভাল উপায়',
+  'canvas.toolbar.moreAppLearningSheetDesc':
+    'এলোমেলোভাবে এটি ফাঁকা রাখুন, এটি অধ্যয়ন এবং পর্যালোচনা করার একটি ভাল উপায়',
   'canvas.toolbar.moreAppWaterfall': 'এআই ব্রেইনস্টর্মিং',
-  'canvas.toolbar.moreAppWaterfallDesc': 'ভিন্নমুখী এবং অভিসারী চিন্তাকে স্পষ্ট করতে ব্যাচ নোডগুলির মধ্যে নির্বাচন করুন',
+  'canvas.toolbar.moreAppWaterfallDesc':
+    'ভিন্নমুখী এবং অভিসারী চিন্তাকে স্পষ্ট করতে ব্যাচ নোডগুলির মধ্যে নির্বাচন করুন',
   'canvas.toolbar.moreAppSnapshot': 'স্ন্যাপশট',
   'canvas.toolbar.moreAppSnapshotDesc': 'বর্তমান আইকনের একটি সংস্করণ সংরক্ষণ করুন (10 পর্যন্ত)',
   'canvas.toolbar.moreAppTranslateLabel': 'অনুবাদ',
-  'canvas.toolbar.moreAppTranslateLabelDesc': 'বর্তমান ইন্টারফেস ভাষা অনুযায়ী চিত্রের সমস্ত নোড এবং সংযোগ লেবেল অনুবাদ করতে AI ব্যবহার করুন',
+  'canvas.toolbar.moreAppTranslateLabelDesc':
+    'বর্তমান ইন্টারফেস ভাষা অনুযায়ী চিত্রের সমস্ত নোড এবং সংযোগ লেবেল অনুবাদ করতে AI ব্যবহার করুন',
   'canvas.toolbar.translateLabelTitle': 'অনুবাদ আইকন',
   'canvas.toolbar.translateLabelSource': 'ট্যাগ অনুবাদ করা হবে ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'লক্ষ্য ভাষা',
@@ -613,23 +667,32 @@ export default {
   'canvas.toolbar.translateLabelAndMore': 'সেখানে {n} আইটেম দেখানো হয়নি...',
   'canvas.toolbar.translateLabelInProgress': 'আইকন অনুবাদ করা হচ্ছে...',
   'canvas.toolbar.translateLabelBannerTitle': 'অনুবাদ আইকন',
-  'canvas.toolbar.translateLabelFallbackEnInfo': 'বর্তমান ইন্টারফেস ভাষা অনুবাদ লক্ষ্য হিসাবে সমর্থিত নয়, এবং ইংরেজি আউটপুট ব্যবহার করা হবে।',
+  'canvas.toolbar.translateLabelFallbackEnInfo':
+    'বর্তমান ইন্টারফেস ভাষা অনুবাদ লক্ষ্য হিসাবে সমর্থিত নয়, এবং ইংরেজি আউটপুট ব্যবহার করা হবে।',
   'canvas.toolbar.translateLabelFailed': 'অনুবাদ ব্যর্থ হয়েছে, অনুগ্রহ করে পরে আবার চেষ্টা করুন',
   'canvas.toolbar.translateLabelDone': 'অনুবাদ সম্পন্ন হয়েছে',
   'canvas.toolbar.moreAppVirtualKeyboard': 'ভার্চুয়াল কীবোর্ড',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'ইংরেজি অন-স্ক্রীন কীবোর্ড; চীনা এবং অন্যান্য ভাষার জন্য, অনুগ্রহ করে সিস্টেম ইনপুট পদ্ধতি ব্যবহার করুন',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc':
+    'ইংরেজি অন-স্ক্রীন কীবোর্ড; চীনা এবং অন্যান্য ভাষার জন্য, অনুগ্রহ করে সিস্টেম ইনপুট পদ্ধতি ব্যবহার করুন',
   'canvas.toolbar.virtualKeyboardClose': 'কীবোর্ড বন্ধ করুন',
-  'canvas.toolbar.virtualKeyboardFocusHint': 'একটি নোড নির্বাচন করে সরাসরি ইনপুট দিলে মূল বিষয়বস্তু পরিষ্কার হয়ে যাবে; আপনি সম্পাদনা প্রবেশ করতে লেবেলে ডাবল ক্লিক করতে পারেন।',
+  'canvas.toolbar.virtualKeyboardFocusHint':
+    'একটি নোড নির্বাচন করে সরাসরি ইনপুট দিলে মূল বিষয়বস্তু পরিষ্কার হয়ে যাবে; আপনি সম্পাদনা প্রবেশ করতে লেবেলে ডাবল ক্লিক করতে পারেন।',
   'canvas.toolbar.virtualKeyboardIme': 'সিস্টেম ইনপুট পদ্ধতি',
-  'canvas.toolbar.virtualKeyboardImeHint': 'ইনপুট করতে অনুগ্রহ করে ফিজিক্যাল কীবোর্ড বা সিস্টেম কীবোর্ড ব্যবহার করুন। প্রার্থী উইন্ডো সিস্টেম ইনপুট পদ্ধতি দ্বারা প্রদান করা হয়.',
-  'canvas.toolbar.snapshotSaveFirst': 'অনুগ্রহ করে প্রথমে আইকনটি সংরক্ষণ করুন এবং তারপর একটি স্ন্যাপশট নিন৷',
+  'canvas.toolbar.virtualKeyboardImeHint':
+    'ইনপুট করতে অনুগ্রহ করে ফিজিক্যাল কীবোর্ড বা সিস্টেম কীবোর্ড ব্যবহার করুন। প্রার্থী উইন্ডো সিস্টেম ইনপুট পদ্ধতি দ্বারা প্রদান করা হয়.',
+  'canvas.toolbar.snapshotSaveFirst':
+    'অনুগ্রহ করে প্রথমে আইকনটি সংরক্ষণ করুন এবং তারপর একটি স্ন্যাপশট নিন৷',
   'canvas.toolbar.snapshotTaken': 'স্ন্যাপশট {n} সংরক্ষিত',
   'canvas.toolbar.snapshotFailed': 'স্ন্যাপশট সংরক্ষণ ব্যর্থ হয়েছে, আবার চেষ্টা করুন',
-  'canvas.toolbar.snapshotTooLarge': 'স্ন্যাপশট খুব বড় (সর্বোচ্চ {max} KB)। অনুগ্রহ করে ছবির বিষয়বস্তু সহজ করুন এবং আবার চেষ্টা করুন।',
+  'canvas.toolbar.snapshotTooLarge':
+    'স্ন্যাপশট খুব বড় (সর্বোচ্চ {max} KB)। অনুগ্রহ করে ছবির বিষয়বস্তু সহজ করুন এবং আবার চেষ্টা করুন।',
   'canvas.toolbar.snapshotRateLimited': 'স্ন্যাপশট অপারেশন খুব ঘন ঘন, অনুগ্রহ করে পরে আবার চেষ্টা করুন.',
-  'canvas.toolbar.snapshotDiagramNotFound': 'কোনো আইকন পাওয়া যায়নি। অনুগ্রহ করে পৃষ্ঠাটি রিফ্রেশ করুন বা লাইব্রেরি থেকে খুলুন।',
-  'canvas.library.diagramNotFound': 'আইকন পাওয়া যায়নি, মুছে ফেলা হয়েছে. অনুগ্রহ করে গ্যালারি থেকে অন্যান্য মানচিত্র খুলুন।',
-  'canvas.library.saveBeforeSwitchFailed': 'স্যুইচ করার আগে বর্তমান মানচিত্র সংরক্ষণ করা যাবে না, দয়া করে এখানে থাকুন এবং আবার চেষ্টা করুন।',
+  'canvas.toolbar.snapshotDiagramNotFound':
+    'কোনো আইকন পাওয়া যায়নি। অনুগ্রহ করে পৃষ্ঠাটি রিফ্রেশ করুন বা লাইব্রেরি থেকে খুলুন।',
+  'canvas.library.diagramNotFound':
+    'আইকন পাওয়া যায়নি, মুছে ফেলা হয়েছে. অনুগ্রহ করে গ্যালারি থেকে অন্যান্য মানচিত্র খুলুন।',
+  'canvas.library.saveBeforeSwitchFailed':
+    'স্যুইচ করার আগে বর্তমান মানচিত্র সংরক্ষণ করা যাবে না, দয়া করে এখানে থাকুন এবং আবার চেষ্টা করুন।',
   'canvas.toolbar.snapshotConflict': 'স্ন্যাপশট সংরক্ষণ করতে অক্ষম (দ্বন্দ্ব)। আবার চেষ্টা করুন.',
   'canvas.toolbar.newAssociation': 'নতুন লেনোভো',
   'canvas.toolbar.newAttribute': 'নতুন বৈশিষ্ট্য',
@@ -656,19 +719,28 @@ export default {
   'canvas.toolbar.delete': 'মুছে ফেলুন',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'অনুগ্রহ করে প্রথমে একটি শাখা বা সাবনোড নির্বাচন করুন',
-  'canvas.toolbar.selectCategoryOrLeafDelete': 'অনুগ্রহ করে একটি বিভাগ বা উপ-আইটেম নোড নির্বাচন করুন (বিষয় নোডগুলি মুছে ফেলা যাবে না)',
-  'canvas.toolbar.selectCauseOrEffectForAdd': 'অনুগ্রহ করে প্রথমে কারণ বা ফলাফল নোড নির্বাচন করুন (মধ্যবর্তী ঘটনা নির্বাচন করবেন না), তারপর একই কলামে যোগ করতে এন্টার টিপুন',
-  'canvas.toolbar.selectTreeBranchForChild': 'উপ-আইটেম যোগ করার জন্য অনুগ্রহ করে একটি বিভাগ বা একটি বিভাগের অধীনে একটি এন্ট্রি নির্বাচন করুন, অথবা একটি নতুন বিভাগ যোগ করার জন্য একটি বিষয় নির্বাচন করুন',
+  'canvas.toolbar.selectCategoryOrLeafDelete':
+    'অনুগ্রহ করে একটি বিভাগ বা উপ-আইটেম নোড নির্বাচন করুন (বিষয় নোডগুলি মুছে ফেলা যাবে না)',
+  'canvas.toolbar.selectCauseOrEffectForAdd':
+    'অনুগ্রহ করে প্রথমে কারণ বা ফলাফল নোড নির্বাচন করুন (মধ্যবর্তী ঘটনা নির্বাচন করবেন না), তারপর একই কলামে যোগ করতে এন্টার টিপুন',
+  'canvas.toolbar.selectTreeBranchForChild':
+    'উপ-আইটেম যোগ করার জন্য অনুগ্রহ করে একটি বিভাগ বা একটি বিভাগের অধীনে একটি এন্ট্রি নির্বাচন করুন, অথবা একটি নতুন বিভাগ যোগ করার জন্য একটি বিষয় নির্বাচন করুন',
   'canvas.toolbar.selectNodesFirst': 'নোড নির্বাচন করুন এবং কাজ করুন',
   'canvas.toolbar.nodeStyleFollow': 'নোড অনুসরণ করুন',
-  'canvas.toolbar.nodeStyleFollowHint': 'চালু হলে, নোড শৈলী বার নির্বাচিত নোড অনুসরণ করে; যখন বন্ধ করা হয়, এটি লুকানো হয়।',
+  'canvas.toolbar.nodeStyleFollowHint':
+    'চালু হলে, নোড শৈলী বার নির্বাচিত নোড অনুসরণ করে; যখন বন্ধ করা হয়, এটি লুকানো হয়।',
   'canvas.toolbar.selectNodesToDelete': 'প্রথমে মুছে ফেলার জন্য নোড নির্বাচন করুন',
-  'canvas.toolbar.selectPartForSubpart': 'অনুগ্রহ করে প্রথমে নোডটি নির্বাচন করুন যেখানে আপনি একটি উপধারা যোগ করতে চান',
+  'canvas.toolbar.selectPartForSubpart':
+    'অনুগ্রহ করে প্রথমে নোডটি নির্বাচন করুন যেখানে আপনি একটি উপধারা যোগ করতে চান',
   'canvas.toolbar.selectNodeForNextLevel': 'Please select a node to add the next level to',
-  'canvas.toolbar.selectPartThenEnter': 'অনুগ্রহ করে কিছু নোড নির্বাচন করুন এবং সাবপার্ট যোগ করতে এন্টার টিপুন',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'অনুগ্রহ করে একটি মিল বা পার্থক্য নোড নির্বাচন করুন (বিষয় নোডগুলি মুছে ফেলা যাবে না)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'অনুগ্রহ করে প্রথমে সাদৃশ্য বা পার্থক্য নোড নির্বাচন করুন',
-  'canvas.toolbar.selectStepForSubstep': 'অনুগ্রহ করে প্রথমে স্টেপ নোড নির্বাচন করুন যেখানে আপনি সাবস্টেপ যোগ করতে চান',
+  'canvas.toolbar.selectPartThenEnter':
+    'অনুগ্রহ করে কিছু নোড নির্বাচন করুন এবং সাবপার্ট যোগ করতে এন্টার টিপুন',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
+    'অনুগ্রহ করে একটি মিল বা পার্থক্য নোড নির্বাচন করুন (বিষয় নোডগুলি মুছে ফেলা যাবে না)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
+    'অনুগ্রহ করে প্রথমে সাদৃশ্য বা পার্থক্য নোড নির্বাচন করুন',
+  'canvas.toolbar.selectStepForSubstep':
+    'অনুগ্রহ করে প্রথমে স্টেপ নোড নির্বাচন করুন যেখানে আপনি সাবস্টেপ যোগ করতে চান',
   'canvas.toolbar.similarityWithIndex': 'মিল {n}',
   'canvas.toolbar.stepAdded': 'ধাপ যোগ করা হয়েছে',
   'canvas.toolbar.styleApplied': 'শৈলী প্রয়োগ করা হয়েছে',
@@ -718,7 +790,8 @@ export default {
   'canvas.topBar.schoolCollab': 'ক্যাম্পাসে সহযোগিতা',
   'canvas.topBar.zhihuiUnavailable': 'স্মার্ট অঙ্কন চার্ট বর্তমানে অনুপলব্ধ',
   'canvas.topBar.zhihuiNeedMindmap': 'ইলাস্ট্রেশন শুধুমাত্র মাইন্ড ম্যাপিং সমর্থন করে',
-  'canvas.topBar.zhihuiSaveFailed': 'মানচিত্র সংরক্ষণ করতে ব্যর্থ হয়েছে এবং তৈরি করা মানচিত্র খুলতে পারে না৷',
+  'canvas.topBar.zhihuiSaveFailed':
+    'মানচিত্র সংরক্ষণ করতে ব্যর্থ হয়েছে এবং তৈরি করা মানচিত্র খুলতে পারে না৷',
   'canvas.topBar.sharedCollab': 'একসাথে সহযোগিতা করুন',
   'canvas.topBar.teachingDesign': 'MindMate AI',
   'canvas.subtitles.tooltip': 'লাইভ সাবটাইটেল (মাইক্রোফোন)',
@@ -726,29 +799,34 @@ export default {
   'canvas.subtitles.listening': 'শোনা হচ্ছে...',
   'canvas.subtitles.micFailed': 'মাইক্রোফোন ব্যবহার করতে অক্ষম।',
   'canvas.subtitles.micUnavailable': 'বর্তমান ব্রাউজার মাইক্রোফোন ব্যবহার করতে পারে না।',
-  'canvas.subtitles.wsError': 'সাবটাইটেল সংযোগ ব্যর্থ হয়েছে, অনুগ্রহ করে নেটওয়ার্ক এবং লগইন স্থিতি পরীক্ষা করুন৷',
+  'canvas.subtitles.wsError':
+    'সাবটাইটেল সংযোগ ব্যর্থ হয়েছে, অনুগ্রহ করে নেটওয়ার্ক এবং লগইন স্থিতি পরীক্ষা করুন৷',
   'canvas.subtitles.genericError': 'সাবটাইটেল ত্রুটি',
   'canvas.translation.tooltip': 'লাইভ অনুবাদ (মাইক্রোফোন)',
   'canvas.translation.aria': 'রিয়েল-টাইম অনুবাদ পরিবর্তন করুন',
   'canvas.translation.listening': 'অনুবাদ শোনা হচ্ছে...',
   'canvas.translation.micFailed': 'মাইক্রোফোন ব্যবহার করতে অক্ষম।',
   'canvas.translation.micUnavailable': 'বর্তমান ব্রাউজার মাইক্রোফোন ব্যবহার করতে পারে না।',
-  'canvas.translation.wsError': 'অনুবাদ সংযোগ ব্যর্থ হয়েছে, অনুগ্রহ করে নেটওয়ার্ক এবং লগইন স্থিতি পরীক্ষা করুন৷',
+  'canvas.translation.wsError':
+    'অনুবাদ সংযোগ ব্যর্থ হয়েছে, অনুগ্রহ করে নেটওয়ার্ক এবং লগইন স্থিতি পরীক্ষা করুন৷',
   'canvas.translation.genericError': 'অনুবাদ ত্রুটি',
   'canvas.translation.start': 'অনুবাদ শুরু করুন',
   'canvas.translation.stop': 'অনুবাদ বন্ধ করুন',
   'canvas.topBar.snapshotRecallTooltip': 'স্ন্যাপশট পুনরুদ্ধার করুন {n}',
   'canvas.topBar.snapshotRecallTitle': 'স্ন্যাপশট পুনরুদ্ধার করুন',
-  'canvas.topBar.snapshotRecallConfirm': 'স্ন্যাপশট {n} পুনরুদ্ধার করবেন? বর্তমান পরিবর্তন প্রতিস্থাপন করা হবে.',
+  'canvas.topBar.snapshotRecallConfirm':
+    'স্ন্যাপশট {n} পুনরুদ্ধার করবেন? বর্তমান পরিবর্তন প্রতিস্থাপন করা হবে.',
   'canvas.topBar.snapshotRecallConfirmBtn': 'পুনরুদ্ধার',
   'canvas.topBar.snapshotRecallCancelBtn': 'বাতিল করুন',
   'canvas.topBar.snapshotRecallHistory': 'পুনরুদ্ধারের আগে স্ন্যাপশট {n}',
   'canvas.topBar.snapshotRecallFailed': 'স্ন্যাপশট পুনরুদ্ধার ব্যর্থ হয়েছে, আবার চেষ্টা করুন',
-  'canvas.topBar.snapshotRecallNoDiagram': 'অনুগ্রহ করে প্রথমে গ্যালারিতে আইকনটি সংরক্ষণ করুন এবং তারপর স্ন্যাপশটটি পুনরুদ্ধার করুন৷',
+  'canvas.topBar.snapshotRecallNoDiagram':
+    'অনুগ্রহ করে প্রথমে গ্যালারিতে আইকনটি সংরক্ষণ করুন এবং তারপর স্ন্যাপশটটি পুনরুদ্ধার করুন৷',
   'canvas.topBar.snapshotRecallNoType': 'আইকন টাইপ এখনও প্রস্তুত নয়, পরে আবার চেষ্টা করুন.',
   'canvas.topBar.snapshotDeleted': 'মুছে ফেলা স্ন্যাপশট {n}',
   'canvas.topBar.snapshotDeleteFailed': 'স্ন্যাপশট মুছে ফেলতে ব্যর্থ হয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন',
-  'canvas.topBar.snapshotBadgeTooltip': 'স্ন্যাপশট পুনরুদ্ধার করতে ক্লিক করুন {n} · Ctrl+মুছে ফেলতে ক্লিক করুন',
+  'canvas.topBar.snapshotBadgeTooltip':
+    'স্ন্যাপশট পুনরুদ্ধার করতে ক্লিক করুন {n} · Ctrl+মুছে ফেলতে ক্লিক করুন',
   'canvas.topBar.snapshotRecallingTooltip': 'স্ন্যাপশট পুনরুদ্ধার করা হচ্ছে {n}...',
   'canvas.zoomControls.exitFullscreen': 'পূর্ণ স্ক্রীন থেকে প্রস্থান করুন',
   'canvas.zoomControls.fitCanvas': 'ক্যানভাসের সাথে মানিয়ে নিন',
@@ -802,7 +880,8 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'শাখা',
   'canvas.mindMapSlideOverlay.region': 'স্লাইড শো নিয়ন্ত্রণ',
   'canvas.mindMapSlideOverlay.progress': 'স্লাইড অগ্রগতি, লাফ দিতে ক্লিক করুন',
-  'canvas.mindMapSlideOverlay.shortcuts': 'ক্যানভাসে ক্লিক করুন বা স্পেস/→ পরবর্তী পৃষ্ঠা চাপুন · ← পূর্ববর্তী পৃষ্ঠা · হোম/এন্ড হোম/শেষ পৃষ্ঠা · স্লাইডশো থেকে প্রস্থান করতে Esc',
+  'canvas.mindMapSlideOverlay.shortcuts':
+    'ক্যানভাসে ক্লিক করুন বা স্পেস/→ পরবর্তী পৃষ্ঠা চাপুন · ← পূর্ববর্তী পৃষ্ঠা · হোম/এন্ড হোম/শেষ পৃষ্ঠা · স্লাইডশো থেকে প্রস্থান করতে Esc',
   'canvas.mindMapSlideOverlay.exit': 'স্লাইডশো থেকে প্রস্থান করুন',
   'canvas.mindMapSlideOverlay.collapse': 'নিয়ন্ত্রণ বার সঙ্কুচিত করুন',
   'canvas.mindMapSlideOverlay.expand': 'কন্ট্রোল বার প্রসারিত করুন',
@@ -815,9 +894,12 @@ export default {
   'canvasPage.collaborationFooterOwner': '{username} এর জন্য অনলাইন সহযোগিতা',
   'canvasPage.collaborationFooterOwnerDiagram': '{username} এর জন্য "{diagramTitle}" সিনার্জি আইকন',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」অনলাইন সহযোগিতা',
-  'canvasPage.collaborationFooterSchool': 'ক্যাম্পাসে সহযোগিতা চলছে—কথোপকথনের তালিকা থেকে সহকর্মীরা যোগ দিতে পারেন।',
-  'canvasPage.collaborationFooterSchoolDiagram': 'ক্যাম্পাসের সহযোগিতা "{diagramTitle}" চলছে - সহকর্মীরা কথোপকথনের তালিকা থেকে যোগ দিতে পারেন।',
-  'canvasPage.collabRoomIdleEnding': 'প্রায় {seconds} সেকেন্ড নিষ্ক্রিয় থাকার পরে আইকন সহযোগিতা স্বয়ংক্রিয়ভাবে শেষ হয়ে যাবে - আইকন সম্পাদনা বিলম্বিত হতে পারে',
+  'canvasPage.collaborationFooterSchool':
+    'ক্যাম্পাসে সহযোগিতা চলছে—কথোপকথনের তালিকা থেকে সহকর্মীরা যোগ দিতে পারেন।',
+  'canvasPage.collaborationFooterSchoolDiagram':
+    'ক্যাম্পাসের সহযোগিতা "{diagramTitle}" চলছে - সহকর্মীরা কথোপকথনের তালিকা থেকে যোগ দিতে পারেন।',
+  'canvasPage.collabRoomIdleEnding':
+    'প্রায় {seconds} সেকেন্ড নিষ্ক্রিয় থাকার পরে আইকন সহযোগিতা স্বয়ংক্রিয়ভাবে শেষ হয়ে যাবে - আইকন সম্পাদনা বিলম্বিত হতে পারে',
   'conceptMap.focus.noResult': 'কোন ফলাফল নেই',
   'conceptMap.focus.validationRequestFailed': 'যাচাইকরণের অনুরোধ ব্যর্থ হয়েছে৷',
   'diagram.aiGenerating': 'এআই...',
@@ -848,7 +930,8 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'নোড ফাংশন যোগ করা উন্নয়নাধীন আছে',
   'diagram.contextMenu.paste': 'পেস্ট করুন',
   'diagram.contextMenu.warningCreateDiagramFirst': 'প্রথমে একটি আইকন তৈরি করুন',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'অনুগ্রহ করে প্রথমে সাদৃশ্য বা পার্থক্য নোড নির্বাচন করুন',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff':
+    'অনুগ্রহ করে প্রথমে সাদৃশ্য বা পার্থক্য নোড নির্বাচন করুন',
   'diagram.defaultNewConcept': 'নতুন ধারণা',
   'diagram.dimension.classificationAz': 'শ্রেণিবিন্যাস ভিত্তি',
   'diagram.dimension.classificationEn': 'শ্রেণিবিন্যাস ভিত্তি',
@@ -873,31 +956,45 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'টুলবার সঙ্কুচিত করুন',
   'canvas.mindMapSideToolbar.outline': 'অনুক্রমিক রূপরেখা',
   'canvas.mindMapSideToolbar.waterfall': 'এআই ব্রেইনস্টর্মিং',
-  'canvas.mindMapWaterfall.panelHint': 'শাখা প্রস্তাবনা তৈরি করতে নোডটি নির্বাচন করুন এবং সেগুলি সন্নিবেশ করতে ক্যানভাসে টেনে আনুন৷',
-  'canvas.mindMapWaterfall.emptyHint': 'এখনও কোনও পরামর্শ নেই, অনুগ্রহ করে প্রথমে ক্যানভাসে নোডটি নির্বাচন করুন বা পুনরায় তৈরি করতে ক্লিক করুন৷',
-  'canvas.mindMapWaterfall.dragHint': 'মাল্টি-সিলেক্ট ক্লিক করুন এবং সন্নিবেশ করতে মানচিত্র নোডে টেনে আনুন; এটিকে প্রথম-স্তরের শাখা হিসেবে যোগ করতে একটি ফাঁকা স্থানে টেনে আনুন।',
+  'canvas.mindMapWaterfall.panelHint':
+    'শাখা প্রস্তাবনা তৈরি করতে নোডটি নির্বাচন করুন এবং সেগুলি সন্নিবেশ করতে ক্যানভাসে টেনে আনুন৷',
+  'canvas.mindMapWaterfall.emptyHint':
+    'এখনও কোনও পরামর্শ নেই, অনুগ্রহ করে প্রথমে ক্যানভাসে নোডটি নির্বাচন করুন বা পুনরায় তৈরি করতে ক্লিক করুন৷',
+  'canvas.mindMapWaterfall.dragHint':
+    'মাল্টি-সিলেক্ট ক্লিক করুন এবং সন্নিবেশ করতে মানচিত্র নোডে টেনে আনুন; এটিকে প্রথম-স্তরের শাখা হিসেবে যোগ করতে একটি ফাঁকা স্থানে টেনে আনুন।',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'এআই ব্রেনস্টর্মিং থেকে নোডগুলিতে টেনে আনুন',
-  'canvas.mindMapOneSentence.intro': 'বিষয় লিখুন, বা কাঠামোগত প্রয়োজনীয়তা বর্ণনা করুন যেমন শাখার সংখ্যা, শ্রেণিবিন্যাস মাত্রা, ধাপ ইত্যাদি।',
-  'canvas.mindMapOneSentence.requirementsPlaceholder': 'উদাহরণস্বরূপ: বেইজিং তিন দিনের সফর পরিকল্পনা, চারটি শাখা: পোশাক, খাদ্য, বাসস্থান এবং পরিবহন',
+  'canvas.mindMapOneSentence.intro':
+    'বিষয় লিখুন, বা কাঠামোগত প্রয়োজনীয়তা বর্ণনা করুন যেমন শাখার সংখ্যা, শ্রেণিবিন্যাস মাত্রা, ধাপ ইত্যাদি।',
+  'canvas.mindMapOneSentence.requirementsPlaceholder':
+    'উদাহরণস্বরূপ: বেইজিং তিন দিনের সফর পরিকল্পনা, চারটি শাখা: পোশাক, খাদ্য, বাসস্থান এবং পরিবহন',
   'canvas.mindMapOneSentence.examplesTitle': 'প্রস্তাবিত অনুপ্রেরণা',
   'canvas.mindMapOneSentence.generateButton': 'তৈরি করা শুরু করুন',
-  'canvas.mindMapOneSentence.example1': 'বেইজিং তিন দিনের ভ্রমণ পরিকল্পনা, চারটি শাখা: পোশাক, খাদ্য, বাসস্থান এবং পরিবহন',
-  'canvas.mindMapOneSentence.example2': '"নতুন পণ্য লঞ্চ" বিশ্লেষণ করতে SWOT ব্যবহার করুন: শক্তি, দুর্বলতা, সুযোগ, হুমকি',
-  'canvas.mindMapOneSentence.example3': 'প্রাথমিক বিদ্যালয়ের বিজ্ঞান ক্লাস "পানির তিনটি রাজ্য পরিবর্তন", সহজ ভাষা, প্রতি স্তরে 6 শব্দের বেশি নয়',
+  'canvas.mindMapOneSentence.example1':
+    'বেইজিং তিন দিনের ভ্রমণ পরিকল্পনা, চারটি শাখা: পোশাক, খাদ্য, বাসস্থান এবং পরিবহন',
+  'canvas.mindMapOneSentence.example2':
+    '"নতুন পণ্য লঞ্চ" বিশ্লেষণ করতে SWOT ব্যবহার করুন: শক্তি, দুর্বলতা, সুযোগ, হুমকি',
+  'canvas.mindMapOneSentence.example3':
+    'প্রাথমিক বিদ্যালয়ের বিজ্ঞান ক্লাস "পানির তিনটি রাজ্য পরিবর্তন", সহজ ভাষা, প্রতি স্তরে 6 শব্দের বেশি নয়',
   'canvas.mindMapOneSentence.suggestion.add_node': 'একটি চীনা শাখা যোগ করুন',
   'canvas.mindMapOneSentence.suggestion.update_node': 'পানীয় বিশ্লেষণ পানীয় বিশ্লেষণ পরিবর্তন করুন',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'সবুজ চা 2.1 পরিবর্তন করুন',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'নম্বরটি সক্রিয় করার পরে, আপনি বলতে পারেন "2.1 তে পরিবর্তন করুন..." "2য় থেকে পরিবর্তন করুন..."',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint':
+    'নম্বরটি সক্রিয় করার পরে, আপনি বলতে পারেন "2.1 তে পরিবর্তন করুন..." "2য় থেকে পরিবর্তন করুন..."',
   'canvas.mindMapOneSentence.suggestion.update_center': 'থিম চা পরিবর্তন করা হয়',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'পানীয় বিশ্লেষণ শাখা মুছুন',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'চীনের শাখাটি সম্পূর্ণ করুন',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'মানচিত্র সম্পূর্ণ করতে আমাকে সাহায্য করুন',
-  'canvas.mindMapOneSentence.suggestion.set_content_level': 'পেশাদার বিষয়বস্তুকে সাধারণ, প্রাথমিক বিদ্যালয়, জুনিয়র হাই স্কুল, হাই স্কুল, কলেজ, প্রাপ্তবয়স্ক বা বিশেষজ্ঞে পরিবর্তন করুন',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'পেশাদার সামগ্রী {level} এ পরিবর্তিত হয়েছে',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'সপ্তম স্তর নীচে "পেশাদার সামগ্রী" এর সাথে সামঞ্জস্যপূর্ণ',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'সংখ্যা, চাইনিজ, বৃত্ত, অক্ষর বা অধ্যায় সংখ্যা সক্ষম করুন',
+  'canvas.mindMapOneSentence.suggestion.set_content_level':
+    'পেশাদার বিষয়বস্তুকে সাধারণ, প্রাথমিক বিদ্যালয়, জুনিয়র হাই স্কুল, হাই স্কুল, কলেজ, প্রাপ্তবয়স্ক বা বিশেষজ্ঞে পরিবর্তন করুন',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
+    'পেশাদার সামগ্রী {level} এ পরিবর্তিত হয়েছে',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
+    'সপ্তম স্তর নীচে "পেশাদার সামগ্রী" এর সাথে সামঞ্জস্যপূর্ণ',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
+    'সংখ্যা, চাইনিজ, বৃত্ত, অক্ষর বা অধ্যায় সংখ্যা সক্ষম করুন',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': '{style} নম্বর সক্ষম করুন',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'আপনি বলতে পারেন "ডিজিটাল নম্বরিং সক্ষম করুন" "চীনা নম্বর সক্ষম করুন"',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
+    'আপনি বলতে পারেন "ডিজিটাল নম্বরিং সক্ষম করুন" "চীনা নম্বর সক্ষম করুন"',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'সংখ্যা',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'চাইনিজ',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'বৃত্ত',
@@ -907,7 +1004,8 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'লুকানো নম্বর',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'চীনের এই শাখাটি ব্যাখ্যা কর',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'এই নোড পরিচয় করিয়ে দিন',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'আপনি বলতে পারেন "চীন ব্যাখ্যা করুন" এবং "এই নোডের পরিচয় দিন"; একটি নোড নির্বাচন করার পরে, আপনি "এই পরিচয় দিন" বলতে পারেন।',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
+    'আপনি বলতে পারেন "চীন ব্যাখ্যা করুন" এবং "এই নোডের পরিচয় দিন"; একটি নোড নির্বাচন করার পরে, আপনি "এই পরিচয় দিন" বলতে পারেন।',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'নোড অপারেশন গাইড',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'নোড অপারেশন নির্দেশিকা সঙ্কুচিত করুন',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'নাম দ্বারা',
@@ -922,48 +1020,79 @@ export default {
   'canvas.mindMapOneSentence.photoInvalidType': 'দয়া করে একটি JPG, PNG বা WebP ছবি নির্বাচন করুন৷',
   'canvas.mindMapOneSentence.photoTooLarge': 'ছবি খুব বড়, সর্বোচ্চ 10MB।',
   'canvas.mindMapOneSentence.photoUntitledMap': 'মনের মানচিত্র',
-  'canvas.mindMapOneSentence.photoHanddrawnReply': 'হাতে আঁকা মনের মানচিত্র "{topic}" সনাক্ত করা হয়েছে৷ ক্যানভাসে পুনঃনির্মিত, কাঠামোর রূপরেখা নথির সারাংশে সংরক্ষিত।',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'হাতে আঁকা মনের মানচিত্র "{topic}" সনাক্ত করা হয়েছে৷ নেটিভ ক্যানভাসে পুনর্নির্মিত, কাঠামোর রূপরেখা নথির সারাংশে সংরক্ষিত। গ্যালারি সিঙ্ক্রোনাইজেশন সম্পূর্ণ হয়নি, দয়া করে সংরক্ষণ করুন বা আবার চেষ্টা করুন৷',
-  'canvas.mindMapOneSentence.photoOcrReply': 'স্বীকৃত চিত্র পাঠ্য:\n{excerpt}\n\nসম্পূর্ণ লেখাটি নথির সারাংশে সংরক্ষণ করা হয়েছে।',
+  'canvas.mindMapOneSentence.photoHanddrawnReply':
+    'হাতে আঁকা মনের মানচিত্র "{topic}" সনাক্ত করা হয়েছে৷ ক্যানভাসে পুনঃনির্মিত, কাঠামোর রূপরেখা নথির সারাংশে সংরক্ষিত।',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
+    'হাতে আঁকা মনের মানচিত্র "{topic}" সনাক্ত করা হয়েছে৷ নেটিভ ক্যানভাসে পুনর্নির্মিত, কাঠামোর রূপরেখা নথির সারাংশে সংরক্ষিত। গ্যালারি সিঙ্ক্রোনাইজেশন সম্পূর্ণ হয়নি, দয়া করে সংরক্ষণ করুন বা আবার চেষ্টা করুন৷',
+  'canvas.mindMapOneSentence.photoOcrReply':
+    'স্বীকৃত চিত্র পাঠ্য:\n{excerpt}\n\nসম্পূর্ণ লেখাটি নথির সারাংশে সংরক্ষণ করা হয়েছে।',
   'canvas.mindMapOneSentence.photoFailed': 'ছবি প্রক্রিয়া করা যাবে না.',
   'canvas.mindMapOneSentence.micDenied': 'মাইক্রোফোন উপলব্ধ নেই, ব্রাউজার অনুমতি পরীক্ষা করুন',
   'canvas.mindMapOneSentence.ttsToggle': 'জোরে জোরে সুইচ পড়ুন',
-  'canvas.mindMapOneSentence.kittyWelcome': 'হ্যালো, আপনি কোন মাইন্ড ডায়াগ্রামটি আঁকতে চান তা আমাকে বলুন, অথবা আমাকে পরে এটি সংশোধন করতে সাহায্য করুন।',
+  'canvas.mindMapOneSentence.kittyWelcome':
+    'হ্যালো, আপনি কোন মাইন্ড ডায়াগ্রামটি আঁকতে চান তা আমাকে বলুন, অথবা আমাকে পরে এটি সংশোধন করতে সাহায্য করুন।',
   'canvas.mindMapOneSentence.switchDiagramType': 'ঠিক আছে, {type} এ স্যুইচ করা হচ্ছে...',
   'canvas.mindMapOneSentence.kittyGenerating': 'ঠিক আছে, মানচিত্র তৈরি করা হচ্ছে...',
-  'canvas.mindMapOneSentence.kittyGenerateDone': 'মানচিত্র তৈরি করা হয়েছে। শাখা বা নোড পরিবর্তন করতে টাইপ করা চালিয়ে যান।',
-  'canvas.mindMapOneSentence.kittyGenerateFailed': 'মানচিত্র তৈরি ব্যর্থ হয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন বা বিবরণ সামঞ্জস্য করুন৷',
-  'canvas.mindMapOneSentence.kittyEditFailed': 'পরিবর্তন সম্পূর্ণ করতে অক্ষম, অন্য শব্দ দিয়ে আবার চেষ্টা করুন.',
-  'canvas.mindMapOneSentence.kittyEditStale': 'এই পরিবর্তনটি ক্যানভাসে কার্যকর হয়নি (এটি মেয়াদ শেষ হয়ে যেতে পারে বা কোন পরিবর্তন নেই), অনুগ্রহ করে আবার চেষ্টা করুন।',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'ক্যানভাস এই পরিবর্তনটি নিশ্চিত করতে ব্যর্থ হয়েছে এবং মানচিত্রটি আগের মতোই রয়ে গেছে।',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'স্থানীয় ফাইল সংশোধন করা হয়েছে, কিন্তু সিঙ্ক্রোনাইজেশন ব্যর্থ হয়েছে. পরে আবার চেষ্টা করুন.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'ক্যানভাস সিঙ্ক ব্যর্থ হয়েছে, অনুগ্রহ করে পরে আবার চেষ্টা করুন।',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'ক্যানভাস সিঙ্ক্রোনাইজেশন ব্যর্থ হয়েছে ({detail}), অনুগ্রহ করে পরে আবার চেষ্টা করুন।',
-  'canvas.mindMapOneSentence.kittyEditBusy': 'মানচিত্র তৈরি করা হচ্ছে, পরিবর্তন করার আগে এটি সম্পূর্ণ না হওয়া পর্যন্ত অপেক্ষা করুন।',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued': '{models} এর ফলাফল এখনও তৈরি করা হচ্ছে, এবং আপনার অনুরোধ সম্পূর্ণ হওয়ার পরে স্বয়ংক্রিয়ভাবে কার্যকর করা হবে।',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'অন্যান্য মডেলের ফলাফল এখনও তৈরি করা হচ্ছে, এবং আপনার অনুরোধ সম্পূর্ণ হওয়ার পরে স্বয়ংক্রিয়ভাবে কার্যকর করা হবে।',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'অন্যান্য মডেলগুলি সম্পন্ন হয়েছে এবং আপনার অনুরোধ কার্যকর করা চালিয়ে যাচ্ছে...',
+  'canvas.mindMapOneSentence.kittyGenerateDone':
+    'মানচিত্র তৈরি করা হয়েছে। শাখা বা নোড পরিবর্তন করতে টাইপ করা চালিয়ে যান।',
+  'canvas.mindMapOneSentence.kittyGenerateFailed':
+    'মানচিত্র তৈরি ব্যর্থ হয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন বা বিবরণ সামঞ্জস্য করুন৷',
+  'canvas.mindMapOneSentence.kittyEditFailed':
+    'পরিবর্তন সম্পূর্ণ করতে অক্ষম, অন্য শব্দ দিয়ে আবার চেষ্টা করুন.',
+  'canvas.mindMapOneSentence.kittyEditStale':
+    'এই পরিবর্তনটি ক্যানভাসে কার্যকর হয়নি (এটি মেয়াদ শেষ হয়ে যেতে পারে বা কোন পরিবর্তন নেই), অনুগ্রহ করে আবার চেষ্টা করুন।',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
+    'ক্যানভাস এই পরিবর্তনটি নিশ্চিত করতে ব্যর্থ হয়েছে এবং মানচিত্রটি আগের মতোই রয়ে গেছে।',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed':
+    'স্থানীয় ফাইল সংশোধন করা হয়েছে, কিন্তু সিঙ্ক্রোনাইজেশন ব্যর্থ হয়েছে. পরে আবার চেষ্টা করুন.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed':
+    'ক্যানভাস সিঙ্ক ব্যর্থ হয়েছে, অনুগ্রহ করে পরে আবার চেষ্টা করুন।',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
+    'ক্যানভাস সিঙ্ক্রোনাইজেশন ব্যর্থ হয়েছে ({detail}), অনুগ্রহ করে পরে আবার চেষ্টা করুন।',
+  'canvas.mindMapOneSentence.kittyEditBusy':
+    'মানচিত্র তৈরি করা হচ্ছে, পরিবর্তন করার আগে এটি সম্পূর্ণ না হওয়া পর্যন্ত অপেক্ষা করুন।',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued':
+    '{models} এর ফলাফল এখনও তৈরি করা হচ্ছে, এবং আপনার অনুরোধ সম্পূর্ণ হওয়ার পরে স্বয়ংক্রিয়ভাবে কার্যকর করা হবে।',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
+    'অন্যান্য মডেলের ফলাফল এখনও তৈরি করা হচ্ছে, এবং আপনার অনুরোধ সম্পূর্ণ হওয়ার পরে স্বয়ংক্রিয়ভাবে কার্যকর করা হবে।',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming':
+    'অন্যান্য মডেলগুলি সম্পন্ন হয়েছে এবং আপনার অনুরোধ কার্যকর করা চালিয়ে যাচ্ছে...',
   'canvas.mindMapOneSentence.requestQueued': 'সারিবদ্ধ',
   'canvas.mindMapOneSentence.requestFailed': 'সম্পন্ন হয়নি',
-  'canvas.mindMapOneSentence.kittyEditAccessDenied': 'আপনার কাছে বর্তমানে এই মানচিত্রটি সংশোধন করার অনুমতি নেই৷',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'মানচিত্রটি সবেমাত্র আপডেট করা হয়েছে এবং এই পরিবর্তনের মেয়াদ শেষ হয়ে গেছে। আপনার পরিবর্তন আবার বলুন.',
-  'canvas.mindMapOneSentence.kittyEditTimeout': 'এই পরিবর্তনের সময় শেষ হয়ে গেছে এবং মানচিত্র আপডেট নাও হতে পারে। আবার চেষ্টা করুন.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner': 'সম্পাদনাযোগ্য ক্যানভাসটি এই মুহূর্তে পাওয়া যাবে না৷ অনুগ্রহ করে নিশ্চিত করুন যে ক্যানভাস খোলা আছে এবং আবার চেষ্টা করুন।',
-  'canvas.mindMapOneSentence.kittyEditAddFailed': 'দুঃখিত, নোড যোগ করা যাবে না. নাম নিশ্চিত করুন এবং আবার চেষ্টা করুন.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'দুঃখিত, নোড সংশোধন করা যাবে না. নাম নিশ্চিত করুন এবং আবার চেষ্টা করুন.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'দুঃখিত, বিষয় আপডেট করা যাবে না. আবার চেষ্টা করুন.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'দুঃখিত, নোড মুছে ফেলা যাবে না. নাম নিশ্চিত করুন এবং আবার চেষ্টা করুন.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'দুঃখিত, এই শাখার জন্য কোন স্বয়ংক্রিয়-সম্পূর্ণতা নেই। আপনি আবার "স্বয়ংসম্পূর্ণ" বলতে পারেন।',
+  'canvas.mindMapOneSentence.kittyEditAccessDenied':
+    'আপনার কাছে বর্তমানে এই মানচিত্রটি সংশোধন করার অনুমতি নেই৷',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision':
+    'মানচিত্রটি সবেমাত্র আপডেট করা হয়েছে এবং এই পরিবর্তনের মেয়াদ শেষ হয়ে গেছে। আপনার পরিবর্তন আবার বলুন.',
+  'canvas.mindMapOneSentence.kittyEditTimeout':
+    'এই পরিবর্তনের সময় শেষ হয়ে গেছে এবং মানচিত্র আপডেট নাও হতে পারে। আবার চেষ্টা করুন.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner':
+    'সম্পাদনাযোগ্য ক্যানভাসটি এই মুহূর্তে পাওয়া যাবে না৷ অনুগ্রহ করে নিশ্চিত করুন যে ক্যানভাস খোলা আছে এবং আবার চেষ্টা করুন।',
+  'canvas.mindMapOneSentence.kittyEditAddFailed':
+    'দুঃখিত, নোড যোগ করা যাবে না. নাম নিশ্চিত করুন এবং আবার চেষ্টা করুন.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
+    'দুঃখিত, নোড সংশোধন করা যাবে না. নাম নিশ্চিত করুন এবং আবার চেষ্টা করুন.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed':
+    'দুঃখিত, বিষয় আপডেট করা যাবে না. আবার চেষ্টা করুন.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
+    'দুঃখিত, নোড মুছে ফেলা যাবে না. নাম নিশ্চিত করুন এবং আবার চেষ্টা করুন.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
+    'দুঃখিত, এই শাখার জন্য কোন স্বয়ংক্রিয়-সম্পূর্ণতা নেই। আপনি আবার "স্বয়ংসম্পূর্ণ" বলতে পারেন।',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'এই শাখাটি সম্পন্ন হয়েছে।',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'এসব শাখার কাজ শেষ হয়েছে।',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'কিছু শাখার কাজ শেষ হয়েছে, আবার কিছু হয়নি। আপনি আবার "স্বয়ংসম্পূর্ণ" বলতে পারেন।',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
+    'কিছু শাখার কাজ শেষ হয়েছে, আবার কিছু হয়নি। আপনি আবার "স্বয়ংসম্পূর্ণ" বলতে পারেন।',
   'canvas.mindMapOneSentence.kittyWorking': 'ঠিক আছে, প্রক্রিয়া করা হচ্ছে...',
-  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
-  'canvas.mindMapOneSentence.kittyConnectFailed': 'এই মুহূর্তে ক্যানভাস কিটির সাথে সংযোগ করা যাচ্ছে না। অনুগ্রহ করে নিশ্চিত করুন যে মানচিত্রটি কম্পিউটারে খোলা আছে এবং আবার চেষ্টা করুন৷',
+  'canvas.mindMapOneSentence.kittyUnavailable':
+    'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
+  'canvas.mindMapOneSentence.kittyConnectFailed':
+    'এই মুহূর্তে ক্যানভাস কিটির সাথে সংযোগ করা যাচ্ছে না। অনুগ্রহ করে নিশ্চিত করুন যে মানচিত্রটি কম্পিউটারে খোলা আছে এবং আবার চেষ্টা করুন৷',
   'canvas.mindMapOneSentence.clarifyChoices': 'একটি নির্বাচন করুন',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'সেল ফোন কিটি সনাক্ত করা হয়েছে এবং এই ছবির সাথে সংযোগ করছে৷ অনুগ্রহ করে আপনার মোবাইল ফোনে কথা বলতে বা টাইপ করতে টিপুন এবং ধরে রাখুন। কম্পিউটারে টাইপ করা থামানো হয়েছে।',
-  'canvas.mindMapOneSentence.scopeDivergenceHint': 'কিটি তার মোবাইল ফোনে আরেকটি মানচিত্র খুলল। আপনার ফোনে এটি সিঙ্ক করুন, অথবা এখানে মানচিত্র খুলুন.',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'অনুগ্রহ করে আপনার ফোনে কিটি প্রবেশ করুন...',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
+    'সেল ফোন কিটি সনাক্ত করা হয়েছে এবং এই ছবির সাথে সংযোগ করছে৷ অনুগ্রহ করে আপনার মোবাইল ফোনে কথা বলতে বা টাইপ করতে টিপুন এবং ধরে রাখুন। কম্পিউটারে টাইপ করা থামানো হয়েছে।',
+  'canvas.mindMapOneSentence.scopeDivergenceHint':
+    'কিটি তার মোবাইল ফোনে আরেকটি মানচিত্র খুলল। আপনার ফোনে এটি সিঙ্ক করুন, অথবা এখানে মানচিত্র খুলুন.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder':
+    'অনুগ্রহ করে আপনার ফোনে কিটি প্রবেশ করুন...',
   'canvas.mindMapNodeExplain.titleFallback': 'নোড ব্যাখ্যা',
   'canvas.mindMapNodeExplain.requestFailed': 'এই মুহূর্তে ব্যাখ্যা করতে অক্ষম, পরে আবার চেষ্টা করুন.',
   'canvas.mindMapNodeExplain.thinking': 'ভাবছেন',
@@ -982,17 +1111,22 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'চ্যাট ইতিহাস',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'ফাইল আপলোড',
   'canvas.mindMapDocumentSummary.tabPaste': 'পাঠ্য পেস্ট করা হচ্ছে',
-  'canvas.mindMapDocumentSummary.pasteHintLite': 'কাগজপত্র, নোট বা মিটিং মিনিটে পেস্ট করুন এবং আমরা কাঠামোটি পরিমার্জিত করব এবং একটি মন মানচিত্র তৈরি করব।',
+  'canvas.mindMapDocumentSummary.pasteHintLite':
+    'কাগজপত্র, নোট বা মিটিং মিনিটে পেস্ট করুন এবং আমরা কাঠামোটি পরিমার্জিত করব এবং একটি মন মানচিত্র তৈরি করব।',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'চ্যাট ইতিহাস',
-  'canvas.mindMapDocumentSummary.intro': 'মূল পয়েন্টগুলি পরিমার্জন করা এবং আরও সঠিক মনের মানচিত্র তৈরি করা',
+  'canvas.mindMapDocumentSummary.intro':
+    'মূল পয়েন্টগুলি পরিমার্জন করা এবং আরও সঠিক মনের মানচিত্র তৈরি করা',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'ফাইল আপলোড করতে ক্লিক করুন',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'পিডিএফ, ওয়ার্ড, পিপিটি, এক্সেল, পাঠ্য, ছবি, অডিও সমর্থন করে; শুধুমাত্র নিষ্কাশিত মার্কডাউন বজায় রাখা হয়',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint':
+    'পিডিএফ, ওয়ার্ড, পিপিটি, এক্সেল, পাঠ্য, ছবি, অডিও সমর্থন করে; শুধুমাত্র নিষ্কাশিত মার্কডাউন বজায় রাখা হয়',
   'canvas.mindMapDocumentSummary.invalidFileType': 'এই ফাইল টাইপ সমর্থিত নয়',
   'canvas.mindMapDocumentSummary.saveContent': 'বিষয়বস্তু সংরক্ষণ করুন',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'ধরুন এবং সংরক্ষণ করুন',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'ওয়েব সামগ্রী ক্রল করা হচ্ছে...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite': 'সর্বজনীন ওয়েব পৃষ্ঠার লিঙ্কটি আটকান এবং আমরা পাঠ্যটিকে ক্রল করার এবং মার্কডাউন হিসাবে সংরক্ষণ করার জন্য যথাসাধ্য চেষ্টা করব।',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'সরাসরি লিঙ্ক পেস্ট করা সার্ভার দ্বারা ক্রল করা হবে, এবং আপনার লগইন অবস্থা ব্যবহার করা যাবে না. লগইন বা অনুমতি প্রয়োজন এমন কিছু পৃষ্ঠা সম্পূর্ণরূপে ক্যাপচার করা যাবে না। একটি সম্পূর্ণ ওয়েব পৃষ্ঠার স্ন্যাপশটের জন্য, অনুগ্রহ করে Chrome এক্সটেনশনটি ব্যবহার করুন৷',
+  'canvas.mindMapDocumentSummary.webLinkHintLite':
+    'সর্বজনীন ওয়েব পৃষ্ঠার লিঙ্কটি আটকান এবং আমরা পাঠ্যটিকে ক্রল করার এবং মার্কডাউন হিসাবে সংরক্ষণ করার জন্য যথাসাধ্য চেষ্টা করব।',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
+    'সরাসরি লিঙ্ক পেস্ট করা সার্ভার দ্বারা ক্রল করা হবে, এবং আপনার লগইন অবস্থা ব্যবহার করা যাবে না. লগইন বা অনুমতি প্রয়োজন এমন কিছু পৃষ্ঠা সম্পূর্ণরূপে ক্যাপচার করা যাবে না। একটি সম্পূর্ণ ওয়েব পৃষ্ঠার স্ন্যাপশটের জন্য, অনুগ্রহ করে Chrome এক্সটেনশনটি ব্যবহার করুন৷',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Chrome এক্সটেনশন ডাউনলোড করুন',
   'canvas.mindMapDocumentSummary.statusExtracting': 'বের করা হচ্ছে...',
   'canvas.mindMapDocumentSummary.stageStarting': 'প্রস্তুতিতে…',
@@ -1001,17 +1135,22 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'ছবির পাঠ্য শনাক্ত করা হচ্ছে...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'অডিও প্রতিলিপি করা হচ্ছে...',
   'canvas.mindMapDocumentSummary.stageStoring': 'নিষ্কাশন ফলাফল সংরক্ষণ করা হচ্ছে...',
-  'canvas.mindMapDocumentSummary.replaceSourceHint': 'আবার আপলোড করা এই ছবির বর্তমান একমাত্র উৎস প্রতিস্থাপন করবে',
+  'canvas.mindMapDocumentSummary.replaceSourceHint':
+    'আবার আপলোড করা এই ছবির বর্তমান একমাত্র উৎস প্রতিস্থাপন করবে',
   'canvas.mindMapDocumentSummary.fromSource': '{name} থেকে',
   'canvas.mindMapDocumentSummary.deleteSource': 'উৎস সরান',
   'canvas.mindMapDocumentSummary.sourceDeleted': 'উৎস মুছে ফেলা হয়েছে এবং আবার আপলোড করা যাবে',
   'canvas.mindMapDocumentSummary.extractStarted': 'সামগ্রী বের করা হচ্ছে...',
   'canvas.mindMapDocumentSummary.extractFailed': 'এই ফাইল থেকে পাঠ্য নিষ্কাশন করতে অক্ষম',
-  'canvas.mindMapDocumentSummary.sourceBoundHint': 'মার্কডাউন প্রস্তুত। মনের মানচিত্র তৈরি করা যেতে পারে, অথবা উৎস মুছে ফেলা এবং পুনরায় আপলোড করা যেতে পারে।',
-  'canvas.mindMapDocumentSummary.deleteToRetry': 'ওয়েব লিঙ্কটি আবার আপলোড, পেস্ট বা পেস্ট করার আগে দয়া করে এই উত্সটি মুছুন।',
-  'canvas.mindMapDocumentSummary.chatIntroLite': 'ফাইল রিডিং টুল ডাউনলোড করুন, পেয়ারিং কোড লিখুন এবং এই চার্টে WeChat বা DingTalk চ্যাট ইতিহাস পাঠান।',
+  'canvas.mindMapDocumentSummary.sourceBoundHint':
+    'মার্কডাউন প্রস্তুত। মনের মানচিত্র তৈরি করা যেতে পারে, অথবা উৎস মুছে ফেলা এবং পুনরায় আপলোড করা যেতে পারে।',
+  'canvas.mindMapDocumentSummary.deleteToRetry':
+    'ওয়েব লিঙ্কটি আবার আপলোড, পেস্ট বা পেস্ট করার আগে দয়া করে এই উত্সটি মুছুন।',
+  'canvas.mindMapDocumentSummary.chatIntroLite':
+    'ফাইল রিডিং টুল ডাউনলোড করুন, পেয়ারিং কোড লিখুন এবং এই চার্টে WeChat বা DingTalk চ্যাট ইতিহাস পাঠান।',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'চ্যাট ইতিহাস প্রাপ্ত',
-  'canvas.mindMapDocumentSummary.chatDoneLite': 'চ্যাটের ইতিহাস সংরক্ষণ করা হয়েছে এবং ক্লিক করে তৈরি করা যেতে পারে',
+  'canvas.mindMapDocumentSummary.chatDoneLite':
+    'চ্যাটের ইতিহাস সংরক্ষণ করা হয়েছে এবং ক্লিক করে তৈরি করা যেতে পারে',
   'canvas.mindMapDocumentSummary.corpusStatus': 'সূচীকৃত {completed}/{total} উৎস',
   'canvas.mindMapDocumentSummary.noSources': 'এখনো কোন উৎস নেই, দয়া করে নিচের ট্যাবে যোগ করুন।',
   'canvas.mindMapDocumentSummary.noPackageYet': 'এখনো কোনো ডাটাবেস তৈরি হয়নি',
@@ -1022,72 +1161,98 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'ইন্ডেক্সিং...',
   'canvas.mindMapDocumentSummary.statusFailed': 'ব্যর্থ',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'জ্ঞান স্থান সক্রিয় করা হয় না',
-  'canvas.mindMapDocumentSummary.featureDisabledHint': 'নলেজ স্পেস বৈশিষ্ট্য সক্ষম হলে নথির সারাংশ পাওয়া যায়।',
-  'canvas.mindMapDocumentSummary.saveDiagramHint': 'প্যাকেজটি সংযুক্ত করতে এবং RAG পুনরুদ্ধার সক্ষম করতে অনুগ্রহ করে প্রথমে চার্টটি সংরক্ষণ করুন৷',
-  'canvas.mindMapDocumentSummary.chatIntro': 'ফাইল রিডিং টুল ডাউনলোড করুন, নিচে পেয়ারিং কোড লিখুন এবং এই ডাটাবেসে WeChat বা DingTalk চ্যাট রেকর্ড পাঠান।',
+  'canvas.mindMapDocumentSummary.featureDisabledHint':
+    'নলেজ স্পেস বৈশিষ্ট্য সক্ষম হলে নথির সারাংশ পাওয়া যায়।',
+  'canvas.mindMapDocumentSummary.saveDiagramHint':
+    'প্যাকেজটি সংযুক্ত করতে এবং RAG পুনরুদ্ধার সক্ষম করতে অনুগ্রহ করে প্রথমে চার্টটি সংরক্ষণ করুন৷',
+  'canvas.mindMapDocumentSummary.chatIntro':
+    'ফাইল রিডিং টুল ডাউনলোড করুন, নিচে পেয়ারিং কোড লিখুন এবং এই ডাটাবেসে WeChat বা DingTalk চ্যাট রেকর্ড পাঠান।',
   'canvas.mindMapDocumentSummary.pairingCode': 'পেয়ারিং কোড',
   'canvas.mindMapDocumentSummary.startPairingCode': 'পেয়ারিং কোড পান',
   'canvas.mindMapDocumentSummary.pairingExpires': '{minutes} মিনিটের মধ্যে বৈধ',
   'canvas.mindMapDocumentSummary.downloadReader': 'ফাইল রিডিং টুল ডাউনলোড করুন (উইন্ডোজ)',
   'canvas.mindMapDocumentSummary.chatWaiting': 'আপলোডের জন্য অপেক্ষা করা হচ্ছে...',
-  'canvas.mindMapDocumentSummary.chatReceived': 'চ্যাট ইতিহাস প্রাপ্ত করা হয়েছে এবং ডাটাবেসে যোগ করা হয়েছে',
+  'canvas.mindMapDocumentSummary.chatReceived':
+    'চ্যাট ইতিহাস প্রাপ্ত করা হয়েছে এবং ডাটাবেসে যোগ করা হয়েছে',
   'canvas.mindMapDocumentSummary.chatIndexing': 'ইনডেক্সিং চ্যাট ইতিহাস...',
   'canvas.mindMapDocumentSummary.chatDone': 'ডাটাবেসে চ্যাটের ইতিহাস যোগ করা হয়েছে',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'আপলোড বা ইন্ডেক্সিং ব্যর্থ হয়েছে, অনুগ্রহ করে পেয়ারিং কোড রিফ্রেশ করুন এবং আবার চেষ্টা করুন৷',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed':
+    'আপলোড বা ইন্ডেক্সিং ব্যর্থ হয়েছে, অনুগ্রহ করে পেয়ারিং কোড রিফ্রেশ করুন এবং আবার চেষ্টা করুন৷',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'পেয়ারিং কোড তৈরি করতে অক্ষম৷',
-  'canvas.mindMapDocumentSummary.chatExpired': 'পেয়ারিং কোডের মেয়াদ শেষ হয়ে গেছে, একটি নতুন কোড পেতে অনুগ্রহ করে রিফ্রেশ করুন',
+  'canvas.mindMapDocumentSummary.chatExpired':
+    'পেয়ারিং কোডের মেয়াদ শেষ হয়ে গেছে, একটি নতুন কোড পেতে অনুগ্রহ করে রিফ্রেশ করুন',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'পেয়ারিং কোড রিফ্রেশ করুন',
   'canvas.mindMapDocumentSummary.sessionStartFailed': 'নথির সারাংশ সেশন শুরু করতে অক্ষম৷',
-  'canvas.mindMapDocumentSummary.imageTooLarge': 'ছবিটি খুব বড়, দয়া করে 10MB এর মধ্যে একটি ফাইল আপলোড করুন৷',
-  'canvas.mindMapDocumentSummary.generateNoCorpus': 'অনুগ্রহ করে প্রথমে অন্তত একটি উৎস যোগ করুন, তারপর জেনারেট এ ক্লিক করুন',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'অনুগ্রহ করে প্রথমে ওয়েব কন্টেন্ট আপলোড, পেস্ট বা ক্রল করুন, তারপর জেনারেট এ ক্লিক করুন',
+  'canvas.mindMapDocumentSummary.imageTooLarge':
+    'ছবিটি খুব বড়, দয়া করে 10MB এর মধ্যে একটি ফাইল আপলোড করুন৷',
+  'canvas.mindMapDocumentSummary.generateNoCorpus':
+    'অনুগ্রহ করে প্রথমে অন্তত একটি উৎস যোগ করুন, তারপর জেনারেট এ ক্লিক করুন',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
+    'অনুগ্রহ করে প্রথমে ওয়েব কন্টেন্ট আপলোড, পেস্ট বা ক্রল করুন, তারপর জেনারেট এ ক্লিক করুন',
   'canvas.mindMapDocumentSummary.collabDisabled': 'লাইভ সহযোগিতার সময় উপলব্ধ নয়',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'তথ্যভান্ডারে উৎস যোগ করা হয়েছে',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'বিষয়বস্তু সংরক্ষণ করা হয়েছে, আপনি একটি মন মানচিত্র তৈরি করতে ক্লিক করতে পারেন',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite':
+    'বিষয়বস্তু সংরক্ষণ করা হয়েছে, আপনি একটি মন মানচিত্র তৈরি করতে ক্লিক করতে পারেন',
   'canvas.mindMapDocumentSummary.ingestFailed': 'উৎস যোগ করতে ব্যর্থ হয়েছে',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'স্থানীয় ডকুমেন্টেশন:',
   'canvas.mindMapDocumentSummary.uploadDocHint': 'ওয়ার্ড বা পিডিএফ ডকুমেন্ট আপলোড করতে ক্লিক করুন',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'আমরা স্বয়ংক্রিয়ভাবে নথির বিষয়বস্তু পার্স করব এবং গঠন পরিমার্জন করব',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint':
+    'আমরা স্বয়ংক্রিয়ভাবে নথির বিষয়বস্তু পার্স করব এবং গঠন পরিমার্জন করব',
   'canvas.mindMapDocumentSummary.pasteLabel': 'অথবা সরাসরি কোনো দীর্ঘ টেক্সট নোট পেস্ট করুন:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder': 'আপনি এখানে প্রবন্ধের টুকরো, পড়ার সারাংশ, কাজের আলোচনার মিনিট, প্রয়োজনীয় নথি ইত্যাদি পেস্ট করতে পারেন। আমরা এটি আপনার জন্য স্তরে স্তরে বাছাই করব!',
+  'canvas.mindMapDocumentSummary.pastePlaceholder':
+    'আপনি এখানে প্রবন্ধের টুকরো, পড়ার সারাংশ, কাজের আলোচনার মিনিট, প্রয়োজনীয় নথি ইত্যাদি পেস্ট করতে পারেন। আমরা এটি আপনার জন্য স্তরে স্তরে বাছাই করব!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'ছবি আপলোড করুন:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'JPG, PNG ছবি আপলোড করতে ক্লিক করুন',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'হাতে আঁকা মনের মানচিত্র স্বয়ংক্রিয়ভাবে ক্যানভাসে পুনর্গঠিত হবে; সাধারণ ছবি টেক্সট এক্সট্রাক্ট করবে।',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'হাতে আঁকা মনের মানচিত্র শনাক্ত করা হয়েছে এবং ক্যানভাসে পুনর্গঠন করা হয়েছে',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint':
+    'হাতে আঁকা মনের মানচিত্র স্বয়ংক্রিয়ভাবে ক্যানভাসে পুনর্গঠিত হবে; সাধারণ ছবি টেক্সট এক্সট্রাক্ট করবে।',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
+    'হাতে আঁকা মনের মানচিত্র শনাক্ত করা হয়েছে এবং ক্যানভাসে পুনর্গঠন করা হয়েছে',
   'canvas.mindMapDocumentSummary.visionProgressDetecting': 'হাতে আঁকা মাইন্ড ম্যাপ চিনতে...',
-  'canvas.mindMapDocumentSummary.imageOcrHint': 'নোট স্ক্রিনশট, হোয়াইটবোর্ড ফটো এবং স্ক্যান করা নথির মতো পাঠ্য-ধারণকারী চিত্রগুলিকে সমর্থন করে।',
+  'canvas.mindMapDocumentSummary.imageOcrHint':
+    'নোট স্ক্রিনশট, হোয়াইটবোর্ড ফটো এবং স্ক্যান করা নথির মতো পাঠ্য-ধারণকারী চিত্রগুলিকে সমর্থন করে।',
   'canvas.mindMapDocumentSummary.removeImage': 'ছবি সরান',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'ওয়েব লিঙ্ক:',
   'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'নিবন্ধ, ব্লগ বা সংবাদ পৃষ্ঠার লিঙ্ক পেস্ট করুন',
-  'canvas.mindMapDocumentSummary.webLinkHint': 'আমরা ওয়েব পেজের টেক্সট ক্রল করব এবং ইনডেক্সিংয়ের জন্য ডাটাবেসে যোগ করব।',
+  'canvas.mindMapDocumentSummary.webLinkHint':
+    'আমরা ওয়েব পেজের টেক্সট ক্রল করব এবং ইনডেক্সিংয়ের জন্য ডাটাবেসে যোগ করব।',
   'canvas.mindMapDocumentSummary.generateButton': 'মনের মানচিত্র তৈরি করুন',
   'canvas.mindMapDocumentSummary.generateSuccess': 'মনের মানচিত্র তৈরি করা হয়েছে',
-  'canvas.mindMapDocumentSummary.generateFailed': 'জেনারেশন ব্যর্থ হয়েছে, অনুগ্রহ করে পরে আবার চেষ্টা করুন',
+  'canvas.mindMapDocumentSummary.generateFailed':
+    'জেনারেশন ব্যর্থ হয়েছে, অনুগ্রহ করে পরে আবার চেষ্টা করুন',
   'canvas.mindMapDocumentSummary.loadFailed': 'তৈরি মানচিত্র লোড করতে অক্ষম',
   'canvas.mindMapDocumentSummary.emptyDocument': 'অনুগ্রহ করে একটি নথি আপলোড করুন বা পাঠ্য পেস্ট করুন৷',
   'canvas.mindMapDocumentSummary.emptyUrl': 'ওয়েব লিঙ্ক লিখুন',
   'canvas.mindMapDocumentSummary.invalidDocType': 'শুধুমাত্র Word (.docx) এবং PDF ফাইল সমর্থন করে',
   'canvas.mindMapDocumentSummary.invalidImageType': 'শুধুমাত্র JPG এবং PNG ছবি সমর্থন করে',
-  'canvas.mindMapDocumentSummary.docTooLarge': 'নথিটি খুব বড়, অনুগ্রহ করে 20MB এর মধ্যে একটি ফাইল আপলোড করুন৷',
-  'canvas.mindMapDocumentSummary.pasteTooLong': 'আটকানো পাঠ্যটি মডেল ইনপুট সীমা (প্রায় 900,000 অক্ষর) অতিক্রম করেছে, দয়া করে এটিকে ছোট করুন এবং আবার চেষ্টা করুন৷',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'নিষ্কাশিত পাঠ্যটি মডেল ইনপুট সীমা অতিক্রম করেছে (প্রায় 900,000 অক্ষর / qwen3.6-ফ্ল্যাশ 991K টোকেন), অনুগ্রহ করে একটি ছোট নথি ব্যবহার করুন।',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'এই ফাইল থেকে নিষ্কাশিত পাঠ্যটি খুব দীর্ঘ এবং মডেলে পাঠানো যাবে না৷ অনুগ্রহ করে একটি ছোট নথি আপলোড করুন (প্রায় 900,000 অক্ষরের মধ্যে পাঠ্য নিষ্কাশন করা হয়েছে)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared': 'সংরক্ষিত নির্যাসটি অনুপস্থিত ছিল বা স্টোরেজের সাথে সিঙ্কের বাইরে ছিল এবং স্বয়ংক্রিয়ভাবে পরিষ্কার করা হয়েছে৷ অনুগ্রহ করে ডকুমেন্টটি পুনরায় আপলোড করুন বা পেস্ট করুন।',
-  'canvas.mindMapDocumentSummary.contentFiltered': 'বিষয়বস্তু নিরাপত্তা পর্যালোচনা ব্যর্থ হয়েছে, অনুগ্রহ করে পাঠ্য পরিবর্তন করুন এবং আবার চেষ্টা করুন.',
+  'canvas.mindMapDocumentSummary.docTooLarge':
+    'নথিটি খুব বড়, অনুগ্রহ করে 20MB এর মধ্যে একটি ফাইল আপলোড করুন৷',
+  'canvas.mindMapDocumentSummary.pasteTooLong':
+    'আটকানো পাঠ্যটি মডেল ইনপুট সীমা (প্রায় 900,000 অক্ষর) অতিক্রম করেছে, দয়া করে এটিকে ছোট করুন এবং আবার চেষ্টা করুন৷',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel':
+    'নিষ্কাশিত পাঠ্যটি মডেল ইনপুট সীমা অতিক্রম করেছে (প্রায় 900,000 অক্ষর / qwen3.6-ফ্ল্যাশ 991K টোকেন), অনুগ্রহ করে একটি ছোট নথি ব্যবহার করুন।',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel':
+    'এই ফাইল থেকে নিষ্কাশিত পাঠ্যটি খুব দীর্ঘ এবং মডেলে পাঠানো যাবে না৷ অনুগ্রহ করে একটি ছোট নথি আপলোড করুন (প্রায় 900,000 অক্ষরের মধ্যে পাঠ্য নিষ্কাশন করা হয়েছে)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared':
+    'সংরক্ষিত নির্যাসটি অনুপস্থিত ছিল বা স্টোরেজের সাথে সিঙ্কের বাইরে ছিল এবং স্বয়ংক্রিয়ভাবে পরিষ্কার করা হয়েছে৷ অনুগ্রহ করে ডকুমেন্টটি পুনরায় আপলোড করুন বা পেস্ট করুন।',
+  'canvas.mindMapDocumentSummary.contentFiltered':
+    'বিষয়বস্তু নিরাপত্তা পর্যালোচনা ব্যর্থ হয়েছে, অনুগ্রহ করে পাঠ্য পরিবর্তন করুন এবং আবার চেষ্টা করুন.',
   'canvas.mindMapSideToolbar.learningSheet': 'ফাঁপা বন্ধনী চিত্র',
   'canvas.mobile.learningSheet': 'অধ্যয়ন শীট',
-  'canvas.mobile.learningSheetCustomDesc': 'নোডটি ফাঁপা করতে ক্লিক করুন এবং এটি পুনরুদ্ধার করতে আবার ক্লিক করুন।',
+  'canvas.mobile.learningSheetCustomDesc':
+    'নোডটি ফাঁপা করতে ক্লিক করুন এবং এটি পুনরুদ্ধার করতে আবার ক্লিক করুন।',
   'canvas.mindMapSideToolbar.oneSentence': 'কথোপকথন পরিবর্তন',
   'canvas.mindMapSideToolbar.mindClassroom': 'ভাবনা বক্তৃতা হল',
   'canvas.mindClassroom.title': 'ভাবনা বক্তৃতা হল',
-  'canvas.mindClassroom.intro': 'মানচিত্রের চারপাশে ব্যাখ্যা করুন: আপনি ক্যানভাস ভয়েস ট্যুর বা ডাবল-কলাম স্লাইড ব্যাখ্যা চয়ন করতে পারেন।',
+  'canvas.mindClassroom.intro':
+    'মানচিত্রের চারপাশে ব্যাখ্যা করুন: আপনি ক্যানভাস ভয়েস ট্যুর বা ডাবল-কলাম স্লাইড ব্যাখ্যা চয়ন করতে পারেন।',
   'canvas.mindClassroom.lead': 'এআই শিক্ষককে এই মন মানচিত্রটি ঘিরে আপনার সাথে কথা বলতে দিন',
   'canvas.mindClassroom.mascotBubble': 'চিন্তার বক্তৃতা হল এখানে!',
   'canvas.mindClassroom.mascotDismiss': 'নিচের দিকে টাক',
   'canvas.mindClassroom.audienceLine': 'বর্তমান দর্শক: {level} (নীচ থেকে [পেশাদার সামগ্রী])',
   'canvas.mindClassroom.start': 'ব্যাখ্যা করা শুরু করুন',
   'canvas.mindClassroom.startComingSoon': 'Coming soon — stay tuned',
-  'canvas.mindClassroom.startPreview': 'নির্বাচিত "{mastery}" · "{presentation}" · "{tone}" · শ্রোতা "{audience}"। লগ ইন করার পর, বক্তৃতা নোট/শিক্ষণ পরিকল্পনা তৈরি করতে সারিবদ্ধ হন; দর্শক স্থানীয় টেমপ্লেট ব্যবহার করে।',
+  'canvas.mindClassroom.startPreview':
+    'নির্বাচিত "{mastery}" · "{presentation}" · "{tone}" · শ্রোতা "{audience}"। লগ ইন করার পর, বক্তৃতা নোট/শিক্ষণ পরিকল্পনা তৈরি করতে সারিবদ্ধ হন; দর্শক স্থানীয় টেমপ্লেট ব্যবহার করে।',
   'canvas.mindClassroom.queue.queued': 'ইতিমধ্যে টিউটোরিয়াল সারিতে যোগদান করেছেন...',
   'canvas.mindClassroom.queue.planning': 'বক্তৃতার নোট/শিক্ষণ পরিকল্পনা তৈরি করা হচ্ছে...',
   'canvas.mindClassroom.queue.transcriptBranch': 'শাখার জন্য পাঠ পরিকল্পনা লেখা {name}',
@@ -1100,8 +1265,10 @@ export default {
   'canvas.mindClassroom.queue.failed': 'প্রস্তুতির ব্যর্থতা ব্যাখ্যা কর',
   'canvas.mindClassroom.queue.cancel': 'সারি বাতিল করুন',
   'canvas.mindClassroom.queue.restart': 'পাঠ পরিকল্পনা পুনরায় লিখুন',
-  'canvas.mindClassroom.queue.restartHint': 'বর্তমান নির্বাচনের সাথে বক্তৃতা নোট/পাঠ পরিকল্পনা পুনরুজ্জীবিত করুন',
-  'canvas.mindClassroom.queue.guestHint': 'দর্শনার্থীরা ব্যাখ্যার জন্য স্থানীয় টেমপ্লেট ব্যবহার করে; লগ ইন করার পর, ইঞ্জিন বক্তৃতা নোট/শিক্ষণ পরিকল্পনা তৈরি করে।',
+  'canvas.mindClassroom.queue.restartHint':
+    'বর্তমান নির্বাচনের সাথে বক্তৃতা নোট/পাঠ পরিকল্পনা পুনরুজ্জীবিত করুন',
+  'canvas.mindClassroom.queue.guestHint':
+    'দর্শনার্থীরা ব্যাখ্যার জন্য স্থানীয় টেমপ্লেট ব্যবহার করে; লগ ইন করার পর, ইঞ্জিন বক্তৃতা নোট/শিক্ষণ পরিকল্পনা তৈরি করে।',
   'canvas.mindClassroom.queue.loginRequired': 'ব্যাখ্যা শুরু করার আগে প্রথমে লগ ইন করুন.',
   'canvas.mindClassroom.queue.preparing': 'ব্যাখ্যা করার জন্য প্রস্তুত হচ্ছে...',
   'canvas.mindClassroom.settings.masteryTitle': 'এই ছবির সাথে আমি কতটা পরিচিত',
@@ -1110,15 +1277,19 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'পাঠ প্রস্তুতি এবং শিক্ষাদান',
   'canvas.mindClassroom.settings.presentationTitle': 'আমি কিভাবে ব্যাখ্যা উপস্থাপন করতে চান',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'ক্যানভাস ভয়েস ট্যুর',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'মানচিত্রের ক্যানভাসে অডিও ব্যাখ্যায় ফোকাস করুন, প্রধান শাখা বা নোড দ্বারা নোড নির্বাচন করুন।',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
+    'মানচিত্রের ক্যানভাসে অডিও ব্যাখ্যায় ফোকাস করুন, প্রধান শাখা বা নোড দ্বারা নোড নির্বাচন করুন।',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'স্লাইড ব্যাখ্যা',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'AI স্লাইড তৈরি করে, তুলনা করার জন্য বাম দিকে একটি মানচিত্র এবং ডানদিকে একটি পৃষ্ঠা-বাঁকানো ব্যাখ্যা।',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
+    'AI স্লাইড তৈরি করে, তুলনা করার জন্য বাম দিকে একটি মানচিত্র এবং ডানদিকে একটি পৃষ্ঠা-বাঁকানো ব্যাখ্যা।',
   'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'উন্নয়নাধীন, শীঘ্রই অনলাইন হবে',
   'canvas.mindClassroom.settings.tourScopeTitle': 'ট্যুর গ্রানুলারিটি',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'মাস্টার শাখা দ্বারা',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'প্রথম স্তরের শাখাগুলি ধাপে ধাপে শেখানো হয় এবং ছন্দ আরও স্থিতিশীল।',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
+    'প্রথম স্তরের শাখাগুলি ধাপে ধাপে শেখানো হয় এবং ছন্দ আরও স্থিতিশীল।',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'নোড দ্বারা নোড',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'প্রতিটি নোডের গভীরে যান, নিবিড় পড়ার জন্য উপযুক্ত।',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc':
+    'প্রতিটি নোডের গভীরে যান, নিবিড় পড়ার জন্য উপযুক্ত।',
   'canvas.mindClassroom.settings.slideStyleTitle': 'স্লাইডশো শৈলী',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'ইউনিভার্সাল স্লাইড',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'ব্ল্যাকবোর্ড রিপোর্ট',
@@ -1136,7 +1307,8 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'নিবিড় পড়া',
   'canvas.mindClassroom.settings.tone.examples': 'সমৃদ্ধ উদাহরণ',
   'canvas.mindClassroom.settings.tone.exam_outline': 'পরীক্ষার রূপরেখা',
-  'canvas.mindClassroom.lecture.needDiagram': 'ব্যাখ্যা শুরু করার আগে অনুগ্রহ করে ক্যানভাসে একটি মাইন্ড ম্যাপ তৈরি করুন।',
+  'canvas.mindClassroom.lecture.needDiagram':
+    'ব্যাখ্যা শুরু করার আগে অনুগ্রহ করে ক্যানভাসে একটি মাইন্ড ম্যাপ তৈরি করুন।',
   'canvas.mindClassroom.lecture.emptySteps': 'বর্তমান মানচিত্রে ব্যাখ্যা করার জন্য কোন নোড নেই।',
   'canvas.mindClassroom.lecture.cancelled': 'টিউটোরিয়াল সারি বাতিল করা হয়েছে.',
   'canvas.mindClassroom.lecture.queueFailed': 'টিউটোরিয়াল প্রস্তুতি ব্যর্থ হয়েছে, পরে আবার চেষ্টা করুন.',
@@ -1149,33 +1321,54 @@ export default {
   'canvas.mindClassroom.lecture.unmute': 'জোরে জোরে পড়া শুরু করুন',
   'canvas.mindClassroom.lecture.script.noBranches': 'কিছু পয়েন্ট',
   'canvas.mindClassroom.lecture.script.leafNode': 'এই শাখা সম্পর্কে এখনও কোন বিস্তারিত নেই.',
-  'canvas.mindClassroom.lecture.script.overview.classroom': 'হ্যালো, সহপাঠীরা। আজ আমরা "{topic}" এর আশেপাশে শিখছি, "{audience}" দর্শকদের মুখোমুখি হয়ে, এবং "{mastery}" এর গতিতে উন্মোচিত হচ্ছে। পুরো ছবিতে প্রধানত রয়েছে: {branches}। প্রথমে সামগ্রিক ছবি দেখুন, এবং তারপর টুকরো টুকরো করে সাজান।',
-  'canvas.mindClassroom.lecture.script.overview.story': 'প্রথমে একটি গল্পের শিরোনাম হিসাবে "{topic}" কে মনে করুন। "{audience}" এর মুখোমুখি, আমরা পুরো ছবি থেকে বিশদ বিবরণে যাব: গল্পে এই অধ্যায়গুলি রয়েছে-{branches}।',
-  'canvas.mindClassroom.lecture.script.overview.dialogue': 'আসুন প্রথমে একসাথে "{topic}" দেখি। আপনি যদি "{audience}" হন, তাহলে আপনি প্রথমে কোন অংশগুলি লক্ষ্য করবেন? পুরো ছবিতে মোটামুটি অন্তর্ভুক্ত রয়েছে: {branches}। আমরা প্রশ্ন জিজ্ঞাসা এবং প্রশ্নের উত্তর নিচে গিয়েছিলাম.',
-  'canvas.mindClassroom.lecture.script.overview.socratic': 'এখনও উপসংহার মুখস্থ করতে তাড়াহুড়ো করবেন না। "{topic}" এর মুখোমুখি, কেন আপনি মনে করেন এটি একটি ছবি তৈরি করা মূল্যবান? আমরা "{mastery}" এর গভীরতা অনুসরণ করি এবং এই শাখাগুলি থেকে জিজ্ঞাসা করি: {branches}।',
-  'canvas.mindClassroom.lecture.script.overview.fast': '"{topic}" ({audience}) এ দ্রুত নজর দিন। ট্রাঙ্ক: {branches}। এর পরে, এক এক করে পয়েন্টে পৌঁছান।',
-  'canvas.mindClassroom.lecture.script.overview.close_read': 'নিবিড় পঠন খোলা: থিম হল "{topic}"। অনুগ্রহ করে প্রথমে সামগ্রিক কাঠামোটি ধরুন - {branches} - এবং তারপর প্রতিটি শাখায় মনোযোগ সহকারে পড়ুন৷ শ্রোতা সেটিং: {audience}।',
-  'canvas.mindClassroom.lecture.script.overview.examples': 'একটি উদাহরণ দিয়ে শুরু করুন। থিম "{topic}" জীবন বা শ্রেণীকক্ষের একটি দৃশ্য হিসাবে ভাবা যেতে পারে; পুরো ছবির শাখাগুলি বিভিন্ন দৃশ্যের মতো: {branches}। শ্রোতা: {audience}।',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'পরীক্ষার পয়েন্টের ওভারভিউ: "{topic}"। রূপরেখা অনুসারে মূল পয়েন্টগুলি রেকর্ড করুন——{branches}। অসুবিধাটি "{audience}" এর সাথে সারিবদ্ধ এবং ছন্দটি "{mastery}"।',
-  'canvas.mindClassroom.lecture.script.branch.classroom': 'শাখা {index}/{total}: "{title}" দেখুন। এছাড়াও এটির নীচে: {children}। সম্পূর্ণভাবে এই বিভাগের ভূমিকা বোঝার জন্য অনুগ্রহ করে মানচিত্রের অবস্থানটি পড়ুন৷',
-  'canvas.mindClassroom.lecture.script.branch.story': 'গল্পটি {index} "{title}" অধ্যায়ে পৌঁছেছে। এই অধ্যায়ে উপস্থিত হয়েছে: {children}। তারা কিভাবে ছবির সামগ্রিক প্লট এগিয়ে নিয়ে যান সে সম্পর্কে চিন্তা করুন।',
-  'canvas.mindClassroom.lecture.script.branch.dialogue': 'আমি আপনাকে এটি জিজ্ঞাসা করি: আপনি যখন "{title}" উল্লেখ করেন, তখন আপনি কী মনে করেন? চিত্রটি দেয়: {children}। আসুন তুলনা করি ({index}/{total})।',
-  'canvas.mindClassroom.lecture.script.branch.socratic': 'ফলো-আপ প্রশ্ন: কেন "{title}" একটি পৃথক শাখা হতে হবে? সাবপয়েন্ট "{children}" এর সাথে এর সম্পর্ক কি? অনুগ্রহ করে প্রথমে নিজেই উত্তর দিন এবং তারপর মানচিত্রটি দেখুন ({index}/{total})।',
+  'canvas.mindClassroom.lecture.script.overview.classroom':
+    'হ্যালো, সহপাঠীরা। আজ আমরা "{topic}" এর আশেপাশে শিখছি, "{audience}" দর্শকদের মুখোমুখি হয়ে, এবং "{mastery}" এর গতিতে উন্মোচিত হচ্ছে। পুরো ছবিতে প্রধানত রয়েছে: {branches}। প্রথমে সামগ্রিক ছবি দেখুন, এবং তারপর টুকরো টুকরো করে সাজান।',
+  'canvas.mindClassroom.lecture.script.overview.story':
+    'প্রথমে একটি গল্পের শিরোনাম হিসাবে "{topic}" কে মনে করুন। "{audience}" এর মুখোমুখি, আমরা পুরো ছবি থেকে বিশদ বিবরণে যাব: গল্পে এই অধ্যায়গুলি রয়েছে-{branches}।',
+  'canvas.mindClassroom.lecture.script.overview.dialogue':
+    'আসুন প্রথমে একসাথে "{topic}" দেখি। আপনি যদি "{audience}" হন, তাহলে আপনি প্রথমে কোন অংশগুলি লক্ষ্য করবেন? পুরো ছবিতে মোটামুটি অন্তর্ভুক্ত রয়েছে: {branches}। আমরা প্রশ্ন জিজ্ঞাসা এবং প্রশ্নের উত্তর নিচে গিয়েছিলাম.',
+  'canvas.mindClassroom.lecture.script.overview.socratic':
+    'এখনও উপসংহার মুখস্থ করতে তাড়াহুড়ো করবেন না। "{topic}" এর মুখোমুখি, কেন আপনি মনে করেন এটি একটি ছবি তৈরি করা মূল্যবান? আমরা "{mastery}" এর গভীরতা অনুসরণ করি এবং এই শাখাগুলি থেকে জিজ্ঞাসা করি: {branches}।',
+  'canvas.mindClassroom.lecture.script.overview.fast':
+    '"{topic}" ({audience}) এ দ্রুত নজর দিন। ট্রাঙ্ক: {branches}। এর পরে, এক এক করে পয়েন্টে পৌঁছান।',
+  'canvas.mindClassroom.lecture.script.overview.close_read':
+    'নিবিড় পঠন খোলা: থিম হল "{topic}"। অনুগ্রহ করে প্রথমে সামগ্রিক কাঠামোটি ধরুন - {branches} - এবং তারপর প্রতিটি শাখায় মনোযোগ সহকারে পড়ুন৷ শ্রোতা সেটিং: {audience}।',
+  'canvas.mindClassroom.lecture.script.overview.examples':
+    'একটি উদাহরণ দিয়ে শুরু করুন। থিম "{topic}" জীবন বা শ্রেণীকক্ষের একটি দৃশ্য হিসাবে ভাবা যেতে পারে; পুরো ছবির শাখাগুলি বিভিন্ন দৃশ্যের মতো: {branches}। শ্রোতা: {audience}।',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline':
+    'পরীক্ষার পয়েন্টের ওভারভিউ: "{topic}"। রূপরেখা অনুসারে মূল পয়েন্টগুলি রেকর্ড করুন——{branches}। অসুবিধাটি "{audience}" এর সাথে সারিবদ্ধ এবং ছন্দটি "{mastery}"।',
+  'canvas.mindClassroom.lecture.script.branch.classroom':
+    'শাখা {index}/{total}: "{title}" দেখুন। এছাড়াও এটির নীচে: {children}। সম্পূর্ণভাবে এই বিভাগের ভূমিকা বোঝার জন্য অনুগ্রহ করে মানচিত্রের অবস্থানটি পড়ুন৷',
+  'canvas.mindClassroom.lecture.script.branch.story':
+    'গল্পটি {index} "{title}" অধ্যায়ে পৌঁছেছে। এই অধ্যায়ে উপস্থিত হয়েছে: {children}। তারা কিভাবে ছবির সামগ্রিক প্লট এগিয়ে নিয়ে যান সে সম্পর্কে চিন্তা করুন।',
+  'canvas.mindClassroom.lecture.script.branch.dialogue':
+    'আমি আপনাকে এটি জিজ্ঞাসা করি: আপনি যখন "{title}" উল্লেখ করেন, তখন আপনি কী মনে করেন? চিত্রটি দেয়: {children}। আসুন তুলনা করি ({index}/{total})।',
+  'canvas.mindClassroom.lecture.script.branch.socratic':
+    'ফলো-আপ প্রশ্ন: কেন "{title}" একটি পৃথক শাখা হতে হবে? সাবপয়েন্ট "{children}" এর সাথে এর সম্পর্ক কি? অনুগ্রহ করে প্রথমে নিজেই উত্তর দিন এবং তারপর মানচিত্রটি দেখুন ({index}/{total})।',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read': '"{title}" নিবিড়ভাবে পড়ুন। অনুগ্রহ করে অধস্তন তথ্যগুলো একে একে পড়ুন: {children}। এই শাখাটি {index}/{total} অনুচ্ছেদে রয়েছে। শব্দ এবং স্তর মনোযোগ দিন.',
-  'canvas.mindClassroom.lecture.script.branch.examples': '"{title}" বুঝতে সাহায্য করার জন্য একটি উদাহরণ দিন: আপনি এটিকে {children} সহ একটি নির্দিষ্ট দৃশ্য হিসেবে ভাবতে পারেন। আমরা {index}/{total} শাখায় আছি।',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'টেস্ট পয়েন্ট {index}/{total}: "{title}"। অধীনস্থ পয়েন্ট: {children}। পর্যালোচনা করার সময়, প্রথমে শিরোনাম মুখস্থ করুন এবং তারপর বিশদটি পূরণ করুন।',
-  'canvas.mindClassroom.lecture.script.closing.first_look': 'সামগ্রিক পর্যালোচনা: আমরা এইমাত্র "{topic}" এর কঙ্কাল জানতে পেরেছি। এটি সুপারিশ করা হয় যে আপনি সম্পূর্ণ ছবিটি আবার স্ক্যান করুন, আপনার কাছে এখনও অপরিচিত দুই বা তিনটি পয়েন্ট চিহ্নিত করুন এবং পরের বার সেখান থেকে শুরু করুন।',
-  'canvas.mindClassroom.lecture.script.closing.review': 'পর্যালোচনা উপসংহার: আপনি কি "{topic}" বইটি বন্ধ করে মূল পয়েন্টগুলি পুনরায় বলতে পারেন? যদি একটি বিভাগ আটকে যায়, শুধু মানচিত্রের বিভাগে ফিরে যান এবং আবার এটি দিয়ে যান।',
-  'canvas.mindClassroom.lecture.script.closing.teach': 'পাঠের প্রস্তুতি এবং সমাপ্তি: "{topic}" থেকে "{audience}" শেখানোর সময়, আপনি মানচিত্রের ক্রম অনুসরণ করতে পারেন: খোলা - সম্প্রসারণ - বন্ধ। আপনি একটি নির্দিষ্ট শাখাকে ক্লাস প্রশ্নে বিভক্ত করতে পারেন।',
-  'canvas.mindMapSideToolbar.oneSentenceIntro': 'বিষয় বা পরিবর্তনের প্রয়োজনীয়তা বর্ণনা করতে একটি বাক্য ব্যবহার করুন এবং বুদ্ধিমত্তার সাথে মানচিত্র তৈরি এবং সামঞ্জস্য করুন',
+  'canvas.mindClassroom.lecture.script.branch.close_read':
+    '"{title}" নিবিড়ভাবে পড়ুন। অনুগ্রহ করে অধস্তন তথ্যগুলো একে একে পড়ুন: {children}। এই শাখাটি {index}/{total} অনুচ্ছেদে রয়েছে। শব্দ এবং স্তর মনোযোগ দিন.',
+  'canvas.mindClassroom.lecture.script.branch.examples':
+    '"{title}" বুঝতে সাহায্য করার জন্য একটি উদাহরণ দিন: আপনি এটিকে {children} সহ একটি নির্দিষ্ট দৃশ্য হিসেবে ভাবতে পারেন। আমরা {index}/{total} শাখায় আছি।',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline':
+    'টেস্ট পয়েন্ট {index}/{total}: "{title}"। অধীনস্থ পয়েন্ট: {children}। পর্যালোচনা করার সময়, প্রথমে শিরোনাম মুখস্থ করুন এবং তারপর বিশদটি পূরণ করুন।',
+  'canvas.mindClassroom.lecture.script.closing.first_look':
+    'সামগ্রিক পর্যালোচনা: আমরা এইমাত্র "{topic}" এর কঙ্কাল জানতে পেরেছি। এটি সুপারিশ করা হয় যে আপনি সম্পূর্ণ ছবিটি আবার স্ক্যান করুন, আপনার কাছে এখনও অপরিচিত দুই বা তিনটি পয়েন্ট চিহ্নিত করুন এবং পরের বার সেখান থেকে শুরু করুন।',
+  'canvas.mindClassroom.lecture.script.closing.review':
+    'পর্যালোচনা উপসংহার: আপনি কি "{topic}" বইটি বন্ধ করে মূল পয়েন্টগুলি পুনরায় বলতে পারেন? যদি একটি বিভাগ আটকে যায়, শুধু মানচিত্রের বিভাগে ফিরে যান এবং আবার এটি দিয়ে যান।',
+  'canvas.mindClassroom.lecture.script.closing.teach':
+    'পাঠের প্রস্তুতি এবং সমাপ্তি: "{topic}" থেকে "{audience}" শেখানোর সময়, আপনি মানচিত্রের ক্রম অনুসরণ করতে পারেন: খোলা - সম্প্রসারণ - বন্ধ। আপনি একটি নির্দিষ্ট শাখাকে ক্লাস প্রশ্নে বিভক্ত করতে পারেন।',
+  'canvas.mindMapSideToolbar.oneSentenceIntro':
+    'বিষয় বা পরিবর্তনের প্রয়োজনীয়তা বর্ণনা করতে একটি বাক্য ব্যবহার করুন এবং বুদ্ধিমত্তার সাথে মানচিত্র তৈরি এবং সামঞ্জস্য করুন',
   'canvas.mindMapSideToolbar.documentSummary': 'নথির সারাংশ',
-  'fileCenter.intro': 'একটি প্যাকেজ হল বর্তমান চার্টের জন্য সংগঠিত উত্সগুলির একটি সংগ্রহ৷ আপনি যখন ফাইল, নোট, বা ওয়েব পৃষ্ঠাগুলি যোগ করেন, তখন ডায়াগ্রাম স্বয়ংক্রিয়ভাবে সেই উত্সগুলির উপর ভিত্তি করে শাখাগুলি সম্পূর্ণ করে।',
+  'fileCenter.intro':
+    'একটি প্যাকেজ হল বর্তমান চার্টের জন্য সংগঠিত উত্সগুলির একটি সংগ্রহ৷ আপনি যখন ফাইল, নোট, বা ওয়েব পৃষ্ঠাগুলি যোগ করেন, তখন ডায়াগ্রাম স্বয়ংক্রিয়ভাবে সেই উত্সগুলির উপর ভিত্তি করে শাখাগুলি সম্পূর্ণ করে।',
   'fileCenter.defaultPackageName': 'নামহীন ডেটা প্যাকেজ',
   'fileCenter.packageNameLabel': 'প্যাকেজের নাম',
   'fileCenter.createPackage': 'একটি প্যাকেজ তৈরি করুন',
   'fileCenter.deletePackage': 'প্যাকেজ মুছুন',
-  'fileCenter.confirmDeletePackage': 'এই প্যাকেজ এবং এর সমস্ত উত্স মুছবেন? এই ক্রিয়াটি পূর্বাবস্থায় ফেরানো যাবে না৷',
+  'fileCenter.confirmDeletePackage':
+    'এই প্যাকেজ এবং এর সমস্ত উত্স মুছবেন? এই ক্রিয়াটি পূর্বাবস্থায় ফেরানো যাবে না৷',
   'fileCenter.corpusStatus': 'সূচীকৃত {completed}/{total} উৎস',
   'fileCenter.noSources': 'এখনও কোন উৎস, নীচে যোগ করুন.',
   'fileCenter.addSource': 'উৎস যোগ করুন',
@@ -1187,7 +1380,8 @@ export default {
   'fileCenter.pastePlaceholder': 'উত্স হিসাবে নোট বা পাঠ্য আটকান...',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
   'fileCenter.webContentPlaceholder': 'পেস্ট করুন বা উৎস হিসাবে ওয়েব পৃষ্ঠার পাঠ্য লিখুন...',
-  'fileCenter.saveDiagramForRag': 'প্যাকেজটি সংযুক্ত করতে এবং RAG পুনরুদ্ধার সক্ষম করতে অনুগ্রহ করে প্রথমে চার্টটি সংরক্ষণ করুন৷',
+  'fileCenter.saveDiagramForRag':
+    'প্যাকেজটি সংযুক্ত করতে এবং RAG পুনরুদ্ধার সক্ষম করতে অনুগ্রহ করে প্রথমে চার্টটি সংরক্ষণ করুন৷',
   'fileCenter.statusReady': 'প্রস্তুত · RAG সক্ষম',
   'fileCenter.statusPending': 'যোগ করা হয়েছে',
   'fileCenter.statusIndexing': 'ইন্ডেক্সিং...',
@@ -1204,10 +1398,14 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'রূপরেখা বন্ধ করুন',
   'canvas.mindMapSideToolbar.outlineEmpty': 'কোন নোড বিষয়বস্তু এখনও',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'এআই বুদ্ধিমান প্রজন্ম',
-  'canvas.mindMapSideToolbar.outlineEditHint': 'রিয়েল টাইমে সরাসরি পরিবর্তন করতে নোড টেক্সটটিতে ডাবল ক্লিক করুন।',
-  'canvas.mindMapSideToolbar.outlineIntro': 'মানচিত্রের কাঠামো সম্পাদনা করতে রূপরেখাটি ব্যবহার করুন, অর্ডার সামঞ্জস্য করতে টেনে আনুন এবং ড্রপ করুন এবং ব্যাচে যুক্ত করতে একাধিক লাইন পেস্ট করুন।',
-  'canvas.mindMapSideToolbar.outlineDragHint': 'অর্ডার সামঞ্জস্য করতে টেনে আনুন এবং ড্রপ করুন; ভাইবোন ট্রান্সপোজিশনের জন্য নোডের উপরে/নীচে রাখুন এবং চাইল্ড নোডের জন্য মাঝখানে রাখুন',
-  'canvas.mindMapSideToolbar.outlinePasteHint': 'নোড নির্বাচন করার পরে এবং পাঠ্যের একাধিক লাইন পেস্ট করার পরে, একই স্তরের নোডগুলি ব্যাচে যোগ করা যেতে পারে',
+  'canvas.mindMapSideToolbar.outlineEditHint':
+    'রিয়েল টাইমে সরাসরি পরিবর্তন করতে নোড টেক্সটটিতে ডাবল ক্লিক করুন।',
+  'canvas.mindMapSideToolbar.outlineIntro':
+    'মানচিত্রের কাঠামো সম্পাদনা করতে রূপরেখাটি ব্যবহার করুন, অর্ডার সামঞ্জস্য করতে টেনে আনুন এবং ড্রপ করুন এবং ব্যাচে যুক্ত করতে একাধিক লাইন পেস্ট করুন।',
+  'canvas.mindMapSideToolbar.outlineDragHint':
+    'অর্ডার সামঞ্জস্য করতে টেনে আনুন এবং ড্রপ করুন; ভাইবোন ট্রান্সপোজিশনের জন্য নোডের উপরে/নীচে রাখুন এবং চাইল্ড নোডের জন্য মাঝখানে রাখুন',
+  'canvas.mindMapSideToolbar.outlinePasteHint':
+    'নোড নির্বাচন করার পরে এবং পাঠ্যের একাধিক লাইন পেস্ট করার পরে, একই স্তরের নোডগুলি ব্যাচে যোগ করা যেতে পারে',
   'canvas.mindMapPaste.inserted': '{count} ভাইবোন নোড ঢোকানো হয়েছে৷',
   'canvas.mindMapPaste.truncated': 'সীমা অতিক্রম করেছে, শুধুমাত্র প্রথম 50টি সারি ঢোকানো হয়েছে৷',
   'canvas.mindMapSideToolbar.realtimeSync': 'রিয়েল-টাইম সিঙ্ক্রোনাইজেশন',
@@ -1217,40 +1415,53 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'শাখা মুছে ফেলুন',
   'canvas.mindMapSideToolbar.expandBranch': 'শাখা প্রসারিত করুন',
   'canvas.mindMapSideToolbar.collapseBranch': 'বন্ধ শাখা',
-  'canvas.mindMapSideToolbar.aiGenerateDesc': 'বর্তমান বিষয়ের উপর ভিত্তি করে, বুদ্ধিমানের সাথে এক বাক্যে মনের মানচিত্র কাঠামোটি প্রসারিত করুন।',
+  'canvas.mindMapSideToolbar.aiGenerateDesc':
+    'বর্তমান বিষয়ের উপর ভিত্তি করে, বুদ্ধিমানের সাথে এক বাক্যে মনের মানচিত্র কাঠামোটি প্রসারিত করুন।',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'ফাঁপা বন্ধনী চিত্রটি খুলুন',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'ফাঁপা বন্ধনী ডায়াগ্রাম থেকে প্রস্থান করুন',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'সম্পূর্ণ ছবিতে পুনরুদ্ধার করুন',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'পুনরুদ্ধার আইকন',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'পুনরুদ্ধার হোলোয় প্রবেশ করার আগে বর্তমান চিত্রটিকে চিত্রের সাথে ওভাররাইট করবে। ফাঁপা নোডগুলি পূরণ করা হবে এবং আপনি যে পাঠ্যটি পরিবর্তন করেছেন তা ঢেকে দেওয়া হবে। চালিয়ে যান?',
-  'canvas.mindMapSideToolbar.learningSheetIntro': 'শ্রেণীকক্ষ অনুশীলন এবং পর্যালোচনার জন্য উপযুক্ত একটি ফাঁকা-আউট ভারা চিত্র তৈরি করার জন্য একটি পদ্ধতি চয়ন করুন।',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
+    'পুনরুদ্ধার হোলোয় প্রবেশ করার আগে বর্তমান চিত্রটিকে চিত্রের সাথে ওভাররাইট করবে। ফাঁপা নোডগুলি পূরণ করা হবে এবং আপনি যে পাঠ্যটি পরিবর্তন করেছেন তা ঢেকে দেওয়া হবে। চালিয়ে যান?',
+  'canvas.mindMapSideToolbar.learningSheetIntro':
+    'শ্রেণীকক্ষ অনুশীলন এবং পর্যালোচনার জন্য উপযুক্ত একটি ফাঁকা-আউট ভারা চিত্র তৈরি করার জন্য একটি পদ্ধতি চয়ন করুন।',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'সব ফাঁকা ছেড়ে দিন',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'কেন্দ্রীয় থিম ব্যতীত, অন্যান্য সমস্ত নোডগুলি ফাঁকা করা হয় এবং রেফারেন্স উত্তরগুলি ডায়াগ্রামের নীচে প্রদর্শিত হয়।',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
+    'কেন্দ্রীয় থিম ব্যতীত, অন্যান্য সমস্ত নোডগুলি ফাঁকা করা হয় এবং রেফারেন্স উত্তরগুলি ডায়াগ্রামের নীচে প্রদর্শিত হয়।',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'সব নোড ফাঁপা আউট',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'এলোমেলোভাবে ফাঁকা রাখা',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'সিস্টেম স্বয়ংক্রিয়ভাবে প্রায় 20% নোডকে এলোমেলোভাবে ফাঁকা করে দেয় এবং রেফারেন্স উত্তরটি ডায়াগ্রামের নীচে প্রদর্শিত হয়।',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} নোডগুলি ফাঁকা করা হয়েছে · Esc বন্ধ করতে',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
+    'সিস্টেম স্বয়ংক্রিয়ভাবে প্রায় 20% নোডকে এলোমেলোভাবে ফাঁকা করে দেয় এবং রেফারেন্স উত্তরটি ডায়াগ্রামের নীচে প্রদর্শিত হয়।',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
+    '{count} নোডগুলি ফাঁকা করা হয়েছে · Esc বন্ধ করতে',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'কাস্টম hollowing আউট',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'মাউস একটি হাতুড়িতে পরিণত হয়, নোডটি ঠালা করতে ক্লিক করুন; পুনরুদ্ধার করতে আবার ক্লিক করুন।',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
+    'মাউস একটি হাতুড়িতে পরিণত হয়, নোডটি ঠালা করতে ক্লিক করুন; পুনরুদ্ধার করতে আবার ক্লিক করুন।',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'খোলা হয়েছে · আটকানো {count} নোড',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'হোলোয়িং মোডে · অনুগ্রহ করে ক্যানভাসের নোডে ক্লিক করুন',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
+    'হোলোয়িং মোডে · অনুগ্রহ করে ক্যানভাসের নোডে ক্লিক করুন',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'কাস্টম নকআউট মোড',
-  'canvas.mindMapSideToolbar.learningSheetPickHint': 'হোলো আউট করতে নোডটিতে ক্লিক করুন, পুনরুদ্ধার করতে আবার ক্লিক করুন · {count} ফাঁপা হয়ে গেছে · প্রস্থান করতে Esc',
+  'canvas.mindMapSideToolbar.learningSheetPickHint':
+    'হোলো আউট করতে নোডটিতে ক্লিক করুন, পুনরুদ্ধার করতে আবার ক্লিক করুন · {count} ফাঁপা হয়ে গেছে · প্রস্থান করতে Esc',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'শেষ করুন',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'কেন্দ্রীয় নোড এবং গঠন নোড ফাঁপা করা যাবে না',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
+    'কেন্দ্রীয় নোড এবং গঠন নোড ফাঁপা করা যাবে না',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'নোড ফাঁপা',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'এলোমেলোভাবে নোড ঠালা আউট',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'নোড পাঠ্য পুনরুদ্ধার করুন',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'রেফারেন্স উত্তর লুকান',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'রেফারেন্স উত্তর রাখুন',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'বন্ধ হয়ে গেলে, উত্তরটি নকআউট এলাকায় ক্যানভাসে প্রদর্শিত হয় না',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
+    'বন্ধ হয়ে গেলে, উত্তরটি নকআউট এলাকায় ক্যানভাসে প্রদর্শিত হয় না',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'ক্যানভাস রেফারেন্স উত্তর',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'প্রদর্শন',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'লুকান',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'শর্টকাট কী: Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'Open MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle': 'পর্যালোচনাকে আরও দক্ষ করে তুলতে এক ক্লিকে স্টাডি শিট তৈরি করুন',
-  'canvas.toolbar.learningSheetExportNudgeDesc': 'প্রিন্ট করার জন্য ছবি বা PDF রপ্তানি করুন এবং অনুশীলনের জন্য শিক্ষার্থীদের সাথে শেয়ার করুন।',
+  'canvas.toolbar.learningSheetExportNudgeTitle':
+    'পর্যালোচনাকে আরও দক্ষ করে তুলতে এক ক্লিকে স্টাডি শিট তৈরি করুন',
+  'canvas.toolbar.learningSheetExportNudgeDesc':
+    'প্রিন্ট করার জন্য ছবি বা PDF রপ্তানি করুন এবং অনুশীলনের জন্য শিক্ষার্থীদের সাথে শেয়ার করুন।',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'জানত',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'আবার মনে করিয়ে দেবেন না',
   'diagram.flow.newCause': 'নতুন কারণ',
@@ -1329,8 +1540,10 @@ export default {
   'editor.unsavedChanges': 'অসংরক্ষিত পরিবর্তন আছে',
   'editor.savedSuccess': 'সংরক্ষিত',
   'editor.saveNeedsLogin': 'লগ ইন করুন এবং সংরক্ষণ করুন',
-  'editor.saveWaitForGeneration': 'সেভ করার আগে অনুগ্রহ করে AI জেনারেশন সম্পূর্ণ না হওয়া পর্যন্ত অপেক্ষা করুন।',
-  'editor.saveBlockedSubgraphPreview': 'সেভ করার আগে অনুগ্রহ করে AI সাব-ইমেজ প্রিভিউ গ্রহণ করুন বা বাতিল করুন।',
+  'editor.saveWaitForGeneration':
+    'সেভ করার আগে অনুগ্রহ করে AI জেনারেশন সম্পূর্ণ না হওয়া পর্যন্ত অপেক্ষা করুন।',
+  'editor.saveBlockedSubgraphPreview':
+    'সেভ করার আগে অনুগ্রহ করে AI সাব-ইমেজ প্রিভিউ গ্রহণ করুন বা বাতিল করুন।',
   'editor.saveBlockedCollabActive': 'লাইভ সহযোগিতার সময় সহযোগিতা সেশন দ্বারা পরিবর্তনগুলি সংরক্ষণ করুন',
   'editor.saveBlockedCollabGuest': 'সহযোগিতার সময় শুধুমাত্র হোস্ট সংরক্ষণ করতে পারে',
   'editor.saveNothingToSave': 'Nothing to save yet',
@@ -1341,7 +1554,8 @@ export default {
   'editor.redo': 'আবার করুন',
   'editor.saveDiagram': 'চার্ট সংরক্ষণ করুন',
   'editor.selectDiagramType': 'চার্টের ধরন নির্বাচন করুন',
-  'editor.slotsFull': 'স্থান পূর্ণ এবং স্বয়ংক্রিয়ভাবে সংরক্ষণ করা সম্ভব নয়। স্থান খালি করতে অনুগ্রহ করে বিদ্যমান আইকনগুলি মুছুন৷',
+  'editor.slotsFull':
+    'স্থান পূর্ণ এবং স্বয়ংক্রিয়ভাবে সংরক্ষণ করা সম্ভব নয়। স্থান খালি করতে অনুগ্রহ করে বিদ্যমান আইকনগুলি মুছুন৷',
   'editor.undo': 'বাতিল করুন',
   'editor.zoomIn': 'বড় করা',
   'editor.zoomOut': 'জুম আউট',
@@ -1381,7 +1595,8 @@ export default {
   'landing.diagramGrid.tree_map.title': 'গাছের চিত্র',
   'landing.diagramGrid.voice_notes.desc': 'রেকর্ডিং তৈরি মানচিত্র',
   'landing.diagramGrid.voice_notes.title': 'ভয়েস নোট',
-  'landing.template.freePlaceholder': 'বিষয় বা কাঠামোগত প্রয়োজনীয়তা বর্ণনা করুন, যেমন শাখা, ধাপ, বিভাগ...অথবা নীচে থেকে একটি চিত্রিত টেমপ্লেট চয়ন করুন',
+  'landing.template.freePlaceholder':
+    'বিষয় বা কাঠামোগত প্রয়োজনীয়তা বর্ণনা করুন, যেমন শাখা, ধাপ, বিভাগ...অথবা নীচে থেকে একটি চিত্রিত টেমপ্লেট চয়ন করুন',
   'landing.template.slot.criterion': 'শ্রেণিবিন্যাস মানদণ্ড',
   'landing.template.slot.event': 'ঘটনা',
   'landing.template.slot.itemA': 'জিনিস A',
@@ -1404,7 +1619,8 @@ export default {
   'mindgraphLanding.dialogSharedTitle': 'একসাথে সহযোগিতা করুন',
   'mindgraphLanding.import': 'আমদানি',
   'mindgraphLanding.languageMenuTitle': 'ভাষা (এআই আউটপুটের সাথে সিঙ্ক্রোনাইজ করা ইন্টারফেস)',
-  'mindgraphLanding.inputPlaceholder': 'আপনার আইকন বর্ণনা করুন, বা নীচে একটি নির্দিষ্ট আইকন টেমপ্লেট চয়ন করুন...',
+  'mindgraphLanding.inputPlaceholder':
+    'আপনার আইকন বর্ণনা করুন, বা নীচে একটি নির্দিষ্ট আইকন টেমপ্লেট চয়ন করুন...',
   'mindgraphLanding.join': 'যোগদান',
   'mindgraphLanding.joinFailed': 'যোগদান করতে ব্যর্থ হয়েছে',
   'mindgraphLanding.joinPresentationFailed': 'ডেমোতে যোগ দিতে ব্যর্থ হয়েছে৷',
@@ -1413,10 +1629,12 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'অন-ক্যাম্পাস সেশন লোড করতে অক্ষম',
   'mindgraphLanding.networkError': 'নেটওয়ার্ক ত্রুটি',
   'mindgraphLanding.networkErrorJoin': 'নেটওয়ার্ক ত্রুটি, যোগদান ব্যর্থ হয়েছে৷',
-  'mindgraphLanding.orgSessionsEmpty': 'যোগদানের জন্য বর্তমানে কোনো অন-ক্যাম্পাস সহযোগিতা সেশন নেই (সহকর্মীদের "ক্যাম্পাসে সহযোগিতা" চালু থাকতে হবে)।',
+  'mindgraphLanding.orgSessionsEmpty':
+    'যোগদানের জন্য বর্তমানে কোনো অন-ক্যাম্পাস সহযোগিতা সেশন নেই (সহকর্মীদের "ক্যাম্পাসে সহযোগিতা" চালু থাকতে হবে)।',
   'mindgraphLanding.participantsOnline': '{n} লোক অনলাইন',
   'mindgraphLanding.schoolCollab': 'ক্যাম্পাসে সহযোগিতা',
-  'mindgraphLanding.sharedCodeHint': 'অন্য পক্ষের সহযোগী অধিবেশনে যোগ দিতে আমন্ত্রণ কোড (xxx-xxx) লিখুন।',
+  'mindgraphLanding.sharedCodeHint':
+    'অন্য পক্ষের সহযোগী অধিবেশনে যোগ দিতে আমন্ত্রণ কোড (xxx-xxx) লিখুন।',
   'mindgraphLanding.sharedCollab': 'একসাথে সহযোগিতা করুন',
   'mindgraphLanding.joinDiagramEdit': 'আইকন সম্পাদক যোগ করুন',
   'mindgraphLanding.welcome': '{username}হ্যালো, আমি MindGraph AI চিন্তা চিত্র সহকারী',
@@ -1481,7 +1699,8 @@ export default {
   'canvas.ribbon.tip.docGenerate': 'একটি মানচিত্র তৈরি করতে একটি ফাইল আপলোড করুন বা পাঠ্য পেস্ট করুন৷',
   'canvas.ribbon.tip.webGenerate': 'ওয়েব পৃষ্ঠাগুলি ক্রল করুন এবং মানচিত্র তৈরি করুন',
   'canvas.ribbon.tip.voiceSummary': 'রেকর্ডিংয়ের পরে মানচিত্র তৈরি করুন',
-  'canvas.ribbon.tip.waterfall': 'নির্বাচিত নোডের জন্য শাখাগুলি সুপারিশ করুন - ক্যানভাসে টেনে আনা যেতে পারে',
+  'canvas.ribbon.tip.waterfall':
+    'নির্বাচিত নোডের জন্য শাখাগুলি সুপারিশ করুন - ক্যানভাসে টেনে আনা যেতে পারে',
   'canvas.ribbon.tip.oneSentence': 'একটি বাক্যে বিষয় বা পরিবর্তন বর্ণনা করুন',
   'canvas.ribbon.tip.aiSubgraph': 'নির্বাচিত নোড থেকে উপ-শাখা প্রসারিত করুন',
   'canvas.ribbon.tip.addChild': 'নির্বাচিত নোডের অধীনে একটি সাবটপিক যোগ করুন',
@@ -1501,7 +1720,8 @@ export default {
   'canvas.ribbon.shareToSeminar': 'Share to seminar',
   'canvas.ribbon.shareToSeminarTip': 'Send this saved diagram to a live seminar',
   'canvas.ribbon.shareToSeminarEmpty': 'No live seminar',
-  'canvas.ribbon.shareToSeminarHint': 'Start or join a seminar in MindMate, then come back to share this diagram.',
+  'canvas.ribbon.shareToSeminarHint':
+    'Start or join a seminar in MindMate, then come back to share this diagram.',
   'canvas.ribbon.shareToSeminarConfirm': 'Share',
   'canvas.ribbon.shareToSeminarNote': 'Add a note (optional)',
   'canvas.ribbon.shareToSeminarDone': 'Shared to "{title}"',
@@ -1533,7 +1753,8 @@ export default {
   'canvas.ribbon.historyRenamed': 'স্ন্যাপশটের নাম পরিবর্তন করা হয়েছে',
   'canvas.ribbon.historyRenameFailed': 'পুনঃনামকরণ ব্যর্থ হয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন৷',
   'canvas.ribbon.historyDelete': 'স্ন্যাপশট মুছুন',
-  'canvas.ribbon.historyDeleteConfirm': 'আপনি কি "{name}" মুছতে চান? এই ক্রিয়াটি পূর্বাবস্থায় ফেরানো যাবে না৷',
+  'canvas.ribbon.historyDeleteConfirm':
+    'আপনি কি "{name}" মুছতে চান? এই ক্রিয়াটি পূর্বাবস্থায় ফেরানো যাবে না৷',
   'canvas.ribbon.historyEmpty': 'সংরক্ষণ করার পরে, ঐতিহাসিক সংস্করণটি এখানে প্রদর্শিত হবে',
   'canvas.ribbon.historyRestoreUndo': 'বর্তমান সংস্করণ পুনরুদ্ধার করার আগে',
   'canvas.ribbon.groupDanger': 'রিসেট',
@@ -1566,7 +1787,8 @@ export default {
   'canvas.ribbon.docGenerate': 'নথি তৈরি',
   'canvas.ribbon.webGenerate': 'ওয়েব লিঙ্ক প্রজন্ম',
   'canvas.ribbon.voiceSummary': 'রেকর্ডিং সারাংশ',
-  'canvas.ribbon.sourceLocked': 'বর্তমান মানচিত্রটি উৎস হিসেবে {source} ব্যবহার করেছে। অন্য প্রজন্মের পদ্ধতিতে পরিবর্তন করার আগে দয়া করে একটি নতুন মানচিত্র তৈরি করুন৷',
+  'canvas.ribbon.sourceLocked':
+    'বর্তমান মানচিত্রটি উৎস হিসেবে {source} ব্যবহার করেছে। অন্য প্রজন্মের পদ্ধতিতে পরিবর্তন করার আগে দয়া করে একটি নতুন মানচিত্র তৈরি করুন৷',
   'canvas.ribbon.sourceKind.doc': 'নথি',
   'canvas.ribbon.sourceKind.web': 'ওয়েব লিঙ্ক',
   'canvas.ribbon.sourceKind.voice': 'রেকর্ডিং',
@@ -1581,13 +1803,17 @@ export default {
   'canvas.ribbon.makeLearningSheet': 'একটি স্টাডি শিট তৈরি করুন',
   'canvas.ribbon.makeLearningSheetHint': 'পর্যালোচনাকে আরও দক্ষ করে তুলতে এক ক্লিকে স্টাডি শিট তৈরি করুন',
   'canvas.dragPractice.toolbar': 'ড্র্যাগ অ্যান্ড ড্রপ ব্যায়াম',
-  'canvas.dragPractice.toolbarTip': 'ক্লাসরুম ড্র্যাগ-এন্ড-ড্রপ সমাপ্তি: স্বাধীনভাবে ফাঁকা করা, পরিদর্শনের জন্য শব্দের অংশগুলিকে ছবিতে টেনে আনা',
+  'canvas.dragPractice.toolbarTip':
+    'ক্লাসরুম ড্র্যাগ-এন্ড-ড্রপ সমাপ্তি: স্বাধীনভাবে ফাঁকা করা, পরিদর্শনের জন্য শব্দের অংশগুলিকে ছবিতে টেনে আনা',
   'canvas.dragPractice.title': 'ড্র্যাগ অ্যান্ড ড্রপ ব্যায়াম',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint':
+    'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint': 'নোডটি খালি করতে ক্লিক করুন · {count} নির্বাচিত · শেষ হলে শুরু করতে নীচে ক্লিক করুন',
-  'canvas.dragPractice.pickThenStart': 'অনুগ্রহ করে নোডটিকে একটি খালি স্থান হিসাবে সেট করতে ক্লিক করুন, এবং তারপর ডান দিকে "প্র্যাকটিস শুরু করুন" এ ক্লিক করুন',
+  'canvas.dragPractice.pickHint':
+    'নোডটি খালি করতে ক্লিক করুন · {count} নির্বাচিত · শেষ হলে শুরু করতে নীচে ক্লিক করুন',
+  'canvas.dragPractice.pickThenStart':
+    'অনুগ্রহ করে নোডটিকে একটি খালি স্থান হিসাবে সেট করতে ক্লিক করুন, এবং তারপর ডান দিকে "প্র্যাকটিস শুরু করুন" এ ক্লিক করুন',
   'canvas.dragPractice.start': 'অনুশীলন শুরু করুন',
   'canvas.dragPractice.restart': 'পুনরায় আরম্ভ',
   'canvas.dragPractice.restarted': 'অনুশীলন আবার শুরু হয়েছে',
@@ -1613,18 +1839,21 @@ export default {
   'canvas.ribbon.imageUrl': 'ছবির ঠিকানা',
   'canvas.ribbon.imagePick': 'ছবি নির্বাচন করুন',
   'canvas.ribbon.imageInvalid': 'একটি বৈধ ছবি ঠিকানা লিখুন বা একটি ফাইল নির্বাচন করুন',
-  'canvas.ribbon.imageTooLarge': 'ছবিটি খুব বড়, অনুগ্রহ করে একটি ছোট ফাইলে পরিবর্তন করুন বা URL ব্যবহার করুন৷',
+  'canvas.ribbon.imageTooLarge':
+    'ছবিটি খুব বড়, অনুগ্রহ করে একটি ছোট ফাইলে পরিবর্তন করুন বা URL ব্যবহার করুন৷',
   'canvas.ribbon.imageConfirm': 'ছবি যোগ করুন',
   'canvas.ribbon.clearIcon': 'আইকন সরান',
   'canvas.ribbon.openLink': 'লিঙ্ক খুলুন',
   'canvas.ribbon.enlargeImage': 'ছবি বড় করতে ক্লিক করুন',
   'canvas.ribbon.aiHero.doc.ribbon': 'নথি পরিশোধন',
   'canvas.ribbon.aiHero.doc.title': 'নথি আপলোড করুন',
-  'canvas.ribbon.aiHero.doc.line1': 'মূল পয়েন্টগুলি বুদ্ধিমত্তার সাথে পরিমার্জিত করতে নথিগুলিকে মনের মানচিত্রে রূপান্তর করুন',
+  'canvas.ribbon.aiHero.doc.line1':
+    'মূল পয়েন্টগুলি বুদ্ধিমত্তার সাথে পরিমার্জিত করতে নথিগুলিকে মনের মানচিত্রে রূপান্তর করুন',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'মানচিত্র পড়া ওয়েব পৃষ্ঠা',
   'canvas.ribbon.aiHero.web.title': 'ওয়েব লিঙ্ক প্রতিবর্ণীকরণ',
-  'canvas.ribbon.aiHero.web.line1': 'নেটওয়ার্ক সংযোগ প্রবেশ করান এবং বুদ্ধিমত্তার সাথে সারাংশ পরিমার্জন করুন',
+  'canvas.ribbon.aiHero.web.line1':
+    'নেটওয়ার্ক সংযোগ প্রবেশ করান এবং বুদ্ধিমত্তার সাথে সারাংশ পরিমার্জন করুন',
   'canvas.ribbon.aiHero.web.line2': '',
   'canvas.ribbon.aiHero.voice.ribbon': 'মিটিং আর্টিফ্যাক্ট',
   'canvas.ribbon.aiHero.voice.title': 'রিয়েল-টাইম রেকর্ডিং চালু করুন',
@@ -1636,16 +1865,19 @@ export default {
   'canvas.ribbon.aiHero.chat.line2': 'কথোপকথন আমদানি করুন এবং এক ক্লিকে মানচিত্র তৈরি করুন',
   'canvas.ribbon.aiHero.classroom.ribbon': 'শিল্পকর্ম শেখার',
   'canvas.ribbon.aiHero.classroom.title': 'থিংকিং লেকচার হল খুলুন',
-  'canvas.ribbon.aiHero.classroom.line1': 'এআই শিক্ষককে এই মন মানচিত্রটি ঘিরে আপনার সাথে কথা বলতে দিন',
+  'canvas.ribbon.aiHero.classroom.line1':
+    'এআই শিক্ষককে এই মন মানচিত্রটি ঘিরে আপনার সাথে কথা বলতে দিন',
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'বন্ধনী ফাঁপা আউট',
   'canvas.ribbon.aiHero.learningSheet.title': 'ফাঁপা বন্ধনী চিত্র',
-  'canvas.ribbon.aiHero.learningSheet.line1': 'শ্রেণীকক্ষ অনুশীলন এবং পর্যালোচনার জন্য উপযুক্ত এলোমেলো বা কাস্টমাইজড হোলো আউট বেছে নিন',
+  'canvas.ribbon.aiHero.learningSheet.line1':
+    'শ্রেণীকক্ষ অনুশীলন এবং পর্যালোচনার জন্য উপযুক্ত এলোমেলো বা কাস্টমাইজড হোলো আউট বেছে নিন',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'বুদ্ধিমত্তা',
   'canvas.ribbon.aiHero.brainstorm.title': 'এআই ব্রেইনস্টর্মিং',
   'canvas.ribbon.aiHero.brainstorm.line1': 'শাখা প্রস্তাবনা তৈরি করতে নোড নির্বাচন করুন',
-  'canvas.ribbon.aiHero.brainstorm.line2': 'এটি পরীক্ষা করুন এবং মানচিত্রে প্রয়োগ করুন, অথবা ক্যানভাসে টেনে আনুন৷',
+  'canvas.ribbon.aiHero.brainstorm.line2':
+    'এটি পরীক্ষা করুন এবং মানচিত্রে প্রয়োগ করুন, অথবা ক্যানভাসে টেনে আনুন৷',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'সংলাপ পরিবর্তন করুন',
   'canvas.ribbon.aiHero.oneSentence.title': 'কথোপকথন পরিবর্তন',
   'canvas.ribbon.aiHero.oneSentence.line1': 'একটি বাক্যে বিষয় বা পরিবর্তনের অনুরোধ বর্ণনা করুন',
@@ -1656,7 +1888,8 @@ export default {
   'canvas.ribbon.aiHero.link.line2': '',
   'canvas.hero.image.ribbon': 'সন্নিবেশ',
   'canvas.hero.image.title': 'ছবি যোগ করুন',
-  'canvas.hero.image.line1': 'ছবির ঠিকানা পেস্ট করুন, অথবা আপনার স্থানীয় কম্পিউটার থেকে ফাইলটি নির্বাচন করুন',
+  'canvas.hero.image.line1':
+    'ছবির ঠিকানা পেস্ট করুন, অথবা আপনার স্থানীয় কম্পিউটার থেকে ফাইলটি নির্বাচন করুন',
   'canvas.hero.image.line2': '',
   'canvas.hero.icon.ribbon': 'সন্নিবেশ',
   'canvas.hero.icon.title': 'আইকন যোগ করুন',
@@ -1664,11 +1897,13 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'সন্নিবেশ',
   'canvas.hero.math.title': 'সূত্র সন্নিবেশ করান',
-  'canvas.hero.math.line1': 'LaTeX প্রবেশ করতে সূত্র কীবোর্ড ব্যবহার করুন, এবং তারপর নিশ্চিতকরণের পরে নোড লিখুন।',
+  'canvas.hero.math.line1':
+    'LaTeX প্রবেশ করতে সূত্র কীবোর্ড ব্যবহার করুন, এবং তারপর নিশ্চিতকরণের পরে নোড লিখুন।',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'সহযোগিতা',
   'canvas.hero.collab.title': 'অনলাইন সহযোগিতা',
-  'canvas.hero.collab.line1': 'একসাথে ছবি পরিবর্তন করতে সহকর্মীদের আমন্ত্রণ জানাতে ইন্ট্রা-স্কুল বা আমন্ত্রণ কোড সহযোগিতা সক্ষম করুন',
+  'canvas.hero.collab.line1':
+    'একসাথে ছবি পরিবর্তন করতে সহকর্মীদের আমন্ত্রণ জানাতে ইন্ট্রা-স্কুল বা আমন্ত্রণ কোড সহযোগিতা সক্ষম করুন',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'রপ্তানি',
   'canvas.hero.worksheet.title': 'Export as DOC/PDF',

@@ -3,7 +3,6 @@
  * Learning Space top tabs (works beside the main app sidebar).
  */
 import { computed, nextTick, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
 
 import { storeToRefs } from 'pinia'
 
@@ -13,7 +12,6 @@ import {
   GraduationCap,
   Home,
   LayoutDashboard,
-  PanelLeftOpen,
   PanelTopClose,
   Waypoints,
 } from '@lucide/vue'
@@ -22,7 +20,6 @@ import { useLanguage } from '@/composables'
 import type { StudentTab, TeacherTab } from '@/composables/learningSpace/lsHelpers'
 import { useAuthStore } from '@/stores'
 import { useLearningSpaceStore } from '@/stores/learningSpace'
-import { useUIStore } from '@/stores/ui'
 
 const props = defineProps<{
   mode: 'teacher' | 'student'
@@ -41,20 +38,12 @@ const emit = defineEmits<{
 const SHELL_ROLE_TIP_KEY = 'mg.ls.shell-role-tip.v1'
 
 const { t } = useLanguage()
-const route = useRoute()
 const authStore = useAuthStore()
-const uiStore = useUIStore()
 const ls = useLearningSpaceStore()
 const { showcaseStageOpen, showcaseChromeCollapsed } = storeToRefs(ls)
 
 const showRoleTip = ref(false)
 
-const showSidebarExpand = computed(
-  () =>
-    uiStore.sidebarCollapsed &&
-    !route.path.startsWith('/m/') &&
-    !(showcaseStageOpen.value && showcaseChromeCollapsed.value)
-)
 const showChromeCollapse = computed(
   () => props.mode === 'teacher' && showcaseStageOpen.value && !showcaseChromeCollapsed.value
 )
@@ -128,16 +117,6 @@ watch(
 <template>
   <header class="ls-app__header">
     <div class="ls-app__header-inner">
-      <button
-        v-if="showSidebarExpand"
-        type="button"
-        class="ls-app__sidebar-toggle"
-        :title="t('sidebar.expandSidebar')"
-        :aria-label="t('sidebar.expandSidebar')"
-        @click="uiStore.toggleSidebar()"
-      >
-        <PanelLeftOpen :size="18" />
-      </button>
       <div class="ls-app__brand">
         <div class="ls-app__brand-title"><I18nText k="learningSpace.brandTitle" /></div>
       </div>

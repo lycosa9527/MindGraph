@@ -6,10 +6,13 @@ import { Play, Square } from '@lucide/vue'
 
 import { useLanguage } from '@/composables/core/useLanguage'
 
-defineProps<{
-  playing: boolean
-  aside: boolean
-}>()
+withDefaults(
+  defineProps<{
+    playing: boolean
+    aside?: boolean
+  }>(),
+  { aside: false }
+)
 
 const emit = defineEmits<{
   toggle: []

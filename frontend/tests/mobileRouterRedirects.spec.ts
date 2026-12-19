@@ -43,6 +43,8 @@ describe('mobileRouteRedirect', () => {
     expect(shouldSkipMobileRouteRedirect('/certification')).toBe(true)
     expect(shouldSkipMobileRouteRedirect('/certification/library')).toBe(true)
     expect(shouldSkipMobileRouteRedirect('/certificate/MG-T-1')).toBe(true)
+    expect(shouldSkipMobileRouteRedirect('/clip-teaching')).toBe(true)
+    expect(shouldSkipMobileRouteRedirect('/my-library')).toBe(true)
     expect(pathForLockedClientShell('/certification', 'mobile')).toBeNull()
   })
 

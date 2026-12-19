@@ -81,7 +81,8 @@ export default {
   'focusQuestion.validate': 'AI检验',
   'focusQuestion.validationRequestFailed': '检验请求失败',
   'focusQuestion.weakLabel': '未通过',
-  'mindmate.backupServerNotice': '主消息服务器出了问题，当前已切换到备用服务器。请过几分钟再回来，即可取回原来的对话。',
+  'mindmate.backupServerNotice':
+    '主消息服务器出了问题，当前已切换到备用服务器。请过几分钟再回来，即可取回原来的对话。',
   'mindmate.mainServerDownRetry': '主消息服务器可能不可用。请再试一次，将自动改用备用服务器。',
   'mindmate.backupServerFailed': '备用服务器也没有完成回复。请稍后再试。',
   'mindmate.networkRetry': '网络异常，请检查网络后再试。',
@@ -134,7 +135,8 @@ export default {
   'mindmate.diagramContext.purpose.flow_map': '流程图用来按顺序列出一个过程的步骤。',
   'mindmate.diagramContext.purpose.multi_flow_map': '复流程图用来分析一个事件的原因和结果。',
   'mindmate.diagramContext.purpose.bridge_map': '桥形图用来用一组类比说明同一种关系。',
-  'mindmate.diagramContext.purpose.concept_map': '概念图用来把概念以及概念之间的关系组织成知识结构。',
+  'mindmate.diagramContext.purpose.concept_map':
+    '概念图用来把概念以及概念之间的关系组织成知识结构。',
   'mindmate.diagramContext.purpose.mindmap': '思维导图用来从一个中心主题向外分层展开。',
   'mindmate.diagramContext.field.center': '中心词：{text}',
   'mindmate.diagramContext.field.topic': '主题：{text}',
@@ -396,6 +398,7 @@ export default {
   'mindmate.home.modeDialogue': '开启对话',
   'mindmate.home.modeSeminar': '群聊研讨',
   'mindmate.home.seminarDemoLabel': '示例研讨',
+  'mindmate.home.seminarDemoShortLabel': '示',
   'mindmate.seminarDemo.readonly': '教研示例仅供参考，首页开启教研会体验更多功能！',
   'mindmate.home.seminarPlaceholder': '输入研讨主题',
   'mindmate.home.seminarSuggestLabel': '可以这样开始：',
@@ -452,8 +455,7 @@ export default {
   'mindmate.home.brief.inviteShareText':
     '我邀请你加入 MindMate 教研会。邀请码：{code}。请登录迈特教研平台 https://www.mindspringedu.com/，打开群聊研讨，点击「加入教研会」并输入该邀请码。',
   'mindmate.home.brief.inviteShareCopied': '邀请文案已复制',
-  'mindmate.home.brief.inviteCodeAfterStart':
-    '开启教研后，可在「邀请成员」中生成并分享邀请码。',
+  'mindmate.home.brief.inviteCodeAfterStart': '开启教研后，可在「邀请成员」中生成并分享邀请码。',
   'mindmate.home.brief.memberPickerTitle': '选择成员',
   'mindmate.home.brief.memberSelected': '已选择{count}个联系人',
   'mindmate.home.brief.memberSelectedEmpty': '从左侧勾选要邀请的成员',
@@ -537,7 +539,8 @@ export default {
   'mindmate.home.renameSeminarSaved': '教研会名称已更新',
   'mindmate.home.renameSeminarFailed': '无法更新教研会名称',
   'mindmate.home.inviteDialogTitle': '邀请加入研讨',
-  'mindmate.home.inviteDialogHint': '将邀请码发给对方，对方登录后在群聊研讨点击「加入教研会」并输入邀请码即可加入。',
+  'mindmate.home.inviteDialogHint':
+    '将邀请码发给对方，对方登录后在群聊研讨点击「加入教研会」并输入邀请码即可加入。',
   'mindmate.home.inviteCopy': '复制邀请链接',
   'mindmate.home.inviteCopyCode': '复制邀请码',
   'mindmate.home.inviteCopied': '邀请链接已复制',
@@ -559,7 +562,8 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name}把「{title}」移出了产物',
   'mindmate.shelf.noticeRemovedResourceOwn': '你把「{title}」移出了资源',
   'mindmate.shelf.noticeRemovedResourceOther': '{name}把「{title}」移出了资源',
-  'mindmate.seminar.spectatorLead': '你是观摩学习。可以看讨论、打开资料，并把别人的图存到自己的画布。',
+  'mindmate.seminar.spectatorLead':
+    '你是观摩学习。可以看讨论、打开资料，并把别人的图存到自己的画布。',
   'mindmate.seminar.spectatorLimit': '不能发言、回复、上传、下载、引用或邀请。',
   'mindmate.seminar.spectatorFiles': '可以打开查看，不能下载或改动。',
   'mindmate.highlights.export': '分享',

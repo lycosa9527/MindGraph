@@ -14,6 +14,7 @@ from models.domain.mindmate_folders import (
     MindmateConversationFolder,
     MindmateFolder,
     generate_mindmate_folder_uuid,
+    normalize_mindmate_folder_style,
 )
 from models.requests.requests_mindmate_folders import (
     MindmateFolderCreateRequest,
@@ -60,6 +61,7 @@ def _folder_item(folder: MindmateFolder, conversation_count: int) -> MindmateFol
     return MindmateFolderItem(
         id=folder.id,
         name=folder.name,
+        style=normalize_mindmate_folder_style(folder.style),
         sort_order=folder.sort_order,
         conversation_count=conversation_count,
         created_at=folder.created_at or datetime.now(UTC),
@@ -71,6 +73,7 @@ def _folder_response(folder: MindmateFolder) -> MindmateFolderResponse:
     return MindmateFolderResponse(
         id=folder.id,
         name=folder.name,
+        style=normalize_mindmate_folder_style(folder.style),
         sort_order=folder.sort_order,
         created_at=folder.created_at,
         updated_at=folder.updated_at,
@@ -140,6 +143,7 @@ async def create_mindmate_folder(
         id=generate_mindmate_folder_uuid(),
         user_id=current_user.id,
         name=_clean_folder_name(req.name),
+        style=normalize_mindmate_folder_style(req.style),
         sort_order=(max_sort or 0) + 1,
         created_at=now,
         updated_at=now,
@@ -165,7 +169,7 @@ async def update_mindmate_folder(
     db: AsyncSession = Depends(get_async_db, scope="function"),
     current_user=Depends(get_current_user),
 ):
-    """Rename a MindMate archive folder."""
+    """Rename a MindMate archive folder or change its artwork color."""
     identifier = get_rate_limit_identifier(current_user, request)
     await check_endpoint_rate_limit("mindmate_folders", identifier, max_requests=60, window_seconds=60)
 
@@ -179,7 +183,10 @@ async def update_mindmate_folder(
     if not folder:
         raise HTTPException(status_code=404, detail="Folder not found")
 
-    folder.name = _clean_folder_name(req.name)
+    if req.name is not None:
+        folder.name = _clean_folder_name(req.name)
+    if req.style is not None:
+        folder.style = normalize_mindmate_folder_style(req.style)
     folder.updated_at = datetime.now(UTC)
     try:
         await db.commit()

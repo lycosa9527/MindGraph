@@ -6,15 +6,13 @@
 import { computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
-import { Lock, PanelLeftOpen } from '@lucide/vue'
+import { Lock } from '@lucide/vue'
 
 import { AppSidebar } from '@/components/sidebar'
 import { useAdminAccess } from '@/composables/admin/useAdminAccess'
-import { useLanguage } from '@/composables/core/useLanguage'
 import { preloadMarkdownRendererForRoute } from '@/composables/core/useMarkdown'
 import { useTrainingBuilderSidebar } from '@/composables/training/useTrainingBuilderSidebar'
 import { useAuthStore } from '@/stores/auth'
-import { useUIStore } from '@/stores/ui'
 import { isTeacherOffline } from '@/teacher/runtime'
 import { certExamLock } from '@/utils/certificationLock'
 import { isAdminPublicDashboardRoute } from '@/utils/publicDashboardRoute'
@@ -31,23 +29,9 @@ watch(
 )
 
 const authStore = useAuthStore()
-const uiStore = useUIStore()
-const { t } = useLanguage()
 const { canViewSettingsSubtab } = useAdminAccess()
 
 useTrainingBuilderSidebar()
-
-/** Inline expand control exists on MindMate, MindGraph, Showcase, Voice Notes, Learning Space, and Course Builder. */
-const showCollapsedSidebarExpand = computed(
-  () =>
-    uiStore.sidebarCollapsed &&
-    !isTrainingBuilderPath(route.path) &&
-    !route.path.startsWith('/mindmate') &&
-    !route.path.startsWith('/mindgraph') &&
-    !route.path.startsWith('/showcase') &&
-    !route.path.startsWith('/voice-notes') &&
-    !route.path.startsWith('/learning-space')
-)
 
 const isGuest = computed(() => !authStore.isAuthenticated)
 
@@ -83,21 +67,6 @@ const showIcpFooter = computed(
     <main
       class="main-content relative flex-1 flex flex-col min-w-0 overflow-hidden transition-all duration-300 ease-in-out"
     >
-      <div
-        v-if="showCollapsedSidebarExpand && !hideAppSidebar"
-        class="main-sidebar-expand-bar h-14 px-4 flex items-center border-b border-stone-200 bg-white shrink-0"
-      >
-        <el-button
-          text
-          circle
-          class="main-sidebar-expand-btn"
-          :title="t('sidebar.expandSidebar')"
-          :aria-label="t('sidebar.expandSidebar')"
-          @click="uiStore.toggleSidebar()"
-        >
-          <PanelLeftOpen class="w-4.5 h-4.5" />
-        </el-button>
-      </div>
       <div
         :class="[
           'flex flex-1 flex-col min-h-0 min-w-0 overflow-hidden',
@@ -190,12 +159,5 @@ html:has(.main-layout) #app {
   background: transparent;
   padding-top: 2px;
   padding-bottom: max(2px, env(safe-area-inset-bottom, 0px));
-}
-
-.main-sidebar-expand-btn {
-  --el-button-text-color: #57534e;
-  --el-button-hover-text-color: #1c1917;
-  --el-button-hover-bg-color: #f5f5f4;
-  font-weight: 500;
 }
 </style>

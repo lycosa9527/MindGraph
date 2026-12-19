@@ -5,10 +5,6 @@
  */
 import { computed, onUnmounted, provide, ref, useTemplateRef, watch } from 'vue'
 
-import { ElButton } from 'element-plus'
-
-import { PanelLeftOpen } from '@lucide/vue'
-
 import AppSidebar from '@/components/sidebar/AppSidebar.vue'
 import TrainingAnimTargetMenu from '@/components/training/TrainingAnimTargetMenu.vue'
 import TrainingCanvasPreview from '@/components/training/TrainingCanvasPreview.vue'
@@ -382,12 +378,6 @@ onUnmounted(() => {
 .live-shell {
   display: flex;
   height: 100%;
-  min-height: 100%;
-}
-.live-shell__main {
-  position: relative;
-  min-width: 0;
-  min-height: 0;
   flex: 1;
 }
 .live-shell__main--slide {

@@ -13,9 +13,12 @@ export default {
   'canvas.export.noDiagramData': 'Ma jiro xog muuqaal ah oo la dhoofiyo',
   'canvas.export.docxError': 'Dhoofinta dhokumantigu waa guul daraystay, fadlan isku day mar kale',
   'canvas.export.docxSuccess': 'Dukumeentiga si guul leh ayaa loo dhoofiyay',
+  'canvas.export.librarySaveFailed': 'Exported, but could not save to the library',
+  'canvas.export.librarySaved': 'Saved to My outcomes',
   'canvas.export.pdfError': 'Dhoofinta PDF waa fashilantay, fadlan isku day mar kale',
   'canvas.export.pdfSuccess': 'dhoofinta PDF waa lagu guulaystay',
-  'canvas.export.clipboardFallback': 'Ma awoodin in wax lagu qoro kilibboodhka, la soo dejiyay PNG beddelkeeda',
+  'canvas.export.clipboardFallback':
+    'Ma awoodin in wax lagu qoro kilibboodhka, la soo dejiyay PNG beddelkeeda',
   'canvas.export.pngError': 'Dhoofinta PNG waa fashilantay, fadlan isku day mar kale',
   'canvas.export.pngSuccess': 'Sawirka PNG si guul leh ayaa loo dhoofiyay',
   'canvas.export.svgError': 'Dhoofinta SVG waa fashilantay, fadlan isku day mar kale',
@@ -31,8 +34,10 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'Horizontal',
   'canvas.exportOptions.layoutPortrait': 'sawir',
   'canvas.worksheetText.cancel': 'Jooji',
-  'canvas.worksheetText.defaultInstruction': 'Ku dar nuxurka u dhigma booska bannaan si loo hagaajiyo qaab dhismeedka guud ee jaantuska.',
-  'canvas.worksheetText.dragDiagramHint': 'Jiid si aad u hagaajiso booska · Jiid geesaha si aad u soo dhawayso',
+  'canvas.worksheetText.defaultInstruction':
+    'Ku dar nuxurka u dhigma booska bannaan si loo hagaajiyo qaab dhismeedka guud ee jaantuska.',
+  'canvas.worksheetText.dragDiagramHint':
+    'Jiid si aad u hagaajiso booska · Jiid geesaha si aad u soo dhawayso',
   'canvas.worksheetText.alignGroup': 'Align diagram',
   'canvas.worksheetText.alignLeft': 'Align left',
   'canvas.worksheetText.alignRight': 'Align right',
@@ -40,8 +45,10 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Show a QR code at the bottom right of the sheet',
   'canvas.worksheetText.sheetQrFailed': 'Could not create the QR code. Please try again.',
   'canvas.worksheetText.classPersonal': 'Class set',
-  'canvas.worksheetText.classPersonalHint': 'Export one page per student, each with a numbered QR code',
-  'canvas.worksheetText.classPersonalFailed': 'Could not create the class sheets. Please try again.',
+  'canvas.worksheetText.classPersonalHint':
+    'Export one page per student, each with a numbered QR code',
+  'canvas.worksheetText.classPersonalFailed':
+    'Could not create the class sheets. Please try again.',
   'canvas.worksheetText.classPersonalEmpty': 'This class has no students',
   'canvas.worksheetText.classPersonalNone': 'There is no class to export',
   'canvas.worksheetText.centerDiagram': 'Center',
@@ -55,22 +62,29 @@ export default {
   'canvas.worksheetText.hide': 'qari',
   'canvas.worksheetText.instructionLabel': 'Qoraalka sharaxaadda',
   'canvas.worksheetText.instructionPrefix': 'Loo baahan yahay:',
-  'canvas.worksheetText.modalHint': 'Dhoofinta PDF waxay ku habboon tahay daabacaadda; marka la dhoofinayo dukumeentiga, meelaha sida magaca waa la tafatiri karaa, iyo calaamaddu waxay ahaanaysaa sawir.',
-  'canvas.worksheetText.headerCaptureFailed': 'Jiilka madaxa ee xaashida daraasadda wuu guuldarraystay oo PDF aan madax-madaxeed lahayn waa la dhoofiyay.',
+  'canvas.worksheetText.modalHint':
+    'Dhoofinta PDF waxay ku habboon tahay daabacaadda; marka la dhoofinayo dukumeentiga, meelaha sida magaca waa la tafatiri karaa, iyo calaamaddu waxay ahaanaysaa sawir.',
+  'canvas.worksheetText.headerCaptureFailed':
+    'Jiilka madaxa ee xaashida daraasadda wuu guuldarraystay oo PDF aan madax-madaxeed lahayn waa la dhoofiyay.',
   'canvas.worksheetText.modalTitle': 'Export as DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'Baro hal qaab',
   'canvas.worksheetText.learningSheetModeOn': 'shid',
   'canvas.worksheetText.learningSheetModeOff': 'xirid',
   'canvas.worksheetText.learningSheetPanelTitle': 'Baro hal madax',
-  'canvas.worksheetText.learningSheetPanelHint': 'Ikhtiyaarada soo socda ayaa kaliya lagu heli karaa qaabka xaashida daraasadda waxayna ka soo muuqan doonaan korka astaanta.',
+  'canvas.worksheetText.learningSheetPanelHint':
+    'Ikhtiyaarada soo socda ayaa kaliya lagu heli karaa qaabka xaashida daraasadda waxayna ka soo muuqan doonaan korka astaanta.',
   'canvas.worksheetText.exportSettings': 'Doorashooyinka dhoofinta',
   'canvas.worksheetText.previewDiagram': 'Sawir',
-  'canvas.worksheetText.previewEmpty': 'Ka dib markaad daarto goobta, waxaad horudhac u arki kartaa madaxa xaashida daraasadda.',
+  'canvas.worksheetText.previewEmpty':
+    'Ka dib markaad daarto goobta, waxaad horudhac u arki kartaa madaxa xaashida daraasadda.',
   'canvas.worksheetText.previewFailed': 'Aan awoodin in uu dhaliyo horudhac garaafeed',
   'canvas.worksheetText.previewLabel': 'Horudhac',
   'canvas.worksheetText.previewLoading': 'Qabashada astaanta…',
   'canvas.worksheetText.exportDocx': 'Dhoofinta dukumeenti',
   'canvas.worksheetText.exportPdf': 'Dhoofinta PDF',
+  'canvas.worksheetText.saveToLibrary': 'Save to library',
+  'canvas.worksheetText.librarySaved': 'Saved to library',
+  'canvas.worksheetText.librarySaveFailed': 'Could not save to the library. Please try again.',
   'canvas.worksheetText.reset': 'Soo celi default',
   'canvas.worksheetText.save': 'Dhoofinta',
   'canvas.worksheetText.saved': 'Dejinta qoraalka xaashida waa la keydiyay',
@@ -94,17 +108,26 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Stacked',
   'canvas.worksheetText.compareSourceCurrent': 'Current canvas',
   'canvas.worksheetText.compareSnapshotOption': 'Version {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint': 'You can pick the current canvas; model results and history versions appear when available.',
-  'canvas.worksheetText.compareCaptureFailed': 'Could not build the compare worksheet. Please try again.',
+  'canvas.worksheetText.compareSourcesHint':
+    'You can pick the current canvas; model results and history versions appear when available.',
+  'canvas.worksheetText.compareCaptureFailed':
+    'Could not build the compare worksheet. Please try again.',
   'canvas.worksheetText.compareNeedTwo': 'Choose a source for both the left and right diagrams.',
-  'canvas.import.invalidFile': 'Fayl garaaf aan sax ahayn, fadlan dooro faylka MG ay dhoofisay MindGraph ama faylka CMAP ee CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
+  'canvas.import.invalidFile':
+    'Fayl garaaf aan sax ahayn, fadlan dooro faylka MG ay dhoofisay MindGraph ama faylka CMAP ee CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.parseError': 'Ma awoodo in la kala saaro faylka sawirka, fadlan isku day mar kale',
-  'canvas.import.cmapHeuristicSemantics': 'Faylkan CmapTools wuxuu isticmaalaa dib u noqoshada isku xigxiga qoraalka si uu u soo saaro xiriirka xiriirka. Fadlan ka cadee si lid ku ah sawirka asalka ah ee shiraaca.',
-  'canvas.import.cmapConnectionFallback': 'Xidhiidhada semantic waxa lagu soo ceshadaa iyadoo lagu salaynayo isku xidhka garaafyada IHMC halkii laga heli lahaa shayada soo jeedinta.',
-  'canvas.import.cmapEmptyLayout': 'Isku duwayaasha noodhka dib looma soo celin oo qaabaynta ayaa si toos ah mar kale loo soo saaray.',
-  'canvas.import.cmapLayoutLabelCollision': 'Calaamadaha fikradda nuqul ka mid ah waxay wadaagaan barroosinnada qaabka, iyo boosaska soo dejinta qaarkood ayaa laga yaabaa inay khaldan yihiin.',
-  'canvas.import.cmapLayoutFailed': 'Wax ka reeban ayaa ka dhacay qaabeynta qaabeynta, iskuduwayaashana si toos ah ayaa loo soo saaray beddelkeeda.',
-  'canvas.reset.confirmBody': 'Ma hubtaa inaad rabto inaad dib u dejiso? Matalaadda hadda jirta, palette node, iyo wax kasta oo kale waa la lumin doonaa oo lama soo celin karo.',
+  'canvas.import.cmapHeuristicSemantics':
+    'Faylkan CmapTools wuxuu isticmaalaa dib u noqoshada isku xigxiga qoraalka si uu u soo saaro xiriirka xiriirka. Fadlan ka cadee si lid ku ah sawirka asalka ah ee shiraaca.',
+  'canvas.import.cmapConnectionFallback':
+    'Xidhiidhada semantic waxa lagu soo ceshadaa iyadoo lagu salaynayo isku xidhka garaafyada IHMC halkii laga heli lahaa shayada soo jeedinta.',
+  'canvas.import.cmapEmptyLayout':
+    'Isku duwayaasha noodhka dib looma soo celin oo qaabaynta ayaa si toos ah mar kale loo soo saaray.',
+  'canvas.import.cmapLayoutLabelCollision':
+    'Calaamadaha fikradda nuqul ka mid ah waxay wadaagaan barroosinnada qaabka, iyo boosaska soo dejinta qaarkood ayaa laga yaabaa inay khaldan yihiin.',
+  'canvas.import.cmapLayoutFailed':
+    'Wax ka reeban ayaa ka dhacay qaabeynta qaabeynta, iskuduwayaashana si toos ah ayaa loo soo saaray beddelkeeda.',
+  'canvas.reset.confirmBody':
+    'Ma hubtaa inaad rabto inaad dib u dejiso? Matalaadda hadda jirta, palette node, iyo wax kasta oo kale waa la lumin doonaa oo lama soo celin karo.',
   'canvas.reset.confirmButton': 'dib u habeyn',
   'canvas.reset.confirmTitle': 'Ku celi qaabka caadiga ah',
   'canvas.reset.warnSelectType': 'Dib loo dajin kari waayo: Fadlan marka hore dooro nooca summada',
@@ -112,17 +135,22 @@ export default {
   'canvas.shortcutGuide.shortLabel': 'furaha gaaban',
   'canvas.shortcutGuide.collapse': 'Burbur hagaha gaaban',
   'canvas.shortcutGuide.addChild': 'Ku dar sanka ilmaha',
-  'canvas.shortcutGuide.addChildDesc': 'Si degdeg ah ugu dar qanjidhada carruurta ee noodhka hadda la doortay.',
+  'canvas.shortcutGuide.addChildDesc':
+    'Si degdeg ah ugu dar qanjidhada carruurta ee noodhka hadda la doortay.',
   'canvas.shortcutGuide.addSibling': 'Ku dar qanjidhada walaalaha',
-  'canvas.shortcutGuide.addSiblingDesc': 'Si dhakhso leh u geli qanjidhada walaalaha ee noodhka hadda la doortay.',
+  'canvas.shortcutGuide.addSiblingDesc':
+    'Si dhakhso leh u geli qanjidhada walaalaha ee noodhka hadda la doortay.',
   'canvas.shortcutGuide.editText': 'Wax ka beddel qoraalka',
-  'canvas.shortcutGuide.editTextDesc': 'Si toos ah u wac sanduuqa wax gelinta ee meesha yaala si aad wax uga beddesho qoraalka, taabo Gelida ama dhumi diiradda si aad si toos ah u kaydiso oo isla markiiba u xisaabiso cabbirka cusub.',
+  'canvas.shortcutGuide.editTextDesc':
+    'Si toos ah u wac sanduuqa wax gelinta ee meesha yaala si aad wax uga beddesho qoraalka, taabo Gelida ama dhumi diiradda si aad si toos ah u kaydiso oo isla markiiba u xisaabiso cabbirka cusub.',
   'canvas.shortcutGuide.doubleClick': 'Laba-guji si aad qoraalka wax uga beddesho',
   'canvas.shortcutGuide.deleteNode': 'Tirtir noodhka',
-  'canvas.shortcutGuide.deleteNodeDesc': 'Si degdeg ah uga saar noodhka la doortay iyo laamo-hoosaadyadeeda (xiddidka xididku waxa uu ka ilaaliyaa tirtiridda shilalka ah).',
+  'canvas.shortcutGuide.deleteNodeDesc':
+    'Si degdeg ah uga saar noodhka la doortay iyo laamo-hoosaadyadeeda (xiddidka xididku waxa uu ka ilaaliyaa tirtiridda shilalka ah).',
   'canvas.shortcutGuide.arrowNav': 'fallaadha furaha navigation',
   'canvas.shortcutGuide.selectNav': 'Dooro navigation',
-  'canvas.shortcutGuide.arrowNavDesc': 'Matoorka xisaabinta joomatari Euclidean ee hormuudka ka ah warshadaha. Iyadoo aan loo eegin qaabka loo qoro, furayaasha fallaadha ayaa si toos ah u boodi doona oo dooran doona noodka ugu dhow ee ugu dhow iyadoo lagu saleynayo iskuduwayaasha laba-geesoodka ah ee dhabta ah ee kanvas, taasoo keenaysa shuttle shuttle ah sida ku shaqeynta software-ka asalka ah ee miiska.',
+  'canvas.shortcutGuide.arrowNavDesc':
+    'Matoorka xisaabinta joomatari Euclidean ee hormuudka ka ah warshadaha. Iyadoo aan loo eegin qaabka loo qoro, furayaasha fallaadha ayaa si toos ah u boodi doona oo dooran doona noodka ugu dhow ee ugu dhow iyadoo lagu saleynayo iskuduwayaasha laba-geesoodka ah ee dhabta ah ee kanvas, taasoo keenaysa shuttle shuttle ah sida ku shaqeynta software-ka asalka ah ee miiska.',
   'canvas.shortcutGuide.cancel': 'Iska saar/wax ka beddel',
   'canvas.shortcutGuide.cancelDesc': 'Ka saar ama wax ka beddel hal gujin',
   'canvas.shortcutGuide.undo': 'Ka noqo isbedelada',
@@ -142,15 +170,13 @@ export default {
   'canvas.gestureGuide.collapse': 'Burbur hagaha tilmaanta',
   'canvas.gestureGuide.tap': 'Guji si aad u doorato',
   'canvas.gestureGuide.tapHint': 'Hal far ku taabo',
+  'canvas.gestureGuide.tapHintMouse': 'Click',
   'canvas.gestureGuide.dragDrop': 'Drag and drop',
   'canvas.gestureGuide.dragDropHintLaptop': 'Drag the node. Blue dashed outline.',
   'canvas.gestureGuide.dragDropHintTouch': 'Long-press, then drag. Blue dashed outline.',
   'canvas.gestureGuide.panHintMobile': 'One-finger drag',
   'canvas.gestureGuide.panHintMouse': 'Hold the mouse wheel',
   'canvas.gestureGuide.pinchHintMouse': 'Mouse wheel',
-  'canvas.gestureGuide.tapHintMouse': 'Click',
-  'canvas.gestureGuide.editNodeHintMouse': 'Double-click node',
-  'canvas.gestureGuide.contextMenuHintMouse': 'Right-click',
   'canvas.gestureGuide.pinchHintLaptop': 'Wheel or two-finger pinch',
   'canvas.gestureGuide.slashDeleteBoardHint': 'Slash left or right',
   'canvas.gestureGuide.slashDeleteMouseHint': 'Drag left or right',
@@ -163,12 +189,14 @@ export default {
   'canvas.gestureGuide.panHintWithWheel': 'Hold the wheel, or two-finger drag',
   'canvas.gestureGuide.editNode': 'Wax ka beddel noodhka',
   'canvas.gestureGuide.editNodeHint': 'Laba jeer ku dhufo noodhka',
+  'canvas.gestureGuide.editNodeHintMouse': 'Double-click node',
   'canvas.gestureGuide.fitView': 'La qabso shaashadda',
   'canvas.gestureGuide.fitViewHint': 'Labo jeer guji meel bannaan',
   'canvas.gestureGuide.resetZoom': 'Soo kabashada 100%',
   'canvas.gestureGuide.resetZoomHint': 'Ku dhufo laba farood',
   'canvas.gestureGuide.contextMenu': 'Fur menu',
   'canvas.gestureGuide.contextMenuHint': 'Cadaadis dheer',
+  'canvas.gestureGuide.contextMenuHintMouse': 'Right-click',
   'canvas.gestureGuide.slideSwipe': 'Beddel sawirada',
   'canvas.gestureGuide.slideSwipeHint': 'Ku dhufo bidix ama midig laba farood',
   'canvas.gestureGuide.slashDelete': 'Tirtir noodhka',
@@ -186,12 +214,17 @@ export default {
   'canvas.toolbar.importHanddrawnInvalidType': 'Please choose a JPG, PNG, or WebP image.',
   'canvas.toolbar.importHanddrawnTooLarge': 'Image is too large. Maximum size is 10MB.',
   'canvas.toolbar.importHanddrawnProgress': 'Recognizing hand-drawn map…',
-  'canvas.toolbar.importHanddrawnSuccess': 'Hand-drawn map recognized and rebuilt as an editable mind map',
-  'canvas.toolbar.importHanddrawnNotDetected': 'No hand-drawn mind map detected. Try a clearer structural photo.',
-  'canvas.toolbar.importHanddrawnFailed': 'Could not recognize the hand-drawn map. Please try again.',
-  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
+  'canvas.toolbar.importHanddrawnSuccess':
+    'Hand-drawn map recognized and rebuilt as an editable mind map',
+  'canvas.toolbar.importHanddrawnNotDetected':
+    'No hand-drawn mind map detected. Try a clearer structural photo.',
+  'canvas.toolbar.importHanddrawnFailed':
+    'Could not recognize the hand-drawn map. Please try again.',
+  'canvas.toolbar.importHanddrawnApiUnauthorized':
+    'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
   'canvas.toolbar.importHanddrawnManualTitle': 'Xaqiijinta gacanta',
-  'canvas.toolbar.importHanddrawnManualHint': 'Xaqiiji nooca summada la aqoonsan yahay iyo qoraalka noodhka, ka dibna u soo deji shiraac.',
+  'canvas.toolbar.importHanddrawnManualHint':
+    'Xaqiiji nooca summada la aqoonsan yahay iyo qoraalka noodhka, ka dibna u soo deji shiraac.',
   'canvas.toolbar.importHanddrawnManualType': 'Nooca sawirka',
   'canvas.toolbar.importHanddrawnManualImport': 'soo deji shiraac',
   'canvas.toolbar.importHanddrawnManualCancel': 'Jooji',
@@ -211,7 +244,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'sabab',
   'canvas.toolbar.importHanddrawnFieldEffects': 'natiijo',
   'canvas.toolbar.importHanddrawnFieldOutline': 'laan',
-  'canvas.toolbar.importHanddrawnOutlineHint': 'Waxaa jira hal noode xariiq kasta, labada boos ee ugu horeeya ee xariiquna waxay matalaan heerka xiga.',
+  'canvas.toolbar.importHanddrawnOutlineHint':
+    'Waxaa jira hal noode xariiq kasta, labada boos ee ugu horeeya ee xariiquna waxay matalaan heerka xiga.',
   'canvas.toolbar.importHanddrawnFieldStep': 'tallaabo',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'hoosaad',
   'canvas.toolbar.importHanddrawnAddStep': 'Tallaabooyinka ku dar',
@@ -220,7 +254,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'isbarbardhig',
   'canvas.toolbar.importHanddrawnPairsHint': 'Sadar kasta waxaa loo qoraa "bidix | Midig".',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'xiriirka',
-  'canvas.toolbar.importHanddrawnRelationshipsHint': 'Sadar kasta waxaa loo qoraa sida "goobta bilowga | xiriirka | barta dhamaadka".',
+  'canvas.toolbar.importHanddrawnRelationshipsHint':
+    'Sadar kasta waxaa loo qoraa sida "goobta bilowga | xiriirka | barta dhamaadka".',
   'canvas.toolbar.importSuccess': 'Astaanta si guul leh ayaa loo soo dejiyay',
   'canvas.toolbar.flowStructureApplied': 'Structure mode updated',
   'canvas.toolbar.flowStructureVertical': 'Vertical layout',
@@ -256,15 +291,19 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'Purple',
   'canvas.toolbar.mindMapThemeRainbow': 'qaanso roobaad laan',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'classic',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'Xarunta xagasha midig · Heerka koonaha oo wareegsan 1 · Hoosta heerka 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
+    'Xarunta xagasha midig · Heerka koonaha oo wareegsan 1 · Hoosta heerka 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'xagal toosan',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Xarunta Xagasha Midig · Heerka xagasha saxda ah 1 · Xagasha midig Heerka 2',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
+    'Xarunta Xagasha Midig · Heerka xagasha saxda ah 1 · Xagasha midig Heerka 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'xumbo',
   'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Xarun xumbo · Heerka xumbo 1 · Hoosta heerka 2',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'hoosta ka xariiq',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'Xarunta xagasha midig · Heerka xariiqda 1 · Xariiqda heerka 2',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
+    'Xarunta xagasha midig · Heerka xariiqda 1 · Xariiqda heerka 2',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'geeso jilicsan oo wareegsan',
-  'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'Xarun-xariifeedka · Heerka Ellipse 1 · Hoosta heerka 3',
+  'canvas.toolbar.mindMapDiagramStyleSoftDesc':
+    'Xarun-xariifeedka · Heerka Ellipse 1 · Hoosta heerka 3',
   'canvas.toolbar.mindMapThemeMorandi': 'Morandi xarrago leh',
   'canvas.toolbar.mindMapThemeNordicBlue': 'Classic Nordic Blue',
   'canvas.toolbar.mindMapThemeObsidianDark': 'Geek madow',
@@ -300,20 +339,25 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI Generate',
   'canvas.toolbar.aiGenerateTooltip': 'Samee ku salaysan mawduuca dhexe',
   'canvas.toolbar.personalKnowledge': 'Personal knowledge',
-  'canvas.toolbar.personalKnowledgeTooltip': 'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
-  'canvas.knowledge.emptyIgnored': 'An empty folder, or a folder whose files are not finished, is not used for generation.',
+  'canvas.toolbar.personalKnowledgeTooltip':
+    'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
+  'canvas.knowledge.emptyIgnored':
+    'An empty folder, or a folder whose files are not finished, is not used for generation.',
   'canvas.toolbar.aiGenerating': 'Soo saaraya…',
   'canvas.toolbar.professionalContent.label': 'Waxyaabo xirfadeed',
   'canvas.toolbar.professionalContent.tooltip': 'Dooro dhib dhegeystaha nuxurka AI ay soo saartay',
-  'canvas.toolbar.professionalContent.panelTitle': 'Xirfadnimada la doonayo ee nuxurka AI ay soo saartay',
+  'canvas.toolbar.professionalContent.panelTitle':
+    'Xirfadnimada la doonayo ee nuxurka AI ay soo saartay',
   'canvas.toolbar.professionalContent.guideTitle': 'Marka hore dooro dhibka dhagaystayaasha',
-  'canvas.toolbar.professionalContent.guideBody': 'Riix halkan si aad u dooratid marxalad ama goob, iyo waxa ku jira sida jiilka AI, isbeddelka wadahadalka, iwm. ayaa loo habeyn doonaa iyadoo loo eegayo dhibka. Xulashada ka dib, badhanka ayaa heli doona calaamadda heerka akadeemiyada.',
+  'canvas.toolbar.professionalContent.guideBody':
+    'Riix halkan si aad u dooratid marxalad ama goob, iyo waxa ku jira sida jiilka AI, isbeddelka wadahadalka, iwm. ayaa loo habeyn doonaa iyadoo loo eegayo dhibka. Xulashada ka dib, badhanka ayaa heli doona calaamadda heerka akadeemiyada.',
   'canvas.toolbar.professionalContent.guideAction': 'in la doorto',
   'canvas.toolbar.professionalContent.guideDismiss': 'ogaa',
   'canvas.toolbar.professionalContent.level.general.title': 'Universal',
   'canvas.toolbar.professionalContent.level.general.description': 'Qaabka caadiga ah',
   'canvas.toolbar.professionalContent.level.primary.title': 'dugsiga hoose',
-  'canvas.toolbar.professionalContent.level.primary.description': 'weedho la taaban karo oo gaagaaban',
+  'canvas.toolbar.professionalContent.level.primary.description':
+    'weedho la taaban karo oo gaagaaban',
   'canvas.toolbar.professionalContent.level.junior.title': 'dugsiga sare',
   'canvas.toolbar.professionalContent.level.junior.description': 'fikradaha aasaasiga ah',
   'canvas.toolbar.professionalContent.level.senior.title': 'dugsiga sare',
@@ -324,12 +368,17 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'Xaalado wax ku ool ah',
   'canvas.toolbar.professionalContent.level.expert.title': 'khabiir',
   'canvas.toolbar.professionalContent.level.expert.description': 'Si qoto dheer loo safeeyey',
-  'canvas.toolbar.professionalContent.notify.preference': 'Waxyaabaha soo socda ee AI-abuuray waxay noqon doonaan kuwo la jaan qaada "{level}" heerka wacyigelinta dhagaystayaasha',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'Waxyaabaha soo socda ee AI-abuuray waxay ahaan doonaan qaab "caalami ah", iyada oo aan lahayn caqabado dheeraad ah oo adag.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated': 'Waxa ku jira hadda waa "{current}" dhib; mustaqbalka, waxaan riixi doonaa "{next}" si uu kaaga caawiyo soo saarideeda.',
-  'canvas.toolbar.professionalContent.audienceLine': 'Dhageystayaasha hadda: {level} (laga bilaabo xagga hoose [waxyaabaha xirfadda leh])',
+  'canvas.toolbar.professionalContent.notify.preference':
+    'Waxyaabaha soo socda ee AI-abuuray waxay noqon doonaan kuwo la jaan qaada "{level}" heerka wacyigelinta dhagaystayaasha',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
+    'Waxyaabaha soo socda ee AI-abuuray waxay ahaan doonaan qaab "caalami ah", iyada oo aan lahayn caqabado dheeraad ah oo adag.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated':
+    'Waxa ku jira hadda waa "{current}" dhib; mustaqbalka, waxaan riixi doonaa "{next}" si uu kaaga caawiyo soo saarideeda.',
+  'canvas.toolbar.professionalContent.audienceLine':
+    'Dhageystayaasha hadda: {level} (laga bilaabo xagga hoose [waxyaabaha xirfadda leh])',
   'canvas.toolbar.educationStage': 'xilliga waxbarashada',
-  'canvas.toolbar.educationStageTooltip': 'Dooro heerka tacliimeed si aad u saamayso qoto dheer ee nuxurka AI-abuuray.',
+  'canvas.toolbar.educationStageTooltip':
+    'Dooro heerka tacliimeed si aad u saamayso qoto dheer ee nuxurka AI-abuuray.',
   'canvas.toolbar.educationStageClear': 'Universal',
   'canvas.toolbar.educationStagePrimary': 'dugsiga hoose',
   'canvas.toolbar.educationStageMiddle': 'dugsiga sare',
@@ -359,11 +408,14 @@ export default {
   'canvas.toolbar.cannotGenerate': 'Aan awoodin in uu dhaliyo',
   'canvas.toolbar.causeAdded': 'Sababta ayaa lagu daray',
   'canvas.toolbar.childAdded': 'Ilmaha ayaa ku daray',
-  'canvas.toolbar.collabAiBlocked': 'Habka iskaashiga, kaliya milkiilaha astaanta ayaa isticmaali kara jiilka AI',
-  'canvas.toolbar.collabGuestFeatureBlocked': 'Sifadan lama heli karo marka aad ku biireyso marti wada shaqayn ahaan.',
+  'canvas.toolbar.collabAiBlocked':
+    'Habka iskaashiga, kaliya milkiilaha astaanta ayaa isticmaali kara jiilka AI',
+  'canvas.toolbar.collabGuestFeatureBlocked':
+    'Sifadan lama heli karo marka aad ku biireyso marti wada shaqayn ahaan.',
   'canvas.toolbar.colorLabel': 'midab',
   'canvas.toolbar.conceptGeneration': 'abuur fikrado',
-  'canvas.toolbar.conceptMapModesDev': 'Habka khariidadda fikradda shaqada ayaa ku hoos jirta horumarin',
+  'canvas.toolbar.conceptMapModesDev':
+    'Habka khariidadda fikradda shaqada ayaa ku hoos jirta horumarin',
   'canvas.toolbar.createDiagramFirst': 'Fadlan marka hore samee calaamad',
   'canvas.toolbar.deleteAnalogyPairHistory': 'Tirtir lamaanaha analooga ah',
   'canvas.toolbar.deleteAttributeHistory': 'Tirtir sifooyinka',
@@ -381,14 +433,16 @@ export default {
   'canvas.toolbar.exit': 'joojin',
   'canvas.toolbar.exitFullscreen': 'Ka bax shaashadda buuxda',
   'canvas.toolbar.highlighter': 'qalinka iftiimiya',
-  'canvas.toolbar.highlighterTooltip': 'Rinjiyeynta dulsaar shiraac oo si toos ah u nadiifi markaad ka baxayso demo',
+  'canvas.toolbar.highlighterTooltip':
+    'Rinjiyeynta dulsaar shiraac oo si toos ah u nadiifi markaad ka baxayso demo',
   'canvas.toolbar.highlighterChooseColor': 'midabka highlighter',
   'canvas.toolbar.highlighterPaletteAria': 'Dooro midabka iftiimiya',
   'canvas.toolbar.insertEquation': 'Geli caanaha',
-  'canvas.toolbar.insertEquationTooltip': 'Geli qaacido khad dhexdeed ah ($...$) xagasha; haddaan la tafatirin, ku dheji noodhka la doortay',
+  'canvas.toolbar.insertEquationTooltip':
+    'Geli qaacido khad dhexdeed ah ($...$) xagasha; haddaan la tafatirin, ku dheji noodhka la doortay',
   'canvas.toolbar.insertEquationSelectNode': 'Fadlan marka hore dooro noodh',
   'canvas.toolbar.insertEquationDialogTitle': 'Geli caanaha',
-  'canvas.toolbar.insertEquationLoading': 'Soodejinaya tifaftiraha isla\'egta...',
+  'canvas.toolbar.insertEquationLoading': "Soodejinaya tifaftiraha isla'egta...",
   'canvas.toolbar.insertEquationCancel': 'Jooji',
   'canvas.toolbar.insertEquationConfirm': 'gelin',
   'canvas.toolbar.mathKeyboardTabK12': 'K-12 Xisaabta',
@@ -419,7 +473,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'barta dhexe',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
+  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2bh',
@@ -440,7 +494,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Aragtida saxda ah',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'Cosine (α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'Siine(α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
+  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'xagal laba jibaaran',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Waqtiga dhaafitaanka xisaabta',
@@ -469,7 +523,8 @@ export default {
   'canvas.toolbar.mathKeyboardChemFNh4no3': 'Ammonia nitrogen ₄NO₃',
   'canvas.toolbar.mathKeyboardChemFNa2co3': 'kaarboon sodium',
   'canvas.toolbar.mathKeyboardChemFKno3': 'Potassium nitrate',
-  'canvas.toolbar.mathKeyboardChemFMgso4': 'Magnesium sulfate waa nooc ka mid ah kuwa ugu caansan ee loo yaqaan \'magnesium sulfate\'',
+  'canvas.toolbar.mathKeyboardChemFMgso4':
+    "Magnesium sulfate waa nooc ka mid ah kuwa ugu caansan ee loo yaqaan 'magnesium sulfate'",
   'canvas.toolbar.mathKeyboardChemFPhotosynth': 'photosynthesis',
   'canvas.toolbar.mathKeyboardChemFRespiration': 'Neefsashada',
   'canvas.toolbar.mathKeyboardChemFRusting': 'miridhku',
@@ -506,10 +561,12 @@ export default {
   'canvas.presentationTimer.exitTimer': 'joojin',
   'canvas.presentationTimer.startPresenting': 'hadalka ku bilow',
   'canvas.presentationTimer.closeHud': 'Xir saacadeeyaha',
-  'canvas.cachedResult.notice': 'Natiijooyinka kaydinta oo isticmaal shaqada mar kale si aad u hesho natiijooyin cusub',
+  'canvas.cachedResult.notice':
+    'Natiijooyinka kaydinta oo isticmaal shaqada mar kale si aad u hesho natiijooyin cusub',
   'canvas.classroomRemote.ariaLabel': 'Qalabka Sabaynta fasalka',
   'canvas.classroomRemote.formatPainter': 'Qaabka rinjiile',
-  'canvas.classroomRemote.resetPosition': 'Laba-guji baarka cinwaanka si aad dib ugu dejiso booska iyo cabbirka',
+  'canvas.classroomRemote.resetPosition':
+    'Laba-guji baarka cinwaanka si aad dib ugu dejiso booska iyo cabbirka',
   'canvas.classroomRemote.resize': 'Jiid si aad u cabbirto',
   'canvas.classroomRemote.tabTopics': 'mawduuca',
   'canvas.classroomRemote.tabView': 'aragti',
@@ -524,7 +581,8 @@ export default {
   'canvas.classroomRemote.topicsReset': 'Soo celi default',
   'canvas.classroomRemote.topicsTitle': 'Mawduucyada hore loo dhigay',
   'canvas.presentation.learningSheetConfirmTitle': 'Galitaanka baaritaanka?',
-  'canvas.presentation.learningSheetConfirmBody': 'Waxaad weli tafatiraysaa jaantuska garabka garaaca. Gelida bandhiga waxay dhamayn doontaa tafatirka godan, iyo nuxurka godan waa la hayn doonaa. Sii wad?',
+  'canvas.presentation.learningSheetConfirmBody':
+    'Waxaad weli tafatiraysaa jaantuska garabka garaaca. Gelida bandhiga waxay dhamayn doontaa tafatirka godan, iyo nuxurka godan waa la hayn doonaa. Sii wad?',
   'canvas.presentation.learningSheetConfirmProceed': 'Tag si aad u muujiso',
   'canvas.presentationContextMenu.laserPointer': 'tilmaame laser',
   'canvas.presentationContextMenu.spotlight': 'iftiimin',
@@ -563,7 +621,8 @@ export default {
   'canvas.floatingToolbar.summaryLineDashed': 'xariiq dhibco leh',
   'canvas.floatingToolbar.summaryLineDotted': 'xariiq dhibco leh',
   'canvas.floatingToolbar.assocStyle': 'Qaabka khadka iskuxiran',
-  'canvas.floatingToolbar.assocCurveDrag': 'Jiid goobada saddexda dhibcood ah si aad u hagaajisid shucaaca',
+  'canvas.floatingToolbar.assocCurveDrag':
+    'Jiid goobada saddexda dhibcood ah si aad u hagaajisid shucaaca',
   'canvas.floatingToolbar.assocShape': 'Qaabka khadka ururka',
   'canvas.floatingToolbar.assocShapeCurve': 'qalooca',
   'canvas.floatingToolbar.assocStartArrow': 'fallaadho bilow',
@@ -572,19 +631,23 @@ export default {
   'canvas.floatingToolbar.assocArrow': 'fallaadho',
   'canvas.subgraphPreview.hint': 'AI horudhac hoose',
   'canvas.subgraphPreview.accept': 'korsasho',
-  'canvas.subgraphPreview.discard': 'Go\'ay',
+  'canvas.subgraphPreview.discard': "Go'ay",
   'canvas.subgraphPreview.previewReady': 'Subgraph waa la sameeyay, fadlan qaado ama iska tuur',
   'canvas.subgraphPreview.accepted': 'Qodob hoosaadka AI waa la qaatay',
-  'canvas.subgraphPreview.discarded': 'Hoosad-hoosaadka AI ee go\'ay',
+  'canvas.subgraphPreview.discarded': "Hoosad-hoosaadka AI ee go'ay",
   'canvas.subgraphPreview.generationFailed': 'Jiil-hoosaadku wuu fashilmay',
   'canvas.subgraphPreview.emptyResult': 'AI ma soo celin qanjidhada carruurta ee la heli karo',
   'canvas.subgraphPreview.mergeFailed': 'Aan awoodin in lagu daro subgraph-hoosaadka hadda jira',
-  'canvas.subgraphPreview.enterNodeTextFirst': 'Fadlan gali qoraalka mawduuca ansax ah ee noodhka marka hore',
-  'canvas.subgraphPreview.topicNodeNotSupported': 'Fadlan door qanjidhada laanta si aad u abuurto garaafyo hoosaadyo',
+  'canvas.subgraphPreview.enterNodeTextFirst':
+    'Fadlan gali qoraalka mawduuca ansax ah ee noodhka marka hore',
+  'canvas.subgraphPreview.topicNodeNotSupported':
+    'Fadlan door qanjidhada laanta si aad u abuurto garaafyo hoosaadyo',
   'canvas.subgraphPreview.historyLabel': 'Jiilka garaadka ee qoraal-hoosaadyada',
-  'canvas.toolbar.formatBrushActivated': 'Habka waa la koobiyeeyay, dhagsii noodhka bartilmaameedka hal mar si aad u codsato. Laba-guji Rinjiyeeyaha Qaabka si aad si joogto ah ugu codsato (Esc ama dhagsii meesha bannaan si aad u tirtirto)',
+  'canvas.toolbar.formatBrushActivated':
+    'Habka waa la koobiyeeyay, dhagsii noodhka bartilmaameedka hal mar si aad u codsato. Laba-guji Rinjiyeeyaha Qaabka si aad si joogto ah ugu codsato (Esc ama dhagsii meesha bannaan si aad u tirtirto)',
   'canvas.toolbar.formatBrushApplied': 'Qaabka ayaa lagu dabaqay {count} qanjidhada',
-  'canvas.toolbar.formatBrushApplyFailed': 'Aan awoodin in lagu dabaqo qaabaynta noodhka la doortay',
+  'canvas.toolbar.formatBrushApplyFailed':
+    'Aan awoodin in lagu dabaqo qaabaynta noodhka la doortay',
   'canvas.toolbar.formatBrushCancelled': 'burushka qaabka waa la joojiyay',
   'canvas.toolbar.formatBrushSelectSource': 'Fadlan marka hore dooro noode sida isha qaabka',
   'canvas.toolbar.formatBrushStyleEmpty': 'Aan awoodin in la akhriyo qaabka noodhka la doortay',
@@ -593,15 +656,19 @@ export default {
   'canvas.toolbar.layoutDirectionToggled': 'Jihada qaabaynta ayaa leexatay',
   'canvas.toolbar.learningSheetRestored': 'xaashida waxbarashada waa la soo celiyay',
   'canvas.toolbar.moreAppConceptMapModes': 'qaabka khariidadda fikradda',
-  'canvas.toolbar.moreAppConceptMapModesDesc': 'Hadda qaabka caadiga ah, habab badan ayaa dhawaan la sii deyn doonaa',
+  'canvas.toolbar.moreAppConceptMapModesDesc':
+    'Hadda qaabka caadiga ah, habab badan ayaa dhawaan la sii deyn doonaa',
   'canvas.toolbar.moreAppLearningSheet': 'Jaantuska garabka godan',
-  'canvas.toolbar.moreAppLearningSheetDesc': 'U daa si aan kala sooc lahayn, waa hab wanaagsan oo wax lagu barto oo dib loo eego',
+  'canvas.toolbar.moreAppLearningSheetDesc':
+    'U daa si aan kala sooc lahayn, waa hab wanaagsan oo wax lagu barto oo dib loo eego',
   'canvas.toolbar.moreAppWaterfall': 'AI maskaxeed',
-  'canvas.toolbar.moreAppWaterfallDesc': 'Ka dooro dufcadaha dufcadaha si aad u muujiso fakarka kala duwan iyo kuwa isku dhafan',
+  'canvas.toolbar.moreAppWaterfallDesc':
+    'Ka dooro dufcadaha dufcadaha si aad u muujiso fakarka kala duwan iyo kuwa isku dhafan',
   'canvas.toolbar.moreAppSnapshot': 'Sawir qaade',
   'canvas.toolbar.moreAppSnapshotDesc': 'Kaydi nooca summada hadda (ilaa 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'turjun',
-  'canvas.toolbar.moreAppTranslateLabelDesc': 'Adeegso AI si aad u turjunto dhammaan noodhka iyo sumadaha isku xidhka ee jaantuska iyadoo loo eegayo luqadda is-dhex-galka ee hadda jirta',
+  'canvas.toolbar.moreAppTranslateLabelDesc':
+    'Adeegso AI si aad u turjunto dhammaan noodhka iyo sumadaha isku xidhka ee jaantuska iyadoo loo eegayo luqadda is-dhex-galka ee hadda jirta',
   'canvas.toolbar.translateLabelTitle': 'Astaanta turjumaada',
   'canvas.toolbar.translateLabelSource': 'Calaamadaha la turjumayo ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'luqadda bartilmaameedka ah',
@@ -613,24 +680,36 @@ export default {
   'canvas.toolbar.translateLabelAndMore': 'Waxaa jira {n} walxo aan tusin...',
   'canvas.toolbar.translateLabelInProgress': 'Turjumidda astaanta…',
   'canvas.toolbar.translateLabelBannerTitle': 'Turjumaada astaanta',
-  'canvas.toolbar.translateLabelFallbackEnInfo': 'Luqada interneedka hadda looma taageero bartilmaameed tarjumaad ahaan, wax soo saarka Ingiriisigana waa la isticmaali doonaa.',
-  'canvas.toolbar.translateLabelFailed': 'Turjumaadii way fashilantay, fadlan isku day mar kale hadhow',
+  'canvas.toolbar.translateLabelFallbackEnInfo':
+    'Luqada interneedka hadda looma taageero bartilmaameed tarjumaad ahaan, wax soo saarka Ingiriisigana waa la isticmaali doonaa.',
+  'canvas.toolbar.translateLabelFailed':
+    'Turjumaadii way fashilantay, fadlan isku day mar kale hadhow',
   'canvas.toolbar.translateLabelDone': 'Turjumaadii waa la dhameeyay',
   'canvas.toolbar.moreAppVirtualKeyboard': 'kiiboodhka casriga ah',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'Ingiriis kiiboodhka shaashadda; Shiineeska iyo luqadaha kale, fadlan isticmaal habka gelinta nidaamka',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc':
+    'Ingiriis kiiboodhka shaashadda; Shiineeska iyo luqadaha kale, fadlan isticmaal habka gelinta nidaamka',
   'canvas.toolbar.virtualKeyboardClose': 'Xidh kiiboodhka',
-  'canvas.toolbar.virtualKeyboardFocusHint': 'Doorashada noodhka iyo gelista si toos ah waxay nadiifin doontaa nuxurka asalka ah; Waxa kale oo aad laba-guji kartaa calaamadda si aad u gashid tafatirka.',
+  'canvas.toolbar.virtualKeyboardFocusHint':
+    'Doorashada noodhka iyo gelista si toos ah waxay nadiifin doontaa nuxurka asalka ah; Waxa kale oo aad laba-guji kartaa calaamadda si aad u gashid tafatirka.',
   'canvas.toolbar.virtualKeyboardIme': 'Habka gelinta nidaamka',
-  'canvas.toolbar.virtualKeyboardImeHint': 'Fadlan isticmaal kiiboodhka jireed ama kiiboodhka nidaamka si aad wax u geliso. Daaqada musharraxa waxa bixiya habka gelinta nidaamka.',
+  'canvas.toolbar.virtualKeyboardImeHint':
+    'Fadlan isticmaal kiiboodhka jireed ama kiiboodhka nidaamka si aad wax u geliso. Daaqada musharraxa waxa bixiya habka gelinta nidaamka.',
   'canvas.toolbar.snapshotSaveFirst': 'Fadlan kaydi astaanta marka hore ka dibna sawir sawir qaade',
   'canvas.toolbar.snapshotTaken': 'Sawir {n} waa la keydiyay',
-  'canvas.toolbar.snapshotFailed': 'Badbaadinta sawir-qaadista ayaa guuldareystay, fadlan isku day mar kale',
-  'canvas.toolbar.snapshotTooLarge': 'Sawirka sawirku aad buu u weyn yahay (ugu badnaan {max} KB). Fadlan fududee nuxurka sawirka oo isku day mar kale.',
-  'canvas.toolbar.snapshotRateLimited': 'Hawlgalka sawir qaadashadu aad buu u badan yahay, fadlan isku day mar kale hadhow.',
-  'canvas.toolbar.snapshotDiagramNotFound': 'Wax calaamad ah lama helin Fadlan dib u cusbooneysii bogga ama ka fur maktabadda.',
-  'canvas.library.diagramNotFound': 'Astaanta lama helin, waxa laga yaabaa in la tirtiray. Fadlan ka fur khariidado kale goobta',
-  'canvas.library.saveBeforeSwitchFailed': 'Khariidadda hadda jirta lama kaydin karo ka hor inta aan la beddelin, fadlan halkan joog oo isku day mar kale.',
-  'canvas.toolbar.snapshotConflict': 'Aan awoodin in la badbaadiyo sawirka (isku dhaca). Fadlan isku day mar kale',
+  'canvas.toolbar.snapshotFailed':
+    'Badbaadinta sawir-qaadista ayaa guuldareystay, fadlan isku day mar kale',
+  'canvas.toolbar.snapshotTooLarge':
+    'Sawirka sawirku aad buu u weyn yahay (ugu badnaan {max} KB). Fadlan fududee nuxurka sawirka oo isku day mar kale.',
+  'canvas.toolbar.snapshotRateLimited':
+    'Hawlgalka sawir qaadashadu aad buu u badan yahay, fadlan isku day mar kale hadhow.',
+  'canvas.toolbar.snapshotDiagramNotFound':
+    'Wax calaamad ah lama helin Fadlan dib u cusbooneysii bogga ama ka fur maktabadda.',
+  'canvas.library.diagramNotFound':
+    'Astaanta lama helin, waxa laga yaabaa in la tirtiray. Fadlan ka fur khariidado kale goobta',
+  'canvas.library.saveBeforeSwitchFailed':
+    'Khariidadda hadda jirta lama kaydin karo ka hor inta aan la beddelin, fadlan halkan joog oo isku day mar kale.',
+  'canvas.toolbar.snapshotConflict':
+    'Aan awoodin in la badbaadiyo sawirka (isku dhaca). Fadlan isku day mar kale',
   'canvas.toolbar.newAssociation': 'Ururka cusub',
   'canvas.toolbar.newAttribute': 'guryaha cusub',
   'canvas.toolbar.newBranch': 'laan cusub',
@@ -656,19 +735,28 @@ export default {
   'canvas.toolbar.delete': 'tirtirto',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'Fadlan marka hore dooro laan ama hoos-hoosaad',
-  'canvas.toolbar.selectCategoryOrLeafDelete': 'Fadlan door qayb ama noodhka shay-hoosaad (noolaha mawduucyada lama tirtiri karo)',
-  'canvas.toolbar.selectCauseOrEffectForAdd': 'Fadlan marka hore dooro sababta ama natiijada (ha dooran dhacdada dhexe), ka dibna taabo Gelida si aad ugu darto isla tiirka',
-  'canvas.toolbar.selectTreeBranchForChild': 'Fadlan door qayb ama gelitaan ka hooseeya qayb si aad ugu darto walxo-hoosaadyo, ama door mawduuc aad ku darto qayb cusub',
+  'canvas.toolbar.selectCategoryOrLeafDelete':
+    'Fadlan door qayb ama noodhka shay-hoosaad (noolaha mawduucyada lama tirtiri karo)',
+  'canvas.toolbar.selectCauseOrEffectForAdd':
+    'Fadlan marka hore dooro sababta ama natiijada (ha dooran dhacdada dhexe), ka dibna taabo Gelida si aad ugu darto isla tiirka',
+  'canvas.toolbar.selectTreeBranchForChild':
+    'Fadlan door qayb ama gelitaan ka hooseeya qayb si aad ugu darto walxo-hoosaadyo, ama door mawduuc aad ku darto qayb cusub',
   'canvas.toolbar.selectNodesFirst': 'Fadlan door nooda oo shaqee',
   'canvas.toolbar.nodeStyleFollow': 'raac node',
-  'canvas.toolbar.nodeStyleFollowHint': 'Marka la shido, baarka qaabka noodu wuxuu raacayaa noodhka la doortay; marka la damiyo waa la qariyaa.',
+  'canvas.toolbar.nodeStyleFollowHint':
+    'Marka la shido, baarka qaabka noodu wuxuu raacayaa noodhka la doortay; marka la damiyo waa la qariyaa.',
   'canvas.toolbar.selectNodesToDelete': 'Fadlan marka hore dooro noodhka aad tirtirayso',
-  'canvas.toolbar.selectPartForSubpart': 'Fadlan marka hore dooro noodhka aad rabto inaad ku darto qayb-hoosaad',
+  'canvas.toolbar.selectPartForSubpart':
+    'Fadlan marka hore dooro noodhka aad rabto inaad ku darto qayb-hoosaad',
   'canvas.toolbar.selectNodeForNextLevel': 'Please select a node to add the next level to',
-  'canvas.toolbar.selectPartThenEnter': 'Fadlan door qanjidhada qaar oo taabo Gelida si aad ugu darto qaybo-hoosaadyo',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'Fadlan door wax la mid ah ama farqiga u dhexeeya (noolaha mawduucyada lama tirtiri karo)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'Fadlan marka hore dooro isku midka ama farqiga u dhexeeya',
-  'canvas.toolbar.selectStepForSubstep': 'Fadlan marka hore dooro noodhka tallabada meesha aad rabto inaad ku darto talaabooyin hoose',
+  'canvas.toolbar.selectPartThenEnter':
+    'Fadlan door qanjidhada qaar oo taabo Gelida si aad ugu darto qaybo-hoosaadyo',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
+    'Fadlan door wax la mid ah ama farqiga u dhexeeya (noolaha mawduucyada lama tirtiri karo)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
+    'Fadlan marka hore dooro isku midka ama farqiga u dhexeeya',
+  'canvas.toolbar.selectStepForSubstep':
+    'Fadlan marka hore dooro noodhka tallabada meesha aad rabto inaad ku darto talaabooyin hoose',
   'canvas.toolbar.similarityWithIndex': 'Waxyaabaha la midka ah {n}',
   'canvas.toolbar.stepAdded': 'Tallaabo lagu daray',
   'canvas.toolbar.styleApplied': 'Habka lagu dabaqay',
@@ -718,7 +806,8 @@ export default {
   'canvas.topBar.schoolCollab': 'Wadashaqeynta goobta',
   'canvas.topBar.zhihuiUnavailable': 'Shaxda Sawirka Wacan hadda lama heli karo',
   'canvas.topBar.zhihuiNeedMindmap': 'Sawirku waxa uu taageeraa khariidaynta maskaxda',
-  'canvas.topBar.zhihuiSaveFailed': 'Ku guuldareystay inuu kaydiyo khariidada mana furi karo khariidada la sameeyay.',
+  'canvas.topBar.zhihuiSaveFailed':
+    'Ku guuldareystay inuu kaydiyo khariidada mana furi karo khariidada la sameeyay.',
   'canvas.topBar.sharedCollab': 'Iskaashi wada jir',
   'canvas.topBar.teachingDesign': 'MindMate AI',
   'canvas.subtitles.tooltip': 'Qoraal-hoosaadyo toos ah (makrafoon)',
@@ -726,29 +815,37 @@ export default {
   'canvas.subtitles.listening': 'Dhegeysi...',
   'canvas.subtitles.micFailed': 'Aan awoodin in la isticmaalo makarafoon',
   'canvas.subtitles.micUnavailable': 'browserka hadda ma isticmaali karo makarafoonka.',
-  'canvas.subtitles.wsError': 'Xidhiidhka hoosaadka qoraalka ayaa fashilmay, fadlan hubi shabakada iyo heerka gelitaanka',
+  'canvas.subtitles.wsError':
+    'Xidhiidhka hoosaadka qoraalka ayaa fashilmay, fadlan hubi shabakada iyo heerka gelitaanka',
   'canvas.subtitles.genericError': 'Cilad-hoosaadka',
   'canvas.translation.tooltip': 'Turjumaada tooska ah (makrafoon)',
   'canvas.translation.aria': 'Bedel turjumaada wakhtiga dhabta ah',
   'canvas.translation.listening': 'Dhagaysanaya tarjumaada…',
   'canvas.translation.micFailed': 'Aan awoodin in la isticmaalo makarafoon',
   'canvas.translation.micUnavailable': 'browserka hadda ma isticmaali karo makarafoonka.',
-  'canvas.translation.wsError': 'Xidhiidhka tarjumaada waa fashilmay, fadlan hubi shabakada iyo heerka galitaanka',
+  'canvas.translation.wsError':
+    'Xidhiidhka tarjumaada waa fashilmay, fadlan hubi shabakada iyo heerka galitaanka',
   'canvas.translation.genericError': 'Cilad tarjumaad',
   'canvas.translation.start': 'Bilow turjumaada',
   'canvas.translation.stop': 'Jooji turjumaada',
   'canvas.topBar.snapshotRecallTooltip': 'Soo celi sawirka {n}',
   'canvas.topBar.snapshotRecallTitle': 'Soo celi sawirka sawirka',
-  'canvas.topBar.snapshotRecallConfirm': 'Soo celi sawirka {n}? Isbeddellada hadda jira waa la beddeli doonaa.',
+  'canvas.topBar.snapshotRecallConfirm':
+    'Soo celi sawirka {n}? Isbeddellada hadda jira waa la beddeli doonaa.',
   'canvas.topBar.snapshotRecallConfirmBtn': 'soo kabsato',
   'canvas.topBar.snapshotRecallCancelBtn': 'Jooji',
   'canvas.topBar.snapshotRecallHistory': 'Sawir {n} ka hor inta aan la soo celin',
-  'canvas.topBar.snapshotRecallFailed': 'Soo kabashada sawir-qaadista ayaa guuldareystay, fadlan isku day mar kale',
-  'canvas.topBar.snapshotRecallNoDiagram': 'Fadlan ku keydi summada gallery marka hore ka dibna soo celi sawirka sawirka.',
-  'canvas.topBar.snapshotRecallNoType': 'Nooca astaanta weli diyaar uma aha, fadlan isku day mar kale hadhow.',
+  'canvas.topBar.snapshotRecallFailed':
+    'Soo kabashada sawir-qaadista ayaa guuldareystay, fadlan isku day mar kale',
+  'canvas.topBar.snapshotRecallNoDiagram':
+    'Fadlan ku keydi summada gallery marka hore ka dibna soo celi sawirka sawirka.',
+  'canvas.topBar.snapshotRecallNoType':
+    'Nooca astaanta weli diyaar uma aha, fadlan isku day mar kale hadhow.',
   'canvas.topBar.snapshotDeleted': 'Sawirka la tirtiray {n}',
-  'canvas.topBar.snapshotDeleteFailed': 'Waa lagu guul daraystay in la tirtiro sawirka sawirka, fadlan isku day mar kale',
-  'canvas.topBar.snapshotBadgeTooltip': 'Guji si aad u soo celiso sawirka {n} · Ctrl+guji si aad u tirtirto',
+  'canvas.topBar.snapshotDeleteFailed':
+    'Waa lagu guul daraystay in la tirtiro sawirka sawirka, fadlan isku day mar kale',
+  'canvas.topBar.snapshotBadgeTooltip':
+    'Guji si aad u soo celiso sawirka {n} · Ctrl+guji si aad u tirtirto',
   'canvas.topBar.snapshotRecallingTooltip': 'Soo celinta sawirka {n}…',
   'canvas.zoomControls.exitFullscreen': 'Ka bax shaashadda buuxda',
   'canvas.zoomControls.fitCanvas': 'La qabso shiraac',
@@ -802,7 +899,8 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'laan',
   'canvas.mindMapSlideOverlay.region': 'Xakamaynta bandhiga islaaydh',
   'canvas.mindMapSlideOverlay.progress': 'Horumarka islaaydh, dhagsii si aad u booddo',
-  'canvas.mindMapSlideOverlay.shortcuts': 'Guji shaxanka ama taabo Space/→ Bogga Xiga · ← Boggii hore · Guriga/Dhammaadka Guriga/Bogga Dhamaadka · Esc si aad uga baxdo muuqaalka sawirka',
+  'canvas.mindMapSlideOverlay.shortcuts':
+    'Guji shaxanka ama taabo Space/→ Bogga Xiga · ← Boggii hore · Guriga/Dhammaadka Guriga/Bogga Dhamaadka · Esc si aad uga baxdo muuqaalka sawirka',
   'canvas.mindMapSlideOverlay.exit': 'Ka bax sawir-qaadista',
   'canvas.mindMapSlideOverlay.collapse': 'Bur-u-kormeerka',
   'canvas.mindMapSlideOverlay.expand': 'Ballaarinta xakamaynta',
@@ -813,19 +911,26 @@ export default {
   'canvas.zoomControls.collabTurnOff': 'Xir iskaashiga khadka tooska ah',
   'canvasPage.collaborationFooter': 'Wadashaqeyn khadka ah',
   'canvasPage.collaborationFooterOwner': 'Wadashaqaynta khadka tooska ah ee {username}',
-  'canvasPage.collaborationFooterOwnerDiagram': '"{diagramTitle}" astaanta is-dhexgalka ee {username}',
-  'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」Iskaashiga khadka tooska ah',
-  'canvasPage.collaborationFooterSchool': 'Wadashaqeynta kambasku waa ay socotaa-saaxiibadu waxay ku biiri karaan liiska wada hadalka.',
-  'canvasPage.collaborationFooterSchoolDiagram': 'Wadashaqeynta kambaska "{diagramTitle}" ayaa socota - asxaabtu waxay ku biiri karaan liiska wada hadalka.',
-  'canvasPage.collabRoomIdleEnding': 'Wadashaqeynta astaanta ayaa si toos ah u dhammaan doonta ka dib marka ay shaqeyn weydo ilaa {seconds} ilbiriqsi - calaamadaha wax ka beddelka waa la daahi karaa',
+  'canvasPage.collaborationFooterOwnerDiagram':
+    '"{diagramTitle}" astaanta is-dhexgalka ee {username}',
+  'canvasPage.collaborationFooterNetworkDiagramTitle':
+    '「{diagramTitle}」Iskaashiga khadka tooska ah',
+  'canvasPage.collaborationFooterSchool':
+    'Wadashaqeynta kambasku waa ay socotaa-saaxiibadu waxay ku biiri karaan liiska wada hadalka.',
+  'canvasPage.collaborationFooterSchoolDiagram':
+    'Wadashaqeynta kambaska "{diagramTitle}" ayaa socota - asxaabtu waxay ku biiri karaan liiska wada hadalka.',
+  'canvasPage.collabRoomIdleEnding':
+    'Wadashaqeynta astaanta ayaa si toos ah u dhammaan doonta ka dib marka ay shaqeyn weydo ilaa {seconds} ilbiriqsi - calaamadaha wax ka beddelka waa la daahi karaa',
   'conceptMap.focus.noResult': 'Wax natiijooyin ah ma jiraan',
   'conceptMap.focus.validationRequestFailed': 'Codsiga xaqiijinta wuu fashilmay',
   'diagram.aiGenerating': 'AI...',
   'diagram.alternativeDimensions.braceTitle': 'Dhinacyada kale ee suurtogalka ah ee mawduucan:',
-  'diagram.alternativeDimensions.bridgeAnalogiesTitle': 'Tusaalooyinka kale ee suurtogalka ah ee mawduucan:',
-  'diagram.alternativeDimensions.treeMapTitle': 'Qiyaasaha kala soocida suurtagalka ah ee mawduucan:',
+  'diagram.alternativeDimensions.bridgeAnalogiesTitle':
+    'Tusaalooyinka kale ee suurtogalka ah ee mawduucan:',
+  'diagram.alternativeDimensions.treeMapTitle':
+    'Qiyaasaha kala soocida suurtagalka ah ee mawduucan:',
   'diagram.bridgeMap.alternativesEmpty': '[Xiriirka beddelka ah ayaa halkan lagu tusi doonaa]',
-  'diagram.conceptMap.focusQuestionPrefix': 'Su\'aalaha diirada saara:',
+  'diagram.conceptMap.focusQuestionPrefix': "Su'aalaha diirada saara:",
   'diagram.conceptMap.focusQuestionSuffix': 'Fadlan gal',
   'diagram.conceptMap.rootConcept': 'fikradda xididka',
   'diagram.conceptMap.topicRootRelationship': 'fikradda xididka',
@@ -848,13 +953,14 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'Ku darista shaqada noodhka ayaa ku hoos jirta horumar',
   'diagram.contextMenu.paste': 'Ku dheji',
   'diagram.contextMenu.warningCreateDiagramFirst': 'Fadlan marka hore samee calaamad',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'Fadlan marka hore dooro isku midka ama farqiga u dhexeeya',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff':
+    'Fadlan marka hore dooro isku midka ama farqiga u dhexeeya',
   'diagram.defaultNewConcept': 'fikrad cusub',
   'diagram.dimension.classificationAz': 'Asalkii kala soocida',
   'diagram.dimension.classificationEn': 'Asalkii kala soocida',
   'diagram.dimension.classificationZh': 'Cabirka kala soocida',
-  'diagram.dimension.decompositionAz': 'ka go\'ay galay',
-  'diagram.dimension.decompositionEn': 'ka go\'ay galay',
+  'diagram.dimension.decompositionAz': "ka go'ay galay",
+  'diagram.dimension.decompositionEn': "ka go'ay galay",
   'diagram.dimension.decompositionZh': 'Furitaanka Cabbirrada',
   'diagram.doubleBubble.differenceAn': 'FarqigaA{n}',
   'diagram.doubleBubble.differenceBn': 'FarqigaB{n}',
@@ -873,31 +979,46 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'Burbur aaladaha',
   'canvas.mindMapSideToolbar.outline': 'dulucda kala sareynta',
   'canvas.mindMapSideToolbar.waterfall': 'AI maskaxeed',
-  'canvas.mindMapWaterfall.panelHint': 'Dooro noodhka si aad u abuurto talooyinka laanta oo u jiid shiraac si aad u geliso.',
-  'canvas.mindMapWaterfall.emptyHint': 'Weli talo soo jeedin ma jiraan, fadlan marka hore dooro noodhka shiraaca ama guji si aad dib u soo kiciso.',
-  'canvas.mindMapWaterfall.dragHint': 'Guji multi-door oo u jiid khariidadda noode si aad u geliso; u jiid meel banaan si aad ugu darto laan heerka koowaad ah.',
+  'canvas.mindMapWaterfall.panelHint':
+    'Dooro noodhka si aad u abuurto talooyinka laanta oo u jiid shiraac si aad u geliso.',
+  'canvas.mindMapWaterfall.emptyHint':
+    'Weli talo soo jeedin ma jiraan, fadlan marka hore dooro noodhka shiraaca ama guji si aad dib u soo kiciso.',
+  'canvas.mindMapWaterfall.dragHint':
+    'Guji multi-door oo u jiid khariidadda noode si aad u geliso; u jiid meel banaan si aad ugu darto laan heerka koowaad ah.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'Jiid qanjidhada AI ee maskaxda',
-  'canvas.mindMapOneSentence.intro': 'Geli mawduuca, ama sharax shuruudaha qaabdhismeedka sida tirada laamaha, cabbirada kala soocida, tillaabooyinka, iwm.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder': 'Tusaale ahaan: Qorshaha socdaalka saddex maalmood ee Beijing, afar laamood: dharka, cuntada, hoyga iyo gaadiidka',
+  'canvas.mindMapOneSentence.intro':
+    'Geli mawduuca, ama sharax shuruudaha qaabdhismeedka sida tirada laamaha, cabbirada kala soocida, tillaabooyinka, iwm.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder':
+    'Tusaale ahaan: Qorshaha socdaalka saddex maalmood ee Beijing, afar laamood: dharka, cuntada, hoyga iyo gaadiidka',
   'canvas.mindMapOneSentence.examplesTitle': 'Dhiirrigelin lagu taliyay',
   'canvas.mindMapOneSentence.generateButton': 'Bilow soo saarista',
-  'canvas.mindMapOneSentence.example1': 'Qorshaha safarka saddex maalmood ee Beijing, afar laamood: dharka, cuntada, hoyga iyo gaadiidka',
-  'canvas.mindMapOneSentence.example2': 'Isticmaal SWOT si aad u falanqeyso "soo saarista alaabta cusub": meelaha ku wanaagsan, daciifnimada, fursadaha, hanjabaadaha',
-  'canvas.mindMapOneSentence.example3': 'Fasalka sayniska ee dugsiga hoose "Saddexda Isbeddelka Biyaha", luqad fudud, oo aan ka badnayn 6 eray heerkiiba',
+  'canvas.mindMapOneSentence.example1':
+    'Qorshaha safarka saddex maalmood ee Beijing, afar laamood: dharka, cuntada, hoyga iyo gaadiidka',
+  'canvas.mindMapOneSentence.example2':
+    'Isticmaal SWOT si aad u falanqeyso "soo saarista alaabta cusub": meelaha ku wanaagsan, daciifnimada, fursadaha, hanjabaadaha',
+  'canvas.mindMapOneSentence.example3':
+    'Fasalka sayniska ee dugsiga hoose "Saddexda Isbeddelka Biyaha", luqad fudud, oo aan ka badnayn 6 eray heerkiiba',
   'canvas.mindMapOneSentence.suggestion.add_node': 'Ku dar laanta Shiinaha',
-  'canvas.mindMapOneSentence.suggestion.update_node': 'U beddel falanqaynta cabitaanka una beddel falanqaynta cabitaanka',
+  'canvas.mindMapOneSentence.suggestion.update_node':
+    'U beddel falanqaynta cabitaanka una beddel falanqaynta cabitaanka',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': '2.1 u beddel shaaha cagaaran',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'Ka dib markii aad dhaqaajiso lambarka, waxaad odhan kartaa "Bdel 2.1 to..." "Bdel kan 2aad..."',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint':
+    'Ka dib markii aad dhaqaajiso lambarka, waxaad odhan kartaa "Bdel 2.1 to..." "Bdel kan 2aad..."',
   'canvas.mindMapOneSentence.suggestion.update_center': 'Dulucda waxa loo bedelay shaah',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'Tirtir laanta falanqaynta cabitaanka',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'Buuxi laanta Shiinaha',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'Iga caawi dhamaystirka khariidada',
-  'canvas.mindMapOneSentence.suggestion.set_content_level': 'U beddel nuxurka xirfadda guud, dugsiga hoose, dugsiga sare, dugsiga sare, kulliyad, qof weyn ama khabiir',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'Xogta xirfada leh ayaa loo beddelay {level}',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'Heerka toddobaad waxa uu la socdaa "Nuxurka Xirfadlaha" xagga hoose',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'Daar tirooyinka, Shiinaha, wareegyada, xarfaha ama lambarrada cutubka',
+  'canvas.mindMapOneSentence.suggestion.set_content_level':
+    'U beddel nuxurka xirfadda guud, dugsiga hoose, dugsiga sare, dugsiga sare, kulliyad, qof weyn ama khabiir',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
+    'Xogta xirfada leh ayaa loo beddelay {level}',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
+    'Heerka toddobaad waxa uu la socdaa "Nuxurka Xirfadlaha" xagga hoose',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
+    'Daar tirooyinka, Shiinaha, wareegyada, xarfaha ama lambarrada cutubka',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'Daar {style} nambar',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'Waxaad odhan kartaa "karti nambarada dhijitaalka ah" "karti nambarada Shiinaha"',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
+    'Waxaad odhan kartaa "karti nambarada dhijitaalka ah" "karti nambarada Shiinaha"',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'lambarka',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'Shiinees',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'goobaabin',
@@ -907,7 +1028,8 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'Lambarka qarsoon',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'Sharax laanta Shiinaha',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'Soo bandhig noodhkan',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'Waxaad odhan kartaa "Sharax Shiinaha" iyo "Bal u geli qanjirkan"; Ka dib markaad doorato noode, waxaad sidoo kale dhihi kartaa "Bal tan".',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
+    'Waxaad odhan kartaa "Sharax Shiinaha" iyo "Bal u geli qanjirkan"; Ka dib markaad doorato noode, waxaad sidoo kale dhihi kartaa "Bal tan".',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Hagaha Hawlgalka Node',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'Burbur hagaha hawlgalka node',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'magac ahaan',
@@ -918,54 +1040,88 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'Cod galinta',
   'canvas.mindMapOneSentence.photoButton': 'Soo rar sawirada',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 Sawiro',
-  'canvas.mindMapOneSentence.photoNeedsDiagram': 'Fadlan ku keydi summada gallery ka hor inta aadan soo dejin sawirka.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram':
+    'Fadlan ku keydi summada gallery ka hor inta aadan soo dejin sawirka.',
   'canvas.mindMapOneSentence.photoInvalidType': 'Fadlan dooro sawirka JPG, PNG ama WebP.',
   'canvas.mindMapOneSentence.photoTooLarge': 'Sawirku aad buu u weyn yahay, ugu badnaan 10MB.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'khariidad maskaxeed',
-  'canvas.mindMapOneSentence.photoHanddrawnReply': 'Khariidadda maskaxda ee gacanta lagu sawiray "{topic}" waa la ogaaday. Dib loogu dhisay shiraac, dulmar qaab dhismeedka ayaa loo kaydiyay qoraal kooban.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'Khariidadda maskaxda ee gacanta lagu sawiray "{topic}" waa la ogaaday. Dib loogu dhisay shiraac hooyo, dulmar qaab dhismeedka ayaa lagu kaydiyay qoraal kooban. Isku xidhka gallery lama dhamaystirin, fadlan kaydi ama isku day mar kale.',
-  'canvas.mindMapOneSentence.photoOcrReply': 'Qoraalka sawirka la aqoonsan yahay:\n{excerpt}\n\nQoraalka oo dhan waxa lagu kaydiyay qoraalka kooban.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply':
+    'Khariidadda maskaxda ee gacanta lagu sawiray "{topic}" waa la ogaaday. Dib loogu dhisay shiraac, dulmar qaab dhismeedka ayaa loo kaydiyay qoraal kooban.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
+    'Khariidadda maskaxda ee gacanta lagu sawiray "{topic}" waa la ogaaday. Dib loogu dhisay shiraac hooyo, dulmar qaab dhismeedka ayaa lagu kaydiyay qoraal kooban. Isku xidhka gallery lama dhamaystirin, fadlan kaydi ama isku day mar kale.',
+  'canvas.mindMapOneSentence.photoOcrReply':
+    'Qoraalka sawirka la aqoonsan yahay:\n{excerpt}\n\nQoraalka oo dhan waxa lagu kaydiyay qoraalka kooban.',
   'canvas.mindMapOneSentence.photoFailed': 'Sawirka lama farsamayn karo',
-  'canvas.mindMapOneSentence.micDenied': 'Makarafoon lama heli karo, fadlan hubi oggolaanshaha browserka',
+  'canvas.mindMapOneSentence.micDenied':
+    'Makarafoon lama heli karo, fadlan hubi oggolaanshaha browserka',
   'canvas.mindMapOneSentence.ttsToggle': 'Kor u akhri beddelka',
-  'canvas.mindMapOneSentence.kittyWelcome': 'Hello, ii sheeg jaantuska maskaxda ee aad rabto inaad sawirto, ama aan kaa caawiyo inaad wax ka beddesho hadhow.',
+  'canvas.mindMapOneSentence.kittyWelcome':
+    'Hello, ii sheeg jaantuska maskaxda ee aad rabto inaad sawirto, ama aan kaa caawiyo inaad wax ka beddesho hadhow.',
   'canvas.mindMapOneSentence.switchDiagramType': 'Hagaag, u wareegaya {type}…',
   'canvas.mindMapOneSentence.kittyGenerating': 'OK, abuurista khariidad...',
-  'canvas.mindMapOneSentence.kittyGenerateDone': 'Maab ayaa la sameeyay Sii wad garaacista si aad wax uga beddesho laanta ama noodhka',
-  'canvas.mindMapOneSentence.kittyGenerateFailed': 'Jiilkii khariidadda wuu guuldarraystay, fadlan isku day marlabaad ama habee sharraxaadda.',
-  'canvas.mindMapOneSentence.kittyEditFailed': 'Aan awoodin inaad dhammaystirto wax ka beddelka, fadlan isku day mar kale kelmad kale.',
-  'canvas.mindMapOneSentence.kittyEditStale': 'Wax ka beddelkaani kama dhaqan gelin shiraac (waxaa laga yaabaa inuu dhacay ama uusan jirin wax isbedel ah), fadlan isku day mar kale.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Canvas wuu ku guul daraystay inuu xaqiijiyo isbeddelkan oo khariidaddu siday tahay ayay u hadhay.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'Faylka deegaanka waa la bedelay, laakiin wada shaqayntii waa fashilantay. Fadlan isku day mar kale hadhow',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Isku xidhka Canvas wuu fashilmay, fadlan isku day mar kale hadhow.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'Isku-dubbarididdii shiraac waa fashilantay ({detail}), fadlan isku day mar kale hadhow.',
-  'canvas.mindMapOneSentence.kittyEditBusy': 'Khariidadda waa la soo saarayaa, fadlan sug ilaa inta ay dhammaynayso ka hor inta aanad isbeddelin.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued': 'Natiijooyinka {models} wali waa la soo saarayaa, oo codsigaaga si toos ah ayaa loo fulin doonaa marka la dhammeeyo.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'Natiijooyinka moodooyinka kale weli waa la soo saarayaa, codsigaagana si toos ah ayaa loo fulin doonaa marka la dhammeeyo.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'Moodooyinka kale waa la dhammaystiray oo way sii wadaan fulinta codsigaaga...',
+  'canvas.mindMapOneSentence.kittyGenerateDone':
+    'Maab ayaa la sameeyay Sii wad garaacista si aad wax uga beddesho laanta ama noodhka',
+  'canvas.mindMapOneSentence.kittyGenerateFailed':
+    'Jiilkii khariidadda wuu guuldarraystay, fadlan isku day marlabaad ama habee sharraxaadda.',
+  'canvas.mindMapOneSentence.kittyEditFailed':
+    'Aan awoodin inaad dhammaystirto wax ka beddelka, fadlan isku day mar kale kelmad kale.',
+  'canvas.mindMapOneSentence.kittyEditStale':
+    'Wax ka beddelkaani kama dhaqan gelin shiraac (waxaa laga yaabaa inuu dhacay ama uusan jirin wax isbedel ah), fadlan isku day mar kale.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
+    'Canvas wuu ku guul daraystay inuu xaqiijiyo isbeddelkan oo khariidaddu siday tahay ayay u hadhay.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed':
+    'Faylka deegaanka waa la bedelay, laakiin wada shaqayntii waa fashilantay. Fadlan isku day mar kale hadhow',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed':
+    'Isku xidhka Canvas wuu fashilmay, fadlan isku day mar kale hadhow.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
+    'Isku-dubbarididdii shiraac waa fashilantay ({detail}), fadlan isku day mar kale hadhow.',
+  'canvas.mindMapOneSentence.kittyEditBusy':
+    'Khariidadda waa la soo saarayaa, fadlan sug ilaa inta ay dhammaynayso ka hor inta aanad isbeddelin.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued':
+    'Natiijooyinka {models} wali waa la soo saarayaa, oo codsigaaga si toos ah ayaa loo fulin doonaa marka la dhammeeyo.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
+    'Natiijooyinka moodooyinka kale weli waa la soo saarayaa, codsigaagana si toos ah ayaa loo fulin doonaa marka la dhammeeyo.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming':
+    'Moodooyinka kale waa la dhammaystiray oo way sii wadaan fulinta codsigaaga...',
   'canvas.mindMapOneSentence.requestQueued': 'Kuyuu galaa',
   'canvas.mindMapOneSentence.requestFailed': 'Lama dhammaystirin',
-  'canvas.mindMapOneSentence.kittyEditAccessDenied': 'Hadda ma haysatid fasax aad wax ka beddesho khariidadan.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'Khariidadda hadda waa la cusboonaysiiyay wax ka beddelkana wuu dhacay Fadlan mar kale sheeg wax ka beddelkaaga.',
-  'canvas.mindMapOneSentence.kittyEditTimeout': 'Wax ka beddelkan wakhtigu wuu dhammaaday, waxaana laga yaabaa inaan khariidada la cusboonaysiin. Fadlan isku day mar kale',
-  'canvas.mindMapOneSentence.kittyEditNoOwner': 'Sharaca la tafatiran karo lama heli karo hadda. Fadlan xaqiiji in shiraacu furan yahay oo isku day markale.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed': 'Waan ka xunahay, noodhka laguma darin Fadlan xaqiiji magaca oo isku day mar kale.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'Waan ka xunahay, noodhka lama beddeli karo Fadlan xaqiiji magaca oo isku day mar kale.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'Waan ka xunahay, mowduuca lama cusbooneysiin karo Fadlan isku day mar kale',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'Waan ka xunahay, noodhka lama tirtiri karo Fadlan xaqiiji magaca oo isku day mar kale.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'Waan ka xunahay, ma jirto si toos ah oo loo dhamaystiray laantan. Waxaad odhan kartaa "si toos ah" mar labaad.',
+  'canvas.mindMapOneSentence.kittyEditAccessDenied':
+    'Hadda ma haysatid fasax aad wax ka beddesho khariidadan.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision':
+    'Khariidadda hadda waa la cusboonaysiiyay wax ka beddelkana wuu dhacay Fadlan mar kale sheeg wax ka beddelkaaga.',
+  'canvas.mindMapOneSentence.kittyEditTimeout':
+    'Wax ka beddelkan wakhtigu wuu dhammaaday, waxaana laga yaabaa inaan khariidada la cusboonaysiin. Fadlan isku day mar kale',
+  'canvas.mindMapOneSentence.kittyEditNoOwner':
+    'Sharaca la tafatiran karo lama heli karo hadda. Fadlan xaqiiji in shiraacu furan yahay oo isku day markale.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed':
+    'Waan ka xunahay, noodhka laguma darin Fadlan xaqiiji magaca oo isku day mar kale.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
+    'Waan ka xunahay, noodhka lama beddeli karo Fadlan xaqiiji magaca oo isku day mar kale.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed':
+    'Waan ka xunahay, mowduuca lama cusbooneysiin karo Fadlan isku day mar kale',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
+    'Waan ka xunahay, noodhka lama tirtiri karo Fadlan xaqiiji magaca oo isku day mar kale.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
+    'Waan ka xunahay, ma jirto si toos ah oo loo dhamaystiray laantan. Waxaad odhan kartaa "si toos ah" mar labaad.',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'Laantaan waa la dhameeyay.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'Laamahaas oo la dhammaystiray.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'Laamaha qaar waa la dhamaystiray, halka qaar kalena aan la dhamaystirin. Waxaad odhan kartaa "si toos ah" mar labaad.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
+    'Laamaha qaar waa la dhamaystiray, halka qaar kalena aan la dhamaystirin. Waxaad odhan kartaa "si toos ah" mar labaad.',
   'canvas.mindMapOneSentence.kittyWorking': 'OK, habaynta...',
-  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
-  'canvas.mindMapOneSentence.kittyConnectFailed': 'Lama xidhi karo kanvas Kitty hadda. Fadlan xaqiiji in khariidaddu ay ka furan tahay kombiyuutarka oo isku day mar kale.',
+  'canvas.mindMapOneSentence.kittyUnavailable':
+    'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
+  'canvas.mindMapOneSentence.kittyConnectFailed':
+    'Lama xidhi karo kanvas Kitty hadda. Fadlan xaqiiji in khariidaddu ay ka furan tahay kombiyuutarka oo isku day mar kale.',
   'canvas.mindMapOneSentence.clarifyChoices': 'Fadlan mid dooro',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Telefoonka gacanta Kitty waa la helay oo waxa uu ku xidhan yahay sawirkan. Fadlan taabo oo hay si aad ugu hadasho ama ugu qorto taleefankaaga gacanta. Kumbuyuutarka wax ku qorida waa la hakiyay.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Kitty waxay ka furtay khariidad kale taleefankeeda gacanta. Fadlan ku dheji taleefankaaga, ama khariidadda halkan ka fur.',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'Fadlan soo gal Kitty taleefankaaga…',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
+    'Telefoonka gacanta Kitty waa la helay oo waxa uu ku xidhan yahay sawirkan. Fadlan taabo oo hay si aad ugu hadasho ama ugu qorto taleefankaaga gacanta. Kumbuyuutarka wax ku qorida waa la hakiyay.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint':
+    'Kitty waxay ka furtay khariidad kale taleefankeeda gacanta. Fadlan ku dheji taleefankaaga, ama khariidadda halkan ka fur.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder':
+    'Fadlan soo gal Kitty taleefankaaga…',
   'canvas.mindMapNodeExplain.titleFallback': 'Sharaxaada node',
-  'canvas.mindMapNodeExplain.requestFailed': 'Aan awoodin inaad sharaxdo hadda, fadlan isku day mar kale hadhow.',
+  'canvas.mindMapNodeExplain.requestFailed':
+    'Aan awoodin inaad sharaxdo hadda, fadlan isku day mar kale hadhow.',
   'canvas.mindMapNodeExplain.thinking': 'Fikirka',
   'canvas.mindMapNodeExplain.thinkingDone': 'Fikirka dhameeyay',
   'canvas.mindMapNodeExplain.pageStats': 'La helay {found} bogag, akhri {fetched} bogag',
@@ -982,17 +1138,22 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'Taariikhda sheekada',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'Soo dejinta faylka',
   'canvas.mindMapDocumentSummary.tabPaste': 'dhajinta qoraalka',
-  'canvas.mindMapDocumentSummary.pasteHintLite': 'Ku dheji waraaqo, qoraalo ama daqiiqado shirka waxaanan sifayn doonaa qaab dhismeedka waxaanan samayn doonaa khariidad maskaxeed.',
+  'canvas.mindMapDocumentSummary.pasteHintLite':
+    'Ku dheji waraaqo, qoraalo ama daqiiqado shirka waxaanan sifayn doonaa qaab dhismeedka waxaanan samayn doonaa khariidad maskaxeed.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'Taariikhda sheekada',
-  'canvas.mindMapDocumentSummary.intro': 'Sifaynta qodobbada asaasiga ah iyo soo saarista maab maskaxeed oo sax ah',
+  'canvas.mindMapDocumentSummary.intro':
+    'Sifaynta qodobbada asaasiga ah iyo soo saarista maab maskaxeed oo sax ah',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'Guji si aad u soo rogto faylka',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'Waxay taageertaa PDF, Word, PPT, Excel, qoraal, sawirro, maqal; Kaliya Markdown la soo saaray ayaa la hayaa',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint':
+    'Waxay taageertaa PDF, Word, PPT, Excel, qoraal, sawirro, maqal; Kaliya Markdown la soo saaray ayaa la hayaa',
   'canvas.mindMapDocumentSummary.invalidFileType': 'Nooca faylkan lama taageero',
   'canvas.mindMapDocumentSummary.saveContent': 'Kaydi macluumaadka',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Qabso oo badbaadi',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'Mareegaha gurguurta',
-  'canvas.mindMapDocumentSummary.webLinkHintLite': 'Ku dheji isku xirka bogga shabakadda dadweynaha waxaanan isku dayi doonaa sida ugu fiican inaan u gurguuranno qoraalka oo aan u keydinno sidii Markdown.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'Si toos ah u dhajinta isku xirka waxaa gurguuran doona serferka, heerka gelistaada lama isticmaali karo. Bogagga qaar ee u baahan gelitaanka ama oggolaanshaha ayaa laga yaabaa inaan si buuxda loo qabsan. Si aad u hesho sawir muuqaal ah oo dhamaystiran, fadlan isticmaal kordhinta Chrome.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite':
+    'Ku dheji isku xirka bogga shabakadda dadweynaha waxaanan isku dayi doonaa sida ugu fiican inaan u gurguuranno qoraalka oo aan u keydinno sidii Markdown.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
+    'Si toos ah u dhajinta isku xirka waxaa gurguuran doona serferka, heerka gelistaada lama isticmaali karo. Bogagga qaar ee u baahan gelitaanka ama oggolaanshaha ayaa laga yaabaa inaan si buuxda loo qabsan. Si aad u hesho sawir muuqaal ah oo dhamaystiran, fadlan isticmaal kordhinta Chrome.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Soo deji kordhinta Chrome',
   'canvas.mindMapDocumentSummary.statusExtracting': 'Soo saaraya…',
   'canvas.mindMapDocumentSummary.stageStarting': 'Diyaargarowga…',
@@ -1001,17 +1162,23 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'Aqoonsiga qoraalka sawirka...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'Qoraalka codka',
   'canvas.mindMapDocumentSummary.stageStoring': 'Kaydinta natiijooyinka soo saarista…',
-  'canvas.mindMapDocumentSummary.replaceSourceHint': 'Soo dejinta mar labaad waxay bedeli doontaa isha kaliya ee hadda jirta',
+  'canvas.mindMapDocumentSummary.replaceSourceHint':
+    'Soo dejinta mar labaad waxay bedeli doontaa isha kaliya ee hadda jirta',
   'canvas.mindMapDocumentSummary.fromSource': 'Ka yimid {name}',
   'canvas.mindMapDocumentSummary.deleteSource': 'Ka saar isha',
-  'canvas.mindMapDocumentSummary.sourceDeleted': 'Isha waa la tirtiray oo mar kale waa la soo gelin karaa',
+  'canvas.mindMapDocumentSummary.sourceDeleted':
+    'Isha waa la tirtiray oo mar kale waa la soo gelin karaa',
   'canvas.mindMapDocumentSummary.extractStarted': 'Soo saaraya nuxurka...',
   'canvas.mindMapDocumentSummary.extractFailed': 'Lama soo saari karo qoraalka faylkan',
-  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown waa diyaar Khariidadaha maskaxda ayaa la soo saari karaa, ama isha waa la tirtiri karaa oo dib ayaa loo soo dhejin karaa.',
-  'canvas.mindMapDocumentSummary.deleteToRetry': 'Fadlan tirtir ishan ka hor inta aanad soo dhejin, dhejin, ama dhajin isku xirka shabakada mar labaad.',
-  'canvas.mindMapDocumentSummary.chatIntroLite': 'Soo deji qalabka akhriska faylka, geli koodka lammaanaynta, oo u dir WeChat ama DingTalk taariikhda sheekeysiga shaxdan.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint':
+    'Markdown waa diyaar Khariidadaha maskaxda ayaa la soo saari karaa, ama isha waa la tirtiri karaa oo dib ayaa loo soo dhejin karaa.',
+  'canvas.mindMapDocumentSummary.deleteToRetry':
+    'Fadlan tirtir ishan ka hor inta aanad soo dhejin, dhejin, ama dhajin isku xirka shabakada mar labaad.',
+  'canvas.mindMapDocumentSummary.chatIntroLite':
+    'Soo deji qalabka akhriska faylka, geli koodka lammaanaynta, oo u dir WeChat ama DingTalk taariikhda sheekeysiga shaxdan.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'Taariikhda sheekada waa la helay',
-  'canvas.mindMapDocumentSummary.chatDoneLite': 'Taariikhda sheekeysiga waa la keydiyay waxaana lagu soo saari karaa adigoo gujinaya',
+  'canvas.mindMapDocumentSummary.chatDoneLite':
+    'Taariikhda sheekeysiga waa la keydiyay waxaana lagu soo saari karaa adigoo gujinaya',
   'canvas.mindMapDocumentSummary.corpusStatus': 'La tilmaamay {completed}/{total} ilaha',
   'canvas.mindMapDocumentSummary.noSources': 'Illo weli ma jiro, fadlan ku dar tabka hoose.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'Weli xog-ururin lama abuurin',
@@ -1022,87 +1189,127 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Tilmaanta',
   'canvas.mindMapDocumentSummary.statusFailed': 'fashilanto',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Meesha aqoonta lama damcin',
-  'canvas.mindMapDocumentSummary.featureDisabledHint': 'Soo koobida dukumeentigu waa la heli karaa marka muuqaalka booska Aqoonta la furo',
-  'canvas.mindMapDocumentSummary.saveDiagramHint': 'Fadlan kaydi jaantuska marka hore si aad isugu xidho xidhmada oo aad awood u siiso soo celinta RAG.',
-  'canvas.mindMapDocumentSummary.chatIntro': 'Soo deji qalabka akhriska faylka, geli koodka lammaane ee hoose, oo u soo dir WeChat ama diiwaanka wada sheekaysiga DingTalk xogtan.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint':
+    'Soo koobida dukumeentigu waa la heli karaa marka muuqaalka booska Aqoonta la furo',
+  'canvas.mindMapDocumentSummary.saveDiagramHint':
+    'Fadlan kaydi jaantuska marka hore si aad isugu xidho xidhmada oo aad awood u siiso soo celinta RAG.',
+  'canvas.mindMapDocumentSummary.chatIntro':
+    'Soo deji qalabka akhriska faylka, geli koodka lammaane ee hoose, oo u soo dir WeChat ama diiwaanka wada sheekaysiga DingTalk xogtan.',
   'canvas.mindMapDocumentSummary.pairingCode': 'koodhka lammaanaynta',
   'canvas.mindMapDocumentSummary.startPairingCode': 'Hel kood isku xidhka',
   'canvas.mindMapDocumentSummary.pairingExpires': 'Ansaxayaa {minutes} daqiiqo gudahood',
   'canvas.mindMapDocumentSummary.downloadReader': 'Soo deji Qalabka Akhriska Faylka (Daaqadaha)',
   'canvas.mindMapDocumentSummary.chatWaiting': 'sugaya soo dejinta',
-  'canvas.mindMapDocumentSummary.chatReceived': 'Taariikhda sheekaysiga waa la helay oo lagu daray kaydka xogta',
+  'canvas.mindMapDocumentSummary.chatReceived':
+    'Taariikhda sheekaysiga waa la helay oo lagu daray kaydka xogta',
   'canvas.mindMapDocumentSummary.chatIndexing': 'Tilmaanta taariikhda sheekada...',
   'canvas.mindMapDocumentSummary.chatDone': 'Taariikhda sheekada ayaa lagu daray kaydka',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'Soo dejinta ama tusmaynta waa fashilantay, fadlan dib u cusboonaysii summada lammaanaynta oo isku day mar kale',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed':
+    'Soo dejinta ama tusmaynta waa fashilantay, fadlan dib u cusboonaysii summada lammaanaynta oo isku day mar kale',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'Aan awoodin in uu abuuro summada lammaane',
-  'canvas.mindMapDocumentSummary.chatExpired': 'Koodhka lammaanaynta wuu dhacay, fadlan dib u soo kici si aad u hesho kood cusub',
+  'canvas.mindMapDocumentSummary.chatExpired':
+    'Koodhka lammaanaynta wuu dhacay, fadlan dib u soo kici si aad u hesho kood cusub',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'Dib u cusboonaysii kood isku xidhka',
-  'canvas.mindMapDocumentSummary.sessionStartFailed': 'Aan awoodin in uu bilaabo fadhiga koobitaanka dukumeentiga',
-  'canvas.mindMapDocumentSummary.imageTooLarge': 'Sawirku aad buu u weyn yahay, fadlan fayl ku dheji 10MB gudahood',
-  'canvas.mindMapDocumentSummary.generateNoCorpus': 'Fadlan ku dar ugu yaraan hal il marka hore, ka dibna dhagsii Generate',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'Fadlan soo rar, dheji ama guurguuri waxa ku jira shabakada marka hore, ka dibna dhagsii Abuur',
-  'canvas.mindMapDocumentSummary.collabDisabled': 'Lama heli karo inta lagu jiro wadashaqeyn toos ah',
+  'canvas.mindMapDocumentSummary.sessionStartFailed':
+    'Aan awoodin in uu bilaabo fadhiga koobitaanka dukumeentiga',
+  'canvas.mindMapDocumentSummary.imageTooLarge':
+    'Sawirku aad buu u weyn yahay, fadlan fayl ku dheji 10MB gudahood',
+  'canvas.mindMapDocumentSummary.generateNoCorpus':
+    'Fadlan ku dar ugu yaraan hal il marka hore, ka dibna dhagsii Generate',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
+    'Fadlan soo rar, dheji ama guurguuri waxa ku jira shabakada marka hore, ka dibna dhagsii Abuur',
+  'canvas.mindMapDocumentSummary.collabDisabled':
+    'Lama heli karo inta lagu jiro wadashaqeyn toos ah',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'Isha ayaa lagu daray kaydka',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'Waxa ku jira waa la kaydiyay, waxaad riixi kartaa si aad u abuurto khariidad maskaxeed',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite':
+    'Waxa ku jira waa la kaydiyay, waxaad riixi kartaa si aad u abuurto khariidad maskaxeed',
   'canvas.mindMapDocumentSummary.ingestFailed': 'Ku guuldareystay in lagu daro isha',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'Dukumeenti maxalli ah:',
   'canvas.mindMapDocumentSummary.uploadDocHint': 'Guji si aad u rarto dukumeenti Word ama PDF',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'Waxaan si toos ah u kala saari doonaa waxa ku jira dukumeentiga waxaanan turxaan bixin doonaa qaabdhismeedka',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint':
+    'Waxaan si toos ah u kala saari doonaa waxa ku jira dukumeentiga waxaanan turxaan bixin doonaa qaabdhismeedka',
   'canvas.mindMapDocumentSummary.pasteLabel': 'Ama si toos ah ugu dheji qoraal kasta oo dheer:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder': 'Waxaad si xor ah halkan ugu dhejin kartaa jajabyada qoraalka, akhrinta kooban, daqiiqadaha wada hadalka shaqada, dukumentiyada shuruudaha, iwm. Waanu kuu habayn doonaa lakabka hoose!',
+  'canvas.mindMapDocumentSummary.pastePlaceholder':
+    'Waxaad si xor ah halkan ugu dhejin kartaa jajabyada qoraalka, akhrinta kooban, daqiiqadaha wada hadalka shaqada, dukumentiyada shuruudaha, iwm. Waanu kuu habayn doonaa lakabka hoose!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'Soo rar sawirada:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'Guji si aad u rartid sawirada JPG, PNG',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'Khariidadaha maskaxda ee gacanta lagu sawiray ayaa si toos ah dib loogu dhisi doonaa shiraaca; sawirada caadiga ah ayaa soo saari doona qoraal.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'Khariidadaha maskaxda ee gacanta lagu sawiray ayaa la aqoonsaday oo dib loogu dhisay shiraac',
-  'canvas.mindMapDocumentSummary.visionProgressDetecting': 'Aqoonsiga khariidadaha maskaxda ee gacanta lagu sawiray...',
-  'canvas.mindMapDocumentSummary.imageOcrHint': 'Waxay taageertaa sawirada qoraalka ka kooban sida sawir-qaadista qoraallada, sawirrada sabuuradaha cad, iyo dukumentiyada la sawiray.',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint':
+    'Khariidadaha maskaxda ee gacanta lagu sawiray ayaa si toos ah dib loogu dhisi doonaa shiraaca; sawirada caadiga ah ayaa soo saari doona qoraal.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
+    'Khariidadaha maskaxda ee gacanta lagu sawiray ayaa la aqoonsaday oo dib loogu dhisay shiraac',
+  'canvas.mindMapDocumentSummary.visionProgressDetecting':
+    'Aqoonsiga khariidadaha maskaxda ee gacanta lagu sawiray...',
+  'canvas.mindMapDocumentSummary.imageOcrHint':
+    'Waxay taageertaa sawirada qoraalka ka kooban sida sawir-qaadista qoraallada, sawirrada sabuuradaha cad, iyo dukumentiyada la sawiray.',
   'canvas.mindMapDocumentSummary.removeImage': 'Ka saar sawirka',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'Isku xirka shabakada:',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'Ku dheji xiriirka maqaalka, baloogga ama bogga wararka',
-  'canvas.mindMapDocumentSummary.webLinkHint': 'Waanu gurguuran doonaa qoraalka bogga shabakada waxaanan ku dari doonaa kaydka xogta si aan u tilmaano.',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
+    'Ku dheji xiriirka maqaalka, baloogga ama bogga wararka',
+  'canvas.mindMapDocumentSummary.webLinkHint':
+    'Waanu gurguuran doonaa qoraalka bogga shabakada waxaanan ku dari doonaa kaydka xogta si aan u tilmaano.',
   'canvas.mindMapDocumentSummary.generateButton': 'Samee maab maskaxda',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Khariidadda maskaxda ayaa la sameeyay',
-  'canvas.mindMapDocumentSummary.generateFailed': 'Jiilkii wuu fashilmay, fadlan isku day mar kale hadhow',
+  'canvas.mindMapDocumentSummary.generateFailed':
+    'Jiilkii wuu fashilmay, fadlan isku day mar kale hadhow',
   'canvas.mindMapDocumentSummary.loadFailed': 'Aan awoodin in la shubo khariidad la sameeyay',
   'canvas.mindMapDocumentSummary.emptyDocument': 'Fadlan soo rar dukumeenti ama qoraal ku dheji',
   'canvas.mindMapDocumentSummary.emptyUrl': 'Fadlan gali isku xirka shabakada',
-  'canvas.mindMapDocumentSummary.invalidDocType': 'Kaliya waxa ay taageertaa faylalka Word (.docx) iyo PDF',
+  'canvas.mindMapDocumentSummary.invalidDocType':
+    'Kaliya waxa ay taageertaa faylalka Word (.docx) iyo PDF',
   'canvas.mindMapDocumentSummary.invalidImageType': 'Kaliya waxay taageertaa sawirada JPG iyo PNG',
-  'canvas.mindMapDocumentSummary.docTooLarge': 'Dukumeentigu aad buu u weyn yahay, fadlan fayl ku dheji 20MB gudahood',
-  'canvas.mindMapDocumentSummary.pasteTooLong': 'Qoraalka la dhejiyay ayaa ka badan xadka gelinta moodeelka (qiyaastii 900,000 xaraf), fadlan soo gaab oo mar kale isku day',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'Qoraalka la soo saaray ayaa ka badan xadka gelinta moodeelka (qiyaastii 900,000 xaraf / qwen3.6-flash 991K token), fadlan isticmaal dukumeenti gaaban.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'Qoraalka laga soo saaray faylkan aad buu u dheer yahay lamana diri karo qaabka. Fadlan soo rar dukumeenti ka gaaban (qoraal la soo saaray oo ku dhow 900,000 xaraf)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared': 'Soosaarkii la kaydiyay ayaa maqan ama ka baxay kaydinta oo si toos ah ayaa loo nadiifiyay. Fadlan dib u soo rar ama dheji dukumeentiga',
-  'canvas.mindMapDocumentSummary.contentFiltered': 'Nuxurku wuu guuldarraystay dib u eegista amniga, fadlan wax ka beddel qoraalka oo isku day mar kale.',
+  'canvas.mindMapDocumentSummary.docTooLarge':
+    'Dukumeentigu aad buu u weyn yahay, fadlan fayl ku dheji 20MB gudahood',
+  'canvas.mindMapDocumentSummary.pasteTooLong':
+    'Qoraalka la dhejiyay ayaa ka badan xadka gelinta moodeelka (qiyaastii 900,000 xaraf), fadlan soo gaab oo mar kale isku day',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel':
+    'Qoraalka la soo saaray ayaa ka badan xadka gelinta moodeelka (qiyaastii 900,000 xaraf / qwen3.6-flash 991K token), fadlan isticmaal dukumeenti gaaban.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel':
+    'Qoraalka laga soo saaray faylkan aad buu u dheer yahay lamana diri karo qaabka. Fadlan soo rar dukumeenti ka gaaban (qoraal la soo saaray oo ku dhow 900,000 xaraf)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared':
+    'Soosaarkii la kaydiyay ayaa maqan ama ka baxay kaydinta oo si toos ah ayaa loo nadiifiyay. Fadlan dib u soo rar ama dheji dukumeentiga',
+  'canvas.mindMapDocumentSummary.contentFiltered':
+    'Nuxurku wuu guuldarraystay dib u eegista amniga, fadlan wax ka beddel qoraalka oo isku day mar kale.',
   'canvas.mindMapSideToolbar.learningSheet': 'Jaantuska garabka godan',
   'canvas.mobile.learningSheet': 'xaashida waxbarashada',
-  'canvas.mobile.learningSheetCustomDesc': 'Guji noodhka si aad u godan oo marlabaad dhagsii si aad u soo celiso.',
+  'canvas.mobile.learningSheetCustomDesc':
+    'Guji noodhka si aad u godan oo marlabaad dhagsii si aad u soo celiso.',
   'canvas.mindMapSideToolbar.oneSentence': 'Beddelka wada hadalka',
   'canvas.mindMapSideToolbar.mindClassroom': 'Hoolka muxaadarada fikirka',
   'canvas.mindClassroom.title': 'Hoolka muxaadarada fikirka',
-  'canvas.mindClassroom.intro': 'U sharax hareeraha khariidadda: Waxaad dooran kartaa safar cod ah oo shiraac ah ama sharraxaadda sawir-qaadista laba-geesoodka ah.',
-  'canvas.mindClassroom.lead': 'U oggolow macalinka AI inuu kula hadlo hareeraha khariidadda maskaxda',
+  'canvas.mindClassroom.intro':
+    'U sharax hareeraha khariidadda: Waxaad dooran kartaa safar cod ah oo shiraac ah ama sharraxaadda sawir-qaadista laba-geesoodka ah.',
+  'canvas.mindClassroom.lead':
+    'U oggolow macalinka AI inuu kula hadlo hareeraha khariidadda maskaxda',
   'canvas.mindClassroom.mascotBubble': 'Hoolka muxaadarada fikirka waa halkaan!',
   'canvas.mindClassroom.mascotDismiss': 'Ku dhufo xagga hoose',
-  'canvas.mindClassroom.audienceLine': 'Dhageystayaasha hadda: {level} (laga bilaabo xagga hoose [waxyaabaha xirfadda leh])',
+  'canvas.mindClassroom.audienceLine':
+    'Dhageystayaasha hadda: {level} (laga bilaabo xagga hoose [waxyaabaha xirfadda leh])',
   'canvas.mindClassroom.start': 'Bilaw inaad sharaxdo',
   'canvas.mindClassroom.startComingSoon': 'Coming soon — stay tuned',
-  'canvas.mindClassroom.startPreview': 'La doortay "{mastery}" · "{presentation}" · "{tone}" · Dhageystayaasha "{audience}". Kadib markaad gasho, saf u gal si aad u abuurto qoraalo muxaadaro/qorsheyaal waxbarid; booqdayaasha waxay adeegsadaan qaab-dhismeedka deegaanka.',
+  'canvas.mindClassroom.startPreview':
+    'La doortay "{mastery}" · "{presentation}" · "{tone}" · Dhageystayaasha "{audience}". Kadib markaad gasho, saf u gal si aad u abuurto qoraalo muxaadaro/qorsheyaal waxbarid; booqdayaasha waxay adeegsadaan qaab-dhismeedka deegaanka.',
   'canvas.mindClassroom.queue.queued': 'Durba ku soo biiray safka casharrada…',
-  'canvas.mindClassroom.queue.planning': 'Soo saarista qoraalada casharada/qorshayaasha waxbarida...',
+  'canvas.mindClassroom.queue.planning':
+    'Soo saarista qoraalada casharada/qorshayaasha waxbarida...',
   'canvas.mindClassroom.queue.transcriptBranch': 'Qorsheyaasha casharka ee laanta {name}',
-  'canvas.mindClassroom.queue.transcriptRemaining': 'Qoritaanka qorshooyinka casharrada kale ({done}/{total})',
-  'canvas.mindClassroom.queue.transcript': 'Qorista qoraallada casharrada/qorshayaasha casharrada...',
+  'canvas.mindClassroom.queue.transcriptRemaining':
+    'Qoritaanka qorshooyinka casharrada kale ({done}/{total})',
+  'canvas.mindClassroom.queue.transcript':
+    'Qorista qoraallada casharrada/qorshayaasha casharrada...',
   'canvas.mindClassroom.queue.generating': 'Soo saarista slideshow...',
   'canvas.mindClassroom.queue.loadingVoice': 'Soo rareysa codadka…',
   'canvas.mindClassroom.queue.ready': 'bilaabi kara muxaadaro',
-  'canvas.mindClassroom.queue.readyHint': 'Qorshayaasha casharrada/qorshayaasha casharrada waa diyaar, casharkuna wuu bilaaban karaa.',
+  'canvas.mindClassroom.queue.readyHint':
+    'Qorshayaasha casharrada/qorshayaasha casharrada waa diyaar, casharkuna wuu bilaaban karaa.',
   'canvas.mindClassroom.queue.failed': 'Sharax fashilka diyaarinta',
   'canvas.mindClassroom.queue.cancel': 'Jooji safka',
   'canvas.mindClassroom.queue.restart': 'Dib u qor qorshayaasha casharka',
-  'canvas.mindClassroom.queue.restartHint': 'Dib u cusboonaysii qoraalada casharrada/qorshayaasha casharrada oo leh xulashooyinka hadda jira',
-  'canvas.mindClassroom.queue.guestHint': 'Soo-booqdayaashu waxay u isticmaalaan qaab-dhismeedka maxalliga ah sharraxaadda; Kadib markaad gasho, matoorku wuxuu abuuraa qoraallo muxaadaro/qorsheyaal waxbarid ah.',
-  'canvas.mindClassroom.queue.loginRequired': 'Fadlan marka hore gal ka hor inta aanad bilaabin sharaxaada.',
+  'canvas.mindClassroom.queue.restartHint':
+    'Dib u cusboonaysii qoraalada casharrada/qorshayaasha casharrada oo leh xulashooyinka hadda jira',
+  'canvas.mindClassroom.queue.guestHint':
+    'Soo-booqdayaashu waxay u isticmaalaan qaab-dhismeedka maxalliga ah sharraxaadda; Kadib markaad gasho, matoorku wuxuu abuuraa qoraallo muxaadaro/qorsheyaal waxbarid ah.',
+  'canvas.mindClassroom.queue.loginRequired':
+    'Fadlan marka hore gal ka hor inta aanad bilaabin sharaxaada.',
   'canvas.mindClassroom.queue.preparing': 'Isu diyaarinta in aad sharaxdo...',
   'canvas.mindClassroom.settings.masteryTitle': 'Sida aan u yaqaan sawirkan',
   'canvas.mindClassroom.settings.mastery.first_look.title': 'Isbarashada kowaad',
@@ -1110,15 +1317,20 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'diyaarinta iyo barida casharka',
   'canvas.mindClassroom.settings.presentationTitle': 'Sida aan rabo in sharaxaada loo soo bandhigo',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Safarka Codka Canvas',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'Diirada saar sharraxaadda maqalka ee shiraaca khariidada, dooro laanta ugu weyn ama noodh ahaan.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
+    'Diirada saar sharraxaadda maqalka ee shiraaca khariidada, dooro laanta ugu weyn ama noodh ahaan.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'Sharaxaad slide ah',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'AI waxay soo saartaa slides, oo leh khariidad bidix si loo barbardhigo iyo sharaxaad bog-rogid dhanka midig ah.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'Horumarinta, waxay noqon doontaa online dhawaan',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
+    'AI waxay soo saartaa slides, oo leh khariidad bidix si loo barbardhigo iyo sharaxaad bog-rogid dhanka midig ah.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
+    'Horumarinta, waxay noqon doontaa online dhawaan',
   'canvas.mindClassroom.settings.tourScopeTitle': 'granularity dalxiis',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'By laan sayid',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'Laamaha heerka koowaad tallaabo-tallaabo ayaa loo bartaa, laxankuna aad ayuu u deggan yahay.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
+    'Laamaha heerka koowaad tallaabo-tallaabo ayaa loo bartaa, laxankuna aad ayuu u deggan yahay.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'Node by node',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'Si qoto dheer u gal marin kasta, oo ku habboon akhriska degdegga ah.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc':
+    'Si qoto dheer u gal marin kasta, oo ku habboon akhriska degdegga ah.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'Habka sawir-qaadista',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'Shabeelada caalamiga ah',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'warbixinta sabuuradda',
@@ -1130,16 +1342,19 @@ export default {
   'canvas.mindClassroom.settings.toneTitle': 'Lahjada sharaxaadda waxaan rajeynayaa waa',
   'canvas.mindClassroom.settings.tone.classroom': 'fasalka',
   'canvas.mindClassroom.settings.tone.story': 'Sheekooyin ka sheekee',
-  'canvas.mindClassroom.settings.tone.dialogue': 'wada hadal su\'aalo',
+  'canvas.mindClassroom.settings.tone.dialogue': "wada hadal su'aalo",
   'canvas.mindClassroom.settings.tone.socratic': 'Socrates',
   'canvas.mindClassroom.settings.tone.fast': 'Degdeg u hadal',
   'canvas.mindClassroom.settings.tone.close_read': 'akhrin degdeg ah',
   'canvas.mindClassroom.settings.tone.examples': 'Tusaalayaal qani ah',
   'canvas.mindClassroom.settings.tone.exam_outline': 'Dulmarka imtixaanka',
-  'canvas.mindClassroom.lecture.needDiagram': 'Fadlan ku samee khariidad maskaxeed shiraac ka hor inta aanad bilaabin sharaxaada.',
-  'canvas.mindClassroom.lecture.emptySteps': 'Ma jiraan wax noodh ah oo lagu sharaxo khariidada hadda jirta.',
+  'canvas.mindClassroom.lecture.needDiagram':
+    'Fadlan ku samee khariidad maskaxeed shiraac ka hor inta aanad bilaabin sharaxaada.',
+  'canvas.mindClassroom.lecture.emptySteps':
+    'Ma jiraan wax noodh ah oo lagu sharaxo khariidada hadda jirta.',
   'canvas.mindClassroom.lecture.cancelled': 'Safka waxbarashada waa la joojiyay',
-  'canvas.mindClassroom.lecture.queueFailed': 'Diyaarinta casharrada waa uu fashilmay, fadlan isku day mar kale hadhow.',
+  'canvas.mindClassroom.lecture.queueFailed':
+    'Diyaarinta casharrada waa uu fashilmay, fadlan isku day mar kale hadhow.',
   'canvas.mindClassroom.lecture.pause': 'hakad',
   'canvas.mindClassroom.lecture.resume': 'sii wad',
   'canvas.mindClassroom.lecture.prev': 'Qaybta hore',
@@ -1148,34 +1363,56 @@ export default {
   'canvas.mindClassroom.lecture.mute': 'Demi kor u akhrinta',
   'canvas.mindClassroom.lecture.unmute': 'Kor wax u akhri',
   'canvas.mindClassroom.lecture.script.noBranches': 'Qodobbada qaar',
-  'canvas.mindClassroom.lecture.script.leafNode': 'Ilaa hadda ma jiraan tafaasiil intaas ka badan oo laantan ka soo baxay.',
-  'canvas.mindClassroom.lecture.script.overview.classroom': 'Salaamu caleykum. Maanta waxaan baraneynaa agagaarka "{topic}", anagoo wajahayna "{audience}" dhagaystayaasha, oo aan ku fureyno xawliga "{mastery}". Sawirka oo dhan inta badan waxaa ku jira: {branches}. Fiiri sawirka guud marka hore, ka dibna u kala sooc qayb qayb.',
-  'canvas.mindClassroom.lecture.script.overview.story': 'Marka hore ka fikir "{topic}" inay tahay cinwaanka sheekada. Annaga oo wajahayna "{audience}", waxaan ka gudbi doonaa sawirka oo dhan ilaa faahfaahinta: waxaa jira cutubyadan sheekada -{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue': 'Aynu marka hore wada eegno "{topic}" Haddii aad ahaan lahayd "{audience}", waa maxay qaybaha aad marka hore ogaan lahayd? Sawirka oo dhan qiyaas ahaan waxaa ku jira: {branches}. Waxaan u dhaadhacnay su\'aalo iyo jawaabo su\'aalo ah.',
-  'canvas.mindClassroom.lecture.script.overview.socratic': 'Ha ku degdegin inaad xafiddo gabagabada weli. Wajahay "{topic}", maxaad u malaynaysaa inay mudan tahay in sawir la sameeyo? Waxaan raacnaa qoto dheer ee "{mastery}" oo ka waraysana laamahan: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast': 'Si degdeg ah u eeg "{topic}" ({audience}). Jirridda: {branches}. Marka xigta, mid mid u gaadh barta.',
-  'canvas.mindClassroom.lecture.script.overview.close_read': 'Furitaanka akhriska degdega ah: mawduucu waa "{topic}". Fadlan marka hore qabso qaabka guud - {branches} - ka dibna si taxadar leh ugu akhri laan kasta. Dejinta dhagaystayaasha: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples': 'Ka bilow tusaale. Mawduuca "{topic}" waxaa loo malayn karaa inuu yahay muuqaal nolosha ama fasalka; Laamaha sawirka oo dhan waa sida muuqaalo kala duwan: {branches}. Dhegaystayaasha: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'Dulmarka dhibcaha imtixaanka: "{topic}". Ku qor qodobada muhiimka ah si waafaqsan dulmarka ——{branches}. Dhibaatadu waxay la jaan qaadaysaa "{audience}" iyo qaafiyadu waa "{mastery}".',
-  'canvas.mindClassroom.lecture.script.branch.classroom': 'Laanta {index}/{total}: Fiiri "{title}". Sidoo kale hoostiisa: {children}. Fadlan tixraac booska khariidada si aad u fahanto doorka qaybtan guud ahaan.',
-  'canvas.mindClassroom.lecture.script.branch.story': 'Sheekadu waxay gaartaa cutubka {index} "{title}". Ka soo muuqday cutubkan: {children}. Ka fakar sida ay u hormariyaan sawirka guud ee sawirka.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue': 'Aan ku weydiiyo tan: Markaad sheegto "{title}", maxaad u malaynaysaa? Jaantusku wuxuu bixiyaa: {children}. Aynu is barbar dhigno ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic': 'Su\'aasha dabagalka ah: Maxay "{title}" ugu baahan tahay inay noqoto laan gaar ah? Waa maxay xidhiidhka ay la leedahay barta-hoosaadka "{children}"? Fadlan marka hore ka jawaab naftaada, ka dibna tixraac khariidada ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.leafNode':
+    'Ilaa hadda ma jiraan tafaasiil intaas ka badan oo laantan ka soo baxay.',
+  'canvas.mindClassroom.lecture.script.overview.classroom':
+    'Salaamu caleykum. Maanta waxaan baraneynaa agagaarka "{topic}", anagoo wajahayna "{audience}" dhagaystayaasha, oo aan ku fureyno xawliga "{mastery}". Sawirka oo dhan inta badan waxaa ku jira: {branches}. Fiiri sawirka guud marka hore, ka dibna u kala sooc qayb qayb.',
+  'canvas.mindClassroom.lecture.script.overview.story':
+    'Marka hore ka fikir "{topic}" inay tahay cinwaanka sheekada. Annaga oo wajahayna "{audience}", waxaan ka gudbi doonaa sawirka oo dhan ilaa faahfaahinta: waxaa jira cutubyadan sheekada -{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue':
+    'Aynu marka hore wada eegno "{topic}" Haddii aad ahaan lahayd "{audience}", waa maxay qaybaha aad marka hore ogaan lahayd? Sawirka oo dhan qiyaas ahaan waxaa ku jira: {branches}. Waxaan u dhaadhacnay su\'aalo iyo jawaabo su\'aalo ah.',
+  'canvas.mindClassroom.lecture.script.overview.socratic':
+    'Ha ku degdegin inaad xafiddo gabagabada weli. Wajahay "{topic}", maxaad u malaynaysaa inay mudan tahay in sawir la sameeyo? Waxaan raacnaa qoto dheer ee "{mastery}" oo ka waraysana laamahan: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast':
+    'Si degdeg ah u eeg "{topic}" ({audience}). Jirridda: {branches}. Marka xigta, mid mid u gaadh barta.',
+  'canvas.mindClassroom.lecture.script.overview.close_read':
+    'Furitaanka akhriska degdega ah: mawduucu waa "{topic}". Fadlan marka hore qabso qaabka guud - {branches} - ka dibna si taxadar leh ugu akhri laan kasta. Dejinta dhagaystayaasha: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples':
+    'Ka bilow tusaale. Mawduuca "{topic}" waxaa loo malayn karaa inuu yahay muuqaal nolosha ama fasalka; Laamaha sawirka oo dhan waa sida muuqaalo kala duwan: {branches}. Dhegaystayaasha: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline':
+    'Dulmarka dhibcaha imtixaanka: "{topic}". Ku qor qodobada muhiimka ah si waafaqsan dulmarka ——{branches}. Dhibaatadu waxay la jaan qaadaysaa "{audience}" iyo qaafiyadu waa "{mastery}".',
+  'canvas.mindClassroom.lecture.script.branch.classroom':
+    'Laanta {index}/{total}: Fiiri "{title}". Sidoo kale hoostiisa: {children}. Fadlan tixraac booska khariidada si aad u fahanto doorka qaybtan guud ahaan.',
+  'canvas.mindClassroom.lecture.script.branch.story':
+    'Sheekadu waxay gaartaa cutubka {index} "{title}". Ka soo muuqday cutubkan: {children}. Ka fakar sida ay u hormariyaan sawirka guud ee sawirka.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue':
+    'Aan ku weydiiyo tan: Markaad sheegto "{title}", maxaad u malaynaysaa? Jaantusku wuxuu bixiyaa: {children}. Aynu is barbar dhigno ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic':
+    'Su\'aasha dabagalka ah: Maxay "{title}" ugu baahan tahay inay noqoto laan gaar ah? Waa maxay xidhiidhka ay la leedahay barta-hoosaadka "{children}"? Fadlan marka hore ka jawaab naftaada, ka dibna tixraac khariidada ({index}/{total}).',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read': 'U akhri "{title}" si adag. Fadlan mid mid u akhri macluumaadka hoose: {children}. Laantani waxay ku jirtaa cutubka {index}/{total}. U fiirso erayada iyo heerka.',
-  'canvas.mindClassroom.lecture.script.branch.examples': 'Sii tusaale kaa caawinaya fahamka "{title}": waxaad u malayn kartaa inay tahay muuqaal gaar ah oo {children} ku dhex jiro. Waxaan joognaa laanta {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'Barta tijaabada {index}/{total}: "{title}". Qodobbada hoos yimaada: {children}. Markaad dib u eegayso, marka hore xifdi cinwaanka ka dibna buuxi faahfaahinta.',
-  'canvas.mindClassroom.lecture.script.closing.first_look': 'Dib u eegis guud: Waxaan hadda ogaanay qalfoofka "{topic}". Waxa lagugula talinayaa in aad sawirka oo dhan mar kale sawirto, calaamadiso laba ama saddex dhibcood oo aanad weli aqoon, oo aad ka bilowdo wakhtiga xiga.',
-  'canvas.mindClassroom.lecture.script.closing.review': 'Gabagabada dib u eegista: Ma sheegi kartaa qodobbada ugu muhiimsan adiga oo xiraya buugga "{topic}"? Haddii qayb ka mid ah ay ku dhegto, kaliya ku noqo qaybta khariidada oo mar kale mar kale u gudub.',
-  'canvas.mindClassroom.lecture.script.closing.teach': 'Casharka diyaarinta iyo xidhitaanka: Markaad barato "{topic}" ilaa "{audience}", waxaad raaci kartaa taxanaha khariidada: furitaanka - balaadhinta - xidhitaanka. Waxa kale oo aad qayb gaar ah u qaybin kartaa su\'aalaha fasalka.',
-  'canvas.mindMapSideToolbar.oneSentenceIntro': 'Isticmaal hal jumlad si aad u sharaxdo mawduuca ama shuruudaha wax ka beddelka, oo si caqli leh u soo saar oo hagaajiso khariidada',
+  'canvas.mindClassroom.lecture.script.branch.close_read':
+    'U akhri "{title}" si adag. Fadlan mid mid u akhri macluumaadka hoose: {children}. Laantani waxay ku jirtaa cutubka {index}/{total}. U fiirso erayada iyo heerka.',
+  'canvas.mindClassroom.lecture.script.branch.examples':
+    'Sii tusaale kaa caawinaya fahamka "{title}": waxaad u malayn kartaa inay tahay muuqaal gaar ah oo {children} ku dhex jiro. Waxaan joognaa laanta {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline':
+    'Barta tijaabada {index}/{total}: "{title}". Qodobbada hoos yimaada: {children}. Markaad dib u eegayso, marka hore xifdi cinwaanka ka dibna buuxi faahfaahinta.',
+  'canvas.mindClassroom.lecture.script.closing.first_look':
+    'Dib u eegis guud: Waxaan hadda ogaanay qalfoofka "{topic}". Waxa lagugula talinayaa in aad sawirka oo dhan mar kale sawirto, calaamadiso laba ama saddex dhibcood oo aanad weli aqoon, oo aad ka bilowdo wakhtiga xiga.',
+  'canvas.mindClassroom.lecture.script.closing.review':
+    'Gabagabada dib u eegista: Ma sheegi kartaa qodobbada ugu muhiimsan adiga oo xiraya buugga "{topic}"? Haddii qayb ka mid ah ay ku dhegto, kaliya ku noqo qaybta khariidada oo mar kale mar kale u gudub.',
+  'canvas.mindClassroom.lecture.script.closing.teach':
+    'Casharka diyaarinta iyo xidhitaanka: Markaad barato "{topic}" ilaa "{audience}", waxaad raaci kartaa taxanaha khariidada: furitaanka - balaadhinta - xidhitaanka. Waxa kale oo aad qayb gaar ah u qaybin kartaa su\'aalaha fasalka.',
+  'canvas.mindMapSideToolbar.oneSentenceIntro':
+    'Isticmaal hal jumlad si aad u sharaxdo mawduuca ama shuruudaha wax ka beddelka, oo si caqli leh u soo saar oo hagaajiso khariidada',
   'canvas.mindMapSideToolbar.documentSummary': 'Soo koobida dukumeenti',
-  'fileCenter.intro': 'Xirmadu waa ururin ilo loo habeeyey shaxda hadda jirta. Markaad ku darto faylal, qoraalo, ama bogag shabakad, jaantusku wuxuu si toos ah u dhamaystirayaa laamaha ku salaysan ilahaas.',
+  'fileCenter.intro':
+    'Xirmadu waa ururin ilo loo habeeyey shaxda hadda jirta. Markaad ku darto faylal, qoraalo, ama bogag shabakad, jaantusku wuxuu si toos ah u dhamaystirayaa laamaha ku salaysan ilahaas.',
   'fileCenter.defaultPackageName': 'Xirmada xogta aan la magacaabin',
   'fileCenter.packageNameLabel': 'Magaca xirmada',
   'fileCenter.createPackage': 'Samee xirmo',
   'fileCenter.deletePackage': 'Tirtir xirmo',
-  'fileCenter.confirmDeletePackage': 'Ma tirtirtaa xidhmadan iyo dhammaan ilaheeda? Tallaabadan lama noqon karo.',
+  'fileCenter.confirmDeletePackage':
+    'Ma tirtirtaa xidhmadan iyo dhammaan ilaheeda? Tallaabadan lama noqon karo.',
   'fileCenter.corpusStatus': 'La tilmaamay {completed}/{total} ilaha',
   'fileCenter.noSources': 'Illo weli ma jiro, fadlan hoos ku dar',
   'fileCenter.addSource': 'ku dar ilahay',
@@ -1186,8 +1423,10 @@ export default {
   'fileCenter.pasteTitlePlaceholder': 'Ciwaanka (ikhtiyaar)',
   'fileCenter.pastePlaceholder': 'Ku dheji qoraalo ama qoraal ahaan isha...',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
-  'fileCenter.webContentPlaceholder': 'Ku dheji ama geli qoraalka bogga shabakadda si ay u noqoto isha…',
-  'fileCenter.saveDiagramForRag': 'Fadlan kaydi jaantuska marka hore si aad isugu xidho xidhmada oo aad awood u siiso soo celinta RAG.',
+  'fileCenter.webContentPlaceholder':
+    'Ku dheji ama geli qoraalka bogga shabakadda si ay u noqoto isha…',
+  'fileCenter.saveDiagramForRag':
+    'Fadlan kaydi jaantuska marka hore si aad isugu xidho xidhmada oo aad awood u siiso soo celinta RAG.',
   'fileCenter.statusReady': 'Diyaar ah · RAG waa la furay',
   'fileCenter.statusPending': 'Lagu daray',
   'fileCenter.statusIndexing': 'Tilmaanta',
@@ -1195,7 +1434,8 @@ export default {
   'fileCenter.statusFailed': 'fashilanto',
   'fileCenter.chunkingTooltip': 'Matoorada jeexjeexa iyo qaababka (H = Heerarchy)',
   'fileCenter.featureDisabledTitle': 'Meesha aqoonta lama damcin',
-  'fileCenter.featureDisabledHint': 'Soo koobida dukumeentigu waa la heli karaa marka muuqaalka booska Aqoonta la furo',
+  'fileCenter.featureDisabledHint':
+    'Soo koobida dukumeentigu waa la heli karaa marka muuqaalka booska Aqoonta la furo',
   'fileCenter.createFailed': 'Ku guuldareystay inuu abuuro xirmo',
   'fileCenter.updateFailed': 'Ku guuldareystay in la cusboonaysiiyo xirmada',
   'fileCenter.deleteFailed': 'Tirtiridda waa fashilantay',
@@ -1204,10 +1444,14 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'Xir dulmar',
   'canvas.mindMapSideToolbar.outlineEmpty': 'Ma jiro wax kakooban wali',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'Jiilka caqliga AI',
-  'canvas.mindMapSideToolbar.outlineEditHint': 'Laba-guji qoraalka node-ka si aad toos ugu beddesho wakhtiga dhabta ah.',
-  'canvas.mindMapSideToolbar.outlineIntro': 'Isticmaal dulmar si aad u saxdo qaab dhismeedka khariidada, jiid oo u daadiso si aad u hagaajiso nidaamka, oo aad u dhejisid khadadka badan si aad ugu darto dufcad.',
-  'canvas.mindMapSideToolbar.outlineDragHint': 'Jiid oo dhig si aad u hagaajiso amarka; ku dheji kor/hoos sanka loogu talagalay beddelka walaalaha, oo dhexda u geli noodhka ilmaha',
-  'canvas.mindMapSideToolbar.outlinePasteHint': 'Ka dib markaad doorato noodhka oo aad dhejiso xariiqyo badan oo qoraal ah, noodhadhka isla heerka ah ayaa lagu dari karaa dufcooyin',
+  'canvas.mindMapSideToolbar.outlineEditHint':
+    'Laba-guji qoraalka node-ka si aad toos ugu beddesho wakhtiga dhabta ah.',
+  'canvas.mindMapSideToolbar.outlineIntro':
+    'Isticmaal dulmar si aad u saxdo qaab dhismeedka khariidada, jiid oo u daadiso si aad u hagaajiso nidaamka, oo aad u dhejisid khadadka badan si aad ugu darto dufcad.',
+  'canvas.mindMapSideToolbar.outlineDragHint':
+    'Jiid oo dhig si aad u hagaajiso amarka; ku dheji kor/hoos sanka loogu talagalay beddelka walaalaha, oo dhexda u geli noodhka ilmaha',
+  'canvas.mindMapSideToolbar.outlinePasteHint':
+    'Ka dib markaad doorato noodhka oo aad dhejiso xariiqyo badan oo qoraal ah, noodhadhka isla heerka ah ayaa lagu dari karaa dufcooyin',
   'canvas.mindMapPaste.inserted': '{count} qanjidhada walaalaha waa la geliyey',
   'canvas.mindMapPaste.truncated': 'Xadka ayaa dhaafey, kaliya 50 saf ee hore ayaa la geliyey',
   'canvas.mindMapSideToolbar.realtimeSync': 'Isla-waqtiga dhabta ah',
@@ -1217,40 +1461,55 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'tirtir laanta',
   'canvas.mindMapSideToolbar.expandBranch': 'Balaadhi laanta',
   'canvas.mindMapSideToolbar.collapseBranch': 'laan dhow',
-  'canvas.mindMapSideToolbar.aiGenerateDesc': 'Iyada oo ku saleysan mawduuca hadda, si caqli-gal ah u balaadhi qaabdhismeedka khariidadda maskaxda hal jumlad.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc':
+    'Iyada oo ku saleysan mawduuca hadda, si caqli-gal ah u balaadhi qaabdhismeedka khariidadda maskaxda hal jumlad.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'Fur jaantuska garabka bannaan',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'Ka bax jaantuska godan',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'Ku soo celi sawir buuxa',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'soo celi icon',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'Soo celinta waxay ku beddeli doontaa sawirka hadda jira sawirka ka hor inta aanad gelin meel bannaan. Nudaha godan ayaa la buuxin doonaa, qoraalka aad beddeshayna waa la dabooli doonaa. Sii wad?',
-  'canvas.mindMapSideToolbar.learningSheetIntro': 'Dooro hab aad ku abuurto jaantus godan, oo ku habboon ku celcelinta fasalka iyo dib u eegista.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
+    'Soo celinta waxay ku beddeli doontaa sawirka hadda jira sawirka ka hor inta aanad gelin meel bannaan. Nudaha godan ayaa la buuxin doonaa, qoraalka aad beddeshayna waa la dabooli doonaa. Sii wad?',
+  'canvas.mindMapSideToolbar.learningSheetIntro':
+    'Dooro hab aad ku abuurto jaantus godan, oo ku habboon ku celcelinta fasalka iyo dib u eegista.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'Bannaanka ku dhaaf',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'Marka laga reebo dulucda dulucda, dhammaan qanjidhada kale waa godan, jawaabaha tixraacana waxa lagu muujiyay jaantuska hoostiisa.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
+    'Marka laga reebo dulucda dulucda, dhammaan qanjidhada kale waa godan, jawaabaha tixraacana waxa lagu muujiyay jaantuska hoostiisa.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Godan dhammaan qanjidhada',
-  'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'Si aan kala sooc lahayn ayaa looga tagay maran',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'Nidaamku wuxuu si otomaatig ah u daloolaa ilaa 20% ee qanjidhada si aan kala sooc lahayn, jawaabta tixraaca ayaa lagu muujiyay jaantuska hoostiisa.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} qanjidhada ayaa godan · Esc si loo xidho',
+  'canvas.mindMapSideToolbar.learningSheetRandomTitle':
+    'Si aan kala sooc lahayn ayaa looga tagay maran',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
+    'Nidaamku wuxuu si otomaatig ah u daloolaa ilaa 20% ee qanjidhada si aan kala sooc lahayn, jawaabta tixraaca ayaa lagu muujiyay jaantuska hoostiisa.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
+    '{count} qanjidhada ayaa godan · Esc si loo xidho',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Goynta gaarka ah',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'Jiirku wuxuu isu rogaa dubbe, dhagsii noodhka si aad u daloosho; mar kale guji si aad u soo celiso',
-  'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'La furay · Go\'ay {count} qanjidhada',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'Qaabka godan · Fadlan guji noodhka shiraaca',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
+    'Jiirku wuxuu isu rogaa dubbe, dhagsii noodhka si aad u daloosho; mar kale guji si aad u soo celiso',
+  'canvas.mindMapSideToolbar.learningSheetActiveStatus': "La furay · Go'ay {count} qanjidhada",
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
+    'Qaabka godan · Fadlan guji noodhka shiraaca',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'Habka garaacida gaarka ah',
-  'canvas.mindMapSideToolbar.learningSheetPickHint': 'Guji noodhka si aad u godan, marlabaad dhagsii si aad u soo celiso · {count} waa la go\'ay · Esc si aad uga baxdo',
+  'canvas.mindMapSideToolbar.learningSheetPickHint':
+    "Guji noodhka si aad u godan, marlabaad dhagsii si aad u soo celiso · {count} waa la go'ay · Esc si aad uga baxdo",
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'dhame',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'Noolka dhexe iyo qanabka qaab dhismeedka lama dalooli karo',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
+    'Noolka dhexe iyo qanabka qaab dhismeedka lama dalooli karo',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Godan noodhka',
-  'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'Si aan kala sooc lahayn u faafo qanjidhada',
+  'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory':
+    'Si aan kala sooc lahayn u faafo qanjidhada',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'Soo celi qoraalka noodhka',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'Qari jawaabaha tixraaca',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'Hayso jawaabaha tixraaca',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'Marka la xiro, jawaabta laguma soo bandhigo shiraacda aagga garaacista',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
+    'Marka la xiro, jawaabta laguma soo bandhigo shiraacda aagga garaacista',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Jawaabaha tixraaca Canvas',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'show',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'qari',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'Furaha gaaban: Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'Fur MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle': 'Ku samee xaashi waxbarasho hal gujin si aad dib u eegista uga dhigto mid hufan',
-  'canvas.toolbar.learningSheetExportNudgeDesc': 'Soo rar sawirada ama PDF-yada si aad u daabacdo oo ula wadaagto ardayda si ay ugu celceliyaan.',
+  'canvas.toolbar.learningSheetExportNudgeTitle':
+    'Ku samee xaashi waxbarasho hal gujin si aad dib u eegista uga dhigto mid hufan',
+  'canvas.toolbar.learningSheetExportNudgeDesc':
+    'Soo rar sawirada ama PDF-yada si aad u daabacdo oo ula wadaagto ardayda si ay ugu celceliyaan.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'ogaa',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'Mar dambe ha xasuusin',
   'diagram.flow.newCause': 'sababo cusub',
@@ -1330,9 +1589,12 @@ export default {
   'editor.savedSuccess': 'badbaadiyey',
   'editor.saveNeedsLogin': 'Fadlan gal oo kaydi',
   'editor.saveWaitForGeneration': 'Fadlan sug ilaa jiilka AI la dhammeeyo ka hor intaadan kaydin.',
-  'editor.saveBlockedSubgraphPreview': 'Fadlan qaado ama iska tuur muuqaal-hoosaadka AI ka hor inta aadan kaydin.',
-  'editor.saveBlockedCollabActive': 'Ku badbaadi isbeddelada fadhiga iskaashiga inta lagu jiro wada shaqayn toos ah',
-  'editor.saveBlockedCollabGuest': 'Kaliya martigeliyaha ayaa wax badbaadin kara inta lagu jiro iskaashiga',
+  'editor.saveBlockedSubgraphPreview':
+    'Fadlan qaado ama iska tuur muuqaal-hoosaadka AI ka hor inta aadan kaydin.',
+  'editor.saveBlockedCollabActive':
+    'Ku badbaadi isbeddelada fadhiga iskaashiga inta lagu jiro wada shaqayn toos ah',
+  'editor.saveBlockedCollabGuest':
+    'Kaliya martigeliyaha ayaa wax badbaadin kara inta lagu jiro iskaashiga',
   'editor.saveNothingToSave': 'Nothing to save yet',
   'editor.saveFailed': 'Badbaadin guul daraystay, fadlan isku day mar kale',
   'editor.exportImage': 'Dhoofinta sawirada',
@@ -1341,7 +1603,8 @@ export default {
   'editor.redo': 'Dib u samee',
   'editor.saveDiagram': 'Keydi shaxda',
   'editor.selectDiagramType': 'Dooro nooca shaxda',
-  'editor.slotsFull': 'Boosku waa buuxaa oo wax badbaadin toos ah suurtagal maaha. Fadlan tirtir calaamadaha jira si aad u xorayso meel bannaan.',
+  'editor.slotsFull':
+    'Boosku waa buuxaa oo wax badbaadin toos ah suurtagal maaha. Fadlan tirtir calaamadaha jira si aad u xorayso meel bannaan.',
   'editor.undo': 'Jooji',
   'editor.zoomIn': 'balaarin',
   'editor.zoomOut': 'soo dhaweey',
@@ -1381,7 +1644,8 @@ export default {
   'landing.diagramGrid.tree_map.title': 'jaantus geed',
   'landing.diagramGrid.voice_notes.desc': 'Duubista khariidada la sameeyay',
   'landing.diagramGrid.voice_notes.title': 'Qoraallada codka',
-  'landing.template.freePlaceholder': 'Sifee mawduuca ama shuruudaha qaabdhismeedka, sida laamaha, tillaabooyinka, qaybaha...ama ka dooro qaab sawireedka hoose',
+  'landing.template.freePlaceholder':
+    'Sifee mawduuca ama shuruudaha qaabdhismeedka, sida laamaha, tillaabooyinka, qaybaha...ama ka dooro qaab sawireedka hoose',
   'landing.template.slot.criterion': 'Shuruudaha kala saarista',
   'landing.template.slot.event': 'dhacdo',
   'landing.template.slot.itemA': 'Shayga A',
@@ -1394,7 +1658,8 @@ export default {
   'discovery.gallery.sectionTitle': 'Soo hel astaamo wanaagsan',
   'discovery.gallery.item1.title': 'Isbeddellada jirka iyo isbeddellada kiimikaad',
   'discovery.gallery.item2.title': 'Maskaxda qorsheynta mashruuca',
-  'discovery.gallery.item3.title': 'Tallaabooyinka lagu xallinayo isla\'egyada quadratic ee hal doorsoome',
+  'discovery.gallery.item3.title':
+    "Tallaabooyinka lagu xallinayo isla'egyada quadratic ee hal doorsoome",
   'discovery.gallery.item4.title': 'Xiriirka ka dhexeeya xoogga iyo goobta',
   'mindgraphLanding.cancel': 'Jooji',
   'mindgraphLanding.codeFormatInvalid': 'Qaabka code demo sax maaha (waa inuu ahaado xxx-xxx)',
@@ -1404,7 +1669,8 @@ export default {
   'mindgraphLanding.dialogSharedTitle': 'Iskaashi wada jir',
   'mindgraphLanding.import': 'soo dejinta',
   'mindgraphLanding.languageMenuTitle': 'Luqadda (interface la mid ah wax soo saarka AI)',
-  'mindgraphLanding.inputPlaceholder': 'Sharaxaad ka bixi summadaada, ama dooro qaab-dhismeedka astaanta hoose ee gaarka ah...',
+  'mindgraphLanding.inputPlaceholder':
+    'Sharaxaad ka bixi summadaada, ama dooro qaab-dhismeedka astaanta hoose ee gaarka ah...',
   'mindgraphLanding.join': 'ku biir',
   'mindgraphLanding.joinFailed': 'Ku guul daraystay inuu ku biiro',
   'mindgraphLanding.joinPresentationFailed': 'Ku guuldareystay inuu ku biiro demo',
@@ -1413,13 +1679,16 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'Aan awoodin in la shubo fadhiga kambaska',
   'mindgraphLanding.networkError': 'cilad shabakad',
   'mindgraphLanding.networkErrorJoin': 'Cilad shabakadeed, ku biirid waa fashilantay',
-  'mindgraphLanding.orgSessionsEmpty': 'Waqtigan xaadirka ah ma jiraan kulamo wada shaqayneed oo kambaska ah oo lagu soo biiri karo',
+  'mindgraphLanding.orgSessionsEmpty':
+    'Waqtigan xaadirka ah ma jiraan kulamo wada shaqayneed oo kambaska ah oo lagu soo biiri karo',
   'mindgraphLanding.participantsOnline': '{n} dadka onlayn',
   'mindgraphLanding.schoolCollab': 'Wadashaqeynta goobta',
-  'mindgraphLanding.sharedCodeHint': 'Geli koodka martiqaadka (xxx-xxx) si aad ugu biirto kulanka iskaashiga ee dhinaca kale.',
+  'mindgraphLanding.sharedCodeHint':
+    'Geli koodka martiqaadka (xxx-xxx) si aad ugu biirto kulanka iskaashiga ee dhinaca kale.',
   'mindgraphLanding.sharedCollab': 'Iskaashi wada jir',
   'mindgraphLanding.joinDiagramEdit': 'Ku dar tifaftiraha astaanta',
-  'mindgraphLanding.welcome': '{username}Hello, waxaan ahay MindGraph AI kaaliyaha jaantuska fikirka',
+  'mindgraphLanding.welcome':
+    '{username}Hello, waxaan ahay MindGraph AI kaaliyaha jaantuska fikirka',
   'canvasPage.collabReconnecting': 'Dib u xidhida wada shaqaynta...',
   'canvasPage.collabConnectionFailed': 'Xidhiidhkii wada shaqayntii waa la jaray',
   'canvasPage.collabRetryConnection': 'Isku day mar kale',
@@ -1481,7 +1750,8 @@ export default {
   'canvas.ribbon.tip.docGenerate': 'Soo rar fayl ama ku dheji qoraal si aad u soo saarto khariidad',
   'canvas.ribbon.tip.webGenerate': 'Guurguuro bogagga shabakadda oo soo saar maab',
   'canvas.ribbon.tip.voiceSummary': 'Samee khariidad duubista ka dib',
-  'canvas.ribbon.tip.waterfall': 'Laamaha ay ku taliyaan noodhka la doortay - waxaa loo jiidi karaa shiraac',
+  'canvas.ribbon.tip.waterfall':
+    'Laamaha ay ku taliyaan noodhka la doortay - waxaa loo jiidi karaa shiraac',
   'canvas.ribbon.tip.oneSentence': 'Ku qeex mawduuca ama wax ka beddelka hal jumlad',
   'canvas.ribbon.tip.aiSubgraph': 'Ku fidi laanta hoose ee noodhka la doortay',
   'canvas.ribbon.tip.addChild': 'Ku dar mawduuc hoosaad ka hooseysa noodhka la doortay',
@@ -1489,11 +1759,13 @@ export default {
   'canvas.ribbon.tip.deleteNode': 'Tirtir noodhka la doortay iyo qanjidhada ilmaheeda',
   'canvas.ribbon.tip.import': 'Ka soo deji khariidadaha maskaxda faylasha',
   'canvas.ribbon.tip.export': 'U dhoofi si sawir ah, dukumeenti ama wadaag',
-  'canvas.ribbon.tip.learningSheet': 'Ka dooro noodhadhka khariidada si aad u abuurto xaashi waxbarasho',
+  'canvas.ribbon.tip.learningSheet':
+    'Ka dooro noodhadhka khariidada si aad u abuurto xaashi waxbarasho',
   'canvas.ribbon.tip.presentation': 'Ku muuji khariidadan shaashad buuxda',
   'canvas.ribbon.tip.explain': 'AI ha tarjumo noodhadhka la doortay',
   'canvas.ribbon.tip.classroom': 'U oggolow macalinka AI inuu kugu hago khariidadan',
-  'canvas.ribbon.tip.collabOrg': 'Ku martiqaad saaxiibada dugsigayaga inay si wadajir ah wax u saxaan',
+  'canvas.ribbon.tip.collabOrg':
+    'Ku martiqaad saaxiibada dugsigayaga inay si wadajir ah wax u saxaan',
   'canvas.ribbon.tip.collabCross': 'Iskaashi dhammaan dugsiyada si aad u saxdo khariidadan',
   'canvas.ribbon.tip.collabOff': 'Jooji kulanka iskaashiga ee hadda',
   'canvas.ribbon.teachStudents': 'u sheeg ardayda',
@@ -1501,7 +1773,8 @@ export default {
   'canvas.ribbon.shareToSeminar': 'Share to seminar',
   'canvas.ribbon.shareToSeminarTip': 'Send this saved diagram to a live seminar',
   'canvas.ribbon.shareToSeminarEmpty': 'No live seminar',
-  'canvas.ribbon.shareToSeminarHint': 'Start or join a seminar in MindMate, then come back to share this diagram.',
+  'canvas.ribbon.shareToSeminarHint':
+    'Start or join a seminar in MindMate, then come back to share this diagram.',
   'canvas.ribbon.shareToSeminarConfirm': 'Share',
   'canvas.ribbon.shareToSeminarNote': 'Add a note (optional)',
   'canvas.ribbon.shareToSeminarDone': 'Shared to "{title}"',
@@ -1533,8 +1806,10 @@ export default {
   'canvas.ribbon.historyRenamed': 'Sawirka sawir-qaadista ayaa dib loo magacaabay',
   'canvas.ribbon.historyRenameFailed': 'Magacaabista waa guuldareystay, fadlan isku day mar kale',
   'canvas.ribbon.historyDelete': 'Tirtir sawirka sawirka',
-  'canvas.ribbon.historyDeleteConfirm': 'Ma hubtaa inaad doonayso inaad tirtirto "{name}"? Tallaabadan lama noqon karo.',
-  'canvas.ribbon.historyEmpty': 'Kaydinta ka dib, nooca taariikhiga ah ayaa lagu soo bandhigi doonaa halkan',
+  'canvas.ribbon.historyDeleteConfirm':
+    'Ma hubtaa inaad doonayso inaad tirtirto "{name}"? Tallaabadan lama noqon karo.',
+  'canvas.ribbon.historyEmpty':
+    'Kaydinta ka dib, nooca taariikhiga ah ayaa lagu soo bandhigi doonaa halkan',
   'canvas.ribbon.historyRestoreUndo': 'Kahor intaanan soo celin nooca hadda jira',
   'canvas.ribbon.groupDanger': 'dib u habeyn',
   'canvas.ribbon.groupClipboard': 'sabuuradda',
@@ -1566,28 +1841,36 @@ export default {
   'canvas.ribbon.docGenerate': 'Jiilka dukumeenti',
   'canvas.ribbon.webGenerate': 'Jiilka isku xirka shabakada',
   'canvas.ribbon.voiceSummary': 'Soo koobida duubista',
-  'canvas.ribbon.sourceLocked': 'Khariidadda hadda jirta waxay u isticmaashay {source} isha ahaan. Fadlan samee khariidad cusub ka hor inta aadan u bedelin hab jiil kale.',
+  'canvas.ribbon.sourceLocked':
+    'Khariidadda hadda jirta waxay u isticmaashay {source} isha ahaan. Fadlan samee khariidad cusub ka hor inta aadan u bedelin hab jiil kale.',
   'canvas.ribbon.sourceKind.doc': 'dukumeenti',
   'canvas.ribbon.sourceKind.web': 'Isku xirka shabakada',
   'canvas.ribbon.sourceKind.voice': 'duubid',
   'canvas.ribbon.assocLine': 'line la xidhiidha',
-  'canvas.ribbon.assocLineHint': 'Guji noodh kale si aad isugu xidho Esc ama shiraac banaan si aad u tirtirto',
-  'canvas.ribbon.assocLineSameSide': 'Xadhkaha ururku waxay isku xidhi karaan oo keliya qanjidhada isku dhinac',
+  'canvas.ribbon.assocLineHint':
+    'Guji noodh kale si aad isugu xidho Esc ama shiraac banaan si aad u tirtirto',
+  'canvas.ribbon.assocLineSameSide':
+    'Xadhkaha ururku waxay isku xidhi karaan oo keliya qanjidhada isku dhinac',
   'canvas.ribbon.assocLineDelete': 'Tirtir khadadka laxiriira',
   'canvas.ribbon.summary': 'soo koobid',
   'canvas.ribbon.insertImage': 'sawir',
   'canvas.ribbon.insertIcon': 'icon',
   'canvas.ribbon.insertLink': 'Xiriirinta',
   'canvas.ribbon.makeLearningSheet': 'Samee xaashi waxbarasho',
-  'canvas.ribbon.makeLearningSheetHint': 'Ku samee xaashi waxbarasho hal gujin si aad dib u eegista uga dhigto mid hufan',
+  'canvas.ribbon.makeLearningSheetHint':
+    'Ku samee xaashi waxbarasho hal gujin si aad dib u eegista uga dhigto mid hufan',
   'canvas.dragPractice.toolbar': 'Jiid oo tuur jimicsiga',
-  'canvas.dragPractice.toolbarTip': 'Dhammaystirka-jiididda iyo-hoos-u-dhigga fasalka: goynta madax-bannaanida, jiidida qaybo kelmad ah oo dib ugu soo celisa sawirka si loo eego',
+  'canvas.dragPractice.toolbarTip':
+    'Dhammaystirka-jiididda iyo-hoos-u-dhigga fasalka: goynta madax-bannaanida, jiidida qaybo kelmad ah oo dib ugu soo celisa sawirka si loo eego',
   'canvas.dragPractice.title': 'Jiid oo tuur jimicsiga',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint':
+    'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint': 'Guji noodhka si aad faaruq uga dhigto · {count} la doortay · Guji xagga hoose si aad u bilowdo marka dhammayso',
-  'canvas.dragPractice.pickThenStart': 'Fadlan ku dhufo noodhka si aad u dhigto meel madhan, ka dibna dhagsii "Start Practice" dhinaca midig',
+  'canvas.dragPractice.pickHint':
+    'Guji noodhka si aad faaruq uga dhigto · {count} la doortay · Guji xagga hoose si aad u bilowdo marka dhammayso',
+  'canvas.dragPractice.pickThenStart':
+    'Fadlan ku dhufo noodhka si aad u dhigto meel madhan, ka dibna dhagsii "Start Practice" dhinaca midig',
   'canvas.dragPractice.start': 'Bilow ku celcelinta',
   'canvas.dragPractice.restart': 'dib u bilow',
   'canvas.dragPractice.restarted': 'Tababarka dib ayaa loo bilaabay',
@@ -1595,16 +1878,19 @@ export default {
   'canvas.dragPractice.allDone': 'Dhammaan waa la sameeyay, cajiib!',
   'canvas.dragPractice.needBlanks': 'Fadlan marka hore dooro ugu yaraan hal boos',
   'canvas.dragPractice.fullBlankTitle': 'godan dhammaan',
-  'canvas.dragPractice.fullBlankDesc': 'Hayso qanjirada dhexe oo inta soo hartay oo dhan ka dhig faaruq ka hor inta aanad bilaabin',
+  'canvas.dragPractice.fullBlankDesc':
+    'Hayso qanjirada dhexe oo inta soo hartay oo dhan ka dhig faaruq ka hor inta aanad bilaabin',
   'canvas.dragPractice.randomTitle': 'godan random',
-  'canvas.dragPractice.randomDesc': 'Ku bilow inaad si aan kala sooc lahayn u dooratid qaar ka mid ah noodhka boosaska banaan.',
+  'canvas.dragPractice.randomDesc':
+    'Ku bilow inaad si aan kala sooc lahayn u dooratid qaar ka mid ah noodhka boosaska banaan.',
   'canvas.dragPractice.customTitle': 'Dhagsi gacanta',
   'canvas.dragPractice.customDesc': 'Guji meel banaan oo shiraac ah si aad u bilawdo ku celcelinta',
   'canvas.dragPractice.protectedNode': 'Noodlada dhexe looma isticmaali karo goobo tababar ahaan',
   'canvas.dragPractice.emptyNode': 'Nodes madhan looma isticmaali karo boosaska barbaradka ah',
   'canvas.ribbon.selectTwoNodes': 'Fadlan marka hore dooro laba noodood',
   'canvas.ribbon.insertComingSoon': 'Awood gelinta ayaa dhawaan diyaar noqon doonta',
-  'canvas.ribbon.summaryNeedSiblings': 'Fadlan ka dooro noodhadhka isku xigxiga ee hoostooda isla noodhka waalidka',
+  'canvas.ribbon.summaryNeedSiblings':
+    'Fadlan ka dooro noodhadhka isku xigxiga ee hoostooda isla noodhka waalidka',
   'canvas.ribbon.summaryDelete': 'Tirtir kooban',
   'canvas.ribbon.linkName': 'magac',
   'canvas.ribbon.linkUrl': 'Cinwaanka isku xirka',
@@ -1613,34 +1899,41 @@ export default {
   'canvas.ribbon.imageUrl': 'Cinwaanka sawirka',
   'canvas.ribbon.imagePick': 'Dooro sawir',
   'canvas.ribbon.imageInvalid': 'Fadlan gali ciwaanka sawir sax ah ama dooro fayl',
-  'canvas.ribbon.imageTooLarge': 'Sawirku aad buu u weyn yahay, fadlan u beddel fayl yar ama isticmaal URL-ka',
+  'canvas.ribbon.imageTooLarge':
+    'Sawirku aad buu u weyn yahay, fadlan u beddel fayl yar ama isticmaal URL-ka',
   'canvas.ribbon.imageConfirm': 'ku dar sawir',
   'canvas.ribbon.clearIcon': 'ka saar icon',
   'canvas.ribbon.openLink': 'xiriir furan',
   'canvas.ribbon.enlargeImage': 'Guji si aad u weynayso sawirka',
   'canvas.ribbon.aiHero.doc.ribbon': 'Sifaynta dukumeenti',
   'canvas.ribbon.aiHero.doc.title': 'Soo rar dukumeenti',
-  'canvas.ribbon.aiHero.doc.line1': 'U beddel dukumeentiyada maabka maskaxda si aad si caqli gal ah u nadiifiso qodobbada muhiimka ah',
+  'canvas.ribbon.aiHero.doc.line1':
+    'U beddel dukumeentiyada maabka maskaxda si aad si caqli gal ah u nadiifiso qodobbada muhiimka ah',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'Khariidadda akhriska bogga',
   'canvas.ribbon.aiHero.web.title': 'Turjubaanka isku xirka shabakada',
-  'canvas.ribbon.aiHero.web.line1': 'Geli isku xirka shabakada oo si caqli gal ah u nadiifi koobitaanka',
+  'canvas.ribbon.aiHero.web.line1':
+    'Geli isku xirka shabakada oo si caqli gal ah u nadiifi koobitaanka',
   'canvas.ribbon.aiHero.web.line2': '',
   'canvas.ribbon.aiHero.voice.ribbon': 'Farshaxanka kulanka',
   'canvas.ribbon.aiHero.voice.title': 'Daar duubista waqtiga-dhabta ah',
   'canvas.ribbon.aiHero.voice.line1': 'Hadalka waqtiga-dhabta ah ee qoraalka',
-  'canvas.ribbon.aiHero.voice.line2': 'Turjumaada isku mar ah iyo soo koobida caqliga leh ee qodobbada muhiimka ah',
+  'canvas.ribbon.aiHero.voice.line2':
+    'Turjumaada isku mar ah iyo soo koobida caqliga leh ee qodobbada muhiimka ah',
   'canvas.ribbon.aiHero.chat.ribbon': 'Soo dejinta sheekeysiga',
   'canvas.ribbon.aiHero.chat.title': 'Soo deji taariikhda sheekaysiga',
   'canvas.ribbon.aiHero.chat.line1': 'Ku xidh akhristaha adigoo isticmaalaya koodka lammaanaynta',
-  'canvas.ribbon.aiHero.chat.line2': 'Soo deji wada sheekeysiga oo soo saar khariidado hal gujis ah',
+  'canvas.ribbon.aiHero.chat.line2':
+    'Soo deji wada sheekeysiga oo soo saar khariidado hal gujis ah',
   'canvas.ribbon.aiHero.classroom.ribbon': 'barashada artifact',
   'canvas.ribbon.aiHero.classroom.title': 'Fur Hoolka Muxaadarada Fikirka',
-  'canvas.ribbon.aiHero.classroom.line1': 'U oggolow macalinka AI inuu kula hadlo hareeraha khariidadda maskaxda',
+  'canvas.ribbon.aiHero.classroom.line1':
+    'U oggolow macalinka AI inuu kula hadlo hareeraha khariidadda maskaxda',
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'Bannaanka saar',
   'canvas.ribbon.aiHero.learningSheet.title': 'Jaantuska garabka godan',
-  'canvas.ribbon.aiHero.learningSheet.line1': 'Dooro bakhtiyaa-nasiib ama habaysan meel bannaan, oo ku habboon ku celcelinta fasalka iyo dib u eegista',
+  'canvas.ribbon.aiHero.learningSheet.line1':
+    'Dooro bakhtiyaa-nasiib ama habaysan meel bannaan, oo ku habboon ku celcelinta fasalka iyo dib u eegista',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'maskax-dhisidda',
   'canvas.ribbon.aiHero.brainstorm.title': 'AI maskaxeed',
@@ -1648,15 +1941,18 @@ export default {
   'canvas.ribbon.aiHero.brainstorm.line2': 'Hubi oo mari khariidada, ama u jiid kanvas.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'Beddel wada hadalka',
   'canvas.ribbon.aiHero.oneSentence.title': 'Beddelka wada hadalka',
-  'canvas.ribbon.aiHero.oneSentence.line1': 'Ku qeex mawduuca ama codsiga wax ka beddelka hal jumlad',
+  'canvas.ribbon.aiHero.oneSentence.line1':
+    'Ku qeex mawduuca ama codsiga wax ka beddelka hal jumlad',
   'canvas.ribbon.aiHero.oneSentence.line2': 'Si caqli-gal ah u soo saar oo hagaaji maab',
   'canvas.ribbon.aiHero.link.ribbon': 'gelin',
   'canvas.ribbon.aiHero.link.title': 'Kudar xiriiriyaha',
-  'canvas.ribbon.aiHero.link.line1': 'Magaca muujinta noodhka, ciwaanka buuxa waxa uu ku qarsoon yahay astaanta xidhiidhka',
+  'canvas.ribbon.aiHero.link.line1':
+    'Magaca muujinta noodhka, ciwaanka buuxa waxa uu ku qarsoon yahay astaanta xidhiidhka',
   'canvas.ribbon.aiHero.link.line2': '',
   'canvas.hero.image.ribbon': 'gelin',
   'canvas.hero.image.title': 'ku dar sawir',
-  'canvas.hero.image.line1': 'Ku dheji ciwaanka sawirka, ama ka dooro faylka kombayutarka degaankaaga',
+  'canvas.hero.image.line1':
+    'Ku dheji ciwaanka sawirka, ama ka dooro faylka kombayutarka degaankaaga',
   'canvas.hero.image.line2': '',
   'canvas.hero.icon.ribbon': 'gelin',
   'canvas.hero.icon.title': 'ku dar icon',
@@ -1664,15 +1960,18 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'gelin',
   'canvas.hero.math.title': 'Geli caanaha',
-  'canvas.hero.math.line1': 'Isticmaal kiiboodhka caanaha si aad u gashid LaTeX, ka dibna qor noode ka dib xaqiijinta.',
+  'canvas.hero.math.line1':
+    'Isticmaal kiiboodhka caanaha si aad u gashid LaTeX, ka dibna qor noode ka dib xaqiijinta.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'iskaashiga',
   'canvas.hero.collab.title': 'Wadashaqeyn khadka ah',
-  'canvas.hero.collab.line1': 'U ogolow dugsiga dhexdiisa ama wada shaqaynta code-ka martiqaadka si aad ugu casuunto asxaabta si ay wax uga bedelaan sawirada',
+  'canvas.hero.collab.line1':
+    'U ogolow dugsiga dhexdiisa ama wada shaqaynta code-ka martiqaadka si aad ugu casuunto asxaabta si ay wax uga bedelaan sawirada',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'Dhoofinta',
   'canvas.hero.worksheet.title': 'Export as DOC/PDF',
-  'canvas.hero.worksheet.line1': 'Deji madaxa xaashida waxbarashada iyo ikhtiyaarka warqadda, horu-u-eegista iyo dhoofinta',
+  'canvas.hero.worksheet.line1':
+    'Deji madaxa xaashida waxbarashada iyo ikhtiyaarka warqadda, horu-u-eegista iyo dhoofinta',
   'canvas.hero.worksheet.line2': '',
   'canvas.hero.slotFull.ribbon': 'Gallery',
   'canvas.hero.slotFull.title': 'Gallery waa buuxaa',

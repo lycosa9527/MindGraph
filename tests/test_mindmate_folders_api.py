@@ -21,7 +21,7 @@ from utils.db.rls_context import RlsContext, reset_rls_context, set_rls_context
 def _mindmate_folders_schema_ready() -> bool:
     try:
         with engine.connect() as conn:
-            conn.execute(text("SELECT 1 FROM mindmate_folders LIMIT 0"))
+            conn.execute(text("SELECT style FROM mindmate_folders LIMIT 0"))
             conn.execute(text("SELECT 1 FROM mindmate_conversation_folders LIMIT 0"))
         return True
     except DATABASE_ERRORS:
@@ -83,9 +83,14 @@ def test_mindmate_folder_lifecycle(client: TestClient) -> None:
     app.dependency_overrides[get_current_user] = _make_user
     app.dependency_overrides[get_async_db] = _override_get_async_db
 
-    create_folder = client.post("/api/mindmate-folders", json={"name": "pytest mindmate"})
+    create_folder = client.post(
+        "/api/mindmate-folders",
+        json={"name": "pytest mindmate", "style": "orange"},
+    )
     assert create_folder.status_code == 200, create_folder.text
-    folder_id = create_folder.json()["id"]
+    created = create_folder.json()
+    folder_id = created["id"]
+    assert created["style"] == "orange"
     conversation_id = "11111111-1111-4111-8111-111111111111"
 
     move = client.put(
@@ -104,6 +109,12 @@ def test_mindmate_folder_lifecycle(client: TestClient) -> None:
     renamed = client.patch(f"/api/mindmate-folders/{folder_id}", json={"name": "renamed mindmate"})
     assert renamed.status_code == 200, renamed.text
     assert renamed.json()["name"] == "renamed mindmate"
+    assert renamed.json()["style"] == "orange"
+
+    restyled = client.patch(f"/api/mindmate-folders/{folder_id}", json={"style": "teal"})
+    assert restyled.status_code == 200, restyled.text
+    assert restyled.json()["name"] == "renamed mindmate"
+    assert restyled.json()["style"] == "teal"
 
     deleted = client.delete(f"/api/mindmate-folders/{folder_id}")
     assert deleted.status_code == 200, deleted.text

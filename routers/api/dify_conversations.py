@@ -29,13 +29,14 @@ from clients.dify_http_errors import dify_error_is_upstream_outage
 from config.database import get_async_db
 from models.domain.auth import User
 from models.domain.pinned_conversations import PinnedConversation
+from services.dify.local_conversation_fallback import list_local_mindmate_conversations
 from services.dify.org_mindmate_client import resolve_mindmate_dify_client_short_lived
-from services.mindmate.conversation_folders import delete_conversation_folder_assignment
 from services.dify.unified_conversations import (
     list_unified_conversations,
     resolve_client_and_dify_user,
     resolve_client_for_dify_user,
 )
+from services.mindmate.conversation_folders import delete_conversation_folder_assignment
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS, DATABASE_ERRORS
 from utils.auth import get_current_user
 from utils.db.session_open import release_open_transaction
@@ -162,6 +163,20 @@ async def list_conversations(
             "limit": limit,
         }
 
+    except DifyAPIError as exc:
+        logger.warning(
+            "Dify conversation list unavailable for user %s: HTTP %s %s",
+            current_user.id,
+            exc.status_code,
+            exc.message,
+        )
+        data = await list_local_mindmate_conversations(db, current_user, limit=limit)
+        return {
+            "success": True,
+            "data": data,
+            "has_more": False,
+            "limit": limit,
+        }
     except BACKGROUND_INFRA_ERRORS as e:
         logger.error("Failed to fetch conversations: %s", e)
         raise HTTPException(status_code=500, detail=str(e)) from e
