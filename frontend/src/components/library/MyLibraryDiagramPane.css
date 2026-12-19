@@ -1,0 +1,24 @@
+.library-diagram-card-menu .diagram-submenu-item {
+  padding: 0;
+}
+
+.library-diagram-card-menu .diagram-submenu-item .el-dropdown,
+.library-diagram-card-menu .diagram-submenu-item .el-tooltip__trigger {
+  display: flex;
+  width: 100%;
+}
+
+.library-diagram-card-menu .diagram-submenu-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 5px 16px;
+  line-height: 22px;
+}
+
+.library-diagram-card-menu .diagram-submenu-caret {
+  margin-left: auto;
+  color: #9ca3af;
+}

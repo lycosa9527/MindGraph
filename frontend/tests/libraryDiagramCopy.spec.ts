@@ -18,10 +18,10 @@ describe('library diagram copy', () => {
   })
 
   it('wires copy on the diagram tab and the all tab', () => {
-    expect(source('components/library/MyLibraryDiagramPane.vue')).toContain(
+    expect(source('composables/sidebar/useMyLibraryDiagramPane.ts')).toContain(
       'savedDiagramsStore.duplicateDiagram'
     )
-    expect(source('pages/MyResourceLibraryPage.vue')).toContain(
+    expect(source('composables/sidebar/useMyResourceLibraryActions.ts')).toContain(
       'savedDiagramsStore.duplicateDiagram'
     )
     expect(source('components/library/MyLibraryResourceCard.vue')).toContain('command="copy"')

@@ -314,8 +314,6 @@ export default {
   'sidebar.resource.diagramCanvas': '图示画布',
   'sidebar.resource.diagramLearningSheet': '图示学习单',
   'sidebar.resource.learningSheetEmpty': '还没有图示学习单',
-  'sidebar.resource.learningSheetPdf': 'PDF',
-  'sidebar.resource.learningSheetDocx': '文档',
   'sidebar.resource.learningSheetDownload': '下载',
   'sidebar.resource.learningSheetDelete': '删除',
   'sidebar.resource.learningSheetDeleted': '学习单已删除',

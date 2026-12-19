@@ -29,6 +29,7 @@ import {
 } from '@/composables/queries/useMindmateFolderQueries'
 import { matchesSearchQuery } from '@/composables/sidebar/myResourceLibrary'
 import { promptLibraryName } from '@/composables/sidebar/promptLibraryName'
+import { useLibraryFolderDrag } from '@/composables/sidebar/useLibraryFolderDrag'
 import { conversationsInFolder } from '@/composables/sidebar/useMindmateArchiveHistory'
 import { useMindMateStore } from '@/stores'
 import type { LibraryFolderStyle } from '@/utils/libraryFolderStyle'
@@ -55,10 +56,6 @@ const props = withDefaults(
   { searchQuery: '' }
 )
 
-const emit = defineEmits<{
-  enteredChange: [entered: boolean]
-}>()
-
 const { t } = useLanguage()
 const notify = useNotifications()
 const mindMateStore = useMindMateStore()
@@ -81,9 +78,21 @@ const styleFolderId = ref<string | null>(null)
 const editingFolderId = ref<string | null>(null)
 const editingName = ref('')
 const nameInputEl = ref<HTMLInputElement | null>(null)
-const draggingConversationId = ref<string | null>(null)
-const dropFolderId = ref<string | null>(null)
-const dragMoved = ref(false)
+const {
+  dropFolderId,
+  dragMoved,
+  onItemDragStart,
+  onItemDragEnd,
+  onFolderDragOver,
+  onFolderDragLeave,
+  onFolderDrop,
+} = useLibraryFolderDrag(async (conversationId, folderId) => {
+  const conversation = conversations.value.find((item) => item.id === conversationId)
+  if (!conversation) {
+    return
+  }
+  await moveToFolder(conversation, folderId)
+})
 
 const folders = computed(() => folderData.value?.folders ?? [])
 const folderIds = computed(() => new Set(folders.value.map((folder) => folder.id)))
@@ -112,7 +121,6 @@ watch(enteredFolder, (folder) => {
   if (enteredFolderId.value && !folder) {
     enteredFolderId.value = null
   }
-  emit('enteredChange', Boolean(enteredFolderId.value && folder))
 })
 
 function bindNameInput(el: unknown): void {
@@ -387,59 +395,7 @@ function onCardCommand(conversation: LibraryConversation, command: string): void
 }
 
 function onConversationDragStart(conversation: LibraryConversation, event: DragEvent): void {
-  draggingConversationId.value = conversation.id
-  dragMoved.value = true
-  event.dataTransfer?.setData('text/plain', conversation.id)
-  if (event.dataTransfer) {
-    event.dataTransfer.effectAllowed = 'move'
-  }
-}
-
-function onConversationDragEnd(): void {
-  draggingConversationId.value = null
-  dropFolderId.value = null
-  window.setTimeout(() => {
-    dragMoved.value = false
-  }, 0)
-}
-
-function onFolderDragOver(folderId: string, event: DragEvent): void {
-  if (!draggingConversationId.value) {
-    return
-  }
-  event.preventDefault()
-  dropFolderId.value = folderId
-  if (event.dataTransfer) {
-    event.dataTransfer.dropEffect = 'move'
-  }
-}
-
-function onFolderDragLeave(folderId: string, event: DragEvent): void {
-  const next = event.relatedTarget
-  if (
-    next instanceof Node &&
-    event.currentTarget instanceof Node &&
-    event.currentTarget.contains(next)
-  ) {
-    return
-  }
-  if (dropFolderId.value === folderId) {
-    dropFolderId.value = null
-  }
-}
-
-async function onFolderDrop(folderId: string): Promise<void> {
-  const conversationId = draggingConversationId.value
-  draggingConversationId.value = null
-  dropFolderId.value = null
-  if (!conversationId) {
-    return
-  }
-  const conversation = conversations.value.find((item) => item.id === conversationId)
-  if (!conversation) {
-    return
-  }
-  await moveToFolder(conversation, folderId)
+  onItemDragStart(conversation.id, event)
 }
 </script>
 
@@ -607,7 +563,7 @@ async function onFolderDrop(folderId: string): Promise<void> {
             @open="openConversation(conversation)"
             @command="(command: string) => onCardCommand(conversation, command)"
             @dragstart="(event: DragEvent) => onConversationDragStart(conversation, event)"
-            @dragend="onConversationDragEnd"
+            @dragend="onItemDragEnd"
           />
         </div>
       </section>
@@ -631,158 +587,4 @@ async function onFolderDrop(folderId: string): Promise<void> {
   </div>
 </template>
 
-<style scoped>
-.conversation-pane-block {
-  margin-top: 28px;
-}
-
-.conversation-pane-block h2 {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin: 0;
-  color: #111827;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.conversation-pane-block h2 span {
-  color: #9ca3af;
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.conversation-pane-empty {
-  margin: 12px 0 0;
-  color: #a8a29e;
-  font-size: 13px;
-}
-
-.conversation-folder-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  border: 0;
-  background: transparent;
-  color: #111827;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.conversation-pane-folders {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px 24px;
-  margin-top: 12px;
-}
-
-.conversation-folder-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 132px;
-  gap: 8px;
-  border-radius: 16px;
-  padding: 4px;
-}
-
-.conversation-folder-card :deep(.library-folder-tile) {
-  transition: transform 0.18s ease;
-}
-
-.conversation-folder-card:hover :deep(.library-folder-tile),
-.conversation-folder-card.is-drop-target :deep(.library-folder-tile) {
-  transform: translateY(-6px);
-}
-
-.conversation-folder-card.is-drop-target {
-  background: #eff6ff;
-}
-
-.conversation-folder-create {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 120px;
-  height: 120px;
-  margin: 4px;
-  border: 1.5px dashed #cbd5e1;
-  border-radius: 22px;
-  background: transparent;
-  color: #94a3b8;
-  cursor: pointer;
-}
-
-.conversation-folder-create:hover {
-  border-color: #93c5fd;
-  background: #f8fbff;
-  color: #2563eb;
-}
-
-.conversation-folder-caption {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-height: 28px;
-  gap: 2px;
-}
-
-.conversation-folder-name,
-.conversation-folder-name-input {
-  flex: 1 1 auto;
-  min-width: 0;
-  padding: 2px 4px;
-  border: 0;
-  background: transparent;
-  color: #111827;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.3;
-  text-align: center;
-}
-
-.conversation-folder-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.conversation-folder-name-input {
-  border-radius: 8px;
-  outline: 1px solid #93c5fd;
-  background: #fff;
-}
-
-.conversation-folder-more {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: #9ca3af;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.conversation-folder-card:hover .conversation-folder-more,
-.conversation-folder-card:focus-within .conversation-folder-more {
-  opacity: 1;
-}
-
-.conversation-folder-more:hover {
-  background: #f3f4f6;
-  color: #4b5563;
-}
-
-.conversation-pane-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 14px;
-  margin-top: 12px;
-}
-</style>
+<style scoped src="./MyLibraryConversationPane.scoped.css"></style>

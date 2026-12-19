@@ -378,6 +378,12 @@ onUnmounted(() => {
 .live-shell {
   display: flex;
   height: 100%;
+  min-height: 100%;
+}
+.live-shell__main {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
   flex: 1;
 }
 .live-shell__main--slide {

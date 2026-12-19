@@ -322,8 +322,6 @@ export default {
   'sidebar.resource.diagramCanvas': 'Diagram canvas',
   'sidebar.resource.diagramLearningSheet': 'Diagram learning sheet',
   'sidebar.resource.learningSheetEmpty': 'No learning sheets yet',
-  'sidebar.resource.learningSheetPdf': 'PDF',
-  'sidebar.resource.learningSheetDocx': 'Document',
   'sidebar.resource.learningSheetDownload': 'Download',
   'sidebar.resource.learningSheetDelete': 'Delete',
   'sidebar.resource.learningSheetDeleted': 'Learning sheet deleted',

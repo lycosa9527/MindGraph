@@ -28,7 +28,10 @@ export async function listLibraryLearningSheets(): Promise<LibraryLearningSheet[
     throw new Error(`list-failed:${response.status}`)
   }
   const body = (await response.json()) as { sheets?: LibraryLearningSheet[] }
-  return Array.isArray(body.sheets) ? body.sheets : []
+  if (!Array.isArray(body.sheets)) {
+    return []
+  }
+  return body.sheets.filter((sheet) => isLibraryLearningSheetFormat(sheet.file_format))
 }
 
 export async function saveLibraryLearningSheet(input: {

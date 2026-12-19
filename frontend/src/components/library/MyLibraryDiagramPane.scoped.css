@@ -1,0 +1,199 @@
+.diagram-pane {
+  padding-top: 20px;
+}
+
+.diagram-pane-block + .diagram-pane-block {
+  margin-top: 28px;
+}
+
+.diagram-pane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-right: 4px;
+}
+
+.diagram-pane-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.diagram-pane-import {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid #2563eb;
+  border-radius: 0;
+  background: #fff;
+  color: #2563eb;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.diagram-pane-import:hover {
+  background: #eff6ff;
+}
+
+.diagram-pane-block h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  color: #111827;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.diagram-pane-quota {
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: default;
+}
+
+.diagram-pane-empty {
+  margin: 12px 0 0;
+  color: #a8a29e;
+  font-size: 13px;
+}
+
+.diagram-folder-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  color: #111827;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.diagram-pane-folders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 24px;
+  margin-top: 12px;
+}
+
+.diagram-folder-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 132px;
+  gap: 8px;
+  border-radius: 16px;
+  padding: 4px;
+}
+
+.diagram-folder-card :deep(.library-folder-tile) {
+  transition: transform 0.18s ease;
+}
+
+.diagram-folder-card:hover :deep(.library-folder-tile),
+.diagram-folder-card.is-drop-target :deep(.library-folder-tile) {
+  transform: translateY(-6px);
+}
+
+.diagram-folder-card.is-drop-target {
+  background: #eff6ff;
+}
+
+.diagram-folder-create {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  margin: 4px;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 22px;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.diagram-folder-create:hover {
+  border-color: #93c5fd;
+  background: #f8fbff;
+  color: #2563eb;
+}
+
+.diagram-folder-caption {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 28px;
+  gap: 2px;
+}
+
+.diagram-folder-name,
+.diagram-folder-name-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  color: #111827;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.diagram-folder-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diagram-folder-name-input {
+  border-radius: 8px;
+  outline: 1px solid #93c5fd;
+  background: #fff;
+}
+
+.diagram-folder-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #9ca3af;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.diagram-folder-card:hover .diagram-folder-more,
+.diagram-folder-card:focus-within .diagram-folder-more {
+  opacity: 1;
+}
+
+.diagram-folder-more:hover {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.diagram-pane-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.diagram-pane-list--nested {
+  margin-top: 0;
+}
+
+.diagram-pane-list .diagram-pane-empty {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}

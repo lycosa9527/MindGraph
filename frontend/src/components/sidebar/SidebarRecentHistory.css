@@ -1,0 +1,8 @@
+.sidebar-recent-filter-popper.el-popper {
+  max-height: min(320px, calc(100vh - 16px));
+}
+
+.sidebar-recent-filter-popper .el-dropdown-menu {
+  max-height: min(320px, calc(100vh - 16px));
+  overflow-y: auto;
+}
