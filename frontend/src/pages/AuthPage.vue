@@ -15,6 +15,7 @@ import {
   LoginModal,
 } from '@/components/auth'
 import { useMobileDetect } from '@/composables/core/useMobileDetect'
+import { useNotifications } from '@/composables/core/useNotifications'
 import { useAuthStore, useUIStore } from '@/stores'
 import '@/styles/authPageCard.css'
 import { resolvePostAuthPath } from '@/utils/authRedirect'
@@ -26,11 +27,13 @@ import {
   readStoredQuickRegToken,
   writeStoredQuickRegToken,
 } from '@/utils/quickRegToken'
+import { resumeSchoolSsoSession } from '@/utils/schoolSsoPortal'
 
 const router = useRouter()
 const route = useRoute()
 const uiStore = useUIStore()
 const authStore = useAuthStore()
+const notify = useNotifications()
 const { isMobile } = useMobileDetect()
 
 const showLoginModal = ref(true)
@@ -92,8 +95,8 @@ function buildSanitizedQuery(r: RouteLocationNormalizedLoaded) {
 
 const useQuickRegPanel = computed(() => quickRegToken.value.length > 0)
 
-async function hydrateAuthModeAndResolveQuickReg(): Promise<void> {
-  await authStore.detectMode()
+async function hydratePublicAuthAndResolveQuickReg(): Promise<void> {
+  await authStore.loadPublicAuthConfig()
 
   let t0 = extractQuickRegFromRoute(route) || readStoredQuickRegToken()
   if (t0 && !authStore.registrationEnabled) {
@@ -118,9 +121,24 @@ async function hydrateAuthModeAndResolveQuickReg(): Promise<void> {
 uiStore.syncGuestLocaleFromBrowser()
 uiStore.setAuthPageBilingual(true)
 
+async function resumeSchoolSsoIfPresent(): Promise<void> {
+  if (route.query.school_sso === 'failed') {
+    notify.warningKey('auth.schoolSso.failed', 6000)
+  }
+  const restored = await resumeSchoolSsoSession()
+  if (!restored) {
+    return
+  }
+  const ok = await authStore.checkAuth(true)
+  if (ok) {
+    onLoginSuccess()
+  }
+}
+
 onMounted(() => {
   document.documentElement.classList.remove('dark')
-  void hydrateAuthModeAndResolveQuickReg()
+  void hydratePublicAuthAndResolveQuickReg()
+  void resumeSchoolSsoIfPresent()
 })
 
 watch(
@@ -129,7 +147,7 @@ watch(
     if (quickRegToken.value) {
       return
     }
-    void hydrateAuthModeAndResolveQuickReg()
+    void hydratePublicAuthAndResolveQuickReg()
   },
   { deep: true }
 )

@@ -90,7 +90,7 @@ from services.utils.backup_scheduler import start_backup_scheduler
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 from services.utils.temp_export_cleaner import start_export_cleanup_scheduler
 from services.utils.temp_image_cleaner import start_cleanup_scheduler
-from utils.auth import AUTH_MODE, warmup_jwt_secret_async
+from utils.auth import warmup_jwt_secret_async
 from utils.auth.config import ADMIN_PHONES, TRUSTED_PROXY_IPS
 from utils.auth.request_helpers import describe_trusted_proxy_config
 from utils.dependency_checker import DependencyError, check_system_dependencies
@@ -104,8 +104,8 @@ def _log_security_startup_posture() -> None:
     """
     Log security-relevant configuration once per main worker.
 
-    Helps operators verify production settings: OpenAPI exposure, auth mode,
-    and verbose logging that may write user prompts to log files.
+    Helps operators verify production settings: OpenAPI exposure and verbose
+    logging that may write user prompts to log files.
     """
     openapi_schema = "enabled" if config.debug else "disabled"
     logger.info(
@@ -114,19 +114,12 @@ def _log_security_startup_posture() -> None:
         config.log_level,
         openapi_schema,
     )
-    logger.info("[SECURITY] AUTH_MODE=%s", AUTH_MODE)
     log_cos_prefix_posture()
     proxy_summary = describe_trusted_proxy_config()
     if not config.debug and not any(ip.strip() for ip in TRUSTED_PROXY_IPS):
         logger.warning("[SECURITY] %s", proxy_summary)
     else:
         logger.info("[SECURITY] %s", proxy_summary)
-    if AUTH_MODE == "enterprise":
-        logger.warning(
-            "[SECURITY] AUTH_MODE=enterprise: JWT validation is disabled for all requests. "
-            "Use only on isolated networks (VPN, private LAN). "
-            "Never expose this deployment directly to the public Internet."
-        )
     if not config.debug:
         if any(phone.strip() for phone in ADMIN_PHONES):
             logger.warning(

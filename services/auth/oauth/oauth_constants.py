@@ -4,6 +4,8 @@ from __future__ import annotations
 
 OAUTH_STATE_TTL_SECONDS = 600
 OAUTH_STATE_PREFIX = "oauth:state:"
+OAUTH_HANDOFF_TTL_SECONDS = 60
+OAUTH_HANDOFF_PREFIX = "oauth:handoff:"
 OAUTH_MODE_LOGIN = "login"
 OAUTH_MODE_BIND = "bind"
 OAUTH_ORG_UNSCOPED = 0

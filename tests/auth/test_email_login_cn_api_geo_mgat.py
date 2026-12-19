@@ -35,10 +35,6 @@ async def test_email_cn_geo_invalid_mgat_does_not_raise() -> None:
             True,
         ),
         patch(
-            "services.auth.email_login_cn_api_geo.AUTH_MODE",
-            "standard",
-        ),
-        patch(
             "services.auth.email_login_cn_api_geo.try_decode_access_token_payload_from_connection",
             return_value=None,
         ),
@@ -79,10 +75,6 @@ async def test_email_cn_geo_skips_learning_space_students() -> None:
             True,
         ),
         patch(
-            "services.auth.email_login_cn_api_geo.AUTH_MODE",
-            "standard",
-        ),
-        patch(
             "services.auth.email_login_cn_api_geo.AUTH_CONTEXT_USER_ATTR",
             "auth_context_user",
         ),
@@ -113,10 +105,6 @@ async def test_email_cn_geo_still_blocks_real_email_when_geoip_missing() -> None
         patch(
             "services.auth.email_login_cn_api_geo.EMAIL_LOGIN_CN_BLOCK_ENABLED",
             True,
-        ),
-        patch(
-            "services.auth.email_login_cn_api_geo.AUTH_MODE",
-            "standard",
         ),
         patch(
             "services.auth.email_login_cn_api_geo.AUTH_CONTEXT_USER_ATTR",

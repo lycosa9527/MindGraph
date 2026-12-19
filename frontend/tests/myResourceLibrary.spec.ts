@@ -51,8 +51,8 @@ describe('RESOURCE_FILTERS', () => {
 })
 
 describe('sortResourcesByTime', () => {
-  it('mixes kinds newest first', () => {
-    expect(sortResourcesByTime(items).map((item) => item.id)).toEqual(['c1', 'd1', 's1', 'd2'])
+  it('mixes kinds with pinned items first, then newest', () => {
+    expect(sortResourcesByTime(items).map((item) => item.id)).toEqual(['s1', 'd2', 'c1', 'd1'])
   })
 })
 

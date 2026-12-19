@@ -4,10 +4,8 @@
  */
 
 export default {
-  'aiModel.conceptAiOff':
-    'انقر للتمكين: استخدم الذكاء الاصطناعي لإنشاء تسميات العلاقة (نماذج متعددة للواجهة الخلفية)',
-  'aiModel.conceptAiOn':
-    'ممكّن: سيؤدي سحب الاتصالات وإسقاطها إلى استخدام الذكاء الاصطناعي لإنشاء تسميات العلاقة',
+  'aiModel.conceptAiOff': 'انقر للتمكين: استخدم الذكاء الاصطناعي لإنشاء تسميات العلاقة (نماذج متعددة للواجهة الخلفية)',
+  'aiModel.conceptAiOn': 'ممكّن: سيؤدي سحب الاتصالات وإسقاطها إلى استخدام الذكاء الاصطناعي لإنشاء تسميات العلاقة',
   'aiModel.enableAi': 'تمكين الذكاء الاصطناعي',
   'aiModel.label': 'نموذج الذكاء الاصطناعي',
   'aiModel.express': 'سريع',
@@ -26,28 +24,22 @@ export default {
   'aiModel.relationshipsBadge': 'علاقة',
   'aiModel.relationshipsTooltip': 'قم بسحب وإسقاط خطوط المفهوم لإنشاء العلاقات',
   'aiModel.tabFocusBadge': 'التركيز على علامة التبويب',
-  'aiModel.tabFocusTooltip':
-    'اضغط على Tab أثناء تحرير سؤال التركيز؛ ثم استخدم المفاتيح الرقمية في الأسفل مع − / = Alternative',
+  'aiModel.tabFocusTooltip': 'اضغط على Tab أثناء تحرير سؤال التركيز؛ ثم استخدم المفاتيح الرقمية في الأسفل مع − / = Alternative',
   'aiModel.tabFocusQuestionBadge': 'مشكلة التركيز على علامة التبويب',
-  'aiModel.conceptMapFocusQuestionTabTooltip':
-    'عند تحديد سؤال التركيز أو تحريره: اضغط على Tab لإجراء فحص الذكاء الاصطناعي (يجب عليك أولاً كتابة سؤال التركيز مع محتوى جوهري وتسجيل الدخول).',
+  'aiModel.conceptMapFocusQuestionTabTooltip': 'عند تحديد سؤال التركيز أو تحريره: اضغط على Tab لإجراء فحص الذكاء الاصطناعي (يجب عليك أولاً كتابة سؤال التركيز مع محتوى جوهري وتسجيل الدخول).',
   'aiModel.tabContentRecBadge': 'توصيات محتوى علامة التبويب',
   'aiModel.tabRelationshipRecBadge': 'توصية علاقة علامة التبويب',
-  'aiModel.conceptMapConceptTabTooltip':
-    'وضع التحرير (مفهوم مستقل): اضغط على Tab للحصول على صياغة بديلة (الموضوع مكتوب بالفعل).',
-  'aiModel.conceptMapRelationshipTabTooltip':
-    'وضع التحرير أو مع تحديد مفهوم سلكي (وضع التحديد): اضغط على Tab للحصول على بدائل تسمية العلاقة.',
+  'aiModel.conceptMapConceptTabTooltip': 'وضع التحرير (مفهوم مستقل): اضغط على Tab للحصول على صياغة بديلة (الموضوع مكتوب بالفعل).',
+  'aiModel.conceptMapRelationshipTabTooltip': 'وضع التحرير أو مع تحديد مفهوم سلكي (وضع التحديد): اضغط على Tab للحصول على بدائل تسمية العلاقة.',
   'aiModel.tooltip.clickDeselect': 'انقر لإلغاء تحديد {name}',
   'aiModel.tooltip.clickSelect': 'انقر لتحديد {name}',
   'aiModel.tooltip.clickSwitch': 'انقر للتبديل إلى نتائج {name}',
   'aiModel.tooltip.generating': '{name} جارٍ الإنشاء...',
   'aiModel.tooltip.modelFailed': '{name} فشل الإنشاء',
   'aiModel.tooltip.showingResult': 'يتم عرض نتائج {name} حاليًا',
-  'aiModel.hostPickBadgeTooltip':
-    'يقوم صاحب المنزل بتحرير نسخة مصورة من هذا النموذج (عرض النماذج المتعددة)',
+  'aiModel.hostPickBadgeTooltip': 'يقوم صاحب المنزل بتحرير نسخة مصورة من هذا النموذج (عرض النماذج المتعددة)',
   'aiModel.hostPickBadgeAria': 'يستخدم مالك المنزل {name} تحرير',
-  'autoComplete.conceptMapRealtime':
-    'تستخدم خريطة المفاهيم اقتراحات العلاقات في الوقت الفعلي، يرجى إنشاء العلاقات عن طريق إنشاء الروابط',
+  'autoComplete.conceptMapRealtime': 'تستخدم خريطة المفاهيم اقتراحات العلاقات في الوقت الفعلي، يرجى إنشاء العلاقات عن طريق إنشاء الروابط',
   'autoComplete.doubleBubbleNeedBothTopics': 'يرجى ملء المواضيع اليسرى واليمنى قبل الإنشاء',
   'autoComplete.doubleBubbleTopicPair': '{left} و{right}',
   'autoComplete.enterTopicFirst': 'الرجاء إدخال محتوى الموضوع أولا',
@@ -59,20 +51,16 @@ export default {
   'autoComplete.selectDiagramType': 'الرجاء تحديد نوع الرسم البياني',
   'conceptMapPicker.currentFocusQuestion': 'قضايا التركيز الحالية',
   'conceptMapPicker.currentRootConcept': 'مفهوم الجذر الحالي',
-  'conceptMapPicker.focusAlternativesHint':
-    'أسئلة التركيز البديلة ({pageSize} العناصر/الصفحة، شديدة التكيف)',
-  'conceptMapPicker.rootAlternativesHint':
-    'مفاهيم الجذر البديلة ({pageSize} العناصر/الصفحة، شديدة التكيف)',
+  'conceptMapPicker.focusAlternativesHint': 'أسئلة التركيز البديلة ({pageSize} العناصر/الصفحة، شديدة التكيف)',
+  'conceptMapPicker.rootAlternativesHint': 'مفاهيم الجذر البديلة ({pageSize} العناصر/الصفحة، شديدة التكيف)',
   'conceptMapPicker.suggestionsEmpty': 'لا يوجد حاليا أي بدائل. يمكنك الضغط على = لسحب دفعة أخرى.',
   'focusQuestion.alternativesAria': 'أسئلة التركيز البديلة',
   'focusQuestion.cannotReadStream': 'غير قادر على قراءة ساحة الاقتراحات',
   'focusQuestion.confirm': 'أكد وأدخل القماش',
   'focusQuestion.emptyOwn': '(لم تدخل بعد)',
-  'focusQuestion.help':
-    'السؤال المحوري هو السؤال المحدد الذي تحاول خريطة المفاهيم حله أو الإجابة عليه. ويحدد مجال ونطاق خريطة المفاهيم. على سبيل المثال، إذا قمت ببناء خريطة مفاهيمية حول "الماء"، فيمكن أن يكون سؤال التركيز هو "ما هي دورة المياه على الأرض؟" أو "ما هي الخصائص الفيزيائية للمياه؟"',
+  'focusQuestion.help': 'السؤال المحوري هو السؤال المحدد الذي تحاول خريطة المفاهيم حله أو الإجابة عليه. ويحدد مجال ونطاق خريطة المفاهيم. على سبيل المثال، إذا قمت ببناء خريطة مفاهيمية حول "الماء"، فيمكن أن يكون سؤال التركيز هو "ما هي دورة المياه على الأرض؟" أو "ما هي الخصائص الفيزيائية للمياه؟"',
   'focusQuestion.loadMoreFailed': 'فشل في تحميل المزيد',
-  'focusQuestion.loginHint':
-    'قم بتسجيل الدخول لاستخدام الذكاء الاصطناعي لفحص مشكلات التركيز والحصول على التوصيات. لا يزال بإمكانك إدخال سؤالك أولاً والانتقال مباشرة إلى اللوحة القماشية.',
+  'focusQuestion.loginHint': 'قم بتسجيل الدخول لاستخدام الذكاء الاصطناعي لفحص مشكلات التركيز والحصول على التوصيات. لا يزال بإمكانك إدخال سؤالك أولاً والانتقال مباشرة إلى اللوحة القماشية.',
   'focusQuestion.needValidate': 'يرجى إكمال الاختبار أولاً أو اختيار تخطي الذكاء الاصطناعي',
   'focusQuestion.networkError': 'خطأ في الشبكة',
   'focusQuestion.noResult': 'لا توجد نتائج',
@@ -81,41 +69,32 @@ export default {
   'focusQuestion.placeholder': 'أدخل سؤال التركيز الخاص بك هنا ...',
   'focusQuestion.skip': 'القفز فوق',
   'focusQuestion.suggestionsEmpty': 'لا يوجد حاليا أي بدائل. يمكنك الضغط على = لسحب دفعة أخرى.',
-  'focusQuestion.suggestionsHint':
-    'الأسئلة البديلة (5 أسئلة/صفحة، - الصفحة السابقة = الصفحة التالية؛ الصفحة الأخيرة = تحميل المزيد)',
+  'focusQuestion.suggestionsHint': 'الأسئلة البديلة (5 أسئلة/صفحة، - الصفحة السابقة = الصفحة التالية؛ الصفحة الأخيرة = تحميل المزيد)',
   'focusQuestion.suggestionsRequestFailed': 'فشل الحصول على الاقتراحات',
-  'focusQuestion.title':
-    'النمط القياسي · ما هو سؤال التركيز الذي تحاول خريطة المفاهيم هذه الإجابة عليه؟',
+  'focusQuestion.title': 'النمط القياسي · ما هو سؤال التركيز الذي تحاول خريطة المفاهيم هذه الإجابة عليه؟',
   'focusQuestion.tooShort': 'الرجاء إدخال بضع كلمات على الأقل من سؤال التركيز',
   'focusQuestion.validate': 'فحص الذكاء الاصطناعي',
   'focusQuestion.validationRequestFailed': 'فشل طلب التحقق',
   'focusQuestion.weakLabel': 'فشل',
-  'mindmate.backupServerNotice':
-    'حدثت مشكلة في خادم الرسائل الرئيسي، وأنت الآن على الخادم الاحتياطي. يُرجى العودة بعد بضع دقائق لاسترجاع المحادثة.',
-  'mindmate.mainServerDownRetry':
-    'قد لا يكون خادم المراسلة الرئيسي متاحًا. يرجى المحاولة مرة أخرى وسيتم استخدام خادم النسخ الاحتياطي تلقائيًا.',
-  'mindmate.backupServerFailed':
-    'الخادم الاحتياطي أيضًا لم ينته من الرد. يرجى المحاولة مرة أخرى في وقت لاحق.',
+  'mindmate.backupServerNotice': 'حدثت مشكلة في خادم الرسائل الرئيسي، وأنت الآن على الخادم الاحتياطي. يُرجى العودة بعد بضع دقائق لاسترجاع المحادثة.',
+  'mindmate.mainServerDownRetry': 'قد لا يكون خادم المراسلة الرئيسي متاحًا. يرجى المحاولة مرة أخرى وسيتم استخدام خادم النسخ الاحتياطي تلقائيًا.',
+  'mindmate.backupServerFailed': 'الخادم الاحتياطي أيضًا لم ينته من الرد. يرجى المحاولة مرة أخرى في وقت لاحق.',
   'mindmate.networkRetry': 'خلل في الشبكة، يرجى التحقق من الشبكة والمحاولة مرة أخرى.',
   'mindmate.replyCutOff': 'تمت مقاطعة الرد، يرجى المحاولة مرة أخرى.',
   'mindmate.serviceRetry': 'لم يتم إكمال هذا الطلب. يرجى المحاولة مرة أخرى.',
   'mindmate.noReply': 'لم يتم تلقي أي رد. يرجى المحاولة مرة أخرى.',
-  'mindmate.defaultSuggestion1':
-    'ما هي الصراعات المعرفية التي يمكن تصميمها في درس "متوازيات الأضلاع"؟',
+  'mindmate.defaultSuggestion1': 'ما هي الصراعات المعرفية التي يمكن تصميمها في درس "متوازيات الأضلاع"؟',
   'mindmate.defaultSuggestion10': 'كيفية تنفيذ التدريس الظرفي في الفصول الدراسية التاريخ؟',
-  'mindmate.defaultSuggestion11':
-    'ما هي قضايا السلامة التي ينبغي الاهتمام بها في تدريس تجارب الفيزياء؟',
+  'mindmate.defaultSuggestion11': 'ما هي قضايا السلامة التي ينبغي الاهتمام بها في تدريس تجارب الفيزياء؟',
   'mindmate.defaultSuggestion12': 'كيف تصمم واجبات تتناسب مع المستويات المعرفية للطلاب؟',
   'mindmate.defaultSuggestion2': 'الرجاء مساعدتي في إنشاء تصميم تعليمي لـ "التنفس".',
   'mindmate.defaultSuggestion3': 'ما هي المفاهيم الخاطئة لدى الطلاب حول الجاذبية؟',
   'mindmate.defaultSuggestion4': 'كيفية تصميم فصل التعلم التعاوني الجماعي الفعال؟',
   'mindmate.defaultSuggestion5': 'كيف نعزز قدرات البحث العلمي لدى الطلاب؟',
-  'mindmate.defaultSuggestion6':
-    'ما هي بعض الأساليب المبتكرة لتدريس القراءة الصينية في المدارس الابتدائية؟',
+  'mindmate.defaultSuggestion6': 'ما هي بعض الأساليب المبتكرة لتدريس القراءة الصينية في المدارس الابتدائية؟',
   'mindmate.defaultSuggestion7': 'كيف نربط تدريس المفاهيم الرياضية بواقع الحياة؟',
   'mindmate.defaultSuggestion8': 'كيف تنمي مهارات التفكير الناقد لدى الطلاب؟',
-  'mindmate.defaultSuggestion9':
-    'ما هي بعض الاستراتيجيات الفعالة لتدريس الاستماع باللغة الإنجليزية؟',
+  'mindmate.defaultSuggestion9': 'ما هي بعض الاستراتيجيات الفعالة لتدريس الاستماع باللغة الإنجليزية؟',
   'mindmate.canvasSuggestion1': 'كيف يمكنك تدريس هذا الرسم البياني للطلاب؟',
   'mindmate.canvasSuggestion2': 'ما هي الروابط التعليمية التي يمكن تصميمها بهذا المخطط؟',
   'mindmate.canvasSuggestion3': 'قيم هذه الصورة',
@@ -126,12 +105,10 @@ export default {
   'mindmate.input.attachFile': 'Attach file',
   'mindmate.input.dropHint': 'حرر لتحميل الملف',
   'mindmate.input.unsupportedFile': 'يدعم فقط الصور أو Word أو PDF أو PPT',
-  'mindmate.input.docNotSupported':
-    'تنسيق .doc غير مدعوم حتى الآن. يرجى تحويل الملف إلى .docx قبل التحميل.',
+  'mindmate.input.docNotSupported': 'تنسيق .doc غير مدعوم حتى الآن. يرجى تحويل الملف إلى .docx قبل التحميل.',
   'mindmate.input.fileTooLarge': 'الملف كبير جدًا، الحد الأقصى للحجم هو {limit}MB',
   'mindmate.input.placeholder': 'الرجاء إدخال سؤالك',
-  'mindmate.input.canvasPlaceholder':
-    'إذا كنت تطرح أسئلة حول الأيقونات، فيرجى التبديل إلى معلومات الأيقونات "تضمين".',
+  'mindmate.input.canvasPlaceholder': 'إذا كنت تطرح أسئلة حول الأيقونات، فيرجى التبديل إلى معلومات الأيقونات "تضمين".',
   'mindmate.newChat': 'محادثة جديدة',
   'mindmate.goHome': 'العودة إلى الصفحة الرئيسية MindMate',
   'mindmate.otherModules': 'وحدات وظيفية أخرى',
@@ -144,25 +121,16 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'هذا رسم تخطيطي.',
-  'mindmate.diagramContext.purpose.circle_map':
-    'تُستخدم المخططات الدائرية لتطوير الارتباطات حول كلمة مركزية.',
+  'mindmate.diagramContext.purpose.circle_map': 'تُستخدم المخططات الدائرية لتطوير الارتباطات حول كلمة مركزية.',
   'mindmate.diagramContext.purpose.bubble_map': 'تُستخدم المخططات الفقاعية لوصف خصائص الكائن.',
-  'mindmate.diagramContext.purpose.double_bubble_map':
-    'تُستخدم المخططات الفقاعية المزدوجة لمقارنة أوجه التشابه والاختلاف بين شيئين.',
-  'mindmate.diagramContext.purpose.tree_map':
-    'تُستخدم المخططات الشجرية لتصنيف الأشياء وفقًا لمعيار ما.',
-  'mindmate.diagramContext.purpose.brace_map':
-    'تُستخدم الرسوم البيانية بين قوسين لتقسيم الكل إلى الأجزاء المكونة له.',
-  'mindmate.diagramContext.purpose.flow_map':
-    'تُستخدم المخططات الانسيابية لسرد خطوات العملية بالتسلسل.',
-  'mindmate.diagramContext.purpose.multi_flow_map':
-    'تُستخدم مخططات التدفق المعقدة لتحليل أسباب وعواقب حدث ما.',
-  'mindmate.diagramContext.purpose.bridge_map':
-    'يتم استخدام مخطط الجسر لتوضيح العلاقة باستخدام مجموعة من القياسات.',
-  'mindmate.diagramContext.purpose.concept_map':
-    'تُستخدم خرائط المفاهيم لتنظيم المفاهيم والعلاقات بين المفاهيم في هياكل معرفية.',
-  'mindmate.diagramContext.purpose.mindmap':
-    'تُستخدم الخرائط الذهنية للتوسع إلى الخارج من موضوع مركزي.',
+  'mindmate.diagramContext.purpose.double_bubble_map': 'تُستخدم المخططات الفقاعية المزدوجة لمقارنة أوجه التشابه والاختلاف بين شيئين.',
+  'mindmate.diagramContext.purpose.tree_map': 'تُستخدم المخططات الشجرية لتصنيف الأشياء وفقًا لمعيار ما.',
+  'mindmate.diagramContext.purpose.brace_map': 'تُستخدم الرسوم البيانية بين قوسين لتقسيم الكل إلى الأجزاء المكونة له.',
+  'mindmate.diagramContext.purpose.flow_map': 'تُستخدم المخططات الانسيابية لسرد خطوات العملية بالتسلسل.',
+  'mindmate.diagramContext.purpose.multi_flow_map': 'تُستخدم مخططات التدفق المعقدة لتحليل أسباب وعواقب حدث ما.',
+  'mindmate.diagramContext.purpose.bridge_map': 'يتم استخدام مخطط الجسر لتوضيح العلاقة باستخدام مجموعة من القياسات.',
+  'mindmate.diagramContext.purpose.concept_map': 'تُستخدم خرائط المفاهيم لتنظيم المفاهيم والعلاقات بين المفاهيم في هياكل معرفية.',
+  'mindmate.diagramContext.purpose.mindmap': 'تُستخدم الخرائط الذهنية للتوسع إلى الخارج من موضوع مركزي.',
   'mindmate.diagramContext.field.center': 'الكلمة المركزية: {text}',
   'mindmate.diagramContext.field.topic': 'الموضوع: {text}',
   'mindmate.diagramContext.field.whole': 'الإجمالي: {text}',
@@ -192,17 +160,13 @@ export default {
   'mindmate.openInCanvas': 'تحرير في قماش',
   'mindmate.openCanvasFailed': 'غير قادر على فتح الخريطة في اللوحة القماشية.',
   'mindmate.openCanvasLoginRequired': 'يرجى تسجيل الدخول أولاً قبل فتح الخريطة في اللوحة.',
-  'mindmate.openCanvasNoLibraryId':
-    'لم يتم حفظ الخريطة في المعرض. الرجاء تسجيل الدخول أولا والمحاولة مرة أخرى.',
-  'mindmate.openCanvasSaveRetry':
-    'فشل حفظ الخريطة تلقائيًا في المعرض. الرجاء التجديد؛ إذا استمر الفشل، يرجى الاتصال بالمسؤول.',
+  'mindmate.openCanvasNoLibraryId': 'لم يتم حفظ الخريطة في المعرض. الرجاء تسجيل الدخول أولا والمحاولة مرة أخرى.',
+  'mindmate.openCanvasSaveRetry': 'فشل حفظ الخريطة تلقائيًا في المعرض. الرجاء التجديد؛ إذا استمر الفشل، يرجى الاتصال بالمسؤول.',
   'mindmate.openCanvasSwitchTitle': 'تبديل الخريطة',
-  'mindmate.openCanvasSwitchBody':
-    'هل تريد فتح "{target}" في اللوحة القماشية؟ اللوحة القماشية الحالية هي "{current}". قد يتم فقدان التعديلات غير المحفوظة على اللوحة القماشية الحالية.',
+  'mindmate.openCanvasSwitchBody': 'هل تريد فتح "{target}" في اللوحة القماشية؟ اللوحة القماشية الحالية هي "{current}". قد يتم فقدان التعديلات غير المحفوظة على اللوحة القماشية الحالية.',
   'mindmate.openCanvasSwitchOk': 'يفتح',
   'mindmate.diagramLibraryFull': 'المعرض ممتلئ، يرجى حذف الصور القديمة والمحاولة مرة أخرى.',
-  'mindmate.diagramPreviewExpired':
-    'تم مسح صورة المعاينة المؤقتة من ذاكرة التخزين المؤقت للمتصفح. انقر على هذا الإشعار أو "التحرير في لوحة الرسم" أدناه لفتح الخريطة.',
+  'mindmate.diagramPreviewExpired': 'تم مسح صورة المعاينة المؤقتة من ذاكرة التخزين المؤقت للمتصفح. انقر على هذا الإشعار أو "التحرير في لوحة الرسم" أدناه لفتح الخريطة.',
   'mindmate.tooltip.copy': 'ينسخ',
   'mindmate.tooltip.dislike': 'خطوة على',
   'mindmate.tooltip.edit': 'يحرر',
@@ -211,18 +175,14 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'يشارك',
   'mindmate.exportWordTemplate': 'تصدير قالب Word',
-  'mindmate.tooltip.exportWordTemplate':
-    'قم بالتصدير وفقًا لقالب تصميم التدريس في الفصول الدراسية لتطوير التفكير في جامعة بكين للمعلمين',
+  'mindmate.tooltip.exportWordTemplate': 'قم بالتصدير وفقًا لقالب تصميم التدريس في الفصول الدراسية لتطوير التفكير في جامعة بكين للمعلمين',
   'mindmate.exportWordTemplateOk': 'تم تصدير كلمة التصميم التعليمي',
-  'mindmate.exportWordTemplateStarted':
-    'يتم الآن إنشاء برنامج Word للتصميم التعليمي وسيتم تنزيله تلقائيًا بعد الانتهاء (يمكنك مغادرة هذه الصفحة)',
+  'mindmate.exportWordTemplateStarted': 'يتم الآن إنشاء برنامج Word للتصميم التعليمي وسيتم تنزيله تلقائيًا بعد الانتهاء (يمكنك مغادرة هذه الصفحة)',
   'mindmate.exportWordTemplateFail': 'فشل تصدير قالب Word، يرجى المحاولة مرة أخرى',
   'mindmate.exportWordTemplateFailNotFlagged': 'لا يمكن تصدير هذا الرد كقالب Word',
   'mindmate.exportWordTemplateFailTooLarge': 'محتوى التصميم التعليمي طويل جدًا ولا يمكن تصديره',
-  'mindmate.exportWordTemplateFailNetwork':
-    'خلل في الشبكة، لم يكتمل تنزيل Word، يرجى المحاولة مرة أخرى',
-  'mindmate.exportWordTemplateFailServer':
-    'فشل الخادم في إنشاء Word، يرجى المحاولة مرة أخرى لاحقًا.',
+  'mindmate.exportWordTemplateFailNetwork': 'خلل في الشبكة، لم يكتمل تنزيل Word، يرجى المحاولة مرة أخرى',
+  'mindmate.exportWordTemplateFailServer': 'فشل الخادم في إنشاء Word، يرجى المحاولة مرة أخرى لاحقًا.',
   'mindmate.convertToDocument': 'تحويل إلى وثيقة',
   'mindmate.tooltip.convertToDocument': 'احفظ هذا الرد بتنسيق Word وأدرجه في منتجات البحث',
   'mindmate.convertToDocumentOk': 'المنتجات المدرجة بالفعل',
@@ -232,8 +192,7 @@ export default {
   'mindmate.greetEvening': 'مساء الخير أستاذ {name}',
   'mindmate.welcomeLead': 'أنا {agentName}، شريكك في التدريس والبحث',
   'mindmate.welcome': '{username} مرحبًا، أنا {agentName}، شريكك في التدريس والبحث',
-  'mindmate.welcomeSubtitle':
-    'تعمل منصة مساعد التدريس والبحث الافتراضية AI على تحفيز التفكير في أي وقت وفي أي مكان',
+  'mindmate.welcomeSubtitle': 'تعمل منصة مساعد التدريس والبحث الافتراضية AI على تحفيز التفكير في أي وقت وفي أي مكان',
   'aiBrainstorm.bridgeAnalogy': 'كلمات تشبيه',
   'aiBrainstorm.bridgeSource': 'الكلمة الأصلية',
   'aiBrainstorm.cancel': 'يلغي',
@@ -244,16 +203,14 @@ export default {
   'aiBrainstorm.error.couldNotGenerateBranches': 'فشل في إنشاء الفرع',
   'aiBrainstorm.error.createDiagramFirst': 'الرجاء إنشاء رمز أولا',
   'aiBrainstorm.error.enterTopicText': 'الرجاء إدخال النص لعقدة الموضوع',
-  'aiBrainstorm.error.replacePlaceholder':
-    'الرجاء إدخال سمة حقيقية لاستبدال نص العنصر النائب الافتراضي',
+  'aiBrainstorm.error.replacePlaceholder': 'الرجاء إدخال سمة حقيقية لاستبدال نص العنصر النائب الافتراضي',
   'aiBrainstorm.fallbackTopicA': 'الموضوع أ',
   'aiBrainstorm.fallbackTopicB': 'الموضوع ب',
   'aiBrainstorm.finish': 'ينهي',
   'aiBrainstorm.generatingIdeas': 'توليد الأفكار...',
   'aiBrainstorm.generatingProgress': 'جارٍ الإنشاء... تم استلام {count}',
   'aiBrainstorm.helpDimension': 'يمكن تحديد بُعد واحد فقط، انقر على "التالي" للمتابعة.',
-  'aiBrainstorm.helpFinish':
-    'انقر لتحديد العقدة. بعد اكتمال التحديد، انقر فوق "إنهاء" أدناه لإضافته إلى الأيقونة.',
+  'aiBrainstorm.helpFinish': 'انقر لتحديد العقدة. بعد اكتمال التحديد، انقر فوق "إنهاء" أدناه لإضافته إلى الأيقونة.',
   'aiBrainstorm.helpNext': 'حدد العقدة وانقر على "التالي" لإنشاء عقدة المرحلة التالية.',
   'aiBrainstorm.history.replaceAddNodes': 'استبدال/إضافة العقد',
   'aiBrainstorm.loadMore': 'تحميل المزيد',
@@ -311,8 +268,7 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'الخريطة الذهنية',
   'rootConceptModal.addBranchAria': 'إضافة فرع',
   'rootConceptModal.addBranchTooltip': 'إضافة فرع معرفي (لا تكرر الفروع الموجودة)',
-  'rootConceptModal.helpFooter':
-    'كل علامة تبويب تتوافق مع فرع من فروع المعرفة؛ يمكن ربط المفاهيم بشكل متقاطع بالمفاهيم الجذرية والفروع الأخرى في الرسم التخطيطي. سيؤدي سحبه إلى اللوحة القماشية إلى توصيله تلقائيًا بالمفهوم الجذري.',
+  'rootConceptModal.helpFooter': 'كل علامة تبويب تتوافق مع فرع من فروع المعرفة؛ يمكن ربط المفاهيم بشكل متقاطع بالمفاهيم الجذرية والفروع الأخرى في الرسم التخطيطي. سيؤدي سحبه إلى اللوحة القماشية إلى توصيله تلقائيًا بالمفهوم الجذري.',
   'rootConceptModal.splittingLoading': 'تفرع المعرفة وتوليد المفاهيم...',
   'rootConceptModal.tabTitleRoot': 'مفهوم الجذر: {text}',
   'rootConceptModal.title': 'مفهوم الجذر',
@@ -322,8 +278,7 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'انضم إلى ندوة داخل الحرم الجامعي',
   'mindmate.collabJoinPublicSeminar': 'انضم إلى ندوة عامة',
   'mindmate.collabStartSession': 'ابدأ ندوة',
-  'mindmate.collabStartSessionHint':
-    'اختر إحدى المحادثات التاريخية واختر بين داخل الحرم الجامعي أو المناطق العامة.',
+  'mindmate.collabStartSessionHint': 'اختر إحدى المحادثات التاريخية واختر بين داخل الحرم الجامعي أو المناطق العامة.',
   'mindmate.collabStartSessionScope': 'نطاق الندوة',
   'mindmate.collabStartSessionOrg': 'في الحرم الجامعي',
   'mindmate.collabStartSessionPublic': 'عام',
@@ -333,8 +288,7 @@ export default {
   'mindmate.collabLaunchOrg': 'تم إطلاق لقاء التدريس والبحث داخل الحرم الجامعي',
   'mindmate.collabLaunchNetwork': 'إطلاق مؤتمر تعليمي وبحثي عام',
   'mindmate.collabLaunchTooltip': 'بدء اجتماع التدريس والبحث',
-  'mindmate.collabLaunchHistoryHint':
-    'سيتم تسجيل المحادثة الحالية كسجل دردشة جماعية وستكون مرئية للأعضاء.',
+  'mindmate.collabLaunchHistoryHint': 'سيتم تسجيل المحادثة الحالية كسجل دردشة جماعية وستكون مرئية للأعضاء.',
   'mindmate.collabChatroomBadge': 'نموذج مؤتمر التدريس والبحث',
   'mindmate.collabSeminarOrg': 'اجتماع التدريس والبحث داخل الحرم الجامعي',
   'mindmate.collabSeminarPublic': 'جمعية التدريس والبحث العامة',
@@ -354,26 +308,21 @@ export default {
   'mindmate.seminarConsentAgree': 'توافق على الانضمام',
   'mindmate.seminarConsentDecline': 'لم ينضم بعد',
   'mindmate.collabPokeSomeone': 'زميل',
-  'mindmate.collabPokeSent':
-    'إذا قمت بالنقر فوقه، فسوف تتلقى تذكيرًا عندما يتصل الطرف الآخر بالإنترنت.',
+  'mindmate.collabPokeSent': 'إذا قمت بالنقر فوقه، فسوف تتلقى تذكيرًا عندما يتصل الطرف الآخر بالإنترنت.',
   'mindmate.collabPokeOffline': 'الطرف الآخر غير متصل حاليا. جرت محاولة لإرسال تذكير.',
   'mindmate.collabPokeFailed': 'فشل النكز، يرجى المحاولة مرة أخرى في وقت لاحق',
-  'mindmate.collabInputPlaceholder':
-    "أرسل رسالة أو اطرح سؤالاً على الذكاء الاصطناعي باستخدام {'@'}MindMate...",
+  'mindmate.collabInputPlaceholder': 'أرسل رسالة أو اطرح سؤالاً على الذكاء الاصطناعي باستخدام {\'@\'}MindMate...',
   'mindmate.collabRecipientTabsLabel': 'كائن الرسالة',
   'mindmate.collabRecipientAll': 'الجميع',
   'mindmate.collabInputPlaceholderMindmate': 'اطرح أسئلة الذكاء الاصطناعي...',
   'mindmate.collabInputPlaceholderAll': 'إرسال الرسالة، مرئية للمعلمين فقط...',
-  'mindmate.collabInputPlaceholderSeminar': "أرسل رسالة أو {'@'}{agentName}",
-  'mindmate.collabInputHint':
-    "الرسائل العادية تكون مرئية فقط للمعلمين؛ {'@'}MindMate سوف يقوم بتشغيل ردود الذكاء الاصطناعي (نفس سياق المحادثة)",
+  'mindmate.collabInputPlaceholderSeminar': 'أرسل رسالة أو {\'@\'}{agentName}',
+  'mindmate.collabInputHint': 'الرسائل العادية تكون مرئية فقط للمعلمين؛ {\'@\'}MindMate سوف يقوم بتشغيل ردود الذكاء الاصطناعي (نفس سياق المحادثة)',
   'mindmate.collabSharedPanelTitle': 'انضم إلى جمعية التدريس والبحث',
-  'mindmate.collabSharedCodeHint':
-    'أدخل رمز الدعوة (xxx-xxx) للانضمام إلى ندوة MindMate الخاصة بالطرف الآخر.',
+  'mindmate.collabSharedCodeHint': 'أدخل رمز الدعوة (xxx-xxx) للانضمام إلى ندوة MindMate الخاصة بالطرف الآخر.',
   'mindmate.collabStartOrg': 'إنشاء غرفة داخل الحرم الجامعي',
   'mindmate.collabStartNetwork': 'بدء ومشاركة رموز الدعوة',
-  'mindmate.collabJoinByCode':
-    'أدخل رمز الدعوة المكون من 6 أرقام للانضمام إلى غرفة MindMate المشتركة.',
+  'mindmate.collabJoinByCode': 'أدخل رمز الدعوة المكون من 6 أرقام للانضمام إلى غرفة MindMate المشتركة.',
   'mindmate.collabParticipants': 'الناس على الانترنت',
   'mindmate.collabNoOrgSessions': 'لا توجد حاليا أي غرف نشطة في الحرم الجامعي',
   'mindmate.collabStarted': 'تم إنشاء غرفة التعاون',
@@ -389,8 +338,7 @@ export default {
   'mindmate.collabRoomClosing': 'المذيع يختتم الندوة...',
   'mindmate.collabConnectionDenied': 'غير قادر على الاتصال بهذه الندوة.',
   'mindmate.collabConnectionAuthFailed': 'انتهت صلاحية تسجيل الدخول، يرجى تسجيل الدخول مرة أخرى.',
-  'mindmate.collabConnectionLimit':
-    'اتصالات كثيرة جدًا. الرجاء إغلاق علامات التبويب الأخرى والمحاولة مرة أخرى.',
+  'mindmate.collabConnectionLimit': 'اتصالات كثيرة جدًا. الرجاء إغلاق علامات التبويب الأخرى والمحاولة مرة أخرى.',
   'mindmate.collabDuplicateTab': 'هذه الندوة مفتوحة في علامة تبويب أخرى',
   'mindmate.collabStreamAborted': 'تمت مقاطعة الرد',
   'mindmate.collabMindmateResponding': 'يتم الرد على MindMate، يرجى الانتظار.',
@@ -404,8 +352,7 @@ export default {
   'mindmate.collabConnectionLost': 'تم قطع الاتصال بالندوة',
   'mindmate.collabConnectionClosed': 'تم إغلاق الاتصال',
   'mindmate.collabConnectionClosedReason': 'تم إغلاق اتصال الندوة: {reason}',
-  'mindmate.collabReconnectFailed':
-    'تعذر إعادة الاتصال بالندوة، يرجى تحديث الصفحة والمحاولة مرة أخرى',
+  'mindmate.collabReconnectFailed': 'تعذر إعادة الاتصال بالندوة، يرجى تحديث الصفحة والمحاولة مرة أخرى',
   'mindmate.collabErrorRoomClosed': 'انتهت الندوة ولم يتم إرسال الرسالة',
   'mindmate.collabErrorRateLimit': 'تم الإرسال بسرعة كبيرة، يرجى المحاولة مرة أخرى لاحقًا',
   'mindmate.collabErrorContentTooLong': 'الرسالة طويلة جدًا، يرجى اختصارها والمحاولة مرة أخرى.',
@@ -430,12 +377,10 @@ export default {
   'mindmate.collabSavedRenamed': 'إعادة تسميته',
   'mindmate.collabSavedRenameFailed': 'فشلت عملية إعادة التسمية، يرجى المحاولة مرة أخرى لاحقًا',
   'mindmate.collabSavedDeleteTitle': 'حذف الندوة',
-  'mindmate.collabSavedDeleteConfirm':
-    'هل أنت متأكد أنك تريد حذف هذه الندوة؟ لا يمكن التراجع عن هذا الإجراء.',
+  'mindmate.collabSavedDeleteConfirm': 'هل أنت متأكد أنك تريد حذف هذه الندوة؟ لا يمكن التراجع عن هذا الإجراء.',
   'mindmate.collabSavedDeleted': 'تم الحذف',
   'mindmate.collabSavedDeleteFailed': 'فشل الحذف، يرجى المحاولة مرة أخرى في وقت لاحق',
-  'mindmate.collabSavedPinFailed':
-    'غير قادر على تحديث رقم التعريف الشخصي، يرجى المحاولة مرة أخرى لاحقًا.',
+  'mindmate.collabSavedPinFailed': 'غير قادر على تحديث رقم التعريف الشخصي، يرجى المحاولة مرة أخرى لاحقًا.',
   'mindmate.dmDrawerTitle': 'رسالة خاصة',
   'mindmate.dmDrawerPlaceholder': 'أدخل الرسالة...',
   'mindmate.dmSendFailed': 'فشل إرسال الرسالة',
@@ -444,8 +389,7 @@ export default {
   'mindmate.home.modeSeminar': 'مناقشة الدردشة الجماعية',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.home.seminarDemoShortLabel': 'Demo',
-  'mindmate.seminarDemo.readonly':
-    'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'أدخل موضوع الندوة',
   'mindmate.home.seminarSuggestLabel': 'يمكنك البدء بهذه الطريقة:',
   'mindmate.home.seminarSuggestStart': 'البدء في التدريس والبحث داخل الحرم الجامعي',
@@ -471,10 +415,8 @@ export default {
   'mindmate.home.brief.participants': 'مشاركون',
   'mindmate.home.brief.visibilityOrg': 'التدريس والبحث داخل الحرم الجامعي',
   'mindmate.home.brief.visibilityNetwork': 'التدريس والبحث بين المدارس',
-  'mindmate.home.brief.orgHint':
-    'لا يحتاج أعضاء المدرسة إلى الموافقة. بمجرد تشغيلها، ستظهر مباشرة في تدريس التاريخ والبحث الخاص بكل منهما.',
-  'mindmate.home.brief.networkHint':
-    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint': 'لا يحتاج أعضاء المدرسة إلى الموافقة. بمجرد تشغيلها، ستظهر مباشرة في تدريس التاريخ والبحث الخاص بكل منهما.',
+  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'لم يتم تعيين الدور بعد',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'لا يوجد أشخاص مطابقون',
@@ -493,22 +435,16 @@ export default {
   'mindmate.home.brief.orgSearch': 'منظمة البحث',
   'mindmate.home.brief.orgSelectAll': 'حدد الكل',
   'mindmate.home.brief.orgClearAll': 'واضح',
-  'mindmate.home.brief.orgInviteHint':
-    'قم بفحص المنظمات الأخرى وحدد مربع دعوة المعلم، وانضم بعد موافقة الطرف الآخر.',
-  'mindmate.home.brief.orgListEmpty':
-    'لا توجد مؤسسات حاليًا لتصفيتها، يرجى المحاولة مرة أخرى لاحقًا.',
-  'mindmate.home.brief.phoneInviteHint':
-    'أدخل رقم الهاتف المحمول المسجل للطرف الآخر للبحث عن الدعوة والتحقق منها. يوافق الطرف الآخر على الانضمام.',
-  'mindmate.home.brief.inviteCodeHint':
-    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.orgInviteHint': 'قم بفحص المنظمات الأخرى وحدد مربع دعوة المعلم، وانضم بعد موافقة الطرف الآخر.',
+  'mindmate.home.brief.orgListEmpty': 'لا توجد مؤسسات حاليًا لتصفيتها، يرجى المحاولة مرة أخرى لاحقًا.',
+  'mindmate.home.brief.phoneInviteHint': 'أدخل رقم الهاتف المحمول المسجل للطرف الآخر للبحث عن الدعوة والتحقق منها. يوافق الطرف الآخر على الانضمام.',
+  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'إنشاء رمز الدعوة',
   'mindmate.home.brief.inviteCodeRefresh': 'تغيير واحد آخر',
   'mindmate.home.brief.inviteCopyMessage': 'انسخ نص الدعوة',
-  'mindmate.home.brief.inviteShareText':
-    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'تم نسخ نص الدعوة',
-  'mindmate.home.brief.inviteCodeAfterStart':
-    'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'حدد الأعضاء',
   'mindmate.home.brief.memberSelected': '{count} selected',
   'mindmate.home.brief.memberSelectedEmpty': 'حدد الأعضاء الذين تريد دعوتهم من اليسار',
@@ -525,8 +461,7 @@ export default {
   'mindmate.home.brief.roleAssign': 'تعيين الدور',
   'mindmate.home.brief.role.leader': 'قائد الفريق',
   'mindmate.home.brief.transferLeaderTitle': 'نقل قائد الفريق',
-  'mindmate.home.brief.transferLeaderConfirm':
-    'هل تريد تأكيد نقل قائد الفريق إلى "{name}"؟ بعد النقل، ستفقد حقوق إنهاء الندوات وتغيير الأدوار وإزالة الأعضاء.',
+  'mindmate.home.brief.transferLeaderConfirm': 'هل تريد تأكيد نقل قائد الفريق إلى "{name}"؟ بعد النقل، ستفقد حقوق إنهاء الندوات وتغيير الأدوار وإزالة الأعضاء.',
   'mindmate.home.brief.role.leadPrep': 'الشخص الاحتياطي الرئيسي',
   'mindmate.home.brief.role.coPrep': 'مؤيد',
   'mindmate.home.brief.role.expert': 'خبير',
@@ -541,8 +476,7 @@ export default {
   'mindmate.home.brief.resources': 'إعداد الموارد',
   'mindmate.home.brief.optional': 'خياري',
   'mindmate.home.brief.more': 'المزيد من الإعدادات',
-  'mindmate.home.brief.resourceHint':
-    'يمكنك تحميل المستندات أو الصور مثل المواد التعليمية والمواد النظرية ومواد الحالة وما إلى ذلك.',
+  'mindmate.home.brief.resourceHint': 'يمكنك تحميل المستندات أو الصور مثل المواد التعليمية والمواد النظرية ومواد الحالة وما إلى ذلك.',
   'mindmate.home.brief.upload': 'تحميل الملفات',
   'mindmate.home.brief.skipResources': 'لم يتم التحميل بعد',
   'mindmate.home.brief.open': 'البدء في التدريس والبحث',
@@ -551,13 +485,11 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'يرجى ملء أولا: {parts}',
   'mindmate.home.memberDialogTitle': 'اختيار المعلمين المشاركين',
-  'mindmate.home.memberDialogHint':
-    'بعد اختيار الزملاء، قم بتشكيل مجموعة تعليمية وبحثية وادعهم للمشاركة في هذه الندوة داخل الحرم الجامعي.',
+  'mindmate.home.memberDialogHint': 'بعد اختيار الزملاء، قم بتشكيل مجموعة تعليمية وبحثية وادعهم للمشاركة في هذه الندوة داخل الحرم الجامعي.',
   'mindmate.home.memberDialogConfirm': 'تشكيل مجموعة تعليمية وبحثية',
   'mindmate.home.memberDialogEmpty': 'لا يوجد زملاء لدعوتهم',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint':
-    'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'اضف إليه',
   'mindmate.home.groupInfo': 'معلومات المجموعة',
   'mindmate.taskPane.members': 'عضو',
@@ -568,8 +500,7 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'أعضاء البحث',
   'mindmate.highlights.title': 'جوهر المجموعة',
-  'mindmate.highlights.hint':
-    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'لا يوجد جوهر المجموعة بعد',
   'mindmate.highlights.pin': 'تعيين كجوهر',
   'mindmate.highlights.added': 'انضم بالفعل إلى جوهر المجموعة',
@@ -579,8 +510,7 @@ export default {
   'mindmate.highlights.filterMine': 'قمت بتعيين {n}',
   'mindmate.highlights.locate': 'تحديد موقع الدردشة',
   'mindmate.highlights.createdBy': 'تم الإنشاء من · {name}',
-  'mindmate.highlights.removeHint':
-    'يمكن فقط لأصحاب المجموعة ومسؤولي التدريس والبحث إزالة الرسائل الأساسية',
+  'mindmate.highlights.removeHint': 'يمكن فقط لأصحاب المجموعة ومسؤولي التدريس والبحث إزالة الرسائل الأساسية',
   'mindmate.highlights.noticeSetOwn': 'لقد تم تعيين رسالتك كرسالة مميزة',
   'mindmate.highlights.noticeSetOther': 'تم تعيين رسالة {name} كرسالة مميزة',
   'mindmate.highlights.noticeCancelOwn': 'لقد تم إلغاء رسالتك المميزة.',
@@ -595,15 +525,13 @@ export default {
   'mindmate.home.renameSeminarSaved': 'تم تحديث اسم جمعية التدريس والبحث',
   'mindmate.home.renameSeminarFailed': 'غير قادر على تحديث اسم الندوة التعليمية',
   'mindmate.home.inviteDialogTitle': 'دعوة للانضمام إلى الندوة',
-  'mindmate.home.inviteDialogHint':
-    'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'انسخ رابط الدعوة',
   'mindmate.home.inviteCopyCode': 'انسخ رمز الدعوة',
   'mindmate.home.inviteCopied': 'تم نسخ رابط الدعوة',
   'mindmate.home.inviteCodeCopied': 'تم نسخ رمز الدعوة',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint':
-    'قم بتحميل المواد الأساسية التي تمت مشاركتها لهذه الندوة حتى يتمكن جميع من في الغرفة من رؤيتها.',
+  'mindmate.folder.hint': 'قم بتحميل المواد الأساسية التي تمت مشاركتها لهذه الندوة حتى يتمكن جميع من في الغرفة من رؤيتها.',
   'mindmate.folder.upload': 'تحميل الملفات',
   'mindmate.folder.uploaded': 'تمت إضافة الموارد المشتركة',
   'mindmate.shelf.archive': 'أرشيف',
@@ -619,10 +547,8 @@ export default {
   'mindmate.shelf.noticeRemovedOther': 'قام {name} بإزالة "{title}" من المنتج',
   'mindmate.shelf.noticeRemovedResourceOwn': 'لقد قمت بإزالة "{title}" من المورد',
   'mindmate.shelf.noticeRemovedResourceOther': 'قام {name} بإزالة "{title}" من المورد',
-  'mindmate.seminar.spectatorLead':
-    'أنت تلاحظ وتتعلم. يمكنك مشاهدة المناقشات وفتح المواد وحفظ صور الآخرين على لوحتك القماشية.',
-  'mindmate.seminar.spectatorLimit':
-    'لا يمكن التحدث أو الرد أو التحميل أو التنزيل أو الاقتباس أو الدعوة.',
+  'mindmate.seminar.spectatorLead': 'أنت تلاحظ وتتعلم. يمكنك مشاهدة المناقشات وفتح المواد وحفظ صور الآخرين على لوحتك القماشية.',
+  'mindmate.seminar.spectatorLimit': 'لا يمكن التحدث أو الرد أو التحميل أو التنزيل أو الاقتباس أو الدعوة.',
   'mindmate.seminar.spectatorFiles': 'يمكن فتحه للعرض، لكن لا يمكن تنزيله أو تعديله.',
   'mindmate.highlights.export': 'يشارك',
   'mindmate.highlights.exportAll': 'مشاركة الكل',
@@ -662,12 +588,10 @@ export default {
   'mindmate.artifacts.diagramFallback': 'الرسم البياني MindGraph',
   'mindmate.docViewer.title': 'معاينة الوثيقة',
   'mindmate.docViewer.download': 'تحميل',
-  'mindmate.docViewer.unsupported':
-    'لا يدعم تنسيق الملف هذا حاليًا المعاينة عبر الإنترنت، يرجى تنزيله وعرضه.',
+  'mindmate.docViewer.unsupported': 'لا يدعم تنسيق الملف هذا حاليًا المعاينة عبر الإنترنت، يرجى تنزيله وعرضه.',
   'mindmate.docViewer.loadFailed': 'غير قادر على فتح الملف',
   'mindmate.docViewer.converting': 'تحويل المستند للقراءة...',
-  'mindmate.docViewer.convertFailed':
-    'فشل تحويل المستند، يرجى المحاولة مرة أخرى لاحقًا أو تنزيله وعرضه',
+  'mindmate.docViewer.convertFailed': 'فشل تحويل المستند، يرجى المحاولة مرة أخرى لاحقًا أو تنزيله وعرضه',
   'mindmate.docViewer.cite': 'يقتبس',
   'mindmate.docViewer.cited': 'تمت إضافة مربع الإدخال وسيتم تضمينه عند الإرسال.',
   'mindmate.docViewer.fullscreen': 'ملء الشاشة',
@@ -679,12 +603,10 @@ export default {
   'mindmate.folder.pin': 'دبوس إلى الأعلى',
   'mindmate.folder.unpin': 'إزالة التثبيت',
   'mindmate.folder.delete': 'يمسح',
-  'mindmate.folder.deleteConfirm':
-    'هل أنت متأكد أنك تريد حذف "{name}"؟ ولا يمكن استعادتها بعد الحذف.',
+  'mindmate.folder.deleteConfirm': 'هل أنت متأكد أنك تريد حذف "{name}"؟ ولا يمكن استعادتها بعد الحذف.',
   'mindmate.composer.more': 'أكثر',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint':
-    'أدخل التعليمات لإنشاء خريطة ذهنية، مثل: المقارنة مع مخطط فقاعي مزدوج...',
+  'mindmate.composer.mindgraphHint': 'أدخل التعليمات لإنشاء خريطة ذهنية، مثل: المقارنة مع مخطط فقاعي مزدوج...',
   'mindmate.composer.mindmateTagHint': 'سيتم إرسال الرسالة التالية إلى MindMate',
   'mindmate.composer.voice': 'سجل المقابلة',
   'mindmate.composer.voiceMessage': 'عقد للتحدث',
@@ -697,8 +619,7 @@ export default {
   'mindmate.composer.voiceFailed': 'غير قادر على استخدام الميكروفون',
   'mindmate.faceChat.title': 'قم بتسجيل التدريس والبحث وجهاً لوجه دون الاتصال بالإنترنت',
   'mindmate.faceChat.subtitle': 'تحديد الزملاء المتحدثين وتبادل سجلات المقابلة',
-  'mindmate.faceChat.scenes':
-    'مناسبة لاجتماعات مجموعات التدريس والبحث، وندوات إعداد الدروس، والاستماع للمحاضرات وتقييمها',
+  'mindmate.faceChat.scenes': 'مناسبة لاجتماعات مجموعات التدريس والبحث، وندوات إعداد الدروس، والاستماع للمحاضرات وتقييمها',
   'mindmate.faceChat.start': 'ابدأ التسجيل',
   'mindmate.faceChat.generate': 'إنشاء ملخص',
   'mindmate.faceChat.saveFailed': 'غير قادر على حفظ سجل المقابلة',
@@ -793,16 +714,14 @@ export default {
   'mindmate.summary.collapse': 'يغلق',
   'mindmate.summary.share': 'شارك كصورة',
   'mindmate.summary.kept': 'تركت بالفعل على هذا الجهاز',
-  'mindmate.summary.editHint':
-    'يمكن تغيير كل عمود بعد الإنشاء. لن تظهر الأعمدة الفارغة في الدقائق الصادرة.',
+  'mindmate.summary.editHint': 'يمكن تغيير كل عمود بعد الإنشاء. لن تظهر الأعمدة الفارغة في الدقائق الصادرة.',
   'mindmate.summary.pickHint': 'حدد نطاق الرسائل المراد تضمينها في المحضر',
   'mindmate.summary.allHint': 'تلخيص جميع الرسائل في هذه المحادثة',
   'mindmate.summary.sinceHint': 'فقط الرسائل الجديدة المجمعة منذ إصدار اللحظة الأخيرة',
   'mindmate.summary.highlightsHint': 'تم وضع علامة على الرسائل المجمعة فقط على أنها ضرورية',
   'mindmate.summary.partHint': 'حدد الرسائل التي تريد تضمينها يدويًا',
   'mindmate.summary.previewTitle': 'معاينة الدقائق',
-  'mindmate.summary.previewHint':
-    'يمكن النقر فوق كل عمود لتحريره، ثم اختيار الوجهة بعد إجراء التغييرات.',
+  'mindmate.summary.previewHint': 'يمكن النقر فوق كل عمود لتحريره، ثم اختيار الوجهة بعد إجراء التغييرات.',
   'mindmate.summary.covered': 'وقت التغطية',
   'mindmate.summary.range': 'نِطَاق',
   'mindmate.summary.edit': 'يحرر',
@@ -825,14 +744,12 @@ export default {
   'mindmate.summary.host': 'يستضيف',
   'mindmate.summary.shareShort': 'يشارك',
   'mindmate.summary.export': 'يصدّر',
-  'mindmate.summary.prompt':
-    'يرجى كتابة ملخص للمحادثة بناءً على ملاحظات المناقشة أدناه، بما في ذلك الاستنتاجات والخلافات والمهام. يتم إخراج النص الملخص فقط.',
+  'mindmate.summary.prompt': 'يرجى كتابة ملخص للمحادثة بناءً على ملاحظات المناقشة أدناه، بما في ذلك الاستنتاجات والخلافات والمهام. يتم إخراج النص الملخص فقط.',
   'mindmate.composer.summary': 'ملخص المحادثة',
   'mindmate.composer.mindgraphPrompt': 'يرجى تنظيم هذه المناقشة في خريطة ذهنية.',
   'mindmate.composer.summaryPrompt': 'يرجى تلخيص البحث حتى الآن: الاستنتاجات والاختلافات والمهام.',
   'mindmate.composer.trace': 'تحليل تتبع التعاون',
-  'mindmate.composer.tracePrompt':
-    'يرجى إجراء تحليل تتبع تعاوني استنادًا إلى المناقشة التي تمت حتى الآن: ضع علامة على ما شاركه الجميع، وأين توجد الاختلافات، والتفاهمات التي تم بناؤها معًا، والقضايا التي لم يتم حلها بعد.',
+  'mindmate.composer.tracePrompt': 'يرجى إجراء تحليل تتبع تعاوني استنادًا إلى المناقشة التي تمت حتى الآن: ضع علامة على ما شاركه الجميع، وأين توجد الاختلافات، والتفاهمات التي تم بناؤها معًا، والقضايا التي لم يتم حلها بعد.',
   'mindmate.composer.agents': 'عامل',
   'mindmate.composer.plugins': 'البرنامج المساعد',
   'mindmate.group.membersAdded': 'مدعو للانضمام إلى الندوة',
@@ -851,16 +768,14 @@ export default {
   'nodePalette.error.couldNotGenerateBranches': 'فشل في إنشاء الفرع',
   'nodePalette.error.createDiagramFirst': 'الرجاء إنشاء رمز أولا',
   'nodePalette.error.enterTopicText': 'الرجاء إدخال النص لعقدة الموضوع',
-  'nodePalette.error.replacePlaceholder':
-    'الرجاء إدخال سمة حقيقية لاستبدال نص العنصر النائب الافتراضي',
+  'nodePalette.error.replacePlaceholder': 'الرجاء إدخال سمة حقيقية لاستبدال نص العنصر النائب الافتراضي',
   'nodePalette.fallbackTopicA': 'الموضوع أ',
   'nodePalette.fallbackTopicB': 'الموضوع ب',
   'nodePalette.finish': 'ينهي',
   'nodePalette.generatingIdeas': 'توليد الأفكار...',
   'nodePalette.generatingProgress': 'جارٍ الإنشاء... تم استلام {count}',
   'nodePalette.helpDimension': 'يمكن تحديد بُعد واحد فقط، انقر على "التالي" للمتابعة.',
-  'nodePalette.helpFinish':
-    'انقر لتحديد العقدة. بعد اكتمال التحديد، انقر فوق "إنهاء" أدناه لإضافته إلى الأيقونة.',
+  'nodePalette.helpFinish': 'انقر لتحديد العقدة. بعد اكتمال التحديد، انقر فوق "إنهاء" أدناه لإضافته إلى الأيقونة.',
   'nodePalette.helpNext': 'حدد العقدة وانقر على "التالي" لإنشاء عقدة المرحلة التالية.',
   'nodePalette.history.replaceAddNodes': 'استبدال/إضافة العقد',
   'nodePalette.loadMore': 'تحميل المزيد',

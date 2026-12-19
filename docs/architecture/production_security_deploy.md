@@ -8,16 +8,19 @@ Use this when rolling hardened MindGraph to **www.mindspringedu.com** (or any TL
 
 | Variable | When required |
 |----------|----------------|
-| `BAYI_DECRYPTION_KEY` | `AUTH_MODE=bayi`. Must be the value issued by 小致 for `/loginByXz` (do not generate a replacement). `BAYI_PASSKEY` is removed; delete it from `.env`. |
+| `BAYI_DECRYPTION_KEY` | Required when Bayi jumps are enabled. Must be the value issued by 小致 for `/loginByXz` (do not generate a replacement). Leave empty to keep the Bayi adapter off. A leftover `CHANGE-ME` value fails production startup. `BAYI_PASSKEY` is removed; delete it from `.env`. |
+| `YANNAN_USERINFO_URL` | Required when 雁南小学 jumps are enabled. HTTPS user-info API. Leave empty to keep that adapter listed as not ready. Match `YANNAN_USERINFO_METHOD` and `YANNAN_USERINFO_TOKEN_MODE` to the school's reply. |
+| `AUTH_MODE` | **Removed.** JWT authentication is always on. Delete leftover `AUTH_MODE`, `ENTERPRISE_DEFAULT_ORG_CODE`, `ENTERPRISE_DEFAULT_USER_PHONE`, and `ENTERPRISE_MODE_PUBLIC_ACK` from `.env`. A leftover value is ignored (startup warning). |
 | `DEVICE_REGISTRATION_SECRET` | `FEATURE_SMART_RESPONSE=True` |
 | `FEATURE_WECHAT_LOGIN` | `True` on production only (WeChat Open Platform: one callback domain). Defaults off. |
 | `FEATURE_DINGTALK_LOGIN` | `True` on production when school DingTalk QR is needed. Defaults off. |
 | `FEATURE_OAUTH_LOGIN` | **Removed.** Delete from `.env`. A leftover value is ignored (startup warning); it does not enable QR login. |
 | `WECHAT_OAUTH_APP_ID` + `WECHAT_OAUTH_APP_SECRET` | Required when `FEATURE_WECHAT_LOGIN=True`; both empty leaves WeChat off; one-sided pair aborts startup |
-| `EXTERNAL_BASE_URL` | HTTPS public origin for OAuth callbacks and Alipay `return_url` (warns if unset while WeChat or DingTalk OAuth is on) |
+| `EXTERNAL_BASE_URL` | HTTPS public origin for OAuth callbacks and Alipay `return_url` (warns if unset while WeChat or DingTalk OAuth is on). School hosts keep their own temp-image, PWA, and session origin; WeChat still callbacks here, then hands the session back to the school host. |
+| `SCHOOL_DNS_AUTO` | `true` on production so 组织管理 → 其他设置 creates a DNSPod CNAME `{slug}.mindspringedu.com` → `www`. Leave unset on local and test. The CAM key is `TENCENT_SMS_SECRET_*` unless `DNSPOD_SECRET_*` is set. NPM must already have a `*.mindspringedu.com` Proxy Host. When `ALLOWED_HOSTS` is set, the app also accepts `*.mindspringedu.com`. COS CORS and the lesson CDN must allow `https://*.mindspringedu.com`. |
+| `MAIL_TYPE` + `MAIL_DEFAULT_SEND_FROM` + `RESEND_API_URL` + `RESEND_API_KEY` | Required for canvas share-invite email. Login and register codes still use Tencent SES. |
 | `COLLAB_WS_ALLOWED_ORIGINS` | When non-empty, cookie-authenticated WebSocket upgrades accept an HTTPS `Origin` whose host equals this request's `Host` (so `bayi` and `test` work without being listed; the proxy must keep `Host $host`), plus `https://www.mindspringedu.com` and the legacy `https://mg.mindspringedu.com`. The list does not have to name those hosts. `X-Forwarded-Host` is not an allow signal. Plain `http` on a public host stays rejected. Leave unset to keep the check off. |
 | `ALIPAY_APP_ID` + `ALIPAY_NOTIFY_BASE_URL` + merchant keys | Required when `FEATURE_MARKETS=True` or `FEATURE_THINKING_COINS=True`. Live checkout also requires `ALIPAY_SELLER_ID` unless the app certificate supplies the merchant PID. See [Alipay rollout and reconciliation](alipay_operations.md). |
-| `ENTERPRISE_MODE_PUBLIC_ACK=I_UNDERSTAND_PUBLIC_EXPOSURE_RISK` | `AUTH_MODE=enterprise` |
 
 Do **not** copy `CHANGE-ME-before-production` from `env.example`.
 

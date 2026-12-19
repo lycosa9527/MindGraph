@@ -1,15 +1,23 @@
 /**
  * Bind My library catalog state to card actions for the page shell.
  */
-import { onUnmounted } from 'vue'
+import { computed, onUnmounted } from 'vue'
 
 import { SEMINAR_LIBRARY_KINDS } from '@/composables/sidebar/librarySeminarPresentation'
 import { DIAGRAM_SHEET_KINDS } from '@/composables/sidebar/myResourceLibrary'
 import { useMyResourceLibraryActions } from '@/composables/sidebar/useMyResourceLibraryActions'
 import { useMyResourceLibraryCatalog } from '@/composables/sidebar/useMyResourceLibraryCatalog'
+import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
 
 export function useMyResourceLibraryPage() {
   const catalog = useMyResourceLibraryCatalog()
+  const savedDiagramsStore = useSavedDiagramsStore()
+  const conversationFolderOptions = computed(() =>
+    (catalog.conversationFolders.value?.folders ?? []).map((folder) => ({
+      id: folder.id,
+      name: folder.name,
+    }))
+  )
   const actions = useMyResourceLibraryActions({
     conversationsData: catalog.conversationsData,
     seminars: catalog.seminars,
@@ -50,6 +58,19 @@ export function useMyResourceLibraryPage() {
     cardIconLabel: catalog.cardIconLabel,
     canManage: catalog.canManage,
     canCopyDiagram: catalog.canCopyDiagram,
+    diagramMenuList: catalog.diagramMenuList,
+    conversationFiled: catalog.conversationFiled,
+    conversationFolderOptions,
+    diagramFolders: computed(() => savedDiagramsStore.folders),
+    sheets: catalog.sheets,
+    sheetsLoading: catalog.sheetsLoading,
+    sheetsLoadFailed: catalog.sheetsLoadFailed,
+    seminarsLoadFailed: catalog.seminarsLoadFailed,
+    diagramsLoadFailed: catalog.diagramsLoadFailed,
+    conversationsLoadFailed: catalog.conversationsLoadFailed,
+    conversationFoldersLoadFailed: catalog.conversationFoldersLoadFailed,
+    diagramFoldersLoadFailed: catalog.diagramFoldersLoadFailed,
+    removeSheet: catalog.removeSheet,
     viewerTitle: actions.viewerTitle,
     viewerFormat: actions.viewerFormat,
     viewerBlob: actions.viewerBlob,

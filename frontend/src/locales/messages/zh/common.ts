@@ -87,6 +87,7 @@ export default {
   'meta.pageTitle.admin': '管理面板',
   'meta.pageTitle.auth': '登录',
   'meta.pageTitle.canvas': '画布',
+  'meta.pageTitle.diagramShare': '打开分享',
   'meta.pageTitle.training': '校本培训',
   'meta.pageTitle.dashboardLogin': '仪表盘登录',
   'meta.pageTitle.default': '迈特教研',

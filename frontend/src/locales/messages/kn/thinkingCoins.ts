@@ -26,16 +26,13 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.personalTab': 'ವೈಯಕ್ತಿಕ ಆವೃತ್ತಿ',
   'thinkingCoins.schoolTab': 'ಶಾಲಾ ಆವೃತ್ತಿ',
   'thinkingCoins.personal.headline': 'Buy thinking coins',
-  'thinkingCoins.personal.lead':
-    'The personal edition sells thinking coins for AI use. After payment they land in your balance and can be used with check-in and task rewards.',
+  'thinkingCoins.personal.lead': 'The personal edition sells thinking coins for AI use. After payment they land in your balance and can be used with check-in and task rewards.',
   'thinkingCoins.personal.toastPaid': 'Payment received. Thinking coins are in your balance.',
   'thinkingCoins.personal.toastPending': 'Finish the payment in Alipay.',
   'thinkingCoins.personal.toastClosed': 'This order is closed.',
   'thinkingCoins.personal.toastFailed': 'Payment did not go through. Try again.',
-  'thinkingCoins.personal.persist':
-    'Purchased coins stay in your balance. They do not expire at midnight. Check-in rewards still expire the same day.',
-  'thinkingCoins.personal.payWith':
-    'Choose Alipay to open the checkout page. After payment you return here and the balance updates.',
+  'thinkingCoins.personal.persist': 'Purchased coins stay in your balance. They do not expire at midnight. Check-in rewards still expire the same day.',
+  'thinkingCoins.personal.payWith': 'Choose Alipay to open the checkout page. After payment you return here and the balance updates.',
   'thinkingCoins.personal.methodLabel': 'Payment method',
   'thinkingCoins.personal.alipay': 'Alipay',
   'thinkingCoins.personal.wechat': 'WeChat Pay',
@@ -56,8 +53,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.casePendingHint': 'ಶೀಘ್ರದಲ್ಲೇ ತೆರೆಯಲಾಗುತ್ತಿದೆ',
   'thinkingCoins.schoolInfo': 'ಶಾಲೆಯ ಆವೃತ್ತಿಯ ಯೋಜನೆಯ ಬಗ್ಗೆ ತಿಳಿಯಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ಶಾಲೆಯ ನಿರ್ವಾಹಕರನ್ನು ಸಂಪರ್ಕಿಸಿ',
   'thinkingCoins.school.headline': 'AI ಸಶಕ್ತ ಚಿಂತನೆ·ಶಾಲಾ ಆಧಾರಿತ ಪರಿಹಾರಗಳು',
-  'thinkingCoins.school.description':
-    'ದೊಡ್ಡ ಪ್ರಮಾಣದ ಬ್ರ್ಯಾಂಡ್ ಕಟ್ಟಡ ಮತ್ತು ಡೇಟಾ ಸುರಕ್ಷತೆ ಅಗತ್ಯಗಳನ್ನು ಪೂರೈಸಲು ಶಾಲೆಗಳು ಮತ್ತು ಶಿಕ್ಷಣ ಸಂಸ್ಥೆಗಳಿಗೆ ಖಾಸಗೀಕರಣದ ನಿಯೋಜನೆ, ವಿಶೇಷ ಗ್ರಾಹಕೀಕರಣ ಮತ್ತು ಸಮಗ್ರ ಕಾರ್ಯಾಚರಣೆ ಮತ್ತು ನಿರ್ವಹಣೆ ಬೆಂಬಲವನ್ನು ಒದಗಿಸಿ.',
+  'thinkingCoins.school.description': 'ದೊಡ್ಡ ಪ್ರಮಾಣದ ಬ್ರ್ಯಾಂಡ್ ಕಟ್ಟಡ ಮತ್ತು ಡೇಟಾ ಸುರಕ್ಷತೆ ಅಗತ್ಯಗಳನ್ನು ಪೂರೈಸಲು ಶಾಲೆಗಳು ಮತ್ತು ಶಿಕ್ಷಣ ಸಂಸ್ಥೆಗಳಿಗೆ ಖಾಸಗೀಕರಣದ ನಿಯೋಜನೆ, ವಿಶೇಷ ಗ್ರಾಹಕೀಕರಣ ಮತ್ತು ಸಮಗ್ರ ಕಾರ್ಯಾಚರಣೆ ಮತ್ತು ನಿರ್ವಹಣೆ ಬೆಂಬಲವನ್ನು ಒದಗಿಸಿ.',
   'thinkingCoins.school.feature.accountManager': 'ಮೀಸಲಾದ ಖಾತೆ ವ್ಯವಸ್ಥಾಪಕ',
   'thinkingCoins.school.feature.accountManagerDesc': '1 ರಿಂದ 1 ಸಮಾಲೋಚನೆ ಮತ್ತು ಡಾಕಿಂಗ್',
   'thinkingCoins.school.feature.privateDeploy': 'ಖಾಸಗಿ ನಿಯೋಜನೆ',
@@ -66,8 +62,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.school.feature.customizationDesc': 'ಬೇಡಿಕೆಯ ಮೇಲೆ ಹೊಂದಿಕೊಳ್ಳುವ ಸಂರಚನೆ',
   'thinkingCoins.school.feature.opsSupport': 'ಸಮಗ್ರ ಕಾರ್ಯಾಚರಣೆ ಮತ್ತು ನಿರ್ವಹಣೆ ಬೆಂಬಲ',
   'thinkingCoins.school.feature.opsSupportDesc': '7 × 24 ಗಂಟೆಗಳ ಗ್ಯಾರಂಟಿ',
-  'thinkingCoins.school.consultTitle':
-    'ಸಮಾಲೋಚನೆಗಾಗಿ ಅಪಾಯಿಂಟ್ಮೆಂಟ್ ಮಾಡಿ ಮತ್ತು ನಾವು ನಿಮ್ಮನ್ನು ಪೂರ್ವಭಾವಿಯಾಗಿ ಸಂಪರ್ಕಿಸುತ್ತೇವೆ',
+  'thinkingCoins.school.consultTitle': 'ಸಮಾಲೋಚನೆಗಾಗಿ ಅಪಾಯಿಂಟ್ಮೆಂಟ್ ಮಾಡಿ ಮತ್ತು ನಾವು ನಿಮ್ಮನ್ನು ಪೂರ್ವಭಾವಿಯಾಗಿ ಸಂಪರ್ಕಿಸುತ್ತೇವೆ',
   'thinkingCoins.school.consultLead': 'Book a consultation, or scan the WeCom card to reach us',
   'thinkingCoins.school.topicsLabel': 'Topic',
   'thinkingCoins.school.topic.school_private': 'School partnership',
@@ -93,12 +88,10 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.school.submitSuccess': 'ಸಲ್ಲಿಕೆ ಯಶಸ್ವಿಯಾಗಿದೆ, ನಾವು ಸಾಧ್ಯವಾದಷ್ಟು ಬೇಗ ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸುತ್ತೇವೆ',
   'thinkingCoins.school.submitFailed': 'ಸಲ್ಲಿಕೆ ವಿಫಲವಾಗಿದೆ, ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
   'thinkingCoins.school.submitRateLimit': 'ತುಂಬಾ ಆಗಾಗ್ಗೆ ಸಲ್ಲಿಸಿ, ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
-  'thinkingCoins.school.submitNotConfigured':
-    'ಸಮಾಲೋಚನೆ ಚಾನಲ್ ಅನ್ನು ಇನ್ನೂ ಕಾನ್ಫಿಗರ್ ಮಾಡಲಾಗಿಲ್ಲ, ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+  'thinkingCoins.school.submitNotConfigured': 'ಸಮಾಲೋಚನೆ ಚಾನಲ್ ಅನ್ನು ಇನ್ನೂ ಕಾನ್ಫಿಗರ್ ಮಾಡಲಾಗಿಲ್ಲ, ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
   'thinkingCoins.school.validationRequired': 'ದಯವಿಟ್ಟು ಅಗತ್ಯವಿರುವ ಎಲ್ಲಾ ಕ್ಷೇತ್ರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ',
   'thinkingCoins.school.validationPhone': 'ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ ಸಂಪರ್ಕ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ',
-  'thinkingCoins.school.validationTooLong':
-    'ವಿಷಯದ ಭಾಗವು ತುಂಬಾ ಉದ್ದವಾಗಿದೆ, ದಯವಿಟ್ಟು ಅದನ್ನು ಕಡಿಮೆ ಮಾಡಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
+  'thinkingCoins.school.validationTooLong': 'ವಿಷಯದ ಭಾಗವು ತುಂಬಾ ಉದ್ದವಾಗಿದೆ, ದಯವಿಟ್ಟು ಅದನ್ನು ಕಡಿಮೆ ಮಾಡಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
   'thinkingCoins.school.validationInvalid': 'ಅಮಾನ್ಯವಾದ ವಿಷಯ, ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
   'thinkingCoins.school.validationTopics': 'Please select at least one topic',
   'thinkingCoins.school.validationNoteRequired': 'Please add a note when choosing Other',
@@ -141,8 +134,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.orders.status.cancelled': 'Cancelled',
   'thinkingCoins.coupon.entry': 'Redeem coupon',
   'thinkingCoins.coupon.title': 'Redeem coupon',
-  'thinkingCoins.coupon.lead':
-    'Enter a code. Coins go to your lasting balance and do not expire at midnight.',
+  'thinkingCoins.coupon.lead': 'Enter a code. Coins go to your lasting balance and do not expire at midnight.',
   'thinkingCoins.coupon.placeholder': 'Enter coupon code',
   'thinkingCoins.coupon.lookup': 'View gift card',
   'thinkingCoins.coupon.previewLead': 'Confirm the gift card below, then redeem to claim it.',
@@ -154,8 +146,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.coupon.errorExpired': 'This coupon has expired',
   'thinkingCoins.coupon.errorVoid': 'This coupon is void',
   'thinkingCoins.coupon.errorForbidden': 'This account cannot redeem coupons',
-  'thinkingCoins.dailyExpiresHint':
-    'ಸೈನ್-ಇನ್ ಬಹುಮಾನಗಳು ಅದೇ ದಿನ ಮಾನ್ಯವಾಗಿರುತ್ತವೆ ಮತ್ತು 24:00 ಕ್ಕೆ ಮರುಹೊಂದಿಸಲಾಗುತ್ತದೆ',
+  'thinkingCoins.dailyExpiresHint': 'ಸೈನ್-ಇನ್ ಬಹುಮಾನಗಳು ಅದೇ ದಿನ ಮಾನ್ಯವಾಗಿರುತ್ತವೆ ಮತ್ತು 24:00 ಕ್ಕೆ ಮರುಹೊಂದಿಸಲಾಗುತ್ತದೆ',
   'thinkingCoins.dailyBalanceRemaining': 'ಇಂದಿನ ಚೆಕ್-ಇನ್ ಉಳಿದಿದೆ {n}',
   'thinkingCoins.admin.tab': 'ಥಾಟ್ ನಾಣ್ಯ',
   'thinkingCoins.admin.hub': 'Thinking coins',
@@ -167,10 +158,8 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.segmentUsers': 'User balances',
   'thinkingCoins.admin.overviewLead': 'Platform figures and trial-user balances.',
   'thinkingCoins.admin.overviewSegmentAria': 'Dashboard and users',
-  'thinkingCoins.admin.dashboardLead':
-    'Paid thinking-coin orders, coin stock, and coupons. Today and this month use Beijing time.',
-  'thinkingCoins.admin.usersLead':
-    'Every trial user: personal trial accounts and members of trial schools (including expired paid schools). Open the ledger for the line items.',
+  'thinkingCoins.admin.dashboardLead': 'Paid thinking-coin orders, coin stock, and coupons. Today and this month use Beijing time.',
+  'thinkingCoins.admin.usersLead': 'Every trial user: personal trial accounts and members of trial schools (including expired paid schools). Open the ledger for the line items.',
   'thinkingCoins.admin.userSearch': 'User, phone, or organization',
   'thinkingCoins.admin.emptyUsers': 'No trial users yet',
   'thinkingCoins.admin.colRecharged': 'Paid',
@@ -212,8 +201,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.navOrders': 'Orders',
   'thinkingCoins.admin.navCoupons': 'Coupon management',
   'thinkingCoins.admin.navConfig': 'Configuration',
-  'thinkingCoins.admin.walletsLead':
-    'Total balance includes the check-in amount for today. That amount clears at Beijing midnight. Purchases and redemptions stay in the lasting balance.',
+  'thinkingCoins.admin.walletsLead': 'Total balance includes the check-in amount for today. That amount clears at Beijing midnight. Purchases and redemptions stay in the lasting balance.',
   'thinkingCoins.admin.ordersLead': 'Filter payment orders by status, user, time, and product.',
   'thinkingCoins.admin.orderFilterAll': 'All',
   'thinkingCoins.admin.orderSearchPlaceholder': 'User, phone, or order number',
@@ -241,8 +229,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.orderPaymentAlipay': 'Alipay',
   'thinkingCoins.admin.orderCopied': 'Copied',
   'thinkingCoins.admin.orderCopyFailed': 'Could not copy',
-  'thinkingCoins.admin.couponsLead':
-    'Create redeem codes, review issued codes, and check redemption history. Redeemed coins go to lasting balance.',
+  'thinkingCoins.admin.couponsLead': 'Create redeem codes, review issued codes, and check redemption history. Redeemed coins go to lasting balance.',
   'thinkingCoins.admin.couponSegmentAria': 'Coupon management views',
   'thinkingCoins.admin.couponSegmentSummary': 'Dashboard',
   'thinkingCoins.admin.couponSegmentIssued': 'Coupons',
@@ -306,13 +293,11 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.consoleSubtitle': 'Quotas, rewards, and spend rules',
   'thinkingCoins.admin.consoleLive': 'Live configuration loaded',
   'thinkingCoins.admin.plansTitle': 'Plan quotas and prices',
-  'thinkingCoins.admin.plansHint':
-    'A listed plan with a price is charged once and credits that many coins. The trial plan is the signup grant and cannot be deleted.',
+  'thinkingCoins.admin.plansHint': 'A listed plan with a price is charged once and credits that many coins. The trial plan is the signup grant and cannot be deleted.',
   'thinkingCoins.admin.addPlan': 'Add plan',
   'thinkingCoins.admin.planName': 'Name',
   'thinkingCoins.admin.planNote': 'Note',
-  'thinkingCoins.admin.planInvalid':
-    'Enter a name for every plan. The trial plan stays at price 0.',
+  'thinkingCoins.admin.planInvalid': 'Enter a name for every plan. The trial plan stays at price 0.',
   'thinkingCoins.admin.price': 'Price',
   'thinkingCoins.admin.coinsUnit': 'Coins',
   'thinkingCoins.admin.listed': 'Listed',
@@ -343,8 +328,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.save': 'ಉಳಿಸಿ',
   'thinkingCoins.admin.signupGrant': 'ಹೊಸ ಬಳಕೆದಾರರಿಗೆ ಉಚಿತ',
   'thinkingCoins.admin.dailyEarnCap': 'ದೈನಂದಿನ ಸ್ವಾಧೀನ ಮಿತಿ',
-  'thinkingCoins.admin.dailyEarnCapHint':
-    '0 ಎಂದರೆ ಯಾವುದೇ ಮಿತಿಯಿಲ್ಲ; ಡೀಫಾಲ್ಟ್ 135 ಎಲ್ಲಾ ದೈನಂದಿನ ಕಾರ್ಯಗಳ ಮೊತ್ತಕ್ಕೆ ಅನುರೂಪವಾಗಿದೆ',
+  'thinkingCoins.admin.dailyEarnCapHint': '0 ಎಂದರೆ ಯಾವುದೇ ಮಿತಿಯಿಲ್ಲ; ಡೀಫಾಲ್ಟ್ 135 ಎಲ್ಲಾ ದೈನಂದಿನ ಕಾರ್ಯಗಳ ಮೊತ್ತಕ್ಕೆ ಅನುರೂಪವಾಗಿದೆ',
   'thinkingCoins.admin.costMindmate': 'MindMate ಏಕ ಬಳಕೆ',
   'thinkingCoins.admin.costDiagram': 'ನಕ್ಷೆ ಉತ್ಪಾದನೆಯ ಬಳಕೆ',
   'thinkingCoins.admin.costCanvas': 'ಕ್ಯಾನ್ವಾಸ್ ಸಹಾಯಕ ಬಳಕೆ',
@@ -379,8 +363,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.plan.unitYear': '/yr',
   'thinkingCoins.plan.packName': 'Coin pack',
   'thinkingCoins.plan.checkin': 'Daily check-in coins',
-  'thinkingCoins.plan.packPersist':
-    'Purchased coins stay in your balance and do not expire at midnight',
+  'thinkingCoins.plan.packPersist': 'Purchased coins stay in your balance and do not expire at midnight',
   'thinkingCoins.plan.priceMonthly': '¥59/ತಿಂಗಳು',
   'thinkingCoins.plan.priceSub': '¥49/ತಿಂಗಳು',
   'thinkingCoins.plan.priceSubNote': 'ಮೂಲ ಬೆಲೆ ¥59/ತಿಂಗಳು, ಮಾಸಿಕ ಚಂದಾದಾರಿಕೆಯು ¥10 ಉಳಿಸುತ್ತದೆ',

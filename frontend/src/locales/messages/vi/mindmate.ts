@@ -24,30 +24,23 @@ export default {
   'aiModel.relationshipsBadge': 'Mối quan hệ',
   'aiModel.relationshipsTooltip': 'Kéo để liên kết các khái niệm—AI sẽ tạo ra các mối quan hệ',
   'aiModel.tabFocusBadge': 'Tiêu điểm tab',
-  'aiModel.tabFocusTooltip':
-    'Nhấn Tab trong khi chỉnh sửa câu hỏi trọng tâm để xác thực; sau đó chọn các phương án thay thế trong thanh (- / =)',
+  'aiModel.tabFocusTooltip': 'Nhấn Tab trong khi chỉnh sửa câu hỏi trọng tâm để xác thực; sau đó chọn các phương án thay thế trong thanh (- / =)',
   'aiModel.tabFocusQuestionBadge': 'Tab - câu hỏi trọng tâm',
-  'aiModel.conceptMapFocusQuestionTabTooltip':
-    'Trong khi câu hỏi trọng tâm được chọn hoặc đang được chỉnh sửa: nhấn Tab để chạy kiểm tra AI (nhập câu hỏi nội dung trước; yêu cầu đăng nhập).',
+  'aiModel.conceptMapFocusQuestionTabTooltip': 'Trong khi câu hỏi trọng tâm được chọn hoặc đang được chỉnh sửa: nhấn Tab để chạy kiểm tra AI (nhập câu hỏi nội dung trước; yêu cầu đăng nhập).',
   'aiModel.tabContentRecBadge': 'Tab - nội dung',
   'aiModel.tabRelationshipRecBadge': 'Tab - mối quan hệ',
-  'aiModel.conceptMapConceptTabTooltip':
-    'Chế độ chỉnh sửa (khái niệm biệt lập): nhấn Tab để tìm từ ngữ thay thế (phải đặt chủ đề).',
-  'aiModel.conceptMapRelationshipTabTooltip':
-    'Chế độ chỉnh sửa hoặc chế độ lựa chọn (khái niệm liên kết): nhấn Tab để có gợi ý về mối quan hệ liên kết tiêu điểm.',
+  'aiModel.conceptMapConceptTabTooltip': 'Chế độ chỉnh sửa (khái niệm biệt lập): nhấn Tab để tìm từ ngữ thay thế (phải đặt chủ đề).',
+  'aiModel.conceptMapRelationshipTabTooltip': 'Chế độ chỉnh sửa hoặc chế độ lựa chọn (khái niệm liên kết): nhấn Tab để có gợi ý về mối quan hệ liên kết tiêu điểm.',
   'aiModel.tooltip.clickDeselect': 'Bấm để bỏ chọn {name}',
   'aiModel.tooltip.clickSelect': 'Nhấn chọn {name}',
   'aiModel.tooltip.clickSwitch': 'Bấm để chuyển sang kết quả {name}',
   'aiModel.tooltip.generating': '{name} tạo ra...',
   'aiModel.tooltip.modelFailed': 'Thế hệ {name} không thành công',
   'aiModel.tooltip.showingResult': 'Hiện đang hiển thị kết quả {name}',
-  'aiModel.hostPickBadgeTooltip':
-    'Máy chủ đang chỉnh sửa phiên bản sơ đồ của mô hình này (chế độ xem đa mô hình)',
+  'aiModel.hostPickBadgeTooltip': 'Máy chủ đang chỉnh sửa phiên bản sơ đồ của mô hình này (chế độ xem đa mô hình)',
   'aiModel.hostPickBadgeAria': 'Máy chủ đang chỉnh sửa bằng {name}',
-  'autoComplete.conceptMapRealtime':
-    'Bản đồ khái niệm sử dụng các đề xuất về mối quan hệ theo thời gian thực; tạo liên kết để tạo',
-  'autoComplete.doubleBubbleNeedBothTopics':
-    'Vui lòng điền cả chủ đề bên trái và bên phải trước khi tạo',
+  'autoComplete.conceptMapRealtime': 'Bản đồ khái niệm sử dụng các đề xuất về mối quan hệ theo thời gian thực; tạo liên kết để tạo',
+  'autoComplete.doubleBubbleNeedBothTopics': 'Vui lòng điền cả chủ đề bên trái và bên phải trước khi tạo',
   'autoComplete.doubleBubbleTopicPair': '{left} và {right}',
   'autoComplete.enterTopicFirst': 'Vui lòng nhập nội dung chủ đề trước',
   'autoComplete.generationFailedRetry': 'Tạo không thành công, vui lòng thử lại',
@@ -58,20 +51,16 @@ export default {
   'autoComplete.selectDiagramType': 'Vui lòng chọn loại sơ đồ',
   'conceptMapPicker.currentFocusQuestion': 'Câu hỏi trọng tâm hiện tại',
   'conceptMapPicker.currentRootConcept': 'Khái niệm gốc hiện tại',
-  'conceptMapPicker.focusAlternativesHint':
-    'Các lựa chọn thay thế ({pageSize} trên mỗi trang, chiều cao thích ứng)',
-  'conceptMapPicker.rootAlternativesHint':
-    'Các lựa chọn thay thế gốc ({pageSize} trên mỗi trang, chiều cao thích ứng)',
+  'conceptMapPicker.focusAlternativesHint': 'Các lựa chọn thay thế ({pageSize} trên mỗi trang, chiều cao thích ứng)',
+  'conceptMapPicker.rootAlternativesHint': 'Các lựa chọn thay thế gốc ({pageSize} trên mỗi trang, chiều cao thích ứng)',
   'conceptMapPicker.suggestionsEmpty': 'Chưa có đề xuất nào. Nhấn = để biết thêm.',
   'focusQuestion.alternativesAria': 'Câu hỏi trọng tâm thay thế',
   'focusQuestion.cannotReadStream': 'Không thể đọc luồng đề xuất',
   'focusQuestion.confirm': 'Xác nhận và mở canvas',
   'focusQuestion.emptyOwn': '(trống)',
-  'focusQuestion.help':
-    'Câu hỏi trọng tâm là vấn đề cụ thể về địa chỉ bản đồ của bạn. Nó đặt ra phạm vi—đối với bản đồ về “nước”, ví dụ có thể là “Nước tuần hoàn trên Trái đất như thế nào?” hoặc “Tính chất vật lý của nước là gì?”',
+  'focusQuestion.help': 'Câu hỏi trọng tâm là vấn đề cụ thể về địa chỉ bản đồ của bạn. Nó đặt ra phạm vi—đối với bản đồ về “nước”, ví dụ có thể là “Nước tuần hoàn trên Trái đất như thế nào?” hoặc “Tính chất vật lý của nước là gì?”',
   'focusQuestion.loadMoreFailed': 'Không thể tải thêm',
-  'focusQuestion.loginHint':
-    'Đăng nhập để xác thực bằng AI và nhận đề xuất. Bạn vẫn có thể nhập câu hỏi và tiếp tục.',
+  'focusQuestion.loginHint': 'Đăng nhập để xác thực bằng AI và nhận đề xuất. Bạn vẫn có thể nhập câu hỏi và tiếp tục.',
   'focusQuestion.needValidate': 'Chạy kiểm tra AI hoặc bỏ qua AI trước',
   'focusQuestion.networkError': 'Lỗi mạng',
   'focusQuestion.noResult': 'Không có kết quả',
@@ -80,38 +69,30 @@ export default {
   'focusQuestion.placeholder': 'Nhập câu hỏi trọng tâm của bạn…',
   'focusQuestion.skip': 'Nhảy',
   'focusQuestion.suggestionsEmpty': 'Chưa có đề xuất nào. Nhấn = để lấy một đợt khác.',
-  'focusQuestion.suggestionsHint':
-    'Các lựa chọn thay thế (5 trên mỗi trang: − trước, = tiếp theo; ở trang cuối = tải thêm)',
+  'focusQuestion.suggestionsHint': 'Các lựa chọn thay thế (5 trên mỗi trang: − trước, = tiếp theo; ở trang cuối = tải thêm)',
   'focusQuestion.suggestionsRequestFailed': 'Yêu cầu đề xuất không thành công',
-  'focusQuestion.title':
-    'Chế độ tiêu chuẩn · Bản đồ khái niệm này nên trả lời câu hỏi trọng tâm nào?',
+  'focusQuestion.title': 'Chế độ tiêu chuẩn · Bản đồ khái niệm này nên trả lời câu hỏi trọng tâm nào?',
   'focusQuestion.tooShort': 'Vui lòng nhập một câu hỏi trọng tâm ngắn',
   'focusQuestion.validate': 'kiểm tra AI',
   'focusQuestion.validationRequestFailed': 'Yêu cầu xác thực không thành công',
   'focusQuestion.weakLabel': 'Yếu đuối',
-  'mindmate.backupServerNotice':
-    'Máy chủ tin nhắn chính đang gặp sự cố, nên bạn đang dùng máy chủ dự phòng. Hãy quay lại sau vài phút để lấy lại cuộc trò chuyện.',
-  'mindmate.mainServerDownRetry':
-    'Máy chủ nhắn tin chính có thể không khả dụng. Vui lòng thử lại và máy chủ dự phòng sẽ tự động được sử dụng.',
+  'mindmate.backupServerNotice': 'Máy chủ tin nhắn chính đang gặp sự cố, nên bạn đang dùng máy chủ dự phòng. Hãy quay lại sau vài phút để lấy lại cuộc trò chuyện.',
+  'mindmate.mainServerDownRetry': 'Máy chủ nhắn tin chính có thể không khả dụng. Vui lòng thử lại và máy chủ dự phòng sẽ tự động được sử dụng.',
   'mindmate.backupServerFailed': 'Máy chủ dự phòng cũng không trả lời xong. Vui lòng thử lại sau.',
   'mindmate.networkRetry': 'Mạng bất thường, vui lòng kiểm tra mạng và thử lại.',
   'mindmate.replyCutOff': 'Trả lời bị gián đoạn, vui lòng thử lại.',
   'mindmate.serviceRetry': 'Yêu cầu này chưa được hoàn thành. Vui lòng thử lại.',
   'mindmate.noReply': 'Không nhận được trả lời. Vui lòng thử lại.',
-  'mindmate.defaultSuggestion1':
-    'Tôi có thể thiết kế những xung đột nhận thức nào cho bài học về hình bình hành?',
-  'mindmate.defaultSuggestion10':
-    'Sử dụng phương pháp dạy học tình huống trong giờ lịch sử như thế nào?',
+  'mindmate.defaultSuggestion1': 'Tôi có thể thiết kế những xung đột nhận thức nào cho bài học về hình bình hành?',
+  'mindmate.defaultSuggestion10': 'Sử dụng phương pháp dạy học tình huống trong giờ lịch sử như thế nào?',
   'mindmate.defaultSuggestion11': 'Những vấn đề an toàn cần lưu ý trong thí nghiệm vật lý?',
-  'mindmate.defaultSuggestion12':
-    'Làm thế nào để thiết kế bài tập về nhà phù hợp với trình độ nhận thức của học sinh?',
+  'mindmate.defaultSuggestion12': 'Làm thế nào để thiết kế bài tập về nhà phù hợp với trình độ nhận thức của học sinh?',
   'mindmate.defaultSuggestion2': 'Giúp em soạn giáo án hô hấp tế bào với ạ.',
   'mindmate.defaultSuggestion3': 'Học sinh có quan niệm sai lầm gì về trọng lực?',
   'mindmate.defaultSuggestion4': 'Làm thế nào để thiết kế một buổi học nhóm hiệu quả?',
   'mindmate.defaultSuggestion5': 'Làm thế nào để rèn luyện kỹ năng tìm tòi khoa học cho học sinh?',
   'mindmate.defaultSuggestion6': 'Các phương pháp sáng tạo trong việc dạy đọc là gì?',
-  'mindmate.defaultSuggestion7':
-    'Làm thế nào để kết nối các khái niệm toán học với cuộc sống thực tế?',
+  'mindmate.defaultSuggestion7': 'Làm thế nào để kết nối các khái niệm toán học với cuộc sống thực tế?',
   'mindmate.defaultSuggestion8': 'Làm thế nào để phát triển kỹ năng tư duy phê phán?',
   'mindmate.defaultSuggestion9': 'Chiến lược hiệu quả cho việc dạy nghe là gì?',
   'mindmate.canvasSuggestion1': 'Bạn dạy sơ đồ này cho học sinh như thế nào?',
@@ -124,12 +105,10 @@ export default {
   'mindmate.input.attachFile': 'Đính kèm tập tin',
   'mindmate.input.dropHint': 'Nhả để tải tập tin lên',
   'mindmate.input.unsupportedFile': 'Chỉ hỗ trợ hình ảnh, Word, PDF hoặc PPT',
-  'mindmate.input.docNotSupported':
-    'Định dạng .doc chưa được hỗ trợ. Vui lòng chuyển đổi tệp sang .docx trước khi tải lên.',
+  'mindmate.input.docNotSupported': 'Định dạng .doc chưa được hỗ trợ. Vui lòng chuyển đổi tệp sang .docx trước khi tải lên.',
   'mindmate.input.fileTooLarge': 'Tệp quá lớn, kích thước tối đa là {limit}MB',
   'mindmate.input.placeholder': 'Nhập câu hỏi của bạn...',
-  'mindmate.input.canvasPlaceholder':
-    'Nếu bạn thắc mắc về biểu tượng, vui lòng chuyển sang phần "Bao gồm" thông tin biểu tượng.',
+  'mindmate.input.canvasPlaceholder': 'Nếu bạn thắc mắc về biểu tượng, vui lòng chuyển sang phần "Bao gồm" thông tin biểu tượng.',
   'mindmate.newChat': 'Trò chuyện mới',
   'mindmate.goHome': 'Quay lại trang chủ MindMate',
   'mindmate.otherModules': 'Các mô-đun khác',
@@ -142,26 +121,16 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'Đây là một sơ đồ.',
-  'mindmate.diagramContext.purpose.circle_map':
-    'Sơ đồ vòng tròn được sử dụng để phát triển các liên kết xung quanh một từ trung tâm.',
-  'mindmate.diagramContext.purpose.bubble_map':
-    'Biểu đồ bong bóng được sử dụng để mô tả các đặc điểm của một đối tượng.',
-  'mindmate.diagramContext.purpose.double_bubble_map':
-    'Biểu đồ bong bóng đôi được sử dụng để so sánh những điểm tương đồng và khác biệt giữa hai sự vật.',
-  'mindmate.diagramContext.purpose.tree_map':
-    'Sơ đồ cây được sử dụng để phân loại mọi thứ theo một tiêu chí.',
-  'mindmate.diagramContext.purpose.brace_map':
-    'Sơ đồ khung được sử dụng để chia một tổng thể thành các bộ phận cấu thành của nó.',
-  'mindmate.diagramContext.purpose.flow_map':
-    'Lưu đồ được sử dụng để liệt kê các bước của một quy trình theo trình tự.',
-  'mindmate.diagramContext.purpose.multi_flow_map':
-    'Biểu đồ dòng chảy phức tạp được sử dụng để phân tích nguyên nhân và hậu quả của một sự kiện.',
-  'mindmate.diagramContext.purpose.bridge_map':
-    'Sơ đồ cầu được sử dụng để minh họa mối quan hệ bằng cách sử dụng một tập hợp các phép loại suy.',
-  'mindmate.diagramContext.purpose.concept_map':
-    'Bản đồ khái niệm được sử dụng để tổ chức các khái niệm và mối quan hệ giữa các khái niệm thành cấu trúc kiến ​​thức.',
-  'mindmate.diagramContext.purpose.mindmap':
-    'Bản đồ tư duy được sử dụng để mở rộng ra bên ngoài chủ đề trung tâm.',
+  'mindmate.diagramContext.purpose.circle_map': 'Sơ đồ vòng tròn được sử dụng để phát triển các liên kết xung quanh một từ trung tâm.',
+  'mindmate.diagramContext.purpose.bubble_map': 'Biểu đồ bong bóng được sử dụng để mô tả các đặc điểm của một đối tượng.',
+  'mindmate.diagramContext.purpose.double_bubble_map': 'Biểu đồ bong bóng đôi được sử dụng để so sánh những điểm tương đồng và khác biệt giữa hai sự vật.',
+  'mindmate.diagramContext.purpose.tree_map': 'Sơ đồ cây được sử dụng để phân loại mọi thứ theo một tiêu chí.',
+  'mindmate.diagramContext.purpose.brace_map': 'Sơ đồ khung được sử dụng để chia một tổng thể thành các bộ phận cấu thành của nó.',
+  'mindmate.diagramContext.purpose.flow_map': 'Lưu đồ được sử dụng để liệt kê các bước của một quy trình theo trình tự.',
+  'mindmate.diagramContext.purpose.multi_flow_map': 'Biểu đồ dòng chảy phức tạp được sử dụng để phân tích nguyên nhân và hậu quả của một sự kiện.',
+  'mindmate.diagramContext.purpose.bridge_map': 'Sơ đồ cầu được sử dụng để minh họa mối quan hệ bằng cách sử dụng một tập hợp các phép loại suy.',
+  'mindmate.diagramContext.purpose.concept_map': 'Bản đồ khái niệm được sử dụng để tổ chức các khái niệm và mối quan hệ giữa các khái niệm thành cấu trúc kiến ​​thức.',
+  'mindmate.diagramContext.purpose.mindmap': 'Bản đồ tư duy được sử dụng để mở rộng ra bên ngoài chủ đề trung tâm.',
   'mindmate.diagramContext.field.center': 'Từ trung tâm: {text}',
   'mindmate.diagramContext.field.topic': 'Chủ đề: {text}',
   'mindmate.diagramContext.field.whole': 'Nhìn chung: {text}',
@@ -191,17 +160,13 @@ export default {
   'mindmate.openInCanvas': 'Chỉnh sửa trong canvas',
   'mindmate.openCanvasFailed': 'Không thể mở sơ đồ trong canvas.',
   'mindmate.openCanvasLoginRequired': 'Đăng nhập để mở sơ đồ này trong khung vẽ.',
-  'mindmate.openCanvasNoLibraryId':
-    'Sơ đồ chưa được lưu vào thư viện của bạn. Đăng nhập và thử lại.',
-  'mindmate.openCanvasSaveRetry':
-    'Không thể tự động lưu sơ đồ này vào thư viện của bạn. Tái sinh; liên hệ với quản trị viên của bạn nếu nó vẫn tồn tại.',
+  'mindmate.openCanvasNoLibraryId': 'Sơ đồ chưa được lưu vào thư viện của bạn. Đăng nhập và thử lại.',
+  'mindmate.openCanvasSaveRetry': 'Không thể tự động lưu sơ đồ này vào thư viện của bạn. Tái sinh; liên hệ với quản trị viên của bạn nếu nó vẫn tồn tại.',
   'mindmate.openCanvasSwitchTitle': 'Sơ đồ chuyển mạch',
-  'mindmate.openCanvasSwitchBody':
-    'Mở “{target}” trong khung vẽ? Sơ đồ hiện tại là “{current}”. Những thay đổi chưa được lưu trên khung vẽ hiện tại có thể bị mất.',
+  'mindmate.openCanvasSwitchBody': 'Mở “{target}” trong khung vẽ? Sơ đồ hiện tại là “{current}”. Những thay đổi chưa được lưu trên khung vẽ hiện tại có thể bị mất.',
   'mindmate.openCanvasSwitchOk': 'Mở',
   'mindmate.diagramLibraryFull': 'Thư viện sơ đồ đã đầy. Xóa sơ đồ cũ và thử lại.',
-  'mindmate.diagramPreviewExpired':
-    'Bản xem trước này không còn trong bộ nhớ đệm của trình duyệt nữa—hình ảnh tạm thời đã bị xóa. Nhấn vào thông báo này hoặc sử dụng «Chỉnh sửa trong canvas» bên dưới để mở sơ đồ.',
+  'mindmate.diagramPreviewExpired': 'Bản xem trước này không còn trong bộ nhớ đệm của trình duyệt nữa—hình ảnh tạm thời đã bị xóa. Nhấn vào thông báo này hoặc sử dụng «Chỉnh sửa trong canvas» bên dưới để mở sơ đồ.',
   'mindmate.tooltip.copy': 'Sao chép',
   'mindmate.tooltip.dislike': 'Không thích',
   'mindmate.tooltip.edit': 'Biên tập',
@@ -210,21 +175,16 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'Chia sẻ',
   'mindmate.exportWordTemplate': 'Xuất mẫu Word',
-  'mindmate.tooltip.exportWordTemplate':
-    'Xuất theo mẫu thiết kế giảng dạy lớp học phát triển tư duy của Đại học Sư phạm Bắc Kinh',
+  'mindmate.tooltip.exportWordTemplate': 'Xuất theo mẫu thiết kế giảng dạy lớp học phát triển tư duy của Đại học Sư phạm Bắc Kinh',
   'mindmate.exportWordTemplateOk': 'Word thiết kế giảng dạy đã được xuất',
-  'mindmate.exportWordTemplateStarted':
-    'Thiết kế giảng dạy Word đang được tạo và sẽ được tải xuống tự động sau khi hoàn thành (bạn có thể rời khỏi trang này)',
+  'mindmate.exportWordTemplateStarted': 'Thiết kế giảng dạy Word đang được tạo và sẽ được tải xuống tự động sau khi hoàn thành (bạn có thể rời khỏi trang này)',
   'mindmate.exportWordTemplateFail': 'Không xuất được mẫu Word, vui lòng thử lại',
   'mindmate.exportWordTemplateFailNotFlagged': 'Không thể xuất câu trả lời này dưới dạng mẫu Word',
-  'mindmate.exportWordTemplateFailTooLarge':
-    'Nội dung thiết kế hướng dẫn quá dài và không thể xuất được',
-  'mindmate.exportWordTemplateFailNetwork':
-    'Mạng bất thường, tải Word chưa hoàn tất, vui lòng thử lại',
+  'mindmate.exportWordTemplateFailTooLarge': 'Nội dung thiết kế hướng dẫn quá dài và không thể xuất được',
+  'mindmate.exportWordTemplateFailNetwork': 'Mạng bất thường, tải Word chưa hoàn tất, vui lòng thử lại',
   'mindmate.exportWordTemplateFailServer': 'Máy chủ không tạo được Word, vui lòng thử lại sau.',
   'mindmate.convertToDocument': 'Chuyển đổi thành tài liệu',
-  'mindmate.tooltip.convertToDocument':
-    'Lưu câu trả lời này dưới dạng Word và đưa nó vào các sản phẩm nghiên cứu',
+  'mindmate.tooltip.convertToDocument': 'Lưu câu trả lời này dưới dạng Word và đưa nó vào các sản phẩm nghiên cứu',
   'mindmate.convertToDocumentOk': 'Đã bao gồm các sản phẩm',
   'mindmate.untitled': 'Không có tiêu đề',
   'mindmate.greetMorning': 'Chào buổi sáng thầy {name}',
@@ -243,8 +203,7 @@ export default {
   'aiBrainstorm.error.couldNotGenerateBranches': 'Không thể tạo chi nhánh',
   'aiBrainstorm.error.createDiagramFirst': 'Vui lòng tạo sơ đồ trước',
   'aiBrainstorm.error.enterTopicText': 'Vui lòng nhập văn bản cho nút chủ đề',
-  'aiBrainstorm.error.replacePlaceholder':
-    'Vui lòng nhập chủ đề có thật, thay thế phần giữ chỗ mặc định',
+  'aiBrainstorm.error.replacePlaceholder': 'Vui lòng nhập chủ đề có thật, thay thế phần giữ chỗ mặc định',
   'aiBrainstorm.fallbackTopicA': 'chủ đề A',
   'aiBrainstorm.fallbackTopicB': 'Chủ đề B',
   'aiBrainstorm.finish': 'Hoàn thành',
@@ -252,8 +211,7 @@ export default {
   'aiBrainstorm.generatingProgress': 'Đang tạo... Đã nhận được {count}',
   'aiBrainstorm.helpDimension': 'Chọn đúng 1 chiều duy nhất rồi nhấn Next để tiếp tục.',
   'aiBrainstorm.helpFinish': 'Bấm để chọn các nút, sau đó bấm Hoàn tất để thêm vào sơ đồ.',
-  'aiBrainstorm.helpNext':
-    'Chọn các nút, sau đó nhấp vào Tiếp theo để tạo các nút ở giai đoạn thứ hai.',
+  'aiBrainstorm.helpNext': 'Chọn các nút, sau đó nhấp vào Tiếp theo để tạo các nút ở giai đoạn thứ hai.',
   'aiBrainstorm.history.replaceAddNodes': 'Thay thế/thêm nút',
   'aiBrainstorm.loadMore': 'Tải thêm',
   'aiBrainstorm.next': 'Kế tiếp',
@@ -310,8 +268,7 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'bản đồ tư duy',
   'rootConceptModal.addBranchAria': 'Thêm chi nhánh',
   'rootConceptModal.addBranchTooltip': 'Thêm chi nhánh (tránh trùng lặp)',
-  'rootConceptModal.helpFooter':
-    'Mỗi tab là một nhánh kiến ​​thức; các khái niệm có thể liên kết đến gốc và liên kết chéo sau này. Kéo vào khung vẽ để tự động liên kết đến thư mục gốc.',
+  'rootConceptModal.helpFooter': 'Mỗi tab là một nhánh kiến ​​thức; các khái niệm có thể liên kết đến gốc và liên kết chéo sau này. Kéo vào khung vẽ để tự động liên kết đến thư mục gốc.',
   'rootConceptModal.splittingLoading': 'Tách các nhánh và tạo ra các khái niệm…',
   'rootConceptModal.tabTitleRoot': 'Khái niệm gốc: {text}',
   'rootConceptModal.title': 'khái niệm gốc',
@@ -321,8 +278,7 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'Tham gia hội thảo của trường',
   'mindmate.collabJoinPublicSeminar': 'Tham gia hội thảo công khai',
   'mindmate.collabStartSession': 'Bắt đầu một buổi hội thảo',
-  'mindmate.collabStartSessionHint':
-    'Chọn một trong các cuộc trò chuyện lịch sử và chọn giữa khu vực trong khuôn viên trường hoặc khu vực công cộng.',
+  'mindmate.collabStartSessionHint': 'Chọn một trong các cuộc trò chuyện lịch sử và chọn giữa khu vực trong khuôn viên trường hoặc khu vực công cộng.',
   'mindmate.collabStartSessionScope': 'Phạm vi hội thảo',
   'mindmate.collabStartSessionOrg': 'Trong khuôn viên trường',
   'mindmate.collabStartSessionPublic': 'công cộng',
@@ -332,8 +288,7 @@ export default {
   'mindmate.collabLaunchOrg': 'Bắt đầu phòng trò chuyện ở trường',
   'mindmate.collabLaunchNetwork': 'Bắt đầu phòng trò chuyện công khai',
   'mindmate.collabLaunchTooltip': 'Bắt đầu phòng trò chuyện',
-  'mindmate.collabLaunchHistoryHint':
-    'Cuộc trò chuyện hiện tại sẽ được ghi lại dưới dạng lịch sử trò chuyện nhóm và hiển thị cho các thành viên.',
+  'mindmate.collabLaunchHistoryHint': 'Cuộc trò chuyện hiện tại sẽ được ghi lại dưới dạng lịch sử trò chuyện nhóm và hiển thị cho các thành viên.',
   'mindmate.collabChatroomBadge': 'Chế độ phòng trò chuyện',
   'mindmate.collabSeminarOrg': 'Hội thảo trường học',
   'mindmate.collabSeminarPublic': 'Hội thảo công cộng',
@@ -354,20 +309,17 @@ export default {
   'mindmate.seminarConsentDecline': 'Chưa tham gia',
   'mindmate.collabPokeSomeone': 'Một đồng nghiệp',
   'mindmate.collabPokeSent': 'Đã gửi nhắc nhở',
-  'mindmate.collabPokeOffline':
-    'Chúng xuất hiện ngoại tuyến; chúng tôi đã xếp hàng để thúc đẩy nếu có thể',
+  'mindmate.collabPokeOffline': 'Chúng xuất hiện ngoại tuyến; chúng tôi đã xếp hàng để thúc đẩy nếu có thể',
   'mindmate.collabPokeFailed': 'Không thể gửi lời nhắc nhở',
-  'mindmate.collabInputPlaceholder': "Gửi tin nhắn, hoặc dùng {'@'}MindMate để hỏi AI…",
+  'mindmate.collabInputPlaceholder': 'Gửi tin nhắn, hoặc dùng {\'@\'}MindMate để hỏi AI…',
   'mindmate.collabRecipientTabsLabel': 'Người nhận tin nhắn',
   'mindmate.collabRecipientAll': 'Gửi tới tất cả',
   'mindmate.collabInputPlaceholderMindmate': 'Hãy hỏi AI…',
   'mindmate.collabInputPlaceholderAll': 'Nhắn tin cho giáo viên trong phòng này…',
-  'mindmate.collabInputPlaceholderSeminar': "Gửi tin nhắn hoặc {'@'}{agentName}",
-  'mindmate.collabInputHint':
-    "Tin thường chỉ giáo viên thấy; {'@'}MindMate kích hoạt AI (cuộc trò chuyện chung)",
+  'mindmate.collabInputPlaceholderSeminar': 'Gửi tin nhắn hoặc {\'@\'}{agentName}',
+  'mindmate.collabInputHint': 'Tin thường chỉ giáo viên thấy; {\'@\'}MindMate kích hoạt AI (cuộc trò chuyện chung)',
   'mindmate.collabSharedPanelTitle': 'Tham gia phòng trò chuyện',
-  'mindmate.collabSharedCodeHint':
-    'Nhập mã mời (xxx-xxx) để tham gia phòng chat MindMate dùng chung.',
+  'mindmate.collabSharedCodeHint': 'Nhập mã mời (xxx-xxx) để tham gia phòng chat MindMate dùng chung.',
   'mindmate.collabStartOrg': 'Bắt đầu phòng tổ chức',
   'mindmate.collabStartNetwork': 'Bắt đầu và chia sẻ mã',
   'mindmate.collabJoinByCode': 'Nhập mã mời 6 ký tự để tham gia phòng MindMate dùng chung.',
@@ -417,18 +369,15 @@ export default {
   'mindmate.collabSaveLibraryDone': 'Đã lưu hội thảo',
   'mindmate.collabSaveLibraryFailed': 'Không lưu được, vui lòng thử lại sau',
   'mindmate.collabSavedLibraryTitle': 'Hội thảo đã lưu',
-  'mindmate.collabSavedReadOnly':
-    'Hội thảo đã kết thúc và toàn bộ cuộc trò chuyện sẽ được trình bày bên dưới.',
+  'mindmate.collabSavedReadOnly': 'Hội thảo đã kết thúc và toàn bộ cuộc trò chuyện sẽ được trình bày bên dưới.',
   'mindmate.collabSavedOpenFailed': 'Không thể mở hội thảo đã lưu',
-  'mindmate.collabSavedTruncated':
-    'Cuộc trò chuyện dài hơn, bản ghi gần đây nhất được hiển thị ở đây.',
+  'mindmate.collabSavedTruncated': 'Cuộc trò chuyện dài hơn, bản ghi gần đây nhất được hiển thị ở đây.',
   'mindmate.collabSavedRenameTitle': 'Đổi tên xưởng',
   'mindmate.collabSavedRenamePrompt': 'Nhập tên hội thảo mới',
   'mindmate.collabSavedRenamed': 'đổi tên',
   'mindmate.collabSavedRenameFailed': 'Đổi tên không thành công, vui lòng thử lại sau',
   'mindmate.collabSavedDeleteTitle': 'Xóa hội thảo',
-  'mindmate.collabSavedDeleteConfirm':
-    'Bạn có chắc chắn muốn xóa hội thảo này? Không thể hoàn tác hành động này.',
+  'mindmate.collabSavedDeleteConfirm': 'Bạn có chắc chắn muốn xóa hội thảo này? Không thể hoàn tác hành động này.',
   'mindmate.collabSavedDeleted': 'Đã xóa',
   'mindmate.collabSavedDeleteFailed': 'Xóa không thành công, vui lòng thử lại sau',
   'mindmate.collabSavedPinFailed': 'Không thể cập nhật mã pin, vui lòng thử lại sau.',
@@ -440,8 +389,7 @@ export default {
   'mindmate.home.modeSeminar': 'Thảo luận trò chuyện nhóm',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.home.seminarDemoShortLabel': 'Demo',
-  'mindmate.seminarDemo.readonly':
-    'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Nhập chủ đề hội thảo',
   'mindmate.home.seminarSuggestLabel': 'Bạn có thể bắt đầu như thế này:',
   'mindmate.home.seminarSuggestStart': 'Bắt đầu giảng dạy và nghiên cứu tại trường',
@@ -467,10 +415,8 @@ export default {
   'mindmate.home.brief.participants': 'Người tham gia',
   'mindmate.home.brief.visibilityOrg': 'Giảng dạy và nghiên cứu tại trường',
   'mindmate.home.brief.visibilityNetwork': 'Giảng dạy và nghiên cứu liên trường',
-  'mindmate.home.brief.orgHint':
-    'Các thành viên trong trường không cần phải đồng ý. Sau khi được bật, chúng sẽ xuất hiện trực tiếp trong quá trình giảng dạy và nghiên cứu lịch sử của nhau.',
-  'mindmate.home.brief.networkHint':
-    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint': 'Các thành viên trong trường không cần phải đồng ý. Sau khi được bật, chúng sẽ xuất hiện trực tiếp trong quá trình giảng dạy và nghiên cứu lịch sử của nhau.',
+  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'Chưa có sự phân công vai trò',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'Không có người phù hợp',
@@ -489,21 +435,16 @@ export default {
   'mindmate.home.brief.orgSearch': 'Tổ chức tìm kiếm',
   'mindmate.home.brief.orgSelectAll': 'Chọn tất cả',
   'mindmate.home.brief.orgClearAll': 'Thông thoáng',
-  'mindmate.home.brief.orgInviteHint':
-    'Sàng lọc các tổ chức khác và đánh dấu vào ô mời giáo viên, sau đó tham gia sau khi bên kia đồng ý.',
+  'mindmate.home.brief.orgInviteHint': 'Sàng lọc các tổ chức khác và đánh dấu vào ô mời giáo viên, sau đó tham gia sau khi bên kia đồng ý.',
   'mindmate.home.brief.orgListEmpty': 'Hiện tại không có tổ chức nào để lọc, vui lòng thử lại sau.',
-  'mindmate.home.brief.phoneInviteHint':
-    'Nhập số điện thoại di động đã đăng ký của bên kia để tìm kiếm và kiểm tra lời mời. Bên kia đồng ý tham gia.',
-  'mindmate.home.brief.inviteCodeHint':
-    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.phoneInviteHint': 'Nhập số điện thoại di động đã đăng ký của bên kia để tìm kiếm và kiểm tra lời mời. Bên kia đồng ý tham gia.',
+  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'Tạo mã mời',
   'mindmate.home.brief.inviteCodeRefresh': 'Thay đổi cái khác',
   'mindmate.home.brief.inviteCopyMessage': 'Sao chép văn bản lời mời',
-  'mindmate.home.brief.inviteShareText':
-    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'Văn bản lời mời đã được sao chép',
-  'mindmate.home.brief.inviteCodeAfterStart':
-    'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'Chọn thành viên',
   'mindmate.home.brief.memberSelected': '{count} selected',
   'mindmate.home.brief.memberSelectedEmpty': 'Chọn thành viên bạn muốn mời từ bên trái',
@@ -520,8 +461,7 @@ export default {
   'mindmate.home.brief.roleAssign': 'Phân công vai trò',
   'mindmate.home.brief.role.leader': 'Trưởng nhóm',
   'mindmate.home.brief.transferLeaderTitle': 'Trưởng nhóm chuyển nhượng',
-  'mindmate.home.brief.transferLeaderConfirm':
-    'Xác nhận chuyển trưởng nhóm sang "{name}"? Sau khi chuyển, bạn sẽ mất quyền kết thúc hội thảo, thay đổi vai trò và xóa thành viên.',
+  'mindmate.home.brief.transferLeaderConfirm': 'Xác nhận chuyển trưởng nhóm sang "{name}"? Sau khi chuyển, bạn sẽ mất quyền kết thúc hội thảo, thay đổi vai trò và xóa thành viên.',
   'mindmate.home.brief.role.leadPrep': 'người dự phòng chính',
   'mindmate.home.brief.role.coPrep': 'Người ủng hộ',
   'mindmate.home.brief.role.expert': 'chuyên gia',
@@ -536,8 +476,7 @@ export default {
   'mindmate.home.brief.resources': 'Chuẩn bị nguồn lực',
   'mindmate.home.brief.optional': 'Không bắt buộc',
   'mindmate.home.brief.more': 'Thêm cài đặt',
-  'mindmate.home.brief.resourceHint':
-    'Bạn có thể tải lên các tài liệu hoặc hình ảnh như tài liệu giảng dạy, tài liệu lý thuyết, tài liệu tình huống, v.v.',
+  'mindmate.home.brief.resourceHint': 'Bạn có thể tải lên các tài liệu hoặc hình ảnh như tài liệu giảng dạy, tài liệu lý thuyết, tài liệu tình huống, v.v.',
   'mindmate.home.brief.upload': 'Tải tập tin lên',
   'mindmate.home.brief.skipResources': 'Chưa tải lên',
   'mindmate.home.brief.open': 'Bắt đầu giảng dạy và nghiên cứu',
@@ -546,13 +485,11 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'Vui lòng điền trước: {parts}',
   'mindmate.home.memberDialogTitle': 'Chọn giáo viên tham gia',
-  'mindmate.home.memberDialogHint':
-    'Sau khi lựa chọn đồng nghiệp, hãy thành lập một nhóm giảng dạy và nghiên cứu và mời họ tham gia hội thảo trong khuôn viên trường này.',
+  'mindmate.home.memberDialogHint': 'Sau khi lựa chọn đồng nghiệp, hãy thành lập một nhóm giảng dạy và nghiên cứu và mời họ tham gia hội thảo trong khuôn viên trường này.',
   'mindmate.home.memberDialogConfirm': 'Thành lập nhóm giảng dạy và nghiên cứu',
   'mindmate.home.memberDialogEmpty': 'Không có đồng nghiệp để mời',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint':
-    'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'Thêm vào',
   'mindmate.home.groupInfo': 'Thông tin nhóm',
   'mindmate.taskPane.members': 'thành viên',
@@ -563,8 +500,7 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'Tìm kiếm thành viên',
   'mindmate.highlights.title': 'Bản chất của nhóm',
-  'mindmate.highlights.hint':
-    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'Chưa có bản chất nhóm',
   'mindmate.highlights.pin': 'Đặt làm bản chất',
   'mindmate.highlights.added': 'Đã tham gia nhóm tinh chất',
@@ -574,8 +510,7 @@ export default {
   'mindmate.highlights.filterMine': 'Tôi đặt {n}',
   'mindmate.highlights.locate': 'Xác định vị trí trò chuyện',
   'mindmate.highlights.createdBy': 'Được tạo từ · {name}',
-  'mindmate.highlights.removeHint':
-    'Chỉ chủ sở hữu nhóm và quản trị viên giảng dạy và nghiên cứu mới có thể xóa các tin nhắn cần thiết',
+  'mindmate.highlights.removeHint': 'Chỉ chủ sở hữu nhóm và quản trị viên giảng dạy và nghiên cứu mới có thể xóa các tin nhắn cần thiết',
   'mindmate.highlights.noticeSetOwn': 'Tin nhắn của bạn đã được đặt làm tin nhắn nổi bật',
   'mindmate.highlights.noticeSetOther': 'Tin nhắn của {name} được đặt làm tin nhắn nổi bật',
   'mindmate.highlights.noticeCancelOwn': 'Tin nhắn đánh dấu của bạn đã bị hủy.',
@@ -590,15 +525,13 @@ export default {
   'mindmate.home.renameSeminarSaved': 'Tên hiệp hội giảng dạy và nghiên cứu đã được cập nhật',
   'mindmate.home.renameSeminarFailed': 'Không thể cập nhật tên hội thảo giảng dạy',
   'mindmate.home.inviteDialogTitle': 'Mời tham gia hội thảo',
-  'mindmate.home.inviteDialogHint':
-    'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'Sao chép liên kết lời mời',
   'mindmate.home.inviteCopyCode': 'Sao chép mã lời mời',
   'mindmate.home.inviteCopied': 'Đã sao chép liên kết lời mời',
   'mindmate.home.inviteCodeCopied': 'Mã lời mời đã được sao chép',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint':
-    'Tải lên các tài liệu cơ bản được chia sẻ cho hội thảo này để mọi người trong phòng có thể xem chúng.',
+  'mindmate.folder.hint': 'Tải lên các tài liệu cơ bản được chia sẻ cho hội thảo này để mọi người trong phòng có thể xem chúng.',
   'mindmate.folder.upload': 'Tải tập tin lên',
   'mindmate.folder.uploaded': 'Tài nguyên chia sẻ đã được thêm vào',
   'mindmate.shelf.archive': 'Lưu trữ',
@@ -614,12 +547,9 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} đã xóa "{title}" khỏi sản phẩm',
   'mindmate.shelf.noticeRemovedResourceOwn': 'Bạn đã xóa "{title}" khỏi tài nguyên',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} đã xóa "{title}" khỏi tài nguyên',
-  'mindmate.seminar.spectatorLead':
-    'Bạn quan sát và học hỏi. Bạn có thể xem các cuộc thảo luận, mở tài liệu và lưu ảnh của người khác vào khung vẽ của riêng bạn.',
-  'mindmate.seminar.spectatorLimit':
-    'Không thể nói, trả lời, tải lên, tải xuống, trích dẫn hoặc mời.',
-  'mindmate.seminar.spectatorFiles':
-    'Nó có thể được mở để xem nhưng không thể tải xuống hoặc sửa đổi.',
+  'mindmate.seminar.spectatorLead': 'Bạn quan sát và học hỏi. Bạn có thể xem các cuộc thảo luận, mở tài liệu và lưu ảnh của người khác vào khung vẽ của riêng bạn.',
+  'mindmate.seminar.spectatorLimit': 'Không thể nói, trả lời, tải lên, tải xuống, trích dẫn hoặc mời.',
+  'mindmate.seminar.spectatorFiles': 'Nó có thể được mở để xem nhưng không thể tải xuống hoặc sửa đổi.',
   'mindmate.highlights.export': 'chia sẻ',
   'mindmate.highlights.exportAll': 'Chia sẻ tất cả',
   'mindmate.highlights.exportPick': 'Chọn chia sẻ',
@@ -658,12 +588,10 @@ export default {
   'mindmate.artifacts.diagramFallback': 'Đồ thị MindGraph',
   'mindmate.docViewer.title': 'Xem trước tài liệu',
   'mindmate.docViewer.download': 'tải về',
-  'mindmate.docViewer.unsupported':
-    'Định dạng file này hiện chưa hỗ trợ xem trước trực tuyến, vui lòng tải xuống và xem.',
+  'mindmate.docViewer.unsupported': 'Định dạng file này hiện chưa hỗ trợ xem trước trực tuyến, vui lòng tải xuống và xem.',
   'mindmate.docViewer.loadFailed': 'Không thể mở tập tin',
   'mindmate.docViewer.converting': 'Chuyển đổi tài liệu để đọc...',
-  'mindmate.docViewer.convertFailed':
-    'Chuyển đổi tài liệu không thành công, vui lòng thử lại sau hoặc tải xuống và xem',
+  'mindmate.docViewer.convertFailed': 'Chuyển đổi tài liệu không thành công, vui lòng thử lại sau hoặc tải xuống và xem',
   'mindmate.docViewer.cite': 'Trích dẫn',
   'mindmate.docViewer.cited': 'Hộp nhập liệu đã được thêm vào và sẽ được kèm theo khi gửi.',
   'mindmate.docViewer.fullscreen': 'toàn màn hình',
@@ -675,12 +603,10 @@ export default {
   'mindmate.folder.pin': 'ghim lên trên',
   'mindmate.folder.unpin': 'Bỏ ghim',
   'mindmate.folder.delete': 'xóa bỏ',
-  'mindmate.folder.deleteConfirm':
-    'Bạn có chắc chắn muốn xóa "{name}" không? Nó không thể được phục hồi sau khi xóa.',
+  'mindmate.folder.deleteConfirm': 'Bạn có chắc chắn muốn xóa "{name}" không? Nó không thể được phục hồi sau khi xóa.',
   'mindmate.composer.more': 'Hơn',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint':
-    'Nhập hướng dẫn để tạo sơ đồ tư duy, chẳng hạn như: so sánh với biểu đồ bong bóng đôi...',
+  'mindmate.composer.mindgraphHint': 'Nhập hướng dẫn để tạo sơ đồ tư duy, chẳng hạn như: so sánh với biểu đồ bong bóng đôi...',
   'mindmate.composer.mindmateTagHint': 'Tin nhắn tiếp theo sẽ được gửi tới MindMate',
   'mindmate.composer.voice': 'ghi âm cuộc phỏng vấn',
   'mindmate.composer.voiceMessage': 'Giữ để nói',
@@ -693,8 +619,7 @@ export default {
   'mindmate.composer.voiceFailed': 'Không thể sử dụng micrô',
   'mindmate.faceChat.title': 'Ghi lại hoạt động giảng dạy và nghiên cứu trực tiếp ngoại tuyến',
   'mindmate.faceChat.subtitle': 'Xác định các đồng nghiệp đang nói và chia sẻ hồ sơ phỏng vấn',
-  'mindmate.faceChat.scenes':
-    'Thích hợp cho các cuộc họp nhóm giảng dạy và nghiên cứu, hội thảo soạn bài, nghe và đánh giá bài giảng',
+  'mindmate.faceChat.scenes': 'Thích hợp cho các cuộc họp nhóm giảng dạy và nghiên cứu, hội thảo soạn bài, nghe và đánh giá bài giảng',
   'mindmate.faceChat.start': 'Bắt đầu ghi',
   'mindmate.faceChat.generate': 'Tạo bản tóm tắt',
   'mindmate.faceChat.saveFailed': 'Không thể lưu lịch sử phỏng vấn',
@@ -789,16 +714,14 @@ export default {
   'mindmate.summary.collapse': 'đóng',
   'mindmate.summary.share': 'Chia sẻ dưới dạng hình ảnh',
   'mindmate.summary.kept': 'Đã để lại trên máy này',
-  'mindmate.summary.editHint':
-    'Mỗi cột có thể được thay đổi sau khi tạo. Các cột trống sẽ không xuất hiện trong biên bản đã ban hành.',
+  'mindmate.summary.editHint': 'Mỗi cột có thể được thay đổi sau khi tạo. Các cột trống sẽ không xuất hiện trong biên bản đã ban hành.',
   'mindmate.summary.pickHint': 'Chọn phạm vi tin nhắn để đưa vào biên bản',
   'mindmate.summary.allHint': 'Tóm tắt tất cả tin nhắn trong cuộc trò chuyện này',
   'mindmate.summary.sinceHint': 'Chỉ tổng hợp tin nhắn mới kể từ phút cuối được phát hành',
   'mindmate.summary.highlightsHint': 'Chỉ tổng hợp các tin nhắn được đánh dấu là thiết yếu',
   'mindmate.summary.partHint': 'Chọn thủ công các tin nhắn bạn muốn đưa vào',
   'mindmate.summary.previewTitle': 'Xem trước phút',
-  'mindmate.summary.previewHint':
-    'Mỗi cột có thể được nhấp vào để chỉnh sửa, sau đó chọn đích đến sau khi thực hiện thay đổi.',
+  'mindmate.summary.previewHint': 'Mỗi cột có thể được nhấp vào để chỉnh sửa, sau đó chọn đích đến sau khi thực hiện thay đổi.',
   'mindmate.summary.covered': 'Thời gian phủ sóng',
   'mindmate.summary.range': 'phạm vi',
   'mindmate.summary.edit': 'biên tập',
@@ -821,16 +744,12 @@ export default {
   'mindmate.summary.host': 'chủ nhà',
   'mindmate.summary.shareShort': 'chia sẻ',
   'mindmate.summary.export': 'Xuất khẩu',
-  'mindmate.summary.prompt':
-    'Vui lòng viết tóm tắt cuộc trò chuyện dựa trên các ghi chú thảo luận bên dưới, bao gồm kết luận, những bất đồng và việc cần làm. Chỉ có văn bản tóm tắt được xuất ra.',
+  'mindmate.summary.prompt': 'Vui lòng viết tóm tắt cuộc trò chuyện dựa trên các ghi chú thảo luận bên dưới, bao gồm kết luận, những bất đồng và việc cần làm. Chỉ có văn bản tóm tắt được xuất ra.',
   'mindmate.composer.summary': 'Tóm tắt cuộc trò chuyện',
-  'mindmate.composer.mindgraphPrompt':
-    'Vui lòng tổ chức cuộc thảo luận này thành một bản đồ tư duy.',
-  'mindmate.composer.summaryPrompt':
-    'Vui lòng tóm tắt nghiên cứu cho đến nay: kết luận, sự khác biệt và việc cần làm.',
+  'mindmate.composer.mindgraphPrompt': 'Vui lòng tổ chức cuộc thảo luận này thành một bản đồ tư duy.',
+  'mindmate.composer.summaryPrompt': 'Vui lòng tóm tắt nghiên cứu cho đến nay: kết luận, sự khác biệt và việc cần làm.',
   'mindmate.composer.trace': 'Phân tích dấu vết cộng tác',
-  'mindmate.composer.tracePrompt':
-    'Vui lòng thực hiện phân tích dấu vết cộng tác dựa trên cuộc thảo luận cho đến nay: đánh dấu những gì mọi người đã chia sẻ, sự khác biệt ở đâu, những hiểu biết đã được xây dựng cùng nhau và những vấn đề chưa được giải quyết.',
+  'mindmate.composer.tracePrompt': 'Vui lòng thực hiện phân tích dấu vết cộng tác dựa trên cuộc thảo luận cho đến nay: đánh dấu những gì mọi người đã chia sẻ, sự khác biệt ở đâu, những hiểu biết đã được xây dựng cùng nhau và những vấn đề chưa được giải quyết.',
   'mindmate.composer.agents': 'đại lý',
   'mindmate.composer.plugins': 'trình cắm thêm',
   'mindmate.group.membersAdded': 'Mời tham gia hội thảo',
@@ -849,8 +768,7 @@ export default {
   'nodePalette.error.couldNotGenerateBranches': 'Không thể tạo chi nhánh',
   'nodePalette.error.createDiagramFirst': 'Vui lòng tạo sơ đồ trước',
   'nodePalette.error.enterTopicText': 'Vui lòng nhập văn bản cho nút chủ đề',
-  'nodePalette.error.replacePlaceholder':
-    'Vui lòng nhập chủ đề có thật, thay thế phần giữ chỗ mặc định',
+  'nodePalette.error.replacePlaceholder': 'Vui lòng nhập chủ đề có thật, thay thế phần giữ chỗ mặc định',
   'nodePalette.fallbackTopicA': 'chủ đề A',
   'nodePalette.fallbackTopicB': 'Chủ đề B',
   'nodePalette.finish': 'Hoàn thành',
@@ -858,8 +776,7 @@ export default {
   'nodePalette.generatingProgress': 'Đang tạo... Đã nhận được {count}',
   'nodePalette.helpDimension': 'Chọn đúng 1 chiều duy nhất rồi nhấn Next để tiếp tục.',
   'nodePalette.helpFinish': 'Bấm để chọn các nút, sau đó bấm Hoàn tất để thêm vào sơ đồ.',
-  'nodePalette.helpNext':
-    'Chọn các nút, sau đó nhấp vào Tiếp theo để tạo các nút ở giai đoạn thứ hai.',
+  'nodePalette.helpNext': 'Chọn các nút, sau đó nhấp vào Tiếp theo để tạo các nút ở giai đoạn thứ hai.',
   'nodePalette.history.replaceAddNodes': 'Thay thế/thêm nút',
   'nodePalette.loadMore': 'Tải thêm',
   'nodePalette.next': 'Kế tiếp',

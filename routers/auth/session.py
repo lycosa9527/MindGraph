@@ -27,6 +27,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from config.database import get_async_db
 from models import Language, Messages, User, get_request_language
 from models.requests.requests_auth import UpdateProfileNameRequest
+from services.auth.school_sso.cookie import clear_school_sso_cookie
+from services.auth.school_sso.display_name import is_placeholder_display_name
 from services.auth.vpn_geo_enforcement import record_vpn_refresh_last_ip
 from services.monitoring.module_activity import touch_signed_in_presence
 from services.redis.cache.redis_org_cache import org_cache
@@ -50,7 +52,6 @@ from utils.auth import (
     hash_refresh_token,
     is_https,
 )
-from utils.auth.bayi_mode import is_bayi_placeholder_display_name
 from utils.auth.mg_client import client_source_from_request
 from utils.auth.request_helpers import CSRF_COOKIE_NAME
 
@@ -353,7 +354,7 @@ async def patch_profile(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=Messages.error("user_not_found", lang),
         )
-    if is_bayi_placeholder_display_name(body.name):
+    if is_placeholder_display_name(body.name, user.phone):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=Messages.error("display_name_placeholder", lang),
@@ -558,6 +559,7 @@ async def logout(
         )
 
     clear_auth_cookies(response, request)
+    clear_school_sso_cookie(response, request)
 
     # Clear the double-submit CSRF cookie so no stale token lingers post-logout
     response.delete_cookie(

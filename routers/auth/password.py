@@ -37,7 +37,6 @@ from services.auth.password_security import (
 from services.redis.redis_email_storage import normalize_verification_email
 from services.utils.error_types import DATABASE_ERRORS
 from utils.auth import (
-    AUTH_MODE,
     EMAIL_LOGIN_CN_BLOCK_ENABLED,
     get_client_ip,
     get_current_user,
@@ -68,7 +67,7 @@ def _geo_guard_reset_password_email(
     cookie stamping; None when the request may proceed. Raises HTTPException
     for non-CN service-unavailable style blocks.
     """
-    if not EMAIL_LOGIN_CN_BLOCK_ENABLED or AUTH_MODE == "bayi":
+    if not EMAIL_LOGIN_CN_BLOCK_ENABLED:
         return None
     must_deny, geo_msg_key, stamp_cn = email_cn_geo_blocked(
         get_client_ip(http_request),

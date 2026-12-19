@@ -22,33 +22,25 @@ export default {
   'aiModel.cancelGeneration': 'Anulo gjenerimin',
   'aiModel.readyCount': '{count} gati',
   'aiModel.relationshipsBadge': 'Marrëdhëniet',
-  'aiModel.relationshipsTooltip':
-    'Tërhiqni për të lidhur konceptet — AI do të gjenerojë marrëdhëniet',
+  'aiModel.relationshipsTooltip': 'Tërhiqni për të lidhur konceptet — AI do të gjenerojë marrëdhëniet',
   'aiModel.tabFocusBadge': 'Tab fokus',
-  'aiModel.tabFocusTooltip':
-    'Shtypni Tab gjatë redaktimit të pyetjes fokale për validim; pastaj zgjidhni alternativat në shirit (− / =)',
+  'aiModel.tabFocusTooltip': 'Shtypni Tab gjatë redaktimit të pyetjes fokale për validim; pastaj zgjidhni alternativat në shirit (− / =)',
   'aiModel.tabFocusQuestionBadge': 'Tab — pyetja fokale',
-  'aiModel.conceptMapFocusQuestionTabTooltip':
-    'Kur pyetja fokale është e zgjedhur ose duke u redaktuar: shtypni Tab për kontroll AI (shkruani fillimisht një pyetje substanciale; kërkohet hyrja).',
+  'aiModel.conceptMapFocusQuestionTabTooltip': 'Kur pyetja fokale është e zgjedhur ose duke u redaktuar: shtypni Tab për kontroll AI (shkruani fillimisht një pyetje substanciale; kërkohet hyrja).',
   'aiModel.tabContentRecBadge': 'Tab — përmbajtja',
   'aiModel.tabRelationshipRecBadge': 'Tab — marrëdhënia',
-  'aiModel.conceptMapConceptTabTooltip':
-    'Modaliteti i redaktimit (koncept i izoluar): shtypni Tab për formulime alternative (tema duhet të jetë vendosur).',
-  'aiModel.conceptMapRelationshipTabTooltip':
-    'Modaliteti i redaktimit ose zgjedhjes (koncept i lidhur): shtypni Tab për sugjerime marrëdhënieje fokale.',
+  'aiModel.conceptMapConceptTabTooltip': 'Modaliteti i redaktimit (koncept i izoluar): shtypni Tab për formulime alternative (tema duhet të jetë vendosur).',
+  'aiModel.conceptMapRelationshipTabTooltip': 'Modaliteti i redaktimit ose zgjedhjes (koncept i lidhur): shtypni Tab për sugjerime marrëdhënieje fokale.',
   'aiModel.tooltip.clickDeselect': 'Klikoni për të hequr zgjedhjen e {name}',
   'aiModel.tooltip.clickSelect': 'Klikoni për të zgjedhur {name}',
   'aiModel.tooltip.clickSwitch': 'Klikoni për të kaluar te rezultati i {name}',
   'aiModel.tooltip.generating': '{name} po gjeneron…',
   'aiModel.tooltip.modelFailed': 'Gjenerimi i {name} dështoi',
   'aiModel.tooltip.showingResult': 'Aktualisht shfaqet rezultati i {name}',
-  'aiModel.hostPickBadgeTooltip':
-    'Pritësi po redakton versionin e këtij modeli të diagramit (pamje multi-model)',
+  'aiModel.hostPickBadgeTooltip': 'Pritësi po redakton versionin e këtij modeli të diagramit (pamje multi-model)',
   'aiModel.hostPickBadgeAria': 'Pritësi po redakton duke përdorur {name}',
-  'autoComplete.conceptMapRealtime':
-    'Hartat e koncepteve përdorin sugjerime marrëdhëniesh në kohë reale; krijoni lidhje për të gjeneruar',
-  'autoComplete.doubleBubbleNeedBothTopics':
-    'Plotësoni të dy temat — majtas dhe djathtas — para gjenerimit',
+  'autoComplete.conceptMapRealtime': 'Hartat e koncepteve përdorin sugjerime marrëdhëniesh në kohë reale; krijoni lidhje për të gjeneruar',
+  'autoComplete.doubleBubbleNeedBothTopics': 'Plotësoni të dy temat — majtas dhe djathtas — para gjenerimit',
   'autoComplete.doubleBubbleTopicPair': '{left} kundrejt {right}',
   'autoComplete.enterTopicFirst': 'Shkruani fillimisht përmbajtjen e temës',
   'autoComplete.generationFailedRetry': 'Gjenerimi dështoi, provoni përsëri',
@@ -60,18 +52,15 @@ export default {
   'conceptMapPicker.currentFocusQuestion': 'Pyetja fokale aktuale',
   'conceptMapPicker.currentRootConcept': 'Koncepti rrënjësor aktual',
   'conceptMapPicker.focusAlternativesHint': 'Alternativa ({pageSize} për faqe, lartësi adaptive)',
-  'conceptMapPicker.rootAlternativesHint':
-    'Alternativa rrënjësore ({pageSize} për faqe, lartësi adaptive)',
+  'conceptMapPicker.rootAlternativesHint': 'Alternativa rrënjësore ({pageSize} për faqe, lartësi adaptive)',
   'conceptMapPicker.suggestionsEmpty': 'Ende nuk ka sugjerime. Shtypni = për më shumë.',
   'focusQuestion.alternativesAria': 'Pyetje fokale alternative',
   'focusQuestion.cannotReadStream': 'Nuk u lexua rrjedha e sugjerimeve',
   'focusQuestion.confirm': 'Konfirmo dhe hap kanavacën',
   'focusQuestion.emptyOwn': '(bosh)',
-  'focusQuestion.help':
-    'Pyetja fokale është çështja specifike që adresohet nga harta juaj. Vendos kufijtë — për një hartë rreth «ujit», shembujt mund të jenë «Si qarkullon uji në Tokë?» ose «Cilat janë vetitë fizike të ujit?»',
+  'focusQuestion.help': 'Pyetja fokale është çështja specifike që adresohet nga harta juaj. Vendos kufijtë — për një hartë rreth «ujit», shembujt mund të jenë «Si qarkullon uji në Tokë?» ose «Cilat janë vetitë fizike të ujit?»',
   'focusQuestion.loadMoreFailed': 'Nuk u ngarkua më shumë',
-  'focusQuestion.loginHint':
-    'Hyni për të validuar me AI dhe marrë sugjerime. Mund të shkruani një pyetje dhe vazhdoni.',
+  'focusQuestion.loginHint': 'Hyni për të validuar me AI dhe marrë sugjerime. Mund të shkruani një pyetje dhe vazhdoni.',
   'focusQuestion.needValidate': 'Fillimisht ekzekutoni kontrollin AI ose anashkaloni AI',
   'focusQuestion.networkError': 'Gabim rrjeti',
   'focusQuestion.noResult': 'Nuk ka rezultat',
@@ -80,34 +69,25 @@ export default {
   'focusQuestion.placeholder': 'Shkruani pyetjen tuaj fokale…',
   'focusQuestion.skip': 'Anashkalo',
   'focusQuestion.suggestionsEmpty': 'Ende nuk ka sugjerime. Shtypni = për një grup tjetër.',
-  'focusQuestion.suggestionsHint':
-    'Alternativa (5 për faqe: − paraardhës, = tjetër; në faqen e fundit = ngarkon më shumë)',
+  'focusQuestion.suggestionsHint': 'Alternativa (5 për faqe: − paraardhës, = tjetër; në faqen e fundit = ngarkon më shumë)',
   'focusQuestion.suggestionsRequestFailed': 'Kërkesa e sugjerimeve dështoi',
-  'focusQuestion.title':
-    "Modaliteti standard · Cila pyetje fokale duhet t'i përgjigjet kjo hartë konceptesh?",
+  'focusQuestion.title': 'Modaliteti standard · Cila pyetje fokale duhet t\'i përgjigjet kjo hartë konceptesh?',
   'focusQuestion.tooShort': 'Ju lutemi shkruani një pyetje fokale të shkurtër',
   'focusQuestion.validate': 'Kontroll AI',
   'focusQuestion.validationRequestFailed': 'Kërkesa e validimit dështoi',
   'focusQuestion.weakLabel': 'E dobët',
-  'mindmate.backupServerNotice':
-    'Diçka nuk shkon me serverin kryesor të mesazheve, ndaj jeni te serveri rezervë. Kthehuni pas disa minutash për të marrë bisedën.',
-  'mindmate.mainServerDownRetry':
-    'Serveri kryesor i mesazheve mund të mos jetë i disponueshëm. Ju lutemi provoni përsëri dhe serveri rezervë do të përdoret automatikisht.',
-  'mindmate.backupServerFailed':
-    'Serveri rezervë gjithashtu nuk mbaroi përgjigjen. Ju lutemi provoni përsëri më vonë.',
+  'mindmate.backupServerNotice': 'Diçka nuk shkon me serverin kryesor të mesazheve, ndaj jeni te serveri rezervë. Kthehuni pas disa minutash për të marrë bisedën.',
+  'mindmate.mainServerDownRetry': 'Serveri kryesor i mesazheve mund të mos jetë i disponueshëm. Ju lutemi provoni përsëri dhe serveri rezervë do të përdoret automatikisht.',
+  'mindmate.backupServerFailed': 'Serveri rezervë gjithashtu nuk mbaroi përgjigjen. Ju lutemi provoni përsëri më vonë.',
   'mindmate.networkRetry': 'Anomali në rrjet, ju lutemi kontrolloni rrjetin dhe provoni përsëri.',
   'mindmate.replyCutOff': 'Përgjigja u ndërpre, ju lutemi provoni përsëri.',
   'mindmate.serviceRetry': 'Kjo kërkesë nuk u plotësua. Ju lutemi provoni përsëri.',
   'mindmate.noReply': 'Asnjë përgjigje nuk është marrë. Ju lutemi provoni përsëri.',
-  'mindmate.defaultSuggestion1':
-    'Çfarë konfliktesh kognitivë mund të projektoj për një mësim rreth paralelogramit?',
+  'mindmate.defaultSuggestion1': 'Çfarë konfliktesh kognitivë mund të projektoj për një mësim rreth paralelogramit?',
   'mindmate.defaultSuggestion10': 'Si të përdor mësimdhënien situative në orën e historisë?',
-  'mindmate.defaultSuggestion11':
-    'Çfarë çështjesh sigurie duhet vënë re në eksperimentet e fizikës?',
-  'mindmate.defaultSuggestion12':
-    'Si të projektoj detyra shtëpie që përputhen me nivelin kognitiv të nxënësve?',
-  'mindmate.defaultSuggestion2':
-    'Më ndihmoni të krijoj një plan mësimor për frymëmarrjen qelizore.',
+  'mindmate.defaultSuggestion11': 'Çfarë çështjesh sigurie duhet vënë re në eksperimentet e fizikës?',
+  'mindmate.defaultSuggestion12': 'Si të projektoj detyra shtëpie që përputhen me nivelin kognitiv të nxënësve?',
+  'mindmate.defaultSuggestion2': 'Më ndihmoni të krijoj një plan mësimor për frymëmarrjen qelizore.',
   'mindmate.defaultSuggestion3': 'Çfarë keqkuptimesh kanë nxënësit rreth gravitetit?',
   'mindmate.defaultSuggestion4': 'Si të projektoj një seancë efektive të të mësuarit në grup?',
   'mindmate.defaultSuggestion5': 'Si të përmirësoj aftësitë shkencore të hetimit të nxënësve?',
@@ -125,12 +105,10 @@ export default {
   'mindmate.input.attachFile': 'Bashkëngjit skedar',
   'mindmate.input.dropHint': 'Lëshojeni për të ngarkuar skedarin',
   'mindmate.input.unsupportedFile': 'Mbështet vetëm imazhe, Word, PDF ose PPT',
-  'mindmate.input.docNotSupported':
-    'Formati .doc nuk mbështetet ende. Ju lutemi, konvertoni skedarin në .docx përpara se ta ngarkoni.',
+  'mindmate.input.docNotSupported': 'Formati .doc nuk mbështetet ende. Ju lutemi, konvertoni skedarin në .docx përpara se ta ngarkoni.',
   'mindmate.input.fileTooLarge': 'Skedari është shumë i madh, madhësia maksimale është {limit}MB',
   'mindmate.input.placeholder': 'Shkruani pyetjen tuaj…',
-  'mindmate.input.canvasPlaceholder':
-    'Nëse bëni pyetje rreth ikonave, ju lutemi kaloni te informacioni i ikonës "Përfshi".',
+  'mindmate.input.canvasPlaceholder': 'Nëse bëni pyetje rreth ikonave, ju lutemi kaloni te informacioni i ikonës "Përfshi".',
   'mindmate.newChat': 'Bisedë e re',
   'mindmate.goHome': 'Kthehu në faqen kryesore të MindMate',
   'mindmate.otherModules': 'Module të tjera',
@@ -143,26 +121,16 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'Ky është një diagram.',
-  'mindmate.diagramContext.purpose.circle_map':
-    'Diagramet rrethore përdoren për të zhvilluar lidhje rreth një fjale qendrore.',
-  'mindmate.diagramContext.purpose.bubble_map':
-    'Grafikët me flluska përdoren për të përshkruar karakteristikat e një objekti.',
-  'mindmate.diagramContext.purpose.double_bubble_map':
-    'Grafikët me flluska të dyfishta përdoren për të krahasuar ngjashmëritë dhe ndryshimet midis dy gjërave.',
-  'mindmate.diagramContext.purpose.tree_map':
-    'Diagramet e pemëve përdoren për të klasifikuar gjërat sipas një kriteri.',
-  'mindmate.diagramContext.purpose.brace_map':
-    'Diagramet e kllapave përdoren për të ndarë një të tërë në pjesët përbërëse të saj.',
-  'mindmate.diagramContext.purpose.flow_map':
-    'Grafikët e rrjedhës përdoren për të renditur hapat e një procesi në sekuencë.',
-  'mindmate.diagramContext.purpose.multi_flow_map':
-    'Grafikët komplekse të rrjedhës përdoren për të analizuar shkaqet dhe pasojat e një ngjarjeje.',
-  'mindmate.diagramContext.purpose.bridge_map':
-    'Një diagram urë përdoret për të ilustruar një marrëdhënie duke përdorur një grup analogjish.',
-  'mindmate.diagramContext.purpose.concept_map':
-    'Hartat e koncepteve përdoren për të organizuar konceptet dhe marrëdhëniet midis koncepteve në strukturat e njohurive.',
-  'mindmate.diagramContext.purpose.mindmap':
-    "Hartat e mendjes përdoren për t'u zgjeruar jashtë nga një temë qendrore.",
+  'mindmate.diagramContext.purpose.circle_map': 'Diagramet rrethore përdoren për të zhvilluar lidhje rreth një fjale qendrore.',
+  'mindmate.diagramContext.purpose.bubble_map': 'Grafikët me flluska përdoren për të përshkruar karakteristikat e një objekti.',
+  'mindmate.diagramContext.purpose.double_bubble_map': 'Grafikët me flluska të dyfishta përdoren për të krahasuar ngjashmëritë dhe ndryshimet midis dy gjërave.',
+  'mindmate.diagramContext.purpose.tree_map': 'Diagramet e pemëve përdoren për të klasifikuar gjërat sipas një kriteri.',
+  'mindmate.diagramContext.purpose.brace_map': 'Diagramet e kllapave përdoren për të ndarë një të tërë në pjesët përbërëse të saj.',
+  'mindmate.diagramContext.purpose.flow_map': 'Grafikët e rrjedhës përdoren për të renditur hapat e një procesi në sekuencë.',
+  'mindmate.diagramContext.purpose.multi_flow_map': 'Grafikët komplekse të rrjedhës përdoren për të analizuar shkaqet dhe pasojat e një ngjarjeje.',
+  'mindmate.diagramContext.purpose.bridge_map': 'Një diagram urë përdoret për të ilustruar një marrëdhënie duke përdorur një grup analogjish.',
+  'mindmate.diagramContext.purpose.concept_map': 'Hartat e koncepteve përdoren për të organizuar konceptet dhe marrëdhëniet midis koncepteve në strukturat e njohurive.',
+  'mindmate.diagramContext.purpose.mindmap': 'Hartat e mendjes përdoren për t\'u zgjeruar jashtë nga një temë qendrore.',
   'mindmate.diagramContext.field.center': 'Fjala qendrore: {text}',
   'mindmate.diagramContext.field.topic': 'Tema: {text}',
   'mindmate.diagramContext.field.whole': 'Në përgjithësi: {text}',
@@ -192,18 +160,13 @@ export default {
   'mindmate.openInCanvas': 'Redakto në kanavacë',
   'mindmate.openCanvasFailed': 'Nuk u hap diagrami në kanavacë.',
   'mindmate.openCanvasLoginRequired': 'Hyni për ta hapur këtë diagram në kanavacë.',
-  'mindmate.openCanvasNoLibraryId':
-    'Diagrami nuk u ruajt në bibliotekën tuaj. Hyni dhe provoni përsëri.',
-  'mindmate.openCanvasSaveRetry':
-    'Nuk u ruajt automatikisht ky diagram në bibliotekën tuaj. Rigjeneroni; kontaktoni administratorin nëse vazhdon.',
+  'mindmate.openCanvasNoLibraryId': 'Diagrami nuk u ruajt në bibliotekën tuaj. Hyni dhe provoni përsëri.',
+  'mindmate.openCanvasSaveRetry': 'Nuk u ruajt automatikisht ky diagram në bibliotekën tuaj. Rigjeneroni; kontaktoni administratorin nëse vazhdon.',
   'mindmate.openCanvasSwitchTitle': 'Ndrysho diagramin',
-  'mindmate.openCanvasSwitchBody':
-    'Hap «{target}» në kanavacë? Diagrami aktual është «{current}». Ndryshimet e paruajtura në kanavacën aktuale mund të humbasin.',
+  'mindmate.openCanvasSwitchBody': 'Hap «{target}» në kanavacë? Diagrami aktual është «{current}». Ndryshimet e paruajtura në kanavacën aktuale mund të humbasin.',
   'mindmate.openCanvasSwitchOk': 'Hap',
-  'mindmate.diagramLibraryFull':
-    'Biblioteka e diagrameve është plot. Fshini diagrame të vjetra dhe provoni përsëri.',
-  'mindmate.diagramPreviewExpired':
-    'Kjo pamje paraprake nuk është më në cache të shfletuesit — imazhi i përkohshëm u pastrua. Prekni këtë njoftim ose përdorni «Redakto në kanavacë» më poshtë për ta hapur diagramin.',
+  'mindmate.diagramLibraryFull': 'Biblioteka e diagrameve është plot. Fshini diagrame të vjetra dhe provoni përsëri.',
+  'mindmate.diagramPreviewExpired': 'Kjo pamje paraprake nuk është më në cache të shfletuesit — imazhi i përkohshëm u pastrua. Prekni këtë njoftim ose përdorni «Redakto në kanavacë» më poshtë për ta hapur diagramin.',
   'mindmate.tooltip.copy': 'Kopjo',
   'mindmate.tooltip.dislike': 'Nuk më pëlqen',
   'mindmate.tooltip.edit': 'Redakto',
@@ -212,33 +175,23 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'Ndaj',
   'mindmate.exportWordTemplate': 'Eksporto shabllonin e Word-it',
-  'mindmate.tooltip.exportWordTemplate':
-    'Eksporto sipas modelit të dizajnit të mësimdhënies në klasë të zhvillimit të të menduarit të Universitetit Normal të Pekinit',
+  'mindmate.tooltip.exportWordTemplate': 'Eksporto sipas modelit të dizajnit të mësimdhënies në klasë të zhvillimit të të menduarit të Universitetit Normal të Pekinit',
   'mindmate.exportWordTemplateOk': 'Word Design Instructional Design është eksportuar',
-  'mindmate.exportWordTemplateStarted':
-    'Dizajni udhëzues Word po krijohet dhe do të shkarkohet automatikisht pas përfundimit (mund të largoheni nga kjo faqe)',
-  'mindmate.exportWordTemplateFail':
-    'Eksportimi i shabllonit të Word dështoi, ju lutemi provoni përsëri',
-  'mindmate.exportWordTemplateFailNotFlagged':
-    'Kjo përgjigje nuk mund të eksportohet si një shabllon Word',
-  'mindmate.exportWordTemplateFailTooLarge':
-    'Përmbajtja e dizajnit udhëzues është shumë e gjatë dhe nuk mund të eksportohet',
-  'mindmate.exportWordTemplateFailNetwork':
-    'Anomali në rrjet, shkarkimi i Word-it nuk ka përfunduar, ju lutemi provoni përsëri',
-  'mindmate.exportWordTemplateFailServer':
-    'Serveri nuk arriti të gjenerojë Word, ju lutemi provoni përsëri më vonë.',
+  'mindmate.exportWordTemplateStarted': 'Dizajni udhëzues Word po krijohet dhe do të shkarkohet automatikisht pas përfundimit (mund të largoheni nga kjo faqe)',
+  'mindmate.exportWordTemplateFail': 'Eksportimi i shabllonit të Word dështoi, ju lutemi provoni përsëri',
+  'mindmate.exportWordTemplateFailNotFlagged': 'Kjo përgjigje nuk mund të eksportohet si një shabllon Word',
+  'mindmate.exportWordTemplateFailTooLarge': 'Përmbajtja e dizajnit udhëzues është shumë e gjatë dhe nuk mund të eksportohet',
+  'mindmate.exportWordTemplateFailNetwork': 'Anomali në rrjet, shkarkimi i Word-it nuk ka përfunduar, ju lutemi provoni përsëri',
+  'mindmate.exportWordTemplateFailServer': 'Serveri nuk arriti të gjenerojë Word, ju lutemi provoni përsëri më vonë.',
   'mindmate.convertToDocument': 'Konverto në dokument',
-  'mindmate.tooltip.convertToDocument':
-    'Ruaje këtë përgjigje si Word dhe përfshije atë në produktet kërkimore',
+  'mindmate.tooltip.convertToDocument': 'Ruaje këtë përgjigje si Word dhe përfshije atë në produktet kërkimore',
   'mindmate.convertToDocumentOk': 'Produkte të përfshira tashmë',
   'mindmate.untitled': 'Pa titull',
   'mindmate.greetMorning': 'Mirëmëngjes, mësues {name}',
   'mindmate.greetAfternoon': 'Mirëdita, mësues {name}',
   'mindmate.greetEvening': 'Mirëmbrëma, mësuesi {name}',
-  'mindmate.welcomeLead':
-    'Unë jam {agentName}, partneri juaj i të menduarit në mësimdhënie dhe kërkime',
-  'mindmate.welcome':
-    'Përshëndetje {username}, unë jam {agentName}, partneri juaj i të mësuarit mendues',
+  'mindmate.welcomeLead': 'Unë jam {agentName}, partneri juaj i të menduarit në mësimdhënie dhe kërkime',
+  'mindmate.welcome': 'Përshëndetje {username}, unë jam {agentName}, partneri juaj i të mësuarit mendues',
   'mindmate.welcomeSubtitle': 'Platformë virtuale AI për kërkim mësimor — mendoni kudo, kurdo',
   'aiBrainstorm.bridgeAnalogy': 'Analogji',
   'aiBrainstorm.bridgeSource': 'Burimi',
@@ -250,19 +203,15 @@ export default {
   'aiBrainstorm.error.couldNotGenerateBranches': 'Nuk u gjeneruan degët',
   'aiBrainstorm.error.createDiagramFirst': 'Ju lutemi krijoni fillimisht një diagram',
   'aiBrainstorm.error.enterTopicText': 'Ju lutemi shkruani tekst për nyjen e temës',
-  'aiBrainstorm.error.replacePlaceholder':
-    'Ju lutemi shkruani një temë reale, zëvendësoni placeholder-in parazgjedhur',
+  'aiBrainstorm.error.replacePlaceholder': 'Ju lutemi shkruani një temë reale, zëvendësoni placeholder-in parazgjedhur',
   'aiBrainstorm.fallbackTopicA': 'Tema A',
   'aiBrainstorm.fallbackTopicB': 'Tema B',
   'aiBrainstorm.finish': 'Përfundo',
   'aiBrainstorm.generatingIdeas': 'Duke gjeneruar ide…',
   'aiBrainstorm.generatingProgress': 'Duke gjeneruar… {count} të marra',
-  'aiBrainstorm.helpDimension':
-    'Zgjidhni saktësisht 1 dimension, pastaj klikoni Tjetër për të vazhduar.',
-  'aiBrainstorm.helpFinish':
-    "Klikoni për të zgjedhur nyjet, pastaj Përfundo për t'i shtuar në diagram.",
-  'aiBrainstorm.helpNext':
-    'Zgjidhni nyjet, pastaj klikoni Tjetër për të gjeneruar nyjet e fazës së dytë.',
+  'aiBrainstorm.helpDimension': 'Zgjidhni saktësisht 1 dimension, pastaj klikoni Tjetër për të vazhduar.',
+  'aiBrainstorm.helpFinish': 'Klikoni për të zgjedhur nyjet, pastaj Përfundo për t\'i shtuar në diagram.',
+  'aiBrainstorm.helpNext': 'Zgjidhni nyjet, pastaj klikoni Tjetër për të gjeneruar nyjet e fazës së dytë.',
   'aiBrainstorm.history.replaceAddNodes': 'Zëvendëso/shto nyje',
   'aiBrainstorm.loadMore': 'Ngarko më shumë',
   'aiBrainstorm.next': 'Tjetër',
@@ -309,8 +258,7 @@ export default {
   'mindmate.shareSheet.messageCount': '{n}',
   'mindmate.shareSheet.highlighted': 'I është shtuar thelbit',
   'mindmate.shareSheet.qrLabel': 'Kodi QR i faqes në internet',
-  'mindmate.shareSheet.qrHint':
-    'Skanoni kodin QR për të hyrë në platformën e mësimdhënies dhe kërkimit',
+  'mindmate.shareSheet.qrHint': 'Skanoni kodin QR për të hyrë në platformën e mësimdhënies dhe kërkimit',
   'mindmate.shareSheet.platform': 'Platforma e Mësimdhënies dhe Kërkimit Mat',
   'mindmate.shareSheet.imageAttachment': '[foto]',
   'mindmate.shareSheet.imageNamed': '[Figura] {name}',
@@ -320,8 +268,7 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'harta e mendjes',
   'rootConceptModal.addBranchAria': 'Shto degë',
   'rootConceptModal.addBranchTooltip': 'Shto degë (shmangni dublikatat)',
-  'rootConceptModal.helpFooter':
-    'Çdo skedë është një degë njohurie; konceptet mund të lidhen me rrënjën dhe të lidhen kryqëzimisht më vonë. Tërhiqni në kanavacë për lidhje automatike me rrënjën.',
+  'rootConceptModal.helpFooter': 'Çdo skedë është një degë njohurie; konceptet mund të lidhen me rrënjën dhe të lidhen kryqëzimisht më vonë. Tërhiqni në kanavacë për lidhje automatike me rrënjën.',
   'rootConceptModal.splittingLoading': 'Duke ndarë degët dhe gjeneruar konceptet…',
   'rootConceptModal.tabTitleRoot': 'Koncepti rrënjësor: {text}',
   'rootConceptModal.title': 'Koncepti rrënjësor',
@@ -331,8 +278,7 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'Hyr në seminarin shkollor',
   'mindmate.collabJoinPublicSeminar': 'Hyr në seminarin publik',
   'mindmate.collabStartSession': 'Filloni një seminar',
-  'mindmate.collabStartSessionHint':
-    'Zgjidhni një nga bisedat historike dhe zgjidhni midis zonave në kampus ose publike.',
+  'mindmate.collabStartSessionHint': 'Zgjidhni një nga bisedat historike dhe zgjidhni midis zonave në kampus ose publike.',
   'mindmate.collabStartSessionScope': 'Qëllimi i seminarit',
   'mindmate.collabStartSessionOrg': 'Në kampus',
   'mindmate.collabStartSessionPublic': 'publike',
@@ -342,8 +288,7 @@ export default {
   'mindmate.collabLaunchOrg': 'Nis dhomë bisede shkollore',
   'mindmate.collabLaunchNetwork': 'Nis dhomë bisede publike',
   'mindmate.collabLaunchTooltip': 'Nis dhomën e bisedës',
-  'mindmate.collabLaunchHistoryHint':
-    'Biseda aktuale do të regjistrohet si histori e bisedave në grup dhe e dukshme për anëtarët.',
+  'mindmate.collabLaunchHistoryHint': 'Biseda aktuale do të regjistrohet si histori e bisedave në grup dhe e dukshme për anëtarët.',
   'mindmate.collabChatroomBadge': 'Modaliteti dhomë bisede',
   'mindmate.collabSeminarOrg': 'Seminar shkollor',
   'mindmate.collabSeminarPublic': 'Seminar publik',
@@ -366,22 +311,18 @@ export default {
   'mindmate.collabPokeSent': 'Shtytja u dërgua',
   'mindmate.collabPokeOffline': 'Duket offline; e vendosëm shtytjen në radhë nëse është e mundur',
   'mindmate.collabPokeFailed': 'Nuk u dërgua shtytja',
-  'mindmate.collabInputPlaceholder':
-    "Dërgoni një mesazh, ose përdorni {'@'}MindMate për të pyetur AI…",
+  'mindmate.collabInputPlaceholder': 'Dërgoni një mesazh, ose përdorni {\'@\'}MindMate për të pyetur AI…',
   'mindmate.collabRecipientTabsLabel': 'Marrësi i mesazhit',
   'mindmate.collabRecipientAll': 'Të gjithëve',
   'mindmate.collabInputPlaceholderMindmate': 'Pyet AI…',
   'mindmate.collabInputPlaceholderAll': 'Mesazh mësuesve në këtë dhomë…',
-  'mindmate.collabInputPlaceholderSeminar': "Dërgoni një mesazh ose {'@'}{agentName}",
-  'mindmate.collabInputHint':
-    "Mesazhet e thjeshta shihen vetëm nga mësuesit; {'@'}MindMate aktivizon AI (bisedë e përbashkët)",
+  'mindmate.collabInputPlaceholderSeminar': 'Dërgoni një mesazh ose {\'@\'}{agentName}',
+  'mindmate.collabInputHint': 'Mesazhet e thjeshta shihen vetëm nga mësuesit; {\'@\'}MindMate aktivizon AI (bisedë e përbashkët)',
   'mindmate.collabSharedPanelTitle': 'Hyr në dhomën e bisedës',
-  'mindmate.collabSharedCodeHint':
-    "Shkruani kodin e ftesës (xxx-xxx) për t'u bashkuar me një dhomë bisede MindMate të përbashkët.",
+  'mindmate.collabSharedCodeHint': 'Shkruani kodin e ftesës (xxx-xxx) për t\'u bashkuar me një dhomë bisede MindMate të përbashkët.',
   'mindmate.collabStartOrg': 'Nis dhomë organizate',
   'mindmate.collabStartNetwork': 'Nis dhe ndaj kodin',
-  'mindmate.collabJoinByCode':
-    "Shkruani një kod ftese me 6 karaktere për t'u bashkuar me një dhomë MindMate të përbashkët.",
+  'mindmate.collabJoinByCode': 'Shkruani një kod ftese me 6 karaktere për t\'u bashkuar me një dhomë MindMate të përbashkët.',
   'mindmate.collabParticipants': 'pjesëmarrës',
   'mindmate.collabNoOrgSessions': 'Nuk ka dhoma organizate aktive',
   'mindmate.collabStarted': 'Dhoma e bashkëpunimit u nis',
@@ -397,8 +338,7 @@ export default {
   'mindmate.collabRoomClosing': 'Pritësi po mbyll këtë seminar…',
   'mindmate.collabConnectionDenied': 'Nuk u lidh me këtë seminar.',
   'mindmate.collabConnectionAuthFailed': 'Sesioni juaj skadoi. Ju lutemi hyni përsëri.',
-  'mindmate.collabConnectionLimit':
-    'Shumë lidhje të hapura. Mbyllni një skedë tjetër dhe provoni përsëri.',
+  'mindmate.collabConnectionLimit': 'Shumë lidhje të hapura. Mbyllni një skedë tjetër dhe provoni përsëri.',
   'mindmate.collabDuplicateTab': 'Ky seminar është i hapur në një skedë ose dritare tjetër.',
   'mindmate.collabStreamAborted': 'Përgjigja u ndërpre',
   'mindmate.collabMindmateResponding': 'MindMate po përgjigjet — ju lutemi prisni',
@@ -416,7 +356,7 @@ export default {
   'mindmate.collabErrorRoomClosed': 'Seminari ka përfunduar. Mesazhi juaj nuk u dërgua.',
   'mindmate.collabErrorRateLimit': 'Po dërgoni mesazhe shumë shpejt. Ju lutemi prisni.',
   'mindmate.collabErrorContentTooLong': 'Mesazhi është shumë i gjatë. Ju lutemi shkurtojeni.',
-  'mindmate.collabErrorMessageTooLarge': "Mesazhi është shumë i madh për t'u dërguar.",
+  'mindmate.collabErrorMessageTooLarge': 'Mesazhi është shumë i madh për t\'u dërguar.',
   'mindmate.collabErrorDify': 'Përgjigja e AI dështoi. Ju lutemi provoni përsëri.',
   'mindmate.collabErrorInvalidPayload': 'Format mesazhi i pavlefshëm.',
   'mindmate.collabMembersLoadFailed': 'Nuk u ngarkua lista e anëtarëve.',
@@ -437,8 +377,7 @@ export default {
   'mindmate.collabSavedRenamed': 'të riemërtuar',
   'mindmate.collabSavedRenameFailed': 'Riemërtimi dështoi, ju lutemi provoni përsëri më vonë',
   'mindmate.collabSavedDeleteTitle': 'Fshi seminarin',
-  'mindmate.collabSavedDeleteConfirm':
-    'Jeni i sigurt që dëshironi ta fshini këtë seminar? Ky veprim nuk mund të zhbëhet.',
+  'mindmate.collabSavedDeleteConfirm': 'Jeni i sigurt që dëshironi ta fshini këtë seminar? Ky veprim nuk mund të zhbëhet.',
   'mindmate.collabSavedDeleted': 'Fshirë',
   'mindmate.collabSavedDeleteFailed': 'Fshirja dështoi, ju lutemi provoni përsëri më vonë',
   'mindmate.collabSavedPinFailed': 'PIN-i nuk mund të përditësohet, provo sërish më vonë.',
@@ -450,8 +389,7 @@ export default {
   'mindmate.home.modeSeminar': 'Diskutim i bisedës në grup',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.home.seminarDemoShortLabel': 'Demo',
-  'mindmate.seminarDemo.readonly':
-    'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Shkruani temën e seminarit',
   'mindmate.home.seminarSuggestLabel': 'Mund të filloni kështu:',
   'mindmate.home.seminarSuggestStart': 'Filloni mësimdhënien dhe kërkimin në kampus',
@@ -477,10 +415,8 @@ export default {
   'mindmate.home.brief.participants': 'Pjesëmarrësit',
   'mindmate.home.brief.visibilityOrg': 'Mësimdhënia dhe kërkimi në kampus',
   'mindmate.home.brief.visibilityNetwork': 'Mësimdhënia dhe kërkimi ndërshkollor',
-  'mindmate.home.brief.orgHint':
-    'Anëtarët e shkollës nuk kanë nevojë të bien dakord. Pasi të aktivizohen, ato do të shfaqen drejtpërdrejt në mësimdhënien dhe kërkimin e historisë së njëri-tjetrit.',
-  'mindmate.home.brief.networkHint':
-    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint': 'Anëtarët e shkollës nuk kanë nevojë të bien dakord. Pasi të aktivizohen, ato do të shfaqen drejtpërdrejt në mësimdhënien dhe kërkimin e historisë së njëri-tjetrit.',
+  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'Asnjë caktim roli ende',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'Nuk ka njerëz që përputhen',
@@ -499,22 +435,16 @@ export default {
   'mindmate.home.brief.orgSearch': 'Organizata e kërkimit',
   'mindmate.home.brief.orgSelectAll': 'Zgjidh të gjitha',
   'mindmate.home.brief.orgClearAll': 'E qartë',
-  'mindmate.home.brief.orgInviteHint':
-    'Ekranioni organizatat e tjera dhe kontrolloni kutinë e ftesës së mësuesit dhe bashkohuni pasi pala tjetër bie dakord.',
-  'mindmate.home.brief.orgListEmpty':
-    'Aktualisht nuk ka asnjë organizatë për të filtruar, ju lutemi provoni përsëri më vonë.',
-  'mindmate.home.brief.phoneInviteHint':
-    'Futni numrin e telefonit celular të regjistruar të palës tjetër për të kërkuar dhe kontrolluar ftesën. Pala tjetër pranon të bashkohet.',
-  'mindmate.home.brief.inviteCodeHint':
-    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.orgInviteHint': 'Ekranioni organizatat e tjera dhe kontrolloni kutinë e ftesës së mësuesit dhe bashkohuni pasi pala tjetër bie dakord.',
+  'mindmate.home.brief.orgListEmpty': 'Aktualisht nuk ka asnjë organizatë për të filtruar, ju lutemi provoni përsëri më vonë.',
+  'mindmate.home.brief.phoneInviteHint': 'Futni numrin e telefonit celular të regjistruar të palës tjetër për të kërkuar dhe kontrolluar ftesën. Pala tjetër pranon të bashkohet.',
+  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'Gjeneroni kodin e ftesës',
   'mindmate.home.brief.inviteCodeRefresh': 'Ndrysho një tjetër',
   'mindmate.home.brief.inviteCopyMessage': 'Kopjo tekstin e ftesës',
-  'mindmate.home.brief.inviteShareText':
-    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'Teksti i ftesës është kopjuar',
-  'mindmate.home.brief.inviteCodeAfterStart':
-    'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'Zgjidhni anëtarë',
   'mindmate.home.brief.memberSelected': '{count} selected',
   'mindmate.home.brief.memberSelectedEmpty': 'Zgjidhni anëtarët që dëshironi të ftoni nga e majta',
@@ -523,8 +453,7 @@ export default {
   'mindmate.home.brief.phoneSearch': 'Gjeni',
   'mindmate.home.brief.phoneAdd': 'Shtoni në',
   'mindmate.home.brief.phoneAdded': 'Shtuar',
-  'mindmate.home.brief.phoneEmpty':
-    'Llogaria që korrespondon me numrin e telefonit celular nuk u gjet',
+  'mindmate.home.brief.phoneEmpty': 'Llogaria që korrespondon me numrin e telefonit celular nuk u gjet',
   'mindmate.home.brief.phoneInvalid': 'Fut një numër të vlefshëm telefoni celular 11-shifror',
   'mindmate.home.brief.phoneError': 'Kërkimi dështoi, ju lutemi provoni përsëri më vonë',
   'mindmate.home.brief.phoneNoOrg': 'Nuk është regjistruar në shkollë',
@@ -532,8 +461,7 @@ export default {
   'mindmate.home.brief.roleAssign': 'Caktimi i roleve',
   'mindmate.home.brief.role.leader': 'Drejtuesi i ekipit',
   'mindmate.home.brief.transferLeaderTitle': 'Drejtuesi i ekipit të transferimeve',
-  'mindmate.home.brief.transferLeaderConfirm':
-    'Konfirmoni transferimin e drejtuesit të ekipit në "{name}"? Pas transferimit, ju do të humbni të drejtat për të përfunduar seminaret, për të ndryshuar rolet dhe për të hequr anëtarët.',
+  'mindmate.home.brief.transferLeaderConfirm': 'Konfirmoni transferimin e drejtuesit të ekipit në "{name}"? Pas transferimit, ju do të humbni të drejtat për të përfunduar seminaret, për të ndryshuar rolet dhe për të hequr anëtarët.',
   'mindmate.home.brief.role.leadPrep': 'personi kryesor rezervë',
   'mindmate.home.brief.role.coPrep': 'Mbështetëse',
   'mindmate.home.brief.role.expert': 'ekspert',
@@ -544,13 +472,11 @@ export default {
   'mindmate.home.brief.role.custom': 'Personalizoje',
   'mindmate.home.brief.role.customAdd': 'Roli i personalizuar',
   'mindmate.home.brief.role.customPlaceholder': 'Fut emrin e rolit',
-  'mindmate.home.brief.role.customHint':
-    'Mund të futni drejtpërdrejt një emër roli të personalizuar',
+  'mindmate.home.brief.role.customHint': 'Mund të futni drejtpërdrejt një emër roli të personalizuar',
   'mindmate.home.brief.resources': 'Përgatitja e burimeve',
   'mindmate.home.brief.optional': 'Fakultative',
   'mindmate.home.brief.more': 'Më shumë cilësime',
-  'mindmate.home.brief.resourceHint':
-    'Ju mund të ngarkoni dokumente ose fotografi si materiale mësimore, materiale teorike, materiale rasti, etj.',
+  'mindmate.home.brief.resourceHint': 'Ju mund të ngarkoni dokumente ose fotografi si materiale mësimore, materiale teorike, materiale rasti, etj.',
   'mindmate.home.brief.upload': 'Ngarko skedarë',
   'mindmate.home.brief.skipResources': 'Nuk po ngarkohet ende',
   'mindmate.home.brief.open': 'Filloni mësimin dhe kërkimin',
@@ -559,13 +485,11 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'Ju lutemi plotësoni së pari: {parts}',
   'mindmate.home.memberDialogTitle': 'Zgjidhni mësuesit pjesëmarrës',
-  'mindmate.home.memberDialogHint':
-    'Pasi të zgjidhni kolegët, formoni një grup mësimor dhe kërkimor dhe ftojini ata të marrin pjesë në këtë seminar në kampus.',
+  'mindmate.home.memberDialogHint': 'Pasi të zgjidhni kolegët, formoni një grup mësimor dhe kërkimor dhe ftojini ata të marrin pjesë në këtë seminar në kampus.',
   'mindmate.home.memberDialogConfirm': 'Formoni një grup mësimor dhe kërkimor',
   'mindmate.home.memberDialogEmpty': 'Nuk ka kolegë për të ftuar',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint':
-    'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'Shtoni në',
   'mindmate.home.groupInfo': 'Informacion në grup',
   'mindmate.taskPane.members': 'anëtar',
@@ -576,8 +500,7 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'Kërko anëtarët',
   'mindmate.highlights.title': 'Thelbi i grupit',
-  'mindmate.highlights.hint':
-    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'Nuk ka ende esencë grupore',
   'mindmate.highlights.pin': 'Vendos si esencë',
   'mindmate.highlights.added': 'Tashmë i është bashkuar thelbit të grupit',
@@ -587,8 +510,7 @@ export default {
   'mindmate.highlights.filterMine': 'kam vendosur {n}',
   'mindmate.highlights.locate': 'Gjeni vendndodhjen e bisedës',
   'mindmate.highlights.createdBy': 'Krijuar nga · {name}',
-  'mindmate.highlights.removeHint':
-    'Vetëm pronarët e grupeve dhe administratorët e mësimdhënies dhe kërkimit mund të heqin mesazhet thelbësore',
+  'mindmate.highlights.removeHint': 'Vetëm pronarët e grupeve dhe administratorët e mësimdhënies dhe kërkimit mund të heqin mesazhet thelbësore',
   'mindmate.highlights.noticeSetOwn': 'Mesazhi juaj është caktuar si mesazh i veçuar',
   'mindmate.highlights.noticeSetOther': 'Mesazhi i {name} është caktuar si mesazhi kryesor',
   'mindmate.highlights.noticeCancelOwn': 'Mesazhi juaj kryesor është anuluar.',
@@ -603,15 +525,13 @@ export default {
   'mindmate.home.renameSeminarSaved': 'Emri i shoqatës mësimore dhe kërkimore është përditësuar',
   'mindmate.home.renameSeminarFailed': 'Emri i seminarit mësimor nuk mund të përditësohet',
   'mindmate.home.inviteDialogTitle': 'Ftojeni të bashkoheni në seminar',
-  'mindmate.home.inviteDialogHint':
-    'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'Kopjo lidhjen e ftesës',
   'mindmate.home.inviteCopyCode': 'Kopjo kodin e ftesës',
   'mindmate.home.inviteCopied': 'Lidhja e ftesës u kopjua',
   'mindmate.home.inviteCodeCopied': 'Kodi i ftesës është kopjuar',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint':
-    "Ngarko materialet e sfondit të ndara për këtë seminar në mënyrë që të gjithë në dhomë t'i shohin ato.",
+  'mindmate.folder.hint': 'Ngarko materialet e sfondit të ndara për këtë seminar në mënyrë që të gjithë në dhomë t\'i shohin ato.',
   'mindmate.folder.upload': 'Ngarko skedarë',
   'mindmate.folder.uploaded': 'Burimet e përbashkëta janë shtuar',
   'mindmate.shelf.archive': 'Arkivi',
@@ -627,12 +547,9 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} hoqi "{title}" nga produkti',
   'mindmate.shelf.noticeRemovedResourceOwn': 'Ke hequr "{title}" nga burimi',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} hoqi "{title}" nga burimi',
-  'mindmate.seminar.spectatorLead':
-    'Ju vëzhgoni dhe mësoni. Mund të shikoni diskutime, të hapni materiale dhe të ruani fotografitë e njerëzve të tjerë në kanavacën tuaj.',
-  'mindmate.seminar.spectatorLimit':
-    'Nuk mund të flasësh, të përgjigjesh, të ngarkosh, të shkarkosh, të citosh ose të ftosh.',
-  'mindmate.seminar.spectatorFiles':
-    'Mund të hapet për shikim, por nuk mund të shkarkohet ose modifikohet.',
+  'mindmate.seminar.spectatorLead': 'Ju vëzhgoni dhe mësoni. Mund të shikoni diskutime, të hapni materiale dhe të ruani fotografitë e njerëzve të tjerë në kanavacën tuaj.',
+  'mindmate.seminar.spectatorLimit': 'Nuk mund të flasësh, të përgjigjesh, të ngarkosh, të shkarkosh, të citosh ose të ftosh.',
+  'mindmate.seminar.spectatorFiles': 'Mund të hapet për shikim, por nuk mund të shkarkohet ose modifikohet.',
   'mindmate.highlights.export': 'ndajnë',
   'mindmate.highlights.exportAll': 'Ndani të gjitha',
   'mindmate.highlights.exportPick': 'Zgjidhni për të ndarë',
@@ -671,31 +588,26 @@ export default {
   'mindmate.artifacts.diagramFallback': 'Grafiku MindGraph',
   'mindmate.docViewer.title': 'Pamja paraprake e dokumentit',
   'mindmate.docViewer.download': 'shkarkojnë',
-  'mindmate.docViewer.unsupported':
-    'Ky format skedari aktualisht nuk mbështet pamjen paraprake në internet, ju lutemi shkarkoni dhe shikoni atë.',
+  'mindmate.docViewer.unsupported': 'Ky format skedari aktualisht nuk mbështet pamjen paraprake në internet, ju lutemi shkarkoni dhe shikoni atë.',
   'mindmate.docViewer.loadFailed': 'Skedari nuk mund të hapet',
   'mindmate.docViewer.converting': 'Dokumenti po konvertohet për lexim...',
-  'mindmate.docViewer.convertFailed':
-    'Konvertimi i dokumentit dështoi. Provo sërish më vonë ose shkarkoje dhe shiko',
+  'mindmate.docViewer.convertFailed': 'Konvertimi i dokumentit dështoi. Provo sërish më vonë ose shkarkoje dhe shiko',
   'mindmate.docViewer.cite': 'Citim',
   'mindmate.docViewer.cited': 'Kutia e hyrjes është shtuar dhe do të përfshihet gjatë dërgimit.',
   'mindmate.docViewer.fullscreen': 'ekran të plotë',
   'mindmate.docViewer.exitFullscreen': 'Dilni nga ekrani i plotë',
   'mindmate.folder.more': 'Më shumë veprime',
   'mindmate.folder.rename': 'Riemërto',
-  'mindmate.folder.renameHint':
-    'Futni një emër të ri skedari (ekstensioni duhet të mbetet i njëjtë)',
+  'mindmate.folder.renameHint': 'Futni një emër të ri skedari (ekstensioni duhet të mbetet i njëjtë)',
   'mindmate.folder.renameRequired': 'Ju lutemi shkruani një emër skedari',
   'mindmate.folder.pin': 'pin në krye',
   'mindmate.folder.unpin': 'Zhgozhdoni',
   'mindmate.folder.delete': 'fshij',
-  'mindmate.folder.deleteConfirm':
-    'Jeni i sigurt që dëshironi të fshini "{name}"? Nuk mund të rikthehet pas fshirjes.',
+  'mindmate.folder.deleteConfirm': 'Jeni i sigurt që dëshironi të fshini "{name}"? Nuk mund të rikthehet pas fshirjes.',
   'mindmate.composer.more': 'Më shumë',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint':
-    'Futni udhëzimet për të gjeneruar një hartë mendore, si p.sh.: krahasoni me një tabelë me flluskë të dyfishtë...',
-  'mindmate.composer.mindmateTagHint': "Mesazhi tjetër do t'i dërgohet MindMate",
+  'mindmate.composer.mindgraphHint': 'Futni udhëzimet për të gjeneruar një hartë mendore, si p.sh.: krahasoni me një tabelë me flluskë të dyfishtë...',
+  'mindmate.composer.mindmateTagHint': 'Mesazhi tjetër do t\'i dërgohet MindMate',
   'mindmate.composer.voice': 'rekord interviste',
   'mindmate.composer.voiceMessage': 'Mbajeni për të folur',
   'mindmate.composer.voiceHoldSend': 'Lëshojeni për ta dërguar, rrëshqitni lart për ta anuluar',
@@ -707,8 +619,7 @@ export default {
   'mindmate.composer.voiceFailed': 'Mikrofoni nuk mund të përdoret',
   'mindmate.faceChat.title': 'Regjistroni mësimdhënien dhe kërkimin jashtë linje ballë për ballë',
   'mindmate.faceChat.subtitle': 'Identifikoni kolegët që flasin dhe ndani të dhënat e intervistave',
-  'mindmate.faceChat.scenes':
-    'I përshtatshëm për mbledhjet e grupeve mësimore dhe kërkimore, seminare për përgatitjen e mësimeve dhe dëgjimin dhe vlerësimin e leksioneve',
+  'mindmate.faceChat.scenes': 'I përshtatshëm për mbledhjet e grupeve mësimore dhe kërkimore, seminare për përgatitjen e mësimeve dhe dëgjimin dhe vlerësimin e leksioneve',
   'mindmate.faceChat.start': 'Filloni regjistrimin',
   'mindmate.faceChat.generate': 'Krijo përmbledhje',
   'mindmate.faceChat.saveFailed': 'Historiku i intervistave nuk mund të ruhet',
@@ -776,8 +687,7 @@ export default {
   'mindmate.summary.pick': 'Ju lutemi zgjidhni një mesazh për ta përmbledhur',
   'mindmate.summary.working': 'Duke përmbledhur…',
   'mindmate.summary.failed': 'Përmbledhja nuk mund të gjenerohet',
-  'mindmate.summary.busy':
-    'Ju lutemi prisni derisa përgjigja aktuale të përfundojë përpara se ta dërgoni',
+  'mindmate.summary.busy': 'Ju lutemi prisni derisa përgjigja aktuale të përfundojë përpara se ta dërgoni',
   'mindmate.summary.scopeAll': 'Të gjitha lajmet',
   'mindmate.summary.scopePart': '{n} artikuj të zgjedhur',
   'mindmate.summary.cardTitle': 'Përmbledhje e bisedës',
@@ -804,16 +714,14 @@ export default {
   'mindmate.summary.collapse': 'mbyll',
   'mindmate.summary.share': 'Ndani si imazh',
   'mindmate.summary.kept': 'Tashmë e mbetur në këtë makinë',
-  'mindmate.summary.editHint':
-    'Çdo kolonë mund të ndryshohet pas gjenerimit. Kolonat boshe nuk do të shfaqen në procesverbalet e lëshuara.',
+  'mindmate.summary.editHint': 'Çdo kolonë mund të ndryshohet pas gjenerimit. Kolonat boshe nuk do të shfaqen në procesverbalet e lëshuara.',
   'mindmate.summary.pickHint': 'Zgjidhni gamën e mesazheve që do të përfshini në minuta',
   'mindmate.summary.allHint': 'Përmblidhni të gjitha mesazhet në këtë bisedë',
   'mindmate.summary.sinceHint': 'Mblidhni vetëm mesazhe të reja që nga momenti i fundit i lëshimit',
   'mindmate.summary.highlightsHint': 'Vetëm mesazhet e përmbledhura të shënuara si thelbësore',
   'mindmate.summary.partHint': 'Zgjidhni manualisht mesazhet që dëshironi të përfshini',
   'mindmate.summary.previewTitle': 'Pamja paraprake e minutave',
-  'mindmate.summary.previewHint':
-    'Çdo kolonë mund të klikohet për të redaktuar dhe më pas zgjidhni destinacionin pasi të keni bërë ndryshime.',
+  'mindmate.summary.previewHint': 'Çdo kolonë mund të klikohet për të redaktuar dhe më pas zgjidhni destinacionin pasi të keni bërë ndryshime.',
   'mindmate.summary.covered': 'Koha e mbulimit',
   'mindmate.summary.range': 'fushëveprimi',
   'mindmate.summary.edit': 'redaktoni',
@@ -821,8 +729,7 @@ export default {
   'mindmate.summary.quoteCount': 'Totali {n} artikuj',
   'mindmate.summary.scopeAllCount': 'Të gjitha mesazhet · {n} në total',
   'mindmate.summary.scopeSinceCount': 'Që nga minuta e fundit · {n} në total',
-  'mindmate.summary.scopeHighlightsCount':
-    'Të vendosur tashmë si pika kryesore · Një total prej {n} artikujsh',
+  'mindmate.summary.scopeHighlightsCount': 'Të vendosur tashmë si pika kryesore · Një total prej {n} artikujsh',
   'mindmate.summary.scopePartCount': 'Mesazhe të zgjedhura vetë · Totali {n}',
   'mindmate.summary.ready': 'Gjeneruar',
   'mindmate.summary.viewDetail': 'kontrolloni detajet',
@@ -837,18 +744,15 @@ export default {
   'mindmate.summary.host': 'pritës',
   'mindmate.summary.shareShort': 'ndajnë',
   'mindmate.summary.export': 'Eksporto',
-  'mindmate.summary.prompt':
-    'Ju lutemi shkruani një përmbledhje të bisedës bazuar në shënimet e diskutimit më poshtë, duke përfshirë përfundimet, mosmarrëveshjet dhe detyrat. Dalohet vetëm teksti përmbledhës.',
+  'mindmate.summary.prompt': 'Ju lutemi shkruani një përmbledhje të bisedës bazuar në shënimet e diskutimit më poshtë, duke përfshirë përfundimet, mosmarrëveshjet dhe detyrat. Dalohet vetëm teksti përmbledhës.',
   'mindmate.composer.summary': 'Përmbledhje e bisedës',
   'mindmate.composer.mindgraphPrompt': 'Ju lutemi organizoni këtë diskutim në një hartë mendore.',
-  'mindmate.composer.summaryPrompt':
-    'Ju lutemi përmblidhni hulumtimin e deritanishëm: përfundimet, dallimet dhe detyrat.',
+  'mindmate.composer.summaryPrompt': 'Ju lutemi përmblidhni hulumtimin e deritanishëm: përfundimet, dallimet dhe detyrat.',
   'mindmate.composer.trace': 'Analiza e gjurmëve të bashkëpunimit',
-  'mindmate.composer.tracePrompt':
-    'Ju lutemi bëni një analizë të përbashkët të gjurmëve bazuar në diskutimin e deritanishëm: shënoni atë që të gjithë kanë ndarë, ku janë dallimet, mirëkuptimet që janë ndërtuar së bashku dhe çështjet që nuk janë zgjidhur ende.',
+  'mindmate.composer.tracePrompt': 'Ju lutemi bëni një analizë të përbashkët të gjurmëve bazuar në diskutimin e deritanishëm: shënoni atë që të gjithë kanë ndarë, ku janë dallimet, mirëkuptimet që janë ndërtuar së bashku dhe çështjet që nuk janë zgjidhur ende.',
   'mindmate.composer.agents': 'agjent',
   'mindmate.composer.plugins': 'plug-in',
-  'mindmate.group.membersAdded': "Të ftuar për t'iu bashkuar seminarit",
+  'mindmate.group.membersAdded': 'Të ftuar për t\'iu bashkuar seminarit',
   'mindmate.group.membersAddFailed': 'Nuk mund të shtohet anëtar',
   'mindmate.group.roleUpdateFailed': 'Roli nuk mund të modifikohet',
   'mindmate.group.memberRemoveFailed': 'Anëtari nuk mund të hiqet',
@@ -864,19 +768,15 @@ export default {
   'nodePalette.error.couldNotGenerateBranches': 'Nuk u gjeneruan degët',
   'nodePalette.error.createDiagramFirst': 'Ju lutemi krijoni fillimisht një diagram',
   'nodePalette.error.enterTopicText': 'Ju lutemi shkruani tekst për nyjen e temës',
-  'nodePalette.error.replacePlaceholder':
-    'Ju lutemi shkruani një temë reale, zëvendësoni placeholder-in parazgjedhur',
+  'nodePalette.error.replacePlaceholder': 'Ju lutemi shkruani një temë reale, zëvendësoni placeholder-in parazgjedhur',
   'nodePalette.fallbackTopicA': 'Tema A',
   'nodePalette.fallbackTopicB': 'Tema B',
   'nodePalette.finish': 'Përfundo',
   'nodePalette.generatingIdeas': 'Duke gjeneruar ide…',
   'nodePalette.generatingProgress': 'Duke gjeneruar… {count} të marra',
-  'nodePalette.helpDimension':
-    'Zgjidhni saktësisht 1 dimension, pastaj klikoni Tjetër për të vazhduar.',
-  'nodePalette.helpFinish':
-    "Klikoni për të zgjedhur nyjet, pastaj Përfundo për t'i shtuar në diagram.",
-  'nodePalette.helpNext':
-    'Zgjidhni nyjet, pastaj klikoni Tjetër për të gjeneruar nyjet e fazës së dytë.',
+  'nodePalette.helpDimension': 'Zgjidhni saktësisht 1 dimension, pastaj klikoni Tjetër për të vazhduar.',
+  'nodePalette.helpFinish': 'Klikoni për të zgjedhur nyjet, pastaj Përfundo për t\'i shtuar në diagram.',
+  'nodePalette.helpNext': 'Zgjidhni nyjet, pastaj klikoni Tjetër për të gjeneruar nyjet e fazës së dytë.',
   'nodePalette.history.replaceAddNodes': 'Zëvendëso/shto nyje',
   'nodePalette.loadMore': 'Ngarko më shumë',
   'nodePalette.next': 'Tjetër',

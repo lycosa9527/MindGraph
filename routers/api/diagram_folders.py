@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import noload
 
 from config.database import get_async_db
 from models.domain.diagram_folders import (
@@ -68,6 +69,7 @@ async def list_diagram_folders(
             count_expr = func.count(Diagram.id).filter(~Diagram.is_deleted)
             result = await db.execute(
                 select(DiagramFolder, count_expr)
+                .options(noload(DiagramFolder.user), noload(DiagramFolder.diagrams))
                 .outerjoin(
                     Diagram,
                     (Diagram.folder_id == DiagramFolder.id) & (~Diagram.is_deleted),
@@ -116,8 +118,6 @@ async def create_diagram_folder(
         await db.rollback()
         logger.error("[DiagramFolders] create failed user=%s: %s", current_user.id, exc)
         raise HTTPException(status_code=500, detail="Failed to create folder") from exc
-    await db.refresh(folder)
-
     logger.info("[DiagramFolders] Created folder %s for user %s", folder.id, current_user.id)
     return _folder_response(folder)
 
@@ -135,7 +135,9 @@ async def update_diagram_folder(
     await check_endpoint_rate_limit("diagram_folders", identifier, max_requests=60, window_seconds=60)
 
     result = await db.execute(
-        select(DiagramFolder).where(
+        select(DiagramFolder)
+        .options(noload(DiagramFolder.user), noload(DiagramFolder.diagrams))
+        .where(
             DiagramFolder.id == folder_id,
             DiagramFolder.user_id == current_user.id,
         )
@@ -155,7 +157,6 @@ async def update_diagram_folder(
         await db.rollback()
         logger.error("[DiagramFolders] update failed folder=%s: %s", folder_id, exc)
         raise HTTPException(status_code=500, detail="Failed to update folder") from exc
-    await db.refresh(folder)
 
     return _folder_response(folder)
 

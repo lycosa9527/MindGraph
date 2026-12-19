@@ -12,6 +12,7 @@ import os
 from fastapi import Request
 
 from utils.auth.request_helpers import is_https
+from utils.auth.school_public_host import school_origin_from_request_host
 from utils.public_hosts import rewrite_legacy_public_origin
 from utils.public_https_url import (
     normalize_external_base_url,
@@ -24,7 +25,12 @@ def public_site_origin_from_request(request: Request) -> str:
     """Resolve the public origin for the manifest, skill zip, and add-in.
 
     Public hosts are https. A legacy ``mg`` host is rewritten to ``www``.
+    A school host keeps that origin so an installed app opens the school site.
     """
+    school_origin = school_origin_from_request_host(request.headers.get("Host") or "")
+    if school_origin:
+        return school_origin
+
     external_base = normalize_external_base_url(os.getenv("EXTERNAL_BASE_URL", ""))
     if external_base:
         return external_base

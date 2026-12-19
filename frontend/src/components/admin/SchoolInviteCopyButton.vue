@@ -6,13 +6,14 @@ import { computed } from 'vue'
 
 import { DocumentCopy } from '@element-plus/icons-vue'
 
-import { useLanguage, useNotifications, usePublicSiteUrl } from '@/composables'
+import { schoolInviteSiteUrl, useLanguage, useNotifications, usePublicSiteUrl } from '@/composables'
 import { copySchoolInvitationPayload } from '@/utils/admin/copySchoolInvitationCode'
 import { mobileOrgInviteClipboardText } from '@/utils/mobileOrganizations'
 
 const props = defineProps<{
   organizationName: string
   invitationCode: string
+  publicHostname?: string | null
 }>()
 
 const { t } = useLanguage()
@@ -23,7 +24,7 @@ const shareText = computed(() =>
   mobileOrgInviteClipboardText(
     (key, named) => t(key, named),
     { name: props.organizationName, invitationCode: props.invitationCode },
-    publicSiteUrl.value,
+    schoolInviteSiteUrl(props.publicHostname, publicSiteUrl.value),
     String(t('admin.organizationName'))
   )
 )

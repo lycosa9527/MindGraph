@@ -52,7 +52,7 @@ function onCommand(command: string): void {
           <I18nText k="sidebar.actions.removeFromFolder" />
         </ElDropdownItem>
         <ElDropdownItem
-          v-if="showArchive && folders.length > 0"
+          v-if="(showArchive || showUnfile) && folders.length > 0"
           class="diagram-submenu-item"
         >
           <ElDropdown
@@ -132,11 +132,20 @@ function onCommand(command: string): void {
             k="sidebar.actions.pinToTop"
           />
         </ElDropdownItem>
-        <ElDropdownItem command="rename">
+        <ElDropdownItem
+          v-if="diagram.share_role !== 'recipient'"
+          command="rename"
+        >
           <I18nText k="sidebar.actions.rename" />
         </ElDropdownItem>
         <ElDropdownItem command="delete">
-          <I18nText k="sidebar.actions.delete" />
+          <I18nText
+            v-if="diagram.share_role === 'recipient'"
+            k="sidebar.actions.removeFromLibrary"
+          /><I18nText
+            v-else
+            k="sidebar.actions.delete"
+          />
         </ElDropdownItem>
       </ElDropdownMenu>
     </template>

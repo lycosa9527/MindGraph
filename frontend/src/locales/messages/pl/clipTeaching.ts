@@ -45,21 +45,18 @@ export default {
   'clipTeaching.untitled': 'nienazwany kawałek',
   'clipTeaching.uploadDeck': 'Prześlij PPTX',
   'clipTeaching.uploadVideo': 'Prześlij wideo',
-  'clipTeaching.libraryIntro':
-    'Review classroom moments, mark teaching moves and discuss them with colleagues.',
+  'clipTeaching.libraryIntro': 'Review classroom moments, mark teaching moves and discuss them with colleagues.',
   'clipTeaching.newLesson': 'New lesson',
   'clipTeaching.newTitle': 'Untitled lesson',
   'clipTeaching.libraryCount': 'Lessons ({n})',
   'clipTeaching.search': 'Search by lesson or creator',
   'clipTeaching.noResults': 'No matching lessons',
-  'clipTeaching.emptyLibrary':
-    'No lessons yet. An administrator can upload a recording to get started.',
+  'clipTeaching.emptyLibrary': 'No lessons yet. An administrator can upload a recording to get started.',
   'clipTeaching.sliceCount': 'Slices: {n}',
   'clipTeaching.discussionCount': 'Discussions: {n}',
   'clipTeaching.awaitingVideo': 'Awaiting recording',
   'clipTeaching.deleteNamed': 'Delete “{title}”',
-  'clipTeaching.removeLesson':
-    'Delete “{title}” and all of its slices and discussions? This cannot be undone.',
+  'clipTeaching.removeLesson': 'Delete “{title}” and all of its slices and discussions? This cannot be undone.',
   'clipTeaching.editLesson': 'Edit “{title}”',
   'clipTeaching.edit': 'Edit lesson',
   'clipTeaching.retry': 'Retry',
@@ -89,17 +86,14 @@ export default {
   'clipTeaching.editor.saved': 'Saved',
   'clipTeaching.editor.unsaved': 'Unsaved changes',
   'clipTeaching.editor.leave': 'Discard your unsaved changes?',
-  'clipTeaching.editor.conflict':
-    'Another admin updated this lesson. Your edits are still here. Reloading will discard them.',
+  'clipTeaching.editor.conflict': 'Another admin updated this lesson. Your edits are still here. Reloading will discard them.',
   'clipTeaching.editor.reload': 'Reload',
   'clipTeaching.editor.retry': 'Retry',
   'clipTeaching.editor.uploading': 'Uploading…',
   'clipTeaching.editor.uploadFailed': 'Upload failed. Retry or choose a different file.',
-  'clipTeaching.editor.replaceConfirm':
-    'Replacing the recording immediately resets the sequence. Existing marks stay in discussions but cannot replay on the new recording. Replace it?',
+  'clipTeaching.editor.replaceConfirm': 'Replacing the recording immediately resets the sequence. Existing marks stay in discussions but cannot replay on the new recording. Replace it?',
   'clipTeaching.editor.saveFirst': 'Save your changes before uploading a recording.',
-  'clipTeaching.editor.invalid':
-    'Check the lesson title, slice names and time ranges. Each lesson can have up to 500 slices.',
+  'clipTeaching.editor.invalid': 'Check the lesson title, slice names and time ranges. Each lesson can have up to 500 slices.',
   'clipTeaching.editor.source': 'Source video',
   'clipTeaching.editor.preview': 'Sequence preview',
   'clipTeaching.editor.replay': 'Preview from start',
@@ -107,10 +101,8 @@ export default {
   'clipTeaching.editor.start': 'In (seconds)',
   'clipTeaching.editor.end': 'Out (seconds)',
   'clipTeaching.editor.toEnd': 'To end',
-  'clipTeaching.editor.rangeError':
-    'Use times within the recording, with the out point after the in point.',
-  'clipTeaching.editor.sourceHint':
-    'Drag either handle or enter seconds to trim the selected slice. The recording stays intact.',
+  'clipTeaching.editor.rangeError': 'Use times within the recording, with the out point after the in point.',
+  'clipTeaching.editor.sourceHint': 'Drag either handle or enter seconds to trim the selected slice. The recording stays intact.',
   'clipTeaching.editor.track': 'Sequence',
   'clipTeaching.editor.trackHint': 'Click a slice to seek or drag it to reorder.',
   'clipTeaching.editor.empty': 'Add the recording or paste a slice to start editing.',

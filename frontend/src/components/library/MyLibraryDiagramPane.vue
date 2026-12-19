@@ -13,13 +13,15 @@ import LibraryFileImportDialog from '@/components/library/LibraryFileImportDialo
 import LibraryFolderCreateDialog from '@/components/library/LibraryFolderCreateDialog.vue'
 import LibraryFolderIcon from '@/components/library/LibraryFolderIcon.vue'
 import MyLibraryResourceCard from '@/components/library/MyLibraryResourceCard.vue'
+import type { DiagramSheetKind } from '@/composables/sidebar/myResourceLibrary'
 import { useMyLibraryDiagramPane } from '@/composables/sidebar/useMyLibraryDiagramPane'
 
 const props = withDefaults(
   defineProps<{
     searchQuery?: string
+    sheetKind?: DiagramSheetKind
   }>(),
-  { searchQuery: '' }
+  { searchQuery: '', sheetKind: 'all' }
 )
 
 const {
@@ -38,6 +40,7 @@ const {
   allFolders,
   unfiled,
   savedCountLabel,
+  hasContent,
   bindNameInput,
   diagramsFor,
   itemMeta,
@@ -57,13 +60,34 @@ const {
   commitFolderName,
   cancelFolderName,
   onDiagramCommand,
-} = useMyLibraryDiagramPane(() => props.searchQuery)
+} = useMyLibraryDiagramPane(
+  () => props.searchQuery,
+  () => props.sheetKind
+)
 </script>
 
 <template>
   <div class="diagram-pane">
+    <p
+      v-if="savedDiagramsStore.error"
+      class="diagram-pane-empty"
+    >
+      <I18nText k="sidebar.diagramHistory.loadFailed" />
+    </p>
+    <p
+      v-if="savedDiagramsStore.foldersLoadFailed"
+      class="diagram-pane-empty"
+    >
+      <I18nText k="sidebar.diagramHistory.foldersLoadFailed" />
+    </p>
+    <p
+      v-if="savedDiagramsStore.isLoading && !hasContent"
+      class="diagram-pane-empty"
+    >
+      <I18nText k="common.loading" />
+    </p>
     <section
-      v-if="enteredFolder"
+      v-else-if="enteredFolder"
       class="diagram-pane-block"
     >
       <div class="diagram-pane-head">
@@ -132,6 +156,7 @@ const {
             <LibraryDiagramCardMenu
               :diagram="diagram"
               :folders="allFolders"
+              show-archive
               show-unfile
               @command="(command: string) => onDiagramCommand(diagram, command)"
             />
@@ -140,7 +165,7 @@ const {
       </div>
     </section>
 
-    <template v-else>
+    <template v-else-if="!savedDiagramsStore.isLoading || hasContent">
       <section class="diagram-pane-block">
         <div class="diagram-pane-head">
           <h2><I18nText k="sidebar.diagramHistory.foldersSection" /></h2>

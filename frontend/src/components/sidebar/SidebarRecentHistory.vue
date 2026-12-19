@@ -319,7 +319,7 @@ async function loadSeminars(): Promise<void> {
   try {
     for (let attempt = 0; attempt < 3; attempt += 1) {
       try {
-        seminars.value = await fetchLibrarySeminars(Number(authStore.user?.id) || 0)
+        seminars.value = await fetchLibrarySeminars()
         void refreshSeminarUnread()
         return
       } catch {

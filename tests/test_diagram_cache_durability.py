@@ -12,7 +12,7 @@ import pytest
 from routers.api.diagrams import _as_utc_aware_datetime, _updated_at_matches
 from services.redis.cache._redis_diagram_cache_helpers import CACHE_TTL, DIAGRAM_KEY, USER_LIST_KEY
 from services.redis.cache._redis_diagram_list import USER_LIST_GEN_KEY
-from services.redis.cache.redis_diagram_cache import RedisDiagramCache
+from services.redis.cache.redis_diagram_cache import DiagramLibraryUnavailable, RedisDiagramCache
 
 
 def test_as_utc_aware_datetime_accepts_z_suffix() -> None:
@@ -424,7 +424,8 @@ async def test_malformed_list_then_failed_query_not_cached(bad_list: str) -> Non
         patch.object(cache, "_redis_client", return_value=redis),
         patch("services.redis.cache._redis_diagram_list.user_rls_session", side_effect=ConnectionError("db down")),
     ):
-        assert (await cache.list_diagrams(7, max_per_user=20))["diagrams"] == []
+        with pytest.raises(DiagramLibraryUnavailable):
+            await cache.list_diagrams(7, max_per_user=20)
         assert _LIST not in redis.data
         assert not await cache.preload_user_diagrams(7)
         assert _LIST not in redis.data

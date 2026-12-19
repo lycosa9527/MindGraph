@@ -77,12 +77,12 @@ async def test_idle_teardown_is_strictly_after_commit(commit_fails: bool) -> Non
             assert await redis.ttl(ACTIVE) <= 60 < await redis.ttl(SEQUENCE)
             assert await redis.get(BINDING) == DIAGRAM
             db.rollback.assert_awaited_once()
-            cache.invalidate_diagram.assert_not_awaited()
+            cache.invalidate_diagram_for_owner_and_grantees.assert_not_awaited()
         else:
             assert events == ["commit", "destroy"]
             assert not await redis.exists(ACTIVE)
             db.rollback.assert_not_awaited()
-            cache.invalidate_diagram.assert_awaited_once_with(7, DIAGRAM)
+            cache.invalidate_diagram_for_owner_and_grantees.assert_awaited_once_with(7, DIAGRAM)
 
 
 @pytest.mark.asyncio
@@ -225,11 +225,11 @@ async def test_dirty_set_is_acknowledged_only_for_committed_sequence(scenario: s
         if scenario in {"busy", "rollback", "stale"}:
             assert not saved
             db.rollback.assert_awaited_once()
-            cache.invalidate_diagram.assert_not_awaited()
+            cache.invalidate_diagram_for_owner_and_grantees.assert_not_awaited()
         else:
             assert saved
             db.rollback.assert_not_awaited()
-            cache.invalidate_diagram.assert_awaited_once_with(7, DIAGRAM)
+            cache.invalidate_diagram_for_owner_and_grantees.assert_awaited_once_with(7, DIAGRAM)
         assert bool(await redis.exists(DIRTY)) == (scenario != "timestamp")
         if scenario == "concurrent":
             assert await redis.execute_command("SMEMBERS", DIRTY) == {"nodes", "connections"}

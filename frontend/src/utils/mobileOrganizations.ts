@@ -11,6 +11,7 @@ export interface MobileOrganizationRow {
   mindmate_agent_name: string | null
   mindmate_agent_alias: string | null
   mindmate_agent_avatar_url: string | null
+  public_hostname: string | null
 }
 
 function optionalText(value: unknown): string | null {
@@ -63,6 +64,7 @@ export interface MobileOrgListEntry {
   agentName: string
   agentAlias: string
   avatarUrl: string
+  publicHostname: string
 }
 
 /** Name shown on the phone card: display name when set, otherwise the organization name. */
@@ -98,6 +100,7 @@ export function mergeCreatedMobileOrg(
         agentName: '',
         agentAlias: '',
         avatarUrl: '',
+        publicHostname: '',
       },
       ...rows,
     ]
@@ -141,6 +144,7 @@ export function parseMobileOrganizations(data: unknown): MobileOrganizationRow[]
       mindmate_agent_name: optionalText(raw.mindmate_agent_name),
       mindmate_agent_alias: optionalText(raw.mindmate_agent_alias),
       mindmate_agent_avatar_url: optionalText(raw.mindmate_agent_avatar_url),
+      public_hostname: optionalText(raw.public_hostname),
     })
   }
   return rows

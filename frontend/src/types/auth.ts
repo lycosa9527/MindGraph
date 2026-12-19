@@ -2,8 +2,6 @@
  * Auth Types - Type definitions for authentication
  */
 
-export type AuthMode = 'standard' | 'bayi' | 'enterprise'
-
 /**
  * User roles (canonical DB slugs):
  * - superadmin: Full platform admin (超级管理员)
@@ -238,7 +236,6 @@ export interface AuthState {
   user: User | null
   token: string | null
   isAuthenticated: boolean
-  mode: AuthMode
   loading: boolean
 }
 

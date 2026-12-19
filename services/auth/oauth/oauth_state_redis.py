@@ -35,6 +35,7 @@ class OauthStatePayload:
     mode: str
     user_id: Optional[int] = None
     use_corp_scope: bool = False
+    return_origin: str = ""
 
 
 def _state_key(state: str) -> str:
@@ -48,6 +49,7 @@ async def mint_oauth_state(
     mode: str,
     user_id: Optional[int] = None,
     use_corp_scope: bool = False,
+    return_origin: str = "",
 ) -> str:
     """Create one-time OAuth state token and store payload in Redis."""
     redis = get_async_redis()
@@ -60,6 +62,7 @@ async def mint_oauth_state(
         "mode": (mode or "").strip().lower(),
         "user_id": int(user_id) if user_id is not None else None,
         "use_corp_scope": bool(use_corp_scope),
+        "return_origin": (return_origin or "").strip(),
     }
     key = _state_key(state)
     try:
@@ -71,6 +74,7 @@ async def mint_oauth_state(
                 mode=mode,
                 user_id=user_id,
                 use_corp_scope=use_corp_scope,
+                return_origin=return_origin,
             )
     except REDIS_ERRORS as exc:
         logger.error("OAuth state mint failed: %s", exc)
@@ -113,4 +117,5 @@ async def consume_oauth_state(state: str) -> Optional[OauthStatePayload]:
         mode=str(mode),
         user_id=uid,
         use_corp_scope=bool(data.get("use_corp_scope")),
+        return_origin=str(data.get("return_origin") or "").strip(),
     )

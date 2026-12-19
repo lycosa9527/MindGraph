@@ -21,3 +21,15 @@ export function usePublicSiteUrl() {
   })
   return { publicSiteUrl }
 }
+
+/** Prefer the school host when 组织管理 has saved one. */
+export function schoolInviteSiteUrl(
+  publicHostname: string | null | undefined,
+  fallback: string
+): string {
+  const host = (publicHostname ?? '').trim().toLowerCase().replace(/\.$/, '')
+  if (!host || host.includes('/') || host.includes(':')) {
+    return fallback
+  }
+  return `https://${host}`
+}

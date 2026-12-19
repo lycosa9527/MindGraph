@@ -1,27 +1,10 @@
-"""Bayi mode keeps open sign-up on a mobile number plus a school invitation code."""
+"""Invitation-code helpers used by mainland school sign-up."""
 
 import pytest
-from fastapi import HTTPException
 from pydantic import ValidationError
 
 from models.requests.requests_auth import RegisterRequest
-from utils.auth import registration_gate
 from utils.invitations import generate_invitation_code, invitation_code_is_valid, normalize_invitation_code
-
-
-def test_bayi_blocks_email_signup(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Email registration has no school, so bayi mode refuses it."""
-    monkeypatch.setattr(registration_gate.auth_configuration, "AUTH_MODE", "bayi")
-    with pytest.raises(HTTPException) as caught:
-        registration_gate.http_forbid_email_signup_in_bayi("en")
-    assert caught.value.status_code == 403
-    assert "invitation code" in str(caught.value.detail).lower()
-
-
-def test_standard_mode_allows_email_signup(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Other modes still use the overseas email path."""
-    monkeypatch.setattr(registration_gate.auth_configuration, "AUTH_MODE", "standard")
-    registration_gate.http_forbid_email_signup_in_bayi("zh")
 
 
 def test_generated_invitation_code_can_be_used_to_register() -> None:

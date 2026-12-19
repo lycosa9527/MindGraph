@@ -49,6 +49,7 @@ from services.auth.password_security import (
     invalidate_user_cache_after_password_write,
     revoke_refresh_tokens_and_sessions,
 )
+from services.auth.school_sso.cookie import clear_school_sso_cookie
 from services.learning_space.access import (
     assert_assignment_deletable,
     classes_visible_to_staff,
@@ -1173,6 +1174,7 @@ async def student_change_password(
         await invalidate_user_cache_after_password_write(user, "Learning Space student password")
     await revoke_refresh_tokens_and_sessions(current_user.id, "learning_space_student_password")
     clear_auth_cookies(response, http_request)
+    clear_school_sso_cookie(response, http_request)
     logger.info("[LearningSpace] Student password changed user=%s", current_user.id)
     return {"ok": True}
 

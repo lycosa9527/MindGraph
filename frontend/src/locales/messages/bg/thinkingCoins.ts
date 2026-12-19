@@ -26,16 +26,13 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.personalTab': 'Лична версия',
   'thinkingCoins.schoolTab': 'Училищно издание',
   'thinkingCoins.personal.headline': 'Buy thinking coins',
-  'thinkingCoins.personal.lead':
-    'The personal edition sells thinking coins for AI use. After payment they land in your balance and can be used with check-in and task rewards.',
+  'thinkingCoins.personal.lead': 'The personal edition sells thinking coins for AI use. After payment they land in your balance and can be used with check-in and task rewards.',
   'thinkingCoins.personal.toastPaid': 'Payment received. Thinking coins are in your balance.',
   'thinkingCoins.personal.toastPending': 'Finish the payment in Alipay.',
   'thinkingCoins.personal.toastClosed': 'This order is closed.',
   'thinkingCoins.personal.toastFailed': 'Payment did not go through. Try again.',
-  'thinkingCoins.personal.persist':
-    'Purchased coins stay in your balance. They do not expire at midnight. Check-in rewards still expire the same day.',
-  'thinkingCoins.personal.payWith':
-    'Choose Alipay to open the checkout page. After payment you return here and the balance updates.',
+  'thinkingCoins.personal.persist': 'Purchased coins stay in your balance. They do not expire at midnight. Check-in rewards still expire the same day.',
+  'thinkingCoins.personal.payWith': 'Choose Alipay to open the checkout page. After payment you return here and the balance updates.',
   'thinkingCoins.personal.methodLabel': 'Payment method',
   'thinkingCoins.personal.alipay': 'Alipay',
   'thinkingCoins.personal.wechat': 'WeChat Pay',
@@ -54,11 +51,9 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.checkedInToday': 'Влязох днес',
   'thinkingCoins.usageDoneToday': 'Завършено днес',
   'thinkingCoins.casePendingHint': 'Скоро отваряне',
-  'thinkingCoins.schoolInfo':
-    'Моля, свържете се с вашия училищен администратор, за да научите за плана на училищната версия',
+  'thinkingCoins.schoolInfo': 'Моля, свържете се с вашия училищен администратор, за да научите за плана на училищната версия',
   'thinkingCoins.school.headline': 'AI упълномощено мислене·училищни решения',
-  'thinkingCoins.school.description':
-    'Осигурете приватизирано внедряване, ексклузивно персонализиране и цялостна поддръжка за работа и поддръжка за училища и образователни институции, за да посрещнете широкомащабни нужди за изграждане на марка и сигурност на данните.',
+  'thinkingCoins.school.description': 'Осигурете приватизирано внедряване, ексклузивно персонализиране и цялостна поддръжка за работа и поддръжка за училища и образователни институции, за да посрещнете широкомащабни нужди за изграждане на марка и сигурност на данните.',
   'thinkingCoins.school.feature.accountManager': 'Специализиран акаунт мениджър',
   'thinkingCoins.school.feature.accountManagerDesc': '1 към 1 консултация и докинг',
   'thinkingCoins.school.feature.privateDeploy': 'Частно разполагане',
@@ -67,8 +62,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.school.feature.customizationDesc': 'Гъвкава конфигурация при поискване',
   'thinkingCoins.school.feature.opsSupport': 'Цялостна поддръжка при работа и поддръжка',
   'thinkingCoins.school.feature.opsSupportDesc': '7×24 часа гаранция',
-  'thinkingCoins.school.consultTitle':
-    'Запазете час за консултация и ние ще се свържем с Вас предварително',
+  'thinkingCoins.school.consultTitle': 'Запазете час за консултация и ние ще се свържем с Вас предварително',
   'thinkingCoins.school.consultLead': 'Book a consultation, or scan the WeCom card to reach us',
   'thinkingCoins.school.topicsLabel': 'Topic',
   'thinkingCoins.school.topic.school_private': 'School partnership',
@@ -91,18 +85,14 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.school.mpName': 'Thinking Schools Alliance',
   'thinkingCoins.school.mpAlt': 'Official account QR code',
   'thinkingCoins.school.submit': 'Изпратете запитване',
-  'thinkingCoins.school.submitSuccess':
-    'Изпращането е успешно, ние ще се свържем с вас възможно най-скоро',
+  'thinkingCoins.school.submitSuccess': 'Изпращането е успешно, ние ще се свържем с вас възможно най-скоро',
   'thinkingCoins.school.submitFailed': 'Изпращането не бе успешно, моля, опитайте отново по-късно',
   'thinkingCoins.school.submitRateLimit': 'Изпращайте твърде често, моля, опитайте отново по-късно',
-  'thinkingCoins.school.submitNotConfigured':
-    'Каналът за консултации все още не е конфигуриран, моля, опитайте отново по-късно.',
+  'thinkingCoins.school.submitNotConfigured': 'Каналът за консултации все още не е конфигуриран, моля, опитайте отново по-късно.',
   'thinkingCoins.school.validationRequired': 'Моля, попълнете всички задължителни полета',
   'thinkingCoins.school.validationPhone': 'Моля, въведете валиден номер за връзка',
-  'thinkingCoins.school.validationTooLong':
-    'Част от съдържанието е твърде дълго, моля, съкратете го и опитайте отново',
-  'thinkingCoins.school.validationInvalid':
-    'Невалидно съдържание, моля, проверете и опитайте отново',
+  'thinkingCoins.school.validationTooLong': 'Част от съдържанието е твърде дълго, моля, съкратете го и опитайте отново',
+  'thinkingCoins.school.validationInvalid': 'Невалидно съдържание, моля, проверете и опитайте отново',
   'thinkingCoins.school.validationTopics': 'Please select at least one topic',
   'thinkingCoins.school.validationNoteRequired': 'Please add a note when choosing Other',
   'thinkingCoins.tier.trial': 'Пробна версия',
@@ -144,8 +134,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.orders.status.cancelled': 'Cancelled',
   'thinkingCoins.coupon.entry': 'Redeem coupon',
   'thinkingCoins.coupon.title': 'Redeem coupon',
-  'thinkingCoins.coupon.lead':
-    'Enter a code. Coins go to your lasting balance and do not expire at midnight.',
+  'thinkingCoins.coupon.lead': 'Enter a code. Coins go to your lasting balance and do not expire at midnight.',
   'thinkingCoins.coupon.placeholder': 'Enter coupon code',
   'thinkingCoins.coupon.lookup': 'View gift card',
   'thinkingCoins.coupon.previewLead': 'Confirm the gift card below, then redeem to claim it.',
@@ -157,8 +146,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.coupon.errorExpired': 'This coupon has expired',
   'thinkingCoins.coupon.errorVoid': 'This coupon is void',
   'thinkingCoins.coupon.errorForbidden': 'This account cannot redeem coupons',
-  'thinkingCoins.dailyExpiresHint':
-    'Наградите за влизане са валидни в същия ден и ще бъдат нулирани в 24:00 часа',
+  'thinkingCoins.dailyExpiresHint': 'Наградите за влизане са валидни в същия ден и ще бъдат нулирани в 24:00 часа',
   'thinkingCoins.dailyBalanceRemaining': 'Остават {n} за днешното настаняване',
   'thinkingCoins.admin.tab': 'Мисъл монета',
   'thinkingCoins.admin.hub': 'Thinking coins',
@@ -170,10 +158,8 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.segmentUsers': 'User balances',
   'thinkingCoins.admin.overviewLead': 'Platform figures and trial-user balances.',
   'thinkingCoins.admin.overviewSegmentAria': 'Dashboard and users',
-  'thinkingCoins.admin.dashboardLead':
-    'Paid thinking-coin orders, coin stock, and coupons. Today and this month use Beijing time.',
-  'thinkingCoins.admin.usersLead':
-    'Every trial user: personal trial accounts and members of trial schools (including expired paid schools). Open the ledger for the line items.',
+  'thinkingCoins.admin.dashboardLead': 'Paid thinking-coin orders, coin stock, and coupons. Today and this month use Beijing time.',
+  'thinkingCoins.admin.usersLead': 'Every trial user: personal trial accounts and members of trial schools (including expired paid schools). Open the ledger for the line items.',
   'thinkingCoins.admin.userSearch': 'User, phone, or organization',
   'thinkingCoins.admin.emptyUsers': 'No trial users yet',
   'thinkingCoins.admin.colRecharged': 'Paid',
@@ -215,8 +201,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.navOrders': 'Orders',
   'thinkingCoins.admin.navCoupons': 'Coupon management',
   'thinkingCoins.admin.navConfig': 'Configuration',
-  'thinkingCoins.admin.walletsLead':
-    'Total balance includes the check-in amount for today. That amount clears at Beijing midnight. Purchases and redemptions stay in the lasting balance.',
+  'thinkingCoins.admin.walletsLead': 'Total balance includes the check-in amount for today. That amount clears at Beijing midnight. Purchases and redemptions stay in the lasting balance.',
   'thinkingCoins.admin.ordersLead': 'Filter payment orders by status, user, time, and product.',
   'thinkingCoins.admin.orderFilterAll': 'All',
   'thinkingCoins.admin.orderSearchPlaceholder': 'User, phone, or order number',
@@ -244,8 +229,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.orderPaymentAlipay': 'Alipay',
   'thinkingCoins.admin.orderCopied': 'Copied',
   'thinkingCoins.admin.orderCopyFailed': 'Could not copy',
-  'thinkingCoins.admin.couponsLead':
-    'Create redeem codes, review issued codes, and check redemption history. Redeemed coins go to lasting balance.',
+  'thinkingCoins.admin.couponsLead': 'Create redeem codes, review issued codes, and check redemption history. Redeemed coins go to lasting balance.',
   'thinkingCoins.admin.couponSegmentAria': 'Coupon management views',
   'thinkingCoins.admin.couponSegmentSummary': 'Dashboard',
   'thinkingCoins.admin.couponSegmentIssued': 'Coupons',
@@ -309,13 +293,11 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.consoleSubtitle': 'Quotas, rewards, and spend rules',
   'thinkingCoins.admin.consoleLive': 'Live configuration loaded',
   'thinkingCoins.admin.plansTitle': 'Plan quotas and prices',
-  'thinkingCoins.admin.plansHint':
-    'A listed plan with a price is charged once and credits that many coins. The trial plan is the signup grant and cannot be deleted.',
+  'thinkingCoins.admin.plansHint': 'A listed plan with a price is charged once and credits that many coins. The trial plan is the signup grant and cannot be deleted.',
   'thinkingCoins.admin.addPlan': 'Add plan',
   'thinkingCoins.admin.planName': 'Name',
   'thinkingCoins.admin.planNote': 'Note',
-  'thinkingCoins.admin.planInvalid':
-    'Enter a name for every plan. The trial plan stays at price 0.',
+  'thinkingCoins.admin.planInvalid': 'Enter a name for every plan. The trial plan stays at price 0.',
   'thinkingCoins.admin.price': 'Price',
   'thinkingCoins.admin.coinsUnit': 'Coins',
   'thinkingCoins.admin.listed': 'Listed',
@@ -346,8 +328,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.save': 'спаси',
   'thinkingCoins.admin.signupGrant': 'Безплатно за нови потребители',
   'thinkingCoins.admin.dailyEarnCap': 'Дневен лимит за придобиване',
-  'thinkingCoins.admin.dailyEarnCapHint':
-    '0 означава без ограничение; стойността по подразбиране 135 съответства на сумата от всички ежедневни задачи',
+  'thinkingCoins.admin.dailyEarnCapHint': '0 означава без ограничение; стойността по подразбиране 135 съответства на сумата от всички ежедневни задачи',
   'thinkingCoins.admin.costMindmate': 'MindMate еднократна консумация',
   'thinkingCoins.admin.costDiagram': 'Консумация на генериране на карта',
   'thinkingCoins.admin.costCanvas': 'Спомагателна консумация на платно',
@@ -382,14 +363,12 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.plan.unitYear': '/yr',
   'thinkingCoins.plan.packName': 'Coin pack',
   'thinkingCoins.plan.checkin': 'Daily check-in coins',
-  'thinkingCoins.plan.packPersist':
-    'Purchased coins stay in your balance and do not expire at midnight',
+  'thinkingCoins.plan.packPersist': 'Purchased coins stay in your balance and do not expire at midnight',
   'thinkingCoins.plan.priceMonthly': '¥59/месец',
   'thinkingCoins.plan.priceSub': '¥49/месец',
   'thinkingCoins.plan.priceSubNote': 'Оригинална цена ¥59/месец, месечният абонамент спестява ¥10',
   'thinkingCoins.plan.priceAnnual': '¥398/година',
-  'thinkingCoins.plan.priceAnnualNote':
-    'Около ¥33,2/месец, спестявайки 44% в сравнение с месечното плащане',
+  'thinkingCoins.plan.priceAnnualNote': 'Около ¥33,2/месец, спестявайки 44% в сравнение с месечното плащане',
   'thinkingCoins.plan.currentPlan': 'Актуален план',
   'thinkingCoins.plan.subscribeNow': 'Активирайте сега',
   'thinkingCoins.plan.popular': 'Популярни',

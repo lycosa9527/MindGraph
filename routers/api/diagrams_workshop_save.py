@@ -87,7 +87,7 @@ async def save_spec_outside_workshop(
         raise HTTPException(status_code=400, detail=describe_diagram_db_error(exc)) from exc
 
     # Drop stale cached revisions on conflict too, so reload can recover.
-    await get_diagram_cache().invalidate_diagram(owner_id, diagram_id)
+    await get_diagram_cache().invalidate_diagram_for_owner_and_grantees(owner_id, diagram_id)
     if saved_at is None:
         raise HTTPException(status_code=409, detail=conflict)
     return {**existing, "title": title, "spec": spec, "thumbnail": thumbnail, "updated_at": saved_at.isoformat()}

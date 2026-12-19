@@ -51,7 +51,6 @@ _TEMPLATE_BITS = (
     "ep-20250101000000-dummy",
     "your-domain.com",
 )
-_ENTERPRISE_ACK = "I_UNDERSTAND_PUBLIC_EXPOSURE_RISK"
 
 
 @dataclass(frozen=True)
@@ -312,35 +311,6 @@ def _captcha_gap() -> StartupEnvGap | None:
     )
 
 
-def _auth_mode() -> str:
-    return (_raw("AUTH_MODE") or "standard").lower()
-
-
-def _auth_mode_gap() -> StartupEnvGap | None:
-    mode = _auth_mode()
-    if mode == "bayi" and _is_template(_raw("BAYI_DECRYPTION_KEY")):
-        return StartupEnvGap(
-            "AUTH_MODE=bayi",
-            (
-                "Bayi login needs the key issued by 小致. Do not generate a replacement.",
-                "  BAYI_DECRYPTION_KEY=<value from 小致>",
-                "  Or set AUTH_MODE=standard",
-            ),
-        )
-    if _debug_mode() or mode != "enterprise":
-        return None
-    if _raw("ENTERPRISE_MODE_PUBLIC_ACK") == _ENTERPRISE_ACK:
-        return None
-    return StartupEnvGap(
-        "AUTH_MODE=enterprise",
-        (
-            "Enterprise mode disables JWT checks. Confirm that on purpose.",
-            f"  ENTERPRISE_MODE_PUBLIC_ACK={_ENTERPRISE_ACK}",
-            "  Or set AUTH_MODE=standard",
-        ),
-    )
-
-
 def _database_gap() -> StartupEnvGap | None:
     if _debug_mode() or _raw("DATABASE_URL"):
         return None
@@ -367,7 +337,6 @@ def collect_startup_env_gaps() -> list[StartupEnvGap]:
         _clip_teaching_gap(),
         _workshop_gap(),
         _captcha_gap(),
-        _auth_mode_gap(),
     ]
     found = [gap for gap in gaps if gap is not None]
     found.extend(_oauth_gaps())

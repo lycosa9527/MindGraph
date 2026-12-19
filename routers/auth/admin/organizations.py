@@ -24,6 +24,7 @@ from typing import Optional, cast
 
 from fastapi import APIRouter, Body, Depends, File, HTTPException, Query, Request, UploadFile, status
 from sqlalchemy import and_, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.functions import coalesce as sa_coalesce
 from sqlalchemy.sql.functions import count as sa_count
@@ -39,6 +40,12 @@ except ImportError:
     TokenUsage = None
 
 from routers.auth.dependencies import get_async_db_with_request_rls as _PANEL_MUTATE_DB
+from services.admin.org_public_subdomain import (
+    assert_public_subdomain_available,
+    parse_requested_public_subdomain,
+    public_subdomain_list_field,
+    sync_public_subdomain_dns,
+)
 from services.admin.user_usage_activity import (
     VALID_ACTIVITY_SOURCES,
     activity_to_admin_dict,
@@ -237,6 +244,7 @@ async def list_organizations_admin(
                 "code": org.code,
                 "name": org.name,
                 "display_name": getattr(org, "display_name", None),
+                **public_subdomain_list_field(org),
                 "invitation_code": "",
                 "invitation_code_masked": invite_masked or "",
                 "user_count": user_count,
@@ -507,6 +515,13 @@ async def update_organization_admin(
         val = request.get("display_name")
         stripped = (val or "").strip() if val is not None else None
         setattr(org, "display_name", stripped if stripped else None)
+    previous_subdomain = cast(Optional[str], getattr(org, "public_subdomain", None))
+    next_subdomain = previous_subdomain
+    subdomain_changed = False
+    if "public_subdomain" in request:
+        next_subdomain = parse_requested_public_subdomain(request.get("public_subdomain"), lang)
+        await assert_public_subdomain_available(db, org, next_subdomain, lang)
+        subdomain_changed = (previous_subdomain or None) != next_subdomain
     if "invitation_code" in request:
         proposed = request.get("invitation_code")
         org_name_val = cast(Optional[str], org.name)
@@ -611,8 +626,23 @@ async def update_organization_admin(
 
     await propagate_org_dify_settings_to_mindbot_configs(db, org)
 
+    if "public_subdomain" in request:
+        setattr(org, "public_subdomain", next_subdomain)
+
     try:
         await db.commit()
+    except IntegrityError as e:
+        await db.rollback()
+        if subdomain_changed and "public_subdomain" in str(e).lower():
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail=Messages.error("school_subdomain_exists", lang, next_subdomain or ""),
+            ) from e
+        logger.error("[Auth] Failed to update org ID %s in database: %s", org_id, e)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=Messages.error("failed_update_organization", lang),
+        ) from e
     except DATABASE_ERRORS as e:
         await db.rollback()
         logger.error("[Auth] Failed to update org ID %s in database: %s", org_id, e)
@@ -620,6 +650,23 @@ async def update_organization_admin(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=Messages.error("failed_update_organization", lang),
         ) from e
+
+    if subdomain_changed:
+        try:
+            await sync_public_subdomain_dns(
+                org_id=int(org.id),
+                previous=previous_subdomain,
+                current=next_subdomain,
+                lang=lang,
+            )
+        except HTTPException:
+            setattr(org, "public_subdomain", previous_subdomain)
+            try:
+                await db.commit()
+            except DATABASE_ERRORS as revert_exc:
+                await db.rollback()
+                logger.error("[SchoolDNS] Failed to revert slug for org ID %s: %s", org_id, revert_exc)
+            raise
 
     if request_updates_custom_llm_settings(request):
         invalidate_org_custom_llm_cache(int(org.id))
@@ -639,6 +686,7 @@ async def update_organization_admin(
         "code": org.code,
         "name": org.name,
         "display_name": getattr(org, "display_name", None),
+        **public_subdomain_list_field(org),
         "invitation_code": org.invitation_code,
         "expires_at": updated_expires.isoformat() if updated_expires else None,
         "is_active": org.is_active if hasattr(org, "is_active") else True,
@@ -743,6 +791,7 @@ async def delete_organization_admin(
 
     org_code = cast(Optional[str], org.code)
     org_invite = cast(Optional[str], org.invitation_code)
+    org_subdomain = cast(Optional[str], getattr(org, "public_subdomain", None))
 
     users_stmt = select(User).where(User.organization_id == org_id).order_by(User.id).with_for_update()
     users_in_org = (await db.execute(users_stmt)).scalars().all()
@@ -777,6 +826,17 @@ async def delete_organization_admin(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=Messages.error("failed_delete_organization", lang),
         ) from e
+
+    if org_subdomain:
+        try:
+            await sync_public_subdomain_dns(
+                org_id=org_id,
+                previous=org_subdomain,
+                current=None,
+                lang=lang,
+            )
+        except HTTPException:
+            logger.error("[SchoolDNS] Failed to remove DNS for deleted org ID %s", org_id)
 
     try:
         if not await org_cache.invalidate(org_id, org_code, org_invite, deleted=True):

@@ -7,15 +7,13 @@ export default {
   'app.aiDisclaimer': 'Indholdet er genereret af AI, tjek venligst omhyggeligt',
   'app.brandName': 'Mind Platform',
   'app.guestMainLoginPrompt': 'Log ind for at bruge dette område',
-  'app.browserLocale.body':
-    'Det detekteres, at browsersproget er {name}. Vil du skifte grænsefladen til det tilsvarende sprog?',
+  'app.browserLocale.body': 'Det detekteres, at browsersproget er {name}. Vil du skifte grænsefladen til det tilsvarende sprog?',
   'app.browserLocale.dontAsk': 'Spørg ikke igen',
   'app.browserLocale.keepChinese': 'hold kinesisk',
   'app.browserLocale.switch': 'skifte',
   'app.browserLocale.title': 'Skift grænsefladesprog?',
   'app.testServer.badge': 'TEST',
-  'app.testServer.body':
-    'Roy minder dig om, at du har adgang til testserveren. Dette websted vil ofte være offline til test. Gå til produktionsmiljøet til officiel brug.',
+  'app.testServer.body': 'Roy minder dig om, at du har adgang til testserveren. Dette websted vil ofte være offline til test. Gå til produktionsmiljøet til officiel brug.',
   'app.testServer.confirm': 'Fortsæt med at bruge teststedet',
   'app.testServer.jump': 'Gå til det formelle miljø',
   'app.testServer.productionHost': 'www.mindspringedu.com',
@@ -23,8 +21,7 @@ export default {
   'app.testServer.watermark': 'testmiljø',
   'app.schoolExpired.acknowledge': 'vidste',
   'app.schoolExpired.badge': 'Udløbet',
-  'app.schoolExpired.body':
-    'Skolens produktdeadline er udløbet. Lærere og skoleadministratorer er blevet låst. Kontakt platformsadministratoren for at forny.',
+  'app.schoolExpired.body': 'Skolens produktdeadline er udløbet. Lærere og skoleadministratorer er blevet låst. Kontakt platformsadministratoren for at forny.',
   'app.schoolExpired.env': 'abonnement',
   'app.schoolExpired.host': '{school} · Udløbsdato {date}',
   'app.schoolExpired.signOut': 'Log ud',
@@ -76,8 +73,7 @@ export default {
   'diagramTemplate.allModelsFailed': 'Alle modeller kunne ikke genereres. Prøv venligst igen',
   'diagramTemplate.generated': 'Diagram blev genereret ({model})',
   'diagramTemplate.generationFailed': 'Byg mislykkedes',
-  'diagramTemplate.promptTooLong':
-    'Indtastningsindholdet er for langt ({length} tegn). Maksimalt tilladte {max} tegn.',
+  'diagramTemplate.promptTooLong': 'Indtastningsindholdet er for langt ({length} tegn). Maksimalt tilladte {max} tegn.',
   'diagramTemplates.brace_map': 'Brug parentesdiagram til at opdele [emne].',
   'diagramTemplates.bridge_map': 'Tegn et brodiagram med den tilsvarende sammenhæng [relation].',
   'diagramTemplates.bubble_map': 'Brug et boblediagram til at beskrive [emne].',
@@ -90,6 +86,7 @@ export default {
   'meta.pageTitle.admin': 'Admin panel',
   'meta.pageTitle.auth': 'Log ind',
   'meta.pageTitle.canvas': 'lærred',
+  'meta.pageTitle.diagramShare': 'Open share',
   'meta.pageTitle.training': 'skolebaseret træning',
   'meta.pageTitle.dashboardLogin': 'Dashboard login',
   'meta.pageTitle.default': 'Mind Platform',
@@ -108,10 +105,8 @@ export default {
   'meta.pageTitle.mindmate': 'MindMate',
   'meta.pageTitle.kitty': 'Kitty',
   'meta.pageTitle.orgs': 'Organisatorisk ledelse',
-  'canvas.kittyMobileIndicatorHint':
-    'Kitty på mobiltelefonen er startet gennem mikrofonen og samtalen og er forbundet med det aktuelle ikon. Tal og betjen på mobiltelefonen.',
-  'canvas.kittyMobileIndicatorAria':
-    'Status: Mobile Kitty er blevet knyttet til det aktuelle MindGraph-lærred, brug venligst Kitty på din mobiltelefon.',
+  'canvas.kittyMobileIndicatorHint': 'Kitty på mobiltelefonen er startet gennem mikrofonen og samtalen og er forbundet med det aktuelle ikon. Tal og betjen på mobiltelefonen.',
+  'canvas.kittyMobileIndicatorAria': 'Status: Mobile Kitty er blevet knyttet til det aktuelle MindGraph-lærred, brug venligst Kitty på din mobiltelefon.',
   'canvas.kittyMobileIndicatorTitle': 'Mobil Kitty',
   'canvas.kittyMobileIndicatorListening': 'Telefonen lytter',
   'canvas.kittyMobileIndicatorSpeaking': 'Telefonen svarer',
@@ -177,10 +172,8 @@ export default {
   'mobile.kittyKeyboardToggle': 'Tekstinput',
   'mobile.kittyEnd': 'Slutte',
   'mobile.kittyWelcomeLine': 'fortæl mig, hvad du synes',
-  'mobile.kittyWelcomeSub':
-    'Du kan stille spørgsmål via tale eller sms. Åbn venligst det gemte ikon på din telefon eller computer for at synkronisere Kitty med MindGraph.',
-  'mobile.kittyNeedsDesktopOwner':
-    'Åbn venligst dette kort i MindGraph på din computer før redigering. Når lærredet ikke er tilsluttet, kan mobiltelefonen stadig kommunikere.',
+  'mobile.kittyWelcomeSub': 'Du kan stille spørgsmål via tale eller sms. Åbn venligst det gemte ikon på din telefon eller computer for at synkronisere Kitty med MindGraph.',
+  'mobile.kittyNeedsDesktopOwner': 'Åbn venligst dette kort i MindGraph på din computer før redigering. Når lærredet ikke er tilsluttet, kan mobiltelefonen stadig kommunikere.',
   'mobile.kittyConnecting': 'Opretter forbindelse...',
   'mobile.kittyInputPlaceholder': 'Indtast besked...',
   'mobile.kittySend': 'sende',
@@ -191,10 +184,8 @@ export default {
   'mobile.kittyDiagramUpdated': 'Ikonet er blevet opdateret',
   'mobile.kittyConnectFailed': 'Forbindelsen mislykkedes. Tjek venligst netværket og prøv igen',
   'mobile.kittyDisconnected': 'Stemmeforbindelse afbrudt, genopretter forbindelse...',
-  'mobile.kittyEnableServerHint':
-    "Indstil venligst FEATURE_KITTY_AGENT=True i serveren .env og genstart API'en.",
-  'mobile.kittyServerDisabledBanner':
-    'Kitty voice backend er ikke aktiveret i det aktuelle miljø, og fotografering og stemme er ikke tilgængelige. Aktiver FEATURE_KITTY_AGENT på server .env og genstart.',
+  'mobile.kittyEnableServerHint': 'Indstil venligst FEATURE_KITTY_AGENT=True i serveren .env og genstart API\'en.',
+  'mobile.kittyServerDisabledBanner': 'Kitty voice backend er ikke aktiveret i det aktuelle miljø, og fotografering og stemme er ikke tilgængelige. Aktiver FEATURE_KITTY_AGENT på server .env og genstart.',
   'mobile.kittyDiagramPickerTitle': 'Vælg kort',
   'mobile.kittyDiagramPickerLoading': 'indlæser...',
   'mobile.kittyDiagramPickerEmpty': 'Der er endnu ingen gemte kort',
@@ -204,14 +195,11 @@ export default {
   'mobile.kittyNewMindmapTitle': 'Lav et nyt mindmap',
   'mobile.kittyNewMindmapCreated': 'Der er lavet et nyt mindmap, og kortet åbnes på computeren.',
   'mobile.kittyNewMindmapCreateFailed': 'Kunne ikke oprette nyt mindmap. Prøv venligst igen',
-  'mobile.kittyNewMindmapDesktopFailed':
-    'Et nyt kort er blevet oprettet, men computeren kan ikke få besked om at åbne det.',
+  'mobile.kittyNewMindmapDesktopFailed': 'Et nyt kort er blevet oprettet, men computeren kan ikke få besked om at åbne det.',
   'mobile.kittyDiagramPinned': 'pin til toppen',
   'mobile.kittyDiagramPickFailed': 'Kan ikke indlæse kortet, prøv venligst igen senere',
-  'mobile.kittyEphemeralScopePinned':
-    'Den aktuelle session er en midlertidig session, vælg eller opret et nyt gemt kort for at synkronisere med computeren.',
-  'mobile.kittyEphemeralScopeDegraded':
-    'Parring med computeren kan være ude af synkronisering. Åbn et gemt kort for at genoprette forbindelsen.',
+  'mobile.kittyEphemeralScopePinned': 'Den aktuelle session er en midlertidig session, vælg eller opret et nyt gemt kort for at synkronisere med computeren.',
+  'mobile.kittyEphemeralScopeDegraded': 'Parring med computeren kan være ude af synkronisering. Åbn et gemt kort for at genoprette forbindelsen.',
   'mobile.kittyDesktopJumpFailed': 'Kortet er blevet skiftet, men computeren kan ikke få besked',
   'mobile.kittyDiagramSelected': 'Kortet er valgt og vil blive åbnet samtidigt på computeren.',
   'mobile.kittyCurrentDiagramLabel': 'Nuværende ikon',
@@ -220,28 +208,22 @@ export default {
   'mobile.kittyHubSourceLive': 'Hub: realtid',
   'mobile.kittyHubSourceLibrary': 'Hub: bibliotek',
   'mobile.kittyHubSourceEmpty': 'Hub: tom',
-  'mobile.kittyMicPttTitle':
-    'Tryk og hold for at tale, slip for at sende; tryk og hold mellemrumstasten uden for inputfeltet for at tale.',
-  'mobile.kittyMicPttAria':
-    'Tryk og hold for at tale: Tryk og hold knappen nede for at indsamle tale, slip for at stoppe og sende. Du kan holde mellemrumstasten nede uden for inputfeltet; mellemrum er stadig inputmellemrum, når tekstinput er slået til, og inputfeltet er fokuseret.',
+  'mobile.kittyMicPttTitle': 'Tryk og hold for at tale, slip for at sende; tryk og hold mellemrumstasten uden for inputfeltet for at tale.',
+  'mobile.kittyMicPttAria': 'Tryk og hold for at tale: Tryk og hold knappen nede for at indsamle tale, slip for at stoppe og sende. Du kan holde mellemrumstasten nede uden for inputfeltet; mellemrum er stadig inputmellemrum, når tekstinput er slået til, og inputfeltet er fokuseret.',
   'mobile.kittyHoldToSpeak': 'Hold for at tale',
   'mobile.kittyReleaseToSend': 'Slip for at sende',
   'mobile.kittyListenManual': 'hold og sig',
   'mobile.kittyListenAuto': 'automatisk lytning',
-  'mobile.kittyListenAutoHint':
-    'Halv-dupleks: Mikrofonen er kun tændt, når du lytter, og slukket, når Kitty taler.',
+  'mobile.kittyListenAutoHint': 'Halv-dupleks: Mikrofonen er kun tændt, når du lytter, og slukket, når Kitty taler.',
   'mobile.kittyListenModeToggle': 'Skift automatisk lytning',
   'mobile.kittyListening': 'lytter',
   'mobile.kittySpeaking': 'Svarer',
   'mobile.kittyThinking': 'tænker',
   'mobile.kittyTapToListen': 'Klik for at begynde at lytte',
   'mobile.kittyTapToStopListen': 'Klik for at stoppe',
-  'mobile.kittyMicInsecure':
-    'Den aktuelle side er ikke en sikker forbindelse (HTTPS), og mikrofonen er slukket. Brug venligst tastaturet i stedet.',
-  'mobile.kittyMicToggleTitle':
-    'Tryk og hold for at tale, slip for at sende; tryk og hold mellemrumstasten uden for inputfeltet for at tale.',
-  'mobile.kittyMicToggleAria':
-    'Tryk og hold for at tale: Tryk og hold knappen nede for at indsamle tale, slip for at stoppe.',
+  'mobile.kittyMicInsecure': 'Den aktuelle side er ikke en sikker forbindelse (HTTPS), og mikrofonen er slukket. Brug venligst tastaturet i stedet.',
+  'mobile.kittyMicToggleTitle': 'Tryk og hold for at tale, slip for at sende; tryk og hold mellemrumstasten uden for inputfeltet for at tale.',
+  'mobile.kittyMicToggleAria': 'Tryk og hold for at tale: Tryk og hold knappen nede for at indsamle tale, slip for at stoppe.',
   'mobile.kittyClickWheelAria': 'Stryg eller tryk på noder',
   'mobile.kittyClickWheelHint': 'Stryg til venstre eller højre, eller klik: Gren → Barneknude',
   'mobile.kittyClickWheelEmptyLabel': 'unavngiven node',
@@ -251,27 +233,20 @@ export default {
   'mobile.kittyClickWheelNext': 'næste knudepunkt',
   'mobile.kittyClickWheelSelect': 'Vælg den aktuelle node',
   'mobile.kittyLlmRowAria': 'Vælg en AI-model',
-  'mobile.kittyPhotoNeedsDiagram':
-    'Åbn eller vælg først det gemte ikon, og tag derefter et billede for at udtrække teksten.',
+  'mobile.kittyPhotoNeedsDiagram': 'Åbn eller vælg først det gemte ikon, og tag derefter et billede for at udtrække teksten.',
   'mobile.kittyPhotoInvalidType': 'Vælg venligst et JPG-, PNG- eller WebP-billede.',
   'mobile.kittyPhotoTooLarge': 'Billedet er for stort, maksimalt 10 MB.',
   'mobile.kittyPhotoProgressDetecting': 'Behandler billeder...',
   'mobile.kittyPhotoUserBubble': '📷 Billeder',
   'mobile.kittyPhotoUntitledMap': 'tankekort',
-  'mobile.kittyPhotoHanddrawnReply':
-    'Håndtegnet tankekort "{topic}" blev fundet. Ombygget til lærred, strukturkontur gemt i dokumentresumé.',
-  'mobile.kittyPhotoHanddrawnLocalReply':
-    'Håndtegnet tankekort "{topic}" blev fundet. Genopbygget indbygget, strukturoversigt gemt i dokumentresumé. Gallerisynkronisering er ikke fuldført. Hvis lærredet ikke er opdateret, skal du genåbne ikonet.',
-  'mobile.kittyPhotoOcrReply':
-    'Genkendt billedtekst:\n{excerpt}\n\nDen fulde tekst er blevet gemt i dokumentoversigten.',
+  'mobile.kittyPhotoHanddrawnReply': 'Håndtegnet tankekort "{topic}" blev fundet. Ombygget til lærred, strukturkontur gemt i dokumentresumé.',
+  'mobile.kittyPhotoHanddrawnLocalReply': 'Håndtegnet tankekort "{topic}" blev fundet. Genopbygget indbygget, strukturoversigt gemt i dokumentresumé. Gallerisynkronisering er ikke fuldført. Hvis lærredet ikke er opdateret, skal du genåbne ikonet.',
+  'mobile.kittyPhotoOcrReply': 'Genkendt billedtekst:\n{excerpt}\n\nDen fulde tekst er blevet gemt i dokumentoversigten.',
   'mobile.kittyPhotoUploadFailed': 'Foto upload mislykkedes.',
-  'mobile.kittyPickDiagramToEdit':
-    'Åbn eller vælg et gemt ikon, og tryk derefter på og hold nede for at tale eller indtast tekst for at redigere.',
-  'mobile.kittyHubSyncFailed':
-    'Kan ikke synkronisere ikonet til Kitty. Tjek venligst netværket og prøv igen.',
+  'mobile.kittyPickDiagramToEdit': 'Åbn eller vælg et gemt ikon, og tryk derefter på og hold nede for at tale eller indtast tekst for at redigere.',
+  'mobile.kittyHubSyncFailed': 'Kan ikke synkronisere ikonet til Kitty. Tjek venligst netværket og prøv igen.',
   'mobile.kittyDesktopDiagramFollowed': 'Skiftet til ikonet åbnet på computeren',
-  'mobile.kittyScopeDivergence':
-    'Endnu et kort åbnede på computeren. Vælg venligst, hvordan du synkroniserer:',
+  'mobile.kittyScopeDivergence': 'Endnu et kort åbnede på computeren. Vælg venligst, hvordan du synkroniserer:',
   'mobile.kittyScopeFollowDesktop': 'Følg computerkortet',
   'mobile.kittyScopeOpenOnDesktop': 'Åbn mobilkortet på din computer',
   'mobile.kittyScopeKeepSplitAction': 'Ikke synkroniseret endnu',
@@ -282,31 +257,23 @@ export default {
   'browserPlugin.back': 'returnere',
   'browserPlugin.heroMark': 'Matt',
   'browserPlugin.heroTitle': 'browser plug-in',
-  'browserPlugin.heroBody':
-    'Saml den webside, du kigger på, i et mindmap og spørg MindMate med denne side. Du kan også udtrække dokumenter fra undervisningshjemmesider.',
+  'browserPlugin.heroBody': 'Saml den webside, du kigger på, i et mindmap og spørg MindMate med denne side. Du kan også udtrække dokumenter fra undervisningshjemmesider.',
   'browserPlugin.downloadChrome': 'Chrome browser',
   'browserPlugin.downloadEdge': 'Edge browser',
   'browserPlugin.entryTitle': 'Fra en webside til kort, samtaler og dokumenter',
-  'browserPlugin.entryBody':
-    'Installeret i Chrome eller Edge. Åbn siden, og klik på udvidelsesikonet.',
+  'browserPlugin.entryBody': 'Installeret i Chrome eller Edge. Åbn siden, og klik på udvidelsesikonet.',
   'browserPlugin.cardMapTitle': 'Generer mindmaps',
-  'browserPlugin.cardMapBody':
-    'Læs den aktuelle side eller den valgte tekst, og download et PNG-kort.',
+  'browserPlugin.cardMapBody': 'Læs den aktuelle side eller den valgte tekst, og download et PNG-kort.',
   'browserPlugin.cardChatTitle': 'Stil et spørgsmål med en webside',
-  'browserPlugin.cardChatBody':
-    'Den første linje i en ny samtale kan knyttes til den aktuelle webside og stille spørgsmål om artikler eller lektionseksempler.',
+  'browserPlugin.cardChatBody': 'Den første linje i en ny samtale kan knyttes til den aktuelle webside og stille spørgsmål om artikler eller lektionseksempler.',
   'browserPlugin.cardDocTitle': 'Uddrag undervisningsdokumenter',
-  'browserPlugin.cardDocBody':
-    'Gem dokumenter på din lokale maskine på CNKI, National Smart Education Platform, Baidu Library og andre websteder.',
+  'browserPlugin.cardDocBody': 'Gem dokumenter på din lokale maskine på CNKI, National Smart Education Platform, Baidu Library og andre websteder.',
   'browserPlugin.mapTitle': 'Konverter websider til redigerbare kort med et enkelt klik',
-  'browserPlugin.mapBody':
-    'Start fra værktøjslinjen, højreklik på menuen eller genvejstaster. Når der ikke er valgt nogen tekst, tages hovedteksten så meget som muligt.',
+  'browserPlugin.mapBody': 'Start fra værktøjslinjen, højreklik på menuen eller genvejstaster. Når der ikke er valgt nogen tekst, tages hovedteksten så meget som muligt.',
   'browserPlugin.chatTitle': 'Stil spørgsmål her på siden',
-  'browserPlugin.chatBody':
-    'Marker Inkluder aktuelt websideindhold. Kursuseksemplerne på National Smart Education Platform vil kombinere tekst fra kursusmateriale og undervisningsdesign.',
+  'browserPlugin.chatBody': 'Marker Inkluder aktuelt websideindhold. Kursuseksemplerne på National Smart Education Platform vil kombinere tekst fra kursusmateriale og undervisningsdesign.',
   'browserPlugin.docTitle': 'Hent dokumenter direkte fra undervisningshjemmesiden',
-  'browserPlugin.docBody':
-    'Identificer CNKI-læsesider, smarte undervisningseksempler og bibliotekssider, og gem PDF eller tekst lokalt.',
+  'browserPlugin.docBody': 'Identificer CNKI-læsesider, smarte undervisningseksempler og bibliotekssider, og gem PDF eller tekst lokalt.',
   'meta.pageTitle.publicDashboard': 'MG National Data Center',
   'meta.pageTitle.schoolDashboard': 'Skolens Dashboard',
   'meta.pageTitle.smartResponse': 'Smart svar',
@@ -342,8 +309,7 @@ export default {
   'settings.language.canvasInputLaptop': 'notesbog',
   'settings.language.canvasInputMobile': 'mobiltelefon',
   'settings.language.canvasInputBoard': 'elektronisk tavle',
-  'settings.language.canvasInputHint':
-    'Gem på denne enhed. Brug tastaturet og musehjulet til at zoome, træk til venstre og højre for at slette, og træk op og ned for at tilføje noder på samme niveau. Valg med én finger og panorering med to fingre af notesbøger. Træk og panorer med én finger på mobiltelefonen. Use two fingers to pan on the electronic whiteboard, swipe left and right to delete, swipe up and down to add nodes of the same level, and enlarge the branch button.',
+  'settings.language.canvasInputHint': 'Gem på denne enhed. Brug tastaturet og musehjulet til at zoome, træk til venstre og højre for at slette, og træk op og ned for at tilføje noder på samme niveau. Valg med én finger og panorering med to fingre af notesbøger. Træk og panorer med én finger på mobiltelefonen. Use two fingers to pan on the electronic whiteboard, swipe left and right to delete, swipe up and down to add nodes of the same level, and enlarge the branch button.',
   'settings.language.bilingualUi': 'tosproget grænseflade',
   'settings.language.bilingualUiOff': 'lukning',
   'settings.language.bilingualUiOn': 'tænde',
@@ -357,15 +323,13 @@ export default {
   'settings.tabs.knowledge': 'personlig vidensbase',
   'settings.knowledge.testing': 'Under test',
   'settings.tabs.aria': 'Indstil kategorier',
-  'settings.models.hint':
-    'Paste your own API URL, key, and model name. After you save, canvas, image reading, and other text AI use this channel ahead of the school and the platform. Knowledge, file reading, and live voice stay on the platform.',
+  'settings.models.hint': 'Paste your own API URL, key, and model name. After you save, canvas, image reading, and other text AI use this channel ahead of the school and the platform. Knowledge, file reading, and live voice stay on the platform.',
   'settings.models.open': 'Set a custom model',
   'settings.models.loading': 'Loading model settings',
   'settings.models.loadFail': 'Could not load model settings',
   'settings.models.provider': 'Model platform',
   'settings.models.usePlatform': 'Use MindGraph platform settings',
-  'settings.models.platformKept':
-    'Saved URL, key, and model stay on this account. Switch back to keep using them.',
+  'settings.models.platformKept': 'Saved URL, key, and model stay on this account. Switch back to keep using them.',
   'settings.models.protocol': 'Protocol',
   'settings.models.protocolChat': 'Chat Completions',
   'settings.models.protocolResponses': 'Responses',
@@ -411,19 +375,16 @@ export default {
   'settings.models.probeOk': 'Model channel connected.',
   'settings.models.probeFail': 'Connection failed. Check the URL, key, and model name.',
   'settings.models.keyWhitespace': 'The key cannot contain spaces',
-  'settings.models.keyTooShort':
-    'The key looks incomplete. Check that a character was not left off',
+  'settings.models.keyTooShort': 'The key looks incomplete. Check that a character was not left off',
   'settings.models.keyShapeSk': 'This key starts with sk-. Copy the whole value from the console',
   'settings.models.keyShapeZhipu': 'A Zhipu key is two parts, ID.secret. Copy the whole value',
-  'settings.models.keyShapeVolcengine':
-    'The Doubao key looks incomplete. Copy it again from the Ark console',
+  'settings.models.keyShapeVolcengine': 'The Doubao key looks incomplete. Copy it again from the Ark console',
   'settings.models.keyShapeGemini': 'A Gemini key starts with AIza. Copy the whole value',
   'settings.models.keyShapeAnthropic': 'An Anthropic key starts with sk-ant-. Copy the whole value',
   'settings.models.urlInvalid': 'The API address must start with http:// or https://',
   'settings.models.modelInvalid': 'The model name looks incomplete',
   'settings.models.errInvalidKey': 'The key was rejected. Copy it again from the platform console',
-  'settings.models.errQuota':
-    'The account balance or quota is used up. Check billing on the platform',
+  'settings.models.errQuota': 'The account balance or quota is used up. Check billing on the platform',
   'settings.models.errModel': 'That model does not exist, or this account has not enabled it',
   'settings.models.errRate': 'Too many requests. Wait a moment and try again',
   'settings.models.errBadRequest': 'The address, protocol, or parameters were rejected',
@@ -434,50 +395,40 @@ export default {
   'settings.models.removed': 'Removed. Text AI is back on the school or platform channel.',
   'settings.models.incomplete': 'Enter the API URL, key, and model name.',
   'settings.knowledge.uploadsTitle': 'min upload',
-  'settings.knowledge.uploadsHint':
-    'PDF, Word, tekst og billeder går ind i MindChunk for at hente dem.',
+  'settings.knowledge.uploadsHint': 'PDF, Word, tekst og billeder går ind i MindChunk for at hente dem.',
   'settings.knowledge.drop': 'Klik eller træk i filer',
-  'settings.knowledge.formats':
-    'PDF, DOCX, TXT, MD, JPG, PNG. 10MB each, up to 10 files in a folder.',
+  'settings.knowledge.formats': 'PDF, DOCX, TXT, MD, JPG, PNG. 10MB each, up to 10 files in a folder.',
   'settings.knowledge.empty': 'Ingen data uploadet endnu',
   'settings.knowledge.loading': 'Læser data',
-  'settings.knowledge.panelHint':
-    'Vælg en mappe, og upload dokumenter til behandling for at aktivere en personlig videnbase.',
-  'settings.knowledge.chooseOne':
-    'Tilslutning til Tencent IMA vil lukke den personlige videnbase, og du kan kun vælge en af ​​de to.',
+  'settings.knowledge.panelHint': 'Vælg en mappe, og upload dokumenter til behandling for at aktivere en personlig videnbase.',
+  'settings.knowledge.chooseOne': 'Tilslutning til Tencent IMA vil lukke den personlige videnbase, og du kan kun vælge en af ​​de to.',
   'settings.knowledge.defaultPackage': 'Standard videnbase',
   'settings.knowledge.defaultBadge': 'misligholdelse',
   'settings.knowledge.rename': 'Omdøb',
   'settings.knowledge.goBack': 'returnere',
   'settings.knowledge.uploadFiles': 'Upload filer',
   'settings.knowledge.upload': 'upload',
-  'settings.knowledge.fileTooLarge':
-    'Filen er for stor, den maksimale størrelse af en enkelt fil er 50 MB',
+  'settings.knowledge.fileTooLarge': 'Filen er for stor, den maksimale størrelse af en enkelt fil er 50 MB',
   'settings.knowledge.unsupportedType': 'Ikke-understøttede filtyper',
   'settings.knowledge.addFolder': 'New folder',
   'settings.knowledge.deleteFolder': 'slette mappe',
   'settings.knowledge.emptyFiles': 'Ryd filer',
-  'settings.knowledge.emptyFilesConfirm':
-    'Vil du slette alle filer i denne mappe? Denne handling kan ikke fortrydes.',
+  'settings.knowledge.emptyFilesConfirm': 'Vil du slette alle filer i denne mappe? Denne handling kan ikke fortrydes.',
   'settings.knowledge.folderName': 'Vidensbase {n}',
   'settings.knowledge.folderLimit': 'Op til 3 mapper',
   'settings.knowledge.folderFull': 'Denne mappe har allerede 10 filer',
-  'settings.knowledge.packageFull':
-    'Datapakken er fuld. Gå til videnbasesiden for at sortere det, før du uploader.',
+  'settings.knowledge.packageFull': 'Datapakken er fuld. Gå til videnbasesiden for at sortere det, før du uploader.',
   'settings.knowledge.delete': 'slette',
   'settings.knowledge.imaButton': 'TencentIMA',
   'settings.knowledge.imaTitle': 'Tencent ima',
-  'settings.knowledge.imaHint':
-    'Connect a Tencent IMA knowledge base so retrieval can use it alongside your uploads.',
+  'settings.knowledge.imaHint': 'Connect a Tencent IMA knowledge base so retrieval can use it alongside your uploads.',
   'settings.knowledge.imaClientId': 'Klient-id',
   'settings.knowledge.imaApiKey': 'API nøgle',
   'settings.knowledge.imaConnect': 'forbinde',
   'settings.knowledge.imaOpen': 'åben ima',
   'settings.knowledge.imaNeedBoth': 'Udfyld venligst klient-id og API-nøgle',
-  'settings.knowledge.imaHeld':
-    'The key stays in this window only. MindChunk retrieval does not read IMA yet.',
-  'settings.knowledge.imaUseKnowledge':
-    'Den personlige vidensbase er blevet skiftet til, og Tencent IMA er blevet afbrudt. Du kan kun vælge en af ​​de to.',
+  'settings.knowledge.imaHeld': 'The key stays in this window only. MindChunk retrieval does not read IMA yet.',
+  'settings.knowledge.imaUseKnowledge': 'Den personlige vidensbase er blevet skiftet til, og Tencent IMA er blevet afbrudt. Du kan kun vælge en af ​​de to.',
   'settings.knowledge.process.empty': 'Ingen filer endnu',
   'settings.knowledge.process.pending': 'Venter på behandling',
   'settings.knowledge.process.queued': 'I kø',
@@ -494,42 +445,30 @@ export default {
   'settings.version.title': 'Interface version',
   'settings.version.chinese': 'Professionel tilstand',
   'settings.version.international': 'Enkel tilstand',
-  'landing.international.subtitle':
-    'Den mest kraftfulde AI-tankediagramgenereringssoftware i universet',
-  'landing.international.promptPlaceholder':
-    'Beskriv emnet og angiv typen af ​​illustration, for eksempel "Brug et flowdiagram til at vise de eksperimentelle trin til måling af tæthed"...',
+  'landing.international.subtitle': 'Den mest kraftfulde AI-tankediagramgenereringssoftware i universet',
+  'landing.international.promptPlaceholder': 'Beskriv emnet og angiv typen af ​​illustration, for eksempel "Brug et flowdiagram til at vise de eksperimentelle trin til måling af tæthed"...',
   'landing.international.examplesTitle': 'Anbefalet inspiration',
   'landing.international.example1': 'Generer et mindmap om "Fotosyntese"',
-  'landing.international.example2':
-    'Brug et trædiagram til at klassificere "hvirveldyr" i fire grene: fisk, padder, krybdyr og pattedyr',
-  'landing.international.example3':
-    'Brug et flowdiagram til at vise de eksperimentelle trin i "måling af densiteten af ​​et objekt": vej massen, mål volumen, beregn og noter konklusionen',
-  'landing.international.example4':
-    'Brug et dobbelt boblediagram til at sammenligne ligheder og forskelle mellem "planteceller" og "dyreceller"',
-  'landing.international.example5':
-    'Brug parentesdiagrammer til at dekomponere "andengradsligninger af en variabel": standardformel, diskriminant, rodformel, forhold mellem billede og rødder',
-  'landing.international.example6':
-    'Generer et boblediagram for at beskrive nøglebegreberne i "Newtons tre love"',
+  'landing.international.example2': 'Brug et trædiagram til at klassificere "hvirveldyr" i fire grene: fisk, padder, krybdyr og pattedyr',
+  'landing.international.example3': 'Brug et flowdiagram til at vise de eksperimentelle trin i "måling af densiteten af ​​et objekt": vej massen, mål volumen, beregn og noter konklusionen',
+  'landing.international.example4': 'Brug et dobbelt boblediagram til at sammenligne ligheder og forskelle mellem "planteceller" og "dyreceller"',
+  'landing.international.example5': 'Brug parentesdiagrammer til at dekomponere "andengradsligninger af en variabel": standardformel, diskriminant, rodformel, forhold mellem billede og rødder',
+  'landing.international.example6': 'Generer et boblediagram for at beskrive nøglebegreberne i "Newtons tre love"',
   'landing.international.phaseRequestSent': 'Forespørgsel sendt',
   'landing.international.phaseServerReceived': 'Serveren har modtaget anmodningen',
   'landing.international.phaseGenerating': 'Genererer ikon...',
   'landing.international.phasePleaseWait': 'Vent venligst, AI organiserer indholdet',
-  'landing.international.generatingWithTopic':
-    'Emne: {topic}, genererer {diagramType}, vent venligst.',
+  'landing.international.generatingWithTopic': 'Emne: {topic}, genererer {diagramType}, vent venligst.',
   'landing.international.topicUnknown': 'dit emne',
   'landing.international.diagramTypePending': 'Illustration',
   'landing.international.errorRateLimit': 'Anmodningen er for hyppig, prøv venligst igen senere',
   'landing.international.errorTimeout': 'Generation timeout. Prøv venligst igen',
-  'landing.international.errorContentFilter':
-    'Indholdet kan ikke behandles. Juster venligst beskrivelsen og prøv igen',
-  'landing.international.errorValidation':
-    'Kan ikke forstå prompten. Tilføj venligst emnet og ikontypen',
+  'landing.international.errorContentFilter': 'Indholdet kan ikke behandles. Juster venligst beskrivelsen og prøv igen',
+  'landing.international.errorValidation': 'Kan ikke forstå prompten. Tilføj venligst emnet og ikontypen',
   'landing.international.errorGeneration': 'Ikongenerering mislykkedes. Prøv venligst igen',
-  'landing.international.errorInternal':
-    'Tjenesten er midlertidigt unormal, prøv venligst igen senere.',
+  'landing.international.errorInternal': 'Tjenesten er midlertidigt unormal, prøv venligst igen senere.',
   'landing.international.errorStreamEmpty': 'Ingen resultater blev returneret, prøv venligst igen.',
-  'landing.international.phaseCompleteNavigate':
-    'Ikonet er genereret med succes, hopper til lærredet...',
+  'landing.international.phaseCompleteNavigate': 'Ikonet er genereret med succes, hopper til lærredet...',
   'landing.international.sectionTitle': 'Otte tankediagrammer',
   'landing.international.advancedDiagramsTitle': 'Avanceret ikon',
   'landing.international.modules': 'Funktionsmodul',
@@ -545,23 +484,18 @@ export default {
   'swissGlass.hero.userSettings.line1': 'Administrer konti, sikkerhed, sprog og plugins',
   'swissGlass.hero.localeHint.ribbon': 'sprog',
   'swissGlass.hero.localeHint.title': 'Skift grænsefladesprog?',
-  'swissGlass.hero.localeHint.line1':
-    'Browsersproget er registreret. Vil du skifte til den tilsvarende grænseflade?',
+  'swissGlass.hero.localeHint.line1': 'Browsersproget er registreret. Vil du skifte til den tilsvarende grænseflade?',
   'swissGlass.hero.shareExport.ribbon': 'Eksportere',
   'swissGlass.hero.shareExport.title': 'Eksporter samtale',
   'swissGlass.hero.shareExport.line1': 'Tjek beskeden og eksporter den som et billede',
   'swissGlass.hero.shareExport.line1Preview': 'Eksempel og eksporter som billede',
   'swissGlass.hero.imagePreview.ribbon': 'Forhåndsvisning',
   'swissGlass.hero.imagePreview.title': 'Se billeder',
-  'swissGlass.hero.imagePreview.line1':
-    'Skift til venstre og højre for at gennemse det aktuelle billede',
-  'swissGlass.hero.imagePreview.hint':
-    'Træk for at panorere. Zoom med rullehjul. Brug rullehjulet til at gennemse lange billeder, og Ctrl+rullehjulet for at zoome.',
+  'swissGlass.hero.imagePreview.line1': 'Skift til venstre og højre for at gennemse det aktuelle billede',
+  'swissGlass.hero.imagePreview.hint': 'Træk for at panorere. Zoom med rullehjul. Brug rullehjulet til at gennemse lange billeder, og Ctrl+rullehjulet for at zoome.',
   'swissGlass.hero.createChannel.ribbon': 'Studieklub',
-  'swissGlass.hero.createChannel.title':
-    'Tilføj en undervisnings- og forskningsgruppe eller lektionseksempel',
-  'swissGlass.hero.createChannel.line1':
-    'Opret en undervisnings- og forskningsgruppe i organisationen, eller tilføj en ny lektion under gruppen',
+  'swissGlass.hero.createChannel.title': 'Tilføj en undervisnings- og forskningsgruppe eller lektionseksempel',
+  'swissGlass.hero.createChannel.line1': 'Opret en undervisnings- og forskningsgruppe i organisationen, eller tilføj en ny lektion under gruppen',
   'swissGlass.hero.channelSettings.ribbon': 'Studieklub',
   'swissGlass.hero.channelSettings.title': 'Kanalindstillinger',
   'swissGlass.hero.channelSettings.line1': 'Opdater navn, profil og medlemssynlighedsoplysninger',
@@ -573,8 +507,7 @@ export default {
   'swissGlass.hero.topicEdit.line1': 'Rediger emnetitel eller beskrivelse',
   'swissGlass.hero.teachingGroups.ribbon': 'Studieklub',
   'swissGlass.hero.teachingGroups.title': 'Ledelsesundervisning og forskningsgruppe',
-  'swissGlass.hero.teachingGroups.line1':
-    'Organiser undervisnings- og forskningsgruppers arkiveringsstatus og lektionseksempler',
+  'swissGlass.hero.teachingGroups.line1': 'Organiser undervisnings- og forskningsgruppers arkiveringsstatus og lektionseksempler',
   'swissGlass.hero.diagramPicker.ribbon': 'Studieklub',
   'swissGlass.hero.diagramPicker.title': 'Vælg ikon',
   'swissGlass.hero.diagramPicker.line1': 'Vælg et af historikikonerne for at vedhæfte til samtalen',
@@ -592,8 +525,7 @@ export default {
   'swissGlass.hero.contactProfile.line1': 'Se den anden parts organisation og kontaktoplysninger',
   'swissGlass.hero.dingtalk.ribbon': 'konto',
   'swissGlass.hero.dingtalk.title': 'Bindende DingTalk',
-  'swissGlass.hero.dingtalk.line1':
-    'Brug parringskoden til at forbinde DingTalk-kontoen til den aktuelle bruger',
+  'swissGlass.hero.dingtalk.line1': 'Brug parringskoden til at forbinde DingTalk-kontoen til den aktuelle bruger',
   'swissGlass.hero.watchAssign.ribbon': 'Zhiying',
   'swissGlass.hero.watchAssign.title': 'Tildel visningsopgaver',
   'swissGlass.hero.watchAssign.line1': 'Vælg objekter og bekræft visningsplan',
@@ -602,23 +534,19 @@ export default {
   'smartResponse.selectStudent': 'Vælg elev',
   'swissGlass.hero.trainingInfo.ribbon': 'uddannelse',
   'swissGlass.hero.trainingInfo.title': 'Kursusinformation',
-  'swissGlass.hero.trainingInfo.line1':
-    'Udfyld eller opdater grundlæggende oplysninger til uddannelseskurser',
+  'swissGlass.hero.trainingInfo.line1': 'Udfyld eller opdater grundlæggende oplysninger til uddannelseskurser',
   'swissGlass.hero.teacherUsage.ribbon': 'Dosering',
   'swissGlass.hero.teacherUsage.title': 'Lærer dosering',
   'swissGlass.hero.teacherUsage.line1': 'Se brugsopdeling for lærere og brugere',
   'swissGlass.hero.login.ribbon': 'konto',
   'swissGlass.hero.login.title': 'Log ind på Maite Teaching and Research',
-  'swissGlass.hero.login.line1':
-    'Brug dit mobiltelefonnummer, din e-mailadresse eller din tredjepartskonto for at fortsætte',
+  'swissGlass.hero.login.line1': 'Brug dit mobiltelefonnummer, din e-mailadresse eller din tredjepartskonto for at fortsætte',
   'swissGlass.hero.register.ribbon': 'konto',
   'swissGlass.hero.register.title': 'Hurtig registrering',
-  'swissGlass.hero.register.line1':
-    'Scan QR-koden eller udfyld oplysningerne for at fuldføre tilmeldingen',
+  'swissGlass.hero.register.line1': 'Scan QR-koden eller udfyld oplysningerne for at fuldføre tilmeldingen',
   'swissGlass.hero.oauthQr.ribbon': 'konto',
   'swissGlass.hero.oauthQr.title': 'Scan koden for at logge ind',
-  'swissGlass.hero.oauthQr.line1':
-    'Brug WeChat eller DingTalk til at scanne QR-koden for at fuldføre login',
+  'swissGlass.hero.oauthQr.line1': 'Brug WeChat eller DingTalk til at scanne QR-koden for at fuldføre login',
   'swissGlass.hero.account.ribbon': 'konto',
   'swissGlass.hero.account.title': 'Kontooplysninger',
   'swissGlass.hero.account.line1': 'Se oplysninger, sikkerhedsindstillinger og bindingsstatus',
@@ -627,22 +555,19 @@ export default {
   'swissGlass.hero.avatar.line1': 'Vælg en emoji-avatar til din konto',
   'swissGlass.hero.password.ribbon': 'Sikkerhed',
   'swissGlass.hero.password.title': 'Skift adgangskode',
-  'swissGlass.hero.password.line1':
-    'Indstil en ny adgangskode efter at have bekræftet din identitet',
+  'swissGlass.hero.password.line1': 'Indstil en ny adgangskode efter at have bekræftet din identitet',
   'swissGlass.hero.phone.ribbon': 'Sikkerhed',
   'swissGlass.hero.phone.title': 'Ændre mobiltelefonnummer',
   'swissGlass.hero.phone.line1': 'Skift den bundne mobiltelefon gennem bekræftelseskoden',
   'swissGlass.hero.setPassword.ribbon': 'Sikkerhed',
   'swissGlass.hero.setPassword.title': 'Indstil adgangskode',
-  'swissGlass.hero.setPassword.line1':
-    'Brug SMS-bekræftelseskode til at angive login-adgangskode til kontoen',
+  'swissGlass.hero.setPassword.line1': 'Brug SMS-bekræftelseskode til at angive login-adgangskode til kontoen',
   'swissGlass.hero.apiToken.ribbon': 'Sikkerhed',
   'swissGlass.hero.apiToken.title': 'API-token',
   'swissGlass.hero.apiToken.line1': 'Se eller roter tokens, der bruges til grænsefladeopkald',
   'swissGlass.hero.loginDevices.ribbon': 'Sikkerhed',
   'swissGlass.hero.loginDevices.title': 'Log ind på enheden',
-  'swissGlass.hero.loginDevices.line1':
-    'Se enheder, der er logget ind, og log andre enheder offline',
+  'swissGlass.hero.loginDevices.line1': 'Se enheder, der er logget ind, og log andre enheder offline',
   'swissGlass.hero.coins.ribbon': 'Tankemønt',
   'swissGlass.hero.coins.title': 'Tankemønt',
   'swissGlass.hero.coins.line1': 'Se balance, opgaver og erhvervelsesregistreringer',
@@ -684,8 +609,7 @@ export default {
   'swissGlass.hero.adminMindbot.line1': 'Juster MindBot-adgangs- og svarindstillinger',
   'swissGlass.hero.adminApiKeys.ribbon': 'MindBot',
   'swissGlass.hero.adminApiKeys.title': 'Generer grænsefladenøgle',
-  'swissGlass.hero.adminApiKeys.line1':
-    'Opret eller roter DingTalk for at generere grænsefladenøgler',
+  'swissGlass.hero.adminApiKeys.line1': 'Opret eller roter DingTalk for at generere grænsefladenøgler',
   'swissGlass.hero.adminOrgTrend.ribbon': 'styre',
   'swissGlass.hero.adminOrgTrend.title': 'Vævsdosering',
   'swissGlass.hero.adminOrgTrend.line1': 'Se token-tendenser for din skole eller organisation',
@@ -706,8 +630,7 @@ export default {
   'swissGlass.hero.adminRoleMember.line1': 'Tilføj bruger til nuværende rolle',
   'swissGlass.hero.schoolMember.ribbon': 'Skole',
   'swissGlass.hero.schoolMember.title': 'Tilføj medlem',
-  'swissGlass.hero.schoolMember.line1':
-    'Inviter lærere eller administratorer til at deltage i vores skole',
+  'swissGlass.hero.schoolMember.line1': 'Inviter lærere eller administratorer til at deltage i vores skole',
   'swissGlass.hero.adminInline.ribbon': 'styre',
   'swissGlass.hero.adminInline.title': 'Ledelsesoperationer',
   'swissGlass.hero.adminInline.line1': 'Gem efter at have fuldført denne indstilling',
@@ -732,13 +655,10 @@ export default {
   'meta.pageTitle.mateLearning': 'Matt læringsmetode',
   'meta.pageTitle.gewe': 'Gewei',
   'meta.pageTitle.template': 'skabelon',
-  'settings.language.bilingualUiHint':
-    'Buttons, tooltips, and modal chrome show the interface language plus a presenter language so you can find controls in an international setting. Autocomplete and AI results stay in the interface language only.',
+  'settings.language.bilingualUiHint': 'Buttons, tooltips, and modal chrome show the interface language plus a presenter language so you can find controls in an international setting. Autocomplete and AI results stay in the interface language only.',
   'settings.language.presenterLanguage': 'Præsentationssprog',
-  'settings.language.presenterLanguageHint':
-    'Det andet sprog vises i en mindre skriftstørrelse, så præsentationsværten kan læse.',
-  'settings.language.primaryLanguageHint':
-    'Den almindelige skriftstørrelse, som publikum ser, er også grænsefladesproget.',
+  'settings.language.presenterLanguageHint': 'Det andet sprog vises i en mindre skriftstørrelse, så præsentationsværten kan læse.',
+  'settings.language.primaryLanguageHint': 'Den almindelige skriftstørrelse, som publikum ser, er også grænsefladesproget.',
   'swissGlass.hero.askOnce.ribbon': 'Duoying',
   'swissGlass.hero.askOnce.title': 'Ny samtale',
   'swissGlass.hero.askOnce.line1': 'Vælg en skabelon og start en ny Q&A',
@@ -757,34 +677,25 @@ export default {
   'certification.search': 'Search questions or family IDs',
   'certification.allTopics': 'All topics',
   'certification.noMatches': 'No matching questions.',
-  'certification.editorHint':
-    'Enter the question and choices in Chinese and mark one correct answer. Blank English fields use the Chinese text.',
+  'certification.editorHint': 'Enter the question and choices in Chinese and mark one correct answer. Blank English fields use the Chinese text.',
   'certification.choiceCount': 'Number of choices',
   'certification.choiceZh': 'Choice {n} (Chinese)',
   'certification.choiceEn': 'Choice {n} (English, optional)',
-  'certification.invalidQuestion':
-    'Enter a question and family ID, check that all choices are distinct and complete, and select one correct answer.',
-  'certification.retireConfirm':
-    'Retire this question? New exams will exclude it. Existing papers will not change.',
+  'certification.invalidQuestion': 'Enter a question and family ID, check that all choices are distinct and complete, and select one correct answer.',
+  'certification.retireConfirm': 'Retire this question? New exams will exclude it. Existing papers will not change.',
   'certification.discard': 'Discard unsaved assessment changes?',
-  'certification.actionFailed':
-    'Could not complete the action. Check your entries or try again later.',
-  'certification.syncFailed':
-    'Your answers have not synced. The timer is still running. Check your connection and retry.',
-  'certification.advanceFailed':
-    'Submission could not be confirmed. Check the current question before retrying.',
-  'certification.verifyUnavailable':
-    'Certificate verification is temporarily unavailable. Please try again.',
-  'certification.intro':
-    'Each teacher draws a different paper from the bank, and the choices are in a different order, so people in the same room cannot match answers. After you submit, you see a score only.',
+  'certification.actionFailed': 'Could not complete the action. Check your entries or try again later.',
+  'certification.syncFailed': 'Your answers have not synced. The timer is still running. Check your connection and retry.',
+  'certification.advanceFailed': 'Submission could not be confirmed. Check the current question before retrying.',
+  'certification.verifyUnavailable': 'Certificate verification is temporarily unavailable. Please try again.',
+  'certification.intro': 'Each teacher draws a different paper from the bank, and the choices are in a different order, so people in the same room cannot match answers. After you submit, you see a score only.',
   'certification.start': 'Start',
   'certification.resume': 'Continue',
   'certification.submit': 'Submit',
   'certification.score': 'Score {n}',
   'certification.failed': 'Not passed. You can draw a new paper.',
   'certification.certNumber': 'Certificate {n}',
-  'certification.noReview':
-    'Right and wrong answers stay hidden so they cannot be passed across the room.',
+  'certification.noReview': 'Right and wrong answers stay hidden so they cannot be passed across the room.',
   'certification.poolShort': 'The question bank is too small to open this exam.',
   'certification.timeLeft': 'Time left {n}',
   'certification.empty': 'No exam is open.',
@@ -793,8 +704,7 @@ export default {
   'certification.examMeta': '{n} questions, pass at {pass}',
   'certification.verifyTitle': 'Check a certificate',
   'certification.verifyPrompt': 'Enter a certificate number to see if it is valid.',
-  'certification.verifySample':
-    'You scanned a sample, not an issued certificate. Scan the QR code on the original certificate or enter its number below.',
+  'certification.verifySample': 'You scanned a sample, not an issued certificate. Scan the QR code on the original certificate or enter its number below.',
   'certification.verifyLookup': 'Look up',
   'certification.verifyActive': 'Valid',
   'certification.verifyRevoked': 'Revoked',
@@ -817,18 +727,15 @@ export default {
   'certification.passMark': 'Pass mark',
   'certification.saveBlueprint': 'Save the draw',
   'certification.overlap': 'Sample overlap',
-  'certification.overlapResult':
-    'Each sample paper has {size} questions. The most any two papers share is {n}.',
-  'certification.badQuestion':
-    'This item cannot be stored. Do not use wording that only works in a fixed position, such as all of the above.',
+  'certification.overlapResult': 'Each sample paper has {size} questions. The most any two papers share is {n}.',
+  'certification.badQuestion': 'This item cannot be stored. Do not use wording that only works in a fixed position, such as all of the above.',
   'certification.expired': 'Time is up. This paper is closed.',
   'certification.loadFailed': 'The certification exam could not be opened.',
   'certification.next': 'Next',
   'certification.progress': 'Question {n} of {total}',
   'certification.mustAnswer': 'Choose an answer first.',
   'certification.abandoned': 'Leaving or closing the page failed this attempt.',
-  'certification.lockedNote':
-    'One question at a time. You cannot go back, and you cannot open another part of the app.',
+  'certification.lockedNote': 'One question at a time. You cannot go back, and you cannot open another part of the app.',
   'certification.back': 'Back to the exams',
   'trainingCenter.coursesTitle': 'Courses',
   'trainingCenter.manageTitle': 'Course management',
@@ -844,50 +751,39 @@ export default {
   'trainingCenter.back': 'Back to courses',
   'trainingCenter.noVideo': 'This lesson has no video yet.',
   'trainingCenter.playFailed': 'The video could not be opened.',
-  'trainingCenter.playbackBusy':
-    'This account is playing a lesson elsewhere. Close that player or try again shortly.',
+  'trainingCenter.playbackBusy': 'This account is playing a lesson elsewhere. Close that player or try again shortly.',
   'trainingCenter.certificateTitle': 'Certificate',
   'trainingCenter.certificateManage': 'Certificate management',
-  'trainingCenter.certificateManageIntro':
-    'Set certificate details and learning requirements, then search or revoke issued certificates.',
+  'trainingCenter.certificateManageIntro': 'Set certificate details and learning requirements, then search or revoke issued certificates.',
   'trainingCenter.certificateReady': 'Your certificate is ready',
   'trainingCenter.certificateSteps': 'Certificate requirements',
-  'trainingCenter.certificateDownloadFailed':
-    'Could not download the certificate. Please try again.',
+  'trainingCenter.certificateDownloadFailed': 'Could not download the certificate. Please try again.',
   'trainingCenter.certificatePreview': 'Layout preview',
   'trainingCenter.templateClassic': 'Classic gold',
   'trainingCenter.templateBlueprint': 'Geometric blue',
   'trainingCenter.templateJade': 'Jade landscape',
   'trainingCenter.serialPrefix': 'Serial number prefix',
-  'trainingCenter.serialHint':
-    'Use 2–8 characters, starting with a letter (A–Z). Digits and single hyphens between groups are allowed. The system adds a random code and a check character.',
+  'trainingCenter.serialHint': 'Use 2–8 characters, starting with a letter (A–Z). Digits and single hyphens between groups are allowed. The system adds a random code and a check character.',
   'trainingCenter.samplePdf': 'Download sample PDF',
   'trainingCenter.enlargeSample': 'Enlarge certificate sample',
-  'trainingCenter.sampleNotice':
-    'The name, hours and serial number are examples. Previewing does not issue a certificate. The saved design, title, issuer and prefix apply only to new certificates.',
+  'trainingCenter.sampleNotice': 'The name, hours and serial number are examples. Previewing does not issue a certificate. The saved design, title, issuer and prefix apply only to new certificates.',
   'trainingCenter.sampleFailed': 'Could not generate the sample. Please try again.',
-  'trainingCenter.sampleMissing':
-    'Enter a title, issuer and valid serial prefix to see the sample.',
+  'trainingCenter.sampleMissing': 'Enter a title, issuer and valid serial prefix to see the sample.',
   'trainingCenter.certificateRecords': 'Issued certificates',
   'trainingCenter.certificateSearch': 'Search by holder or certificate number',
   'trainingCenter.certificateSearchAction': 'Search',
   'trainingCenter.certificateEmpty': 'No certificates found.',
   'trainingCenter.certificateRevoke': 'Revoke certificate',
-  'trainingCenter.certificateConfirm':
-    'Revoke certificate {number} for {name}? Public verification will show it as revoked. This cannot be undone.',
+  'trainingCenter.certificateConfirm': 'Revoke certificate {number} for {name}? Public verification will show it as revoked. This cannot be undone.',
   'trainingCenter.certificateRevoked': 'Certificate revoked',
-  'trainingCenter.certificateThresholdHint':
-    'Choose how much of each lesson must be watched (50–100%). Course-specific requirements still apply.',
-  'trainingCenter.certificateSettingsFailed':
-    'Could not save certificate settings. Check your entries and try again.',
-  'trainingCenter.certificateRevokeFailed':
-    'Could not revoke the certificate. Refresh the records and try again.',
+  'trainingCenter.certificateThresholdHint': 'Choose how much of each lesson must be watched (50–100%). Course-specific requirements still apply.',
+  'trainingCenter.certificateSettingsFailed': 'Could not save certificate settings. Check your entries and try again.',
+  'trainingCenter.certificateRevokeFailed': 'Could not revoke the certificate. Refresh the records and try again.',
   'trainingCenter.certificateListFailed': 'Could not load issued certificates. Please try again.',
   'trainingCenter.pageCount': 'Page {page} of {pages} · {total} records',
   'trainingCenter.prevPage': 'Previous page',
   'trainingCenter.nextPage': 'Next page',
-  'trainingCenter.certificateIntro':
-    'The PDF is available after the required watch time and a passing literacy assessment.',
+  'trainingCenter.certificateIntro': 'The PDF is available after the required watch time and a passing literacy assessment.',
   'trainingCenter.examLabel': 'Literacy assessment',
   'trainingCenter.examPassed': 'Passed',
   'trainingCenter.examNeeded': 'Not passed yet',
@@ -903,8 +799,7 @@ export default {
   'trainingCenter.durationMinutes': 'Length in minutes',
   'trainingCenter.addLesson': 'Add lesson',
   'trainingCenter.chapterLines': 'Chapters',
-  'trainingCenter.chapterHint':
-    'One chapter per line, such as 0 Opening or 1:30 Practice. A dot can be opened only after it has been watched.',
+  'trainingCenter.chapterHint': 'One chapter per line, such as 0 Opening or 1:30 Practice. A dot can be opened only after it has been watched.',
   'trainingCenter.saveChapters': 'Save chapters',
   'trainingCenter.settingsTitle': 'Certificate layout',
   'trainingCenter.certificateName': 'Certificate title',
@@ -951,10 +846,8 @@ export default {
   'trainingCenter.player.language': 'Caption language',
   'trainingCenter.player.original': 'Chinese (original)',
   'trainingCenter.player.localOnly': 'On-device translation is unavailable in this browser',
-  'trainingCenter.player.preparing':
-    'Preparing on-device translation. First use may require a language pack download.',
-  'trainingCenter.player.fallback':
-    'Translation is unavailable. Showing the original Chinese captions.',
+  'trainingCenter.player.preparing': 'Preparing on-device translation. First use may require a language pack download.',
+  'trainingCenter.player.fallback': 'Translation is unavailable. Showing the original Chinese captions.',
   'trainingCenter.player.quality': 'Video quality',
   'trainingCenter.player.auto': 'Auto',
   'trainingCenter.player.autoOnly': 'Only automatic quality is available',
@@ -962,37 +855,28 @@ export default {
   'trainingCenter.study.transcript': 'Transcript',
   'trainingCenter.study.captions': 'Smart captions',
   'trainingCenter.study.map': 'Key points',
-  'trainingCenter.study.mapQuizHint':
-    'Select a node to jump. Watch 95% of the video to unlock the quiz. Replays count only once. Answer every question to finish the lesson.',
+  'trainingCenter.study.mapQuizHint': 'Select a node to jump. Watch 95% of the video to unlock the quiz. Replays count only once. Answer every question to finish the lesson.',
   'trainingCenter.study.quiz': 'Lesson quiz',
   'trainingCenter.quiz.pending': 'Quiz due',
   'trainingCenter.quiz.locked': 'Unlocks after watching 95%',
-  'trainingCenter.quiz.requirement':
-    'Replays count only once. Answer all 20 single-choice questions to complete this lesson.',
+  'trainingCenter.quiz.requirement': 'Replays count only once. Answer all 20 single-choice questions to complete this lesson.',
   'trainingCenter.quiz.saved': 'Each answer is saved when submitted and cannot be changed.',
   'trainingCenter.quiz.finished': 'Lesson quiz complete',
   'trainingCenter.quiz.result': '{correct} of {total} correct',
-  'trainingCenter.quiz.failed':
-    'Could not sync your progress. Retry to load your current question.',
+  'trainingCenter.quiz.failed': 'Could not sync your progress. Retry to load your current question.',
   'certification.lessonQuizzes': 'Lesson quizzes',
   'certification.quizzesFailed': 'Could not load lesson quizzes. Please try again.',
   'certification.quizzesEmpty': 'No lesson quizzes have been published yet.',
   'certification.quizAnswered': '{n} of {total} answered',
   'certification.certificateExam': 'Certificate exam',
-  'certification.lessonDraw':
-    'Each exam draws {n} distinct questions at random from the {pool} questions across {lessons} lessons. Answer choices are shuffled.',
-  'certification.lessonBankUnavailable':
-    'The lesson question bank is unavailable. Please try again later.',
-  'certification.localBankNote':
-    'This is a separate local bank. The certificate exam currently draws only from lesson quizzes, not from this bank.',
-  'certification.closeQuizFirst':
-    'Finish or close your lesson quiz before starting the certificate exam.',
-  'trainingCenter.study.mapWatchHint':
-    'Select a node to jump. Watch 95% of the video to complete the lesson. Replays count only once.',
+  'certification.lessonDraw': 'Each exam draws {n} distinct questions at random from the {pool} questions across {lessons} lessons. Answer choices are shuffled.',
+  'certification.lessonBankUnavailable': 'The lesson question bank is unavailable. Please try again later.',
+  'certification.localBankNote': 'This is a separate local bank. The certificate exam currently draws only from lesson quizzes, not from this bank.',
+  'certification.closeQuizFirst': 'Finish or close your lesson quiz before starting the certificate exam.',
+  'trainingCenter.study.mapWatchHint': 'Select a node to jump. Watch 95% of the video to complete the lesson. Replays count only once.',
   'trainingCenter.study.gap': 'Continue from the first unwatched section',
   'trainingCenter.study.welcome': 'Learn with MindMate',
-  'trainingCenter.study.context':
-    'Ask about this lesson. I’ll use the transcript and your playback position.',
+  'trainingCenter.study.context': 'Ask about this lesson. I’ll use the transcript and your playback position.',
   'trainingCenter.study.explain': 'Explain the last point',
   'trainingCenter.study.example': 'Give me a classroom example',
   'trainingCenter.study.recap': 'Summarize the main ideas',
@@ -1005,37 +889,30 @@ export default {
   'trainingCenter.study.follow': 'Follow playback',
   'trainingCenter.study.overlay': 'On-screen captions',
   'trainingCenter.study.noMatches': 'No matching captions.',
-  'trainingCenter.study.unavailable':
-    'The transcript is unavailable. You can still watch the video.',
+  'trainingCenter.study.unavailable': 'The transcript is unavailable. You can still watch the video.',
   'trainingCenter.study.jumpFailed': 'Could not jump to this point. Reload the map.',
   'trainingCenter.study.noMap': 'No mind map is available for this lesson yet.',
   'trainingCenter.saveFailed': 'Progress could not be saved. Check your connection and try again.',
   'trainingCenter.videos': 'Video list',
-  'trainingCenter.sharedVideoHint':
-    'Saving syncs the outline across all servers without uploading or publishing videos. Changing a published duration affects watch requirements.',
+  'trainingCenter.sharedVideoHint': 'Saving syncs the outline across all servers without uploading or publishing videos. Changing a published duration affects watch requirements.',
   'trainingCenter.lectures': 'Lectures',
   'trainingCenter.lectureTitle': 'Lecture title',
   'trainingCenter.addLecture': 'Add lecture',
-  'trainingCenter.emptyLecture':
-    'Move a video here from another lecture or delete this empty lecture.',
+  'trainingCenter.emptyLecture': 'Move a video here from another lecture or delete this empty lecture.',
   'trainingCenter.moveToLecture': 'Move to another lecture',
   'trainingCenter.moveUp': 'Move up',
   'trainingCenter.moveDown': 'Move down',
   'trainingCenter.videoDuration': 'Video duration',
-  'trainingCenter.durationHint':
-    'Use mm:ss or hh:mm:ss, optionally with milliseconds. Maximum: 8 hours.',
+  'trainingCenter.durationHint': 'Use mm:ss or hh:mm:ss, optionally with milliseconds. Maximum: 8 hours.',
   'trainingCenter.planned': 'Upcoming',
   'trainingCenter.published': 'Published',
-  'trainingCenter.invalidOutline':
-    'Check the marked lectures. Use unique lecture names, at least one video per lecture, and valid titles and durations.',
+  'trainingCenter.invalidOutline': 'Check the marked lectures. Use unique lecture names, at least one video per lecture, and valid titles and durations.',
   'trainingCenter.saveVideos': 'Save video list',
   'trainingCenter.discardVideos': 'Discard changes',
   'trainingCenter.leaveVideos': 'Discard your unsaved changes to the video list?',
   'trainingCenter.leaveCourse': 'Discard unsaved course changes?',
   'trainingCenter.leaveSettings': 'Discard unsaved certificate settings?',
-  'trainingCenter.outlineConflict':
-    'Someone else updated the video list. Reload it before making further changes.',
+  'trainingCenter.outlineConflict': 'Someone else updated the video list. Reload it before making further changes.',
   'trainingCenter.reloadVideos': 'Reload',
-  'trainingCenter.outlineFailed':
-    'The video list could not be saved. Your changes are still here. Try again.',
+  'trainingCenter.outlineFailed': 'The video list could not be saved. Your changes are still here. Try again.',
 } as const

@@ -9,8 +9,7 @@ export default {
   'training.searchOrg': 'ຊອກຫາໂຮງຮຽນ',
   'training.teacherTotal': '{n} ຄູສອນ',
   'training.onlineNow': 'ປະຈຸບັນອອນໄລນ໌ {n}',
-  'training.confirmStart':
-    'ໃນຕອນເລີ່ມຕົ້ນ, ສະຖານທີ່ຈະຖືກເກັບກູ້ແລະຈໍານວນຄູສອນອອນໄລນ໌ຈະຖືກກວດສອບ. ຫຼັງຈາກຫ້ອງຮຽນກຽມພ້ອມ, ໃຫ້ຄລິກໃສ່ຫຼັກສູດເພື່ອນໍາເອົາຄູສອນອອນໄລນ໌ທັງຫມົດເຂົ້າມາໃນຫ້ອງຮຽນນີ້. ໂຮງຮຽນສາມາດມີການຝຶກອົບຮົມພຽງແຕ່ຫນຶ່ງຄັ້ງຕໍ່ຄັ້ງ.',
+  'training.confirmStart': 'ໃນຕອນເລີ່ມຕົ້ນ, ສະຖານທີ່ຈະຖືກເກັບກູ້ແລະຈໍານວນຄູສອນອອນໄລນ໌ຈະຖືກກວດສອບ. ຫຼັງຈາກຫ້ອງຮຽນກຽມພ້ອມ, ໃຫ້ຄລິກໃສ່ຫຼັກສູດເພື່ອນໍາເອົາຄູສອນອອນໄລນ໌ທັງຫມົດເຂົ້າມາໃນຫ້ອງຮຽນນີ້. ໂຮງຮຽນສາມາດມີການຝຶກອົບຮົມພຽງແຕ່ຫນຶ່ງຄັ້ງຕໍ່ຄັ້ງ.',
   'training.moduleReady': 'ຫ້ອງຮຽນພ້ອມແລ້ວ, ກະລຸນາຄລິກທີ່ຫຼັກສູດເພື່ອເລີ່ມຕົ້ນການສອນ.',
   'training.startFirst': 'ກະລຸນາກົດ "ເລີ່ມຕົ້ນ" ທໍາອິດແລະຫຼັງຈາກນັ້ນເລືອກຫຼັກສູດຫຼັງຈາກຫ້ອງຮຽນກຽມພ້ອມ.',
   'training.start': 'ເລີ່ມ',
@@ -97,37 +96,28 @@ export default {
   'training.builder.empty': 'ຍັງ​ບໍ່​ທັນ​ມີ​ຫຼັກ​ສູດ​, ສ້າງ​ໃຫມ່​ກ່ອນ​.',
   'training.builder.info': 'ຂໍ້ມູນຫຼັກສູດ',
   'training.builder.menuLabel': 'ເມນູຜູ້ໃຊ້',
-  'training.builder.menuLabelHint':
-    'ຫຼັງຈາກຕື່ມມັນອອກ, ມັນຈະປາກົດຢູ່ໃນເມນູ avatar ຜູ້ໃຊ້. ຄລິກເພື່ອເລີ່ມຕົ້ນບົດຮຽນນີ້. ປ່ອຍຫວ່າງໄວ້ເພື່ອບໍ່ໃຫ້ສະແດງ.',
+  'training.builder.menuLabelHint': 'ຫຼັງຈາກຕື່ມມັນອອກ, ມັນຈະປາກົດຢູ່ໃນເມນູ avatar ຜູ້ໃຊ້. ຄລິກເພື່ອເລີ່ມຕົ້ນບົດຮຽນນີ້. ປ່ອຍຫວ່າງໄວ້ເພື່ອບໍ່ໃຫ້ສະແດງ.',
   'training.builder.menuLabelPlaceholder': 'ຕົວຢ່າງ: ການແນະນໍາການປັບປຸງເດືອນຕຸລາ',
   'training.builder.menuLabelTooLong': 'ຊື່ເມນູສາມາດຍາວເຖິງ 40 ຕົວອັກສອນ.',
   'training.builder.menuLabelLimit': 'ເມ​ນູ​ຜູ້​ໃຊ້​ເຕັມ​, ລຶບ​ລາຍ​ການ​ທໍາ​ອິດ​ແລະ​ຫຼັງ​ຈາກ​ນັ້ນ​ເພີ່ມ​ມັນ​.',
   'training.october.menu': 'ອັບເດດເດືອນຕຸລາ',
   'training.october.ribbon': 'ຕຸລາ',
   'training.october.title': 'ອັບເດດເດືອນຕຸລາ',
-  'training.october.lead':
-    'ການປ່ຽນແປງໃນ Canvas, ບັນຊີ, ພື້ນທີ່ການຮຽນຮູ້ແລະການຝຶກອົບຮົມຈາກໂຮງຮຽນຈາກເດືອນສິງຫາຫາປະຈຸບັນ.',
+  'training.october.lead': 'ການປ່ຽນແປງໃນ Canvas, ບັນຊີ, ພື້ນທີ່ການຮຽນຮູ້ແລະການຝຶກອົບຮົມຈາກໂຮງຮຽນຈາກເດືອນສິງຫາຫາປະຈຸບັນ.',
   'training.october.canvas': 'Canvas ແລະແຜນທີ່ໃຈ',
-  'training.october.canvasBody':
-    'ຜ້າໃບທີ່ເປັນເອກະລັກ|ແຜນທີ່ໃຈ ແລະແຜນທີ່ແນວຄວາມຄິດແປດປະເພດແບ່ງປັນແຖບດຽວກັນ. \nຮູບຮ່າງຂອງຂໍ້ | ມຸມມົນ, ຮູບສີ່ແຈສາກ, ຮູບສ້ວຍ ຫຼືຂີດກ້ອງ, ການຈັບຄູ່ສີປະຕິບັດຕາມຮູບແບບຮຸ້ງ, ແລະຮູບແບບສີສັນແຂງກວມເອົາຮູບທັງໝົດ. \nສອງພາສາ | Generate ຂຽນອອກພາສາຕົ້ນຕໍແລະເພີ່ມເສັ້ນຂະຫນາດນ້ອຍກວ່າສໍາລັບພາສາທີສອງ. \nຟອງຄູ່ | ຮັກສາຢ່າງຫນ້ອຍຫນຶ່ງຄູ່ຄວາມຄ້າຍຄືກັນແລະຄວາມແຕກຕ່າງ. \nສືບຕໍ່ເພີ່ມ | ກົດ Enter ເພື່ອເພີ່ມລະດັບຕໍ່ໄປຕາມ node ທີ່ເລືອກໃນປັດຈຸບັນ. \nໂຄງຮ່າງ ແລະທ່າທາງ | ຮູບແບບລຳດັບຊັ້ນ ແລະຄຳອະທິບາຍທ່າທາງສາມາດເປີດຢູ່ໃນຕົວເລກເຫຼົ່ານີ້ໄດ້.',
+  'training.october.canvasBody': 'ຜ້າໃບທີ່ເປັນເອກະລັກ|ແຜນທີ່ໃຈ ແລະແຜນທີ່ແນວຄວາມຄິດແປດປະເພດແບ່ງປັນແຖບດຽວກັນ. \nຮູບຮ່າງຂອງຂໍ້ | ມຸມມົນ, ຮູບສີ່ແຈສາກ, ຮູບສ້ວຍ ຫຼືຂີດກ້ອງ, ການຈັບຄູ່ສີປະຕິບັດຕາມຮູບແບບຮຸ້ງ, ແລະຮູບແບບສີສັນແຂງກວມເອົາຮູບທັງໝົດ. \nສອງພາສາ | Generate ຂຽນອອກພາສາຕົ້ນຕໍແລະເພີ່ມເສັ້ນຂະຫນາດນ້ອຍກວ່າສໍາລັບພາສາທີສອງ. \nຟອງຄູ່ | ຮັກສາຢ່າງຫນ້ອຍຫນຶ່ງຄູ່ຄວາມຄ້າຍຄືກັນແລະຄວາມແຕກຕ່າງ. \nສືບຕໍ່ເພີ່ມ | ກົດ Enter ເພື່ອເພີ່ມລະດັບຕໍ່ໄປຕາມ node ທີ່ເລືອກໃນປັດຈຸບັນ. \nໂຄງຮ່າງ ແລະທ່າທາງ | ຮູບແບບລຳດັບຊັ້ນ ແລະຄຳອະທິບາຍທ່າທາງສາມາດເປີດຢູ່ໃນຕົວເລກເຫຼົ່ານີ້ໄດ້.',
   'training.october.explain': 'ຄໍາ​ອະ​ທິ​ບາຍ​ແລະ hollow ອອກ​',
-  'training.october.explainBody':
-    'ປະຕິບັດຕາມແຜນວາດ | ວົງມົນ, ຖັນ, ດ້ານກົງກັນຂ້າມ, ເຫດ ແລະຜົນ, ຫຼືຂົວຄູ່. \nວິທີການເວົ້າ node|ເວົ້າບໍ່ວ່າຈະເປັນສະມາຄົມ, ຄຸນລັກສະນະ, ໝວດໝູ່, ຂັ້ນຕອນ ຫຼືຂົວ. \nKnockout|ຄລິກເພື່ອປ່ອຍຫວ່າງ, double-click ເພື່ອແກ້ໄຂ.',
+  'training.october.explainBody': 'ປະຕິບັດຕາມແຜນວາດ | ວົງມົນ, ຖັນ, ດ້ານກົງກັນຂ້າມ, ເຫດ ແລະຜົນ, ຫຼືຂົວຄູ່. \nວິທີການເວົ້າ node|ເວົ້າບໍ່ວ່າຈະເປັນສະມາຄົມ, ຄຸນລັກສະນະ, ໝວດໝູ່, ຂັ້ນຕອນ ຫຼືຂົວ. \nKnockout|ຄລິກເພື່ອປ່ອຍຫວ່າງ, double-click ເພື່ອແກ້ໄຂ.',
   'training.october.account': 'ບັນຊີ',
-  'training.october.accountBody':
-    'ປ່ອງຢ້ຽມການຕັ້ງຄ່າ | ບັນຊີ, ຄວາມປອດໄພ, ພາສາ ແລະປລັກອິນຖືກລວມເຂົ້າກັນ, ແລະພາສາຈະມີຜົນໃນທັນທີ.\nຮູບແທນຕົວ | ຕັດເຂົ້າໄປໃນວົງມົນແລະເກັບໄວ້ໃນຟັງ.\nຢູ່ໃນລະບົບ | ບໍ່ຈໍາເປັນຕ້ອງເຂົ້າສູ່ລະບົບອີກເທື່ອຫນຶ່ງກັບຕົວທ່ອງເວັບດຽວກັນໃນຂະນະທີ່ການເຂົ້າສູ່ລະບົບຂອງທ່ານຍັງຖືກຕ້ອງ. \nກໍາລັງຖືກດັນໃຫ້ອອຟລາຍ|ອຸປະກອນນັ້ນບໍ່ສາມາດກັບຄືນມາໄດ້ໂດຍການໂຫຼດຂໍ້ມູນຄືນໃໝ່ເອງ. \nຊື່ໂຮງຮຽນ | ສະແດງຢູ່ລຸ່ມຊື່ໃນແຖບດ້ານຂ້າງ.',
+  'training.october.accountBody': 'ປ່ອງຢ້ຽມການຕັ້ງຄ່າ | ບັນຊີ, ຄວາມປອດໄພ, ພາສາ ແລະປລັກອິນຖືກລວມເຂົ້າກັນ, ແລະພາສາຈະມີຜົນໃນທັນທີ.\nຮູບແທນຕົວ | ຕັດເຂົ້າໄປໃນວົງມົນແລະເກັບໄວ້ໃນຟັງ.\nຢູ່ໃນລະບົບ | ບໍ່ຈໍາເປັນຕ້ອງເຂົ້າສູ່ລະບົບອີກເທື່ອຫນຶ່ງກັບຕົວທ່ອງເວັບດຽວກັນໃນຂະນະທີ່ການເຂົ້າສູ່ລະບົບຂອງທ່ານຍັງຖືກຕ້ອງ. \nກໍາລັງຖືກດັນໃຫ້ອອຟລາຍ|ອຸປະກອນນັ້ນບໍ່ສາມາດກັບຄືນມາໄດ້ໂດຍການໂຫຼດຂໍ້ມູນຄືນໃໝ່ເອງ. \nຊື່ໂຮງຮຽນ | ສະແດງຢູ່ລຸ່ມຊື່ໃນແຖບດ້ານຂ້າງ.',
   'training.october.learning': 'ພື້ນທີ່ການຮຽນຮູ້',
-  'training.october.learningBody':
-    'ຮູບພາບວຽກ | ເກັບໄວ້ໃນຄລາວ. ເປີດບັດ ແລະທ່ານສາມາດເລືອກ, ເລື່ອນ ແລະຊູມໄດ້. \nລະຫັດຜ່ານເບື້ອງຕົ້ນ | ຈະຖືກສະແດງພຽງແຕ່ຖ້ານັກຮຽນບໍ່ໄດ້ປ່ຽນມັນ, ແລະຖືກມອບໃຫ້ກັບຄູສອນຊັ້ນຮຽນຫຼືຜູ້ບໍລິຫານລະດັບສູງເທົ່ານັ້ນ. ຫຼັງຈາກເຮັດການປ່ຽນແປງ, ໃຫ້ລຶບຂໍ້ຄວາມທີ່ຊັດເຈນອອກ. \nຂະຫຍາຍເສັ້ນຕາຍ|ຄູສາມາດຂະຫຍາຍເສັ້ນຕາຍສຳລັບນັກຮຽນຄົນດຽວເທົ່ານັ້ນ.\nຕື່ມໃສ່ໃນຮູບ | ບັດທີ່ມີຮູບພາບທີ່ຂາດຫາຍໄປສາມາດຕື່ມໃສ່ໄດ້ດ້ວຍຫນຶ່ງ.',
+  'training.october.learningBody': 'ຮູບພາບວຽກ | ເກັບໄວ້ໃນຄລາວ. ເປີດບັດ ແລະທ່ານສາມາດເລືອກ, ເລື່ອນ ແລະຊູມໄດ້. \nລະຫັດຜ່ານເບື້ອງຕົ້ນ | ຈະຖືກສະແດງພຽງແຕ່ຖ້ານັກຮຽນບໍ່ໄດ້ປ່ຽນມັນ, ແລະຖືກມອບໃຫ້ກັບຄູສອນຊັ້ນຮຽນຫຼືຜູ້ບໍລິຫານລະດັບສູງເທົ່ານັ້ນ. ຫຼັງຈາກເຮັດການປ່ຽນແປງ, ໃຫ້ລຶບຂໍ້ຄວາມທີ່ຊັດເຈນອອກ. \nຂະຫຍາຍເສັ້ນຕາຍ|ຄູສາມາດຂະຫຍາຍເສັ້ນຕາຍສຳລັບນັກຮຽນຄົນດຽວເທົ່ານັ້ນ.\nຕື່ມໃສ່ໃນຮູບ | ບັດທີ່ມີຮູບພາບທີ່ຂາດຫາຍໄປສາມາດຕື່ມໃສ່ໄດ້ດ້ວຍຫນຶ່ງ.',
   'training.october.course': 'ການ​ຝຶກ​ອົບ​ຮົມ​ໃນ​ໂຮງ​ຮຽນ​',
-  'training.october.courseBody':
-    'ຫນ້າໂດຍຫນ້າ | ການບັນຍາຍ, ເພງ, ວິດີໂອ, ເມນູທີ່ຖືກລັອກ ຫຼືປັອບອັບ, ແລະ mascots. \nໄປທີ່ເມນູຜູ້ໃຊ້ | ຕື່ມໃສ່ຊື່ຂອງຫຼັກສູດແລະຄລິກເພື່ອເລີ່ມຕົ້ນບົດຮຽນນີ້. \nດຶງໄປຫາໜ້າດຽວກັນ|ໃນລະຫວ່າງຫ້ອງຮຽນ, ຄູສາມາດຖືກດຶງໄປຫາໜ້າທີ່ເຂົາເຈົ້າກຳລັງເບິ່ງຢູ່.',
+  'training.october.courseBody': 'ຫນ້າໂດຍຫນ້າ | ການບັນຍາຍ, ເພງ, ວິດີໂອ, ເມນູທີ່ຖືກລັອກ ຫຼືປັອບອັບ, ແລະ mascots. \nໄປທີ່ເມນູຜູ້ໃຊ້ | ຕື່ມໃສ່ຊື່ຂອງຫຼັກສູດແລະຄລິກເພື່ອເລີ່ມຕົ້ນບົດຮຽນນີ້. \nດຶງໄປຫາໜ້າດຽວກັນ|ໃນລະຫວ່າງຫ້ອງຮຽນ, ຄູສາມາດຖືກດຶງໄປຫາໜ້າທີ່ເຂົາເຈົ້າກຳລັງເບິ່ງຢູ່.',
   'training.october.talk': 'MindMate ແລະສະໂມສອນການສຶກສາ',
-  'training.october.talkBody':
-    'ການສໍາມະນາແມ່ນ offline | ສືບຕໍ່ເຊື່ອມຕໍ່ຈົນກ່ວາເຈົ້າພາບສິ້ນສຸດລົງ. \nຈັດຕັ້ງການສົນທະນາ | ທ່ານສາມາດປັກໝຸດ, ປ່ຽນຊື່, ລຶບ ແລະເບິ່ງວ່າໃຜໄດ້ອ່ານຄຳເວົ້າຂອງເຈົ້າ. \nບັນທຶກໃສ່ຄັງຮູບ | ຮູບພາບໃນການສໍາມະນາສາມາດຖືກບັນທຶກໄວ້ໃນຄັງແລະຫຼັງຈາກນັ້ນເປີດ. \nລາຍເຊັນຂໍ້ຄວາມສ່ວນຕົວ | ຂໍ້ຄວາມສ່ວນຕົວຈາກສະໂມສອນການສຶກສາຈະລວມເອົາຊື່ຂອງພາກສ່ວນອື່ນ.',
+  'training.october.talkBody': 'ການສໍາມະນາແມ່ນ offline | ສືບຕໍ່ເຊື່ອມຕໍ່ຈົນກ່ວາເຈົ້າພາບສິ້ນສຸດລົງ. \nຈັດຕັ້ງການສົນທະນາ | ທ່ານສາມາດປັກໝຸດ, ປ່ຽນຊື່, ລຶບ ແລະເບິ່ງວ່າໃຜໄດ້ອ່ານຄຳເວົ້າຂອງເຈົ້າ. \nບັນທຶກໃສ່ຄັງຮູບ | ຮູບພາບໃນການສໍາມະນາສາມາດຖືກບັນທຶກໄວ້ໃນຄັງແລະຫຼັງຈາກນັ້ນເປີດ. \nລາຍເຊັນຂໍ້ຄວາມສ່ວນຕົວ | ຂໍ້ຄວາມສ່ວນຕົວຈາກສະໂມສອນການສຶກສາຈະລວມເອົາຊື່ຂອງພາກສ່ວນອື່ນ.',
   'training.october.school': 'ສະ​ບັບ​ໂຮງ​ຮຽນ​',
-  'training.october.schoolBody':
-    'ແຕ່ລະສະບັບ | ການທົດລອງ, ພື້ນຖານ, ມາດຕະຖານແລະມືອາຊີບທັງຫມົດປະກອບມີການຮ່ວມມືອອນໄລນ໌, ການສາທິດ, plug-ins ຂອງຕົວທ່ອງເວັບແລະ APIs. \nຄວາມແຕກຕ່າງໃນລຸ້ນ|ຈຳນວນບ່ອນນັ່ງ ແລະຈຳນວນຮູບທີ່ສາມາດບັນທຶກໄດ້.',
+  'training.october.schoolBody': 'ແຕ່ລະສະບັບ | ການທົດລອງ, ພື້ນຖານ, ມາດຕະຖານແລະມືອາຊີບທັງຫມົດປະກອບມີການຮ່ວມມືອອນໄລນ໌, ການສາທິດ, plug-ins ຂອງຕົວທ່ອງເວັບແລະ APIs. \nຄວາມແຕກຕ່າງໃນລຸ້ນ|ຈຳນວນບ່ອນນັ່ງ ແລະຈຳນວນຮູບທີ່ສາມາດບັນທຶກໄດ້.',
   'training.builder.groupInteract': 'ໂຕ້ຕອບ',
   'training.builder.interactDrag': 'ລາກແລະວາງອົງປະກອບ',
   'training.builder.interactDragHint': 'Mark blanks, then drag the words in from the right',
@@ -222,12 +212,9 @@ export default {
   'training.builder.propsImageHint': 'Double-click the picture to crop it',
   'training.builder.animNode': 'Node',
   'training.builder.animDiagram': 'Whole diagram',
-  'training.builder.animDiagramHint':
-    'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
-  'training.builder.animDiagramTreeHint':
-    'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
-  'training.builder.animDiagramFitHint':
-    'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
+  'training.builder.animDiagramHint': 'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
+  'training.builder.animDiagramTreeHint': 'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
+  'training.builder.animDiagramFitHint': 'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
   'training.builder.animPickNode': 'Click a node in the diagram to give it an animation.',
   'training.builder.animAdd': 'Add to animation',
   'training.builder.animChrome': 'Button',
@@ -300,8 +287,7 @@ export default {
   'training.builder.subtitleSample': 'Subtitles appear here',
   'training.builder.voiceSync': 'Voiceover sync',
   'training.builder.voiceSyncShort': 'Sync',
-  'training.builder.voiceSyncHint':
-    'Set up the animations first, then match them in that order to the voiceover',
+  'training.builder.voiceSyncHint': 'Set up the animations first, then match them in that order to the voiceover',
   'training.builder.voiceSyncPlay': 'Play',
   'training.builder.voiceSyncNoLine': 'Write the slide voiceover on the media tab first',
   'training.builder.voiceSyncNoAnim': 'Add entrances in the animation pane first',
@@ -320,15 +306,11 @@ export default {
   'training.builder.diagramNone': 'No diagram',
   'training.builder.pullUsers': 'Pull all teachers to this page',
   'training.builder.mandatory': 'Required',
-  'training.builder.mandatoryHint':
-    'ຜູ້​ໃຊ້​ທີ່​ຍັງ​ບໍ່​ທັນ​ສໍາ​ເລັດ​ຕ້ອງ​ເຮັດ​ສໍາ​ເລັດ​ບົດ​ຮຽນ​ນີ້​ກ່ອນ​. ຫຼັງຈາກສໍາເລັດ, ມັນຈະຖືກບັນທຶກໄວ້ໃນບັນຊີ, ແລະມັນຈະບໍ່ປາກົດອີກເທື່ອຫນຶ່ງຖ້າທ່ານເຂົ້າອີກເທື່ອຫນຶ່ງ. ແຕ່ລະບົດຮຽນຖືກບັນທຶກແຍກຕ່າງຫາກ.',
-  'training.builder.mandatoryConfirm':
-    'ມັນມີຜົນທັນທີຫຼັງຈາກບັນທຶກ. ຜູ້​ໃຊ້​ເຂົ້າ​ສູ່​ລະ​ບົບ​ທັງ​ຫມົດ​ທີ່​ຍັງ​ບໍ່​ທັນ​ສໍາ​ເລັດ​ບົດ​ຮຽນ​ນີ້​ຈະ​ໄດ້​ຮັບ​ການ​ນໍາ​ໃຊ້​ໂດຍ​ຜ່ານ​ການ​ມັນ​ແລະ​ຈະ​ບໍ່​ປາ​ກົດ​ຂຶ້ນ​ອີກ​ເທື່ອ​ຫນຶ່ງ​ຫຼັງ​ຈາກ​ສໍາ​ເລັດ​.',
+  'training.builder.mandatoryHint': 'ຜູ້​ໃຊ້​ທີ່​ຍັງ​ບໍ່​ທັນ​ສໍາ​ເລັດ​ຕ້ອງ​ເຮັດ​ສໍາ​ເລັດ​ບົດ​ຮຽນ​ນີ້​ກ່ອນ​. ຫຼັງຈາກສໍາເລັດ, ມັນຈະຖືກບັນທຶກໄວ້ໃນບັນຊີ, ແລະມັນຈະບໍ່ປາກົດອີກເທື່ອຫນຶ່ງຖ້າທ່ານເຂົ້າອີກເທື່ອຫນຶ່ງ. ແຕ່ລະບົດຮຽນຖືກບັນທຶກແຍກຕ່າງຫາກ.',
+  'training.builder.mandatoryConfirm': 'ມັນມີຜົນທັນທີຫຼັງຈາກບັນທຶກ. ຜູ້​ໃຊ້​ເຂົ້າ​ສູ່​ລະ​ບົບ​ທັງ​ຫມົດ​ທີ່​ຍັງ​ບໍ່​ທັນ​ສໍາ​ເລັດ​ບົດ​ຮຽນ​ນີ້​ຈະ​ໄດ້​ຮັບ​ການ​ນໍາ​ໃຊ້​ໂດຍ​ຜ່ານ​ການ​ມັນ​ແລະ​ຈະ​ບໍ່​ປາ​ກົດ​ຂຶ້ນ​ອີກ​ເທື່ອ​ຫນຶ່ງ​ຫຼັງ​ຈາກ​ສໍາ​ເລັດ​.',
   'training.builder.alwaysPlay': 'Demo',
-  'training.builder.alwaysPlayHint':
-    'ທຸກໆຄັ້ງທີ່ຂ້ອຍເຂົ້າ, ຂ້ອຍຜ່ານມັນອີກເທື່ອຫນຶ່ງ, ແລະຂ້ອຍບໍ່ຢຸດເມື່ອຂ້ອຍເຮັດແລ້ວ. ໂຫຼດໜ້ານີ້ຄືນໃໝ່ແລ້ວລອງອີກຄັ້ງ.',
-  'training.builder.alwaysPlayConfirm':
-    'ມັນມີຜົນທັນທີຫຼັງຈາກບັນທຶກ. ຜູ້​ໃຊ້​ເຂົ້າ​ສູ່​ລະ​ບົບ​ທັງ​ຫມົດ​ຈະ​ເອົາ​ບົດ​ຮຽນ​ນີ້​ອີກ​ເທື່ອ​ຫນຶ່ງ​ທີ່​ເຂົາ​ເຈົ້າ​ເຂົ້າ​ສູ່​ລະ​ບົບ, ແລະ​ມັນ​ຈະ​ບໍ່​ຢຸດ​ເຊົາ​ຫຼັງ​ຈາກ​ສໍາ​ເລັດ. ຫຼັງຈາກປິດມັນ, ຜູ້ທີ່ເຮັດສໍາເລັດມັນຈະບໍ່ປາກົດອີກຕໍ່ໄປ.',
+  'training.builder.alwaysPlayHint': 'ທຸກໆຄັ້ງທີ່ຂ້ອຍເຂົ້າ, ຂ້ອຍຜ່ານມັນອີກເທື່ອຫນຶ່ງ, ແລະຂ້ອຍບໍ່ຢຸດເມື່ອຂ້ອຍເຮັດແລ້ວ. ໂຫຼດໜ້ານີ້ຄືນໃໝ່ແລ້ວລອງອີກຄັ້ງ.',
+  'training.builder.alwaysPlayConfirm': 'ມັນມີຜົນທັນທີຫຼັງຈາກບັນທຶກ. ຜູ້​ໃຊ້​ເຂົ້າ​ສູ່​ລະ​ບົບ​ທັງ​ຫມົດ​ຈະ​ເອົາ​ບົດ​ຮຽນ​ນີ້​ອີກ​ເທື່ອ​ຫນຶ່ງ​ທີ່​ເຂົາ​ເຈົ້າ​ເຂົ້າ​ສູ່​ລະ​ບົບ, ແລະ​ມັນ​ຈະ​ບໍ່​ຢຸດ​ເຊົາ​ຫຼັງ​ຈາກ​ສໍາ​ເລັດ. ຫຼັງຈາກປິດມັນ, ຜູ້ທີ່ເຮັດສໍາເລັດມັນຈະບໍ່ປາກົດອີກຕໍ່ໄປ.',
   'training.builder.vodLibrary': 'Online video library',
   'training.builder.vodFolder': 'ໂຟນເດີ',
   'training.builder.vodVideo': 'ວິດີໂອ',
@@ -343,19 +325,15 @@ export default {
   'training.builder.mascot': 'mascot',
   'training.builder.mascotRemove': 'ເອົາ mascot ອອກ',
   'training.builder.mascotAi': 'AI mascot',
-  'training.builder.mascotAiHint':
-    'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
+  'training.builder.mascotAiHint': 'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
   'training.builder.mascotAiScript': 'Action script',
-  'training.builder.mascotAiPlaceholder':
-    'For example: hold a coffee, turn slowly, then nod, pleased with itself',
+  'training.builder.mascotAiPlaceholder': 'For example: hold a coffee, turn slowly, then nod, pleased with itself',
   'training.builder.mascotAiGenerate': 'Shoot',
   'training.builder.mascotAiAgain': 'Shoot again',
-  'training.builder.mascotAiWorking':
-    'On the green screen now. It will hop onto this slide when the take is ready.',
+  'training.builder.mascotAiWorking': 'On the green screen now. It will hop onto this slide when the take is ready.',
   'training.builder.mascotAiFailed': 'That take did not come out',
   'training.builder.mascotAiNeedSave': 'Save the course before this one goes on stage',
-  'training.builder.mascotAiMove':
-    'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
+  'training.builder.mascotAiMove': 'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
   'training.builder.mascotAiBlack': 'Black cat',
   'training.builder.mascotAiBlackLine': 'Unhurried engineer',
   'training.builder.mascotAiWhite': 'White cat',
@@ -443,8 +421,7 @@ export default {
   'training.builder.distributeVertical': 'Distribute vertically',
   'training.builder.find': 'Find',
   'training.builder.findReplace': 'Find and replace',
-  'training.builder.findReplaceHint':
-    'Searches text boxes, tables, notes and glasses lines on every slide',
+  'training.builder.findReplaceHint': 'Searches text boxes, tables, notes and glasses lines on every slide',
   'training.builder.findLabel': 'Find',
   'training.builder.replaceLabel': 'Replace with',
   'training.builder.findMatchCase': 'Match case',
@@ -464,27 +441,21 @@ export default {
   'training.builder.exportPdf': 'PDF handout',
   'training.builder.exportPptx': 'PowerPoint deck',
   'training.builder.exportScorm': 'SCORM 1.2 package',
-  'training.builder.exportScormNote':
-    'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
+  'training.builder.exportScormNote': 'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
   'training.courseDraftBadge': 'Not published',
-  'training.courseNotPublished':
-    'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
+  'training.courseNotPublished': 'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
   'training.builder.publish': 'Publish',
   'training.builder.publishing': 'Publishing…',
   'training.builder.published': 'Published',
-  'training.builder.publishDraftHint':
-    'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
-  'training.builder.publishChangesHint':
-    'You have unpublished changes. Classes still play the last published version until you publish again.',
+  'training.builder.publishDraftHint': 'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
+  'training.builder.publishChangesHint': 'You have unpublished changes. Classes still play the last published version until you publish again.',
   'training.builder.publishedHint': 'Classes play this version.',
   'training.builder.publishDone': 'Published. Classes now play this version.',
   'training.builder.publishFailed': 'Publish failed. Please try again.',
   'training.builder.slideshowEnd': 'End of slide show, click to exit.',
-  'training.builder.saveConflict':
-    'This course was changed in another window. Reload the page to keep editing.',
+  'training.builder.saveConflict': 'This course was changed in another window. Reload the page to keep editing.',
   'training.builder.scormNeedsPublish': 'Publish the course before exporting a SCORM package.',
-  'training.builder.exportScormPublishedNote':
-    'The package uses the published version. Unpublished changes are not included.',
+  'training.builder.exportScormPublishedNote': 'The package uses the published version. Unpublished changes are not included.',
   'training.builder.exportIncludeHidden': 'Include hidden slides',
   'training.builder.exportIncludeNotes': 'Include speaker notes',
   'training.builder.exportPptxNote': 'Each slide is a picture; edit text in MindGraph',
@@ -557,10 +528,8 @@ export default {
   'training.builder.slotCaption': 'Click to add caption',
   'training.builder.topicSingle': 'ຫົວຂໍ້',
   'training.builder.topicRemove': 'ລຶບ',
-  'training.builder.topicDualHint':
-    'ຕາຕະລາງຟອງຄູ່ຕ້ອງການສອງວັດຖຸ. ຄູສາມາດຄລິກໃສ່ມັນໃນລະຫວ່າງຫ້ອງຮຽນແລະມັນຈະຖືກສ້າງຂື້ນໃນທັນທີ.',
-  'training.builder.topicSingleHint':
-    'ເລືອກຫົວຂໍ້ຫນຶ່ງສໍາລັບແຕ່ລະທາງເລືອກ. ຄູສາມາດຄລິກໃສ່ມັນໃນລະຫວ່າງຫ້ອງຮຽນແລະມັນຈະຖືກສ້າງຂື້ນໃນທັນທີ.',
+  'training.builder.topicDualHint': 'ຕາຕະລາງຟອງຄູ່ຕ້ອງການສອງວັດຖຸ. ຄູສາມາດຄລິກໃສ່ມັນໃນລະຫວ່າງຫ້ອງຮຽນແລະມັນຈະຖືກສ້າງຂື້ນໃນທັນທີ.',
+  'training.builder.topicSingleHint': 'ເລືອກຫົວຂໍ້ຫນຶ່ງສໍາລັບແຕ່ລະທາງເລືອກ. ຄູສາມາດຄລິກໃສ່ມັນໃນລະຫວ່າງຫ້ອງຮຽນແລະມັນຈະຖືກສ້າງຂື້ນໃນທັນທີ.',
   'training.builder.topicLabel': 'ຫົວຂໍ້',
   'training.builder.topicEmpty': 'ຍັງບໍ່ມີຮູບແບບສີສັນເທື່ອ',
   'training.course.actions': 'ການດໍາເນີນງານຂອງຫຼັກສູດ',
@@ -579,8 +548,7 @@ export default {
   'training.resume': 'ສືບຕໍ່',
   'training.end': 'ຈົບ',
   'training.takeover': 'ເອົາຫຼາຍກວ່າ',
-  'training.takeoverHint':
-    'ໂຮງຮຽນມີການຝຶກອົບຮົມຢ່າງຕໍ່ເນື່ອງແລ້ວ (ຜູ້ຄວບຄຸມ: {name}). ໂຮງຮຽນສາມາດເປີດໄດ້ເທື່ອລະຄັ້ງເທົ່ານັ້ນ ເພາະວ່າຄູສອນອອນໄລນ໌ທັງໝົດຈະຖືກຮັບສະໝັກ. ທ່ານສາມາດຄລິກໃສ່ "Take Over" ຫຼືລໍຖ້າຈົນກ່ວາເກມຈະສິ້ນສຸດລົງກ່ອນທີ່ຈະເລີ່ມຕົ້ນອີກເທື່ອຫນຶ່ງ.',
+  'training.takeoverHint': 'ໂຮງຮຽນມີການຝຶກອົບຮົມຢ່າງຕໍ່ເນື່ອງແລ້ວ (ຜູ້ຄວບຄຸມ: {name}). ໂຮງຮຽນສາມາດເປີດໄດ້ເທື່ອລະຄັ້ງເທົ່ານັ້ນ ເພາະວ່າຄູສອນອອນໄລນ໌ທັງໝົດຈະຖືກຮັບສະໝັກ. ທ່ານສາມາດຄລິກໃສ່ "Take Over" ຫຼືລໍຖ້າຈົນກ່ວາເກມຈະສິ້ນສຸດລົງກ່ອນທີ່ຈະເລີ່ມຕົ້ນອີກເທື່ອຫນຶ່ງ.',
   'training.hostedElsewhere': 'ເຈົ້າເປັນເຈົ້າພາບຈັດກອງປະຊຸມຢູ່ໂຮງຮຽນອື່ນແລ້ວ, ກະລຸນາຈົບມັນກ່ອນ.',
   'training.addOption': 'ຕື່ມໃສ່',
   'training.bannerLive': 'ຄູສອນແມ່ນນໍາພາ — {type}',

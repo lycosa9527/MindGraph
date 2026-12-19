@@ -24,30 +24,23 @@ export default {
   'aiModel.relationshipsBadge': 'Relaties',
   'aiModel.relationshipsTooltip': 'Sleep om concepten te koppelen: AI zal relaties genereren',
   'aiModel.tabFocusBadge': 'Tabfocus',
-  'aiModel.tabFocusTooltip':
-    'Druk op Tab terwijl u de focusvraag bewerkt om te valideren; kies vervolgens alternatieven in de balk (− / =)',
+  'aiModel.tabFocusTooltip': 'Druk op Tab terwijl u de focusvraag bewerkt om te valideren; kies vervolgens alternatieven in de balk (− / =)',
   'aiModel.tabFocusQuestionBadge': 'Tab — focusvraag',
-  'aiModel.conceptMapFocusQuestionTabTooltip':
-    'Terwijl de focusvraag is geselecteerd of wordt bewerkt: druk op Tab om de AI-controle uit te voeren (voer eerst een inhoudelijke vraag in; inloggen vereist).',
+  'aiModel.conceptMapFocusQuestionTabTooltip': 'Terwijl de focusvraag is geselecteerd of wordt bewerkt: druk op Tab om de AI-controle uit te voeren (voer eerst een inhoudelijke vraag in; inloggen vereist).',
   'aiModel.tabContentRecBadge': 'Tab — inhoud',
   'aiModel.tabRelationshipRecBadge': 'Tab — relatie',
-  'aiModel.conceptMapConceptTabTooltip':
-    'Bewerkingsmodus (geïsoleerd concept): druk op Tab voor alternatieve bewoordingen (onderwerp moet zijn ingesteld).',
-  'aiModel.conceptMapRelationshipTabTooltip':
-    'Bewerkingsmodus of selectiemodus (gekoppeld concept): druk op Tab voor suggesties voor focal-linkrelaties.',
+  'aiModel.conceptMapConceptTabTooltip': 'Bewerkingsmodus (geïsoleerd concept): druk op Tab voor alternatieve bewoordingen (onderwerp moet zijn ingesteld).',
+  'aiModel.conceptMapRelationshipTabTooltip': 'Bewerkingsmodus of selectiemodus (gekoppeld concept): druk op Tab voor suggesties voor focal-linkrelaties.',
   'aiModel.tooltip.clickDeselect': 'Klik om {name} te deselecteren',
   'aiModel.tooltip.clickSelect': 'Klik om {name} te selecteren',
   'aiModel.tooltip.clickSwitch': 'Klik om naar het resultaat {name} te gaan',
   'aiModel.tooltip.generating': '{name} genereert...',
   'aiModel.tooltip.modelFailed': 'Het genereren van {name} is mislukt',
   'aiModel.tooltip.showingResult': 'Momenteel wordt het resultaat {name} weergegeven',
-  'aiModel.hostPickBadgeTooltip':
-    'De host bewerkt de versie van dit model van het diagram (weergave met meerdere modellen)',
+  'aiModel.hostPickBadgeTooltip': 'De host bewerkt de versie van dit model van het diagram (weergave met meerdere modellen)',
   'aiModel.hostPickBadgeAria': 'Host bewerkt met {name}',
-  'autoComplete.conceptMapRealtime':
-    'Conceptmaps maken gebruik van real-time relatiesuggesties; maak links om te genereren',
-  'autoComplete.doubleBubbleNeedBothTopics':
-    'Vul zowel het linker- als het rechteronderwerp in voordat u genereert',
+  'autoComplete.conceptMapRealtime': 'Conceptmaps maken gebruik van real-time relatiesuggesties; maak links om te genereren',
+  'autoComplete.doubleBubbleNeedBothTopics': 'Vul zowel het linker- als het rechteronderwerp in voordat u genereert',
   'autoComplete.doubleBubbleTopicPair': '{left} versus {right}',
   'autoComplete.enterTopicFirst': 'Voer eerst de onderwerpinhoud in',
   'autoComplete.generationFailedRetry': 'Genereren is mislukt. Probeer het opnieuw',
@@ -58,20 +51,16 @@ export default {
   'autoComplete.selectDiagramType': 'Selecteer het diagramtype',
   'conceptMapPicker.currentFocusQuestion': 'Huidige focusvraag',
   'conceptMapPicker.currentRootConcept': 'Huidig ​​wortelconcept',
-  'conceptMapPicker.focusAlternativesHint':
-    'Alternatieven ({pageSize} per pagina, adaptieve hoogte)',
-  'conceptMapPicker.rootAlternativesHint':
-    'Rootalternatieven ({pageSize} per pagina, adaptieve hoogte)',
+  'conceptMapPicker.focusAlternativesHint': 'Alternatieven ({pageSize} per pagina, adaptieve hoogte)',
+  'conceptMapPicker.rootAlternativesHint': 'Rootalternatieven ({pageSize} per pagina, adaptieve hoogte)',
   'conceptMapPicker.suggestionsEmpty': 'Nog geen suggesties. Druk op = voor meer.',
   'focusQuestion.alternativesAria': 'Alternatieve focusvragen',
   'focusQuestion.cannotReadStream': 'Kan suggestiestream niet lezen',
   'focusQuestion.confirm': 'Bevestig en open canvas',
   'focusQuestion.emptyOwn': '(leeg)',
-  'focusQuestion.help':
-    'Een focusvraag is het specifieke probleem dat uw kaart behandelt. Het biedt ruimte – voor een kaart over ‘water’ zouden voorbeelden kunnen zijn: ‘Hoe circuleert water op aarde?’ of “Wat zijn de fysische eigenschappen van water?”',
+  'focusQuestion.help': 'Een focusvraag is het specifieke probleem dat uw kaart behandelt. Het biedt ruimte – voor een kaart over ‘water’ zouden voorbeelden kunnen zijn: ‘Hoe circuleert water op aarde?’ of “Wat zijn de fysische eigenschappen van water?”',
   'focusQuestion.loadMoreFailed': 'Kan niet meer laden',
-  'focusQuestion.loginHint':
-    'Meld u aan om te valideren met AI en suggesties te ontvangen. U kunt nog steeds een vraag invoeren en doorgaan.',
+  'focusQuestion.loginHint': 'Meld u aan om te valideren met AI en suggesties te ontvangen. U kunt nog steeds een vraag invoeren en doorgaan.',
   'focusQuestion.needValidate': 'Voer AI-controle uit of sla eerst AI over',
   'focusQuestion.networkError': 'Netwerkfout',
   'focusQuestion.noResult': 'Geen resultaat',
@@ -80,43 +69,34 @@ export default {
   'focusQuestion.placeholder': 'Typ uw focusvraag…',
   'focusQuestion.skip': 'Overslaan',
   'focusQuestion.suggestionsEmpty': 'Nog geen suggesties. Druk op = om nog een batch op te halen.',
-  'focusQuestion.suggestionsHint':
-    'Alternatieven (5 per pagina: − vorige, = volgende; op laatste pagina = laadt meer)',
+  'focusQuestion.suggestionsHint': 'Alternatieven (5 per pagina: − vorige, = volgende; op laatste pagina = laadt meer)',
   'focusQuestion.suggestionsRequestFailed': 'Suggestieverzoek is mislukt',
   'focusQuestion.title': 'Standaardmodus · Welke focusvraag moet deze conceptmap beantwoorden?',
   'focusQuestion.tooShort': 'Voer een korte focusvraag in',
   'focusQuestion.validate': 'AI-controle',
   'focusQuestion.validationRequestFailed': 'Validatieverzoek is mislukt',
   'focusQuestion.weakLabel': 'Zwak',
-  'mindmate.backupServerNotice':
-    'Er is iets mis met de hoofdberichtenserver, daarom zit u op de reserveserver. Kom over een paar minuten terug om het gesprek op te halen.',
-  'mindmate.mainServerDownRetry':
-    'De hoofdberichtenserver is mogelijk niet beschikbaar. Probeer het opnieuw. De back-upserver wordt automatisch gebruikt.',
-  'mindmate.backupServerFailed':
-    'De back-upserver heeft ook niet gereageerd. Probeer het later opnieuw.',
+  'mindmate.backupServerNotice': 'Er is iets mis met de hoofdberichtenserver, daarom zit u op de reserveserver. Kom over een paar minuten terug om het gesprek op te halen.',
+  'mindmate.mainServerDownRetry': 'De hoofdberichtenserver is mogelijk niet beschikbaar. Probeer het opnieuw. De back-upserver wordt automatisch gebruikt.',
+  'mindmate.backupServerFailed': 'De back-upserver heeft ook niet gereageerd. Probeer het later opnieuw.',
   'mindmate.networkRetry': 'Netwerkafwijking. Controleer het netwerk en probeer het opnieuw.',
   'mindmate.replyCutOff': 'Antwoord onderbroken. Probeer het opnieuw.',
   'mindmate.serviceRetry': 'Dit verzoek is niet voltooid. Probeer het opnieuw.',
   'mindmate.noReply': 'Geen antwoord ontvangen. Probeer het opnieuw.',
-  'mindmate.defaultSuggestion1':
-    'Welke cognitieve conflicten kan ik ontwerpen voor een parallellogramles?',
+  'mindmate.defaultSuggestion1': 'Welke cognitieve conflicten kan ik ontwerpen voor een parallellogramles?',
   'mindmate.defaultSuggestion10': 'Hoe gebruik je situationeel onderwijs in de geschiedenisles?',
-  'mindmate.defaultSuggestion11':
-    'Met welke veiligheidsproblemen moet rekening worden gehouden bij natuurkundige experimenten?',
-  'mindmate.defaultSuggestion12':
-    'Hoe ontwerp je huiswerk dat aansluit bij het cognitieve niveau van de leerling?',
+  'mindmate.defaultSuggestion11': 'Met welke veiligheidsproblemen moet rekening worden gehouden bij natuurkundige experimenten?',
+  'mindmate.defaultSuggestion12': 'Hoe ontwerp je huiswerk dat aansluit bij het cognitieve niveau van de leerling?',
   'mindmate.defaultSuggestion2': 'Help me een lesplan voor cellulaire ademhaling te maken.',
   'mindmate.defaultSuggestion3': 'Welke misvattingen hebben leerlingen over de zwaartekracht?',
   'mindmate.defaultSuggestion4': 'Hoe ontwerp je een effectieve groepsleersessie?',
-  'mindmate.defaultSuggestion5':
-    'Hoe kunnen we de wetenschappelijke onderzoeksvaardigheden van studenten verbeteren?',
+  'mindmate.defaultSuggestion5': 'Hoe kunnen we de wetenschappelijke onderzoeksvaardigheden van studenten verbeteren?',
   'mindmate.defaultSuggestion6': 'Wat zijn innovatieve methoden voor leesonderwijs?',
   'mindmate.defaultSuggestion7': 'Hoe kun je wiskundige concepten verbinden met het echte leven?',
   'mindmate.defaultSuggestion8': 'Hoe ontwikkel je kritische denkvaardigheden?',
   'mindmate.defaultSuggestion9': 'Wat zijn effectieve strategieën voor luisterinstructie?',
   'mindmate.canvasSuggestion1': 'Hoe leer je dit diagram aan leerlingen?',
-  'mindmate.canvasSuggestion2':
-    'Welke onderwijsverbindingen kunnen met dit diagram worden ontworpen?',
+  'mindmate.canvasSuggestion2': 'Welke onderwijsverbindingen kunnen met dit diagram worden ontworpen?',
   'mindmate.canvasSuggestion3': 'Beoordeel deze afbeelding',
   'mindmate.historyTitle': 'Gespreksgeschiedenis',
   'mindmate.imagePreview': 'Afbeeldingsvoorbeeld',
@@ -125,12 +105,10 @@ export default {
   'mindmate.input.attachFile': 'Bestand bijvoegen',
   'mindmate.input.dropHint': 'Laat los om het bestand te uploaden',
   'mindmate.input.unsupportedFile': 'Ondersteunt alleen afbeeldingen, Word, PDF of PPT',
-  'mindmate.input.docNotSupported':
-    'Het .doc-formaat wordt nog niet ondersteund. Converteer het bestand naar .docx voordat u het uploadt.',
+  'mindmate.input.docNotSupported': 'Het .doc-formaat wordt nog niet ondersteund. Converteer het bestand naar .docx voordat u het uploadt.',
   'mindmate.input.fileTooLarge': 'Het bestand is te groot, de maximale grootte is {limit}MB',
   'mindmate.input.placeholder': 'Typ uw vraag...',
-  'mindmate.input.canvasPlaceholder':
-    "Als u vragen over pictogrammen stelt, schakel dan over naar 'Inclusief' pictograminformatie.",
+  'mindmate.input.canvasPlaceholder': 'Als u vragen over pictogrammen stelt, schakel dan over naar \'Inclusief\' pictograminformatie.',
   'mindmate.newChat': 'Nieuwe chat',
   'mindmate.goHome': 'Keer terug naar de MindMate-startpagina',
   'mindmate.otherModules': 'Andere modules',
@@ -143,26 +121,16 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'Dit is een diagram.',
-  'mindmate.diagramContext.purpose.circle_map':
-    'Cirkeldiagrammen worden gebruikt om associaties rond een centraal woord te ontwikkelen.',
-  'mindmate.diagramContext.purpose.bubble_map':
-    'Bellendiagrammen worden gebruikt om de kenmerken van een object te beschrijven.',
-  'mindmate.diagramContext.purpose.double_bubble_map':
-    'Dubbele bellendiagrammen worden gebruikt om de overeenkomsten en verschillen tussen twee dingen te vergelijken.',
-  'mindmate.diagramContext.purpose.tree_map':
-    'Boomdiagrammen worden gebruikt om dingen volgens een criterium te classificeren.',
-  'mindmate.diagramContext.purpose.brace_map':
-    'Beugeldiagrammen worden gebruikt om een ​​geheel in zijn samenstellende delen op te splitsen.',
-  'mindmate.diagramContext.purpose.flow_map':
-    'Stroomdiagrammen worden gebruikt om de stappen van een proces op volgorde weer te geven.',
-  'mindmate.diagramContext.purpose.multi_flow_map':
-    'Complexe stroomdiagrammen worden gebruikt om de oorzaken en gevolgen van een gebeurtenis te analyseren.',
-  'mindmate.diagramContext.purpose.bridge_map':
-    'Een brugdiagram wordt gebruikt om een ​​relatie te illustreren met behulp van een reeks analogieën.',
-  'mindmate.diagramContext.purpose.concept_map':
-    'Conceptmaps worden gebruikt om concepten en de relaties tussen concepten te ordenen in kennisstructuren.',
-  'mindmate.diagramContext.purpose.mindmap':
-    'Mindmaps worden gebruikt om vanuit een centraal onderwerp naar buiten toe uit te breiden.',
+  'mindmate.diagramContext.purpose.circle_map': 'Cirkeldiagrammen worden gebruikt om associaties rond een centraal woord te ontwikkelen.',
+  'mindmate.diagramContext.purpose.bubble_map': 'Bellendiagrammen worden gebruikt om de kenmerken van een object te beschrijven.',
+  'mindmate.diagramContext.purpose.double_bubble_map': 'Dubbele bellendiagrammen worden gebruikt om de overeenkomsten en verschillen tussen twee dingen te vergelijken.',
+  'mindmate.diagramContext.purpose.tree_map': 'Boomdiagrammen worden gebruikt om dingen volgens een criterium te classificeren.',
+  'mindmate.diagramContext.purpose.brace_map': 'Beugeldiagrammen worden gebruikt om een ​​geheel in zijn samenstellende delen op te splitsen.',
+  'mindmate.diagramContext.purpose.flow_map': 'Stroomdiagrammen worden gebruikt om de stappen van een proces op volgorde weer te geven.',
+  'mindmate.diagramContext.purpose.multi_flow_map': 'Complexe stroomdiagrammen worden gebruikt om de oorzaken en gevolgen van een gebeurtenis te analyseren.',
+  'mindmate.diagramContext.purpose.bridge_map': 'Een brugdiagram wordt gebruikt om een ​​relatie te illustreren met behulp van een reeks analogieën.',
+  'mindmate.diagramContext.purpose.concept_map': 'Conceptmaps worden gebruikt om concepten en de relaties tussen concepten te ordenen in kennisstructuren.',
+  'mindmate.diagramContext.purpose.mindmap': 'Mindmaps worden gebruikt om vanuit een centraal onderwerp naar buiten toe uit te breiden.',
   'mindmate.diagramContext.field.center': 'Centraal woord: {text}',
   'mindmate.diagramContext.field.topic': 'Onderwerp: {text}',
   'mindmate.diagramContext.field.whole': 'Algemeen: {text}',
@@ -192,18 +160,13 @@ export default {
   'mindmate.openInCanvas': 'Bewerken op canvas',
   'mindmate.openCanvasFailed': 'Kan diagram in canvas niet openen.',
   'mindmate.openCanvasLoginRequired': 'Meld u aan om dit diagram in het canvas te openen.',
-  'mindmate.openCanvasNoLibraryId':
-    'Het diagram is niet in uw bibliotheek opgeslagen. Log in en probeer het opnieuw.',
-  'mindmate.openCanvasSaveRetry':
-    'Kan dit diagram niet automatisch in uw bibliotheek opslaan. Regenereren; Neem contact op met uw beheerder als het probleem zich blijft voordoen.',
+  'mindmate.openCanvasNoLibraryId': 'Het diagram is niet in uw bibliotheek opgeslagen. Log in en probeer het opnieuw.',
+  'mindmate.openCanvasSaveRetry': 'Kan dit diagram niet automatisch in uw bibliotheek opslaan. Regenereren; Neem contact op met uw beheerder als het probleem zich blijft voordoen.',
   'mindmate.openCanvasSwitchTitle': 'Schakelschema',
-  'mindmate.openCanvasSwitchBody':
-    'Open “{target}” in het canvas? Het huidige diagram is “{current}”. Niet-opgeslagen wijzigingen op het huidige canvas kunnen verloren gaan.',
+  'mindmate.openCanvasSwitchBody': 'Open “{target}” in het canvas? Het huidige diagram is “{current}”. Niet-opgeslagen wijzigingen op het huidige canvas kunnen verloren gaan.',
   'mindmate.openCanvasSwitchOk': 'Open',
-  'mindmate.diagramLibraryFull':
-    'Diagrambibliotheek is vol. Verwijder oude diagrammen en probeer het opnieuw.',
-  'mindmate.diagramPreviewExpired':
-    "Dit voorbeeld bevindt zich niet langer in de cache van uw browser: de tijdelijke afbeelding is gewist. Tik op deze melding of gebruik 'Bewerken in canvas' hieronder om het diagram te openen.",
+  'mindmate.diagramLibraryFull': 'Diagrambibliotheek is vol. Verwijder oude diagrammen en probeer het opnieuw.',
+  'mindmate.diagramPreviewExpired': 'Dit voorbeeld bevindt zich niet langer in de cache van uw browser: de tijdelijke afbeelding is gewist. Tik op deze melding of gebruik \'Bewerken in canvas\' hieronder om het diagram te openen.',
   'mindmate.tooltip.copy': 'Kopiëren',
   'mindmate.tooltip.dislike': 'Afkeer',
   'mindmate.tooltip.edit': 'Bewerking',
@@ -212,23 +175,16 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'Deel',
   'mindmate.exportWordTemplate': 'Word-sjabloon exporteren',
-  'mindmate.tooltip.exportWordTemplate':
-    'Exporteer volgens de Beijing Normal University ontwerpsjabloon voor denkontwikkeling in het klaslokaal',
+  'mindmate.tooltip.exportWordTemplate': 'Exporteer volgens de Beijing Normal University ontwerpsjabloon voor denkontwikkeling in het klaslokaal',
   'mindmate.exportWordTemplateOk': 'Instructional Design Word is geëxporteerd',
-  'mindmate.exportWordTemplateStarted':
-    'Instructieontwerp Word wordt gegenereerd en wordt na voltooiing automatisch gedownload (u kunt deze pagina verlaten)',
+  'mindmate.exportWordTemplateStarted': 'Instructieontwerp Word wordt gegenereerd en wordt na voltooiing automatisch gedownload (u kunt deze pagina verlaten)',
   'mindmate.exportWordTemplateFail': 'Kan Word-sjabloon niet exporteren. Probeer het opnieuw',
-  'mindmate.exportWordTemplateFailNotFlagged':
-    'Dit antwoord kan niet worden geëxporteerd als Word-sjabloon',
-  'mindmate.exportWordTemplateFailTooLarge':
-    'De inhoud van het instructieontwerp is te lang en kan niet worden geëxporteerd',
-  'mindmate.exportWordTemplateFailNetwork':
-    'Netwerkafwijking. Het downloaden van Word is niet voltooid. Probeer het opnieuw',
-  'mindmate.exportWordTemplateFailServer':
-    'De server kan Word niet genereren. Probeer het later opnieuw.',
+  'mindmate.exportWordTemplateFailNotFlagged': 'Dit antwoord kan niet worden geëxporteerd als Word-sjabloon',
+  'mindmate.exportWordTemplateFailTooLarge': 'De inhoud van het instructieontwerp is te lang en kan niet worden geëxporteerd',
+  'mindmate.exportWordTemplateFailNetwork': 'Netwerkafwijking. Het downloaden van Word is niet voltooid. Probeer het opnieuw',
+  'mindmate.exportWordTemplateFailServer': 'De server kan Word niet genereren. Probeer het later opnieuw.',
   'mindmate.convertToDocument': 'Converteren naar document',
-  'mindmate.tooltip.convertToDocument':
-    'Bewaar dit antwoord als Word en neem het op in onderzoeksproducten',
+  'mindmate.tooltip.convertToDocument': 'Bewaar dit antwoord als Word en neem het op in onderzoeksproducten',
   'mindmate.convertToDocumentOk': 'Reeds inbegrepen producten',
   'mindmate.untitled': 'Zonder titel',
   'mindmate.greetMorning': 'Goedemorgen, leraar {name}',
@@ -247,19 +203,15 @@ export default {
   'aiBrainstorm.error.couldNotGenerateBranches': 'Kon geen vertakkingen genereren',
   'aiBrainstorm.error.createDiagramFirst': 'Maak eerst een diagram',
   'aiBrainstorm.error.enterTopicText': 'Voer tekst in voor het onderwerpknooppunt',
-  'aiBrainstorm.error.replacePlaceholder':
-    'Voer een echt onderwerp in, vervang de standaard tijdelijke aanduiding',
+  'aiBrainstorm.error.replacePlaceholder': 'Voer een echt onderwerp in, vervang de standaard tijdelijke aanduiding',
   'aiBrainstorm.fallbackTopicA': 'Onderwerp A',
   'aiBrainstorm.fallbackTopicB': 'Onderwerp B',
   'aiBrainstorm.finish': 'Finish',
   'aiBrainstorm.generatingIdeas': 'Ideeën genereren...',
   'aiBrainstorm.generatingProgress': 'Bezig met genereren... {count} ontvangen',
-  'aiBrainstorm.helpDimension':
-    'Selecteer precies slechts één dimensie en klik vervolgens op Volgende om door te gaan.',
-  'aiBrainstorm.helpFinish':
-    'Klik om knooppunten te selecteren en klik vervolgens op Voltooien om aan het diagram toe te voegen.',
-  'aiBrainstorm.helpNext':
-    'Selecteer knooppunten en klik vervolgens op Volgende om knooppunten in de tweede fase te genereren.',
+  'aiBrainstorm.helpDimension': 'Selecteer precies slechts één dimensie en klik vervolgens op Volgende om door te gaan.',
+  'aiBrainstorm.helpFinish': 'Klik om knooppunten te selecteren en klik vervolgens op Voltooien om aan het diagram toe te voegen.',
+  'aiBrainstorm.helpNext': 'Selecteer knooppunten en klik vervolgens op Volgende om knooppunten in de tweede fase te genereren.',
   'aiBrainstorm.history.replaceAddNodes': 'Knooppunten vervangen/toevoegen',
   'aiBrainstorm.loadMore': 'Laad meer',
   'aiBrainstorm.next': 'Volgende',
@@ -296,7 +248,7 @@ export default {
   'panels.share.title': 'Deel een gesprek',
   'mindmate.shareSheet.title': 'Berichtgeschiedenis delen',
   'mindmate.shareSheet.cancel': 'Deel ongedaan maken',
-  'mindmate.shareSheet.download': "Foto's downloaden",
+  'mindmate.shareSheet.download': 'Foto\'s downloaden',
   'mindmate.shareSheet.heading': 'Collaborative seminar · chat record',
   'mindmate.shareSheet.headingDialogue': 'Collaborative seminar · conversation highlights',
   'mindmate.shareSheet.exportedAt': 'Tijd exporteren',
@@ -306,8 +258,7 @@ export default {
   'mindmate.shareSheet.messageCount': '{n}',
   'mindmate.shareSheet.highlighted': 'Is toegevoegd aan de essentie',
   'mindmate.shareSheet.qrLabel': 'Website QR-code',
-  'mindmate.shareSheet.qrHint':
-    'Scan de QR-code om toegang te krijgen tot het onderwijs- en onderzoeksplatform',
+  'mindmate.shareSheet.qrHint': 'Scan de QR-code om toegang te krijgen tot het onderwijs- en onderzoeksplatform',
   'mindmate.shareSheet.platform': 'Matt Onderwijs- en Onderzoeksplatform',
   'mindmate.shareSheet.imageAttachment': '[afbeelding]',
   'mindmate.shareSheet.imageNamed': '[Foto] {name}',
@@ -317,8 +268,7 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'mindmap',
   'rootConceptModal.addBranchAria': 'Filiaal toevoegen',
   'rootConceptModal.addBranchTooltip': 'Tak toevoegen (vermijd duplicaten)',
-  'rootConceptModal.helpFooter':
-    'Elk tabblad is één kennistak; concepten kunnen naar de wortel linken en later crosslinken. Sleep naar het canvas om automatisch naar de hoofdmap te linken.',
+  'rootConceptModal.helpFooter': 'Elk tabblad is één kennistak; concepten kunnen naar de wortel linken en later crosslinken. Sleep naar het canvas om automatisch naar de hoofdmap te linken.',
   'rootConceptModal.splittingLoading': 'Vestigingen splitsen en concepten genereren…',
   'rootConceptModal.tabTitleRoot': 'Rootconcept: {text}',
   'rootConceptModal.title': 'Wortelconcept',
@@ -328,8 +278,7 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'Sluit je aan bij het schoolseminarie',
   'mindmate.collabJoinPublicSeminar': 'Neem deel aan een openbaar seminar',
   'mindmate.collabStartSession': 'Start een seminarie',
-  'mindmate.collabStartSessionHint':
-    'Kies een van de historische gesprekken en kies tussen on-campus of openbare ruimtes.',
+  'mindmate.collabStartSessionHint': 'Kies een van de historische gesprekken en kies tussen on-campus of openbare ruimtes.',
   'mindmate.collabStartSessionScope': 'Reikwijdte van het seminar',
   'mindmate.collabStartSessionOrg': 'Op de campus',
   'mindmate.collabStartSessionPublic': 'publiek',
@@ -339,8 +288,7 @@ export default {
   'mindmate.collabLaunchOrg': 'Start schoolchatroom',
   'mindmate.collabLaunchNetwork': 'Open een openbare chatroom',
   'mindmate.collabLaunchTooltip': 'Chatroom starten',
-  'mindmate.collabLaunchHistoryHint':
-    'Het huidige gesprek wordt opgenomen als groepschatgeschiedenis en zichtbaar voor leden.',
+  'mindmate.collabLaunchHistoryHint': 'Het huidige gesprek wordt opgenomen als groepschatgeschiedenis en zichtbaar voor leden.',
   'mindmate.collabChatroomBadge': 'Chatroom-modus',
   'mindmate.collabSeminarOrg': 'Schoolseminarie',
   'mindmate.collabSeminarPublic': 'Openbaar seminarie',
@@ -361,25 +309,20 @@ export default {
   'mindmate.seminarConsentDecline': 'Nog niet lid',
   'mindmate.collabPokeSomeone': 'Een collega',
   'mindmate.collabPokeSent': 'Nudge verzonden',
-  'mindmate.collabPokeOffline':
-    'Ze verschijnen offline; indien mogelijk hebben we de duwtje in de rij gezet',
+  'mindmate.collabPokeOffline': 'Ze verschijnen offline; indien mogelijk hebben we de duwtje in de rij gezet',
   'mindmate.collabPokeFailed': 'Kan nudge niet verzenden',
-  'mindmate.collabInputPlaceholder':
-    "Stuur een bericht of gebruik {'@'}MindMate om de AI te vragen...",
+  'mindmate.collabInputPlaceholder': 'Stuur een bericht of gebruik {\'@\'}MindMate om de AI te vragen...',
   'mindmate.collabRecipientTabsLabel': 'Ontvanger van bericht',
   'mindmate.collabRecipientAll': 'Aan iedereen',
   'mindmate.collabInputPlaceholderMindmate': 'Vraag het aan de AI...',
   'mindmate.collabInputPlaceholderAll': 'Stuur leraren in deze ruimte een bericht...',
-  'mindmate.collabInputPlaceholderSeminar': "Stuur een bericht of {'@'}{agentName}",
-  'mindmate.collabInputHint':
-    "Gewone berichten zijn alleen zichtbaar voor docenten; {'@'}MindMate activeert AI (gedeeld gesprek)",
+  'mindmate.collabInputPlaceholderSeminar': 'Stuur een bericht of {\'@\'}{agentName}',
+  'mindmate.collabInputHint': 'Gewone berichten zijn alleen zichtbaar voor docenten; {\'@\'}MindMate activeert AI (gedeeld gesprek)',
   'mindmate.collabSharedPanelTitle': 'Sluit je aan bij de chatroom',
-  'mindmate.collabSharedCodeHint':
-    'Enter de uitnodigingscode (xxx-xxx) om deel te nemen aan een gedeelde MindMate chatroom.',
+  'mindmate.collabSharedCodeHint': 'Enter de uitnodigingscode (xxx-xxx) om deel te nemen aan een gedeelde MindMate chatroom.',
   'mindmate.collabStartOrg': 'Organisatieruimte starten',
   'mindmate.collabStartNetwork': 'Start- en deelcode',
-  'mindmate.collabJoinByCode':
-    'Enter een uitnodigingscode van 6 tekens om lid te worden van een gedeelde MindMate kamer.',
+  'mindmate.collabJoinByCode': 'Enter een uitnodigingscode van 6 tekens om lid te worden van een gedeelde MindMate kamer.',
   'mindmate.collabParticipants': 'deelnemers',
   'mindmate.collabNoOrgSessions': 'Geen actieve organisatieruimten',
   'mindmate.collabStarted': 'De samenwerkingsruimte is gestart',
@@ -395,8 +338,7 @@ export default {
   'mindmate.collabRoomClosing': 'De gastheer beëindigt dit seminar…',
   'mindmate.collabConnectionDenied': 'Kan geen verbinding maken met dit seminar.',
   'mindmate.collabConnectionAuthFailed': 'Uw sessie is verlopen. Meld u opnieuw aan.',
-  'mindmate.collabConnectionLimit':
-    'Te veel open verbindingen. Sluit een ander tabblad en probeer het opnieuw.',
+  'mindmate.collabConnectionLimit': 'Te veel open verbindingen. Sluit een ander tabblad en probeer het opnieuw.',
   'mindmate.collabDuplicateTab': 'Dit seminar is geopend in een ander tabblad of venster.',
   'mindmate.collabStreamAborted': 'Reactie onderbroken',
   'mindmate.collabMindmateResponding': 'MindMate reageert. Een ogenblik geduld',
@@ -405,14 +347,12 @@ export default {
   'mindmate.collabJoining': 'Deelnemen aan de samenwerkingsruimte…',
   'mindmate.seminar.transcriptLoading': 'Loading seminar messages, please wait',
   'mindmate.seminar.transcriptLoadProgress': '{loaded}/{total} messages loading, please wait',
-  'mindmate.collabNotConnected':
-    'Niet verbonden met het seminarie. Wacht even en probeer het opnieuw.',
+  'mindmate.collabNotConnected': 'Niet verbonden met het seminarie. Wacht even en probeer het opnieuw.',
   'mindmate.collabReconnecting': 'Verbinding verbroken. Opnieuw verbinding maken…',
   'mindmate.collabConnectionLost': 'Verbinding met het seminar verbroken',
   'mindmate.collabConnectionClosed': 'Verbinding gesloten',
   'mindmate.collabConnectionClosedReason': 'Seminarieverbinding gesloten: {reason}',
-  'mindmate.collabReconnectFailed':
-    'Kan niet opnieuw verbinding maken met het seminar. Vernieuw de pagina.',
+  'mindmate.collabReconnectFailed': 'Kan niet opnieuw verbinding maken met het seminar. Vernieuw de pagina.',
   'mindmate.collabErrorRoomClosed': 'Het seminarie is afgelopen. Uw bericht is niet verzonden.',
   'mindmate.collabErrorRateLimit': 'Je verzendt te snel berichten. Wacht alstublieft.',
   'mindmate.collabErrorContentTooLong': 'Bericht is te lang. Kort het alstublieft in.',
@@ -429,18 +369,15 @@ export default {
   'mindmate.collabSaveLibraryDone': 'Seminar opgeslagen',
   'mindmate.collabSaveLibraryFailed': 'Opslaan is mislukt. Probeer het later opnieuw',
   'mindmate.collabSavedLibraryTitle': 'Opgeslagen seminars',
-  'mindmate.collabSavedReadOnly':
-    'Het seminar is afgelopen en het volledige gesprek vindt u hieronder.',
+  'mindmate.collabSavedReadOnly': 'Het seminar is afgelopen en het volledige gesprek vindt u hieronder.',
   'mindmate.collabSavedOpenFailed': 'Kan het opgeslagen seminar niet openen',
-  'mindmate.collabSavedTruncated':
-    'Het gesprek duurt langer, het meest recente transcript wordt hier getoond.',
+  'mindmate.collabSavedTruncated': 'Het gesprek duurt langer, het meest recente transcript wordt hier getoond.',
   'mindmate.collabSavedRenameTitle': 'Hernoem werkplaats',
   'mindmate.collabSavedRenamePrompt': 'Voer een nieuwe seminarnaam in',
   'mindmate.collabSavedRenamed': 'hernoemd',
   'mindmate.collabSavedRenameFailed': 'Hernoemen mislukt. Probeer het later opnieuw',
   'mindmate.collabSavedDeleteTitle': 'Seminarie verwijderen',
-  'mindmate.collabSavedDeleteConfirm':
-    'Weet u zeker dat u dit seminar wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.',
+  'mindmate.collabSavedDeleteConfirm': 'Weet u zeker dat u dit seminar wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.',
   'mindmate.collabSavedDeleted': 'Verwijderd',
   'mindmate.collabSavedDeleteFailed': 'Het verwijderen is mislukt. Probeer het later opnieuw',
   'mindmate.collabSavedPinFailed': 'Kan de pincode niet bijwerken. Probeer het later opnieuw.',
@@ -452,8 +389,7 @@ export default {
   'mindmate.home.modeSeminar': 'Groepschatdiscussie',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.home.seminarDemoShortLabel': 'Demo',
-  'mindmate.seminarDemo.readonly':
-    'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Voer het seminaronderwerp in',
   'mindmate.home.seminarSuggestLabel': 'Je kunt als volgt beginnen:',
   'mindmate.home.seminarSuggestStart': 'Initieer onderwijs en onderzoek op de campus',
@@ -479,17 +415,15 @@ export default {
   'mindmate.home.brief.participants': 'Deelnemers',
   'mindmate.home.brief.visibilityOrg': 'Onderwijs en onderzoek op de campus',
   'mindmate.home.brief.visibilityNetwork': 'Schooloverschrijdend onderwijs en onderzoek',
-  'mindmate.home.brief.orgHint':
-    'Schoolleden hoeven het er niet mee eens te zijn. Eenmaal ingeschakeld verschijnen ze direct in elkaars geschiedenisonderwijs en -onderzoek.',
-  'mindmate.home.brief.networkHint':
-    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint': 'Schoolleden hoeven het er niet mee eens te zijn. Eenmaal ingeschakeld verschijnen ze direct in elkaars geschiedenisonderwijs en -onderzoek.',
+  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'Nog geen roltoewijzing',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'Geen overeenkomende mensen',
-  'mindmate.home.brief.memberSearchMore': "Voer een naam in om naar meer collega's te zoeken",
+  'mindmate.home.brief.memberSearchMore': 'Voer een naam in om naar meer collega\'s te zoeken',
   'mindmate.home.brief.memberAdd': 'Toevoegen aan',
   'mindmate.home.brief.memberContacts': 'Contactpersoon',
-  'mindmate.home.brief.memberContactsSchool': "Collega's van deze school (optioneel)",
+  'mindmate.home.brief.memberContactsSchool': 'Collega\'s van deze school (optioneel)',
   'mindmate.home.brief.foldExternal': 'docenten buiten de campus',
   'mindmate.home.brief.foldSchool': 'Docenten op de campus',
   'mindmate.home.brief.foldOrgPick': 'Selecteer per organisatie',
@@ -501,33 +435,25 @@ export default {
   'mindmate.home.brief.orgSearch': 'Zoek organisatie',
   'mindmate.home.brief.orgSelectAll': 'Selecteer alles',
   'mindmate.home.brief.orgClearAll': 'Duidelijk',
-  'mindmate.home.brief.orgInviteHint':
-    'Screen andere organisaties, vink het vakje voor de uitnodiging voor docenten aan en sluit je aan nadat de andere partij akkoord gaat.',
-  'mindmate.home.brief.orgListEmpty':
-    'Er zijn momenteel geen organisaties om te filteren. Probeer het later opnieuw.',
-  'mindmate.home.brief.phoneInviteHint':
-    'Voer het geregistreerde mobiele telefoonnummer van de andere partij in om de uitnodiging te zoeken en te controleren. De andere partij stemt ermee in om mee te doen.',
-  'mindmate.home.brief.inviteCodeHint':
-    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.orgInviteHint': 'Screen andere organisaties, vink het vakje voor de uitnodiging voor docenten aan en sluit je aan nadat de andere partij akkoord gaat.',
+  'mindmate.home.brief.orgListEmpty': 'Er zijn momenteel geen organisaties om te filteren. Probeer het later opnieuw.',
+  'mindmate.home.brief.phoneInviteHint': 'Voer het geregistreerde mobiele telefoonnummer van de andere partij in om de uitnodiging te zoeken en te controleren. De andere partij stemt ermee in om mee te doen.',
+  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'Genereer uitnodigingscode',
   'mindmate.home.brief.inviteCodeRefresh': 'Verander een andere',
   'mindmate.home.brief.inviteCopyMessage': 'Kopieer de uitnodigingstekst',
-  'mindmate.home.brief.inviteShareText':
-    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'De uitnodigingstekst is gekopieerd',
-  'mindmate.home.brief.inviteCodeAfterStart':
-    'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'Selecteer leden',
   'mindmate.home.brief.memberSelected': '{count} selected',
-  'mindmate.home.brief.memberSelectedEmpty':
-    'Selecteer aan de linkerkant de leden die u wilt uitnodigen',
+  'mindmate.home.brief.memberSelectedEmpty': 'Selecteer aan de linkerkant de leden die u wilt uitnodigen',
   'mindmate.home.brief.memberYou': 'I',
   'mindmate.home.brief.phonePlaceholder': 'Voer uw 11-cijferige mobiele telefoonnummer in',
   'mindmate.home.brief.phoneSearch': 'Vinden',
   'mindmate.home.brief.phoneAdd': 'Toevoegen aan',
   'mindmate.home.brief.phoneAdded': 'Toegevoegd',
-  'mindmate.home.brief.phoneEmpty':
-    'Het account dat overeenkomt met het mobiele telefoonnummer is niet gevonden',
+  'mindmate.home.brief.phoneEmpty': 'Het account dat overeenkomt met het mobiele telefoonnummer is niet gevonden',
   'mindmate.home.brief.phoneInvalid': 'Voer een geldig 11-cijferig mobiel telefoonnummer in',
   'mindmate.home.brief.phoneError': 'Zoeken mislukt. Probeer het later opnieuw',
   'mindmate.home.brief.phoneNoOrg': 'Niet ingeschreven op school',
@@ -535,8 +461,7 @@ export default {
   'mindmate.home.brief.roleAssign': 'Roltoewijzing',
   'mindmate.home.brief.role.leader': 'Teamleider',
   'mindmate.home.brief.transferLeaderTitle': 'Teamleider transfer',
-  'mindmate.home.brief.transferLeaderConfirm':
-    'Bevestigen dat u de teamleider wilt overdragen naar "{name}"? Na de overdracht verliest u de rechten om seminars te beëindigen, van rol te wisselen en leden te verwijderen.',
+  'mindmate.home.brief.transferLeaderConfirm': 'Bevestigen dat u de teamleider wilt overdragen naar "{name}"? Na de overdracht verliest u de rechten om seminars te beëindigen, van rol te wisselen en leden te verwijderen.',
   'mindmate.home.brief.role.leadPrep': 'belangrijkste back-uppersoon',
   'mindmate.home.brief.role.coPrep': 'Supporter',
   'mindmate.home.brief.role.expert': 'deskundige',
@@ -551,8 +476,7 @@ export default {
   'mindmate.home.brief.resources': 'Voorbereiding van hulpbronnen',
   'mindmate.home.brief.optional': 'Optioneel',
   'mindmate.home.brief.more': 'Meer instellingen',
-  'mindmate.home.brief.resourceHint':
-    'U kunt documenten of afbeeldingen uploaden, zoals lesmateriaal, theoretisch materiaal, casusmateriaal, enz.',
+  'mindmate.home.brief.resourceHint': 'U kunt documenten of afbeeldingen uploaden, zoals lesmateriaal, theoretisch materiaal, casusmateriaal, enz.',
   'mindmate.home.brief.upload': 'Bestanden uploaden',
   'mindmate.home.brief.skipResources': 'Nog niet aan het uploaden',
   'mindmate.home.brief.open': 'Begin met onderwijs en onderzoek',
@@ -561,13 +485,11 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'Vul eerst in: {parts}',
   'mindmate.home.memberDialogTitle': 'Selecteer deelnemende docenten',
-  'mindmate.home.memberDialogHint':
-    "Nadat u collega's hebt geselecteerd, vormt u een onderwijs- en onderzoeksgroep en nodigt u hen uit om deel te nemen aan dit seminar op de campus.",
+  'mindmate.home.memberDialogHint': 'Nadat u collega\'s hebt geselecteerd, vormt u een onderwijs- en onderzoeksgroep en nodigt u hen uit om deel te nemen aan dit seminar op de campus.',
   'mindmate.home.memberDialogConfirm': 'Vorm een ​​onderwijs- en onderzoeksgroep',
-  'mindmate.home.memberDialogEmpty': "Geen collega's om uit te nodigen",
+  'mindmate.home.memberDialogEmpty': 'Geen collega\'s om uit te nodigen',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint':
-    'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'Toevoegen aan',
   'mindmate.home.groupInfo': 'Groepsinformatie',
   'mindmate.taskPane.members': 'lid',
@@ -578,8 +500,7 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'Zoek leden',
   'mindmate.highlights.title': 'De essentie van de groep',
-  'mindmate.highlights.hint':
-    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'Er is nog geen groepsessentie',
   'mindmate.highlights.pin': 'Instellen als essentie',
   'mindmate.highlights.added': 'Ben al lid geworden van de groepsessentie',
@@ -589,8 +510,7 @@ export default {
   'mindmate.highlights.filterMine': 'Ik heb {n} ingesteld',
   'mindmate.highlights.locate': 'Zoek de chatlocatie',
   'mindmate.highlights.createdBy': 'Gemaakt van · {name}',
-  'mindmate.highlights.removeHint':
-    'Alleen groepseigenaren en onderwijs- en onderzoeksbeheerders kunnen essentiële berichten verwijderen',
+  'mindmate.highlights.removeHint': 'Alleen groepseigenaren en onderwijs- en onderzoeksbeheerders kunnen essentiële berichten verwijderen',
   'mindmate.highlights.noticeSetOwn': 'Uw bericht is ingesteld als uitgelicht bericht',
   'mindmate.highlights.noticeSetOther': 'Het bericht van {name} is ingesteld als hoogtepuntbericht',
   'mindmate.highlights.noticeCancelOwn': 'Je hoogtepuntbericht is geannuleerd.',
@@ -602,19 +522,16 @@ export default {
   'mindmate.home.memberOffline': 'Offline',
   'mindmate.home.renameSeminar': 'Wijzig de naam van de onderwijs- en onderzoeksvereniging',
   'mindmate.home.renameSeminarPlaceholder': 'Voer de naam van het onderwijsseminarie in',
-  'mindmate.home.renameSeminarSaved':
-    'De naam van de onderwijs- en onderzoeksvereniging is bijgewerkt',
+  'mindmate.home.renameSeminarSaved': 'De naam van de onderwijs- en onderzoeksvereniging is bijgewerkt',
   'mindmate.home.renameSeminarFailed': 'Kan de naam van het onderwijsseminarie niet bijwerken',
   'mindmate.home.inviteDialogTitle': 'Nodig uit om deel te nemen aan het seminar',
-  'mindmate.home.inviteDialogHint':
-    'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'Kopieer de uitnodigingslink',
   'mindmate.home.inviteCopyCode': 'Kopieer de uitnodigingscode',
   'mindmate.home.inviteCopied': 'Uitnodigingslink gekopieerd',
   'mindmate.home.inviteCodeCopied': 'Uitnodigingscode is gekopieerd',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint':
-    'Upload achtergrondmateriaal dat voor dit seminar is gedeeld, zodat iedereen in de ruimte dit kan zien.',
+  'mindmate.folder.hint': 'Upload achtergrondmateriaal dat voor dit seminar is gedeeld, zodat iedereen in de ruimte dit kan zien.',
   'mindmate.folder.upload': 'Bestanden uploaden',
   'mindmate.folder.uploaded': 'Gedeelde bronnen zijn toegevoegd',
   'mindmate.shelf.archive': 'Archief',
@@ -622,20 +539,17 @@ export default {
   'mindmate.shelf.toArtifact': 'Archiveren naar product',
   'mindmate.shelf.savedResource': 'Ontvangen middelen',
   'mindmate.shelf.savedArtifact': 'Reeds inbegrepen producten',
-  'mindmate.shelf.noticeArtifactOwn': "U heeft '{title}' in het product opgenomen",
+  'mindmate.shelf.noticeArtifactOwn': 'U heeft \'{title}\' in het product opgenomen',
   'mindmate.shelf.noticeArtifactOther': '{name} heeft "{title}" aan het product toegevoegd',
-  'mindmate.shelf.noticeResourceOwn': "U heeft '{title}' aan de bron toegevoegd",
+  'mindmate.shelf.noticeResourceOwn': 'U heeft \'{title}\' aan de bron toegevoegd',
   'mindmate.shelf.noticeResourceOther': '{name} heeft "{title}" toegevoegd aan de bron',
-  'mindmate.shelf.noticeRemovedOwn': "U heeft '{title}' uit het product verwijderd",
+  'mindmate.shelf.noticeRemovedOwn': 'U heeft \'{title}\' uit het product verwijderd',
   'mindmate.shelf.noticeRemovedOther': '{name} heeft "{title}" van het product verwijderd',
-  'mindmate.shelf.noticeRemovedResourceOwn': "U heeft '{title}' uit de bron verwijderd",
+  'mindmate.shelf.noticeRemovedResourceOwn': 'U heeft \'{title}\' uit de bron verwijderd',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} heeft "{title}" uit de bron verwijderd',
-  'mindmate.seminar.spectatorLead':
-    'Je observeert en leert. U kunt discussies bekijken, materiaal openen en afbeeldingen van anderen op uw eigen canvas opslaan.',
-  'mindmate.seminar.spectatorLimit':
-    'Kan niet spreken, antwoorden, uploaden, downloaden, citeren of uitnodigen.',
-  'mindmate.seminar.spectatorFiles':
-    'Het kan worden geopend om te bekijken, maar kan niet worden gedownload of gewijzigd.',
+  'mindmate.seminar.spectatorLead': 'Je observeert en leert. U kunt discussies bekijken, materiaal openen en afbeeldingen van anderen op uw eigen canvas opslaan.',
+  'mindmate.seminar.spectatorLimit': 'Kan niet spreken, antwoorden, uploaden, downloaden, citeren of uitnodigen.',
+  'mindmate.seminar.spectatorFiles': 'Het kan worden geopend om te bekijken, maar kan niet worden gedownload of gewijzigd.',
   'mindmate.highlights.export': 'deel',
   'mindmate.highlights.exportAll': 'Deel alles',
   'mindmate.highlights.exportPick': 'Kies om te delen',
@@ -674,31 +588,25 @@ export default {
   'mindmate.artifacts.diagramFallback': 'MindGraph-grafiek',
   'mindmate.docViewer.title': 'Documentvoorbeeld',
   'mindmate.docViewer.download': 'downloaden',
-  'mindmate.docViewer.unsupported':
-    'Dit bestandsformaat ondersteunt momenteel geen online preview. Download en bekijk het.',
+  'mindmate.docViewer.unsupported': 'Dit bestandsformaat ondersteunt momenteel geen online preview. Download en bekijk het.',
   'mindmate.docViewer.loadFailed': 'Kan bestand niet openen',
   'mindmate.docViewer.converting': 'Document converteren voor lezen...',
-  'mindmate.docViewer.convertFailed':
-    'Documentconversie is mislukt. Probeer het later opnieuw of download en bekijk het document',
+  'mindmate.docViewer.convertFailed': 'Documentconversie is mislukt. Probeer het later opnieuw of download en bekijk het document',
   'mindmate.docViewer.cite': 'Citaat',
-  'mindmate.docViewer.cited':
-    'Het invoerveld is toegevoegd en wordt meegeleverd bij het versturen.',
+  'mindmate.docViewer.cited': 'Het invoerveld is toegevoegd en wordt meegeleverd bij het versturen.',
   'mindmate.docViewer.fullscreen': 'volledig scherm',
   'mindmate.docViewer.exitFullscreen': 'Sluit het volledige scherm af',
   'mindmate.folder.more': 'Meer acties',
   'mindmate.folder.rename': 'Hernoemen',
-  'mindmate.folder.renameHint':
-    'Voer een nieuwe bestandsnaam in (de extensie moet hetzelfde blijven)',
+  'mindmate.folder.renameHint': 'Voer een nieuwe bestandsnaam in (de extensie moet hetzelfde blijven)',
   'mindmate.folder.renameRequired': 'Voer een bestandsnaam in',
   'mindmate.folder.pin': 'speld naar boven',
   'mindmate.folder.unpin': 'Losmaken',
   'mindmate.folder.delete': 'verwijderen',
-  'mindmate.folder.deleteConfirm':
-    'Weet u zeker dat u "{name}" wilt verwijderen? Na verwijdering kan het niet worden hersteld.',
+  'mindmate.folder.deleteConfirm': 'Weet u zeker dat u "{name}" wilt verwijderen? Na verwijdering kan het niet worden hersteld.',
   'mindmate.composer.more': 'Meer',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint':
-    'Voer de instructies in om een ​​mindmap te genereren, zoals: vergelijk met een dubbelbellendiagram...',
+  'mindmate.composer.mindgraphHint': 'Voer de instructies in om een ​​mindmap te genereren, zoals: vergelijk met een dubbelbellendiagram...',
   'mindmate.composer.mindmateTagHint': 'Het volgende bericht wordt naar MindMate verzonden',
   'mindmate.composer.voice': 'interview opnemen',
   'mindmate.composer.voiceMessage': 'Houd ingedrukt om te spreken',
@@ -710,9 +618,8 @@ export default {
   'mindmate.composer.voiceTooShort': 'De opname is te kort',
   'mindmate.composer.voiceFailed': 'Kan de microfoon niet gebruiken',
   'mindmate.faceChat.title': 'Registreer offline face-to-face onderwijs en onderzoek',
-  'mindmate.faceChat.subtitle': "Identificeer sprekende collega's en deel interviewverslagen",
-  'mindmate.faceChat.scenes':
-    'Geschikt voor onderwijs- en onderzoeksgroepbijeenkomsten, lesvoorbereidingsseminars en het luisteren en evalueren van lezingen',
+  'mindmate.faceChat.subtitle': 'Identificeer sprekende collega\'s en deel interviewverslagen',
+  'mindmate.faceChat.scenes': 'Geschikt voor onderwijs- en onderzoeksgroepbijeenkomsten, lesvoorbereidingsseminars en het luisteren en evalueren van lezingen',
   'mindmate.faceChat.start': 'Begin met opnemen',
   'mindmate.faceChat.generate': 'Samenvatting genereren',
   'mindmate.faceChat.saveFailed': 'Kan de interviewgeschiedenis niet opslaan',
@@ -763,8 +670,7 @@ export default {
   'mindmate.faceChat.section.need': 'Need',
   'mindmate.faceChat.section.timeline': 'Timeline',
   'mindmate.briefCard.kicker': 'Onderwijs- en onderzoeksinformatie',
-  'mindmate.briefCard.emptyGoals':
-    'Als je het nog niet hebt ingevuld, klik dan om het toe te voegen.',
+  'mindmate.briefCard.emptyGoals': 'Als je het nog niet hebt ingevuld, klik dan om het toe te voegen.',
   'mindmate.briefCard.emptyResources': 'Nog niet toegevoegd, klik om toe te voegen',
   'mindmate.briefCard.saveFailed': 'Kan onderwijs- en onderzoeksinformatie niet opslaan',
   'mindmate.summary.title': 'Samenvatting van het gesprek',
@@ -808,17 +714,14 @@ export default {
   'mindmate.summary.collapse': 'dichtbij',
   'mindmate.summary.share': 'Deel als afbeelding',
   'mindmate.summary.kept': 'Staat al op deze machine',
-  'mindmate.summary.editHint':
-    'Elke kolom kan na het genereren worden gewijzigd. Lege kolommen verschijnen niet in uitgegeven minuten.',
-  'mindmate.summary.pickHint':
-    'Selecteer het bereik van de berichten die u in de notulen wilt opnemen',
+  'mindmate.summary.editHint': 'Elke kolom kan na het genereren worden gewijzigd. Lege kolommen verschijnen niet in uitgegeven minuten.',
+  'mindmate.summary.pickHint': 'Selecteer het bereik van de berichten die u in de notulen wilt opnemen',
   'mindmate.summary.allHint': 'Vat alle berichten in dit gesprek samen',
   'mindmate.summary.sinceHint': 'Verzamel alleen nieuwe berichten sinds de laatste minuut',
   'mindmate.summary.highlightsHint': 'Verzamel alleen berichten die als essentieel zijn gemarkeerd',
   'mindmate.summary.partHint': 'Selecteer handmatig de berichten die u wilt opnemen',
   'mindmate.summary.previewTitle': 'Notulen voorbeeld',
-  'mindmate.summary.previewHint':
-    'U kunt op elke kolom klikken om deze te bewerken en vervolgens de bestemming kiezen nadat u wijzigingen hebt aangebracht.',
+  'mindmate.summary.previewHint': 'U kunt op elke kolom klikken om deze te bewerken en vervolgens de bestemming kiezen nadat u wijzigingen hebt aangebracht.',
   'mindmate.summary.covered': 'Dekkingstijd',
   'mindmate.summary.range': 'domein',
   'mindmate.summary.edit': 'bewerking',
@@ -826,8 +729,7 @@ export default {
   'mindmate.summary.quoteCount': 'Totaal {n} artikelen',
   'mindmate.summary.scopeAllCount': 'Alle berichten · {n} in totaal',
   'mindmate.summary.scopeSinceCount': 'Sinds de laatste minuut · {n} in totaal',
-  'mindmate.summary.scopeHighlightsCount':
-    'Al ingesteld als hoogtepunten · Een totaal van {n} items',
+  'mindmate.summary.scopeHighlightsCount': 'Al ingesteld als hoogtepunten · Een totaal van {n} items',
   'mindmate.summary.scopePartCount': 'Zelfgekozen berichten · Totaal {n}',
   'mindmate.summary.ready': 'Gegenereerd',
   'mindmate.summary.viewDetail': 'controleer de details',
@@ -842,23 +744,19 @@ export default {
   'mindmate.summary.host': 'gastheer',
   'mindmate.summary.shareShort': 'deel',
   'mindmate.summary.export': 'Exporteren',
-  'mindmate.summary.prompt':
-    'Schrijf een samenvatting van het gesprek op basis van de onderstaande discussienotities, inclusief conclusies, meningsverschillen en taken. Alleen de samenvattingstekst wordt uitgevoerd.',
+  'mindmate.summary.prompt': 'Schrijf een samenvatting van het gesprek op basis van de onderstaande discussienotities, inclusief conclusies, meningsverschillen en taken. Alleen de samenvattingstekst wordt uitgevoerd.',
   'mindmate.composer.summary': 'Samenvatting van het gesprek',
   'mindmate.composer.mindgraphPrompt': 'Organiseer deze discussie alstublieft in een mindmap.',
-  'mindmate.composer.summaryPrompt':
-    'Geef een samenvatting van het onderzoek tot nu toe: conclusies, verschillen en to-do’s.',
+  'mindmate.composer.summaryPrompt': 'Geef een samenvatting van het onderzoek tot nu toe: conclusies, verschillen en to-do’s.',
   'mindmate.composer.trace': 'Samenwerking sporenanalyse',
-  'mindmate.composer.tracePrompt':
-    'Voer alstublieft een gezamenlijke sporenanalyse uit op basis van de discussie tot nu toe: markeer wat iedereen heeft gedeeld, waar de verschillen liggen, de inzichten die samen zijn opgebouwd en de problemen die nog niet zijn opgelost.',
+  'mindmate.composer.tracePrompt': 'Voer alstublieft een gezamenlijke sporenanalyse uit op basis van de discussie tot nu toe: markeer wat iedereen heeft gedeeld, waar de verschillen liggen, de inzichten die samen zijn opgebouwd en de problemen die nog niet zijn opgelost.',
   'mindmate.composer.agents': 'tussenpersoon',
   'mindmate.composer.plugins': 'plug-in',
   'mindmate.group.membersAdded': 'Uitgenodigd om deel te nemen aan het seminarie',
   'mindmate.group.membersAddFailed': 'Kan lid niet toevoegen',
   'mindmate.group.roleUpdateFailed': 'Kan rol niet wijzigen',
   'mindmate.group.memberRemoveFailed': 'Kan lid niet verwijderen',
-  'aiModel.inlineRecTooltip':
-    'Druk op Tab tijdens het bewerken van het knooppunt voor AI-aanbevelingen',
+  'aiModel.inlineRecTooltip': 'Druk op Tab tijdens het bewerken van het knooppunt voor AI-aanbevelingen',
   'aiModel.tabRecBadge': 'Tab aanbev',
   'nodePalette.bridgeAnalogy': 'Analogie',
   'nodePalette.bridgeSource': 'Bron',
@@ -870,19 +768,15 @@ export default {
   'nodePalette.error.couldNotGenerateBranches': 'Kon geen vertakkingen genereren',
   'nodePalette.error.createDiagramFirst': 'Maak eerst een diagram',
   'nodePalette.error.enterTopicText': 'Voer tekst in voor het onderwerpknooppunt',
-  'nodePalette.error.replacePlaceholder':
-    'Voer een echt onderwerp in, vervang de standaard tijdelijke aanduiding',
+  'nodePalette.error.replacePlaceholder': 'Voer een echt onderwerp in, vervang de standaard tijdelijke aanduiding',
   'nodePalette.fallbackTopicA': 'Onderwerp A',
   'nodePalette.fallbackTopicB': 'Onderwerp B',
   'nodePalette.finish': 'Finish',
   'nodePalette.generatingIdeas': 'Ideeën genereren...',
   'nodePalette.generatingProgress': 'Bezig met genereren... {count} ontvangen',
-  'nodePalette.helpDimension':
-    'Selecteer precies slechts één dimensie en klik vervolgens op Volgende om door te gaan.',
-  'nodePalette.helpFinish':
-    'Klik om knooppunten te selecteren en klik vervolgens op Voltooien om aan het diagram toe te voegen.',
-  'nodePalette.helpNext':
-    'Selecteer knooppunten en klik vervolgens op Volgende om knooppunten in de tweede fase te genereren.',
+  'nodePalette.helpDimension': 'Selecteer precies slechts één dimensie en klik vervolgens op Volgende om door te gaan.',
+  'nodePalette.helpFinish': 'Klik om knooppunten te selecteren en klik vervolgens op Voltooien om aan het diagram toe te voegen.',
+  'nodePalette.helpNext': 'Selecteer knooppunten en klik vervolgens op Volgende om knooppunten in de tweede fase te genereren.',
   'nodePalette.history.replaceAddNodes': 'Knooppunten vervangen/toevoegen',
   'nodePalette.loadMore': 'Laad meer',
   'nodePalette.next': 'Volgende',

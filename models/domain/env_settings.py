@@ -39,14 +39,6 @@ class LogLevel(str, Enum):
     CRITICAL = "CRITICAL"
 
 
-class AuthMode(str, Enum):
-    """Valid authentication modes"""
-
-    STANDARD = "standard"
-    ENTERPRISE = "enterprise"
-    BAYI = "bayi"
-
-
 class GraphLanguage(str, Enum):
     """Valid graph languages"""
 
@@ -298,13 +290,6 @@ class AuthSettings(BaseModel):
         le=10080,  # Max 7 days
         description="Access token lifetime in minutes (httpOnly cookie JWT). Canonical setting.",
     )
-    AUTH_MODE: AuthMode = Field(
-        default=AuthMode.STANDARD,
-        description=(
-            "Authentication mode (standard/enterprise/bayi). "
-            "Use enterprise only on isolated networks (VPN/private LAN): it disables JWT validation."
-        ),
-    )
     ADMIN_PHONES: str = Field(
         default="",
         description=(
@@ -316,20 +301,12 @@ class AuthSettings(BaseModel):
         default="",
         description="Comma-separated users.id primary keys granting admin (alongside ADMIN_PHONES).",
     )
-    ENTERPRISE_DEFAULT_ORG_CODE: Optional[str] = Field(
-        default="DEMO-001",
-        description="Default organization code for enterprise mode (isolated network deployments only)",
-    )
-    ENTERPRISE_DEFAULT_USER_PHONE: Optional[str] = Field(
-        default="enterprise@system.com",
-        description="Default user identity for enterprise mode (no JWT; network perimeter must enforce access)",
-    )
     BAYI_DECRYPTION_KEY: Optional[str] = Field(
         default="",
-        description="Decryption key for bayi mode token authentication; required in production.",
+        description="Decryption key issued by 小致 for /loginByXz and /sso/bayi jumps.",
     )
     BAYI_DEFAULT_ORG_CODE: Optional[str] = Field(
-        default="BAYI-001", description="Default organization code for bayi mode"
+        default="BAYI-001", description="Default organization code for Bayi school SSO"
     )
     BAYI_DEFAULT_ORG_ID: Optional[int] = Field(
         default=None,
@@ -347,6 +324,52 @@ class AuthSettings(BaseModel):
             "Default User.name for newly created Bayi SSO users only; repeat logins never overwrite; "
             "users may change it via profile PATCH."
         ),
+    )
+    SCHOOL_SSO_COOKIE_DAYS: int = Field(
+        default=30,
+        ge=1,
+        le=365,
+        description="Days the school SSO resume cookie stays valid after the first jump login.",
+    )
+    YANNAN_USERINFO_URL: Optional[str] = Field(
+        default="",
+        description="雁南小学 user-info API. Empty leaves that school adapter unconfigured.",
+    )
+    YANNAN_DEFAULT_ORG_CODE: Optional[str] = Field(
+        default="YANNAN-001",
+        description="Organization code for 雁南小学 SSO users.",
+    )
+    YANNAN_ORG_DISPLAY_NAME: str = Field(
+        default="雁南小学",
+        min_length=1,
+        max_length=200,
+        description="Display name for the 雁南小学 organization and fallback user name.",
+    )
+    YANNAN_USERINFO_TOKEN_MODE: str = Field(
+        default="bearer",
+        description="How to send the jump token to YANNAN_USERINFO_URL: bearer, query, or header.",
+    )
+    YANNAN_USERINFO_TOKEN_PARAM: str = Field(
+        default="token",
+        description="Query or header name when YANNAN_USERINFO_TOKEN_MODE is query or header.",
+    )
+    YANNAN_USERINFO_METHOD: str = Field(
+        default="GET",
+        description="HTTP method for YANNAN_USERINFO_URL: GET or POST.",
+    )
+    YANNAN_USERINFO_TIMEOUT_SECONDS: float = Field(
+        default=8,
+        gt=0,
+        le=60,
+        description="Timeout for the 雁南小学 user-info HTTP call.",
+    )
+    SCHOOL_SSO_JOIN_WECOM_QR_URL: Optional[str] = Field(
+        default="",
+        description="Optional WeCom QR image URL shown on 校外登录 → 加入我们. Empty uses the bundled asset.",
+    )
+    SCHOOL_SSO_JOIN_MP_QR_URL: Optional[str] = Field(
+        default="",
+        description="Optional WeChat MP QR image URL shown on 校外登录 → 加入我们. Empty uses the bundled asset.",
     )
     INVITATION_CODES: str = Field(
         default="",

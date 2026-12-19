@@ -1326,8 +1326,19 @@ onMounted(async () => {
   // Initialize inline recommendations coordinator (topic updates, pane click, etc.)
   inlineRecCoordinator.setup()
 
-  // Fetch diagrams to know current slot count
-  await savedDiagramsStore.fetchDiagrams()
+  const openingDiagramIdRaw = route.query.diagramId ?? route.query.diagram_id
+  const openingDiagramId =
+    typeof openingDiagramIdRaw === 'string'
+      ? openingDiagramIdRaw
+      : Array.isArray(openingDiagramIdRaw)
+        ? openingDiagramIdRaw[0]
+        : undefined
+  // Opening a saved diagram only needs that spec. Slot count can arrive later.
+  if (openingDiagramId && !route.query.join_workshop) {
+    void savedDiagramsStore.fetchDiagrams()
+  } else {
+    await savedDiagramsStore.fetchDiagrams()
+  }
 
   // Priority 1: Guest joining a collab session via join_workshop query param.
   // The diagram spec arrives from the server via the WebSocket snapshot message —
@@ -1350,13 +1361,7 @@ onMounted(async () => {
   }
 
   // Priority 2: Load a saved diagram by ID from the library.
-  const diagramIdRaw = route.query.diagramId ?? route.query.diagram_id
-  const diagramId =
-    typeof diagramIdRaw === 'string'
-      ? diagramIdRaw
-      : Array.isArray(diagramIdRaw)
-        ? diagramIdRaw[0]
-        : undefined
+  const diagramId = openingDiagramId
   if (diagramId) {
     const homeworkId = learningAssignmentCanvas.parseRouteAssignmentId(route.query.assignmentId)
     if (homeworkId != null) {

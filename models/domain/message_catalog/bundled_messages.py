@@ -289,16 +289,6 @@ ERRORS = {
         "en": "This sign-in was ended from another device.",
         "az": "Bu giriş başqa cihazdan sonlandırıldı.",
     },
-    "registration_not_available": {
-        "zh": "{} 模式下注册不可用。请使用已有账号登录。",
-        "en": "Registration is not available in {} mode. Sign in with an existing account.",
-        "az": "{} rejimində qeydiyyat mövcud deyil. Mövcud hesabla daxil olun.",
-    },
-    "bayi_register_use_invite": {
-        "zh": "请使用手机号和学校邀请码注册。",
-        "en": "Register with your mobile number and school invitation code.",
-        "az": "Mobil nömrə və məktəb dəvət kodu ilə qeydiyyatdan keçin.",
-    },
     "registration_disabled": {
         "zh": ("注册功能已由管理员关闭。请使用已有账号登录，或联系学校管理员。"),
         "en": (
@@ -1112,6 +1102,26 @@ ERRORS = {
         "zh": "不支持的自定义 AI 协议。",
         "en": "Unsupported custom AI protocol.",
         "az": "Unsupported custom AI protocol.",
+    },
+    "school_subdomain_invalid": {
+        "zh": "学校域名前缀无效。请使用小写字母、数字和连字符。",
+        "en": "Invalid school domain prefix. Use lowercase letters, digits, and hyphens.",
+    },
+    "school_subdomain_reserved": {
+        "zh": "该学校域名前缀为系统保留，请换一个。",
+        "en": "That school domain prefix is reserved. Choose another.",
+    },
+    "school_subdomain_exists": {
+        "zh": "学校域名 {} 已被其他学校使用",
+        "en": "School domain {} is already used by another school",
+    },
+    "school_dns_not_configured": {
+        "zh": "未配置腾讯云 DNS 密钥，无法自动创建学校域名。",
+        "en": "Tencent DNS credentials are not configured, so the school domain cannot be created.",
+    },
+    "school_dns_sync_failed": {
+        "zh": "自动创建学校域名失败，请稍后重试。",
+        "en": "Could not create the school domain. Try again shortly.",
     },
     "organization_code_empty": {
         "zh": "组织代码不能为空",

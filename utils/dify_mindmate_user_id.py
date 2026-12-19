@@ -12,11 +12,9 @@ import re
 from uuid import UUID
 
 from models.domain.auth import User
-from utils.auth import AUTH_MODE
 
 logger = logging.getLogger(__name__)
 
-BAYI_MG_USER_PREFIX = "bayi"
 _PREFIX_RE = re.compile(r"^[a-z0-9]+(?:_[a-z0-9]+)*$")
 _PREFIX_MAX_LEN = 32
 _TEMPLATE_PREFIX = "dev_yourname"
@@ -56,7 +54,7 @@ def mindmate_dify_user_prefix() -> str:
 
 def _bayi_dify_user_id(user: User) -> str:
     """Bayi vendor UUID stored in ``users.phone``, or empty when this account is not one."""
-    if AUTH_MODE == "bayi" and user.phone:
+    if user.phone:
         stripped = user.phone.strip()
         try:
             return str(UUID(stripped))
@@ -78,18 +76,13 @@ def mindmate_dify_user_id(user: User) -> str:
     """
     Return the Dify API user id for this MindGraph user.
 
-    In Bayi vendor SSO, ``users.phone`` stores the external user UUID; when it
-    parses as an RFC-4122 UUID, use that canonical string (matches Dify-facing
-    identity to the school IdP). Every other account uses
-    ``{prefix}_mg_user_<pk>``. A Bayi install sends ``bayi_mg_user_<pk>`` so a
-    shared prefix such as ``prod`` is not resolved as a user on another
-    MindGraph server. ``MINDMATE_DIFY_USER_PREFIX`` is required.
+    When ``users.phone`` stores a Bayi vendor UUID, use that canonical string
+    so MindMate threads stay tied to the school IdP. Every other account uses
+    ``{prefix}_mg_user_<pk>``. ``MINDMATE_DIFY_USER_PREFIX`` is required.
     """
     bayi = _bayi_dify_user_id(user)
     if bayi:
         return bayi
-    if AUTH_MODE == "bayi":
-        return f"{BAYI_MG_USER_PREFIX}_{_legacy_mg_user_id(user)}"
     return _prefixed_mg_user_id(user)
 
 

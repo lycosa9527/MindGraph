@@ -24,6 +24,7 @@ from services.redis.rate_limiting.redis_rate_limiter import RedisRateLimiter
 from services.utils.error_types import DATABASE_ERRORS
 from utils.auth import get_jwt_secret, is_teacher
 from utils.auth.request_helpers import get_client_ip
+from utils.auth.school_public_host import school_origin_from_request_host
 from utils.public_hosts import rewrite_legacy_public_origin
 from utils.public_https_url import (
     is_loopback_host,
@@ -108,8 +109,9 @@ def _build_public_api_media_url(request: Request, api_prefix: str, signed_path: 
     Public absolute URL for signed media under an /api/... prefix.
 
     Loopback callers keep the request host so local Vite/API do not emit
-    EXTERNAL_BASE_URL (often the test server). Remote callers still use
-    EXTERNAL_BASE_URL, then X-Forwarded-Proto/Host, then EXTERNAL_HOST.
+    EXTERNAL_BASE_URL (often the test server). A school host such as
+    ``yannan.mindspringedu.com`` keeps that host. Other remote callers still
+    use EXTERNAL_BASE_URL, then X-Forwarded-Proto/Host, then EXTERNAL_HOST.
     Public hosts are always https, even when the env value or the inbound
     scheme is http.
     """
@@ -118,6 +120,10 @@ def _build_public_api_media_url(request: Request, api_prefix: str, signed_path: 
 
     if _request_is_loopback(request):
         return _loopback_media_url(request, prefix, path_seg)
+
+    school_origin = school_origin_from_request_host(request.headers.get("Host") or "")
+    if school_origin:
+        return f"{school_origin}/{prefix}/{path_seg}"
 
     external_base = normalize_external_base_url(os.getenv("EXTERNAL_BASE_URL", ""))
     if external_base:
@@ -144,8 +150,9 @@ def build_public_temp_image_url(request: Request, signed_path: str) -> str:
     """
     Public URL for /api/temp_images (signed path).
 
-    Loopback requests stay on the request host. Otherwise: EXTERNAL_BASE_URL,
-    then X-Forwarded-Proto/Host, then EXTERNAL_HOST. Public hosts use https.
+    Loopback requests stay on the request host. A school host keeps that
+    host. Otherwise: EXTERNAL_BASE_URL, then X-Forwarded-Proto/Host, then
+    EXTERNAL_HOST. Public hosts use https.
     """
     return _build_public_api_media_url(request, "api/temp_images", signed_path)
 

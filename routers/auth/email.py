@@ -39,12 +39,9 @@ from services.redis.redis_email_storage import (
     mask_email_for_log,
     normalize_verification_email,
 )
-from utils.auth import AUTH_MODE, EMAIL_LOGIN_CN_BLOCK_ENABLED, get_client_ip
+from utils.auth import EMAIL_LOGIN_CN_BLOCK_ENABLED, get_client_ip
 from utils.auth.overseas_registration_messages import overseas_registration_error
-from utils.auth.registration_gate import (
-    http_forbid_email_signup_in_bayi,
-    http_forbid_if_registration_disabled,
-)
+from utils.auth.registration_gate import http_forbid_if_registration_disabled
 from utils.db.rls_request import bind_system_bootstrap_rls_dependency
 from utils.email_mainland_china import (
     raise_if_mainland_china_email_for_email_login,
@@ -76,7 +73,6 @@ async def send_email_code(
     """
     if request.purpose == "register":
         http_forbid_if_registration_disabled(lang)
-        http_forbid_email_signup_in_bayi(lang)
 
     captcha_valid, captcha_error = await verify_captcha_with_retry(request.captcha_id, request.captcha)
     if not captcha_valid:
@@ -108,7 +104,7 @@ async def send_email_code(
                 return json_forbidden_cn_geo(detail, http_request, stamp_cn)
             raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=detail)
 
-    if request.purpose == "reset_password" and EMAIL_LOGIN_CN_BLOCK_ENABLED and AUTH_MODE != "bayi":
+    if request.purpose == "reset_password" and EMAIL_LOGIN_CN_BLOCK_ENABLED:
         must_deny, geo_msg_key, stamp_cn = email_cn_geo_blocked(
             client_ip,
             http_request,
@@ -150,7 +146,7 @@ async def send_email_code(
         if not cached_user:
             error_msg = Messages.error("email_not_registered_login", lang)
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=error_msg)
-        if EMAIL_LOGIN_CN_BLOCK_ENABLED and AUTH_MODE != "bayi":
+        if EMAIL_LOGIN_CN_BLOCK_ENABLED:
             whitelisted = getattr(cached_user, "email_login_whitelisted_from_cn", False)
             must_deny, geo_msg_key, stamp_cn = email_cn_geo_blocked(
                 client_ip,
@@ -258,7 +254,6 @@ async def verify_email_code(
     """Verify email code without consuming (peek). Rate-limited per email+purpose and per IP."""
     if request.purpose == "register":
         http_forbid_if_registration_disabled(lang)
-        http_forbid_email_signup_in_bayi(lang)
 
     email_validated = validate_email_for_api(request.email, lang)
     if request.purpose == "register":
@@ -269,7 +264,7 @@ async def verify_email_code(
 
     email_norm = normalize_verification_email(email_validated)
 
-    if request.purpose in ("login", "reset_password") and EMAIL_LOGIN_CN_BLOCK_ENABLED and AUTH_MODE != "bayi":
+    if request.purpose in ("login", "reset_password") and EMAIL_LOGIN_CN_BLOCK_ENABLED:
         client_ip_geo = get_client_ip(http_request) if http_request else "unknown"
         if request.purpose == "login":
             cached_verify = await user_cache.get_by_email(email_norm)

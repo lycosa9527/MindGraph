@@ -17,8 +17,7 @@ export default {
   'canvas.export.librarySaved': 'Saved to My outcomes',
   'canvas.export.pdfError': 'PDF-i eksportimine ebaõnnestus, proovige uuesti',
   'canvas.export.pdfSuccess': 'PDF-i eksportimine õnnestus',
-  'canvas.export.clipboardFallback':
-    'Lõikepuhvrisse ei saa kirjutada, selle asemel laaditi alla PNG',
+  'canvas.export.clipboardFallback': 'Lõikepuhvrisse ei saa kirjutada, selle asemel laaditi alla PNG',
   'canvas.export.pngError': 'PNG eksportimine ebaõnnestus, proovige uuesti',
   'canvas.export.pngSuccess': 'PNG-kujutise eksportimine õnnestus',
   'canvas.export.svgError': 'SVG eksport ebaõnnestus, proovige uuesti',
@@ -34,10 +33,8 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'Horisontaalne',
   'canvas.exportOptions.layoutPortrait': 'portree',
   'canvas.worksheetText.cancel': 'Tühista',
-  'canvas.worksheetText.defaultInstruction':
-    'Diagrammi üldise struktuuri parandamiseks lisage tühjale kohale vastav sisu.',
-  'canvas.worksheetText.dragDiagramHint':
-    'Lohistage positsiooni reguleerimiseks · Lohistage suumimiseks nurki',
+  'canvas.worksheetText.defaultInstruction': 'Diagrammi üldise struktuuri parandamiseks lisage tühjale kohale vastav sisu.',
+  'canvas.worksheetText.dragDiagramHint': 'Lohistage positsiooni reguleerimiseks · Lohistage suumimiseks nurki',
   'canvas.worksheetText.alignGroup': 'Align diagram',
   'canvas.worksheetText.alignLeft': 'Align left',
   'canvas.worksheetText.alignRight': 'Align right',
@@ -45,10 +42,8 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Show a QR code at the bottom right of the sheet',
   'canvas.worksheetText.sheetQrFailed': 'Could not create the QR code. Please try again.',
   'canvas.worksheetText.classPersonal': 'Class set',
-  'canvas.worksheetText.classPersonalHint':
-    'Export one page per student, each with a numbered QR code',
-  'canvas.worksheetText.classPersonalFailed':
-    'Could not create the class sheets. Please try again.',
+  'canvas.worksheetText.classPersonalHint': 'Export one page per student, each with a numbered QR code',
+  'canvas.worksheetText.classPersonalFailed': 'Could not create the class sheets. Please try again.',
   'canvas.worksheetText.classPersonalEmpty': 'This class has no students',
   'canvas.worksheetText.classPersonalNone': 'There is no class to export',
   'canvas.worksheetText.centerDiagram': 'Center',
@@ -62,21 +57,17 @@ export default {
   'canvas.worksheetText.hide': 'peita',
   'canvas.worksheetText.instructionLabel': 'Kirjeldustekst',
   'canvas.worksheetText.instructionPrefix': 'Nõua:',
-  'canvas.worksheetText.modalHint':
-    'PDF-i eksportimine on printimiseks mugav; dokumendi eksportimisel saab redigeerida selliseid välju nagu nimi ja ikoon jääb pildiks.',
-  'canvas.worksheetText.headerCaptureFailed':
-    'Uuringulehe päise genereerimine ebaõnnestus ja päiseta PDF on eksporditud.',
+  'canvas.worksheetText.modalHint': 'PDF-i eksportimine on printimiseks mugav; dokumendi eksportimisel saab redigeerida selliseid välju nagu nimi ja ikoon jääb pildiks.',
+  'canvas.worksheetText.headerCaptureFailed': 'Uuringulehe päise genereerimine ebaõnnestus ja päiseta PDF on eksporditud.',
   'canvas.worksheetText.modalTitle': 'Export as DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'Õppige üksikrežiimi',
   'canvas.worksheetText.learningSheetModeOn': 'sisse lülitada',
   'canvas.worksheetText.learningSheetModeOff': 'sulgemine',
   'canvas.worksheetText.learningSheetPanelTitle': 'Uurige ühte päist',
-  'canvas.worksheetText.learningSheetPanelHint':
-    'Järgmised valikud on saadaval ainult uuringulehe režiimis ja kuvatakse ikooni kohal.',
+  'canvas.worksheetText.learningSheetPanelHint': 'Järgmised valikud on saadaval ainult uuringulehe režiimis ja kuvatakse ikooni kohal.',
   'canvas.worksheetText.exportSettings': 'Ekspordivalikud',
   'canvas.worksheetText.previewDiagram': 'Illustratsioon',
-  'canvas.worksheetText.previewEmpty':
-    'Pärast põllu sisselülitamist saate eelvaadata uuringulehe päist.',
+  'canvas.worksheetText.previewEmpty': 'Pärast põllu sisselülitamist saate eelvaadata uuringulehe päist.',
   'canvas.worksheetText.previewFailed': 'Graafilist eelvaadet ei saa luua.',
   'canvas.worksheetText.previewLabel': 'Eelvaade',
   'canvas.worksheetText.previewLoading': 'Ikooni jäädvustamine…',
@@ -108,26 +99,17 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Stacked',
   'canvas.worksheetText.compareSourceCurrent': 'Current canvas',
   'canvas.worksheetText.compareSnapshotOption': 'Version {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint':
-    'You can pick the current canvas; model results and history versions appear when available.',
-  'canvas.worksheetText.compareCaptureFailed':
-    'Could not build the compare worksheet. Please try again.',
+  'canvas.worksheetText.compareSourcesHint': 'You can pick the current canvas; model results and history versions appear when available.',
+  'canvas.worksheetText.compareCaptureFailed': 'Could not build the compare worksheet. Please try again.',
   'canvas.worksheetText.compareNeedTwo': 'Choose a source for both the left and right diagrams.',
-  'canvas.import.invalidFile':
-    'Vigane graafikufail, palun valige MindGraphi eksporditud MG-fail või CmapToolsi CMAP-fail, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
+  'canvas.import.invalidFile': 'Vigane graafikufail, palun valige MindGraphi eksporditud MG-fail või CmapToolsi CMAP-fail, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.parseError': 'Pildifaili ei saa sõeluda, proovige uuesti',
-  'canvas.import.cmapHeuristicSemantics':
-    'See CmapToolsi fail kasutab ühenduse seose tuletamiseks tekstijada regressiooni. Kontrollige seda lõuendil oleva originaalpildiga.',
-  'canvas.import.cmapConnectionFallback':
-    'Semantilised seosed taastatakse pigem IHMC graafiühenduste kui propositsiooniobjektide põhjal.',
-  'canvas.import.cmapEmptyLayout':
-    'Sõlme koordinaate pole taastatud ja paigutus on uuesti automaatselt loodud.',
-  'canvas.import.cmapLayoutLabelCollision':
-    'Duplikaatkontseptsioonisildid jagavad paigutusankruid ja mõned impordipositsioonid võivad olla ebatäpsed.',
-  'canvas.import.cmapLayoutFailed':
-    'Paigutuse sõelumisel ilmnes erand ja selle asemel on automaatselt loodud koordinaadid.',
-  'canvas.reset.confirmBody':
-    'Kas soovite kindlasti lähtestada? Praegune esitus, sõlmepalett ja kõik muu lähevad kaotsi ja neid ei saa taastada.',
+  'canvas.import.cmapHeuristicSemantics': 'See CmapToolsi fail kasutab ühenduse seose tuletamiseks tekstijada regressiooni. Kontrollige seda lõuendil oleva originaalpildiga.',
+  'canvas.import.cmapConnectionFallback': 'Semantilised seosed taastatakse pigem IHMC graafiühenduste kui propositsiooniobjektide põhjal.',
+  'canvas.import.cmapEmptyLayout': 'Sõlme koordinaate pole taastatud ja paigutus on uuesti automaatselt loodud.',
+  'canvas.import.cmapLayoutLabelCollision': 'Duplikaatkontseptsioonisildid jagavad paigutusankruid ja mõned impordipositsioonid võivad olla ebatäpsed.',
+  'canvas.import.cmapLayoutFailed': 'Paigutuse sõelumisel ilmnes erand ja selle asemel on automaatselt loodud koordinaadid.',
+  'canvas.reset.confirmBody': 'Kas soovite kindlasti lähtestada? Praegune esitus, sõlmepalett ja kõik muu lähevad kaotsi ja neid ei saa taastada.',
   'canvas.reset.confirmButton': 'lähtestada',
   'canvas.reset.confirmTitle': 'Lähtestage vaikemallile',
   'canvas.reset.warnSelectType': 'Ei saa lähtestada: valige kõigepealt ikooni tüüp',
@@ -139,16 +121,13 @@ export default {
   'canvas.shortcutGuide.addSibling': 'Lisa vend-sõlm',
   'canvas.shortcutGuide.addSiblingDesc': 'Sisestage kiiresti valitud sõlme vendsõlmed.',
   'canvas.shortcutGuide.editText': 'Muuda teksti',
-  'canvas.shortcutGuide.editTextDesc':
-    'Teksti muutmiseks avage otse sisestuskast, vajutage sisestusklahvi või kaotage fookus, et automaatselt salvestada ja arvutada koheselt uus suurus.',
+  'canvas.shortcutGuide.editTextDesc': 'Teksti muutmiseks avage otse sisestuskast, vajutage sisestusklahvi või kaotage fookus, et automaatselt salvestada ja arvutada koheselt uus suurus.',
   'canvas.shortcutGuide.doubleClick': 'Topeltklõpsake teksti muutmiseks',
   'canvas.shortcutGuide.deleteNode': 'Kustuta sõlm',
-  'canvas.shortcutGuide.deleteNodeDesc':
-    'Eemaldage kiiresti valitud sõlm ja selle alamharud (juursõlm on kaitstud juhusliku kustutamise eest).',
+  'canvas.shortcutGuide.deleteNodeDesc': 'Eemaldage kiiresti valitud sõlm ja selle alamharud (juursõlm on kaitstud juhusliku kustutamise eest).',
   'canvas.shortcutGuide.arrowNav': 'Nooleklahvide navigeerimine',
   'canvas.shortcutGuide.selectNav': 'Valige navigeerimine',
-  'canvas.shortcutGuide.arrowNavDesc':
-    'Tööstusharu juhtiv Eukleidilise geomeetria arvutamise mootor. Sõltumata ladumisrežiimist hüppavad nooleklahvid automaatselt lähima parima sõlme juurde ja valivad selle lõuendi tegelike füüsiliste kahemõõtmeliste koordinaatide alusel, pakkudes sujuvat süstiku tunnet, nagu töötaks töölaual algtarkvara.',
+  'canvas.shortcutGuide.arrowNavDesc': 'Tööstusharu juhtiv Eukleidilise geomeetria arvutamise mootor. Sõltumata ladumisrežiimist hüppavad nooleklahvid automaatselt lähima parima sõlme juurde ja valivad selle lõuendi tegelike füüsiliste kahemõõtmeliste koordinaatide alusel, pakkudes sujuvat süstiku tunnet, nagu töötaks töölaual algtarkvara.',
   'canvas.shortcutGuide.cancel': 'Tühjenda märge/Muuda',
   'canvas.shortcutGuide.cancelDesc': 'Tühjendage märge või muutke seda ühe klõpsuga.',
   'canvas.shortcutGuide.undo': 'Võta muudatused tagasi',
@@ -158,8 +137,7 @@ export default {
   'canvas.shortcutGuide.learningSheetAnswers': 'Näita/peida viitevastused',
   'canvas.shortcutGuide.recalcLayout': 'Arvutage paigutus uuesti',
   'canvas.shortcutGuide.multiSelect': 'Sõlme mitmekordne valik',
-  'canvas.shortcutGuide.multiSelectDesc':
-    'Mitme sõlme valimiseks hoidke all klahvi Ctrl ja lohistage.',
+  'canvas.shortcutGuide.multiSelectDesc': 'Mitme sõlme valimiseks hoidke all klahvi Ctrl ja lohistage.',
   'canvas.shortcutGuide.multiSelectHint': 'Ctrl lohista',
   'canvas.shortcutGuide.multiSelectHintLaptop': 'Drag to select',
   'canvas.shortcutGuide.canvasPan': 'Lõuendi lohistamine',
@@ -207,23 +185,62 @@ export default {
   'canvas.toolbar.addSiblingNode': 'kaaslaste sõlm',
   'canvas.toolbar.cannotAddSibling': 'Sõsarsõlme ei saa lisada',
   'canvas.toolbar.export': 'Ekspordi',
+  'canvas.share.button': 'Share',
+  'canvas.share.ribbon': 'Collaborate',
+  'canvas.share.linkPermission': 'Link permission',
+  'canvas.share.copyLink': 'Copy link',
+  'canvas.share.copied': 'Link copied',
+  'canvas.share.copyFailed': 'Could not copy the link',
+  'canvas.share.qr': 'QR code',
+  'canvas.share.email': 'Email',
+  'canvas.share.emailTo': 'Recipient email',
+  'canvas.share.emailPlaceholder': 'Enter their email',
+  'canvas.share.emailSend': 'Send email',
+  'canvas.share.emailSent': 'Email sent',
+  'canvas.share.emailFailed': 'Could not send the email',
+  'canvas.share.emailInvalid': 'Enter a valid email',
+  'canvas.share.emailNotConfigured': 'Email is not configured',
+  'canvas.share.emailSelf': 'You cannot email the share link to yourself',
+  'canvas.share.emailRateLimited': 'Too many emails. Try again shortly',
+  'canvas.share.owner': 'Diagram owner',
+  'canvas.share.canEdit': 'Can edit',
+  'canvas.share.canView': 'Can view',
+  'canvas.share.search': 'Search colleagues',
+  'canvas.share.send': 'Send',
+  'canvas.share.sent': 'Sent',
+  'canvas.share.loadFailed': 'Could not open the share panel',
+  'canvas.share.saveFailed': 'Could not save share settings',
+  'canvas.share.needSave': 'Save this diagram first',
+  'canvas.share.needLogin': 'Sign in to share',
+  'canvas.share.ownerOnly': 'Only the owner can manage sharing',
+  'canvas.share.offline': 'Sharing is unavailable offline',
+  'canvas.share.opening': 'Opening the shared diagram…',
+  'canvas.share.openForbidden': 'This link is limited to specified people',
+  'canvas.share.openMissing': 'This share link is invalid or expired',
+  'canvas.share.loading': 'Loading share settings',
+  'canvas.share.scanHint': 'Scan to open this link',
+  'canvas.share.emptyCandidates': 'No colleagues to add',
+  'canvas.share.remove': 'Remove',
+  'canvas.share.removed': 'Removed',
+  'canvas.share.collabToggle': 'View or edit with others',
+  'canvas.share.audience.org': 'People in this school',
+  'canvas.share.audience.anyone': 'Anyone with the link',
+  'canvas.share.managePeople': 'Manage collaborators',
+  'canvas.share.sendFile': 'Send file',
+  'canvas.share.sendFileDocx': '(.docx)',
+  'canvas.share.sendFileMg': '(.mg)',
   'canvas.toolbar.import': 'importida',
   'canvas.toolbar.importMg': 'Import diagram file',
   'canvas.toolbar.importHanddrawn': 'Image / hand-drawn',
   'canvas.toolbar.importHanddrawnInvalidType': 'Please choose a JPG, PNG, or WebP image.',
   'canvas.toolbar.importHanddrawnTooLarge': 'Image is too large. Maximum size is 10MB.',
   'canvas.toolbar.importHanddrawnProgress': 'Recognizing hand-drawn map…',
-  'canvas.toolbar.importHanddrawnSuccess':
-    'Hand-drawn map recognized and rebuilt as an editable mind map',
-  'canvas.toolbar.importHanddrawnNotDetected':
-    'No hand-drawn mind map detected. Try a clearer structural photo.',
-  'canvas.toolbar.importHanddrawnFailed':
-    'Could not recognize the hand-drawn map. Please try again.',
-  'canvas.toolbar.importHanddrawnApiUnauthorized':
-    'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
+  'canvas.toolbar.importHanddrawnSuccess': 'Hand-drawn map recognized and rebuilt as an editable mind map',
+  'canvas.toolbar.importHanddrawnNotDetected': 'No hand-drawn mind map detected. Try a clearer structural photo.',
+  'canvas.toolbar.importHanddrawnFailed': 'Could not recognize the hand-drawn map. Please try again.',
+  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
   'canvas.toolbar.importHanddrawnManualTitle': 'Käsitsi kinnitus',
-  'canvas.toolbar.importHanddrawnManualHint':
-    'Kinnitage tuvastatud ikoonitüüp ja sõlme tekst ning seejärel importige see lõuendile.',
+  'canvas.toolbar.importHanddrawnManualHint': 'Kinnitage tuvastatud ikoonitüüp ja sõlme tekst ning seejärel importige see lõuendile.',
   'canvas.toolbar.importHanddrawnManualType': 'Illustratsiooni tüüp',
   'canvas.toolbar.importHanddrawnManualImport': 'Impordi lõuend',
   'canvas.toolbar.importHanddrawnManualCancel': 'Tühista',
@@ -243,8 +260,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'põhjus',
   'canvas.toolbar.importHanddrawnFieldEffects': 'tulemus',
   'canvas.toolbar.importHanddrawnFieldOutline': 'haru',
-  'canvas.toolbar.importHanddrawnOutlineHint':
-    'Igal real on üks sõlm ja rea ​​kaks esimest tühikut tähistavad järgmist taset.',
+  'canvas.toolbar.importHanddrawnOutlineHint': 'Igal real on üks sõlm ja rea ​​kaks esimest tühikut tähistavad järgmist taset.',
   'canvas.toolbar.importHanddrawnFieldStep': 'samm',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'alamsamm',
   'canvas.toolbar.importHanddrawnAddStep': 'Lisage samme',
@@ -253,8 +269,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'analoogia paar',
   'canvas.toolbar.importHanddrawnPairsHint': 'Igal real on kirjutatud "vasak | parem".',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'suhe',
-  'canvas.toolbar.importHanddrawnRelationshipsHint':
-    'Iga rida on kirjutatud kui "alguspunkt | seos | lõpp-punkt".',
+  'canvas.toolbar.importHanddrawnRelationshipsHint': 'Iga rida on kirjutatud kui "alguspunkt | seos | lõpp-punkt".',
   'canvas.toolbar.importSuccess': 'Ikoon imporditi edukalt',
   'canvas.toolbar.flowStructureApplied': 'Structure mode updated',
   'canvas.toolbar.flowStructureVertical': 'Vertical layout',
@@ -290,20 +305,15 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'Lilla',
   'canvas.toolbar.mindMapThemeRainbow': 'vikerkaare oks',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'klassikaline',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
-    'Täisnurga keskpunkt · Ümardatud nurga tase 1 · Allajoonimise tase 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'Täisnurga keskpunkt · Ümardatud nurga tase 1 · Allajoonimise tase 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'täisnurk',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
-    'Täisnurga keskpunkt · Täisnurga tase 1 · Täisnurga tase 2',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Täisnurga keskpunkt · Täisnurga tase 1 · Täisnurga tase 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'mull',
-  'canvas.toolbar.mindMapDiagramStyleBubbleDesc':
-    'Mulli keskpunkt · Mulli tase 1 · Allajoonimine 2. tase',
+  'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Mulli keskpunkt · Mulli tase 1 · Allajoonimine 2. tase',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'Allajoonimine',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
-    'Täisnurga keskpunkt · Allajoonimise tase 1 · Allajoonimise tase 2',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'Täisnurga keskpunkt · Allajoonimise tase 1 · Allajoonimise tase 2',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'Pehmed ümarad nurgad',
-  'canvas.toolbar.mindMapDiagramStyleSoftDesc':
-    'Filli keskosa · Ellipsi tase 1 · Allajoonimine 3. tase',
+  'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'Filli keskosa · Ellipsi tase 1 · Allajoonimine 3. tase',
   'canvas.toolbar.mindMapThemeMorandi': 'Elegantne Morandi',
   'canvas.toolbar.mindMapThemeNordicBlue': 'Klassikaline Põhjamaade sinine',
   'canvas.toolbar.mindMapThemeObsidianDark': 'Geek Dark',
@@ -339,18 +349,14 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI Generate',
   'canvas.toolbar.aiGenerateTooltip': 'Looge keskse teema alusel',
   'canvas.toolbar.personalKnowledge': 'Personal knowledge',
-  'canvas.toolbar.personalKnowledgeTooltip':
-    'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
-  'canvas.knowledge.emptyIgnored':
-    'An empty folder, or a folder whose files are not finished, is not used for generation.',
+  'canvas.toolbar.personalKnowledgeTooltip': 'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
+  'canvas.knowledge.emptyIgnored': 'An empty folder, or a folder whose files are not finished, is not used for generation.',
   'canvas.toolbar.aiGenerating': 'Loomine…',
   'canvas.toolbar.professionalContent.label': 'Professionaalne sisu',
-  'canvas.toolbar.professionalContent.tooltip':
-    'Valige tehisintellekti loodud sisu vaatajaskonna raskusaste',
+  'canvas.toolbar.professionalContent.tooltip': 'Valige tehisintellekti loodud sisu vaatajaskonna raskusaste',
   'canvas.toolbar.professionalContent.panelTitle': 'AI-ga loodud sisu soovitud professionaalsus',
   'canvas.toolbar.professionalContent.guideTitle': 'Esmalt valige publiku raskusaste',
-  'canvas.toolbar.professionalContent.guideBody':
-    'Lava või stseeni valimiseks klõpsake siin ja sisu, nagu AI genereerimine, dialoogi muudatused jne, korraldatakse vastavalt raskusastmele. Pärast valimist saab nupp akadeemilise etapi sildi.',
+  'canvas.toolbar.professionalContent.guideBody': 'Lava või stseeni valimiseks klõpsake siin ja sisu, nagu AI genereerimine, dialoogi muudatused jne, korraldatakse vastavalt raskusastmele. Pärast valimist saab nupp akadeemilise etapi sildi.',
   'canvas.toolbar.professionalContent.guideAction': 'valida',
   'canvas.toolbar.professionalContent.guideDismiss': 'teadis',
   'canvas.toolbar.professionalContent.level.general.title': 'Universaalne',
@@ -367,17 +373,12 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'Praktilised stsenaariumid',
   'canvas.toolbar.professionalContent.level.expert.title': 'ekspert',
   'canvas.toolbar.professionalContent.level.expert.description': 'Sügavalt viimistletud',
-  'canvas.toolbar.professionalContent.notify.preference':
-    'Hilisem tehisintellektiga loodud sisu on rohkem kooskõlas vaatajaskonna teadlikkuse tasemega „{level}”',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
-    'Järgnev AI-ga loodud sisu on "universaalses" stiilis, ilma täiendavate raskusteta.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated':
-    'Praegune sisu on "{current}" raskusastmega; tulevikus vajutan "{next}", et aidata teil seda luua.',
-  'canvas.toolbar.professionalContent.audienceLine':
-    'Praegune vaatajaskond: {level} (alt [Professionaalne sisu])',
+  'canvas.toolbar.professionalContent.notify.preference': 'Hilisem tehisintellektiga loodud sisu on rohkem kooskõlas vaatajaskonna teadlikkuse tasemega „{level}”',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'Järgnev AI-ga loodud sisu on "universaalses" stiilis, ilma täiendavate raskusteta.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated': 'Praegune sisu on "{current}" raskusastmega; tulevikus vajutan "{next}", et aidata teil seda luua.',
+  'canvas.toolbar.professionalContent.audienceLine': 'Praegune vaatajaskond: {level} (alt [Professionaalne sisu])',
   'canvas.toolbar.educationStage': 'akadeemiline periood',
-  'canvas.toolbar.educationStageTooltip':
-    'Valige AI-ga loodud sisu sügavuse mõjutamiseks akadeemiline etapp.',
+  'canvas.toolbar.educationStageTooltip': 'Valige AI-ga loodud sisu sügavuse mõjutamiseks akadeemiline etapp.',
   'canvas.toolbar.educationStageClear': 'Universaalne',
   'canvas.toolbar.educationStagePrimary': 'algkool',
   'canvas.toolbar.educationStageMiddle': 'gümnaasium',
@@ -407,10 +408,8 @@ export default {
   'canvas.toolbar.cannotGenerate': 'Ei saa luua',
   'canvas.toolbar.causeAdded': 'Põhjussõlm lisatud',
   'canvas.toolbar.childAdded': 'Laps lisatud',
-  'canvas.toolbar.collabAiBlocked':
-    'Koostöörežiimis saab AI genereerimist kasutada ainult ikooni omanik',
-  'canvas.toolbar.collabGuestFeatureBlocked':
-    'See funktsioon pole koostöökülalisena liitumisel saadaval.',
+  'canvas.toolbar.collabAiBlocked': 'Koostöörežiimis saab AI genereerimist kasutada ainult ikooni omanik',
+  'canvas.toolbar.collabGuestFeatureBlocked': 'See funktsioon pole koostöökülalisena liitumisel saadaval.',
   'canvas.toolbar.colorLabel': 'värvi',
   'canvas.toolbar.conceptGeneration': 'kontseptsioone genereerida',
   'canvas.toolbar.conceptMapModesDev': 'Kontseptsioonikaardi režiimi funktsioon on väljatöötamisel',
@@ -431,13 +430,11 @@ export default {
   'canvas.toolbar.exit': 'lõpeta',
   'canvas.toolbar.exitFullscreen': 'Välju täisekraanilt',
   'canvas.toolbar.highlighter': 'markerpliiats',
-  'canvas.toolbar.highlighterTooltip':
-    'Värvige lõuendile märkused ja tühjendage need demost väljumisel automaatselt',
+  'canvas.toolbar.highlighterTooltip': 'Värvige lõuendile märkused ja tühjendage need demost väljumisel automaatselt',
   'canvas.toolbar.highlighterChooseColor': 'highlighter värv',
   'canvas.toolbar.highlighterPaletteAria': 'Valige markeri värv',
   'canvas.toolbar.insertEquation': 'Sisestage valem',
-  'canvas.toolbar.insertEquationTooltip':
-    'Sisesta kursorisse tekstisisene valem ($...$); kui ei redigeeri, lisa valitud sõlme',
+  'canvas.toolbar.insertEquationTooltip': 'Sisesta kursorisse tekstisisene valem ($...$); kui ei redigeeri, lisa valitud sõlme',
   'canvas.toolbar.insertEquationSelectNode': 'Valige esmalt sõlm',
   'canvas.toolbar.insertEquationDialogTitle': 'Sisestage valem',
   'canvas.toolbar.insertEquationLoading': 'Võrrandiredaktori laadimine...',
@@ -471,7 +468,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'keskpunkt',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
+  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A = πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A = 1/2bh',
@@ -492,7 +489,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Siinuse teoreem',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'Koosinus (α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'Siinus(α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
+  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Topeltnurk',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Aritmeetiline läbimise tähtaeg',
@@ -558,12 +555,10 @@ export default {
   'canvas.presentationTimer.exitTimer': 'lõpeta',
   'canvas.presentationTimer.startPresenting': 'alustada kõnet',
   'canvas.presentationTimer.closeHud': 'Sule taimer',
-  'canvas.cachedResult.notice':
-    'Säilitage tulemused vahemällu ja kasutage uute tulemuste saamiseks funktsiooni uuesti',
+  'canvas.cachedResult.notice': 'Säilitage tulemused vahemällu ja kasutage uute tulemuste saamiseks funktsiooni uuesti',
   'canvas.classroomRemote.ariaLabel': 'Klassiruumi ujuv tööriist',
   'canvas.classroomRemote.formatPainter': 'Formaatmaalija',
-  'canvas.classroomRemote.resetPosition':
-    'Topeltklõpsake tiitliribal positsiooni ja suuruse lähtestamiseks',
+  'canvas.classroomRemote.resetPosition': 'Topeltklõpsake tiitliribal positsiooni ja suuruse lähtestamiseks',
   'canvas.classroomRemote.resize': 'Suuruse muutmiseks lohistage',
   'canvas.classroomRemote.tabTopics': 'teema',
   'canvas.classroomRemote.tabView': 'vaade',
@@ -578,8 +573,7 @@ export default {
   'canvas.classroomRemote.topicsReset': 'Taasta vaikeseade',
   'canvas.classroomRemote.topicsTitle': 'Eelseadistatud teemad',
   'canvas.presentation.learningSheetConfirmTitle': 'Linastusse sisenemine?',
-  'canvas.presentation.learningSheetConfirmBody':
-    'Redigeerite endiselt väljalöökide sulgude diagrammi. Saatesse sisenemine lõpetab õõnestöötluse ja õõnestatud sisu jääb alles. Kas jätkata?',
+  'canvas.presentation.learningSheetConfirmBody': 'Redigeerite endiselt väljalöökide sulgude diagrammi. Saatesse sisenemine lõpetab õõnestöötluse ja õõnestatud sisu jääb alles. Kas jätkata?',
   'canvas.presentation.learningSheetConfirmProceed': 'Mine näitama',
   'canvas.presentationContextMenu.laserPointer': 'laserkursor',
   'canvas.presentationContextMenu.spotlight': 'tähelepanu keskpunktis',
@@ -618,8 +612,7 @@ export default {
   'canvas.floatingToolbar.summaryLineDashed': 'punktiirjoon',
   'canvas.floatingToolbar.summaryLineDotted': 'punktiirjoon',
   'canvas.floatingToolbar.assocStyle': 'Seotud joone stiil',
-  'canvas.floatingToolbar.assocCurveDrag':
-    'Radiaani reguleerimiseks lohistage kolmepunktilist ringi',
+  'canvas.floatingToolbar.assocCurveDrag': 'Radiaani reguleerimiseks lohistage kolmepunktilist ringi',
   'canvas.floatingToolbar.assocShape': 'Ühenduse joone kuju',
   'canvas.floatingToolbar.assocShapeCurve': 'kõver',
   'canvas.floatingToolbar.assocStartArrow': 'algusnool',
@@ -629,8 +622,7 @@ export default {
   'canvas.subgraphPreview.hint': 'AI alamgraafiku eelvaade',
   'canvas.subgraphPreview.accept': 'lapsendamine',
   'canvas.subgraphPreview.discard': 'Aegunud',
-  'canvas.subgraphPreview.previewReady':
-    'Alamgraafik on loodud, võtke see kasutusele või loobuge sellest',
+  'canvas.subgraphPreview.previewReady': 'Alamgraafik on loodud, võtke see kasutusele või loobuge sellest',
   'canvas.subgraphPreview.accepted': 'AI alamgraaf vastu võetud',
   'canvas.subgraphPreview.discarded': 'Aegunud AI alamgraafik',
   'canvas.subgraphPreview.generationFailed': 'Alamgraafi genereerimine ebaõnnestus',
@@ -639,8 +631,7 @@ export default {
   'canvas.subgraphPreview.enterNodeTextFirst': 'Sisestage esmalt sõlme jaoks kehtiv teematekst',
   'canvas.subgraphPreview.topicNodeNotSupported': 'Valige alamgraafikute loomiseks harusõlmed',
   'canvas.subgraphPreview.historyLabel': 'Arukas alamgraafikute genereerimine',
-  'canvas.toolbar.formatBrushActivated':
-    'Stiil on kopeeritud, selle rakendamiseks klõpsake üks kord sihtsõlme. Selle pidevaks rakendamiseks topeltklõpsake vormingumaalijat (tühistamiseks vajutage Esc või klõpsake tühjal kohal)',
+  'canvas.toolbar.formatBrushActivated': 'Stiil on kopeeritud, selle rakendamiseks klõpsake üks kord sihtsõlme. Selle pidevaks rakendamiseks topeltklõpsake vormingumaalijat (tühistamiseks vajutage Esc või klõpsake tühjal kohal)',
   'canvas.toolbar.formatBrushApplied': 'Vorming on rakendatud {count} sõlmedele',
   'canvas.toolbar.formatBrushApplyFailed': 'Valitud sõlmedele ei saa vormingut rakendada',
   'canvas.toolbar.formatBrushCancelled': 'Pintsli vormindamine tühistati',
@@ -651,19 +642,15 @@ export default {
   'canvas.toolbar.layoutDirectionToggled': 'Paigutuse suund on vahetatud',
   'canvas.toolbar.learningSheetRestored': 'Õppeleht on taastatud',
   'canvas.toolbar.moreAppConceptMapModes': 'mõistekaardi muster',
-  'canvas.toolbar.moreAppConceptMapModesDesc':
-    'Praegu on standardrežiim, peagi ilmub rohkem režiime',
+  'canvas.toolbar.moreAppConceptMapModesDesc': 'Praegu on standardrežiim, peagi ilmub rohkem režiime',
   'canvas.toolbar.moreAppLearningSheet': 'Õõnesklambri skeem',
-  'canvas.toolbar.moreAppLearningSheetDesc':
-    'Jätke see juhuslikult tühjaks, see on hea viis uurimiseks ja ülevaatamiseks',
+  'canvas.toolbar.moreAppLearningSheetDesc': 'Jätke see juhuslikult tühjaks, see on hea viis uurimiseks ja ülevaatamiseks',
   'canvas.toolbar.moreAppWaterfall': 'AI ajurünnak',
-  'canvas.toolbar.moreAppWaterfallDesc':
-    'Valige pakettsõlmede hulgast, et muuta lahknev ja konvergentne mõtlemine selgesõnaliseks',
+  'canvas.toolbar.moreAppWaterfallDesc': 'Valige pakettsõlmede hulgast, et muuta lahknev ja konvergentne mõtlemine selgesõnaliseks',
   'canvas.toolbar.moreAppSnapshot': 'Hetktõmmis',
   'canvas.toolbar.moreAppSnapshotDesc': 'Salvestage praeguse ikooni versioon (kuni 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'tõlkida',
-  'canvas.toolbar.moreAppTranslateLabelDesc':
-    'Kasutage tehisintellekti, et tõlkida kõik diagrammil olevad sõlmede ja ühenduse sildid vastavalt praegusele liidese keelele',
+  'canvas.toolbar.moreAppTranslateLabelDesc': 'Kasutage tehisintellekti, et tõlkida kõik diagrammil olevad sõlmede ja ühenduse sildid vastavalt praegusele liidese keelele',
   'canvas.toolbar.translateLabelTitle': 'Tõlke ikoon',
   'canvas.toolbar.translateLabelSource': 'Tõlgitavad sildid ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'sihtkeel',
@@ -675,32 +662,23 @@ export default {
   'canvas.toolbar.translateLabelAndMore': 'Kuvamata on {n} üksust...',
   'canvas.toolbar.translateLabelInProgress': 'Ikooni tõlkimine…',
   'canvas.toolbar.translateLabelBannerTitle': 'Tõlkimisikoon',
-  'canvas.toolbar.translateLabelFallbackEnInfo':
-    'Praegust liidese keelt tõlke sihtmärgina ei toetata ja kasutatakse ingliskeelset väljundit.',
+  'canvas.toolbar.translateLabelFallbackEnInfo': 'Praegust liidese keelt tõlke sihtmärgina ei toetata ja kasutatakse ingliskeelset väljundit.',
   'canvas.toolbar.translateLabelFailed': 'Tõlge ebaõnnestus, proovige hiljem uuesti',
   'canvas.toolbar.translateLabelDone': 'Tõlge on lõpetatud',
   'canvas.toolbar.moreAppVirtualKeyboard': 'virtuaalne klaviatuur',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc':
-    'ingliskeelne ekraaniklaviatuur; hiina ja muude keelte puhul kasutage süsteemisisestusmeetodit',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'ingliskeelne ekraaniklaviatuur; hiina ja muude keelte puhul kasutage süsteemisisestusmeetodit',
   'canvas.toolbar.virtualKeyboardClose': 'Sulgege klaviatuur',
-  'canvas.toolbar.virtualKeyboardFocusHint':
-    'Sõlme valimine ja selle otse sisestamine kustutab algse sisu; redigeerimise alustamiseks võite sildil ka topeltklõpsata.',
+  'canvas.toolbar.virtualKeyboardFocusHint': 'Sõlme valimine ja selle otse sisestamine kustutab algse sisu; redigeerimise alustamiseks võite sildil ka topeltklõpsata.',
   'canvas.toolbar.virtualKeyboardIme': 'Süsteemi sisestusmeetod',
-  'canvas.toolbar.virtualKeyboardImeHint':
-    'Kasutage sisestamiseks füüsilist või süsteemiklaviatuuri. Kandidaadiakna pakub süsteemi sisestusmeetod.',
+  'canvas.toolbar.virtualKeyboardImeHint': 'Kasutage sisestamiseks füüsilist või süsteemiklaviatuuri. Kandidaadiakna pakub süsteemi sisestusmeetod.',
   'canvas.toolbar.snapshotSaveFirst': 'Salvestage esmalt ikoon ja seejärel tehke hetktõmmis',
   'canvas.toolbar.snapshotTaken': 'Pilt {n} on salvestatud',
   'canvas.toolbar.snapshotFailed': 'Pildi salvestamine ebaõnnestus, proovige uuesti',
-  'canvas.toolbar.snapshotTooLarge':
-    'Hetktõmmis on liiga suur (maksimaalselt {max} KB). Palun lihtsustage pildi sisu ja proovige uuesti.',
-  'canvas.toolbar.snapshotRateLimited':
-    'Pildistamise toiming on liiga sage, proovige hiljem uuesti.',
-  'canvas.toolbar.snapshotDiagramNotFound':
-    'Ikooni ei leitud. Värskendage lehte või avage raamatukogust.',
-  'canvas.library.diagramNotFound':
-    'Ikooni ei leitud, see võib olla kustutatud. Palun avage teised kaardid galeriist.',
-  'canvas.library.saveBeforeSwitchFailed':
-    'Praegust kaarti ei saa enne ümberlülitamist salvestada. Jääge siia ja proovige uuesti.',
+  'canvas.toolbar.snapshotTooLarge': 'Hetktõmmis on liiga suur (maksimaalselt {max} KB). Palun lihtsustage pildi sisu ja proovige uuesti.',
+  'canvas.toolbar.snapshotRateLimited': 'Pildistamise toiming on liiga sage, proovige hiljem uuesti.',
+  'canvas.toolbar.snapshotDiagramNotFound': 'Ikooni ei leitud. Värskendage lehte või avage raamatukogust.',
+  'canvas.library.diagramNotFound': 'Ikooni ei leitud, see võib olla kustutatud. Palun avage teised kaardid galeriist.',
+  'canvas.library.saveBeforeSwitchFailed': 'Praegust kaarti ei saa enne ümberlülitamist salvestada. Jääge siia ja proovige uuesti.',
   'canvas.toolbar.snapshotConflict': 'Pilti ei saa salvestada (konflikt). Palun proovi uuesti.',
   'canvas.toolbar.newAssociation': 'Uus ühing',
   'canvas.toolbar.newAttribute': 'uued omadused',
@@ -727,23 +705,17 @@ export default {
   'canvas.toolbar.delete': 'kustutada',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'Valige kõigepealt haru või alamsõlm',
-  'canvas.toolbar.selectCategoryOrLeafDelete':
-    'Valige kategooria või alamüksuse sõlm (teemasõlme ei saa kustutada)',
-  'canvas.toolbar.selectCauseOrEffectForAdd':
-    'Palun valige esmalt põhjuse või tulemuse sõlm (ärge valige vahesündmust), seejärel vajutage samasse veergu lisamiseks sisestusklahvi',
-  'canvas.toolbar.selectTreeBranchForChild':
-    'Alamüksuste lisamiseks valige kategooria või kategooria all olev kirje või valige uue kategooria lisamiseks teema',
+  'canvas.toolbar.selectCategoryOrLeafDelete': 'Valige kategooria või alamüksuse sõlm (teemasõlme ei saa kustutada)',
+  'canvas.toolbar.selectCauseOrEffectForAdd': 'Palun valige esmalt põhjuse või tulemuse sõlm (ärge valige vahesündmust), seejärel vajutage samasse veergu lisamiseks sisestusklahvi',
+  'canvas.toolbar.selectTreeBranchForChild': 'Alamüksuste lisamiseks valige kategooria või kategooria all olev kirje või valige uue kategooria lisamiseks teema',
   'canvas.toolbar.selectNodesFirst': 'Valige sõlm ja toimige',
   'canvas.toolbar.nodeStyleFollow': 'järgige sõlme',
-  'canvas.toolbar.nodeStyleFollowHint':
-    'Kui see on sisse lülitatud, järgib sõlme stiiliriba valitud sõlme; väljalülitamisel on see peidetud.',
+  'canvas.toolbar.nodeStyleFollowHint': 'Kui see on sisse lülitatud, järgib sõlme stiiliriba valitud sõlme; väljalülitamisel on see peidetud.',
   'canvas.toolbar.selectNodesToDelete': 'Valige esmalt kustutatav sõlm',
   'canvas.toolbar.selectPartForSubpart': 'Valige esmalt sõlm, millele soovite alamjaotise lisada',
   'canvas.toolbar.selectNodeForNextLevel': 'Please select a node to add the next level to',
-  'canvas.toolbar.selectPartThenEnter':
-    'Valige mõned sõlmed ja vajutage alaosade lisamiseks sisestusklahvi',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
-    'Valige sarnasus- või erinevussõlm (teemasõlmi ei saa kustutada)',
+  'canvas.toolbar.selectPartThenEnter': 'Valige mõned sõlmed ja vajutage alaosade lisamiseks sisestusklahvi',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'Valige sarnasus- või erinevussõlm (teemasõlmi ei saa kustutada)',
   'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'Valige esmalt sarnasus- või erinevussõlm',
   'canvas.toolbar.selectStepForSubstep': 'Valige esmalt sammusõlm, kuhu soovite alamsamme lisada',
   'canvas.toolbar.similarityWithIndex': 'Sarnasused {n}',
@@ -795,8 +767,7 @@ export default {
   'canvas.topBar.schoolCollab': 'Ülikoolilinnas toimuv koostöö',
   'canvas.topBar.zhihuiUnavailable': 'Nutikad joonistusdiagrammid pole praegu saadaval',
   'canvas.topBar.zhihuiNeedMindmap': 'Illustratsioon toetab ainult mõtete kaardistamist',
-  'canvas.topBar.zhihuiSaveFailed':
-    'Kaardi salvestamine ebaõnnestus ja loodud kaarti ei saa avada.',
+  'canvas.topBar.zhihuiSaveFailed': 'Kaardi salvestamine ebaõnnestus ja loodud kaarti ei saa avada.',
   'canvas.topBar.sharedCollab': 'Tehke koostööd',
   'canvas.topBar.teachingDesign': 'MindMate AI',
   'canvas.subtitles.tooltip': 'Reaalajas subtiitrid (mikrofon)',
@@ -804,34 +775,29 @@ export default {
   'canvas.subtitles.listening': 'Kuulamine…',
   'canvas.subtitles.micFailed': 'Mikrofoni ei saa kasutada.',
   'canvas.subtitles.micUnavailable': 'Praegune brauser ei saa mikrofoni kasutada.',
-  'canvas.subtitles.wsError':
-    'Subtiitrite ühendamine ebaõnnestus, kontrollige võrku ja sisselogimise olekut.',
+  'canvas.subtitles.wsError': 'Subtiitrite ühendamine ebaõnnestus, kontrollige võrku ja sisselogimise olekut.',
   'canvas.subtitles.genericError': 'Subtiitrite viga',
   'canvas.translation.tooltip': 'Otsetõlge (mikrofon)',
   'canvas.translation.aria': 'Vahetage reaalajas tõlget',
   'canvas.translation.listening': 'Tõlke kuulamine…',
   'canvas.translation.micFailed': 'Mikrofoni ei saa kasutada.',
   'canvas.translation.micUnavailable': 'Praegune brauser ei saa mikrofoni kasutada.',
-  'canvas.translation.wsError':
-    'Tõlkeühendus ebaõnnestus, kontrollige võrku ja sisselogimise olekut.',
+  'canvas.translation.wsError': 'Tõlkeühendus ebaõnnestus, kontrollige võrku ja sisselogimise olekut.',
   'canvas.translation.genericError': 'Tõlkeviga',
   'canvas.translation.start': 'Alusta tõlkimist',
   'canvas.translation.stop': 'Lõpeta tõlkimine',
   'canvas.topBar.snapshotRecallTooltip': 'Taasta hetktõmmis {n}',
   'canvas.topBar.snapshotRecallTitle': 'Taasta hetktõmmis',
-  'canvas.topBar.snapshotRecallConfirm':
-    'Kas taastada hetktõmmis {n}? Praegused muudatused asendatakse.',
+  'canvas.topBar.snapshotRecallConfirm': 'Kas taastada hetktõmmis {n}? Praegused muudatused asendatakse.',
   'canvas.topBar.snapshotRecallConfirmBtn': 'taastuda',
   'canvas.topBar.snapshotRecallCancelBtn': 'Tühista',
   'canvas.topBar.snapshotRecallHistory': 'Hetktõmmis {n} enne taastamist',
   'canvas.topBar.snapshotRecallFailed': 'Pildi taastamine ebaõnnestus, proovige uuesti',
-  'canvas.topBar.snapshotRecallNoDiagram':
-    'Salvestage ikoon esmalt galeriisse ja seejärel taastage hetktõmmis.',
+  'canvas.topBar.snapshotRecallNoDiagram': 'Salvestage ikoon esmalt galeriisse ja seejärel taastage hetktõmmis.',
   'canvas.topBar.snapshotRecallNoType': 'Ikoonitüüp pole veel valmis, proovige hiljem uuesti.',
   'canvas.topBar.snapshotDeleted': 'Kustutatud hetktõmmis {n}',
   'canvas.topBar.snapshotDeleteFailed': 'Pildi kustutamine ebaõnnestus, proovige uuesti',
-  'canvas.topBar.snapshotBadgeTooltip':
-    'Klõpsake hetktõmmise taastamiseks {n} · Kustutamiseks Ctrl+klõpsake',
+  'canvas.topBar.snapshotBadgeTooltip': 'Klõpsake hetktõmmise taastamiseks {n} · Kustutamiseks Ctrl+klõpsake',
   'canvas.topBar.snapshotRecallingTooltip': 'Hetketõmmise taastamine {n}…',
   'canvas.zoomControls.exitFullscreen': 'Välju täisekraanilt',
   'canvas.zoomControls.fitCanvas': 'Kohandage lõuendiga',
@@ -885,8 +851,7 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'haru',
   'canvas.mindMapSlideOverlay.region': 'Slaidiseansi juhtimine',
   'canvas.mindMapSlideOverlay.progress': 'Slaidi edenemine, hüppamiseks klõpsake',
-  'canvas.mindMapSlideOverlay.shortcuts':
-    'Klõpsake lõuendil või vajutage klahvi Tühik/→ Järgmine leht · ← Eelmine leht · Avaleht/Lõpe kodu/lõpuleht · Slaidiseansist väljumiseks Esc',
+  'canvas.mindMapSlideOverlay.shortcuts': 'Klõpsake lõuendil või vajutage klahvi Tühik/→ Järgmine leht · ← Eelmine leht · Avaleht/Lõpe kodu/lõpuleht · Slaidiseansist väljumiseks Esc',
   'canvas.mindMapSlideOverlay.exit': 'Välju slaidiseansist',
   'canvas.mindMapSlideOverlay.collapse': 'Ahenda juhtriba',
   'canvas.mindMapSlideOverlay.expand': 'Laiendage juhtriba',
@@ -899,20 +864,15 @@ export default {
   'canvasPage.collaborationFooterOwner': 'Veebikoostöö ettevõttega {username}',
   'canvasPage.collaborationFooterOwnerDiagram': 'Sünergiaikoon „{diagramTitle}” {username} jaoks',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」Võrgukoostöö',
-  'canvasPage.collaborationFooterSchool':
-    'Ülikoolilinnas on käimas koostöö – kolleegid saavad liituda vestlusloendist.',
-  'canvasPage.collaborationFooterSchoolDiagram':
-    'Ülikoolilinnaku koostöö "{diagramTitle}" on pooleli - kolleegid saavad liituda vestlusloendist.',
-  'canvasPage.collabRoomIdleEnding':
-    'Ikoonide koostöö lõppeb automaatselt pärast umbes {seconds} sekundit jõudeolekut – ikoonide muutmine võib viibida',
+  'canvasPage.collaborationFooterSchool': 'Ülikoolilinnas on käimas koostöö – kolleegid saavad liituda vestlusloendist.',
+  'canvasPage.collaborationFooterSchoolDiagram': 'Ülikoolilinnaku koostöö "{diagramTitle}" on pooleli - kolleegid saavad liituda vestlusloendist.',
+  'canvasPage.collabRoomIdleEnding': 'Ikoonide koostöö lõppeb automaatselt pärast umbes {seconds} sekundit jõudeolekut – ikoonide muutmine võib viibida',
   'conceptMap.focus.noResult': 'Tulemusi pole',
   'conceptMap.focus.validationRequestFailed': 'Kinnitustaotlus ebaõnnestus',
   'diagram.aiGenerating': 'AI...',
   'diagram.alternativeDimensions.braceTitle': 'Selle teema muud võimalikud mõõtmed:',
-  'diagram.alternativeDimensions.bridgeAnalogiesTitle':
-    'Muud võimalikud analoogid selle teema jaoks:',
-  'diagram.alternativeDimensions.treeMapTitle':
-    'Selle teema muud võimalikud klassifitseerimisdimensioonid:',
+  'diagram.alternativeDimensions.bridgeAnalogiesTitle': 'Muud võimalikud analoogid selle teema jaoks:',
+  'diagram.alternativeDimensions.treeMapTitle': 'Selle teema muud võimalikud klassifitseerimisdimensioonid:',
   'diagram.bridgeMap.alternativesEmpty': '[Alternatiivsed suhted kuvatakse siin]',
   'diagram.conceptMap.focusQuestionPrefix': 'Keskenduvad küsimused:',
   'diagram.conceptMap.focusQuestionSuffix': 'Palun sisestage',
@@ -962,45 +922,31 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'Ahenda tööriistariba',
   'canvas.mindMapSideToolbar.outline': 'hierarhiline ülevaade',
   'canvas.mindMapSideToolbar.waterfall': 'AI ajurünnak',
-  'canvas.mindMapWaterfall.panelHint':
-    'Valige sõlm harusoovituste genereerimiseks ja lohistage need lisamiseks lõuendile.',
-  'canvas.mindMapWaterfall.emptyHint':
-    'Soovitusi veel pole, valige kõigepealt lõuendil olev sõlm või klõpsake uuesti loomiseks.',
-  'canvas.mindMapWaterfall.dragHint':
-    'Klõpsake multivalimist ja lohistage see lisamiseks kaardi sõlme; lohistage see tühjale kohale, et lisada see esimese taseme haruna.',
+  'canvas.mindMapWaterfall.panelHint': 'Valige sõlm harusoovituste genereerimiseks ja lohistage need lisamiseks lõuendile.',
+  'canvas.mindMapWaterfall.emptyHint': 'Soovitusi veel pole, valige kõigepealt lõuendil olev sõlm või klõpsake uuesti loomiseks.',
+  'canvas.mindMapWaterfall.dragHint': 'Klõpsake multivalimist ja lohistage see lisamiseks kaardi sõlme; lohistage see tühjale kohale, et lisada see esimese taseme haruna.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'Lohistage tehisintellekti ajurünnaku sõlmed',
-  'canvas.mindMapOneSentence.intro':
-    'Sisestage teema või kirjeldage struktuurinõudeid, nagu harude arv, klassifitseerimismõõtmed, sammud jne.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder':
-    'Näiteks: Pekingi kolmepäevane reisiplaan, neli haru: riided, toit, majutus ja transport',
+  'canvas.mindMapOneSentence.intro': 'Sisestage teema või kirjeldage struktuurinõudeid, nagu harude arv, klassifitseerimismõõtmed, sammud jne.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder': 'Näiteks: Pekingi kolmepäevane reisiplaan, neli haru: riided, toit, majutus ja transport',
   'canvas.mindMapOneSentence.examplesTitle': 'Soovitatav inspiratsioon',
   'canvas.mindMapOneSentence.generateButton': 'Alusta genereerimist',
-  'canvas.mindMapOneSentence.example1':
-    'Pekingi kolmepäevane reisiplaan, neli haru: riided, toit, majutus ja transport',
-  'canvas.mindMapOneSentence.example2':
-    'Kasutage SWOT-i, et analüüsida "uue toote turuletoomist": tugevusi, nõrkusi, võimalusi, ohte',
-  'canvas.mindMapOneSentence.example3':
-    'Algkooli loodusteaduste tund "Vee kolm olekumuutust", lihtne keel, mitte rohkem kui 6 sõna taseme kohta',
+  'canvas.mindMapOneSentence.example1': 'Pekingi kolmepäevane reisiplaan, neli haru: riided, toit, majutus ja transport',
+  'canvas.mindMapOneSentence.example2': 'Kasutage SWOT-i, et analüüsida "uue toote turuletoomist": tugevusi, nõrkusi, võimalusi, ohte',
+  'canvas.mindMapOneSentence.example3': 'Algkooli loodusteaduste tund "Vee kolm olekumuutust", lihtne keel, mitte rohkem kui 6 sõna taseme kohta',
   'canvas.mindMapOneSentence.suggestion.add_node': 'Lisage Hiina filiaal',
   'canvas.mindMapOneSentence.suggestion.update_node': 'Muutke joogianalüüs joogianalüüsiks',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'Vaheta 2.1 rohelise tee vastu',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint':
-    'Pärast numbri aktiveerimist võite öelda "Change 2.1 to..." "Change the 2nd to..."',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'Pärast numbri aktiveerimist võite öelda "Change 2.1 to..." "Change the 2nd to..."',
   'canvas.mindMapOneSentence.suggestion.update_center': 'Teema muudetakse teeks',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'Kustuta jookide analüüsi haru',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'Täitke Hiina haru',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'Aidake mul kaarti täita',
-  'canvas.mindMapOneSentence.suggestion.set_content_level':
-    'Muutke erialaseks sisuks üldine, põhikool, keskkool, keskkool, kolledž, täiskasvanu või ekspert',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
-    'Professionaalne sisu muudeti {level}',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
-    'Seitsmes tase on kooskõlas allosas oleva "Professionaalse sisuga".',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
-    'Lubage numbrid, hiina keel, ringid, tähed või peatükinumbrid',
+  'canvas.mindMapOneSentence.suggestion.set_content_level': 'Muutke erialaseks sisuks üldine, põhikool, keskkool, keskkool, kolledž, täiskasvanu või ekspert',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'Professionaalne sisu muudeti {level}',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'Seitsmes tase on kooskõlas allosas oleva "Professionaalse sisuga".',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'Lubage numbrid, hiina keel, ringid, tähed või peatükinumbrid',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'Luba {style} number',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
-    'Võite öelda "luba digitaalne numeratsioon" "lubage hiina numeratsioon".',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'Võite öelda "luba digitaalne numeratsioon" "lubage hiina numeratsioon".',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'number',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'hiina keel',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'ring',
@@ -1010,8 +956,7 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'Varjatud number',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'Selgitage seda Hiina haru',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'Tutvustage seda sõlme',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
-    'Võite öelda "Explain China" ja "Introduce this node"; pärast sõlme valimist võite öelda ka "Tutvusta seda".',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'Võite öelda "Explain China" ja "Introduce this node"; pärast sõlme valimist võite öelda ka "Tutvusta seda".',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Sõlme kasutusjuhend',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'Ahenda sõlme tööjuhend',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'nime järgi',
@@ -1022,81 +967,51 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'Häälsisend',
   'canvas.mindMapOneSentence.photoButton': 'Laadi pilte üles',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 Fotod',
-  'canvas.mindMapOneSentence.photoNeedsDiagram':
-    'Salvestage ikoon enne pildi üleslaadimist galeriisse.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram': 'Salvestage ikoon enne pildi üleslaadimist galeriisse.',
   'canvas.mindMapOneSentence.photoInvalidType': 'Valige JPG-, PNG- või WebP-pilt.',
   'canvas.mindMapOneSentence.photoTooLarge': 'Pilt on liiga suur, maksimaalselt 10 MB.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'mõttekaart',
-  'canvas.mindMapOneSentence.photoHanddrawnReply':
-    'Tuvastati käsitsi joonistatud mõttekaart "{topic}". Ümberehitatud lõuendiks, struktuuri kontuur salvestati dokumendi kokkuvõttesse.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
-    'Tuvastati käsitsi joonistatud mõttekaart "{topic}". Ümberehitatud algsel lõuendil, struktuuri kontuur salvestati dokumendi kokkuvõttesse. Galerii sünkroonimine pole lõppenud, palun salvestage või proovige uuesti.',
-  'canvas.mindMapOneSentence.photoOcrReply':
-    'Tunnustatud pildi tekst:\n{excerpt}\n\nTäistekst on salvestatud dokumendi kokkuvõttesse.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply': 'Tuvastati käsitsi joonistatud mõttekaart "{topic}". Ümberehitatud lõuendiks, struktuuri kontuur salvestati dokumendi kokkuvõttesse.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'Tuvastati käsitsi joonistatud mõttekaart "{topic}". Ümberehitatud algsel lõuendil, struktuuri kontuur salvestati dokumendi kokkuvõttesse. Galerii sünkroonimine pole lõppenud, palun salvestage või proovige uuesti.',
+  'canvas.mindMapOneSentence.photoOcrReply': 'Tunnustatud pildi tekst:\n{excerpt}\n\nTäistekst on salvestatud dokumendi kokkuvõttesse.',
   'canvas.mindMapOneSentence.photoFailed': 'Pilti ei saa töödelda.',
   'canvas.mindMapOneSentence.micDenied': 'Mikrofon pole saadaval, kontrollige brauseri õigusi',
   'canvas.mindMapOneSentence.ttsToggle': 'Ettelugemise lüliti',
-  'canvas.mindMapOneSentence.kittyWelcome':
-    'Tere, öelge mulle, millist mõttediagrammi soovite joonistada, või lubage mul aidata teil seda hiljem muuta.',
+  'canvas.mindMapOneSentence.kittyWelcome': 'Tere, öelge mulle, millist mõttediagrammi soovite joonistada, või lubage mul aidata teil seda hiljem muuta.',
   'canvas.mindMapOneSentence.switchDiagramType': 'OK, lülitumine {type}-le…',
   'canvas.mindMapOneSentence.kittyGenerating': 'OK, kaardi genereerimine...',
-  'canvas.mindMapOneSentence.kittyGenerateDone':
-    'Kaart on loodud. Haru või sõlme muutmiseks jätkake tippimist.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed':
-    'Kaardi loomine ebaõnnestus, proovige uuesti või kohandage kirjeldust.',
-  'canvas.mindMapOneSentence.kittyEditFailed':
-    'Muudatust ei saa lõpule viia, proovige uuesti mõne teise sõnaga.',
-  'canvas.mindMapOneSentence.kittyEditStale':
-    'See muudatus ei jõustunud lõuendil (see võib olla aegunud või muudatusi ei ole), proovige uuesti.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
-    'Lõuendil ei õnnestunud seda muudatust kinnitada ja kaart on jäänud samaks.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed':
-    'Kohalikku faili on muudetud, kuid sünkroonimine ebaõnnestus. Proovige hiljem uuesti.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed':
-    'Lõuendi sünkroonimine ebaõnnestus, proovige hiljem uuesti.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
-    'Lõuendi sünkroonimine ebaõnnestus ({detail}), proovige hiljem uuesti.',
-  'canvas.mindMapOneSentence.kittyEditBusy':
-    'Kaarti genereeritakse, oodake enne muudatuste tegemist, kuni see on valmis.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued':
-    'Päringu {models} tulemusi genereeritakse endiselt ja teie taotlus täidetakse pärast lõpetamist automaatselt.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
-    'Teiste mudelite tulemused alles genereeritakse ja teie taotlus täidetakse pärast täitmist automaatselt.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming':
-    'Teised mudelid on valminud ja jätkavad teie soovi täitmist...',
+  'canvas.mindMapOneSentence.kittyGenerateDone': 'Kaart on loodud. Haru või sõlme muutmiseks jätkake tippimist.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed': 'Kaardi loomine ebaõnnestus, proovige uuesti või kohandage kirjeldust.',
+  'canvas.mindMapOneSentence.kittyEditFailed': 'Muudatust ei saa lõpule viia, proovige uuesti mõne teise sõnaga.',
+  'canvas.mindMapOneSentence.kittyEditStale': 'See muudatus ei jõustunud lõuendil (see võib olla aegunud või muudatusi ei ole), proovige uuesti.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Lõuendil ei õnnestunud seda muudatust kinnitada ja kaart on jäänud samaks.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'Kohalikku faili on muudetud, kuid sünkroonimine ebaõnnestus. Proovige hiljem uuesti.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Lõuendi sünkroonimine ebaõnnestus, proovige hiljem uuesti.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'Lõuendi sünkroonimine ebaõnnestus ({detail}), proovige hiljem uuesti.',
+  'canvas.mindMapOneSentence.kittyEditBusy': 'Kaarti genereeritakse, oodake enne muudatuste tegemist, kuni see on valmis.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued': 'Päringu {models} tulemusi genereeritakse endiselt ja teie taotlus täidetakse pärast lõpetamist automaatselt.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'Teiste mudelite tulemused alles genereeritakse ja teie taotlus täidetakse pärast täitmist automaatselt.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'Teised mudelid on valminud ja jätkavad teie soovi täitmist...',
   'canvas.mindMapOneSentence.requestQueued': 'Järjekorras',
   'canvas.mindMapOneSentence.requestFailed': 'Lõpetamata',
   'canvas.mindMapOneSentence.kittyEditAccessDenied': 'Teil pole praegu luba seda kaarti muuta.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision':
-    'Kaarti on just värskendatud ja see muudatus on aegunud. Palun teatage oma muudatus uuesti.',
-  'canvas.mindMapOneSentence.kittyEditTimeout':
-    'See muudatus on aegunud ja kaarti ei pruugita värskendada. Palun proovi uuesti.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner':
-    'Redigeeritavat lõuendit ei leitud praegu. Veenduge, et lõuend on avatud, ja proovige uuesti.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed':
-    'Vabandust, sõlme ei saanud lisada. Kinnitage nimi ja proovige uuesti.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
-    'Kahjuks ei saa sõlme muuta. Kinnitage nimi ja proovige uuesti.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed':
-    'Kahjuks ei saanud teemat uuendada. Palun proovi uuesti.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
-    'Vabandust, sõlme ei saanud kustutada. Kinnitage nimi ja proovige uuesti.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
-    'Kahjuks ei ole selle haru jaoks automaatset lõpetamist. Võite uuesti öelda "automaatne täitmine".',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'Kaarti on just värskendatud ja see muudatus on aegunud. Palun teatage oma muudatus uuesti.',
+  'canvas.mindMapOneSentence.kittyEditTimeout': 'See muudatus on aegunud ja kaarti ei pruugita värskendada. Palun proovi uuesti.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner': 'Redigeeritavat lõuendit ei leitud praegu. Veenduge, et lõuend on avatud, ja proovige uuesti.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed': 'Vabandust, sõlme ei saanud lisada. Kinnitage nimi ja proovige uuesti.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'Kahjuks ei saa sõlme muuta. Kinnitage nimi ja proovige uuesti.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'Kahjuks ei saanud teemat uuendada. Palun proovi uuesti.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'Vabandust, sõlme ei saanud kustutada. Kinnitage nimi ja proovige uuesti.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'Kahjuks ei ole selle haru jaoks automaatset lõpetamist. Võite uuesti öelda "automaatne täitmine".',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'See haru on valmis.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'Need harud on valminud.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
-    'Mõned filiaalid on lõpetatud, teised aga mitte. Võite uuesti öelda "automaatne täitmine".',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'Mõned filiaalid on lõpetatud, teised aga mitte. Võite uuesti öelda "automaatne täitmine".',
   'canvas.mindMapOneSentence.kittyWorking': 'OK, töötlemine...',
-  'canvas.mindMapOneSentence.kittyUnavailable':
-    'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
-  'canvas.mindMapOneSentence.kittyConnectFailed':
-    'Lõuendiga Kitty ei saa praegu ühendust luua. Veenduge, et kaart on arvutis avatud, ja proovige uuesti.',
+  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
+  'canvas.mindMapOneSentence.kittyConnectFailed': 'Lõuendiga Kitty ei saa praegu ühendust luua. Veenduge, et kaart on arvutis avatud, ja proovige uuesti.',
   'canvas.mindMapOneSentence.clarifyChoices': 'Palun valige üks',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
-    'Mobiiltelefon Kitty tuvastati ja loob selle pildiga ühendust. Mobiiltelefoni rääkimiseks või tippimiseks vajutage ja hoidke all. Tippimine arvutis on peatatud.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint':
-    'Kitty avas oma mobiiltelefonis teise kaardi. Sünkroonige see oma telefonis või avage kaart siin.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Mobiiltelefon Kitty tuvastati ja loob selle pildiga ühendust. Mobiiltelefoni rääkimiseks või tippimiseks vajutage ja hoidke all. Tippimine arvutis on peatatud.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Kitty avas oma mobiiltelefonis teise kaardi. Sünkroonige see oma telefonis või avage kaart siin.',
   'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'Sisestage oma telefonis Kitty…',
   'canvas.mindMapNodeExplain.titleFallback': 'Sõlme selgitus',
   'canvas.mindMapNodeExplain.requestFailed': 'Ei saa hetkel seletada, proovige hiljem uuesti.',
@@ -1116,50 +1031,38 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'Vestluse ajalugu',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'Faili üleslaadimine',
   'canvas.mindMapDocumentSummary.tabPaste': 'Teksti kleepimine',
-  'canvas.mindMapDocumentSummary.pasteHintLite':
-    'Kleepige paberid, märkmed või koosoleku protokollid ning me täpsustame struktuuri ja koostame mõttekaardi.',
+  'canvas.mindMapDocumentSummary.pasteHintLite': 'Kleepige paberid, märkmed või koosoleku protokollid ning me täpsustame struktuuri ja koostame mõttekaardi.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'Vestluse ajalugu',
-  'canvas.mindMapDocumentSummary.intro':
-    'Põhipunktide täpsustamine ja täpsemate mõttekaartide loomine',
+  'canvas.mindMapDocumentSummary.intro': 'Põhipunktide täpsustamine ja täpsemate mõttekaartide loomine',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'Klõpsake faili üleslaadimiseks',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint':
-    'Toetab PDF-i, Wordi, PPT-d, Excelit, teksti, pilte, heli; säilitatakse ainult ekstraheeritud Markdown',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'Toetab PDF-i, Wordi, PPT-d, Excelit, teksti, pilte, heli; säilitatakse ainult ekstraheeritud Markdown',
   'canvas.mindMapDocumentSummary.invalidFileType': 'Seda failitüüpi ei toetata',
   'canvas.mindMapDocumentSummary.saveContent': 'Salvestage sisu',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Haara ja salvesta',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'Veebisisu roomamine...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite':
-    'Kleepige avaliku veebilehe link ja me anname endast parima, et teksti roomata ja see Markdownina salvestada.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
-    "Lingi otse kleepimisel roomab server läbi ja teie sisselogimise olekut ei saa kasutada. Mõningaid sisselogimist või lubasid nõudvaid lehti ei pruugita täielikult jäädvustada. Täieliku veebilehe hetktõmmise saamiseks kasutage Chrome'i laiendust.",
-  'canvas.mindMapDocumentSummary.webChromeExtensionLink': "Laadige alla Chrome'i laiendus",
+  'canvas.mindMapDocumentSummary.webLinkHintLite': 'Kleepige avaliku veebilehe link ja me anname endast parima, et teksti roomata ja see Markdownina salvestada.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'Lingi otse kleepimisel roomab server läbi ja teie sisselogimise olekut ei saa kasutada. Mõningaid sisselogimist või lubasid nõudvaid lehti ei pruugita täielikult jäädvustada. Täieliku veebilehe hetktõmmise saamiseks kasutage Chrome\'i laiendust.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Laadige alla Chrome\'i laiendus',
   'canvas.mindMapDocumentSummary.statusExtracting': 'Ekstraheerimine…',
   'canvas.mindMapDocumentSummary.stageStarting': 'Ettevalmistamisel…',
-  'canvas.mindMapDocumentSummary.stageConverting': "Office'i pärandfailide teisendamine…",
+  'canvas.mindMapDocumentSummary.stageConverting': 'Office\'i pärandfailide teisendamine…',
   'canvas.mindMapDocumentSummary.stageExtracting': 'Teksti ekstraktimine...',
   'canvas.mindMapDocumentSummary.stageOcr': 'Pildi teksti tuvastamine...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'Heli transkribeerimine…',
   'canvas.mindMapDocumentSummary.stageStoring': 'Ekstraheerimistulemuste salvestamine…',
-  'canvas.mindMapDocumentSummary.replaceSourceHint':
-    'Uuesti üleslaadimine asendab selle pildi praeguse ainsa allika',
+  'canvas.mindMapDocumentSummary.replaceSourceHint': 'Uuesti üleslaadimine asendab selle pildi praeguse ainsa allika',
   'canvas.mindMapDocumentSummary.fromSource': 'Alates {name}',
   'canvas.mindMapDocumentSummary.deleteSource': 'Eemalda allikas',
-  'canvas.mindMapDocumentSummary.sourceDeleted':
-    'Allikas on kustutatud ja seda saab uuesti üles laadida',
+  'canvas.mindMapDocumentSummary.sourceDeleted': 'Allikas on kustutatud ja seda saab uuesti üles laadida',
   'canvas.mindMapDocumentSummary.extractStarted': 'Sisu ekstraktimine...',
   'canvas.mindMapDocumentSummary.extractFailed': 'Sellest failist ei saa teksti ekstraktida',
-  'canvas.mindMapDocumentSummary.sourceBoundHint':
-    'Markdown on valmis. Mõttekaarte saab luua või allika kustutada ja uuesti üles laadida.',
-  'canvas.mindMapDocumentSummary.deleteToRetry':
-    'Enne veebilingi uuesti üleslaadimist, kleepimist või kleepimist kustutage see allikas.',
-  'canvas.mindMapDocumentSummary.chatIntroLite':
-    'Laadige alla faililugemistööriist, sisestage sidumiskood ja saatke sellele diagrammile WeChati või DingTalki vestluste ajalugu.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown on valmis. Mõttekaarte saab luua või allika kustutada ja uuesti üles laadida.',
+  'canvas.mindMapDocumentSummary.deleteToRetry': 'Enne veebilingi uuesti üleslaadimist, kleepimist või kleepimist kustutage see allikas.',
+  'canvas.mindMapDocumentSummary.chatIntroLite': 'Laadige alla faililugemistööriist, sisestage sidumiskood ja saatke sellele diagrammile WeChati või DingTalki vestluste ajalugu.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'Vestlusajalugu on vastu võetud',
-  'canvas.mindMapDocumentSummary.chatDoneLite':
-    'Vestlusajalugu on salvestatud ja selle saab luua klõpsates',
+  'canvas.mindMapDocumentSummary.chatDoneLite': 'Vestlusajalugu on salvestatud ja selle saab luua klõpsates',
   'canvas.mindMapDocumentSummary.corpusStatus': 'Indekseeritud {completed}/{total} allikat',
-  'canvas.mindMapDocumentSummary.noSources':
-    'Allikat pole veel, lisage see allolevale vahekaardile.',
+  'canvas.mindMapDocumentSummary.noSources': 'Allikat pole veel, lisage see allolevale vahekaardile.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'Ühtegi andmebaasi pole veel loodud',
   'canvas.mindMapDocumentSummary.addSource': 'lisa allikas',
   'canvas.mindMapDocumentSummary.addToCorpus': 'Lisa andmebaasi',
@@ -1168,64 +1071,44 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Indekseerimine…',
   'canvas.mindMapDocumentSummary.statusFailed': 'ebaõnnestuda',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Teadmusruum pole lubatud',
-  'canvas.mindMapDocumentSummary.featureDisabledHint':
-    'Kui funktsioon Knowledge Space on lubatud, on dokumentide kokkuvõtted saadaval.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint':
-    'Paketiga seostamiseks ja RAG-i toomise lubamiseks salvestage diagramm esmalt.',
-  'canvas.mindMapDocumentSummary.chatIntro':
-    'Laadige alla failide lugemise tööriist, sisestage allpool sidumiskood ja saatke sellesse andmebaasi WeChati või DingTalki vestluskirjed.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint': 'Kui funktsioon Knowledge Space on lubatud, on dokumentide kokkuvõtted saadaval.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint': 'Paketiga seostamiseks ja RAG-i toomise lubamiseks salvestage diagramm esmalt.',
+  'canvas.mindMapDocumentSummary.chatIntro': 'Laadige alla failide lugemise tööriist, sisestage allpool sidumiskood ja saatke sellesse andmebaasi WeChati või DingTalki vestluskirjed.',
   'canvas.mindMapDocumentSummary.pairingCode': 'sidumiskood',
   'canvas.mindMapDocumentSummary.startPairingCode': 'Hankige sidumiskood',
   'canvas.mindMapDocumentSummary.pairingExpires': 'Kehtib {minutes} minuti jooksul',
   'canvas.mindMapDocumentSummary.downloadReader': 'Laadige alla faililugemistööriist (Windows)',
   'canvas.mindMapDocumentSummary.chatWaiting': 'Üleslaadimise ootel…',
-  'canvas.mindMapDocumentSummary.chatReceived':
-    'Vestluste ajalugu on vastu võetud ja andmebaasi lisatud',
+  'canvas.mindMapDocumentSummary.chatReceived': 'Vestluste ajalugu on vastu võetud ja andmebaasi lisatud',
   'canvas.mindMapDocumentSummary.chatIndexing': 'Vestlusajaloo indekseerimine...',
   'canvas.mindMapDocumentSummary.chatDone': 'Vestluste ajalugu on andmebaasi lisatud',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed':
-    'Üleslaadimine või indekseerimine ebaõnnestus, värskendage sidumiskoodi ja proovige uuesti',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'Üleslaadimine või indekseerimine ebaõnnestus, värskendage sidumiskoodi ja proovige uuesti',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'Sidumiskoodi ei saa luua',
-  'canvas.mindMapDocumentSummary.chatExpired':
-    'Sidumiskood on aegunud, uue koodi saamiseks värskendage',
+  'canvas.mindMapDocumentSummary.chatExpired': 'Sidumiskood on aegunud, uue koodi saamiseks värskendage',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'Värskendage sidumiskoodi',
-  'canvas.mindMapDocumentSummary.sessionStartFailed':
-    'Dokumendi kokkuvõtte seanssi ei saa alustada',
-  'canvas.mindMapDocumentSummary.imageTooLarge':
-    'Pilt on liiga suur, laadige üles fail, mille suurus on 10 MB',
-  'canvas.mindMapDocumentSummary.generateNoCorpus':
-    'Lisage esmalt vähemalt üks allikas ja seejärel klõpsake nuppu Loo',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
-    'Laadige üles, kleepige või roomake esmalt veebisisu ja seejärel klõpsake nuppu Loo',
+  'canvas.mindMapDocumentSummary.sessionStartFailed': 'Dokumendi kokkuvõtte seanssi ei saa alustada',
+  'canvas.mindMapDocumentSummary.imageTooLarge': 'Pilt on liiga suur, laadige üles fail, mille suurus on 10 MB',
+  'canvas.mindMapDocumentSummary.generateNoCorpus': 'Lisage esmalt vähemalt üks allikas ja seejärel klõpsake nuppu Loo',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'Laadige üles, kleepige või roomake esmalt veebisisu ja seejärel klõpsake nuppu Loo',
   'canvas.mindMapDocumentSummary.collabDisabled': 'Pole reaalajas koostöö ajal saadaval',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'Allikas on andmebaasi lisatud',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite':
-    'Sisu on salvestatud, mõttekaardi loomiseks võite klõpsata',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'Sisu on salvestatud, mõttekaardi loomiseks võite klõpsata',
   'canvas.mindMapDocumentSummary.ingestFailed': 'Allika lisamine ebaõnnestus',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'Kohalik dokumentatsioon:',
-  'canvas.mindMapDocumentSummary.uploadDocHint':
-    'Klõpsake Wordi või PDF-dokumentide üleslaadimiseks',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint':
-    'Sõelume automaatselt dokumendi sisu ja täpsustame struktuuri',
+  'canvas.mindMapDocumentSummary.uploadDocHint': 'Klõpsake Wordi või PDF-dokumentide üleslaadimiseks',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'Sõelume automaatselt dokumendi sisu ja täpsustame struktuuri',
   'canvas.mindMapDocumentSummary.pasteLabel': 'Või kleepige mis tahes pikk tekstimärkus otse:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder':
-    'Siia saab vabalt kleepida essee fragmente, lugemiskokkuvõtteid, töövestlusprotokolle, nõuete dokumente jms. Sorteerime selle teie jaoks kiht-kihi haaval välja!',
+  'canvas.mindMapDocumentSummary.pastePlaceholder': 'Siia saab vabalt kleepida essee fragmente, lugemiskokkuvõtteid, töövestlusprotokolle, nõuete dokumente jms. Sorteerime selle teie jaoks kiht-kihi haaval välja!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'Laadi pilte üles:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'Klõpsake JPG- ja PNG-piltide üleslaadimiseks',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint':
-    'Käsitsi joonistatud mõttekaardid rekonstrueeritakse automaatselt lõuendile; tavalised pildid eraldavad teksti.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
-    'Käsitsi joonistatud mõttekaardid on tuvastatud ja lõuendiks rekonstrueeritud',
-  'canvas.mindMapDocumentSummary.visionProgressDetecting':
-    'Käsitsi joonistatud mõttekaartide äratundmine...',
-  'canvas.mindMapDocumentSummary.imageOcrHint':
-    'Toetab teksti sisaldavaid pilte, nagu märkmete ekraanipildid, tahvlifotod ja skannitud dokumendid.',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'Käsitsi joonistatud mõttekaardid rekonstrueeritakse automaatselt lõuendile; tavalised pildid eraldavad teksti.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'Käsitsi joonistatud mõttekaardid on tuvastatud ja lõuendiks rekonstrueeritud',
+  'canvas.mindMapDocumentSummary.visionProgressDetecting': 'Käsitsi joonistatud mõttekaartide äratundmine...',
+  'canvas.mindMapDocumentSummary.imageOcrHint': 'Toetab teksti sisaldavaid pilte, nagu märkmete ekraanipildid, tahvlifotod ja skannitud dokumendid.',
   'canvas.mindMapDocumentSummary.removeImage': 'Eemalda pilt',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'Veebi link:',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
-    'Kleepige link artiklile, ajaveebi või uudiste lehele',
-  'canvas.mindMapDocumentSummary.webLinkHint':
-    'Indekseerime veebilehe teksti ja lisame selle indekseerimiseks andmebaasi.',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'Kleepige link artiklile, ajaveebi või uudiste lehele',
+  'canvas.mindMapDocumentSummary.webLinkHint': 'Indekseerime veebilehe teksti ja lisame selle indekseerimiseks andmebaasi.',
   'canvas.mindMapDocumentSummary.generateButton': 'Loo mõttekaarte',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Mõttekaart on loodud',
   'canvas.mindMapDocumentSummary.generateFailed': 'Loomine ebaõnnestus, proovige hiljem uuesti',
@@ -1234,55 +1117,40 @@ export default {
   'canvas.mindMapDocumentSummary.emptyUrl': 'Palun sisesta veebilink',
   'canvas.mindMapDocumentSummary.invalidDocType': 'Toetab ainult Wordi (.docx) ja PDF-faile',
   'canvas.mindMapDocumentSummary.invalidImageType': 'Toetab ainult JPG- ja PNG-pilte',
-  'canvas.mindMapDocumentSummary.docTooLarge':
-    'Dokument on liiga suur, laadige üles fail, mille suurus on 20 MB',
-  'canvas.mindMapDocumentSummary.pasteTooLong':
-    'Kleebitud tekst ületab mudeli sisestuspiirangut (umbes 900 000 tähemärki), lühendage seda ja proovige uuesti.',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel':
-    'Ekstraheeritud tekst ületab mudeli sisestuspiirangu (umbes 900 000 tähemärki / qwen3.6-flash 991K märgid), kasutage lühemat dokumenti.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel':
-    'Sellest failist ekstraheeritud tekst on liiga pikk ja seda ei saa mudelile saata. Palun laadige üles lühem dokument (ekstraktiga umbes 900 000 tähemärki)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared':
-    'Salvestatud väljavõte oli puudu või salvestusruumiga sünkroonist väljas ja see on automaatselt tühjendatud. Laadige dokument uuesti üles või kleepige.',
-  'canvas.mindMapDocumentSummary.contentFiltered':
-    'Sisu ei läbinud turvaülevaatust, muutke teksti ja proovige uuesti.',
+  'canvas.mindMapDocumentSummary.docTooLarge': 'Dokument on liiga suur, laadige üles fail, mille suurus on 20 MB',
+  'canvas.mindMapDocumentSummary.pasteTooLong': 'Kleebitud tekst ületab mudeli sisestuspiirangut (umbes 900 000 tähemärki), lühendage seda ja proovige uuesti.',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'Ekstraheeritud tekst ületab mudeli sisestuspiirangu (umbes 900 000 tähemärki / qwen3.6-flash 991K märgid), kasutage lühemat dokumenti.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'Sellest failist ekstraheeritud tekst on liiga pikk ja seda ei saa mudelile saata. Palun laadige üles lühem dokument (ekstraktiga umbes 900 000 tähemärki)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared': 'Salvestatud väljavõte oli puudu või salvestusruumiga sünkroonist väljas ja see on automaatselt tühjendatud. Laadige dokument uuesti üles või kleepige.',
+  'canvas.mindMapDocumentSummary.contentFiltered': 'Sisu ei läbinud turvaülevaatust, muutke teksti ja proovige uuesti.',
   'canvas.mindMapSideToolbar.learningSheet': 'Õõnesklambri skeem',
   'canvas.mobile.learningSheet': 'õppeleht',
-  'canvas.mobile.learningSheetCustomDesc':
-    'Klõpsake sõlmel selle õõnestamiseks ja klõpsake uuesti selle taastamiseks.',
+  'canvas.mobile.learningSheetCustomDesc': 'Klõpsake sõlmel selle õõnestamiseks ja klõpsake uuesti selle taastamiseks.',
   'canvas.mindMapSideToolbar.oneSentence': 'Vestluse modifikatsioon',
   'canvas.mindMapSideToolbar.mindClassroom': 'Mõtlev loengusaal',
   'canvas.mindClassroom.title': 'Mõtlev loengusaal',
-  'canvas.mindClassroom.intro':
-    'Selgitage kaardil: saate valida lõuendi häälringkäigu või kaheveerulise slaidi selgituse.',
-  'canvas.mindClassroom.lead':
-    'Laske tehisintellekti õpetajal teiega selle mõttekaardi ümber rääkida',
+  'canvas.mindClassroom.intro': 'Selgitage kaardil: saate valida lõuendi häälringkäigu või kaheveerulise slaidi selgituse.',
+  'canvas.mindClassroom.lead': 'Laske tehisintellekti õpetajal teiega selle mõttekaardi ümber rääkida',
   'canvas.mindClassroom.mascotBubble': 'Mõtlev loengusaal on kohal!',
   'canvas.mindClassroom.mascotDismiss': 'Tõmmake põhja',
-  'canvas.mindClassroom.audienceLine':
-    'Praegune vaatajaskond: {level} (alt [Professionaalne sisu])',
+  'canvas.mindClassroom.audienceLine': 'Praegune vaatajaskond: {level} (alt [Professionaalne sisu])',
   'canvas.mindClassroom.start': 'Hakka seletama',
   'canvas.mindClassroom.startComingSoon': 'Coming soon — stay tuned',
-  'canvas.mindClassroom.startPreview':
-    'Valitud "{mastery}" · "{presentation}" · "{tone}" · Vaatajaskond "{audience}". Pärast sisselogimist seadke järjekord loengukonspektide/õppekavade koostamiseks; külastajad kasutavad kohalikke malle.',
+  'canvas.mindClassroom.startPreview': 'Valitud "{mastery}" · "{presentation}" · "{tone}" · Vaatajaskond "{audience}". Pärast sisselogimist seadke järjekord loengukonspektide/õppekavade koostamiseks; külastajad kasutavad kohalikke malle.',
   'canvas.mindClassroom.queue.queued': 'Juba liitunud õpetuste järjekorraga…',
   'canvas.mindClassroom.queue.planning': 'Loengukonspektide/õppekavade koostamine...',
   'canvas.mindClassroom.queue.transcriptBranch': 'Tunniplaanide kirjutamine filiaalile {name}',
-  'canvas.mindClassroom.queue.transcriptRemaining':
-    'Muude tunniplaanide kirjutamine ({done}/{total})',
+  'canvas.mindClassroom.queue.transcriptRemaining': 'Muude tunniplaanide kirjutamine ({done}/{total})',
   'canvas.mindClassroom.queue.transcript': 'Loengukonspektide/tunniplaanide kirjutamine...',
   'canvas.mindClassroom.queue.generating': 'Slaidiseansi genereerimine...',
   'canvas.mindClassroom.queue.loadingVoice': 'Häälte laadimine…',
   'canvas.mindClassroom.queue.ready': 'Saab alustada loengut',
-  'canvas.mindClassroom.queue.readyHint':
-    'Loengukonspektid/tunniplaanid on valmis ja loeng võib alata.',
+  'canvas.mindClassroom.queue.readyHint': 'Loengukonspektid/tunniplaanid on valmis ja loeng võib alata.',
   'canvas.mindClassroom.queue.failed': 'Selgitage ettevalmistamise ebaõnnestumist',
   'canvas.mindClassroom.queue.cancel': 'Tühista järjekord',
   'canvas.mindClassroom.queue.restart': 'Kirjutage tunniplaanid ümber',
-  'canvas.mindClassroom.queue.restartHint':
-    'Taastage loengukonspektid/tunniplaanid praeguste valikutega',
-  'canvas.mindClassroom.queue.guestHint':
-    'Külastajad kasutavad selgitusteks kohalikke malle; peale sisselogimist genereerib mootor loengukonspekte/õppekavasid.',
+  'canvas.mindClassroom.queue.restartHint': 'Taastage loengukonspektid/tunniplaanid praeguste valikutega',
+  'canvas.mindClassroom.queue.guestHint': 'Külastajad kasutavad selgitusteks kohalikke malle; peale sisselogimist genereerib mootor loengukonspekte/õppekavasid.',
   'canvas.mindClassroom.queue.loginRequired': 'Enne selgitamise alustamist logige sisse.',
   'canvas.mindClassroom.queue.preparing': 'Ettevalmistus selgitama...',
   'canvas.mindClassroom.settings.masteryTitle': 'Kui tuttav ma selle pildiga olen',
@@ -1291,20 +1159,15 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'Tunni ettevalmistamine ja õpetamine',
   'canvas.mindClassroom.settings.presentationTitle': 'Kuidas ma tahan, et selgitus esitataks',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Canvas Voice Tour',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
-    'Keskenduge kaardilõuendil olevale heliseletusele, valige põhiharu või sõlm sõlme kaupa.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'Keskenduge kaardilõuendil olevale heliseletusele, valige põhiharu või sõlm sõlme kaupa.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'Slaidi selgitus',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
-    'Tehisintellekt genereerib slaidid, mille võrdluseks on vasakul kaart ja paremal on lehekülje pööramise selgitus.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
-    'Arendamisel, on peagi võrgus',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'Tehisintellekt genereerib slaidid, mille võrdluseks on vasakul kaart ja paremal on lehekülje pööramise selgitus.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'Arendamisel, on peagi võrgus',
   'canvas.mindClassroom.settings.tourScopeTitle': 'Ringkäigu detailsus',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'Põhiharu järgi',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
-    'Esimese astme harusid õpetatakse samm-sammult ja rütm on stabiilsem.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'Esimese astme harusid õpetatakse samm-sammult ja rütm on stabiilsem.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'Sõlm sõlme kaupa',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc':
-    'Minge sügavale igasse sõlme, mis sobib intensiivseks lugemiseks.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'Minge sügavale igasse sõlme, mis sobib intensiivseks lugemiseks.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'Slaidiseansi stiil',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'Universaalsed liugused',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'tahvli aruanne',
@@ -1322,12 +1185,10 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'intensiivne lugemine',
   'canvas.mindClassroom.settings.tone.examples': 'Rikkalikud näited',
   'canvas.mindClassroom.settings.tone.exam_outline': 'Eksami ülevaade',
-  'canvas.mindClassroom.lecture.needDiagram':
-    'Enne selgitamise alustamist looge lõuendile mõttekaart.',
+  'canvas.mindClassroom.lecture.needDiagram': 'Enne selgitamise alustamist looge lõuendile mõttekaart.',
   'canvas.mindClassroom.lecture.emptySteps': 'Praegusel kaardil pole seletatavaid sõlme.',
   'canvas.mindClassroom.lecture.cancelled': 'Õpetuste järjekord on tühistatud.',
-  'canvas.mindClassroom.lecture.queueFailed':
-    'Õpetuse ettevalmistamine ebaõnnestus, proovige hiljem uuesti.',
+  'canvas.mindClassroom.lecture.queueFailed': 'Õpetuse ettevalmistamine ebaõnnestus, proovige hiljem uuesti.',
   'canvas.mindClassroom.lecture.pause': 'paus',
   'canvas.mindClassroom.lecture.resume': 'jätka',
   'canvas.mindClassroom.lecture.prev': 'Eelmine jaotis',
@@ -1337,54 +1198,33 @@ export default {
   'canvas.mindClassroom.lecture.unmute': 'Alusta valjusti lugemist',
   'canvas.mindClassroom.lecture.script.noBranches': 'Mõned punktid',
   'canvas.mindClassroom.lecture.script.leafNode': 'Rohkem üksikasju selle haru kohta veel ei ole.',
-  'canvas.mindClassroom.lecture.script.overview.classroom':
-    'Tere, klassikaaslased. Täna õpime "{topic}" ümber, vastamisi "{audience}" vaatajaskonnaga ja areneme "{mastery}" tempos. Kogu pilt sisaldab peamiselt: {branches}. Vaadake esmalt üldpilti ja seejärel sorteerige see tükkhaaval.',
-  'canvas.mindClassroom.lecture.script.overview.story':
-    'Kõigepealt mõelge loo pealkirjaks "{topic}". "{audience}" silmitsi seistes läheme kogu pildi juurest detailideni: loos on need peatükid-{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue':
-    'Vaatame kõigepealt koos "{topic}". Kui sa oleksid "{audience}", siis milliseid osi märkaksite esimesena? Kogu pilt sisaldab laias laastus: {branches}. Läksime küsimusi esitama ja küsimustele vastama.',
-  'canvas.mindClassroom.lecture.script.overview.socratic':
-    'Ärge kiirustage veel järeldust pähe õppima. "{topic}" silmitsi seistes, miks tasub teie arvates pilti teha? Jälgime "{mastery}" sügavust ja küsime nendelt harudelt: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast':
-    'Heitke kiire pilk "{topic}" ({audience}). Pagasiruum: {branches}. Järgmisena jõudke ükshaaval punkti.',
-  'canvas.mindClassroom.lecture.script.overview.close_read':
-    'Intensiivse lugemise avasõna: teemaks "{topic}". Palun võtke esmalt aru üldisest struktuurist – {branches} – ja seejärel lugege see iga haru juures hoolikalt läbi. Vaatajaskonna seade: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples':
-    'Alusta näitega. Teemat "{topic}" võib vaadelda kui stseeni elust või klassiruumist; tervikpildi harud on nagu erinevad stseenid: {branches}. Publik: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline':
-    'Katsepunktide ülevaade: "{topic}". Salvestage põhipunktid vastavalt kontuurile——{branches}. Raskusaste on joondatud "{audience}" ja rütm on "{mastery}".',
-  'canvas.mindClassroom.lecture.script.branch.classroom':
-    'Filiaal {index}/{total}: vaadake "{title}". Samuti selle all: {children}. Palun vaadake kaardi asukohta, et mõista selle jaotise rolli tervikuna.',
-  'canvas.mindClassroom.lecture.script.branch.story':
-    'Lugu jõuab peatükki {index} "{title}". Ilmus selles peatükis: {children}. Mõelge, kuidas need pildi üldist süžeed edasi arendavad.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue':
-    'Lubage mul küsida teilt järgmist: kui mainite "{title}", siis mida arvate? Diagramm annab: {children}. Võrdleme ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic':
-    'Järelküsimus: miks peab "{title}" olema eraldi haru? Milline on selle seos alapunktiga "{children}"? Palun vastake kõigepealt ise ja seejärel vaadake kaarti ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.overview.classroom': 'Tere, klassikaaslased. Täna õpime "{topic}" ümber, vastamisi "{audience}" vaatajaskonnaga ja areneme "{mastery}" tempos. Kogu pilt sisaldab peamiselt: {branches}. Vaadake esmalt üldpilti ja seejärel sorteerige see tükkhaaval.',
+  'canvas.mindClassroom.lecture.script.overview.story': 'Kõigepealt mõelge loo pealkirjaks "{topic}". "{audience}" silmitsi seistes läheme kogu pildi juurest detailideni: loos on need peatükid-{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue': 'Vaatame kõigepealt koos "{topic}". Kui sa oleksid "{audience}", siis milliseid osi märkaksite esimesena? Kogu pilt sisaldab laias laastus: {branches}. Läksime küsimusi esitama ja küsimustele vastama.',
+  'canvas.mindClassroom.lecture.script.overview.socratic': 'Ärge kiirustage veel järeldust pähe õppima. "{topic}" silmitsi seistes, miks tasub teie arvates pilti teha? Jälgime "{mastery}" sügavust ja küsime nendelt harudelt: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast': 'Heitke kiire pilk "{topic}" ({audience}). Pagasiruum: {branches}. Järgmisena jõudke ükshaaval punkti.',
+  'canvas.mindClassroom.lecture.script.overview.close_read': 'Intensiivse lugemise avasõna: teemaks "{topic}". Palun võtke esmalt aru üldisest struktuurist – {branches} – ja seejärel lugege see iga haru juures hoolikalt läbi. Vaatajaskonna seade: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples': 'Alusta näitega. Teemat "{topic}" võib vaadelda kui stseeni elust või klassiruumist; tervikpildi harud on nagu erinevad stseenid: {branches}. Publik: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'Katsepunktide ülevaade: "{topic}". Salvestage põhipunktid vastavalt kontuurile——{branches}. Raskusaste on joondatud "{audience}" ja rütm on "{mastery}".',
+  'canvas.mindClassroom.lecture.script.branch.classroom': 'Filiaal {index}/{total}: vaadake "{title}". Samuti selle all: {children}. Palun vaadake kaardi asukohta, et mõista selle jaotise rolli tervikuna.',
+  'canvas.mindClassroom.lecture.script.branch.story': 'Lugu jõuab peatükki {index} "{title}". Ilmus selles peatükis: {children}. Mõelge, kuidas need pildi üldist süžeed edasi arendavad.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue': 'Lubage mul küsida teilt järgmist: kui mainite "{title}", siis mida arvate? Diagramm annab: {children}. Võrdleme ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic': 'Järelküsimus: miks peab "{title}" olema eraldi haru? Milline on selle seos alapunktiga "{children}"? Palun vastake kõigepealt ise ja seejärel vaadake kaarti ({index}/{total}).',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read':
-    'Lugege "{title}" intensiivselt. Palun lugege alluvat teavet ükshaaval: {children}. See haru asub lõigus {index}/{total}. Pöörake tähelepanu sõnastusele ja tasemele.',
-  'canvas.mindClassroom.lecture.script.branch.examples':
-    'Tooge näide, mis aitab mõista "{title}": võite mõelda sellest kui konkreetsest stseenist, milles on {children}. Oleme harus {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline':
-    'Katsepunkt {index}/{total}: "{title}". Alluvad punktid: {children}. Ülevaatamisel jätke esmalt pealkiri meelde ja seejärel sisestage üksikasjad.',
-  'canvas.mindClassroom.lecture.script.closing.first_look':
-    'Üldine ülevaade: saime just tuttavaks "{topic}" skeletiga. Soovitatav on skannida kogu pilt uuesti, märkida kaks-kolm punkti, mis on teile veel võõrad, ja järgmisel korral alustada sealt.',
-  'canvas.mindClassroom.lecture.script.closing.review':
-    'Ülevaate järeldus: kas saate raamatu "{topic}" sulgedes peamised punktid ümber jutustada? Kui üks lõik takerdub, minge lihtsalt tagasi kaardil olevale lõigule ja läbige see uuesti.',
-  'canvas.mindClassroom.lecture.script.closing.teach':
-    'Tunni ettevalmistamine ja lõpetamine: "{topic}" õpetamisel "{audience}" saate jälgida kaardi järjestust: avamine - laiendamine - sulgemine. Teatud haru saab jagada ka klassiküsimusteks.',
-  'canvas.mindMapSideToolbar.oneSentenceIntro':
-    'Kasutage teema või muutmisnõuete kirjeldamiseks ühte lauset ning looge ja kohandage kaart nutikalt',
+  'canvas.mindClassroom.lecture.script.branch.close_read': 'Lugege "{title}" intensiivselt. Palun lugege alluvat teavet ükshaaval: {children}. See haru asub lõigus {index}/{total}. Pöörake tähelepanu sõnastusele ja tasemele.',
+  'canvas.mindClassroom.lecture.script.branch.examples': 'Tooge näide, mis aitab mõista "{title}": võite mõelda sellest kui konkreetsest stseenist, milles on {children}. Oleme harus {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'Katsepunkt {index}/{total}: "{title}". Alluvad punktid: {children}. Ülevaatamisel jätke esmalt pealkiri meelde ja seejärel sisestage üksikasjad.',
+  'canvas.mindClassroom.lecture.script.closing.first_look': 'Üldine ülevaade: saime just tuttavaks "{topic}" skeletiga. Soovitatav on skannida kogu pilt uuesti, märkida kaks-kolm punkti, mis on teile veel võõrad, ja järgmisel korral alustada sealt.',
+  'canvas.mindClassroom.lecture.script.closing.review': 'Ülevaate järeldus: kas saate raamatu "{topic}" sulgedes peamised punktid ümber jutustada? Kui üks lõik takerdub, minge lihtsalt tagasi kaardil olevale lõigule ja läbige see uuesti.',
+  'canvas.mindClassroom.lecture.script.closing.teach': 'Tunni ettevalmistamine ja lõpetamine: "{topic}" õpetamisel "{audience}" saate jälgida kaardi järjestust: avamine - laiendamine - sulgemine. Teatud haru saab jagada ka klassiküsimusteks.',
+  'canvas.mindMapSideToolbar.oneSentenceIntro': 'Kasutage teema või muutmisnõuete kirjeldamiseks ühte lauset ning looge ja kohandage kaart nutikalt',
   'canvas.mindMapSideToolbar.documentSummary': 'Dokumendi kokkuvõte',
-  'fileCenter.intro':
-    'Pakett on praeguse diagrammi jaoks korraldatud allikate kogu. Kui lisate faile, märkmeid või veebilehti, lõpetab diagramm nende allikate põhjal automaatselt harud.',
+  'fileCenter.intro': 'Pakett on praeguse diagrammi jaoks korraldatud allikate kogu. Kui lisate faile, märkmeid või veebilehti, lõpetab diagramm nende allikate põhjal automaatselt harud.',
   'fileCenter.defaultPackageName': 'Nimetu andmepakett',
   'fileCenter.packageNameLabel': 'Paketi nimi',
   'fileCenter.createPackage': 'Looge pakett',
   'fileCenter.deletePackage': 'Kustuta pakett',
-  'fileCenter.confirmDeletePackage':
-    'Kas kustutada see pakett ja kõik selle allikad? Seda toimingut ei saa tagasi võtta.',
+  'fileCenter.confirmDeletePackage': 'Kas kustutada see pakett ja kõik selle allikad? Seda toimingut ei saa tagasi võtta.',
   'fileCenter.corpusStatus': 'Indekseeritud {completed}/{total} allikat',
   'fileCenter.noSources': 'Allikat pole veel, palun lisage alla.',
   'fileCenter.addSource': 'lisa allikas',
@@ -1396,8 +1236,7 @@ export default {
   'fileCenter.pastePlaceholder': 'Kleebi allikaks märkmed või tekst…',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
   'fileCenter.webContentPlaceholder': 'Kleebi või sisesta allikaks veebilehe tekst…',
-  'fileCenter.saveDiagramForRag':
-    'Paketiga seostamiseks ja RAG-i toomise lubamiseks salvestage diagramm esmalt.',
+  'fileCenter.saveDiagramForRag': 'Paketiga seostamiseks ja RAG-i toomise lubamiseks salvestage diagramm esmalt.',
   'fileCenter.statusReady': 'Valmis · RAG on lubatud',
   'fileCenter.statusPending': 'Lisatud',
   'fileCenter.statusIndexing': 'Indekseerimine…',
@@ -1405,8 +1244,7 @@ export default {
   'fileCenter.statusFailed': 'ebaõnnestuda',
   'fileCenter.chunkingTooltip': 'Mootorite ja režiimide tükeldamine (H = hierarhia)',
   'fileCenter.featureDisabledTitle': 'Teadmusruum pole lubatud',
-  'fileCenter.featureDisabledHint':
-    'Kui funktsioon Knowledge Space on lubatud, on dokumentide kokkuvõtted saadaval.',
+  'fileCenter.featureDisabledHint': 'Kui funktsioon Knowledge Space on lubatud, on dokumentide kokkuvõtted saadaval.',
   'fileCenter.createFailed': 'Paketi loomine ebaõnnestus',
   'fileCenter.updateFailed': 'Paketi värskendamine ebaõnnestus',
   'fileCenter.deleteFailed': 'Kustutamine ebaõnnestus',
@@ -1415,14 +1253,10 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'Sule kontuur',
   'canvas.mindMapSideToolbar.outlineEmpty': 'Sõlme sisu veel puudub',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'AI intelligentne põlvkond',
-  'canvas.mindMapSideToolbar.outlineEditHint':
-    'Topeltklõpsake sõlme teksti, et seda otse reaalajas muuta.',
-  'canvas.mindMapSideToolbar.outlineIntro':
-    'Kasutage kaardi struktuuri redigeerimiseks kontuuri, järjekorra kohandamiseks lohistage ja kleepige mitu rida, et neid partiidena lisada.',
-  'canvas.mindMapSideToolbar.outlineDragHint':
-    'Järjekorra kohandamiseks lohistage; pane see õdede-vendade transponeerimiseks sõlme kohale/alla ja alamsõlme jaoks keskele',
-  'canvas.mindMapSideToolbar.outlinePasteHint':
-    'Pärast sõlme valimist ja mitme tekstirea kleepimist saab sama taseme sõlmi lisada partiidena',
+  'canvas.mindMapSideToolbar.outlineEditHint': 'Topeltklõpsake sõlme teksti, et seda otse reaalajas muuta.',
+  'canvas.mindMapSideToolbar.outlineIntro': 'Kasutage kaardi struktuuri redigeerimiseks kontuuri, järjekorra kohandamiseks lohistage ja kleepige mitu rida, et neid partiidena lisada.',
+  'canvas.mindMapSideToolbar.outlineDragHint': 'Järjekorra kohandamiseks lohistage; pane see õdede-vendade transponeerimiseks sõlme kohale/alla ja alamsõlme jaoks keskele',
+  'canvas.mindMapSideToolbar.outlinePasteHint': 'Pärast sõlme valimist ja mitme tekstirea kleepimist saab sama taseme sõlmi lisada partiidena',
   'canvas.mindMapPaste.inserted': '{count} sõsarsõlme on sisestatud',
   'canvas.mindMapPaste.truncated': 'Limiit on ületatud, sisestatud on ainult esimesed 50 rida',
   'canvas.mindMapSideToolbar.realtimeSync': 'Reaalajas sünkroonimine',
@@ -1432,53 +1266,40 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'kustuta haru',
   'canvas.mindMapSideToolbar.expandBranch': 'Laiendage haru',
   'canvas.mindMapSideToolbar.collapseBranch': 'sulge haru',
-  'canvas.mindMapSideToolbar.aiGenerateDesc':
-    'Lähtudes aktuaalsest teemast, laiendada mõttekaardi struktuuri arukalt ühe lausega.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc': 'Lähtudes aktuaalsest teemast, laiendada mõttekaardi struktuuri arukalt ühe lausega.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'Avage õõneskonsoolide diagramm',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'Väljuge õõnestatud sulgude diagrammist',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'Taasta täispilt',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'taastamise ikoon',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
-    'Taastamine kirjutab praeguse pildi enne õõnestusse sisenemist pildiga üle. Õõnestatud sõlmed täidetakse ja muudetud tekst kaetakse. Kas jätkata?',
-  'canvas.mindMapSideToolbar.learningSheetIntro':
-    'Valige meetod, et luua õõnes tellingute diagramm, mis sobib klassiruumis harjutamiseks ja ülevaatamiseks.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'Taastamine kirjutab praeguse pildi enne õõnestusse sisenemist pildiga üle. Õõnestatud sõlmed täidetakse ja muudetud tekst kaetakse. Kas jätkata?',
+  'canvas.mindMapSideToolbar.learningSheetIntro': 'Valige meetod, et luua õõnes tellingute diagramm, mis sobib klassiruumis harjutamiseks ja ülevaatamiseks.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'Jätke kõik tühjaks',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
-    'Kõik muud sõlmed, välja arvatud keskne teema, on õõnestatud ja viitevastused kuvatakse diagrammi all.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'Kõik muud sõlmed, välja arvatud keskne teema, on õõnestatud ja viitevastused kuvatakse diagrammi all.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Õõnestage kõik sõlmed',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'Juhuslikult tühjaks jäetud',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
-    'Süsteem õõnestab automaatselt umbes 20% sõlmedest juhuslikult ja võrdlusvastus kuvatakse diagrammi all.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
-    '{count} sõlmed on õõnestatud · Sulgemiseks vajutage klahvi Esc',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'Süsteem õõnestab automaatselt umbes 20% sõlmedest juhuslikult ja võrdlusvastus kuvatakse diagrammi all.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} sõlmed on õõnestatud · Sulgemiseks vajutage klahvi Esc',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Kohandatud õõnestus',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
-    'Hiir muutub haamriks, selle õõnestamiseks klõpsake sõlmel; taastamiseks klõpsake uuesti.',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'Hiir muutub haamriks, selle õõnestamiseks klõpsake sõlmel; taastamiseks klõpsake uuesti.',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'Avatud · Avatud {count} sõlme',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
-    'Õõnesrežiimis · Palun klõpsake lõuendil olevat sõlme',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'Õõnesrežiimis · Palun klõpsake lõuendil olevat sõlme',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'Kohandatud väljalöömise režiim',
-  'canvas.mindMapSideToolbar.learningSheetPickHint':
-    'Tühjendamiseks klõpsake sõlmel, taastamiseks klõpsake uuesti · {count} on õõnestatud · Väljumiseks Esc',
+  'canvas.mindMapSideToolbar.learningSheetPickHint': 'Tühjendamiseks klõpsake sõlmel, taastamiseks klõpsake uuesti · {count} on õõnestatud · Väljumiseks Esc',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'Lõpeta',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
-    'Kesksõlme ja struktuurisõlme ei saa õõnestada',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'Kesksõlme ja struktuurisõlme ei saa õõnestada',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Õõnestage sõlmed',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'Juhuslikult õõnsad sõlmed',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'Sõlme teksti taastamine',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'Peida viitevastused',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'Hoidke viitevastused alles',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
-    'Kui see on suletud, ei kuvata vastust väljalangemisalal lõuendil',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'Kui see on suletud, ei kuvata vastust väljalangemisalal lõuendil',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Lõuendi viitevastused',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'näidata',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'peita',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'Kiirklahv: Ctrl + Tõstuklahv + H',
   'canvas.mindMapSideToolbar.openMindmate': 'Avage MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle':
-    'Looge ühe klõpsuga õppelehti, et muuta ülevaatus tõhusamaks',
-  'canvas.toolbar.learningSheetExportNudgeDesc':
-    'Eksportige pilte või PDF-e printimiseks ja jagage neid õpilastega harjutamiseks.',
+  'canvas.toolbar.learningSheetExportNudgeTitle': 'Looge ühe klõpsuga õppelehti, et muuta ülevaatus tõhusamaks',
+  'canvas.toolbar.learningSheetExportNudgeDesc': 'Eksportige pilte või PDF-e printimiseks ja jagage neid õpilastega harjutamiseks.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'teadnud',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'Ära tuleta uuesti meelde',
   'diagram.flow.newCause': 'uued põhjused',
@@ -1557,12 +1378,9 @@ export default {
   'editor.unsavedChanges': 'Seal on salvestamata muudatusi',
   'editor.savedSuccess': 'salvestatud',
   'editor.saveNeedsLogin': 'Palun logi sisse ja salvesta',
-  'editor.saveWaitForGeneration':
-    'Enne salvestamist oodake, kuni AI genereerimine on lõpule viidud.',
-  'editor.saveBlockedSubgraphPreview':
-    'Enne salvestamist võtke kasutusele AI alampildi eelvaade või loobuge sellest.',
-  'editor.saveBlockedCollabActive':
-    'Salvestage muudatused reaalajas koostöö ajal koostööseansi abil',
+  'editor.saveWaitForGeneration': 'Enne salvestamist oodake, kuni AI genereerimine on lõpule viidud.',
+  'editor.saveBlockedSubgraphPreview': 'Enne salvestamist võtke kasutusele AI alampildi eelvaade või loobuge sellest.',
+  'editor.saveBlockedCollabActive': 'Salvestage muudatused reaalajas koostöö ajal koostööseansi abil',
   'editor.saveBlockedCollabGuest': 'Koostöö ajal saab salvestada ainult host',
   'editor.saveNothingToSave': 'Nothing to save yet',
   'editor.saveFailed': 'Salvestamine ebaõnnestus, proovige uuesti',
@@ -1572,8 +1390,7 @@ export default {
   'editor.redo': 'Tee uuesti',
   'editor.saveDiagram': 'Salvesta diagramm',
   'editor.selectDiagramType': 'Valige diagrammi tüüp',
-  'editor.slotsFull':
-    'Ruum on täis ja automaatne salvestamine pole võimalik. Ruumi vabastamiseks kustutage olemasolevad ikoonid.',
+  'editor.slotsFull': 'Ruum on täis ja automaatne salvestamine pole võimalik. Ruumi vabastamiseks kustutage olemasolevad ikoonid.',
   'editor.undo': 'Tühista',
   'editor.zoomIn': 'suurendama',
   'editor.zoomOut': 'välja suumida',
@@ -1613,8 +1430,7 @@ export default {
   'landing.diagramGrid.tree_map.title': 'puu diagramm',
   'landing.diagramGrid.voice_notes.desc': 'Loodud kaardi salvestamine',
   'landing.diagramGrid.voice_notes.title': 'Häälmärkmed',
-  'landing.template.freePlaceholder':
-    'Kirjeldage teemat või struktuurinõudeid, nagu harud, sammud, kategooriad... või valige altpoolt illustratsioonimall',
+  'landing.template.freePlaceholder': 'Kirjeldage teemat või struktuurinõudeid, nagu harud, sammud, kategooriad... või valige altpoolt illustratsioonimall',
   'landing.template.slot.criterion': 'Klassifitseerimise kriteeriumid',
   'landing.template.slot.event': 'sündmus',
   'landing.template.slot.itemA': 'Asi A',
@@ -1637,8 +1453,7 @@ export default {
   'mindgraphLanding.dialogSharedTitle': 'Tehke koostööd',
   'mindgraphLanding.import': 'importida',
   'mindgraphLanding.languageMenuTitle': 'Keel (AI väljundiga sünkroonitud liides)',
-  'mindgraphLanding.inputPlaceholder':
-    'Kirjeldage oma ikooni või valige allpool konkreetne ikooni mall...',
+  'mindgraphLanding.inputPlaceholder': 'Kirjeldage oma ikooni või valige allpool konkreetne ikooni mall...',
   'mindgraphLanding.join': 'liituda',
   'mindgraphLanding.joinFailed': 'Liitumine ebaõnnestus',
   'mindgraphLanding.joinPresentationFailed': 'Demoga liitumine ebaõnnestus',
@@ -1647,12 +1462,10 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'Ülikoolilinnas seanssi ei saa laadida',
   'mindgraphLanding.networkError': 'võrgu viga',
   'mindgraphLanding.networkErrorJoin': 'Võrguviga, liitumine ebaõnnestus',
-  'mindgraphLanding.orgSessionsEmpty':
-    'Hetkel ei ole ülikoolilinnakusiseseid koostööseansse, millega liituda (kolleegidel peab olema ülikoolilinnasisene koostöö sisse lülitatud).',
+  'mindgraphLanding.orgSessionsEmpty': 'Hetkel ei ole ülikoolilinnakusiseseid koostööseansse, millega liituda (kolleegidel peab olema ülikoolilinnasisene koostöö sisse lülitatud).',
   'mindgraphLanding.participantsOnline': '{n} inimest võrgus',
   'mindgraphLanding.schoolCollab': 'Ülikoolilinnas toimuv koostöö',
-  'mindgraphLanding.sharedCodeHint':
-    'Teise poole koostööseansiga liitumiseks sisestage kutsekood (xxx-xxx).',
+  'mindgraphLanding.sharedCodeHint': 'Teise poole koostööseansiga liitumiseks sisestage kutsekood (xxx-xxx).',
   'mindgraphLanding.sharedCollab': 'Tehke koostööd',
   'mindgraphLanding.joinDiagramEdit': 'Lisage ikooniredaktor',
   'mindgraphLanding.welcome': '{username}Tere, olen MindGraphi AI mõtlemisdiagrammi assistent',
@@ -1737,8 +1550,7 @@ export default {
   'canvas.ribbon.shareToSeminar': 'Share to seminar',
   'canvas.ribbon.shareToSeminarTip': 'Send this saved diagram to a live seminar',
   'canvas.ribbon.shareToSeminarEmpty': 'No live seminar',
-  'canvas.ribbon.shareToSeminarHint':
-    'Start or join a seminar in MindMate, then come back to share this diagram.',
+  'canvas.ribbon.shareToSeminarHint': 'Start or join a seminar in MindMate, then come back to share this diagram.',
   'canvas.ribbon.shareToSeminarConfirm': 'Share',
   'canvas.ribbon.shareToSeminarNote': 'Add a note (optional)',
   'canvas.ribbon.shareToSeminarDone': 'Shared to "{title}"',
@@ -1770,8 +1582,7 @@ export default {
   'canvas.ribbon.historyRenamed': 'Snapshot on ümber nimetatud',
   'canvas.ribbon.historyRenameFailed': 'Ümbernimetamine ebaõnnestus, proovige uuesti',
   'canvas.ribbon.historyDelete': 'Kustuta hetktõmmis',
-  'canvas.ribbon.historyDeleteConfirm':
-    'Kas olete kindel, et soovite "{name}" kustutada? Seda toimingut ei saa tagasi võtta.',
+  'canvas.ribbon.historyDeleteConfirm': 'Kas olete kindel, et soovite "{name}" kustutada? Seda toimingut ei saa tagasi võtta.',
   'canvas.ribbon.historyEmpty': 'Pärast salvestamist kuvatakse siin ajalooline versioon',
   'canvas.ribbon.historyRestoreUndo': 'Enne praeguse versiooni taastamist',
   'canvas.ribbon.groupDanger': 'lähtestada',
@@ -1804,36 +1615,28 @@ export default {
   'canvas.ribbon.docGenerate': 'Dokumendi genereerimine',
   'canvas.ribbon.webGenerate': 'Veebilinkide genereerimine',
   'canvas.ribbon.voiceSummary': 'Salvestuskokkuvõte',
-  'canvas.ribbon.sourceLocked':
-    'Praegusel kaardil on allikana kasutatud {source}. Looge uus kaart enne teise genereerimise meetodile üleminekut.',
+  'canvas.ribbon.sourceLocked': 'Praegusel kaardil on allikana kasutatud {source}. Looge uus kaart enne teise genereerimise meetodile üleminekut.',
   'canvas.ribbon.sourceKind.doc': 'dokument',
   'canvas.ribbon.sourceKind.web': 'Veebi link',
   'canvas.ribbon.sourceKind.voice': 'salvestamine',
   'canvas.ribbon.assocLine': 'seotud rida',
-  'canvas.ribbon.assocLineHint':
-    'Ühenduse loomiseks klõpsake teisel sõlmel. Tühistamiseks esc või tühi lõuend.',
-  'canvas.ribbon.assocLineSameSide':
-    'Assotsiatsiooniliinid saavad ühendada ainult sama külje sõlmi',
+  'canvas.ribbon.assocLineHint': 'Ühenduse loomiseks klõpsake teisel sõlmel. Tühistamiseks esc või tühi lõuend.',
+  'canvas.ribbon.assocLineSameSide': 'Assotsiatsiooniliinid saavad ühendada ainult sama külje sõlmi',
   'canvas.ribbon.assocLineDelete': 'Kustutage seotud read',
   'canvas.ribbon.summary': 'kokkuvõte',
   'canvas.ribbon.insertImage': 'pilt',
   'canvas.ribbon.insertIcon': 'ikooni',
   'canvas.ribbon.insertLink': 'Link',
   'canvas.ribbon.makeLearningSheet': 'Tee õppeleht',
-  'canvas.ribbon.makeLearningSheetHint':
-    'Looge ühe klõpsuga õppelehti, et muuta ülevaatus tõhusamaks',
+  'canvas.ribbon.makeLearningSheetHint': 'Looge ühe klõpsuga õppelehti, et muuta ülevaatus tõhusamaks',
   'canvas.dragPractice.toolbar': 'Drag and drop harjutus',
-  'canvas.dragPractice.toolbarTip':
-    'Klassiruumi pukseerimise lõpetamine: iseseisev õõnestamine, sõnatükkide vaatamiseks pildile tagasi lohistamine',
+  'canvas.dragPractice.toolbarTip': 'Klassiruumi pukseerimise lõpetamine: iseseisev õõnestamine, sõnatükkide vaatamiseks pildile tagasi lohistamine',
   'canvas.dragPractice.title': 'Drag and drop harjutus',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint':
-    'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint':
-    'Klõpsake sõlmel, et see tühjaks muuta · {count} valitud · Klõpsake allpool, et alustada, kui olete lõpetanud',
-  'canvas.dragPractice.pickThenStart':
-    'Palun klõpsake sõlmel, et määrata see tühjaks ruumiks ja seejärel klõpsake paremal pool "Alusta praktikat"',
+  'canvas.dragPractice.pickHint': 'Klõpsake sõlmel, et see tühjaks muuta · {count} valitud · Klõpsake allpool, et alustada, kui olete lõpetanud',
+  'canvas.dragPractice.pickThenStart': 'Palun klõpsake sõlmel, et määrata see tühjaks ruumiks ja seejärel klõpsake paremal pool "Alusta praktikat"',
   'canvas.dragPractice.start': 'Alustage harjutamist',
   'canvas.dragPractice.restart': 'taaskäivitage',
   'canvas.dragPractice.restarted': 'Harjutus on taaskäivitatud',
@@ -1841,8 +1644,7 @@ export default {
   'canvas.dragPractice.allDone': 'Kõik tehtud, suurepärane!',
   'canvas.dragPractice.needBlanks': 'Valige esmalt vähemalt üks harjutuskoht',
   'canvas.dragPractice.fullBlankTitle': 'õõnestage kõik',
-  'canvas.dragPractice.fullBlankDesc':
-    'Hoidke kesksõlm alles ja seadke kõik ülejäänud enne alustamist tühjaks',
+  'canvas.dragPractice.fullBlankDesc': 'Hoidke kesksõlm alles ja seadke kõik ülejäänud enne alustamist tühjaks',
   'canvas.dragPractice.randomTitle': 'juhuslik õõnestus',
   'canvas.dragPractice.randomDesc': 'Alustuseks valige vabade kohtadena juhuslikult mõned sõlmed.',
   'canvas.dragPractice.customTitle': 'Manuaalne klõps',
@@ -1867,8 +1669,7 @@ export default {
   'canvas.ribbon.enlargeImage': 'Pildi suurendamiseks klõpsake',
   'canvas.ribbon.aiHero.doc.ribbon': 'Dokumendi rafineerimine',
   'canvas.ribbon.aiHero.doc.title': 'Laadige üles dokumendid',
-  'canvas.ribbon.aiHero.doc.line1':
-    'Teisendage dokumendid mõttekaartideks, et põhipunkte arukalt täpsustada',
+  'canvas.ribbon.aiHero.doc.line1': 'Teisendage dokumendid mõttekaartideks, et põhipunkte arukalt täpsustada',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'Kaardi lugemise veebileht',
   'canvas.ribbon.aiHero.web.title': 'Veebilinkide transliteratsioon',
@@ -1884,19 +1685,16 @@ export default {
   'canvas.ribbon.aiHero.chat.line2': 'Importige vestlusi ja looge kaarte ühe klõpsuga',
   'canvas.ribbon.aiHero.classroom.ribbon': 'õppiv artefakt',
   'canvas.ribbon.aiHero.classroom.title': 'Avage mõtlemise loengusaal',
-  'canvas.ribbon.aiHero.classroom.line1':
-    'Laske tehisintellekti õpetajal teiega selle mõttekaardi ümber rääkida',
+  'canvas.ribbon.aiHero.classroom.line1': 'Laske tehisintellekti õpetajal teiega selle mõttekaardi ümber rääkida',
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'Õõnestage sulg välja',
   'canvas.ribbon.aiHero.learningSheet.title': 'Õõnesklambri skeem',
-  'canvas.ribbon.aiHero.learningSheet.line1':
-    'Valige juhuslik või kohandatud õõnestus, mis sobib klassiruumis harjutamiseks ja ülevaatamiseks',
+  'canvas.ribbon.aiHero.learningSheet.line1': 'Valige juhuslik või kohandatud õõnestus, mis sobib klassiruumis harjutamiseks ja ülevaatamiseks',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'ajurünnak',
   'canvas.ribbon.aiHero.brainstorm.title': 'AI ajurünnak',
   'canvas.ribbon.aiHero.brainstorm.line1': 'Valige sõlm, et luua harusoovitusi',
-  'canvas.ribbon.aiHero.brainstorm.line2':
-    'Kontrollige seda ja rakendage see kaardile või lohistage see lõuendile.',
+  'canvas.ribbon.aiHero.brainstorm.line2': 'Kontrollige seda ja rakendage see kaardile või lohistage see lõuendile.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'Muuda dialoogi',
   'canvas.ribbon.aiHero.oneSentence.title': 'Vestluse modifikatsioon',
   'canvas.ribbon.aiHero.oneSentence.line1': 'Kirjeldage teemat või muutmistaotlust ühe lausega',
@@ -1915,13 +1713,11 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'sisestada',
   'canvas.hero.math.title': 'Sisestage valem',
-  'canvas.hero.math.line1':
-    'Kasutage LaTeX-i sisestamiseks valemiklaviatuuri ja seejärel kirjutage pärast kinnitamist sõlm.',
+  'canvas.hero.math.line1': 'Kasutage LaTeX-i sisestamiseks valemiklaviatuuri ja seejärel kirjutage pärast kinnitamist sõlm.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'koostöö',
   'canvas.hero.collab.title': 'Online koostöö',
-  'canvas.hero.collab.line1':
-    'Lubage koolisisene või kutsekoodide koostöö, et kutsuda kolleege koos pilte muutma',
+  'canvas.hero.collab.line1': 'Lubage koolisisene või kutsekoodide koostöö, et kutsuda kolleege koos pilte muutma',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'Ekspordi',
   'canvas.hero.worksheet.title': 'Export as DOC/PDF',

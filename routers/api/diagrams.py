@@ -82,7 +82,7 @@ from services.diagram_shares.access import (
 )
 from services.diagram_shares.lease import clear_lease
 from services.knowledge.knowledge_package_service import KnowledgePackageService
-from services.redis.cache.redis_diagram_cache import get_diagram_cache
+from services.redis.cache.redis_diagram_cache import DiagramLibraryUnavailable, get_diagram_cache
 from services.auth.thinking_coin.client_event_service import load_user_org
 from services.auth.thinking_coin.event_hub import mutation_to_footer, track_client_event
 from services.monitoring.module_activity import schedule_module_activity
@@ -91,6 +91,7 @@ from services.utils.error_types import BACKGROUND_INFRA_ERRORS, DATABASE_ERRORS,
 from utils.auth import get_current_user
 from utils.auth.school_tier import (
     diagram_limit_reached_message,
+    max_diagrams_for_authenticated_user,
     max_diagrams_for_user,
     parse_diagram_save_limit_error,
 )
@@ -140,6 +141,26 @@ def _updated_at_matches(expected: datetime, stored: datetime | str | None) -> bo
     if stored is None:
         return False
     return _as_utc_aware_datetime(expected) == _as_utc_aware_datetime(stored)
+
+
+def _list_updated_at(value: object) -> datetime:
+    """Parse a list-row timestamp, falling back when the stored value is unusable."""
+    if isinstance(value, datetime):
+        return value if value.tzinfo is not None else value.replace(tzinfo=UTC)
+    if isinstance(value, str) and value:
+        try:
+            return _as_utc_aware_datetime(value)
+        except (ValueError, TypeError):
+            return datetime.now(UTC)
+    return datetime.now(UTC)
+
+
+async def _library_access_or_unavailable(user_id: int, diagram_id: str):
+    """Resolve library access, or 503 when the lookup itself failed."""
+    access = await library_access(user_id, diagram_id)
+    if access.uncertain:
+        raise HTTPException(status_code=503, detail="Diagram access unavailable")
+    return access
 
 
 async def _get_diagram_as_org_workshop_participant(
@@ -376,15 +397,17 @@ async def list_diagrams(
     await check_endpoint_rate_limit("diagrams", identifier, max_requests=100, window_seconds=60)
 
     cache = get_diagram_cache()
-    async with actor_rls_session(current_user) as tier_db:
-        diagram_cap = await max_diagrams_for_user(tier_db, current_user)
-    result = await cache.list_diagrams(
-        current_user.id,
-        page,
-        page_size,
-        max_per_user=diagram_cap,
-        source_channel=channel,
-    )
+    diagram_cap = await max_diagrams_for_authenticated_user(current_user)
+    try:
+        result = await cache.list_diagrams(
+            current_user.id,
+            page,
+            page_size,
+            max_per_user=diagram_cap,
+            source_channel=channel,
+        )
+    except DiagramLibraryUnavailable as exc:
+        raise HTTPException(status_code=503, detail="Diagram library unavailable") from exc
 
     # Convert to response models
     items = []
@@ -404,7 +427,7 @@ async def list_diagrams(
                 title=d["title"],
                 diagram_type=d["diagram_type"],
                 thumbnail=d.get("thumbnail"),
-                updated_at=datetime.fromisoformat(d["updated_at"]) if d.get("updated_at") else datetime.now(UTC),
+                updated_at=_list_updated_at(d.get("updated_at")),
                 is_pinned=d.get("is_pinned", False),
                 workshop_active=workshop_active,
                 folder_id=d.get("folder_id"),
@@ -445,7 +468,7 @@ async def get_diagram(
     diagram = await cache.get_diagram(current_user.id, diagram_id)
 
     if not diagram:
-        access = await library_access(int(current_user.id), diagram_id)
+        access = await _library_access_or_unavailable(int(current_user.id), diagram_id)
         if access.role == "recipient" and access.owner_user_id is not None:
             diagram = await cache.get_diagram(access.owner_user_id, diagram_id)
 
@@ -526,6 +549,8 @@ async def update_diagram(
     )
     if write_error == "viewer":
         raise HTTPException(status_code=403, detail="Someone else is editing this diagram")
+    if write_error == "unavailable":
+        raise HTTPException(status_code=503, detail="Diagram access unavailable")
     if storage_user_id is None:
         raise HTTPException(status_code=404, detail="Diagram not found")
 
@@ -622,7 +647,7 @@ async def delete_diagram(
         )
 
     cache = get_diagram_cache()
-    access = await library_access(int(current_user.id), diagram_id)
+    access = await _library_access_or_unavailable(int(current_user.id), diagram_id)
     grantees: list[int] = []
     if access.role == "owner" and access.owner_user_id is not None:
         grantees = await grantee_user_ids(access.owner_user_id, diagram_id)
@@ -721,7 +746,7 @@ async def pin_diagram(
     identifier = get_rate_limit_identifier(current_user, request)
     await check_endpoint_rate_limit("diagrams", identifier, max_requests=100, window_seconds=60)
 
-    access = await library_access(int(current_user.id), diagram_id)
+    access = await _library_access_or_unavailable(int(current_user.id), diagram_id)
     if access.role == "recipient":
         if not await set_share_pinned(int(current_user.id), diagram_id, pinned):
             raise HTTPException(status_code=404, detail="Diagram not found")
@@ -765,7 +790,7 @@ async def move_diagram_to_folder(
     identifier = get_rate_limit_identifier(current_user, request)
     await check_endpoint_rate_limit("diagrams", identifier, max_requests=100, window_seconds=60)
 
-    access = await library_access(int(current_user.id), diagram_id)
+    access = await _library_access_or_unavailable(int(current_user.id), diagram_id)
     if access.role == "recipient":
         moved, move_error = await set_share_folder(int(current_user.id), diagram_id, req.folder_id)
         if not moved:

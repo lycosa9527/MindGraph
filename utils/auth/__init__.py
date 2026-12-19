@@ -33,7 +33,7 @@ from .authentication import (
     require_not_mgat_for_token_mint,
 )
 
-# Bayi mode exports
+# Bayi / 小致 jump exports
 from .bayi_mode import decrypt_bayi_token, validate_bayi_token_body
 
 # Configuration exports
@@ -41,7 +41,6 @@ from .config import (
     ACCESS_TOKEN_EXPIRY_MINUTES,
     ADMIN_PHONES,
     ADMIN_USER_IDS,
-    AUTH_MODE,
     BAYI_CLOCK_SKEW_TOLERANCE,
     BAYI_DECRYPTION_KEY,
     BAYI_DEFAULT_ORG_CODE,
@@ -50,8 +49,6 @@ from .config import (
     BCRYPT_ROUNDS,
     CAPTCHA_SESSION_COOKIE_NAME,
     EMAIL_LOGIN_CN_BLOCK_ENABLED,
-    ENTERPRISE_DEFAULT_ORG_CODE,
-    ENTERPRISE_DEFAULT_USER_PHONE,
     JWT_ALGORITHM,
     JWT_EXPIRY_HOURS,
     JWT_SECRET_BACKUP_FILE,
@@ -63,9 +60,6 @@ from .config import (
     REFRESH_TOKEN_EXPIRY_DAYS,
     TRUSTED_PROXY_IPS,
 )
-
-# Enterprise mode exports
-from .enterprise_mode import get_enterprise_user
 
 # Invitation exports
 from .invitations import load_invitation_codes, validate_invitation_code
@@ -137,10 +131,7 @@ __all__ = [
     "REFRESH_TOKEN_EXPIRY_DAYS",
     "JWT_EXPIRY_HOURS",
     "TRUSTED_PROXY_IPS",
-    "AUTH_MODE",
     "EMAIL_LOGIN_CN_BLOCK_ENABLED",
-    "ENTERPRISE_DEFAULT_ORG_CODE",
-    "ENTERPRISE_DEFAULT_USER_PHONE",
     "BAYI_DECRYPTION_KEY",
     "BAYI_DEFAULT_ORG_CODE",
     "BAYI_DEFAULT_ORG_ID",
@@ -182,9 +173,7 @@ __all__ = [
     "get_current_user_or_api_key",
     "require_not_mgat_for_token_mint",
     "validate_user_token",
-    # Enterprise mode
-    "get_enterprise_user",
-    # Bayi mode
+    # Bayi / 小致 jump
     "decrypt_bayi_token",
     "validate_bayi_token_body",
     # Invitations

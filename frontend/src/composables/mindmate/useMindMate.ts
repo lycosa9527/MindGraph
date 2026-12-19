@@ -300,7 +300,6 @@ export function useMindMate(options: MindMateOptions = {}) {
   function getDifyUserId(): string {
     if (authStore.user?.id) {
       return mindmateDifyUserIdFromSession(
-        authStore.mode,
         authStore.user.id,
         authStore.user.phone,
         authStore.mindmateDifyUserPrefix
@@ -327,13 +326,7 @@ export function useMindMate(options: MindMateOptions = {}) {
 
   // Watch for auth changes and update userId
   watch(
-    () =>
-      [
-        authStore.user?.id,
-        authStore.mode,
-        authStore.user?.phone,
-        authStore.mindmateDifyUserPrefix,
-      ] as const,
+    () => [authStore.user?.id, authStore.user?.phone, authStore.mindmateDifyUserPrefix] as const,
     () => {
       userId.value = getDifyUserId()
     }

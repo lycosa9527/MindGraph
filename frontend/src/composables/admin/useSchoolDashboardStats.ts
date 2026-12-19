@@ -16,6 +16,7 @@ export interface SchoolDashboardOrganization {
   name: string
   code: string
   invitation_code: string
+  public_hostname: string
 }
 
 export interface SchoolDashboardTopUser {
@@ -32,7 +33,7 @@ export interface SchoolDashboardStats {
 }
 
 function emptyOrganization(): SchoolDashboardOrganization {
-  return { id: 0, name: '', code: '', invitation_code: '' }
+  return { id: 0, name: '', code: '', invitation_code: '', public_hostname: '' }
 }
 
 function emptyQuotas(): SchoolDashboardQuotas {
@@ -56,6 +57,7 @@ function mapStats(data: Record<string, unknown> | undefined): SchoolDashboardSta
       name: (org.name as string) ?? '',
       code: (org.code as string) ?? '',
       invitation_code: (org.invitation_code as string) ?? '',
+      public_hostname: typeof org.public_hostname === 'string' ? org.public_hostname : '',
     },
     quotas: parseSchoolDashboardQuotas(
       data.quotas as Parameters<typeof parseSchoolDashboardQuotas>[0]

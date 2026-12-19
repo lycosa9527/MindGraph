@@ -483,6 +483,14 @@ export default defineConfig({
         target: backendHost,
         changeOrigin: true,
       },
+      '/sso': {
+        target: backendHost,
+        changeOrigin: true,
+      },
+      '/loginByXz': {
+        target: backendHost,
+        changeOrigin: true,
+      },
     },
   },
   build: {

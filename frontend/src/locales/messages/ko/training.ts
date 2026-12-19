@@ -9,8 +9,7 @@ export default {
   'training.searchOrg': '학교 검색',
   'training.teacherTotal': '{n} 선생님',
   'training.onlineNow': '현재 온라인 {n}',
-  'training.confirmStart':
-    '처음에는 장소를 정리하고 온라인 선생님의 인원수를 확인하게 됩니다. 교실이 준비되면 강좌를 클릭하여 모든 온라인 교사를 이 수업에 참여시키세요. 학교에서는 한 번에 하나의 교육 세션만 가질 수 있습니다.',
+  'training.confirmStart': '처음에는 장소를 정리하고 온라인 선생님의 인원수를 확인하게 됩니다. 교실이 준비되면 강좌를 클릭하여 모든 온라인 교사를 이 수업에 참여시키세요. 학교에서는 한 번에 하나의 교육 세션만 가질 수 있습니다.',
   'training.moduleReady': '강의실이 준비되었습니다. 강의를 시작하려면 강의를 클릭하세요.',
   'training.startFirst': '먼저 "시작"을 클릭한 후 강의실이 준비되면 강좌를 선택하세요.',
   'training.start': '시작',
@@ -97,37 +96,28 @@ export default {
   'training.builder.empty': '아직 강좌가 없습니다. 먼저 새 강좌를 만드세요.',
   'training.builder.info': '코스정보',
   'training.builder.menuLabel': '사용자 메뉴',
-  'training.builder.menuLabelHint':
-    '작성을 완료하면 사용자 아바타 메뉴에 표시됩니다. 이 강의를 시작하려면 클릭하세요. 표시하지 않으려면 공백으로 남겨두세요.',
+  'training.builder.menuLabelHint': '작성을 완료하면 사용자 아바타 메뉴에 표시됩니다. 이 강의를 시작하려면 클릭하세요. 표시하지 않으려면 공백으로 남겨두세요.',
   'training.builder.menuLabelPlaceholder': '예: 10월 업데이트 소개',
   'training.builder.menuLabelTooLong': '메뉴 이름은 최대 40자까지 가능합니다.',
   'training.builder.menuLabelLimit': '사용자 메뉴가 꽉 찼습니다. 먼저 항목을 삭제한 후 추가하세요.',
   'training.october.menu': '10월 업데이트',
   'training.october.ribbon': '십월',
   'training.october.title': '10월 업데이트',
-  'training.october.lead':
-    '8월부터 지금까지 캔버스, 계정, 학습 공간 및 학교 기반 교육에 대한 변경 사항입니다.',
+  'training.october.lead': '8월부터 지금까지 캔버스, 계정, 학습 공간 및 학교 기반 교육에 대한 변경 사항입니다.',
   'training.october.canvas': '캔버스와 마인드맵',
-  'training.october.canvasBody':
-    '독특한 캔버스|8가지 유형의 마인드 맵과 개념 맵은 동일한 탭 세트를 공유합니다. \n노드 모양 | 둥근 모서리, 직사각형, 타원 또는 밑줄, 색상 일치는 무지개 테마를 따르고 단색 테마는 전체 그림을 덮습니다. \n이중언어 | 생성은 기본 언어를 작성하고 두 번째 언어에 대해 더 작은 줄을 추가합니다. \n더블 버블 | 최소한 한 쌍의 유사점과 차이점을 유지하세요. \n계속 추가 | Enter 키를 눌러 현재 선택한 노드를 따라 다음 레벨을 추가합니다. \n개요 및 제스처 | 이러한 그림에서는 계층적 윤곽선과 동작 설명을 켤 수도 있습니다.',
+  'training.october.canvasBody': '독특한 캔버스|8가지 유형의 마인드 맵과 개념 맵은 동일한 탭 세트를 공유합니다. \n노드 모양 | 둥근 모서리, 직사각형, 타원 또는 밑줄, 색상 일치는 무지개 테마를 따르고 단색 테마는 전체 그림을 덮습니다. \n이중언어 | 생성은 기본 언어를 작성하고 두 번째 언어에 대해 더 작은 줄을 추가합니다. \n더블 버블 | 최소한 한 쌍의 유사점과 차이점을 유지하세요. \n계속 추가 | Enter 키를 눌러 현재 선택한 노드를 따라 다음 레벨을 추가합니다. \n개요 및 제스처 | 이러한 그림에서는 계층적 윤곽선과 동작 설명을 켤 수도 있습니다.',
   'training.october.explain': '설명과 비우기',
-  'training.october.explainBody':
-    '다이어그램을 따르십시오 | 원, 기둥, 대조되는 면, 원인과 결과, 또는 한 쌍의 다리. \n노드 말하는 방법|연관, 속성, 카테고리, 단계 또는 브릿지인지 말해보세요. \n녹아웃|공란으로 남겨두려면 클릭하고, 편집하려면 더블클릭하세요.',
+  'training.october.explainBody': '다이어그램을 따르십시오 | 원, 기둥, 대조되는 면, 원인과 결과, 또는 한 쌍의 다리. \n노드 말하는 방법|연관, 속성, 카테고리, 단계 또는 브릿지인지 말해보세요. \n녹아웃|공란으로 남겨두려면 클릭하고, 편집하려면 더블클릭하세요.',
   'training.october.account': '계정',
-  'training.october.accountBody':
-    '설정 창 | 계정, 보안, 언어, 플러그인이 하나로 통합되어 언어가 즉시 적용됩니다. \n아바타 | 원형으로 잘라서 클라우드에 저장합니다. \n로그인 상태 유지 | 로그인이 유효한 동안에는 동일한 브라우저에 다시 로그인할 필요가 없습니다. \n오프라인으로 푸시됨|해당 기기는 새로 고쳐도 다시 돌아올 수 없습니다. \n학교명 | 사이드바의 이름 아래에 표시됩니다.',
+  'training.october.accountBody': '설정 창 | 계정, 보안, 언어, 플러그인이 하나로 통합되어 언어가 즉시 적용됩니다. \n아바타 | 원형으로 잘라서 클라우드에 저장합니다. \n로그인 상태 유지 | 로그인이 유효한 동안에는 동일한 브라우저에 다시 로그인할 필요가 없습니다. \n오프라인으로 푸시됨|해당 기기는 새로 고쳐도 다시 돌아올 수 없습니다. \n학교명 | 사이드바의 이름 아래에 표시됩니다.',
   'training.october.learning': '학습 공간',
-  'training.october.learningBody':
-    '작업 사진 | 클라우드에 저장됩니다. 카드를 열고 선택, 이동, 확대/축소할 수 있습니다. \n초기 비밀번호 | 학생이 변경하지 않은 경우에만 표시되며, 담임교사나 최고관리자에게만 부여됩니다. 변경한 후 일반 텍스트를 삭제하세요. \n마감일 연장|교사는 학생 한 명에 대해서만 마감일을 연장할 수 있습니다. \n그림 채우기 | 누락된 그림이 있는 카드는 한 장으로 채울 수 있습니다.',
+  'training.october.learningBody': '작업 사진 | 클라우드에 저장됩니다. 카드를 열고 선택, 이동, 확대/축소할 수 있습니다. \n초기 비밀번호 | 학생이 변경하지 않은 경우에만 표시되며, 담임교사나 최고관리자에게만 부여됩니다. 변경한 후 일반 텍스트를 삭제하세요. \n마감일 연장|교사는 학생 한 명에 대해서만 마감일을 연장할 수 있습니다. \n그림 채우기 | 누락된 그림이 있는 카드는 한 장으로 채울 수 있습니다.',
   'training.october.course': '학교 기반 훈련',
-  'training.october.courseBody':
-    '페이지별 | 내레이션, 음악, 비디오, 잠긴 메뉴 또는 팝업, 마스코트. \n사용자 메뉴로 이동 | 코스 이름을 입력하고 클릭하여 이 레슨을 시작하세요. \n같은 페이지로 이동|수업 중에 교사가 보고 있는 페이지로 이동될 수 있습니다.',
+  'training.october.courseBody': '페이지별 | 내레이션, 음악, 비디오, 잠긴 메뉴 또는 팝업, 마스코트. \n사용자 메뉴로 이동 | 코스 이름을 입력하고 클릭하여 이 레슨을 시작하세요. \n같은 페이지로 이동|수업 중에 교사가 보고 있는 페이지로 이동될 수 있습니다.',
   'training.october.talk': 'MindMate 및 스터디 클럽',
-  'training.october.talkBody':
-    '세미나가 오프라인 상태입니다 | 호스트가 종료될 때까지 연결을 유지하세요. \n대화 정리 | 연설을 고정하고, 이름을 바꾸고, 삭제하고, 누가 연설을 읽었는지 확인할 수 있습니다. \n갤러리에 저장 | 세미나의 사진은 갤러리에 저장한 후 열 수 있습니다. \n비공개 메시지 서명 | 스터디클럽의 비공개 메시지에는 상대방의 이름이 포함됩니다.',
+  'training.october.talkBody': '세미나가 오프라인 상태입니다 | 호스트가 종료될 때까지 연결을 유지하세요. \n대화 정리 | 연설을 고정하고, 이름을 바꾸고, 삭제하고, 누가 연설을 읽었는지 확인할 수 있습니다. \n갤러리에 저장 | 세미나의 사진은 갤러리에 저장한 후 열 수 있습니다. \n비공개 메시지 서명 | 스터디클럽의 비공개 메시지에는 상대방의 이름이 포함됩니다.',
   'training.october.school': '학교 버전',
-  'training.october.schoolBody':
-    '각 버전 | 평가판, 기본, 표준 및 전문가에는 모두 온라인 협업, 데모, 브라우저 플러그인 및 API가 포함됩니다. \n버전 차이|좌석 수 및 사진 저장 가능 개수입니다.',
+  'training.october.schoolBody': '각 버전 | 평가판, 기본, 표준 및 전문가에는 모두 온라인 협업, 데모, 브라우저 플러그인 및 API가 포함됩니다. \n버전 차이|좌석 수 및 사진 저장 가능 개수입니다.',
   'training.builder.groupInteract': '대화형',
   'training.builder.interactDrag': '드래그 앤 드롭 구성',
   'training.builder.interactDragHint': 'Mark blanks, then drag the words in from the right',
@@ -222,12 +212,9 @@ export default {
   'training.builder.propsImageHint': 'Double-click the picture to crop it',
   'training.builder.animNode': 'Node',
   'training.builder.animDiagram': 'Whole diagram',
-  'training.builder.animDiagramHint':
-    'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
-  'training.builder.animDiagramTreeHint':
-    'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
-  'training.builder.animDiagramFitHint':
-    'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
+  'training.builder.animDiagramHint': 'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
+  'training.builder.animDiagramTreeHint': 'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
+  'training.builder.animDiagramFitHint': 'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
   'training.builder.animPickNode': 'Click a node in the diagram to give it an animation.',
   'training.builder.animAdd': 'Add to animation',
   'training.builder.animChrome': 'Button',
@@ -300,8 +287,7 @@ export default {
   'training.builder.subtitleSample': 'Subtitles appear here',
   'training.builder.voiceSync': 'Voiceover sync',
   'training.builder.voiceSyncShort': 'Sync',
-  'training.builder.voiceSyncHint':
-    'Set up the animations first, then match them in that order to the voiceover',
+  'training.builder.voiceSyncHint': 'Set up the animations first, then match them in that order to the voiceover',
   'training.builder.voiceSyncPlay': 'Play',
   'training.builder.voiceSyncNoLine': 'Write the slide voiceover on the media tab first',
   'training.builder.voiceSyncNoAnim': 'Add entrances in the animation pane first',
@@ -320,15 +306,11 @@ export default {
   'training.builder.diagramNone': 'No diagram',
   'training.builder.pullUsers': '모든 교사를 이 페이지로 이동하세요.',
   'training.builder.mandatory': 'Required',
-  'training.builder.mandatoryHint':
-    '완료하지 않은 사용자는 먼저 이 단원을 완료해야 합니다. 완료 후에는 계정에 기록되며, 다시 입력해도 다시 나타나지 않습니다. 각 수업은 별도로 녹음됩니다.',
-  'training.builder.mandatoryConfirm':
-    '저장 후 즉시 적용됩니다. 이 레슨을 완료하지 않은 모든 로그인 사용자는 이 레슨을 통해 진행되며 완료 후에는 다시 나타나지 않습니다.',
+  'training.builder.mandatoryHint': '완료하지 않은 사용자는 먼저 이 단원을 완료해야 합니다. 완료 후에는 계정에 기록되며, 다시 입력해도 다시 나타나지 않습니다. 각 수업은 별도로 녹음됩니다.',
+  'training.builder.mandatoryConfirm': '저장 후 즉시 적용됩니다. 이 레슨을 완료하지 않은 모든 로그인 사용자는 이 레슨을 통해 진행되며 완료 후에는 다시 나타나지 않습니다.',
   'training.builder.alwaysPlay': 'Demo',
-  'training.builder.alwaysPlayHint':
-    '들어갈 때마다 다시 겪고, 끝날 때까지 멈추지 않습니다. 페이지를 새로 고치고 다시 시도하세요.',
-  'training.builder.alwaysPlayConfirm':
-    '저장 후 즉시 적용됩니다. 로그인한 모든 사용자는 로그인할 때마다 이 강의를 다시 수강하게 되며 완료 후에도 중단되지 않습니다. 끄면 완료한 사람은 더 이상 나타나지 않습니다.',
+  'training.builder.alwaysPlayHint': '들어갈 때마다 다시 겪고, 끝날 때까지 멈추지 않습니다. 페이지를 새로 고치고 다시 시도하세요.',
+  'training.builder.alwaysPlayConfirm': '저장 후 즉시 적용됩니다. 로그인한 모든 사용자는 로그인할 때마다 이 강의를 다시 수강하게 되며 완료 후에도 중단되지 않습니다. 끄면 완료한 사람은 더 이상 나타나지 않습니다.',
   'training.builder.vodLibrary': 'Online video library',
   'training.builder.vodFolder': '접는 사람',
   'training.builder.vodVideo': '동영상',
@@ -343,19 +325,15 @@ export default {
   'training.builder.mascot': '마스코트',
   'training.builder.mascotRemove': '마스코트 삭제',
   'training.builder.mascotAi': 'AI mascot',
-  'training.builder.mascotAiHint':
-    'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
+  'training.builder.mascotAiHint': 'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
   'training.builder.mascotAiScript': 'Action script',
-  'training.builder.mascotAiPlaceholder':
-    'For example: hold a coffee, turn slowly, then nod, pleased with itself',
+  'training.builder.mascotAiPlaceholder': 'For example: hold a coffee, turn slowly, then nod, pleased with itself',
   'training.builder.mascotAiGenerate': 'Shoot',
   'training.builder.mascotAiAgain': 'Shoot again',
-  'training.builder.mascotAiWorking':
-    'On the green screen now. It will hop onto this slide when the take is ready.',
+  'training.builder.mascotAiWorking': 'On the green screen now. It will hop onto this slide when the take is ready.',
   'training.builder.mascotAiFailed': 'That take did not come out',
   'training.builder.mascotAiNeedSave': 'Save the course before this one goes on stage',
-  'training.builder.mascotAiMove':
-    'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
+  'training.builder.mascotAiMove': 'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
   'training.builder.mascotAiBlack': 'Black cat',
   'training.builder.mascotAiBlackLine': 'Unhurried engineer',
   'training.builder.mascotAiWhite': 'White cat',
@@ -443,8 +421,7 @@ export default {
   'training.builder.distributeVertical': 'Distribute vertically',
   'training.builder.find': 'Find',
   'training.builder.findReplace': 'Find and replace',
-  'training.builder.findReplaceHint':
-    'Searches text boxes, tables, notes and glasses lines on every slide',
+  'training.builder.findReplaceHint': 'Searches text boxes, tables, notes and glasses lines on every slide',
   'training.builder.findLabel': 'Find',
   'training.builder.replaceLabel': 'Replace with',
   'training.builder.findMatchCase': 'Match case',
@@ -464,27 +441,21 @@ export default {
   'training.builder.exportPdf': 'PDF handout',
   'training.builder.exportPptx': 'PowerPoint deck',
   'training.builder.exportScorm': 'SCORM 1.2 package',
-  'training.builder.exportScormNote':
-    'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
+  'training.builder.exportScormNote': 'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
   'training.courseDraftBadge': 'Not published',
-  'training.courseNotPublished':
-    'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
+  'training.courseNotPublished': 'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
   'training.builder.publish': 'Publish',
   'training.builder.publishing': 'Publishing…',
   'training.builder.published': 'Published',
-  'training.builder.publishDraftHint':
-    'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
-  'training.builder.publishChangesHint':
-    'You have unpublished changes. Classes still play the last published version until you publish again.',
+  'training.builder.publishDraftHint': 'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
+  'training.builder.publishChangesHint': 'You have unpublished changes. Classes still play the last published version until you publish again.',
   'training.builder.publishedHint': 'Classes play this version.',
   'training.builder.publishDone': 'Published. Classes now play this version.',
   'training.builder.publishFailed': 'Publish failed. Please try again.',
   'training.builder.slideshowEnd': 'End of slide show, click to exit.',
-  'training.builder.saveConflict':
-    'This course was changed in another window. Reload the page to keep editing.',
+  'training.builder.saveConflict': 'This course was changed in another window. Reload the page to keep editing.',
   'training.builder.scormNeedsPublish': 'Publish the course before exporting a SCORM package.',
-  'training.builder.exportScormPublishedNote':
-    'The package uses the published version. Unpublished changes are not included.',
+  'training.builder.exportScormPublishedNote': 'The package uses the published version. Unpublished changes are not included.',
   'training.builder.exportIncludeHidden': 'Include hidden slides',
   'training.builder.exportIncludeNotes': 'Include speaker notes',
   'training.builder.exportPptxNote': 'Each slide is a picture; edit text in MindGraph',
@@ -557,10 +528,8 @@ export default {
   'training.builder.slotCaption': 'Click to add caption',
   'training.builder.topicSingle': '주제',
   'training.builder.topicRemove': '삭제',
-  'training.builder.topicDualHint':
-    '이중 거품형 차트에는 두 개의 개체가 필요합니다. 교사는 수업 중에 이를 클릭할 수 있으며 즉시 생성됩니다.',
-  'training.builder.topicSingleHint':
-    '각 대안에 대해 하나의 주제를 선택하십시오. 교사는 수업 중에 이를 클릭할 수 있으며 즉시 생성됩니다.',
+  'training.builder.topicDualHint': '이중 거품형 차트에는 두 개의 개체가 필요합니다. 교사는 수업 중에 이를 클릭할 수 있으며 즉시 생성됩니다.',
+  'training.builder.topicSingleHint': '각 대안에 대해 하나의 주제를 선택하십시오. 교사는 수업 중에 이를 클릭할 수 있으며 즉시 생성됩니다.',
   'training.builder.topicLabel': '주제',
   'training.builder.topicEmpty': '아직 사용 가능한 테마가 없습니다.',
   'training.course.actions': '코스 운영',
@@ -579,10 +548,8 @@ export default {
   'training.resume': '계속하다',
   'training.end': '마치다',
   'training.takeover': '인수하다',
-  'training.takeoverHint':
-    '학교에서는 이미 지속적인 교육을 진행하고 있습니다(사회자: {name}). 온라인 교사는 모두 모집되기 때문에 학교는 한 번에 하나의 세션만 열 수 있습니다. "인계"를 클릭하거나 게임이 끝날 때까지 기다렸다가 다시 시작할 수 있습니다.',
-  'training.hostedElsewhere':
-    '이미 다른 학교에서 세션을 주최하고 있습니다. 먼저 세션을 종료해 주세요.',
+  'training.takeoverHint': '학교에서는 이미 지속적인 교육을 진행하고 있습니다(사회자: {name}). 온라인 교사는 모두 모집되기 때문에 학교는 한 번에 하나의 세션만 열 수 있습니다. "인계"를 클릭하거나 게임이 끝날 때까지 기다렸다가 다시 시작할 수 있습니다.',
+  'training.hostedElsewhere': '이미 다른 학교에서 세션을 주최하고 있습니다. 먼저 세션을 종료해 주세요.',
   'training.addOption': '다음에 추가',
   'training.bannerLive': '강사가 진행하고 있습니다 — {type}',
   'training.bannerPaused': '훈련이 중단되었습니다',

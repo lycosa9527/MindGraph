@@ -2,7 +2,7 @@
 Redis Bayi Token Tracking Service
 ==================================
 
-High-performance token tracking for bayi mode authentication.
+High-performance token tracking for Bayi / 小致 jump authentication.
 
 Features:
 - Replay attack prevention (token can only be used once)

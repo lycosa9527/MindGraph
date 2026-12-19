@@ -10,7 +10,17 @@ import { onBeforeRouteLeave, useRoute } from 'vue-router'
 
 import { storeToRefs } from 'pinia'
 
-import { Bot, LayoutGrid, Maximize2, Plus, Save, Sparkles, Trash2, Undo2 } from '@lucide/vue'
+import {
+  Bot,
+  LayoutGrid,
+  Maximize2,
+  Plus,
+  Save,
+  Share2,
+  Sparkles,
+  Trash2,
+  Undo2,
+} from '@lucide/vue'
 
 import CanvasLlmMenuDropdown from '@/canvas-ribbon/CanvasLlmMenuDropdown.vue'
 import { isCanvasEditorRibbonFamily } from '@/canvas-ribbon/canvasEditorRibbon'
@@ -19,6 +29,7 @@ import {
   ConceptMapLabelPicker,
   ConceptMapRootConceptPicker,
 } from '@/components/canvas'
+import CanvasFileShareButton from '@/components/canvas/CanvasFileShareButton.vue'
 import DiagramShareReadonlyBar from '@/components/canvas/DiagramShareReadonlyBar.vue'
 import MindMapAiToolIcon from '@/components/canvas/MindMapAiToolIcon.vue'
 import MindMapWaterfallPanel from '@/components/canvas/MindMapWaterfallPanel.vue'
@@ -54,6 +65,7 @@ import {
   resetMindMapSideToolbarState,
   watchHomeworkLearningSheet,
 } from '@/composables/canvasToolbar/useMindMapSideToolbarState'
+import { eventBus } from '@/composables/core/useEventBus'
 import { DiagramSessionKey } from '@/composables/diagram/useDiagramSession'
 import { useDiagramAutoSave } from '@/composables/editor/useDiagramAutoSave'
 import { useSnapshotHistory } from '@/composables/editor/useSnapshotHistory'
@@ -353,6 +365,7 @@ onUnmounted(() => {
 
 <template>
   <div class="mobile-canvas flex flex-col flex-1 min-h-0 bg-gray-50 relative overflow-hidden">
+    <CanvasFileShareButton />
     <DiagramShareReadonlyBar
       v-if="diagramShareRole === 'viewer'"
       :editor-name="diagramShareEditorName"
@@ -564,6 +577,20 @@ onUnmounted(() => {
             v-if="useMindMapV2 && lsCanvas.showLearningSheet"
             :disabled="diagramShareRole === 'viewer'"
           />
+          <button
+            type="button"
+            class="bottom-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-100 active:bg-gray-200"
+            :aria-label="t('canvas.share.button')"
+            @click="eventBus.emit('canvas:share_requested', {})"
+          >
+            <Share2
+              :size="16"
+              class="text-gray-700"
+            />
+            <span class="text-xs font-medium text-gray-700"
+              ><I18nText k="canvas.share.button"
+            /></span>
+          </button>
           <MobileCanvasExportButton :mind-map-export="useMindMapV2" />
         </div>
       </div>

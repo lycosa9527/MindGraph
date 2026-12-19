@@ -441,7 +441,7 @@ onMounted(async () => {
   if (!isGuestAuthPath(route.path)) {
     await Promise.all([
       authStore.checkAuth().catch(() => false),
-      authStore.detectMode().catch(() => undefined),
+      authStore.loadPublicAuthConfig().catch(() => undefined),
     ])
   }
   installMindmateSeminarLiveSession()

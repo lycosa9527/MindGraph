@@ -8,7 +8,7 @@ import { useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
 
 import { useLanguage, useNotifications } from '@/composables'
-import { matchesSearchQuery } from '@/composables/sidebar/myResourceLibrary'
+import { type DiagramSheetKind, matchesSearchQuery } from '@/composables/sidebar/myResourceLibrary'
 import { promptLibraryName } from '@/composables/sidebar/promptLibraryName'
 import { diagramsInFolder } from '@/composables/sidebar/useDiagramArchiveHistory'
 import { useLibraryFolderDrag } from '@/composables/sidebar/useLibraryFolderDrag'
@@ -22,7 +22,10 @@ import {
 } from '@/utils/exportSavedDiagram'
 import type { LibraryFolderStyle } from '@/utils/libraryFolderStyle'
 
-export function useMyLibraryDiagramPane(searchQuery: () => string) {
+export function useMyLibraryDiagramPane(
+  searchQuery: () => string,
+  sheetKind: () => DiagramSheetKind = () => 'all'
+) {
   const KNOWN_TYPES = new Set<DiagramType>([
     'circle_map',
     'bubble_map',
@@ -78,8 +81,21 @@ export function useMyLibraryDiagramPane(searchQuery: () => string) {
     ].join(' ')
   }
 
+  function diagramMatchesSheetKind(diagram: SavedDiagram): boolean {
+    if (sheetKind() === 'canvas') {
+      return diagram.is_learning_sheet !== true
+    }
+    if (sheetKind() === 'learning_sheet') {
+      return diagram.is_learning_sheet === true
+    }
+    return true
+  }
+
   function diagramVisible(diagram: SavedDiagram): boolean {
-    return matchesSearchQuery(diagramHaystack(diagram), searchQuery())
+    return (
+      diagramMatchesSheetKind(diagram) &&
+      matchesSearchQuery(diagramHaystack(diagram), searchQuery())
+    )
   }
 
   const allFolders = computed(() => savedDiagramsStore.folders)
@@ -113,6 +129,9 @@ export function useMyLibraryDiagramPane(searchQuery: () => string) {
   )
   const savedCountLabel = computed(() =>
     formatDiagramCountLabel(savedDiagramsStore.savedDiagramCount, savedDiagramsStore.maxDiagrams)
+  )
+  const hasContent = computed(
+    () => savedDiagramsStore.diagrams.length > 0 || savedDiagramsStore.folders.length > 0
   )
 
   onMounted(() => {
@@ -301,10 +320,17 @@ export function useMyLibraryDiagramPane(searchQuery: () => string) {
     const ok = await savedDiagramsStore.moveDiagramToFolder(diagram.id, folderId)
     if (!ok) {
       notify.errorKey('sidebar.diagramHistory.moveFailed')
+      return
     }
+    notify.successKey(
+      folderId ? 'sidebar.diagramHistory.movedToFolder' : 'sidebar.diagramHistory.removedFromFolder'
+    )
   }
 
   async function renameDiagram(diagram: SavedDiagram): Promise<void> {
+    if (diagram.share_role === 'recipient') {
+      return
+    }
     const currentName = diagram.title || ''
     const name = await promptLibraryName(
       t,
@@ -315,7 +341,17 @@ export function useMyLibraryDiagramPane(searchQuery: () => string) {
     if (!name || name === currentName) {
       return
     }
-    await savedDiagramsStore.updateDiagram(diagram.id, { title: name })
+    const ok = await savedDiagramsStore.updateDiagram(diagram.id, { title: name })
+    if (!ok) {
+      notify.errorKey('sidebar.diagramHistory.renameFailed')
+    }
+  }
+
+  async function pinDiagram(diagram: SavedDiagram): Promise<void> {
+    const ok = await savedDiagramsStore.pinDiagram(diagram.id, !diagram.is_pinned)
+    if (!ok) {
+      notify.errorKey('sidebar.diagramHistory.pinFailed')
+    }
   }
 
   async function exportDiagram(diagram: SavedDiagram, format: string): Promise<void> {
@@ -361,17 +397,29 @@ export function useMyLibraryDiagramPane(searchQuery: () => string) {
   }
 
   async function deleteDiagram(diagram: SavedDiagram): Promise<void> {
+    const recipient = diagram.share_role === 'recipient'
     try {
       await ElMessageBox.confirm(
         diagram.title || t('sidebar.history.untitled'),
-        t('sidebar.actions.delete'),
+        recipient ? t('sidebar.actions.removeFromLibrary') : t('sidebar.actions.delete'),
         {
-          confirmButtonText: t('common.delete'),
+          confirmButtonText: recipient
+            ? t('sidebar.actions.removeFromLibrary')
+            : t('common.delete'),
           cancelButtonText: t('common.cancel'),
           type: 'warning',
         }
       )
     } catch {
+      return
+    }
+    if (recipient) {
+      const removed = await savedDiagramsStore.removeSharedDiagram(diagram.id)
+      if (removed) {
+        notify.successKey('sidebar.share.removed')
+      } else {
+        notify.errorKey('sidebar.share.removeFailed')
+      }
       return
     }
     const ok = await savedDiagramsStore.deleteDiagram(diagram.id)
@@ -384,7 +432,7 @@ export function useMyLibraryDiagramPane(searchQuery: () => string) {
 
   function onDiagramCommand(diagram: SavedDiagram, command: string): void {
     if (command === 'pin') {
-      void savedDiagramsStore.pinDiagram(diagram.id, !diagram.is_pinned)
+      void pinDiagram(diagram)
       return
     }
     if (command === 'rename') {
@@ -428,6 +476,7 @@ export function useMyLibraryDiagramPane(searchQuery: () => string) {
     allFolders,
     unfiled,
     savedCountLabel,
+    hasContent,
     bindNameInput,
     diagramsFor,
     itemMeta,

@@ -69,9 +69,12 @@ export function matchesSearchQuery(haystack: string, query: string): boolean {
   return terms.every((term) => fuzzyIncludes(haystack, term))
 }
 
-/** Newest first. Ties keep a stable kind and id order. */
+/** Pinned first, then newest. Ties keep a stable kind and id order. */
 export function sortResourcesByTime(items: LibraryResource[]): LibraryResource[] {
   return [...items].sort((a, b) => {
+    if (a.pinned !== b.pinned) {
+      return a.pinned ? -1 : 1
+    }
     if (a.updatedAt !== b.updatedAt) {
       return b.updatedAt - a.updatedAt
     }

@@ -75,6 +75,36 @@ async def test_same_host_non_temp_image_stays_on_https(monkeypatch: pytest.Monke
 
 
 @pytest.mark.asyncio
+async def test_school_host_temp_png_reads_local_disk(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A school-host temp image on production is the file on this disk."""
+    monkeypatch.setenv("EXTERNAL_BASE_URL", _WWW)
+    local = tmp_path / _PNG_NAME
+    local.write_bytes(b"\x89PNG\r\n")
+    url = f"https://yannan.mindspringedu.com/api/temp_images/{_PNG_NAME}"
+    with (
+        patch.object(png_mod, "TEMP_IMAGES_DIR", tmp_path),
+        patch.object(image_proxy.httpx2, "AsyncClient") as client,
+    ):
+        response = await image_proxy.proxy_image(url)
+    client.assert_not_called()
+    assert isinstance(response, FileResponse)
+    assert response.path == str(local)
+
+
+@pytest.mark.asyncio
+async def test_school_host_image_is_blocked_on_the_test_server(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The test process does not proxy school-host images."""
+    monkeypatch.setenv("EXTERNAL_BASE_URL", "https://test.mindspringedu.com")
+    url = "https://yannan.mindspringedu.com/assets/logo.png"
+    with pytest.raises(HTTPException) as exc_info:
+        await image_proxy.proxy_image(url)
+    assert exc_info.value.status_code == 403
+
+
+@pytest.mark.asyncio
 async def test_other_mindgraph_host_stays_on_https(monkeypatch: pytest.MonkeyPatch) -> None:
     """A temp image on www is fetched over HTTPS when this process is another host."""
     monkeypatch.setenv("EXTERNAL_BASE_URL", "https://test.example.com")

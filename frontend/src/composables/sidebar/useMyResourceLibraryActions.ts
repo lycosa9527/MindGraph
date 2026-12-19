@@ -12,6 +12,7 @@ import {
   usePinConversation,
   useRenameConversation,
 } from '@/composables/queries/useDifyMutations'
+import { useMoveMindmateConversation } from '@/composables/queries/useMindmateFolderQueries'
 import type { LibrarySeminarRow } from '@/composables/sidebar/librarySeminars'
 import type { LibraryResource } from '@/composables/sidebar/myResourceLibrary'
 import { promptLibraryName } from '@/composables/sidebar/promptLibraryName'
@@ -19,12 +20,18 @@ import { useMindMateStore } from '@/stores'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
 import { authFetch } from '@/utils/api'
 import {
+  downloadSavedDiagram,
+  libraryExportErrorKey,
+  libraryExportSuccessKey,
+} from '@/utils/exportSavedDiagram'
+import {
   type LibraryLearningSheet,
   deleteLibraryLearningSheet,
   downloadLibraryLearningSheet,
   fetchLibraryLearningSheetBlob,
 } from '@/utils/libraryLearningSheets'
 import {
+  notifyMindmateSeminarLibraryChanged,
   openLibraryConversation,
   openLibraryMindmateSeminar,
   openSavedMindmateSeminar,
@@ -53,10 +60,12 @@ export function useMyResourceLibraryActions(options: {
   const { mutate: pinConversation } = usePinConversation()
   const { mutate: renameConversation } = useRenameConversation()
   const { mutate: deleteConversation } = useDeleteConversation()
+  const { mutateAsync: moveConversation } = useMoveMindmateConversation()
 
   const viewerTitle = ref('')
   const viewerFormat = ref<'pdf' | 'docx'>('pdf')
   const viewerBlob = ref<Blob | null>(null)
+  const openingSheetId = ref('')
 
   function conversationRoute(id: string): {
     difyUser?: string
@@ -87,19 +96,43 @@ export function useMyResourceLibraryActions(options: {
     notify.errorKey('sidebar.diagramHistory.duplicateFailed')
   }
 
+  function renamePrompt(item: LibraryResource): string {
+    if (item.kind === 'conversation') {
+      return t('sidebar.chatHistory.renamePrompt')
+    }
+    if (item.kind === 'seminar') {
+      return t('mindmate.collabSavedRenamePrompt')
+    }
+    return t('sidebar.diagramHistory.renamePrompt')
+  }
+
+  function renameTitle(item: LibraryResource): string {
+    if (item.kind === 'conversation') {
+      return t('sidebar.chatHistory.renameTitle')
+    }
+    if (item.kind === 'seminar') {
+      return t('mindmate.collabSavedRenameTitle')
+    }
+    return t('sidebar.diagramHistory.renameTitle')
+  }
+
   async function renameItem(item: LibraryResource): Promise<void> {
+    if (item.kind === 'diagram') {
+      const diagram = savedDiagramsStore.diagrams.find((row) => String(row.id) === item.id)
+      if (diagram?.share_role === 'recipient') {
+        return
+      }
+    }
     const currentName = item.title.trim()
-    const name = await promptLibraryName(
-      t,
-      t('sidebar.actions.rename'),
-      t('sidebar.diagramHistory.renamePrompt'),
-      currentName
-    )
+    const name = await promptLibraryName(t, renameTitle(item), renamePrompt(item), currentName)
     if (!name || name === currentName) {
       return
     }
     if (item.kind === 'diagram') {
-      await savedDiagramsStore.updateDiagram(item.id, { title: name })
+      const ok = await savedDiagramsStore.updateDiagram(item.id, { title: name })
+      if (!ok) {
+        notify.errorKey('sidebar.diagramHistory.renameFailed')
+      }
       return
     }
     if (item.kind === 'seminar') {
@@ -111,20 +144,34 @@ export function useMyResourceLibraryActions(options: {
           body: JSON.stringify({ title: name }),
         }
       )
-      if (response.ok) {
-        options.seminars.value = options.seminars.value.map((row) =>
-          row.session_id === item.id ? { ...row, title: name } : row
-        )
+      if (!response.ok) {
+        notify.errorKey('mindmate.collabSavedRenameFailed')
+        return
       }
+      options.seminars.value = options.seminars.value.map((row) =>
+        row.session_id === item.id ? { ...row, title: name } : row
+      )
+      notifyMindmateSeminarLibraryChanged({ sessionId: item.id, title: name })
       return
     }
     mindMateStore.renameConversation(item.id, name)
-    renameConversation({ convId: item.id, name, ...conversationRoute(item.id) })
+    renameConversation(
+      { convId: item.id, name, ...conversationRoute(item.id) },
+      {
+        onError: () => {
+          mindMateStore.renameConversation(item.id, currentName)
+          notify.errorKey('sidebar.chatHistory.renameFailed')
+        },
+      }
+    )
   }
 
   async function pinItem(item: LibraryResource): Promise<void> {
     if (item.kind === 'diagram') {
-      await savedDiagramsStore.pinDiagram(item.id, !item.pinned)
+      const ok = await savedDiagramsStore.pinDiagram(item.id, !item.pinned)
+      if (!ok) {
+        notify.errorKey('sidebar.diagramHistory.pinFailed')
+      }
       return
     }
     if (item.kind === 'seminar') {
@@ -136,14 +183,24 @@ export function useMyResourceLibraryActions(options: {
           body: JSON.stringify({ pinned: !item.pinned }),
         }
       )
-      if (response.ok) {
-        options.seminars.value = options.seminars.value.map((row) =>
-          row.session_id === item.id ? { ...row, pinned: !item.pinned } : row
-        )
+      if (!response.ok) {
+        notify.errorKey('mindmate.collabSavedPinFailed')
+        return
       }
+      options.seminars.value = options.seminars.value.map((row) =>
+        row.session_id === item.id ? { ...row, pinned: !item.pinned } : row
+      )
+      notifyMindmateSeminarLibraryChanged({ sessionId: item.id })
       return
     }
-    pinConversation({ convId: item.id, ...conversationRoute(item.id) })
+    pinConversation(
+      { convId: item.id, ...conversationRoute(item.id) },
+      {
+        onError: () => {
+          notify.errorKey('sidebar.chatHistory.pinFailed')
+        },
+      }
+    )
   }
 
   function closeViewer(): void {
@@ -157,6 +214,10 @@ export function useMyResourceLibraryActions(options: {
   }
 
   async function openSheet(sheet: LibraryLearningSheet): Promise<void> {
+    if (openingSheetId.value) {
+      return
+    }
+    openingSheetId.value = sheet.id
     try {
       const blob = await fetchLibraryLearningSheetBlob(sheet.id)
       if (!blob) {
@@ -169,6 +230,8 @@ export function useMyResourceLibraryActions(options: {
       viewerBlob.value = blob
     } catch {
       notify.errorKey('sidebar.resource.learningSheetOpenFailed')
+    } finally {
+      openingSheetId.value = ''
     }
   }
 
@@ -208,16 +271,36 @@ export function useMyResourceLibraryActions(options: {
       await deleteSheet(sheet)
       return
     }
+    const diagram =
+      item.kind === 'diagram'
+        ? savedDiagramsStore.diagrams.find((row) => String(row.id) === item.id)
+        : undefined
+    const recipient = diagram?.share_role === 'recipient'
     try {
-      await ElMessageBox.confirm(options.itemTitle(item), t('sidebar.actions.delete'), {
-        confirmButtonText: t('common.delete'),
-        cancelButtonText: t('common.cancel'),
-        type: 'warning',
-      })
+      await ElMessageBox.confirm(
+        options.itemTitle(item),
+        recipient ? t('sidebar.actions.removeFromLibrary') : t('sidebar.actions.delete'),
+        {
+          confirmButtonText: recipient
+            ? t('sidebar.actions.removeFromLibrary')
+            : t('common.delete'),
+          cancelButtonText: t('common.cancel'),
+          type: 'warning',
+        }
+      )
     } catch {
       return
     }
     if (item.kind === 'diagram') {
+      if (diagram?.share_role === 'recipient') {
+        const removed = await savedDiagramsStore.removeSharedDiagram(item.id)
+        if (removed) {
+          notify.successKey('sidebar.share.removed')
+        } else {
+          notify.errorKey('sidebar.share.removeFailed')
+        }
+        return
+      }
       const ok = await savedDiagramsStore.deleteDiagram(item.id)
       if (ok) {
         notify.successKey('sidebar.diagramHistory.deleted')
@@ -237,10 +320,73 @@ export function useMyResourceLibraryActions(options: {
       }
       options.seminars.value = options.seminars.value.filter((row) => row.session_id !== item.id)
       notify.successKey('mindmate.collabSavedDeleted')
+      notifyMindmateSeminarLibraryChanged({ sessionId: item.id })
       return
     }
+    const snapshot = mindMateStore.conversations.find((row) => row.id === item.id)
     mindMateStore.deleteConversation(item.id)
-    deleteConversation({ convId: item.id, ...conversationRoute(item.id) })
+    deleteConversation(
+      { convId: item.id, ...conversationRoute(item.id) },
+      {
+        onError: () => {
+          if (snapshot && !mindMateStore.conversations.some((row) => row.id === snapshot.id)) {
+            mindMateStore.conversations.unshift(snapshot)
+          }
+          notify.errorKey('sidebar.chatHistory.deleteFailed')
+        },
+      }
+    )
+  }
+
+  async function exportDiagramItem(item: LibraryResource, format: string): Promise<void> {
+    const result = await savedDiagramsStore.getDiagram(item.id)
+    if (!result.ok) {
+      notify.errorKey(libraryExportErrorKey(format))
+      return
+    }
+    const loading = notify.showLoading(t('canvas.topBar.export'))
+    try {
+      const delivered = await downloadSavedDiagram(
+        result.diagram.spec,
+        result.diagram.diagram_type || item.diagramType,
+        format,
+        result.diagram.title || item.title || '',
+        t('sidebar.history.untitled')
+      )
+      if (delivered !== 'cancelled') {
+        notify.successKey(libraryExportSuccessKey(format))
+      }
+    } catch (error) {
+      console.error('Library diagram export failed:', error)
+      notify.errorKey(libraryExportErrorKey(format))
+    } finally {
+      loading.close()
+    }
+  }
+
+  async function moveDiagramItem(item: LibraryResource, folderId: string | null): Promise<void> {
+    const ok = await savedDiagramsStore.moveDiagramToFolder(item.id, folderId)
+    if (!ok) {
+      notify.errorKey('sidebar.diagramHistory.moveFailed')
+      return
+    }
+    notify.successKey(
+      folderId ? 'sidebar.diagramHistory.movedToFolder' : 'sidebar.diagramHistory.removedFromFolder'
+    )
+  }
+
+  async function moveConversationItem(
+    item: LibraryResource,
+    folderId: string | null
+  ): Promise<void> {
+    try {
+      await moveConversation({ conversationId: item.id, folderId })
+      notify.successKey(
+        folderId ? 'sidebar.chatHistory.movedToFolder' : 'sidebar.chatHistory.removedFromFolder'
+      )
+    } catch {
+      notify.errorKey('sidebar.chatHistory.moveFailed')
+    }
   }
 
   function onCardCommand(item: LibraryResource, command: string): void {
@@ -269,6 +415,31 @@ export function useMyResourceLibraryActions(options: {
     }
     if (command === 'delete') {
       void deleteItem(item)
+      return
+    }
+    if (command.startsWith('export:') && item.kind === 'diagram') {
+      void exportDiagramItem(item, command.slice(7))
+      return
+    }
+    if (command === 'unfile') {
+      if (item.kind === 'diagram') {
+        void moveDiagramItem(item, null)
+        return
+      }
+      if (item.kind === 'conversation') {
+        void moveConversationItem(item, null)
+      }
+      return
+    }
+    if (command.startsWith('folder:')) {
+      const folderId = command.slice(7)
+      if (item.kind === 'diagram') {
+        void moveDiagramItem(item, folderId)
+        return
+      }
+      if (item.kind === 'conversation') {
+        void moveConversationItem(item, folderId)
+      }
     }
   }
 

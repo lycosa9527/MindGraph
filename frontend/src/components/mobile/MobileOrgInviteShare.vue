@@ -6,7 +6,7 @@ import { computed } from 'vue'
 
 import { Copy, Pencil } from '@lucide/vue'
 
-import { useLanguage, usePublicSiteUrl } from '@/composables'
+import { useLanguage } from '@/composables'
 import { mobileOrgInviteClipboardText } from '@/utils/mobileOrganizations'
 
 const props = defineProps<{
@@ -21,13 +21,12 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useLanguage()
-const { publicSiteUrl } = usePublicSiteUrl()
 
 const shareText = computed(() =>
   mobileOrgInviteClipboardText(
     (key, named) => t(key, named),
     { name: props.organizationName, invitationCode: props.invitationCode },
-    publicSiteUrl.value,
+    props.inviteLink,
     String(t('admin.organizationName'))
   )
 )

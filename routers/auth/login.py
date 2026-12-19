@@ -32,6 +32,7 @@ from models.requests.requests_auth import (
 )
 from services.auth.geo_cn_mainland_cookie import json_forbidden_cn_geo
 from services.auth.geoip_country import email_cn_geo_blocked
+from services.auth.school_sso.identity import is_school_sso_phone
 from services.auth.vpn_geo_enforcement import record_vpn_login_geo
 from services.infrastructure.security.abuseipdb_service import (
     schedule_abuseipdb_report_on_lockout,
@@ -53,7 +54,6 @@ from services.redis.session.redis_session_manager import (
 )
 from services.utils.error_types import DATABASE_ERRORS, REDIS_ERRORS
 from utils.auth import (
-    AUTH_MODE,
     EMAIL_LOGIN_CN_BLOCK_ENABLED,
     LOCKOUT_DURATION_MINUTES,
     MAX_LOGIN_ATTEMPTS,
@@ -85,8 +85,9 @@ from .user_session_prefs import coerce_overseas_ui_language_prefs
 
 
 def _password_accepted(user: User, plain_password: str) -> bool:
-    """Bayi jump-in accounts sign in from the school link, not a password."""
-    if is_bayi_sso_phone(getattr(user, "phone", None)):
+    """School jump-in accounts sign in from the school link, not a password."""
+    phone = getattr(user, "phone", None)
+    if is_bayi_sso_phone(phone) or is_school_sso_phone(phone):
         verify_password_timing_dummy(plain_password)
         return False
     return verify_password(plain_password, user.password_hash)
@@ -475,8 +476,7 @@ async def login(
         raise HTTPException(status_code=status.HTTP_423_LOCKED, detail=error_msg)
 
     # Email login: block GeoIP CN unless whitelisted (phone login unchanged).
-    # Skipped in bayi for school deployments.
-    if request.email and cached_user and EMAIL_LOGIN_CN_BLOCK_ENABLED and AUTH_MODE != "bayi":
+    if request.email and cached_user and EMAIL_LOGIN_CN_BLOCK_ENABLED:
         whitelisted = getattr(cached_user, "email_login_whitelisted_from_cn", False)
         must_deny, geo_msg_key, stamp_cn = email_cn_geo_blocked(
             get_client_ip(http_request),
@@ -761,7 +761,7 @@ async def login_with_email(
     if org:
         org = await enforce_org_accessible_or_raise(org, lang, user)
 
-    if EMAIL_LOGIN_CN_BLOCK_ENABLED and AUTH_MODE != "bayi":
+    if EMAIL_LOGIN_CN_BLOCK_ENABLED:
         must_deny, geo_msg_key, stamp_cn = email_cn_geo_blocked(
             get_client_ip(http_request),
             http_request,

@@ -30,6 +30,7 @@ import {
   RotateCw,
   Save,
   School,
+  Share2,
   Sparkles,
   Trash2,
   Upload,
@@ -408,6 +409,12 @@ const fileTools = computed<RemoteTool[]>(() => [
     labelKey: 'canvas.toolbar.export',
     icon: Download,
     run: () => ribbon.exportPng(),
+  },
+  {
+    id: 'share',
+    labelKey: 'canvas.share.button',
+    icon: Share2,
+    run: () => eventBus.emit('canvas:share_requested', {}),
   },
   {
     id: 'reset',

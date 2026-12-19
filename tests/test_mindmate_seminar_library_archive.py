@@ -2,17 +2,26 @@
 
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
 from datetime import UTC, datetime
+from typing import Any, AsyncIterator
+from unittest.mock import AsyncMock, MagicMock, patch
+
+import pytest
 
 from models.domain.mindmate_seminar import MindmateSeminarSession
 from services.features.mindmate_seminar.library_archive import (
     finished_seminar_save_block_reason,
+    merge_library_sessions,
     saved_seminar_edit_block_reason,
     saved_seminar_summary,
     saved_seminar_title_error,
     viewer_may_open_saved_seminar,
 )
-from services.features.mindmate_seminar.library_cards import library_card_members
+from services.features.mindmate_seminar.library_cards import (
+    attach_library_card_fields,
+    library_card_members,
+)
 from services.features.mindmate_seminar.reopen_session import (
     reopen_block_reason,
     reopen_duration,
@@ -88,6 +97,34 @@ def test_saved_seminar_summary_includes_save_time() -> None:
     assert summary["live"] is False
     assert summary["pinned"] is False
     assert summary["owned"] is True
+
+
+def test_live_rooms_missing_from_the_list_window_are_kept() -> None:
+    """A live room older than the recency window still belongs on the library list."""
+    ended_at = datetime(2026, 9, 28, tzinfo=UTC)
+    listed = MindmateSeminarSession(
+        id="ended-1",
+        code="END-END",
+        owner_user_id=7,
+        title="Ended",
+        visibility="organization",
+        duration_preset="today",
+        started_at=ended_at,
+        ended_at=ended_at,
+        library_saved_at=ended_at,
+    )
+    live = MindmateSeminarSession(
+        id="live-1",
+        code="LIV-LIV",
+        owner_user_id=7,
+        title="Live",
+        visibility="organization",
+        duration_preset="today",
+        started_at=ended_at,
+        ended_at=None,
+    )
+    merged = merge_library_sessions([listed], [listed, live])
+    assert [session.id for session in merged] == ["ended-1", "live-1"]
 
 
 def test_blank_or_oversized_titles_are_rejected() -> None:
@@ -208,3 +245,42 @@ def test_library_card_members_keep_the_host_first() -> None:
     assert members[0]["name"] == "Host"
     assert members[1]["name"] == "Guest"
     assert members[2]["name"] == "User 9"
+
+
+@pytest.mark.asyncio
+async def test_library_card_fields_use_one_system_session() -> None:
+    """Roster, last message, names, and cross-school flags share one session."""
+    saved_at = datetime(2026, 9, 28, tzinfo=UTC)
+    session = MindmateSeminarSession(
+        id="session-1",
+        code="ABC-DEF",
+        owner_user_id=7,
+        title="Grade 5 seminar",
+        visibility="organization",
+        duration_preset="today",
+        started_at=saved_at,
+        ended_at=saved_at,
+        library_saved_at=saved_at,
+    )
+    summaries: list[dict[str, Any]] = [{"session_id": "session-1", "visibility": "organization"}]
+    empty = MagicMock()
+    empty.all.return_value = []
+    db = AsyncMock()
+    db.execute = AsyncMock(return_value=empty)
+    opened = 0
+
+    @asynccontextmanager
+    async def _session() -> AsyncIterator[AsyncMock]:
+        nonlocal opened
+        opened += 1
+        yield db
+
+    with (
+        patch("services.features.mindmate_seminar.library_cards.system_rls_session", _session),
+        patch("services.features.mindmate_seminar.org_listing.system_rls_session", _session),
+    ):
+        rows = await attach_library_card_fields(summaries, [session])
+
+    assert opened == 1
+    assert rows[0]["members"][0]["user_id"] == 7
+    assert rows[0]["cross_school"] is False

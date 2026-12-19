@@ -7,15 +7,13 @@ export default {
   'app.aiDisclaimer': 'Nilikha ng AI ang nilalaman; pakisuri nang maigi.',
   'app.brandName': 'Mind Platform',
   'app.guestMainLoginPrompt': 'Mag-sign in para gamitin ang lugar na ito',
-  'app.browserLocale.body':
-    'Mas gusto ng browser mo ang {name}. Palitan ang interface ng app para tumugma?',
+  'app.browserLocale.body': 'Mas gusto ng browser mo ang {name}. Palitan ang interface ng app para tumugma?',
   'app.browserLocale.dontAsk': 'Huwag nang tanungin muli',
   'app.browserLocale.keepChinese': 'Panatilihin ang Chinese',
   'app.browserLocale.switch': 'Palitan',
   'app.browserLocale.title': 'Palitan ang wika ng interface?',
   'app.testServer.badge': 'TEST',
-  'app.testServer.body':
-    'Si Roy, nakasandal, ay nagpapaalala: nasa test server ka. Madalas offline ang site na ito para sa testing—gamitin ang live site para sa tunay na trabaho.',
+  'app.testServer.body': 'Si Roy, nakasandal, ay nagpapaalala: nasa test server ka. Madalas offline ang site na ito para sa testing—gamitin ang live site para sa tunay na trabaho.',
   'app.testServer.confirm': 'Manatili sa test',
   'app.testServer.jump': 'Pumunta sa live site',
   'app.testServer.productionHost': 'www.mindspringedu.com',
@@ -23,8 +21,7 @@ export default {
   'app.testServer.watermark': 'kapaligiran ng pagsubok',
   'app.schoolExpired.acknowledge': 'alam',
   'app.schoolExpired.badge': 'Nag-expire na',
-  'app.schoolExpired.body':
-    'Ang deadline ng produkto ng paaralan ay nag-expire na. Na-lock ang mga guro at administrador ng paaralan. Upang mag-renew, mangyaring makipag-ugnayan sa administrator ng platform.',
+  'app.schoolExpired.body': 'Ang deadline ng produkto ng paaralan ay nag-expire na. Na-lock ang mga guro at administrador ng paaralan. Upang mag-renew, mangyaring makipag-ugnayan sa administrator ng platform.',
   'app.schoolExpired.env': 'subscription',
   'app.schoolExpired.host': '{school} · Petsa ng Pag-expire {date}',
   'app.schoolExpired.signOut': 'Log out',
@@ -76,8 +73,7 @@ export default {
   'diagramTemplate.allModelsFailed': 'Nabigo ang lahat ng model, subukan muli',
   'diagramTemplate.generated': 'Na-generate ang diagram ({model})',
   'diagramTemplate.generationFailed': 'Nabigo ang pag-generate',
-  'diagramTemplate.promptTooLong':
-    'Masyadong mahaba ang prompt ({length} chars). Maximum ay {max} chars.',
+  'diagramTemplate.promptTooLong': 'Masyadong mahaba ang prompt ({length} chars). Maximum ay {max} chars.',
   'diagramTemplates.brace_map': 'Hatiin ang 【subject】 gamit ang brace map.',
   'diagramTemplates.bridge_map': 'Gumuhit ng bridge map para sa relasyon 【relation】.',
   'diagramTemplates.bubble_map': 'Gumamit ng bubble map para ilarawan ang 【topic】.',
@@ -90,6 +86,7 @@ export default {
   'meta.pageTitle.admin': 'Admin panel',
   'meta.pageTitle.auth': 'Mag-sign in',
   'meta.pageTitle.canvas': 'canvas',
+  'meta.pageTitle.diagramShare': 'Open share',
   'meta.pageTitle.training': 'pagsasanay sa paaralan',
   'meta.pageTitle.dashboardLogin': 'Pag-login sa dashboard',
   'meta.pageTitle.default': 'Mind Platform',
@@ -108,10 +105,8 @@ export default {
   'meta.pageTitle.mindmate': 'MindMate',
   'meta.pageTitle.kitty': 'Kitty',
   'meta.pageTitle.orgs': 'Pamamahala ng organisasyon',
-  'canvas.kittyMobileIndicatorHint':
-    'May phone Kitty session (nagsimula ang mic) na naka-link sa diagram na ito. Gamitin ang phone mo para makipag-usap kay Kitty.',
-  'canvas.kittyMobileIndicatorAria':
-    'Status: Nakakonekta ang Mobile Kitty sa MindGraph canvas na ito. Makipag-ugnayan sa phone mo.',
+  'canvas.kittyMobileIndicatorHint': 'May phone Kitty session (nagsimula ang mic) na naka-link sa diagram na ito. Gamitin ang phone mo para makipag-usap kay Kitty.',
+  'canvas.kittyMobileIndicatorAria': 'Status: Nakakonekta ang Mobile Kitty sa MindGraph canvas na ito. Makipag-ugnayan sa phone mo.',
   'canvas.kittyMobileIndicatorTitle': 'Mobile Kitty',
   'canvas.kittyMobileIndicatorListening': 'Nakikinig ang telepono',
   'canvas.kittyMobileIndicatorSpeaking': 'Sumasagot ang telepono',
@@ -151,8 +146,7 @@ export default {
   'kitty.voiceCommand.set_content_level': 'Propesyonal na nilalaman: {detail}',
   'kitty.voiceCommand.set_branch_numbering': 'Numero: {detail}',
   'kitty.voiceCommand.start_inline_recommendations': 'Inline na rekomendasyon',
-  'kitty.voiceCommand.add_node_with_recommendations':
-    'Magdagdag ng node na may rekomendasyon: {detail}',
+  'kitty.voiceCommand.add_node_with_recommendations': 'Magdagdag ng node na may rekomendasyon: {detail}',
   'kitty.voiceCommand.explain_node': 'Ipaliwanag ang node: {detail}',
   'mobile.mindgraphDesc': 'Ahente sa mind mapping',
   'mobile.mindmateDesc': 'Ahente sa teaching research',
@@ -178,10 +172,8 @@ export default {
   'mobile.kittyKeyboardToggle': 'Input ng teksto',
   'mobile.kittyEnd': 'Tapusin',
   'mobile.kittyWelcomeLine': 'Ibahagi ang mga ideya mo',
-  'mobile.kittyWelcomeSub':
-    'Magtanong gamit ang boses o mag-type. Magbukas ng naka-save na diagram sa phone o desktop para manatiling synced si Kitty sa MindGraph.',
-  'mobile.kittyNeedsDesktopOwner':
-    'Buksan ang diagram na ito sa desktop MindGraph para mailapat ang mga edit. Puwedeng makipag-chat pa rin ang phone Kitty hanggang makakonekta ang canvas.',
+  'mobile.kittyWelcomeSub': 'Magtanong gamit ang boses o mag-type. Magbukas ng naka-save na diagram sa phone o desktop para manatiling synced si Kitty sa MindGraph.',
+  'mobile.kittyNeedsDesktopOwner': 'Buksan ang diagram na ito sa desktop MindGraph para mailapat ang mga edit. Puwedeng makipag-chat pa rin ang phone Kitty hanggang makakonekta ang canvas.',
   'mobile.kittyConnecting': 'Kumokonekta…',
   'mobile.kittyInputPlaceholder': 'Mag-type ng mensahe…',
   'mobile.kittySend': 'Ipadala',
@@ -192,10 +184,8 @@ export default {
   'mobile.kittyDiagramUpdated': 'Na-update ang diagram',
   'mobile.kittyConnectFailed': 'Nabigo ang koneksyon. Suriin ang network at subukan muli.',
   'mobile.kittyDisconnected': 'Nawala ang voice connection. Kumokonekta muli…',
-  'mobile.kittyEnableServerHint':
-    'I-enable ang FEATURE_KITTY_AGENT=True sa server .env at i-restart ang API.',
-  'mobile.kittyServerDisabledBanner':
-    'Naka-disable ang Kitty voice sa environment na ito. I-enable ang FEATURE_KITTY_AGENT sa server .env at i-restart.',
+  'mobile.kittyEnableServerHint': 'I-enable ang FEATURE_KITTY_AGENT=True sa server .env at i-restart ang API.',
+  'mobile.kittyServerDisabledBanner': 'Naka-disable ang Kitty voice sa environment na ito. I-enable ang FEATURE_KITTY_AGENT sa server .env at i-restart.',
   'mobile.kittyDiagramPickerTitle': 'Pumili ng diagram',
   'mobile.kittyDiagramPickerLoading': 'Naglo-load…',
   'mobile.kittyDiagramPickerEmpty': 'Walang naka-save na diagram',
@@ -208,10 +198,8 @@ export default {
   'mobile.kittyNewMindmapDesktopFailed': 'Na-save ang mind map, pero hindi ma-notify ang desktop.',
   'mobile.kittyDiagramPinned': 'Naka-pin',
   'mobile.kittyDiagramPickFailed': 'Hindi ma-load ang diagram na iyon. Subukan muli mamaya.',
-  'mobile.kittyEphemeralScopePinned':
-    'Gumagamit ng temporary session — pumili o gumawa ng naka-save na diagram para mag-sync sa desktop.',
-  'mobile.kittyEphemeralScopeDegraded':
-    'Maaaring out of sync ang desktop pairing. Magbukas ng naka-save na diagram para muling kumonekta.',
+  'mobile.kittyEphemeralScopePinned': 'Gumagamit ng temporary session — pumili o gumawa ng naka-save na diagram para mag-sync sa desktop.',
+  'mobile.kittyEphemeralScopeDegraded': 'Maaaring out of sync ang desktop pairing. Magbukas ng naka-save na diagram para muling kumonekta.',
   'mobile.kittyDesktopJumpFailed': 'Napalitan ang diagram, pero hindi ma-notify ang desktop.',
   'mobile.kittyDiagramSelected': 'Napili ang diagram; bubuksan ito ng desktop.',
   'mobile.kittyCurrentDiagramLabel': 'Kasalukuyang diagram',
@@ -220,28 +208,22 @@ export default {
   'mobile.kittyHubSourceLive': 'Hub: totoong oras',
   'mobile.kittyHubSourceLibrary': 'Hub: aklatan',
   'mobile.kittyHubSourceEmpty': 'Hub: walang laman',
-  'mobile.kittyMicPttTitle':
-    'Pindutin nang matagal para magsalita; bitawan para ipadala. Pindutin nang matagal ang Space kapag hindi nagta-type sa field.',
-  'mobile.kittyMicPttAria':
-    'Pindutin nang matagal para magsalita: hawakan ang mikropono para magsalita, bitawan para ipadala. Pindutin nang matagal ang Space kapag hindi nagta-type sa message field.',
+  'mobile.kittyMicPttTitle': 'Pindutin nang matagal para magsalita; bitawan para ipadala. Pindutin nang matagal ang Space kapag hindi nagta-type sa field.',
+  'mobile.kittyMicPttAria': 'Pindutin nang matagal para magsalita: hawakan ang mikropono para magsalita, bitawan para ipadala. Pindutin nang matagal ang Space kapag hindi nagta-type sa message field.',
   'mobile.kittyHoldToSpeak': 'Pindutin nang matagal para magsalita',
   'mobile.kittyReleaseToSend': 'Bitawan para ipadala',
   'mobile.kittyListenManual': 'hawakan at sabihin',
   'mobile.kittyListenAuto': 'awtomatikong pakikinig',
-  'mobile.kittyListenAutoHint':
-    'Half-duplex: Naka-on lang ang mikropono kapag nakikinig, at naka-off kapag nagsasalita si Kitty.',
+  'mobile.kittyListenAutoHint': 'Half-duplex: Naka-on lang ang mikropono kapag nakikinig, at naka-off kapag nagsasalita si Kitty.',
   'mobile.kittyListenModeToggle': 'Lumipat ng awtomatikong pakikinig',
   'mobile.kittyListening': 'nakikinig',
   'mobile.kittySpeaking': 'Sumasagot',
   'mobile.kittyThinking': 'iniisip',
   'mobile.kittyTapToListen': 'I-click upang simulan ang pakikinig',
   'mobile.kittyTapToStopListen': 'I-click para huminto',
-  'mobile.kittyMicInsecure':
-    'Ang kasalukuyang pahina ay hindi isang secure na koneksyon (HTTPS) at ang mikropono ay naka-off. Mangyaring gamitin ang keyboard sa halip.',
-  'mobile.kittyMicToggleTitle':
-    'Pindutin nang matagal para magsalita; bitawan para ipadala. Pindutin nang matagal ang Space kapag hindi nagta-type sa field.',
-  'mobile.kittyMicToggleAria':
-    'Pindutin nang matagal para magsalita: hawakan ang mikropono para magsalita, bitawan para huminto.',
+  'mobile.kittyMicInsecure': 'Ang kasalukuyang pahina ay hindi isang secure na koneksyon (HTTPS) at ang mikropono ay naka-off. Mangyaring gamitin ang keyboard sa halip.',
+  'mobile.kittyMicToggleTitle': 'Pindutin nang matagal para magsalita; bitawan para ipadala. Pindutin nang matagal ang Space kapag hindi nagta-type sa field.',
+  'mobile.kittyMicToggleAria': 'Pindutin nang matagal para magsalita: hawakan ang mikropono para magsalita, bitawan para huminto.',
   'mobile.kittyClickWheelAria': 'Mag-swipe o mag-tap para pumili ng node',
   'mobile.kittyClickWheelHint': 'Mag-swipe o mag-tap ng chips: branch → children',
   'mobile.kittyClickWheelEmptyLabel': 'Walang pamagat na node',
@@ -251,27 +233,20 @@ export default {
   'mobile.kittyClickWheelNext': 'Susunod na node',
   'mobile.kittyClickWheelSelect': 'Piliin ang kasalukuyang node',
   'mobile.kittyLlmRowAria': 'Pumili ng AI model',
-  'mobile.kittyPhotoNeedsDiagram':
-    'Magbukas o pumili muna ng naka-save na diagram, saka kumuha ng larawan para i-extract ang text.',
+  'mobile.kittyPhotoNeedsDiagram': 'Magbukas o pumili muna ng naka-save na diagram, saka kumuha ng larawan para i-extract ang text.',
   'mobile.kittyPhotoInvalidType': 'Pumili ng JPG, PNG, o WebP na larawan.',
   'mobile.kittyPhotoTooLarge': 'Masyadong malaki ang larawan. Maximum size ay 10MB.',
   'mobile.kittyPhotoProgressDetecting': 'Pinoproseso ang larawan…',
   'mobile.kittyPhotoUserBubble': '📷 Larawan',
   'mobile.kittyPhotoUntitledMap': 'mapa ng isip',
-  'mobile.kittyPhotoHanddrawnReply':
-    'May natukoy na hand-drawn mind map na “{topic}”. Muli itong binuo sa canvas; na-save ang outline sa Document Summary.',
-  'mobile.kittyPhotoHanddrawnLocalReply':
-    'May natukoy na hand-drawn mind map na “{topic}”. Muli itong binuo dito; na-save ang outline sa Document Summary. Hindi natapos ang library sync — buksan muli ang diagram kung mukhang luma ang canvas.',
-  'mobile.kittyPhotoOcrReply':
-    'Na-extract ang text mula sa larawan:\n{excerpt}\n\nAng buong text ay nasa Document Summary.',
+  'mobile.kittyPhotoHanddrawnReply': 'May natukoy na hand-drawn mind map na “{topic}”. Muli itong binuo sa canvas; na-save ang outline sa Document Summary.',
+  'mobile.kittyPhotoHanddrawnLocalReply': 'May natukoy na hand-drawn mind map na “{topic}”. Muli itong binuo dito; na-save ang outline sa Document Summary. Hindi natapos ang library sync — buksan muli ang diagram kung mukhang luma ang canvas.',
+  'mobile.kittyPhotoOcrReply': 'Na-extract ang text mula sa larawan:\n{excerpt}\n\nAng buong text ay nasa Document Summary.',
   'mobile.kittyPhotoUploadFailed': 'Hindi ma-upload ang larawan.',
-  'mobile.kittyPickDiagramToEdit':
-    'Magbukas o pumili muna ng naka-save na diagram, saka pindutin nang matagal para magsalita o mag-type para i-edit.',
-  'mobile.kittyHubSyncFailed':
-    'Hindi ma-sync ang diagram kay Kitty. Suriin ang koneksyon at subukan muli.',
+  'mobile.kittyPickDiagramToEdit': 'Magbukas o pumili muna ng naka-save na diagram, saka pindutin nang matagal para magsalita o mag-type para i-edit.',
+  'mobile.kittyHubSyncFailed': 'Hindi ma-sync ang diagram kay Kitty. Suriin ang koneksyon at subukan muli.',
   'mobile.kittyDesktopDiagramFollowed': 'Lumipat sa diagram na bukas sa desktop',
-  'mobile.kittyScopeDivergence':
-    'Nagbukas ang desktop ng ibang diagram. Piliin kung paano mag-sync:',
+  'mobile.kittyScopeDivergence': 'Nagbukas ang desktop ng ibang diagram. Piliin kung paano mag-sync:',
   'mobile.kittyScopeFollowDesktop': 'Sundan ang desktop diagram',
   'mobile.kittyScopeOpenOnDesktop': 'Buksan ang phone diagram sa desktop',
   'mobile.kittyScopeKeepSplitAction': 'Panatilihing hiwalay',
@@ -282,32 +257,23 @@ export default {
   'browserPlugin.back': 'bumalik',
   'browserPlugin.heroMark': 'Matt',
   'browserPlugin.heroTitle': 'browser plug-in',
-  'browserPlugin.heroBody':
-    'Kolektahin ang webpage na iyong tinitingnan sa isang mind map at tanungin ang MindMate gamit ang pahinang ito. Maaari ka ring kumuha ng mga dokumento mula sa mga website ng pagtuturo.',
+  'browserPlugin.heroBody': 'Kolektahin ang webpage na iyong tinitingnan sa isang mind map at tanungin ang MindMate gamit ang pahinang ito. Maaari ka ring kumuha ng mga dokumento mula sa mga website ng pagtuturo.',
   'browserPlugin.downloadChrome': 'Chrome browser',
   'browserPlugin.downloadEdge': 'Edge browser',
-  'browserPlugin.entryTitle':
-    'Mula sa isang web page hanggang sa mga mapa, pag-uusap at mga dokumento',
-  'browserPlugin.entryBody':
-    'Naka-install sa Chrome o Edge. Buksan ang page at i-click ang icon ng extension.',
+  'browserPlugin.entryTitle': 'Mula sa isang web page hanggang sa mga mapa, pag-uusap at mga dokumento',
+  'browserPlugin.entryBody': 'Naka-install sa Chrome o Edge. Buksan ang page at i-click ang icon ng extension.',
   'browserPlugin.cardMapTitle': 'Bumuo ng mga mapa ng isip',
-  'browserPlugin.cardMapBody':
-    'Basahin ang kasalukuyang pahina o ang tekstong pinili mo at mag-download ng PNG na mapa.',
+  'browserPlugin.cardMapBody': 'Basahin ang kasalukuyang pahina o ang tekstong pinili mo at mag-download ng PNG na mapa.',
   'browserPlugin.cardChatTitle': 'Magtanong gamit ang isang web page',
-  'browserPlugin.cardChatBody':
-    'Ang unang linya ng isang bagong pag-uusap ay maaaring ilakip sa kasalukuyang web page at magtanong tungkol sa mga artikulo o mga halimbawa ng aralin.',
+  'browserPlugin.cardChatBody': 'Ang unang linya ng isang bagong pag-uusap ay maaaring ilakip sa kasalukuyang web page at magtanong tungkol sa mga artikulo o mga halimbawa ng aralin.',
   'browserPlugin.cardDocTitle': 'I-extract ang mga dokumento sa pagtuturo',
-  'browserPlugin.cardDocBody':
-    'Mag-save ng mga dokumento sa iyong lokal na makina sa CNKI, National Smart Education Platform, Baidu Library at iba pang mga site.',
+  'browserPlugin.cardDocBody': 'Mag-save ng mga dokumento sa iyong lokal na makina sa CNKI, National Smart Education Platform, Baidu Library at iba pang mga site.',
   'browserPlugin.mapTitle': 'I-convert ang mga web page sa mga nae-edit na mapa sa isang click',
-  'browserPlugin.mapBody':
-    "Magsimula sa toolbar, right-click na menu, o mga shortcut key. Kapag walang napiling teksto, kukunin ang pangunahing teksto hangga't maaari.",
+  'browserPlugin.mapBody': 'Magsimula sa toolbar, right-click na menu, o mga shortcut key. Kapag walang napiling teksto, kukunin ang pangunahing teksto hangga\'t maaari.',
   'browserPlugin.chatTitle': 'Magtanong sa page na ito',
-  'browserPlugin.chatBody':
-    'Lagyan ng check ang Isama ang kasalukuyang nilalaman ng web page. Ang mga halimbawa ng kurso ng National Smart Education Platform ay pagsasamahin ang teksto mula sa courseware at disenyo ng pagtuturo.',
+  'browserPlugin.chatBody': 'Lagyan ng check ang Isama ang kasalukuyang nilalaman ng web page. Ang mga halimbawa ng kurso ng National Smart Education Platform ay pagsasamahin ang teksto mula sa courseware at disenyo ng pagtuturo.',
   'browserPlugin.docTitle': 'Kumuha ng mga dokumento nang direkta mula sa website ng pagtuturo',
-  'browserPlugin.docBody':
-    'Tukuyin ang mga pahina sa pagbabasa ng CNKI, mga halimbawa ng aralin sa matalinong edukasyon at mga pahina ng aklatan, at lokal na mag-save ng PDF o teksto.',
+  'browserPlugin.docBody': 'Tukuyin ang mga pahina sa pagbabasa ng CNKI, mga halimbawa ng aralin sa matalinong edukasyon at mga pahina ng aklatan, at lokal na mag-save ng PDF o teksto.',
   'meta.pageTitle.publicDashboard': 'MG National Data Center',
   'meta.pageTitle.schoolDashboard': 'Dashboard ng paaralan',
   'meta.pageTitle.smartResponse': 'Matalinong tugon',
@@ -343,15 +309,13 @@ export default {
   'settings.language.canvasInputLaptop': 'kuwaderno',
   'settings.language.canvasInputMobile': 'cellphone',
   'settings.language.canvasInputBoard': 'elektronikong whiteboard',
-  'settings.language.canvasInputHint':
-    'I-save sa device na ito. Gamitin ang gulong ng keyboard at mouse upang mag-zoom, mag-drag pakaliwa at pakanan upang magtanggal, at mag-drag pataas at pababa upang magdagdag ng mga node sa parehong antas. Pagpili ng isang daliri at pag-pan ng dalawang daliri ng mga notebook. I-drag at i-pan gamit ang isang daliri sa mobile phone. Gumamit ng dalawang daliri para mag-pan sa electronic whiteboard, mag-swipe pakaliwa at pakanan para tanggalin, mag-swipe pataas at pababa para magdagdag ng mga node ng parehong level, at palakihin ang branch button.',
+  'settings.language.canvasInputHint': 'I-save sa device na ito. Gamitin ang gulong ng keyboard at mouse upang mag-zoom, mag-drag pakaliwa at pakanan upang magtanggal, at mag-drag pataas at pababa upang magdagdag ng mga node sa parehong antas. Pagpili ng isang daliri at pag-pan ng dalawang daliri ng mga notebook. I-drag at i-pan gamit ang isang daliri sa mobile phone. Gumamit ng dalawang daliri para mag-pan sa electronic whiteboard, mag-swipe pakaliwa at pakanan para tanggalin, mag-swipe pataas at pababa para magdagdag ng mga node ng parehong level, at palakihin ang branch button.',
   'settings.language.bilingualUi': 'bilingual na interface',
   'settings.language.bilingualUiOff': 'pagsasara',
   'settings.language.bilingualUiOn': 'i-on',
   'settings.language.primaryLanguage': 'Primary language',
   'settings.language.secondaryLanguage': 'Second language',
-  'settings.language.secondaryLanguageHint':
-    'Mas maliit na laki ng font para mabasa ng mga nagtatanghal.',
+  'settings.language.secondaryLanguageHint': 'Mas maliit na laki ng font para mabasa ng mga nagtatanghal.',
   'settings.tabs.account': 'Account',
   'settings.tabs.security': 'Kaligtasan',
   'settings.tabs.language': 'wika',
@@ -359,15 +323,13 @@ export default {
   'settings.tabs.knowledge': 'base ng personal na kaalaman',
   'settings.knowledge.testing': 'Sa ilalim ng pagsubok',
   'settings.tabs.aria': 'Magtakda ng mga kategorya',
-  'settings.models.hint':
-    'Paste your own API URL, key, and model name. After you save, canvas, image reading, and other text AI use this channel ahead of the school and the platform. Knowledge, file reading, and live voice stay on the platform.',
+  'settings.models.hint': 'Paste your own API URL, key, and model name. After you save, canvas, image reading, and other text AI use this channel ahead of the school and the platform. Knowledge, file reading, and live voice stay on the platform.',
   'settings.models.open': 'Set a custom model',
   'settings.models.loading': 'Loading model settings',
   'settings.models.loadFail': 'Could not load model settings',
   'settings.models.provider': 'Model platform',
   'settings.models.usePlatform': 'Use MindGraph platform settings',
-  'settings.models.platformKept':
-    'Saved URL, key, and model stay on this account. Switch back to keep using them.',
+  'settings.models.platformKept': 'Saved URL, key, and model stay on this account. Switch back to keep using them.',
   'settings.models.protocol': 'Protocol',
   'settings.models.protocolChat': 'Chat Completions',
   'settings.models.protocolResponses': 'Responses',
@@ -413,19 +375,16 @@ export default {
   'settings.models.probeOk': 'Model channel connected.',
   'settings.models.probeFail': 'Connection failed. Check the URL, key, and model name.',
   'settings.models.keyWhitespace': 'The key cannot contain spaces',
-  'settings.models.keyTooShort':
-    'The key looks incomplete. Check that a character was not left off',
+  'settings.models.keyTooShort': 'The key looks incomplete. Check that a character was not left off',
   'settings.models.keyShapeSk': 'This key starts with sk-. Copy the whole value from the console',
   'settings.models.keyShapeZhipu': 'A Zhipu key is two parts, ID.secret. Copy the whole value',
-  'settings.models.keyShapeVolcengine':
-    'The Doubao key looks incomplete. Copy it again from the Ark console',
+  'settings.models.keyShapeVolcengine': 'The Doubao key looks incomplete. Copy it again from the Ark console',
   'settings.models.keyShapeGemini': 'A Gemini key starts with AIza. Copy the whole value',
   'settings.models.keyShapeAnthropic': 'An Anthropic key starts with sk-ant-. Copy the whole value',
   'settings.models.urlInvalid': 'The API address must start with http:// or https://',
   'settings.models.modelInvalid': 'The model name looks incomplete',
   'settings.models.errInvalidKey': 'The key was rejected. Copy it again from the platform console',
-  'settings.models.errQuota':
-    'The account balance or quota is used up. Check billing on the platform',
+  'settings.models.errQuota': 'The account balance or quota is used up. Check billing on the platform',
   'settings.models.errModel': 'That model does not exist, or this account has not enabled it',
   'settings.models.errRate': 'Too many requests. Wait a moment and try again',
   'settings.models.errBadRequest': 'The address, protocol, or parameters were rejected',
@@ -436,50 +395,40 @@ export default {
   'settings.models.removed': 'Removed. Text AI is back on the school or platform channel.',
   'settings.models.incomplete': 'Enter the API URL, key, and model name.',
   'settings.knowledge.uploadsTitle': 'ang upload ko',
-  'settings.knowledge.uploadsHint':
-    'Ang PDF, Word, text at mga imahe ay pumasok sa MindChunk para makuha.',
+  'settings.knowledge.uploadsHint': 'Ang PDF, Word, text at mga imahe ay pumasok sa MindChunk para makuha.',
   'settings.knowledge.drop': 'I-click o i-drag ang mga file',
-  'settings.knowledge.formats':
-    'PDF, DOCX, TXT, MD, JPG, PNG. 10MB each, up to 10 files in a folder.',
+  'settings.knowledge.formats': 'PDF, DOCX, TXT, MD, JPG, PNG. 10MB each, up to 10 files in a folder.',
   'settings.knowledge.empty': 'Wala pang na-upload na data',
   'settings.knowledge.loading': 'Pagbasa ng datos',
-  'settings.knowledge.panelHint':
-    'Pumili ng isang folder at mag-upload ng mga dokumento para sa pagproseso upang paganahin ang isang personal na base ng kaalaman.',
-  'settings.knowledge.chooseOne':
-    'Ang pagkonekta sa Tencent IMA ay isasara ang personal na base ng kaalaman, at maaari ka lamang pumili ng isa sa dalawa.',
+  'settings.knowledge.panelHint': 'Pumili ng isang folder at mag-upload ng mga dokumento para sa pagproseso upang paganahin ang isang personal na base ng kaalaman.',
+  'settings.knowledge.chooseOne': 'Ang pagkonekta sa Tencent IMA ay isasara ang personal na base ng kaalaman, at maaari ka lamang pumili ng isa sa dalawa.',
   'settings.knowledge.defaultPackage': 'Default na base ng kaalaman',
   'settings.knowledge.defaultBadge': 'default',
   'settings.knowledge.rename': 'Palitan ang pangalan',
   'settings.knowledge.goBack': 'bumalik',
   'settings.knowledge.uploadFiles': 'Mag-upload ng mga file',
   'settings.knowledge.upload': 'mag-upload',
-  'settings.knowledge.fileTooLarge':
-    'Masyadong malaki ang file, ang maximum na laki ng isang file ay 50MB',
+  'settings.knowledge.fileTooLarge': 'Masyadong malaki ang file, ang maximum na laki ng isang file ay 50MB',
   'settings.knowledge.unsupportedType': 'Mga hindi sinusuportahang uri ng file',
   'settings.knowledge.addFolder': 'New folder',
   'settings.knowledge.deleteFolder': 'tanggalin ang folder',
   'settings.knowledge.emptyFiles': 'I-clear ang mga file',
-  'settings.knowledge.emptyFilesConfirm':
-    'Tanggalin ang lahat ng mga file sa folder na ito? Ang pagkilos na ito ay hindi maaaring i-undo.',
+  'settings.knowledge.emptyFilesConfirm': 'Tanggalin ang lahat ng mga file sa folder na ito? Ang pagkilos na ito ay hindi maaaring i-undo.',
   'settings.knowledge.folderName': 'Base ng Kaalaman {n}',
   'settings.knowledge.folderLimit': 'Hanggang 3 folder',
   'settings.knowledge.folderFull': 'Ang folder na ito ay mayroon nang 10 file',
-  'settings.knowledge.packageFull':
-    'Puno na ang data package. Mangyaring pumunta sa pahina ng base ng kaalaman upang ayusin ito bago mag-upload.',
+  'settings.knowledge.packageFull': 'Puno na ang data package. Mangyaring pumunta sa pahina ng base ng kaalaman upang ayusin ito bago mag-upload.',
   'settings.knowledge.delete': 'tanggalin',
   'settings.knowledge.imaButton': 'TencentIMA',
   'settings.knowledge.imaTitle': 'Tencent ima',
-  'settings.knowledge.imaHint':
-    'Connect a Tencent IMA knowledge base so retrieval can use it alongside your uploads.',
+  'settings.knowledge.imaHint': 'Connect a Tencent IMA knowledge base so retrieval can use it alongside your uploads.',
   'settings.knowledge.imaClientId': 'Client ID',
   'settings.knowledge.imaApiKey': 'API Key',
   'settings.knowledge.imaConnect': 'kumonekta',
   'settings.knowledge.imaOpen': 'bukas ima',
   'settings.knowledge.imaNeedBoth': 'Mangyaring punan ang Client ID at API Key',
-  'settings.knowledge.imaHeld':
-    'The key stays in this window only. MindChunk retrieval does not read IMA yet.',
-  'settings.knowledge.imaUseKnowledge':
-    'Ang personal na base ng kaalaman ay inilipat sa at Tencent IMA ay nadiskonekta. Maaari ka lamang pumili ng isa sa dalawa.',
+  'settings.knowledge.imaHeld': 'The key stays in this window only. MindChunk retrieval does not read IMA yet.',
+  'settings.knowledge.imaUseKnowledge': 'Ang personal na base ng kaalaman ay inilipat sa at Tencent IMA ay nadiskonekta. Maaari ka lamang pumili ng isa sa dalawa.',
   'settings.knowledge.process.empty': 'Wala pang files',
   'settings.knowledge.process.pending': 'Naghihintay para sa pagproseso',
   'settings.knowledge.process.queued': 'Nakapila',
@@ -496,43 +445,30 @@ export default {
   'settings.version.title': 'Bersyon ng UI',
   'settings.version.chinese': 'Propesyonal na mode',
   'settings.version.international': 'Pinasimpleng mode',
-  'landing.international.subtitle':
-    'Ang Pinakamakapangyarihang AI Thinking Diagram Software sa Uniberso',
-  'landing.international.promptPlaceholder':
-    'Ilarawan ang topic at uri ng diagram—hal. “Gumamit ng flow map para sa density lab steps”…',
+  'landing.international.subtitle': 'Ang Pinakamakapangyarihang AI Thinking Diagram Software sa Uniberso',
+  'landing.international.promptPlaceholder': 'Ilarawan ang topic at uri ng diagram—hal. “Gumamit ng flow map para sa density lab steps”…',
   'landing.international.examplesTitle': 'Inspirasyon',
   'landing.international.example1': 'Gumawa ng mind map tungkol sa photosynthesis',
-  'landing.international.example2':
-    'Gumamit ng tree map para iklasipika ang vertebrates: isda, amphibians, reptiles, mammals',
-  'landing.international.example3':
-    'Gumamit ng flow map para sa density lab: sukatin ang mass, sukatin ang volume, kalkulahin, itala ang resulta',
-  'landing.international.example4':
-    'Gumamit ng double bubble map para ihambing ang plant cells at animal cells',
-  'landing.international.example5':
-    'Gumamit ng brace map para hatiin ang quadratic equations: standard form, discriminant, quadratic formula, graph at roots',
-  'landing.international.example6':
-    'Gumawa ng bubble map na naglalarawan ng mga pangunahing ideya sa tatlong batas ng paggalaw ni Newton',
+  'landing.international.example2': 'Gumamit ng tree map para iklasipika ang vertebrates: isda, amphibians, reptiles, mammals',
+  'landing.international.example3': 'Gumamit ng flow map para sa density lab: sukatin ang mass, sukatin ang volume, kalkulahin, itala ang resulta',
+  'landing.international.example4': 'Gumamit ng double bubble map para ihambing ang plant cells at animal cells',
+  'landing.international.example5': 'Gumamit ng brace map para hatiin ang quadratic equations: standard form, discriminant, quadratic formula, graph at roots',
+  'landing.international.example6': 'Gumawa ng bubble map na naglalarawan ng mga pangunahing ideya sa tatlong batas ng paggalaw ni Newton',
   'landing.international.phaseRequestSent': 'Naipadala ang request',
   'landing.international.phaseServerReceived': 'Natanggap ng server ang request mo',
   'landing.international.phaseGenerating': 'Gine-generate ang diagram mo…',
   'landing.international.phasePleaseWait': 'Maghintay — binubuo ng AI ang content',
-  'landing.international.generatingWithTopic':
-    'Topic: {topic}. Gine-generate ang {diagramType} — maghintay.',
+  'landing.international.generatingWithTopic': 'Topic: {topic}. Gine-generate ang {diagramType} — maghintay.',
   'landing.international.topicUnknown': 'ang topic mo',
   'landing.international.diagramTypePending': 'dayagram',
-  'landing.international.errorRateLimit':
-    'Masyadong maraming request. Maghintay sandali at subukan muli.',
+  'landing.international.errorRateLimit': 'Masyadong maraming request. Maghintay sandali at subukan muli.',
   'landing.international.errorTimeout': 'Na-timeout ang pag-generate. Subukan muli.',
-  'landing.international.errorContentFilter':
-    'Hindi maproseso ang content. I-rephrase ang prompt mo.',
-  'landing.international.errorValidation':
-    'Hindi maintindihan ang prompt. Subukang magdagdag ng topic at uri ng diagram.',
+  'landing.international.errorContentFilter': 'Hindi maproseso ang content. I-rephrase ang prompt mo.',
+  'landing.international.errorValidation': 'Hindi maintindihan ang prompt. Subukang magdagdag ng topic at uri ng diagram.',
   'landing.international.errorGeneration': 'Nabigo ang pag-generate ng diagram. Subukan muli.',
   'landing.international.errorInternal': 'May nangyaring mali sa aming panig. Subukan muli mamaya.',
-  'landing.international.errorStreamEmpty':
-    'Natapos ang pag-generate nang walang resulta. Subukan muli.',
-  'landing.international.phaseCompleteNavigate':
-    'Matagumpay na na-generate ang diagram — binubuksan ang canvas…',
+  'landing.international.errorStreamEmpty': 'Natapos ang pag-generate nang walang resulta. Subukan muli.',
+  'landing.international.phaseCompleteNavigate': 'Matagumpay na na-generate ang diagram — binubuksan ang canvas…',
   'landing.international.sectionTitle': 'Walong Thinking Maps',
   'landing.international.advancedDiagramsTitle': 'Mga advanced na diagram',
   'landing.international.modules': 'Mga Module',
@@ -548,42 +484,33 @@ export default {
   'swissGlass.hero.userSettings.line1': 'Pamahalaan ang mga account, seguridad, wika at mga plugin',
   'swissGlass.hero.localeHint.ribbon': 'wika',
   'swissGlass.hero.localeHint.title': 'Lumipat ng wika ng interface?',
-  'swissGlass.hero.localeHint.line1':
-    'Natukoy ang wika ng browser. Gusto mo bang lumipat sa kaukulang interface?',
+  'swissGlass.hero.localeHint.line1': 'Natukoy ang wika ng browser. Gusto mo bang lumipat sa kaukulang interface?',
   'swissGlass.hero.shareExport.ribbon': 'I-export',
   'swissGlass.hero.shareExport.title': 'I-export ang pag-uusap',
   'swissGlass.hero.shareExport.line1': 'Suriin ang mensahe at i-export ito bilang isang larawan',
   'swissGlass.hero.shareExport.line1Preview': 'I-preview at i-export bilang larawan',
   'swissGlass.hero.imagePreview.ribbon': 'Silipin',
   'swissGlass.hero.imagePreview.title': 'Tingnan ang mga larawan',
-  'swissGlass.hero.imagePreview.line1':
-    'Lumipat pakaliwa at pakanan upang i-browse ang kasalukuyang larawan',
-  'swissGlass.hero.imagePreview.hint':
-    'I-drag upang mag-pan. Mag-scroll wheel zoom. Gamitin ang scroll wheel para mag-browse ng mahahabang larawan, at Ctrl+scroll wheel para mag-zoom.',
+  'swissGlass.hero.imagePreview.line1': 'Lumipat pakaliwa at pakanan upang i-browse ang kasalukuyang larawan',
+  'swissGlass.hero.imagePreview.hint': 'I-drag upang mag-pan. Mag-scroll wheel zoom. Gamitin ang scroll wheel para mag-browse ng mahahabang larawan, at Ctrl+scroll wheel para mag-zoom.',
   'swissGlass.hero.createChannel.ribbon': 'Study Club',
-  'swissGlass.hero.createChannel.title':
-    'Magdagdag ng pangkat ng pagtuturo at pananaliksik o halimbawa ng aralin',
-  'swissGlass.hero.createChannel.line1':
-    'Gumawa ng pangkat ng pagtuturo at pagsasaliksik sa loob ng organisasyon, o magdagdag ng bagong aralin sa ilalim ng grupo',
+  'swissGlass.hero.createChannel.title': 'Magdagdag ng pangkat ng pagtuturo at pananaliksik o halimbawa ng aralin',
+  'swissGlass.hero.createChannel.line1': 'Gumawa ng pangkat ng pagtuturo at pagsasaliksik sa loob ng organisasyon, o magdagdag ng bagong aralin sa ilalim ng grupo',
   'swissGlass.hero.channelSettings.ribbon': 'Study Club',
   'swissGlass.hero.channelSettings.title': 'Mga setting ng channel',
-  'swissGlass.hero.channelSettings.line1':
-    'I-update ang pangalan, profile at impormasyon ng visibility ng miyembro',
+  'swissGlass.hero.channelSettings.line1': 'I-update ang pangalan, profile at impormasyon ng visibility ng miyembro',
   'swissGlass.hero.deadline.ribbon': 'Study Club',
   'swissGlass.hero.deadline.title': 'Itakda ang deadline',
-  'swissGlass.hero.deadline.line1':
-    'Pumili ng deadline ng pagsusumite para sa halimbawa ng araling ito',
+  'swissGlass.hero.deadline.line1': 'Pumili ng deadline ng pagsusumite para sa halimbawa ng araling ito',
   'swissGlass.hero.topicEdit.ribbon': 'Study Club',
   'swissGlass.hero.topicEdit.title': 'I-edit ang paksa',
   'swissGlass.hero.topicEdit.line1': 'I-edit ang pamagat o paglalarawan ng paksa',
   'swissGlass.hero.teachingGroups.ribbon': 'Study Club',
   'swissGlass.hero.teachingGroups.title': 'Grupo ng pagtuturo at pananaliksik sa pamamahala',
-  'swissGlass.hero.teachingGroups.line1':
-    'Ayusin ang katayuan sa pag-archive ng mga pangkat ng pagtuturo at pananaliksik at mga halimbawa ng aralin',
+  'swissGlass.hero.teachingGroups.line1': 'Ayusin ang katayuan sa pag-archive ng mga pangkat ng pagtuturo at pananaliksik at mga halimbawa ng aralin',
   'swissGlass.hero.diagramPicker.ribbon': 'Study Club',
   'swissGlass.hero.diagramPicker.title': 'Piliin ang icon',
-  'swissGlass.hero.diagramPicker.line1':
-    'Pumili ng isa sa mga icon ng kasaysayan na i-attach sa pag-uusap',
+  'swissGlass.hero.diagramPicker.line1': 'Pumili ng isa sa mga icon ng kasaysayan na i-attach sa pag-uusap',
   'swissGlass.hero.newTopic.ribbon': 'Study Club',
   'swissGlass.hero.newTopic.title': 'Bagong session',
   'swissGlass.hero.newTopic.line1': 'Magsimula ng bagong paksa para sa kasalukuyang channel',
@@ -595,81 +522,64 @@ export default {
   'swissGlass.hero.shortcuts.line1': 'Listahan ng mga karaniwang operasyon',
   'swissGlass.hero.contactProfile.ribbon': 'Study Club',
   'swissGlass.hero.contactProfile.title': 'Impormasyon sa pakikipag-ugnayan',
-  'swissGlass.hero.contactProfile.line1':
-    'Tingnan ang organisasyon at impormasyon sa pakikipag-ugnayan ng kabilang partido',
+  'swissGlass.hero.contactProfile.line1': 'Tingnan ang organisasyon at impormasyon sa pakikipag-ugnayan ng kabilang partido',
   'swissGlass.hero.dingtalk.ribbon': 'account',
   'swissGlass.hero.dingtalk.title': 'Nagbubuklod sa DingTalk',
-  'swissGlass.hero.dingtalk.line1':
-    'Gamitin ang code ng pagpapares upang ikonekta ang DingTalk account sa kasalukuyang user',
+  'swissGlass.hero.dingtalk.line1': 'Gamitin ang code ng pagpapares upang ikonekta ang DingTalk account sa kasalukuyang user',
   'swissGlass.hero.watchAssign.ribbon': 'Zhiying',
   'swissGlass.hero.watchAssign.title': 'Magtalaga ng mga gawain sa pagtingin',
-  'swissGlass.hero.watchAssign.line1':
-    'Pumili ng mga bagay at kumpirmahin ang iskedyul ng panonood',
+  'swissGlass.hero.watchAssign.line1': 'Pumili ng mga bagay at kumpirmahin ang iskedyul ng panonood',
   'smartResponse.watchId': 'numero ng relo',
   'smartResponse.student': 'estudyante',
   'smartResponse.selectStudent': 'Pumili ng mag-aaral',
   'swissGlass.hero.trainingInfo.ribbon': 'pagsasanay',
   'swissGlass.hero.trainingInfo.title': 'Impormasyon sa kurso',
-  'swissGlass.hero.trainingInfo.line1':
-    'Punan o i-update ang pangunahing impormasyon para sa mga kurso sa pagsasanay',
+  'swissGlass.hero.trainingInfo.line1': 'Punan o i-update ang pangunahing impormasyon para sa mga kurso sa pagsasanay',
   'swissGlass.hero.teacherUsage.ribbon': 'Dosis',
   'swissGlass.hero.teacherUsage.title': 'Dosis ng guro',
-  'swissGlass.hero.teacherUsage.line1':
-    'Tingnan ang breakdown ng paggamit para sa mga guro at user',
+  'swissGlass.hero.teacherUsage.line1': 'Tingnan ang breakdown ng paggamit para sa mga guro at user',
   'swissGlass.hero.login.ribbon': 'account',
   'swissGlass.hero.login.title': 'Mag-login sa Maite Pagtuturo at Pananaliksik',
-  'swissGlass.hero.login.line1':
-    'Gamitin ang iyong numero ng mobile phone, email address o third-party na account upang magpatuloy',
+  'swissGlass.hero.login.line1': 'Gamitin ang iyong numero ng mobile phone, email address o third-party na account upang magpatuloy',
   'swissGlass.hero.register.ribbon': 'account',
   'swissGlass.hero.register.title': 'Mabilis na pagpaparehistro',
-  'swissGlass.hero.register.line1':
-    'I-scan ang QR code o punan ang impormasyon para makumpleto ang pagpaparehistro',
+  'swissGlass.hero.register.line1': 'I-scan ang QR code o punan ang impormasyon para makumpleto ang pagpaparehistro',
   'swissGlass.hero.oauthQr.ribbon': 'account',
   'swissGlass.hero.oauthQr.title': 'I-scan ang code para mag-log in',
-  'swissGlass.hero.oauthQr.line1':
-    'Gamitin ang WeChat o DingTalk para i-scan ang QR code para makumpleto ang login',
+  'swissGlass.hero.oauthQr.line1': 'Gamitin ang WeChat o DingTalk para i-scan ang QR code para makumpleto ang login',
   'swissGlass.hero.account.ribbon': 'account',
   'swissGlass.hero.account.title': 'Impormasyon ng account',
-  'swissGlass.hero.account.line1':
-    'Tingnan ang impormasyon, mga setting ng seguridad at katayuang may bisa',
+  'swissGlass.hero.account.line1': 'Tingnan ang impormasyon, mga setting ng seguridad at katayuang may bisa',
   'swissGlass.hero.avatar.ribbon': 'account',
   'swissGlass.hero.avatar.title': 'Pumili ng avatar',
   'swissGlass.hero.avatar.line1': 'Pumili ng emoji avatar para sa iyong account',
   'swissGlass.hero.password.ribbon': 'Kaligtasan',
   'swissGlass.hero.password.title': 'Baguhin ang password',
-  'swissGlass.hero.password.line1':
-    'Magtakda ng bagong password pagkatapos ma-verify ang iyong pagkakakilanlan',
+  'swissGlass.hero.password.line1': 'Magtakda ng bagong password pagkatapos ma-verify ang iyong pagkakakilanlan',
   'swissGlass.hero.phone.ribbon': 'Kaligtasan',
   'swissGlass.hero.phone.title': 'Baguhin ang numero ng mobile phone',
-  'swissGlass.hero.phone.line1':
-    'Baguhin ang nakagapos na mobile phone sa pamamagitan ng verification code',
+  'swissGlass.hero.phone.line1': 'Baguhin ang nakagapos na mobile phone sa pamamagitan ng verification code',
   'swissGlass.hero.setPassword.ribbon': 'Kaligtasan',
   'swissGlass.hero.setPassword.title': 'Itakda ang password',
-  'swissGlass.hero.setPassword.line1':
-    'Gumamit ng SMS verification code para itakda ang login password para sa account',
+  'swissGlass.hero.setPassword.line1': 'Gumamit ng SMS verification code para itakda ang login password para sa account',
   'swissGlass.hero.apiToken.ribbon': 'Kaligtasan',
   'swissGlass.hero.apiToken.title': 'API token',
-  'swissGlass.hero.apiToken.line1':
-    'Tingnan o i-rotate ang mga token na ginagamit para sa mga tawag sa interface',
+  'swissGlass.hero.apiToken.line1': 'Tingnan o i-rotate ang mga token na ginagamit para sa mga tawag sa interface',
   'swissGlass.hero.loginDevices.ribbon': 'Kaligtasan',
   'swissGlass.hero.loginDevices.title': 'Mag-log in sa device',
-  'swissGlass.hero.loginDevices.line1':
-    'Tingnan ang mga naka-log in na device at mag-log ng iba pang device offline',
+  'swissGlass.hero.loginDevices.line1': 'Tingnan ang mga naka-log in na device at mag-log ng iba pang device offline',
   'swissGlass.hero.coins.ribbon': 'Akala Coin',
   'swissGlass.hero.coins.title': 'Akala Coin',
   'swissGlass.hero.coins.line1': 'Tingnan ang balanse, mga gawain at mga talaan ng pagkuha',
   'swissGlass.hero.logoQr.ribbon': 'ibahagi',
   'swissGlass.hero.logoQr.title': 'I-scan ang code para ma-access',
-  'swissGlass.hero.logoQr.line1':
-    'I-scan gamit ang iyong telepono upang buksan ang kasalukuyang site',
+  'swissGlass.hero.logoQr.line1': 'I-scan gamit ang iyong telepono upang buksan ang kasalukuyang site',
   'swissGlass.hero.shareSite.ribbon': 'mag-imbita',
   'swissGlass.hero.shareSite.title': 'Mabilis na pagpaparehistro',
-  'swissGlass.hero.shareSite.line1':
-    'Ibahagi ang link sa pagpaparehistro o QR code para mag-imbita ng mga kasamahan',
+  'swissGlass.hero.shareSite.line1': 'Ibahagi ang link sa pagpaparehistro o QR code para mag-imbita ng mga kasamahan',
   'swissGlass.hero.publishShowcase.ribbon': 'Kaso',
   'swissGlass.hero.publishShowcase.title': 'Mag-post ng isang kaso',
-  'swissGlass.hero.publishShowcase.line1':
-    'Sundin ang mga hakbang upang punan at magsumite ng bukas na case',
+  'swissGlass.hero.publishShowcase.line1': 'Sundin ang mga hakbang upang punan at magsumite ng bukas na case',
   'swissGlass.hero.showcaseDetail.ribbon': 'Kaso',
   'swissGlass.hero.showcaseDetail.title': 'Mga detalye ng kaso',
   'swissGlass.hero.showcaseDetail.line1': 'Tingnan ang mga icon, paglalarawan at pakikipag-ugnayan',
@@ -681,12 +591,10 @@ export default {
   'swissGlass.hero.myFavorites.line1': 'I-browse ang iyong koleksyon ng mga pampublikong kaso',
   'swissGlass.hero.historyPicker.ribbon': 'Kaso',
   'swissGlass.hero.historyPicker.title': 'Pumili ng makasaysayang icon',
-  'swissGlass.hero.historyPicker.line1':
-    'Pumili ng isa sa iyong mga naka-save na larawan upang i-publish',
+  'swissGlass.hero.historyPicker.line1': 'Pumili ng isa sa iyong mga naka-save na larawan upang i-publish',
   'swissGlass.hero.communityPost.ribbon': 'Komunidad',
   'swissGlass.hero.communityPost.title': 'Mag-post ng mga detalye',
-  'swissGlass.hero.communityPost.line1':
-    'Tingnan ang mga larawan at paglalarawang ibinahagi ng komunidad',
+  'swissGlass.hero.communityPost.line1': 'Tingnan ang mga larawan at paglalarawang ibinahagi ng komunidad',
   'swissGlass.hero.lightbox.ribbon': 'Silipin',
   'swissGlass.hero.lightbox.title': 'Tingnan ang mga larawan',
   'swissGlass.hero.lightbox.line1': 'I-click ang blangkong espasyo o button na isara upang lumabas',
@@ -701,12 +609,10 @@ export default {
   'swissGlass.hero.adminMindbot.line1': 'Ayusin ang mga setting ng access at pagtugon sa MindBot',
   'swissGlass.hero.adminApiKeys.ribbon': 'MindBot',
   'swissGlass.hero.adminApiKeys.title': 'Bumuo ng interface key',
-  'swissGlass.hero.adminApiKeys.line1':
-    'Gumawa o i-rotate ang DingTalk para bumuo ng mga interface key',
+  'swissGlass.hero.adminApiKeys.line1': 'Gumawa o i-rotate ang DingTalk para bumuo ng mga interface key',
   'swissGlass.hero.adminOrgTrend.ribbon': 'pamahalaan',
   'swissGlass.hero.adminOrgTrend.title': 'Dosis ng tissue',
-  'swissGlass.hero.adminOrgTrend.line1':
-    'Tingnan ang mga trend ng token para sa iyong paaralan o organisasyon',
+  'swissGlass.hero.adminOrgTrend.line1': 'Tingnan ang mga trend ng token para sa iyong paaralan o organisasyon',
   'swissGlass.hero.adminEvent.ribbon': 'pamahalaan',
   'swissGlass.hero.adminEvent.title': 'Mga detalye ng kaganapan',
   'swissGlass.hero.adminEvent.line1': 'Tingnan ang indibidwal na paggamit o mga kaganapan ng error',
@@ -715,27 +621,23 @@ export default {
   'swissGlass.hero.adminVod.line1': 'Mag-upload ng mga on-demand na file sa media library',
   'swissGlass.hero.adminSchool.ribbon': 'Paaralan',
   'swissGlass.hero.adminSchool.title': 'Gumawa ng paaralan',
-  'swissGlass.hero.adminSchool.line1':
-    'Punan ang impormasyon ng paaralan at bumuo ng mga imbitasyon',
+  'swissGlass.hero.adminSchool.line1': 'Punan ang impormasyon ng paaralan at bumuo ng mga imbitasyon',
   'swissGlass.hero.adminSchoolShare.ribbon': 'Paaralan',
   'swissGlass.hero.adminSchoolShare.title': 'ibahagi ang paaralan',
-  'swissGlass.hero.adminSchoolShare.line1':
-    'Kopyahin ang code ng imbitasyon o link sa mga kasamahan',
+  'swissGlass.hero.adminSchoolShare.line1': 'Kopyahin ang code ng imbitasyon o link sa mga kasamahan',
   'swissGlass.hero.adminRoleMember.ribbon': 'Tungkulin',
   'swissGlass.hero.adminRoleMember.title': 'Magdagdag ng miyembro',
   'swissGlass.hero.adminRoleMember.line1': 'Magdagdag ng user sa kasalukuyang tungkulin',
   'swissGlass.hero.schoolMember.ribbon': 'Paaralan',
   'swissGlass.hero.schoolMember.title': 'Magdagdag ng miyembro',
-  'swissGlass.hero.schoolMember.line1':
-    'Mag-imbita ng mga guro o administrator na sumali sa aming paaralan',
+  'swissGlass.hero.schoolMember.line1': 'Mag-imbita ng mga guro o administrator na sumali sa aming paaralan',
   'swissGlass.hero.adminInline.ribbon': 'pamahalaan',
   'swissGlass.hero.adminInline.title': 'Mga operasyon sa pamamahala',
   'swissGlass.hero.adminInline.line1': 'I-save pagkatapos makumpleto ang setting na ito',
   'swissGlass.hero.warning.ribbon': 'Pansinin',
   'swissGlass.hero.updateLog.ribbon': 'mag-renew',
   'swissGlass.hero.updateLog.title': 'Baguhin ang log',
-  'swissGlass.hero.updateLog.line1':
-    'Tingnan ang mga tala ng pagbabago para sa pinakabagong bersyon',
+  'swissGlass.hero.updateLog.line1': 'Tingnan ang mga tala ng pagbabago para sa pinakabagong bersyon',
   'swissGlass.hero.agreement.ribbon': 'protocol',
   'swissGlass.hero.agreement.title': 'kasunduan sa software',
   'swissGlass.hero.agreement.line1': 'Basahin at kumpirmahin ang mga tuntunin ng paggamit',
@@ -753,13 +655,10 @@ export default {
   'meta.pageTitle.mateLearning': 'Matt paraan ng pag-aaral',
   'meta.pageTitle.gewe': 'Gewei',
   'meta.pageTitle.template': 'Mga Template',
-  'settings.language.bilingualUiHint':
-    'Buttons, tooltips, and modal chrome show the interface language plus a presenter language so you can find controls in an international setting. Autocomplete and AI results stay in the interface language only.',
+  'settings.language.bilingualUiHint': 'Buttons, tooltips, and modal chrome show the interface language plus a presenter language so you can find controls in an international setting. Autocomplete and AI results stay in the interface language only.',
   'settings.language.presenterLanguage': 'Wika ng nagtatanghal',
-  'settings.language.presenterLanguageHint':
-    'Ang pangalawang wika ay ipinapakita sa mas maliit na laki ng font para mabasa ng nagtatanghal.',
-  'settings.language.primaryLanguageHint':
-    'Ang regular na laki ng font na nakikita ng madla ay ang wika ng interface.',
+  'settings.language.presenterLanguageHint': 'Ang pangalawang wika ay ipinapakita sa mas maliit na laki ng font para mabasa ng nagtatanghal.',
+  'settings.language.primaryLanguageHint': 'Ang regular na laki ng font na nakikita ng madla ay ang wika ng interface.',
   'swissGlass.hero.askOnce.ribbon': 'Duoying',
   'swissGlass.hero.askOnce.title': 'Bagong usapan',
   'swissGlass.hero.askOnce.line1': 'Pumili ng template at magsimula ng bagong Q&A',
@@ -778,34 +677,25 @@ export default {
   'certification.search': 'Search questions or family IDs',
   'certification.allTopics': 'All topics',
   'certification.noMatches': 'No matching questions.',
-  'certification.editorHint':
-    'Enter the question and choices in Chinese and mark one correct answer. Blank English fields use the Chinese text.',
+  'certification.editorHint': 'Enter the question and choices in Chinese and mark one correct answer. Blank English fields use the Chinese text.',
   'certification.choiceCount': 'Number of choices',
   'certification.choiceZh': 'Choice {n} (Chinese)',
   'certification.choiceEn': 'Choice {n} (English, optional)',
-  'certification.invalidQuestion':
-    'Enter a question and family ID, check that all choices are distinct and complete, and select one correct answer.',
-  'certification.retireConfirm':
-    'Retire this question? New exams will exclude it. Existing papers will not change.',
+  'certification.invalidQuestion': 'Enter a question and family ID, check that all choices are distinct and complete, and select one correct answer.',
+  'certification.retireConfirm': 'Retire this question? New exams will exclude it. Existing papers will not change.',
   'certification.discard': 'Discard unsaved assessment changes?',
-  'certification.actionFailed':
-    'Could not complete the action. Check your entries or try again later.',
-  'certification.syncFailed':
-    'Your answers have not synced. The timer is still running. Check your connection and retry.',
-  'certification.advanceFailed':
-    'Submission could not be confirmed. Check the current question before retrying.',
-  'certification.verifyUnavailable':
-    'Certificate verification is temporarily unavailable. Please try again.',
-  'certification.intro':
-    'Each teacher draws a different paper from the bank, and the choices are in a different order, so people in the same room cannot match answers. After you submit, you see a score only.',
+  'certification.actionFailed': 'Could not complete the action. Check your entries or try again later.',
+  'certification.syncFailed': 'Your answers have not synced. The timer is still running. Check your connection and retry.',
+  'certification.advanceFailed': 'Submission could not be confirmed. Check the current question before retrying.',
+  'certification.verifyUnavailable': 'Certificate verification is temporarily unavailable. Please try again.',
+  'certification.intro': 'Each teacher draws a different paper from the bank, and the choices are in a different order, so people in the same room cannot match answers. After you submit, you see a score only.',
   'certification.start': 'Start',
   'certification.resume': 'Continue',
   'certification.submit': 'Submit',
   'certification.score': 'Score {n}',
   'certification.failed': 'Not passed. You can draw a new paper.',
   'certification.certNumber': 'Certificate {n}',
-  'certification.noReview':
-    'Right and wrong answers stay hidden so they cannot be passed across the room.',
+  'certification.noReview': 'Right and wrong answers stay hidden so they cannot be passed across the room.',
   'certification.poolShort': 'The question bank is too small to open this exam.',
   'certification.timeLeft': 'Time left {n}',
   'certification.empty': 'No exam is open.',
@@ -814,8 +704,7 @@ export default {
   'certification.examMeta': '{n} questions, pass at {pass}',
   'certification.verifyTitle': 'Check a certificate',
   'certification.verifyPrompt': 'Enter a certificate number to see if it is valid.',
-  'certification.verifySample':
-    'You scanned a sample, not an issued certificate. Scan the QR code on the original certificate or enter its number below.',
+  'certification.verifySample': 'You scanned a sample, not an issued certificate. Scan the QR code on the original certificate or enter its number below.',
   'certification.verifyLookup': 'Look up',
   'certification.verifyActive': 'Valid',
   'certification.verifyRevoked': 'Revoked',
@@ -838,18 +727,15 @@ export default {
   'certification.passMark': 'Pass mark',
   'certification.saveBlueprint': 'Save the draw',
   'certification.overlap': 'Sample overlap',
-  'certification.overlapResult':
-    'Each sample paper has {size} questions. The most any two papers share is {n}.',
-  'certification.badQuestion':
-    'This item cannot be stored. Do not use wording that only works in a fixed position, such as all of the above.',
+  'certification.overlapResult': 'Each sample paper has {size} questions. The most any two papers share is {n}.',
+  'certification.badQuestion': 'This item cannot be stored. Do not use wording that only works in a fixed position, such as all of the above.',
   'certification.expired': 'Time is up. This paper is closed.',
   'certification.loadFailed': 'The certification exam could not be opened.',
   'certification.next': 'Next',
   'certification.progress': 'Question {n} of {total}',
   'certification.mustAnswer': 'Choose an answer first.',
   'certification.abandoned': 'Leaving or closing the page failed this attempt.',
-  'certification.lockedNote':
-    'One question at a time. You cannot go back, and you cannot open another part of the app.',
+  'certification.lockedNote': 'One question at a time. You cannot go back, and you cannot open another part of the app.',
   'certification.back': 'Back to the exams',
   'trainingCenter.coursesTitle': 'Courses',
   'trainingCenter.manageTitle': 'Course management',
@@ -865,50 +751,39 @@ export default {
   'trainingCenter.back': 'Back to courses',
   'trainingCenter.noVideo': 'This lesson has no video yet.',
   'trainingCenter.playFailed': 'The video could not be opened.',
-  'trainingCenter.playbackBusy':
-    'This account is playing a lesson elsewhere. Close that player or try again shortly.',
+  'trainingCenter.playbackBusy': 'This account is playing a lesson elsewhere. Close that player or try again shortly.',
   'trainingCenter.certificateTitle': 'Certificate',
   'trainingCenter.certificateManage': 'Certificate management',
-  'trainingCenter.certificateManageIntro':
-    'Set certificate details and learning requirements, then search or revoke issued certificates.',
+  'trainingCenter.certificateManageIntro': 'Set certificate details and learning requirements, then search or revoke issued certificates.',
   'trainingCenter.certificateReady': 'Your certificate is ready',
   'trainingCenter.certificateSteps': 'Certificate requirements',
-  'trainingCenter.certificateDownloadFailed':
-    'Could not download the certificate. Please try again.',
+  'trainingCenter.certificateDownloadFailed': 'Could not download the certificate. Please try again.',
   'trainingCenter.certificatePreview': 'Layout preview',
   'trainingCenter.templateClassic': 'Classic gold',
   'trainingCenter.templateBlueprint': 'Geometric blue',
   'trainingCenter.templateJade': 'Jade landscape',
   'trainingCenter.serialPrefix': 'Serial number prefix',
-  'trainingCenter.serialHint':
-    'Use 2–8 characters, starting with a letter (A–Z). Digits and single hyphens between groups are allowed. The system adds a random code and a check character.',
+  'trainingCenter.serialHint': 'Use 2–8 characters, starting with a letter (A–Z). Digits and single hyphens between groups are allowed. The system adds a random code and a check character.',
   'trainingCenter.samplePdf': 'Download sample PDF',
   'trainingCenter.enlargeSample': 'Enlarge certificate sample',
-  'trainingCenter.sampleNotice':
-    'The name, hours and serial number are examples. Previewing does not issue a certificate. The saved design, title, issuer and prefix apply only to new certificates.',
+  'trainingCenter.sampleNotice': 'The name, hours and serial number are examples. Previewing does not issue a certificate. The saved design, title, issuer and prefix apply only to new certificates.',
   'trainingCenter.sampleFailed': 'Could not generate the sample. Please try again.',
-  'trainingCenter.sampleMissing':
-    'Enter a title, issuer and valid serial prefix to see the sample.',
+  'trainingCenter.sampleMissing': 'Enter a title, issuer and valid serial prefix to see the sample.',
   'trainingCenter.certificateRecords': 'Issued certificates',
   'trainingCenter.certificateSearch': 'Search by holder or certificate number',
   'trainingCenter.certificateSearchAction': 'Search',
   'trainingCenter.certificateEmpty': 'No certificates found.',
   'trainingCenter.certificateRevoke': 'Revoke certificate',
-  'trainingCenter.certificateConfirm':
-    'Revoke certificate {number} for {name}? Public verification will show it as revoked. This cannot be undone.',
+  'trainingCenter.certificateConfirm': 'Revoke certificate {number} for {name}? Public verification will show it as revoked. This cannot be undone.',
   'trainingCenter.certificateRevoked': 'Certificate revoked',
-  'trainingCenter.certificateThresholdHint':
-    'Choose how much of each lesson must be watched (50–100%). Course-specific requirements still apply.',
-  'trainingCenter.certificateSettingsFailed':
-    'Could not save certificate settings. Check your entries and try again.',
-  'trainingCenter.certificateRevokeFailed':
-    'Could not revoke the certificate. Refresh the records and try again.',
+  'trainingCenter.certificateThresholdHint': 'Choose how much of each lesson must be watched (50–100%). Course-specific requirements still apply.',
+  'trainingCenter.certificateSettingsFailed': 'Could not save certificate settings. Check your entries and try again.',
+  'trainingCenter.certificateRevokeFailed': 'Could not revoke the certificate. Refresh the records and try again.',
   'trainingCenter.certificateListFailed': 'Could not load issued certificates. Please try again.',
   'trainingCenter.pageCount': 'Page {page} of {pages} · {total} records',
   'trainingCenter.prevPage': 'Previous page',
   'trainingCenter.nextPage': 'Next page',
-  'trainingCenter.certificateIntro':
-    'The PDF is available after the required watch time and a passing literacy assessment.',
+  'trainingCenter.certificateIntro': 'The PDF is available after the required watch time and a passing literacy assessment.',
   'trainingCenter.examLabel': 'Literacy assessment',
   'trainingCenter.examPassed': 'Passed',
   'trainingCenter.examNeeded': 'Not passed yet',
@@ -924,8 +799,7 @@ export default {
   'trainingCenter.durationMinutes': 'Length in minutes',
   'trainingCenter.addLesson': 'Add lesson',
   'trainingCenter.chapterLines': 'Chapters',
-  'trainingCenter.chapterHint':
-    'One chapter per line, such as 0 Opening or 1:30 Practice. A dot can be opened only after it has been watched.',
+  'trainingCenter.chapterHint': 'One chapter per line, such as 0 Opening or 1:30 Practice. A dot can be opened only after it has been watched.',
   'trainingCenter.saveChapters': 'Save chapters',
   'trainingCenter.settingsTitle': 'Certificate layout',
   'trainingCenter.certificateName': 'Certificate title',
@@ -972,10 +846,8 @@ export default {
   'trainingCenter.player.language': 'Caption language',
   'trainingCenter.player.original': 'Chinese (original)',
   'trainingCenter.player.localOnly': 'On-device translation is unavailable in this browser',
-  'trainingCenter.player.preparing':
-    'Preparing on-device translation. First use may require a language pack download.',
-  'trainingCenter.player.fallback':
-    'Translation is unavailable. Showing the original Chinese captions.',
+  'trainingCenter.player.preparing': 'Preparing on-device translation. First use may require a language pack download.',
+  'trainingCenter.player.fallback': 'Translation is unavailable. Showing the original Chinese captions.',
   'trainingCenter.player.quality': 'Video quality',
   'trainingCenter.player.auto': 'Auto',
   'trainingCenter.player.autoOnly': 'Only automatic quality is available',
@@ -983,37 +855,28 @@ export default {
   'trainingCenter.study.transcript': 'Transcript',
   'trainingCenter.study.captions': 'Smart captions',
   'trainingCenter.study.map': 'Key points',
-  'trainingCenter.study.mapQuizHint':
-    'Select a node to jump. Watch 95% of the video to unlock the quiz. Replays count only once. Answer every question to finish the lesson.',
+  'trainingCenter.study.mapQuizHint': 'Select a node to jump. Watch 95% of the video to unlock the quiz. Replays count only once. Answer every question to finish the lesson.',
   'trainingCenter.study.quiz': 'Lesson quiz',
   'trainingCenter.quiz.pending': 'Quiz due',
   'trainingCenter.quiz.locked': 'Unlocks after watching 95%',
-  'trainingCenter.quiz.requirement':
-    'Replays count only once. Answer all 20 single-choice questions to complete this lesson.',
+  'trainingCenter.quiz.requirement': 'Replays count only once. Answer all 20 single-choice questions to complete this lesson.',
   'trainingCenter.quiz.saved': 'Each answer is saved when submitted and cannot be changed.',
   'trainingCenter.quiz.finished': 'Lesson quiz complete',
   'trainingCenter.quiz.result': '{correct} of {total} correct',
-  'trainingCenter.quiz.failed':
-    'Could not sync your progress. Retry to load your current question.',
+  'trainingCenter.quiz.failed': 'Could not sync your progress. Retry to load your current question.',
   'certification.lessonQuizzes': 'Lesson quizzes',
   'certification.quizzesFailed': 'Could not load lesson quizzes. Please try again.',
   'certification.quizzesEmpty': 'No lesson quizzes have been published yet.',
   'certification.quizAnswered': '{n} of {total} answered',
   'certification.certificateExam': 'Certificate exam',
-  'certification.lessonDraw':
-    'Each exam draws {n} distinct questions at random from the {pool} questions across {lessons} lessons. Answer choices are shuffled.',
-  'certification.lessonBankUnavailable':
-    'The lesson question bank is unavailable. Please try again later.',
-  'certification.localBankNote':
-    'This is a separate local bank. The certificate exam currently draws only from lesson quizzes, not from this bank.',
-  'certification.closeQuizFirst':
-    'Finish or close your lesson quiz before starting the certificate exam.',
-  'trainingCenter.study.mapWatchHint':
-    'Select a node to jump. Watch 95% of the video to complete the lesson. Replays count only once.',
+  'certification.lessonDraw': 'Each exam draws {n} distinct questions at random from the {pool} questions across {lessons} lessons. Answer choices are shuffled.',
+  'certification.lessonBankUnavailable': 'The lesson question bank is unavailable. Please try again later.',
+  'certification.localBankNote': 'This is a separate local bank. The certificate exam currently draws only from lesson quizzes, not from this bank.',
+  'certification.closeQuizFirst': 'Finish or close your lesson quiz before starting the certificate exam.',
+  'trainingCenter.study.mapWatchHint': 'Select a node to jump. Watch 95% of the video to complete the lesson. Replays count only once.',
   'trainingCenter.study.gap': 'Continue from the first unwatched section',
   'trainingCenter.study.welcome': 'Learn with MindMate',
-  'trainingCenter.study.context':
-    'Ask about this lesson. I’ll use the transcript and your playback position.',
+  'trainingCenter.study.context': 'Ask about this lesson. I’ll use the transcript and your playback position.',
   'trainingCenter.study.explain': 'Explain the last point',
   'trainingCenter.study.example': 'Give me a classroom example',
   'trainingCenter.study.recap': 'Summarize the main ideas',
@@ -1026,37 +889,30 @@ export default {
   'trainingCenter.study.follow': 'Follow playback',
   'trainingCenter.study.overlay': 'On-screen captions',
   'trainingCenter.study.noMatches': 'No matching captions.',
-  'trainingCenter.study.unavailable':
-    'The transcript is unavailable. You can still watch the video.',
+  'trainingCenter.study.unavailable': 'The transcript is unavailable. You can still watch the video.',
   'trainingCenter.study.jumpFailed': 'Could not jump to this point. Reload the map.',
   'trainingCenter.study.noMap': 'No mind map is available for this lesson yet.',
   'trainingCenter.saveFailed': 'Progress could not be saved. Check your connection and try again.',
   'trainingCenter.videos': 'Video list',
-  'trainingCenter.sharedVideoHint':
-    'Saving syncs the outline across all servers without uploading or publishing videos. Changing a published duration affects watch requirements.',
+  'trainingCenter.sharedVideoHint': 'Saving syncs the outline across all servers without uploading or publishing videos. Changing a published duration affects watch requirements.',
   'trainingCenter.lectures': 'Lectures',
   'trainingCenter.lectureTitle': 'Lecture title',
   'trainingCenter.addLecture': 'Add lecture',
-  'trainingCenter.emptyLecture':
-    'Move a video here from another lecture or delete this empty lecture.',
+  'trainingCenter.emptyLecture': 'Move a video here from another lecture or delete this empty lecture.',
   'trainingCenter.moveToLecture': 'Move to another lecture',
   'trainingCenter.moveUp': 'Move up',
   'trainingCenter.moveDown': 'Move down',
   'trainingCenter.videoDuration': 'Video duration',
-  'trainingCenter.durationHint':
-    'Use mm:ss or hh:mm:ss, optionally with milliseconds. Maximum: 8 hours.',
+  'trainingCenter.durationHint': 'Use mm:ss or hh:mm:ss, optionally with milliseconds. Maximum: 8 hours.',
   'trainingCenter.planned': 'Upcoming',
   'trainingCenter.published': 'Published',
-  'trainingCenter.invalidOutline':
-    'Check the marked lectures. Use unique lecture names, at least one video per lecture, and valid titles and durations.',
+  'trainingCenter.invalidOutline': 'Check the marked lectures. Use unique lecture names, at least one video per lecture, and valid titles and durations.',
   'trainingCenter.saveVideos': 'Save video list',
   'trainingCenter.discardVideos': 'Discard changes',
   'trainingCenter.leaveVideos': 'Discard your unsaved changes to the video list?',
   'trainingCenter.leaveCourse': 'Discard unsaved course changes?',
   'trainingCenter.leaveSettings': 'Discard unsaved certificate settings?',
-  'trainingCenter.outlineConflict':
-    'Someone else updated the video list. Reload it before making further changes.',
+  'trainingCenter.outlineConflict': 'Someone else updated the video list. Reload it before making further changes.',
   'trainingCenter.reloadVideos': 'Reload',
-  'trainingCenter.outlineFailed':
-    'The video list could not be saved. Your changes are still here. Try again.',
+  'trainingCenter.outlineFailed': 'The video list could not be saved. Your changes are still here. Try again.',
 } as const

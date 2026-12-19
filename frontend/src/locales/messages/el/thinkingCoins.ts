@@ -26,16 +26,13 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.personalTab': 'Προσωπική έκδοση',
   'thinkingCoins.schoolTab': 'Σχολική Έκδοση',
   'thinkingCoins.personal.headline': 'Buy thinking coins',
-  'thinkingCoins.personal.lead':
-    'The personal edition sells thinking coins for AI use. After payment they land in your balance and can be used with check-in and task rewards.',
+  'thinkingCoins.personal.lead': 'The personal edition sells thinking coins for AI use. After payment they land in your balance and can be used with check-in and task rewards.',
   'thinkingCoins.personal.toastPaid': 'Payment received. Thinking coins are in your balance.',
   'thinkingCoins.personal.toastPending': 'Finish the payment in Alipay.',
   'thinkingCoins.personal.toastClosed': 'This order is closed.',
   'thinkingCoins.personal.toastFailed': 'Payment did not go through. Try again.',
-  'thinkingCoins.personal.persist':
-    'Purchased coins stay in your balance. They do not expire at midnight. Check-in rewards still expire the same day.',
-  'thinkingCoins.personal.payWith':
-    'Choose Alipay to open the checkout page. After payment you return here and the balance updates.',
+  'thinkingCoins.personal.persist': 'Purchased coins stay in your balance. They do not expire at midnight. Check-in rewards still expire the same day.',
+  'thinkingCoins.personal.payWith': 'Choose Alipay to open the checkout page. After payment you return here and the balance updates.',
   'thinkingCoins.personal.methodLabel': 'Payment method',
   'thinkingCoins.personal.alipay': 'Alipay',
   'thinkingCoins.personal.wechat': 'WeChat Pay',
@@ -54,12 +51,9 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.checkedInToday': 'Εγγράφηκε σήμερα',
   'thinkingCoins.usageDoneToday': 'Ολοκληρώθηκε σήμερα',
   'thinkingCoins.casePendingHint': 'Ανοίγει σύντομα',
-  'thinkingCoins.schoolInfo':
-    'Επικοινωνήστε με τον διαχειριστή του σχολείου σας για να μάθετε σχετικά με το πρόγραμμα σχολικής έκδοσης',
-  'thinkingCoins.school.headline':
-    'Λύσεις που βασίζονται στο σχολείο με εξουσιοδότηση σκέψης με AI',
-  'thinkingCoins.school.description':
-    'Παροχή ιδιωτικοποιημένης ανάπτυξης, αποκλειστικής προσαρμογής και ολοκληρωμένης υποστήριξης λειτουργίας και συντήρησης για σχολεία και εκπαιδευτικά ιδρύματα για την κάλυψη μεγάλων αναγκών δημιουργίας επωνυμίας και ασφάλειας δεδομένων.',
+  'thinkingCoins.schoolInfo': 'Επικοινωνήστε με τον διαχειριστή του σχολείου σας για να μάθετε σχετικά με το πρόγραμμα σχολικής έκδοσης',
+  'thinkingCoins.school.headline': 'Λύσεις που βασίζονται στο σχολείο με εξουσιοδότηση σκέψης με AI',
+  'thinkingCoins.school.description': 'Παροχή ιδιωτικοποιημένης ανάπτυξης, αποκλειστικής προσαρμογής και ολοκληρωμένης υποστήριξης λειτουργίας και συντήρησης για σχολεία και εκπαιδευτικά ιδρύματα για την κάλυψη μεγάλων αναγκών δημιουργίας επωνυμίας και ασφάλειας δεδομένων.',
   'thinkingCoins.school.feature.accountManager': 'Αποκλειστικός διαχειριστής λογαριασμού',
   'thinkingCoins.school.feature.accountManagerDesc': '1 προς 1 διαβούλευση και σύνδεση',
   'thinkingCoins.school.feature.privateDeploy': 'Ιδιωτική ανάπτυξη',
@@ -68,8 +62,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.school.feature.customizationDesc': 'Ευέλικτη διαμόρφωση κατά παραγγελία',
   'thinkingCoins.school.feature.opsSupport': 'Ολοκληρωμένη υποστήριξη λειτουργίας και συντήρησης',
   'thinkingCoins.school.feature.opsSupportDesc': 'Εγγύηση 7×24 ωρών',
-  'thinkingCoins.school.consultTitle':
-    'Κλείστε ένα ραντεβού για διαβούλευση και θα επικοινωνήσουμε μαζί σας προληπτικά',
+  'thinkingCoins.school.consultTitle': 'Κλείστε ένα ραντεβού για διαβούλευση και θα επικοινωνήσουμε μαζί σας προληπτικά',
   'thinkingCoins.school.consultLead': 'Book a consultation, or scan the WeCom card to reach us',
   'thinkingCoins.school.topicsLabel': 'Topic',
   'thinkingCoins.school.topic.school_private': 'School partnership',
@@ -92,16 +85,13 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.school.mpName': 'Thinking Schools Alliance',
   'thinkingCoins.school.mpAlt': 'Official account QR code',
   'thinkingCoins.school.submit': 'Υποβολή ερωτήματος',
-  'thinkingCoins.school.submitSuccess':
-    'Η υποβολή ήταν επιτυχής, θα επικοινωνήσουμε μαζί σας το συντομότερο δυνατό',
+  'thinkingCoins.school.submitSuccess': 'Η υποβολή ήταν επιτυχής, θα επικοινωνήσουμε μαζί σας το συντομότερο δυνατό',
   'thinkingCoins.school.submitFailed': 'Η υποβολή απέτυχε, δοκιμάστε ξανά αργότερα',
   'thinkingCoins.school.submitRateLimit': 'Υποβάλετε πολύ συχνά, δοκιμάστε ξανά αργότερα',
-  'thinkingCoins.school.submitNotConfigured':
-    'Το κανάλι διαβούλευσης δεν έχει διαμορφωθεί ακόμα, δοκιμάστε ξανά αργότερα.',
+  'thinkingCoins.school.submitNotConfigured': 'Το κανάλι διαβούλευσης δεν έχει διαμορφωθεί ακόμα, δοκιμάστε ξανά αργότερα.',
   'thinkingCoins.school.validationRequired': 'Συμπληρώστε όλα τα υποχρεωτικά πεδία',
   'thinkingCoins.school.validationPhone': 'Εισαγάγετε έναν έγκυρο αριθμό επικοινωνίας',
-  'thinkingCoins.school.validationTooLong':
-    'Μέρος του περιεχομένου είναι πολύ μεγάλο, συντομεύστε το και δοκιμάστε ξανά',
+  'thinkingCoins.school.validationTooLong': 'Μέρος του περιεχομένου είναι πολύ μεγάλο, συντομεύστε το και δοκιμάστε ξανά',
   'thinkingCoins.school.validationInvalid': 'Μη έγκυρο περιεχόμενο, ελέγξτε και δοκιμάστε ξανά',
   'thinkingCoins.school.validationTopics': 'Please select at least one topic',
   'thinkingCoins.school.validationNoteRequired': 'Please add a note when choosing Other',
@@ -144,8 +134,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.orders.status.cancelled': 'Cancelled',
   'thinkingCoins.coupon.entry': 'Redeem coupon',
   'thinkingCoins.coupon.title': 'Redeem coupon',
-  'thinkingCoins.coupon.lead':
-    'Enter a code. Coins go to your lasting balance and do not expire at midnight.',
+  'thinkingCoins.coupon.lead': 'Enter a code. Coins go to your lasting balance and do not expire at midnight.',
   'thinkingCoins.coupon.placeholder': 'Enter coupon code',
   'thinkingCoins.coupon.lookup': 'View gift card',
   'thinkingCoins.coupon.previewLead': 'Confirm the gift card below, then redeem to claim it.',
@@ -157,8 +146,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.coupon.errorExpired': 'This coupon has expired',
   'thinkingCoins.coupon.errorVoid': 'This coupon is void',
   'thinkingCoins.coupon.errorForbidden': 'This account cannot redeem coupons',
-  'thinkingCoins.dailyExpiresHint':
-    'Οι επιβραβεύσεις σύνδεσης ισχύουν την ίδια ημέρα και θα επαναφερθούν στις 24:00',
+  'thinkingCoins.dailyExpiresHint': 'Οι επιβραβεύσεις σύνδεσης ισχύουν την ίδια ημέρα και θα επαναφερθούν στις 24:00',
   'thinkingCoins.dailyBalanceRemaining': 'Το σημερινό check-in απομένει {n}',
   'thinkingCoins.admin.tab': 'Κέρμα σκέψης',
   'thinkingCoins.admin.hub': 'Thinking coins',
@@ -170,10 +158,8 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.segmentUsers': 'User balances',
   'thinkingCoins.admin.overviewLead': 'Platform figures and trial-user balances.',
   'thinkingCoins.admin.overviewSegmentAria': 'Dashboard and users',
-  'thinkingCoins.admin.dashboardLead':
-    'Paid thinking-coin orders, coin stock, and coupons. Today and this month use Beijing time.',
-  'thinkingCoins.admin.usersLead':
-    'Every trial user: personal trial accounts and members of trial schools (including expired paid schools). Open the ledger for the line items.',
+  'thinkingCoins.admin.dashboardLead': 'Paid thinking-coin orders, coin stock, and coupons. Today and this month use Beijing time.',
+  'thinkingCoins.admin.usersLead': 'Every trial user: personal trial accounts and members of trial schools (including expired paid schools). Open the ledger for the line items.',
   'thinkingCoins.admin.userSearch': 'User, phone, or organization',
   'thinkingCoins.admin.emptyUsers': 'No trial users yet',
   'thinkingCoins.admin.colRecharged': 'Paid',
@@ -215,8 +201,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.navOrders': 'Orders',
   'thinkingCoins.admin.navCoupons': 'Coupon management',
   'thinkingCoins.admin.navConfig': 'Configuration',
-  'thinkingCoins.admin.walletsLead':
-    'Total balance includes the check-in amount for today. That amount clears at Beijing midnight. Purchases and redemptions stay in the lasting balance.',
+  'thinkingCoins.admin.walletsLead': 'Total balance includes the check-in amount for today. That amount clears at Beijing midnight. Purchases and redemptions stay in the lasting balance.',
   'thinkingCoins.admin.ordersLead': 'Filter payment orders by status, user, time, and product.',
   'thinkingCoins.admin.orderFilterAll': 'All',
   'thinkingCoins.admin.orderSearchPlaceholder': 'User, phone, or order number',
@@ -244,8 +229,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.orderPaymentAlipay': 'Alipay',
   'thinkingCoins.admin.orderCopied': 'Copied',
   'thinkingCoins.admin.orderCopyFailed': 'Could not copy',
-  'thinkingCoins.admin.couponsLead':
-    'Create redeem codes, review issued codes, and check redemption history. Redeemed coins go to lasting balance.',
+  'thinkingCoins.admin.couponsLead': 'Create redeem codes, review issued codes, and check redemption history. Redeemed coins go to lasting balance.',
   'thinkingCoins.admin.couponSegmentAria': 'Coupon management views',
   'thinkingCoins.admin.couponSegmentSummary': 'Dashboard',
   'thinkingCoins.admin.couponSegmentIssued': 'Coupons',
@@ -309,13 +293,11 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.consoleSubtitle': 'Quotas, rewards, and spend rules',
   'thinkingCoins.admin.consoleLive': 'Live configuration loaded',
   'thinkingCoins.admin.plansTitle': 'Plan quotas and prices',
-  'thinkingCoins.admin.plansHint':
-    'A listed plan with a price is charged once and credits that many coins. The trial plan is the signup grant and cannot be deleted.',
+  'thinkingCoins.admin.plansHint': 'A listed plan with a price is charged once and credits that many coins. The trial plan is the signup grant and cannot be deleted.',
   'thinkingCoins.admin.addPlan': 'Add plan',
   'thinkingCoins.admin.planName': 'Name',
   'thinkingCoins.admin.planNote': 'Note',
-  'thinkingCoins.admin.planInvalid':
-    'Enter a name for every plan. The trial plan stays at price 0.',
+  'thinkingCoins.admin.planInvalid': 'Enter a name for every plan. The trial plan stays at price 0.',
   'thinkingCoins.admin.price': 'Price',
   'thinkingCoins.admin.coinsUnit': 'Coins',
   'thinkingCoins.admin.listed': 'Listed',
@@ -346,8 +328,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.save': 'εκτός',
   'thinkingCoins.admin.signupGrant': 'Δωρεάν για νέους χρήστες',
   'thinkingCoins.admin.dailyEarnCap': 'Ημερήσιο όριο απόκτησης',
-  'thinkingCoins.admin.dailyEarnCapHint':
-    '0 σημαίνει χωρίς όριο. το προεπιλεγμένο 135 αντιστοιχεί στο άθροισμα όλων των καθημερινών εργασιών',
+  'thinkingCoins.admin.dailyEarnCapHint': '0 σημαίνει χωρίς όριο. το προεπιλεγμένο 135 αντιστοιχεί στο άθροισμα όλων των καθημερινών εργασιών',
   'thinkingCoins.admin.costMindmate': 'MindMate απλής κατανάλωσης',
   'thinkingCoins.admin.costDiagram': 'Κατανάλωση δημιουργίας χάρτη',
   'thinkingCoins.admin.costCanvas': 'Βοηθητική κατανάλωση καμβά',
@@ -382,14 +363,12 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.plan.unitYear': '/yr',
   'thinkingCoins.plan.packName': 'Coin pack',
   'thinkingCoins.plan.checkin': 'Daily check-in coins',
-  'thinkingCoins.plan.packPersist':
-    'Purchased coins stay in your balance and do not expire at midnight',
+  'thinkingCoins.plan.packPersist': 'Purchased coins stay in your balance and do not expire at midnight',
   'thinkingCoins.plan.priceMonthly': '59 ¥/μήνα',
   'thinkingCoins.plan.priceSub': '49 ¥/μήνα',
   'thinkingCoins.plan.priceSubNote': 'Αρχική τιμή 59 ¥/μήνα, μηνιαία συνδρομή εξοικονομεί 10 ¥',
   'thinkingCoins.plan.priceAnnual': '398 ¥/έτος',
-  'thinkingCoins.plan.priceAnnualNote':
-    'Περίπου 33,2 ¥/μήνα, εξοικονομώντας 44% σε σύγκριση με τη μηνιαία πληρωμή',
+  'thinkingCoins.plan.priceAnnualNote': 'Περίπου 33,2 ¥/μήνα, εξοικονομώντας 44% σε σύγκριση με τη μηνιαία πληρωμή',
   'thinkingCoins.plan.currentPlan': 'Τρέχον σχέδιο',
   'thinkingCoins.plan.subscribeNow': 'Ενεργοποιήστε τώρα',
   'thinkingCoins.plan.popular': 'Δημοφιλής',

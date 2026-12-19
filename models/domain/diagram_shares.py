@@ -38,6 +38,8 @@ class DiagramShare(Base):
         ForeignKey("users.id", ondelete="CASCADE"),
         nullable=False,
     )
+    can_edit: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    via_link: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     is_pinned: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     folder_id: Mapped[Optional[str]] = mapped_column(
         String(36),

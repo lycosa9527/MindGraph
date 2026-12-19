@@ -14,7 +14,6 @@ def test_parse_mg_user_id() -> None:
 
 def test_parse_mg_user_id_accepts_only_this_install_prefix(monkeypatch: pytest.MonkeyPatch) -> None:
     """A neighbor install's prefix must not resolve to a local user pk."""
-    monkeypatch.setattr("utils.dify_user_key.AUTH_MODE", "standard")
     monkeypatch.setenv("MINDMATE_DIFY_USER_PREFIX", "dev_roy")
     assert parse_mg_user_id("dev_roy_mg_user_42") == 42
     assert parse_mg_user_id("mg_user_42") == 42
@@ -22,15 +21,14 @@ def test_parse_mg_user_id_accepts_only_this_install_prefix(monkeypatch: pytest.M
     assert parse_mg_user_id("bayi_mg_user_42") is None
 
 
-def test_bayi_install_parses_namespaced_id_production_does_not(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_bayi_prefix_parses_namespaced_id_production_does_not(monkeypatch: pytest.MonkeyPatch) -> None:
     """``bayi_mg_user_1`` is Bayi user 1 and not production user 1."""
     monkeypatch.setenv("MINDMATE_DIFY_USER_PREFIX", "prod")
-    monkeypatch.setattr("utils.dify_user_key.AUTH_MODE", "standard")
     assert parse_mg_user_id("prod_mg_user_1") == 1
     assert parse_mg_user_id("bayi_mg_user_1") is None
-    monkeypatch.setattr("utils.dify_user_key.AUTH_MODE", "bayi")
+    monkeypatch.setenv("MINDMATE_DIFY_USER_PREFIX", "bayi")
     assert parse_mg_user_id("bayi_mg_user_1") == 1
-    assert parse_mg_user_id("prod_mg_user_1") == 1
+    assert parse_mg_user_id("prod_mg_user_1") is None
 
 
 def test_parse_mindbot_dify_key_with_underscore_staff() -> None:

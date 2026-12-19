@@ -5,8 +5,7 @@
 
 export default {
   'aiModel.conceptAiOff': 'Click to enable AI relationship labels (multi-model)',
-  'aiModel.conceptAiOn':
-    'Aktiverad: Dra och släpp anslutningar kommer att använda AI för att generera relationsetiketter',
+  'aiModel.conceptAiOn': 'Aktiverad: Dra och släpp anslutningar kommer att använda AI för att generera relationsetiketter',
   'aiModel.enableAi': 'Aktivera AI',
   'aiModel.label': 'AI-modell',
   'aiModel.express': 'snabb',
@@ -25,30 +24,23 @@ export default {
   'aiModel.relationshipsBadge': 'relation',
   'aiModel.relationshipsTooltip': 'Dra och släpp konceptlinjer för att skapa relationer',
   'aiModel.tabFocusBadge': 'Flikfokus',
-  'aiModel.tabFocusTooltip':
-    'Tryck på Tab medan du redigerar fokusfrågan; använd sedan de numeriska tangenterna längst ner med − / = Alternativ',
+  'aiModel.tabFocusTooltip': 'Tryck på Tab medan du redigerar fokusfrågan; använd sedan de numeriska tangenterna längst ner med − / = Alternativ',
   'aiModel.tabFocusQuestionBadge': 'Flikfokusproblem',
-  'aiModel.conceptMapFocusQuestionTabTooltip':
-    'När du väljer eller redigerar en fokusfråga: Tryck på Tab för att utföra AI-inspektion (du måste först skriva en fokusfråga med innehåll och logga in).',
+  'aiModel.conceptMapFocusQuestionTabTooltip': 'När du väljer eller redigerar en fokusfråga: Tryck på Tab för att utföra AI-inspektion (du måste först skriva en fokusfråga med innehåll och logga in).',
   'aiModel.tabContentRecBadge': 'Rekommendationer för flikinnehåll',
   'aiModel.tabRelationshipRecBadge': 'Rekommendation för flikförhållande',
-  'aiModel.conceptMapConceptTabTooltip':
-    'Redigeringsläge (fristående koncept): Tryck på Tab för alternativ formulering (ämnet redan skrivet).',
-  'aiModel.conceptMapRelationshipTabTooltip':
-    'Redigeringsläge eller med ett trådbundet koncept valt (valläge): Tryck på Tab för alternativ för relationsetikett.',
+  'aiModel.conceptMapConceptTabTooltip': 'Redigeringsläge (fristående koncept): Tryck på Tab för alternativ formulering (ämnet redan skrivet).',
+  'aiModel.conceptMapRelationshipTabTooltip': 'Redigeringsläge eller med ett trådbundet koncept valt (valläge): Tryck på Tab för alternativ för relationsetikett.',
   'aiModel.tooltip.clickDeselect': 'Klicka för att avmarkera {name}',
   'aiModel.tooltip.clickSelect': 'Klicka för att välja {name}',
   'aiModel.tooltip.clickSwitch': 'Klicka för att växla till {name} resultat',
   'aiModel.tooltip.generating': '{name} Genererar...',
   'aiModel.tooltip.modelFailed': '{name} Generering misslyckades',
   'aiModel.tooltip.showingResult': 'Visar för närvarande {name} resultat',
-  'aiModel.hostPickBadgeTooltip':
-    'Husägaren redigerar en illustrerad version av denna modell (Multiple Model View)',
+  'aiModel.hostPickBadgeTooltip': 'Husägaren redigerar en illustrerad version av denna modell (Multiple Model View)',
   'aiModel.hostPickBadgeAria': 'Husägaren använder {name} Edit',
-  'autoComplete.conceptMapRealtime':
-    'Konceptkarta använder relationsförslag i realtid, generera relationer genom att skapa länkar',
-  'autoComplete.doubleBubbleNeedBothTopics':
-    'Vänligen fyll i de vänstra och högra ämnena innan du genererar',
+  'autoComplete.conceptMapRealtime': 'Konceptkarta använder relationsförslag i realtid, generera relationer genom att skapa länkar',
+  'autoComplete.doubleBubbleNeedBothTopics': 'Vänligen fyll i de vänstra och högra ämnena innan du genererar',
   'autoComplete.doubleBubbleTopicPair': '{left} och {right}',
   'autoComplete.enterTopicFirst': 'Ange ämnesinnehållet först',
   'autoComplete.generationFailedRetry': 'Genereringen misslyckades, försök igen',
@@ -59,21 +51,16 @@ export default {
   'autoComplete.selectDiagramType': 'Välj diagramtyp',
   'conceptMapPicker.currentFocusQuestion': 'Aktuella fokusfrågor',
   'conceptMapPicker.currentRootConcept': 'nuvarande rotkoncept',
-  'conceptMapPicker.focusAlternativesHint':
-    'Alternativa fokusfrågor ({pageSize} objekt/sida, mycket anpassningsbar)',
-  'conceptMapPicker.rootAlternativesHint':
-    'Alternativa rotkoncept ({pageSize} artiklar/sida, mycket anpassningsbara)',
-  'conceptMapPicker.suggestionsEmpty':
-    'Det finns för närvarande inga alternativ. Du kan trycka på = för att dra ytterligare en batch.',
+  'conceptMapPicker.focusAlternativesHint': 'Alternativa fokusfrågor ({pageSize} objekt/sida, mycket anpassningsbar)',
+  'conceptMapPicker.rootAlternativesHint': 'Alternativa rotkoncept ({pageSize} artiklar/sida, mycket anpassningsbara)',
+  'conceptMapPicker.suggestionsEmpty': 'Det finns för närvarande inga alternativ. Du kan trycka på = för att dra ytterligare en batch.',
   'focusQuestion.alternativesAria': 'Alternativa fokusfrågor',
   'focusQuestion.cannotReadStream': 'Det gick inte att läsa förslagsflödet',
   'focusQuestion.confirm': 'Bekräfta och ange canvas',
   'focusQuestion.emptyOwn': '(ej inskrivet ännu)',
-  'focusQuestion.help':
-    'Fokusfrågan är den specifika fråga som begreppskartan försöker lösa eller besvara. Den definierar begreppskartans domän och omfattning. Om du till exempel bygger en konceptkarta om "vatten" kan fokusfrågan vara "Vad är vattnets kretslopp på jorden?" eller "Vilka är de fysiska egenskaperna hos vatten?"',
+  'focusQuestion.help': 'Fokusfrågan är den specifika fråga som begreppskartan försöker lösa eller besvara. Den definierar begreppskartans domän och omfattning. Om du till exempel bygger en konceptkarta om "vatten" kan fokusfrågan vara "Vad är vattnets kretslopp på jorden?" eller "Vilka är de fysiska egenskaperna hos vatten?"',
   'focusQuestion.loadMoreFailed': 'Det gick inte att ladda fler',
-  'focusQuestion.loginHint':
-    'Logga in för att använda AI för att undersöka fokusfrågor och få rekommendationer. Du kan fortfarande skriva in din fråga först och gå direkt till arbetsytan.',
+  'focusQuestion.loginHint': 'Logga in för att använda AI för att undersöka fokusfrågor och få rekommendationer. Du kan fortfarande skriva in din fråga först och gå direkt till arbetsytan.',
   'focusQuestion.needValidate': 'Vänligen slutför testet först eller välj att hoppa över AI',
   'focusQuestion.networkError': 'nätverksfel',
   'focusQuestion.noResult': 'Inga resultat',
@@ -81,47 +68,33 @@ export default {
   'focusQuestion.passLabel': 'passera',
   'focusQuestion.placeholder': 'Ange din fokusfråga här...',
   'focusQuestion.skip': 'hoppa över',
-  'focusQuestion.suggestionsEmpty':
-    'Det finns för närvarande inga alternativ. Du kan trycka på = för att dra ytterligare en batch.',
-  'focusQuestion.suggestionsHint':
-    'Alternativa frågor (5 frågor/sida, - föregående sida = nästa sida; sista sidan = ladda mer)',
+  'focusQuestion.suggestionsEmpty': 'Det finns för närvarande inga alternativ. Du kan trycka på = för att dra ytterligare en batch.',
+  'focusQuestion.suggestionsHint': 'Alternativa frågor (5 frågor/sida, - föregående sida = nästa sida; sista sidan = ladda mer)',
   'focusQuestion.suggestionsRequestFailed': 'Det gick inte att få förslag',
-  'focusQuestion.title':
-    'Standardmönster · Vilken är fokusfrågan som den här konceptkartan försöker svara på?',
+  'focusQuestion.title': 'Standardmönster · Vilken är fokusfrågan som den här konceptkartan försöker svara på?',
   'focusQuestion.tooShort': 'Vänligen ange minst ett par ord med fokusfråga',
   'focusQuestion.validate': 'AI-inspektion',
   'focusQuestion.validationRequestFailed': 'Verifieringsbegäran misslyckades',
   'focusQuestion.weakLabel': 'misslyckades',
-  'mindmate.backupServerNotice':
-    'Något är fel med huvudmeddelandeservern, så du är på reservservern. Kom tillbaka om några minuter för att hämta konversationen.',
-  'mindmate.mainServerDownRetry':
-    'Huvudmeddelandeservern kan vara otillgänglig. Försök igen så kommer backupservern att användas automatiskt.',
-  'mindmate.backupServerFailed':
-    'Säkerhetskopieringsservern svarade inte heller. Försök igen senare.',
+  'mindmate.backupServerNotice': 'Något är fel med huvudmeddelandeservern, så du är på reservservern. Kom tillbaka om några minuter för att hämta konversationen.',
+  'mindmate.mainServerDownRetry': 'Huvudmeddelandeservern kan vara otillgänglig. Försök igen så kommer backupservern att användas automatiskt.',
+  'mindmate.backupServerFailed': 'Säkerhetskopieringsservern svarade inte heller. Försök igen senare.',
   'mindmate.networkRetry': 'Nätverksavvikelse, kontrollera nätverket och försök igen.',
   'mindmate.replyCutOff': 'Svaret avbröts, försök igen.',
   'mindmate.serviceRetry': 'Denna begäran fullföljdes inte. Försök igen.',
   'mindmate.noReply': 'Inget svar mottaget. Försök igen.',
-  'mindmate.defaultSuggestion1':
-    'Vilka kognitiva konflikter kan utformas i lektionen "Parallelogram"?',
-  'mindmate.defaultSuggestion10':
-    'Hur genomför man situationsanpassad undervisning i historieklassrummet?',
-  'mindmate.defaultSuggestion11':
-    'Vilka säkerhetsfrågor bör uppmärksammas vid undervisning i fysikexperiment?',
-  'mindmate.defaultSuggestion12':
-    'Hur utformar man uppgifter som möter elevernas kognitiva nivåer?',
+  'mindmate.defaultSuggestion1': 'Vilka kognitiva konflikter kan utformas i lektionen "Parallelogram"?',
+  'mindmate.defaultSuggestion10': 'Hur genomför man situationsanpassad undervisning i historieklassrummet?',
+  'mindmate.defaultSuggestion11': 'Vilka säkerhetsfrågor bör uppmärksammas vid undervisning i fysikexperiment?',
+  'mindmate.defaultSuggestion12': 'Hur utformar man uppgifter som möter elevernas kognitiva nivåer?',
   'mindmate.defaultSuggestion2': 'Snälla hjälp mig att skapa en instruktionsdesign för "Andning".',
   'mindmate.defaultSuggestion3': 'Vilka missuppfattningar har eleverna om gravitation?',
   'mindmate.defaultSuggestion4': 'Hur utformar man en effektiv gruppkooperativ lärandeklass?',
-  'mindmate.defaultSuggestion5':
-    'Hur kan man förbättra elevernas vetenskapliga undersökningsförmåga?',
-  'mindmate.defaultSuggestion6':
-    'Vad finns det för innovativa metoder för läsundervisning i kinesisk kinesisk grundskola?',
-  'mindmate.defaultSuggestion7':
-    'Hur kopplar man samman undervisningen i matematiska begrepp med livets verklighet?',
+  'mindmate.defaultSuggestion5': 'Hur kan man förbättra elevernas vetenskapliga undersökningsförmåga?',
+  'mindmate.defaultSuggestion6': 'Vad finns det för innovativa metoder för läsundervisning i kinesisk kinesisk grundskola?',
+  'mindmate.defaultSuggestion7': 'Hur kopplar man samman undervisningen i matematiska begrepp med livets verklighet?',
   'mindmate.defaultSuggestion8': 'Hur utvecklar man elevernas kritiska tänkande?',
-  'mindmate.defaultSuggestion9':
-    'Vilka är några effektiva strategier för att lära ut engelska lyssnande?',
+  'mindmate.defaultSuggestion9': 'Vilka är några effektiva strategier för att lära ut engelska lyssnande?',
   'mindmate.canvasSuggestion1': 'Hur lär du ut detta diagram till eleverna?',
   'mindmate.canvasSuggestion2': 'Vilka undervisningslänkar kan utformas med detta diagram?',
   'mindmate.canvasSuggestion3': 'Betygsätt den här bilden',
@@ -132,12 +105,10 @@ export default {
   'mindmate.input.attachFile': 'Ladda upp bilder, Word, PDF eller PPT',
   'mindmate.input.dropHint': 'Släpp för att ladda upp filen',
   'mindmate.input.unsupportedFile': 'Stöder endast bilder, Word, PDF eller PPT',
-  'mindmate.input.docNotSupported':
-    '.doc-formatet stöds inte ännu. Konvertera filen till .docx innan du laddar upp den.',
+  'mindmate.input.docNotSupported': '.doc-formatet stöds inte ännu. Konvertera filen till .docx innan du laddar upp den.',
   'mindmate.input.fileTooLarge': 'Filen är för stor, den maximala storleken är {limit}MB',
   'mindmate.input.placeholder': 'Ange din fråga',
-  'mindmate.input.canvasPlaceholder':
-    'Om du ställer frågor om ikoner, växla till "Inkludera" ikoninformation.',
+  'mindmate.input.canvasPlaceholder': 'Om du ställer frågor om ikoner, växla till "Inkludera" ikoninformation.',
   'mindmate.newChat': 'Ny konversation',
   'mindmate.goHome': 'Återgå till MindMates hemsida',
   'mindmate.otherModules': 'Andra funktionsmoduler',
@@ -150,26 +121,16 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'Detta är ett diagram.',
-  'mindmate.diagramContext.purpose.circle_map':
-    'Cirkeldiagram används för att utveckla associationer kring ett centralt ord.',
-  'mindmate.diagramContext.purpose.bubble_map':
-    'Bubbeldiagram används för att beskriva egenskaperna hos ett objekt.',
-  'mindmate.diagramContext.purpose.double_bubble_map':
-    'Dubbla bubbeldiagram används för att jämföra likheter och skillnader mellan två saker.',
-  'mindmate.diagramContext.purpose.tree_map':
-    'Träddiagram används för att klassificera saker enligt ett kriterium.',
-  'mindmate.diagramContext.purpose.brace_map':
-    'Hakparentesdiagram används för att dela upp en helhet i dess beståndsdelar.',
-  'mindmate.diagramContext.purpose.flow_map':
-    'Flödesscheman används för att lista stegen i en process i sekvens.',
-  'mindmate.diagramContext.purpose.multi_flow_map':
-    'Komplexa flödesscheman används för att analysera orsaker och konsekvenser av en händelse.',
-  'mindmate.diagramContext.purpose.bridge_map':
-    'Ett bryggdiagram används för att illustrera ett förhållande med hjälp av en uppsättning analogier.',
-  'mindmate.diagramContext.purpose.concept_map':
-    'Begreppskartor används för att organisera begrepp och relationerna mellan begrepp i kunskapsstrukturer.',
-  'mindmate.diagramContext.purpose.mindmap':
-    'Tankekartor används för att expandera utåt från ett centralt ämne.',
+  'mindmate.diagramContext.purpose.circle_map': 'Cirkeldiagram används för att utveckla associationer kring ett centralt ord.',
+  'mindmate.diagramContext.purpose.bubble_map': 'Bubbeldiagram används för att beskriva egenskaperna hos ett objekt.',
+  'mindmate.diagramContext.purpose.double_bubble_map': 'Dubbla bubbeldiagram används för att jämföra likheter och skillnader mellan två saker.',
+  'mindmate.diagramContext.purpose.tree_map': 'Träddiagram används för att klassificera saker enligt ett kriterium.',
+  'mindmate.diagramContext.purpose.brace_map': 'Hakparentesdiagram används för att dela upp en helhet i dess beståndsdelar.',
+  'mindmate.diagramContext.purpose.flow_map': 'Flödesscheman används för att lista stegen i en process i sekvens.',
+  'mindmate.diagramContext.purpose.multi_flow_map': 'Komplexa flödesscheman används för att analysera orsaker och konsekvenser av en händelse.',
+  'mindmate.diagramContext.purpose.bridge_map': 'Ett bryggdiagram används för att illustrera ett förhållande med hjälp av en uppsättning analogier.',
+  'mindmate.diagramContext.purpose.concept_map': 'Begreppskartor används för att organisera begrepp och relationerna mellan begrepp i kunskapsstrukturer.',
+  'mindmate.diagramContext.purpose.mindmap': 'Tankekartor används för att expandera utåt från ett centralt ämne.',
   'mindmate.diagramContext.field.center': 'Centralt ord: {text}',
   'mindmate.diagramContext.field.topic': 'Ämne: {text}',
   'mindmate.diagramContext.field.whole': 'Totalt: {text}',
@@ -199,18 +160,13 @@ export default {
   'mindmate.openInCanvas': 'Redigera i canvas',
   'mindmate.openCanvasFailed': 'Det gick inte att öppna kartan i arbetsytan.',
   'mindmate.openCanvasLoginRequired': 'Logga in först innan du öppnar kartan i duken.',
-  'mindmate.openCanvasNoLibraryId':
-    'Kartan sparades inte i galleriet. Logga in först och försök igen.',
-  'mindmate.openCanvasSaveRetry':
-    'Kartan kunde inte sparas automatiskt i galleriet. Vänligen regenerera; om det fortfarande misslyckas, kontakta administratören.',
+  'mindmate.openCanvasNoLibraryId': 'Kartan sparades inte i galleriet. Logga in först och försök igen.',
+  'mindmate.openCanvasSaveRetry': 'Kartan kunde inte sparas automatiskt i galleriet. Vänligen regenerera; om det fortfarande misslyckas, kontakta administratören.',
   'mindmate.openCanvasSwitchTitle': 'Byt karta',
-  'mindmate.openCanvasSwitchBody':
-    'Öppna "{target}" i canvas? Den nuvarande arbetsytan är "{current}". Osparade ändringar på den aktuella arbetsytan kan gå förlorade.',
+  'mindmate.openCanvasSwitchBody': 'Öppna "{target}" i canvas? Den nuvarande arbetsytan är "{current}". Osparade ändringar på den aktuella arbetsytan kan gå förlorade.',
   'mindmate.openCanvasSwitchOk': 'Öppna',
-  'mindmate.diagramLibraryFull':
-    'Galleriet är fullt, vänligen radera gamla bilder och försök igen.',
-  'mindmate.diagramPreviewExpired':
-    'Den tillfälliga förhandsgranskningsbilden har rensats från webbläsarens cache. Klicka på det här meddelandet eller "Redigera i Canvas" nedan för att öppna kartan.',
+  'mindmate.diagramLibraryFull': 'Galleriet är fullt, vänligen radera gamla bilder och försök igen.',
+  'mindmate.diagramPreviewExpired': 'Den tillfälliga förhandsgranskningsbilden har rensats från webbläsarens cache. Klicka på det här meddelandet eller "Redigera i Canvas" nedan för att öppna kartan.',
   'mindmate.tooltip.copy': 'kopiera',
   'mindmate.tooltip.dislike': 'kliva på',
   'mindmate.tooltip.edit': 'redigera',
@@ -219,32 +175,24 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'dela',
   'mindmate.exportWordTemplate': 'Exportera Word-mall',
-  'mindmate.tooltip.exportWordTemplate':
-    'Exportera enligt Beijing Normal University tänkande utveckling klassrumsundervisning designmall',
+  'mindmate.tooltip.exportWordTemplate': 'Exportera enligt Beijing Normal University tänkande utveckling klassrumsundervisning designmall',
   'mindmate.exportWordTemplateOk': 'Instruktionsdesign Word har exporterats',
-  'mindmate.exportWordTemplateStarted':
-    'Instruktionsdesign Word genereras och kommer att laddas ner automatiskt efter slutförandet (du kan lämna denna sida)',
+  'mindmate.exportWordTemplateStarted': 'Instruktionsdesign Word genereras och kommer att laddas ner automatiskt efter slutförandet (du kan lämna denna sida)',
   'mindmate.exportWordTemplateFail': 'Det gick inte att exportera Word-mall, försök igen',
-  'mindmate.exportWordTemplateFailNotFlagged':
-    'Det här svaret kan inte exporteras som en Word-mall',
-  'mindmate.exportWordTemplateFailTooLarge':
-    'Instruktionsdesigninnehållet är för långt och kan inte exporteras',
-  'mindmate.exportWordTemplateFailNetwork':
-    'Nätverksavvikelse, Word-nedladdningen har inte slutförts, försök igen',
+  'mindmate.exportWordTemplateFailNotFlagged': 'Det här svaret kan inte exporteras som en Word-mall',
+  'mindmate.exportWordTemplateFailTooLarge': 'Instruktionsdesigninnehållet är för långt och kan inte exporteras',
+  'mindmate.exportWordTemplateFailNetwork': 'Nätverksavvikelse, Word-nedladdningen har inte slutförts, försök igen',
   'mindmate.exportWordTemplateFailServer': 'Servern kunde inte generera Word, försök igen senare.',
   'mindmate.convertToDocument': 'Konvertera till dokument',
-  'mindmate.tooltip.convertToDocument':
-    'Spara det här svaret som Word och inkludera det i forskningsprodukter',
+  'mindmate.tooltip.convertToDocument': 'Spara det här svaret som Word och inkludera det i forskningsprodukter',
   'mindmate.convertToDocumentOk': 'Redan inkluderade produkter',
   'mindmate.untitled': 'icke namngiven session',
   'mindmate.greetMorning': 'God morgon, lärare {name}',
   'mindmate.greetAfternoon': 'God eftermiddag, lärare {name}',
   'mindmate.greetEvening': 'God kväll, lärare {name}',
   'mindmate.welcomeLead': 'Jag är {agentName}, din tänkande undervisnings- och forskningspartner',
-  'mindmate.welcome':
-    '{username} Hej, jag är {agentName}, din tänkande undervisnings- och forskningspartner',
-  'mindmate.welcomeSubtitle':
-    'AI virtuell undervisning och forskningsassistentplattform stimulerar tänkande när som helst och var som helst',
+  'mindmate.welcome': '{username} Hej, jag är {agentName}, din tänkande undervisnings- och forskningspartner',
+  'mindmate.welcomeSubtitle': 'AI virtuell undervisning och forskningsassistentplattform stimulerar tänkande när som helst och var som helst',
   'aiBrainstorm.bridgeAnalogy': 'analogi ord',
   'aiBrainstorm.bridgeSource': 'originalord',
   'aiBrainstorm.cancel': 'Avboka',
@@ -255,17 +203,14 @@ export default {
   'aiBrainstorm.error.couldNotGenerateBranches': 'Det gick inte att skapa gren',
   'aiBrainstorm.error.createDiagramFirst': 'Skapa en ikon först',
   'aiBrainstorm.error.enterTopicText': 'Ange text för ämnesnoden',
-  'aiBrainstorm.error.replacePlaceholder':
-    'Ange ett riktigt tema för att ersätta standardplatshållartexten',
+  'aiBrainstorm.error.replacePlaceholder': 'Ange ett riktigt tema för att ersätta standardplatshållartexten',
   'aiBrainstorm.fallbackTopicA': 'Ämne A',
   'aiBrainstorm.fallbackTopicB': 'Ämne B',
   'aiBrainstorm.finish': 'Avsluta',
   'aiBrainstorm.generatingIdeas': 'Genererar idéer...',
   'aiBrainstorm.generatingProgress': 'Genererar... {count} mottagen',
-  'aiBrainstorm.helpDimension':
-    'Endast en dimension kan väljas, klicka på "Nästa" för att fortsätta.',
-  'aiBrainstorm.helpFinish':
-    'Klicka för att välja nod. När valet är klart klickar du på "Slutför" nedan för att lägga till det på ikonen.',
+  'aiBrainstorm.helpDimension': 'Endast en dimension kan väljas, klicka på "Nästa" för att fortsätta.',
+  'aiBrainstorm.helpFinish': 'Klicka för att välja nod. När valet är klart klickar du på "Slutför" nedan för att lägga till det på ikonen.',
   'aiBrainstorm.helpNext': 'Välj noden och klicka på "Nästa" för att generera nästa stegs nod.',
   'aiBrainstorm.history.replaceAddNodes': 'Ersätt/lägg till noder',
   'aiBrainstorm.loadMore': 'ladda mer',
@@ -313,8 +258,7 @@ export default {
   'mindmate.shareSheet.messageCount': '{n}',
   'mindmate.shareSheet.highlighted': 'Har lagts till i essensen',
   'mindmate.shareSheet.qrLabel': 'Webbplats QR-kod',
-  'mindmate.shareSheet.qrHint':
-    'Skanna QR-koden för att komma åt undervisnings- och forskningsplattformen',
+  'mindmate.shareSheet.qrHint': 'Skanna QR-koden för att komma åt undervisnings- och forskningsplattformen',
   'mindmate.shareSheet.platform': 'Matt undervisnings- och forskningsplattform',
   'mindmate.shareSheet.imageAttachment': '[bild]',
   'mindmate.shareSheet.imageNamed': '[Bild] {name}',
@@ -324,8 +268,7 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'tankekarta',
   'rootConceptModal.addBranchAria': 'lägg till gren',
   'rootConceptModal.addBranchTooltip': 'Lägg till en kunskapsgren (upprepa inte befintliga)',
-  'rootConceptModal.helpFooter':
-    'Varje flik motsvarar en kunskapsgren; begrepp kan korskopplas till rotkoncept och andra grenar i diagrammet. Om du drar den till arbetsytan kopplas den automatiskt till rotkonceptet.',
+  'rootConceptModal.helpFooter': 'Varje flik motsvarar en kunskapsgren; begrepp kan korskopplas till rotkoncept och andra grenar i diagrammet. Om du drar den till arbetsytan kopplas den automatiskt till rotkonceptet.',
   'rootConceptModal.splittingLoading': 'Förgrena kunskap och generera koncept...',
   'rootConceptModal.tabTitleRoot': 'Rotkoncept: {text}',
   'rootConceptModal.title': 'rot koncept',
@@ -335,8 +278,7 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'Gå med i ett seminarium på campus',
   'mindmate.collabJoinPublicSeminar': 'Gå med i ett offentligt seminarium',
   'mindmate.collabStartSession': 'Starta ett seminarium',
-  'mindmate.collabStartSessionHint':
-    'Välj ett av de historiska samtalen och välj mellan på campus eller offentliga områden.',
+  'mindmate.collabStartSessionHint': 'Välj ett av de historiska samtalen och välj mellan på campus eller offentliga områden.',
   'mindmate.collabStartSessionScope': 'Seminariets omfattning',
   'mindmate.collabStartSessionOrg': 'På campus',
   'mindmate.collabStartSessionPublic': 'offentlig',
@@ -346,8 +288,7 @@ export default {
   'mindmate.collabLaunchOrg': 'Lanserade ett undervisnings- och forskningsmöte på campus',
   'mindmate.collabLaunchNetwork': 'Lansera en offentlig undervisnings- och forskningskonferens',
   'mindmate.collabLaunchTooltip': 'Initiera ett undervisnings- och forskningsmöte',
-  'mindmate.collabLaunchHistoryHint':
-    'Den aktuella konversationen kommer att spelas in som gruppchatthistorik och är synlig för medlemmar.',
+  'mindmate.collabLaunchHistoryHint': 'Den aktuella konversationen kommer att spelas in som gruppchatthistorik och är synlig för medlemmar.',
   'mindmate.collabChatroomBadge': 'Undervisnings- och forskningskonferensmodell',
   'mindmate.collabSeminarOrg': 'Undervisnings- och forskningsmöte på campus',
   'mindmate.collabSeminarPublic': 'offentlig undervisnings- och forskningsförening',
@@ -367,27 +308,21 @@ export default {
   'mindmate.seminarConsentAgree': 'Går med på att gå med',
   'mindmate.seminarConsentDecline': 'Går inte med ännu',
   'mindmate.collabPokeSomeone': 'kollega',
-  'mindmate.collabPokeSent':
-    'Om du klickar på den får du en påminnelse när den andra parten kommer online.',
-  'mindmate.collabPokeOffline':
-    'Den andra parten är för närvarande inte online. Ett försök har gjorts att skicka en påminnelse.',
+  'mindmate.collabPokeSent': 'Om du klickar på den får du en påminnelse när den andra parten kommer online.',
+  'mindmate.collabPokeOffline': 'Den andra parten är för närvarande inte online. Ett försök har gjorts att skicka en påminnelse.',
   'mindmate.collabPokeFailed': 'Det gick inte att peta, försök igen senare',
-  'mindmate.collabInputPlaceholder':
-    "Skicka ett meddelande eller ställ en fråga till AI med {'@'}MindMate...",
+  'mindmate.collabInputPlaceholder': 'Skicka ett meddelande eller ställ en fråga till AI med {\'@\'}MindMate...',
   'mindmate.collabRecipientTabsLabel': 'meddelandeobjekt',
   'mindmate.collabRecipientAll': 'alla',
   'mindmate.collabInputPlaceholderMindmate': 'Ställ AI-frågorna...',
   'mindmate.collabInputPlaceholderAll': 'Skicka meddelande, endast synligt för lärare...',
-  'mindmate.collabInputPlaceholderSeminar': "Skicka ett meddelande eller {'@'}{agentName}",
-  'mindmate.collabInputHint':
-    "Vanliga meddelanden är endast synliga för lärare; {'@'}MindMate kommer att utlösa AI-svar (samma konversationssammanhang)",
+  'mindmate.collabInputPlaceholderSeminar': 'Skicka ett meddelande eller {\'@\'}{agentName}',
+  'mindmate.collabInputHint': 'Vanliga meddelanden är endast synliga för lärare; {\'@\'}MindMate kommer att utlösa AI-svar (samma konversationssammanhang)',
   'mindmate.collabSharedPanelTitle': 'Gå med i lärar- och forskarförbundet',
-  'mindmate.collabSharedCodeHint':
-    'Ange inbjudningskoden (xxx-xxx) för att gå med i den andra partens MindMate-seminarium.',
+  'mindmate.collabSharedCodeHint': 'Ange inbjudningskoden (xxx-xxx) för att gå med i den andra partens MindMate-seminarium.',
   'mindmate.collabStartOrg': 'Initiera ett rum på campus',
   'mindmate.collabStartNetwork': 'Initiera och dela inbjudningskoder',
-  'mindmate.collabJoinByCode':
-    'Ange den 6-siffriga inbjudningskoden för att gå med i det delade MindMate-rummet.',
+  'mindmate.collabJoinByCode': 'Ange den 6-siffriga inbjudningskoden för att gå med i det delade MindMate-rummet.',
   'mindmate.collabParticipants': 'människor online',
   'mindmate.collabNoOrgSessions': 'Det finns för närvarande inga aktiva lokaler på campus',
   'mindmate.collabStarted': 'Samarbetsrum har skapats',
@@ -417,8 +352,7 @@ export default {
   'mindmate.collabConnectionLost': 'Kopplingen till seminariet har kopplats bort',
   'mindmate.collabConnectionClosed': 'anslutning stängd',
   'mindmate.collabConnectionClosedReason': 'Seminarianslutning stängd: {reason}',
-  'mindmate.collabReconnectFailed':
-    'Det går inte att återansluta till seminariet. Uppdatera sidan och försök igen',
+  'mindmate.collabReconnectFailed': 'Det går inte att återansluta till seminariet. Uppdatera sidan och försök igen',
   'mindmate.collabErrorRoomClosed': 'Seminariet har avslutats och meddelandet har inte skickats',
   'mindmate.collabErrorRateLimit': 'Skickades för snabbt, försök igen senare',
   'mindmate.collabErrorContentTooLong': 'Meddelandet är för långt. Förkorta det och försök igen.',
@@ -443,8 +377,7 @@ export default {
   'mindmate.collabSavedRenamed': 'bytt namn',
   'mindmate.collabSavedRenameFailed': 'Det gick inte att byta namn, försök igen senare',
   'mindmate.collabSavedDeleteTitle': 'Ta bort seminarium',
-  'mindmate.collabSavedDeleteConfirm':
-    'Är du säker på att du vill ta bort det här seminariet? Denna åtgärd kan inte ångras.',
+  'mindmate.collabSavedDeleteConfirm': 'Är du säker på att du vill ta bort det här seminariet? Denna åtgärd kan inte ångras.',
   'mindmate.collabSavedDeleted': 'Raderad',
   'mindmate.collabSavedDeleteFailed': 'Det gick inte att radera, försök igen senare',
   'mindmate.collabSavedPinFailed': 'Det gick inte att uppdatera pinkoden, försök igen senare.',
@@ -456,8 +389,7 @@ export default {
   'mindmate.home.modeSeminar': 'Gruppchatdiskussion',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.home.seminarDemoShortLabel': 'Demo',
-  'mindmate.seminarDemo.readonly':
-    'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Ange seminariets ämne',
   'mindmate.home.seminarSuggestLabel': 'Du kan börja så här:',
   'mindmate.home.seminarSuggestStart': 'Initiera undervisning och forskning på campus',
@@ -483,10 +415,8 @@ export default {
   'mindmate.home.brief.participants': 'Deltagare',
   'mindmate.home.brief.visibilityOrg': 'Undervisning och forskning på campus',
   'mindmate.home.brief.visibilityNetwork': 'Skolöverskridande undervisning och forskning',
-  'mindmate.home.brief.orgHint':
-    'Skolmedlemmar behöver inte komma överens. När de väl är påslagna kommer de att dyka upp direkt i varandras historieundervisning och forskning.',
-  'mindmate.home.brief.networkHint':
-    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint': 'Skolmedlemmar behöver inte komma överens. När de väl är påslagna kommer de att dyka upp direkt i varandras historieundervisning och forskning.',
+  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'Ingen rolltilldelning ännu',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'Inga matchande personer',
@@ -505,22 +435,16 @@ export default {
   'mindmate.home.brief.orgSearch': 'Sök organisation',
   'mindmate.home.brief.orgSelectAll': 'Välj alla',
   'mindmate.home.brief.orgClearAll': 'Rensa',
-  'mindmate.home.brief.orgInviteHint':
-    'Granska andra organisationer och markera lärarens inbjudningsruta och gå med efter att den andra parten samtyckt.',
-  'mindmate.home.brief.orgListEmpty':
-    'Det finns för närvarande inga organisationer att filtrera, försök igen senare.',
-  'mindmate.home.brief.phoneInviteHint':
-    'Ange den andra partens registrerade mobiltelefonnummer för att söka och kontrollera inbjudan. Den andra parten går med på att gå med.',
-  'mindmate.home.brief.inviteCodeHint':
-    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.orgInviteHint': 'Granska andra organisationer och markera lärarens inbjudningsruta och gå med efter att den andra parten samtyckt.',
+  'mindmate.home.brief.orgListEmpty': 'Det finns för närvarande inga organisationer att filtrera, försök igen senare.',
+  'mindmate.home.brief.phoneInviteHint': 'Ange den andra partens registrerade mobiltelefonnummer för att söka och kontrollera inbjudan. Den andra parten går med på att gå med.',
+  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'Skapa inbjudningskod',
   'mindmate.home.brief.inviteCodeRefresh': 'Ändra en annan',
   'mindmate.home.brief.inviteCopyMessage': 'Kopiera inbjudningstexten',
-  'mindmate.home.brief.inviteShareText':
-    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'Inbjudningstexten har kopierats',
-  'mindmate.home.brief.inviteCodeAfterStart':
-    'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'Välj medlemmar',
   'mindmate.home.brief.memberSelected': '{count} selected',
   'mindmate.home.brief.memberSelectedEmpty': 'Välj de medlemmar du vill bjuda in från vänster',
@@ -537,8 +461,7 @@ export default {
   'mindmate.home.brief.roleAssign': 'Rolltilldelning',
   'mindmate.home.brief.role.leader': 'Teamledare',
   'mindmate.home.brief.transferLeaderTitle': 'Överföringsteamledare',
-  'mindmate.home.brief.transferLeaderConfirm':
-    'Bekräfta att överföra teamledaren till "{name}"? Efter överföringen förlorar du rättigheterna att avsluta seminarier, byta roller och ta bort medlemmar.',
+  'mindmate.home.brief.transferLeaderConfirm': 'Bekräfta att överföra teamledaren till "{name}"? Efter överföringen förlorar du rättigheterna att avsluta seminarier, byta roller och ta bort medlemmar.',
   'mindmate.home.brief.role.leadPrep': 'huvudsaklig backup-person',
   'mindmate.home.brief.role.coPrep': 'Anhängare',
   'mindmate.home.brief.role.expert': 'expert',
@@ -553,8 +476,7 @@ export default {
   'mindmate.home.brief.resources': 'Resursberedning',
   'mindmate.home.brief.optional': 'Frivillig',
   'mindmate.home.brief.more': 'Fler inställningar',
-  'mindmate.home.brief.resourceHint':
-    'Du kan ladda upp dokument eller bilder som läromedel, teoretiskt material, ärendematerial m.m.',
+  'mindmate.home.brief.resourceHint': 'Du kan ladda upp dokument eller bilder som läromedel, teoretiskt material, ärendematerial m.m.',
   'mindmate.home.brief.upload': 'Ladda upp filer',
   'mindmate.home.brief.skipResources': 'Laddar inte upp ännu',
   'mindmate.home.brief.open': 'Börja undervisa och forska',
@@ -563,13 +485,11 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'Vänligen fyll i först: {parts}',
   'mindmate.home.memberDialogTitle': 'Välj deltagande lärare',
-  'mindmate.home.memberDialogHint':
-    'Efter att ha valt kollegor, bilda en undervisnings- och forskargrupp och bjud in dem att delta i detta seminarium på campus.',
+  'mindmate.home.memberDialogHint': 'Efter att ha valt kollegor, bilda en undervisnings- och forskargrupp och bjud in dem att delta i detta seminarium på campus.',
   'mindmate.home.memberDialogConfirm': 'Bilda en undervisnings- och forskargrupp',
   'mindmate.home.memberDialogEmpty': 'Inga kollegor att bjuda in',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint':
-    'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'Lägg till',
   'mindmate.home.groupInfo': 'Gruppinformation',
   'mindmate.taskPane.members': 'medlem',
@@ -580,8 +500,7 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'Sök medlemmar',
   'mindmate.highlights.title': 'Kärnan i gruppen',
-  'mindmate.highlights.hint':
-    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'Det finns ingen gruppväsen ännu',
   'mindmate.highlights.pin': 'Ställ in som essens',
   'mindmate.highlights.added': 'Har redan gått med i gruppens essens',
@@ -591,8 +510,7 @@ export default {
   'mindmate.highlights.filterMine': 'Jag ställer in {n}',
   'mindmate.highlights.locate': 'Hitta chattplatsen',
   'mindmate.highlights.createdBy': 'Skapad från · {name}',
-  'mindmate.highlights.removeHint':
-    'Endast gruppägare och undervisnings- och forskningsadministratörer kan ta bort viktiga meddelanden',
+  'mindmate.highlights.removeHint': 'Endast gruppägare och undervisnings- och forskningsadministratörer kan ta bort viktiga meddelanden',
   'mindmate.highlights.noticeSetOwn': 'Ditt meddelande har ställts in som ett utvalt meddelande',
   'mindmate.highlights.noticeSetOther': '{name}s meddelande är inställt som markerat meddelande',
   'mindmate.highlights.noticeCancelOwn': 'Ditt markeringsmeddelande har avbrutits.',
@@ -605,18 +523,15 @@ export default {
   'mindmate.home.renameSeminar': 'Ändra namnet på lärar- och forskarförbundet',
   'mindmate.home.renameSeminarPlaceholder': 'Ange namnet på undervisningsseminariet',
   'mindmate.home.renameSeminarSaved': 'Lärar- och forskarförbundets namn har uppdaterats',
-  'mindmate.home.renameSeminarFailed':
-    'Det gick inte att uppdatera namnet på undervisningsseminariet',
+  'mindmate.home.renameSeminarFailed': 'Det gick inte att uppdatera namnet på undervisningsseminariet',
   'mindmate.home.inviteDialogTitle': 'Bjud in till seminariet',
-  'mindmate.home.inviteDialogHint':
-    'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'Kopiera inbjudningslänken',
   'mindmate.home.inviteCopyCode': 'Kopiera inbjudningskoden',
   'mindmate.home.inviteCopied': 'Inbjudningslänken har kopierats',
   'mindmate.home.inviteCodeCopied': 'Inbjudningskoden har kopierats',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint':
-    'Ladda upp bakgrundsmaterial som delas för detta seminarium så att alla i rummet kan se det.',
+  'mindmate.folder.hint': 'Ladda upp bakgrundsmaterial som delas för detta seminarium så att alla i rummet kan se det.',
   'mindmate.folder.upload': 'Ladda upp filer',
   'mindmate.folder.uploaded': 'Delade resurser har lagts till',
   'mindmate.shelf.archive': 'Arkiv',
@@ -632,12 +547,9 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} tog bort "{title}" från produkten',
   'mindmate.shelf.noticeRemovedResourceOwn': 'Du tog bort "{title}" från resursen',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} tog bort "{title}" från resursen',
-  'mindmate.seminar.spectatorLead':
-    'Du observerar och lär dig. Du kan titta på diskussioner, öppna material och spara andras bilder på din egen arbetsyta.',
-  'mindmate.seminar.spectatorLimit':
-    'Kan inte tala, svara, ladda upp, ladda ner, citera eller bjuda in.',
-  'mindmate.seminar.spectatorFiles':
-    'Den kan öppnas för visning, men kan inte laddas ner eller ändras.',
+  'mindmate.seminar.spectatorLead': 'Du observerar och lär dig. Du kan titta på diskussioner, öppna material och spara andras bilder på din egen arbetsyta.',
+  'mindmate.seminar.spectatorLimit': 'Kan inte tala, svara, ladda upp, ladda ner, citera eller bjuda in.',
+  'mindmate.seminar.spectatorFiles': 'Den kan öppnas för visning, men kan inte laddas ner eller ändras.',
   'mindmate.highlights.export': 'dela',
   'mindmate.highlights.exportAll': 'Dela alla',
   'mindmate.highlights.exportPick': 'Välj att dela',
@@ -676,15 +588,12 @@ export default {
   'mindmate.artifacts.diagramFallback': 'MindGraph graf',
   'mindmate.docViewer.title': 'Förhandsgranskning av dokument',
   'mindmate.docViewer.download': 'ladda ner',
-  'mindmate.docViewer.unsupported':
-    'Det här filformatet stöder för närvarande inte förhandsgranskning online, ladda ner och visa det.',
+  'mindmate.docViewer.unsupported': 'Det här filformatet stöder för närvarande inte förhandsgranskning online, ladda ner och visa det.',
   'mindmate.docViewer.loadFailed': 'Det gick inte att öppna filen',
   'mindmate.docViewer.converting': 'Konverterar dokument för läsning...',
-  'mindmate.docViewer.convertFailed':
-    'Dokumentkonverteringen misslyckades, försök igen senare eller ladda ner och visa',
+  'mindmate.docViewer.convertFailed': 'Dokumentkonverteringen misslyckades, försök igen senare eller ladda ner och visa',
   'mindmate.docViewer.cite': 'Citationstecken',
-  'mindmate.docViewer.cited':
-    'Inmatningsrutan har lagts till och kommer att inkluderas vid sändning.',
+  'mindmate.docViewer.cited': 'Inmatningsrutan har lagts till och kommer att inkluderas vid sändning.',
   'mindmate.docViewer.fullscreen': 'helskärm',
   'mindmate.docViewer.exitFullscreen': 'Avsluta helskärm',
   'mindmate.folder.more': 'Fler åtgärder',
@@ -694,12 +603,10 @@ export default {
   'mindmate.folder.pin': 'nåla till toppen',
   'mindmate.folder.unpin': 'Lossa',
   'mindmate.folder.delete': 'radera',
-  'mindmate.folder.deleteConfirm':
-    'Är du säker på att du vill ta bort "{name}"? Det går inte att återställa efter radering.',
+  'mindmate.folder.deleteConfirm': 'Är du säker på att du vill ta bort "{name}"? Det går inte att återställa efter radering.',
   'mindmate.composer.more': 'Mer',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint':
-    'Ange instruktionerna för att skapa en tankekarta, till exempel: jämför med ett dubbelt bubbeldiagram...',
+  'mindmate.composer.mindgraphHint': 'Ange instruktionerna för att skapa en tankekarta, till exempel: jämför med ett dubbelt bubbeldiagram...',
   'mindmate.composer.mindmateTagHint': 'Nästa meddelande kommer att skickas till MindMate',
   'mindmate.composer.voice': 'spela in intervju',
   'mindmate.composer.voiceMessage': 'Håll för att tala',
@@ -712,8 +619,7 @@ export default {
   'mindmate.composer.voiceFailed': 'Det går inte att använda mikrofonen',
   'mindmate.faceChat.title': 'Spela in offline undervisning och forskning ansikte mot ansikte',
   'mindmate.faceChat.subtitle': 'Identifiera talande kollegor och dela intervjuprotokoll',
-  'mindmate.faceChat.scenes':
-    'Lämplig för undervisnings- och forskargruppsmöten, lektionsförberedande seminarier och föreläsningslyssning och utvärdering',
+  'mindmate.faceChat.scenes': 'Lämplig för undervisnings- och forskargruppsmöten, lektionsförberedande seminarier och föreläsningslyssning och utvärdering',
   'mindmate.faceChat.start': 'Börja spela in',
   'mindmate.faceChat.generate': 'Skapa en sammanfattning',
   'mindmate.faceChat.saveFailed': 'Det gick inte att spara intervjuhistoriken',
@@ -766,8 +672,7 @@ export default {
   'mindmate.briefCard.kicker': 'Undervisnings- och forskningsinformation',
   'mindmate.briefCard.emptyGoals': 'Om du inte har fyllt i det än, klicka för att lägga till det.',
   'mindmate.briefCard.emptyResources': 'Inte lagt till ännu, klicka för att lägga till',
-  'mindmate.briefCard.saveFailed':
-    'Det gick inte att spara undervisnings- och forskningsinformation',
+  'mindmate.briefCard.saveFailed': 'Det gick inte att spara undervisnings- och forskningsinformation',
   'mindmate.summary.title': 'Konversationssammanfattning',
   'mindmate.summary.all': 'Summarize every message',
   'mindmate.summary.part': 'Choose part of the chat',
@@ -809,16 +714,14 @@ export default {
   'mindmate.summary.collapse': 'nära',
   'mindmate.summary.share': 'Dela som bild',
   'mindmate.summary.kept': 'Redan kvar på denna maskin',
-  'mindmate.summary.editHint':
-    'Varje kolumn kan ändras efter generering. Tomma kolumner visas inte i utfärdade minuter.',
+  'mindmate.summary.editHint': 'Varje kolumn kan ändras efter generering. Tomma kolumner visas inte i utfärdade minuter.',
   'mindmate.summary.pickHint': 'Välj utbudet av meddelanden som ska inkluderas i minuterna',
   'mindmate.summary.allHint': 'Sammanfatta alla meddelanden i den här konversationen',
   'mindmate.summary.sinceHint': 'Endast samlade nya meddelanden sedan sista minuten utfärdades',
   'mindmate.summary.highlightsHint': 'Endast samlade meddelanden markerade som väsentliga',
   'mindmate.summary.partHint': 'Välj de meddelanden du vill inkludera manuellt',
   'mindmate.summary.previewTitle': 'Förhandsvisning av minuter',
-  'mindmate.summary.previewHint':
-    'Varje kolumn kan klickas för att redigera och sedan välja destination efter att ha gjort ändringar.',
+  'mindmate.summary.previewHint': 'Varje kolumn kan klickas för att redigera och sedan välja destination efter att ha gjort ändringar.',
   'mindmate.summary.covered': 'Täckningstid',
   'mindmate.summary.range': 'omfattning',
   'mindmate.summary.edit': 'redigera',
@@ -841,23 +744,19 @@ export default {
   'mindmate.summary.host': 'värd',
   'mindmate.summary.shareShort': 'dela',
   'mindmate.summary.export': 'Exportera',
-  'mindmate.summary.prompt':
-    'Skriv en sammanfattning av samtalet baserat på diskussionsanteckningarna nedan, inklusive slutsatser, meningsskiljaktigheter och att göra. Endast sammanfattningstexten matas ut.',
+  'mindmate.summary.prompt': 'Skriv en sammanfattning av samtalet baserat på diskussionsanteckningarna nedan, inklusive slutsatser, meningsskiljaktigheter och att göra. Endast sammanfattningstexten matas ut.',
   'mindmate.composer.summary': 'Konversationssammanfattning',
   'mindmate.composer.mindgraphPrompt': 'Vänligen organisera denna diskussion i en tankekarta.',
-  'mindmate.composer.summaryPrompt':
-    'Sammanfatta forskningen hittills: slutsatser, skillnader och att göra.',
+  'mindmate.composer.summaryPrompt': 'Sammanfatta forskningen hittills: slutsatser, skillnader och att göra.',
   'mindmate.composer.trace': 'Samarbetsspåranalys',
-  'mindmate.composer.tracePrompt':
-    'Vänligen gör en kollaborativ spåranalys baserat på diskussionen hittills: markera vad alla har delat, var skillnaderna finns, de förståelser som har byggts ihop och de frågor som ännu inte har lösts.',
+  'mindmate.composer.tracePrompt': 'Vänligen gör en kollaborativ spåranalys baserat på diskussionen hittills: markera vad alla har delat, var skillnaderna finns, de förståelser som har byggts ihop och de frågor som ännu inte har lösts.',
   'mindmate.composer.agents': 'ombud',
   'mindmate.composer.plugins': 'plug-in',
   'mindmate.group.membersAdded': 'Inbjuden att delta i seminariet',
   'mindmate.group.membersAddFailed': 'Det gick inte att lägga till medlem',
   'mindmate.group.roleUpdateFailed': 'Det går inte att ändra roll',
   'mindmate.group.memberRemoveFailed': 'Det går inte att ta bort medlem',
-  'aiModel.inlineRecTooltip':
-    'När du har redigerat noden, tryck på Tabb för att få AI-rekommendationer',
+  'aiModel.inlineRecTooltip': 'När du har redigerat noden, tryck på Tabb för att få AI-rekommendationer',
   'aiModel.tabRecBadge': 'Tab-rekommendation',
   'nodePalette.bridgeAnalogy': 'analogi ord',
   'nodePalette.bridgeSource': 'originalord',
@@ -869,17 +768,14 @@ export default {
   'nodePalette.error.couldNotGenerateBranches': 'Det gick inte att skapa gren',
   'nodePalette.error.createDiagramFirst': 'Skapa en ikon först',
   'nodePalette.error.enterTopicText': 'Ange text för ämnesnoden',
-  'nodePalette.error.replacePlaceholder':
-    'Ange ett riktigt tema för att ersätta standardplatshållartexten',
+  'nodePalette.error.replacePlaceholder': 'Ange ett riktigt tema för att ersätta standardplatshållartexten',
   'nodePalette.fallbackTopicA': 'Ämne A',
   'nodePalette.fallbackTopicB': 'Ämne B',
   'nodePalette.finish': 'Avsluta',
   'nodePalette.generatingIdeas': 'Genererar idéer...',
   'nodePalette.generatingProgress': 'Genererar... {count} mottagen',
-  'nodePalette.helpDimension':
-    'Endast en dimension kan väljas, klicka på "Nästa" för att fortsätta.',
-  'nodePalette.helpFinish':
-    'Klicka för att välja nod. När valet är klart klickar du på "Slutför" nedan för att lägga till det på ikonen.',
+  'nodePalette.helpDimension': 'Endast en dimension kan väljas, klicka på "Nästa" för att fortsätta.',
+  'nodePalette.helpFinish': 'Klicka för att välja nod. När valet är klart klickar du på "Slutför" nedan för att lägga till det på ikonen.',
   'nodePalette.helpNext': 'Välj noden och klicka på "Nästa" för att generera nästa stegs nod.',
   'nodePalette.history.replaceAddNodes': 'Ersätt/lägg till noder',
   'nodePalette.loadMore': 'ladda mer',

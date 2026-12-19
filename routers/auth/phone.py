@@ -21,6 +21,7 @@ from models.domain.auth import User
 from models.domain.messages import Language, Messages
 from models.requests.requests_auth import ChangePhoneRequest, SendChangePhoneSMSRequest
 from services.auth.phone_uniqueness import other_user_id_with_phone
+from services.auth.school_sso.identity import is_school_sso_phone
 from services.auth.sms_middleware import SMSServiceError, get_sms_middleware
 from services.auth.sms_service import (
     SMS_CODE_EXPIRY_MINUTES,
@@ -44,8 +45,8 @@ router = APIRouter()
 
 
 def _reject_bayi_sso_phone_change(user: User, lang: Language) -> None:
-    """The phone column is the Bayi userId. Replacing it would split the account."""
-    if is_bayi_sso_phone(user.phone):
+    """The phone column is the school subject. Replacing it would split the account."""
+    if is_bayi_sso_phone(user.phone) or is_school_sso_phone(user.phone):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail=Messages.error("bayi_sso_phone_locked", lang),

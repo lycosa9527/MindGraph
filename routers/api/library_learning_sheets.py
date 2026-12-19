@@ -7,11 +7,10 @@ from datetime import UTC, datetime
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import Response
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import defer
 
-from models.domain.diagrams import Diagram
 from models.domain.library_learning_sheets import LibraryLearningSheet, generate_learning_sheet_uuid
 from models.responses import LibraryLearningSheetItem, LibraryLearningSheetListResponse
 from services.diagram.library_learning_sheet import (
@@ -23,6 +22,8 @@ from services.diagram.library_learning_sheet import (
     sanitize_learning_sheet_filename,
     sanitize_learning_sheet_title,
 )
+from services.diagram_shares.access import library_access
+from services.utils.typing_helpers import result_rowcount
 from utils.auth import get_current_user
 from utils.db.session_open import user_rls_session
 
@@ -50,15 +51,10 @@ async def _owned_diagram_id(user_id: int, diagram_id: str | None) -> str | None:
     cleaned = (diagram_id or "").strip()
     if not cleaned:
         return None
-    async with user_rls_session(user_id) as db:
-        found = await db.scalar(
-            select(Diagram.id).where(
-                Diagram.id == cleaned,
-                Diagram.user_id == user_id,
-                ~Diagram.is_deleted,
-            )
-        )
-    if found is None:
+    access = await library_access(user_id, cleaned)
+    if access.uncertain:
+        raise HTTPException(status_code=503, detail="Diagram access unavailable")
+    if access.role == "none":
         raise HTTPException(status_code=400, detail="Unknown diagram")
     return cleaned
 
@@ -200,15 +196,14 @@ async def delete_library_learning_sheet(
     )
     try:
         async with user_rls_session(current_user.id) as db:
-            row = await db.scalar(
-                select(LibraryLearningSheet).where(
+            result = await db.execute(
+                delete(LibraryLearningSheet).where(
                     LibraryLearningSheet.id == sheet_id,
                     LibraryLearningSheet.user_id == current_user.id,
                 )
             )
-            if row is None:
+            if result_rowcount(result) == 0:
                 raise HTTPException(status_code=404, detail="Learning sheet not found")
-            await db.delete(row)
             await db.commit()
     except SQLAlchemyError as exc:
         logger.error("[LibraryLearningSheets] delete failed user=%s: %s", current_user.id, exc)

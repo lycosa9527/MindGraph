@@ -96,5 +96,5 @@ async def test_put_serializes_with_workshop_and_ordinary_saves(monkeypatch: pyte
             stop.assert_not_awaited()
         expected = {"available": proposed, "expired": final, "concurrent_save": final}.get(state, original)
         assert conn.scalar(select(Diagram.spec)) == expected
-        cache.invalidate_diagram.assert_awaited_with(7, "d")
+        cache.invalidate_diagram_for_owner_and_grantees.assert_awaited_with(7, "d")
         cache.save_diagram.assert_not_awaited()

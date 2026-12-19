@@ -24,17 +24,13 @@ export default {
   'aiModel.relationshipsBadge': 'روابط',
   'aiModel.relationshipsTooltip': 'کشیدن برای پیوند دادن مفاهیم - هوش مصنوعی روابط ایجاد خواهد کرد',
   'aiModel.tabFocusBadge': 'تمرکز تب',
-  'aiModel.tabFocusTooltip':
-    'هنگام ویرایش سوال کانونی، برای اعتبارسنجی، کلید Tab را فشار دهید؛ سپس گزینه‌های موجود در نوار را انتخاب کنید (− / =)',
+  'aiModel.tabFocusTooltip': 'هنگام ویرایش سوال کانونی، برای اعتبارسنجی، کلید Tab را فشار دهید؛ سپس گزینه‌های موجود در نوار را انتخاب کنید (− / =)',
   'aiModel.tabFocusQuestionBadge': 'تب — سوال کانونی',
-  'aiModel.conceptMapFocusQuestionTabTooltip':
-    'در حالی که سوال اصلی انتخاب شده یا در حال ویرایش است: برای اجرای بررسی هوش مصنوعی، کلید Tab را فشار دهید (ابتدا یک سوال اساسی وارد کنید؛ ورود به سیستم الزامی است).',
+  'aiModel.conceptMapFocusQuestionTabTooltip': 'در حالی که سوال اصلی انتخاب شده یا در حال ویرایش است: برای اجرای بررسی هوش مصنوعی، کلید Tab را فشار دهید (ابتدا یک سوال اساسی وارد کنید؛ ورود به سیستم الزامی است).',
   'aiModel.tabContentRecBadge': 'تب محتوا',
   'aiModel.tabRelationshipRecBadge': 'تب — رابطه',
-  'aiModel.conceptMapConceptTabTooltip':
-    'حالت ویرایش (مفهوم جداگانه): برای عبارات جایگزین، کلید Tab را فشار دهید (موضوع باید تنظیم شود).',
-  'aiModel.conceptMapRelationshipTabTooltip':
-    'حالت ویرایش یا حالت انتخاب (مفهوم پیوند): برای پیشنهاد روابط پیوند کانونی، کلید Tab را فشار دهید.',
+  'aiModel.conceptMapConceptTabTooltip': 'حالت ویرایش (مفهوم جداگانه): برای عبارات جایگزین، کلید Tab را فشار دهید (موضوع باید تنظیم شود).',
+  'aiModel.conceptMapRelationshipTabTooltip': 'حالت ویرایش یا حالت انتخاب (مفهوم پیوند): برای پیشنهاد روابط پیوند کانونی، کلید Tab را فشار دهید.',
   'aiModel.tooltip.clickDeselect': 'برای لغو انتخاب {name} کلیک کنید',
   'aiModel.tooltip.clickSelect': 'برای انتخاب کلیک کنید',
   'aiModel.tooltip.clickSwitch': 'برای رفتن به نتیجه {name} کلیک کنید',
@@ -43,8 +39,7 @@ export default {
   'aiModel.tooltip.showingResult': 'در حال حاضر نتیجه {name} را نشان می‌دهد',
   'aiModel.hostPickBadgeTooltip': 'میزبان در حال ویرایش نسخه این مدل از نمودار است (نمای چند مدلی)',
   'aiModel.hostPickBadgeAria': 'میزبان در حال ویرایش با استفاده از {name} است.',
-  'autoComplete.conceptMapRealtime':
-    'نقشه‌های مفهومی از پیشنهادهای رابطه‌ای در لحظه استفاده می‌کنند؛ برای تولید، لینک ایجاد کنید',
+  'autoComplete.conceptMapRealtime': 'نقشه‌های مفهومی از پیشنهادهای رابطه‌ای در لحظه استفاده می‌کنند؛ برای تولید، لینک ایجاد کنید',
   'autoComplete.doubleBubbleNeedBothTopics': 'لطفاً قبل از تولید، موضوعات چپ و راست را پر کنید',
   'autoComplete.doubleBubbleTopicPair': '{left} و {right}',
   'autoComplete.enterTopicFirst': 'لطفا ابتدا محتوای موضوع را وارد کنید',
@@ -56,21 +51,16 @@ export default {
   'autoComplete.selectDiagramType': 'لطفا نوع نمودار را انتخاب کنید',
   'conceptMapPicker.currentFocusQuestion': 'مسائل تمرکز فعلی',
   'conceptMapPicker.currentRootConcept': 'مفهوم ریشه فعلی',
-  'conceptMapPicker.focusAlternativesHint':
-    'سوالات تمرکز جایگزین ({pageSize} مورد/صفحه، بسیار سازگار)',
-  'conceptMapPicker.rootAlternativesHint':
-    'مفاهیم ریشه جایگزین ({pageSize} مورد/صفحه، بسیار سازگار)',
-  'conceptMapPicker.suggestionsEmpty':
-    'در حال حاضر هیچ جایگزینی وجود ندارد. برای کشیدن دسته ای دیگر می توانید = را فشار دهید.',
+  'conceptMapPicker.focusAlternativesHint': 'سوالات تمرکز جایگزین ({pageSize} مورد/صفحه، بسیار سازگار)',
+  'conceptMapPicker.rootAlternativesHint': 'مفاهیم ریشه جایگزین ({pageSize} مورد/صفحه، بسیار سازگار)',
+  'conceptMapPicker.suggestionsEmpty': 'در حال حاضر هیچ جایگزینی وجود ندارد. برای کشیدن دسته ای دیگر می توانید = را فشار دهید.',
   'focusQuestion.alternativesAria': 'سوالات تمرکز جایگزین',
   'focusQuestion.cannotReadStream': 'خواندن جریان پیشنهاد ممکن نیست',
   'focusQuestion.confirm': 'بوم را تایید و وارد کنید',
   'focusQuestion.emptyOwn': '(هنوز وارد نشده است)',
-  'focusQuestion.help':
-    'سؤال کانونی سؤال خاصی است که نقشه مفهومی سعی در حل یا پاسخ آن دارد. دامنه و محدوده نقشه مفهومی را مشخص می کند. به عنوان مثال، اگر یک نقشه مفهومی در مورد «آب» بسازید، سؤال تمرکز می تواند این باشد که «چرخه آب روی زمین چیست؟» یا "خواص فیزیکی آب چیست؟"',
+  'focusQuestion.help': 'سؤال کانونی سؤال خاصی است که نقشه مفهومی سعی در حل یا پاسخ آن دارد. دامنه و محدوده نقشه مفهومی را مشخص می کند. به عنوان مثال، اگر یک نقشه مفهومی در مورد «آب» بسازید، سؤال تمرکز می تواند این باشد که «چرخه آب روی زمین چیست؟» یا "خواص فیزیکی آب چیست؟"',
   'focusQuestion.loadMoreFailed': 'بارگیری بیشتر انجام نشد',
-  'focusQuestion.loginHint':
-    'برای استفاده از هوش مصنوعی برای بررسی مشکلات تمرکز و دریافت توصیه‌ها وارد سیستم شوید. همچنان می توانید ابتدا سوال خود را وارد کنید و مستقیماً به بوم بروید.',
+  'focusQuestion.loginHint': 'برای استفاده از هوش مصنوعی برای بررسی مشکلات تمرکز و دریافت توصیه‌ها وارد سیستم شوید. همچنان می توانید ابتدا سوال خود را وارد کنید و مستقیماً به بوم بروید.',
   'focusQuestion.needValidate': 'لطفاً ابتدا آزمون را کامل کنید یا از هوش مصنوعی صرفنظر کنید',
   'focusQuestion.networkError': 'خطای شبکه',
   'focusQuestion.noResult': 'هیچ نتیجه ای وجود ندارد',
@@ -78,22 +68,17 @@ export default {
   'focusQuestion.passLabel': 'عبور کند',
   'focusQuestion.placeholder': 'سوال تمرکز خود را اینجا وارد کنید…',
   'focusQuestion.skip': 'بپر',
-  'focusQuestion.suggestionsEmpty':
-    'در حال حاضر هیچ جایگزینی وجود ندارد. برای کشیدن دسته ای دیگر می توانید = را فشار دهید.',
-  'focusQuestion.suggestionsHint':
-    'سؤالات جایگزین (5 سؤال در صفحه، - صفحه قبلی = صفحه بعدی، صفحه آخر = بارگذاری بیشتر)',
+  'focusQuestion.suggestionsEmpty': 'در حال حاضر هیچ جایگزینی وجود ندارد. برای کشیدن دسته ای دیگر می توانید = را فشار دهید.',
+  'focusQuestion.suggestionsHint': 'سؤالات جایگزین (5 سؤال در صفحه، - صفحه قبلی = صفحه بعدی، صفحه آخر = بارگذاری بیشتر)',
   'focusQuestion.suggestionsRequestFailed': 'پیشنهادها دریافت نشد',
   'focusQuestion.title': 'الگوی استاندارد · سوالی که این نقشه مفهومی سعی دارد به آن پاسخ دهد چیست؟',
   'focusQuestion.tooShort': 'لطفاً حداقل چند کلمه از سؤال تمرکز را وارد کنید',
   'focusQuestion.validate': 'بازرسی هوش مصنوعی',
   'focusQuestion.validationRequestFailed': 'درخواست تأیید ناموفق بود',
   'focusQuestion.weakLabel': 'شکست خورد',
-  'mindmate.backupServerNotice':
-    'سرور پیام اصلی مشکل دارد و شما روی سرور پشتیبان هستید. لطفاً چند دقیقه دیگر برگردید تا گفتگو را بازیابی کنید.',
-  'mindmate.mainServerDownRetry':
-    'سرور اصلی پیام ممکن است در دسترس نباشد. لطفاً دوباره امتحان کنید و سرور پشتیبان به طور خودکار استفاده خواهد شد.',
-  'mindmate.backupServerFailed':
-    'سرور پشتیبان نیز پاسخ را تمام نکرد. لطفاً بعداً دوباره امتحان کنید.',
+  'mindmate.backupServerNotice': 'سرور پیام اصلی مشکل دارد و شما روی سرور پشتیبان هستید. لطفاً چند دقیقه دیگر برگردید تا گفتگو را بازیابی کنید.',
+  'mindmate.mainServerDownRetry': 'سرور اصلی پیام ممکن است در دسترس نباشد. لطفاً دوباره امتحان کنید و سرور پشتیبان به طور خودکار استفاده خواهد شد.',
+  'mindmate.backupServerFailed': 'سرور پشتیبان نیز پاسخ را تمام نکرد. لطفاً بعداً دوباره امتحان کنید.',
   'mindmate.networkRetry': 'غیر عادی بودن شبکه، لطفاً شبکه را بررسی کرده و دوباره امتحان کنید.',
   'mindmate.replyCutOff': 'پاسخ قطع شد، لطفا دوباره امتحان کنید.',
   'mindmate.serviceRetry': 'این درخواست تکمیل نشد. لطفا دوباره امتحان کنید.',
@@ -101,8 +86,7 @@ export default {
   'mindmate.defaultSuggestion1': 'در درس «متوازی الاضلاع» چه تعارضات شناختی را می توان طراحی کرد؟',
   'mindmate.defaultSuggestion10': 'چگونه در کلاس تاریخ تدریس موقعیتی انجام دهیم؟',
   'mindmate.defaultSuggestion11': 'در آموزش تجربی فیزیک به چه مسائل ایمنی باید توجه کرد؟',
-  'mindmate.defaultSuggestion12':
-    'چگونه تکالیفی را طراحی کنیم که سطوح شناختی دانش آموزان را برآورده کند؟',
+  'mindmate.defaultSuggestion12': 'چگونه تکالیفی را طراحی کنیم که سطوح شناختی دانش آموزان را برآورده کند؟',
   'mindmate.defaultSuggestion2': 'لطفا به من کمک کنید یک طرح آموزشی برای "تنفس" ایجاد کنم.',
   'mindmate.defaultSuggestion3': 'دانش آموزان چه تصورات غلطی در مورد جاذبه دارند؟',
   'mindmate.defaultSuggestion4': 'چگونه یک کلاس آموزشی مشارکتی گروهی موثر طراحی کنیم؟',
@@ -121,12 +105,10 @@ export default {
   'mindmate.input.attachFile': 'Attach file',
   'mindmate.input.dropHint': 'برای آپلود فایل رها کنید',
   'mindmate.input.unsupportedFile': 'فقط از تصاویر، Word، PDF یا PPT پشتیبانی می کند',
-  'mindmate.input.docNotSupported':
-    'فرمت .doc هنوز پشتیبانی نمی شود. لطفا قبل از آپلود فایل را به .docx تبدیل کنید.',
+  'mindmate.input.docNotSupported': 'فرمت .doc هنوز پشتیبانی نمی شود. لطفا قبل از آپلود فایل را به .docx تبدیل کنید.',
   'mindmate.input.fileTooLarge': 'فایل خیلی بزرگ است، حداکثر اندازه آن {limit}MB است',
   'mindmate.input.placeholder': 'لطفا سوال خود را وارد کنید',
-  'mindmate.input.canvasPlaceholder':
-    'اگر درباره نمادها سؤالی می‌پرسید، لطفاً به اطلاعات نماد «شامل» بروید.',
+  'mindmate.input.canvasPlaceholder': 'اگر درباره نمادها سؤالی می‌پرسید، لطفاً به اطلاعات نماد «شامل» بروید.',
   'mindmate.newChat': 'گفتگوی جدید',
   'mindmate.goHome': 'بازگشت به صفحه اصلی MindMate',
   'mindmate.otherModules': 'سایر ماژول های کاربردی',
@@ -139,26 +121,16 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'این یک نمودار است.',
-  'mindmate.diagramContext.purpose.circle_map':
-    'نمودارهای دایره ای برای ایجاد ارتباط در اطراف یک کلمه مرکزی استفاده می شود.',
-  'mindmate.diagramContext.purpose.bubble_map':
-    'نمودار حباب برای توصیف ویژگی های یک شی استفاده می شود.',
-  'mindmate.diagramContext.purpose.double_bubble_map':
-    'نمودارهای حباب دوگانه برای مقایسه شباهت ها و تفاوت های بین دو چیز استفاده می شود.',
-  'mindmate.diagramContext.purpose.tree_map':
-    'نمودار درختی برای طبقه بندی اشیا بر اساس یک معیار استفاده می شود.',
-  'mindmate.diagramContext.purpose.brace_map':
-    'نمودارهای براکت برای شکستن یک کل به اجزای سازنده آن استفاده می شود.',
-  'mindmate.diagramContext.purpose.flow_map':
-    'فلوچارت ها برای فهرست کردن مراحل یک فرآیند به ترتیب استفاده می شوند.',
-  'mindmate.diagramContext.purpose.multi_flow_map':
-    'نمودارهای جریان پیچیده برای تجزیه و تحلیل علل و پیامدهای یک رویداد استفاده می شود.',
-  'mindmate.diagramContext.purpose.bridge_map':
-    'نمودار پل برای نشان دادن یک رابطه با استفاده از مجموعه ای از قیاس ها استفاده می شود.',
-  'mindmate.diagramContext.purpose.concept_map':
-    'نقشه های مفهومی برای سازماندهی مفاهیم و روابط بین مفاهیم در ساختارهای دانش استفاده می شود.',
-  'mindmate.diagramContext.purpose.mindmap':
-    'نقشه های ذهنی برای گسترش به بیرون از یک موضوع مرکزی استفاده می شود.',
+  'mindmate.diagramContext.purpose.circle_map': 'نمودارهای دایره ای برای ایجاد ارتباط در اطراف یک کلمه مرکزی استفاده می شود.',
+  'mindmate.diagramContext.purpose.bubble_map': 'نمودار حباب برای توصیف ویژگی های یک شی استفاده می شود.',
+  'mindmate.diagramContext.purpose.double_bubble_map': 'نمودارهای حباب دوگانه برای مقایسه شباهت ها و تفاوت های بین دو چیز استفاده می شود.',
+  'mindmate.diagramContext.purpose.tree_map': 'نمودار درختی برای طبقه بندی اشیا بر اساس یک معیار استفاده می شود.',
+  'mindmate.diagramContext.purpose.brace_map': 'نمودارهای براکت برای شکستن یک کل به اجزای سازنده آن استفاده می شود.',
+  'mindmate.diagramContext.purpose.flow_map': 'فلوچارت ها برای فهرست کردن مراحل یک فرآیند به ترتیب استفاده می شوند.',
+  'mindmate.diagramContext.purpose.multi_flow_map': 'نمودارهای جریان پیچیده برای تجزیه و تحلیل علل و پیامدهای یک رویداد استفاده می شود.',
+  'mindmate.diagramContext.purpose.bridge_map': 'نمودار پل برای نشان دادن یک رابطه با استفاده از مجموعه ای از قیاس ها استفاده می شود.',
+  'mindmate.diagramContext.purpose.concept_map': 'نقشه های مفهومی برای سازماندهی مفاهیم و روابط بین مفاهیم در ساختارهای دانش استفاده می شود.',
+  'mindmate.diagramContext.purpose.mindmap': 'نقشه های ذهنی برای گسترش به بیرون از یک موضوع مرکزی استفاده می شود.',
   'mindmate.diagramContext.field.center': 'کلمه مرکزی: {text}',
   'mindmate.diagramContext.field.topic': 'موضوع: {text}',
   'mindmate.diagramContext.field.whole': 'به طور کلی: {text}',
@@ -188,18 +160,13 @@ export default {
   'mindmate.openInCanvas': 'ویرایش در بوم',
   'mindmate.openCanvasFailed': 'نقشه در بوم باز نمی شود.',
   'mindmate.openCanvasLoginRequired': 'لطفا قبل از باز کردن نقشه در بوم ابتدا وارد شوید.',
-  'mindmate.openCanvasNoLibraryId':
-    'نقشه در گالری ذخیره نشد. لطفا ابتدا وارد شوید و دوباره امتحان کنید.',
-  'mindmate.openCanvasSaveRetry':
-    'نقشه به طور خودکار در گالری ذخیره نشد. لطفا بازسازی کنید؛ اگر باز هم شکست خورد، لطفا با مدیر تماس بگیرید.',
+  'mindmate.openCanvasNoLibraryId': 'نقشه در گالری ذخیره نشد. لطفا ابتدا وارد شوید و دوباره امتحان کنید.',
+  'mindmate.openCanvasSaveRetry': 'نقشه به طور خودکار در گالری ذخیره نشد. لطفا بازسازی کنید؛ اگر باز هم شکست خورد، لطفا با مدیر تماس بگیرید.',
   'mindmate.openCanvasSwitchTitle': 'تغییر نقشه',
-  'mindmate.openCanvasSwitchBody':
-    '"{target}" در بوم باز شود؟ بوم فعلی "{current}" است. ممکن است تغییرات ذخیره نشده روی بوم فعلی از بین برود.',
+  'mindmate.openCanvasSwitchBody': '"{target}" در بوم باز شود؟ بوم فعلی "{current}" است. ممکن است تغییرات ذخیره نشده روی بوم فعلی از بین برود.',
   'mindmate.openCanvasSwitchOk': 'باز کنید',
-  'mindmate.diagramLibraryFull':
-    'گالری پر است، لطفا تصاویر قدیمی را حذف کنید و دوباره امتحان کنید.',
-  'mindmate.diagramPreviewExpired':
-    'تصویر پیش نمایش موقت از حافظه پنهان مرورگر پاک شده است. برای باز کردن نقشه روی این اعلان یا «ویرایش در بوم» در زیر کلیک کنید.',
+  'mindmate.diagramLibraryFull': 'گالری پر است، لطفا تصاویر قدیمی را حذف کنید و دوباره امتحان کنید.',
+  'mindmate.diagramPreviewExpired': 'تصویر پیش نمایش موقت از حافظه پنهان مرورگر پاک شده است. برای باز کردن نقشه روی این اعلان یا «ویرایش در بوم» در زیر کلیک کنید.',
   'mindmate.tooltip.copy': 'کپی',
   'mindmate.tooltip.dislike': 'قدم بردار',
   'mindmate.tooltip.edit': 'ویرایش',
@@ -208,23 +175,16 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'به اشتراک بگذارید',
   'mindmate.exportWordTemplate': 'صادرات قالب Word',
-  'mindmate.tooltip.exportWordTemplate':
-    'صادرات طبق الگوی طراحی کلاس درس توسعه تفکر دانشگاه عادی پکن',
+  'mindmate.tooltip.exportWordTemplate': 'صادرات طبق الگوی طراحی کلاس درس توسعه تفکر دانشگاه عادی پکن',
   'mindmate.exportWordTemplateOk': 'ورد طراحی آموزشی صادر شده است',
-  'mindmate.exportWordTemplateStarted':
-    'طراحی آموزشی Word در حال تولید است و پس از تکمیل به صورت خودکار دانلود می شود (می توانید از این صفحه خارج شوید)',
+  'mindmate.exportWordTemplateStarted': 'طراحی آموزشی Word در حال تولید است و پس از تکمیل به صورت خودکار دانلود می شود (می توانید از این صفحه خارج شوید)',
   'mindmate.exportWordTemplateFail': 'قالب Word صادر نشد، لطفاً دوباره امتحان کنید',
-  'mindmate.exportWordTemplateFailNotFlagged':
-    'این پاسخ را نمی توان به عنوان یک الگوی Word صادر کرد',
-  'mindmate.exportWordTemplateFailTooLarge':
-    'محتوای طراحی آموزشی بسیار طولانی است و نمی توان آن را صادر کرد',
-  'mindmate.exportWordTemplateFailNetwork':
-    'اختلال شبکه، دانلود Word کامل نشده است، لطفا دوباره امتحان کنید',
-  'mindmate.exportWordTemplateFailServer':
-    'سرور نتوانست Word را ایجاد کند، لطفاً بعداً دوباره امتحان کنید.',
+  'mindmate.exportWordTemplateFailNotFlagged': 'این پاسخ را نمی توان به عنوان یک الگوی Word صادر کرد',
+  'mindmate.exportWordTemplateFailTooLarge': 'محتوای طراحی آموزشی بسیار طولانی است و نمی توان آن را صادر کرد',
+  'mindmate.exportWordTemplateFailNetwork': 'اختلال شبکه، دانلود Word کامل نشده است، لطفا دوباره امتحان کنید',
+  'mindmate.exportWordTemplateFailServer': 'سرور نتوانست Word را ایجاد کند، لطفاً بعداً دوباره امتحان کنید.',
   'mindmate.convertToDocument': 'تبدیل به سند',
-  'mindmate.tooltip.convertToDocument':
-    'این پاسخ را به عنوان Word ذخیره کنید و آن را در محصولات تحقیقاتی قرار دهید',
+  'mindmate.tooltip.convertToDocument': 'این پاسخ را به عنوان Word ذخیره کنید و آن را در محصولات تحقیقاتی قرار دهید',
   'mindmate.convertToDocumentOk': 'محصولات از قبل گنجانده شده است',
   'mindmate.untitled': 'جلسه بدون نام',
   'mindmate.greetMorning': 'صبح بخیر معلم {name}',
@@ -232,8 +192,7 @@ export default {
   'mindmate.greetEvening': 'عصر بخیر معلم {name}',
   'mindmate.welcomeLead': 'من {agentName} هستم، شریک آموزشی و پژوهشی شما',
   'mindmate.welcome': '{username} سلام، من {agentName} هستم، شریک آموزشی و پژوهشی شما',
-  'mindmate.welcomeSubtitle':
-    'پلتفرم دستیار آموزشی و پژوهشی مجازی هوش مصنوعی تفکر را در هر زمان و هر مکان تحریک می کند',
+  'mindmate.welcomeSubtitle': 'پلتفرم دستیار آموزشی و پژوهشی مجازی هوش مصنوعی تفکر را در هر زمان و هر مکان تحریک می کند',
   'aiBrainstorm.bridgeAnalogy': 'کلمات قیاس',
   'aiBrainstorm.bridgeSource': 'کلمه اصلی',
   'aiBrainstorm.cancel': 'لغو کنید',
@@ -244,16 +203,14 @@ export default {
   'aiBrainstorm.error.couldNotGenerateBranches': 'ایجاد شاخه ناموفق بود',
   'aiBrainstorm.error.createDiagramFirst': 'لطفا ابتدا یک نماد ایجاد کنید',
   'aiBrainstorm.error.enterTopicText': 'لطفاً متنی را برای گره موضوع وارد کنید',
-  'aiBrainstorm.error.replacePlaceholder':
-    'لطفاً یک طرح زمینه واقعی برای جایگزینی متن پیش‌فرض مکان‌نما وارد کنید',
+  'aiBrainstorm.error.replacePlaceholder': 'لطفاً یک طرح زمینه واقعی برای جایگزینی متن پیش‌فرض مکان‌نما وارد کنید',
   'aiBrainstorm.fallbackTopicA': 'موضوع الف',
   'aiBrainstorm.fallbackTopicB': 'موضوع ب',
   'aiBrainstorm.finish': 'پایان',
   'aiBrainstorm.generatingIdeas': 'تولید ایده ...',
   'aiBrainstorm.generatingProgress': 'در حال تولید... {count} دریافت شد',
   'aiBrainstorm.helpDimension': 'فقط 1 بعد را می توان انتخاب کرد، برای ادامه روی "بعدی" کلیک کنید.',
-  'aiBrainstorm.helpFinish':
-    'برای انتخاب گره کلیک کنید. پس از اتمام انتخاب، روی "پایان" در زیر کلیک کنید تا آن را به نماد اضافه کنید.',
+  'aiBrainstorm.helpFinish': 'برای انتخاب گره کلیک کنید. پس از اتمام انتخاب، روی "پایان" در زیر کلیک کنید تا آن را به نماد اضافه کنید.',
   'aiBrainstorm.helpNext': 'گره را انتخاب کنید و روی "Next" کلیک کنید تا گره مرحله بعدی ایجاد شود.',
   'aiBrainstorm.history.replaceAddNodes': 'جایگزینی/افزودن گره ها',
   'aiBrainstorm.loadMore': 'بارگذاری بیشتر',
@@ -311,8 +268,7 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'نقشه ذهنی',
   'rootConceptModal.addBranchAria': 'شاخه اضافه کنید',
   'rootConceptModal.addBranchTooltip': 'یک شاخه دانش اضافه کنید (موارد موجود را تکرار نکنید)',
-  'rootConceptModal.helpFooter':
-    'هر برگه مربوط به شاخه ای از دانش است. مفاهیم را می توان به مفاهیم ریشه و شاخه های دیگر در نمودار متصل کرد. کشیدن آن به بوم به طور خودکار به مفهوم ریشه متصل می شود.',
+  'rootConceptModal.helpFooter': 'هر برگه مربوط به شاخه ای از دانش است. مفاهیم را می توان به مفاهیم ریشه و شاخه های دیگر در نمودار متصل کرد. کشیدن آن به بوم به طور خودکار به مفهوم ریشه متصل می شود.',
   'rootConceptModal.splittingLoading': 'شاخه بندی دانش و تولید مفاهیم...',
   'rootConceptModal.tabTitleRoot': 'مفهوم ریشه: {text}',
   'rootConceptModal.title': 'مفهوم ریشه',
@@ -322,8 +278,7 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'به سمینار داخل دانشگاه بپیوندید',
   'mindmate.collabJoinPublicSeminar': 'به یک سمینار عمومی بپیوندید',
   'mindmate.collabStartSession': 'یک سمینار راه اندازی کنید',
-  'mindmate.collabStartSessionHint':
-    'یکی از مکالمات تاریخی را انتخاب کنید و بین محوطه دانشگاه یا مناطق عمومی انتخاب کنید.',
+  'mindmate.collabStartSessionHint': 'یکی از مکالمات تاریخی را انتخاب کنید و بین محوطه دانشگاه یا مناطق عمومی انتخاب کنید.',
   'mindmate.collabStartSessionScope': 'محدوده سمینار',
   'mindmate.collabStartSessionOrg': 'در محوطه دانشگاه',
   'mindmate.collabStartSessionPublic': 'عمومی',
@@ -333,8 +288,7 @@ export default {
   'mindmate.collabLaunchOrg': 'یک نشست آموزشی و پژوهشی در محوطه دانشگاه راه اندازی کرد',
   'mindmate.collabLaunchNetwork': 'برگزاری کنفرانس عمومی آموزشی و پژوهشی',
   'mindmate.collabLaunchTooltip': 'تشکیل جلسه آموزشی و پژوهشی',
-  'mindmate.collabLaunchHistoryHint':
-    'مکالمه فعلی به عنوان سابقه چت گروهی ضبط می شود و برای اعضا قابل مشاهده است.',
+  'mindmate.collabLaunchHistoryHint': 'مکالمه فعلی به عنوان سابقه چت گروهی ضبط می شود و برای اعضا قابل مشاهده است.',
   'mindmate.collabChatroomBadge': 'مدل کنفرانس آموزشی و پژوهشی',
   'mindmate.collabSeminarOrg': 'نشست آموزشی و پژوهشی در محوطه دانشگاه',
   'mindmate.collabSeminarPublic': 'انجمن آموزشی و پژوهشی عمومی',
@@ -354,23 +308,18 @@ export default {
   'mindmate.seminarConsentAgree': 'با پیوستن موافقت کنید',
   'mindmate.seminarConsentDecline': 'هنوز ملحق نشده است',
   'mindmate.collabPokeSomeone': 'همکار',
-  'mindmate.collabPokeSent':
-    'اگر روی آن کلیک کنید، هنگام آنلاین شدن طرف مقابل، یادآوری دریافت خواهید کرد.',
-  'mindmate.collabPokeOffline':
-    'طرف مقابل در حال حاضر آنلاین نیست. تلاش برای ارسال یک یادآوری صورت گرفته است.',
+  'mindmate.collabPokeSent': 'اگر روی آن کلیک کنید، هنگام آنلاین شدن طرف مقابل، یادآوری دریافت خواهید کرد.',
+  'mindmate.collabPokeOffline': 'طرف مقابل در حال حاضر آنلاین نیست. تلاش برای ارسال یک یادآوری صورت گرفته است.',
   'mindmate.collabPokeFailed': 'نوک زدن ناموفق بود، لطفاً بعداً دوباره امتحان کنید',
-  'mindmate.collabInputPlaceholder':
-    "پیامی ارسال کنید یا با استفاده از {'@'}MindMate از هوش مصنوعی سوال بپرسید…",
+  'mindmate.collabInputPlaceholder': 'پیامی ارسال کنید یا با استفاده از {\'@\'}MindMate از هوش مصنوعی سوال بپرسید…',
   'mindmate.collabRecipientTabsLabel': 'شیء پیام',
   'mindmate.collabRecipientAll': 'همه',
   'mindmate.collabInputPlaceholderMindmate': 'سوالات هوش مصنوعی را بپرسید…',
   'mindmate.collabInputPlaceholderAll': 'ارسال پیام، فقط برای معلمان قابل مشاهده است…',
-  'mindmate.collabInputPlaceholderSeminar': "یک پیام یا {'@'}{agentName} ارسال کنید",
-  'mindmate.collabInputHint':
-    "پیام های معمولی فقط برای معلمان قابل مشاهده است. {'@'}MindMate پاسخ های هوش مصنوعی را راه اندازی می کند (همان زمینه مکالمه)",
+  'mindmate.collabInputPlaceholderSeminar': 'یک پیام یا {\'@\'}{agentName} ارسال کنید',
+  'mindmate.collabInputHint': 'پیام های معمولی فقط برای معلمان قابل مشاهده است. {\'@\'}MindMate پاسخ های هوش مصنوعی را راه اندازی می کند (همان زمینه مکالمه)',
   'mindmate.collabSharedPanelTitle': 'به انجمن آموزشی و پژوهشی بپیوندید',
-  'mindmate.collabSharedCodeHint':
-    'کد دعوت (xxx-xxx) را وارد کنید تا به سمینار MindMate طرف مقابل بپیوندید.',
+  'mindmate.collabSharedCodeHint': 'کد دعوت (xxx-xxx) را وارد کنید تا به سمینار MindMate طرف مقابل بپیوندید.',
   'mindmate.collabStartOrg': 'یک اتاق در محوطه دانشگاه راه اندازی کنید',
   'mindmate.collabStartNetwork': 'کدهای دعوت را راه اندازی و به اشتراک بگذارید',
   'mindmate.collabJoinByCode': 'کد دعوت ۶ رقمی را وارد کنید تا به اتاق مشترک MindMate بپیوندید.',
@@ -389,8 +338,7 @@ export default {
   'mindmate.collabRoomClosing': 'مجری در حال پایان دادن به سمینار است…',
   'mindmate.collabConnectionDenied': 'امکان اتصال به این سمینار وجود ندارد.',
   'mindmate.collabConnectionAuthFailed': 'ورود به سیستم منقضی شده است، لطفا دوباره وارد شوید.',
-  'mindmate.collabConnectionLimit':
-    'اتصالات خیلی زیاد لطفاً سایر برگه ها را ببندید و دوباره امتحان کنید.',
+  'mindmate.collabConnectionLimit': 'اتصالات خیلی زیاد لطفاً سایر برگه ها را ببندید و دوباره امتحان کنید.',
   'mindmate.collabDuplicateTab': 'این سمینار در برگه دیگری باز است',
   'mindmate.collabStreamAborted': 'پاسخ قطع شد',
   'mindmate.collabMindmateResponding': 'MindMate در حال پاسخگویی است، لطفا صبر کنید.',
@@ -404,12 +352,10 @@ export default {
   'mindmate.collabConnectionLost': 'اتصال به سمینار قطع شده است',
   'mindmate.collabConnectionClosed': 'اتصال بسته شد',
   'mindmate.collabConnectionClosedReason': 'اتصال سمینار بسته شد: {reason}',
-  'mindmate.collabReconnectFailed':
-    'اتصال مجدد به سمینار ممکن نیست، لطفاً صفحه را بازخوانی کنید و دوباره امتحان کنید',
+  'mindmate.collabReconnectFailed': 'اتصال مجدد به سمینار ممکن نیست، لطفاً صفحه را بازخوانی کنید و دوباره امتحان کنید',
   'mindmate.collabErrorRoomClosed': 'سمینار به پایان رسیده و پیام ارسال نشده است',
   'mindmate.collabErrorRateLimit': 'خیلی سریع ارسال شد، لطفاً بعداً دوباره امتحان کنید',
-  'mindmate.collabErrorContentTooLong':
-    'پیام خیلی طولانی است، لطفاً آن را کوتاه کرده و دوباره امتحان کنید.',
+  'mindmate.collabErrorContentTooLong': 'پیام خیلی طولانی است، لطفاً آن را کوتاه کرده و دوباره امتحان کنید.',
   'mindmate.collabErrorMessageTooLarge': 'پیام خیلی بزرگ است و ارسال نمی شود',
   'mindmate.collabErrorDify': 'پاسخ هوش مصنوعی ناموفق بود، لطفاً بعداً دوباره امتحان کنید',
   'mindmate.collabErrorInvalidPayload': 'قالب پیام نامعتبر است',
@@ -431,8 +377,7 @@ export default {
   'mindmate.collabSavedRenamed': 'تغییر نام داد',
   'mindmate.collabSavedRenameFailed': 'تغییر نام انجام نشد، لطفاً بعداً دوباره امتحان کنید',
   'mindmate.collabSavedDeleteTitle': 'سمینار را حذف کنید',
-  'mindmate.collabSavedDeleteConfirm':
-    'آیا مطمئن هستید که می خواهید این سمینار را حذف کنید؟ این عمل قابل لغو نیست.',
+  'mindmate.collabSavedDeleteConfirm': 'آیا مطمئن هستید که می خواهید این سمینار را حذف کنید؟ این عمل قابل لغو نیست.',
   'mindmate.collabSavedDeleted': 'حذف شد',
   'mindmate.collabSavedDeleteFailed': 'حذف نشد، لطفاً بعداً دوباره امتحان کنید',
   'mindmate.collabSavedPinFailed': 'پین به‌روزرسانی نشد، لطفاً بعداً دوباره امتحان کنید.',
@@ -444,8 +389,7 @@ export default {
   'mindmate.home.modeSeminar': 'بحث چت گروهی',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.home.seminarDemoShortLabel': 'Demo',
-  'mindmate.seminarDemo.readonly':
-    'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'موضوع سمینار را وارد کنید',
   'mindmate.home.seminarSuggestLabel': 'می توانید اینگونه شروع کنید:',
   'mindmate.home.seminarSuggestStart': 'آموزش و تحقیق در محوطه دانشگاه را آغاز کنید',
@@ -471,10 +415,8 @@ export default {
   'mindmate.home.brief.participants': 'شرکت کنندگان',
   'mindmate.home.brief.visibilityOrg': 'تدریس و تحقیق در دانشگاه',
   'mindmate.home.brief.visibilityNetwork': 'آموزش و پژوهش بین مدرسه ای',
-  'mindmate.home.brief.orgHint':
-    'اعضای مدرسه نیازی به توافق ندارند. پس از روشن شدن، آنها مستقیماً در آموزش و تحقیق تاریخ یکدیگر ظاهر می شوند.',
-  'mindmate.home.brief.networkHint':
-    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint': 'اعضای مدرسه نیازی به توافق ندارند. پس از روشن شدن، آنها مستقیماً در آموزش و تحقیق تاریخ یکدیگر ظاهر می شوند.',
+  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'هنوز نقشی تعیین نشده است',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'بدون افراد منطبق',
@@ -493,26 +435,19 @@ export default {
   'mindmate.home.brief.orgSearch': 'سازمان جستجو',
   'mindmate.home.brief.orgSelectAll': 'همه را انتخاب کنید',
   'mindmate.home.brief.orgClearAll': 'پاک کردن',
-  'mindmate.home.brief.orgInviteHint':
-    'سازمان‌های دیگر را غربال کنید و کادر دعوت معلم را علامت بزنید و پس از موافقت طرف مقابل به آن بپیوندید.',
-  'mindmate.home.brief.orgListEmpty':
-    'در حال حاضر هیچ سازمانی برای فیلتر کردن وجود ندارد، لطفاً بعداً دوباره امتحان کنید.',
-  'mindmate.home.brief.phoneInviteHint':
-    'برای جستجو و بررسی دعوت نامه، شماره تلفن همراه ثبت شده طرف مقابل را وارد کنید. طرف مقابل با پیوستن موافقت می کند.',
-  'mindmate.home.brief.inviteCodeHint':
-    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.orgInviteHint': 'سازمان‌های دیگر را غربال کنید و کادر دعوت معلم را علامت بزنید و پس از موافقت طرف مقابل به آن بپیوندید.',
+  'mindmate.home.brief.orgListEmpty': 'در حال حاضر هیچ سازمانی برای فیلتر کردن وجود ندارد، لطفاً بعداً دوباره امتحان کنید.',
+  'mindmate.home.brief.phoneInviteHint': 'برای جستجو و بررسی دعوت نامه، شماره تلفن همراه ثبت شده طرف مقابل را وارد کنید. طرف مقابل با پیوستن موافقت می کند.',
+  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'کد دعوت را ایجاد کنید',
   'mindmate.home.brief.inviteCodeRefresh': 'یکی دیگه رو عوض کن',
   'mindmate.home.brief.inviteCopyMessage': 'متن دعوت را کپی کنید',
-  'mindmate.home.brief.inviteShareText':
-    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'متن دعوتنامه کپی شده است',
-  'mindmate.home.brief.inviteCodeAfterStart':
-    'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'اعضا را انتخاب کنید',
   'mindmate.home.brief.memberSelected': '{count} selected',
-  'mindmate.home.brief.memberSelectedEmpty':
-    'اعضایی را که می خواهید دعوت کنید از سمت چپ انتخاب کنید',
+  'mindmate.home.brief.memberSelectedEmpty': 'اعضایی را که می خواهید دعوت کنید از سمت چپ انتخاب کنید',
   'mindmate.home.brief.memberYou': 'من',
   'mindmate.home.brief.phonePlaceholder': 'شماره تلفن همراه 11 رقمی خود را وارد کنید',
   'mindmate.home.brief.phoneSearch': 'پیدا کنید',
@@ -526,8 +461,7 @@ export default {
   'mindmate.home.brief.roleAssign': 'تعیین نقش',
   'mindmate.home.brief.role.leader': 'رهبر تیم',
   'mindmate.home.brief.transferLeaderTitle': 'رهبر تیم انتقال',
-  'mindmate.home.brief.transferLeaderConfirm':
-    'انتقال رهبر تیم به "{name}" تایید می شود؟ پس از انتقال، حق پایان سمینارها، تغییر نقش و حذف اعضا را از دست خواهید داد.',
+  'mindmate.home.brief.transferLeaderConfirm': 'انتقال رهبر تیم به "{name}" تایید می شود؟ پس از انتقال، حق پایان سمینارها، تغییر نقش و حذف اعضا را از دست خواهید داد.',
   'mindmate.home.brief.role.leadPrep': 'شخص پشتیبان اصلی',
   'mindmate.home.brief.role.coPrep': 'حامی',
   'mindmate.home.brief.role.expert': 'متخصص',
@@ -542,8 +476,7 @@ export default {
   'mindmate.home.brief.resources': 'آماده سازی منابع',
   'mindmate.home.brief.optional': 'اختیاری',
   'mindmate.home.brief.more': 'تنظیمات بیشتر',
-  'mindmate.home.brief.resourceHint':
-    'می توانید اسناد یا تصاویری مانند مطالب آموزشی، مطالب نظری، مطالب موردی و غیره را بارگذاری کنید.',
+  'mindmate.home.brief.resourceHint': 'می توانید اسناد یا تصاویری مانند مطالب آموزشی، مطالب نظری، مطالب موردی و غیره را بارگذاری کنید.',
   'mindmate.home.brief.upload': 'فایل ها را آپلود کنید',
   'mindmate.home.brief.skipResources': 'هنوز آپلود نشده',
   'mindmate.home.brief.open': 'شروع به تدریس و تحقیق کنید',
@@ -552,13 +485,11 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'لطفا ابتدا پر کنید: {parts}',
   'mindmate.home.memberDialogTitle': 'معلمان شرکت کننده را انتخاب کنید',
-  'mindmate.home.memberDialogHint':
-    'پس از انتخاب همکاران، یک گروه آموزشی و پژوهشی تشکیل داده و از آنها برای شرکت در این سمینار درون دانشگاهی دعوت کنید.',
+  'mindmate.home.memberDialogHint': 'پس از انتخاب همکاران، یک گروه آموزشی و پژوهشی تشکیل داده و از آنها برای شرکت در این سمینار درون دانشگاهی دعوت کنید.',
   'mindmate.home.memberDialogConfirm': 'یک گروه آموزشی و پژوهشی تشکیل دهید',
   'mindmate.home.memberDialogEmpty': 'همکارانی برای دعوت وجود ندارند',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint':
-    'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'اضافه کردن به',
   'mindmate.home.groupInfo': 'اطلاعات گروه',
   'mindmate.taskPane.members': 'عضو',
@@ -569,8 +500,7 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'جستجوی اعضا',
   'mindmate.highlights.title': 'ماهیت گروه',
-  'mindmate.highlights.hint':
-    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'هنوز جوهر گروهی وجود ندارد',
   'mindmate.highlights.pin': 'به عنوان ذات تنظیم کنید',
   'mindmate.highlights.added': 'قبلاً به جوهر گروه ملحق شده است',
@@ -580,8 +510,7 @@ export default {
   'mindmate.highlights.filterMine': 'من {n} را تنظیم کردم',
   'mindmate.highlights.locate': 'مکان چت را پیدا کنید',
   'mindmate.highlights.createdBy': 'ایجاد شده از · {name}',
-  'mindmate.highlights.removeHint':
-    'فقط صاحبان گروه و مدیران آموزشی و پژوهشی می توانند پیام های ضروری را حذف کنند',
+  'mindmate.highlights.removeHint': 'فقط صاحبان گروه و مدیران آموزشی و پژوهشی می توانند پیام های ضروری را حذف کنند',
   'mindmate.highlights.noticeSetOwn': 'پیام شما به عنوان یک پیام برجسته تنظیم شده است',
   'mindmate.highlights.noticeSetOther': 'پیام {name} به عنوان پیام برجسته تنظیم شده است',
   'mindmate.highlights.noticeCancelOwn': 'پیام برجسته شما لغو شده است.',
@@ -596,15 +525,13 @@ export default {
   'mindmate.home.renameSeminarSaved': 'نام انجمن آموزشی و پژوهشی به روز شد',
   'mindmate.home.renameSeminarFailed': 'نام سمینار آموزشی به روز رسانی نمی شود',
   'mindmate.home.inviteDialogTitle': 'برای شرکت در سمینار دعوت کنید',
-  'mindmate.home.inviteDialogHint':
-    'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'لینک دعوت را کپی کنید',
   'mindmate.home.inviteCopyCode': 'کد دعوت را کپی کنید',
   'mindmate.home.inviteCopied': 'پیوند دعوت کپی شد',
   'mindmate.home.inviteCodeCopied': 'کد دعوتنامه کپی شده است',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint':
-    'مطالب پس زمینه به اشتراک گذاشته شده برای این سمینار را بارگذاری کنید تا همه افراد حاضر در اتاق بتوانند آنها را ببینند.',
+  'mindmate.folder.hint': 'مطالب پس زمینه به اشتراک گذاشته شده برای این سمینار را بارگذاری کنید تا همه افراد حاضر در اتاق بتوانند آنها را ببینند.',
   'mindmate.folder.upload': 'فایل ها را آپلود کنید',
   'mindmate.folder.uploaded': 'منابع مشترک اضافه شده است',
   'mindmate.shelf.archive': 'آرشیو',
@@ -620,12 +547,9 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} "{title}" را از محصول حذف کرد',
   'mindmate.shelf.noticeRemovedResourceOwn': 'شما "{title}" را از منبع حذف کردید',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} "{title}" را از منبع حذف کرد',
-  'mindmate.seminar.spectatorLead':
-    'مشاهده می کنید و یاد می گیرید. می‌توانید بحث‌ها را تماشا کنید، مطالب را باز کنید، و تصاویر دیگران را در بوم خود ذخیره کنید.',
-  'mindmate.seminar.spectatorLimit':
-    'نمی توان صحبت کرد، پاسخ داد، آپلود کرد، دانلود کرد، نقل قول کرد یا دعوت کرد.',
-  'mindmate.seminar.spectatorFiles':
-    'می توان آن را برای مشاهده باز کرد، اما نمی توان آن را دانلود یا تغییر داد.',
+  'mindmate.seminar.spectatorLead': 'مشاهده می کنید و یاد می گیرید. می‌توانید بحث‌ها را تماشا کنید، مطالب را باز کنید، و تصاویر دیگران را در بوم خود ذخیره کنید.',
+  'mindmate.seminar.spectatorLimit': 'نمی توان صحبت کرد، پاسخ داد، آپلود کرد، دانلود کرد، نقل قول کرد یا دعوت کرد.',
+  'mindmate.seminar.spectatorFiles': 'می توان آن را برای مشاهده باز کرد، اما نمی توان آن را دانلود یا تغییر داد.',
   'mindmate.highlights.export': 'به اشتراک بگذارید',
   'mindmate.highlights.exportAll': 'همه را به اشتراک بگذارید',
   'mindmate.highlights.exportPick': 'اشتراک گذاری را انتخاب کنید',
@@ -664,12 +588,10 @@ export default {
   'mindmate.artifacts.diagramFallback': 'نمودار MindGraph',
   'mindmate.docViewer.title': 'پیش نمایش سند',
   'mindmate.docViewer.download': 'دانلود کنید',
-  'mindmate.docViewer.unsupported':
-    'این فرمت فایل در حال حاضر از پیش نمایش آنلاین پشتیبانی نمی کند، لطفا آن را دانلود و مشاهده کنید.',
+  'mindmate.docViewer.unsupported': 'این فرمت فایل در حال حاضر از پیش نمایش آنلاین پشتیبانی نمی کند، لطفا آن را دانلود و مشاهده کنید.',
   'mindmate.docViewer.loadFailed': 'فایل باز نمی شود',
   'mindmate.docViewer.converting': 'تبدیل سند برای خواندن ...',
-  'mindmate.docViewer.convertFailed':
-    'تبدیل سند انجام نشد، لطفاً بعداً دوباره امتحان کنید یا دانلود و مشاهده کنید',
+  'mindmate.docViewer.convertFailed': 'تبدیل سند انجام نشد، لطفاً بعداً دوباره امتحان کنید یا دانلود و مشاهده کنید',
   'mindmate.docViewer.cite': 'نقل قول',
   'mindmate.docViewer.cited': 'کادر ورودی اضافه شده است و در هنگام ارسال شامل خواهد شد.',
   'mindmate.docViewer.fullscreen': 'تمام صفحه',
@@ -681,12 +603,10 @@ export default {
   'mindmate.folder.pin': 'سنجاق به بالا',
   'mindmate.folder.unpin': 'پین را بردارید',
   'mindmate.folder.delete': 'حذف کنید',
-  'mindmate.folder.deleteConfirm':
-    'آیا مطمئن هستید که می خواهید "{name}" را حذف کنید؟ پس از حذف قابل بازیابی نیست.',
+  'mindmate.folder.deleteConfirm': 'آیا مطمئن هستید که می خواهید "{name}" را حذف کنید؟ پس از حذف قابل بازیابی نیست.',
   'mindmate.composer.more': 'بیشتر',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint':
-    'دستورالعمل های ایجاد نقشه ذهنی را وارد کنید، مانند: مقایسه با نمودار حباب دوتایی...',
+  'mindmate.composer.mindgraphHint': 'دستورالعمل های ایجاد نقشه ذهنی را وارد کنید، مانند: مقایسه با نمودار حباب دوتایی...',
   'mindmate.composer.mindmateTagHint': 'پیام بعدی برای MindMate ارسال خواهد شد',
   'mindmate.composer.voice': 'ضبط مصاحبه',
   'mindmate.composer.voiceMessage': 'نگه دارید تا صحبت کنید',
@@ -699,8 +619,7 @@ export default {
   'mindmate.composer.voiceFailed': 'امکان استفاده از میکروفون وجود ندارد',
   'mindmate.faceChat.title': 'آموزش و تحقیق حضوری را به صورت آفلاین ضبط کنید',
   'mindmate.faceChat.subtitle': 'همکاران سخنگو را شناسایی کنید و سوابق مصاحبه را به اشتراک بگذارید',
-  'mindmate.faceChat.scenes':
-    'مناسب برای جلسات گروه آموزشی و پژوهشی، سمینارهای آماده سازی دروس و گوش دادن به سخنرانی و ارزشیابی',
+  'mindmate.faceChat.scenes': 'مناسب برای جلسات گروه آموزشی و پژوهشی، سمینارهای آماده سازی دروس و گوش دادن به سخنرانی و ارزشیابی',
   'mindmate.faceChat.start': 'شروع به ضبط کنید',
   'mindmate.faceChat.generate': 'ایجاد خلاصه',
   'mindmate.faceChat.saveFailed': 'امکان ذخیره سابقه مصاحبه وجود ندارد',
@@ -795,16 +714,14 @@ export default {
   'mindmate.summary.collapse': 'بستن',
   'mindmate.summary.share': 'به عنوان تصویر به اشتراک بگذارید',
   'mindmate.summary.kept': 'قبلاً روی این دستگاه باقی مانده است',
-  'mindmate.summary.editHint':
-    'هر ستون را می توان پس از نسل تغییر داد. ستون های خالی در صورتجلسه های صادر شده ظاهر نمی شوند.',
+  'mindmate.summary.editHint': 'هر ستون را می توان پس از نسل تغییر داد. ستون های خالی در صورتجلسه های صادر شده ظاهر نمی شوند.',
   'mindmate.summary.pickHint': 'محدوده پیام‌هایی را که می‌خواهید در دقیقه درج شود انتخاب کنید',
   'mindmate.summary.allHint': 'همه پیام های این مکالمه را خلاصه کنید',
   'mindmate.summary.sinceHint': 'فقط پیام‌های جدید را از آخرین لحظه منتشر شده جمع آوری کنید',
   'mindmate.summary.highlightsHint': 'فقط پیام‌های انبوهی که به‌عنوان ضروری علامت‌گذاری شده‌اند',
   'mindmate.summary.partHint': 'به صورت دستی پیام هایی را که می خواهید اضافه کنید انتخاب کنید',
   'mindmate.summary.previewTitle': 'پیش نمایش دقیقه',
-  'mindmate.summary.previewHint':
-    'روی هر ستون می توان برای ویرایش کلیک کرد و پس از ایجاد تغییرات، مقصد را انتخاب کرد.',
+  'mindmate.summary.previewHint': 'روی هر ستون می توان برای ویرایش کلیک کرد و پس از ایجاد تغییرات، مقصد را انتخاب کرد.',
   'mindmate.summary.covered': 'زمان پوشش',
   'mindmate.summary.range': 'دامنه',
   'mindmate.summary.edit': 'ویرایش کنید',
@@ -812,8 +729,7 @@ export default {
   'mindmate.summary.quoteCount': 'کل موارد {n}',
   'mindmate.summary.scopeAllCount': 'همه پیام ها · در مجموع {n}',
   'mindmate.summary.scopeSinceCount': 'از آخرین دقیقه · {n} در مجموع',
-  'mindmate.summary.scopeHighlightsCount':
-    'قبلاً به عنوان موارد برجسته تنظیم شده است · در مجموع {n} مورد',
+  'mindmate.summary.scopeHighlightsCount': 'قبلاً به عنوان موارد برجسته تنظیم شده است · در مجموع {n} مورد',
   'mindmate.summary.scopePartCount': 'پیام های خود انتخابی · مجموع {n}',
   'mindmate.summary.ready': 'تولید شده است',
   'mindmate.summary.viewDetail': 'جزئیات را بررسی کنید',
@@ -828,15 +744,12 @@ export default {
   'mindmate.summary.host': 'میزبان',
   'mindmate.summary.shareShort': 'به اشتراک بگذارید',
   'mindmate.summary.export': 'صادرات',
-  'mindmate.summary.prompt':
-    'لطفاً خلاصه‌ای از گفتگو را بر اساس یادداشت‌های بحث زیر، از جمله نتیجه‌گیری، اختلاف نظر و کارهایی که باید انجام دهید، بنویسید. فقط متن خلاصه خروجی است.',
+  'mindmate.summary.prompt': 'لطفاً خلاصه‌ای از گفتگو را بر اساس یادداشت‌های بحث زیر، از جمله نتیجه‌گیری، اختلاف نظر و کارهایی که باید انجام دهید، بنویسید. فقط متن خلاصه خروجی است.',
   'mindmate.composer.summary': 'خلاصه گفتگو',
   'mindmate.composer.mindgraphPrompt': 'لطفاً این بحث را در یک نقشه ذهنی سازماندهی کنید.',
-  'mindmate.composer.summaryPrompt':
-    'لطفاً تحقیقات تا کنون را خلاصه کنید: نتیجه‌گیری، تفاوت‌ها و کارها.',
+  'mindmate.composer.summaryPrompt': 'لطفاً تحقیقات تا کنون را خلاصه کنید: نتیجه‌گیری، تفاوت‌ها و کارها.',
   'mindmate.composer.trace': 'تجزیه و تحلیل ردیابی همکاری',
-  'mindmate.composer.tracePrompt':
-    'لطفاً یک تحلیل ردیابی مشترک بر اساس بحث تا کنون انجام دهید: آنچه را که همه به اشتراک گذاشته‌اند، اختلاف‌ها در کجا هستند، تفاهم‌هایی که با هم ایجاد شده‌اند و مسائلی که هنوز حل نشده‌اند را علامت بزنید.',
+  'mindmate.composer.tracePrompt': 'لطفاً یک تحلیل ردیابی مشترک بر اساس بحث تا کنون انجام دهید: آنچه را که همه به اشتراک گذاشته‌اند، اختلاف‌ها در کجا هستند، تفاهم‌هایی که با هم ایجاد شده‌اند و مسائلی که هنوز حل نشده‌اند را علامت بزنید.',
   'mindmate.composer.agents': 'عامل',
   'mindmate.composer.plugins': 'پلاگین',
   'mindmate.group.membersAdded': 'برای شرکت در سمینار دعوت شد',
@@ -855,16 +768,14 @@ export default {
   'nodePalette.error.couldNotGenerateBranches': 'ایجاد شاخه ناموفق بود',
   'nodePalette.error.createDiagramFirst': 'لطفا ابتدا یک نماد ایجاد کنید',
   'nodePalette.error.enterTopicText': 'لطفاً متنی را برای گره موضوع وارد کنید',
-  'nodePalette.error.replacePlaceholder':
-    'لطفاً یک طرح زمینه واقعی برای جایگزینی متن پیش‌فرض مکان‌نما وارد کنید',
+  'nodePalette.error.replacePlaceholder': 'لطفاً یک طرح زمینه واقعی برای جایگزینی متن پیش‌فرض مکان‌نما وارد کنید',
   'nodePalette.fallbackTopicA': 'موضوع الف',
   'nodePalette.fallbackTopicB': 'موضوع ب',
   'nodePalette.finish': 'پایان',
   'nodePalette.generatingIdeas': 'تولید ایده ...',
   'nodePalette.generatingProgress': 'در حال تولید... {count} دریافت شد',
   'nodePalette.helpDimension': 'فقط 1 بعد را می توان انتخاب کرد، برای ادامه روی "بعدی" کلیک کنید.',
-  'nodePalette.helpFinish':
-    'برای انتخاب گره کلیک کنید. پس از اتمام انتخاب، روی "پایان" در زیر کلیک کنید تا آن را به نماد اضافه کنید.',
+  'nodePalette.helpFinish': 'برای انتخاب گره کلیک کنید. پس از اتمام انتخاب، روی "پایان" در زیر کلیک کنید تا آن را به نماد اضافه کنید.',
   'nodePalette.helpNext': 'گره را انتخاب کنید و روی "Next" کلیک کنید تا گره مرحله بعدی ایجاد شود.',
   'nodePalette.history.replaceAddNodes': 'جایگزینی/افزودن گره ها',
   'nodePalette.loadMore': 'بارگذاری بیشتر',

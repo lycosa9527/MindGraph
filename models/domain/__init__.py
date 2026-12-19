@@ -16,6 +16,7 @@ from .auth import (
 )
 from .diagrams import Diagram
 from .diagram_folders import DiagramFolder
+from .diagram_share_links import DiagramShareLink
 from .diagram_shares import DiagramShare
 from .library_learning_sheets import LibraryLearningSheet
 from .mindmate_folders import MindmateConversationFolder, MindmateFolder
@@ -60,6 +61,7 @@ __all__ = [
     "DiagramFolder",
     "LibraryLearningSheet",
     "DiagramShare",
+    "DiagramShareLink",
     "MindmateFolder",
     "MindmateConversationFolder",
     # Knowledge Space

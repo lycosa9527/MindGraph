@@ -7,15 +7,13 @@ export default {
   'app.aiDisclaimer': 'Inhalt KI-generiert; bitte sorgfältig prüfen.',
   'app.brandName': 'Mind Platform',
   'app.guestMainLoginPrompt': 'Melden Sie sich an, um diesen Bereich zu nutzen',
-  'app.browserLocale.body':
-    'Ihr Browser bevorzugt {name}. Interface der App entsprechend umstellen?',
+  'app.browserLocale.body': 'Ihr Browser bevorzugt {name}. Interface der App entsprechend umstellen?',
   'app.browserLocale.dontAsk': 'Nicht erneut fragen',
   'app.browserLocale.keepChinese': 'Chinesisch beibehalten',
   'app.browserLocale.switch': 'Wechseln',
   'app.browserLocale.title': 'Interface-Sprache wechseln?',
   'app.testServer.badge': 'TEST',
-  'app.testServer.body':
-    'Roy, die Hände in die Hüften gestemmt, erinnert Sie: Sie befinden sich auf dem Testserver. Diese Seite ist oft offline für Tests — nutzen Sie die Live-Seite für echte Arbeit.',
+  'app.testServer.body': 'Roy, die Hände in die Hüften gestemmt, erinnert Sie: Sie befinden sich auf dem Testserver. Diese Seite ist oft offline für Tests — nutzen Sie die Live-Seite für echte Arbeit.',
   'app.testServer.confirm': 'Auf Test bleiben',
   'app.testServer.jump': 'Zur Live-Seite',
   'app.testServer.productionHost': 'www.mindspringedu.com',
@@ -23,8 +21,7 @@ export default {
   'app.testServer.watermark': 'TESTSERVER',
   'app.schoolExpired.acknowledge': 'wusste',
   'app.schoolExpired.badge': 'Abgelaufen',
-  'app.schoolExpired.body':
-    'Die Produktfrist der Schule ist abgelaufen. Lehrer und Schulleitungen wurden gesperrt. Für eine Verlängerung wenden Sie sich bitte an den Plattformadministrator.',
+  'app.schoolExpired.body': 'Die Produktfrist der Schule ist abgelaufen. Lehrer und Schulleitungen wurden gesperrt. Für eine Verlängerung wenden Sie sich bitte an den Plattformadministrator.',
   'app.schoolExpired.env': 'Abonnement',
   'app.schoolExpired.host': '{school} · Ablaufdatum {date}',
   'app.schoolExpired.signOut': 'Abmelden',
@@ -41,8 +38,7 @@ export default {
   'askOnce.panel.stopGenerating': 'Generierung stoppen',
   'askOnce.panel.thinking': 'Denke nach…',
   'askOnce.panel.thoughtProcess': 'Denkprozess',
-  'askOnce.placeholder':
-    'Geben Sie Ihre Eingabe ein… Drücken Sie Strg+Eingabe oder klicken Sie auf Senden',
+  'askOnce.placeholder': 'Geben Sie Ihre Eingabe ein… Drücken Sie Strg+Eingabe oder klicken Sie auf Senden',
   'askOnce.promptContent': 'Eingabeinhalt',
   'askOnce.promptEditPlaceholder': 'Vorlage eingeben oder auswählen zum Bearbeiten…',
   'askOnce.promptTemplatesTitle': 'Eingabevorlagen',
@@ -81,8 +77,7 @@ export default {
   'diagramTemplates.brace_map': 'Zerlegen Sie 【subject】 mit einer Klammerkarte.',
   'diagramTemplates.bridge_map': 'Erstellen Sie eine Brückenkarte für die Beziehung 【relation】.',
   'diagramTemplates.bubble_map': 'Verwenden Sie eine Blasenkarte, um 【topic】 zu beschreiben.',
-  'diagramTemplates.circle_map':
-    'Verwenden Sie eine Kreiskarte zum Brainstormen rund um 【topic】.',
+  'diagramTemplates.circle_map': 'Verwenden Sie eine Kreiskarte zum Brainstormen rund um 【topic】.',
   'diagramTemplates.double_bubble_map': 'Vergleichen Sie 【itemA】 und 【itemB】.',
   'diagramTemplates.flow_map': 'Beschreiben Sie die Schritte von 【process】.',
   'diagramTemplates.mindmap': 'Erstellen Sie eine Mind Map mit 【theme】 im Zentrum.',
@@ -91,6 +86,7 @@ export default {
   'meta.pageTitle.admin': 'Admin-Panel',
   'meta.pageTitle.auth': 'Anmelden',
   'meta.pageTitle.canvas': 'Leinwand',
+  'meta.pageTitle.diagramShare': 'Open share',
   'meta.pageTitle.training': 'schulische Ausbildung',
   'meta.pageTitle.dashboardLogin': 'Dashboard-Anmeldung',
   'meta.pageTitle.default': 'Mind Platform',
@@ -109,10 +105,8 @@ export default {
   'meta.pageTitle.mindmate': 'MindMate',
   'meta.pageTitle.kitty': 'Kitty',
   'meta.pageTitle.orgs': 'Organisationsmanagement',
-  'canvas.kittyMobileIndicatorHint':
-    'Eine Kitty-Sitzung auf dem Telefon (Mikrofon gestartet) ist mit diesem Diagramm verknüpft. Nutzen Sie Ihr Telefon, um mit Kitty zu sprechen.',
-  'canvas.kittyMobileIndicatorAria':
-    'Status: Mobile Kitty ist mit diesem MindGraph-Canvas verbunden. Interagieren Sie auf Ihrem Telefon.',
+  'canvas.kittyMobileIndicatorHint': 'Eine Kitty-Sitzung auf dem Telefon (Mikrofon gestartet) ist mit diesem Diagramm verknüpft. Nutzen Sie Ihr Telefon, um mit Kitty zu sprechen.',
+  'canvas.kittyMobileIndicatorAria': 'Status: Mobile Kitty ist mit diesem MindGraph-Canvas verbunden. Interagieren Sie auf Ihrem Telefon.',
   'canvas.kittyMobileIndicatorTitle': 'Mobile Kitty',
   'canvas.kittyMobileIndicatorListening': 'Das Telefon hört zu',
   'canvas.kittyMobileIndicatorSpeaking': 'Das Telefon antwortet',
@@ -134,8 +128,7 @@ export default {
   'canvas.kittyAnchor.aria.speaking': 'Kitty Agent antwortet, zum Öffnen klicken',
   'canvas.kittyAnchor.aria.thinking': 'Kitty Agent, denkt nach, zum Öffnen klicken',
   'canvas.kittyAnchor.aria.active': 'Kitty Agent, verbunden, zum Öffnen klicken',
-  'canvas.kittyAnchor.aria.idle':
-    'Kitty Agent, klicken Sie, um eine Verbindung herzustellen oder das Panel zu öffnen',
+  'canvas.kittyAnchor.aria.idle': 'Kitty Agent, klicken Sie, um eine Verbindung herzustellen oder das Panel zu öffnen',
   'canvas.kittyVoiceCommandLogTitle': 'Sprachbefehle',
   'canvas.kittyVoiceCommandLogAria': 'Aktuelle Sprachbefehle von Mobile Kitty',
   'canvas.kittyWorkflowDebugTitle': 'Kitty-Workflow-Trace',
@@ -153,8 +146,7 @@ export default {
   'kitty.voiceCommand.set_content_level': 'Beruflicher Inhalt: {detail}',
   'kitty.voiceCommand.set_branch_numbering': 'Nummer: {detail}',
   'kitty.voiceCommand.start_inline_recommendations': 'Inline-Empfehlungen',
-  'kitty.voiceCommand.add_node_with_recommendations':
-    'Knoten mit Empfehlungen hinzufügen: {detail}',
+  'kitty.voiceCommand.add_node_with_recommendations': 'Knoten mit Empfehlungen hinzufügen: {detail}',
   'kitty.voiceCommand.explain_node': 'Knoten erklären: {detail}',
   'mobile.mindgraphDesc': 'Mind-Map-Agent',
   'mobile.mindmateDesc': 'Lehrforschungs-Agent',
@@ -167,8 +159,7 @@ export default {
   'mobile.orgsCardDesc': 'Erstellen Sie eine Organisation und sehen Sie sich Einladungscodes an',
   'mobile.orgsTitle': 'Organisationsmanagement',
   'mobile.orgsListTitle': 'meine Organisation',
-  'mobile.orgsEmpty':
-    'Es gibt noch keine Organisation. Geben Sie den Namen ein, um sie zu erstellen',
+  'mobile.orgsEmpty': 'Es gibt noch keine Organisation. Geben Sie den Namen ein, um sie zu erstellen',
   'mobile.orgsInviteCode': 'Einladungscode',
   'mobile.orgsInviteLink': 'Einladungslink',
   'mobile.orgsCopyCode': 'Einladungscode kopieren',
@@ -181,10 +172,8 @@ export default {
   'mobile.kittyKeyboardToggle': 'Texteingabe',
   'mobile.kittyEnd': 'Beenden',
   'mobile.kittyWelcomeLine': 'Teilen Sie Ihre Ideen',
-  'mobile.kittyWelcomeSub':
-    'Fragen Sie per Sprache oder tippen Sie. Öffnen Sie ein gespeichertes Diagramm auf Telefon oder Desktop, damit Kitty mit MindGraph synchron bleibt.',
-  'mobile.kittyNeedsDesktopOwner':
-    'Öffnen Sie dieses Diagramm in MindGraph Desktop, um Bearbeitungen anzuwenden. Phone Kitty kann weiter chatten, bis der Canvas verbunden ist.',
+  'mobile.kittyWelcomeSub': 'Fragen Sie per Sprache oder tippen Sie. Öffnen Sie ein gespeichertes Diagramm auf Telefon oder Desktop, damit Kitty mit MindGraph synchron bleibt.',
+  'mobile.kittyNeedsDesktopOwner': 'Öffnen Sie dieses Diagramm in MindGraph Desktop, um Bearbeitungen anzuwenden. Phone Kitty kann weiter chatten, bis der Canvas verbunden ist.',
   'mobile.kittyConnecting': 'Verbindung wird hergestellt…',
   'mobile.kittyInputPlaceholder': 'Nachricht eingeben…',
   'mobile.kittySend': 'Senden',
@@ -193,13 +182,10 @@ export default {
   'mobile.kittyCameraDenied': 'Kamera oder Fotos nicht verfügbar',
   'mobile.kittyDiagramCardTapHint': 'Tippen, um ein Diagramm zu wählen',
   'mobile.kittyDiagramUpdated': 'Diagramm aktualisiert',
-  'mobile.kittyConnectFailed':
-    'Verbindung fehlgeschlagen. Prüfen Sie Ihr Netzwerk und versuchen Sie es erneut.',
+  'mobile.kittyConnectFailed': 'Verbindung fehlgeschlagen. Prüfen Sie Ihr Netzwerk und versuchen Sie es erneut.',
   'mobile.kittyDisconnected': 'Sprachverbindung verloren. Verbindung wird wiederhergestellt…',
-  'mobile.kittyEnableServerHint':
-    'Aktivieren Sie FEATURE_KITTY_AGENT=True in der Server-.env und starten Sie die API neu.',
-  'mobile.kittyServerDisabledBanner':
-    'Kitty-Sprache ist in dieser Umgebung deaktiviert. Aktivieren Sie FEATURE_KITTY_AGENT in der Server-.env und starten Sie neu.',
+  'mobile.kittyEnableServerHint': 'Aktivieren Sie FEATURE_KITTY_AGENT=True in der Server-.env und starten Sie die API neu.',
+  'mobile.kittyServerDisabledBanner': 'Kitty-Sprache ist in dieser Umgebung deaktiviert. Aktivieren Sie FEATURE_KITTY_AGENT in der Server-.env und starten Sie neu.',
   'mobile.kittyDiagramPickerTitle': 'Diagramm wählen',
   'mobile.kittyDiagramPickerLoading': 'Wird geladen…',
   'mobile.kittyDiagramPickerEmpty': 'Keine gespeicherten Diagramme',
@@ -208,19 +194,13 @@ export default {
   'mobile.kittyCreateNewMindmap': 'Neue Mind Map erstellen',
   'mobile.kittyNewMindmapTitle': 'Neue Mind Map',
   'mobile.kittyNewMindmapCreated': 'Neue Mind Map gespeichert; Desktop wird sie öffnen.',
-  'mobile.kittyNewMindmapCreateFailed':
-    'Mind Map konnte nicht erstellt werden. Bitte versuchen Sie es erneut.',
-  'mobile.kittyNewMindmapDesktopFailed':
-    'Mind Map gespeichert, aber Desktop konnte nicht benachrichtigt werden.',
+  'mobile.kittyNewMindmapCreateFailed': 'Mind Map konnte nicht erstellt werden. Bitte versuchen Sie es erneut.',
+  'mobile.kittyNewMindmapDesktopFailed': 'Mind Map gespeichert, aber Desktop konnte nicht benachrichtigt werden.',
   'mobile.kittyDiagramPinned': 'Angeheftet',
-  'mobile.kittyDiagramPickFailed':
-    'Diagramm konnte nicht geladen werden. Versuchen Sie es später erneut.',
-  'mobile.kittyEphemeralScopePinned':
-    'Temporäre Sitzung — wählen oder erstellen Sie ein gespeichertes Diagramm zur Desktop-Synchronisation.',
-  'mobile.kittyEphemeralScopeDegraded':
-    'Desktop-Paarung möglicherweise nicht synchron. Öffnen Sie ein gespeichertes Diagramm zur Wiederverbindung.',
-  'mobile.kittyDesktopJumpFailed':
-    'Diagramm gewechselt, aber Desktop konnte nicht benachrichtigt werden.',
+  'mobile.kittyDiagramPickFailed': 'Diagramm konnte nicht geladen werden. Versuchen Sie es später erneut.',
+  'mobile.kittyEphemeralScopePinned': 'Temporäre Sitzung — wählen oder erstellen Sie ein gespeichertes Diagramm zur Desktop-Synchronisation.',
+  'mobile.kittyEphemeralScopeDegraded': 'Desktop-Paarung möglicherweise nicht synchron. Öffnen Sie ein gespeichertes Diagramm zur Wiederverbindung.',
+  'mobile.kittyDesktopJumpFailed': 'Diagramm gewechselt, aber Desktop konnte nicht benachrichtigt werden.',
   'mobile.kittyDiagramSelected': 'Diagramm ausgewählt; Desktop wird es öffnen.',
   'mobile.kittyCurrentDiagramLabel': 'Aktuelles Diagramm',
   'mobile.kittyDiagramTitleEmpty': 'Ohne Titel',
@@ -228,28 +208,22 @@ export default {
   'mobile.kittyHubSourceLive': 'Hub: Echtzeit',
   'mobile.kittyHubSourceLibrary': 'Hub: Bibliothek',
   'mobile.kittyHubSourceEmpty': 'Hub: leer',
-  'mobile.kittyMicPttTitle':
-    'Gedrückt halten zum Sprechen; loslassen zum Senden. Leertaste halten außerhalb eines Eingabefelds.',
-  'mobile.kittyMicPttAria':
-    'Gedrückt halten: Mikrofon gedrückt halten zum Sprechen, loslassen zum Senden. Leertaste halten außerhalb des Nachrichtenfelds.',
+  'mobile.kittyMicPttTitle': 'Gedrückt halten zum Sprechen; loslassen zum Senden. Leertaste halten außerhalb eines Eingabefelds.',
+  'mobile.kittyMicPttAria': 'Gedrückt halten: Mikrofon gedrückt halten zum Sprechen, loslassen zum Senden. Leertaste halten außerhalb des Nachrichtenfelds.',
   'mobile.kittyHoldToSpeak': 'Gedrückt halten zum Sprechen',
   'mobile.kittyReleaseToSend': 'Loslassen zum Senden',
   'mobile.kittyListenManual': 'Halten und sagen',
   'mobile.kittyListenAuto': 'automatisches Zuhören',
-  'mobile.kittyListenAutoHint':
-    'Halbduplex: Das Mikrofon ist nur beim Zuhören eingeschaltet und beim Sprechen von Kitty ausgeschaltet.',
+  'mobile.kittyListenAutoHint': 'Halbduplex: Das Mikrofon ist nur beim Zuhören eingeschaltet und beim Sprechen von Kitty ausgeschaltet.',
   'mobile.kittyListenModeToggle': 'Automatisches Zuhören umschalten',
   'mobile.kittyListening': 'Hören',
   'mobile.kittySpeaking': 'Antworten',
   'mobile.kittyThinking': 'Denken',
   'mobile.kittyTapToListen': 'Klicken Sie, um mit dem Zuhören zu beginnen',
   'mobile.kittyTapToStopListen': 'Klicken Sie, um anzuhalten',
-  'mobile.kittyMicInsecure':
-    'Die aktuelle Seite ist keine sichere Verbindung (HTTPS) und das Mikrofon ist ausgeschaltet. Bitte verwenden Sie stattdessen die Tastatur.',
-  'mobile.kittyMicToggleTitle':
-    'Gedrückt halten zum Sprechen; loslassen zum Senden. Leertaste halten außerhalb eines Eingabefelds.',
-  'mobile.kittyMicToggleAria':
-    'Gedrückt halten: Mikrofon gedrückt halten zum Sprechen, loslassen zum Stoppen.',
+  'mobile.kittyMicInsecure': 'Die aktuelle Seite ist keine sichere Verbindung (HTTPS) und das Mikrofon ist ausgeschaltet. Bitte verwenden Sie stattdessen die Tastatur.',
+  'mobile.kittyMicToggleTitle': 'Gedrückt halten zum Sprechen; loslassen zum Senden. Leertaste halten außerhalb eines Eingabefelds.',
+  'mobile.kittyMicToggleAria': 'Gedrückt halten: Mikrofon gedrückt halten zum Sprechen, loslassen zum Stoppen.',
   'mobile.kittyClickWheelAria': 'Wischen oder tippen, um einen Knoten auszuwählen',
   'mobile.kittyClickWheelHint': 'Wischen oder Chips tippen: Zweig → Kinder',
   'mobile.kittyClickWheelEmptyLabel': 'Knoten ohne Titel',
@@ -259,27 +233,20 @@ export default {
   'mobile.kittyClickWheelNext': 'Nächster Knoten',
   'mobile.kittyClickWheelSelect': 'Aktuellen Knoten auswählen',
   'mobile.kittyLlmRowAria': 'KI-Modell wählen',
-  'mobile.kittyPhotoNeedsDiagram':
-    'Öffnen oder wählen Sie zuerst ein gespeichertes Diagramm, dann fotografieren Sie zum Textextrahieren.',
+  'mobile.kittyPhotoNeedsDiagram': 'Öffnen oder wählen Sie zuerst ein gespeichertes Diagramm, dann fotografieren Sie zum Textextrahieren.',
   'mobile.kittyPhotoInvalidType': 'Bitte wählen Sie ein JPG-, PNG- oder WebP-Foto.',
   'mobile.kittyPhotoTooLarge': 'Foto zu groß. Maximale Größe: 10 MB.',
   'mobile.kittyPhotoProgressDetecting': 'Foto wird verarbeitet…',
   'mobile.kittyPhotoUserBubble': '📷 Foto',
   'mobile.kittyPhotoUntitledMap': 'Mind Map',
-  'mobile.kittyPhotoHanddrawnReply':
-    'Handgezeichnete Mind Map „{topic}“ erkannt. Auf dem Canvas rekonstruiert; Gliederung in Dokumentzusammenfassung gespeichert.',
-  'mobile.kittyPhotoHanddrawnLocalReply':
-    'Handgezeichnete Mind Map „{topic}“ erkannt. Hier rekonstruiert; Gliederung in Dokumentzusammenfassung gespeichert. Bibliothekssync unvollständig — Diagramm erneut öffnen, falls der Canvas veraltet wirkt.',
-  'mobile.kittyPhotoOcrReply':
-    'Aus dem Foto extrahierter Text:\n{excerpt}\n\nVolltext in der Dokumentzusammenfassung.',
+  'mobile.kittyPhotoHanddrawnReply': 'Handgezeichnete Mind Map „{topic}“ erkannt. Auf dem Canvas rekonstruiert; Gliederung in Dokumentzusammenfassung gespeichert.',
+  'mobile.kittyPhotoHanddrawnLocalReply': 'Handgezeichnete Mind Map „{topic}“ erkannt. Hier rekonstruiert; Gliederung in Dokumentzusammenfassung gespeichert. Bibliothekssync unvollständig — Diagramm erneut öffnen, falls der Canvas veraltet wirkt.',
+  'mobile.kittyPhotoOcrReply': 'Aus dem Foto extrahierter Text:\n{excerpt}\n\nVolltext in der Dokumentzusammenfassung.',
   'mobile.kittyPhotoUploadFailed': 'Foto konnte nicht hochgeladen werden.',
-  'mobile.kittyPickDiagramToEdit':
-    'Öffnen oder wählen Sie zuerst ein gespeichertes Diagramm, dann halten Sie gedrückt zum Sprechen oder tippen Sie zum Bearbeiten.',
-  'mobile.kittyHubSyncFailed':
-    'Diagramm konnte nicht mit Kitty synchronisiert werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.',
+  'mobile.kittyPickDiagramToEdit': 'Öffnen oder wählen Sie zuerst ein gespeichertes Diagramm, dann halten Sie gedrückt zum Sprechen oder tippen Sie zum Bearbeiten.',
+  'mobile.kittyHubSyncFailed': 'Diagramm konnte nicht mit Kitty synchronisiert werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.',
   'mobile.kittyDesktopDiagramFollowed': 'Zum auf dem Desktop geöffneten Diagramm gewechselt',
-  'mobile.kittyScopeDivergence':
-    'Desktop hat ein anderes Diagramm geöffnet. Wählen Sie die Synchronisation:',
+  'mobile.kittyScopeDivergence': 'Desktop hat ein anderes Diagramm geöffnet. Wählen Sie die Synchronisation:',
   'mobile.kittyScopeFollowDesktop': 'Desktop-Diagramm folgen',
   'mobile.kittyScopeOpenOnDesktop': 'Telefon-Diagramm auf Desktop öffnen',
   'mobile.kittyScopeKeepSplitAction': 'Getrennt halten',
@@ -290,31 +257,23 @@ export default {
   'browserPlugin.back': 'zurückkehren',
   'browserPlugin.heroMark': 'Matt',
   'browserPlugin.heroTitle': 'Browser-Plugin',
-  'browserPlugin.heroBody':
-    'Sammeln Sie die Webseite, die Sie gerade betrachten, in einer Mindmap und fragen Sie MindMate mit dieser Seite. Sie können auch Dokumente von Lehrwebsites extrahieren.',
+  'browserPlugin.heroBody': 'Sammeln Sie die Webseite, die Sie gerade betrachten, in einer Mindmap und fragen Sie MindMate mit dieser Seite. Sie können auch Dokumente von Lehrwebsites extrahieren.',
   'browserPlugin.downloadChrome': 'Chrome-Browser',
   'browserPlugin.downloadEdge': 'Edge-Browser',
   'browserPlugin.entryTitle': 'Von einer Webseite bis hin zu Karten, Gesprächen und Dokumenten',
-  'browserPlugin.entryBody':
-    'Installiert in Chrome oder Edge. Öffnen Sie die Seite und klicken Sie auf das Erweiterungssymbol.',
+  'browserPlugin.entryBody': 'Installiert in Chrome oder Edge. Öffnen Sie die Seite und klicken Sie auf das Erweiterungssymbol.',
   'browserPlugin.cardMapTitle': 'Erstellen Sie Mindmaps',
-  'browserPlugin.cardMapBody':
-    'Lesen Sie die aktuelle Seite oder den von Ihnen ausgewählten Text und laden Sie eine PNG-Karte herunter.',
+  'browserPlugin.cardMapBody': 'Lesen Sie die aktuelle Seite oder den von Ihnen ausgewählten Text und laden Sie eine PNG-Karte herunter.',
   'browserPlugin.cardChatTitle': 'Stellen Sie eine Frage mit einer Webseite',
-  'browserPlugin.cardChatBody':
-    'Die erste Zeile einer neuen Konversation kann an die aktuelle Webseite angehängt werden und Fragen zu Artikeln oder Unterrichtsbeispielen stellen.',
+  'browserPlugin.cardChatBody': 'Die erste Zeile einer neuen Konversation kann an die aktuelle Webseite angehängt werden und Fragen zu Artikeln oder Unterrichtsbeispielen stellen.',
   'browserPlugin.cardDocTitle': 'Lehrunterlagen extrahieren',
-  'browserPlugin.cardDocBody':
-    'Speichern Sie Dokumente auf Ihrem lokalen Computer auf CNKI, der National Smart Education Platform, der Baidu Library und anderen Websites.',
+  'browserPlugin.cardDocBody': 'Speichern Sie Dokumente auf Ihrem lokalen Computer auf CNKI, der National Smart Education Platform, der Baidu Library und anderen Websites.',
   'browserPlugin.mapTitle': 'Konvertieren Sie Webseiten mit einem Klick in bearbeitbare Karten',
-  'browserPlugin.mapBody':
-    'Beginnen Sie über die Symbolleiste, das Rechtsklickmenü oder Tastenkombinationen. Wenn kein Text ausgewählt ist, wird so weit wie möglich der Haupttext übernommen.',
+  'browserPlugin.mapBody': 'Beginnen Sie über die Symbolleiste, das Rechtsklickmenü oder Tastenkombinationen. Wenn kein Text ausgewählt ist, wird so weit wie möglich der Haupttext übernommen.',
   'browserPlugin.chatTitle': 'Stellen Sie auf dieser Seite Fragen',
-  'browserPlugin.chatBody':
-    'Aktivieren Sie Aktuellen Webseiteninhalt einbeziehen. Die Kursbeispiele der National Smart Education Platform kombinieren Texte aus Kursunterlagen und Lehrdesign.',
+  'browserPlugin.chatBody': 'Aktivieren Sie Aktuellen Webseiteninhalt einbeziehen. Die Kursbeispiele der National Smart Education Platform kombinieren Texte aus Kursunterlagen und Lehrdesign.',
   'browserPlugin.docTitle': 'Holen Sie sich Dokumente direkt von der Lehr-Website',
-  'browserPlugin.docBody':
-    'Identifizieren Sie CNKI-Leseseiten, Smart Education-Lektionsbeispiele und Bibliotheksseiten und speichern Sie PDFs oder Texte lokal.',
+  'browserPlugin.docBody': 'Identifizieren Sie CNKI-Leseseiten, Smart Education-Lektionsbeispiele und Bibliotheksseiten und speichern Sie PDFs oder Texte lokal.',
   'meta.pageTitle.publicDashboard': 'MG Nationales Datenzentrum',
   'meta.pageTitle.schoolDashboard': 'Schul-Dashboard',
   'meta.pageTitle.smartResponse': 'Smart Response',
@@ -350,15 +309,13 @@ export default {
   'settings.language.canvasInputLaptop': 'Notizbuch',
   'settings.language.canvasInputMobile': 'Handy',
   'settings.language.canvasInputBoard': 'elektronisches Whiteboard',
-  'settings.language.canvasInputHint':
-    'Sparen Sie auf diesem Gerät. Verwenden Sie die Tastatur und das Mausrad zum Zoomen, ziehen Sie nach links und rechts, um zu löschen, und ziehen Sie nach oben und unten, um Knoten derselben Ebene hinzuzufügen. Auswahl mit einem Finger und Verschieben von Notizbüchern mit zwei Fingern. Ziehen und schwenken Sie mit einem Finger auf dem Mobiltelefon. Schwenken Sie mit zwei Fingern auf dem elektronischen Whiteboard, wischen Sie nach links und rechts, um zu löschen, wischen Sie nach oben und unten, um Knoten derselben Ebene hinzuzufügen, und vergrößern Sie die Verzweigungsschaltfläche.',
+  'settings.language.canvasInputHint': 'Sparen Sie auf diesem Gerät. Verwenden Sie die Tastatur und das Mausrad zum Zoomen, ziehen Sie nach links und rechts, um zu löschen, und ziehen Sie nach oben und unten, um Knoten derselben Ebene hinzuzufügen. Auswahl mit einem Finger und Verschieben von Notizbüchern mit zwei Fingern. Ziehen und schwenken Sie mit einem Finger auf dem Mobiltelefon. Schwenken Sie mit zwei Fingern auf dem elektronischen Whiteboard, wischen Sie nach links und rechts, um zu löschen, wischen Sie nach oben und unten, um Knoten derselben Ebene hinzuzufügen, und vergrößern Sie die Verzweigungsschaltfläche.',
   'settings.language.bilingualUi': 'zweisprachige Schnittstelle',
   'settings.language.bilingualUiOff': 'Schließung',
   'settings.language.bilingualUiOn': 'einschalten',
   'settings.language.primaryLanguage': 'Primary language',
   'settings.language.secondaryLanguage': 'Second language',
-  'settings.language.secondaryLanguageHint':
-    'Kleinere Schriftgröße, damit Moderatoren sie lesen können.',
+  'settings.language.secondaryLanguageHint': 'Kleinere Schriftgröße, damit Moderatoren sie lesen können.',
   'settings.tabs.account': 'Konto',
   'settings.tabs.security': 'Sicherheit',
   'settings.tabs.language': 'Sprache',
@@ -366,15 +323,13 @@ export default {
   'settings.tabs.knowledge': 'persönliche Wissensdatenbank',
   'settings.knowledge.testing': 'Im Test',
   'settings.tabs.aria': 'Kategorien festlegen',
-  'settings.models.hint':
-    'Paste your own API URL, key, and model name. After you save, canvas, image reading, and other text AI use this channel ahead of the school and the platform. Knowledge, file reading, and live voice stay on the platform.',
+  'settings.models.hint': 'Paste your own API URL, key, and model name. After you save, canvas, image reading, and other text AI use this channel ahead of the school and the platform. Knowledge, file reading, and live voice stay on the platform.',
   'settings.models.open': 'Set a custom model',
   'settings.models.loading': 'Loading model settings',
   'settings.models.loadFail': 'Could not load model settings',
   'settings.models.provider': 'Model platform',
   'settings.models.usePlatform': 'Use MindGraph platform settings',
-  'settings.models.platformKept':
-    'Saved URL, key, and model stay on this account. Switch back to keep using them.',
+  'settings.models.platformKept': 'Saved URL, key, and model stay on this account. Switch back to keep using them.',
   'settings.models.protocol': 'Protocol',
   'settings.models.protocolChat': 'Chat Completions',
   'settings.models.protocolResponses': 'Responses',
@@ -420,19 +375,16 @@ export default {
   'settings.models.probeOk': 'Model channel connected.',
   'settings.models.probeFail': 'Connection failed. Check the URL, key, and model name.',
   'settings.models.keyWhitespace': 'The key cannot contain spaces',
-  'settings.models.keyTooShort':
-    'The key looks incomplete. Check that a character was not left off',
+  'settings.models.keyTooShort': 'The key looks incomplete. Check that a character was not left off',
   'settings.models.keyShapeSk': 'This key starts with sk-. Copy the whole value from the console',
   'settings.models.keyShapeZhipu': 'A Zhipu key is two parts, ID.secret. Copy the whole value',
-  'settings.models.keyShapeVolcengine':
-    'The Doubao key looks incomplete. Copy it again from the Ark console',
+  'settings.models.keyShapeVolcengine': 'The Doubao key looks incomplete. Copy it again from the Ark console',
   'settings.models.keyShapeGemini': 'A Gemini key starts with AIza. Copy the whole value',
   'settings.models.keyShapeAnthropic': 'An Anthropic key starts with sk-ant-. Copy the whole value',
   'settings.models.urlInvalid': 'The API address must start with http:// or https://',
   'settings.models.modelInvalid': 'The model name looks incomplete',
   'settings.models.errInvalidKey': 'The key was rejected. Copy it again from the platform console',
-  'settings.models.errQuota':
-    'The account balance or quota is used up. Check billing on the platform',
+  'settings.models.errQuota': 'The account balance or quota is used up. Check billing on the platform',
   'settings.models.errModel': 'That model does not exist, or this account has not enabled it',
   'settings.models.errRate': 'Too many requests. Wait a moment and try again',
   'settings.models.errBadRequest': 'The address, protocol, or parameters were rejected',
@@ -445,47 +397,38 @@ export default {
   'settings.knowledge.uploadsTitle': 'mein Upload',
   'settings.knowledge.uploadsHint': 'PDF, Word, Text und Bilder gelangen zum Abruf in MindChunk.',
   'settings.knowledge.drop': 'Klicken oder ziehen Sie Dateien hinein',
-  'settings.knowledge.formats':
-    'PDF, DOCX, TXT, MD, JPG, PNG. 10MB each, up to 10 files in a folder.',
+  'settings.knowledge.formats': 'PDF, DOCX, TXT, MD, JPG, PNG. 10MB each, up to 10 files in a folder.',
   'settings.knowledge.empty': 'Noch keine Daten hochgeladen',
   'settings.knowledge.loading': 'Daten lesen',
-  'settings.knowledge.panelHint':
-    'Wählen Sie einen Ordner aus und laden Sie Dokumente zur Bearbeitung hoch, um eine persönliche Wissensdatenbank zu erstellen.',
-  'settings.knowledge.chooseOne':
-    'Durch die Verbindung mit Tencent IMA wird die persönliche Wissensdatenbank geschlossen und Sie können nur eine der beiden auswählen.',
+  'settings.knowledge.panelHint': 'Wählen Sie einen Ordner aus und laden Sie Dokumente zur Bearbeitung hoch, um eine persönliche Wissensdatenbank zu erstellen.',
+  'settings.knowledge.chooseOne': 'Durch die Verbindung mit Tencent IMA wird die persönliche Wissensdatenbank geschlossen und Sie können nur eine der beiden auswählen.',
   'settings.knowledge.defaultPackage': 'Standard-Wissensdatenbank',
   'settings.knowledge.defaultBadge': 'Standard',
   'settings.knowledge.rename': 'Umbenennen',
   'settings.knowledge.goBack': 'zurückkehren',
   'settings.knowledge.uploadFiles': 'Dateien hochladen',
   'settings.knowledge.upload': 'hochladen',
-  'settings.knowledge.fileTooLarge':
-    'Die Datei ist zu groß. Die maximale Größe einer einzelnen Datei beträgt 50 MB',
+  'settings.knowledge.fileTooLarge': 'Die Datei ist zu groß. Die maximale Größe einer einzelnen Datei beträgt 50 MB',
   'settings.knowledge.unsupportedType': 'Nicht unterstützte Dateitypen',
   'settings.knowledge.addFolder': 'New folder',
   'settings.knowledge.deleteFolder': 'Ordner löschen',
   'settings.knowledge.emptyFiles': 'Dateien löschen',
-  'settings.knowledge.emptyFilesConfirm':
-    'Alle Dateien in diesem Ordner löschen? Diese Aktion kann nicht rückgängig gemacht werden.',
+  'settings.knowledge.emptyFilesConfirm': 'Alle Dateien in diesem Ordner löschen? Diese Aktion kann nicht rückgängig gemacht werden.',
   'settings.knowledge.folderName': 'Wissensdatenbank {n}',
   'settings.knowledge.folderLimit': 'Bis zu 3 Ordner',
   'settings.knowledge.folderFull': 'Dieser Ordner enthält bereits 10 Dateien',
-  'settings.knowledge.packageFull':
-    'Das Datenpaket ist voll. Bitte gehen Sie vor dem Hochladen auf die Seite der Wissensdatenbank, um das Problem zu klären.',
+  'settings.knowledge.packageFull': 'Das Datenpaket ist voll. Bitte gehen Sie vor dem Hochladen auf die Seite der Wissensdatenbank, um das Problem zu klären.',
   'settings.knowledge.delete': 'löschen',
   'settings.knowledge.imaButton': 'TencentIMA',
   'settings.knowledge.imaTitle': 'Tencent ima',
-  'settings.knowledge.imaHint':
-    'Connect a Tencent IMA knowledge base so retrieval can use it alongside your uploads.',
+  'settings.knowledge.imaHint': 'Connect a Tencent IMA knowledge base so retrieval can use it alongside your uploads.',
   'settings.knowledge.imaClientId': 'Kunden-ID',
   'settings.knowledge.imaApiKey': 'API-Schlüssel',
   'settings.knowledge.imaConnect': 'verbinden',
   'settings.knowledge.imaOpen': 'öffne ima',
   'settings.knowledge.imaNeedBoth': 'Bitte geben Sie die Client-ID und den API-Schlüssel ein',
-  'settings.knowledge.imaHeld':
-    'The key stays in this window only. MindChunk retrieval does not read IMA yet.',
-  'settings.knowledge.imaUseKnowledge':
-    'Die persönliche Wissensdatenbank wurde umgeschaltet und die Verbindung zu Tencent IMA wurde getrennt. Sie können nur eines von beiden auswählen.',
+  'settings.knowledge.imaHeld': 'The key stays in this window only. MindChunk retrieval does not read IMA yet.',
+  'settings.knowledge.imaUseKnowledge': 'Die persönliche Wissensdatenbank wurde umgeschaltet und die Verbindung zu Tencent IMA wurde getrennt. Sie können nur eines von beiden auswählen.',
   'settings.knowledge.process.empty': 'Noch keine Dateien',
   'settings.knowledge.process.pending': 'Warten auf Bearbeitung',
   'settings.knowledge.process.queued': 'Warteschlange',
@@ -503,43 +446,29 @@ export default {
   'settings.version.chinese': 'Professioneller Modus',
   'settings.version.international': 'Einfacher Modus',
   'landing.international.subtitle': 'Die leistungsstärkste KI-Denkdiagramm-Software im Universum',
-  'landing.international.promptPlaceholder':
-    'Beschreiben Sie ein Thema und Diagrammtyp — z. B. „Flusskarte für Dichte-Laborschritte“…',
+  'landing.international.promptPlaceholder': 'Beschreiben Sie ein Thema und Diagrammtyp — z. B. „Flusskarte für Dichte-Laborschritte“…',
   'landing.international.examplesTitle': 'Empfohlene Inspiration',
   'landing.international.example1': 'Erstellen Sie eine Mind Map über Photosynthese',
-  'landing.international.example2':
-    'Verwenden Sie eine Baumkarte zur Einteilung von Wirbeltieren: Fische, Amphibien, Reptilien, Säugetiere',
-  'landing.international.example3':
-    'Verwenden Sie eine Flusskarte für ein Dichte-Labor: Masse messen, Volumen messen, berechnen, Ergebnisse notieren',
-  'landing.international.example4':
-    'Verwenden Sie eine Doppel-Blasenkarte zum Vergleich von Pflanzen- und Tierzellen',
-  'landing.international.example5':
-    'Verwenden Sie eine Klammerkarte für quadratische Gleichungen: Standardform, Diskriminante, Formel, Graph und Nullstellen',
-  'landing.international.example6':
-    'Erstellen Sie eine Blasenkarte mit den Kernideen der drei Newtonschen Gesetze',
+  'landing.international.example2': 'Verwenden Sie eine Baumkarte zur Einteilung von Wirbeltieren: Fische, Amphibien, Reptilien, Säugetiere',
+  'landing.international.example3': 'Verwenden Sie eine Flusskarte für ein Dichte-Labor: Masse messen, Volumen messen, berechnen, Ergebnisse notieren',
+  'landing.international.example4': 'Verwenden Sie eine Doppel-Blasenkarte zum Vergleich von Pflanzen- und Tierzellen',
+  'landing.international.example5': 'Verwenden Sie eine Klammerkarte für quadratische Gleichungen: Standardform, Diskriminante, Formel, Graph und Nullstellen',
+  'landing.international.example6': 'Erstellen Sie eine Blasenkarte mit den Kernideen der drei Newtonschen Gesetze',
   'landing.international.phaseRequestSent': 'Anfrage gesendet',
   'landing.international.phaseServerReceived': 'Server hat Ihre Anfrage erhalten',
   'landing.international.phaseGenerating': 'Ihr Diagramm wird generiert…',
   'landing.international.phasePleaseWait': 'Bitte warten — KI erstellt den Inhalt',
-  'landing.international.generatingWithTopic':
-    'Thema: {topic}. {diagramType} wird generiert — bitte warten.',
+  'landing.international.generatingWithTopic': 'Thema: {topic}. {diagramType} wird generiert — bitte warten.',
   'landing.international.topicUnknown': 'Ihr Thema',
   'landing.international.diagramTypePending': 'Diagramm',
-  'landing.international.errorRateLimit':
-    'Zu viele Anfragen. Bitte warten Sie einen Moment und versuchen Sie es erneut.',
+  'landing.international.errorRateLimit': 'Zu viele Anfragen. Bitte warten Sie einen Moment und versuchen Sie es erneut.',
   'landing.international.errorTimeout': 'Generierung abgelaufen. Bitte versuchen Sie es erneut.',
-  'landing.international.errorContentFilter':
-    'Inhalt konnte nicht verarbeitet werden. Formulieren Sie Ihre Eingabe um.',
-  'landing.international.errorValidation':
-    'Eingabe nicht verstanden. Fügen Sie Thema und Diagrammtyp hinzu.',
-  'landing.international.errorGeneration':
-    'Diagrammgenerierung fehlgeschlagen. Bitte versuchen Sie es erneut.',
-  'landing.international.errorInternal':
-    'Bei uns ist ein Problem aufgetreten. Bitte versuchen Sie es später erneut.',
-  'landing.international.errorStreamEmpty':
-    'Generierung ohne Ergebnis beendet. Bitte versuchen Sie es erneut.',
-  'landing.international.phaseCompleteNavigate':
-    'Diagramm erfolgreich generiert — Canvas wird geöffnet…',
+  'landing.international.errorContentFilter': 'Inhalt konnte nicht verarbeitet werden. Formulieren Sie Ihre Eingabe um.',
+  'landing.international.errorValidation': 'Eingabe nicht verstanden. Fügen Sie Thema und Diagrammtyp hinzu.',
+  'landing.international.errorGeneration': 'Diagrammgenerierung fehlgeschlagen. Bitte versuchen Sie es erneut.',
+  'landing.international.errorInternal': 'Bei uns ist ein Problem aufgetreten. Bitte versuchen Sie es später erneut.',
+  'landing.international.errorStreamEmpty': 'Generierung ohne Ergebnis beendet. Bitte versuchen Sie es erneut.',
+  'landing.international.phaseCompleteNavigate': 'Diagramm erfolgreich generiert — Canvas wird geöffnet…',
   'landing.international.sectionTitle': 'Acht Denkkarten',
   'landing.international.advancedDiagramsTitle': 'Erweiterte Diagramme',
   'landing.international.modules': 'Module',
@@ -555,28 +484,21 @@ export default {
   'swissGlass.hero.userSettings.line1': 'Verwalten Sie Konten, Sicherheit, Sprachen und Plugins',
   'swissGlass.hero.localeHint.ribbon': 'Sprache',
   'swissGlass.hero.localeHint.title': 'Sprache der Benutzeroberfläche wechseln?',
-  'swissGlass.hero.localeHint.line1':
-    'Die Browsersprache wurde erkannt. Möchten Sie zur entsprechenden Schnittstelle wechseln?',
+  'swissGlass.hero.localeHint.line1': 'Die Browsersprache wurde erkannt. Möchten Sie zur entsprechenden Schnittstelle wechseln?',
   'swissGlass.hero.shareExport.ribbon': 'Export',
   'swissGlass.hero.shareExport.title': 'Konversation exportieren',
-  'swissGlass.hero.shareExport.line1':
-    'Überprüfen Sie die Nachricht und exportieren Sie sie als Bild',
+  'swissGlass.hero.shareExport.line1': 'Überprüfen Sie die Nachricht und exportieren Sie sie als Bild',
   'swissGlass.hero.shareExport.line1Preview': 'Vorschau und Export als Bild',
   'swissGlass.hero.imagePreview.ribbon': 'Vorschau',
   'swissGlass.hero.imagePreview.title': 'Bilder ansehen',
-  'swissGlass.hero.imagePreview.line1':
-    'Wechseln Sie nach links und rechts, um das aktuelle Bild zu durchsuchen',
-  'swissGlass.hero.imagePreview.hint':
-    'Zum Schwenken ziehen. Scrollrad-Zoom. Verwenden Sie das Scrollrad, um lange Bilder zu durchsuchen, und Strg+Scrollrad, um zu zoomen.',
+  'swissGlass.hero.imagePreview.line1': 'Wechseln Sie nach links und rechts, um das aktuelle Bild zu durchsuchen',
+  'swissGlass.hero.imagePreview.hint': 'Zum Schwenken ziehen. Scrollrad-Zoom. Verwenden Sie das Scrollrad, um lange Bilder zu durchsuchen, und Strg+Scrollrad, um zu zoomen.',
   'swissGlass.hero.createChannel.ribbon': 'Studienclub',
-  'swissGlass.hero.createChannel.title':
-    'Fügen Sie eine Lehr- und Forschungsgruppe oder ein Unterrichtsbeispiel hinzu',
-  'swissGlass.hero.createChannel.line1':
-    'Erstellen Sie eine Lehr- und Forschungsgruppe innerhalb der Organisation oder fügen Sie der Gruppe eine neue Lektion hinzu',
+  'swissGlass.hero.createChannel.title': 'Fügen Sie eine Lehr- und Forschungsgruppe oder ein Unterrichtsbeispiel hinzu',
+  'swissGlass.hero.createChannel.line1': 'Erstellen Sie eine Lehr- und Forschungsgruppe innerhalb der Organisation oder fügen Sie der Gruppe eine neue Lektion hinzu',
   'swissGlass.hero.channelSettings.ribbon': 'Studienclub',
   'swissGlass.hero.channelSettings.title': 'Kanaleinstellungen',
-  'swissGlass.hero.channelSettings.line1':
-    'Aktualisieren Sie Namen, Profil und Sichtbarkeitsinformationen für Mitglieder',
+  'swissGlass.hero.channelSettings.line1': 'Aktualisieren Sie Namen, Profil und Sichtbarkeitsinformationen für Mitglieder',
   'swissGlass.hero.deadline.ribbon': 'Studienclub',
   'swissGlass.hero.deadline.title': 'Frist festlegen',
   'swissGlass.hero.deadline.line1': 'Wählen Sie einen Abgabetermin für dieses Lektionsbeispiel',
@@ -585,12 +507,10 @@ export default {
   'swissGlass.hero.topicEdit.line1': 'Bearbeiten Sie den Titel oder die Beschreibung des Themas',
   'swissGlass.hero.teachingGroups.ribbon': 'Studienclub',
   'swissGlass.hero.teachingGroups.title': 'Management-Lehr- und Forschungsgruppe',
-  'swissGlass.hero.teachingGroups.line1':
-    'Organisieren Sie den Archivierungsstatus von Lehr- und Forschungsgruppen und Unterrichtsbeispielen',
+  'swissGlass.hero.teachingGroups.line1': 'Organisieren Sie den Archivierungsstatus von Lehr- und Forschungsgruppen und Unterrichtsbeispielen',
   'swissGlass.hero.diagramPicker.ribbon': 'Studienclub',
   'swissGlass.hero.diagramPicker.title': 'Symbol auswählen',
-  'swissGlass.hero.diagramPicker.line1':
-    'Wählen Sie eines der Verlaufssymbole aus, um es an die Konversation anzuhängen',
+  'swissGlass.hero.diagramPicker.line1': 'Wählen Sie eines der Verlaufssymbole aus, um es an die Konversation anzuhängen',
   'swissGlass.hero.newTopic.ribbon': 'Studienclub',
   'swissGlass.hero.newTopic.title': 'Neue Sitzung',
   'swissGlass.hero.newTopic.line1': 'Starten Sie ein neues Thema für den aktuellen Kanal',
@@ -602,85 +522,67 @@ export default {
   'swissGlass.hero.shortcuts.line1': 'Liste gängiger Operationen',
   'swissGlass.hero.contactProfile.ribbon': 'Studienclub',
   'swissGlass.hero.contactProfile.title': 'Kontaktinformationen',
-  'swissGlass.hero.contactProfile.line1':
-    'Sehen Sie sich die Organisations- und Kontaktinformationen der anderen Partei an',
+  'swissGlass.hero.contactProfile.line1': 'Sehen Sie sich die Organisations- und Kontaktinformationen der anderen Partei an',
   'swissGlass.hero.dingtalk.ribbon': 'Konto',
   'swissGlass.hero.dingtalk.title': 'Bindung von DingTalk',
-  'swissGlass.hero.dingtalk.line1':
-    'Verwenden Sie den Kopplungscode, um das DingTalk-Konto mit dem aktuellen Benutzer zu verbinden',
+  'swissGlass.hero.dingtalk.line1': 'Verwenden Sie den Kopplungscode, um das DingTalk-Konto mit dem aktuellen Benutzer zu verbinden',
   'swissGlass.hero.watchAssign.ribbon': 'Zhiying',
   'swissGlass.hero.watchAssign.title': 'Weisen Sie Anzeigeaufgaben zu',
-  'swissGlass.hero.watchAssign.line1':
-    'Wählen Sie Objekte aus und bestätigen Sie den Besichtigungsplan',
+  'swissGlass.hero.watchAssign.line1': 'Wählen Sie Objekte aus und bestätigen Sie den Besichtigungsplan',
   'smartResponse.watchId': 'Uhrennummer',
   'smartResponse.student': 'Student',
   'smartResponse.selectStudent': 'Schüler auswählen',
   'swissGlass.hero.trainingInfo.ribbon': 'Ausbildung',
   'swissGlass.hero.trainingInfo.title': 'Kursinformationen',
-  'swissGlass.hero.trainingInfo.line1':
-    'Füllen Sie grundlegende Informationen für Schulungen aus oder aktualisieren Sie sie',
+  'swissGlass.hero.trainingInfo.line1': 'Füllen Sie grundlegende Informationen für Schulungen aus oder aktualisieren Sie sie',
   'swissGlass.hero.teacherUsage.ribbon': 'Dosierung',
   'swissGlass.hero.teacherUsage.title': 'Lehrerdosierung',
   'swissGlass.hero.teacherUsage.line1': 'Nutzungsaufschlüsselung für Lehrer und Benutzer anzeigen',
   'swissGlass.hero.login.ribbon': 'Konto',
   'swissGlass.hero.login.title': 'Melden Sie sich bei Maite Teaching and Research an',
-  'swissGlass.hero.login.line1':
-    'Verwenden Sie Ihre Mobiltelefonnummer, E-Mail-Adresse oder Ihr Drittanbieterkonto, um fortzufahren',
+  'swissGlass.hero.login.line1': 'Verwenden Sie Ihre Mobiltelefonnummer, E-Mail-Adresse oder Ihr Drittanbieterkonto, um fortzufahren',
   'swissGlass.hero.register.ribbon': 'Konto',
   'swissGlass.hero.register.title': 'Schnelle Registrierung',
-  'swissGlass.hero.register.line1':
-    'Scannen Sie den QR-Code oder geben Sie die Informationen ein, um die Registrierung abzuschließen',
+  'swissGlass.hero.register.line1': 'Scannen Sie den QR-Code oder geben Sie die Informationen ein, um die Registrierung abzuschließen',
   'swissGlass.hero.oauthQr.ribbon': 'Konto',
   'swissGlass.hero.oauthQr.title': 'Scannen Sie den Code, um sich anzumelden',
-  'swissGlass.hero.oauthQr.line1':
-    'Verwenden Sie WeChat oder DingTalk, um den QR-Code zu scannen und die Anmeldung abzuschließen',
+  'swissGlass.hero.oauthQr.line1': 'Verwenden Sie WeChat oder DingTalk, um den QR-Code zu scannen und die Anmeldung abzuschließen',
   'swissGlass.hero.account.ribbon': 'Konto',
   'swissGlass.hero.account.title': 'Kontoinformationen',
-  'swissGlass.hero.account.line1':
-    'Informationen, Sicherheitseinstellungen und Bindungsstatus anzeigen',
+  'swissGlass.hero.account.line1': 'Informationen, Sicherheitseinstellungen und Bindungsstatus anzeigen',
   'swissGlass.hero.avatar.ribbon': 'Konto',
   'swissGlass.hero.avatar.title': 'Avatar auswählen',
   'swissGlass.hero.avatar.line1': 'Wählen Sie einen Emoji-Avatar für Ihr Konto',
   'swissGlass.hero.password.ribbon': 'Sicherheit',
   'swissGlass.hero.password.title': 'Kennwort ändern',
-  'swissGlass.hero.password.line1':
-    'Legen Sie nach der Überprüfung Ihrer Identität ein neues Passwort fest',
+  'swissGlass.hero.password.line1': 'Legen Sie nach der Überprüfung Ihrer Identität ein neues Passwort fest',
   'swissGlass.hero.phone.ribbon': 'Sicherheit',
   'swissGlass.hero.phone.title': 'Mobiltelefonnummer ändern',
-  'swissGlass.hero.phone.line1':
-    'Ändern Sie das gebundene Mobiltelefon mithilfe des Bestätigungscodes',
+  'swissGlass.hero.phone.line1': 'Ändern Sie das gebundene Mobiltelefon mithilfe des Bestätigungscodes',
   'swissGlass.hero.setPassword.ribbon': 'Sicherheit',
   'swissGlass.hero.setPassword.title': 'Passwort festlegen',
-  'swissGlass.hero.setPassword.line1':
-    'Verwenden Sie den SMS-Bestätigungscode, um das Anmeldekennwort für das Konto festzulegen',
+  'swissGlass.hero.setPassword.line1': 'Verwenden Sie den SMS-Bestätigungscode, um das Anmeldekennwort für das Konto festzulegen',
   'swissGlass.hero.apiToken.ribbon': 'Sicherheit',
   'swissGlass.hero.apiToken.title': 'API-Token',
-  'swissGlass.hero.apiToken.line1':
-    'Für Schnittstellenaufrufe verwendete Token anzeigen oder rotieren',
+  'swissGlass.hero.apiToken.line1': 'Für Schnittstellenaufrufe verwendete Token anzeigen oder rotieren',
   'swissGlass.hero.loginDevices.ribbon': 'Sicherheit',
   'swissGlass.hero.loginDevices.title': 'Melden Sie sich am Gerät an',
-  'swissGlass.hero.loginDevices.line1':
-    'Angemeldete Geräte anzeigen und andere Geräte offline protokollieren',
+  'swissGlass.hero.loginDevices.line1': 'Angemeldete Geräte anzeigen und andere Geräte offline protokollieren',
   'swissGlass.hero.coins.ribbon': 'Gedankenmünze',
   'swissGlass.hero.coins.title': 'Gedankenmünze',
-  'swissGlass.hero.coins.line1':
-    'Sehen Sie sich Kontostand, Aufgaben und Akquisitionsaufzeichnungen an',
+  'swissGlass.hero.coins.line1': 'Sehen Sie sich Kontostand, Aufgaben und Akquisitionsaufzeichnungen an',
   'swissGlass.hero.logoQr.ribbon': 'Aktie',
   'swissGlass.hero.logoQr.title': 'Scannen Sie den Code, um darauf zuzugreifen',
-  'swissGlass.hero.logoQr.line1':
-    'Scannen Sie mit Ihrem Telefon, um die aktuelle Website zu öffnen',
+  'swissGlass.hero.logoQr.line1': 'Scannen Sie mit Ihrem Telefon, um die aktuelle Website zu öffnen',
   'swissGlass.hero.shareSite.ribbon': 'einladen',
   'swissGlass.hero.shareSite.title': 'Schnelle Registrierung',
-  'swissGlass.hero.shareSite.line1':
-    'Teilen Sie den Registrierungslink oder den QR-Code, um Kollegen einzuladen',
+  'swissGlass.hero.shareSite.line1': 'Teilen Sie den Registrierungslink oder den QR-Code, um Kollegen einzuladen',
   'swissGlass.hero.publishShowcase.ribbon': 'Fall',
   'swissGlass.hero.publishShowcase.title': 'Veröffentlichen Sie einen Fall',
-  'swissGlass.hero.publishShowcase.line1':
-    'Befolgen Sie die Schritte zum Ausfüllen und Einreichen eines offenen Falls',
+  'swissGlass.hero.publishShowcase.line1': 'Befolgen Sie die Schritte zum Ausfüllen und Einreichen eines offenen Falls',
   'swissGlass.hero.showcaseDetail.ribbon': 'Fall',
   'swissGlass.hero.showcaseDetail.title': 'Falldetails',
-  'swissGlass.hero.showcaseDetail.line1':
-    'Sehen Sie sich Symbole, Beschreibungen und Interaktionen an',
+  'swissGlass.hero.showcaseDetail.line1': 'Sehen Sie sich Symbole, Beschreibungen und Interaktionen an',
   'swissGlass.hero.myPublished.ribbon': 'Fall',
   'swissGlass.hero.myPublished.title': 'Fälle, die ich gepostet habe',
   'swissGlass.hero.myPublished.line1': 'Offene Fälle verwalten',
@@ -689,35 +591,28 @@ export default {
   'swissGlass.hero.myFavorites.line1': 'Durchsuchen Sie Ihre Sammlung öffentlicher Fälle',
   'swissGlass.hero.historyPicker.ribbon': 'Fall',
   'swissGlass.hero.historyPicker.title': 'Wählen Sie ein historisches Symbol aus',
-  'swissGlass.hero.historyPicker.line1':
-    'Wählen Sie eines Ihrer gespeicherten Bilder zum Veröffentlichen aus',
+  'swissGlass.hero.historyPicker.line1': 'Wählen Sie eines Ihrer gespeicherten Bilder zum Veröffentlichen aus',
   'swissGlass.hero.communityPost.ribbon': 'Gemeinschaft',
   'swissGlass.hero.communityPost.title': 'Beitragsdetails',
-  'swissGlass.hero.communityPost.line1':
-    'Sehen Sie sich von der Community geteilte Bilder und Beschreibungen an',
+  'swissGlass.hero.communityPost.line1': 'Sehen Sie sich von der Community geteilte Bilder und Beschreibungen an',
   'swissGlass.hero.lightbox.ribbon': 'Vorschau',
   'swissGlass.hero.lightbox.title': 'Bilder ansehen',
-  'swissGlass.hero.lightbox.line1':
-    'Klicken Sie zum Beenden auf die Leerstelle oder die Schaltfläche „Schließen“.',
+  'swissGlass.hero.lightbox.line1': 'Klicken Sie zum Beenden auf die Leerstelle oder die Schaltfläche „Schließen“.',
   'swissGlass.hero.adminTrend.ribbon': 'verwalten',
   'swissGlass.hero.adminTrend.title': 'Nutzungstrends',
-  'swissGlass.hero.adminTrend.line1':
-    'Zeigen Sie die Organisations- oder Benutzernutzung nach Zeitraum an',
+  'swissGlass.hero.adminTrend.line1': 'Zeigen Sie die Organisations- oder Benutzernutzung nach Zeitraum an',
   'swissGlass.hero.adminUser.ribbon': 'verwalten',
   'swissGlass.hero.adminUser.title': 'Benutzer bearbeiten',
   'swissGlass.hero.adminUser.line1': 'Aktualisieren Sie Rollen, Kontingente und Kontostatus',
   'swissGlass.hero.adminMindbot.ribbon': 'MindBot',
   'swissGlass.hero.adminMindbot.title': 'Roboterkonfiguration',
-  'swissGlass.hero.adminMindbot.line1':
-    'Passen Sie die MindBot-Zugriffs- und Antworteinstellungen an',
+  'swissGlass.hero.adminMindbot.line1': 'Passen Sie die MindBot-Zugriffs- und Antworteinstellungen an',
   'swissGlass.hero.adminApiKeys.ribbon': 'MindBot',
   'swissGlass.hero.adminApiKeys.title': 'Schnittstellenschlüssel generieren',
-  'swissGlass.hero.adminApiKeys.line1':
-    'Erstellen oder rotieren Sie DingTalk, um Schnittstellenschlüssel zu generieren',
+  'swissGlass.hero.adminApiKeys.line1': 'Erstellen oder rotieren Sie DingTalk, um Schnittstellenschlüssel zu generieren',
   'swissGlass.hero.adminOrgTrend.ribbon': 'verwalten',
   'swissGlass.hero.adminOrgTrend.title': 'Gewebedosierung',
-  'swissGlass.hero.adminOrgTrend.line1':
-    'Sehen Sie sich Token-Trends für Ihre Schule oder Organisation an',
+  'swissGlass.hero.adminOrgTrend.line1': 'Sehen Sie sich Token-Trends für Ihre Schule oder Organisation an',
   'swissGlass.hero.adminEvent.ribbon': 'verwalten',
   'swissGlass.hero.adminEvent.title': 'Veranstaltungsdetails',
   'swissGlass.hero.adminEvent.line1': 'Sehen Sie sich einzelne Nutzungs- oder Fehlerereignisse an',
@@ -726,34 +621,29 @@ export default {
   'swissGlass.hero.adminVod.line1': 'Laden Sie On-Demand-Dateien in die Medienbibliothek hoch',
   'swissGlass.hero.adminSchool.ribbon': 'Schule',
   'swissGlass.hero.adminSchool.title': 'Erstelle eine Schule',
-  'swissGlass.hero.adminSchool.line1':
-    'Geben Sie Schulinformationen ein und erstellen Sie Einladungen',
+  'swissGlass.hero.adminSchool.line1': 'Geben Sie Schulinformationen ein und erstellen Sie Einladungen',
   'swissGlass.hero.adminSchoolShare.ribbon': 'Schule',
   'swissGlass.hero.adminSchoolShare.title': 'Schule teilen',
-  'swissGlass.hero.adminSchoolShare.line1':
-    'Kopieren Sie den Einladungscode oder den Link zu Kollegen',
+  'swissGlass.hero.adminSchoolShare.line1': 'Kopieren Sie den Einladungscode oder den Link zu Kollegen',
   'swissGlass.hero.adminRoleMember.ribbon': 'Rolle',
   'swissGlass.hero.adminRoleMember.title': 'Mitglied hinzufügen',
   'swissGlass.hero.adminRoleMember.line1': 'Benutzer zur aktuellen Rolle hinzufügen',
   'swissGlass.hero.schoolMember.ribbon': 'Schule',
   'swissGlass.hero.schoolMember.title': 'Mitglied hinzufügen',
-  'swissGlass.hero.schoolMember.line1':
-    'Laden Sie Lehrer oder Administratoren ein, unserer Schule beizutreten',
+  'swissGlass.hero.schoolMember.line1': 'Laden Sie Lehrer oder Administratoren ein, unserer Schule beizutreten',
   'swissGlass.hero.adminInline.ribbon': 'verwalten',
   'swissGlass.hero.adminInline.title': 'Verwaltungsoperationen',
   'swissGlass.hero.adminInline.line1': 'Speichern Sie nach Abschluss dieser Einstellung',
   'swissGlass.hero.warning.ribbon': 'Beachten',
   'swissGlass.hero.updateLog.ribbon': 'erneuern',
   'swissGlass.hero.updateLog.title': 'Änderungsprotokoll',
-  'swissGlass.hero.updateLog.line1':
-    'Sehen Sie sich die Änderungshinweise für die neueste Version an',
+  'swissGlass.hero.updateLog.line1': 'Sehen Sie sich die Änderungshinweise für die neueste Version an',
   'swissGlass.hero.agreement.ribbon': 'Protokoll',
   'swissGlass.hero.agreement.title': 'Softwarevertrag',
   'swissGlass.hero.agreement.line1': 'Lesen und bestätigen Sie die Nutzungsbedingungen',
   'swissGlass.hero.coinToss.ribbon': 'Debatte',
   'swissGlass.hero.coinToss.title': 'eine Münze werfen',
-  'swissGlass.hero.coinToss.line1':
-    'Entscheiden Sie nach dem Zufallsprinzip über Vor- und Nachteile',
+  'swissGlass.hero.coinToss.line1': 'Entscheiden Sie nach dem Zufallsprinzip über Vor- und Nachteile',
   'swissGlass.hero.focusQuestion.ribbon': 'Konzeptkarte',
   'swissGlass.hero.focusQuestion.title': 'Fokusprobleme',
   'swissGlass.hero.focusQuestion.line1': 'Legen Sie die Kernfrage für die Concept Map fest',
@@ -765,17 +655,13 @@ export default {
   'meta.pageTitle.mateLearning': 'Matt-Lernmethode',
   'meta.pageTitle.gewe': 'Gewei',
   'meta.pageTitle.template': 'Vorlagen',
-  'settings.language.bilingualUiHint':
-    'Buttons, tooltips, and modal chrome show the interface language plus a presenter language so you can find controls in an international setting. Autocomplete and AI results stay in the interface language only.',
+  'settings.language.bilingualUiHint': 'Buttons, tooltips, and modal chrome show the interface language plus a presenter language so you can find controls in an international setting. Autocomplete and AI results stay in the interface language only.',
   'settings.language.presenterLanguage': 'Vortragssprache',
-  'settings.language.presenterLanguageHint':
-    'Die zweite Sprache wird in einer kleineren Schriftgröße angezeigt, damit der Präsentator sie lesen kann.',
-  'settings.language.primaryLanguageHint':
-    'Die normale Schriftgröße, die das Publikum sieht, ist auch die Sprache der Benutzeroberfläche.',
+  'settings.language.presenterLanguageHint': 'Die zweite Sprache wird in einer kleineren Schriftgröße angezeigt, damit der Präsentator sie lesen kann.',
+  'settings.language.primaryLanguageHint': 'Die normale Schriftgröße, die das Publikum sieht, ist auch die Sprache der Benutzeroberfläche.',
   'swissGlass.hero.askOnce.ribbon': 'Duoying',
   'swissGlass.hero.askOnce.title': 'Neues Gespräch',
-  'swissGlass.hero.askOnce.line1':
-    'Wählen Sie eine Vorlage und starten Sie eine neue Frage-und-Antwort-Runde',
+  'swissGlass.hero.askOnce.line1': 'Wählen Sie eine Vorlage und starten Sie eine neue Frage-und-Antwort-Runde',
   'meta.pageTitle.certification': 'Certification',
   'meta.pageTitle.trainingCenterCourses': 'Courses',
   'meta.pageTitle.trainingCenterManage': 'Course management',
@@ -791,34 +677,25 @@ export default {
   'certification.search': 'Search questions or family IDs',
   'certification.allTopics': 'All topics',
   'certification.noMatches': 'No matching questions.',
-  'certification.editorHint':
-    'Enter the question and choices in Chinese and mark one correct answer. Blank English fields use the Chinese text.',
+  'certification.editorHint': 'Enter the question and choices in Chinese and mark one correct answer. Blank English fields use the Chinese text.',
   'certification.choiceCount': 'Number of choices',
   'certification.choiceZh': 'Choice {n} (Chinese)',
   'certification.choiceEn': 'Choice {n} (English, optional)',
-  'certification.invalidQuestion':
-    'Enter a question and family ID, check that all choices are distinct and complete, and select one correct answer.',
-  'certification.retireConfirm':
-    'Retire this question? New exams will exclude it. Existing papers will not change.',
+  'certification.invalidQuestion': 'Enter a question and family ID, check that all choices are distinct and complete, and select one correct answer.',
+  'certification.retireConfirm': 'Retire this question? New exams will exclude it. Existing papers will not change.',
   'certification.discard': 'Discard unsaved assessment changes?',
-  'certification.actionFailed':
-    'Could not complete the action. Check your entries or try again later.',
-  'certification.syncFailed':
-    'Your answers have not synced. The timer is still running. Check your connection and retry.',
-  'certification.advanceFailed':
-    'Submission could not be confirmed. Check the current question before retrying.',
-  'certification.verifyUnavailable':
-    'Certificate verification is temporarily unavailable. Please try again.',
-  'certification.intro':
-    'Each teacher draws a different paper from the bank, and the choices are in a different order, so people in the same room cannot match answers. After you submit, you see a score only.',
+  'certification.actionFailed': 'Could not complete the action. Check your entries or try again later.',
+  'certification.syncFailed': 'Your answers have not synced. The timer is still running. Check your connection and retry.',
+  'certification.advanceFailed': 'Submission could not be confirmed. Check the current question before retrying.',
+  'certification.verifyUnavailable': 'Certificate verification is temporarily unavailable. Please try again.',
+  'certification.intro': 'Each teacher draws a different paper from the bank, and the choices are in a different order, so people in the same room cannot match answers. After you submit, you see a score only.',
   'certification.start': 'Start',
   'certification.resume': 'Continue',
   'certification.submit': 'Submit',
   'certification.score': 'Score {n}',
   'certification.failed': 'Not passed. You can draw a new paper.',
   'certification.certNumber': 'Certificate {n}',
-  'certification.noReview':
-    'Right and wrong answers stay hidden so they cannot be passed across the room.',
+  'certification.noReview': 'Right and wrong answers stay hidden so they cannot be passed across the room.',
   'certification.poolShort': 'The question bank is too small to open this exam.',
   'certification.timeLeft': 'Time left {n}',
   'certification.empty': 'No exam is open.',
@@ -827,8 +704,7 @@ export default {
   'certification.examMeta': '{n} questions, pass at {pass}',
   'certification.verifyTitle': 'Check a certificate',
   'certification.verifyPrompt': 'Enter a certificate number to see if it is valid.',
-  'certification.verifySample':
-    'You scanned a sample, not an issued certificate. Scan the QR code on the original certificate or enter its number below.',
+  'certification.verifySample': 'You scanned a sample, not an issued certificate. Scan the QR code on the original certificate or enter its number below.',
   'certification.verifyLookup': 'Look up',
   'certification.verifyActive': 'Valid',
   'certification.verifyRevoked': 'Revoked',
@@ -851,18 +727,15 @@ export default {
   'certification.passMark': 'Pass mark',
   'certification.saveBlueprint': 'Save the draw',
   'certification.overlap': 'Sample overlap',
-  'certification.overlapResult':
-    'Each sample paper has {size} questions. The most any two papers share is {n}.',
-  'certification.badQuestion':
-    'This item cannot be stored. Do not use wording that only works in a fixed position, such as all of the above.',
+  'certification.overlapResult': 'Each sample paper has {size} questions. The most any two papers share is {n}.',
+  'certification.badQuestion': 'This item cannot be stored. Do not use wording that only works in a fixed position, such as all of the above.',
   'certification.expired': 'Time is up. This paper is closed.',
   'certification.loadFailed': 'The certification exam could not be opened.',
   'certification.next': 'Next',
   'certification.progress': 'Question {n} of {total}',
   'certification.mustAnswer': 'Choose an answer first.',
   'certification.abandoned': 'Leaving or closing the page failed this attempt.',
-  'certification.lockedNote':
-    'One question at a time. You cannot go back, and you cannot open another part of the app.',
+  'certification.lockedNote': 'One question at a time. You cannot go back, and you cannot open another part of the app.',
   'certification.back': 'Back to the exams',
   'trainingCenter.coursesTitle': 'Courses',
   'trainingCenter.manageTitle': 'Course management',
@@ -878,50 +751,39 @@ export default {
   'trainingCenter.back': 'Back to courses',
   'trainingCenter.noVideo': 'This lesson has no video yet.',
   'trainingCenter.playFailed': 'The video could not be opened.',
-  'trainingCenter.playbackBusy':
-    'This account is playing a lesson elsewhere. Close that player or try again shortly.',
+  'trainingCenter.playbackBusy': 'This account is playing a lesson elsewhere. Close that player or try again shortly.',
   'trainingCenter.certificateTitle': 'Certificate',
   'trainingCenter.certificateManage': 'Certificate management',
-  'trainingCenter.certificateManageIntro':
-    'Set certificate details and learning requirements, then search or revoke issued certificates.',
+  'trainingCenter.certificateManageIntro': 'Set certificate details and learning requirements, then search or revoke issued certificates.',
   'trainingCenter.certificateReady': 'Your certificate is ready',
   'trainingCenter.certificateSteps': 'Certificate requirements',
-  'trainingCenter.certificateDownloadFailed':
-    'Could not download the certificate. Please try again.',
+  'trainingCenter.certificateDownloadFailed': 'Could not download the certificate. Please try again.',
   'trainingCenter.certificatePreview': 'Layout preview',
   'trainingCenter.templateClassic': 'Classic gold',
   'trainingCenter.templateBlueprint': 'Geometric blue',
   'trainingCenter.templateJade': 'Jade landscape',
   'trainingCenter.serialPrefix': 'Serial number prefix',
-  'trainingCenter.serialHint':
-    'Use 2–8 characters, starting with a letter (A–Z). Digits and single hyphens between groups are allowed. The system adds a random code and a check character.',
+  'trainingCenter.serialHint': 'Use 2–8 characters, starting with a letter (A–Z). Digits and single hyphens between groups are allowed. The system adds a random code and a check character.',
   'trainingCenter.samplePdf': 'Download sample PDF',
   'trainingCenter.enlargeSample': 'Enlarge certificate sample',
-  'trainingCenter.sampleNotice':
-    'The name, hours and serial number are examples. Previewing does not issue a certificate. The saved design, title, issuer and prefix apply only to new certificates.',
+  'trainingCenter.sampleNotice': 'The name, hours and serial number are examples. Previewing does not issue a certificate. The saved design, title, issuer and prefix apply only to new certificates.',
   'trainingCenter.sampleFailed': 'Could not generate the sample. Please try again.',
-  'trainingCenter.sampleMissing':
-    'Enter a title, issuer and valid serial prefix to see the sample.',
+  'trainingCenter.sampleMissing': 'Enter a title, issuer and valid serial prefix to see the sample.',
   'trainingCenter.certificateRecords': 'Issued certificates',
   'trainingCenter.certificateSearch': 'Search by holder or certificate number',
   'trainingCenter.certificateSearchAction': 'Search',
   'trainingCenter.certificateEmpty': 'No certificates found.',
   'trainingCenter.certificateRevoke': 'Revoke certificate',
-  'trainingCenter.certificateConfirm':
-    'Revoke certificate {number} for {name}? Public verification will show it as revoked. This cannot be undone.',
+  'trainingCenter.certificateConfirm': 'Revoke certificate {number} for {name}? Public verification will show it as revoked. This cannot be undone.',
   'trainingCenter.certificateRevoked': 'Certificate revoked',
-  'trainingCenter.certificateThresholdHint':
-    'Choose how much of each lesson must be watched (50–100%). Course-specific requirements still apply.',
-  'trainingCenter.certificateSettingsFailed':
-    'Could not save certificate settings. Check your entries and try again.',
-  'trainingCenter.certificateRevokeFailed':
-    'Could not revoke the certificate. Refresh the records and try again.',
+  'trainingCenter.certificateThresholdHint': 'Choose how much of each lesson must be watched (50–100%). Course-specific requirements still apply.',
+  'trainingCenter.certificateSettingsFailed': 'Could not save certificate settings. Check your entries and try again.',
+  'trainingCenter.certificateRevokeFailed': 'Could not revoke the certificate. Refresh the records and try again.',
   'trainingCenter.certificateListFailed': 'Could not load issued certificates. Please try again.',
   'trainingCenter.pageCount': 'Page {page} of {pages} · {total} records',
   'trainingCenter.prevPage': 'Previous page',
   'trainingCenter.nextPage': 'Next page',
-  'trainingCenter.certificateIntro':
-    'The PDF is available after the required watch time and a passing literacy assessment.',
+  'trainingCenter.certificateIntro': 'The PDF is available after the required watch time and a passing literacy assessment.',
   'trainingCenter.examLabel': 'Literacy assessment',
   'trainingCenter.examPassed': 'Passed',
   'trainingCenter.examNeeded': 'Not passed yet',
@@ -937,8 +799,7 @@ export default {
   'trainingCenter.durationMinutes': 'Length in minutes',
   'trainingCenter.addLesson': 'Add lesson',
   'trainingCenter.chapterLines': 'Chapters',
-  'trainingCenter.chapterHint':
-    'One chapter per line, such as 0 Opening or 1:30 Practice. A dot can be opened only after it has been watched.',
+  'trainingCenter.chapterHint': 'One chapter per line, such as 0 Opening or 1:30 Practice. A dot can be opened only after it has been watched.',
   'trainingCenter.saveChapters': 'Save chapters',
   'trainingCenter.settingsTitle': 'Certificate layout',
   'trainingCenter.certificateName': 'Certificate title',
@@ -985,10 +846,8 @@ export default {
   'trainingCenter.player.language': 'Caption language',
   'trainingCenter.player.original': 'Chinese (original)',
   'trainingCenter.player.localOnly': 'On-device translation is unavailable in this browser',
-  'trainingCenter.player.preparing':
-    'Preparing on-device translation. First use may require a language pack download.',
-  'trainingCenter.player.fallback':
-    'Translation is unavailable. Showing the original Chinese captions.',
+  'trainingCenter.player.preparing': 'Preparing on-device translation. First use may require a language pack download.',
+  'trainingCenter.player.fallback': 'Translation is unavailable. Showing the original Chinese captions.',
   'trainingCenter.player.quality': 'Video quality',
   'trainingCenter.player.auto': 'Auto',
   'trainingCenter.player.autoOnly': 'Only automatic quality is available',
@@ -996,37 +855,28 @@ export default {
   'trainingCenter.study.transcript': 'Transcript',
   'trainingCenter.study.captions': 'Smart captions',
   'trainingCenter.study.map': 'Key points',
-  'trainingCenter.study.mapQuizHint':
-    'Select a node to jump. Watch 95% of the video to unlock the quiz. Replays count only once. Answer every question to finish the lesson.',
+  'trainingCenter.study.mapQuizHint': 'Select a node to jump. Watch 95% of the video to unlock the quiz. Replays count only once. Answer every question to finish the lesson.',
   'trainingCenter.study.quiz': 'Lesson quiz',
   'trainingCenter.quiz.pending': 'Quiz due',
   'trainingCenter.quiz.locked': 'Unlocks after watching 95%',
-  'trainingCenter.quiz.requirement':
-    'Replays count only once. Answer all 20 single-choice questions to complete this lesson.',
+  'trainingCenter.quiz.requirement': 'Replays count only once. Answer all 20 single-choice questions to complete this lesson.',
   'trainingCenter.quiz.saved': 'Each answer is saved when submitted and cannot be changed.',
   'trainingCenter.quiz.finished': 'Lesson quiz complete',
   'trainingCenter.quiz.result': '{correct} of {total} correct',
-  'trainingCenter.quiz.failed':
-    'Could not sync your progress. Retry to load your current question.',
+  'trainingCenter.quiz.failed': 'Could not sync your progress. Retry to load your current question.',
   'certification.lessonQuizzes': 'Lesson quizzes',
   'certification.quizzesFailed': 'Could not load lesson quizzes. Please try again.',
   'certification.quizzesEmpty': 'No lesson quizzes have been published yet.',
   'certification.quizAnswered': '{n} of {total} answered',
   'certification.certificateExam': 'Certificate exam',
-  'certification.lessonDraw':
-    'Each exam draws {n} distinct questions at random from the {pool} questions across {lessons} lessons. Answer choices are shuffled.',
-  'certification.lessonBankUnavailable':
-    'The lesson question bank is unavailable. Please try again later.',
-  'certification.localBankNote':
-    'This is a separate local bank. The certificate exam currently draws only from lesson quizzes, not from this bank.',
-  'certification.closeQuizFirst':
-    'Finish or close your lesson quiz before starting the certificate exam.',
-  'trainingCenter.study.mapWatchHint':
-    'Select a node to jump. Watch 95% of the video to complete the lesson. Replays count only once.',
+  'certification.lessonDraw': 'Each exam draws {n} distinct questions at random from the {pool} questions across {lessons} lessons. Answer choices are shuffled.',
+  'certification.lessonBankUnavailable': 'The lesson question bank is unavailable. Please try again later.',
+  'certification.localBankNote': 'This is a separate local bank. The certificate exam currently draws only from lesson quizzes, not from this bank.',
+  'certification.closeQuizFirst': 'Finish or close your lesson quiz before starting the certificate exam.',
+  'trainingCenter.study.mapWatchHint': 'Select a node to jump. Watch 95% of the video to complete the lesson. Replays count only once.',
   'trainingCenter.study.gap': 'Continue from the first unwatched section',
   'trainingCenter.study.welcome': 'Learn with MindMate',
-  'trainingCenter.study.context':
-    'Ask about this lesson. I’ll use the transcript and your playback position.',
+  'trainingCenter.study.context': 'Ask about this lesson. I’ll use the transcript and your playback position.',
   'trainingCenter.study.explain': 'Explain the last point',
   'trainingCenter.study.example': 'Give me a classroom example',
   'trainingCenter.study.recap': 'Summarize the main ideas',
@@ -1039,37 +889,30 @@ export default {
   'trainingCenter.study.follow': 'Follow playback',
   'trainingCenter.study.overlay': 'On-screen captions',
   'trainingCenter.study.noMatches': 'No matching captions.',
-  'trainingCenter.study.unavailable':
-    'The transcript is unavailable. You can still watch the video.',
+  'trainingCenter.study.unavailable': 'The transcript is unavailable. You can still watch the video.',
   'trainingCenter.study.jumpFailed': 'Could not jump to this point. Reload the map.',
   'trainingCenter.study.noMap': 'No mind map is available for this lesson yet.',
   'trainingCenter.saveFailed': 'Progress could not be saved. Check your connection and try again.',
   'trainingCenter.videos': 'Video list',
-  'trainingCenter.sharedVideoHint':
-    'Saving syncs the outline across all servers without uploading or publishing videos. Changing a published duration affects watch requirements.',
+  'trainingCenter.sharedVideoHint': 'Saving syncs the outline across all servers without uploading or publishing videos. Changing a published duration affects watch requirements.',
   'trainingCenter.lectures': 'Lectures',
   'trainingCenter.lectureTitle': 'Lecture title',
   'trainingCenter.addLecture': 'Add lecture',
-  'trainingCenter.emptyLecture':
-    'Move a video here from another lecture or delete this empty lecture.',
+  'trainingCenter.emptyLecture': 'Move a video here from another lecture or delete this empty lecture.',
   'trainingCenter.moveToLecture': 'Move to another lecture',
   'trainingCenter.moveUp': 'Move up',
   'trainingCenter.moveDown': 'Move down',
   'trainingCenter.videoDuration': 'Video duration',
-  'trainingCenter.durationHint':
-    'Use mm:ss or hh:mm:ss, optionally with milliseconds. Maximum: 8 hours.',
+  'trainingCenter.durationHint': 'Use mm:ss or hh:mm:ss, optionally with milliseconds. Maximum: 8 hours.',
   'trainingCenter.planned': 'Upcoming',
   'trainingCenter.published': 'Published',
-  'trainingCenter.invalidOutline':
-    'Check the marked lectures. Use unique lecture names, at least one video per lecture, and valid titles and durations.',
+  'trainingCenter.invalidOutline': 'Check the marked lectures. Use unique lecture names, at least one video per lecture, and valid titles and durations.',
   'trainingCenter.saveVideos': 'Save video list',
   'trainingCenter.discardVideos': 'Discard changes',
   'trainingCenter.leaveVideos': 'Discard your unsaved changes to the video list?',
   'trainingCenter.leaveCourse': 'Discard unsaved course changes?',
   'trainingCenter.leaveSettings': 'Discard unsaved certificate settings?',
-  'trainingCenter.outlineConflict':
-    'Someone else updated the video list. Reload it before making further changes.',
+  'trainingCenter.outlineConflict': 'Someone else updated the video list. Reload it before making further changes.',
   'trainingCenter.reloadVideos': 'Reload',
-  'trainingCenter.outlineFailed':
-    'The video list could not be saved. Your changes are still here. Try again.',
+  'trainingCenter.outlineFailed': 'The video list could not be saved. Your changes are still here. Try again.',
 } as const

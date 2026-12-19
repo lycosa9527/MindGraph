@@ -27,6 +27,7 @@ try:
 except ImportError:
     TokenUsage = None
 
+from services.admin.org_public_subdomain import public_subdomain_list_field
 from services.auth.org_mindmate_avatar_cos import mindmate_avatar_url_for_client
 from services.utils.error_types import DATABASE_ERRORS
 from utils.auth.admin_panel_permissions import CAP_TAB_INVITES_VIEW
@@ -125,6 +126,7 @@ async def _list_invite_organizations(
                 "code": org.code,
                 "name": org.name,
                 "display_name": getattr(org, "display_name", None),
+                **public_subdomain_list_field(org),
                 "invitation_code": invite_raw or "",
                 "user_count": user_count,
                 "manager_count": manager_count,

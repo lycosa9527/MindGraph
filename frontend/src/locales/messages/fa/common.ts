@@ -7,15 +7,13 @@ export default {
   'app.aiDisclaimer': 'محتوا توسط هوش مصنوعی تولید شده است، لطفا با دقت بررسی کنید',
   'app.brandName': 'Mind Platform',
   'app.guestMainLoginPrompt': 'برای استفاده از این قسمت وارد شوید',
-  'app.browserLocale.body':
-    'مشخص شد که زبان مرورگر {name} است. آیا می خواهید رابط کاربری را به زبان مربوطه تغییر دهید؟',
+  'app.browserLocale.body': 'مشخص شد که زبان مرورگر {name} است. آیا می خواهید رابط کاربری را به زبان مربوطه تغییر دهید؟',
   'app.browserLocale.dontAsk': 'دوباره درخواست نکن',
   'app.browserLocale.keepChinese': 'چینی نگه دار',
   'app.browserLocale.switch': 'سوئیچ',
   'app.browserLocale.title': 'تغییر زبان رابط؟',
   'app.testServer.badge': 'TEST',
-  'app.testServer.body':
-    'روی به شما یادآوری می کند که در حال دسترسی به سرور تست هستید. این سایت اغلب برای آزمایش آفلاین خواهد بود. لطفا جهت استفاده رسمی به محیط تولید مراجعه نمایید.',
+  'app.testServer.body': 'روی به شما یادآوری می کند که در حال دسترسی به سرور تست هستید. این سایت اغلب برای آزمایش آفلاین خواهد بود. لطفا جهت استفاده رسمی به محیط تولید مراجعه نمایید.',
   'app.testServer.confirm': 'به استفاده از سایت آزمون ادامه دهید',
   'app.testServer.jump': 'به محیط رسمی بروید',
   'app.testServer.productionHost': 'www.mindspringedu.com',
@@ -23,8 +21,7 @@ export default {
   'app.testServer.watermark': 'محیط تست',
   'app.schoolExpired.acknowledge': 'می دانست',
   'app.schoolExpired.badge': 'منقضی شده است',
-  'app.schoolExpired.body':
-    'مهلت تولید مدرسه به پایان رسیده است. معلمان و مدیران مدارس قفل شده اند. برای تمدید، لطفا با مدیر پلت فرم تماس بگیرید.',
+  'app.schoolExpired.body': 'مهلت تولید مدرسه به پایان رسیده است. معلمان و مدیران مدارس قفل شده اند. برای تمدید، لطفا با مدیر پلت فرم تماس بگیرید.',
   'app.schoolExpired.env': 'اشتراک',
   'app.schoolExpired.host': '{school} · تاریخ انقضا {date}',
   'app.schoolExpired.signOut': 'از سیستم خارج شوید',
@@ -76,13 +73,11 @@ export default {
   'diagramTemplate.allModelsFailed': 'همه مدل‌ها ناموفق بودند، لطفاً دوباره امتحان کنید',
   'diagramTemplate.generated': 'نمودار تولید شده ({model})',
   'diagramTemplate.generationFailed': 'ایچاد موفق نشد',
-  'diagramTemplate.promptTooLong':
-    'طول اعلان خیلی زیاد است ({length} کاراکتر). حداکثر تعداد کاراکتر {max} است.',
+  'diagramTemplate.promptTooLong': 'طول اعلان خیلی زیاد است ({length} کاراکتر). حداکثر تعداد کاراکتر {max} است.',
   'diagramTemplates.brace_map': '【موضوع】 را با یک نقشه کروشه ای تجزیه کنید.',
   'diagramTemplates.bridge_map': 'یک نقشه پل برای رابطه 【رابطه】 رسم کنید.',
   'diagramTemplates.bubble_map': 'از یک نقشه حبابی برای توصیف 【موضوع】 استفاده کنید.',
-  'diagramTemplates.circle_map':
-    'از یک نقشه دایره‌ای برای طوفان فکری پیرامون 【موضوع】 استفاده کنید.',
+  'diagramTemplates.circle_map': 'از یک نقشه دایره‌ای برای طوفان فکری پیرامون 【موضوع】 استفاده کنید.',
   'diagramTemplates.double_bubble_map': '【موردA】 و 【موردB】 را با هم مقایسه کنید.',
   'diagramTemplates.flow_map': 'مراحل 【فرآیند】 را شرح دهید.',
   'diagramTemplates.mindmap': 'یک نقشه ذهنی با محوریت 【موضوع】 ایجاد کنید.',
@@ -91,6 +86,7 @@ export default {
   'meta.pageTitle.admin': 'مدیر',
   'meta.pageTitle.auth': 'ورود',
   'meta.pageTitle.canvas': 'بوم',
+  'meta.pageTitle.diagramShare': 'Open share',
   'meta.pageTitle.training': 'آموزش مبتنی بر مدرسه',
   'meta.pageTitle.dashboardLogin': 'ورود به پنل کاربری',
   'meta.pageTitle.default': 'Mind Platform',
@@ -109,10 +105,8 @@ export default {
   'meta.pageTitle.mindmate': 'MindMate',
   'meta.pageTitle.kitty': 't0',
   'meta.pageTitle.orgs': 'مدیریت سازمانی',
-  'canvas.kittyMobileIndicatorHint':
-    'یک جلسه تلفنی Kitty (میکروفون فعال است) به این نمودار لینک شده است. از تلفن خود برای صحبت با Kitty استفاده کنید.',
-  'canvas.kittyMobileIndicatorAria':
-    'وضعیت: موبایل Kitty به این بوم MindGraph متصل است. از طریق تلفن خود با آن تعامل داشته باشید.',
+  'canvas.kittyMobileIndicatorHint': 'یک جلسه تلفنی Kitty (میکروفون فعال است) به این نمودار لینک شده است. از تلفن خود برای صحبت با Kitty استفاده کنید.',
+  'canvas.kittyMobileIndicatorAria': 'وضعیت: موبایل Kitty به این بوم MindGraph متصل است. از طریق تلفن خود با آن تعامل داشته باشید.',
   'canvas.kittyMobileIndicatorTitle': 'موبایل Kitty',
   'canvas.kittyMobileIndicatorListening': 'تلفن در حال گوش دادن است',
   'canvas.kittyMobileIndicatorSpeaking': 'تلفن در حال پاسخگویی است',
@@ -178,10 +172,8 @@ export default {
   'mobile.kittyKeyboardToggle': 'متن ورودي',
   'mobile.kittyEnd': 'پایان',
   'mobile.kittyWelcomeLine': 'ایده‌هایتان را به اشتراک بگذارید',
-  'mobile.kittyWelcomeSub':
-    'با صدا یا تایپ بپرسید. یک نمودار ذخیره شده را روی تلفن یا رایانه خود باز کنید تا Kitty با MindGraph همگام بماند.',
-  'mobile.kittyNeedsDesktopOwner':
-    'برای اعمال ویرایش‌ها، این نمودار را روی دسکتاپ MindGraph باز کنید. تلفن Kitty تا زمانی که بوم متصل شود، همچنان می‌تواند چت کند.',
+  'mobile.kittyWelcomeSub': 'با صدا یا تایپ بپرسید. یک نمودار ذخیره شده را روی تلفن یا رایانه خود باز کنید تا Kitty با MindGraph همگام بماند.',
+  'mobile.kittyNeedsDesktopOwner': 'برای اعمال ویرایش‌ها، این نمودار را روی دسکتاپ MindGraph باز کنید. تلفن Kitty تا زمانی که بوم متصل شود، همچنان می‌تواند چت کند.',
   'mobile.kittyConnecting': 'در حال اتصال...',
   'mobile.kittyInputPlaceholder': 'پیامی را  بنویسید',
   'mobile.kittySend': 'ارسال کنید',
@@ -192,10 +184,8 @@ export default {
   'mobile.kittyDiagramUpdated': 'نمودار به‌روزرسانی شد',
   'mobile.kittyConnectFailed': 'اتصال برقرار نشد. شبکه خود را بررسی کنید و دوباره امتحان کنید.',
   'mobile.kittyDisconnected': 'اتصال صوتی قطع شد. در حال اتصال مجدد...',
-  'mobile.kittyEnableServerHint':
-    'فایل server.env را با استفاده از FEATURE_KITTY_AGENT=True فعال کنید و API را مجدداً راه‌اندازی کنید.',
-  'mobile.kittyServerDisabledBanner':
-    'Kitty صدا در این محیط غیرفعال است. FEATURE_KITTY_AGENT را در فایل .env سرور فعال کرده و آن را مجدداً راه‌اندازی کنید.',
+  'mobile.kittyEnableServerHint': 'فایل server.env را با استفاده از FEATURE_KITTY_AGENT=True فعال کنید و API را مجدداً راه‌اندازی کنید.',
+  'mobile.kittyServerDisabledBanner': 'Kitty صدا در این محیط غیرفعال است. FEATURE_KITTY_AGENT را در فایل .env سرور فعال کرده و آن را مجدداً راه‌اندازی کنید.',
   'mobile.kittyDiagramPickerTitle': 'نمودار را انتخاب کنید',
   'mobile.kittyDiagramPickerLoading': 'در حال بارگیری…',
   'mobile.kittyDiagramPickerEmpty': 'نمودارهای ذخیره شده وجود ندارد',
@@ -208,10 +198,8 @@ export default {
   'mobile.kittyNewMindmapDesktopFailed': 'نقشه ذهنی ذخیره شد، اما دسکتاپ قابل اطلاع‌رسانی نبود.',
   'mobile.kittyDiagramPinned': 'سنجاق شده',
   'mobile.kittyDiagramPickFailed': 'نتوانستم آن نمودار را بارگیری کنم. بعداً دوباره امتحان کنید.',
-  'mobile.kittyEphemeralScopePinned':
-    'استفاده از یک جلسه موقت - یک نمودار ذخیره شده را برای همگام سازی با دسکتاپ انتخاب یا ایجاد کنید.',
-  'mobile.kittyEphemeralScopeDegraded':
-    'ممکن است جفت‌سازی دسکتاپ از همگام‌سازی خارج شده باشد. برای اتصال مجدد، یک نمودار ذخیره شده را باز کنید.',
+  'mobile.kittyEphemeralScopePinned': 'استفاده از یک جلسه موقت - یک نمودار ذخیره شده را برای همگام سازی با دسکتاپ انتخاب یا ایجاد کنید.',
+  'mobile.kittyEphemeralScopeDegraded': 'ممکن است جفت‌سازی دسکتاپ از همگام‌سازی خارج شده باشد. برای اتصال مجدد، یک نمودار ذخیره شده را باز کنید.',
   'mobile.kittyDesktopJumpFailed': 'نمودار تغییر کرد، اما دسکتاپ قابل اطلاع‌رسانی نبود.',
   'mobile.kittyDiagramSelected': 'نمودار انتخاب شد؛ دسکتاپ آن را باز خواهد کرد.',
   'mobile.kittyCurrentDiagramLabel': 'نمودار & جاری‌',
@@ -220,28 +208,22 @@ export default {
   'mobile.kittyHubSourceLive': 'هاب: زنده',
   'mobile.kittyHubSourceLibrary': 'مرکز: کتابخانه',
   'mobile.kittyHubSourceEmpty': 'هاب: خالی',
-  'mobile.kittyMicPttTitle':
-    'برای صحبت نگه دارید؛ برای ارسال رها کنید. وقتی در فیلدی تایپ نمی‌کنید، فاصله را نگه دارید.',
-  'mobile.kittyMicPttAria':
-    'برای صحبت کردن نگه دارید: برای صحبت کردن میکروفون را فشار داده و نگه دارید، برای ارسال رها کنید. وقتی در فیلد پیام تایپ نمی‌کنید، فاصله را نگه دارید.',
+  'mobile.kittyMicPttTitle': 'برای صحبت نگه دارید؛ برای ارسال رها کنید. وقتی در فیلدی تایپ نمی‌کنید، فاصله را نگه دارید.',
+  'mobile.kittyMicPttAria': 'برای صحبت کردن نگه دارید: برای صحبت کردن میکروفون را فشار داده و نگه دارید، برای ارسال رها کنید. وقتی در فیلد پیام تایپ نمی‌کنید، فاصله را نگه دارید.',
   'mobile.kittyHoldToSpeak': ' گفتن',
   'mobile.kittyReleaseToSend': 'برای ارسال، رها کنید',
   'mobile.kittyListenManual': 'نگه دارید و بگویید',
   'mobile.kittyListenAuto': 'گوش دادن خودکار',
-  'mobile.kittyListenAutoHint':
-    'نیمه دوبلکس: میکروفون فقط هنگام گوش دادن روشن است و وقتی کیتی در حال صحبت کردن است خاموش است.',
+  'mobile.kittyListenAutoHint': 'نیمه دوبلکس: میکروفون فقط هنگام گوش دادن روشن است و وقتی کیتی در حال صحبت کردن است خاموش است.',
   'mobile.kittyListenModeToggle': 'گوش دادن خودکار را تغییر دهید',
   'mobile.kittyListening': 'گوش دادن',
   'mobile.kittySpeaking': 'در حال پاسخ دادن',
   'mobile.kittyThinking': 'فکر کردن',
   'mobile.kittyTapToListen': 'برای شروع گوش دادن کلیک کنید',
   'mobile.kittyTapToStopListen': 'برای توقف کلیک کنید',
-  'mobile.kittyMicInsecure':
-    'صفحه فعلی یک اتصال امن (HTTPS) نیست و میکروفون خاموش است. لطفا به جای آن از صفحه کلید استفاده کنید.',
-  'mobile.kittyMicToggleTitle':
-    'برای صحبت نگه دارید؛ برای ارسال رها کنید. وقتی در فیلدی تایپ نمی‌کنید، فاصله را نگه دارید.',
-  'mobile.kittyMicToggleAria':
-    'برای صحبت کردن نگه دارید: برای صحبت کردن، میکروفون را فشار داده و نگه دارید، برای توقف، آن را رها کنید.',
+  'mobile.kittyMicInsecure': 'صفحه فعلی یک اتصال امن (HTTPS) نیست و میکروفون خاموش است. لطفا به جای آن از صفحه کلید استفاده کنید.',
+  'mobile.kittyMicToggleTitle': 'برای صحبت نگه دارید؛ برای ارسال رها کنید. وقتی در فیلدی تایپ نمی‌کنید، فاصله را نگه دارید.',
+  'mobile.kittyMicToggleAria': 'برای صحبت کردن نگه دارید: برای صحبت کردن، میکروفون را فشار داده و نگه دارید، برای توقف، آن را رها کنید.',
   'mobile.kittyClickWheelAria': 'برای انتخاب یک گره، انگشت خود را بکشید یا لمس کنید',
   'mobile.kittyClickWheelHint': 'کشیدن یا ضربه زدن روی تراشه‌ها: شاخه → فرزندان',
   'mobile.kittyClickWheelEmptyLabel': 'گره بدون عنوان',
@@ -251,27 +233,20 @@ export default {
   'mobile.kittyClickWheelNext': 'گره بعدی',
   'mobile.kittyClickWheelSelect': 'گره فعلی را انتخاب کنید',
   'mobile.kittyLlmRowAria': 'مدل هوش مصنوعی را انتخاب کنید',
-  'mobile.kittyPhotoNeedsDiagram':
-    'ابتدا یک نمودار ذخیره شده را باز یا انتخاب کنید، سپس برای استخراج متن، عکس بگیرید.',
+  'mobile.kittyPhotoNeedsDiagram': 'ابتدا یک نمودار ذخیره شده را باز یا انتخاب کنید، سپس برای استخراج متن، عکس بگیرید.',
   'mobile.kittyPhotoInvalidType': 'لطفاً یک تصویر JPG، PNG یا WebP انتخاب کنید.',
   'mobile.kittyPhotoTooLarge': 'تصویر خیلی بزرگ است، حداکثر 10 مگابایت.',
   'mobile.kittyPhotoProgressDetecting': 'پردازش عکس…',
   'mobile.kittyPhotoUserBubble': '📷 عکس',
   'mobile.kittyPhotoUntitledMap': 'نقشه ذهنی',
-  'mobile.kittyPhotoHanddrawnReply':
-    'نقشه ذهنی دست‌کش «{topic}» شناسایی شد. بر روی بوم بازسازی شد، طرح کلی ساختار در خلاصه سند ذخیره شد.',
-  'mobile.kittyPhotoHanddrawnLocalReply':
-    'یک نقشه ذهنی با دست کشیده شده با نام &quot;{topic}&quot; شناسایی شد. در اینجا بازسازی شد؛ طرح کلی در خلاصه سند ذخیره شد. همگام‌سازی کتابخانه کامل نشد - اگر بوم کهنه به نظر می‌رسد، نمودار را دوباره باز کنید.',
-  'mobile.kittyPhotoOcrReply':
-    'متن تصویر شناسایی شده:\n{excerpt}\n\nمتن کامل در خلاصه سند ذخیره شده است.',
+  'mobile.kittyPhotoHanddrawnReply': 'نقشه ذهنی دست‌کش «{topic}» شناسایی شد. بر روی بوم بازسازی شد، طرح کلی ساختار در خلاصه سند ذخیره شد.',
+  'mobile.kittyPhotoHanddrawnLocalReply': 'یک نقشه ذهنی با دست کشیده شده با نام &quot;{topic}&quot; شناسایی شد. در اینجا بازسازی شد؛ طرح کلی در خلاصه سند ذخیره شد. همگام‌سازی کتابخانه کامل نشد - اگر بوم کهنه به نظر می‌رسد، نمودار را دوباره باز کنید.',
+  'mobile.kittyPhotoOcrReply': 'متن تصویر شناسایی شده:\n{excerpt}\n\nمتن کامل در خلاصه سند ذخیره شده است.',
   'mobile.kittyPhotoUploadFailed': 'عکس رو نتونستم آپلود کنم.',
-  'mobile.kittyPickDiagramToEdit':
-    'ابتدا نمودار ذخیره شده را باز یا انتخاب کنید، سپس برای صحبت کردن نگه دارید یا برای ویرایش تایپ کنید.',
-  'mobile.kittyHubSyncFailed':
-    'همگام‌سازی نمودار با Kitty امکان‌پذیر نیست. اتصال خود را بررسی کرده و دوباره امتحان کنید.',
+  'mobile.kittyPickDiagramToEdit': 'ابتدا نمودار ذخیره شده را باز یا انتخاب کنید، سپس برای صحبت کردن نگه دارید یا برای ویرایش تایپ کنید.',
+  'mobile.kittyHubSyncFailed': 'همگام‌سازی نمودار با Kitty امکان‌پذیر نیست. اتصال خود را بررسی کرده و دوباره امتحان کنید.',
   'mobile.kittyDesktopDiagramFollowed': 'به نمودار باز شده روی دسکتاپ تغییر وضعیت داد',
-  'mobile.kittyScopeDivergence':
-    'دسکتاپ نمودار متفاوتی را باز کرد. نحوه همگام‌سازی را انتخاب کنید:',
+  'mobile.kittyScopeDivergence': 'دسکتاپ نمودار متفاوتی را باز کرد. نحوه همگام‌سازی را انتخاب کنید:',
   'mobile.kittyScopeFollowDesktop': 'نمودار دسکتاپ را دنبال کنید',
   'mobile.kittyScopeOpenOnDesktop': 'نمودار تلفن را روی دسک تاپ باز کنید',
   'mobile.kittyScopeKeepSplitAction': 'جدا نگه دارید',
@@ -282,31 +257,23 @@ export default {
   'browserPlugin.back': 'بازگشت',
   'browserPlugin.heroMark': 'مت',
   'browserPlugin.heroTitle': 'افزونه مرورگر',
-  'browserPlugin.heroBody':
-    'صفحه وب مورد نظر خود را در یک نقشه ذهنی جمع آوری کنید و با این صفحه از MindMate بپرسید. همچنین می توانید اسناد را از وب سایت های آموزشی استخراج کنید.',
+  'browserPlugin.heroBody': 'صفحه وب مورد نظر خود را در یک نقشه ذهنی جمع آوری کنید و با این صفحه از MindMate بپرسید. همچنین می توانید اسناد را از وب سایت های آموزشی استخراج کنید.',
   'browserPlugin.downloadChrome': 'مرورگر کروم',
   'browserPlugin.downloadEdge': 'مرورگر اج',
   'browserPlugin.entryTitle': 'از یک صفحه وب گرفته تا نقشه ها، مکالمات و اسناد',
-  'browserPlugin.entryBody':
-    'در کروم یا اج نصب شده است. صفحه را باز کنید و روی نماد برنامه افزودنی کلیک کنید.',
+  'browserPlugin.entryBody': 'در کروم یا اج نصب شده است. صفحه را باز کنید و روی نماد برنامه افزودنی کلیک کنید.',
   'browserPlugin.cardMapTitle': 'ایجاد نقشه های ذهنی',
-  'browserPlugin.cardMapBody':
-    'صفحه فعلی یا متنی را که انتخاب کرده اید بخوانید و نقشه PNG را دانلود کنید.',
+  'browserPlugin.cardMapBody': 'صفحه فعلی یا متنی را که انتخاب کرده اید بخوانید و نقشه PNG را دانلود کنید.',
   'browserPlugin.cardChatTitle': 'با یک صفحه وب سوال بپرسید',
-  'browserPlugin.cardChatBody':
-    'خط اول یک مکالمه جدید را می توان به صفحه وب فعلی پیوست و در مورد مقاله ها یا نمونه های درس سؤال کرد.',
+  'browserPlugin.cardChatBody': 'خط اول یک مکالمه جدید را می توان به صفحه وب فعلی پیوست و در مورد مقاله ها یا نمونه های درس سؤال کرد.',
   'browserPlugin.cardDocTitle': 'استخراج مدارک آموزشی',
-  'browserPlugin.cardDocBody':
-    'اسناد را در دستگاه محلی خود در CNKI، پلتفرم ملی آموزش هوشمند، کتابخانه بایدو و سایر سایت‌ها ذخیره کنید.',
+  'browserPlugin.cardDocBody': 'اسناد را در دستگاه محلی خود در CNKI، پلتفرم ملی آموزش هوشمند، کتابخانه بایدو و سایر سایت‌ها ذخیره کنید.',
   'browserPlugin.mapTitle': 'با یک کلیک صفحات وب را به نقشه های قابل ویرایش تبدیل کنید',
-  'browserPlugin.mapBody':
-    'از نوار ابزار، منوی راست کلیک یا کلیدهای میانبر شروع کنید. وقتی هیچ متنی انتخاب نمی شود، متن اصلی تا حد امکان گرفته می شود.',
+  'browserPlugin.mapBody': 'از نوار ابزار، منوی راست کلیک یا کلیدهای میانبر شروع کنید. وقتی هیچ متنی انتخاب نمی شود، متن اصلی تا حد امکان گرفته می شود.',
   'browserPlugin.chatTitle': 'سوالات خود را در این صفحه بپرسید',
-  'browserPlugin.chatBody':
-    'شامل محتوای فعلی صفحه وب را علامت بزنید. نمونه‌های دوره‌ای از پلتفرم ملی آموزش هوشمند، متنی را از برنامه آموزشی و طراحی آموزشی ترکیب می‌کند.',
+  'browserPlugin.chatBody': 'شامل محتوای فعلی صفحه وب را علامت بزنید. نمونه‌های دوره‌ای از پلتفرم ملی آموزش هوشمند، متنی را از برنامه آموزشی و طراحی آموزشی ترکیب می‌کند.',
   'browserPlugin.docTitle': 'اسناد را مستقیماً از وب سایت آموزش دریافت کنید',
-  'browserPlugin.docBody':
-    'صفحات خواندن CNKI، نمونه های درس آموزش هوشمند و صفحات کتابخانه را شناسایی کنید و PDF یا متن را به صورت محلی ذخیره کنید.',
+  'browserPlugin.docBody': 'صفحات خواندن CNKI، نمونه های درس آموزش هوشمند و صفحات کتابخانه را شناسایی کنید و PDF یا متن را به صورت محلی ذخیره کنید.',
   'meta.pageTitle.publicDashboard': 'مرکز داده ملی MG',
   'meta.pageTitle.schoolDashboard': 'پیشخوان مدرسه',
   'meta.pageTitle.smartResponse': 'پاسخ هوشمند',
@@ -342,8 +309,7 @@ export default {
   'settings.language.canvasInputLaptop': 'دفترچه یادداشت',
   'settings.language.canvasInputMobile': 'تلفن همراه',
   'settings.language.canvasInputBoard': 'وایت برد الکترونیکی',
-  'settings.language.canvasInputHint':
-    'در این دستگاه صرفه جویی کنید. از صفحه کلید و چرخ ماوس برای بزرگنمایی استفاده کنید، برای حذف به چپ و راست بکشید و برای اضافه کردن گره های هم سطح آن را به سمت بالا و پایین بکشید. انتخاب نوت بوک با یک انگشت و حرکت دو انگشتی. با یک انگشت روی تلفن همراه بکشید و حرکت دهید. از دو انگشت برای حرکت روی وایت برد الکترونیکی استفاده کنید، برای حذف به چپ و راست بکشید، برای اضافه کردن گره‌های هم سطح به بالا و پایین بکشید و دکمه شاخه را بزرگ کنید.',
+  'settings.language.canvasInputHint': 'در این دستگاه صرفه جویی کنید. از صفحه کلید و چرخ ماوس برای بزرگنمایی استفاده کنید، برای حذف به چپ و راست بکشید و برای اضافه کردن گره های هم سطح آن را به سمت بالا و پایین بکشید. انتخاب نوت بوک با یک انگشت و حرکت دو انگشتی. با یک انگشت روی تلفن همراه بکشید و حرکت دهید. از دو انگشت برای حرکت روی وایت برد الکترونیکی استفاده کنید، برای حذف به چپ و راست بکشید، برای اضافه کردن گره‌های هم سطح به بالا و پایین بکشید و دکمه شاخه را بزرگ کنید.',
   'settings.language.bilingualUi': 'رابط دو زبانه',
   'settings.language.bilingualUiOff': 'بسته شدن',
   'settings.language.bilingualUiOn': 'روشن کن',
@@ -357,15 +323,13 @@ export default {
   'settings.tabs.knowledge': 'پایگاه دانش شخصی',
   'settings.knowledge.testing': 'تحت آزمایش',
   'settings.tabs.aria': 'دسته بندی را تنظیم کنید',
-  'settings.models.hint':
-    'Paste your own API URL, key, and model name. After you save, canvas, image reading, and other text AI use this channel ahead of the school and the platform. Knowledge, file reading, and live voice stay on the platform.',
+  'settings.models.hint': 'Paste your own API URL, key, and model name. After you save, canvas, image reading, and other text AI use this channel ahead of the school and the platform. Knowledge, file reading, and live voice stay on the platform.',
   'settings.models.open': 'Set a custom model',
   'settings.models.loading': 'Loading model settings',
   'settings.models.loadFail': 'Could not load model settings',
   'settings.models.provider': 'Model platform',
   'settings.models.usePlatform': 'Use MindGraph platform settings',
-  'settings.models.platformKept':
-    'Saved URL, key, and model stay on this account. Switch back to keep using them.',
+  'settings.models.platformKept': 'Saved URL, key, and model stay on this account. Switch back to keep using them.',
   'settings.models.protocol': 'Protocol',
   'settings.models.protocolChat': 'Chat Completions',
   'settings.models.protocolResponses': 'Responses',
@@ -411,19 +375,16 @@ export default {
   'settings.models.probeOk': 'Model channel connected.',
   'settings.models.probeFail': 'Connection failed. Check the URL, key, and model name.',
   'settings.models.keyWhitespace': 'The key cannot contain spaces',
-  'settings.models.keyTooShort':
-    'The key looks incomplete. Check that a character was not left off',
+  'settings.models.keyTooShort': 'The key looks incomplete. Check that a character was not left off',
   'settings.models.keyShapeSk': 'This key starts with sk-. Copy the whole value from the console',
   'settings.models.keyShapeZhipu': 'A Zhipu key is two parts, ID.secret. Copy the whole value',
-  'settings.models.keyShapeVolcengine':
-    'The Doubao key looks incomplete. Copy it again from the Ark console',
+  'settings.models.keyShapeVolcengine': 'The Doubao key looks incomplete. Copy it again from the Ark console',
   'settings.models.keyShapeGemini': 'A Gemini key starts with AIza. Copy the whole value',
   'settings.models.keyShapeAnthropic': 'An Anthropic key starts with sk-ant-. Copy the whole value',
   'settings.models.urlInvalid': 'The API address must start with http:// or https://',
   'settings.models.modelInvalid': 'The model name looks incomplete',
   'settings.models.errInvalidKey': 'The key was rejected. Copy it again from the platform console',
-  'settings.models.errQuota':
-    'The account balance or quota is used up. Check billing on the platform',
+  'settings.models.errQuota': 'The account balance or quota is used up. Check billing on the platform',
   'settings.models.errModel': 'That model does not exist, or this account has not enabled it',
   'settings.models.errRate': 'Too many requests. Wait a moment and try again',
   'settings.models.errBadRequest': 'The address, protocol, or parameters were rejected',
@@ -436,14 +397,11 @@ export default {
   'settings.knowledge.uploadsTitle': 'آپلود من',
   'settings.knowledge.uploadsHint': 'PDF، Word، متن و تصاویر برای بازیابی وارد MindChunk می شوند.',
   'settings.knowledge.drop': 'روی فایل ها کلیک کنید یا بکشید',
-  'settings.knowledge.formats':
-    'PDF, DOCX, TXT, MD, JPG, PNG. 10MB each, up to 10 files in a folder.',
+  'settings.knowledge.formats': 'PDF, DOCX, TXT, MD, JPG, PNG. 10MB each, up to 10 files in a folder.',
   'settings.knowledge.empty': 'هنوز هیچ داده ای آپلود نشده است',
   'settings.knowledge.loading': 'خواندن داده ها',
-  'settings.knowledge.panelHint':
-    'یک پوشه را انتخاب کنید و اسناد را برای پردازش برای فعال کردن پایگاه دانش شخصی آپلود کنید.',
-  'settings.knowledge.chooseOne':
-    'اتصال به Tencent IMA پایگاه دانش شخصی را می بندد و شما فقط می توانید یکی از این دو را انتخاب کنید.',
+  'settings.knowledge.panelHint': 'یک پوشه را انتخاب کنید و اسناد را برای پردازش برای فعال کردن پایگاه دانش شخصی آپلود کنید.',
+  'settings.knowledge.chooseOne': 'اتصال به Tencent IMA پایگاه دانش شخصی را می بندد و شما فقط می توانید یکی از این دو را انتخاب کنید.',
   'settings.knowledge.defaultPackage': 'پایگاه دانش پیش فرض',
   'settings.knowledge.defaultBadge': 'پیش فرض',
   'settings.knowledge.rename': 'تغییر نام دهید',
@@ -459,22 +417,18 @@ export default {
   'settings.knowledge.folderName': 'پایگاه دانش {n}',
   'settings.knowledge.folderLimit': 'حداکثر 3 پوشه',
   'settings.knowledge.folderFull': 'این پوشه قبلاً 10 فایل دارد',
-  'settings.knowledge.packageFull':
-    'بسته دیتا پر است. لطفاً قبل از آپلود به صفحه پایگاه دانش بروید تا آن را مرتب کنید.',
+  'settings.knowledge.packageFull': 'بسته دیتا پر است. لطفاً قبل از آپلود به صفحه پایگاه دانش بروید تا آن را مرتب کنید.',
   'settings.knowledge.delete': 'حذف کنید',
   'settings.knowledge.imaButton': 'TencentIMA',
   'settings.knowledge.imaTitle': 'تنسنت امام',
-  'settings.knowledge.imaHint':
-    'Connect a Tencent IMA knowledge base so retrieval can use it alongside your uploads.',
+  'settings.knowledge.imaHint': 'Connect a Tencent IMA knowledge base so retrieval can use it alongside your uploads.',
   'settings.knowledge.imaClientId': 'شناسه مشتری',
   'settings.knowledge.imaApiKey': 'کلید API',
   'settings.knowledge.imaConnect': 'اتصال',
   'settings.knowledge.imaOpen': 'ایما را باز کن',
   'settings.knowledge.imaNeedBoth': 'لطفا شناسه مشتری و کلید API را وارد کنید',
-  'settings.knowledge.imaHeld':
-    'The key stays in this window only. MindChunk retrieval does not read IMA yet.',
-  'settings.knowledge.imaUseKnowledge':
-    'پایگاه دانش شخصی به سوئیچ شده است و Tencent IMA قطع شده است. شما فقط می توانید یکی از این دو را انتخاب کنید.',
+  'settings.knowledge.imaHeld': 'The key stays in this window only. MindChunk retrieval does not read IMA yet.',
+  'settings.knowledge.imaUseKnowledge': 'پایگاه دانش شخصی به سوئیچ شده است و Tencent IMA قطع شده است. شما فقط می توانید یکی از این دو را انتخاب کنید.',
   'settings.knowledge.process.empty': 'هنوز فایلی وجود ندارد',
   'settings.knowledge.process.pending': 'در انتظار پردازش',
   'settings.knowledge.process.queued': 'در صف',
@@ -492,39 +446,28 @@ export default {
   'settings.version.chinese': 'حالت حرفه‌ای',
   'settings.version.international': 'حالت ساده‌شده',
   'landing.international.subtitle': 'قدرتمندترین نرم‌افزار نمودار فکری هوش مصنوعی در جهان',
-  'landing.international.promptPlaceholder':
-    'یک موضوع و نوع نمودار را شرح دهید - مثلاً «استفاده از نقشه جریان برای مراحل آزمایش چگالی» ...',
+  'landing.international.promptPlaceholder': 'یک موضوع و نوع نمودار را شرح دهید - مثلاً «استفاده از نقشه جریان برای مراحل آزمایش چگالی» ...',
   'landing.international.examplesTitle': 'الهام توصیه شده',
   'landing.international.example1': 'یک نقشه ذهنی در مورد فتوسنتز ایجاد کنید',
-  'landing.international.example2':
-    'با استفاده از نقشه درختی، مهره‌داران را به چهار دسته تقسیم کنید: ماهی‌ها، دوزیستان، خزندگان، پستانداران',
-  'landing.international.example3':
-    'استفاده از نقشه جریان برای آزمایشگاه چگالی: اندازه‌گیری جرم، اندازه‌گیری حجم، محاسبه، ثبت نتایج',
-  'landing.international.example4':
-    'برای مقایسه سلول‌های گیاهی و جانوری از نقشه حبابی دوگانه استفاده کنید',
-  'landing.international.example5':
-    'از نگاشت بریس برای تجزیه معادلات درجه دوم استفاده کنید: فرم استاندارد، متمایزکننده، فرمول درجه دوم، نمودار و ریشه‌ها',
-  'landing.international.example6':
-    'یک نقشه حبابی ایجاد کنید که ایده‌های کلیدی در سه قانون حرکت نیوتن را شرح دهد.',
+  'landing.international.example2': 'با استفاده از نقشه درختی، مهره‌داران را به چهار دسته تقسیم کنید: ماهی‌ها، دوزیستان، خزندگان، پستانداران',
+  'landing.international.example3': 'استفاده از نقشه جریان برای آزمایشگاه چگالی: اندازه‌گیری جرم، اندازه‌گیری حجم، محاسبه، ثبت نتایج',
+  'landing.international.example4': 'برای مقایسه سلول‌های گیاهی و جانوری از نقشه حبابی دوگانه استفاده کنید',
+  'landing.international.example5': 'از نگاشت بریس برای تجزیه معادلات درجه دوم استفاده کنید: فرم استاندارد، متمایزکننده، فرمول درجه دوم، نمودار و ریشه‌ها',
+  'landing.international.example6': 'یک نقشه حبابی ایجاد کنید که ایده‌های کلیدی در سه قانون حرکت نیوتن را شرح دهد.',
   'landing.international.phaseRequestSent': 'درخواست فرستاده شد',
   'landing.international.phaseServerReceived': 'سرور درخواست شما را دریافت کرد',
   'landing.international.phaseGenerating': 'در حال تولید نمودار شما…',
   'landing.international.phasePleaseWait': 'لطفا صبر کنید — هوش مصنوعی در حال نوشتن محتوا است',
-  'landing.international.generatingWithTopic':
-    'موضوع: {topic}. در حال تولید {diagramType} — لطفا صبر کنید.',
+  'landing.international.generatingWithTopic': 'موضوع: {topic}. در حال تولید {diagramType} — لطفا صبر کنید.',
   'landing.international.topicUnknown': 'موضوع شما',
   'landing.international.diagramTypePending': 'نمودار',
-  'landing.international.errorRateLimit':
-    'تعداد درخواست‌ها خیلی زیاد است. لطفاً کمی صبر کنید و دوباره امتحان کنید.',
+  'landing.international.errorRateLimit': 'تعداد درخواست‌ها خیلی زیاد است. لطفاً کمی صبر کنید و دوباره امتحان کنید.',
   'landing.international.errorTimeout': 'زمان تولید تمام شد. لطفا دوباره امتحان کنید.',
-  'landing.international.errorContentFilter':
-    'محتوا قابل پردازش نیست. لطفاً درخواست خود را مجدداً بنویسید.',
-  'landing.international.errorValidation':
-    'نتوانستم سوال را بفهمم. سعی کنید یک موضوع و نوع نمودار اضافه کنید.',
+  'landing.international.errorContentFilter': 'محتوا قابل پردازش نیست. لطفاً درخواست خود را مجدداً بنویسید.',
+  'landing.international.errorValidation': 'نتوانستم سوال را بفهمم. سعی کنید یک موضوع و نوع نمودار اضافه کنید.',
   'landing.international.errorGeneration': 'ایجاد نمودار ناموفق بود. لطفاً دوباره امتحان کنید.',
   'landing.international.errorInternal': 'مشکلی پیش آمد. لطفاً بعداً دوباره امتحان کنید.',
-  'landing.international.errorStreamEmpty':
-    'تولید بدون نتیجه به پایان رسید. لطفاً دوباره امتحان کنید.',
+  'landing.international.errorStreamEmpty': 'تولید بدون نتیجه به پایان رسید. لطفاً دوباره امتحان کنید.',
   'landing.international.phaseCompleteNavigate': 'نمودار با موفقیت ایجاد شد — بوم نقاشی باز شد…',
   'landing.international.sectionTitle': 'هشت نقشه تفکر',
   'landing.international.advancedDiagramsTitle': 'نمودارهای پیشرفته',
@@ -541,8 +484,7 @@ export default {
   'swissGlass.hero.userSettings.line1': 'حساب ها، امنیت، زبان ها و افزونه ها را مدیریت کنید',
   'swissGlass.hero.localeHint.ribbon': 'زبان',
   'swissGlass.hero.localeHint.title': 'تغییر زبان رابط؟',
-  'swissGlass.hero.localeHint.line1':
-    'زبان مرورگر شناسایی شد. آیا می خواهید به رابط مربوطه تغییر دهید؟',
+  'swissGlass.hero.localeHint.line1': 'زبان مرورگر شناسایی شد. آیا می خواهید به رابط مربوطه تغییر دهید؟',
   'swissGlass.hero.shareExport.ribbon': 'صادرات',
   'swissGlass.hero.shareExport.title': 'صادرات مکالمه',
   'swissGlass.hero.shareExport.line1': 'پیام را بررسی کنید و آن را به عنوان تصویر صادر کنید',
@@ -550,16 +492,13 @@ export default {
   'swissGlass.hero.imagePreview.ribbon': 'پیش نمایش',
   'swissGlass.hero.imagePreview.title': 'مشاهده تصاویر',
   'swissGlass.hero.imagePreview.line1': 'برای مرور تصویر فعلی، چپ و راست را تغییر دهید',
-  'swissGlass.hero.imagePreview.hint':
-    'برای حرکت بکشید. زوم چرخ اسکرول. از چرخ اسکرول برای مرور تصاویر طولانی و از Ctrl+ چرخ اسکرول برای بزرگنمایی استفاده کنید.',
+  'swissGlass.hero.imagePreview.hint': 'برای حرکت بکشید. زوم چرخ اسکرول. از چرخ اسکرول برای مرور تصاویر طولانی و از Ctrl+ چرخ اسکرول برای بزرگنمایی استفاده کنید.',
   'swissGlass.hero.createChannel.ribbon': 'باشگاه مطالعه',
   'swissGlass.hero.createChannel.title': 'یک گروه آموزشی و پژوهشی یا نمونه درس اضافه کنید',
-  'swissGlass.hero.createChannel.line1':
-    'یک گروه آموزشی و پژوهشی در سازمان ایجاد کنید یا یک درس جدید زیر گروه اضافه کنید',
+  'swissGlass.hero.createChannel.line1': 'یک گروه آموزشی و پژوهشی در سازمان ایجاد کنید یا یک درس جدید زیر گروه اضافه کنید',
   'swissGlass.hero.channelSettings.ribbon': 'باشگاه مطالعه',
   'swissGlass.hero.channelSettings.title': 'تنظیمات کانال',
-  'swissGlass.hero.channelSettings.line1':
-    'اطلاعات نام، نمایه و قابلیت مشاهده اعضا را به‌روزرسانی کنید',
+  'swissGlass.hero.channelSettings.line1': 'اطلاعات نام، نمایه و قابلیت مشاهده اعضا را به‌روزرسانی کنید',
   'swissGlass.hero.deadline.ribbon': 'باشگاه مطالعه',
   'swissGlass.hero.deadline.title': 'مهلت تعیین کنید',
   'swissGlass.hero.deadline.line1': 'یک مهلت ارسال برای این مثال درس انتخاب کنید',
@@ -568,12 +507,10 @@ export default {
   'swissGlass.hero.topicEdit.line1': 'عنوان یا شرح موضوع را ویرایش کنید',
   'swissGlass.hero.teachingGroups.ribbon': 'باشگاه مطالعه',
   'swissGlass.hero.teachingGroups.title': 'گروه آموزشی و پژوهشی مدیریت',
-  'swissGlass.hero.teachingGroups.line1':
-    'وضعیت آرشیو گروه های آموزشی و پژوهشی و نمونه های درسی را سازماندهی کنید',
+  'swissGlass.hero.teachingGroups.line1': 'وضعیت آرشیو گروه های آموزشی و پژوهشی و نمونه های درسی را سازماندهی کنید',
   'swissGlass.hero.diagramPicker.ribbon': 'باشگاه مطالعه',
   'swissGlass.hero.diagramPicker.title': 'نماد را انتخاب کنید',
-  'swissGlass.hero.diagramPicker.line1':
-    'یکی از نمادهای تاریخچه را برای پیوست کردن به مکالمه انتخاب کنید',
+  'swissGlass.hero.diagramPicker.line1': 'یکی از نمادهای تاریخچه را برای پیوست کردن به مکالمه انتخاب کنید',
   'swissGlass.hero.newTopic.ribbon': 'باشگاه مطالعه',
   'swissGlass.hero.newTopic.title': 'جلسه جدید',
   'swissGlass.hero.newTopic.line1': 'یک موضوع جدید برای کانال فعلی شروع کنید',
@@ -588,8 +525,7 @@ export default {
   'swissGlass.hero.contactProfile.line1': 'سازمان و اطلاعات تماس طرف مقابل را مشاهده کنید',
   'swissGlass.hero.dingtalk.ribbon': 'حساب کاربری',
   'swissGlass.hero.dingtalk.title': 'اتصال DingTalk',
-  'swissGlass.hero.dingtalk.line1':
-    'از کد جفت سازی برای اتصال حساب DingTalk به کاربر فعلی استفاده کنید',
+  'swissGlass.hero.dingtalk.line1': 'از کد جفت سازی برای اتصال حساب DingTalk به کاربر فعلی استفاده کنید',
   'swissGlass.hero.watchAssign.ribbon': 'ژیینگ',
   'swissGlass.hero.watchAssign.title': 'وظایف مشاهده را تعیین کنید',
   'swissGlass.hero.watchAssign.line1': 'اشیاء را انتخاب کنید و زمان‌بندی مشاهده را تأیید کنید',
@@ -604,15 +540,13 @@ export default {
   'swissGlass.hero.teacherUsage.line1': 'مشاهده تفکیک استفاده برای معلمان و کاربران',
   'swissGlass.hero.login.ribbon': 'حساب کاربری',
   'swissGlass.hero.login.title': 'ورود به Maite Teaching and Research',
-  'swissGlass.hero.login.line1':
-    'برای ادامه، از شماره تلفن همراه، آدرس ایمیل یا حساب شخص ثالث خود استفاده کنید',
+  'swissGlass.hero.login.line1': 'برای ادامه، از شماره تلفن همراه، آدرس ایمیل یا حساب شخص ثالث خود استفاده کنید',
   'swissGlass.hero.register.ribbon': 'حساب کاربری',
   'swissGlass.hero.register.title': 'ثبت نام سریع',
   'swissGlass.hero.register.line1': 'برای تکمیل ثبت نام، کد QR را اسکن کنید یا اطلاعات را پر کنید',
   'swissGlass.hero.oauthQr.ribbon': 'حساب کاربری',
   'swissGlass.hero.oauthQr.title': 'برای ورود به سیستم کد را اسکن کنید',
-  'swissGlass.hero.oauthQr.line1':
-    'از WeChat یا DingTalk برای اسکن کد QR برای تکمیل ورود استفاده کنید',
+  'swissGlass.hero.oauthQr.line1': 'از WeChat یا DingTalk برای اسکن کد QR برای تکمیل ورود استفاده کنید',
   'swissGlass.hero.account.ribbon': 'حساب کاربری',
   'swissGlass.hero.account.title': 'اطلاعات حساب',
   'swissGlass.hero.account.line1': 'مشاهده اطلاعات، تنظیمات امنیتی و وضعیت الزام آور',
@@ -627,16 +561,13 @@ export default {
   'swissGlass.hero.phone.line1': 'تلفن همراه متصل شده را از طریق کد تأیید تغییر دهید',
   'swissGlass.hero.setPassword.ribbon': 'ایمنی',
   'swissGlass.hero.setPassword.title': 'رمز عبور را تنظیم کنید',
-  'swissGlass.hero.setPassword.line1':
-    'از کد تأیید پیامک برای تنظیم رمز ورود به حساب کاربری استفاده کنید',
+  'swissGlass.hero.setPassword.line1': 'از کد تأیید پیامک برای تنظیم رمز ورود به حساب کاربری استفاده کنید',
   'swissGlass.hero.apiToken.ribbon': 'ایمنی',
   'swissGlass.hero.apiToken.title': 'توکن API',
-  'swissGlass.hero.apiToken.line1':
-    'توکن‌های مورد استفاده برای تماس‌های رابط را مشاهده یا بچرخانید',
+  'swissGlass.hero.apiToken.line1': 'توکن‌های مورد استفاده برای تماس‌های رابط را مشاهده یا بچرخانید',
   'swissGlass.hero.loginDevices.ribbon': 'ایمنی',
   'swissGlass.hero.loginDevices.title': 'وارد دستگاه شوید',
-  'swissGlass.hero.loginDevices.line1':
-    'دستگاه های وارد شده را مشاهده کنید و سایر دستگاه ها را به صورت آفلاین وارد کنید',
+  'swissGlass.hero.loginDevices.line1': 'دستگاه های وارد شده را مشاهده کنید و سایر دستگاه ها را به صورت آفلاین وارد کنید',
   'swissGlass.hero.coins.ribbon': 'سکه فکر',
   'swissGlass.hero.coins.title': 'سکه فکر',
   'swissGlass.hero.coins.line1': 'مشاهده مانده، وظایف و سوابق کسب',
@@ -645,8 +576,7 @@ export default {
   'swissGlass.hero.logoQr.line1': 'با تلفن خود اسکن کنید تا سایت فعلی باز شود',
   'swissGlass.hero.shareSite.ribbon': 'دعوت کنید',
   'swissGlass.hero.shareSite.title': 'ثبت نام سریع',
-  'swissGlass.hero.shareSite.line1':
-    'پیوند ثبت نام یا کد QR را برای دعوت از همکاران به اشتراک بگذارید',
+  'swissGlass.hero.shareSite.line1': 'پیوند ثبت نام یا کد QR را برای دعوت از همکاران به اشتراک بگذارید',
   'swissGlass.hero.publishShowcase.ribbon': 'مورد',
   'swissGlass.hero.publishShowcase.title': 'یک مورد ارسال کنید',
   'swissGlass.hero.publishShowcase.line1': 'مراحل را برای تکمیل و ارسال پرونده باز دنبال کنید',
@@ -725,11 +655,9 @@ export default {
   'meta.pageTitle.mateLearning': 't0',
   'meta.pageTitle.gewe': 'گیوه',
   'meta.pageTitle.template': 'قالب',
-  'settings.language.bilingualUiHint':
-    'Buttons, tooltips, and modal chrome show the interface language plus a presenter language so you can find controls in an international setting. Autocomplete and AI results stay in the interface language only.',
+  'settings.language.bilingualUiHint': 'Buttons, tooltips, and modal chrome show the interface language plus a presenter language so you can find controls in an international setting. Autocomplete and AI results stay in the interface language only.',
   'settings.language.presenterLanguage': 'زبان ارائه دهنده',
-  'settings.language.presenterLanguageHint':
-    'زبان دوم با فونت کوچکتر برای خواندن نمایشگر نمایش داده می شود.',
+  'settings.language.presenterLanguageHint': 'زبان دوم با فونت کوچکتر برای خواندن نمایشگر نمایش داده می شود.',
   'settings.language.primaryLanguageHint': 'اندازه فونت معمولی که مخاطب می بیند زبان رابط است.',
   'swissGlass.hero.askOnce.ribbon': 'دووی کردن',
   'swissGlass.hero.askOnce.title': 'گفتگوی جدید',
@@ -749,34 +677,25 @@ export default {
   'certification.search': 'Search questions or family IDs',
   'certification.allTopics': 'All topics',
   'certification.noMatches': 'No matching questions.',
-  'certification.editorHint':
-    'Enter the question and choices in Chinese and mark one correct answer. Blank English fields use the Chinese text.',
+  'certification.editorHint': 'Enter the question and choices in Chinese and mark one correct answer. Blank English fields use the Chinese text.',
   'certification.choiceCount': 'Number of choices',
   'certification.choiceZh': 'Choice {n} (Chinese)',
   'certification.choiceEn': 'Choice {n} (English, optional)',
-  'certification.invalidQuestion':
-    'Enter a question and family ID, check that all choices are distinct and complete, and select one correct answer.',
-  'certification.retireConfirm':
-    'Retire this question? New exams will exclude it. Existing papers will not change.',
+  'certification.invalidQuestion': 'Enter a question and family ID, check that all choices are distinct and complete, and select one correct answer.',
+  'certification.retireConfirm': 'Retire this question? New exams will exclude it. Existing papers will not change.',
   'certification.discard': 'Discard unsaved assessment changes?',
-  'certification.actionFailed':
-    'Could not complete the action. Check your entries or try again later.',
-  'certification.syncFailed':
-    'Your answers have not synced. The timer is still running. Check your connection and retry.',
-  'certification.advanceFailed':
-    'Submission could not be confirmed. Check the current question before retrying.',
-  'certification.verifyUnavailable':
-    'Certificate verification is temporarily unavailable. Please try again.',
-  'certification.intro':
-    'Each teacher draws a different paper from the bank, and the choices are in a different order, so people in the same room cannot match answers. After you submit, you see a score only.',
+  'certification.actionFailed': 'Could not complete the action. Check your entries or try again later.',
+  'certification.syncFailed': 'Your answers have not synced. The timer is still running. Check your connection and retry.',
+  'certification.advanceFailed': 'Submission could not be confirmed. Check the current question before retrying.',
+  'certification.verifyUnavailable': 'Certificate verification is temporarily unavailable. Please try again.',
+  'certification.intro': 'Each teacher draws a different paper from the bank, and the choices are in a different order, so people in the same room cannot match answers. After you submit, you see a score only.',
   'certification.start': 'Start',
   'certification.resume': 'Continue',
   'certification.submit': 'Submit',
   'certification.score': 'Score {n}',
   'certification.failed': 'Not passed. You can draw a new paper.',
   'certification.certNumber': 'Certificate {n}',
-  'certification.noReview':
-    'Right and wrong answers stay hidden so they cannot be passed across the room.',
+  'certification.noReview': 'Right and wrong answers stay hidden so they cannot be passed across the room.',
   'certification.poolShort': 'The question bank is too small to open this exam.',
   'certification.timeLeft': 'Time left {n}',
   'certification.empty': 'No exam is open.',
@@ -785,8 +704,7 @@ export default {
   'certification.examMeta': '{n} questions, pass at {pass}',
   'certification.verifyTitle': 'Check a certificate',
   'certification.verifyPrompt': 'Enter a certificate number to see if it is valid.',
-  'certification.verifySample':
-    'You scanned a sample, not an issued certificate. Scan the QR code on the original certificate or enter its number below.',
+  'certification.verifySample': 'You scanned a sample, not an issued certificate. Scan the QR code on the original certificate or enter its number below.',
   'certification.verifyLookup': 'Look up',
   'certification.verifyActive': 'Valid',
   'certification.verifyRevoked': 'Revoked',
@@ -809,18 +727,15 @@ export default {
   'certification.passMark': 'Pass mark',
   'certification.saveBlueprint': 'Save the draw',
   'certification.overlap': 'Sample overlap',
-  'certification.overlapResult':
-    'Each sample paper has {size} questions. The most any two papers share is {n}.',
-  'certification.badQuestion':
-    'This item cannot be stored. Do not use wording that only works in a fixed position, such as all of the above.',
+  'certification.overlapResult': 'Each sample paper has {size} questions. The most any two papers share is {n}.',
+  'certification.badQuestion': 'This item cannot be stored. Do not use wording that only works in a fixed position, such as all of the above.',
   'certification.expired': 'Time is up. This paper is closed.',
   'certification.loadFailed': 'The certification exam could not be opened.',
   'certification.next': 'Next',
   'certification.progress': 'Question {n} of {total}',
   'certification.mustAnswer': 'Choose an answer first.',
   'certification.abandoned': 'Leaving or closing the page failed this attempt.',
-  'certification.lockedNote':
-    'One question at a time. You cannot go back, and you cannot open another part of the app.',
+  'certification.lockedNote': 'One question at a time. You cannot go back, and you cannot open another part of the app.',
   'certification.back': 'Back to the exams',
   'trainingCenter.coursesTitle': 'Courses',
   'trainingCenter.manageTitle': 'Course management',
@@ -836,50 +751,39 @@ export default {
   'trainingCenter.back': 'Back to courses',
   'trainingCenter.noVideo': 'This lesson has no video yet.',
   'trainingCenter.playFailed': 'The video could not be opened.',
-  'trainingCenter.playbackBusy':
-    'This account is playing a lesson elsewhere. Close that player or try again shortly.',
+  'trainingCenter.playbackBusy': 'This account is playing a lesson elsewhere. Close that player or try again shortly.',
   'trainingCenter.certificateTitle': 'Certificate',
   'trainingCenter.certificateManage': 'Certificate management',
-  'trainingCenter.certificateManageIntro':
-    'Set certificate details and learning requirements, then search or revoke issued certificates.',
+  'trainingCenter.certificateManageIntro': 'Set certificate details and learning requirements, then search or revoke issued certificates.',
   'trainingCenter.certificateReady': 'Your certificate is ready',
   'trainingCenter.certificateSteps': 'Certificate requirements',
-  'trainingCenter.certificateDownloadFailed':
-    'Could not download the certificate. Please try again.',
+  'trainingCenter.certificateDownloadFailed': 'Could not download the certificate. Please try again.',
   'trainingCenter.certificatePreview': 'Layout preview',
   'trainingCenter.templateClassic': 'Classic gold',
   'trainingCenter.templateBlueprint': 'Geometric blue',
   'trainingCenter.templateJade': 'Jade landscape',
   'trainingCenter.serialPrefix': 'Serial number prefix',
-  'trainingCenter.serialHint':
-    'Use 2–8 characters, starting with a letter (A–Z). Digits and single hyphens between groups are allowed. The system adds a random code and a check character.',
+  'trainingCenter.serialHint': 'Use 2–8 characters, starting with a letter (A–Z). Digits and single hyphens between groups are allowed. The system adds a random code and a check character.',
   'trainingCenter.samplePdf': 'Download sample PDF',
   'trainingCenter.enlargeSample': 'Enlarge certificate sample',
-  'trainingCenter.sampleNotice':
-    'The name, hours and serial number are examples. Previewing does not issue a certificate. The saved design, title, issuer and prefix apply only to new certificates.',
+  'trainingCenter.sampleNotice': 'The name, hours and serial number are examples. Previewing does not issue a certificate. The saved design, title, issuer and prefix apply only to new certificates.',
   'trainingCenter.sampleFailed': 'Could not generate the sample. Please try again.',
-  'trainingCenter.sampleMissing':
-    'Enter a title, issuer and valid serial prefix to see the sample.',
+  'trainingCenter.sampleMissing': 'Enter a title, issuer and valid serial prefix to see the sample.',
   'trainingCenter.certificateRecords': 'Issued certificates',
   'trainingCenter.certificateSearch': 'Search by holder or certificate number',
   'trainingCenter.certificateSearchAction': 'Search',
   'trainingCenter.certificateEmpty': 'No certificates found.',
   'trainingCenter.certificateRevoke': 'Revoke certificate',
-  'trainingCenter.certificateConfirm':
-    'Revoke certificate {number} for {name}? Public verification will show it as revoked. This cannot be undone.',
+  'trainingCenter.certificateConfirm': 'Revoke certificate {number} for {name}? Public verification will show it as revoked. This cannot be undone.',
   'trainingCenter.certificateRevoked': 'Certificate revoked',
-  'trainingCenter.certificateThresholdHint':
-    'Choose how much of each lesson must be watched (50–100%). Course-specific requirements still apply.',
-  'trainingCenter.certificateSettingsFailed':
-    'Could not save certificate settings. Check your entries and try again.',
-  'trainingCenter.certificateRevokeFailed':
-    'Could not revoke the certificate. Refresh the records and try again.',
+  'trainingCenter.certificateThresholdHint': 'Choose how much of each lesson must be watched (50–100%). Course-specific requirements still apply.',
+  'trainingCenter.certificateSettingsFailed': 'Could not save certificate settings. Check your entries and try again.',
+  'trainingCenter.certificateRevokeFailed': 'Could not revoke the certificate. Refresh the records and try again.',
   'trainingCenter.certificateListFailed': 'Could not load issued certificates. Please try again.',
   'trainingCenter.pageCount': 'Page {page} of {pages} · {total} records',
   'trainingCenter.prevPage': 'Previous page',
   'trainingCenter.nextPage': 'Next page',
-  'trainingCenter.certificateIntro':
-    'The PDF is available after the required watch time and a passing literacy assessment.',
+  'trainingCenter.certificateIntro': 'The PDF is available after the required watch time and a passing literacy assessment.',
   'trainingCenter.examLabel': 'Literacy assessment',
   'trainingCenter.examPassed': 'Passed',
   'trainingCenter.examNeeded': 'Not passed yet',
@@ -895,8 +799,7 @@ export default {
   'trainingCenter.durationMinutes': 'Length in minutes',
   'trainingCenter.addLesson': 'Add lesson',
   'trainingCenter.chapterLines': 'Chapters',
-  'trainingCenter.chapterHint':
-    'One chapter per line, such as 0 Opening or 1:30 Practice. A dot can be opened only after it has been watched.',
+  'trainingCenter.chapterHint': 'One chapter per line, such as 0 Opening or 1:30 Practice. A dot can be opened only after it has been watched.',
   'trainingCenter.saveChapters': 'Save chapters',
   'trainingCenter.settingsTitle': 'Certificate layout',
   'trainingCenter.certificateName': 'Certificate title',
@@ -943,10 +846,8 @@ export default {
   'trainingCenter.player.language': 'Caption language',
   'trainingCenter.player.original': 'Chinese (original)',
   'trainingCenter.player.localOnly': 'On-device translation is unavailable in this browser',
-  'trainingCenter.player.preparing':
-    'Preparing on-device translation. First use may require a language pack download.',
-  'trainingCenter.player.fallback':
-    'Translation is unavailable. Showing the original Chinese captions.',
+  'trainingCenter.player.preparing': 'Preparing on-device translation. First use may require a language pack download.',
+  'trainingCenter.player.fallback': 'Translation is unavailable. Showing the original Chinese captions.',
   'trainingCenter.player.quality': 'Video quality',
   'trainingCenter.player.auto': 'Auto',
   'trainingCenter.player.autoOnly': 'Only automatic quality is available',
@@ -954,37 +855,28 @@ export default {
   'trainingCenter.study.transcript': 'Transcript',
   'trainingCenter.study.captions': 'Smart captions',
   'trainingCenter.study.map': 'Key points',
-  'trainingCenter.study.mapQuizHint':
-    'Select a node to jump. Watch 95% of the video to unlock the quiz. Replays count only once. Answer every question to finish the lesson.',
+  'trainingCenter.study.mapQuizHint': 'Select a node to jump. Watch 95% of the video to unlock the quiz. Replays count only once. Answer every question to finish the lesson.',
   'trainingCenter.study.quiz': 'Lesson quiz',
   'trainingCenter.quiz.pending': 'Quiz due',
   'trainingCenter.quiz.locked': 'Unlocks after watching 95%',
-  'trainingCenter.quiz.requirement':
-    'Replays count only once. Answer all 20 single-choice questions to complete this lesson.',
+  'trainingCenter.quiz.requirement': 'Replays count only once. Answer all 20 single-choice questions to complete this lesson.',
   'trainingCenter.quiz.saved': 'Each answer is saved when submitted and cannot be changed.',
   'trainingCenter.quiz.finished': 'Lesson quiz complete',
   'trainingCenter.quiz.result': '{correct} of {total} correct',
-  'trainingCenter.quiz.failed':
-    'Could not sync your progress. Retry to load your current question.',
+  'trainingCenter.quiz.failed': 'Could not sync your progress. Retry to load your current question.',
   'certification.lessonQuizzes': 'Lesson quizzes',
   'certification.quizzesFailed': 'Could not load lesson quizzes. Please try again.',
   'certification.quizzesEmpty': 'No lesson quizzes have been published yet.',
   'certification.quizAnswered': '{n} of {total} answered',
   'certification.certificateExam': 'Certificate exam',
-  'certification.lessonDraw':
-    'Each exam draws {n} distinct questions at random from the {pool} questions across {lessons} lessons. Answer choices are shuffled.',
-  'certification.lessonBankUnavailable':
-    'The lesson question bank is unavailable. Please try again later.',
-  'certification.localBankNote':
-    'This is a separate local bank. The certificate exam currently draws only from lesson quizzes, not from this bank.',
-  'certification.closeQuizFirst':
-    'Finish or close your lesson quiz before starting the certificate exam.',
-  'trainingCenter.study.mapWatchHint':
-    'Select a node to jump. Watch 95% of the video to complete the lesson. Replays count only once.',
+  'certification.lessonDraw': 'Each exam draws {n} distinct questions at random from the {pool} questions across {lessons} lessons. Answer choices are shuffled.',
+  'certification.lessonBankUnavailable': 'The lesson question bank is unavailable. Please try again later.',
+  'certification.localBankNote': 'This is a separate local bank. The certificate exam currently draws only from lesson quizzes, not from this bank.',
+  'certification.closeQuizFirst': 'Finish or close your lesson quiz before starting the certificate exam.',
+  'trainingCenter.study.mapWatchHint': 'Select a node to jump. Watch 95% of the video to complete the lesson. Replays count only once.',
   'trainingCenter.study.gap': 'Continue from the first unwatched section',
   'trainingCenter.study.welcome': 'Learn with MindMate',
-  'trainingCenter.study.context':
-    'Ask about this lesson. I’ll use the transcript and your playback position.',
+  'trainingCenter.study.context': 'Ask about this lesson. I’ll use the transcript and your playback position.',
   'trainingCenter.study.explain': 'Explain the last point',
   'trainingCenter.study.example': 'Give me a classroom example',
   'trainingCenter.study.recap': 'Summarize the main ideas',
@@ -997,37 +889,30 @@ export default {
   'trainingCenter.study.follow': 'Follow playback',
   'trainingCenter.study.overlay': 'On-screen captions',
   'trainingCenter.study.noMatches': 'No matching captions.',
-  'trainingCenter.study.unavailable':
-    'The transcript is unavailable. You can still watch the video.',
+  'trainingCenter.study.unavailable': 'The transcript is unavailable. You can still watch the video.',
   'trainingCenter.study.jumpFailed': 'Could not jump to this point. Reload the map.',
   'trainingCenter.study.noMap': 'No mind map is available for this lesson yet.',
   'trainingCenter.saveFailed': 'Progress could not be saved. Check your connection and try again.',
   'trainingCenter.videos': 'Video list',
-  'trainingCenter.sharedVideoHint':
-    'Saving syncs the outline across all servers without uploading or publishing videos. Changing a published duration affects watch requirements.',
+  'trainingCenter.sharedVideoHint': 'Saving syncs the outline across all servers without uploading or publishing videos. Changing a published duration affects watch requirements.',
   'trainingCenter.lectures': 'Lectures',
   'trainingCenter.lectureTitle': 'Lecture title',
   'trainingCenter.addLecture': 'Add lecture',
-  'trainingCenter.emptyLecture':
-    'Move a video here from another lecture or delete this empty lecture.',
+  'trainingCenter.emptyLecture': 'Move a video here from another lecture or delete this empty lecture.',
   'trainingCenter.moveToLecture': 'Move to another lecture',
   'trainingCenter.moveUp': 'Move up',
   'trainingCenter.moveDown': 'Move down',
   'trainingCenter.videoDuration': 'Video duration',
-  'trainingCenter.durationHint':
-    'Use mm:ss or hh:mm:ss, optionally with milliseconds. Maximum: 8 hours.',
+  'trainingCenter.durationHint': 'Use mm:ss or hh:mm:ss, optionally with milliseconds. Maximum: 8 hours.',
   'trainingCenter.planned': 'Upcoming',
   'trainingCenter.published': 'Published',
-  'trainingCenter.invalidOutline':
-    'Check the marked lectures. Use unique lecture names, at least one video per lecture, and valid titles and durations.',
+  'trainingCenter.invalidOutline': 'Check the marked lectures. Use unique lecture names, at least one video per lecture, and valid titles and durations.',
   'trainingCenter.saveVideos': 'Save video list',
   'trainingCenter.discardVideos': 'Discard changes',
   'trainingCenter.leaveVideos': 'Discard your unsaved changes to the video list?',
   'trainingCenter.leaveCourse': 'Discard unsaved course changes?',
   'trainingCenter.leaveSettings': 'Discard unsaved certificate settings?',
-  'trainingCenter.outlineConflict':
-    'Someone else updated the video list. Reload it before making further changes.',
+  'trainingCenter.outlineConflict': 'Someone else updated the video list. Reload it before making further changes.',
   'trainingCenter.reloadVideos': 'Reload',
-  'trainingCenter.outlineFailed':
-    'The video list could not be saved. Your changes are still here. Try again.',
+  'trainingCenter.outlineFailed': 'The video list could not be saved. Your changes are still here. Try again.',
 } as const

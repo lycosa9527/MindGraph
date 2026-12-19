@@ -5,6 +5,7 @@
 import { computed, ref, watch } from 'vue'
 
 import AdminSchoolCustomLlmSettings from '@/components/admin/AdminSchoolCustomLlmSettings.vue'
+import AdminSchoolDomainSettings from '@/components/admin/AdminSchoolDomainSettings.vue'
 import AdminSchoolExpertBinding from '@/components/admin/AdminSchoolExpertBinding.vue'
 import AdminSchoolOauthSettings from '@/components/admin/AdminSchoolOauthSettings.vue'
 import { useLanguage } from '@/composables'
@@ -24,6 +25,7 @@ import {
 } from '@/constants/schoolTier'
 
 const displayNameEdit = defineModel<string>('displayNameEdit', { required: true })
+const publicSubdomainEdit = defineModel<string>('publicSubdomainEdit', { required: true })
 const expiresAtEdit = defineModel<string | null>('expiresAtEdit', { required: true })
 const schoolTierEdit = defineModel<SchoolTier>('schoolTierEdit', { required: true })
 const extraMemberSeatsEdit = defineModel<number>('extraMemberSeatsEdit', { required: true })
@@ -465,6 +467,11 @@ defineExpose({ saveOauthSettings, saveExpertBindings, getCustomLlmPayload })
         </div>
       </div>
     </div>
+
+    <AdminSchoolDomainSettings
+      v-model:public-subdomain-edit="publicSubdomainEdit"
+      :read-only="props.readOnly"
+    />
 
     <AdminSchoolExpertBinding
       ref="expertBindingRef"

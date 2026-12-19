@@ -22,33 +22,25 @@ export default {
   'aiModel.cancelGeneration': 'Kanselahin ang henerasyon',
   'aiModel.readyCount': '{count} handa na',
   'aiModel.relationshipsBadge': 'Mga relasyon',
-  'aiModel.relationshipsTooltip':
-    'I-drag upang i-link ang mga konsepto—Ang AI ay bubuo ng mga relasyon',
+  'aiModel.relationshipsTooltip': 'I-drag upang i-link ang mga konsepto—Ang AI ay bubuo ng mga relasyon',
   'aiModel.tabFocusBadge': 'Focus sa tab',
-  'aiModel.tabFocusTooltip':
-    'Pindutin ang Tab habang ine-edit ang focus na tanong upang patunayan; pagkatapos ay pumili ng mga alternatibo sa bar (− / =)',
+  'aiModel.tabFocusTooltip': 'Pindutin ang Tab habang ine-edit ang focus na tanong upang patunayan; pagkatapos ay pumili ng mga alternatibo sa bar (− / =)',
   'aiModel.tabFocusQuestionBadge': 'Tab — focus na tanong',
-  'aiModel.conceptMapFocusQuestionTabTooltip':
-    'Habang pinipili o ini-edit ang focus na tanong: pindutin ang Tab para patakbuhin ang AI check (magpasok muna ng mahalagang tanong; kailangan ng pag-sign in).',
+  'aiModel.conceptMapFocusQuestionTabTooltip': 'Habang pinipili o ini-edit ang focus na tanong: pindutin ang Tab para patakbuhin ang AI check (magpasok muna ng mahalagang tanong; kailangan ng pag-sign in).',
   'aiModel.tabContentRecBadge': 'Tab - nilalaman',
   'aiModel.tabRelationshipRecBadge': 'Tab - relasyon',
-  'aiModel.conceptMapConceptTabTooltip':
-    'Edit mode (nakahiwalay na konsepto): pindutin ang Tab para sa mga alternatibong salita (dapat itakda ang paksa).',
-  'aiModel.conceptMapRelationshipTabTooltip':
-    'I-edit ang mode o selection mode (naka-link na konsepto): pindutin ang Tab para sa mga suhestyon sa ugnayan ng focal-link.',
+  'aiModel.conceptMapConceptTabTooltip': 'Edit mode (nakahiwalay na konsepto): pindutin ang Tab para sa mga alternatibong salita (dapat itakda ang paksa).',
+  'aiModel.conceptMapRelationshipTabTooltip': 'I-edit ang mode o selection mode (naka-link na konsepto): pindutin ang Tab para sa mga suhestyon sa ugnayan ng focal-link.',
   'aiModel.tooltip.clickDeselect': 'I-click upang alisin sa pagkakapili ang {name}',
   'aiModel.tooltip.clickSelect': 'I-click upang piliin ang {name}',
   'aiModel.tooltip.clickSwitch': 'I-click upang lumipat sa resulta ng {name}',
   'aiModel.tooltip.generating': 'Binubuo ng {name}...',
   'aiModel.tooltip.modelFailed': 'Nabigo ang pagbuo ng {name}',
   'aiModel.tooltip.showingResult': 'Kasalukuyang ipinapakita ang resulta ng {name}',
-  'aiModel.hostPickBadgeTooltip':
-    'In-edit ng host ang bersyon ng diagram ng modelong ito (multi-model view)',
+  'aiModel.hostPickBadgeTooltip': 'In-edit ng host ang bersyon ng diagram ng modelong ito (multi-model view)',
   'aiModel.hostPickBadgeAria': 'Ang host ay nag-e-edit gamit ang {name}',
-  'autoComplete.conceptMapRealtime':
-    'Gumagamit ang mga concept map ng real-time na mga mungkahi sa relasyon; lumikha ng mga link upang makabuo',
-  'autoComplete.doubleBubbleNeedBothTopics':
-    'Mangyaring punan ang parehong kaliwa at kanang mga paksa bago bumuo',
+  'autoComplete.conceptMapRealtime': 'Gumagamit ang mga concept map ng real-time na mga mungkahi sa relasyon; lumikha ng mga link upang makabuo',
+  'autoComplete.doubleBubbleNeedBothTopics': 'Mangyaring punan ang parehong kaliwa at kanang mga paksa bago bumuo',
   'autoComplete.doubleBubbleTopicPair': '{left} kumpara sa {right}',
   'autoComplete.enterTopicFirst': 'Mangyaring ilagay muna ang nilalaman ng paksa',
   'autoComplete.generationFailedRetry': 'Nabigo ang henerasyon, pakisubukang muli',
@@ -59,20 +51,16 @@ export default {
   'autoComplete.selectDiagramType': 'Mangyaring pumili ng uri ng diagram',
   'conceptMapPicker.currentFocusQuestion': 'Kasalukuyang nakatutok na tanong',
   'conceptMapPicker.currentRootConcept': 'Kasalukuyang konsepto ng ugat',
-  'conceptMapPicker.focusAlternativesHint':
-    'Mga alternatibo ({pageSize} bawat page, adaptive height)',
-  'conceptMapPicker.rootAlternativesHint':
-    'Mga alternatibong ugat ({pageSize} bawat page, adaptive height)',
+  'conceptMapPicker.focusAlternativesHint': 'Mga alternatibo ({pageSize} bawat page, adaptive height)',
+  'conceptMapPicker.rootAlternativesHint': 'Mga alternatibong ugat ({pageSize} bawat page, adaptive height)',
   'conceptMapPicker.suggestionsEmpty': 'Wala pang mungkahi. Pindutin ang = para sa higit pa.',
   'focusQuestion.alternativesAria': 'Mga alternatibong tanong sa pagtutok',
   'focusQuestion.cannotReadStream': 'Hindi mabasa ang stream ng mungkahi',
   'focusQuestion.confirm': 'Kumpirmahin at buksan ang canvas',
   'focusQuestion.emptyOwn': '(walang laman)',
-  'focusQuestion.help':
-    'Ang isang focus na tanong ay ang partikular na isyu na tinutugunan ng iyong mapa. Nagtatakda ito ng saklaw—para sa isang mapa tungkol sa "tubig", ang mga halimbawa ay maaaring "Paano umiikot ang tubig sa Earth?" o "Ano ang mga pisikal na katangian ng tubig?"',
+  'focusQuestion.help': 'Ang isang focus na tanong ay ang partikular na isyu na tinutugunan ng iyong mapa. Nagtatakda ito ng saklaw—para sa isang mapa tungkol sa "tubig", ang mga halimbawa ay maaaring "Paano umiikot ang tubig sa Earth?" o "Ano ang mga pisikal na katangian ng tubig?"',
   'focusQuestion.loadMoreFailed': 'Hindi na makapag-load pa',
-  'focusQuestion.loginHint':
-    'Mag-sign in para mag-validate gamit ang AI at makakuha ng mga mungkahi. Maaari ka pa ring maglagay ng tanong at magpatuloy.',
+  'focusQuestion.loginHint': 'Mag-sign in para mag-validate gamit ang AI at makakuha ng mga mungkahi. Maaari ka pa ring maglagay ng tanong at magpatuloy.',
   'focusQuestion.needValidate': 'Patakbuhin ang AI check o laktawan muna ang AI',
   'focusQuestion.networkError': 'Error sa network',
   'focusQuestion.noResult': 'Walang resulta',
@@ -80,50 +68,35 @@ export default {
   'focusQuestion.passLabel': 'pumasa',
   'focusQuestion.placeholder': 'I-type ang iyong focus na tanong...',
   'focusQuestion.skip': 'Laktawan',
-  'focusQuestion.suggestionsEmpty':
-    'Wala pang mungkahi. Pindutin ang = para kumuha ng isa pang batch.',
-  'focusQuestion.suggestionsHint':
-    'Mga alternatibo (5 bawat pahina: − prev, = next; at last page = load more)',
+  'focusQuestion.suggestionsEmpty': 'Wala pang mungkahi. Pindutin ang = para kumuha ng isa pang batch.',
+  'focusQuestion.suggestionsHint': 'Mga alternatibo (5 bawat pahina: − prev, = next; at last page = load more)',
   'focusQuestion.suggestionsRequestFailed': 'Nabigo ang kahilingan sa mga mungkahi',
-  'focusQuestion.title':
-    'Standard mode · Anong focus question ang dapat sagutin ng concept map na ito?',
+  'focusQuestion.title': 'Standard mode · Anong focus question ang dapat sagutin ng concept map na ito?',
   'focusQuestion.tooShort': 'Mangyaring maglagay ng maikling tanong na nakatuon',
   'focusQuestion.validate': 'Pagsusuri ng AI',
   'focusQuestion.validationRequestFailed': 'Nabigo ang kahilingan sa pagpapatunay',
   'focusQuestion.weakLabel': 'Mahina',
-  'mindmate.backupServerNotice':
-    'May problema sa pangunahing server ng mensahe, kaya nasa backup server ka. Bumalik pagkalipas ng ilang minuto para makuha ang usapan.',
-  'mindmate.mainServerDownRetry':
-    'Maaaring hindi available ang pangunahing server ng pagmemensahe. Pakisubukang muli at ang backup na server ay awtomatikong gagamitin.',
-  'mindmate.backupServerFailed':
-    'Hindi rin natapos sa pagsagot ang backup server. Pakisubukang muli mamaya.',
+  'mindmate.backupServerNotice': 'May problema sa pangunahing server ng mensahe, kaya nasa backup server ka. Bumalik pagkalipas ng ilang minuto para makuha ang usapan.',
+  'mindmate.mainServerDownRetry': 'Maaaring hindi available ang pangunahing server ng pagmemensahe. Pakisubukang muli at ang backup na server ay awtomatikong gagamitin.',
+  'mindmate.backupServerFailed': 'Hindi rin natapos sa pagsagot ang backup server. Pakisubukang muli mamaya.',
   'mindmate.networkRetry': 'Abnormalidad sa network, pakitingnan ang network at subukang muli.',
   'mindmate.replyCutOff': 'Naantala ang pagtugon, pakisubukang muli.',
   'mindmate.serviceRetry': 'Hindi nakumpleto ang kahilingang ito. Pakisubukang muli.',
   'mindmate.noReply': 'Walang natanggap na tugon. Pakisubukang muli.',
-  'mindmate.defaultSuggestion1':
-    'Anong mga cognitive conflict ang maaari kong idisenyo para sa isang paralelogram na aralin?',
-  'mindmate.defaultSuggestion10':
-    'Paano gamitin ang pagtuturo sa sitwasyon sa klase ng kasaysayan?',
-  'mindmate.defaultSuggestion11':
-    'Anong mga isyu sa kaligtasan ang dapat tandaan sa mga eksperimento sa pisika?',
-  'mindmate.defaultSuggestion12':
-    'Paano magdisenyo ng araling-bahay na tumutugma sa antas ng pag-iisip ng mag-aaral?',
-  'mindmate.defaultSuggestion2':
-    'Tulungan akong gumawa ng lesson plan para sa cellular respiration.',
-  'mindmate.defaultSuggestion3':
-    'Anong mga maling paniniwala ang mayroon ang mga mag-aaral tungkol sa gravity?',
-  'mindmate.defaultSuggestion4':
-    'Paano magdisenyo ng isang epektibong sesyon ng pag-aaral ng grupo?',
-  'mindmate.defaultSuggestion5':
-    'Paano pagbutihin ang mga kasanayan sa siyentipikong pagtatanong ng mga mag-aaral?',
+  'mindmate.defaultSuggestion1': 'Anong mga cognitive conflict ang maaari kong idisenyo para sa isang paralelogram na aralin?',
+  'mindmate.defaultSuggestion10': 'Paano gamitin ang pagtuturo sa sitwasyon sa klase ng kasaysayan?',
+  'mindmate.defaultSuggestion11': 'Anong mga isyu sa kaligtasan ang dapat tandaan sa mga eksperimento sa pisika?',
+  'mindmate.defaultSuggestion12': 'Paano magdisenyo ng araling-bahay na tumutugma sa antas ng pag-iisip ng mag-aaral?',
+  'mindmate.defaultSuggestion2': 'Tulungan akong gumawa ng lesson plan para sa cellular respiration.',
+  'mindmate.defaultSuggestion3': 'Anong mga maling paniniwala ang mayroon ang mga mag-aaral tungkol sa gravity?',
+  'mindmate.defaultSuggestion4': 'Paano magdisenyo ng isang epektibong sesyon ng pag-aaral ng grupo?',
+  'mindmate.defaultSuggestion5': 'Paano pagbutihin ang mga kasanayan sa siyentipikong pagtatanong ng mga mag-aaral?',
   'mindmate.defaultSuggestion6': 'Ano ang mga makabagong pamamaraan sa pagtuturo ng pagbasa?',
   'mindmate.defaultSuggestion7': 'Paano ikonekta ang mga konsepto ng matematika sa totoong buhay?',
   'mindmate.defaultSuggestion8': 'Paano bumuo ng mga kasanayan sa kritikal na pag-iisip?',
   'mindmate.defaultSuggestion9': 'Ano ang mabisang estratehiya para sa pagtuturo sa pakikinig?',
   'mindmate.canvasSuggestion1': 'Paano mo itinuturo ang diagram na ito sa mga mag-aaral?',
-  'mindmate.canvasSuggestion2':
-    'Anong mga link sa pagtuturo ang maaaring idisenyo sa diagram na ito?',
+  'mindmate.canvasSuggestion2': 'Anong mga link sa pagtuturo ang maaaring idisenyo sa diagram na ito?',
   'mindmate.canvasSuggestion3': 'I-rate ang larawang ito',
   'mindmate.historyTitle': 'Kasaysayan ng Pag-uusap',
   'mindmate.imagePreview': 'Preview ng Larawan',
@@ -132,12 +105,10 @@ export default {
   'mindmate.input.attachFile': 'Mag-attach ng file',
   'mindmate.input.dropHint': 'I-release para mag-upload ng file',
   'mindmate.input.unsupportedFile': 'Sinusuportahan lamang ang mga larawan, Word, PDF o PPT',
-  'mindmate.input.docNotSupported':
-    'Ang .doc na format ay hindi pa sinusuportahan. Mangyaring i-convert ang file sa .docx bago i-upload.',
+  'mindmate.input.docNotSupported': 'Ang .doc na format ay hindi pa sinusuportahan. Mangyaring i-convert ang file sa .docx bago i-upload.',
   'mindmate.input.fileTooLarge': 'Masyadong malaki ang file, ang maximum na laki ay {limit}MB',
   'mindmate.input.placeholder': 'I-type ang iyong tanong...',
-  'mindmate.input.canvasPlaceholder':
-    'Kung magtatanong ka tungkol sa mga icon, mangyaring lumipat sa "Isama" ang impormasyon ng icon.',
+  'mindmate.input.canvasPlaceholder': 'Kung magtatanong ka tungkol sa mga icon, mangyaring lumipat sa "Isama" ang impormasyon ng icon.',
   'mindmate.newChat': 'Bagong Chat',
   'mindmate.goHome': 'Bumalik sa Home Page ng MindMate',
   'mindmate.otherModules': 'Iba pang mga module',
@@ -150,26 +121,16 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'Ito ay isang diagram.',
-  'mindmate.diagramContext.purpose.circle_map':
-    'Ang mga diagram ng bilog ay ginagamit upang bumuo ng mga asosasyon sa paligid ng isang sentral na salita.',
-  'mindmate.diagramContext.purpose.bubble_map':
-    'Ang mga bubble chart ay ginagamit upang ilarawan ang mga katangian ng isang bagay.',
-  'mindmate.diagramContext.purpose.double_bubble_map':
-    'Ang mga double bubble chart ay ginagamit upang ihambing ang mga pagkakatulad at pagkakaiba sa pagitan ng dalawang bagay.',
-  'mindmate.diagramContext.purpose.tree_map':
-    'Ang mga tree diagram ay ginagamit upang pag-uri-uriin ang mga bagay ayon sa isang criterion.',
-  'mindmate.diagramContext.purpose.brace_map':
-    'Ginagamit ang mga bracket diagram upang hatiin ang kabuuan sa mga bahaging bahagi nito.',
-  'mindmate.diagramContext.purpose.flow_map':
-    'Ang mga flowchart ay ginagamit upang ilista ang mga hakbang ng isang proseso sa pagkakasunud-sunod.',
-  'mindmate.diagramContext.purpose.multi_flow_map':
-    'Ang mga kumplikadong flow chart ay ginagamit upang suriin ang mga sanhi at kahihinatnan ng isang kaganapan.',
-  'mindmate.diagramContext.purpose.bridge_map':
-    'Ang isang bridge diagram ay ginagamit upang ilarawan ang isang relasyon gamit ang isang hanay ng mga pagkakatulad.',
-  'mindmate.diagramContext.purpose.concept_map':
-    'Ang mga mapa ng konsepto ay ginagamit upang ayusin ang mga konsepto at ang mga relasyon sa pagitan ng mga konsepto sa mga istruktura ng kaalaman.',
-  'mindmate.diagramContext.purpose.mindmap':
-    'Ang mga mapa ng isip ay ginagamit upang palawakin palabas mula sa isang sentral na paksa.',
+  'mindmate.diagramContext.purpose.circle_map': 'Ang mga diagram ng bilog ay ginagamit upang bumuo ng mga asosasyon sa paligid ng isang sentral na salita.',
+  'mindmate.diagramContext.purpose.bubble_map': 'Ang mga bubble chart ay ginagamit upang ilarawan ang mga katangian ng isang bagay.',
+  'mindmate.diagramContext.purpose.double_bubble_map': 'Ang mga double bubble chart ay ginagamit upang ihambing ang mga pagkakatulad at pagkakaiba sa pagitan ng dalawang bagay.',
+  'mindmate.diagramContext.purpose.tree_map': 'Ang mga tree diagram ay ginagamit upang pag-uri-uriin ang mga bagay ayon sa isang criterion.',
+  'mindmate.diagramContext.purpose.brace_map': 'Ginagamit ang mga bracket diagram upang hatiin ang kabuuan sa mga bahaging bahagi nito.',
+  'mindmate.diagramContext.purpose.flow_map': 'Ang mga flowchart ay ginagamit upang ilista ang mga hakbang ng isang proseso sa pagkakasunud-sunod.',
+  'mindmate.diagramContext.purpose.multi_flow_map': 'Ang mga kumplikadong flow chart ay ginagamit upang suriin ang mga sanhi at kahihinatnan ng isang kaganapan.',
+  'mindmate.diagramContext.purpose.bridge_map': 'Ang isang bridge diagram ay ginagamit upang ilarawan ang isang relasyon gamit ang isang hanay ng mga pagkakatulad.',
+  'mindmate.diagramContext.purpose.concept_map': 'Ang mga mapa ng konsepto ay ginagamit upang ayusin ang mga konsepto at ang mga relasyon sa pagitan ng mga konsepto sa mga istruktura ng kaalaman.',
+  'mindmate.diagramContext.purpose.mindmap': 'Ang mga mapa ng isip ay ginagamit upang palawakin palabas mula sa isang sentral na paksa.',
   'mindmate.diagramContext.field.center': 'Pangunahing salita: {text}',
   'mindmate.diagramContext.field.topic': 'Paksa: {text}',
   'mindmate.diagramContext.field.whole': 'Pangkalahatan: {text}',
@@ -199,18 +160,13 @@ export default {
   'mindmate.openInCanvas': 'I-edit sa canvas',
   'mindmate.openCanvasFailed': 'Hindi mabuksan ang diagram sa canvas.',
   'mindmate.openCanvasLoginRequired': 'Mag-sign in para buksan ang diagram na ito sa canvas.',
-  'mindmate.openCanvasNoLibraryId':
-    'Ang diagram ay hindi na-save sa iyong library. Mag-sign in at subukang muli.',
-  'mindmate.openCanvasSaveRetry':
-    'Hindi awtomatikong ma-save ang diagram na ito sa iyong library. Magbagong-buhay; makipag-ugnayan sa iyong administrator kung magpapatuloy ito.',
+  'mindmate.openCanvasNoLibraryId': 'Ang diagram ay hindi na-save sa iyong library. Mag-sign in at subukang muli.',
+  'mindmate.openCanvasSaveRetry': 'Hindi awtomatikong ma-save ang diagram na ito sa iyong library. Magbagong-buhay; makipag-ugnayan sa iyong administrator kung magpapatuloy ito.',
   'mindmate.openCanvasSwitchTitle': 'Lumipat ng diagram',
-  'mindmate.openCanvasSwitchBody':
-    'Buksan ang "{target}" sa canvas? Ang kasalukuyang diagram ay "{current}". Maaaring mawala ang mga hindi na-save na pagbabago sa kasalukuyang canvas.',
+  'mindmate.openCanvasSwitchBody': 'Buksan ang "{target}" sa canvas? Ang kasalukuyang diagram ay "{current}". Maaaring mawala ang mga hindi na-save na pagbabago sa kasalukuyang canvas.',
   'mindmate.openCanvasSwitchOk': 'Bukas',
-  'mindmate.diagramLibraryFull':
-    'Puno ang library ng diagram. Tanggalin ang mga lumang diagram at subukang muli.',
-  'mindmate.diagramPreviewExpired':
-    'Ang preview na ito ay wala na sa iyong browser cache—ang pansamantalang larawan ay na-clear. I-tap ang notice na ito o gamitin ang «I-edit sa canvas» sa ibaba upang buksan ang diagram.',
+  'mindmate.diagramLibraryFull': 'Puno ang library ng diagram. Tanggalin ang mga lumang diagram at subukang muli.',
+  'mindmate.diagramPreviewExpired': 'Ang preview na ito ay wala na sa iyong browser cache—ang pansamantalang larawan ay na-clear. I-tap ang notice na ito o gamitin ang «I-edit sa canvas» sa ibaba upang buksan ang diagram.',
   'mindmate.tooltip.copy': 'Kopyahin',
   'mindmate.tooltip.dislike': 'hindi gusto',
   'mindmate.tooltip.edit': 'I-edit',
@@ -219,34 +175,24 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'Ibahagi',
   'mindmate.exportWordTemplate': 'I-export ang template ng Word',
-  'mindmate.tooltip.exportWordTemplate':
-    'I-export ayon sa template ng disenyo ng pagtuturo ng pagtuturo sa silid-aralan ng Beijing Normal University thinking development',
+  'mindmate.tooltip.exportWordTemplate': 'I-export ayon sa template ng disenyo ng pagtuturo ng pagtuturo sa silid-aralan ng Beijing Normal University thinking development',
   'mindmate.exportWordTemplateOk': 'Na-export na ang Instructional Design Word',
-  'mindmate.exportWordTemplateStarted':
-    'Ang disenyo ng pagtuturo ay binubuo ng Word at awtomatikong ida-download pagkatapos makumpleto (maaari kang umalis sa pahinang ito)',
+  'mindmate.exportWordTemplateStarted': 'Ang disenyo ng pagtuturo ay binubuo ng Word at awtomatikong ida-download pagkatapos makumpleto (maaari kang umalis sa pahinang ito)',
   'mindmate.exportWordTemplateFail': 'Nabigong i-export ang template ng Word, pakisubukang muli',
-  'mindmate.exportWordTemplateFailNotFlagged':
-    'Ang tugon na ito ay hindi maaaring i-export bilang isang template ng Word',
-  'mindmate.exportWordTemplateFailTooLarge':
-    'Ang nilalaman ng disenyo ng pagtuturo ay masyadong mahaba at hindi maaaring i-export',
-  'mindmate.exportWordTemplateFailNetwork':
-    'Ang abnormalidad sa network, hindi pa nakumpleto ang pag-download ng Word, pakisubukang muli',
-  'mindmate.exportWordTemplateFailServer':
-    'Nabigo ang server na bumuo ng Word, pakisubukang muli sa ibang pagkakataon.',
+  'mindmate.exportWordTemplateFailNotFlagged': 'Ang tugon na ito ay hindi maaaring i-export bilang isang template ng Word',
+  'mindmate.exportWordTemplateFailTooLarge': 'Ang nilalaman ng disenyo ng pagtuturo ay masyadong mahaba at hindi maaaring i-export',
+  'mindmate.exportWordTemplateFailNetwork': 'Ang abnormalidad sa network, hindi pa nakumpleto ang pag-download ng Word, pakisubukang muli',
+  'mindmate.exportWordTemplateFailServer': 'Nabigo ang server na bumuo ng Word, pakisubukang muli sa ibang pagkakataon.',
   'mindmate.convertToDocument': 'I-convert sa dokumento',
-  'mindmate.tooltip.convertToDocument':
-    'I-save ang tugon na ito bilang Word at isama ito sa mga produkto ng pananaliksik',
+  'mindmate.tooltip.convertToDocument': 'I-save ang tugon na ito bilang Word at isama ito sa mga produkto ng pananaliksik',
   'mindmate.convertToDocumentOk': 'Kasama na ang mga produkto',
   'mindmate.untitled': 'Walang pamagat',
   'mindmate.greetMorning': 'Magandang umaga, guro {name}',
   'mindmate.greetAfternoon': 'Magandang hapon, guro {name}',
   'mindmate.greetEvening': 'Magandang gabi, guro {name}',
-  'mindmate.welcomeLead':
-    'Ako si {agentName}, ang iyong kasosyo sa pagtuturo at pananaliksik sa pag-iisip',
-  'mindmate.welcome':
-    'Kamusta {username}, ako si {agentName}, ang iyong kasosyo sa pagtuturo sa pag-iisip',
-  'mindmate.welcomeSubtitle':
-    'AI virtual teaching research platform — mag-isip kahit saan, anumang oras',
+  'mindmate.welcomeLead': 'Ako si {agentName}, ang iyong kasosyo sa pagtuturo at pananaliksik sa pag-iisip',
+  'mindmate.welcome': 'Kamusta {username}, ako si {agentName}, ang iyong kasosyo sa pagtuturo sa pag-iisip',
+  'mindmate.welcomeSubtitle': 'AI virtual teaching research platform — mag-isip kahit saan, anumang oras',
   'aiBrainstorm.bridgeAnalogy': 'pagkakatulad',
   'aiBrainstorm.bridgeSource': 'Pinagmulan',
   'aiBrainstorm.cancel': 'Kanselahin',
@@ -257,19 +203,15 @@ export default {
   'aiBrainstorm.error.couldNotGenerateBranches': 'Hindi makabuo ng mga sangay',
   'aiBrainstorm.error.createDiagramFirst': 'Mangyaring gumawa muna ng diagram',
   'aiBrainstorm.error.enterTopicText': 'Mangyaring magpasok ng teksto para sa node ng paksa',
-  'aiBrainstorm.error.replacePlaceholder':
-    'Mangyaring maglagay ng totoong paksa, palitan ang default na placeholder',
+  'aiBrainstorm.error.replacePlaceholder': 'Mangyaring maglagay ng totoong paksa, palitan ang default na placeholder',
   'aiBrainstorm.fallbackTopicA': 'Paksa A',
   'aiBrainstorm.fallbackTopicB': 'Paksa B',
   'aiBrainstorm.finish': 'Tapusin',
   'aiBrainstorm.generatingIdeas': 'Bumubuo ng mga ideya...',
   'aiBrainstorm.generatingProgress': 'Binubuo... {count} natanggap',
-  'aiBrainstorm.helpDimension':
-    'Piliin ang eksaktong 1 dimensyon lamang, pagkatapos ay i-click ang Susunod upang magpatuloy.',
-  'aiBrainstorm.helpFinish':
-    'I-click upang pumili ng mga node, pagkatapos ay i-click ang Tapusin upang idagdag sa diagram.',
-  'aiBrainstorm.helpNext':
-    'Pumili ng mga node, pagkatapos ay i-click ang Susunod upang bumuo ng mga node sa pangalawang yugto.',
+  'aiBrainstorm.helpDimension': 'Piliin ang eksaktong 1 dimensyon lamang, pagkatapos ay i-click ang Susunod upang magpatuloy.',
+  'aiBrainstorm.helpFinish': 'I-click upang pumili ng mga node, pagkatapos ay i-click ang Tapusin upang idagdag sa diagram.',
+  'aiBrainstorm.helpNext': 'Pumili ng mga node, pagkatapos ay i-click ang Susunod upang bumuo ng mga node sa pangalawang yugto.',
   'aiBrainstorm.history.replaceAddNodes': 'Palitan / magdagdag ng mga node',
   'aiBrainstorm.loadMore': 'Mag-load pa',
   'aiBrainstorm.next': 'Susunod',
@@ -316,8 +258,7 @@ export default {
   'mindmate.shareSheet.messageCount': '{n}',
   'mindmate.shareSheet.highlighted': 'Naidagdag sa kakanyahan',
   'mindmate.shareSheet.qrLabel': 'QR code ng website',
-  'mindmate.shareSheet.qrHint':
-    'I-scan ang QR code para ma-access ang platform ng pagtuturo at pananaliksik',
+  'mindmate.shareSheet.qrHint': 'I-scan ang QR code para ma-access ang platform ng pagtuturo at pananaliksik',
   'mindmate.shareSheet.platform': 'Matt Teaching and Research Platform',
   'mindmate.shareSheet.imageAttachment': '[larawan]',
   'mindmate.shareSheet.imageNamed': '[Larawan] {name}',
@@ -327,8 +268,7 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'mapa ng isip',
   'rootConceptModal.addBranchAria': 'Magdagdag ng sangay',
   'rootConceptModal.addBranchTooltip': 'Magdagdag ng sangay (iwasan ang mga duplicate)',
-  'rootConceptModal.helpFooter':
-    'Ang bawat tab ay isang sangay ng kaalaman; ang mga konsepto ay maaaring mag-link sa ugat at mag-cross-link sa ibang pagkakataon. I-drag sa canvas para mag-auto-link sa ugat.',
+  'rootConceptModal.helpFooter': 'Ang bawat tab ay isang sangay ng kaalaman; ang mga konsepto ay maaaring mag-link sa ugat at mag-cross-link sa ibang pagkakataon. I-drag sa canvas para mag-auto-link sa ugat.',
   'rootConceptModal.splittingLoading': 'Paghahati-hati ng mga sangay at pagbuo ng mga konsepto...',
   'rootConceptModal.tabTitleRoot': 'Konsepto ng ugat: {text}',
   'rootConceptModal.title': 'Konsepto ng ugat',
@@ -338,8 +278,7 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'Sumali sa seminar sa paaralan',
   'mindmate.collabJoinPublicSeminar': 'Sumali sa pampublikong seminar',
   'mindmate.collabStartSession': 'Magsimula ng seminar',
-  'mindmate.collabStartSessionHint':
-    'Pumili ng isa sa mga makasaysayang pag-uusap at pumili sa pagitan ng on-campus o pampublikong lugar.',
+  'mindmate.collabStartSessionHint': 'Pumili ng isa sa mga makasaysayang pag-uusap at pumili sa pagitan ng on-campus o pampublikong lugar.',
   'mindmate.collabStartSessionScope': 'Saklaw ng seminar',
   'mindmate.collabStartSessionOrg': 'Sa campus',
   'mindmate.collabStartSessionPublic': 'pampubliko',
@@ -349,8 +288,7 @@ export default {
   'mindmate.collabLaunchOrg': 'Simulan ang chatroom sa paaralan',
   'mindmate.collabLaunchNetwork': 'Simulan ang pampublikong chatroom',
   'mindmate.collabLaunchTooltip': 'Simulan ang chatroom',
-  'mindmate.collabLaunchHistoryHint':
-    'Ang kasalukuyang pag-uusap ay itatala bilang kasaysayan ng panggrupong chat at makikita ng mga miyembro.',
+  'mindmate.collabLaunchHistoryHint': 'Ang kasalukuyang pag-uusap ay itatala bilang kasaysayan ng panggrupong chat at makikita ng mga miyembro.',
   'mindmate.collabChatroomBadge': 'Modelo ng kumperensya sa pagtuturo at pananaliksik',
   'mindmate.collabSeminarOrg': 'Seminar sa paaralan',
   'mindmate.collabSeminarPublic': 'Pampublikong seminar',
@@ -373,22 +311,18 @@ export default {
   'mindmate.collabPokeSent': 'Ipinadala ang nudge',
   'mindmate.collabPokeOffline': 'Lumilitaw ang mga ito offline; pumila kami ng nudge kung maaari',
   'mindmate.collabPokeFailed': 'Hindi makapagpadala ng nudge',
-  'mindmate.collabInputPlaceholder':
-    "Magpadala ng mensahe, o gamitin ang {'@'}MindMate para magtanong sa AI…",
+  'mindmate.collabInputPlaceholder': 'Magpadala ng mensahe, o gamitin ang {\'@\'}MindMate para magtanong sa AI…',
   'mindmate.collabRecipientTabsLabel': 'Tatanggap ng mensahe',
   'mindmate.collabRecipientAll': 'Sa lahat',
   'mindmate.collabInputPlaceholderMindmate': 'Tanungin ang AI...',
   'mindmate.collabInputPlaceholderAll': 'Magmensahe sa mga guro sa kwartong ito...',
-  'mindmate.collabInputPlaceholderSeminar': "Magpadala ng mensahe o {'@'}{agentName}",
-  'mindmate.collabInputHint':
-    "Karaniwang mensahe para sa mga guro lang; {'@'}MindMate ang magpapatakbo ng AI (shared na usapan)",
+  'mindmate.collabInputPlaceholderSeminar': 'Magpadala ng mensahe o {\'@\'}{agentName}',
+  'mindmate.collabInputHint': 'Karaniwang mensahe para sa mga guro lang; {\'@\'}MindMate ang magpapatakbo ng AI (shared na usapan)',
   'mindmate.collabSharedPanelTitle': 'Sumali sa chatroom',
-  'mindmate.collabSharedCodeHint':
-    'Ilagay ang invite code (xxx-xxx) para sumali sa shared MindMate chatroom.',
+  'mindmate.collabSharedCodeHint': 'Ilagay ang invite code (xxx-xxx) para sumali sa shared MindMate chatroom.',
   'mindmate.collabStartOrg': 'Simulan ang silid ng org',
   'mindmate.collabStartNetwork': 'Simulan at ibahagi ang code',
-  'mindmate.collabJoinByCode':
-    'Maglagay ng 6-character na invite code para sumali sa shared MindMate room.',
+  'mindmate.collabJoinByCode': 'Maglagay ng 6-character na invite code para sumali sa shared MindMate room.',
   'mindmate.collabParticipants': 'mga kalahok',
   'mindmate.collabNoOrgSessions': 'Walang aktibong silid ng org',
   'mindmate.collabStarted': 'Nagsimula ang collab room',
@@ -403,10 +337,8 @@ export default {
   'mindmate.collabRoomEndedHost': 'Tinapos ng host ang collab room',
   'mindmate.collabRoomClosing': 'Tinatapos ng host ang seminar na ito…',
   'mindmate.collabConnectionDenied': 'Hindi makakonekta sa seminar na ito.',
-  'mindmate.collabConnectionAuthFailed':
-    'Nag-expire ang iyong session. Mangyaring mag-sign in muli.',
-  'mindmate.collabConnectionLimit':
-    'Masyadong maraming bukas na koneksyon. Isara ang isa pang tab at subukang muli.',
+  'mindmate.collabConnectionAuthFailed': 'Nag-expire ang iyong session. Mangyaring mag-sign in muli.',
+  'mindmate.collabConnectionLimit': 'Masyadong maraming bukas na koneksyon. Isara ang isa pang tab at subukang muli.',
   'mindmate.collabDuplicateTab': 'Bukas ang seminar na ito sa isa pang tab o window.',
   'mindmate.collabStreamAborted': 'Naputol ang tugon',
   'mindmate.collabMindmateResponding': 'Tumutugon ang MindMate — maghintay',
@@ -415,16 +347,14 @@ export default {
   'mindmate.collabJoining': 'Sumasali sa collab room…',
   'mindmate.seminar.transcriptLoading': 'Loading seminar messages, please wait',
   'mindmate.seminar.transcriptLoadProgress': '{loaded}/{total} messages loading, please wait',
-  'mindmate.collabNotConnected':
-    'Hindi konektado sa seminar. Mangyaring maghintay at subukang muli.',
+  'mindmate.collabNotConnected': 'Hindi konektado sa seminar. Mangyaring maghintay at subukang muli.',
   'mindmate.collabReconnecting': 'Nawala ang koneksyon. Kumokonekta muli...',
   'mindmate.collabConnectionLost': 'Nadiskonekta sa seminar',
   'mindmate.collabConnectionClosed': 'Sarado ang koneksyon',
   'mindmate.collabConnectionClosedReason': 'Sarado ang koneksyon sa seminar: {reason}',
   'mindmate.collabReconnectFailed': 'Hindi makakonekta muli sa seminar. Paki-refresh ang page.',
   'mindmate.collabErrorRoomClosed': 'Natapos na ang seminar. Hindi naipadala ang iyong mensahe.',
-  'mindmate.collabErrorRateLimit':
-    'Masyado kang mabilis na nagpapadala ng mga mensahe. Mangyaring maghintay.',
+  'mindmate.collabErrorRateLimit': 'Masyado kang mabilis na nagpapadala ng mga mensahe. Mangyaring maghintay.',
   'mindmate.collabErrorContentTooLong': 'Masyadong mahaba ang mensahe. Mangyaring paikliin ito.',
   'mindmate.collabErrorMessageTooLarge': 'Masyadong malaki ang mensahe para ipadala.',
   'mindmate.collabErrorDify': 'Nabigo ang tugon ng AI. Pakisubukang muli.',
@@ -441,21 +371,16 @@ export default {
   'mindmate.collabSavedLibraryTitle': 'Naka-save na mga seminar',
   'mindmate.collabSavedReadOnly': 'Ang seminar ay natapos, at ang buong pag-uusap ay nasa ibaba.',
   'mindmate.collabSavedOpenFailed': 'Hindi mabuksan ang naka-save na seminar',
-  'mindmate.collabSavedTruncated':
-    'Ang pag-uusap ay mas mahaba, ang pinakabagong transcript ay ipinapakita dito.',
+  'mindmate.collabSavedTruncated': 'Ang pag-uusap ay mas mahaba, ang pinakabagong transcript ay ipinapakita dito.',
   'mindmate.collabSavedRenameTitle': 'Palitan ang pangalan ng workshop',
   'mindmate.collabSavedRenamePrompt': 'Maglagay ng bagong pangalan ng seminar',
   'mindmate.collabSavedRenamed': 'pinalitan ng pangalan',
-  'mindmate.collabSavedRenameFailed':
-    'Nabigo ang pagpapalit ng pangalan, pakisubukang muli sa ibang pagkakataon',
+  'mindmate.collabSavedRenameFailed': 'Nabigo ang pagpapalit ng pangalan, pakisubukang muli sa ibang pagkakataon',
   'mindmate.collabSavedDeleteTitle': 'Tanggalin ang seminar',
-  'mindmate.collabSavedDeleteConfirm':
-    'Sigurado ka bang gusto mong tanggalin ang seminar na ito? Ang pagkilos na ito ay hindi maaaring i-undo.',
+  'mindmate.collabSavedDeleteConfirm': 'Sigurado ka bang gusto mong tanggalin ang seminar na ito? Ang pagkilos na ito ay hindi maaaring i-undo.',
   'mindmate.collabSavedDeleted': 'Tinanggal',
-  'mindmate.collabSavedDeleteFailed':
-    'Nabigo ang pagtanggal, pakisubukang muli sa ibang pagkakataon',
-  'mindmate.collabSavedPinFailed':
-    'Hindi ma-update ang pin, pakisubukang muli sa ibang pagkakataon.',
+  'mindmate.collabSavedDeleteFailed': 'Nabigo ang pagtanggal, pakisubukang muli sa ibang pagkakataon',
+  'mindmate.collabSavedPinFailed': 'Hindi ma-update ang pin, pakisubukang muli sa ibang pagkakataon.',
   'mindmate.dmDrawerTitle': 'Direktang mensahe',
   'mindmate.dmDrawerPlaceholder': 'Mag-type ng mensahe…',
   'mindmate.dmSendFailed': 'Hindi makapagpadala ng mensahe',
@@ -464,8 +389,7 @@ export default {
   'mindmate.home.modeSeminar': 'Panggrupong talakayan sa chat',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.home.seminarDemoShortLabel': 'Demo',
-  'mindmate.seminarDemo.readonly':
-    'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Ipasok ang paksa ng seminar',
   'mindmate.home.seminarSuggestLabel': 'Maaari kang magsimula ng ganito:',
   'mindmate.home.seminarSuggestStart': 'Magsimula sa pagtuturo at pananaliksik sa campus',
@@ -487,20 +411,16 @@ export default {
   'mindmate.bubble.cancelSelect': 'Kanselahin',
   'mindmate.bubble.replying': 'Sumagot {name}',
   'mindmate.home.brief.collapse': 'I-collapse ang mga paksa at layunin',
-  'mindmate.home.brief.goalPlaceholder':
-    'Mangyaring ilagay ang mga layunin sa pagtuturo at pananaliksik...',
+  'mindmate.home.brief.goalPlaceholder': 'Mangyaring ilagay ang mga layunin sa pagtuturo at pananaliksik...',
   'mindmate.home.brief.participants': 'Mga kalahok',
   'mindmate.home.brief.visibilityOrg': 'Pagtuturo at pananaliksik sa campus',
   'mindmate.home.brief.visibilityNetwork': 'Pagtuturo at pananaliksik sa cross-school',
-  'mindmate.home.brief.orgHint':
-    "Hindi kailangang sumang-ayon ang mga miyembro ng paaralan. Kapag na-on, lalabas sila nang direkta sa pagtuturo at pagsasaliksik ng kasaysayan ng isa't isa.",
-  'mindmate.home.brief.networkHint':
-    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint': 'Hindi kailangang sumang-ayon ang mga miyembro ng paaralan. Kapag na-on, lalabas sila nang direkta sa pagtuturo at pagsasaliksik ng kasaysayan ng isa\'t isa.',
+  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'Wala pang role assignment',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'Walang tugmang tao',
-  'mindmate.home.brief.memberSearchMore':
-    'Maglagay ng pangalan upang maghanap ng higit pang mga kasamahan',
+  'mindmate.home.brief.memberSearchMore': 'Maglagay ng pangalan upang maghanap ng higit pang mga kasamahan',
   'mindmate.home.brief.memberAdd': 'Idagdag sa',
   'mindmate.home.brief.memberContacts': 'Makipag-ugnayan sa tao',
   'mindmate.home.brief.memberContactsSchool': 'Mga kasamahan mula sa paaralang ito (opsyonal)',
@@ -515,43 +435,33 @@ export default {
   'mindmate.home.brief.orgSearch': 'Organisasyon ng paghahanap',
   'mindmate.home.brief.orgSelectAll': 'Piliin lahat',
   'mindmate.home.brief.orgClearAll': 'Maaliwalas',
-  'mindmate.home.brief.orgInviteHint':
-    'I-screen ang ibang mga organisasyon at lagyan ng check ang kahon ng imbitasyon ng guro, at sumali pagkatapos sumang-ayon ang kabilang partido.',
-  'mindmate.home.brief.orgListEmpty':
-    'Kasalukuyang walang mga organisasyong i-filter, pakisubukang muli sa ibang pagkakataon.',
-  'mindmate.home.brief.phoneInviteHint':
-    'Ilagay ang nakarehistrong numero ng mobile phone ng kabilang partido upang hanapin at tingnan ang imbitasyon. Pumayag naman ang kabilang partido na sumali.',
-  'mindmate.home.brief.inviteCodeHint':
-    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.orgInviteHint': 'I-screen ang ibang mga organisasyon at lagyan ng check ang kahon ng imbitasyon ng guro, at sumali pagkatapos sumang-ayon ang kabilang partido.',
+  'mindmate.home.brief.orgListEmpty': 'Kasalukuyang walang mga organisasyong i-filter, pakisubukang muli sa ibang pagkakataon.',
+  'mindmate.home.brief.phoneInviteHint': 'Ilagay ang nakarehistrong numero ng mobile phone ng kabilang partido upang hanapin at tingnan ang imbitasyon. Pumayag naman ang kabilang partido na sumali.',
+  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'Bumuo ng code ng imbitasyon',
   'mindmate.home.brief.inviteCodeRefresh': 'Magpalit ng isa',
   'mindmate.home.brief.inviteCopyMessage': 'Kopyahin ang teksto ng imbitasyon',
-  'mindmate.home.brief.inviteShareText':
-    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'Ang teksto ng imbitasyon ay nakopya',
-  'mindmate.home.brief.inviteCodeAfterStart':
-    'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'Pumili ng mga miyembro',
   'mindmate.home.brief.memberSelected': '{count} selected',
-  'mindmate.home.brief.memberSelectedEmpty':
-    'Piliin ang mga miyembrong gusto mong imbitahan mula sa kaliwa',
+  'mindmate.home.brief.memberSelectedEmpty': 'Piliin ang mga miyembrong gusto mong imbitahan mula sa kaliwa',
   'mindmate.home.brief.memberYou': 'ako',
   'mindmate.home.brief.phonePlaceholder': 'Ilagay ang iyong 11-digit na numero ng mobile phone',
   'mindmate.home.brief.phoneSearch': 'Hanapin',
   'mindmate.home.brief.phoneAdd': 'Idagdag sa',
   'mindmate.home.brief.phoneAdded': 'Idinagdag',
-  'mindmate.home.brief.phoneEmpty':
-    'Ang account na tumutugma sa numero ng mobile phone ay hindi natagpuan',
-  'mindmate.home.brief.phoneInvalid':
-    'Mangyaring magpasok ng wastong 11-digit na numero ng mobile phone',
+  'mindmate.home.brief.phoneEmpty': 'Ang account na tumutugma sa numero ng mobile phone ay hindi natagpuan',
+  'mindmate.home.brief.phoneInvalid': 'Mangyaring magpasok ng wastong 11-digit na numero ng mobile phone',
   'mindmate.home.brief.phoneError': 'Nabigo ang paghahanap, pakisubukang muli sa ibang pagkakataon',
   'mindmate.home.brief.phoneNoOrg': 'Hindi naka-enroll sa school',
   'mindmate.home.brief.pendingConsent': 'Maghintay hanggang sa sumang-ayon ang kabilang partido',
   'mindmate.home.brief.roleAssign': 'Pagtatalaga ng tungkulin',
   'mindmate.home.brief.role.leader': 'Pinuno ng pangkat',
   'mindmate.home.brief.transferLeaderTitle': 'Ilipat ang pinuno ng pangkat',
-  'mindmate.home.brief.transferLeaderConfirm':
-    'Kumpirmahin na ilipat ang pinuno ng koponan sa "{name}"? Pagkatapos ng paglipat, mawawalan ka ng karapatang tapusin ang mga seminar, magpalit ng tungkulin, at mag-alis ng mga miyembro.',
+  'mindmate.home.brief.transferLeaderConfirm': 'Kumpirmahin na ilipat ang pinuno ng koponan sa "{name}"? Pagkatapos ng paglipat, mawawalan ka ng karapatang tapusin ang mga seminar, magpalit ng tungkulin, at mag-alis ng mga miyembro.',
   'mindmate.home.brief.role.leadPrep': 'pangunahing backup na tao',
   'mindmate.home.brief.role.coPrep': 'Tagasuporta',
   'mindmate.home.brief.role.expert': 'dalubhasa',
@@ -562,13 +472,11 @@ export default {
   'mindmate.home.brief.role.custom': 'I-customize',
   'mindmate.home.brief.role.customAdd': 'Pasadyang tungkulin',
   'mindmate.home.brief.role.customPlaceholder': 'Ilagay ang pangalan ng tungkulin',
-  'mindmate.home.brief.role.customHint':
-    'Maaari kang direktang maglagay ng custom na pangalan ng tungkulin',
+  'mindmate.home.brief.role.customHint': 'Maaari kang direktang maglagay ng custom na pangalan ng tungkulin',
   'mindmate.home.brief.resources': 'Paghahanda ng mapagkukunan',
   'mindmate.home.brief.optional': 'Opsyonal',
   'mindmate.home.brief.more': 'Higit pang mga setting',
-  'mindmate.home.brief.resourceHint':
-    'Maaari kang mag-upload ng mga dokumento o mga larawan tulad ng mga materyales sa pagtuturo, teoretikal na materyales, mga materyales sa kaso, atbp.',
+  'mindmate.home.brief.resourceHint': 'Maaari kang mag-upload ng mga dokumento o mga larawan tulad ng mga materyales sa pagtuturo, teoretikal na materyales, mga materyales sa kaso, atbp.',
   'mindmate.home.brief.upload': 'Mag-upload ng mga file',
   'mindmate.home.brief.skipResources': 'Hindi pa nag upload',
   'mindmate.home.brief.open': 'Simulan ang pagtuturo at pagsasaliksik',
@@ -577,13 +485,11 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'Mangyaring punan muna: {parts}',
   'mindmate.home.memberDialogTitle': 'Pumili ng mga kalahok na guro',
-  'mindmate.home.memberDialogHint':
-    'Pagkatapos pumili ng mga kasamahan, bumuo ng grupo ng pagtuturo at pagsasaliksik at anyayahan silang lumahok sa seminar na ito sa campus.',
+  'mindmate.home.memberDialogHint': 'Pagkatapos pumili ng mga kasamahan, bumuo ng grupo ng pagtuturo at pagsasaliksik at anyayahan silang lumahok sa seminar na ito sa campus.',
   'mindmate.home.memberDialogConfirm': 'Bumuo ng pangkat ng pagtuturo at pananaliksik',
   'mindmate.home.memberDialogEmpty': 'Walang iimbitahan na mga kasamahan',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint':
-    'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'Idagdag sa',
   'mindmate.home.groupInfo': 'Impormasyon ng pangkat',
   'mindmate.taskPane.members': 'miyembro',
@@ -594,8 +500,7 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'Maghanap ng mga miyembro',
   'mindmate.highlights.title': 'Ang kakanyahan ng grupo',
-  'mindmate.highlights.hint':
-    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'Wala pang group essence',
   'mindmate.highlights.pin': 'Itakda bilang kakanyahan',
   'mindmate.highlights.added': 'Sumali na sa group essence',
@@ -605,12 +510,9 @@ export default {
   'mindmate.highlights.filterMine': 'Itinakda ko ang {n}',
   'mindmate.highlights.locate': 'Hanapin ang lokasyon ng chat',
   'mindmate.highlights.createdBy': 'Ginawa mula sa · {name}',
-  'mindmate.highlights.removeHint':
-    'Tanging ang mga may-ari ng grupo at mga administrator ng pagtuturo at pananaliksik ang maaaring mag-alis ng mga mahahalagang mensahe',
-  'mindmate.highlights.noticeSetOwn':
-    'Ang iyong mensahe ay naitakda bilang isang itinatampok na mensahe',
-  'mindmate.highlights.noticeSetOther':
-    'Nakatakda ang mensahe ni {name} bilang highlight na mensahe',
+  'mindmate.highlights.removeHint': 'Tanging ang mga may-ari ng grupo at mga administrator ng pagtuturo at pananaliksik ang maaaring mag-alis ng mga mahahalagang mensahe',
+  'mindmate.highlights.noticeSetOwn': 'Ang iyong mensahe ay naitakda bilang isang itinatampok na mensahe',
+  'mindmate.highlights.noticeSetOther': 'Nakatakda ang mensahe ni {name} bilang highlight na mensahe',
   'mindmate.highlights.noticeCancelOwn': 'Ang iyong highlight na mensahe ay nakansela.',
   'mindmate.highlights.noticeCancelOther': 'Kinansela ang mga highlight ni {name}.',
   'mindmate.highlights.cancelMine': 'Kanselahin ang kakanyahan ng pangkat',
@@ -620,19 +522,16 @@ export default {
   'mindmate.home.memberOffline': 'Offline',
   'mindmate.home.renameSeminar': 'Baguhin ang pangalan ng samahan ng pagtuturo at pananaliksik',
   'mindmate.home.renameSeminarPlaceholder': 'Ilagay ang pangalan ng seminar sa pagtuturo',
-  'mindmate.home.renameSeminarSaved':
-    'Ang pangalan ng samahan ng pagtuturo at pananaliksik ay na-update',
+  'mindmate.home.renameSeminarSaved': 'Ang pangalan ng samahan ng pagtuturo at pananaliksik ay na-update',
   'mindmate.home.renameSeminarFailed': 'Hindi ma-update ang pangalan ng seminar sa pagtuturo',
   'mindmate.home.inviteDialogTitle': 'Mag-imbita na sumali sa seminar',
-  'mindmate.home.inviteDialogHint':
-    'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'Kopyahin ang link ng imbitasyon',
   'mindmate.home.inviteCopyCode': 'Kopyahin ang code ng imbitasyon',
   'mindmate.home.inviteCopied': 'Nakopya ang link ng imbitasyon',
   'mindmate.home.inviteCodeCopied': 'Ang code ng imbitasyon ay nakopya',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint':
-    'Mag-upload ng mga background na materyales na ibinahagi para sa seminar na ito para makita sila ng lahat ng nasa kwarto.',
+  'mindmate.folder.hint': 'Mag-upload ng mga background na materyales na ibinahagi para sa seminar na ito para makita sila ng lahat ng nasa kwarto.',
   'mindmate.folder.upload': 'Mag-upload ng mga file',
   'mindmate.folder.uploaded': 'Naidagdag ang mga nakabahaging mapagkukunan',
   'mindmate.shelf.archive': 'Archive',
@@ -647,14 +546,10 @@ export default {
   'mindmate.shelf.noticeRemovedOwn': 'Inalis mo ang "{title}" sa produkto',
   'mindmate.shelf.noticeRemovedOther': 'Inalis ni {name} ang "{title}" sa produkto',
   'mindmate.shelf.noticeRemovedResourceOwn': 'Inalis mo ang "{title}" mula sa mapagkukunan',
-  'mindmate.shelf.noticeRemovedResourceOther':
-    'Inalis ni {name} ang "{title}" mula sa mapagkukunan',
-  'mindmate.seminar.spectatorLead':
-    'Magmasid ka at matuto. Maaari kang manood ng mga talakayan, bukas na materyal, at i-save ang mga larawan ng ibang tao sa sarili mong canvas.',
-  'mindmate.seminar.spectatorLimit':
-    'Hindi makapagsalita, makasagot, makapag-upload, makapag-download, makapag-quote o makapag-imbita.',
-  'mindmate.seminar.spectatorFiles':
-    'Maaari itong buksan para sa pagtingin, ngunit hindi maaaring i-download o baguhin.',
+  'mindmate.shelf.noticeRemovedResourceOther': 'Inalis ni {name} ang "{title}" mula sa mapagkukunan',
+  'mindmate.seminar.spectatorLead': 'Magmasid ka at matuto. Maaari kang manood ng mga talakayan, bukas na materyal, at i-save ang mga larawan ng ibang tao sa sarili mong canvas.',
+  'mindmate.seminar.spectatorLimit': 'Hindi makapagsalita, makasagot, makapag-upload, makapag-download, makapag-quote o makapag-imbita.',
+  'mindmate.seminar.spectatorFiles': 'Maaari itong buksan para sa pagtingin, ngunit hindi maaaring i-download o baguhin.',
   'mindmate.highlights.export': 'ibahagi',
   'mindmate.highlights.exportAll': 'Ibahagi lahat',
   'mindmate.highlights.exportPick': 'Piliin upang ibahagi',
@@ -693,30 +588,25 @@ export default {
   'mindmate.artifacts.diagramFallback': 'MindGraph graph',
   'mindmate.docViewer.title': 'Preview ng dokumento',
   'mindmate.docViewer.download': 'download',
-  'mindmate.docViewer.unsupported':
-    'Ang format ng file na ito ay kasalukuyang hindi sumusuporta sa online na preview, mangyaring i-download at tingnan ito.',
+  'mindmate.docViewer.unsupported': 'Ang format ng file na ito ay kasalukuyang hindi sumusuporta sa online na preview, mangyaring i-download at tingnan ito.',
   'mindmate.docViewer.loadFailed': 'Hindi mabuksan ang file',
   'mindmate.docViewer.converting': 'Kino-convert ang dokumento para sa pagbabasa...',
-  'mindmate.docViewer.convertFailed':
-    'Nabigo ang pag-convert ng dokumento, pakisubukang muli sa ibang pagkakataon o i-download at tingnan',
+  'mindmate.docViewer.convertFailed': 'Nabigo ang pag-convert ng dokumento, pakisubukang muli sa ibang pagkakataon o i-download at tingnan',
   'mindmate.docViewer.cite': 'Quote',
   'mindmate.docViewer.cited': 'Ang input box ay naidagdag at isasama kapag nagpapadala.',
   'mindmate.docViewer.fullscreen': 'buong screen',
   'mindmate.docViewer.exitFullscreen': 'Lumabas sa full screen',
   'mindmate.folder.more': 'Higit pang mga aksyon',
   'mindmate.folder.rename': 'Palitan ang pangalan',
-  'mindmate.folder.renameHint':
-    'Maglagay ng bagong pangalan ng file (kailangan manatiling pareho ang extension)',
+  'mindmate.folder.renameHint': 'Maglagay ng bagong pangalan ng file (kailangan manatiling pareho ang extension)',
   'mindmate.folder.renameRequired': 'Mangyaring magpasok ng pangalan ng file',
   'mindmate.folder.pin': 'i-pin sa itaas',
   'mindmate.folder.unpin': 'I-unpin',
   'mindmate.folder.delete': 'tanggalin',
-  'mindmate.folder.deleteConfirm':
-    'Sigurado ka bang gusto mong tanggalin ang "{name}"? Hindi ito maibabalik pagkatapos matanggal.',
+  'mindmate.folder.deleteConfirm': 'Sigurado ka bang gusto mong tanggalin ang "{name}"? Hindi ito maibabalik pagkatapos matanggal.',
   'mindmate.composer.more': 'Higit pa',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint':
-    'Ilagay ang mga tagubilin para bumuo ng mind map, gaya ng: ihambing sa double bubble chart...',
+  'mindmate.composer.mindgraphHint': 'Ilagay ang mga tagubilin para bumuo ng mind map, gaya ng: ihambing sa double bubble chart...',
   'mindmate.composer.mindmateTagHint': 'Ang susunod na mensahe ay ipapadala sa MindMate',
   'mindmate.composer.voice': 'rekord ng panayam',
   'mindmate.composer.voiceMessage': 'Humawak para magsalita',
@@ -728,10 +618,8 @@ export default {
   'mindmate.composer.voiceTooShort': 'Masyadong maikli ang pagre-record',
   'mindmate.composer.voiceFailed': 'Hindi magamit ang mikropono',
   'mindmate.faceChat.title': 'Mag-record ng offline na harapang pagtuturo at pananaliksik',
-  'mindmate.faceChat.subtitle':
-    'Kilalanin ang mga nagsasalitang kasamahan at ibahagi ang mga talaan ng panayam',
-  'mindmate.faceChat.scenes':
-    'Angkop para sa pagtuturo at mga pagpupulong ng grupo ng pananaliksik, mga seminar sa paghahanda ng aralin, at pakikinig at pagsusuri ng lecture',
+  'mindmate.faceChat.subtitle': 'Kilalanin ang mga nagsasalitang kasamahan at ibahagi ang mga talaan ng panayam',
+  'mindmate.faceChat.scenes': 'Angkop para sa pagtuturo at mga pagpupulong ng grupo ng pananaliksik, mga seminar sa paghahanda ng aralin, at pakikinig at pagsusuri ng lecture',
   'mindmate.faceChat.start': 'Simulan ang pagre-record',
   'mindmate.faceChat.generate': 'Bumuo ng buod',
   'mindmate.faceChat.saveFailed': 'Hindi ma-save ang history ng panayam',
@@ -799,8 +687,7 @@ export default {
   'mindmate.summary.pick': 'Mangyaring pumili ng mensaheng ibubuod',
   'mindmate.summary.working': 'Nagbubuod...',
   'mindmate.summary.failed': 'Hindi makabuo ng buod',
-  'mindmate.summary.busy':
-    'Mangyaring maghintay hanggang sa matapos ang kasalukuyang tugon bago ipadala',
+  'mindmate.summary.busy': 'Mangyaring maghintay hanggang sa matapos ang kasalukuyang tugon bago ipadala',
   'mindmate.summary.scopeAll': 'Lahat ng balita',
   'mindmate.summary.scopePart': '{n} item ang napili',
   'mindmate.summary.cardTitle': 'Buod ng pag-uusap',
@@ -827,18 +714,14 @@ export default {
   'mindmate.summary.collapse': 'malapit na',
   'mindmate.summary.share': 'Ibahagi bilang larawan',
   'mindmate.summary.kept': 'Naiwan na sa makinang ito',
-  'mindmate.summary.editHint':
-    'Ang bawat column ay maaaring baguhin pagkatapos ng henerasyon. Hindi lilitaw ang mga walang laman na column sa ibinigay na minuto.',
+  'mindmate.summary.editHint': 'Ang bawat column ay maaaring baguhin pagkatapos ng henerasyon. Hindi lilitaw ang mga walang laman na column sa ibinigay na minuto.',
   'mindmate.summary.pickHint': 'Piliin ang hanay ng mga mensaheng isasama sa mga minuto',
   'mindmate.summary.allHint': 'Ibuod ang lahat ng mensahe sa pag-uusap na ito',
-  'mindmate.summary.sinceHint':
-    'Pinagsama-sama lang ang mga bagong mensahe mula noong naibigay ang huling minuto',
-  'mindmate.summary.highlightsHint':
-    'Mga pinagsama-samang mensahe lang ang minarkahan bilang mahalaga',
+  'mindmate.summary.sinceHint': 'Pinagsama-sama lang ang mga bagong mensahe mula noong naibigay ang huling minuto',
+  'mindmate.summary.highlightsHint': 'Mga pinagsama-samang mensahe lang ang minarkahan bilang mahalaga',
   'mindmate.summary.partHint': 'Manu-manong piliin ang mga mensaheng gusto mong isama',
   'mindmate.summary.previewTitle': 'Preview ng minuto',
-  'mindmate.summary.previewHint':
-    'Maaaring i-click ang bawat column upang i-edit, at pagkatapos ay piliin ang patutunguhan pagkatapos gumawa ng mga pagbabago.',
+  'mindmate.summary.previewHint': 'Maaaring i-click ang bawat column upang i-edit, at pagkatapos ay piliin ang patutunguhan pagkatapos gumawa ng mga pagbabago.',
   'mindmate.summary.covered': 'Oras ng saklaw',
   'mindmate.summary.range': 'saklaw',
   'mindmate.summary.edit': 'i-edit',
@@ -846,8 +729,7 @@ export default {
   'mindmate.summary.quoteCount': 'Kabuuang {n} item',
   'mindmate.summary.scopeAllCount': 'Lahat ng mensahe · {n} sa kabuuan',
   'mindmate.summary.scopeSinceCount': 'Mula noong huling minuto · {n} sa kabuuan',
-  'mindmate.summary.scopeHighlightsCount':
-    'Nakatakda na bilang mga highlight · Isang kabuuan ng {n} item',
+  'mindmate.summary.scopeHighlightsCount': 'Nakatakda na bilang mga highlight · Isang kabuuan ng {n} item',
   'mindmate.summary.scopePartCount': 'Mga sariling piniling mensahe · Kabuuan {n}',
   'mindmate.summary.ready': 'Nabuo',
   'mindmate.summary.viewDetail': 'suriin ang mga detalye',
@@ -862,24 +744,19 @@ export default {
   'mindmate.summary.host': 'host',
   'mindmate.summary.shareShort': 'ibahagi',
   'mindmate.summary.export': 'I-export',
-  'mindmate.summary.prompt':
-    'Mangyaring sumulat ng buod ng pag-uusap batay sa mga tala sa talakayan sa ibaba, kabilang ang mga konklusyon, hindi pagkakasundo at dapat gawin. Tanging ang buod ng teksto ay output.',
+  'mindmate.summary.prompt': 'Mangyaring sumulat ng buod ng pag-uusap batay sa mga tala sa talakayan sa ibaba, kabilang ang mga konklusyon, hindi pagkakasundo at dapat gawin. Tanging ang buod ng teksto ay output.',
   'mindmate.composer.summary': 'Buod ng pag-uusap',
-  'mindmate.composer.mindgraphPrompt':
-    'Mangyaring ayusin ang talakayang ito sa isang mapa ng isip.',
-  'mindmate.composer.summaryPrompt':
-    'Mangyaring ibuod ang pananaliksik sa ngayon: mga konklusyon, pagkakaiba at dapat gawin.',
+  'mindmate.composer.mindgraphPrompt': 'Mangyaring ayusin ang talakayang ito sa isang mapa ng isip.',
+  'mindmate.composer.summaryPrompt': 'Mangyaring ibuod ang pananaliksik sa ngayon: mga konklusyon, pagkakaiba at dapat gawin.',
   'mindmate.composer.trace': 'Pagsusuri ng bakas ng pakikipagtulungan',
-  'mindmate.composer.tracePrompt':
-    'Mangyaring magsagawa ng collaborative trace analysis batay sa talakayan sa ngayon: markahan kung ano ang ibinahagi ng lahat, kung nasaan ang mga pagkakaiba, ang mga pagkakaunawaan na binuo nang magkasama, at ang mga isyu na hindi pa nareresolba.',
+  'mindmate.composer.tracePrompt': 'Mangyaring magsagawa ng collaborative trace analysis batay sa talakayan sa ngayon: markahan kung ano ang ibinahagi ng lahat, kung nasaan ang mga pagkakaiba, ang mga pagkakaunawaan na binuo nang magkasama, at ang mga isyu na hindi pa nareresolba.',
   'mindmate.composer.agents': 'ahente',
   'mindmate.composer.plugins': 'plug-in',
   'mindmate.group.membersAdded': 'Inimbitahan na sumali sa seminar',
   'mindmate.group.membersAddFailed': 'Hindi makapagdagdag ng miyembro',
   'mindmate.group.roleUpdateFailed': 'Hindi maaaring baguhin ang tungkulin',
   'mindmate.group.memberRemoveFailed': 'Hindi maalis ang miyembro',
-  'aiModel.inlineRecTooltip':
-    'Pindutin ang Tab habang nag-e-edit ng node para sa mga rekomendasyon ng AI',
+  'aiModel.inlineRecTooltip': 'Pindutin ang Tab habang nag-e-edit ng node para sa mga rekomendasyon ng AI',
   'aiModel.tabRecBadge': 'Rekomendasyon ng tab',
   'nodePalette.bridgeAnalogy': 'pagkakatulad',
   'nodePalette.bridgeSource': 'Pinagmulan',
@@ -891,19 +768,15 @@ export default {
   'nodePalette.error.couldNotGenerateBranches': 'Hindi makabuo ng mga sangay',
   'nodePalette.error.createDiagramFirst': 'Mangyaring gumawa muna ng diagram',
   'nodePalette.error.enterTopicText': 'Mangyaring magpasok ng teksto para sa node ng paksa',
-  'nodePalette.error.replacePlaceholder':
-    'Mangyaring maglagay ng totoong paksa, palitan ang default na placeholder',
+  'nodePalette.error.replacePlaceholder': 'Mangyaring maglagay ng totoong paksa, palitan ang default na placeholder',
   'nodePalette.fallbackTopicA': 'Paksa A',
   'nodePalette.fallbackTopicB': 'Paksa B',
   'nodePalette.finish': 'Tapusin',
   'nodePalette.generatingIdeas': 'Bumubuo ng mga ideya...',
   'nodePalette.generatingProgress': 'Binubuo... {count} natanggap',
-  'nodePalette.helpDimension':
-    'Piliin ang eksaktong 1 dimensyon lamang, pagkatapos ay i-click ang Susunod upang magpatuloy.',
-  'nodePalette.helpFinish':
-    'I-click upang pumili ng mga node, pagkatapos ay i-click ang Tapusin upang idagdag sa diagram.',
-  'nodePalette.helpNext':
-    'Pumili ng mga node, pagkatapos ay i-click ang Susunod upang bumuo ng mga node sa pangalawang yugto.',
+  'nodePalette.helpDimension': 'Piliin ang eksaktong 1 dimensyon lamang, pagkatapos ay i-click ang Susunod upang magpatuloy.',
+  'nodePalette.helpFinish': 'I-click upang pumili ng mga node, pagkatapos ay i-click ang Tapusin upang idagdag sa diagram.',
+  'nodePalette.helpNext': 'Pumili ng mga node, pagkatapos ay i-click ang Susunod upang bumuo ng mga node sa pangalawang yugto.',
   'nodePalette.history.replaceAddNodes': 'Palitan / magdagdag ng mga node',
   'nodePalette.loadMore': 'Mag-load pa',
   'nodePalette.next': 'Susunod',

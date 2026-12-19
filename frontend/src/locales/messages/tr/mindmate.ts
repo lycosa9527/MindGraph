@@ -6,7 +6,7 @@
 export default {
   'aiModel.conceptAiOff': 'YZ ilişki etiketlerini etkinleştirmek için tıklayın (çoklu model)',
   'aiModel.conceptAiOn': 'Açık: ilişki etiketleri oluşturmak için bağlantıları sürükleyin',
-  'aiModel.enableAi': "YZ'yi etkinleştir",
+  'aiModel.enableAi': 'YZ\'yi etkinleştir',
   'aiModel.label': 'YZ modeli',
   'aiModel.express': 'hızlı',
   'aiModel.menu.express': 'hızlı',
@@ -24,28 +24,22 @@ export default {
   'aiModel.relationshipsBadge': 'İlişkiler',
   'aiModel.relationshipsTooltip': 'Kavramları bağlamak için sürükleyin—YZ ilişkileri oluşturur',
   'aiModel.tabFocusBadge': 'Tab odak',
-  'aiModel.tabFocusTooltip':
-    "Doğrulamak için odak sorusunu düzenlerken Tab'a basın; ardından çubuktan alternatifleri seçin (− / =)",
+  'aiModel.tabFocusTooltip': 'Doğrulamak için odak sorusunu düzenlerken Tab\'a basın; ardından çubuktan alternatifleri seçin (− / =)',
   'aiModel.tabFocusQuestionBadge': 'Tab — odak sorusu',
-  'aiModel.conceptMapFocusQuestionTabTooltip':
-    "Odak sorusu seçili veya düzenlenirken: YZ kontrolü için Tab'a basın (önce anlamlı bir soru girin; giriş gerekir).",
+  'aiModel.conceptMapFocusQuestionTabTooltip': 'Odak sorusu seçili veya düzenlenirken: YZ kontrolü için Tab\'a basın (önce anlamlı bir soru girin; giriş gerekir).',
   'aiModel.tabContentRecBadge': 'Tab — içerik',
   'aiModel.tabRelationshipRecBadge': 'Tab — ilişki',
-  'aiModel.conceptMapConceptTabTooltip':
-    'Düzenleme modu (izole kavram): alternatif ifadeler için Tab (konu ayarlı olmalı).',
-  'aiModel.conceptMapRelationshipTabTooltip':
-    'Düzenleme veya seçim modu (bağlı kavram): odak bağlantısı ilişki önerileri için Tab.',
+  'aiModel.conceptMapConceptTabTooltip': 'Düzenleme modu (izole kavram): alternatif ifadeler için Tab (konu ayarlı olmalı).',
+  'aiModel.conceptMapRelationshipTabTooltip': 'Düzenleme veya seçim modu (bağlı kavram): odak bağlantısı ilişki önerileri için Tab.',
   'aiModel.tooltip.clickDeselect': '{name} seçimini kaldırmak için tıklayın',
   'aiModel.tooltip.clickSelect': '{name} seçmek için tıklayın',
   'aiModel.tooltip.clickSwitch': '{name} sonucuna geçmek için tıklayın',
   'aiModel.tooltip.generating': '{name} oluşturuluyor...',
   'aiModel.tooltip.modelFailed': '{name} oluşturma başarısız',
   'aiModel.tooltip.showingResult': 'Şu an {name} sonucu gösteriliyor',
-  'aiModel.hostPickBadgeTooltip':
-    'Ev sahibi bu modelin diyagram sürümünü düzenliyor (çoklu model görünümü)',
+  'aiModel.hostPickBadgeTooltip': 'Ev sahibi bu modelin diyagram sürümünü düzenliyor (çoklu model görünümü)',
   'aiModel.hostPickBadgeAria': 'Ev sahibi {name} kullanarak düzenliyor',
-  'autoComplete.conceptMapRealtime':
-    'Kavram haritaları gerçek zamanlı ilişki önerileri kullanır; oluşturmak için bağlantı kurun',
+  'autoComplete.conceptMapRealtime': 'Kavram haritaları gerçek zamanlı ilişki önerileri kullanır; oluşturmak için bağlantı kurun',
   'autoComplete.doubleBubbleNeedBothTopics': 'Oluşturmadan önce sol ve sağ konuları doldurun',
   'autoComplete.doubleBubbleTopicPair': '{left} ve {right}',
   'autoComplete.enterTopicFirst': 'Lütfen önce konu içeriğini girin',
@@ -57,21 +51,17 @@ export default {
   'autoComplete.selectDiagramType': 'Lütfen diyagram türünü seçin',
   'conceptMapPicker.currentFocusQuestion': 'Geçerli odak sorusu',
   'conceptMapPicker.currentRootConcept': 'Geçerli kök kavram',
-  'conceptMapPicker.focusAlternativesHint':
-    'Alternatifler (sayfa başına {pageSize}, uyarlanır yükseklik)',
-  'conceptMapPicker.rootAlternativesHint':
-    'Kök alternatifleri (sayfa başına {pageSize}, uyarlanır yükseklik)',
+  'conceptMapPicker.focusAlternativesHint': 'Alternatifler (sayfa başına {pageSize}, uyarlanır yükseklik)',
+  'conceptMapPicker.rootAlternativesHint': 'Kök alternatifleri (sayfa başına {pageSize}, uyarlanır yükseklik)',
   'conceptMapPicker.suggestionsEmpty': 'Henüz öneri yok. Daha fazlası için = tuşuna basın.',
   'focusQuestion.alternativesAria': 'Alternatif odak soruları',
   'focusQuestion.cannotReadStream': 'Öneri akışı okunamadı',
   'focusQuestion.confirm': 'Onayla ve tuvali aç',
   'focusQuestion.emptyOwn': '(boş)',
-  'focusQuestion.help':
-    "Odak sorusu, haritanızın ele aldığı spesifik konudur. Kapsamı belirler—örneğin “su” hakkında bir harita için “Su Dünya'da nasıl döngüye girer?” veya “Suyun fiziksel özellikleri nelerdir?”",
+  'focusQuestion.help': 'Odak sorusu, haritanızın ele aldığı spesifik konudur. Kapsamı belirler—örneğin “su” hakkında bir harita için “Su Dünya\'da nasıl döngüye girer?” veya “Suyun fiziksel özellikleri nelerdir?”',
   'focusQuestion.loadMoreFailed': 'Daha fazlası yüklenemedi',
-  'focusQuestion.loginHint':
-    'YZ ile doğrulamak ve öneri almak için giriş yapın. Yine de soru girip devam edebilirsiniz.',
-  'focusQuestion.needValidate': "Önce YZ kontrolü çalıştırın veya YZ'yi atlayın",
+  'focusQuestion.loginHint': 'YZ ile doğrulamak ve öneri almak için giriş yapın. Yine de soru girip devam edebilirsiniz.',
+  'focusQuestion.needValidate': 'Önce YZ kontrolü çalıştırın veya YZ\'yi atlayın',
   'focusQuestion.networkError': 'Ağ hatası',
   'focusQuestion.noResult': 'Sonuç yok',
   'focusQuestion.pagingAria': 'Sayfalama',
@@ -79,26 +69,21 @@ export default {
   'focusQuestion.placeholder': 'Odak sorunuzu yazın…',
   'focusQuestion.skip': 'Atla',
   'focusQuestion.suggestionsEmpty': 'Henüz öneri yok. Başka bir grup için = tuşuna basın.',
-  'focusQuestion.suggestionsHint':
-    'Alternatifler (sayfa başına 5: − önceki, = sonraki; son sayfada = daha fazla yükler)',
+  'focusQuestion.suggestionsHint': 'Alternatifler (sayfa başına 5: − önceki, = sonraki; son sayfada = daha fazla yükler)',
   'focusQuestion.suggestionsRequestFailed': 'Öneri isteği başarısız',
   'focusQuestion.title': 'Standart mod · Bu kavram haritası hangi odak sorusunu yanıtlamalı?',
   'focusQuestion.tooShort': 'Lütfen kısa bir odak sorusu girin',
   'focusQuestion.validate': 'YZ kontrolü',
   'focusQuestion.validationRequestFailed': 'Doğrulama isteği başarısız',
   'focusQuestion.weakLabel': 'Zayıf',
-  'mindmate.backupServerNotice':
-    'Ana mesaj sunucusunda bir sorun var, bu yüzden yedek sunucudasınız. Konuşmayı almak için lütfen birkaç dakika sonra geri gelin.',
-  'mindmate.mainServerDownRetry':
-    'Ana mesajlaşma sunucusu kullanılamıyor olabilir. Lütfen tekrar deneyin; yedekleme sunucusu otomatik olarak kullanılacaktır.',
-  'mindmate.backupServerFailed':
-    'Yedekleme sunucusu da yanıtlamayı tamamlamadı. Lütfen daha sonra tekrar deneyin.',
+  'mindmate.backupServerNotice': 'Ana mesaj sunucusunda bir sorun var, bu yüzden yedek sunucudasınız. Konuşmayı almak için lütfen birkaç dakika sonra geri gelin.',
+  'mindmate.mainServerDownRetry': 'Ana mesajlaşma sunucusu kullanılamıyor olabilir. Lütfen tekrar deneyin; yedekleme sunucusu otomatik olarak kullanılacaktır.',
+  'mindmate.backupServerFailed': 'Yedekleme sunucusu da yanıtlamayı tamamlamadı. Lütfen daha sonra tekrar deneyin.',
   'mindmate.networkRetry': 'Ağda anormallik, lütfen ağı kontrol edin ve tekrar deneyin.',
   'mindmate.replyCutOff': 'Yanıt kesildi, lütfen tekrar deneyin.',
   'mindmate.serviceRetry': 'Bu istek tamamlanmadı. Lütfen tekrar deneyin.',
   'mindmate.noReply': 'Cevap alınmadı. Lütfen tekrar deneyin.',
-  'mindmate.defaultSuggestion1':
-    'Paralelkenar dersi için hangi bilişsel çatışmaları tasarlayabilirim?',
+  'mindmate.defaultSuggestion1': 'Paralelkenar dersi için hangi bilişsel çatışmaları tasarlayabilirim?',
   'mindmate.defaultSuggestion10': 'Tarih dersinde durumsal öğretim nasıl kullanılır?',
   'mindmate.defaultSuggestion11': 'Fizik deneylerinde hangi güvenlik konularına dikkat edilmeli?',
   'mindmate.defaultSuggestion12': 'Öğrenci biliş düzeyine uygun ödev nasıl tasarlanır?',
@@ -119,13 +104,11 @@ export default {
   'mindmate.input.filesMore': 'More files',
   'mindmate.input.attachFile': 'Dosya ekle',
   'mindmate.input.dropHint': 'Dosyayı yüklemek için bırakın',
-  'mindmate.input.unsupportedFile': "Yalnızca görselleri, Word, PDF veya PPT'yi destekler",
-  'mindmate.input.docNotSupported':
-    '.doc biçimi henüz desteklenmiyor. Lütfen yüklemeden önce dosyayı .docx biçimine dönüştürün.',
+  'mindmate.input.unsupportedFile': 'Yalnızca görselleri, Word, PDF veya PPT\'yi destekler',
+  'mindmate.input.docNotSupported': '.doc biçimi henüz desteklenmiyor. Lütfen yüklemeden önce dosyayı .docx biçimine dönüştürün.',
   'mindmate.input.fileTooLarge': 'Dosya çok büyük, maksimum boyut {limit}MB',
   'mindmate.input.placeholder': 'Sorunuzu yazın...',
-  'mindmate.input.canvasPlaceholder':
-    'Simgeler hakkında soru sorarsanız lütfen "Dahil Et" simge bilgilerine geçin.',
+  'mindmate.input.canvasPlaceholder': 'Simgeler hakkında soru sorarsanız lütfen "Dahil Et" simge bilgilerine geçin.',
   'mindmate.newChat': 'Yeni sohbet',
   'mindmate.goHome': 'MindMate Ana Sayfasına Dön',
   'mindmate.otherModules': 'Diğer modüller',
@@ -138,26 +121,16 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'Bu bir diyagramdır.',
-  'mindmate.diagramContext.purpose.circle_map':
-    'Daire diyagramları merkezi bir kelimenin etrafında çağrışımlar geliştirmek için kullanılır.',
-  'mindmate.diagramContext.purpose.bubble_map':
-    'Kabarcık grafikleri bir nesnenin özelliklerini tanımlamak için kullanılır.',
-  'mindmate.diagramContext.purpose.double_bubble_map':
-    'Çift kabarcık grafikleri, iki şey arasındaki benzerlikleri ve farklılıkları karşılaştırmak için kullanılır.',
-  'mindmate.diagramContext.purpose.tree_map':
-    'Ağaç diyagramları, nesneleri bir kritere göre sınıflandırmak için kullanılır.',
-  'mindmate.diagramContext.purpose.brace_map':
-    'Parantez diyagramları bir bütünü bileşenlerine ayırmak için kullanılır.',
-  'mindmate.diagramContext.purpose.flow_map':
-    'Akış şemaları bir sürecin adımlarını sırayla listelemek için kullanılır.',
-  'mindmate.diagramContext.purpose.multi_flow_map':
-    'Bir olayın nedenlerini ve sonuçlarını analiz etmek için karmaşık akış şemaları kullanılır.',
-  'mindmate.diagramContext.purpose.bridge_map':
-    'Bir dizi analoji kullanarak bir ilişkiyi göstermek için bir köprü diyagramı kullanılır.',
-  'mindmate.diagramContext.purpose.concept_map':
-    'Kavram haritaları, kavramları ve kavramlar arasındaki ilişkileri bilgi yapılarına göre düzenlemek için kullanılır.',
-  'mindmate.diagramContext.purpose.mindmap':
-    'Zihin haritaları merkezi bir konudan dışarıya doğru genişlemek için kullanılır.',
+  'mindmate.diagramContext.purpose.circle_map': 'Daire diyagramları merkezi bir kelimenin etrafında çağrışımlar geliştirmek için kullanılır.',
+  'mindmate.diagramContext.purpose.bubble_map': 'Kabarcık grafikleri bir nesnenin özelliklerini tanımlamak için kullanılır.',
+  'mindmate.diagramContext.purpose.double_bubble_map': 'Çift kabarcık grafikleri, iki şey arasındaki benzerlikleri ve farklılıkları karşılaştırmak için kullanılır.',
+  'mindmate.diagramContext.purpose.tree_map': 'Ağaç diyagramları, nesneleri bir kritere göre sınıflandırmak için kullanılır.',
+  'mindmate.diagramContext.purpose.brace_map': 'Parantez diyagramları bir bütünü bileşenlerine ayırmak için kullanılır.',
+  'mindmate.diagramContext.purpose.flow_map': 'Akış şemaları bir sürecin adımlarını sırayla listelemek için kullanılır.',
+  'mindmate.diagramContext.purpose.multi_flow_map': 'Bir olayın nedenlerini ve sonuçlarını analiz etmek için karmaşık akış şemaları kullanılır.',
+  'mindmate.diagramContext.purpose.bridge_map': 'Bir dizi analoji kullanarak bir ilişkiyi göstermek için bir köprü diyagramı kullanılır.',
+  'mindmate.diagramContext.purpose.concept_map': 'Kavram haritaları, kavramları ve kavramlar arasındaki ilişkileri bilgi yapılarına göre düzenlemek için kullanılır.',
+  'mindmate.diagramContext.purpose.mindmap': 'Zihin haritaları merkezi bir konudan dışarıya doğru genişlemek için kullanılır.',
   'mindmate.diagramContext.field.center': 'Ana kelime: {text}',
   'mindmate.diagramContext.field.topic': 'Konu: {text}',
   'mindmate.diagramContext.field.whole': 'Genel: {text}',
@@ -170,7 +143,7 @@ export default {
   'mindmate.diagramContext.field.contexts': 'İlişkilendirmeler: {items}',
   'mindmate.diagramContext.field.attributes': 'Özellikler: {items}',
   'mindmate.diagramContext.field.similarities': 'Benzerlikler: {items}',
-  'mindmate.diagramContext.field.diffs': "{name}'nin farklılıkları: {items}",
+  'mindmate.diagramContext.field.diffs': '{name}\'nin farklılıkları: {items}',
   'mindmate.diagramContext.field.causes': 'Sebep: {items}',
   'mindmate.diagramContext.field.effects': 'Sonuç: {items}',
   'mindmate.diagramContext.field.compare': 'Karşılaştırın: {left} ile {right}',
@@ -187,17 +160,13 @@ export default {
   'mindmate.openInCanvas': 'Tuvalde düzenle',
   'mindmate.openCanvasFailed': 'Diyagram tuvalde açılamadı.',
   'mindmate.openCanvasLoginRequired': 'Bu diyagramı tuvalde açmak için giriş yapın.',
-  'mindmate.openCanvasNoLibraryId':
-    'Diyagram kitaplığınıza kaydedilmedi. Giriş yapıp tekrar deneyin.',
-  'mindmate.openCanvasSaveRetry':
-    'Bu diyagram kitaplığınıza otomatik kaydedilemedi. Yeniden oluşturun; sürerse yöneticinize başvurun.',
+  'mindmate.openCanvasNoLibraryId': 'Diyagram kitaplığınıza kaydedilmedi. Giriş yapıp tekrar deneyin.',
+  'mindmate.openCanvasSaveRetry': 'Bu diyagram kitaplığınıza otomatik kaydedilemedi. Yeniden oluşturun; sürerse yöneticinize başvurun.',
   'mindmate.openCanvasSwitchTitle': 'Diyagram değiştir',
-  'mindmate.openCanvasSwitchBody':
-    '“{target}” tuvalde açılsın mı? Geçerli diyagram “{current}”. Geçerli tuvaldeki kaydedilmemiş değişiklikler kaybolabilir.',
+  'mindmate.openCanvasSwitchBody': '“{target}” tuvalde açılsın mı? Geçerli diyagram “{current}”. Geçerli tuvaldeki kaydedilmemiş değişiklikler kaybolabilir.',
   'mindmate.openCanvasSwitchOk': 'Aç',
   'mindmate.diagramLibraryFull': 'Diyagram kitaplığı dolu. Eski diyagramları silip tekrar deneyin.',
-  'mindmate.diagramPreviewExpired':
-    'Bu önizleme tarayıcı önbelleğinizde artık yok—geçici görsel temizlendi. Diyagramı açmak için bu bildirime dokunun veya aşağıdaki «Tuvalde düzenle»yi kullanın.',
+  'mindmate.diagramPreviewExpired': 'Bu önizleme tarayıcı önbelleğinizde artık yok—geçici görsel temizlendi. Diyagramı açmak için bu bildirime dokunun veya aşağıdaki «Tuvalde düzenle»yi kullanın.',
   'mindmate.tooltip.copy': 'Kopyala',
   'mindmate.tooltip.dislike': 'Beğenme',
   'mindmate.tooltip.edit': 'Düzenle',
@@ -206,22 +175,16 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'Paylaş',
   'mindmate.exportWordTemplate': 'Word şablonunu dışa aktar',
-  'mindmate.tooltip.exportWordTemplate':
-    'Pekin Normal Üniversitesi düşünce geliştirme sınıfı öğretim tasarım şablonuna göre dışa aktarma',
-  'mindmate.exportWordTemplateOk': "Öğretim Tasarımı Word'ü dışa aktarıldı",
-  'mindmate.exportWordTemplateStarted':
-    'Öğretim tasarımı Word oluşturuluyor ve tamamlandıktan sonra otomatik olarak indirilecek (bu sayfadan ayrılabilirsiniz)',
+  'mindmate.tooltip.exportWordTemplate': 'Pekin Normal Üniversitesi düşünce geliştirme sınıfı öğretim tasarım şablonuna göre dışa aktarma',
+  'mindmate.exportWordTemplateOk': 'Öğretim Tasarımı Word\'ü dışa aktarıldı',
+  'mindmate.exportWordTemplateStarted': 'Öğretim tasarımı Word oluşturuluyor ve tamamlandıktan sonra otomatik olarak indirilecek (bu sayfadan ayrılabilirsiniz)',
   'mindmate.exportWordTemplateFail': 'Word şablonu dışa aktarılamadı, lütfen tekrar deneyin',
   'mindmate.exportWordTemplateFailNotFlagged': 'Bu yanıt Word şablonu olarak dışa aktarılamaz',
-  'mindmate.exportWordTemplateFailTooLarge':
-    'Öğretim tasarımı içeriği çok uzun ve dışa aktarılamıyor',
-  'mindmate.exportWordTemplateFailNetwork':
-    'Ağda anormallik, Word indirme işlemi tamamlanmadı, lütfen tekrar deneyin',
-  'mindmate.exportWordTemplateFailServer':
-    "Sunucu Word'ü oluşturamadı. Lütfen daha sonra tekrar deneyin.",
+  'mindmate.exportWordTemplateFailTooLarge': 'Öğretim tasarımı içeriği çok uzun ve dışa aktarılamıyor',
+  'mindmate.exportWordTemplateFailNetwork': 'Ağda anormallik, Word indirme işlemi tamamlanmadı, lütfen tekrar deneyin',
+  'mindmate.exportWordTemplateFailServer': 'Sunucu Word\'ü oluşturamadı. Lütfen daha sonra tekrar deneyin.',
   'mindmate.convertToDocument': 'Belgeye dönüştür',
-  'mindmate.tooltip.convertToDocument':
-    'Bu yanıtı Word olarak kaydedin ve araştırma ürünlerine ekleyin',
+  'mindmate.tooltip.convertToDocument': 'Bu yanıtı Word olarak kaydedin ve araştırma ürünlerine ekleyin',
   'mindmate.convertToDocumentOk': 'Zaten dahil edilen ürünler',
   'mindmate.untitled': 'Adsız',
   'mindmate.greetMorning': 'Günaydın öğretmenim {name}',
@@ -240,19 +203,15 @@ export default {
   'aiBrainstorm.error.couldNotGenerateBranches': 'Dallar oluşturulamadı',
   'aiBrainstorm.error.createDiagramFirst': 'Lütfen önce bir diyagram oluşturun',
   'aiBrainstorm.error.enterTopicText': 'Lütfen konu düğümü için metin girin',
-  'aiBrainstorm.error.replacePlaceholder':
-    'Lütfen gerçek bir konu girin, varsayılan yer tutucuyu değiştirin',
+  'aiBrainstorm.error.replacePlaceholder': 'Lütfen gerçek bir konu girin, varsayılan yer tutucuyu değiştirin',
   'aiBrainstorm.fallbackTopicA': 'Konu A',
   'aiBrainstorm.fallbackTopicB': 'Konu B',
   'aiBrainstorm.finish': 'Bitir',
   'aiBrainstorm.generatingIdeas': 'Fikirler oluşturuluyor...',
   'aiBrainstorm.generatingProgress': 'Oluşturuluyor... {count} alındı',
-  'aiBrainstorm.helpDimension':
-    "Yalnızca tam 1 boyut seçin, ardından devam için İleri'ye tıklayın.",
-  'aiBrainstorm.helpFinish':
-    "Düğümleri seçmek için tıklayın, ardından diyagrama eklemek için Bitir'e tıklayın.",
-  'aiBrainstorm.helpNext':
-    "Düğümleri seçin, ardından ikinci aşama düğümleri oluşturmak için İleri'ye tıklayın.",
+  'aiBrainstorm.helpDimension': 'Yalnızca tam 1 boyut seçin, ardından devam için İleri\'ye tıklayın.',
+  'aiBrainstorm.helpFinish': 'Düğümleri seçmek için tıklayın, ardından diyagrama eklemek için Bitir\'e tıklayın.',
+  'aiBrainstorm.helpNext': 'Düğümleri seçin, ardından ikinci aşama düğümleri oluşturmak için İleri\'ye tıklayın.',
   'aiBrainstorm.history.replaceAddNodes': 'Düğümleri değiştir/ekle',
   'aiBrainstorm.loadMore': 'Daha fazla yükle',
   'aiBrainstorm.next': 'İleri',
@@ -309,8 +268,7 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'zihin haritası',
   'rootConceptModal.addBranchAria': 'Dal ekle',
   'rootConceptModal.addBranchTooltip': 'Dal ekle (yinelenenlerden kaçının)',
-  'rootConceptModal.helpFooter':
-    'Her sekme bir bilgi dalıdır; kavramlar köke bağlanabilir ve sonra çapraz bağlanabilir. Köke otomatik bağlamak için tuvale sürükleyin.',
+  'rootConceptModal.helpFooter': 'Her sekme bir bilgi dalıdır; kavramlar köke bağlanabilir ve sonra çapraz bağlanabilir. Köke otomatik bağlamak için tuvale sürükleyin.',
   'rootConceptModal.splittingLoading': 'Dallar ayrılıyor ve kavramlar oluşturuluyor…',
   'rootConceptModal.tabTitleRoot': 'Kök kavram: {text}',
   'rootConceptModal.title': 'Kök kavram',
@@ -320,8 +278,7 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'Okul seminerine katıl',
   'mindmate.collabJoinPublicSeminar': 'Herkese açık seminere katıl',
   'mindmate.collabStartSession': 'Bir seminer başlatın',
-  'mindmate.collabStartSessionHint':
-    'Tarihsel konuşmalardan birini seçin ve kampüs içi veya ortak alanlar arasında seçim yapın.',
+  'mindmate.collabStartSessionHint': 'Tarihsel konuşmalardan birini seçin ve kampüs içi veya ortak alanlar arasında seçim yapın.',
   'mindmate.collabStartSessionScope': 'Seminer kapsamı',
   'mindmate.collabStartSessionOrg': 'Kampüste',
   'mindmate.collabStartSessionPublic': 'halk',
@@ -331,8 +288,7 @@ export default {
   'mindmate.collabLaunchOrg': 'Okul sohbet odası başlat',
   'mindmate.collabLaunchNetwork': 'Herkese açık sohbet odası başlat',
   'mindmate.collabLaunchTooltip': 'Sohbet odası başlat',
-  'mindmate.collabLaunchHistoryHint':
-    'Mevcut görüşme grup sohbet geçmişi olarak kaydedilecek ve üyeler tarafından görülebilecek.',
+  'mindmate.collabLaunchHistoryHint': 'Mevcut görüşme grup sohbet geçmişi olarak kaydedilecek ve üyeler tarafından görülebilecek.',
   'mindmate.collabChatroomBadge': 'Sohbet odası modu',
   'mindmate.collabSeminarOrg': 'Okul semineri',
   'mindmate.collabSeminarPublic': 'Herkese açık seminer',
@@ -355,22 +311,18 @@ export default {
   'mindmate.collabPokeSent': 'Dürte gönderildi',
   'mindmate.collabPokeOffline': 'Çevrimdışı görünüyorlar; mümkünse dürte kuyruğa alındı',
   'mindmate.collabPokeFailed': 'Dürte gönderilemedi',
-  'mindmate.collabInputPlaceholder':
-    "Mesaj gönderin veya YZ'ye sormak için {'@'}MindMate kullanın…",
+  'mindmate.collabInputPlaceholder': 'Mesaj gönderin veya YZ\'ye sormak için {\'@\'}MindMate kullanın…',
   'mindmate.collabRecipientTabsLabel': 'Mesaj alıcısı',
   'mindmate.collabRecipientAll': 'Herkese',
-  'mindmate.collabInputPlaceholderMindmate': "YZ'ye sorun…",
+  'mindmate.collabInputPlaceholderMindmate': 'YZ\'ye sorun…',
   'mindmate.collabInputPlaceholderAll': 'Bu odadaki öğretmenlere mesaj…',
-  'mindmate.collabInputPlaceholderSeminar': "Bir mesaj gönderin veya {'@'}{agentName}",
-  'mindmate.collabInputHint':
-    "Düz mesajlar yalnızca öğretmenlere görünür; {'@'}MindMate YZ'yi tetikler (paylaşılan sohbet)",
+  'mindmate.collabInputPlaceholderSeminar': 'Bir mesaj gönderin veya {\'@\'}{agentName}',
+  'mindmate.collabInputHint': 'Düz mesajlar yalnızca öğretmenlere görünür; {\'@\'}MindMate YZ\'yi tetikler (paylaşılan sohbet)',
   'mindmate.collabSharedPanelTitle': 'Sohbet odasına katıl',
-  'mindmate.collabSharedCodeHint':
-    'Paylaşılan MindMate sohbet odasına katılmak için davet kodunu (xxx-xxx) girin.',
+  'mindmate.collabSharedCodeHint': 'Paylaşılan MindMate sohbet odasına katılmak için davet kodunu (xxx-xxx) girin.',
   'mindmate.collabStartOrg': 'Kurum odası başlat',
   'mindmate.collabStartNetwork': 'Başlat ve kodu paylaş',
-  'mindmate.collabJoinByCode':
-    'Paylaşılan MindMate odasına katılmak için 6 karakterlik davet kodu girin.',
+  'mindmate.collabJoinByCode': 'Paylaşılan MindMate odasına katılmak için 6 karakterlik davet kodu girin.',
   'mindmate.collabParticipants': 'katılımcı',
   'mindmate.collabNoOrgSessions': 'Aktif kurum odası yok',
   'mindmate.collabStarted': 'İşbirliği odası başlatıldı',
@@ -386,8 +338,7 @@ export default {
   'mindmate.collabRoomClosing': 'Ev sahibi bu semineri sonlandırıyor…',
   'mindmate.collabConnectionDenied': 'Bu seminere bağlanılamadı.',
   'mindmate.collabConnectionAuthFailed': 'Oturumunuzun süresi doldu. Lütfen tekrar giriş yapın.',
-  'mindmate.collabConnectionLimit':
-    'Çok fazla açık bağlantı. Başka bir sekmeyi kapatıp tekrar deneyin.',
+  'mindmate.collabConnectionLimit': 'Çok fazla açık bağlantı. Başka bir sekmeyi kapatıp tekrar deneyin.',
   'mindmate.collabDuplicateTab': 'Bu seminer başka bir sekme veya pencerede açık.',
   'mindmate.collabStreamAborted': 'Yanıt kesildi',
   'mindmate.collabMindmateResponding': 'MindMate yanıtlıyor — lütfen bekleyin',
@@ -420,19 +371,15 @@ export default {
   'mindmate.collabSavedLibraryTitle': 'Kayıtlı seminerler',
   'mindmate.collabSavedReadOnly': 'Seminer sona erdi ve konuşmanın tamamı aşağıda yer alıyor.',
   'mindmate.collabSavedOpenFailed': 'Kaydedilen seminer açılamıyor',
-  'mindmate.collabSavedTruncated':
-    'Konuşma daha uzundur, en güncel transkripsiyon burada gösterilmektedir.',
+  'mindmate.collabSavedTruncated': 'Konuşma daha uzundur, en güncel transkripsiyon burada gösterilmektedir.',
   'mindmate.collabSavedRenameTitle': 'Atölyeyi yeniden adlandır',
   'mindmate.collabSavedRenamePrompt': 'Yeni seminer adını girin',
   'mindmate.collabSavedRenamed': 'yeniden adlandırıldı',
-  'mindmate.collabSavedRenameFailed':
-    'Yeniden adlandırma başarısız oldu, lütfen daha sonra tekrar deneyin',
+  'mindmate.collabSavedRenameFailed': 'Yeniden adlandırma başarısız oldu, lütfen daha sonra tekrar deneyin',
   'mindmate.collabSavedDeleteTitle': 'Semineri sil',
-  'mindmate.collabSavedDeleteConfirm':
-    'Bu semineri silmek istediğinizden emin misiniz? Bu eylem geri alınamaz.',
+  'mindmate.collabSavedDeleteConfirm': 'Bu semineri silmek istediğinizden emin misiniz? Bu eylem geri alınamaz.',
   'mindmate.collabSavedDeleted': 'Silindi',
-  'mindmate.collabSavedDeleteFailed':
-    'Silme işlemi başarısız oldu, lütfen daha sonra tekrar deneyin',
+  'mindmate.collabSavedDeleteFailed': 'Silme işlemi başarısız oldu, lütfen daha sonra tekrar deneyin',
   'mindmate.collabSavedPinFailed': 'PIN güncellenemedi. Lütfen daha sonra tekrar deneyin.',
   'mindmate.dmDrawerTitle': 'Direkt mesaj',
   'mindmate.dmDrawerPlaceholder': 'Bir mesaj yazın…',
@@ -442,8 +389,7 @@ export default {
   'mindmate.home.modeSeminar': 'Grup sohbeti tartışması',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.home.seminarDemoShortLabel': 'Demo',
-  'mindmate.seminarDemo.readonly':
-    'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Seminer konusunu girin',
   'mindmate.home.seminarSuggestLabel': 'Şöyle başlayabilirsiniz:',
   'mindmate.home.seminarSuggestStart': 'Kampüs içi öğretim ve araştırmayı başlatın',
@@ -469,10 +415,8 @@ export default {
   'mindmate.home.brief.participants': 'Katılımcılar',
   'mindmate.home.brief.visibilityOrg': 'Kampüs içi eğitim ve araştırma',
   'mindmate.home.brief.visibilityNetwork': 'Okullar arası öğretim ve araştırma',
-  'mindmate.home.brief.orgHint':
-    'Okul üyelerinin aynı fikirde olması gerekmez. Etkinleştirildikten sonra doğrudan birbirlerinin tarih öğretiminde ve araştırmasında görünecekler.',
-  'mindmate.home.brief.networkHint':
-    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint': 'Okul üyelerinin aynı fikirde olması gerekmez. Etkinleştirildikten sonra doğrudan birbirlerinin tarih öğretiminde ve araştırmasında görünecekler.',
+  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'Henüz rol ataması yok',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'Eşleşen kişi yok',
@@ -491,22 +435,16 @@ export default {
   'mindmate.home.brief.orgSearch': 'Arama organizasyonu',
   'mindmate.home.brief.orgSelectAll': 'Tümünü seç',
   'mindmate.home.brief.orgClearAll': 'Temizlemek',
-  'mindmate.home.brief.orgInviteHint':
-    'Diğer kuruluşları tarayın ve öğretmen davet kutusunu işaretleyin ve karşı taraf kabul ettikten sonra katılın.',
-  'mindmate.home.brief.orgListEmpty':
-    'Şu anda filtrelenecek kuruluş yok, lütfen daha sonra tekrar deneyin.',
-  'mindmate.home.brief.phoneInviteHint':
-    'Daveti aramak ve kontrol etmek için karşı tarafın kayıtlı cep telefonu numarasını girin. Karşı taraf katılmayı kabul eder.',
-  'mindmate.home.brief.inviteCodeHint':
-    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.orgInviteHint': 'Diğer kuruluşları tarayın ve öğretmen davet kutusunu işaretleyin ve karşı taraf kabul ettikten sonra katılın.',
+  'mindmate.home.brief.orgListEmpty': 'Şu anda filtrelenecek kuruluş yok, lütfen daha sonra tekrar deneyin.',
+  'mindmate.home.brief.phoneInviteHint': 'Daveti aramak ve kontrol etmek için karşı tarafın kayıtlı cep telefonu numarasını girin. Karşı taraf katılmayı kabul eder.',
+  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'Davetiye kodu oluştur',
   'mindmate.home.brief.inviteCodeRefresh': 'Başka birini değiştir',
   'mindmate.home.brief.inviteCopyMessage': 'Davet metnini kopyala',
-  'mindmate.home.brief.inviteShareText':
-    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'Davet metni kopyalandı',
-  'mindmate.home.brief.inviteCodeAfterStart':
-    'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'Üyeleri seçin',
   'mindmate.home.brief.memberSelected': '{count} selected',
   'mindmate.home.brief.memberSelectedEmpty': 'Davet etmek istediğiniz üyeleri soldan seçin',
@@ -523,8 +461,7 @@ export default {
   'mindmate.home.brief.roleAssign': 'Rol ataması',
   'mindmate.home.brief.role.leader': 'Takım lideri',
   'mindmate.home.brief.transferLeaderTitle': 'Transfer ekibi lideri',
-  'mindmate.home.brief.transferLeaderConfirm':
-    'Ekip liderini "{name}" ekibine aktarmayı onaylıyor musunuz? Aktarım sonrasında seminerleri sonlandırma, rol değiştirme ve üyeleri çıkarma haklarını kaybedersiniz.',
+  'mindmate.home.brief.transferLeaderConfirm': 'Ekip liderini "{name}" ekibine aktarmayı onaylıyor musunuz? Aktarım sonrasında seminerleri sonlandırma, rol değiştirme ve üyeleri çıkarma haklarını kaybedersiniz.',
   'mindmate.home.brief.role.leadPrep': 'ana yedek kişi',
   'mindmate.home.brief.role.coPrep': 'Destekçi',
   'mindmate.home.brief.role.expert': 'uzman',
@@ -539,8 +476,7 @@ export default {
   'mindmate.home.brief.resources': 'Kaynak hazırlama',
   'mindmate.home.brief.optional': 'İsteğe bağlı',
   'mindmate.home.brief.more': 'Daha fazla ayar',
-  'mindmate.home.brief.resourceHint':
-    'Öğretim materyalleri, teorik materyaller, vaka materyalleri vb. belge veya resimleri yükleyebilirsiniz.',
+  'mindmate.home.brief.resourceHint': 'Öğretim materyalleri, teorik materyaller, vaka materyalleri vb. belge veya resimleri yükleyebilirsiniz.',
   'mindmate.home.brief.upload': 'Dosyaları yükle',
   'mindmate.home.brief.skipResources': 'Henüz yüklenmiyor',
   'mindmate.home.brief.open': 'Öğretmeye ve araştırmaya başlayın',
@@ -549,13 +485,11 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'Lütfen önce doldurun: {parts}',
   'mindmate.home.memberDialogTitle': 'Katılımcı öğretmenleri seçin',
-  'mindmate.home.memberDialogHint':
-    'Meslektaşlarınızı seçtikten sonra bir öğretim ve araştırma grubu oluşturun ve onları kampüsteki bu seminere katılmaya davet edin.',
+  'mindmate.home.memberDialogHint': 'Meslektaşlarınızı seçtikten sonra bir öğretim ve araştırma grubu oluşturun ve onları kampüsteki bu seminere katılmaya davet edin.',
   'mindmate.home.memberDialogConfirm': 'Bir öğretim ve araştırma grubu oluşturun',
   'mindmate.home.memberDialogEmpty': 'Davet edilecek iş arkadaşı yok',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint':
-    'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'a ekle',
   'mindmate.home.groupInfo': 'Grup bilgileri',
   'mindmate.taskPane.members': 'üye',
@@ -566,8 +500,7 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'Üye ara',
   'mindmate.highlights.title': 'Grubun özü',
-  'mindmate.highlights.hint':
-    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'Henüz grup özü yok',
   'mindmate.highlights.pin': 'Öz olarak ayarla',
   'mindmate.highlights.added': 'Zaten grup özüne katıldım',
@@ -577,12 +510,11 @@ export default {
   'mindmate.highlights.filterMine': '{n} ayarladım',
   'mindmate.highlights.locate': 'Sohbet konumunu bulun',
   'mindmate.highlights.createdBy': 'Oluşturma tarihi: · {name}',
-  'mindmate.highlights.removeHint':
-    'Yalnızca grup sahipleri ile öğretim ve araştırma yöneticileri önemli mesajları kaldırabilir',
+  'mindmate.highlights.removeHint': 'Yalnızca grup sahipleri ile öğretim ve araştırma yöneticileri önemli mesajları kaldırabilir',
   'mindmate.highlights.noticeSetOwn': 'Mesajınız öne çıkan mesaj olarak ayarlandı',
-  'mindmate.highlights.noticeSetOther': "{name}'nin mesajı öne çıkan mesaj olarak ayarlandı",
+  'mindmate.highlights.noticeSetOther': '{name}\'nin mesajı öne çıkan mesaj olarak ayarlandı',
   'mindmate.highlights.noticeCancelOwn': 'Öne çıkan mesajınız iptal edildi.',
-  'mindmate.highlights.noticeCancelOther': "{name}'in öne çıkanları iptal edildi.",
+  'mindmate.highlights.noticeCancelOther': '{name}\'in öne çıkanları iptal edildi.',
   'mindmate.highlights.cancelMine': 'Grup özünü iptal et',
   'mindmate.highlights.expand': 'Genişletmek',
   'mindmate.highlights.topic': 'Topic · {topic}',
@@ -593,15 +525,13 @@ export default {
   'mindmate.home.renameSeminarSaved': 'Eğitim ve araştırma derneğinin adı güncellendi',
   'mindmate.home.renameSeminarFailed': 'Öğretim seminerinin adı güncellenemiyor',
   'mindmate.home.inviteDialogTitle': 'Seminere katılmaya davet edin',
-  'mindmate.home.inviteDialogHint':
-    'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'Davetiye bağlantısını kopyala',
   'mindmate.home.inviteCopyCode': 'Davetiye kodunu kopyala',
   'mindmate.home.inviteCopied': 'Davetiye bağlantısı kopyalandı',
   'mindmate.home.inviteCodeCopied': 'Davetiye kodu kopyalandı',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint':
-    'Bu seminer için paylaşılan arka plan materyallerini odadaki herkesin görebilmesi için yükleyin.',
+  'mindmate.folder.hint': 'Bu seminer için paylaşılan arka plan materyallerini odadaki herkesin görebilmesi için yükleyin.',
   'mindmate.folder.upload': 'Dosyaları yükle',
   'mindmate.folder.uploaded': 'Paylaşılan kaynaklar eklendi',
   'mindmate.shelf.archive': 'Arşiv',
@@ -617,12 +547,9 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} "{title}" ifadesini üründen kaldırdı',
   'mindmate.shelf.noticeRemovedResourceOwn': '"{title}" ifadesini kaynaktan kaldırdınız',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} "{title}"yi kaynaktan kaldırdı',
-  'mindmate.seminar.spectatorLead':
-    'Gözlemleyip öğreniyorsunuz. Tartışmaları izleyebilir, materyalleri açabilir ve diğer kişilerin resimlerini kendi tuvalinize kaydedebilirsiniz.',
-  'mindmate.seminar.spectatorLimit':
-    'Konuşulamaz, yanıtlanamaz, yüklenemez, indirilemez, alıntı yapılamaz veya davet edilemez.',
-  'mindmate.seminar.spectatorFiles':
-    'Görüntülemek için açılabilir ancak indirilemez veya değiştirilemez.',
+  'mindmate.seminar.spectatorLead': 'Gözlemleyip öğreniyorsunuz. Tartışmaları izleyebilir, materyalleri açabilir ve diğer kişilerin resimlerini kendi tuvalinize kaydedebilirsiniz.',
+  'mindmate.seminar.spectatorLimit': 'Konuşulamaz, yanıtlanamaz, yüklenemez, indirilemez, alıntı yapılamaz veya davet edilemez.',
+  'mindmate.seminar.spectatorFiles': 'Görüntülemek için açılabilir ancak indirilemez veya değiştirilemez.',
   'mindmate.highlights.export': 'paylaşmak',
   'mindmate.highlights.exportAll': 'Tümünü paylaş',
   'mindmate.highlights.exportPick': 'Paylaşmayı seçin',
@@ -661,12 +588,10 @@ export default {
   'mindmate.artifacts.diagramFallback': 'MindGraph grafiği',
   'mindmate.docViewer.title': 'Belge önizlemesi',
   'mindmate.docViewer.download': 'indirmek',
-  'mindmate.docViewer.unsupported':
-    'Bu dosya formatı şu anda çevrimiçi önizlemeyi desteklemiyor, lütfen indirin ve görüntüleyin.',
+  'mindmate.docViewer.unsupported': 'Bu dosya formatı şu anda çevrimiçi önizlemeyi desteklemiyor, lütfen indirin ve görüntüleyin.',
   'mindmate.docViewer.loadFailed': 'Dosya açılamıyor',
   'mindmate.docViewer.converting': 'Belge okumak için dönüştürülüyor...',
-  'mindmate.docViewer.convertFailed':
-    'Belge dönüştürme işlemi başarısız oldu, lütfen daha sonra tekrar deneyin veya indirip görüntüleyin',
+  'mindmate.docViewer.convertFailed': 'Belge dönüştürme işlemi başarısız oldu, lütfen daha sonra tekrar deneyin veya indirip görüntüleyin',
   'mindmate.docViewer.cite': 'Alıntı',
   'mindmate.docViewer.cited': 'Giriş kutusu eklendi ve gönderilirken eklenecek.',
   'mindmate.docViewer.fullscreen': 'Tam ekran',
@@ -678,13 +603,11 @@ export default {
   'mindmate.folder.pin': 'yukarıya sabitle',
   'mindmate.folder.unpin': 'Sabitlemeyi kaldır',
   'mindmate.folder.delete': 'silmek',
-  'mindmate.folder.deleteConfirm':
-    '"{name}" dosyasını silmek istediğinizden emin misiniz? Silme işleminden sonra geri yüklenemez.',
+  'mindmate.folder.deleteConfirm': '"{name}" dosyasını silmek istediğinizden emin misiniz? Silme işleminden sonra geri yüklenemez.',
   'mindmate.composer.more': 'Daha',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint':
-    'Bir zihin haritası oluşturmak için talimatları girin, örneğin: çift kabarcıklı grafikle karşılaştırın...',
-  'mindmate.composer.mindmateTagHint': "Bir sonraki mesaj MindMate'e gönderilecek",
+  'mindmate.composer.mindgraphHint': 'Bir zihin haritası oluşturmak için talimatları girin, örneğin: çift kabarcıklı grafikle karşılaştırın...',
+  'mindmate.composer.mindmateTagHint': 'Bir sonraki mesaj MindMate\'e gönderilecek',
   'mindmate.composer.voice': 'rekor röportaj',
   'mindmate.composer.voiceMessage': 'Konuşmak için basılı tutun',
   'mindmate.composer.voiceHoldSend': 'Göndermek için bırakın, iptal etmek için yukarı kaydırın',
@@ -696,8 +619,7 @@ export default {
   'mindmate.composer.voiceFailed': 'Mikrofon kullanılamıyor',
   'mindmate.faceChat.title': 'Çevrimdışı yüz yüze öğretimi ve araştırmayı kaydedin',
   'mindmate.faceChat.subtitle': 'Konuşan meslektaşları belirleyin ve görüşme kayıtlarını paylaşın',
-  'mindmate.faceChat.scenes':
-    'Öğretim ve araştırma grubu toplantıları, ders hazırlık seminerleri ve ders dinleme ve değerlendirme için uygundur',
+  'mindmate.faceChat.scenes': 'Öğretim ve araştırma grubu toplantıları, ders hazırlık seminerleri ve ders dinleme ve değerlendirme için uygundur',
   'mindmate.faceChat.start': 'Kaydı başlat',
   'mindmate.faceChat.generate': 'Özet oluştur',
   'mindmate.faceChat.saveFailed': 'Görüşme geçmişi kaydedilemiyor',
@@ -792,17 +714,14 @@ export default {
   'mindmate.summary.collapse': 'kapalı',
   'mindmate.summary.share': 'Resim olarak paylaş',
   'mindmate.summary.kept': 'Bu makinede zaten bırakıldı',
-  'mindmate.summary.editHint':
-    'Her sütun nesilden sonra değiştirilebilir. Verilen dakikalarda boş sütunlar görünmeyecektir.',
+  'mindmate.summary.editHint': 'Her sütun nesilden sonra değiştirilebilir. Verilen dakikalarda boş sütunlar görünmeyecektir.',
   'mindmate.summary.pickHint': 'Dakikalara dahil edilecek mesaj aralığını seçin',
   'mindmate.summary.allHint': 'Bu görüşmedeki tüm mesajları özetleyin',
-  'mindmate.summary.sinceHint':
-    'Yalnızca son dakikanın yayınlanmasından bu yana yeni mesajları topla',
+  'mindmate.summary.sinceHint': 'Yalnızca son dakikanın yayınlanmasından bu yana yeni mesajları topla',
   'mindmate.summary.highlightsHint': 'Yalnızca önemli olarak işaretlenen iletileri toplayın',
   'mindmate.summary.partHint': 'Eklemek istediğiniz mesajları manuel olarak seçin',
   'mindmate.summary.previewTitle': 'Dakika önizlemesi',
-  'mindmate.summary.previewHint':
-    'Düzenlemek için her sütuna tıklanabilir ve değişiklik yapıldıktan sonra hedef seçilebilir.',
+  'mindmate.summary.previewHint': 'Düzenlemek için her sütuna tıklanabilir ve değişiklik yapıldıktan sonra hedef seçilebilir.',
   'mindmate.summary.covered': 'Kapsama süresi',
   'mindmate.summary.range': 'kapsam',
   'mindmate.summary.edit': 'düzenlemek',
@@ -825,23 +744,19 @@ export default {
   'mindmate.summary.host': 'ev sahibi',
   'mindmate.summary.shareShort': 'paylaşmak',
   'mindmate.summary.export': 'İhracat',
-  'mindmate.summary.prompt':
-    'Lütfen aşağıdaki tartışma notlarına dayanarak, sonuçlar, anlaşmazlıklar ve yapılacaklar da dahil olmak üzere konuşmanın bir özetini yazın. Yalnızca özet metni çıktılanır.',
+  'mindmate.summary.prompt': 'Lütfen aşağıdaki tartışma notlarına dayanarak, sonuçlar, anlaşmazlıklar ve yapılacaklar da dahil olmak üzere konuşmanın bir özetini yazın. Yalnızca özet metni çıktılanır.',
   'mindmate.composer.summary': 'Görüşme özeti',
-  'mindmate.composer.mindgraphPrompt':
-    'Lütfen bu tartışmayı bir zihin haritası halinde düzenleyin.',
-  'mindmate.composer.summaryPrompt':
-    'Lütfen şimdiye kadarki araştırmayı özetleyin: sonuçlar, farklılıklar ve yapılacaklar.',
+  'mindmate.composer.mindgraphPrompt': 'Lütfen bu tartışmayı bir zihin haritası halinde düzenleyin.',
+  'mindmate.composer.summaryPrompt': 'Lütfen şimdiye kadarki araştırmayı özetleyin: sonuçlar, farklılıklar ve yapılacaklar.',
   'mindmate.composer.trace': 'İşbirliği izleme analizi',
-  'mindmate.composer.tracePrompt':
-    'Lütfen şu ana kadar yapılan tartışmaya dayanarak işbirlikçi bir izleme analizi yapın: herkesin paylaştığı şeyleri, farklılıkların nerede olduğunu, birlikte inşa edilen anlayışları ve henüz çözülmemiş sorunları işaretleyin.',
+  'mindmate.composer.tracePrompt': 'Lütfen şu ana kadar yapılan tartışmaya dayanarak işbirlikçi bir izleme analizi yapın: herkesin paylaştığı şeyleri, farklılıkların nerede olduğunu, birlikte inşa edilen anlayışları ve henüz çözülmemiş sorunları işaretleyin.',
   'mindmate.composer.agents': 'ajan',
   'mindmate.composer.plugins': 'eklenti',
   'mindmate.group.membersAdded': 'Seminere katılmaya davet edildim',
   'mindmate.group.membersAddFailed': 'Üye eklenemiyor',
   'mindmate.group.roleUpdateFailed': 'Rol değiştirilemiyor',
   'mindmate.group.memberRemoveFailed': 'Üye kaldırılamıyor',
-  'aiModel.inlineRecTooltip': "YZ önerileri için düğümü düzenlerken Tab'a basın",
+  'aiModel.inlineRecTooltip': 'YZ önerileri için düğümü düzenlerken Tab\'a basın',
   'aiModel.tabRecBadge': 'Tab öneri',
   'nodePalette.bridgeAnalogy': 'Analoji',
   'nodePalette.bridgeSource': 'Kaynak',
@@ -853,18 +768,15 @@ export default {
   'nodePalette.error.couldNotGenerateBranches': 'Dallar oluşturulamadı',
   'nodePalette.error.createDiagramFirst': 'Lütfen önce bir diyagram oluşturun',
   'nodePalette.error.enterTopicText': 'Lütfen konu düğümü için metin girin',
-  'nodePalette.error.replacePlaceholder':
-    'Lütfen gerçek bir konu girin, varsayılan yer tutucuyu değiştirin',
+  'nodePalette.error.replacePlaceholder': 'Lütfen gerçek bir konu girin, varsayılan yer tutucuyu değiştirin',
   'nodePalette.fallbackTopicA': 'Konu A',
   'nodePalette.fallbackTopicB': 'Konu B',
   'nodePalette.finish': 'Bitir',
   'nodePalette.generatingIdeas': 'Fikirler oluşturuluyor...',
   'nodePalette.generatingProgress': 'Oluşturuluyor... {count} alındı',
-  'nodePalette.helpDimension': "Yalnızca tam 1 boyut seçin, ardından devam için İleri'ye tıklayın.",
-  'nodePalette.helpFinish':
-    "Düğümleri seçmek için tıklayın, ardından diyagrama eklemek için Bitir'e tıklayın.",
-  'nodePalette.helpNext':
-    "Düğümleri seçin, ardından ikinci aşama düğümleri oluşturmak için İleri'ye tıklayın.",
+  'nodePalette.helpDimension': 'Yalnızca tam 1 boyut seçin, ardından devam için İleri\'ye tıklayın.',
+  'nodePalette.helpFinish': 'Düğümleri seçmek için tıklayın, ardından diyagrama eklemek için Bitir\'e tıklayın.',
+  'nodePalette.helpNext': 'Düğümleri seçin, ardından ikinci aşama düğümleri oluşturmak için İleri\'ye tıklayın.',
   'nodePalette.history.replaceAddNodes': 'Düğümleri değiştir/ekle',
   'nodePalette.loadMore': 'Daha fazla yükle',
   'nodePalette.next': 'İleri',

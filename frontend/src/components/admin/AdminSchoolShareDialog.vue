@@ -8,12 +8,13 @@ import { Copy, Share2 } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
 import SwissGlassCard from '@/components/common/SwissGlassCard.vue'
-import { useLanguage, useNotifications, usePublicSiteUrl } from '@/composables'
+import { schoolInviteSiteUrl, useLanguage, useNotifications, usePublicSiteUrl } from '@/composables'
 
 const props = defineProps<{
   modelValue: boolean
   invitationCode: string
   organizationName?: string
+  publicHostname?: string | null
 }>()
 
 const emit = defineEmits<{
@@ -23,6 +24,7 @@ const emit = defineEmits<{
 const { t } = useLanguage()
 const notify = useNotifications()
 const { publicSiteUrl } = usePublicSiteUrl()
+const inviteSiteUrl = computed(() => schoolInviteSiteUrl(props.publicHostname, publicSiteUrl.value))
 
 const isVisible = computed({
   get: () => props.modelValue,
@@ -37,7 +39,7 @@ const shareMessageText = computed(() =>
   t('admin.shareInviteMessage', {
     orgName: resolvedOrgName.value,
     code: props.invitationCode,
-    siteUrl: publicSiteUrl.value,
+    siteUrl: inviteSiteUrl.value,
   })
 )
 
@@ -45,7 +47,7 @@ const shortInviteText = computed(() =>
   t('admin.schoolInviteCopyPayload', {
     orgName: resolvedOrgName.value,
     code: props.invitationCode,
-    siteUrl: publicSiteUrl.value,
+    siteUrl: inviteSiteUrl.value,
   })
 )
 

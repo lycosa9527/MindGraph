@@ -45,6 +45,7 @@ import {
 import { diagramRibbonCapabilities } from '@/canvas-ribbon/diagramRibbonCapabilities'
 import type { MindMapRibbonTabId } from '@/canvas-ribbon/mindMapRibbonTypes'
 import { useMindMapRibbonActions } from '@/canvas-ribbon/useMindMapRibbonActions'
+import CanvasFileShareButton from '@/components/canvas/CanvasFileShareButton.vue'
 import CanvasKnowledgeModal from '@/components/canvas/CanvasKnowledgeModal.vue'
 import CanvasShareToSeminarDialog from '@/components/canvas/CanvasShareToSeminarDialog.vue'
 import CanvasToolbarMindMapFormat from '@/components/canvas/CanvasToolbarMindMapFormat.vue'
@@ -1050,6 +1051,26 @@ watch(
               </span>
             </I18nTooltip>
           </div>
+          <I18nTooltip
+            k="canvas.share.button"
+            placement="bottom"
+            :disabled="shortLabels || !props.compact"
+          >
+            <span class="inline-flex">
+              <button
+                type="button"
+                class="mm-btn"
+                :aria-label="t('canvas.share.button')"
+                @click="eventBus.emit('canvas:share_requested', {})"
+              >
+                <Share2 class="w-4 h-4" />
+                <MmToolbarLabel
+                  class="mm-btn__label"
+                  k="canvas.share.button"
+                />
+              </button>
+            </span>
+          </I18nTooltip>
         </div>
       </template>
 
@@ -1637,6 +1658,7 @@ watch(
         aria-hidden="true"
       />
     </button>
+    <CanvasFileShareButton />
     <CanvasShareToSeminarDialog v-model="shareSeminarOpen" />
     <CanvasKnowledgeModal v-model:open="knowledgeOpen" />
     <HanddrawnImportManualDialog

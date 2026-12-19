@@ -66,6 +66,13 @@ def test_forwarded_http_proto_is_upgraded(monkeypatch: pytest.MonkeyPatch) -> No
     assert url == "https://www.mindspringedu.com/api/temp_images/diagram_abc.png?sig=1"
 
 
+def test_school_host_keeps_request_origin(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A teacher on yannan gets temp-image URLs on that host, not www."""
+    monkeypatch.setenv("EXTERNAL_BASE_URL", "https://www.mindspringedu.com")
+    url = build_public_temp_image_url(_request("yannan.mindspringedu.com"), "diagram_abc.png?sig=1")
+    assert url == "https://yannan.mindspringedu.com/api/temp_images/diagram_abc.png?sig=1"
+
+
 def test_public_request_scheme_http_is_upgraded(monkeypatch: pytest.MonkeyPatch) -> None:
     """EXTERNAL_HOST fallback uses https for a public hostname."""
     monkeypatch.delenv("EXTERNAL_BASE_URL", raising=False)

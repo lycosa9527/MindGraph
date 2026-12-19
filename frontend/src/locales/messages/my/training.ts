@@ -9,11 +9,9 @@ export default {
   'training.searchOrg': 'ကျောင်းများကိုရှာဖွေပါ။',
   'training.teacherTotal': '{n} ဆရာ၊',
   'training.onlineNow': 'လောလောဆယ် အွန်လိုင်း {n}',
-  'training.confirmStart':
-    'အစပိုင်းတွင် နေရာရှင်းလင်းမည်ဖြစ်ပြီး အွန်လိုင်းဆရာအရေအတွက်ကို စစ်ဆေးမည်ဖြစ်သည်။ စာသင်ခန်းအဆင်သင့်ဖြစ်ပြီးနောက်၊ အွန်လိုင်းဆရာအားလုံးကို ဤအတန်းထဲသို့ခေါ်ဆောင်ရန် သင်တန်းကိုနှိပ်ပါ။ ကျောင်းတစ်ကျောင်းတွင် တစ်ကြိမ်လျှင် သင်တန်းတစ်ခုသာ ရှိနိုင်သည်။',
+  'training.confirmStart': 'အစပိုင်းတွင် နေရာရှင်းလင်းမည်ဖြစ်ပြီး အွန်လိုင်းဆရာအရေအတွက်ကို စစ်ဆေးမည်ဖြစ်သည်။ စာသင်ခန်းအဆင်သင့်ဖြစ်ပြီးနောက်၊ အွန်လိုင်းဆရာအားလုံးကို ဤအတန်းထဲသို့ခေါ်ဆောင်ရန် သင်တန်းကိုနှိပ်ပါ။ ကျောင်းတစ်ကျောင်းတွင် တစ်ကြိမ်လျှင် သင်တန်းတစ်ခုသာ ရှိနိုင်သည်။',
   'training.moduleReady': 'စာသင်ခန်း အဆင်သင့်ဖြစ်ပြီ၊ ကျေးဇူးပြု၍ စတင်သင်ကြားရန် သင်တန်းကို နှိပ်ပါ။',
-  'training.startFirst':
-    'ကျေးဇူးပြု၍ ပထမဦးစွာ "Start" ကိုနှိပ်ပြီး စာသင်ခန်းအဆင်သင့်ဖြစ်ပြီးနောက် သင်တန်းတစ်ခုကို ရွေးချယ်ပါ။',
+  'training.startFirst': 'ကျေးဇူးပြု၍ ပထမဦးစွာ "Start" ကိုနှိပ်ပြီး စာသင်ခန်းအဆင်သင့်ဖြစ်ပြီးနောက် သင်တန်းတစ်ခုကို ရွေးချယ်ပါ။',
   'training.start': 'စတင်ပါ။',
   'training.stop': 'ရပ်',
   'training.free': 'အခမဲ့',
@@ -98,38 +96,28 @@ export default {
   'training.builder.empty': 'သင်တန်းမရှိသေးလို့ အသစ်တစ်ခုကို အရင်ဖန်တီးပါ။',
   'training.builder.info': 'သင်တန်းအချက်အလက်',
   'training.builder.menuLabel': 'အသုံးပြုသူ မီနူး',
-  'training.builder.menuLabelHint':
-    '၎င်းကိုဖြည့်ပြီးနောက်၊ ၎င်းသည်အသုံးပြုသူကိုယ်ပွားမီနူးတွင်ပေါ်လာလိမ့်မည်။ ဤသင်ခန်းစာကို စတင်ရန် နှိပ်ပါ။ မဖော်ပြရန် ကွက်လပ်ချန်ထားပါ။',
+  'training.builder.menuLabelHint': '၎င်းကိုဖြည့်ပြီးနောက်၊ ၎င်းသည်အသုံးပြုသူကိုယ်ပွားမီနူးတွင်ပေါ်လာလိမ့်မည်။ ဤသင်ခန်းစာကို စတင်ရန် နှိပ်ပါ။ မဖော်ပြရန် ကွက်လပ်ချန်ထားပါ။',
   'training.builder.menuLabelPlaceholder': 'ဥပမာ- အောက်တိုဘာလ အပ်ဒိတ်မိတ်ဆက်',
   'training.builder.menuLabelTooLong': 'မီနူးအမည်များသည် စာလုံးရေ ၄၀ အထိ ရှည်နိုင်သည်။',
-  'training.builder.menuLabelLimit':
-    'အသုံးပြုသူမီနူး ပြည့်သွားပါပြီ၊ အကြောင်းအရာတစ်ခုကို ဦးစွာဖျက်ပြီးနောက် ၎င်းကိုထည့်ပါ။',
+  'training.builder.menuLabelLimit': 'အသုံးပြုသူမီနူး ပြည့်သွားပါပြီ၊ အကြောင်းအရာတစ်ခုကို ဦးစွာဖျက်ပြီးနောက် ၎င်းကိုထည့်ပါ။',
   'training.october.menu': 'အောက်တိုဘာလ update',
   'training.october.ribbon': 'အောက်တိုဘာလ',
   'training.october.title': 'အောက်တိုဘာလ update',
-  'training.october.lead':
-    'ကင်းဗတ်စ်၊ အကောင့်များ၊ သင်ယူစရာနေရာများနှင့် သြဂုတ်လမှ ယခုအထိ ကျောင်းအခြေခံလေ့ကျင့်ရေးသို့ ပြောင်းလဲမှုများ။',
+  'training.october.lead': 'ကင်းဗတ်စ်၊ အကောင့်များ၊ သင်ယူစရာနေရာများနှင့် သြဂုတ်လမှ ယခုအထိ ကျောင်းအခြေခံလေ့ကျင့်ရေးသို့ ပြောင်းလဲမှုများ။',
   'training.october.canvas': 'ပတ္တူနှင့် စိတ်မြေပုံ',
-  'training.october.canvasBody':
-    'ထူးခြားသော ကင်းဗတ်စ်|စိတ်မြေပုံ ရှစ်မျိုးနှင့် အယူအဆမြေပုံ အမျိုးအစားများသည် တူညီသော တက်ဘ်များကို မျှဝေပါသည်။\nNode ပုံသဏ္ဍာန် | လုံးဝန်းသောထောင့်များ၊ ထောင့်မှန်စတုဂံ၊ ဘဲဥပုံ သို့မဟုတ် မျဉ်းသားထားသော အရောင်သည် သက်တံရောင်အပြင်အဆင်အတိုင်း လိုက်ဖက်ပြီး အရောင်အသွေးအသားပေးသည့် အပြင်အဆင်သည် ပုံတစ်ခုလုံးကို ဖုံးလွှမ်းထားသည်။ \nဘာသာစကားနှစ်မျိုး | Generate သည် အဓိကဘာသာစကားကို ရေးသားပြီး ဒုတိယဘာသာစကားအတွက် သေးငယ်သောစာကြောင်းကို ပေါင်းထည့်သည်။ \nနှစ်ထပ်ပူဖောင်း | ဆင်တူယိုးမှားနှင့် ကွဲပြားမှု အနည်းဆုံးတစ်စုံကို ထားပါ။ \nဆက်ထည့် | လက်ရှိရွေးချယ်ထားသော node တစ်လျှောက် နောက်တစ်ဆင့်ထပ်ထည့်ရန် Enter နှိပ်ပါ။\nကောက်ကြောင်းများနှင့် လက်ဟန်များ | အထက်အောက် အကွက်များနှင့် လက်ဟန်ဖော်ပြချက်များကို ဤကိန်းဂဏန်းများတွင်လည်း ဖွင့်နိုင်သည်။',
+  'training.october.canvasBody': 'ထူးခြားသော ကင်းဗတ်စ်|စိတ်မြေပုံ ရှစ်မျိုးနှင့် အယူအဆမြေပုံ အမျိုးအစားများသည် တူညီသော တက်ဘ်များကို မျှဝေပါသည်။\nNode ပုံသဏ္ဍာန် | လုံးဝန်းသောထောင့်များ၊ ထောင့်မှန်စတုဂံ၊ ဘဲဥပုံ သို့မဟုတ် မျဉ်းသားထားသော အရောင်သည် သက်တံရောင်အပြင်အဆင်အတိုင်း လိုက်ဖက်ပြီး အရောင်အသွေးအသားပေးသည့် အပြင်အဆင်သည် ပုံတစ်ခုလုံးကို ဖုံးလွှမ်းထားသည်။ \nဘာသာစကားနှစ်မျိုး | Generate သည် အဓိကဘာသာစကားကို ရေးသားပြီး ဒုတိယဘာသာစကားအတွက် သေးငယ်သောစာကြောင်းကို ပေါင်းထည့်သည်။ \nနှစ်ထပ်ပူဖောင်း | ဆင်တူယိုးမှားနှင့် ကွဲပြားမှု အနည်းဆုံးတစ်စုံကို ထားပါ။ \nဆက်ထည့် | လက်ရှိရွေးချယ်ထားသော node တစ်လျှောက် နောက်တစ်ဆင့်ထပ်ထည့်ရန် Enter နှိပ်ပါ။\nကောက်ကြောင်းများနှင့် လက်ဟန်များ | အထက်အောက် အကွက်များနှင့် လက်ဟန်ဖော်ပြချက်များကို ဤကိန်းဂဏန်းများတွင်လည်း ဖွင့်နိုင်သည်။',
   'training.october.explain': 'ရှင်းလင်းချက်နှင့် အဓိပ္ပါယ်ဖော်သည်။',
-  'training.october.explainBody':
-    'အခုမှ | လိုက်နာပါ။ စက်ဝိုင်းတစ်ခု၊ ကော်လံတစ်ခု၊ ဆန့်ကျင်ဘက်တစ်ဖက်၊ အကြောင်းတရားနှင့် အကျိုးသက်ရောက်မှု သို့မဟုတ် တံတားတစ်စုံ။ \nnode ကို ဘယ်လိုပြောရမလဲ| ၎င်းသည် အသင်းအဖွဲ့၊ အရည်အချင်း၊ အမျိုးအစား၊ အဆင့် သို့မဟုတ် တံတားဖြစ်စေ\nKnockout|ကွက်လပ်ထားခဲ့ရန် နှိပ်ပါ၊ တည်းဖြတ်ရန် နှစ်ချက်နှိပ်ပါ။',
+  'training.october.explainBody': 'အခုမှ | လိုက်နာပါ။ စက်ဝိုင်းတစ်ခု၊ ကော်လံတစ်ခု၊ ဆန့်ကျင်ဘက်တစ်ဖက်၊ အကြောင်းတရားနှင့် အကျိုးသက်ရောက်မှု သို့မဟုတ် တံတားတစ်စုံ။ \nnode ကို ဘယ်လိုပြောရမလဲ| ၎င်းသည် အသင်းအဖွဲ့၊ အရည်အချင်း၊ အမျိုးအစား၊ အဆင့် သို့မဟုတ် တံတားဖြစ်စေ\nKnockout|ကွက်လပ်ထားခဲ့ရန် နှိပ်ပါ၊ တည်းဖြတ်ရန် နှစ်ချက်နှိပ်ပါ။',
   'training.october.account': 'အကောင့်',
-  'training.october.accountBody':
-    'ဆက်တင်ဝင်းဒိုး | အကောင့်၊ လုံခြုံရေး၊ ဘာသာစကားနှင့် ပလပ်အင်များကို ပေါင်းစပ်ထားပြီး ဘာသာစကားသည် ချက်ချင်းအကျိုးသက်ရောက်သည်။ \nကိုယ်ပွား | စက်ဝိုင်းတစ်ခုသို့ဖြတ်၍ မိုဃ်းတိမ်၌သိမ်းဆည်းပါ။ \nဝင်ရောက်နေရန် | သင့်အကောင့်ဝင်ခြင်းသည် တရားဝင်နေသေးသော်လည်း တူညီသောဘရောက်ဆာသို့ ထပ်မံဝင်ရောက်ရန် မလိုအပ်ပါ။ \nအော့ဖ်လိုင်း တွန်းပို့ခံရခြင်း|ထိုစက်ပစ္စည်းသည် သူ့အလိုလို ပြန်လည်စတင်ခြင်းဖြင့် ပြန်မရနိုင်ပါ။ \nကျောင်းအမည် | ဘေးဘားရှိ အမည်အောက်တွင် ပြသထားသည်။',
+  'training.october.accountBody': 'ဆက်တင်ဝင်းဒိုး | အကောင့်၊ လုံခြုံရေး၊ ဘာသာစကားနှင့် ပလပ်အင်များကို ပေါင်းစပ်ထားပြီး ဘာသာစကားသည် ချက်ချင်းအကျိုးသက်ရောက်သည်။ \nကိုယ်ပွား | စက်ဝိုင်းတစ်ခုသို့ဖြတ်၍ မိုဃ်းတိမ်၌သိမ်းဆည်းပါ။ \nဝင်ရောက်နေရန် | သင့်အကောင့်ဝင်ခြင်းသည် တရားဝင်နေသေးသော်လည်း တူညီသောဘရောက်ဆာသို့ ထပ်မံဝင်ရောက်ရန် မလိုအပ်ပါ။ \nအော့ဖ်လိုင်း တွန်းပို့ခံရခြင်း|ထိုစက်ပစ္စည်းသည် သူ့အလိုလို ပြန်လည်စတင်ခြင်းဖြင့် ပြန်မရနိုင်ပါ။ \nကျောင်းအမည် | ဘေးဘားရှိ အမည်အောက်တွင် ပြသထားသည်။',
   'training.october.learning': 'သင်ယူမှုနေရာ',
-  'training.october.learningBody':
-    'အလုပ်ပုံများ | မိုဃ်းတိမ်၌သိမ်းဆည်းထားသည်။ ကတ်တစ်ခုကိုဖွင့်ပြီး သင်ရွေးချယ်၊ ရွှေ့ကာ ချဲ့နိုင်သည်။ \nကနဦး စကားဝှက် | ကျောင်းသားသည် ၎င်းကို မပြောင်းလဲပါက ပြသပြီး အတန်းပိုင်ဆရာ သို့မဟုတ် စူပါစီမံခန့်ခွဲသူကိုသာ ပေးအပ်မည်ဖြစ်သည်။ ပြောင်းလဲမှုများပြုလုပ်ပြီးနောက် ရှင်းလင်းသောစာသားကို ဖျက်ပါ။ \nသက်တမ်းတိုးရန်|ဆရာများသည် ကျောင်းသားတစ်ဦးတည်းအတွက် နောက်ဆုံးရက်ကို သက်တမ်းတိုးနိုင်သည်။\nပုံတစ်ပုံ ဖြည့်ပါ။ ပျောက်ဆုံးနေသော ပုံများပါရှိသော ကတ်များကို တစ်ခုတည်းဖြင့် ဖြည့်နိုင်ပါသည်။',
+  'training.october.learningBody': 'အလုပ်ပုံများ | မိုဃ်းတိမ်၌သိမ်းဆည်းထားသည်။ ကတ်တစ်ခုကိုဖွင့်ပြီး သင်ရွေးချယ်၊ ရွှေ့ကာ ချဲ့နိုင်သည်။ \nကနဦး စကားဝှက် | ကျောင်းသားသည် ၎င်းကို မပြောင်းလဲပါက ပြသပြီး အတန်းပိုင်ဆရာ သို့မဟုတ် စူပါစီမံခန့်ခွဲသူကိုသာ ပေးအပ်မည်ဖြစ်သည်။ ပြောင်းလဲမှုများပြုလုပ်ပြီးနောက် ရှင်းလင်းသောစာသားကို ဖျက်ပါ။ \nသက်တမ်းတိုးရန်|ဆရာများသည် ကျောင်းသားတစ်ဦးတည်းအတွက် နောက်ဆုံးရက်ကို သက်တမ်းတိုးနိုင်သည်။\nပုံတစ်ပုံ ဖြည့်ပါ။ ပျောက်ဆုံးနေသော ပုံများပါရှိသော ကတ်များကို တစ်ခုတည်းဖြင့် ဖြည့်နိုင်ပါသည်။',
   'training.october.course': 'ကျောင်းအခြေပြုသင်တန်း',
-  'training.october.courseBody':
-    'Page by Page | ဇာတ်ကြောင်းပြောခြင်း၊ တေးဂီတ၊ ဗီဒီယို၊ လော့ခ်ချထားသော မီနူးများ သို့မဟုတ် ပေါ့အပ်များ နှင့် mascots။ \nအသုံးပြုသူမီနူး | သို့သွားပါ။ သင်တန်းအမည်ကိုဖြည့်ပြီး ဤသင်ခန်းစာစတင်ရန် နှိပ်ပါ။ \nတူညီသောစာမျက်နှာသို့ ဆွဲတင်ခြင်း|အတန်းအတွင်း ဆရာ၊ဆရာမများကို သူတို့ကြည့်နေသည့် စာမျက်နှာသို့ ဆွဲထုတ်နိုင်သည်။',
+  'training.october.courseBody': 'Page by Page | ဇာတ်ကြောင်းပြောခြင်း၊ တေးဂီတ၊ ဗီဒီယို၊ လော့ခ်ချထားသော မီနူးများ သို့မဟုတ် ပေါ့အပ်များ နှင့် mascots။ \nအသုံးပြုသူမီနူး | သို့သွားပါ။ သင်တန်းအမည်ကိုဖြည့်ပြီး ဤသင်ခန်းစာစတင်ရန် နှိပ်ပါ။ \nတူညီသောစာမျက်နှာသို့ ဆွဲတင်ခြင်း|အတန်းအတွင်း ဆရာ၊ဆရာမများကို သူတို့ကြည့်နေသည့် စာမျက်နှာသို့ ဆွဲထုတ်နိုင်သည်။',
   'training.october.talk': 'MindMate နှင့် Study Club',
-  'training.october.talkBody':
-    'ဆွေးနွေးပွဲသည် အော့ဖ်လိုင်း | လက်ခံဆောင်ရွက်ပေးသူ ပြီးဆုံးသည်အထိ ချိတ်ဆက်နေပါ။ \nစကားဝိုင်းများစုစည်း | သင် ပင်ထိုး၊ အမည်ပြောင်း၊ ဖျက်ကာ သင့်မိန့်ခွန်းကို ဖတ်ပြီးသူအား ကြည့်ရှုနိုင်သည်။\nပြခန်း | သို့ သိမ်းဆည်းပါ။ ဆွေးနွေးပွဲရှိ ဓာတ်ပုံများကို ပြခန်းတွင် သိမ်းဆည်းပြီးနောက် ဖွင့်လှစ်နိုင်သည်။ \nသီးသန့်စာတို လက်မှတ် | လေ့လာရေးကလပ်မှ ကိုယ်ရေးကိုယ်တာမက်ဆေ့ဂျ်များတွင် အခြားပါတီ၏အမည် ပါဝင်မည်ဖြစ်သည်။',
+  'training.october.talkBody': 'ဆွေးနွေးပွဲသည် အော့ဖ်လိုင်း | လက်ခံဆောင်ရွက်ပေးသူ ပြီးဆုံးသည်အထိ ချိတ်ဆက်နေပါ။ \nစကားဝိုင်းများစုစည်း | သင် ပင်ထိုး၊ အမည်ပြောင်း၊ ဖျက်ကာ သင့်မိန့်ခွန်းကို ဖတ်ပြီးသူအား ကြည့်ရှုနိုင်သည်။\nပြခန်း | သို့ သိမ်းဆည်းပါ။ ဆွေးနွေးပွဲရှိ ဓာတ်ပုံများကို ပြခန်းတွင် သိမ်းဆည်းပြီးနောက် ဖွင့်လှစ်နိုင်သည်။ \nသီးသန့်စာတို လက်မှတ် | လေ့လာရေးကလပ်မှ ကိုယ်ရေးကိုယ်တာမက်ဆေ့ဂျ်များတွင် အခြားပါတီ၏အမည် ပါဝင်မည်ဖြစ်သည်။',
   'training.october.school': 'ကျောင်းဗားရှင်း',
-  'training.october.schoolBody':
-    'ဗားရှင်းတိုင်း | အစမ်းသုံး၊ အခြေခံ၊ Standard နှင့် Professional အားလုံးတွင် အွန်လိုင်း ပူးပေါင်းဆောင်ရွက်ခြင်း၊ သရုပ်ပြ၊ ဘရောက်ဆာ ပလပ်အင်များနှင့် API များ ပါဝင်သည်။ \nဗားရှင်းရှိ ကွာခြားချက်များ|ထိုင်ခုံအရေအတွက်နှင့် ပုံမည်မျှကို သိမ်းဆည်းနိုင်သည်။',
+  'training.october.schoolBody': 'ဗားရှင်းတိုင်း | အစမ်းသုံး၊ အခြေခံ၊ Standard နှင့် Professional အားလုံးတွင် အွန်လိုင်း ပူးပေါင်းဆောင်ရွက်ခြင်း၊ သရုပ်ပြ၊ ဘရောက်ဆာ ပလပ်အင်များနှင့် API များ ပါဝင်သည်။ \nဗားရှင်းရှိ ကွာခြားချက်များ|ထိုင်ခုံအရေအတွက်နှင့် ပုံမည်မျှကို သိမ်းဆည်းနိုင်သည်။',
   'training.builder.groupInteract': 'အပြန်အလှန်အကျိုးသက်ရောက်မှု',
   'training.builder.interactDrag': 'ဖွဲ့သီမှုကို ဆွဲချပါ။',
   'training.builder.interactDragHint': 'Mark blanks, then drag the words in from the right',
@@ -224,12 +212,9 @@ export default {
   'training.builder.propsImageHint': 'Double-click the picture to crop it',
   'training.builder.animNode': 'Node',
   'training.builder.animDiagram': 'Whole diagram',
-  'training.builder.animDiagramHint':
-    'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
-  'training.builder.animDiagramTreeHint':
-    'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
-  'training.builder.animDiagramFitHint':
-    'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
+  'training.builder.animDiagramHint': 'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
+  'training.builder.animDiagramTreeHint': 'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
+  'training.builder.animDiagramFitHint': 'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
   'training.builder.animPickNode': 'Click a node in the diagram to give it an animation.',
   'training.builder.animAdd': 'Add to animation',
   'training.builder.animChrome': 'Button',
@@ -302,8 +287,7 @@ export default {
   'training.builder.subtitleSample': 'Subtitles appear here',
   'training.builder.voiceSync': 'Voiceover sync',
   'training.builder.voiceSyncShort': 'Sync',
-  'training.builder.voiceSyncHint':
-    'Set up the animations first, then match them in that order to the voiceover',
+  'training.builder.voiceSyncHint': 'Set up the animations first, then match them in that order to the voiceover',
   'training.builder.voiceSyncPlay': 'Play',
   'training.builder.voiceSyncNoLine': 'Write the slide voiceover on the media tab first',
   'training.builder.voiceSyncNoAnim': 'Add entrances in the animation pane first',
@@ -322,15 +306,11 @@ export default {
   'training.builder.diagramNone': 'No diagram',
   'training.builder.pullUsers': 'Pull all teachers to this page',
   'training.builder.mandatory': 'Required',
-  'training.builder.mandatoryHint':
-    'မပြီးသေးသော အသုံးပြုသူများသည် ဤသင်ခန်းစာကို ဦးစွာ ပြီးမြောက်ရပါမည်။ ပြီးပါက၊ ၎င်းကို အကောင့်တွင် မှတ်တမ်းတင်ထားမည်ဖြစ်ပြီး ထပ်မံထည့်သွင်းပါက ၎င်းသည် ထပ်မံပေါ်လာမည်မဟုတ်ပါ။ သင်ခန်းစာတစ်ခုစီကို သီးခြားစီ မှတ်တမ်းတင်ထားသည်။',
-  'training.builder.mandatoryConfirm':
-    'သိမ်းဆည်းပြီးနောက်ချက်ချင်းအကျိုးသက်ရောက်သည်။ ဤသင်ခန်းစာကို မပြီးမြောက်သေးသော လော့ဂ်အင်ဝင်အသုံးပြုသူအားလုံးကို ၎င်းမှတစ်ဆင့် လုပ်ဆောင်မည်ဖြစ်ပြီး ပြီးဆုံးပြီးနောက် ထပ်မံပေါ်လာမည်မဟုတ်ပါ။',
+  'training.builder.mandatoryHint': 'မပြီးသေးသော အသုံးပြုသူများသည် ဤသင်ခန်းစာကို ဦးစွာ ပြီးမြောက်ရပါမည်။ ပြီးပါက၊ ၎င်းကို အကောင့်တွင် မှတ်တမ်းတင်ထားမည်ဖြစ်ပြီး ထပ်မံထည့်သွင်းပါက ၎င်းသည် ထပ်မံပေါ်လာမည်မဟုတ်ပါ။ သင်ခန်းစာတစ်ခုစီကို သီးခြားစီ မှတ်တမ်းတင်ထားသည်။',
+  'training.builder.mandatoryConfirm': 'သိမ်းဆည်းပြီးနောက်ချက်ချင်းအကျိုးသက်ရောက်သည်။ ဤသင်ခန်းစာကို မပြီးမြောက်သေးသော လော့ဂ်အင်ဝင်အသုံးပြုသူအားလုံးကို ၎င်းမှတစ်ဆင့် လုပ်ဆောင်မည်ဖြစ်ပြီး ပြီးဆုံးပြီးနောက် ထပ်မံပေါ်လာမည်မဟုတ်ပါ။',
   'training.builder.alwaysPlay': 'Demo',
-  'training.builder.alwaysPlayHint':
-    'ဝင်လိုက်တိုင်း၊ နောက်တစ်ကြိမ် ထပ်သွားပါတယ်၊ ပြီးတဲ့အခါ မရပ်ပါဘူး။ စာမျက်နှာကို ပြန်လည်စတင်ပြီး ထပ်စမ်းကြည့်ပါ။',
-  'training.builder.alwaysPlayConfirm':
-    'သိမ်းဆည်းပြီးနောက်ချက်ချင်းအကျိုးသက်ရောက်သည်။ လော့ဂ်အင်ဝင်အသုံးပြုသူအားလုံးသည် ၎င်းတို့အကောင့်ဝင်သည့်အခါတိုင်း ဤသင်ခန်းစာကို ထပ်မံသင်ယူမည်ဖြစ်ပြီး ပြီးဆုံးပြီးနောက် ၎င်းသည် ရပ်တန့်မည်မဟုတ်ပါ။ ၎င်းကိုပိတ်ပြီးနောက်၊ ပြီးမြောက်သောသူများသည်မပေါ်တော့ပါ။',
+  'training.builder.alwaysPlayHint': 'ဝင်လိုက်တိုင်း၊ နောက်တစ်ကြိမ် ထပ်သွားပါတယ်၊ ပြီးတဲ့အခါ မရပ်ပါဘူး။ စာမျက်နှာကို ပြန်လည်စတင်ပြီး ထပ်စမ်းကြည့်ပါ။',
+  'training.builder.alwaysPlayConfirm': 'သိမ်းဆည်းပြီးနောက်ချက်ချင်းအကျိုးသက်ရောက်သည်။ လော့ဂ်အင်ဝင်အသုံးပြုသူအားလုံးသည် ၎င်းတို့အကောင့်ဝင်သည့်အခါတိုင်း ဤသင်ခန်းစာကို ထပ်မံသင်ယူမည်ဖြစ်ပြီး ပြီးဆုံးပြီးနောက် ၎င်းသည် ရပ်တန့်မည်မဟုတ်ပါ။ ၎င်းကိုပိတ်ပြီးနောက်၊ ပြီးမြောက်သောသူများသည်မပေါ်တော့ပါ။',
   'training.builder.vodLibrary': 'Online video library',
   'training.builder.vodFolder': 'ဖိုင်တွဲ',
   'training.builder.vodVideo': 'ဗီဒီယို',
@@ -345,19 +325,15 @@ export default {
   'training.builder.mascot': 'mascot',
   'training.builder.mascotRemove': 'Mascot ကိုဖယ်ရှားပါ။',
   'training.builder.mascotAi': 'AI mascot',
-  'training.builder.mascotAiHint':
-    'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
+  'training.builder.mascotAiHint': 'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
   'training.builder.mascotAiScript': 'Action script',
-  'training.builder.mascotAiPlaceholder':
-    'For example: hold a coffee, turn slowly, then nod, pleased with itself',
+  'training.builder.mascotAiPlaceholder': 'For example: hold a coffee, turn slowly, then nod, pleased with itself',
   'training.builder.mascotAiGenerate': 'Shoot',
   'training.builder.mascotAiAgain': 'Shoot again',
-  'training.builder.mascotAiWorking':
-    'On the green screen now. It will hop onto this slide when the take is ready.',
+  'training.builder.mascotAiWorking': 'On the green screen now. It will hop onto this slide when the take is ready.',
   'training.builder.mascotAiFailed': 'That take did not come out',
   'training.builder.mascotAiNeedSave': 'Save the course before this one goes on stage',
-  'training.builder.mascotAiMove':
-    'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
+  'training.builder.mascotAiMove': 'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
   'training.builder.mascotAiBlack': 'Black cat',
   'training.builder.mascotAiBlackLine': 'Unhurried engineer',
   'training.builder.mascotAiWhite': 'White cat',
@@ -445,8 +421,7 @@ export default {
   'training.builder.distributeVertical': 'Distribute vertically',
   'training.builder.find': 'Find',
   'training.builder.findReplace': 'Find and replace',
-  'training.builder.findReplaceHint':
-    'Searches text boxes, tables, notes and glasses lines on every slide',
+  'training.builder.findReplaceHint': 'Searches text boxes, tables, notes and glasses lines on every slide',
   'training.builder.findLabel': 'Find',
   'training.builder.replaceLabel': 'Replace with',
   'training.builder.findMatchCase': 'Match case',
@@ -466,27 +441,21 @@ export default {
   'training.builder.exportPdf': 'PDF handout',
   'training.builder.exportPptx': 'PowerPoint deck',
   'training.builder.exportScorm': 'SCORM 1.2 package',
-  'training.builder.exportScormNote':
-    'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
+  'training.builder.exportScormNote': 'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
   'training.courseDraftBadge': 'Not published',
-  'training.courseNotPublished':
-    'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
+  'training.courseNotPublished': 'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
   'training.builder.publish': 'Publish',
   'training.builder.publishing': 'Publishing…',
   'training.builder.published': 'Published',
-  'training.builder.publishDraftHint':
-    'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
-  'training.builder.publishChangesHint':
-    'You have unpublished changes. Classes still play the last published version until you publish again.',
+  'training.builder.publishDraftHint': 'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
+  'training.builder.publishChangesHint': 'You have unpublished changes. Classes still play the last published version until you publish again.',
   'training.builder.publishedHint': 'Classes play this version.',
   'training.builder.publishDone': 'Published. Classes now play this version.',
   'training.builder.publishFailed': 'Publish failed. Please try again.',
   'training.builder.slideshowEnd': 'End of slide show, click to exit.',
-  'training.builder.saveConflict':
-    'This course was changed in another window. Reload the page to keep editing.',
+  'training.builder.saveConflict': 'This course was changed in another window. Reload the page to keep editing.',
   'training.builder.scormNeedsPublish': 'Publish the course before exporting a SCORM package.',
-  'training.builder.exportScormPublishedNote':
-    'The package uses the published version. Unpublished changes are not included.',
+  'training.builder.exportScormPublishedNote': 'The package uses the published version. Unpublished changes are not included.',
   'training.builder.exportIncludeHidden': 'Include hidden slides',
   'training.builder.exportIncludeNotes': 'Include speaker notes',
   'training.builder.exportPptxNote': 'Each slide is a picture; edit text in MindGraph',
@@ -559,10 +528,8 @@ export default {
   'training.builder.slotCaption': 'Click to add caption',
   'training.builder.topicSingle': 'အပြင်အဆင်',
   'training.builder.topicRemove': 'ဖျက်ပါ။',
-  'training.builder.topicDualHint':
-    'နှစ်ထပ်ပူဖောင်းဇယားတစ်ခုသည် အရာဝတ္ထုနှစ်ခုလိုအပ်သည်။ အတန်းအတွင်း ဆရာများက ၎င်းကို နှိပ်နိုင်ပြီး ၎င်းကို ချက်ချင်းထုတ်ပေးမည်ဖြစ်သည်။',
-  'training.builder.topicSingleHint':
-    'အခြားရွေးချယ်စရာတစ်ခုစီအတွက် အကြောင်းအရာတစ်ခုကို ရွေးပါ။ အတန်းအတွင်း ဆရာများက ၎င်းကို နှိပ်နိုင်ပြီး ၎င်းကို ချက်ချင်းထုတ်ပေးမည်ဖြစ်သည်။',
+  'training.builder.topicDualHint': 'နှစ်ထပ်ပူဖောင်းဇယားတစ်ခုသည် အရာဝတ္ထုနှစ်ခုလိုအပ်သည်။ အတန်းအတွင်း ဆရာများက ၎င်းကို နှိပ်နိုင်ပြီး ၎င်းကို ချက်ချင်းထုတ်ပေးမည်ဖြစ်သည်။',
+  'training.builder.topicSingleHint': 'အခြားရွေးချယ်စရာတစ်ခုစီအတွက် အကြောင်းအရာတစ်ခုကို ရွေးပါ။ အတန်းအတွင်း ဆရာများက ၎င်းကို နှိပ်နိုင်ပြီး ၎င်းကို ချက်ချင်းထုတ်ပေးမည်ဖြစ်သည်။',
   'training.builder.topicLabel': 'အပြင်အဆင်',
   'training.builder.topicEmpty': 'အပြင်အဆင်များ မရရှိနိုင်သေးပါ။',
   'training.course.actions': 'သင်တန်းလုပ်ငန်းများ',
@@ -581,10 +548,8 @@ export default {
   'training.resume': 'ဆက်ရန်',
   'training.end': 'ပြီးအောင်',
   'training.takeover': 'လွှဲယူသည်',
-  'training.takeoverHint':
-    'ကျောင်းတွင် ဆက်လက်လေ့ကျင့်မှုများ ရှိနှင့်ပြီးဖြစ်သည် (စိစစ်သူ- {name})။ အွန်လိုင်းဆရာများအားလုံးကို ခေါ်ယူထားသောကြောင့် ကျောင်းတစ်ကျောင်းသည် တစ်ကြိမ်လျှင် session တစ်ခုသာဖွင့်နိုင်သည်။ "Take Over" ကို နှိပ်နိုင်သည် သို့မဟုတ် ဂိမ်းပြီးဆုံးသည်အထိ စောင့်နိုင်ပါသည်။',
-  'training.hostedElsewhere':
-    'သင်သည် အခြားကျောင်းတွင် အစည်းအဝေးတစ်ခုကို လက်ခံကျင်းပနေပြီ၊ ကျေးဇူးပြု၍ ၎င်းကို ဦးစွာအဆုံးသတ်ပါ။',
+  'training.takeoverHint': 'ကျောင်းတွင် ဆက်လက်လေ့ကျင့်မှုများ ရှိနှင့်ပြီးဖြစ်သည် (စိစစ်သူ- {name})။ အွန်လိုင်းဆရာများအားလုံးကို ခေါ်ယူထားသောကြောင့် ကျောင်းတစ်ကျောင်းသည် တစ်ကြိမ်လျှင် session တစ်ခုသာဖွင့်နိုင်သည်။ "Take Over" ကို နှိပ်နိုင်သည် သို့မဟုတ် ဂိမ်းပြီးဆုံးသည်အထိ စောင့်နိုင်ပါသည်။',
+  'training.hostedElsewhere': 'သင်သည် အခြားကျောင်းတွင် အစည်းအဝေးတစ်ခုကို လက်ခံကျင်းပနေပြီ၊ ကျေးဇူးပြု၍ ၎င်းကို ဦးစွာအဆုံးသတ်ပါ။',
   'training.addOption': 'ထည့်သည်',
   'training.bannerLive': 'နည်းပြက ဦးဆောင်နေသည် — {type}',
   'training.bannerPaused': 'သင်တန်းကို ခေတ္တရပ်ဆိုင်းထားသည်။',
@@ -602,8 +567,7 @@ export default {
   'training.nextStep': 'နောက်တစ်ဆင့်',
   'training.remoteLive': 'တိုက်ရိုက်ထုတ်လွှင့်မှု',
   'training.remoteCardHint': 'အလျားလိုက် မျက်နှာပြင် အဝေးထိန်းခလုတ်- ထိန်းချုပ်မှု၊ အွန်လိုင်း ဆရာ၊ ဟောပြောပွဲမှတ်စု။',
-  'training.remoteWaiting':
-    'ကျေးဇူးပြု၍ သင့်ကွန်ပြူတာတွင် သင်တန်းကို ဦးစွာ စတင်ပါ၊ ၎င်းသည် ချက်ချင်း အဝေးထိန်းခလုတ် ဖြစ်လာပါမည်။',
+  'training.remoteWaiting': 'ကျေးဇူးပြု၍ သင့်ကွန်ပြူတာတွင် သင်တန်းကို ဦးစွာ စတင်ပါ၊ ၎င်းသည် ချက်ချင်း အဝေးထိန်းခလုတ် ဖြစ်လာပါမည်။',
   'training.remoteForeign': '{name} ဤသင်တန်းကို လက်ခံကျင်းပနေပါသည်။',
   'training.remoteRotate': 'အဝေးထိန်းခလုတ်ကို အသုံးပြုရန် သင့်ဖုန်းကို ဘေးတိုက်လှည့်ပါ။',
   'training.remoteNotesEmpty': 'ဤစာမျက်နှာတွင် ဟောပြောပွဲမှတ်စုများ မရှိပါ။',

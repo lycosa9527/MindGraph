@@ -9,11 +9,9 @@ export default {
   'training.searchOrg': 'Kërkoni shkolla',
   'training.teacherTotal': '{n} mësues',
   'training.onlineNow': 'Aktualisht në linjë {n}',
-  'training.confirmStart':
-    'Në fillim do të pastrohet vendi dhe do të kontrollohet numri i mësuesve online. Pasi klasa të jetë gati, klikoni në kurs për të sjellë të gjithë mësuesit online në këtë klasë. Një shkollë mund të ketë vetëm një seancë trajnimi në të njëjtën kohë.',
+  'training.confirmStart': 'Në fillim do të pastrohet vendi dhe do të kontrollohet numri i mësuesve online. Pasi klasa të jetë gati, klikoni në kurs për të sjellë të gjithë mësuesit online në këtë klasë. Një shkollë mund të ketë vetëm një seancë trajnimi në të njëjtën kohë.',
   'training.moduleReady': 'Klasa është gati, ju lutemi klikoni në kurs për të filluar mësimin.',
-  'training.startFirst':
-    'Ju lutemi klikoni fillimisht "Start" dhe më pas zgjidhni një kurs pasi klasa të jetë gati.',
+  'training.startFirst': 'Ju lutemi klikoni fillimisht "Start" dhe më pas zgjidhni një kurs pasi klasa të jetë gati.',
   'training.start': 'filloni',
   'training.stop': 'ndaloni',
   'training.free': 'falas',
@@ -43,8 +41,7 @@ export default {
   'training.builder.systemBadge': 'sistemi',
   'training.builder.preview': 'Parapamje',
   'training.builder.previewHint': 'Këndvështrimi i mësuesit',
-  'training.builder.previewEmpty':
-    "Nuk ka përmbajtje për t'u shfaqur në anën e mësuesit të kësaj faqeje.",
+  'training.builder.previewEmpty': 'Nuk ka përmbajtje për t\'u shfaqur në anën e mësuesit të kësaj faqeje.',
   'training.builder.addSlide': 'Shto rrëshqitje',
   'training.builder.collapseSlides': 'Palos rrëshqitjen',
   'training.builder.expandSlides': 'Zgjero rrëshqitjen',
@@ -73,7 +70,7 @@ export default {
   'training.builder.toolRoles': 'Roli',
   'training.builder.role.01-look-here': 'shikoni këtu',
   'training.builder.role.02-listen': 'hapni veshët dhe dëgjoni',
-  'training.builder.role.03-raise-hand': "Ngrini dorën për t'u përgjigjur",
+  'training.builder.role.03-raise-hand': 'Ngrini dorën për t\'u përgjigjur',
   'training.builder.role.04-secret': 'pëshpërit',
   'training.builder.role.05-open-book': 'Kthejeni librin',
   'training.builder.role.06-eureka': 'Llamba u ndez',
@@ -99,38 +96,28 @@ export default {
   'training.builder.empty': 'Nuk ka ende asnjë kurs, më parë krijoni një të ri.',
   'training.builder.info': 'Informacioni i kursit',
   'training.builder.menuLabel': 'Menuja e përdoruesit',
-  'training.builder.menuLabelHint':
-    'Pasi ta plotësoni, do të shfaqet në menynë e avatarit të përdoruesit. Klikoni për të filluar këtë mësim. Lëreni bosh që të mos shfaqet.',
+  'training.builder.menuLabelHint': 'Pasi ta plotësoni, do të shfaqet në menynë e avatarit të përdoruesit. Klikoni për të filluar këtë mësim. Lëreni bosh që të mos shfaqet.',
   'training.builder.menuLabelPlaceholder': 'Për shembull: prezantimi i përditësimit të tetorit',
   'training.builder.menuLabelTooLong': 'Emrat e menysë mund të jenë deri në 40 karaktere.',
-  'training.builder.menuLabelLimit':
-    'Menuja e përdoruesit është e plotë, së pari fshini një artikull dhe më pas shtoni atë.',
+  'training.builder.menuLabelLimit': 'Menuja e përdoruesit është e plotë, së pari fshini një artikull dhe më pas shtoni atë.',
   'training.october.menu': 'Përditësimi i tetorit',
   'training.october.ribbon': 'tetor',
   'training.october.title': 'Përditësimi i tetorit',
-  'training.october.lead':
-    'Ndryshime në kanavac, llogaritë, hapësira mësimore dhe trajnime të bazuara në shkollë nga gushti e deri më tani.',
+  'training.october.lead': 'Ndryshime në kanavac, llogaritë, hapësira mësimore dhe trajnime të bazuara në shkollë nga gushti e deri më tani.',
   'training.october.canvas': 'Canvas dhe Mind Map',
-  'training.october.canvasBody':
-    'Kanavacë unike|Tetë lloje të hartave mendore dhe hartave konceptuale ndajnë të njëjtin grup skedash. \nForma e nyjës | qoshet e rrumbullakosura, drejtkëndëshi, elipsi ose nënvizimi, përputhja e ngjyrave ndjek temën e ylberit dhe tema me ngjyra të forta mbulon të gjithë figurën. \nDygjuhësh | Generate shkruan gjuhën kryesore dhe shton një rresht më të vogël për gjuhën e dytë. \nFlluskë e dyfishtë | Mbani të paktën një palë ngjashmëri dhe dallime. \nVazhdo duke shtuar | Shtypni Enter për të shtuar nivelin tjetër përgjatë nyjes së zgjedhur aktualisht. \nPërvijimet dhe gjestet | Në këto figura mund të aktivizohen edhe skicat hierarkike dhe përshkrimet e gjesteve.',
+  'training.october.canvasBody': 'Kanavacë unike|Tetë lloje të hartave mendore dhe hartave konceptuale ndajnë të njëjtin grup skedash. \nForma e nyjës | qoshet e rrumbullakosura, drejtkëndëshi, elipsi ose nënvizimi, përputhja e ngjyrave ndjek temën e ylberit dhe tema me ngjyra të forta mbulon të gjithë figurën. \nDygjuhësh | Generate shkruan gjuhën kryesore dhe shton një rresht më të vogël për gjuhën e dytë. \nFlluskë e dyfishtë | Mbani të paktën një palë ngjashmëri dhe dallime. \nVazhdo duke shtuar | Shtypni Enter për të shtuar nivelin tjetër përgjatë nyjes së zgjedhur aktualisht. \nPërvijimet dhe gjestet | Në këto figura mund të aktivizohen edhe skicat hierarkike dhe përshkrimet e gjesteve.',
   'training.october.explain': 'Shpjegim dhe zbrazje',
-  'training.october.explainBody':
-    'Ndiqni diagramin | një rreth, një kolonë, një anë kundërthënëse, një shkak dhe pasojë, ose një palë ura. \nSi të thuash nyje|Thuaj nëse është një shoqatë, atribut, kategori, hap apo urë. \nKnockout|Klikoni për ta lënë bosh, klikoni dy herë për ta modifikuar.',
+  'training.october.explainBody': 'Ndiqni diagramin | një rreth, një kolonë, një anë kundërthënëse, një shkak dhe pasojë, ose një palë ura. \nSi të thuash nyje|Thuaj nëse është një shoqatë, atribut, kategori, hap apo urë. \nKnockout|Klikoni për ta lënë bosh, klikoni dy herë për ta modifikuar.',
   'training.october.account': 'Llogaria',
-  'training.october.accountBody':
-    'Një dritare cilësimi | Llogaria, siguria, gjuha dhe shtojcat bashkohen dhe gjuha hyn në fuqi menjëherë.\nAvatari | Priteni në një rreth dhe ruhen në re.\nQëndroni të kyçur | Nuk ka nevojë të identifikoheni përsëri në të njëjtin shfletues ndërsa identifikimi juaj është ende i vlefshëm. \nDuke u shtyrë jashtë linje|Ajo pajisje nuk mund të kthehet duke u rifreskuar. \nEmri i shkollës | Shfaqet poshtë emrit në shiritin anësor.',
+  'training.october.accountBody': 'Një dritare cilësimi | Llogaria, siguria, gjuha dhe shtojcat bashkohen dhe gjuha hyn në fuqi menjëherë.\nAvatari | Priteni në një rreth dhe ruhen në re.\nQëndroni të kyçur | Nuk ka nevojë të identifikoheni përsëri në të njëjtin shfletues ndërsa identifikimi juaj është ende i vlefshëm. \nDuke u shtyrë jashtë linje|Ajo pajisje nuk mund të kthehet duke u rifreskuar. \nEmri i shkollës | Shfaqet poshtë emrit në shiritin anësor.',
   'training.october.learning': 'hapësirë ​​mësimore',
-  'training.october.learningBody':
-    'Foto pune | Ruhet në re. Hapni një kartë dhe mund të zgjidhni, zhvendosni dhe zmadhoni. \nFjalëkalimi fillestar | shfaqet vetëm nëse nxënësi nuk e ka ndryshuar dhe i jepet vetëm mësuesit të klasës ose superadministratorit. Pasi të keni bërë ndryshime, fshini tekstin e qartë. \nZgjat Afatin|Mësuesit mund të zgjasin afatin vetëm për një student.\nPlotësoni një foto | Kartat me fotografi që mungojnë mund të plotësohen me një.',
+  'training.october.learningBody': 'Foto pune | Ruhet në re. Hapni një kartë dhe mund të zgjidhni, zhvendosni dhe zmadhoni. \nFjalëkalimi fillestar | shfaqet vetëm nëse nxënësi nuk e ka ndryshuar dhe i jepet vetëm mësuesit të klasës ose superadministratorit. Pasi të keni bërë ndryshime, fshini tekstin e qartë. \nZgjat Afatin|Mësuesit mund të zgjasin afatin vetëm për një student.\nPlotësoni një foto | Kartat me fotografi që mungojnë mund të plotësohen me një.',
   'training.october.course': 'trajnime të bazuara në shkollë',
-  'training.october.courseBody':
-    'Faqe nga Faqe | Rrëfim, muzikë, video, menu të kyçura ose dritare kërcyese dhe maskota. \nShkoni te menyja e përdoruesit | plotësoni emrin e kursit dhe klikoni për të filluar këtë mësim. \nTërhiqe në të njëjtën faqe|Gjatë orës mësimore, mësuesit mund të tërhiqen në faqen që po shikojnë.',
+  'training.october.courseBody': 'Faqe nga Faqe | Rrëfim, muzikë, video, menu të kyçura ose dritare kërcyese dhe maskota. \nShkoni te menyja e përdoruesit | plotësoni emrin e kursit dhe klikoni për të filluar këtë mësim. \nTërhiqe në të njëjtën faqe|Gjatë orës mësimore, mësuesit mund të tërhiqen në faqen që po shikojnë.',
   'training.october.talk': 'Klubi MindMate dhe Studimi',
-  'training.october.talkBody':
-    'Seminari është jashtë linje | Qëndroni të lidhur derisa hosti të përfundojë. \nOrganizoni biseda | Mund të gozhdoni, riemërtoni, fshini dhe të shihni se kush e ka lexuar fjalimin tuaj. \nRuaj në galeri | Fotografitë në seminar mund të ruhen në galeri dhe më pas të hapen. \nNënshkrimi i mesazhit privat | Mesazhet private nga klubi i studimit do të përfshijnë emrin e palës tjetër.',
+  'training.october.talkBody': 'Seminari është jashtë linje | Qëndroni të lidhur derisa hosti të përfundojë. \nOrganizoni biseda | Mund të gozhdoni, riemërtoni, fshini dhe të shihni se kush e ka lexuar fjalimin tuaj. \nRuaj në galeri | Fotografitë në seminar mund të ruhen në galeri dhe më pas të hapen. \nNënshkrimi i mesazhit privat | Mesazhet private nga klubi i studimit do të përfshijnë emrin e palës tjetër.',
   'training.october.school': 'versioni i shkollës',
-  'training.october.schoolBody':
-    'Çdo version | Prova, Basic, Standard dhe Professional përfshijnë të gjitha bashkëpunimet në internet, demonstrimet, shtojcat e shfletuesit dhe API-të. \nDallimet në version|Numri i vendeve dhe sa fotografi mund të ruhen.',
+  'training.october.schoolBody': 'Çdo version | Prova, Basic, Standard dhe Professional përfshijnë të gjitha bashkëpunimet në internet, demonstrimet, shtojcat e shfletuesit dhe API-të. \nDallimet në version|Numri i vendeve dhe sa fotografi mund të ruhen.',
   'training.builder.groupInteract': 'interaktive',
   'training.builder.interactDrag': 'Zvarrit dhe lësho përbërjen',
   'training.builder.interactDragHint': 'Mark blanks, then drag the words in from the right',
@@ -225,12 +212,9 @@ export default {
   'training.builder.propsImageHint': 'Double-click the picture to crop it',
   'training.builder.animNode': 'Node',
   'training.builder.animDiagram': 'Whole diagram',
-  'training.builder.animDiagramHint':
-    'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
-  'training.builder.animDiagramTreeHint':
-    'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
-  'training.builder.animDiagramFitHint':
-    'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
+  'training.builder.animDiagramHint': 'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
+  'training.builder.animDiagramTreeHint': 'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
+  'training.builder.animDiagramFitHint': 'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
   'training.builder.animPickNode': 'Click a node in the diagram to give it an animation.',
   'training.builder.animAdd': 'Add to animation',
   'training.builder.animChrome': 'Button',
@@ -303,8 +287,7 @@ export default {
   'training.builder.subtitleSample': 'Subtitles appear here',
   'training.builder.voiceSync': 'Voiceover sync',
   'training.builder.voiceSyncShort': 'Sync',
-  'training.builder.voiceSyncHint':
-    'Set up the animations first, then match them in that order to the voiceover',
+  'training.builder.voiceSyncHint': 'Set up the animations first, then match them in that order to the voiceover',
   'training.builder.voiceSyncPlay': 'Play',
   'training.builder.voiceSyncNoLine': 'Write the slide voiceover on the media tab first',
   'training.builder.voiceSyncNoAnim': 'Add entrances in the animation pane first',
@@ -323,15 +306,11 @@ export default {
   'training.builder.diagramNone': 'No diagram',
   'training.builder.pullUsers': 'Tërhiq të gjithë mësuesit në këtë faqe',
   'training.builder.mandatory': 'Required',
-  'training.builder.mandatoryHint':
-    'Përdoruesit e papërfunduar duhet të përfundojnë fillimisht këtë mësim. Pas përfundimit, do të regjistrohet në llogari dhe nuk do të shfaqet më nëse futeni përsëri. Çdo mësim regjistrohet veçmas.',
-  'training.builder.mandatoryConfirm':
-    'Ai hyn në fuqi menjëherë pas ruajtjes. Të gjithë përdoruesit e kyçur që nuk e kanë përfunduar këtë mësim do të kalohen përmes tij dhe nuk do të shfaqen më pas përfundimit.',
+  'training.builder.mandatoryHint': 'Përdoruesit e papërfunduar duhet të përfundojnë fillimisht këtë mësim. Pas përfundimit, do të regjistrohet në llogari dhe nuk do të shfaqet më nëse futeni përsëri. Çdo mësim regjistrohet veçmas.',
+  'training.builder.mandatoryConfirm': 'Ai hyn në fuqi menjëherë pas ruajtjes. Të gjithë përdoruesit e kyçur që nuk e kanë përfunduar këtë mësim do të kalohen përmes tij dhe nuk do të shfaqen më pas përfundimit.',
   'training.builder.alwaysPlay': 'Demo',
-  'training.builder.alwaysPlayHint':
-    'Sa herë që hyj, e kaloj përsëri dhe nuk ndalem kur të mbaroj. Rifresko faqen dhe provo sërish.',
-  'training.builder.alwaysPlayConfirm':
-    'Ai hyn në fuqi menjëherë pas ruajtjes. Të gjithë përdoruesit e regjistruar do ta marrin përsëri këtë mësim sa herë që do të identifikohen dhe ai nuk do të ndalet pas përfundimit. Pas fikjes, ata që e kanë përfunduar nuk do të shfaqen më.',
+  'training.builder.alwaysPlayHint': 'Sa herë që hyj, e kaloj përsëri dhe nuk ndalem kur të mbaroj. Rifresko faqen dhe provo sërish.',
+  'training.builder.alwaysPlayConfirm': 'Ai hyn në fuqi menjëherë pas ruajtjes. Të gjithë përdoruesit e regjistruar do ta marrin përsëri këtë mësim sa herë që do të identifikohen dhe ai nuk do të ndalet pas përfundimit. Pas fikjes, ata që e kanë përfunduar nuk do të shfaqen më.',
   'training.builder.vodLibrary': 'Online video library',
   'training.builder.vodFolder': 'dosje',
   'training.builder.vodVideo': 'video',
@@ -346,19 +325,15 @@ export default {
   'training.builder.mascot': 'nuskë',
   'training.builder.mascotRemove': 'Hiqni nuskën',
   'training.builder.mascotAi': 'AI mascot',
-  'training.builder.mascotAiHint':
-    'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
+  'training.builder.mascotAiHint': 'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
   'training.builder.mascotAiScript': 'Action script',
-  'training.builder.mascotAiPlaceholder':
-    'For example: hold a coffee, turn slowly, then nod, pleased with itself',
+  'training.builder.mascotAiPlaceholder': 'For example: hold a coffee, turn slowly, then nod, pleased with itself',
   'training.builder.mascotAiGenerate': 'Shoot',
   'training.builder.mascotAiAgain': 'Shoot again',
-  'training.builder.mascotAiWorking':
-    'On the green screen now. It will hop onto this slide when the take is ready.',
+  'training.builder.mascotAiWorking': 'On the green screen now. It will hop onto this slide when the take is ready.',
   'training.builder.mascotAiFailed': 'That take did not come out',
   'training.builder.mascotAiNeedSave': 'Save the course before this one goes on stage',
-  'training.builder.mascotAiMove':
-    'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
+  'training.builder.mascotAiMove': 'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
   'training.builder.mascotAiBlack': 'Black cat',
   'training.builder.mascotAiBlackLine': 'Unhurried engineer',
   'training.builder.mascotAiWhite': 'White cat',
@@ -398,8 +373,7 @@ export default {
   'training.builder.modal': 'Dritarja kërcyese',
   'training.builder.modalNone': 'Nuk ka dritare kërcyese',
   'training.builder.notes': 'Shënime Leksioni',
-  'training.builder.notesHint':
-    'Shënimet e leksioneve të shkruara në këtë faqe janë të dukshme vetëm për pedagogun.',
+  'training.builder.notesHint': 'Shënimet e leksioneve të shkruara në këtë faqe janë të dukshme vetëm për pedagogun.',
   'training.builder.topicChoices': 'Opsionet e temave',
   'training.builder.hideSlide': 'Hide slide',
   'training.builder.showSlide': 'Show slide',
@@ -447,8 +421,7 @@ export default {
   'training.builder.distributeVertical': 'Distribute vertically',
   'training.builder.find': 'Find',
   'training.builder.findReplace': 'Find and replace',
-  'training.builder.findReplaceHint':
-    'Searches text boxes, tables, notes and glasses lines on every slide',
+  'training.builder.findReplaceHint': 'Searches text boxes, tables, notes and glasses lines on every slide',
   'training.builder.findLabel': 'Find',
   'training.builder.replaceLabel': 'Replace with',
   'training.builder.findMatchCase': 'Match case',
@@ -468,27 +441,21 @@ export default {
   'training.builder.exportPdf': 'PDF handout',
   'training.builder.exportPptx': 'PowerPoint deck',
   'training.builder.exportScorm': 'SCORM 1.2 package',
-  'training.builder.exportScormNote':
-    'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
+  'training.builder.exportScormNote': 'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
   'training.courseDraftBadge': 'Not published',
-  'training.courseNotPublished':
-    'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
+  'training.courseNotPublished': 'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
   'training.builder.publish': 'Publish',
   'training.builder.publishing': 'Publishing…',
   'training.builder.published': 'Published',
-  'training.builder.publishDraftHint':
-    'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
-  'training.builder.publishChangesHint':
-    'You have unpublished changes. Classes still play the last published version until you publish again.',
+  'training.builder.publishDraftHint': 'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
+  'training.builder.publishChangesHint': 'You have unpublished changes. Classes still play the last published version until you publish again.',
   'training.builder.publishedHint': 'Classes play this version.',
   'training.builder.publishDone': 'Published. Classes now play this version.',
   'training.builder.publishFailed': 'Publish failed. Please try again.',
   'training.builder.slideshowEnd': 'End of slide show, click to exit.',
-  'training.builder.saveConflict':
-    'This course was changed in another window. Reload the page to keep editing.',
+  'training.builder.saveConflict': 'This course was changed in another window. Reload the page to keep editing.',
   'training.builder.scormNeedsPublish': 'Publish the course before exporting a SCORM package.',
-  'training.builder.exportScormPublishedNote':
-    'The package uses the published version. Unpublished changes are not included.',
+  'training.builder.exportScormPublishedNote': 'The package uses the published version. Unpublished changes are not included.',
   'training.builder.exportIncludeHidden': 'Include hidden slides',
   'training.builder.exportIncludeNotes': 'Include speaker notes',
   'training.builder.exportPptxNote': 'Each slide is a picture; edit text in MindGraph',
@@ -561,10 +528,8 @@ export default {
   'training.builder.slotCaption': 'Click to add caption',
   'training.builder.topicSingle': 'temë',
   'training.builder.topicRemove': 'fshij',
-  'training.builder.topicDualHint':
-    'Një tabelë me flluskë të dyfishtë kërkon dy objekte. Mësuesit mund të klikojnë mbi të gjatë orës së mësimit dhe ai do të gjenerohet menjëherë.',
-  'training.builder.topicSingleHint':
-    'Zgjidhni një temë për secilën alternativë. Mësuesit mund të klikojnë mbi të gjatë orës së mësimit dhe ai do të gjenerohet menjëherë.',
+  'training.builder.topicDualHint': 'Një tabelë me flluskë të dyfishtë kërkon dy objekte. Mësuesit mund të klikojnë mbi të gjatë orës së mësimit dhe ai do të gjenerohet menjëherë.',
+  'training.builder.topicSingleHint': 'Zgjidhni një temë për secilën alternativë. Mësuesit mund të klikojnë mbi të gjatë orës së mësimit dhe ai do të gjenerohet menjëherë.',
   'training.builder.topicLabel': 'temë',
   'training.builder.topicEmpty': 'Nuk ka ende tema të disponueshme',
   'training.course.actions': 'Operacionet e kursit',
@@ -583,10 +548,8 @@ export default {
   'training.resume': 'vazhdojnë',
   'training.end': 'Përfundo',
   'training.takeover': 'marrë përsipër',
-  'training.takeoverHint':
-    'Shkolla tashmë ka trajnime të vazhdueshme (moderator: {name}). Një shkollë mund të hapë vetëm një sesion në një kohë, sepse të gjithë mësuesit në internet do të rekrutohen. Mund të klikoni "Take Over" ose të prisni derisa loja të përfundojë përpara se të filloni përsëri.',
-  'training.hostedElsewhere':
-    'Ju tashmë po organizoni një sesion në një shkollë tjetër, ju lutemi, së pari përfundoni atë.',
+  'training.takeoverHint': 'Shkolla tashmë ka trajnime të vazhdueshme (moderator: {name}). Një shkollë mund të hapë vetëm një sesion në një kohë, sepse të gjithë mësuesit në internet do të rekrutohen. Mund të klikoni "Take Over" ose të prisni derisa loja të përfundojë përpara se të filloni përsëri.',
+  'training.hostedElsewhere': 'Ju tashmë po organizoni një sesion në një shkollë tjetër, ju lutemi, së pari përfundoni atë.',
   'training.addOption': 'Shtoni në',
   'training.bannerLive': 'Instruktori është duke udhëhequr — {type}',
   'training.bannerPaused': 'Stërvitja është pezulluar',
@@ -596,18 +559,15 @@ export default {
   'training.noTeachersOnline': 'Askush nuk është ende online',
   'training.rosterLoading': 'Po ngarkohet…',
   'training.loadMore': 'ngarkoni më shumë',
-  'training.confirmMismatch':
-    'Numri i mësuesve ka ndryshuar, ju lutemi rifreskojeni dhe konfirmoni sërish.',
+  'training.confirmMismatch': 'Numri i mësuesve ka ndryshuar, ju lutemi rifreskojeni dhe konfirmoni sërish.',
   'training.confirmStop': 'Të përfundojë ky trajnim? Mësuesi do të mbetet në faqen aktuale.',
   'training.startFailed': 'Sesioni nuk mund të fillojë',
   'training.steerFailed': 'Klasa nuk mund të përditësohet',
   'training.prevStep': 'Hapi i mëparshëm',
   'training.nextStep': 'Hapi tjetër',
   'training.remoteLive': 'Transmetim i drejtpërdrejtë',
-  'training.remoteCardHint':
-    'Telekomanda e ekranit horizontal: kontrolli, mësuesi në internet, shënimet e leksioneve.',
-  'training.remoteWaiting':
-    'Ju lutemi, fillimisht filloni kursin në kompjuterin tuaj dhe kjo do të bëhet menjëherë një telekomandë.',
+  'training.remoteCardHint': 'Telekomanda e ekranit horizontal: kontrolli, mësuesi në internet, shënimet e leksioneve.',
+  'training.remoteWaiting': 'Ju lutemi, fillimisht filloni kursin në kompjuterin tuaj dhe kjo do të bëhet menjëherë një telekomandë.',
   'training.remoteForeign': '{name} po pret këtë trajnim.',
   'training.remoteRotate': 'Kthejeni telefonin anash për të përdorur telekomandën.',
   'training.remoteNotesEmpty': 'Nuk ka asnjë shënim leksioni në këtë faqe.',

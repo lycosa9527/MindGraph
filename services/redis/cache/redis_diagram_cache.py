@@ -42,6 +42,7 @@ from services.redis.cache._redis_diagram_cache_helpers import (
     QUOTA_CHECK_ERROR,
     diagram_spec_size_error,
 )
+from services.diagram_shares.access import grantee_user_ids
 from services.redis.cache._redis_diagram_db import (
     create_diagram_row,
     load_diagram_row,
@@ -68,6 +69,10 @@ from utils.auth.school_tier import max_diagrams_for_user_id
 from utils.db.session_open import user_rls_session
 
 logger = logging.getLogger(__name__)
+
+
+class DiagramLibraryUnavailable(Exception):
+    """The library list could not be loaded from Redis or PostgreSQL."""
 
 
 class RedisDiagramCache:
@@ -311,15 +316,22 @@ class RedisDiagramCache:
         diagram_cap = await self._resolve_diagram_cap(user_id, max_per_user)
         if source_channel:
             items = await load_diagram_list(user_id, source_channel=source_channel)
-            return paginate_diagram_list(items or [], page, page_size, diagram_cap)
+            if items is None:
+                raise DiagramLibraryUnavailable()
+            return paginate_diagram_list(items, page, page_size, diagram_cap)
 
         redis = self._redis_client()
         if redis is None:
-            return paginate_diagram_list(await load_diagram_list(user_id) or [], page, page_size, diagram_cap)
+            items = await load_diagram_list(user_id)
+            if items is None:
+                raise DiagramLibraryUnavailable()
+            return paginate_diagram_list(items, page, page_size, diagram_cap)
         items = await read_cached_list(redis, user_id)
         if items is None:
             items = await self._load_library(redis, user_id)
-        return paginate_diagram_list(items or [], page, page_size, diagram_cap)
+        if items is None:
+            raise DiagramLibraryUnavailable()
+        return paginate_diagram_list(items, page, page_size, diagram_cap)
 
     async def _load_library(self, redis: Any, user_id: int) -> Optional[list[Dict[str, Any]]]:
         """Share the cache miss between login preload and concurrent library requests."""
@@ -433,8 +445,6 @@ class RedisDiagramCache:
         Returns:
             Tuple of (success, error_message)
         """
-        now = datetime.now(UTC)
-
         try:
             async with user_rls_session(user_id) as db:
                 try:
@@ -445,7 +455,7 @@ class RedisDiagramCache:
                             Diagram.user_id == user_id,
                             Diagram.is_deleted.is_(False),
                         )
-                        .values(is_pinned=pinned, updated_at=now)
+                        .values(is_pinned=pinned)
                     )
                     result = await db.execute(stmt)
                     if result_rowcount(result) == 0:
@@ -470,8 +480,6 @@ class RedisDiagramCache:
         organization_id: Optional[int] = None,
     ) -> Tuple[bool, Optional[str]]:
         """Assign a diagram to an archive folder, or clear folder_id when None."""
-        now = datetime.now(UTC)
-
         try:
             async with user_rls_session(user_id, organization_id) as db:
                 try:
@@ -492,7 +500,7 @@ class RedisDiagramCache:
                             Diagram.user_id == user_id,
                             Diagram.is_deleted.is_(False),
                         )
-                        .values(folder_id=folder_id, updated_at=now)
+                        .values(folder_id=folder_id)
                     )
                     result = await db.execute(stmt)
                     if result_rowcount(result) == 0:
@@ -565,6 +573,12 @@ class RedisDiagramCache:
     async def invalidate_diagram(self, user_id: int, diagram_id: str) -> None:
         """Drop one cached diagram and the user's list (e.g. after collab flush)."""
         await self.invalidate_diagrams(user_id, [diagram_id])
+
+    async def invalidate_diagram_for_owner_and_grantees(self, owner_id: int, diagram_id: str) -> None:
+        """Drop the owner cache and every recipient library list for this diagram."""
+        await self.invalidate_diagram(owner_id, diagram_id)
+        for grantee_id in await grantee_user_ids(owner_id, diagram_id):
+            await self.invalidate_user_list(grantee_id)
 
     async def invalidate_diagrams(self, user_id: int, diagram_ids: Sequence[str]) -> None:
         """Drop cached diagrams and the user's list in one round trip."""

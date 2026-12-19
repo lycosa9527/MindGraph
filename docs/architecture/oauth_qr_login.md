@@ -51,6 +51,7 @@ flowchart LR
 - **Login UI** — Login modal: 忘记密码 \| 验证码登录 / **微信登录** → WeChat QR (hidden when `feature_wechat_login` is false). The panel asks the user to scan; `oauth_not_linked` is a toast after a scan that has no bind row.
 - **Org context** — WeChat login does not need an invitation code; the bound account is resolved after the scan. DingTalk QR login still needs `?invite=` or the register-form invitation code.
 - **Callback cookies** — WeChat GET callback sets JWT cookies on the returned `RedirectResponse` (same pattern as Word embed auth). `WxLogin` uses `self_redirect: false` so the top window follows that redirect.
+- **School hosts** — WeChat still callbacks to `EXTERNAL_BASE_URL`. A scan started on `yannan.mindspringedu.com` stores that origin in OAuth state. The www callback mints a one-time ticket and redirects to `https://yannan.mindspringedu.com/api/auth/oauth/handoff?ticket=…`, which sets the school-host cookies.
 
 ## Account bindings (three providers)
 

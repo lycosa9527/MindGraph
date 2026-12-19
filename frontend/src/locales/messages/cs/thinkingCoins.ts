@@ -26,16 +26,13 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.personalTab': 'Osobní verze',
   'thinkingCoins.schoolTab': 'Školní vydání',
   'thinkingCoins.personal.headline': 'Buy thinking coins',
-  'thinkingCoins.personal.lead':
-    'The personal edition sells thinking coins for AI use. After payment they land in your balance and can be used with check-in and task rewards.',
+  'thinkingCoins.personal.lead': 'The personal edition sells thinking coins for AI use. After payment they land in your balance and can be used with check-in and task rewards.',
   'thinkingCoins.personal.toastPaid': 'Payment received. Thinking coins are in your balance.',
   'thinkingCoins.personal.toastPending': 'Finish the payment in Alipay.',
   'thinkingCoins.personal.toastClosed': 'This order is closed.',
   'thinkingCoins.personal.toastFailed': 'Payment did not go through. Try again.',
-  'thinkingCoins.personal.persist':
-    'Purchased coins stay in your balance. They do not expire at midnight. Check-in rewards still expire the same day.',
-  'thinkingCoins.personal.payWith':
-    'Choose Alipay to open the checkout page. After payment you return here and the balance updates.',
+  'thinkingCoins.personal.persist': 'Purchased coins stay in your balance. They do not expire at midnight. Check-in rewards still expire the same day.',
+  'thinkingCoins.personal.payWith': 'Choose Alipay to open the checkout page. After payment you return here and the balance updates.',
   'thinkingCoins.personal.methodLabel': 'Payment method',
   'thinkingCoins.personal.alipay': 'Alipay',
   'thinkingCoins.personal.wechat': 'WeChat Pay',
@@ -54,11 +51,9 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.checkedInToday': 'Dnes jste přihlášeni',
   'thinkingCoins.usageDoneToday': 'Dnes dokončeno',
   'thinkingCoins.casePendingHint': 'Brzy otevíráme',
-  'thinkingCoins.schoolInfo':
-    'Chcete-li se dozvědět více o plánu školní verze, obraťte se na svého školního administrátora',
+  'thinkingCoins.schoolInfo': 'Chcete-li se dozvědět více o plánu školní verze, obraťte se na svého školního administrátora',
   'thinkingCoins.school.headline': 'Umělá inteligence podporuje myšlení · školní řešení',
-  'thinkingCoins.school.description':
-    'Poskytujte privatizované nasazení, exkluzivní přizpůsobení a komplexní podporu provozu a údržby pro školy a vzdělávací instituce, abyste splnili rozsáhlé požadavky na budování značky a zabezpečení dat.',
+  'thinkingCoins.school.description': 'Poskytujte privatizované nasazení, exkluzivní přizpůsobení a komplexní podporu provozu a údržby pro školy a vzdělávací instituce, abyste splnili rozsáhlé požadavky na budování značky a zabezpečení dat.',
   'thinkingCoins.school.feature.accountManager': 'Dedikovaný account manager',
   'thinkingCoins.school.feature.accountManagerDesc': '1:1 konzultace a dokování',
   'thinkingCoins.school.feature.privateDeploy': 'Soukromé nasazení',
@@ -67,8 +62,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.school.feature.customizationDesc': 'Flexibilní konfigurace na vyžádání',
   'thinkingCoins.school.feature.opsSupport': 'Komplexní podpora provozu a údržby',
   'thinkingCoins.school.feature.opsSupportDesc': 'Záruka 7×24 hodin',
-  'thinkingCoins.school.consultTitle':
-    'Domluvte si schůzku na konzultaci a my vás budeme aktivně kontaktovat',
+  'thinkingCoins.school.consultTitle': 'Domluvte si schůzku na konzultaci a my vás budeme aktivně kontaktovat',
   'thinkingCoins.school.consultLead': 'Book a consultation, or scan the WeCom card to reach us',
   'thinkingCoins.school.topicsLabel': 'Topic',
   'thinkingCoins.school.topic.school_private': 'School partnership',
@@ -94,12 +88,10 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.school.submitSuccess': 'Odeslání bylo úspěšné, budeme vás co nejdříve kontaktovat',
   'thinkingCoins.school.submitFailed': 'Odeslání se nezdařilo, zkuste to prosím znovu později',
   'thinkingCoins.school.submitRateLimit': 'Odesílejte příliš často, zkuste to znovu později',
-  'thinkingCoins.school.submitNotConfigured':
-    'Konzultační kanál ještě nebyl nakonfigurován, zkuste to prosím znovu později.',
+  'thinkingCoins.school.submitNotConfigured': 'Konzultační kanál ještě nebyl nakonfigurován, zkuste to prosím znovu později.',
   'thinkingCoins.school.validationRequired': 'Vyplňte prosím všechna povinná pole',
   'thinkingCoins.school.validationPhone': 'Zadejte prosím platné kontaktní číslo',
-  'thinkingCoins.school.validationTooLong':
-    'Část obsahu je příliš dlouhá, zkraťte ji a zkuste to znovu',
+  'thinkingCoins.school.validationTooLong': 'Část obsahu je příliš dlouhá, zkraťte ji a zkuste to znovu',
   'thinkingCoins.school.validationInvalid': 'Neplatný obsah, prosím zkontrolujte a zkuste to znovu',
   'thinkingCoins.school.validationTopics': 'Please select at least one topic',
   'thinkingCoins.school.validationNoteRequired': 'Please add a note when choosing Other',
@@ -142,8 +134,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.orders.status.cancelled': 'Cancelled',
   'thinkingCoins.coupon.entry': 'Redeem coupon',
   'thinkingCoins.coupon.title': 'Redeem coupon',
-  'thinkingCoins.coupon.lead':
-    'Enter a code. Coins go to your lasting balance and do not expire at midnight.',
+  'thinkingCoins.coupon.lead': 'Enter a code. Coins go to your lasting balance and do not expire at midnight.',
   'thinkingCoins.coupon.placeholder': 'Enter coupon code',
   'thinkingCoins.coupon.lookup': 'View gift card',
   'thinkingCoins.coupon.previewLead': 'Confirm the gift card below, then redeem to claim it.',
@@ -155,8 +146,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.coupon.errorExpired': 'This coupon has expired',
   'thinkingCoins.coupon.errorVoid': 'This coupon is void',
   'thinkingCoins.coupon.errorForbidden': 'This account cannot redeem coupons',
-  'thinkingCoins.dailyExpiresHint':
-    'Odměny za přihlášení jsou platné ve stejný den a budou resetovány ve 24:00',
+  'thinkingCoins.dailyExpiresHint': 'Odměny za přihlášení jsou platné ve stejný den a budou resetovány ve 24:00',
   'thinkingCoins.dailyBalanceRemaining': 'Zbývá dnešní check-in {n}',
   'thinkingCoins.admin.tab': 'Mince myšlení',
   'thinkingCoins.admin.hub': 'Thinking coins',
@@ -168,10 +158,8 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.segmentUsers': 'User balances',
   'thinkingCoins.admin.overviewLead': 'Platform figures and trial-user balances.',
   'thinkingCoins.admin.overviewSegmentAria': 'Dashboard and users',
-  'thinkingCoins.admin.dashboardLead':
-    'Paid thinking-coin orders, coin stock, and coupons. Today and this month use Beijing time.',
-  'thinkingCoins.admin.usersLead':
-    'Every trial user: personal trial accounts and members of trial schools (including expired paid schools). Open the ledger for the line items.',
+  'thinkingCoins.admin.dashboardLead': 'Paid thinking-coin orders, coin stock, and coupons. Today and this month use Beijing time.',
+  'thinkingCoins.admin.usersLead': 'Every trial user: personal trial accounts and members of trial schools (including expired paid schools). Open the ledger for the line items.',
   'thinkingCoins.admin.userSearch': 'User, phone, or organization',
   'thinkingCoins.admin.emptyUsers': 'No trial users yet',
   'thinkingCoins.admin.colRecharged': 'Paid',
@@ -213,8 +201,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.navOrders': 'Orders',
   'thinkingCoins.admin.navCoupons': 'Coupon management',
   'thinkingCoins.admin.navConfig': 'Configuration',
-  'thinkingCoins.admin.walletsLead':
-    'Total balance includes the check-in amount for today. That amount clears at Beijing midnight. Purchases and redemptions stay in the lasting balance.',
+  'thinkingCoins.admin.walletsLead': 'Total balance includes the check-in amount for today. That amount clears at Beijing midnight. Purchases and redemptions stay in the lasting balance.',
   'thinkingCoins.admin.ordersLead': 'Filter payment orders by status, user, time, and product.',
   'thinkingCoins.admin.orderFilterAll': 'All',
   'thinkingCoins.admin.orderSearchPlaceholder': 'User, phone, or order number',
@@ -242,8 +229,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.orderPaymentAlipay': 'Alipay',
   'thinkingCoins.admin.orderCopied': 'Copied',
   'thinkingCoins.admin.orderCopyFailed': 'Could not copy',
-  'thinkingCoins.admin.couponsLead':
-    'Create redeem codes, review issued codes, and check redemption history. Redeemed coins go to lasting balance.',
+  'thinkingCoins.admin.couponsLead': 'Create redeem codes, review issued codes, and check redemption history. Redeemed coins go to lasting balance.',
   'thinkingCoins.admin.couponSegmentAria': 'Coupon management views',
   'thinkingCoins.admin.couponSegmentSummary': 'Dashboard',
   'thinkingCoins.admin.couponSegmentIssued': 'Coupons',
@@ -307,13 +293,11 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.consoleSubtitle': 'Quotas, rewards, and spend rules',
   'thinkingCoins.admin.consoleLive': 'Live configuration loaded',
   'thinkingCoins.admin.plansTitle': 'Plan quotas and prices',
-  'thinkingCoins.admin.plansHint':
-    'A listed plan with a price is charged once and credits that many coins. The trial plan is the signup grant and cannot be deleted.',
+  'thinkingCoins.admin.plansHint': 'A listed plan with a price is charged once and credits that many coins. The trial plan is the signup grant and cannot be deleted.',
   'thinkingCoins.admin.addPlan': 'Add plan',
   'thinkingCoins.admin.planName': 'Name',
   'thinkingCoins.admin.planNote': 'Note',
-  'thinkingCoins.admin.planInvalid':
-    'Enter a name for every plan. The trial plan stays at price 0.',
+  'thinkingCoins.admin.planInvalid': 'Enter a name for every plan. The trial plan stays at price 0.',
   'thinkingCoins.admin.price': 'Price',
   'thinkingCoins.admin.coinsUnit': 'Coins',
   'thinkingCoins.admin.listed': 'Listed',
@@ -344,8 +328,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.save': 'uložit',
   'thinkingCoins.admin.signupGrant': 'Zdarma pro nové uživatele',
   'thinkingCoins.admin.dailyEarnCap': 'Denní limit akvizice',
-  'thinkingCoins.admin.dailyEarnCapHint':
-    '0 znamená žádný limit; výchozí hodnota 135 odpovídá součtu všech denních úkolů',
+  'thinkingCoins.admin.dailyEarnCapHint': '0 znamená žádný limit; výchozí hodnota 135 odpovídá součtu všech denních úkolů',
   'thinkingCoins.admin.costMindmate': 'MindMate jednorázová spotřeba',
   'thinkingCoins.admin.costDiagram': 'Spotřeba generování mapy',
   'thinkingCoins.admin.costCanvas': 'Pomocná spotřeba plátna',
@@ -380,14 +363,12 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.plan.unitYear': '/yr',
   'thinkingCoins.plan.packName': 'Coin pack',
   'thinkingCoins.plan.checkin': 'Daily check-in coins',
-  'thinkingCoins.plan.packPersist':
-    'Purchased coins stay in your balance and do not expire at midnight',
+  'thinkingCoins.plan.packPersist': 'Purchased coins stay in your balance and do not expire at midnight',
   'thinkingCoins.plan.priceMonthly': '59 ¥ měsíčně',
   'thinkingCoins.plan.priceSub': '49 ¥ měsíčně',
   'thinkingCoins.plan.priceSubNote': 'Původní cena 59 ¥/měsíc, měsíční předplatné ušetří 10 ¥',
   'thinkingCoins.plan.priceAnnual': '398 jenů ročně',
-  'thinkingCoins.plan.priceAnnualNote':
-    'Přibližně 33,2 ¥/měsíc, což ve srovnání s měsíční platbou ušetří 44 %.',
+  'thinkingCoins.plan.priceAnnualNote': 'Přibližně 33,2 ¥/měsíc, což ve srovnání s měsíční platbou ušetří 44 %.',
   'thinkingCoins.plan.currentPlan': 'Aktuální plán',
   'thinkingCoins.plan.subscribeNow': 'Aktivujte nyní',
   'thinkingCoins.plan.popular': 'Populární',

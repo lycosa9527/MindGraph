@@ -141,6 +141,12 @@ const routes: RouteRecordRaw[] = [
     meta: { requiresAuth: true, layout: 'canvas', ...pageTitle('canvas') },
   },
   {
+    path: '/l/:token',
+    name: 'DiagramShareOpen',
+    component: () => import('@/pages/DiagramShareOpenPage.vue'),
+    meta: { requiresAuth: true, layout: 'default', ...pageTitle('diagramShare') },
+  },
+  {
     path: '/training/required',
     name: 'TrainingRequired',
     component: () => import('@/pages/TrainingRequiredPage.vue'),

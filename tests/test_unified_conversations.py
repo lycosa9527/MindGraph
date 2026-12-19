@@ -99,11 +99,11 @@ async def test_list_unified_conversations_merges_web_and_mindbot(
     async def _fake_targets(_db, _user):
         return [web_target, mindbot_target]
 
-    async def _no_org(_org_id):
-        return None
+    async def _no_org(_db, _org_id) -> None:
+        """No organization row for this list."""
 
-    async def _fake_fetch_page(_db, target, _org_by_id, *, limit):
-        del limit
+    async def _fake_fetch_page(_db, target, _org_by_id, *, limit, max_pages=1):
+        del limit, max_pages
         if target.channel == "web":
             return [_web_summary()]
         return [_mindbot_summary()]
@@ -142,11 +142,11 @@ async def test_list_unified_conversations_raises_when_every_dify_target_is_down(
     async def _fake_targets(_db, _user):
         return [web_target, mindbot_target]
 
-    async def _no_org(_org_id):
-        return None
+    async def _no_org(_db, _org_id) -> None:
+        """No organization row for this list."""
 
-    async def _fake_fetch_page(_db, _target, _org_by_id, *, limit):
-        del limit
+    async def _fake_fetch_page(_db, _target, _org_by_id, *, limit, max_pages=1):
+        del limit, max_pages
         raise DifyAPIError("HTTP 502", status_code=502)
 
     monkeypatch.setattr(
@@ -179,11 +179,11 @@ async def test_list_unified_conversations_keeps_rows_when_one_target_is_down(
     async def _fake_targets(_db, _user):
         return [web_target, mindbot_target]
 
-    async def _no_org(_org_id):
-        return None
+    async def _no_org(_db, _org_id) -> None:
+        """No organization row for this list."""
 
-    async def _fake_fetch_page(_db, target, _org_by_id, *, limit):
-        del limit
+    async def _fake_fetch_page(_db, target, _org_by_id, *, limit, max_pages=1):
+        del limit, max_pages
         if target.channel == "mindbot":
             raise DifyAPIError("HTTP 502", status_code=502)
         return [_web_summary()]
@@ -205,6 +205,58 @@ async def test_list_unified_conversations_keeps_rows_when_one_target_is_down(
 
     assert has_more is False
     assert [row.id for row in rows] == ["web-1"]
+
+
+@pytest.mark.asyncio
+async def test_list_unified_conversations_pages_after_last_id(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Merged MindBot history continues after the first page cursor."""
+    user = SimpleNamespace(id=7, organization_id=5, name="Alice", phone="", email="")
+    web_target, mindbot_target = _web_and_mindbot_targets()
+
+    async def _fake_targets(_db, _user):
+        return [web_target, mindbot_target]
+
+    async def _no_org(_db, _org_id) -> None:
+        """No organization row for this list."""
+
+    async def _fake_fetch_page(_db, target, _org_by_id, *, limit, max_pages=1):
+        del limit
+        if target.channel == "web":
+            return [_web_summary()]
+        older = _mindbot_summary()
+        older.conversation_id = "bot-2"
+        older.updated_at = 100
+        if max_pages > 1:
+            return [_mindbot_summary(), older]
+        return [_mindbot_summary()]
+
+    monkeypatch.setattr(
+        "services.dify.unified_conversations.build_user_dify_targets",
+        _fake_targets,
+    )
+    monkeypatch.setattr(
+        "services.dify.unified_conversations._load_org",
+        _no_org,
+    )
+    monkeypatch.setattr(
+        "services.dify.unified_conversations._fetch_target_summaries_page",
+        _fake_fetch_page,
+    )
+
+    first, first_more = await list_unified_conversations(MagicMock(), as_user(user), limit=1)
+    second, second_more = await list_unified_conversations(
+        MagicMock(),
+        as_user(user),
+        limit=1,
+        last_id=first[0].id,
+    )
+
+    assert [row.id for row in first] == ["bot-1"]
+    assert first_more is True
+    assert [row.id for row in second] == ["web-1"]
+    assert second_more is True
 
 
 @pytest.mark.asyncio

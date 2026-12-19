@@ -11,6 +11,7 @@ import I18nText from '@/components/common/I18nText.vue'
 import SwissGlassCard from '@/components/common/SwissGlassCard.vue'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { usePublicSiteUrl } from '@/composables/core/usePublicSiteUrl'
+import { isSchoolPublicHostname } from '@/constants/publicHosts'
 import { APP_REFINED_SANS_STACK } from '@/utils/diagramNodeFontStack'
 
 const props = defineProps<{ visible: boolean }>()
@@ -21,8 +22,15 @@ const { publicSiteUrl } = usePublicSiteUrl()
 
 const siteQrFontFamily = APP_REFINED_SANS_STACK
 
+const qrSiteUrl = computed(() => {
+  if (typeof window !== 'undefined' && isSchoolPublicHostname(window.location.hostname)) {
+    return window.location.origin
+  }
+  return publicSiteUrl.value
+})
+
 const qrSrc = computed(() => {
-  const url = publicSiteUrl.value
+  const url = qrSiteUrl.value
   if (!url) {
     return ''
   }
@@ -87,10 +95,10 @@ function closeModal(): void {
       </div>
 
       <p
-        v-if="publicSiteUrl"
+        v-if="qrSiteUrl"
         class="w-full max-w-sm truncate px-1 text-center text-xs font-medium text-slate-400"
       >
-        {{ publicSiteUrl }}
+        {{ qrSiteUrl }}
       </p>
     </div>
   </SwissGlassCard>

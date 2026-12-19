@@ -9,11 +9,9 @@ export default {
   'training.searchOrg': 'Məktəbləri axtarın',
   'training.teacherTotal': '{n} müəllimlər',
   'training.onlineNow': 'Hazırda onlayn {n}',
-  'training.confirmStart':
-    'Əvvəlcə tədbirin keçiriləcəyi yer təmizlənəcək və onlayn müəllimlərin sayı yoxlanılacaq. Sinif otağı hazır olduqdan sonra bütün onlayn müəllimləri bu sinfə cəlb etmək üçün kursa klikləyin. Məktəb eyni vaxtda yalnız bir məşq edə bilər.',
+  'training.confirmStart': 'Əvvəlcə tədbirin keçiriləcəyi yer təmizlənəcək və onlayn müəllimlərin sayı yoxlanılacaq. Sinif otağı hazır olduqdan sonra bütün onlayn müəllimləri bu sinfə cəlb etmək üçün kursa klikləyin. Məktəb eyni vaxtda yalnız bir məşq edə bilər.',
   'training.moduleReady': 'Sinif otağı hazırdır, dərsə başlamaq üçün kursun üzərinə klikləyin.',
-  'training.startFirst':
-    'Zəhmət olmasa əvvəlcə "Başla" düyməsini basın və sonra sinif hazır olduqdan sonra kurs seçin.',
+  'training.startFirst': 'Zəhmət olmasa əvvəlcə "Başla" düyməsini basın və sonra sinif hazır olduqdan sonra kurs seçin.',
   'training.start': 'başlamaq',
   'training.stop': 'dayan',
   'training.free': 'pulsuz',
@@ -98,38 +96,28 @@ export default {
   'training.builder.empty': 'Hələ kurs yoxdur, əvvəlcə yenisini yaradın.',
   'training.builder.info': 'Kurs məlumatı',
   'training.builder.menuLabel': 'İstifadəçi menyusu',
-  'training.builder.menuLabelHint':
-    'Doldurduqdan sonra istifadəçinin avatar menyusunda görünəcək. Bu dərsə başlamaq üçün klikləyin. Göstərilməməsi üçün boş buraxın.',
+  'training.builder.menuLabelHint': 'Doldurduqdan sonra istifadəçinin avatar menyusunda görünəcək. Bu dərsə başlamaq üçün klikləyin. Göstərilməməsi üçün boş buraxın.',
   'training.builder.menuLabelPlaceholder': 'Məsələn: Oktyabr yeniləməsinin təqdimatı',
   'training.builder.menuLabelTooLong': 'Menyu adlarının uzunluğu 40 simvola qədər ola bilər.',
-  'training.builder.menuLabelLimit':
-    'İstifadəçi menyusu doludur, əvvəlcə elementi silin və sonra əlavə edin.',
+  'training.builder.menuLabelLimit': 'İstifadəçi menyusu doludur, əvvəlcə elementi silin və sonra əlavə edin.',
   'training.october.menu': 'Oktyabr yeniləməsi',
   'training.october.ribbon': 'oktyabr',
   'training.october.title': 'Oktyabr yeniləməsi',
-  'training.october.lead':
-    'Avqust ayından indiyədək Kətan, Hesablar, Öyrənmə Məkanları və Məktəb Əsaslı Təlimdə Dəyişikliklər.',
+  'training.october.lead': 'Avqust ayından indiyədək Kətan, Hesablar, Öyrənmə Məkanları və Məktəb Əsaslı Təlimdə Dəyişikliklər.',
   'training.october.canvas': 'Kətan və Ağıl Xəritəsi',
-  'training.october.canvasBody':
-    'Unikal Canvas|Səkkiz növ ağıl xəritələri və konsept xəritələri eyni nişanlar dəstini paylaşır. \nNode forması | dairəvi künclər, düzbucaqlı, ellips və ya alt xətt, rəng uyğunluğu göy qurşağı mövzusuna uyğundur və bərk rəng mövzusu bütün şəkli əhatə edir. \nİkidilli | Yarat əsas dili yazır və ikinci dil üçün daha kiçik sətir əlavə edir. \nDouble Bubble | Ən azı bir cüt oxşarlıq və fərq saxla. \nƏlavə etməyə davam edin | Hazırda seçilmiş qovşaq boyunca növbəti səviyyəni əlavə etmək üçün Enter düyməsini basın. \nKonturlar və Jestlər | Bu fiqurlarda iyerarxik konturlar və jest təsvirləri də aktivləşdirilə bilər.',
+  'training.october.canvasBody': 'Unikal Canvas|Səkkiz növ ağıl xəritələri və konsept xəritələri eyni nişanlar dəstini paylaşır. \nNode forması | dairəvi künclər, düzbucaqlı, ellips və ya alt xətt, rəng uyğunluğu göy qurşağı mövzusuna uyğundur və bərk rəng mövzusu bütün şəkli əhatə edir. \nİkidilli | Yarat əsas dili yazır və ikinci dil üçün daha kiçik sətir əlavə edir. \nDouble Bubble | Ən azı bir cüt oxşarlıq və fərq saxla. \nƏlavə etməyə davam edin | Hazırda seçilmiş qovşaq boyunca növbəti səviyyəni əlavə etmək üçün Enter düyməsini basın. \nKonturlar və Jestlər | Bu fiqurlarda iyerarxik konturlar və jest təsvirləri də aktivləşdirilə bilər.',
   'training.october.explain': 'İzahat və boşluq',
-  'training.october.explainBody':
-    'Diaqramı izləyin | dairə, sütun, ziddiyyətli tərəf, səbəb və nəticə və ya bir cüt körpü. \nDüyün necə deyilir|Bunun assosiasiya, atribut, kateqoriya, pillə və ya körpü olduğunu söyləyin. \nKnockout|Boş buraxmaq üçün klikləyin, redaktə etmək üçün iki dəfə klikləyin.',
+  'training.october.explainBody': 'Diaqramı izləyin | dairə, sütun, ziddiyyətli tərəf, səbəb və nəticə və ya bir cüt körpü. \nDüyün necə deyilir|Bunun assosiasiya, atribut, kateqoriya, pillə və ya körpü olduğunu söyləyin. \nKnockout|Boş buraxmaq üçün klikləyin, redaktə etmək üçün iki dəfə klikləyin.',
   'training.october.account': 'Hesab',
-  'training.october.accountBody':
-    'Ayar pəncərəsi | Hesab, təhlükəsizlik, dil və plaginlər bir araya gətirilir və dil dərhal qüvvəyə minir. \nAvatar | Bir dairədə kəsin və buludda saxlayın. \nDaxil ol | Girişiniz hələ də etibarlı olarkən eyni brauzerə yenidən daxil olmağa ehtiyac yoxdur. \nOflayn buraxılır|Bu cihaz özünü təzələməklə geri qayıda bilməz. \nMəktəb Adı | Yan paneldə adın altında göstərilir.',
+  'training.october.accountBody': 'Ayar pəncərəsi | Hesab, təhlükəsizlik, dil və plaginlər bir araya gətirilir və dil dərhal qüvvəyə minir. \nAvatar | Bir dairədə kəsin və buludda saxlayın. \nDaxil ol | Girişiniz hələ də etibarlı olarkən eyni brauzerə yenidən daxil olmağa ehtiyac yoxdur. \nOflayn buraxılır|Bu cihaz özünü təzələməklə geri qayıda bilməz. \nMəktəb Adı | Yan paneldə adın altında göstərilir.',
   'training.october.learning': 'öyrənmə sahəsi',
-  'training.october.learningBody':
-    'İş şəkilləri | Buludda saxlanılır. Kartı açın və siz seçə, sürüşdürə və böyüdə bilərsiniz. \nİlkin parol | yalnız tələbə dəyişmədiyi halda göstərilir və yalnız sinif rəhbərinə və ya super idarəçiyə verilir. Dəyişikliklər etdikdən sonra aydın mətni silin. \nSon Müddəti Uzadın|Müəllimlər yalnız bir tələbə üçün son tarixi uzata bilər.\nŞəkili doldurun | Çatışmayan şəkilləri olan kartlar biri ilə doldurula bilər.',
+  'training.october.learningBody': 'İş şəkilləri | Buludda saxlanılır. Kartı açın və siz seçə, sürüşdürə və böyüdə bilərsiniz. \nİlkin parol | yalnız tələbə dəyişmədiyi halda göstərilir və yalnız sinif rəhbərinə və ya super idarəçiyə verilir. Dəyişikliklər etdikdən sonra aydın mətni silin. \nSon Müddəti Uzadın|Müəllimlər yalnız bir tələbə üçün son tarixi uzata bilər.\nŞəkili doldurun | Çatışmayan şəkilləri olan kartlar biri ilə doldurula bilər.',
   'training.october.course': 'məktəb əsaslı təlim',
-  'training.october.courseBody':
-    'Səhifədən Səhifə | Hekayə, musiqi, video, kilidli menyular və ya pop-uplar və maskotlar. \nİstifadəçi menyusuna gedin | kursun adını doldurun və bu dərsə başlamaq üçün klikləyin. \nEyni səhifəyə çəkin|Dərs zamanı müəllimlər baxdıqları səhifəyə çəkilə bilərlər.',
+  'training.october.courseBody': 'Səhifədən Səhifə | Hekayə, musiqi, video, kilidli menyular və ya pop-uplar və maskotlar. \nİstifadəçi menyusuna gedin | kursun adını doldurun və bu dərsə başlamaq üçün klikləyin. \nEyni səhifəyə çəkin|Dərs zamanı müəllimlər baxdıqları səhifəyə çəkilə bilərlər.',
   'training.october.talk': 'MindMate və Study Club',
-  'training.october.talkBody':
-    'Seminar oflayndır | Ev sahibi bitənə qədər əlaqədə qalın. \nSöhbətləri təşkil edin | Siz nitqinizi kimin oxuduğunu sanclaya, adını dəyişdirə, silə və görə bilərsiniz. \nQalereyada saxla | Seminardakı şəkillər qalereyada saxlanıla və sonra açıla bilər. \nŞəxsi mesaj imzası | Tədris klubundan gələn şəxsi mesajlara qarşı tərəfin adı daxil olacaq.',
+  'training.october.talkBody': 'Seminar oflayndır | Ev sahibi bitənə qədər əlaqədə qalın. \nSöhbətləri təşkil edin | Siz nitqinizi kimin oxuduğunu sanclaya, adını dəyişdirə, silə və görə bilərsiniz. \nQalereyada saxla | Seminardakı şəkillər qalereyada saxlanıla və sonra açıla bilər. \nŞəxsi mesaj imzası | Tədris klubundan gələn şəxsi mesajlara qarşı tərəfin adı daxil olacaq.',
   'training.october.school': 'məktəb versiyası',
-  'training.october.schoolBody':
-    'Hər versiya | Sınaq, Əsas, Standart və Peşəkar proqramlara onlayn əməkdaşlıq, demolar, brauzer plaginləri və API-lər daxildir. \nVersiyadakı fərqlər|Oturacaqların sayı və neçə şəkil saxlamaq olar.',
+  'training.october.schoolBody': 'Hər versiya | Sınaq, Əsas, Standart və Peşəkar proqramlara onlayn əməkdaşlıq, demolar, brauzer plaginləri və API-lər daxildir. \nVersiyadakı fərqlər|Oturacaqların sayı və neçə şəkil saxlamaq olar.',
   'training.builder.groupInteract': 'interaktiv',
   'training.builder.interactDrag': 'Kompozisiyanı sürükləyin və buraxın',
   'training.builder.interactDragHint': 'Mark blanks, then drag the words in from the right',
@@ -224,12 +212,9 @@ export default {
   'training.builder.propsImageHint': 'Double-click the picture to crop it',
   'training.builder.animNode': 'Node',
   'training.builder.animDiagram': 'Whole diagram',
-  'training.builder.animDiagramHint':
-    'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
-  'training.builder.animDiagramTreeHint':
-    'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
-  'training.builder.animDiagramFitHint':
-    'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
+  'training.builder.animDiagramHint': 'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
+  'training.builder.animDiagramTreeHint': 'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
+  'training.builder.animDiagramFitHint': 'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
   'training.builder.animPickNode': 'Click a node in the diagram to give it an animation.',
   'training.builder.animAdd': 'Add to animation',
   'training.builder.animChrome': 'Button',
@@ -302,8 +287,7 @@ export default {
   'training.builder.subtitleSample': 'Subtitles appear here',
   'training.builder.voiceSync': 'Voiceover sync',
   'training.builder.voiceSyncShort': 'Sync',
-  'training.builder.voiceSyncHint':
-    'Set up the animations first, then match them in that order to the voiceover',
+  'training.builder.voiceSyncHint': 'Set up the animations first, then match them in that order to the voiceover',
   'training.builder.voiceSyncPlay': 'Play',
   'training.builder.voiceSyncNoLine': 'Write the slide voiceover on the media tab first',
   'training.builder.voiceSyncNoAnim': 'Add entrances in the animation pane first',
@@ -322,15 +306,11 @@ export default {
   'training.builder.diagramNone': 'No diagram',
   'training.builder.pullUsers': 'Bütün müəllimləri bu səhifəyə çəkin',
   'training.builder.mandatory': 'Required',
-  'training.builder.mandatoryHint':
-    'Bitirməmiş istifadəçilər əvvəlcə bu dərsi tamamlamalıdırlar. Tamamlandıqdan sonra hesaba yazılacaq və yenidən daxil olsanız bir daha görünməyəcək. Hər dərs ayrıca qeyd olunur.',
-  'training.builder.mandatoryConfirm':
-    'Saxlandıqdan dərhal sonra qüvvəyə minir. Bu dərsi tamamlamamış bütün daxil olmuş istifadəçilər ondan keçəcəklər və başa çatdıqdan sonra bir daha görünməyəcəklər.',
+  'training.builder.mandatoryHint': 'Bitirməmiş istifadəçilər əvvəlcə bu dərsi tamamlamalıdırlar. Tamamlandıqdan sonra hesaba yazılacaq və yenidən daxil olsanız bir daha görünməyəcək. Hər dərs ayrıca qeyd olunur.',
+  'training.builder.mandatoryConfirm': 'Saxlandıqdan dərhal sonra qüvvəyə minir. Bu dərsi tamamlamamış bütün daxil olmuş istifadəçilər ondan keçəcəklər və başa çatdıqdan sonra bir daha görünməyəcəklər.',
   'training.builder.alwaysPlay': 'Demo',
-  'training.builder.alwaysPlayHint':
-    'Hər dəfə içəri girəndə yenidən keçirəm və işim bitəndə dayanmıram. Səhifəni yeniləyin və yenidən cəhd edin.',
-  'training.builder.alwaysPlayConfirm':
-    'Saxlandıqdan dərhal sonra qüvvəyə minir. Daxil olan bütün istifadəçilər hər dəfə daxil olduqda bu dərsi yenidən alacaqlar və bu dərs başa çatdıqdan sonra dayanmayacaq. Onu söndürdükdən sonra onu tamamlayanlar artıq görünməyəcək.',
+  'training.builder.alwaysPlayHint': 'Hər dəfə içəri girəndə yenidən keçirəm və işim bitəndə dayanmıram. Səhifəni yeniləyin və yenidən cəhd edin.',
+  'training.builder.alwaysPlayConfirm': 'Saxlandıqdan dərhal sonra qüvvəyə minir. Daxil olan bütün istifadəçilər hər dəfə daxil olduqda bu dərsi yenidən alacaqlar və bu dərs başa çatdıqdan sonra dayanmayacaq. Onu söndürdükdən sonra onu tamamlayanlar artıq görünməyəcək.',
   'training.builder.vodLibrary': 'Online video library',
   'training.builder.vodFolder': 'qovluq',
   'training.builder.vodVideo': 'video',
@@ -345,19 +325,15 @@ export default {
   'training.builder.mascot': 'maskot',
   'training.builder.mascotRemove': 'Maskotu çıxarın',
   'training.builder.mascotAi': 'AI mascot',
-  'training.builder.mascotAiHint':
-    'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
+  'training.builder.mascotAiHint': 'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
   'training.builder.mascotAiScript': 'Action script',
-  'training.builder.mascotAiPlaceholder':
-    'For example: hold a coffee, turn slowly, then nod, pleased with itself',
+  'training.builder.mascotAiPlaceholder': 'For example: hold a coffee, turn slowly, then nod, pleased with itself',
   'training.builder.mascotAiGenerate': 'Shoot',
   'training.builder.mascotAiAgain': 'Shoot again',
-  'training.builder.mascotAiWorking':
-    'On the green screen now. It will hop onto this slide when the take is ready.',
+  'training.builder.mascotAiWorking': 'On the green screen now. It will hop onto this slide when the take is ready.',
   'training.builder.mascotAiFailed': 'That take did not come out',
   'training.builder.mascotAiNeedSave': 'Save the course before this one goes on stage',
-  'training.builder.mascotAiMove':
-    'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
+  'training.builder.mascotAiMove': 'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
   'training.builder.mascotAiBlack': 'Black cat',
   'training.builder.mascotAiBlackLine': 'Unhurried engineer',
   'training.builder.mascotAiWhite': 'White cat',
@@ -397,8 +373,7 @@ export default {
   'training.builder.modal': 'Açılan pəncərə',
   'training.builder.modalNone': 'Pop-up yoxdur',
   'training.builder.notes': 'Mühazirə qeydləri',
-  'training.builder.notesHint':
-    'Bu səhifəyə yazılmış mühazirə qeydləri yalnız mühazirəçiyə görünür.',
+  'training.builder.notesHint': 'Bu səhifəyə yazılmış mühazirə qeydləri yalnız mühazirəçiyə görünür.',
   'training.builder.topicChoices': 'Mövzu seçimləri',
   'training.builder.hideSlide': 'Hide slide',
   'training.builder.showSlide': 'Show slide',
@@ -446,8 +421,7 @@ export default {
   'training.builder.distributeVertical': 'Distribute vertically',
   'training.builder.find': 'Find',
   'training.builder.findReplace': 'Find and replace',
-  'training.builder.findReplaceHint':
-    'Searches text boxes, tables, notes and glasses lines on every slide',
+  'training.builder.findReplaceHint': 'Searches text boxes, tables, notes and glasses lines on every slide',
   'training.builder.findLabel': 'Find',
   'training.builder.replaceLabel': 'Replace with',
   'training.builder.findMatchCase': 'Match case',
@@ -467,27 +441,21 @@ export default {
   'training.builder.exportPdf': 'PDF handout',
   'training.builder.exportPptx': 'PowerPoint deck',
   'training.builder.exportScorm': 'SCORM 1.2 package',
-  'training.builder.exportScormNote':
-    'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
+  'training.builder.exportScormNote': 'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
   'training.courseDraftBadge': 'Not published',
-  'training.courseNotPublished':
-    'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
+  'training.courseNotPublished': 'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
   'training.builder.publish': 'Publish',
   'training.builder.publishing': 'Publishing…',
   'training.builder.published': 'Published',
-  'training.builder.publishDraftHint':
-    'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
-  'training.builder.publishChangesHint':
-    'You have unpublished changes. Classes still play the last published version until you publish again.',
+  'training.builder.publishDraftHint': 'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
+  'training.builder.publishChangesHint': 'You have unpublished changes. Classes still play the last published version until you publish again.',
   'training.builder.publishedHint': 'Classes play this version.',
   'training.builder.publishDone': 'Published. Classes now play this version.',
   'training.builder.publishFailed': 'Publish failed. Please try again.',
   'training.builder.slideshowEnd': 'End of slide show, click to exit.',
-  'training.builder.saveConflict':
-    'This course was changed in another window. Reload the page to keep editing.',
+  'training.builder.saveConflict': 'This course was changed in another window. Reload the page to keep editing.',
   'training.builder.scormNeedsPublish': 'Publish the course before exporting a SCORM package.',
-  'training.builder.exportScormPublishedNote':
-    'The package uses the published version. Unpublished changes are not included.',
+  'training.builder.exportScormPublishedNote': 'The package uses the published version. Unpublished changes are not included.',
   'training.builder.exportIncludeHidden': 'Include hidden slides',
   'training.builder.exportIncludeNotes': 'Include speaker notes',
   'training.builder.exportPptxNote': 'Each slide is a picture; edit text in MindGraph',
@@ -560,10 +528,8 @@ export default {
   'training.builder.slotCaption': 'Click to add caption',
   'training.builder.topicSingle': 'mövzu',
   'training.builder.topicRemove': 'silin',
-  'training.builder.topicDualHint':
-    'İkiqat qabarcıq diaqramı iki obyekt tələb edir. Müəllimlər dərs zamanı üzərinə klikləyə bilərlər və o, dərhal yaradılacaq.',
-  'training.builder.topicSingleHint':
-    'Hər alternativ üçün bir mövzu seçin. Müəllimlər dərs zamanı üzərinə klikləyə bilərlər və o, dərhal yaradılacaq.',
+  'training.builder.topicDualHint': 'İkiqat qabarcıq diaqramı iki obyekt tələb edir. Müəllimlər dərs zamanı üzərinə klikləyə bilərlər və o, dərhal yaradılacaq.',
+  'training.builder.topicSingleHint': 'Hər alternativ üçün bir mövzu seçin. Müəllimlər dərs zamanı üzərinə klikləyə bilərlər və o, dərhal yaradılacaq.',
   'training.builder.topicLabel': 'mövzu',
   'training.builder.topicEmpty': 'Hələ mövcud mövzular yoxdur',
   'training.course.actions': 'Kurs əməliyyatları',
@@ -582,10 +548,8 @@ export default {
   'training.resume': 'davam et',
   'training.end': 'Bitir',
   'training.takeover': 'götürmək',
-  'training.takeoverHint':
-    'Məktəbdə artıq davam edən təlimlər var (moderator: {name}). Məktəb eyni anda yalnız bir sessiya aça bilər, çünki bütün onlayn müəllimlər işə götürüləcək. Yenidən başlamazdan əvvəl "Take" üzərinə klikləyə və ya oyunun bitməsini gözləyə bilərsiniz.',
-  'training.hostedElsewhere':
-    'Siz artıq başqa məktəbdə sessiya keçirirsiniz, zəhmət olmasa əvvəlcə onu bitirin.',
+  'training.takeoverHint': 'Məktəbdə artıq davam edən təlimlər var (moderator: {name}). Məktəb eyni anda yalnız bir sessiya aça bilər, çünki bütün onlayn müəllimlər işə götürüləcək. Yenidən başlamazdan əvvəl "Take" üzərinə klikləyə və ya oyunun bitməsini gözləyə bilərsiniz.',
+  'training.hostedElsewhere': 'Siz artıq başqa məktəbdə sessiya keçirirsiniz, zəhmət olmasa əvvəlcə onu bitirin.',
   'training.addOption': 'Əlavə et',
   'training.bannerLive': 'Təlimatçı rəhbərlik edir — {type}',
   'training.bannerPaused': 'Təlim dayandırılıb',
@@ -595,18 +559,15 @@ export default {
   'training.noTeachersOnline': 'Hələ heç kim onlayn deyil',
   'training.rosterLoading': 'Yüklənir...',
   'training.loadMore': 'daha çox yükləyin',
-  'training.confirmMismatch':
-    'Müəllimlərin sayı dəyişdi, lütfən, yeniləyin və yenidən təsdiqləyin.',
+  'training.confirmMismatch': 'Müəllimlərin sayı dəyişdi, lütfən, yeniləyin və yenidən təsdiqləyin.',
   'training.confirmStop': 'Bu təlim bitsin? Müəllim cari səhifədə qalacaq.',
   'training.startFailed': 'Sessiyaya başlamaq mümkün deyil',
   'training.steerFailed': 'Sinfi yeniləmək mümkün deyil',
   'training.prevStep': 'Əvvəlki addım',
   'training.nextStep': 'Növbəti addım',
   'training.remoteLive': 'Canlı yayım',
-  'training.remoteCardHint':
-    'Horizontal ekran uzaqdan idarəetmə: idarəetmə, onlayn müəllim, mühazirə qeydləri.',
-  'training.remoteWaiting':
-    'Zəhmət olmasa kursu əvvəlcə kompüterinizdə başlayın və bu dərhal uzaqdan idarəetməyə çevriləcək.',
+  'training.remoteCardHint': 'Horizontal ekran uzaqdan idarəetmə: idarəetmə, onlayn müəllim, mühazirə qeydləri.',
+  'training.remoteWaiting': 'Zəhmət olmasa kursu əvvəlcə kompüterinizdə başlayın və bu dərhal uzaqdan idarəetməyə çevriləcək.',
   'training.remoteForeign': '{name} bu təlimə ev sahibliyi edir.',
   'training.remoteRotate': 'Pultdan istifadə etmək üçün telefonunuzu yan tərəfə çevirin.',
   'training.remoteNotesEmpty': 'Bu səhifədə mühazirə qeydləri yoxdur.',

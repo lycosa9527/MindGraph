@@ -526,7 +526,10 @@ async def start_online_collab_impl(
                 start_lock_token,
             )
             try:
-                await get_diagram_cache().invalidate_user_list(user_id)
+                await get_diagram_cache().invalidate_diagram_for_owner_and_grantees(
+                    user_id,
+                    diagram_id,
+                )
             except (AttributeError, TypeError, ValueError, OSError, RuntimeError) as cache_exc:
                 logger.debug(
                     "[OnlineCollabMgr] List cache invalidation failed (non-fatal): %s",

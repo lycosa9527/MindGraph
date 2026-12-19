@@ -9,7 +9,6 @@ import {
   seminarMemberNames,
   seminarModeLabelKey,
 } from '@/composables/sidebar/librarySeminarPresentation'
-import { membersFromTranscript } from '@/composables/sidebar/librarySeminars'
 import type { LibrarySeminarRow } from '@/composables/sidebar/librarySeminars'
 
 const liveSchool: LibrarySeminarRow = {
@@ -78,16 +77,5 @@ describe('seminar cards', () => {
   it('joins member names for the card', () => {
     expect(seminarMemberNames(ended, 'zh')).toBe('王雅萱、李老师')
     expect(seminarMemberNames(ended, 'en')).toBe('王雅萱, 李老师')
-  })
-
-  it('builds a roster from transcript speakers', () => {
-    expect(
-      membersFromTranscript(2, [
-        { role: 'assistant', username: 'MindMate' },
-        { role: 'user', sender_user_id: 1, username: '王雅萱' },
-        { role: 'user', sender_user_id: 2, username: '李老师' },
-        { role: 'user', sender_user_id: 1, username: '王雅萱' },
-      ]).map((member) => member.name)
-    ).toEqual(['李老师', '王雅萱'])
   })
 })

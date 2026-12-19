@@ -394,17 +394,25 @@ export const useSavedDiagramsStore = defineStore('savedDiagrams', () => {
 
         const data: DiagramListResponse = await diagramResponse.json()
         let merged = [...data.diagrams]
-        let nextPage = data.page
-        let hasMore = data.has_more
-        while (hasMore && merged.length < data.total) {
-          nextPage += 1
-          const nextResponse = await authFetch(
-            `/api/diagrams?page=${nextPage}&page_size=${pageSize}`
+        if (data.has_more && merged.length < data.total) {
+          const lastPage = Math.max(data.page, Math.ceil(data.total / pageSize))
+          const restPages: number[] = []
+          for (let page = data.page + 1; page <= lastPage; page += 1) {
+            restPages.push(page)
+          }
+          const restResponses = await Promise.all(
+            restPages.map((page) => authFetch(`/api/diagrams?page=${page}&page_size=${pageSize}`))
           )
-          if (!nextResponse.ok) break
-          const nextData: DiagramListResponse = await nextResponse.json()
-          merged = [...merged, ...nextData.diagrams]
-          hasMore = nextData.has_more
+          for (const nextResponse of restResponses) {
+            if (!nextResponse.ok) {
+              throw new Error(`Failed to fetch diagrams: ${nextResponse.status}`)
+            }
+            const nextData: DiagramListResponse = await nextResponse.json()
+            merged = [...merged, ...nextData.diagrams]
+          }
+          if (merged.length < data.total) {
+            throw new Error('Failed to fetch diagrams: incomplete list')
+          }
         }
 
         if (currentAuthUserId() !== requestUserId) {

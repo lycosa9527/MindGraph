@@ -15,6 +15,10 @@ from config.settings import config
 from routers.api.helpers import normalize_external_base_url
 from routers.api.png_export import serve_temp_image
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from utils.auth.school_public_host import (
+    is_school_public_hostname,
+    this_process_serves_school_hosts,
+)
 from utils.public_hosts import FIRST_PARTY_PUBLIC_HOSTS, rewrite_legacy_public_origin
 from utils.public_https_url import is_loopback_host, upgrade_public_http_url
 
@@ -55,6 +59,8 @@ def _image_proxy_url_allowed(parsed: ParseResult) -> bool:
     domain = (parsed.hostname or "").lower()
     if domain in allowed_image_proxy_domains():
         return True
+    if this_process_serves_school_hosts() and is_school_public_hostname(domain):
+        return True
     return _dev_local_temp_image_url_allowed(parsed)
 
 
@@ -63,6 +69,8 @@ def _same_public_host(hostname: str) -> bool:
     host = (hostname or "").lower()
     if not host or is_loopback_host(host):
         return False
+    if this_process_serves_school_hosts() and is_school_public_hostname(host):
+        return True
     external_base = normalize_external_base_url(os.getenv("EXTERNAL_BASE_URL", ""))
     if not external_base:
         return False

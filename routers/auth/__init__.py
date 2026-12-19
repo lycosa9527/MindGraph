@@ -35,6 +35,7 @@ from . import (
     quick_register,
     registration,
     registration_overseas,
+    school_sso,
     session,
     sms,
     tsec,
@@ -77,6 +78,7 @@ router.include_router(registration.router)
 router.include_router(registration_overseas.router)
 router.include_router(quick_register.router)
 router.include_router(login.router)
+router.include_router(school_sso.router)
 router.include_router(login_devices.router)
 router.include_router(sms.router)
 router.include_router(email.router)

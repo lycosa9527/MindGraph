@@ -11,11 +11,12 @@
  * - Generous whitespace, clean geometric shapes
  * - Reference: Linear, Vercel, Stripe aesthetics
  */
-import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 import {
   ArrowLeft,
+  Building2,
   Eye,
   EyeOff,
   GraduationCap,
@@ -28,11 +29,13 @@ import {
 import AuthDualInput from '@/components/auth/AuthDualInput.vue'
 import LoginAuthAltLinks from '@/components/auth/LoginAuthAltLinks.vue'
 import OAuthQrLoginModal from '@/components/auth/OAuthQrLoginModal.vue'
+import SchoolCampusLoginPanel from '@/components/auth/SchoolCampusLoginPanel.vue'
 import I18nText from '@/components/common/I18nText.vue'
 import SwissGlassCard from '@/components/common/SwissGlassCard.vue'
 import { useLoginModal } from '@/composables/auth/useLoginModal'
 import { useFeatureFlags } from '@/composables/core/useFeatureFlags'
 import { isTrainingInlineHost } from '@/composables/training/trainingInlineHost'
+import { apiRequestJson } from '@/utils/apiClient'
 import { invitationCodeFromSearch, normalizeInvitationCodeInput } from '@/utils/invitationCode'
 import { initCatWalk } from '@/utils/mascot/catWalk'
 import { resolveOAuthInviteCode, shouldShowWechatLoginLink } from '@/utils/oauthLoginUi'
@@ -105,7 +108,6 @@ const {
   isBothRegister,
   showOverseasEmailFlow,
   showMainlandPhoneFlow,
-  bayiInviteRegistration,
   registerAwaitingRegion,
   registerRegionLoading,
   forgotUsesEmail,
@@ -138,6 +140,22 @@ watch(
   },
   { immediate: true }
 )
+
+onMounted(() => {
+  if (registerForm.value.invitationCode) {
+    return
+  }
+  void apiRequestJson<{ invitation_code?: string | null }>('/api/config/school-host')
+    .then((payload) => {
+      const code = payload.invitation_code?.trim() ?? ''
+      if (code && !registerForm.value.invitationCode) {
+        registerForm.value.invitationCode = code
+      }
+    })
+    .catch(() => {
+      /* School hosts are optional. A missing lookup leaves the invite blank. */
+    })
+})
 
 function openWechatQrLogin(): void {
   showQrLoginModal.value = true
@@ -277,8 +295,11 @@ defineExpose({ openLogin, openRegister })
       <!-- /auth card primary tabs: Teacher | Student -->
       <div
         v-if="authPageInline && showLoginAudienceTabs && currentView === 'login'"
-        class="auth-tab-switch auth-tab-switch--soft"
-        :class="{ 'auth-tab-switch--soft-end': loginAudience === 'student' }"
+        class="auth-tab-switch auth-tab-switch--soft auth-tab-switch--triple"
+        :class="{
+          'auth-tab-switch--soft-mid': loginAudience === 'student',
+          'auth-tab-switch--soft-end': loginAudience === 'school',
+        }"
         role="tablist"
         :aria-label="t('auth.loginAudience')"
       >
@@ -314,6 +335,20 @@ defineExpose({ openLogin, openRegister })
           />
           <I18nText k="auth.landing.studentLoginTab" />
         </button>
+        <button
+          type="button"
+          role="tab"
+          :aria-selected="loginAudience === 'school'"
+          class="auth-tab-switch__btn"
+          :class="{ 'auth-tab-switch__btn--active': loginAudience === 'school' }"
+          @click="switchLoginAudience('school')"
+        >
+          <Building2
+            class="auth-tab-switch__icon"
+            aria-hidden="true"
+          />
+          <I18nText k="auth.landing.schoolLoginTab" />
+        </button>
       </div>
 
       <!-- Overlay / non-auth: Teacher / Student audience -->
@@ -342,6 +377,16 @@ defineExpose({ openLogin, openRegister })
           @click="switchLoginAudience('student')"
         >
           <I18nText k="auth.loginAudienceStudent" />
+        </button>
+        <button
+          type="button"
+          role="tab"
+          :aria-selected="loginAudience === 'school'"
+          class="auth-tab-switch__btn"
+          :class="{ 'auth-tab-switch__btn--active': loginAudience === 'school' }"
+          @click="switchLoginAudience('school')"
+        >
+          <I18nText k="auth.landing.schoolLoginTab" />
         </button>
       </div>
 
@@ -674,6 +719,11 @@ defineExpose({ openLogin, openRegister })
           </template>
         </div>
       </form>
+
+      <SchoolCampusLoginPanel
+        v-if="currentView === 'login' && loginAudience === 'school' && showLoginAudienceTabs"
+        :class="authPageInline ? 'auth-page-teacher' : 'p-6'"
+      />
 
       <!-- Student Login Form -->
       <form
@@ -1179,7 +1229,7 @@ defineExpose({ openLogin, openRegister })
         </template>
 
         <p
-          v-if="showMainlandPhoneFlow && !bayiInviteRegistration"
+          v-if="showMainlandPhoneFlow"
           class="text-xs text-amber-800 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2 leading-relaxed"
         >
           <I18nText k="auth.modal.mainlandSalesNotice" />
@@ -1701,6 +1751,10 @@ defineExpose({ openLogin, openRegister })
   box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.7);
 }
 
+.auth-tab-switch--triple {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
 .auth-tab-switch__thumb {
   position: absolute;
   top: 0.28rem;
@@ -1717,8 +1771,26 @@ defineExpose({ openLogin, openRegister })
   z-index: 0;
 }
 
+.auth-tab-switch--triple .auth-tab-switch__thumb {
+  width: calc((100% - 0.56rem) / 3);
+}
+
+.auth-tab-switch--triple .auth-tab-switch__btn {
+  gap: 0.25rem;
+  padding: 0.5rem 0.28rem;
+  font-size: 0.78rem;
+}
+
+.auth-tab-switch--soft-mid .auth-tab-switch__thumb {
+  transform: translateX(100%);
+}
+
 .auth-tab-switch--soft-end .auth-tab-switch__thumb {
   transform: translateX(100%);
+}
+
+.auth-tab-switch--triple.auth-tab-switch--soft-end .auth-tab-switch__thumb {
+  transform: translateX(200%);
 }
 
 .auth-tab-switch--soft .auth-tab-switch__btn {

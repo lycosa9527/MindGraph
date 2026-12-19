@@ -34,6 +34,7 @@ from . import (
     diagrams,
     diagram_folders,
     diagram_shares,
+    diagram_share_links,
     library_learning_sheets,
     diagram_share_ws,
     mindmate_folders,
@@ -56,6 +57,7 @@ from . import (
     mindmate_export_jobs,
     mindmap_export_fonts,
     png_export,
+    school_host,
     worksheet_docx_export,
     teaching_design_docx_export,
     sse_streaming,
@@ -111,6 +113,7 @@ router = APIRouter(prefix="/api", tags=["api"])
 
 # Include all sub-routers
 router.include_router(config.router)
+router.include_router(school_host.router)
 router.include_router(activity.router)
 router.include_router(client_bundles.router)
 router.include_router(desktop_pet_update.router)
@@ -140,6 +143,7 @@ router.include_router(diagrams.router)
 router.include_router(diagram_folders.router)
 router.include_router(library_learning_sheets.router)
 router.include_router(diagram_shares.router)
+router.include_router(diagram_share_links.router)
 router.include_router(diagram_share_ws.router)
 router.include_router(mindmate_folders.router)
 router.include_router(mindmate_org_members.router)

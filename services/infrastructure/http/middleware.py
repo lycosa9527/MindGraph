@@ -72,6 +72,7 @@ from utils.auth.request_helpers import (
 from utils.auth.request_helpers import (
     is_https as request_is_https,
 )
+from utils.auth.school_public_host import school_cors_origin_regex, school_trusted_host_pattern
 from utils.db.rls_context import RlsContext, reset_rls_context, set_rls_context
 
 logger = logging.getLogger(__name__)
@@ -816,6 +817,9 @@ def _allowed_hosts() -> list[str]:
     for local in ("localhost", "127.0.0.1"):
         if local not in hosts:
             hosts.append(local)
+    school_pattern = school_trusted_host_pattern()
+    if school_pattern not in hosts and "*" not in hosts:
+        hosts.append(school_pattern)
     return hosts
 
 
@@ -854,8 +858,11 @@ def setup_middleware(app: FastAPI):
         r"^https?://(192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|"
         r"172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3})(:\d+)?$"
     )
+    school_origin_regex = school_cors_origin_regex()
     cors_origin_regex = (
-        f"(?:{localhost_origin_regex})|(?:{lan_origin_regex})" if config.debug else localhost_origin_regex
+        f"(?:{localhost_origin_regex})|(?:{lan_origin_regex})|(?:{school_origin_regex})"
+        if config.debug
+        else f"(?:{localhost_origin_regex})|(?:{school_origin_regex})"
     )
 
     app.add_middleware(

@@ -3,7 +3,7 @@ Public Authentication Endpoints
 ================================
 
 Public endpoints (no authentication required):
-- /mode - Get authentication mode
+- /mode - Public auth bootstrap: registration flag and MindMate Dify prefix
 - /organizations - List organizations (for registration form)
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
@@ -19,7 +19,7 @@ from config.database import get_async_db
 from models.domain.auth import Organization
 from services.auth.geo_cn_mainland_cookie import set_geo_cn_mainland_cookie
 from services.auth.geoip_country import resolve_country_iso_from_request
-from utils.auth import AUTH_MODE, is_https
+from utils.auth import is_https
 from utils.auth.config import REGISTRATION_ENABLED
 from utils.dify_mindmate_user_id import mindmate_dify_user_prefix
 from utils.db.rls_request import bind_public_org_list_rls_dependency
@@ -76,14 +76,13 @@ async def get_client_region(request: Request, response: Response):
 @router.get("/mode")
 async def get_auth_mode():
     """
-    Get current authentication mode
+    Public auth bootstrap for the web app.
 
-    Allows frontend to detect and adapt to different auth modes.
-    Includes ``registration_enabled`` (env ``REGISTRATION_ENABLED``, default True).
+    Returns ``registration_enabled`` (env ``REGISTRATION_ENABLED``, default True)
+    and ``mindmate_dify_user_prefix``.
     """
     signup_open = REGISTRATION_ENABLED
     return {
-        "mode": AUTH_MODE,
         "registration_enabled": signup_open,
         "mindmate_dify_user_prefix": mindmate_dify_user_prefix(),
     }

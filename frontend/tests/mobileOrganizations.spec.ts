@@ -34,6 +34,7 @@ describe('parseMobileOrganizations', () => {
         mindmate_agent_name: null,
         mindmate_agent_alias: null,
         mindmate_agent_avatar_url: null,
+        public_hostname: null,
       },
     ])
     expect(rows[0]).not.toHaveProperty('dify_api_key_masked')
@@ -62,7 +63,19 @@ describe('parseMobileOrganizations', () => {
 
   it('places a new school in id order and keeps its invite code', () => {
     const rows = mergeCreatedMobileOrg(
-      [{ id: 2, name: 'Older', invitationCode: 'OLD-234', userCount: 1 }],
+      [
+        {
+          id: 2,
+          name: 'Older',
+          invitationCode: 'OLD-234',
+          userCount: 1,
+          displayName: '',
+          agentName: '',
+          agentAlias: '',
+          avatarUrl: '',
+          publicHostname: '',
+        },
+      ],
       { id: 9, name: 'New School', invitationCode: ' NEW-234 ' }
     )
     expect(rows.map((row) => row.id)).toEqual([2, 9])
@@ -75,12 +88,25 @@ describe('parseMobileOrganizations', () => {
       agentName: '',
       agentAlias: '',
       avatarUrl: '',
+      publicHostname: '',
     })
   })
 
   it('fills a blank invite code on the refetched row', () => {
     const rows = mergeCreatedMobileOrg(
-      [{ id: 9, name: 'New School', invitationCode: '', userCount: 0 }],
+      [
+        {
+          id: 9,
+          name: 'New School',
+          invitationCode: '',
+          userCount: 0,
+          displayName: '',
+          agentName: '',
+          agentAlias: '',
+          avatarUrl: '',
+          publicHostname: '',
+        },
+      ],
       { id: 9, name: 'New School', invitationCode: 'NEW-234' }
     )
     expect(rows[0]?.invitationCode).toBe('NEW-234')

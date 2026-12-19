@@ -68,13 +68,18 @@ def parse_trusted_proxy_ips(raw: Optional[str]) -> list[str]:
 
 TRUSTED_PROXY_IPS = parse_trusted_proxy_ips(os.getenv("TRUSTED_PROXY_IPS"))
 
-# ============================================================================
-# Authentication Mode Configuration
-# ============================================================================
-
-# Authentication Mode: standard, enterprise, bayi
-# enterprise: disables JWT checks—use only on isolated networks (see utils.auth.enterprise_mode).
-AUTH_MODE = os.getenv("AUTH_MODE", "standard").strip().lower()
+_UNUSED_AUTH_ENV = (
+    "AUTH_MODE",
+    "ENTERPRISE_DEFAULT_ORG_CODE",
+    "ENTERPRISE_DEFAULT_USER_PHONE",
+    "ENTERPRISE_MODE_PUBLIC_ACK",
+)
+_unused_auth_env = [name for name in _UNUSED_AUTH_ENV if os.getenv(name, "").strip()]
+if _unused_auth_env:
+    logger.warning(
+        "Unused auth env %s; JWT authentication is always on. Delete them from .env.",
+        ", ".join(_unused_auth_env),
+    )
 
 
 def _parse_bool_env(name: str, default: bool) -> bool:
@@ -86,7 +91,6 @@ def _parse_bool_env(name: str, default: bool) -> bool:
 
 
 # When false, skip MaxMind CN check on email login (emergency off without deploy).
-# In AUTH_MODE bayi, login route skips this check for predictable school deployments.
 EMAIL_LOGIN_CN_BLOCK_ENABLED = _parse_bool_env("EMAIL_LOGIN_CN_BLOCK_ENABLED", True)
 
 # VPN / CN transition: kick non-mainland-phone users when country flips to CN mid-session.
@@ -112,12 +116,8 @@ VPN_CN_KICKOUT_ALLOWLIST_USER_IDS = _parse_int_id_allowlist(os.getenv("VPN_CN_KI
 # Invite, SMS/email registration, overseas email signup, quick-register workshop links
 REGISTRATION_ENABLED = _parse_bool_env("REGISTRATION_ENABLED", True)
 
-# Enterprise Mode Configuration
-ENTERPRISE_DEFAULT_ORG_CODE = os.getenv("ENTERPRISE_DEFAULT_ORG_CODE", "DEMO-001").strip()
-ENTERPRISE_DEFAULT_USER_PHONE = os.getenv("ENTERPRISE_DEFAULT_USER_PHONE", "enterprise@system.com").strip()
-
 # ============================================================================
-# Bayi Mode Configuration
+# Bayi / 小致 jump configuration
 # ============================================================================
 
 BAYI_DECRYPTION_KEY = os.getenv("BAYI_DECRYPTION_KEY", "").strip()
@@ -147,6 +147,53 @@ _bayi_sso_display_raw = os.getenv("BAYI_SSO_DEFAULT_DISPLAY_NAME", "八一用户
 BAYI_SSO_DEFAULT_DISPLAY_NAME = (
     _bayi_sso_display_raw.strip() if _bayi_sso_display_raw and str(_bayi_sso_display_raw).strip() else "八一用户"
 )
+
+# ============================================================================
+# School SSO portal (校外登录)
+# ============================================================================
+
+
+def _parse_positive_int_env(env_name: str, default: int) -> int:
+    """Parse a positive int env value, falling back to ``default``."""
+    raw = os.getenv(env_name, str(default))
+    try:
+        value = int(str(raw).strip())
+    except ValueError:
+        logger.warning("Invalid integer for %s: %r", env_name, raw)
+        return default
+    if value <= 0:
+        logger.warning("%s must be a positive integer, got %r", env_name, raw)
+        return default
+    return value
+
+
+def _parse_positive_float_env(env_name: str, default: float) -> float:
+    """Parse a positive float env value, falling back to ``default``."""
+    raw = os.getenv(env_name, str(default))
+    try:
+        value = float(str(raw).strip())
+    except ValueError:
+        logger.warning("Invalid float for %s: %r", env_name, raw)
+        return default
+    if value <= 0:
+        logger.warning("%s must be a positive number, got %r", env_name, raw)
+        return default
+    return value
+
+
+SCHOOL_SSO_COOKIE_DAYS = _parse_positive_int_env("SCHOOL_SSO_COOKIE_DAYS", 30)
+YANNAN_USERINFO_URL = os.getenv("YANNAN_USERINFO_URL", "").strip()
+YANNAN_DEFAULT_ORG_CODE = os.getenv("YANNAN_DEFAULT_ORG_CODE", "YANNAN-001").strip() or "YANNAN-001"
+_yannan_org_name_raw = os.getenv("YANNAN_ORG_DISPLAY_NAME", "雁南小学")
+YANNAN_ORG_DISPLAY_NAME = (
+    _yannan_org_name_raw.strip() if _yannan_org_name_raw and str(_yannan_org_name_raw).strip() else "雁南小学"
+)
+YANNAN_USERINFO_TOKEN_MODE = os.getenv("YANNAN_USERINFO_TOKEN_MODE", "bearer").strip() or "bearer"
+YANNAN_USERINFO_TOKEN_PARAM = os.getenv("YANNAN_USERINFO_TOKEN_PARAM", "token").strip() or "token"
+YANNAN_USERINFO_METHOD = os.getenv("YANNAN_USERINFO_METHOD", "GET").strip().upper() or "GET"
+YANNAN_USERINFO_TIMEOUT_SECONDS = _parse_positive_float_env("YANNAN_USERINFO_TIMEOUT_SECONDS", 8.0)
+SCHOOL_SSO_JOIN_WECOM_QR_URL = os.getenv("SCHOOL_SSO_JOIN_WECOM_QR_URL", "").strip()
+SCHOOL_SSO_JOIN_MP_QR_URL = os.getenv("SCHOOL_SSO_JOIN_MP_QR_URL", "").strip()
 
 
 def _parse_admin_user_ids(raw: str) -> frozenset[int]:

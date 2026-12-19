@@ -31,6 +31,7 @@ from utils.auth.school_tier import (
     format_diagram_save_limit_error,
     is_unlimited_member_limit,
     manager_limit_for_org,
+    max_diagrams_for_authenticated_user,
     max_diagrams_for_tier,
     max_diagrams_for_user,
     member_limit_for_org,
@@ -41,7 +42,7 @@ from utils.auth.school_tier import (
     school_tier_list_fields,
     user_has_school_tier_feature,
 )
-from utils.auth.school_tier_defs import EXTRA_MEMBER_SEATS_MAX
+from utils.auth.school_tier_defs import EXTRA_MEMBER_SEATS_MAX, SCHOOL_TIER_DIAGRAM_LIMIT_UNLIMITED
 
 
 class _FakeOrg:
@@ -419,6 +420,7 @@ def test_redis_org_cache_roundtrips_extra_member_seats():
     assert payload["show_chain_of_thought_oto"] == "1"
     assert payload["expires_clock"] == "utc"
     assert payload["show_chain_of_thought_cross_org_group"] == "1"
+    assert payload["public_subdomain"] == ""
     hash_schema_current = getattr(cache, "_hash_schema_current")
     assert hash_schema_current(payload) is True
 
@@ -430,8 +432,8 @@ def test_redis_org_cache_roundtrips_extra_member_seats():
     assert restored.show_chain_of_thought_internal_group is False
     assert restored.show_chain_of_thought_cross_org_group is True
 
-    legacy_alias = {key: value for key, value in payload.items() if key != "show_chain_of_thought_oto"}
-    assert hash_schema_current(legacy_alias) is False
+    legacy_schema = {key: value for key, value in payload.items() if key != "public_subdomain"}
+    assert hash_schema_current(legacy_schema) is False
     stale_clock = {key: value for key, value in payload.items() if key != "expires_clock"}
     assert hash_schema_current(stale_clock) is False
 
@@ -450,3 +452,28 @@ def test_diagram_save_limit_error_token():
     assert parse_diagram_save_limit_error(token) == 20
     assert parse_diagram_save_limit_error("other error") is None
     assert diagram_limit_reached_message("zh", 20) == Messages.error("diagram_limit_reached", "zh", 20)
+
+
+@pytest.mark.asyncio
+async def test_max_diagrams_for_authenticated_user_skips_org_lookup_without_school(monkeypatch):
+    """Accounts with no school stay unlimited and do not hit the org cache."""
+    user = SimpleNamespace(id=1, organization_id=None, role="teacher")
+    lookup = AsyncMock()
+    monkeypatch.setattr("utils.auth.school_tier.org_cache.get_by_id", lookup)
+    cap = await max_diagrams_for_authenticated_user(as_user(user))
+    assert cap == SCHOOL_TIER_DIAGRAM_LIMIT_UNLIMITED
+    lookup.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_max_diagrams_for_authenticated_user_reads_org_cache(monkeypatch):
+    """A cached school tier sets the list-page diagram cap."""
+    user = SimpleNamespace(id=1, organization_id=99, role="teacher")
+    org = _org(SCHOOL_TIER_TRIAL)
+
+    async def _cached(_org_id):
+        return org
+
+    monkeypatch.setattr("utils.auth.school_tier.org_cache.get_by_id", _cached)
+    cap = await max_diagrams_for_authenticated_user(as_user(user))
+    assert cap == max_diagrams_for_tier(SCHOOL_TIER_TRIAL)

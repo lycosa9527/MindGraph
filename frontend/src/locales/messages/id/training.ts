@@ -9,11 +9,9 @@ export default {
   'training.searchOrg': 'Cari sekolah',
   'training.teacherTotal': '{n} guru',
   'training.onlineNow': 'Saat ini online {n}',
-  'training.confirmStart':
-    'Awalnya venue akan dibersihkan dan jumlah guru online akan diperiksa. Setelah kelas siap, klik kursus untuk menghadirkan semua pengajar online ke kelas ini. Sebuah sekolah hanya dapat menyelenggarakan satu sesi pelatihan dalam satu waktu.',
+  'training.confirmStart': 'Awalnya venue akan dibersihkan dan jumlah guru online akan diperiksa. Setelah kelas siap, klik kursus untuk menghadirkan semua pengajar online ke kelas ini. Sebuah sekolah hanya dapat menyelenggarakan satu sesi pelatihan dalam satu waktu.',
   'training.moduleReady': 'Ruang kelas sudah siap, silakan klik kursus untuk mulai mengajar.',
-  'training.startFirst':
-    'Silakan klik "Mulai" terlebih dahulu lalu pilih mata kuliah setelah kelas siap.',
+  'training.startFirst': 'Silakan klik "Mulai" terlebih dahulu lalu pilih mata kuliah setelah kelas siap.',
   'training.start': 'awal',
   'training.stop': 'berhenti',
   'training.free': 'bebas',
@@ -43,8 +41,7 @@ export default {
   'training.builder.systemBadge': 'sistem',
   'training.builder.preview': 'Pratinjau',
   'training.builder.previewHint': 'Sudut pandang guru',
-  'training.builder.previewEmpty':
-    'Tidak ada konten untuk ditampilkan di sisi guru pada halaman ini.',
+  'training.builder.previewEmpty': 'Tidak ada konten untuk ditampilkan di sisi guru pada halaman ini.',
   'training.builder.addSlide': 'Tambahkan slide',
   'training.builder.collapseSlides': 'Ciutkan slide',
   'training.builder.expandSlides': 'Luaskan slide',
@@ -99,38 +96,28 @@ export default {
   'training.builder.empty': 'Belum ada kursusnya, buat yang baru dulu.',
   'training.builder.info': 'Informasi kursus',
   'training.builder.menuLabel': 'Menu pengguna',
-  'training.builder.menuLabelHint':
-    'Setelah diisi maka akan muncul di menu avatar pengguna. Klik untuk memulai pelajaran ini. Biarkan kosong agar tidak ditampilkan.',
+  'training.builder.menuLabelHint': 'Setelah diisi maka akan muncul di menu avatar pengguna. Klik untuk memulai pelajaran ini. Biarkan kosong agar tidak ditampilkan.',
   'training.builder.menuLabelPlaceholder': 'Misalnya: pengenalan pembaruan Oktober',
   'training.builder.menuLabelTooLong': 'Panjang nama menu bisa mencapai 40 karakter.',
-  'training.builder.menuLabelLimit':
-    'Menu pengguna penuh, hapus item terlebih dahulu lalu tambahkan.',
+  'training.builder.menuLabelLimit': 'Menu pengguna penuh, hapus item terlebih dahulu lalu tambahkan.',
   'training.october.menu': 'Pembaruan bulan Oktober',
   'training.october.ribbon': 'Oktober',
   'training.october.title': 'Pembaruan bulan Oktober',
-  'training.october.lead':
-    'Perubahan Canvas, Akun, Ruang Belajar dan Pelatihan Berbasis Sekolah dari bulan Agustus hingga sekarang.',
+  'training.october.lead': 'Perubahan Canvas, Akun, Ruang Belajar dan Pelatihan Berbasis Sekolah dari bulan Agustus hingga sekarang.',
   'training.october.canvas': 'Kanvas dan Peta Pikiran',
-  'training.october.canvasBody':
-    'Kanvas Unik|Delapan jenis peta pikiran dan peta konsep berbagi kumpulan tab yang sama. \nBentuk simpul | sudut membulat, persegi panjang, elips atau garis bawah, pencocokan warna mengikuti tema pelangi, dan tema warna solid menutupi keseluruhan gambar. \nBilingual | Hasilkan menulis bahasa utama dan menambahkan baris yang lebih kecil untuk bahasa kedua. \nGelembung Ganda | Jagalah setidaknya satu pasang persamaan dan perbedaan. \nLanjutkan menambahkan | Tekan Enter untuk menambahkan level berikutnya sepanjang node yang dipilih saat ini. \nGaris Besar dan Gerakan | Garis besar hierarki dan deskripsi isyarat juga dapat diaktifkan pada gambar-gambar ini.',
+  'training.october.canvasBody': 'Kanvas Unik|Delapan jenis peta pikiran dan peta konsep berbagi kumpulan tab yang sama. \nBentuk simpul | sudut membulat, persegi panjang, elips atau garis bawah, pencocokan warna mengikuti tema pelangi, dan tema warna solid menutupi keseluruhan gambar. \nBilingual | Hasilkan menulis bahasa utama dan menambahkan baris yang lebih kecil untuk bahasa kedua. \nGelembung Ganda | Jagalah setidaknya satu pasang persamaan dan perbedaan. \nLanjutkan menambahkan | Tekan Enter untuk menambahkan level berikutnya sepanjang node yang dipilih saat ini. \nGaris Besar dan Gerakan | Garis besar hierarki dan deskripsi isyarat juga dapat diaktifkan pada gambar-gambar ini.',
   'training.october.explain': 'Penjelasan dan lubang',
-  'training.october.explainBody':
-    'Ikuti diagram | lingkaran, kolom, sisi kontras, sebab dan akibat, atau sepasang jembatan. \nCara mengucapkan simpul|Ungkapkan apakah itu asosiasi, atribut, kategori, langkah, atau jembatan. \nKnockout|Klik untuk mengosongkannya, klik dua kali untuk mengedit.',
+  'training.october.explainBody': 'Ikuti diagram | lingkaran, kolom, sisi kontras, sebab dan akibat, atau sepasang jembatan. \nCara mengucapkan simpul|Ungkapkan apakah itu asosiasi, atribut, kategori, langkah, atau jembatan. \nKnockout|Klik untuk mengosongkannya, klik dua kali untuk mengedit.',
   'training.october.account': 'Akun',
-  'training.october.accountBody':
-    'Jendela pengaturan | Akun, keamanan, bahasa, dan plugin disatukan, dan bahasa tersebut segera berlaku. \nAvatar | Potong menjadi lingkaran dan simpan di cloud. \nTetap masuk | Tidak perlu login lagi ke browser yang sama selama login Anda masih valid. \nDidorong offline|Perangkat itu tidak dapat kembali dengan menyegarkan dirinya sendiri. \nNama Sekolah | Ditampilkan di bawah nama di sidebar.',
+  'training.october.accountBody': 'Jendela pengaturan | Akun, keamanan, bahasa, dan plugin disatukan, dan bahasa tersebut segera berlaku. \nAvatar | Potong menjadi lingkaran dan simpan di cloud. \nTetap masuk | Tidak perlu login lagi ke browser yang sama selama login Anda masih valid. \nDidorong offline|Perangkat itu tidak dapat kembali dengan menyegarkan dirinya sendiri. \nNama Sekolah | Ditampilkan di bawah nama di sidebar.',
   'training.october.learning': 'ruang belajar',
-  'training.october.learningBody':
-    'Gambar pekerjaan | Disimpan di awan. Buka kartu dan Anda dapat memilih, menggeser, dan memperbesar. \nKata sandi awal | hanya ditampilkan jika siswa belum mengubahnya, dan hanya diberikan kepada wali kelas atau administrator super. Setelah melakukan perubahan, hapus teks yang jelas. \nPerpanjang Batas Waktu|Guru dapat memperpanjang batas waktu hanya untuk satu siswa. \nIsi gambar | Kartu yang gambarnya hilang dapat diisi dengan satu gambar.',
+  'training.october.learningBody': 'Gambar pekerjaan | Disimpan di awan. Buka kartu dan Anda dapat memilih, menggeser, dan memperbesar. \nKata sandi awal | hanya ditampilkan jika siswa belum mengubahnya, dan hanya diberikan kepada wali kelas atau administrator super. Setelah melakukan perubahan, hapus teks yang jelas. \nPerpanjang Batas Waktu|Guru dapat memperpanjang batas waktu hanya untuk satu siswa. \nIsi gambar | Kartu yang gambarnya hilang dapat diisi dengan satu gambar.',
   'training.october.course': 'pelatihan berbasis sekolah',
-  'training.october.courseBody':
-    'Halaman demi Halaman | Narasi, musik, video, menu atau popup terkunci, dan maskot. \nBuka menu pengguna | isi nama kursus dan klik untuk memulai pelajaran ini. \nTarik ke halaman yang sama|Selama kelas, guru dapat ditarik ke halaman yang mereka lihat.',
+  'training.october.courseBody': 'Halaman demi Halaman | Narasi, musik, video, menu atau popup terkunci, dan maskot. \nBuka menu pengguna | isi nama kursus dan klik untuk memulai pelajaran ini. \nTarik ke halaman yang sama|Selama kelas, guru dapat ditarik ke halaman yang mereka lihat.',
   'training.october.talk': 'MindMate dan Klub Belajar',
-  'training.october.talkBody':
-    'Seminarnya offline | Tetap terhubung sampai host berakhir. \nAtur percakapan | Anda dapat menyematkan, mengganti nama, menghapus, dan melihat siapa yang telah membaca pidato Anda. \nSimpan ke galeri | Gambar-gambar dalam seminar dapat disimpan ke galeri dan kemudian dibuka. \nTanda tangan pesan pribadi | Pesan pribadi dari klub belajar akan mencantumkan nama pihak lain.',
+  'training.october.talkBody': 'Seminarnya offline | Tetap terhubung sampai host berakhir. \nAtur percakapan | Anda dapat menyematkan, mengganti nama, menghapus, dan melihat siapa yang telah membaca pidato Anda. \nSimpan ke galeri | Gambar-gambar dalam seminar dapat disimpan ke galeri dan kemudian dibuka. \nTanda tangan pesan pribadi | Pesan pribadi dari klub belajar akan mencantumkan nama pihak lain.',
   'training.october.school': 'versi sekolah',
-  'training.october.schoolBody':
-    'Setiap versi | Uji Coba, Dasar, Standar, dan Profesional semuanya mencakup kolaborasi online, demo, plugin browser, dan API. \nPerbedaan versi|Jumlah kursi dan berapa banyak gambar yang dapat disimpan.',
+  'training.october.schoolBody': 'Setiap versi | Uji Coba, Dasar, Standar, dan Profesional semuanya mencakup kolaborasi online, demo, plugin browser, dan API. \nPerbedaan versi|Jumlah kursi dan berapa banyak gambar yang dapat disimpan.',
   'training.builder.groupInteract': 'interaktif',
   'training.builder.interactDrag': 'Seret dan lepas komposisi',
   'training.builder.interactDragHint': 'Mark blanks, then drag the words in from the right',
@@ -225,12 +212,9 @@ export default {
   'training.builder.propsImageHint': 'Double-click the picture to crop it',
   'training.builder.animNode': 'Node',
   'training.builder.animDiagram': 'Whole diagram',
-  'training.builder.animDiagramHint':
-    'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
-  'training.builder.animDiagramTreeHint':
-    'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
-  'training.builder.animDiagramFitHint':
-    'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
+  'training.builder.animDiagramHint': 'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
+  'training.builder.animDiagramTreeHint': 'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
+  'training.builder.animDiagramFitHint': 'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
   'training.builder.animPickNode': 'Click a node in the diagram to give it an animation.',
   'training.builder.animAdd': 'Add to animation',
   'training.builder.animChrome': 'Button',
@@ -303,8 +287,7 @@ export default {
   'training.builder.subtitleSample': 'Subtitles appear here',
   'training.builder.voiceSync': 'Voiceover sync',
   'training.builder.voiceSyncShort': 'Sync',
-  'training.builder.voiceSyncHint':
-    'Set up the animations first, then match them in that order to the voiceover',
+  'training.builder.voiceSyncHint': 'Set up the animations first, then match them in that order to the voiceover',
   'training.builder.voiceSyncPlay': 'Play',
   'training.builder.voiceSyncNoLine': 'Write the slide voiceover on the media tab first',
   'training.builder.voiceSyncNoAnim': 'Add entrances in the animation pane first',
@@ -323,15 +306,11 @@ export default {
   'training.builder.diagramNone': 'No diagram',
   'training.builder.pullUsers': 'Tarik semua guru ke halaman ini',
   'training.builder.mandatory': 'Required',
-  'training.builder.mandatoryHint':
-    'Pengguna yang belum selesai harus menyelesaikan pelajaran ini terlebih dahulu. Setelah selesai akan tercatat di akun, dan tidak akan muncul lagi jika masuk lagi. Setiap pelajaran dicatat secara terpisah.',
-  'training.builder.mandatoryConfirm':
-    'Ini berlaku segera setelah disimpan. Semua pengguna yang login dan belum menyelesaikan pelajaran ini akan dibawa melewatinya dan tidak akan muncul lagi setelah selesai.',
+  'training.builder.mandatoryHint': 'Pengguna yang belum selesai harus menyelesaikan pelajaran ini terlebih dahulu. Setelah selesai akan tercatat di akun, dan tidak akan muncul lagi jika masuk lagi. Setiap pelajaran dicatat secara terpisah.',
+  'training.builder.mandatoryConfirm': 'Ini berlaku segera setelah disimpan. Semua pengguna yang login dan belum menyelesaikan pelajaran ini akan dibawa melewatinya dan tidak akan muncul lagi setelah selesai.',
   'training.builder.alwaysPlay': 'Demo',
-  'training.builder.alwaysPlayHint':
-    'Setiap kali saya masuk, saya melewatinya lagi, dan saya tidak berhenti ketika sudah selesai. Segarkan halaman dan coba lagi.',
-  'training.builder.alwaysPlayConfirm':
-    'Ini berlaku segera setelah disimpan. Semua pengguna yang masuk akan mengikuti pelajaran ini lagi setiap kali mereka masuk, dan pelajaran ini tidak akan berhenti setelah selesai. Setelah dimatikan, yang sudah menyelesaikannya tidak akan muncul lagi.',
+  'training.builder.alwaysPlayHint': 'Setiap kali saya masuk, saya melewatinya lagi, dan saya tidak berhenti ketika sudah selesai. Segarkan halaman dan coba lagi.',
+  'training.builder.alwaysPlayConfirm': 'Ini berlaku segera setelah disimpan. Semua pengguna yang masuk akan mengikuti pelajaran ini lagi setiap kali mereka masuk, dan pelajaran ini tidak akan berhenti setelah selesai. Setelah dimatikan, yang sudah menyelesaikannya tidak akan muncul lagi.',
   'training.builder.vodLibrary': 'Online video library',
   'training.builder.vodFolder': 'map',
   'training.builder.vodVideo': 'video',
@@ -346,19 +325,15 @@ export default {
   'training.builder.mascot': 'maskot',
   'training.builder.mascotRemove': 'Hapus maskot',
   'training.builder.mascotAi': 'AI mascot',
-  'training.builder.mascotAiHint':
-    'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
+  'training.builder.mascotAiHint': 'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
   'training.builder.mascotAiScript': 'Action script',
-  'training.builder.mascotAiPlaceholder':
-    'For example: hold a coffee, turn slowly, then nod, pleased with itself',
+  'training.builder.mascotAiPlaceholder': 'For example: hold a coffee, turn slowly, then nod, pleased with itself',
   'training.builder.mascotAiGenerate': 'Shoot',
   'training.builder.mascotAiAgain': 'Shoot again',
-  'training.builder.mascotAiWorking':
-    'On the green screen now. It will hop onto this slide when the take is ready.',
+  'training.builder.mascotAiWorking': 'On the green screen now. It will hop onto this slide when the take is ready.',
   'training.builder.mascotAiFailed': 'That take did not come out',
   'training.builder.mascotAiNeedSave': 'Save the course before this one goes on stage',
-  'training.builder.mascotAiMove':
-    'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
+  'training.builder.mascotAiMove': 'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
   'training.builder.mascotAiBlack': 'Black cat',
   'training.builder.mascotAiBlackLine': 'Unhurried engineer',
   'training.builder.mascotAiWhite': 'White cat',
@@ -398,8 +373,7 @@ export default {
   'training.builder.modal': 'Jendela pop-up',
   'training.builder.modalNone': 'Tidak ada pop-up',
   'training.builder.notes': 'Catatan Kuliah',
-  'training.builder.notesHint':
-    'Catatan perkuliahan yang ditulis pada halaman ini hanya dapat dilihat oleh dosen.',
+  'training.builder.notesHint': 'Catatan perkuliahan yang ditulis pada halaman ini hanya dapat dilihat oleh dosen.',
   'training.builder.topicChoices': 'Pilihan tema',
   'training.builder.hideSlide': 'Hide slide',
   'training.builder.showSlide': 'Show slide',
@@ -447,8 +421,7 @@ export default {
   'training.builder.distributeVertical': 'Distribute vertically',
   'training.builder.find': 'Find',
   'training.builder.findReplace': 'Find and replace',
-  'training.builder.findReplaceHint':
-    'Searches text boxes, tables, notes and glasses lines on every slide',
+  'training.builder.findReplaceHint': 'Searches text boxes, tables, notes and glasses lines on every slide',
   'training.builder.findLabel': 'Find',
   'training.builder.replaceLabel': 'Replace with',
   'training.builder.findMatchCase': 'Match case',
@@ -468,27 +441,21 @@ export default {
   'training.builder.exportPdf': 'PDF handout',
   'training.builder.exportPptx': 'PowerPoint deck',
   'training.builder.exportScorm': 'SCORM 1.2 package',
-  'training.builder.exportScormNote':
-    'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
+  'training.builder.exportScormNote': 'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
   'training.courseDraftBadge': 'Not published',
-  'training.courseNotPublished':
-    'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
+  'training.courseNotPublished': 'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
   'training.builder.publish': 'Publish',
   'training.builder.publishing': 'Publishing…',
   'training.builder.published': 'Published',
-  'training.builder.publishDraftHint':
-    'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
-  'training.builder.publishChangesHint':
-    'You have unpublished changes. Classes still play the last published version until you publish again.',
+  'training.builder.publishDraftHint': 'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
+  'training.builder.publishChangesHint': 'You have unpublished changes. Classes still play the last published version until you publish again.',
   'training.builder.publishedHint': 'Classes play this version.',
   'training.builder.publishDone': 'Published. Classes now play this version.',
   'training.builder.publishFailed': 'Publish failed. Please try again.',
   'training.builder.slideshowEnd': 'End of slide show, click to exit.',
-  'training.builder.saveConflict':
-    'This course was changed in another window. Reload the page to keep editing.',
+  'training.builder.saveConflict': 'This course was changed in another window. Reload the page to keep editing.',
   'training.builder.scormNeedsPublish': 'Publish the course before exporting a SCORM package.',
-  'training.builder.exportScormPublishedNote':
-    'The package uses the published version. Unpublished changes are not included.',
+  'training.builder.exportScormPublishedNote': 'The package uses the published version. Unpublished changes are not included.',
   'training.builder.exportIncludeHidden': 'Include hidden slides',
   'training.builder.exportIncludeNotes': 'Include speaker notes',
   'training.builder.exportPptxNote': 'Each slide is a picture; edit text in MindGraph',
@@ -561,10 +528,8 @@ export default {
   'training.builder.slotCaption': 'Click to add caption',
   'training.builder.topicSingle': 'tema',
   'training.builder.topicRemove': 'menghapus',
-  'training.builder.topicDualHint':
-    'Bagan gelembung ganda memerlukan dua objek. Guru dapat mengkliknya selama kelas dan itu akan segera dibuat.',
-  'training.builder.topicSingleHint':
-    'Pilih satu topik untuk setiap alternatif. Guru dapat mengkliknya selama kelas dan itu akan segera dibuat.',
+  'training.builder.topicDualHint': 'Bagan gelembung ganda memerlukan dua objek. Guru dapat mengkliknya selama kelas dan itu akan segera dibuat.',
+  'training.builder.topicSingleHint': 'Pilih satu topik untuk setiap alternatif. Guru dapat mengkliknya selama kelas dan itu akan segera dibuat.',
   'training.builder.topicLabel': 'tema',
   'training.builder.topicEmpty': 'Belum ada tema yang tersedia',
   'training.course.actions': 'Operasi kursus',
@@ -583,10 +548,8 @@ export default {
   'training.resume': 'melanjutkan',
   'training.end': 'Menyelesaikan',
   'training.takeover': 'mengambil alih',
-  'training.takeoverHint':
-    'Sekolah sudah mengadakan pelatihan berkelanjutan (moderator: {name}). Sebuah sekolah hanya dapat membuka satu sesi dalam satu waktu karena semua guru online akan direkrut. Anda dapat mengklik "Ambil Alih" atau menunggu hingga permainan selesai sebelum memulai kembali.',
-  'training.hostedElsewhere':
-    'Anda sudah mengadakan sesi di sekolah lain, harap akhiri terlebih dahulu.',
+  'training.takeoverHint': 'Sekolah sudah mengadakan pelatihan berkelanjutan (moderator: {name}). Sebuah sekolah hanya dapat membuka satu sesi dalam satu waktu karena semua guru online akan direkrut. Anda dapat mengklik "Ambil Alih" atau menunggu hingga permainan selesai sebelum memulai kembali.',
+  'training.hostedElsewhere': 'Anda sudah mengadakan sesi di sekolah lain, harap akhiri terlebih dahulu.',
   'training.addOption': 'Tambahkan ke',
   'training.bannerLive': 'Instruktur memimpin — {type}',
   'training.bannerPaused': 'Pelatihan telah ditangguhkan',
@@ -603,10 +566,8 @@ export default {
   'training.prevStep': 'Langkah sebelumnya',
   'training.nextStep': 'Langkah selanjutnya',
   'training.remoteLive': 'Siaran langsung',
-  'training.remoteCardHint':
-    'Remote control layar horizontal: kontrol, guru online, catatan kuliah.',
-  'training.remoteWaiting':
-    'Silakan mulai kursus di komputer Anda terlebih dahulu, dan ini akan segera menjadi kendali jarak jauh.',
+  'training.remoteCardHint': 'Remote control layar horizontal: kontrol, guru online, catatan kuliah.',
+  'training.remoteWaiting': 'Silakan mulai kursus di komputer Anda terlebih dahulu, dan ini akan segera menjadi kendali jarak jauh.',
   'training.remoteForeign': '{name} menjadi tuan rumah pelatihan ini.',
   'training.remoteRotate': 'Silakan putar ponsel Anda ke samping untuk menggunakan remote control.',
   'training.remoteNotesEmpty': 'Tidak ada catatan kuliah di halaman ini.',

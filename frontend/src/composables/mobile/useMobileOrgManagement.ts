@@ -3,7 +3,7 @@
  */
 import { computed, nextTick, ref } from 'vue'
 
-import { useLanguage, useNotifications, usePublicSiteUrl } from '@/composables'
+import { schoolInviteSiteUrl, useLanguage, useNotifications, usePublicSiteUrl } from '@/composables'
 import { useCreateAdminOrganization, useMobileOrganizations } from '@/composables/queries'
 import { useAuthStore } from '@/stores'
 import { canSeeMobileOrgManagement } from '@/utils/adminCapabilities'
@@ -44,6 +44,7 @@ function toListEntry(row: MobileOrganizationRow): MobileOrgListEntry {
     agentName: String(row.mindmate_agent_name ?? '').trim(),
     agentAlias: String(row.mindmate_agent_alias ?? '').trim(),
     avatarUrl: String(row.mindmate_agent_avatar_url ?? '').trim(),
+    publicHostname: String(row.public_hostname ?? '').trim(),
   }
 }
 
@@ -77,9 +78,9 @@ export function useMobileOrgManagement() {
   const organizations = computed((): MobileOrgRow[] => {
     const rows = orgsQuery.data.value
     const listed = Array.isArray(rows) ? rows.map((row) => toListEntry(row)) : []
-    const siteUrl = publicSiteUrl.value
+    const fallback = publicSiteUrl.value
     return mergeCreatedMobileOrg(listed, createdDraft.value).map((row) =>
-      withInviteLink(row, siteUrl)
+      withInviteLink(row, schoolInviteSiteUrl(row.publicHostname, fallback))
     )
   })
 

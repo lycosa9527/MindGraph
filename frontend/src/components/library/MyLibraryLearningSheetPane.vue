@@ -2,7 +2,7 @@
 /**
  * Learning-sheet files saved from canvas export, shown under 图示学习单.
  */
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 
 import { ElMessageBox } from 'element-plus'
 
@@ -15,22 +15,25 @@ import {
   deleteLibraryLearningSheet,
   downloadLibraryLearningSheet,
   fetchLibraryLearningSheetBlob,
-  listLibraryLearningSheets,
 } from '@/utils/libraryLearningSheets'
 
 const props = withDefaults(
   defineProps<{
     searchQuery?: string
     showHeading?: boolean
+    sheets?: LibraryLearningSheet[]
+    loading?: boolean
+    loadFailed?: boolean
   }>(),
-  { searchQuery: '', showHeading: false }
+  { searchQuery: '', showHeading: false, sheets: () => [], loading: false, loadFailed: false }
 )
+
+const emit = defineEmits<{
+  deleted: [sheetId: string]
+}>()
 
 const { t } = useLanguage()
 const notify = useNotifications()
-const sheets = ref<LibraryLearningSheet[]>([])
-const loading = ref(false)
-const loadFailed = ref(false)
 const openingId = ref('')
 const viewerTitle = ref('')
 const viewerFormat = ref<'pdf' | 'docx'>('pdf')
@@ -70,21 +73,8 @@ function onViewerFailed(): void {
 }
 
 const visibleSheets = computed(() =>
-  sheets.value.filter((sheet) => matchesSearchQuery(haystack(sheet), props.searchQuery))
+  props.sheets.filter((sheet) => matchesSearchQuery(haystack(sheet), props.searchQuery))
 )
-
-async function loadSheets(): Promise<void> {
-  loading.value = true
-  loadFailed.value = false
-  try {
-    sheets.value = await listLibraryLearningSheets()
-  } catch {
-    sheets.value = []
-    loadFailed.value = true
-  } finally {
-    loading.value = false
-  }
-}
 
 async function openSheet(sheet: LibraryLearningSheet): Promise<void> {
   if (openingId.value) {
@@ -134,7 +124,7 @@ async function deleteSheet(sheet: LibraryLearningSheet): Promise<void> {
     notify.errorKey('sidebar.resource.learningSheetDeleteFailed')
     return
   }
-  sheets.value = sheets.value.filter((item) => item.id !== sheet.id)
+  emit('deleted', sheet.id)
   notify.successKey('sidebar.resource.learningSheetDeleted')
 }
 
@@ -148,15 +138,9 @@ function onSheetCommand(sheet: LibraryLearningSheet, command: string): void {
   }
 }
 
-onMounted(() => {
-  void loadSheets()
-})
-
 onBeforeUnmount(() => {
   closeViewer()
 })
-
-defineExpose({ reload: loadSheets })
 </script>
 
 <template>
@@ -171,19 +155,19 @@ defineExpose({ reload: loadSheets })
       <I18nText k="sidebar.resource.diagramLearningSheet" />
     </h2>
     <p
-      v-if="loading"
+      v-if="props.loading && visibleSheets.length === 0"
       class="sheet-pane-empty"
     >
       <I18nText k="common.loading" />
     </p>
     <p
-      v-else-if="loadFailed"
+      v-if="props.loadFailed"
       class="sheet-pane-empty"
     >
       <I18nText k="sidebar.resource.learningSheetLoadFailed" />
     </p>
     <p
-      v-else-if="visibleSheets.length === 0"
+      v-else-if="!props.loading && visibleSheets.length === 0"
       class="sheet-pane-empty"
     >
       <I18nText
@@ -195,7 +179,7 @@ defineExpose({ reload: loadSheets })
       />
     </p>
     <div
-      v-else
+      v-else-if="visibleSheets.length > 0"
       class="sheet-pane-list"
     >
       <MyLibraryResourceCard

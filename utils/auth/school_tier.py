@@ -188,6 +188,17 @@ async def max_diagrams_for_user(db: AsyncSession, user: User) -> int:
     return max_diagrams_for_tier(effective_school_tier_for_org(org))
 
 
+async def max_diagrams_for_authenticated_user(user: User) -> int:
+    """Diagram cap for a signed-in user. Org cache avoids a list-page DB session."""
+    org_id = getattr(user, "organization_id", None)
+    if org_id is None:
+        return SCHOOL_TIER_DIAGRAM_LIMIT_UNLIMITED
+    org = await org_cache.get_by_id(int(org_id))
+    if org is None:
+        return max_diagrams_for_tier(DEFAULT_SCHOOL_TIER)
+    return max_diagrams_for_tier(effective_school_tier_for_org(org))
+
+
 async def max_diagrams_for_user_id(db: AsyncSession, user_id: int) -> int:
     """Saved-diagram cap resolved from a user id (unlimited when user/org missing)."""
     user = (await db.execute(select(User).where(User.id == user_id))).scalar_one_or_none()

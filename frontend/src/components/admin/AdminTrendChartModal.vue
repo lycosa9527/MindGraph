@@ -53,6 +53,7 @@ import {
 } from '@/constants/schoolTier'
 import { intlLocaleForUiCode } from '@/i18n/locales'
 import { useAuthStore } from '@/stores/auth'
+import { useFeatureFlagsStore } from '@/stores/featureFlags'
 import { useUIStore } from '@/stores/ui'
 import { releaseChartInstance } from '@/utils/lazyChartJs'
 
@@ -94,6 +95,7 @@ const props = defineProps<{
   orgId?: number
   orgInvitationCode?: string
   orgDisplayName?: string
+  orgPublicSubdomain?: string | null
   orgIsActive?: boolean
   orgUserCount?: number
   orgExpiresAt?: string | null
@@ -311,6 +313,16 @@ const managersLoading = ref(false)
 const pendingManagerIds = ref<number[]>([])
 const addManagersLoading = ref(false)
 const displayNameEdit = ref('')
+const publicSubdomainEdit = ref('')
+const featureFlagsStore = useFeatureFlagsStore()
+const publicHostnamePreview = computed(() => {
+  const slug = publicSubdomainEdit.value.trim().toLowerCase()
+  if (!slug) {
+    return ''
+  }
+  const domain = featureFlagsStore.flags?.school_public_domain?.trim() || 'mindspringedu.com'
+  return `${slug}.${domain}`
+})
 const generalTabSaving = ref(false)
 const orgActiveState = ref(true)
 const lockLoading = ref(false)
@@ -610,6 +622,7 @@ async function saveGeneralSettings() {
       orgId: props.orgId,
       body: {
         display_name: displayNameEdit.value.trim() || null,
+        public_subdomain: publicSubdomainEdit.value.trim().toLowerCase() || null,
         expires_at: expiresAtPayload,
         school_tier: schoolTierEdit.value,
         extra_member_seats: schoolTierEdit.value === 'trial' ? 0 : extraMemberSeatsEdit.value,
@@ -628,6 +641,9 @@ async function saveGeneralSettings() {
     const savedTemplate = updated.teaching_design_template_key
     teachingDesignTemplateKeyEdit.value =
       typeof savedTemplate === 'string' && savedTemplate.trim() ? savedTemplate.trim() : 'system'
+    const savedSubdomain = updated.public_subdomain
+    publicSubdomainEdit.value =
+      typeof savedSubdomain === 'string' && savedSubdomain.trim() ? savedSubdomain.trim() : ''
     if (orgGeneralTabRef.value) {
       const bindingOk = await orgGeneralTabRef.value.saveExpertBindings()
       if (!bindingOk) {
@@ -738,6 +754,7 @@ watch(
       }
       if (props.type === 'org' && props.orgId && showSchoolSettingsTabs.value) {
         displayNameEdit.value = props.orgDisplayName ?? ''
+        publicSubdomainEdit.value = props.orgPublicSubdomain?.trim() ?? ''
         orgActiveState.value = props.orgIsActive ?? true
         expiresAtEdit.value = parseExpiresAtToDate(props.orgExpiresAt)
         schoolTierEdit.value = normalizeSchoolTier(props.orgSchoolTier)
@@ -864,6 +881,7 @@ onBeforeUnmount(() => {
           v-if="orgInvitationCode"
           :organization-name="orgName || ''"
           :invitation-code="orgInvitationCode"
+          :public-hostname="publicHostnamePreview"
         />
         <el-tabs
           v-model="schoolDialogTab"
@@ -994,6 +1012,7 @@ onBeforeUnmount(() => {
               v-if="orgId"
               ref="orgGeneralTabRef"
               v-model:display-name-edit="displayNameEdit"
+              v-model:public-subdomain-edit="publicSubdomainEdit"
               v-model:expires-at-edit="expiresAtEdit"
               v-model:school-tier-edit="schoolTierEdit"
               v-model:extra-member-seats-edit="extraMemberSeatsEdit"

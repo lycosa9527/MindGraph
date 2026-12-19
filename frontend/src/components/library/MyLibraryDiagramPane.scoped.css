@@ -189,10 +189,6 @@
   margin-top: 12px;
 }
 
-.diagram-pane-list--nested {
-  margin-top: 0;
-}
-
 .diagram-pane-list .diagram-pane-empty {
   grid-column: 1 / -1;
   margin-top: 0;

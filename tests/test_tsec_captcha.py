@@ -191,24 +191,23 @@ def test_production_guard_requires_tsec_secrets() -> None:
     with patch.object(guard_module, "_require_non_debug", return_value=True):
         with patch.object(guard_module, "_guard_database_url", return_value=None):
             with patch.object(guard_module, "_guard_redis_url", return_value=None):
-                with patch.object(guard_module, "AUTH_MODE", "standard"):
-                    with patch.dict(
-                        "os.environ",
-                        {
-                            "CAPTCHA_PROVIDER": "tsec",
-                            "TENCENT_CAPTCHA_APP_ID": "",
-                            "TENCENT_CAPTCHA_APP_SECRET_KEY": "",
-                            "TENCENT_CAPTCHA_SECRET_ID": "",
-                            "TENCENT_CAPTCHA_SECRET_KEY": "",
-                            "TENCENT_SMS_SECRET_ID": "",
-                            "TENCENT_SMS_SECRET_KEY": "",
-                            "FEATURE_DINGTALK_LOGIN": "False",
-                            "FEATURE_SMART_RESPONSE": "False",
-                        },
-                        clear=False,
-                    ):
-                        with pytest.raises(RuntimeError, match="CAPTCHA_PROVIDER=tsec"):
-                            guard_module.enforce_production_security_guards()
+                with patch.dict(
+                    "os.environ",
+                    {
+                        "CAPTCHA_PROVIDER": "tsec",
+                        "TENCENT_CAPTCHA_APP_ID": "",
+                        "TENCENT_CAPTCHA_APP_SECRET_KEY": "",
+                        "TENCENT_CAPTCHA_SECRET_ID": "",
+                        "TENCENT_CAPTCHA_SECRET_KEY": "",
+                        "TENCENT_SMS_SECRET_ID": "",
+                        "TENCENT_SMS_SECRET_KEY": "",
+                        "FEATURE_DINGTALK_LOGIN": "False",
+                        "FEATURE_SMART_RESPONSE": "False",
+                    },
+                    clear=False,
+                ):
+                    with pytest.raises(RuntimeError, match="CAPTCHA_PROVIDER=tsec"):
+                        guard_module.enforce_production_security_guards()
 
 
 @pytest.mark.asyncio

@@ -40,6 +40,10 @@ from services.auth.oauth.oauth_post_login import (
     issue_oauth_browser_session,
     issue_oauth_login_redirect,
 )
+from services.auth.oauth.oauth_school_handoff import (
+    oauth_return_origin_from_request,
+    oauth_return_redirect,
+)
 from services.auth.oauth.oauth_state_redis import consume_oauth_state, mint_oauth_state
 from services.auth.oauth.org_resolve import resolve_org_by_invitation_code
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS, DATABASE_ERRORS
@@ -112,33 +116,35 @@ def _home_redirect(
     *,
     error: Optional[str] = None,
     oauth_bind: Optional[str] = None,
+    return_origin: str = "",
 ) -> RedirectResponse:
     """Redirect to app home (bind flows while already signed in)."""
     if error:
-        return RedirectResponse(url=f"/?error={error}", status_code=303)
+        return oauth_return_redirect(f"/?error={error}", return_origin)
     if oauth_bind:
-        return RedirectResponse(url=f"/?oauth_bind={oauth_bind}", status_code=303)
-    return RedirectResponse(url="/", status_code=303)
+        return oauth_return_redirect(f"/?oauth_bind={oauth_bind}", return_origin)
+    return oauth_return_redirect("/", return_origin)
 
 
 def _auth_redirect(
     error: Optional[str] = None,
     *,
     oauth_login: bool = False,
+    return_origin: str = "",
 ) -> RedirectResponse:
     """Redirect to login page (OAuth login failures) or home after login success."""
     if error:
-        return RedirectResponse(url=f"/auth?error={error}", status_code=303)
+        return oauth_return_redirect(f"/auth?error={error}", return_origin)
     if oauth_login:
-        return RedirectResponse(url="/?oauth_login=1", status_code=303)
-    return RedirectResponse(url="/", status_code=303)
+        return oauth_return_redirect("/?oauth_login=1", return_origin)
+    return oauth_return_redirect("/", return_origin)
 
 
-def _oauth_failure_redirect(mode: str, error: str) -> RedirectResponse:
+def _oauth_failure_redirect(mode: str, error: str, return_origin: str = "") -> RedirectResponse:
     """Send OAuth errors to the page the user can actually see."""
     if mode == OAUTH_MODE_BIND:
-        return _home_redirect(error=error)
-    return _auth_redirect(error)
+        return _home_redirect(error=error, return_origin=return_origin)
+    return _auth_redirect(error, return_origin=return_origin)
 
 
 def _log_oauth_redirect_error(
@@ -164,6 +170,7 @@ def _redirect_from_http_exception(
     mode: str,
     organization_id: int,
     exc: HTTPException,
+    return_origin: str = "",
 ) -> RedirectResponse:
     """Turn a callback HTTPException into the same /auth?error= toast as ValueError."""
     raw = exc.detail if isinstance(exc.detail, str) else AUTH_ERROR_EXCHANGE_FAILED
@@ -174,7 +181,7 @@ def _redirect_from_http_exception(
         organization_id=organization_id,
         error=error,
     )
-    return _oauth_failure_redirect(mode, error)
+    return _oauth_failure_redirect(mode, error, return_origin)
 
 
 @router.get("/providers", response_model=OauthProvidersResponse)
@@ -219,6 +226,7 @@ async def get_oauth_providers(
 
 @router.get("/wechat/start", response_model=OauthStartResponse)
 async def wechat_login_start(
+    request: Request,
     invite: str = Query(""),
     mode: str = Query(OAUTH_MODE_LOGIN),
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
@@ -248,6 +256,7 @@ async def wechat_login_start(
         provider=OAUTH_PROVIDER_WECHAT,
         mode=mode,
         user_id=None,
+        return_origin=oauth_return_origin_from_request(request),
     )
     return OauthStartResponse(
         state=state,
@@ -259,6 +268,7 @@ async def wechat_login_start(
 
 @router.get("/wechat/bind/start", response_model=OauthStartResponse)
 async def wechat_bind_start(
+    request: Request,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
@@ -276,6 +286,7 @@ async def wechat_bind_start(
         provider=OAUTH_PROVIDER_WECHAT,
         mode=OAUTH_MODE_BIND,
         user_id=int(current_user.id),
+        return_origin=oauth_return_origin_from_request(request),
     )
     return OauthStartResponse(
         state=state,
@@ -313,7 +324,11 @@ async def wechat_oauth_callback(
                     organization_id=payload.organization_id,
                     error=AUTH_ERROR_INVALID_STATE,
                 )
-                return _oauth_failure_redirect(OAUTH_MODE_BIND, AUTH_ERROR_INVALID_STATE)
+                return _oauth_failure_redirect(
+                    OAUTH_MODE_BIND,
+                    AUTH_ERROR_INVALID_STATE,
+                    payload.return_origin,
+                )
             await service.complete_bind(
                 organization_id=payload.organization_id,
                 user_id=payload.user_id,
@@ -323,13 +338,22 @@ async def wechat_oauth_callback(
                 nickname=nickname,
             )
             await db.commit()
-            return _home_redirect(oauth_bind=OAUTH_PROVIDER_WECHAT)
+            return _home_redirect(
+                oauth_bind=OAUTH_PROVIDER_WECHAT,
+                return_origin=payload.return_origin,
+            )
         user = await service.resolve_login_user(
             organization_id=payload.organization_id,
             provider=OAUTH_PROVIDER_WECHAT,
             external_id=external_id,
         )
-        redirect = await issue_oauth_login_redirect(user, request, db, method="oauth_wechat")
+        redirect = await issue_oauth_login_redirect(
+            user,
+            request,
+            db,
+            method="oauth_wechat",
+            return_origin=payload.return_origin,
+        )
         await db.commit()
         return redirect
     except ValueError as exc:
@@ -341,7 +365,7 @@ async def wechat_oauth_callback(
             organization_id=payload.organization_id,
             error=error,
         )
-        return _oauth_failure_redirect(payload.mode, error)
+        return _oauth_failure_redirect(payload.mode, error, payload.return_origin)
     except HTTPException as exc:
         await db.rollback()
         return _redirect_from_http_exception(
@@ -349,6 +373,7 @@ async def wechat_oauth_callback(
             mode=payload.mode,
             organization_id=payload.organization_id,
             exc=exc,
+            return_origin=payload.return_origin,
         )
     except DATABASE_ERRORS + BACKGROUND_INFRA_ERRORS as exc:
         await db.rollback()
@@ -359,11 +384,16 @@ async def wechat_oauth_callback(
             organization_id=payload.organization_id,
             error=AUTH_ERROR_EXCHANGE_FAILED,
         )
-        return _oauth_failure_redirect(payload.mode, AUTH_ERROR_EXCHANGE_FAILED)
+        return _oauth_failure_redirect(
+            payload.mode,
+            AUTH_ERROR_EXCHANGE_FAILED,
+            payload.return_origin,
+        )
 
 
 @router.get("/dingtalk/start", response_model=OauthStartResponse)
 async def dingtalk_login_start(
+    request: Request,
     invite: str = Query(..., min_length=1),
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
     db: AsyncSession = Depends(get_async_db, scope="function"),
@@ -382,6 +412,7 @@ async def dingtalk_login_start(
         provider=OAUTH_PROVIDER_DINGTALK,
         mode=OAUTH_MODE_LOGIN,
         use_corp_scope=use_corp,
+        return_origin=oauth_return_origin_from_request(request),
     )
     return OauthStartResponse(
         state=state,
@@ -393,6 +424,7 @@ async def dingtalk_login_start(
 
 @router.get("/dingtalk/bind/start", response_model=OauthStartResponse)
 async def dingtalk_bind_start(
+    request: Request,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
@@ -411,6 +443,7 @@ async def dingtalk_bind_start(
         mode=OAUTH_MODE_BIND,
         user_id=int(current_user.id),
         use_corp_scope=use_corp,
+        return_origin=oauth_return_origin_from_request(request),
     )
     return OauthStartResponse(
         state=state,
@@ -442,7 +475,11 @@ async def _complete_dingtalk_flow(
             if payload.user_id is None:
                 if json_response:
                     raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=AUTH_ERROR_INVALID_STATE)
-                return _oauth_failure_redirect(payload.mode, AUTH_ERROR_INVALID_STATE)
+                return _oauth_failure_redirect(
+                    payload.mode,
+                    AUTH_ERROR_INVALID_STATE,
+                    payload.return_origin,
+                )
             await service.complete_bind(
                 organization_id=payload.organization_id,
                 user_id=payload.user_id,
@@ -454,7 +491,10 @@ async def _complete_dingtalk_flow(
             await db.commit()
             if json_response:
                 return {"ok": True}
-            return _home_redirect(oauth_bind=OAUTH_PROVIDER_DINGTALK)
+            return _home_redirect(
+                oauth_bind=OAUTH_PROVIDER_DINGTALK,
+                return_origin=payload.return_origin,
+            )
         user = await service.resolve_login_user(
             organization_id=payload.organization_id,
             provider=OAUTH_PROVIDER_DINGTALK,
@@ -464,7 +504,13 @@ async def _complete_dingtalk_flow(
             await issue_oauth_browser_session(user, request, response, db, method="oauth_dingtalk")
             await db.commit()
             return {"ok": True}
-        redirect = await issue_oauth_login_redirect(user, request, db, method="oauth_dingtalk")
+        redirect = await issue_oauth_login_redirect(
+            user,
+            request,
+            db,
+            method="oauth_dingtalk",
+            return_origin=payload.return_origin,
+        )
         await db.commit()
         return redirect
     except ValueError as exc:
@@ -478,7 +524,7 @@ async def _complete_dingtalk_flow(
         )
         if json_response:
             raise OauthLoginService.map_value_error(exc) from exc
-        return _oauth_failure_redirect(payload.mode, error)
+        return _oauth_failure_redirect(payload.mode, error, payload.return_origin)
     except DATABASE_ERRORS + BACKGROUND_INFRA_ERRORS as exc:
         await db.rollback()
         logger.error("DingTalk complete failed: %s", exc, exc_info=True)
@@ -493,7 +539,11 @@ async def _complete_dingtalk_flow(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
                 detail=AUTH_ERROR_EXCHANGE_FAILED,
             ) from exc
-        return _oauth_failure_redirect(payload.mode, AUTH_ERROR_EXCHANGE_FAILED)
+        return _oauth_failure_redirect(
+            payload.mode,
+            AUTH_ERROR_EXCHANGE_FAILED,
+            payload.return_origin,
+        )
 
 
 @router.post("/dingtalk/complete")

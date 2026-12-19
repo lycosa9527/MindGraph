@@ -141,7 +141,8 @@
       host === "www.mindspringedu.com" ||
       host === "mg.mindspringedu.com" ||
       host === "bayi.mindspringedu.com" ||
-      host === "test.mindspringedu.com"
+      host === "test.mindspringedu.com" ||
+      host.endsWith(".mindspringedu.com")
     ) {
       return true;
     }

@@ -184,9 +184,6 @@ async def register(
 
     Note: Organization is automatically determined from invitation code.
     Each invitation code is unique and belongs to one school.
-
-    In bayi mode, invite-code registration remains available for org-bound sign-up;
-    open overseas/email registration is disabled in other endpoints.
     """
     http_forbid_if_registration_disabled(lang)
 
@@ -419,9 +416,6 @@ async def register_with_sms(
     - Mandatory name (no numbers)
     - Valid invitation code
     - SMS verification code (consumed last to avoid wasting codes)
-
-    In bayi mode, invite-code registration remains available for org-bound sign-up;
-    open overseas/email registration is disabled in other endpoints.
     """
     http_forbid_if_registration_disabled(lang)
 

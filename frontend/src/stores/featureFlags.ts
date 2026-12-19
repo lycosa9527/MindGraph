@@ -17,6 +17,7 @@ export interface FeatureOrgAccessEntry {
 
 interface FeatureFlagsResponse {
   external_base_url: string
+  school_public_domain?: string
   feature_showcase: boolean
   feature_zhihui: boolean
   feature_knowledge_space: boolean
@@ -59,6 +60,7 @@ export const useFeatureFlagsStore = defineStore('featureFlags', () => {
   function defaultFeatureFlags(): FeatureFlagsResponse {
     return {
       external_base_url: '',
+      school_public_domain: 'mindspringedu.com',
       feature_showcase: false,
       feature_zhihui: false,
       feature_knowledge_space: false,

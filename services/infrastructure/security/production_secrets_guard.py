@@ -1,5 +1,5 @@
 """
-Production startup guards for authentication secrets and dangerous auth modes.
+Production startup guards for authentication secrets.
 
 Fails fast in non-debug deployments when weak defaults or missing required secrets
 would expose the application.
@@ -17,15 +17,11 @@ from services.auth.tsec.config import (
     requested_captcha_provider,
     tsec_credentials_ready,
 )
-from utils.auth.config import (
-    AUTH_MODE,
-    BAYI_DECRYPTION_KEY,
-)
+from utils.auth.config import BAYI_DECRYPTION_KEY
 
 logger = logging.getLogger(__name__)
 
 _PLACEHOLDER_SUBSTRINGS = ("change-me", "changeme", "replace-me", "example", "placeholder")
-_ENTERPRISE_ACK = "I_UNDERSTAND_PUBLIC_EXPOSURE_RISK"
 
 
 def _env_truthy(name: str) -> bool:
@@ -103,14 +99,7 @@ def enforce_production_security_guards() -> None:
     _guard_database_url()
     _guard_redis_url()
 
-    if AUTH_MODE == "enterprise":
-        ack = os.getenv("ENTERPRISE_MODE_PUBLIC_ACK", "").strip()
-        if ack != _ENTERPRISE_ACK:
-            _fail(
-                f"AUTH_MODE=enterprise requires ENTERPRISE_MODE_PUBLIC_ACK={_ENTERPRISE_ACK} in non-debug deployments"
-            )
-
-    if AUTH_MODE == "bayi":
+    if BAYI_DECRYPTION_KEY:
         # 小致 encrypts /loginByXz tokens with a fixed key. Use that value as-is.
         _require_strong_secret("BAYI_DECRYPTION_KEY", BAYI_DECRYPTION_KEY, frozenset())
 

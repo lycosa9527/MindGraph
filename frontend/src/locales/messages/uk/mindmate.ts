@@ -4,8 +4,8 @@
  */
 
 export default {
-  'aiModel.conceptAiOff': "Натисніть, щоб увімкнути мітки зв'язків ШІ (кілька моделей)",
-  'aiModel.conceptAiOn': "Увімкнено: перетягніть зв'язки для генерації міток",
+  'aiModel.conceptAiOff': 'Натисніть, щоб увімкнути мітки зв\'язків ШІ (кілька моделей)',
+  'aiModel.conceptAiOn': 'Увімкнено: перетягніть зв\'язки для генерації міток',
   'aiModel.enableAi': 'Увімкнути ШІ',
   'aiModel.label': 'Модель ШІ',
   'aiModel.express': 'швидко',
@@ -21,33 +21,26 @@ export default {
   'aiModel.menu.doubaoModel': 'крісло-мішок',
   'aiModel.cancelGeneration': 'Скасувати генерацію',
   'aiModel.readyCount': '{count} готові',
-  'aiModel.relationshipsBadge': "Зв'язки",
-  'aiModel.relationshipsTooltip': "Перетягніть, щоб пов'язати поняття — ШІ згенерує зв'язки",
+  'aiModel.relationshipsBadge': 'Зв\'язки',
+  'aiModel.relationshipsTooltip': 'Перетягніть, щоб пов\'язати поняття — ШІ згенерує зв\'язки',
   'aiModel.tabFocusBadge': 'Tab фокус',
-  'aiModel.tabFocusTooltip':
-    'Натисніть Tab під час редагування фокусного питання для перевірки; потім оберіть альтернативи на панелі (− / =)',
+  'aiModel.tabFocusTooltip': 'Натисніть Tab під час редагування фокусного питання для перевірки; потім оберіть альтернативи на панелі (− / =)',
   'aiModel.tabFocusQuestionBadge': 'Tab — фокусне питання',
-  'aiModel.conceptMapFocusQuestionTabTooltip':
-    'Коли фокусне питання виділено або редагується: натисніть Tab для перевірки ШІ (спочатку введіть змістовне питання; потрібен вхід).',
+  'aiModel.conceptMapFocusQuestionTabTooltip': 'Коли фокусне питання виділено або редагується: натисніть Tab для перевірки ШІ (спочатку введіть змістовне питання; потрібен вхід).',
   'aiModel.tabContentRecBadge': 'Tab — зміст',
-  'aiModel.tabRelationshipRecBadge': "Tab — зв'язок",
-  'aiModel.conceptMapConceptTabTooltip':
-    'Режим редагування (окреме поняття): натисніть Tab для альтернативних формулювань (тема має бути задана).',
-  'aiModel.conceptMapRelationshipTabTooltip':
-    "Режим редагування або виділення (пов'язане поняття): натисніть Tab для пропозицій зв'язку з фокусом.",
+  'aiModel.tabRelationshipRecBadge': 'Tab — зв\'язок',
+  'aiModel.conceptMapConceptTabTooltip': 'Режим редагування (окреме поняття): натисніть Tab для альтернативних формулювань (тема має бути задана).',
+  'aiModel.conceptMapRelationshipTabTooltip': 'Режим редагування або виділення (пов\'язане поняття): натисніть Tab для пропозицій зв\'язку з фокусом.',
   'aiModel.tooltip.clickDeselect': 'Натисніть, щоб зняти виділення {name}',
   'aiModel.tooltip.clickSelect': 'Натисніть, щоб обрати {name}',
   'aiModel.tooltip.clickSwitch': 'Натисніть, щоб перейти до результату {name}',
   'aiModel.tooltip.generating': '{name} генерує…',
   'aiModel.tooltip.modelFailed': 'Генерація {name} не вдалася',
   'aiModel.tooltip.showingResult': 'Зараз показано результат {name}',
-  'aiModel.hostPickBadgeTooltip':
-    'Ведучий редагує цю версію діаграми цієї моделі (перегляд кількох моделей)',
+  'aiModel.hostPickBadgeTooltip': 'Ведучий редагує цю версію діаграми цієї моделі (перегляд кількох моделей)',
   'aiModel.hostPickBadgeAria': 'Ведучий редагує за допомогою {name}',
-  'autoComplete.conceptMapRealtime':
-    "Концепт-карти використовують підказки зв'язків у реальному часі; створіть зв'язки для генерації",
-  'autoComplete.doubleBubbleNeedBothTopics':
-    'Заповніть обидві теми — ліву та праву — перед генерацією',
+  'autoComplete.conceptMapRealtime': 'Концепт-карти використовують підказки зв\'язків у реальному часі; створіть зв\'язки для генерації',
+  'autoComplete.doubleBubbleNeedBothTopics': 'Заповніть обидві теми — ліву та праву — перед генерацією',
   'autoComplete.doubleBubbleTopicPair': '{left} проти {right}',
   'autoComplete.enterTopicFirst': 'Спочатку введіть зміст теми',
   'autoComplete.generationFailedRetry': 'Генерація не вдалася, спробуйте ще раз',
@@ -58,20 +51,16 @@ export default {
   'autoComplete.selectDiagramType': 'Оберіть тип діаграми',
   'conceptMapPicker.currentFocusQuestion': 'Поточне фокусне питання',
   'conceptMapPicker.currentRootConcept': 'Поточне кореневе поняття',
-  'conceptMapPicker.focusAlternativesHint':
-    'Альтернативи ({pageSize} на сторінку, адаптивна висота)',
-  'conceptMapPicker.rootAlternativesHint':
-    'Альтернативи кореня ({pageSize} на сторінку, адаптивна висота)',
+  'conceptMapPicker.focusAlternativesHint': 'Альтернативи ({pageSize} на сторінку, адаптивна висота)',
+  'conceptMapPicker.rootAlternativesHint': 'Альтернативи кореня ({pageSize} на сторінку, адаптивна висота)',
   'conceptMapPicker.suggestionsEmpty': 'Поки немає пропозицій. Натисніть = для більше.',
   'focusQuestion.alternativesAria': 'Альтернативні фокусні питання',
   'focusQuestion.cannotReadStream': 'Не вдалося прочитати потік пропозицій',
   'focusQuestion.confirm': 'Підтвердити та відкрити полотно',
   'focusQuestion.emptyOwn': '(порожньо)',
-  'focusQuestion.help':
-    'Фокусне питання — це конкретна проблема, яку адресує ваша карта. Воно задає межі — для карти про «воду» прикладами можуть бути «Як вода циркулює на Землі?» або «Які фізичні властивості води?»',
+  'focusQuestion.help': 'Фокусне питання — це конкретна проблема, яку адресує ваша карта. Воно задає межі — для карти про «воду» прикладами можуть бути «Як вода циркулює на Землі?» або «Які фізичні властивості води?»',
   'focusQuestion.loadMoreFailed': 'Не вдалося завантажити більше',
-  'focusQuestion.loginHint':
-    'Увійдіть, щоб перевірити за допомогою ШІ та отримати пропозиції. Можна ввести питання і продовжити.',
+  'focusQuestion.loginHint': 'Увійдіть, щоб перевірити за допомогою ШІ та отримати пропозиції. Можна ввести питання і продовжити.',
   'focusQuestion.needValidate': 'Спочатку запустіть перевірку ШІ або пропустіть ШІ',
   'focusQuestion.networkError': 'Помилка мережі',
   'focusQuestion.noResult': 'Немає результату',
@@ -80,41 +69,34 @@ export default {
   'focusQuestion.placeholder': 'Введіть фокусне питання…',
   'focusQuestion.skip': 'Пропустити',
   'focusQuestion.suggestionsEmpty': 'Поки немає пропозицій. Натисніть = для наступної порції.',
-  'focusQuestion.suggestionsHint':
-    'Альтернативи (5 на сторінку: − попередня, = наступна; на останній = завантажує більше)',
+  'focusQuestion.suggestionsHint': 'Альтернативи (5 на сторінку: − попередня, = наступна; на останній = завантажує більше)',
   'focusQuestion.suggestionsRequestFailed': 'Запит пропозицій не вдався',
-  'focusQuestion.title':
-    'Стандартний режим · Яке фокусне питання має відповідати ця концепт-карта?',
+  'focusQuestion.title': 'Стандартний режим · Яке фокусне питання має відповідати ця концепт-карта?',
   'focusQuestion.tooShort': 'Введіть коротке фокусне питання',
   'focusQuestion.validate': 'Перевірка ШІ',
   'focusQuestion.validationRequestFailed': 'Запит перевірки не вдався',
   'focusQuestion.weakLabel': 'Слабке',
-  'mindmate.backupServerNotice':
-    'З основним сервером повідомлень щось не так, тож ви на резервному. Поверніться за кілька хвилин, щоб забрати розмову.',
-  'mindmate.mainServerDownRetry':
-    'Головний сервер обміну повідомленнями може бути недоступний. Спробуйте ще раз, і резервний сервер буде використано автоматично.',
+  'mindmate.backupServerNotice': 'З основним сервером повідомлень щось не так, тож ви на резервному. Поверніться за кілька хвилин, щоб забрати розмову.',
+  'mindmate.mainServerDownRetry': 'Головний сервер обміну повідомленнями може бути недоступний. Спробуйте ще раз, і резервний сервер буде використано автоматично.',
   'mindmate.backupServerFailed': 'Резервний сервер також не відповів. Спробуйте пізніше.',
   'mindmate.networkRetry': 'Несправність мережі, перевірте мережу та повторіть спробу.',
   'mindmate.replyCutOff': 'Відповідь перервано, повторіть спробу.',
   'mindmate.serviceRetry': 'Цей запит не було виконано. Спробуйте ще раз.',
   'mindmate.noReply': 'Відповіді не отримано. Спробуйте ще раз.',
-  'mindmate.defaultSuggestion1':
-    'Які когнітивні конфлікти можу спроєктувати для уроку про паралелограм?',
+  'mindmate.defaultSuggestion1': 'Які когнітивні конфлікти можу спроєктувати для уроку про паралелограм?',
   'mindmate.defaultSuggestion10': 'Як використовувати ситуативне навчання на уроці історії?',
   'mindmate.defaultSuggestion11': 'На які питання безпеки звернути увагу в фізичних експериментах?',
-  'mindmate.defaultSuggestion12':
-    'Як спроєктувати домашнє завдання відповідно до когнітивного рівня учнів?',
+  'mindmate.defaultSuggestion12': 'Як спроєктувати домашнє завдання відповідно до когнітивного рівня учнів?',
   'mindmate.defaultSuggestion2': 'Допоможіть створити план уроку про клітинне дихання.',
   'mindmate.defaultSuggestion3': 'Які хибні уявлення мають учні про гравітацію?',
   'mindmate.defaultSuggestion4': 'Як спроєктувати ефективне групове навчання?',
   'mindmate.defaultSuggestion5': 'Як покращити науково-дослідницькі навички учнів?',
   'mindmate.defaultSuggestion6': 'Які інноваційні методи навчання читання?',
-  'mindmate.defaultSuggestion7': "Як пов'язати математичні поняття з реальним життям?",
+  'mindmate.defaultSuggestion7': 'Як пов\'язати математичні поняття з реальним життям?',
   'mindmate.defaultSuggestion8': 'Як розвивати критичне мислення?',
   'mindmate.defaultSuggestion9': 'Які ефективні стратегії навчання аудіювання?',
   'mindmate.canvasSuggestion1': 'Як ви навчаєте студентів цій схемі?',
-  'mindmate.canvasSuggestion2':
-    'Які навчальні посилання можна спроектувати за допомогою цієї схеми?',
+  'mindmate.canvasSuggestion2': 'Які навчальні посилання можна спроектувати за допомогою цієї схеми?',
   'mindmate.canvasSuggestion3': 'Оцініть це зображення',
   'mindmate.historyTitle': 'Історія розмов',
   'mindmate.imagePreview': 'Попередній перегляд зображення',
@@ -123,12 +105,10 @@ export default {
   'mindmate.input.attachFile': 'Додати файл',
   'mindmate.input.dropHint': 'Відпустіть, щоб завантажити файл',
   'mindmate.input.unsupportedFile': 'Підтримує лише зображення, Word, PDF або PPT',
-  'mindmate.input.docNotSupported':
-    'Формат .doc ще не підтримується. Перед завантаженням конвертуйте файл у .docx.',
+  'mindmate.input.docNotSupported': 'Формат .doc ще не підтримується. Перед завантаженням конвертуйте файл у .docx.',
   'mindmate.input.fileTooLarge': 'Файл завеликий, максимальний розмір {limit}MB',
   'mindmate.input.placeholder': 'Введіть питання…',
-  'mindmate.input.canvasPlaceholder':
-    'Якщо ви ставите запитання про піктограми, будь ласка, перейдіть на «Включити» інформацію про піктограми.',
+  'mindmate.input.canvasPlaceholder': 'Якщо ви ставите запитання про піктограми, будь ласка, перейдіть на «Включити» інформацію про піктограми.',
   'mindmate.newChat': 'Новий чат',
   'mindmate.goHome': 'Повернення до головної сторінки MindMate',
   'mindmate.otherModules': 'Інші модулі',
@@ -141,26 +121,16 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'Це діаграма.',
-  'mindmate.diagramContext.purpose.circle_map':
-    'Кругові діаграми використовуються для розвитку асоціацій навколо центрального слова.',
-  'mindmate.diagramContext.purpose.bubble_map':
-    'Бульбашкові діаграми використовуються для опису характеристик об’єкта.',
-  'mindmate.diagramContext.purpose.double_bubble_map':
-    'Подвійні бульбашкові діаграми використовуються для порівняння подібностей і відмінностей між двома речами.',
-  'mindmate.diagramContext.purpose.tree_map':
-    'Деревоподібні діаграми використовуються для класифікації речей за критерієм.',
-  'mindmate.diagramContext.purpose.brace_map':
-    'Дужкові діаграми використовуються для розбиття цілого на складові частини.',
-  'mindmate.diagramContext.purpose.flow_map':
-    'Блок-схеми використовуються для послідовного перерахування кроків процесу.',
-  'mindmate.diagramContext.purpose.multi_flow_map':
-    'Для аналізу причин і наслідків події використовуються складні блок-схеми.',
-  'mindmate.diagramContext.purpose.bridge_map':
-    'Містова діаграма використовується для ілюстрації зв’язку за допомогою набору аналогій.',
-  'mindmate.diagramContext.purpose.concept_map':
-    'Карти понять використовуються для організації понять і зв’язків між поняттями в структури знань.',
-  'mindmate.diagramContext.purpose.mindmap':
-    'Інтелектуальні карти використовуються для розширення центральної теми.',
+  'mindmate.diagramContext.purpose.circle_map': 'Кругові діаграми використовуються для розвитку асоціацій навколо центрального слова.',
+  'mindmate.diagramContext.purpose.bubble_map': 'Бульбашкові діаграми використовуються для опису характеристик об’єкта.',
+  'mindmate.diagramContext.purpose.double_bubble_map': 'Подвійні бульбашкові діаграми використовуються для порівняння подібностей і відмінностей між двома речами.',
+  'mindmate.diagramContext.purpose.tree_map': 'Деревоподібні діаграми використовуються для класифікації речей за критерієм.',
+  'mindmate.diagramContext.purpose.brace_map': 'Дужкові діаграми використовуються для розбиття цілого на складові частини.',
+  'mindmate.diagramContext.purpose.flow_map': 'Блок-схеми використовуються для послідовного перерахування кроків процесу.',
+  'mindmate.diagramContext.purpose.multi_flow_map': 'Для аналізу причин і наслідків події використовуються складні блок-схеми.',
+  'mindmate.diagramContext.purpose.bridge_map': 'Містова діаграма використовується для ілюстрації зв’язку за допомогою набору аналогій.',
+  'mindmate.diagramContext.purpose.concept_map': 'Карти понять використовуються для організації понять і зв’язків між поняттями в структури знань.',
+  'mindmate.diagramContext.purpose.mindmap': 'Інтелектуальні карти використовуються для розширення центральної теми.',
   'mindmate.diagramContext.field.center': 'Центральне слово: {text}',
   'mindmate.diagramContext.field.topic': 'Тема: {text}',
   'mindmate.diagramContext.field.whole': 'Загалом: {text}',
@@ -169,8 +139,8 @@ export default {
   'mindmate.diagramContext.field.focus': 'Головне питання: {text}',
   'mindmate.diagramContext.field.dimension': 'Стандарт класифікації: {text}',
   'mindmate.diagramContext.field.braceDimension': 'Критерії розділення: {text}',
-  'mindmate.diagramContext.field.bridgeRelation': "Аналогічний зв'язок: {text}",
-  'mindmate.diagramContext.field.contexts': "Зв'язки: {items}",
+  'mindmate.diagramContext.field.bridgeRelation': 'Аналогічний зв\'язок: {text}',
+  'mindmate.diagramContext.field.contexts': 'Зв\'язки: {items}',
   'mindmate.diagramContext.field.attributes': 'Особливості: {items}',
   'mindmate.diagramContext.field.similarities': 'Подібності: {items}',
   'mindmate.diagramContext.field.diffs': 'Відмінності {name}: {items}',
@@ -190,18 +160,13 @@ export default {
   'mindmate.openInCanvas': 'Редагувати на полотні',
   'mindmate.openCanvasFailed': 'Не вдалося відкрити діаграму на полотні.',
   'mindmate.openCanvasLoginRequired': 'Увійдіть, щоб відкрити цю діаграму на полотні.',
-  'mindmate.openCanvasNoLibraryId':
-    'Діаграму не збережено у вашій бібліотеці. Увійдіть і спробуйте знову.',
-  'mindmate.openCanvasSaveRetry':
-    'Не вдалося автоматично зберегти діаграму у бібліотеку. Згенеруйте знову; зверніться до адміністратора, якщо повторюється.',
+  'mindmate.openCanvasNoLibraryId': 'Діаграму не збережено у вашій бібліотеці. Увійдіть і спробуйте знову.',
+  'mindmate.openCanvasSaveRetry': 'Не вдалося автоматично зберегти діаграму у бібліотеку. Згенеруйте знову; зверніться до адміністратора, якщо повторюється.',
   'mindmate.openCanvasSwitchTitle': 'Перемкнути діаграму',
-  'mindmate.openCanvasSwitchBody':
-    'Відкрити «{target}» на полотні? Поточна діаграма — «{current}». Незбережені зміни на поточному полотні можуть бути втрачені.',
+  'mindmate.openCanvasSwitchBody': 'Відкрити «{target}» на полотні? Поточна діаграма — «{current}». Незбережені зміни на поточному полотні можуть бути втрачені.',
   'mindmate.openCanvasSwitchOk': 'Відкрити',
-  'mindmate.diagramLibraryFull':
-    'Бібліотека діаграм заповнена. Видаліть старі діаграми і спробуйте знову.',
-  'mindmate.diagramPreviewExpired':
-    'Цей попередній перегляд більше не в кеші браузера — тимчасове зображення очищено. Натисніть це повідомлення або «Редагувати на полотні» нижче, щоб відкрити діаграму.',
+  'mindmate.diagramLibraryFull': 'Бібліотека діаграм заповнена. Видаліть старі діаграми і спробуйте знову.',
+  'mindmate.diagramPreviewExpired': 'Цей попередній перегляд більше не в кеші браузера — тимчасове зображення очищено. Натисніть це повідомлення або «Редагувати на полотні» нижче, щоб відкрити діаграму.',
   'mindmate.tooltip.copy': 'Копіювати',
   'mindmate.tooltip.dislike': 'Не подобається',
   'mindmate.tooltip.edit': 'Редагувати',
@@ -210,21 +175,16 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'Поділитися',
   'mindmate.exportWordTemplate': 'Експортувати шаблон Word',
-  'mindmate.tooltip.exportWordTemplate':
-    'Експортуйте відповідно до шаблону дизайну навчання в класі Пекінського педагогічного університету',
+  'mindmate.tooltip.exportWordTemplate': 'Експортуйте відповідно до шаблону дизайну навчання в класі Пекінського педагогічного університету',
   'mindmate.exportWordTemplateOk': 'Instructional Design Word експортовано',
-  'mindmate.exportWordTemplateStarted':
-    'Інструкційний дизайн Word генерується та буде завантажено автоматично після завершення (ви можете залишити цю сторінку)',
+  'mindmate.exportWordTemplateStarted': 'Інструкційний дизайн Word генерується та буде завантажено автоматично після завершення (ви можете залишити цю сторінку)',
   'mindmate.exportWordTemplateFail': 'Не вдалося експортувати шаблон Word. Повторіть спробу',
   'mindmate.exportWordTemplateFailNotFlagged': 'Цю відповідь не можна експортувати як шаблон Word',
-  'mindmate.exportWordTemplateFailTooLarge':
-    'Вміст навчального дизайну задовгий, тому його неможливо експортувати',
-  'mindmate.exportWordTemplateFailNetwork':
-    'Помилка мережі, завантаження Word не завершено, повторіть спробу',
+  'mindmate.exportWordTemplateFailTooLarge': 'Вміст навчального дизайну задовгий, тому його неможливо експортувати',
+  'mindmate.exportWordTemplateFailNetwork': 'Помилка мережі, завантаження Word не завершено, повторіть спробу',
   'mindmate.exportWordTemplateFailServer': 'Серверу не вдалося створити Word, спробуйте пізніше.',
   'mindmate.convertToDocument': 'Перетворити на документ',
-  'mindmate.tooltip.convertToDocument':
-    'Збережіть цю відповідь як Word і додайте її до дослідницьких продуктів',
+  'mindmate.tooltip.convertToDocument': 'Збережіть цю відповідь як Word і додайте її до дослідницьких продуктів',
   'mindmate.convertToDocumentOk': 'Уже включені продукти',
   'mindmate.untitled': 'Без назви',
   'mindmate.greetMorning': 'Доброго ранку, вчитель {name}',
@@ -250,10 +210,8 @@ export default {
   'aiBrainstorm.generatingIdeas': 'Генерація ідей…',
   'aiBrainstorm.generatingProgress': 'Генерація… отримано {count}',
   'aiBrainstorm.helpDimension': 'Оберіть рівно 1 вимір, потім натисніть Далі.',
-  'aiBrainstorm.helpFinish':
-    'Натисніть, щоб обрати вузли, потім Завершити для додавання на діаграму.',
-  'aiBrainstorm.helpNext':
-    'Оберіть вузли, потім натисніть Далі для генерації вузлів другого етапу.',
+  'aiBrainstorm.helpFinish': 'Натисніть, щоб обрати вузли, потім Завершити для додавання на діаграму.',
+  'aiBrainstorm.helpNext': 'Оберіть вузли, потім натисніть Далі для генерації вузлів другого етапу.',
   'aiBrainstorm.history.replaceAddNodes': 'Замінити/додати вузли',
   'aiBrainstorm.loadMore': 'Завантажити більше',
   'aiBrainstorm.next': 'Далі',
@@ -300,8 +258,7 @@ export default {
   'mindmate.shareSheet.messageCount': '{n}',
   'mindmate.shareSheet.highlighted': 'Було додано до суті',
   'mindmate.shareSheet.qrLabel': 'QR-код сайту',
-  'mindmate.shareSheet.qrHint':
-    'Відскануйте QR-код, щоб отримати доступ до навчальної та дослідницької платформи',
+  'mindmate.shareSheet.qrHint': 'Відскануйте QR-код, щоб отримати доступ до навчальної та дослідницької платформи',
   'mindmate.shareSheet.platform': 'Платформа для навчання та дослідження Метта',
   'mindmate.shareSheet.imageAttachment': '[малюнок]',
   'mindmate.shareSheet.imageNamed': '[Зображення] {name}',
@@ -311,8 +268,7 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'розумова карта',
   'rootConceptModal.addBranchAria': 'Додати гілку',
   'rootConceptModal.addBranchTooltip': 'Додати гілку (уникайте дублікатів)',
-  'rootConceptModal.helpFooter':
-    "Кожна вкладка — одна гілка знань; поняття можуть пов'язуватися з коренем і перехрещуватися пізніше. Перетягніть на полотно для автозв'язку з коренем.",
+  'rootConceptModal.helpFooter': 'Кожна вкладка — одна гілка знань; поняття можуть пов\'язуватися з коренем і перехрещуватися пізніше. Перетягніть на полотно для автозв\'язку з коренем.',
   'rootConceptModal.splittingLoading': 'Розділення гілок і генерація понять…',
   'rootConceptModal.tabTitleRoot': 'Кореневе поняття: {text}',
   'rootConceptModal.title': 'Кореневе поняття',
@@ -322,8 +278,7 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'Приєднатися до шкільного семінару',
   'mindmate.collabJoinPublicSeminar': 'Приєднатися до публічного семінару',
   'mindmate.collabStartSession': 'Розпочати семінар',
-  'mindmate.collabStartSessionHint':
-    'Виберіть одну з історичних бесід і виберіть між кампусом або громадськими місцями.',
+  'mindmate.collabStartSessionHint': 'Виберіть одну з історичних бесід і виберіть між кампусом або громадськими місцями.',
   'mindmate.collabStartSessionScope': 'Обсяг семінару',
   'mindmate.collabStartSessionOrg': 'На кампусі',
   'mindmate.collabStartSessionPublic': 'громадськість',
@@ -333,8 +288,7 @@ export default {
   'mindmate.collabLaunchOrg': 'Створити шкільний чат',
   'mindmate.collabLaunchNetwork': 'Створити публічний чат',
   'mindmate.collabLaunchTooltip': 'Створити чат',
-  'mindmate.collabLaunchHistoryHint':
-    'Поточна бесіда буде записана як історія групового чату та видима для учасників.',
+  'mindmate.collabLaunchHistoryHint': 'Поточна бесіда буде записана як історія групового чату та видима для учасників.',
   'mindmate.collabChatroomBadge': 'Режим чату',
   'mindmate.collabSeminarOrg': 'Шкільний семінар',
   'mindmate.collabSeminarPublic': 'Публічний семінар',
@@ -357,22 +311,18 @@ export default {
   'mindmate.collabPokeSent': 'Підштовхнуто',
   'mindmate.collabPokeOffline': 'Схоже, офлайн; підштовхнути поставлено в чергу, якщо можливо',
   'mindmate.collabPokeFailed': 'Не вдалося підштовхнути',
-  'mindmate.collabInputPlaceholder':
-    "Надішліть повідомлення або використайте {'@'}MindMate для запиту до ШІ…",
+  'mindmate.collabInputPlaceholder': 'Надішліть повідомлення або використайте {\'@\'}MindMate для запиту до ШІ…',
   'mindmate.collabRecipientTabsLabel': 'Одержувач повідомлення',
   'mindmate.collabRecipientAll': 'Усім',
   'mindmate.collabInputPlaceholderMindmate': 'Запитайте ШІ…',
   'mindmate.collabInputPlaceholderAll': 'Повідомлення вчителям у цій кімнаті…',
-  'mindmate.collabInputPlaceholderSeminar': "Надішліть повідомлення або {'@'}{agentName}",
-  'mindmate.collabInputHint':
-    "Звичайні повідомлення бачать лише вчителі; {'@'}MindMate запускає ШІ (спільна розмова)",
+  'mindmate.collabInputPlaceholderSeminar': 'Надішліть повідомлення або {\'@\'}{agentName}',
+  'mindmate.collabInputHint': 'Звичайні повідомлення бачать лише вчителі; {\'@\'}MindMate запускає ШІ (спільна розмова)',
   'mindmate.collabSharedPanelTitle': 'Приєднатися до чату',
-  'mindmate.collabSharedCodeHint':
-    'Введіть код запрошення (xxx-xxx), щоб приєднатися до спільного чату MindMate.',
+  'mindmate.collabSharedCodeHint': 'Введіть код запрошення (xxx-xxx), щоб приєднатися до спільного чату MindMate.',
   'mindmate.collabStartOrg': 'Створити кімнату організації',
   'mindmate.collabStartNetwork': 'Створити та поділитися кодом',
-  'mindmate.collabJoinByCode':
-    'Введіть 6-символьний код запрошення, щоб приєднатися до спільної кімнати MindMate.',
+  'mindmate.collabJoinByCode': 'Введіть 6-символьний код запрошення, щоб приєднатися до спільної кімнати MindMate.',
   'mindmate.collabParticipants': 'учасників',
   'mindmate.collabNoOrgSessions': 'Немає активних кімнат організації',
   'mindmate.collabStarted': 'Кімнату співпраці створено',
@@ -388,8 +338,7 @@ export default {
   'mindmate.collabRoomClosing': 'Ведучий завершує цей семінар…',
   'mindmate.collabConnectionDenied': 'Не вдалося підключитися до семінару.',
   'mindmate.collabConnectionAuthFailed': 'Сесія закінчилася. Увійдіть знову.',
-  'mindmate.collabConnectionLimit':
-    "Забагато відкритих з'єднань. Закрийте іншу вкладку і спробуйте знову.",
+  'mindmate.collabConnectionLimit': 'Забагато відкритих з\'єднань. Закрийте іншу вкладку і спробуйте знову.',
   'mindmate.collabDuplicateTab': 'Цей семінар відкрито в іншій вкладці або вікні.',
   'mindmate.collabStreamAborted': 'Відповідь перервано',
   'mindmate.collabMindmateResponding': 'MindMate відповідає — зачекайте',
@@ -398,11 +347,11 @@ export default {
   'mindmate.collabJoining': 'Приєднання до кімнати співпраці…',
   'mindmate.seminar.transcriptLoading': 'Loading seminar messages, please wait',
   'mindmate.seminar.transcriptLoadProgress': '{loaded}/{total} messages loading, please wait',
-  'mindmate.collabNotConnected': "Немає з'єднання з семінаром. Зачекайте і спробуйте знову.",
-  'mindmate.collabReconnecting': "З'єднання втрачено. Перепідключення…",
+  'mindmate.collabNotConnected': 'Немає з\'єднання з семінаром. Зачекайте і спробуйте знову.',
+  'mindmate.collabReconnecting': 'З\'єднання втрачено. Перепідключення…',
   'mindmate.collabConnectionLost': 'Відключено від семінару',
-  'mindmate.collabConnectionClosed': "З'єднання закрито",
-  'mindmate.collabConnectionClosedReason': "З'єднання з семінаром закрито: {reason}",
+  'mindmate.collabConnectionClosed': 'З\'єднання закрито',
+  'mindmate.collabConnectionClosedReason': 'З\'єднання з семінаром закрито: {reason}',
   'mindmate.collabReconnectFailed': 'Не вдалося перепідключитися до семінару. Оновіть сторінку.',
   'mindmate.collabErrorRoomClosed': 'Семінар завершено. Повідомлення не надіслано.',
   'mindmate.collabErrorRateLimit': 'Ви надсилаєте повідомлення занадто швидко. Зачекайте.',
@@ -428,8 +377,7 @@ export default {
   'mindmate.collabSavedRenamed': 'перейменовано',
   'mindmate.collabSavedRenameFailed': 'Не вдалося перейменувати, спробуйте пізніше',
   'mindmate.collabSavedDeleteTitle': 'Видалити семінар',
-  'mindmate.collabSavedDeleteConfirm':
-    'Ви впевнені, що хочете видалити цей семінар? Цю дію не можна скасувати.',
+  'mindmate.collabSavedDeleteConfirm': 'Ви впевнені, що хочете видалити цей семінар? Цю дію не можна скасувати.',
   'mindmate.collabSavedDeleted': 'Видалено',
   'mindmate.collabSavedDeleteFailed': 'Не вдалося видалити, повторіть спробу пізніше',
   'mindmate.collabSavedPinFailed': 'Не вдається оновити PIN-код, спробуйте пізніше.',
@@ -441,8 +389,7 @@ export default {
   'mindmate.home.modeSeminar': 'Обговорення в груповому чаті',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.home.seminarDemoShortLabel': 'Demo',
-  'mindmate.seminarDemo.readonly':
-    'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Введіть тему семінару',
   'mindmate.home.seminarSuggestLabel': 'Ви можете почати так:',
   'mindmate.home.seminarSuggestStart': 'Розпочніть навчання та дослідження на кампусі',
@@ -468,10 +415,8 @@ export default {
   'mindmate.home.brief.participants': 'Учасники',
   'mindmate.home.brief.visibilityOrg': 'Навчання та дослідження на кампусі',
   'mindmate.home.brief.visibilityNetwork': 'Міжшкільне навчання та дослідження',
-  'mindmate.home.brief.orgHint':
-    'Членам школи не потрібно погоджуватися. Після ввімкнення вони з’являтимуться безпосередньо під час викладання історії та досліджень один одного.',
-  'mindmate.home.brief.networkHint':
-    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint': 'Членам школи не потрібно погоджуватися. Після ввімкнення вони з’являтимуться безпосередньо під час викладання історії та досліджень один одного.',
+  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'Роль ще не призначена',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'Немає відповідних людей',
@@ -490,22 +435,16 @@ export default {
   'mindmate.home.brief.orgSearch': 'Організація пошуку',
   'mindmate.home.brief.orgSelectAll': 'Вибрати все',
   'mindmate.home.brief.orgClearAll': 'ясно',
-  'mindmate.home.brief.orgInviteHint':
-    'Перевірте інші організації та поставте прапорець для запрошення вчителя та приєднайтеся після того, як інша сторона погодиться.',
-  'mindmate.home.brief.orgListEmpty':
-    'Наразі немає організацій для фільтрування, спробуйте пізніше.',
-  'mindmate.home.brief.phoneInviteHint':
-    'Введіть зареєстрований номер мобільного телефону іншої сторони, щоб знайти та перевірити запрошення. Інша сторона погоджується приєднатися.',
-  'mindmate.home.brief.inviteCodeHint':
-    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.orgInviteHint': 'Перевірте інші організації та поставте прапорець для запрошення вчителя та приєднайтеся після того, як інша сторона погодиться.',
+  'mindmate.home.brief.orgListEmpty': 'Наразі немає організацій для фільтрування, спробуйте пізніше.',
+  'mindmate.home.brief.phoneInviteHint': 'Введіть зареєстрований номер мобільного телефону іншої сторони, щоб знайти та перевірити запрошення. Інша сторона погоджується приєднатися.',
+  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'Згенерувати код запрошення',
   'mindmate.home.brief.inviteCodeRefresh': 'Змініть інший',
   'mindmate.home.brief.inviteCopyMessage': 'Скопіюйте текст запрошення',
-  'mindmate.home.brief.inviteShareText':
-    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'Текст запрошення скопійовано',
-  'mindmate.home.brief.inviteCodeAfterStart':
-    'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'Виберіть учасників',
   'mindmate.home.brief.memberSelected': '{count} selected',
   'mindmate.home.brief.memberSelectedEmpty': 'Зліва виберіть учасників, яких ви хочете запросити',
@@ -514,8 +453,7 @@ export default {
   'mindmate.home.brief.phoneSearch': 'знайти',
   'mindmate.home.brief.phoneAdd': 'Додати до',
   'mindmate.home.brief.phoneAdded': 'Додано',
-  'mindmate.home.brief.phoneEmpty':
-    'Обліковий запис, який відповідає номеру мобільного телефону, не знайдено',
+  'mindmate.home.brief.phoneEmpty': 'Обліковий запис, який відповідає номеру мобільного телефону, не знайдено',
   'mindmate.home.brief.phoneInvalid': 'Введіть дійсний 11-значний номер мобільного телефону',
   'mindmate.home.brief.phoneError': 'Помилка пошуку, спробуйте пізніше',
   'mindmate.home.brief.phoneNoOrg': 'Не зарахований до школи',
@@ -523,8 +461,7 @@ export default {
   'mindmate.home.brief.roleAssign': 'Розподіл ролей',
   'mindmate.home.brief.role.leader': 'Лідер групи',
   'mindmate.home.brief.transferLeaderTitle': 'Керівник групи трансферу',
-  'mindmate.home.brief.transferLeaderConfirm':
-    'Підтвердити переведення керівника групи до "{name}"? Після передачі ви втратите права завершувати семінари, змінювати ролі та видаляти учасників.',
+  'mindmate.home.brief.transferLeaderConfirm': 'Підтвердити переведення керівника групи до "{name}"? Після передачі ви втратите права завершувати семінари, змінювати ролі та видаляти учасників.',
   'mindmate.home.brief.role.leadPrep': 'головний дублер',
   'mindmate.home.brief.role.coPrep': 'Прихильник',
   'mindmate.home.brief.role.expert': 'експерт',
@@ -539,8 +476,7 @@ export default {
   'mindmate.home.brief.resources': 'Підготовка ресурсу',
   'mindmate.home.brief.optional': 'Додатково',
   'mindmate.home.brief.more': 'Більше налаштувань',
-  'mindmate.home.brief.resourceHint':
-    'Ви можете завантажити документи або зображення, такі як навчальні матеріали, теоретичні матеріали, матеріали справи тощо.',
+  'mindmate.home.brief.resourceHint': 'Ви можете завантажити документи або зображення, такі як навчальні матеріали, теоретичні матеріали, матеріали справи тощо.',
   'mindmate.home.brief.upload': 'Завантажувати файли',
   'mindmate.home.brief.skipResources': 'Ще не завантажується',
   'mindmate.home.brief.open': 'Почніть викладати та досліджувати',
@@ -549,13 +485,11 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'Спочатку заповніть: {parts}',
   'mindmate.home.memberDialogTitle': 'Виберіть викладачів-учасників',
-  'mindmate.home.memberDialogHint':
-    'Після вибору колег сформуйте навчальну та дослідницьку групу та запросіть їх взяти участь у цьому семінарі на кампусі.',
+  'mindmate.home.memberDialogHint': 'Після вибору колег сформуйте навчальну та дослідницьку групу та запросіть їх взяти участь у цьому семінарі на кампусі.',
   'mindmate.home.memberDialogConfirm': 'Сформувати навчально-науковий гурток',
   'mindmate.home.memberDialogEmpty': 'Немає колег, щоб запросити',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint':
-    'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'Додати до',
   'mindmate.home.groupInfo': 'Інформація про групу',
   'mindmate.taskPane.members': 'член',
@@ -566,8 +500,7 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'Пошук учасників',
   'mindmate.highlights.title': 'Суть групи',
-  'mindmate.highlights.hint':
-    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'Сутності групи ще немає',
   'mindmate.highlights.pin': 'Встановити як есенцію',
   'mindmate.highlights.added': 'Вже приєднався до групи essence',
@@ -577,8 +510,7 @@ export default {
   'mindmate.highlights.filterMine': 'Я поставив {n}',
   'mindmate.highlights.locate': 'Знайдіть місце чату',
   'mindmate.highlights.createdBy': 'Створено з · {name}',
-  'mindmate.highlights.removeHint':
-    'Лише власники груп і адміністратори навчання та дослідження можуть видаляти важливі повідомлення',
+  'mindmate.highlights.removeHint': 'Лише власники груп і адміністратори навчання та дослідження можуть видаляти важливі повідомлення',
   'mindmate.highlights.noticeSetOwn': 'Ваше повідомлення встановлено як пропоноване',
   'mindmate.highlights.noticeSetOther': 'Повідомлення {name} встановлено як повідомлення виділення',
   'mindmate.highlights.noticeCancelOwn': 'Ваше повідомлення про основні моменти скасовано.',
@@ -593,15 +525,13 @@ export default {
   'mindmate.home.renameSeminarSaved': 'Оновлено назву навчально-наукового об’єднання',
   'mindmate.home.renameSeminarFailed': 'Не вдалося оновити назву навчального семінару',
   'mindmate.home.inviteDialogTitle': 'Запрошуємо взяти участь у семінарі',
-  'mindmate.home.inviteDialogHint':
-    'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'Копіювати посилання запрошення',
   'mindmate.home.inviteCopyCode': 'Скопіюйте код запрошення',
   'mindmate.home.inviteCopied': 'Посилання на запрошення скопійовано',
   'mindmate.home.inviteCodeCopied': 'Код запрошення скопійовано',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint':
-    'Завантажте довідкові матеріали для цього семінару, щоб усі в кімнаті могли їх побачити.',
+  'mindmate.folder.hint': 'Завантажте довідкові матеріали для цього семінару, щоб усі в кімнаті могли їх побачити.',
   'mindmate.folder.upload': 'Завантажувати файли',
   'mindmate.folder.uploaded': 'Додано спільні ресурси',
   'mindmate.shelf.archive': 'Архів',
@@ -617,12 +547,9 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} видалив "{title}" з продукту',
   'mindmate.shelf.noticeRemovedResourceOwn': 'Ви видалили "{title}" з ресурсу',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} видалив "{title}" з ресурсу',
-  'mindmate.seminar.spectatorLead':
-    'Ви спостерігаєте і вчитеся. Ви можете переглядати обговорення, відкривати матеріали та зберігати чужі фотографії на власному полотні.',
-  'mindmate.seminar.spectatorLimit':
-    'Не можна говорити, відповідати, завантажувати, завантажувати, цитувати чи запрошувати.',
-  'mindmate.seminar.spectatorFiles':
-    'Його можна відкрити для перегляду, але не можна завантажити чи змінити.',
+  'mindmate.seminar.spectatorLead': 'Ви спостерігаєте і вчитеся. Ви можете переглядати обговорення, відкривати матеріали та зберігати чужі фотографії на власному полотні.',
+  'mindmate.seminar.spectatorLimit': 'Не можна говорити, відповідати, завантажувати, завантажувати, цитувати чи запрошувати.',
+  'mindmate.seminar.spectatorFiles': 'Його можна відкрити для перегляду, але не можна завантажити чи змінити.',
   'mindmate.highlights.export': 'частка',
   'mindmate.highlights.exportAll': 'Поділіться всім',
   'mindmate.highlights.exportPick': 'Виберіть поділитися',
@@ -661,12 +588,10 @@ export default {
   'mindmate.artifacts.diagramFallback': 'Графік MindGraph',
   'mindmate.docViewer.title': 'Попередній перегляд документа',
   'mindmate.docViewer.download': 'завантажити',
-  'mindmate.docViewer.unsupported':
-    'Цей формат файлу наразі не підтримує онлайн-попередній перегляд, завантажте та перегляньте його.',
+  'mindmate.docViewer.unsupported': 'Цей формат файлу наразі не підтримує онлайн-попередній перегляд, завантажте та перегляньте його.',
   'mindmate.docViewer.loadFailed': 'Неможливо відкрити файл',
   'mindmate.docViewer.converting': 'Перетворення документа для читання...',
-  'mindmate.docViewer.convertFailed':
-    'Не вдалося конвертувати документ, спробуйте пізніше або завантажте та перегляньте',
+  'mindmate.docViewer.convertFailed': 'Не вдалося конвертувати документ, спробуйте пізніше або завантажте та перегляньте',
   'mindmate.docViewer.cite': 'Цитата',
   'mindmate.docViewer.cited': 'Поле введення додано та буде додано під час надсилання.',
   'mindmate.docViewer.fullscreen': 'повний екран',
@@ -678,17 +603,14 @@ export default {
   'mindmate.folder.pin': 'шпилькою до верху',
   'mindmate.folder.unpin': 'Відкріпити',
   'mindmate.folder.delete': 'видалити',
-  'mindmate.folder.deleteConfirm':
-    'Ви впевнені, що хочете видалити "{name}"? Його неможливо відновити після видалення.',
+  'mindmate.folder.deleteConfirm': 'Ви впевнені, що хочете видалити "{name}"? Його неможливо відновити після видалення.',
   'mindmate.composer.more': 'більше',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint':
-    'Введіть інструкції для створення інтелектуальної карти, наприклад: порівняйте з подвійною бульбашковою діаграмою...',
+  'mindmate.composer.mindgraphHint': 'Введіть інструкції для створення інтелектуальної карти, наприклад: порівняйте з подвійною бульбашковою діаграмою...',
   'mindmate.composer.mindmateTagHint': 'Наступне повідомлення буде надіслано на MindMate',
-  'mindmate.composer.voice': "запис інтерв'ю",
+  'mindmate.composer.voice': 'запис інтерв\'ю',
   'mindmate.composer.voiceMessage': 'Утримуйте, щоб говорити',
-  'mindmate.composer.voiceHoldSend':
-    'Відпустіть, щоб надіслати, проведіть пальцем угору, щоб скасувати',
+  'mindmate.composer.voiceHoldSend': 'Відпустіть, щоб надіслати, проведіть пальцем угору, щоб скасувати',
   'mindmate.composer.voiceHoldCancel': 'Підніміть палець, щоб скасувати надсилання',
   'mindmate.composer.voiceSend': 'Надіслати голос',
   'mindmate.composer.voiceCancel': 'Скасувати запис',
@@ -697,11 +619,10 @@ export default {
   'mindmate.composer.voiceFailed': 'Неможливо використовувати мікрофон',
   'mindmate.faceChat.title': 'Записуйте офлайн навчання та дослідження віч-на-віч',
   'mindmate.faceChat.subtitle': 'Визначте колег, які виступають, і поділіться записами інтерв’ю',
-  'mindmate.faceChat.scenes':
-    'Підходить для зборів навчальних і дослідницьких груп, семінарів з підготовки до уроків, а також для прослуховування й оцінювання лекцій',
+  'mindmate.faceChat.scenes': 'Підходить для зборів навчальних і дослідницьких груп, семінарів з підготовки до уроків, а також для прослуховування й оцінювання лекцій',
   'mindmate.faceChat.start': 'Почніть запис',
   'mindmate.faceChat.generate': 'Створити резюме',
-  'mindmate.faceChat.saveFailed': "Не вдалося зберегти історію інтерв'ю",
+  'mindmate.faceChat.saveFailed': 'Не вдалося зберегти історію інтерв\'ю',
   'mindmate.faceChat.empty': 'Остаточної заяви ще немає',
   'mindmate.faceChat.summaryTitle': 'Підсумок співбесіди',
   'mindmate.faceChat.notesTitle': 'Запис співбесіди',
@@ -793,17 +714,14 @@ export default {
   'mindmate.summary.collapse': 'закрити',
   'mindmate.summary.share': 'Поділитися як зображення',
   'mindmate.summary.kept': 'Вже залишив на цій машині',
-  'mindmate.summary.editHint':
-    'Кожен стовпець можна змінити після генерації. У виданих протоколах порожні графи не будуть.',
+  'mindmate.summary.editHint': 'Кожен стовпець можна змінити після генерації. У виданих протоколах порожні графи не будуть.',
   'mindmate.summary.pickHint': 'Виберіть діапазон повідомлень для включення до протоколу',
   'mindmate.summary.allHint': 'Узагальніть усі повідомлення в цій бесіді',
-  'mindmate.summary.sinceHint':
-    'Тільки сукупні нові повідомлення з моменту опублікування останньої хвилини',
+  'mindmate.summary.sinceHint': 'Тільки сукупні нові повідомлення з моменту опублікування останньої хвилини',
   'mindmate.summary.highlightsHint': 'Лише зведені повідомлення, позначені як важливі',
   'mindmate.summary.partHint': 'Вручну виберіть повідомлення, які потрібно включити',
   'mindmate.summary.previewTitle': 'Попередній перегляд хвилин',
-  'mindmate.summary.previewHint':
-    'Кожен стовпець можна клацнути, щоб відредагувати, а потім вибрати місце призначення після внесення змін.',
+  'mindmate.summary.previewHint': 'Кожен стовпець можна клацнути, щоб відредагувати, а потім вибрати місце призначення після внесення змін.',
   'mindmate.summary.covered': 'Час покриття',
   'mindmate.summary.range': 'сфера застосування',
   'mindmate.summary.edit': 'редагувати',
@@ -826,15 +744,12 @@ export default {
   'mindmate.summary.host': 'господар',
   'mindmate.summary.shareShort': 'частка',
   'mindmate.summary.export': 'Експорт',
-  'mindmate.summary.prompt':
-    'Будь ласка, напишіть короткий виклад розмови на основі наведених нижче нотаток обговорення, включаючи висновки, розбіжності та завдання. Виводиться лише підсумковий текст.',
+  'mindmate.summary.prompt': 'Будь ласка, напишіть короткий виклад розмови на основі наведених нижче нотаток обговорення, включаючи висновки, розбіжності та завдання. Виводиться лише підсумковий текст.',
   'mindmate.composer.summary': 'Підсумок розмови',
   'mindmate.composer.mindgraphPrompt': 'Будь ласка, організуйте це обговорення у розумову карту.',
-  'mindmate.composer.summaryPrompt':
-    'Будь ласка, підсумуйте результати дослідження: висновки, відмінності та завдання.',
+  'mindmate.composer.summaryPrompt': 'Будь ласка, підсумуйте результати дослідження: висновки, відмінності та завдання.',
   'mindmate.composer.trace': 'Аналіз слідів співпраці',
-  'mindmate.composer.tracePrompt':
-    'Будь ласка, проведіть спільний аналіз трасування на основі поточного обговорення: позначте, чим поділилися всі, де є розбіжності, розуміння, яке було створено разом, і проблеми, які ще не вирішено.',
+  'mindmate.composer.tracePrompt': 'Будь ласка, проведіть спільний аналіз трасування на основі поточного обговорення: позначте, чим поділилися всі, де є розбіжності, розуміння, яке було створено разом, і проблеми, які ще не вирішено.',
   'mindmate.composer.agents': 'агент',
   'mindmate.composer.plugins': 'плагін',
   'mindmate.group.membersAdded': 'Запрошуємо взяти участь у семінарі',
@@ -860,8 +775,7 @@ export default {
   'nodePalette.generatingIdeas': 'Генерація ідей…',
   'nodePalette.generatingProgress': 'Генерація… отримано {count}',
   'nodePalette.helpDimension': 'Оберіть рівно 1 вимір, потім натисніть Далі.',
-  'nodePalette.helpFinish':
-    'Натисніть, щоб обрати вузли, потім Завершити для додавання на діаграму.',
+  'nodePalette.helpFinish': 'Натисніть, щоб обрати вузли, потім Завершити для додавання на діаграму.',
   'nodePalette.helpNext': 'Оберіть вузли, потім натисніть Далі для генерації вузлів другого етапу.',
   'nodePalette.history.replaceAddNodes': 'Замінити/додати вузли',
   'nodePalette.loadMore': 'Завантажити більше',

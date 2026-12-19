@@ -965,6 +965,12 @@ export default {
   'admin.expertSchoolBindingEmpty': '暫無專家帳號',
   'admin.expertSchoolBindingLoadError': '無法載入專家列表',
   'admin.schoolModal.tabGeneral': '其他設置',
+  'admin.schoolDomainLabel': '學校域名',
+  'admin.schoolDomainHint':
+    '填寫前綴即可，例如 yannan。保存後自動創建 yannan.mindspringedu.com，並指向當前生產站點。www、mg、dify 等系統名稱不能使用。',
+  'admin.schoolDomainPlaceholder': 'yannan',
+  'admin.schoolDomainPreview': 'https://{host}',
+  'admin.schoolDomainEmpty': '未設置學校域名。教師仍可從 www.mindspringedu.com 登錄。',
   'admin.schoolModal.tabMindmate': 'MindMate鑑權',
   'admin.schoolVersionLabel': '學校版本',
   'admin.extraMemberSeatsLabel': '額外名額',

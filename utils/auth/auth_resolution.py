@@ -30,7 +30,6 @@ except ImportError:
     redis_user_cache = None
     get_session_manager = None
 
-from utils.auth.config import AUTH_MODE
 from utils.auth.mg_client import bind_mg_client_for_web
 from utils.auth.org_subscription import enforce_org_accessible_or_raise
 from utils.auth.tokens import decode_access_token
@@ -71,10 +70,8 @@ async def raise_if_org_locked_or_expired_async(
 async def resolve_authenticated_user_optional(request: Request) -> Optional[User]:
     """
     Return User when Bearer/cookie token is a valid JWT session or mgat_ pair.
-    Returns None when unauthenticated, invalid, or enterprise mode (no JWT layer).
+    Returns None when unauthenticated or invalid.
     """
-    if AUTH_MODE == "enterprise":
-        return None
     token = extract_bearer_token(request)
     if not token:
         return None

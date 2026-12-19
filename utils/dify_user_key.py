@@ -12,8 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.domain.auth import User
 from repositories.dingtalk_staff_link_repo import DingtalkStaffLinkRepository
-from utils.auth import AUTH_MODE
-from utils.dify_mindmate_user_id import BAYI_MG_USER_PREFIX, mindmate_dify_user_prefix
+from utils.dify_mindmate_user_id import mindmate_dify_user_prefix
 
 logger = logging.getLogger(__name__)
 
@@ -38,11 +37,8 @@ def parse_mindbot_dify_key(raw: str) -> tuple[Optional[int], Optional[str]]:
 
 
 def _accepted_mg_user_prefixes() -> set[str]:
-    """Prefixes this install may resolve. Bayi also owns ``bayi``."""
-    install = mindmate_dify_user_prefix()
-    if AUTH_MODE == "bayi":
-        return {install, BAYI_MG_USER_PREFIX}
-    return {install}
+    """Prefixes this install may resolve."""
+    return {mindmate_dify_user_prefix()}
 
 
 def parse_mg_user_id(raw: str) -> Optional[int]:
@@ -93,21 +89,20 @@ async def resolve_user_and_org_from_dify_key(
     if mg_uid is not None:
         return await _lookup_user_id_and_org(db, mg_uid)
 
-    if AUTH_MODE == "bayi":
-        try:
-            uuid_text = str(UUID(key))
-        except ValueError:
-            uuid_text = None
-        if uuid_text:
-            stmt = select(User.id, User.organization_id).where(func.lower(User.phone) == uuid_text).limit(2)
-            rows = (await db.execute(stmt)).all()
-            if len(rows) == 1:
-                uid, org_raw = rows[0]
-                org_id = int(org_raw) if org_raw is not None else None
-                return int(uid), org_id
-            if len(rows) > 1:
-                logger.warning("Bayi Dify user key matched more than one account")
-                return None, None
+    try:
+        uuid_text = str(UUID(key))
+    except ValueError:
+        uuid_text = None
+    if uuid_text:
+        stmt = select(User.id, User.organization_id).where(func.lower(User.phone) == uuid_text).limit(2)
+        rows = (await db.execute(stmt)).all()
+        if len(rows) == 1:
+            uid, org_raw = rows[0]
+            org_id = int(org_raw) if org_raw is not None else None
+            return int(uid), org_id
+        if len(rows) > 1:
+            logger.warning("Bayi Dify user key matched more than one account")
+            return None, None
 
     org_id, staff_id = parse_mindbot_dify_key(key)
     if org_id is not None and staff_id:

@@ -33,8 +33,7 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'Horizontální',
   'canvas.exportOptions.layoutPortrait': 'portrét',
   'canvas.worksheetText.cancel': 'Zrušit',
-  'canvas.worksheetText.defaultInstruction':
-    'Přidejte odpovídající obsah do prázdného prostoru, abyste zlepšili celkovou strukturu diagramu.',
+  'canvas.worksheetText.defaultInstruction': 'Přidejte odpovídající obsah do prázdného prostoru, abyste zlepšili celkovou strukturu diagramu.',
   'canvas.worksheetText.dragDiagramHint': 'Tažením upravte polohu · Přetažením rohů přiblížíte',
   'canvas.worksheetText.alignGroup': 'Zarovnání ikon',
   'canvas.worksheetText.alignLeft': 'zarovnáno doleva',
@@ -43,10 +42,8 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Zobrazte QR kód v pravém dolním rohu studijního listu',
   'canvas.worksheetText.sheetQrFailed': 'Generování QR kódu se nezdařilo, zkuste to prosím znovu',
   'canvas.worksheetText.classPersonal': 'Personalizace třídy',
-  'canvas.worksheetText.classPersonalHint':
-    'Export podle velikosti třídy, jedna stránka na osobu, QR kód se sériovým číslem',
-  'canvas.worksheetText.classPersonalFailed':
-    'Nelze vygenerovat studijní list třídy, zkuste to prosím znovu',
+  'canvas.worksheetText.classPersonalHint': 'Export podle velikosti třídy, jedna stránka na osobu, QR kód se sériovým číslem',
+  'canvas.worksheetText.classPersonalFailed': 'Nelze vygenerovat studijní list třídy, zkuste to prosím znovu',
   'canvas.worksheetText.classPersonalEmpty': 'V této třídě zatím nejsou žádní studenti',
   'canvas.worksheetText.classPersonalNone': 'Zatím nejsou k dispozici žádné třídy pro export',
   'canvas.worksheetText.centerDiagram': 'centrum',
@@ -60,21 +57,17 @@ export default {
   'canvas.worksheetText.hide': 'skrýt',
   'canvas.worksheetText.instructionLabel': 'Popisný text',
   'canvas.worksheetText.instructionPrefix': 'Vyžadovat:',
-  'canvas.worksheetText.modalHint':
-    'Export PDF je snadný pro tisk; při exportu dokumentu lze upravit pole, jako je název, a ikona zůstane jako obrázek.',
-  'canvas.worksheetText.headerCaptureFailed':
-    'Generování záhlaví studijního listu se nezdařilo a bylo exportováno PDF bez záhlaví.',
+  'canvas.worksheetText.modalHint': 'Export PDF je snadný pro tisk; při exportu dokumentu lze upravit pole, jako je název, a ikona zůstane jako obrázek.',
+  'canvas.worksheetText.headerCaptureFailed': 'Generování záhlaví studijního listu se nezdařilo a bylo exportováno PDF bez záhlaví.',
   'canvas.worksheetText.modalTitle': 'Export do DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'Studujte jeden režim',
   'canvas.worksheetText.learningSheetModeOn': 'zapnout',
   'canvas.worksheetText.learningSheetModeOff': 'uzavření',
   'canvas.worksheetText.learningSheetPanelTitle': 'Studujte jednu hlavičku',
-  'canvas.worksheetText.learningSheetPanelHint':
-    'Následující možnosti jsou dostupné pouze v režimu studijního listu a zobrazí se nad ikonou.',
+  'canvas.worksheetText.learningSheetPanelHint': 'Následující možnosti jsou dostupné pouze v režimu studijního listu a zobrazí se nad ikonou.',
   'canvas.worksheetText.exportSettings': 'Možnosti exportu',
   'canvas.worksheetText.previewDiagram': 'Ilustrace',
-  'canvas.worksheetText.previewEmpty':
-    'Po zapnutí pole si můžete prohlédnout záhlaví studijního listu.',
+  'canvas.worksheetText.previewEmpty': 'Po zapnutí pole si můžete prohlédnout záhlaví studijního listu.',
   'canvas.worksheetText.previewFailed': 'Nelze vygenerovat grafický náhled.',
   'canvas.worksheetText.previewLabel': 'Náhled',
   'canvas.worksheetText.previewLoading': 'Snímání ikony…',
@@ -106,26 +99,17 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Kontrast nahoru a dolů',
   'canvas.worksheetText.compareSourceCurrent': 'aktuální plátno',
   'canvas.worksheetText.compareSnapshotOption': 'Verze {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint':
-    'Můžete vybrat aktuální plátno; pokud existuje více výsledků modelu nebo historických verzí, zobrazí se také v seznamu.',
-  'canvas.worksheetText.compareCaptureFailed':
-    'Export porovnání dvou obrázků se nezdařil, zkuste to znovu později.',
+  'canvas.worksheetText.compareSourcesHint': 'Můžete vybrat aktuální plátno; pokud existuje více výsledků modelu nebo historických verzí, zobrazí se také v seznamu.',
+  'canvas.worksheetText.compareCaptureFailed': 'Export porovnání dvou obrázků se nezdařil, zkuste to znovu později.',
   'canvas.worksheetText.compareNeedTwo': 'Vyberte zdroj ikon pro každou stranu.',
-  'canvas.import.invalidFile':
-    'Neplatný soubor diagramu. Vyberte MindGraph .mg, .cmap, .xmind, .mm nebo .emmx.',
+  'canvas.import.invalidFile': 'Neplatný soubor diagramu. Vyberte MindGraph .mg, .cmap, .xmind, .mm nebo .emmx.',
   'canvas.import.parseError': 'Soubor obrázku nelze analyzovat, zkuste to prosím znovu',
-  'canvas.import.cmapHeuristicSemantics':
-    'Tento soubor CmapTools používá regresi textové sekvence k odvození vztahu připojení. Ověřte to prosím podle původního obrázku na plátně.',
-  'canvas.import.cmapConnectionFallback':
-    'Sémantické vztahy jsou obnoveny spíše na základě grafových spojení IHMC než na propozičních objektech.',
-  'canvas.import.cmapEmptyLayout':
-    'Souřadnice uzlů nebyly obnoveny a rozložení bylo znovu automaticky vygenerováno.',
-  'canvas.import.cmapLayoutLabelCollision':
-    'Duplicitní značky konceptu sdílejí kotvy rozvržení a některé pozice importu mohou být nepřesné.',
-  'canvas.import.cmapLayoutFailed':
-    'Při analýze rozvržení došlo k výjimce a souřadnice byly místo toho vygenerovány automaticky.',
-  'canvas.reset.confirmBody':
-    'Opravdu chcete provést reset? Aktuální reprezentace, paleta uzlů a vše ostatní budou ztraceny a nelze je obnovit.',
+  'canvas.import.cmapHeuristicSemantics': 'Tento soubor CmapTools používá regresi textové sekvence k odvození vztahu připojení. Ověřte to prosím podle původního obrázku na plátně.',
+  'canvas.import.cmapConnectionFallback': 'Sémantické vztahy jsou obnoveny spíše na základě grafových spojení IHMC než na propozičních objektech.',
+  'canvas.import.cmapEmptyLayout': 'Souřadnice uzlů nebyly obnoveny a rozložení bylo znovu automaticky vygenerováno.',
+  'canvas.import.cmapLayoutLabelCollision': 'Duplicitní značky konceptu sdílejí kotvy rozvržení a některé pozice importu mohou být nepřesné.',
+  'canvas.import.cmapLayoutFailed': 'Při analýze rozvržení došlo k výjimce a souřadnice byly místo toho vygenerovány automaticky.',
+  'canvas.reset.confirmBody': 'Opravdu chcete provést reset? Aktuální reprezentace, paleta uzlů a vše ostatní budou ztraceny a nelze je obnovit.',
   'canvas.reset.confirmButton': 'resetovat',
   'canvas.reset.confirmTitle': 'Obnovit výchozí šablonu',
   'canvas.reset.warnSelectType': 'Nelze resetovat: Nejprve vyberte typ ikony',
@@ -135,19 +119,15 @@ export default {
   'canvas.shortcutGuide.addChild': 'Přidat podřízený uzel',
   'canvas.shortcutGuide.addChildDesc': 'Rychle přidejte podřízené uzly k aktuálně vybranému uzlu.',
   'canvas.shortcutGuide.addSibling': 'Přidat sourozenecký uzel',
-  'canvas.shortcutGuide.addSiblingDesc':
-    'Rychle vložte sourozenecké uzly pro aktuálně vybraný uzel.',
+  'canvas.shortcutGuide.addSiblingDesc': 'Rychle vložte sourozenecké uzly pro aktuálně vybraný uzel.',
   'canvas.shortcutGuide.editText': 'Upravit text',
-  'canvas.shortcutGuide.editTextDesc':
-    'Přímo vyvolejte vstupní pole na místě a upravte text, stiskněte Enter nebo ztratíte zaměření, abyste automaticky uložili a okamžitě vypočítali novou velikost.',
+  'canvas.shortcutGuide.editTextDesc': 'Přímo vyvolejte vstupní pole na místě a upravte text, stiskněte Enter nebo ztratíte zaměření, abyste automaticky uložili a okamžitě vypočítali novou velikost.',
   'canvas.shortcutGuide.doubleClick': 'Poklepáním upravte text',
   'canvas.shortcutGuide.deleteNode': 'Smazat uzel',
-  'canvas.shortcutGuide.deleteNodeDesc':
-    'Rychle odstraňte vybraný uzel a jeho podvětve (kořenový uzel je chráněn proti náhodnému smazání).',
+  'canvas.shortcutGuide.deleteNodeDesc': 'Rychle odstraňte vybraný uzel a jeho podvětve (kořenový uzel je chráněn proti náhodnému smazání).',
   'canvas.shortcutGuide.arrowNav': 'Navigace pomocí šipek',
   'canvas.shortcutGuide.selectNav': 'Vyberte navigaci',
-  'canvas.shortcutGuide.arrowNavDesc':
-    'Přední stroj pro výpočet euklidovské geometrie v oboru. Bez ohledu na režim sázení budou klávesy se šipkami automaticky přeskakovat a vybrat nejbližší nejlepší uzel na základě skutečných fyzických dvourozměrných souřadnic uzlu na plátně, což přináší bezproblémový pocit jako při ovládání nativního softwaru na ploše.',
+  'canvas.shortcutGuide.arrowNavDesc': 'Přední stroj pro výpočet euklidovské geometrie v oboru. Bez ohledu na režim sázení budou klávesy se šipkami automaticky přeskakovat a vybrat nejbližší nejlepší uzel na základě skutečných fyzických dvourozměrných souřadnic uzlu na plátně, což přináší bezproblémový pocit jako při ovládání nativního softwaru na ploše.',
   'canvas.shortcutGuide.cancel': 'Zrušte zaškrtnutí/upravit',
   'canvas.shortcutGuide.cancelDesc': 'Zrušte zaškrtnutí nebo upravte jedním kliknutím.',
   'canvas.shortcutGuide.undo': 'Vrátit změny zpět',
@@ -205,23 +185,62 @@ export default {
   'canvas.toolbar.addSiblingNode': 'peer uzel',
   'canvas.toolbar.cannotAddSibling': 'Nelze přidat sourozenecký uzel',
   'canvas.toolbar.export': 'Vývozní',
+  'canvas.share.button': 'Share',
+  'canvas.share.ribbon': 'Collaborate',
+  'canvas.share.linkPermission': 'Link permission',
+  'canvas.share.copyLink': 'Copy link',
+  'canvas.share.copied': 'Link copied',
+  'canvas.share.copyFailed': 'Could not copy the link',
+  'canvas.share.qr': 'QR code',
+  'canvas.share.email': 'Email',
+  'canvas.share.emailTo': 'Recipient email',
+  'canvas.share.emailPlaceholder': 'Enter their email',
+  'canvas.share.emailSend': 'Send email',
+  'canvas.share.emailSent': 'Email sent',
+  'canvas.share.emailFailed': 'Could not send the email',
+  'canvas.share.emailInvalid': 'Enter a valid email',
+  'canvas.share.emailNotConfigured': 'Email is not configured',
+  'canvas.share.emailSelf': 'You cannot email the share link to yourself',
+  'canvas.share.emailRateLimited': 'Too many emails. Try again shortly',
+  'canvas.share.owner': 'Diagram owner',
+  'canvas.share.canEdit': 'Can edit',
+  'canvas.share.canView': 'Can view',
+  'canvas.share.search': 'Search colleagues',
+  'canvas.share.send': 'Send',
+  'canvas.share.sent': 'Sent',
+  'canvas.share.loadFailed': 'Could not open the share panel',
+  'canvas.share.saveFailed': 'Could not save share settings',
+  'canvas.share.needSave': 'Save this diagram first',
+  'canvas.share.needLogin': 'Sign in to share',
+  'canvas.share.ownerOnly': 'Only the owner can manage sharing',
+  'canvas.share.offline': 'Sharing is unavailable offline',
+  'canvas.share.opening': 'Opening the shared diagram…',
+  'canvas.share.openForbidden': 'This link is limited to specified people',
+  'canvas.share.openMissing': 'This share link is invalid or expired',
+  'canvas.share.loading': 'Loading share settings',
+  'canvas.share.scanHint': 'Scan to open this link',
+  'canvas.share.emptyCandidates': 'No colleagues to add',
+  'canvas.share.remove': 'Remove',
+  'canvas.share.removed': 'Removed',
+  'canvas.share.collabToggle': 'View or edit with others',
+  'canvas.share.audience.org': 'People in this school',
+  'canvas.share.audience.anyone': 'Anyone with the link',
+  'canvas.share.managePeople': 'Manage collaborators',
+  'canvas.share.sendFile': 'Send file',
+  'canvas.share.sendFileDocx': '(.docx)',
+  'canvas.share.sendFileMg': '(.mg)',
   'canvas.toolbar.import': 'importovat',
   'canvas.toolbar.importMg': 'Importujte soubor diagramu',
   'canvas.toolbar.importHanddrawn': 'Obrázky/ruční kresby',
   'canvas.toolbar.importHanddrawnInvalidType': 'Vyberte obrázek JPG, PNG nebo WebP',
   'canvas.toolbar.importHanddrawnTooLarge': 'Obrázek je příliš velký, maximálně 10 MB',
   'canvas.toolbar.importHanddrawnProgress': 'Rozpoznávání ručních kreseb...',
-  'canvas.toolbar.importHanddrawnSuccess':
-    'Identifikováno a rekonstruováno do upravitelné myšlenkové mapy',
-  'canvas.toolbar.importHanddrawnNotDetected':
-    'Ručně kreslená myšlenková mapa nebyla rozpoznána, změňte ji prosím na obrázek s jasnější strukturou.',
-  'canvas.toolbar.importHanddrawnFailed':
-    'Rozpoznání ruční kresby se nezdařilo, zkuste to prosím znovu',
-  'canvas.toolbar.importHanddrawnApiUnauthorized':
-    'Ověření modelu vidění se nezdařilo: Zkontrolujte, zda je QWEN_API_KEY v .env platným klíčem DashScope',
+  'canvas.toolbar.importHanddrawnSuccess': 'Identifikováno a rekonstruováno do upravitelné myšlenkové mapy',
+  'canvas.toolbar.importHanddrawnNotDetected': 'Ručně kreslená myšlenková mapa nebyla rozpoznána, změňte ji prosím na obrázek s jasnější strukturou.',
+  'canvas.toolbar.importHanddrawnFailed': 'Rozpoznání ruční kresby se nezdařilo, zkuste to prosím znovu',
+  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Ověření modelu vidění se nezdařilo: Zkontrolujte, zda je QWEN_API_KEY v .env platným klíčem DashScope',
   'canvas.toolbar.importHanddrawnManualTitle': 'Ruční potvrzení',
-  'canvas.toolbar.importHanddrawnManualHint':
-    'Potvrďte rozpoznaný typ ikony a text uzlu a poté jej importujte na plátno.',
+  'canvas.toolbar.importHanddrawnManualHint': 'Potvrďte rozpoznaný typ ikony a text uzlu a poté jej importujte na plátno.',
   'canvas.toolbar.importHanddrawnManualType': 'Typ ilustrace',
   'canvas.toolbar.importHanddrawnManualImport': 'Import plátna',
   'canvas.toolbar.importHanddrawnManualCancel': 'Zrušit',
@@ -241,8 +260,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'důvod',
   'canvas.toolbar.importHanddrawnFieldEffects': 'výsledek',
   'canvas.toolbar.importHanddrawnFieldOutline': 'větev',
-  'canvas.toolbar.importHanddrawnOutlineHint':
-    'Na každém řádku je jeden uzel a první dvě mezery na řádku představují další úroveň.',
+  'canvas.toolbar.importHanddrawnOutlineHint': 'Na každém řádku je jeden uzel a první dvě mezery na řádku představují další úroveň.',
   'canvas.toolbar.importHanddrawnFieldStep': 'krok',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'dílčí krok',
   'canvas.toolbar.importHanddrawnAddStep': 'Přidejte kroky',
@@ -251,8 +269,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'analogický pár',
   'canvas.toolbar.importHanddrawnPairsHint': 'Každý řádek je napsán "levý | pravý".',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'vztah',
-  'canvas.toolbar.importHanddrawnRelationshipsHint':
-    'Každý řádek je zapsán jako "počáteční bod | vztah | koncový bod".',
+  'canvas.toolbar.importHanddrawnRelationshipsHint': 'Každý řádek je zapsán jako "počáteční bod | vztah | koncový bod".',
   'canvas.toolbar.importSuccess': 'Ikona byla úspěšně importována',
   'canvas.toolbar.flowStructureApplied': 'Režim struktury přepnut',
   'canvas.toolbar.flowStructureVertical': 'vertikální rozložení',
@@ -288,20 +305,15 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'Fialová',
   'canvas.toolbar.mindMapThemeRainbow': 'duhová větev',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'klasický',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
-    'Střed pravého úhlu · Zaoblený roh úroveň 1 · Úroveň podtržení 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'Střed pravého úhlu · Zaoblený roh úroveň 1 · Úroveň podtržení 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'pravý úhel',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
-    'Středový pravý úhel · Pravý úhel Úroveň 1 · Pravý úhel Úroveň 2',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Středový pravý úhel · Pravý úhel Úroveň 1 · Pravý úhel Úroveň 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'bublina',
-  'canvas.toolbar.mindMapDiagramStyleBubbleDesc':
-    'Střed bubliny · Úroveň bubliny 1 · Úroveň podtržení 2',
+  'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Střed bubliny · Úroveň bubliny 1 · Úroveň podtržení 2',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'Zdůraznit',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
-    'Střed pravého úhlu · Úroveň podtržení 1 · Úroveň podtržení 2',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'Střed pravého úhlu · Úroveň podtržení 1 · Úroveň podtržení 2',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'Jemně zaoblené rohy',
-  'canvas.toolbar.mindMapDiagramStyleSoftDesc':
-    'Střed zaoblení · Úroveň elipsy 1 · Úroveň podtržení 3',
+  'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'Střed zaoblení · Úroveň elipsy 1 · Úroveň podtržení 3',
   'canvas.toolbar.mindMapThemeMorandi': 'Elegantní Morandi',
   'canvas.toolbar.mindMapThemeNordicBlue': 'Klasická severská modrá',
   'canvas.toolbar.mindMapThemeObsidianDark': 'Geek Dark',
@@ -337,19 +349,14 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI generované',
   'canvas.toolbar.aiGenerateTooltip': 'Generováno na základě ústředního motivu',
   'canvas.toolbar.personalKnowledge': 'osobní znalostní báze',
-  'canvas.toolbar.personalKnowledgeTooltip':
-    'Vyberte složku osobní znalostní báze pro tento diagram. Nové ikony se ve výchozím nastavení nepoužívají.',
-  'canvas.knowledge.emptyIgnored':
-    'Prázdné složky nebo soubory, které ještě nebyly zpracovány, se generování nezúčastní.',
+  'canvas.toolbar.personalKnowledgeTooltip': 'Vyberte složku osobní znalostní báze pro tento diagram. Nové ikony se ve výchozím nastavení nepoužívají.',
+  'canvas.knowledge.emptyIgnored': 'Prázdné složky nebo soubory, které ještě nebyly zpracovány, se generování nezúčastní.',
   'canvas.toolbar.aiGenerating': 'Generování…',
   'canvas.toolbar.professionalContent.label': 'Profesionální obsah',
-  'canvas.toolbar.professionalContent.tooltip':
-    'Vyberte obtížnost publika pro obsah generovaný umělou inteligencí',
-  'canvas.toolbar.professionalContent.panelTitle':
-    'Požadovaná profesionalita obsahu generovaného umělou inteligencí',
+  'canvas.toolbar.professionalContent.tooltip': 'Vyberte obtížnost publika pro obsah generovaný umělou inteligencí',
+  'canvas.toolbar.professionalContent.panelTitle': 'Požadovaná profesionalita obsahu generovaného umělou inteligencí',
   'canvas.toolbar.professionalContent.guideTitle': 'Nejprve vyberte obtížnost publika',
-  'canvas.toolbar.professionalContent.guideBody':
-    'Kliknutím sem vyberte scénu nebo scénu a obsah, jako je generování umělé inteligence, změny dialogů atd., bude uspořádán podle obtížnosti. Po výběru tlačítko obdrží označení akademického stupně.',
+  'canvas.toolbar.professionalContent.guideBody': 'Kliknutím sem vyberte scénu nebo scénu a obsah, jako je generování umělé inteligence, změny dialogů atd., bude uspořádán podle obtížnosti. Po výběru tlačítko obdrží označení akademického stupně.',
   'canvas.toolbar.professionalContent.guideAction': 'vybrat si',
   'canvas.toolbar.professionalContent.guideDismiss': 'věděl',
   'canvas.toolbar.professionalContent.level.general.title': 'Univerzální',
@@ -366,17 +373,12 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'Praktické scénáře',
   'canvas.toolbar.professionalContent.level.expert.title': 'expert',
   'canvas.toolbar.professionalContent.level.expert.description': 'Hluboce rafinované',
-  'canvas.toolbar.professionalContent.notify.preference':
-    'Následný obsah generovaný umělou inteligencí bude více v souladu s úrovní povědomí publika „{level}“',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
-    'Následný obsah generovaný umělou inteligencí bude v „univerzálním“ stylu bez dalších omezení obtížnosti.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated':
-    'Aktuální obsah má obtížnost "{current}"; v budoucnu stisknu "{next}", abych vám pomohl s jeho generováním.',
-  'canvas.toolbar.professionalContent.audienceLine':
-    'Aktuální publikum: {level} (odspodu [Profesionální obsah])',
+  'canvas.toolbar.professionalContent.notify.preference': 'Následný obsah generovaný umělou inteligencí bude více v souladu s úrovní povědomí publika „{level}“',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'Následný obsah generovaný umělou inteligencí bude v „univerzálním“ stylu bez dalších omezení obtížnosti.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated': 'Aktuální obsah má obtížnost "{current}"; v budoucnu stisknu "{next}", abych vám pomohl s jeho generováním.',
+  'canvas.toolbar.professionalContent.audienceLine': 'Aktuální publikum: {level} (odspodu [Profesionální obsah])',
   'canvas.toolbar.educationStage': 'akademické fázi',
-  'canvas.toolbar.educationStageTooltip':
-    'Výběrem akademické fáze ovlivníte hloubku obsahu generovaného umělou inteligencí.',
+  'canvas.toolbar.educationStageTooltip': 'Výběrem akademické fáze ovlivníte hloubku obsahu generovaného umělou inteligencí.',
   'canvas.toolbar.educationStageClear': 'Univerzální',
   'canvas.toolbar.educationStagePrimary': 'základní škola',
   'canvas.toolbar.educationStageMiddle': 'nižší střední škola',
@@ -402,15 +404,12 @@ export default {
   'canvas.toolbar.cannotDeleteTopicGeneric': 'Nelze smazat tématický uzel',
   'canvas.toolbar.keepOneDifference': 'Zachovejte alespoň jeden rozdíl',
   'canvas.toolbar.keepOneSimilarity': 'Zachovejte alespoň jednu podobnost',
-  'canvas.toolbar.keepOneSimilarityAndDifference':
-    'Zachovejte alespoň jednu podobnost a jeden rozdíl',
+  'canvas.toolbar.keepOneSimilarityAndDifference': 'Zachovejte alespoň jednu podobnost a jeden rozdíl',
   'canvas.toolbar.cannotGenerate': 'Nelze vygenerovat',
   'canvas.toolbar.causeAdded': 'Přidán uzel důvodu',
   'canvas.toolbar.childAdded': 'Dítě přidáno',
-  'canvas.toolbar.collabAiBlocked':
-    'V režimu spolupráce může generování umělé inteligence používat pouze vlastník ikony',
-  'canvas.toolbar.collabGuestFeatureBlocked':
-    'Tato funkce není dostupná, když se připojujete jako společný host.',
+  'canvas.toolbar.collabAiBlocked': 'V režimu spolupráce může generování umělé inteligence používat pouze vlastník ikony',
+  'canvas.toolbar.collabGuestFeatureBlocked': 'Tato funkce není dostupná, když se připojujete jako společný host.',
   'canvas.toolbar.colorLabel': 'barva',
   'canvas.toolbar.conceptGeneration': 'vytvářet koncepty',
   'canvas.toolbar.conceptMapModesDev': 'Funkce režimu koncepční mapy je ve vývoji',
@@ -431,13 +430,11 @@ export default {
   'canvas.toolbar.exit': 'přestat',
   'canvas.toolbar.exitFullscreen': 'Ukončete celou obrazovku',
   'canvas.toolbar.highlighter': 'zvýrazňovač pero',
-  'canvas.toolbar.highlighterTooltip':
-    'Aplikujte na plátno anotace a při ukončení ukázky je automaticky vymažte',
+  'canvas.toolbar.highlighterTooltip': 'Aplikujte na plátno anotace a při ukončení ukázky je automaticky vymažte',
   'canvas.toolbar.highlighterChooseColor': 'barva zvýrazňovače',
   'canvas.toolbar.highlighterPaletteAria': 'Vyberte barvu zvýrazňovače',
   'canvas.toolbar.insertEquation': 'Vložte vzorec',
-  'canvas.toolbar.insertEquationTooltip':
-    'Vložte vložený vzorec ($...$) na kurzor; pokud neprovádíte úpravy, přidejte k vybranému uzlu',
+  'canvas.toolbar.insertEquationTooltip': 'Vložte vložený vzorec ($...$) na kurzor; pokud neprovádíte úpravy, přidejte k vybranému uzlu',
   'canvas.toolbar.insertEquationSelectNode': 'Nejprve prosím vyberte uzel',
   'canvas.toolbar.insertEquationDialogTitle': 'Vložte vzorec',
   'canvas.toolbar.insertEquationLoading': 'Načítání editoru vzorců...',
@@ -471,7 +468,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'střed',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
+  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A = πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A = 1/2 bh',
@@ -492,7 +489,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Sinusová věta',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'kosinus (α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'Sinus (α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
+  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Dvojitý úhel',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Termín aritmetického pasu',
@@ -558,8 +555,7 @@ export default {
   'canvas.presentationTimer.exitTimer': 'přestat',
   'canvas.presentationTimer.startPresenting': 'zahájit řeč',
   'canvas.presentationTimer.closeHud': 'Zavřít časovač',
-  'canvas.cachedResult.notice':
-    'Uložte výsledky do mezipaměti a znovu použijte funkci k získání nových výsledků',
+  'canvas.cachedResult.notice': 'Uložte výsledky do mezipaměti a znovu použijte funkci k získání nových výsledků',
   'canvas.classroomRemote.ariaLabel': 'Učebna plovoucí nástroj',
   'canvas.classroomRemote.formatPainter': 'Malíř formátů',
   'canvas.classroomRemote.resetPosition': 'Poklepáním na záhlaví obnovíte polohu a velikost',
@@ -577,8 +573,7 @@ export default {
   'canvas.classroomRemote.topicsReset': 'Obnovit výchozí',
   'canvas.classroomRemote.topicsTitle': 'Přednastavená témata',
   'canvas.presentation.learningSheetConfirmTitle': 'Vstup na promítání?',
-  'canvas.presentation.learningSheetConfirmBody':
-    'Stále upravujete diagram knockout závorky. Vstupem do pořadu se ukončí editace s vyhloubením a obsah s vyhloubením zůstane zachován. Pokračovat?',
+  'canvas.presentation.learningSheetConfirmBody': 'Stále upravujete diagram knockout závorky. Vstupem do pořadu se ukončí editace s vyhloubením a obsah s vyhloubením zůstane zachován. Pokračovat?',
   'canvas.presentation.learningSheetConfirmProceed': 'Jdi se ukázat',
   'canvas.presentationContextMenu.laserPointer': 'laserové ukazovátko',
   'canvas.presentationContextMenu.spotlight': 'reflektor',
@@ -627,19 +622,16 @@ export default {
   'canvas.subgraphPreview.hint': 'Náhled podgrafu AI',
   'canvas.subgraphPreview.accept': 'přijetí',
   'canvas.subgraphPreview.discard': 'Zastaralé',
-  'canvas.subgraphPreview.previewReady':
-    'Podgraf byl vygenerován, přijměte ho nebo jej zlikvidujte',
+  'canvas.subgraphPreview.previewReady': 'Podgraf byl vygenerován, přijměte ho nebo jej zlikvidujte',
   'canvas.subgraphPreview.accepted': 'Podgraf AI byl přijat',
   'canvas.subgraphPreview.discarded': 'Zastaralý podgraf AI',
   'canvas.subgraphPreview.generationFailed': 'Generování podgrafu se nezdařilo',
   'canvas.subgraphPreview.emptyResult': 'AI nevrátila dostupné podřízené uzly',
   'canvas.subgraphPreview.mergeFailed': 'Nelze sloučit podgraf do aktuálního uzlu',
-  'canvas.subgraphPreview.enterNodeTextFirst':
-    'Nejprve prosím zadejte platný text předmětu pro uzel',
+  'canvas.subgraphPreview.enterNodeTextFirst': 'Nejprve prosím zadejte platný text předmětu pro uzel',
   'canvas.subgraphPreview.topicNodeNotSupported': 'Vyberte uzly větve pro generování podgrafů',
   'canvas.subgraphPreview.historyLabel': 'Inteligentní generování podgrafů',
-  'canvas.toolbar.formatBrushActivated':
-    'Styl byl zkopírován, jedním kliknutím na cílový uzel jej použijte. Dvojitým kliknutím na Format Painter jej použijete nepřetržitě (Esc nebo kliknutím na prázdné místo zrušíte)',
+  'canvas.toolbar.formatBrushActivated': 'Styl byl zkopírován, jedním kliknutím na cílový uzel jej použijte. Dvojitým kliknutím na Format Painter jej použijete nepřetržitě (Esc nebo kliknutím na prázdné místo zrušíte)',
   'canvas.toolbar.formatBrushApplied': 'Formát byl použit na uzly {count}',
   'canvas.toolbar.formatBrushApplyFailed': 'Na vybrané uzly nelze použít formátování',
   'canvas.toolbar.formatBrushCancelled': 'Formátování štětce zrušeno',
@@ -650,19 +642,15 @@ export default {
   'canvas.toolbar.layoutDirectionToggled': 'Směr rozvržení přepnut',
   'canvas.toolbar.learningSheetRestored': 'Studijní list byl obnoven',
   'canvas.toolbar.moreAppConceptMapModes': 'koncept mapy vzor',
-  'canvas.toolbar.moreAppConceptMapModesDesc':
-    'V současné době standardní režim, další režimy budou vydány brzy',
+  'canvas.toolbar.moreAppConceptMapModesDesc': 'V současné době standardní režim, další režimy budou vydány brzy',
   'canvas.toolbar.moreAppLearningSheet': 'Schéma dutého držáku',
-  'canvas.toolbar.moreAppLearningSheetDesc':
-    'Nechte to náhodně prázdné, je to dobrý způsob, jak se učit a kontrolovat',
+  'canvas.toolbar.moreAppLearningSheetDesc': 'Nechte to náhodně prázdné, je to dobrý způsob, jak se učit a kontrolovat',
   'canvas.toolbar.moreAppWaterfall': 'AI brainstorming',
-  'canvas.toolbar.moreAppWaterfallDesc':
-    'Vyberte mezi dávkovými uzly, aby bylo divergentní a konvergentní myšlení explicitní',
+  'canvas.toolbar.moreAppWaterfallDesc': 'Vyberte mezi dávkovými uzly, aby bylo divergentní a konvergentní myšlení explicitní',
   'canvas.toolbar.moreAppSnapshot': 'Momentka',
   'canvas.toolbar.moreAppSnapshotDesc': 'Uložit verzi aktuální ikony (až 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'přeložit',
-  'canvas.toolbar.moreAppTranslateLabelDesc':
-    'Pomocí AI přeložte všechny popisky uzlů a připojení v diagramu podle aktuálního jazyka rozhraní',
+  'canvas.toolbar.moreAppTranslateLabelDesc': 'Pomocí AI přeložte všechny popisky uzlů a připojení v diagramu podle aktuálního jazyka rozhraní',
   'canvas.toolbar.translateLabelTitle': 'Ikona překladu',
   'canvas.toolbar.translateLabelSource': 'Značky k překladu ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'cílový jazyk',
@@ -674,31 +662,23 @@ export default {
   'canvas.toolbar.translateLabelAndMore': 'Počet nezobrazených položek: {n}...',
   'canvas.toolbar.translateLabelInProgress': 'Ikona překladu…',
   'canvas.toolbar.translateLabelBannerTitle': 'Překlad ikony',
-  'canvas.toolbar.translateLabelFallbackEnInfo':
-    'Aktuální jazyk rozhraní není podporován jako cíl překladu a bude použit anglický výstup.',
+  'canvas.toolbar.translateLabelFallbackEnInfo': 'Aktuální jazyk rozhraní není podporován jako cíl překladu a bude použit anglický výstup.',
   'canvas.toolbar.translateLabelFailed': 'Překlad se nezdařil, zkuste to prosím znovu později',
   'canvas.toolbar.translateLabelDone': 'Překlad dokončen',
   'canvas.toolbar.moreAppVirtualKeyboard': 'virtuální klávesnice',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc':
-    'anglická klávesnice na obrazovce; pro čínštinu a další jazyky použijte metodu zadávání systému',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'anglická klávesnice na obrazovce; pro čínštinu a další jazyky použijte metodu zadávání systému',
   'canvas.toolbar.virtualKeyboardClose': 'Zavřete klávesnici',
-  'canvas.toolbar.virtualKeyboardFocusHint':
-    'Výběrem uzlu a jeho přímým zadáním se vymaže původní obsah; můžete také poklepat na štítek a zadat úpravy.',
+  'canvas.toolbar.virtualKeyboardFocusHint': 'Výběrem uzlu a jeho přímým zadáním se vymaže původní obsah; můžete také poklepat na štítek a zadat úpravy.',
   'canvas.toolbar.virtualKeyboardIme': 'Metoda zadávání systému',
-  'canvas.toolbar.virtualKeyboardImeHint':
-    'Pro zadání použijte fyzickou klávesnici nebo systémovou klávesnici. Kandidátské okno poskytuje systémová metoda zadávání.',
+  'canvas.toolbar.virtualKeyboardImeHint': 'Pro zadání použijte fyzickou klávesnici nebo systémovou klávesnici. Kandidátské okno poskytuje systémová metoda zadávání.',
   'canvas.toolbar.snapshotSaveFirst': 'Nejprve uložte ikonu a poté pořiďte snímek',
   'canvas.toolbar.snapshotTaken': 'Snímek {n} uložen',
   'canvas.toolbar.snapshotFailed': 'Uložení snímku se nezdařilo, zkuste to prosím znovu',
-  'canvas.toolbar.snapshotTooLarge':
-    'Snímek je příliš velký (maximálně {max} kB). Zjednodušte prosím obsah obrázku a zkuste to znovu.',
+  'canvas.toolbar.snapshotTooLarge': 'Snímek je příliš velký (maximálně {max} kB). Zjednodušte prosím obsah obrázku a zkuste to znovu.',
   'canvas.toolbar.snapshotRateLimited': 'Operace snímku je příliš častá, zkuste to prosím později.',
-  'canvas.toolbar.snapshotDiagramNotFound':
-    'Nebyla nalezena žádná ikona. Obnovte stránku nebo ji otevřete z knihovny.',
-  'canvas.library.diagramNotFound':
-    'Ikona nenalezena, možná byla smazána. Otevřete si prosím další mapy z galerie.',
-  'canvas.library.saveBeforeSwitchFailed':
-    'Aktuální mapu nelze před přepnutím uložit, zůstaňte zde a zkuste to znovu.',
+  'canvas.toolbar.snapshotDiagramNotFound': 'Nebyla nalezena žádná ikona. Obnovte stránku nebo ji otevřete z knihovny.',
+  'canvas.library.diagramNotFound': 'Ikona nenalezena, možná byla smazána. Otevřete si prosím další mapy z galerie.',
+  'canvas.library.saveBeforeSwitchFailed': 'Aktuální mapu nelze před přepnutím uložit, zůstaňte zde a zkuste to znovu.',
   'canvas.toolbar.snapshotConflict': 'Snímek nelze uložit (konflikt). Zkuste to prosím znovu.',
   'canvas.toolbar.newAssociation': 'Nová asociace',
   'canvas.toolbar.newAttribute': 'nové vlastnosti',
@@ -725,28 +705,19 @@ export default {
   'canvas.toolbar.delete': 'vymazat',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'Nejprve prosím vyberte větev nebo poduzel',
-  'canvas.toolbar.selectCategoryOrLeafDelete':
-    'Vyberte prosím kategorii nebo uzel podpoložky (uzly tématu nelze smazat)',
-  'canvas.toolbar.selectCauseOrEffectForAdd':
-    'Nejprve vyberte uzel příčiny nebo výsledku (nevybírejte přechodnou událost) a poté stisknutím klávesy Enter přidejte do stejného sloupce',
-  'canvas.toolbar.selectTreeBranchForChild':
-    'Vyberte kategorii nebo položku pod kategorií pro přidání podpoložek nebo vyberte téma a přidejte novou kategorii',
+  'canvas.toolbar.selectCategoryOrLeafDelete': 'Vyberte prosím kategorii nebo uzel podpoložky (uzly tématu nelze smazat)',
+  'canvas.toolbar.selectCauseOrEffectForAdd': 'Nejprve vyberte uzel příčiny nebo výsledku (nevybírejte přechodnou událost) a poté stisknutím klávesy Enter přidejte do stejného sloupce',
+  'canvas.toolbar.selectTreeBranchForChild': 'Vyberte kategorii nebo položku pod kategorií pro přidání podpoložek nebo vyberte téma a přidejte novou kategorii',
   'canvas.toolbar.selectNodesFirst': 'Vyberte uzel a pracujte',
   'canvas.toolbar.nodeStyleFollow': 'sledovat uzel',
-  'canvas.toolbar.nodeStyleFollowHint':
-    'Když je zapnutý, pruh stylu uzlu sleduje vybraný uzel; když je vypnutý, je skrytý.',
+  'canvas.toolbar.nodeStyleFollowHint': 'Když je zapnutý, pruh stylu uzlu sleduje vybraný uzel; když je vypnutý, je skrytý.',
   'canvas.toolbar.selectNodesToDelete': 'Nejprve vyberte uzel, který chcete odstranit',
-  'canvas.toolbar.selectPartForSubpart':
-    'Nejprve prosím vyberte uzel, ke kterému chcete přidat podsekci',
+  'canvas.toolbar.selectPartForSubpart': 'Nejprve prosím vyberte uzel, ke kterému chcete přidat podsekci',
   'canvas.toolbar.selectNodeForNextLevel': 'Nejprve vyberte uzel pro přidání další úrovně',
-  'canvas.toolbar.selectPartThenEnter':
-    'Vyberte některé uzly a stisknutím klávesy Enter přidejte podčásti',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
-    'Vyberte prosím uzel podobnosti nebo rozdílu (uzly tématu nelze smazat)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
-    'Nejprve prosím vyberte uzel podobnosti nebo rozdílu',
-  'canvas.toolbar.selectStepForSubstep':
-    'Nejprve prosím vyberte uzel kroku, kam chcete přidat dílčí kroky',
+  'canvas.toolbar.selectPartThenEnter': 'Vyberte některé uzly a stisknutím klávesy Enter přidejte podčásti',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'Vyberte prosím uzel podobnosti nebo rozdílu (uzly tématu nelze smazat)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'Nejprve prosím vyberte uzel podobnosti nebo rozdílu',
+  'canvas.toolbar.selectStepForSubstep': 'Nejprve prosím vyberte uzel kroku, kam chcete přidat dílčí kroky',
   'canvas.toolbar.similarityWithIndex': 'Podobnosti {n}',
   'canvas.toolbar.stepAdded': 'Krok přidán',
   'canvas.toolbar.styleApplied': 'Styl byl použit',
@@ -811,8 +782,7 @@ export default {
   'canvas.translation.listening': 'Poslouchám překlad…',
   'canvas.translation.micFailed': 'Nelze použít mikrofon.',
   'canvas.translation.micUnavailable': 'Aktuální prohlížeč nemůže používat mikrofon.',
-  'canvas.translation.wsError':
-    'Překladové připojení se nezdařilo, zkontrolujte prosím stav sítě a přihlášení.',
+  'canvas.translation.wsError': 'Překladové připojení se nezdařilo, zkontrolujte prosím stav sítě a přihlášení.',
   'canvas.translation.genericError': 'Chyba překladu',
   'canvas.translation.start': 'Spusťte překlad',
   'canvas.translation.stop': 'Zastavit překlad',
@@ -881,8 +851,7 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'větev',
   'canvas.mindMapSlideOverlay.region': 'Ovládání prezentace',
   'canvas.mindMapSlideOverlay.progress': 'Průběh snímku, kliknutím přeskočíte',
-  'canvas.mindMapSlideOverlay.shortcuts':
-    'Klikněte na plátno nebo stiskněte mezerník/→ Další stránka · ← Předchozí stránka · Domovská stránka/Konec Domovská stránka/Koncová stránka · Esc pro ukončení prezentace',
+  'canvas.mindMapSlideOverlay.shortcuts': 'Klikněte na plátno nebo stiskněte mezerník/→ Další stránka · ← Předchozí stránka · Domovská stránka/Konec Domovská stránka/Koncová stránka · Esc pro ukončení prezentace',
   'canvas.mindMapSlideOverlay.exit': 'Ukončit prezentaci',
   'canvas.mindMapSlideOverlay.collapse': 'Sbalit ovládací panel',
   'canvas.mindMapSlideOverlay.expand': 'Rozbalte ovládací panel',
@@ -893,15 +862,11 @@ export default {
   'canvas.zoomControls.collabTurnOff': 'Zavřete online spolupráci',
   'canvasPage.collaborationFooter': 'Online spolupráce',
   'canvasPage.collaborationFooterOwner': 'Online spolupráce pro {username}',
-  'canvasPage.collaborationFooterOwnerDiagram':
-    'Diagram uživatele {username} «{diagramTitle}» — spolupráce',
+  'canvasPage.collaborationFooterOwnerDiagram': 'Diagram uživatele {username} «{diagramTitle}» — spolupráce',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」Spolupráce online',
-  'canvasPage.collaborationFooterSchool':
-    'Spolupráce na akademické půdě probíhá – kolegové se mohou připojit ze seznamu konverzací.',
-  'canvasPage.collaborationFooterSchoolDiagram':
-    'Probíhá spolupráce v kampusu „{diagramTitle}“ – kolegové se mohou připojit ze seznamu konverzací.',
-  'canvasPage.collabRoomIdleEnding':
-    'Spolupráce s ikonami se automaticky ukončí po nečinnosti přibližně {seconds} sekund – úpravy ikon mohou být zpožděny',
+  'canvasPage.collaborationFooterSchool': 'Spolupráce na akademické půdě probíhá – kolegové se mohou připojit ze seznamu konverzací.',
+  'canvasPage.collaborationFooterSchoolDiagram': 'Probíhá spolupráce v kampusu „{diagramTitle}“ – kolegové se mohou připojit ze seznamu konverzací.',
+  'canvasPage.collabRoomIdleEnding': 'Spolupráce s ikonami se automaticky ukončí po nečinnosti přibližně {seconds} sekund – úpravy ikon mohou být zpožděny',
   'conceptMap.focus.noResult': 'Žádné výsledky',
   'conceptMap.focus.validationRequestFailed': 'Žádost o ověření se nezdařila',
   'diagram.aiGenerating': 'AI...',
@@ -932,8 +897,7 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'Přidání funkce uzlu je ve vývoji',
   'diagram.contextMenu.paste': 'Pasta',
   'diagram.contextMenu.warningCreateDiagramFirst': 'Nejprve prosím vytvořte ikonu',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff':
-    'Nejprve prosím vyberte uzel podobnosti nebo rozdílu',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'Nejprve prosím vyberte uzel podobnosti nebo rozdílu',
   'diagram.defaultNewConcept': 'nový koncept',
   'diagram.dimension.classificationAz': 'Klasifikační základ',
   'diagram.dimension.classificationEn': 'Klasifikační základ',
@@ -958,45 +922,31 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'Sbalit panel nástrojů',
   'canvas.mindMapSideToolbar.outline': 'hierarchický obrys',
   'canvas.mindMapSideToolbar.waterfall': 'AI brainstorming',
-  'canvas.mindMapWaterfall.panelHint':
-    'Vyberte uzel pro vygenerování návrhu větve a přetažením na plátno jej vložte.',
-  'canvas.mindMapWaterfall.emptyHint':
-    'Zatím žádné návrhy, nejprve prosím vyberte uzel na plátně nebo kliknutím obnovte.',
-  'canvas.mindMapWaterfall.dragHint':
-    'Klepněte na vícenásobný výběr a přetáhněte jej na uzel mapy, který chcete vložit; přetáhněte ji do prázdného prostoru a přidejte ji jako větev první úrovně.',
+  'canvas.mindMapWaterfall.panelHint': 'Vyberte uzel pro vygenerování návrhu větve a přetažením na plátno jej vložte.',
+  'canvas.mindMapWaterfall.emptyHint': 'Zatím žádné návrhy, nejprve prosím vyberte uzel na plátně nebo kliknutím obnovte.',
+  'canvas.mindMapWaterfall.dragHint': 'Klepněte na vícenásobný výběr a přetáhněte jej na uzel mapy, který chcete vložit; přetáhněte ji do prázdného prostoru a přidejte ji jako větev první úrovně.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'Přetáhněte uzly z AI Brainstorm',
-  'canvas.mindMapOneSentence.intro':
-    'Zadejte téma nebo popište konstrukční požadavky, jako je počet větví, klasifikační rozměry, kroky atd.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder':
-    'Například: plán třídenního výletu do Pekingu, čtyři pobočky: oblečení, jídlo, ubytování a doprava',
+  'canvas.mindMapOneSentence.intro': 'Zadejte téma nebo popište konstrukční požadavky, jako je počet větví, klasifikační rozměry, kroky atd.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder': 'Například: plán třídenního výletu do Pekingu, čtyři pobočky: oblečení, jídlo, ubytování a doprava',
   'canvas.mindMapOneSentence.examplesTitle': 'Doporučená inspirace',
   'canvas.mindMapOneSentence.generateButton': 'Začněte generovat',
-  'canvas.mindMapOneSentence.example1':
-    'Pekingský třídenní plán cesty, čtyři větve: oblečení, jídlo, ubytování a doprava',
-  'canvas.mindMapOneSentence.example2':
-    'Použijte SWOT k analýze „zavedení nového produktu“: silné a slabé stránky, příležitosti, hrozby',
-  'canvas.mindMapOneSentence.example3':
-    'Přírodovědná třída na základní škole „Tři stavy proměny vody“, jednoduchý jazyk, maximálně 6 slov na úroveň',
+  'canvas.mindMapOneSentence.example1': 'Pekingský třídenní plán cesty, čtyři větve: oblečení, jídlo, ubytování a doprava',
+  'canvas.mindMapOneSentence.example2': 'Použijte SWOT k analýze „zavedení nového produktu“: silné a slabé stránky, příležitosti, hrozby',
+  'canvas.mindMapOneSentence.example3': 'Přírodovědná třída na základní škole „Tři stavy proměny vody“, jednoduchý jazyk, maximálně 6 slov na úroveň',
   'canvas.mindMapOneSentence.suggestion.add_node': 'Přidejte čínskou pobočku',
   'canvas.mindMapOneSentence.suggestion.update_node': 'Změnit analýzu nápoje na analýzu nápoje',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'Změňte 2.1 na zelený čaj',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint':
-    'Po aktivaci čísla můžete říct "Změnit 2.1 na..." "Změnit 2. na..."',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'Po aktivaci čísla můžete říct "Změnit 2.1 na..." "Změnit 2. na..."',
   'canvas.mindMapOneSentence.suggestion.update_center': 'Téma je změněno na čaj',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'Smazat větev analýzy nápojů',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'Dokončete pobočku Číny',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'Pomozte mi dokončit mapu',
-  'canvas.mindMapOneSentence.suggestion.set_content_level':
-    'Změňte odborný obsah na obecný, základní, střední, střední, střední, vysokou školu, pro dospělé nebo odborníka',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
-    'Profesionální obsah změněn na {level}',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
-    'Sedmá úroveň je v souladu s „Profesionálním obsahem“ ve spodní části',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
-    'Povolit čísla, čínštinu, kruhy, písmena nebo čísla kapitol',
+  'canvas.mindMapOneSentence.suggestion.set_content_level': 'Změňte odborný obsah na obecný, základní, střední, střední, střední, vysokou školu, pro dospělé nebo odborníka',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'Profesionální obsah změněn na {level}',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'Sedmá úroveň je v souladu s „Profesionálním obsahem“ ve spodní části',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'Povolit čísla, čínštinu, kruhy, písmena nebo čísla kapitol',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'Povolit číslo {style}',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
-    'Můžete říct „povolit digitální číslování“ „povolit čínské číslování“',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'Můžete říct „povolit digitální číslování“ „povolit čínské číslování“',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'číslo',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'čínština',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'kruh',
@@ -1006,8 +956,7 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'Skryté číslo',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'Vysvětlete tuto větev Číny',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'Zaveďte tento uzel',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
-    'Můžete říci „Vysvětlete Čínu“ a „Představte tento uzel“; po výběru uzlu můžete také říci „Introduce this“.',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'Můžete říci „Vysvětlete Čínu“ a „Představte tento uzel“; po výběru uzlu můžete také říci „Introduce this“.',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Návod k obsluze uzlu',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'Sbalit průvodce operací uzlu',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'jménem',
@@ -1022,83 +971,50 @@ export default {
   'canvas.mindMapOneSentence.photoInvalidType': 'Vyberte obrázek JPG, PNG nebo WebP.',
   'canvas.mindMapOneSentence.photoTooLarge': 'Obrázek je příliš velký, maximálně 10 MB.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'myšlenkovou mapu',
-  'canvas.mindMapOneSentence.photoHanddrawnReply':
-    'Byla zjištěna ručně kreslená myšlenková mapa „{topic}“. Přestavěno na plátno, obrys struktury uložen do souhrnu dokumentu.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
-    'Byla zjištěna ručně kreslená myšlenková mapa „{topic}“. Přestavěno na nativní plátno, obrys struktury uložen do souhrnu dokumentu. Synchronizace galerie není dokončena, uložte ji nebo to zkuste znovu.',
-  'canvas.mindMapOneSentence.photoOcrReply':
-    'Rozpoznaný text obrázku:\n{excerpt}\n\nCelý text byl uložen v souhrnu dokumentu.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply': 'Byla zjištěna ručně kreslená myšlenková mapa „{topic}“. Přestavěno na plátno, obrys struktury uložen do souhrnu dokumentu.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'Byla zjištěna ručně kreslená myšlenková mapa „{topic}“. Přestavěno na nativní plátno, obrys struktury uložen do souhrnu dokumentu. Synchronizace galerie není dokončena, uložte ji nebo to zkuste znovu.',
+  'canvas.mindMapOneSentence.photoOcrReply': 'Rozpoznaný text obrázku:\n{excerpt}\n\nCelý text byl uložen v souhrnu dokumentu.',
   'canvas.mindMapOneSentence.photoFailed': 'Snímek nelze zpracovat.',
-  'canvas.mindMapOneSentence.micDenied':
-    'Mikrofon není k dispozici, zkontrolujte oprávnění prohlížeče',
+  'canvas.mindMapOneSentence.micDenied': 'Mikrofon není k dispozici, zkontrolujte oprávnění prohlížeče',
   'canvas.mindMapOneSentence.ttsToggle': 'Přepínač čtení nahlas',
-  'canvas.mindMapOneSentence.kittyWelcome':
-    'Dobrý den, řekněte mi, jaký myšlenkový diagram chcete nakreslit, nebo vám pomohu později jej upravit.',
+  'canvas.mindMapOneSentence.kittyWelcome': 'Dobrý den, řekněte mi, jaký myšlenkový diagram chcete nakreslit, nebo vám pomohu později jej upravit.',
   'canvas.mindMapOneSentence.switchDiagramType': 'OK, přepínám na {type}…',
   'canvas.mindMapOneSentence.kittyGenerating': 'OK, generuji mapu...',
-  'canvas.mindMapOneSentence.kittyGenerateDone':
-    'Mapa byla vygenerována. Pokračujte v psaní a upravte větev nebo uzel.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed':
-    'Generování mapy se nezdařilo, zkuste to prosím znovu nebo upravte popis.',
-  'canvas.mindMapOneSentence.kittyEditFailed':
-    'Úpravu nelze dokončit, zkuste to prosím znovu s jiným slovem.',
-  'canvas.mindMapOneSentence.kittyEditStale':
-    'Tato úprava se na plátně neprojevila (možná vypršela její platnost nebo nedošlo k žádné změně), zkuste to prosím znovu.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
-    'Canvasu se nepodařilo tuto změnu potvrdit a mapa zůstala tak, jak je.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed':
-    'Místní soubor byl změněn, ale synchronizace se nezdařila. Zkuste to znovu později.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed':
-    'Synchronizace plátna se nezdařila, zkuste to znovu později.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
-    'Synchronizace plátna se nezdařila ({detail}), zkuste to prosím znovu později.',
-  'canvas.mindMapOneSentence.kittyEditBusy':
-    'Mapa se generuje, před provedením změn počkejte, až bude dokončena.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued':
-    'Výsledky {models} se stále generují a váš požadavek bude po dokončení automaticky proveden.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
-    'Výsledky ostatních modelů se stále generují a váš požadavek bude po dokončení automaticky proveden.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming':
-    'Další modely byly dokončeny a pokračují ve zpracování vašeho požadavku...',
+  'canvas.mindMapOneSentence.kittyGenerateDone': 'Mapa byla vygenerována. Pokračujte v psaní a upravte větev nebo uzel.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed': 'Generování mapy se nezdařilo, zkuste to prosím znovu nebo upravte popis.',
+  'canvas.mindMapOneSentence.kittyEditFailed': 'Úpravu nelze dokončit, zkuste to prosím znovu s jiným slovem.',
+  'canvas.mindMapOneSentence.kittyEditStale': 'Tato úprava se na plátně neprojevila (možná vypršela její platnost nebo nedošlo k žádné změně), zkuste to prosím znovu.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Canvasu se nepodařilo tuto změnu potvrdit a mapa zůstala tak, jak je.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'Místní soubor byl změněn, ale synchronizace se nezdařila. Zkuste to znovu později.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Synchronizace plátna se nezdařila, zkuste to znovu později.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'Synchronizace plátna se nezdařila ({detail}), zkuste to prosím znovu později.',
+  'canvas.mindMapOneSentence.kittyEditBusy': 'Mapa se generuje, před provedením změn počkejte, až bude dokončena.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued': 'Výsledky {models} se stále generují a váš požadavek bude po dokončení automaticky proveden.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'Výsledky ostatních modelů se stále generují a váš požadavek bude po dokončení automaticky proveden.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'Další modely byly dokončeny a pokračují ve zpracování vašeho požadavku...',
   'canvas.mindMapOneSentence.requestQueued': 'Zařazení do fronty',
   'canvas.mindMapOneSentence.requestFailed': 'Nedokončeno',
-  'canvas.mindMapOneSentence.kittyEditAccessDenied':
-    'Aktuálně nemáte oprávnění tuto mapu upravovat.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision':
-    'Mapa byla právě aktualizována a platnost této úpravy vypršela. Uveďte prosím svou úpravu znovu.',
-  'canvas.mindMapOneSentence.kittyEditTimeout':
-    'Tato úprava vypršela a mapa možná nebyla aktualizována. Zkuste to prosím znovu.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner':
-    'Upravitelné plátno momentálně nelze najít. Potvrďte, že je plátno otevřené, a zkuste to znovu.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed':
-    'Litujeme, uzel nelze přidat. Potvrďte jméno a zkuste to znovu.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
-    'Litujeme, uzel nelze upravit. Potvrďte jméno a zkuste to znovu.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed':
-    'Omlouváme se, téma se nepodařilo aktualizovat. Zkuste to prosím znovu.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
-    'Litujeme, uzel nelze smazat. Potvrďte jméno a zkuste to znovu.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
-    'Litujeme, pro tuto větev není žádné automatické dokončování. Můžete znovu říci „automatické dokončování“.',
+  'canvas.mindMapOneSentence.kittyEditAccessDenied': 'Aktuálně nemáte oprávnění tuto mapu upravovat.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'Mapa byla právě aktualizována a platnost této úpravy vypršela. Uveďte prosím svou úpravu znovu.',
+  'canvas.mindMapOneSentence.kittyEditTimeout': 'Tato úprava vypršela a mapa možná nebyla aktualizována. Zkuste to prosím znovu.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner': 'Upravitelné plátno momentálně nelze najít. Potvrďte, že je plátno otevřené, a zkuste to znovu.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed': 'Litujeme, uzel nelze přidat. Potvrďte jméno a zkuste to znovu.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'Litujeme, uzel nelze upravit. Potvrďte jméno a zkuste to znovu.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'Omlouváme se, téma se nepodařilo aktualizovat. Zkuste to prosím znovu.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'Litujeme, uzel nelze smazat. Potvrďte jméno a zkuste to znovu.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'Litujeme, pro tuto větev není žádné automatické dokončování. Můžete znovu říci „automatické dokončování“.',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'Tato větev byla dokončena.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'Tyto větve byly dokončeny.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
-    'Některé větve byly dokončeny, jiné ne. Můžete znovu říci „automatické dokončování“.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'Některé větve byly dokončeny, jiné ne. Můžete znovu říci „automatické dokončování“.',
   'canvas.mindMapOneSentence.kittyWorking': 'OK, zpracovávám...',
-  'canvas.mindMapOneSentence.kittyUnavailable':
-    'Kitty je momentálně nedostupná, ujistěte se prosím, že je zapnutá funkce FEATURE_KITTY_AGENT.',
-  'canvas.mindMapOneSentence.kittyConnectFailed':
-    'Momentálně se nelze připojit k plátně Kitty. Potvrďte, že je mapa v počítači otevřená, a zkuste to znovu.',
+  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty je momentálně nedostupná, ujistěte se prosím, že je zapnutá funkce FEATURE_KITTY_AGENT.',
+  'canvas.mindMapOneSentence.kittyConnectFailed': 'Momentálně se nelze připojit k plátně Kitty. Potvrďte, že je mapa v počítači otevřená, a zkuste to znovu.',
   'canvas.mindMapOneSentence.clarifyChoices': 'Vyberte prosím jednu',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
-    'Mobilní telefon Kitty byl detekován a připojuje se k tomuto obrázku. Chcete-li mluvit nebo psát na svém mobilním telefonu, stiskněte a podržte. Psaní na počítači je pozastaveno.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint':
-    'Kitty otevřela na svém mobilním telefonu další mapu. Synchronizujte jej v telefonu nebo otevřete mapu zde.',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder':
-    'Zadejte prosím na svém telefonu Kitty…',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Mobilní telefon Kitty byl detekován a připojuje se k tomuto obrázku. Chcete-li mluvit nebo psát na svém mobilním telefonu, stiskněte a podržte. Psaní na počítači je pozastaveno.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Kitty otevřela na svém mobilním telefonu další mapu. Synchronizujte jej v telefonu nebo otevřete mapu zde.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'Zadejte prosím na svém telefonu Kitty…',
   'canvas.mindMapNodeExplain.titleFallback': 'Vysvětlení uzlu',
-  'canvas.mindMapNodeExplain.requestFailed':
-    'V tuto chvíli nelze vysvětlit, zkuste to znovu později.',
+  'canvas.mindMapNodeExplain.requestFailed': 'V tuto chvíli nelze vysvětlit, zkuste to znovu později.',
   'canvas.mindMapNodeExplain.thinking': 'Myslící',
   'canvas.mindMapNodeExplain.thinkingDone': 'Hotovo myšlení',
   'canvas.mindMapNodeExplain.pageStats': 'Nalezeno {found} stránek, přečtěte si {fetched} stránek',
@@ -1115,22 +1031,17 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'Historie chatu',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'Nahrání souboru',
   'canvas.mindMapDocumentSummary.tabPaste': 'Vkládání textu',
-  'canvas.mindMapDocumentSummary.pasteHintLite':
-    'Vložte papíry, poznámky nebo zápisy z jednání a my vylepšíme strukturu a vygenerujeme myšlenkovou mapu.',
+  'canvas.mindMapDocumentSummary.pasteHintLite': 'Vložte papíry, poznámky nebo zápisy z jednání a my vylepšíme strukturu a vygenerujeme myšlenkovou mapu.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'Historie chatu',
-  'canvas.mindMapDocumentSummary.intro':
-    'Zpřesňování základních bodů a generování přesnějších myšlenkových map',
+  'canvas.mindMapDocumentSummary.intro': 'Zpřesňování základních bodů a generování přesnějších myšlenkových map',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'Kliknutím nahrajete soubor',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint':
-    'Podporuje PDF, Word, PPT, Excel, text, obrázky, zvuk; pouze extrahovaná markdown je zachována',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'Podporuje PDF, Word, PPT, Excel, text, obrázky, zvuk; pouze extrahovaná markdown je zachována',
   'canvas.mindMapDocumentSummary.invalidFileType': 'Tento typ souboru není podporován',
   'canvas.mindMapDocumentSummary.saveContent': 'Uložte obsah',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Chytit a uložit',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'Načítání webového obsahu...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite':
-    'Vložte odkaz na veřejnou webovou stránku a my se pokusíme co nejlépe prohledat text a uložit jej jako Markdown.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
-    'Přímé vložení odkazu bude procházeno serverem a váš stav přihlášení nelze použít. Některé stránky, které vyžadují přihlášení nebo oprávnění, nemusí být plně zachyceny. Chcete-li získat úplný snímek webové stránky, použijte rozšíření pro Chrome.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite': 'Vložte odkaz na veřejnou webovou stránku a my se pokusíme co nejlépe prohledat text a uložit jej jako Markdown.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'Přímé vložení odkazu bude procházeno serverem a váš stav přihlášení nelze použít. Některé stránky, které vyžadují přihlášení nebo oprávnění, nemusí být plně zachyceny. Chcete-li získat úplný snímek webové stránky, použijte rozšíření pro Chrome.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Stáhněte si rozšíření pro Chrome',
   'canvas.mindMapDocumentSummary.statusExtracting': 'Extrakce…',
   'canvas.mindMapDocumentSummary.stageStarting': 'V přípravě…',
@@ -1139,25 +1050,19 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'Rozpoznávám text obrázku...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'Přepis zvuku…',
   'canvas.mindMapDocumentSummary.stageStoring': 'Ukládání výsledků extrakce…',
-  'canvas.mindMapDocumentSummary.replaceSourceHint':
-    'Opětovné nahrání nahradí aktuální jediný zdroj tohoto obrázku',
+  'canvas.mindMapDocumentSummary.replaceSourceHint': 'Opětovné nahrání nahradí aktuální jediný zdroj tohoto obrázku',
   'canvas.mindMapDocumentSummary.fromSource': 'Od {name}',
   'canvas.mindMapDocumentSummary.deleteSource': 'Odebrat zdroj',
   'canvas.mindMapDocumentSummary.sourceDeleted': 'Zdroj byl smazán a lze jej znovu nahrát',
   'canvas.mindMapDocumentSummary.extractStarted': 'Extrahování obsahu...',
   'canvas.mindMapDocumentSummary.extractFailed': 'Z tohoto souboru nelze extrahovat text',
-  'canvas.mindMapDocumentSummary.sourceBoundHint':
-    'Markdown je připraven. Lze generovat myšlenkové mapy nebo lze zdroj smazat a znovu nahrát.',
-  'canvas.mindMapDocumentSummary.deleteToRetry':
-    'Před opětovným nahráním, vložením nebo vložením webového odkazu tento zdroj smažte.',
-  'canvas.mindMapDocumentSummary.chatIntroLite':
-    'Stáhněte si nástroj pro čtení souborů, zadejte párovací kód a odešlete historii chatu WeChat nebo DingTalk do tohoto grafu.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown je připraven. Lze generovat myšlenkové mapy nebo lze zdroj smazat a znovu nahrát.',
+  'canvas.mindMapDocumentSummary.deleteToRetry': 'Před opětovným nahráním, vložením nebo vložením webového odkazu tento zdroj smažte.',
+  'canvas.mindMapDocumentSummary.chatIntroLite': 'Stáhněte si nástroj pro čtení souborů, zadejte párovací kód a odešlete historii chatu WeChat nebo DingTalk do tohoto grafu.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'Byla přijata historie chatu',
-  'canvas.mindMapDocumentSummary.chatDoneLite':
-    'Historie chatu byla uložena a lze ji vygenerovat kliknutím',
+  'canvas.mindMapDocumentSummary.chatDoneLite': 'Historie chatu byla uložena a lze ji vygenerovat kliknutím',
   'canvas.mindMapDocumentSummary.corpusStatus': 'Indexované zdroje {completed}/{total}',
-  'canvas.mindMapDocumentSummary.noSources':
-    'Zatím žádný zdroj, přidejte jej prosím na kartě níže.',
+  'canvas.mindMapDocumentSummary.noSources': 'Zatím žádný zdroj, přidejte jej prosím na kartě níže.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'Dosud nebyla vytvořena žádná databáze',
   'canvas.mindMapDocumentSummary.addSource': 'přidat zdroj',
   'canvas.mindMapDocumentSummary.addToCorpus': 'Přidat do databáze',
@@ -1166,12 +1071,9 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Indexování…',
   'canvas.mindMapDocumentSummary.statusFailed': 'selhat',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Prostor znalostí není povolen',
-  'canvas.mindMapDocumentSummary.featureDisabledHint':
-    'Souhrny dokumentů jsou k dispozici, když je povolena funkce Knowledge Space.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint':
-    'Nejprve uložte graf, abyste přidružili balíček a umožnili načítání RAG.',
-  'canvas.mindMapDocumentSummary.chatIntro':
-    'Stáhněte si nástroj pro čtení souborů, zadejte párovací kód níže a odešlete záznamy chatu WeChat nebo DingTalk do této databáze.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint': 'Souhrny dokumentů jsou k dispozici, když je povolena funkce Knowledge Space.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint': 'Nejprve uložte graf, abyste přidružili balíček a umožnili načítání RAG.',
+  'canvas.mindMapDocumentSummary.chatIntro': 'Stáhněte si nástroj pro čtení souborů, zadejte párovací kód níže a odešlete záznamy chatu WeChat nebo DingTalk do této databáze.',
   'canvas.mindMapDocumentSummary.pairingCode': 'párovací kód',
   'canvas.mindMapDocumentSummary.startPairingCode': 'Získejte párovací kód',
   'canvas.mindMapDocumentSummary.pairingExpires': 'Platné do {minutes} minut',
@@ -1180,86 +1082,61 @@ export default {
   'canvas.mindMapDocumentSummary.chatReceived': 'Historie chatu byla přijata a přidána do databáze',
   'canvas.mindMapDocumentSummary.chatIndexing': 'Indexování historie chatu...',
   'canvas.mindMapDocumentSummary.chatDone': 'Historie chatu byla přidána do databáze',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed':
-    'Nahrávání nebo indexování se nezdařilo, obnovte prosím párovací kód a zkuste to znovu',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'Nahrávání nebo indexování se nezdařilo, obnovte prosím párovací kód a zkuste to znovu',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'Nelze vytvořit párovací kód',
-  'canvas.mindMapDocumentSummary.chatExpired':
-    'Platnost párovacího kódu vypršela, obnovte jej, abyste získali nový kód',
+  'canvas.mindMapDocumentSummary.chatExpired': 'Platnost párovacího kódu vypršela, obnovte jej, abyste získali nový kód',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'Obnovit párovací kód',
   'canvas.mindMapDocumentSummary.sessionStartFailed': 'Nelze zahájit relaci shrnutí dokumentu',
-  'canvas.mindMapDocumentSummary.imageTooLarge':
-    'Obrázek je příliš velký, nahrajte soubor do 10 MB',
-  'canvas.mindMapDocumentSummary.generateNoCorpus':
-    'Nejprve přidejte alespoň jeden zdroj a poté klikněte na Generovat',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
-    'Nejprve prosím nahrajte, vložte nebo procházejte webový obsah a poté klikněte na Generovat',
+  'canvas.mindMapDocumentSummary.imageTooLarge': 'Obrázek je příliš velký, nahrajte soubor do 10 MB',
+  'canvas.mindMapDocumentSummary.generateNoCorpus': 'Nejprve přidejte alespoň jeden zdroj a poté klikněte na Generovat',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'Nejprve prosím nahrajte, vložte nebo procházejte webový obsah a poté klikněte na Generovat',
   'canvas.mindMapDocumentSummary.collabDisabled': 'Není k dispozici během živé spolupráce',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'Zdroj byl přidán do databáze',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite':
-    'Obsah byl uložen, můžete kliknutím vygenerovat myšlenkovou mapu',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'Obsah byl uložen, můžete kliknutím vygenerovat myšlenkovou mapu',
   'canvas.mindMapDocumentSummary.ingestFailed': 'Nepodařilo se přidat zdroj',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'Místní dokumentace:',
   'canvas.mindMapDocumentSummary.uploadDocHint': 'Kliknutím nahrajete dokumenty Word nebo PDF',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint':
-    'Automaticky analyzujeme obsah dokumentu a upřesníme strukturu',
-  'canvas.mindMapDocumentSummary.pasteLabel':
-    'Nebo přímo vložte jakoukoli dlouhou textovou poznámku:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder':
-    'Zde můžete volně vkládat fragmenty esejí, shrnutí čtení, zápisy z pracovních diskusí, dokumenty s požadavky atd. Vyřešíme to za vás vrstvu po vrstvě!',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'Automaticky analyzujeme obsah dokumentu a upřesníme strukturu',
+  'canvas.mindMapDocumentSummary.pasteLabel': 'Nebo přímo vložte jakoukoli dlouhou textovou poznámku:',
+  'canvas.mindMapDocumentSummary.pastePlaceholder': 'Zde můžete volně vkládat fragmenty esejí, shrnutí čtení, zápisy z pracovních diskusí, dokumenty s požadavky atd. Vyřešíme to za vás vrstvu po vrstvě!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'Nahrát obrázek:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'Kliknutím nahrajete obrázky JPG, PNG',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint':
-    'Ručně kreslené myšlenkové mapy budou automaticky rekonstruovány na plátno; obyčejné obrázky extrahují text.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
-    'Ručně kreslené myšlenkové mapy identifikované a rekonstruované na plátno',
-  'canvas.mindMapDocumentSummary.visionProgressDetecting':
-    'Rozpoznávání ručně kreslených myšlenkových map...',
-  'canvas.mindMapDocumentSummary.imageOcrHint':
-    'Podporuje obrázky obsahující text, jako jsou snímky obrazovky poznámek, fotografie na tabuli a naskenované dokumenty.',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'Ručně kreslené myšlenkové mapy budou automaticky rekonstruovány na plátno; obyčejné obrázky extrahují text.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'Ručně kreslené myšlenkové mapy identifikované a rekonstruované na plátno',
+  'canvas.mindMapDocumentSummary.visionProgressDetecting': 'Rozpoznávání ručně kreslených myšlenkových map...',
+  'canvas.mindMapDocumentSummary.imageOcrHint': 'Podporuje obrázky obsahující text, jako jsou snímky obrazovky poznámek, fotografie na tabuli a naskenované dokumenty.',
   'canvas.mindMapDocumentSummary.removeImage': 'Odebrat obrázek',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'Webový odkaz:',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
-    'Vložte odkaz na článek, blog nebo stránku se zprávami',
-  'canvas.mindMapDocumentSummary.webLinkHint':
-    'Projdeme text webové stránky a přidáme do databáze pro indexaci.',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'Vložte odkaz na článek, blog nebo stránku se zprávami',
+  'canvas.mindMapDocumentSummary.webLinkHint': 'Projdeme text webové stránky a přidáme do databáze pro indexaci.',
   'canvas.mindMapDocumentSummary.generateButton': 'Vytvářejte myšlenkové mapy',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Myšlenková mapa byla vytvořena',
-  'canvas.mindMapDocumentSummary.generateFailed':
-    'Generování se nezdařilo, zkuste to znovu později',
+  'canvas.mindMapDocumentSummary.generateFailed': 'Generování se nezdařilo, zkuste to znovu později',
   'canvas.mindMapDocumentSummary.loadFailed': 'Nelze načíst vygenerovanou mapu',
   'canvas.mindMapDocumentSummary.emptyDocument': 'Nahrajte dokument nebo vložte text',
   'canvas.mindMapDocumentSummary.emptyUrl': 'Zadejte prosím webový odkaz',
   'canvas.mindMapDocumentSummary.invalidDocType': 'Podporuje pouze soubory Word (.docx) a PDF',
   'canvas.mindMapDocumentSummary.invalidImageType': 'Podporuje pouze obrázky JPG a PNG',
   'canvas.mindMapDocumentSummary.docTooLarge': 'Dokument je příliš velký, nahrajte soubor do 20 MB',
-  'canvas.mindMapDocumentSummary.pasteTooLong':
-    'Vložený text překračuje limit vstupu modelu (přibližně 900 000 znaků), zkraťte jej a zkuste to znovu',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel':
-    'Extrahovaný text překračuje limit vstupu modelu (asi 900 000 znaků / qwen3.6-flash 991 000 tokenů), použijte prosím kratší dokument.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel':
-    'Text extrahovaný z tohoto souboru je příliš dlouhý a nelze jej odeslat do modelu. Nahrajte prosím kratší dokument (vyjmutý text do přibližně 900 000 znaků)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared':
-    'Uložený extrakt chyběl nebo nebyl synchronizován s úložištěm a byl automaticky vyčištěn. Nahrajte nebo vložte dokument znovu.',
-  'canvas.mindMapDocumentSummary.contentFiltered':
-    'Obsah neprošel bezpečnostní kontrolou, upravte text a zkuste to znovu.',
+  'canvas.mindMapDocumentSummary.pasteTooLong': 'Vložený text překračuje limit vstupu modelu (přibližně 900 000 znaků), zkraťte jej a zkuste to znovu',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'Extrahovaný text překračuje limit vstupu modelu (asi 900 000 znaků / qwen3.6-flash 991 000 tokenů), použijte prosím kratší dokument.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'Text extrahovaný z tohoto souboru je příliš dlouhý a nelze jej odeslat do modelu. Nahrajte prosím kratší dokument (vyjmutý text do přibližně 900 000 znaků)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared': 'Uložený extrakt chyběl nebo nebyl synchronizován s úložištěm a byl automaticky vyčištěn. Nahrajte nebo vložte dokument znovu.',
+  'canvas.mindMapDocumentSummary.contentFiltered': 'Obsah neprošel bezpečnostní kontrolou, upravte text a zkuste to znovu.',
   'canvas.mindMapSideToolbar.learningSheet': 'Schéma dutého držáku',
   'canvas.mobile.learningSheet': 'studijní list',
-  'canvas.mobile.learningSheetCustomDesc':
-    'Kliknutím na uzel jej vyhloubíte a dalším kliknutím jej obnovíte.',
+  'canvas.mobile.learningSheetCustomDesc': 'Kliknutím na uzel jej vyhloubíte a dalším kliknutím jej obnovíte.',
   'canvas.mindMapSideToolbar.oneSentence': 'Konverzační modifikace',
   'canvas.mindMapSideToolbar.mindClassroom': 'Myšlení přednáškový sál',
   'canvas.mindClassroom.title': 'Myšlení přednáškový sál',
-  'canvas.mindClassroom.intro':
-    'Vysvětlení na mapě: Můžete si vybrat hlasovou prohlídku na plátně nebo dvousloupcové vysvětlení snímku.',
-  'canvas.mindClassroom.lead':
-    'Nechte učitele umělé inteligence mluvit s vámi kolem této myšlenkové mapy',
+  'canvas.mindClassroom.intro': 'Vysvětlení na mapě: Můžete si vybrat hlasovou prohlídku na plátně nebo dvousloupcové vysvětlení snímku.',
+  'canvas.mindClassroom.lead': 'Nechte učitele umělé inteligence mluvit s vámi kolem této myšlenkové mapy',
   'canvas.mindClassroom.mascotBubble': 'Posluchárna myšlení je tady!',
   'canvas.mindClassroom.mascotDismiss': 'Schovejte se na dno',
   'canvas.mindClassroom.audienceLine': 'Aktuální publikum: {level} (odspodu [Profesionální obsah])',
   'canvas.mindClassroom.start': 'Začněte vysvětlovat',
   'canvas.mindClassroom.startComingSoon': 'Zatím neotevřeno, zůstaňte naladěni',
-  'canvas.mindClassroom.startPreview':
-    'Vybráno „{mastery}“ · „{presentation}“ · „{tone}“ · Publikum „{audience}“. Po přihlášení se zařaďte do fronty na generování poznámek k přednáškám/výukových plánů; návštěvníci používají místní šablony.',
+  'canvas.mindClassroom.startPreview': 'Vybráno „{mastery}“ · „{presentation}“ · „{tone}“ · Publikum „{audience}“. Po přihlášení se zařaďte do fronty na generování poznámek k přednáškám/výukových plánů; návštěvníci používají místní šablony.',
   'canvas.mindClassroom.queue.queued': 'Již jste se zapojili do fronty výukových programů…',
   'canvas.mindClassroom.queue.planning': 'Generování poznámek z přednášek/výukových plánů...',
   'canvas.mindClassroom.queue.transcriptBranch': 'Psaní plánů lekcí pro pobočku {name}',
@@ -1268,15 +1145,12 @@ export default {
   'canvas.mindClassroom.queue.generating': 'Generování prezentace…',
   'canvas.mindClassroom.queue.loadingVoice': 'Načítání hlasů…',
   'canvas.mindClassroom.queue.ready': 'Může začít přednášku',
-  'canvas.mindClassroom.queue.readyHint':
-    'Poznámky/plány hodin jsou připraveny a přednáška může začít.',
+  'canvas.mindClassroom.queue.readyHint': 'Poznámky/plány hodin jsou připraveny a přednáška může začít.',
   'canvas.mindClassroom.queue.failed': 'Vysvětlete selhání přípravy',
   'canvas.mindClassroom.queue.cancel': 'Zrušit frontu',
   'canvas.mindClassroom.queue.restart': 'Přepište plány lekcí',
-  'canvas.mindClassroom.queue.restartHint':
-    'Obnovte poznámky z přednášek / plány lekcí s aktuálními výběry',
-  'canvas.mindClassroom.queue.guestHint':
-    'Návštěvníci používají místní šablony pro vysvětlení; po přihlášení engine generuje poznámky k přednáškám/výukové plány.',
+  'canvas.mindClassroom.queue.restartHint': 'Obnovte poznámky z přednášek / plány lekcí s aktuálními výběry',
+  'canvas.mindClassroom.queue.guestHint': 'Návštěvníci používají místní šablony pro vysvětlení; po přihlášení engine generuje poznámky k přednáškám/výukové plány.',
   'canvas.mindClassroom.queue.loginRequired': 'Před zahájením výkladu se prosím nejprve přihlaste.',
   'canvas.mindClassroom.queue.preparing': 'Příprava na vysvětlení...',
   'canvas.mindClassroom.settings.masteryTitle': 'Jak dobře znám tento obrázek',
@@ -1285,19 +1159,15 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'Příprava lekce a výuka',
   'canvas.mindClassroom.settings.presentationTitle': 'Jak chci, aby bylo vysvětlení předloženo',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Hlasová prohlídka plátna',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
-    'Zaměřte se na zvukové vysvětlení na mapovém plátně, vyberte hlavní větev nebo uzel po uzlu.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'Zaměřte se na zvukové vysvětlení na mapovém plátně, vyberte hlavní větev nebo uzel po uzlu.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'Vysvětlení snímku',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
-    'Umělá inteligence generuje snímky s mapou vlevo pro srovnání a vysvětlením pro otáčení stránek vpravo.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'Umělá inteligence generuje snímky s mapou vlevo pro srovnání a vysvětlením pro otáčení stránek vpravo.',
   'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'Ve vývoji, bude brzy online',
   'canvas.mindClassroom.settings.tourScopeTitle': 'Podrobnost prohlídky',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'Podle hlavní větve',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
-    'Větve prvního stupně jsou vyučovány krok za krokem a rytmus je stabilnější.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'Větve prvního stupně jsou vyučovány krok za krokem a rytmus je stabilnější.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'Uzel po uzlu',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc':
-    'Jděte hluboko do každého uzlu, vhodné pro intenzivní čtení.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'Jděte hluboko do každého uzlu, vhodné pro intenzivní čtení.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'Styl prezentace',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'Univerzální skluzavky',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'tabule zpráva',
@@ -1315,12 +1185,10 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'intenzivní čtení',
   'canvas.mindClassroom.settings.tone.examples': 'Bohaté příklady',
   'canvas.mindClassroom.settings.tone.exam_outline': 'Osnova vyšetření',
-  'canvas.mindClassroom.lecture.needDiagram':
-    'Před zahájením výkladu si prosím vytvořte myšlenkovou mapu na plátně.',
+  'canvas.mindClassroom.lecture.needDiagram': 'Před zahájením výkladu si prosím vytvořte myšlenkovou mapu na plátně.',
   'canvas.mindClassroom.lecture.emptySteps': 'Na aktuální mapě nejsou žádné uzly k vysvětlení.',
   'canvas.mindClassroom.lecture.cancelled': 'Fronta výukových programů byla zrušena.',
-  'canvas.mindClassroom.lecture.queueFailed':
-    'Příprava kurzu se nezdařila, zkuste to znovu později.',
+  'canvas.mindClassroom.lecture.queueFailed': 'Příprava kurzu se nezdařila, zkuste to znovu později.',
   'canvas.mindClassroom.lecture.pause': 'pauza',
   'canvas.mindClassroom.lecture.resume': 'pokračovat',
   'canvas.mindClassroom.lecture.prev': 'Předchozí sekce',
@@ -1329,56 +1197,34 @@ export default {
   'canvas.mindClassroom.lecture.mute': 'Vypněte čtení nahlas',
   'canvas.mindClassroom.lecture.unmute': 'Začněte číst nahlas',
   'canvas.mindClassroom.lecture.script.noBranches': 'Nějaké body',
-  'canvas.mindClassroom.lecture.script.leafNode':
-    'O této pobočce zatím nejsou žádné další podrobnosti.',
-  'canvas.mindClassroom.lecture.script.overview.classroom':
-    'Ahoj spolužáci. Dnes se učíme kolem „{topic}“, čelíme publiku „{audience}“ a rozvíjíme se v rytmu „{mastery}“. Celý obrázek obsahuje především: {branches}. Nejprve se podívejte na celkový obrázek a pak jej roztřiďte kousek po kousku.',
-  'canvas.mindClassroom.lecture.script.overview.story':
-    'Nejprve si představte „{topic}“ jako název příběhu. Tváří v tvář "{audience}" přejdeme od celého obrázku k detailům: v příběhu jsou tyto kapitoly-{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue':
-    'Nejprve se společně podíváme na „{topic}“. Kdybyste byli „{audience}“, kterých částí byste si všimli jako první? Celý obrázek zhruba obsahuje: {branches}. Šli jsme dolů klást otázky a odpovídat na otázky.',
-  'canvas.mindClassroom.lecture.script.overview.socratic':
-    'Ještě nespěchejte, abyste si závěr zapamatovali. Tváří v tvář "{topic}", proč si myslíte, že stojí za to udělat obrázek? Sledujeme hloubku "{mastery}" a ptáme se z těchto větví: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast':
-    'Podívejte se rychle na „{topic}“ ({audience}). Kufr: {branches}. Dále dosáhněte bodu jeden po druhém.',
-  'canvas.mindClassroom.lecture.script.overview.close_read':
-    'Zahájení intenzivního čtení: Téma je "{topic}". Nejprve uchopte celkovou strukturu - {branches} - a poté si ji pečlivě přečtěte v každé větvi. Nastavení publika: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples':
-    'Začněte příkladem. Téma „{topic}“ lze chápat jako scénu v životě nebo ve třídě; větve celého obrazu jsou jako různé scény: {branches}. Publikum: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline':
-    'Přehled testovacích bodů: "{topic}". Zaznamenejte si hlavní body podle osnovy ——{branches}. Obtížnost je zarovnána do „{audience}“ a rytmus je „{mastery}“.',
-  'canvas.mindClassroom.lecture.script.branch.classroom':
-    'Větev {index}/{total}: Podívejte se na "{title}". Také pod ním: {children}. Podívejte se prosím na pozici na mapě, abyste pochopili roli této sekce v celku.',
-  'canvas.mindClassroom.lecture.script.branch.story':
-    'Příběh se dostává do kapitoly {index} "{title}". Objevilo se v této kapitole: {children}. Přemýšlejte o tom, jak posouvají celkový děj obrázku.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue':
-    'Dovolte mi otázku: Když zmíníte „{title}“, co si vybavíte? Diagram ukazuje: {children}. Porovnejme ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic':
-    'Následná otázka: Proč „{title}“ musí být samostatnou větví? Jaký je jeho vztah s podbodem "{children}"? Nejprve si prosím odpovězte sami a poté se podívejte na mapu ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.leafNode': 'O této pobočce zatím nejsou žádné další podrobnosti.',
+  'canvas.mindClassroom.lecture.script.overview.classroom': 'Ahoj spolužáci. Dnes se učíme kolem „{topic}“, čelíme publiku „{audience}“ a rozvíjíme se v rytmu „{mastery}“. Celý obrázek obsahuje především: {branches}. Nejprve se podívejte na celkový obrázek a pak jej roztřiďte kousek po kousku.',
+  'canvas.mindClassroom.lecture.script.overview.story': 'Nejprve si představte „{topic}“ jako název příběhu. Tváří v tvář "{audience}" přejdeme od celého obrázku k detailům: v příběhu jsou tyto kapitoly-{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue': 'Nejprve se společně podíváme na „{topic}“. Kdybyste byli „{audience}“, kterých částí byste si všimli jako první? Celý obrázek zhruba obsahuje: {branches}. Šli jsme dolů klást otázky a odpovídat na otázky.',
+  'canvas.mindClassroom.lecture.script.overview.socratic': 'Ještě nespěchejte, abyste si závěr zapamatovali. Tváří v tvář "{topic}", proč si myslíte, že stojí za to udělat obrázek? Sledujeme hloubku "{mastery}" a ptáme se z těchto větví: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast': 'Podívejte se rychle na „{topic}“ ({audience}). Kufr: {branches}. Dále dosáhněte bodu jeden po druhém.',
+  'canvas.mindClassroom.lecture.script.overview.close_read': 'Zahájení intenzivního čtení: Téma je "{topic}". Nejprve uchopte celkovou strukturu - {branches} - a poté si ji pečlivě přečtěte v každé větvi. Nastavení publika: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples': 'Začněte příkladem. Téma „{topic}“ lze chápat jako scénu v životě nebo ve třídě; větve celého obrazu jsou jako různé scény: {branches}. Publikum: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'Přehled testovacích bodů: "{topic}". Zaznamenejte si hlavní body podle osnovy ——{branches}. Obtížnost je zarovnána do „{audience}“ a rytmus je „{mastery}“.',
+  'canvas.mindClassroom.lecture.script.branch.classroom': 'Větev {index}/{total}: Podívejte se na "{title}". Také pod ním: {children}. Podívejte se prosím na pozici na mapě, abyste pochopili roli této sekce v celku.',
+  'canvas.mindClassroom.lecture.script.branch.story': 'Příběh se dostává do kapitoly {index} "{title}". Objevilo se v této kapitole: {children}. Přemýšlejte o tom, jak posouvají celkový děj obrázku.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue': 'Dovolte mi otázku: Když zmíníte „{title}“, co si vybavíte? Diagram ukazuje: {children}. Porovnejme ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic': 'Následná otázka: Proč „{title}“ musí být samostatnou větví? Jaký je jeho vztah s podbodem "{children}"? Nejprve si prosím odpovězte sami a poté se podívejte na mapu ({index}/{total}).',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read':
-    'Čtěte intenzivně „{title}“. Přečtěte si prosím podřízené informace jednu po druhé: {children}. Tato větev je v odstavci {index}/{total}. Pozor na znění a úroveň.',
-  'canvas.mindClassroom.lecture.script.branch.examples':
-    'Uveďte příklad, který pomůže pochopit „{title}“: můžete si to představit jako konkrétní scénu s {children}. Jsme na pobočce {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline':
-    'Testovací bod {index}/{total}: "{title}". Podřízené body: {children}. Při recenzování si nejprve zapamatujte název a poté vyplňte podrobnosti.',
-  'canvas.mindClassroom.lecture.script.closing.first_look':
-    'Celková recenze: Právě jsme poznali kostru "{topic}". Doporučuje se naskenovat celý obrázek znovu, označit dva nebo tři body, které vám stále nejsou známé, a příště začít tam.',
-  'canvas.mindClassroom.lecture.script.closing.review':
-    'Závěr recenze: Můžete převyprávět hlavní body uzavřením knihy „{topic}“? Pokud se jeden úsek zasekne, vraťte se zpět do úseku na mapě a projděte si ho znovu.',
-  'canvas.mindClassroom.lecture.script.closing.teach':
-    'Příprava a ukončení lekce: Při výuce „{topic}“ až „{audience}“ můžete sledovat pořadí mapy: otevření – rozšíření – uzavření. Určitou větev můžete také rozdělit na otázky třídy.',
-  'canvas.mindMapSideToolbar.oneSentenceIntro':
-    'Jednou větou popište téma nebo požadavky na úpravu a inteligentně vygenerujte a upravte mapu',
+  'canvas.mindClassroom.lecture.script.branch.close_read': 'Čtěte intenzivně „{title}“. Přečtěte si prosím podřízené informace jednu po druhé: {children}. Tato větev je v odstavci {index}/{total}. Pozor na znění a úroveň.',
+  'canvas.mindClassroom.lecture.script.branch.examples': 'Uveďte příklad, který pomůže pochopit „{title}“: můžete si to představit jako konkrétní scénu s {children}. Jsme na pobočce {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'Testovací bod {index}/{total}: "{title}". Podřízené body: {children}. Při recenzování si nejprve zapamatujte název a poté vyplňte podrobnosti.',
+  'canvas.mindClassroom.lecture.script.closing.first_look': 'Celková recenze: Právě jsme poznali kostru "{topic}". Doporučuje se naskenovat celý obrázek znovu, označit dva nebo tři body, které vám stále nejsou známé, a příště začít tam.',
+  'canvas.mindClassroom.lecture.script.closing.review': 'Závěr recenze: Můžete převyprávět hlavní body uzavřením knihy „{topic}“? Pokud se jeden úsek zasekne, vraťte se zpět do úseku na mapě a projděte si ho znovu.',
+  'canvas.mindClassroom.lecture.script.closing.teach': 'Příprava a ukončení lekce: Při výuce „{topic}“ až „{audience}“ můžete sledovat pořadí mapy: otevření – rozšíření – uzavření. Určitou větev můžete také rozdělit na otázky třídy.',
+  'canvas.mindMapSideToolbar.oneSentenceIntro': 'Jednou větou popište téma nebo požadavky na úpravu a inteligentně vygenerujte a upravte mapu',
   'canvas.mindMapSideToolbar.documentSummary': 'Shrnutí dokumentu',
-  'fileCenter.intro':
-    'Balíček je kolekce zdrojů organizovaných pro aktuální graf. Když přidáte soubory, poznámky nebo webové stránky, diagram automaticky dokončí větve na základě těchto zdrojů.',
+  'fileCenter.intro': 'Balíček je kolekce zdrojů organizovaných pro aktuální graf. Když přidáte soubory, poznámky nebo webové stránky, diagram automaticky dokončí větve na základě těchto zdrojů.',
   'fileCenter.defaultPackageName': 'Nepojmenovaný datový balíček',
   'fileCenter.packageNameLabel': 'Název balíčku',
   'fileCenter.createPackage': 'Vytvořte balíček',
   'fileCenter.deletePackage': 'Smazat balíček',
-  'fileCenter.confirmDeletePackage':
-    'Smazat tento balíček a všechny jeho zdroje? Tuto akci nelze vrátit zpět.',
+  'fileCenter.confirmDeletePackage': 'Smazat tento balíček a všechny jeho zdroje? Tuto akci nelze vrátit zpět.',
   'fileCenter.corpusStatus': 'Indexované zdroje {completed}/{total}',
   'fileCenter.noSources': 'Zatím žádný zdroj, přidejte prosím níže.',
   'fileCenter.addSource': 'přidat zdroj',
@@ -1390,8 +1236,7 @@ export default {
   'fileCenter.pastePlaceholder': 'Vložit poznámky nebo text jako zdroj…',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
   'fileCenter.webContentPlaceholder': 'Vložte nebo zadejte text webové stránky jako zdroj…',
-  'fileCenter.saveDiagramForRag':
-    'Nejprve uložte graf, abyste přidružili balíček a umožnili načítání RAG.',
+  'fileCenter.saveDiagramForRag': 'Nejprve uložte graf, abyste přidružili balíček a umožnili načítání RAG.',
   'fileCenter.statusReady': 'Připraveno · RAG povoleno',
   'fileCenter.statusPending': 'Přidáno',
   'fileCenter.statusIndexing': 'Indexování…',
@@ -1399,8 +1244,7 @@ export default {
   'fileCenter.statusFailed': 'selhat',
   'fileCenter.chunkingTooltip': 'Chunking motory a režimy (H = Hierarchie)',
   'fileCenter.featureDisabledTitle': 'Prostor znalostí není povolen',
-  'fileCenter.featureDisabledHint':
-    'Souhrny dokumentů jsou k dispozici, když je povolena funkce Knowledge Space.',
+  'fileCenter.featureDisabledHint': 'Souhrny dokumentů jsou k dispozici, když je povolena funkce Knowledge Space.',
   'fileCenter.createFailed': 'Vytvoření balíčku se nezdařilo',
   'fileCenter.updateFailed': 'Aktualizace balíčku se nezdařila',
   'fileCenter.deleteFailed': 'Smazání se nezdařilo',
@@ -1409,14 +1253,10 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'Zavřít obrys',
   'canvas.mindMapSideToolbar.outlineEmpty': 'Zatím žádný obsah uzlu',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'AI inteligentní generace',
-  'canvas.mindMapSideToolbar.outlineEditHint':
-    'Poklepáním na text uzlu jej přímo upravíte v reálném čase.',
-  'canvas.mindMapSideToolbar.outlineIntro':
-    'Pomocí obrysu upravte strukturu mapy, přetažením upravte pořadí a vložte více čar a přidejte je v dávkách.',
-  'canvas.mindMapSideToolbar.outlineDragHint':
-    'Přetažením upravte pořadí; umístěte jej nad/pod uzel pro sourozeneckou transpozici a vložte jej doprostřed pro podřízený uzel',
-  'canvas.mindMapSideToolbar.outlinePasteHint':
-    'Po výběru uzlu a vložení více řádků textu lze v dávkách přidat uzly stejné úrovně',
+  'canvas.mindMapSideToolbar.outlineEditHint': 'Poklepáním na text uzlu jej přímo upravíte v reálném čase.',
+  'canvas.mindMapSideToolbar.outlineIntro': 'Pomocí obrysu upravte strukturu mapy, přetažením upravte pořadí a vložte více čar a přidejte je v dávkách.',
+  'canvas.mindMapSideToolbar.outlineDragHint': 'Přetažením upravte pořadí; umístěte jej nad/pod uzel pro sourozeneckou transpozici a vložte jej doprostřed pro podřízený uzel',
+  'canvas.mindMapSideToolbar.outlinePasteHint': 'Po výběru uzlu a vložení více řádků textu lze v dávkách přidat uzly stejné úrovně',
   'canvas.mindMapPaste.inserted': 'Vloženo {count} sourozenecké uzly',
   'canvas.mindMapPaste.truncated': 'Překročen limit, vloženo pouze prvních 50 řádků',
   'canvas.mindMapSideToolbar.realtimeSync': 'Synchronizace v reálném čase',
@@ -1426,53 +1266,40 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'smazat větev',
   'canvas.mindMapSideToolbar.expandBranch': 'Rozbalte větev',
   'canvas.mindMapSideToolbar.collapseBranch': 'zavřít větev',
-  'canvas.mindMapSideToolbar.aiGenerateDesc':
-    'Na základě aktuálního tématu inteligentně jednou větou rozšiřte strukturu myšlenkové mapy.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc': 'Na základě aktuálního tématu inteligentně jednou větou rozšiřte strukturu myšlenkové mapy.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'Otevřete schéma dutého držáku',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'Opusťte schéma vyhloubené konzoly',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'Obnovit celý obraz',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'ikonu obnovení',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
-    'Obnovit přepíše aktuální obrázek obrázkem před zadáním vyhloubení. Vyhloubené uzly se vyplní a vámi změněný text se zakryje. Pokračovat?',
-  'canvas.mindMapSideToolbar.learningSheetIntro':
-    'Vyberte metodu pro vytvoření vyhloubeného diagramu lešení, vhodného pro procvičování a opakování ve třídě.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'Obnovit přepíše aktuální obrázek obrázkem před zadáním vyhloubení. Vyhloubené uzly se vyplní a vámi změněný text se zakryje. Pokračovat?',
+  'canvas.mindMapSideToolbar.learningSheetIntro': 'Vyberte metodu pro vytvoření vyhloubeného diagramu lešení, vhodného pro procvičování a opakování ve třídě.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'Nechte vše prázdné',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
-    'Kromě ústředního tématu jsou všechny ostatní uzly vyhloubeny a referenční odpovědi jsou zobrazeny pod diagramem.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'Kromě ústředního tématu jsou všechny ostatní uzly vyhloubeny a referenční odpovědi jsou zobrazeny pod diagramem.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Vypusťte všechny uzly',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'Náhodně ponecháno prázdné',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
-    'Systém automaticky náhodně vyhloubí asi 20 % uzlů a referenční odpověď se zobrazí pod diagramem.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
-    '{count} uzly byly vyprázdněny · Esc zavřete',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'Systém automaticky náhodně vyhloubí asi 20 % uzlů a referenční odpověď se zobrazí pod diagramem.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} uzly byly vyprázdněny · Esc zavřete',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Vlastní vyhloubení',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
-    'Myš se promění v kladivo, kliknutím na uzel jej vyhloubíte; znovu klikněte pro obnovení.',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'Myš se promění v kladivo, kliknutím na uzel jej vyhloubíte; znovu klikněte pro obnovení.',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'Otevřeno · Vytaženo {count} uzlů',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
-    'V dutém režimu · Klikněte na uzel na plátně',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'V dutém režimu · Klikněte na uzel na plátně',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'Vlastní knockout režim',
-  'canvas.mindMapSideToolbar.learningSheetPickHint':
-    'Kliknutím na uzel jej vyprázdníte, dalším kliknutím obnovíte · {count} byl vyprázdněn · Esc ukončíte',
+  'canvas.mindMapSideToolbar.learningSheetPickHint': 'Kliknutím na uzel jej vyprázdníte, dalším kliknutím obnovíte · {count} byl vyprázdněn · Esc ukončíte',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'Dokončit',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
-    'Centrální uzel a uzel struktury nelze vyhloubit',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'Centrální uzel a uzel struktury nelze vyhloubit',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Vyhloubit uzly',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'Náhodně vyhloubené uzly',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'Obnovit text uzlu',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'Skrýt referenční odpovědi',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'Uchovávejte referenční odpovědi',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
-    'Po zavření se odpověď nezobrazí na plátně v oblasti vyřazení',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'Po zavření se odpověď nezobrazí na plátně v oblasti vyřazení',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Referenční odpovědi na plátno',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'show',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'skrýt',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'Klávesová zkratka: Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'Otevřete MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle':
-    'Vytvářejte studijní listy jediným kliknutím, abyste zefektivnili kontrolu',
-  'canvas.toolbar.learningSheetExportNudgeDesc':
-    'Export do PNG nebo PDF, tisk a sdílení se studenty pro praxi.',
+  'canvas.toolbar.learningSheetExportNudgeTitle': 'Vytvářejte studijní listy jediným kliknutím, abyste zefektivnili kontrolu',
+  'canvas.toolbar.learningSheetExportNudgeDesc': 'Export do PNG nebo PDF, tisk a sdílení se studenty pro praxi.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'věděl',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'Už to nepřipomínej',
   'diagram.flow.newCause': 'nové důvody',
@@ -1552,8 +1379,7 @@ export default {
   'editor.savedSuccess': 'uloženo',
   'editor.saveNeedsLogin': 'Přihlaste se a uložte',
   'editor.saveWaitForGeneration': 'Před uložením prosím počkejte na dokončení generování AI.',
-  'editor.saveBlockedSubgraphPreview':
-    'Před uložením si prosím osvojte nebo zrušte náhled dílčího obrázku AI.',
+  'editor.saveBlockedSubgraphPreview': 'Před uložením si prosím osvojte nebo zrušte náhled dílčího obrázku AI.',
   'editor.saveBlockedCollabActive': 'Uložte změny podle relace spolupráce během živé spolupráce',
   'editor.saveBlockedCollabGuest': 'Během spolupráce může ukládat pouze hostitel',
   'editor.saveNothingToSave': 'Nothing to save yet',
@@ -1564,8 +1390,7 @@ export default {
   'editor.redo': 'Předělat',
   'editor.saveDiagram': 'Uložit graf',
   'editor.selectDiagramType': 'Vyberte typ grafu',
-  'editor.slotsFull':
-    'Prostor je plný a automatické ukládání není možné. Odstraňte stávající ikony, abyste uvolnili místo.',
+  'editor.slotsFull': 'Prostor je plný a automatické ukládání není možné. Odstraňte stávající ikony, abyste uvolnili místo.',
   'editor.undo': 'Zrušit',
   'editor.zoomIn': 'zvětšit',
   'editor.zoomOut': 'oddálit',
@@ -1605,8 +1430,7 @@ export default {
   'landing.diagramGrid.tree_map.title': 'stromový diagram',
   'landing.diagramGrid.voice_notes.desc': 'Záznam vygenerované mapy',
   'landing.diagramGrid.voice_notes.title': 'Hlasové poznámky',
-  'landing.template.freePlaceholder':
-    'Popište téma nebo strukturální požadavky, jako jsou větve, kroky, kategorie...nebo si níže vyberte šablonu ilustrace',
+  'landing.template.freePlaceholder': 'Popište téma nebo strukturální požadavky, jako jsou větve, kroky, kategorie...nebo si níže vyberte šablonu ilustrace',
   'landing.template.slot.criterion': 'Klasifikační kritéria',
   'landing.template.slot.event': 'událost',
   'landing.template.slot.itemA': 'Věc A',
@@ -1629,8 +1453,7 @@ export default {
   'mindgraphLanding.dialogSharedTitle': 'Spolupracujte',
   'mindgraphLanding.import': 'importovat',
   'mindgraphLanding.languageMenuTitle': 'Jazyk (rozhraní synchronizované s výstupem AI)',
-  'mindgraphLanding.inputPlaceholder':
-    'Popište svou ikonu nebo níže vyberte konkrétní šablonu ikony...',
+  'mindgraphLanding.inputPlaceholder': 'Popište svou ikonu nebo níže vyberte konkrétní šablonu ikony...',
   'mindgraphLanding.join': 'přidat se',
   'mindgraphLanding.joinFailed': 'Připojení se nezdařilo',
   'mindgraphLanding.joinPresentationFailed': 'Nepodařilo se připojit k ukázce',
@@ -1639,16 +1462,13 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'Nelze načíst relaci v kampusu',
   'mindgraphLanding.networkError': 'chyba sítě',
   'mindgraphLanding.networkErrorJoin': 'Chyba sítě, připojení se nezdařilo',
-  'mindgraphLanding.orgSessionsEmpty':
-    'V současné době nejsou k dispozici žádné relace spolupráce na akademické půdě, ke kterým by se bylo možné připojit (vyžaduje, aby kolegové měli zapnutou „spolupráci na univerzitě“).',
+  'mindgraphLanding.orgSessionsEmpty': 'V současné době nejsou k dispozici žádné relace spolupráce na akademické půdě, ke kterým by se bylo možné připojit (vyžaduje, aby kolegové měli zapnutou „spolupráci na univerzitě“).',
   'mindgraphLanding.participantsOnline': '{n} lidí online',
   'mindgraphLanding.schoolCollab': 'Spolupráce na akademické půdě',
-  'mindgraphLanding.sharedCodeHint':
-    'Zadejte kód pozvánky (xxx-xxx), abyste se připojili ke společné relaci druhé strany.',
+  'mindgraphLanding.sharedCodeHint': 'Zadejte kód pozvánky (xxx-xxx), abyste se připojili ke společné relaci druhé strany.',
   'mindgraphLanding.sharedCollab': 'Spolupracujte',
   'mindgraphLanding.joinDiagramEdit': 'Přidat editor ikon',
-  'mindgraphLanding.welcome':
-    '{username}Dobrý den, jsem asistent myšlenkového diagramu MindGraph AI',
+  'mindgraphLanding.welcome': '{username}Dobrý den, jsem asistent myšlenkového diagramu MindGraph AI',
   'canvasPage.collabReconnecting': 'Obnovování spolupráce...',
   'canvasPage.collabConnectionFailed': 'Spojení pro spolupráci bylo odpojeno.',
   'canvasPage.collabRetryConnection': 'Zkuste to znovu',
@@ -1730,15 +1550,13 @@ export default {
   'canvas.ribbon.shareToSeminar': 'Sdílejte se sdružením pro výuku a výzkum',
   'canvas.ribbon.shareToSeminarTip': 'Odešlete aktuálně uloženou mapu na probíhající seminář',
   'canvas.ribbon.shareToSeminarEmpty': 'Zatím neprobíhají žádné výukové semináře',
-  'canvas.ribbon.shareToSeminarHint':
-    'Nejprve začněte nebo se připojte k výukovému semináři na MindMate a poté se vraťte a sdílejte tuto mapu.',
+  'canvas.ribbon.shareToSeminarHint': 'Nejprve začněte nebo se připojte k výukovému semináři na MindMate a poté se vraťte a sdílejte tuto mapu.',
   'canvas.ribbon.shareToSeminarConfirm': 'podíl',
   'canvas.ribbon.shareToSeminarNote': 'PS (volitelné)',
   'canvas.ribbon.shareToSeminarDone': 'Sdíleno s „{title}“',
   'canvas.ribbon.shareToSeminarFailed': 'Sdílení se nezdařilo, zkuste to prosím znovu',
   'canvas.ribbon.shareToSeminarNeedSave': 'Nejprve prosím uložte tuto mapu',
-  'canvas.ribbon.shareToSeminarLogin':
-    'Chcete-li sdílet výukové a výzkumné fórum, musíte se přihlásit',
+  'canvas.ribbon.shareToSeminarLogin': 'Chcete-li sdílet výukové a výzkumné fórum, musíte se přihlásit',
   'canvas.ribbon.tip.bold': 'Označte text vybraného uzlu tučným písmem',
   'canvas.ribbon.tip.italic': 'Nastavit text vybraného uzlu na kurzívu',
   'canvas.ribbon.tip.alignLeft': 'Text uzlu zarovnán doleva',
@@ -1764,8 +1582,7 @@ export default {
   'canvas.ribbon.historyRenamed': 'Snímek byl přejmenován',
   'canvas.ribbon.historyRenameFailed': 'Přejmenování se nezdařilo, zkuste to prosím znovu',
   'canvas.ribbon.historyDelete': 'Smazat snímek',
-  'canvas.ribbon.historyDeleteConfirm':
-    'Opravdu chcete smazat "{name}"? Tuto akci nelze vrátit zpět.',
+  'canvas.ribbon.historyDeleteConfirm': 'Opravdu chcete smazat "{name}"? Tuto akci nelze vrátit zpět.',
   'canvas.ribbon.historyEmpty': 'Po uložení se zde zobrazí historická verze',
   'canvas.ribbon.historyRestoreUndo': 'Před obnovením aktuální verze',
   'canvas.ribbon.groupDanger': 'resetovat',
@@ -1798,14 +1615,12 @@ export default {
   'canvas.ribbon.docGenerate': 'Generování dokumentu',
   'canvas.ribbon.webGenerate': 'Generování webových odkazů',
   'canvas.ribbon.voiceSummary': 'Shrnutí záznamu',
-  'canvas.ribbon.sourceLocked':
-    'Aktuální mapa používá jako zdroj {source}. Před přechodem na jiný způsob generování vytvořte prosím novou mapu.',
+  'canvas.ribbon.sourceLocked': 'Aktuální mapa používá jako zdroj {source}. Před přechodem na jiný způsob generování vytvořte prosím novou mapu.',
   'canvas.ribbon.sourceKind.doc': 'dokument',
   'canvas.ribbon.sourceKind.web': 'Webový odkaz',
   'canvas.ribbon.sourceKind.voice': 'záznam',
   'canvas.ribbon.assocLine': 'přidružená linka',
-  'canvas.ribbon.assocLineHint':
-    'Pro připojení klikněte na jiný uzel. Esc nebo prázdné plátno pro zrušení.',
+  'canvas.ribbon.assocLineHint': 'Pro připojení klikněte na jiný uzel. Esc nebo prázdné plátno pro zrušení.',
   'canvas.ribbon.assocLineSameSide': 'Asociační linky mohou spojovat pouze uzly na stejné straně',
   'canvas.ribbon.assocLineDelete': 'Smazat související řádky',
   'canvas.ribbon.summary': 'shrnutí',
@@ -1813,20 +1628,15 @@ export default {
   'canvas.ribbon.insertIcon': 'ikona',
   'canvas.ribbon.insertLink': 'Odkaz',
   'canvas.ribbon.makeLearningSheet': 'Udělejte si studijní list',
-  'canvas.ribbon.makeLearningSheetHint':
-    'Vytvářejte studijní listy jediným kliknutím, abyste zefektivnili kontrolu',
+  'canvas.ribbon.makeLearningSheetHint': 'Vytvářejte studijní listy jediným kliknutím, abyste zefektivnili kontrolu',
   'canvas.dragPractice.toolbar': 'Cvičení drag and drop',
-  'canvas.dragPractice.toolbarTip':
-    'Dokončení učebny přetažením: nezávislé vyhloubení, přetažení částí slov zpět do obrázku pro kontrolu',
+  'canvas.dragPractice.toolbarTip': 'Dokončení učebny přetažením: nezávislé vyhloubení, přetažení částí slov zpět do obrázku pro kontrolu',
   'canvas.dragPractice.title': 'Cvičení drag and drop',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint':
-    'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint':
-    'Klikněte na uzel, aby byl prázdný · Vybráno {count} · Po dokončení začněte kliknutím níže',
-  'canvas.dragPractice.pickThenStart':
-    'Kliknutím na uzel jej nastavte jako prázdné místo a poté klikněte na „Zahájit praxi“ na pravé straně',
+  'canvas.dragPractice.pickHint': 'Klikněte na uzel, aby byl prázdný · Vybráno {count} · Po dokončení začněte kliknutím níže',
+  'canvas.dragPractice.pickThenStart': 'Kliknutím na uzel jej nastavte jako prázdné místo a poté klikněte na „Zahájit praxi“ na pravé straně',
   'canvas.dragPractice.start': 'Začněte cvičit',
   'canvas.dragPractice.restart': 'restartovat',
   'canvas.dragPractice.restarted': 'Cvičení bylo znovu zahájeno',
@@ -1834,8 +1644,7 @@ export default {
   'canvas.dragPractice.allDone': 'Vše hotovo, skvělé!',
   'canvas.dragPractice.needBlanks': 'Nejprve prosím vyberte alespoň jeden cvičný slot',
   'canvas.dragPractice.fullBlankTitle': 'vypustit všechny',
-  'canvas.dragPractice.fullBlankDesc':
-    'Ponechte centrální uzel a před spuštěním nastavte všechny ostatní na prázdný.',
+  'canvas.dragPractice.fullBlankDesc': 'Ponechte centrální uzel a před spuštěním nastavte všechny ostatní na prázdný.',
   'canvas.dragPractice.randomTitle': 'náhodné prohlubování',
   'canvas.dragPractice.randomDesc': 'Začněte náhodným výběrem některých uzlů jako volných míst.',
   'canvas.dragPractice.customTitle': 'Ruční kliknutí',
@@ -1844,8 +1653,7 @@ export default {
   'canvas.dragPractice.emptyNode': 'Prázdné uzly nelze použít jako cvičné sloty',
   'canvas.ribbon.selectTwoNodes': 'Nejprve vyberte dva uzly',
   'canvas.ribbon.insertComingSoon': 'Možnost vkládání bude brzy k dispozici',
-  'canvas.ribbon.summaryNeedSiblings':
-    'Vyberte prosím po sobě jdoucí uzly pod stejným nadřazeným uzlem',
+  'canvas.ribbon.summaryNeedSiblings': 'Vyberte prosím po sobě jdoucí uzly pod stejným nadřazeným uzlem',
   'canvas.ribbon.summaryDelete': 'Smazat souhrn',
   'canvas.ribbon.linkName': 'jméno',
   'canvas.ribbon.linkUrl': 'Adresa odkazu',
@@ -1854,16 +1662,14 @@ export default {
   'canvas.ribbon.imageUrl': 'Adresa obrázku',
   'canvas.ribbon.imagePick': 'Vyberte obrázek',
   'canvas.ribbon.imageInvalid': 'Zadejte platnou adresu obrázku nebo vyberte soubor',
-  'canvas.ribbon.imageTooLarge':
-    'Obrázek je příliš velký, změňte jej na menší soubor nebo použijte adresu URL',
+  'canvas.ribbon.imageTooLarge': 'Obrázek je příliš velký, změňte jej na menší soubor nebo použijte adresu URL',
   'canvas.ribbon.imageConfirm': 'přidat obrázek',
   'canvas.ribbon.clearIcon': 'odstranit ikonu',
   'canvas.ribbon.openLink': 'otevřít odkaz',
   'canvas.ribbon.enlargeImage': 'Kliknutím obrázek zvětšíte',
   'canvas.ribbon.aiHero.doc.ribbon': 'Zušlechťování dokumentu',
   'canvas.ribbon.aiHero.doc.title': 'Nahrajte dokumenty',
-  'canvas.ribbon.aiHero.doc.line1':
-    'Převádějte dokumenty na myšlenkové mapy a inteligentně zpřesňujte klíčové body',
+  'canvas.ribbon.aiHero.doc.line1': 'Převádějte dokumenty na myšlenkové mapy a inteligentně zpřesňujte klíčové body',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'Webová stránka pro čtení map',
   'canvas.ribbon.aiHero.web.title': 'Přepis webového odkazu',
@@ -1879,27 +1685,23 @@ export default {
   'canvas.ribbon.aiHero.chat.line2': 'Importujte konverzace a generujte mapy jediným kliknutím',
   'canvas.ribbon.aiHero.classroom.ribbon': 'učební artefakt',
   'canvas.ribbon.aiHero.classroom.title': 'Otevřete přednáškový sál myšlení',
-  'canvas.ribbon.aiHero.classroom.line1':
-    'Nechte učitele umělé inteligence mluvit s vámi kolem této myšlenkové mapy',
+  'canvas.ribbon.aiHero.classroom.line1': 'Nechte učitele umělé inteligence mluvit s vámi kolem této myšlenkové mapy',
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'Vydlabejte držák',
   'canvas.ribbon.aiHero.learningSheet.title': 'Schéma dutého držáku',
-  'canvas.ribbon.aiHero.learningSheet.line1':
-    'Vyberte si náhodné nebo přizpůsobené vyhloubení, vhodné pro procvičování a kontrolu ve třídě',
+  'canvas.ribbon.aiHero.learningSheet.line1': 'Vyberte si náhodné nebo přizpůsobené vyhloubení, vhodné pro procvičování a kontrolu ve třídě',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'brainstorming',
   'canvas.ribbon.aiHero.brainstorm.title': 'AI brainstorming',
   'canvas.ribbon.aiHero.brainstorm.line1': 'Vyberte uzel pro generování návrhů větví',
-  'canvas.ribbon.aiHero.brainstorm.line2':
-    'Zaškrtněte ji a použijte ji na mapu nebo ji přetáhněte na plátno.',
+  'canvas.ribbon.aiHero.brainstorm.line2': 'Zaškrtněte ji a použijte ji na mapu nebo ji přetáhněte na plátno.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'Změnit dialog',
   'canvas.ribbon.aiHero.oneSentence.title': 'Konverzační modifikace',
   'canvas.ribbon.aiHero.oneSentence.line1': 'Jednou větou popište téma nebo požadavek na úpravu',
   'canvas.ribbon.aiHero.oneSentence.line2': 'Inteligentně generujte a upravujte mapy',
   'canvas.ribbon.aiHero.link.ribbon': 'vložit',
   'canvas.ribbon.aiHero.link.title': 'Přidat odkaz',
-  'canvas.ribbon.aiHero.link.line1':
-    'Zobrazovaný název uzlu, úplná adresa je skryta v ikoně odkazu',
+  'canvas.ribbon.aiHero.link.line1': 'Zobrazovaný název uzlu, úplná adresa je skryta v ikoně odkazu',
   'canvas.ribbon.aiHero.link.line2': '',
   'canvas.hero.image.ribbon': 'vložit',
   'canvas.hero.image.title': 'přidat obrázek',
@@ -1915,13 +1717,11 @@ export default {
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'spolupráce',
   'canvas.hero.collab.title': 'Online spolupráce',
-  'canvas.hero.collab.line1':
-    'Povolte spolupráci v rámci školy nebo zvací kód a pozvěte kolegy, aby společně upravovali obrázky',
+  'canvas.hero.collab.line1': 'Povolte spolupráci v rámci školy nebo zvací kód a pozvěte kolegy, aby společně upravovali obrázky',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'Vývozní',
   'canvas.hero.worksheet.title': 'Export do DOC/PDF',
-  'canvas.hero.worksheet.line1':
-    'Nastavte záhlaví studijního listu a možnosti papíru, náhled a export',
+  'canvas.hero.worksheet.line1': 'Nastavte záhlaví studijního listu a možnosti papíru, náhled a export',
   'canvas.hero.worksheet.line2': '',
   'canvas.hero.slotFull.ribbon': 'Galerie',
   'canvas.hero.slotFull.title': 'Galerie je plná',
@@ -1936,25 +1736,20 @@ export default {
   'canvas.voiceCommandGuide.example.update_center': '"Změnit téma na odborné vzdělávání"',
   'canvas.voiceCommandGuide.example.delete_node': '"Smazat pobočku v Číně"',
   'canvas.voiceCommandGuide.example.explain_node': '"Vysvětlete Čínu"',
-  'canvas.voiceCommandGuide.example.start_inline_recommendations':
-    '"Udělejte asociační doporučení pro tento uzel."',
+  'canvas.voiceCommandGuide.example.start_inline_recommendations': '"Udělejte asociační doporučení pro tento uzel."',
   'canvas.gestureGuide.dragNode': 'mobilní uzel',
   'canvas.gestureGuide.dragNodeHint': 'Táhněte jedním prstem',
-  'canvas.gestureGuide.slashDeleteHint':
-    'Přejeďte shora dolů jedním prstem nebo kliknutím levým tlačítkem',
-  'canvas.gestureGuide.slashSiblingHint':
-    'Přejeďte jedním prstem doleva nebo doprava nebo klikněte levým tlačítkem',
+  'canvas.gestureGuide.slashDeleteHint': 'Přejeďte shora dolů jedním prstem nebo kliknutím levým tlačítkem',
+  'canvas.gestureGuide.slashSiblingHint': 'Přejeďte jedním prstem doleva nebo doprava nebo klikněte levým tlačítkem',
   'canvas.gestureGuide.slashChild': 'Přidat podřízený uzel',
-  'canvas.gestureGuide.slashChildHint':
-    'Přejeďte zespodu nahoru jedním prstem nebo kliknutím levým tlačítkem',
+  'canvas.gestureGuide.slashChildHint': 'Přejeďte zespodu nahoru jedním prstem nebo kliknutím levým tlačítkem',
   'canvas.inlineRecPicker.prevPage': 'Předchozí stránka',
   'canvas.inlineRecPicker.nextPage': 'Další stránka',
   'canvas.toolbar.moreApps': 'Více aplikací',
   'canvas.topBar.shareCommunity': 'Sdílejte do komunity',
   'canvas.hero.communityExport.ribbon': 'podíl',
   'canvas.hero.communityExport.title': 'Sdílejte do komunity',
-  'canvas.hero.communityExport.line1':
-    'Vyplňte název a kategorii, vygenerujte miniaturu a publikujte ji',
+  'canvas.hero.communityExport.line1': 'Vyplňte název a kategorii, vygenerujte miniaturu a publikujte ji',
   'canvas.hero.communityExport.line2': '',
   'canvas.hero.communityExport.editTitle': 'Upravit příspěvek komunity',
 } as const

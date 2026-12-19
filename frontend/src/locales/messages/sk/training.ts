@@ -9,11 +9,9 @@ export default {
   'training.searchOrg': 'Vyhľadajte školy',
   'training.teacherTotal': '{n} učiteľov',
   'training.onlineNow': 'Momentálne online {n}',
-  'training.confirmStart':
-    'Na začiatku sa vyčistí priestor a skontroluje sa počet online učiteľov. Keď bude trieda pripravená, kliknite na kurz, aby sa do tejto triedy dostali všetci online učitelia. Škola môže mať naraz iba jeden tréning.',
+  'training.confirmStart': 'Na začiatku sa vyčistí priestor a skontroluje sa počet online učiteľov. Keď bude trieda pripravená, kliknite na kurz, aby sa do tejto triedy dostali všetci online učitelia. Škola môže mať naraz iba jeden tréning.',
   'training.moduleReady': 'Učebňa je pripravená, kliknutím na kurz začnite učiť.',
-  'training.startFirst':
-    'Najprv kliknite na „Štart“ a potom, keď bude trieda pripravená, vyberte kurz.',
+  'training.startFirst': 'Najprv kliknite na „Štart“ a potom, keď bude trieda pripravená, vyberte kurz.',
   'training.start': 'začať',
   'training.stop': 'zastaviť',
   'training.free': 'zadarmo',
@@ -43,8 +41,7 @@ export default {
   'training.builder.systemBadge': 'systém',
   'training.builder.preview': 'Ukážka',
   'training.builder.previewHint': 'Učiteľský pohľad',
-  'training.builder.previewEmpty':
-    'Na strane učiteľa tejto stránky nie je žiadny obsah na zobrazenie.',
+  'training.builder.previewEmpty': 'Na strane učiteľa tejto stránky nie je žiadny obsah na zobrazenie.',
   'training.builder.addSlide': 'Pridajte snímky',
   'training.builder.collapseSlides': 'Zbaliť snímku',
   'training.builder.expandSlides': 'Rozbaliť snímku',
@@ -99,38 +96,28 @@ export default {
   'training.builder.empty': 'Zatiaľ neexistuje žiadny kurz, najskôr vytvorte nový.',
   'training.builder.info': 'Informácie o kurze',
   'training.builder.menuLabel': 'Používateľské menu',
-  'training.builder.menuLabelHint':
-    'Po jeho vyplnení sa zobrazí v ponuke avatara používateľa. Kliknutím spustíte túto lekciu. Ak chcete, aby sa nezobrazovalo, ponechajte prázdne.',
+  'training.builder.menuLabelHint': 'Po jeho vyplnení sa zobrazí v ponuke avatara používateľa. Kliknutím spustíte túto lekciu. Ak chcete, aby sa nezobrazovalo, ponechajte prázdne.',
   'training.builder.menuLabelPlaceholder': 'Napríklad: Úvod do októbrovej aktualizácie',
   'training.builder.menuLabelTooLong': 'Názvy menu môžu mať dĺžku až 40 znakov.',
-  'training.builder.menuLabelLimit':
-    'Používateľské menu je plné, najprv odstráňte položku a potom ju pridajte.',
+  'training.builder.menuLabelLimit': 'Používateľské menu je plné, najprv odstráňte položku a potom ju pridajte.',
   'training.october.menu': 'Októbrová aktualizácia',
   'training.october.ribbon': 'októbra',
   'training.october.title': 'Októbrová aktualizácia',
-  'training.october.lead':
-    'Zmeny v plátne, účtoch, vzdelávacích priestoroch a školeniach v škole od augusta do súčasnosti.',
+  'training.october.lead': 'Zmeny v plátne, účtoch, vzdelávacích priestoroch a školeniach v škole od augusta do súčasnosti.',
   'training.october.canvas': 'Plátno a myšlienková mapa',
-  'training.october.canvasBody':
-    'Unique Canvas|Osem typov myšlienkových máp a pojmových máp zdieľa rovnakú sadu kariet. \nTvar uzla | zaoblené rohy, obdĺžnik, elipsa alebo podčiarknutie, zladenie farieb sleduje motív dúhy a motív plných farieb pokrýva celý obrázok. \nDvojjazyčné | Generate vypíše primárny jazyk a pridá menší riadok pre druhý jazyk. \nDvojitá bublina | Zachovajte aspoň jeden pár podobností a rozdielov. \nPokračovať v pridávaní | Stlačením klávesu Enter pridáte ďalšiu úroveň pozdĺž aktuálne vybratého uzla. \nObrysy a gestá | Na týchto postavách je možné zapnúť aj hierarchické obrysy a popisy gest.',
+  'training.october.canvasBody': 'Unique Canvas|Osem typov myšlienkových máp a pojmových máp zdieľa rovnakú sadu kariet. \nTvar uzla | zaoblené rohy, obdĺžnik, elipsa alebo podčiarknutie, zladenie farieb sleduje motív dúhy a motív plných farieb pokrýva celý obrázok. \nDvojjazyčné | Generate vypíše primárny jazyk a pridá menší riadok pre druhý jazyk. \nDvojitá bublina | Zachovajte aspoň jeden pár podobností a rozdielov. \nPokračovať v pridávaní | Stlačením klávesu Enter pridáte ďalšiu úroveň pozdĺž aktuálne vybratého uzla. \nObrysy a gestá | Na týchto postavách je možné zapnúť aj hierarchické obrysy a popisy gest.',
   'training.october.explain': 'Vysvetlenie a vyhĺbenie',
-  'training.october.explainBody':
-    'Postupujte podľa schémy | kruh, stĺp, kontrastná strana, príčina a následok alebo dvojica mostíkov. \nHow to say node|Povedz, či ide o asociáciu, atribút, kategóriu, krok alebo most. \nKnockout|Kliknutím ponecháte prázdne, dvojitým kliknutím upravíte.',
+  'training.october.explainBody': 'Postupujte podľa schémy | kruh, stĺp, kontrastná strana, príčina a následok alebo dvojica mostíkov. \nHow to say node|Povedz, či ide o asociáciu, atribút, kategóriu, krok alebo most. \nKnockout|Kliknutím ponecháte prázdne, dvojitým kliknutím upravíte.',
   'training.october.account': 'účtu',
-  'training.october.accountBody':
-    'Okno nastavenia | Účet, zabezpečenie, jazyk a zásuvný modul sú spojené a jazyk sa prejaví okamžite.\nAvatar | Nakrájajte na kruh a uložte do cloudu.\nZostať prihlásený | Nie je potrebné sa znova prihlasovať do rovnakého prehliadača, kým sú vaše prihlasovacie údaje stále platné. \nPrebieha offline | Toto zariadenie sa nemôže vrátiť samoobnovením. \nNázov školy | Zobrazuje sa pod názvom na bočnom paneli.',
+  'training.october.accountBody': 'Okno nastavenia | Účet, zabezpečenie, jazyk a zásuvný modul sú spojené a jazyk sa prejaví okamžite.\nAvatar | Nakrájajte na kruh a uložte do cloudu.\nZostať prihlásený | Nie je potrebné sa znova prihlasovať do rovnakého prehliadača, kým sú vaše prihlasovacie údaje stále platné. \nPrebieha offline | Toto zariadenie sa nemôže vrátiť samoobnovením. \nNázov školy | Zobrazuje sa pod názvom na bočnom paneli.',
   'training.october.learning': 'priestor na učenie',
-  'training.october.learningBody':
-    'Obrázky práce | Uložené v cloude. Otvorte kartu a môžete ju vyberať, posúvať a približovať. \nPočiatočné heslo | sa zobrazuje iba v prípade, že ho študent nezmenil a dostane ho iba triedny učiteľ alebo supersprávca. Po vykonaní zmien odstráňte čistý text. \nPredĺžiť termín|Učitelia môžu predĺžiť termín len pre jedného študenta.\nVyplňte obrázok | Kartičky s chýbajúcimi obrázkami je možné doplniť jedným.',
+  'training.october.learningBody': 'Obrázky práce | Uložené v cloude. Otvorte kartu a môžete ju vyberať, posúvať a približovať. \nPočiatočné heslo | sa zobrazuje iba v prípade, že ho študent nezmenil a dostane ho iba triedny učiteľ alebo supersprávca. Po vykonaní zmien odstráňte čistý text. \nPredĺžiť termín|Učitelia môžu predĺžiť termín len pre jedného študenta.\nVyplňte obrázok | Kartičky s chýbajúcimi obrázkami je možné doplniť jedným.',
   'training.october.course': 'školenia',
-  'training.october.courseBody':
-    'Strana za stránkou | Rozprávanie, hudba, video, zamknuté ponuky alebo kontextové okná a maskoti. \nPrejdite do používateľského menu | vyplňte názov kurzu a kliknutím spustite túto lekciu. \nPotiahnuť na rovnakú stranu|Počas vyučovania môžu byť učitelia potiahnutí na stranu, ktorú si prezerajú.',
+  'training.october.courseBody': 'Strana za stránkou | Rozprávanie, hudba, video, zamknuté ponuky alebo kontextové okná a maskoti. \nPrejdite do používateľského menu | vyplňte názov kurzu a kliknutím spustite túto lekciu. \nPotiahnuť na rovnakú stranu|Počas vyučovania môžu byť učitelia potiahnutí na stranu, ktorú si prezerajú.',
   'training.october.talk': 'MindMate a študijný klub',
-  'training.october.talkBody':
-    'Seminár je offline | Zostaňte v spojení, kým hostiteľ neskončí. \nOrganizovať konverzácie | Môžete pripnúť, premenovať, odstrániť a vidieť, kto si prečítal vašu reč. \nUložiť do galérie | Obrázky zo seminára je možné uložiť do galérie a následne otvoriť. \nPodpis súkromnej správy | Súkromné ​​správy zo študijného klubu budú obsahovať meno druhej strany.',
+  'training.october.talkBody': 'Seminár je offline | Zostaňte v spojení, kým hostiteľ neskončí. \nOrganizovať konverzácie | Môžete pripnúť, premenovať, odstrániť a vidieť, kto si prečítal vašu reč. \nUložiť do galérie | Obrázky zo seminára je možné uložiť do galérie a následne otvoriť. \nPodpis súkromnej správy | Súkromné ​​správy zo študijného klubu budú obsahovať meno druhej strany.',
   'training.october.school': 'školská verzia',
-  'training.october.schoolBody':
-    'Každé vydanie | Trial, Basic, Standard a Professional zahŕňajú online spoluprácu, ukážky, zásuvné moduly prehliadača a API. \nRozdiely vo verzii|Počet sedadiel a koľko obrázkov je možné uložiť.',
+  'training.october.schoolBody': 'Každé vydanie | Trial, Basic, Standard a Professional zahŕňajú online spoluprácu, ukážky, zásuvné moduly prehliadača a API. \nRozdiely vo verzii|Počet sedadiel a koľko obrázkov je možné uložiť.',
   'training.builder.groupInteract': 'interaktívne',
   'training.builder.interactDrag': 'Presuňte kompozíciu',
   'training.builder.interactDragHint': 'Mark blanks, then drag the words in from the right',
@@ -225,12 +212,9 @@ export default {
   'training.builder.propsImageHint': 'Double-click the picture to crop it',
   'training.builder.animNode': 'Node',
   'training.builder.animDiagram': 'Whole diagram',
-  'training.builder.animDiagramHint':
-    'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
-  'training.builder.animDiagramTreeHint':
-    'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
-  'training.builder.animDiagramFitHint':
-    'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
+  'training.builder.animDiagramHint': 'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
+  'training.builder.animDiagramTreeHint': 'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
+  'training.builder.animDiagramFitHint': 'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
   'training.builder.animPickNode': 'Click a node in the diagram to give it an animation.',
   'training.builder.animAdd': 'Add to animation',
   'training.builder.animChrome': 'Button',
@@ -303,8 +287,7 @@ export default {
   'training.builder.subtitleSample': 'Subtitles appear here',
   'training.builder.voiceSync': 'Voiceover sync',
   'training.builder.voiceSyncShort': 'Sync',
-  'training.builder.voiceSyncHint':
-    'Set up the animations first, then match them in that order to the voiceover',
+  'training.builder.voiceSyncHint': 'Set up the animations first, then match them in that order to the voiceover',
   'training.builder.voiceSyncPlay': 'Play',
   'training.builder.voiceSyncNoLine': 'Write the slide voiceover on the media tab first',
   'training.builder.voiceSyncNoAnim': 'Add entrances in the animation pane first',
@@ -323,15 +306,11 @@ export default {
   'training.builder.diagramNone': 'No diagram',
   'training.builder.pullUsers': 'Presuňte všetkých učiteľov na túto stránku',
   'training.builder.mandatory': 'sila',
-  'training.builder.mandatoryHint':
-    'Nedokončení používatelia musia najskôr dokončiť túto lekciu. Po dokončení sa zaznamená do účtu a pri opätovnom zadaní sa už nezobrazí. Každá lekcia sa zaznamenáva samostatne.',
-  'training.builder.mandatoryConfirm':
-    'Nadobudne účinnosť ihneď po uložení. Všetci prihlásení používatelia, ktorí túto lekciu neabsolvovali, ňou prejdú a po dokončení sa už neobjavia.',
+  'training.builder.mandatoryHint': 'Nedokončení používatelia musia najskôr dokončiť túto lekciu. Po dokončení sa zaznamená do účtu a pri opätovnom zadaní sa už nezobrazí. Každá lekcia sa zaznamenáva samostatne.',
+  'training.builder.mandatoryConfirm': 'Nadobudne účinnosť ihneď po uložení. Všetci prihlásení používatelia, ktorí túto lekciu neabsolvovali, ňou prejdú a po dokončení sa už neobjavia.',
   'training.builder.alwaysPlay': 'Demo',
-  'training.builder.alwaysPlayHint':
-    'Zakaždým, keď vstúpim, prechádzam cez to znova a nezastavím sa, keď skončím. Obnovte stránku a skúste to znova.',
-  'training.builder.alwaysPlayConfirm':
-    'Nadobudne účinnosť ihneď po uložení. Všetci prihlásení používatelia absolvujú túto lekciu znova pri každom prihlásení a po dokončení sa nezastaví. Po jeho vypnutí sa už nebudú zobrazovať tí, ktorí ho absolvovali.',
+  'training.builder.alwaysPlayHint': 'Zakaždým, keď vstúpim, prechádzam cez to znova a nezastavím sa, keď skončím. Obnovte stránku a skúste to znova.',
+  'training.builder.alwaysPlayConfirm': 'Nadobudne účinnosť ihneď po uložení. Všetci prihlásení používatelia absolvujú túto lekciu znova pri každom prihlásení a po dokončení sa nezastaví. Po jeho vypnutí sa už nebudú zobrazovať tí, ktorí ho absolvovali.',
   'training.builder.vodLibrary': 'Online videotéka',
   'training.builder.vodFolder': 'priečinok',
   'training.builder.vodVideo': 'video',
@@ -346,19 +325,15 @@ export default {
   'training.builder.mascot': 'maskot',
   'training.builder.mascotRemove': 'Odstráňte maskota',
   'training.builder.mascotAi': 'AI mascot',
-  'training.builder.mascotAiHint':
-    'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
+  'training.builder.mascotAiHint': 'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
   'training.builder.mascotAiScript': 'Action script',
-  'training.builder.mascotAiPlaceholder':
-    'For example: hold a coffee, turn slowly, then nod, pleased with itself',
+  'training.builder.mascotAiPlaceholder': 'For example: hold a coffee, turn slowly, then nod, pleased with itself',
   'training.builder.mascotAiGenerate': 'Shoot',
   'training.builder.mascotAiAgain': 'Shoot again',
-  'training.builder.mascotAiWorking':
-    'On the green screen now. It will hop onto this slide when the take is ready.',
+  'training.builder.mascotAiWorking': 'On the green screen now. It will hop onto this slide when the take is ready.',
   'training.builder.mascotAiFailed': 'That take did not come out',
   'training.builder.mascotAiNeedSave': 'Save the course before this one goes on stage',
-  'training.builder.mascotAiMove':
-    'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
+  'training.builder.mascotAiMove': 'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
   'training.builder.mascotAiBlack': 'Black cat',
   'training.builder.mascotAiBlackLine': 'Unhurried engineer',
   'training.builder.mascotAiWhite': 'White cat',
@@ -398,8 +373,7 @@ export default {
   'training.builder.modal': 'Vyskakovacie okno',
   'training.builder.modalNone': 'Žiadne kontextové okná',
   'training.builder.notes': 'Poznámky k prednáške',
-  'training.builder.notesHint':
-    'Poznámky k prednáške napísané na tejto stránke sú viditeľné iba pre prednášajúceho.',
+  'training.builder.notesHint': 'Poznámky k prednáške napísané na tejto stránke sú viditeľné iba pre prednášajúceho.',
   'training.builder.topicChoices': 'Možnosti motívu',
   'training.builder.hideSlide': 'Hide slide',
   'training.builder.showSlide': 'Show slide',
@@ -447,8 +421,7 @@ export default {
   'training.builder.distributeVertical': 'Distribute vertically',
   'training.builder.find': 'Find',
   'training.builder.findReplace': 'Find and replace',
-  'training.builder.findReplaceHint':
-    'Searches text boxes, tables, notes and glasses lines on every slide',
+  'training.builder.findReplaceHint': 'Searches text boxes, tables, notes and glasses lines on every slide',
   'training.builder.findLabel': 'Find',
   'training.builder.replaceLabel': 'Replace with',
   'training.builder.findMatchCase': 'Match case',
@@ -468,27 +441,21 @@ export default {
   'training.builder.exportPdf': 'PDF handout',
   'training.builder.exportPptx': 'PowerPoint deck',
   'training.builder.exportScorm': 'SCORM 1.2 package',
-  'training.builder.exportScormNote':
-    'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
+  'training.builder.exportScormNote': 'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
   'training.courseDraftBadge': 'Not published',
-  'training.courseNotPublished':
-    'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
+  'training.courseNotPublished': 'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
   'training.builder.publish': 'Publish',
   'training.builder.publishing': 'Publishing…',
   'training.builder.published': 'Published',
-  'training.builder.publishDraftHint':
-    'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
-  'training.builder.publishChangesHint':
-    'You have unpublished changes. Classes still play the last published version until you publish again.',
+  'training.builder.publishDraftHint': 'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
+  'training.builder.publishChangesHint': 'You have unpublished changes. Classes still play the last published version until you publish again.',
   'training.builder.publishedHint': 'Classes play this version.',
   'training.builder.publishDone': 'Published. Classes now play this version.',
   'training.builder.publishFailed': 'Publish failed. Please try again.',
   'training.builder.slideshowEnd': 'End of slide show, click to exit.',
-  'training.builder.saveConflict':
-    'This course was changed in another window. Reload the page to keep editing.',
+  'training.builder.saveConflict': 'This course was changed in another window. Reload the page to keep editing.',
   'training.builder.scormNeedsPublish': 'Publish the course before exporting a SCORM package.',
-  'training.builder.exportScormPublishedNote':
-    'The package uses the published version. Unpublished changes are not included.',
+  'training.builder.exportScormPublishedNote': 'The package uses the published version. Unpublished changes are not included.',
   'training.builder.exportIncludeHidden': 'Include hidden slides',
   'training.builder.exportIncludeNotes': 'Include speaker notes',
   'training.builder.exportPptxNote': 'Each slide is a picture; edit text in MindGraph',
@@ -561,10 +528,8 @@ export default {
   'training.builder.slotCaption': 'Click to add caption',
   'training.builder.topicSingle': 'tému',
   'training.builder.topicRemove': 'vymazať',
-  'training.builder.topicDualHint':
-    'Dvojbublinový graf vyžaduje dva objekty. Učitelia naň môžu kliknúť počas vyučovania a okamžite sa vygeneruje.',
-  'training.builder.topicSingleHint':
-    'Pre každú alternatívu vyberte jednu tému. Učitelia naň môžu kliknúť počas vyučovania a okamžite sa vygeneruje.',
+  'training.builder.topicDualHint': 'Dvojbublinový graf vyžaduje dva objekty. Učitelia naň môžu kliknúť počas vyučovania a okamžite sa vygeneruje.',
+  'training.builder.topicSingleHint': 'Pre každú alternatívu vyberte jednu tému. Učitelia naň môžu kliknúť počas vyučovania a okamžite sa vygeneruje.',
   'training.builder.topicLabel': 'tému',
   'training.builder.topicEmpty': 'Zatiaľ nie sú k dispozícii žiadne témy',
   'training.course.actions': 'Operácie kurzu',
@@ -583,8 +548,7 @@ export default {
   'training.resume': 'pokračovať',
   'training.end': 'Dokončiť',
   'training.takeover': 'prevziať',
-  'training.takeoverHint':
-    'Škola už má prebiehajúce školenia (moderátor: {name}). Škola môže otvárať iba jednu reláciu naraz, pretože budú prijatí všetci online učitelia. Môžete kliknúť na „Prevziať“ alebo počkať, kým sa hra neskončí a až potom ju znova začať.',
+  'training.takeoverHint': 'Škola už má prebiehajúce školenia (moderátor: {name}). Škola môže otvárať iba jednu reláciu naraz, pretože budú prijatí všetci online učitelia. Môžete kliknúť na „Prevziať“ alebo počkať, kým sa hra neskončí a až potom ju znova začať.',
   'training.hostedElsewhere': 'Už organizujete lekciu na inej škole, najskôr ju ukončite.',
   'training.addOption': 'Pridať do',
   'training.bannerLive': 'Inštruktor vedie — {type}',
@@ -602,10 +566,8 @@ export default {
   'training.prevStep': 'Predchádzajúci krok',
   'training.nextStep': 'Ďalší krok',
   'training.remoteLive': 'Živé vysielanie',
-  'training.remoteCardHint':
-    'Diaľkové ovládanie na horizontálnej obrazovke: ovládanie, online učiteľ, poznámky z prednášok.',
-  'training.remoteWaiting':
-    'Najskôr spustite kurz na svojom počítači a ten sa okamžite stane diaľkovým ovládaním.',
+  'training.remoteCardHint': 'Diaľkové ovládanie na horizontálnej obrazovke: ovládanie, online učiteľ, poznámky z prednášok.',
+  'training.remoteWaiting': 'Najskôr spustite kurz na svojom počítači a ten sa okamžite stane diaľkovým ovládaním.',
   'training.remoteForeign': '{name} organizuje toto školenie.',
   'training.remoteRotate': 'Ak chcete použiť diaľkové ovládanie, otočte telefón nabok.',
   'training.remoteNotesEmpty': 'Na tejto stránke nie sú žiadne poznámky z prednášok.',

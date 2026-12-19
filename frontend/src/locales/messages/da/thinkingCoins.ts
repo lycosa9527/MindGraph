@@ -26,16 +26,13 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.personalTab': 'Personlig version',
   'thinkingCoins.schoolTab': 'Skoleudgave',
   'thinkingCoins.personal.headline': 'Buy thinking coins',
-  'thinkingCoins.personal.lead':
-    'The personal edition sells thinking coins for AI use. After payment they land in your balance and can be used with check-in and task rewards.',
+  'thinkingCoins.personal.lead': 'The personal edition sells thinking coins for AI use. After payment they land in your balance and can be used with check-in and task rewards.',
   'thinkingCoins.personal.toastPaid': 'Payment received. Thinking coins are in your balance.',
   'thinkingCoins.personal.toastPending': 'Finish the payment in Alipay.',
   'thinkingCoins.personal.toastClosed': 'This order is closed.',
   'thinkingCoins.personal.toastFailed': 'Payment did not go through. Try again.',
-  'thinkingCoins.personal.persist':
-    'Purchased coins stay in your balance. They do not expire at midnight. Check-in rewards still expire the same day.',
-  'thinkingCoins.personal.payWith':
-    'Choose Alipay to open the checkout page. After payment you return here and the balance updates.',
+  'thinkingCoins.personal.persist': 'Purchased coins stay in your balance. They do not expire at midnight. Check-in rewards still expire the same day.',
+  'thinkingCoins.personal.payWith': 'Choose Alipay to open the checkout page. After payment you return here and the balance updates.',
   'thinkingCoins.personal.methodLabel': 'Payment method',
   'thinkingCoins.personal.alipay': 'Alipay',
   'thinkingCoins.personal.wechat': 'WeChat Pay',
@@ -54,11 +51,9 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.checkedInToday': 'Logget ind i dag',
   'thinkingCoins.usageDoneToday': 'Fuldført i dag',
   'thinkingCoins.casePendingHint': 'Åbner snart',
-  'thinkingCoins.schoolInfo':
-    'Kontakt venligst din skoleadministrator for at få mere at vide om skoleversionsplanen',
+  'thinkingCoins.schoolInfo': 'Kontakt venligst din skoleadministrator for at få mere at vide om skoleversionsplanen',
   'thinkingCoins.school.headline': 'AI styrket tænkning·skolebaserede løsninger',
-  'thinkingCoins.school.description':
-    'Tilbyder privatiseret udrulning, eksklusiv tilpasning og omfattende drifts- og vedligeholdelsesstøtte til skoler og uddannelsesinstitutioner for at imødekomme store brand-opbygnings- og datasikkerhedsbehov.',
+  'thinkingCoins.school.description': 'Tilbyder privatiseret udrulning, eksklusiv tilpasning og omfattende drifts- og vedligeholdelsesstøtte til skoler og uddannelsesinstitutioner for at imødekomme store brand-opbygnings- og datasikkerhedsbehov.',
   'thinkingCoins.school.feature.accountManager': 'Dedikeret account manager',
   'thinkingCoins.school.feature.accountManagerDesc': '1 til 1 konsultation og docking',
   'thinkingCoins.school.feature.privateDeploy': 'Privat indsættelse',
@@ -93,12 +88,10 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.school.submitSuccess': 'Indsendelse lykkedes, vi kontakter dig hurtigst muligt',
   'thinkingCoins.school.submitFailed': 'Indsendelse mislykkedes. Prøv venligst igen senere',
   'thinkingCoins.school.submitRateLimit': 'Indsend for ofte, prøv venligst igen senere',
-  'thinkingCoins.school.submitNotConfigured':
-    'Konsultationskanalen er ikke konfigureret endnu, prøv venligst igen senere.',
+  'thinkingCoins.school.submitNotConfigured': 'Konsultationskanalen er ikke konfigureret endnu, prøv venligst igen senere.',
   'thinkingCoins.school.validationRequired': 'Udfyld venligst alle obligatoriske felter',
   'thinkingCoins.school.validationPhone': 'Indtast venligst et gyldigt kontaktnummer',
-  'thinkingCoins.school.validationTooLong':
-    'En del af indholdet er for langt. Forkort det, og prøv igen',
+  'thinkingCoins.school.validationTooLong': 'En del af indholdet er for langt. Forkort det, og prøv igen',
   'thinkingCoins.school.validationInvalid': 'Ugyldigt indhold. Tjek venligst og prøv igen',
   'thinkingCoins.school.validationTopics': 'Please select at least one topic',
   'thinkingCoins.school.validationNoteRequired': 'Please add a note when choosing Other',
@@ -141,8 +134,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.orders.status.cancelled': 'Cancelled',
   'thinkingCoins.coupon.entry': 'Redeem coupon',
   'thinkingCoins.coupon.title': 'Redeem coupon',
-  'thinkingCoins.coupon.lead':
-    'Enter a code. Coins go to your lasting balance and do not expire at midnight.',
+  'thinkingCoins.coupon.lead': 'Enter a code. Coins go to your lasting balance and do not expire at midnight.',
   'thinkingCoins.coupon.placeholder': 'Enter coupon code',
   'thinkingCoins.coupon.lookup': 'View gift card',
   'thinkingCoins.coupon.previewLead': 'Confirm the gift card below, then redeem to claim it.',
@@ -154,8 +146,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.coupon.errorExpired': 'This coupon has expired',
   'thinkingCoins.coupon.errorVoid': 'This coupon is void',
   'thinkingCoins.coupon.errorForbidden': 'This account cannot redeem coupons',
-  'thinkingCoins.dailyExpiresHint':
-    'Log-in-belønninger er gyldige samme dag og nulstilles kl. 24.00',
+  'thinkingCoins.dailyExpiresHint': 'Log-in-belønninger er gyldige samme dag og nulstilles kl. 24.00',
   'thinkingCoins.dailyBalanceRemaining': 'Dagens indtjekning tilbage {n}',
   'thinkingCoins.admin.tab': 'Tankemønt',
   'thinkingCoins.admin.hub': 'Thinking coins',
@@ -167,10 +158,8 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.segmentUsers': 'User balances',
   'thinkingCoins.admin.overviewLead': 'Platform figures and trial-user balances.',
   'thinkingCoins.admin.overviewSegmentAria': 'Dashboard and users',
-  'thinkingCoins.admin.dashboardLead':
-    'Paid thinking-coin orders, coin stock, and coupons. Today and this month use Beijing time.',
-  'thinkingCoins.admin.usersLead':
-    'Every trial user: personal trial accounts and members of trial schools (including expired paid schools). Open the ledger for the line items.',
+  'thinkingCoins.admin.dashboardLead': 'Paid thinking-coin orders, coin stock, and coupons. Today and this month use Beijing time.',
+  'thinkingCoins.admin.usersLead': 'Every trial user: personal trial accounts and members of trial schools (including expired paid schools). Open the ledger for the line items.',
   'thinkingCoins.admin.userSearch': 'User, phone, or organization',
   'thinkingCoins.admin.emptyUsers': 'No trial users yet',
   'thinkingCoins.admin.colRecharged': 'Paid',
@@ -212,8 +201,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.navOrders': 'Orders',
   'thinkingCoins.admin.navCoupons': 'Coupon management',
   'thinkingCoins.admin.navConfig': 'Configuration',
-  'thinkingCoins.admin.walletsLead':
-    'Total balance includes the check-in amount for today. That amount clears at Beijing midnight. Purchases and redemptions stay in the lasting balance.',
+  'thinkingCoins.admin.walletsLead': 'Total balance includes the check-in amount for today. That amount clears at Beijing midnight. Purchases and redemptions stay in the lasting balance.',
   'thinkingCoins.admin.ordersLead': 'Filter payment orders by status, user, time, and product.',
   'thinkingCoins.admin.orderFilterAll': 'All',
   'thinkingCoins.admin.orderSearchPlaceholder': 'User, phone, or order number',
@@ -241,8 +229,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.orderPaymentAlipay': 'Alipay',
   'thinkingCoins.admin.orderCopied': 'Copied',
   'thinkingCoins.admin.orderCopyFailed': 'Could not copy',
-  'thinkingCoins.admin.couponsLead':
-    'Create redeem codes, review issued codes, and check redemption history. Redeemed coins go to lasting balance.',
+  'thinkingCoins.admin.couponsLead': 'Create redeem codes, review issued codes, and check redemption history. Redeemed coins go to lasting balance.',
   'thinkingCoins.admin.couponSegmentAria': 'Coupon management views',
   'thinkingCoins.admin.couponSegmentSummary': 'Dashboard',
   'thinkingCoins.admin.couponSegmentIssued': 'Coupons',
@@ -306,13 +293,11 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.consoleSubtitle': 'Quotas, rewards, and spend rules',
   'thinkingCoins.admin.consoleLive': 'Live configuration loaded',
   'thinkingCoins.admin.plansTitle': 'Plan quotas and prices',
-  'thinkingCoins.admin.plansHint':
-    'A listed plan with a price is charged once and credits that many coins. The trial plan is the signup grant and cannot be deleted.',
+  'thinkingCoins.admin.plansHint': 'A listed plan with a price is charged once and credits that many coins. The trial plan is the signup grant and cannot be deleted.',
   'thinkingCoins.admin.addPlan': 'Add plan',
   'thinkingCoins.admin.planName': 'Name',
   'thinkingCoins.admin.planNote': 'Note',
-  'thinkingCoins.admin.planInvalid':
-    'Enter a name for every plan. The trial plan stays at price 0.',
+  'thinkingCoins.admin.planInvalid': 'Enter a name for every plan. The trial plan stays at price 0.',
   'thinkingCoins.admin.price': 'Price',
   'thinkingCoins.admin.coinsUnit': 'Coins',
   'thinkingCoins.admin.listed': 'Listed',
@@ -343,8 +328,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.save': 'spare',
   'thinkingCoins.admin.signupGrant': 'Gratis for nye brugere',
   'thinkingCoins.admin.dailyEarnCap': 'Daglig anskaffelsesgrænse',
-  'thinkingCoins.admin.dailyEarnCapHint':
-    '0 betyder ingen grænse; standard 135 svarer til summen af ​​alle daglige opgaver',
+  'thinkingCoins.admin.dailyEarnCapHint': '0 betyder ingen grænse; standard 135 svarer til summen af ​​alle daglige opgaver',
   'thinkingCoins.admin.costMindmate': 'MindMate enkeltforbrug',
   'thinkingCoins.admin.costDiagram': 'Kortgenereringsforbrug',
   'thinkingCoins.admin.costCanvas': 'Canvas hjælpeforbrug',
@@ -379,15 +363,12 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.plan.unitYear': '/yr',
   'thinkingCoins.plan.packName': 'Coin pack',
   'thinkingCoins.plan.checkin': 'Daily check-in coins',
-  'thinkingCoins.plan.packPersist':
-    'Purchased coins stay in your balance and do not expire at midnight',
+  'thinkingCoins.plan.packPersist': 'Purchased coins stay in your balance and do not expire at midnight',
   'thinkingCoins.plan.priceMonthly': '59 JPY/måned',
   'thinkingCoins.plan.priceSub': '49 JPY/måned',
-  'thinkingCoins.plan.priceSubNote':
-    'Oprindelig pris 59 ¥/måned, et månedligt abonnement sparer 10 ¥',
+  'thinkingCoins.plan.priceSubNote': 'Oprindelig pris 59 ¥/måned, et månedligt abonnement sparer 10 ¥',
   'thinkingCoins.plan.priceAnnual': '398 ¥/år',
-  'thinkingCoins.plan.priceAnnualNote':
-    'Omkring 33,2 ¥/måned, hvilket sparer 44 % sammenlignet med månedlig betaling',
+  'thinkingCoins.plan.priceAnnualNote': 'Omkring 33,2 ¥/måned, hvilket sparer 44 % sammenlignet med månedlig betaling',
   'thinkingCoins.plan.currentPlan': 'Nuværende plan',
   'thinkingCoins.plan.subscribeNow': 'Aktiver nu',
   'thinkingCoins.plan.popular': 'Populær',

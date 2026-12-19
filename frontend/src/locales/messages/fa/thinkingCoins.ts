@@ -26,16 +26,13 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.personalTab': 'نسخه شخصی',
   'thinkingCoins.schoolTab': 'مدرسه',
   'thinkingCoins.personal.headline': 'Buy thinking coins',
-  'thinkingCoins.personal.lead':
-    'The personal edition sells thinking coins for AI use. After payment they land in your balance and can be used with check-in and task rewards.',
+  'thinkingCoins.personal.lead': 'The personal edition sells thinking coins for AI use. After payment they land in your balance and can be used with check-in and task rewards.',
   'thinkingCoins.personal.toastPaid': 'Payment received. Thinking coins are in your balance.',
   'thinkingCoins.personal.toastPending': 'Finish the payment in Alipay.',
   'thinkingCoins.personal.toastClosed': 'This order is closed.',
   'thinkingCoins.personal.toastFailed': 'Payment did not go through. Try again.',
-  'thinkingCoins.personal.persist':
-    'Purchased coins stay in your balance. They do not expire at midnight. Check-in rewards still expire the same day.',
-  'thinkingCoins.personal.payWith':
-    'Choose Alipay to open the checkout page. After payment you return here and the balance updates.',
+  'thinkingCoins.personal.persist': 'Purchased coins stay in your balance. They do not expire at midnight. Check-in rewards still expire the same day.',
+  'thinkingCoins.personal.payWith': 'Choose Alipay to open the checkout page. After payment you return here and the balance updates.',
   'thinkingCoins.personal.methodLabel': 'Payment method',
   'thinkingCoins.personal.alipay': 'Alipay',
   'thinkingCoins.personal.wechat': 'WeChat Pay',
@@ -56,8 +53,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.casePendingHint': 'به زودی افتتاح می شود',
   'thinkingCoins.schoolInfo': 'لطفاً برای اطلاع از طرح نسخه مدرسه با مدیر مدرسه خود تماس بگیرید',
   'thinkingCoins.school.headline': 'راه حل های مبتنی بر مدرسه تفکر توانمند هوش مصنوعی',
-  'thinkingCoins.school.description':
-    'ارائه استقرار خصوصی، سفارشی سازی انحصاری و پشتیبانی جامع عملیات و نگهداری برای مدارس و مؤسسات آموزشی برای برآورده ساختن برند در مقیاس بزرگ و نیازهای امنیت داده ها.',
+  'thinkingCoins.school.description': 'ارائه استقرار خصوصی، سفارشی سازی انحصاری و پشتیبانی جامع عملیات و نگهداری برای مدارس و مؤسسات آموزشی برای برآورده ساختن برند در مقیاس بزرگ و نیازهای امنیت داده ها.',
   'thinkingCoins.school.feature.accountManager': 'مدیر حساب اختصاصی',
   'thinkingCoins.school.feature.accountManagerDesc': '1 به 1 مشاوره و داک',
   'thinkingCoins.school.feature.privateDeploy': 'استقرار خصوصی',
@@ -66,8 +62,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.school.feature.customizationDesc': 'پیکربندی انعطاف پذیر در صورت تقاضا',
   'thinkingCoins.school.feature.opsSupport': 'پشتیبانی جامع عملیات و تعمیر و نگهداری',
   'thinkingCoins.school.feature.opsSupportDesc': 'ضمانت 7×24 ساعته',
-  'thinkingCoins.school.consultTitle':
-    'برای مشاوره وقت بگیرید و ما فعالانه با شما تماس خواهیم گرفت',
+  'thinkingCoins.school.consultTitle': 'برای مشاوره وقت بگیرید و ما فعالانه با شما تماس خواهیم گرفت',
   'thinkingCoins.school.consultLead': 'Book a consultation, or scan the WeCom card to reach us',
   'thinkingCoins.school.topicsLabel': 'Topic',
   'thinkingCoins.school.topic.school_private': 'School partnership',
@@ -90,18 +85,14 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.school.mpName': 'Thinking Schools Alliance',
   'thinkingCoins.school.mpAlt': 'Official account QR code',
   'thinkingCoins.school.submit': 'ارسال استعلام',
-  'thinkingCoins.school.submitSuccess':
-    'ارسال با موفقیت انجام شد، ما در اسرع وقت با شما تماس خواهیم گرفت',
+  'thinkingCoins.school.submitSuccess': 'ارسال با موفقیت انجام شد، ما در اسرع وقت با شما تماس خواهیم گرفت',
   'thinkingCoins.school.submitFailed': 'ارسال ناموفق بود، لطفاً بعداً دوباره امتحان کنید',
   'thinkingCoins.school.submitRateLimit': 'خیلی مکرر ارسال کنید، لطفاً بعداً دوباره امتحان کنید',
-  'thinkingCoins.school.submitNotConfigured':
-    'کانال مشاوره هنوز پیکربندی نشده است، لطفاً بعداً دوباره امتحان کنید.',
+  'thinkingCoins.school.submitNotConfigured': 'کانال مشاوره هنوز پیکربندی نشده است، لطفاً بعداً دوباره امتحان کنید.',
   'thinkingCoins.school.validationRequired': 'لطفا تمام فیلدهای الزامی را پر کنید',
   'thinkingCoins.school.validationPhone': 'لطفا یک شماره تماس معتبر وارد کنید',
-  'thinkingCoins.school.validationTooLong':
-    'بخشی از محتوا خیلی طولانی است، لطفا آن را کوتاه کنید و دوباره امتحان کنید',
-  'thinkingCoins.school.validationInvalid':
-    'محتوای نامعتبر است، لطفاً بررسی کنید و دوباره امتحان کنید',
+  'thinkingCoins.school.validationTooLong': 'بخشی از محتوا خیلی طولانی است، لطفا آن را کوتاه کنید و دوباره امتحان کنید',
+  'thinkingCoins.school.validationInvalid': 'محتوای نامعتبر است، لطفاً بررسی کنید و دوباره امتحان کنید',
   'thinkingCoins.school.validationTopics': 'Please select at least one topic',
   'thinkingCoins.school.validationNoteRequired': 'Please add a note when choosing Other',
   'thinkingCoins.tier.trial': 'نسخه آزمایشی',
@@ -143,8 +134,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.orders.status.cancelled': 'Cancelled',
   'thinkingCoins.coupon.entry': 'Redeem coupon',
   'thinkingCoins.coupon.title': 'Redeem coupon',
-  'thinkingCoins.coupon.lead':
-    'Enter a code. Coins go to your lasting balance and do not expire at midnight.',
+  'thinkingCoins.coupon.lead': 'Enter a code. Coins go to your lasting balance and do not expire at midnight.',
   'thinkingCoins.coupon.placeholder': 'Enter coupon code',
   'thinkingCoins.coupon.lookup': 'View gift card',
   'thinkingCoins.coupon.previewLead': 'Confirm the gift card below, then redeem to claim it.',
@@ -156,8 +146,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.coupon.errorExpired': 'This coupon has expired',
   'thinkingCoins.coupon.errorVoid': 'This coupon is void',
   'thinkingCoins.coupon.errorForbidden': 'This account cannot redeem coupons',
-  'thinkingCoins.dailyExpiresHint':
-    'جوایز ورود به سیستم در همان روز معتبر است و در ساعت 24:00 بازنشانی می شود',
+  'thinkingCoins.dailyExpiresHint': 'جوایز ورود به سیستم در همان روز معتبر است و در ساعت 24:00 بازنشانی می شود',
   'thinkingCoins.dailyBalanceRemaining': 'اعلام حضور امروز باقی مانده {n}',
   'thinkingCoins.admin.tab': 'سکه فکر',
   'thinkingCoins.admin.hub': 'Thinking coins',
@@ -169,10 +158,8 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.segmentUsers': 'User balances',
   'thinkingCoins.admin.overviewLead': 'Platform figures and trial-user balances.',
   'thinkingCoins.admin.overviewSegmentAria': 'Dashboard and users',
-  'thinkingCoins.admin.dashboardLead':
-    'Paid thinking-coin orders, coin stock, and coupons. Today and this month use Beijing time.',
-  'thinkingCoins.admin.usersLead':
-    'Every trial user: personal trial accounts and members of trial schools (including expired paid schools). Open the ledger for the line items.',
+  'thinkingCoins.admin.dashboardLead': 'Paid thinking-coin orders, coin stock, and coupons. Today and this month use Beijing time.',
+  'thinkingCoins.admin.usersLead': 'Every trial user: personal trial accounts and members of trial schools (including expired paid schools). Open the ledger for the line items.',
   'thinkingCoins.admin.userSearch': 'User, phone, or organization',
   'thinkingCoins.admin.emptyUsers': 'No trial users yet',
   'thinkingCoins.admin.colRecharged': 'Paid',
@@ -214,8 +201,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.navOrders': 'Orders',
   'thinkingCoins.admin.navCoupons': 'Coupon management',
   'thinkingCoins.admin.navConfig': 'Configuration',
-  'thinkingCoins.admin.walletsLead':
-    'Total balance includes the check-in amount for today. That amount clears at Beijing midnight. Purchases and redemptions stay in the lasting balance.',
+  'thinkingCoins.admin.walletsLead': 'Total balance includes the check-in amount for today. That amount clears at Beijing midnight. Purchases and redemptions stay in the lasting balance.',
   'thinkingCoins.admin.ordersLead': 'Filter payment orders by status, user, time, and product.',
   'thinkingCoins.admin.orderFilterAll': 'All',
   'thinkingCoins.admin.orderSearchPlaceholder': 'User, phone, or order number',
@@ -243,8 +229,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.orderPaymentAlipay': 'Alipay',
   'thinkingCoins.admin.orderCopied': 'Copied',
   'thinkingCoins.admin.orderCopyFailed': 'Could not copy',
-  'thinkingCoins.admin.couponsLead':
-    'Create redeem codes, review issued codes, and check redemption history. Redeemed coins go to lasting balance.',
+  'thinkingCoins.admin.couponsLead': 'Create redeem codes, review issued codes, and check redemption history. Redeemed coins go to lasting balance.',
   'thinkingCoins.admin.couponSegmentAria': 'Coupon management views',
   'thinkingCoins.admin.couponSegmentSummary': 'Dashboard',
   'thinkingCoins.admin.couponSegmentIssued': 'Coupons',
@@ -308,13 +293,11 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.consoleSubtitle': 'Quotas, rewards, and spend rules',
   'thinkingCoins.admin.consoleLive': 'Live configuration loaded',
   'thinkingCoins.admin.plansTitle': 'Plan quotas and prices',
-  'thinkingCoins.admin.plansHint':
-    'A listed plan with a price is charged once and credits that many coins. The trial plan is the signup grant and cannot be deleted.',
+  'thinkingCoins.admin.plansHint': 'A listed plan with a price is charged once and credits that many coins. The trial plan is the signup grant and cannot be deleted.',
   'thinkingCoins.admin.addPlan': 'Add plan',
   'thinkingCoins.admin.planName': 'Name',
   'thinkingCoins.admin.planNote': 'Note',
-  'thinkingCoins.admin.planInvalid':
-    'Enter a name for every plan. The trial plan stays at price 0.',
+  'thinkingCoins.admin.planInvalid': 'Enter a name for every plan. The trial plan stays at price 0.',
   'thinkingCoins.admin.price': 'Price',
   'thinkingCoins.admin.coinsUnit': 'Coins',
   'thinkingCoins.admin.listed': 'Listed',
@@ -345,8 +328,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.save': 'ذخیره',
   'thinkingCoins.admin.signupGrant': 'رایگان برای کاربران جدید',
   'thinkingCoins.admin.dailyEarnCap': 'محدودیت کسب روزانه',
-  'thinkingCoins.admin.dailyEarnCapHint':
-    '0 به معنای بدون محدودیت است. پیش فرض 135 مربوط به مجموع تمام کارهای روزانه است',
+  'thinkingCoins.admin.dailyEarnCapHint': '0 به معنای بدون محدودیت است. پیش فرض 135 مربوط به مجموع تمام کارهای روزانه است',
   'thinkingCoins.admin.costMindmate': 'MindMate تک مصرفی',
   'thinkingCoins.admin.costDiagram': 'مصرف تولید نقشه',
   'thinkingCoins.admin.costCanvas': 'مصرف کمکی بوم',
@@ -381,15 +363,12 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.plan.unitYear': '/yr',
   'thinkingCoins.plan.packName': 'Coin pack',
   'thinkingCoins.plan.checkin': 'Daily check-in coins',
-  'thinkingCoins.plan.packPersist':
-    'Purchased coins stay in your balance and do not expire at midnight',
+  'thinkingCoins.plan.packPersist': 'Purchased coins stay in your balance and do not expire at midnight',
   'thinkingCoins.plan.priceMonthly': '59 ین در ماه',
   'thinkingCoins.plan.priceSub': '49 ین در ماه',
-  'thinkingCoins.plan.priceSubNote':
-    'قیمت اصلی 59 ین در ماه، اشتراک ماهیانه 10 ین صرفه جویی می کند',
+  'thinkingCoins.plan.priceSubNote': 'قیمت اصلی 59 ین در ماه، اشتراک ماهیانه 10 ین صرفه جویی می کند',
   'thinkingCoins.plan.priceAnnual': '398 ین در سال',
-  'thinkingCoins.plan.priceAnnualNote':
-    'حدود 33.2 ین در ماه، 44٪ در مقایسه با پرداخت ماهانه صرفه جویی می کند',
+  'thinkingCoins.plan.priceAnnualNote': 'حدود 33.2 ین در ماه، 44٪ در مقایسه با پرداخت ماهانه صرفه جویی می کند',
   'thinkingCoins.plan.currentPlan': 'طرح فعلی',
   'thinkingCoins.plan.subscribeNow': 'اکنون فعال کنید',
   'thinkingCoins.plan.popular': 'محبوب',

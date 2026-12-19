@@ -31,6 +31,7 @@ from models.domain.thinking_coin import (
 )
 from models.domain.diagrams import Diagram
 from models.domain.diagram_folders import DiagramFolder
+from models.domain.diagram_share_links import DiagramShareLink
 from models.domain.diagram_shares import DiagramShare
 from models.domain.library_learning_sheets import LibraryLearningSheet
 from models.domain.mindmate_folders import MindmateConversationFolder, MindmateFolder
@@ -142,6 +143,7 @@ from models.domain.mindbot_usage import MindbotUsageEvent
 from models.domain.dingtalk_staff_link import DingtalkStaffLink
 from models.domain.organization_oauth_config import OrganizationOauthConfig
 from models.domain.oauth_user_link import OauthUserLink
+from models.domain.school_sso import SchoolSsoIdentity
 from models.domain.generation_preview_link import GenerationPreviewLink
 from models.domain.mindmate_export_job import MindmateExportJob
 from models.domain.mindmate_seminar import (
@@ -177,6 +179,7 @@ __all__ = [
     "DiagramFolder",
     "LibraryLearningSheet",
     "DiagramShare",
+    "DiagramShareLink",
     "MindmateFolder",
     "MindmateConversationFolder",
     "DiagramSnapshot",
@@ -238,6 +241,7 @@ __all__ = [
     "DingtalkStaffLink",
     "OrganizationOauthConfig",
     "OauthUserLink",
+    "SchoolSsoIdentity",
     "GenerationPreviewLink",
     "MindmateExportJob",
     "MindmateSeminarSession",

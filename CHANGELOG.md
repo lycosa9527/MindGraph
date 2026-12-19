@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.285] - 2026-12-20
+
+> **Each school can use its own host, and a saved diagram can be shared by link or email.**
+
+### Added
+
+- **学校域名** — 组织管理 → 编辑 → 其他设置 stores a prefix such as `yannan`. On production with `SCHOOL_DNS_AUTO=true`, saving creates a DNSPod CNAME to `www`. The school host keeps its own login invite, cookies, temp images, and session. WeChat still callbacks on `www`, then hands a one-time ticket back to the school host. Deploy migrations `0211`, `0212`, and `0213`.
+- **图示分享** — 文件 → 分享 opens a dedicated `/l/{token}` link on the current host. The toggle chooses school members or anyone with the link, and view or edit. 发送 can export the diagram as a file, image, or PDF.
+- **分享邮件** — 邮箱 sends the link through Resend. The message names the sharer as `Name from School`, the diagram type, the topic, and the link. A same-school account is added as a collaborator after the mail is accepted.
+- **校外登录** — School SSO adapters can sign a teacher in from the school's portal and join the matching organization.
+
+### Changed
+
+- **分享权限** — Email grants stay inside the owner's school or bound experts. An address outside the school still receives the link, and the link permission decides whether that account can open it. School DNS is written after the slug is saved. OAuth handoff tickets are consumed only on the matching school host.
+- **登录** — JWT authentication is always on. Leftover `AUTH_MODE`, `ENTERPRISE_DEFAULT_ORG_CODE`, `ENTERPRISE_DEFAULT_USER_PHONE`, and `ENTERPRISE_MODE_PUBLIC_ACK` are ignored.
+- **浏览器扩展** — Version `0.4.40` accepts school hosts under `*.mindspringedu.com`.
+
+### Tests
+
+- [`tests/test_diagram_share_links.py`](tests/test_diagram_share_links.py), [`tests/test_diagram_share_invite.py`](tests/test_diagram_share_invite.py), and [`tests/test_resend_mail.py`](tests/test_resend_mail.py) cover share-link rules and Resend invites.
+- [`tests/utils/test_school_public_host.py`](tests/utils/test_school_public_host.py), [`tests/services/test_tencent_dnspod.py`](tests/services/test_tencent_dnspod.py), [`tests/auth/test_oauth_school_handoff.py`](tests/auth/test_oauth_school_handoff.py), and [`tests/test_image_proxy.py`](tests/test_image_proxy.py) cover school hosts, DNSPod, OAuth handoff, and school-host temp images.
+- [`frontend/tests/diagramShareLink.spec.ts`](frontend/tests/diagramShareLink.spec.ts) and [`frontend/tests/schoolSsoPortal.spec.ts`](frontend/tests/schoolSsoPortal.spec.ts) cover share-link mapping and school SSO portal copy.
+
 ## [5.180.284] - 2026-12-19
 
 > **学习空间 sidebar hover motion binds cleanly, so opening the rail with that nav item no longer throws a Vue watcher error.**

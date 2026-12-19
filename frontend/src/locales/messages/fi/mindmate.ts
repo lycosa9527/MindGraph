@@ -5,8 +5,7 @@
 
 export default {
   'aiModel.conceptAiOff': 'Click to enable AI relationship labels (multi-model)',
-  'aiModel.conceptAiOn':
-    'Käytössä: yhteyksien vetäminen ja pudottaminen käyttää tekoälyä suhdetunnisteiden luomiseen',
+  'aiModel.conceptAiOn': 'Käytössä: yhteyksien vetäminen ja pudottaminen käyttää tekoälyä suhdetunnisteiden luomiseen',
   'aiModel.enableAi': 'Ota AI käyttöön',
   'aiModel.label': 'AI malli',
   'aiModel.express': 'nopeasti',
@@ -25,28 +24,22 @@ export default {
   'aiModel.relationshipsBadge': 'suhde',
   'aiModel.relationshipsTooltip': 'Luo suhteita vetämällä ja pudottamalla konseptirivejä',
   'aiModel.tabFocusBadge': 'Välilehden kohdistus',
-  'aiModel.tabFocusTooltip':
-    'Paina sarkainta, kun muokkaat tarkennuskysymystä; käytä sitten alareunassa olevia numeronäppäimiä ja − / = Vaihtoehto',
+  'aiModel.tabFocusTooltip': 'Paina sarkainta, kun muokkaat tarkennuskysymystä; käytä sitten alareunassa olevia numeronäppäimiä ja − / = Vaihtoehto',
   'aiModel.tabFocusQuestionBadge': 'Välilehden kohdistusongelma',
-  'aiModel.conceptMapFocusQuestionTabTooltip':
-    'Kun valitset tai muokkaat tarkennuskysymystä: Suorita tekoälytarkastus painamalla sarkainta (sinun on ensin kirjoitettava kohdekysymys, jossa on olennainen sisältö, ja kirjauduttava sisään).',
+  'aiModel.conceptMapFocusQuestionTabTooltip': 'Kun valitset tai muokkaat tarkennuskysymystä: Suorita tekoälytarkastus painamalla sarkainta (sinun on ensin kirjoitettava kohdekysymys, jossa on olennainen sisältö, ja kirjauduttava sisään).',
   'aiModel.tabContentRecBadge': 'Välilehtien sisältösuositukset',
   'aiModel.tabRelationshipRecBadge': 'Välilehtisuhdesuositus',
-  'aiModel.conceptMapConceptTabTooltip':
-    'Muokkaustila (erillinen käsite): Paina Tab saadaksesi vaihtoehtoisen sanamuodon (aihe on jo kirjoitettu).',
-  'aiModel.conceptMapRelationshipTabTooltip':
-    'Muokkaustila tai langallinen konsepti valittuna (valintatila): Paina Tab nähdäksesi suhdemerkkivaihtoehdot.',
+  'aiModel.conceptMapConceptTabTooltip': 'Muokkaustila (erillinen käsite): Paina Tab saadaksesi vaihtoehtoisen sanamuodon (aihe on jo kirjoitettu).',
+  'aiModel.conceptMapRelationshipTabTooltip': 'Muokkaustila tai langallinen konsepti valittuna (valintatila): Paina Tab nähdäksesi suhdemerkkivaihtoehdot.',
   'aiModel.tooltip.clickDeselect': 'Napsauta poistaaksesi valinnan {name}',
   'aiModel.tooltip.clickSelect': 'Napsauta valitaksesi {name}',
   'aiModel.tooltip.clickSwitch': 'Napsauta siirtyäksesi {name} tuloksiin',
   'aiModel.tooltip.generating': '{name} Luodaan...',
   'aiModel.tooltip.modelFailed': '{name} Luonti epäonnistui',
   'aiModel.tooltip.showingResult': 'Näytetään tällä hetkellä {name} tuloksia',
-  'aiModel.hostPickBadgeTooltip':
-    'Asunnonomistaja muokkaa tämän mallin kuvitettua versiota (Multiple Model View)',
+  'aiModel.hostPickBadgeTooltip': 'Asunnonomistaja muokkaa tämän mallin kuvitettua versiota (Multiple Model View)',
   'aiModel.hostPickBadgeAria': 'Asunnonomistaja käyttää {name} Muokkaa',
-  'autoComplete.conceptMapRealtime':
-    'Konseptikartta käyttää reaaliaikaisia ​​suhdeehdotuksia, luo suhteita luomalla linkkejä',
+  'autoComplete.conceptMapRealtime': 'Konseptikartta käyttää reaaliaikaisia ​​suhdeehdotuksia, luo suhteita luomalla linkkejä',
   'autoComplete.doubleBubbleNeedBothTopics': 'Täytä vasen ja oikea aihe ennen luomista',
   'autoComplete.doubleBubbleTopicPair': '{left} ja {right}',
   'autoComplete.enterTopicFirst': 'Kirjoita ensin aiheen sisältö',
@@ -58,21 +51,16 @@ export default {
   'autoComplete.selectDiagramType': 'Valitse kaavion tyyppi',
   'conceptMapPicker.currentFocusQuestion': 'Tämänhetkiset keskittymisongelmat',
   'conceptMapPicker.currentRootConcept': 'nykyinen juurikonsepti',
-  'conceptMapPicker.focusAlternativesHint':
-    'Vaihtoehtoiset painopistekysymykset ({pageSize} tuotetta/sivu, erittäin mukautuva)',
-  'conceptMapPicker.rootAlternativesHint':
-    'Vaihtoehtoiset juurikäsitteet ({pageSize} tuotetta/sivu, erittäin mukautuva)',
-  'conceptMapPicker.suggestionsEmpty':
-    'Vaihtoehtoja ei tällä hetkellä ole. Voit vetää toisen erän painamalla =.',
+  'conceptMapPicker.focusAlternativesHint': 'Vaihtoehtoiset painopistekysymykset ({pageSize} tuotetta/sivu, erittäin mukautuva)',
+  'conceptMapPicker.rootAlternativesHint': 'Vaihtoehtoiset juurikäsitteet ({pageSize} tuotetta/sivu, erittäin mukautuva)',
+  'conceptMapPicker.suggestionsEmpty': 'Vaihtoehtoja ei tällä hetkellä ole. Voit vetää toisen erän painamalla =.',
   'focusQuestion.alternativesAria': 'Vaihtoehtoiset keskittymiskysymykset',
   'focusQuestion.cannotReadStream': 'Ehdotusvirtaa ei voi lukea',
   'focusQuestion.confirm': 'Vahvista ja syötä canvas',
   'focusQuestion.emptyOwn': '(ei vielä tullut)',
-  'focusQuestion.help':
-    'Keskeinen kysymys on erityinen kysymys, jonka käsitekartta yrittää ratkaista tai vastata. Se määrittelee käsitekartan toimialueen ja laajuuden. Jos esimerkiksi rakennat käsitekartan "vedestä", painopistekysymys voi olla "Mikä on veden kiertokulku maan päällä?" tai "Mitä ovat veden fysikaaliset ominaisuudet?"',
+  'focusQuestion.help': 'Keskeinen kysymys on erityinen kysymys, jonka käsitekartta yrittää ratkaista tai vastata. Se määrittelee käsitekartan toimialueen ja laajuuden. Jos esimerkiksi rakennat käsitekartan "vedestä", painopistekysymys voi olla "Mikä on veden kiertokulku maan päällä?" tai "Mitä ovat veden fysikaaliset ominaisuudet?"',
   'focusQuestion.loadMoreFailed': 'Enemmän lataus epäonnistui',
-  'focusQuestion.loginHint':
-    'Kirjaudu sisään käyttääksesi tekoälyä tutkiaksesi tarkennusongelmia ja saadaksesi suosituksia. Voit silti kirjoittaa kysymyksesi ensin ja siirtyä suoraan kankaalle.',
+  'focusQuestion.loginHint': 'Kirjaudu sisään käyttääksesi tekoälyä tutkiaksesi tarkennusongelmia ja saadaksesi suosituksia. Voit silti kirjoittaa kysymyksesi ensin ja siirtyä suoraan kankaalle.',
   'focusQuestion.needValidate': 'Suorita testi ensin tai ohita tekoäly',
   'focusQuestion.networkError': 'verkkovirhe',
   'focusQuestion.noResult': 'Ei tuloksia',
@@ -80,45 +68,33 @@ export default {
   'focusQuestion.passLabel': 'syöttö',
   'focusQuestion.placeholder': 'Kirjoita painopistekysymyksesi tähän…',
   'focusQuestion.skip': 'hyppää yli',
-  'focusQuestion.suggestionsEmpty':
-    'Vaihtoehtoja ei tällä hetkellä ole. Voit vetää toisen erän painamalla =.',
-  'focusQuestion.suggestionsHint':
-    'Vaihtoehtoiset kysymykset (5 kysymystä/sivu, - edellinen sivu = seuraava sivu; viimeinen sivu = lataa lisää)',
+  'focusQuestion.suggestionsEmpty': 'Vaihtoehtoja ei tällä hetkellä ole. Voit vetää toisen erän painamalla =.',
+  'focusQuestion.suggestionsHint': 'Vaihtoehtoiset kysymykset (5 kysymystä/sivu, - edellinen sivu = seuraava sivu; viimeinen sivu = lataa lisää)',
   'focusQuestion.suggestionsRequestFailed': 'Ehdotusten saaminen epäonnistui',
-  'focusQuestion.title':
-    'Vakiokuvio · Mikä on painopistekysymys, johon tämä käsitekartta yrittää vastata?',
+  'focusQuestion.title': 'Vakiokuvio · Mikä on painopistekysymys, johon tämä käsitekartta yrittää vastata?',
   'focusQuestion.tooShort': 'Kirjoita vähintään muutama sana keskittyvään kysymykseen',
   'focusQuestion.validate': 'AI-tarkastus',
   'focusQuestion.validationRequestFailed': 'Vahvistuspyyntö epäonnistui',
   'focusQuestion.weakLabel': 'epäonnistunut',
-  'mindmate.backupServerNotice':
-    'Pääviestipalvelimessa on vika, joten olet varapalvelimella. Palaa muutaman minuutin kuluttua hakeaksesi keskustelun.',
-  'mindmate.mainServerDownRetry':
-    'Pääviestipalvelin ei ehkä ole käytettävissä. Yritä uudelleen ja varmuuskopiopalvelinta käytetään automaattisesti.',
-  'mindmate.backupServerFailed':
-    'Varapalvelin ei myöskään vastannut loppuun. Yritä myöhemmin uudelleen.',
+  'mindmate.backupServerNotice': 'Pääviestipalvelimessa on vika, joten olet varapalvelimella. Palaa muutaman minuutin kuluttua hakeaksesi keskustelun.',
+  'mindmate.mainServerDownRetry': 'Pääviestipalvelin ei ehkä ole käytettävissä. Yritä uudelleen ja varmuuskopiopalvelinta käytetään automaattisesti.',
+  'mindmate.backupServerFailed': 'Varapalvelin ei myöskään vastannut loppuun. Yritä myöhemmin uudelleen.',
   'mindmate.networkRetry': 'Verkkovirhe, tarkista verkko ja yritä uudelleen.',
   'mindmate.replyCutOff': 'Vastaus keskeytetty, yritä uudelleen.',
   'mindmate.serviceRetry': 'Tätä pyyntöä ei suoritettu loppuun. Yritä uudelleen.',
   'mindmate.noReply': 'Vastausta ei saatu. Yritä uudelleen.',
-  'mindmate.defaultSuggestion1':
-    'Mitä kognitiivisia konflikteja voidaan suunnitella oppitunnilla "Rinnakkaiset"?',
+  'mindmate.defaultSuggestion1': 'Mitä kognitiivisia konflikteja voidaan suunnitella oppitunnilla "Rinnakkaiset"?',
   'mindmate.defaultSuggestion10': 'Miten tilanneopetusta tehdään historian luokassa?',
-  'mindmate.defaultSuggestion11':
-    'Mihin turvallisuuskysymyksiin tulisi kiinnittää huomiota fysiikan kokeiden opetuksessa?',
-  'mindmate.defaultSuggestion12':
-    'Kuinka suunnitella tehtäviä, jotka vastaavat oppilaiden kognitiivisia tasoja?',
+  'mindmate.defaultSuggestion11': 'Mihin turvallisuuskysymyksiin tulisi kiinnittää huomiota fysiikan kokeiden opetuksessa?',
+  'mindmate.defaultSuggestion12': 'Kuinka suunnitella tehtäviä, jotka vastaavat oppilaiden kognitiivisia tasoja?',
   'mindmate.defaultSuggestion2': 'Auta minua luomaan opetussuunnitelma "Hengitykselle".',
   'mindmate.defaultSuggestion3': 'Mitä väärinkäsityksiä opiskelijoilla on gravitaatiosta?',
   'mindmate.defaultSuggestion4': 'Kuinka suunnitella tehokas ryhmäyhteistyön oppimisluokka?',
   'mindmate.defaultSuggestion5': 'Kuinka parantaa opiskelijoiden tieteellistä tutkimuskykyä?',
-  'mindmate.defaultSuggestion6':
-    'Mitä innovatiivisia menetelmiä on peruskoulun kiinan lukemisen opetukseen?',
-  'mindmate.defaultSuggestion7':
-    'Kuinka yhdistää matemaattisten käsitteiden opetus elämän todellisuuteen?',
+  'mindmate.defaultSuggestion6': 'Mitä innovatiivisia menetelmiä on peruskoulun kiinan lukemisen opetukseen?',
+  'mindmate.defaultSuggestion7': 'Kuinka yhdistää matemaattisten käsitteiden opetus elämän todellisuuteen?',
   'mindmate.defaultSuggestion8': 'Miten kehittää opiskelijoiden kriittistä ajattelua?',
-  'mindmate.defaultSuggestion9':
-    'Mitkä ovat tehokkaita strategioita englannin kuuntelun opettamiseen?',
+  'mindmate.defaultSuggestion9': 'Mitkä ovat tehokkaita strategioita englannin kuuntelun opettamiseen?',
   'mindmate.canvasSuggestion1': 'Kuinka opetat tämän kaavion opiskelijoille?',
   'mindmate.canvasSuggestion2': 'Mitä opetuslinkkejä voidaan suunnitella tällä kaaviolla?',
   'mindmate.canvasSuggestion3': 'Arvioi tämä kuva',
@@ -129,8 +105,7 @@ export default {
   'mindmate.input.attachFile': 'Lataa kuvia, Word, PDF tai PPT',
   'mindmate.input.dropHint': 'Vapauta ladataksesi tiedoston',
   'mindmate.input.unsupportedFile': 'Tukee vain kuvia, Wordia, PDF:tä tai PPT:tä',
-  'mindmate.input.docNotSupported':
-    '.doc-muotoa ei vielä tueta. Muunna tiedosto .docx-muotoon ennen lataamista.',
+  'mindmate.input.docNotSupported': '.doc-muotoa ei vielä tueta. Muunna tiedosto .docx-muotoon ennen lataamista.',
   'mindmate.input.fileTooLarge': 'Tiedosto on liian suuri, enimmäiskoko on {limit}MB',
   'mindmate.input.placeholder': 'Kirjoita kysymyksesi',
   'mindmate.input.canvasPlaceholder': 'Jos kysyt kuvakkeista, vaihda "Sisällytä" -kuvaketietoihin.',
@@ -146,26 +121,16 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'Tämä on kaavio.',
-  'mindmate.diagramContext.purpose.circle_map':
-    'Ympyräkaavioita käytetään muodostamaan assosiaatioita keskeisen sanan ympärille.',
-  'mindmate.diagramContext.purpose.bubble_map':
-    'Kuplakaavioita käytetään kuvaamaan kohteen ominaisuuksia.',
-  'mindmate.diagramContext.purpose.double_bubble_map':
-    'Kaksoiskuplakaavioita käytetään vertaamaan kahden asian yhtäläisyyksiä ja eroja.',
-  'mindmate.diagramContext.purpose.tree_map':
-    'Puukaavioita käytetään asioiden luokitteluun kriteerin mukaan.',
-  'mindmate.diagramContext.purpose.brace_map':
-    'Sulkukaavioita käytetään jakamaan kokonaisuus sen osiin.',
-  'mindmate.diagramContext.purpose.flow_map':
-    'Vuokaavioita käytetään listaamaan prosessin vaiheet järjestyksessä.',
-  'mindmate.diagramContext.purpose.multi_flow_map':
-    'Monimutkaisia ​​vuokaavioita käytetään tapahtuman syiden ja seurausten analysointiin.',
-  'mindmate.diagramContext.purpose.bridge_map':
-    'Siltakaaviota käytetään havainnollistamaan suhdetta käyttämällä joukko analogioita.',
-  'mindmate.diagramContext.purpose.concept_map':
-    'Käsitekarttoja käytetään käsitteiden ja käsitteiden välisten suhteiden järjestämiseen tietorakenteiksi.',
-  'mindmate.diagramContext.purpose.mindmap':
-    'Mielikarttoja käytetään laajentamaan ulospäin keskeisestä aiheesta.',
+  'mindmate.diagramContext.purpose.circle_map': 'Ympyräkaavioita käytetään muodostamaan assosiaatioita keskeisen sanan ympärille.',
+  'mindmate.diagramContext.purpose.bubble_map': 'Kuplakaavioita käytetään kuvaamaan kohteen ominaisuuksia.',
+  'mindmate.diagramContext.purpose.double_bubble_map': 'Kaksoiskuplakaavioita käytetään vertaamaan kahden asian yhtäläisyyksiä ja eroja.',
+  'mindmate.diagramContext.purpose.tree_map': 'Puukaavioita käytetään asioiden luokitteluun kriteerin mukaan.',
+  'mindmate.diagramContext.purpose.brace_map': 'Sulkukaavioita käytetään jakamaan kokonaisuus sen osiin.',
+  'mindmate.diagramContext.purpose.flow_map': 'Vuokaavioita käytetään listaamaan prosessin vaiheet järjestyksessä.',
+  'mindmate.diagramContext.purpose.multi_flow_map': 'Monimutkaisia ​​vuokaavioita käytetään tapahtuman syiden ja seurausten analysointiin.',
+  'mindmate.diagramContext.purpose.bridge_map': 'Siltakaaviota käytetään havainnollistamaan suhdetta käyttämällä joukko analogioita.',
+  'mindmate.diagramContext.purpose.concept_map': 'Käsitekarttoja käytetään käsitteiden ja käsitteiden välisten suhteiden järjestämiseen tietorakenteiksi.',
+  'mindmate.diagramContext.purpose.mindmap': 'Mielikarttoja käytetään laajentamaan ulospäin keskeisestä aiheesta.',
   'mindmate.diagramContext.field.center': 'Keskisana: {text}',
   'mindmate.diagramContext.field.topic': 'Aihe: {text}',
   'mindmate.diagramContext.field.whole': 'Kaiken kaikkiaan: {text}',
@@ -195,17 +160,13 @@ export default {
   'mindmate.openInCanvas': 'Muokkaa kankaalla',
   'mindmate.openCanvasFailed': 'Karttaa ei voi avata kankaalla.',
   'mindmate.openCanvasLoginRequired': 'Kirjaudu sisään ennen kuin avaat kartan kankaalle.',
-  'mindmate.openCanvasNoLibraryId':
-    'Karttaa ei tallennettu galleriaan. Kirjaudu ensin sisään ja yritä uudelleen.',
-  'mindmate.openCanvasSaveRetry':
-    'Kartan automaattinen tallennus galleriaan epäonnistui. Ole hyvä ja luo uudelleen; Jos se ei edelleenkään epäonnistu, ota yhteyttä ylläpitäjään.',
+  'mindmate.openCanvasNoLibraryId': 'Karttaa ei tallennettu galleriaan. Kirjaudu ensin sisään ja yritä uudelleen.',
+  'mindmate.openCanvasSaveRetry': 'Kartan automaattinen tallennus galleriaan epäonnistui. Ole hyvä ja luo uudelleen; Jos se ei edelleenkään epäonnistu, ota yhteyttä ylläpitäjään.',
   'mindmate.openCanvasSwitchTitle': 'Vaihda karttaa',
-  'mindmate.openCanvasSwitchBody':
-    'Avataanko "{target}" kankaalle? Nykyinen kangas on "{current}". Nykyisen kankaan tallentamattomat muutokset voivat kadota.',
+  'mindmate.openCanvasSwitchBody': 'Avataanko "{target}" kankaalle? Nykyinen kangas on "{current}". Nykyisen kankaan tallentamattomat muutokset voivat kadota.',
   'mindmate.openCanvasSwitchOk': 'Avata',
   'mindmate.diagramLibraryFull': 'Galleria on täynnä, poista vanhat kuvat ja yritä uudelleen.',
-  'mindmate.diagramPreviewExpired':
-    'Väliaikainen esikatselukuva on tyhjennetty selaimen välimuistista. Avaa kartta napsauttamalla tätä ilmoitusta tai "Muokkaa kankaalla" alla.',
+  'mindmate.diagramPreviewExpired': 'Väliaikainen esikatselukuva on tyhjennetty selaimen välimuistista. Avaa kartta napsauttamalla tätä ilmoitusta tai "Muokkaa kankaalla" alla.',
   'mindmate.tooltip.copy': 'kopioida',
   'mindmate.tooltip.dislike': 'astu päälle',
   'mindmate.tooltip.edit': 'muokata',
@@ -214,22 +175,16 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'jakaa',
   'mindmate.exportWordTemplate': 'Vie Word-malli',
-  'mindmate.tooltip.exportWordTemplate':
-    'Vie Beijing Normal University -ajattelun kehittämisen luokkahuoneopetuksen suunnittelumallin mukaan',
+  'mindmate.tooltip.exportWordTemplate': 'Vie Beijing Normal University -ajattelun kehittämisen luokkahuoneopetuksen suunnittelumallin mukaan',
   'mindmate.exportWordTemplateOk': 'Opetussuunnittelu Word on viety',
-  'mindmate.exportWordTemplateStarted':
-    'Opetussuunnittelu Wordia luodaan ja se ladataan automaattisesti valmistumisen jälkeen (voit poistua tältä sivulta)',
+  'mindmate.exportWordTemplateStarted': 'Opetussuunnittelu Wordia luodaan ja se ladataan automaattisesti valmistumisen jälkeen (voit poistua tältä sivulta)',
   'mindmate.exportWordTemplateFail': 'Word-mallin vienti epäonnistui. Yritä uudelleen',
   'mindmate.exportWordTemplateFailNotFlagged': 'Tätä vastausta ei voi viedä Word-mallina',
-  'mindmate.exportWordTemplateFailTooLarge':
-    'Opetussuunnittelun sisältö on liian pitkä, eikä sitä voi viedä',
-  'mindmate.exportWordTemplateFailNetwork':
-    'Verkkovirhe, Wordin lataus ei ole valmis, yritä uudelleen',
-  'mindmate.exportWordTemplateFailServer':
-    'Palvelin ei pystynyt luomaan Wordia. Yritä myöhemmin uudelleen.',
+  'mindmate.exportWordTemplateFailTooLarge': 'Opetussuunnittelun sisältö on liian pitkä, eikä sitä voi viedä',
+  'mindmate.exportWordTemplateFailNetwork': 'Verkkovirhe, Wordin lataus ei ole valmis, yritä uudelleen',
+  'mindmate.exportWordTemplateFailServer': 'Palvelin ei pystynyt luomaan Wordia. Yritä myöhemmin uudelleen.',
   'mindmate.convertToDocument': 'Muunna asiakirjaksi',
-  'mindmate.tooltip.convertToDocument':
-    'Tallenna tämä vastaus Wordina ja sisällytä se tutkimustuotteisiin',
+  'mindmate.tooltip.convertToDocument': 'Tallenna tämä vastaus Wordina ja sisällytä se tutkimustuotteisiin',
   'mindmate.convertToDocumentOk': 'Mukana jo tuotteet',
   'mindmate.untitled': 'nimetön istunto',
   'mindmate.greetMorning': 'Hyvää huomenta, opettaja {name}',
@@ -237,8 +192,7 @@ export default {
   'mindmate.greetEvening': 'Hyvää iltaa, opettaja {name}',
   'mindmate.welcomeLead': 'Olen {agentName}, ajattelun opetus- ja tutkimuskumppanisi',
   'mindmate.welcome': '{username} Hei, olen {agentName}, ajattelun opetus- ja tutkimuskumppanisi',
-  'mindmate.welcomeSubtitle':
-    'Tekoälyn virtuaalinen opetus- ja tutkimusassistenttialusta stimuloi ajattelua missä ja milloin tahansa',
+  'mindmate.welcomeSubtitle': 'Tekoälyn virtuaalinen opetus- ja tutkimusassistenttialusta stimuloi ajattelua missä ja milloin tahansa',
   'aiBrainstorm.bridgeAnalogy': 'analogisia sanoja',
   'aiBrainstorm.bridgeSource': 'alkuperäinen sana',
   'aiBrainstorm.cancel': 'Peruuttaa',
@@ -255,12 +209,9 @@ export default {
   'aiBrainstorm.finish': 'Valmis',
   'aiBrainstorm.generatingIdeas': 'Ideoita luodaan...',
   'aiBrainstorm.generatingProgress': 'Luodaan... {count} vastaanotettu',
-  'aiBrainstorm.helpDimension':
-    'Vain 1 ulottuvuus voidaan valita, jatka napsauttamalla "Seuraava".',
-  'aiBrainstorm.helpFinish':
-    'Valitse solmu napsauttamalla. Kun valinta on valmis, napsauta "Valmis" alla lisätäksesi sen kuvakkeeseen.',
-  'aiBrainstorm.helpNext':
-    'Valitse solmu ja napsauta "Seuraava" luodaksesi seuraavan vaiheen solmun.',
+  'aiBrainstorm.helpDimension': 'Vain 1 ulottuvuus voidaan valita, jatka napsauttamalla "Seuraava".',
+  'aiBrainstorm.helpFinish': 'Valitse solmu napsauttamalla. Kun valinta on valmis, napsauta "Valmis" alla lisätäksesi sen kuvakkeeseen.',
+  'aiBrainstorm.helpNext': 'Valitse solmu ja napsauta "Seuraava" luodaksesi seuraavan vaiheen solmun.',
   'aiBrainstorm.history.replaceAddNodes': 'Korvaa/lisää solmuja',
   'aiBrainstorm.loadMore': 'lataa lisää',
   'aiBrainstorm.next': 'Seuraava askel',
@@ -317,8 +268,7 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'mielen kartta',
   'rootConceptModal.addBranchAria': 'lisää haara',
   'rootConceptModal.addBranchTooltip': 'Lisää tietohaara (älä toista olemassa olevia)',
-  'rootConceptModal.helpFooter':
-    'Jokainen välilehti vastaa tietohaaraa; käsitteet voidaan kytkeä ristiin juurikäsitteisiin ja muihin kaavion haaroihin. Sen vetäminen kankaalle yhdistää sen automaattisesti juurikonseptiin.',
+  'rootConceptModal.helpFooter': 'Jokainen välilehti vastaa tietohaaraa; käsitteet voidaan kytkeä ristiin juurikäsitteisiin ja muihin kaavion haaroihin. Sen vetäminen kankaalle yhdistää sen automaattisesti juurikonseptiin.',
   'rootConceptModal.splittingLoading': 'Haaroittele tietoa ja luo käsitteitä...',
   'rootConceptModal.tabTitleRoot': 'Juurikonsepti: {text}',
   'rootConceptModal.title': 'juuri käsite',
@@ -328,8 +278,7 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'Liity kampuksella seminaariin',
   'mindmate.collabJoinPublicSeminar': 'Liity julkiseen seminaariin',
   'mindmate.collabStartSession': 'Aloita seminaari',
-  'mindmate.collabStartSessionHint':
-    'Valitse yksi historiallisista keskusteluista ja valitse kampuksella tai julkisilla alueilla.',
+  'mindmate.collabStartSessionHint': 'Valitse yksi historiallisista keskusteluista ja valitse kampuksella tai julkisilla alueilla.',
   'mindmate.collabStartSessionScope': 'Seminaarin laajuus',
   'mindmate.collabStartSessionOrg': 'Kampuksella',
   'mindmate.collabStartSessionPublic': 'julkinen',
@@ -339,8 +288,7 @@ export default {
   'mindmate.collabLaunchOrg': 'Käynnistettiin kampuksella opetus- ja tutkimuskokous',
   'mindmate.collabLaunchNetwork': 'Julkisen opetus- ja tutkimuskonferenssin käynnistäminen',
   'mindmate.collabLaunchTooltip': 'Aloita opetus- ja tutkimuskokous',
-  'mindmate.collabLaunchHistoryHint':
-    'Nykyinen keskustelu tallennetaan ryhmäkeskusteluhistoriaksi ja näkyy jäsenille.',
+  'mindmate.collabLaunchHistoryHint': 'Nykyinen keskustelu tallennetaan ryhmäkeskusteluhistoriaksi ja näkyy jäsenille.',
   'mindmate.collabChatroomBadge': 'Opetus- ja tutkimuskonferenssimalli',
   'mindmate.collabSeminarOrg': 'Kampuksella opetus- ja tutkimuskokous',
   'mindmate.collabSeminarPublic': 'julkinen opetus- ja tutkimusyhdistys',
@@ -360,27 +308,21 @@ export default {
   'mindmate.seminarConsentAgree': 'Suostu mukaan',
   'mindmate.seminarConsentDecline': 'Ei liity vielä',
   'mindmate.collabPokeSomeone': 'kollega',
-  'mindmate.collabPokeSent':
-    'Jos napsautat sitä, saat muistutuksen, kun toinen osapuoli tulee verkkoon.',
-  'mindmate.collabPokeOffline':
-    'Toinen osapuoli ei ole tällä hetkellä verkossa. On yritetty lähettää muistutus.',
+  'mindmate.collabPokeSent': 'Jos napsautat sitä, saat muistutuksen, kun toinen osapuoli tulee verkkoon.',
+  'mindmate.collabPokeOffline': 'Toinen osapuoli ei ole tällä hetkellä verkossa. On yritetty lähettää muistutus.',
   'mindmate.collabPokeFailed': 'Pistäminen epäonnistui, yritä myöhemmin uudelleen',
-  'mindmate.collabInputPlaceholder':
-    "Lähetä viesti tai kysy tekoälyltä kysymys {'@'}MindMaten avulla…",
+  'mindmate.collabInputPlaceholder': 'Lähetä viesti tai kysy tekoälyltä kysymys {\'@\'}MindMaten avulla…',
   'mindmate.collabRecipientTabsLabel': 'viestiobjekti',
   'mindmate.collabRecipientAll': 'kaikille',
   'mindmate.collabInputPlaceholderMindmate': 'Esitä tekoälykysymyksiä…',
   'mindmate.collabInputPlaceholderAll': 'Lähetä viesti, näkyy vain opettajille…',
-  'mindmate.collabInputPlaceholderSeminar': "Lähetä viesti tai {'@'}{agentName}",
-  'mindmate.collabInputHint':
-    "Tavalliset viestit näkyvät vain opettajille; {'@'}MindMate laukaisee tekoälyvastaukset (sama keskustelukonteksti)",
+  'mindmate.collabInputPlaceholderSeminar': 'Lähetä viesti tai {\'@\'}{agentName}',
+  'mindmate.collabInputHint': 'Tavalliset viestit näkyvät vain opettajille; {\'@\'}MindMate laukaisee tekoälyvastaukset (sama keskustelukonteksti)',
   'mindmate.collabSharedPanelTitle': 'Liity opetus- ja tutkimusyhdistykseen',
-  'mindmate.collabSharedCodeHint':
-    'Syötä kutsukoodi (xxx-xxx) liittyäksesi toisen osapuolen MindMate-seminaariin.',
+  'mindmate.collabSharedCodeHint': 'Syötä kutsukoodi (xxx-xxx) liittyäksesi toisen osapuolen MindMate-seminaariin.',
   'mindmate.collabStartOrg': 'Aloita kampuksella oleva huone',
   'mindmate.collabStartNetwork': 'Aloita ja jaa kutsukoodeja',
-  'mindmate.collabJoinByCode':
-    'Syötä 6-numeroinen kutsukoodi liittyäksesi jaettuun MindMate-huoneeseen.',
+  'mindmate.collabJoinByCode': 'Syötä 6-numeroinen kutsukoodi liittyäksesi jaettuun MindMate-huoneeseen.',
   'mindmate.collabParticipants': 'ihmiset verkossa',
   'mindmate.collabNoOrgSessions': 'Kampuksella ei tällä hetkellä ole aktiivisia huoneita',
   'mindmate.collabStarted': 'Yhteistyöhuone on perustettu',
@@ -410,8 +352,7 @@ export default {
   'mindmate.collabConnectionLost': 'Yhteys seminaariin on katkennut',
   'mindmate.collabConnectionClosed': 'yhteys suljettu',
   'mindmate.collabConnectionClosedReason': 'Seminaariyhteys suljettu: {reason}',
-  'mindmate.collabReconnectFailed':
-    'Seminaariin ei saada yhteyttä uudelleen. Päivitä sivu ja yritä uudelleen',
+  'mindmate.collabReconnectFailed': 'Seminaariin ei saada yhteyttä uudelleen. Päivitä sivu ja yritä uudelleen',
   'mindmate.collabErrorRoomClosed': 'Seminaari on päättynyt, eikä viestiä ole lähetetty',
   'mindmate.collabErrorRateLimit': 'Lähetetty liian nopeasti, yritä myöhemmin uudelleen',
   'mindmate.collabErrorContentTooLong': 'Viesti on liian pitkä, lyhennä sitä ja yritä uudelleen.',
@@ -436,8 +377,7 @@ export default {
   'mindmate.collabSavedRenamed': 'nimetty uudelleen',
   'mindmate.collabSavedRenameFailed': 'Uudelleennimeäminen epäonnistui, yritä myöhemmin uudelleen',
   'mindmate.collabSavedDeleteTitle': 'Poista seminaari',
-  'mindmate.collabSavedDeleteConfirm':
-    'Haluatko varmasti poistaa tämän seminaarin? Tätä toimintoa ei voi kumota.',
+  'mindmate.collabSavedDeleteConfirm': 'Haluatko varmasti poistaa tämän seminaarin? Tätä toimintoa ei voi kumota.',
   'mindmate.collabSavedDeleted': 'Poistettu',
   'mindmate.collabSavedDeleteFailed': 'Poistaminen epäonnistui, yritä myöhemmin uudelleen',
   'mindmate.collabSavedPinFailed': 'PIN-koodia ei voi päivittää. Yritä myöhemmin uudelleen.',
@@ -449,8 +389,7 @@ export default {
   'mindmate.home.modeSeminar': 'Ryhmäkeskustelu',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.home.seminarDemoShortLabel': 'Demo',
-  'mindmate.seminarDemo.readonly':
-    'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Kirjoita seminaarin aihe',
   'mindmate.home.seminarSuggestLabel': 'Voit aloittaa näin:',
   'mindmate.home.seminarSuggestStart': 'Aloita kampuksella opetusta ja tutkimusta',
@@ -476,10 +415,8 @@ export default {
   'mindmate.home.brief.participants': 'Osallistujat',
   'mindmate.home.brief.visibilityOrg': 'Kampuksella opetusta ja tutkimusta',
   'mindmate.home.brief.visibilityNetwork': 'Koulujen välinen opetus ja tutkimus',
-  'mindmate.home.brief.orgHint':
-    'Koulun jäsenten ei tarvitse olla samaa mieltä. Kun ne on kytketty päälle, ne näkyvät suoraan toistensa historian opetuksessa ja tutkimuksessa.',
-  'mindmate.home.brief.networkHint':
-    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint': 'Koulun jäsenten ei tarvitse olla samaa mieltä. Kun ne on kytketty päälle, ne näkyvät suoraan toistensa historian opetuksessa ja tutkimuksessa.',
+  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'Ei vielä roolijakoa',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'Ei vastaavia ihmisiä',
@@ -498,22 +435,16 @@ export default {
   'mindmate.home.brief.orgSearch': 'Hae organisaatiota',
   'mindmate.home.brief.orgSelectAll': 'Valitse kaikki',
   'mindmate.home.brief.orgClearAll': 'Selkeä',
-  'mindmate.home.brief.orgInviteHint':
-    'Tarkista muut organisaatiot ja valitse opettajan kutsuruutu ja liity, kun toinen osapuoli on suostunut.',
-  'mindmate.home.brief.orgListEmpty':
-    'Tällä hetkellä ei ole suodatettavia organisaatioita. Yritä myöhemmin uudelleen.',
-  'mindmate.home.brief.phoneInviteHint':
-    'Syötä toisen osapuolen rekisteröity matkapuhelinnumero hakeaksesi ja tarkistaaksesi kutsun. Toinen osapuoli suostuu liittymään.',
-  'mindmate.home.brief.inviteCodeHint':
-    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.orgInviteHint': 'Tarkista muut organisaatiot ja valitse opettajan kutsuruutu ja liity, kun toinen osapuoli on suostunut.',
+  'mindmate.home.brief.orgListEmpty': 'Tällä hetkellä ei ole suodatettavia organisaatioita. Yritä myöhemmin uudelleen.',
+  'mindmate.home.brief.phoneInviteHint': 'Syötä toisen osapuolen rekisteröity matkapuhelinnumero hakeaksesi ja tarkistaaksesi kutsun. Toinen osapuoli suostuu liittymään.',
+  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'Luo kutsukoodi',
   'mindmate.home.brief.inviteCodeRefresh': 'Vaihda toinen',
   'mindmate.home.brief.inviteCopyMessage': 'Kopioi kutsuteksti',
-  'mindmate.home.brief.inviteShareText':
-    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'Kutsuteksti on kopioitu',
-  'mindmate.home.brief.inviteCodeAfterStart':
-    'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'Valitse jäsenet',
   'mindmate.home.brief.memberSelected': '{count} selected',
   'mindmate.home.brief.memberSelectedEmpty': 'Valitse vasemmalta jäsenet, jotka haluat kutsua',
@@ -530,8 +461,7 @@ export default {
   'mindmate.home.brief.roleAssign': 'Roolijako',
   'mindmate.home.brief.role.leader': 'Joukkueen johtaja',
   'mindmate.home.brief.transferLeaderTitle': 'Siirrä ryhmän johtaja',
-  'mindmate.home.brief.transferLeaderConfirm':
-    'Vahvistatko joukkueen johtajan siirtämisen kohteeseen "{name}"? Siirron jälkeen menetät oikeuden lopettaa seminaareja, vaihtaa rooleja ja poistaa jäseniä.',
+  'mindmate.home.brief.transferLeaderConfirm': 'Vahvistatko joukkueen johtajan siirtämisen kohteeseen "{name}"? Siirron jälkeen menetät oikeuden lopettaa seminaareja, vaihtaa rooleja ja poistaa jäseniä.',
   'mindmate.home.brief.role.leadPrep': 'tärkein varahenkilö',
   'mindmate.home.brief.role.coPrep': 'Tukija',
   'mindmate.home.brief.role.expert': 'asiantuntija',
@@ -546,8 +476,7 @@ export default {
   'mindmate.home.brief.resources': 'Resurssien valmistelu',
   'mindmate.home.brief.optional': 'Valinnainen',
   'mindmate.home.brief.more': 'Lisää asetuksia',
-  'mindmate.home.brief.resourceHint':
-    'Voit ladata asiakirjoja tai kuvia, kuten opetusmateriaaleja, teoreettisia materiaaleja, tapausmateriaaleja jne.',
+  'mindmate.home.brief.resourceHint': 'Voit ladata asiakirjoja tai kuvia, kuten opetusmateriaaleja, teoreettisia materiaaleja, tapausmateriaaleja jne.',
   'mindmate.home.brief.upload': 'Lataa tiedostoja',
   'mindmate.home.brief.skipResources': 'Ei lataa vielä',
   'mindmate.home.brief.open': 'Aloita opetus ja tutkimus',
@@ -556,13 +485,11 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'Täytä ensin: {parts}',
   'mindmate.home.memberDialogTitle': 'Valitse osallistuvat opettajat',
-  'mindmate.home.memberDialogHint':
-    'Kun olet valinnut kollegat, muodosta opetus- ja tutkimusryhmä ja kutsu heidät osallistumaan tähän kampusseminaariin.',
+  'mindmate.home.memberDialogHint': 'Kun olet valinnut kollegat, muodosta opetus- ja tutkimusryhmä ja kutsu heidät osallistumaan tähän kampusseminaariin.',
   'mindmate.home.memberDialogConfirm': 'Muodosta opetus- ja tutkimusryhmä',
   'mindmate.home.memberDialogEmpty': 'Ei kutsuttavia kollegoita',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint':
-    'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'Lisää',
   'mindmate.home.groupInfo': 'Ryhmän tiedot',
   'mindmate.taskPane.members': 'jäsen',
@@ -573,8 +500,7 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'Hae jäseniä',
   'mindmate.highlights.title': 'Ryhmän ydin',
-  'mindmate.highlights.hint':
-    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'Ryhmän olemusta ei vielä ole',
   'mindmate.highlights.pin': 'Aseta essenssiksi',
   'mindmate.highlights.added': 'Olen jo liittynyt ryhmän olemukseen',
@@ -584,8 +510,7 @@ export default {
   'mindmate.highlights.filterMine': 'Asetin {n}',
   'mindmate.highlights.locate': 'Etsi chat-paikka',
   'mindmate.highlights.createdBy': 'Luotu · {name}',
-  'mindmate.highlights.removeHint':
-    'Vain ryhmien omistajat sekä opetus- ja tutkimuspäälliköt voivat poistaa tärkeitä viestejä',
+  'mindmate.highlights.removeHint': 'Vain ryhmien omistajat sekä opetus- ja tutkimuspäälliköt voivat poistaa tärkeitä viestejä',
   'mindmate.highlights.noticeSetOwn': 'Viestisi on asetettu suosituksi viestiksi',
   'mindmate.highlights.noticeSetOther': 'Käyttäjän {name} viesti on asetettu korostusviestiksi',
   'mindmate.highlights.noticeCancelOwn': 'Korostusviestisi on peruutettu.',
@@ -600,15 +525,13 @@ export default {
   'mindmate.home.renameSeminarSaved': 'Opetus- ja tutkimusyhdistyksen nimi on päivitetty',
   'mindmate.home.renameSeminarFailed': 'Opetusseminaarin nimeä ei voi päivittää',
   'mindmate.home.inviteDialogTitle': 'Kutsu osallistumaan seminaariin',
-  'mindmate.home.inviteDialogHint':
-    'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'Kopioi kutsulinkki',
   'mindmate.home.inviteCopyCode': 'Kopioi kutsukoodi',
   'mindmate.home.inviteCopied': 'Kutsulinkki kopioitu',
   'mindmate.home.inviteCodeCopied': 'Kutsukoodi on kopioitu',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint':
-    'Lataa tähän seminaariin jaettu taustamateriaali, jotta kaikki huoneessa olevat voivat nähdä ne.',
+  'mindmate.folder.hint': 'Lataa tähän seminaariin jaettu taustamateriaali, jotta kaikki huoneessa olevat voivat nähdä ne.',
   'mindmate.folder.upload': 'Lataa tiedostoja',
   'mindmate.folder.uploaded': 'Jaetut resurssit on lisätty',
   'mindmate.shelf.archive': 'Arkisto',
@@ -624,11 +547,9 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} poisti "{title}" tuotteesta',
   'mindmate.shelf.noticeRemovedResourceOwn': 'Poistit "{title}" resurssista',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} poisti "{title}" resurssista',
-  'mindmate.seminar.spectatorLead':
-    'Huomaat ja opit. Voit katsella keskusteluja, avata materiaaleja ja tallentaa muiden kuvia omalle kankaallesi.',
+  'mindmate.seminar.spectatorLead': 'Huomaat ja opit. Voit katsella keskusteluja, avata materiaaleja ja tallentaa muiden kuvia omalle kankaallesi.',
   'mindmate.seminar.spectatorLimit': 'Ei voi puhua, vastata, ladata, ladata, lainata tai kutsua.',
-  'mindmate.seminar.spectatorFiles':
-    'Se voidaan avata katselua varten, mutta sitä ei voi ladata tai muokata.',
+  'mindmate.seminar.spectatorFiles': 'Se voidaan avata katselua varten, mutta sitä ei voi ladata tai muokata.',
   'mindmate.highlights.export': 'jakaa',
   'mindmate.highlights.exportAll': 'Jaa kaikki',
   'mindmate.highlights.exportPick': 'Valitse jaettava',
@@ -667,12 +588,10 @@ export default {
   'mindmate.artifacts.diagramFallback': 'MindGraph-kaavio',
   'mindmate.docViewer.title': 'Asiakirjan esikatselu',
   'mindmate.docViewer.download': 'lataa',
-  'mindmate.docViewer.unsupported':
-    'Tämä tiedostomuoto ei tällä hetkellä tue online-esikatselua. Lataa ja katso se.',
+  'mindmate.docViewer.unsupported': 'Tämä tiedostomuoto ei tällä hetkellä tue online-esikatselua. Lataa ja katso se.',
   'mindmate.docViewer.loadFailed': 'Tiedostoa ei voi avata',
   'mindmate.docViewer.converting': 'Muunnetaan asiakirjaa lukemista varten...',
-  'mindmate.docViewer.convertFailed':
-    'Asiakirjan muuntaminen epäonnistui. Yritä myöhemmin uudelleen tai lataa ja katso',
+  'mindmate.docViewer.convertFailed': 'Asiakirjan muuntaminen epäonnistui. Yritä myöhemmin uudelleen tai lataa ja katso',
   'mindmate.docViewer.cite': 'Lainata',
   'mindmate.docViewer.cited': 'Syöttölaatikko on lisätty ja tulee mukaan lähetettäessä.',
   'mindmate.docViewer.fullscreen': 'koko näyttö',
@@ -684,12 +603,10 @@ export default {
   'mindmate.folder.pin': 'pin yläosaan',
   'mindmate.folder.unpin': 'Irrota kiinnitys',
   'mindmate.folder.delete': 'poistaa',
-  'mindmate.folder.deleteConfirm':
-    'Haluatko varmasti poistaa kohteen "{name}"? Sitä ei voi palauttaa poistamisen jälkeen.',
+  'mindmate.folder.deleteConfirm': 'Haluatko varmasti poistaa kohteen "{name}"? Sitä ei voi palauttaa poistamisen jälkeen.',
   'mindmate.composer.more': 'Lisää',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint':
-    'Kirjoita ohjeet ajatuskartan luomiseksi, kuten: vertaa kaksoiskuplakaavioon...',
+  'mindmate.composer.mindgraphHint': 'Kirjoita ohjeet ajatuskartan luomiseksi, kuten: vertaa kaksoiskuplakaavioon...',
   'mindmate.composer.mindmateTagHint': 'Seuraava viesti lähetetään MindMatelle',
   'mindmate.composer.voice': 'levy haastattelu',
   'mindmate.composer.voiceMessage': 'Pidä puhuaksesi',
@@ -700,11 +617,9 @@ export default {
   'mindmate.composer.voiceRecording': 'Tallennus',
   'mindmate.composer.voiceTooShort': 'Tallennus on liian lyhyt',
   'mindmate.composer.voiceFailed': 'Mikrofonia ei voi käyttää',
-  'mindmate.faceChat.title':
-    'Tallenna kasvokkain tapahtuvaa opetusta ja tutkimusta offline-tilassa',
+  'mindmate.faceChat.title': 'Tallenna kasvokkain tapahtuvaa opetusta ja tutkimusta offline-tilassa',
   'mindmate.faceChat.subtitle': 'Tunnista puhuvat kollegat ja jaa haastattelutiedot',
-  'mindmate.faceChat.scenes':
-    'Soveltuu opetus- ja tutkimusryhmäkokouksiin, oppituntien valmisteluseminaareihin sekä luentojen kuunteluun ja arviointiin',
+  'mindmate.faceChat.scenes': 'Soveltuu opetus- ja tutkimusryhmäkokouksiin, oppituntien valmisteluseminaareihin sekä luentojen kuunteluun ja arviointiin',
   'mindmate.faceChat.start': 'Aloita tallennus',
   'mindmate.faceChat.generate': 'Luo yhteenveto',
   'mindmate.faceChat.saveFailed': 'Haastatteluhistorian tallentaminen epäonnistui',
@@ -799,16 +714,14 @@ export default {
   'mindmate.summary.collapse': 'lähellä',
   'mindmate.summary.share': 'Jaa kuvana',
   'mindmate.summary.kept': 'On jo jäänyt tälle koneelle',
-  'mindmate.summary.editHint':
-    'Jokainen sarake voidaan muuttaa sukupolven jälkeen. Tyhjät sarakkeet eivät näy annettuissa minuuteissa.',
+  'mindmate.summary.editHint': 'Jokainen sarake voidaan muuttaa sukupolven jälkeen. Tyhjät sarakkeet eivät näy annettuissa minuuteissa.',
   'mindmate.summary.pickHint': 'Valitse minuutteihin sisällytettävät viestit',
   'mindmate.summary.allHint': 'Tee yhteenveto kaikista tämän keskustelun viesteistä',
   'mindmate.summary.sinceHint': 'Vain koottuna uudet viestit viime hetken jälkeen',
   'mindmate.summary.highlightsHint': 'Vain välttämättömiksi merkityt koostetut viestit',
   'mindmate.summary.partHint': 'Valitse manuaalisesti viestit, jotka haluat sisällyttää',
   'mindmate.summary.previewTitle': 'Minuutin esikatselu',
-  'mindmate.summary.previewHint':
-    'Jokaista saraketta voidaan muokata napsauttamalla ja valita sitten kohde muutosten tekemisen jälkeen.',
+  'mindmate.summary.previewHint': 'Jokaista saraketta voidaan muokata napsauttamalla ja valita sitten kohde muutosten tekemisen jälkeen.',
   'mindmate.summary.covered': 'Peittoaika',
   'mindmate.summary.range': 'soveltamisalaan',
   'mindmate.summary.edit': 'muokata',
@@ -831,23 +744,19 @@ export default {
   'mindmate.summary.host': 'isäntä',
   'mindmate.summary.shareShort': 'jakaa',
   'mindmate.summary.export': 'Viedä',
-  'mindmate.summary.prompt':
-    'Kirjoita keskustelusta yhteenveto alla olevien keskustelumuistiinpanojen perusteella, mukaan lukien johtopäätökset, erimielisyydet ja tehtävät. Vain yhteenvetoteksti tulostetaan.',
+  'mindmate.summary.prompt': 'Kirjoita keskustelusta yhteenveto alla olevien keskustelumuistiinpanojen perusteella, mukaan lukien johtopäätökset, erimielisyydet ja tehtävät. Vain yhteenvetoteksti tulostetaan.',
   'mindmate.composer.summary': 'Keskustelun yhteenveto',
   'mindmate.composer.mindgraphPrompt': 'Järjestä tämä keskustelu ajatuskartaksi.',
-  'mindmate.composer.summaryPrompt':
-    'Tee yhteenveto tähänastisesta tutkimuksesta: johtopäätökset, erot ja tehtävät.',
+  'mindmate.composer.summaryPrompt': 'Tee yhteenveto tähänastisesta tutkimuksesta: johtopäätökset, erot ja tehtävät.',
   'mindmate.composer.trace': 'Yhteistyön jälkianalyysi',
-  'mindmate.composer.tracePrompt':
-    'Ole hyvä ja tee yhteistyönä tähänastisen keskustelun pohjalta jälkianalyysi: merkitse, mitä kaikki ovat jakaneet, missä ovat erot, yhdessä rakentuneet ymmärrykset ja ongelmat, joita ei ole vielä ratkaistu.',
+  'mindmate.composer.tracePrompt': 'Ole hyvä ja tee yhteistyönä tähänastisen keskustelun pohjalta jälkianalyysi: merkitse, mitä kaikki ovat jakaneet, missä ovat erot, yhdessä rakentuneet ymmärrykset ja ongelmat, joita ei ole vielä ratkaistu.',
   'mindmate.composer.agents': 'agentti',
   'mindmate.composer.plugins': 'laajennus',
   'mindmate.group.membersAdded': 'Kutsuttiin seminaariin',
   'mindmate.group.membersAddFailed': 'Jäsentä ei voi lisätä',
   'mindmate.group.roleUpdateFailed': 'Roolia ei voi muuttaa',
   'mindmate.group.memberRemoveFailed': 'Jäsentä ei voi poistaa',
-  'aiModel.inlineRecTooltip':
-    'Kun olet muokannut solmua, paina sarkainta saadaksesi tekoälysuosituksia',
+  'aiModel.inlineRecTooltip': 'Kun olet muokannut solmua, paina sarkainta saadaksesi tekoälysuosituksia',
   'aiModel.tabRecBadge': 'Välilehden suositus',
   'nodePalette.bridgeAnalogy': 'analogisia sanoja',
   'nodePalette.bridgeSource': 'alkuperäinen sana',
@@ -866,10 +775,8 @@ export default {
   'nodePalette.generatingIdeas': 'Ideoita luodaan...',
   'nodePalette.generatingProgress': 'Luodaan... {count} vastaanotettu',
   'nodePalette.helpDimension': 'Vain 1 ulottuvuus voidaan valita, jatka napsauttamalla "Seuraava".',
-  'nodePalette.helpFinish':
-    'Valitse solmu napsauttamalla. Kun valinta on valmis, napsauta "Valmis" alla lisätäksesi sen kuvakkeeseen.',
-  'nodePalette.helpNext':
-    'Valitse solmu ja napsauta "Seuraava" luodaksesi seuraavan vaiheen solmun.',
+  'nodePalette.helpFinish': 'Valitse solmu napsauttamalla. Kun valinta on valmis, napsauta "Valmis" alla lisätäksesi sen kuvakkeeseen.',
+  'nodePalette.helpNext': 'Valitse solmu ja napsauta "Seuraava" luodaksesi seuraavan vaiheen solmun.',
   'nodePalette.history.replaceAddNodes': 'Korvaa/lisää solmuja',
   'nodePalette.loadMore': 'lataa lisää',
   'nodePalette.next': 'Seuraava askel',

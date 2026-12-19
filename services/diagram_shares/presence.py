@@ -17,7 +17,7 @@ import time
 from collections.abc import AsyncIterator
 
 from services.diagram_shares.access import diagram_has_grants, library_access
-from services.diagram_shares.lease import join_lease, leave_lease, touch_lease
+from services.diagram_shares.lease import join_lease, lease_head, leave_lease, touch_lease
 from services.diagram_shares.seats import (
     DENIED_EVENT,
     REPLACED_EVENT,
@@ -74,6 +74,20 @@ async def _owner_without_grants(user_id: int, diagram_id: str, role: str) -> boo
     return not await diagram_has_grants(user_id, diagram_id)
 
 
+async def _view_only_event(diagram_id: str) -> str:
+    """View-only recipients watch the current editor and never take the slot."""
+    head = await lease_head(diagram_id)
+    editor_name = head.name if head is not None else ""
+    return role_event(
+        {
+            "role": "viewer",
+            "editor_name": editor_name,
+            "viewer_count": 1 if head is not None else 0,
+            "present": True,
+        }
+    )
+
+
 async def _join_step(
     diagram_id: str,
     user_id: int,
@@ -88,6 +102,8 @@ async def _join_step(
         if access.uncertain:
             return "wait", ""
         return "denied", DENIED_EVENT
+    if access.role == "recipient" and not access.can_edit:
+        return "view_only", await _view_only_event(diagram_id)
     if await _owner_without_grants(user_id, diagram_id, access.role):
         return "skipped", SKIPPED_EVENT
     _cancel_share_leave(diagram_id, user_id, tab_id, epoch)
@@ -111,6 +127,7 @@ async def iter_diagram_share_events(
     seat = register_seat(diagram_id, user_id, tab_id)
     stream = time.time_ns()
     joined = False
+    watching = False
     told_skip = False
     try:
         while True:
@@ -118,6 +135,7 @@ async def iter_diagram_share_events(
                 if joined:
                     await leave_lease(diagram_id, user_id, tab_id, epoch, stream)
                     joined = False
+                watching = False
                 if told_skip:
                     yield ": ping\n\n"
                 else:
@@ -125,12 +143,28 @@ async def iter_diagram_share_events(
                     yield SKIPPED_EVENT
                 await asyncio.sleep(PING_SECONDS)
                 continue
+            if watching:
+                access = await library_access(user_id, diagram_id)
+                if access.role == "none" and not access.uncertain:
+                    yield DENIED_EVENT
+                    return
+                if access.role == "recipient" and not access.can_edit:
+                    yield await _view_only_event(diagram_id)
+                    await asyncio.sleep(PING_SECONDS)
+                    continue
+                watching = False
             if not joined:
                 action, payload = await _join_step(diagram_id, user_id, tab_id, epoch, name, stream)
                 if action in {"denied", "replaced"}:
                     yield payload
                     return
                 if action == "wait":
+                    await asyncio.sleep(PING_SECONDS)
+                    continue
+                if action == "view_only":
+                    watching = True
+                    told_skip = False
+                    yield payload
                     await asyncio.sleep(PING_SECONDS)
                     continue
                 if action == "skipped":

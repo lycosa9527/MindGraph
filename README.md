@@ -198,7 +198,6 @@ REDIS_URL=redis://localhost:6379/0
 DATABASE_URL=postgresql+asyncpg://user:pass@localhost/mindgraph
 PORT=9527
 DEBUG=False
-AUTH_MODE=jwt   # or: enterprise (disables JWT validation, isolated networks only)
 ```
 
 Notable feature flags (see `env.example` for full list):

@@ -31,7 +31,6 @@ from services.redis.session.redis_session_manager import get_session_manager
 from utils.auth import get_client_ip
 from utils.auth.auth_resolution import AUTH_CONTEXT_USER_ATTR
 from utils.auth.config import (
-    AUTH_MODE,
     VPN_CN_KICKOUT_ALLOWLIST_USER_IDS,
     VPN_CN_KICKOUT_ENABLED,
 )
@@ -95,8 +94,6 @@ async def record_vpn_login_geo(user_id: int, request: Request) -> None:
     """Record vpn login geo."""
     if not VPN_CN_KICKOUT_ENABLED:
         return
-    if AUTH_MODE in ("bayi", "enterprise"):
-        return
     if not is_redis_available():
         return
     redis = get_async_redis()
@@ -118,8 +115,6 @@ async def record_vpn_refresh_last_ip(user_id: int, request: Request) -> None:
     """Record vpn refresh last ip."""
     if not VPN_CN_KICKOUT_ENABLED:
         return
-    if AUTH_MODE in ("bayi", "enterprise"):
-        return
     if not is_redis_available():
         return
     redis = get_async_redis()
@@ -139,8 +134,6 @@ async def record_vpn_refresh_last_ip(user_id: int, request: Request) -> None:
 def _vpn_geo_prereqs_ok(connection: HttpOrWebSocket) -> bool:
     """Vpn geo prereqs ok."""
     if not VPN_CN_KICKOUT_ENABLED:
-        return False
-    if AUTH_MODE in ("bayi", "enterprise"):
         return False
     if connection.headers.get("X-API-Key", "").strip():
         return False

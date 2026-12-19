@@ -24,6 +24,7 @@ from services.auth.tsec.config import effective_captcha_provider, public_captcha
 from services.feature_access.repository import load_feature_org_access_map
 from utils.auth import user_has_feature_access
 from utils.auth.roles import is_admin
+from utils.auth.school_public_host import school_public_domain
 
 router = APIRouter(prefix="/config", tags=["config"])
 
@@ -73,6 +74,7 @@ class FeatureFlagsResponse(BaseModel):
     """Feature flags response model."""
 
     external_base_url: str
+    school_public_domain: str = "mindspringedu.com"
     feature_showcase: bool
     feature_zhihui: bool
     feature_knowledge_space: bool
@@ -130,6 +132,7 @@ async def get_feature_flags(
     )
     return FeatureFlagsResponse(
         external_base_url=external_base,
+        school_public_domain=school_public_domain(),
         feature_showcase=config.FEATURE_SHOWCASE,
         feature_zhihui=config.FEATURE_ZHIHUI,
         feature_knowledge_space=config.FEATURE_KNOWLEDGE_SPACE,

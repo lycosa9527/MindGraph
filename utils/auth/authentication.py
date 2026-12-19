@@ -43,8 +43,7 @@ from utils.db.rls_context import RlsContext, rls_async_session
 
 from .api_keys import consume_api_key_request
 from .auth_resolution import AUTH_CONTEXT_USER_ATTR, raise_if_org_locked_or_expired_async
-from .config import AUTH_MODE, JWT_ALGORITHM
-from .enterprise_mode import get_enterprise_user
+from .config import JWT_ALGORITHM
 from .jwt_secret import get_jwt_secret
 from .mg_client import bind_mg_client_for_web
 from .tokens import api_key_header, decode_access_token, security
@@ -80,14 +79,6 @@ async def get_current_user(request: Request, credentials: HTTPAuthorizationCrede
     """
     Get current authenticated user from JWT token (Authorization header or cookie)
 
-    Supports three authentication modes:
-    1. standard: Regular JWT authentication (phone/password login)
-    2. enterprise: Skip JWT validation (for VPN/SSO deployments)
-    3. bayi: Regular JWT authentication (vendor SSO /loginByXz, or phone login on /auth)
-
-    IMPORTANT: Bayi mode still requires valid JWT tokens for API access.
-    Only enterprise mode bypasses authentication entirely.
-
     Authentication methods (in order of priority):
     1. Authorization: Bearer <token> header
     2. access_token cookie (for cookie-based authentication)
@@ -102,12 +93,6 @@ async def get_current_user(request: Request, credentials: HTTPAuthorizationCrede
     Raises:
         HTTPException: If authentication fails
     """
-    # Enterprise Mode: Skip authentication, return enterprise user
-    if AUTH_MODE == "enterprise":
-        enterprise_user = await get_enterprise_user()
-        bind_log_user(enterprise_user)
-        return enterprise_user
-
     cached = getattr(request.state, AUTH_CONTEXT_USER_ATTR, None)
     if cached is not None:
         if not _is_logout_request(request):
@@ -115,7 +100,7 @@ async def get_current_user(request: Request, credentials: HTTPAuthorizationCrede
         bind_log_user(cached)
         return cached
 
-    # Standard and Bayi Mode: Validate JWT token
+    # Validate JWT token
     token = None
 
     # Priority 1: Check Authorization header

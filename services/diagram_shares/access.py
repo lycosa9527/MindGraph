@@ -19,7 +19,6 @@ from models.domain.auth import OrganizationExpertBinding, User
 from models.domain.diagram_folders import DiagramFolder
 from models.domain.diagram_shares import DiagramShare
 from models.domain.diagrams import Diagram
-from services.diagram.learning_sheet_flag import spec_is_learning_sheet
 from services.diagram_shares.lease import drop_user_lease, lease_head
 from services.utils.error_types import DATABASE_ERRORS
 from services.utils.typing_helpers import result_rowcount
@@ -38,6 +37,7 @@ class LibraryAccess:
     role: str
     owner_user_id: Optional[int]
     uncertain: bool = False
+    can_edit: bool = True
 
 
 def items_missing_share_role(items: list[dict[str, Any]]) -> bool:
@@ -63,14 +63,19 @@ async def library_access(user_id: int, diagram_id: str) -> LibraryAccess:
             if int(owner_id) == user_id:
                 return LibraryAccess(role="owner", owner_user_id=int(owner_id))
             grant = await db.execute(
-                select(DiagramShare.id).where(
+                select(DiagramShare.can_edit).where(
                     DiagramShare.diagram_id == diagram_id,
                     DiagramShare.grantee_user_id == user_id,
                 )
             )
-            if grant.scalar_one_or_none() is None:
+            can_edit = grant.scalar_one_or_none()
+            if can_edit is None:
                 return LibraryAccess(role="none", owner_user_id=None)
-            return LibraryAccess(role="recipient", owner_user_id=int(owner_id))
+            return LibraryAccess(
+                role="recipient",
+                owner_user_id=int(owner_id),
+                can_edit=bool(can_edit),
+            )
         except DATABASE_ERRORS as exc:
             logger.warning("[DiagramShare] access lookup failed diagram=%s: %s", diagram_id, exc)
             return LibraryAccess(role="none", owner_user_id=None, uncertain=True)
@@ -99,8 +104,12 @@ async def spec_write_owner_id(
     canvas sends one, so a later tab of the editor cannot overwrite the spec.
     """
     access = await library_access(user_id, diagram_id)
+    if access.uncertain:
+        return None, "unavailable"
     if access.role == "none" or access.owner_user_id is None:
         return None, "missing"
+    if access.role == "recipient" and not access.can_edit:
+        return None, "viewer"
     head = await lease_head(diagram_id)
     if head is None:
         if access.role == "owner":
@@ -145,31 +154,44 @@ async def annotate_library_shares(
                 if str(item.get("id") or "") in granted_ids:
                     item["shared"] = True
         received = await db.execute(
-            select(Diagram, DiagramShare)
+            select(
+                Diagram.id,
+                Diagram.title,
+                Diagram.diagram_type,
+                Diagram.thumbnail,
+                Diagram.updated_at,
+                Diagram.source_channel,
+                Diagram.workshop_code,
+                Diagram.workshop_expires_at,
+                Diagram.spec["is_learning_sheet"].as_boolean().label("learning_sheet_flag"),
+                Diagram.spec["isLearningSheet"].as_boolean().label("learning_sheet_camel"),
+                DiagramShare.is_pinned,
+                DiagramShare.folder_id,
+            )
             .join(DiagramShare, DiagramShare.diagram_id == Diagram.id)
             .where(
                 DiagramShare.grantee_user_id == user_id,
                 Diagram.is_deleted.is_(False),
             )
         )
-        for diagram, share in received.all():
-            channel = getattr(diagram, "source_channel", None)
+        for row in received.all():
+            channel = row.source_channel
             if source_channel and channel != source_channel:
                 continue
-            updated_at = getattr(diagram, "updated_at", None)
-            expires_at = getattr(diagram, "workshop_expires_at", None)
+            updated_at = row.updated_at
+            expires_at = row.workshop_expires_at
             items.append(
                 {
-                    "id": getattr(diagram, "id", ""),
-                    "title": getattr(diagram, "title", ""),
-                    "diagram_type": getattr(diagram, "diagram_type", ""),
-                    "thumbnail": getattr(diagram, "thumbnail", None),
+                    "id": row.id,
+                    "title": row.title,
+                    "diagram_type": row.diagram_type,
+                    "thumbnail": row.thumbnail,
                     "updated_at": updated_at.isoformat() if updated_at is not None else None,
-                    "is_pinned": bool(share.is_pinned),
-                    "folder_id": share.folder_id,
-                    "is_learning_sheet": spec_is_learning_sheet(getattr(diagram, "spec", None)),
+                    "is_pinned": bool(row.is_pinned),
+                    "folder_id": row.folder_id,
+                    "is_learning_sheet": (row.learning_sheet_flag is True or row.learning_sheet_camel is True),
                     "source_channel": channel,
-                    "workshop_code": getattr(diagram, "workshop_code", None) or None,
+                    "workshop_code": row.workshop_code or None,
                     "workshop_expires_at": expires_at.isoformat() if expires_at is not None else None,
                     "share_role": "recipient",
                     "shared": True,
@@ -201,6 +223,10 @@ async def replace_share_set(
             )
             if owned.scalar_one_or_none() is None:
                 return False, "missing", set()
+            current = await db.execute(select(DiagramShare).where(DiagramShare.diagram_id == diagram_id))
+            rows = list(current.scalars().all())
+            current_ids = {int(row.grantee_user_id) for row in rows}
+            via_link_ids = {int(row.grantee_user_id) for row in rows if row.via_link}
             if desired:
                 found = await db.execute(
                     select(User.id).where(
@@ -216,15 +242,14 @@ async def replace_share_set(
                     )
                 )
                 found_ids = {int(row[0]) for row in found.all()}
-                if found_ids != desired:
+                if (desired - via_link_ids) - found_ids:
                     return False, "not_in_org", set()
-            current = await db.execute(select(DiagramShare).where(DiagramShare.diagram_id == diagram_id))
-            rows = list(current.scalars().all())
-            current_ids = {int(row.grantee_user_id) for row in rows}
             _added, removed = share_membership_delta(current_ids, desired)
             for row in rows:
                 if int(row.grantee_user_id) in removed:
                     await db.delete(row)
+                elif int(row.grantee_user_id) in desired and row.via_link:
+                    row.via_link = False
             for user_id in _added:
                 db.add(
                     DiagramShare(

@@ -9,11 +9,9 @@ export default {
   'training.searchOrg': 'Tìm kiếm trường học',
   'training.teacherTotal': '{n} giáo viên',
   'training.onlineNow': 'Hiện đang trực tuyến {n}',
-  'training.confirmStart':
-    'Lúc đầu, địa điểm sẽ được dọn sạch và số lượng giáo viên trực tuyến sẽ được kiểm tra. Sau khi lớp học đã sẵn sàng, hãy nhấp vào khóa học để đưa tất cả giáo viên trực tuyến vào lớp học này. Một trường chỉ có thể tổ chức một buổi đào tạo tại một thời điểm.',
+  'training.confirmStart': 'Lúc đầu, địa điểm sẽ được dọn sạch và số lượng giáo viên trực tuyến sẽ được kiểm tra. Sau khi lớp học đã sẵn sàng, hãy nhấp vào khóa học để đưa tất cả giáo viên trực tuyến vào lớp học này. Một trường chỉ có thể tổ chức một buổi đào tạo tại một thời điểm.',
   'training.moduleReady': 'Lớp học đã sẵn sàng, vui lòng nhấp vào khóa học để bắt đầu giảng dạy.',
-  'training.startFirst':
-    'Vui lòng nhấp vào "Bắt đầu" trước và sau đó chọn khóa học sau khi lớp học đã sẵn sàng.',
+  'training.startFirst': 'Vui lòng nhấp vào "Bắt đầu" trước và sau đó chọn khóa học sau khi lớp học đã sẵn sàng.',
   'training.start': 'bắt đầu',
   'training.stop': 'dừng lại',
   'training.free': 'miễn phí',
@@ -98,37 +96,28 @@ export default {
   'training.builder.empty': 'Chưa có khóa học nào, trước tiên hãy tạo một khóa học mới.',
   'training.builder.info': 'Thông tin khóa học',
   'training.builder.menuLabel': 'Trình đơn người dùng',
-  'training.builder.menuLabelHint':
-    'Sau khi điền xong, nó sẽ xuất hiện trong menu hình đại diện của người dùng. Nhấn vào đây để bắt đầu bài học này. Để trống để không hiển thị.',
+  'training.builder.menuLabelHint': 'Sau khi điền xong, nó sẽ xuất hiện trong menu hình đại diện của người dùng. Nhấn vào đây để bắt đầu bài học này. Để trống để không hiển thị.',
   'training.builder.menuLabelPlaceholder': 'Ví dụ: Giới thiệu bản cập nhật tháng 10',
   'training.builder.menuLabelTooLong': 'Tên menu có thể dài tới 40 ký tự.',
   'training.builder.menuLabelLimit': 'Menu người dùng đã đầy, hãy xóa một mục trước rồi thêm nó.',
   'training.october.menu': 'Cập nhật tháng 10',
   'training.october.ribbon': 'tháng mười',
   'training.october.title': 'Cập nhật tháng 10',
-  'training.october.lead':
-    'Những thay đổi về Canvas, Tài khoản, Không gian học tập và Đào tạo tại trường từ tháng 8 đến nay.',
+  'training.october.lead': 'Những thay đổi về Canvas, Tài khoản, Không gian học tập và Đào tạo tại trường từ tháng 8 đến nay.',
   'training.october.canvas': 'Canvas và Bản đồ tư duy',
-  'training.october.canvasBody':
-    'Canvas độc đáo|Tám loại bản đồ tư duy và bản đồ khái niệm có chung một bộ tab. \nHình dạng nút | các góc tròn, hình chữ nhật, hình elip hoặc gạch chân, việc phối màu theo chủ đề cầu vồng và chủ đề đồng màu bao trùm toàn bộ bức tranh. \nSong ngữ | Tạo viết ra ngôn ngữ chính và thêm một dòng nhỏ hơn cho ngôn ngữ thứ hai. \nBong bóng đôi | Giữ ít nhất một cặp điểm tương đồng và khác biệt. \nTiếp tục thêm | Nhấn Enter để thêm cấp độ tiếp theo dọc theo nút hiện được chọn. \nPhác thảo và cử chỉ | Các đường viền phân cấp và mô tả cử chỉ cũng có thể được bật trên các hình này.',
+  'training.october.canvasBody': 'Canvas độc đáo|Tám loại bản đồ tư duy và bản đồ khái niệm có chung một bộ tab. \nHình dạng nút | các góc tròn, hình chữ nhật, hình elip hoặc gạch chân, việc phối màu theo chủ đề cầu vồng và chủ đề đồng màu bao trùm toàn bộ bức tranh. \nSong ngữ | Tạo viết ra ngôn ngữ chính và thêm một dòng nhỏ hơn cho ngôn ngữ thứ hai. \nBong bóng đôi | Giữ ít nhất một cặp điểm tương đồng và khác biệt. \nTiếp tục thêm | Nhấn Enter để thêm cấp độ tiếp theo dọc theo nút hiện được chọn. \nPhác thảo và cử chỉ | Các đường viền phân cấp và mô tả cử chỉ cũng có thể được bật trên các hình này.',
   'training.october.explain': 'Giải thích và làm rỗng',
-  'training.october.explainBody':
-    'Thực hiện theo sơ đồ | một vòng tròn, một cột, một mặt tương phản, một nhân quả, hay một cặp cầu. \nCách nói nút|Nói xem đó là liên kết, thuộc tính, danh mục, bước hay cầu nối. \nKnockout|Click để trống, click đúp để chỉnh sửa.',
+  'training.october.explainBody': 'Thực hiện theo sơ đồ | một vòng tròn, một cột, một mặt tương phản, một nhân quả, hay một cặp cầu. \nCách nói nút|Nói xem đó là liên kết, thuộc tính, danh mục, bước hay cầu nối. \nKnockout|Click để trống, click đúp để chỉnh sửa.',
   'training.october.account': 'Tài khoản',
-  'training.october.accountBody':
-    'Cửa sổ cài đặt | Tài khoản, bảo mật, ngôn ngữ và plug-in được kết hợp với nhau và ngôn ngữ sẽ có hiệu lực ngay lập tức. \nHình đại diện | Cắt thành hình tròn và lưu trữ trên đám mây. \nDuy trì trạng thái đăng nhập | Không cần phải đăng nhập lại vào cùng một trình duyệt trong khi thông tin đăng nhập của bạn vẫn hợp lệ. \nĐang bị đẩy ngoại tuyến|Thiết bị đó không thể quay lại bằng cách tự làm mới. \nTên trường | Hiển thị bên dưới tên trong thanh bên.',
+  'training.october.accountBody': 'Cửa sổ cài đặt | Tài khoản, bảo mật, ngôn ngữ và plug-in được kết hợp với nhau và ngôn ngữ sẽ có hiệu lực ngay lập tức. \nHình đại diện | Cắt thành hình tròn và lưu trữ trên đám mây. \nDuy trì trạng thái đăng nhập | Không cần phải đăng nhập lại vào cùng một trình duyệt trong khi thông tin đăng nhập của bạn vẫn hợp lệ. \nĐang bị đẩy ngoại tuyến|Thiết bị đó không thể quay lại bằng cách tự làm mới. \nTên trường | Hiển thị bên dưới tên trong thanh bên.',
   'training.october.learning': 'không gian học tập',
-  'training.october.learningBody':
-    'Hình ảnh việc làm | Được lưu trữ trên đám mây. Mở thẻ và bạn có thể chọn, xoay và thu phóng. \nMật khẩu ban đầu | chỉ được hiển thị nếu học sinh không thay đổi và chỉ được trao cho giáo viên chủ nhiệm hoặc quản trị viên cấp cao. Sau khi thực hiện thay đổi, hãy xóa văn bản rõ ràng. \nGia hạn thời hạn|Giáo viên chỉ có thể gia hạn thời hạn cho một học sinh.\nĐiền vào một bức tranh | Những thẻ có hình ảnh bị thiếu có thể được điền vào bằng một thẻ.',
+  'training.october.learningBody': 'Hình ảnh việc làm | Được lưu trữ trên đám mây. Mở thẻ và bạn có thể chọn, xoay và thu phóng. \nMật khẩu ban đầu | chỉ được hiển thị nếu học sinh không thay đổi và chỉ được trao cho giáo viên chủ nhiệm hoặc quản trị viên cấp cao. Sau khi thực hiện thay đổi, hãy xóa văn bản rõ ràng. \nGia hạn thời hạn|Giáo viên chỉ có thể gia hạn thời hạn cho một học sinh.\nĐiền vào một bức tranh | Những thẻ có hình ảnh bị thiếu có thể được điền vào bằng một thẻ.',
   'training.october.course': 'đào tạo tại trường',
-  'training.october.courseBody':
-    'Từng trang | Tường thuật, âm nhạc, video, menu bị khóa hoặc cửa sổ bật lên và linh vật. \nChuyển đến menu người dùng | điền tên khóa học và nhấp để bắt đầu bài học này. \nKéo về cùng một trang|Trong giờ học, giáo viên có thể được kéo đến trang họ đang xem.',
+  'training.october.courseBody': 'Từng trang | Tường thuật, âm nhạc, video, menu bị khóa hoặc cửa sổ bật lên và linh vật. \nChuyển đến menu người dùng | điền tên khóa học và nhấp để bắt đầu bài học này. \nKéo về cùng một trang|Trong giờ học, giáo viên có thể được kéo đến trang họ đang xem.',
   'training.october.talk': 'Câu lạc bộ MindMate và Học tập',
-  'training.october.talkBody':
-    'Hội thảo đang offline | Luôn kết nối cho đến khi máy chủ kết thúc. \nTổ chức các cuộc trò chuyện | Bạn có thể ghim, đổi tên, xóa và xem ai đã đọc bài phát biểu của bạn. \nLưu vào thư viện | Hình ảnh trong hội thảo có thể được lưu vào thư viện và sau đó mở ra. \nChữ ký tin nhắn riêng | Tin nhắn riêng từ câu lạc bộ học tập sẽ bao gồm tên của bên kia.',
+  'training.october.talkBody': 'Hội thảo đang offline | Luôn kết nối cho đến khi máy chủ kết thúc. \nTổ chức các cuộc trò chuyện | Bạn có thể ghim, đổi tên, xóa và xem ai đã đọc bài phát biểu của bạn. \nLưu vào thư viện | Hình ảnh trong hội thảo có thể được lưu vào thư viện và sau đó mở ra. \nChữ ký tin nhắn riêng | Tin nhắn riêng từ câu lạc bộ học tập sẽ bao gồm tên của bên kia.',
   'training.october.school': 'phiên bản học đường',
-  'training.october.schoolBody':
-    'Mỗi phiên bản | Bản dùng thử, Cơ bản, Tiêu chuẩn và Chuyên nghiệp đều bao gồm cộng tác trực tuyến, bản trình diễn, plugin và API của trình duyệt. \nSự khác biệt trong phiên bản|Số lượng chỗ ngồi và số lượng hình ảnh có thể được lưu.',
+  'training.october.schoolBody': 'Mỗi phiên bản | Bản dùng thử, Cơ bản, Tiêu chuẩn và Chuyên nghiệp đều bao gồm cộng tác trực tuyến, bản trình diễn, plugin và API của trình duyệt. \nSự khác biệt trong phiên bản|Số lượng chỗ ngồi và số lượng hình ảnh có thể được lưu.',
   'training.builder.groupInteract': 'tương tác',
   'training.builder.interactDrag': 'Thành phần kéo và thả',
   'training.builder.interactDragHint': 'Mark blanks, then drag the words in from the right',
@@ -223,12 +212,9 @@ export default {
   'training.builder.propsImageHint': 'Double-click the picture to crop it',
   'training.builder.animNode': 'Node',
   'training.builder.animDiagram': 'Whole diagram',
-  'training.builder.animDiagramHint':
-    'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
-  'training.builder.animDiagramTreeHint':
-    'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
-  'training.builder.animDiagramFitHint':
-    'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
+  'training.builder.animDiagramHint': 'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
+  'training.builder.animDiagramTreeHint': 'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
+  'training.builder.animDiagramFitHint': 'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
   'training.builder.animPickNode': 'Click a node in the diagram to give it an animation.',
   'training.builder.animAdd': 'Add to animation',
   'training.builder.animChrome': 'Button',
@@ -301,8 +287,7 @@ export default {
   'training.builder.subtitleSample': 'Subtitles appear here',
   'training.builder.voiceSync': 'Voiceover sync',
   'training.builder.voiceSyncShort': 'Sync',
-  'training.builder.voiceSyncHint':
-    'Set up the animations first, then match them in that order to the voiceover',
+  'training.builder.voiceSyncHint': 'Set up the animations first, then match them in that order to the voiceover',
   'training.builder.voiceSyncPlay': 'Play',
   'training.builder.voiceSyncNoLine': 'Write the slide voiceover on the media tab first',
   'training.builder.voiceSyncNoAnim': 'Add entrances in the animation pane first',
@@ -321,15 +306,11 @@ export default {
   'training.builder.diagramNone': 'No diagram',
   'training.builder.pullUsers': 'Kéo tất cả giáo viên vào trang này',
   'training.builder.mandatory': 'Required',
-  'training.builder.mandatoryHint':
-    'Người dùng chưa hoàn thành phải hoàn thành bài học này trước. Sau khi hoàn thành sẽ được ghi vào tài khoản và sẽ không xuất hiện lại nếu bạn nhập lại. Mỗi bài học được ghi lại riêng biệt.',
-  'training.builder.mandatoryConfirm':
-    'Nó có hiệu lực ngay sau khi lưu. Tất cả người dùng đã đăng nhập chưa hoàn thành bài học này sẽ được xem qua bài học này và sẽ không xuất hiện lại sau khi hoàn thành.',
+  'training.builder.mandatoryHint': 'Người dùng chưa hoàn thành phải hoàn thành bài học này trước. Sau khi hoàn thành sẽ được ghi vào tài khoản và sẽ không xuất hiện lại nếu bạn nhập lại. Mỗi bài học được ghi lại riêng biệt.',
+  'training.builder.mandatoryConfirm': 'Nó có hiệu lực ngay sau khi lưu. Tất cả người dùng đã đăng nhập chưa hoàn thành bài học này sẽ được xem qua bài học này và sẽ không xuất hiện lại sau khi hoàn thành.',
   'training.builder.alwaysPlay': 'Demo',
-  'training.builder.alwaysPlayHint':
-    'Mỗi lần vào, tôi đều xem lại và không dừng lại khi làm xong. Hãy làm mới trang và thử lại.',
-  'training.builder.alwaysPlayConfirm':
-    'Nó có hiệu lực ngay sau khi lưu. Tất cả người dùng đã đăng nhập sẽ học lại bài học này mỗi khi họ đăng nhập và bài học sẽ không dừng lại sau khi hoàn thành. Sau khi tắt đi thì những người đã làm xong sẽ không còn xuất hiện nữa.',
+  'training.builder.alwaysPlayHint': 'Mỗi lần vào, tôi đều xem lại và không dừng lại khi làm xong. Hãy làm mới trang và thử lại.',
+  'training.builder.alwaysPlayConfirm': 'Nó có hiệu lực ngay sau khi lưu. Tất cả người dùng đã đăng nhập sẽ học lại bài học này mỗi khi họ đăng nhập và bài học sẽ không dừng lại sau khi hoàn thành. Sau khi tắt đi thì những người đã làm xong sẽ không còn xuất hiện nữa.',
   'training.builder.vodLibrary': 'Online video library',
   'training.builder.vodFolder': 'thư mục',
   'training.builder.vodVideo': 'băng hình',
@@ -344,19 +325,15 @@ export default {
   'training.builder.mascot': 'linh vật',
   'training.builder.mascotRemove': 'Xóa linh vật',
   'training.builder.mascotAi': 'AI mascot',
-  'training.builder.mascotAiHint':
-    'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
+  'training.builder.mascotAiHint': 'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
   'training.builder.mascotAiScript': 'Action script',
-  'training.builder.mascotAiPlaceholder':
-    'For example: hold a coffee, turn slowly, then nod, pleased with itself',
+  'training.builder.mascotAiPlaceholder': 'For example: hold a coffee, turn slowly, then nod, pleased with itself',
   'training.builder.mascotAiGenerate': 'Shoot',
   'training.builder.mascotAiAgain': 'Shoot again',
-  'training.builder.mascotAiWorking':
-    'On the green screen now. It will hop onto this slide when the take is ready.',
+  'training.builder.mascotAiWorking': 'On the green screen now. It will hop onto this slide when the take is ready.',
   'training.builder.mascotAiFailed': 'That take did not come out',
   'training.builder.mascotAiNeedSave': 'Save the course before this one goes on stage',
-  'training.builder.mascotAiMove':
-    'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
+  'training.builder.mascotAiMove': 'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
   'training.builder.mascotAiBlack': 'Black cat',
   'training.builder.mascotAiBlackLine': 'Unhurried engineer',
   'training.builder.mascotAiWhite': 'White cat',
@@ -396,8 +373,7 @@ export default {
   'training.builder.modal': 'Cửa sổ bật lên',
   'training.builder.modalNone': 'Không có cửa sổ bật lên',
   'training.builder.notes': 'Ghi chú bài giảng',
-  'training.builder.notesHint':
-    'Các ghi chú bài giảng được viết trên trang này chỉ có giảng viên mới được xem.',
+  'training.builder.notesHint': 'Các ghi chú bài giảng được viết trên trang này chỉ có giảng viên mới được xem.',
   'training.builder.topicChoices': 'Tùy chọn chủ đề',
   'training.builder.hideSlide': 'Hide slide',
   'training.builder.showSlide': 'Show slide',
@@ -445,8 +421,7 @@ export default {
   'training.builder.distributeVertical': 'Distribute vertically',
   'training.builder.find': 'Find',
   'training.builder.findReplace': 'Find and replace',
-  'training.builder.findReplaceHint':
-    'Searches text boxes, tables, notes and glasses lines on every slide',
+  'training.builder.findReplaceHint': 'Searches text boxes, tables, notes and glasses lines on every slide',
   'training.builder.findLabel': 'Find',
   'training.builder.replaceLabel': 'Replace with',
   'training.builder.findMatchCase': 'Match case',
@@ -466,27 +441,21 @@ export default {
   'training.builder.exportPdf': 'PDF handout',
   'training.builder.exportPptx': 'PowerPoint deck',
   'training.builder.exportScorm': 'SCORM 1.2 package',
-  'training.builder.exportScormNote':
-    'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
+  'training.builder.exportScormNote': 'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
   'training.courseDraftBadge': 'Not published',
-  'training.courseNotPublished':
-    'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
+  'training.courseNotPublished': 'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
   'training.builder.publish': 'Publish',
   'training.builder.publishing': 'Publishing…',
   'training.builder.published': 'Published',
-  'training.builder.publishDraftHint':
-    'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
-  'training.builder.publishChangesHint':
-    'You have unpublished changes. Classes still play the last published version until you publish again.',
+  'training.builder.publishDraftHint': 'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
+  'training.builder.publishChangesHint': 'You have unpublished changes. Classes still play the last published version until you publish again.',
   'training.builder.publishedHint': 'Classes play this version.',
   'training.builder.publishDone': 'Published. Classes now play this version.',
   'training.builder.publishFailed': 'Publish failed. Please try again.',
   'training.builder.slideshowEnd': 'End of slide show, click to exit.',
-  'training.builder.saveConflict':
-    'This course was changed in another window. Reload the page to keep editing.',
+  'training.builder.saveConflict': 'This course was changed in another window. Reload the page to keep editing.',
   'training.builder.scormNeedsPublish': 'Publish the course before exporting a SCORM package.',
-  'training.builder.exportScormPublishedNote':
-    'The package uses the published version. Unpublished changes are not included.',
+  'training.builder.exportScormPublishedNote': 'The package uses the published version. Unpublished changes are not included.',
   'training.builder.exportIncludeHidden': 'Include hidden slides',
   'training.builder.exportIncludeNotes': 'Include speaker notes',
   'training.builder.exportPptxNote': 'Each slide is a picture; edit text in MindGraph',
@@ -559,10 +528,8 @@ export default {
   'training.builder.slotCaption': 'Click to add caption',
   'training.builder.topicSingle': 'chủ đề',
   'training.builder.topicRemove': 'xóa bỏ',
-  'training.builder.topicDualHint':
-    'Biểu đồ bong bóng đôi yêu cầu hai đối tượng. Giáo viên có thể nhấp vào nó trong giờ học và nó sẽ được tạo ra ngay lập tức.',
-  'training.builder.topicSingleHint':
-    'Chọn một chủ đề cho mỗi phương án. Giáo viên có thể nhấp vào nó trong giờ học và nó sẽ được tạo ra ngay lập tức.',
+  'training.builder.topicDualHint': 'Biểu đồ bong bóng đôi yêu cầu hai đối tượng. Giáo viên có thể nhấp vào nó trong giờ học và nó sẽ được tạo ra ngay lập tức.',
+  'training.builder.topicSingleHint': 'Chọn một chủ đề cho mỗi phương án. Giáo viên có thể nhấp vào nó trong giờ học và nó sẽ được tạo ra ngay lập tức.',
   'training.builder.topicLabel': 'chủ đề',
   'training.builder.topicEmpty': 'Hiện chưa có chủ đề nào',
   'training.course.actions': 'Hoạt động khóa học',
@@ -581,10 +548,8 @@ export default {
   'training.resume': 'Tiếp tục',
   'training.end': 'Hoàn thành',
   'training.takeover': 'tiếp quản',
-  'training.takeoverHint':
-    'Trường đã có chương trình đào tạo liên tục (người điều hành: {name}). Một trường chỉ có thể mở một buổi một lần vì tất cả giáo viên trực tuyến sẽ được tuyển dụng. Bạn có thể nhấp vào "Tiếp quản" hoặc đợi cho đến khi trò chơi kết thúc trước khi bắt đầu lại.',
-  'training.hostedElsewhere':
-    'Bạn đang tổ chức buổi học ở trường khác, vui lòng kết thúc buổi học trước.',
+  'training.takeoverHint': 'Trường đã có chương trình đào tạo liên tục (người điều hành: {name}). Một trường chỉ có thể mở một buổi một lần vì tất cả giáo viên trực tuyến sẽ được tuyển dụng. Bạn có thể nhấp vào "Tiếp quản" hoặc đợi cho đến khi trò chơi kết thúc trước khi bắt đầu lại.',
+  'training.hostedElsewhere': 'Bạn đang tổ chức buổi học ở trường khác, vui lòng kết thúc buổi học trước.',
   'training.addOption': 'Thêm vào',
   'training.bannerLive': 'Người hướng dẫn đang dẫn đầu — {type}',
   'training.bannerPaused': 'Việc đào tạo đã bị đình chỉ',
@@ -601,10 +566,8 @@ export default {
   'training.prevStep': 'Bước trước',
   'training.nextStep': 'Bước tiếp theo',
   'training.remoteLive': 'Phát sóng trực tiếp',
-  'training.remoteCardHint':
-    'Điều khiển từ xa màn hình ngang: điều khiển, giáo viên trực tuyến, ghi chú bài giảng.',
-  'training.remoteWaiting':
-    'Trước tiên hãy bắt đầu khóa học trên máy tính của bạn và nó sẽ ngay lập tức trở thành một chiếc điều khiển từ xa.',
+  'training.remoteCardHint': 'Điều khiển từ xa màn hình ngang: điều khiển, giáo viên trực tuyến, ghi chú bài giảng.',
+  'training.remoteWaiting': 'Trước tiên hãy bắt đầu khóa học trên máy tính của bạn và nó sẽ ngay lập tức trở thành một chiếc điều khiển từ xa.',
   'training.remoteForeign': '{name} đang tổ chức khóa đào tạo này.',
   'training.remoteRotate': 'Vui lòng xoay điện thoại sang một bên để sử dụng điều khiển từ xa.',
   'training.remoteNotesEmpty': 'Không có ghi chú bài giảng trên trang này.',

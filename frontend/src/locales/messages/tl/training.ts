@@ -9,12 +9,9 @@ export default {
   'training.searchOrg': 'Maghanap ng mga paaralan',
   'training.teacherTotal': '{n} guro',
   'training.onlineNow': 'Kasalukuyang online {n}',
-  'training.confirmStart':
-    'Sa simula, ang venue ay malilinis at ang bilang ng mga online na guro ay titingnan. Kapag handa na ang silid-aralan, mag-click sa kurso para dalhin ang lahat ng online na guro sa klase na ito. Ang isang paaralan ay maaari lamang magkaroon ng isang sesyon ng pagsasanay sa isang pagkakataon.',
-  'training.moduleReady':
-    'Handa na ang silid-aralan, mangyaring mag-click sa kurso upang simulan ang pagtuturo.',
-  'training.startFirst':
-    'Paki-click muna ang "Start" at pagkatapos ay pumili ng kurso pagkatapos na handa na ang silid-aralan.',
+  'training.confirmStart': 'Sa simula, ang venue ay malilinis at ang bilang ng mga online na guro ay titingnan. Kapag handa na ang silid-aralan, mag-click sa kurso para dalhin ang lahat ng online na guro sa klase na ito. Ang isang paaralan ay maaari lamang magkaroon ng isang sesyon ng pagsasanay sa isang pagkakataon.',
+  'training.moduleReady': 'Handa na ang silid-aralan, mangyaring mag-click sa kurso upang simulan ang pagtuturo.',
+  'training.startFirst': 'Paki-click muna ang "Start" at pagkatapos ay pumili ng kurso pagkatapos na handa na ang silid-aralan.',
   'training.start': 'simulan',
   'training.stop': 'huminto',
   'training.free': 'libre',
@@ -99,39 +96,28 @@ export default {
   'training.builder.empty': 'Wala pang course, gumawa ka muna ng bago.',
   'training.builder.info': 'Impormasyon sa kurso',
   'training.builder.menuLabel': 'Menu ng gumagamit',
-  'training.builder.menuLabelHint':
-    'Pagkatapos punan ito, lalabas ito sa menu ng avatar ng gumagamit. I-click upang simulan ang araling ito. Iwanang blangko upang hindi maipakita.',
+  'training.builder.menuLabelHint': 'Pagkatapos punan ito, lalabas ito sa menu ng avatar ng gumagamit. I-click upang simulan ang araling ito. Iwanang blangko upang hindi maipakita.',
   'training.builder.menuLabelPlaceholder': 'Halimbawa: Panimula ng update sa Oktubre',
-  'training.builder.menuLabelTooLong':
-    'Ang mga pangalan ng menu ay maaaring hanggang 40 character ang haba.',
-  'training.builder.menuLabelLimit':
-    'Puno na ang menu ng user, tanggalin muna ang isang item at pagkatapos ay idagdag ito.',
+  'training.builder.menuLabelTooLong': 'Ang mga pangalan ng menu ay maaaring hanggang 40 character ang haba.',
+  'training.builder.menuLabelLimit': 'Puno na ang menu ng user, tanggalin muna ang isang item at pagkatapos ay idagdag ito.',
   'training.october.menu': 'Update sa Oktubre',
   'training.october.ribbon': 'Oktubre',
   'training.october.title': 'Update sa Oktubre',
-  'training.october.lead':
-    'Mga pagbabago sa Canvas, Accounts, Learning Spaces at School-Based Training mula Agosto hanggang ngayon.',
+  'training.october.lead': 'Mga pagbabago sa Canvas, Accounts, Learning Spaces at School-Based Training mula Agosto hanggang ngayon.',
   'training.october.canvas': 'Canvas at Mind Map',
-  'training.october.canvasBody':
-    'Natatanging Canvas|Walong uri ng mga mind maps at concept map ang nagbabahagi ng parehong hanay ng mga tab. \nHugis ng node | bilugan na mga sulok, parihaba, ellipse o salungguhit, ang pagtutugma ng kulay ay sumusunod sa tema ng bahaghari, at ang solidong kulay na tema ay sumasakop sa buong larawan. \nBilingual | Isinulat ng Generate ang pangunahing wika at nagdaragdag ng mas maliit na linya para sa pangalawang wika. \nDobleng Bubble | Panatilihin ang hindi bababa sa isang pares ng pagkakatulad at pagkakaiba. \nMagpatuloy sa pagdaragdag ng | Pindutin ang Enter upang idagdag ang susunod na antas kasama ang kasalukuyang napiling node. \nMga Balangkas at Galaw | Ang mga hierarchical na outline at paglalarawan ng galaw ay maaari ding i-on sa mga figure na ito.',
+  'training.october.canvasBody': 'Natatanging Canvas|Walong uri ng mga mind maps at concept map ang nagbabahagi ng parehong hanay ng mga tab. \nHugis ng node | bilugan na mga sulok, parihaba, ellipse o salungguhit, ang pagtutugma ng kulay ay sumusunod sa tema ng bahaghari, at ang solidong kulay na tema ay sumasakop sa buong larawan. \nBilingual | Isinulat ng Generate ang pangunahing wika at nagdaragdag ng mas maliit na linya para sa pangalawang wika. \nDobleng Bubble | Panatilihin ang hindi bababa sa isang pares ng pagkakatulad at pagkakaiba. \nMagpatuloy sa pagdaragdag ng | Pindutin ang Enter upang idagdag ang susunod na antas kasama ang kasalukuyang napiling node. \nMga Balangkas at Galaw | Ang mga hierarchical na outline at paglalarawan ng galaw ay maaari ding i-on sa mga figure na ito.',
   'training.october.explain': 'Pagpapaliwanag at pag-iwas',
-  'training.october.explainBody':
-    'Sundin ang diagram | isang bilog, isang column, isang contrasting side, isang sanhi at epekto, o isang pares ng mga tulay. \nPaano sabihin ang node|Sabihin kung ito ay isang asosasyon, katangian, kategorya, hakbang o tulay. \nKnockout|I-click upang iwanang blangko, i-double click upang i-edit.',
+  'training.october.explainBody': 'Sundin ang diagram | isang bilog, isang column, isang contrasting side, isang sanhi at epekto, o isang pares ng mga tulay. \nPaano sabihin ang node|Sabihin kung ito ay isang asosasyon, katangian, kategorya, hakbang o tulay. \nKnockout|I-click upang iwanang blangko, i-double click upang i-edit.',
   'training.october.account': 'Account',
-  'training.october.accountBody':
-    'Isang window ng setting | Pinagsasama-sama ang account, seguridad, wika at mga plug-in, at agad na magkakabisa ang wika. \nAvatar | Gupitin sa isang bilog at naka-imbak sa ulap. \nManatiling naka-log in | Hindi na kailangang mag-log in muli sa parehong browser habang may bisa pa ang iyong login. \nItinutulak offline|Hindi makakabalik ang device na iyon sa pamamagitan ng pagre-refresh mismo. \nPangalan ng Paaralan | Ipinapakita sa ibaba ng pangalan sa sidebar.',
+  'training.october.accountBody': 'Isang window ng setting | Pinagsasama-sama ang account, seguridad, wika at mga plug-in, at agad na magkakabisa ang wika. \nAvatar | Gupitin sa isang bilog at naka-imbak sa ulap. \nManatiling naka-log in | Hindi na kailangang mag-log in muli sa parehong browser habang may bisa pa ang iyong login. \nItinutulak offline|Hindi makakabalik ang device na iyon sa pamamagitan ng pagre-refresh mismo. \nPangalan ng Paaralan | Ipinapakita sa ibaba ng pangalan sa sidebar.',
   'training.october.learning': 'espasyo sa pag-aaral',
-  'training.october.learningBody':
-    'Mga larawan ng trabaho | Nakaimbak sa ulap. Magbukas ng card at maaari kang pumili, mag-pan, at mag-zoom. \nPaunang password | ay ipinapakita lamang kung hindi ito binago ng mag-aaral, at ibibigay lamang sa guro ng klase o super administrator. Pagkatapos gumawa ng mga pagbabago, tanggalin ang malinaw na text. \nExtend Deadline|Maaaring pahabain ng mga guro ang deadline para sa isang mag-aaral lamang.\nPunan ang isang larawan | Ang mga card na may mga nawawalang larawan ay maaaring punan ng isa.',
+  'training.october.learningBody': 'Mga larawan ng trabaho | Nakaimbak sa ulap. Magbukas ng card at maaari kang pumili, mag-pan, at mag-zoom. \nPaunang password | ay ipinapakita lamang kung hindi ito binago ng mag-aaral, at ibibigay lamang sa guro ng klase o super administrator. Pagkatapos gumawa ng mga pagbabago, tanggalin ang malinaw na text. \nExtend Deadline|Maaaring pahabain ng mga guro ang deadline para sa isang mag-aaral lamang.\nPunan ang isang larawan | Ang mga card na may mga nawawalang larawan ay maaaring punan ng isa.',
   'training.october.course': 'pagsasanay sa paaralan',
-  'training.october.courseBody':
-    'Pahina sa Pahina | Pagsasalaysay, musika, video, mga naka-lock na menu o popup, at mga mascot. \nPumunta sa menu ng user | punan ang pangalan ng kurso at i-click upang simulan ang araling ito. \nPull to the same page|Sa panahon ng klase, maaaring hilahin ang mga guro sa page na tinitingnan nila.',
+  'training.october.courseBody': 'Pahina sa Pahina | Pagsasalaysay, musika, video, mga naka-lock na menu o popup, at mga mascot. \nPumunta sa menu ng user | punan ang pangalan ng kurso at i-click upang simulan ang araling ito. \nPull to the same page|Sa panahon ng klase, maaaring hilahin ang mga guro sa page na tinitingnan nila.',
   'training.october.talk': 'MindMate at Study Club',
-  'training.october.talkBody':
-    'Ang seminar ay offline | Manatiling konektado hanggang sa matapos ang host. \nAyusin ang mga pag-uusap | Maaari mong i-pin, palitan ang pangalan, tanggalin, at tingnan kung sino ang nakabasa ng iyong talumpati. \nI-save sa gallery | Ang mga larawan sa seminar ay maaaring i-save sa gallery at pagkatapos ay buksan. \nLagda ng pribadong mensahe | Kasama sa mga pribadong mensahe mula sa study club ang pangalan ng kabilang partido.',
+  'training.october.talkBody': 'Ang seminar ay offline | Manatiling konektado hanggang sa matapos ang host. \nAyusin ang mga pag-uusap | Maaari mong i-pin, palitan ang pangalan, tanggalin, at tingnan kung sino ang nakabasa ng iyong talumpati. \nI-save sa gallery | Ang mga larawan sa seminar ay maaaring i-save sa gallery at pagkatapos ay buksan. \nLagda ng pribadong mensahe | Kasama sa mga pribadong mensahe mula sa study club ang pangalan ng kabilang partido.',
   'training.october.school': 'bersyon ng paaralan',
-  'training.october.schoolBody':
-    'Ang bawat bersyon | Kasama sa Trial, Basic, Standard at Professional ang online na pakikipagtulungan, mga demo, browser plug-in at mga API. \nMga pagkakaiba sa bersyon|Bilang ng mga upuan at kung gaano karaming mga larawan ang maaaring i-save.',
+  'training.october.schoolBody': 'Ang bawat bersyon | Kasama sa Trial, Basic, Standard at Professional ang online na pakikipagtulungan, mga demo, browser plug-in at mga API. \nMga pagkakaiba sa bersyon|Bilang ng mga upuan at kung gaano karaming mga larawan ang maaaring i-save.',
   'training.builder.groupInteract': 'interactive',
   'training.builder.interactDrag': 'I-drag at i-drop ang komposisyon',
   'training.builder.interactDragHint': 'Mark blanks, then drag the words in from the right',
@@ -226,12 +212,9 @@ export default {
   'training.builder.propsImageHint': 'Double-click the picture to crop it',
   'training.builder.animNode': 'Node',
   'training.builder.animDiagram': 'Whole diagram',
-  'training.builder.animDiagramHint':
-    'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
-  'training.builder.animDiagramTreeHint':
-    'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
-  'training.builder.animDiagramFitHint':
-    'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
+  'training.builder.animDiagramHint': 'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
+  'training.builder.animDiagramTreeHint': 'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
+  'training.builder.animDiagramFitHint': 'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
   'training.builder.animPickNode': 'Click a node in the diagram to give it an animation.',
   'training.builder.animAdd': 'Add to animation',
   'training.builder.animChrome': 'Button',
@@ -304,8 +287,7 @@ export default {
   'training.builder.subtitleSample': 'Subtitles appear here',
   'training.builder.voiceSync': 'Voiceover sync',
   'training.builder.voiceSyncShort': 'Sync',
-  'training.builder.voiceSyncHint':
-    'Set up the animations first, then match them in that order to the voiceover',
+  'training.builder.voiceSyncHint': 'Set up the animations first, then match them in that order to the voiceover',
   'training.builder.voiceSyncPlay': 'Play',
   'training.builder.voiceSyncNoLine': 'Write the slide voiceover on the media tab first',
   'training.builder.voiceSyncNoAnim': 'Add entrances in the animation pane first',
@@ -324,15 +306,11 @@ export default {
   'training.builder.diagramNone': 'No diagram',
   'training.builder.pullUsers': 'Hilahin ang lahat ng mga guro sa pahinang ito',
   'training.builder.mandatory': 'Required',
-  'training.builder.mandatoryHint':
-    'Dapat munang kumpletuhin ng mga hindi natapos na user ang araling ito. Pagkatapos makumpleto, ito ay itatala sa account, at hindi na ito lilitaw muli kung pumasok ka muli. Ang bawat aralin ay itinala nang hiwalay.',
-  'training.builder.mandatoryConfirm':
-    'Ito ay magkakabisa kaagad pagkatapos mag-save. Ang lahat ng naka-log-in na user na hindi nakakumpleto sa araling ito ay dadalhin dito at hindi na lilitaw muli pagkatapos makumpleto.',
+  'training.builder.mandatoryHint': 'Dapat munang kumpletuhin ng mga hindi natapos na user ang araling ito. Pagkatapos makumpleto, ito ay itatala sa account, at hindi na ito lilitaw muli kung pumasok ka muli. Ang bawat aralin ay itinala nang hiwalay.',
+  'training.builder.mandatoryConfirm': 'Ito ay magkakabisa kaagad pagkatapos mag-save. Ang lahat ng naka-log-in na user na hindi nakakumpleto sa araling ito ay dadalhin dito at hindi na lilitaw muli pagkatapos makumpleto.',
   'training.builder.alwaysPlay': 'Demo',
-  'training.builder.alwaysPlayHint':
-    'Sa tuwing papasok ako, dinadaanan ko ulit ito, at hindi ako tumitigil kapag tapos na ako. I-refresh ang page at subukang muli.',
-  'training.builder.alwaysPlayConfirm':
-    'Ito ay magkakabisa kaagad pagkatapos mag-ipon. Ang lahat ng naka-log-in na user ay muling kukuha ng araling ito sa tuwing sila ay mag-log in, at hindi ito titigil pagkatapos makumpleto. Matapos itong i-off, hindi na lilitaw ang mga nakakumpleto nito.',
+  'training.builder.alwaysPlayHint': 'Sa tuwing papasok ako, dinadaanan ko ulit ito, at hindi ako tumitigil kapag tapos na ako. I-refresh ang page at subukang muli.',
+  'training.builder.alwaysPlayConfirm': 'Ito ay magkakabisa kaagad pagkatapos mag-ipon. Ang lahat ng naka-log-in na user ay muling kukuha ng araling ito sa tuwing sila ay mag-log in, at hindi ito titigil pagkatapos makumpleto. Matapos itong i-off, hindi na lilitaw ang mga nakakumpleto nito.',
   'training.builder.vodLibrary': 'Online video library',
   'training.builder.vodFolder': 'folder',
   'training.builder.vodVideo': 'video',
@@ -347,19 +325,15 @@ export default {
   'training.builder.mascot': 'maskot',
   'training.builder.mascotRemove': 'Alisin ang maskot',
   'training.builder.mascotAi': 'AI mascot',
-  'training.builder.mascotAiHint':
-    'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
+  'training.builder.mascotAiHint': 'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
   'training.builder.mascotAiScript': 'Action script',
-  'training.builder.mascotAiPlaceholder':
-    'For example: hold a coffee, turn slowly, then nod, pleased with itself',
+  'training.builder.mascotAiPlaceholder': 'For example: hold a coffee, turn slowly, then nod, pleased with itself',
   'training.builder.mascotAiGenerate': 'Shoot',
   'training.builder.mascotAiAgain': 'Shoot again',
-  'training.builder.mascotAiWorking':
-    'On the green screen now. It will hop onto this slide when the take is ready.',
+  'training.builder.mascotAiWorking': 'On the green screen now. It will hop onto this slide when the take is ready.',
   'training.builder.mascotAiFailed': 'That take did not come out',
   'training.builder.mascotAiNeedSave': 'Save the course before this one goes on stage',
-  'training.builder.mascotAiMove':
-    'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
+  'training.builder.mascotAiMove': 'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
   'training.builder.mascotAiBlack': 'Black cat',
   'training.builder.mascotAiBlackLine': 'Unhurried engineer',
   'training.builder.mascotAiWhite': 'White cat',
@@ -399,8 +373,7 @@ export default {
   'training.builder.modal': 'Pop-up na window',
   'training.builder.modalNone': 'Walang mga pop-up',
   'training.builder.notes': 'Mga Tala sa Panayam',
-  'training.builder.notesHint':
-    'Ang mga tala sa panayam na nakasulat sa pahinang ito ay makikita lamang ng tagapagturo.',
+  'training.builder.notesHint': 'Ang mga tala sa panayam na nakasulat sa pahinang ito ay makikita lamang ng tagapagturo.',
   'training.builder.topicChoices': 'Mga pagpipilian sa tema',
   'training.builder.hideSlide': 'Hide slide',
   'training.builder.showSlide': 'Show slide',
@@ -448,8 +421,7 @@ export default {
   'training.builder.distributeVertical': 'Distribute vertically',
   'training.builder.find': 'Find',
   'training.builder.findReplace': 'Find and replace',
-  'training.builder.findReplaceHint':
-    'Searches text boxes, tables, notes and glasses lines on every slide',
+  'training.builder.findReplaceHint': 'Searches text boxes, tables, notes and glasses lines on every slide',
   'training.builder.findLabel': 'Find',
   'training.builder.replaceLabel': 'Replace with',
   'training.builder.findMatchCase': 'Match case',
@@ -469,27 +441,21 @@ export default {
   'training.builder.exportPdf': 'PDF handout',
   'training.builder.exportPptx': 'PowerPoint deck',
   'training.builder.exportScorm': 'SCORM 1.2 package',
-  'training.builder.exportScormNote':
-    'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
+  'training.builder.exportScormNote': 'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
   'training.courseDraftBadge': 'Not published',
-  'training.courseNotPublished':
-    'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
+  'training.courseNotPublished': 'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
   'training.builder.publish': 'Publish',
   'training.builder.publishing': 'Publishing…',
   'training.builder.published': 'Published',
-  'training.builder.publishDraftHint':
-    'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
-  'training.builder.publishChangesHint':
-    'You have unpublished changes. Classes still play the last published version until you publish again.',
+  'training.builder.publishDraftHint': 'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
+  'training.builder.publishChangesHint': 'You have unpublished changes. Classes still play the last published version until you publish again.',
   'training.builder.publishedHint': 'Classes play this version.',
   'training.builder.publishDone': 'Published. Classes now play this version.',
   'training.builder.publishFailed': 'Publish failed. Please try again.',
   'training.builder.slideshowEnd': 'End of slide show, click to exit.',
-  'training.builder.saveConflict':
-    'This course was changed in another window. Reload the page to keep editing.',
+  'training.builder.saveConflict': 'This course was changed in another window. Reload the page to keep editing.',
   'training.builder.scormNeedsPublish': 'Publish the course before exporting a SCORM package.',
-  'training.builder.exportScormPublishedNote':
-    'The package uses the published version. Unpublished changes are not included.',
+  'training.builder.exportScormPublishedNote': 'The package uses the published version. Unpublished changes are not included.',
   'training.builder.exportIncludeHidden': 'Include hidden slides',
   'training.builder.exportIncludeNotes': 'Include speaker notes',
   'training.builder.exportPptxNote': 'Each slide is a picture; edit text in MindGraph',
@@ -562,10 +528,8 @@ export default {
   'training.builder.slotCaption': 'Click to add caption',
   'training.builder.topicSingle': 'tema',
   'training.builder.topicRemove': 'tanggalin',
-  'training.builder.topicDualHint':
-    'Ang double bubble chart ay nangangailangan ng dalawang bagay. Ang mga guro ay maaaring mag-click dito sa panahon ng klase at ito ay mabubuo kaagad.',
-  'training.builder.topicSingleHint':
-    'Pumili ng isang paksa para sa bawat alternatibo. Ang mga guro ay maaaring mag-click dito sa panahon ng klase at ito ay mabubuo kaagad.',
+  'training.builder.topicDualHint': 'Ang double bubble chart ay nangangailangan ng dalawang bagay. Ang mga guro ay maaaring mag-click dito sa panahon ng klase at ito ay mabubuo kaagad.',
+  'training.builder.topicSingleHint': 'Pumili ng isang paksa para sa bawat alternatibo. Ang mga guro ay maaaring mag-click dito sa panahon ng klase at ito ay mabubuo kaagad.',
   'training.builder.topicLabel': 'tema',
   'training.builder.topicEmpty': 'Wala pang magagamit na mga tema',
   'training.course.actions': 'Mga operasyon ng kurso',
@@ -584,8 +548,7 @@ export default {
   'training.resume': 'magpatuloy',
   'training.end': 'Tapusin',
   'training.takeover': 'pumalit',
-  'training.takeoverHint':
-    'Ang paaralan ay mayroon nang patuloy na pagsasanay (moderator: {name}). Ang isang paaralan ay maaari lamang magbukas ng isang sesyon sa isang pagkakataon dahil ang lahat ng mga online na guro ay kukunin. Maaari mong i-click ang "Take Over" o maghintay hanggang matapos ang laro bago magsimulang muli.',
+  'training.takeoverHint': 'Ang paaralan ay mayroon nang patuloy na pagsasanay (moderator: {name}). Ang isang paaralan ay maaari lamang magbukas ng isang sesyon sa isang pagkakataon dahil ang lahat ng mga online na guro ay kukunin. Maaari mong i-click ang "Take Over" o maghintay hanggang matapos ang laro bago magsimulang muli.',
   'training.hostedElsewhere': 'Nagho-host ka na ng session sa ibang school, please end it first.',
   'training.addOption': 'Idagdag sa',
   'training.bannerLive': 'Nangunguna ang instructor — {type}',
@@ -596,19 +559,15 @@ export default {
   'training.noTeachersOnline': 'Wala pang online',
   'training.rosterLoading': 'Naglo-load…',
   'training.loadMore': 'load pa',
-  'training.confirmMismatch':
-    'Nagbago ang bilang ng mga guro, mangyaring i-refresh at kumpirmahin muli.',
-  'training.confirmStop':
-    'Tapusin ang pagsasanay na ito? Ang guro ay mananatili sa kasalukuyang pahina.',
+  'training.confirmMismatch': 'Nagbago ang bilang ng mga guro, mangyaring i-refresh at kumpirmahin muli.',
+  'training.confirmStop': 'Tapusin ang pagsasanay na ito? Ang guro ay mananatili sa kasalukuyang pahina.',
   'training.startFailed': 'Hindi masimulan ang session',
   'training.steerFailed': 'Hindi ma-update ang silid-aralan',
   'training.prevStep': 'Nakaraang hakbang',
   'training.nextStep': 'Susunod na hakbang',
   'training.remoteLive': 'Live na broadcast',
-  'training.remoteCardHint':
-    'Pahalang na screen na remote control: kontrol, online na guro, mga tala sa panayam.',
-  'training.remoteWaiting':
-    'Mangyaring simulan muna ang kurso sa iyong computer, at ito ay agad na magiging isang remote control.',
+  'training.remoteCardHint': 'Pahalang na screen na remote control: kontrol, online na guro, mga tala sa panayam.',
+  'training.remoteWaiting': 'Mangyaring simulan muna ang kurso sa iyong computer, at ito ay agad na magiging isang remote control.',
   'training.remoteForeign': 'Si {name} ang nagho-host ng pagsasanay na ito.',
   'training.remoteRotate': 'Pakibaligtad ang iyong telepono upang magamit ang remote control.',
   'training.remoteNotesEmpty': 'Walang mga lecture notes sa page na ito.',

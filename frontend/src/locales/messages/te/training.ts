@@ -9,8 +9,7 @@ export default {
   'training.searchOrg': 'పాఠశాలలను శోధించండి',
   'training.teacherTotal': '{n} ఉపాధ్యాయులు',
   'training.onlineNow': 'ప్రస్తుతం ఆన్‌లైన్‌లో {n}',
-  'training.confirmStart':
-    'ప్రారంభంలో, వేదిక క్లియర్ చేయబడుతుంది మరియు ఆన్‌లైన్ ఉపాధ్యాయుల సంఖ్యను తనిఖీ చేస్తారు. తరగతి గది సిద్ధమైన తర్వాత, ఆన్‌లైన్ ఉపాధ్యాయులందరినీ ఈ తరగతిలోకి తీసుకురావడానికి కోర్సుపై క్లిక్ చేయండి. ఒక పాఠశాలలో ఒక సమయంలో ఒక శిక్షణా సెషన్ మాత్రమే ఉంటుంది.',
+  'training.confirmStart': 'ప్రారంభంలో, వేదిక క్లియర్ చేయబడుతుంది మరియు ఆన్‌లైన్ ఉపాధ్యాయుల సంఖ్యను తనిఖీ చేస్తారు. తరగతి గది సిద్ధమైన తర్వాత, ఆన్‌లైన్ ఉపాధ్యాయులందరినీ ఈ తరగతిలోకి తీసుకురావడానికి కోర్సుపై క్లిక్ చేయండి. ఒక పాఠశాలలో ఒక సమయంలో ఒక శిక్షణా సెషన్ మాత్రమే ఉంటుంది.',
   'training.moduleReady': 'తరగతి గది సిద్ధంగా ఉంది, దయచేసి బోధనను ప్రారంభించడానికి కోర్సుపై క్లిక్ చేయండి.',
   'training.startFirst': 'దయచేసి ముందుగా "ప్రారంభించు" క్లిక్ చేసి, ఆపై తరగతి గది సిద్ధమైన తర్వాత కోర్సును ఎంచుకోండి.',
   'training.start': 'ప్రారంభించండి',
@@ -97,37 +96,28 @@ export default {
   'training.builder.empty': 'ఇంకా కోర్సు లేదు, ముందుగా కొత్తదాన్ని సృష్టించండి.',
   'training.builder.info': 'కోర్సు సమాచారం',
   'training.builder.menuLabel': 'వినియోగదారు మెను',
-  'training.builder.menuLabelHint':
-    'దాన్ని పూరించిన తర్వాత, అది యూజర్ అవతార్ మెనులో కనిపిస్తుంది. ఈ పాఠాన్ని ప్రారంభించడానికి క్లిక్ చేయండి. ప్రదర్శించబడకుండా ఖాళీగా ఉంచండి.',
+  'training.builder.menuLabelHint': 'దాన్ని పూరించిన తర్వాత, అది యూజర్ అవతార్ మెనులో కనిపిస్తుంది. ఈ పాఠాన్ని ప్రారంభించడానికి క్లిక్ చేయండి. ప్రదర్శించబడకుండా ఖాళీగా ఉంచండి.',
   'training.builder.menuLabelPlaceholder': 'ఉదాహరణకు: అక్టోబర్ నవీకరణ పరిచయం',
   'training.builder.menuLabelTooLong': 'మెనూ పేర్లు 40 అక్షరాల వరకు ఉండవచ్చు.',
   'training.builder.menuLabelLimit': 'వినియోగదారు మెను నిండింది, ముందుగా ఒక అంశాన్ని తొలగించి, ఆపై దానిని జోడించండి.',
   'training.october.menu': 'అక్టోబర్ నవీకరణ',
   'training.october.ribbon': 'అక్టోబర్',
   'training.october.title': 'అక్టోబర్ నవీకరణ',
-  'training.october.lead':
-    'ఆగస్టు నుండి ఇప్పటి వరకు కాన్వాస్, అకౌంట్స్, లెర్నింగ్ స్పేస్‌లు మరియు స్కూల్ ఆధారిత శిక్షణకు మార్పులు.',
+  'training.october.lead': 'ఆగస్టు నుండి ఇప్పటి వరకు కాన్వాస్, అకౌంట్స్, లెర్నింగ్ స్పేస్‌లు మరియు స్కూల్ ఆధారిత శిక్షణకు మార్పులు.',
   'training.october.canvas': 'కాన్వాస్ మరియు మైండ్ మ్యాప్',
-  'training.october.canvasBody':
-    'ప్రత్యేక కాన్వాస్|ఎనిమిది రకాల మైండ్ మ్యాప్‌లు మరియు కాన్సెప్ట్ మ్యాప్‌లు ఒకే ట్యాబ్‌లను పంచుకుంటాయి. \nనోడ్ ఆకారం | గుండ్రని మూలలు, దీర్ఘచతురస్రం, దీర్ఘవృత్తం లేదా అండర్‌లైన్, రంగు సరిపోలిక ఇంద్రధనస్సు థీమ్‌ను అనుసరిస్తుంది మరియు ఘన రంగు థీమ్ మొత్తం చిత్రాన్ని కవర్ చేస్తుంది. \nద్విభాషా | జెనరేట్ ప్రాథమిక భాషను వ్రాస్తుంది మరియు రెండవ భాష కోసం చిన్న పంక్తిని జోడిస్తుంది. \nడబుల్ బబుల్ | కనీసం ఒక జత సారూప్యతలు మరియు తేడాలను ఉంచండి. \nజోడించడం కొనసాగించు | ప్రస్తుతం ఎంచుకున్న నోడ్‌తో పాటు తదుపరి స్థాయిని జోడించడానికి ఎంటర్ నొక్కండి. \nరూపురేఖలు మరియు సంజ్ఞలు | ఈ బొమ్మలపై క్రమానుగత రూపురేఖలు మరియు సంజ్ఞ వివరణలను కూడా ఆన్ చేయవచ్చు.',
+  'training.october.canvasBody': 'ప్రత్యేక కాన్వాస్|ఎనిమిది రకాల మైండ్ మ్యాప్‌లు మరియు కాన్సెప్ట్ మ్యాప్‌లు ఒకే ట్యాబ్‌లను పంచుకుంటాయి. \nనోడ్ ఆకారం | గుండ్రని మూలలు, దీర్ఘచతురస్రం, దీర్ఘవృత్తం లేదా అండర్‌లైన్, రంగు సరిపోలిక ఇంద్రధనస్సు థీమ్‌ను అనుసరిస్తుంది మరియు ఘన రంగు థీమ్ మొత్తం చిత్రాన్ని కవర్ చేస్తుంది. \nద్విభాషా | జెనరేట్ ప్రాథమిక భాషను వ్రాస్తుంది మరియు రెండవ భాష కోసం చిన్న పంక్తిని జోడిస్తుంది. \nడబుల్ బబుల్ | కనీసం ఒక జత సారూప్యతలు మరియు తేడాలను ఉంచండి. \nజోడించడం కొనసాగించు | ప్రస్తుతం ఎంచుకున్న నోడ్‌తో పాటు తదుపరి స్థాయిని జోడించడానికి ఎంటర్ నొక్కండి. \nరూపురేఖలు మరియు సంజ్ఞలు | ఈ బొమ్మలపై క్రమానుగత రూపురేఖలు మరియు సంజ్ఞ వివరణలను కూడా ఆన్ చేయవచ్చు.',
   'training.october.explain': 'వివరణ మరియు ఖాళీ చేయడం',
-  'training.october.explainBody':
-    'రేఖాచిత్రాన్ని అనుసరించండి | ఒక వృత్తం, నిలువు వరుస, విరుద్ధమైన వైపు, కారణం మరియు ప్రభావం లేదా ఒక జత వంతెనలు. \nనోడ్ ఎలా చెప్పాలి|అది అనుబంధం, లక్షణం, వర్గం, అడుగు లేదా వంతెన కాదా అని చెప్పండి. \nనాకౌట్|ఖాళీగా ఉంచడానికి క్లిక్ చేయండి, సవరించడానికి డబుల్ క్లిక్ చేయండి.',
+  'training.october.explainBody': 'రేఖాచిత్రాన్ని అనుసరించండి | ఒక వృత్తం, నిలువు వరుస, విరుద్ధమైన వైపు, కారణం మరియు ప్రభావం లేదా ఒక జత వంతెనలు. \nనోడ్ ఎలా చెప్పాలి|అది అనుబంధం, లక్షణం, వర్గం, అడుగు లేదా వంతెన కాదా అని చెప్పండి. \nనాకౌట్|ఖాళీగా ఉంచడానికి క్లిక్ చేయండి, సవరించడానికి డబుల్ క్లిక్ చేయండి.',
   'training.october.account': 'ఖాతా',
-  'training.october.accountBody':
-    'ఒక సెట్టింగ్ విండో | ఖాతా, భద్రత, భాష మరియు ప్లగ్-ఇన్‌లు కలిసి ఉంటాయి మరియు భాష వెంటనే అమలులోకి వస్తుంది. \nఅవతార్ | ఒక వృత్తంలో కట్ చేసి క్లౌడ్‌లో నిల్వ చేయబడుతుంది. \nలాగిన్ అయి ఉండండి | మీ లాగిన్ చెల్లుబాటులో ఉన్నప్పుడు అదే బ్రౌజర్‌కి మళ్లీ లాగిన్ చేయాల్సిన అవసరం లేదు. \nఆఫ్‌లైన్‌లో నెట్టబడుతోంది|ఆ పరికరం స్వయంగా రిఫ్రెష్ చేయడం ద్వారా తిరిగి రాదు. \nపాఠశాల పేరు | సైడ్‌బార్‌లో పేరు క్రింద ప్రదర్శించబడుతుంది.',
+  'training.october.accountBody': 'ఒక సెట్టింగ్ విండో | ఖాతా, భద్రత, భాష మరియు ప్లగ్-ఇన్‌లు కలిసి ఉంటాయి మరియు భాష వెంటనే అమలులోకి వస్తుంది. \nఅవతార్ | ఒక వృత్తంలో కట్ చేసి క్లౌడ్‌లో నిల్వ చేయబడుతుంది. \nలాగిన్ అయి ఉండండి | మీ లాగిన్ చెల్లుబాటులో ఉన్నప్పుడు అదే బ్రౌజర్‌కి మళ్లీ లాగిన్ చేయాల్సిన అవసరం లేదు. \nఆఫ్‌లైన్‌లో నెట్టబడుతోంది|ఆ పరికరం స్వయంగా రిఫ్రెష్ చేయడం ద్వారా తిరిగి రాదు. \nపాఠశాల పేరు | సైడ్‌బార్‌లో పేరు క్రింద ప్రదర్శించబడుతుంది.',
   'training.october.learning': 'నేర్చుకునే స్థలం',
-  'training.october.learningBody':
-    'ఉద్యోగ చిత్రాలు | క్లౌడ్‌లో నిల్వ చేయబడింది. కార్డ్‌ని తెరవండి మరియు మీరు ఎంచుకోవచ్చు, ప్యాన్ చేయవచ్చు మరియు జూమ్ చేయవచ్చు. \nప్రారంభ పాస్వర్డ్ | విద్యార్థి దానిని మార్చకపోతే మాత్రమే ప్రదర్శించబడుతుంది మరియు క్లాస్ టీచర్ లేదా సూపర్ అడ్మినిస్ట్రేటర్‌కు మాత్రమే ఇవ్వబడుతుంది. మార్పులు చేసిన తర్వాత, స్పష్టమైన వచనాన్ని తొలగించండి. \nగడువును పొడిగించండి|ఉపాధ్యాయులు ఒక విద్యార్థికి మాత్రమే గడువును పొడిగించగలరు.\nచిత్రంలో పూరించండి | తప్పిపోయిన చిత్రాలతో కార్డ్‌లను ఒకదానితో నింపవచ్చు.',
+  'training.october.learningBody': 'ఉద్యోగ చిత్రాలు | క్లౌడ్‌లో నిల్వ చేయబడింది. కార్డ్‌ని తెరవండి మరియు మీరు ఎంచుకోవచ్చు, ప్యాన్ చేయవచ్చు మరియు జూమ్ చేయవచ్చు. \nప్రారంభ పాస్వర్డ్ | విద్యార్థి దానిని మార్చకపోతే మాత్రమే ప్రదర్శించబడుతుంది మరియు క్లాస్ టీచర్ లేదా సూపర్ అడ్మినిస్ట్రేటర్‌కు మాత్రమే ఇవ్వబడుతుంది. మార్పులు చేసిన తర్వాత, స్పష్టమైన వచనాన్ని తొలగించండి. \nగడువును పొడిగించండి|ఉపాధ్యాయులు ఒక విద్యార్థికి మాత్రమే గడువును పొడిగించగలరు.\nచిత్రంలో పూరించండి | తప్పిపోయిన చిత్రాలతో కార్డ్‌లను ఒకదానితో నింపవచ్చు.',
   'training.october.course': 'పాఠశాల ఆధారిత శిక్షణ',
-  'training.october.courseBody':
-    'పేజీల వారీగా | కథనం, సంగీతం, వీడియో, లాక్ చేయబడిన మెనులు లేదా పాప్అప్‌లు మరియు మస్కట్‌లు. \nవినియోగదారు మెనుకి వెళ్లండి | ఈ పాఠాన్ని ప్రారంభించడానికి కోర్సు పేరును పూరించండి మరియు క్లిక్ చేయండి. \nఒకే పేజీకి లాగండి|తరగతి సమయంలో, ఉపాధ్యాయులు వారు చూస్తున్న పేజీకి లాగబడవచ్చు.',
+  'training.october.courseBody': 'పేజీల వారీగా | కథనం, సంగీతం, వీడియో, లాక్ చేయబడిన మెనులు లేదా పాప్అప్‌లు మరియు మస్కట్‌లు. \nవినియోగదారు మెనుకి వెళ్లండి | ఈ పాఠాన్ని ప్రారంభించడానికి కోర్సు పేరును పూరించండి మరియు క్లిక్ చేయండి. \nఒకే పేజీకి లాగండి|తరగతి సమయంలో, ఉపాధ్యాయులు వారు చూస్తున్న పేజీకి లాగబడవచ్చు.',
   'training.october.talk': 'MindMate మైండ్‌మేట్ మరియు స్టడీ క్లబ్',
-  'training.october.talkBody':
-    'సెమినార్ ఆఫ్‌లైన్‌లో ఉంది | హోస్ట్ ముగిసే వరకు కనెక్ట్ అయి ఉండండి. \nసంభాషణలను నిర్వహించండి | మీరు పిన్ చేయవచ్చు, పేరు మార్చవచ్చు, తొలగించవచ్చు మరియు మీ ప్రసంగాన్ని ఎవరు చదివారో చూడవచ్చు. \nగ్యాలరీకి సేవ్ | సెమినార్‌లోని చిత్రాలను గ్యాలరీలో సేవ్ చేసి, ఆపై తెరవవచ్చు. \nప్రైవేట్ సందేశం సంతకం | స్టడీ క్లబ్ నుండి ప్రైవేట్ మెసేజ్‌లు ఇతర పార్టీ పేరును కలిగి ఉంటాయి.',
+  'training.october.talkBody': 'సెమినార్ ఆఫ్‌లైన్‌లో ఉంది | హోస్ట్ ముగిసే వరకు కనెక్ట్ అయి ఉండండి. \nసంభాషణలను నిర్వహించండి | మీరు పిన్ చేయవచ్చు, పేరు మార్చవచ్చు, తొలగించవచ్చు మరియు మీ ప్రసంగాన్ని ఎవరు చదివారో చూడవచ్చు. \nగ్యాలరీకి సేవ్ | సెమినార్‌లోని చిత్రాలను గ్యాలరీలో సేవ్ చేసి, ఆపై తెరవవచ్చు. \nప్రైవేట్ సందేశం సంతకం | స్టడీ క్లబ్ నుండి ప్రైవేట్ మెసేజ్‌లు ఇతర పార్టీ పేరును కలిగి ఉంటాయి.',
   'training.october.school': 'పాఠశాల వెర్షన్',
-  'training.october.schoolBody':
-    'ప్రతి వెర్షన్ | ట్రయల్, బేసిక్, స్టాండర్డ్ మరియు ప్రొఫెషనల్ అన్నీ ఆన్‌లైన్ సహకారం, డెమోలు, బ్రౌజర్ ప్లగ్-ఇన్‌లు మరియు APIలను కలిగి ఉంటాయి. \nసంస్కరణలో తేడాలు|సీట్ల సంఖ్య మరియు ఎన్ని చిత్రాలను సేవ్ చేయవచ్చు.',
+  'training.october.schoolBody': 'ప్రతి వెర్షన్ | ట్రయల్, బేసిక్, స్టాండర్డ్ మరియు ప్రొఫెషనల్ అన్నీ ఆన్‌లైన్ సహకారం, డెమోలు, బ్రౌజర్ ప్లగ్-ఇన్‌లు మరియు APIలను కలిగి ఉంటాయి. \nసంస్కరణలో తేడాలు|సీట్ల సంఖ్య మరియు ఎన్ని చిత్రాలను సేవ్ చేయవచ్చు.',
   'training.builder.groupInteract': 'ఇంటరాక్టివ్',
   'training.builder.interactDrag': 'డ్రాగ్ మరియు డ్రాప్ కూర్పు',
   'training.builder.interactDragHint': 'Mark blanks, then drag the words in from the right',
@@ -222,12 +212,9 @@ export default {
   'training.builder.propsImageHint': 'Double-click the picture to crop it',
   'training.builder.animNode': 'Node',
   'training.builder.animDiagram': 'Whole diagram',
-  'training.builder.animDiagramHint':
-    'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
-  'training.builder.animDiagramTreeHint':
-    'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
-  'training.builder.animDiagramFitHint':
-    'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
+  'training.builder.animDiagramHint': 'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
+  'training.builder.animDiagramTreeHint': 'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
+  'training.builder.animDiagramFitHint': 'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
   'training.builder.animPickNode': 'Click a node in the diagram to give it an animation.',
   'training.builder.animAdd': 'Add to animation',
   'training.builder.animChrome': 'Button',
@@ -300,8 +287,7 @@ export default {
   'training.builder.subtitleSample': 'Subtitles appear here',
   'training.builder.voiceSync': 'Voiceover sync',
   'training.builder.voiceSyncShort': 'Sync',
-  'training.builder.voiceSyncHint':
-    'Set up the animations first, then match them in that order to the voiceover',
+  'training.builder.voiceSyncHint': 'Set up the animations first, then match them in that order to the voiceover',
   'training.builder.voiceSyncPlay': 'Play',
   'training.builder.voiceSyncNoLine': 'Write the slide voiceover on the media tab first',
   'training.builder.voiceSyncNoAnim': 'Add entrances in the animation pane first',
@@ -320,15 +306,11 @@ export default {
   'training.builder.diagramNone': 'No diagram',
   'training.builder.pullUsers': 'ఉపాధ్యాయులందరినీ ఈ పేజీకి లాగండి',
   'training.builder.mandatory': 'Required',
-  'training.builder.mandatoryHint':
-    'పూర్తికాని వినియోగదారులు ముందుగా ఈ పాఠాన్ని పూర్తి చేయాలి. పూర్తయిన తర్వాత, అది ఖాతాలో నమోదు చేయబడుతుంది మరియు మీరు మళ్లీ నమోదు చేస్తే అది మళ్లీ కనిపించదు. ప్రతి పాఠం విడిగా రికార్డ్ చేయబడింది.',
-  'training.builder.mandatoryConfirm':
-    'ఇది సేవ్ చేసిన వెంటనే అమలులోకి వస్తుంది. ఈ పాఠాన్ని పూర్తి చేయని లాగిన్ అయిన వినియోగదారులందరూ దీని ద్వారా తీసుకోబడతారు మరియు పూర్తయిన తర్వాత మళ్లీ కనిపించరు.',
+  'training.builder.mandatoryHint': 'పూర్తికాని వినియోగదారులు ముందుగా ఈ పాఠాన్ని పూర్తి చేయాలి. పూర్తయిన తర్వాత, అది ఖాతాలో నమోదు చేయబడుతుంది మరియు మీరు మళ్లీ నమోదు చేస్తే అది మళ్లీ కనిపించదు. ప్రతి పాఠం విడిగా రికార్డ్ చేయబడింది.',
+  'training.builder.mandatoryConfirm': 'ఇది సేవ్ చేసిన వెంటనే అమలులోకి వస్తుంది. ఈ పాఠాన్ని పూర్తి చేయని లాగిన్ అయిన వినియోగదారులందరూ దీని ద్వారా తీసుకోబడతారు మరియు పూర్తయిన తర్వాత మళ్లీ కనిపించరు.',
   'training.builder.alwaysPlay': 'Demo',
-  'training.builder.alwaysPlayHint':
-    'నేను ప్రవేశించిన ప్రతిసారీ, నేను మళ్లీ దాని గుండా వెళతాను మరియు నేను పూర్తి చేసిన తర్వాత నేను ఆగను. పేజీని రిఫ్రెష్ చేసి, మళ్లీ ప్రయత్నించండి.',
-  'training.builder.alwaysPlayConfirm':
-    'ఇది సేవ్ చేసిన వెంటనే అమలులోకి వస్తుంది. లాగిన్ అయిన వినియోగదారులందరూ లాగిన్ చేసిన ప్రతిసారీ ఈ పాఠాన్ని మళ్లీ తీసుకుంటారు మరియు పూర్తయిన తర్వాత ఇది ఆగదు. ఆఫ్ చేసిన తర్వాత పూర్తి చేసిన వారు కనిపించరు.',
+  'training.builder.alwaysPlayHint': 'నేను ప్రవేశించిన ప్రతిసారీ, నేను మళ్లీ దాని గుండా వెళతాను మరియు నేను పూర్తి చేసిన తర్వాత నేను ఆగను. పేజీని రిఫ్రెష్ చేసి, మళ్లీ ప్రయత్నించండి.',
+  'training.builder.alwaysPlayConfirm': 'ఇది సేవ్ చేసిన వెంటనే అమలులోకి వస్తుంది. లాగిన్ అయిన వినియోగదారులందరూ లాగిన్ చేసిన ప్రతిసారీ ఈ పాఠాన్ని మళ్లీ తీసుకుంటారు మరియు పూర్తయిన తర్వాత ఇది ఆగదు. ఆఫ్ చేసిన తర్వాత పూర్తి చేసిన వారు కనిపించరు.',
   'training.builder.vodLibrary': 'Online video library',
   'training.builder.vodFolder': 'ఫోల్డర్',
   'training.builder.vodVideo': 'వీడియో',
@@ -343,19 +325,15 @@ export default {
   'training.builder.mascot': 'మస్కట్',
   'training.builder.mascotRemove': 'మస్కట్ తొలగించండి',
   'training.builder.mascotAi': 'AI mascot',
-  'training.builder.mascotAiHint':
-    'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
+  'training.builder.mascotAiHint': 'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
   'training.builder.mascotAiScript': 'Action script',
-  'training.builder.mascotAiPlaceholder':
-    'For example: hold a coffee, turn slowly, then nod, pleased with itself',
+  'training.builder.mascotAiPlaceholder': 'For example: hold a coffee, turn slowly, then nod, pleased with itself',
   'training.builder.mascotAiGenerate': 'Shoot',
   'training.builder.mascotAiAgain': 'Shoot again',
-  'training.builder.mascotAiWorking':
-    'On the green screen now. It will hop onto this slide when the take is ready.',
+  'training.builder.mascotAiWorking': 'On the green screen now. It will hop onto this slide when the take is ready.',
   'training.builder.mascotAiFailed': 'That take did not come out',
   'training.builder.mascotAiNeedSave': 'Save the course before this one goes on stage',
-  'training.builder.mascotAiMove':
-    'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
+  'training.builder.mascotAiMove': 'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
   'training.builder.mascotAiBlack': 'Black cat',
   'training.builder.mascotAiBlackLine': 'Unhurried engineer',
   'training.builder.mascotAiWhite': 'White cat',
@@ -443,8 +421,7 @@ export default {
   'training.builder.distributeVertical': 'Distribute vertically',
   'training.builder.find': 'Find',
   'training.builder.findReplace': 'Find and replace',
-  'training.builder.findReplaceHint':
-    'Searches text boxes, tables, notes and glasses lines on every slide',
+  'training.builder.findReplaceHint': 'Searches text boxes, tables, notes and glasses lines on every slide',
   'training.builder.findLabel': 'Find',
   'training.builder.replaceLabel': 'Replace with',
   'training.builder.findMatchCase': 'Match case',
@@ -464,27 +441,21 @@ export default {
   'training.builder.exportPdf': 'PDF handout',
   'training.builder.exportPptx': 'PowerPoint deck',
   'training.builder.exportScorm': 'SCORM 1.2 package',
-  'training.builder.exportScormNote':
-    'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
+  'training.builder.exportScormNote': 'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
   'training.courseDraftBadge': 'Not published',
-  'training.courseNotPublished':
-    'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
+  'training.courseNotPublished': 'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
   'training.builder.publish': 'Publish',
   'training.builder.publishing': 'Publishing…',
   'training.builder.published': 'Published',
-  'training.builder.publishDraftHint':
-    'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
-  'training.builder.publishChangesHint':
-    'You have unpublished changes. Classes still play the last published version until you publish again.',
+  'training.builder.publishDraftHint': 'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
+  'training.builder.publishChangesHint': 'You have unpublished changes. Classes still play the last published version until you publish again.',
   'training.builder.publishedHint': 'Classes play this version.',
   'training.builder.publishDone': 'Published. Classes now play this version.',
   'training.builder.publishFailed': 'Publish failed. Please try again.',
   'training.builder.slideshowEnd': 'End of slide show, click to exit.',
-  'training.builder.saveConflict':
-    'This course was changed in another window. Reload the page to keep editing.',
+  'training.builder.saveConflict': 'This course was changed in another window. Reload the page to keep editing.',
   'training.builder.scormNeedsPublish': 'Publish the course before exporting a SCORM package.',
-  'training.builder.exportScormPublishedNote':
-    'The package uses the published version. Unpublished changes are not included.',
+  'training.builder.exportScormPublishedNote': 'The package uses the published version. Unpublished changes are not included.',
   'training.builder.exportIncludeHidden': 'Include hidden slides',
   'training.builder.exportIncludeNotes': 'Include speaker notes',
   'training.builder.exportPptxNote': 'Each slide is a picture; edit text in MindGraph',
@@ -557,10 +528,8 @@ export default {
   'training.builder.slotCaption': 'Click to add caption',
   'training.builder.topicSingle': 'థీమ్',
   'training.builder.topicRemove': 'తొలగించు',
-  'training.builder.topicDualHint':
-    'డబుల్ బబుల్ చార్ట్‌కు రెండు వస్తువులు అవసరం. ఉపాధ్యాయులు తరగతి సమయంలో దానిపై క్లిక్ చేయవచ్చు మరియు అది వెంటనే రూపొందించబడుతుంది.',
-  'training.builder.topicSingleHint':
-    'ప్రతి ప్రత్యామ్నాయం కోసం ఒక అంశాన్ని ఎంచుకోండి. ఉపాధ్యాయులు తరగతి సమయంలో దానిపై క్లిక్ చేయవచ్చు మరియు అది వెంటనే రూపొందించబడుతుంది.',
+  'training.builder.topicDualHint': 'డబుల్ బబుల్ చార్ట్‌కు రెండు వస్తువులు అవసరం. ఉపాధ్యాయులు తరగతి సమయంలో దానిపై క్లిక్ చేయవచ్చు మరియు అది వెంటనే రూపొందించబడుతుంది.',
+  'training.builder.topicSingleHint': 'ప్రతి ప్రత్యామ్నాయం కోసం ఒక అంశాన్ని ఎంచుకోండి. ఉపాధ్యాయులు తరగతి సమయంలో దానిపై క్లిక్ చేయవచ్చు మరియు అది వెంటనే రూపొందించబడుతుంది.',
   'training.builder.topicLabel': 'థీమ్',
   'training.builder.topicEmpty': 'ఇంకా థీమ్‌లు ఏవీ అందుబాటులో లేవు',
   'training.course.actions': 'కోర్సు కార్యకలాపాలు',
@@ -579,8 +548,7 @@ export default {
   'training.resume': 'కొనసాగుతుంది',
   'training.end': 'ముగించు',
   'training.takeover': 'స్వాధీనం చేసుకుంటాయి',
-  'training.takeoverHint':
-    'పాఠశాలలో ఇప్పటికే కొనసాగుతున్న శిక్షణ ఉంది (మోడరేటర్: {name}). ఆన్‌లైన్ ఉపాధ్యాయులందరూ రిక్రూట్ చేయబడతారు కాబట్టి ఒక పాఠశాల ఒకేసారి ఒక సెషన్‌ను మాత్రమే తెరవగలదు. మీరు "టేక్ ఓవర్" క్లిక్ చేయవచ్చు లేదా మళ్లీ ప్రారంభించడానికి ముందు గేమ్ పూర్తయ్యే వరకు వేచి ఉండండి.',
+  'training.takeoverHint': 'పాఠశాలలో ఇప్పటికే కొనసాగుతున్న శిక్షణ ఉంది (మోడరేటర్: {name}). ఆన్‌లైన్ ఉపాధ్యాయులందరూ రిక్రూట్ చేయబడతారు కాబట్టి ఒక పాఠశాల ఒకేసారి ఒక సెషన్‌ను మాత్రమే తెరవగలదు. మీరు "టేక్ ఓవర్" క్లిక్ చేయవచ్చు లేదా మళ్లీ ప్రారంభించడానికి ముందు గేమ్ పూర్తయ్యే వరకు వేచి ఉండండి.',
   'training.hostedElsewhere': 'మీరు ఇప్పటికే మరొక పాఠశాలలో సెషన్‌ను నిర్వహిస్తున్నారు, దయచేసి ముందుగా దాన్ని ముగించండి.',
   'training.addOption': 'జోడించు',
   'training.bannerLive': 'బోధకుడు నాయకత్వం వహిస్తున్నారు — {type}',
@@ -599,8 +567,7 @@ export default {
   'training.nextStep': 'తదుపరి దశ',
   'training.remoteLive': 'ప్రత్యక్ష ప్రసారం',
   'training.remoteCardHint': 'క్షితిజసమాంతర స్క్రీన్ రిమోట్ కంట్రోల్: కంట్రోల్, ఆన్‌లైన్ టీచర్, లెక్చర్ నోట్స్.',
-  'training.remoteWaiting':
-    'దయచేసి ముందుగా మీ కంప్యూటర్‌లో కోర్సును ప్రారంభించండి మరియు ఇది వెంటనే రిమోట్ కంట్రోల్ అవుతుంది.',
+  'training.remoteWaiting': 'దయచేసి ముందుగా మీ కంప్యూటర్‌లో కోర్సును ప్రారంభించండి మరియు ఇది వెంటనే రిమోట్ కంట్రోల్ అవుతుంది.',
   'training.remoteForeign': '{name} ఈ శిక్షణను నిర్వహిస్తోంది.',
   'training.remoteRotate': 'రిమోట్ కంట్రోల్‌ని ఉపయోగించడానికి దయచేసి మీ ఫోన్‌ని పక్కకు తిప్పండి.',
   'training.remoteNotesEmpty': 'ఈ పేజీలో ఉపన్యాస గమనికలు లేవు.',

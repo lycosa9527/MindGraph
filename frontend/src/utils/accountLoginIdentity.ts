@@ -4,10 +4,11 @@
  * 11-digit mobile. Overseas accounts store email and leave phone empty.
  * A mainland mobile wins over a secondary email on the same user.
  */
-import { isBayiSsoPhone, isCnMainlandMobile } from '@/utils/accountPhone'
+import { isBayiSsoPhone, isCnMainlandMobile, isSchoolSsoPhone } from '@/utils/accountPhone'
 
 export const ACCOUNT_LOGIN_LABEL_KEYS = {
   bayi: 'auth.accountIdBayi',
+  school: 'auth.accountIdSchoolSso',
   mobile: 'auth.accountIdMobile',
   email: 'auth.accountIdEmail',
 } as const
@@ -35,6 +36,9 @@ export function resolveAccountLoginIdentity(input: {
   const email = (input.email || '').trim()
   if (isBayiSsoPhone(phone)) {
     return { kind: 'bayi', labelKey: ACCOUNT_LOGIN_LABEL_KEYS.bayi, value: phone }
+  }
+  if (isSchoolSsoPhone(phone)) {
+    return { kind: 'school', labelKey: ACCOUNT_LOGIN_LABEL_KEYS.school, value: phone }
   }
   if (isCnMainlandMobile(phone)) {
     return {

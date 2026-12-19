@@ -27,7 +27,6 @@ import { useShowcaseStore } from '@/stores/showcase'
 import { useUIStore } from '@/stores/ui'
 import type { Language, PromptLanguage } from '@/stores/ui'
 import type {
-  AuthMode,
   BackendUser,
   CaptchaResponse,
   LoginCredentials,
@@ -72,7 +71,7 @@ import {
 // User data stored in sessionStorage (not tokens - those are in httpOnly cookies)
 export const AUTH_USER_STORAGE_KEY = 'auth_user'
 const USER_KEY = AUTH_USER_STORAGE_KEY
-const MODE_KEY = 'auth_mode'
+const LEGACY_MODE_KEY = 'auth_mode'
 const API_BASE = '/api/auth'
 
 export const useAuthStore = defineStore('auth', () => {
@@ -88,9 +87,8 @@ export const useAuthStore = defineStore('auth', () => {
 
   // State
   const user = ref<User | null>(null)
-  const mode = ref<AuthMode>('standard')
-  /** False until GET /api/auth/mode returns, so signup does not guess standard vs bayi. */
-  const modeResolved = ref(false)
+  /** False until GET /api/auth/mode returns, so signup does not guess registration state. */
+  const publicAuthReady = ref(false)
   /** From GET /api/auth/mode; signup UI gated when false. Defaults true until the server responds. */
   const registrationEnabled = ref(true)
   /** From GET /api/auth/mode. Empty keeps MindMate ids as mg_user_<pk>. */
@@ -182,7 +180,8 @@ export const useAuthStore = defineStore('auth', () => {
   function initFromStorage(): void {
     // Load user data from sessionStorage (not tokens - those are in httpOnly cookies)
     const storedUser = sessionStorage.getItem(USER_KEY)
-    const storedMode = sessionStorage.getItem(MODE_KEY) as AuthMode
+    sessionStorage.removeItem(LEGACY_MODE_KEY)
+    localStorage.removeItem(LEGACY_MODE_KEY)
 
     if (storedUser) {
       try {
@@ -195,8 +194,6 @@ export const useAuthStore = defineStore('auth', () => {
         user.value = null
       }
     }
-    if (storedMode) mode.value = storedMode
-
     // Also check localStorage for migration from old storage (one-time migration)
     if (!user.value) {
       const legacyUser = localStorage.getItem(USER_KEY)
@@ -489,11 +486,6 @@ export const useAuthStore = defineStore('auth', () => {
     sessionStorage.setItem(USER_KEY, JSON.stringify(next))
   }
 
-  function setMode(newMode: AuthMode): void {
-    mode.value = newMode
-    sessionStorage.setItem(MODE_KEY, newMode)
-  }
-
   function clearAuth(): void {
     const workshopUserId = user.value?.id
     disconnectWorkshopChatWsIfAny()
@@ -502,7 +494,6 @@ export const useAuthStore = defineStore('auth', () => {
     }
     resetWorkshopChatOnAuthClear(workshopUserId)
     user.value = null
-    mode.value = 'standard'
     hasVerifiedAuthThisSession.value = false // Reset verification flag
     languagePrefsSeededForUserId.value = null
     languagePrefsSeedInFlight = false
@@ -517,10 +508,10 @@ export const useAuthStore = defineStore('auth', () => {
     lastProfileRefreshTime.value = 0
     // Clear sessionStorage
     sessionStorage.removeItem(USER_KEY)
-    sessionStorage.removeItem(MODE_KEY)
+    sessionStorage.removeItem(LEGACY_MODE_KEY)
     // Also clear any legacy localStorage (migration cleanup)
     localStorage.removeItem(USER_KEY)
-    localStorage.removeItem(MODE_KEY)
+    localStorage.removeItem(LEGACY_MODE_KEY)
     localStorage.removeItem('access_token')
     clearAuthSessionHint()
     useMindMateStore().reset()
@@ -826,27 +817,23 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  async function detectMode(): Promise<AuthMode> {
+  async function loadPublicAuthConfig(): Promise<void> {
     try {
       const response = await fetch(`${API_BASE}/mode`)
       const data = (await response.json()) as {
-        mode?: string
         registration_enabled?: boolean
         mindmate_dify_user_prefix?: string
       }
-      const detectedMode = (data.mode || 'standard') as AuthMode
       registrationEnabled.value =
         typeof data.registration_enabled === 'boolean' ? data.registration_enabled : true
       mindmateDifyUserPrefix.value =
         typeof data.mindmate_dify_user_prefix === 'string'
           ? data.mindmate_dify_user_prefix.trim()
           : ''
-      setMode(detectedMode)
-      return detectedMode
     } catch {
-      return mode.value
+      return
     } finally {
-      modeResolved.value = true
+      publicAuthReady.value = true
     }
   }
 
@@ -1143,18 +1130,6 @@ export const useAuthStore = defineStore('auth', () => {
         queryClient.clear()
       }
 
-      let effectiveMode: typeof mode.value
-      try {
-        effectiveMode = await detectMode()
-      } catch {
-        effectiveMode = mode.value
-      }
-      if (effectiveMode === 'bayi') {
-        const safeRedirect = redirectPath ? getSafePostAuthPath(redirectPath, '/auth') : ''
-        const qp = safeRedirect ? `?redirect=${encodeURIComponent(safeRedirect)}` : ''
-        window.location.assign(`/auth${qp}`)
-        return
-      }
       if (redirectPath) {
         setPendingRedirect(getSafePostAuthPath(redirectPath, '/auth'))
       }
@@ -1223,8 +1198,7 @@ export const useAuthStore = defineStore('auth', () => {
   return {
     // State
     user,
-    mode,
-    modeResolved,
+    publicAuthReady,
     registrationEnabled,
     mindmateDifyUserPrefix,
     loading,
@@ -1260,13 +1234,12 @@ export const useAuthStore = defineStore('auth', () => {
     setUser,
     finishBrowserLogin,
     emitLoginSuccess,
-    setMode,
     clearAuth,
     login,
     loginStudent,
     logout,
     checkAuth,
-    detectMode,
+    loadPublicAuthConfig,
     refreshUserProfile,
     loadAdminCapabilities,
     patchSchoolDisplayName,

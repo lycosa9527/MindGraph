@@ -33,8 +33,7 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'Petele',
   'canvas.exportOptions.layoutPortrait': 'aworan',
   'canvas.worksheetText.cancel': 'Fagilee',
-  'canvas.worksheetText.defaultInstruction':
-    'Ṣafikun akoonu ti o baamu ni aaye òfo lati mu ilọsiwaju gbogbogbo ti aworan naa dara.',
+  'canvas.worksheetText.defaultInstruction': 'Ṣafikun akoonu ti o baamu ni aaye òfo lati mu ilọsiwaju gbogbogbo ti aworan naa dara.',
   'canvas.worksheetText.dragDiagramHint': 'Fa lati ṣatunṣe ipo · Fa awọn igun lati sun',
   'canvas.worksheetText.alignGroup': 'Align diagram',
   'canvas.worksheetText.alignLeft': 'Align left',
@@ -43,10 +42,8 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Show a QR code at the bottom right of the sheet',
   'canvas.worksheetText.sheetQrFailed': 'Could not create the QR code. Please try again.',
   'canvas.worksheetText.classPersonal': 'Class set',
-  'canvas.worksheetText.classPersonalHint':
-    'Export one page per student, each with a numbered QR code',
-  'canvas.worksheetText.classPersonalFailed':
-    'Could not create the class sheets. Please try again.',
+  'canvas.worksheetText.classPersonalHint': 'Export one page per student, each with a numbered QR code',
+  'canvas.worksheetText.classPersonalFailed': 'Could not create the class sheets. Please try again.',
   'canvas.worksheetText.classPersonalEmpty': 'This class has no students',
   'canvas.worksheetText.classPersonalNone': 'There is no class to export',
   'canvas.worksheetText.centerDiagram': 'Center',
@@ -60,17 +57,14 @@ export default {
   'canvas.worksheetText.hide': 'tọju',
   'canvas.worksheetText.instructionLabel': 'Ọrọ apejuwe',
   'canvas.worksheetText.instructionPrefix': 'Beere:',
-  'canvas.worksheetText.modalHint':
-    'Gbigbe PDF jẹ rọrun fun titẹ; nigbati o ba njade iwe-ipamọ, awọn aaye bii orukọ le ṣe atunṣe, aami naa si wa aworan kan.',
-  'canvas.worksheetText.headerCaptureFailed':
-    'Iran akọsori iwe iwadi kuna ati pe PDF laisi akọsori ti jẹ okeere.',
+  'canvas.worksheetText.modalHint': 'Gbigbe PDF jẹ rọrun fun titẹ; nigbati o ba njade iwe-ipamọ, awọn aaye bii orukọ le ṣe atunṣe, aami naa si wa aworan kan.',
+  'canvas.worksheetText.headerCaptureFailed': 'Iran akọsori iwe iwadi kuna ati pe PDF laisi akọsori ti jẹ okeere.',
   'canvas.worksheetText.modalTitle': 'Export as DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'Iwadi nikan mode',
   'canvas.worksheetText.learningSheetModeOn': 'tan-an',
   'canvas.worksheetText.learningSheetModeOff': 'bíbo',
   'canvas.worksheetText.learningSheetPanelTitle': 'Kọ akọsori ẹyọkan',
-  'canvas.worksheetText.learningSheetPanelHint':
-    'Awọn aṣayan atẹle wa nikan ni ipo iwe kika ati pe yoo han loke aami naa.',
+  'canvas.worksheetText.learningSheetPanelHint': 'Awọn aṣayan atẹle wa nikan ni ipo iwe kika ati pe yoo han loke aami naa.',
   'canvas.worksheetText.exportSettings': 'okeere awọn aṣayan',
   'canvas.worksheetText.previewDiagram': 'Àpèjúwe',
   'canvas.worksheetText.previewEmpty': 'Lẹhin titan aaye, o le ṣe awotẹlẹ akọsori iwe ikẹkọ.',
@@ -105,26 +99,17 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Stacked',
   'canvas.worksheetText.compareSourceCurrent': 'Current canvas',
   'canvas.worksheetText.compareSnapshotOption': 'Version {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint':
-    'You can pick the current canvas; model results and history versions appear when available.',
-  'canvas.worksheetText.compareCaptureFailed':
-    'Could not build the compare worksheet. Please try again.',
+  'canvas.worksheetText.compareSourcesHint': 'You can pick the current canvas; model results and history versions appear when available.',
+  'canvas.worksheetText.compareCaptureFailed': 'Could not build the compare worksheet. Please try again.',
   'canvas.worksheetText.compareNeedTwo': 'Choose a source for both the left and right diagrams.',
-  'canvas.import.invalidFile':
-    'Faili ayaworan ti ko tọ, jọwọ yan faili MG ti MindGraph ṣe okeere tabi faili CMAP ti CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
+  'canvas.import.invalidFile': 'Faili ayaworan ti ko tọ, jọwọ yan faili MG ti MindGraph ṣe okeere tabi faili CMAP ti CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.parseError': 'Ko le ṣe itupalẹ faili aworan, jọwọ gbiyanju lẹẹkansi',
-  'canvas.import.cmapHeuristicSemantics':
-    'Faili CmapTools yii nlo ipadasẹhin ọkọọkan ọrọ lati yọkuro ibatan asopọ. Jọwọ jẹrisi rẹ lodi si aworan atilẹba lori kanfasi naa.',
-  'canvas.import.cmapConnectionFallback':
-    'Awọn ibatan atunmọ jẹ gba pada da lori awọn asopọ ayaworan IHMC kuku ju awọn nkan igbero.',
-  'canvas.import.cmapEmptyLayout':
-    'Awọn ipoidojuko ipade ko ti mu pada ati pe ifilelẹ naa ti jẹ ipilẹṣẹ laifọwọyi lẹẹkansi.',
-  'canvas.import.cmapLayoutLabelCollision':
-    'Awọn afi ero inu ẹda pidánpidán pin awọn ìdákọró akọkọ, ati diẹ ninu awọn ipo agbewọle le jẹ pe ko pe.',
-  'canvas.import.cmapLayoutFailed':
-    'Iyatọ kan waye ni ṣiṣe itupalẹ akọkọ, ati pe awọn ipoidojuko ti jẹ ipilẹṣẹ laifọwọyi dipo.',
-  'canvas.reset.confirmBody':
-    'Ṣe o da ọ loju pe o fẹ tunto? Aṣoju lọwọlọwọ, paleti ipade, ati ohun gbogbo yoo padanu ati pe ko le ṣe atunṣe.',
+  'canvas.import.cmapHeuristicSemantics': 'Faili CmapTools yii nlo ipadasẹhin ọkọọkan ọrọ lati yọkuro ibatan asopọ. Jọwọ jẹrisi rẹ lodi si aworan atilẹba lori kanfasi naa.',
+  'canvas.import.cmapConnectionFallback': 'Awọn ibatan atunmọ jẹ gba pada da lori awọn asopọ ayaworan IHMC kuku ju awọn nkan igbero.',
+  'canvas.import.cmapEmptyLayout': 'Awọn ipoidojuko ipade ko ti mu pada ati pe ifilelẹ naa ti jẹ ipilẹṣẹ laifọwọyi lẹẹkansi.',
+  'canvas.import.cmapLayoutLabelCollision': 'Awọn afi ero inu ẹda pidánpidán pin awọn ìdákọró akọkọ, ati diẹ ninu awọn ipo agbewọle le jẹ pe ko pe.',
+  'canvas.import.cmapLayoutFailed': 'Iyatọ kan waye ni ṣiṣe itupalẹ akọkọ, ati pe awọn ipoidojuko ti jẹ ipilẹṣẹ laifọwọyi dipo.',
+  'canvas.reset.confirmBody': 'Ṣe o da ọ loju pe o fẹ tunto? Aṣoju lọwọlọwọ, paleti ipade, ati ohun gbogbo yoo padanu ati pe ko le ṣe atunṣe.',
   'canvas.reset.confirmButton': 'tunto',
   'canvas.reset.confirmTitle': 'Tunto si awoṣe aiyipada',
   'canvas.reset.warnSelectType': 'Ko le tunto: Jọwọ yan iru aami lakọkọ',
@@ -134,19 +119,15 @@ export default {
   'canvas.shortcutGuide.addChild': 'Fi ọmọ ipade',
   'canvas.shortcutGuide.addChildDesc': 'Ni kiakia fi awọn apa ọmọ kun si ipade ti o yan lọwọlọwọ.',
   'canvas.shortcutGuide.addSibling': 'Ṣafikun ipade arakunrin',
-  'canvas.shortcutGuide.addSiblingDesc':
-    'Ni kiakia fi awọn apa aburo sii fun ipade ti o yan lọwọlọwọ.',
+  'canvas.shortcutGuide.addSiblingDesc': 'Ni kiakia fi awọn apa aburo sii fun ipade ti o yan lọwọlọwọ.',
   'canvas.shortcutGuide.editText': 'Ṣatunkọ ọrọ',
-  'canvas.shortcutGuide.editTextDesc':
-    'Taara pe apoti titẹ sii ni aaye lati yi ọrọ pada, tẹ Tẹ tabi padanu idojukọ lati fipamọ laifọwọyi ati ṣe iṣiro iwọn tuntun lesekese.',
+  'canvas.shortcutGuide.editTextDesc': 'Taara pe apoti titẹ sii ni aaye lati yi ọrọ pada, tẹ Tẹ tabi padanu idojukọ lati fipamọ laifọwọyi ati ṣe iṣiro iwọn tuntun lesekese.',
   'canvas.shortcutGuide.doubleClick': 'Tẹ lẹẹmeji lati yi ọrọ pada',
   'canvas.shortcutGuide.deleteNode': 'Pa ipade rẹ',
-  'canvas.shortcutGuide.deleteNodeDesc':
-    'Ni kiakia yọ ipade ti o yan ati awọn ẹka-ipin rẹ kuro (ipo gbongbo jẹ aabo lodi si piparẹ lairotẹlẹ).',
+  'canvas.shortcutGuide.deleteNodeDesc': 'Ni kiakia yọ ipade ti o yan ati awọn ẹka-ipin rẹ kuro (ipo gbongbo jẹ aabo lodi si piparẹ lairotẹlẹ).',
   'canvas.shortcutGuide.arrowNav': 'Bọtini itọka lilọ kiri',
   'canvas.shortcutGuide.selectNav': 'Yan lilọ kiri',
-  'canvas.shortcutGuide.arrowNavDesc':
-    'Awọn ile ise ká asiwaju Euclidean geometry iṣiro engine. Laibikita ipo iruwe, awọn bọtini itọka yoo fo laifọwọyi si ati yan ipade ti o dara julọ ti o sunmọ julọ ti o da lori awọn ipoidojuko onisẹpo meji ti ara gangan ti oju ipade lori kanfasi, mu rilara oju-ọkọ alailẹgbẹ bii sọfitiwia abinibi ṣiṣẹ lori deskitọpu.',
+  'canvas.shortcutGuide.arrowNavDesc': 'Awọn ile ise ká asiwaju Euclidean geometry iṣiro engine. Laibikita ipo iruwe, awọn bọtini itọka yoo fo laifọwọyi si ati yan ipade ti o dara julọ ti o sunmọ julọ ti o da lori awọn ipoidojuko onisẹpo meji ti ara gangan ti oju ipade lori kanfasi, mu rilara oju-ọkọ alailẹgbẹ bii sọfitiwia abinibi ṣiṣẹ lori deskitọpu.',
   'canvas.shortcutGuide.cancel': 'Yọọ / Ṣatunkọ',
   'canvas.shortcutGuide.cancelDesc': 'Yọọ kuro tabi ṣatunkọ pẹlu titẹ kan.',
   'canvas.shortcutGuide.undo': 'Mu awọn ayipada pada',
@@ -204,23 +185,62 @@ export default {
   'canvas.toolbar.addSiblingNode': 'ojúgbà',
   'canvas.toolbar.cannotAddSibling': 'Ko le ṣe afikun ipade arakunrin',
   'canvas.toolbar.export': 'Si ilẹ okeere',
+  'canvas.share.button': 'Share',
+  'canvas.share.ribbon': 'Collaborate',
+  'canvas.share.linkPermission': 'Link permission',
+  'canvas.share.copyLink': 'Copy link',
+  'canvas.share.copied': 'Link copied',
+  'canvas.share.copyFailed': 'Could not copy the link',
+  'canvas.share.qr': 'QR code',
+  'canvas.share.email': 'Email',
+  'canvas.share.emailTo': 'Recipient email',
+  'canvas.share.emailPlaceholder': 'Enter their email',
+  'canvas.share.emailSend': 'Send email',
+  'canvas.share.emailSent': 'Email sent',
+  'canvas.share.emailFailed': 'Could not send the email',
+  'canvas.share.emailInvalid': 'Enter a valid email',
+  'canvas.share.emailNotConfigured': 'Email is not configured',
+  'canvas.share.emailSelf': 'You cannot email the share link to yourself',
+  'canvas.share.emailRateLimited': 'Too many emails. Try again shortly',
+  'canvas.share.owner': 'Diagram owner',
+  'canvas.share.canEdit': 'Can edit',
+  'canvas.share.canView': 'Can view',
+  'canvas.share.search': 'Search colleagues',
+  'canvas.share.send': 'Send',
+  'canvas.share.sent': 'Sent',
+  'canvas.share.loadFailed': 'Could not open the share panel',
+  'canvas.share.saveFailed': 'Could not save share settings',
+  'canvas.share.needSave': 'Save this diagram first',
+  'canvas.share.needLogin': 'Sign in to share',
+  'canvas.share.ownerOnly': 'Only the owner can manage sharing',
+  'canvas.share.offline': 'Sharing is unavailable offline',
+  'canvas.share.opening': 'Opening the shared diagram…',
+  'canvas.share.openForbidden': 'This link is limited to specified people',
+  'canvas.share.openMissing': 'This share link is invalid or expired',
+  'canvas.share.loading': 'Loading share settings',
+  'canvas.share.scanHint': 'Scan to open this link',
+  'canvas.share.emptyCandidates': 'No colleagues to add',
+  'canvas.share.remove': 'Remove',
+  'canvas.share.removed': 'Removed',
+  'canvas.share.collabToggle': 'View or edit with others',
+  'canvas.share.audience.org': 'People in this school',
+  'canvas.share.audience.anyone': 'Anyone with the link',
+  'canvas.share.managePeople': 'Manage collaborators',
+  'canvas.share.sendFile': 'Send file',
+  'canvas.share.sendFileDocx': '(.docx)',
+  'canvas.share.sendFileMg': '(.mg)',
   'canvas.toolbar.import': 'gbe wọle',
   'canvas.toolbar.importMg': 'Import diagram file',
   'canvas.toolbar.importHanddrawn': 'Image / hand-drawn',
   'canvas.toolbar.importHanddrawnInvalidType': 'Please choose a JPG, PNG, or WebP image.',
   'canvas.toolbar.importHanddrawnTooLarge': 'Image is too large. Maximum size is 10MB.',
   'canvas.toolbar.importHanddrawnProgress': 'Recognizing hand-drawn map…',
-  'canvas.toolbar.importHanddrawnSuccess':
-    'Hand-drawn map recognized and rebuilt as an editable mind map',
-  'canvas.toolbar.importHanddrawnNotDetected':
-    'No hand-drawn mind map detected. Try a clearer structural photo.',
-  'canvas.toolbar.importHanddrawnFailed':
-    'Could not recognize the hand-drawn map. Please try again.',
-  'canvas.toolbar.importHanddrawnApiUnauthorized':
-    'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
+  'canvas.toolbar.importHanddrawnSuccess': 'Hand-drawn map recognized and rebuilt as an editable mind map',
+  'canvas.toolbar.importHanddrawnNotDetected': 'No hand-drawn mind map detected. Try a clearer structural photo.',
+  'canvas.toolbar.importHanddrawnFailed': 'Could not recognize the hand-drawn map. Please try again.',
+  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
   'canvas.toolbar.importHanddrawnManualTitle': 'Ìmúdájú ọwọ',
-  'canvas.toolbar.importHanddrawnManualHint':
-    'Jẹrisi aami ti a mọ iru ati ọrọ ipade, ati lẹhinna gbe wọle sinu kanfasi naa.',
+  'canvas.toolbar.importHanddrawnManualHint': 'Jẹrisi aami ti a mọ iru ati ọrọ ipade, ati lẹhinna gbe wọle sinu kanfasi naa.',
   'canvas.toolbar.importHanddrawnManualType': 'Irú àpèjúwe',
   'canvas.toolbar.importHanddrawnManualImport': 'agbewọle kanfasi',
   'canvas.toolbar.importHanddrawnManualCancel': 'Fagilee',
@@ -240,8 +260,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'idi',
   'canvas.toolbar.importHanddrawnFieldEffects': 'esi',
   'canvas.toolbar.importHanddrawnFieldOutline': 'ẹka',
-  'canvas.toolbar.importHanddrawnOutlineHint':
-    'Ipin kan wa fun laini, ati awọn aaye meji akọkọ ninu laini jẹ aṣoju ipele ti atẹle.',
+  'canvas.toolbar.importHanddrawnOutlineHint': 'Ipin kan wa fun laini, ati awọn aaye meji akọkọ ninu laini jẹ aṣoju ipele ti atẹle.',
   'canvas.toolbar.importHanddrawnFieldStep': 'igbese',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'substep',
   'canvas.toolbar.importHanddrawnAddStep': 'Fi awọn igbesẹ kun',
@@ -250,8 +269,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'apéerẹìgbìyànjú',
   'canvas.toolbar.importHanddrawnPairsHint': 'Laini kọọkan ni a kọ "osi | ọtun".',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'ìbáṣepọ',
-  'canvas.toolbar.importHanddrawnRelationshipsHint':
-    'Laini kọọkan ni a kọ bi “ojuami ibẹrẹ | ibatan | aaye ipari”.',
+  'canvas.toolbar.importHanddrawnRelationshipsHint': 'Laini kọọkan ni a kọ bi “ojuami ibẹrẹ | ibatan | aaye ipari”.',
   'canvas.toolbar.importSuccess': 'Aami wole ni aṣeyọri',
   'canvas.toolbar.flowStructureApplied': 'Structure mode updated',
   'canvas.toolbar.flowStructureVertical': 'Vertical layout',
@@ -287,16 +305,13 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'eleyi ti',
   'canvas.toolbar.mindMapThemeRainbow': 'rainbow ẹka',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'kilasika',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
-    'Aarin igun ọtun · Ipele igun yika 1 · Labẹ ipele 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'Aarin igun ọtun · Ipele igun yika 1 · Labẹ ipele 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'igun ọtun',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
-    'Ile-iṣẹ Igun Ọtun · Ipele Igun Ọtun 1 · Ipele Igun Ọtun 2',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Ile-iṣẹ Igun Ọtun · Ipele Igun Ọtun 1 · Ipele Igun Ọtun 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'ti nkuta',
   'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Ile-iṣẹ Bubble · Ipele Bubble 1 · Labẹ ipele 2',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'Labele',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
-    'Ile-iṣẹ igun ọtun · Ipele ila 1 · Labẹ ipele 2',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'Ile-iṣẹ igun ọtun · Ipele ila 1 · Labẹ ipele 2',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'Awọn igun yika rirọ',
   'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'Ile-iṣẹ fillet · Ipele Ellipse 1 · Labẹ ipele 3',
   'canvas.toolbar.mindMapThemeMorandi': 'Morandi yangan',
@@ -334,17 +349,14 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI Generate',
   'canvas.toolbar.aiGenerateTooltip': 'Ṣe ina da lori aringbungbun akori',
   'canvas.toolbar.personalKnowledge': 'Personal knowledge',
-  'canvas.toolbar.personalKnowledgeTooltip':
-    'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
-  'canvas.knowledge.emptyIgnored':
-    'An empty folder, or a folder whose files are not finished, is not used for generation.',
+  'canvas.toolbar.personalKnowledgeTooltip': 'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
+  'canvas.knowledge.emptyIgnored': 'An empty folder, or a folder whose files are not finished, is not used for generation.',
   'canvas.toolbar.aiGenerating': 'Ṣiṣẹda…',
   'canvas.toolbar.professionalContent.label': 'akoonu ọjọgbọn',
   'canvas.toolbar.professionalContent.tooltip': 'Yan iṣoro olugbo fun akoonu ti ipilẹṣẹ AI',
   'canvas.toolbar.professionalContent.panelTitle': 'Oṣiṣẹ ti o fẹ ti akoonu ti ipilẹṣẹ AI',
   'canvas.toolbar.professionalContent.guideTitle': 'Yan iṣoro olugbo ni akọkọ',
-  'canvas.toolbar.professionalContent.guideBody':
-    'Tẹ ibi lati yan ipele kan tabi ipele, ati pe akoonu bii iran AI, awọn ayipada ọrọ, ati bẹbẹ lọ yoo ṣeto ni ibamu si iṣoro naa. Lẹhin yiyan, bọtini naa yoo gba aami ipele ẹkọ.',
+  'canvas.toolbar.professionalContent.guideBody': 'Tẹ ibi lati yan ipele kan tabi ipele, ati pe akoonu bii iran AI, awọn ayipada ọrọ, ati bẹbẹ lọ yoo ṣeto ni ibamu si iṣoro naa. Lẹhin yiyan, bọtini naa yoo gba aami ipele ẹkọ.',
   'canvas.toolbar.professionalContent.guideAction': 'lati yan',
   'canvas.toolbar.professionalContent.guideDismiss': 'mọ',
   'canvas.toolbar.professionalContent.level.general.title': 'Gbogbo agbaye',
@@ -361,17 +373,12 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'Awọn oju iṣẹlẹ to wulo',
   'canvas.toolbar.professionalContent.level.expert.title': 'amoye',
   'canvas.toolbar.professionalContent.level.expert.description': 'Jinna ti won ti refaini',
-  'canvas.toolbar.professionalContent.notify.preference':
-    'Àkóónú AI tí ó tẹ̀lé e yóò wà ní ìbámu pẹ̀lú “{level}” ìpele ìmọ̀ àwùjọ',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
-    'Akoonu ti o ṣe ipilẹṣẹ AI ti o tẹle yoo wa ni ara “gbogbo”, laisi awọn idiwọ iṣoro afikun.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated':
-    'Akoonu lọwọlọwọ jẹ "{current}" iṣoro; ni ojo iwaju, Emi yoo tẹ "{next}" lati ṣe iranlọwọ fun ọ ni ipilẹṣẹ.',
-  'canvas.toolbar.professionalContent.audienceLine':
-    'Olugbo lọwọlọwọ: {level} (lati isalẹ [akoonu Ọjọgbọn])',
+  'canvas.toolbar.professionalContent.notify.preference': 'Àkóónú AI tí ó tẹ̀lé e yóò wà ní ìbámu pẹ̀lú “{level}” ìpele ìmọ̀ àwùjọ',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'Akoonu ti o ṣe ipilẹṣẹ AI ti o tẹle yoo wa ni ara “gbogbo”, laisi awọn idiwọ iṣoro afikun.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated': 'Akoonu lọwọlọwọ jẹ "{current}" iṣoro; ni ojo iwaju, Emi yoo tẹ "{next}" lati ṣe iranlọwọ fun ọ ni ipilẹṣẹ.',
+  'canvas.toolbar.professionalContent.audienceLine': 'Olugbo lọwọlọwọ: {level} (lati isalẹ [akoonu Ọjọgbọn])',
   'canvas.toolbar.educationStage': 'omowe akoko',
-  'canvas.toolbar.educationStageTooltip':
-    'Yan ipele ẹkọ lati ni ipa lori ijinle akoonu ti AI ti ipilẹṣẹ.',
+  'canvas.toolbar.educationStageTooltip': 'Yan ipele ẹkọ lati ni ipa lori ijinle akoonu ti AI ti ipilẹṣẹ.',
   'canvas.toolbar.educationStageClear': 'Gbogbo agbaye',
   'canvas.toolbar.educationStagePrimary': 'ile iwe awon omode kekere',
   'canvas.toolbar.educationStageMiddle': 'ile-iwe giga junior',
@@ -402,8 +409,7 @@ export default {
   'canvas.toolbar.causeAdded': 'Idi ipade kun',
   'canvas.toolbar.childAdded': 'Omo kun',
   'canvas.toolbar.collabAiBlocked': 'Ni ipo ifowosowopo, oniwun aami nikan le lo iran AI',
-  'canvas.toolbar.collabGuestFeatureBlocked':
-    'Ẹya yii ko si nigbati o darapọ mọ bi alejo alafọwọsowọpọ.',
+  'canvas.toolbar.collabGuestFeatureBlocked': 'Ẹya yii ko si nigbati o darapọ mọ bi alejo alafọwọsowọpọ.',
   'canvas.toolbar.colorLabel': 'awọ',
   'canvas.toolbar.conceptGeneration': 'ina agbekale',
   'canvas.toolbar.conceptMapModesDev': 'Iṣẹ ipo maapu ero wa labẹ idagbasoke',
@@ -424,13 +430,11 @@ export default {
   'canvas.toolbar.exit': 'jáwọ́',
   'canvas.toolbar.exitFullscreen': 'Jade ni kikun iboju',
   'canvas.toolbar.highlighter': 'Ifojusi pen',
-  'canvas.toolbar.highlighterTooltip':
-    'Kun awọn alaye lori kanfasi ki o pa wọn kuro laifọwọyi nigbati o ba jade kuro ni demo',
+  'canvas.toolbar.highlighterTooltip': 'Kun awọn alaye lori kanfasi ki o pa wọn kuro laifọwọyi nigbati o ba jade kuro ni demo',
   'canvas.toolbar.highlighterChooseColor': 'highlighter awọ',
   'canvas.toolbar.highlighterPaletteAria': 'Yan awọ afihan',
   'canvas.toolbar.insertEquation': 'Fi agbekalẹ sii',
-  'canvas.toolbar.insertEquationTooltip':
-    'Fi agbekalẹ inline sii ($...$) ni kọsọ; ti ko ba ṣe atunṣe, fi si apa ti o yan',
+  'canvas.toolbar.insertEquationTooltip': 'Fi agbekalẹ inline sii ($...$) ni kọsọ; ti ko ba ṣe atunṣe, fi si apa ti o yan',
   'canvas.toolbar.insertEquationSelectNode': 'Jọwọ yan ipade kan ni akọkọ',
   'canvas.toolbar.insertEquationDialogTitle': 'Fi agbekalẹ sii',
   'canvas.toolbar.insertEquationLoading': 'Nkojọpọ olootu idogba...',
@@ -464,7 +468,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'midpoint',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
+  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2bh',
@@ -485,7 +489,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Sine theorem',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'Kosine(α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'Sin (α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
+  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Igun meji',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Iṣiro kọja igba',
@@ -551,8 +555,7 @@ export default {
   'canvas.presentationTimer.exitTimer': 'jáwọ́',
   'canvas.presentationTimer.startPresenting': 'bẹrẹ ọrọ',
   'canvas.presentationTimer.closeHud': 'Aago sunmọ',
-  'canvas.cachedResult.notice':
-    'Awọn abajade kaṣe ki o lo iṣẹ naa lẹẹkansi lati gba awọn abajade tuntun',
+  'canvas.cachedResult.notice': 'Awọn abajade kaṣe ki o lo iṣẹ naa lẹẹkansi lati gba awọn abajade tuntun',
   'canvas.classroomRemote.ariaLabel': 'Irinṣẹ Lilefoofo Classroom',
   'canvas.classroomRemote.formatPainter': 'Oluyaworan kika',
   'canvas.classroomRemote.resetPosition': 'Tẹ igi akọle lẹẹmeji lati tun ipo ati iwọn to',
@@ -570,8 +573,7 @@ export default {
   'canvas.classroomRemote.topicsReset': 'Mu pada aiyipada',
   'canvas.classroomRemote.topicsTitle': 'Awọn akori tito tẹlẹ',
   'canvas.presentation.learningSheetConfirmTitle': 'Ti nwọle ibojuwo?',
-  'canvas.presentation.learningSheetConfirmBody':
-    'O tun n ṣatunkọ aworan akọmọ knockout. Titẹ sii ifihan naa yoo pari ṣiṣatunṣe ṣofo, ati pe akoonu ti o ṣofo yoo wa ni idaduro. Tesiwaju bi?',
+  'canvas.presentation.learningSheetConfirmBody': 'O tun n ṣatunkọ aworan akọmọ knockout. Titẹ sii ifihan naa yoo pari ṣiṣatunṣe ṣofo, ati pe akoonu ti o ṣofo yoo wa ni idaduro. Tesiwaju bi?',
   'canvas.presentation.learningSheetConfirmProceed': 'Lọ lati fihan',
   'canvas.presentationContextMenu.laserPointer': 'ijuboluwole lesa',
   'canvas.presentationContextMenu.spotlight': 'Ayanlaayo',
@@ -629,8 +631,7 @@ export default {
   'canvas.subgraphPreview.enterNodeTextFirst': 'Jọwọ tẹ ọrọ koko-ọrọ to wulo fun ipade akọkọ',
   'canvas.subgraphPreview.topicNodeNotSupported': 'Jọwọ yan awọn apa ẹka lati ṣe ipilẹṣẹ awọn ipin',
   'canvas.subgraphPreview.historyLabel': 'Oye iran ti subgraphs',
-  'canvas.toolbar.formatBrushActivated':
-    'Awọn ara ti a ti dakọ, tẹ awọn afojusun ipade ni kete ti lati waye o. Tẹ Oluyaworan kika lẹẹmeji lati lo nigbagbogbo (Esc tabi tẹ aaye òfo lati fagilee)',
+  'canvas.toolbar.formatBrushActivated': 'Awọn ara ti a ti dakọ, tẹ awọn afojusun ipade ni kete ti lati waye o. Tẹ Oluyaworan kika lẹẹmeji lati lo nigbagbogbo (Esc tabi tẹ aaye òfo lati fagilee)',
   'canvas.toolbar.formatBrushApplied': 'Ilana ti a lo si awọn apa {count}',
   'canvas.toolbar.formatBrushApplyFailed': 'Ko le lo ọna kika si awọn apa ti o yan',
   'canvas.toolbar.formatBrushCancelled': 'Fọlẹ kika pawonre',
@@ -641,19 +642,15 @@ export default {
   'canvas.toolbar.layoutDirectionToggled': 'Itọnisọna iṣeto yipada',
   'canvas.toolbar.learningSheetRestored': 'Iwe ikẹkọ ti jẹ atunṣe',
   'canvas.toolbar.moreAppConceptMapModes': 'apẹrẹ map ero',
-  'canvas.toolbar.moreAppConceptMapModesDesc':
-    'Lọwọlọwọ ipo boṣewa, awọn ipo diẹ sii yoo tu silẹ laipẹ',
+  'canvas.toolbar.moreAppConceptMapModesDesc': 'Lọwọlọwọ ipo boṣewa, awọn ipo diẹ sii yoo tu silẹ laipẹ',
   'canvas.toolbar.moreAppLearningSheet': 'Hollowed akọmọ aworan atọka',
-  'canvas.toolbar.moreAppLearningSheetDesc':
-    'Fi silẹ laileto, o jẹ ọna ti o dara lati ṣe iwadi ati atunyẹwo',
+  'canvas.toolbar.moreAppLearningSheetDesc': 'Fi silẹ laileto, o jẹ ọna ti o dara lati ṣe iwadi ati atunyẹwo',
   'canvas.toolbar.moreAppWaterfall': 'AI ọpọlọ',
-  'canvas.toolbar.moreAppWaterfallDesc':
-    'Yan laarin awọn apa ipele lati ṣe iyatọ ati ironu convergent ni kedere',
+  'canvas.toolbar.moreAppWaterfallDesc': 'Yan laarin awọn apa ipele lati ṣe iyatọ ati ironu convergent ni kedere',
   'canvas.toolbar.moreAppSnapshot': 'Aworan aworan',
   'canvas.toolbar.moreAppSnapshotDesc': 'Ṣafipamọ ẹya ti aami lọwọlọwọ (to 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'tumọ',
-  'canvas.toolbar.moreAppTranslateLabelDesc':
-    'Lo AI lati tumọ gbogbo oju ipade ati awọn akole asopọ ninu aworan atọka ni ibamu si ede wiwo lọwọlọwọ',
+  'canvas.toolbar.moreAppTranslateLabelDesc': 'Lo AI lati tumọ gbogbo oju ipade ati awọn akole asopọ ninu aworan atọka ni ibamu si ede wiwo lọwọlọwọ',
   'canvas.toolbar.translateLabelTitle': 'Aami itumọ',
   'canvas.toolbar.translateLabelSource': 'Awọn afi lati tumọ ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'ede afojusun',
@@ -665,32 +662,23 @@ export default {
   'canvas.toolbar.translateLabelAndMore': 'Awọn nkan {n} ko han...',
   'canvas.toolbar.translateLabelInProgress': 'Aami itumọ…',
   'canvas.toolbar.translateLabelBannerTitle': 'Aami itumọ',
-  'canvas.toolbar.translateLabelFallbackEnInfo':
-    'Ede atọwọdọwọ lọwọlọwọ ko ni atilẹyin bi ibi-afẹde kan, ati pe iṣelọpọ Gẹẹsi yoo ṣee lo.',
+  'canvas.toolbar.translateLabelFallbackEnInfo': 'Ede atọwọdọwọ lọwọlọwọ ko ni atilẹyin bi ibi-afẹde kan, ati pe iṣelọpọ Gẹẹsi yoo ṣee lo.',
   'canvas.toolbar.translateLabelFailed': 'Itumọ kuna, jọwọ gbiyanju lẹẹkansi nigbamii',
   'canvas.toolbar.translateLabelDone': 'Itumọ ti pari',
   'canvas.toolbar.moreAppVirtualKeyboard': 'foju keyboard',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc':
-    'English on-iboju keyboard; fun Kannada ati awọn ede miiran, jọwọ lo ọna igbewọle eto',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'English on-iboju keyboard; fun Kannada ati awọn ede miiran, jọwọ lo ọna igbewọle eto',
   'canvas.toolbar.virtualKeyboardClose': 'Pa keyboard pa',
-  'canvas.toolbar.virtualKeyboardFocusHint':
-    'Yiyan ipade kan ati titẹ sii taara yoo ko akoonu atilẹba kuro; o tun le tẹ aami lẹẹmeji lati tẹ ṣiṣatunṣe.',
+  'canvas.toolbar.virtualKeyboardFocusHint': 'Yiyan ipade kan ati titẹ sii taara yoo ko akoonu atilẹba kuro; o tun le tẹ aami lẹẹmeji lati tẹ ṣiṣatunṣe.',
   'canvas.toolbar.virtualKeyboardIme': 'Ọna igbewọle eto',
-  'canvas.toolbar.virtualKeyboardImeHint':
-    'Jọwọ lo bọtini itẹwe ti ara tabi bọtini itẹwe eto lati tẹ sii. Ferese oludije ti pese nipasẹ ọna titẹ sii eto.',
+  'canvas.toolbar.virtualKeyboardImeHint': 'Jọwọ lo bọtini itẹwe ti ara tabi bọtini itẹwe eto lati tẹ sii. Ferese oludije ti pese nipasẹ ọna titẹ sii eto.',
   'canvas.toolbar.snapshotSaveFirst': 'Jọwọ ṣafipamọ aami naa lakọkọ lẹhinna ya aworan kan',
   'canvas.toolbar.snapshotTaken': 'Aworan {n} ti o fipamọ',
   'canvas.toolbar.snapshotFailed': 'Fifipamọ aworan aworan kuna, jọwọ gbiyanju lẹẹkansi',
-  'canvas.toolbar.snapshotTooLarge':
-    'Aworan aworan ti tobi ju (o pọju {max} KB). Jọwọ jẹ ki akoonu aworan jẹ ki o tun gbiyanju lẹẹkansi.',
-  'canvas.toolbar.snapshotRateLimited':
-    'Isẹ-fifọ naa jẹ loorekoore, jọwọ gbiyanju lẹẹkansi nigbamii.',
-  'canvas.toolbar.snapshotDiagramNotFound':
-    'Ko si aami ri. Jọwọ sọ oju-iwe naa sọ tabi ṣii lati ile-ikawe naa.',
-  'canvas.library.diagramNotFound':
-    'Aami ko ri, o le ti paarẹ. Jọwọ ṣii awọn maapu miiran lati ibi aworan aworan.',
-  'canvas.library.saveBeforeSwitchFailed':
-    'Maapu lọwọlọwọ ko le wa ni fipamọ ṣaaju iyipada, jọwọ duro si ibi ki o tun gbiyanju lẹẹkansi.',
+  'canvas.toolbar.snapshotTooLarge': 'Aworan aworan ti tobi ju (o pọju {max} KB). Jọwọ jẹ ki akoonu aworan jẹ ki o tun gbiyanju lẹẹkansi.',
+  'canvas.toolbar.snapshotRateLimited': 'Isẹ-fifọ naa jẹ loorekoore, jọwọ gbiyanju lẹẹkansi nigbamii.',
+  'canvas.toolbar.snapshotDiagramNotFound': 'Ko si aami ri. Jọwọ sọ oju-iwe naa sọ tabi ṣii lati ile-ikawe naa.',
+  'canvas.library.diagramNotFound': 'Aami ko ri, o le ti paarẹ. Jọwọ ṣii awọn maapu miiran lati ibi aworan aworan.',
+  'canvas.library.saveBeforeSwitchFailed': 'Maapu lọwọlọwọ ko le wa ni fipamọ ṣaaju iyipada, jọwọ duro si ibi ki o tun gbiyanju lẹẹkansi.',
   'canvas.toolbar.snapshotConflict': 'Ko le fi aworan pamọ (fitagbara). Jọwọ gbiyanju lẹẹkansi.',
   'canvas.toolbar.newAssociation': 'Ẹgbẹ tuntun',
   'canvas.toolbar.newAttribute': 'titun-ini',
@@ -717,27 +705,19 @@ export default {
   'canvas.toolbar.delete': 'parẹ',
   'canvas.toolbar.saveShortcut': 'Konturolu + S',
   'canvas.toolbar.selectBranchOrChild': 'Jọwọ yan ẹka kan tabi subnode ni akọkọ',
-  'canvas.toolbar.selectCategoryOrLeafDelete':
-    'Jọwọ yan ẹka kan tabi apa ohun kan (awọn apa koko ko le paarẹ)',
-  'canvas.toolbar.selectCauseOrEffectForAdd':
-    'Jọwọ yan idi tabi abajade abajade ni akọkọ (maṣe yan iṣẹlẹ aarin), lẹhinna tẹ Tẹ lati ṣafikun ni iwe kanna',
-  'canvas.toolbar.selectTreeBranchForChild':
-    'Jọwọ yan ẹka kan tabi titẹ sii labẹ ẹka kan lati ṣafikun awọn ohun-ipin, tabi yan koko kan lati ṣafikun ẹka tuntun kan',
+  'canvas.toolbar.selectCategoryOrLeafDelete': 'Jọwọ yan ẹka kan tabi apa ohun kan (awọn apa koko ko le paarẹ)',
+  'canvas.toolbar.selectCauseOrEffectForAdd': 'Jọwọ yan idi tabi abajade abajade ni akọkọ (maṣe yan iṣẹlẹ aarin), lẹhinna tẹ Tẹ lati ṣafikun ni iwe kanna',
+  'canvas.toolbar.selectTreeBranchForChild': 'Jọwọ yan ẹka kan tabi titẹ sii labẹ ẹka kan lati ṣafikun awọn ohun-ipin, tabi yan koko kan lati ṣafikun ẹka tuntun kan',
   'canvas.toolbar.selectNodesFirst': 'Jọwọ yan ipade naa ki o ṣiṣẹ',
   'canvas.toolbar.nodeStyleFollow': 'tẹle ipade',
-  'canvas.toolbar.nodeStyleFollowHint':
-    'Nigbati o ba wa ni titan, ọpa ara ipade tẹle apa ti o yan; nigbati o ba wa ni pipa, o ti wa ni pamọ.',
+  'canvas.toolbar.nodeStyleFollowHint': 'Nigbati o ba wa ni titan, ọpa ara ipade tẹle apa ti o yan; nigbati o ba wa ni pipa, o ti wa ni pamọ.',
   'canvas.toolbar.selectNodesToDelete': 'Jọwọ yan ipade lati parẹ lakọkọ',
-  'canvas.toolbar.selectPartForSubpart':
-    'Jọwọ kọkọ yan oju ipade ti o fẹ ṣafikun apakan-apakan kan si',
+  'canvas.toolbar.selectPartForSubpart': 'Jọwọ kọkọ yan oju ipade ti o fẹ ṣafikun apakan-apakan kan si',
   'canvas.toolbar.selectNodeForNextLevel': 'Please select a node to add the next level to',
-  'canvas.toolbar.selectPartThenEnter':
-    'Jọwọ yan diẹ ninu awọn apa ko si tẹ Tẹ sii lati fi awọn ipin-ipin kun',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
-    'Jọwọ yan ibajọra tabi ipade iyatọ (awọn apa koko ko le paarẹ)',
+  'canvas.toolbar.selectPartThenEnter': 'Jọwọ yan diẹ ninu awọn apa ko si tẹ Tẹ sii lati fi awọn ipin-ipin kun',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'Jọwọ yan ibajọra tabi ipade iyatọ (awọn apa koko ko le paarẹ)',
   'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'Jọwọ yan ibajọra tabi ipade iyatọ akọkọ',
-  'canvas.toolbar.selectStepForSubstep':
-    'Jọwọ kọkọ yan apa igbesẹ ti o fẹ lati ṣafikun awọn igbesẹ',
+  'canvas.toolbar.selectStepForSubstep': 'Jọwọ kọkọ yan apa igbesẹ ti o fẹ lati ṣafikun awọn igbesẹ',
   'canvas.toolbar.similarityWithIndex': 'Awọn ibajọra {n}',
   'canvas.toolbar.stepAdded': 'Igbese kun',
   'canvas.toolbar.styleApplied': 'Aṣa lo',
@@ -813,10 +793,8 @@ export default {
   'canvas.topBar.snapshotRecallCancelBtn': 'Fagilee',
   'canvas.topBar.snapshotRecallHistory': 'Aworan {n} ṣaaju mimu-pada sipo',
   'canvas.topBar.snapshotRecallFailed': 'Ipadabọ fọtoyiya kuna, jọwọ gbiyanju lẹẹkansi',
-  'canvas.topBar.snapshotRecallNoDiagram':
-    'Jọwọ ṣafipamọ aami naa si ibi-iṣafihan akọkọ ati lẹhinna mu fọtoyiya pada.',
-  'canvas.topBar.snapshotRecallNoType':
-    'Iru aami ko ti šetan sibẹsibẹ, jọwọ gbiyanju lẹẹkansi nigbamii.',
+  'canvas.topBar.snapshotRecallNoDiagram': 'Jọwọ ṣafipamọ aami naa si ibi-iṣafihan akọkọ ati lẹhinna mu fọtoyiya pada.',
+  'canvas.topBar.snapshotRecallNoType': 'Iru aami ko ti šetan sibẹsibẹ, jọwọ gbiyanju lẹẹkansi nigbamii.',
   'canvas.topBar.snapshotDeleted': 'Aworan ti paarẹ {n}',
   'canvas.topBar.snapshotDeleteFailed': 'Kuna lati pa aworan-aye rẹ rẹ, jọwọ gbiyanju lẹẹkansi',
   'canvas.topBar.snapshotBadgeTooltip': 'Tẹ lati mu pada aworan {n} · Konturolu + tẹ lati parẹ',
@@ -873,8 +851,7 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'ẹka',
   'canvas.mindMapSlideOverlay.region': 'Ifaworanhan iṣakoso',
   'canvas.mindMapSlideOverlay.progress': 'Ilọsiwaju ifaworanhan, tẹ lati fo',
-  'canvas.mindMapSlideOverlay.shortcuts':
-    'Tẹ kanfasi naa tabi tẹ Space/→ Oju-iwe to nbọ · ← Oju-iwe ti tẹlẹ · Ile/Ile Ipari/Oju-iwe Ipari · Esc lati jade kuro ni agbelera naa',
+  'canvas.mindMapSlideOverlay.shortcuts': 'Tẹ kanfasi naa tabi tẹ Space/→ Oju-iwe to nbọ · ← Oju-iwe ti tẹlẹ · Ile/Ile Ipari/Oju-iwe Ipari · Esc lati jade kuro ni agbelera naa',
   'canvas.mindMapSlideOverlay.exit': 'Jade agbelera',
   'canvas.mindMapSlideOverlay.collapse': 'Kọlu ọpa iṣakoso',
   'canvas.mindMapSlideOverlay.expand': 'Faagun ọpa iṣakoso',
@@ -886,20 +863,15 @@ export default {
   'canvasPage.collaborationFooter': 'Ifowosowopo lori ayelujara',
   'canvasPage.collaborationFooterOwner': 'Ifowosowopo lori ayelujara fun {username}',
   'canvasPage.collaborationFooterOwnerDiagram': '"{diagramTitle}" aami amuṣiṣẹpọ fun {username}',
-  'canvasPage.collaborationFooterNetworkDiagramTitle':
-    '「{diagramTitle}」Ifowosowopo lori ayelujara',
-  'canvasPage.collaborationFooterSchool':
-    'Ifowosowopo lori-ogba wa ni ilọsiwaju — awọn ẹlẹgbẹ le darapọ mọ lati atokọ ibaraẹnisọrọ naa.',
-  'canvasPage.collaborationFooterSchoolDiagram':
-    'Ifowosowopo ogba "{diagramTitle}" ti nlọ lọwọ - awọn ẹlẹgbẹ le darapọ mọ lati akojọ ibaraẹnisọrọ naa.',
-  'canvasPage.collabRoomIdleEnding':
-    'Ifowosowopo aami yoo pari laifọwọyi lẹhin ti o wa laišišẹ fun bii iṣẹju {seconds} - awọn aami atunṣe le jẹ idaduro',
+  'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」Ifowosowopo lori ayelujara',
+  'canvasPage.collaborationFooterSchool': 'Ifowosowopo lori-ogba wa ni ilọsiwaju — awọn ẹlẹgbẹ le darapọ mọ lati atokọ ibaraẹnisọrọ naa.',
+  'canvasPage.collaborationFooterSchoolDiagram': 'Ifowosowopo ogba "{diagramTitle}" ti nlọ lọwọ - awọn ẹlẹgbẹ le darapọ mọ lati akojọ ibaraẹnisọrọ naa.',
+  'canvasPage.collabRoomIdleEnding': 'Ifowosowopo aami yoo pari laifọwọyi lẹhin ti o wa laišišẹ fun bii iṣẹju {seconds} - awọn aami atunṣe le jẹ idaduro',
   'conceptMap.focus.noResult': 'Ko si esi',
   'conceptMap.focus.validationRequestFailed': 'Ìbéèrè ìmúdájú kùnà',
   'diagram.aiGenerating': 'AI...',
   'diagram.alternativeDimensions.braceTitle': 'Awọn iwọn miiran ti o ṣeeṣe ti koko yii:',
-  'diagram.alternativeDimensions.bridgeAnalogiesTitle':
-    'Awọn afiwe miiran ti o ṣeeṣe fun koko yii:',
+  'diagram.alternativeDimensions.bridgeAnalogiesTitle': 'Awọn afiwe miiran ti o ṣeeṣe fun koko yii:',
   'diagram.alternativeDimensions.treeMapTitle': 'Awọn iwọn isọdi miiran ti o ṣeeṣe fun koko yii:',
   'diagram.bridgeMap.alternativesEmpty': '[Awọn ibatan miiran yoo han nibi]',
   'diagram.conceptMap.focusQuestionPrefix': 'Awọn ibeere idojukọ:',
@@ -950,46 +922,31 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'Pa ọpa irinṣẹ',
   'canvas.mindMapSideToolbar.outline': 'logalomomoise ìla',
   'canvas.mindMapSideToolbar.waterfall': 'AI ọpọlọ',
-  'canvas.mindMapWaterfall.panelHint':
-    'Yan ipade lati ṣe ipilẹṣẹ awọn imọran ẹka ki o fa wọn si kanfasi lati fi sii.',
-  'canvas.mindMapWaterfall.emptyHint':
-    'Ko si awọn didaba sibẹsibẹ, jọwọ yan oju ipade lori kanfasi ni akọkọ tabi tẹ lati tunse.',
-  'canvas.mindMapWaterfall.dragHint':
-    'Tẹ olona-yan ki o si fa si ipade maapu lati fi sii; fa si aaye òfo lati fi kun bi ẹka ipele akọkọ.',
+  'canvas.mindMapWaterfall.panelHint': 'Yan ipade lati ṣe ipilẹṣẹ awọn imọran ẹka ki o fa wọn si kanfasi lati fi sii.',
+  'canvas.mindMapWaterfall.emptyHint': 'Ko si awọn didaba sibẹsibẹ, jọwọ yan oju ipade lori kanfasi ni akọkọ tabi tẹ lati tunse.',
+  'canvas.mindMapWaterfall.dragHint': 'Tẹ olona-yan ki o si fa si ipade maapu lati fi sii; fa si aaye òfo lati fi kun bi ẹka ipele akọkọ.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'Fa ni apa lati AI brainstorming',
-  'canvas.mindMapOneSentence.intro':
-    'Tẹ koko-ọrọ sii, tabi ṣapejuwe awọn ibeere igbekalẹ gẹgẹbi nọmba awọn ẹka, awọn iwọn ipin, awọn igbesẹ, ati bẹbẹ lọ.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder':
-    'Fun apẹẹrẹ: Eto irin-ajo ọjọ mẹta ti Ilu Beijing, awọn ẹka mẹrin: aṣọ, ounjẹ, ibugbe ati gbigbe',
+  'canvas.mindMapOneSentence.intro': 'Tẹ koko-ọrọ sii, tabi ṣapejuwe awọn ibeere igbekalẹ gẹgẹbi nọmba awọn ẹka, awọn iwọn ipin, awọn igbesẹ, ati bẹbẹ lọ.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder': 'Fun apẹẹrẹ: Eto irin-ajo ọjọ mẹta ti Ilu Beijing, awọn ẹka mẹrin: aṣọ, ounjẹ, ibugbe ati gbigbe',
   'canvas.mindMapOneSentence.examplesTitle': 'Niyanju awokose',
   'canvas.mindMapOneSentence.generateButton': 'Bẹrẹ ipilẹṣẹ',
-  'canvas.mindMapOneSentence.example1':
-    'Eto irin-ajo ọjọ mẹta ti Beijing, awọn ẹka mẹrin: aṣọ, ounjẹ, ibugbe ati gbigbe',
-  'canvas.mindMapOneSentence.example2':
-    'Lo SWOT lati ṣe itupalẹ “ifilọlẹ ọja tuntun”: awọn agbara, ailagbara, awọn anfani, awọn irokeke',
-  'canvas.mindMapOneSentence.example3':
-    'Kilasi Imọ ile-iwe alakọbẹrẹ "Awọn iyipada Omi Mẹta ti Ipinle", ede ti o rọrun, ko ju awọn ọrọ 6 lọ fun ipele kan',
+  'canvas.mindMapOneSentence.example1': 'Eto irin-ajo ọjọ mẹta ti Beijing, awọn ẹka mẹrin: aṣọ, ounjẹ, ibugbe ati gbigbe',
+  'canvas.mindMapOneSentence.example2': 'Lo SWOT lati ṣe itupalẹ “ifilọlẹ ọja tuntun”: awọn agbara, ailagbara, awọn anfani, awọn irokeke',
+  'canvas.mindMapOneSentence.example3': 'Kilasi Imọ ile-iwe alakọbẹrẹ "Awọn iyipada Omi Mẹta ti Ipinle", ede ti o rọrun, ko ju awọn ọrọ 6 lọ fun ipele kan',
   'canvas.mindMapOneSentence.suggestion.add_node': 'Ṣafikun ẹka Kannada kan',
-  'canvas.mindMapOneSentence.suggestion.update_node':
-    'Yi iyipada ohun mimu pada si itupalẹ ohun mimu',
+  'canvas.mindMapOneSentence.suggestion.update_node': 'Yi iyipada ohun mimu pada si itupalẹ ohun mimu',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'Yi 2.1 pada si tii alawọ ewe',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint':
-    'Lẹhin ṣiṣiṣẹ nọmba naa, o le sọ "Yipada 2.1 si..." "Yipada keji si..."',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'Lẹhin ṣiṣiṣẹ nọmba naa, o le sọ "Yipada 2.1 si..." "Yipada keji si..."',
   'canvas.mindMapOneSentence.suggestion.update_center': 'Akori ti yipada si tii',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'Pa ẹka onínọmbà ohun mimu kuro',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'Pari ẹka ti China',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'Ran mi lọwọ lati pari maapu naa',
-  'canvas.mindMapOneSentence.suggestion.set_content_level':
-    'Yi akoonu ọjọgbọn pada si gbogbogbo, ile-iwe alakọbẹrẹ, ile-iwe giga junior, ile-iwe giga, kọlẹji, agba tabi alamọja',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
-    'Akoonu ọjọgbọn yipada si {level}',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
-    'Ipele keje ni ibamu pẹlu "Akoonu Ọjọgbọn" ni isalẹ',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
-    'Mu awọn nọmba ṣiṣẹ, Kannada, awọn iyika, awọn lẹta tabi awọn nọmba ipin',
+  'canvas.mindMapOneSentence.suggestion.set_content_level': 'Yi akoonu ọjọgbọn pada si gbogbogbo, ile-iwe alakọbẹrẹ, ile-iwe giga junior, ile-iwe giga, kọlẹji, agba tabi alamọja',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'Akoonu ọjọgbọn yipada si {level}',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'Ipele keje ni ibamu pẹlu "Akoonu Ọjọgbọn" ni isalẹ',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'Mu awọn nọmba ṣiṣẹ, Kannada, awọn iyika, awọn lẹta tabi awọn nọmba ipin',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'Mu nọmba {style} ṣiṣẹ',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
-    'O le sọ "ṣiṣẹ nọmba oni nọmba" "ṣiṣẹ nọmba Kannada"',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'O le sọ "ṣiṣẹ nọmba oni nọmba" "ṣiṣẹ nọmba Kannada"',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'nọmba',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'Kannada',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'iyika',
@@ -999,100 +956,65 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'Nọmba farasin',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'Ṣe alaye ẹka ti Ilu China yii',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'Ṣe afihan ipade yii',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
-    'O le sọ "Ṣalaye China" ati "Ṣafihan ipade yii"; lẹhin yiyan ipade, o tun le sọ "Ṣafihan eyi".',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'O le sọ "Ṣalaye China" ati "Ṣafihan ipade yii"; lẹhin yiyan ipade, o tun le sọ "Ṣafihan eyi".',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Node isẹ Itọsọna',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'Kolu itọnisọna isẹ ti ipade',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'nipa orukọ',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.thisNode': 'yi ipade',
-  'canvas.mindMapOneSentence.inputPlaceholder':
-    'Ṣe apejuwe koko-ọrọ naa tabi yi ibeere naa pada...',
+  'canvas.mindMapOneSentence.inputPlaceholder': 'Ṣe apejuwe koko-ọrọ naa tabi yi ibeere naa pada...',
   'canvas.mindMapOneSentence.listeningPlaceholder': 'Nfeti…',
   'canvas.mindMapOneSentence.sendButton': 'firanṣẹ',
   'canvas.mindMapOneSentence.micButton': 'Iṣagbewọle ohun',
   'canvas.mindMapOneSentence.photoButton': 'Po si awọn aworan',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 Awọn fọto',
-  'canvas.mindMapOneSentence.photoNeedsDiagram':
-    'Jọwọ ṣafipamọ aami naa si ibi-iṣafihan ṣaaju ikojọpọ aworan naa.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram': 'Jọwọ ṣafipamọ aami naa si ibi-iṣafihan ṣaaju ikojọpọ aworan naa.',
   'canvas.mindMapOneSentence.photoInvalidType': 'Jọwọ yan aworan JPG, PNG tabi oju opo wẹẹbu kan.',
   'canvas.mindMapOneSentence.photoTooLarge': 'Aworan ti tobi ju, o pọju 10MB.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'okan map',
-  'canvas.mindMapOneSentence.photoHanddrawnReply':
-    'Maapu ọkan ti a fi ọwọ ṣe "{topic}" ṣe awari. Atunkọ si kanfasi, tito ilana igbekalẹ ti a fipamọ si akopọ iwe.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
-    'Maapu ọkan ti a fi ọwọ ṣe "{topic}" ṣe awari. Atunkọ ni kanfasi abinibi, itọka igbekalẹ ti a fipamọ si akopọ iwe. Amuṣiṣẹpọ gallery ko ti pari, jọwọ fipamọ tabi gbiyanju lẹẹkansi.',
-  'canvas.mindMapOneSentence.photoOcrReply':
-    'Ọrọ aworan ti a mọ:\n{excerpt}\n\nỌrọ kikun ti wa ni ipamọ ninu akopọ iwe.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply': 'Maapu ọkan ti a fi ọwọ ṣe "{topic}" ṣe awari. Atunkọ si kanfasi, tito ilana igbekalẹ ti a fipamọ si akopọ iwe.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'Maapu ọkan ti a fi ọwọ ṣe "{topic}" ṣe awari. Atunkọ ni kanfasi abinibi, itọka igbekalẹ ti a fipamọ si akopọ iwe. Amuṣiṣẹpọ gallery ko ti pari, jọwọ fipamọ tabi gbiyanju lẹẹkansi.',
+  'canvas.mindMapOneSentence.photoOcrReply': 'Ọrọ aworan ti a mọ:\n{excerpt}\n\nỌrọ kikun ti wa ni ipamọ ninu akopọ iwe.',
   'canvas.mindMapOneSentence.photoFailed': 'Aworan ko le ṣe ilọsiwaju.',
-  'canvas.mindMapOneSentence.micDenied':
-    'Gbohungbohun ko si, jọwọ ṣayẹwo awọn igbanilaaye ẹrọ aṣawakiri',
+  'canvas.mindMapOneSentence.micDenied': 'Gbohungbohun ko si, jọwọ ṣayẹwo awọn igbanilaaye ẹrọ aṣawakiri',
   'canvas.mindMapOneSentence.ttsToggle': 'Ka yipada ni ariwo',
-  'canvas.mindMapOneSentence.kittyWelcome':
-    'Pẹlẹ o, sọ fun mi kini aworan atọka ọkan ti o fẹ ya, tabi jẹ ki n ran ọ lọwọ lati yi pada nigbamii.',
+  'canvas.mindMapOneSentence.kittyWelcome': 'Pẹlẹ o, sọ fun mi kini aworan atọka ọkan ti o fẹ ya, tabi jẹ ki n ran ọ lọwọ lati yi pada nigbamii.',
   'canvas.mindMapOneSentence.switchDiagramType': 'O dara, yi pada si {type}…',
   'canvas.mindMapOneSentence.kittyGenerating': 'O dara, maapu ti n ṣẹda...',
-  'canvas.mindMapOneSentence.kittyGenerateDone':
-    'Maapu ti ni ipilẹṣẹ. Tẹsiwaju titẹ lati yipada ẹka tabi ipade.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed':
-    'Iyatọ maapu kuna, jọwọ gbiyanju lẹẹkansi tabi ṣatunṣe apejuwe naa.',
-  'canvas.mindMapOneSentence.kittyEditFailed':
-    'Ko le pari iyipada, jọwọ gbiyanju lẹẹkansi pẹlu ọrọ miiran.',
-  'canvas.mindMapOneSentence.kittyEditStale':
-    'Iyipada yii ko ni ipa lori kanfasi (o le ti pari tabi ko si iyipada), jọwọ gbiyanju lẹẹkansi.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
-    'Kanfasi kuna lati jẹrisi iyipada yii ati pe maapu naa ti wa bi o ti ri.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed':
-    'Faili agbegbe ti jẹ atunṣe, ṣugbọn amuṣiṣẹpọ kuna. Jọwọ gbiyanju lẹẹkansi nigbamii.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed':
-    'Amuṣiṣẹpọ kanfasi kuna, jọwọ gbiyanju lẹẹkansi nigbamii.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
-    'Amuṣiṣẹpọ kanfasi kuna ({detail}), jọwọ gbiyanju lẹẹkansi nigbamii.',
-  'canvas.mindMapOneSentence.kittyEditBusy':
-    'Maapu naa n ṣe ipilẹṣẹ, jọwọ duro titi yoo fi pari ṣaaju ṣiṣe awọn ayipada.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued':
-    'Awọn abajade ti {models} ṣi wa ni ipilẹṣẹ, ati pe ibeere rẹ yoo jẹ ṣiṣe laifọwọyi lẹhin ipari.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
-    'Awọn abajade ti awọn awoṣe miiran tun wa ni ipilẹṣẹ, ati pe ibeere rẹ yoo ṣiṣẹ laifọwọyi lẹhin ipari.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming':
-    'Awọn awoṣe miiran ti pari ati pe wọn tẹsiwaju lati ṣiṣẹ ibeere rẹ…',
+  'canvas.mindMapOneSentence.kittyGenerateDone': 'Maapu ti ni ipilẹṣẹ. Tẹsiwaju titẹ lati yipada ẹka tabi ipade.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed': 'Iyatọ maapu kuna, jọwọ gbiyanju lẹẹkansi tabi ṣatunṣe apejuwe naa.',
+  'canvas.mindMapOneSentence.kittyEditFailed': 'Ko le pari iyipada, jọwọ gbiyanju lẹẹkansi pẹlu ọrọ miiran.',
+  'canvas.mindMapOneSentence.kittyEditStale': 'Iyipada yii ko ni ipa lori kanfasi (o le ti pari tabi ko si iyipada), jọwọ gbiyanju lẹẹkansi.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Kanfasi kuna lati jẹrisi iyipada yii ati pe maapu naa ti wa bi o ti ri.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'Faili agbegbe ti jẹ atunṣe, ṣugbọn amuṣiṣẹpọ kuna. Jọwọ gbiyanju lẹẹkansi nigbamii.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Amuṣiṣẹpọ kanfasi kuna, jọwọ gbiyanju lẹẹkansi nigbamii.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'Amuṣiṣẹpọ kanfasi kuna ({detail}), jọwọ gbiyanju lẹẹkansi nigbamii.',
+  'canvas.mindMapOneSentence.kittyEditBusy': 'Maapu naa n ṣe ipilẹṣẹ, jọwọ duro titi yoo fi pari ṣaaju ṣiṣe awọn ayipada.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued': 'Awọn abajade ti {models} ṣi wa ni ipilẹṣẹ, ati pe ibeere rẹ yoo jẹ ṣiṣe laifọwọyi lẹhin ipari.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'Awọn abajade ti awọn awoṣe miiran tun wa ni ipilẹṣẹ, ati pe ibeere rẹ yoo ṣiṣẹ laifọwọyi lẹhin ipari.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'Awọn awoṣe miiran ti pari ati pe wọn tẹsiwaju lati ṣiṣẹ ibeere rẹ…',
   'canvas.mindMapOneSentence.requestQueued': 'Queuing',
   'canvas.mindMapOneSentence.requestFailed': 'Ko pari',
-  'canvas.mindMapOneSentence.kittyEditAccessDenied':
-    'Lọwọlọwọ o ko ni igbanilaaye lati yi maapu yii pada.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision':
-    'Maapu naa ti ni imudojuiwọn ati pe iyipada yii ti pari. Jọwọ sọ iyipada rẹ lẹẹkansi.',
-  'canvas.mindMapOneSentence.kittyEditTimeout':
-    'Iyipada yii ti pẹ ati maapu naa le ma ti ni imudojuiwọn. Jọwọ gbiyanju lẹẹkansi.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner':
-    'Kanfasi ti o ṣee ṣe ko le rii ni akoko yii. Jọwọ jẹrisi pe kanfasi wa ni sisi ki o tun gbiyanju lẹẹkansi.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed':
-    'Ma binu, ipade ko le fi kun. Jọwọ jẹrisi orukọ naa ki o tun gbiyanju lẹẹkansi.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
-    'Ma binu, ipade ko le ṣe atunṣe. Jọwọ jẹrisi orukọ naa ki o tun gbiyanju lẹẹkansi.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed':
-    'Ma binu, koko naa ko le ṣe imudojuiwọn. Jọwọ gbiyanju lẹẹkansi.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
-    'Ma binu, ipade naa ko le paarẹ. Jọwọ jẹrisi orukọ naa ki o tun gbiyanju lẹẹkansi.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
-    'Ma binu, ko si adaṣe-ipari fun ẹka yii. O le sọ "laifọwọyi" lẹẹkansi.',
+  'canvas.mindMapOneSentence.kittyEditAccessDenied': 'Lọwọlọwọ o ko ni igbanilaaye lati yi maapu yii pada.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'Maapu naa ti ni imudojuiwọn ati pe iyipada yii ti pari. Jọwọ sọ iyipada rẹ lẹẹkansi.',
+  'canvas.mindMapOneSentence.kittyEditTimeout': 'Iyipada yii ti pẹ ati maapu naa le ma ti ni imudojuiwọn. Jọwọ gbiyanju lẹẹkansi.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner': 'Kanfasi ti o ṣee ṣe ko le rii ni akoko yii. Jọwọ jẹrisi pe kanfasi wa ni sisi ki o tun gbiyanju lẹẹkansi.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed': 'Ma binu, ipade ko le fi kun. Jọwọ jẹrisi orukọ naa ki o tun gbiyanju lẹẹkansi.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'Ma binu, ipade ko le ṣe atunṣe. Jọwọ jẹrisi orukọ naa ki o tun gbiyanju lẹẹkansi.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'Ma binu, koko naa ko le ṣe imudojuiwọn. Jọwọ gbiyanju lẹẹkansi.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'Ma binu, ipade naa ko le paarẹ. Jọwọ jẹrisi orukọ naa ki o tun gbiyanju lẹẹkansi.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'Ma binu, ko si adaṣe-ipari fun ẹka yii. O le sọ "laifọwọyi" lẹẹkansi.',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'Ẹka yii ti pari.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'Awọn ẹka wọnyi ti pari.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
-    'Diẹ ninu awọn ẹka ti pari, nigba ti awọn miiran ko. O le sọ "laifọwọyi" lẹẹkansi.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'Diẹ ninu awọn ẹka ti pari, nigba ti awọn miiran ko. O le sọ "laifọwọyi" lẹẹkansi.',
   'canvas.mindMapOneSentence.kittyWorking': 'O dara, ṣiṣe...',
-  'canvas.mindMapOneSentence.kittyUnavailable':
-    'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
-  'canvas.mindMapOneSentence.kittyConnectFailed':
-    'Ko le sopọ si kanfasi Kitty ni akoko. Jọwọ jẹrisi pe maapu naa wa ni sisi lori kọnputa ki o tun gbiyanju lẹẹkansi.',
+  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
+  'canvas.mindMapOneSentence.kittyConnectFailed': 'Ko le sopọ si kanfasi Kitty ni akoko. Jọwọ jẹrisi pe maapu naa wa ni sisi lori kọnputa ki o tun gbiyanju lẹẹkansi.',
   'canvas.mindMapOneSentence.clarifyChoices': 'Jọwọ yan ọkan',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
-    'Foonu alagbeka Kitty ti ṣawari ati pe o n sopọ mọ aworan yii. Jọwọ tẹ mọlẹ lati sọrọ tabi tẹ lori foonu alagbeka rẹ. Titẹ lori kọnputa ti da duro.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint':
-    'Kitty ṣi maapu miiran lori foonu alagbeka rẹ. Jọwọ muuṣiṣẹpọ lori foonu rẹ, tabi ṣii maapu naa nibi.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Foonu alagbeka Kitty ti ṣawari ati pe o n sopọ mọ aworan yii. Jọwọ tẹ mọlẹ lati sọrọ tabi tẹ lori foonu alagbeka rẹ. Titẹ lori kọnputa ti da duro.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Kitty ṣi maapu miiran lori foonu alagbeka rẹ. Jọwọ muuṣiṣẹpọ lori foonu rẹ, tabi ṣii maapu naa nibi.',
   'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'Jọwọ tẹ Kitty lori foonu rẹ…',
   'canvas.mindMapNodeExplain.titleFallback': 'Node alaye',
-  'canvas.mindMapNodeExplain.requestFailed':
-    'Ko le ṣe alaye ni akoko, jọwọ gbiyanju lẹẹkansi nigbamii.',
+  'canvas.mindMapNodeExplain.requestFailed': 'Ko le ṣe alaye ni akoko, jọwọ gbiyanju lẹẹkansi nigbamii.',
   'canvas.mindMapNodeExplain.thinking': 'Ni ero',
   'canvas.mindMapNodeExplain.thinkingDone': 'Ti pari ero',
   'canvas.mindMapNodeExplain.pageStats': 'Ti ri awọn oju-iwe {found}, ka awọn oju-iwe {fetched}',
@@ -1109,22 +1031,17 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'Itan iwiregbe',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'Gbigbe faili',
   'canvas.mindMapDocumentSummary.tabPaste': 'Lilọ ọrọ',
-  'canvas.mindMapDocumentSummary.pasteHintLite':
-    'Lẹẹmọ sinu awọn iwe, awọn akọsilẹ tabi awọn iṣẹju ipade ati pe a yoo ṣe atunṣe eto ati ṣe agbekalẹ maapu ọkan kan.',
+  'canvas.mindMapDocumentSummary.pasteHintLite': 'Lẹẹmọ sinu awọn iwe, awọn akọsilẹ tabi awọn iṣẹju ipade ati pe a yoo ṣe atunṣe eto ati ṣe agbekalẹ maapu ọkan kan.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'Itan iwiregbe',
-  'canvas.mindMapDocumentSummary.intro':
-    'Isọsọ awọn aaye mojuto ati ṣiṣẹda awọn maapu ọkan deede diẹ sii',
+  'canvas.mindMapDocumentSummary.intro': 'Isọsọ awọn aaye mojuto ati ṣiṣẹda awọn maapu ọkan deede diẹ sii',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'Tẹ lati gbe faili',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint':
-    'Ṣe atilẹyin PDF, Ọrọ, PPT, Tayo, ọrọ, awọn aworan, ohun; Markdown ti o jade nikan ni o wa ni idaduro',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'Ṣe atilẹyin PDF, Ọrọ, PPT, Tayo, ọrọ, awọn aworan, ohun; Markdown ti o jade nikan ni o wa ni idaduro',
   'canvas.mindMapDocumentSummary.invalidFileType': 'Iru faili yii ko ni atilẹyin',
   'canvas.mindMapDocumentSummary.saveContent': 'Fi akoonu pamọ',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Gba ati fipamọ',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'Akoonu oju opo wẹẹbu jijoko...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite':
-    'Lẹẹmọ ọna asopọ oju-iwe wẹẹbu ti gbogbo eniyan ati pe a yoo gbiyanju gbogbo wa lati ra ọrọ naa ki o fipamọ bi Markdown.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
-    'Sisọ ọna asopọ taara yoo jẹ jijo nipasẹ olupin, ati pe ipo iwọle rẹ ko le ṣee lo. Diẹ ninu awọn oju-iwe ti o nilo wiwọle tabi awọn igbanilaaye le ma ṣe gba ni kikun. Fun aworan oju-iwe wẹẹbu pipe, jọwọ lo itẹsiwaju Chrome.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite': 'Lẹẹmọ ọna asopọ oju-iwe wẹẹbu ti gbogbo eniyan ati pe a yoo gbiyanju gbogbo wa lati ra ọrọ naa ki o fipamọ bi Markdown.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'Sisọ ọna asopọ taara yoo jẹ jijo nipasẹ olupin, ati pe ipo iwọle rẹ ko le ṣee lo. Diẹ ninu awọn oju-iwe ti o nilo wiwọle tabi awọn igbanilaaye le ma ṣe gba ni kikun. Fun aworan oju-iwe wẹẹbu pipe, jọwọ lo itẹsiwaju Chrome.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Ṣe igbasilẹ itẹsiwaju Chrome',
   'canvas.mindMapDocumentSummary.statusExtracting': 'Yiyo jade…',
   'canvas.mindMapDocumentSummary.stageStarting': 'Ni igbaradi…',
@@ -1133,25 +1050,19 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'Ti n ṣe idanimọ ọrọ aworan...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'N ṣe itumọ ohun…',
   'canvas.mindMapDocumentSummary.stageStoring': 'Nfipamọ awọn abajade isediwon…',
-  'canvas.mindMapDocumentSummary.replaceSourceHint':
-    'Ikojọpọ lẹẹkansi yoo rọpo orisun nikan ti aworan yii lọwọlọwọ',
+  'canvas.mindMapDocumentSummary.replaceSourceHint': 'Ikojọpọ lẹẹkansi yoo rọpo orisun nikan ti aworan yii lọwọlọwọ',
   'canvas.mindMapDocumentSummary.fromSource': 'Lati {name}',
   'canvas.mindMapDocumentSummary.deleteSource': 'Yọ orisun kuro',
   'canvas.mindMapDocumentSummary.sourceDeleted': 'Orisun ti paarẹ ati pe o le tun gbejade lẹẹkansi',
   'canvas.mindMapDocumentSummary.extractStarted': 'Yiyọ akoonu...',
   'canvas.mindMapDocumentSummary.extractFailed': 'Ko le jade ọrọ jade lati faili yii',
-  'canvas.mindMapDocumentSummary.sourceBoundHint':
-    'Markdown ti šetan. Awọn maapu ọkan le ṣe ipilẹṣẹ, tabi orisun le paarẹ ati tun gbejade.',
-  'canvas.mindMapDocumentSummary.deleteToRetry':
-    'Jọwọ pa orisun yii rẹ ki o to gbejade, lẹẹmọ, tabi lẹẹmọ ọna asopọ wẹẹbu lẹẹkansi.',
-  'canvas.mindMapDocumentSummary.chatIntroLite':
-    'Ṣe igbasilẹ ohun elo kika faili, tẹ koodu sisọ pọ, ki o firanṣẹ WeChat tabi itan iwiregbe DingTalk si chart yii.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown ti šetan. Awọn maapu ọkan le ṣe ipilẹṣẹ, tabi orisun le paarẹ ati tun gbejade.',
+  'canvas.mindMapDocumentSummary.deleteToRetry': 'Jọwọ pa orisun yii rẹ ki o to gbejade, lẹẹmọ, tabi lẹẹmọ ọna asopọ wẹẹbu lẹẹkansi.',
+  'canvas.mindMapDocumentSummary.chatIntroLite': 'Ṣe igbasilẹ ohun elo kika faili, tẹ koodu sisọ pọ, ki o firanṣẹ WeChat tabi itan iwiregbe DingTalk si chart yii.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'Itan iwiregbe gba',
-  'canvas.mindMapDocumentSummary.chatDoneLite':
-    'Itan iwiregbe ti wa ni ipamọ ati pe o le ṣe ipilẹṣẹ nipasẹ titẹ',
+  'canvas.mindMapDocumentSummary.chatDoneLite': 'Itan iwiregbe ti wa ni ipamọ ati pe o le ṣe ipilẹṣẹ nipasẹ titẹ',
   'canvas.mindMapDocumentSummary.corpusStatus': 'Atọka {completed}/{total} awọn orisun',
-  'canvas.mindMapDocumentSummary.noSources':
-    'Ko si orisun sibẹsibẹ, jọwọ fi sii ni taabu ni isalẹ.',
+  'canvas.mindMapDocumentSummary.noSources': 'Ko si orisun sibẹsibẹ, jọwọ fi sii ni taabu ni isalẹ.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'Ko si database ti a ṣẹda sibẹsibẹ',
   'canvas.mindMapDocumentSummary.addSource': 'fi orisun',
   'canvas.mindMapDocumentSummary.addToCorpus': 'Fi si database',
@@ -1160,99 +1071,72 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Titọka…',
   'canvas.mindMapDocumentSummary.statusFailed': 'kuna',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Aaye imo ko ṣiṣẹ',
-  'canvas.mindMapDocumentSummary.featureDisabledHint':
-    'Awọn akopọ iwe-ipamọ wa nigbati ẹya aaye Imọ ba ṣiṣẹ.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint':
-    'Jọwọ ṣafipamọ aworan apẹrẹ akọkọ lati darapọ mọ package ki o mu igbapada RAG ṣiṣẹ.',
-  'canvas.mindMapDocumentSummary.chatIntro':
-    'Ṣe igbasilẹ ohun elo kika faili, tẹ koodu sisopọ si isalẹ, ki o firanṣẹ WeChat tabi awọn igbasilẹ iwiregbe DingTalk si ibi ipamọ data yii.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint': 'Awọn akopọ iwe-ipamọ wa nigbati ẹya aaye Imọ ba ṣiṣẹ.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint': 'Jọwọ ṣafipamọ aworan apẹrẹ akọkọ lati darapọ mọ package ki o mu igbapada RAG ṣiṣẹ.',
+  'canvas.mindMapDocumentSummary.chatIntro': 'Ṣe igbasilẹ ohun elo kika faili, tẹ koodu sisopọ si isalẹ, ki o firanṣẹ WeChat tabi awọn igbasilẹ iwiregbe DingTalk si ibi ipamọ data yii.',
   'canvas.mindMapDocumentSummary.pairingCode': 'koodu sisopọ',
   'canvas.mindMapDocumentSummary.startPairingCode': 'Gba koodu sisopọ',
   'canvas.mindMapDocumentSummary.pairingExpires': 'Wulo laarin iṣẹju {minutes}',
   'canvas.mindMapDocumentSummary.downloadReader': 'Ṣe igbasilẹ Irinṣẹ Kika Faili (Windows)',
   'canvas.mindMapDocumentSummary.chatWaiting': 'Nduro fun ikojọpọ…',
-  'canvas.mindMapDocumentSummary.chatReceived':
-    'Itan iwiregbe ti gba ati ṣafikun si ibi ipamọ data',
+  'canvas.mindMapDocumentSummary.chatReceived': 'Itan iwiregbe ti gba ati ṣafikun si ibi ipamọ data',
   'canvas.mindMapDocumentSummary.chatIndexing': 'Itan iwiregbe titọka...',
   'canvas.mindMapDocumentSummary.chatDone': 'Itan iwiregbe ti ṣafikun si ibi ipamọ data',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed':
-    'Ikojọpọ tabi titọka kuna, jọwọ sọ koodu sisopọ naa sọ ki o tun gbiyanju lẹẹkansi',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'Ikojọpọ tabi titọka kuna, jọwọ sọ koodu sisopọ naa sọ ki o tun gbiyanju lẹẹkansi',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'Ko le ṣẹda koodu sisopọ',
-  'canvas.mindMapDocumentSummary.chatExpired':
-    'Koodu sisopọ ti pari, jọwọ sọtun lati gba koodu titun kan',
+  'canvas.mindMapDocumentSummary.chatExpired': 'Koodu sisopọ ti pari, jọwọ sọtun lati gba koodu titun kan',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'Sọ koodu sisopọ pọ',
   'canvas.mindMapDocumentSummary.sessionStartFailed': 'Ko le bẹrẹ igba akojọpọ iwe',
-  'canvas.mindMapDocumentSummary.imageTooLarge':
-    'Aworan ti tobi ju, jọwọ gbe faili kan si laarin 10MB',
-  'canvas.mindMapDocumentSummary.generateNoCorpus':
-    'Jọwọ ṣafikun o kere ju orisun kan ni akọkọ, lẹhinna tẹ Ṣẹda',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
-    'Jọwọ gbejade, lẹẹmọ tabi ra akoonu wẹẹbu ni akọkọ, lẹhinna tẹ Ṣẹda',
+  'canvas.mindMapDocumentSummary.imageTooLarge': 'Aworan ti tobi ju, jọwọ gbe faili kan si laarin 10MB',
+  'canvas.mindMapDocumentSummary.generateNoCorpus': 'Jọwọ ṣafikun o kere ju orisun kan ni akọkọ, lẹhinna tẹ Ṣẹda',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'Jọwọ gbejade, lẹẹmọ tabi ra akoonu wẹẹbu ni akọkọ, lẹhinna tẹ Ṣẹda',
   'canvas.mindMapDocumentSummary.collabDisabled': 'Ko wa lakoko ifowosowopo ifiwe',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'A ti ṣafikun orisun naa si ibi ipamọ data',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite':
-    'Awọn akoonu ti wa ni fipamọ, o le tẹ lati se ina kan okan map',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'Awọn akoonu ti wa ni fipamọ, o le tẹ lati se ina kan okan map',
   'canvas.mindMapDocumentSummary.ingestFailed': 'Kuna lati fi orisun kun',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'Awọn iwe aṣẹ agbegbe:',
   'canvas.mindMapDocumentSummary.uploadDocHint': 'Tẹ lati po si Ọrọ tabi awọn iwe aṣẹ PDF',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint':
-    'A yoo ṣe itupalẹ akoonu iwe-ipamọ laifọwọyi ati ṣatunṣe eto naa',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'A yoo ṣe itupalẹ akoonu iwe-ipamọ laifọwọyi ati ṣatunṣe eto naa',
   'canvas.mindMapDocumentSummary.pasteLabel': 'Tabi lẹẹmọ akọsilẹ ọrọ gigun eyikeyi taara:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder':
-    'O le lẹẹmọ awọn ajẹkù aroko larọwọto, awọn akopọ kika, awọn iṣẹju ijiroro iṣẹ, awọn iwe aṣẹ ibeere, ati bẹbẹ lọ nibi. A yoo to awọn jade fun o Layer nipa Layer!',
+  'canvas.mindMapDocumentSummary.pastePlaceholder': 'O le lẹẹmọ awọn ajẹkù aroko larọwọto, awọn akopọ kika, awọn iṣẹju ijiroro iṣẹ, awọn iwe aṣẹ ibeere, ati bẹbẹ lọ nibi. A yoo to awọn jade fun o Layer nipa Layer!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'Ṣe igbasilẹ awọn aworan:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'Tẹ lati po si JPG, awọn aworan PNG',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint':
-    'Awọn maapu ọkan ti a fi ọwọ ṣe yoo jẹ atunṣe laifọwọyi si kanfasi; awọn aworan lasan yoo jade ọrọ.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
-    'Awọn maapu ọkan ti a fi ọwọ ṣe idanimọ ati tun ṣe si kanfasi',
-  'canvas.mindMapDocumentSummary.visionProgressDetecting':
-    'Ti n mọ awọn maapu ọkan ti a fi ọwọ ṣe...',
-  'canvas.mindMapDocumentSummary.imageOcrHint':
-    'Ṣe atilẹyin awọn aworan ti o ni ọrọ ti o ni ọrọ gẹgẹbi awọn sikirinisoti akọsilẹ, awọn fọto awo funfun, ati awọn iwe aṣẹ ti ṣayẹwo.',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'Awọn maapu ọkan ti a fi ọwọ ṣe yoo jẹ atunṣe laifọwọyi si kanfasi; awọn aworan lasan yoo jade ọrọ.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'Awọn maapu ọkan ti a fi ọwọ ṣe idanimọ ati tun ṣe si kanfasi',
+  'canvas.mindMapDocumentSummary.visionProgressDetecting': 'Ti n mọ awọn maapu ọkan ti a fi ọwọ ṣe...',
+  'canvas.mindMapDocumentSummary.imageOcrHint': 'Ṣe atilẹyin awọn aworan ti o ni ọrọ ti o ni ọrọ gẹgẹbi awọn sikirinisoti akọsilẹ, awọn fọto awo funfun, ati awọn iwe aṣẹ ti ṣayẹwo.',
   'canvas.mindMapDocumentSummary.removeImage': 'Yọ aworan kuro',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'Ọna asopọ wẹẹbu:',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
-    'Lẹẹmọ ọna asopọ si nkan, bulọọgi tabi oju-iwe iroyin',
-  'canvas.mindMapDocumentSummary.webLinkHint':
-    'A yoo ra ọrọ ti oju-iwe wẹẹbu ki o si fi kun si ibi ipamọ data fun titọka.',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'Lẹẹmọ ọna asopọ si nkan, bulọọgi tabi oju-iwe iroyin',
+  'canvas.mindMapDocumentSummary.webLinkHint': 'A yoo ra ọrọ ti oju-iwe wẹẹbu ki o si fi kun si ibi ipamọ data fun titọka.',
   'canvas.mindMapDocumentSummary.generateButton': 'Ṣe ina awọn maapu ọkan',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Maapu okan ti ni ipilẹṣẹ',
   'canvas.mindMapDocumentSummary.generateFailed': 'Iran kuna, jọwọ gbiyanju lẹẹkansi nigbamii',
   'canvas.mindMapDocumentSummary.loadFailed': 'Ko le kojọpọ maapu ti ipilẹṣẹ',
   'canvas.mindMapDocumentSummary.emptyDocument': 'Jọwọ po si iwe kan tabi lẹẹ ọrọ',
   'canvas.mindMapDocumentSummary.emptyUrl': 'Jọwọ tẹ ọna asopọ wẹẹbu sii',
-  'canvas.mindMapDocumentSummary.invalidDocType':
-    'Nikan ṣe atilẹyin Ọrọ (.docx) ati awọn faili PDF',
+  'canvas.mindMapDocumentSummary.invalidDocType': 'Nikan ṣe atilẹyin Ọrọ (.docx) ati awọn faili PDF',
   'canvas.mindMapDocumentSummary.invalidImageType': 'Nikan ṣe atilẹyin JPG ati awọn aworan PNG',
-  'canvas.mindMapDocumentSummary.docTooLarge':
-    'Iwe naa ti tobi ju, jọwọ gbe faili kan si laarin 20MB',
-  'canvas.mindMapDocumentSummary.pasteTooLong':
-    'Ọrọ ti o lẹẹmọ kọja opin igbewọle awoṣe (o fẹrẹ to awọn lẹta 900,000), jọwọ kuru ki o tun gbiyanju lẹẹkansi.',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel':
-    'Ọrọ ti a fa jade kọja opin igbewọle awoṣe (bii awọn ohun kikọ 900,000 / awọn ami qwen3.6-flash 991K), jọwọ lo iwe kukuru kan.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel':
-    'Ọrọ ti o jade lati faili yii ti gun ju ko si le fi ranṣẹ si awoṣe. Jọwọ ṣe agbejade iwe kukuru kan (ọrọ ti a yọ jade laarin awọn ohun kikọ 900,000)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared':
-    'Yiyọ ti o fipamọ ti sonu tabi ko si ni amuṣiṣẹpọ pẹlu ibi ipamọ ati pe o ti sọ di mimọ laifọwọyi. Jọwọ tun gbejade tabi lẹẹmọ iwe-ipamọ naa.',
-  'canvas.mindMapDocumentSummary.contentFiltered':
-    'Akoonu naa kuna atunyẹwo aabo, jọwọ ṣe atunṣe ọrọ naa ki o tun gbiyanju lẹẹkansi.',
+  'canvas.mindMapDocumentSummary.docTooLarge': 'Iwe naa ti tobi ju, jọwọ gbe faili kan si laarin 20MB',
+  'canvas.mindMapDocumentSummary.pasteTooLong': 'Ọrọ ti o lẹẹmọ kọja opin igbewọle awoṣe (o fẹrẹ to awọn lẹta 900,000), jọwọ kuru ki o tun gbiyanju lẹẹkansi.',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'Ọrọ ti a fa jade kọja opin igbewọle awoṣe (bii awọn ohun kikọ 900,000 / awọn ami qwen3.6-flash 991K), jọwọ lo iwe kukuru kan.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'Ọrọ ti o jade lati faili yii ti gun ju ko si le fi ranṣẹ si awoṣe. Jọwọ ṣe agbejade iwe kukuru kan (ọrọ ti a yọ jade laarin awọn ohun kikọ 900,000)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared': 'Yiyọ ti o fipamọ ti sonu tabi ko si ni amuṣiṣẹpọ pẹlu ibi ipamọ ati pe o ti sọ di mimọ laifọwọyi. Jọwọ tun gbejade tabi lẹẹmọ iwe-ipamọ naa.',
+  'canvas.mindMapDocumentSummary.contentFiltered': 'Akoonu naa kuna atunyẹwo aabo, jọwọ ṣe atunṣe ọrọ naa ki o tun gbiyanju lẹẹkansi.',
   'canvas.mindMapSideToolbar.learningSheet': 'Hollowed akọmọ aworan atọka',
   'canvas.mobile.learningSheet': 'iwe iwadi',
   'canvas.mobile.learningSheetCustomDesc': 'Tẹ oju ipade lati ṣofo ki o tẹ lẹẹkansi lati mu pada.',
   'canvas.mindMapSideToolbar.oneSentence': 'Iyipada ibaraẹnisọrọ',
   'canvas.mindMapSideToolbar.mindClassroom': 'Lerongba ikowe alabagbepo',
   'canvas.mindClassroom.title': 'Lerongba ikowe alabagbepo',
-  'canvas.mindClassroom.intro':
-    'Ṣe alaye ni ayika maapu naa: O le yan irin-ajo ohun kanfasi tabi alaye ifaworanhan ọwọn meji.',
+  'canvas.mindClassroom.intro': 'Ṣe alaye ni ayika maapu naa: O le yan irin-ajo ohun kanfasi tabi alaye ifaworanhan ọwọn meji.',
   'canvas.mindClassroom.lead': 'Jẹ ki olukọ AI sọrọ si ọ ni ayika maapu ọkan yii',
   'canvas.mindClassroom.mascotBubble': 'gbongan ikowe ero wa nibi!',
   'canvas.mindClassroom.mascotDismiss': 'Tuck si isalẹ',
   'canvas.mindClassroom.audienceLine': 'Olugbo lọwọlọwọ: {level} (lati isalẹ [akoonu Ọjọgbọn])',
   'canvas.mindClassroom.start': 'Bẹrẹ alaye',
   'canvas.mindClassroom.startComingSoon': 'Coming soon — stay tuned',
-  'canvas.mindClassroom.startPreview':
-    'Ti yan "{mastery}" · "{presentation}" · "{tone}" · Olugbo "{audience}". Lẹhin ti o wọle, ti isinyi lati ṣe agbekalẹ awọn akọsilẹ ikẹkọ / awọn ero ikẹkọ; alejo lo agbegbe awọn awoṣe.',
+  'canvas.mindClassroom.startPreview': 'Ti yan "{mastery}" · "{presentation}" · "{tone}" · Olugbo "{audience}". Lẹhin ti o wọle, ti isinyi lati ṣe agbekalẹ awọn akọsilẹ ikẹkọ / awọn ero ikẹkọ; alejo lo agbegbe awọn awoṣe.',
   'canvas.mindClassroom.queue.queued': 'Tẹlẹ darapọ mọ isinyi ikẹkọ…',
   'canvas.mindClassroom.queue.planning': 'Ṣiṣẹda awọn akọsilẹ ikẹkọ / awọn ero ikẹkọ…',
   'canvas.mindClassroom.queue.transcriptBranch': 'Awọn eto kikọ kikọ fun ẹka {name}',
@@ -1261,15 +1145,12 @@ export default {
   'canvas.mindClassroom.queue.generating': 'Ṣiṣẹda agbelera...',
   'canvas.mindClassroom.queue.loadingVoice': 'Nkojọpọ awọn ohun…',
   'canvas.mindClassroom.queue.ready': 'Le bẹrẹ a ọjọgbọn',
-  'canvas.mindClassroom.queue.readyHint':
-    'Awọn akọsilẹ ikẹkọ / awọn ero ikẹkọ ti ṣetan ati pe ikẹkọ le bẹrẹ.',
+  'canvas.mindClassroom.queue.readyHint': 'Awọn akọsilẹ ikẹkọ / awọn ero ikẹkọ ti ṣetan ati pe ikẹkọ le bẹrẹ.',
   'canvas.mindClassroom.queue.failed': 'Ṣe alaye ikuna igbaradi',
   'canvas.mindClassroom.queue.cancel': 'Fagilee isinyi',
   'canvas.mindClassroom.queue.restart': 'Tun awọn eto ẹkọ kọ',
-  'canvas.mindClassroom.queue.restartHint':
-    'Ṣe atunto awọn akọsilẹ ikẹkọ / awọn ero ikẹkọ pẹlu awọn yiyan lọwọlọwọ',
-  'canvas.mindClassroom.queue.guestHint':
-    'Awọn alejo lo awọn awoṣe agbegbe fun awọn alaye; lẹhin ti o wọle, ẹrọ naa ṣe agbekalẹ awọn akọsilẹ ikẹkọ / awọn ero ikẹkọ.',
+  'canvas.mindClassroom.queue.restartHint': 'Ṣe atunto awọn akọsilẹ ikẹkọ / awọn ero ikẹkọ pẹlu awọn yiyan lọwọlọwọ',
+  'canvas.mindClassroom.queue.guestHint': 'Awọn alejo lo awọn awoṣe agbegbe fun awọn alaye; lẹhin ti o wọle, ẹrọ naa ṣe agbekalẹ awọn akọsilẹ ikẹkọ / awọn ero ikẹkọ.',
   'canvas.mindClassroom.queue.loginRequired': 'Jọwọ wọle akọkọ ṣaaju ki o to bẹrẹ alaye.',
   'canvas.mindClassroom.queue.preparing': 'Ngbaradi lati ṣe alaye...',
   'canvas.mindClassroom.settings.masteryTitle': 'Bawo ni Mo ṣe mọ pẹlu aworan yii',
@@ -1278,20 +1159,15 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'Igbaradi ẹkọ ati ẹkọ',
   'canvas.mindClassroom.settings.presentationTitle': 'Bawo ni MO ṣe fẹ ki alaye naa gbekalẹ',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Kanfasi Voice Tour',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
-    'Idojukọ lori alaye ohun lori kanfasi maapu, yan ẹka akọkọ tabi ipade nipasẹ ipade.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'Idojukọ lori alaye ohun lori kanfasi maapu, yan ẹka akọkọ tabi ipade nipasẹ ipade.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'Ifaworanhan alaye',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
-    'AI ṣe agbekalẹ awọn ifaworanhan, pẹlu maapu kan ni apa osi fun lafiwe ati alaye titan oju-iwe ni apa ọtun.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
-    'Labẹ idagbasoke, yoo wa lori ayelujara laipẹ',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'AI ṣe agbekalẹ awọn ifaworanhan, pẹlu maapu kan ni apa osi fun lafiwe ati alaye titan oju-iwe ni apa ọtun.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'Labẹ idagbasoke, yoo wa lori ayelujara laipẹ',
   'canvas.mindClassroom.settings.tourScopeTitle': 'Tour granularity',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'Nipa titunto si eka',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
-    'Awọn ẹka ipele-akọkọ ni a kọ ni igbese nipasẹ igbese ati ariwo naa jẹ iduroṣinṣin diẹ sii.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'Awọn ẹka ipele-akọkọ ni a kọ ni igbese nipasẹ igbese ati ariwo naa jẹ iduroṣinṣin diẹ sii.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'Ipade nipasẹ ipade',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc':
-    'Lọ jinle sinu gbogbo ipade, o dara fun kika to lekoko.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'Lọ jinle sinu gbogbo ipade, o dara fun kika to lekoko.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'Aworan agbelera',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'Gbogbo kikọja',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'blackboard iroyin',
@@ -1309,12 +1185,10 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'lekoko kika',
   'canvas.mindClassroom.settings.tone.examples': 'Awọn apẹẹrẹ ọlọrọ',
   'canvas.mindClassroom.settings.tone.exam_outline': 'Apejuwe ayẹwo',
-  'canvas.mindClassroom.lecture.needDiagram':
-    'Jọwọ ṣẹda maapu ọkan lori kanfasi ṣaaju ki o to bẹrẹ alaye naa.',
+  'canvas.mindClassroom.lecture.needDiagram': 'Jọwọ ṣẹda maapu ọkan lori kanfasi ṣaaju ki o to bẹrẹ alaye naa.',
   'canvas.mindClassroom.lecture.emptySteps': 'Ko si awọn apa lati ṣe alaye ninu maapu lọwọlọwọ.',
   'canvas.mindClassroom.lecture.cancelled': 'Ti fagile isinyi ikẹkọ.',
-  'canvas.mindClassroom.lecture.queueFailed':
-    'Igbaradi ikẹkọ kuna, jọwọ gbiyanju lẹẹkansi nigbamii.',
+  'canvas.mindClassroom.lecture.queueFailed': 'Igbaradi ikẹkọ kuna, jọwọ gbiyanju lẹẹkansi nigbamii.',
   'canvas.mindClassroom.lecture.pause': 'da duro',
   'canvas.mindClassroom.lecture.resume': 'tesiwaju',
   'canvas.mindClassroom.lecture.prev': 'Ti tẹlẹ apakan',
@@ -1323,56 +1197,34 @@ export default {
   'canvas.mindClassroom.lecture.mute': 'Pa kika soke',
   'canvas.mindClassroom.lecture.unmute': 'Bẹrẹ kika soke',
   'canvas.mindClassroom.lecture.script.noBranches': 'Diẹ ninu awọn ojuami',
-  'canvas.mindClassroom.lecture.script.leafNode':
-    'Ko si awọn alaye siwaju sii lori ẹka yii sibẹsibẹ.',
-  'canvas.mindClassroom.lecture.script.overview.classroom':
-    'Kaabo, awọn ọmọ ile-iwe. Loni a nkọ ni ayika "{topic}", ti nkọju si awọn olugbo "{audience}", ati ṣiṣi silẹ ni iyara ti "{mastery}". Gbogbo aworan ni pataki pẹlu: {branches}. Wo aworan gbogbogbo ni akọkọ, lẹhinna to wọn jade ni ẹyọkan.',
-  'canvas.mindClassroom.lecture.script.overview.story':
-    'Ni akọkọ ronu ti "{topic}" gẹgẹbi akọle itan kan. Ti nkọju si "{audience}", a yoo lọ lati gbogbo aworan si awọn alaye: awọn ipin wọnyi wa ninu itan-{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue':
-    'Jẹ ki a wo "{topic}" papọ ni akọkọ. Ti o ba jẹ "{audience}", awọn apakan wo ni iwọ yoo ṣe akiyesi akọkọ? Gbogbo aworan ni aijọju pẹlu: {branches}. A sọkalẹ lọ si ibeere ati dahun ibeere.',
-  'canvas.mindClassroom.lecture.script.overview.socratic':
-    'Maṣe yara lati ṣe akori ipari naa sibẹsibẹ. Ti koju pẹlu "{topic}", kilode ti o ro pe o tọ lati ṣe aworan kan? A tẹle ijinle "{mastery}" ati beere lọwọ awọn ẹka wọnyi: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast':
-    'Yara wo "{topic}" ({audience}). Ẹkọ: {branches}. Nigbamii, de aaye ni ọkọọkan.',
-  'canvas.mindClassroom.lecture.script.overview.close_read':
-    'Šiši kika kika to lekoko: Akori naa jẹ "{topic}". Jọwọ kọkọ kọkọ kọkọ kọkọ kọkọ mọ eto gbogbogbo - {branches} - ati lẹhinna ka ni pẹkipẹki ni ẹka kọọkan. Eto olugbo: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples':
-    'Bẹrẹ pẹlu apẹẹrẹ. Akori "{topic}" ni a le ronu bi iṣẹlẹ ni igbesi aye tabi yara ikawe; Awọn ẹka ti gbogbo aworan dabi awọn oju iṣẹlẹ oriṣiriṣi: {branches}. Olugbo: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline':
-    'Akopọ ti awọn aaye idanwo: "{topic}". Ṣe igbasilẹ awọn aaye akọkọ ni ibamu si ilana-—{branches}. Iṣoro naa wa ni deedee si "{audience}" ati pe ohun orin ni "{mastery}".',
-  'canvas.mindClassroom.lecture.script.branch.classroom':
-    'Ẹka {index}/{total}: Wo "{title}". Paapaa labẹ rẹ: {children}. Jọwọ tọka si ipo ti maapu naa lati loye ipa ti apakan yii ni apapọ.',
-  'canvas.mindClassroom.lecture.script.branch.story':
-    'Itan naa de ori {index} "{title}". Farahan ni ori yii: {children}. Ronu nipa bi wọn ṣe nlọsiwaju igbero gbogbogbo ti aworan naa.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue':
-    'Jẹ ki n beere lọwọ rẹ eyi: Nigbati o ba darukọ "{title}", kini ero rẹ? Aworan naa funni: {children}. Jẹ ki a ṣe afiwe ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic':
-    'Ibeere atẹle: Kilode ti "{title}" nilo lati jẹ ẹka ọtọtọ? Kini ibatan rẹ pẹlu aaye abẹlẹ "{children}"? Jọwọ dahun funrararẹ ni akọkọ, lẹhinna tọka si maapu naa ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.leafNode': 'Ko si awọn alaye siwaju sii lori ẹka yii sibẹsibẹ.',
+  'canvas.mindClassroom.lecture.script.overview.classroom': 'Kaabo, awọn ọmọ ile-iwe. Loni a nkọ ni ayika "{topic}", ti nkọju si awọn olugbo "{audience}", ati ṣiṣi silẹ ni iyara ti "{mastery}". Gbogbo aworan ni pataki pẹlu: {branches}. Wo aworan gbogbogbo ni akọkọ, lẹhinna to wọn jade ni ẹyọkan.',
+  'canvas.mindClassroom.lecture.script.overview.story': 'Ni akọkọ ronu ti "{topic}" gẹgẹbi akọle itan kan. Ti nkọju si "{audience}", a yoo lọ lati gbogbo aworan si awọn alaye: awọn ipin wọnyi wa ninu itan-{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue': 'Jẹ ki a wo "{topic}" papọ ni akọkọ. Ti o ba jẹ "{audience}", awọn apakan wo ni iwọ yoo ṣe akiyesi akọkọ? Gbogbo aworan ni aijọju pẹlu: {branches}. A sọkalẹ lọ si ibeere ati dahun ibeere.',
+  'canvas.mindClassroom.lecture.script.overview.socratic': 'Maṣe yara lati ṣe akori ipari naa sibẹsibẹ. Ti koju pẹlu "{topic}", kilode ti o ro pe o tọ lati ṣe aworan kan? A tẹle ijinle "{mastery}" ati beere lọwọ awọn ẹka wọnyi: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast': 'Yara wo "{topic}" ({audience}). Ẹkọ: {branches}. Nigbamii, de aaye ni ọkọọkan.',
+  'canvas.mindClassroom.lecture.script.overview.close_read': 'Šiši kika kika to lekoko: Akori naa jẹ "{topic}". Jọwọ kọkọ kọkọ kọkọ kọkọ kọkọ mọ eto gbogbogbo - {branches} - ati lẹhinna ka ni pẹkipẹki ni ẹka kọọkan. Eto olugbo: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples': 'Bẹrẹ pẹlu apẹẹrẹ. Akori "{topic}" ni a le ronu bi iṣẹlẹ ni igbesi aye tabi yara ikawe; Awọn ẹka ti gbogbo aworan dabi awọn oju iṣẹlẹ oriṣiriṣi: {branches}. Olugbo: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'Akopọ ti awọn aaye idanwo: "{topic}". Ṣe igbasilẹ awọn aaye akọkọ ni ibamu si ilana-—{branches}. Iṣoro naa wa ni deedee si "{audience}" ati pe ohun orin ni "{mastery}".',
+  'canvas.mindClassroom.lecture.script.branch.classroom': 'Ẹka {index}/{total}: Wo "{title}". Paapaa labẹ rẹ: {children}. Jọwọ tọka si ipo ti maapu naa lati loye ipa ti apakan yii ni apapọ.',
+  'canvas.mindClassroom.lecture.script.branch.story': 'Itan naa de ori {index} "{title}". Farahan ni ori yii: {children}. Ronu nipa bi wọn ṣe nlọsiwaju igbero gbogbogbo ti aworan naa.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue': 'Jẹ ki n beere lọwọ rẹ eyi: Nigbati o ba darukọ "{title}", kini ero rẹ? Aworan naa funni: {children}. Jẹ ki a ṣe afiwe ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic': 'Ibeere atẹle: Kilode ti "{title}" nilo lati jẹ ẹka ọtọtọ? Kini ibatan rẹ pẹlu aaye abẹlẹ "{children}"? Jọwọ dahun funrararẹ ni akọkọ, lẹhinna tọka si maapu naa ({index}/{total}).',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read':
-    'Ka "{title}" ni itara. Jọwọ ka alaye isale ni ọkọọkan: {children}. Ẹka yii wa ni paragirafi {index}/{total}. San ifojusi si ọrọ ati ipele.',
-  'canvas.mindClassroom.lecture.script.branch.examples':
-    'Fun apẹẹrẹ lati ṣe iranlọwọ ni oye "{title}": o le ronu rẹ bi iwoye kan pato pẹlu {children} ninu rẹ. A wa lori ẹka {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline':
-    'Aaye idanwo {index}/{total}: "{title}". Awọn aaye ti o wa labẹ abẹlẹ: {children}. Nigbati o ba n ṣe atunyẹwo, ṣe akori akọle akọkọ ati lẹhinna fọwọsi awọn alaye naa.',
-  'canvas.mindClassroom.lecture.script.closing.first_look':
-    'Atunwo apapọ: A ṣẹṣẹ mọ egungun ti "{topic}". A gba ọ niyanju pe ki o ṣayẹwo gbogbo aworan naa lẹẹkansi, samisi awọn aaye meji tabi mẹta ti o jẹ aimọ si ọ, ki o bẹrẹ lati ibẹ ni akoko miiran.',
-  'canvas.mindClassroom.lecture.script.closing.review':
-    'Ipari atunyẹwo: Njẹ o le tun sọ awọn koko pataki nipa tiipa iwe "{topic}"? Ti apakan kan ba di, kan pada si apakan lori maapu naa ki o tun lọ nipasẹ rẹ lẹẹkansi.',
-  'canvas.mindClassroom.lecture.script.closing.teach':
-    'Igbaradi ẹkọ ati pipade: Nigbati o ba nkọ "{topic}" si "{audience}", o le tẹle ọna ti maapu naa: ṣiṣi - imugboroja - pipade. O tun le pin ẹka kan si awọn ibeere kilasi.',
-  'canvas.mindMapSideToolbar.oneSentenceIntro':
-    'Lo gbolohun kan lati ṣe apejuwe koko-ọrọ tabi awọn ibeere iyipada, ati ni oye ṣe ipilẹṣẹ ati ṣatunṣe maapu naa',
+  'canvas.mindClassroom.lecture.script.branch.close_read': 'Ka "{title}" ni itara. Jọwọ ka alaye isale ni ọkọọkan: {children}. Ẹka yii wa ni paragirafi {index}/{total}. San ifojusi si ọrọ ati ipele.',
+  'canvas.mindClassroom.lecture.script.branch.examples': 'Fun apẹẹrẹ lati ṣe iranlọwọ ni oye "{title}": o le ronu rẹ bi iwoye kan pato pẹlu {children} ninu rẹ. A wa lori ẹka {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'Aaye idanwo {index}/{total}: "{title}". Awọn aaye ti o wa labẹ abẹlẹ: {children}. Nigbati o ba n ṣe atunyẹwo, ṣe akori akọle akọkọ ati lẹhinna fọwọsi awọn alaye naa.',
+  'canvas.mindClassroom.lecture.script.closing.first_look': 'Atunwo apapọ: A ṣẹṣẹ mọ egungun ti "{topic}". A gba ọ niyanju pe ki o ṣayẹwo gbogbo aworan naa lẹẹkansi, samisi awọn aaye meji tabi mẹta ti o jẹ aimọ si ọ, ki o bẹrẹ lati ibẹ ni akoko miiran.',
+  'canvas.mindClassroom.lecture.script.closing.review': 'Ipari atunyẹwo: Njẹ o le tun sọ awọn koko pataki nipa tiipa iwe "{topic}"? Ti apakan kan ba di, kan pada si apakan lori maapu naa ki o tun lọ nipasẹ rẹ lẹẹkansi.',
+  'canvas.mindClassroom.lecture.script.closing.teach': 'Igbaradi ẹkọ ati pipade: Nigbati o ba nkọ "{topic}" si "{audience}", o le tẹle ọna ti maapu naa: ṣiṣi - imugboroja - pipade. O tun le pin ẹka kan si awọn ibeere kilasi.',
+  'canvas.mindMapSideToolbar.oneSentenceIntro': 'Lo gbolohun kan lati ṣe apejuwe koko-ọrọ tabi awọn ibeere iyipada, ati ni oye ṣe ipilẹṣẹ ati ṣatunṣe maapu naa',
   'canvas.mindMapSideToolbar.documentSummary': 'Akopọ iwe',
-  'fileCenter.intro':
-    'Apopọ jẹ akojọpọ awọn orisun ti a ṣeto fun chart lọwọlọwọ. Nigbati o ba ṣafikun awọn faili, awọn akọsilẹ, tabi awọn oju-iwe wẹẹbu, aworan atọka laifọwọyi pari awọn ẹka ti o da lori awọn orisun wọnyẹn.',
+  'fileCenter.intro': 'Apopọ jẹ akojọpọ awọn orisun ti a ṣeto fun chart lọwọlọwọ. Nigbati o ba ṣafikun awọn faili, awọn akọsilẹ, tabi awọn oju-iwe wẹẹbu, aworan atọka laifọwọyi pari awọn ẹka ti o da lori awọn orisun wọnyẹn.',
   'fileCenter.defaultPackageName': 'Apo data ti a ko darukọ',
   'fileCenter.packageNameLabel': 'Orukọ idii',
   'fileCenter.createPackage': 'Ṣẹda package kan',
   'fileCenter.deletePackage': 'Pa package rẹ kuro',
-  'fileCenter.confirmDeletePackage':
-    'Pa package yii rẹ ati gbogbo awọn orisun rẹ bi? Iṣe yii ko le ṣe atunṣe.',
+  'fileCenter.confirmDeletePackage': 'Pa package yii rẹ ati gbogbo awọn orisun rẹ bi? Iṣe yii ko le ṣe atunṣe.',
   'fileCenter.corpusStatus': 'Atọka {completed}/{total} awọn orisun',
   'fileCenter.noSources': 'Ko si orisun sibẹsibẹ, jọwọ ṣafikun ni isalẹ.',
   'fileCenter.addSource': 'fi orisun',
@@ -1384,8 +1236,7 @@ export default {
   'fileCenter.pastePlaceholder': 'Lẹẹmọ awọn akọsilẹ tabi ọrọ bi orisun…',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
   'fileCenter.webContentPlaceholder': 'Lẹẹmọ tabi tẹ ọrọ oju-iwe wẹẹbu sii bi orisun…',
-  'fileCenter.saveDiagramForRag':
-    'Jọwọ ṣafipamọ aworan apẹrẹ akọkọ lati darapọ mọ package ki o mu igbapada RAG ṣiṣẹ.',
+  'fileCenter.saveDiagramForRag': 'Jọwọ ṣafipamọ aworan apẹrẹ akọkọ lati darapọ mọ package ki o mu igbapada RAG ṣiṣẹ.',
   'fileCenter.statusReady': 'Ṣetan · RAG ṣiṣẹ',
   'fileCenter.statusPending': 'Fi kun',
   'fileCenter.statusIndexing': 'Titọka…',
@@ -1402,14 +1253,10 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'Pa ìla',
   'canvas.mindMapSideToolbar.outlineEmpty': 'Ko si akoonu apa sibẹsibẹ',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'AI oye iran',
-  'canvas.mindMapSideToolbar.outlineEditHint':
-    'Tẹ ọrọ ipade lẹẹmeji lati yipada taara ni akoko gidi.',
-  'canvas.mindMapSideToolbar.outlineIntro':
-    'Lo ilana lati ṣatunkọ eto maapu naa, fa ati ju silẹ lati ṣatunṣe aṣẹ, ki o lẹẹmọ awọn laini pupọ lati ṣafikun wọn ni awọn ipele.',
-  'canvas.mindMapSideToolbar.outlineDragHint':
-    'Fa ati ju silẹ lati ṣatunṣe aṣẹ; fi si oke / ni isalẹ awọn ipade fun sibling transposition, ki o si fi si arin fun ọmọ ipade',
-  'canvas.mindMapSideToolbar.outlinePasteHint':
-    'Lẹhin yiyan ipade ati lilẹmọ ọpọ awọn laini ọrọ, awọn apa ti ipele kanna ni a le ṣafikun ni awọn ipele',
+  'canvas.mindMapSideToolbar.outlineEditHint': 'Tẹ ọrọ ipade lẹẹmeji lati yipada taara ni akoko gidi.',
+  'canvas.mindMapSideToolbar.outlineIntro': 'Lo ilana lati ṣatunkọ eto maapu naa, fa ati ju silẹ lati ṣatunṣe aṣẹ, ki o lẹẹmọ awọn laini pupọ lati ṣafikun wọn ni awọn ipele.',
+  'canvas.mindMapSideToolbar.outlineDragHint': 'Fa ati ju silẹ lati ṣatunṣe aṣẹ; fi si oke / ni isalẹ awọn ipade fun sibling transposition, ki o si fi si arin fun ọmọ ipade',
+  'canvas.mindMapSideToolbar.outlinePasteHint': 'Lẹhin yiyan ipade ati lilẹmọ ọpọ awọn laini ọrọ, awọn apa ti ipele kanna ni a le ṣafikun ni awọn ipele',
   'canvas.mindMapPaste.inserted': '{count} ti fi sii awọn apa aburo',
   'canvas.mindMapPaste.truncated': 'Opin ti kọja, awọn ori ila 50 akọkọ nikan ni a fi sii',
   'canvas.mindMapSideToolbar.realtimeSync': 'Amuṣiṣẹpọ akoko gidi',
@@ -1419,34 +1266,25 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'pa ẹka',
   'canvas.mindMapSideToolbar.expandBranch': 'Faagun ẹka',
   'canvas.mindMapSideToolbar.collapseBranch': 'ẹka sunmọ',
-  'canvas.mindMapSideToolbar.aiGenerateDesc':
-    'Da lori koko ti o wa lọwọlọwọ, ni oye faagun eto maapu ọkan ninu gbolohun ọrọ kan.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc': 'Da lori koko ti o wa lọwọlọwọ, ni oye faagun eto maapu ọkan ninu gbolohun ọrọ kan.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'Ṣii aworan atọka akọmọ ṣofo',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'Jade aworan atọka akọmọ ti o ṣofo',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'Mu pada si kikun aworan',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'pada aami',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
-    'Imupadabọ yoo tun atunkọ aworan ti o wa lọwọlọwọ pẹlu aworan ṣaaju titẹ sii ṣofo. Awọn apa iho ti o ṣofo yoo kun, ati pe ọrọ ti o yipada yoo jẹ bo soke. Tesiwaju bi?',
-  'canvas.mindMapSideToolbar.learningSheetIntro':
-    'Yan ọna kan lati ṣẹda aworan atọka ti o ṣofo, o dara fun adaṣe yara ikawe ati atunyẹwo.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'Imupadabọ yoo tun atunkọ aworan ti o wa lọwọlọwọ pẹlu aworan ṣaaju titẹ sii ṣofo. Awọn apa iho ti o ṣofo yoo kun, ati pe ọrọ ti o yipada yoo jẹ bo soke. Tesiwaju bi?',
+  'canvas.mindMapSideToolbar.learningSheetIntro': 'Yan ọna kan lati ṣẹda aworan atọka ti o ṣofo, o dara fun adaṣe yara ikawe ati atunyẹwo.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'Fi gbogbo rẹ silẹ',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
-    'Ayafi fun akori aarin, gbogbo awọn apa miiran ti wa ni iho, ati awọn idahun itọkasi ti han ni isalẹ aworan atọka.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'Ayafi fun akori aarin, gbogbo awọn apa miiran ti wa ni iho, ati awọn idahun itọkasi ti han ni isalẹ aworan atọka.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Ṣofo gbogbo awọn apa',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'Laileto sosi ofo',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
-    'Awọn eto laifọwọyi ṣofo jade nipa 20% ti awọn apa laileto, ati awọn itọkasi idahun ti han ni isalẹ awọn aworan atọka.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
-    'Awọn apa {count} ti wa ni iho jade · Esc lati tii',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'Awọn eto laifọwọyi ṣofo jade nipa 20% ti awọn apa laileto, ati awọn itọkasi idahun ti han ni isalẹ awọn aworan atọka.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': 'Awọn apa {count} ti wa ni iho jade · Esc lati tii',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Aṣa hollowing jade',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
-    'Asin yi pada si òòlù, tẹ lori ipade lati ṣofo; tẹ lẹẹkansi lati mu pada.',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'Asin yi pada si òòlù, tẹ lori ipade lati ṣofo; tẹ lẹẹkansi lati mu pada.',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'Ti ṣi silẹ · Ti wa ni awọn apa {count}',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
-    'Ni ipo ṣofo · Jọwọ tẹ oju ipade lori kanfasi naa',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'Ni ipo ṣofo · Jọwọ tẹ oju ipade lori kanfasi naa',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'Ipo knockout aṣa',
-  'canvas.mindMapSideToolbar.learningSheetPickHint':
-    'Tẹ node lati ṣofo, tẹ lẹẹkansi lati mu pada · {count} ti wa ni iho · Esc lati jade',
+  'canvas.mindMapSideToolbar.learningSheetPickHint': 'Tẹ node lati ṣofo, tẹ lẹẹkansi lati mu pada · {count} ti wa ni iho · Esc lati jade',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'Pari',
   'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'Ipade aarin ati ipade ọna ko le jẹ iho',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Ṣofo awọn apa',
@@ -1454,17 +1292,14 @@ export default {
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'Pada ọrọ ipade pada',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'Tọju awọn idahun itọkasi',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'Jeki awọn idahun itọkasi',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
-    'Nigbati o ba wa ni pipade, idahun ko han lori kanfasi ni agbegbe knockout',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'Nigbati o ba wa ni pipade, idahun ko han lori kanfasi ni agbegbe knockout',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Kanfasi itọkasi idahun',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'ifihan',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'tọju',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'Bọtini ọna abuja: Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'Ṣii MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle':
-    'Ṣẹda awọn iwe ikẹkọ pẹlu titẹ ọkan lati jẹ ki atunyẹwo daradara siwaju sii',
-  'canvas.toolbar.learningSheetExportNudgeDesc':
-    'Ṣe okeere awọn aworan tabi awọn PDF lati tẹjade ati pin pẹlu awọn ọmọ ile-iwe fun adaṣe.',
+  'canvas.toolbar.learningSheetExportNudgeTitle': 'Ṣẹda awọn iwe ikẹkọ pẹlu titẹ ọkan lati jẹ ki atunyẹwo daradara siwaju sii',
+  'canvas.toolbar.learningSheetExportNudgeDesc': 'Ṣe okeere awọn aworan tabi awọn PDF lati tẹjade ati pin pẹlu awọn ọmọ ile-iwe fun adaṣe.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'mọ',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'Maṣe leti lẹẹkansi',
   'diagram.flow.newCause': 'titun idi',
@@ -1545,8 +1380,7 @@ export default {
   'editor.saveNeedsLogin': 'Jọwọ wọle ki o fipamọ',
   'editor.saveWaitForGeneration': 'Jọwọ duro titi ti iran AI yoo ti pari ṣaaju fifipamọ.',
   'editor.saveBlockedSubgraphPreview': 'Jọwọ gba tabi ṣabọ awotẹlẹ-aworan AI ṣaaju ki o to fipamọ.',
-  'editor.saveBlockedCollabActive':
-    'Ṣafipamọ awọn ayipada nipasẹ igba ifowosowopo lakoko ifowosowopo laaye',
+  'editor.saveBlockedCollabActive': 'Ṣafipamọ awọn ayipada nipasẹ igba ifowosowopo lakoko ifowosowopo laaye',
   'editor.saveBlockedCollabGuest': 'Olugbalejo nikan le fipamọ lakoko ifowosowopo',
   'editor.saveNothingToSave': 'Nothing to save yet',
   'editor.saveFailed': 'Fipamọ kuna, jọwọ gbiyanju lẹẹkansi',
@@ -1556,8 +1390,7 @@ export default {
   'editor.redo': 'Tunṣe',
   'editor.saveDiagram': 'Ṣafipamọ aworan apẹrẹ',
   'editor.selectDiagramType': 'Yan iru chart',
-  'editor.slotsFull':
-    'Aaye naa ti kun ati fifipamọ laifọwọyi ko ṣee ṣe. Jọwọ pa awọn aami ti o wa tẹlẹ lati gba aaye laaye.',
+  'editor.slotsFull': 'Aaye naa ti kun ati fifipamọ laifọwọyi ko ṣee ṣe. Jọwọ pa awọn aami ti o wa tẹlẹ lati gba aaye laaye.',
   'editor.undo': 'Fagilee',
   'editor.zoomIn': 'tobi',
   'editor.zoomOut': 'sun jade',
@@ -1597,8 +1430,7 @@ export default {
   'landing.diagramGrid.tree_map.title': 'igi aworan atọka',
   'landing.diagramGrid.voice_notes.desc': 'Gbigbasilẹ ti ipilẹṣẹ maapu',
   'landing.diagramGrid.voice_notes.title': 'Awọn akọsilẹ ohun',
-  'landing.template.freePlaceholder':
-    'Ṣe apejuwe koko tabi awọn ibeere igbekale, gẹgẹbi awọn ẹka, awọn igbesẹ, awọn ẹka… tabi yan awoṣe apejuwe lati isalẹ',
+  'landing.template.freePlaceholder': 'Ṣe apejuwe koko tabi awọn ibeere igbekale, gẹgẹbi awọn ẹka, awọn igbesẹ, awọn ẹka… tabi yan awoṣe apejuwe lati isalẹ',
   'landing.template.slot.criterion': 'Ipinnu àwárí mu',
   'landing.template.slot.event': 'iṣẹlẹ',
   'landing.template.slot.itemA': 'Nkan A',
@@ -1621,8 +1453,7 @@ export default {
   'mindgraphLanding.dialogSharedTitle': 'Ṣe ifowosowopo pọ',
   'mindgraphLanding.import': 'gbe wọle',
   'mindgraphLanding.languageMenuTitle': 'Ede (ayelujara mimuuṣiṣẹpọ pẹlu iṣẹjade AI)',
-  'mindgraphLanding.inputPlaceholder':
-    'Ṣe apejuwe aami rẹ, tabi yan awoṣe aami kan pato ni isalẹ...',
+  'mindgraphLanding.inputPlaceholder': 'Ṣe apejuwe aami rẹ, tabi yan awoṣe aami kan pato ni isalẹ...',
   'mindgraphLanding.join': 'darapọ mọ',
   'mindgraphLanding.joinFailed': 'Kuna lati darapọ mọ',
   'mindgraphLanding.joinPresentationFailed': 'Kuna lati darapọ mọ demo',
@@ -1631,12 +1462,10 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'Ko le ṣe fifuye lori-ogba igba',
   'mindgraphLanding.networkError': 'aṣiṣe nẹtiwọki',
   'mindgraphLanding.networkErrorJoin': 'Aṣiṣe nẹtiwọki, didapọ kuna',
-  'mindgraphLanding.orgSessionsEmpty':
-    'Lọwọlọwọ ko si awọn akoko ifowosowopo lori ogba lati darapọ mọ (awọn ẹlẹgbẹ nilo lati ni “ifowosowopo lori-ogba” titan).',
+  'mindgraphLanding.orgSessionsEmpty': 'Lọwọlọwọ ko si awọn akoko ifowosowopo lori ogba lati darapọ mọ (awọn ẹlẹgbẹ nilo lati ni “ifowosowopo lori-ogba” titan).',
   'mindgraphLanding.participantsOnline': '{n} eniyan lori ayelujara',
   'mindgraphLanding.schoolCollab': 'Ifowosowopo on-ogba',
-  'mindgraphLanding.sharedCodeHint':
-    'Tẹ koodu ifiwepe sii (xxx-xxx) lati darapọ mọ igba ifowosowopo ẹgbẹ miiran.',
+  'mindgraphLanding.sharedCodeHint': 'Tẹ koodu ifiwepe sii (xxx-xxx) lati darapọ mọ igba ifowosowopo ẹgbẹ miiran.',
   'mindgraphLanding.sharedCollab': 'Ṣe ifowosowopo pọ',
   'mindgraphLanding.joinDiagramEdit': 'Ṣafikun olootu aami',
   'mindgraphLanding.welcome': '{username}Kaabo, Emi ni MindGraph AI oluranlọwọ aworan atọka',
@@ -1721,8 +1550,7 @@ export default {
   'canvas.ribbon.shareToSeminar': 'Share to seminar',
   'canvas.ribbon.shareToSeminarTip': 'Send this saved diagram to a live seminar',
   'canvas.ribbon.shareToSeminarEmpty': 'No live seminar',
-  'canvas.ribbon.shareToSeminarHint':
-    'Start or join a seminar in MindMate, then come back to share this diagram.',
+  'canvas.ribbon.shareToSeminarHint': 'Start or join a seminar in MindMate, then come back to share this diagram.',
   'canvas.ribbon.shareToSeminarConfirm': 'Share',
   'canvas.ribbon.shareToSeminarNote': 'Add a note (optional)',
   'canvas.ribbon.shareToSeminarDone': 'Shared to "{title}"',
@@ -1754,8 +1582,7 @@ export default {
   'canvas.ribbon.historyRenamed': 'Fọto fọto ti jẹ lorukọ',
   'canvas.ribbon.historyRenameFailed': 'O kuna, jọwọ gbiyanju lẹẹkansi',
   'canvas.ribbon.historyDelete': 'Pa aworan kuro',
-  'canvas.ribbon.historyDeleteConfirm':
-    'Ṣe o da ọ loju pe o fẹ paarẹ "{name}" bi? Iṣe yii ko le ṣe atunṣe.',
+  'canvas.ribbon.historyDeleteConfirm': 'Ṣe o da ọ loju pe o fẹ paarẹ "{name}" bi? Iṣe yii ko le ṣe atunṣe.',
   'canvas.ribbon.historyEmpty': 'Lẹhin fifipamọ, ẹya itan yoo han nibi',
   'canvas.ribbon.historyRestoreUndo': 'Ṣaaju mimu-pada sipo awọn ti isiyi version',
   'canvas.ribbon.groupDanger': 'tunto',
@@ -1788,14 +1615,12 @@ export default {
   'canvas.ribbon.docGenerate': 'iran iwe',
   'canvas.ribbon.webGenerate': 'Iran ọna asopọ ayelujara',
   'canvas.ribbon.voiceSummary': 'Akopọ gbigbasilẹ',
-  'canvas.ribbon.sourceLocked':
-    'Maapu lọwọlọwọ ti lo {source} bi orisun. Jọwọ ṣẹda maapu tuntun ṣaaju iyipada si ọna iran miiran.',
+  'canvas.ribbon.sourceLocked': 'Maapu lọwọlọwọ ti lo {source} bi orisun. Jọwọ ṣẹda maapu tuntun ṣaaju iyipada si ọna iran miiran.',
   'canvas.ribbon.sourceKind.doc': 'iwe aṣẹ',
   'canvas.ribbon.sourceKind.web': 'Ọna asopọ wẹẹbu',
   'canvas.ribbon.sourceKind.voice': 'gbigbasilẹ',
   'canvas.ribbon.assocLine': 'ni nkan ila',
-  'canvas.ribbon.assocLineHint':
-    'Tẹ lori ipade miiran lati sopọ. Esc tabi kanfasi ofo lati fagilee.',
+  'canvas.ribbon.assocLineHint': 'Tẹ lori ipade miiran lati sopọ. Esc tabi kanfasi ofo lati fagilee.',
   'canvas.ribbon.assocLineSameSide': 'Awọn laini ẹgbẹ le sopọ awọn apa nikan ni ẹgbẹ kanna',
   'canvas.ribbon.assocLineDelete': 'Pa awọn ila ti o somọ rẹ kuro',
   'canvas.ribbon.summary': 'akopọ',
@@ -1803,20 +1628,15 @@ export default {
   'canvas.ribbon.insertIcon': 'aami',
   'canvas.ribbon.insertLink': 'Ọna asopọ',
   'canvas.ribbon.makeLearningSheet': 'Ṣe iwe ikẹkọ kan',
-  'canvas.ribbon.makeLearningSheetHint':
-    'Ṣẹda awọn iwe ikẹkọ pẹlu titẹ ọkan lati jẹ ki atunyẹwo daradara siwaju sii',
+  'canvas.ribbon.makeLearningSheetHint': 'Ṣẹda awọn iwe ikẹkọ pẹlu titẹ ọkan lati jẹ ki atunyẹwo daradara siwaju sii',
   'canvas.dragPractice.toolbar': 'Fa ati ju idaraya',
-  'canvas.dragPractice.toolbarTip':
-    'Ipari fifa-ati-ju yara ikawe: yiyọ kuro ni ominira, fifa ọrọ ṣoki pada sinu aworan fun ayewo',
+  'canvas.dragPractice.toolbarTip': 'Ipari fifa-ati-ju yara ikawe: yiyọ kuro ni ominira, fifa ọrọ ṣoki pada sinu aworan fun ayewo',
   'canvas.dragPractice.title': 'Fa ati ju idaraya',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint':
-    'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint':
-    'Tẹ node lati sọ di ofo · {count} ti a yan · Tẹ ni isalẹ lati bẹrẹ nigbati o ba pari',
-  'canvas.dragPractice.pickThenStart':
-    'Jọwọ tẹ oju ipade lati ṣeto bi aaye ofo, lẹhinna tẹ “Bẹrẹ Iwa” ni apa ọtun',
+  'canvas.dragPractice.pickHint': 'Tẹ node lati sọ di ofo · {count} ti a yan · Tẹ ni isalẹ lati bẹrẹ nigbati o ba pari',
+  'canvas.dragPractice.pickThenStart': 'Jọwọ tẹ oju ipade lati ṣeto bi aaye ofo, lẹhinna tẹ “Bẹrẹ Iwa” ni apa ọtun',
   'canvas.dragPractice.start': 'Bẹrẹ adaṣe',
   'canvas.dragPractice.restart': 'tun bẹrẹ',
   'canvas.dragPractice.restarted': 'A ti tun bẹrẹ adaṣe',
@@ -1824,8 +1644,7 @@ export default {
   'canvas.dragPractice.allDone': 'Ohun gbogbo ti ṣe, iyalẹnu!',
   'canvas.dragPractice.needBlanks': 'Jọwọ yan ni o kere kan Iho iwa akọkọ',
   'canvas.dragPractice.fullBlankTitle': 'ṣofo jade gbogbo',
-  'canvas.dragPractice.fullBlankDesc':
-    'Jeki ipade aarin ati ṣeto gbogbo awọn iyokù si ofo ṣaaju ki o to bẹrẹ',
+  'canvas.dragPractice.fullBlankDesc': 'Jeki ipade aarin ati ṣeto gbogbo awọn iyokù si ofo ṣaaju ki o to bẹrẹ',
   'canvas.dragPractice.randomTitle': 'ID hollowing',
   'canvas.dragPractice.randomDesc': 'Bẹrẹ nipa yiyan awọn apa kan laileto bi awọn aye.',
   'canvas.dragPractice.customTitle': 'Tẹ ọwọ ọwọ',
@@ -1850,8 +1669,7 @@ export default {
   'canvas.ribbon.enlargeImage': 'Tẹ lati tobi aworan',
   'canvas.ribbon.aiHero.doc.ribbon': 'atunkọ iwe',
   'canvas.ribbon.aiHero.doc.title': 'Gbe awọn iwe aṣẹ',
-  'canvas.ribbon.aiHero.doc.line1':
-    'Yipada awọn iwe aṣẹ sinu awọn maapu ọkan lati ṣatunṣe awọn aaye pataki ni oye',
+  'canvas.ribbon.aiHero.doc.line1': 'Yipada awọn iwe aṣẹ sinu awọn maapu ọkan lati ṣatunṣe awọn aaye pataki ni oye',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'Oju-iwe wẹẹbu kika maapu',
   'canvas.ribbon.aiHero.web.title': 'Itumọ ọna asopọ wẹẹbu',
@@ -1864,31 +1682,26 @@ export default {
   'canvas.ribbon.aiHero.chat.ribbon': 'Iwiregbe agbewọle',
   'canvas.ribbon.aiHero.chat.title': 'Gbe itan iwiregbe wọle',
   'canvas.ribbon.aiHero.chat.line1': 'So oluka naa pọ nipa lilo koodu sisopọ',
-  'canvas.ribbon.aiHero.chat.line2':
-    'Ṣe agbewọle awọn ibaraẹnisọrọ ki o ṣe ina awọn maapu pẹlu titẹ kan',
+  'canvas.ribbon.aiHero.chat.line2': 'Ṣe agbewọle awọn ibaraẹnisọrọ ki o ṣe ina awọn maapu pẹlu titẹ kan',
   'canvas.ribbon.aiHero.classroom.ribbon': 'eko artifact',
   'canvas.ribbon.aiHero.classroom.title': 'Ṣii Hall Lecture Lecture',
   'canvas.ribbon.aiHero.classroom.line1': 'Jẹ ki olukọ AI sọrọ si ọ ni ayika maapu ọkan yii',
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'Ṣofo jade akọmọ',
   'canvas.ribbon.aiHero.learningSheet.title': 'Hollowed akọmọ aworan atọka',
-  'canvas.ribbon.aiHero.learningSheet.line1':
-    'Yan laileto tabi adani hollowing jade, o dara fun adaṣe yara ati atunyẹwo',
+  'canvas.ribbon.aiHero.learningSheet.line1': 'Yan laileto tabi adani hollowing jade, o dara fun adaṣe yara ati atunyẹwo',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'opolo',
   'canvas.ribbon.aiHero.brainstorm.title': 'AI ọpọlọ',
   'canvas.ribbon.aiHero.brainstorm.line1': 'Yan ipade lati ṣe ipilẹṣẹ awọn imọran ẹka',
-  'canvas.ribbon.aiHero.brainstorm.line2':
-    'Ṣayẹwo ki o si lo si maapu naa, tabi fa si kanfasi naa.',
+  'canvas.ribbon.aiHero.brainstorm.line2': 'Ṣayẹwo ki o si lo si maapu naa, tabi fa si kanfasi naa.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'Yi ibaraẹnisọrọ',
   'canvas.ribbon.aiHero.oneSentence.title': 'Iyipada ibaraẹnisọrọ',
-  'canvas.ribbon.aiHero.oneSentence.line1':
-    'Ṣe apejuwe koko tabi ibeere iyipada ninu gbolohun ọrọ kan',
+  'canvas.ribbon.aiHero.oneSentence.line1': 'Ṣe apejuwe koko tabi ibeere iyipada ninu gbolohun ọrọ kan',
   'canvas.ribbon.aiHero.oneSentence.line2': 'Ni oye ṣe ina ati ṣatunṣe awọn maapu',
   'canvas.ribbon.aiHero.link.ribbon': 'fi sii',
   'canvas.ribbon.aiHero.link.title': 'Fi ọna asopọ kun',
-  'canvas.ribbon.aiHero.link.line1':
-    'Orukọ ifihan ipade, adirẹsi kikun ti wa ni pamọ ni aami ọna asopọ',
+  'canvas.ribbon.aiHero.link.line1': 'Orukọ ifihan ipade, adirẹsi kikun ti wa ni pamọ ni aami ọna asopọ',
   'canvas.ribbon.aiHero.link.line2': '',
   'canvas.hero.image.ribbon': 'fi sii',
   'canvas.hero.image.title': 'fi aworan kun',
@@ -1900,13 +1713,11 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'fi sii',
   'canvas.hero.math.title': 'Fi agbekalẹ sii',
-  'canvas.hero.math.line1':
-    'Lo bọtini itẹwe agbekalẹ lati tẹ LaTeX, ati lẹhinna kọ ipade lẹhin ìmúdájú.',
+  'canvas.hero.math.line1': 'Lo bọtini itẹwe agbekalẹ lati tẹ LaTeX, ati lẹhinna kọ ipade lẹhin ìmúdájú.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'ifowosowopo',
   'canvas.hero.collab.title': 'Ifowosowopo lori ayelujara',
-  'canvas.hero.collab.line1':
-    'Mu inu ile-iwe ṣiṣẹ tabi ifowosowopo koodu ifiwepe lati pe awọn ẹlẹgbẹ lati yi awọn aworan pada papọ',
+  'canvas.hero.collab.line1': 'Mu inu ile-iwe ṣiṣẹ tabi ifowosowopo koodu ifiwepe lati pe awọn ẹlẹgbẹ lati yi awọn aworan pada papọ',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'Si ilẹ okeere',
   'canvas.hero.worksheet.title': 'Export as DOC/PDF',

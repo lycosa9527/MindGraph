@@ -7,15 +7,13 @@ export default {
   'app.aiDisclaimer': 'కంటెంట్ AI ద్వారా రూపొందించబడింది, దయచేసి జాగ్రత్తగా తనిఖీ చేయండి',
   'app.brandName': 'Mind Platform',
   'app.guestMainLoginPrompt': 'ఈ ప్రాంతాన్ని ఉపయోగించడానికి లాగిన్ చేయండి',
-  'app.browserLocale.body':
-    'బ్రౌజర్ భాష {name} అని గుర్తించబడింది. మీరు ఇంటర్‌ఫేస్‌ని సంబంధిత భాషకి మార్చాలనుకుంటున్నారా?',
+  'app.browserLocale.body': 'బ్రౌజర్ భాష {name} అని గుర్తించబడింది. మీరు ఇంటర్‌ఫేస్‌ని సంబంధిత భాషకి మార్చాలనుకుంటున్నారా?',
   'app.browserLocale.dontAsk': 'మళ్లీ ప్రాంప్ట్ చేయవద్దు',
   'app.browserLocale.keepChinese': 'చైనీస్ ఉంచండి',
   'app.browserLocale.switch': 'మారండి',
   'app.browserLocale.title': 'ఇంటర్‌ఫేస్ భాషను మార్చాలా?',
   'app.testServer.badge': 'TEST',
-  'app.testServer.body':
-    'మీరు పరీక్ష సర్వర్‌ని యాక్సెస్ చేస్తున్నారని రాయ్ మీకు గుర్తు చేస్తున్నారు. ఈ సైట్ పరీక్ష కోసం తరచుగా ఆఫ్‌లైన్‌లో ఉంటుంది. దయచేసి అధికారిక ఉపయోగం కోసం ఉత్పత్తి వాతావరణానికి వెళ్లండి.',
+  'app.testServer.body': 'మీరు పరీక్ష సర్వర్‌ని యాక్సెస్ చేస్తున్నారని రాయ్ మీకు గుర్తు చేస్తున్నారు. ఈ సైట్ పరీక్ష కోసం తరచుగా ఆఫ్‌లైన్‌లో ఉంటుంది. దయచేసి అధికారిక ఉపయోగం కోసం ఉత్పత్తి వాతావరణానికి వెళ్లండి.',
   'app.testServer.confirm': 'పరీక్ష సైట్‌ని ఉపయోగించడం కొనసాగించండి',
   'app.testServer.jump': 'అధికారిక వాతావరణానికి వెళ్లండి',
   'app.testServer.productionHost': 'www.mindspringedu.com',
@@ -23,8 +21,7 @@ export default {
   'app.testServer.watermark': 'పరీక్ష వాతావరణం',
   'app.schoolExpired.acknowledge': 'తెలుసు',
   'app.schoolExpired.badge': 'గడువు ముగిసింది',
-  'app.schoolExpired.body':
-    'పాఠశాల ఉత్పత్తి గడువు ముగిసింది. ఉపాధ్యాయులు, పాఠశాల నిర్వాహకులు తాళాలు వేశారు. పునరుద్ధరించడానికి, దయచేసి ప్లాట్‌ఫారమ్ నిర్వాహకుడిని సంప్రదించండి.',
+  'app.schoolExpired.body': 'పాఠశాల ఉత్పత్తి గడువు ముగిసింది. ఉపాధ్యాయులు, పాఠశాల నిర్వాహకులు తాళాలు వేశారు. పునరుద్ధరించడానికి, దయచేసి ప్లాట్‌ఫారమ్ నిర్వాహకుడిని సంప్రదించండి.',
   'app.schoolExpired.env': 'చందా',
   'app.schoolExpired.host': '{school} · గడువు తేదీ {date}',
   'app.schoolExpired.signOut': 'లాగ్ అవుట్ చేయండి',
@@ -76,8 +73,7 @@ export default {
   'diagramTemplate.allModelsFailed': 'అన్ని మోడల్‌లు రూపొందించడంలో విఫలమయ్యాయి, దయచేసి మళ్లీ ప్రయత్నించండి',
   'diagramTemplate.generated': 'చార్ట్ విజయవంతంగా రూపొందించబడింది ({model})',
   'diagramTemplate.generationFailed': 'బిల్డ్ విఫలమైంది',
-  'diagramTemplate.promptTooLong':
-    'ఇన్‌పుట్ కంటెంట్ చాలా పొడవుగా ఉంది ({length} అక్షరాలు). గరిష్టంగా అనుమతించబడిన {max} అక్షరాలు.',
+  'diagramTemplate.promptTooLong': 'ఇన్‌పుట్ కంటెంట్ చాలా పొడవుగా ఉంది ({length} అక్షరాలు). గరిష్టంగా అనుమతించబడిన {max} అక్షరాలు.',
   'diagramTemplates.brace_map': '[విషయం] విభజించడానికి బ్రాకెట్ రేఖాచిత్రాన్ని ఉపయోగించండి.',
   'diagramTemplates.bridge_map': 'సంబంధిత సంబంధం [సంబంధం]తో వంతెన రేఖాచిత్రాన్ని గీయండి.',
   'diagramTemplates.bubble_map': '[టాపిక్] వివరించడానికి బబుల్ చార్ట్ ఉపయోగించండి.',
@@ -90,6 +86,7 @@ export default {
   'meta.pageTitle.admin': 'నిర్వాహక పానెల్',
   'meta.pageTitle.auth': 'లాగిన్ చేయండి',
   'meta.pageTitle.canvas': 'కాన్వాస్',
+  'meta.pageTitle.diagramShare': 'Open share',
   'meta.pageTitle.training': 'పాఠశాల ఆధారిత శిక్షణ',
   'meta.pageTitle.dashboardLogin': 'డాష్‌బోర్డ్ లాగిన్',
   'meta.pageTitle.default': 'Mind Platform',
@@ -108,10 +105,8 @@ export default {
   'meta.pageTitle.mindmate': 'MindMate',
   'meta.pageTitle.kitty': 'కిట్టి',
   'meta.pageTitle.orgs': 'సంస్థాగత నిర్వహణ',
-  'canvas.kittyMobileIndicatorHint':
-    'మొబైల్ ఫోన్‌లోని కిట్టి మైక్రోఫోన్ మరియు సంభాషణ ద్వారా ప్రారంభించబడింది మరియు ప్రస్తుత చిహ్నంతో అనుబంధించబడింది. దయచేసి మొబైల్ ఫోన్‌లో మాట్లాడండి మరియు ఆపరేట్ చేయండి.',
-  'canvas.kittyMobileIndicatorAria':
-    'స్థితి: MindGraph మొబైల్ కిట్టి ప్రస్తుత మైండ్‌గ్రాఫ్ కాన్వాస్‌తో అనుబంధించబడింది, దయచేసి మీ మొబైల్ ఫోన్‌లో కిట్టిని ఉపయోగించండి.',
+  'canvas.kittyMobileIndicatorHint': 'మొబైల్ ఫోన్‌లోని కిట్టి మైక్రోఫోన్ మరియు సంభాషణ ద్వారా ప్రారంభించబడింది మరియు ప్రస్తుత చిహ్నంతో అనుబంధించబడింది. దయచేసి మొబైల్ ఫోన్‌లో మాట్లాడండి మరియు ఆపరేట్ చేయండి.',
+  'canvas.kittyMobileIndicatorAria': 'స్థితి: MindGraph మొబైల్ కిట్టి ప్రస్తుత మైండ్‌గ్రాఫ్ కాన్వాస్‌తో అనుబంధించబడింది, దయచేసి మీ మొబైల్ ఫోన్‌లో కిట్టిని ఉపయోగించండి.',
   'canvas.kittyMobileIndicatorTitle': 'మొబైల్ కిట్టి',
   'canvas.kittyMobileIndicatorListening': 'ఫోన్ వింటోంది',
   'canvas.kittyMobileIndicatorSpeaking': 'ఫోన్ రిప్లై ఇస్తోంది',
@@ -177,10 +172,8 @@ export default {
   'mobile.kittyKeyboardToggle': 'టెక్స్ట్ ఇన్‌పుట్',
   'mobile.kittyEnd': 'ముగించు',
   'mobile.kittyWelcomeLine': 'మీరు ఏమనుకుంటున్నారో నాకు చెప్పండి',
-  'mobile.kittyWelcomeSub':
-    'MindGraph మీరు వాయిస్ లేదా టెక్స్ట్ ద్వారా ప్రశ్నలు అడగవచ్చు. కిట్టిని మైండ్‌గ్రాఫ్‌తో సమకాలీకరించడానికి దయచేసి మీ ఫోన్ లేదా కంప్యూటర్‌లో సేవ్ చేసిన చిహ్నాన్ని తెరవండి.',
-  'mobile.kittyNeedsDesktopOwner':
-    'MindGraph దయచేసి సవరించడానికి ముందు ఈ మ్యాప్‌ని మీ కంప్యూటర్‌లో మైండ్‌గ్రాఫ్‌లో తెరవండి. కాన్వాస్ కనెక్ట్ కానప్పుడు, మొబైల్ ఫోన్ ఇప్పటికీ కమ్యూనికేట్ చేయగలదు.',
+  'mobile.kittyWelcomeSub': 'MindGraph మీరు వాయిస్ లేదా టెక్స్ట్ ద్వారా ప్రశ్నలు అడగవచ్చు. కిట్టిని మైండ్‌గ్రాఫ్‌తో సమకాలీకరించడానికి దయచేసి మీ ఫోన్ లేదా కంప్యూటర్‌లో సేవ్ చేసిన చిహ్నాన్ని తెరవండి.',
+  'mobile.kittyNeedsDesktopOwner': 'MindGraph దయచేసి సవరించడానికి ముందు ఈ మ్యాప్‌ని మీ కంప్యూటర్‌లో మైండ్‌గ్రాఫ్‌లో తెరవండి. కాన్వాస్ కనెక్ట్ కానప్పుడు, మొబైల్ ఫోన్ ఇప్పటికీ కమ్యూనికేట్ చేయగలదు.',
   'mobile.kittyConnecting': 'కనెక్ట్ చేస్తోంది...',
   'mobile.kittyInputPlaceholder': 'సందేశాన్ని నమోదు చేయండి...',
   'mobile.kittySend': 'పంపండి',
@@ -191,10 +184,8 @@ export default {
   'mobile.kittyDiagramUpdated': 'చిహ్నం నవీకరించబడింది',
   'mobile.kittyConnectFailed': 'కనెక్షన్ విఫలమైంది, దయచేసి నెట్‌వర్క్‌ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి',
   'mobile.kittyDisconnected': 'వాయిస్ కనెక్షన్ డిస్‌కనెక్ట్ చేయబడింది, మళ్లీ కనెక్ట్ అవుతోంది...',
-  'mobile.kittyEnableServerHint':
-    'దయచేసి FEATURE_KITTY_AGENT=సర్వర్ .envలో నిజమని సెట్ చేసి, APIని పునఃప్రారంభించండి.',
-  'mobile.kittyServerDisabledBanner':
-    'ప్రస్తుత వాతావరణంలో కిట్టి వాయిస్ బ్యాకెండ్ ప్రారంభించబడలేదు మరియు ఫోటోగ్రఫీ మరియు వాయిస్ అందుబాటులో లేవు. దయచేసి సర్వర్ .envలో FEATURE_KITTY_AGENTని ప్రారంభించి, పునఃప్రారంభించండి.',
+  'mobile.kittyEnableServerHint': 'దయచేసి FEATURE_KITTY_AGENT=సర్వర్ .envలో నిజమని సెట్ చేసి, APIని పునఃప్రారంభించండి.',
+  'mobile.kittyServerDisabledBanner': 'ప్రస్తుత వాతావరణంలో కిట్టి వాయిస్ బ్యాకెండ్ ప్రారంభించబడలేదు మరియు ఫోటోగ్రఫీ మరియు వాయిస్ అందుబాటులో లేవు. దయచేసి సర్వర్ .envలో FEATURE_KITTY_AGENTని ప్రారంభించి, పునఃప్రారంభించండి.',
   'mobile.kittyDiagramPickerTitle': 'మ్యాప్‌ని ఎంచుకోండి',
   'mobile.kittyDiagramPickerLoading': 'లోడ్ అవుతోంది…',
   'mobile.kittyDiagramPickerEmpty': 'ఇంకా సేవ్ చేయబడిన మ్యాప్‌లు ఏవీ లేవు',
@@ -207,10 +198,8 @@ export default {
   'mobile.kittyNewMindmapDesktopFailed': 'కొత్త మ్యాప్ సృష్టించబడింది, కానీ దాన్ని తెరవడానికి కంప్యూటర్‌కు తెలియజేయబడదు.',
   'mobile.kittyDiagramPinned': 'పైకి పిన్ చేయండి',
   'mobile.kittyDiagramPickFailed': 'మ్యాప్‌ను లోడ్ చేయడం సాధ్యపడలేదు, దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి',
-  'mobile.kittyEphemeralScopePinned':
-    'ప్రస్తుత సెషన్ తాత్కాలిక సెషన్, దయచేసి కంప్యూటర్‌తో సమకాలీకరించడానికి కొత్త సేవ్ చేసిన మ్యాప్‌ను ఎంచుకోండి లేదా సృష్టించండి.',
-  'mobile.kittyEphemeralScopeDegraded':
-    'కంప్యూటర్‌తో జత చేయడం సమకాలీకరించబడకపోవచ్చు, దయచేసి మళ్లీ కనెక్ట్ చేయడానికి సేవ్ చేసిన మ్యాప్‌ను తెరవండి.',
+  'mobile.kittyEphemeralScopePinned': 'ప్రస్తుత సెషన్ తాత్కాలిక సెషన్, దయచేసి కంప్యూటర్‌తో సమకాలీకరించడానికి కొత్త సేవ్ చేసిన మ్యాప్‌ను ఎంచుకోండి లేదా సృష్టించండి.',
+  'mobile.kittyEphemeralScopeDegraded': 'కంప్యూటర్‌తో జత చేయడం సమకాలీకరించబడకపోవచ్చు, దయచేసి మళ్లీ కనెక్ట్ చేయడానికి సేవ్ చేసిన మ్యాప్‌ను తెరవండి.',
   'mobile.kittyDesktopJumpFailed': 'మ్యాప్ స్విచ్ చేయబడింది, కానీ కంప్యూటర్‌కు తెలియజేయబడదు',
   'mobile.kittyDiagramSelected': 'మ్యాప్ ఎంచుకోబడింది మరియు కంప్యూటర్‌లో ఏకకాలంలో తెరవబడుతుంది.',
   'mobile.kittyCurrentDiagramLabel': 'ప్రస్తుత చిహ్నం',
@@ -219,28 +208,22 @@ export default {
   'mobile.kittyHubSourceLive': 'హబ్: నిజ సమయం',
   'mobile.kittyHubSourceLibrary': 'హబ్: లైబ్రరీ',
   'mobile.kittyHubSourceEmpty': 'హబ్: ఖాళీ',
-  'mobile.kittyMicPttTitle':
-    'మాట్లాడటానికి నొక్కి పట్టుకోండి, పంపడానికి విడుదల చేయండి; మాట్లాడటానికి ఇన్‌పుట్ బాక్స్ వెలుపల స్పేస్ బార్‌ని నొక్కి పట్టుకోండి.',
-  'mobile.kittyMicPttAria':
-    'మాట్లాడటానికి నొక్కి, పట్టుకోండి: ప్రసంగాన్ని సేకరించడానికి బటన్‌ను నొక్కి, పట్టుకోండి, ఆపడానికి మరియు పంపడానికి విడుదల చేయండి. మీరు ఇన్‌పుట్ బాక్స్ వెలుపల స్పేస్ బార్‌ను పట్టుకోవచ్చు; టెక్స్ట్ ఇన్‌పుట్ ఆన్ చేయబడినప్పుడు మరియు ఇన్‌పుట్ బాక్స్ ఫోకస్ చేయబడినప్పుడు ఖాళీలు ఇప్పటికీ ఇన్‌పుట్ ఖాళీలు.',
+  'mobile.kittyMicPttTitle': 'మాట్లాడటానికి నొక్కి పట్టుకోండి, పంపడానికి విడుదల చేయండి; మాట్లాడటానికి ఇన్‌పుట్ బాక్స్ వెలుపల స్పేస్ బార్‌ని నొక్కి పట్టుకోండి.',
+  'mobile.kittyMicPttAria': 'మాట్లాడటానికి నొక్కి, పట్టుకోండి: ప్రసంగాన్ని సేకరించడానికి బటన్‌ను నొక్కి, పట్టుకోండి, ఆపడానికి మరియు పంపడానికి విడుదల చేయండి. మీరు ఇన్‌పుట్ బాక్స్ వెలుపల స్పేస్ బార్‌ను పట్టుకోవచ్చు; టెక్స్ట్ ఇన్‌పుట్ ఆన్ చేయబడినప్పుడు మరియు ఇన్‌పుట్ బాక్స్ ఫోకస్ చేయబడినప్పుడు ఖాళీలు ఇప్పటికీ ఇన్‌పుట్ ఖాళీలు.',
   'mobile.kittyHoldToSpeak': 'మాట్లాడటానికి పట్టుకోండి',
   'mobile.kittyReleaseToSend': 'పంపడానికి విడుదల చేయండి',
   'mobile.kittyListenManual': 'పట్టుకొని చెప్పు',
   'mobile.kittyListenAuto': 'స్వయంచాలకంగా వినడం',
-  'mobile.kittyListenAutoHint':
-    'హాఫ్-డ్యూప్లెక్స్: మైక్ వింటున్నప్పుడు మాత్రమే ఆన్‌లో ఉంటుంది మరియు కిట్టి మాట్లాడుతున్నప్పుడు ఆఫ్‌లో ఉంటుంది.',
+  'mobile.kittyListenAutoHint': 'హాఫ్-డ్యూప్లెక్స్: మైక్ వింటున్నప్పుడు మాత్రమే ఆన్‌లో ఉంటుంది మరియు కిట్టి మాట్లాడుతున్నప్పుడు ఆఫ్‌లో ఉంటుంది.',
   'mobile.kittyListenModeToggle': 'స్వయంచాలకంగా వినడాన్ని మార్చండి',
   'mobile.kittyListening': 'వింటున్నాను',
   'mobile.kittySpeaking': 'ప్రత్యుత్తరం ఇస్తున్నారు',
   'mobile.kittyThinking': 'ఆలోచిస్తున్నాను',
   'mobile.kittyTapToListen': 'వినడం ప్రారంభించడానికి క్లిక్ చేయండి',
   'mobile.kittyTapToStopListen': 'ఆపడానికి క్లిక్ చేయండి',
-  'mobile.kittyMicInsecure':
-    'ప్రస్తుత పేజీ సురక్షిత కనెక్షన్ (HTTPS) కాదు మరియు మైక్రోఫోన్ ఆఫ్ చేయబడింది. దయచేసి బదులుగా కీబోర్డ్‌ని ఉపయోగించండి.',
-  'mobile.kittyMicToggleTitle':
-    'మాట్లాడటానికి నొక్కి పట్టుకోండి, పంపడానికి విడుదల చేయండి; మాట్లాడటానికి ఇన్‌పుట్ బాక్స్ వెలుపల ఉన్న స్పేస్ బార్‌ని నొక్కి పట్టుకోండి.',
-  'mobile.kittyMicToggleAria':
-    'మాట్లాడటానికి నొక్కి పట్టుకోండి: ప్రసంగాన్ని సేకరించడానికి బటన్‌ను నొక్కి పట్టుకోండి, ఆపివేయడానికి విడుదల చేయండి.',
+  'mobile.kittyMicInsecure': 'ప్రస్తుత పేజీ సురక్షిత కనెక్షన్ (HTTPS) కాదు మరియు మైక్రోఫోన్ ఆఫ్ చేయబడింది. దయచేసి బదులుగా కీబోర్డ్‌ని ఉపయోగించండి.',
+  'mobile.kittyMicToggleTitle': 'మాట్లాడటానికి నొక్కి పట్టుకోండి, పంపడానికి విడుదల చేయండి; మాట్లాడటానికి ఇన్‌పుట్ బాక్స్ వెలుపల ఉన్న స్పేస్ బార్‌ని నొక్కి పట్టుకోండి.',
+  'mobile.kittyMicToggleAria': 'మాట్లాడటానికి నొక్కి పట్టుకోండి: ప్రసంగాన్ని సేకరించడానికి బటన్‌ను నొక్కి పట్టుకోండి, ఆపివేయడానికి విడుదల చేయండి.',
   'mobile.kittyClickWheelAria': 'నోడ్‌లను స్వైప్ చేయండి లేదా నొక్కండి',
   'mobile.kittyClickWheelHint': 'ఎడమ లేదా కుడికి స్వైప్ చేయండి లేదా క్లిక్ చేయండి: బ్రాంచ్ → చైల్డ్ నోడ్',
   'mobile.kittyClickWheelEmptyLabel': 'పేరులేని నోడ్',
@@ -250,22 +233,17 @@ export default {
   'mobile.kittyClickWheelNext': 'తదుపరి నోడ్',
   'mobile.kittyClickWheelSelect': 'ప్రస్తుత నోడ్‌ని ఎంచుకోండి',
   'mobile.kittyLlmRowAria': 'AI మోడల్‌ని ఎంచుకోండి',
-  'mobile.kittyPhotoNeedsDiagram':
-    'దయచేసి ముందుగా సేవ్ చేసిన చిహ్నాన్ని తెరవండి లేదా ఎంచుకోండి, ఆపై వచనాన్ని సంగ్రహించడానికి ఫోటో తీయండి.',
+  'mobile.kittyPhotoNeedsDiagram': 'దయచేసి ముందుగా సేవ్ చేసిన చిహ్నాన్ని తెరవండి లేదా ఎంచుకోండి, ఆపై వచనాన్ని సంగ్రహించడానికి ఫోటో తీయండి.',
   'mobile.kittyPhotoInvalidType': 'దయచేసి JPG, PNG లేదా WebP చిత్రాన్ని ఎంచుకోండి.',
   'mobile.kittyPhotoTooLarge': 'చిత్రం చాలా పెద్దది, గరిష్టంగా 10MB.',
   'mobile.kittyPhotoProgressDetecting': 'ఫోటోలను ప్రాసెస్ చేస్తోంది...',
   'mobile.kittyPhotoUserBubble': '📷 ఫోటోలు',
   'mobile.kittyPhotoUntitledMap': 'మైండ్ మ్యాప్',
-  'mobile.kittyPhotoHanddrawnReply':
-    'చేతితో గీసిన మైండ్ మ్యాప్ "{topic}" కనుగొనబడింది. కాన్వాస్‌కు పునర్నిర్మించబడింది, డాక్యుమెంట్ సారాంశానికి నిర్మాణ అవుట్‌లైన్ సేవ్ చేయబడింది.',
-  'mobile.kittyPhotoHanddrawnLocalReply':
-    'చేతితో గీసిన మైండ్ మ్యాప్ "{topic}" కనుగొనబడింది. స్థానికంగా పునర్నిర్మించబడింది, డాక్యుమెంట్ సారాంశానికి నిర్మాణ రూపురేఖలు సేవ్ చేయబడ్డాయి. గ్యాలరీ సమకాలీకరణ పూర్తి కాలేదు. కాన్వాస్ నవీకరించబడకపోతే, దయచేసి చిహ్నాన్ని మళ్లీ తెరవండి.',
-  'mobile.kittyPhotoOcrReply':
-    'గుర్తించబడిన చిత్ర వచనం:\n{excerpt}\n\nపూర్తి టెక్స్ట్ డాక్యుమెంట్ సారాంశంలో సేవ్ చేయబడింది.',
+  'mobile.kittyPhotoHanddrawnReply': 'చేతితో గీసిన మైండ్ మ్యాప్ "{topic}" కనుగొనబడింది. కాన్వాస్‌కు పునర్నిర్మించబడింది, డాక్యుమెంట్ సారాంశానికి నిర్మాణ అవుట్‌లైన్ సేవ్ చేయబడింది.',
+  'mobile.kittyPhotoHanddrawnLocalReply': 'చేతితో గీసిన మైండ్ మ్యాప్ "{topic}" కనుగొనబడింది. స్థానికంగా పునర్నిర్మించబడింది, డాక్యుమెంట్ సారాంశానికి నిర్మాణ రూపురేఖలు సేవ్ చేయబడ్డాయి. గ్యాలరీ సమకాలీకరణ పూర్తి కాలేదు. కాన్వాస్ నవీకరించబడకపోతే, దయచేసి చిహ్నాన్ని మళ్లీ తెరవండి.',
+  'mobile.kittyPhotoOcrReply': 'గుర్తించబడిన చిత్ర వచనం:\n{excerpt}\n\nపూర్తి టెక్స్ట్ డాక్యుమెంట్ సారాంశంలో సేవ్ చేయబడింది.',
   'mobile.kittyPhotoUploadFailed': 'ఫోటో అప్‌లోడ్ విఫలమైంది.',
-  'mobile.kittyPickDiagramToEdit':
-    'దయచేసి సేవ్ చేయబడిన చిహ్నాన్ని తెరవండి లేదా ఎంచుకోండి, ఆపై మాట్లాడటానికి నొక్కి పట్టుకోండి లేదా సవరించడానికి వచనాన్ని నమోదు చేయండి.',
+  'mobile.kittyPickDiagramToEdit': 'దయచేసి సేవ్ చేయబడిన చిహ్నాన్ని తెరవండి లేదా ఎంచుకోండి, ఆపై మాట్లాడటానికి నొక్కి పట్టుకోండి లేదా సవరించడానికి వచనాన్ని నమోదు చేయండి.',
   'mobile.kittyHubSyncFailed': 'చిహ్నాన్ని కిట్టికి సింక్ చేయడం సాధ్యపడలేదు, దయచేసి నెట్‌వర్క్‌ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.',
   'mobile.kittyDesktopDiagramFollowed': 'కంప్యూటర్‌లో తెరిచిన ఐకాన్‌కు మారారు',
   'mobile.kittyScopeDivergence': 'కంప్యూటర్‌లో మరో మ్యాప్ తెరవబడింది. దయచేసి ఎలా సమకాలీకరించాలో ఎంచుకోండి:',
@@ -279,8 +257,7 @@ export default {
   'browserPlugin.back': 'తిరిగి',
   'browserPlugin.heroMark': 'మాట్',
   'browserPlugin.heroTitle': 'బ్రౌజర్ ప్లగ్-ఇన్',
-  'browserPlugin.heroBody':
-    'మీరు చూస్తున్న వెబ్‌పేజీని మైండ్ మ్యాప్‌లో సేకరించి, ఈ పేజీతో MindMateని అడగండి. మీరు బోధన వెబ్‌సైట్‌ల నుండి పత్రాలను కూడా సేకరించవచ్చు.',
+  'browserPlugin.heroBody': 'మీరు చూస్తున్న వెబ్‌పేజీని మైండ్ మ్యాప్‌లో సేకరించి, ఈ పేజీతో MindMateని అడగండి. మీరు బోధన వెబ్‌సైట్‌ల నుండి పత్రాలను కూడా సేకరించవచ్చు.',
   'browserPlugin.downloadChrome': 'Chrome బ్రౌజర్',
   'browserPlugin.downloadEdge': 'ఎడ్జ్ బ్రౌజర్',
   'browserPlugin.entryTitle': 'వెబ్ పేజీ నుండి మ్యాప్‌లు, సంభాషణలు మరియు పత్రాల వరకు',
@@ -288,20 +265,15 @@ export default {
   'browserPlugin.cardMapTitle': 'మైండ్ మ్యాప్‌లను రూపొందించండి',
   'browserPlugin.cardMapBody': 'ప్రస్తుత పేజీని లేదా మీరు ఎంచుకున్న వచనాన్ని చదవండి మరియు PNG మ్యాప్‌ను డౌన్‌లోడ్ చేయండి.',
   'browserPlugin.cardChatTitle': 'వెబ్ పేజీతో ప్రశ్న అడగండి',
-  'browserPlugin.cardChatBody':
-    'కొత్త సంభాషణ యొక్క మొదటి పంక్తిని ప్రస్తుత వెబ్ పేజీకి జోడించి, కథనాలు లేదా పాఠాల ఉదాహరణల గురించి ప్రశ్నలు అడగవచ్చు.',
+  'browserPlugin.cardChatBody': 'కొత్త సంభాషణ యొక్క మొదటి పంక్తిని ప్రస్తుత వెబ్ పేజీకి జోడించి, కథనాలు లేదా పాఠాల ఉదాహరణల గురించి ప్రశ్నలు అడగవచ్చు.',
   'browserPlugin.cardDocTitle': 'బోధనా పత్రాలను సంగ్రహించండి',
-  'browserPlugin.cardDocBody':
-    'CNKI, నేషనల్ స్మార్ట్ ఎడ్యుకేషన్ ప్లాట్‌ఫారమ్, Baidu లైబ్రరీ మరియు ఇతర సైట్‌లలో మీ స్థానిక యంత్రానికి పత్రాలను సేవ్ చేయండి.',
+  'browserPlugin.cardDocBody': 'CNKI, నేషనల్ స్మార్ట్ ఎడ్యుకేషన్ ప్లాట్‌ఫారమ్, Baidu లైబ్రరీ మరియు ఇతర సైట్‌లలో మీ స్థానిక యంత్రానికి పత్రాలను సేవ్ చేయండి.',
   'browserPlugin.mapTitle': 'ఒక క్లిక్‌తో వెబ్ పేజీలను సవరించగలిగే మ్యాప్‌లుగా మార్చండి',
-  'browserPlugin.mapBody':
-    'టూల్‌బార్, కుడి-క్లిక్ మెను లేదా షార్ట్‌కట్ కీల నుండి ప్రారంభించండి. వచనం ఎంచుకోనప్పుడు, ప్రధాన వచనం వీలైనంత ఎక్కువగా తీసుకోబడుతుంది.',
+  'browserPlugin.mapBody': 'టూల్‌బార్, కుడి-క్లిక్ మెను లేదా షార్ట్‌కట్ కీల నుండి ప్రారంభించండి. వచనం ఎంచుకోనప్పుడు, ప్రధాన వచనం వీలైనంత ఎక్కువగా తీసుకోబడుతుంది.',
   'browserPlugin.chatTitle': 'ఈ పేజీలో ప్రశ్నలు అడగండి',
-  'browserPlugin.chatBody':
-    'ప్రస్తుత వెబ్ పేజీ కంటెంట్‌ను చేర్చు తనిఖీ చేయండి. నేషనల్ స్మార్ట్ ఎడ్యుకేషన్ ప్లాట్‌ఫారమ్ యొక్క కోర్సు ఉదాహరణలు కోర్స్‌వేర్ మరియు టీచింగ్ డిజైన్ నుండి వచనాన్ని మిళితం చేస్తాయి.',
+  'browserPlugin.chatBody': 'ప్రస్తుత వెబ్ పేజీ కంటెంట్‌ను చేర్చు తనిఖీ చేయండి. నేషనల్ స్మార్ట్ ఎడ్యుకేషన్ ప్లాట్‌ఫారమ్ యొక్క కోర్సు ఉదాహరణలు కోర్స్‌వేర్ మరియు టీచింగ్ డిజైన్ నుండి వచనాన్ని మిళితం చేస్తాయి.',
   'browserPlugin.docTitle': 'బోధన వెబ్‌సైట్ నుండి నేరుగా పత్రాలను పొందండి',
-  'browserPlugin.docBody':
-    'CNKI రీడింగ్ పేజీలు, స్మార్ట్ ఎడ్యుకేషన్ లెసన్ ఉదాహరణలు మరియు లైబ్రరీ పేజీలను గుర్తించండి మరియు PDF లేదా టెక్స్ట్‌ను స్థానికంగా సేవ్ చేయండి.',
+  'browserPlugin.docBody': 'CNKI రీడింగ్ పేజీలు, స్మార్ట్ ఎడ్యుకేషన్ లెసన్ ఉదాహరణలు మరియు లైబ్రరీ పేజీలను గుర్తించండి మరియు PDF లేదా టెక్స్ట్‌ను స్థానికంగా సేవ్ చేయండి.',
   'meta.pageTitle.publicDashboard': 'MG నేషనల్ డేటా సెంటర్',
   'meta.pageTitle.schoolDashboard': 'పాఠశాల డాష్‌బోర్డ్',
   'meta.pageTitle.smartResponse': 'తెలివైన ప్రతిస్పందన',
@@ -337,8 +309,7 @@ export default {
   'settings.language.canvasInputLaptop': 'నోట్బుక్',
   'settings.language.canvasInputMobile': 'సెల్ ఫోన్',
   'settings.language.canvasInputBoard': 'ఎలక్ట్రానిక్ వైట్‌బోర్డ్',
-  'settings.language.canvasInputHint':
-    'ఈ పరికరంలో సేవ్ చేయండి. జూమ్ చేయడానికి కీబోర్డ్ మరియు మౌస్ వీల్‌ని ఉపయోగించండి, తొలగించడానికి ఎడమ మరియు కుడికి లాగండి మరియు అదే స్థాయి నోడ్‌లను జోడించడానికి పైకి క్రిందికి లాగండి. నోట్‌బుక్‌లను ఒక వేలు ఎంపిక మరియు రెండు వేళ్లతో ప్యానింగ్ చేయడం. మొబైల్ ఫోన్‌లో ఒక వేలితో లాగి పాన్ చేయండి. ఎలక్ట్రానిక్ వైట్‌బోర్డ్‌పై ప్యాన్ చేయడానికి రెండు వేళ్లను ఉపయోగించండి, తొలగించడానికి ఎడమ మరియు కుడికి స్వైప్ చేయండి, అదే స్థాయి నోడ్‌లను జోడించడానికి పైకి క్రిందికి స్వైప్ చేయండి మరియు బ్రాంచ్ బటన్‌ను పెద్దదిగా చేయండి.',
+  'settings.language.canvasInputHint': 'ఈ పరికరంలో సేవ్ చేయండి. జూమ్ చేయడానికి కీబోర్డ్ మరియు మౌస్ వీల్‌ని ఉపయోగించండి, తొలగించడానికి ఎడమ మరియు కుడికి లాగండి మరియు అదే స్థాయి నోడ్‌లను జోడించడానికి పైకి క్రిందికి లాగండి. నోట్‌బుక్‌లను ఒక వేలు ఎంపిక మరియు రెండు వేళ్లతో ప్యానింగ్ చేయడం. మొబైల్ ఫోన్‌లో ఒక వేలితో లాగి పాన్ చేయండి. ఎలక్ట్రానిక్ వైట్‌బోర్డ్‌పై ప్యాన్ చేయడానికి రెండు వేళ్లను ఉపయోగించండి, తొలగించడానికి ఎడమ మరియు కుడికి స్వైప్ చేయండి, అదే స్థాయి నోడ్‌లను జోడించడానికి పైకి క్రిందికి స్వైప్ చేయండి మరియు బ్రాంచ్ బటన్‌ను పెద్దదిగా చేయండి.',
   'settings.language.bilingualUi': 'ద్విభాషా ఇంటర్ఫేస్',
   'settings.language.bilingualUiOff': 'మూసివేత',
   'settings.language.bilingualUiOn': 'ఆన్ చేయండి',
@@ -352,15 +323,13 @@ export default {
   'settings.tabs.knowledge': 'వ్యక్తిగత జ్ఞానం బేస్',
   'settings.knowledge.testing': 'పరీక్షలో ఉంది',
   'settings.tabs.aria': 'వర్గాలను సెట్ చేయండి',
-  'settings.models.hint':
-    'Paste your own API URL, key, and model name. After you save, canvas, image reading, and other text AI use this channel ahead of the school and the platform. Knowledge, file reading, and live voice stay on the platform.',
+  'settings.models.hint': 'Paste your own API URL, key, and model name. After you save, canvas, image reading, and other text AI use this channel ahead of the school and the platform. Knowledge, file reading, and live voice stay on the platform.',
   'settings.models.open': 'Set a custom model',
   'settings.models.loading': 'Loading model settings',
   'settings.models.loadFail': 'Could not load model settings',
   'settings.models.provider': 'Model platform',
   'settings.models.usePlatform': 'Use MindGraph platform settings',
-  'settings.models.platformKept':
-    'Saved URL, key, and model stay on this account. Switch back to keep using them.',
+  'settings.models.platformKept': 'Saved URL, key, and model stay on this account. Switch back to keep using them.',
   'settings.models.protocol': 'Protocol',
   'settings.models.protocolChat': 'Chat Completions',
   'settings.models.protocolResponses': 'Responses',
@@ -406,19 +375,16 @@ export default {
   'settings.models.probeOk': 'Model channel connected.',
   'settings.models.probeFail': 'Connection failed. Check the URL, key, and model name.',
   'settings.models.keyWhitespace': 'The key cannot contain spaces',
-  'settings.models.keyTooShort':
-    'The key looks incomplete. Check that a character was not left off',
+  'settings.models.keyTooShort': 'The key looks incomplete. Check that a character was not left off',
   'settings.models.keyShapeSk': 'This key starts with sk-. Copy the whole value from the console',
   'settings.models.keyShapeZhipu': 'A Zhipu key is two parts, ID.secret. Copy the whole value',
-  'settings.models.keyShapeVolcengine':
-    'The Doubao key looks incomplete. Copy it again from the Ark console',
+  'settings.models.keyShapeVolcengine': 'The Doubao key looks incomplete. Copy it again from the Ark console',
   'settings.models.keyShapeGemini': 'A Gemini key starts with AIza. Copy the whole value',
   'settings.models.keyShapeAnthropic': 'An Anthropic key starts with sk-ant-. Copy the whole value',
   'settings.models.urlInvalid': 'The API address must start with http:// or https://',
   'settings.models.modelInvalid': 'The model name looks incomplete',
   'settings.models.errInvalidKey': 'The key was rejected. Copy it again from the platform console',
-  'settings.models.errQuota':
-    'The account balance or quota is used up. Check billing on the platform',
+  'settings.models.errQuota': 'The account balance or quota is used up. Check billing on the platform',
   'settings.models.errModel': 'That model does not exist, or this account has not enabled it',
   'settings.models.errRate': 'Too many requests. Wait a moment and try again',
   'settings.models.errBadRequest': 'The address, protocol, or parameters were rejected',
@@ -429,17 +395,13 @@ export default {
   'settings.models.removed': 'Removed. Text AI is back on the school or platform channel.',
   'settings.models.incomplete': 'Enter the API URL, key, and model name.',
   'settings.knowledge.uploadsTitle': 'నా అప్‌లోడ్',
-  'settings.knowledge.uploadsHint':
-    'PDF, Word, టెక్స్ట్ మరియు ఇమేజ్‌లు తిరిగి పొందడం కోసం MindChunkని నమోదు చేస్తాయి.',
+  'settings.knowledge.uploadsHint': 'PDF, Word, టెక్స్ట్ మరియు ఇమేజ్‌లు తిరిగి పొందడం కోసం MindChunkని నమోదు చేస్తాయి.',
   'settings.knowledge.drop': 'ఫైల్‌లను క్లిక్ చేయండి లేదా లాగండి',
-  'settings.knowledge.formats':
-    'PDF, DOCX, TXT, MD, JPG, PNG. 10MB each, up to 10 files in a folder.',
+  'settings.knowledge.formats': 'PDF, DOCX, TXT, MD, JPG, PNG. 10MB each, up to 10 files in a folder.',
   'settings.knowledge.empty': 'ఇంకా డేటా అప్‌లోడ్ చేయబడలేదు',
   'settings.knowledge.loading': 'డేటా చదవడం',
-  'settings.knowledge.panelHint':
-    'వ్యక్తిగత నాలెడ్జ్ బేస్‌ని ప్రారంభించడానికి ఫోల్డర్‌ను ఎంచుకుని, ప్రాసెసింగ్ కోసం పత్రాలను అప్‌లోడ్ చేయండి.',
-  'settings.knowledge.chooseOne':
-    'Tencent IMAకి కనెక్ట్ చేయడం వలన వ్యక్తిగత నాలెడ్జ్ బేస్ మూసివేయబడుతుంది మరియు మీరు రెండింటిలో ఒకదాన్ని మాత్రమే ఎంచుకోవచ్చు.',
+  'settings.knowledge.panelHint': 'వ్యక్తిగత నాలెడ్జ్ బేస్‌ని ప్రారంభించడానికి ఫోల్డర్‌ను ఎంచుకుని, ప్రాసెసింగ్ కోసం పత్రాలను అప్‌లోడ్ చేయండి.',
+  'settings.knowledge.chooseOne': 'Tencent IMAకి కనెక్ట్ చేయడం వలన వ్యక్తిగత నాలెడ్జ్ బేస్ మూసివేయబడుతుంది మరియు మీరు రెండింటిలో ఒకదాన్ని మాత్రమే ఎంచుకోవచ్చు.',
   'settings.knowledge.defaultPackage': 'డిఫాల్ట్ నాలెడ్జ్ బేస్',
   'settings.knowledge.defaultBadge': 'డిఫాల్ట్',
   'settings.knowledge.rename': 'పేరు మార్చండి',
@@ -455,22 +417,18 @@ export default {
   'settings.knowledge.folderName': 'నాలెడ్జ్ బేస్ {n}',
   'settings.knowledge.folderLimit': '3 ఫోల్డర్‌ల వరకు',
   'settings.knowledge.folderFull': 'ఈ ఫోల్డర్‌లో ఇప్పటికే 10 ఫైల్‌లు ఉన్నాయి',
-  'settings.knowledge.packageFull':
-    'డేటా ప్యాకేజీ నిండింది. అప్‌లోడ్ చేయడానికి ముందు దాన్ని క్రమబద్ధీకరించడానికి దయచేసి నాలెడ్జ్ బేస్ పేజీకి వెళ్లండి.',
+  'settings.knowledge.packageFull': 'డేటా ప్యాకేజీ నిండింది. అప్‌లోడ్ చేయడానికి ముందు దాన్ని క్రమబద్ధీకరించడానికి దయచేసి నాలెడ్జ్ బేస్ పేజీకి వెళ్లండి.',
   'settings.knowledge.delete': 'తొలగించు',
   'settings.knowledge.imaButton': 'TencentIMA',
   'settings.knowledge.imaTitle': 'టెన్సెంట్ ఇమా',
-  'settings.knowledge.imaHint':
-    'Connect a Tencent IMA knowledge base so retrieval can use it alongside your uploads.',
+  'settings.knowledge.imaHint': 'Connect a Tencent IMA knowledge base so retrieval can use it alongside your uploads.',
   'settings.knowledge.imaClientId': 'క్లయింట్ ID',
   'settings.knowledge.imaApiKey': 'API కీ',
   'settings.knowledge.imaConnect': 'కనెక్ట్ చేయండి',
   'settings.knowledge.imaOpen': 'ఓపెన్ ఇమా',
   'settings.knowledge.imaNeedBoth': 'దయచేసి క్లయింట్ ID మరియు API కీని పూరించండి',
-  'settings.knowledge.imaHeld':
-    'The key stays in this window only. MindChunk retrieval does not read IMA yet.',
-  'settings.knowledge.imaUseKnowledge':
-    'వ్యక్తిగత నాలెడ్జ్ బేస్ మార్చబడింది మరియు టెన్సెంట్ IMA డిస్‌కనెక్ట్ చేయబడింది. మీరు రెండింటిలో ఒకదాన్ని మాత్రమే ఎంచుకోవచ్చు.',
+  'settings.knowledge.imaHeld': 'The key stays in this window only. MindChunk retrieval does not read IMA yet.',
+  'settings.knowledge.imaUseKnowledge': 'వ్యక్తిగత నాలెడ్జ్ బేస్ మార్చబడింది మరియు టెన్సెంట్ IMA డిస్‌కనెక్ట్ చేయబడింది. మీరు రెండింటిలో ఒకదాన్ని మాత్రమే ఎంచుకోవచ్చు.',
   'settings.knowledge.process.empty': 'ఇంకా ఫైల్‌లు లేవు',
   'settings.knowledge.process.pending': 'ప్రాసెసింగ్ కోసం వేచి ఉంది',
   'settings.knowledge.process.queued': 'క్యూలో ఉన్నారు',
@@ -488,34 +446,25 @@ export default {
   'settings.version.chinese': 'ప్రొఫెషనల్ మోడ్',
   'settings.version.international': 'సాధారణ మోడ్',
   'landing.international.subtitle': 'విశ్వంలో అత్యంత శక్తివంతమైన AI ఆలోచన రేఖాచిత్రం ఉత్పత్తి సాఫ్ట్‌వేర్',
-  'landing.international.promptPlaceholder':
-    'అంశాన్ని వివరించండి మరియు రేఖాచిత్రం రకాన్ని పేర్కొనండి, ఉదాహరణకు "సాంద్రతను కొలవడానికి ప్రయోగాత్మక దశలను చూపించడానికి ఫ్లో చార్ట్‌ని ఉపయోగించండి"...',
+  'landing.international.promptPlaceholder': 'అంశాన్ని వివరించండి మరియు రేఖాచిత్రం రకాన్ని పేర్కొనండి, ఉదాహరణకు "సాంద్రతను కొలవడానికి ప్రయోగాత్మక దశలను చూపించడానికి ఫ్లో చార్ట్‌ని ఉపయోగించండి"...',
   'landing.international.examplesTitle': 'సిఫార్సు ప్రేరణ',
   'landing.international.example1': '"కిరణజన్య సంయోగక్రియ" గురించి మైండ్ మ్యాప్‌ను రూపొందించండి',
-  'landing.international.example2':
-    '"సకశేరుకాలు" నాలుగు శాఖలుగా వర్గీకరించడానికి చెట్టు రేఖాచిత్రాన్ని ఉపయోగించండి: చేపలు, ఉభయచరాలు, సరీసృపాలు మరియు క్షీరదాలు',
-  'landing.international.example3':
-    '"వస్తువు యొక్క సాంద్రతను కొలవడం" యొక్క ప్రయోగాత్మక దశలను చూపించడానికి ఫ్లో చార్ట్‌ను ఉపయోగించండి: ద్రవ్యరాశిని తూకం వేయండి, వాల్యూమ్‌ను కొలవండి, లెక్కించండి మరియు ముగింపును రికార్డ్ చేయండి',
-  'landing.international.example4':
-    '"మొక్క కణాలు" మరియు "జంతు కణాలు" మధ్య సారూప్యతలు మరియు వ్యత్యాసాలను పోల్చడానికి డబుల్ బబుల్ చార్ట్‌ను ఉపయోగించండి',
-  'landing.international.example5':
-    '"ఒక వేరియబుల్ యొక్క క్వాడ్రాటిక్ ఈక్వేషన్స్" కుళ్ళిపోవడానికి బ్రాకెట్ రేఖాచిత్రాలను ఉపయోగించండి: ప్రామాణిక సూత్రం, వివక్షత, మూల సూత్రం, చిత్రం మరియు మూలాల మధ్య సంబంధం',
-  'landing.international.example6':
-    '"న్యూటన్ యొక్క త్రీ లాస్" యొక్క ముఖ్య భావనలను వివరించడానికి బబుల్ చార్ట్‌ను రూపొందించండి',
+  'landing.international.example2': '"సకశేరుకాలు" నాలుగు శాఖలుగా వర్గీకరించడానికి చెట్టు రేఖాచిత్రాన్ని ఉపయోగించండి: చేపలు, ఉభయచరాలు, సరీసృపాలు మరియు క్షీరదాలు',
+  'landing.international.example3': '"వస్తువు యొక్క సాంద్రతను కొలవడం" యొక్క ప్రయోగాత్మక దశలను చూపించడానికి ఫ్లో చార్ట్‌ను ఉపయోగించండి: ద్రవ్యరాశిని తూకం వేయండి, వాల్యూమ్‌ను కొలవండి, లెక్కించండి మరియు ముగింపును రికార్డ్ చేయండి',
+  'landing.international.example4': '"మొక్క కణాలు" మరియు "జంతు కణాలు" మధ్య సారూప్యతలు మరియు వ్యత్యాసాలను పోల్చడానికి డబుల్ బబుల్ చార్ట్‌ను ఉపయోగించండి',
+  'landing.international.example5': '"ఒక వేరియబుల్ యొక్క క్వాడ్రాటిక్ ఈక్వేషన్స్" కుళ్ళిపోవడానికి బ్రాకెట్ రేఖాచిత్రాలను ఉపయోగించండి: ప్రామాణిక సూత్రం, వివక్షత, మూల సూత్రం, చిత్రం మరియు మూలాల మధ్య సంబంధం',
+  'landing.international.example6': '"న్యూటన్ యొక్క త్రీ లాస్" యొక్క ముఖ్య భావనలను వివరించడానికి బబుల్ చార్ట్‌ను రూపొందించండి',
   'landing.international.phaseRequestSent': 'అభ్యర్థన పంపబడింది',
   'landing.international.phaseServerReceived': 'సర్వర్ అభ్యర్థనను స్వీకరించింది',
   'landing.international.phaseGenerating': 'చిహ్నాన్ని రూపొందిస్తోంది...',
   'landing.international.phasePleaseWait': 'దయచేసి వేచి ఉండండి, AI కంటెంట్‌ను నిర్వహిస్తోంది',
-  'landing.international.generatingWithTopic':
-    'విషయం: {topic}, {diagramType}ని రూపొందిస్తోంది, దయచేసి వేచి ఉండండి.',
+  'landing.international.generatingWithTopic': 'విషయం: {topic}, {diagramType}ని రూపొందిస్తోంది, దయచేసి వేచి ఉండండి.',
   'landing.international.topicUnknown': 'మీ అంశం',
   'landing.international.diagramTypePending': 'ఇలస్ట్రేషన్',
   'landing.international.errorRateLimit': 'అభ్యర్థన చాలా తరచుగా ఉంది, దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి',
   'landing.international.errorTimeout': 'తరం సమయం ముగిసింది, దయచేసి మళ్లీ ప్రయత్నించండి',
-  'landing.international.errorContentFilter':
-    'కంటెంట్ ప్రాసెస్ చేయబడదు, దయచేసి వివరణను సర్దుబాటు చేసి, మళ్లీ ప్రయత్నించండి',
-  'landing.international.errorValidation':
-    'ప్రాంప్ట్‌ను అర్థం చేసుకోవడం సాధ్యం కాలేదు, దయచేసి టాపిక్ మరియు ఐకాన్ రకాన్ని జోడించండి',
+  'landing.international.errorContentFilter': 'కంటెంట్ ప్రాసెస్ చేయబడదు, దయచేసి వివరణను సర్దుబాటు చేసి, మళ్లీ ప్రయత్నించండి',
+  'landing.international.errorValidation': 'ప్రాంప్ట్‌ను అర్థం చేసుకోవడం సాధ్యం కాలేదు, దయచేసి టాపిక్ మరియు ఐకాన్ రకాన్ని జోడించండి',
   'landing.international.errorGeneration': 'చిహ్నం రూపొందించడం విఫలమైంది, దయచేసి మళ్లీ ప్రయత్నించండి',
   'landing.international.errorInternal': 'సేవ తాత్కాలికంగా అసాధారణమైనది, దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి.',
   'landing.international.errorStreamEmpty': 'ఫలితాలు ఏవీ అందించబడలేదు, దయచేసి మళ్లీ ప్రయత్నించండి.',
@@ -543,12 +492,10 @@ export default {
   'swissGlass.hero.imagePreview.ribbon': 'ప్రివ్యూ',
   'swissGlass.hero.imagePreview.title': 'చిత్రాలను వీక్షించండి',
   'swissGlass.hero.imagePreview.line1': 'ప్రస్తుత చిత్రాన్ని బ్రౌజ్ చేయడానికి ఎడమ మరియు కుడికి మారండి',
-  'swissGlass.hero.imagePreview.hint':
-    'పాన్ చేయడానికి లాగండి. స్క్రోల్ వీల్ జూమ్. పొడవైన చిత్రాలను బ్రౌజ్ చేయడానికి స్క్రోల్ వీల్‌ని మరియు జూమ్ చేయడానికి Ctrl+స్క్రోల్ వీల్‌ని ఉపయోగించండి.',
+  'swissGlass.hero.imagePreview.hint': 'పాన్ చేయడానికి లాగండి. స్క్రోల్ వీల్ జూమ్. పొడవైన చిత్రాలను బ్రౌజ్ చేయడానికి స్క్రోల్ వీల్‌ని మరియు జూమ్ చేయడానికి Ctrl+స్క్రోల్ వీల్‌ని ఉపయోగించండి.',
   'swissGlass.hero.createChannel.ribbon': 'స్టడీ క్లబ్',
   'swissGlass.hero.createChannel.title': 'టీచింగ్ మరియు రీసెర్చ్ గ్రూప్ లేదా లెసన్ ఉదాహరణను జోడించండి',
-  'swissGlass.hero.createChannel.line1':
-    'సంస్థలో బోధన మరియు పరిశోధనా సమూహాన్ని సృష్టించండి లేదా సమూహం కింద కొత్త పాఠాన్ని జోడించండి',
+  'swissGlass.hero.createChannel.line1': 'సంస్థలో బోధన మరియు పరిశోధనా సమూహాన్ని సృష్టించండి లేదా సమూహం కింద కొత్త పాఠాన్ని జోడించండి',
   'swissGlass.hero.channelSettings.ribbon': 'స్టడీ క్లబ్',
   'swissGlass.hero.channelSettings.title': 'ఛానెల్ సెట్టింగ్‌లు',
   'swissGlass.hero.channelSettings.line1': 'పేరు, ప్రొఫైల్ మరియు సభ్యుల విజిబిలిటీ సమాచారాన్ని అప్‌డేట్ చేయండి',
@@ -560,8 +507,7 @@ export default {
   'swissGlass.hero.topicEdit.line1': 'అంశం శీర్షిక లేదా వివరణను సవరించండి',
   'swissGlass.hero.teachingGroups.ribbon': 'స్టడీ క్లబ్',
   'swissGlass.hero.teachingGroups.title': 'మేనేజ్‌మెంట్ టీచింగ్ అండ్ రీసెర్చ్ గ్రూప్',
-  'swissGlass.hero.teachingGroups.line1':
-    'టీచింగ్ మరియు రీసెర్చ్ గ్రూపుల ఆర్కైవ్ స్థితిని మరియు పాఠ ఉదాహరణలను నిర్వహించండి',
+  'swissGlass.hero.teachingGroups.line1': 'టీచింగ్ మరియు రీసెర్చ్ గ్రూపుల ఆర్కైవ్ స్థితిని మరియు పాఠ ఉదాహరణలను నిర్వహించండి',
   'swissGlass.hero.diagramPicker.ribbon': 'స్టడీ క్లబ్',
   'swissGlass.hero.diagramPicker.title': 'చిహ్నాన్ని ఎంచుకోండి',
   'swissGlass.hero.diagramPicker.line1': 'సంభాషణకు జోడించడానికి చరిత్ర చిహ్నాలలో ఒకదాన్ని ఎంచుకోండి',
@@ -600,8 +546,7 @@ export default {
   'swissGlass.hero.register.line1': 'నమోదును పూర్తి చేయడానికి QR కోడ్‌ని స్కాన్ చేయండి లేదా సమాచారాన్ని పూరించండి',
   'swissGlass.hero.oauthQr.ribbon': 'ఖాతా',
   'swissGlass.hero.oauthQr.title': 'లాగిన్ చేయడానికి కోడ్‌ని స్కాన్ చేయండి',
-  'swissGlass.hero.oauthQr.line1':
-    'లాగిన్‌ని పూర్తి చేయడానికి QR కోడ్‌ని స్కాన్ చేయడానికి WeChat లేదా DingTalkని ఉపయోగించండి',
+  'swissGlass.hero.oauthQr.line1': 'లాగిన్‌ని పూర్తి చేయడానికి QR కోడ్‌ని స్కాన్ చేయడానికి WeChat లేదా DingTalkని ఉపయోగించండి',
   'swissGlass.hero.account.ribbon': 'ఖాతా',
   'swissGlass.hero.account.title': 'ఖాతా సమాచారం',
   'swissGlass.hero.account.line1': 'సమాచారం, భద్రతా సెట్టింగ్‌లు మరియు బైండింగ్ స్థితిని వీక్షించండి',
@@ -710,8 +655,7 @@ export default {
   'meta.pageTitle.mateLearning': 'మాట్ లెర్నింగ్ పద్ధతి',
   'meta.pageTitle.gewe': 'గేవీ',
   'meta.pageTitle.template': 'టెంప్లేట్',
-  'settings.language.bilingualUiHint':
-    'Buttons, tooltips, and modal chrome show the interface language plus a presenter language so you can find controls in an international setting. Autocomplete and AI results stay in the interface language only.',
+  'settings.language.bilingualUiHint': 'Buttons, tooltips, and modal chrome show the interface language plus a presenter language so you can find controls in an international setting. Autocomplete and AI results stay in the interface language only.',
   'settings.language.presenterLanguage': 'ప్రెజెంటర్ భాష',
   'settings.language.presenterLanguageHint': 'ప్రెజెంటర్ చదవడానికి రెండవ భాష చిన్న ఫాంట్ పరిమాణంలో ప్రదర్శించబడుతుంది.',
   'settings.language.primaryLanguageHint': 'ప్రేక్షకులు చూసే సాధారణ ఫాంట్ పరిమాణం కూడా ఇంటర్‌ఫేస్ భాష.',
@@ -733,34 +677,25 @@ export default {
   'certification.search': 'Search questions or family IDs',
   'certification.allTopics': 'All topics',
   'certification.noMatches': 'No matching questions.',
-  'certification.editorHint':
-    'Enter the question and choices in Chinese and mark one correct answer. Blank English fields use the Chinese text.',
+  'certification.editorHint': 'Enter the question and choices in Chinese and mark one correct answer. Blank English fields use the Chinese text.',
   'certification.choiceCount': 'Number of choices',
   'certification.choiceZh': 'Choice {n} (Chinese)',
   'certification.choiceEn': 'Choice {n} (English, optional)',
-  'certification.invalidQuestion':
-    'Enter a question and family ID, check that all choices are distinct and complete, and select one correct answer.',
-  'certification.retireConfirm':
-    'Retire this question? New exams will exclude it. Existing papers will not change.',
+  'certification.invalidQuestion': 'Enter a question and family ID, check that all choices are distinct and complete, and select one correct answer.',
+  'certification.retireConfirm': 'Retire this question? New exams will exclude it. Existing papers will not change.',
   'certification.discard': 'Discard unsaved assessment changes?',
-  'certification.actionFailed':
-    'Could not complete the action. Check your entries or try again later.',
-  'certification.syncFailed':
-    'Your answers have not synced. The timer is still running. Check your connection and retry.',
-  'certification.advanceFailed':
-    'Submission could not be confirmed. Check the current question before retrying.',
-  'certification.verifyUnavailable':
-    'Certificate verification is temporarily unavailable. Please try again.',
-  'certification.intro':
-    'Each teacher draws a different paper from the bank, and the choices are in a different order, so people in the same room cannot match answers. After you submit, you see a score only.',
+  'certification.actionFailed': 'Could not complete the action. Check your entries or try again later.',
+  'certification.syncFailed': 'Your answers have not synced. The timer is still running. Check your connection and retry.',
+  'certification.advanceFailed': 'Submission could not be confirmed. Check the current question before retrying.',
+  'certification.verifyUnavailable': 'Certificate verification is temporarily unavailable. Please try again.',
+  'certification.intro': 'Each teacher draws a different paper from the bank, and the choices are in a different order, so people in the same room cannot match answers. After you submit, you see a score only.',
   'certification.start': 'Start',
   'certification.resume': 'Continue',
   'certification.submit': 'Submit',
   'certification.score': 'Score {n}',
   'certification.failed': 'Not passed. You can draw a new paper.',
   'certification.certNumber': 'Certificate {n}',
-  'certification.noReview':
-    'Right and wrong answers stay hidden so they cannot be passed across the room.',
+  'certification.noReview': 'Right and wrong answers stay hidden so they cannot be passed across the room.',
   'certification.poolShort': 'The question bank is too small to open this exam.',
   'certification.timeLeft': 'Time left {n}',
   'certification.empty': 'No exam is open.',
@@ -769,8 +704,7 @@ export default {
   'certification.examMeta': '{n} questions, pass at {pass}',
   'certification.verifyTitle': 'Check a certificate',
   'certification.verifyPrompt': 'Enter a certificate number to see if it is valid.',
-  'certification.verifySample':
-    'You scanned a sample, not an issued certificate. Scan the QR code on the original certificate or enter its number below.',
+  'certification.verifySample': 'You scanned a sample, not an issued certificate. Scan the QR code on the original certificate or enter its number below.',
   'certification.verifyLookup': 'Look up',
   'certification.verifyActive': 'Valid',
   'certification.verifyRevoked': 'Revoked',
@@ -793,18 +727,15 @@ export default {
   'certification.passMark': 'Pass mark',
   'certification.saveBlueprint': 'Save the draw',
   'certification.overlap': 'Sample overlap',
-  'certification.overlapResult':
-    'Each sample paper has {size} questions. The most any two papers share is {n}.',
-  'certification.badQuestion':
-    'This item cannot be stored. Do not use wording that only works in a fixed position, such as all of the above.',
+  'certification.overlapResult': 'Each sample paper has {size} questions. The most any two papers share is {n}.',
+  'certification.badQuestion': 'This item cannot be stored. Do not use wording that only works in a fixed position, such as all of the above.',
   'certification.expired': 'Time is up. This paper is closed.',
   'certification.loadFailed': 'The certification exam could not be opened.',
   'certification.next': 'Next',
   'certification.progress': 'Question {n} of {total}',
   'certification.mustAnswer': 'Choose an answer first.',
   'certification.abandoned': 'Leaving or closing the page failed this attempt.',
-  'certification.lockedNote':
-    'One question at a time. You cannot go back, and you cannot open another part of the app.',
+  'certification.lockedNote': 'One question at a time. You cannot go back, and you cannot open another part of the app.',
   'certification.back': 'Back to the exams',
   'trainingCenter.coursesTitle': 'Courses',
   'trainingCenter.manageTitle': 'Course management',
@@ -820,50 +751,39 @@ export default {
   'trainingCenter.back': 'Back to courses',
   'trainingCenter.noVideo': 'This lesson has no video yet.',
   'trainingCenter.playFailed': 'The video could not be opened.',
-  'trainingCenter.playbackBusy':
-    'This account is playing a lesson elsewhere. Close that player or try again shortly.',
+  'trainingCenter.playbackBusy': 'This account is playing a lesson elsewhere. Close that player or try again shortly.',
   'trainingCenter.certificateTitle': 'Certificate',
   'trainingCenter.certificateManage': 'Certificate management',
-  'trainingCenter.certificateManageIntro':
-    'Set certificate details and learning requirements, then search or revoke issued certificates.',
+  'trainingCenter.certificateManageIntro': 'Set certificate details and learning requirements, then search or revoke issued certificates.',
   'trainingCenter.certificateReady': 'Your certificate is ready',
   'trainingCenter.certificateSteps': 'Certificate requirements',
-  'trainingCenter.certificateDownloadFailed':
-    'Could not download the certificate. Please try again.',
+  'trainingCenter.certificateDownloadFailed': 'Could not download the certificate. Please try again.',
   'trainingCenter.certificatePreview': 'Layout preview',
   'trainingCenter.templateClassic': 'Classic gold',
   'trainingCenter.templateBlueprint': 'Geometric blue',
   'trainingCenter.templateJade': 'Jade landscape',
   'trainingCenter.serialPrefix': 'Serial number prefix',
-  'trainingCenter.serialHint':
-    'Use 2–8 characters, starting with a letter (A–Z). Digits and single hyphens between groups are allowed. The system adds a random code and a check character.',
+  'trainingCenter.serialHint': 'Use 2–8 characters, starting with a letter (A–Z). Digits and single hyphens between groups are allowed. The system adds a random code and a check character.',
   'trainingCenter.samplePdf': 'Download sample PDF',
   'trainingCenter.enlargeSample': 'Enlarge certificate sample',
-  'trainingCenter.sampleNotice':
-    'The name, hours and serial number are examples. Previewing does not issue a certificate. The saved design, title, issuer and prefix apply only to new certificates.',
+  'trainingCenter.sampleNotice': 'The name, hours and serial number are examples. Previewing does not issue a certificate. The saved design, title, issuer and prefix apply only to new certificates.',
   'trainingCenter.sampleFailed': 'Could not generate the sample. Please try again.',
-  'trainingCenter.sampleMissing':
-    'Enter a title, issuer and valid serial prefix to see the sample.',
+  'trainingCenter.sampleMissing': 'Enter a title, issuer and valid serial prefix to see the sample.',
   'trainingCenter.certificateRecords': 'Issued certificates',
   'trainingCenter.certificateSearch': 'Search by holder or certificate number',
   'trainingCenter.certificateSearchAction': 'Search',
   'trainingCenter.certificateEmpty': 'No certificates found.',
   'trainingCenter.certificateRevoke': 'Revoke certificate',
-  'trainingCenter.certificateConfirm':
-    'Revoke certificate {number} for {name}? Public verification will show it as revoked. This cannot be undone.',
+  'trainingCenter.certificateConfirm': 'Revoke certificate {number} for {name}? Public verification will show it as revoked. This cannot be undone.',
   'trainingCenter.certificateRevoked': 'Certificate revoked',
-  'trainingCenter.certificateThresholdHint':
-    'Choose how much of each lesson must be watched (50–100%). Course-specific requirements still apply.',
-  'trainingCenter.certificateSettingsFailed':
-    'Could not save certificate settings. Check your entries and try again.',
-  'trainingCenter.certificateRevokeFailed':
-    'Could not revoke the certificate. Refresh the records and try again.',
+  'trainingCenter.certificateThresholdHint': 'Choose how much of each lesson must be watched (50–100%). Course-specific requirements still apply.',
+  'trainingCenter.certificateSettingsFailed': 'Could not save certificate settings. Check your entries and try again.',
+  'trainingCenter.certificateRevokeFailed': 'Could not revoke the certificate. Refresh the records and try again.',
   'trainingCenter.certificateListFailed': 'Could not load issued certificates. Please try again.',
   'trainingCenter.pageCount': 'Page {page} of {pages} · {total} records',
   'trainingCenter.prevPage': 'Previous page',
   'trainingCenter.nextPage': 'Next page',
-  'trainingCenter.certificateIntro':
-    'The PDF is available after the required watch time and a passing literacy assessment.',
+  'trainingCenter.certificateIntro': 'The PDF is available after the required watch time and a passing literacy assessment.',
   'trainingCenter.examLabel': 'Literacy assessment',
   'trainingCenter.examPassed': 'Passed',
   'trainingCenter.examNeeded': 'Not passed yet',
@@ -879,8 +799,7 @@ export default {
   'trainingCenter.durationMinutes': 'Length in minutes',
   'trainingCenter.addLesson': 'Add lesson',
   'trainingCenter.chapterLines': 'Chapters',
-  'trainingCenter.chapterHint':
-    'One chapter per line, such as 0 Opening or 1:30 Practice. A dot can be opened only after it has been watched.',
+  'trainingCenter.chapterHint': 'One chapter per line, such as 0 Opening or 1:30 Practice. A dot can be opened only after it has been watched.',
   'trainingCenter.saveChapters': 'Save chapters',
   'trainingCenter.settingsTitle': 'Certificate layout',
   'trainingCenter.certificateName': 'Certificate title',
@@ -927,10 +846,8 @@ export default {
   'trainingCenter.player.language': 'Caption language',
   'trainingCenter.player.original': 'Chinese (original)',
   'trainingCenter.player.localOnly': 'On-device translation is unavailable in this browser',
-  'trainingCenter.player.preparing':
-    'Preparing on-device translation. First use may require a language pack download.',
-  'trainingCenter.player.fallback':
-    'Translation is unavailable. Showing the original Chinese captions.',
+  'trainingCenter.player.preparing': 'Preparing on-device translation. First use may require a language pack download.',
+  'trainingCenter.player.fallback': 'Translation is unavailable. Showing the original Chinese captions.',
   'trainingCenter.player.quality': 'Video quality',
   'trainingCenter.player.auto': 'Auto',
   'trainingCenter.player.autoOnly': 'Only automatic quality is available',
@@ -938,37 +855,28 @@ export default {
   'trainingCenter.study.transcript': 'Transcript',
   'trainingCenter.study.captions': 'Smart captions',
   'trainingCenter.study.map': 'Key points',
-  'trainingCenter.study.mapQuizHint':
-    'Select a node to jump. Watch 95% of the video to unlock the quiz. Replays count only once. Answer every question to finish the lesson.',
+  'trainingCenter.study.mapQuizHint': 'Select a node to jump. Watch 95% of the video to unlock the quiz. Replays count only once. Answer every question to finish the lesson.',
   'trainingCenter.study.quiz': 'Lesson quiz',
   'trainingCenter.quiz.pending': 'Quiz due',
   'trainingCenter.quiz.locked': 'Unlocks after watching 95%',
-  'trainingCenter.quiz.requirement':
-    'Replays count only once. Answer all 20 single-choice questions to complete this lesson.',
+  'trainingCenter.quiz.requirement': 'Replays count only once. Answer all 20 single-choice questions to complete this lesson.',
   'trainingCenter.quiz.saved': 'Each answer is saved when submitted and cannot be changed.',
   'trainingCenter.quiz.finished': 'Lesson quiz complete',
   'trainingCenter.quiz.result': '{correct} of {total} correct',
-  'trainingCenter.quiz.failed':
-    'Could not sync your progress. Retry to load your current question.',
+  'trainingCenter.quiz.failed': 'Could not sync your progress. Retry to load your current question.',
   'certification.lessonQuizzes': 'Lesson quizzes',
   'certification.quizzesFailed': 'Could not load lesson quizzes. Please try again.',
   'certification.quizzesEmpty': 'No lesson quizzes have been published yet.',
   'certification.quizAnswered': '{n} of {total} answered',
   'certification.certificateExam': 'Certificate exam',
-  'certification.lessonDraw':
-    'Each exam draws {n} distinct questions at random from the {pool} questions across {lessons} lessons. Answer choices are shuffled.',
-  'certification.lessonBankUnavailable':
-    'The lesson question bank is unavailable. Please try again later.',
-  'certification.localBankNote':
-    'This is a separate local bank. The certificate exam currently draws only from lesson quizzes, not from this bank.',
-  'certification.closeQuizFirst':
-    'Finish or close your lesson quiz before starting the certificate exam.',
-  'trainingCenter.study.mapWatchHint':
-    'Select a node to jump. Watch 95% of the video to complete the lesson. Replays count only once.',
+  'certification.lessonDraw': 'Each exam draws {n} distinct questions at random from the {pool} questions across {lessons} lessons. Answer choices are shuffled.',
+  'certification.lessonBankUnavailable': 'The lesson question bank is unavailable. Please try again later.',
+  'certification.localBankNote': 'This is a separate local bank. The certificate exam currently draws only from lesson quizzes, not from this bank.',
+  'certification.closeQuizFirst': 'Finish or close your lesson quiz before starting the certificate exam.',
+  'trainingCenter.study.mapWatchHint': 'Select a node to jump. Watch 95% of the video to complete the lesson. Replays count only once.',
   'trainingCenter.study.gap': 'Continue from the first unwatched section',
   'trainingCenter.study.welcome': 'Learn with MindMate',
-  'trainingCenter.study.context':
-    'Ask about this lesson. I’ll use the transcript and your playback position.',
+  'trainingCenter.study.context': 'Ask about this lesson. I’ll use the transcript and your playback position.',
   'trainingCenter.study.explain': 'Explain the last point',
   'trainingCenter.study.example': 'Give me a classroom example',
   'trainingCenter.study.recap': 'Summarize the main ideas',
@@ -981,37 +889,30 @@ export default {
   'trainingCenter.study.follow': 'Follow playback',
   'trainingCenter.study.overlay': 'On-screen captions',
   'trainingCenter.study.noMatches': 'No matching captions.',
-  'trainingCenter.study.unavailable':
-    'The transcript is unavailable. You can still watch the video.',
+  'trainingCenter.study.unavailable': 'The transcript is unavailable. You can still watch the video.',
   'trainingCenter.study.jumpFailed': 'Could not jump to this point. Reload the map.',
   'trainingCenter.study.noMap': 'No mind map is available for this lesson yet.',
   'trainingCenter.saveFailed': 'Progress could not be saved. Check your connection and try again.',
   'trainingCenter.videos': 'Video list',
-  'trainingCenter.sharedVideoHint':
-    'Saving syncs the outline across all servers without uploading or publishing videos. Changing a published duration affects watch requirements.',
+  'trainingCenter.sharedVideoHint': 'Saving syncs the outline across all servers without uploading or publishing videos. Changing a published duration affects watch requirements.',
   'trainingCenter.lectures': 'Lectures',
   'trainingCenter.lectureTitle': 'Lecture title',
   'trainingCenter.addLecture': 'Add lecture',
-  'trainingCenter.emptyLecture':
-    'Move a video here from another lecture or delete this empty lecture.',
+  'trainingCenter.emptyLecture': 'Move a video here from another lecture or delete this empty lecture.',
   'trainingCenter.moveToLecture': 'Move to another lecture',
   'trainingCenter.moveUp': 'Move up',
   'trainingCenter.moveDown': 'Move down',
   'trainingCenter.videoDuration': 'Video duration',
-  'trainingCenter.durationHint':
-    'Use mm:ss or hh:mm:ss, optionally with milliseconds. Maximum: 8 hours.',
+  'trainingCenter.durationHint': 'Use mm:ss or hh:mm:ss, optionally with milliseconds. Maximum: 8 hours.',
   'trainingCenter.planned': 'Upcoming',
   'trainingCenter.published': 'Published',
-  'trainingCenter.invalidOutline':
-    'Check the marked lectures. Use unique lecture names, at least one video per lecture, and valid titles and durations.',
+  'trainingCenter.invalidOutline': 'Check the marked lectures. Use unique lecture names, at least one video per lecture, and valid titles and durations.',
   'trainingCenter.saveVideos': 'Save video list',
   'trainingCenter.discardVideos': 'Discard changes',
   'trainingCenter.leaveVideos': 'Discard your unsaved changes to the video list?',
   'trainingCenter.leaveCourse': 'Discard unsaved course changes?',
   'trainingCenter.leaveSettings': 'Discard unsaved certificate settings?',
-  'trainingCenter.outlineConflict':
-    'Someone else updated the video list. Reload it before making further changes.',
+  'trainingCenter.outlineConflict': 'Someone else updated the video list. Reload it before making further changes.',
   'trainingCenter.reloadVideos': 'Reload',
-  'trainingCenter.outlineFailed':
-    'The video list could not be saved. Your changes are still here. Try again.',
+  'trainingCenter.outlineFailed': 'The video list could not be saved. Your changes are still here. Try again.',
 } as const

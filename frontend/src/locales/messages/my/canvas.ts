@@ -33,8 +33,7 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'အလျားလိုက်',
   'canvas.exportOptions.layoutPortrait': 'ပုံတူ',
   'canvas.worksheetText.cancel': 'မလုပ်တော့',
-  'canvas.worksheetText.defaultInstruction':
-    'ပုံကြမ်း၏ အလုံးစုံဖွဲ့စည်းပုံကို တိုးတက်ကောင်းမွန်လာစေရန် ကွက်လပ်တွင် သက်ဆိုင်ရာ အကြောင်းအရာကို ထည့်ပါ။',
+  'canvas.worksheetText.defaultInstruction': 'ပုံကြမ်း၏ အလုံးစုံဖွဲ့စည်းပုံကို တိုးတက်ကောင်းမွန်လာစေရန် ကွက်လပ်တွင် သက်ဆိုင်ရာ အကြောင်းအရာကို ထည့်ပါ။',
   'canvas.worksheetText.dragDiagramHint': 'အနေအထားကို ချိန်ညှိရန် ဖိဆွဲပါ · ဇူးမ်ဆွဲရန် ထောင့်များကို ဖိဆွဲပါ။',
   'canvas.worksheetText.alignGroup': 'အိုင်ကွန်များကို ချိန်ညှိခြင်း။',
   'canvas.worksheetText.alignLeft': 'ဘယ်သို့ ညှိထားသည်။',
@@ -43,8 +42,7 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'လေ့လာမှုစာရွက်၏ညာဘက်အောက်ထောင့်တွင် QR ကုဒ်ကိုပြသပါ။',
   'canvas.worksheetText.sheetQrFailed': 'QR ကုဒ်ထုတ်လုပ်ခြင်း မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ ထပ်စမ်းကြည့်ပါ။',
   'canvas.worksheetText.classPersonal': 'အတန်း စိတ်ကြိုက်သတ်မှတ်ခြင်း',
-  'canvas.worksheetText.classPersonalHint':
-    'အတန်းအရွယ်အစားအလိုက်၊ လူတစ်ဦးလျှင် စာမျက်နှာတစ်မျက်နှာ၊ နံပါတ်စဉ်ပါရှိသော QR ကုဒ်ကို ထုတ်ယူပါ။',
+  'canvas.worksheetText.classPersonalHint': 'အတန်းအရွယ်အစားအလိုက်၊ လူတစ်ဦးလျှင် စာမျက်နှာတစ်မျက်နှာ၊ နံပါတ်စဉ်ပါရှိသော QR ကုဒ်ကို ထုတ်ယူပါ။',
   'canvas.worksheetText.classPersonalFailed': 'အတန်းလေ့လာရေးစာရွက်ကို ထုတ်လုပ်၍မရပါ၊ ကျေးဇူးပြု၍ ထပ်စမ်းကြည့်ပါ။',
   'canvas.worksheetText.classPersonalEmpty': 'ဒီအတန်းမှာ ကျောင်းသားတွေ မရှိသေးဘူး။',
   'canvas.worksheetText.classPersonalNone': 'တင်ပို့ရန် အတန်းများ မရှိသေးပါ။',
@@ -59,17 +57,14 @@ export default {
   'canvas.worksheetText.hide': 'ပုန်း',
   'canvas.worksheetText.instructionLabel': 'ဖော်ပြချက် စာသား',
   'canvas.worksheetText.instructionPrefix': 'လိုအပ်သည်-',
-  'canvas.worksheetText.modalHint':
-    'PDF ထုတ်ယူခြင်းသည် ပုံနှိပ်ခြင်းအတွက် အဆင်ပြေပါသည်။ စာရွက်စာတမ်းကို ထုတ်ယူသည့်အခါ၊ အမည်ကဲ့သို့သော အကွက်များကို တည်းဖြတ်နိုင်ပြီး အိုင်ကွန်သည် ပုံတစ်ပုံအဖြစ် ကျန်ရှိနေပါသည်။',
-  'canvas.worksheetText.headerCaptureFailed':
-    'လေ့လာမှုစာရွက်တွင် ခေါင်းစီးမျိုးဆက် မအောင်မြင်ဘဲ ခေါင်းစီးမပါသော PDF ကို တင်ပို့ပြီးဖြစ်သည်။',
+  'canvas.worksheetText.modalHint': 'PDF ထုတ်ယူခြင်းသည် ပုံနှိပ်ခြင်းအတွက် အဆင်ပြေပါသည်။ စာရွက်စာတမ်းကို ထုတ်ယူသည့်အခါ၊ အမည်ကဲ့သို့သော အကွက်များကို တည်းဖြတ်နိုင်ပြီး အိုင်ကွန်သည် ပုံတစ်ပုံအဖြစ် ကျန်ရှိနေပါသည်။',
+  'canvas.worksheetText.headerCaptureFailed': 'လေ့လာမှုစာရွက်တွင် ခေါင်းစီးမျိုးဆက် မအောင်မြင်ဘဲ ခေါင်းစီးမပါသော PDF ကို တင်ပို့ပြီးဖြစ်သည်။',
   'canvas.worksheetText.modalTitle': 'Export as DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'Single Mode ကိုလေ့လာပါ။',
   'canvas.worksheetText.learningSheetModeOn': 'ဖွင့်သည်',
   'canvas.worksheetText.learningSheetModeOff': 'ပိတ်ခြင်း။',
   'canvas.worksheetText.learningSheetPanelTitle': 'ခေါင်းစီးတစ်ခုတည်းကို လေ့လာပါ။',
-  'canvas.worksheetText.learningSheetPanelHint':
-    'အောက်ပါရွေးချယ်စရာများကို လေ့လာမှုစာရွက်မုဒ်တွင်သာ ရရှိနိုင်ပြီး အိုင်ကွန်အပေါ်တွင် ပေါ်လာမည်ဖြစ်သည်။',
+  'canvas.worksheetText.learningSheetPanelHint': 'အောက်ပါရွေးချယ်စရာများကို လေ့လာမှုစာရွက်မုဒ်တွင်သာ ရရှိနိုင်ပြီး အိုင်ကွန်အပေါ်တွင် ပေါ်လာမည်ဖြစ်သည်။',
   'canvas.worksheetText.exportSettings': 'ပို့ရန် ရွေးချယ်စရာများ',
   'canvas.worksheetText.previewDiagram': 'ပုံဥပမာ',
   'canvas.worksheetText.previewEmpty': 'အကွက်ကိုဖွင့်ပြီးနောက်၊ လေ့လာမှုစာရွက်ခေါင်းစီးကို အစမ်းကြည့်ရှုနိုင်ပါသည်။',
@@ -104,25 +99,17 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'အပေါ်အောက် ဆန့်ကျင်ဘက်',
   'canvas.worksheetText.compareSourceCurrent': 'လက်ရှိ ပတ္တူ',
   'canvas.worksheetText.compareSnapshotOption': 'ဗားရှင်း {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint':
-    'သင်သည် လက်ရှိ ပတ္တူကို ရွေးချယ်နိုင်သည်။ မော်ဒယ်ရလဒ်များ သို့မဟုတ် သမိုင်းဝင်ဗားရှင်းများစွာ ရှိပါက၊ ၎င်းတို့သည် စာရင်းထဲတွင် ပေါ်လာမည်ဖြစ်သည်။',
-  'canvas.worksheetText.compareCaptureFailed':
-    'ပုံနှစ်ပုံ နှိုင်းယှဉ်မှု ထုတ်ယူခြင်း မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ နောက်မှ ထပ်ကြိုးစားပါ။',
+  'canvas.worksheetText.compareSourcesHint': 'သင်သည် လက်ရှိ ပတ္တူကို ရွေးချယ်နိုင်သည်။ မော်ဒယ်ရလဒ်များ သို့မဟုတ် သမိုင်းဝင်ဗားရှင်းများစွာ ရှိပါက၊ ၎င်းတို့သည် စာရင်းထဲတွင် ပေါ်လာမည်ဖြစ်သည်။',
+  'canvas.worksheetText.compareCaptureFailed': 'ပုံနှစ်ပုံ နှိုင်းယှဉ်မှု ထုတ်ယူခြင်း မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ နောက်မှ ထပ်ကြိုးစားပါ။',
   'canvas.worksheetText.compareNeedTwo': 'ဘေးတစ်ဖက်စီအတွက် အိုင်ကွန်အရင်းအမြစ်တစ်ခုကို ရွေးပါ။',
-  'canvas.import.invalidFile':
-    'မမှန်ကန်သော ပုံကြမ်းဖိုင်။ MindGraph .mg၊ .cmap၊ .xmind၊ .mm သို့မဟုတ် .emmx ကို ရွေးပါ။',
+  'canvas.import.invalidFile': 'မမှန်ကန်သော ပုံကြမ်းဖိုင်။ MindGraph .mg၊ .cmap၊ .xmind၊ .mm သို့မဟုတ် .emmx ကို ရွေးပါ။',
   'canvas.import.parseError': 'ပုံဖိုင်ကို ခွဲခြမ်းစိတ်ဖြာ၍မရပါ၊ ကျေးဇူးပြု၍ ထပ်စမ်းကြည့်ပါ။',
-  'canvas.import.cmapHeuristicSemantics':
-    'ဤ CmapTools ဖိုင်သည် ချိတ်ဆက်မှု ဆက်နွယ်မှုကို ဖြတ်တောက်ရန် စာသား sequence ဆုတ်ယုတ်မှုကို အသုံးပြုသည်။ ကျေးဇူးပြု၍ ကင်းဗတ်စ်ပေါ်ရှိ မူရင်းပုံနှင့် ဆန့်ကျင်၍ အတည်ပြုပါ။',
-  'canvas.import.cmapConnectionFallback':
-    'အဆိုပြုချက်ဆိုင်ရာအရာဝတ္ထုများထက် IHMC ဂရပ်ချိတ်ဆက်မှုများအပေါ် အခြေခံ၍ ဝေါဟာရဆက်ဆံရေးကို ပြန်လည်ရယူသည်။',
+  'canvas.import.cmapHeuristicSemantics': 'ဤ CmapTools ဖိုင်သည် ချိတ်ဆက်မှု ဆက်နွယ်မှုကို ဖြတ်တောက်ရန် စာသား sequence ဆုတ်ယုတ်မှုကို အသုံးပြုသည်။ ကျေးဇူးပြု၍ ကင်းဗတ်စ်ပေါ်ရှိ မူရင်းပုံနှင့် ဆန့်ကျင်၍ အတည်ပြုပါ။',
+  'canvas.import.cmapConnectionFallback': 'အဆိုပြုချက်ဆိုင်ရာအရာဝတ္ထုများထက် IHMC ဂရပ်ချိတ်ဆက်မှုများအပေါ် အခြေခံ၍ ဝေါဟာရဆက်ဆံရေးကို ပြန်လည်ရယူသည်။',
   'canvas.import.cmapEmptyLayout': 'Node သြဒိနိတ်များကို ပြန်လည်မွမ်းမံပြီး အပြင်အဆင်ကို အလိုအလျောက် ထပ်မံထုတ်ပေးပါသည်။',
-  'canvas.import.cmapLayoutLabelCollision':
-    'အယူအဆတူသော တဂ်များသည် အပြင်အဆင်ကျောက်ဆူးများကို မျှဝေကြပြီး အချို့သော တင်သွင်းသည့်နေရာများသည် မှားယွင်းနေနိုင်ပါသည်။',
-  'canvas.import.cmapLayoutFailed':
-    'အပြင်အဆင် ပိုင်းခြားစိတ်ဖြာမှုတွင် ခြွင်းချက်တစ်ခု ဖြစ်ပေါ်ခဲ့ပြီး သြဒိနိတ်များကို အလိုအလျောက် ထုတ်ပေးခဲ့သည်။',
-  'canvas.reset.confirmBody':
-    'ပြန်လည်သတ်မှတ်လိုသည်မှာ သေချာပါသလား။ လက်ရှိကိုယ်စားပြုမှု၊ node palette နှင့် အခြားအရာအားလုံး ဆုံးရှုံးသွားမည်ဖြစ်ပြီး ပြန်လည်ရယူ၍မရပါ။',
+  'canvas.import.cmapLayoutLabelCollision': 'အယူအဆတူသော တဂ်များသည် အပြင်အဆင်ကျောက်ဆူးများကို မျှဝေကြပြီး အချို့သော တင်သွင်းသည့်နေရာများသည် မှားယွင်းနေနိုင်ပါသည်။',
+  'canvas.import.cmapLayoutFailed': 'အပြင်အဆင် ပိုင်းခြားစိတ်ဖြာမှုတွင် ခြွင်းချက်တစ်ခု ဖြစ်ပေါ်ခဲ့ပြီး သြဒိနိတ်များကို အလိုအလျောက် ထုတ်ပေးခဲ့သည်။',
+  'canvas.reset.confirmBody': 'ပြန်လည်သတ်မှတ်လိုသည်မှာ သေချာပါသလား။ လက်ရှိကိုယ်စားပြုမှု၊ node palette နှင့် အခြားအရာအားလုံး ဆုံးရှုံးသွားမည်ဖြစ်ပြီး ပြန်လည်ရယူ၍မရပါ။',
   'canvas.reset.confirmButton': 'ပြန်လည်သတ်မှတ်ပါ။',
   'canvas.reset.confirmTitle': 'မူရင်းပုံစံသို့ ပြန်လည်သတ်မှတ်ပါ။',
   'canvas.reset.warnSelectType': 'ပြန်လည်သတ်မှတ်၍မရပါ- အိုင်ကွန်အမျိုးအစားကို ဦးစွာရွေးချယ်ပါ။',
@@ -134,16 +121,13 @@ export default {
   'canvas.shortcutGuide.addSibling': 'sibling node ကိုထည့်ပါ။',
   'canvas.shortcutGuide.addSiblingDesc': 'လက်ရှိရွေးချယ်ထားသော node အတွက် sibling node များကို အမြန်ထည့်ပါ။',
   'canvas.shortcutGuide.editText': 'စာသားကို တည်းဖြတ်ပါ။',
-  'canvas.shortcutGuide.editTextDesc':
-    'စာသားကိုမွမ်းမံရန်၊ ထည့်သွင်းရန်အကွက်ကို တိုက်ရိုက်ခေါ်ဆိုပါ၊ အလိုအလျောက်သိမ်းဆည်းရန်နှင့် အရွယ်အစားအသစ်ကိုချက်ချင်းတွက်ချက်ရန် Enter နှိပ်ပါ သို့မဟုတ် အာရုံဆုံးရှုံးသွားစေရန် အာရုံစိုက်ပါ။',
+  'canvas.shortcutGuide.editTextDesc': 'စာသားကိုမွမ်းမံရန်၊ ထည့်သွင်းရန်အကွက်ကို တိုက်ရိုက်ခေါ်ဆိုပါ၊ အလိုအလျောက်သိမ်းဆည်းရန်နှင့် အရွယ်အစားအသစ်ကိုချက်ချင်းတွက်ချက်ရန် Enter နှိပ်ပါ သို့မဟုတ် အာရုံဆုံးရှုံးသွားစေရန် အာရုံစိုက်ပါ။',
   'canvas.shortcutGuide.doubleClick': 'စာသားပြုပြင်ရန် နှစ်ချက်နှိပ်ပါ။',
   'canvas.shortcutGuide.deleteNode': 'node ကိုဖျက်ပါ။',
-  'canvas.shortcutGuide.deleteNodeDesc':
-    'ရွေးချယ်ထားသော ကုဒ်များနှင့် ၎င်း၏အခွဲခွဲများကို အမြန်ဖယ်ရှားပါ ( root node ကို မတော်တဆ ဖျက်ခြင်းမှ ကာကွယ်ထားသည်)။',
+  'canvas.shortcutGuide.deleteNodeDesc': 'ရွေးချယ်ထားသော ကုဒ်များနှင့် ၎င်း၏အခွဲခွဲများကို အမြန်ဖယ်ရှားပါ ( root node ကို မတော်တဆ ဖျက်ခြင်းမှ ကာကွယ်ထားသည်)။',
   'canvas.shortcutGuide.arrowNav': 'မြှားသော့ညွှန်း',
   'canvas.shortcutGuide.selectNav': 'အညွှန်းကို ရွေးပါ။',
-  'canvas.shortcutGuide.arrowNavDesc':
-    'စက်မှုလုပ်ငန်း၏ဦးဆောင် Euclidean ဂျီသြမေတြီတွက်ချက်မှုအင်ဂျင်။ စာရိုက်ခြင်းမုဒ် မည်သို့ပင်ရှိစေကာမူ၊ မြှားခလုတ်များသည် ပတ္တူပေါ်ရှိ node ၏ တကယ့်ရုပ်ပိုင်းဆိုင်ရာ နှစ်ဘက်မြင် သြဒီနိတ်များအပေါ် အခြေခံ၍ အနီးစပ်ဆုံး အကောင်းဆုံး node သို့ အလိုအလျောက်ခုန်ပြီး ရွေးချယ်ပေးမည်ဖြစ်ပြီး၊ ဒက်စ်တော့ပေါ်တွင် မူလဆော့ဖ်ဝဲကဲ့သို့ ချောမွေ့စွာလည်ပတ်သည့် ခံစားချက်ကို သယ်ဆောင်လာမည်ဖြစ်သည်။',
+  'canvas.shortcutGuide.arrowNavDesc': 'စက်မှုလုပ်ငန်း၏ဦးဆောင် Euclidean ဂျီသြမေတြီတွက်ချက်မှုအင်ဂျင်။ စာရိုက်ခြင်းမုဒ် မည်သို့ပင်ရှိစေကာမူ၊ မြှားခလုတ်များသည် ပတ္တူပေါ်ရှိ node ၏ တကယ့်ရုပ်ပိုင်းဆိုင်ရာ နှစ်ဘက်မြင် သြဒီနိတ်များအပေါ် အခြေခံ၍ အနီးစပ်ဆုံး အကောင်းဆုံး node သို့ အလိုအလျောက်ခုန်ပြီး ရွေးချယ်ပေးမည်ဖြစ်ပြီး၊ ဒက်စ်တော့ပေါ်တွင် မူလဆော့ဖ်ဝဲကဲ့သို့ ချောမွေ့စွာလည်ပတ်သည့် ခံစားချက်ကို သယ်ဆောင်လာမည်ဖြစ်သည်။',
   'canvas.shortcutGuide.cancel': 'အမှန်ခြစ်/တည်းဖြတ်ပါ။',
   'canvas.shortcutGuide.cancelDesc': 'တစ်ချက်နှိပ်ရုံဖြင့် အမှန်ခြစ်ဖြုတ်ပါ သို့မဟုတ် တည်းဖြတ်ပါ။',
   'canvas.shortcutGuide.undo': 'အပြောင်းအလဲများကို မလုပ်တော့ပါ။',
@@ -201,6 +185,50 @@ export default {
   'canvas.toolbar.addSiblingNode': 'peer node',
   'canvas.toolbar.cannotAddSibling': 'sibling node ကိုထည့်၍မရပါ။',
   'canvas.toolbar.export': 'တင်ပို့ခြင်း။',
+  'canvas.share.button': 'Share',
+  'canvas.share.ribbon': 'Collaborate',
+  'canvas.share.linkPermission': 'Link permission',
+  'canvas.share.copyLink': 'Copy link',
+  'canvas.share.copied': 'Link copied',
+  'canvas.share.copyFailed': 'Could not copy the link',
+  'canvas.share.qr': 'QR code',
+  'canvas.share.email': 'Email',
+  'canvas.share.emailTo': 'Recipient email',
+  'canvas.share.emailPlaceholder': 'Enter their email',
+  'canvas.share.emailSend': 'Send email',
+  'canvas.share.emailSent': 'Email sent',
+  'canvas.share.emailFailed': 'Could not send the email',
+  'canvas.share.emailInvalid': 'Enter a valid email',
+  'canvas.share.emailNotConfigured': 'Email is not configured',
+  'canvas.share.emailSelf': 'You cannot email the share link to yourself',
+  'canvas.share.emailRateLimited': 'Too many emails. Try again shortly',
+  'canvas.share.owner': 'Diagram owner',
+  'canvas.share.canEdit': 'Can edit',
+  'canvas.share.canView': 'Can view',
+  'canvas.share.search': 'Search colleagues',
+  'canvas.share.send': 'Send',
+  'canvas.share.sent': 'Sent',
+  'canvas.share.loadFailed': 'Could not open the share panel',
+  'canvas.share.saveFailed': 'Could not save share settings',
+  'canvas.share.needSave': 'Save this diagram first',
+  'canvas.share.needLogin': 'Sign in to share',
+  'canvas.share.ownerOnly': 'Only the owner can manage sharing',
+  'canvas.share.offline': 'Sharing is unavailable offline',
+  'canvas.share.opening': 'Opening the shared diagram…',
+  'canvas.share.openForbidden': 'This link is limited to specified people',
+  'canvas.share.openMissing': 'This share link is invalid or expired',
+  'canvas.share.loading': 'Loading share settings',
+  'canvas.share.scanHint': 'Scan to open this link',
+  'canvas.share.emptyCandidates': 'No colleagues to add',
+  'canvas.share.remove': 'Remove',
+  'canvas.share.removed': 'Removed',
+  'canvas.share.collabToggle': 'View or edit with others',
+  'canvas.share.audience.org': 'People in this school',
+  'canvas.share.audience.anyone': 'Anyone with the link',
+  'canvas.share.managePeople': 'Manage collaborators',
+  'canvas.share.sendFile': 'Send file',
+  'canvas.share.sendFileDocx': '(.docx)',
+  'canvas.share.sendFileMg': '(.mg)',
   'canvas.toolbar.import': 'တင်သွင်းခြင်း။',
   'canvas.toolbar.importMg': 'ပုံကြမ်းဖိုင်ကို တင်သွင်းပါ',
   'canvas.toolbar.importHanddrawn': 'ပုံများ / လက်ဆွဲများ',
@@ -208,14 +236,11 @@ export default {
   'canvas.toolbar.importHanddrawnTooLarge': 'ပုံသည် ကြီးလွန်းသည်၊ အများဆုံး 10MB ဖြစ်သည်။',
   'canvas.toolbar.importHanddrawnProgress': 'လက်ဆွဲများကို အသိအမှတ်ပြုခြင်း...',
   'canvas.toolbar.importHanddrawnSuccess': 'ပြုပြင်နိုင်သော စိတ်မြေပုံအဖြစ် ဖော်ထုတ်ပြီး ပြန်လည်တည်ဆောက်ထားသည်။',
-  'canvas.toolbar.importHanddrawnNotDetected':
-    'လက်ဖြင့်ဆွဲထားသော စိတ်မြေပုံကို အသိအမှတ်မပြုပါ၊ ပိုမိုရှင်းလင်းသောဖွဲ့စည်းပုံဖြင့် ပုံသို့ပြောင်းပါ။',
+  'canvas.toolbar.importHanddrawnNotDetected': 'လက်ဖြင့်ဆွဲထားသော စိတ်မြေပုံကို အသိအမှတ်မပြုပါ၊ ပိုမိုရှင်းလင်းသောဖွဲ့စည်းပုံဖြင့် ပုံသို့ပြောင်းပါ။',
   'canvas.toolbar.importHanddrawnFailed': 'လက်ဆွဲခြင်းကို အသိအမှတ်ပြုခြင်း မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ ထပ်စမ်းကြည့်ပါ။',
-  'canvas.toolbar.importHanddrawnApiUnauthorized':
-    'Vision model စစ်မှန်ကြောင်းအထောက်အထားပြခြင်း မအောင်မြင်ပါ- ကျေးဇူးပြု၍ QWEN_API_KEY တွင် .env သည် မှန်ကန်သော DashScope သော့ဟုတ်မဟုတ် စစ်ဆေးပါ',
+  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Vision model စစ်မှန်ကြောင်းအထောက်အထားပြခြင်း မအောင်မြင်ပါ- ကျေးဇူးပြု၍ QWEN_API_KEY တွင် .env သည် မှန်ကန်သော DashScope သော့ဟုတ်မဟုတ် စစ်ဆေးပါ',
   'canvas.toolbar.importHanddrawnManualTitle': 'လူကိုယ်တိုင် အတည်ပြုချက်',
-  'canvas.toolbar.importHanddrawnManualHint':
-    'အသိအမှတ်ပြုထားသော အိုင်ကွန်အမျိုးအစားနှင့် node စာသားကို အတည်ပြုပြီးနောက် ၎င်းကို ကင်းဗတ်စ်သို့ ထည့်သွင်းပါ။',
+  'canvas.toolbar.importHanddrawnManualHint': 'အသိအမှတ်ပြုထားသော အိုင်ကွန်အမျိုးအစားနှင့် node စာသားကို အတည်ပြုပြီးနောက် ၎င်းကို ကင်းဗတ်စ်သို့ ထည့်သွင်းပါ။',
   'canvas.toolbar.importHanddrawnManualType': 'သရုပ်ဖော်ပုံအမျိုးအစား',
   'canvas.toolbar.importHanddrawnManualImport': 'ကင်းဗတ်များကို တင်သွင်းပါ။',
   'canvas.toolbar.importHanddrawnManualCancel': 'မလုပ်တော့',
@@ -235,8 +260,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'အကြောင်းပြချက်',
   'canvas.toolbar.importHanddrawnFieldEffects': 'ရလဒ်',
   'canvas.toolbar.importHanddrawnFieldOutline': 'အခက်',
-  'canvas.toolbar.importHanddrawnOutlineHint':
-    'စာကြောင်းတစ်ခုစီတွင် node တစ်ခုရှိပြီး၊ လိုင်းရှိပထမနေရာနှစ်ခုသည် နောက်တစ်ဆင့်ကိုကိုယ်စားပြုသည်။',
+  'canvas.toolbar.importHanddrawnOutlineHint': 'စာကြောင်းတစ်ခုစီတွင် node တစ်ခုရှိပြီး၊ လိုင်းရှိပထမနေရာနှစ်ခုသည် နောက်တစ်ဆင့်ကိုကိုယ်စားပြုသည်။',
   'canvas.toolbar.importHanddrawnFieldStep': 'ခြေလှမ်း',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'အဆင့်ခွဲ',
   'canvas.toolbar.importHanddrawnAddStep': 'အဆင့်များထည့်ပါ။',
@@ -245,8 +269,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'ဥပမာ အတွဲ',
   'canvas.toolbar.importHanddrawnPairsHint': 'စာကြောင်းတိုင်းကို "ဘယ်|ညာ" လို့ရေးထားတယ်။',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'ဆက်စပ်မှု',
-  'canvas.toolbar.importHanddrawnRelationshipsHint':
-    'စာကြောင်းတစ်ကြောင်းချင်းစီကို "စမှတ် | ဆက်ဆံရေး | အဆုံးသတ်အမှတ်" အဖြစ် ရေးထားသည်။',
+  'canvas.toolbar.importHanddrawnRelationshipsHint': 'စာကြောင်းတစ်ကြောင်းချင်းစီကို "စမှတ် | ဆက်ဆံရေး | အဆုံးသတ်အမှတ်" အဖြစ် ရေးထားသည်။',
   'canvas.toolbar.importSuccess': 'အိုင်ကွန်ကို အောင်မြင်စွာ ထည့်သွင်းပြီးပါပြီ။',
   'canvas.toolbar.flowStructureApplied': 'ဖွဲ့စည်းပုံမုဒ်ကို ပြောင်းထားသည်။',
   'canvas.toolbar.flowStructureVertical': 'ဒေါင်လိုက် အပြင်အဆင်',
@@ -286,8 +309,7 @@ export default {
   'canvas.toolbar.mindMapDiagramStyleFormal': 'ထောင့်မှန်',
   'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'ညာထောင့် စင်တာ · ထောင့်မှန် အဆင့် 1 · ညာထောင့် အဆင့် 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'ပူဖောင်း',
-  'canvas.toolbar.mindMapDiagramStyleBubbleDesc':
-    'Bubble center · Bubble level 1 · Underline အဆင့် 2',
+  'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Bubble center · Bubble level 1 · Underline အဆင့် 2',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'မျဉ်းသားပါ။',
   'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'ထောင့်မှန်ဗဟို · မျဉ်းသားအဆင့် 1 · မျဉ်းသားအဆင့် 2',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'ညင်သာစွာ လုံးဝန်းသောထောင့်များ',
@@ -327,17 +349,14 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI ထုတ်ပေးသည်။',
   'canvas.toolbar.aiGenerateTooltip': 'ဗဟိုဆောင်ပုဒ်ကို အခြေခံ၍ ဖန်တီးပါ။',
   'canvas.toolbar.personalKnowledge': 'ကိုယ်ပိုင်အသိပညာအခြေခံ',
-  'canvas.toolbar.personalKnowledgeTooltip':
-    'ဤပုံကြမ်းအတွက် ကိုယ်ရေးကိုယ်တာ အသိပညာအခြေခံဖိုင်တွဲကို ရွေးပါ။ အိုင်ကွန်အသစ်များကို မူရင်းအတိုင်း အသုံးမပြုပါ။',
+  'canvas.toolbar.personalKnowledgeTooltip': 'ဤပုံကြမ်းအတွက် ကိုယ်ရေးကိုယ်တာ အသိပညာအခြေခံဖိုင်တွဲကို ရွေးပါ။ အိုင်ကွန်အသစ်များကို မူရင်းအတိုင်း အသုံးမပြုပါ။',
   'canvas.knowledge.emptyIgnored': 'မလုပ်ဆောင်ရသေးသော ဖိုဒါများ သို့မဟုတ် ဖိုင်ဗလာများသည် မျိုးဆက်တွင် ပါဝင်မည်မဟုတ်ပါ။',
   'canvas.toolbar.aiGenerating': 'ထုတ်လုပ်နေသည်...',
   'canvas.toolbar.professionalContent.label': 'ပရော်ဖက်ရှင်နယ်အကြောင်းအရာ',
   'canvas.toolbar.professionalContent.tooltip': 'AI ဖန်တီးထားသော အကြောင်းအရာအတွက် ပရိသတ်အခက်အခဲကို ရွေးချယ်ပါ။',
-  'canvas.toolbar.professionalContent.panelTitle':
-    'AI မှ ဖန်တီးထားသော အကြောင်းအရာများကို ကျွမ်းကျင်ပိုင်နိုင်စွာ လိုချင်သည်။',
+  'canvas.toolbar.professionalContent.panelTitle': 'AI မှ ဖန်တီးထားသော အကြောင်းအရာများကို ကျွမ်းကျင်ပိုင်နိုင်စွာ လိုချင်သည်။',
   'canvas.toolbar.professionalContent.guideTitle': 'ပရိသတ်အခက်အခဲကို ဦးစွာရွေးချယ်ပါ။',
-  'canvas.toolbar.professionalContent.guideBody':
-    'ဇာတ်ခုံ သို့မဟုတ် မြင်ကွင်းတစ်ခုကို ရွေးချယ်ရန် ဤနေရာကို နှိပ်ပါ၊ AI မျိုးဆက်၊ ဆွေးနွေးမှု အပြောင်းအလဲများ အစရှိသည့် အကြောင်းအရာများကို အခက်အခဲအလိုက် စီစဉ်ပေးပါမည်။ ရွေးချယ်ပြီးနောက်၊ ခလုတ်သည် ပညာရေးအဆင့်တံဆိပ်ကို လက်ခံရရှိမည်ဖြစ်သည်။',
+  'canvas.toolbar.professionalContent.guideBody': 'ဇာတ်ခုံ သို့မဟုတ် မြင်ကွင်းတစ်ခုကို ရွေးချယ်ရန် ဤနေရာကို နှိပ်ပါ၊ AI မျိုးဆက်၊ ဆွေးနွေးမှု အပြောင်းအလဲများ အစရှိသည့် အကြောင်းအရာများကို အခက်အခဲအလိုက် စီစဉ်ပေးပါမည်။ ရွေးချယ်ပြီးနောက်၊ ခလုတ်သည် ပညာရေးအဆင့်တံဆိပ်ကို လက်ခံရရှိမည်ဖြစ်သည်။',
   'canvas.toolbar.professionalContent.guideAction': 'ရွေးချယ်ရန်',
   'canvas.toolbar.professionalContent.guideDismiss': 'သိတယ်။',
   'canvas.toolbar.professionalContent.level.general.title': 'တစ်လောကလုံး',
@@ -354,17 +373,12 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'လက်တွေ့အခြေအနေများ',
   'canvas.toolbar.professionalContent.level.expert.title': 'ကျွမ်းကျင်သူ',
   'canvas.toolbar.professionalContent.level.expert.description': 'နက်ရှိုင်းစွာ သန့်စင်သည်။',
-  'canvas.toolbar.professionalContent.notify.preference':
-    'နောက်ဆက်တွဲ AI-ထုတ်ပေးသည့်အကြောင်းအရာသည် "{level}" ပရိသတ်သိရှိမှုအဆင့်နှင့် ပိုမိုကိုက်ညီလိမ့်မည်',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
-    'နောက်ဆက်တွဲ AI ထုတ်ပေးသည့် အကြောင်းအရာသည် အပိုအခက်အခဲ ကန့်သတ်ချက်များမရှိဘဲ "universal" ပုံစံဖြင့် ဖြစ်လိမ့်မည်။',
-  'canvas.toolbar.professionalContent.notify.afterGenerated':
-    'လက်ရှိအကြောင်းအရာမှာ "{current}" အခက်အခဲ၊ အနာဂတ်တွင်၊ ၎င်းကိုဖန်တီးရာတွင် သင့်အားကူညီရန် "{next}" ကိုနှိပ်ပါမည်။',
-  'canvas.toolbar.professionalContent.audienceLine':
-    'လက်ရှိ ပရိသတ်- {level} (အောက်ခြေ [ပရော်ဖက်ရှင်နယ် အကြောင်းအရာ])',
+  'canvas.toolbar.professionalContent.notify.preference': 'နောက်ဆက်တွဲ AI-ထုတ်ပေးသည့်အကြောင်းအရာသည် "{level}" ပရိသတ်သိရှိမှုအဆင့်နှင့် ပိုမိုကိုက်ညီလိမ့်မည်',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'နောက်ဆက်တွဲ AI ထုတ်ပေးသည့် အကြောင်းအရာသည် အပိုအခက်အခဲ ကန့်သတ်ချက်များမရှိဘဲ "universal" ပုံစံဖြင့် ဖြစ်လိမ့်မည်။',
+  'canvas.toolbar.professionalContent.notify.afterGenerated': 'လက်ရှိအကြောင်းအရာမှာ "{current}" အခက်အခဲ၊ အနာဂတ်တွင်၊ ၎င်းကိုဖန်တီးရာတွင် သင့်အားကူညီရန် "{next}" ကိုနှိပ်ပါမည်။',
+  'canvas.toolbar.professionalContent.audienceLine': 'လက်ရှိ ပရိသတ်- {level} (အောက်ခြေ [ပရော်ဖက်ရှင်နယ် အကြောင်းအရာ])',
   'canvas.toolbar.educationStage': 'ပညာရေးအဆင့်',
-  'canvas.toolbar.educationStageTooltip':
-    'AI ထုတ်ပေးသည့် အကြောင်းအရာ၏ အတိမ်အနက်ကို ထိခိုက်စေရန် ပညာရပ်ဆိုင်ရာ အဆင့်ကို ရွေးချယ်ပါ။',
+  'canvas.toolbar.educationStageTooltip': 'AI ထုတ်ပေးသည့် အကြောင်းအရာ၏ အတိမ်အနက်ကို ထိခိုက်စေရန် ပညာရပ်ဆိုင်ရာ အဆင့်ကို ရွေးချယ်ပါ။',
   'canvas.toolbar.educationStageClear': 'တစ်လောကလုံး',
   'canvas.toolbar.educationStagePrimary': 'မူလတန်းကျောင်း',
   'canvas.toolbar.educationStageMiddle': 'အလယ်တန်းကျောင်း',
@@ -395,8 +409,7 @@ export default {
   'canvas.toolbar.causeAdded': 'Reason node များကို ထည့်သွင်းထားသည်။',
   'canvas.toolbar.childAdded': 'ကလေးက ဆက်ပြောသည်။',
   'canvas.toolbar.collabAiBlocked': 'ပူးပေါင်းဆောင်ရွက်မှုမုဒ်တွင်၊ အိုင်ကွန်ပိုင်ရှင်သာလျှင် AI မျိုးဆက်ကို အသုံးပြုနိုင်သည်။',
-  'canvas.toolbar.collabGuestFeatureBlocked':
-    'ပူးပေါင်းဆောင်ရွက်သောဧည့်သည်အဖြစ် ပါဝင်သည့်အခါ ဤဝန်ဆောင်မှုကို မရနိုင်ပါ။',
+  'canvas.toolbar.collabGuestFeatureBlocked': 'ပူးပေါင်းဆောင်ရွက်သောဧည့်သည်အဖြစ် ပါဝင်သည့်အခါ ဤဝန်ဆောင်မှုကို မရနိုင်ပါ။',
   'canvas.toolbar.colorLabel': 'အရောင်',
   'canvas.toolbar.conceptGeneration': 'အယူအဆများကိုဖန်တီးပါ။',
   'canvas.toolbar.conceptMapModesDev': 'စိတ်ကူးမြေပုံမုဒ် လုပ်ဆောင်ချက်ကို တည်ဆောက်ဆဲဖြစ်သည်။',
@@ -417,13 +430,11 @@ export default {
   'canvas.toolbar.exit': 'အလုပ်ထွက်',
   'canvas.toolbar.exitFullscreen': 'မျက်နှာပြင်အပြည့်ထွက်ပါ။',
   'canvas.toolbar.highlighter': 'highlighter ဘောပင်',
-  'canvas.toolbar.highlighterTooltip':
-    'ပတ္တူပေါ်ရှိ မှတ်ချက်များကို ဆေးခြယ်ပြီး သရုပ်ပြမှ ထွက်သည့်အခါ ၎င်းတို့ကို အလိုအလျောက် ရှင်းလင်းပါ။',
+  'canvas.toolbar.highlighterTooltip': 'ပတ္တူပေါ်ရှိ မှတ်ချက်များကို ဆေးခြယ်ပြီး သရုပ်ပြမှ ထွက်သည့်အခါ ၎င်းတို့ကို အလိုအလျောက် ရှင်းလင်းပါ။',
   'canvas.toolbar.highlighterChooseColor': 'highlighter အရောင်',
   'canvas.toolbar.highlighterPaletteAria': 'အသားပေးအရောင်ကို ရွေးပါ။',
   'canvas.toolbar.insertEquation': 'ဖော်မြူလာကို ထည့်သွင်းပါ။',
-  'canvas.toolbar.insertEquationTooltip':
-    'cursor တွင် inline formula ($...$) ကိုထည့်ပါ။ တည်းဖြတ်ခြင်းမပြုပါက၊ ရွေးချယ်ထားသော node တွင်ထည့်ပါ။',
+  'canvas.toolbar.insertEquationTooltip': 'cursor တွင် inline formula ($...$) ကိုထည့်ပါ။ တည်းဖြတ်ခြင်းမပြုပါက၊ ရွေးချယ်ထားသော node တွင်ထည့်ပါ။',
   'canvas.toolbar.insertEquationSelectNode': 'ကျေးဇူးပြု၍ node ကို ဦးစွာရွေးချယ်ပါ။',
   'canvas.toolbar.insertEquationDialogTitle': 'ပုံသေနည်းကို ထည့်သွင်းပါ။',
   'canvas.toolbar.insertEquationLoading': 'ညီမျှခြင်းတည်းဖြတ်မှုကို ဖွင့်နေသည်...',
@@ -457,7 +468,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'အလယ်မှတ်',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
+  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2bh',
@@ -478,7 +489,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Sine သီအိုရီ',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'ကိုစင်(α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'Sine(α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
+  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'ထောင့်နှစ်ချက်',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'ဂဏန်းသင်္ချာလွန်ကိန်း',
@@ -562,8 +573,7 @@ export default {
   'canvas.classroomRemote.topicsReset': 'မူရင်းအတိုင်း ပြန်ယူပါ။',
   'canvas.classroomRemote.topicsTitle': 'အပြင်အဆင်များကို ကြိုတင်သတ်မှတ်ပါ။',
   'canvas.presentation.learningSheetConfirmTitle': 'စိစစ်ရေးဝင်ပါသလား။',
-  'canvas.presentation.learningSheetConfirmBody':
-    'သင်သည် နောက်ကောက်ကျသည့် ကွင်းပိတ်ပုံစံကို တည်းဖြတ်ဆဲဖြစ်သည်။ ရှိုးသို့ဝင်ရောက်ခြင်းသည် အခေါင်းပေါက်တည်းဖြတ်မှုကို အဆုံးသတ်မည်ဖြစ်ပြီး၊ အခေါင်းပေါက်ထားသော အကြောင်းအရာကို ဆက်လက်ထိန်းသိမ်းထားမည်ဖြစ်သည်။ ဆက်မလား။',
+  'canvas.presentation.learningSheetConfirmBody': 'သင်သည် နောက်ကောက်ကျသည့် ကွင်းပိတ်ပုံစံကို တည်းဖြတ်ဆဲဖြစ်သည်။ ရှိုးသို့ဝင်ရောက်ခြင်းသည် အခေါင်းပေါက်တည်းဖြတ်မှုကို အဆုံးသတ်မည်ဖြစ်ပြီး၊ အခေါင်းပေါက်ထားသော အကြောင်းအရာကို ဆက်လက်ထိန်းသိမ်းထားမည်ဖြစ်သည်။ ဆက်မလား။',
   'canvas.presentation.learningSheetConfirmProceed': 'ရှိုးသွားပါ။',
   'canvas.presentationContextMenu.laserPointer': 'လေဆာညွှန်စက်',
   'canvas.presentationContextMenu.spotlight': 'ပရိသတ်အကြိုက်',
@@ -618,12 +628,10 @@ export default {
   'canvas.subgraphPreview.generationFailed': 'Subgraph မျိုးဆက် မအောင်မြင်ပါ။',
   'canvas.subgraphPreview.emptyResult': 'AI သည် ရရှိနိုင်သော ကလေး node များကို မပြန်ပါ။',
   'canvas.subgraphPreview.mergeFailed': 'subgraph ကို လက်ရှိ node သို့ ပေါင်းစည်း၍မရပါ။',
-  'canvas.subgraphPreview.enterNodeTextFirst':
-    'ကျေးဇူးပြု၍ node အတွက် မှန်ကန်သောအကြောင်းအရာစာသားကို ဦးစွာထည့်ပါ။',
+  'canvas.subgraphPreview.enterNodeTextFirst': 'ကျေးဇူးပြု၍ node အတွက် မှန်ကန်သောအကြောင်းအရာစာသားကို ဦးစွာထည့်ပါ။',
   'canvas.subgraphPreview.topicNodeNotSupported': 'ကျေးဇူးပြု၍ အပိုဒ်ခွဲများဖန်တီးရန် ကိုင်းဖြတ်ဆုံမှတ်များကို ရွေးပါ။',
   'canvas.subgraphPreview.historyLabel': 'စာတန်းများ ၏ ဉာဏ်ရည်ဉာဏ်သွေး မျိုးဆက်',
-  'canvas.toolbar.formatBrushActivated':
-    'စတိုင်ကို ကူးယူပြီး၊ ၎င်းကို အသုံးပြုရန် ပစ်မှတ်ကို တစ်ကြိမ်နှိပ်ပါ။ အဆက်မပြတ်အသုံးပြုရန် ဖော်မတ်ပန်းချီကို နှစ်ချက်နှိပ်ပါ (Esc သို့မဟုတ် ပယ်ဖျက်ရန် နေရာလွတ်ကို နှိပ်ပါ)',
+  'canvas.toolbar.formatBrushActivated': 'စတိုင်ကို ကူးယူပြီး၊ ၎င်းကို အသုံးပြုရန် ပစ်မှတ်ကို တစ်ကြိမ်နှိပ်ပါ။ အဆက်မပြတ်အသုံးပြုရန် ဖော်မတ်ပန်းချီကို နှစ်ချက်နှိပ်ပါ (Esc သို့မဟုတ် ပယ်ဖျက်ရန် နေရာလွတ်ကို နှိပ်ပါ)',
   'canvas.toolbar.formatBrushApplied': 'ဖော်မတ်ကို {count} node များတွင် အသုံးပြုထားသည်။',
   'canvas.toolbar.formatBrushApplyFailed': 'ရွေးချယ်ထားသော ခုံများပေါ်တွင် ဖော်မတ်ချခြင်းကို အသုံးချ၍မရပါ။',
   'canvas.toolbar.formatBrushCancelled': 'ဖော်မတ်ဘရိတ်ကို ပယ်ဖျက်လိုက်ပါပြီ။',
@@ -636,16 +644,13 @@ export default {
   'canvas.toolbar.moreAppConceptMapModes': 'အယူအဆမြေပုံပုံစံ',
   'canvas.toolbar.moreAppConceptMapModesDesc': 'လောလောဆယ် ပုံမှန်မုဒ်ဖြစ်ပြီး၊ နောက်ထပ်မုဒ်များကို မကြာမီထွက်ရှိပါမည်။',
   'canvas.toolbar.moreAppLearningSheet': 'Hollowed bracket diagram',
-  'canvas.toolbar.moreAppLearningSheetDesc':
-    '၎င်းကို ကျပန်း ကွက်လပ်ထားခဲ့ပါ၊ ၎င်းသည် လေ့လာသုံးသပ်ရန် နည်းလမ်းကောင်းဖြစ်သည်။',
+  'canvas.toolbar.moreAppLearningSheetDesc': '၎င်းကို ကျပန်း ကွက်လပ်ထားခဲ့ပါ၊ ၎င်းသည် လေ့လာသုံးသပ်ရန် နည်းလမ်းကောင်းဖြစ်သည်။',
   'canvas.toolbar.moreAppWaterfall': 'AI ဖောက်ထွက်ခြင်း။',
-  'canvas.toolbar.moreAppWaterfallDesc':
-    'ကွဲပြားပြီး ပေါင်းစပ်တွေးခေါ်မှုကို ရှင်းလင်းပြတ်သားစွာ ပြုလုပ်ရန် အတွဲလိုက်ဆုံမှတ်များကြားတွင် ရွေးချယ်ပါ။',
+  'canvas.toolbar.moreAppWaterfallDesc': 'ကွဲပြားပြီး ပေါင်းစပ်တွေးခေါ်မှုကို ရှင်းလင်းပြတ်သားစွာ ပြုလုပ်ရန် အတွဲလိုက်ဆုံမှတ်များကြားတွင် ရွေးချယ်ပါ။',
   'canvas.toolbar.moreAppSnapshot': 'လျှပ်တစ်ပြက်',
   'canvas.toolbar.moreAppSnapshotDesc': 'လက်ရှိအိုင်ကွန်ဗားရှင်းကို သိမ်းဆည်းပါ (10 အထိ)',
   'canvas.toolbar.moreAppTranslateLabel': 'ဘာသာပြန်ပါ။',
-  'canvas.toolbar.moreAppTranslateLabelDesc':
-    'လက်ရှိအင်တာဖေ့စ်ဘာသာစကားအရ ပုံကြမ်းရှိ node နှင့် ချိတ်ဆက်မှုအညွှန်းအားလုံးကို ဘာသာပြန်ရန် AI ကိုသုံးပါ။',
+  'canvas.toolbar.moreAppTranslateLabelDesc': 'လက်ရှိအင်တာဖေ့စ်ဘာသာစကားအရ ပုံကြမ်းရှိ node နှင့် ချိတ်ဆက်မှုအညွှန်းအားလုံးကို ဘာသာပြန်ရန် AI ကိုသုံးပါ။',
   'canvas.toolbar.translateLabelTitle': 'ဘာသာပြန်သင်္ကေတ',
   'canvas.toolbar.translateLabelSource': 'ဘာသာပြန်ရမည့် တဂ်များ ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'ပစ်မှတ်ဘာသာစကား',
@@ -657,31 +662,23 @@ export default {
   'canvas.toolbar.translateLabelAndMore': '{n} မပြထားသော အရာများ ရှိသည်...',
   'canvas.toolbar.translateLabelInProgress': 'ဘာသာပြန်သင်္ကေတ...',
   'canvas.toolbar.translateLabelBannerTitle': 'ဘာသာပြန်သင်္ကေတ',
-  'canvas.toolbar.translateLabelFallbackEnInfo':
-    'လက်ရှိ အင်တာဖေ့စ်ဘာသာစကားကို ဘာသာပြန်ခြင်းပစ်မှတ်အဖြစ် ပံ့ပိုးမထားပါဘဲ၊ အင်္ဂလိပ်အထွက်ကို အသုံးပြုပါမည်။',
+  'canvas.toolbar.translateLabelFallbackEnInfo': 'လက်ရှိ အင်တာဖေ့စ်ဘာသာစကားကို ဘာသာပြန်ခြင်းပစ်မှတ်အဖြစ် ပံ့ပိုးမထားပါဘဲ၊ အင်္ဂလိပ်အထွက်ကို အသုံးပြုပါမည်။',
   'canvas.toolbar.translateLabelFailed': 'ဘာသာပြန်ဆိုမှု မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ နောက်မှ ထပ်စမ်းကြည့်ပါ။',
   'canvas.toolbar.translateLabelDone': 'ဘာသာပြန်ဆိုမှု ပြီးသွားပါပြီ။',
   'canvas.toolbar.moreAppVirtualKeyboard': 'virtual ကီးဘုတ်',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc':
-    'မျက်နှာပြင်ပေါ်ရှိ အင်္ဂလိပ်ကီးဘုတ်၊ တရုတ်နှင့် အခြားဘာသာစကားများအတွက်၊ စနစ်ထည့်သွင်းမှုနည်းလမ်းကို အသုံးပြုပါ။',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'မျက်နှာပြင်ပေါ်ရှိ အင်္ဂလိပ်ကီးဘုတ်၊ တရုတ်နှင့် အခြားဘာသာစကားများအတွက်၊ စနစ်ထည့်သွင်းမှုနည်းလမ်းကို အသုံးပြုပါ။',
   'canvas.toolbar.virtualKeyboardClose': 'ကီးဘုတ်ပိတ်ပါ။',
-  'canvas.toolbar.virtualKeyboardFocusHint':
-    'node တစ်ခုကို ရွေးချယ်ခြင်းနှင့် ၎င်းကို တိုက်ရိုက်ထည့်သွင်းခြင်းသည် မူရင်းအကြောင်းအရာကို ရှင်းလင်းစေမည်ဖြစ်သည်။ တည်းဖြတ်ခြင်းသို့ဝင်ရောက်ရန် အညွှန်းကို နှစ်ချက်နှိပ်နိုင်သည်။',
+  'canvas.toolbar.virtualKeyboardFocusHint': 'node တစ်ခုကို ရွေးချယ်ခြင်းနှင့် ၎င်းကို တိုက်ရိုက်ထည့်သွင်းခြင်းသည် မူရင်းအကြောင်းအရာကို ရှင်းလင်းစေမည်ဖြစ်သည်။ တည်းဖြတ်ခြင်းသို့ဝင်ရောက်ရန် အညွှန်းကို နှစ်ချက်နှိပ်နိုင်သည်။',
   'canvas.toolbar.virtualKeyboardIme': 'စနစ်ထည့်သွင်းနည်း',
-  'canvas.toolbar.virtualKeyboardImeHint':
-    'ထည့်သွင်းရန် ရုပ်ပိုင်းဆိုင်ရာကီးဘုတ် သို့မဟုတ် စနစ်ကီးဘုတ်ကို အသုံးပြုပါ။ ကိုယ်စားလှယ်လောင်းဝင်းဒိုးကို စနစ်ထည့်သွင်းမှုနည်းလမ်းဖြင့် ပံ့ပိုးပေးပါသည်။',
+  'canvas.toolbar.virtualKeyboardImeHint': 'ထည့်သွင်းရန် ရုပ်ပိုင်းဆိုင်ရာကီးဘုတ် သို့မဟုတ် စနစ်ကီးဘုတ်ကို အသုံးပြုပါ။ ကိုယ်စားလှယ်လောင်းဝင်းဒိုးကို စနစ်ထည့်သွင်းမှုနည်းလမ်းဖြင့် ပံ့ပိုးပေးပါသည်။',
   'canvas.toolbar.snapshotSaveFirst': 'ကျေးဇူးပြု၍ အိုင်ကွန်ကို ဦးစွာသိမ်းဆည်းပြီးနောက် လျှပ်တစ်ပြက်ရိုက်ပါ။',
   'canvas.toolbar.snapshotTaken': 'Snapshot {n} သိမ်းပြီး',
   'canvas.toolbar.snapshotFailed': 'Snapshot ကို သိမ်းဆည်းခြင်း မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ ထပ်စမ်းကြည့်ပါ။',
-  'canvas.toolbar.snapshotTooLarge':
-    'Snapshot သည် ကြီးလွန်းသည် (အမြင့်ဆုံး {max} KB)။ ပုံပါအကြောင်းအရာကို ရိုးရှင်းစေပြီး ထပ်စမ်းကြည့်ပါ။',
-  'canvas.toolbar.snapshotRateLimited':
-    'လျှပ်တစ်ပြက်ရိုက်ချက် လုပ်ဆောင်ချက်သည် မကြာခဏ ဖြစ်နေသည်၊ ကျေးဇူးပြု၍ နောက်မှ ထပ်ကြိုးစားပါ။',
-  'canvas.toolbar.snapshotDiagramNotFound':
-    'အိုင်ကွန်မတွေ့ပါ။ ကျေးဇူးပြု၍ စာမျက်နှာကို ပြန်လည်စတင်ပါ သို့မဟုတ် ဒစ်ဂျစ်တိုက်မှဖွင့်ပါ။',
+  'canvas.toolbar.snapshotTooLarge': 'Snapshot သည် ကြီးလွန်းသည် (အမြင့်ဆုံး {max} KB)။ ပုံပါအကြောင်းအရာကို ရိုးရှင်းစေပြီး ထပ်စမ်းကြည့်ပါ။',
+  'canvas.toolbar.snapshotRateLimited': 'လျှပ်တစ်ပြက်ရိုက်ချက် လုပ်ဆောင်ချက်သည် မကြာခဏ ဖြစ်နေသည်၊ ကျေးဇူးပြု၍ နောက်မှ ထပ်ကြိုးစားပါ။',
+  'canvas.toolbar.snapshotDiagramNotFound': 'အိုင်ကွန်မတွေ့ပါ။ ကျေးဇူးပြု၍ စာမျက်နှာကို ပြန်လည်စတင်ပါ သို့မဟုတ် ဒစ်ဂျစ်တိုက်မှဖွင့်ပါ။',
   'canvas.library.diagramNotFound': 'အိုင်ကွန်ကို ရှာမတွေ့ပါ၊ ဖျက်လိုက်နိုင်သည်။ ပြခန်းမှ အခြားမြေပုံများကို ဖွင့်ပါ။',
-  'canvas.library.saveBeforeSwitchFailed':
-    'မပြောင်းမီ လက်ရှိမြေပုံကို မသိမ်းဆည်းနိုင်ပါ၊ ကျေးဇူးပြု၍ ဤနေရာတွင်နေ၍ ထပ်စမ်းကြည့်ပါ။',
+  'canvas.library.saveBeforeSwitchFailed': 'မပြောင်းမီ လက်ရှိမြေပုံကို မသိမ်းဆည်းနိုင်ပါ၊ ကျေးဇူးပြု၍ ဤနေရာတွင်နေ၍ ထပ်စမ်းကြည့်ပါ။',
   'canvas.toolbar.snapshotConflict': 'လျှပ်တစ်ပြက်ရိုက်ချက် (ပဋိပက္ခ) ကို သိမ်းဆည်း၍မရပါ။ ထပ်စမ်းကြည့်ပါ။',
   'canvas.toolbar.newAssociation': 'ဆက်စပ်မှု အသစ်',
   'canvas.toolbar.newAttribute': 'ဂုဏ်သတ္တိအသစ်',
@@ -708,25 +705,18 @@ export default {
   'canvas.toolbar.delete': 'ဖျက်ပါ။',
   'canvas.toolbar.saveShortcut': 'Ctrl+S',
   'canvas.toolbar.selectBranchOrChild': 'ကျေးဇူးပြု၍ ဦးစွာ အကိုင်းအခက် သို့မဟုတ် အမှတ်ခွဲတစ်ခုကို ရွေးပါ။',
-  'canvas.toolbar.selectCategoryOrLeafDelete':
-    'ကျေးဇူးပြု၍ အမျိုးအစားတစ်ခု သို့မဟုတ် အကြောင်းအရာခွဲ node ကိုရွေးချယ်ပါ (topic nodes များကို ဖျက်၍မရပါ)',
-  'canvas.toolbar.selectCauseOrEffectForAdd':
-    'ကျေးဇူးပြု၍ အကြောင်းရင်း သို့မဟုတ် ရလဒ်အမှတ်အသားကို ဦးစွာရွေးချယ်ပါ (အလယ်အလတ်ဖြစ်ရပ်ကို မရွေးချယ်ပါနှင့်) ထို့နောက် တူညီသောကော်လံတွင် ထည့်ရန် Enter ကိုနှိပ်ပါ။',
-  'canvas.toolbar.selectTreeBranchForChild':
-    'ကျေးဇူးပြု၍ အမျိုးအစားခွဲတစ်ခု သို့မဟုတ် အမျိုးအစားတစ်ခုအောက်ရှိ ထည့်သွင်းမှုတစ်ခုကို ရွေးချယ်ပါ၊ သို့မဟုတ် အမျိုးအစားအသစ်တစ်ခုထည့်ရန် ခေါင်းစဉ်တစ်ခုကို ရွေးချယ်ပါ',
+  'canvas.toolbar.selectCategoryOrLeafDelete': 'ကျေးဇူးပြု၍ အမျိုးအစားတစ်ခု သို့မဟုတ် အကြောင်းအရာခွဲ node ကိုရွေးချယ်ပါ (topic nodes များကို ဖျက်၍မရပါ)',
+  'canvas.toolbar.selectCauseOrEffectForAdd': 'ကျေးဇူးပြု၍ အကြောင်းရင်း သို့မဟုတ် ရလဒ်အမှတ်အသားကို ဦးစွာရွေးချယ်ပါ (အလယ်အလတ်ဖြစ်ရပ်ကို မရွေးချယ်ပါနှင့်) ထို့နောက် တူညီသောကော်လံတွင် ထည့်ရန် Enter ကိုနှိပ်ပါ။',
+  'canvas.toolbar.selectTreeBranchForChild': 'ကျေးဇူးပြု၍ အမျိုးအစားခွဲတစ်ခု သို့မဟုတ် အမျိုးအစားတစ်ခုအောက်ရှိ ထည့်သွင်းမှုတစ်ခုကို ရွေးချယ်ပါ၊ သို့မဟုတ် အမျိုးအစားအသစ်တစ်ခုထည့်ရန် ခေါင်းစဉ်တစ်ခုကို ရွေးချယ်ပါ',
   'canvas.toolbar.selectNodesFirst': 'ကျေးဇူးပြု၍ node ကိုရွေးချယ်ပြီး လုပ်ဆောင်ပါ။',
   'canvas.toolbar.nodeStyleFollow': 'node ကိုလိုက်နာပါ။',
-  'canvas.toolbar.nodeStyleFollowHint':
-    'ဖွင့်လိုက်သောအခါ၊ node စတိုင်ဘားသည် ရွေးချယ်ထားသော node ကို လိုက်နာသည်။ ပိတ်ထားသောအခါတွင်၎င်းကိုဝှက်ထားသည်။',
+  'canvas.toolbar.nodeStyleFollowHint': 'ဖွင့်လိုက်သောအခါ၊ node စတိုင်ဘားသည် ရွေးချယ်ထားသော node ကို လိုက်နာသည်။ ပိတ်ထားသောအခါတွင်၎င်းကိုဝှက်ထားသည်။',
   'canvas.toolbar.selectNodesToDelete': 'ကျေးဇူးပြု၍ ပထမဦးစွာဖျက်ရန် node ကိုရွေးချယ်ပါ။',
   'canvas.toolbar.selectPartForSubpart': 'ကျေးဇူးပြု၍ အပိုင်းခွဲတစ်ခုထည့်လိုသော ကုဒ်ကို ဦးစွာရွေးချယ်ပါ။',
   'canvas.toolbar.selectNodeForNextLevel': 'နောက်တစ်ဆင့်ကို အရင်ထည့်ဖို့ node ကို ရွေးပါ။',
-  'canvas.toolbar.selectPartThenEnter':
-    'ကျေးဇူးပြု၍ အချို့သော nodes ကိုရွေးချယ်ပြီး အပိုင်းခွဲများထည့်ရန် Enter နှိပ်ပါ။',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
-    'ကျေးဇူးပြု၍ ဆင်တူယိုးမှား သို့မဟုတ် ကွဲပြားမှု အမှတ်အသားတစ်ခုကို ရွေးပါ (ခေါင်းစဉ်ဆုံမှတ်များကို ဖျက်၍မရပါ)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
-    'ကျေးဇူးပြု၍ ပထမဦးစွာ ဆင်တူယိုးမှား သို့မဟုတ် ကွဲပြားမှု အမှတ်အသားကို ရွေးချယ်ပါ။',
+  'canvas.toolbar.selectPartThenEnter': 'ကျေးဇူးပြု၍ အချို့သော nodes ကိုရွေးချယ်ပြီး အပိုင်းခွဲများထည့်ရန် Enter နှိပ်ပါ။',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'ကျေးဇူးပြု၍ ဆင်တူယိုးမှား သို့မဟုတ် ကွဲပြားမှု အမှတ်အသားတစ်ခုကို ရွေးပါ (ခေါင်းစဉ်ဆုံမှတ်များကို ဖျက်၍မရပါ)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'ကျေးဇူးပြု၍ ပထမဦးစွာ ဆင်တူယိုးမှား သို့မဟုတ် ကွဲပြားမှု အမှတ်အသားကို ရွေးချယ်ပါ။',
   'canvas.toolbar.selectStepForSubstep': 'ကျေးဇူးပြု၍ သင်အဆင့်ခွဲများထည့်လိုသည့် step node ကို ဦးစွာရွေးချယ်ပါ။',
   'canvas.toolbar.similarityWithIndex': 'တူညီမှုများ {n}',
   'canvas.toolbar.stepAdded': 'အဆင့်ထပ်ထည့်ထားသည်။',
@@ -785,29 +775,25 @@ export default {
   'canvas.subtitles.listening': 'နားထောင်နေသည်...',
   'canvas.subtitles.micFailed': 'မိုက်ခရိုဖုန်းကို သုံး၍မရပါ။',
   'canvas.subtitles.micUnavailable': 'လက်ရှိဘရောက်ဆာသည် မိုက်ခရိုဖုန်းကို အသုံးမပြုနိုင်ပါ။',
-  'canvas.subtitles.wsError':
-    'စာတန်းထိုးချိတ်ဆက်မှု မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ ကွန်ရက်နှင့် အကောင့်ဝင်ခြင်း အခြေအနေကို စစ်ဆေးပါ။',
+  'canvas.subtitles.wsError': 'စာတန်းထိုးချိတ်ဆက်မှု မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ ကွန်ရက်နှင့် အကောင့်ဝင်ခြင်း အခြေအနေကို စစ်ဆေးပါ။',
   'canvas.subtitles.genericError': 'စာတန်းထိုးအမှား',
   'canvas.translation.tooltip': 'တိုက်ရိုက်ဘာသာပြန်ဆိုခြင်း (မိုက်ခရိုဖုန်း)',
   'canvas.translation.aria': 'အချိန်နှင့်တပြေးညီ ဘာသာပြန်ဆိုမှုကို ပြောင်းပါ။',
   'canvas.translation.listening': 'ဘာသာပြန်ရန် နားထောင်နေသည်...',
   'canvas.translation.micFailed': 'မိုက်ခရိုဖုန်းကို သုံး၍မရပါ။',
   'canvas.translation.micUnavailable': 'လက်ရှိဘရောက်ဆာသည် မိုက်ခရိုဖုန်းကို အသုံးမပြုနိုင်ပါ။',
-  'canvas.translation.wsError':
-    'ဘာသာပြန်ချိတ်ဆက်မှု မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ ကွန်ရက်နှင့် အကောင့်ဝင်ခြင်း အခြေအနေကို စစ်ဆေးပါ။',
+  'canvas.translation.wsError': 'ဘာသာပြန်ချိတ်ဆက်မှု မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ ကွန်ရက်နှင့် အကောင့်ဝင်ခြင်း အခြေအနေကို စစ်ဆေးပါ။',
   'canvas.translation.genericError': 'ဘာသာပြန်အမှား',
   'canvas.translation.start': 'ဘာသာပြန်ခြင်းကို စတင်ပါ။',
   'canvas.translation.stop': 'ဘာသာပြန်ခြင်းကို ရပ်လိုက်ပါ။',
   'canvas.topBar.snapshotRecallTooltip': 'လျှပ်တစ်ပြက်ရိုက်ချက် {n} ကို ပြန်ယူပါ',
   'canvas.topBar.snapshotRecallTitle': 'လျှပ်တစ်ပြက်ရိုက်ချက် ပြန်ယူပါ။',
-  'canvas.topBar.snapshotRecallConfirm':
-    'လျှပ်တစ်ပြက်ရိုက်ချက် {n} ကို ပြန်လည်ရယူလိုပါသလား။ လက်ရှိအပြောင်းအလဲများကို အစားထိုးပါမည်။',
+  'canvas.topBar.snapshotRecallConfirm': 'လျှပ်တစ်ပြက်ရိုက်ချက် {n} ကို ပြန်လည်ရယူလိုပါသလား။ လက်ရှိအပြောင်းအလဲများကို အစားထိုးပါမည်။',
   'canvas.topBar.snapshotRecallConfirmBtn': 'ပြန်ကောင်း',
   'canvas.topBar.snapshotRecallCancelBtn': 'မလုပ်တော့',
   'canvas.topBar.snapshotRecallHistory': 'ပြန်လည်ရယူခြင်းမပြုမီ Snapshot {n}',
   'canvas.topBar.snapshotRecallFailed': 'Snapshot ပြန်လည်ရယူခြင်း မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ ထပ်စမ်းကြည့်ပါ။',
-  'canvas.topBar.snapshotRecallNoDiagram':
-    'ကျေးဇူးပြု၍ အိုင်ကွန်ကို ပြခန်းတွင် ဦးစွာသိမ်းဆည်းပြီးနောက် လျှပ်တစ်ပြက်ရိုက်ချက်အား ပြန်လည်ရယူပါ။',
+  'canvas.topBar.snapshotRecallNoDiagram': 'ကျေးဇူးပြု၍ အိုင်ကွန်ကို ပြခန်းတွင် ဦးစွာသိမ်းဆည်းပြီးနောက် လျှပ်တစ်ပြက်ရိုက်ချက်အား ပြန်လည်ရယူပါ။',
   'canvas.topBar.snapshotRecallNoType': 'အိုင်ကွန်အမျိုးအစားသည် အဆင်သင့်မဖြစ်သေးပါ၊ ကျေးဇူးပြု၍ နောက်မှထပ်ကြိုးစားပါ။',
   'canvas.topBar.snapshotDeleted': 'ဖျက်လိုက်သော လျှပ်တစ်ပြက်ရိုက်ချက် {n}',
   'canvas.topBar.snapshotDeleteFailed': 'လျှပ်တစ်ပြက်ရိုက်ချက်များကို ဖျက်၍မရပါ၊ ကျေးဇူးပြု၍ ထပ်စမ်းကြည့်ပါ။',
@@ -865,8 +851,7 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'အခက်',
   'canvas.mindMapSlideOverlay.region': 'Slide show ထိန်းချုပ်မှု',
   'canvas.mindMapSlideOverlay.progress': 'တိုးတက်မှုကို ပွတ်ဆွဲပါ၊ ခုန်ရန် နှိပ်ပါ။',
-  'canvas.mindMapSlideOverlay.shortcuts':
-    'ကင်းဗတ်စ်ကို နှိပ်ပါ သို့မဟုတ် Space/→ Next page · ← ယခင်စာမျက်နှာ · Home/End Home/End Page · စလိုက်ရှိုးမှထွက်ရန် Esc',
+  'canvas.mindMapSlideOverlay.shortcuts': 'ကင်းဗတ်စ်ကို နှိပ်ပါ သို့မဟုတ် Space/→ Next page · ← ယခင်စာမျက်နှာ · Home/End Home/End Page · စလိုက်ရှိုးမှထွက်ရန် Esc',
   'canvas.mindMapSlideOverlay.exit': 'ဆလိုက်ရှိုးမှ ထွက်ပါ။',
   'canvas.mindMapSlideOverlay.collapse': 'ထိန်းချုပ်ဘားကို ခေါက်သိမ်းပါ။',
   'canvas.mindMapSlideOverlay.expand': 'ထိန်းချုပ်ဘားကိုချဲ့ပါ။',
@@ -879,20 +864,15 @@ export default {
   'canvasPage.collaborationFooterOwner': '{username} နှင့် အွန်လိုင်း ပူးပေါင်းဆောင်ရွက်ခြင်း',
   'canvasPage.collaborationFooterOwnerDiagram': '{username} အတွက် "{diagramTitle}" ပေါင်းစပ်သင်္ကေတ',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」အွန်လိုင်း ပူးပေါင်းဆောင်ရွက်ခြင်း',
-  'canvasPage.collaborationFooterSchool':
-    'ကျောင်းဝင်းအတွင်း ပူးပေါင်းဆောင်ရွက်မှုကို လုပ်ဆောင်နေပါသည်- လုပ်ဖော်ကိုင်ဖက်များသည် စကားဝိုင်းစာရင်းမှ ပါဝင်နိုင်ပါသည်။',
-  'canvasPage.collaborationFooterSchoolDiagram':
-    'ကျောင်းဝင်းအတွင်း ပူးပေါင်းဆောင်ရွက်မှု "{diagramTitle}" ကို လုပ်ဆောင်နေပါသည် - လုပ်ဖော်ကိုင်ဖက်များသည် စကားဝိုင်းစာရင်းမှ ပါဝင်နိုင်ပါသည်။',
-  'canvasPage.collabRoomIdleEnding':
-    'အိုင်ကွန်ပူးပေါင်းဆောင်ရွက်မှုသည် {seconds} စက္ကန့်ခန့် ရပ်နားပြီးနောက် အလိုအလျောက် အဆုံးသတ်ပါမည် - အိုင်ကွန်များကို တည်းဖြတ်ရန် နှောင့်နှေးနိုင်သည်',
+  'canvasPage.collaborationFooterSchool': 'ကျောင်းဝင်းအတွင်း ပူးပေါင်းဆောင်ရွက်မှုကို လုပ်ဆောင်နေပါသည်- လုပ်ဖော်ကိုင်ဖက်များသည် စကားဝိုင်းစာရင်းမှ ပါဝင်နိုင်ပါသည်။',
+  'canvasPage.collaborationFooterSchoolDiagram': 'ကျောင်းဝင်းအတွင်း ပူးပေါင်းဆောင်ရွက်မှု "{diagramTitle}" ကို လုပ်ဆောင်နေပါသည် - လုပ်ဖော်ကိုင်ဖက်များသည် စကားဝိုင်းစာရင်းမှ ပါဝင်နိုင်ပါသည်။',
+  'canvasPage.collabRoomIdleEnding': 'အိုင်ကွန်ပူးပေါင်းဆောင်ရွက်မှုသည် {seconds} စက္ကန့်ခန့် ရပ်နားပြီးနောက် အလိုအလျောက် အဆုံးသတ်ပါမည် - အိုင်ကွန်များကို တည်းဖြတ်ရန် နှောင့်နှေးနိုင်သည်',
   'conceptMap.focus.noResult': 'ရလဒ်မရှိပါ။',
   'conceptMap.focus.validationRequestFailed': 'အတည်ပြုရန် တောင်းဆိုမှု မအောင်မြင်ပါ။',
   'diagram.aiGenerating': 'AI...',
   'diagram.alternativeDimensions.braceTitle': 'ဤအကြောင်းအရာ၏ အခြားဖြစ်နိုင်သောအတိုင်းအတာများ-',
-  'diagram.alternativeDimensions.bridgeAnalogiesTitle':
-    'ဤအကြောင်းအရာအတွက် အခြားဖြစ်နိုင်ချေရှိသော ဥပမာများ-',
-  'diagram.alternativeDimensions.treeMapTitle':
-    'ဤအကြောင်းအရာအတွက် ဖြစ်နိုင်ခြေရှိသော အမျိုးအစားခွဲခြားမှုအတိုင်းအတာများ-',
+  'diagram.alternativeDimensions.bridgeAnalogiesTitle': 'ဤအကြောင်းအရာအတွက် အခြားဖြစ်နိုင်ချေရှိသော ဥပမာများ-',
+  'diagram.alternativeDimensions.treeMapTitle': 'ဤအကြောင်းအရာအတွက် ဖြစ်နိုင်ခြေရှိသော အမျိုးအစားခွဲခြားမှုအတိုင်းအတာများ-',
   'diagram.bridgeMap.alternativesEmpty': '[အခြားသော ဆက်ဆံရေးများကို ဤနေရာတွင် ပြပါမည်]',
   'diagram.conceptMap.focusQuestionPrefix': 'အာရုံစိုက်မေးခွန်းများ',
   'diagram.conceptMap.focusQuestionSuffix': 'ဝင်ပါ။',
@@ -917,8 +897,7 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'node လုပ်ဆောင်ချက်ကို ထည့်သွင်းခြင်းမှာ တည်ဆောက်ဆဲဖြစ်သည်။',
   'diagram.contextMenu.paste': 'ငါးပိ',
   'diagram.contextMenu.warningCreateDiagramFirst': 'ကျေးဇူးပြု၍ အိုင်ကွန်တစ်ခုကို ဦးစွာဖန်တီးပါ။',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff':
-    'ကျေးဇူးပြု၍ ပထမဦးစွာ ဆင်တူယိုးမှား သို့မဟုတ် ကွဲပြားမှု အမှတ်အသားကို ရွေးချယ်ပါ။',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'ကျေးဇူးပြု၍ ပထမဦးစွာ ဆင်တူယိုးမှား သို့မဟုတ် ကွဲပြားမှု အမှတ်အသားကို ရွေးချယ်ပါ။',
   'diagram.defaultNewConcept': 'အယူအဆအသစ်',
   'diagram.dimension.classificationAz': 'အမျိုးအစားခွဲခြားမှုအခြေခံ',
   'diagram.dimension.classificationEn': 'အမျိုးအစားခွဲခြားမှုအခြေခံ',
@@ -943,46 +922,31 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'ကိရိယာဘားကို ခေါက်သိမ်းပါ။',
   'canvas.mindMapSideToolbar.outline': 'အထက်အောက် ကောက်ကြောင်း',
   'canvas.mindMapSideToolbar.waterfall': 'AI ဖောက်ထွက်ခြင်း။',
-  'canvas.mindMapWaterfall.panelHint':
-    'ဌာနခွဲဆိုင်ရာအကြံပြုချက်များကိုထုတ်ပေးရန် node ကိုရွေးချယ်ပြီး ၎င်းတို့ကိုထည့်သွင်းရန် ကင်းဗတ်စ်သို့ဆွဲယူပါ။',
-  'canvas.mindMapWaterfall.emptyHint':
-    'အကြံပြုချက်များ မရှိသေးပါ၊ ကျေးဇူးပြု၍ ကင်းဗတ်စ်ပေါ်ရှိ node ကို ဦးစွာရွေးချယ်ပါ သို့မဟုတ် ပြန်ထုတ်ရန် နှိပ်ပါ။',
-  'canvas.mindMapWaterfall.dragHint':
-    'Multi-select ကို နှိပ်ပြီး ထည့်သွင်းရန် မြေပုံအမှတ်အသားသို့ ဆွဲယူပါ။ ပထမအဆင့် ဌာနခွဲတစ်ခုအဖြစ် ထည့်ရန် ၎င်းကို နေရာလွတ်တစ်ခုသို့ ဆွဲယူပါ။',
+  'canvas.mindMapWaterfall.panelHint': 'ဌာနခွဲဆိုင်ရာအကြံပြုချက်များကိုထုတ်ပေးရန် node ကိုရွေးချယ်ပြီး ၎င်းတို့ကိုထည့်သွင်းရန် ကင်းဗတ်စ်သို့ဆွဲယူပါ။',
+  'canvas.mindMapWaterfall.emptyHint': 'အကြံပြုချက်များ မရှိသေးပါ၊ ကျေးဇူးပြု၍ ကင်းဗတ်စ်ပေါ်ရှိ node ကို ဦးစွာရွေးချယ်ပါ သို့မဟုတ် ပြန်ထုတ်ရန် နှိပ်ပါ။',
+  'canvas.mindMapWaterfall.dragHint': 'Multi-select ကို နှိပ်ပြီး ထည့်သွင်းရန် မြေပုံအမှတ်အသားသို့ ဆွဲယူပါ။ ပထမအဆင့် ဌာနခွဲတစ်ခုအဖြစ် ထည့်ရန် ၎င်းကို နေရာလွတ်တစ်ခုသို့ ဆွဲယူပါ။',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'AI ဖောက်ထွက်ခြင်းမှ node များအတွင်းသို့ ဆွဲယူပါ။',
-  'canvas.mindMapOneSentence.intro':
-    'ခေါင်းစဉ်ကိုထည့်သွင်းပါ သို့မဟုတ် အကိုင်းအခက်အရေအတွက်၊ အမျိုးအစားခွဲခြားမှုအတိုင်းအတာ၊ အဆင့်များ အစရှိသည့် ဖွဲ့စည်းပုံဆိုင်ရာလိုအပ်ချက်များကို ဖော်ပြပါ။',
-  'canvas.mindMapOneSentence.requirementsPlaceholder':
-    'ဥပမာ- ပေကျင်းသုံးရက်ခရီးစဉ်အစီအစဉ်၊ ဘဏ်ခွဲလေးခု- အဝတ်အစား၊ အစားအသောက်၊ နေရာထိုင်ခင်းနှင့် သယ်ယူပို့ဆောင်ရေး',
+  'canvas.mindMapOneSentence.intro': 'ခေါင်းစဉ်ကိုထည့်သွင်းပါ သို့မဟုတ် အကိုင်းအခက်အရေအတွက်၊ အမျိုးအစားခွဲခြားမှုအတိုင်းအတာ၊ အဆင့်များ အစရှိသည့် ဖွဲ့စည်းပုံဆိုင်ရာလိုအပ်ချက်များကို ဖော်ပြပါ။',
+  'canvas.mindMapOneSentence.requirementsPlaceholder': 'ဥပမာ- ပေကျင်းသုံးရက်ခရီးစဉ်အစီအစဉ်၊ ဘဏ်ခွဲလေးခု- အဝတ်အစား၊ အစားအသောက်၊ နေရာထိုင်ခင်းနှင့် သယ်ယူပို့ဆောင်ရေး',
   'canvas.mindMapOneSentence.examplesTitle': 'အကြံပြုလှုံ့ဆော်မှု',
   'canvas.mindMapOneSentence.generateButton': 'စတင်ထုတ်လုပ်ပါ။',
-  'canvas.mindMapOneSentence.example1':
-    'ပေကျင်းသုံးရက်ခရီးသွားအစီအစဉ်၊ အဝတ်အစား၊ အစားအသောက်၊ နေရာထိုင်ခင်းနှင့် သယ်ယူပို့ဆောင်ရေး ကဏ္ဍလေးခု',
-  'canvas.mindMapOneSentence.example2':
-    '"ထုတ်ကုန်အသစ်မိတ်ဆက်ခြင်း"- အားသာချက်များ၊ အားနည်းချက်များ၊ အခွင့်အလမ်းများ၊ ခြိမ်းခြောက်မှုများကို ခွဲခြမ်းစိတ်ဖြာရန် SWOT ကိုသုံးပါ။',
-  'canvas.mindMapOneSentence.example3':
-    'မူလတန်းကျောင်းသိပ္ပံအတန်း "Three State Changes of Water" ရိုးရှင်းသောဘာသာစကား၊ အဆင့်တစ်ခုလျှင် စကားလုံး 6 လုံးထက်မပိုပါ။',
+  'canvas.mindMapOneSentence.example1': 'ပေကျင်းသုံးရက်ခရီးသွားအစီအစဉ်၊ အဝတ်အစား၊ အစားအသောက်၊ နေရာထိုင်ခင်းနှင့် သယ်ယူပို့ဆောင်ရေး ကဏ္ဍလေးခု',
+  'canvas.mindMapOneSentence.example2': '"ထုတ်ကုန်အသစ်မိတ်ဆက်ခြင်း"- အားသာချက်များ၊ အားနည်းချက်များ၊ အခွင့်အလမ်းများ၊ ခြိမ်းခြောက်မှုများကို ခွဲခြမ်းစိတ်ဖြာရန် SWOT ကိုသုံးပါ။',
+  'canvas.mindMapOneSentence.example3': 'မူလတန်းကျောင်းသိပ္ပံအတန်း "Three State Changes of Water" ရိုးရှင်းသောဘာသာစကား၊ အဆင့်တစ်ခုလျှင် စကားလုံး 6 လုံးထက်မပိုပါ။',
   'canvas.mindMapOneSentence.suggestion.add_node': 'တရုတ်ကိုင်းထည့်ပါ။',
-  'canvas.mindMapOneSentence.suggestion.update_node':
-    'အဖျော်ယမကာခွဲခြမ်းစိတ်ဖြာမှုကို အဖျော်ယမကာခွဲခြမ်းစိတ်ဖြာမှုသို့ ပြောင်းပါ။',
+  'canvas.mindMapOneSentence.suggestion.update_node': 'အဖျော်ယမကာခွဲခြမ်းစိတ်ဖြာမှုကို အဖျော်ယမကာခွဲခြမ်းစိတ်ဖြာမှုသို့ ပြောင်းပါ။',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': '2.1 ကို ရေနွေးကြမ်းအဖြစ် ပြောင်းပါ။',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint':
-    'နံပါတ်ကိုအသက်သွင်းပြီးနောက်၊ "2.1 သို့ပြောင်းရန်..." "2nd ကိုပြောင်းရန်..." ဟုပြောနိုင်ပါသည်။',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'နံပါတ်ကိုအသက်သွင်းပြီးနောက်၊ "2.1 သို့ပြောင်းရန်..." "2nd ကိုပြောင်းရန်..." ဟုပြောနိုင်ပါသည်။',
   'canvas.mindMapOneSentence.suggestion.update_center': 'ဆောင်ပုဒ်ကို လက်ဖက်ရည်ဆိုင်သို့ ပြောင်းထားသည်။',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'ယမကာဖြာကိုင်းကို ဖျက်ပါ။',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'ပြီးပြည့်စုံသော တရုတ်ဌာနခွဲ',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'မြေပုံကို ပြည့်စုံအောင် ကူညီပေးပါ။',
-  'canvas.mindMapOneSentence.suggestion.set_content_level':
-    'ပရော်ဖက်ရှင်နယ်အကြောင်းအရာကို ယေဘူယျ၊ မူလတန်းကျောင်း၊ အလယ်တန်းအထက်တန်းကျောင်း၊ အထက်တန်းကျောင်း၊ ကောလိပ်၊ အရွယ်ရောက်ပြီးသူ သို့မဟုတ် ကျွမ်းကျင်သူအဖြစ် ပြောင်းလဲပါ။',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
-    'ပရော်ဖက်ရှင်နယ် အကြောင်းအရာကို {level} သို့ ပြောင်းခဲ့သည်',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
-    'သတ္တမအဆင့်သည် အောက်ခြေရှိ "Professional Content" နှင့် ကိုက်ညီပါသည်။',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
-    'နံပါတ်များ၊ တရုတ်၊ စက်ဝိုင်းများ၊ စာလုံးများ သို့မဟုတ် အခန်းနံပါတ်များကို ဖွင့်ပါ။',
+  'canvas.mindMapOneSentence.suggestion.set_content_level': 'ပရော်ဖက်ရှင်နယ်အကြောင်းအရာကို ယေဘူယျ၊ မူလတန်းကျောင်း၊ အလယ်တန်းအထက်တန်းကျောင်း၊ အထက်တန်းကျောင်း၊ ကောလိပ်၊ အရွယ်ရောက်ပြီးသူ သို့မဟုတ် ကျွမ်းကျင်သူအဖြစ် ပြောင်းလဲပါ။',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'ပရော်ဖက်ရှင်နယ် အကြောင်းအရာကို {level} သို့ ပြောင်းခဲ့သည်',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'သတ္တမအဆင့်သည် အောက်ခြေရှိ "Professional Content" နှင့် ကိုက်ညီပါသည်။',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'နံပါတ်များ၊ တရုတ်၊ စက်ဝိုင်းများ၊ စာလုံးများ သို့မဟုတ် အခန်းနံပါတ်များကို ဖွင့်ပါ။',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': '{style} နံပါတ်ကို ဖွင့်ပါ။',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
-    '"ဒစ်ဂျစ်တယ်နံပါတ်ကိုဖွင့်ပါ" "တရုတ်နံပါတ်တပ်ခြင်းကိုဖွင့်ပါ" ဟုပြောနိုင်သည်။',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': '"ဒစ်ဂျစ်တယ်နံပါတ်ကိုဖွင့်ပါ" "တရုတ်နံပါတ်တပ်ခြင်းကိုဖွင့်ပါ" ဟုပြောနိုင်သည်။',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'နံပါတ်',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'တရုတ်',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'စက်ဝိုင်း',
@@ -992,8 +956,7 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'ဝှက်ထားသောနံပါတ်',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'ဤတရုတ်ဌာနခွဲကို ရှင်းပြပါ။',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'ဤ node ကိုမိတ်ဆက်ပေးပါ။',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
-    'သင်သည် "တရုတ်ကိုရှင်းပြပါ" နှင့် "ဤ node ကိုမိတ်ဆက်ပါ" ဟုပြောနိုင်သည်။ node ကိုရွေးချယ်ပြီးနောက်၊ "Introduce this" ဟုလည်းပြောနိုင်ပါသည်။',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'သင်သည် "တရုတ်ကိုရှင်းပြပါ" နှင့် "ဤ node ကိုမိတ်ဆက်ပါ" ဟုပြောနိုင်သည်။ node ကိုရွေးချယ်ပြီးနောက်၊ "Introduce this" ဟုလည်းပြောနိုင်ပါသည်။',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Node လည်ပတ်မှုလမ်းညွှန်',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'node လည်ပတ်မှုလမ်းညွှန်ကို ခေါက်သိမ်းပါ။',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'အမည်အားဖြင့်',
@@ -1008,76 +971,47 @@ export default {
   'canvas.mindMapOneSentence.photoInvalidType': 'ကျေးဇူးပြု၍ JPG၊ PNG သို့မဟုတ် WebP ပုံတစ်ပုံကို ရွေးပါ။',
   'canvas.mindMapOneSentence.photoTooLarge': 'ပုံသည် ကြီးလွန်းသည်၊ အများဆုံး 10MB ဖြစ်သည်။',
   'canvas.mindMapOneSentence.photoUntitledMap': 'စိတ်မြေပုံ',
-  'canvas.mindMapOneSentence.photoHanddrawnReply':
-    'လက်ဖြင့်ဆွဲထားသော စိတ်မြေပုံ "{topic}" ကို တွေ့ရှိခဲ့သည်။ ကင်းဗတ်တွင် ပြန်လည်တည်ဆောက်ထားပြီး၊ ဖွဲ့စည်းပုံအကျဉ်းချုပ်ကို မှတ်တမ်းအကျဉ်းတွင် သိမ်းဆည်းထားသည်။',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
-    'လက်ဖြင့်ဆွဲထားသော စိတ်မြေပုံ "{topic}" ကို တွေ့ရှိခဲ့သည်။ မူရင်းပတ္တူတွင် ပြန်လည်တည်ဆောက်ထားပြီး၊ ဖွဲ့စည်းပုံအကျဉ်းချုပ်ကို စာရွက်စာတမ်းအနှစ်ချုပ်တွင် သိမ်းဆည်းထားသည်။ ပြခန်းကို ထပ်တူပြုခြင်း မပြီးသေးပါ၊ ကျေးဇူးပြု၍ သိမ်းဆည်းပါ သို့မဟုတ် ထပ်စမ်းကြည့်ပါ။',
-  'canvas.mindMapOneSentence.photoOcrReply':
-    'အသိအမှတ်ပြုထားသော ရုပ်ပုံစာသား-\n{excerpt}\n\nစာသားအပြည့်အစုံကို စာတမ်းအကျဉ်းချုပ်တွင် သိမ်းဆည်းထားသည်။',
+  'canvas.mindMapOneSentence.photoHanddrawnReply': 'လက်ဖြင့်ဆွဲထားသော စိတ်မြေပုံ "{topic}" ကို တွေ့ရှိခဲ့သည်။ ကင်းဗတ်တွင် ပြန်လည်တည်ဆောက်ထားပြီး၊ ဖွဲ့စည်းပုံအကျဉ်းချုပ်ကို မှတ်တမ်းအကျဉ်းတွင် သိမ်းဆည်းထားသည်။',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'လက်ဖြင့်ဆွဲထားသော စိတ်မြေပုံ "{topic}" ကို တွေ့ရှိခဲ့သည်။ မူရင်းပတ္တူတွင် ပြန်လည်တည်ဆောက်ထားပြီး၊ ဖွဲ့စည်းပုံအကျဉ်းချုပ်ကို စာရွက်စာတမ်းအနှစ်ချုပ်တွင် သိမ်းဆည်းထားသည်။ ပြခန်းကို ထပ်တူပြုခြင်း မပြီးသေးပါ၊ ကျေးဇူးပြု၍ သိမ်းဆည်းပါ သို့မဟုတ် ထပ်စမ်းကြည့်ပါ။',
+  'canvas.mindMapOneSentence.photoOcrReply': 'အသိအမှတ်ပြုထားသော ရုပ်ပုံစာသား-\n{excerpt}\n\nစာသားအပြည့်အစုံကို စာတမ်းအကျဉ်းချုပ်တွင် သိမ်းဆည်းထားသည်။',
   'canvas.mindMapOneSentence.photoFailed': 'ပုံအား စီမံဆောင်ရွက်၍မရပါ။',
   'canvas.mindMapOneSentence.micDenied': 'မိုက်ခရိုဖုန်းကို မရရှိနိုင်ပါ၊ ကျေးဇူးပြု၍ ဘရောက်ဆာခွင့်ပြုချက်များကို စစ်ဆေးပါ။',
   'canvas.mindMapOneSentence.ttsToggle': 'အသံကျယ်ကျယ်ဖတ်ပါ',
-  'canvas.mindMapOneSentence.kittyWelcome':
-    'ဟယ်လို၊ သင်ဆွဲလိုသော စိတ်ပုံစံကို ပြောပြပါ၊ သို့မဟုတ် နောက်မှ ပြင်ဆင်ရန် ကူညီပေးပါ။',
+  'canvas.mindMapOneSentence.kittyWelcome': 'ဟယ်လို၊ သင်ဆွဲလိုသော စိတ်ပုံစံကို ပြောပြပါ၊ သို့မဟုတ် နောက်မှ ပြင်ဆင်ရန် ကူညီပေးပါ။',
   'canvas.mindMapOneSentence.switchDiagramType': 'အိုကေ၊ {type} သို့ပြောင်းနေသည်...',
   'canvas.mindMapOneSentence.kittyGenerating': 'အိုကေ၊ မြေပုံထုတ်ပေးနေသည်...',
-  'canvas.mindMapOneSentence.kittyGenerateDone':
-    'မြေပုံထုတ်ပေးပြီးပါပြီ။ အကိုင်းအခက် သို့မဟုတ် node ကိုမွမ်းမံရန် ဆက်ရိုက်ပါ။',
-  'canvas.mindMapOneSentence.kittyGenerateFailed':
-    'မြေပုံထုတ်လုပ်ခြင်း မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ ထပ်စမ်းကြည့်ပါ သို့မဟုတ် ဖော်ပြချက်ကို ချိန်ညှိပါ။',
-  'canvas.mindMapOneSentence.kittyEditFailed':
-    'ပြုပြင်မွမ်းမံမှုကို အပြီးသတ်၍မရပါ၊ ကျေးဇူးပြု၍ အခြားစကားလုံးဖြင့် ထပ်စမ်းကြည့်ပါ။',
-  'canvas.mindMapOneSentence.kittyEditStale':
-    'ဤမွမ်းမံပြင်ဆင်မှုသည် ကင်းဗတ်စ်ပေါ်တွင် သက်ရောက်မှုမရှိပါ (၎င်းသည် သက်တမ်းကုန်သွားခြင်း သို့မဟုတ် အပြောင်းအလဲမရှိပါ) ကျေးဇူးပြု၍ ထပ်စမ်းကြည့်ပါ။',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
-    'Canvas သည် ဤပြောင်းလဲမှုကို အတည်ပြုရန် ပျက်ကွက်ခဲ့ပြီး မြေပုံသည် ယခင်အတိုင်း ကျန်ရှိနေခဲ့သည်။',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed':
-    'စက်တွင်းဖိုင်ကို ပြုပြင်ပြီးဖြစ်သော်လည်း ထပ်တူပြုခြင်း မအောင်မြင်ပါ။ နောက်မှ ထပ်စမ်းကြည့်ပါ။',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed':
-    'Canvas စင့်ခ်လုပ်ခြင်း မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ နောက်မှ ထပ်စမ်းကြည့်ပါ။',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
-    'ကင်းဗတ်စင့်ခ်လုပ်ခြင်း မအောင်မြင်ပါ ({detail}) ကျေးဇူးပြု၍ နောက်မှ ထပ်ကြိုးစားပါ။',
-  'canvas.mindMapOneSentence.kittyEditBusy':
-    'မြေပုံကို ထုတ်ပေးနေပါသည်၊ အပြောင်းအလဲများ မပြုလုပ်မီ ၎င်းကို အပြီးသတ်သည်အထိ စောင့်ပါ။',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued':
-    '{models} ၏ရလဒ်များကို ထုတ်ပေးနေဆဲဖြစ်ပြီး၊ သင်၏တောင်းဆိုမှုကို ပြီးမြောက်ပြီးနောက် အလိုအလျောက်လုပ်ဆောင်သွားပါမည်။',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
-    'အခြားမော်ဒယ်များ၏ ရလဒ်များကို ထုတ်ပေးနေဆဲဖြစ်ပြီး သင်၏တောင်းဆိုမှုကို ပြီးမြောက်ပြီးနောက် အလိုအလျောက် လုပ်ဆောင်သွားမည်ဖြစ်သည်။',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming':
-    'အခြားမော်ဒယ်များ ပြီးမြောက်ပြီး သင်၏တောင်းဆိုမှုကို ဆက်လက်လုပ်ဆောင်နေပါသည်...',
+  'canvas.mindMapOneSentence.kittyGenerateDone': 'မြေပုံထုတ်ပေးပြီးပါပြီ။ အကိုင်းအခက် သို့မဟုတ် node ကိုမွမ်းမံရန် ဆက်ရိုက်ပါ။',
+  'canvas.mindMapOneSentence.kittyGenerateFailed': 'မြေပုံထုတ်လုပ်ခြင်း မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ ထပ်စမ်းကြည့်ပါ သို့မဟုတ် ဖော်ပြချက်ကို ချိန်ညှိပါ။',
+  'canvas.mindMapOneSentence.kittyEditFailed': 'ပြုပြင်မွမ်းမံမှုကို အပြီးသတ်၍မရပါ၊ ကျေးဇူးပြု၍ အခြားစကားလုံးဖြင့် ထပ်စမ်းကြည့်ပါ။',
+  'canvas.mindMapOneSentence.kittyEditStale': 'ဤမွမ်းမံပြင်ဆင်မှုသည် ကင်းဗတ်စ်ပေါ်တွင် သက်ရောက်မှုမရှိပါ (၎င်းသည် သက်တမ်းကုန်သွားခြင်း သို့မဟုတ် အပြောင်းအလဲမရှိပါ) ကျေးဇူးပြု၍ ထပ်စမ်းကြည့်ပါ။',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Canvas သည် ဤပြောင်းလဲမှုကို အတည်ပြုရန် ပျက်ကွက်ခဲ့ပြီး မြေပုံသည် ယခင်အတိုင်း ကျန်ရှိနေခဲ့သည်။',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'စက်တွင်းဖိုင်ကို ပြုပြင်ပြီးဖြစ်သော်လည်း ထပ်တူပြုခြင်း မအောင်မြင်ပါ။ နောက်မှ ထပ်စမ်းကြည့်ပါ။',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Canvas စင့်ခ်လုပ်ခြင်း မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ နောက်မှ ထပ်စမ်းကြည့်ပါ။',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'ကင်းဗတ်စင့်ခ်လုပ်ခြင်း မအောင်မြင်ပါ ({detail}) ကျေးဇူးပြု၍ နောက်မှ ထပ်ကြိုးစားပါ။',
+  'canvas.mindMapOneSentence.kittyEditBusy': 'မြေပုံကို ထုတ်ပေးနေပါသည်၊ အပြောင်းအလဲများ မပြုလုပ်မီ ၎င်းကို အပြီးသတ်သည်အထိ စောင့်ပါ။',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued': '{models} ၏ရလဒ်များကို ထုတ်ပေးနေဆဲဖြစ်ပြီး၊ သင်၏တောင်းဆိုမှုကို ပြီးမြောက်ပြီးနောက် အလိုအလျောက်လုပ်ဆောင်သွားပါမည်။',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'အခြားမော်ဒယ်များ၏ ရလဒ်များကို ထုတ်ပေးနေဆဲဖြစ်ပြီး သင်၏တောင်းဆိုမှုကို ပြီးမြောက်ပြီးနောက် အလိုအလျောက် လုပ်ဆောင်သွားမည်ဖြစ်သည်။',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'အခြားမော်ဒယ်များ ပြီးမြောက်ပြီး သင်၏တောင်းဆိုမှုကို ဆက်လက်လုပ်ဆောင်နေပါသည်...',
   'canvas.mindMapOneSentence.requestQueued': 'တန်းစီနေသည်။',
   'canvas.mindMapOneSentence.requestFailed': 'မပြီးသေးပါ။',
   'canvas.mindMapOneSentence.kittyEditAccessDenied': 'သင့်တွင် လောလောဆယ် ဤမြေပုံကို ပြင်ဆင်ရန် ခွင့်ပြုချက် မရှိပါ။',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision':
-    'မြေပုံကို အခုလေးတင် အပ်ဒိတ်လုပ်ပြီး ဒီမွမ်းမံမှု သက်တမ်းကုန်သွားပါပြီ။ သင်၏ပြုပြင်မွမ်းမံမှုကို ထပ်မံဖော်ပြပါ။',
-  'canvas.mindMapOneSentence.kittyEditTimeout':
-    'ဤမွမ်းမံပြင်ဆင်မှုမှာ အချိန်ကုန်သွားပြီး မြေပုံကို အပ်ဒိတ်လုပ်၍မရပါ။ ထပ်စမ်းကြည့်ပါ။',
-  'canvas.mindMapOneSentence.kittyEditNoOwner':
-    'တည်းဖြတ်နိုင်သော ပတ္တူကို လောလောဆယ် ရှာမတွေ့ပါ။ ကင်းဗတ်စ်ဖွင့်ထားကြောင်း အတည်ပြုပြီး ထပ်စမ်းကြည့်ပါ။',
-  'canvas.mindMapOneSentence.kittyEditAddFailed':
-    'ဝမ်းနည်းပါသည်၊ node ကို ထည့်၍မရပါ။ အမည်ကို အတည်ပြုပြီး ထပ်စမ်းကြည့်ပါ။',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
-    'ဝမ်းနည်းပါသည်၊ node ကို ပြုပြင်၍မရပါ။ အမည်ကို အတည်ပြုပြီး ထပ်စမ်းကြည့်ပါ။',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed':
-    'ဝမ်းနည်းပါသည်၊ ခေါင်းစဉ်ကို အပ်ဒိတ်လုပ်၍မရပါ။ ထပ်စမ်းကြည့်ပါ။',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
-    'ဝမ်းနည်းပါသည်၊ node ကို ဖျက်၍မရပါ။ အမည်ကို အတည်ပြုပြီး ထပ်စမ်းကြည့်ပါ။',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
-    'ဝမ်းနည်းပါသည်၊ ဤဌာနခွဲအတွက် အလိုအလျောက် ဖြည့်စွက်ခြင်း မရှိပါ။ "အလိုအလျောက် ဖြည့်ပါ" ဟု ထပ်မံပြောနိုင်ပါသည်။',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'မြေပုံကို အခုလေးတင် အပ်ဒိတ်လုပ်ပြီး ဒီမွမ်းမံမှု သက်တမ်းကုန်သွားပါပြီ။ သင်၏ပြုပြင်မွမ်းမံမှုကို ထပ်မံဖော်ပြပါ။',
+  'canvas.mindMapOneSentence.kittyEditTimeout': 'ဤမွမ်းမံပြင်ဆင်မှုမှာ အချိန်ကုန်သွားပြီး မြေပုံကို အပ်ဒိတ်လုပ်၍မရပါ။ ထပ်စမ်းကြည့်ပါ။',
+  'canvas.mindMapOneSentence.kittyEditNoOwner': 'တည်းဖြတ်နိုင်သော ပတ္တူကို လောလောဆယ် ရှာမတွေ့ပါ။ ကင်းဗတ်စ်ဖွင့်ထားကြောင်း အတည်ပြုပြီး ထပ်စမ်းကြည့်ပါ။',
+  'canvas.mindMapOneSentence.kittyEditAddFailed': 'ဝမ်းနည်းပါသည်၊ node ကို ထည့်၍မရပါ။ အမည်ကို အတည်ပြုပြီး ထပ်စမ်းကြည့်ပါ။',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'ဝမ်းနည်းပါသည်၊ node ကို ပြုပြင်၍မရပါ။ အမည်ကို အတည်ပြုပြီး ထပ်စမ်းကြည့်ပါ။',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'ဝမ်းနည်းပါသည်၊ ခေါင်းစဉ်ကို အပ်ဒိတ်လုပ်၍မရပါ။ ထပ်စမ်းကြည့်ပါ။',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'ဝမ်းနည်းပါသည်၊ node ကို ဖျက်၍မရပါ။ အမည်ကို အတည်ပြုပြီး ထပ်စမ်းကြည့်ပါ။',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'ဝမ်းနည်းပါသည်၊ ဤဌာနခွဲအတွက် အလိုအလျောက် ဖြည့်စွက်ခြင်း မရှိပါ။ "အလိုအလျောက် ဖြည့်ပါ" ဟု ထပ်မံပြောနိုင်ပါသည်။',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'ဒီဌာနခွဲပြီးသွားပါပြီ။',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'ဒီအကိုင်းအခက်တွေ ပြီးသွားပါပြီ။',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
-    'အချို့သော အကိုင်းအခက်များ ပြီးသွားသော်လည်း အချို့မှာ မပြီးသေးပါ။ "အလိုအလျောက် ဖြည့်ပါ" ဟု ထပ်မံပြောနိုင်သည်။',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'အချို့သော အကိုင်းအခက်များ ပြီးသွားသော်လည်း အချို့မှာ မပြီးသေးပါ။ "အလိုအလျောက် ဖြည့်ပါ" ဟု ထပ်မံပြောနိုင်သည်။',
   'canvas.mindMapOneSentence.kittyWorking': 'အိုကေ၊ လုပ်ဆောင်နေသည်...',
-  'canvas.mindMapOneSentence.kittyUnavailable':
-    'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
-  'canvas.mindMapOneSentence.kittyConnectFailed':
-    'လောလောဆယ်တွင် canvas Kitty သို့ ချိတ်ဆက်၍မရပါ။ မြေပုံကို ကွန်ပျူတာတွင် ဖွင့်ထားကြောင်း အတည်ပြုပြီး ထပ်စမ်းကြည့်ပါ။',
+  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
+  'canvas.mindMapOneSentence.kittyConnectFailed': 'လောလောဆယ်တွင် canvas Kitty သို့ ချိတ်ဆက်၍မရပါ။ မြေပုံကို ကွန်ပျူတာတွင် ဖွင့်ထားကြောင်း အတည်ပြုပြီး ထပ်စမ်းကြည့်ပါ။',
   'canvas.mindMapOneSentence.clarifyChoices': 'တစ်ခုရွေးပါ။',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
-    'ဆဲလ်ဖုန်း Kitty ကို တွေ့ရှိပြီး ဤပုံသို့ ချိတ်ဆက်နေပါသည်။ သင့်မိုဘိုင်းဖုန်းတွင် စကားပြောရန် သို့မဟုတ် စာရိုက်ရန် နှိပ်ပြီး ဖိထားပါ။ ကွန်ပျူတာပေါ်တွင် စာရိုက်ခြင်းကို ခေတ္တရပ်ထားသည်။',
-  'canvas.mindMapOneSentence.scopeDivergenceHint':
-    'Kitty သည် သူမ၏ မိုဘိုင်းဖုန်းပေါ်တွင် အခြားမြေပုံတစ်ခုကို ဖွင့်လိုက်သည်။ ၎င်းကို သင့်ဖုန်းတွင် စင့်ခ်လုပ်ပါ၊ သို့မဟုတ် မြေပုံကို ဤနေရာတွင် ဖွင့်ပါ။',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'ဆဲလ်ဖုန်း Kitty ကို တွေ့ရှိပြီး ဤပုံသို့ ချိတ်ဆက်နေပါသည်။ သင့်မိုဘိုင်းဖုန်းတွင် စကားပြောရန် သို့မဟုတ် စာရိုက်ရန် နှိပ်ပြီး ဖိထားပါ။ ကွန်ပျူတာပေါ်တွင် စာရိုက်ခြင်းကို ခေတ္တရပ်ထားသည်။',
+  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Kitty သည် သူမ၏ မိုဘိုင်းဖုန်းပေါ်တွင် အခြားမြေပုံတစ်ခုကို ဖွင့်လိုက်သည်။ ၎င်းကို သင့်ဖုန်းတွင် စင့်ခ်လုပ်ပါ၊ သို့မဟုတ် မြေပုံကို ဤနေရာတွင် ဖွင့်ပါ။',
   'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'သင့်ဖုန်းပေါ်ရှိ Kitty ကို ထည့်သွင်းပါ...',
   'canvas.mindMapNodeExplain.titleFallback': 'Node ၏ ရှင်းလင်းချက်',
   'canvas.mindMapNodeExplain.requestFailed': 'လောလောဆယ် မရှင်းပြနိုင်ပါ၊ နောက်မှ ထပ်ကြိုးစားပါ။',
@@ -1097,21 +1031,17 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'စကားပြောမှတ်တမ်း',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'ဖိုင်တင်ခြင်း။',
   'canvas.mindMapDocumentSummary.tabPaste': 'စာသားကူးထည့်ခြင်း။',
-  'canvas.mindMapDocumentSummary.pasteHintLite':
-    'စာရွက်များ၊ မှတ်စုများ သို့မဟုတ် အစည်းအဝေးမှတ်တမ်းများတွင် ကူးထည့်ကာ ဖွဲ့စည်းပုံကို ပြုပြင်ပြီး စိတ်မြေပုံတစ်ခု ဖန်တီးပါမည်။',
+  'canvas.mindMapDocumentSummary.pasteHintLite': 'စာရွက်များ၊ မှတ်စုများ သို့မဟုတ် အစည်းအဝေးမှတ်တမ်းများတွင် ကူးထည့်ကာ ဖွဲ့စည်းပုံကို ပြုပြင်ပြီး စိတ်မြေပုံတစ်ခု ဖန်တီးပါမည်။',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'စကားပြောမှတ်တမ်း',
   'canvas.mindMapDocumentSummary.intro': 'ပင်မအချက်များကို သန့်စင်ပြီး ပိုမိုတိကျသော စိတ်မြေပုံများကို ဖန်တီးခြင်း။',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'ဖိုင်ကို အပ်လုဒ်လုပ်ရန် နှိပ်ပါ။',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint':
-    'PDF၊ Word၊ PPT၊ Excel၊ စာသား၊ ရုပ်ပုံများ၊ အသံကို ပံ့ပိုးပေးသည်။ ထုတ်ယူထားသော Markdown ကိုသာ သိမ်းဆည်းထားသည်။',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'PDF၊ Word၊ PPT၊ Excel၊ စာသား၊ ရုပ်ပုံများ၊ အသံကို ပံ့ပိုးပေးသည်။ ထုတ်ယူထားသော Markdown ကိုသာ သိမ်းဆည်းထားသည်။',
   'canvas.mindMapDocumentSummary.invalidFileType': 'ဤဖိုင်အမျိုးအစားကို မပံ့ပိုးပါ။',
   'canvas.mindMapDocumentSummary.saveContent': 'အကြောင်းအရာကို သိမ်းဆည်းပါ။',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'ဖမ်းပြီး သိမ်းပါ။',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'ဝဘ်အကြောင်းအရာကို ရှာဖွေနေသည်...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite':
-    'အများသူငှာ ဝဘ်စာမျက်နှာလင့်ခ်ကို ကူးထည့်လိုက်ပြီး စာသားကို ကူးယူကာ Markdown အဖြစ် သိမ်းဆည်းရန် ကျွန်ုပ်တို့ အတတ်နိုင်ဆုံး ကြိုးစားပါမည်။',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
-    'လင့်ခ်ကို တိုက်ရိုက်ကူးထည့်ခြင်းသည် ဆာဗာမှ ကူးယူဖော်ပြမည်ဖြစ်ပြီး သင်၏ဝင်ရောက်မှုအခြေအနေအား အသုံးမပြုနိုင်ပါ။ အကောင့်ဝင်ခြင်း သို့မဟုတ် ခွင့်ပြုချက်လိုအပ်သော အချို့သောစာမျက်နှာများကို အပြည့်အ၀ဖမ်းယူနိုင်မည်မဟုတ်ပေ။ ပြီးပြည့်စုံသော ဝဘ်စာမျက်နှာ လျှပ်တစ်ပြက်ရိုက်ချက်အတွက်၊ Chrome တိုးချဲ့မှုကို အသုံးပြုပါ။',
+  'canvas.mindMapDocumentSummary.webLinkHintLite': 'အများသူငှာ ဝဘ်စာမျက်နှာလင့်ခ်ကို ကူးထည့်လိုက်ပြီး စာသားကို ကူးယူကာ Markdown အဖြစ် သိမ်းဆည်းရန် ကျွန်ုပ်တို့ အတတ်နိုင်ဆုံး ကြိုးစားပါမည်။',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'လင့်ခ်ကို တိုက်ရိုက်ကူးထည့်ခြင်းသည် ဆာဗာမှ ကူးယူဖော်ပြမည်ဖြစ်ပြီး သင်၏ဝင်ရောက်မှုအခြေအနေအား အသုံးမပြုနိုင်ပါ။ အကောင့်ဝင်ခြင်း သို့မဟုတ် ခွင့်ပြုချက်လိုအပ်သော အချို့သောစာမျက်နှာများကို အပြည့်အ၀ဖမ်းယူနိုင်မည်မဟုတ်ပေ။ ပြီးပြည့်စုံသော ဝဘ်စာမျက်နှာ လျှပ်တစ်ပြက်ရိုက်ချက်အတွက်၊ Chrome တိုးချဲ့မှုကို အသုံးပြုပါ။',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Chrome extension ကို ဒေါင်းလုဒ်လုပ်ပါ။',
   'canvas.mindMapDocumentSummary.statusExtracting': 'ထုတ်ယူနေသည်...',
   'canvas.mindMapDocumentSummary.stageStarting': 'ပြင်ဆင်မှုတွင်…',
@@ -1120,19 +1050,15 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'ပုံစာသားကို မှတ်မိနေသည်...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'အသံကို ကူးယူနေသည်...',
   'canvas.mindMapDocumentSummary.stageStoring': 'ထုတ်ယူမှုရလဒ်များကို သိမ်းဆည်းနေသည်...',
-  'canvas.mindMapDocumentSummary.replaceSourceHint':
-    'ထပ်မံ အပ်လုဒ်တင်ခြင်းသည် ဤပုံ၏ လက်ရှိ တစ်ခုတည်းသော အရင်းအမြစ်ကို အစားထိုးပါမည်။',
+  'canvas.mindMapDocumentSummary.replaceSourceHint': 'ထပ်မံ အပ်လုဒ်တင်ခြင်းသည် ဤပုံ၏ လက်ရှိ တစ်ခုတည်းသော အရင်းအမြစ်ကို အစားထိုးပါမည်။',
   'canvas.mindMapDocumentSummary.fromSource': '{name} မှ',
   'canvas.mindMapDocumentSummary.deleteSource': 'အရင်းအမြစ်ကို ဖယ်ရှားပါ။',
   'canvas.mindMapDocumentSummary.sourceDeleted': 'အရင်းအမြစ်ကို ဖျက်ပြီး ထပ်မံ အပ်လုဒ်လုပ်နိုင်ပါသည်။',
   'canvas.mindMapDocumentSummary.extractStarted': 'အကြောင်းအရာကို ထုတ်ယူနေသည်...',
   'canvas.mindMapDocumentSummary.extractFailed': 'ဤဖိုင်မှ စာသားကို ထုတ်ယူ၍မရပါ။',
-  'canvas.mindMapDocumentSummary.sourceBoundHint':
-    'Markdown အဆင်သင့်ဖြစ်ပါပြီ။ စိတ်မြေပုံများကို ထုတ်ပေးနိုင်သည် သို့မဟုတ် အရင်းအမြစ်ကို ဖျက်ပြီး ပြန်တင်နိုင်သည်။',
-  'canvas.mindMapDocumentSummary.deleteToRetry':
-    'ဝဘ်လင့်ခ်ကို ထပ်မံမတင်မီ၊ ကူးထည့်ရန် သို့မဟုတ် ကူးထည့်ခြင်းမပြုမီ ဤအရင်းအမြစ်ကို ဖျက်ပါ။',
-  'canvas.mindMapDocumentSummary.chatIntroLite':
-    'ဖိုင်ဖတ်ရှုခြင်းတူးလ်ကို ဒေါင်းလုဒ်လုပ်ပါ၊ တွဲချိတ်မှုကုဒ်ကို ရိုက်ထည့်ကာ WeChat သို့မဟုတ် DingTalk ချတ်မှတ်တမ်းကို ဤဇယားသို့ ပေးပို့ပါ။',
+  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown အဆင်သင့်ဖြစ်ပါပြီ။ စိတ်မြေပုံများကို ထုတ်ပေးနိုင်သည် သို့မဟုတ် အရင်းအမြစ်ကို ဖျက်ပြီး ပြန်တင်နိုင်သည်။',
+  'canvas.mindMapDocumentSummary.deleteToRetry': 'ဝဘ်လင့်ခ်ကို ထပ်မံမတင်မီ၊ ကူးထည့်ရန် သို့မဟုတ် ကူးထည့်ခြင်းမပြုမီ ဤအရင်းအမြစ်ကို ဖျက်ပါ။',
+  'canvas.mindMapDocumentSummary.chatIntroLite': 'ဖိုင်ဖတ်ရှုခြင်းတူးလ်ကို ဒေါင်းလုဒ်လုပ်ပါ၊ တွဲချိတ်မှုကုဒ်ကို ရိုက်ထည့်ကာ WeChat သို့မဟုတ် DingTalk ချတ်မှတ်တမ်းကို ဤဇယားသို့ ပေးပို့ပါ။',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'ချတ်မှတ်တမ်းကို လက်ခံရရှိခဲ့သည်။',
   'canvas.mindMapDocumentSummary.chatDoneLite': 'ချတ်မှတ်တမ်းကို သိမ်းဆည်းပြီး နှိပ်ခြင်းဖြင့် ထုတ်ပေးနိုင်ပါသည်။',
   'canvas.mindMapDocumentSummary.corpusStatus': 'အညွှန်း {completed}/{total} ရင်းမြစ်များ',
@@ -1145,12 +1071,9 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'အညွှန်းရေးနေသည်...',
   'canvas.mindMapDocumentSummary.statusFailed': 'ကျရှုံး',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'အသိပညာနေရာအား ဖွင့်မထားပါ။',
-  'canvas.mindMapDocumentSummary.featureDisabledHint':
-    'Knowledge Space အင်္ဂါရပ်ကို ဖွင့်ထားသောအခါ စာရွက်စာတမ်းအနှစ်ချုပ်များကို ရနိုင်သည်။',
-  'canvas.mindMapDocumentSummary.saveDiagramHint':
-    'ပက်ကေ့ဂျ်ကို ချိတ်ဆက်ရန်နှင့် RAG ပြန်လည်ရယူခြင်းကို ဖွင့်ရန်အတွက် ဇယားကို ဦးစွာသိမ်းဆည်းပါ။',
-  'canvas.mindMapDocumentSummary.chatIntro':
-    'ဖိုင်ဖတ်ရှုခြင်းတူးလ်ကို ဒေါင်းလုဒ်လုပ်ပါ၊ အောက်ဖော်ပြပါ တွဲချိတ်ကုဒ်ကို ရိုက်ထည့်ကာ WeChat သို့မဟုတ် DingTalk ချတ်မှတ်တမ်းများကို ဤဒေတာဘေ့စ်သို့ ပေးပို့ပါ။',
+  'canvas.mindMapDocumentSummary.featureDisabledHint': 'Knowledge Space အင်္ဂါရပ်ကို ဖွင့်ထားသောအခါ စာရွက်စာတမ်းအနှစ်ချုပ်များကို ရနိုင်သည်။',
+  'canvas.mindMapDocumentSummary.saveDiagramHint': 'ပက်ကေ့ဂျ်ကို ချိတ်ဆက်ရန်နှင့် RAG ပြန်လည်ရယူခြင်းကို ဖွင့်ရန်အတွက် ဇယားကို ဦးစွာသိမ်းဆည်းပါ။',
+  'canvas.mindMapDocumentSummary.chatIntro': 'ဖိုင်ဖတ်ရှုခြင်းတူးလ်ကို ဒေါင်းလုဒ်လုပ်ပါ၊ အောက်ဖော်ပြပါ တွဲချိတ်ကုဒ်ကို ရိုက်ထည့်ကာ WeChat သို့မဟုတ် DingTalk ချတ်မှတ်တမ်းများကို ဤဒေတာဘေ့စ်သို့ ပေးပို့ပါ။',
   'canvas.mindMapDocumentSummary.pairingCode': 'တွဲချိတ်ခြင်းကုဒ်',
   'canvas.mindMapDocumentSummary.startPairingCode': 'တွဲချိတ်ခြင်းကုဒ်ကို ရယူပါ။',
   'canvas.mindMapDocumentSummary.pairingExpires': '{minutes} မိနစ်အတွင်း အကျုံးဝင်သည်။',
@@ -1159,102 +1082,75 @@ export default {
   'canvas.mindMapDocumentSummary.chatReceived': 'ချတ်မှတ်တမ်းကို လက်ခံရရှိပြီး ဒေတာဘေ့စ်သို့ ပေါင်းထည့်ထားသည်။',
   'canvas.mindMapDocumentSummary.chatIndexing': 'ချတ်မှတ်တမ်းကို အညွှန်းထိုးနေသည်...',
   'canvas.mindMapDocumentSummary.chatDone': 'ချတ်မှတ်တမ်းကို ဒေတာဘေ့စ်သို့ ပေါင်းထည့်ထားသည်။',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed':
-    'အပ်လုဒ်တင်ခြင်း သို့မဟုတ် အညွှန်းရေးခြင်း မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ တွဲချိတ်ခြင်းကုဒ်ကို ပြန်လည်စတင်ပြီး ထပ်စမ်းကြည့်ပါ။',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'အပ်လုဒ်တင်ခြင်း သို့မဟုတ် အညွှန်းရေးခြင်း မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ တွဲချိတ်ခြင်းကုဒ်ကို ပြန်လည်စတင်ပြီး ထပ်စမ်းကြည့်ပါ။',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'တွဲချိတ်ကုဒ်ကို ဖန်တီး၍မရပါ။',
-  'canvas.mindMapDocumentSummary.chatExpired':
-    'တွဲချိတ်ခြင်းကုဒ် သက်တမ်းကုန်သွားပါပြီ၊ ကျေးဇူးပြု၍ ကုဒ်အသစ်တစ်ခုရယူရန် ပြန်လည်စတင်ပါ။',
+  'canvas.mindMapDocumentSummary.chatExpired': 'တွဲချိတ်ခြင်းကုဒ် သက်တမ်းကုန်သွားပါပြီ၊ ကျေးဇူးပြု၍ ကုဒ်အသစ်တစ်ခုရယူရန် ပြန်လည်စတင်ပါ။',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'တွဲချိတ်ခြင်းကုဒ်ကို ပြန်လည်စတင်ပါ။',
   'canvas.mindMapDocumentSummary.sessionStartFailed': 'စာတမ်းအကျဉ်းချုပ် စက်ရှင်ကို စတင်၍မရပါ။',
-  'canvas.mindMapDocumentSummary.imageTooLarge':
-    'ပုံသည် ကြီးလွန်းသည်၊ ကျေးဇူးပြု၍ 10MB အတွင်း ဖိုင်တစ်ခုကို အပ်လုဒ်လုပ်ပါ။',
-  'canvas.mindMapDocumentSummary.generateNoCorpus':
-    'ကျေးဇူးပြု၍ အနည်းဆုံး အရင်းအမြစ်တစ်ခုကို အရင်ထည့်ပါ၊ ထို့နောက် Generate ကိုနှိပ်ပါ။',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
-    'ဝဘ်အကြောင်းအရာကို ဦးစွာ အပ်လုဒ်လုပ်ပါ၊ ကူးထည့်ပါ သို့မဟုတ် ကူးယူပါ၊ ထို့နောက် ထုတ်လုပ်မည်ကို နှိပ်ပါ။',
+  'canvas.mindMapDocumentSummary.imageTooLarge': 'ပုံသည် ကြီးလွန်းသည်၊ ကျေးဇူးပြု၍ 10MB အတွင်း ဖိုင်တစ်ခုကို အပ်လုဒ်လုပ်ပါ။',
+  'canvas.mindMapDocumentSummary.generateNoCorpus': 'ကျေးဇူးပြု၍ အနည်းဆုံး အရင်းအမြစ်တစ်ခုကို အရင်ထည့်ပါ၊ ထို့နောက် Generate ကိုနှိပ်ပါ။',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'ဝဘ်အကြောင်းအရာကို ဦးစွာ အပ်လုဒ်လုပ်ပါ၊ ကူးထည့်ပါ သို့မဟုတ် ကူးယူပါ၊ ထို့နောက် ထုတ်လုပ်မည်ကို နှိပ်ပါ။',
   'canvas.mindMapDocumentSummary.collabDisabled': 'တိုက်ရိုက်ပူးပေါင်းဆောင်ရွက်မှုအတွင်း မရရှိနိုင်ပါ။',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'အရင်းအမြစ်ကို ဒေတာဘေ့စ်သို့ ပေါင်းထည့်ထားသည်။',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite':
-    'အကြောင်းအရာကို သိမ်းဆည်းထားပြီး၊ စိတ်မြေပုံတစ်ခု ဖန်တီးရန် နှိပ်နိုင်ပါသည်။',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'အကြောင်းအရာကို သိမ်းဆည်းထားပြီး၊ စိတ်မြေပုံတစ်ခု ဖန်တီးရန် နှိပ်နိုင်ပါသည်။',
   'canvas.mindMapDocumentSummary.ingestFailed': 'အရင်းအမြစ်ကို ထည့်၍မရပါ။',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'ဒေသဆိုင်ရာစာရွက်စာတမ်းများ-',
   'canvas.mindMapDocumentSummary.uploadDocHint': 'Word သို့မဟုတ် PDF စာရွက်စာတမ်းများ အပ်လုဒ်လုပ်ရန် နှိပ်ပါ။',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint':
-    'ကျွန်ုပ်တို့သည် စာရွက်စာတမ်းအကြောင်းအရာကို အလိုအလျောက်ခွဲခြမ်းစိတ်ဖြာပြီး ဖွဲ့စည်းပုံကို ပြန်လည်ပြင်ဆင်ပါမည်။',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'ကျွန်ုပ်တို့သည် စာရွက်စာတမ်းအကြောင်းအရာကို အလိုအလျောက်ခွဲခြမ်းစိတ်ဖြာပြီး ဖွဲ့စည်းပုံကို ပြန်လည်ပြင်ဆင်ပါမည်။',
   'canvas.mindMapDocumentSummary.pasteLabel': 'သို့မဟုတ် စာရှည်မှတ်စုကို တိုက်ရိုက်ကူးထည့်ပါ-',
-  'canvas.mindMapDocumentSummary.pastePlaceholder':
-    'စာစီစာကုံးအပိုင်းအစများ၊ ဖတ်ရှုခြင်းအကျဉ်းချုပ်များ၊ အလုပ်ဆွေးနွေးမှုမိနစ်များ၊ လိုအပ်ချက်များစာရွက်စာတမ်းများစသည်တို့ကို ဤနေရာတွင် လွတ်လပ်စွာကူးထည့်နိုင်ပါသည်။ သင့်အတွက် အလွှာတစ်ခုပြီးတစ်ခု ခွဲထုတ်ပါမည်။',
+  'canvas.mindMapDocumentSummary.pastePlaceholder': 'စာစီစာကုံးအပိုင်းအစများ၊ ဖတ်ရှုခြင်းအကျဉ်းချုပ်များ၊ အလုပ်ဆွေးနွေးမှုမိနစ်များ၊ လိုအပ်ချက်များစာရွက်စာတမ်းများစသည်တို့ကို ဤနေရာတွင် လွတ်လပ်စွာကူးထည့်နိုင်ပါသည်။ သင့်အတွက် အလွှာတစ်ခုပြီးတစ်ခု ခွဲထုတ်ပါမည်။',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'ပုံများကို အပ်လုဒ်လုပ်ပါ',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'JPG၊ PNG ပုံများကို အပ်လုဒ်လုပ်ရန် နှိပ်ပါ။',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint':
-    'လက်ဖြင့်ဆွဲထားသော စိတ်မြေပုံများကို ကင်းဗတ်တွင် အလိုအလျောက် ပြန်လည်တည်ဆောက်ပါမည်။ သာမန်ရုပ်ပုံများသည် စာသားကို ဖြည်ပေးလိမ့်မည်။',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
-    'လက်ဖြင့်ရေးဆွဲထားသော စိတ်မြေပုံများကို ကင်းဗတ်စ်အဖြစ် ဖော်ထုတ်ပြီး ပြန်လည်တည်ဆောက်ထားသည်။',
-  'canvas.mindMapDocumentSummary.visionProgressDetecting':
-    'လက်ဖြင့်ဆွဲထားသော စိတ်မြေပုံများကို အသိအမှတ်ပြုခြင်း...',
-  'canvas.mindMapDocumentSummary.imageOcrHint':
-    'မှတ်စုစခရင်ပုံများ၊ အဖြူရောင်ဘုတ်ဓာတ်ပုံများနှင့် စကင်န်ဖတ်ထားသော စာရွက်စာတမ်းများကဲ့သို့သော စာသားပါရှိသော ပုံများကို ပံ့ပိုးပေးသည်။',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'လက်ဖြင့်ဆွဲထားသော စိတ်မြေပုံများကို ကင်းဗတ်တွင် အလိုအလျောက် ပြန်လည်တည်ဆောက်ပါမည်။ သာမန်ရုပ်ပုံများသည် စာသားကို ဖြည်ပေးလိမ့်မည်။',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'လက်ဖြင့်ရေးဆွဲထားသော စိတ်မြေပုံများကို ကင်းဗတ်စ်အဖြစ် ဖော်ထုတ်ပြီး ပြန်လည်တည်ဆောက်ထားသည်။',
+  'canvas.mindMapDocumentSummary.visionProgressDetecting': 'လက်ဖြင့်ဆွဲထားသော စိတ်မြေပုံများကို အသိအမှတ်ပြုခြင်း...',
+  'canvas.mindMapDocumentSummary.imageOcrHint': 'မှတ်စုစခရင်ပုံများ၊ အဖြူရောင်ဘုတ်ဓာတ်ပုံများနှင့် စကင်န်ဖတ်ထားသော စာရွက်စာတမ်းများကဲ့သို့သော စာသားပါရှိသော ပုံများကို ပံ့ပိုးပေးသည်။',
   'canvas.mindMapDocumentSummary.removeImage': 'ပုံကို ဖယ်ရှားပါ။',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'ဝဘ်လင့်ခ်-',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
-    'ဆောင်းပါး၊ ဘလော့ဂ် သို့မဟုတ် သတင်းစာမျက်နှာသို့ လင့်ခ်ကို ကူးထည့်ပါ။',
-  'canvas.mindMapDocumentSummary.webLinkHint':
-    'ကျွန်ုပ်တို့သည် ဝဘ်စာမျက်နှာ၏ စာသားကို ကောက်ယူပြီး အညွှန်းပြုလုပ်ရန်အတွက် ဒေတာဘေ့စ်သို့ ပေါင်းထည့်ပါမည်။',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'ဆောင်းပါး၊ ဘလော့ဂ် သို့မဟုတ် သတင်းစာမျက်နှာသို့ လင့်ခ်ကို ကူးထည့်ပါ။',
+  'canvas.mindMapDocumentSummary.webLinkHint': 'ကျွန်ုပ်တို့သည် ဝဘ်စာမျက်နှာ၏ စာသားကို ကောက်ယူပြီး အညွှန်းပြုလုပ်ရန်အတွက် ဒေတာဘေ့စ်သို့ ပေါင်းထည့်ပါမည်။',
   'canvas.mindMapDocumentSummary.generateButton': 'စိတ်မြေပုံများဖန်တီးပါ။',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Mind Map ထုတ်ပေးပြီးပါပြီ။',
   'canvas.mindMapDocumentSummary.generateFailed': 'မျိုးဆက်မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ နောက်မှ ထပ်ကြိုးစားပါ။',
   'canvas.mindMapDocumentSummary.loadFailed': 'ထုတ်လုပ်ထားသောမြေပုံကို တင်၍မရပါ။',
-  'canvas.mindMapDocumentSummary.emptyDocument':
-    'ကျေးဇူးပြု၍ စာရွက်စာတမ်းကို အပ်လုဒ်လုပ်ပါ သို့မဟုတ် စာသားကို ကူးထည့်ပါ။',
+  'canvas.mindMapDocumentSummary.emptyDocument': 'ကျေးဇူးပြု၍ စာရွက်စာတမ်းကို အပ်လုဒ်လုပ်ပါ သို့မဟုတ် စာသားကို ကူးထည့်ပါ။',
   'canvas.mindMapDocumentSummary.emptyUrl': 'ဝဘ်လင့်ခ်ကို ထည့်ပါ။',
   'canvas.mindMapDocumentSummary.invalidDocType': 'Word (.docx) နှင့် PDF ဖိုင်များကိုသာ ပံ့ပိုးပေးသည်။',
   'canvas.mindMapDocumentSummary.invalidImageType': 'JPG နှင့် PNG ပုံများကိုသာ ပံ့ပိုးပေးသည်။',
-  'canvas.mindMapDocumentSummary.docTooLarge':
-    'စာရွက်စာတမ်းသည် ကြီးလွန်းသည်၊ ကျေးဇူးပြု၍ 20MB အတွင်း ဖိုင်တစ်ခုကို အပ်လုဒ်လုပ်ပါ။',
-  'canvas.mindMapDocumentSummary.pasteTooLong':
-    'ကူးထည့်ထားသောစာသားသည် မော်ဒယ်ထည့်သွင်းမှုကန့်သတ်ချက်ထက်ကျော်လွန်နေသည် (ခန့်မှန်းခြေအားဖြင့် စာလုံးရေ 900,000) ကို အတိုချုံ့ပြီး ထပ်စမ်းကြည့်ပါ။',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel':
-    'ထုတ်ယူထားသောစာသားသည် မော်ဒယ်ထည့်သွင်းမှုကန့်သတ်ချက်ထက်ကျော်လွန်နေပါသည် (စာလုံး 900,000 / qwen3.6-flash 991K တိုကင်များ)၊ ကျေးဇူးပြု၍ ပိုတိုသောစာရွက်စာတမ်းကိုသုံးပါ။',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel':
-    'ဤဖိုင်မှ ထုတ်နုတ်ထားသော စာသားသည် ရှည်လွန်းပြီး မော်ဒယ်သို့ ပို့၍မရပါ။ ကျေးဇူးပြု၍ တိုတောင်းသော စာရွက်စာတမ်းကို အပ်လုဒ်လုပ်ပါ (စာလုံးရေ 900,000 ခန့်အတွင်း ထုတ်ယူထားသော စာသား)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared':
-    'သိမ်းဆည်းထားသော ထုတ်ယူမှုမှာ ပျောက်ဆုံးနေပါသည် သို့မဟုတ် သိုလှောင်ခန်းနှင့် ထပ်တူပြုခြင်း မရှိတော့ဘဲ အလိုအလျောက် ဖယ်ရှားလိုက်ပါသည်။ ကျေးဇူးပြု၍ စာရွက်စာတမ်းကို ပြန်တင်ပါ သို့မဟုတ် ကူးထည့်ပါ။',
-  'canvas.mindMapDocumentSummary.contentFiltered':
-    'အကြောင်းအရာသည် လုံခြုံရေးသုံးသပ်ချက်ကို မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ စာသားကို ပြင်ဆင်ပြီး ထပ်စမ်းကြည့်ပါ။',
+  'canvas.mindMapDocumentSummary.docTooLarge': 'စာရွက်စာတမ်းသည် ကြီးလွန်းသည်၊ ကျေးဇူးပြု၍ 20MB အတွင်း ဖိုင်တစ်ခုကို အပ်လုဒ်လုပ်ပါ။',
+  'canvas.mindMapDocumentSummary.pasteTooLong': 'ကူးထည့်ထားသောစာသားသည် မော်ဒယ်ထည့်သွင်းမှုကန့်သတ်ချက်ထက်ကျော်လွန်နေသည် (ခန့်မှန်းခြေအားဖြင့် စာလုံးရေ 900,000) ကို အတိုချုံ့ပြီး ထပ်စမ်းကြည့်ပါ။',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'ထုတ်ယူထားသောစာသားသည် မော်ဒယ်ထည့်သွင်းမှုကန့်သတ်ချက်ထက်ကျော်လွန်နေပါသည် (စာလုံး 900,000 / qwen3.6-flash 991K တိုကင်များ)၊ ကျေးဇူးပြု၍ ပိုတိုသောစာရွက်စာတမ်းကိုသုံးပါ။',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'ဤဖိုင်မှ ထုတ်နုတ်ထားသော စာသားသည် ရှည်လွန်းပြီး မော်ဒယ်သို့ ပို့၍မရပါ။ ကျေးဇူးပြု၍ တိုတောင်းသော စာရွက်စာတမ်းကို အပ်လုဒ်လုပ်ပါ (စာလုံးရေ 900,000 ခန့်အတွင်း ထုတ်ယူထားသော စာသား)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared': 'သိမ်းဆည်းထားသော ထုတ်ယူမှုမှာ ပျောက်ဆုံးနေပါသည် သို့မဟုတ် သိုလှောင်ခန်းနှင့် ထပ်တူပြုခြင်း မရှိတော့ဘဲ အလိုအလျောက် ဖယ်ရှားလိုက်ပါသည်။ ကျေးဇူးပြု၍ စာရွက်စာတမ်းကို ပြန်တင်ပါ သို့မဟုတ် ကူးထည့်ပါ။',
+  'canvas.mindMapDocumentSummary.contentFiltered': 'အကြောင်းအရာသည် လုံခြုံရေးသုံးသပ်ချက်ကို မအောင်မြင်ပါ၊ ကျေးဇူးပြု၍ စာသားကို ပြင်ဆင်ပြီး ထပ်စမ်းကြည့်ပါ။',
   'canvas.mindMapSideToolbar.learningSheet': 'Hollowed bracket diagram',
   'canvas.mobile.learningSheet': 'လေ့လာမှုစာရွက်',
   'canvas.mobile.learningSheetCustomDesc': '၎င်းကို အပေါက်ထုတ်ရန် ကလစ်နှိပ်ပြီး ပြန်လည်ရယူရန် ၎င်းကို ထပ်မံနှိပ်ပါ။',
   'canvas.mindMapSideToolbar.oneSentence': 'စကားဝိုင်းပြုပြင်မွမ်းမံခြင်း။',
   'canvas.mindMapSideToolbar.mindClassroom': 'ဟောပြောပွဲခန်းမ',
   'canvas.mindClassroom.title': 'အတွေးအမြင်ဟောပြောပွဲခန်းမ',
-  'canvas.mindClassroom.intro':
-    'မြေပုံတစ်ဝိုက်ကို ရှင်းပြပါ- ကင်းဗတ်စ်အသံ ခရီးစဉ် သို့မဟုတ် ကော်လံနှစ်ထပ်ဆလိုက် ရှင်းလင်းချက်ကို သင်ရွေးချယ်နိုင်ပါသည်။',
+  'canvas.mindClassroom.intro': 'မြေပုံတစ်ဝိုက်ကို ရှင်းပြပါ- ကင်းဗတ်စ်အသံ ခရီးစဉ် သို့မဟုတ် ကော်လံနှစ်ထပ်ဆလိုက် ရှင်းလင်းချက်ကို သင်ရွေးချယ်နိုင်ပါသည်။',
   'canvas.mindClassroom.lead': 'AI ဆရာက ဒီစိတ်ရဲ့မြေပုံကို ဝိုင်းပြီးပြောပါစေ။',
   'canvas.mindClassroom.mascotBubble': 'တွေးခေါ်မှုဆိုင်ရာ ဟောပြောပွဲခန်းမက ဒီမှာ။',
   'canvas.mindClassroom.mascotDismiss': 'အောက်ခြေထိကပ်ပါ။',
   'canvas.mindClassroom.audienceLine': 'လက်ရှိ ပရိသတ်- {level} (အောက်ခြေ [ပရော်ဖက်ရှင်နယ် အကြောင်းအရာ])',
   'canvas.mindClassroom.start': 'စတင်ရှင်းပြပါ။',
   'canvas.mindClassroom.startComingSoon': 'မဖွင့်သေးပါဘူး၊ စောင့်မျှော်ပေးကြပါဦး',
-  'canvas.mindClassroom.startPreview':
-    'ရွေးချယ်ထားသော "{mastery}" · "{presentation}" · "{tone}" · ပရိသတ် "{audience}" ။ အကောင့်ဝင်ပြီးနောက်၊ ဟောပြောပွဲမှတ်စုများ/သင်ကြားမှုအစီအစဉ်များဖန်တီးရန် တန်းစီပါ။ ဧည့်သည်များသည် ဒေသတွင်း ပုံစံများကို အသုံးပြုကြသည်။',
+  'canvas.mindClassroom.startPreview': 'ရွေးချယ်ထားသော "{mastery}" · "{presentation}" · "{tone}" · ပရိသတ် "{audience}" ။ အကောင့်ဝင်ပြီးနောက်၊ ဟောပြောပွဲမှတ်စုများ/သင်ကြားမှုအစီအစဉ်များဖန်တီးရန် တန်းစီပါ။ ဧည့်သည်များသည် ဒေသတွင်း ပုံစံများကို အသုံးပြုကြသည်။',
   'canvas.mindClassroom.queue.queued': 'သင်ခန်းစာတန်းစီတွင် ပါဝင်ပြီးဖြစ်သည်...',
   'canvas.mindClassroom.queue.planning': 'သင်ကြားရေးမှတ်စုများ ထုတ်ပေးခြင်း/သင်ကြားရေးအစီအစဉ်များ...',
   'canvas.mindClassroom.queue.transcriptBranch': '{name} ဌာနခွဲအတွက် သင်ခန်းစာအစီအစဉ်များ ရေးခြင်း၊',
-  'canvas.mindClassroom.queue.transcriptRemaining':
-    'အခြားသင်ခန်းစာအစီအစဉ်များရေးသားခြင်း ({done}/{total})',
+  'canvas.mindClassroom.queue.transcriptRemaining': 'အခြားသင်ခန်းစာအစီအစဉ်များရေးသားခြင်း ({done}/{total})',
   'canvas.mindClassroom.queue.transcript': 'သင်ကြားရေးမှတ်စုများ / သင်ခန်းစာအစီအစဉ်များရေးသားခြင်း...',
   'canvas.mindClassroom.queue.generating': 'ဆလိုက်ရှိုးကို ထုတ်လုပ်နေသည်...',
   'canvas.mindClassroom.queue.loadingVoice': 'အသံများကို ဖွင့်နေသည်...',
   'canvas.mindClassroom.queue.ready': 'ဟောပြောပွဲကို စတင်နိုင်ပါသည်။',
-  'canvas.mindClassroom.queue.readyHint':
-    'သင်ခန်းစာမှတ်စုများ/သင်ခန်းစာအစီအစဥ်များ အဆင်သင့်ဖြစ်နေပြီဖြစ်ပြီး ဟောပြောပွဲစတင်နိုင်ပါသည်။',
+  'canvas.mindClassroom.queue.readyHint': 'သင်ခန်းစာမှတ်စုများ/သင်ခန်းစာအစီအစဥ်များ အဆင်သင့်ဖြစ်နေပြီဖြစ်ပြီး ဟောပြောပွဲစတင်နိုင်ပါသည်။',
   'canvas.mindClassroom.queue.failed': 'ပြင်ဆင်မှု မအောင်မြင်ကြောင်း ရှင်းပြပါ။',
   'canvas.mindClassroom.queue.cancel': 'တန်းစီခြင်းကို ပယ်ဖျက်ပါ။',
   'canvas.mindClassroom.queue.restart': 'သင်ခန်းစာအစီအစဉ်များကို ပြန်ရေးပါ။',
-  'canvas.mindClassroom.queue.restartHint':
-    'လက်ရှိရွေးချယ်မှုများဖြင့် သင်ခန်းစာမှတ်စုများ/သင်ခန်းစာအစီအစဉ်များကို ပြန်ထုတ်ပါ။',
-  'canvas.mindClassroom.queue.guestHint':
-    'ဧည့်သည်များသည် ရှင်းလင်းချက်များအတွက် ဒေသတွင်း ပုံစံများကို အသုံးပြုကြသည်။ လော့ဂ်အင်ဝင်ပြီးနောက်၊ အင်ဂျင်သည် ဟောပြောပွဲမှတ်စုများ/သင်ကြားရေးအစီအစဉ်များကို ထုတ်ပေးသည်။',
+  'canvas.mindClassroom.queue.restartHint': 'လက်ရှိရွေးချယ်မှုများဖြင့် သင်ခန်းစာမှတ်စုများ/သင်ခန်းစာအစီအစဉ်များကို ပြန်ထုတ်ပါ။',
+  'canvas.mindClassroom.queue.guestHint': 'ဧည့်သည်များသည် ရှင်းလင်းချက်များအတွက် ဒေသတွင်း ပုံစံများကို အသုံးပြုကြသည်။ လော့ဂ်အင်ဝင်ပြီးနောက်၊ အင်ဂျင်သည် ဟောပြောပွဲမှတ်စုများ/သင်ကြားရေးအစီအစဉ်များကို ထုတ်ပေးသည်။',
   'canvas.mindClassroom.queue.loginRequired': 'ရှင်းလင်းချက်မစတင်မီ ဦးစွာဝင်ရောက်ပါ။',
   'canvas.mindClassroom.queue.preparing': 'ရှင်းပြရန်ပြင်ဆင်နေသည်...',
   'canvas.mindClassroom.settings.masteryTitle': 'ဒီပုံနဲ့ ဘယ်လောက်ရင်းနှီးလဲ။',
@@ -1263,20 +1159,15 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'သင်ခန်းစာပြင်ဆင်ခြင်းနှင့် သင်ကြားခြင်း။',
   'canvas.mindClassroom.settings.presentationTitle': 'ဘယ်လိုရှင်းပြချင်လဲ။',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Canvas Voice Tour',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
-    'မြေပုံပတ္တူရှိ အသံရှင်းလင်းချက်ကို အာရုံစိုက်ပါ၊ ပင်မအကိုင်းအခက် သို့မဟုတ် node ကို ရွေးချယ်ပါ။',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'မြေပုံပတ္တူရှိ အသံရှင်းလင်းချက်ကို အာရုံစိုက်ပါ၊ ပင်မအကိုင်းအခက် သို့မဟုတ် node ကို ရွေးချယ်ပါ။',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'မစ္ဆော',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
-    'AI သည် နှိုင်းယှဉ်ရန်အတွက် ဘယ်ဘက်ရှိမြေပုံနှင့် ညာဘက်တွင် စာမျက်နှာလှည့်ခြင်းဆိုင်ရာ ရှင်းလင်းချက်ဖြင့် ဆလိုက်များကို ထုတ်ပေးသည်။',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
-    'ဖွံ့ဖြိုးတိုးတက်မှုအောက်တွင်၊ မကြာမီအွန်လိုင်းပေါ်လိမ့်မည်။',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'AI သည် နှိုင်းယှဉ်ရန်အတွက် ဘယ်ဘက်ရှိမြေပုံနှင့် ညာဘက်တွင် စာမျက်နှာလှည့်ခြင်းဆိုင်ရာ ရှင်းလင်းချက်ဖြင့် ဆလိုက်များကို ထုတ်ပေးသည်။',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'ဖွံ့ဖြိုးတိုးတက်မှုအောက်တွင်၊ မကြာမီအွန်လိုင်းပေါ်လိမ့်မည်။',
   'canvas.mindClassroom.settings.tourScopeTitle': 'ခရီးစဉ်အသေးစိတ်',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'မာစတာကိုင်း',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
-    'ပထမအဆင့် အကိုင်းအခက်များကို အဆင့်ဆင့် သင်ကြားပေးပြီး ရစ်သမ်သည် ပိုမိုတည်ငြိမ်သည်။',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'ပထမအဆင့် အကိုင်းအခက်များကို အဆင့်ဆင့် သင်ကြားပေးပြီး ရစ်သမ်သည် ပိုမိုတည်ငြိမ်သည်။',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'node အားဖြင့် node',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc':
-    'အပြင်းအထန်ဖတ်ရန် သင့်လျော်သော node တိုင်းသို့ နက်နက်နဲနဲဝင်ပါ။',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'အပြင်းအထန်ဖတ်ရန် သင့်လျော်သော node တိုင်းသို့ နက်နက်နဲနဲဝင်ပါ။',
   'canvas.mindClassroom.settings.slideStyleTitle': 'ဆလိုက်ရှိုးပုံစံ',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'Universal slides များ',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'ကျောက်သင်ပုန်းအစီရင်ခံစာ',
@@ -1307,48 +1198,28 @@ export default {
   'canvas.mindClassroom.lecture.unmute': 'အသံကျယ်ကျယ်ဖြင့် စတင်ဖတ်ပါ။',
   'canvas.mindClassroom.lecture.script.noBranches': 'အချို့အချက်များ',
   'canvas.mindClassroom.lecture.script.leafNode': 'ဤဌာနခွဲနှင့်ပတ်သက်ပြီး အသေးစိတ်အချက်အလက်များကို မသိရသေးပါ။',
-  'canvas.mindClassroom.lecture.script.overview.classroom':
-    'မင်္ဂလာပါ အတန်းဖော်များ။ ယနေ့ ကျွန်ုပ်တို့သည် "{topic}" နှင့် "{audience}" ပရိသတ်ကို ရင်ဆိုင်ကာ "{mastery}" ၏ အရှိန်အဟုန်ဖြင့် ဖြန့်ကျက်လေ့လာနေပါသည်။ ပုံတစ်ခုလုံးတွင် အဓိကအားဖြင့်- {branches} ပါဝင်ပါသည်။ ရုပ်ပုံတစ်ခုလုံးကို အရင်ကြည့်ပါ၊ ပြီးရင် အပိုင်းလိုက်ခွဲပါ။',
-  'canvas.mindClassroom.lecture.script.overview.story':
-    'ပထမဦးစွာ "{topic}" ကို ဇာတ်လမ်းခေါင်းစဉ်အဖြစ် စဉ်းစားပါ။ "{audience}" ကို မျက်နှာမူကာ ရုပ်ပုံတစ်ခုလုံးမှ အသေးစိတ်အချက်များဆီသို့ သွားပါမည်- {branches} ဇာတ်လမ်းတွင် ဤအခန်းများပါရှိပါသည်။',
-  'canvas.mindClassroom.lecture.script.overview.dialogue':
-    '"{topic}" ကို အတူတူ ကြည့်ရအောင်။ အကယ်၍ သင်သည် "{audience}" ဖြစ်ပါက မည်သည့်အပိုင်းများကို ဦးစွာ သတိပြုမိမည်နည်း။ ပုံတစ်ခုလုံးတွင် အကြမ်းဖျင်းအားဖြင့်- {branches} ပါဝင်ပါသည်။ ကျနော်တို့က မေးခွန်းတွေမေးပြီး မေးခွန်းတွေဖြေတယ်။',
-  'canvas.mindClassroom.lecture.script.overview.socratic':
-    'နိဂုံးချုပ်ဖို့ အလျင်စလို မကျက်သေးဘူး။ "{topic}" နှင့် ရင်ဆိုင်ရသည်မှာ အဘယ်ကြောင့် ဓာတ်ပုံရိုက်ရကျိုးနပ်သည်ဟု သင်ထင်သနည်း။ ကျွန်ုပ်တို့သည် "{mastery}" ၏ အတိမ်အနက်ကို လိုက်နာပြီး ဤအကိုင်းအခက်များမှ မေးပါ- {branches}။',
-  'canvas.mindClassroom.lecture.script.overview.fast':
-    '"{topic}" ({audience}) ကို အမြန်ကြည့်ပါ။ ပင်စည်- {branches}။ နောက်တစ်ခုပြီးတစ်ခု အမှတ်ကို ရောက်အောင်သွားပါ။',
-  'canvas.mindClassroom.lecture.script.overview.close_read':
-    'ပြင်းပြင်းထန်ထန် ဖတ်ရှုခြင်း အဖွင့်- ဆောင်ပုဒ်မှာ "{topic}" ဖြစ်သည်။ ကျေးဇူးပြု၍ အလုံးစုံဖွဲ့စည်းပုံအား ဦးစွာနားလည်သဘောပေါက်ပါ - {branches} - ထို့နောက် အကိုင်းအခက်တစ်ခုစီတွင် ဂရုတစိုက်ဖတ်ပါ။ ပရိသတ် ဆက်တင်- {audience}။',
-  'canvas.mindClassroom.lecture.script.overview.examples':
-    'ဥပမာတစ်ခုဖြင့်စတင်ပါ။ ဆောင်ပုဒ် "{topic}" ကို ဘဝ သို့မဟုတ် စာသင်ခန်းအတွင်း မြင်ကွင်းတစ်ခုအဖြစ် ယူဆနိုင်သည်။ ပုံတစ်ခုလုံး၏ အကိုင်းအခက်များသည် မတူညီသော မြင်ကွင်းများနှင့်တူသည်- {branches}။ ပရိသတ်- {audience}။',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline':
-    'စာမေးပွဲအမှတ်များ ခြုံငုံသုံးသပ်ချက်- "{topic}" ကောက်ကြောင်းအတိုင်း —{branches} အဓိကအချက်များကို မှတ်တမ်းတင်ပါ။ အခက်အခဲကို "{audience}" နှင့် ညှိထားပြီး ရစ်သမ်မှာ "{mastery}" ဖြစ်သည်။',
-  'canvas.mindClassroom.lecture.script.branch.classroom':
-    'ဘဏ်ခွဲ {index}/{total}- "{title}" ကိုကြည့်ပါ။ အောက်မှာလည်း {children}။ ဤကဏ္ဍတစ်ခုလုံး၏ အခန်းကဏ္ဍကို နားလည်ရန် မြေပုံ၏ အနေအထားကို ကိုးကားပါ။',
-  'canvas.mindClassroom.lecture.script.branch.story':
-    'ဇာတ်လမ်းသည် အခန်း {index} "{title}" သို့ ရောက်ရှိသည်။ ဤအခန်းတွင် ပေါ်လာသည်- {children}။ ရုပ်ပုံတစ်ခုလုံးရဲ့ ဇာတ်ကွက်ကို ဘယ်လိုရှေ့ဆက်ကြမလဲဆိုတာ စဉ်းစားကြည့်ပါ။',
-  'canvas.mindClassroom.lecture.script.branch.dialogue':
-    'ဒါကို မေးပါရစေ- "{title}" လို့ ပြောတဲ့အခါ ဘယ်လိုထင်လဲ။ ပုံကြမ်းသည် {children} ပေးသည်။ နှိုင်းယှဉ်ကြည့်ရအောင် ({index}/{total})။',
-  'canvas.mindClassroom.lecture.script.branch.socratic':
-    'နောက်ဆက်တွဲမေးခွန်း- "{title}" သည် အဘယ်ကြောင့် သီးခြားဌာနခွဲဖြစ်ရန် လိုအပ်သနည်း။ Subpoint "{children}" နှင့် ၎င်း၏ ဆက်ဆံရေးသည် အဘယ်နည်း။ ကျေးဇူးပြု၍ သင့်ကိုယ်သင် အရင်ဖြေပါ၊ ထို့နောက် မြေပုံ ({index}/{total}) ကို ကိုးကားပါ။',
+  'canvas.mindClassroom.lecture.script.overview.classroom': 'မင်္ဂလာပါ အတန်းဖော်များ။ ယနေ့ ကျွန်ုပ်တို့သည် "{topic}" နှင့် "{audience}" ပရိသတ်ကို ရင်ဆိုင်ကာ "{mastery}" ၏ အရှိန်အဟုန်ဖြင့် ဖြန့်ကျက်လေ့လာနေပါသည်။ ပုံတစ်ခုလုံးတွင် အဓိကအားဖြင့်- {branches} ပါဝင်ပါသည်။ ရုပ်ပုံတစ်ခုလုံးကို အရင်ကြည့်ပါ၊ ပြီးရင် အပိုင်းလိုက်ခွဲပါ။',
+  'canvas.mindClassroom.lecture.script.overview.story': 'ပထမဦးစွာ "{topic}" ကို ဇာတ်လမ်းခေါင်းစဉ်အဖြစ် စဉ်းစားပါ။ "{audience}" ကို မျက်နှာမူကာ ရုပ်ပုံတစ်ခုလုံးမှ အသေးစိတ်အချက်များဆီသို့ သွားပါမည်- {branches} ဇာတ်လမ်းတွင် ဤအခန်းများပါရှိပါသည်။',
+  'canvas.mindClassroom.lecture.script.overview.dialogue': '"{topic}" ကို အတူတူ ကြည့်ရအောင်။ အကယ်၍ သင်သည် "{audience}" ဖြစ်ပါက မည်သည့်အပိုင်းများကို ဦးစွာ သတိပြုမိမည်နည်း။ ပုံတစ်ခုလုံးတွင် အကြမ်းဖျင်းအားဖြင့်- {branches} ပါဝင်ပါသည်။ ကျနော်တို့က မေးခွန်းတွေမေးပြီး မေးခွန်းတွေဖြေတယ်။',
+  'canvas.mindClassroom.lecture.script.overview.socratic': 'နိဂုံးချုပ်ဖို့ အလျင်စလို မကျက်သေးဘူး။ "{topic}" နှင့် ရင်ဆိုင်ရသည်မှာ အဘယ်ကြောင့် ဓာတ်ပုံရိုက်ရကျိုးနပ်သည်ဟု သင်ထင်သနည်း။ ကျွန်ုပ်တို့သည် "{mastery}" ၏ အတိမ်အနက်ကို လိုက်နာပြီး ဤအကိုင်းအခက်များမှ မေးပါ- {branches}။',
+  'canvas.mindClassroom.lecture.script.overview.fast': '"{topic}" ({audience}) ကို အမြန်ကြည့်ပါ။ ပင်စည်- {branches}။ နောက်တစ်ခုပြီးတစ်ခု အမှတ်ကို ရောက်အောင်သွားပါ။',
+  'canvas.mindClassroom.lecture.script.overview.close_read': 'ပြင်းပြင်းထန်ထန် ဖတ်ရှုခြင်း အဖွင့်- ဆောင်ပုဒ်မှာ "{topic}" ဖြစ်သည်။ ကျေးဇူးပြု၍ အလုံးစုံဖွဲ့စည်းပုံအား ဦးစွာနားလည်သဘောပေါက်ပါ - {branches} - ထို့နောက် အကိုင်းအခက်တစ်ခုစီတွင် ဂရုတစိုက်ဖတ်ပါ။ ပရိသတ် ဆက်တင်- {audience}။',
+  'canvas.mindClassroom.lecture.script.overview.examples': 'ဥပမာတစ်ခုဖြင့်စတင်ပါ။ ဆောင်ပုဒ် "{topic}" ကို ဘဝ သို့မဟုတ် စာသင်ခန်းအတွင်း မြင်ကွင်းတစ်ခုအဖြစ် ယူဆနိုင်သည်။ ပုံတစ်ခုလုံး၏ အကိုင်းအခက်များသည် မတူညီသော မြင်ကွင်းများနှင့်တူသည်- {branches}။ ပရိသတ်- {audience}။',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'စာမေးပွဲအမှတ်များ ခြုံငုံသုံးသပ်ချက်- "{topic}" ကောက်ကြောင်းအတိုင်း —{branches} အဓိကအချက်များကို မှတ်တမ်းတင်ပါ။ အခက်အခဲကို "{audience}" နှင့် ညှိထားပြီး ရစ်သမ်မှာ "{mastery}" ဖြစ်သည်။',
+  'canvas.mindClassroom.lecture.script.branch.classroom': 'ဘဏ်ခွဲ {index}/{total}- "{title}" ကိုကြည့်ပါ။ အောက်မှာလည်း {children}။ ဤကဏ္ဍတစ်ခုလုံး၏ အခန်းကဏ္ဍကို နားလည်ရန် မြေပုံ၏ အနေအထားကို ကိုးကားပါ။',
+  'canvas.mindClassroom.lecture.script.branch.story': 'ဇာတ်လမ်းသည် အခန်း {index} "{title}" သို့ ရောက်ရှိသည်။ ဤအခန်းတွင် ပေါ်လာသည်- {children}။ ရုပ်ပုံတစ်ခုလုံးရဲ့ ဇာတ်ကွက်ကို ဘယ်လိုရှေ့ဆက်ကြမလဲဆိုတာ စဉ်းစားကြည့်ပါ။',
+  'canvas.mindClassroom.lecture.script.branch.dialogue': 'ဒါကို မေးပါရစေ- "{title}" လို့ ပြောတဲ့အခါ ဘယ်လိုထင်လဲ။ ပုံကြမ်းသည် {children} ပေးသည်။ နှိုင်းယှဉ်ကြည့်ရအောင် ({index}/{total})။',
+  'canvas.mindClassroom.lecture.script.branch.socratic': 'နောက်ဆက်တွဲမေးခွန်း- "{title}" သည် အဘယ်ကြောင့် သီးခြားဌာနခွဲဖြစ်ရန် လိုအပ်သနည်း။ Subpoint "{children}" နှင့် ၎င်း၏ ဆက်ဆံရေးသည် အဘယ်နည်း။ ကျေးဇူးပြု၍ သင့်ကိုယ်သင် အရင်ဖြေပါ၊ ထို့နောက် မြေပုံ ({index}/{total}) ကို ကိုးကားပါ။',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read':
-    '"{title}" ကို ပြင်းပြင်းထန်ထန် ဖတ်ပါ။ လက်အောက်ခံအချက်အလက်များကို တစ်ခုပြီးတစ်ခုဖတ်ပါ- {children}။ ဤဌာနခွဲသည် စာပိုဒ် {index}/{total} တွင်ဖြစ်သည်။ စကားအသုံးအနှုန်းနှင့် အဆင့်ကို အာရုံစိုက်ပါ။',
-  'canvas.mindClassroom.lecture.script.branch.examples':
-    '"{title}" ကို နားလည်စေရန် ဥပမာတစ်ခုပေးပါ။- ၎င်းကို ၎င်းတွင် {children} ပါသည့် သီးခြားမြင်ကွင်းတစ်ခုအဖြစ် သင်ယူဆနိုင်သည်။ ကျွန်ုပ်တို့သည် ဘဏ်ခွဲ {index}/{total} တွင်ရှိပါသည်။',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline':
-    'စမ်းသပ်မှုအမှတ် {index}/{total}- "{title}". လက်အောက်ခံအမှတ်များ- {children}။ ပြန်လည်သုံးသပ်သည့်အခါ ခေါင်းစဉ်ကို ဦးစွာအလွတ်ကျက်ပြီး အသေးစိတ်အချက်အလက်များကို ဖြည့်စွက်ပါ။',
-  'canvas.mindClassroom.lecture.script.closing.first_look':
-    'ခြုံငုံသုံးသပ်ချက်- "{topic}" ၏ အရိုးစုကို ယခုမှ သိခွင့်ရခဲ့သည်။ ပုံတစ်ခုလုံးကို ထပ်မံစကင်န်ဖတ်ကာ၊ သင်နှင့်မရင်းနှီးသေးသည့် အချက်နှစ်ချက် သို့မဟုတ် သုံးချက်ကို အမှတ်အသားပြုပြီး နောက်တစ်ကြိမ် ထိုနေရာမှ စတင်ရန် အကြံပြုထားသည်။',
-  'canvas.mindClassroom.lecture.script.closing.review':
-    'နိဂုံးချုပ်သုံးသပ်ချက်- "{topic}" စာအုပ်ကိုပိတ်ခြင်းဖြင့် အဓိကအချက်များကို ပြန်ပြောပြနိုင်ပါသလား။ အပိုင်းတစ်ခုပိတ်သွားပါက၊ မြေပုံပေါ်ရှိအပိုင်းသို့ ပြန်သွားပြီး ၎င်းကို ထပ်မံဖြတ်သန်းပါ။',
-  'canvas.mindClassroom.lecture.script.closing.teach':
-    'သင်ခန်းစာပြင်ဆင်ခြင်းနှင့် ပိတ်ခြင်း- "{topic}" ကို "{audience}" သို့ သင်ကြားသည့်အခါ မြေပုံ၏ အစီအစဥ်အတိုင်း လုပ်ဆောင်နိုင်သည်- အဖွင့်-ချဲ့-အပိတ်။ အချို့သောဌာနခွဲတစ်ခုကို အတန်းမေးခွန်းများအဖြစ် ခွဲနိုင်သည်။',
-  'canvas.mindMapSideToolbar.oneSentenceIntro':
-    'အကြောင်းအရာ သို့မဟုတ် ပြုပြင်မွမ်းမံရန် လိုအပ်ချက်များကို ဖော်ပြရန် စာကြောင်းတစ်ကြောင်းကို အသုံးပြုပြီး မြေပုံကို ထက်မြက်စွာ ဖန်တီးပြီး ချိန်ညှိပါ။',
+  'canvas.mindClassroom.lecture.script.branch.close_read': '"{title}" ကို ပြင်းပြင်းထန်ထန် ဖတ်ပါ။ လက်အောက်ခံအချက်အလက်များကို တစ်ခုပြီးတစ်ခုဖတ်ပါ- {children}။ ဤဌာနခွဲသည် စာပိုဒ် {index}/{total} တွင်ဖြစ်သည်။ စကားအသုံးအနှုန်းနှင့် အဆင့်ကို အာရုံစိုက်ပါ။',
+  'canvas.mindClassroom.lecture.script.branch.examples': '"{title}" ကို နားလည်စေရန် ဥပမာတစ်ခုပေးပါ။- ၎င်းကို ၎င်းတွင် {children} ပါသည့် သီးခြားမြင်ကွင်းတစ်ခုအဖြစ် သင်ယူဆနိုင်သည်။ ကျွန်ုပ်တို့သည် ဘဏ်ခွဲ {index}/{total} တွင်ရှိပါသည်။',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'စမ်းသပ်မှုအမှတ် {index}/{total}- "{title}". လက်အောက်ခံအမှတ်များ- {children}။ ပြန်လည်သုံးသပ်သည့်အခါ ခေါင်းစဉ်ကို ဦးစွာအလွတ်ကျက်ပြီး အသေးစိတ်အချက်အလက်များကို ဖြည့်စွက်ပါ။',
+  'canvas.mindClassroom.lecture.script.closing.first_look': 'ခြုံငုံသုံးသပ်ချက်- "{topic}" ၏ အရိုးစုကို ယခုမှ သိခွင့်ရခဲ့သည်။ ပုံတစ်ခုလုံးကို ထပ်မံစကင်န်ဖတ်ကာ၊ သင်နှင့်မရင်းနှီးသေးသည့် အချက်နှစ်ချက် သို့မဟုတ် သုံးချက်ကို အမှတ်အသားပြုပြီး နောက်တစ်ကြိမ် ထိုနေရာမှ စတင်ရန် အကြံပြုထားသည်။',
+  'canvas.mindClassroom.lecture.script.closing.review': 'နိဂုံးချုပ်သုံးသပ်ချက်- "{topic}" စာအုပ်ကိုပိတ်ခြင်းဖြင့် အဓိကအချက်များကို ပြန်ပြောပြနိုင်ပါသလား။ အပိုင်းတစ်ခုပိတ်သွားပါက၊ မြေပုံပေါ်ရှိအပိုင်းသို့ ပြန်သွားပြီး ၎င်းကို ထပ်မံဖြတ်သန်းပါ။',
+  'canvas.mindClassroom.lecture.script.closing.teach': 'သင်ခန်းစာပြင်ဆင်ခြင်းနှင့် ပိတ်ခြင်း- "{topic}" ကို "{audience}" သို့ သင်ကြားသည့်အခါ မြေပုံ၏ အစီအစဥ်အတိုင်း လုပ်ဆောင်နိုင်သည်- အဖွင့်-ချဲ့-အပိတ်။ အချို့သောဌာနခွဲတစ်ခုကို အတန်းမေးခွန်းများအဖြစ် ခွဲနိုင်သည်။',
+  'canvas.mindMapSideToolbar.oneSentenceIntro': 'အကြောင်းအရာ သို့မဟုတ် ပြုပြင်မွမ်းမံရန် လိုအပ်ချက်များကို ဖော်ပြရန် စာကြောင်းတစ်ကြောင်းကို အသုံးပြုပြီး မြေပုံကို ထက်မြက်စွာ ဖန်တီးပြီး ချိန်ညှိပါ။',
   'canvas.mindMapSideToolbar.documentSummary': 'စာရွက်စာတမ်းအနှစ်ချုပ်',
-  'fileCenter.intro':
-    'ပက်ကေ့ဂျ်သည် လက်ရှိဇယားအတွက် ဖွဲ့စည်းထားသော ရင်းမြစ်များစုစည်းမှုတစ်ခုဖြစ်သည်။ ဖိုင်များ၊ မှတ်စုများ သို့မဟုတ် ဝဘ်စာမျက်နှာများကို ပေါင်းထည့်သောအခါ၊ ပုံကြမ်းသည် ထိုရင်းမြစ်များအပေါ် အခြေခံ၍ အကိုင်းအခက်များကို အလိုအလျောက် ပြည့်စုံစေသည်။',
+  'fileCenter.intro': 'ပက်ကေ့ဂျ်သည် လက်ရှိဇယားအတွက် ဖွဲ့စည်းထားသော ရင်းမြစ်များစုစည်းမှုတစ်ခုဖြစ်သည်။ ဖိုင်များ၊ မှတ်စုများ သို့မဟုတ် ဝဘ်စာမျက်နှာများကို ပေါင်းထည့်သောအခါ၊ ပုံကြမ်းသည် ထိုရင်းမြစ်များအပေါ် အခြေခံ၍ အကိုင်းအခက်များကို အလိုအလျောက် ပြည့်စုံစေသည်။',
   'fileCenter.defaultPackageName': 'အမည်မသိ ဒေတာပက်ကေ့ချ်',
   'fileCenter.packageNameLabel': 'အထုပ်အမည်',
   'fileCenter.createPackage': 'အထုပ်တစ်ခုဖန်တီးပါ။',
@@ -1373,8 +1244,7 @@ export default {
   'fileCenter.statusFailed': 'ကျရှုံး',
   'fileCenter.chunkingTooltip': 'အချွန်အတက် အင်ဂျင်များနှင့် မုဒ်များ (H = Hierarchy)',
   'fileCenter.featureDisabledTitle': 'အသိပညာနေရာအား ဖွင့်မထားပါ။',
-  'fileCenter.featureDisabledHint':
-    'Knowledge Space အင်္ဂါရပ်ကို ဖွင့်ထားသောအခါ စာရွက်စာတမ်းအနှစ်ချုပ်များကို ရနိုင်သည်။',
+  'fileCenter.featureDisabledHint': 'Knowledge Space အင်္ဂါရပ်ကို ဖွင့်ထားသောအခါ စာရွက်စာတမ်းအနှစ်ချုပ်များကို ရနိုင်သည်။',
   'fileCenter.createFailed': 'ပက်ကေ့ဂျ်ဖန်တီး၍မရပါ။',
   'fileCenter.updateFailed': 'ပက်ကေ့ဂျ်ကို အပ်ဒိတ်လုပ်ရန် မအောင်မြင်ပါ။',
   'fileCenter.deleteFailed': 'ဖျက်၍မရပါ။',
@@ -1384,12 +1254,9 @@ export default {
   'canvas.mindMapSideToolbar.outlineEmpty': 'Node အကြောင်းအရာ မရှိသေးပါ။',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'AI အသိဉာဏ်မျိုးဆက်',
   'canvas.mindMapSideToolbar.outlineEditHint': 'အချိန်နှင့်တပြေးညီ တိုက်ရိုက်မွမ်းမံရန် node စာသားကို နှစ်ချက်နှိပ်ပါ။',
-  'canvas.mindMapSideToolbar.outlineIntro':
-    'မြေပုံဖွဲ့စည်းပုံကို တည်းဖြတ်ရန်၊ အစီအစဥ်ကို ချိန်ညှိရန် ဆွဲချပြီး အစီအစဥ်ကို အတွဲလိုက်ထည့်ရန် မျဉ်းကြောင်းများစွာကို ကူးထည့်ပါ။',
-  'canvas.mindMapSideToolbar.outlineDragHint':
-    'အမိန့်ကို ချိန်ညှိရန် ဖိဆွဲပြီး ချလိုက်ပါ။ sibling transposition အတွက် node ရဲ့ အပေါ်/အောက် မှာ ထားပြီး child node အတွက် အလယ်မှာ ထားလိုက်ပါ။',
-  'canvas.mindMapSideToolbar.outlinePasteHint':
-    'node ကိုရွေးချယ်ပြီး စာသားမျဉ်းများစွာကို ကူးထည့်ပြီးနောက်၊ တူညီသောအဆင့်၏ node များကို အစုအဝေးတွင် ထည့်သွင်းနိုင်သည်။',
+  'canvas.mindMapSideToolbar.outlineIntro': 'မြေပုံဖွဲ့စည်းပုံကို တည်းဖြတ်ရန်၊ အစီအစဥ်ကို ချိန်ညှိရန် ဆွဲချပြီး အစီအစဥ်ကို အတွဲလိုက်ထည့်ရန် မျဉ်းကြောင်းများစွာကို ကူးထည့်ပါ။',
+  'canvas.mindMapSideToolbar.outlineDragHint': 'အမိန့်ကို ချိန်ညှိရန် ဖိဆွဲပြီး ချလိုက်ပါ။ sibling transposition အတွက် node ရဲ့ အပေါ်/အောက် မှာ ထားပြီး child node အတွက် အလယ်မှာ ထားလိုက်ပါ။',
+  'canvas.mindMapSideToolbar.outlinePasteHint': 'node ကိုရွေးချယ်ပြီး စာသားမျဉ်းများစွာကို ကူးထည့်ပြီးနောက်၊ တူညီသောအဆင့်၏ node များကို အစုအဝေးတွင် ထည့်သွင်းနိုင်သည်။',
   'canvas.mindMapPaste.inserted': '{count} ပေါက်ဖော်ဆုံမှတ်များ ထည့်သွင်းထားသည်။',
   'canvas.mindMapPaste.truncated': 'ကန့်သတ်ချက်ကို ကျော်သွားသည်၊ ပထမတန်း 50 ကိုသာ ထည့်သွင်းထားသည်။',
   'canvas.mindMapSideToolbar.realtimeSync': 'အချိန်နှင့်တပြေးညီ ထပ်တူပြုခြင်း။',
@@ -1399,53 +1266,40 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'ဌာနခွဲကိုဖျက်ပါ။',
   'canvas.mindMapSideToolbar.expandBranch': 'အကိုင်းအခက် ချဲ့ထွင်ပါ။',
   'canvas.mindMapSideToolbar.collapseBranch': 'အကိုင်းအခက်',
-  'canvas.mindMapSideToolbar.aiGenerateDesc':
-    'လက်ရှိအကြောင်းအရာကိုအခြေခံ၍ ဝါကျတစ်ကြောင်းတွင် စိတ်မြေပုံဖွဲ့စည်းပုံကို ထက်မြက်စွာချဲ့ထွင်ပါ။',
+  'canvas.mindMapSideToolbar.aiGenerateDesc': 'လက်ရှိအကြောင်းအရာကိုအခြေခံ၍ ဝါကျတစ်ကြောင်းတွင် စိတ်မြေပုံဖွဲ့စည်းပုံကို ထက်မြက်စွာချဲ့ထွင်ပါ။',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'အခေါင်းကွင်းပြားကိုဖွင့်ပါ။',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'အခေါင်းပေါက် ကွင်းပိတ်ပုံစံမှ ထွက်ပါ။',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'ပုံအပြည့်အစုံသို့ ပြန်ယူပါ။',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'ပြန်လည်ရယူခြင်းအိုင်ကွန်',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
-    'ပြန်လည်ရယူခြင်းသည် အခေါင်းပေါက်မဝင်မီ လက်ရှိပုံကို ပုံနှင့် ထပ်ရေးပါမည်။ အခေါင်းပေါက်များရှိသော node များကို ဖြည့်သွင်းမည်ဖြစ်ပြီး သင်ပြောင်းထားသော စာသားကို ဖုံးအုပ်ထားမည်ဖြစ်သည်။ ဆက်မလား။',
-  'canvas.mindMapSideToolbar.learningSheetIntro':
-    'စာသင်ခန်းလေ့ကျင့်မှုနှင့် ပြန်လည်သုံးသပ်ခြင်းအတွက် သင့်လျော်သော အခေါင်းပေါက်ရှိသော ငြမ်းပုံကားချပ်ကို ဖန်တီးရန် နည်းလမ်းတစ်ခုကို ရွေးချယ်ပါ။',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'ပြန်လည်ရယူခြင်းသည် အခေါင်းပေါက်မဝင်မီ လက်ရှိပုံကို ပုံနှင့် ထပ်ရေးပါမည်။ အခေါင်းပေါက်များရှိသော node များကို ဖြည့်သွင်းမည်ဖြစ်ပြီး သင်ပြောင်းထားသော စာသားကို ဖုံးအုပ်ထားမည်ဖြစ်သည်။ ဆက်မလား။',
+  'canvas.mindMapSideToolbar.learningSheetIntro': 'စာသင်ခန်းလေ့ကျင့်မှုနှင့် ပြန်လည်သုံးသပ်ခြင်းအတွက် သင့်လျော်သော အခေါင်းပေါက်ရှိသော ငြမ်းပုံကားချပ်ကို ဖန်တီးရန် နည်းလမ်းတစ်ခုကို ရွေးချယ်ပါ။',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'အားလုံးကို ကွက်လပ်ထားပါ။',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
-    'ဗဟိုအခင်းအကျင်းမှလွဲ၍ အခြား node များအားလုံးကို ကန့်လန့်ဖြတ်ထားပြီး ကိုးကားချက်အဖြေများကို ပုံကြမ်းအောက်တွင် ပြသထားသည်။',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'ဗဟိုအခင်းအကျင်းမှလွဲ၍ အခြား node များအားလုံးကို ကန့်လန့်ဖြတ်ထားပြီး ကိုးကားချက်အဖြေများကို ပုံကြမ်းအောက်တွင် ပြသထားသည်။',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Node အားလုံးကို နှုတ်ပါ။',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'အမှတ်တမဲ့ ကွက်လပ်ထားခဲ့သည်',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
-    'စနစ်သည် node များ၏ 20% ခန့်ကို ကျပန်းအလိုအလျောက် လျှောသွားမည်ဖြစ်ပြီး ကိုးကားချက်အဖြေကို ပုံကြမ်းအောက်တွင် ပြသထားသည်။',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
-    '{count} nodes များကို ပိတ်ထားပြီး · ပိတ်ရန် Esc',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'စနစ်သည် node များ၏ 20% ခန့်ကို ကျပန်းအလိုအလျောက် လျှောသွားမည်ဖြစ်ပြီး ကိုးကားချက်အဖြေကို ပုံကြမ်းအောက်တွင် ပြသထားသည်။',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} nodes များကို ပိတ်ထားပြီး · ပိတ်ရန် Esc',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'စိတ်တိုင်းကျ။´',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
-    'မောက်စ်သည် တူအဖြစ်ပြောင်းကာ အခေါင်းပေါက်ရန် node ကိုနှိပ်ပါ။ ပြန်လည်ရယူရန် ထပ်မံနှိပ်ပါ။',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'မောက်စ်သည် တူအဖြစ်ပြောင်းကာ အခေါင်းပေါက်ရန် node ကိုနှိပ်ပါ။ ပြန်လည်ရယူရန် ထပ်မံနှိပ်ပါ။',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'ဖွင့်ထားသည် · {count} nodes များကို ဖိထားသည်။',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
-    'အခေါင်းပေါက်မုဒ်တွင် · ကင်းဗတ်စ်ပေါ်ရှိ node ကို နှိပ်ပါ။',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'အခေါင်းပေါက်မုဒ်တွင် · ကင်းဗတ်စ်ပေါ်ရှိ node ကို နှိပ်ပါ။',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'စိတ်ကြိုက်နောက်ကောက်မုဒ်',
-  'canvas.mindMapSideToolbar.learningSheetPickHint':
-    'အပေါက်ထွက်ရန် node ကိုနှိပ်ပါ၊ ပြန်လည်ရယူရန် ထပ်မံနှိပ်ပါ · {count} အခေါင်းပေါက်ဖြစ်သည် · ထွက်ရန် Esc',
+  'canvas.mindMapSideToolbar.learningSheetPickHint': 'အပေါက်ထွက်ရန် node ကိုနှိပ်ပါ၊ ပြန်လည်ရယူရန် ထပ်မံနှိပ်ပါ · {count} အခေါင်းပေါက်ဖြစ်သည် · ထွက်ရန် Esc',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'ပြီးအောင်',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
-    'Central node နှင့် structure node ကို အပေါက်ဖောက်၍ မရပါ။',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'Central node နှင့် structure node ကို အပေါက်ဖောက်၍ မရပါ။',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Hollow out node များ',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'ကျပန်း အခေါင်းပေါက် ဆုံမှတ်များ',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'node စာသားကို ပြန်ယူပါ။',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'အကိုးအကားအဖြေများကို ဝှက်ထားပါ။',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'အကိုးအကားအဖြေများကို သိမ်းဆည်းထားပါ။',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
-    'ပိတ်သည့်အခါ၊ နောက်ကောက်ဧရိယာရှိ ကင်းဗတ်ပေါ်တွင် အဖြေကို ပြမည်မဟုတ်ပါ။',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'ပိတ်သည့်အခါ၊ နောက်ကောက်ဧရိယာရှိ ကင်းဗတ်ပေါ်တွင် အဖြေကို ပြမည်မဟုတ်ပါ။',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Canvas ရည်ညွှန်းချက်အဖြေများ',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'ရှိုး',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'ပုန်း',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'ဖြတ်လမ်းခလုတ်- Ctrl+Shift+H',
   'canvas.mindMapSideToolbar.openMindmate': 'MindMate ကိုဖွင့်ပါ။',
-  'canvas.toolbar.learningSheetExportNudgeTitle':
-    'သုံးသပ်ချက်ပိုမိုထိရောက်စေရန် တစ်ချက်နှိပ်ရုံဖြင့် လေ့လာရေးစာရွက်များကို ဖန်တီးပါ။',
-  'canvas.toolbar.learningSheetExportNudgeDesc':
-    'အလေ့အကျင့်အတွက် ကျောင်းသားများနှင့် ပုံနှိပ်ပြီး မျှဝေရန် ပုံများ သို့မဟုတ် PDF များကို ထုတ်ယူပါ။',
+  'canvas.toolbar.learningSheetExportNudgeTitle': 'သုံးသပ်ချက်ပိုမိုထိရောက်စေရန် တစ်ချက်နှိပ်ရုံဖြင့် လေ့လာရေးစာရွက်များကို ဖန်တီးပါ။',
+  'canvas.toolbar.learningSheetExportNudgeDesc': 'အလေ့အကျင့်အတွက် ကျောင်းသားများနှင့် ပုံနှိပ်ပြီး မျှဝေရန် ပုံများ သို့မဟုတ် PDF များကို ထုတ်ယူပါ။',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'သိတယ်။',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'ထပ်ပြီးသတိမပေးပါနဲ့။',
   'diagram.flow.newCause': 'အကြောင်းပြချက်အသစ်',
@@ -1526,8 +1380,7 @@ export default {
   'editor.saveNeedsLogin': 'ကျေးဇူးပြု၍ ဝင်ရောက်ပြီး သိမ်းဆည်းပါ။',
   'editor.saveWaitForGeneration': 'သိမ်းဆည်းခြင်းမပြုမီ AI မျိုးဆက်ပြီးဆုံးသည်အထိ စောင့်ပါ။',
   'editor.saveBlockedSubgraphPreview': 'သိမ်းဆည်းခြင်းမပြုမီ AI ပုံခွဲအစမ်းကြည့်ရှုမှုကို လက်ခံ သို့မဟုတ် စွန့်ပစ်ပါ။',
-  'editor.saveBlockedCollabActive':
-    'တိုက်ရိုက်ပူးပေါင်းဆောင်ရွက်နေစဉ်အတွင်း ပူးပေါင်းဆောင်ရွက်မှုစက်ရှင်ဖြင့် ပြောင်းလဲမှုများကို သိမ်းဆည်းပါ။',
+  'editor.saveBlockedCollabActive': 'တိုက်ရိုက်ပူးပေါင်းဆောင်ရွက်နေစဉ်အတွင်း ပူးပေါင်းဆောင်ရွက်မှုစက်ရှင်ဖြင့် ပြောင်းလဲမှုများကို သိမ်းဆည်းပါ။',
   'editor.saveBlockedCollabGuest': 'ပူးပေါင်းဆောင်ရွက်စဉ်တွင် အိမ်ရှင်မှသာလျှင် သိမ်းဆည်းနိုင်သည်။',
   'editor.saveNothingToSave': 'Nothing to save yet',
   'editor.saveFailed': 'သိမ်းဆည်းခြင်း မအောင်မြင်ပါ၊ ထပ်စမ်းကြည့်ပါ။',
@@ -1537,8 +1390,7 @@ export default {
   'editor.redo': 'ပြန်လုပ်ပါ။',
   'editor.saveDiagram': 'ဇယားကို သိမ်းဆည်းပါ။',
   'editor.selectDiagramType': 'ကားချပ်အမျိုးအစားကို ရွေးပါ။',
-  'editor.slotsFull':
-    'နေရာပြည့်နေပြီး အလိုအလျောက် ချွေတာရန် မဖြစ်နိုင်ပါ။ နေရာလွတ်များပေးရန် ရှိပြီးသားအိုင်ကွန်များကို ဖျက်ပါ။',
+  'editor.slotsFull': 'နေရာပြည့်နေပြီး အလိုအလျောက် ချွေတာရန် မဖြစ်နိုင်ပါ။ နေရာလွတ်များပေးရန် ရှိပြီးသားအိုင်ကွန်များကို ဖျက်ပါ။',
   'editor.undo': 'မလုပ်တော့',
   'editor.zoomIn': 'ချဲ့ပါ။',
   'editor.zoomOut': 'ချဲ့ကြည့်ပါ။',
@@ -1578,8 +1430,7 @@ export default {
   'landing.diagramGrid.tree_map.title': 'သစ်ပင်ပုံ',
   'landing.diagramGrid.voice_notes.desc': 'ထုတ်ပေးထားသော မြေပုံကို မှတ်တမ်းတင်ခြင်း။',
   'landing.diagramGrid.voice_notes.title': 'အသံမှတ်စုများ',
-  'landing.template.freePlaceholder':
-    'အကိုင်းအခက်များ၊ ခြေလှမ်းများ၊ အမျိုးအစားများကဲ့သို့သော ခေါင်းစဉ် သို့မဟုတ် ဖွဲ့စည်းတည်ဆောက်ပုံဆိုင်ရာ လိုအပ်ချက်များကို ဖော်ပြပါ... သို့မဟုတ် အောက်ပါမှ ပုံပြပုံစံပုံစံကို ရွေးချယ်ပါ။',
+  'landing.template.freePlaceholder': 'အကိုင်းအခက်များ၊ ခြေလှမ်းများ၊ အမျိုးအစားများကဲ့သို့သော ခေါင်းစဉ် သို့မဟုတ် ဖွဲ့စည်းတည်ဆောက်ပုံဆိုင်ရာ လိုအပ်ချက်များကို ဖော်ပြပါ... သို့မဟုတ် အောက်ပါမှ ပုံပြပုံစံပုံစံကို ရွေးချယ်ပါ။',
   'landing.template.slot.criterion': 'အမျိုးအစားခွဲခြားသတ်မှတ်ချက်',
   'landing.template.slot.event': 'အဖြစ်အပျက်',
   'landing.template.slot.itemA': 'အရာ A',
@@ -1611,12 +1462,10 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'ကျောင်းဝင်းအတွင်း စက်ရှင်ကို ဖွင့်၍မရပါ။',
   'mindgraphLanding.networkError': 'ကွန်ရက် အမှားအယွင်း',
   'mindgraphLanding.networkErrorJoin': 'ကွန်ရက်အမှားအယွင်း၊ ပါဝင်ခြင်း မအောင်မြင်ပါ။',
-  'mindgraphLanding.orgSessionsEmpty':
-    'လောလောဆယ်တွင် ပါဝင်ရန် ကျောင်းဝင်းအတွင်း ပူးပေါင်းဆောင်ရွက်သည့် အစည်းအဝေးများ မရှိသေးပါ (လုပ်ဖော်ကိုင်ဖက်များသည် "ကျောင်းဝင်းအတွင်း ပူးပေါင်းဆောင်ရွက်မှု" ကို ဖွင့်ထားရန် လိုအပ်သည်)။',
+  'mindgraphLanding.orgSessionsEmpty': 'လောလောဆယ်တွင် ပါဝင်ရန် ကျောင်းဝင်းအတွင်း ပူးပေါင်းဆောင်ရွက်သည့် အစည်းအဝေးများ မရှိသေးပါ (လုပ်ဖော်ကိုင်ဖက်များသည် "ကျောင်းဝင်းအတွင်း ပူးပေါင်းဆောင်ရွက်မှု" ကို ဖွင့်ထားရန် လိုအပ်သည်)။',
   'mindgraphLanding.participantsOnline': '{n} လူများ အွန်လိုင်း',
   'mindgraphLanding.schoolCollab': 'ကျောင်းဝင်းအတွင်း ပူးပေါင်းဆောင်ရွက်ခြင်း',
-  'mindgraphLanding.sharedCodeHint':
-    'အခြားပါတီ၏ ပူးပေါင်းဆောင်ရွက်သည့်အပိုင်းတွင် ပါဝင်ရန် ဖိတ်ကြားချက်ကုဒ် (xxx-xxx) ကို ထည့်ပါ။',
+  'mindgraphLanding.sharedCodeHint': 'အခြားပါတီ၏ ပူးပေါင်းဆောင်ရွက်သည့်အပိုင်းတွင် ပါဝင်ရန် ဖိတ်ကြားချက်ကုဒ် (xxx-xxx) ကို ထည့်ပါ။',
   'mindgraphLanding.sharedCollab': 'အတူတကွ ပူးပေါင်းဆောင်ရွက်ပါ။',
   'mindgraphLanding.joinDiagramEdit': 'အိုင်ကွန် တည်းဖြတ်မှု ထည့်ပါ။',
   'mindgraphLanding.welcome': '{username}ဟယ်လို၊ ကျွန်ုပ်သည် MindGraph AI တွေးခေါ်ပုံဇယား လက်ထောက်ဖြစ်သည်။',
@@ -1701,8 +1550,7 @@ export default {
   'canvas.ribbon.shareToSeminar': 'သင်ကြားရေးနှင့် သုတေသနအသင်းသို့ မျှဝေပါ။',
   'canvas.ribbon.shareToSeminarTip': 'လက်ရှိ သိမ်းဆည်းထားသော မြေပုံကို လက်ရှိဆွေးနွေးပွဲသို့ ပေးပို့ပါ။',
   'canvas.ribbon.shareToSeminarEmpty': 'ဆက်လက်သင်ကြားရေး နှီးနှောဖလှယ်ပွဲများ မရှိသေးပါ။',
-  'canvas.ribbon.shareToSeminarHint':
-    'MindMate တွင် ပထမဆုံး သင်ကြားရေး နှီးနှောဖလှယ်ပွဲကို စတင်ပါ သို့မဟုတ် ပါဝင်ပါ၊ ထို့နောက် ဤမြေပုံကို မျှဝေရန် ပြန်လာပါ။',
+  'canvas.ribbon.shareToSeminarHint': 'MindMate တွင် ပထမဆုံး သင်ကြားရေး နှီးနှောဖလှယ်ပွဲကို စတင်ပါ သို့မဟုတ် ပါဝင်ပါ၊ ထို့နောက် ဤမြေပုံကို မျှဝေရန် ပြန်လာပါ။',
   'canvas.ribbon.shareToSeminarConfirm': 'မျှဝေပါ။',
   'canvas.ribbon.shareToSeminarNote': 'PS (ချန်လှပ်ထားနိုင်သည်)',
   'canvas.ribbon.shareToSeminarDone': '"{title}" သို့ မျှဝေခဲ့သည်',
@@ -1767,8 +1615,7 @@ export default {
   'canvas.ribbon.docGenerate': 'စာရွက်စာတမ်းမျိုးဆက်',
   'canvas.ribbon.webGenerate': 'ဝဘ်လင့်ခ်မျိုးဆက်',
   'canvas.ribbon.voiceSummary': 'မှတ်တမ်းတင်ခြင်း အကျဉ်းချုပ်',
-  'canvas.ribbon.sourceLocked':
-    'လက်ရှိမြေပုံသည် အရင်းအမြစ်အဖြစ် {source} ကို အသုံးပြုထားသည်။ အခြားမျိုးဆက်နည်းလမ်းသို့ မပြောင်းမီ မြေပုံအသစ်တစ်ခု ဖန်တီးပါ။',
+  'canvas.ribbon.sourceLocked': 'လက်ရှိမြေပုံသည် အရင်းအမြစ်အဖြစ် {source} ကို အသုံးပြုထားသည်။ အခြားမျိုးဆက်နည်းလမ်းသို့ မပြောင်းမီ မြေပုံအသစ်တစ်ခု ဖန်တီးပါ။',
   'canvas.ribbon.sourceKind.doc': 'စာရွက်စာတမ်း',
   'canvas.ribbon.sourceKind.web': 'ဝဘ်လင့်ခ်',
   'canvas.ribbon.sourceKind.voice': 'မှတ်တမ်းတင်ခြင်း။',
@@ -1783,16 +1630,13 @@ export default {
   'canvas.ribbon.makeLearningSheet': 'လေ့လာမှုစာရွက်တစ်ခုလုပ်ပါ။',
   'canvas.ribbon.makeLearningSheetHint': 'သုံးသပ်ချက်ပိုမိုထိရောက်စေရန် တစ်ချက်နှိပ်ရုံဖြင့် လေ့လာရေးစာရွက်များကို ဖန်တီးပါ။',
   'canvas.dragPractice.toolbar': 'ဆွဲချ လေ့ကျင့်ခန်း',
-  'canvas.dragPractice.toolbarTip':
-    'စာသင်ခန်းကို ဆွဲယူ ပြီးမြောက်ခြင်း- လွတ်လွတ်လပ်လပ် အပေါက်ဖောက်ခြင်း၊ စစ်ဆေးရန်အတွက် စာလုံးအတုံးများကို ပုံထဲသို့ ပြန်ဆွဲယူခြင်း',
+  'canvas.dragPractice.toolbarTip': 'စာသင်ခန်းကို ဆွဲယူ ပြီးမြောက်ခြင်း- လွတ်လွတ်လပ်လပ် အပေါက်ဖောက်ခြင်း၊ စစ်ဆေးရန်အတွက် စာလုံးအတုံးများကို ပုံထဲသို့ ပြန်ဆွဲယူခြင်း',
   'canvas.dragPractice.title': 'ဆွဲချ လေ့ကျင့်ခန်း',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint':
-    'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
   'canvas.dragPractice.pickHint': '· {count} ရွေးချယ်ထားသည့် · ပြီးဆုံးသောအခါ စတင်ရန် အောက်ဖော်ပြပါကို နှိပ်ပါ။',
-  'canvas.dragPractice.pickThenStart':
-    'ကျေးဇူးပြု၍ ၎င်းအား နေရာလွတ်အဖြစ်သတ်မှတ်ရန် node ကိုနှိပ်ပါ၊ ထို့နောက် ညာဘက်ခြမ်းရှိ "Start Practice" ကိုနှိပ်ပါ။',
+  'canvas.dragPractice.pickThenStart': 'ကျေးဇူးပြု၍ ၎င်းအား နေရာလွတ်အဖြစ်သတ်မှတ်ရန် node ကိုနှိပ်ပါ၊ ထို့နောက် ညာဘက်ခြမ်းရှိ "Start Practice" ကိုနှိပ်ပါ။',
   'canvas.dragPractice.start': 'စတင်လေ့ကျင့်ပါ။',
   'canvas.dragPractice.restart': 'ပြန်စတင်သည်',
   'canvas.dragPractice.restarted': 'လေ့ကျင့်မှုကို ပြန်လည်စတင်လိုက်ပါပြီ။',
@@ -1825,8 +1669,7 @@ export default {
   'canvas.ribbon.enlargeImage': 'ပုံကြီးချဲ့ရန် နှိပ်ပါ။',
   'canvas.ribbon.aiHero.doc.ribbon': 'စာရွက်စာတမ်း သန့်စင်ခြင်း။',
   'canvas.ribbon.aiHero.doc.title': 'စာရွက်စာတမ်းများ တင်ပါ။',
-  'canvas.ribbon.aiHero.doc.line1':
-    'အဓိကအချက်များကို ဉာဏ်ပညာရှိရှိ ပြုပြင်ရန် စာရွက်စာတမ်းများကို စိတ်မြေပုံများအဖြစ် ပြောင်းလဲပါ။',
+  'canvas.ribbon.aiHero.doc.line1': 'အဓိကအချက်များကို ဉာဏ်ပညာရှိရှိ ပြုပြင်ရန် စာရွက်စာတမ်းများကို စိတ်မြေပုံများအဖြစ် ပြောင်းလဲပါ။',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'မြေပုံဖတ်ခြင်း ဝဘ်စာမျက်နှာ',
   'canvas.ribbon.aiHero.web.title': 'ဝဘ်လင့်ခ်ဟု ဘာသာပြန်ဆိုသည်။',
@@ -1835,8 +1678,7 @@ export default {
   'canvas.ribbon.aiHero.voice.ribbon': 'တွေ့ဆုံခြင်း စသည်တို့ဖြစ်သည်။',
   'canvas.ribbon.aiHero.voice.title': 'အချိန်နှင့်တစ်ပြေးညီ ရိုက်ကူးခြင်းကို ဖွင့်ပါ။',
   'canvas.ribbon.aiHero.voice.line1': 'စာသားဆီသို့ အချိန်နှင့်တပြေးညီ စကားပြော',
-  'canvas.ribbon.aiHero.voice.line2':
-    'တစ်ပြိုင်နက်တည်း ဘာသာပြန်ခြင်းနှင့် ဉာဏ်ရည်ထက်မြက်သော အဓိကအချက်များ၏ အကျဉ်းချုပ်',
+  'canvas.ribbon.aiHero.voice.line2': 'တစ်ပြိုင်နက်တည်း ဘာသာပြန်ခြင်းနှင့် ဉာဏ်ရည်ထက်မြက်သော အဓိကအချက်များ၏ အကျဉ်းချုပ်',
   'canvas.ribbon.aiHero.chat.ribbon': 'ချတ်တင်သွင်းခြင်း။',
   'canvas.ribbon.aiHero.chat.title': 'ချတ်မှတ်တမ်းကို ထည့်သွင်းပါ။',
   'canvas.ribbon.aiHero.chat.line1': 'တွဲချိတ်ခြင်းကုဒ်ကို အသုံးပြု၍ စာဖတ်သူကို ချိတ်ဆက်ပါ။',
@@ -1847,8 +1689,7 @@ export default {
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'ကွင်းပိတ်',
   'canvas.ribbon.aiHero.learningSheet.title': 'Hollowed bracket diagram',
-  'canvas.ribbon.aiHero.learningSheet.line1':
-    'စာသင်ခန်းလေ့ကျင့်မှုနှင့် ပြန်လည်သုံးသပ်ခြင်းအတွက် သင့်လျော်သော ကျပန်း သို့မဟုတ် စိတ်ကြိုက်ပြင်ဆင်ထားသော အပေါက်များကို ရွေးပါ။',
+  'canvas.ribbon.aiHero.learningSheet.line1': 'စာသင်ခန်းလေ့ကျင့်မှုနှင့် ပြန်လည်သုံးသပ်ခြင်းအတွက် သင့်လျော်သော ကျပန်း သို့မဟုတ် စိတ်ကြိုက်ပြင်ဆင်ထားသော အပေါက်များကို ရွေးပါ။',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'ဖောက်ထွက်ခြင်း။',
   'canvas.ribbon.aiHero.brainstorm.title': 'AI ဖောက်ထွက်ခြင်း။',
@@ -1856,8 +1697,7 @@ export default {
   'canvas.ribbon.aiHero.brainstorm.line2': '၎င်းကို စစ်ဆေးပြီး မြေပုံပေါ်တွင် အသုံးချပါ၊ သို့မဟုတ် ကင်းဗတ်သို့ ဆွဲချပါ။',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'ဒိုင်ယာလော့ပြောင်းပါ။',
   'canvas.ribbon.aiHero.oneSentence.title': 'စကားဝိုင်းပြုပြင်မွမ်းမံခြင်း။',
-  'canvas.ribbon.aiHero.oneSentence.line1':
-    'စာကြောင်းတစ်ကြောင်းတွင် အကြောင်းအရာ သို့မဟုတ် ပြုပြင်မွမ်းမံရန် တောင်းဆိုချက်ကို ဖော်ပြပါ။',
+  'canvas.ribbon.aiHero.oneSentence.line1': 'စာကြောင်းတစ်ကြောင်းတွင် အကြောင်းအရာ သို့မဟုတ် ပြုပြင်မွမ်းမံရန် တောင်းဆိုချက်ကို ဖော်ပြပါ။',
   'canvas.ribbon.aiHero.oneSentence.line2': 'မြေပုံများကို ဉာဏ်ဖြင့် ဖန်တီးပြီး ချိန်ညှိပါ။',
   'canvas.ribbon.aiHero.link.ribbon': 'ထည့်သွင်းပါ။',
   'canvas.ribbon.aiHero.link.title': 'လင့်ခ်ထည့်ပါ။',
@@ -1877,8 +1717,7 @@ export default {
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'ပူးပေါင်းဆောင်ရွက်မှု',
   'canvas.hero.collab.title': 'အွန်လိုင်းပူးပေါင်းဆောင်ရွက်မှု',
-  'canvas.hero.collab.line1':
-    'ပုံများကို အတူတကွမွမ်းမံရန် လုပ်ဖော်ကိုင်ဖက်များကို ဖိတ်ကြားရန် ကျောင်းအတွင်း သို့မဟုတ် ဖိတ်ကြားချက်ကုဒ် ပူးပေါင်းမှုကို ဖွင့်ပါ။',
+  'canvas.hero.collab.line1': 'ပုံများကို အတူတကွမွမ်းမံရန် လုပ်ဖော်ကိုင်ဖက်များကို ဖိတ်ကြားရန် ကျောင်းအတွင်း သို့မဟုတ် ဖိတ်ကြားချက်ကုဒ် ပူးပေါင်းမှုကို ဖွင့်ပါ။',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'တင်ပို့ခြင်း။',
   'canvas.hero.worksheet.title': 'Export as DOC/PDF',
@@ -1897,8 +1736,7 @@ export default {
   'canvas.voiceCommandGuide.example.update_center': '"သက်မွေးဝမ်းကျောင်းပညာရေးသို့ ဆောင်ပုဒ်ပြောင်းရန်"',
   'canvas.voiceCommandGuide.example.delete_node': '"တရုတ်ဌာနခွဲကိုဖျက်"',
   'canvas.voiceCommandGuide.example.explain_node': '"တရုတ်ကိုရှင်းပြ"',
-  'canvas.voiceCommandGuide.example.start_inline_recommendations':
-    '"ဤ node အတွက် အသင်းအဖွဲ့ အကြံပြုချက်တစ်ခု ပြုလုပ်ပါ။"',
+  'canvas.voiceCommandGuide.example.start_inline_recommendations': '"ဤ node အတွက် အသင်းအဖွဲ့ အကြံပြုချက်တစ်ခု ပြုလုပ်ပါ။"',
   'canvas.gestureGuide.dragNode': 'မိုဘိုင်း node',
   'canvas.gestureGuide.dragNodeHint': 'လက်ချောင်းတစ်ချောင်းကို ဆွဲလိုက်ပါ။',
   'canvas.gestureGuide.slashDeleteHint': 'လက်တစ်ချောင်း သို့မဟုတ် ဘယ်ကလစ်ဖြင့် အပေါ်မှအောက်ခြေသို့ ပွတ်ဆွဲပါ။',

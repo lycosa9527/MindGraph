@@ -9,11 +9,9 @@ export default {
   'training.searchOrg': 'Søk etter skoler',
   'training.teacherTotal': '{n} lærere',
   'training.onlineNow': 'For øyeblikket tilkoblet {n}',
-  'training.confirmStart':
-    'I begynnelsen vil lokalet bli ryddet og antall nettlærere vil bli kontrollert. Etter at klasserommet er klart, klikk på kurset for å ta med alle nettlærere inn i denne klassen. En skole kan bare ha én treningsøkt om gangen.',
+  'training.confirmStart': 'I begynnelsen vil lokalet bli ryddet og antall nettlærere vil bli kontrollert. Etter at klasserommet er klart, klikk på kurset for å ta med alle nettlærere inn i denne klassen. En skole kan bare ha én treningsøkt om gangen.',
   'training.moduleReady': 'Klasserommet er klart, klikk på kurset for å starte undervisningen.',
-  'training.startFirst':
-    'Vennligst klikk "Start" først og velg deretter et kurs etter at klasserommet er klart.',
+  'training.startFirst': 'Vennligst klikk "Start" først og velg deretter et kurs etter at klasserommet er klart.',
   'training.start': 'start',
   'training.stop': 'stoppe',
   'training.free': 'gratis',
@@ -98,38 +96,28 @@ export default {
   'training.builder.empty': 'Det er ikke noe kurs ennå, lag et nytt først.',
   'training.builder.info': 'Kursinformasjon',
   'training.builder.menuLabel': 'Brukermeny',
-  'training.builder.menuLabelHint':
-    'Etter å ha fylt den ut, vil den vises i brukeravatarmenyen. Klikk for å starte denne leksjonen. La stå tomt for ikke å vises.',
+  'training.builder.menuLabelHint': 'Etter å ha fylt den ut, vil den vises i brukeravatarmenyen. Klikk for å starte denne leksjonen. La stå tomt for ikke å vises.',
   'training.builder.menuLabelPlaceholder': 'For eksempel: Oktober oppdatering introduksjon',
   'training.builder.menuLabelTooLong': 'Menynavn kan være opptil 40 tegn lange.',
-  'training.builder.menuLabelLimit':
-    'Brukermenyen er full, slett først et element og legg det så til.',
+  'training.builder.menuLabelLimit': 'Brukermenyen er full, slett først et element og legg det så til.',
   'training.october.menu': 'oktober oppdatering',
   'training.october.ribbon': 'oktober',
   'training.october.title': 'oktober oppdatering',
-  'training.october.lead':
-    'Endringer i Canvas, kontoer, læringsrom og skolebasert opplæring fra august til nå.',
+  'training.october.lead': 'Endringer i Canvas, kontoer, læringsrom og skolebasert opplæring fra august til nå.',
   'training.october.canvas': 'Lerret og tankekart',
-  'training.october.canvasBody':
-    'Unik Canvas|Åtte typer tankekart og konseptkart deler samme sett med faner. \nNodeform | avrundede hjørner, rektangel, ellipse eller understreking, fargetilpasningen følger regnbuetemaet, og ensfargetemaet dekker hele bildet. \nTospråklig | Generate skriver ut hovedspråket og legger til en mindre linje for andrespråket. \nDobbel boble | Behold minst ett par likheter og forskjeller. \nFortsett å legge til | Trykk Enter for å legge til neste nivå langs den valgte noden. \nKontur og bevegelser | Hierarkiske konturer og gestbeskrivelser kan også slås på på disse figurene.',
+  'training.october.canvasBody': 'Unik Canvas|Åtte typer tankekart og konseptkart deler samme sett med faner. \nNodeform | avrundede hjørner, rektangel, ellipse eller understreking, fargetilpasningen følger regnbuetemaet, og ensfargetemaet dekker hele bildet. \nTospråklig | Generate skriver ut hovedspråket og legger til en mindre linje for andrespråket. \nDobbel boble | Behold minst ett par likheter og forskjeller. \nFortsett å legge til | Trykk Enter for å legge til neste nivå langs den valgte noden. \nKontur og bevegelser | Hierarkiske konturer og gestbeskrivelser kan også slås på på disse figurene.',
   'training.october.explain': 'Forklaring og uthuling',
-  'training.october.explainBody':
-    'Følg diagrammet | en sirkel, en søyle, en kontrasterende side, en årsak og virkning, eller et par broer. \nHow to say node|Si om det er en assosiasjon, attributt, kategori, trinn eller bro. \nKnockout|Klikk for å la stå tomt, dobbeltklikk for å redigere.',
+  'training.october.explainBody': 'Følg diagrammet | en sirkel, en søyle, en kontrasterende side, en årsak og virkning, eller et par broer. \nHow to say node|Si om det er en assosiasjon, attributt, kategori, trinn eller bro. \nKnockout|Klikk for å la stå tomt, dobbeltklikk for å redigere.',
   'training.october.account': 'Konto',
-  'training.october.accountBody':
-    'Et innstillingsvindu | Konto, sikkerhet, språk og plug-in settes sammen, og språket trer i kraft umiddelbart. \nAvatar | Kutt i en sirkel og lagret i skyen. \nHold deg pålogget | Du trenger ikke å logge på igjen i samme nettleser mens påloggingen fortsatt er gyldig. \nBlir presset offline | Den enheten kan ikke komme tilbake ved å oppdatere seg selv. \nSkolens navn | Vises under navnet i sidefeltet.',
+  'training.october.accountBody': 'Et innstillingsvindu | Konto, sikkerhet, språk og plug-in settes sammen, og språket trer i kraft umiddelbart. \nAvatar | Kutt i en sirkel og lagret i skyen. \nHold deg pålogget | Du trenger ikke å logge på igjen i samme nettleser mens påloggingen fortsatt er gyldig. \nBlir presset offline | Den enheten kan ikke komme tilbake ved å oppdatere seg selv. \nSkolens navn | Vises under navnet i sidefeltet.',
   'training.october.learning': 'læringsrom',
-  'training.october.learningBody':
-    'Jobbbilder | Lagret i skyen. Åpne et kort og du kan velge, panorere og zoome. \nOpprinnelig passord | vises kun hvis eleven ikke har endret det, og gis kun til klasselæreren eller superadministratoren. Etter å ha gjort endringer, slett den klare teksten. \nForleng fristen|Lærere kan forlenge fristen for kun én student.\nFyll ut et bilde | Kort med manglende bilder kan fylles ut med ett.',
+  'training.october.learningBody': 'Jobbbilder | Lagret i skyen. Åpne et kort og du kan velge, panorere og zoome. \nOpprinnelig passord | vises kun hvis eleven ikke har endret det, og gis kun til klasselæreren eller superadministratoren. Etter å ha gjort endringer, slett den klare teksten. \nForleng fristen|Lærere kan forlenge fristen for kun én student.\nFyll ut et bilde | Kort med manglende bilder kan fylles ut med ett.',
   'training.october.course': 'skolebasert opplæring',
-  'training.october.courseBody':
-    'Side for side | Fortelling, musikk, video, låste menyer eller popup-vinduer og maskoter. \nGå til brukermenyen | fyll inn kursnavnet og klikk for å starte denne leksjonen. \nTrekk til samme side|I løpet av timen kan lærere bli trukket til siden de ser på.',
+  'training.october.courseBody': 'Side for side | Fortelling, musikk, video, låste menyer eller popup-vinduer og maskoter. \nGå til brukermenyen | fyll inn kursnavnet og klikk for å starte denne leksjonen. \nTrekk til samme side|I løpet av timen kan lærere bli trukket til siden de ser på.',
   'training.october.talk': 'MindMate og Study Club',
-  'training.october.talkBody':
-    'Seminaret er offline | Hold kontakten til verten slutter. \nOrganiser samtaler | Du kan feste, gi nytt navn, slette og se hvem som har lest talen din. \nLagre i galleriet | Bilder i seminaret kan lagres i galleriet og deretter åpnes. \nPrivat meldingssignatur | Private meldinger fra studieklubben vil inneholde den andre partens navn.',
+  'training.october.talkBody': 'Seminaret er offline | Hold kontakten til verten slutter. \nOrganiser samtaler | Du kan feste, gi nytt navn, slette og se hvem som har lest talen din. \nLagre i galleriet | Bilder i seminaret kan lagres i galleriet og deretter åpnes. \nPrivat meldingssignatur | Private meldinger fra studieklubben vil inneholde den andre partens navn.',
   'training.october.school': 'skoleversjon',
-  'training.october.schoolBody':
-    'Hver versjon | Prøveversjon, Basic, Standard og Professional inkluderer alle online samarbeid, demoer, nettleserplugin-moduler og APIer. \nForskjeller i versjon|Antall seter og hvor mange bilder som kan lagres.',
+  'training.october.schoolBody': 'Hver versjon | Prøveversjon, Basic, Standard og Professional inkluderer alle online samarbeid, demoer, nettleserplugin-moduler og APIer. \nForskjeller i versjon|Antall seter og hvor mange bilder som kan lagres.',
   'training.builder.groupInteract': 'interaktiv',
   'training.builder.interactDrag': 'Dra og slipp komposisjon',
   'training.builder.interactDragHint': 'Mark blanks, then drag the words in from the right',
@@ -224,12 +212,9 @@ export default {
   'training.builder.propsImageHint': 'Double-click the picture to crop it',
   'training.builder.animNode': 'Node',
   'training.builder.animDiagram': 'Whole diagram',
-  'training.builder.animDiagramHint':
-    'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
-  'training.builder.animDiagramTreeHint':
-    'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
-  'training.builder.animDiagramFitHint':
-    'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
+  'training.builder.animDiagramHint': 'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
+  'training.builder.animDiagramTreeHint': 'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
+  'training.builder.animDiagramFitHint': 'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
   'training.builder.animPickNode': 'Click a node in the diagram to give it an animation.',
   'training.builder.animAdd': 'Add to animation',
   'training.builder.animChrome': 'Button',
@@ -302,8 +287,7 @@ export default {
   'training.builder.subtitleSample': 'Subtitles appear here',
   'training.builder.voiceSync': 'Voiceover sync',
   'training.builder.voiceSyncShort': 'Sync',
-  'training.builder.voiceSyncHint':
-    'Set up the animations first, then match them in that order to the voiceover',
+  'training.builder.voiceSyncHint': 'Set up the animations first, then match them in that order to the voiceover',
   'training.builder.voiceSyncPlay': 'Play',
   'training.builder.voiceSyncNoLine': 'Write the slide voiceover on the media tab first',
   'training.builder.voiceSyncNoAnim': 'Add entrances in the animation pane first',
@@ -322,15 +306,11 @@ export default {
   'training.builder.diagramNone': 'No diagram',
   'training.builder.pullUsers': 'Trekk alle lærere til denne siden',
   'training.builder.mandatory': 'makt',
-  'training.builder.mandatoryHint':
-    'Uferdige brukere må fullføre denne leksjonen først. Etter ferdigstillelse vil det registreres på kontoen, og det vises ikke igjen hvis du går inn på nytt. Hver leksjon registreres separat.',
-  'training.builder.mandatoryConfirm':
-    'Den trer i kraft umiddelbart etter lagring. Alle påloggede brukere som ikke har fullført denne leksjonen vil bli tatt gjennom den og vil ikke vises igjen etter fullført.',
+  'training.builder.mandatoryHint': 'Uferdige brukere må fullføre denne leksjonen først. Etter ferdigstillelse vil det registreres på kontoen, og det vises ikke igjen hvis du går inn på nytt. Hver leksjon registreres separat.',
+  'training.builder.mandatoryConfirm': 'Den trer i kraft umiddelbart etter lagring. Alle påloggede brukere som ikke har fullført denne leksjonen vil bli tatt gjennom den og vil ikke vises igjen etter fullført.',
   'training.builder.alwaysPlay': 'Demo',
-  'training.builder.alwaysPlayHint':
-    'Hver gang jeg går inn, går jeg gjennom det igjen, og jeg stopper ikke når jeg er ferdig. Oppdater siden og prøv igjen.',
-  'training.builder.alwaysPlayConfirm':
-    'Den trer i kraft umiddelbart etter lagring. Alle påloggede brukere vil ta denne leksjonen på nytt hver gang de logger på, og den vil ikke stoppe etter fullføring. Etter å ha slått den av, vil de som har fullført den ikke lenger vises.',
+  'training.builder.alwaysPlayHint': 'Hver gang jeg går inn, går jeg gjennom det igjen, og jeg stopper ikke når jeg er ferdig. Oppdater siden og prøv igjen.',
+  'training.builder.alwaysPlayConfirm': 'Den trer i kraft umiddelbart etter lagring. Alle påloggede brukere vil ta denne leksjonen på nytt hver gang de logger på, og den vil ikke stoppe etter fullføring. Etter å ha slått den av, vil de som har fullført den ikke lenger vises.',
   'training.builder.vodLibrary': 'Online videobibliotek',
   'training.builder.vodFolder': 'mappe',
   'training.builder.vodVideo': 'video',
@@ -345,19 +325,15 @@ export default {
   'training.builder.mascot': 'maskot',
   'training.builder.mascotRemove': 'Fjern maskot',
   'training.builder.mascotAi': 'AI mascot',
-  'training.builder.mascotAiHint':
-    'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
+  'training.builder.mascotAiHint': 'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
   'training.builder.mascotAiScript': 'Action script',
-  'training.builder.mascotAiPlaceholder':
-    'For example: hold a coffee, turn slowly, then nod, pleased with itself',
+  'training.builder.mascotAiPlaceholder': 'For example: hold a coffee, turn slowly, then nod, pleased with itself',
   'training.builder.mascotAiGenerate': 'Shoot',
   'training.builder.mascotAiAgain': 'Shoot again',
-  'training.builder.mascotAiWorking':
-    'On the green screen now. It will hop onto this slide when the take is ready.',
+  'training.builder.mascotAiWorking': 'On the green screen now. It will hop onto this slide when the take is ready.',
   'training.builder.mascotAiFailed': 'That take did not come out',
   'training.builder.mascotAiNeedSave': 'Save the course before this one goes on stage',
-  'training.builder.mascotAiMove':
-    'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
+  'training.builder.mascotAiMove': 'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
   'training.builder.mascotAiBlack': 'Black cat',
   'training.builder.mascotAiBlackLine': 'Unhurried engineer',
   'training.builder.mascotAiWhite': 'White cat',
@@ -397,8 +373,7 @@ export default {
   'training.builder.modal': 'Popup-vindu',
   'training.builder.modalNone': 'Ingen popup-vinduer',
   'training.builder.notes': 'Forelesningsnotater',
-  'training.builder.notesHint':
-    'Forelesningsnotater skrevet til denne siden er kun synlige for foreleseren.',
+  'training.builder.notesHint': 'Forelesningsnotater skrevet til denne siden er kun synlige for foreleseren.',
   'training.builder.topicChoices': 'Temaalternativer',
   'training.builder.hideSlide': 'Hide slide',
   'training.builder.showSlide': 'Show slide',
@@ -446,8 +421,7 @@ export default {
   'training.builder.distributeVertical': 'Distribute vertically',
   'training.builder.find': 'Find',
   'training.builder.findReplace': 'Find and replace',
-  'training.builder.findReplaceHint':
-    'Searches text boxes, tables, notes and glasses lines on every slide',
+  'training.builder.findReplaceHint': 'Searches text boxes, tables, notes and glasses lines on every slide',
   'training.builder.findLabel': 'Find',
   'training.builder.replaceLabel': 'Replace with',
   'training.builder.findMatchCase': 'Match case',
@@ -467,27 +441,21 @@ export default {
   'training.builder.exportPdf': 'PDF handout',
   'training.builder.exportPptx': 'PowerPoint deck',
   'training.builder.exportScorm': 'SCORM 1.2 package',
-  'training.builder.exportScormNote':
-    'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
+  'training.builder.exportScormNote': 'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
   'training.courseDraftBadge': 'Not published',
-  'training.courseNotPublished':
-    'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
+  'training.courseNotPublished': 'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
   'training.builder.publish': 'Publish',
   'training.builder.publishing': 'Publishing…',
   'training.builder.published': 'Published',
-  'training.builder.publishDraftHint':
-    'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
-  'training.builder.publishChangesHint':
-    'You have unpublished changes. Classes still play the last published version until you publish again.',
+  'training.builder.publishDraftHint': 'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
+  'training.builder.publishChangesHint': 'You have unpublished changes. Classes still play the last published version until you publish again.',
   'training.builder.publishedHint': 'Classes play this version.',
   'training.builder.publishDone': 'Published. Classes now play this version.',
   'training.builder.publishFailed': 'Publish failed. Please try again.',
   'training.builder.slideshowEnd': 'End of slide show, click to exit.',
-  'training.builder.saveConflict':
-    'This course was changed in another window. Reload the page to keep editing.',
+  'training.builder.saveConflict': 'This course was changed in another window. Reload the page to keep editing.',
   'training.builder.scormNeedsPublish': 'Publish the course before exporting a SCORM package.',
-  'training.builder.exportScormPublishedNote':
-    'The package uses the published version. Unpublished changes are not included.',
+  'training.builder.exportScormPublishedNote': 'The package uses the published version. Unpublished changes are not included.',
   'training.builder.exportIncludeHidden': 'Include hidden slides',
   'training.builder.exportIncludeNotes': 'Include speaker notes',
   'training.builder.exportPptxNote': 'Each slide is a picture; edit text in MindGraph',
@@ -560,10 +528,8 @@ export default {
   'training.builder.slotCaption': 'Click to add caption',
   'training.builder.topicSingle': 'tema',
   'training.builder.topicRemove': 'slette',
-  'training.builder.topicDualHint':
-    'Et dobbelt boblediagram krever to objekter. Lærere kan klikke på den i løpet av timen, og den vil bli generert umiddelbart.',
-  'training.builder.topicSingleHint':
-    'Velg ett tema for hvert alternativ. Lærere kan klikke på den i løpet av timen, og den vil bli generert umiddelbart.',
+  'training.builder.topicDualHint': 'Et dobbelt boblediagram krever to objekter. Lærere kan klikke på den i løpet av timen, og den vil bli generert umiddelbart.',
+  'training.builder.topicSingleHint': 'Velg ett tema for hvert alternativ. Lærere kan klikke på den i løpet av timen, og den vil bli generert umiddelbart.',
   'training.builder.topicLabel': 'tema',
   'training.builder.topicEmpty': 'Det er ingen tilgjengelige temaer ennå',
   'training.course.actions': 'Kursdrift',
@@ -582,10 +548,8 @@ export default {
   'training.resume': 'fortsette',
   'training.end': 'Fullfør',
   'training.takeover': 'ta over',
-  'training.takeoverHint':
-    'Skolen har allerede løpende opplæring (moderator: {name}). En skole kan bare åpne én økt om gangen fordi alle nettlærere vil bli rekruttert. Du kan klikke på "Ta over" eller vente til spillet er over før du starter på nytt.',
-  'training.hostedElsewhere':
-    'Du er allerede vert for en økt på en annen skole, vennligst avslutt den først.',
+  'training.takeoverHint': 'Skolen har allerede løpende opplæring (moderator: {name}). En skole kan bare åpne én økt om gangen fordi alle nettlærere vil bli rekruttert. Du kan klikke på "Ta over" eller vente til spillet er over før du starter på nytt.',
+  'training.hostedElsewhere': 'Du er allerede vert for en økt på en annen skole, vennligst avslutt den først.',
   'training.addOption': 'Legg til',
   'training.bannerLive': 'Instruktøren leder — {type}',
   'training.bannerPaused': 'Treningen er avbrutt',
@@ -595,19 +559,15 @@ export default {
   'training.noTeachersOnline': 'Ingen er online ennå',
   'training.rosterLoading': 'Laster inn …',
   'training.loadMore': 'laste mer',
-  'training.confirmMismatch':
-    'Antall lærere har endret seg, vennligst oppdater og bekreft på nytt.',
-  'training.confirmStop':
-    'Vil du avslutte denne treningen? Læreren blir værende på den gjeldende siden.',
+  'training.confirmMismatch': 'Antall lærere har endret seg, vennligst oppdater og bekreft på nytt.',
+  'training.confirmStop': 'Vil du avslutte denne treningen? Læreren blir værende på den gjeldende siden.',
   'training.startFailed': 'Kan ikke starte økten',
   'training.steerFailed': 'Kan ikke oppdatere klasserommet',
   'training.prevStep': 'Forrige trinn',
   'training.nextStep': 'Neste trinn',
   'training.remoteLive': 'Direktesending',
-  'training.remoteCardHint':
-    'Horisontal skjerm fjernkontroll: kontroll, online lærer, forelesningsnotater.',
-  'training.remoteWaiting':
-    'Start kurset på datamaskinen din først, og dette vil umiddelbart bli en fjernkontroll.',
+  'training.remoteCardHint': 'Horisontal skjerm fjernkontroll: kontroll, online lærer, forelesningsnotater.',
+  'training.remoteWaiting': 'Start kurset på datamaskinen din først, og dette vil umiddelbart bli en fjernkontroll.',
   'training.remoteForeign': '{name} er vert for denne opplæringen.',
   'training.remoteRotate': 'Snu telefonen sidelengs for å bruke fjernkontrollen.',
   'training.remoteNotesEmpty': 'Det er ingen forelesningsnotater på denne siden.',

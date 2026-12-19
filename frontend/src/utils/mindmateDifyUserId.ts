@@ -1,7 +1,6 @@
 /**
  * Dify `user` for MindMate — mirrors `utils.dify_mindmate_user_id` (Bayi SSO UUID in `phone`).
  */
-import type { AuthMode } from '@/types'
 
 function stripUuidWrappers(raw: string): string {
   let s = raw.trim()
@@ -28,12 +27,11 @@ function normalizeUuidLike(raw: string): string | null {
 }
 
 export function mindmateDifyUserIdFromSession(
-  authMode: AuthMode,
   mindgraphUserId: string,
   phone?: string | null,
   prefix?: string | null
 ): string {
-  if (authMode === 'bayi' && phone) {
+  if (phone) {
     const canonical = normalizeUuidLike(phone)
     if (canonical) {
       return canonical

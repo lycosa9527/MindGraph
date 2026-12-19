@@ -114,7 +114,8 @@ describe('rewriteMindmateTempImageUrls', () => {
   it('proxies an http deployment host as https', () => {
     const remote =
       'http://mg.mindspringedu.com/api/temp_images/dingtalk_deadbeef_1710000000.png?sig=x'
-    const secure = 'https://www.mindspringedu.com/api/temp_images/dingtalk_deadbeef_1710000000.png?sig=x'
+    const secure =
+      'https://www.mindspringedu.com/api/temp_images/dingtalk_deadbeef_1710000000.png?sig=x'
     const content = `![](${remote})`
     expect(rewriteMindmateTempImageUrls(content, 'localhost:41732')).toBe(
       `![](/api/proxy-image?url=${encodeURIComponent(secure)})`
@@ -126,6 +127,14 @@ describe('rewriteMindmateTempImageUrls', () => {
       '![](http://mindgraph.example.com/api/temp_images/dingtalk_deadbeef_1710000000.png?sig=x)'
     expect(rewriteMindmateTempImageUrls(content, 'mg.mindspringedu.com')).toBe(
       content.replace('http://', 'https://')
+    )
+  })
+
+  it('rewrites a www temp image onto the school page origin', () => {
+    const content =
+      '![](https://www.mindspringedu.com/api/temp_images/dingtalk_deadbeef_1710000000.png?sig=x)'
+    expect(rewriteMindmateTempImageUrls(content, 'yannan.mindspringedu.com')).toBe(
+      '![](/api/temp_images/dingtalk_deadbeef_1710000000.png?sig=x)'
     )
   })
 

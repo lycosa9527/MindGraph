@@ -33,10 +33,8 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'Հորիզոնական',
   'canvas.exportOptions.layoutPortrait': 'դիմանկար',
   'canvas.worksheetText.cancel': 'Չեղարկել',
-  'canvas.worksheetText.defaultInstruction':
-    'Ավելացրեք համապատասխան բովանդակություն դատարկ տարածքում՝ գծապատկերի ընդհանուր կառուցվածքը բարելավելու համար:',
-  'canvas.worksheetText.dragDiagramHint':
-    'Քաշեք՝ դիրքը կարգավորելու համար · Քաշեք անկյունները՝ մեծացնելու համար',
+  'canvas.worksheetText.defaultInstruction': 'Ավելացրեք համապատասխան բովանդակություն դատարկ տարածքում՝ գծապատկերի ընդհանուր կառուցվածքը բարելավելու համար:',
+  'canvas.worksheetText.dragDiagramHint': 'Քաշեք՝ դիրքը կարգավորելու համար · Քաշեք անկյունները՝ մեծացնելու համար',
   'canvas.worksheetText.alignGroup': 'Align diagram',
   'canvas.worksheetText.alignLeft': 'Align left',
   'canvas.worksheetText.alignRight': 'Align right',
@@ -44,10 +42,8 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Show a QR code at the bottom right of the sheet',
   'canvas.worksheetText.sheetQrFailed': 'Could not create the QR code. Please try again.',
   'canvas.worksheetText.classPersonal': 'Class set',
-  'canvas.worksheetText.classPersonalHint':
-    'Export one page per student, each with a numbered QR code',
-  'canvas.worksheetText.classPersonalFailed':
-    'Could not create the class sheets. Please try again.',
+  'canvas.worksheetText.classPersonalHint': 'Export one page per student, each with a numbered QR code',
+  'canvas.worksheetText.classPersonalFailed': 'Could not create the class sheets. Please try again.',
   'canvas.worksheetText.classPersonalEmpty': 'This class has no students',
   'canvas.worksheetText.classPersonalNone': 'There is no class to export',
   'canvas.worksheetText.centerDiagram': 'Center',
@@ -61,21 +57,17 @@ export default {
   'canvas.worksheetText.hide': 'թաքցնել',
   'canvas.worksheetText.instructionLabel': 'Նկարագրության տեքստ',
   'canvas.worksheetText.instructionPrefix': 'Պահանջել:',
-  'canvas.worksheetText.modalHint':
-    'PDF արտահանելը հարմար է տպագրության համար; փաստաթուղթը արտահանելիս կարող են խմբագրվել այնպիսի դաշտեր, ինչպիսիք են անունը, և պատկերակը մնում է նկար:',
-  'canvas.worksheetText.headerCaptureFailed':
-    'Ուսումնասիրության թերթիկի վերնագրի ստեղծումը ձախողվեց, և առանց վերնագրի PDF-ն արտահանվել է:',
+  'canvas.worksheetText.modalHint': 'PDF արտահանելը հարմար է տպագրության համար; փաստաթուղթը արտահանելիս կարող են խմբագրվել այնպիսի դաշտեր, ինչպիսիք են անունը, և պատկերակը մնում է նկար:',
+  'canvas.worksheetText.headerCaptureFailed': 'Ուսումնասիրության թերթիկի վերնագրի ստեղծումը ձախողվեց, և առանց վերնագրի PDF-ն արտահանվել է:',
   'canvas.worksheetText.modalTitle': 'Export as DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'Սովորեք միայնակ ռեժիմով',
   'canvas.worksheetText.learningSheetModeOn': 'միացնել',
   'canvas.worksheetText.learningSheetModeOff': 'փակում',
   'canvas.worksheetText.learningSheetPanelTitle': 'Ուսումնասիրեք մեկ վերնագիր',
-  'canvas.worksheetText.learningSheetPanelHint':
-    'Հետևյալ ընտրանքները հասանելի են միայն ուսումնական թերթիկի ռեժիմում և կհայտնվեն պատկերակի վերևում:',
+  'canvas.worksheetText.learningSheetPanelHint': 'Հետևյալ ընտրանքները հասանելի են միայն ուսումնական թերթիկի ռեժիմում և կհայտնվեն պատկերակի վերևում:',
   'canvas.worksheetText.exportSettings': 'Արտահանման ընտրանքներ',
   'canvas.worksheetText.previewDiagram': 'Նկարազարդում',
-  'canvas.worksheetText.previewEmpty':
-    'Դաշտը միացնելուց հետո կարող եք նախադիտել ուսումնական թերթի վերնագիրը:',
+  'canvas.worksheetText.previewEmpty': 'Դաշտը միացնելուց հետո կարող եք նախադիտել ուսումնական թերթի վերնագիրը:',
   'canvas.worksheetText.previewFailed': 'Հնարավոր չէ ստեղծել գրաֆիկական նախադիտում:',
   'canvas.worksheetText.previewLabel': 'Նախադիտում',
   'canvas.worksheetText.previewLoading': 'Պատկերակը նկարվում է…',
@@ -107,26 +99,17 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Stacked',
   'canvas.worksheetText.compareSourceCurrent': 'Current canvas',
   'canvas.worksheetText.compareSnapshotOption': 'Version {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint':
-    'You can pick the current canvas; model results and history versions appear when available.',
-  'canvas.worksheetText.compareCaptureFailed':
-    'Could not build the compare worksheet. Please try again.',
+  'canvas.worksheetText.compareSourcesHint': 'You can pick the current canvas; model results and history versions appear when available.',
+  'canvas.worksheetText.compareCaptureFailed': 'Could not build the compare worksheet. Please try again.',
   'canvas.worksheetText.compareNeedTwo': 'Choose a source for both the left and right diagrams.',
-  'canvas.import.invalidFile':
-    'Անվավեր գրաֆիկական ֆայլ, խնդրում ենք ընտրել MindGraph-ի կողմից արտահանված MG ֆայլը կամ CmapTools-ի CMAP ֆայլը, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
+  'canvas.import.invalidFile': 'Անվավեր գրաֆիկական ֆայլ, խնդրում ենք ընտրել MindGraph-ի կողմից արտահանված MG ֆայլը կամ CmapTools-ի CMAP ֆայլը, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.parseError': 'Հնարավոր չէ վերլուծել պատկերի ֆայլը, խնդրում ենք կրկին փորձել',
-  'canvas.import.cmapHeuristicSemantics':
-    'Այս CmapTools ֆայլը օգտագործում է տեքստային հաջորդականության ռեգրեսիա՝ կապի հարաբերությունները պարզելու համար: Խնդրում ենք ստուգել այն ըստ կտավի բնօրինակ պատկերի:',
-  'canvas.import.cmapConnectionFallback':
-    'Իմաստային հարաբերությունները վերականգնվում են IHMC գրաֆիկական կապերի հիման վրա, այլ ոչ թե առաջարկվող օբյեկտների:',
-  'canvas.import.cmapEmptyLayout':
-    'Հանգույցի կոորդինատները չեն վերականգնվել, և դասավորությունը նորից ավտոմատ կերպով ստեղծվել է:',
-  'canvas.import.cmapLayoutLabelCollision':
-    'Կրկնվող հայեցակարգային պիտակները կիսում են դասավորության խարիսխները, և որոշ ներմուծման դիրքեր կարող են սխալ լինել:',
-  'canvas.import.cmapLayoutFailed':
-    'Բացառություն է տեղի ունեցել դասավորության վերլուծության ժամանակ, և դրա փոխարեն կոորդինատները ավտոմատ կերպով ստեղծվել են:',
-  'canvas.reset.confirmBody':
-    'Վստա՞հ եք, որ ցանկանում եք վերակայել: Ընթացիկ ներկայացումը, հանգույցների գունապնակը և մնացած ամեն ինչ կկորչեն և չեն կարող վերականգնվել:',
+  'canvas.import.cmapHeuristicSemantics': 'Այս CmapTools ֆայլը օգտագործում է տեքստային հաջորդականության ռեգրեսիա՝ կապի հարաբերությունները պարզելու համար: Խնդրում ենք ստուգել այն ըստ կտավի բնօրինակ պատկերի:',
+  'canvas.import.cmapConnectionFallback': 'Իմաստային հարաբերությունները վերականգնվում են IHMC գրաֆիկական կապերի հիման վրա, այլ ոչ թե առաջարկվող օբյեկտների:',
+  'canvas.import.cmapEmptyLayout': 'Հանգույցի կոորդինատները չեն վերականգնվել, և դասավորությունը նորից ավտոմատ կերպով ստեղծվել է:',
+  'canvas.import.cmapLayoutLabelCollision': 'Կրկնվող հայեցակարգային պիտակները կիսում են դասավորության խարիսխները, և որոշ ներմուծման դիրքեր կարող են սխալ լինել:',
+  'canvas.import.cmapLayoutFailed': 'Բացառություն է տեղի ունեցել դասավորության վերլուծության ժամանակ, և դրա փոխարեն կոորդինատները ավտոմատ կերպով ստեղծվել են:',
+  'canvas.reset.confirmBody': 'Վստա՞հ եք, որ ցանկանում եք վերակայել: Ընթացիկ ներկայացումը, հանգույցների գունապնակը և մնացած ամեն ինչ կկորչեն և չեն կարող վերականգնվել:',
   'canvas.reset.confirmButton': 'վերակայել',
   'canvas.reset.confirmTitle': 'Վերականգնել լռելյայն ձևանմուշին',
   'canvas.reset.warnSelectType': 'Հնարավոր չէ վերակայել. խնդրում ենք նախ ընտրեք պատկերակի տեսակը',
@@ -134,22 +117,17 @@ export default {
   'canvas.shortcutGuide.shortLabel': 'դյուրանցման ստեղն',
   'canvas.shortcutGuide.collapse': 'Ծալել դյուրանցման ուղեցույցը',
   'canvas.shortcutGuide.addChild': 'Ավելացնել երեխայի հանգույց',
-  'canvas.shortcutGuide.addChildDesc':
-    'Արագ ավելացրեք մանկական հանգույցներ ներկայումս ընտրված հանգույցին:',
+  'canvas.shortcutGuide.addChildDesc': 'Արագ ավելացրեք մանկական հանգույցներ ներկայումս ընտրված հանգույցին:',
   'canvas.shortcutGuide.addSibling': 'Ավելացնել եղբայրական հանգույց',
-  'canvas.shortcutGuide.addSiblingDesc':
-    'Արագ տեղադրեք եղբայրական հանգույցներ ներկայումս ընտրված հանգույցի համար:',
+  'canvas.shortcutGuide.addSiblingDesc': 'Արագ տեղադրեք եղբայրական հանգույցներ ներկայումս ընտրված հանգույցի համար:',
   'canvas.shortcutGuide.editText': 'Խմբագրել տեքստը',
-  'canvas.shortcutGuide.editTextDesc':
-    'Անմիջապես զանգահարեք ներածման տուփը՝ տեքստը փոփոխելու համար, սեղմեք Enter կամ կորցրեք ֆոկուսը՝ ավտոմատ կերպով պահելու և նոր չափը ակնթարթորեն հաշվարկելու համար:',
+  'canvas.shortcutGuide.editTextDesc': 'Անմիջապես զանգահարեք ներածման տուփը՝ տեքստը փոփոխելու համար, սեղմեք Enter կամ կորցրեք ֆոկուսը՝ ավտոմատ կերպով պահելու և նոր չափը ակնթարթորեն հաշվարկելու համար:',
   'canvas.shortcutGuide.doubleClick': 'Կրկնակի սեղմեք՝ տեքստը փոփոխելու համար',
   'canvas.shortcutGuide.deleteNode': 'Ջնջել հանգույցը',
-  'canvas.shortcutGuide.deleteNodeDesc':
-    'Արագ հեռացրեք ընտրված հանգույցը և դրա ենթաճյուղերը (արմատային հանգույցը պաշտպանված է պատահական ջնջումից):',
+  'canvas.shortcutGuide.deleteNodeDesc': 'Արագ հեռացրեք ընտրված հանգույցը և դրա ենթաճյուղերը (արմատային հանգույցը պաշտպանված է պատահական ջնջումից):',
   'canvas.shortcutGuide.arrowNav': 'Սլաքների ստեղնաշարի նավարկություն',
   'canvas.shortcutGuide.selectNav': 'Ընտրեք նավիգացիա',
-  'canvas.shortcutGuide.arrowNavDesc':
-    'Արդյունաբերության առաջատար Էվկլիդյան երկրաչափության հաշվարկման շարժիչը: Անկախ շարադրման ռեժիմից՝ սլաքների ստեղները ինքնաբերաբար ցատկելու են և կընտրեն ամենամոտ լավագույն հանգույցը՝ հիմնվելով կտավի վրա գտնվող հանգույցի իրական ֆիզիկական երկչափ կոորդինատների վրա՝ բերելով անխափան մաքոքային զգացողություն, ինչպիսին է աշխատասեղանի վրա բնիկ ծրագրային ապահովման գործարկումը:',
+  'canvas.shortcutGuide.arrowNavDesc': 'Արդյունաբերության առաջատար Էվկլիդյան երկրաչափության հաշվարկման շարժիչը: Անկախ շարադրման ռեժիմից՝ սլաքների ստեղները ինքնաբերաբար ցատկելու են և կընտրեն ամենամոտ լավագույն հանգույցը՝ հիմնվելով կտավի վրա գտնվող հանգույցի իրական ֆիզիկական երկչափ կոորդինատների վրա՝ բերելով անխափան մաքոքային զգացողություն, ինչպիսին է աշխատասեղանի վրա բնիկ ծրագրային ապահովման գործարկումը:',
   'canvas.shortcutGuide.cancel': 'Անջատեք/Խմբագրել',
   'canvas.shortcutGuide.cancelDesc': 'Անջատեք կամ խմբագրեք մեկ սեղմումով:',
   'canvas.shortcutGuide.undo': 'Հետարկել փոփոխությունները',
@@ -159,8 +137,7 @@ export default {
   'canvas.shortcutGuide.learningSheetAnswers': 'Ցույց տալ/թաքցնել հղման պատասխանները',
   'canvas.shortcutGuide.recalcLayout': 'Վերահաշվարկեք դասավորությունը',
   'canvas.shortcutGuide.multiSelect': 'Հանգույցի բազմակի ընտրություն',
-  'canvas.shortcutGuide.multiSelectDesc':
-    'Սեղմեք Ctrl-ը և քաշեք՝ մի քանի հանգույցներ ընտրելու համար:',
+  'canvas.shortcutGuide.multiSelectDesc': 'Սեղմեք Ctrl-ը և քաշեք՝ մի քանի հանգույցներ ընտրելու համար:',
   'canvas.shortcutGuide.multiSelectHint': 'Ctrl քաշել',
   'canvas.shortcutGuide.multiSelectHintLaptop': 'Drag to select',
   'canvas.shortcutGuide.canvasPan': 'Կտավ քաշել',
@@ -208,23 +185,62 @@ export default {
   'canvas.toolbar.addSiblingNode': 'հասակակից հանգույց',
   'canvas.toolbar.cannotAddSibling': 'Հնարավոր չէ ավելացնել եղբայրական հանգույց',
   'canvas.toolbar.export': 'Արտահանում',
+  'canvas.share.button': 'Share',
+  'canvas.share.ribbon': 'Collaborate',
+  'canvas.share.linkPermission': 'Link permission',
+  'canvas.share.copyLink': 'Copy link',
+  'canvas.share.copied': 'Link copied',
+  'canvas.share.copyFailed': 'Could not copy the link',
+  'canvas.share.qr': 'QR code',
+  'canvas.share.email': 'Email',
+  'canvas.share.emailTo': 'Recipient email',
+  'canvas.share.emailPlaceholder': 'Enter their email',
+  'canvas.share.emailSend': 'Send email',
+  'canvas.share.emailSent': 'Email sent',
+  'canvas.share.emailFailed': 'Could not send the email',
+  'canvas.share.emailInvalid': 'Enter a valid email',
+  'canvas.share.emailNotConfigured': 'Email is not configured',
+  'canvas.share.emailSelf': 'You cannot email the share link to yourself',
+  'canvas.share.emailRateLimited': 'Too many emails. Try again shortly',
+  'canvas.share.owner': 'Diagram owner',
+  'canvas.share.canEdit': 'Can edit',
+  'canvas.share.canView': 'Can view',
+  'canvas.share.search': 'Search colleagues',
+  'canvas.share.send': 'Send',
+  'canvas.share.sent': 'Sent',
+  'canvas.share.loadFailed': 'Could not open the share panel',
+  'canvas.share.saveFailed': 'Could not save share settings',
+  'canvas.share.needSave': 'Save this diagram first',
+  'canvas.share.needLogin': 'Sign in to share',
+  'canvas.share.ownerOnly': 'Only the owner can manage sharing',
+  'canvas.share.offline': 'Sharing is unavailable offline',
+  'canvas.share.opening': 'Opening the shared diagram…',
+  'canvas.share.openForbidden': 'This link is limited to specified people',
+  'canvas.share.openMissing': 'This share link is invalid or expired',
+  'canvas.share.loading': 'Loading share settings',
+  'canvas.share.scanHint': 'Scan to open this link',
+  'canvas.share.emptyCandidates': 'No colleagues to add',
+  'canvas.share.remove': 'Remove',
+  'canvas.share.removed': 'Removed',
+  'canvas.share.collabToggle': 'View or edit with others',
+  'canvas.share.audience.org': 'People in this school',
+  'canvas.share.audience.anyone': 'Anyone with the link',
+  'canvas.share.managePeople': 'Manage collaborators',
+  'canvas.share.sendFile': 'Send file',
+  'canvas.share.sendFileDocx': '(.docx)',
+  'canvas.share.sendFileMg': '(.mg)',
   'canvas.toolbar.import': 'ներմուծում',
   'canvas.toolbar.importMg': 'Import diagram file',
   'canvas.toolbar.importHanddrawn': 'Image / hand-drawn',
   'canvas.toolbar.importHanddrawnInvalidType': 'Please choose a JPG, PNG, or WebP image.',
   'canvas.toolbar.importHanddrawnTooLarge': 'Image is too large. Maximum size is 10MB.',
   'canvas.toolbar.importHanddrawnProgress': 'Recognizing hand-drawn map…',
-  'canvas.toolbar.importHanddrawnSuccess':
-    'Hand-drawn map recognized and rebuilt as an editable mind map',
-  'canvas.toolbar.importHanddrawnNotDetected':
-    'No hand-drawn mind map detected. Try a clearer structural photo.',
-  'canvas.toolbar.importHanddrawnFailed':
-    'Could not recognize the hand-drawn map. Please try again.',
-  'canvas.toolbar.importHanddrawnApiUnauthorized':
-    'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
+  'canvas.toolbar.importHanddrawnSuccess': 'Hand-drawn map recognized and rebuilt as an editable mind map',
+  'canvas.toolbar.importHanddrawnNotDetected': 'No hand-drawn mind map detected. Try a clearer structural photo.',
+  'canvas.toolbar.importHanddrawnFailed': 'Could not recognize the hand-drawn map. Please try again.',
+  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
   'canvas.toolbar.importHanddrawnManualTitle': 'Ձեռնարկի հաստատում',
-  'canvas.toolbar.importHanddrawnManualHint':
-    'Հաստատեք ճանաչված պատկերակի տեսակը և հանգույցի տեքստը, այնուհետև ներմուծեք այն կտավ:',
+  'canvas.toolbar.importHanddrawnManualHint': 'Հաստատեք ճանաչված պատկերակի տեսակը և հանգույցի տեքստը, այնուհետև ներմուծեք այն կտավ:',
   'canvas.toolbar.importHanddrawnManualType': 'Նկարազարդման տեսակը',
   'canvas.toolbar.importHanddrawnManualImport': 'Ներմուծել կտավ',
   'canvas.toolbar.importHanddrawnManualCancel': 'Չեղարկել',
@@ -244,8 +260,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'պատճառ',
   'canvas.toolbar.importHanddrawnFieldEffects': 'արդյունք',
   'canvas.toolbar.importHanddrawnFieldOutline': 'մասնաճյուղ',
-  'canvas.toolbar.importHanddrawnOutlineHint':
-    'Յուրաքանչյուր տողում կա մեկ հանգույց, և տողի առաջին երկու բացատները ներկայացնում են հաջորդ մակարդակը:',
+  'canvas.toolbar.importHanddrawnOutlineHint': 'Յուրաքանչյուր տողում կա մեկ հանգույց, և տողի առաջին երկու բացատները ներկայացնում են հաջորդ մակարդակը:',
   'canvas.toolbar.importHanddrawnFieldStep': 'քայլ',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'ենթակետ',
   'canvas.toolbar.importHanddrawnAddStep': 'Ավելացրեք քայլեր',
@@ -254,8 +269,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'անալոգիա զույգ',
   'canvas.toolbar.importHanddrawnPairsHint': 'Յուրաքանչյուր տող գրված է «ձախ | աջ»:',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'հարաբերություն',
-  'canvas.toolbar.importHanddrawnRelationshipsHint':
-    'Յուրաքանչյուր տող գրված է որպես «մեկնարկային | հարաբերություն | վերջնակետ»:',
+  'canvas.toolbar.importHanddrawnRelationshipsHint': 'Յուրաքանչյուր տող գրված է որպես «մեկնարկային | հարաբերություն | վերջնակետ»:',
   'canvas.toolbar.importSuccess': 'Պատկերակը հաջողությամբ ներմուծվեց',
   'canvas.toolbar.flowStructureApplied': 'Structure mode updated',
   'canvas.toolbar.flowStructureVertical': 'Vertical layout',
@@ -291,20 +305,15 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'Մանուշակագույն',
   'canvas.toolbar.mindMapThemeRainbow': 'ծիածանի ճյուղ',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'դասական',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
-    'Ուղղանկյուն կենտրոն · Կլորացված անկյուն մակարդակ 1 · Ընդգծեք մակարդակ 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'Ուղղանկյուն կենտրոն · Կլորացված անկյուն մակարդակ 1 · Ընդգծեք մակարդակ 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'ճիշտ անկյուն',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
-    'Ուղղանկյուն կենտրոն · Ուղղանկյուն Մակարդակ 1 · Ուղղանկյուն Մակարդակ 2',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Ուղղանկյուն կենտրոն · Ուղղանկյուն Մակարդակ 1 · Ուղղանկյուն Մակարդակ 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'պղպջակ',
-  'canvas.toolbar.mindMapDiagramStyleBubbleDesc':
-    'Պղպջակների կենտրոն · Պղպջակների մակարդակ 1 · Ընդգծեք մակարդակ 2',
+  'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Պղպջակների կենտրոն · Պղպջակների մակարդակ 1 · Ընդգծեք մակարդակ 2',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'Ընդգծի՛ր',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
-    'Ուղղանկյուն կենտրոն · Ընդգծիր մակարդակ 1 · Ընդգծիր մակարդակ 2',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'Ուղղանկյուն կենտրոն · Ընդգծիր մակարդակ 1 · Ընդգծիր մակարդակ 2',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'Փափուկ կլորացված անկյուններ',
-  'canvas.toolbar.mindMapDiagramStyleSoftDesc':
-    'Ֆիլետի կենտրոն · Էլիպսի մակարդակ 1 · Ընդգծիր մակարդակ 3',
+  'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'Ֆիլետի կենտրոն · Էլիպսի մակարդակ 1 · Ընդգծիր մակարդակ 3',
   'canvas.toolbar.mindMapThemeMorandi': 'Նրբագեղ Morandi',
   'canvas.toolbar.mindMapThemeNordicBlue': 'Դասական սկանդինավյան կապույտ',
   'canvas.toolbar.mindMapThemeObsidianDark': 'Geek Dark',
@@ -340,19 +349,14 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI Generate',
   'canvas.toolbar.aiGenerateTooltip': 'Ստեղծեք կենտրոնական թեմայի հիման վրա',
   'canvas.toolbar.personalKnowledge': 'Personal knowledge',
-  'canvas.toolbar.personalKnowledgeTooltip':
-    'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
-  'canvas.knowledge.emptyIgnored':
-    'An empty folder, or a folder whose files are not finished, is not used for generation.',
+  'canvas.toolbar.personalKnowledgeTooltip': 'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
+  'canvas.knowledge.emptyIgnored': 'An empty folder, or a folder whose files are not finished, is not used for generation.',
   'canvas.toolbar.aiGenerating': 'Ստեղծվում է…',
   'canvas.toolbar.professionalContent.label': 'Մասնագիտական ​​բովանդակություն',
-  'canvas.toolbar.professionalContent.tooltip':
-    'Ընտրեք լսարանի դժվարությունը AI-ի կողմից ստեղծված բովանդակության համար',
-  'canvas.toolbar.professionalContent.panelTitle':
-    'AI-ի կողմից ստեղծված բովանդակության ցանկալի պրոֆեսիոնալիզմ',
+  'canvas.toolbar.professionalContent.tooltip': 'Ընտրեք լսարանի դժվարությունը AI-ի կողմից ստեղծված բովանդակության համար',
+  'canvas.toolbar.professionalContent.panelTitle': 'AI-ի կողմից ստեղծված բովանդակության ցանկալի պրոֆեսիոնալիզմ',
   'canvas.toolbar.professionalContent.guideTitle': 'Նախ ընտրեք լսարանի դժվարությունը',
-  'canvas.toolbar.professionalContent.guideBody':
-    'Սեղմեք այստեղ՝ բեմ կամ տեսարան ընտրելու համար, և բովանդակությունը, ինչպիսիք են AI-ի ստեղծումը, երկխոսության փոփոխությունները և այլն, կկազմակերպվեն ըստ դժվարության: Ընտրելուց հետո կոճակը կստանա ակադեմիական փուլի պիտակը:',
+  'canvas.toolbar.professionalContent.guideBody': 'Սեղմեք այստեղ՝ բեմ կամ տեսարան ընտրելու համար, և բովանդակությունը, ինչպիսիք են AI-ի ստեղծումը, երկխոսության փոփոխությունները և այլն, կկազմակերպվեն ըստ դժվարության: Ընտրելուց հետո կոճակը կստանա ակադեմիական փուլի պիտակը:',
   'canvas.toolbar.professionalContent.guideAction': 'ընտրել',
   'canvas.toolbar.professionalContent.guideDismiss': 'գիտեր',
   'canvas.toolbar.professionalContent.level.general.title': 'Ունիվերսալ',
@@ -369,17 +373,12 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'Գործնական սցենարներ',
   'canvas.toolbar.professionalContent.level.expert.title': 'փորձագետ',
   'canvas.toolbar.professionalContent.level.expert.description': 'Խորապես զտված',
-  'canvas.toolbar.professionalContent.notify.preference':
-    'AI-ի կողմից ստեղծված հետագա բովանդակությունը ավելի համահունչ կլինի «{level}» լսարանի իրազեկվածության մակարդակին',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
-    'AI-ի կողմից ստեղծված հետագա բովանդակությունը կլինի «ունիվերսալ» ոճով, առանց լրացուցիչ դժվարության սահմանափակումների:',
-  'canvas.toolbar.professionalContent.notify.afterGenerated':
-    'Ներկայիս բովանդակությունը «{current}» դժվարությամբ է; Ապագայում ես կսեղմեմ «{next}»՝ այն ստեղծելու համար:',
-  'canvas.toolbar.professionalContent.audienceLine':
-    'Ընթացիկ լսարան՝ {level} (ներքևից [Մասնագիտական ​​բովանդակություն])',
+  'canvas.toolbar.professionalContent.notify.preference': 'AI-ի կողմից ստեղծված հետագա բովանդակությունը ավելի համահունչ կլինի «{level}» լսարանի իրազեկվածության մակարդակին',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'AI-ի կողմից ստեղծված հետագա բովանդակությունը կլինի «ունիվերսալ» ոճով, առանց լրացուցիչ դժվարության սահմանափակումների:',
+  'canvas.toolbar.professionalContent.notify.afterGenerated': 'Ներկայիս բովանդակությունը «{current}» դժվարությամբ է; Ապագայում ես կսեղմեմ «{next}»՝ այն ստեղծելու համար:',
+  'canvas.toolbar.professionalContent.audienceLine': 'Ընթացիկ լսարան՝ {level} (ներքևից [Մասնագիտական ​​բովանդակություն])',
   'canvas.toolbar.educationStage': 'ուսումնական շրջանը',
-  'canvas.toolbar.educationStageTooltip':
-    'Ընտրեք ակադեմիական փուլը՝ ազդելու AI-ի կողմից ստեղծված բովանդակության խորության վրա:',
+  'canvas.toolbar.educationStageTooltip': 'Ընտրեք ակադեմիական փուլը՝ ազդելու AI-ի կողմից ստեղծված բովանդակության խորության վրա:',
   'canvas.toolbar.educationStageClear': 'Ունիվերսալ',
   'canvas.toolbar.educationStagePrimary': 'տարրական դպրոց',
   'canvas.toolbar.educationStageMiddle': 'կրտսեր ավագ դպրոց',
@@ -405,19 +404,15 @@ export default {
   'canvas.toolbar.cannotDeleteTopicGeneric': 'Հնարավոր չէ ջնջել թեմայի հանգույցը',
   'canvas.toolbar.keepOneDifference': 'Պահպանեք առնվազն մեկ տարբերություն',
   'canvas.toolbar.keepOneSimilarity': 'Պահպանեք առնվազն մեկ նմանություն',
-  'canvas.toolbar.keepOneSimilarityAndDifference':
-    'Պահպանեք առնվազն մեկ նմանություն և մեկ տարբերություն',
+  'canvas.toolbar.keepOneSimilarityAndDifference': 'Պահպանեք առնվազն մեկ նմանություն և մեկ տարբերություն',
   'canvas.toolbar.cannotGenerate': 'Հնարավոր չէ ստեղծել',
   'canvas.toolbar.causeAdded': 'Պատճառի հանգույցն ավելացվել է',
   'canvas.toolbar.childAdded': 'Երեխան ավելացրեց',
-  'canvas.toolbar.collabAiBlocked':
-    'Համագործակցային ռեժիմում միայն պատկերակի սեփականատերը կարող է օգտագործել AI-ի ստեղծումը',
-  'canvas.toolbar.collabGuestFeatureBlocked':
-    'Այս գործառույթը հասանելի չէ, երբ միանում եք որպես համատեղ հյուր:',
+  'canvas.toolbar.collabAiBlocked': 'Համագործակցային ռեժիմում միայն պատկերակի սեփականատերը կարող է օգտագործել AI-ի ստեղծումը',
+  'canvas.toolbar.collabGuestFeatureBlocked': 'Այս գործառույթը հասանելի չէ, երբ միանում եք որպես համատեղ հյուր:',
   'canvas.toolbar.colorLabel': 'գույն',
   'canvas.toolbar.conceptGeneration': 'առաջացնել հասկացություններ',
-  'canvas.toolbar.conceptMapModesDev':
-    'Հայեցակարգային քարտեզի ռեժիմի գործառույթը մշակման փուլում է',
+  'canvas.toolbar.conceptMapModesDev': 'Հայեցակարգային քարտեզի ռեժիմի գործառույթը մշակման փուլում է',
   'canvas.toolbar.createDiagramFirst': 'Խնդրում ենք նախ ստեղծեք պատկերակ',
   'canvas.toolbar.deleteAnalogyPairHistory': 'Ջնջել անալոգային զույգը',
   'canvas.toolbar.deleteAttributeHistory': 'Ջնջել հատկանիշները',
@@ -435,13 +430,11 @@ export default {
   'canvas.toolbar.exit': 'թողնել',
   'canvas.toolbar.exitFullscreen': 'Դուրս գալ ամբողջ էկրանով',
   'canvas.toolbar.highlighter': 'ընդգծող գրիչ',
-  'canvas.toolbar.highlighterTooltip':
-    'Ներկեք ծանոթագրություններ կտավի վրա և ինքնաբերաբար մաքրեք դրանք ցուցադրումից դուրս գալու ժամանակ',
+  'canvas.toolbar.highlighterTooltip': 'Ներկեք ծանոթագրություններ կտավի վրա և ինքնաբերաբար մաքրեք դրանք ցուցադրումից դուրս գալու ժամանակ',
   'canvas.toolbar.highlighterChooseColor': 'ընդգծող գույն',
   'canvas.toolbar.highlighterPaletteAria': 'Ընտրեք լուսարձակի գույնը',
   'canvas.toolbar.insertEquation': 'Տեղադրեք բանաձևը',
-  'canvas.toolbar.insertEquationTooltip':
-    'Տեղադրեք ներդիր բանաձևը ($...$) կուրսորի վրա; եթե ոչ խմբագրում, ապա կցեք ընտրված հանգույցին',
+  'canvas.toolbar.insertEquationTooltip': 'Տեղադրեք ներդիր բանաձևը ($...$) կուրսորի վրա; եթե ոչ խմբագրում, ապա կցեք ընտրված հանգույցին',
   'canvas.toolbar.insertEquationSelectNode': 'Խնդրում ենք նախ ընտրել հանգույց',
   'canvas.toolbar.insertEquationDialogTitle': 'Տեղադրեք բանաձևը',
   'canvas.toolbar.insertEquationLoading': 'Հավասարումների խմբագրիչը բեռնվում է...',
@@ -475,7 +468,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'միջնակետ',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
+  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2bh',
@@ -496,7 +489,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Սինուսի թեորեմ',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'Կոսինուս (α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'Սինուս (α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
+  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Կրկնակի անկյուն',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Թվաբանական անցումային տերմին',
@@ -562,12 +555,10 @@ export default {
   'canvas.presentationTimer.exitTimer': 'թողնել',
   'canvas.presentationTimer.startPresenting': 'սկսել ելույթը',
   'canvas.presentationTimer.closeHud': 'Փակել ժամաչափը',
-  'canvas.cachedResult.notice':
-    'Քեշեք արդյունքները և նորից օգտագործեք ֆունկցիան՝ նոր արդյունքներ ստանալու համար',
+  'canvas.cachedResult.notice': 'Քեշեք արդյունքները և նորից օգտագործեք ֆունկցիան՝ նոր արդյունքներ ստանալու համար',
   'canvas.classroomRemote.ariaLabel': 'Դասասենյակի լողացող գործիք',
   'canvas.classroomRemote.formatPainter': 'Ֆորմատ նկարիչ',
-  'canvas.classroomRemote.resetPosition':
-    'Կրկնակի սեղմեք վերնագրի տողին՝ դիրքն ու չափը վերականգնելու համար',
+  'canvas.classroomRemote.resetPosition': 'Կրկնակի սեղմեք վերնագրի տողին՝ դիրքն ու չափը վերականգնելու համար',
   'canvas.classroomRemote.resize': 'Քաշեք՝ չափափոխելու համար',
   'canvas.classroomRemote.tabTopics': 'թեման',
   'canvas.classroomRemote.tabView': 'դիտել',
@@ -582,8 +573,7 @@ export default {
   'canvas.classroomRemote.topicsReset': 'Վերականգնել կանխադրվածը',
   'canvas.classroomRemote.topicsTitle': 'Նախադրված թեմաներ',
   'canvas.presentation.learningSheetConfirmTitle': 'Մտնո՞ւմ եք ցուցադրություն։',
-  'canvas.presentation.learningSheetConfirmBody':
-    'Դուք դեռ խմբագրում եք նոկաուտ բրա դիագրամը: Շոու մուտք գործելով կավարտվի խորացված խմբագրումը, և կպահվի բացված բովանդակությունը: Շարունակե՞լ',
+  'canvas.presentation.learningSheetConfirmBody': 'Դուք դեռ խմբագրում եք նոկաուտ բրա դիագրամը: Շոու մուտք գործելով կավարտվի խորացված խմբագրումը, և կպահվի բացված բովանդակությունը: Շարունակե՞լ',
   'canvas.presentation.learningSheetConfirmProceed': 'Գնացեք ցույց տալու',
   'canvas.presentationContextMenu.laserPointer': 'լազերային ցուցիչ',
   'canvas.presentationContextMenu.spotlight': 'ուշադրության կենտրոնում',
@@ -605,8 +595,7 @@ export default {
   'canvas.floatingToolbar.textColor': 'տեքստի գույնը',
   'canvas.floatingToolbar.typography': 'տպագրություն',
   'canvas.floatingToolbar.explain': 'Հանգույցի բացատրություն',
-  'canvas.floatingToolbar.explainNeedsConfirm':
-    'Խնդրում ենք նախ հաստատել հանգույցի բովանդակությունը',
+  'canvas.floatingToolbar.explainNeedsConfirm': 'Խնդրում ենք նախ հաստատել հանգույցի բովանդակությունը',
   'canvas.floatingToolbar.fontDefault': 'Կանխադրված տառատեսակ',
   'canvas.floatingToolbar.fontSimSun': 'Սոնգի դինաստիա',
   'canvas.floatingToolbar.fontKaiTi': 'սովորական սցենար',
@@ -623,8 +612,7 @@ export default {
   'canvas.floatingToolbar.summaryLineDashed': 'կետավոր գիծ',
   'canvas.floatingToolbar.summaryLineDotted': 'կետավոր գիծ',
   'canvas.floatingToolbar.assocStyle': 'Կապակցված գծի ոճը',
-  'canvas.floatingToolbar.assocCurveDrag':
-    'Քաշեք երեք կետանոց շրջանակը՝ ռադիանը կարգավորելու համար',
+  'canvas.floatingToolbar.assocCurveDrag': 'Քաշեք երեք կետանոց շրջանակը՝ ռադիանը կարգավորելու համար',
   'canvas.floatingToolbar.assocShape': 'Ասոցիացիայի գծի ձևը',
   'canvas.floatingToolbar.assocShapeCurve': 'կոր',
   'canvas.floatingToolbar.assocStartArrow': 'մեկնարկի սլաքը',
@@ -634,20 +622,16 @@ export default {
   'canvas.subgraphPreview.hint': 'AI ենթագրաֆի նախադիտում',
   'canvas.subgraphPreview.accept': 'ընդունումը',
   'canvas.subgraphPreview.discard': 'Հնացած',
-  'canvas.subgraphPreview.previewReady':
-    'Ենթագրաֆը ստեղծվել է, խնդրում ենք ընդունել կամ հեռացնել այն',
+  'canvas.subgraphPreview.previewReady': 'Ենթագրաֆը ստեղծվել է, խնդրում ենք ընդունել կամ հեռացնել այն',
   'canvas.subgraphPreview.accepted': 'AI ենթագիր ընդունված',
   'canvas.subgraphPreview.discarded': 'Հնացած AI ենթագիր',
   'canvas.subgraphPreview.generationFailed': 'Ենթագրաֆների ստեղծումը ձախողվեց',
   'canvas.subgraphPreview.emptyResult': 'AI-ն չի վերադարձրել հասանելի մանկական հանգույցները',
   'canvas.subgraphPreview.mergeFailed': 'Անհնար է ենթագրաֆը միացնել ընթացիկ հանգույցին',
-  'canvas.subgraphPreview.enterNodeTextFirst':
-    'Խնդրում ենք նախ մուտքագրել թեմայի վավեր տեքստ հանգույցի համար',
-  'canvas.subgraphPreview.topicNodeNotSupported':
-    'Խնդրում ենք ընտրել ճյուղային հանգույցներ ենթագրաֆներ ստեղծելու համար',
+  'canvas.subgraphPreview.enterNodeTextFirst': 'Խնդրում ենք նախ մուտքագրել թեմայի վավեր տեքստ հանգույցի համար',
+  'canvas.subgraphPreview.topicNodeNotSupported': 'Խնդրում ենք ընտրել ճյուղային հանգույցներ ենթագրաֆներ ստեղծելու համար',
   'canvas.subgraphPreview.historyLabel': 'Ենթագրաֆների խելացի սերունդ',
-  'canvas.toolbar.formatBrushActivated':
-    'Ոճը պատճենված է, մեկ անգամ սեղմեք թիրախային հանգույցը՝ այն կիրառելու համար: Կրկնակի սեղմեք Format Painter-ի վրա՝ այն շարունակաբար կիրառելու համար (Esc կամ սեղմեք դատարկ տարածության վրա՝ չեղարկելու համար)',
+  'canvas.toolbar.formatBrushActivated': 'Ոճը պատճենված է, մեկ անգամ սեղմեք թիրախային հանգույցը՝ այն կիրառելու համար: Կրկնակի սեղմեք Format Painter-ի վրա՝ այն շարունակաբար կիրառելու համար (Esc կամ սեղմեք դատարկ տարածության վրա՝ չեղարկելու համար)',
   'canvas.toolbar.formatBrushApplied': 'Ձևաչափը կիրառվում է {count} հանգույցների վրա',
   'canvas.toolbar.formatBrushApplyFailed': 'Չհաջողվեց ֆորմատավորում կիրառել ընտրված հանգույցներում',
   'canvas.toolbar.formatBrushCancelled': 'Ձևաչափման վրձինը չեղարկվել է',
@@ -658,59 +642,44 @@ export default {
   'canvas.toolbar.layoutDirectionToggled': 'Դասավորության ուղղությունը փոխվել է',
   'canvas.toolbar.learningSheetRestored': 'Ուսումնական թերթիկը վերականգնվել է',
   'canvas.toolbar.moreAppConceptMapModes': 'հայեցակարգային քարտեզի օրինակ',
-  'canvas.toolbar.moreAppConceptMapModesDesc':
-    'Ներկայումս ստանդարտ ռեժիմը, շուտով կթողարկվեն ավելի շատ ռեժիմներ',
+  'canvas.toolbar.moreAppConceptMapModesDesc': 'Ներկայումս ստանդարտ ռեժիմը, շուտով կթողարկվեն ավելի շատ ռեժիմներ',
   'canvas.toolbar.moreAppLearningSheet': 'Հորատված փակագծի դիագրամ',
-  'canvas.toolbar.moreAppLearningSheetDesc':
-    'Պատահականորեն դատարկ թողեք, դա ուսումնասիրելու և վերանայելու լավ միջոց է',
+  'canvas.toolbar.moreAppLearningSheetDesc': 'Պատահականորեն դատարկ թողեք, դա ուսումնասիրելու և վերանայելու լավ միջոց է',
   'canvas.toolbar.moreAppWaterfall': 'AI ուղեղային փոթորիկ',
-  'canvas.toolbar.moreAppWaterfallDesc':
-    'Ընտրեք խմբաքանակի հանգույցներից՝ տարամիտ և կոնվերգենտ մտածողությունը հստակ դարձնելու համար',
+  'canvas.toolbar.moreAppWaterfallDesc': 'Ընտրեք խմբաքանակի հանգույցներից՝ տարամիտ և կոնվերգենտ մտածողությունը հստակ դարձնելու համար',
   'canvas.toolbar.moreAppSnapshot': 'Պատկերապատկեր',
   'canvas.toolbar.moreAppSnapshotDesc': 'Պահպանեք ընթացիկ պատկերակի տարբերակը (մինչև 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'թարգմանել',
-  'canvas.toolbar.moreAppTranslateLabelDesc':
-    'Օգտագործեք AI-ն՝ դիագրամի բոլոր հանգույցների և կապի պիտակները թարգմանելու համար՝ ըստ ընթացիկ ինտերֆեյսի լեզվի',
+  'canvas.toolbar.moreAppTranslateLabelDesc': 'Օգտագործեք AI-ն՝ դիագրամի բոլոր հանգույցների և կապի պիտակները թարգմանելու համար՝ ըստ ընթացիկ ինտերֆեյսի լեզվի',
   'canvas.toolbar.translateLabelTitle': 'Թարգմանության պատկերակ',
   'canvas.toolbar.translateLabelSource': 'Թարգմանվող պիտակներ ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'թիրախային լեզուն',
   'canvas.toolbar.translateLabelCancel': 'Չեղարկել',
   'canvas.toolbar.translateLabelConfirm': 'թարգմանել',
-  'canvas.toolbar.translateLabelSelectOne':
-    'Խնդրում ենք ընտրել միայն մեկ հանգույց թարգմանելուց առաջ',
+  'canvas.toolbar.translateLabelSelectOne': 'Խնդրում ենք ընտրել միայն մեկ հանգույց թարգմանելուց առաջ',
   'canvas.toolbar.translateLabelEmpty': 'Ընտրված հանգույցը չունի թարգմանվող տեքստ',
   'canvas.toolbar.translateLabelDiagramEmpty': 'Ընթացիկ պատկերակը չունի թարգմանվող տեքստ',
   'canvas.toolbar.translateLabelAndMore': 'Կան {n} տարրեր, որոնք չեն ցուցադրվում...',
   'canvas.toolbar.translateLabelInProgress': 'Թարգմանվում է պատկերակը…',
   'canvas.toolbar.translateLabelBannerTitle': 'Թարգմանվող պատկերակ',
-  'canvas.toolbar.translateLabelFallbackEnInfo':
-    'Ընթացիկ ինտերֆեյսի լեզուն չի աջակցվում որպես թարգմանության թիրախ, և անգլերեն ելքը կօգտագործվի:',
+  'canvas.toolbar.translateLabelFallbackEnInfo': 'Ընթացիկ ինտերֆեյսի լեզուն չի աջակցվում որպես թարգմանության թիրախ, և անգլերեն ելքը կօգտագործվի:',
   'canvas.toolbar.translateLabelFailed': 'Թարգմանությունը ձախողվեց, փորձեք ավելի ուշ',
   'canvas.toolbar.translateLabelDone': 'Թարգմանությունն ավարտված է',
   'canvas.toolbar.moreAppVirtualKeyboard': 'վիրտուալ ստեղնաշար',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc':
-    'Անգլերեն էկրանի ստեղնաշար; չինարեն և այլ լեզուների համար խնդրում ենք օգտագործել համակարգի մուտքագրման մեթոդը',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'Անգլերեն էկրանի ստեղնաշար; չինարեն և այլ լեզուների համար խնդրում ենք օգտագործել համակարգի մուտքագրման մեթոդը',
   'canvas.toolbar.virtualKeyboardClose': 'Փակել ստեղնաշարը',
-  'canvas.toolbar.virtualKeyboardFocusHint':
-    'Հանգույց ընտրելը և այն ուղղակիորեն մուտքագրելը կջնջի սկզբնական բովանդակությունը. կարող եք նաև կրկնակի սեղմել պիտակի վրա՝ խմբագրում մուտք գործելու համար:',
+  'canvas.toolbar.virtualKeyboardFocusHint': 'Հանգույց ընտրելը և այն ուղղակիորեն մուտքագրելը կջնջի սկզբնական բովանդակությունը. կարող եք նաև կրկնակի սեղմել պիտակի վրա՝ խմբագրում մուտք գործելու համար:',
   'canvas.toolbar.virtualKeyboardIme': 'Համակարգի մուտքագրման մեթոդ',
-  'canvas.toolbar.virtualKeyboardImeHint':
-    'Մուտքագրելու համար օգտագործեք ֆիզիկական ստեղնաշարը կամ համակարգի ստեղնաշարը: Թեկնածուի պատուհանը տրամադրվում է համակարգի մուտքագրման մեթոդով:',
+  'canvas.toolbar.virtualKeyboardImeHint': 'Մուտքագրելու համար օգտագործեք ֆիզիկական ստեղնաշարը կամ համակարգի ստեղնաշարը: Թեկնածուի պատուհանը տրամադրվում է համակարգի մուտքագրման մեթոդով:',
   'canvas.toolbar.snapshotSaveFirst': 'Խնդրում ենք նախ պահպանեք պատկերակը, ապա լուսանկարեք',
   'canvas.toolbar.snapshotTaken': 'Snapshot {n} պահված է',
   'canvas.toolbar.snapshotFailed': 'Snapshot-ի պահպանումը ձախողվեց, խնդրում ենք կրկին փորձել',
-  'canvas.toolbar.snapshotTooLarge':
-    'Snapshot-ը չափազանց մեծ է (առավելագույնը {max} KB): Խնդրում ենք պարզեցնել պատկերի բովանդակությունը և նորից փորձել:',
-  'canvas.toolbar.snapshotRateLimited':
-    'Պատկերապատկերի գործողությունը չափազանց հաճախակի է, խնդրում ենք փորձել ավելի ուշ:',
-  'canvas.toolbar.snapshotDiagramNotFound':
-    'Ոչ մի պատկերակ չի գտնվել: Խնդրում ենք թարմացնել էջը կամ բացել գրադարանից:',
-  'canvas.library.diagramNotFound':
-    'Պատկերակը չի գտնվել, հնարավոր է ջնջված լինի: Խնդրում ենք բացել այլ քարտեզներ պատկերասրահից:',
-  'canvas.library.saveBeforeSwitchFailed':
-    'Ընթացիկ քարտեզը չի կարող պահպանվել նախքան անցնելը, խնդրում ենք մնալ այստեղ և նորից փորձել:',
-  'canvas.toolbar.snapshotConflict':
-    'Չհաջողվեց պահել ակնթարթային նկարը (հակամարտություն): Խնդրում ենք կրկին փորձել:',
+  'canvas.toolbar.snapshotTooLarge': 'Snapshot-ը չափազանց մեծ է (առավելագույնը {max} KB): Խնդրում ենք պարզեցնել պատկերի բովանդակությունը և նորից փորձել:',
+  'canvas.toolbar.snapshotRateLimited': 'Պատկերապատկերի գործողությունը չափազանց հաճախակի է, խնդրում ենք փորձել ավելի ուշ:',
+  'canvas.toolbar.snapshotDiagramNotFound': 'Ոչ մի պատկերակ չի գտնվել: Խնդրում ենք թարմացնել էջը կամ բացել գրադարանից:',
+  'canvas.library.diagramNotFound': 'Պատկերակը չի գտնվել, հնարավոր է ջնջված լինի: Խնդրում ենք բացել այլ քարտեզներ պատկերասրահից:',
+  'canvas.library.saveBeforeSwitchFailed': 'Ընթացիկ քարտեզը չի կարող պահպանվել նախքան անցնելը, խնդրում ենք մնալ այստեղ և նորից փորձել:',
+  'canvas.toolbar.snapshotConflict': 'Չհաջողվեց պահել ակնթարթային նկարը (հակամարտություն): Խնդրում ենք կրկին փորձել:',
   'canvas.toolbar.newAssociation': 'Նոր ասոցիացիա',
   'canvas.toolbar.newAttribute': 'նոր հատկություններ',
   'canvas.toolbar.newBranch': 'նոր մասնաճյուղ',
@@ -736,28 +705,19 @@ export default {
   'canvas.toolbar.delete': 'ջնջել',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'Խնդրում ենք նախ ընտրել ճյուղ կամ ենթհանգույց',
-  'canvas.toolbar.selectCategoryOrLeafDelete':
-    'Խնդրում ենք ընտրել կատեգորիա կամ ենթակետի հանգույց (թեմայի հանգույցները չեն կարող ջնջվել)',
-  'canvas.toolbar.selectCauseOrEffectForAdd':
-    'Խնդրում ենք նախ ընտրել պատճառը կամ արդյունքի հանգույցը (մի ընտրեք միջանկյալ իրադարձությունը), այնուհետև սեղմեք Enter՝ նույն սյունակում ավելացնելու համար',
-  'canvas.toolbar.selectTreeBranchForChild':
-    'Խնդրում ենք ընտրել կատեգորիա կամ գրառում կատեգորիայի տակ՝ ենթակետեր ավելացնելու համար, կամ ընտրեք թեմա՝ նոր կատեգորիա ավելացնելու համար',
+  'canvas.toolbar.selectCategoryOrLeafDelete': 'Խնդրում ենք ընտրել կատեգորիա կամ ենթակետի հանգույց (թեմայի հանգույցները չեն կարող ջնջվել)',
+  'canvas.toolbar.selectCauseOrEffectForAdd': 'Խնդրում ենք նախ ընտրել պատճառը կամ արդյունքի հանգույցը (մի ընտրեք միջանկյալ իրադարձությունը), այնուհետև սեղմեք Enter՝ նույն սյունակում ավելացնելու համար',
+  'canvas.toolbar.selectTreeBranchForChild': 'Խնդրում ենք ընտրել կատեգորիա կամ գրառում կատեգորիայի տակ՝ ենթակետեր ավելացնելու համար, կամ ընտրեք թեմա՝ նոր կատեգորիա ավելացնելու համար',
   'canvas.toolbar.selectNodesFirst': 'Խնդրում ենք ընտրել հանգույցը և գործել',
   'canvas.toolbar.nodeStyleFollow': 'հետևել հանգույցին',
-  'canvas.toolbar.nodeStyleFollowHint':
-    'Երբ միացված է, հանգույցի ոճի բարը հետևում է ընտրված հանգույցին. երբ անջատված է, այն թաքնված է:',
+  'canvas.toolbar.nodeStyleFollowHint': 'Երբ միացված է, հանգույցի ոճի բարը հետևում է ընտրված հանգույցին. երբ անջատված է, այն թաքնված է:',
   'canvas.toolbar.selectNodesToDelete': 'Խնդրում ենք նախ ընտրել այն հանգույցը, որը պետք է ջնջվի',
-  'canvas.toolbar.selectPartForSubpart':
-    'Խնդրում ենք նախ ընտրել այն հանգույցը, որին ցանկանում եք ենթաբաժին ավելացնել',
+  'canvas.toolbar.selectPartForSubpart': 'Խնդրում ենք նախ ընտրել այն հանգույցը, որին ցանկանում եք ենթաբաժին ավելացնել',
   'canvas.toolbar.selectNodeForNextLevel': 'Please select a node to add the next level to',
-  'canvas.toolbar.selectPartThenEnter':
-    'Խնդրում ենք ընտրել որոշ հանգույցներ և սեղմել Enter՝ ենթամասեր ավելացնելու համար',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
-    'Խնդրում ենք ընտրել նմանության կամ տարբերության հանգույց (թեմայի հանգույցները չեն կարող ջնջվել)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
-    'Խնդրում ենք նախ ընտրել նմանության կամ տարբերության հանգույցը',
-  'canvas.toolbar.selectStepForSubstep':
-    'Խնդրում ենք նախ ընտրեք քայլային հանգույցը, որտեղ ցանկանում եք ենթաքայլեր ավելացնել',
+  'canvas.toolbar.selectPartThenEnter': 'Խնդրում ենք ընտրել որոշ հանգույցներ և սեղմել Enter՝ ենթամասեր ավելացնելու համար',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'Խնդրում ենք ընտրել նմանության կամ տարբերության հանգույց (թեմայի հանգույցները չեն կարող ջնջվել)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'Խնդրում ենք նախ ընտրել նմանության կամ տարբերության հանգույցը',
+  'canvas.toolbar.selectStepForSubstep': 'Խնդրում ենք նախ ընտրեք քայլային հանգույցը, որտեղ ցանկանում եք ենթաքայլեր ավելացնել',
   'canvas.toolbar.similarityWithIndex': 'Նմանություններ {n}',
   'canvas.toolbar.stepAdded': 'Քայլ ավելացվեց',
   'canvas.toolbar.styleApplied': 'Կիրառված ոճը',
@@ -815,36 +775,29 @@ export default {
   'canvas.subtitles.listening': 'Լսում է…',
   'canvas.subtitles.micFailed': 'Հնարավոր չէ օգտագործել խոսափողը:',
   'canvas.subtitles.micUnavailable': 'Ներկայիս դիտարկիչը չի կարող օգտագործել խոսափողը:',
-  'canvas.subtitles.wsError':
-    'Ենթագրերի կապը ձախողվեց, խնդրում ենք ստուգել ցանցը և մուտքի կարգավիճակը:',
+  'canvas.subtitles.wsError': 'Ենթագրերի կապը ձախողվեց, խնդրում ենք ստուգել ցանցը և մուտքի կարգավիճակը:',
   'canvas.subtitles.genericError': 'Ենթագրերի սխալ',
   'canvas.translation.tooltip': 'Կենդանի թարգմանություն (խոսափող)',
   'canvas.translation.aria': 'Փոխեք իրական ժամանակի թարգմանությունը',
   'canvas.translation.listening': 'Լսում է թարգմանությունը…',
   'canvas.translation.micFailed': 'Հնարավոր չէ օգտագործել խոսափողը:',
   'canvas.translation.micUnavailable': 'Ներկայիս դիտարկիչը չի կարող օգտագործել խոսափողը:',
-  'canvas.translation.wsError':
-    'Թարգմանության կապը ձախողվեց, խնդրում ենք ստուգել ցանցը և մուտքի կարգավիճակը:',
+  'canvas.translation.wsError': 'Թարգմանության կապը ձախողվեց, խնդրում ենք ստուգել ցանցը և մուտքի կարգավիճակը:',
   'canvas.translation.genericError': 'Թարգմանության սխալ',
   'canvas.translation.start': 'Սկսել թարգմանությունը',
   'canvas.translation.stop': 'Դադարեցրեք թարգմանությունը',
   'canvas.topBar.snapshotRecallTooltip': 'Վերականգնել նկարը {n}',
   'canvas.topBar.snapshotRecallTitle': 'Վերականգնել լուսանկարը',
-  'canvas.topBar.snapshotRecallConfirm':
-    'Վերականգնե՞լ {n} նկարը: Ընթացիկ փոփոխությունները կփոխարինվեն:',
+  'canvas.topBar.snapshotRecallConfirm': 'Վերականգնե՞լ {n} նկարը: Ընթացիկ փոփոխությունները կփոխարինվեն:',
   'canvas.topBar.snapshotRecallConfirmBtn': 'վերականգնել',
   'canvas.topBar.snapshotRecallCancelBtn': 'Չեղարկել',
   'canvas.topBar.snapshotRecallHistory': 'Պատկեր {n} մինչ վերականգնումը',
-  'canvas.topBar.snapshotRecallFailed':
-    'Snapshot-ի վերականգնումը ձախողվեց, խնդրում ենք կրկին փորձել',
-  'canvas.topBar.snapshotRecallNoDiagram':
-    'Խնդրում ենք նախ պահպանեք պատկերակը պատկերասրահում, այնուհետև վերականգնեք նկարը:',
-  'canvas.topBar.snapshotRecallNoType':
-    'Պատկերակի տեսակը դեռ պատրաստ չէ, խնդրում ենք փորձել ավելի ուշ:',
+  'canvas.topBar.snapshotRecallFailed': 'Snapshot-ի վերականգնումը ձախողվեց, խնդրում ենք կրկին փորձել',
+  'canvas.topBar.snapshotRecallNoDiagram': 'Խնդրում ենք նախ պահպանեք պատկերակը պատկերասրահում, այնուհետև վերականգնեք նկարը:',
+  'canvas.topBar.snapshotRecallNoType': 'Պատկերակի տեսակը դեռ պատրաստ չէ, խնդրում ենք փորձել ավելի ուշ:',
   'canvas.topBar.snapshotDeleted': 'Ջնջված նկարը {n}',
   'canvas.topBar.snapshotDeleteFailed': 'Չհաջողվեց ջնջել նկարը, նորից փորձեք',
-  'canvas.topBar.snapshotBadgeTooltip':
-    'Սեղմեք՝ պատկերը վերականգնելու համար {n} · Ctrl+սեղմեք՝ ջնջելու համար',
+  'canvas.topBar.snapshotBadgeTooltip': 'Սեղմեք՝ պատկերը վերականգնելու համար {n} · Ctrl+սեղմեք՝ ջնջելու համար',
   'canvas.topBar.snapshotRecallingTooltip': 'Պատկերի վերականգնում {n}…',
   'canvas.zoomControls.exitFullscreen': 'Դուրս գալ ամբողջ էկրանով',
   'canvas.zoomControls.fitCanvas': 'Հարմարվել կտավին',
@@ -898,8 +851,7 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'մասնաճյուղ',
   'canvas.mindMapSlideOverlay.region': 'Սլայդ շոուի հսկողություն',
   'canvas.mindMapSlideOverlay.progress': 'Սահեցրեք առաջընթացը, սեղմեք ցատկելու համար',
-  'canvas.mindMapSlideOverlay.shortcuts':
-    'Կտտացրեք կտավի վրա կամ սեղմեք Space/→ Հաջորդ էջ · ← Նախորդ էջ · Գլխավոր/Վերջ Գլխավոր/Վերջ էջ · Esc՝ սլայդերի ցուցադրումից դուրս գալու համար',
+  'canvas.mindMapSlideOverlay.shortcuts': 'Կտտացրեք կտավի վրա կամ սեղմեք Space/→ Հաջորդ էջ · ← Նախորդ էջ · Գլխավոր/Վերջ Գլխավոր/Վերջ էջ · Esc՝ սլայդերի ցուցադրումից դուրս գալու համար',
   'canvas.mindMapSlideOverlay.exit': 'Դուրս գալ սլայդերի ցուցադրությունից',
   'canvas.mindMapSlideOverlay.collapse': 'Ծալել կառավարման գոտին',
   'canvas.mindMapSlideOverlay.expand': 'Ընդլայնել կառավարման տողը',
@@ -910,23 +862,17 @@ export default {
   'canvas.zoomControls.collabTurnOff': 'Փակեք առցանց համագործակցությունը',
   'canvasPage.collaborationFooter': 'Առցանց համագործակցություն',
   'canvasPage.collaborationFooterOwner': 'Առցանց համագործակցություն {username}-ի հետ',
-  'canvasPage.collaborationFooterOwnerDiagram':
-    '«{diagramTitle}» սիներգիայի պատկերակ {username}-ի համար',
-  'canvasPage.collaborationFooterNetworkDiagramTitle':
-    '「{diagramTitle}」Առցանց համագործակցություն',
-  'canvasPage.collaborationFooterSchool':
-    'Համալսարանում համագործակցությունն ընթացքի մեջ է. գործընկերները կարող են միանալ խոսակցությունների ցանկից:',
-  'canvasPage.collaborationFooterSchoolDiagram':
-    'Համալսարանի «{diagramTitle}» համագործակցությունը ընթացքի մեջ է. գործընկերները կարող են միանալ խոսակցությունների ցանկից:',
-  'canvasPage.collabRoomIdleEnding':
-    'Սրբապատկերների համագործակցությունն ինքնաբերաբար կավարտվի մոտ {seconds} վայրկյան անգործությունից հետո. սրբապատկերների խմբագրումը կարող է հետաձգվել',
+  'canvasPage.collaborationFooterOwnerDiagram': '«{diagramTitle}» սիներգիայի պատկերակ {username}-ի համար',
+  'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」Առցանց համագործակցություն',
+  'canvasPage.collaborationFooterSchool': 'Համալսարանում համագործակցությունն ընթացքի մեջ է. գործընկերները կարող են միանալ խոսակցությունների ցանկից:',
+  'canvasPage.collaborationFooterSchoolDiagram': 'Համալսարանի «{diagramTitle}» համագործակցությունը ընթացքի մեջ է. գործընկերները կարող են միանալ խոսակցությունների ցանկից:',
+  'canvasPage.collabRoomIdleEnding': 'Սրբապատկերների համագործակցությունն ինքնաբերաբար կավարտվի մոտ {seconds} վայրկյան անգործությունից հետո. սրբապատկերների խմբագրումը կարող է հետաձգվել',
   'conceptMap.focus.noResult': 'Ոչ մի արդյունք',
   'conceptMap.focus.validationRequestFailed': 'Ստուգման հարցումը ձախողվեց',
   'diagram.aiGenerating': 'AI...',
   'diagram.alternativeDimensions.braceTitle': 'Այս թեմայի այլ հնարավոր չափերը.',
   'diagram.alternativeDimensions.bridgeAnalogiesTitle': 'Այս թեմայի այլ հնարավոր անալոգիաներ.',
-  'diagram.alternativeDimensions.treeMapTitle':
-    'Այլ հնարավոր դասակարգման չափումներ այս թեմայի համար.',
+  'diagram.alternativeDimensions.treeMapTitle': 'Այլ հնարավոր դասակարգման չափումներ այս թեմայի համար.',
   'diagram.bridgeMap.alternativesEmpty': '[Այլընտրանքային հարաբերությունները կցուցադրվեն այստեղ]',
   'diagram.conceptMap.focusQuestionPrefix': 'Կենտրոնանալ հարցեր.',
   'diagram.conceptMap.focusQuestionSuffix': 'Խնդրում ենք մուտքագրել',
@@ -951,8 +897,7 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'Հանգույցի ֆունկցիայի ավելացումը մշակման փուլում է',
   'diagram.contextMenu.paste': 'Կպցնել',
   'diagram.contextMenu.warningCreateDiagramFirst': 'Խնդրում ենք նախ ստեղծեք պատկերակ',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff':
-    'Խնդրում ենք նախ ընտրել նմանության կամ տարբերության հանգույցը',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'Խնդրում ենք նախ ընտրել նմանության կամ տարբերության հանգույցը',
   'diagram.defaultNewConcept': 'նոր հայեցակարգ',
   'diagram.dimension.classificationAz': 'Դասակարգման հիմքը',
   'diagram.dimension.classificationEn': 'Դասակարգման հիմքը',
@@ -977,46 +922,31 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'Ծալել գործիքագոտին',
   'canvas.mindMapSideToolbar.outline': 'հիերարխիկ ուրվագիծ',
   'canvas.mindMapSideToolbar.waterfall': 'AI ուղեղային փոթորիկ',
-  'canvas.mindMapWaterfall.panelHint':
-    'Ընտրեք հանգույցը՝ ճյուղերի առաջարկներ ստեղծելու համար և քաշեք դրանք կտավ՝ դրանք տեղադրելու համար:',
-  'canvas.mindMapWaterfall.emptyHint':
-    'Առայժմ առաջարկներ չկան, խնդրում ենք ընտրել կտավի վրա գտնվող հանգույցը կամ սեղմել՝ վերածնելու համար:',
-  'canvas.mindMapWaterfall.dragHint':
-    'Սեղմեք բազմակի ընտրություն և քաշեք այն քարտեզի հանգույց՝ տեղադրելու համար; քաշեք այն դատարկ տարածություն՝ որպես առաջին մակարդակի ճյուղ ավելացնելու համար:',
+  'canvas.mindMapWaterfall.panelHint': 'Ընտրեք հանգույցը՝ ճյուղերի առաջարկներ ստեղծելու համար և քաշեք դրանք կտավ՝ դրանք տեղադրելու համար:',
+  'canvas.mindMapWaterfall.emptyHint': 'Առայժմ առաջարկներ չկան, խնդրում ենք ընտրել կտավի վրա գտնվող հանգույցը կամ սեղմել՝ վերածնելու համար:',
+  'canvas.mindMapWaterfall.dragHint': 'Սեղմեք բազմակի ընտրություն և քաշեք այն քարտեզի հանգույց՝ տեղադրելու համար; քաշեք այն դատարկ տարածություն՝ որպես առաջին մակարդակի ճյուղ ավելացնելու համար:',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'Քաշեք հանգույցները AI brainstorming-ից',
-  'canvas.mindMapOneSentence.intro':
-    'Մուտքագրեք թեման կամ նկարագրեք կառուցվածքային պահանջները, ինչպիսիք են ճյուղերի քանակը, դասակարգման չափերը, քայլերը և այլն:',
-  'canvas.mindMapOneSentence.requirementsPlaceholder':
-    'Օրինակ՝ Պեկինի եռօրյա շրջագայության պլան, չորս ճյուղեր՝ հագուստ, սնունդ, կացարան և տրանսպորտ',
+  'canvas.mindMapOneSentence.intro': 'Մուտքագրեք թեման կամ նկարագրեք կառուցվածքային պահանջները, ինչպիսիք են ճյուղերի քանակը, դասակարգման չափերը, քայլերը և այլն:',
+  'canvas.mindMapOneSentence.requirementsPlaceholder': 'Օրինակ՝ Պեկինի եռօրյա շրջագայության պլան, չորս ճյուղեր՝ հագուստ, սնունդ, կացարան և տրանսպորտ',
   'canvas.mindMapOneSentence.examplesTitle': 'Առաջարկվող ոգեշնչում',
   'canvas.mindMapOneSentence.generateButton': 'Սկսեք գեներացնել',
-  'canvas.mindMapOneSentence.example1':
-    'Պեկինի եռօրյա ճամփորդության պլան, չորս ճյուղեր՝ հագուստ, սնունդ, կացարան և տրանսպորտ',
-  'canvas.mindMapOneSentence.example2':
-    'Օգտագործեք SWOT «նոր արտադրանքի մեկնարկը» վերլուծելու համար՝ ուժեղ, թույլ կողմեր, հնարավորություններ, սպառնալիքներ',
-  'canvas.mindMapOneSentence.example3':
-    'Տարրական դպրոցի բնագիտության դաս «Ջրի երեք պետական ​​փոփոխություն», պարզ լեզու, յուրաքանչյուր մակարդակի համար 6 բառից ոչ ավել',
+  'canvas.mindMapOneSentence.example1': 'Պեկինի եռօրյա ճամփորդության պլան, չորս ճյուղեր՝ հագուստ, սնունդ, կացարան և տրանսպորտ',
+  'canvas.mindMapOneSentence.example2': 'Օգտագործեք SWOT «նոր արտադրանքի մեկնարկը» վերլուծելու համար՝ ուժեղ, թույլ կողմեր, հնարավորություններ, սպառնալիքներ',
+  'canvas.mindMapOneSentence.example3': 'Տարրական դպրոցի բնագիտության դաս «Ջրի երեք պետական ​​փոփոխություն», պարզ լեզու, յուրաքանչյուր մակարդակի համար 6 բառից ոչ ավել',
   'canvas.mindMapOneSentence.suggestion.add_node': 'Ավելացնել չինական մասնաճյուղ',
-  'canvas.mindMapOneSentence.suggestion.update_node':
-    'Փոխեք խմիչքի վերլուծությունը խմիչքի վերլուծության',
+  'canvas.mindMapOneSentence.suggestion.update_node': 'Փոխեք խմիչքի վերլուծությունը խմիչքի վերլուծության',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'Փոխեք 2.1-ը կանաչ թեյի',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint':
-    'Համարն ակտիվացնելուց հետո կարող եք ասել «Փոխիր 2.1-ը...» «Փոխիր 2-րդը...»',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'Համարն ակտիվացնելուց հետո կարող եք ասել «Փոխիր 2.1-ը...» «Փոխիր 2-րդը...»',
   'canvas.mindMapOneSentence.suggestion.update_center': 'Թեման փոխված է թեյի',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'Ջնջել ըմպելիքների վերլուծության մասնաճյուղը',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'Լրացրեք Չինաստանի մասնաճյուղը',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'Օգնիր ինձ լրացնել քարտեզը',
-  'canvas.mindMapOneSentence.suggestion.set_content_level':
-    'Փոխեք մասնագիտական ​​բովանդակությունը ընդհանուր, տարրական դպրոց, կրտսեր ավագ դպրոց, ավագ դպրոց, քոլեջ, մեծահասակ կամ փորձագետ',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
-    'Մասնագիտական ​​բովանդակությունը փոխվել է {level}-ի',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
-    'Յոթերորդ մակարդակը համահունչ է ներքևում գտնվող «Մասնագիտական ​​բովանդակությանը»:',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
-    'Միացնել թվերը, չինարենը, շրջանակները, տառերը կամ գլուխների համարները',
+  'canvas.mindMapOneSentence.suggestion.set_content_level': 'Փոխեք մասնագիտական ​​բովանդակությունը ընդհանուր, տարրական դպրոց, կրտսեր ավագ դպրոց, ավագ դպրոց, քոլեջ, մեծահասակ կամ փորձագետ',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'Մասնագիտական ​​բովանդակությունը փոխվել է {level}-ի',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'Յոթերորդ մակարդակը համահունչ է ներքևում գտնվող «Մասնագիտական ​​բովանդակությանը»:',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'Միացնել թվերը, չինարենը, շրջանակները, տառերը կամ գլուխների համարները',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'Միացնել {style} համարը',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
-    'Կարող եք ասել «միացնել թվային համարակալումը», «միացնել չինական համարակալումը»',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'Կարող եք ասել «միացնել թվային համարակալումը», «միացնել չինական համարակալումը»',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'համարը',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'չինական',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'շրջան',
@@ -1026,8 +956,7 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'Թաքնված համարը',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'Բացատրեք Չինաստանի այս ճյուղը',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'Ներկայացրե՛ք այս հանգույցը',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
-    'Դուք կարող եք ասել «Բացատրեք Չինաստանը» և «Ներկայացրեք այս հանգույցը»; հանգույց ընտրելուց հետո կարող եք նաև ասել «Ներկայացնել սա»:',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'Դուք կարող եք ասել «Բացատրեք Չինաստանը» և «Ներկայացրեք այս հանգույցը»; հանգույց ընտրելուց հետո կարող եք նաև ասել «Ներկայացնել սա»:',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Հանգույցի շահագործման ուղեցույց',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'Փլուզել հանգույցի շահագործման ուղեցույցը',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'անունով',
@@ -1038,88 +967,54 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'Ձայնային մուտքագրում',
   'canvas.mindMapOneSentence.photoButton': 'Վերբեռնեք նկարներ',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 Լուսանկարներ',
-  'canvas.mindMapOneSentence.photoNeedsDiagram':
-    'Խնդրում ենք պատկերակը պահել պատկերասրահում նախքան պատկերը վերբեռնելը:',
+  'canvas.mindMapOneSentence.photoNeedsDiagram': 'Խնդրում ենք պատկերակը պահել պատկերասրահում նախքան պատկերը վերբեռնելը:',
   'canvas.mindMapOneSentence.photoInvalidType': 'Խնդրում ենք ընտրել JPG, PNG կամ WebP պատկեր:',
   'canvas.mindMapOneSentence.photoTooLarge': 'Պատկերը չափազանց մեծ է, առավելագույնը 10 ՄԲ:',
   'canvas.mindMapOneSentence.photoUntitledMap': 'մտքի քարտեզ',
-  'canvas.mindMapOneSentence.photoHanddrawnReply':
-    'Հայտնաբերվել է ձեռքով գծված «{topic}» մտքի քարտեզ: Վերակառուցվել է կտավի վրա, կառուցվածքի ուրվագիծը պահվել է փաստաթղթերի ամփոփման մեջ:',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
-    'Հայտնաբերվել է ձեռքով գծված «{topic}» մտքի քարտեզ: Վերակառուցվել է բնիկ կտավով, կառուցվածքի ուրվագիծը պահվել է փաստաթղթերի ամփոփման մեջ: Պատկերասրահի համաժամացումը ավարտված չէ, խնդրում ենք պահպանել կամ կրկին փորձել:',
-  'canvas.mindMapOneSentence.photoOcrReply':
-    'Ճանաչված պատկերի տեքստ.\n{excerpt}\n\nԱմբողջական տեքստը պահպանվել է փաստաթղթի ամփոփագրում:',
+  'canvas.mindMapOneSentence.photoHanddrawnReply': 'Հայտնաբերվել է ձեռքով գծված «{topic}» մտքի քարտեզ: Վերակառուցվել է կտավի վրա, կառուցվածքի ուրվագիծը պահվել է փաստաթղթերի ամփոփման մեջ:',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'Հայտնաբերվել է ձեռքով գծված «{topic}» մտքի քարտեզ: Վերակառուցվել է բնիկ կտավով, կառուցվածքի ուրվագիծը պահվել է փաստաթղթերի ամփոփման մեջ: Պատկերասրահի համաժամացումը ավարտված չէ, խնդրում ենք պահպանել կամ կրկին փորձել:',
+  'canvas.mindMapOneSentence.photoOcrReply': 'Ճանաչված պատկերի տեքստ.\n{excerpt}\n\nԱմբողջական տեքստը պահպանվել է փաստաթղթի ամփոփագրում:',
   'canvas.mindMapOneSentence.photoFailed': 'Պատկերը հնարավոր չէ մշակել:',
-  'canvas.mindMapOneSentence.micDenied':
-    'Խոսափողը հասանելի չէ, խնդրում ենք ստուգել դիտարկիչի թույլտվությունները',
+  'canvas.mindMapOneSentence.micDenied': 'Խոսափողը հասանելի չէ, խնդրում ենք ստուգել դիտարկիչի թույլտվությունները',
   'canvas.mindMapOneSentence.ttsToggle': 'Կարդացեք բարձրաձայն անջատիչ',
-  'canvas.mindMapOneSentence.kittyWelcome':
-    'Բարև ձեզ, ասեք, թե ինչ մտքի դիագրամ եք ուզում նկարել, կամ թույլ տվեք օգնել ձեզ փոփոխել այն ավելի ուշ:',
+  'canvas.mindMapOneSentence.kittyWelcome': 'Բարև ձեզ, ասեք, թե ինչ մտքի դիագրամ եք ուզում նկարել, կամ թույլ տվեք օգնել ձեզ փոփոխել այն ավելի ուշ:',
   'canvas.mindMapOneSentence.switchDiagramType': 'Լավ, անցում {type}…',
   'canvas.mindMapOneSentence.kittyGenerating': 'Լավ, քարտեզի ստեղծում...',
-  'canvas.mindMapOneSentence.kittyGenerateDone':
-    'Քարտեզը ստեղծվել է: Շարունակեք մուտքագրել ճյուղը կամ հանգույցը փոփոխելու համար:',
-  'canvas.mindMapOneSentence.kittyGenerateFailed':
-    'Քարտեզի ստեղծումը ձախողվեց, խնդրում ենք կրկին փորձել կամ հարմարեցնել նկարագրությունը:',
-  'canvas.mindMapOneSentence.kittyEditFailed':
-    'Չհաջողվեց լրացնել փոփոխությունը, խնդրում ենք կրկին փորձել մեկ այլ բառով:',
-  'canvas.mindMapOneSentence.kittyEditStale':
-    'Այս փոփոխությունն ուժի մեջ չի մտել կտավի վրա (հնարավոր է ժամկետը լրացել է կամ փոփոխություն չկա), խնդրում ենք նորից փորձել:',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
-    'Կտավը չհաջողվեց հաստատել այս փոփոխությունը, և քարտեզը մնացել է այնպես, ինչպես կա:',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed':
-    'Տեղական ֆայլը փոփոխվել է, բայց համաժամացումը ձախողվեց: Խնդրում ենք փորձել ավելի ուշ:',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed':
-    'Կտավի համաժամացումը ձախողվեց: Խնդրում ենք փորձել ավելի ուշ:',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
-    'Կտավի համաժամացումը ձախողվեց ({detail}), խնդրում ենք փորձել ավելի ուշ:',
-  'canvas.mindMapOneSentence.kittyEditBusy':
-    'Քարտեզը ստեղծվում է, խնդրում ենք սպասել մինչև այն ավարտվի, նախքան փոփոխություններ կատարելը:',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued':
-    '{models}-ի արդյունքները դեռ ստեղծվում են, և ձեր հարցումն ավտոմատ կերպով կկատարվի ավարտից հետո:',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
-    'Մյուս մոդելների արդյունքները դեռ ստեղծվում են, և ձեր հարցումն ավտոմատ կերպով կկատարվի ավարտից հետո:',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming':
-    'Մյուս մոդելներն ավարտվել են և շարունակում են կատարել ձեր հարցումը...',
+  'canvas.mindMapOneSentence.kittyGenerateDone': 'Քարտեզը ստեղծվել է: Շարունակեք մուտքագրել ճյուղը կամ հանգույցը փոփոխելու համար:',
+  'canvas.mindMapOneSentence.kittyGenerateFailed': 'Քարտեզի ստեղծումը ձախողվեց, խնդրում ենք կրկին փորձել կամ հարմարեցնել նկարագրությունը:',
+  'canvas.mindMapOneSentence.kittyEditFailed': 'Չհաջողվեց լրացնել փոփոխությունը, խնդրում ենք կրկին փորձել մեկ այլ բառով:',
+  'canvas.mindMapOneSentence.kittyEditStale': 'Այս փոփոխությունն ուժի մեջ չի մտել կտավի վրա (հնարավոր է ժամկետը լրացել է կամ փոփոխություն չկա), խնդրում ենք նորից փորձել:',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Կտավը չհաջողվեց հաստատել այս փոփոխությունը, և քարտեզը մնացել է այնպես, ինչպես կա:',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'Տեղական ֆայլը փոփոխվել է, բայց համաժամացումը ձախողվեց: Խնդրում ենք փորձել ավելի ուշ:',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Կտավի համաժամացումը ձախողվեց: Խնդրում ենք փորձել ավելի ուշ:',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'Կտավի համաժամացումը ձախողվեց ({detail}), խնդրում ենք փորձել ավելի ուշ:',
+  'canvas.mindMapOneSentence.kittyEditBusy': 'Քարտեզը ստեղծվում է, խնդրում ենք սպասել մինչև այն ավարտվի, նախքան փոփոխություններ կատարելը:',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued': '{models}-ի արդյունքները դեռ ստեղծվում են, և ձեր հարցումն ավտոմատ կերպով կկատարվի ավարտից հետո:',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'Մյուս մոդելների արդյունքները դեռ ստեղծվում են, և ձեր հարցումն ավտոմատ կերպով կկատարվի ավարտից հետո:',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'Մյուս մոդելներն ավարտվել են և շարունակում են կատարել ձեր հարցումը...',
   'canvas.mindMapOneSentence.requestQueued': 'Հերթում',
   'canvas.mindMapOneSentence.requestFailed': 'Ավարտված չէ',
-  'canvas.mindMapOneSentence.kittyEditAccessDenied':
-    'Դուք ներկայումս թույլտվություն չունեք փոփոխելու այս քարտեզը:',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision':
-    'Քարտեզը նոր է թարմացվել, և այս փոփոխության ժամկետը սպառվել է: Խնդրում ենք կրկին նշել ձեր փոփոխությունը:',
-  'canvas.mindMapOneSentence.kittyEditTimeout':
-    'Այս փոփոխության ժամանակը սպառվել է, և քարտեզը կարող է չթարմացվել: Խնդրում ենք կրկին փորձել:',
-  'canvas.mindMapOneSentence.kittyEditNoOwner':
-    'Խմբագրվող կտավն այս պահին հնարավոր չէ գտնել։ Խնդրում ենք հաստատել, որ կտավը բաց է և նորից փորձեք:',
-  'canvas.mindMapOneSentence.kittyEditAddFailed':
-    'Ներեցեք, հանգույցը չհաջողվեց ավելացնել: Խնդրում ենք հաստատել անունը և նորից փորձել:',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
-    'Ներեցեք, հանգույցը հնարավոր չէ փոփոխել: Խնդրում ենք հաստատել անունը և նորից փորձել:',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed':
-    'Կներեք, թեման չի կարող թարմացվել: Խնդրում ենք կրկին փորձել:',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
-    'Ներեցեք, հանգույցը չհաջողվեց ջնջել: Խնդրում ենք հաստատել անունը և նորից փորձել:',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
-    'Ներեցեք, այս մասնաճյուղի համար ավտոմատ լրացում չկա: Կրկին կարող եք ասել «ավտոլրացում»:',
+  'canvas.mindMapOneSentence.kittyEditAccessDenied': 'Դուք ներկայումս թույլտվություն չունեք փոփոխելու այս քարտեզը:',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'Քարտեզը նոր է թարմացվել, և այս փոփոխության ժամկետը սպառվել է: Խնդրում ենք կրկին նշել ձեր փոփոխությունը:',
+  'canvas.mindMapOneSentence.kittyEditTimeout': 'Այս փոփոխության ժամանակը սպառվել է, և քարտեզը կարող է չթարմացվել: Խնդրում ենք կրկին փորձել:',
+  'canvas.mindMapOneSentence.kittyEditNoOwner': 'Խմբագրվող կտավն այս պահին հնարավոր չէ գտնել։ Խնդրում ենք հաստատել, որ կտավը բաց է և նորից փորձեք:',
+  'canvas.mindMapOneSentence.kittyEditAddFailed': 'Ներեցեք, հանգույցը չհաջողվեց ավելացնել: Խնդրում ենք հաստատել անունը և նորից փորձել:',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'Ներեցեք, հանգույցը հնարավոր չէ փոփոխել: Խնդրում ենք հաստատել անունը և նորից փորձել:',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'Կներեք, թեման չի կարող թարմացվել: Խնդրում ենք կրկին փորձել:',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'Ներեցեք, հանգույցը չհաջողվեց ջնջել: Խնդրում ենք հաստատել անունը և նորից փորձել:',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'Ներեցեք, այս մասնաճյուղի համար ավտոմատ լրացում չկա: Կրկին կարող եք ասել «ավտոլրացում»:',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'Այս մասնաճյուղն ավարտված է:',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'Այս մասնաճյուղերն ավարտվել են։',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
-    'Որոշ մասնաճյուղեր ավարտվել են, իսկ մյուսները՝ ոչ: Կրկին կարող եք ասել «ավտոլրացում»:',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'Որոշ մասնաճյուղեր ավարտվել են, իսկ մյուսները՝ ոչ: Կրկին կարող եք ասել «ավտոլրացում»:',
   'canvas.mindMapOneSentence.kittyWorking': 'Լավ, մշակվում է...',
-  'canvas.mindMapOneSentence.kittyUnavailable':
-    'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
-  'canvas.mindMapOneSentence.kittyConnectFailed':
-    'Հնարավոր չէ միանալ կտավին Kitty-ին այս պահին: Խնդրում ենք հաստատել, որ քարտեզը բաց է համակարգչում և նորից փորձեք:',
+  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
+  'canvas.mindMapOneSentence.kittyConnectFailed': 'Հնարավոր չէ միանալ կտավին Kitty-ին այս պահին: Խնդրում ենք հաստատել, որ քարտեզը բաց է համակարգչում և նորից փորձեք:',
   'canvas.mindMapOneSentence.clarifyChoices': 'Խնդրում ենք ընտրել մեկը',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
-    'Բջջային հեռախոս Kitty-ն հայտնաբերվել է և միանում է այս պատկերին: Խնդրում ենք սեղմել և պահել՝ խոսելու կամ բջջային հեռախոսով մուտքագրելու համար: Համակարգչով մուտքագրումն ընդհատված է:',
-  'canvas.mindMapOneSentence.scopeDivergenceHint':
-    'Քիթին իր բջջային հեռախոսի վրա բացեց ևս մեկ քարտեզ։ Խնդրում ենք համաժամեցնել այն ձեր հեռախոսում կամ բացեք քարտեզն այստեղ:',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder':
-    'Խնդրում ենք մուտքագրել Kitty ձեր հեռախոսում…',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Բջջային հեռախոս Kitty-ն հայտնաբերվել է և միանում է այս պատկերին: Խնդրում ենք սեղմել և պահել՝ խոսելու կամ բջջային հեռախոսով մուտքագրելու համար: Համակարգչով մուտքագրումն ընդհատված է:',
+  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Քիթին իր բջջային հեռախոսի վրա բացեց ևս մեկ քարտեզ։ Խնդրում ենք համաժամեցնել այն ձեր հեռախոսում կամ բացեք քարտեզն այստեղ:',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'Խնդրում ենք մուտքագրել Kitty ձեր հեռախոսում…',
   'canvas.mindMapNodeExplain.titleFallback': 'Հանգույցի բացատրություն',
-  'canvas.mindMapNodeExplain.requestFailed':
-    'Այս պահին հնարավոր չէ բացատրել, խնդրում ենք ավելի ուշ կրկին փորձել:',
+  'canvas.mindMapNodeExplain.requestFailed': 'Այս պահին հնարավոր չէ բացատրել, խնդրում ենք ավելի ուշ կրկին փորձել:',
   'canvas.mindMapNodeExplain.thinking': 'Մտածողություն',
   'canvas.mindMapNodeExplain.thinkingDone': 'Ավարտված մտածողությունը',
   'canvas.mindMapNodeExplain.pageStats': 'Գտնվել է {found} էջ, կարդալ {fetched} էջ',
@@ -1136,22 +1031,17 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'Զրույցի պատմություն',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'Ֆայլի վերբեռնում',
   'canvas.mindMapDocumentSummary.tabPaste': 'Տեքստի տեղադրում',
-  'canvas.mindMapDocumentSummary.pasteHintLite':
-    'Կպցրեք թղթերում, նշումներում կամ հանդիպման արձանագրություններում, և մենք կճշտենք կառուցվածքը և կստեղծենք մտքի քարտեզ:',
+  'canvas.mindMapDocumentSummary.pasteHintLite': 'Կպցրեք թղթերում, նշումներում կամ հանդիպման արձանագրություններում, և մենք կճշտենք կառուցվածքը և կստեղծենք մտքի քարտեզ:',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'Զրույցի պատմություն',
-  'canvas.mindMapDocumentSummary.intro':
-    'Հիմնական կետերի ճշգրտում և մտքի ավելի ճշգրիտ քարտեզների ստեղծում',
+  'canvas.mindMapDocumentSummary.intro': 'Հիմնական կետերի ճշգրտում և մտքի ավելի ճշգրիտ քարտեզների ստեղծում',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'Սեղմեք ֆայլը վերբեռնելու համար',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint':
-    'Աջակցում է PDF, Word, PPT, Excel, տեքստ, նկարներ, աուդիո; պահպանվում է միայն արդյունահանված Markdown-ը',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'Աջակցում է PDF, Word, PPT, Excel, տեքստ, նկարներ, աուդիո; պահպանվում է միայն արդյունահանված Markdown-ը',
   'canvas.mindMapDocumentSummary.invalidFileType': 'Այս ֆայլի տեսակը չի աջակցվում',
   'canvas.mindMapDocumentSummary.saveContent': 'Պահպանել բովանդակությունը',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Ձեռք բերեք և պահպանեք',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'Վեբ բովանդակության սողում...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite':
-    'Տեղադրեք հանրային վեբ էջի հղումը, և մենք ամեն ինչ կփորձենք որսալ տեքստը և պահպանել այն որպես Markdown:',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
-    'Հղման ուղղակի տեղադրումը սերվերի կողմից կսկսվի, և ձեր մուտքի կարգավիճակը չի կարող օգտագործվել: Որոշ էջեր, որոնք պահանջում են մուտք կամ թույլտվություններ, կարող են ամբողջությամբ չնկարահանվել: Վեբ էջի ամբողջական պատկերի համար օգտագործեք Chrome ընդլայնումը:',
+  'canvas.mindMapDocumentSummary.webLinkHintLite': 'Տեղադրեք հանրային վեբ էջի հղումը, և մենք ամեն ինչ կփորձենք որսալ տեքստը և պահպանել այն որպես Markdown:',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'Հղման ուղղակի տեղադրումը սերվերի կողմից կսկսվի, և ձեր մուտքի կարգավիճակը չի կարող օգտագործվել: Որոշ էջեր, որոնք պահանջում են մուտք կամ թույլտվություններ, կարող են ամբողջությամբ չնկարահանվել: Վեբ էջի ամբողջական պատկերի համար օգտագործեք Chrome ընդլայնումը:',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Ներբեռնեք Chrome-ի ընդլայնումը',
   'canvas.mindMapDocumentSummary.statusExtracting': 'Արդյունահանվում է…',
   'canvas.mindMapDocumentSummary.stageStarting': 'Նախապատրաստման փուլում…',
@@ -1160,25 +1050,19 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'Պատկերի տեքստի ճանաչում...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'Ձայնի տառադարձում…',
   'canvas.mindMapDocumentSummary.stageStoring': 'Արդյունքների պահպանում…',
-  'canvas.mindMapDocumentSummary.replaceSourceHint':
-    'Կրկին վերբեռնումը կփոխարինի այս պատկերի ներկայիս միակ աղբյուրին',
+  'canvas.mindMapDocumentSummary.replaceSourceHint': 'Կրկին վերբեռնումը կփոխարինի այս պատկերի ներկայիս միակ աղբյուրին',
   'canvas.mindMapDocumentSummary.fromSource': '{name}-ից',
   'canvas.mindMapDocumentSummary.deleteSource': 'Հեռացնել աղբյուրը',
   'canvas.mindMapDocumentSummary.sourceDeleted': 'Աղբյուրը ջնջվել է և կարող է կրկին վերբեռնվել',
   'canvas.mindMapDocumentSummary.extractStarted': 'Բովանդակության արդյունահանում...',
   'canvas.mindMapDocumentSummary.extractFailed': 'Չհաջողվեց տեքստ հանել այս ֆայլից',
-  'canvas.mindMapDocumentSummary.sourceBoundHint':
-    'Markdown-ը պատրաստ է։ Մտքի քարտեզները կարող են ստեղծվել, կամ աղբյուրը կարող է ջնջվել և նորից վերբեռնվել:',
-  'canvas.mindMapDocumentSummary.deleteToRetry':
-    'Խնդրում ենք ջնջել այս աղբյուրը՝ վեբ հղումը նորից վերբեռնելուց, կպցնելուց կամ տեղադրելուց առաջ:',
-  'canvas.mindMapDocumentSummary.chatIntroLite':
-    'Ներբեռնեք ֆայլերի ընթերցման գործիքը, մուտքագրեք զուգակցման կոդը և ուղարկեք WeChat կամ DingTalk զրույցի պատմությունը այս աղյուսակում:',
+  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown-ը պատրաստ է։ Մտքի քարտեզները կարող են ստեղծվել, կամ աղբյուրը կարող է ջնջվել և նորից վերբեռնվել:',
+  'canvas.mindMapDocumentSummary.deleteToRetry': 'Խնդրում ենք ջնջել այս աղբյուրը՝ վեբ հղումը նորից վերբեռնելուց, կպցնելուց կամ տեղադրելուց առաջ:',
+  'canvas.mindMapDocumentSummary.chatIntroLite': 'Ներբեռնեք ֆայլերի ընթերցման գործիքը, մուտքագրեք զուգակցման կոդը և ուղարկեք WeChat կամ DingTalk զրույցի պատմությունը այս աղյուսակում:',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'Զրույցի պատմությունը ստացվել է',
-  'canvas.mindMapDocumentSummary.chatDoneLite':
-    'Զրույցի պատմությունը պահպանվել է և կարող է ստեղծվել սեղմելով',
+  'canvas.mindMapDocumentSummary.chatDoneLite': 'Զրույցի պատմությունը պահպանվել է և կարող է ստեղծվել սեղմելով',
   'canvas.mindMapDocumentSummary.corpusStatus': 'Ինդեքսավորված {completed}/{total} աղբյուրներ',
-  'canvas.mindMapDocumentSummary.noSources':
-    'Աղբյուր դեռ չկա, խնդրում ենք ավելացնել այն ստորև բերված ներդիրում:',
+  'canvas.mindMapDocumentSummary.noSources': 'Աղբյուր դեռ չկա, խնդրում ենք ավելացնել այն ստորև բերված ներդիրում:',
   'canvas.mindMapDocumentSummary.noPackageYet': 'Տվյալների բազա դեռ չի ստեղծվել',
   'canvas.mindMapDocumentSummary.addSource': 'ավելացնել աղբյուրը',
   'canvas.mindMapDocumentSummary.addToCorpus': 'Ավելացնել տվյալների բազայում',
@@ -1187,145 +1071,103 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Ինդեքսավորում…',
   'canvas.mindMapDocumentSummary.statusFailed': 'ձախողել',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Գիտելիքի տարածքը միացված չէ',
-  'canvas.mindMapDocumentSummary.featureDisabledHint':
-    'Փաստաթղթերի ամփոփագրերը հասանելի են, երբ «Գիտելիքի տարածություն» գործառույթը միացված է:',
-  'canvas.mindMapDocumentSummary.saveDiagramHint':
-    'Խնդրում ենք նախ պահպանեք գծապատկերը՝ փաթեթը կապակցելու և RAG-ի առբերումը միացնելու համար:',
-  'canvas.mindMapDocumentSummary.chatIntro':
-    'Ներբեռնեք ֆայլերի ընթերցման գործիքը, մուտքագրեք ստորև բերված զուգավորման կոդը և ուղարկեք WeChat կամ DingTalk զրույցի գրառումները այս տվյալների բազա:',
+  'canvas.mindMapDocumentSummary.featureDisabledHint': 'Փաստաթղթերի ամփոփագրերը հասանելի են, երբ «Գիտելիքի տարածություն» գործառույթը միացված է:',
+  'canvas.mindMapDocumentSummary.saveDiagramHint': 'Խնդրում ենք նախ պահպանեք գծապատկերը՝ փաթեթը կապակցելու և RAG-ի առբերումը միացնելու համար:',
+  'canvas.mindMapDocumentSummary.chatIntro': 'Ներբեռնեք ֆայլերի ընթերցման գործիքը, մուտքագրեք ստորև բերված զուգավորման կոդը և ուղարկեք WeChat կամ DingTalk զրույցի գրառումները այս տվյալների բազա:',
   'canvas.mindMapDocumentSummary.pairingCode': 'զուգավորման կոդը',
   'canvas.mindMapDocumentSummary.startPairingCode': 'Ստացեք զուգավորման կոդը',
   'canvas.mindMapDocumentSummary.pairingExpires': 'Վավերական է {minutes} րոպեի ընթացքում',
   'canvas.mindMapDocumentSummary.downloadReader': 'Ներբեռնեք ֆայլերի ընթերցման գործիք (Windows)',
   'canvas.mindMapDocumentSummary.chatWaiting': 'Սպասում է վերբեռնմանը…',
-  'canvas.mindMapDocumentSummary.chatReceived':
-    'Զրույցի պատմությունը ստացվել և ավելացվել է տվյալների բազայում',
+  'canvas.mindMapDocumentSummary.chatReceived': 'Զրույցի պատմությունը ստացվել և ավելացվել է տվյալների բազայում',
   'canvas.mindMapDocumentSummary.chatIndexing': 'Զրույցի պատմության ինդեքսավորում...',
   'canvas.mindMapDocumentSummary.chatDone': 'Զրույցի պատմությունը ավելացվել է տվյալների բազայում',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed':
-    'Չհաջողվեց վերբեռնել կամ ինդեքսավորել, թարմացրեք զուգավորման կոդը և նորից փորձեք',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'Չհաջողվեց վերբեռնել կամ ինդեքսավորել, թարմացրեք զուգավորման կոդը և նորից փորձեք',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'Չհաջողվեց ստեղծել զուգակցման կոդը',
-  'canvas.mindMapDocumentSummary.chatExpired':
-    'Զուգավորման կոդը սպառվել է, խնդրում ենք թարմացնել՝ նոր կոդ ստանալու համար',
+  'canvas.mindMapDocumentSummary.chatExpired': 'Զուգավորման կոդը սպառվել է, խնդրում ենք թարմացնել՝ նոր կոդ ստանալու համար',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'Թարմացրեք զուգակցման կոդը',
   'canvas.mindMapDocumentSummary.sessionStartFailed': 'Չհաջողվեց սկսել փաստաթղթերի ամփոփման նիստը',
-  'canvas.mindMapDocumentSummary.imageTooLarge':
-    'Պատկերը չափազանց մեծ է, խնդրում ենք վերբեռնել ֆայլ 10 ՄԲ-ի սահմաններում',
-  'canvas.mindMapDocumentSummary.generateNoCorpus':
-    'Խնդրում ենք նախ ավելացրեք առնվազն մեկ աղբյուր, այնուհետև սեղմեք Ստեղծել',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
-    'Խնդրում ենք նախ վերբեռնել, տեղադրել կամ սողալ վեբ բովանդակությունը, այնուհետև սեղմել Ստեղծել',
+  'canvas.mindMapDocumentSummary.imageTooLarge': 'Պատկերը չափազանց մեծ է, խնդրում ենք վերբեռնել ֆայլ 10 ՄԲ-ի սահմաններում',
+  'canvas.mindMapDocumentSummary.generateNoCorpus': 'Խնդրում ենք նախ ավելացրեք առնվազն մեկ աղբյուր, այնուհետև սեղմեք Ստեղծել',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'Խնդրում ենք նախ վերբեռնել, տեղադրել կամ սողալ վեբ բովանդակությունը, այնուհետև սեղմել Ստեղծել',
   'canvas.mindMapDocumentSummary.collabDisabled': 'Հասանելի չէ ուղիղ համագործակցության ընթացքում',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'Աղբյուրը ավելացվել է տվյալների բազայում',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite':
-    'Բովանդակությունը պահպանվել է, կարող եք սեղմել՝ մտքի քարտեզ ստեղծելու համար',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'Բովանդակությունը պահպանվել է, կարող եք սեղմել՝ մտքի քարտեզ ստեղծելու համար',
   'canvas.mindMapDocumentSummary.ingestFailed': 'Չհաջողվեց ավելացնել աղբյուրը',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'Տեղական փաստաթղթեր.',
-  'canvas.mindMapDocumentSummary.uploadDocHint':
-    'Սեղմեք՝ Word կամ PDF փաստաթղթեր վերբեռնելու համար',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint':
-    'Մենք ավտոմատ կերպով կվերլուծենք փաստաթղթի բովանդակությունը և կճշտենք կառուցվածքը',
-  'canvas.mindMapDocumentSummary.pasteLabel':
-    'Կամ ուղղակիորեն տեղադրեք ցանկացած երկար տեքստային նշում.',
-  'canvas.mindMapDocumentSummary.pastePlaceholder':
-    'Այստեղ կարող եք ազատորեն տեղադրել շարադրությունների հատվածներ, ընթերցանության ամփոփագրեր, աշխատանքային քննարկման արձանագրություններ, պահանջների փաստաթղթեր և այլն։ Մենք դա ձեզ համար շերտ առ շերտ կդասավորենք:',
+  'canvas.mindMapDocumentSummary.uploadDocHint': 'Սեղմեք՝ Word կամ PDF փաստաթղթեր վերբեռնելու համար',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'Մենք ավտոմատ կերպով կվերլուծենք փաստաթղթի բովանդակությունը և կճշտենք կառուցվածքը',
+  'canvas.mindMapDocumentSummary.pasteLabel': 'Կամ ուղղակիորեն տեղադրեք ցանկացած երկար տեքստային նշում.',
+  'canvas.mindMapDocumentSummary.pastePlaceholder': 'Այստեղ կարող եք ազատորեն տեղադրել շարադրությունների հատվածներ, ընթերցանության ամփոփագրեր, աշխատանքային քննարկման արձանագրություններ, պահանջների փաստաթղթեր և այլն։ Մենք դա ձեզ համար շերտ առ շերտ կդասավորենք:',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'Վերբեռնեք նկարներ.',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'Սեղմեք՝ JPG, PNG պատկերներ վերբեռնելու համար',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint':
-    'Ձեռքով գծված մտքի քարտեզները ավտոմատ կերպով կվերակառուցվեն կտավի վրա; սովորական նկարները կհանեն տեքստը:',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
-    'Ձեռքով գծված մտքի քարտեզներ՝ նույնականացված և վերակառուցված կտավի վրա',
-  'canvas.mindMapDocumentSummary.visionProgressDetecting':
-    'Ձեռքով գծված մտքի քարտեզների ճանաչում...',
-  'canvas.mindMapDocumentSummary.imageOcrHint':
-    'Աջակցում է տեքստ պարունակող պատկերներ, ինչպիսիք են նշումների սքրինշոթները, գրատախտակի լուսանկարները և սկանավորված փաստաթղթերը:',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'Ձեռքով գծված մտքի քարտեզները ավտոմատ կերպով կվերակառուցվեն կտավի վրա; սովորական նկարները կհանեն տեքստը:',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'Ձեռքով գծված մտքի քարտեզներ՝ նույնականացված և վերակառուցված կտավի վրա',
+  'canvas.mindMapDocumentSummary.visionProgressDetecting': 'Ձեռքով գծված մտքի քարտեզների ճանաչում...',
+  'canvas.mindMapDocumentSummary.imageOcrHint': 'Աջակցում է տեքստ պարունակող պատկերներ, ինչպիսիք են նշումների սքրինշոթները, գրատախտակի լուսանկարները և սկանավորված փաստաթղթերը:',
   'canvas.mindMapDocumentSummary.removeImage': 'Հեռացնել պատկերը',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'Վեբ հղում.',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
-    'Տեղադրեք հոդվածի, բլոգի կամ նորությունների էջի հղումը',
-  'canvas.mindMapDocumentSummary.webLinkHint':
-    'Մենք կզննենք վեբ էջի տեքստը և կավելացնենք տվյալների բազա՝ ինդեքսավորման համար:',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'Տեղադրեք հոդվածի, բլոգի կամ նորությունների էջի հղումը',
+  'canvas.mindMapDocumentSummary.webLinkHint': 'Մենք կզննենք վեբ էջի տեքստը և կավելացնենք տվյալների բազա՝ ինդեքսավորման համար:',
   'canvas.mindMapDocumentSummary.generateButton': 'Ստեղծեք մտքի քարտեզներ',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Մտքի քարտեզը ստեղծվել է',
   'canvas.mindMapDocumentSummary.generateFailed': 'Սերունդը ձախողվեց, փորձեք ավելի ուշ',
   'canvas.mindMapDocumentSummary.loadFailed': 'Չհաջողվեց բեռնել ստեղծված քարտեզը',
-  'canvas.mindMapDocumentSummary.emptyDocument':
-    'Խնդրում ենք վերբեռնել փաստաթուղթ կամ տեղադրել տեքստ',
+  'canvas.mindMapDocumentSummary.emptyDocument': 'Խնդրում ենք վերբեռնել փաստաթուղթ կամ տեղադրել տեքստ',
   'canvas.mindMapDocumentSummary.emptyUrl': 'Խնդրում ենք մուտքագրել վեբ հղումը',
   'canvas.mindMapDocumentSummary.invalidDocType': 'Աջակցում է միայն Word (.docx) և PDF ֆայլեր',
   'canvas.mindMapDocumentSummary.invalidImageType': 'Աջակցում է միայն JPG և PNG պատկերներին',
-  'canvas.mindMapDocumentSummary.docTooLarge':
-    'Փաստաթուղթը չափազանց մեծ է, խնդրում ենք վերբեռնել ֆայլ 20 ՄԲ-ի սահմաններում',
-  'canvas.mindMapDocumentSummary.pasteTooLong':
-    'Տեղադրված տեքստը գերազանցում է մոդելի մուտքագրման սահմանաչափը (մոտ 900,000 նիշ), խնդրում ենք կրճատել այն և նորից փորձել:',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel':
-    'Արտահանված տեքստը գերազանցում է մոդելի մուտքագրման սահմանաչափը (մոտ 900,000 նիշ / qwen3.6-flash 991K նշան), խնդրում ենք օգտագործել ավելի կարճ փաստաթուղթ:',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel':
-    'Այս ֆայլից հանված տեքստը չափազանց երկար է և չի կարող ուղարկվել մոդելին: Խնդրում ենք վերբեռնել ավելի կարճ փաստաթուղթ (արտահանված տեքստը մոտավորապես 900,000 նիշի սահմաններում)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared':
-    'Պահված քաղվածքը բացակայում էր կամ համաժամանակյա չէ պահեստավորման հետ և ինքնաբերաբար մաքրվել է: Խնդրում ենք նորից վերբեռնել կամ տեղադրել փաստաթուղթը:',
-  'canvas.mindMapDocumentSummary.contentFiltered':
-    'Բովանդակությունը ձախողվեց անվտանգության ստուգման ընթացքում, խնդրում ենք փոփոխել տեքստը և նորից փորձել:',
+  'canvas.mindMapDocumentSummary.docTooLarge': 'Փաստաթուղթը չափազանց մեծ է, խնդրում ենք վերբեռնել ֆայլ 20 ՄԲ-ի սահմաններում',
+  'canvas.mindMapDocumentSummary.pasteTooLong': 'Տեղադրված տեքստը գերազանցում է մոդելի մուտքագրման սահմանաչափը (մոտ 900,000 նիշ), խնդրում ենք կրճատել այն և նորից փորձել:',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'Արտահանված տեքստը գերազանցում է մոդելի մուտքագրման սահմանաչափը (մոտ 900,000 նիշ / qwen3.6-flash 991K նշան), խնդրում ենք օգտագործել ավելի կարճ փաստաթուղթ:',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'Այս ֆայլից հանված տեքստը չափազանց երկար է և չի կարող ուղարկվել մոդելին: Խնդրում ենք վերբեռնել ավելի կարճ փաստաթուղթ (արտահանված տեքստը մոտավորապես 900,000 նիշի սահմաններում)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared': 'Պահված քաղվածքը բացակայում էր կամ համաժամանակյա չէ պահեստավորման հետ և ինքնաբերաբար մաքրվել է: Խնդրում ենք նորից վերբեռնել կամ տեղադրել փաստաթուղթը:',
+  'canvas.mindMapDocumentSummary.contentFiltered': 'Բովանդակությունը ձախողվեց անվտանգության ստուգման ընթացքում, խնդրում ենք փոփոխել տեքստը և նորից փորձել:',
   'canvas.mindMapSideToolbar.learningSheet': 'Հորատված փակագծի դիագրամ',
   'canvas.mobile.learningSheet': 'ուսումնական թերթիկ',
-  'canvas.mobile.learningSheetCustomDesc':
-    'Սեղմեք հանգույցը, որպեսզի այն բացվի և նորից կտտացրեք այն վերականգնելու համար:',
+  'canvas.mobile.learningSheetCustomDesc': 'Սեղմեք հանգույցը, որպեսզի այն բացվի և նորից կտտացրեք այն վերականգնելու համար:',
   'canvas.mindMapSideToolbar.oneSentence': 'Զրույցի փոփոխություն',
   'canvas.mindMapSideToolbar.mindClassroom': 'Մտածողության դասախոսություն',
   'canvas.mindClassroom.title': 'Մտածողության դասախոսություն',
-  'canvas.mindClassroom.intro':
-    'Բացատրեք քարտեզի շուրջ. կարող եք ընտրել կտավ ձայնային շրջագայություն կամ երկսյունակ սլայդի բացատրություն:',
+  'canvas.mindClassroom.intro': 'Բացատրեք քարտեզի շուրջ. կարող եք ընտրել կտավ ձայնային շրջագայություն կամ երկսյունակ սլայդի բացատրություն:',
   'canvas.mindClassroom.lead': 'Թող AI ուսուցիչը խոսի ձեզ հետ այս մտքի քարտեզի շուրջ',
   'canvas.mindClassroom.mascotBubble': 'Մտածողության լսարանն այստեղ է։',
   'canvas.mindClassroom.mascotDismiss': 'Թեքեք դեպի ներքև',
-  'canvas.mindClassroom.audienceLine':
-    'Ընթացիկ լսարան՝ {level} (ներքևից [Մասնագիտական ​​բովանդակություն])',
+  'canvas.mindClassroom.audienceLine': 'Ընթացիկ լսարան՝ {level} (ներքևից [Մասնագիտական ​​բովանդակություն])',
   'canvas.mindClassroom.start': 'Սկսեք բացատրել',
   'canvas.mindClassroom.startComingSoon': 'Coming soon — stay tuned',
-  'canvas.mindClassroom.startPreview':
-    'Ընտրված է «{mastery}» · «{presentation}» · «{tone}» · Հանդիսատես «{audience}»: Մուտք գործելուց հետո հերթագրեք դասախոսությունների նշումներ/ուսուցման պլաններ ստեղծելու համար. այցելուները օգտագործում են տեղական կաղապարներ:',
+  'canvas.mindClassroom.startPreview': 'Ընտրված է «{mastery}» · «{presentation}» · «{tone}» · Հանդիսատես «{audience}»: Մուտք գործելուց հետո հերթագրեք դասախոսությունների նշումներ/ուսուցման պլաններ ստեղծելու համար. այցելուները օգտագործում են տեղական կաղապարներ:',
   'canvas.mindClassroom.queue.queued': 'Արդեն միացել է ուսումնական հերթին…',
-  'canvas.mindClassroom.queue.planning':
-    'Դասախոսությունների նոտաների/դասավանդման պլանների ստեղծում...',
+  'canvas.mindClassroom.queue.planning': 'Դասախոսությունների նոտաների/դասավանդման պլանների ստեղծում...',
   'canvas.mindClassroom.queue.transcriptBranch': 'Դասի պլաններ գրելը {name} մասնաճյուղի համար',
   'canvas.mindClassroom.queue.transcriptRemaining': 'Դասի այլ պլաններ գրելը ({done}/{total})',
   'canvas.mindClassroom.queue.transcript': 'Դասախոսությունների նոտաներ/դասապլաններ գրելը...',
   'canvas.mindClassroom.queue.generating': 'Սլայդերի ցուցադրում…',
   'canvas.mindClassroom.queue.loadingVoice': 'Ձայների բեռնում…',
   'canvas.mindClassroom.queue.ready': 'Կարող է դասախոսություն սկսել',
-  'canvas.mindClassroom.queue.readyHint':
-    'Դասախոսության գրառումները/դասերի պլանները պատրաստ են, և դասախոսությունը կարող է սկսվել:',
+  'canvas.mindClassroom.queue.readyHint': 'Դասախոսության գրառումները/դասերի պլանները պատրաստ են, և դասախոսությունը կարող է սկսվել:',
   'canvas.mindClassroom.queue.failed': 'Բացատրեք պատրաստման ձախողումը',
   'canvas.mindClassroom.queue.cancel': 'Չեղարկել հերթը',
   'canvas.mindClassroom.queue.restart': 'Վերաշարադրեք դասի պլանները',
-  'canvas.mindClassroom.queue.restartHint':
-    'Վերականգնել դասախոսությունների նշումները/դասերի պլանները ընթացիկ ընտրանքներով',
-  'canvas.mindClassroom.queue.guestHint':
-    'Այցելուները բացատրությունների համար օգտագործում են տեղական ձևանմուշներ. Մուտք գործելուց հետո շարժիչը ստեղծում է դասախոսությունների նշումներ/ուսուցման պլաններ:',
-  'canvas.mindClassroom.queue.loginRequired':
-    'Խնդրում ենք նախ մուտք գործել նախքան բացատրությունը սկսելը:',
+  'canvas.mindClassroom.queue.restartHint': 'Վերականգնել դասախոսությունների նշումները/դասերի պլանները ընթացիկ ընտրանքներով',
+  'canvas.mindClassroom.queue.guestHint': 'Այցելուները բացատրությունների համար օգտագործում են տեղական ձևանմուշներ. Մուտք գործելուց հետո շարժիչը ստեղծում է դասախոսությունների նշումներ/ուսուցման պլաններ:',
+  'canvas.mindClassroom.queue.loginRequired': 'Խնդրում ենք նախ մուտք գործել նախքան բացատրությունը սկսելը:',
   'canvas.mindClassroom.queue.preparing': 'Պատրաստվում է բացատրել...',
   'canvas.mindClassroom.settings.masteryTitle': 'Որքան ծանոթ եմ այս նկարին',
   'canvas.mindClassroom.settings.mastery.first_look.title': 'Առաջին ծանոթություն',
   'canvas.mindClassroom.settings.mastery.review.title': 'Վերանայել և համախմբել',
   'canvas.mindClassroom.settings.mastery.teach.title': 'Դասի պատրաստում և ուսուցում',
-  'canvas.mindClassroom.settings.presentationTitle':
-    'Ինչպես եմ ուզում, որ բացատրությունը ներկայացվի',
+  'canvas.mindClassroom.settings.presentationTitle': 'Ինչպես եմ ուզում, որ բացատրությունը ներկայացվի',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Կտավ ձայնային շրջագայություն',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
-    'Կենտրոնացեք քարտեզի կտավի ձայնային բացատրության վրա, ընտրեք հիմնական ճյուղը կամ հանգույց առ հանգույց:',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'Կենտրոնացեք քարտեզի կտավի ձայնային բացատրության վրա, ընտրեք հիմնական ճյուղը կամ հանգույց առ հանգույց:',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'Սլայդի բացատրություն',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
-    'AI-ն ստեղծում է սլայդներ՝ համեմատության համար ձախ կողմում գտնվող քարտեզով, իսկ աջում՝ էջը շրջող բացատրությամբ:',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
-    'Մշակման փուլում է, շուտով կլինի առցանց',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'AI-ն ստեղծում է սլայդներ՝ համեմատության համար ձախ կողմում գտնվող քարտեզով, իսկ աջում՝ էջը շրջող բացատրությամբ:',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'Մշակման փուլում է, շուտով կլինի առցանց',
   'canvas.mindClassroom.settings.tourScopeTitle': 'Շրջագայության մանրակրկիտություն',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'Վարպետ մասնաճյուղով',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
-    'Առաջին մակարդակի ճյուղերը դասավանդվում են քայլ առ քայլ և ռիթմն ավելի կայուն է։',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'Առաջին մակարդակի ճյուղերը դասավանդվում են քայլ առ քայլ և ռիթմն ավելի կայուն է։',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'Հանգույց առ հանգույց',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc':
-    'Խորացեք յուրաքանչյուր հանգույցի մեջ, որը հարմար է ինտենսիվ ընթերցանության համար:',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'Խորացեք յուրաքանչյուր հանգույցի մեջ, որը հարմար է ինտենսիվ ընթերցանության համար:',
   'canvas.mindClassroom.settings.slideStyleTitle': 'Սլայդերի ցուցադրման ոճը',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'Ունիվերսալ սլայդներ',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'գրատախտակի հաշվետվություն',
@@ -1343,12 +1185,10 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'ինտենսիվ ընթերցանություն',
   'canvas.mindClassroom.settings.tone.examples': 'Հարուստ օրինակներ',
   'canvas.mindClassroom.settings.tone.exam_outline': 'Քննության ուրվագիծ',
-  'canvas.mindClassroom.lecture.needDiagram':
-    'Խնդրում ենք, բացատրությունը սկսելուց առաջ կտավի վրա մտքի քարտեզ ստեղծեք:',
+  'canvas.mindClassroom.lecture.needDiagram': 'Խնդրում ենք, բացատրությունը սկսելուց առաջ կտավի վրա մտքի քարտեզ ստեղծեք:',
   'canvas.mindClassroom.lecture.emptySteps': 'Ընթացիկ քարտեզում բացատրելու հանգույցներ չկան:',
   'canvas.mindClassroom.lecture.cancelled': 'Ուսուցման հերթը չեղարկվել է:',
-  'canvas.mindClassroom.lecture.queueFailed':
-    'Ձեռնարկի նախապատրաստումը ձախողվեց, խնդրում ենք փորձել ավելի ուշ:',
+  'canvas.mindClassroom.lecture.queueFailed': 'Ձեռնարկի նախապատրաստումը ձախողվեց, խնդրում ենք փորձել ավելի ուշ:',
   'canvas.mindClassroom.lecture.pause': 'դադար',
   'canvas.mindClassroom.lecture.resume': 'շարունակել',
   'canvas.mindClassroom.lecture.prev': 'Նախորդ բաժինը',
@@ -1358,54 +1198,33 @@ export default {
   'canvas.mindClassroom.lecture.unmute': 'Սկսեք կարդալ բարձրաձայն',
   'canvas.mindClassroom.lecture.script.noBranches': 'Որոշ կետեր',
   'canvas.mindClassroom.lecture.script.leafNode': 'Այս մասնաճյուղի մասին այլ մանրամասներ դեռ չկան:',
-  'canvas.mindClassroom.lecture.script.overview.classroom':
-    'Ողջույն, դասընկերներ: Այսօր մենք սովորում ենք «{topic}»-ի շուրջ՝ առերեսվելով «{audience}» հանդիսատեսի հետ և ծավալվում «{mastery}»-ի տեմպերով: Ամբողջ պատկերը հիմնականում ներառում է՝ {branches}: Սկզբում նայեք ընդհանուր պատկերին, այնուհետև դասավորեք այն մաս առ մաս:',
-  'canvas.mindClassroom.lecture.script.overview.story':
-    'Նախ մտածեք «{topic}»-ի մասին որպես պատմության վերնագիր: Հանդիպելով «{audience}»-ին՝ մենք ամբողջ պատկերից կանցնենք մանրամասներին. պատմության մեջ կան այս գլուխները-{branches}:',
-  'canvas.mindClassroom.lecture.script.overview.dialogue':
-    'Եկեք նախ միասին նայենք «{topic}»-ին: Եթե ​​դուք լինեիք «{audience}»-ը, ո՞ր մասերն առաջինը կնկատեիք: Ամբողջ պատկերը մոտավորապես ներառում է՝ {branches}: Մենք իջանք՝ հարցեր տալով և պատասխանելով հարցերին։',
-  'canvas.mindClassroom.lecture.script.overview.socratic':
-    'Դեռ մի շտապեք անգիր անել եզրակացությունը: Հանդիպելով «{topic}»-ին, ինչո՞ւ եք կարծում, արժե նկարել: Մենք հետևում ենք «{mastery}»-ի խորությանը և հարցնում այս ճյուղերից՝ {branches}:',
-  'canvas.mindClassroom.lecture.script.overview.fast':
-    'Արագ նայեք «{topic}» ({audience}): Բեռնախցիկ՝ {branches}: Հաջորդը, մեկ առ մեկ հասեք կետին:',
-  'canvas.mindClassroom.lecture.script.overview.close_read':
-    'Ինտենսիվ ընթերցանության բացում. թեման է «{topic}»: Խնդրում ենք նախ հասկանալ ընդհանուր կառուցվածքը - {branches} - և այնուհետև ուշադիր կարդացեք այն յուրաքանչյուր ճյուղում: Հանդիսատեսի կարգավորում՝ {audience}:',
-  'canvas.mindClassroom.lecture.script.overview.examples':
-    'Սկսեք օրինակով: «{topic}» թեման կարելի է դիտարկել որպես կյանքի կամ դասարանի տեսարան; Ամբողջ նկարի ճյուղերը նման են տարբեր տեսարանների՝ {branches}: Հանդիսատես՝ {audience}:',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline':
-    'Փորձարկման կետերի ակնարկ՝ «{topic}»: Գրանցե՛ք հիմնական կետերը ըստ ուրվագծերի——{branches}: Դժվարությունը հավասարեցված է «{audience}»-ին, իսկ ռիթմը «{mastery}» է:',
-  'canvas.mindClassroom.lecture.script.branch.classroom':
-    'Մասնաճյուղ {index}/{total}. Տեսեք «{title}»: Նաև դրա տակ՝ {children}: Խնդրում ենք նայեք քարտեզի դիրքին, որպեսզի հասկանաք այս բաժնի դերն ամբողջությամբ:',
-  'canvas.mindClassroom.lecture.script.branch.story':
-    'Պատմությունը հասնում է {index} «{title}» գլխին: Հայտնվել է այս գլխում՝ {children}: Մտածեք, թե ինչպես են նրանք առաջ մղում նկարի ընդհանուր սյուժեն:',
-  'canvas.mindClassroom.lecture.script.branch.dialogue':
-    'Թույլ տվեք հարցնել ձեզ սա. Երբ նշում եք «{title}», ինչի՞ մասին եք մտածում: Դիագրամը տալիս է՝ {children}: Եկեք համեմատենք ({index}/{total}):',
-  'canvas.mindClassroom.lecture.script.branch.socratic':
-    'Հետագա հարց. Ինչո՞ւ է «{title}»-ը պետք է լինի առանձին մասնաճյուղ: Ի՞նչ կապ ունի «{children}» ենթակետի հետ: Խնդրում ենք նախ ինքներդ պատասխանեք դրան, այնուհետև դիմեք քարտեզին ({index}/{total}):',
+  'canvas.mindClassroom.lecture.script.overview.classroom': 'Ողջույն, դասընկերներ: Այսօր մենք սովորում ենք «{topic}»-ի շուրջ՝ առերեսվելով «{audience}» հանդիսատեսի հետ և ծավալվում «{mastery}»-ի տեմպերով: Ամբողջ պատկերը հիմնականում ներառում է՝ {branches}: Սկզբում նայեք ընդհանուր պատկերին, այնուհետև դասավորեք այն մաս առ մաս:',
+  'canvas.mindClassroom.lecture.script.overview.story': 'Նախ մտածեք «{topic}»-ի մասին որպես պատմության վերնագիր: Հանդիպելով «{audience}»-ին՝ մենք ամբողջ պատկերից կանցնենք մանրամասներին. պատմության մեջ կան այս գլուխները-{branches}:',
+  'canvas.mindClassroom.lecture.script.overview.dialogue': 'Եկեք նախ միասին նայենք «{topic}»-ին: Եթե ​​դուք լինեիք «{audience}»-ը, ո՞ր մասերն առաջինը կնկատեիք: Ամբողջ պատկերը մոտավորապես ներառում է՝ {branches}: Մենք իջանք՝ հարցեր տալով և պատասխանելով հարցերին։',
+  'canvas.mindClassroom.lecture.script.overview.socratic': 'Դեռ մի շտապեք անգիր անել եզրակացությունը: Հանդիպելով «{topic}»-ին, ինչո՞ւ եք կարծում, արժե նկարել: Մենք հետևում ենք «{mastery}»-ի խորությանը և հարցնում այս ճյուղերից՝ {branches}:',
+  'canvas.mindClassroom.lecture.script.overview.fast': 'Արագ նայեք «{topic}» ({audience}): Բեռնախցիկ՝ {branches}: Հաջորդը, մեկ առ մեկ հասեք կետին:',
+  'canvas.mindClassroom.lecture.script.overview.close_read': 'Ինտենսիվ ընթերցանության բացում. թեման է «{topic}»: Խնդրում ենք նախ հասկանալ ընդհանուր կառուցվածքը - {branches} - և այնուհետև ուշադիր կարդացեք այն յուրաքանչյուր ճյուղում: Հանդիսատեսի կարգավորում՝ {audience}:',
+  'canvas.mindClassroom.lecture.script.overview.examples': 'Սկսեք օրինակով: «{topic}» թեման կարելի է դիտարկել որպես կյանքի կամ դասարանի տեսարան; Ամբողջ նկարի ճյուղերը նման են տարբեր տեսարանների՝ {branches}: Հանդիսատես՝ {audience}:',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'Փորձարկման կետերի ակնարկ՝ «{topic}»: Գրանցե՛ք հիմնական կետերը ըստ ուրվագծերի——{branches}: Դժվարությունը հավասարեցված է «{audience}»-ին, իսկ ռիթմը «{mastery}» է:',
+  'canvas.mindClassroom.lecture.script.branch.classroom': 'Մասնաճյուղ {index}/{total}. Տեսեք «{title}»: Նաև դրա տակ՝ {children}: Խնդրում ենք նայեք քարտեզի դիրքին, որպեսզի հասկանաք այս բաժնի դերն ամբողջությամբ:',
+  'canvas.mindClassroom.lecture.script.branch.story': 'Պատմությունը հասնում է {index} «{title}» գլխին: Հայտնվել է այս գլխում՝ {children}: Մտածեք, թե ինչպես են նրանք առաջ մղում նկարի ընդհանուր սյուժեն:',
+  'canvas.mindClassroom.lecture.script.branch.dialogue': 'Թույլ տվեք հարցնել ձեզ սա. Երբ նշում եք «{title}», ինչի՞ մասին եք մտածում: Դիագրամը տալիս է՝ {children}: Եկեք համեմատենք ({index}/{total}):',
+  'canvas.mindClassroom.lecture.script.branch.socratic': 'Հետագա հարց. Ինչո՞ւ է «{title}»-ը պետք է լինի առանձին մասնաճյուղ: Ի՞նչ կապ ունի «{children}» ենթակետի հետ: Խնդրում ենք նախ ինքներդ պատասխանեք դրան, այնուհետև դիմեք քարտեզին ({index}/{total}):',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read':
-    'Ինտենսիվ կարդացեք «{title}»-ը: Խնդրում ենք մեկ առ մեկ կարդալ ենթակա տեղեկատվությունը. {children}: Այս մասնաճյուղը գտնվում է {index}/{total} պարագրաֆում: Ուշադրություն դարձրեք ձևակերպմանը և մակարդակին.',
-  'canvas.mindClassroom.lecture.script.branch.examples':
-    'Բերեք օրինակ՝ օգնելու հասկանալ «{title}»-ը. դուք կարող եք այն պատկերացնել որպես կոնկրետ տեսարան, որի մեջ կա {children}: Մենք {index}/{total} մասնաճյուղում ենք:',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline':
-    'Փորձարկման կետ {index}/{total}՝ «{title}»: Ենթակա միավորներ՝ {children}: Վերանայելիս նախ անգիր հիշիր վերնագիրը և հետո լրացրու մանրամասները։',
-  'canvas.mindClassroom.lecture.script.closing.first_look':
-    'Ընդհանուր ակնարկ. մենք հենց նոր իմացանք «{topic}»-ի կմախքը: Խորհուրդ է տրվում նորից սկանավորել ամբողջ նկարը, նշել երկու կամ երեք կետեր, որոնք դեռ անծանոթ են ձեզ և հաջորդ անգամ սկսել այնտեղից:',
-  'canvas.mindClassroom.lecture.script.closing.review':
-    'Վերանայման եզրակացություն. Կարո՞ղ եք վերապատմել հիմնական կետերը՝ փակելով «{topic}» գիրքը: Եթե ​​մի հատված խրված է, պարզապես վերադարձեք քարտեզի վրա գտնվող բաժին և նորից անցեք դրա միջով:',
-  'canvas.mindClassroom.lecture.script.closing.teach':
-    'Դասի պատրաստում և փակում. «{topic}»-ը «{audience}»-ին սովորեցնելիս կարող եք հետևել քարտեզի հաջորդականությանը` բացում - ընդլայնում - փակում: Կարող եք նաև որոշակի ճյուղ բաժանել դասարանի հարցերի:',
-  'canvas.mindMapSideToolbar.oneSentenceIntro':
-    'Օգտագործեք մեկ նախադասություն թեման կամ փոփոխության պահանջները նկարագրելու համար և խելամտորեն ստեղծեք և կարգավորեք քարտեզը',
+  'canvas.mindClassroom.lecture.script.branch.close_read': 'Ինտենսիվ կարդացեք «{title}»-ը: Խնդրում ենք մեկ առ մեկ կարդալ ենթակա տեղեկատվությունը. {children}: Այս մասնաճյուղը գտնվում է {index}/{total} պարագրաֆում: Ուշադրություն դարձրեք ձևակերպմանը և մակարդակին.',
+  'canvas.mindClassroom.lecture.script.branch.examples': 'Բերեք օրինակ՝ օգնելու հասկանալ «{title}»-ը. դուք կարող եք այն պատկերացնել որպես կոնկրետ տեսարան, որի մեջ կա {children}: Մենք {index}/{total} մասնաճյուղում ենք:',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'Փորձարկման կետ {index}/{total}՝ «{title}»: Ենթակա միավորներ՝ {children}: Վերանայելիս նախ անգիր հիշիր վերնագիրը և հետո լրացրու մանրամասները։',
+  'canvas.mindClassroom.lecture.script.closing.first_look': 'Ընդհանուր ակնարկ. մենք հենց նոր իմացանք «{topic}»-ի կմախքը: Խորհուրդ է տրվում նորից սկանավորել ամբողջ նկարը, նշել երկու կամ երեք կետեր, որոնք դեռ անծանոթ են ձեզ և հաջորդ անգամ սկսել այնտեղից:',
+  'canvas.mindClassroom.lecture.script.closing.review': 'Վերանայման եզրակացություն. Կարո՞ղ եք վերապատմել հիմնական կետերը՝ փակելով «{topic}» գիրքը: Եթե ​​մի հատված խրված է, պարզապես վերադարձեք քարտեզի վրա գտնվող բաժին և նորից անցեք դրա միջով:',
+  'canvas.mindClassroom.lecture.script.closing.teach': 'Դասի պատրաստում և փակում. «{topic}»-ը «{audience}»-ին սովորեցնելիս կարող եք հետևել քարտեզի հաջորդականությանը` բացում - ընդլայնում - փակում: Կարող եք նաև որոշակի ճյուղ բաժանել դասարանի հարցերի:',
+  'canvas.mindMapSideToolbar.oneSentenceIntro': 'Օգտագործեք մեկ նախադասություն թեման կամ փոփոխության պահանջները նկարագրելու համար և խելամտորեն ստեղծեք և կարգավորեք քարտեզը',
   'canvas.mindMapSideToolbar.documentSummary': 'Փաստաթղթի ամփոփում',
-  'fileCenter.intro':
-    'Փաթեթը ընթացիկ աղյուսակի համար կազմակերպված աղբյուրների հավաքածու է: Երբ ավելացնում եք ֆայլեր, նշումներ կամ վեբ էջեր, դիագրամն ավտոմատ կերպով լրացնում է ճյուղերը՝ հիմնվելով այդ աղբյուրների վրա:',
+  'fileCenter.intro': 'Փաթեթը ընթացիկ աղյուսակի համար կազմակերպված աղբյուրների հավաքածու է: Երբ ավելացնում եք ֆայլեր, նշումներ կամ վեբ էջեր, դիագրամն ավտոմատ կերպով լրացնում է ճյուղերը՝ հիմնվելով այդ աղբյուրների վրա:',
   'fileCenter.defaultPackageName': 'Անանուն տվյալների փաթեթ',
   'fileCenter.packageNameLabel': 'Փաթեթի անվանումը',
   'fileCenter.createPackage': 'Ստեղծեք փաթեթ',
   'fileCenter.deletePackage': 'Ջնջել փաթեթը',
-  'fileCenter.confirmDeletePackage':
-    'Ջնջե՞լ այս փաթեթը և դրա բոլոր աղբյուրները: Այս գործողությունը հնարավոր չէ հետարկել:',
+  'fileCenter.confirmDeletePackage': 'Ջնջե՞լ այս փաթեթը և դրա բոլոր աղբյուրները: Այս գործողությունը հնարավոր չէ հետարկել:',
   'fileCenter.corpusStatus': 'Ինդեքսավորված {completed}/{total} աղբյուրներ',
   'fileCenter.noSources': 'Աղբյուր դեռ չկա, խնդրում ենք ավելացնել ստորև:',
   'fileCenter.addSource': 'ավելացնել աղբյուրը',
@@ -1417,8 +1236,7 @@ export default {
   'fileCenter.pastePlaceholder': 'Տեղադրեք նշումները կամ տեքստը որպես աղբյուր…',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
   'fileCenter.webContentPlaceholder': 'Կպցրեք կամ մուտքագրեք վեբ էջի տեքստը որպես աղբյուր…',
-  'fileCenter.saveDiagramForRag':
-    'Խնդրում ենք նախ պահպանեք գծապատկերը՝ փաթեթը կապակցելու և RAG-ի առբերումը միացնելու համար:',
+  'fileCenter.saveDiagramForRag': 'Խնդրում ենք նախ պահպանեք գծապատկերը՝ փաթեթը կապակցելու և RAG-ի առբերումը միացնելու համար:',
   'fileCenter.statusReady': 'Պատրաստ է · RAG-ը միացված է',
   'fileCenter.statusPending': 'Ավելացված է',
   'fileCenter.statusIndexing': 'Ինդեքսավորում…',
@@ -1426,8 +1244,7 @@ export default {
   'fileCenter.statusFailed': 'ձախողել',
   'fileCenter.chunkingTooltip': 'Հատված շարժիչներ և ռեժիմներ (H = հիերարխիա)',
   'fileCenter.featureDisabledTitle': 'Գիտելիքի տարածքը միացված չէ',
-  'fileCenter.featureDisabledHint':
-    'Փաստաթղթերի ամփոփագրերը հասանելի են, երբ «Գիտելիքի տարածություն» գործառույթը միացված է:',
+  'fileCenter.featureDisabledHint': 'Փաստաթղթերի ամփոփագրերը հասանելի են, երբ «Գիտելիքի տարածություն» գործառույթը միացված է:',
   'fileCenter.createFailed': 'Չհաջողվեց ստեղծել փաթեթ',
   'fileCenter.updateFailed': 'Չհաջողվեց թարմացնել փաթեթը',
   'fileCenter.deleteFailed': 'Չհաջողվեց ջնջել',
@@ -1436,14 +1253,10 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'Փակել ուրվագիծը',
   'canvas.mindMapSideToolbar.outlineEmpty': 'Հանգույցի բովանդակություն դեռ չկա',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'AI խելացի սերունդ',
-  'canvas.mindMapSideToolbar.outlineEditHint':
-    'Կրկնակի սեղմեք հանգույցի տեքստը՝ այն իրական ժամանակում ուղղակիորեն փոփոխելու համար:',
-  'canvas.mindMapSideToolbar.outlineIntro':
-    'Օգտագործեք ուրվագիծը՝ քարտեզի կառուցվածքը խմբագրելու համար, քաշեք և թողեք՝ կարգը կարգավորելու համար և տեղադրեք մի քանի տող՝ դրանք խմբաքանակով ավելացնելու համար:',
-  'canvas.mindMapSideToolbar.outlineDragHint':
-    'Քաշեք և թողեք՝ կարգը կարգավորելու համար; դրեք այն հանգույցից վերև/ներքև՝ եղբայրների տեղափոխման համար, և դրեք այն մեջտեղում՝ մանկական հանգույցի համար',
-  'canvas.mindMapSideToolbar.outlinePasteHint':
-    'Հանգույցն ընտրելուց և տեքստի մի քանի տող տեղադրելուց հետո նույն մակարդակի հանգույցները կարող են խմբաքանակով ավելացվել',
+  'canvas.mindMapSideToolbar.outlineEditHint': 'Կրկնակի սեղմեք հանգույցի տեքստը՝ այն իրական ժամանակում ուղղակիորեն փոփոխելու համար:',
+  'canvas.mindMapSideToolbar.outlineIntro': 'Օգտագործեք ուրվագիծը՝ քարտեզի կառուցվածքը խմբագրելու համար, քաշեք և թողեք՝ կարգը կարգավորելու համար և տեղադրեք մի քանի տող՝ դրանք խմբաքանակով ավելացնելու համար:',
+  'canvas.mindMapSideToolbar.outlineDragHint': 'Քաշեք և թողեք՝ կարգը կարգավորելու համար; դրեք այն հանգույցից վերև/ներքև՝ եղբայրների տեղափոխման համար, և դրեք այն մեջտեղում՝ մանկական հանգույցի համար',
+  'canvas.mindMapSideToolbar.outlinePasteHint': 'Հանգույցն ընտրելուց և տեքստի մի քանի տող տեղադրելուց հետո նույն մակարդակի հանգույցները կարող են խմբաքանակով ավելացվել',
   'canvas.mindMapPaste.inserted': 'Տեղադրված են {count} եղբայրական հանգույցներ',
   'canvas.mindMapPaste.truncated': 'Սահմանաչափը գերազանցվել է, զետեղված են միայն առաջին 50 տողերը',
   'canvas.mindMapSideToolbar.realtimeSync': 'Իրական ժամանակի համաժամացում',
@@ -1453,53 +1266,40 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'ջնջել մասնաճյուղը',
   'canvas.mindMapSideToolbar.expandBranch': 'Ընդլայնել մասնաճյուղը',
   'canvas.mindMapSideToolbar.collapseBranch': 'փակել մասնաճյուղը',
-  'canvas.mindMapSideToolbar.aiGenerateDesc':
-    'Ելնելով ընթացիկ թեմայից, խելամտորեն ընդարձակեք մտքի քարտեզի կառուցվածքը մեկ նախադասությամբ:',
+  'canvas.mindMapSideToolbar.aiGenerateDesc': 'Ելնելով ընթացիկ թեմայից, խելամտորեն ընդարձակեք մտքի քարտեզի կառուցվածքը մեկ նախադասությամբ:',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'Բացեք խոռոչի փակագծի դիագրամը',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'Դուրս եկեք փորված փակագծի դիագրամից',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'Վերականգնել ամբողջական պատկերը',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'վերականգնել պատկերակը',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
-    'Վերականգնումը կվերագրի ընթացիկ պատկերը պատկերով նախքան խոռոչի մեջ մտնելը: Խոռոչված հանգույցները կլրացվեն, և ձեր փոխած տեքստը կծածկվի: Շարունակե՞լ',
-  'canvas.mindMapSideToolbar.learningSheetIntro':
-    'Ընտրեք մեթոդ՝ փորված փայտամածի գծապատկեր ստեղծելու համար, որը հարմար է դասարանում պրակտիկայի և վերանայման համար:',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'Վերականգնումը կվերագրի ընթացիկ պատկերը պատկերով նախքան խոռոչի մեջ մտնելը: Խոռոչված հանգույցները կլրացվեն, և ձեր փոխած տեքստը կծածկվի: Շարունակե՞լ',
+  'canvas.mindMapSideToolbar.learningSheetIntro': 'Ընտրեք մեթոդ՝ փորված փայտամածի գծապատկեր ստեղծելու համար, որը հարմար է դասարանում պրակտիկայի և վերանայման համար:',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'Թողեք բոլորը դատարկ',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
-    'Բացի կենտրոնական թեմայից, մնացած բոլոր հանգույցները փորված են, և հղումների պատասխանները ցուցադրվում են դիագրամի տակ:',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'Բացի կենտրոնական թեմայից, մնացած բոլոր հանգույցները փորված են, և հղումների պատասխանները ցուցադրվում են դիագրամի տակ:',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Անջատեք բոլոր հանգույցները',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'Պատահականորեն մնացել է դատարկ',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
-    'Համակարգը պատահականորեն ինքնաբերաբար դուրս է հանում հանգույցների մոտ 20%-ը, և հղման պատասխանը ցուցադրվում է դիագրամի տակ:',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
-    '{count} հանգույցները փորվել են · Esc փակելու համար',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'Համակարգը պատահականորեն ինքնաբերաբար դուրս է հանում հանգույցների մոտ 20%-ը, և հղման պատասխանը ցուցադրվում է դիագրամի տակ:',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} հանգույցները փորվել են · Esc փակելու համար',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Պատվերով խոռոչներ',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
-    'Մկնիկը վերածվում է մուրճի, կտտացրեք հանգույցի վրա՝ այն փորելու համար; կրկին սեղմեք վերականգնելու համար:',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'Մկնիկը վերածվում է մուրճի, կտտացրեք հանգույցի վրա՝ այն փորելու համար; կրկին սեղմեք վերականգնելու համար:',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'Բացված · Անցկացրեց {count} հանգույցներ',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
-    'Խոռոչի ռեժիմում · Խնդրում ենք սեղմել կտավի վրա գտնվող հանգույցը',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'Խոռոչի ռեժիմում · Խնդրում ենք սեղմել կտավի վրա գտնվող հանգույցը',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'Պատվերով նոկաուտ ռեժիմ',
-  'canvas.mindMapSideToolbar.learningSheetPickHint':
-    'Կտտացրեք հանգույցի վրա՝ փորելու համար, նորից կտտացրեք՝ վերականգնելու համար · {count}-ը փորված է · Esc դուրս գալու համար',
+  'canvas.mindMapSideToolbar.learningSheetPickHint': 'Կտտացրեք հանգույցի վրա՝ փորելու համար, նորից կտտացրեք՝ վերականգնելու համար · {count}-ը փորված է · Esc դուրս գալու համար',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'Ավարտել',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
-    'Կենտրոնական հանգույցը և կառուցվածքի հանգույցը չեն կարող փորվել',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'Կենտրոնական հանգույցը և կառուցվածքի հանգույցը չեն կարող փորվել',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Անջատեք հանգույցները',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'Պատահականորեն խոռոչել հանգույցները',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'Վերականգնել հանգույցի տեքստը',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'Թաքցնել հղման պատասխանները',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'Պահպանեք հղման պատասխանները',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
-    'Երբ փակ է, պատասխանը չի ցուցադրվում նոկաուտի տարածքում գտնվող կտավի վրա',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'Երբ փակ է, պատասխանը չի ցուցադրվում նոկաուտի տարածքում գտնվող կտավի վրա',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Կտավի տեղեկատու պատասխաններ',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'ցույց տալ',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'թաքցնել',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'Դյուրանցման ստեղնը՝ Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'Բացեք MindMate-ը',
-  'canvas.toolbar.learningSheetExportNudgeTitle':
-    'Ստեղծեք ուսումնական թերթիկներ մեկ սեղմումով՝ վերանայումն ավելի արդյունավետ դարձնելու համար',
-  'canvas.toolbar.learningSheetExportNudgeDesc':
-    'Արտահանեք պատկերներ կամ PDF ֆայլեր՝ տպելու և ուսանողների հետ կիսվելու համար՝ պրակտիկայի համար:',
+  'canvas.toolbar.learningSheetExportNudgeTitle': 'Ստեղծեք ուսումնական թերթիկներ մեկ սեղմումով՝ վերանայումն ավելի արդյունավետ դարձնելու համար',
+  'canvas.toolbar.learningSheetExportNudgeDesc': 'Արտահանեք պատկերներ կամ PDF ֆայլեր՝ տպելու և ուսանողների հետ կիսվելու համար՝ պրակտիկայի համար:',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'գիտեր',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'Այլևս մի հիշեցրեք',
   'diagram.flow.newCause': 'նոր պատճառներ',
@@ -1578,12 +1378,9 @@ export default {
   'editor.unsavedChanges': 'Կան չպահված փոփոխություններ',
   'editor.savedSuccess': 'փրկված',
   'editor.saveNeedsLogin': 'Խնդրում ենք մուտք գործել և պահպանել',
-  'editor.saveWaitForGeneration':
-    'Խնդրում ենք սպասել մինչև AI-ի սերունդը ավարտվի, նախքան պահպանելը:',
-  'editor.saveBlockedSubgraphPreview':
-    'Խնդրում ենք ընդունել կամ հեռացնել AI-ի ենթապատկերի նախադիտումը նախքան պահպանելը:',
-  'editor.saveBlockedCollabActive':
-    'Պահպանեք փոփոխություններն ըստ համագործակցության նիստի՝ ուղիղ համագործակցության ընթացքում',
+  'editor.saveWaitForGeneration': 'Խնդրում ենք սպասել մինչև AI-ի սերունդը ավարտվի, նախքան պահպանելը:',
+  'editor.saveBlockedSubgraphPreview': 'Խնդրում ենք ընդունել կամ հեռացնել AI-ի ենթապատկերի նախադիտումը նախքան պահպանելը:',
+  'editor.saveBlockedCollabActive': 'Պահպանեք փոփոխություններն ըստ համագործակցության նիստի՝ ուղիղ համագործակցության ընթացքում',
   'editor.saveBlockedCollabGuest': 'Միայն հյուրընկալողը կարող է խնայել համագործակցության ընթացքում',
   'editor.saveNothingToSave': 'Nothing to save yet',
   'editor.saveFailed': 'Պահումը ձախողվեց, նորից փորձեք',
@@ -1593,8 +1390,7 @@ export default {
   'editor.redo': 'Կրկնել',
   'editor.saveDiagram': 'Պահպանել գծապատկերը',
   'editor.selectDiagramType': 'Ընտրեք գծապատկերի տեսակը',
-  'editor.slotsFull':
-    'Տարածքը լցված է, և ավտոմատ խնայողություն հնարավոր չէ։ Խնդրում ենք ջնջել առկա պատկերակները՝ տարածք ազատելու համար:',
+  'editor.slotsFull': 'Տարածքը լցված է, և ավտոմատ խնայողություն հնարավոր չէ։ Խնդրում ենք ջնջել առկա պատկերակները՝ տարածք ազատելու համար:',
   'editor.undo': 'Չեղարկել',
   'editor.zoomIn': 'մեծացնել',
   'editor.zoomOut': 'փոքրացնել',
@@ -1634,8 +1430,7 @@ export default {
   'landing.diagramGrid.tree_map.title': 'ծառի դիագրամ',
   'landing.diagramGrid.voice_notes.desc': 'Ստեղծված քարտեզի գրանցում',
   'landing.diagramGrid.voice_notes.title': 'Ձայնային նշումներ',
-  'landing.template.freePlaceholder':
-    'Նկարագրեք թեման կամ կառուցվածքային պահանջները, ինչպիսիք են ճյուղերը, քայլերը, կատեգորիաները… կամ ընտրեք նկարազարդման ձևանմուշ ներքևից',
+  'landing.template.freePlaceholder': 'Նկարագրեք թեման կամ կառուցվածքային պահանջները, ինչպիսիք են ճյուղերը, քայլերը, կատեգորիաները… կամ ընտրեք նկարազարդման ձևանմուշ ներքևից',
   'landing.template.slot.criterion': 'Դասակարգման չափանիշներ',
   'landing.template.slot.event': 'իրադարձություն',
   'landing.template.slot.itemA': 'Բանը Ա',
@@ -1658,8 +1453,7 @@ export default {
   'mindgraphLanding.dialogSharedTitle': 'Համագործակցեք միասին',
   'mindgraphLanding.import': 'ներմուծում',
   'mindgraphLanding.languageMenuTitle': 'Լեզուն (ինտերֆեյս համաժամանակացված AI ելքի հետ)',
-  'mindgraphLanding.inputPlaceholder':
-    'Նկարագրեք ձեր պատկերակը կամ ստորև ընտրեք պատկերակի հատուկ ձևանմուշ...',
+  'mindgraphLanding.inputPlaceholder': 'Նկարագրեք ձեր պատկերակը կամ ստորև ընտրեք պատկերակի հատուկ ձևանմուշ...',
   'mindgraphLanding.join': 'միանալ',
   'mindgraphLanding.joinFailed': 'Չհաջողվեց միանալ',
   'mindgraphLanding.joinPresentationFailed': 'Չհաջողվեց միանալ ցուցադրությանը',
@@ -1668,12 +1462,10 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'Չհաջողվեց բեռնել ներհամալսարանային նստաշրջանը',
   'mindgraphLanding.networkError': 'ցանցի սխալ',
   'mindgraphLanding.networkErrorJoin': 'Ցանցի սխալ, միացումը ձախողվեց',
-  'mindgraphLanding.orgSessionsEmpty':
-    'Ներկա պահին չկան համալսարանական համագործակցության նիստեր միանալու համար (կոլեգաները պետք է միացված լինեն «համագործակցությունը համալսարանում»):',
+  'mindgraphLanding.orgSessionsEmpty': 'Ներկա պահին չկան համալսարանական համագործակցության նիստեր միանալու համար (կոլեգաները պետք է միացված լինեն «համագործակցությունը համալսարանում»):',
   'mindgraphLanding.participantsOnline': '{n} մարդիկ առցանց',
   'mindgraphLanding.schoolCollab': 'Համագործակցություն համալսարանում',
-  'mindgraphLanding.sharedCodeHint':
-    'Մուտքագրեք հրավերի կոդը (xxx-xxx)՝ մյուս կողմի համատեղ նիստին միանալու համար:',
+  'mindgraphLanding.sharedCodeHint': 'Մուտքագրեք հրավերի կոդը (xxx-xxx)՝ մյուս կողմի համատեղ նիստին միանալու համար:',
   'mindgraphLanding.sharedCollab': 'Համագործակցեք միասին',
   'mindgraphLanding.joinDiagramEdit': 'Ավելացնել պատկերակների խմբագրիչ',
   'mindgraphLanding.welcome': '{username}Բարև, ես MindGraph AI մտածողության դիագրամի օգնականն եմ',
@@ -1746,8 +1538,7 @@ export default {
   'canvas.ribbon.tip.deleteNode': 'Ջնջել ընտրված հանգույցը և նրա զավակ հանգույցները',
   'canvas.ribbon.tip.import': 'Ներմուծեք մտքի քարտեզները ֆայլերից',
   'canvas.ribbon.tip.export': 'Արտահանել որպես պատկեր, փաստաթուղթ կամ համօգտագործում',
-  'canvas.ribbon.tip.learningSheet':
-    'Ընտրեք հանգույցներ քարտեզից՝ ուսումնական թերթիկ ստեղծելու համար',
+  'canvas.ribbon.tip.learningSheet': 'Ընտրեք հանգույցներ քարտեզից՝ ուսումնական թերթիկ ստեղծելու համար',
   'canvas.ribbon.tip.presentation': 'Ցուցադրել այս քարտեզը ամբողջ էկրանով',
   'canvas.ribbon.tip.explain': 'Թող AI-ն մեկնաբանի ընտրված հանգույցները',
   'canvas.ribbon.tip.classroom': 'Թույլ տվեք, որ AI ուսուցիչը ձեզ առաջնորդի այս քարտեզով',
@@ -1759,8 +1550,7 @@ export default {
   'canvas.ribbon.shareToSeminar': 'Share to seminar',
   'canvas.ribbon.shareToSeminarTip': 'Send this saved diagram to a live seminar',
   'canvas.ribbon.shareToSeminarEmpty': 'No live seminar',
-  'canvas.ribbon.shareToSeminarHint':
-    'Start or join a seminar in MindMate, then come back to share this diagram.',
+  'canvas.ribbon.shareToSeminarHint': 'Start or join a seminar in MindMate, then come back to share this diagram.',
   'canvas.ribbon.shareToSeminarConfirm': 'Share',
   'canvas.ribbon.shareToSeminarNote': 'Add a note (optional)',
   'canvas.ribbon.shareToSeminarDone': 'Shared to "{title}"',
@@ -1792,8 +1582,7 @@ export default {
   'canvas.ribbon.historyRenamed': 'Snapshot-ը վերանվանվել է',
   'canvas.ribbon.historyRenameFailed': 'Չհաջողվեց վերանվանել, նորից փորձեք',
   'canvas.ribbon.historyDelete': 'Ջնջել նկարը',
-  'canvas.ribbon.historyDeleteConfirm':
-    'Իսկապե՞ս ուզում եք ջնջել «{name}»-ը: Այս գործողությունը հնարավոր չէ հետարկել:',
+  'canvas.ribbon.historyDeleteConfirm': 'Իսկապե՞ս ուզում եք ջնջել «{name}»-ը: Այս գործողությունը հնարավոր չէ հետարկել:',
   'canvas.ribbon.historyEmpty': 'Պահելուց հետո այստեղ կցուցադրվի պատմական տարբերակը',
   'canvas.ribbon.historyRestoreUndo': 'Մինչև ընթացիկ տարբերակը վերականգնելը',
   'canvas.ribbon.groupDanger': 'վերակայել',
@@ -1826,36 +1615,28 @@ export default {
   'canvas.ribbon.docGenerate': 'Փաստաթղթերի ստեղծում',
   'canvas.ribbon.webGenerate': 'Վեբ հղումների ստեղծում',
   'canvas.ribbon.voiceSummary': 'Ձայնագրման ամփոփում',
-  'canvas.ribbon.sourceLocked':
-    'Ընթացիկ քարտեզը որպես աղբյուր օգտագործել է {source}: Խնդրում ենք ստեղծել նոր քարտեզ՝ նախքան այլ սերնդի մեթոդի անցնելը:',
+  'canvas.ribbon.sourceLocked': 'Ընթացիկ քարտեզը որպես աղբյուր օգտագործել է {source}: Խնդրում ենք ստեղծել նոր քարտեզ՝ նախքան այլ սերնդի մեթոդի անցնելը:',
   'canvas.ribbon.sourceKind.doc': 'փաստաթուղթ',
   'canvas.ribbon.sourceKind.web': 'Վեբ հղում',
   'canvas.ribbon.sourceKind.voice': 'ձայնագրություն',
   'canvas.ribbon.assocLine': 'կապված գիծ',
-  'canvas.ribbon.assocLineHint':
-    'Միանալու համար սեղմեք մեկ այլ հանգույցի վրա: Esc կամ դատարկ կտավ՝ չեղարկելու համար:',
-  'canvas.ribbon.assocLineSameSide':
-    'Ասոցիացիայի գծերը կարող են միացնել միայն նույն կողմի հանգույցները',
+  'canvas.ribbon.assocLineHint': 'Միանալու համար սեղմեք մեկ այլ հանգույցի վրա: Esc կամ դատարկ կտավ՝ չեղարկելու համար:',
+  'canvas.ribbon.assocLineSameSide': 'Ասոցիացիայի գծերը կարող են միացնել միայն նույն կողմի հանգույցները',
   'canvas.ribbon.assocLineDelete': 'Ջնջել կապված տողերը',
   'canvas.ribbon.summary': 'ամփոփում',
   'canvas.ribbon.insertImage': 'նկար',
   'canvas.ribbon.insertIcon': 'պատկերակը',
   'canvas.ribbon.insertLink': 'Հղում',
   'canvas.ribbon.makeLearningSheet': 'Կազմեք ուսումնական թերթիկ',
-  'canvas.ribbon.makeLearningSheetHint':
-    'Ստեղծեք ուսումնական թերթիկներ մեկ սեղմումով՝ վերանայումն ավելի արդյունավետ դարձնելու համար',
+  'canvas.ribbon.makeLearningSheetHint': 'Ստեղծեք ուսումնական թերթիկներ մեկ սեղմումով՝ վերանայումն ավելի արդյունավետ դարձնելու համար',
   'canvas.dragPractice.toolbar': 'Քաշել և թողնել վարժություն',
-  'canvas.dragPractice.toolbarTip':
-    'Դասարանում քաշել-թողնել լրացում. անկախ բացում, բառի կտորները հետ քաշելով նկարի մեջ՝ ստուգման համար',
+  'canvas.dragPractice.toolbarTip': 'Դասարանում քաշել-թողնել լրացում. անկախ բացում, բառի կտորները հետ քաշելով նկարի մեջ՝ ստուգման համար',
   'canvas.dragPractice.title': 'Քաշել և թողնել վարժություն',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint':
-    'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint':
-    'Սեղմեք հանգույցը՝ այն դատարկ դարձնելու համար · {count} ընտրված է · Սեղմեք ստորև՝ ավարտից հետո սկսելու համար',
-  'canvas.dragPractice.pickThenStart':
-    'Խնդրում ենք սեղմել հանգույցի վրա՝ այն որպես դատարկ տարածք սահմանելու համար, այնուհետև սեղմեք «Սկսել պրակտիկան» աջ կողմում',
+  'canvas.dragPractice.pickHint': 'Սեղմեք հանգույցը՝ այն դատարկ դարձնելու համար · {count} ընտրված է · Սեղմեք ստորև՝ ավարտից հետո սկսելու համար',
+  'canvas.dragPractice.pickThenStart': 'Խնդրում ենք սեղմել հանգույցի վրա՝ այն որպես դատարկ տարածք սահմանելու համար, այնուհետև սեղմեք «Սկսել պրակտիկան» աջ կողմում',
   'canvas.dragPractice.start': 'Սկսեք զբաղվել',
   'canvas.dragPractice.restart': 'վերսկսել',
   'canvas.dragPractice.restarted': 'Պրակտիկան վերսկսվել է',
@@ -1863,21 +1644,16 @@ export default {
   'canvas.dragPractice.allDone': 'Ամեն ինչ արված է, հիանալի:',
   'canvas.dragPractice.needBlanks': 'Խնդրում ենք նախ ընտրել առնվազն մեկ պրակտիկա',
   'canvas.dragPractice.fullBlankTitle': 'դատարկիր բոլորը',
-  'canvas.dragPractice.fullBlankDesc':
-    'Պահպանեք կենտրոնական հանգույցը և գործարկելուց առաջ դրեք մնացածը դատարկելու համար',
+  'canvas.dragPractice.fullBlankDesc': 'Պահպանեք կենտրոնական հանգույցը և գործարկելուց առաջ դրեք մնացածը դատարկելու համար',
   'canvas.dragPractice.randomTitle': 'պատահական խոռոչում',
-  'canvas.dragPractice.randomDesc':
-    'Սկսեք պատահականորեն ընտրելով որոշ հանգույցներ որպես թափուր աշխատատեղեր:',
+  'canvas.dragPractice.randomDesc': 'Սկսեք պատահականորեն ընտրելով որոշ հանգույցներ որպես թափուր աշխատատեղեր:',
   'canvas.dragPractice.customTitle': 'Ձեռքով սեղմեք',
-  'canvas.dragPractice.customDesc':
-    'Կտտացրեք կտավի վրա դատարկ տարածության վրա, որպեսզի սկսեք զբաղվել',
-  'canvas.dragPractice.protectedNode':
-    'Կենտրոնական հանգույցները չեն կարող օգտագործվել որպես գործնական տարածքներ',
+  'canvas.dragPractice.customDesc': 'Կտտացրեք կտավի վրա դատարկ տարածության վրա, որպեսզի սկսեք զբաղվել',
+  'canvas.dragPractice.protectedNode': 'Կենտրոնական հանգույցները չեն կարող օգտագործվել որպես գործնական տարածքներ',
   'canvas.dragPractice.emptyNode': 'Դատարկ հանգույցները չեն կարող օգտագործվել որպես պրակտիկա',
   'canvas.ribbon.selectTwoNodes': 'Խնդրում ենք նախ ընտրել երկու հանգույց',
   'canvas.ribbon.insertComingSoon': 'Տեղադրման հնարավորությունը շուտով հասանելի կլինի',
-  'canvas.ribbon.summaryNeedSiblings':
-    'Խնդրում ենք ընտրել հաջորդական հանգույցներ նույն մայր հանգույցի տակ',
+  'canvas.ribbon.summaryNeedSiblings': 'Խնդրում ենք ընտրել հաջորդական հանգույցներ նույն մայր հանգույցի տակ',
   'canvas.ribbon.summaryDelete': 'Ջնջել ամփոփագիրը',
   'canvas.ribbon.linkName': 'անունը',
   'canvas.ribbon.linkUrl': 'Հղման հասցեն',
@@ -1886,16 +1662,14 @@ export default {
   'canvas.ribbon.imageUrl': 'Պատկերի հասցե',
   'canvas.ribbon.imagePick': 'Ընտրեք նկարը',
   'canvas.ribbon.imageInvalid': 'Խնդրում ենք մուտքագրել վավեր պատկերի հասցե կամ ընտրել ֆայլ',
-  'canvas.ribbon.imageTooLarge':
-    'Պատկերը չափազանց մեծ է, խնդրում ենք փոխեք ավելի փոքր ֆայլի կամ օգտագործեք URL-ը',
+  'canvas.ribbon.imageTooLarge': 'Պատկերը չափազանց մեծ է, խնդրում ենք փոխեք ավելի փոքր ֆայլի կամ օգտագործեք URL-ը',
   'canvas.ribbon.imageConfirm': 'նկար ավելացնել',
   'canvas.ribbon.clearIcon': 'հեռացնել պատկերակը',
   'canvas.ribbon.openLink': 'բաց հղում',
   'canvas.ribbon.enlargeImage': 'Սեղմեք պատկերը մեծացնելու համար',
   'canvas.ribbon.aiHero.doc.ribbon': 'Փաստաթղթերի ճշգրտում',
   'canvas.ribbon.aiHero.doc.title': 'Վերբեռնեք փաստաթղթեր',
-  'canvas.ribbon.aiHero.doc.line1':
-    'Փաստաթղթերը փոխակերպեք մտքի քարտեզների՝ խելամտորեն ճշգրտելու հիմնական կետերը',
+  'canvas.ribbon.aiHero.doc.line1': 'Փաստաթղթերը փոխակերպեք մտքի քարտեզների՝ խելամտորեն ճշգրտելու հիմնական կետերը',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'Քարտեզի ընթերցման վեբ էջ',
   'canvas.ribbon.aiHero.web.title': 'Վեբ հղման տառադարձում',
@@ -1904,8 +1678,7 @@ export default {
   'canvas.ribbon.aiHero.voice.ribbon': 'Հանդիպման արտեֆակտ',
   'canvas.ribbon.aiHero.voice.title': 'Միացրեք իրական ժամանակի ձայնագրությունը',
   'canvas.ribbon.aiHero.voice.line1': 'Իրական ժամանակի խոսքից տեքստ',
-  'canvas.ribbon.aiHero.voice.line2':
-    'Համաժամանակյա թարգմանություն և առանցքային կետերի խելացի ամփոփում',
+  'canvas.ribbon.aiHero.voice.line2': 'Համաժամանակյա թարգմանություն և առանցքային կետերի խելացի ամփոփում',
   'canvas.ribbon.aiHero.chat.ribbon': 'Զրույցի ներմուծում',
   'canvas.ribbon.aiHero.chat.title': 'Ներմուծեք զրույցի պատմությունը',
   'canvas.ribbon.aiHero.chat.line1': 'Միացրեք ընթերցողին` օգտագործելով զուգավորման կոդը',
@@ -1916,23 +1689,19 @@ export default {
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'Փակեք փակագիծը',
   'canvas.ribbon.aiHero.learningSheet.title': 'Հորատված փակագծի դիագրամ',
-  'canvas.ribbon.aiHero.learningSheet.line1':
-    'Ընտրեք պատահական կամ հարմարեցված խոռոչներ, որոնք հարմար են դասարանային պրակտիկայի և վերանայման համար',
+  'canvas.ribbon.aiHero.learningSheet.line1': 'Ընտրեք պատահական կամ հարմարեցված խոռոչներ, որոնք հարմար են դասարանային պրակտիկայի և վերանայման համար',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'ուղեղային փոթորիկ',
   'canvas.ribbon.aiHero.brainstorm.title': 'AI ուղեղային փոթորիկ',
   'canvas.ribbon.aiHero.brainstorm.line1': 'Ընտրեք հանգույցը՝ ճյուղային առաջարկներ ստեղծելու համար',
-  'canvas.ribbon.aiHero.brainstorm.line2':
-    'Ստուգեք այն և կիրառեք այն քարտեզի վրա կամ քաշեք այն կտավի վրա:',
+  'canvas.ribbon.aiHero.brainstorm.line2': 'Ստուգեք այն և կիրառեք այն քարտեզի վրա կամ քաշեք այն կտավի վրա:',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'Փոխել երկխոսությունը',
   'canvas.ribbon.aiHero.oneSentence.title': 'Զրույցի փոփոխություն',
-  'canvas.ribbon.aiHero.oneSentence.line1':
-    'Մեկ նախադասությամբ նկարագրեք թեման կամ փոփոխության խնդրանքը',
+  'canvas.ribbon.aiHero.oneSentence.line1': 'Մեկ նախադասությամբ նկարագրեք թեման կամ փոփոխության խնդրանքը',
   'canvas.ribbon.aiHero.oneSentence.line2': 'Խելացիորեն ստեղծեք և կարգավորեք քարտեզները',
   'canvas.ribbon.aiHero.link.ribbon': 'ներդիր',
   'canvas.ribbon.aiHero.link.title': 'Ավելացնել հղում',
-  'canvas.ribbon.aiHero.link.line1':
-    'Հանգույցի ցուցադրման անունը, ամբողջական հասցեն թաքնված է հղման պատկերակում',
+  'canvas.ribbon.aiHero.link.line1': 'Հանգույցի ցուցադրման անունը, ամբողջական հասցեն թաքնված է հղման պատկերակում',
   'canvas.ribbon.aiHero.link.line2': '',
   'canvas.hero.image.ribbon': 'ներդիր',
   'canvas.hero.image.title': 'նկար ավելացնել',
@@ -1944,23 +1713,19 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'ներդիր',
   'canvas.hero.math.title': 'Տեղադրեք բանաձևը',
-  'canvas.hero.math.line1':
-    'LaTeX մուտք գործելու համար օգտագործեք բանաձևի ստեղնաշարը, այնուհետև հաստատումից հետո գրեք հանգույցը:',
+  'canvas.hero.math.line1': 'LaTeX մուտք գործելու համար օգտագործեք բանաձևի ստեղնաշարը, այնուհետև հաստատումից հետո գրեք հանգույցը:',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'համագործակցություն',
   'canvas.hero.collab.title': 'Առցանց համագործակցություն',
-  'canvas.hero.collab.line1':
-    'Միացրեք ներդպրոցական կամ հրավեր կոդի համագործակցությունը՝ գործընկերներին հրավիրելու նկարները միասին փոփոխելու',
+  'canvas.hero.collab.line1': 'Միացրեք ներդպրոցական կամ հրավեր կոդի համագործակցությունը՝ գործընկերներին հրավիրելու նկարները միասին փոփոխելու',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'Արտահանում',
   'canvas.hero.worksheet.title': 'Export as DOC/PDF',
-  'canvas.hero.worksheet.line1':
-    'Սահմանեք ուսումնական թերթի վերնագրի և թղթի ընտրանքները, նախադիտեք և արտահանեք',
+  'canvas.hero.worksheet.line1': 'Սահմանեք ուսումնական թերթի վերնագրի և թղթի ընտրանքները, նախադիտեք և արտահանեք',
   'canvas.hero.worksheet.line2': '',
   'canvas.hero.slotFull.ribbon': 'Պատկերասրահ',
   'canvas.hero.slotFull.title': 'Պատկերասրահը լիքն է',
-  'canvas.hero.slotFull.line1':
-    'Խնդրում ենք ջնջել գոյություն ունեցող պատկերակը և պահպանել ընթացիկ պատկերակը',
+  'canvas.hero.slotFull.line1': 'Խնդրում ենք ջնջել գոյություն ունեցող պատկերակը և պահպանել ընթացիկ պատկերակը',
   'canvas.hero.slotFull.line2': '',
   'canvas.voiceCommandGuide.title': 'Voice command guide',
   'canvas.voiceCommandGuide.collapse': 'Collapse voice command guide',

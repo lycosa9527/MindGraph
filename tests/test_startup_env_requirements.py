@@ -23,7 +23,6 @@ _FLAGS_OFF = (
 def _ready_env(monkeypatch: pytest.MonkeyPatch) -> None:
     """A .env that satisfies the startup gate."""
     monkeypatch.setenv("DEBUG", "True")
-    monkeypatch.setenv("AUTH_MODE", "standard")
     monkeypatch.setenv("CAPTCHA_PROVIDER", "legacy")
     monkeypatch.setenv("DATABASE_URL", "postgresql://mindgraph_user:pw@localhost:5432/mindgraph")
     monkeypatch.setenv("QWEN_API_KEY", "sk-test-key")

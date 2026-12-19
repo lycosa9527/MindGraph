@@ -57,16 +57,14 @@ export default {
   'canvas.worksheetText.hide': 'ซ่อน',
   'canvas.worksheetText.instructionLabel': 'คำอธิบาย',
   'canvas.worksheetText.instructionPrefix': 'งาน:',
-  'canvas.worksheetText.modalHint':
-    'ส่งออก PDF สำหรับพิมพ์ ส่งออกเอกสารสำหรับช่องชื่อ/ชั้นที่แก้ไขได้ ไดอะแกรมยังเป็นรูปภาพ',
+  'canvas.worksheetText.modalHint': 'ส่งออก PDF สำหรับพิมพ์ ส่งออกเอกสารสำหรับช่องชื่อ/ชั้นที่แก้ไขได้ ไดอะแกรมยังเป็นรูปภาพ',
   'canvas.worksheetText.headerCaptureFailed': 'สร้างส่วนหัวใบงานไม่ได้ ส่งออก PDF โดยไม่มีส่วนหัว',
   'canvas.worksheetText.modalTitle': 'ส่งออกเป็น DOCX/PDF',
   'canvas.worksheetText.learningSheetMode': 'เรียนโหมดเดี่ยว',
   'canvas.worksheetText.learningSheetModeOn': 'เปิดเครื่อง',
   'canvas.worksheetText.learningSheetModeOff': 'ปิด',
   'canvas.worksheetText.learningSheetPanelTitle': 'ศึกษาหัวเรื่องเดียว',
-  'canvas.worksheetText.learningSheetPanelHint':
-    'ตัวเลือกต่อไปนี้ใช้ได้เฉพาะในโหมดเอกสารการเรียนรู้และจะปรากฏเหนือไอคอน',
+  'canvas.worksheetText.learningSheetPanelHint': 'ตัวเลือกต่อไปนี้ใช้ได้เฉพาะในโหมดเอกสารการเรียนรู้และจะปรากฏเหนือไอคอน',
   'canvas.worksheetText.exportSettings': 'ตัวเลือกการส่งออก',
   'canvas.worksheetText.previewDiagram': 'ไดอะแกรม',
   'canvas.worksheetText.previewEmpty': 'เปิดช่องเพื่อดูตัวอย่างส่วนหัวใบเรียนรู้',
@@ -101,21 +99,17 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'คอนทราสต์ขึ้นและลง',
   'canvas.worksheetText.compareSourceCurrent': 'ผ้าใบปัจจุบัน',
   'canvas.worksheetText.compareSnapshotOption': 'เวอร์ชัน {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint':
-    'คุณสามารถเลือกผืนผ้าใบปัจจุบัน หากมีผลลัพธ์ของโมเดลหรือเวอร์ชันในอดีตหลายรายการ ผลลัพธ์เหล่านั้นจะปรากฏในรายการด้วย',
-  'canvas.worksheetText.compareCaptureFailed':
-    'การส่งออกการเปรียบเทียบรูปภาพคู่ล้มเหลว โปรดลองอีกครั้งในภายหลัง',
+  'canvas.worksheetText.compareSourcesHint': 'คุณสามารถเลือกผืนผ้าใบปัจจุบัน หากมีผลลัพธ์ของโมเดลหรือเวอร์ชันในอดีตหลายรายการ ผลลัพธ์เหล่านั้นจะปรากฏในรายการด้วย',
+  'canvas.worksheetText.compareCaptureFailed': 'การส่งออกการเปรียบเทียบรูปภาพคู่ล้มเหลว โปรดลองอีกครั้งในภายหลัง',
   'canvas.worksheetText.compareNeedTwo': 'โปรดเลือกแหล่งที่มาของไอคอนสำหรับแต่ละด้าน',
   'canvas.import.invalidFile': 'ไฟล์แผนภาพไม่ถูกต้อง เลือก MindGraph .mg, .cmap, .xmind, .mm หรือ .emmx',
   'canvas.import.parseError': 'ไม่สามารถแยกวิเคราะห์ไฟล์ไดอแกรม กรุณาลองอีกครั้ง',
-  'canvas.import.cmapHeuristicSemantics':
-    'ไฟล์ CmapTools นี้ใช้การถอยกลับตามลำดับข้อความสำหรับลิงก์—โปรดตรวจความสัมพันธ์กับแผนที่ต้นฉบับ',
+  'canvas.import.cmapHeuristicSemantics': 'ไฟล์ CmapTools นี้ใช้การถอยกลับตามลำดับข้อความสำหรับลิงก์—โปรดตรวจความสัมพันธ์กับแผนที่ต้นฉบับ',
   'canvas.import.cmapConnectionFallback': 'ความสัมพันธ์ถูกสร้างใหม่จากการเชื่อมต่อกราฟิก IHMC ไม่ใช่วัตถุประพจน์',
   'canvas.import.cmapEmptyLayout': 'แผนที่นำเข้าไม่มีพิกัดโหนดที่กู้คืนได้ สร้างเลย์เอาต์ใหม่แล้ว',
   'canvas.import.cmapLayoutLabelCollision': 'ป้ายแนวคิดซ้ำซ้อนทับจุดยึดเลย์เอาต์ ตำแหน่งที่นำเข้าบางส่วนอาจผิด',
   'canvas.import.cmapLayoutFailed': 'การดึงเลย์เอาต์ผิดพลาด—สร้างตำแหน่งใหม่แล้ว',
-  'canvas.reset.confirmBody':
-    'คุณแน่ใจหรือไม่? เนื้อหาปัจจุบันทั้งหมดจะสูญหาย รวมถึงไดอะแกรมและพาเลตโหนด ไม่สามารถย้อนกลับได้',
+  'canvas.reset.confirmBody': 'คุณแน่ใจหรือไม่? เนื้อหาปัจจุบันทั้งหมดจะสูญหาย รวมถึงไดอะแกรมและพาเลตโหนด ไม่สามารถย้อนกลับได้',
   'canvas.reset.confirmButton': 'รีเซ็ต',
   'canvas.reset.confirmTitle': 'รีเซ็ตเป็นค่าเริ่มต้น',
   'canvas.reset.warnSelectType': 'ไม่สามารถรีเซ็ต: กรุณาเลือกประเภทไดอะแกรมก่อน',
@@ -133,8 +127,7 @@ export default {
   'canvas.shortcutGuide.deleteNodeDesc': 'ลบโหนดที่เลือกและกิ่งของมัน (โหนดรากได้รับการปกป้อง)',
   'canvas.shortcutGuide.arrowNav': 'ปุ่มลูกศร',
   'canvas.shortcutGuide.selectNav': 'นำทาง',
-  'canvas.shortcutGuide.arrowNavDesc':
-    'นำทางแบบยุคลิด: ปุ่มลูกศรกระโดดไปโหนดใกล้ที่สุดตามตำแหน่ง 2D บนแคนวาส เพื่อเคลื่อนที่ลื่นไหลในทุกเลย์เอาต์',
+  'canvas.shortcutGuide.arrowNavDesc': 'นำทางแบบยุคลิด: ปุ่มลูกศรกระโดดไปโหนดใกล้ที่สุดตามตำแหน่ง 2D บนแคนวาส เพื่อเคลื่อนที่ลื่นไหลในทุกเลย์เอาต์',
   'canvas.shortcutGuide.cancel': 'ล้างการเลือก / แก้ไข',
   'canvas.shortcutGuide.cancelDesc': 'ยกเลิกการเลือกหรือการแก้ไข',
   'canvas.shortcutGuide.undo': 'เลิกทำ',
@@ -192,6 +185,50 @@ export default {
   'canvas.toolbar.addSiblingNode': 'โหนดพี่น้อง',
   'canvas.toolbar.cannotAddSibling': 'เพิ่มโหนดพี่น้องไม่ได้',
   'canvas.toolbar.export': 'ส่งออก',
+  'canvas.share.button': 'Share',
+  'canvas.share.ribbon': 'Collaborate',
+  'canvas.share.linkPermission': 'Link permission',
+  'canvas.share.copyLink': 'Copy link',
+  'canvas.share.copied': 'Link copied',
+  'canvas.share.copyFailed': 'Could not copy the link',
+  'canvas.share.qr': 'QR code',
+  'canvas.share.email': 'Email',
+  'canvas.share.emailTo': 'Recipient email',
+  'canvas.share.emailPlaceholder': 'Enter their email',
+  'canvas.share.emailSend': 'Send email',
+  'canvas.share.emailSent': 'Email sent',
+  'canvas.share.emailFailed': 'Could not send the email',
+  'canvas.share.emailInvalid': 'Enter a valid email',
+  'canvas.share.emailNotConfigured': 'Email is not configured',
+  'canvas.share.emailSelf': 'You cannot email the share link to yourself',
+  'canvas.share.emailRateLimited': 'Too many emails. Try again shortly',
+  'canvas.share.owner': 'Diagram owner',
+  'canvas.share.canEdit': 'Can edit',
+  'canvas.share.canView': 'Can view',
+  'canvas.share.search': 'Search colleagues',
+  'canvas.share.send': 'Send',
+  'canvas.share.sent': 'Sent',
+  'canvas.share.loadFailed': 'Could not open the share panel',
+  'canvas.share.saveFailed': 'Could not save share settings',
+  'canvas.share.needSave': 'Save this diagram first',
+  'canvas.share.needLogin': 'Sign in to share',
+  'canvas.share.ownerOnly': 'Only the owner can manage sharing',
+  'canvas.share.offline': 'Sharing is unavailable offline',
+  'canvas.share.opening': 'Opening the shared diagram…',
+  'canvas.share.openForbidden': 'This link is limited to specified people',
+  'canvas.share.openMissing': 'This share link is invalid or expired',
+  'canvas.share.loading': 'Loading share settings',
+  'canvas.share.scanHint': 'Scan to open this link',
+  'canvas.share.emptyCandidates': 'No colleagues to add',
+  'canvas.share.remove': 'Remove',
+  'canvas.share.removed': 'Removed',
+  'canvas.share.collabToggle': 'View or edit with others',
+  'canvas.share.audience.org': 'People in this school',
+  'canvas.share.audience.anyone': 'Anyone with the link',
+  'canvas.share.managePeople': 'Manage collaborators',
+  'canvas.share.sendFile': 'Send file',
+  'canvas.share.sendFileDocx': '(.docx)',
+  'canvas.share.sendFileMg': '(.mg)',
   'canvas.toolbar.import': 'นำเข้า',
   'canvas.toolbar.importMg': 'นำเข้าไฟล์แผนภาพ',
   'canvas.toolbar.importHanddrawn': 'รูปภาพ/ภาพวาดมือ',
@@ -199,14 +236,11 @@ export default {
   'canvas.toolbar.importHanddrawnTooLarge': 'รูปภาพมีขนาดใหญ่เกินไป สูงสุด 10MB',
   'canvas.toolbar.importHanddrawnProgress': 'รู้จักภาพวาดมือ...',
   'canvas.toolbar.importHanddrawnSuccess': 'ระบุและสร้างใหม่เป็นแผนที่ความคิดที่แก้ไขได้',
-  'canvas.toolbar.importHanddrawnNotDetected':
-    'ไม่รู้จักแผนที่ความคิดที่วาดด้วยมือ โปรดเปลี่ยนเป็นภาพที่มีโครงสร้างที่ชัดเจนยิ่งขึ้น',
+  'canvas.toolbar.importHanddrawnNotDetected': 'ไม่รู้จักแผนที่ความคิดที่วาดด้วยมือ โปรดเปลี่ยนเป็นภาพที่มีโครงสร้างที่ชัดเจนยิ่งขึ้น',
   'canvas.toolbar.importHanddrawnFailed': 'การจดจำการวาดมือล้มเหลว โปรดลองอีกครั้ง',
-  'canvas.toolbar.importHanddrawnApiUnauthorized':
-    'การรับรองความถูกต้องโมเดลวิสัยทัศน์ล้มเหลว: โปรดตรวจสอบว่า QWEN_API_KEY ใน .env เป็นคีย์ DashScope ที่ถูกต้องหรือไม่',
+  'canvas.toolbar.importHanddrawnApiUnauthorized': 'การรับรองความถูกต้องโมเดลวิสัยทัศน์ล้มเหลว: โปรดตรวจสอบว่า QWEN_API_KEY ใน .env เป็นคีย์ DashScope ที่ถูกต้องหรือไม่',
   'canvas.toolbar.importHanddrawnManualTitle': 'การยืนยันด้วยตนเอง',
-  'canvas.toolbar.importHanddrawnManualHint':
-    'ยืนยันประเภทไอคอนและข้อความโหนดที่รู้จัก จากนั้นนำเข้าลงในแคนวาส',
+  'canvas.toolbar.importHanddrawnManualHint': 'ยืนยันประเภทไอคอนและข้อความโหนดที่รู้จัก จากนั้นนำเข้าลงในแคนวาส',
   'canvas.toolbar.importHanddrawnManualType': 'ประเภทภาพประกอบ',
   'canvas.toolbar.importHanddrawnManualImport': 'นำเข้าผ้าใบ',
   'canvas.toolbar.importHanddrawnManualCancel': 'ยกเลิก',
@@ -226,8 +260,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'เหตุผล',
   'canvas.toolbar.importHanddrawnFieldEffects': 'ผลลัพธ์',
   'canvas.toolbar.importHanddrawnFieldOutline': 'สาขา',
-  'canvas.toolbar.importHanddrawnOutlineHint':
-    'มีหนึ่งโหนดต่อบรรทัด และช่องว่างสองช่องแรกในบรรทัดแสดงถึงระดับถัดไป',
+  'canvas.toolbar.importHanddrawnOutlineHint': 'มีหนึ่งโหนดต่อบรรทัด และช่องว่างสองช่องแรกในบรรทัดแสดงถึงระดับถัดไป',
   'canvas.toolbar.importHanddrawnFieldStep': 'ขั้นตอน',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'ขั้นตอนย่อย',
   'canvas.toolbar.importHanddrawnAddStep': 'เพิ่มขั้นตอน',
@@ -236,8 +269,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'คู่เปรียบเทียบ',
   'canvas.toolbar.importHanddrawnPairsHint': 'แต่ละบรรทัดเขียนว่า "ซ้าย | ขวา"',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'ความสัมพันธ์',
-  'canvas.toolbar.importHanddrawnRelationshipsHint':
-    'แต่ละบรรทัดเขียนว่า "จุดเริ่มต้น | ความสัมพันธ์ | จุดสิ้นสุด"',
+  'canvas.toolbar.importHanddrawnRelationshipsHint': 'แต่ละบรรทัดเขียนว่า "จุดเริ่มต้น | ความสัมพันธ์ | จุดสิ้นสุด"',
   'canvas.toolbar.importSuccess': 'นำเข้าไดอะแกรมสำเร็จ',
   'canvas.toolbar.flowStructureApplied': 'สลับโหมดโครงสร้างแล้ว',
   'canvas.toolbar.flowStructureVertical': 'เค้าโครงแนวตั้ง',
@@ -317,16 +349,14 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI สร้างขึ้น',
   'canvas.toolbar.aiGenerateTooltip': 'สร้างจากหัวข้อกลาง',
   'canvas.toolbar.personalKnowledge': 'ฐานความรู้ส่วนบุคคล',
-  'canvas.toolbar.personalKnowledgeTooltip':
-    'เลือกโฟลเดอร์ฐานความรู้ส่วนบุคคลสำหรับไดอะแกรมนี้ ไอคอนใหม่จะไม่ถูกใช้ตามค่าเริ่มต้น',
+  'canvas.toolbar.personalKnowledgeTooltip': 'เลือกโฟลเดอร์ฐานความรู้ส่วนบุคคลสำหรับไดอะแกรมนี้ ไอคอนใหม่จะไม่ถูกใช้ตามค่าเริ่มต้น',
   'canvas.knowledge.emptyIgnored': 'โฟลเดอร์เปล่าหรือไฟล์ที่ยังไม่ได้ประมวลผลจะไม่เข้าร่วมในการสร้าง',
   'canvas.toolbar.aiGenerating': 'กำลังสร้าง…',
   'canvas.toolbar.professionalContent.label': 'Content level',
   'canvas.toolbar.professionalContent.tooltip': 'เลือกความยากของผู้ชมสำหรับเนื้อหาที่สร้างโดย AI',
   'canvas.toolbar.professionalContent.panelTitle': 'Content level',
   'canvas.toolbar.professionalContent.guideTitle': 'เลือกความยากของผู้ชมก่อน',
-  'canvas.toolbar.professionalContent.guideBody':
-    'คลิกที่นี่เพื่อเลือกเวทีหรือฉาก การสร้าง AI การเปลี่ยนแปลงบทสนทนา ฯลฯ จะจัดระเบียบเนื้อหาตามความยาก หลังจากเลือกแล้วจะได้รับป้ายสถานะวิชาการ',
+  'canvas.toolbar.professionalContent.guideBody': 'คลิกที่นี่เพื่อเลือกเวทีหรือฉาก การสร้าง AI การเปลี่ยนแปลงบทสนทนา ฯลฯ จะจัดระเบียบเนื้อหาตามความยาก หลังจากเลือกแล้วจะได้รับป้ายสถานะวิชาการ',
   'canvas.toolbar.professionalContent.guideAction': 'ที่จะเลือก',
   'canvas.toolbar.professionalContent.guideDismiss': 'รู้',
   'canvas.toolbar.professionalContent.level.general.title': 'สากล',
@@ -343,14 +373,10 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'สถานการณ์การปฏิบัติ',
   'canvas.toolbar.professionalContent.level.expert.title': 'ผู้เชี่ยวชาญ',
   'canvas.toolbar.professionalContent.level.expert.description': 'ขัดเกลาอย่างล้ำลึก',
-  'canvas.toolbar.professionalContent.notify.preference':
-    'เนื้อหาที่สร้างโดย AI ในภายหลังจะสอดคล้องกับระดับการรับรู้ของผู้ชม "{level}" มากขึ้น',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
-    'เนื้อหาที่สร้างโดย AI ในภายหลังจะอยู่ในรูปแบบ "สากล" โดยไม่มีข้อจำกัดความยากเพิ่มเติม',
-  'canvas.toolbar.professionalContent.notify.afterGenerated':
-    'เนื้อหาปัจจุบันคือระดับความยาก "{current}" ในอนาคต ฉันจะกด "{next}" เพื่อช่วยคุณในการสร้างมันขึ้นมา',
-  'canvas.toolbar.professionalContent.audienceLine':
-    'ผู้ชมปัจจุบัน: {level} (จากด้านล่างสุด [เนื้อหาระดับมืออาชีพ])',
+  'canvas.toolbar.professionalContent.notify.preference': 'เนื้อหาที่สร้างโดย AI ในภายหลังจะสอดคล้องกับระดับการรับรู้ของผู้ชม "{level}" มากขึ้น',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'เนื้อหาที่สร้างโดย AI ในภายหลังจะอยู่ในรูปแบบ "สากล" โดยไม่มีข้อจำกัดความยากเพิ่มเติม',
+  'canvas.toolbar.professionalContent.notify.afterGenerated': 'เนื้อหาปัจจุบันคือระดับความยาก "{current}" ในอนาคต ฉันจะกด "{next}" เพื่อช่วยคุณในการสร้างมันขึ้นมา',
+  'canvas.toolbar.professionalContent.audienceLine': 'ผู้ชมปัจจุบัน: {level} (จากด้านล่างสุด [เนื้อหาระดับมืออาชีพ])',
   'canvas.toolbar.educationStage': 'เวทีวิชาการ',
   'canvas.toolbar.educationStageTooltip': 'เลือกขั้นตอนการศึกษาเพื่อส่งผลต่อความลึกของเนื้อหาที่สร้างโดย AI',
   'canvas.toolbar.educationStageClear': 'สากล',
@@ -408,8 +434,7 @@ export default {
   'canvas.toolbar.highlighterChooseColor': 'สีปากกาเน้นข้อความ',
   'canvas.toolbar.highlighterPaletteAria': 'เลือกสีปากกาเน้นข้อความ',
   'canvas.toolbar.insertEquation': 'แทรกสมการ',
-  'canvas.toolbar.insertEquationTooltip':
-    'แทรกคณิตศาสตร์แบบอินไลน์ ($...$) ที่เครื่องหมายรูปหมวก หรือผนวกเข้ากับโหนดที่เลือกหากไม่ได้แก้ไข',
+  'canvas.toolbar.insertEquationTooltip': 'แทรกคณิตศาสตร์แบบอินไลน์ ($...$) ที่เครื่องหมายรูปหมวก หรือผนวกเข้ากับโหนดที่เลือกหากไม่ได้แก้ไข',
   'canvas.toolbar.insertEquationSelectNode': 'เลือกโหนดก่อน',
   'canvas.toolbar.insertEquationDialogTitle': 'แทรกสมการ',
   'canvas.toolbar.insertEquationLoading': 'กำลังโหลดตัวแก้ไขคณิตศาสตร์...',
@@ -443,7 +468,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'จุดกึ่งกลาง',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+ข',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
+  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2bh',
@@ -464,7 +489,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'กฎของไซน์',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'โคไซน์(α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'บาป(α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': "อี^{'{'}iθ{'}'}",
+  'canvas.toolbar.mathKeyboardEqEuler': 'อี^{\'{\'}iθ{\'}\'}',
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'มุมคู่',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+น',
   'canvas.toolbar.mathKeyboardEqArithAn': 'เลขคณิต กₙ',
@@ -548,8 +573,7 @@ export default {
   'canvas.classroomRemote.topicsReset': 'คืนค่าเริ่มต้น',
   'canvas.classroomRemote.topicsTitle': 'ธีมที่ตั้งไว้ล่วงหน้า',
   'canvas.presentation.learningSheetConfirmTitle': 'เริ่มการนำเสนอ?',
-  'canvas.presentation.learningSheetConfirmBody':
-    'คุณยังกำลังแก้ไขใบเรียนรู้ การเริ่มนำเสนอจะจบการแก้ไขช่องว่าง ช่องว่างที่มีอยู่จะคงอยู่ ดำเนินการต่อ?',
+  'canvas.presentation.learningSheetConfirmBody': 'คุณยังกำลังแก้ไขใบเรียนรู้ การเริ่มนำเสนอจะจบการแก้ไขช่องว่าง ช่องว่างที่มีอยู่จะคงอยู่ ดำเนินการต่อ?',
   'canvas.presentation.learningSheetConfirmProceed': 'เริ่มการนำเสนอ',
   'canvas.presentationContextMenu.laserPointer': 'ตัวชี้เลเซอร์',
   'canvas.presentationContextMenu.spotlight': 'สปอตไลท์',
@@ -626,8 +650,7 @@ export default {
   'canvas.toolbar.moreAppSnapshot': 'สแนปช็อต',
   'canvas.toolbar.moreAppSnapshotDesc': 'บันทึกเวอร์ชันของไดอะแกรมนี้ (สูงสุด 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'แปล',
-  'canvas.toolbar.moreAppTranslateLabelDesc':
-    'แปลป้ายโหนดและการเชื่อมต่อทั้งหมดเป็นภาษาอินเทอร์เฟซปัจจุบันด้วย AI',
+  'canvas.toolbar.moreAppTranslateLabelDesc': 'แปลป้ายโหนดและการเชื่อมต่อทั้งหมดเป็นภาษาอินเทอร์เฟซปัจจุบันด้วย AI',
   'canvas.toolbar.translateLabelTitle': 'แปลไดอะแกรม',
   'canvas.toolbar.translateLabelSource': 'ป้ายที่จะแปล ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'ภาษาเป้าหมาย',
@@ -639,19 +662,15 @@ export default {
   'canvas.toolbar.translateLabelAndMore': 'อีก {n} รายการที่ยังไม่แสดง…',
   'canvas.toolbar.translateLabelInProgress': 'กำลังแปลไดอะแกรม…',
   'canvas.toolbar.translateLabelBannerTitle': 'กำลังแปลไดอะแกรม',
-  'canvas.toolbar.translateLabelFallbackEnInfo':
-    'ภาษาอินเทอร์เฟซของคุณยังไม่รองรับเป็นเป้าหมายการแปล ป้ายจะถูกแปลเป็นภาษาอังกฤษ',
+  'canvas.toolbar.translateLabelFallbackEnInfo': 'ภาษาอินเทอร์เฟซของคุณยังไม่รองรับเป็นเป้าหมายการแปล ป้ายจะถูกแปลเป็นภาษาอังกฤษ',
   'canvas.toolbar.translateLabelFailed': 'แปลล้มเหลว กรุณาลองอีกครั้ง',
   'canvas.toolbar.translateLabelDone': 'แปลไดอะแกรมแล้ว',
   'canvas.toolbar.moreAppVirtualKeyboard': 'คีย์บอร์ดเสมือน',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc':
-    'แป้นพิมพ์ภาษาอังกฤษบนหน้าจอ สำหรับภาษาจีนและภาษาอื่นๆ โปรดใช้วิธีการป้อนข้อมูลของระบบ',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'แป้นพิมพ์ภาษาอังกฤษบนหน้าจอ สำหรับภาษาจีนและภาษาอื่นๆ โปรดใช้วิธีการป้อนข้อมูลของระบบ',
   'canvas.toolbar.virtualKeyboardClose': 'ปิดคีย์บอร์ด',
-  'canvas.toolbar.virtualKeyboardFocusHint':
-    'การเลือกโหนดและการป้อนข้อมูลโดยตรงจะล้างเนื้อหาต้นฉบับ คุณยังสามารถคลิกสองครั้งที่ป้ายกำกับเพื่อเข้าสู่การแก้ไขได้',
+  'canvas.toolbar.virtualKeyboardFocusHint': 'การเลือกโหนดและการป้อนข้อมูลโดยตรงจะล้างเนื้อหาต้นฉบับ คุณยังสามารถคลิกสองครั้งที่ป้ายกำกับเพื่อเข้าสู่การแก้ไขได้',
   'canvas.toolbar.virtualKeyboardIme': 'วิธีการป้อนข้อมูลของระบบ',
-  'canvas.toolbar.virtualKeyboardImeHint':
-    'โปรดใช้แป้นพิมพ์กายภาพหรือแป้นพิมพ์ระบบเพื่อป้อนข้อมูล หน้าต่างตัวเลือกมีให้โดยวิธีการป้อนข้อมูลของระบบ',
+  'canvas.toolbar.virtualKeyboardImeHint': 'โปรดใช้แป้นพิมพ์กายภาพหรือแป้นพิมพ์ระบบเพื่อป้อนข้อมูล หน้าต่างตัวเลือกมีให้โดยวิธีการป้อนข้อมูลของระบบ',
   'canvas.toolbar.snapshotSaveFirst': 'กรุณาบันทึกไดอะแกรมก่อนถ่ายสแนปช็อต',
   'canvas.toolbar.snapshotTaken': 'บันทึกสแนปช็อต {n} แล้ว',
   'canvas.toolbar.snapshotFailed': 'ไม่สามารถบันทึกสแนปช็อต กรุณาลองอีกครั้ง',
@@ -687,20 +706,16 @@ export default {
   'canvas.toolbar.saveShortcut': 'Ctrl + ส',
   'canvas.toolbar.selectBranchOrChild': 'กรุณาเลือกกิ่งหรือโหนดลูก',
   'canvas.toolbar.selectCategoryOrLeafDelete': 'กรุณาเลือกโหนดหมวดหมู่หรือโหนดใบ (ไม่สามารถลบโหนดหัวข้อ)',
-  'canvas.toolbar.selectCauseOrEffectForAdd':
-    'เลือกโหนดสาเหตุหรือผล (ไม่ใช่เหตุการณ์) แล้วกด Enter เพื่อเพิ่มอีกในคอลัมน์นั้น',
-  'canvas.toolbar.selectTreeBranchForChild':
-    'เลือกหมวดหรือรายการใต้หมวดเพื่อเพิ่มลูก หรือเลือกหัวข้อเพื่อเพิ่มหมวด',
+  'canvas.toolbar.selectCauseOrEffectForAdd': 'เลือกโหนดสาเหตุหรือผล (ไม่ใช่เหตุการณ์) แล้วกด Enter เพื่อเพิ่มอีกในคอลัมน์นั้น',
+  'canvas.toolbar.selectTreeBranchForChild': 'เลือกหมวดหรือรายการใต้หมวดเพื่อเพิ่มลูก หรือเลือกหัวข้อเพื่อเพิ่มหมวด',
   'canvas.toolbar.selectNodesFirst': 'กรุณาเลือกโหนดก่อน',
   'canvas.toolbar.nodeStyleFollow': 'ติดตามโหนด',
-  'canvas.toolbar.nodeStyleFollowHint':
-    'เมื่อเปิดใช้งาน แถบสไตล์โหนดจะติดตามโหนดที่เลือก เมื่อปิดเครื่องก็จะถูกซ่อนไว้',
+  'canvas.toolbar.nodeStyleFollowHint': 'เมื่อเปิดใช้งาน แถบสไตล์โหนดจะติดตามโหนดที่เลือก เมื่อปิดเครื่องก็จะถูกซ่อนไว้',
   'canvas.toolbar.selectNodesToDelete': 'กรุณาเลือกโหนดเพื่อลบ',
   'canvas.toolbar.selectPartForSubpart': 'กรุณาเลือกส่วนเพื่อเพิ่มส่วนย่อย',
   'canvas.toolbar.selectNodeForNextLevel': 'โปรดเลือกโหนดเพื่อเพิ่มระดับถัดไปก่อน',
   'canvas.toolbar.selectPartThenEnter': 'เลือกโหนดส่วน แล้วกด Enter เพื่อเพิ่มส่วนย่อย',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
-    'กรุณาเลือกโหนดความคล้ายหรือความแตกต่าง (ไม่สามารถลบโหนดหัวข้อ)',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'กรุณาเลือกโหนดความคล้ายหรือความแตกต่าง (ไม่สามารถลบโหนดหัวข้อ)',
   'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'กรุณาเลือกโหนดความคล้ายหรือความแตกต่างก่อน',
   'canvas.toolbar.selectStepForSubstep': 'กรุณาเลือกขั้นตอนเพื่อเพิ่มขั้นตอนย่อย',
   'canvas.toolbar.similarityWithIndex': 'ความคล้าย {n}',
@@ -836,8 +851,7 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'กิ่ง',
   'canvas.mindMapSlideOverlay.region': 'ควบคุมสไลด์โชว์',
   'canvas.mindMapSlideOverlay.progress': 'ความคืบหน้าสไลด์ — คลิกเพื่อข้าม',
-  'canvas.mindMapSlideOverlay.shortcuts':
-    'คลิกแคนวาสหรือ Space/→ ถัดไป · ← ก่อนหน้า · Home/End แรก/สุดท้าย · Esc ออกจากสไลด์',
+  'canvas.mindMapSlideOverlay.shortcuts': 'คลิกแคนวาสหรือ Space/→ ถัดไป · ← ก่อนหน้า · Home/End แรก/สุดท้าย · Esc ออกจากสไลด์',
   'canvas.mindMapSlideOverlay.exit': 'ออกจากสไลด์',
   'canvas.mindMapSlideOverlay.collapse': 'ย่อตัวควบคุม',
   'canvas.mindMapSlideOverlay.expand': 'ขยายตัวควบคุม',
@@ -848,14 +862,11 @@ export default {
   'canvas.zoomControls.collabTurnOff': 'ปิดความร่วมมือออนไลน์',
   'canvasPage.collaborationFooter': 'ร่วมมือ',
   'canvasPage.collaborationFooterOwner': 'ความร่วมมือของ {username}',
-  'canvasPage.collaborationFooterOwnerDiagram':
-    'ไดอะแกรม «{diagramTitle}» ของ {username} — ความร่วมมือ',
+  'canvasPage.collaborationFooterOwnerDiagram': 'ไดอะแกรม «{diagramTitle}» ของ {username} — ความร่วมมือ',
   'canvasPage.collaborationFooterNetworkDiagramTitle': 'ไดอะแกรมร่วมมือ «{diagramTitle}»',
   'canvasPage.collaborationFooterSchool': 'ความร่วมมือโรงเรียนกำลังดำเนินอยู่ — เข้าร่วมจากรายชื่อโรงเรียน',
-  'canvasPage.collaborationFooterSchoolDiagram':
-    'ความร่วมมือโรงเรียนบน «{diagramTitle}» — เข้าร่วมจากรายชื่อเซสชันโรงเรียน',
-  'canvasPage.collabRoomIdleEnding':
-    'เซสชันว่าง — ความร่วมมือจะจบในประมาณ {seconds} วินาที (แก้ไขเพื่อคงไว้)',
+  'canvasPage.collaborationFooterSchoolDiagram': 'ความร่วมมือโรงเรียนบน «{diagramTitle}» — เข้าร่วมจากรายชื่อเซสชันโรงเรียน',
+  'canvasPage.collabRoomIdleEnding': 'เซสชันว่าง — ความร่วมมือจะจบในประมาณ {seconds} วินาที (แก้ไขเพื่อคงไว้)',
   'conceptMap.focus.noResult': 'ไม่มีผลลัพธ์',
   'conceptMap.focus.validationRequestFailed': 'คำร้องขอตรวจสอบล้มเหลว',
   'diagram.aiGenerating': 'กำลังสร้างด้วย AI…',
@@ -913,38 +924,29 @@ export default {
   'canvas.mindMapSideToolbar.waterfall': 'Concept parking lot',
   'canvas.mindMapWaterfall.panelHint': 'เลือกโหนดสำหรับไอเดียกิ่ง AI แล้วลากไปยังแคนวาส',
   'canvas.mindMapWaterfall.emptyHint': 'ยังไม่มีคำแนะนำ เลือกโหนดบนแคนวาสหรือแตะรีเฟรช',
-  'canvas.mindMapWaterfall.dragHint':
-    'คลิกเพื่อเลือกหลายรายการ แล้วลากไปยังโหนดแผนที่เพื่อแทรก วางบนแคนวาสว่างเพื่อเพิ่มกิ่งระดับบน',
+  'canvas.mindMapWaterfall.dragHint': 'คลิกเพื่อเลือกหลายรายการ แล้วลากไปยังโหนดแผนที่เพื่อแทรก วางบนแคนวาสว่างเพื่อเพิ่มกิ่งระดับบน',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'Add nodes from concept parking lot',
   'canvas.mindMapOneSentence.intro': 'ใส่หัวข้อ หรือระบุจำนวนกิ่ง หมวด ขั้นตอน หรือโครงสร้างอื่น',
-  'canvas.mindMapOneSentence.requirementsPlaceholder':
-    'เช่น ทริปปักกิ่ง 3 วัน สี่กิ่ง: เสื้อผ้า อาหาร ที่พัก การเดินทาง',
+  'canvas.mindMapOneSentence.requirementsPlaceholder': 'เช่น ทริปปักกิ่ง 3 วัน สี่กิ่ง: เสื้อผ้า อาหาร ที่พัก การเดินทาง',
   'canvas.mindMapOneSentence.examplesTitle': 'แรงบันดาลใจ',
   'canvas.mindMapOneSentence.generateButton': 'สร้าง',
   'canvas.mindMapOneSentence.example1': 'แผนทริปปักกิ่ง 3 วัน สี่กิ่ง: เสื้อผ้า อาหาร ที่พัก การเดินทาง',
-  'canvas.mindMapOneSentence.example2':
-    'วิเคราะห์ SWOT สำหรับเปิดตัวผลิตภัณฑ์ใหม่: จุดแข็ง จุดอ่อน โอกาส ภัยคุกคาม',
+  'canvas.mindMapOneSentence.example2': 'วิเคราะห์ SWOT สำหรับเปิดตัวผลิตภัณฑ์ใหม่: จุดแข็ง จุดอ่อน โอกาส ภัยคุกคาม',
   'canvas.mindMapOneSentence.example3': 'วิทยาศาสตร์ประถม: สถานะของน้ำ — ป้ายง่าย สูงสุด 6 ตัวอักษรต่อโหนด',
   'canvas.mindMapOneSentence.suggestion.add_node': 'เพิ่มสาขาจีน',
   'canvas.mindMapOneSentence.suggestion.update_node': 'เปลี่ยนการวิเคราะห์เครื่องดื่มเป็นการวิเคราะห์เครื่องดื่ม',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'เปลี่ยน 2.1 เป็นชาเขียว',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint':
-    'หลังจากเปิดใช้งานหมายเลขแล้วคุณสามารถพูดว่า "เปลี่ยน 2.1 เป็น..." "เปลี่ยนอันที่ 2 เป็น..."',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'หลังจากเปิดใช้งานหมายเลขแล้วคุณสามารถพูดว่า "เปลี่ยน 2.1 เป็น..." "เปลี่ยนอันที่ 2 เป็น..."',
   'canvas.mindMapOneSentence.suggestion.update_center': 'เปลี่ยนธีมเป็นชาแล้ว',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'ลบสาขาการวิเคราะห์เครื่องดื่ม',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'เติมเต็มสาขาของจีน',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'ช่วยฉันจัดทำแผนที่ให้สมบูรณ์',
-  'canvas.mindMapOneSentence.suggestion.set_content_level':
-    'เปลี่ยนเนื้อหาทางวิชาชีพเป็นทั่วไป โรงเรียนประถม มัธยมต้น มัธยมปลาย วิทยาลัย ผู้ใหญ่ หรือผู้เชี่ยวชาญ',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
-    'เนื้อหาระดับมืออาชีพเปลี่ยนเป็น {level}',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
-    'ระดับที่เจ็ดสอดคล้องกับ "เนื้อหาระดับมืออาชีพ" ที่ด้านล่าง',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
-    'เปิดใช้งานตัวเลข ภาษาจีน วงกลม ตัวอักษร หรือหมายเลขบท',
+  'canvas.mindMapOneSentence.suggestion.set_content_level': 'เปลี่ยนเนื้อหาทางวิชาชีพเป็นทั่วไป โรงเรียนประถม มัธยมต้น มัธยมปลาย วิทยาลัย ผู้ใหญ่ หรือผู้เชี่ยวชาญ',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'เนื้อหาระดับมืออาชีพเปลี่ยนเป็น {level}',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'ระดับที่เจ็ดสอดคล้องกับ "เนื้อหาระดับมืออาชีพ" ที่ด้านล่าง',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'เปิดใช้งานตัวเลข ภาษาจีน วงกลม ตัวอักษร หรือหมายเลขบท',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'เปิดใช้งานหมายเลข {style}',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
-    'คุณสามารถพูดว่า "เปิดใช้งานการกำหนดหมายเลขดิจิทัล" "เปิดใช้งานการกำหนดหมายเลขภาษาจีน"',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'คุณสามารถพูดว่า "เปิดใช้งานการกำหนดหมายเลขดิจิทัล" "เปิดใช้งานการกำหนดหมายเลขภาษาจีน"',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'ตัวเลข',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'ชาวจีน',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'วงกลม',
@@ -954,8 +956,7 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'หมายเลขที่ซ่อนอยู่',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'อธิบายสาขาของจีนนี้',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'แนะนำโหนดนี้',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
-    'คุณสามารถพูดว่า "อธิบายประเทศจีน" และ "แนะนำโหนดนี้"; หลังจากเลือกโหนดแล้ว คุณยังสามารถพูดว่า "แนะนำสิ่งนี้" ได้',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'คุณสามารถพูดว่า "อธิบายประเทศจีน" และ "แนะนำโหนดนี้"; หลังจากเลือกโหนดแล้ว คุณยังสามารถพูดว่า "แนะนำสิ่งนี้" ได้',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'คู่มือการใช้งานโหนด',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'คู่มือการใช้งานโหนดยุบ',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'ตามชื่อ',
@@ -970,63 +971,47 @@ export default {
   'canvas.mindMapOneSentence.photoInvalidType': 'กรุณาเลือกรูป JPG, PNG หรือ WebP',
   'canvas.mindMapOneSentence.photoTooLarge': 'รูปใหญ่เกินไป ขนาดสูงสุด 10MB',
   'canvas.mindMapOneSentence.photoUntitledMap': 'แผนที่ความคิด',
-  'canvas.mindMapOneSentence.photoHanddrawnReply':
-    'ตรวจพบแผนที่ความคิดวาดมือ “{topic}” สร้างใหม่บนแคนวาสแล้ว โครงร่างบันทึกลง Document Summary',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
-    'ตรวจพบแผนที่ความคิดวาดมือ “{topic}” สร้างใหม่บนแคนวาสนี้แล้ว โครงร่างบันทึกลง Document Summary การซิงก์ห้องสมุดไม่สำเร็จ — บันทึกหรือลองใหม่หากจำเป็น',
-  'canvas.mindMapOneSentence.photoOcrReply':
-    'ดึงข้อความจากรูปแล้ว:\n{excerpt}\n\nข้อความเต็มอยู่ใน Document Summary',
+  'canvas.mindMapOneSentence.photoHanddrawnReply': 'ตรวจพบแผนที่ความคิดวาดมือ “{topic}” สร้างใหม่บนแคนวาสแล้ว โครงร่างบันทึกลง Document Summary',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'ตรวจพบแผนที่ความคิดวาดมือ “{topic}” สร้างใหม่บนแคนวาสนี้แล้ว โครงร่างบันทึกลง Document Summary การซิงก์ห้องสมุดไม่สำเร็จ — บันทึกหรือลองใหม่หากจำเป็น',
+  'canvas.mindMapOneSentence.photoOcrReply': 'ดึงข้อความจากรูปแล้ว:\n{excerpt}\n\nข้อความเต็มอยู่ใน Document Summary',
   'canvas.mindMapOneSentence.photoFailed': 'ประมวลผลรูปไม่ได้',
   'canvas.mindMapOneSentence.micDenied': 'ไมโครโฟนไม่พร้อม — ตรวจสิทธิ์เบราว์เซอร์',
   'canvas.mindMapOneSentence.ttsToggle': 'สลับการพูด',
-  'canvas.mindMapOneSentence.kittyWelcome':
-    'สวัสดี — บอกฉันว่าจะสร้างไดอะแกรมอะไร หรือคุยต่อเพื่อแก้ไขกิ่งและโหนด',
+  'canvas.mindMapOneSentence.kittyWelcome': 'สวัสดี — บอกฉันว่าจะสร้างไดอะแกรมอะไร หรือคุยต่อเพื่อแก้ไขกิ่งและโหนด',
   'canvas.mindMapOneSentence.switchDiagramType': 'กำลังสลับไป {type}…',
   'canvas.mindMapOneSentence.kittyGenerating': 'รับทราบ — กำลังสร้างไดอะแกรมของคุณ…',
   'canvas.mindMapOneSentence.kittyGenerateDone': 'ไดอะแกรมพร้อมแล้ว พิมพ์ต่อเพื่อแก้ไขกิ่งหรือโหนด',
   'canvas.mindMapOneSentence.kittyGenerateFailed': 'สร้างไดอะแกรมล้มเหลว ลองอีกครั้งหรือปรับคำอธิบาย',
   'canvas.mindMapOneSentence.kittyEditFailed': 'ใช้การแก้ไขนั้นไม่ได้ ลองเรียบเรียงคำขอใหม่',
   'canvas.mindMapOneSentence.kittyEditStale': 'การแก้ไขนั้นไม่มีผลบนแคนวาส (เก่าหรือไม่มีผล) ลองอีกครั้ง',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
-    'แคนวาสยืนยันการแก้ไขนั้นไม่ได้ ไดอะแกรมของคุณไม่ถูกเปลี่ยน',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed':
-    'ใช้การแก้ไขในเครื่องแล้ว แต่ซิงก์ล้มเหลว ลองใหม่ในอีกสักครู่',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'แคนวาสยืนยันการแก้ไขนั้นไม่ได้ ไดอะแกรมของคุณไม่ถูกเปลี่ยน',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'ใช้การแก้ไขในเครื่องแล้ว แต่ซิงก์ล้มเหลว ลองใหม่ในอีกสักครู่',
   'canvas.mindMapOneSentence.kittyContextSyncFailed': 'ซิงก์แคนวาสไม่ได้ กรุณาลองใหม่ในอีกสักครู่',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
-    'ซิงก์แคนวาสไม่ได้ ({detail}) กรุณาลองใหม่ในอีกสักครู่',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'ซิงก์แคนวาสไม่ได้ ({detail}) กรุณาลองใหม่ในอีกสักครู่',
   'canvas.mindMapOneSentence.kittyEditBusy': 'ไดอะแกรมยังกำลังสร้าง — กรุณารอ แล้วลองอีกครั้ง',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued':
-    'ผลของ {models} ยังสตรีมอยู่ — จะรันคำขอของคุณอัตโนมัติเมื่อเสร็จ',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
-    'ผลโมเดลอื่นยังสตรีมอยู่ — จะรันคำขอของคุณอัตโนมัติเมื่อเสร็จ',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued': 'ผลของ {models} ยังสตรีมอยู่ — จะรันคำขอของคุณอัตโนมัติเมื่อเสร็จ',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'ผลโมเดลอื่นยังสตรีมอยู่ — จะรันคำขอของคุณอัตโนมัติเมื่อเสร็จ',
   'canvas.mindMapOneSentence.kittyEditBusyResuming': 'โมเดลอื่นเสร็จแล้ว — กำลังดำเนินการตามคำขอของคุณต่อ…',
   'canvas.mindMapOneSentence.requestQueued': 'อยู่ในคิว',
   'canvas.mindMapOneSentence.requestFailed': 'ล้มเหลว',
   'canvas.mindMapOneSentence.kittyEditAccessDenied': 'คุณไม่มีสิทธิ์แก้ไขไดอะแกรมนี้',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision':
-    'ไดอะแกรมเพิ่งอัปเดต การแก้ไขนั้นจึงเก่า กรุณาขอเปลี่ยนแปลงอีกครั้ง',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'ไดอะแกรมเพิ่งอัปเดต การแก้ไขนั้นจึงเก่า กรุณาขอเปลี่ยนแปลงอีกครั้ง',
   'canvas.mindMapOneSentence.kittyEditTimeout': 'การแก้ไขหมดเวลา — ไดอะแกรมอาจไม่เปลี่ยน กรุณาลองอีกครั้ง',
   'canvas.mindMapOneSentence.kittyEditNoOwner': 'หาแคนวาสที่แก้ไขไม่ได้ เปิดแคนวาสแล้วลองอีกครั้ง',
   'canvas.mindMapOneSentence.kittyEditAddFailed': 'ขออภัย — เพิ่มโหนดนั้นไม่ได้ ตรวจชื่อแล้วลองอีกครั้ง',
   'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'ขออภัย — เปลี่ยนชื่อโหนดนั้นไม่ได้ ตรวจชื่อแล้วลองอีกครั้ง',
   'canvas.mindMapOneSentence.kittyEditCenterFailed': 'ขออภัย — อัปเดตหัวข้อไม่ได้ กรุณาลองอีกครั้ง',
   'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'ขออภัย — ลบโหนดนั้นไม่ได้ ตรวจชื่อแล้วลองอีกครั้ง',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
-    'ขออภัย — เติมกิ่งนั้นอัตโนมัติไม่ได้ คุณขอได้อีกครั้ง',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'ขออภัย — เติมกิ่งนั้นอัตโนมัติไม่ได้ คุณขอได้อีกครั้ง',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'กิ่งนั้นพร้อมแล้ว',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'กิ่งเหล่านั้นพร้อมแล้ว',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
-    'บางกิ่งพร้อมแล้ว แต่บางกิ่งยังไม่เสร็จ คุณขอเติมอัตโนมัติได้อีกครั้ง',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'บางกิ่งพร้อมแล้ว แต่บางกิ่งยังไม่เสร็จ คุณขอเติมอัตโนมัติได้อีกครั้ง',
   'canvas.mindMapOneSentence.kittyWorking': 'ตกลง — กำลังดำเนินการ…',
-  'canvas.mindMapOneSentence.kittyUnavailable':
-    'Kitty ไม่พร้อมใช้งาน ตรวจว่า FEATURE_KITTY_AGENT เปิดบนเซิร์ฟเวอร์',
-  'canvas.mindMapOneSentence.kittyConnectFailed':
-    'เชื่อมต่อ Kitty บนแคนวาสไม่ได้ เปิดไดอะแกรมนี้บนเดสก์ท็อปแล้วลองอีกครั้ง',
+  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty ไม่พร้อมใช้งาน ตรวจว่า FEATURE_KITTY_AGENT เปิดบนเซิร์ฟเวอร์',
+  'canvas.mindMapOneSentence.kittyConnectFailed': 'เชื่อมต่อ Kitty บนแคนวาสไม่ได้ เปิดไดอะแกรมนี้บนเดสก์ท็อปแล้วลองอีกครั้ง',
   'canvas.mindMapOneSentence.clarifyChoices': 'เลือกตัวเลือก',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
-    'Kitty มือถือเชื่อมกับไดอะแกรมนี้ ใช้โทรศัพท์พูดหรือพิมพ์ — การป้อนเดสก์ท็อปหยุดชั่วคราว',
-  'canvas.mindMapOneSentence.scopeDivergenceHint':
-    'Kitty บนโทรศัพท์อยู่คนละไดอะแกรม ซิงก์จากโทรศัพท์ หรือเปิดไดอะแกรมนั้นที่นี่',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Kitty มือถือเชื่อมกับไดอะแกรมนี้ ใช้โทรศัพท์พูดหรือพิมพ์ — การป้อนเดสก์ท็อปหยุดชั่วคราว',
+  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Kitty บนโทรศัพท์อยู่คนละไดอะแกรม ซิงก์จากโทรศัพท์ หรือเปิดไดอะแกรมนั้นที่นี่',
   'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'ใช้ Kitty มือถือบนโทรศัพท์ของคุณ…',
   'canvas.mindMapNodeExplain.titleFallback': 'คำอธิบายโหนด',
   'canvas.mindMapNodeExplain.requestFailed': 'ไม่สามารถอธิบายได้ในขณะนี้ โปรดลองอีกครั้งในภายหลัง',
@@ -1046,21 +1031,17 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'ประวัติแชท',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'อัปโหลดไฟล์',
   'canvas.mindMapDocumentSummary.tabPaste': 'การวางข้อความ',
-  'canvas.mindMapDocumentSummary.pasteHintLite':
-    'วางลงในกระดาษ บันทึก หรือบันทึกการประชุม แล้วเราจะปรับแต่งโครงสร้างและสร้างแผนที่ความคิด',
+  'canvas.mindMapDocumentSummary.pasteHintLite': 'วางลงในกระดาษ บันทึก หรือบันทึกการประชุม แล้วเราจะปรับแต่งโครงสร้างและสร้างแผนที่ความคิด',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'ประวัติแชท',
   'canvas.mindMapDocumentSummary.intro': 'ดึงจุดสำคัญเพื่อสร้างแผนที่ความคิดที่แม่นยำขึ้น',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'คลิกเพื่ออัปโหลดไฟล์',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint':
-    'Word, PDF, PPT, images, audio — extracted text only is stored',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'Word, PDF, PPT, images, audio — extracted text only is stored',
   'canvas.mindMapDocumentSummary.invalidFileType': 'ประเภทไฟล์ไม่รองรับ',
   'canvas.mindMapDocumentSummary.saveContent': 'บันทึกเนื้อหา',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'ดึงและบันทึก',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'กำลังดึงเนื้อหาหน้า…',
-  'canvas.mindMapDocumentSummary.webLinkHintLite':
-    'วาง URL หน้าสาธารณะ — เราดึงข้อความบทความให้มากที่สุดและบันทึกเป็น Markdown',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
-    'การดึงลิงก์ตรงทำฝั่งเซิร์ฟเวอร์และใช้คุกกี้ล็อกอินของคุณไม่ได้ ดังนั้นหน้าหลังล็อกอินหรือเพย์วอลล์มักไม่ครบ สำหรับสแนปช็อตเว็บเต็มตามที่คุณเห็น ใช้ส่วนขยาย Chrome / Edge',
+  'canvas.mindMapDocumentSummary.webLinkHintLite': 'วาง URL หน้าสาธารณะ — เราดึงข้อความบทความให้มากที่สุดและบันทึกเป็น Markdown',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'การดึงลิงก์ตรงทำฝั่งเซิร์ฟเวอร์และใช้คุกกี้ล็อกอินของคุณไม่ได้ ดังนั้นหน้าหลังล็อกอินหรือเพย์วอลล์มักไม่ครบ สำหรับสแนปช็อตเว็บเต็มตามที่คุณเห็น ใช้ส่วนขยาย Chrome / Edge',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'ดาวน์โหลดส่วนขยาย Chrome',
   'canvas.mindMapDocumentSummary.statusExtracting': 'กำลังดึง…',
   'canvas.mindMapDocumentSummary.stageStarting': 'กำลังเริ่ม…',
@@ -1075,11 +1056,9 @@ export default {
   'canvas.mindMapDocumentSummary.sourceDeleted': 'ลบแหล่งแล้ว — คุณอัปโหลดได้อีกครั้ง',
   'canvas.mindMapDocumentSummary.extractStarted': 'กำลังดึงเนื้อหา…',
   'canvas.mindMapDocumentSummary.extractFailed': 'ดึงข้อความจากไฟล์นี้ไม่ได้',
-  'canvas.mindMapDocumentSummary.sourceBoundHint':
-    'Markdown พร้อมแล้ว สร้างแผนที่ความคิด หรือลบแหล่งเพื่ออัปโหลดอย่างอื่น',
+  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown พร้อมแล้ว สร้างแผนที่ความคิด หรือลบแหล่งเพื่ออัปโหลดอย่างอื่น',
   'canvas.mindMapDocumentSummary.deleteToRetry': 'ลบแหล่งนี้ แล้วอัปโหลด วาง หรือดึงหน้าอีกครั้ง',
-  'canvas.mindMapDocumentSummary.chatIntroLite':
-    'ดาวน์โหลดตัวอ่านไฟล์ ใส่รหัสจับคู่ และส่งประวัติ WeChat หรือ DingTalk สำหรับไดอะแกรมนี้',
+  'canvas.mindMapDocumentSummary.chatIntroLite': 'ดาวน์โหลดตัวอ่านไฟล์ ใส่รหัสจับคู่ และส่งประวัติ WeChat หรือ DingTalk สำหรับไดอะแกรมนี้',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'ได้รับประวัติแชทแล้ว',
   'canvas.mindMapDocumentSummary.chatDoneLite': 'บันทึกแชทแล้ว — แตะสร้างเมื่อพร้อม',
   'canvas.mindMapDocumentSummary.corpusStatus': 'จัดทำดัชนีแล้ว {completed} จาก {total} แหล่ง',
@@ -1092,12 +1071,9 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'กำลังจัดทำดัชนี…',
   'canvas.mindMapDocumentSummary.statusFailed': 'ล้มเหลว',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Knowledge Space ปิดอยู่',
-  'canvas.mindMapDocumentSummary.featureDisabledHint':
-    'เปิดฟีเจอร์ Knowledge Space เพื่อใช้ Document Summary',
-  'canvas.mindMapDocumentSummary.saveDiagramHint':
-    'บันทึกไดอะแกรมนี้เพื่อเชื่อมแพ็กเกจและเปิดการดึง RAG เต็มรูปแบบ',
-  'canvas.mindMapDocumentSummary.chatIntro':
-    'ดาวน์โหลดตัวอ่านไฟล์ ใส่รหัสจับคู่ด้านล่าง และส่งประวัติ WeChat หรือ DingTalk ไปยังคลังนี้',
+  'canvas.mindMapDocumentSummary.featureDisabledHint': 'เปิดฟีเจอร์ Knowledge Space เพื่อใช้ Document Summary',
+  'canvas.mindMapDocumentSummary.saveDiagramHint': 'บันทึกไดอะแกรมนี้เพื่อเชื่อมแพ็กเกจและเปิดการดึง RAG เต็มรูปแบบ',
+  'canvas.mindMapDocumentSummary.chatIntro': 'ดาวน์โหลดตัวอ่านไฟล์ ใส่รหัสจับคู่ด้านล่าง และส่งประวัติ WeChat หรือ DingTalk ไปยังคลังนี้',
   'canvas.mindMapDocumentSummary.pairingCode': 'รหัสจับคู่',
   'canvas.mindMapDocumentSummary.startPairingCode': 'รับรหัสจับคู่',
   'canvas.mindMapDocumentSummary.pairingExpires': 'หมดอายุใน {minutes} นาที',
@@ -1122,21 +1098,17 @@ export default {
   'canvas.mindMapDocumentSummary.uploadDocHint': 'คลิกเพื่ออัปโหลด Word หรือ PDF',
   'canvas.mindMapDocumentSummary.uploadDocSubhint': 'เราดึงเนื้อหาเอกสารอัตโนมัติ',
   'canvas.mindMapDocumentSummary.pasteLabel': 'หรือวางบันทึกยาว:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder':
-    'วางข้อความจากบทความ สรุปหนังสือ บันทึกประชุม ข้อกำหนด และอื่นๆ',
+  'canvas.mindMapDocumentSummary.pastePlaceholder': 'วางข้อความจากบทความ สรุปหนังสือ บันทึกประชุม ข้อกำหนด และอื่นๆ',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'อัปโหลดรูป:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'คลิกเพื่ออัปโหลด JPG หรือ PNG',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint':
-    'We extract text from the image automatically',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
-    'ตรวจพบแผนที่ความคิดวาดมือ — สร้างใหม่บนแคนวาสแล้ว',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'We extract text from the image automatically',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'ตรวจพบแผนที่ความคิดวาดมือ — สร้างใหม่บนแคนวาสแล้ว',
   'canvas.mindMapDocumentSummary.visionProgressDetecting': 'กำลังตรวจจับแผนที่ความคิดวาดมือ…',
   'canvas.mindMapDocumentSummary.imageOcrHint': 'ใช้ได้กับภาพหน้าจอบันทึก รูปกระดานขาว และสแกน',
   'canvas.mindMapDocumentSummary.removeImage': 'นำรูปออก',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'ลิงก์เว็บ:',
   'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'วาง URL บทความ บล็อก หรือข่าว',
-  'canvas.mindMapDocumentSummary.webLinkHint':
-    'We fetch the page text and build a mind map structure.',
+  'canvas.mindMapDocumentSummary.webLinkHint': 'We fetch the page text and build a mind map structure.',
   'canvas.mindMapDocumentSummary.generateButton': 'สร้างแผนที่ความคิด',
   'canvas.mindMapDocumentSummary.generateSuccess': 'สร้างแผนที่ความคิดแล้ว',
   'canvas.mindMapDocumentSummary.generateFailed': 'สร้างล้มเหลว กรุณาลองอีกครั้ง',
@@ -1146,16 +1118,11 @@ export default {
   'canvas.mindMapDocumentSummary.invalidDocType': 'รองรับเฉพาะไฟล์ Word (.docx) และ PDF',
   'canvas.mindMapDocumentSummary.invalidImageType': 'รองรับเฉพาะรูป JPG และ PNG',
   'canvas.mindMapDocumentSummary.docTooLarge': 'ไฟล์ใหญ่เกินไป ขนาดสูงสุด 20MB',
-  'canvas.mindMapDocumentSummary.pasteTooLong':
-    'ข้อความที่วางเกินจำกัดอินพุตโมเดล (ประมาณ 900,000 ตัวอักษร) กรุณาตัดให้สั้นลง',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel':
-    'ข้อความที่ดึงเกินจำกัดอินพุตโมเดล (~900,000 ตัวอักษร / qwen3.6-flash 991K tokens) กรุณาใช้เอกสารที่สั้นกว่า',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel':
-    'ข้อความของไฟล์นี้ยาวเกินไปสำหรับโมเดล กรุณาอัปโหลดเอกสารที่สั้นกว่า (ต่ำกว่า ~900,000 ตัวอักษร)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared':
-    'ข้อความที่บันทึกหายหรือไม่ซิงก์และถูกล้างแล้ว กรุณาอัปโหลดหรือวางเอกสารอีกครั้ง',
-  'canvas.mindMapDocumentSummary.contentFiltered':
-    'เนื้อหาไม่ผ่านการตรวจสอบความปลอดภัย โปรดแก้ไขข้อความแล้วลองอีกครั้ง',
+  'canvas.mindMapDocumentSummary.pasteTooLong': 'ข้อความที่วางเกินจำกัดอินพุตโมเดล (ประมาณ 900,000 ตัวอักษร) กรุณาตัดให้สั้นลง',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'ข้อความที่ดึงเกินจำกัดอินพุตโมเดล (~900,000 ตัวอักษร / qwen3.6-flash 991K tokens) กรุณาใช้เอกสารที่สั้นกว่า',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'ข้อความของไฟล์นี้ยาวเกินไปสำหรับโมเดล กรุณาอัปโหลดเอกสารที่สั้นกว่า (ต่ำกว่า ~900,000 ตัวอักษร)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared': 'ข้อความที่บันทึกหายหรือไม่ซิงก์และถูกล้างแล้ว กรุณาอัปโหลดหรือวางเอกสารอีกครั้ง',
+  'canvas.mindMapDocumentSummary.contentFiltered': 'เนื้อหาไม่ผ่านการตรวจสอบความปลอดภัย โปรดแก้ไขข้อความแล้วลองอีกครั้ง',
   'canvas.mindMapSideToolbar.learningSheet': 'ใบเรียนรู้',
   'canvas.mobile.learningSheet': 'ใบเรียน',
   'canvas.mobile.learningSheetCustomDesc': 'คลิกที่โหนดเพื่อกลวงออก และคลิกอีกครั้งเพื่อคืนค่า',
@@ -1169,8 +1136,7 @@ export default {
   'canvas.mindClassroom.audienceLine': 'ผู้ชมปัจจุบัน: {level} (จากด้านล่างสุด [เนื้อหาระดับมืออาชีพ])',
   'canvas.mindClassroom.start': 'เริ่มอธิบาย',
   'canvas.mindClassroom.startComingSoon': 'ยังไม่เปิด โปรดติดตามต่อไป',
-  'canvas.mindClassroom.startPreview':
-    'Selected “{mastery}” · “{presentation}” · “{tone}” · audience “{audience}”. Lecture engine comes next — UI preview only.',
+  'canvas.mindClassroom.startPreview': 'Selected “{mastery}” · “{presentation}” · “{tone}” · audience “{audience}”. Lecture engine comes next — UI preview only.',
   'canvas.mindClassroom.queue.queued': 'เข้าร่วมคิวการสอนแล้ว...',
   'canvas.mindClassroom.queue.planning': 'จัดทำบันทึกบรรยาย/แผนการสอน...',
   'canvas.mindClassroom.queue.transcriptBranch': 'การเขียนแผนการสอนสาขา {name}',
@@ -1183,10 +1149,8 @@ export default {
   'canvas.mindClassroom.queue.failed': 'อธิบายความล้มเหลวในการเตรียมการ',
   'canvas.mindClassroom.queue.cancel': 'ยกเลิกคิว',
   'canvas.mindClassroom.queue.restart': 'Restart',
-  'canvas.mindClassroom.queue.restartHint':
-    'Regenerate the script / lesson plan with the current settings',
-  'canvas.mindClassroom.queue.guestHint':
-    'ผู้เยี่ยมชมใช้เทมเพลตท้องถิ่นเพื่ออธิบาย หลังจากเข้าสู่ระบบ เครื่องยนต์จะสร้างบันทึกการบรรยาย/แผนการสอน',
+  'canvas.mindClassroom.queue.restartHint': 'Regenerate the script / lesson plan with the current settings',
+  'canvas.mindClassroom.queue.guestHint': 'ผู้เยี่ยมชมใช้เทมเพลตท้องถิ่นเพื่ออธิบาย หลังจากเข้าสู่ระบบ เครื่องยนต์จะสร้างบันทึกการบรรยาย/แผนการสอน',
   'canvas.mindClassroom.queue.loginRequired': 'กรุณาเข้าสู่ระบบก่อนที่จะเริ่มคำอธิบาย',
   'canvas.mindClassroom.queue.preparing': 'เตรียมอธิบาย...',
   'canvas.mindClassroom.settings.masteryTitle': 'ฉันคุ้นเคยกับภาพนี้มากแค่ไหน',
@@ -1195,17 +1159,13 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'การเตรียมบทเรียนและการสอน',
   'canvas.mindClassroom.settings.presentationTitle': 'ฉันต้องการนำเสนอคำอธิบายอย่างไร',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'ทัวร์เสียงแคนวาส',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
-    'เน้นที่คำอธิบายด้วยเสียงบนผืนผ้าใบแผนที่ เลือกสาขาหลักหรือทีละโหนด',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'เน้นที่คำอธิบายด้วยเสียงบนผืนผ้าใบแผนที่ เลือกสาขาหลักหรือทีละโหนด',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'คำอธิบายสไลด์',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
-    'AI สร้างสไลด์ โดยมีแผนที่ทางด้านซ้ายสำหรับการเปรียบเทียบ และคำอธิบายการเปลี่ยนหน้าทางด้านขวา',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
-    'อยู่ระหว่างการพัฒนาจะออนไลน์เร็วๆ นี้',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'AI สร้างสไลด์ โดยมีแผนที่ทางด้านซ้ายสำหรับการเปรียบเทียบ และคำอธิบายการเปลี่ยนหน้าทางด้านขวา',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'อยู่ระหว่างการพัฒนาจะออนไลน์เร็วๆ นี้',
   'canvas.mindClassroom.settings.tourScopeTitle': 'รายละเอียดทัวร์',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'โดยสาขาหลัก',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
-    'สาขาระดับแรกได้รับการสอนทีละขั้นตอนและจังหวะมีเสถียรภาพมากขึ้น',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'สาขาระดับแรกได้รับการสอนทีละขั้นตอนและจังหวะมีเสถียรภาพมากขึ้น',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'ทีละโหนด',
   'canvas.mindClassroom.settings.tourScope.each_node.desc': 'เจาะลึกทุกโหนด เหมาะสำหรับการอ่านแบบเข้มข้น',
   'canvas.mindClassroom.settings.slideStyleTitle': 'สไตล์สไลด์โชว์',
@@ -1238,47 +1198,28 @@ export default {
   'canvas.mindClassroom.lecture.unmute': 'เริ่มอ่านออกเสียง',
   'canvas.mindClassroom.lecture.script.noBranches': 'บางจุด',
   'canvas.mindClassroom.lecture.script.leafNode': 'ยังไม่มีรายละเอียดเพิ่มเติมเกี่ยวกับสาขานี้',
-  'canvas.mindClassroom.lecture.script.overview.classroom':
-    'สวัสดีเพื่อนร่วมชั้น วันนี้เรากำลังเรียนรู้เกี่ยวกับ "{topic}" โดยหันหน้าเข้าหาผู้ชม "{audience}" และเปิดเผยตามจังหวะ "{mastery}" ภาพรวมส่วนใหญ่ประกอบด้วย: {branches} ดูภาพโดยรวมก่อนแล้วค่อยเรียงลำดับทีละส่วน',
-  'canvas.mindClassroom.lecture.script.overview.story':
-    'ก่อนอื่น ให้นึกถึง "{topic}" เป็นชื่อเรื่อง เมื่อเผชิญหน้ากับ "{audience}" เราจะเปลี่ยนจากภาพรวมไปสู่รายละเอียด: มีบทเหล่านี้ในเรื่อง-{branches}',
-  'canvas.mindClassroom.lecture.script.overview.dialogue':
-    'มาดู "{topic}" กันก่อน หากคุณเป็น "{audience}" คุณจะสังเกตเห็นส่วนใดเป็นอย่างแรก ภาพรวมทั้งหมดประกอบด้วย: {branches} เราลงไปถามคำถามและตอบคำถาม',
-  'canvas.mindClassroom.lecture.script.overview.socratic':
-    'อย่าเพิ่งรีบท่องจำข้อสรุป ต้องเผชิญกับ "{topic}" ทำไมคุณถึงคิดว่ามันคุ้มค่าที่จะทำภาพ? เราติดตามความลึกของ "{mastery}" และถามจากสาขาเหล่านี้: {branches}',
-  'canvas.mindClassroom.lecture.script.overview.fast':
-    'ลองดูที่ "{topic}" อย่างรวดเร็ว ({audience}) ท้ายรถ: {branches}. ต่อไปก็ถึงจุดหนึ่งทีละจุด',
-  'canvas.mindClassroom.lecture.script.overview.close_read':
-    'การเปิดอ่านแบบเข้มข้น: ธีมคือ "{topic}" กรุณาเข้าใจโครงสร้างโดยรวมก่อน - {branches} - แล้วอ่านอย่างละเอียดในแต่ละสาขา การตั้งค่าผู้ชม: {audience}',
-  'canvas.mindClassroom.lecture.script.overview.examples':
-    'เริ่มต้นด้วยตัวอย่าง ธีม "{topic}" ถือได้ว่าเป็นฉากในชีวิตหรือในห้องเรียน กิ่งก้านของภาพทั้งหมดก็เหมือนฉากที่ต่างกัน: {branches} ผู้ชม: {audience}',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline':
-    'ภาพรวมของจุดทดสอบ: "{topic}" บันทึกประเด็นหลักตามโครงร่าง——{branches} ความยากสอดคล้องกับ "{audience}" และจังหวะคือ "{mastery}"',
-  'canvas.mindClassroom.lecture.script.branch.classroom':
-    'สาขา {index}/{total}: ดูที่ "{title}" ข้างใต้: {children} โปรดดูตำแหน่งแผนที่เพื่อทำความเข้าใจบทบาทของส่วนนี้โดยรวม',
-  'canvas.mindClassroom.lecture.script.branch.story':
-    'เรื่องราวมาถึงบทที่ {index} "{title}" แล้ว ปรากฏในบทนี้: {children}. ลองนึกถึงวิธีที่พวกเขาพัฒนาโครงเรื่องโดยรวมของภาพ',
-  'canvas.mindClassroom.lecture.script.branch.dialogue':
-    'ขอถามดังนี้ครับ เวลาพูดถึง "{title}" คุณคิดอย่างไร? แผนภาพให้: {children} มาเปรียบเทียบกัน ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.socratic':
-    'คำถามต่อเนื่อง: เหตุใด "{title}" จึงต้องแยกสาขา ความสัมพันธ์กับจุดย่อย "{children}" คืออะไร? กรุณาตอบด้วยตัวเองก่อนแล้วจึงดูแผนที่ ({index}/{total})',
+  'canvas.mindClassroom.lecture.script.overview.classroom': 'สวัสดีเพื่อนร่วมชั้น วันนี้เรากำลังเรียนรู้เกี่ยวกับ "{topic}" โดยหันหน้าเข้าหาผู้ชม "{audience}" และเปิดเผยตามจังหวะ "{mastery}" ภาพรวมส่วนใหญ่ประกอบด้วย: {branches} ดูภาพโดยรวมก่อนแล้วค่อยเรียงลำดับทีละส่วน',
+  'canvas.mindClassroom.lecture.script.overview.story': 'ก่อนอื่น ให้นึกถึง "{topic}" เป็นชื่อเรื่อง เมื่อเผชิญหน้ากับ "{audience}" เราจะเปลี่ยนจากภาพรวมไปสู่รายละเอียด: มีบทเหล่านี้ในเรื่อง-{branches}',
+  'canvas.mindClassroom.lecture.script.overview.dialogue': 'มาดู "{topic}" กันก่อน หากคุณเป็น "{audience}" คุณจะสังเกตเห็นส่วนใดเป็นอย่างแรก ภาพรวมทั้งหมดประกอบด้วย: {branches} เราลงไปถามคำถามและตอบคำถาม',
+  'canvas.mindClassroom.lecture.script.overview.socratic': 'อย่าเพิ่งรีบท่องจำข้อสรุป ต้องเผชิญกับ "{topic}" ทำไมคุณถึงคิดว่ามันคุ้มค่าที่จะทำภาพ? เราติดตามความลึกของ "{mastery}" และถามจากสาขาเหล่านี้: {branches}',
+  'canvas.mindClassroom.lecture.script.overview.fast': 'ลองดูที่ "{topic}" อย่างรวดเร็ว ({audience}) ท้ายรถ: {branches}. ต่อไปก็ถึงจุดหนึ่งทีละจุด',
+  'canvas.mindClassroom.lecture.script.overview.close_read': 'การเปิดอ่านแบบเข้มข้น: ธีมคือ "{topic}" กรุณาเข้าใจโครงสร้างโดยรวมก่อน - {branches} - แล้วอ่านอย่างละเอียดในแต่ละสาขา การตั้งค่าผู้ชม: {audience}',
+  'canvas.mindClassroom.lecture.script.overview.examples': 'เริ่มต้นด้วยตัวอย่าง ธีม "{topic}" ถือได้ว่าเป็นฉากในชีวิตหรือในห้องเรียน กิ่งก้านของภาพทั้งหมดก็เหมือนฉากที่ต่างกัน: {branches} ผู้ชม: {audience}',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'ภาพรวมของจุดทดสอบ: "{topic}" บันทึกประเด็นหลักตามโครงร่าง——{branches} ความยากสอดคล้องกับ "{audience}" และจังหวะคือ "{mastery}"',
+  'canvas.mindClassroom.lecture.script.branch.classroom': 'สาขา {index}/{total}: ดูที่ "{title}" ข้างใต้: {children} โปรดดูตำแหน่งแผนที่เพื่อทำความเข้าใจบทบาทของส่วนนี้โดยรวม',
+  'canvas.mindClassroom.lecture.script.branch.story': 'เรื่องราวมาถึงบทที่ {index} "{title}" แล้ว ปรากฏในบทนี้: {children}. ลองนึกถึงวิธีที่พวกเขาพัฒนาโครงเรื่องโดยรวมของภาพ',
+  'canvas.mindClassroom.lecture.script.branch.dialogue': 'ขอถามดังนี้ครับ เวลาพูดถึง "{title}" คุณคิดอย่างไร? แผนภาพให้: {children} มาเปรียบเทียบกัน ({index}/{total})',
+  'canvas.mindClassroom.lecture.script.branch.socratic': 'คำถามต่อเนื่อง: เหตุใด "{title}" จึงต้องแยกสาขา ความสัมพันธ์กับจุดย่อย "{children}" คืออะไร? กรุณาตอบด้วยตัวเองก่อนแล้วจึงดูแผนที่ ({index}/{total})',
   'canvas.mindClassroom.lecture.script.branch.fast': '"{title}" → {children} ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read':
-    'อ่าน "{title}" อย่างเข้มข้น โปรดอ่านข้อมูลรองทีละรายการ: {children} สาขานี้อยู่ในย่อหน้า {index}/{total} ให้ความสนใจกับถ้อยคำและระดับ',
-  'canvas.mindClassroom.lecture.script.branch.examples':
-    'ยกตัวอย่างเพื่อช่วยให้เข้าใจ "{title}": คุณสามารถคิดว่ามันเป็นฉากเฉพาะที่มี {children} อยู่ในนั้น เราอยู่ที่สาขา {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline':
-    'จุดทดสอบ {index}/{total}: "{title}" คะแนนรอง: {children} เมื่อตรวจสอบให้จำชื่อเรื่องก่อนแล้วจึงกรอกรายละเอียด',
-  'canvas.mindClassroom.lecture.script.closing.first_look':
-    'รีวิวโดยรวม: เพิ่งมารู้จักโครงกระดูกของ "{topic}" กัน ขอแนะนำให้คุณสแกนรูปภาพทั้งหมดอีกครั้ง ทำเครื่องหมายสองหรือสามจุดที่ยังไม่คุ้นเคยกับคุณ และเริ่มต้นที่นั่นในครั้งต่อไป',
-  'canvas.mindClassroom.lecture.script.closing.review':
-    'บทสรุปการทบทวน: คุณสามารถเล่าประเด็นหลักโดยปิดหนังสือ "{topic}" ได้หรือไม่? หากส่วนหนึ่งติดขัด ให้กลับไปที่ส่วนนั้นบนแผนที่แล้วผ่านมันอีกครั้ง',
-  'canvas.mindClassroom.lecture.script.closing.teach':
-    'การเตรียมบทเรียนและการปิดบทเรียน: เมื่อสอน "{topic}" ถึง "{audience}" คุณสามารถทำตามลำดับของแผนที่: เปิด - ขยาย - ปิด คุณยังสามารถแบ่งสาขาหนึ่งๆ ออกเป็นคำถามในชั้นเรียนได้',
+  'canvas.mindClassroom.lecture.script.branch.close_read': 'อ่าน "{title}" อย่างเข้มข้น โปรดอ่านข้อมูลรองทีละรายการ: {children} สาขานี้อยู่ในย่อหน้า {index}/{total} ให้ความสนใจกับถ้อยคำและระดับ',
+  'canvas.mindClassroom.lecture.script.branch.examples': 'ยกตัวอย่างเพื่อช่วยให้เข้าใจ "{title}": คุณสามารถคิดว่ามันเป็นฉากเฉพาะที่มี {children} อยู่ในนั้น เราอยู่ที่สาขา {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'จุดทดสอบ {index}/{total}: "{title}" คะแนนรอง: {children} เมื่อตรวจสอบให้จำชื่อเรื่องก่อนแล้วจึงกรอกรายละเอียด',
+  'canvas.mindClassroom.lecture.script.closing.first_look': 'รีวิวโดยรวม: เพิ่งมารู้จักโครงกระดูกของ "{topic}" กัน ขอแนะนำให้คุณสแกนรูปภาพทั้งหมดอีกครั้ง ทำเครื่องหมายสองหรือสามจุดที่ยังไม่คุ้นเคยกับคุณ และเริ่มต้นที่นั่นในครั้งต่อไป',
+  'canvas.mindClassroom.lecture.script.closing.review': 'บทสรุปการทบทวน: คุณสามารถเล่าประเด็นหลักโดยปิดหนังสือ "{topic}" ได้หรือไม่? หากส่วนหนึ่งติดขัด ให้กลับไปที่ส่วนนั้นบนแผนที่แล้วผ่านมันอีกครั้ง',
+  'canvas.mindClassroom.lecture.script.closing.teach': 'การเตรียมบทเรียนและการปิดบทเรียน: เมื่อสอน "{topic}" ถึง "{audience}" คุณสามารถทำตามลำดับของแผนที่: เปิด - ขยาย - ปิด คุณยังสามารถแบ่งสาขาหนึ่งๆ ออกเป็นคำถามในชั้นเรียนได้',
   'canvas.mindMapSideToolbar.oneSentenceIntro': 'อธิบายหัวข้อหรือคำขอแก้ไขในประโยคเดียวเพื่อสร้างหรือปรับแผนที่',
   'canvas.mindMapSideToolbar.documentSummary': 'File Center',
-  'fileCenter.intro':
-    'แพ็กเกจคือชุดแหล่งที่คัดสรรสำหรับไดอะแกรมนี้ เพิ่มไฟล์ บันทึก หรือหน้าเว็บ — ไดอะแกรมจะเติมกิ่งจากแหล่งเหล่านี้',
+  'fileCenter.intro': 'แพ็กเกจคือชุดแหล่งที่คัดสรรสำหรับไดอะแกรมนี้ เพิ่มไฟล์ บันทึก หรือหน้าเว็บ — ไดอะแกรมจะเติมกิ่งจากแหล่งเหล่านี้',
   'fileCenter.defaultPackageName': 'แพ็กเกจไม่มีชื่อ',
   'fileCenter.packageNameLabel': 'ชื่อแพ็กเกจ',
   'fileCenter.createPackage': 'สร้างแพ็กเกจ',
@@ -1313,12 +1254,9 @@ export default {
   'canvas.mindMapSideToolbar.outlineEmpty': 'ยังไม่มีโหนด',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'สร้างด้วย AI',
   'canvas.mindMapSideToolbar.outlineEditHint': 'ดับเบิลคลิกแถวใดก็ได้เพื่อแก้ไขแบบอินไลน์',
-  'canvas.mindMapSideToolbar.outlineIntro':
-    'แก้ไขโครงสร้างในโครงร่าง — ลากเพื่อเรียงใหม่ วางบรรทัดเพื่อเพิ่มจำนวนมาก',
-  'canvas.mindMapSideToolbar.outlineDragHint':
-    'ลากเพื่อเรียงใหม่ วางด้านบน/ล่างเป็นพี่น้อง ตรงกลางเพื่อฝังเป็นลูก',
-  'canvas.mindMapSideToolbar.outlinePasteHint':
-    'เลือกโหนดแล้ววางข้อความหลายบรรทัดเพื่อเพิ่มโหนดพี่น้องจำนวนมาก',
+  'canvas.mindMapSideToolbar.outlineIntro': 'แก้ไขโครงสร้างในโครงร่าง — ลากเพื่อเรียงใหม่ วางบรรทัดเพื่อเพิ่มจำนวนมาก',
+  'canvas.mindMapSideToolbar.outlineDragHint': 'ลากเพื่อเรียงใหม่ วางด้านบน/ล่างเป็นพี่น้อง ตรงกลางเพื่อฝังเป็นลูก',
+  'canvas.mindMapSideToolbar.outlinePasteHint': 'เลือกโหนดแล้ววางข้อความหลายบรรทัดเพื่อเพิ่มโหนดพี่น้องจำนวนมาก',
   'canvas.mindMapPaste.inserted': 'แทรกโหนดพี่น้อง {count} รายการ',
   'canvas.mindMapPaste.truncated': 'ถึงจำกัดบรรทัด — แทรกเฉพาะ 50 บรรทัดแรก',
   'canvas.mindMapSideToolbar.realtimeSync': 'ซิงก์สด',
@@ -1333,25 +1271,20 @@ export default {
   'canvas.mindMapSideToolbar.exitLearningSheet': 'ออกจากใบเรียนรู้',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'คืนไดอะแกรมเต็ม',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'ไอคอนคืนค่า',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
-    'การคืนค่าจะเขียนทับรูปภาพปัจจุบันด้วยรูปภาพก่อนที่จะเข้าสู่โพรง โหนดที่ถูกเจาะจะถูกกรอก และข้อความที่คุณเปลี่ยนแปลงจะถูกปกปิด ดำเนินการต่อ?',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'การคืนค่าจะเขียนทับรูปภาพปัจจุบันด้วยรูปภาพก่อนที่จะเข้าสู่โพรง โหนดที่ถูกเจาะจะถูกกรอก และข้อความที่คุณเปลี่ยนแปลงจะถูกปกปิด ดำเนินการต่อ?',
   'canvas.mindMapSideToolbar.learningSheetIntro': 'เลือกวิธีสร้างใบเรียนรู้สำหรับฝึกและทบทวน',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'เว้นว่างไว้ทั้งหมด',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
-    'ยกเว้นธีมหลัก โหนดอื่นๆ ทั้งหมดจะถูกเจาะออก และคำตอบอ้างอิงจะแสดงอยู่ใต้แผนภาพ',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'ยกเว้นธีมหลัก โหนดอื่นๆ ทั้งหมดจะถูกเจาะออก และคำตอบอ้างอิงจะแสดงอยู่ใต้แผนภาพ',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'กลวงออกโหนดทั้งหมด',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'ช่องว่างสุ่ม',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
-    'เว้นว่างโหนดประมาณ 20% แบบสุ่ม คำตอบแสดงใต้ไดอะแกรม',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'เว้นว่างโหนดประมาณ 20% แบบสุ่ม คำตอบแสดงใต้ไดอะแกรม',
   'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': 'เว้นว่าง {count} โหนด · Esc เพื่อปิด',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'ช่องว่างกำหนดเอง',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
-    'เคอร์เซอร์กลายเป็นค้อน — คลิกโหนดเพื่อเว้นว่าง คลิกอีกครั้งเพื่อคืน',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'เคอร์เซอร์กลายเป็นค้อน — คลิกโหนดเพื่อเว้นว่าง คลิกอีกครั้งเพื่อคืน',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'เปิดอยู่ · เว้นว่าง {count} โหนด',
   'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'โหมดเลือก · คลิกโหนดบนแคนวาส',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'โหมดเว้นว่างกำหนดเอง',
-  'canvas.mindMapSideToolbar.learningSheetPickHint':
-    'คลิกเพื่อเว้นว่าง คลิกอีกครั้งเพื่อคืน · เว้นว่าง {count} · Esc เพื่อออก',
+  'canvas.mindMapSideToolbar.learningSheetPickHint': 'คลิกเพื่อเว้นว่าง คลิกอีกครั้งเพื่อคืน · เว้นว่าง {count} · Esc เพื่อออก',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'เสร็จ',
   'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'โหนดหัวข้อและโครงสร้างเว้นว่างไม่ได้',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'เว้นว่างโหนด',
@@ -1359,8 +1292,7 @@ export default {
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'คืนข้อความโหนด',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'ซ่อนคำตอบอ้างอิง',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'เก็บคำตอบอ้างอิง',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
-    'เมื่อปิดแล้ว คำตอบจะไม่ปรากฏบนผืนผ้าใบในบริเวณน็อกเอาต์',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'เมื่อปิดแล้ว คำตอบจะไม่ปรากฏบนผืนผ้าใบในบริเวณน็อกเอาต์',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'คำตอบบนแคนวาส',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'แสดง',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'ซ่อน',
@@ -1530,8 +1462,7 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'ไม่สามารถโหลดเซสชันโรงเรียน',
   'mindgraphLanding.networkError': 'ข้อผิดพลาดของเครือข่าย',
   'mindgraphLanding.networkErrorJoin': 'ข้อผิดพลาดของเครือข่าย เข้าร่วมล้มเหลว',
-  'mindgraphLanding.orgSessionsEmpty':
-    'ไม่มีเซสชันโรงเรียนตอนนี้ เพื่อนร่วมงานต้องเริ่ม "ร่วมมือกับโรงเรียน" บนแคนวาส',
+  'mindgraphLanding.orgSessionsEmpty': 'ไม่มีเซสชันโรงเรียนตอนนี้ เพื่อนร่วมงานต้องเริ่ม "ร่วมมือกับโรงเรียน" บนแคนวาส',
   'mindgraphLanding.participantsOnline': '{n} ออนไลน์',
   'mindgraphLanding.schoolCollab': 'ร่วมมือกับโรงเรียน',
   'mindgraphLanding.sharedCodeHint': 'ใส่รหัสเชิญ (xxx-xxx) เพื่อเข้าร่วมเซสชัน',
@@ -1651,8 +1582,7 @@ export default {
   'canvas.ribbon.historyRenamed': 'เปลี่ยนชื่อสแนปชอตแล้ว',
   'canvas.ribbon.historyRenameFailed': 'การเปลี่ยนชื่อล้มเหลว โปรดลองอีกครั้ง',
   'canvas.ribbon.historyDelete': 'ลบสแนปชอต',
-  'canvas.ribbon.historyDeleteConfirm':
-    'คุณแน่ใจหรือไม่ว่าต้องการลบ "{name}" การดำเนินการนี้ไม่สามารถยกเลิกได้',
+  'canvas.ribbon.historyDeleteConfirm': 'คุณแน่ใจหรือไม่ว่าต้องการลบ "{name}" การดำเนินการนี้ไม่สามารถยกเลิกได้',
   'canvas.ribbon.historyEmpty': 'หลังจากบันทึกแล้ว เวอร์ชันในอดีตจะแสดงที่นี่',
   'canvas.ribbon.historyRestoreUndo': 'ก่อนที่จะกู้คืนเวอร์ชันปัจจุบัน',
   'canvas.ribbon.groupDanger': 'รีเซ็ต',
@@ -1685,8 +1615,7 @@ export default {
   'canvas.ribbon.docGenerate': 'การสร้างเอกสาร',
   'canvas.ribbon.webGenerate': 'การสร้างลิงค์เว็บ',
   'canvas.ribbon.voiceSummary': 'สรุปการบันทึก',
-  'canvas.ribbon.sourceLocked':
-    'แผนที่ปัจจุบันใช้ {source} เป็นแหล่งที่มา โปรดสร้างแผนที่ใหม่ก่อนที่จะเปลี่ยนเป็นวิธีการสร้างแบบอื่น',
+  'canvas.ribbon.sourceLocked': 'แผนที่ปัจจุบันใช้ {source} เป็นแหล่งที่มา โปรดสร้างแผนที่ใหม่ก่อนที่จะเปลี่ยนเป็นวิธีการสร้างแบบอื่น',
   'canvas.ribbon.sourceKind.doc': 'เอกสาร',
   'canvas.ribbon.sourceKind.web': 'เว็บลิงค์',
   'canvas.ribbon.sourceKind.voice': 'การบันทึก',
@@ -1699,18 +1628,14 @@ export default {
   'canvas.ribbon.insertIcon': 'ไอคอน',
   'canvas.ribbon.insertLink': 'ลิงค์',
   'canvas.ribbon.makeLearningSheet': 'ทำใบเรียน',
-  'canvas.ribbon.makeLearningSheetHint':
-    'สร้างเอกสารการเรียนรู้ได้ด้วยคลิกเดียวเพื่อให้การทบทวนมีประสิทธิภาพมากขึ้น',
+  'canvas.ribbon.makeLearningSheetHint': 'สร้างเอกสารการเรียนรู้ได้ด้วยคลิกเดียวเพื่อให้การทบทวนมีประสิทธิภาพมากขึ้น',
   'canvas.dragPractice.toolbar': 'ลากและวางการออกกำลังกาย',
-  'canvas.dragPractice.toolbarTip':
-    'การลากและวางในชั้นเรียนเสร็จสิ้น: การเจาะรูอย่างอิสระ ลากส่วนคำกลับเข้าไปในรูปภาพเพื่อตรวจสอบ',
+  'canvas.dragPractice.toolbarTip': 'การลากและวางในชั้นเรียนเสร็จสิ้น: การเจาะรูอย่างอิสระ ลากส่วนคำกลับเข้าไปในรูปภาพเพื่อตรวจสอบ',
   'canvas.dragPractice.title': 'ลากและวางการออกกำลังกาย',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint':
-    'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint':
-    'คลิกโหนดเพื่อเว้นว่าง · เลือก {count} แล้ว · คลิกด้านล่างเพื่อเริ่มเมื่อดำเนินการเสร็จ',
+  'canvas.dragPractice.pickHint': 'คลิกโหนดเพื่อเว้นว่าง · เลือก {count} แล้ว · คลิกด้านล่างเพื่อเริ่มเมื่อดำเนินการเสร็จ',
   'canvas.dragPractice.pickThenStart': 'กรุณาคลิกที่โหนดเพื่อตั้งค่าเป็นพื้นที่ว่าง จากนั้นคลิก "เริ่มฝึก" ทางด้านขวา',
   'canvas.dragPractice.start': 'เริ่มฝึก',
   'canvas.dragPractice.restart': 'รีสตาร์ท',
@@ -1764,8 +1689,7 @@ export default {
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'กลวงออกวงเล็บ',
   'canvas.ribbon.aiHero.learningSheet.title': 'แผนภาพวงเล็บกลวง',
-  'canvas.ribbon.aiHero.learningSheet.line1':
-    'เลือกการเจาะรูแบบสุ่มหรือแบบกำหนดเอง เหมาะสำหรับการฝึกปฏิบัติและการทบทวนในชั้นเรียน',
+  'canvas.ribbon.aiHero.learningSheet.line1': 'เลือกการเจาะรูแบบสุ่มหรือแบบกำหนดเอง เหมาะสำหรับการฝึกปฏิบัติและการทบทวนในชั้นเรียน',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'การระดมความคิด',
   'canvas.ribbon.aiHero.brainstorm.title': 'การระดมความคิดของเอไอ',
@@ -1793,8 +1717,7 @@ export default {
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'ความร่วมมือ',
   'canvas.hero.collab.title': 'ความร่วมมือออนไลน์',
-  'canvas.hero.collab.line1':
-    'เปิดใช้งานการทำงานร่วมกันภายในโรงเรียนหรือรหัสเชิญเพื่อเชิญเพื่อนร่วมงานมาแก้ไขรูปภาพด้วยกัน',
+  'canvas.hero.collab.line1': 'เปิดใช้งานการทำงานร่วมกันภายในโรงเรียนหรือรหัสเชิญเพื่อเชิญเพื่อนร่วมงานมาแก้ไขรูปภาพด้วยกัน',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'ส่งออก',
   'canvas.hero.worksheet.title': 'ส่งออกเป็น DOC/PDF',

@@ -3,10 +3,13 @@
  * Personal library. All mixes every resource by time.
  * Category tabs keep chats, seminars, and diagrams in their own panes.
  */
+import { computed } from 'vue'
+
 import { ElInput } from 'element-plus'
 
 import { Search } from '@lucide/vue'
 
+import LibraryDiagramCardMenu from '@/components/library/LibraryDiagramCardMenu.vue'
 import LibraryLearningSheetViewer from '@/components/library/LibraryLearningSheetViewer.vue'
 import MyLibraryConversationPane from '@/components/library/MyLibraryConversationPane.vue'
 import MyLibraryDiagramPane from '@/components/library/MyLibraryDiagramPane.vue'
@@ -44,11 +47,34 @@ const {
   cardIconLabel,
   canManage,
   canCopyDiagram,
+  diagramMenuList,
+  conversationFiled,
+  conversationFolderOptions,
+  diagramFolders,
+  sheets,
+  sheetsLoading,
+  sheetsLoadFailed,
+  seminarsLoadFailed,
+  diagramsLoadFailed,
+  conversationsLoadFailed,
+  conversationFoldersLoadFailed,
+  diagramFoldersLoadFailed,
+  removeSheet,
   onCardCommand,
   openItem,
   closeViewer,
   onViewerFailed,
 } = useMyResourceLibraryPage()
+
+const listLoadFailed = computed(
+  () =>
+    diagramsLoadFailed.value ||
+    diagramFoldersLoadFailed.value ||
+    conversationsLoadFailed.value ||
+    conversationFoldersLoadFailed.value ||
+    seminarsLoadFailed.value ||
+    sheetsLoadFailed.value
+)
 </script>
 
 <template>
@@ -127,11 +153,16 @@ const {
       <MyLibraryDiagramPane
         v-if="filter === 'diagram' && sheetKind !== 'learning_sheet'"
         :search-query="searchQuery"
+        :sheet-kind="sheetKind"
       />
       <MyLibraryLearningSheetPane
         v-if="filter === 'diagram' && sheetKind !== 'canvas'"
         :search-query="searchQuery"
         :show-heading="sheetKind === 'all'"
+        :sheets="sheets"
+        :loading="sheetsLoading"
+        :load-failed="sheetsLoadFailed"
+        @deleted="removeSheet"
       />
       <MyLibraryConversationPane
         v-if="filter === 'conversation'"
@@ -139,13 +170,49 @@ const {
       />
       <template v-if="filter === 'all'">
         <p
+          v-if="diagramsLoadFailed"
+          class="my-library-empty"
+        >
+          <I18nText k="sidebar.diagramHistory.loadFailed" />
+        </p>
+        <p
+          v-if="diagramFoldersLoadFailed"
+          class="my-library-empty"
+        >
+          <I18nText k="sidebar.diagramHistory.foldersLoadFailed" />
+        </p>
+        <p
+          v-if="conversationsLoadFailed"
+          class="my-library-empty"
+        >
+          <I18nText k="sidebar.chatHistory.loadFailed" />
+        </p>
+        <p
+          v-if="conversationFoldersLoadFailed"
+          class="my-library-empty"
+        >
+          <I18nText k="sidebar.chatHistory.foldersLoadFailed" />
+        </p>
+        <p
+          v-if="seminarsLoadFailed"
+          class="my-library-empty"
+        >
+          <I18nText k="sidebar.resource.seminarLoadFailed" />
+        </p>
+        <p
+          v-if="sheetsLoadFailed"
+          class="my-library-empty"
+        >
+          <I18nText k="sidebar.resource.learningSheetLoadFailed" />
+        </p>
+        <p
           v-if="isLoading && !hasAny"
           class="my-library-empty"
         >
           <I18nText k="common.loading" />
         </p>
         <p
-          v-else-if="!hasAny"
+          v-else-if="!hasAny && !listLoadFailed"
           class="my-library-empty"
         >
           <I18nText k="sidebar.resource.empty" />
@@ -157,7 +224,7 @@ const {
           <I18nText k="sidebar.resource.searchEmpty" />
         </p>
         <div
-          v-else
+          v-else-if="hasVisible"
           class="my-library-grid my-library-grid--all"
         >
           <MyLibraryResourceCard
@@ -174,12 +241,35 @@ const {
             :sheet-actions="item.kind === 'learning_sheet'"
             :diagram-type="item.diagramType"
             :show-copy="canCopyDiagram(item)"
+            :folders="item.kind === 'conversation' ? conversationFolderOptions : []"
+            :filed="conversationFiled(item)"
             @open="openItem(item)"
             @command="(command: string) => onCardCommand(item, command)"
-          />
+          >
+            <template
+              v-if="item.kind === 'diagram'"
+              #actions
+            >
+              <LibraryDiagramCardMenu
+                v-for="diagram in diagramMenuList(item)"
+                :key="diagram.id"
+                :diagram="diagram"
+                :folders="diagramFolders"
+                :show-archive="true"
+                :show-unfile="Boolean(diagram.folder_id)"
+                @command="(command: string) => onCardCommand(item, command)"
+              />
+            </template>
+          </MyLibraryResourceCard>
         </div>
       </template>
       <template v-else-if="filter === 'seminar'">
+        <p
+          v-if="seminarsLoadFailed"
+          class="my-library-empty"
+        >
+          <I18nText k="sidebar.resource.seminarLoadFailed" />
+        </p>
         <p
           v-if="isLoading && !hasAny"
           class="my-library-empty"
@@ -187,7 +277,7 @@ const {
           <I18nText k="common.loading" />
         </p>
         <p
-          v-else-if="!hasAny"
+          v-else-if="!hasVisible && !seminarsLoadFailed"
           class="my-library-empty"
         >
           <I18nText k="sidebar.resource.empty" />
@@ -210,7 +300,7 @@ const {
             <span>{{ group.items.length }}</span>
           </h2>
           <p
-            v-if="group.items.length === 0"
+            v-if="group.items.length === 0 && !seminarsLoadFailed"
             class="my-library-section-empty"
           >
             <I18nText k="sidebar.resource.sectionEmpty" />

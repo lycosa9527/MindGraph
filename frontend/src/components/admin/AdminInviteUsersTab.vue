@@ -7,7 +7,7 @@ import { computed, ref } from 'vue'
 import { DocumentCopy, Loading } from '@element-plus/icons-vue'
 
 import mindmateAvatarMd from '@/assets/mindmate-avatar-md.png'
-import { useLanguage, useNotifications, usePublicSiteUrl } from '@/composables'
+import { schoolInviteSiteUrl, useLanguage, useNotifications, usePublicSiteUrl } from '@/composables'
 import { useAdminAccess } from '@/composables/admin/useAdminAccess'
 import { useAdminEventBus } from '@/composables/admin/useAdminEventBus'
 import {
@@ -112,7 +112,10 @@ async function copyInvite(row: Record<string, unknown>): Promise<void> {
   const orgName = String(row.name ?? '').trim() || (t('admin.organizationName') as string)
   const text = t('admin.schoolInviteCopyPayload', {
     orgName,
-    siteUrl: publicSiteUrl.value,
+    siteUrl: schoolInviteSiteUrl(
+      typeof row.public_hostname === 'string' ? row.public_hostname : '',
+      publicSiteUrl.value
+    ),
     code,
   })
   try {

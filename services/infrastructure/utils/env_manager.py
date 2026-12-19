@@ -317,7 +317,6 @@ class EnvManager:
                 v, "ACCESS_TOKEN_EXPIRY_MINUTES", 1, 10080, errors
             ),
             "LOG_LEVEL": lambda v: self._validate_log_level(v, errors),
-            "AUTH_MODE": lambda v: self._validate_auth_mode(v, errors),
         }
         for key, validator in validation_rules.items():
             if key in settings_dict and settings_dict[key]:
@@ -366,12 +365,6 @@ class EnvManager:
         valid_levels = ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
         if value.upper() not in valid_levels:
             errors.append(f"LOG_LEVEL must be one of {valid_levels}, got {value}")
-
-    def _validate_auth_mode(self, value: str, errors: List[str]):
-        """Validate AUTH_MODE is valid"""
-        valid_modes = ["standard", "enterprise", "bayi"]
-        if value.lower() not in valid_modes:
-            errors.append(f"AUTH_MODE must be one of {valid_modes}, got {value}")
 
     def restore_env(self, backup_filename: str) -> bool:
         """

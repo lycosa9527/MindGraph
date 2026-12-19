@@ -39,6 +39,7 @@ _FORCED_TABLES = frozenset(
         "debate_sessions",
         "devices",
         "diagram_folders",
+        "diagram_share_links",
         "diagram_shares",
         "diagram_snapshots",
         "diagrams",

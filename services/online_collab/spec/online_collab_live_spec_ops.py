@@ -427,7 +427,7 @@ async def _after_commit(redis: Any, code: str, diagram_id: str, receipt: _FlushR
     except (*BACKGROUND_INFRA_ERRORS, RedisError) as exc:
         logger.warning("[LiveSpec] Flush acknowledgement failed code=%s: %s", code, exc)
     try:
-        await get_diagram_cache().invalidate_diagram(receipt.owner_id, diagram_id)
+        await get_diagram_cache().invalidate_diagram_for_owner_and_grantees(receipt.owner_id, diagram_id)
     except (*BACKGROUND_INFRA_ERRORS, RedisError) as exc:
         logger.warning("[LiveSpec] Diagram cache invalidation failed diagram=%s: %s", diagram_id, exc)
 

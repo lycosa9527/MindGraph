@@ -26,8 +26,7 @@ export default {
   'aiModel.tabFocusBadge': 'Tab केंद्र',
   'aiModel.tabFocusTooltip': 'केंद्र प्रश्न संपादित करते समय Tab — सत्यापन; फिर बार में विकल्प (− / =)',
   'aiModel.tabFocusQuestionBadge': 'Tab — केंद्र प्रश्न',
-  'aiModel.conceptMapFocusQuestionTabTooltip':
-    'केंद्र प्रश्न चयनित/संपादन में: Tab से AI जाँच (पहले ठोस प्रश्न; साइन-इन आवश्यक)।',
+  'aiModel.conceptMapFocusQuestionTabTooltip': 'केंद्र प्रश्न चयनित/संपादन में: Tab से AI जाँच (पहले ठोस प्रश्न; साइन-इन आवश्यक)।',
   'aiModel.tabContentRecBadge': 'Tab — सामग्री',
   'aiModel.tabRelationshipRecBadge': 'Tab — संबंध',
   'aiModel.conceptMapConceptTabTooltip': 'संपादन (अलग अवधारणा): Tab से वैकल्पिक शब्द (विषय सेट हो)।',
@@ -59,8 +58,7 @@ export default {
   'focusQuestion.cannotReadStream': 'सुझाव स्ट्रीम पढ़ नहीं सकी',
   'focusQuestion.confirm': 'पुष्टि और कैनवास खोलें',
   'focusQuestion.emptyOwn': '(खाली)',
-  'focusQuestion.help':
-    'केंद्र प्रश्न वह विशिष्ट मुद्दा है जिसे आपका मानचित्र संबोधित करता है। "पानी" पर मानचित्र: "पृथ्वी पर जल चक्र?" या "पानी के भौतिक गुण?"',
+  'focusQuestion.help': 'केंद्र प्रश्न वह विशिष्ट मुद्दा है जिसे आपका मानचित्र संबोधित करता है। "पानी" पर मानचित्र: "पृथ्वी पर जल चक्र?" या "पानी के भौतिक गुण?"',
   'focusQuestion.loadMoreFailed': 'और लोड नहीं',
   'focusQuestion.loginHint': 'AI सत्यापन और सुझाव के लिए साइन इन। प्रश्न दर्ज करके जारी रख सकते हैं।',
   'focusQuestion.needValidate': 'AI जाँच चलाएँ या AI छोड़ें',
@@ -78,10 +76,8 @@ export default {
   'focusQuestion.validate': 'AI जाँच',
   'focusQuestion.validationRequestFailed': 'सत्यापन अनुरोध विफल',
   'focusQuestion.weakLabel': 'कमज़ोर',
-  'mindmate.backupServerNotice':
-    'मुख्य संदेश सर्वर में समस्या है, इसलिए आप बैकअप सर्वर पर हैं। बातचीत वापस पाने के लिए कृपया कुछ मिनट बाद लौटें।',
-  'mindmate.mainServerDownRetry':
-    'मुख्य संदेश सर्वर अनुपलब्ध हो सकता है. कृपया पुनः प्रयास करें और बैकअप सर्वर स्वचालित रूप से उपयोग किया जाएगा।',
+  'mindmate.backupServerNotice': 'मुख्य संदेश सर्वर में समस्या है, इसलिए आप बैकअप सर्वर पर हैं। बातचीत वापस पाने के लिए कृपया कुछ मिनट बाद लौटें।',
+  'mindmate.mainServerDownRetry': 'मुख्य संदेश सर्वर अनुपलब्ध हो सकता है. कृपया पुनः प्रयास करें और बैकअप सर्वर स्वचालित रूप से उपयोग किया जाएगा।',
   'mindmate.backupServerFailed': 'बैकअप सर्वर ने भी उत्तर देना समाप्त नहीं किया। कृपया बाद में पुन: प्रयास करें।',
   'mindmate.networkRetry': 'नेटवर्क असामान्यता, कृपया नेटवर्क की जाँच करें और पुनः प्रयास करें।',
   'mindmate.replyCutOff': 'उत्तर बाधित, कृपया पुनः प्रयास करें।',
@@ -109,12 +105,10 @@ export default {
   'mindmate.input.attachFile': 'फ़ाइल संलग्न',
   'mindmate.input.dropHint': 'फ़ाइल अपलोड करने के लिए रिलीज़ करें',
   'mindmate.input.unsupportedFile': 'केवल छवियों, वर्ड, पीडीएफ या पीपीटी का समर्थन करता है',
-  'mindmate.input.docNotSupported':
-    '.doc प्रारूप अभी तक समर्थित नहीं है. कृपया अपलोड करने से पहले फ़ाइल को .docx में कनवर्ट करें।',
+  'mindmate.input.docNotSupported': '.doc प्रारूप अभी तक समर्थित नहीं है. कृपया अपलोड करने से पहले फ़ाइल को .docx में कनवर्ट करें।',
   'mindmate.input.fileTooLarge': 'फ़ाइल बहुत बड़ी है, अधिकतम आकार {limit}MB है',
   'mindmate.input.placeholder': 'अपना प्रश्न लिखें...',
-  'mindmate.input.canvasPlaceholder':
-    'यदि आप आइकन के बारे में प्रश्न पूछते हैं, तो कृपया "शामिल करें" आइकन जानकारी पर स्विच करें।',
+  'mindmate.input.canvasPlaceholder': 'यदि आप आइकन के बारे में प्रश्न पूछते हैं, तो कृपया "शामिल करें" आइकन जानकारी पर स्विच करें।',
   'mindmate.newChat': 'नई चैट',
   'mindmate.goHome': 'MindMate होम पेज पर लौटें',
   'mindmate.otherModules': 'अन्य मॉड्यूल',
@@ -127,26 +121,16 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'यह एक आरेख है.',
-  'mindmate.diagramContext.purpose.circle_map':
-    'किसी केंद्रीय शब्द के चारों ओर संबंध विकसित करने के लिए वृत्त आरेखों का उपयोग किया जाता है।',
-  'mindmate.diagramContext.purpose.bubble_map':
-    'बबल चार्ट का उपयोग किसी वस्तु की विशेषताओं का वर्णन करने के लिए किया जाता है।',
-  'mindmate.diagramContext.purpose.double_bubble_map':
-    'डबल बबल चार्ट का उपयोग दो चीजों के बीच समानता और अंतर की तुलना करने के लिए किया जाता है।',
-  'mindmate.diagramContext.purpose.tree_map':
-    'किसी कसौटी के अनुसार चीजों को वर्गीकृत करने के लिए वृक्ष आरेख का उपयोग किया जाता है।',
-  'mindmate.diagramContext.purpose.brace_map':
-    'ब्रैकेट आरेख का उपयोग संपूर्ण को उसके घटक भागों में तोड़ने के लिए किया जाता है।',
-  'mindmate.diagramContext.purpose.flow_map':
-    'फ़्लोचार्ट का उपयोग किसी प्रक्रिया के चरणों को क्रम से सूचीबद्ध करने के लिए किया जाता है।',
-  'mindmate.diagramContext.purpose.multi_flow_map':
-    'किसी घटना के कारणों और परिणामों का विश्लेषण करने के लिए जटिल प्रवाह चार्ट का उपयोग किया जाता है।',
-  'mindmate.diagramContext.purpose.bridge_map':
-    'पुल आरेख का उपयोग उपमाओं के एक सेट का उपयोग करके किसी रिश्ते को चित्रित करने के लिए किया जाता है।',
-  'mindmate.diagramContext.purpose.concept_map':
-    'अवधारणा मानचित्रों का उपयोग अवधारणाओं और अवधारणाओं के बीच संबंधों को ज्ञान संरचनाओं में व्यवस्थित करने के लिए किया जाता है।',
-  'mindmate.diagramContext.purpose.mindmap':
-    'माइंड मैप का उपयोग किसी केंद्रीय विषय से बाहर की ओर विस्तार करने के लिए किया जाता है।',
+  'mindmate.diagramContext.purpose.circle_map': 'किसी केंद्रीय शब्द के चारों ओर संबंध विकसित करने के लिए वृत्त आरेखों का उपयोग किया जाता है।',
+  'mindmate.diagramContext.purpose.bubble_map': 'बबल चार्ट का उपयोग किसी वस्तु की विशेषताओं का वर्णन करने के लिए किया जाता है।',
+  'mindmate.diagramContext.purpose.double_bubble_map': 'डबल बबल चार्ट का उपयोग दो चीजों के बीच समानता और अंतर की तुलना करने के लिए किया जाता है।',
+  'mindmate.diagramContext.purpose.tree_map': 'किसी कसौटी के अनुसार चीजों को वर्गीकृत करने के लिए वृक्ष आरेख का उपयोग किया जाता है।',
+  'mindmate.diagramContext.purpose.brace_map': 'ब्रैकेट आरेख का उपयोग संपूर्ण को उसके घटक भागों में तोड़ने के लिए किया जाता है।',
+  'mindmate.diagramContext.purpose.flow_map': 'फ़्लोचार्ट का उपयोग किसी प्रक्रिया के चरणों को क्रम से सूचीबद्ध करने के लिए किया जाता है।',
+  'mindmate.diagramContext.purpose.multi_flow_map': 'किसी घटना के कारणों और परिणामों का विश्लेषण करने के लिए जटिल प्रवाह चार्ट का उपयोग किया जाता है।',
+  'mindmate.diagramContext.purpose.bridge_map': 'पुल आरेख का उपयोग उपमाओं के एक सेट का उपयोग करके किसी रिश्ते को चित्रित करने के लिए किया जाता है।',
+  'mindmate.diagramContext.purpose.concept_map': 'अवधारणा मानचित्रों का उपयोग अवधारणाओं और अवधारणाओं के बीच संबंधों को ज्ञान संरचनाओं में व्यवस्थित करने के लिए किया जाता है।',
+  'mindmate.diagramContext.purpose.mindmap': 'माइंड मैप का उपयोग किसी केंद्रीय विषय से बाहर की ओर विस्तार करने के लिए किया जाता है।',
   'mindmate.diagramContext.field.center': 'केंद्रीय शब्द: {text}',
   'mindmate.diagramContext.field.topic': 'विषय: {text}',
   'mindmate.diagramContext.field.whole': 'कुल मिलाकर: {text}',
@@ -179,8 +163,7 @@ export default {
   'mindmate.openCanvasNoLibraryId': 'आरेख पुस्तकालय में नहीं। साइन इन और पुनः।',
   'mindmate.openCanvasSaveRetry': 'पुस्तकालय में स्वतः सहेज नहीं। पुनः जनरेट; व्यवस्थापक से संपर्क।',
   'mindmate.openCanvasSwitchTitle': 'आरेख बदलें',
-  'mindmate.openCanvasSwitchBody':
-    'कैनवास में "{target}" खोलें? वर्तमान "{current}"। असहेजे बदलाव खो सकते हैं।',
+  'mindmate.openCanvasSwitchBody': 'कैनवास में "{target}" खोलें? वर्तमान "{current}"। असहेजे बदलाव खो सकते हैं।',
   'mindmate.openCanvasSwitchOk': 'खोलें',
   'mindmate.diagramLibraryFull': 'आरेख पुस्तकालय भरा। पुराने हटाएँ और पुनः।',
   'mindmate.diagramPreviewExpired': 'पूर्वावलोकन कैश में नहीं — «कैनवास में संपादित» से खोलें।',
@@ -192,20 +175,14 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'साझा',
   'mindmate.exportWordTemplate': 'वर्ड टेम्पलेट निर्यात करें',
-  'mindmate.tooltip.exportWordTemplate':
-    'बीजिंग नॉर्मल यूनिवर्सिटी थिंकिंग डेवलपमेंट क्लासरूम टीचिंग डिज़ाइन टेम्पलेट के अनुसार निर्यात करें',
+  'mindmate.tooltip.exportWordTemplate': 'बीजिंग नॉर्मल यूनिवर्सिटी थिंकिंग डेवलपमेंट क्लासरूम टीचिंग डिज़ाइन टेम्पलेट के अनुसार निर्यात करें',
   'mindmate.exportWordTemplateOk': 'अनुदेशात्मक डिज़ाइन वर्ड निर्यात किया गया है',
-  'mindmate.exportWordTemplateStarted':
-    'अनुदेशात्मक डिज़ाइन वर्ड तैयार किया जा रहा है और पूरा होने के बाद स्वचालित रूप से डाउनलोड हो जाएगा (आप इस पृष्ठ को छोड़ सकते हैं)',
+  'mindmate.exportWordTemplateStarted': 'अनुदेशात्मक डिज़ाइन वर्ड तैयार किया जा रहा है और पूरा होने के बाद स्वचालित रूप से डाउनलोड हो जाएगा (आप इस पृष्ठ को छोड़ सकते हैं)',
   'mindmate.exportWordTemplateFail': 'Word टेम्पलेट निर्यात करने में विफल, कृपया पुनः प्रयास करें',
-  'mindmate.exportWordTemplateFailNotFlagged':
-    'इस उत्तर को वर्ड टेम्पलेट के रूप में निर्यात नहीं किया जा सकता',
-  'mindmate.exportWordTemplateFailTooLarge':
-    'अनुदेशात्मक डिज़ाइन सामग्री बहुत लंबी है और निर्यात नहीं की जा सकती',
-  'mindmate.exportWordTemplateFailNetwork':
-    'नेटवर्क असामान्यता, वर्ड डाउनलोड पूरा नहीं हुआ है, कृपया पुनः प्रयास करें',
-  'mindmate.exportWordTemplateFailServer':
-    'सर्वर वर्ड उत्पन्न करने में विफल रहा, कृपया बाद में पुनः प्रयास करें।',
+  'mindmate.exportWordTemplateFailNotFlagged': 'इस उत्तर को वर्ड टेम्पलेट के रूप में निर्यात नहीं किया जा सकता',
+  'mindmate.exportWordTemplateFailTooLarge': 'अनुदेशात्मक डिज़ाइन सामग्री बहुत लंबी है और निर्यात नहीं की जा सकती',
+  'mindmate.exportWordTemplateFailNetwork': 'नेटवर्क असामान्यता, वर्ड डाउनलोड पूरा नहीं हुआ है, कृपया पुनः प्रयास करें',
+  'mindmate.exportWordTemplateFailServer': 'सर्वर वर्ड उत्पन्न करने में विफल रहा, कृपया बाद में पुनः प्रयास करें।',
   'mindmate.convertToDocument': 'दस्तावेज़ में कनवर्ट करें',
   'mindmate.tooltip.convertToDocument': 'इस उत्तर को वर्ड के रूप में सहेजें और इसे अनुसंधान उत्पादों में शामिल करें',
   'mindmate.convertToDocumentOk': 'उत्पाद पहले से ही शामिल हैं',
@@ -301,8 +278,7 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'स्कूल सेमिनार',
   'mindmate.collabJoinPublicSeminar': 'सार्वजनिक सेमिनार',
   'mindmate.collabStartSession': 'एक सेमिनार शुरू करें',
-  'mindmate.collabStartSessionHint':
-    'ऐतिहासिक वार्तालापों में से एक चुनें और परिसर या सार्वजनिक क्षेत्रों में से किसी एक को चुनें।',
+  'mindmate.collabStartSessionHint': 'ऐतिहासिक वार्तालापों में से एक चुनें और परिसर या सार्वजनिक क्षेत्रों में से किसी एक को चुनें।',
   'mindmate.collabStartSessionScope': 'सेमिनार का दायरा',
   'mindmate.collabStartSessionOrg': 'कैंपस में',
   'mindmate.collabStartSessionPublic': 'जनता',
@@ -312,8 +288,7 @@ export default {
   'mindmate.collabLaunchOrg': 'स्कूल चैटरूम',
   'mindmate.collabLaunchNetwork': 'सार्वजनिक चैटरूम',
   'mindmate.collabLaunchTooltip': 'चैटरूम शुरू',
-  'mindmate.collabLaunchHistoryHint':
-    'वर्तमान बातचीत समूह चैट इतिहास के रूप में रिकॉर्ड की जाएगी और सदस्यों को दिखाई देगी।',
+  'mindmate.collabLaunchHistoryHint': 'वर्तमान बातचीत समूह चैट इतिहास के रूप में रिकॉर्ड की जाएगी और सदस्यों को दिखाई देगी।',
   'mindmate.collabChatroomBadge': 'चैटरूम मोड',
   'mindmate.collabSeminarOrg': 'स्कूल सेमिनार',
   'mindmate.collabSeminarPublic': 'सार्वजनिक सेमिनार',
@@ -336,13 +311,13 @@ export default {
   'mindmate.collabPokeSent': 'रिमाइंड भेजा',
   'mindmate.collabPokeOffline': 'ऑफ़लाइन लगते; संभव हो तो कतार',
   'mindmate.collabPokeFailed': 'रिमाइंड नहीं भेजा',
-  'mindmate.collabInputPlaceholder': "संदेश, या {'@'}MindMate से AI…",
+  'mindmate.collabInputPlaceholder': 'संदेश, या {\'@\'}MindMate से AI…',
   'mindmate.collabRecipientTabsLabel': 'प्राप्तकर्ता',
   'mindmate.collabRecipientAll': 'सभी को',
   'mindmate.collabInputPlaceholderMindmate': 'AI से पूछें…',
   'mindmate.collabInputPlaceholderAll': 'इस कक्ष के शिक्षकों को…',
-  'mindmate.collabInputPlaceholderSeminar': "एक संदेश भेजें या {'@'}{agentName}",
-  'mindmate.collabInputHint': "साधारण संदेश केवल शिक्षक; {'@'}MindMate AI (साझा)",
+  'mindmate.collabInputPlaceholderSeminar': 'एक संदेश भेजें या {\'@\'}{agentName}',
+  'mindmate.collabInputHint': 'साधारण संदेश केवल शिक्षक; {\'@\'}MindMate AI (साझा)',
   'mindmate.collabSharedPanelTitle': 'चैटरूम में',
   'mindmate.collabSharedCodeHint': 'साझा MindMate चैटरूम के लिए आमंत्रण (xxx-xxx)।',
   'mindmate.collabStartOrg': 'Org कक्ष',
@@ -402,8 +377,7 @@ export default {
   'mindmate.collabSavedRenamed': 'नाम बदलकर',
   'mindmate.collabSavedRenameFailed': 'नाम बदलें विफल, कृपया बाद में पुनः प्रयास करें',
   'mindmate.collabSavedDeleteTitle': 'सेमिनार हटाएँ',
-  'mindmate.collabSavedDeleteConfirm':
-    'क्या आप वाकई इस सेमिनार को हटाना चाहते हैं? इस एक्शन को वापस नहीं किया जा सकता।',
+  'mindmate.collabSavedDeleteConfirm': 'क्या आप वाकई इस सेमिनार को हटाना चाहते हैं? इस एक्शन को वापस नहीं किया जा सकता।',
   'mindmate.collabSavedDeleted': 'हटाए गए',
   'mindmate.collabSavedDeleteFailed': 'हटाना विफल रहा, कृपया बाद में पुनः प्रयास करें',
   'mindmate.collabSavedPinFailed': 'पिन अपडेट करने में असमर्थ, कृपया बाद में पुनः प्रयास करें।',
@@ -415,8 +389,7 @@ export default {
   'mindmate.home.modeSeminar': 'समूह चैट चर्चा',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.home.seminarDemoShortLabel': 'Demo',
-  'mindmate.seminarDemo.readonly':
-    'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'सेमिनार विषय दर्ज करें',
   'mindmate.home.seminarSuggestLabel': 'आप इस तरह से शुरुआत कर सकते हैं:',
   'mindmate.home.seminarSuggestStart': 'परिसर में शिक्षण और अनुसंधान आरंभ करें',
@@ -442,10 +415,8 @@ export default {
   'mindmate.home.brief.participants': 'प्रतिभागियों',
   'mindmate.home.brief.visibilityOrg': 'परिसर में शिक्षण और अनुसंधान',
   'mindmate.home.brief.visibilityNetwork': 'क्रॉस-स्कूल शिक्षण और अनुसंधान',
-  'mindmate.home.brief.orgHint':
-    'स्कूल के सदस्यों को सहमत होने की आवश्यकता नहीं है. एक बार चालू होने पर, वे सीधे एक-दूसरे के इतिहास शिक्षण और अनुसंधान में दिखाई देंगे।',
-  'mindmate.home.brief.networkHint':
-    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint': 'स्कूल के सदस्यों को सहमत होने की आवश्यकता नहीं है. एक बार चालू होने पर, वे सीधे एक-दूसरे के इतिहास शिक्षण और अनुसंधान में दिखाई देंगे।',
+  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'अभी तक कोई भूमिका असाइनमेंट नहीं',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'कोई मेल खाता हुआ व्यक्ति नहीं',
@@ -464,26 +435,19 @@ export default {
   'mindmate.home.brief.orgSearch': 'खोज संगठन',
   'mindmate.home.brief.orgSelectAll': 'सबका चयन करें',
   'mindmate.home.brief.orgClearAll': 'स्पष्ट',
-  'mindmate.home.brief.orgInviteHint':
-    'अन्य संगठनों की स्क्रीनिंग करें और शिक्षक आमंत्रण बॉक्स की जाँच करें, और दूसरे पक्ष की सहमति के बाद शामिल हों।',
-  'mindmate.home.brief.orgListEmpty':
-    'वर्तमान में फ़िल्टर करने के लिए कोई संगठन नहीं है, कृपया बाद में पुनः प्रयास करें।',
-  'mindmate.home.brief.phoneInviteHint':
-    'आमंत्रण को खोजने और जांचने के लिए दूसरे पक्ष का पंजीकृत मोबाइल फ़ोन नंबर दर्ज करें। दूसरा पक्ष शामिल होने के लिए सहमत है।',
-  'mindmate.home.brief.inviteCodeHint':
-    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.orgInviteHint': 'अन्य संगठनों की स्क्रीनिंग करें और शिक्षक आमंत्रण बॉक्स की जाँच करें, और दूसरे पक्ष की सहमति के बाद शामिल हों।',
+  'mindmate.home.brief.orgListEmpty': 'वर्तमान में फ़िल्टर करने के लिए कोई संगठन नहीं है, कृपया बाद में पुनः प्रयास करें।',
+  'mindmate.home.brief.phoneInviteHint': 'आमंत्रण को खोजने और जांचने के लिए दूसरे पक्ष का पंजीकृत मोबाइल फ़ोन नंबर दर्ज करें। दूसरा पक्ष शामिल होने के लिए सहमत है।',
+  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'आमंत्रण कोड जनरेट करें',
   'mindmate.home.brief.inviteCodeRefresh': 'एक और बदलो',
   'mindmate.home.brief.inviteCopyMessage': 'आमंत्रण पाठ कॉपी करें',
-  'mindmate.home.brief.inviteShareText':
-    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'आमंत्रण पाठ की प्रतिलिपि बना ली गई है',
-  'mindmate.home.brief.inviteCodeAfterStart':
-    'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'सदस्यों का चयन करें',
   'mindmate.home.brief.memberSelected': '{count} selected',
-  'mindmate.home.brief.memberSelectedEmpty':
-    'बाईं ओर से उन सदस्यों का चयन करें जिन्हें आप आमंत्रित करना चाहते हैं',
+  'mindmate.home.brief.memberSelectedEmpty': 'बाईं ओर से उन सदस्यों का चयन करें जिन्हें आप आमंत्रित करना चाहते हैं',
   'mindmate.home.brief.memberYou': 'मैं',
   'mindmate.home.brief.phonePlaceholder': 'अपना 11 अंकीय मोबाइल फ़ोन नंबर दर्ज करें',
   'mindmate.home.brief.phoneSearch': 'खोजो',
@@ -497,8 +461,7 @@ export default {
   'mindmate.home.brief.roleAssign': 'भूमिका असाइनमेंट',
   'mindmate.home.brief.role.leader': 'टीम लीडर',
   'mindmate.home.brief.transferLeaderTitle': 'टीम लीडर का स्थानांतरण',
-  'mindmate.home.brief.transferLeaderConfirm':
-    'टीम लीडर को "{name}" पर स्थानांतरित करने की पुष्टि करें? स्थानांतरण के बाद, आप सेमिनार समाप्त करने, भूमिकाएँ बदलने और सदस्यों को हटाने के अधिकार खो देंगे।',
+  'mindmate.home.brief.transferLeaderConfirm': 'टीम लीडर को "{name}" पर स्थानांतरित करने की पुष्टि करें? स्थानांतरण के बाद, आप सेमिनार समाप्त करने, भूमिकाएँ बदलने और सदस्यों को हटाने के अधिकार खो देंगे।',
   'mindmate.home.brief.role.leadPrep': 'मुख्य बैकअप व्यक्ति',
   'mindmate.home.brief.role.coPrep': 'समर्थक',
   'mindmate.home.brief.role.expert': 'विशेषज्ञ',
@@ -513,8 +476,7 @@ export default {
   'mindmate.home.brief.resources': 'संसाधन तैयारी',
   'mindmate.home.brief.optional': 'वैकल्पिक',
   'mindmate.home.brief.more': 'अधिक सेटिंग',
-  'mindmate.home.brief.resourceHint':
-    'आप शिक्षण सामग्री, सैद्धांतिक सामग्री, केस सामग्री आदि जैसे दस्तावेज़ या चित्र अपलोड कर सकते हैं।',
+  'mindmate.home.brief.resourceHint': 'आप शिक्षण सामग्री, सैद्धांतिक सामग्री, केस सामग्री आदि जैसे दस्तावेज़ या चित्र अपलोड कर सकते हैं।',
   'mindmate.home.brief.upload': 'फाइलें अपलोड करें',
   'mindmate.home.brief.skipResources': 'अभी तक अपलोड नहीं हो रहा है',
   'mindmate.home.brief.open': 'शिक्षण और अनुसंधान शुरू करें',
@@ -523,13 +485,11 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'कृपया पहले भरें: {parts}',
   'mindmate.home.memberDialogTitle': 'भाग लेने वाले शिक्षकों का चयन करें',
-  'mindmate.home.memberDialogHint':
-    'सहकर्मियों का चयन करने के बाद, एक शिक्षण और अनुसंधान समूह बनाएं और उन्हें इस ऑन-कैंपस सेमिनार में भाग लेने के लिए आमंत्रित करें।',
+  'mindmate.home.memberDialogHint': 'सहकर्मियों का चयन करने के बाद, एक शिक्षण और अनुसंधान समूह बनाएं और उन्हें इस ऑन-कैंपस सेमिनार में भाग लेने के लिए आमंत्रित करें।',
   'mindmate.home.memberDialogConfirm': 'एक शिक्षण और अनुसंधान समूह बनाएं',
   'mindmate.home.memberDialogEmpty': 'आमंत्रित करने के लिए कोई सहकर्मी नहीं',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint':
-    'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'इसमें जोड़ें',
   'mindmate.home.groupInfo': 'समूह जानकारी',
   'mindmate.taskPane.members': 'सदस्य',
@@ -540,8 +500,7 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'सदस्यों को खोजें',
   'mindmate.highlights.title': 'समूह का सार',
-  'mindmate.highlights.hint':
-    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'अभी तक कोई समूह सार नहीं है',
   'mindmate.highlights.pin': 'सार के रूप में सेट करें',
   'mindmate.highlights.added': 'पहले से ही समूह सार में शामिल हो गए',
@@ -551,8 +510,7 @@ export default {
   'mindmate.highlights.filterMine': 'मैंने {n} सेट किया',
   'mindmate.highlights.locate': 'चैट स्थान का पता लगाएं',
   'mindmate.highlights.createdBy': '· {name} से बनाया गया',
-  'mindmate.highlights.removeHint':
-    'केवल समूह स्वामी और शिक्षण एवं अनुसंधान प्रशासक ही आवश्यक संदेशों को हटा सकते हैं',
+  'mindmate.highlights.removeHint': 'केवल समूह स्वामी और शिक्षण एवं अनुसंधान प्रशासक ही आवश्यक संदेशों को हटा सकते हैं',
   'mindmate.highlights.noticeSetOwn': 'आपका संदेश एक विशेष संदेश के रूप में सेट किया गया है',
   'mindmate.highlights.noticeSetOther': '{name} का संदेश हाइलाइट संदेश के रूप में सेट है',
   'mindmate.highlights.noticeCancelOwn': 'आपका हाइलाइट संदेश रद्द कर दिया गया है.',
@@ -567,15 +525,13 @@ export default {
   'mindmate.home.renameSeminarSaved': 'शिक्षण और अनुसंधान संघ का नाम अद्यतन किया गया है',
   'mindmate.home.renameSeminarFailed': 'शिक्षण सेमिनार का नाम अपडेट करने में असमर्थ',
   'mindmate.home.inviteDialogTitle': 'सेमिनार में शामिल होने के लिए आमंत्रित करें',
-  'mindmate.home.inviteDialogHint':
-    'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'आमंत्रण लिंक कॉपी करें',
   'mindmate.home.inviteCopyCode': 'आमंत्रण कोड कॉपी करें',
   'mindmate.home.inviteCopied': 'आमंत्रण लिंक कॉपी किया गया',
   'mindmate.home.inviteCodeCopied': 'आमंत्रण कोड कॉपी कर लिया गया है',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint':
-    'इस सेमिनार के लिए साझा की गई पृष्ठभूमि सामग्री अपलोड करें ताकि कमरे में मौजूद सभी लोग उन्हें देख सकें।',
+  'mindmate.folder.hint': 'इस सेमिनार के लिए साझा की गई पृष्ठभूमि सामग्री अपलोड करें ताकि कमरे में मौजूद सभी लोग उन्हें देख सकें।',
   'mindmate.folder.upload': 'फाइलें अपलोड करें',
   'mindmate.folder.uploaded': 'साझा संसाधन जोड़े गए हैं',
   'mindmate.shelf.archive': 'पुरालेख',
@@ -591,12 +547,9 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} ने उत्पाद से "{title}" हटा दिया',
   'mindmate.shelf.noticeRemovedResourceOwn': 'आपने संसाधन से "{title}" हटा दिया है',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} ने संसाधन से "{title}" को हटा दिया',
-  'mindmate.seminar.spectatorLead':
-    'आप निरीक्षण करें और सीखें। आप चर्चाएँ देख सकते हैं, सामग्री खोल सकते हैं और अन्य लोगों की तस्वीरें अपने कैनवास पर सहेज सकते हैं।',
-  'mindmate.seminar.spectatorLimit':
-    'बोल नहीं सकते, उत्तर नहीं दे सकते, अपलोड नहीं कर सकते, डाउनलोड नहीं कर सकते, उद्धृत नहीं कर सकते या आमंत्रित नहीं कर सकते.',
-  'mindmate.seminar.spectatorFiles':
-    'इसे देखने के लिए खोला तो जा सकता है, लेकिन डाउनलोड या संशोधित नहीं किया जा सकता।',
+  'mindmate.seminar.spectatorLead': 'आप निरीक्षण करें और सीखें। आप चर्चाएँ देख सकते हैं, सामग्री खोल सकते हैं और अन्य लोगों की तस्वीरें अपने कैनवास पर सहेज सकते हैं।',
+  'mindmate.seminar.spectatorLimit': 'बोल नहीं सकते, उत्तर नहीं दे सकते, अपलोड नहीं कर सकते, डाउनलोड नहीं कर सकते, उद्धृत नहीं कर सकते या आमंत्रित नहीं कर सकते.',
+  'mindmate.seminar.spectatorFiles': 'इसे देखने के लिए खोला तो जा सकता है, लेकिन डाउनलोड या संशोधित नहीं किया जा सकता।',
   'mindmate.highlights.export': 'शेयर करना',
   'mindmate.highlights.exportAll': 'सभी शेयर करें',
   'mindmate.highlights.exportPick': 'साझा करना चुनें',
@@ -635,12 +588,10 @@ export default {
   'mindmate.artifacts.diagramFallback': 'MindGraph़ ग्राफ़',
   'mindmate.docViewer.title': 'दस्तावेज़ पूर्वावलोकन',
   'mindmate.docViewer.download': 'डाउनलोड करना',
-  'mindmate.docViewer.unsupported':
-    'यह फ़ाइल स्वरूप वर्तमान में ऑनलाइन पूर्वावलोकन का समर्थन नहीं करता है, कृपया इसे डाउनलोड करें और देखें।',
+  'mindmate.docViewer.unsupported': 'यह फ़ाइल स्वरूप वर्तमान में ऑनलाइन पूर्वावलोकन का समर्थन नहीं करता है, कृपया इसे डाउनलोड करें और देखें।',
   'mindmate.docViewer.loadFailed': 'फाइल खोलने में असमर्थ',
   'mindmate.docViewer.converting': 'दस्तावेज़ को पढ़ने के लिए परिवर्तित किया जा रहा है...',
-  'mindmate.docViewer.convertFailed':
-    'दस्तावेज़ रूपांतरण विफल रहा, कृपया बाद में पुनः प्रयास करें या डाउनलोड करें और देखें',
+  'mindmate.docViewer.convertFailed': 'दस्तावेज़ रूपांतरण विफल रहा, कृपया बाद में पुनः प्रयास करें या डाउनलोड करें और देखें',
   'mindmate.docViewer.cite': 'उद्धरण',
   'mindmate.docViewer.cited': 'इनपुट बॉक्स जोड़ दिया गया है और भेजते समय शामिल किया जाएगा।',
   'mindmate.docViewer.fullscreen': 'पूर्ण स्क्रीन',
@@ -652,12 +603,10 @@ export default {
   'mindmate.folder.pin': 'शीर्ष पर पिन करें',
   'mindmate.folder.unpin': 'अनपिन',
   'mindmate.folder.delete': 'मिटाना',
-  'mindmate.folder.deleteConfirm':
-    'क्या आप वाकई "{name}" को हटाना चाहते हैं? हटाने के बाद इसे पुनर्स्थापित नहीं किया जा सकता.',
+  'mindmate.folder.deleteConfirm': 'क्या आप वाकई "{name}" को हटाना चाहते हैं? हटाने के बाद इसे पुनर्स्थापित नहीं किया जा सकता.',
   'mindmate.composer.more': 'अधिक',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint':
-    'माइंड मैप तैयार करने के लिए निर्देश दर्ज करें, जैसे: डबल बबल चार्ट से तुलना करें...',
+  'mindmate.composer.mindgraphHint': 'माइंड मैप तैयार करने के लिए निर्देश दर्ज करें, जैसे: डबल बबल चार्ट से तुलना करें...',
   'mindmate.composer.mindmateTagHint': 'MindMate अगला संदेश माइंडमेट को भेजा जाएगा',
   'mindmate.composer.voice': 'साक्षात्कार रिकॉर्ड करें',
   'mindmate.composer.voiceMessage': 'बोलने के लिए रुकें',
@@ -670,8 +619,7 @@ export default {
   'mindmate.composer.voiceFailed': 'माइक्रोफ़ोन का उपयोग करने में असमर्थ',
   'mindmate.faceChat.title': 'ऑफ़लाइन आमने-सामने शिक्षण और अनुसंधान रिकॉर्ड करें',
   'mindmate.faceChat.subtitle': 'बोलने वाले सहकर्मियों की पहचान करें और साक्षात्कार रिकॉर्ड साझा करें',
-  'mindmate.faceChat.scenes':
-    'शिक्षण और अनुसंधान समूह की बैठकों, पाठ तैयारी सेमिनार और व्याख्यान सुनने और मूल्यांकन के लिए उपयुक्त',
+  'mindmate.faceChat.scenes': 'शिक्षण और अनुसंधान समूह की बैठकों, पाठ तैयारी सेमिनार और व्याख्यान सुनने और मूल्यांकन के लिए उपयुक्त',
   'mindmate.faceChat.start': 'रिकॉर्डिंग प्रारंभ करें',
   'mindmate.faceChat.generate': 'सारांश उत्पन्न करें',
   'mindmate.faceChat.saveFailed': 'साक्षात्कार इतिहास सहेजने में असमर्थ',
@@ -766,16 +714,14 @@ export default {
   'mindmate.summary.collapse': 'बंद करना',
   'mindmate.summary.share': 'छवि के रूप में साझा करें',
   'mindmate.summary.kept': 'इस मशीन पर पहले ही छोड़ दिया गया है',
-  'mindmate.summary.editHint':
-    'प्रत्येक कॉलम को पीढ़ी दर पीढ़ी बदला जा सकता है। जारी मिनट्स में खाली कॉलम नहीं दिखेंगे।',
+  'mindmate.summary.editHint': 'प्रत्येक कॉलम को पीढ़ी दर पीढ़ी बदला जा सकता है। जारी मिनट्स में खाली कॉलम नहीं दिखेंगे।',
   'mindmate.summary.pickHint': 'मिनटों में शामिल करने के लिए संदेशों की श्रेणी का चयन करें',
   'mindmate.summary.allHint': 'इस वार्तालाप के सभी संदेशों को संक्षेप में प्रस्तुत करें',
   'mindmate.summary.sinceHint': 'अंतिम मिनट जारी होने के बाद से केवल नए संदेश एकत्र करें',
   'mindmate.summary.highlightsHint': 'केवल समग्र संदेशों को आवश्यक के रूप में चिह्नित किया गया है',
   'mindmate.summary.partHint': 'उन संदेशों को मैन्युअल रूप से चुनें जिन्हें आप शामिल करना चाहते हैं',
   'mindmate.summary.previewTitle': 'मिनट पूर्वावलोकन',
-  'mindmate.summary.previewHint':
-    'प्रत्येक कॉलम को संपादित करने के लिए क्लिक किया जा सकता है, और फिर परिवर्तन करने के बाद गंतव्य का चयन किया जा सकता है।',
+  'mindmate.summary.previewHint': 'प्रत्येक कॉलम को संपादित करने के लिए क्लिक किया जा सकता है, और फिर परिवर्तन करने के बाद गंतव्य का चयन किया जा सकता है।',
   'mindmate.summary.covered': 'कवरेज का समय',
   'mindmate.summary.range': 'दायरा',
   'mindmate.summary.edit': 'संपादन करना',
@@ -798,14 +744,12 @@ export default {
   'mindmate.summary.host': 'मेज़बान',
   'mindmate.summary.shareShort': 'शेयर करना',
   'mindmate.summary.export': 'निर्यात',
-  'mindmate.summary.prompt':
-    'कृपया नीचे दिए गए चर्चा नोट्स के आधार पर निष्कर्ष, असहमति और कार्यवाहियों सहित बातचीत का सारांश लिखें। केवल सारांश पाठ ही आउटपुट है।',
+  'mindmate.summary.prompt': 'कृपया नीचे दिए गए चर्चा नोट्स के आधार पर निष्कर्ष, असहमति और कार्यवाहियों सहित बातचीत का सारांश लिखें। केवल सारांश पाठ ही आउटपुट है।',
   'mindmate.composer.summary': 'बातचीत सारांश',
   'mindmate.composer.mindgraphPrompt': 'कृपया इस चर्चा को एक माइंड मैप के रूप में व्यवस्थित करें।',
   'mindmate.composer.summaryPrompt': 'कृपया अब तक के शोध को सारांशित करें: निष्कर्ष, मतभेद और कार्य।',
   'mindmate.composer.trace': 'सहयोग ट्रेस विश्लेषण',
-  'mindmate.composer.tracePrompt':
-    'कृपया अब तक की चर्चा के आधार पर एक सहयोगात्मक ट्रेस विश्लेषण करें: चिह्नित करें कि सभी ने क्या साझा किया है, मतभेद कहां हैं, साथ मिलकर जो समझ बनाई गई है, और जो मुद्दे अभी तक हल नहीं हुए हैं।',
+  'mindmate.composer.tracePrompt': 'कृपया अब तक की चर्चा के आधार पर एक सहयोगात्मक ट्रेस विश्लेषण करें: चिह्नित करें कि सभी ने क्या साझा किया है, मतभेद कहां हैं, साथ मिलकर जो समझ बनाई गई है, और जो मुद्दे अभी तक हल नहीं हुए हैं।',
   'mindmate.composer.agents': 'प्रतिनिधि',
   'mindmate.composer.plugins': 'लगाना',
   'mindmate.group.membersAdded': 'सेमिनार में शामिल होने के लिए आमंत्रित किया गया',

@@ -4,10 +4,8 @@
  */
 
 export default {
-  'aiModel.conceptAiOff':
-    'ఎనేబుల్ చేయడానికి క్లిక్ చేయండి: రిలేషన్ షిప్ లేబుల్‌లను రూపొందించడానికి AIని ఉపయోగించండి (బ్యాకెండ్ బహుళ మోడల్‌లు)',
-  'aiModel.conceptAiOn':
-    'ప్రారంభించబడింది: కనెక్షన్‌లను లాగడం మరియు వదలడం రిలేషన్ షిప్ లేబుల్‌లను రూపొందించడానికి AIని ఉపయోగిస్తుంది',
+  'aiModel.conceptAiOff': 'ఎనేబుల్ చేయడానికి క్లిక్ చేయండి: రిలేషన్ షిప్ లేబుల్‌లను రూపొందించడానికి AIని ఉపయోగించండి (బ్యాకెండ్ బహుళ మోడల్‌లు)',
+  'aiModel.conceptAiOn': 'ప్రారంభించబడింది: కనెక్షన్‌లను లాగడం మరియు వదలడం రిలేషన్ షిప్ లేబుల్‌లను రూపొందించడానికి AIని ఉపయోగిస్తుంది',
   'aiModel.enableAi': 'AIని ప్రారంభించండి',
   'aiModel.label': 'AI మోడల్',
   'aiModel.express': 'వేగంగా',
@@ -26,17 +24,13 @@ export default {
   'aiModel.relationshipsBadge': 'సంబంధం',
   'aiModel.relationshipsTooltip': 'సంబంధాలను సృష్టించడానికి కాన్సెప్ట్ లైన్‌లను లాగండి మరియు వదలండి',
   'aiModel.tabFocusBadge': 'ట్యాబ్ ఫోకస్',
-  'aiModel.tabFocusTooltip':
-    'ఫోకస్ ప్రశ్నను సవరించేటప్పుడు Tab నొక్కండి; ఆపై − / = ప్రత్యామ్నాయంతో దిగువన ఉన్న సంఖ్యా కీలను ఉపయోగించండి',
+  'aiModel.tabFocusTooltip': 'ఫోకస్ ప్రశ్నను సవరించేటప్పుడు Tab నొక్కండి; ఆపై − / = ప్రత్యామ్నాయంతో దిగువన ఉన్న సంఖ్యా కీలను ఉపయోగించండి',
   'aiModel.tabFocusQuestionBadge': 'ట్యాబ్ ఫోకస్ సమస్య',
-  'aiModel.conceptMapFocusQuestionTabTooltip':
-    'ఫోకస్ ప్రశ్నను ఎంచుకున్నప్పుడు లేదా ఎడిట్ చేస్తున్నప్పుడు: AI తనిఖీని నిర్వహించడానికి Tab నొక్కండి (మీరు ముందుగా ముఖ్యమైన కంటెంట్‌తో ఫోకస్ ప్రశ్నను వ్రాసి లాగిన్ అవ్వాలి).',
+  'aiModel.conceptMapFocusQuestionTabTooltip': 'ఫోకస్ ప్రశ్నను ఎంచుకున్నప్పుడు లేదా ఎడిట్ చేస్తున్నప్పుడు: AI తనిఖీని నిర్వహించడానికి Tab నొక్కండి (మీరు ముందుగా ముఖ్యమైన కంటెంట్‌తో ఫోకస్ ప్రశ్నను వ్రాసి లాగిన్ అవ్వాలి).',
   'aiModel.tabContentRecBadge': 'ట్యాబ్ కంటెంట్ సిఫార్సులు',
   'aiModel.tabRelationshipRecBadge': 'ట్యాబ్ సంబంధం సిఫార్సు',
-  'aiModel.conceptMapConceptTabTooltip':
-    'ఎడిట్ మోడ్ (స్టాండ్-ఏలోన్ కాన్సెప్ట్): ప్రత్యామ్నాయ పదాల కోసం టాబ్ నొక్కండి (విషయం ఇప్పటికే వ్రాయబడింది).',
-  'aiModel.conceptMapRelationshipTabTooltip':
-    'ఎడిట్ మోడ్ లేదా ఎంచుకున్న వైర్డు కాన్సెప్ట్‌తో (ఎంపిక మోడ్): రిలేషన్ షిప్ లేబుల్ ప్రత్యామ్నాయాల కోసం ట్యాబ్ నొక్కండి.',
+  'aiModel.conceptMapConceptTabTooltip': 'ఎడిట్ మోడ్ (స్టాండ్-ఏలోన్ కాన్సెప్ట్): ప్రత్యామ్నాయ పదాల కోసం టాబ్ నొక్కండి (విషయం ఇప్పటికే వ్రాయబడింది).',
+  'aiModel.conceptMapRelationshipTabTooltip': 'ఎడిట్ మోడ్ లేదా ఎంచుకున్న వైర్డు కాన్సెప్ట్‌తో (ఎంపిక మోడ్): రిలేషన్ షిప్ లేబుల్ ప్రత్యామ్నాయాల కోసం ట్యాబ్ నొక్కండి.',
   'aiModel.tooltip.clickDeselect': '{name} ఎంపికను తీసివేయడానికి క్లిక్ చేయండి',
   'aiModel.tooltip.clickSelect': '{name}ని ఎంచుకోవడానికి క్లిక్ చేయండి',
   'aiModel.tooltip.clickSwitch': '{name} ఫలితాలకు మారడానికి క్లిక్ చేయండి',
@@ -45,8 +39,7 @@ export default {
   'aiModel.tooltip.showingResult': 'ప్రస్తుతం {name} ఫలితాలను చూపుతోంది',
   'aiModel.hostPickBadgeTooltip': 'ఇంటి యజమాని ఈ మోడల్ యొక్క ఇలస్ట్రేటెడ్ వెర్షన్‌ను ఎడిట్ చేస్తున్నారు (బహుళ మోడల్ వీక్షణ)',
   'aiModel.hostPickBadgeAria': 'ఇంటి యజమాని {name} సవరణను ఉపయోగిస్తున్నారు',
-  'autoComplete.conceptMapRealtime':
-    'కాన్సెప్ట్ మ్యాప్ నిజ-సమయ సంబంధ సూచనలను ఉపయోగిస్తుంది, దయచేసి లింక్‌లను సృష్టించడం ద్వారా సంబంధాలను రూపొందించండి',
+  'autoComplete.conceptMapRealtime': 'కాన్సెప్ట్ మ్యాప్ నిజ-సమయ సంబంధ సూచనలను ఉపయోగిస్తుంది, దయచేసి లింక్‌లను సృష్టించడం ద్వారా సంబంధాలను రూపొందించండి',
   'autoComplete.doubleBubbleNeedBothTopics': 'దయచేసి రూపొందించే ముందు ఎడమ మరియు కుడి అంశాలను పూరించండి',
   'autoComplete.doubleBubbleTopicPair': '{left} మరియు {right}',
   'autoComplete.enterTopicFirst': 'దయచేసి ముందుగా సబ్జెక్ట్ కంటెంట్‌ని నమోదు చేయండి',
@@ -58,19 +51,16 @@ export default {
   'autoComplete.selectDiagramType': 'దయచేసి చార్ట్ రకాన్ని ఎంచుకోండి',
   'conceptMapPicker.currentFocusQuestion': 'ప్రస్తుత దృష్టి సమస్యలు',
   'conceptMapPicker.currentRootConcept': 'ప్రస్తుత మూల భావన',
-  'conceptMapPicker.focusAlternativesHint':
-    'ప్రత్యామ్నాయ దృష్టి ప్రశ్నలు ({pageSize} అంశాలు/పేజీ, అత్యంత అనుకూలమైనవి)',
+  'conceptMapPicker.focusAlternativesHint': 'ప్రత్యామ్నాయ దృష్టి ప్రశ్నలు ({pageSize} అంశాలు/పేజీ, అత్యంత అనుకూలమైనవి)',
   'conceptMapPicker.rootAlternativesHint': 'ప్రత్యామ్నాయ మూల భావనలు ({pageSize} అంశాలు/పేజీ, అత్యంత అనుకూలత)',
   'conceptMapPicker.suggestionsEmpty': 'ప్రస్తుతం ప్రత్యామ్నాయాలు లేవు. మీరు మరొక బ్యాచ్‌ని లాగడానికి = నొక్కవచ్చు.',
   'focusQuestion.alternativesAria': 'ప్రత్యామ్నాయ దృష్టి ప్రశ్నలు',
   'focusQuestion.cannotReadStream': 'సూచన స్ట్రీమ్‌ను చదవడం సాధ్యం కాలేదు',
   'focusQuestion.confirm': 'నిర్ధారించి, కాన్వాస్‌ని నమోదు చేయండి',
   'focusQuestion.emptyOwn': '(ఇంకా నమోదు చేయలేదు)',
-  'focusQuestion.help':
-    'ఫోకల్ ప్రశ్న అనేది కాన్సెప్ట్ మ్యాప్ పరిష్కరించడానికి లేదా సమాధానం ఇవ్వడానికి ప్రయత్నించే నిర్దిష్ట ప్రశ్న. ఇది కాన్సెప్ట్ మ్యాప్ యొక్క డొమైన్ మరియు పరిధిని నిర్వచిస్తుంది. ఉదాహరణకు, మీరు "నీరు" గురించి కాన్సెప్ట్ మ్యాప్‌ను రూపొందించినట్లయితే, ఫోకస్ ప్రశ్న "భూమిపై నీటి చక్రం ఏమిటి?" లేదా "నీటి భౌతిక లక్షణాలు ఏమిటి?"',
+  'focusQuestion.help': 'ఫోకల్ ప్రశ్న అనేది కాన్సెప్ట్ మ్యాప్ పరిష్కరించడానికి లేదా సమాధానం ఇవ్వడానికి ప్రయత్నించే నిర్దిష్ట ప్రశ్న. ఇది కాన్సెప్ట్ మ్యాప్ యొక్క డొమైన్ మరియు పరిధిని నిర్వచిస్తుంది. ఉదాహరణకు, మీరు "నీరు" గురించి కాన్సెప్ట్ మ్యాప్‌ను రూపొందించినట్లయితే, ఫోకస్ ప్రశ్న "భూమిపై నీటి చక్రం ఏమిటి?" లేదా "నీటి భౌతిక లక్షణాలు ఏమిటి?"',
   'focusQuestion.loadMoreFailed': 'మరింత లోడ్ చేయడంలో విఫలమైంది',
-  'focusQuestion.loginHint':
-    'ఫోకస్ సమస్యలను పరిశీలించడానికి మరియు సిఫార్సులను పొందడానికి AIని ఉపయోగించడానికి సైన్ ఇన్ చేయండి. మీరు ఇప్పటికీ మీ ప్రశ్నను ముందుగా నమోదు చేయవచ్చు మరియు నేరుగా కాన్వాస్‌కి వెళ్లవచ్చు.',
+  'focusQuestion.loginHint': 'ఫోకస్ సమస్యలను పరిశీలించడానికి మరియు సిఫార్సులను పొందడానికి AIని ఉపయోగించడానికి సైన్ ఇన్ చేయండి. మీరు ఇప్పటికీ మీ ప్రశ్నను ముందుగా నమోదు చేయవచ్చు మరియు నేరుగా కాన్వాస్‌కి వెళ్లవచ్చు.',
   'focusQuestion.needValidate': 'దయచేసి ముందుగా పరీక్షను పూర్తి చేయండి లేదా AIని దాటవేయడాన్ని ఎంచుకోండి',
   'focusQuestion.networkError': 'నెట్‌వర్క్ లోపం',
   'focusQuestion.noResult': 'ఫలితాలు లేవు',
@@ -79,20 +69,16 @@ export default {
   'focusQuestion.placeholder': 'మీ దృష్టి ప్రశ్నను ఇక్కడ నమోదు చేయండి...',
   'focusQuestion.skip': 'దూకుతారు',
   'focusQuestion.suggestionsEmpty': 'ప్రస్తుతం ప్రత్యామ్నాయాలు లేవు. మీరు మరొక బ్యాచ్‌ని లాగడానికి = నొక్కవచ్చు.',
-  'focusQuestion.suggestionsHint':
-    'ప్రత్యామ్నాయ ప్రశ్నలు (5 ప్రశ్నలు/పేజీ, - మునుపటి పేజీ = తదుపరి పేజీ; చివరి పేజీ = మరిన్ని లోడ్ చేయండి)',
+  'focusQuestion.suggestionsHint': 'ప్రత్యామ్నాయ ప్రశ్నలు (5 ప్రశ్నలు/పేజీ, - మునుపటి పేజీ = తదుపరి పేజీ; చివరి పేజీ = మరిన్ని లోడ్ చేయండి)',
   'focusQuestion.suggestionsRequestFailed': 'సూచనలను పొందడంలో విఫలమైంది',
   'focusQuestion.title': 'ప్రామాణిక నమూనా · ఈ కాన్సెప్ట్ మ్యాప్ సమాధానం ఇవ్వడానికి ప్రయత్నిస్తున్న ఫోకస్ ప్రశ్న ఏమిటి?',
   'focusQuestion.tooShort': 'దయచేసి ఫోకస్ ప్రశ్నకు కనీసం కొన్ని పదాలను నమోదు చేయండి',
   'focusQuestion.validate': 'AI తనిఖీ',
   'focusQuestion.validationRequestFailed': 'ధృవీకరణ అభ్యర్థన విఫలమైంది',
   'focusQuestion.weakLabel': 'విఫలమయ్యారు',
-  'mindmate.backupServerNotice':
-    'ప్రధాన సందేశ సర్వర్‌లో సమస్య ఉంది, కాబట్టి మీరు బ్యాకప్ సర్వర్‌లో ఉన్నారు. సంభాషణను తిరిగి పొందడానికి కొన్ని నిమిషాల తర్వాత రండి.',
-  'mindmate.mainServerDownRetry':
-    'ప్రధాన సందేశ సర్వర్ అందుబాటులో ఉండకపోవచ్చు. దయచేసి మళ్లీ ప్రయత్నించండి మరియు బ్యాకప్ సర్వర్ స్వయంచాలకంగా ఉపయోగించబడుతుంది.',
-  'mindmate.backupServerFailed':
-    'బ్యాకప్ సర్వర్ కూడా ప్రత్యుత్తరం ఇవ్వడం పూర్తి చేయలేదు. దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి.',
+  'mindmate.backupServerNotice': 'ప్రధాన సందేశ సర్వర్‌లో సమస్య ఉంది, కాబట్టి మీరు బ్యాకప్ సర్వర్‌లో ఉన్నారు. సంభాషణను తిరిగి పొందడానికి కొన్ని నిమిషాల తర్వాత రండి.',
+  'mindmate.mainServerDownRetry': 'ప్రధాన సందేశ సర్వర్ అందుబాటులో ఉండకపోవచ్చు. దయచేసి మళ్లీ ప్రయత్నించండి మరియు బ్యాకప్ సర్వర్ స్వయంచాలకంగా ఉపయోగించబడుతుంది.',
+  'mindmate.backupServerFailed': 'బ్యాకప్ సర్వర్ కూడా ప్రత్యుత్తరం ఇవ్వడం పూర్తి చేయలేదు. దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి.',
   'mindmate.networkRetry': 'నెట్‌వర్క్ అసాధారణత, దయచేసి నెట్‌వర్క్‌ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.',
   'mindmate.replyCutOff': 'ప్రత్యుత్తరం అంతరాయం కలిగింది, దయచేసి మళ్లీ ప్రయత్నించండి.',
   'mindmate.serviceRetry': 'ఈ అభ్యర్థన పూర్తి కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.',
@@ -119,8 +105,7 @@ export default {
   'mindmate.input.attachFile': 'చిత్రాలు, వర్డ్, PDF లేదా PPTని అప్‌లోడ్ చేయండి',
   'mindmate.input.dropHint': 'ఫైల్‌ని అప్‌లోడ్ చేయడానికి విడుదల చేయండి',
   'mindmate.input.unsupportedFile': 'చిత్రాలు, Word, PDF లేదా PPTకి మాత్రమే మద్దతు ఇస్తుంది',
-  'mindmate.input.docNotSupported':
-    '.doc ఆకృతికి ఇంకా మద్దతు లేదు. దయచేసి అప్‌లోడ్ చేయడానికి ముందు ఫైల్‌ను .docxకి మార్చండి.',
+  'mindmate.input.docNotSupported': '.doc ఆకృతికి ఇంకా మద్దతు లేదు. దయచేసి అప్‌లోడ్ చేయడానికి ముందు ఫైల్‌ను .docxకి మార్చండి.',
   'mindmate.input.fileTooLarge': 'ఫైల్ చాలా పెద్దది, గరిష్ట పరిమాణం {limit}MB',
   'mindmate.input.placeholder': 'దయచేసి మీ ప్రశ్నను నమోదు చేయండి',
   'mindmate.input.canvasPlaceholder': 'మీరు చిహ్నాల గురించి ప్రశ్నలు అడిగితే, దయచేసి చిహ్న సమాచారాన్ని "చేర్చండి"కి మారండి.',
@@ -136,23 +121,15 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'ఇది ఒక రేఖాచిత్రం.',
-  'mindmate.diagramContext.purpose.circle_map':
-    'కేంద్ర పదం చుట్టూ అనుబంధాలను అభివృద్ధి చేయడానికి సర్కిల్ రేఖాచిత్రాలు ఉపయోగించబడతాయి.',
-  'mindmate.diagramContext.purpose.bubble_map':
-    'వస్తువు యొక్క లక్షణాలను వివరించడానికి బబుల్ చార్ట్‌లు ఉపయోగించబడతాయి.',
-  'mindmate.diagramContext.purpose.double_bubble_map':
-    'రెండు విషయాల మధ్య సారూప్యతలు మరియు తేడాలను పోల్చడానికి డబుల్ బబుల్ చార్ట్‌లు ఉపయోగించబడతాయి.',
-  'mindmate.diagramContext.purpose.tree_map':
-    'ఒక ప్రమాణం ప్రకారం వస్తువులను వర్గీకరించడానికి చెట్ల రేఖాచిత్రాలు ఉపయోగించబడతాయి.',
+  'mindmate.diagramContext.purpose.circle_map': 'కేంద్ర పదం చుట్టూ అనుబంధాలను అభివృద్ధి చేయడానికి సర్కిల్ రేఖాచిత్రాలు ఉపయోగించబడతాయి.',
+  'mindmate.diagramContext.purpose.bubble_map': 'వస్తువు యొక్క లక్షణాలను వివరించడానికి బబుల్ చార్ట్‌లు ఉపయోగించబడతాయి.',
+  'mindmate.diagramContext.purpose.double_bubble_map': 'రెండు విషయాల మధ్య సారూప్యతలు మరియు తేడాలను పోల్చడానికి డబుల్ బబుల్ చార్ట్‌లు ఉపయోగించబడతాయి.',
+  'mindmate.diagramContext.purpose.tree_map': 'ఒక ప్రమాణం ప్రకారం వస్తువులను వర్గీకరించడానికి చెట్ల రేఖాచిత్రాలు ఉపయోగించబడతాయి.',
   'mindmate.diagramContext.purpose.brace_map': 'బ్రాకెట్ రేఖాచిత్రాలు మొత్తం దాని భాగాలుగా విభజించడానికి ఉపయోగించబడతాయి.',
-  'mindmate.diagramContext.purpose.flow_map':
-    'ప్రక్రియ యొక్క దశలను క్రమంలో జాబితా చేయడానికి ఫ్లోచార్ట్‌లు ఉపయోగించబడతాయి.',
-  'mindmate.diagramContext.purpose.multi_flow_map':
-    'ఈవెంట్ యొక్క కారణాలు మరియు పరిణామాలను విశ్లేషించడానికి సంక్లిష్టమైన ఫ్లో చార్ట్‌లు ఉపయోగించబడతాయి.',
-  'mindmate.diagramContext.purpose.bridge_map':
-    'సారూప్యతల సమితిని ఉపయోగించి సంబంధాన్ని వివరించడానికి వంతెన రేఖాచిత్రం ఉపయోగించబడుతుంది.',
-  'mindmate.diagramContext.purpose.concept_map':
-    'భావనలు మరియు భావనల మధ్య సంబంధాలను జ్ఞాన నిర్మాణాలుగా నిర్వహించడానికి కాన్సెప్ట్ మ్యాప్‌లు ఉపయోగించబడతాయి.',
+  'mindmate.diagramContext.purpose.flow_map': 'ప్రక్రియ యొక్క దశలను క్రమంలో జాబితా చేయడానికి ఫ్లోచార్ట్‌లు ఉపయోగించబడతాయి.',
+  'mindmate.diagramContext.purpose.multi_flow_map': 'ఈవెంట్ యొక్క కారణాలు మరియు పరిణామాలను విశ్లేషించడానికి సంక్లిష్టమైన ఫ్లో చార్ట్‌లు ఉపయోగించబడతాయి.',
+  'mindmate.diagramContext.purpose.bridge_map': 'సారూప్యతల సమితిని ఉపయోగించి సంబంధాన్ని వివరించడానికి వంతెన రేఖాచిత్రం ఉపయోగించబడుతుంది.',
+  'mindmate.diagramContext.purpose.concept_map': 'భావనలు మరియు భావనల మధ్య సంబంధాలను జ్ఞాన నిర్మాణాలుగా నిర్వహించడానికి కాన్సెప్ట్ మ్యాప్‌లు ఉపయోగించబడతాయి.',
   'mindmate.diagramContext.purpose.mindmap': 'మైండ్ మ్యాప్‌లు కేంద్ర అంశం నుండి బయటికి విస్తరించడానికి ఉపయోగించబడతాయి.',
   'mindmate.diagramContext.field.center': 'కేంద్ర పదం: {text}',
   'mindmate.diagramContext.field.topic': 'విషయం: {text}',
@@ -184,15 +161,12 @@ export default {
   'mindmate.openCanvasFailed': 'కాన్వాస్‌లో మ్యాప్‌ని తెరవడం సాధ్యపడలేదు.',
   'mindmate.openCanvasLoginRequired': 'దయచేసి మ్యాప్‌ను కాన్వాస్‌లో తెరవడానికి ముందు ముందుగా లాగిన్ చేయండి.',
   'mindmate.openCanvasNoLibraryId': 'మ్యాప్ గ్యాలరీలో సేవ్ చేయబడలేదు. దయచేసి ముందుగా లాగిన్ చేసి, మళ్లీ ప్రయత్నించండి.',
-  'mindmate.openCanvasSaveRetry':
-    'మ్యాప్ స్వయంచాలకంగా గ్యాలరీకి సేవ్ చేయడంలో విఫలమైంది. దయచేసి పునరుత్పత్తి చేయండి; ఇది ఇప్పటికీ విఫలమైతే, దయచేసి నిర్వాహకుడిని సంప్రదించండి.',
+  'mindmate.openCanvasSaveRetry': 'మ్యాప్ స్వయంచాలకంగా గ్యాలరీకి సేవ్ చేయడంలో విఫలమైంది. దయచేసి పునరుత్పత్తి చేయండి; ఇది ఇప్పటికీ విఫలమైతే, దయచేసి నిర్వాహకుడిని సంప్రదించండి.',
   'mindmate.openCanvasSwitchTitle': 'మ్యాప్‌ని మార్చండి',
-  'mindmate.openCanvasSwitchBody':
-    'కాన్వాస్‌లో "{target}" తెరవాలా? ప్రస్తుత కాన్వాస్ "{current}". ప్రస్తుత కాన్వాస్‌పై సేవ్ చేయని మార్పులు కోల్పోవచ్చు.',
+  'mindmate.openCanvasSwitchBody': 'కాన్వాస్‌లో "{target}" తెరవాలా? ప్రస్తుత కాన్వాస్ "{current}". ప్రస్తుత కాన్వాస్‌పై సేవ్ చేయని మార్పులు కోల్పోవచ్చు.',
   'mindmate.openCanvasSwitchOk': 'తెరవండి',
   'mindmate.diagramLibraryFull': 'గ్యాలరీ నిండింది, దయచేసి పాత చిత్రాలను తొలగించి, మళ్లీ ప్రయత్నించండి.',
-  'mindmate.diagramPreviewExpired':
-    'బ్రౌజర్ కాష్ నుండి తాత్కాలిక ప్రివ్యూ చిత్రం క్లియర్ చేయబడింది. మ్యాప్‌ను తెరవడానికి ఈ నోటిఫికేషన్ లేదా దిగువ "కాన్వాస్‌లో సవరించు"ని క్లిక్ చేయండి.',
+  'mindmate.diagramPreviewExpired': 'బ్రౌజర్ కాష్ నుండి తాత్కాలిక ప్రివ్యూ చిత్రం క్లియర్ చేయబడింది. మ్యాప్‌ను తెరవడానికి ఈ నోటిఫికేషన్ లేదా దిగువ "కాన్వాస్‌లో సవరించు"ని క్లిక్ చేయండి.',
   'mindmate.tooltip.copy': 'కాపీ',
   'mindmate.tooltip.dislike': 'అడుగు పెట్టండి',
   'mindmate.tooltip.edit': 'సవరించు',
@@ -201,17 +175,13 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'వాటా',
   'mindmate.exportWordTemplate': 'వర్డ్ టెంప్లేట్‌ను ఎగుమతి చేయండి',
-  'mindmate.tooltip.exportWordTemplate':
-    'బీజింగ్ నార్మల్ యూనివర్సిటీ థింకింగ్ డెవలప్‌మెంట్ క్లాస్‌రూమ్ టీచింగ్ డిజైన్ టెంప్లేట్ ప్రకారం ఎగుమతి చేయండి',
+  'mindmate.tooltip.exportWordTemplate': 'బీజింగ్ నార్మల్ యూనివర్సిటీ థింకింగ్ డెవలప్‌మెంట్ క్లాస్‌రూమ్ టీచింగ్ డిజైన్ టెంప్లేట్ ప్రకారం ఎగుమతి చేయండి',
   'mindmate.exportWordTemplateOk': 'ఇన్‌స్ట్రక్షన్ డిజైన్ వర్డ్ ఎగుమతి చేయబడింది',
-  'mindmate.exportWordTemplateStarted':
-    'సూచనా రూపకల్పన వర్డ్ రూపొందించబడుతోంది మరియు పూర్తయిన తర్వాత స్వయంచాలకంగా డౌన్‌లోడ్ చేయబడుతుంది (మీరు ఈ పేజీని వదిలివేయవచ్చు)',
+  'mindmate.exportWordTemplateStarted': 'సూచనా రూపకల్పన వర్డ్ రూపొందించబడుతోంది మరియు పూర్తయిన తర్వాత స్వయంచాలకంగా డౌన్‌లోడ్ చేయబడుతుంది (మీరు ఈ పేజీని వదిలివేయవచ్చు)',
   'mindmate.exportWordTemplateFail': 'Word టెంప్లేట్‌ను ఎగుమతి చేయడంలో విఫలమైంది, దయచేసి మళ్లీ ప్రయత్నించండి',
   'mindmate.exportWordTemplateFailNotFlagged': 'ఈ ప్రత్యుత్తరాన్ని వర్డ్ టెంప్లేట్‌గా ఎగుమతి చేయడం సాధ్యపడదు',
-  'mindmate.exportWordTemplateFailTooLarge':
-    'సూచన రూపకల్పన కంటెంట్ చాలా పొడవుగా ఉంది మరియు ఎగుమతి చేయడం సాధ్యపడదు',
-  'mindmate.exportWordTemplateFailNetwork':
-    'నెట్‌వర్క్ అసాధారణత, వర్డ్ డౌన్‌లోడ్ పూర్తి కాలేదు, దయచేసి మళ్లీ ప్రయత్నించండి',
+  'mindmate.exportWordTemplateFailTooLarge': 'సూచన రూపకల్పన కంటెంట్ చాలా పొడవుగా ఉంది మరియు ఎగుమతి చేయడం సాధ్యపడదు',
+  'mindmate.exportWordTemplateFailNetwork': 'నెట్‌వర్క్ అసాధారణత, వర్డ్ డౌన్‌లోడ్ పూర్తి కాలేదు, దయచేసి మళ్లీ ప్రయత్నించండి',
   'mindmate.exportWordTemplateFailServer': 'Wordని రూపొందించడంలో సర్వర్ విఫలమైంది, దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి.',
   'mindmate.convertToDocument': 'పత్రంగా మార్చండి',
   'mindmate.tooltip.convertToDocument': 'ఈ ప్రత్యుత్తరాన్ని వర్డ్‌గా సేవ్ చేసి, పరిశోధన ఉత్పత్తులలో చేర్చండి',
@@ -222,8 +192,7 @@ export default {
   'mindmate.greetEvening': 'శుభ సాయంత్రం, గురువు {name}',
   'mindmate.welcomeLead': 'నేను {agentName}, మీ ఆలోచనా బోధన మరియు పరిశోధన భాగస్వామిని',
   'mindmate.welcome': '{username} హలో, నేను {agentName}, మీ ఆలోచనా బోధన మరియు పరిశోధన భాగస్వామిని',
-  'mindmate.welcomeSubtitle':
-    'AI వర్చువల్ టీచింగ్ మరియు రీసెర్చ్ అసిస్టెంట్ ప్లాట్‌ఫారమ్ ఎప్పుడైనా మరియు ఎక్కడైనా ఆలోచనను ప్రేరేపిస్తుంది',
+  'mindmate.welcomeSubtitle': 'AI వర్చువల్ టీచింగ్ మరియు రీసెర్చ్ అసిస్టెంట్ ప్లాట్‌ఫారమ్ ఎప్పుడైనా మరియు ఎక్కడైనా ఆలోచనను ప్రేరేపిస్తుంది',
   'aiBrainstorm.bridgeAnalogy': 'సారూప్య పదాలు',
   'aiBrainstorm.bridgeSource': 'అసలు పదం',
   'aiBrainstorm.cancel': 'రద్దు చేయి',
@@ -234,16 +203,14 @@ export default {
   'aiBrainstorm.error.couldNotGenerateBranches': 'శాఖను రూపొందించడంలో విఫలమైంది',
   'aiBrainstorm.error.createDiagramFirst': 'దయచేసి ముందుగా ఒక చిహ్నాన్ని సృష్టించండి',
   'aiBrainstorm.error.enterTopicText': 'దయచేసి టాపిక్ నోడ్ కోసం వచనాన్ని నమోదు చేయండి',
-  'aiBrainstorm.error.replacePlaceholder':
-    'దయచేసి డిఫాల్ట్ ప్లేస్‌హోల్డర్ వచనాన్ని భర్తీ చేయడానికి నిజమైన థీమ్‌ను నమోదు చేయండి',
+  'aiBrainstorm.error.replacePlaceholder': 'దయచేసి డిఫాల్ట్ ప్లేస్‌హోల్డర్ వచనాన్ని భర్తీ చేయడానికి నిజమైన థీమ్‌ను నమోదు చేయండి',
   'aiBrainstorm.fallbackTopicA': 'అంశం A',
   'aiBrainstorm.fallbackTopicB': 'అంశం బి',
   'aiBrainstorm.finish': 'ముగించు',
   'aiBrainstorm.generatingIdeas': 'ఆలోచనలను రూపొందిస్తోంది...',
   'aiBrainstorm.generatingProgress': 'ఉత్పత్తి చేస్తోంది... {count} అందుకుంది',
   'aiBrainstorm.helpDimension': '1 కోణాన్ని మాత్రమే ఎంచుకోవచ్చు, కొనసాగించడానికి "తదుపరి" క్లిక్ చేయండి.',
-  'aiBrainstorm.helpFinish':
-    'నోడ్‌ని ఎంచుకోవడానికి క్లిక్ చేయండి. ఎంపిక పూర్తయిన తర్వాత, చిహ్నానికి జోడించడానికి దిగువన "ముగించు" క్లిక్ చేయండి.',
+  'aiBrainstorm.helpFinish': 'నోడ్‌ని ఎంచుకోవడానికి క్లిక్ చేయండి. ఎంపిక పూర్తయిన తర్వాత, చిహ్నానికి జోడించడానికి దిగువన "ముగించు" క్లిక్ చేయండి.',
   'aiBrainstorm.helpNext': 'తదుపరి దశ నోడ్‌ను రూపొందించడానికి నోడ్‌ని ఎంచుకుని, "తదుపరి" క్లిక్ చేయండి.',
   'aiBrainstorm.history.replaceAddNodes': 'నోడ్‌లను భర్తీ చేయండి/జోడించండి',
   'aiBrainstorm.loadMore': 'మరింత లోడ్ చేయండి',
@@ -301,8 +268,7 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'మైండ్ మ్యాప్',
   'rootConceptModal.addBranchAria': 'శాఖను జోడించండి',
   'rootConceptModal.addBranchTooltip': 'జ్ఞాన శాఖను జోడించండి (ఇప్పటికే ఉన్న వాటిని పునరావృతం చేయవద్దు)',
-  'rootConceptModal.helpFooter':
-    'ప్రతి ట్యాబ్ జ్ఞానం యొక్క శాఖకు అనుగుణంగా ఉంటుంది; కాన్సెప్ట్‌లను రూట్ కాన్సెప్ట్‌లు మరియు రేఖాచిత్రంలోని ఇతర శాఖలకు క్రాస్-కనెక్ట్ చేయవచ్చు. దానిని కాన్వాస్‌కి లాగడం వలన అది స్వయంచాలకంగా రూట్ కాన్సెప్ట్‌కి కనెక్ట్ అవుతుంది.',
+  'rootConceptModal.helpFooter': 'ప్రతి ట్యాబ్ జ్ఞానం యొక్క శాఖకు అనుగుణంగా ఉంటుంది; కాన్సెప్ట్‌లను రూట్ కాన్సెప్ట్‌లు మరియు రేఖాచిత్రంలోని ఇతర శాఖలకు క్రాస్-కనెక్ట్ చేయవచ్చు. దానిని కాన్వాస్‌కి లాగడం వలన అది స్వయంచాలకంగా రూట్ కాన్సెప్ట్‌కి కనెక్ట్ అవుతుంది.',
   'rootConceptModal.splittingLoading': 'జ్ఞానాన్ని బ్రాంచ్ చేయడం మరియు భావనలను రూపొందించడం...',
   'rootConceptModal.tabTitleRoot': 'మూల భావన: {text}',
   'rootConceptModal.title': 'మూల భావన',
@@ -312,8 +278,7 @@ export default {
   'mindmate.collabJoinOrgSeminar': 'క్యాంపస్ సెమినార్‌లో చేరండి',
   'mindmate.collabJoinPublicSeminar': 'పబ్లిక్ సెమినార్‌లో చేరండి',
   'mindmate.collabStartSession': 'సెమినార్ ప్రారంభించండి',
-  'mindmate.collabStartSessionHint':
-    'చారిత్రాత్మక సంభాషణలలో ఒకదాన్ని ఎంచుకోండి మరియు క్యాంపస్ లేదా పబ్లిక్ ప్రాంతాల మధ్య ఎంచుకోండి.',
+  'mindmate.collabStartSessionHint': 'చారిత్రాత్మక సంభాషణలలో ఒకదాన్ని ఎంచుకోండి మరియు క్యాంపస్ లేదా పబ్లిక్ ప్రాంతాల మధ్య ఎంచుకోండి.',
   'mindmate.collabStartSessionScope': 'సెమినార్ పరిధి',
   'mindmate.collabStartSessionOrg': 'క్యాంపస్‌లో',
   'mindmate.collabStartSessionPublic': 'పబ్లిక్',
@@ -323,8 +288,7 @@ export default {
   'mindmate.collabLaunchOrg': 'క్యాంపస్‌లో బోధన మరియు పరిశోధన సమావేశాన్ని ప్రారంభించింది',
   'mindmate.collabLaunchNetwork': 'పబ్లిక్ టీచింగ్ అండ్ రీసెర్చ్ కాన్ఫరెన్స్‌ని ప్రారంభించండి',
   'mindmate.collabLaunchTooltip': 'బోధన మరియు పరిశోధన సమావేశాన్ని ప్రారంభించండి',
-  'mindmate.collabLaunchHistoryHint':
-    'ప్రస్తుత సంభాషణ గ్రూప్ చాట్ చరిత్రగా రికార్డ్ చేయబడుతుంది మరియు సభ్యులకు కనిపిస్తుంది.',
+  'mindmate.collabLaunchHistoryHint': 'ప్రస్తుత సంభాషణ గ్రూప్ చాట్ చరిత్రగా రికార్డ్ చేయబడుతుంది మరియు సభ్యులకు కనిపిస్తుంది.',
   'mindmate.collabChatroomBadge': 'బోధన మరియు పరిశోధన సమావేశ నమూనా',
   'mindmate.collabSeminarOrg': 'క్యాంపస్‌లో బోధన మరియు పరిశోధన సమావేశం',
   'mindmate.collabSeminarPublic': 'పబ్లిక్ టీచింగ్ అండ్ రీసెర్చ్ అసోసియేషన్',
@@ -347,17 +311,15 @@ export default {
   'mindmate.collabPokeSent': 'మీరు దాన్ని క్లిక్ చేస్తే, అవతలి పక్షం ఆన్‌లైన్‌కి వచ్చినప్పుడు మీకు రిమైండర్ వస్తుంది.',
   'mindmate.collabPokeOffline': 'ఇతర పార్టీ ప్రస్తుతం ఆన్‌లైన్‌లో లేదు. రిమైండర్‌ని పంపే ప్రయత్నం జరిగింది.',
   'mindmate.collabPokeFailed': 'గుచ్చుకోవడం విఫలమైంది, దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి',
-  'mindmate.collabInputPlaceholder': "{'@'}MindMateని ఉపయోగించి సందేశాన్ని పంపండి లేదా AIని ప్రశ్న అడగండి...",
+  'mindmate.collabInputPlaceholder': '{\'@\'}MindMateని ఉపయోగించి సందేశాన్ని పంపండి లేదా AIని ప్రశ్న అడగండి...',
   'mindmate.collabRecipientTabsLabel': 'సందేశ వస్తువు',
   'mindmate.collabRecipientAll': 'ప్రతి ఒక్కరూ',
   'mindmate.collabInputPlaceholderMindmate': 'AI ప్రశ్నలను అడగండి…',
   'mindmate.collabInputPlaceholderAll': 'సందేశాన్ని పంపండి, ఉపాధ్యాయులకు మాత్రమే కనిపిస్తుంది...',
-  'mindmate.collabInputPlaceholderSeminar': "సందేశం పంపండి లేదా {'@'}{agentName}",
-  'mindmate.collabInputHint':
-    "సాధారణ సందేశాలు ఉపాధ్యాయులకు మాత్రమే కనిపిస్తాయి; {'@'}MindMate AI ప్రత్యుత్తరాలను ప్రేరేపిస్తుంది (అదే సంభాషణ సందర్భం)",
+  'mindmate.collabInputPlaceholderSeminar': 'సందేశం పంపండి లేదా {\'@\'}{agentName}',
+  'mindmate.collabInputHint': 'సాధారణ సందేశాలు ఉపాధ్యాయులకు మాత్రమే కనిపిస్తాయి; {\'@\'}MindMate AI ప్రత్యుత్తరాలను ప్రేరేపిస్తుంది (అదే సంభాషణ సందర్భం)',
   'mindmate.collabSharedPanelTitle': 'టీచింగ్ అండ్ రీసెర్చ్ అసోసియేషన్‌లో చేరండి',
-  'mindmate.collabSharedCodeHint':
-    'ఇతర పక్షం యొక్క MindMate సెమినార్‌లో చేరడానికి ఆహ్వాన కోడ్ (xxx-xxx)ని నమోదు చేయండి.',
+  'mindmate.collabSharedCodeHint': 'ఇతర పక్షం యొక్క MindMate సెమినార్‌లో చేరడానికి ఆహ్వాన కోడ్ (xxx-xxx)ని నమోదు చేయండి.',
   'mindmate.collabStartOrg': 'క్యాంపస్ గదిని ప్రారంభించండి',
   'mindmate.collabStartNetwork': 'ఆహ్వాన కోడ్‌లను ప్రారంభించండి మరియు భాగస్వామ్యం చేయండి',
   'mindmate.collabJoinByCode': 'షేర్ చేసిన MindMate గదిలో చేరడానికి 6-అంకెల ఆహ్వాన కోడ్‌ని నమోదు చేయండి.',
@@ -390,8 +352,7 @@ export default {
   'mindmate.collabConnectionLost': 'సెమినార్‌కు కనెక్షన్ డిస్‌కనెక్ట్ చేయబడింది',
   'mindmate.collabConnectionClosed': 'కనెక్షన్ మూసివేయబడింది',
   'mindmate.collabConnectionClosedReason': 'సెమినార్ కనెక్షన్ మూసివేయబడింది: {reason}',
-  'mindmate.collabReconnectFailed':
-    'సెమినార్‌కి మళ్లీ కనెక్ట్ చేయడం సాధ్యపడలేదు, దయచేసి పేజీని రిఫ్రెష్ చేసి, మళ్లీ ప్రయత్నించండి',
+  'mindmate.collabReconnectFailed': 'సెమినార్‌కి మళ్లీ కనెక్ట్ చేయడం సాధ్యపడలేదు, దయచేసి పేజీని రిఫ్రెష్ చేసి, మళ్లీ ప్రయత్నించండి',
   'mindmate.collabErrorRoomClosed': 'సెమినార్ ముగిసింది మరియు సందేశం పంపబడలేదు',
   'mindmate.collabErrorRateLimit': 'చాలా త్వరగా పంపబడింది, దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి',
   'mindmate.collabErrorContentTooLong': 'సందేశం చాలా పొడవుగా ఉంది, దయచేసి దాన్ని కుదించి, మళ్లీ ప్రయత్నించండి.',
@@ -428,8 +389,7 @@ export default {
   'mindmate.home.modeSeminar': 'గ్రూప్ చాట్ చర్చ',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.home.seminarDemoShortLabel': 'Demo',
-  'mindmate.seminarDemo.readonly':
-    'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'సెమినార్ అంశాన్ని నమోదు చేయండి',
   'mindmate.home.seminarSuggestLabel': 'మీరు ఇలా ప్రారంభించవచ్చు:',
   'mindmate.home.seminarSuggestStart': 'క్యాంపస్ బోధన మరియు పరిశోధన ప్రారంభించండి',
@@ -455,10 +415,8 @@ export default {
   'mindmate.home.brief.participants': 'పాల్గొనేవారు',
   'mindmate.home.brief.visibilityOrg': 'క్యాంపస్ బోధన మరియు పరిశోధన',
   'mindmate.home.brief.visibilityNetwork': 'క్రాస్ స్కూల్ బోధన మరియు పరిశోధన',
-  'mindmate.home.brief.orgHint':
-    'పాఠశాల సభ్యులు అంగీకరించాల్సిన అవసరం లేదు. ఆన్ చేసిన తర్వాత, వారు ఒకరి చరిత్ర బోధన మరియు పరిశోధనలో నేరుగా కనిపిస్తారు.',
-  'mindmate.home.brief.networkHint':
-    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint': 'పాఠశాల సభ్యులు అంగీకరించాల్సిన అవసరం లేదు. ఆన్ చేసిన తర్వాత, వారు ఒకరి చరిత్ర బోధన మరియు పరిశోధనలో నేరుగా కనిపిస్తారు.',
+  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'ఇంకా పాత్ర కేటాయింపు లేదు',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'సరిపోలే వ్యక్తులు లేరు',
@@ -477,21 +435,16 @@ export default {
   'mindmate.home.brief.orgSearch': 'శోధన సంస్థ',
   'mindmate.home.brief.orgSelectAll': 'అన్నింటినీ ఎంచుకోండి',
   'mindmate.home.brief.orgClearAll': 'క్లియర్',
-  'mindmate.home.brief.orgInviteHint':
-    'ఇతర సంస్థలను స్క్రీన్ చేయండి మరియు ఉపాధ్యాయుల ఆహ్వాన పెట్టెను తనిఖీ చేయండి మరియు ఇతర పక్షం అంగీకరించిన తర్వాత చేరండి.',
+  'mindmate.home.brief.orgInviteHint': 'ఇతర సంస్థలను స్క్రీన్ చేయండి మరియు ఉపాధ్యాయుల ఆహ్వాన పెట్టెను తనిఖీ చేయండి మరియు ఇతర పక్షం అంగీకరించిన తర్వాత చేరండి.',
   'mindmate.home.brief.orgListEmpty': 'ఫిల్టర్ చేయడానికి ప్రస్తుతం సంస్థలు ఏవీ లేవు, దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి.',
-  'mindmate.home.brief.phoneInviteHint':
-    'ఆహ్వానాన్ని శోధించడానికి మరియు తనిఖీ చేయడానికి ఇతర పక్షం యొక్క నమోదిత మొబైల్ ఫోన్ నంబర్‌ను నమోదు చేయండి. ఇతర పార్టీ చేరడానికి అంగీకరిస్తుంది.',
-  'mindmate.home.brief.inviteCodeHint':
-    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.phoneInviteHint': 'ఆహ్వానాన్ని శోధించడానికి మరియు తనిఖీ చేయడానికి ఇతర పక్షం యొక్క నమోదిత మొబైల్ ఫోన్ నంబర్‌ను నమోదు చేయండి. ఇతర పార్టీ చేరడానికి అంగీకరిస్తుంది.',
+  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'ఆహ్వాన కోడ్‌ని రూపొందించండి',
   'mindmate.home.brief.inviteCodeRefresh': 'మరొకటి మార్చండి',
   'mindmate.home.brief.inviteCopyMessage': 'ఆహ్వాన వచనాన్ని కాపీ చేయండి',
-  'mindmate.home.brief.inviteShareText':
-    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'ఆహ్వాన వచనం కాపీ చేయబడింది',
-  'mindmate.home.brief.inviteCodeAfterStart':
-    'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'సభ్యులను ఎంచుకోండి',
   'mindmate.home.brief.memberSelected': '{count} selected',
   'mindmate.home.brief.memberSelectedEmpty': 'మీరు ఎడమవైపు నుండి ఆహ్వానించదలిచిన సభ్యులను ఎంచుకోండి',
@@ -508,8 +461,7 @@ export default {
   'mindmate.home.brief.roleAssign': 'పాత్ర కేటాయింపు',
   'mindmate.home.brief.role.leader': 'టీమ్ లీడర్',
   'mindmate.home.brief.transferLeaderTitle': 'టీమ్ లీడర్‌ని బదిలీ చేయండి',
-  'mindmate.home.brief.transferLeaderConfirm':
-    'బృంద నాయకుడిని "{name}"కి బదిలీ చేయడానికి నిర్ధారించాలా? బదిలీ తర్వాత, మీరు సెమినార్‌లను ముగించే హక్కులు, పాత్రలను మార్చడం మరియు సభ్యులను తీసివేయడం వంటి హక్కులను కోల్పోతారు.',
+  'mindmate.home.brief.transferLeaderConfirm': 'బృంద నాయకుడిని "{name}"కి బదిలీ చేయడానికి నిర్ధారించాలా? బదిలీ తర్వాత, మీరు సెమినార్‌లను ముగించే హక్కులు, పాత్రలను మార్చడం మరియు సభ్యులను తీసివేయడం వంటి హక్కులను కోల్పోతారు.',
   'mindmate.home.brief.role.leadPrep': 'ప్రధాన బ్యాకప్ వ్యక్తి',
   'mindmate.home.brief.role.coPrep': 'మద్దతుదారు',
   'mindmate.home.brief.role.expert': 'నిపుణుడు',
@@ -524,8 +476,7 @@ export default {
   'mindmate.home.brief.resources': 'వనరుల తయారీ',
   'mindmate.home.brief.optional': 'ఐచ్ఛికం',
   'mindmate.home.brief.more': 'మరిన్ని సెట్టింగ్‌లు',
-  'mindmate.home.brief.resourceHint':
-    'మీరు బోధనా సామగ్రి, సైద్ధాంతిక పదార్థాలు, కేస్ మెటీరియల్‌లు మొదలైన పత్రాలు లేదా చిత్రాలను అప్‌లోడ్ చేయవచ్చు.',
+  'mindmate.home.brief.resourceHint': 'మీరు బోధనా సామగ్రి, సైద్ధాంతిక పదార్థాలు, కేస్ మెటీరియల్‌లు మొదలైన పత్రాలు లేదా చిత్రాలను అప్‌లోడ్ చేయవచ్చు.',
   'mindmate.home.brief.upload': 'ఫైల్‌లను అప్‌లోడ్ చేయండి',
   'mindmate.home.brief.skipResources': 'ఇంకా అప్‌లోడ్ చేయడం లేదు',
   'mindmate.home.brief.open': 'బోధన మరియు పరిశోధన ప్రారంభించండి',
@@ -534,13 +485,11 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'దయచేసి ముందుగా పూరించండి: {parts}',
   'mindmate.home.memberDialogTitle': 'పాల్గొనే ఉపాధ్యాయులను ఎంచుకోండి',
-  'mindmate.home.memberDialogHint':
-    'సహోద్యోగులను ఎంచుకున్న తర్వాత, టీచింగ్ మరియు రీసెర్చ్ గ్రూప్‌ను ఏర్పాటు చేసి, ఈ క్యాంపస్ సెమినార్‌లో పాల్గొనడానికి వారిని ఆహ్వానించండి.',
+  'mindmate.home.memberDialogHint': 'సహోద్యోగులను ఎంచుకున్న తర్వాత, టీచింగ్ మరియు రీసెర్చ్ గ్రూప్‌ను ఏర్పాటు చేసి, ఈ క్యాంపస్ సెమినార్‌లో పాల్గొనడానికి వారిని ఆహ్వానించండి.',
   'mindmate.home.memberDialogConfirm': 'టీచింగ్ అండ్ రీసెర్చ్ గ్రూప్‌ను ఏర్పాటు చేయండి',
   'mindmate.home.memberDialogEmpty': 'ఆహ్వానించడానికి సహోద్యోగులు లేరు',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint':
-    'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'జోడించు',
   'mindmate.home.groupInfo': 'సమూహ సమాచారం',
   'mindmate.taskPane.members': 'సభ్యుడు',
@@ -551,8 +500,7 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'శోధన సభ్యులు',
   'mindmate.highlights.title': 'సమూహం యొక్క సారాంశం',
-  'mindmate.highlights.hint':
-    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'ఇంకా గ్రూప్ ఎసెన్స్ లేదు',
   'mindmate.highlights.pin': 'సారాంశంగా సెట్ చేయండి',
   'mindmate.highlights.added': 'ఇప్పటికే గ్రూప్ ఎసెన్స్‌లో చేరారు',
@@ -562,8 +510,7 @@ export default {
   'mindmate.highlights.filterMine': 'నేను {n}ని సెట్ చేసాను',
   'mindmate.highlights.locate': 'చాట్ స్థానాన్ని గుర్తించండి',
   'mindmate.highlights.createdBy': '· {name} నుండి సృష్టించబడింది',
-  'mindmate.highlights.removeHint':
-    'సమూహ యజమానులు మరియు బోధన మరియు పరిశోధన నిర్వాహకులు మాత్రమే అవసరమైన సందేశాలను తీసివేయగలరు',
+  'mindmate.highlights.removeHint': 'సమూహ యజమానులు మరియు బోధన మరియు పరిశోధన నిర్వాహకులు మాత్రమే అవసరమైన సందేశాలను తీసివేయగలరు',
   'mindmate.highlights.noticeSetOwn': 'మీ సందేశం ఫీచర్ చేయబడిన సందేశంగా సెట్ చేయబడింది',
   'mindmate.highlights.noticeSetOther': '{name} యొక్క సందేశం హైలైట్ సందేశంగా సెట్ చేయబడింది',
   'mindmate.highlights.noticeCancelOwn': 'మీ హైలైట్ సందేశం రద్దు చేయబడింది.',
@@ -578,15 +525,13 @@ export default {
   'mindmate.home.renameSeminarSaved': 'బోధన మరియు పరిశోధన సంఘం పేరు నవీకరించబడింది',
   'mindmate.home.renameSeminarFailed': 'టీచింగ్ సెమినార్ పేరును అప్‌డేట్ చేయడం సాధ్యపడలేదు',
   'mindmate.home.inviteDialogTitle': 'సెమినార్‌లో చేరడానికి ఆహ్వానించండి',
-  'mindmate.home.inviteDialogHint':
-    'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'ఆహ్వాన లింక్‌ని కాపీ చేయండి',
   'mindmate.home.inviteCopyCode': 'ఆహ్వాన కోడ్‌ను కాపీ చేయండి',
   'mindmate.home.inviteCopied': 'ఆహ్వాన లింక్ కాపీ చేయబడింది',
   'mindmate.home.inviteCodeCopied': 'ఆహ్వాన కోడ్ కాపీ చేయబడింది',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint':
-    'ఈ సెమినార్ కోసం భాగస్వామ్యం చేయబడిన బ్యాక్‌గ్రౌండ్ మెటీరియల్‌లను అప్‌లోడ్ చేయండి, తద్వారా గదిలోని ప్రతి ఒక్కరూ వాటిని చూడగలరు.',
+  'mindmate.folder.hint': 'ఈ సెమినార్ కోసం భాగస్వామ్యం చేయబడిన బ్యాక్‌గ్రౌండ్ మెటీరియల్‌లను అప్‌లోడ్ చేయండి, తద్వారా గదిలోని ప్రతి ఒక్కరూ వాటిని చూడగలరు.',
   'mindmate.folder.upload': 'ఫైల్‌లను అప్‌లోడ్ చేయండి',
   'mindmate.folder.uploaded': 'భాగస్వామ్య వనరులు జోడించబడ్డాయి',
   'mindmate.shelf.archive': 'ఆర్కైవ్',
@@ -602,10 +547,8 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} ఉత్పత్తి నుండి "{title}" తీసివేయబడింది',
   'mindmate.shelf.noticeRemovedResourceOwn': 'మీరు వనరు నుండి "{title}"ని తీసివేసారు',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} వనరు నుండి "{title}" తీసివేయబడింది',
-  'mindmate.seminar.spectatorLead':
-    'మీరు గమనించి నేర్చుకోండి. మీరు చర్చలను చూడవచ్చు, మెటీరియల్‌లను తెరవవచ్చు మరియు ఇతరుల చిత్రాలను మీ స్వంత కాన్వాస్‌లో సేవ్ చేయవచ్చు.',
-  'mindmate.seminar.spectatorLimit':
-    'మాట్లాడలేరు, ప్రత్యుత్తరం ఇవ్వలేరు, అప్‌లోడ్ చేయలేరు, డౌన్‌లోడ్ చేయలేరు, కోట్ చేయలేరు లేదా ఆహ్వానించలేరు.',
+  'mindmate.seminar.spectatorLead': 'మీరు గమనించి నేర్చుకోండి. మీరు చర్చలను చూడవచ్చు, మెటీరియల్‌లను తెరవవచ్చు మరియు ఇతరుల చిత్రాలను మీ స్వంత కాన్వాస్‌లో సేవ్ చేయవచ్చు.',
+  'mindmate.seminar.spectatorLimit': 'మాట్లాడలేరు, ప్రత్యుత్తరం ఇవ్వలేరు, అప్‌లోడ్ చేయలేరు, డౌన్‌లోడ్ చేయలేరు, కోట్ చేయలేరు లేదా ఆహ్వానించలేరు.',
   'mindmate.seminar.spectatorFiles': 'ఇది వీక్షించడానికి తెరవబడుతుంది, కానీ డౌన్‌లోడ్ చేయబడదు లేదా సవరించబడదు.',
   'mindmate.highlights.export': 'వాటా',
   'mindmate.highlights.exportAll': 'అన్నీ షేర్ చేయండి',
@@ -645,8 +588,7 @@ export default {
   'mindmate.artifacts.diagramFallback': 'MindGraph మైండ్‌గ్రాఫ్ గ్రాఫ్',
   'mindmate.docViewer.title': 'డాక్యుమెంట్ ప్రివ్యూ',
   'mindmate.docViewer.download': 'డౌన్‌లోడ్ చేయండి',
-  'mindmate.docViewer.unsupported':
-    'ఈ ఫైల్ ఫార్మాట్ ప్రస్తుతం ఆన్‌లైన్ ప్రివ్యూకి మద్దతు ఇవ్వదు, దయచేసి దీన్ని డౌన్‌లోడ్ చేసి, వీక్షించండి.',
+  'mindmate.docViewer.unsupported': 'ఈ ఫైల్ ఫార్మాట్ ప్రస్తుతం ఆన్‌లైన్ ప్రివ్యూకి మద్దతు ఇవ్వదు, దయచేసి దీన్ని డౌన్‌లోడ్ చేసి, వీక్షించండి.',
   'mindmate.docViewer.loadFailed': 'ఫైల్‌ని తెరవడం సాధ్యం కాలేదు',
   'mindmate.docViewer.converting': 'చదవడానికి పత్రాన్ని మారుస్తోంది...',
   'mindmate.docViewer.convertFailed': 'పత్ర మార్పిడి విఫలమైంది, దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి లేదా డౌన్‌లోడ్ చేసి చూడండి',
@@ -661,12 +603,10 @@ export default {
   'mindmate.folder.pin': 'పైకి పిన్ చేయండి',
   'mindmate.folder.unpin': 'అన్‌పిన్ చేయండి',
   'mindmate.folder.delete': 'తొలగించు',
-  'mindmate.folder.deleteConfirm':
-    'మీరు "{name}"ని ఖచ్చితంగా తొలగించాలనుకుంటున్నారా? ఇది తొలగించిన తర్వాత పునరుద్ధరించబడదు.',
+  'mindmate.folder.deleteConfirm': 'మీరు "{name}"ని ఖచ్చితంగా తొలగించాలనుకుంటున్నారా? ఇది తొలగించిన తర్వాత పునరుద్ధరించబడదు.',
   'mindmate.composer.more': 'మరిన్ని',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint':
-    'మైండ్ మ్యాప్‌ని రూపొందించడానికి సూచనలను నమోదు చేయండి, ఉదాహరణకు: డబుల్ బబుల్ చార్ట్‌తో సరిపోల్చండి...',
+  'mindmate.composer.mindgraphHint': 'మైండ్ మ్యాప్‌ని రూపొందించడానికి సూచనలను నమోదు చేయండి, ఉదాహరణకు: డబుల్ బబుల్ చార్ట్‌తో సరిపోల్చండి...',
   'mindmate.composer.mindmateTagHint': 'తదుపరి సందేశం MindMateకి పంపబడుతుంది',
   'mindmate.composer.voice': 'రికార్డ్ ఇంటర్వ్యూ',
   'mindmate.composer.voiceMessage': 'మాట్లాడటానికి పట్టుకోండి',
@@ -679,8 +619,7 @@ export default {
   'mindmate.composer.voiceFailed': 'మైక్రోఫోన్‌ని ఉపయోగించడం సాధ్యపడలేదు',
   'mindmate.faceChat.title': 'ఆఫ్‌లైన్‌లో ముఖాముఖి బోధన మరియు పరిశోధనను రికార్డ్ చేయండి',
   'mindmate.faceChat.subtitle': 'మాట్లాడే సహోద్యోగులను గుర్తించండి మరియు ఇంటర్వ్యూ రికార్డులను పంచుకోండి',
-  'mindmate.faceChat.scenes':
-    'టీచింగ్ మరియు రీసెర్చ్ గ్రూప్ మీటింగ్‌లు, లెసన్ ప్రిపరేషన్ సెమినార్‌లు మరియు లెక్చర్ లిజనింగ్ మరియు మూల్యాంకనానికి అనుకూలం',
+  'mindmate.faceChat.scenes': 'టీచింగ్ మరియు రీసెర్చ్ గ్రూప్ మీటింగ్‌లు, లెసన్ ప్రిపరేషన్ సెమినార్‌లు మరియు లెక్చర్ లిజనింగ్ మరియు మూల్యాంకనానికి అనుకూలం',
   'mindmate.faceChat.start': 'రికార్డింగ్ ప్రారంభించండి',
   'mindmate.faceChat.generate': 'సారాంశాన్ని రూపొందించండి',
   'mindmate.faceChat.saveFailed': 'ఇంటర్వ్యూ చరిత్రను సేవ్ చేయడం సాధ్యపడలేదు',
@@ -775,16 +714,14 @@ export default {
   'mindmate.summary.collapse': 'దగ్గరగా',
   'mindmate.summary.share': 'చిత్రంగా భాగస్వామ్యం చేయండి',
   'mindmate.summary.kept': 'ఈ మెషీన్‌లో ఇప్పటికే మిగిలిపోయింది',
-  'mindmate.summary.editHint':
-    'తరం తర్వాత ప్రతి నిలువు వరుసను మార్చవచ్చు. జారీ చేసిన నిమిషాల్లో ఖాళీ నిలువు వరుసలు కనిపించవు.',
+  'mindmate.summary.editHint': 'తరం తర్వాత ప్రతి నిలువు వరుసను మార్చవచ్చు. జారీ చేసిన నిమిషాల్లో ఖాళీ నిలువు వరుసలు కనిపించవు.',
   'mindmate.summary.pickHint': 'నిమిషాల్లో చేర్చాల్సిన సందేశాల పరిధిని ఎంచుకోండి',
   'mindmate.summary.allHint': 'ఈ సంభాషణలోని అన్ని సందేశాలను సంగ్రహించండి',
   'mindmate.summary.sinceHint': 'జారీ చేసిన చివరి నిమిషం నుండి కొత్త సందేశాలను మాత్రమే సమగ్రపరచండి',
   'mindmate.summary.highlightsHint': 'అవసరమైనవిగా గుర్తించబడిన సందేశాలను మాత్రమే సమగ్రపరచండి',
   'mindmate.summary.partHint': 'మీరు చేర్చాలనుకుంటున్న సందేశాలను మాన్యువల్‌గా ఎంచుకోండి',
   'mindmate.summary.previewTitle': 'నిమిషాల ప్రివ్యూ',
-  'mindmate.summary.previewHint':
-    'సవరించడానికి ప్రతి నిలువు వరుసను క్లిక్ చేసి, మార్పులు చేసిన తర్వాత గమ్యాన్ని ఎంచుకోవచ్చు.',
+  'mindmate.summary.previewHint': 'సవరించడానికి ప్రతి నిలువు వరుసను క్లిక్ చేసి, మార్పులు చేసిన తర్వాత గమ్యాన్ని ఎంచుకోవచ్చు.',
   'mindmate.summary.covered': 'కవరేజ్ సమయం',
   'mindmate.summary.range': 'పరిధిని',
   'mindmate.summary.edit': 'సవరించు',
@@ -807,15 +744,12 @@ export default {
   'mindmate.summary.host': 'హోస్ట్',
   'mindmate.summary.shareShort': 'వాటా',
   'mindmate.summary.export': 'ఎగుమతి చేయండి',
-  'mindmate.summary.prompt':
-    'దయచేసి ముగింపులు, విభేదాలు మరియు చేయవలసిన పనులతో సహా దిగువ చర్చా గమనికల ఆధారంగా సంభాషణ యొక్క సారాంశాన్ని వ్రాయండి. సారాంశం వచనం మాత్రమే అవుట్‌పుట్ అవుతుంది.',
+  'mindmate.summary.prompt': 'దయచేసి ముగింపులు, విభేదాలు మరియు చేయవలసిన పనులతో సహా దిగువ చర్చా గమనికల ఆధారంగా సంభాషణ యొక్క సారాంశాన్ని వ్రాయండి. సారాంశం వచనం మాత్రమే అవుట్‌పుట్ అవుతుంది.',
   'mindmate.composer.summary': 'సంభాషణ సారాంశం',
   'mindmate.composer.mindgraphPrompt': 'దయచేసి ఈ చర్చను మైండ్ మ్యాప్‌లో నిర్వహించండి.',
-  'mindmate.composer.summaryPrompt':
-    'దయచేసి ఇప్పటివరకు చేసిన పరిశోధనను సంగ్రహించండి: ముగింపులు, తేడాలు మరియు చేయవలసినవి.',
+  'mindmate.composer.summaryPrompt': 'దయచేసి ఇప్పటివరకు చేసిన పరిశోధనను సంగ్రహించండి: ముగింపులు, తేడాలు మరియు చేయవలసినవి.',
   'mindmate.composer.trace': 'సహకార ట్రేస్ విశ్లేషణ',
-  'mindmate.composer.tracePrompt':
-    'దయచేసి ఇప్పటివరకు జరిగిన చర్చల ఆధారంగా సహకార ట్రేస్ విశ్లేషణ చేయండి: ప్రతి ఒక్కరూ ఏమి పంచుకున్నారు, ఎక్కడ తేడాలు ఉన్నాయి, కలిసి రూపొందించిన అవగాహనలు మరియు ఇంకా పరిష్కరించబడని సమస్యలను గుర్తించండి.',
+  'mindmate.composer.tracePrompt': 'దయచేసి ఇప్పటివరకు జరిగిన చర్చల ఆధారంగా సహకార ట్రేస్ విశ్లేషణ చేయండి: ప్రతి ఒక్కరూ ఏమి పంచుకున్నారు, ఎక్కడ తేడాలు ఉన్నాయి, కలిసి రూపొందించిన అవగాహనలు మరియు ఇంకా పరిష్కరించబడని సమస్యలను గుర్తించండి.',
   'mindmate.composer.agents': 'ఏజెంట్',
   'mindmate.composer.plugins': 'ప్లగ్-ఇన్',
   'mindmate.group.membersAdded': 'సెమినార్‌లో చేరాల్సిందిగా ఆహ్వానించారు',
@@ -841,8 +775,7 @@ export default {
   'nodePalette.generatingIdeas': 'ఆలోచనలను రూపొందిస్తోంది...',
   'nodePalette.generatingProgress': 'ఉత్పత్తి చేస్తోంది... {count} అందుకుంది',
   'nodePalette.helpDimension': '1 కోణాన్ని మాత్రమే ఎంచుకోవచ్చు, కొనసాగించడానికి "తదుపరి" క్లిక్ చేయండి.',
-  'nodePalette.helpFinish':
-    'నోడ్‌ని ఎంచుకోవడానికి క్లిక్ చేయండి. ఎంపిక పూర్తయిన తర్వాత, చిహ్నానికి జోడించడానికి దిగువన "ముగించు" క్లిక్ చేయండి.',
+  'nodePalette.helpFinish': 'నోడ్‌ని ఎంచుకోవడానికి క్లిక్ చేయండి. ఎంపిక పూర్తయిన తర్వాత, చిహ్నానికి జోడించడానికి దిగువన "ముగించు" క్లిక్ చేయండి.',
   'nodePalette.helpNext': 'తదుపరి దశ నోడ్‌ను రూపొందించడానికి నోడ్‌ని ఎంచుకుని, "తదుపరి" క్లిక్ చేయండి.',
   'nodePalette.history.replaceAddNodes': 'నోడ్‌లను భర్తీ చేయండి/జోడించండి',
   'nodePalette.loadMore': 'మరింత లోడ్ చేయండి',

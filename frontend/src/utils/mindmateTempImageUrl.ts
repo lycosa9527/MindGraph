@@ -1,9 +1,9 @@
 /** Rewrite MindMate temp-image markdown URLs for same-origin dev proxy. */
-
 import {
   CANONICAL_PUBLIC_HOST,
   FIRST_PARTY_PUBLIC_HOSTS,
   LEGACY_PUBLIC_HOST,
+  isSameAppPublicHostname,
 } from '@/constants/publicHosts'
 
 const TEMP_IMAGE_ABSOLUTE_URL_RE = /https?:\/\/[^/]+\/(?:api\/)?temp_images\/([^\s)"'<>]+)/gi
@@ -82,10 +82,7 @@ export function shouldRewriteMindmateTempImageUrl(url: URL, pageHost?: string): 
     return true
   }
   const pageName = page.split(':')[0]
-  return (
-    FIRST_PARTY_PUBLIC_HOSTS.has(url.hostname.toLowerCase()) &&
-    FIRST_PARTY_PUBLIC_HOSTS.has(pageName)
-  )
+  return isSameAppPublicHostname(url.hostname) && isSameAppPublicHostname(pageName)
 }
 
 function isLoopbackPageHost(pageHost?: string): boolean {
@@ -100,7 +97,10 @@ export function shouldProxyMindmateTempImageUrl(url: URL, pageHost?: string): bo
   if (shouldRewriteMindmateTempImageUrl(url, pageHost)) {
     return false
   }
-  if (MINDMATE_TEMP_IMAGE_PROXY_HOSTS.has(url.hostname.toLowerCase())) {
+  if (
+    MINDMATE_TEMP_IMAGE_PROXY_HOSTS.has(url.hostname.toLowerCase()) ||
+    isSameAppPublicHostname(url.hostname)
+  ) {
     return true
   }
   // Local Vite dev (:41732): avoid cross-origin <img> (CORB) — proxy via local API.

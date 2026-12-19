@@ -83,6 +83,7 @@ describe("account language", () => {
 
   it("accepts MindGraph pages and a language the open site just sent", () => {
     expect(account.isMindGraphHost("https://www.mindspringedu.com/canvas")).toBe(true);
+    expect(account.isMindGraphHost("https://yannan.mindspringedu.com/canvas")).toBe(true);
     expect(account.isMindGraphHost("https://bayi.mindspringedu.com/library")).toBe(true);
     expect(account.isMindGraphHost("http://localhost:9527/library")).toBe(true);
     expect(account.isMindGraphHost("https://example.com/")).toBe(false);

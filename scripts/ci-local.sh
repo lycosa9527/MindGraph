@@ -197,6 +197,15 @@ run_backend() {
     tests/test_organization_mindmate_avatar.py \
     tests/test_org_subscription.py \
     tests/test_school_tier.py \
+    tests/utils/test_school_public_host.py \
+    tests/services/test_tencent_dnspod.py \
+    tests/auth/test_oauth_school_handoff.py \
+    tests/test_public_temp_image_url.py \
+    tests/test_pwa_manifest.py \
+    tests/test_image_proxy.py \
+    tests/test_diagram_share_links.py \
+    tests/test_diagram_share_invite.py \
+    tests/test_resend_mail.py \
     tests/test_teaching_design_template_store.py \
     tests/test_teaching_design_template_admin.py \
     tests/test_teaching_design_docx_export_api.py \
@@ -224,6 +233,7 @@ run_backend() {
     tests/test_user_daily_token_quota.py \
     tests/auth/test_user_session_prefs.py \
     tests/auth/test_auth_me_presence.py \
+    tests/auth/test_school_sso.py \
     tests/test_module_activity.py \
     tests/test_national_dashboard.py \
     tests/test_china_geo.py \
@@ -428,6 +438,8 @@ run_frontend() {
     tests/mindmateDiagramBrief.spec.ts tests/mindmateExtensionPageContext.spec.ts \
     tests/canvasWorksheetText.spec.ts tests/worksheetDiagramCrop.spec.ts \
     tests/loginRestoresUiLanguage.spec.ts tests/authLoginHero.spec.ts \
+    tests/schoolSsoPortal.spec.ts \
+    tests/diagramShareLink.spec.ts \
     tests/normalizeAuthUser.spec.ts \
     tests/treeMapAddHandles.spec.ts tests/treeMapSlides.spec.ts tests/treeMapMoveInsert.spec.ts \
     tests/treeMapStructure.spec.ts tests/braceMapAddHandles.spec.ts tests/braceMapSlides.spec.ts \

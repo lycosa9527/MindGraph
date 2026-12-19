@@ -71,18 +71,45 @@ async function fetchAppParameters(): Promise<DifyAppParameters> {
 }
 
 async function fetchConversations(): Promise<DifyConversation[]> {
-  const response = await authFetch('/api/dify/conversations?limit=100')
-
-  if (!response.ok) {
-    if (response.status === 401) {
-      const authStore = useAuthStore()
-      handle401Response(authStore)
+  const collected: DifyConversation[] = []
+  const seen = new Set<string>()
+  let lastId: string | undefined
+  for (let page = 0; page < 20; page += 1) {
+    const params = new URLSearchParams({ limit: '100' })
+    if (lastId) {
+      params.set('last_id', lastId)
     }
-    throw new Error('Failed to fetch conversations')
-  }
+    const response = await authFetch(`/api/dify/conversations?${params.toString()}`)
 
-  const result = await response.json()
-  return result.data || []
+    if (!response.ok) {
+      if (response.status === 401) {
+        const authStore = useAuthStore()
+        handle401Response(authStore)
+      }
+      throw new Error('Failed to fetch conversations')
+    }
+
+    const result = (await response.json()) as {
+      data?: DifyConversation[]
+      has_more?: boolean
+    }
+    const rows = Array.isArray(result.data) ? result.data : []
+    let added = 0
+    for (const row of rows) {
+      if (!row?.id || seen.has(row.id)) {
+        continue
+      }
+      seen.add(row.id)
+      collected.push(row)
+      added += 1
+    }
+    const nextLastId = rows[rows.length - 1]?.id
+    if (!result.has_more || added === 0 || !nextLastId) {
+      break
+    }
+    lastId = nextLastId
+  }
+  return collected
 }
 
 async function fetchPinnedConversations(): Promise<PinnedConversationsSnapshot> {

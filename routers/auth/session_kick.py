@@ -14,6 +14,7 @@ from typing import Optional
 from fastapi import HTTPException, Request, Response, status
 
 from routers.auth.helpers import clear_auth_cookies
+from services.auth.school_sso.cookie import clear_school_sso_cookie
 from services.redis.session.redis_session_manager import RedisSessionManager
 from services.redis.session.session_store_lua import FIFO_KICK_REASON
 
@@ -89,6 +90,7 @@ def raise_refresh_kicked(
         client_ip,
     )
     clear_auth_cookies(response, request)
+    clear_school_sso_cookie(response, request)
     raise HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail=kick_http_detail(kick_reason),

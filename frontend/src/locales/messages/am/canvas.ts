@@ -42,10 +42,8 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Show a QR code at the bottom right of the sheet',
   'canvas.worksheetText.sheetQrFailed': 'Could not create the QR code. Please try again.',
   'canvas.worksheetText.classPersonal': 'Class set',
-  'canvas.worksheetText.classPersonalHint':
-    'Export one page per student, each with a numbered QR code',
-  'canvas.worksheetText.classPersonalFailed':
-    'Could not create the class sheets. Please try again.',
+  'canvas.worksheetText.classPersonalHint': 'Export one page per student, each with a numbered QR code',
+  'canvas.worksheetText.classPersonalFailed': 'Could not create the class sheets. Please try again.',
   'canvas.worksheetText.classPersonalEmpty': 'This class has no students',
   'canvas.worksheetText.classPersonalNone': 'There is no class to export',
   'canvas.worksheetText.centerDiagram': 'Center',
@@ -59,17 +57,14 @@ export default {
   'canvas.worksheetText.hide': 'መደበቅ',
   'canvas.worksheetText.instructionLabel': 'መግለጫ ጽሑፍ',
   'canvas.worksheetText.instructionPrefix': 'ያስፈልጋል፡',
-  'canvas.worksheetText.modalHint':
-    'ፒዲኤፍ ወደ ውጭ መላክ ለህትመት ምቹ ነው; ሰነዱን ወደ ውጭ በሚላኩበት ጊዜ እንደ ስም ያሉ መስኮች ሊስተካከል ይችላል እና አዶው ምስል ሆኖ ይቆያል።',
-  'canvas.worksheetText.headerCaptureFailed':
-    'የጥናት ሉህ ራስጌ ማመንጨት አልተሳካም እና አርዕስት የሌለው ፒዲኤፍ ወደ ውጭ ተልኳል።',
+  'canvas.worksheetText.modalHint': 'ፒዲኤፍ ወደ ውጭ መላክ ለህትመት ምቹ ነው; ሰነዱን ወደ ውጭ በሚላኩበት ጊዜ እንደ ስም ያሉ መስኮች ሊስተካከል ይችላል እና አዶው ምስል ሆኖ ይቆያል።',
+  'canvas.worksheetText.headerCaptureFailed': 'የጥናት ሉህ ራስጌ ማመንጨት አልተሳካም እና አርዕስት የሌለው ፒዲኤፍ ወደ ውጭ ተልኳል።',
   'canvas.worksheetText.modalTitle': 'Export as DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'ነጠላ ሁነታን አጥኑ',
   'canvas.worksheetText.learningSheetModeOn': 'ማዞር',
   'canvas.worksheetText.learningSheetModeOff': 'መዘጋት',
   'canvas.worksheetText.learningSheetPanelTitle': 'ነጠላ ራስጌ አጥኑ',
-  'canvas.worksheetText.learningSheetPanelHint':
-    'የሚከተሉት አማራጮች በጥናት ሉህ ሁነታ ብቻ ይገኛሉ እና ከአዶው በላይ ይታያሉ።',
+  'canvas.worksheetText.learningSheetPanelHint': 'የሚከተሉት አማራጮች በጥናት ሉህ ሁነታ ብቻ ይገኛሉ እና ከአዶው በላይ ይታያሉ።',
   'canvas.worksheetText.exportSettings': 'የመላክ አማራጮች',
   'canvas.worksheetText.previewDiagram': 'ምሳሌ',
   'canvas.worksheetText.previewEmpty': 'መስኩን ከከፈቱ በኋላ የጥናት ሉህ ራስጌን አስቀድመው ማየት ይችላሉ።',
@@ -104,24 +99,17 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Stacked',
   'canvas.worksheetText.compareSourceCurrent': 'Current canvas',
   'canvas.worksheetText.compareSnapshotOption': 'Version {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint':
-    'You can pick the current canvas; model results and history versions appear when available.',
-  'canvas.worksheetText.compareCaptureFailed':
-    'Could not build the compare worksheet. Please try again.',
+  'canvas.worksheetText.compareSourcesHint': 'You can pick the current canvas; model results and history versions appear when available.',
+  'canvas.worksheetText.compareCaptureFailed': 'Could not build the compare worksheet. Please try again.',
   'canvas.worksheetText.compareNeedTwo': 'Choose a source for both the left and right diagrams.',
-  'canvas.import.invalidFile':
-    'ልክ ያልሆነ የግራፍ ፋይል፣ እባክዎ በMindGraph ወደ ውጭ የተላከውን የMG ፋይል ወይም የCMAP የCmapTools ፋይል ይምረጡ።, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
+  'canvas.import.invalidFile': 'ልክ ያልሆነ የግራፍ ፋይል፣ እባክዎ በMindGraph ወደ ውጭ የተላከውን የMG ፋይል ወይም የCMAP የCmapTools ፋይል ይምረጡ።, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.parseError': 'የምስል ፋይልን መተንተን አልተቻለም፣ እባክዎ እንደገና ይሞክሩ',
-  'canvas.import.cmapHeuristicSemantics':
-    'ይህ የCmapTools ፋይል የግንኙነቱን ግንኙነቱን ለማወቅ የጽሑፍ ቅደም ተከተል መልሶ ማግኛን ይጠቀማል። እባክዎ በሸራው ላይ ካለው የመጀመሪያው ምስል ጋር ያረጋግጡት።',
-  'canvas.import.cmapConnectionFallback':
-    'የትርጉም ግንኙነቶች በIHMC ግራፍ ግኑኝነቶች ላይ ተመስርተው ከግምታዊ ነገሮች ይልቅ ይመለሳሉ።',
+  'canvas.import.cmapHeuristicSemantics': 'ይህ የCmapTools ፋይል የግንኙነቱን ግንኙነቱን ለማወቅ የጽሑፍ ቅደም ተከተል መልሶ ማግኛን ይጠቀማል። እባክዎ በሸራው ላይ ካለው የመጀመሪያው ምስል ጋር ያረጋግጡት።',
+  'canvas.import.cmapConnectionFallback': 'የትርጉም ግንኙነቶች በIHMC ግራፍ ግኑኝነቶች ላይ ተመስርተው ከግምታዊ ነገሮች ይልቅ ይመለሳሉ።',
   'canvas.import.cmapEmptyLayout': 'የመስቀለኛ መንገድ መጋጠሚያዎች አልተመለሱም እና አቀማመጡ እንደገና በራስ-ሰር ተፈጥሯል።',
-  'canvas.import.cmapLayoutLabelCollision':
-    'የተባዙ የፅንሰ-ሀሳብ መለያዎች የአቀማመጥ መልህቆችን ይጋራሉ፣ እና አንዳንድ የማስመጣት ቦታዎች ትክክል ላይሆኑ ይችላሉ።',
+  'canvas.import.cmapLayoutLabelCollision': 'የተባዙ የፅንሰ-ሀሳብ መለያዎች የአቀማመጥ መልህቆችን ይጋራሉ፣ እና አንዳንድ የማስመጣት ቦታዎች ትክክል ላይሆኑ ይችላሉ።',
   'canvas.import.cmapLayoutFailed': 'በአቀማመጥ መተንተን ላይ ልዩ ሁኔታ ተከስቷል፣ እና መጋጠሚያዎቹ በምትኩ በራስ-ሰር ተፈጥረዋል።',
-  'canvas.reset.confirmBody':
-    'እርግጠኛ ነህ ዳግም ማስጀመር ትፈልጋለህ? የአሁኑ ውክልና፣ የመስቀለኛ ክፍል ቤተ-ስዕል እና ሁሉም ነገር ይጠፋሉ እና ወደነበሩበት ሊመለሱ አይችሉም።',
+  'canvas.reset.confirmBody': 'እርግጠኛ ነህ ዳግም ማስጀመር ትፈልጋለህ? የአሁኑ ውክልና፣ የመስቀለኛ ክፍል ቤተ-ስዕል እና ሁሉም ነገር ይጠፋሉ እና ወደነበሩበት ሊመለሱ አይችሉም።',
   'canvas.reset.confirmButton': 'ዳግም አስጀምር',
   'canvas.reset.confirmTitle': 'ወደ ነባሪ አብነት ዳግም አስጀምር',
   'canvas.reset.warnSelectType': 'ዳግም ማስጀመር አልተቻለም፡ እባክዎ መጀመሪያ የአዶውን አይነት ይምረጡ',
@@ -133,16 +121,13 @@ export default {
   'canvas.shortcutGuide.addSibling': 'የወንድም እህት መስቀለኛ መንገድ ይጨምሩ',
   'canvas.shortcutGuide.addSiblingDesc': 'አሁን ለተመረጠው መስቀለኛ መንገድ የወንድም እህት ኖዶችን በፍጥነት ያስገቡ።',
   'canvas.shortcutGuide.editText': 'ጽሑፍን ያርትዑ',
-  'canvas.shortcutGuide.editTextDesc':
-    'ጽሑፉን ለመቀየር በቀጥታ የመግቢያ ሳጥኑን ይደውሉ ፣ አስገባን ይጫኑ ወይም በራስ-ሰር ለማስቀመጥ እና አዲሱን መጠን ለማስላት ትኩረት ያጣሉ ።',
+  'canvas.shortcutGuide.editTextDesc': 'ጽሑፉን ለመቀየር በቀጥታ የመግቢያ ሳጥኑን ይደውሉ ፣ አስገባን ይጫኑ ወይም በራስ-ሰር ለማስቀመጥ እና አዲሱን መጠን ለማስላት ትኩረት ያጣሉ ።',
   'canvas.shortcutGuide.doubleClick': 'ጽሑፍ ለመቀየር ሁለቴ ጠቅ ያድርጉ',
   'canvas.shortcutGuide.deleteNode': 'መስቀለኛ መንገድን ሰርዝ',
-  'canvas.shortcutGuide.deleteNodeDesc':
-    'የተመረጠውን መስቀለኛ መንገድ እና ንኡስ ቅርንጫፎቹን በፍጥነት ያስወግዱ (የስር መስቀለኛ መንገድ በአጋጣሚ ከመሰረዝ የተጠበቀ ነው).',
+  'canvas.shortcutGuide.deleteNodeDesc': 'የተመረጠውን መስቀለኛ መንገድ እና ንኡስ ቅርንጫፎቹን በፍጥነት ያስወግዱ (የስር መስቀለኛ መንገድ በአጋጣሚ ከመሰረዝ የተጠበቀ ነው).',
   'canvas.shortcutGuide.arrowNav': 'የቀስት ቁልፍ አሰሳ',
   'canvas.shortcutGuide.selectNav': 'አሰሳ ይምረጡ',
-  'canvas.shortcutGuide.arrowNavDesc':
-    'የኢንዱስትሪው መሪ ዩክሊዲያን ጂኦሜትሪ ስሌት ሞተር። የአጻጻፍ ስልት ምንም ይሁን ምን የቀስት ቁልፎቹ በሸራው ላይ ባለው ትክክለኛ አካላዊ ባለሁለት አቅጣጫዊ መጋጠሚያዎች ላይ በመመስረት ወደ ሚቀርበው ምርጥ መስቀለኛ መንገድ በቀጥታ ይዝለሉ እና በዴስክቶፕ ላይ እንደ ሀገርኛ ሶፍትዌር የሚሰራ አይነት እንከን የለሽ የማመላለሻ ስሜት ያመጣል።',
+  'canvas.shortcutGuide.arrowNavDesc': 'የኢንዱስትሪው መሪ ዩክሊዲያን ጂኦሜትሪ ስሌት ሞተር። የአጻጻፍ ስልት ምንም ይሁን ምን የቀስት ቁልፎቹ በሸራው ላይ ባለው ትክክለኛ አካላዊ ባለሁለት አቅጣጫዊ መጋጠሚያዎች ላይ በመመስረት ወደ ሚቀርበው ምርጥ መስቀለኛ መንገድ በቀጥታ ይዝለሉ እና በዴስክቶፕ ላይ እንደ ሀገርኛ ሶፍትዌር የሚሰራ አይነት እንከን የለሽ የማመላለሻ ስሜት ያመጣል።',
   'canvas.shortcutGuide.cancel': 'ምልክት ያንሱ/አርትዕ ያድርጉ',
   'canvas.shortcutGuide.cancelDesc': 'በአንድ ጠቅታ ምልክት ያንሱ ወይም ያርትዑ።',
   'canvas.shortcutGuide.undo': 'ለውጦችን ይቀልብሱ',
@@ -200,23 +185,62 @@ export default {
   'canvas.toolbar.addSiblingNode': 'የአቻ መስቀለኛ መንገድ',
   'canvas.toolbar.cannotAddSibling': 'የወንድም እህት መስቀለኛ መንገድ ማከል አልተቻለም',
   'canvas.toolbar.export': 'ወደ ውጪ ላክ',
+  'canvas.share.button': 'Share',
+  'canvas.share.ribbon': 'Collaborate',
+  'canvas.share.linkPermission': 'Link permission',
+  'canvas.share.copyLink': 'Copy link',
+  'canvas.share.copied': 'Link copied',
+  'canvas.share.copyFailed': 'Could not copy the link',
+  'canvas.share.qr': 'QR code',
+  'canvas.share.email': 'Email',
+  'canvas.share.emailTo': 'Recipient email',
+  'canvas.share.emailPlaceholder': 'Enter their email',
+  'canvas.share.emailSend': 'Send email',
+  'canvas.share.emailSent': 'Email sent',
+  'canvas.share.emailFailed': 'Could not send the email',
+  'canvas.share.emailInvalid': 'Enter a valid email',
+  'canvas.share.emailNotConfigured': 'Email is not configured',
+  'canvas.share.emailSelf': 'You cannot email the share link to yourself',
+  'canvas.share.emailRateLimited': 'Too many emails. Try again shortly',
+  'canvas.share.owner': 'Diagram owner',
+  'canvas.share.canEdit': 'Can edit',
+  'canvas.share.canView': 'Can view',
+  'canvas.share.search': 'Search colleagues',
+  'canvas.share.send': 'Send',
+  'canvas.share.sent': 'Sent',
+  'canvas.share.loadFailed': 'Could not open the share panel',
+  'canvas.share.saveFailed': 'Could not save share settings',
+  'canvas.share.needSave': 'Save this diagram first',
+  'canvas.share.needLogin': 'Sign in to share',
+  'canvas.share.ownerOnly': 'Only the owner can manage sharing',
+  'canvas.share.offline': 'Sharing is unavailable offline',
+  'canvas.share.opening': 'Opening the shared diagram…',
+  'canvas.share.openForbidden': 'This link is limited to specified people',
+  'canvas.share.openMissing': 'This share link is invalid or expired',
+  'canvas.share.loading': 'Loading share settings',
+  'canvas.share.scanHint': 'Scan to open this link',
+  'canvas.share.emptyCandidates': 'No colleagues to add',
+  'canvas.share.remove': 'Remove',
+  'canvas.share.removed': 'Removed',
+  'canvas.share.collabToggle': 'View or edit with others',
+  'canvas.share.audience.org': 'People in this school',
+  'canvas.share.audience.anyone': 'Anyone with the link',
+  'canvas.share.managePeople': 'Manage collaborators',
+  'canvas.share.sendFile': 'Send file',
+  'canvas.share.sendFileDocx': '(.docx)',
+  'canvas.share.sendFileMg': '(.mg)',
   'canvas.toolbar.import': 'አስመጣ',
   'canvas.toolbar.importMg': 'Import diagram file',
   'canvas.toolbar.importHanddrawn': 'Image / hand-drawn',
   'canvas.toolbar.importHanddrawnInvalidType': 'Please choose a JPG, PNG, or WebP image.',
   'canvas.toolbar.importHanddrawnTooLarge': 'Image is too large. Maximum size is 10MB.',
   'canvas.toolbar.importHanddrawnProgress': 'Recognizing hand-drawn map…',
-  'canvas.toolbar.importHanddrawnSuccess':
-    'Hand-drawn map recognized and rebuilt as an editable mind map',
-  'canvas.toolbar.importHanddrawnNotDetected':
-    'No hand-drawn mind map detected. Try a clearer structural photo.',
-  'canvas.toolbar.importHanddrawnFailed':
-    'Could not recognize the hand-drawn map. Please try again.',
-  'canvas.toolbar.importHanddrawnApiUnauthorized':
-    'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
+  'canvas.toolbar.importHanddrawnSuccess': 'Hand-drawn map recognized and rebuilt as an editable mind map',
+  'canvas.toolbar.importHanddrawnNotDetected': 'No hand-drawn mind map detected. Try a clearer structural photo.',
+  'canvas.toolbar.importHanddrawnFailed': 'Could not recognize the hand-drawn map. Please try again.',
+  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
   'canvas.toolbar.importHanddrawnManualTitle': 'በእጅ ማረጋገጫ',
-  'canvas.toolbar.importHanddrawnManualHint':
-    'የታወቀውን የአዶ አይነት እና የመስቀለኛ መንገድ ጽሑፍ ያረጋግጡ እና ከዚያ ወደ ሸራው ያስመጡት።',
+  'canvas.toolbar.importHanddrawnManualHint': 'የታወቀውን የአዶ አይነት እና የመስቀለኛ መንገድ ጽሑፍ ያረጋግጡ እና ከዚያ ወደ ሸራው ያስመጡት።',
   'canvas.toolbar.importHanddrawnManualType': 'የማሳያ ዓይነት',
   'canvas.toolbar.importHanddrawnManualImport': 'ሸራ አስመጣ',
   'canvas.toolbar.importHanddrawnManualCancel': 'ሰርዝ',
@@ -236,8 +260,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'ምክንያት',
   'canvas.toolbar.importHanddrawnFieldEffects': 'ውጤት',
   'canvas.toolbar.importHanddrawnFieldOutline': 'ቅርንጫፍ',
-  'canvas.toolbar.importHanddrawnOutlineHint':
-    'በአንድ መስመር አንድ መስቀለኛ መንገድ አለ, እና በመስመሩ ውስጥ ያሉት የመጀመሪያዎቹ ሁለት ክፍተቶች ቀጣዩን ደረጃ ያመለክታሉ.',
+  'canvas.toolbar.importHanddrawnOutlineHint': 'በአንድ መስመር አንድ መስቀለኛ መንገድ አለ, እና በመስመሩ ውስጥ ያሉት የመጀመሪያዎቹ ሁለት ክፍተቶች ቀጣዩን ደረጃ ያመለክታሉ.',
   'canvas.toolbar.importHanddrawnFieldStep': 'ደረጃ',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'ንዑስ ደረጃ',
   'canvas.toolbar.importHanddrawnAddStep': 'እርምጃዎችን ያክሉ',
@@ -246,8 +269,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'ተመሳሳይነት ጥንድ',
   'canvas.toolbar.importHanddrawnPairsHint': 'እያንዳንዱ መስመር "ግራ | ቀኝ" ተጽፏል.',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'ግንኙነት',
-  'canvas.toolbar.importHanddrawnRelationshipsHint':
-    'እያንዳንዱ መስመር የተፃፈው እንደ "መነሻ ነጥብ | ግንኙነት | የመጨረሻ ነጥብ" ነው።',
+  'canvas.toolbar.importHanddrawnRelationshipsHint': 'እያንዳንዱ መስመር የተፃፈው እንደ "መነሻ ነጥብ | ግንኙነት | የመጨረሻ ነጥብ" ነው።',
   'canvas.toolbar.importSuccess': 'አዶ በተሳካ ሁኔታ መጥቷል።',
   'canvas.toolbar.flowStructureApplied': 'Structure mode updated',
   'canvas.toolbar.flowStructureVertical': 'Vertical layout',
@@ -327,17 +349,14 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI Generate',
   'canvas.toolbar.aiGenerateTooltip': 'በማዕከላዊ ጭብጥ ላይ በመመስረት ይፍጠሩ',
   'canvas.toolbar.personalKnowledge': 'Personal knowledge',
-  'canvas.toolbar.personalKnowledgeTooltip':
-    'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
-  'canvas.knowledge.emptyIgnored':
-    'An empty folder, or a folder whose files are not finished, is not used for generation.',
+  'canvas.toolbar.personalKnowledgeTooltip': 'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
+  'canvas.knowledge.emptyIgnored': 'An empty folder, or a folder whose files are not finished, is not used for generation.',
   'canvas.toolbar.aiGenerating': 'በማመንጨት ላይ…',
   'canvas.toolbar.professionalContent.label': 'ሙያዊ ይዘት',
   'canvas.toolbar.professionalContent.tooltip': 'በ AI ለመነጨ ይዘት የታዳሚ ችግርን ይምረጡ',
   'canvas.toolbar.professionalContent.panelTitle': 'በ AI የመነጨ ይዘት የሚፈለግ ሙያዊ ችሎታ',
   'canvas.toolbar.professionalContent.guideTitle': 'መጀመሪያ የተመልካቾችን ችግር ይምረጡ',
-  'canvas.toolbar.professionalContent.guideBody':
-    'መድረክን ወይም ትዕይንትን ለመምረጥ እዚህ ጠቅ ያድርጉ እና እንደ AI ትውልድ ፣ የውይይት ለውጦች ፣ ወዘተ ያሉ ይዘቶች እንደ አስቸጋሪነቱ ይደራጃሉ። ከመረጡ በኋላ አዝራሩ የአካዳሚክ ደረጃ መለያውን ይቀበላል።',
+  'canvas.toolbar.professionalContent.guideBody': 'መድረክን ወይም ትዕይንትን ለመምረጥ እዚህ ጠቅ ያድርጉ እና እንደ AI ትውልድ ፣ የውይይት ለውጦች ፣ ወዘተ ያሉ ይዘቶች እንደ አስቸጋሪነቱ ይደራጃሉ። ከመረጡ በኋላ አዝራሩ የአካዳሚክ ደረጃ መለያውን ይቀበላል።',
   'canvas.toolbar.professionalContent.guideAction': 'ለመምረጥ',
   'canvas.toolbar.professionalContent.guideDismiss': 'ያውቅ ነበር።',
   'canvas.toolbar.professionalContent.level.general.title': 'ሁለንተናዊ',
@@ -354,12 +373,9 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'ተግባራዊ ሁኔታዎች',
   'canvas.toolbar.professionalContent.level.expert.title': 'ኤክስፐርት',
   'canvas.toolbar.professionalContent.level.expert.description': 'በጥልቀት የተጣራ',
-  'canvas.toolbar.professionalContent.notify.preference':
-    'ቀጣይ በአይአይ የመነጨ ይዘት ከ"{level}" የተመልካች የግንዛቤ ደረጃ ጋር የሚጣጣም ይሆናል።',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
-    'ቀጣይ AI-የመነጨ ይዘት በ"ሁለንተናዊ" ዘይቤ ውስጥ ይሆናል፣ ያለ ተጨማሪ የችግር ገደቦች።',
-  'canvas.toolbar.professionalContent.notify.afterGenerated':
-    'የአሁኑ ይዘት "{current}" አስቸጋሪ ነው; ለወደፊቱ፣ እሱን በማመንጨት እርስዎን ለማገዝ "{next}"ን እጫለሁ።',
+  'canvas.toolbar.professionalContent.notify.preference': 'ቀጣይ በአይአይ የመነጨ ይዘት ከ"{level}" የተመልካች የግንዛቤ ደረጃ ጋር የሚጣጣም ይሆናል።',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'ቀጣይ AI-የመነጨ ይዘት በ"ሁለንተናዊ" ዘይቤ ውስጥ ይሆናል፣ ያለ ተጨማሪ የችግር ገደቦች።',
+  'canvas.toolbar.professionalContent.notify.afterGenerated': 'የአሁኑ ይዘት "{current}" አስቸጋሪ ነው; ለወደፊቱ፣ እሱን በማመንጨት እርስዎን ለማገዝ "{next}"ን እጫለሁ።',
   'canvas.toolbar.professionalContent.audienceLine': 'የአሁኑ ታዳሚ፡ {level} (ከታች [ሙያዊ ይዘት])',
   'canvas.toolbar.educationStage': 'የትምህርት ደረጃ',
   'canvas.toolbar.educationStageTooltip': 'በ AI የመነጨ ይዘት ላይ ተጽዕኖ ለማሳደር የትምህርት ደረጃውን ይምረጡ።',
@@ -418,8 +434,7 @@ export default {
   'canvas.toolbar.highlighterChooseColor': 'ማድመቂያ ቀለም',
   'canvas.toolbar.highlighterPaletteAria': 'የማድመቂያ ቀለም ይምረጡ',
   'canvas.toolbar.insertEquation': 'ቀመር አስገባ',
-  'canvas.toolbar.insertEquationTooltip':
-    'በጠቋሚው ላይ የመስመር ውስጥ ቀመር ($...$) አስገባ; አርትዖት ካልሆነ በተመረጠው መስቀለኛ መንገድ ላይ ያያይዙ',
+  'canvas.toolbar.insertEquationTooltip': 'በጠቋሚው ላይ የመስመር ውስጥ ቀመር ($...$) አስገባ; አርትዖት ካልሆነ በተመረጠው መስቀለኛ መንገድ ላይ ያያይዙ',
   'canvas.toolbar.insertEquationSelectNode': 'እባክዎ መጀመሪያ አንጓ ይምረጡ',
   'canvas.toolbar.insertEquationDialogTitle': 'ቀመር አስገባ',
   'canvas.toolbar.insertEquationLoading': 'የእኩልታ አርታዒን በመጫን ላይ...',
@@ -453,7 +468,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'መካከለኛ ነጥብ',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
+  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
   'canvas.toolbar.mathKeyboardEqCircleArea': 'አ=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'አ=1/2ቢ',
@@ -474,7 +489,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'ሳይን ቲዎሪ',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'ኮሳይን(α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'ሳይን(α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': "ሠ ^{'{'}iθ{'}'}",
+  'canvas.toolbar.mathKeyboardEqEuler': 'ሠ ^{\'{\'}iθ{\'}\'}',
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'ድርብ አንግል',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'አርቲሜቲክ ማለፊያ ጊዜ',
@@ -558,8 +573,7 @@ export default {
   'canvas.classroomRemote.topicsReset': 'ነባሪ ወደነበረበት መልስ',
   'canvas.classroomRemote.topicsTitle': 'ቅድመ-ገጽታዎች',
   'canvas.presentation.learningSheetConfirmTitle': 'ወደ ማጣሪያው እየገቡ ነው?',
-  'canvas.presentation.learningSheetConfirmBody':
-    'አሁንም የ knockout ቅንፍ ዲያግራምን እያርትዑ ነው። ወደ ትዕይንቱ መግባት የተቦረቦረ አርትዖትን ያበቃል፣ እና የተቦረቦረው ይዘት እንዳለ ይቆያል። ይቀጥል?',
+  'canvas.presentation.learningSheetConfirmBody': 'አሁንም የ knockout ቅንፍ ዲያግራምን እያርትዑ ነው። ወደ ትዕይንቱ መግባት የተቦረቦረ አርትዖትን ያበቃል፣ እና የተቦረቦረው ይዘት እንዳለ ይቆያል። ይቀጥል?',
   'canvas.presentation.learningSheetConfirmProceed': 'ለማሳየት ይሂዱ',
   'canvas.presentationContextMenu.laserPointer': 'ሌዘር ጠቋሚ',
   'canvas.presentationContextMenu.spotlight': 'ስፖትላይት',
@@ -617,8 +631,7 @@ export default {
   'canvas.subgraphPreview.enterNodeTextFirst': 'እባኮትን ለመስቀለኛ መንገድ መጀመሪያ የሚሰራ የርዕስ ጽሑፍ ያስገቡ',
   'canvas.subgraphPreview.topicNodeNotSupported': 'ንዑስ ግራፎችን ለማመንጨት እባክዎ የቅርንጫፍ አንጓዎችን ይምረጡ',
   'canvas.subgraphPreview.historyLabel': 'የንዑስ ግራፎች ብልህ ትውልድ',
-  'canvas.toolbar.formatBrushActivated':
-    'ቅጡ ተቀድቷል፣ እሱን ለመተግበር የዒላማውን መስቀለኛ መንገድ አንድ ጊዜ ጠቅ ያድርጉ። ያለማቋረጥ እንዲተገበር የቅርጸት ሰዓሊውን ሁለቴ ጠቅ ያድርጉ (Esc ወይም ለመሰረዝ ባዶ ቦታ ላይ ጠቅ ያድርጉ)',
+  'canvas.toolbar.formatBrushActivated': 'ቅጡ ተቀድቷል፣ እሱን ለመተግበር የዒላማውን መስቀለኛ መንገድ አንድ ጊዜ ጠቅ ያድርጉ። ያለማቋረጥ እንዲተገበር የቅርጸት ሰዓሊውን ሁለቴ ጠቅ ያድርጉ (Esc ወይም ለመሰረዝ ባዶ ቦታ ላይ ጠቅ ያድርጉ)',
   'canvas.toolbar.formatBrushApplied': 'ቅርጸት በ{count} አንጓዎች ላይ ተተግብሯል።',
   'canvas.toolbar.formatBrushApplyFailed': 'በተመረጡት አንጓዎች ላይ ቅርጸትን መተግበር አልተቻለም',
   'canvas.toolbar.formatBrushCancelled': 'የቅርጸት ብሩሽ ተሰርዟል።',
@@ -637,8 +650,7 @@ export default {
   'canvas.toolbar.moreAppSnapshot': 'ቅጽበታዊ ገጽ እይታ',
   'canvas.toolbar.moreAppSnapshotDesc': 'የአሁኑን አዶ ስሪት አስቀምጥ (እስከ 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'መተርጎም',
-  'canvas.toolbar.moreAppTranslateLabelDesc':
-    'በሥዕላዊ መግለጫው ውስጥ ያሉትን ሁሉንም የመስቀለኛ መንገዶች እና የግንኙነት መለያዎች አሁን ባለው የበይነገጽ ቋንቋ ለመተርጎም AIን ይጠቀሙ',
+  'canvas.toolbar.moreAppTranslateLabelDesc': 'በሥዕላዊ መግለጫው ውስጥ ያሉትን ሁሉንም የመስቀለኛ መንገዶች እና የግንኙነት መለያዎች አሁን ባለው የበይነገጽ ቋንቋ ለመተርጎም AIን ይጠቀሙ',
   'canvas.toolbar.translateLabelTitle': 'የትርጉም አዶ',
   'canvas.toolbar.translateLabelSource': 'የሚተረጎሙ መለያዎች ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'ዒላማ ቋንቋ',
@@ -650,29 +662,23 @@ export default {
   'canvas.toolbar.translateLabelAndMore': 'የማይታዩ {n} ንጥሎች አሉ...',
   'canvas.toolbar.translateLabelInProgress': 'የመተርጎም አዶ…',
   'canvas.toolbar.translateLabelBannerTitle': 'የትርጓሜ አዶ',
-  'canvas.toolbar.translateLabelFallbackEnInfo':
-    'የአሁኑ የበይነገጽ ቋንቋ እንደ የትርጉም ዒላማ አይደገፍም፣ እና የእንግሊዝኛ ውፅዓት ጥቅም ላይ ይውላል።',
+  'canvas.toolbar.translateLabelFallbackEnInfo': 'የአሁኑ የበይነገጽ ቋንቋ እንደ የትርጉም ዒላማ አይደገፍም፣ እና የእንግሊዝኛ ውፅዓት ጥቅም ላይ ይውላል።',
   'canvas.toolbar.translateLabelFailed': 'ትርጉም አልተሳካም፣ እባክዎ ቆይተው እንደገና ይሞክሩ',
   'canvas.toolbar.translateLabelDone': 'ትርጉም ተጠናቅቋል',
   'canvas.toolbar.moreAppVirtualKeyboard': 'ምናባዊ የቁልፍ ሰሌዳ',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc':
-    'እንግሊዝኛ የማያ ገጽ ላይ ቁልፍ ሰሌዳ; ለቻይንኛ እና ለሌሎች ቋንቋዎች እባክዎ የስርዓት ግቤት ዘዴን ይጠቀሙ',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'እንግሊዝኛ የማያ ገጽ ላይ ቁልፍ ሰሌዳ; ለቻይንኛ እና ለሌሎች ቋንቋዎች እባክዎ የስርዓት ግቤት ዘዴን ይጠቀሙ',
   'canvas.toolbar.virtualKeyboardClose': 'የቁልፍ ሰሌዳ ዝጋ',
-  'canvas.toolbar.virtualKeyboardFocusHint':
-    'መስቀለኛ መንገድ መምረጥ እና በቀጥታ ማስገባት ዋናውን ይዘት ያጸዳል; አርትዖትን ለማስገባት መለያውን ሁለቴ ጠቅ ማድረግ ይችላሉ።',
+  'canvas.toolbar.virtualKeyboardFocusHint': 'መስቀለኛ መንገድ መምረጥ እና በቀጥታ ማስገባት ዋናውን ይዘት ያጸዳል; አርትዖትን ለማስገባት መለያውን ሁለቴ ጠቅ ማድረግ ይችላሉ።',
   'canvas.toolbar.virtualKeyboardIme': 'የስርዓት ግቤት ዘዴ',
-  'canvas.toolbar.virtualKeyboardImeHint':
-    'እባክዎን ለማስገባት አካላዊ ቁልፍ ሰሌዳውን ወይም የስርዓት ቁልፍ ሰሌዳውን ይጠቀሙ። የእጩ መስኮቱ በስርዓት ግቤት ዘዴ ይቀርባል.',
+  'canvas.toolbar.virtualKeyboardImeHint': 'እባክዎን ለማስገባት አካላዊ ቁልፍ ሰሌዳውን ወይም የስርዓት ቁልፍ ሰሌዳውን ይጠቀሙ። የእጩ መስኮቱ በስርዓት ግቤት ዘዴ ይቀርባል.',
   'canvas.toolbar.snapshotSaveFirst': 'እባክዎ መጀመሪያ አዶውን ያስቀምጡ እና ከዚያ ቅጽበተ-ፎቶ ያንሱ',
   'canvas.toolbar.snapshotTaken': 'ቅጽበታዊ እይታ {n} ተቀምጧል',
   'canvas.toolbar.snapshotFailed': 'ቅጽበተ-ፎቶ ማስቀመጥ አልተሳካም፣ እባክዎ እንደገና ይሞክሩ',
-  'canvas.toolbar.snapshotTooLarge':
-    'ቅጽበታዊ ገጽ እይታ በጣም ትልቅ ነው (ከፍተኛው {max} ኪባ)። እባክህ የምስሉን ይዘት አቅልለህ እንደገና ሞክር።',
+  'canvas.toolbar.snapshotTooLarge': 'ቅጽበታዊ ገጽ እይታ በጣም ትልቅ ነው (ከፍተኛው {max} ኪባ)። እባክህ የምስሉን ይዘት አቅልለህ እንደገና ሞክር።',
   'canvas.toolbar.snapshotRateLimited': 'የቅጽበተ-ፎቶ ክዋኔው በጣም ተደጋጋሚ ነው፣ እባክዎ ቆይተው እንደገና ይሞክሩ።',
   'canvas.toolbar.snapshotDiagramNotFound': 'ምንም አዶ አልተገኘም። እባክዎ ገጹን ያድሱ ወይም ከቤተ-መጽሐፍት ይክፈቱ።',
   'canvas.library.diagramNotFound': 'አዶ አልተገኘም፣ ተሰርዞ ሊሆን ይችላል። እባክዎን ሌሎች ካርታዎችን ከጋለሪ ይክፈቱ።',
-  'canvas.library.saveBeforeSwitchFailed':
-    'የአሁኑ ካርታ ከመቀየርዎ በፊት ሊቀመጥ አይችልም፣ እባክዎ እዚህ ይቆዩ እና እንደገና ይሞክሩ።',
+  'canvas.library.saveBeforeSwitchFailed': 'የአሁኑ ካርታ ከመቀየርዎ በፊት ሊቀመጥ አይችልም፣ እባክዎ እዚህ ይቆዩ እና እንደገና ይሞክሩ።',
   'canvas.toolbar.snapshotConflict': 'ቅጽበታዊ ገጽ እይታን ማስቀመጥ አልተቻለም (ግጭት)። እባክህ እንደገና ሞክር።',
   'canvas.toolbar.newAssociation': 'አዲስ ማህበር',
   'canvas.toolbar.newAttribute': 'አዳዲስ ንብረቶች',
@@ -699,12 +705,9 @@ export default {
   'canvas.toolbar.delete': 'ሰርዝ',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'እባክዎ መጀመሪያ ቅርንጫፍ ወይም ንዑስ ኖድ ይምረጡ',
-  'canvas.toolbar.selectCategoryOrLeafDelete':
-    'እባክዎ ምድብ ወይም ንዑስ ንጥል ኖድ ይምረጡ (የርዕስ አንጓዎች ሊሰረዙ አይችሉም)',
-  'canvas.toolbar.selectCauseOrEffectForAdd':
-    'እባክዎ መጀመሪያ መንስኤውን ወይም የውጤቱን አንጓ ይምረጡ (መካከለኛውን ክስተት አይምረጡ) ፣ ከዚያ በተመሳሳይ አምድ ውስጥ ለመጨመር አስገባን ይጫኑ',
-  'canvas.toolbar.selectTreeBranchForChild':
-    'እባኮትን ንዑስ እቃዎችን ለመጨመር ከምድብ ስር ያለ ምድብ ወይም ግቤት ይምረጡ ወይም አዲስ ምድብ ለማከል ርዕስ ይምረጡ',
+  'canvas.toolbar.selectCategoryOrLeafDelete': 'እባክዎ ምድብ ወይም ንዑስ ንጥል ኖድ ይምረጡ (የርዕስ አንጓዎች ሊሰረዙ አይችሉም)',
+  'canvas.toolbar.selectCauseOrEffectForAdd': 'እባክዎ መጀመሪያ መንስኤውን ወይም የውጤቱን አንጓ ይምረጡ (መካከለኛውን ክስተት አይምረጡ) ፣ ከዚያ በተመሳሳይ አምድ ውስጥ ለመጨመር አስገባን ይጫኑ',
+  'canvas.toolbar.selectTreeBranchForChild': 'እባኮትን ንዑስ እቃዎችን ለመጨመር ከምድብ ስር ያለ ምድብ ወይም ግቤት ይምረጡ ወይም አዲስ ምድብ ለማከል ርዕስ ይምረጡ',
   'canvas.toolbar.selectNodesFirst': 'እባክህ መስቀለኛ መንገድን ምረጥ እና ስራ',
   'canvas.toolbar.nodeStyleFollow': 'መስቀለኛ መንገድ ተከተል',
   'canvas.toolbar.nodeStyleFollowHint': 'ሲበራ የመስቀለኛ መንገድ ባር የተመረጠውን መስቀለኛ መንገድ ይከተላል; ሲጠፋ ተደብቋል።',
@@ -712,11 +715,9 @@ export default {
   'canvas.toolbar.selectPartForSubpart': 'እባክዎ መጀመሪያ ንዑስ ክፍል ማከል የሚፈልጉትን መስቀለኛ መንገድ ይምረጡ',
   'canvas.toolbar.selectNodeForNextLevel': 'Please select a node to add the next level to',
   'canvas.toolbar.selectPartThenEnter': 'እባክዎን የተወሰኑ አንጓዎችን ይምረጡ እና ንዑስ ክፍሎችን ለመጨመር አስገባን ይጫኑ',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
-    'እባክዎ ተመሳሳይነት ወይም ልዩነት ኖድ ይምረጡ (የርዕስ አንጓዎች ሊሰረዙ አይችሉም)',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'እባክዎ ተመሳሳይነት ወይም ልዩነት ኖድ ይምረጡ (የርዕስ አንጓዎች ሊሰረዙ አይችሉም)',
   'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'እባክዎ መጀመሪያ ተመሳሳይነት ወይም ልዩነት መስቀለኛ መንገድ ይምረጡ',
-  'canvas.toolbar.selectStepForSubstep':
-    'እባክዎ መጀመሪያ ንዑስ ደረጃዎችን ለመጨመር የሚፈልጉትን የእርምጃ መስቀለኛ መንገድ ይምረጡ',
+  'canvas.toolbar.selectStepForSubstep': 'እባክዎ መጀመሪያ ንዑስ ደረጃዎችን ለመጨመር የሚፈልጉትን የእርምጃ መስቀለኛ መንገድ ይምረጡ',
   'canvas.toolbar.similarityWithIndex': 'ተመሳሳይነቶች {n}',
   'canvas.toolbar.stepAdded': 'ደረጃ ታክሏል።',
   'canvas.toolbar.styleApplied': 'ቅጥ ተተግብሯል።',
@@ -792,8 +793,7 @@ export default {
   'canvas.topBar.snapshotRecallCancelBtn': 'ሰርዝ',
   'canvas.topBar.snapshotRecallHistory': 'ወደነበረበት ከመመለሱ በፊት ቅጽበተ-ፎቶ {n}',
   'canvas.topBar.snapshotRecallFailed': 'ቅጽበተ-ፎቶ መልሶ ማግኘት አልተሳካም፣ እባክዎ እንደገና ይሞክሩ',
-  'canvas.topBar.snapshotRecallNoDiagram':
-    'እባክዎ መጀመሪያ አዶውን ወደ ማዕከለ-ስዕላቱ ያስቀምጡ እና ከዚያ ቅጽበተ-ፎቶውን ይመልሱ።',
+  'canvas.topBar.snapshotRecallNoDiagram': 'እባክዎ መጀመሪያ አዶውን ወደ ማዕከለ-ስዕላቱ ያስቀምጡ እና ከዚያ ቅጽበተ-ፎቶውን ይመልሱ።',
   'canvas.topBar.snapshotRecallNoType': 'የአዶው አይነት ገና ዝግጁ አይደለም፣ እባክዎ ቆይተው እንደገና ይሞክሩ።',
   'canvas.topBar.snapshotDeleted': 'ቅጽበታዊ ገጽ እይታ ተሰርዟል {n}',
   'canvas.topBar.snapshotDeleteFailed': 'ቅጽበተ-ፎቶን መሰረዝ አልተሳካም፣ እባክዎ እንደገና ይሞክሩ',
@@ -851,8 +851,7 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'ቅርንጫፍ',
   'canvas.mindMapSlideOverlay.region': 'የስላይድ ትዕይንት መቆጣጠሪያ',
   'canvas.mindMapSlideOverlay.progress': 'የስላይድ ሂደት፣ ለመዝለል ጠቅ ያድርጉ',
-  'canvas.mindMapSlideOverlay.shortcuts':
-    'ሸራው ላይ ጠቅ ያድርጉ ወይም Space/→ ቀጣይ ገጽ · ← ያለፈው ገጽ · መነሻ/የመጨረሻ መነሻ/የመጨረሻ ገጽ · Esc ከስላይድ ትዕይንት ለመውጣት',
+  'canvas.mindMapSlideOverlay.shortcuts': 'ሸራው ላይ ጠቅ ያድርጉ ወይም Space/→ ቀጣይ ገጽ · ← ያለፈው ገጽ · መነሻ/የመጨረሻ መነሻ/የመጨረሻ ገጽ · Esc ከስላይድ ትዕይንት ለመውጣት',
   'canvas.mindMapSlideOverlay.exit': 'ከስላይድ ትዕይንት ውጣ',
   'canvas.mindMapSlideOverlay.collapse': 'የቁጥጥር አሞሌን ሰብስብ',
   'canvas.mindMapSlideOverlay.expand': 'የመቆጣጠሪያ አሞሌን ዘርጋ',
@@ -865,12 +864,9 @@ export default {
   'canvasPage.collaborationFooterOwner': 'ከ{username} ጋር በመስመር ላይ ትብብር',
   'canvasPage.collaborationFooterOwnerDiagram': '"{diagramTitle}" የመመሳሰል አዶ ለ{username}',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」የመስመር ላይ ትብብር',
-  'canvasPage.collaborationFooterSchool':
-    'በካምፓስ ውስጥ ትብብር በሂደት ላይ ነው - ባልደረቦች ከውይይት ዝርዝር ውስጥ መቀላቀል ይችላሉ።',
-  'canvasPage.collaborationFooterSchoolDiagram':
-    'የግቢው ትብብር "{diagramTitle}" በሂደት ላይ ነው - ባልደረቦች ከውይይት ዝርዝር ውስጥ መቀላቀል ይችላሉ።',
-  'canvasPage.collabRoomIdleEnding':
-    'የአዶ ትብብር ለ {seconds} ሰከንድ ያህል ስራ ከፈታ በኋላ በራስ-ሰር ያበቃል - የአርትዖት አዶዎች ሊዘገዩ ይችላሉ',
+  'canvasPage.collaborationFooterSchool': 'በካምፓስ ውስጥ ትብብር በሂደት ላይ ነው - ባልደረቦች ከውይይት ዝርዝር ውስጥ መቀላቀል ይችላሉ።',
+  'canvasPage.collaborationFooterSchoolDiagram': 'የግቢው ትብብር "{diagramTitle}" በሂደት ላይ ነው - ባልደረቦች ከውይይት ዝርዝር ውስጥ መቀላቀል ይችላሉ።',
+  'canvasPage.collabRoomIdleEnding': 'የአዶ ትብብር ለ {seconds} ሰከንድ ያህል ስራ ከፈታ በኋላ በራስ-ሰር ያበቃል - የአርትዖት አዶዎች ሊዘገዩ ይችላሉ',
   'conceptMap.focus.noResult': 'ምንም ውጤት የለም።',
   'conceptMap.focus.validationRequestFailed': 'የማረጋገጫ ጥያቄ አልተሳካም።',
   'diagram.aiGenerating': 'አይ...',
@@ -901,8 +897,7 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'የመስቀለኛ መንገድ ተግባርን መጨመር በመገንባት ላይ ነው።',
   'diagram.contextMenu.paste': 'ለጥፍ',
   'diagram.contextMenu.warningCreateDiagramFirst': 'እባክዎ መጀመሪያ አዶ ይፍጠሩ',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff':
-    'እባክዎ መጀመሪያ ተመሳሳይነት ወይም ልዩነት መስቀለኛ መንገድ ይምረጡ',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'እባክዎ መጀመሪያ ተመሳሳይነት ወይም ልዩነት መስቀለኛ መንገድ ይምረጡ',
   'diagram.defaultNewConcept': 'አዲስ ጽንሰ-ሐሳብ',
   'diagram.dimension.classificationAz': 'ምደባ መሠረት',
   'diagram.dimension.classificationEn': 'ምደባ መሠረት',
@@ -927,44 +922,31 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'የመሳሪያ አሞሌን ሰብስብ',
   'canvas.mindMapSideToolbar.outline': 'ተዋረዳዊ ንድፍ',
   'canvas.mindMapSideToolbar.waterfall': 'AI የአእምሮ ማጎልበት',
-  'canvas.mindMapWaterfall.panelHint':
-    'የቅርንጫፍ ጥቆማዎችን ለማመንጨት መስቀለኛ መንገድን ይምረጡ እና እነሱን ለማስገባት ወደ ሸራው ይጎትቷቸው።',
-  'canvas.mindMapWaterfall.emptyHint':
-    'እስካሁን ምንም ጥቆማዎች የሉም፣ እባክዎ መጀመሪያ በሸራው ላይ ያለውን መስቀለኛ መንገድ ይምረጡ ወይም እንደገና ለማደስ ጠቅ ያድርጉ።',
-  'canvas.mindMapWaterfall.dragHint':
-    'ብዙ ምረጥን ጠቅ ያድርጉ እና ለማስገባት ወደ ካርታው መስቀለኛ መንገድ ይጎትቱት; እንደ አንደኛ ደረጃ ቅርንጫፍ ለመጨመር ወደ ባዶ ቦታ ይጎትቱት።',
+  'canvas.mindMapWaterfall.panelHint': 'የቅርንጫፍ ጥቆማዎችን ለማመንጨት መስቀለኛ መንገድን ይምረጡ እና እነሱን ለማስገባት ወደ ሸራው ይጎትቷቸው።',
+  'canvas.mindMapWaterfall.emptyHint': 'እስካሁን ምንም ጥቆማዎች የሉም፣ እባክዎ መጀመሪያ በሸራው ላይ ያለውን መስቀለኛ መንገድ ይምረጡ ወይም እንደገና ለማደስ ጠቅ ያድርጉ።',
+  'canvas.mindMapWaterfall.dragHint': 'ብዙ ምረጥን ጠቅ ያድርጉ እና ለማስገባት ወደ ካርታው መስቀለኛ መንገድ ይጎትቱት; እንደ አንደኛ ደረጃ ቅርንጫፍ ለመጨመር ወደ ባዶ ቦታ ይጎትቱት።',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'ከ AI የአእምሮ ማጎልበት አንጓዎችን ይጎትቱ',
-  'canvas.mindMapOneSentence.intro':
-    'ርዕሱን ያስገቡ፣ ወይም እንደ የቅርንጫፎች ብዛት፣ የምደባ ልኬቶች፣ ደረጃዎች፣ ወዘተ ያሉ መዋቅራዊ መስፈርቶችን ይግለጹ።',
-  'canvas.mindMapOneSentence.requirementsPlaceholder':
-    'ለምሳሌ፡ ቤጂንግ የሶስት ቀን ጉብኝት እቅድ፣ አራት ቅርንጫፎች፡ አልባሳት፣ ምግብ፣ ማረፊያ እና መጓጓዣ',
+  'canvas.mindMapOneSentence.intro': 'ርዕሱን ያስገቡ፣ ወይም እንደ የቅርንጫፎች ብዛት፣ የምደባ ልኬቶች፣ ደረጃዎች፣ ወዘተ ያሉ መዋቅራዊ መስፈርቶችን ይግለጹ።',
+  'canvas.mindMapOneSentence.requirementsPlaceholder': 'ለምሳሌ፡ ቤጂንግ የሶስት ቀን ጉብኝት እቅድ፣ አራት ቅርንጫፎች፡ አልባሳት፣ ምግብ፣ ማረፊያ እና መጓጓዣ',
   'canvas.mindMapOneSentence.examplesTitle': 'የሚመከር መነሳሳት።',
   'canvas.mindMapOneSentence.generateButton': 'ማመንጨት ይጀምሩ',
-  'canvas.mindMapOneSentence.example1':
-    'የቤጂንግ የሶስት ቀን የጉዞ እቅድ፣ አራት ቅርንጫፎች፡ አልባሳት፣ ምግብ፣ ማረፊያ እና መጓጓዣ',
-  'canvas.mindMapOneSentence.example2':
-    '"የአዲስ ምርት ጅምር"ን ለመተንተን SWOT ይጠቀሙ፡ ጥንካሬዎች፣ ድክመቶች፣ እድሎች፣ ስጋቶች',
-  'canvas.mindMapOneSentence.example3':
-    'የመጀመሪያ ደረጃ ትምህርት ቤት የሳይንስ ክፍል "የሶስት ግዛት የውሃ ለውጦች", ቀላል ቋንቋ, በእያንዳንዱ ደረጃ ከ 6 ቃላት ያልበለጠ',
+  'canvas.mindMapOneSentence.example1': 'የቤጂንግ የሶስት ቀን የጉዞ እቅድ፣ አራት ቅርንጫፎች፡ አልባሳት፣ ምግብ፣ ማረፊያ እና መጓጓዣ',
+  'canvas.mindMapOneSentence.example2': '"የአዲስ ምርት ጅምር"ን ለመተንተን SWOT ይጠቀሙ፡ ጥንካሬዎች፣ ድክመቶች፣ እድሎች፣ ስጋቶች',
+  'canvas.mindMapOneSentence.example3': 'የመጀመሪያ ደረጃ ትምህርት ቤት የሳይንስ ክፍል "የሶስት ግዛት የውሃ ለውጦች", ቀላል ቋንቋ, በእያንዳንዱ ደረጃ ከ 6 ቃላት ያልበለጠ',
   'canvas.mindMapOneSentence.suggestion.add_node': 'የቻይንኛ ቅርንጫፍ አክል',
   'canvas.mindMapOneSentence.suggestion.update_node': 'የመጠጥ ትንተና ወደ መጠጥ ትንተና ይለውጡ',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': '2.1 ወደ አረንጓዴ ሻይ ይለውጡ',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint':
-    'ቁጥሩን ካነቃቁ በኋላ "2.1 ቀይር ወደ..." "ሁለተኛውን ወደ..." ማለት ትችላለህ.',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'ቁጥሩን ካነቃቁ በኋላ "2.1 ቀይር ወደ..." "ሁለተኛውን ወደ..." ማለት ትችላለህ.',
   'canvas.mindMapOneSentence.suggestion.update_center': 'ጭብጡ ወደ ሻይ ተለውጧል',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'የመጠጥ ትንተና ቅርንጫፍን ሰርዝ',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'የቻይናን ቅርንጫፍ ያጠናቅቁ',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'ካርታውን እንዳጠናቅቅ እርዳኝ።',
-  'canvas.mindMapOneSentence.suggestion.set_content_level':
-    'ሙያዊ ይዘቱን ወደ አጠቃላይ፣ አንደኛ ደረጃ ትምህርት ቤት፣ ጀማሪ ሁለተኛ ደረጃ ትምህርት ቤት፣ ሁለተኛ ደረጃ ትምህርት ቤት፣ ኮሌጅ፣ አዋቂ ወይም ኤክስፐርት ይለውጡ',
+  'canvas.mindMapOneSentence.suggestion.set_content_level': 'ሙያዊ ይዘቱን ወደ አጠቃላይ፣ አንደኛ ደረጃ ትምህርት ቤት፣ ጀማሪ ሁለተኛ ደረጃ ትምህርት ቤት፣ ሁለተኛ ደረጃ ትምህርት ቤት፣ ኮሌጅ፣ አዋቂ ወይም ኤክስፐርት ይለውጡ',
   'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'የባለሙያ ይዘት ወደ {level} ተቀይሯል',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
-    'ሰባተኛው ደረጃ ከታች ከ "ሙያዊ ይዘት" ጋር ይጣጣማል',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
-    'ቁጥሮችን፣ ቻይንኛን፣ ክበቦችን፣ ፊደሎችን ወይም የምዕራፍ ቁጥሮችን አንቃ',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'ሰባተኛው ደረጃ ከታች ከ "ሙያዊ ይዘት" ጋር ይጣጣማል',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'ቁጥሮችን፣ ቻይንኛን፣ ክበቦችን፣ ፊደሎችን ወይም የምዕራፍ ቁጥሮችን አንቃ',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': '{style} ቁጥርን አንቃ',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
-    '"ዲጂታል ቁጥር መስጠትን አንቃ" "የቻይንኛ ቁጥር መስጠትን አንቃ" ማለት ይችላሉ',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': '"ዲጂታል ቁጥር መስጠትን አንቃ" "የቻይንኛ ቁጥር መስጠትን አንቃ" ማለት ይችላሉ',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'ቁጥር',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'ቻይንኛ',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'ክብ',
@@ -974,8 +956,7 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'የተደበቀ ቁጥር',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'ይህንን የቻይና ቅርንጫፍ ያብራሩ',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'ይህንን መስቀለኛ መንገድ ያስተዋውቁ',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
-    '"ቻይናን ይግለጹ" እና "ይህን መስቀለኛ መንገድ አስተዋውቁ" ማለት ይችላሉ; መስቀለኛ መንገድ ከመረጡ በኋላ “ይህን አስተዋውቁ” ማለት ይችላሉ።',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint': '"ቻይናን ይግለጹ" እና "ይህን መስቀለኛ መንገድ አስተዋውቁ" ማለት ይችላሉ; መስቀለኛ መንገድ ከመረጡ በኋላ “ይህን አስተዋውቁ” ማለት ይችላሉ።',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'የመስቀለኛ መንገድ አሠራር መመሪያ',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'የመስቀለኛ መንገድ ሥራ መመሪያን ሰብስብ',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'በስም',
@@ -990,71 +971,47 @@ export default {
   'canvas.mindMapOneSentence.photoInvalidType': 'እባክዎ JPG፣ PNG ወይም WebP ምስል ይምረጡ።',
   'canvas.mindMapOneSentence.photoTooLarge': 'ምስሉ በጣም ትልቅ ነው፣ ከፍተኛው 10 ሜባ ነው።',
   'canvas.mindMapOneSentence.photoUntitledMap': 'የአእምሮ ካርታ',
-  'canvas.mindMapOneSentence.photoHanddrawnReply':
-    'በእጅ የተሳለ የአዕምሮ ካርታ "{topic}" ተገኝቷል። እንደገና ወደ ሸራ የተሰራ፣ የመዋቅር ዝርዝር ወደ ሰነድ ማጠቃለያ ተቀምጧል።',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
-    'በእጅ የተሳለ የአዕምሮ ካርታ "{topic}" ተገኝቷል። በቤተኛ ሸራ ውስጥ እንደገና የተገነባ፣ የመዋቅር ዝርዝር ወደ ሰነድ ማጠቃለያ ተቀምጧል። የጋለሪ ማመሳሰል አልተጠናቀቀም፣ እባክዎ ያስቀምጡ ወይም እንደገና ይሞክሩ።',
-  'canvas.mindMapOneSentence.photoOcrReply':
-    'የሚታወቅ የምስል ጽሑፍ፡-\n{excerpt}\n\nሙሉው ጽሑፍ በሰነዱ ማጠቃለያ ውስጥ ተቀምጧል።',
+  'canvas.mindMapOneSentence.photoHanddrawnReply': 'በእጅ የተሳለ የአዕምሮ ካርታ "{topic}" ተገኝቷል። እንደገና ወደ ሸራ የተሰራ፣ የመዋቅር ዝርዝር ወደ ሰነድ ማጠቃለያ ተቀምጧል።',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'በእጅ የተሳለ የአዕምሮ ካርታ "{topic}" ተገኝቷል። በቤተኛ ሸራ ውስጥ እንደገና የተገነባ፣ የመዋቅር ዝርዝር ወደ ሰነድ ማጠቃለያ ተቀምጧል። የጋለሪ ማመሳሰል አልተጠናቀቀም፣ እባክዎ ያስቀምጡ ወይም እንደገና ይሞክሩ።',
+  'canvas.mindMapOneSentence.photoOcrReply': 'የሚታወቅ የምስል ጽሑፍ፡-\n{excerpt}\n\nሙሉው ጽሑፍ በሰነዱ ማጠቃለያ ውስጥ ተቀምጧል።',
   'canvas.mindMapOneSentence.photoFailed': 'ምስሉ ሊሰራ አይችልም።',
   'canvas.mindMapOneSentence.micDenied': 'ማይክሮፎን አይገኝም፣ እባክዎ የአሳሽ ፈቃዶችን ያረጋግጡ',
   'canvas.mindMapOneSentence.ttsToggle': 'መቀየሪያን ጮክ ብለህ አንብብ',
-  'canvas.mindMapOneSentence.kittyWelcome':
-    'ሰላም፣ የትኛውን የአእምሮ ንድፍ መሳል እንደምትፈልግ ንገረኝ፣ ወይም በኋላ እንድታስተካክለው ልረዳህ።',
+  'canvas.mindMapOneSentence.kittyWelcome': 'ሰላም፣ የትኛውን የአእምሮ ንድፍ መሳል እንደምትፈልግ ንገረኝ፣ ወይም በኋላ እንድታስተካክለው ልረዳህ።',
   'canvas.mindMapOneSentence.switchDiagramType': 'እሺ፣ ወደ {type} በመቀየር ላይ…',
   'canvas.mindMapOneSentence.kittyGenerating': 'እሺ፣ ካርታ በማመንጨት ላይ...',
-  'canvas.mindMapOneSentence.kittyGenerateDone':
-    'ካርታ ተፈጥሯል። ቅርንጫፉን ወይም መስቀለኛ መንገድን ለመቀየር መተየቡን ይቀጥሉ።',
-  'canvas.mindMapOneSentence.kittyGenerateFailed':
-    'ካርታ ማመንጨት አልተሳካም፣ እባክዎ እንደገና ይሞክሩ ወይም መግለጫውን ያስተካክሉ።',
+  'canvas.mindMapOneSentence.kittyGenerateDone': 'ካርታ ተፈጥሯል። ቅርንጫፉን ወይም መስቀለኛ መንገድን ለመቀየር መተየቡን ይቀጥሉ።',
+  'canvas.mindMapOneSentence.kittyGenerateFailed': 'ካርታ ማመንጨት አልተሳካም፣ እባክዎ እንደገና ይሞክሩ ወይም መግለጫውን ያስተካክሉ።',
   'canvas.mindMapOneSentence.kittyEditFailed': 'ማሻሻያውን ማጠናቀቅ አልተቻለም፣ እባክዎ በሌላ ቃል እንደገና ይሞክሩ።',
-  'canvas.mindMapOneSentence.kittyEditStale':
-    'ይህ ማሻሻያ በሸራው ላይ አልተተገበረም (ጊዜው አልፎበታል ወይም ምንም ለውጥ የለም)፣ እባክዎ እንደገና ይሞክሩ።',
+  'canvas.mindMapOneSentence.kittyEditStale': 'ይህ ማሻሻያ በሸራው ላይ አልተተገበረም (ጊዜው አልፎበታል ወይም ምንም ለውጥ የለም)፣ እባክዎ እንደገና ይሞክሩ።',
   'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'ሸራ ይህን ለውጥ ማረጋገጥ አልቻለም እና ካርታው እንዳለ ቆይቷል።',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed':
-    'የአካባቢው ፋይል ተስተካክሏል፣ ግን ማመሳሰል አልተሳካም። እባክዎ ቆይተው እንደገና ይሞክሩ።',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'የአካባቢው ፋይል ተስተካክሏል፣ ግን ማመሳሰል አልተሳካም። እባክዎ ቆይተው እንደገና ይሞክሩ።',
   'canvas.mindMapOneSentence.kittyContextSyncFailed': 'የሸራ ማመሳሰል አልተሳካም፣ እባክዎ ቆይተው እንደገና ይሞክሩ።',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
-    'የሸራ ማመሳሰል አልተሳካም ({detail})፣ እባክዎ ቆይተው እንደገና ይሞክሩ።',
-  'canvas.mindMapOneSentence.kittyEditBusy':
-    'ካርታው እየተፈጠረ ነው፣ እባክዎ ለውጦችን ከማድረግዎ በፊት እስኪጠናቀቅ ድረስ ይጠብቁ።',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued':
-    'የ{models} ውጤቶች አሁንም እየወጡ ናቸው፣ እና ጥያቄዎ ከተጠናቀቀ በኋላ በራስ-ሰር ተፈፃሚ ይሆናል።',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
-    'የሌሎች ሞዴሎች ውጤቶች አሁንም በመፈጠር ላይ ናቸው፣ እና ጥያቄዎ ከተጠናቀቀ በኋላ በራስ-ሰር ይፈጸማል።',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'የሸራ ማመሳሰል አልተሳካም ({detail})፣ እባክዎ ቆይተው እንደገና ይሞክሩ።',
+  'canvas.mindMapOneSentence.kittyEditBusy': 'ካርታው እየተፈጠረ ነው፣ እባክዎ ለውጦችን ከማድረግዎ በፊት እስኪጠናቀቅ ድረስ ይጠብቁ።',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued': 'የ{models} ውጤቶች አሁንም እየወጡ ናቸው፣ እና ጥያቄዎ ከተጠናቀቀ በኋላ በራስ-ሰር ተፈፃሚ ይሆናል።',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'የሌሎች ሞዴሎች ውጤቶች አሁንም በመፈጠር ላይ ናቸው፣ እና ጥያቄዎ ከተጠናቀቀ በኋላ በራስ-ሰር ይፈጸማል።',
   'canvas.mindMapOneSentence.kittyEditBusyResuming': 'ሌሎች ሞዴሎች ተጠናቅቀዋል እና ጥያቄዎን ለማስፈጸም ቀጥለዋል...',
   'canvas.mindMapOneSentence.requestQueued': 'ወረፋ',
   'canvas.mindMapOneSentence.requestFailed': 'አልተጠናቀቀም።',
   'canvas.mindMapOneSentence.kittyEditAccessDenied': 'በአሁኑ ጊዜ ይህን ካርታ ለመቀየር ፈቃድ የለዎትም።',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision':
-    'ካርታው አሁን ተዘምኗል እና ይህ ማሻሻያ ጊዜው አልፎበታል። እባክዎ ማሻሻያዎን እንደገና ይግለጹ።',
-  'canvas.mindMapOneSentence.kittyEditTimeout':
-    'ይህ ማሻሻያ ጊዜው አልፎበታል እና ካርታው ያልተዘመነ ሊሆን ይችላል። እባክህ እንደገና ሞክር።',
-  'canvas.mindMapOneSentence.kittyEditNoOwner':
-    'ሊስተካከል የሚችል ሸራው በአሁኑ ጊዜ ሊገኝ አይችልም። እባክዎ ሸራው መከፈቱን ያረጋግጡ እና እንደገና ይሞክሩ።',
-  'canvas.mindMapOneSentence.kittyEditAddFailed':
-    'ይቅርታ፣ መስቀለኛ መንገድ ሊታከል አልቻለም። እባክዎ ስሙን ያረጋግጡ እና እንደገና ይሞክሩ።',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
-    'ይቅርታ፣ መስቀለኛ መንገድ መቀየር አይቻልም። እባክዎ ስሙን ያረጋግጡ እና እንደገና ይሞክሩ።',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'ካርታው አሁን ተዘምኗል እና ይህ ማሻሻያ ጊዜው አልፎበታል። እባክዎ ማሻሻያዎን እንደገና ይግለጹ።',
+  'canvas.mindMapOneSentence.kittyEditTimeout': 'ይህ ማሻሻያ ጊዜው አልፎበታል እና ካርታው ያልተዘመነ ሊሆን ይችላል። እባክህ እንደገና ሞክር።',
+  'canvas.mindMapOneSentence.kittyEditNoOwner': 'ሊስተካከል የሚችል ሸራው በአሁኑ ጊዜ ሊገኝ አይችልም። እባክዎ ሸራው መከፈቱን ያረጋግጡ እና እንደገና ይሞክሩ።',
+  'canvas.mindMapOneSentence.kittyEditAddFailed': 'ይቅርታ፣ መስቀለኛ መንገድ ሊታከል አልቻለም። እባክዎ ስሙን ያረጋግጡ እና እንደገና ይሞክሩ።',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'ይቅርታ፣ መስቀለኛ መንገድ መቀየር አይቻልም። እባክዎ ስሙን ያረጋግጡ እና እንደገና ይሞክሩ።',
   'canvas.mindMapOneSentence.kittyEditCenterFailed': 'ይቅርታ፣ ርዕሱ ሊዘመን አልቻለም። እባክህ እንደገና ሞክር።',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
-    'ይቅርታ፣ መስቀለኛ መንገድ ሊሰረዝ አልቻለም። እባክዎ ስሙን ያረጋግጡ እና እንደገና ይሞክሩ።',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
-    'ይቅርታ፣ ለዚህ ​​ቅርንጫፍ በራስ ሰር ማጠናቀቅ የለም። እንደገና "ራስ-አጠናቅቅ" ማለት ይችላሉ.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'ይቅርታ፣ መስቀለኛ መንገድ ሊሰረዝ አልቻለም። እባክዎ ስሙን ያረጋግጡ እና እንደገና ይሞክሩ።',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'ይቅርታ፣ ለዚህ ​​ቅርንጫፍ በራስ ሰር ማጠናቀቅ የለም። እንደገና "ራስ-አጠናቅቅ" ማለት ይችላሉ.',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'ይህ ቅርንጫፍ ተጠናቅቋል።',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'እነዚህ ቅርንጫፎች ተጠናቅቀዋል.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
-    'አንዳንድ ቅርንጫፎች ተጠናቅቀዋል, ሌሎች ግን አልተጠናቀቁም. እንደገና "ራስ-አጠናቅቅ" ማለት ይችላሉ.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'አንዳንድ ቅርንጫፎች ተጠናቅቀዋል, ሌሎች ግን አልተጠናቀቁም. እንደገና "ራስ-አጠናቅቅ" ማለት ይችላሉ.',
   'canvas.mindMapOneSentence.kittyWorking': 'እሺ፣ በማስኬድ ላይ...',
-  'canvas.mindMapOneSentence.kittyUnavailable':
-    'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
-  'canvas.mindMapOneSentence.kittyConnectFailed':
-    'በአሁኑ ጊዜ ከሸራ ኪቲ ጋር መገናኘት አልተቻለም። እባክዎ ካርታው በኮምፒዩተር ላይ መከፈቱን ያረጋግጡ እና እንደገና ይሞክሩ።',
+  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
+  'canvas.mindMapOneSentence.kittyConnectFailed': 'በአሁኑ ጊዜ ከሸራ ኪቲ ጋር መገናኘት አልተቻለም። እባክዎ ካርታው በኮምፒዩተር ላይ መከፈቱን ያረጋግጡ እና እንደገና ይሞክሩ።',
   'canvas.mindMapOneSentence.clarifyChoices': 'እባክዎ አንዱን ይምረጡ',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
-    'የሞባይል ስልክ ኪቲ ተገኝቷል እና ከዚህ ምስል ጋር እየተገናኘ ነው። በተንቀሳቃሽ ስልክዎ ላይ ለመናገር ወይም ለመተየብ እባክዎን ተጭነው ይያዙ። በኮምፒዩተር ላይ መተየብ ባለበት ቆሟል።',
-  'canvas.mindMapOneSentence.scopeDivergenceHint':
-    'ኪቲ በሞባይል ስልኳ ላይ ሌላ ካርታ ከፈተች። እባክዎን በስልክዎ ላይ ያመሳስሉት ወይም ካርታውን እዚህ ይክፈቱ።',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'የሞባይል ስልክ ኪቲ ተገኝቷል እና ከዚህ ምስል ጋር እየተገናኘ ነው። በተንቀሳቃሽ ስልክዎ ላይ ለመናገር ወይም ለመተየብ እባክዎን ተጭነው ይያዙ። በኮምፒዩተር ላይ መተየብ ባለበት ቆሟል።',
+  'canvas.mindMapOneSentence.scopeDivergenceHint': 'ኪቲ በሞባይል ስልኳ ላይ ሌላ ካርታ ከፈተች። እባክዎን በስልክዎ ላይ ያመሳስሉት ወይም ካርታውን እዚህ ይክፈቱ።',
   'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'እባክህ ኪቲ ውስጥ በስልክህ አስገባ…',
   'canvas.mindMapNodeExplain.titleFallback': 'የመስቀለኛ ክፍል ማብራሪያ',
   'canvas.mindMapNodeExplain.requestFailed': 'በአሁኑ ጊዜ ማብራራት አልተቻለም፣ እባክዎ ቆይተው እንደገና ይሞክሩ።',
@@ -1074,21 +1031,17 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'የውይይት ታሪክ',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'ፋይል ሰቀላ',
   'canvas.mindMapDocumentSummary.tabPaste': 'የጽሑፍ መለጠፍ',
-  'canvas.mindMapDocumentSummary.pasteHintLite':
-    'በወረቀት፣ ማስታወሻዎች ወይም የስብሰባ ደቂቃዎች ውስጥ ለጥፍ እና አወቃቀሩን እናጣራለን እና የአዕምሮ ካርታ እንፈጥራለን።',
+  'canvas.mindMapDocumentSummary.pasteHintLite': 'በወረቀት፣ ማስታወሻዎች ወይም የስብሰባ ደቂቃዎች ውስጥ ለጥፍ እና አወቃቀሩን እናጣራለን እና የአዕምሮ ካርታ እንፈጥራለን።',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'የውይይት ታሪክ',
   'canvas.mindMapDocumentSummary.intro': 'ዋና ነጥቦችን በማጣራት እና የበለጠ ትክክለኛ የአእምሮ ካርታዎችን ማመንጨት',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'ፋይል ለመስቀል ጠቅ ያድርጉ',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint':
-    'ፒዲኤፍ ፣ ቃል ፣ ፒፒቲ ፣ ኤክሴል ፣ ጽሑፍ ፣ ሥዕሎች ፣ ኦዲዮን ይደግፋል ፤ የተወሰደው Markdown ብቻ ነው የሚቆየው።',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'ፒዲኤፍ ፣ ቃል ፣ ፒፒቲ ፣ ኤክሴል ፣ ጽሑፍ ፣ ሥዕሎች ፣ ኦዲዮን ይደግፋል ፤ የተወሰደው Markdown ብቻ ነው የሚቆየው።',
   'canvas.mindMapDocumentSummary.invalidFileType': 'ይህ የፋይል አይነት አይደገፍም።',
   'canvas.mindMapDocumentSummary.saveContent': 'ይዘትን አስቀምጥ',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'ይያዙ እና ያስቀምጡ',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'የሚጎበኝ የድር ይዘት...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite':
-    'ይፋዊውን የድረ-ገጽ ማገናኛ ይለጥፉ እና ጽሑፉን ጎብኝተን እንደ Markdown ለማስቀመጥ የተቻለንን ሁሉ እንሞክራለን።',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
-    'አገናኙን በቀጥታ መለጠፍ በአገልጋዩ ይጎበኛል፣ እና የመግቢያ ሁኔታዎን መጠቀም አይቻልም። አንዳንድ መግቢያ ወይም ፈቃዶች የሚያስፈልጋቸው ገጾች ሙሉ በሙሉ ላይያዙ ይችላሉ። ለተሟላ የድረ-ገጽ ቅጽበታዊ ገጽ እይታ፣ እባክዎ የChrome ቅጥያውን ይጠቀሙ።',
+  'canvas.mindMapDocumentSummary.webLinkHintLite': 'ይፋዊውን የድረ-ገጽ ማገናኛ ይለጥፉ እና ጽሑፉን ጎብኝተን እንደ Markdown ለማስቀመጥ የተቻለንን ሁሉ እንሞክራለን።',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'አገናኙን በቀጥታ መለጠፍ በአገልጋዩ ይጎበኛል፣ እና የመግቢያ ሁኔታዎን መጠቀም አይቻልም። አንዳንድ መግቢያ ወይም ፈቃዶች የሚያስፈልጋቸው ገጾች ሙሉ በሙሉ ላይያዙ ይችላሉ። ለተሟላ የድረ-ገጽ ቅጽበታዊ ገጽ እይታ፣ እባክዎ የChrome ቅጥያውን ይጠቀሙ።',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'የChrome ቅጥያውን ያውርዱ',
   'canvas.mindMapDocumentSummary.statusExtracting': 'በማውጣት ላይ…',
   'canvas.mindMapDocumentSummary.stageStarting': 'በዝግጅት ላይ…',
@@ -1103,12 +1056,9 @@ export default {
   'canvas.mindMapDocumentSummary.sourceDeleted': 'ምንጩ ተሰርዟል እና እንደገና ሊሰቀል ይችላል።',
   'canvas.mindMapDocumentSummary.extractStarted': 'ይዘትን በማውጣት ላይ...',
   'canvas.mindMapDocumentSummary.extractFailed': 'ከዚህ ፋይል ጽሑፍ ማውጣት አልተቻለም',
-  'canvas.mindMapDocumentSummary.sourceBoundHint':
-    'Markdown ዝግጁ ነው። የአእምሮ ካርታዎች ሊፈጠሩ ይችላሉ, ወይም ምንጩ ተሰርዞ እንደገና ሊሰቀል ይችላል.',
-  'canvas.mindMapDocumentSummary.deleteToRetry':
-    'እባክዎ የድረ-ገጽ ማገናኛን እንደገና ከመስቀልዎ፣ ከመለጠፍዎ ወይም ከመለጠፍዎ በፊት ይህንን ምንጭ ይሰርዙት።',
-  'canvas.mindMapDocumentSummary.chatIntroLite':
-    'የፋይል ንባብ መሳሪያውን ያውርዱ፣ የማጣመሪያውን ኮድ ያስገቡ እና WeChat ወይም DingTalk የውይይት ታሪክን ወደዚህ ገበታ ይላኩ።',
+  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown ዝግጁ ነው። የአእምሮ ካርታዎች ሊፈጠሩ ይችላሉ, ወይም ምንጩ ተሰርዞ እንደገና ሊሰቀል ይችላል.',
+  'canvas.mindMapDocumentSummary.deleteToRetry': 'እባክዎ የድረ-ገጽ ማገናኛን እንደገና ከመስቀልዎ፣ ከመለጠፍዎ ወይም ከመለጠፍዎ በፊት ይህንን ምንጭ ይሰርዙት።',
+  'canvas.mindMapDocumentSummary.chatIntroLite': 'የፋይል ንባብ መሳሪያውን ያውርዱ፣ የማጣመሪያውን ኮድ ያስገቡ እና WeChat ወይም DingTalk የውይይት ታሪክን ወደዚህ ገበታ ይላኩ።',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'የውይይት ታሪክ ደረሰ',
   'canvas.mindMapDocumentSummary.chatDoneLite': 'የውይይት ታሪክ ተቀምጧል እና ጠቅ በማድረግ ሊመነጭ ይችላል።',
   'canvas.mindMapDocumentSummary.corpusStatus': 'የተጠቆሙ {completed}/{total} ምንጮች',
@@ -1122,10 +1072,8 @@ export default {
   'canvas.mindMapDocumentSummary.statusFailed': 'አልተሳካም።',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'የእውቀት ቦታ አልነቃም።',
   'canvas.mindMapDocumentSummary.featureDisabledHint': 'የእውቀት ክፍተት ባህሪ ሲነቃ የሰነድ ማጠቃለያዎች ይገኛሉ።',
-  'canvas.mindMapDocumentSummary.saveDiagramHint':
-    'እባክህ ጥቅሉን ለማያያዝ እና RAG ሰርስሮ ለማውጣት መጀመሪያ ገበታውን አስቀምጠው።',
-  'canvas.mindMapDocumentSummary.chatIntro':
-    'የፋይል ንባብ መሳሪያውን ያውርዱ፣ ከዚህ በታች ያለውን የማጣመሪያ ኮድ ያስገቡ እና WeChat ወይም DingTalk የውይይት መዝገቦችን ወደዚህ ዳታቤዝ ይላኩ።',
+  'canvas.mindMapDocumentSummary.saveDiagramHint': 'እባክህ ጥቅሉን ለማያያዝ እና RAG ሰርስሮ ለማውጣት መጀመሪያ ገበታውን አስቀምጠው።',
+  'canvas.mindMapDocumentSummary.chatIntro': 'የፋይል ንባብ መሳሪያውን ያውርዱ፣ ከዚህ በታች ያለውን የማጣመሪያ ኮድ ያስገቡ እና WeChat ወይም DingTalk የውይይት መዝገቦችን ወደዚህ ዳታቤዝ ይላኩ።',
   'canvas.mindMapDocumentSummary.pairingCode': 'የማጣመሪያ ኮድ',
   'canvas.mindMapDocumentSummary.startPairingCode': 'የማጣመሪያ ኮድ ያግኙ',
   'canvas.mindMapDocumentSummary.pairingExpires': 'በ{minutes} ደቂቃ ውስጥ የሚሰራ',
@@ -1134,17 +1082,14 @@ export default {
   'canvas.mindMapDocumentSummary.chatReceived': 'የውይይት ታሪክ ተቀብሎ ወደ ዳታቤዝ ታክሏል።',
   'canvas.mindMapDocumentSummary.chatIndexing': 'የውይይት ታሪክን በማውጣት ላይ...',
   'canvas.mindMapDocumentSummary.chatDone': 'የውይይት ታሪክ ወደ ዳታቤዝ ታክሏል።',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed':
-    'መስቀል ወይም መረጃ ጠቋሚ ማድረግ አልተሳካም፣ እባክዎ የማጣመሪያውን ኮድ ያድሱ እና እንደገና ይሞክሩ',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'መስቀል ወይም መረጃ ጠቋሚ ማድረግ አልተሳካም፣ እባክዎ የማጣመሪያውን ኮድ ያድሱ እና እንደገና ይሞክሩ',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'የማጣመሪያ ኮድ መፍጠር አልተቻለም',
   'canvas.mindMapDocumentSummary.chatExpired': 'የማጣመሪያው ኮድ ጊዜው አልፎበታል፣ እባክዎ አዲስ ኮድ ለማግኘት ያድሱ',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'የማጣመሪያ ኮድ አድስ',
   'canvas.mindMapDocumentSummary.sessionStartFailed': 'የሰነድ ማጠቃለያ ክፍለ ጊዜ መጀመር አልተቻለም',
   'canvas.mindMapDocumentSummary.imageTooLarge': 'ምስሉ በጣም ትልቅ ነው፣ እባክዎ በ10MB ውስጥ ፋይል ይስቀሉ።',
-  'canvas.mindMapDocumentSummary.generateNoCorpus':
-    'እባክዎ መጀመሪያ ቢያንስ አንድ ምንጭ ያክሉ፣ ከዚያ አመንጭ የሚለውን ጠቅ ያድርጉ',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
-    'እባክዎ መጀመሪያ የድሩን ይዘት ይስቀሉ፣ ይለጥፉ ወይም ይጎበኟቸው፣ ከዚያ ፍጠርን ጠቅ ያድርጉ',
+  'canvas.mindMapDocumentSummary.generateNoCorpus': 'እባክዎ መጀመሪያ ቢያንስ አንድ ምንጭ ያክሉ፣ ከዚያ አመንጭ የሚለውን ጠቅ ያድርጉ',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'እባክዎ መጀመሪያ የድሩን ይዘት ይስቀሉ፣ ይለጥፉ ወይም ይጎበኟቸው፣ ከዚያ ፍጠርን ጠቅ ያድርጉ',
   'canvas.mindMapDocumentSummary.collabDisabled': 'በቀጥታ ትብብር ጊዜ አይገኝም',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'ምንጩ ወደ ዳታቤዝ ታክሏል።',
   'canvas.mindMapDocumentSummary.ingestSuccessLite': 'ይዘቱ ተቀምጧል፣ የአእምሮ ካርታ ለመፍጠር ጠቅ ማድረግ ይችላሉ።',
@@ -1153,17 +1098,13 @@ export default {
   'canvas.mindMapDocumentSummary.uploadDocHint': 'Word ወይም PDF ሰነዶችን ለመስቀል ጠቅ ያድርጉ',
   'canvas.mindMapDocumentSummary.uploadDocSubhint': 'የሰነዱን ይዘት በራስ ሰር እንመረምራለን እና አወቃቀሩን እናጣራለን።',
   'canvas.mindMapDocumentSummary.pasteLabel': 'ወይም ማንኛውንም ረጅም የጽሑፍ ማስታወሻ በቀጥታ ይለጥፉ፡-',
-  'canvas.mindMapDocumentSummary.pastePlaceholder':
-    'የፅሁፍ ቁርጥራጮችን፣ የንባብ ማጠቃለያዎችን፣ የስራ የውይይት ደቂቃዎችን፣ መስፈርቶችን ሰነዶችን ወዘተ እዚህ በነፃ መለጠፍ ይችላሉ። በንብርብር እናስተካክልላችኋለን!',
+  'canvas.mindMapDocumentSummary.pastePlaceholder': 'የፅሁፍ ቁርጥራጮችን፣ የንባብ ማጠቃለያዎችን፣ የስራ የውይይት ደቂቃዎችን፣ መስፈርቶችን ሰነዶችን ወዘተ እዚህ በነፃ መለጠፍ ይችላሉ። በንብርብር እናስተካክልላችኋለን!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'ስዕሎችን ይስቀሉ፡',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'JPG፣ PNG ምስሎችን ለመስቀል ጠቅ ያድርጉ',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint':
-    'በእጅ የተሳሉ የአዕምሮ ካርታዎች በቀጥታ ወደ ሸራው እንደገና ይገነባሉ; ተራ ስዕሎች ጽሑፍ ያወጣሉ።',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
-    'በእጅ የተሳሉ የአዕምሮ ካርታዎች ተለይተው ወደ ሸራ እንደገና ተገንብተዋል።',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'በእጅ የተሳሉ የአዕምሮ ካርታዎች በቀጥታ ወደ ሸራው እንደገና ይገነባሉ; ተራ ስዕሎች ጽሑፍ ያወጣሉ።',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'በእጅ የተሳሉ የአዕምሮ ካርታዎች ተለይተው ወደ ሸራ እንደገና ተገንብተዋል።',
   'canvas.mindMapDocumentSummary.visionProgressDetecting': 'በእጅ የተሳሉ የአዕምሮ ካርታዎችን በማወቅ ላይ...',
-  'canvas.mindMapDocumentSummary.imageOcrHint':
-    'እንደ ማስታወሻ ቅጽበታዊ ገጽ እይታዎች፣ የነጭ ሰሌዳ ፎቶዎች እና የተቃኙ ሰነዶች ያሉ ጽሑፍ የያዙ ምስሎችን ይደግፋል።',
+  'canvas.mindMapDocumentSummary.imageOcrHint': 'እንደ ማስታወሻ ቅጽበታዊ ገጽ እይታዎች፣ የነጭ ሰሌዳ ፎቶዎች እና የተቃኙ ሰነዶች ያሉ ጽሑፍ የያዙ ምስሎችን ይደግፋል።',
   'canvas.mindMapDocumentSummary.removeImage': 'ምስል አስወግድ',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'የድር አገናኝ፡',
   'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'ወደ መጣጥፍ፣ ብሎግ ወይም የዜና ገጽ የሚወስድ አገናኝ ለጥፍ',
@@ -1177,33 +1118,25 @@ export default {
   'canvas.mindMapDocumentSummary.invalidDocType': 'የ Word (.docx) እና ፒዲኤፍ ፋይሎችን ብቻ ነው የሚደግፈው',
   'canvas.mindMapDocumentSummary.invalidImageType': 'JPG እና PNG ምስሎችን ብቻ ነው የሚደግፈው',
   'canvas.mindMapDocumentSummary.docTooLarge': 'ሰነዱ በጣም ትልቅ ነው፣ እባክዎ በ20MB ውስጥ ፋይል ይስቀሉ።',
-  'canvas.mindMapDocumentSummary.pasteTooLong':
-    'የተለጠፈው ጽሑፍ የሞዴል ግቤት ገደቡን (900,000 ቁምፊዎችን የሚጠጋ) ይበልጣል፣ እባክዎ ያሳጥሩት እና እንደገና ይሞክሩ።',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel':
-    'የወጣው ጽሑፍ የሞዴል ግቤት ገደቡን አልፏል (ወደ 900,000 ቁምፊዎች / qwen3.6-flash 991K tokens)፣ እባክዎን አጠር ያለ ሰነድ ይጠቀሙ።',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel':
-    'ከዚህ ፋይል የወጣው ጽሑፍ በጣም ረጅም ነው እና ወደ ሞዴሉ መላክ አይቻልም። እባክህ አጠር ያለ ሰነድ ስቀል (በ900,000 ቁምፊዎች አካባቢ የወጣ ጽሑፍ)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared':
-    'የተቀመጠው ማውጣት ጠፍቶ ነበር ወይም ከማከማቻ ጋር አልተመሳሰለም እና በራስ ሰር ተጠርጓል። እባክዎ ሰነዱን እንደገና ይስቀሉ ወይም ይለጥፉ።',
-  'canvas.mindMapDocumentSummary.contentFiltered':
-    'ይዘቱ የደህንነት ግምገማን አላለፈም። እባክዎ ጽሑፉን ያሻሽሉ እና እንደገና ይሞክሩ።',
+  'canvas.mindMapDocumentSummary.pasteTooLong': 'የተለጠፈው ጽሑፍ የሞዴል ግቤት ገደቡን (900,000 ቁምፊዎችን የሚጠጋ) ይበልጣል፣ እባክዎ ያሳጥሩት እና እንደገና ይሞክሩ።',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'የወጣው ጽሑፍ የሞዴል ግቤት ገደቡን አልፏል (ወደ 900,000 ቁምፊዎች / qwen3.6-flash 991K tokens)፣ እባክዎን አጠር ያለ ሰነድ ይጠቀሙ።',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'ከዚህ ፋይል የወጣው ጽሑፍ በጣም ረጅም ነው እና ወደ ሞዴሉ መላክ አይቻልም። እባክህ አጠር ያለ ሰነድ ስቀል (በ900,000 ቁምፊዎች አካባቢ የወጣ ጽሑፍ)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared': 'የተቀመጠው ማውጣት ጠፍቶ ነበር ወይም ከማከማቻ ጋር አልተመሳሰለም እና በራስ ሰር ተጠርጓል። እባክዎ ሰነዱን እንደገና ይስቀሉ ወይም ይለጥፉ።',
+  'canvas.mindMapDocumentSummary.contentFiltered': 'ይዘቱ የደህንነት ግምገማን አላለፈም። እባክዎ ጽሑፉን ያሻሽሉ እና እንደገና ይሞክሩ።',
   'canvas.mindMapSideToolbar.learningSheet': 'የተቦረቦረ ቅንፍ ንድፍ',
   'canvas.mobile.learningSheet': 'የጥናት ወረቀት',
-  'canvas.mobile.learningSheetCustomDesc':
-    'ክፍተቱን ለማውጣት መስቀለኛ መንገዱን ጠቅ ያድርጉ እና እሱን ለመመለስ እንደገና ጠቅ ያድርጉት።',
+  'canvas.mobile.learningSheetCustomDesc': 'ክፍተቱን ለማውጣት መስቀለኛ መንገዱን ጠቅ ያድርጉ እና እሱን ለመመለስ እንደገና ጠቅ ያድርጉት።',
   'canvas.mindMapSideToolbar.oneSentence': 'የውይይት ለውጥ',
   'canvas.mindMapSideToolbar.mindClassroom': 'የማሰብ ንግግር አዳራሽ',
   'canvas.mindClassroom.title': 'የማሰብ ንግግር አዳራሽ',
-  'canvas.mindClassroom.intro':
-    'በካርታው ዙሪያ ያብራሩ፡ የሸራ የድምጽ ጉብኝት ወይም ባለ ሁለት አምድ ስላይድ ማብራሪያ መምረጥ ይችላሉ።',
+  'canvas.mindClassroom.intro': 'በካርታው ዙሪያ ያብራሩ፡ የሸራ የድምጽ ጉብኝት ወይም ባለ ሁለት አምድ ስላይድ ማብራሪያ መምረጥ ይችላሉ።',
   'canvas.mindClassroom.lead': 'የ AI መምህሩ በዚህ የአዕምሮ ካርታ ዙሪያ ያናግርዎት',
   'canvas.mindClassroom.mascotBubble': 'የአስተሳሰብ ትምህርት አዳራሽ እዚህ አለ!',
   'canvas.mindClassroom.mascotDismiss': 'ወደ ታች መጠቅለል',
   'canvas.mindClassroom.audienceLine': 'የአሁኑ ታዳሚ፡ {level} (ከታች [ሙያዊ ይዘት])',
   'canvas.mindClassroom.start': 'ማብራራት ጀምር',
   'canvas.mindClassroom.startComingSoon': 'Coming soon — stay tuned',
-  'canvas.mindClassroom.startPreview':
-    'የተመረጠው "{mastery}" · "{presentation}" · "{tone}" · ታዳሚ "{audience}"። ከገቡ በኋላ፣የትምህርት ማስታወሻዎችን/የማስተማር ዕቅዶችን ለማመንጨት ወረፋ ያዙ። ጎብኚዎች የአካባቢ አብነቶችን ይጠቀማሉ.',
+  'canvas.mindClassroom.startPreview': 'የተመረጠው "{mastery}" · "{presentation}" · "{tone}" · ታዳሚ "{audience}"። ከገቡ በኋላ፣የትምህርት ማስታወሻዎችን/የማስተማር ዕቅዶችን ለማመንጨት ወረፋ ያዙ። ጎብኚዎች የአካባቢ አብነቶችን ይጠቀማሉ.',
   'canvas.mindClassroom.queue.queued': 'አስቀድመው የማጠናከሪያ ወረፋውን ተቀላቅለዋል…',
   'canvas.mindClassroom.queue.planning': 'የንግግር ማስታወሻዎችን/የማስተማር ዕቅዶችን በማመንጨት ላይ...',
   'canvas.mindClassroom.queue.transcriptBranch': 'ለቅርንጫፍ {name} የትምህርት ዕቅዶችን መጻፍ',
@@ -1217,8 +1150,7 @@ export default {
   'canvas.mindClassroom.queue.cancel': 'ወረፋ ሰርዝ',
   'canvas.mindClassroom.queue.restart': 'የትምህርት ዕቅዶችን እንደገና ይፃፉ',
   'canvas.mindClassroom.queue.restartHint': 'የንግግር ማስታወሻዎችን/የትምህርት ዕቅዶችን ከአሁኑ ምርጫዎች ጋር ያድሱ',
-  'canvas.mindClassroom.queue.guestHint':
-    'ጎብኚዎች ለማብራራት የአካባቢ አብነቶችን ይጠቀማሉ; ከገቡ በኋላ ሞተሩ የንግግር ማስታወሻዎችን / የማስተማር እቅዶችን ያመነጫል.',
+  'canvas.mindClassroom.queue.guestHint': 'ጎብኚዎች ለማብራራት የአካባቢ አብነቶችን ይጠቀማሉ; ከገቡ በኋላ ሞተሩ የንግግር ማስታወሻዎችን / የማስተማር እቅዶችን ያመነጫል.',
   'canvas.mindClassroom.queue.loginRequired': 'እባክዎ ማብራሪያውን ከመጀመርዎ በፊት መጀመሪያ ይግቡ።',
   'canvas.mindClassroom.queue.preparing': 'ለማስረዳት በመዘጋጀት ላይ...',
   'canvas.mindClassroom.settings.masteryTitle': 'ከዚህ ሥዕል ጋር ምን ያህል እንደማውቅ',
@@ -1227,20 +1159,15 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'የትምህርት ዝግጅት እና ዝግጅት',
   'canvas.mindClassroom.settings.presentationTitle': 'ማብራሪያው እንዴት እንዲቀርብ እፈልጋለሁ',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'የሸራ ድምጽ ጉብኝት',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
-    'በካርታው ሸራ ላይ ባለው የድምጽ ማብራሪያ ላይ አተኩር፣ ዋናውን ቅርንጫፍ ወይም መስቀለኛ መንገድ በኖድ ይምረጡ።',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'በካርታው ሸራ ላይ ባለው የድምጽ ማብራሪያ ላይ አተኩር፣ ዋናውን ቅርንጫፍ ወይም መስቀለኛ መንገድ በኖድ ይምረጡ።',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'የስላይድ ማብራሪያ',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
-    'AI ስላይዶችን ያመነጫል፣ ለማነፃፀር በግራ በኩል ባለው ካርታ እና በቀኝ በኩል የገጽ መዞር ማብራሪያ አለው።',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
-    'በመገንባት ላይ፣ በቅርቡ መስመር ላይ ይሆናል።',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'AI ስላይዶችን ያመነጫል፣ ለማነፃፀር በግራ በኩል ባለው ካርታ እና በቀኝ በኩል የገጽ መዞር ማብራሪያ አለው።',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'በመገንባት ላይ፣ በቅርቡ መስመር ላይ ይሆናል።',
   'canvas.mindClassroom.settings.tourScopeTitle': 'የጉብኝት ግራኑላርነት',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'በማስተር ቅርንጫፍ',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
-    'የአንደኛ ደረጃ ቅርንጫፎች ደረጃ በደረጃ ይማራሉ እና ዜማው የበለጠ የተረጋጋ ነው።',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'የአንደኛ ደረጃ ቅርንጫፎች ደረጃ በደረጃ ይማራሉ እና ዜማው የበለጠ የተረጋጋ ነው።',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'መስቀለኛ መንገድ በመስቀለኛ መንገድ',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc':
-    'ለጥልቅ ንባብ ተስማሚ ወደ እያንዳንዱ መስቀለኛ መንገድ ይሂዱ።',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'ለጥልቅ ንባብ ተስማሚ ወደ እያንዳንዱ መስቀለኛ መንገድ ይሂዱ።',
   'canvas.mindClassroom.settings.slideStyleTitle': 'የተንሸራታች ትዕይንት ዘይቤ',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'ሁለንተናዊ ስላይዶች',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'ጥቁር ሰሌዳ ሪፖርት',
@@ -1271,48 +1198,28 @@ export default {
   'canvas.mindClassroom.lecture.unmute': 'ጮክ ብለህ ማንበብ ጀምር',
   'canvas.mindClassroom.lecture.script.noBranches': 'አንዳንድ ነጥቦች',
   'canvas.mindClassroom.lecture.script.leafNode': 'በዚህ ቅርንጫፍ ላይ እስካሁን ምንም ተጨማሪ ዝርዝሮች የሉም።',
-  'canvas.mindClassroom.lecture.script.overview.classroom':
-    'ሰላም, የክፍል ጓደኞች. ዛሬ በ"{topic}" ዙሪያ እየተማርን ከ"{audience}" ታዳሚ ጋር እየተጋፈጥን እና በ"{mastery}" ፍጥነት እየተገለጥን እንገኛለን። ሙሉው ምስል በዋናነት የሚከተሉትን ያካትታል፡_ {branches}። በመጀመሪያ አጠቃላይ ስዕሉን ይመልከቱ እና ከዚያ በክፍል ያስተካክሉት።',
-  'canvas.mindClassroom.lecture.script.overview.story':
-    'መጀመሪያ "{topic}" እንደ ታሪክ ርዕስ አስብ። ከ"{audience}" ጋር ስንጋፈጥ ከጠቅላላው ምስል ወደ ዝርዝር ሁኔታ እንሄዳለን፡ በታሪኩ ውስጥ እነዚህ ምዕራፎች አሉ -{branches}።',
-  'canvas.mindClassroom.lecture.script.overview.dialogue':
-    'አስቀድመን "{topic}"ን አብረን እንይ። እርስዎ "{audience}" ከሆናችሁ በመጀመሪያ ምን ክፍሎችን ያስተውላሉ? ስዕሉ በሙሉ የሚከተሉትን ያጠቃልላል፡ {branches}። ጥያቄ እየጠየቅን መልስ እየሰጠን ወረድን።',
-  'canvas.mindClassroom.lecture.script.overview.socratic':
-    'መደምደሚያውን ገና ለማስታወስ አይቸኩሉ. ከ"{topic}" ጋር ፊት ለፊት የተጋፈጡበት ምክንያት ለምን ምስል መስራት ጠቃሚ ነው ብለው ያስባሉ? የ"{mastery}"ን ጥልቀት እንከተላለን እና ከእነዚህ ቅርንጫፎች እንጠይቃለን፡{branches}።',
-  'canvas.mindClassroom.lecture.script.overview.fast':
-    '"{topic}" ({audience}) ላይ በፍጥነት ይመልከቱ። ግንድ: {branches}. በመቀጠል ነጥቡን አንድ በአንድ ይድረሱ.',
-  'canvas.mindClassroom.lecture.script.overview.close_read':
-    'የተጠናከረ የንባብ መክፈቻ፡ ጭብጡ "{topic}" ነው። እባክዎ መጀመሪያ አጠቃላይ መዋቅሩን ይረዱ - {branches} - ከዚያም በእያንዳንዱ ቅርንጫፍ ውስጥ በጥንቃቄ ያንብቡት። የታዳሚ ቅንብር፡ {audience}',
-  'canvas.mindClassroom.lecture.script.overview.examples':
-    'በምሳሌ ጀምር። ጭብጥ "{topic}" በህይወት ወይም በክፍል ውስጥ እንደ ትዕይንት ሊታሰብ ይችላል; የምስሉ ቅርንጫፎች ልክ እንደ የተለያዩ ትዕይንቶች ናቸው፡{branches}። ታዳሚ፡ {audience}',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline':
-    'የሙከራ ነጥቦች አጠቃላይ እይታ፡ "{topic}". በመግለጫው መሰረት ዋና ዋና ነጥቦቹን ይመዝግቡ——{branches}። ችግሩ ከ "{audience}" ጋር የተስተካከለ ነው እና ዜማው "{mastery}" ነው።',
-  'canvas.mindClassroom.lecture.script.branch.classroom':
-    'ቅርንጫፍ {index}/{total}፡ "{title}" ይመልከቱ። እንዲሁም ከሱ ስር፡ {children}። የዚህን ክፍል ሚና በጥቅሉ ለመረዳት እባክዎ የካርታውን አቀማመጥ ይመልከቱ።',
-  'canvas.mindClassroom.lecture.script.branch.story':
-    'ታሪኩ ምዕራፍ {index} "{title}" ደርሷል። በዚህ ምዕራፍ ውስጥ ታይቷል፡ {children}። የስዕሉን አጠቃላይ ገጽታ እንዴት እንደሚያራምዱ አስቡ.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue':
-    'ይህን ልጠይቅህ፡ "{title}" ስትጠቅስ ምን ታስባለህ? ስዕሉ የሚሰጠው፡ {children} ነው። እናወዳድር ({index}/{total})።',
-  'canvas.mindClassroom.lecture.script.branch.socratic':
-    'የመከታተያ ጥያቄ፡ ለምን "{title}" የተለየ ቅርንጫፍ መሆን አስፈለገው? ከንዑስ ነጥብ "{children}" ጋር ያለው ግንኙነት ምንድን ነው? እባኮትን መጀመሪያ እራስዎ ይመልሱት እና ከዚያ ካርታውን ይመልከቱ ({index}/{total})።',
+  'canvas.mindClassroom.lecture.script.overview.classroom': 'ሰላም, የክፍል ጓደኞች. ዛሬ በ"{topic}" ዙሪያ እየተማርን ከ"{audience}" ታዳሚ ጋር እየተጋፈጥን እና በ"{mastery}" ፍጥነት እየተገለጥን እንገኛለን። ሙሉው ምስል በዋናነት የሚከተሉትን ያካትታል፡_ {branches}። በመጀመሪያ አጠቃላይ ስዕሉን ይመልከቱ እና ከዚያ በክፍል ያስተካክሉት።',
+  'canvas.mindClassroom.lecture.script.overview.story': 'መጀመሪያ "{topic}" እንደ ታሪክ ርዕስ አስብ። ከ"{audience}" ጋር ስንጋፈጥ ከጠቅላላው ምስል ወደ ዝርዝር ሁኔታ እንሄዳለን፡ በታሪኩ ውስጥ እነዚህ ምዕራፎች አሉ -{branches}።',
+  'canvas.mindClassroom.lecture.script.overview.dialogue': 'አስቀድመን "{topic}"ን አብረን እንይ። እርስዎ "{audience}" ከሆናችሁ በመጀመሪያ ምን ክፍሎችን ያስተውላሉ? ስዕሉ በሙሉ የሚከተሉትን ያጠቃልላል፡ {branches}። ጥያቄ እየጠየቅን መልስ እየሰጠን ወረድን።',
+  'canvas.mindClassroom.lecture.script.overview.socratic': 'መደምደሚያውን ገና ለማስታወስ አይቸኩሉ. ከ"{topic}" ጋር ፊት ለፊት የተጋፈጡበት ምክንያት ለምን ምስል መስራት ጠቃሚ ነው ብለው ያስባሉ? የ"{mastery}"ን ጥልቀት እንከተላለን እና ከእነዚህ ቅርንጫፎች እንጠይቃለን፡{branches}።',
+  'canvas.mindClassroom.lecture.script.overview.fast': '"{topic}" ({audience}) ላይ በፍጥነት ይመልከቱ። ግንድ: {branches}. በመቀጠል ነጥቡን አንድ በአንድ ይድረሱ.',
+  'canvas.mindClassroom.lecture.script.overview.close_read': 'የተጠናከረ የንባብ መክፈቻ፡ ጭብጡ "{topic}" ነው። እባክዎ መጀመሪያ አጠቃላይ መዋቅሩን ይረዱ - {branches} - ከዚያም በእያንዳንዱ ቅርንጫፍ ውስጥ በጥንቃቄ ያንብቡት። የታዳሚ ቅንብር፡ {audience}',
+  'canvas.mindClassroom.lecture.script.overview.examples': 'በምሳሌ ጀምር። ጭብጥ "{topic}" በህይወት ወይም በክፍል ውስጥ እንደ ትዕይንት ሊታሰብ ይችላል; የምስሉ ቅርንጫፎች ልክ እንደ የተለያዩ ትዕይንቶች ናቸው፡{branches}። ታዳሚ፡ {audience}',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'የሙከራ ነጥቦች አጠቃላይ እይታ፡ "{topic}". በመግለጫው መሰረት ዋና ዋና ነጥቦቹን ይመዝግቡ——{branches}። ችግሩ ከ "{audience}" ጋር የተስተካከለ ነው እና ዜማው "{mastery}" ነው።',
+  'canvas.mindClassroom.lecture.script.branch.classroom': 'ቅርንጫፍ {index}/{total}፡ "{title}" ይመልከቱ። እንዲሁም ከሱ ስር፡ {children}። የዚህን ክፍል ሚና በጥቅሉ ለመረዳት እባክዎ የካርታውን አቀማመጥ ይመልከቱ።',
+  'canvas.mindClassroom.lecture.script.branch.story': 'ታሪኩ ምዕራፍ {index} "{title}" ደርሷል። በዚህ ምዕራፍ ውስጥ ታይቷል፡ {children}። የስዕሉን አጠቃላይ ገጽታ እንዴት እንደሚያራምዱ አስቡ.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue': 'ይህን ልጠይቅህ፡ "{title}" ስትጠቅስ ምን ታስባለህ? ስዕሉ የሚሰጠው፡ {children} ነው። እናወዳድር ({index}/{total})።',
+  'canvas.mindClassroom.lecture.script.branch.socratic': 'የመከታተያ ጥያቄ፡ ለምን "{title}" የተለየ ቅርንጫፍ መሆን አስፈለገው? ከንዑስ ነጥብ "{children}" ጋር ያለው ግንኙነት ምንድን ነው? እባኮትን መጀመሪያ እራስዎ ይመልሱት እና ከዚያ ካርታውን ይመልከቱ ({index}/{total})።',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read':
-    '"{title}"ን በጥሞና አንብብ። እባክዎን የበታች መረጃውን አንድ በአንድ ያንብቡ፡ {children}። ይህ ቅርንጫፍ በአንቀጽ {index}/{total} ላይ አለ። ለቃላት አወጣጥ እና ደረጃ ትኩረት ይስጡ.',
-  'canvas.mindClassroom.lecture.script.branch.examples':
-    '"{title}"ን ለመረዳት የሚረዳ ምሳሌ ስጥ፡ በውስጡ {children} ያለበት የተለየ ትዕይንት አድርገህ ልታስበው ትችላለህ። እኛ ቅርንጫፍ {index}/{total} ላይ ነን።',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline':
-    'የፈተና ነጥብ {index}/{total}፡ "{title}"። የበታች ነጥቦች፡ {children} በሚገመገሙበት ጊዜ መጀመሪያ ርዕሱን በማስታወስ ከዚያም ዝርዝሮቹን ይሙሉ።',
-  'canvas.mindClassroom.lecture.script.closing.first_look':
-    'አጠቃላይ ግምገማ፡ የ«{topic}»ን አጽም ማወቅ ችለናል። ሙሉውን ምስል እንደገና እንዲቃኙ ይመከራል, አሁንም ለእርስዎ የማይታወቁ ሁለት ወይም ሶስት ነጥቦችን ምልክት ያድርጉ እና በሚቀጥለው ጊዜ ከዚያ ይጀምሩ.',
-  'canvas.mindClassroom.lecture.script.closing.review':
-    'የክለሳ መደምደሚያ፡- "{topic}" የሚለውን መጽሐፍ በመዝጋት ዋና ዋና ነጥቦቹን እንደገና መናገር ትችላለህ? አንድ ክፍል ከተጣበቀ, ወደ ካርታው ክፍል ይመለሱ እና እንደገና ይሂዱ.',
-  'canvas.mindClassroom.lecture.script.closing.teach':
-    'የትምህርቱ ዝግጅት እና መዝጋት: "{topic}" ወደ "{audience}" በሚያስተምሩበት ጊዜ የካርታውን ቅደም ተከተል መከተል ይችላሉ-መክፈቻ - መስፋፋት - መዝጋት. እንዲሁም የተወሰነ ቅርንጫፍ ወደ ክፍል ጥያቄዎች መከፋፈል ይችላሉ።',
-  'canvas.mindMapSideToolbar.oneSentenceIntro':
-    'ርዕሱን ወይም የማሻሻያ መስፈርቶችን ለመግለጽ አንድ ዓረፍተ ነገር ተጠቀም እና ካርታውን በብልህነት አምጣ እና አስተካክል።',
+  'canvas.mindClassroom.lecture.script.branch.close_read': '"{title}"ን በጥሞና አንብብ። እባክዎን የበታች መረጃውን አንድ በአንድ ያንብቡ፡ {children}። ይህ ቅርንጫፍ በአንቀጽ {index}/{total} ላይ አለ። ለቃላት አወጣጥ እና ደረጃ ትኩረት ይስጡ.',
+  'canvas.mindClassroom.lecture.script.branch.examples': '"{title}"ን ለመረዳት የሚረዳ ምሳሌ ስጥ፡ በውስጡ {children} ያለበት የተለየ ትዕይንት አድርገህ ልታስበው ትችላለህ። እኛ ቅርንጫፍ {index}/{total} ላይ ነን።',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'የፈተና ነጥብ {index}/{total}፡ "{title}"። የበታች ነጥቦች፡ {children} በሚገመገሙበት ጊዜ መጀመሪያ ርዕሱን በማስታወስ ከዚያም ዝርዝሮቹን ይሙሉ።',
+  'canvas.mindClassroom.lecture.script.closing.first_look': 'አጠቃላይ ግምገማ፡ የ«{topic}»ን አጽም ማወቅ ችለናል። ሙሉውን ምስል እንደገና እንዲቃኙ ይመከራል, አሁንም ለእርስዎ የማይታወቁ ሁለት ወይም ሶስት ነጥቦችን ምልክት ያድርጉ እና በሚቀጥለው ጊዜ ከዚያ ይጀምሩ.',
+  'canvas.mindClassroom.lecture.script.closing.review': 'የክለሳ መደምደሚያ፡- "{topic}" የሚለውን መጽሐፍ በመዝጋት ዋና ዋና ነጥቦቹን እንደገና መናገር ትችላለህ? አንድ ክፍል ከተጣበቀ, ወደ ካርታው ክፍል ይመለሱ እና እንደገና ይሂዱ.',
+  'canvas.mindClassroom.lecture.script.closing.teach': 'የትምህርቱ ዝግጅት እና መዝጋት: "{topic}" ወደ "{audience}" በሚያስተምሩበት ጊዜ የካርታውን ቅደም ተከተል መከተል ይችላሉ-መክፈቻ - መስፋፋት - መዝጋት. እንዲሁም የተወሰነ ቅርንጫፍ ወደ ክፍል ጥያቄዎች መከፋፈል ይችላሉ።',
+  'canvas.mindMapSideToolbar.oneSentenceIntro': 'ርዕሱን ወይም የማሻሻያ መስፈርቶችን ለመግለጽ አንድ ዓረፍተ ነገር ተጠቀም እና ካርታውን በብልህነት አምጣ እና አስተካክል።',
   'canvas.mindMapSideToolbar.documentSummary': 'የሰነድ ማጠቃለያ',
-  'fileCenter.intro':
-    'ጥቅል ለአሁኑ ገበታ የተደራጁ ምንጮች ስብስብ ነው። ፋይሎችን ፣ ማስታወሻዎችን ወይም ድረ-ገጾችን ሲያክሉ ስዕሉ በእነዚያ ምንጮች ላይ በመመስረት ቅርንጫፎችን በራስ-ሰር ያጠናቅቃል።',
+  'fileCenter.intro': 'ጥቅል ለአሁኑ ገበታ የተደራጁ ምንጮች ስብስብ ነው። ፋይሎችን ፣ ማስታወሻዎችን ወይም ድረ-ገጾችን ሲያክሉ ስዕሉ በእነዚያ ምንጮች ላይ በመመስረት ቅርንጫፎችን በራስ-ሰር ያጠናቅቃል።',
   'fileCenter.defaultPackageName': 'ያልተሰየመ የውሂብ ጥቅል',
   'fileCenter.packageNameLabel': 'የጥቅል ስም',
   'fileCenter.createPackage': 'ጥቅል ይፍጠሩ',
@@ -1347,12 +1254,9 @@ export default {
   'canvas.mindMapSideToolbar.outlineEmpty': 'እስካሁን ምንም የኖድ ይዘት የለም።',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'AI አስተዋይ ትውልድ',
   'canvas.mindMapSideToolbar.outlineEditHint': 'በቀጥታ በእውነተኛ ጊዜ ለመቀየር የመስቀለኛ መንገዱን ጽሑፍ ሁለቴ ጠቅ ያድርጉ።',
-  'canvas.mindMapSideToolbar.outlineIntro':
-    'የካርታውን መዋቅር ለማርትዕ ገለጻውን ተጠቀም፣ ትዕዛዙን ለማስተካከል ጎትት እና ጣል አድርግ፣ እና ብዙ መስመሮችን በቡድን ለመጨመር።',
-  'canvas.mindMapSideToolbar.outlineDragHint':
-    'ትዕዛዙን ለማስተካከል ይጎትቱ እና ያውርዱ; ለወንድም እህት መለወጫ መስቀለኛ መንገድ ከላይ/ከታች ያድርጉት፣ እና ለልጅ መስቀለኛ መንገድ መሃል ላይ ያድርጉት',
-  'canvas.mindMapSideToolbar.outlinePasteHint':
-    'መስቀለኛ መንገድን ከመረጡ በኋላ እና በርካታ የጽሑፍ መስመሮችን ከተለጠፉ በኋላ ተመሳሳይ ደረጃ ያላቸው አንጓዎች በቡድኖች ውስጥ ሊጨመሩ ይችላሉ',
+  'canvas.mindMapSideToolbar.outlineIntro': 'የካርታውን መዋቅር ለማርትዕ ገለጻውን ተጠቀም፣ ትዕዛዙን ለማስተካከል ጎትት እና ጣል አድርግ፣ እና ብዙ መስመሮችን በቡድን ለመጨመር።',
+  'canvas.mindMapSideToolbar.outlineDragHint': 'ትዕዛዙን ለማስተካከል ይጎትቱ እና ያውርዱ; ለወንድም እህት መለወጫ መስቀለኛ መንገድ ከላይ/ከታች ያድርጉት፣ እና ለልጅ መስቀለኛ መንገድ መሃል ላይ ያድርጉት',
+  'canvas.mindMapSideToolbar.outlinePasteHint': 'መስቀለኛ መንገድን ከመረጡ በኋላ እና በርካታ የጽሑፍ መስመሮችን ከተለጠፉ በኋላ ተመሳሳይ ደረጃ ያላቸው አንጓዎች በቡድኖች ውስጥ ሊጨመሩ ይችላሉ',
   'canvas.mindMapPaste.inserted': '{count} የወንድም እህት አንጓዎች ገብተዋል።',
   'canvas.mindMapPaste.truncated': 'ገደቡ አልፏል፣ መጀመሪያ 50 ረድፎች ብቻ ገብተዋል።',
   'canvas.mindMapSideToolbar.realtimeSync': 'የእውነተኛ ጊዜ ማመሳሰል',
@@ -1362,36 +1266,27 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'ቅርንጫፍ ሰርዝ',
   'canvas.mindMapSideToolbar.expandBranch': 'ቅርንጫፍ ዘርጋ',
   'canvas.mindMapSideToolbar.collapseBranch': 'የቅርቡ ቅርንጫፍ',
-  'canvas.mindMapSideToolbar.aiGenerateDesc':
-    'አሁን ባለው ርዕስ ላይ በመመስረት፣ በአንድ ዓረፍተ ነገር ውስጥ የአእምሮ ካርታ መዋቅርን በብልህነት አስፋ።',
+  'canvas.mindMapSideToolbar.aiGenerateDesc': 'አሁን ባለው ርዕስ ላይ በመመስረት፣ በአንድ ዓረፍተ ነገር ውስጥ የአእምሮ ካርታ መዋቅርን በብልህነት አስፋ።',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'ባዶ ቅንፍ ዲያግራምን ይክፈቱ',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'ከተቦረቦረ የቅንፍ ዲያግራም ውጣ',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'ወደ ሙሉ ምስል እነበረበት መልስ',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'እነበረበት መልስ አዶ',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
-    'እነበረበት መልስ ወደ ክፍተት ከመግባትዎ በፊት የአሁኑን ምስል በምስሉ ይተካዋል። የተቦረቦሩት አንጓዎች ይሞላሉ፣ እና የቀየሩት ጽሑፍ ይሸፈናል። ይቀጥል?',
-  'canvas.mindMapSideToolbar.learningSheetIntro':
-    'ለክፍል ልምምድ እና ለግምገማ ተስማሚ የሆነ የተቦረቦረ የስካፎልዲንግ ንድፍ ለመፍጠር ዘዴ ይምረጡ።',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'እነበረበት መልስ ወደ ክፍተት ከመግባትዎ በፊት የአሁኑን ምስል በምስሉ ይተካዋል። የተቦረቦሩት አንጓዎች ይሞላሉ፣ እና የቀየሩት ጽሑፍ ይሸፈናል። ይቀጥል?',
+  'canvas.mindMapSideToolbar.learningSheetIntro': 'ለክፍል ልምምድ እና ለግምገማ ተስማሚ የሆነ የተቦረቦረ የስካፎልዲንግ ንድፍ ለመፍጠር ዘዴ ይምረጡ።',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'ሁሉንም ባዶ ይተዉት።',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
-    'ከማዕከላዊው ጭብጥ በስተቀር፣ ሁሉም ሌሎች አንጓዎች የተቦረቦሩ ናቸው፣ እና የማጣቀሻ ምላሾች ከሥዕላዊ መግለጫው በታች ይታያሉ።',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'ከማዕከላዊው ጭብጥ በስተቀር፣ ሁሉም ሌሎች አንጓዎች የተቦረቦሩ ናቸው፣ እና የማጣቀሻ ምላሾች ከሥዕላዊ መግለጫው በታች ይታያሉ።',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'ሁሉንም አንጓዎች ባዶ ያድርጉ',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'በዘፈቀደ ባዶ ቀርቷል።',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
-    'ስርዓቱ 20% የሚሆኑትን የመስቀለኛ መንገዶችን በዘፈቀደ ያስወጣል፣ እና የማጣቀሻው መልስ ከሥዕላዊ መግለጫው በታች ይታያል።',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'ስርዓቱ 20% የሚሆኑትን የመስቀለኛ መንገዶችን በዘፈቀደ ያስወጣል፣ እና የማጣቀሻው መልስ ከሥዕላዊ መግለጫው በታች ይታያል።',
   'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} አንጓዎች ተቆፍረዋል · Esc ለመዝጋት',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'ብጁ መቦርቦር',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
-    'አይጤው ወደ መዶሻነት ይለወጣል, ለመቦርቦር ኖድ ላይ ጠቅ ያድርጉ; ወደነበረበት ለመመለስ እንደገና ጠቅ ያድርጉ።',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'አይጤው ወደ መዶሻነት ይለወጣል, ለመቦርቦር ኖድ ላይ ጠቅ ያድርጉ; ወደነበረበት ለመመለስ እንደገና ጠቅ ያድርጉ።',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'ተከፍቷል · {count} አንጓዎች ተዘግተዋል።',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
-    'ክፍት በሆነ ሁኔታ · እባክዎን በሸራው ላይ ያለውን መስቀለኛ መንገድ ጠቅ ያድርጉ',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'ክፍት በሆነ ሁኔታ · እባክዎን በሸራው ላይ ያለውን መስቀለኛ መንገድ ጠቅ ያድርጉ',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'ብጁ ማንኳኳት ሁነታ',
-  'canvas.mindMapSideToolbar.learningSheetPickHint':
-    'ባዶ ለማድረግ መስቀለኛ መንገዱን ጠቅ ያድርጉ፣ ለመመለስ እንደገና ጠቅ ያድርጉ · {count} ተቆርጧል · ለመውጣት Esc',
+  'canvas.mindMapSideToolbar.learningSheetPickHint': 'ባዶ ለማድረግ መስቀለኛ መንገዱን ጠቅ ያድርጉ፣ ለመመለስ እንደገና ጠቅ ያድርጉ · {count} ተቆርጧል · ለመውጣት Esc',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'ጨርስ',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
-    'ማዕከላዊው መስቀለኛ መንገድ እና የመዋቅር መስቀለኛ መንገድ መቆፈር አይቻልም',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'ማዕከላዊው መስቀለኛ መንገድ እና የመዋቅር መስቀለኛ መንገድ መቆፈር አይቻልም',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'አንጓዎችን ባዶ ያድርጉ',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'አንጓዎችን በዘፈቀደ ክፈት።',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'የመስቀለኛ መንገድ ጽሑፍን ወደነበረበት መልስ',
@@ -1535,8 +1430,7 @@ export default {
   'landing.diagramGrid.tree_map.title': 'የዛፍ ንድፍ',
   'landing.diagramGrid.voice_notes.desc': 'የመነጨ ካርታ መቅዳት',
   'landing.diagramGrid.voice_notes.title': 'የድምጽ ማስታወሻዎች',
-  'landing.template.freePlaceholder':
-    'ርዕሱን ወይም መዋቅራዊ መስፈርቶችን እንደ ቅርንጫፎች፣ ደረጃዎች፣ ምድቦች... ወይም ከታች ያለውን የምስል አብነት ይምረጡ',
+  'landing.template.freePlaceholder': 'ርዕሱን ወይም መዋቅራዊ መስፈርቶችን እንደ ቅርንጫፎች፣ ደረጃዎች፣ ምድቦች... ወይም ከታች ያለውን የምስል አብነት ይምረጡ',
   'landing.template.slot.criterion': 'የምደባ መስፈርቶች',
   'landing.template.slot.event': 'ክስተት',
   'landing.template.slot.itemA': 'ነገር ሀ',
@@ -1568,8 +1462,7 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'የካምፓስ ክፍለ ጊዜን መጫን አልተቻለም',
   'mindgraphLanding.networkError': 'የአውታረ መረብ ስህተት',
   'mindgraphLanding.networkErrorJoin': 'የአውታረ መረብ ስህተት፣ መቀላቀል አልተሳካም።',
-  'mindgraphLanding.orgSessionsEmpty':
-    'በአሁኑ ጊዜ ለመቀላቀል የካምፓስ የትብብር ክፍለ ጊዜዎች የሉም (ባልደረቦች "በካምፓስ ላይ ትብብር" ማብራት አለባቸው)።',
+  'mindgraphLanding.orgSessionsEmpty': 'በአሁኑ ጊዜ ለመቀላቀል የካምፓስ የትብብር ክፍለ ጊዜዎች የሉም (ባልደረቦች "በካምፓስ ላይ ትብብር" ማብራት አለባቸው)።',
   'mindgraphLanding.participantsOnline': '{n} ሰዎች በመስመር ላይ',
   'mindgraphLanding.schoolCollab': 'በካምፓስ ውስጥ ትብብር',
   'mindgraphLanding.sharedCodeHint': 'የሌላውን ወገን የትብብር ክፍለ ጊዜ ለመቀላቀል የግብዣ ኮድ (xxx-xxx) ያስገቡ።',
@@ -1657,8 +1550,7 @@ export default {
   'canvas.ribbon.shareToSeminar': 'Share to seminar',
   'canvas.ribbon.shareToSeminarTip': 'Send this saved diagram to a live seminar',
   'canvas.ribbon.shareToSeminarEmpty': 'No live seminar',
-  'canvas.ribbon.shareToSeminarHint':
-    'Start or join a seminar in MindMate, then come back to share this diagram.',
+  'canvas.ribbon.shareToSeminarHint': 'Start or join a seminar in MindMate, then come back to share this diagram.',
   'canvas.ribbon.shareToSeminarConfirm': 'Share',
   'canvas.ribbon.shareToSeminarNote': 'Add a note (optional)',
   'canvas.ribbon.shareToSeminarDone': 'Shared to "{title}"',
@@ -1723,8 +1615,7 @@ export default {
   'canvas.ribbon.docGenerate': 'ሰነድ ማመንጨት',
   'canvas.ribbon.webGenerate': 'የድር አገናኝ ማመንጨት',
   'canvas.ribbon.voiceSummary': 'የቀረጻ ማጠቃለያ',
-  'canvas.ribbon.sourceLocked':
-    'የአሁኑ ካርታ {source}ን እንደ ምንጭ ተጠቅሟል። ወደ ሌላ ትውልድ ዘዴ ከመቀየርዎ በፊት እባክዎ አዲስ ካርታ ይፍጠሩ።',
+  'canvas.ribbon.sourceLocked': 'የአሁኑ ካርታ {source}ን እንደ ምንጭ ተጠቅሟል። ወደ ሌላ ትውልድ ዘዴ ከመቀየርዎ በፊት እባክዎ አዲስ ካርታ ይፍጠሩ።',
   'canvas.ribbon.sourceKind.doc': 'ሰነድ',
   'canvas.ribbon.sourceKind.web': 'የድር አገናኝ',
   'canvas.ribbon.sourceKind.voice': 'መቅዳት',
@@ -1739,17 +1630,13 @@ export default {
   'canvas.ribbon.makeLearningSheet': 'የጥናት ወረቀት ያዘጋጁ',
   'canvas.ribbon.makeLearningSheetHint': 'ግምገማ ይበልጥ ቀልጣፋ ለማድረግ በአንድ ጠቅታ የጥናት ሉሆችን ይፍጠሩ',
   'canvas.dragPractice.toolbar': 'የአካል ብቃት እንቅስቃሴን ጎትት እና አኑር',
-  'canvas.dragPractice.toolbarTip':
-    'የመማሪያ ክፍል መጎተት እና መጣል ማጠናቀቅ፡ ራሱን ችሎ መቦርቦር፣ የቃላቶችን ፍርፋሪ ወደ ምስሉ መጎተት ለምርመራ',
+  'canvas.dragPractice.toolbarTip': 'የመማሪያ ክፍል መጎተት እና መጣል ማጠናቀቅ፡ ራሱን ችሎ መቦርቦር፣ የቃላቶችን ፍርፋሪ ወደ ምስሉ መጎተት ለምርመራ',
   'canvas.dragPractice.title': 'የአካል ብቃት እንቅስቃሴን ጎትት እና አኑር',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint':
-    'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint':
-    'ባዶ ለማድረግ መስቀለኛ መንገድን ጠቅ ያድርጉ · {count} ተመርጧል · ሲጨርሱ ለመጀመር ከታች ጠቅ ያድርጉ',
-  'canvas.dragPractice.pickThenStart':
-    'እባኮትን እንደ ባዶ ቦታ ለማዘጋጀት መስቀለኛ መንገዱን ጠቅ ያድርጉ እና ከዚያ በቀኝ በኩል "ጀምር ልምምድ" ን ጠቅ ያድርጉ',
+  'canvas.dragPractice.pickHint': 'ባዶ ለማድረግ መስቀለኛ መንገድን ጠቅ ያድርጉ · {count} ተመርጧል · ሲጨርሱ ለመጀመር ከታች ጠቅ ያድርጉ',
+  'canvas.dragPractice.pickThenStart': 'እባኮትን እንደ ባዶ ቦታ ለማዘጋጀት መስቀለኛ መንገዱን ጠቅ ያድርጉ እና ከዚያ በቀኝ በኩል "ጀምር ልምምድ" ን ጠቅ ያድርጉ',
   'canvas.dragPractice.start': 'ልምምድ ማድረግ ይጀምሩ',
   'canvas.dragPractice.restart': 'እንደገና ጀምር',
   'canvas.dragPractice.restarted': 'ልምምድ እንደገና ተጀምሯል።',
@@ -1757,8 +1644,7 @@ export default {
   'canvas.dragPractice.allDone': 'ሁሉም ነገር ተከናውኗል ፣ ግሩም!',
   'canvas.dragPractice.needBlanks': 'እባክዎ መጀመሪያ ቢያንስ አንድ የልምምድ ማስገቢያ ይምረጡ',
   'canvas.dragPractice.fullBlankTitle': 'ሁሉንም ክፈት።',
-  'canvas.dragPractice.fullBlankDesc':
-    'ከመጀመርዎ በፊት ማዕከላዊውን መስቀለኛ መንገድ ያስቀምጡ እና የተቀሩትን በሙሉ ወደ ባዶ ያስቀምጡ.',
+  'canvas.dragPractice.fullBlankDesc': 'ከመጀመርዎ በፊት ማዕከላዊውን መስቀለኛ መንገድ ያስቀምጡ እና የተቀሩትን በሙሉ ወደ ባዶ ያስቀምጡ.',
   'canvas.dragPractice.randomTitle': 'የዘፈቀደ ጉድጓዶች',
   'canvas.dragPractice.randomDesc': 'አንዳንድ አንጓዎችን እንደ ክፍት ቦታ በዘፈቀደ በመምረጥ ይጀምሩ።',
   'canvas.dragPractice.customTitle': 'በእጅ ጠቅ ያድርጉ',
@@ -1831,8 +1717,7 @@ export default {
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'ትብብር',
   'canvas.hero.collab.title': 'የመስመር ላይ ትብብር',
-  'canvas.hero.collab.line1':
-    'የስራ ባልደረቦችን አብረው ስዕሎችን እንዲቀይሩ ለመጋበዝ በትምህርት ቤት ውስጥ ወይም የግብዣ ኮድ ትብብርን ያንቁ',
+  'canvas.hero.collab.line1': 'የስራ ባልደረቦችን አብረው ስዕሎችን እንዲቀይሩ ለመጋበዝ በትምህርት ቤት ውስጥ ወይም የግብዣ ኮድ ትብብርን ያንቁ',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'ወደ ውጪ ላክ',
   'canvas.hero.worksheet.title': 'Export as DOC/PDF',

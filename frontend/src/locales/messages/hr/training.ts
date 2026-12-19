@@ -9,11 +9,9 @@ export default {
   'training.searchOrg': 'Pretražite škole',
   'training.teacherTotal': '{n} nastavnika',
   'training.onlineNow': 'Trenutno online {n}',
-  'training.confirmStart':
-    'Na početku će se osloboditi mjesto i provjeriti broj online nastavnika. Nakon što je učionica spremna, kliknite na tečaj kako biste doveli sve online učitelje u ovaj razred. Škola može imati samo jedan trening u isto vrijeme.',
+  'training.confirmStart': 'Na početku će se osloboditi mjesto i provjeriti broj online nastavnika. Nakon što je učionica spremna, kliknite na tečaj kako biste doveli sve online učitelje u ovaj razred. Škola može imati samo jedan trening u isto vrijeme.',
   'training.moduleReady': 'Učionica je spremna, kliknite na tečaj za početak nastave.',
-  'training.startFirst':
-    'Prvo kliknite na "Početak", a zatim odaberite tečaj nakon što je učionica spremna.',
+  'training.startFirst': 'Prvo kliknite na "Početak", a zatim odaberite tečaj nakon što je učionica spremna.',
   'training.start': 'start',
   'training.stop': 'Zaustavi',
   'training.free': 'besplatno',
@@ -98,38 +96,28 @@ export default {
   'training.builder.empty': 'Još nema tečaja, prvo kreirajte novi.',
   'training.builder.info': 'Informacije o tečaju',
   'training.builder.menuLabel': 'Korisnički izbornik',
-  'training.builder.menuLabelHint':
-    'Nakon što ga ispunite, pojavit će se u izborniku korisničkog avatara. Kliknite za početak ove lekcije. Ostavite prazno da se ne prikazuje.',
+  'training.builder.menuLabelHint': 'Nakon što ga ispunite, pojavit će se u izborniku korisničkog avatara. Kliknite za početak ove lekcije. Ostavite prazno da se ne prikazuje.',
   'training.builder.menuLabelPlaceholder': 'Na primjer: uvod u ažuriranje za listopad',
   'training.builder.menuLabelTooLong': 'Nazivi izbornika mogu imati do 40 znakova.',
-  'training.builder.menuLabelLimit':
-    'Korisnički izbornik je pun, prvo izbrišite stavku pa je dodajte.',
+  'training.builder.menuLabelLimit': 'Korisnički izbornik je pun, prvo izbrišite stavku pa je dodajte.',
   'training.october.menu': 'Listopadsko ažuriranje',
   'training.october.ribbon': 'listopad',
   'training.october.title': 'Listopadsko ažuriranje',
-  'training.october.lead':
-    'Promjene na platnu, računima, prostorima za učenje i obuci u školi od kolovoza do sada.',
+  'training.october.lead': 'Promjene na platnu, računima, prostorima za učenje i obuci u školi od kolovoza do sada.',
   'training.october.canvas': 'Platno i mapa uma',
-  'training.october.canvasBody':
-    'Jedinstveno platno|Osam vrsta mentalnih mapa i konceptualnih mapa dijeli isti skup kartica. \nOblik čvora | zaobljeni kutovi, pravokutnik, elipsa ili podcrtano, podudaranje boja prati duginu temu, a jednobojna tema pokriva cijelu sliku. \nDvojezično | Generate ispisuje primarni jezik i dodaje manji redak za drugi jezik. \nDvostruki mjehurić | Zadržite barem jedan par sličnosti i razlika. \nNastavi s dodavanjem | Pritisnite Enter za dodavanje sljedeće razine uz trenutno odabrani čvor. \nObrisi i geste | Hijerarhijski obrisi i opisi gesta također se mogu uključiti na ovim figurama.',
+  'training.october.canvasBody': 'Jedinstveno platno|Osam vrsta mentalnih mapa i konceptualnih mapa dijeli isti skup kartica. \nOblik čvora | zaobljeni kutovi, pravokutnik, elipsa ili podcrtano, podudaranje boja prati duginu temu, a jednobojna tema pokriva cijelu sliku. \nDvojezično | Generate ispisuje primarni jezik i dodaje manji redak za drugi jezik. \nDvostruki mjehurić | Zadržite barem jedan par sličnosti i razlika. \nNastavi s dodavanjem | Pritisnite Enter za dodavanje sljedeće razine uz trenutno odabrani čvor. \nObrisi i geste | Hijerarhijski obrisi i opisi gesta također se mogu uključiti na ovim figurama.',
   'training.october.explain': 'Objašnjavanje i izdubljivanje',
-  'training.october.explainBody':
-    'Slijedite dijagram | krug, stupac, suprotna strana, uzrok i posljedica ili par mostova. \nKako reći čvor|Reci radi li se o asocijaciji, atributu, kategoriji, koraku ili mostu. \nKnockout|Kliknite da ostavite prazno, dvaput kliknite da uredite.',
+  'training.october.explainBody': 'Slijedite dijagram | krug, stupac, suprotna strana, uzrok i posljedica ili par mostova. \nKako reći čvor|Reci radi li se o asocijaciji, atributu, kategoriji, koraku ili mostu. \nKnockout|Kliknite da ostavite prazno, dvaput kliknite da uredite.',
   'training.october.account': 'Račun',
-  'training.october.accountBody':
-    'Prozor za postavke | Račun, sigurnost, jezik i dodatak spajaju se, a jezik odmah stupa na snagu. \nAvatar | Izrežite u krug i pohranite u oblak. \nOstanite prijavljeni | Nema potrebe ponovno se prijavljivati ​​u isti preglednik dok je vaša prijava još važeća. \nBiti isključen | Taj se uređaj ne može vratiti osvježavanjem. \nNaziv škole | Prikazuje se ispod imena na bočnoj traci.',
+  'training.october.accountBody': 'Prozor za postavke | Račun, sigurnost, jezik i dodatak spajaju se, a jezik odmah stupa na snagu. \nAvatar | Izrežite u krug i pohranite u oblak. \nOstanite prijavljeni | Nema potrebe ponovno se prijavljivati ​​u isti preglednik dok je vaša prijava još važeća. \nBiti isključen | Taj se uređaj ne može vratiti osvježavanjem. \nNaziv škole | Prikazuje se ispod imena na bočnoj traci.',
   'training.october.learning': 'prostor za učenje',
-  'training.october.learningBody':
-    'Slike posla | Pohranjeno u oblaku. Otvorite karticu i možete odabrati, pomicati i zumirati. \nPočetna lozinka | prikazuje se samo ako ga učenik nije promijenio i daje se samo razredniku ili superadministratoru. Nakon što napravite promjene, izbrišite čisti tekst. \nProdužiti rok|Nastavnici mogu produžiti rok samo za jednog učenika.\nIspunite sliku | Kartice na kojima nedostaju slike mogu se popuniti jednom.',
+  'training.october.learningBody': 'Slike posla | Pohranjeno u oblaku. Otvorite karticu i možete odabrati, pomicati i zumirati. \nPočetna lozinka | prikazuje se samo ako ga učenik nije promijenio i daje se samo razredniku ili superadministratoru. Nakon što napravite promjene, izbrišite čisti tekst. \nProdužiti rok|Nastavnici mogu produžiti rok samo za jednog učenika.\nIspunite sliku | Kartice na kojima nedostaju slike mogu se popuniti jednom.',
   'training.october.course': 'obuka u školi',
-  'training.october.courseBody':
-    'Stranica po stranica | Naracija, glazba, video, zaključani izbornici ili skočni prozori i maskote. \nIdite na korisnički izbornik | unesite naziv tečaja i kliknite za početak ove lekcije. \nPovuci na istu stranicu|Tijekom nastave, učitelji mogu biti povučeni na stranicu koju gledaju.',
+  'training.october.courseBody': 'Stranica po stranica | Naracija, glazba, video, zaključani izbornici ili skočni prozori i maskote. \nIdite na korisnički izbornik | unesite naziv tečaja i kliknite za početak ove lekcije. \nPovuci na istu stranicu|Tijekom nastave, učitelji mogu biti povučeni na stranicu koju gledaju.',
   'training.october.talk': 'MindMate i Study Club',
-  'training.october.talkBody':
-    'Seminar je izvan mreže | Ostanite povezani dok domaćin ne završi. \nOrganizirajte razgovore | Možete prikvačiti, preimenovati, izbrisati i vidjeti tko je pročitao vaš govor. \nSpremi u galeriju | Slike sa seminara mogu se spremiti u galeriju i potom otvoriti. \nPotpis privatne poruke | Privatne poruke iz studijskog kluba sadržavat će ime druge strane.',
+  'training.october.talkBody': 'Seminar je izvan mreže | Ostanite povezani dok domaćin ne završi. \nOrganizirajte razgovore | Možete prikvačiti, preimenovati, izbrisati i vidjeti tko je pročitao vaš govor. \nSpremi u galeriju | Slike sa seminara mogu se spremiti u galeriju i potom otvoriti. \nPotpis privatne poruke | Privatne poruke iz studijskog kluba sadržavat će ime druge strane.',
   'training.october.school': 'školska verzija',
-  'training.october.schoolBody':
-    'Svaka verzija | Probna, osnovna, standardna i profesionalna uključuju online suradnju, demonstracije, dodatke za preglednik i API-je. \nRazlike u verziji|Broj sjedala i koliko se slika može spremiti.',
+  'training.october.schoolBody': 'Svaka verzija | Probna, osnovna, standardna i profesionalna uključuju online suradnju, demonstracije, dodatke za preglednik i API-je. \nRazlike u verziji|Broj sjedala i koliko se slika može spremiti.',
   'training.builder.groupInteract': 'interaktivni',
   'training.builder.interactDrag': 'Povuci i ispusti sastav',
   'training.builder.interactDragHint': 'Mark blanks, then drag the words in from the right',
@@ -224,12 +212,9 @@ export default {
   'training.builder.propsImageHint': 'Double-click the picture to crop it',
   'training.builder.animNode': 'Node',
   'training.builder.animDiagram': 'Whole diagram',
-  'training.builder.animDiagramHint':
-    'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
-  'training.builder.animDiagramTreeHint':
-    'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
-  'training.builder.animDiagramFitHint':
-    'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
+  'training.builder.animDiagramHint': 'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
+  'training.builder.animDiagramTreeHint': 'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
+  'training.builder.animDiagramFitHint': 'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
   'training.builder.animPickNode': 'Click a node in the diagram to give it an animation.',
   'training.builder.animAdd': 'Add to animation',
   'training.builder.animChrome': 'Button',
@@ -302,8 +287,7 @@ export default {
   'training.builder.subtitleSample': 'Subtitles appear here',
   'training.builder.voiceSync': 'Voiceover sync',
   'training.builder.voiceSyncShort': 'Sync',
-  'training.builder.voiceSyncHint':
-    'Set up the animations first, then match them in that order to the voiceover',
+  'training.builder.voiceSyncHint': 'Set up the animations first, then match them in that order to the voiceover',
   'training.builder.voiceSyncPlay': 'Play',
   'training.builder.voiceSyncNoLine': 'Write the slide voiceover on the media tab first',
   'training.builder.voiceSyncNoAnim': 'Add entrances in the animation pane first',
@@ -322,15 +306,11 @@ export default {
   'training.builder.diagramNone': 'No diagram',
   'training.builder.pullUsers': 'Povucite sve nastavnike na ovu stranicu',
   'training.builder.mandatory': 'sila',
-  'training.builder.mandatoryHint':
-    'Nedovršeni korisnici prvo moraju završiti ovu lekciju. Nakon završetka bit će zabilježeno na računu i neće se više pojaviti ako ponovno unesete. Svaka lekcija se posebno snima.',
-  'training.builder.mandatoryConfirm':
-    'Stupa na snagu odmah nakon spremanja. Svi prijavljeni korisnici koji nisu završili ovu lekciju proći će kroz nju i neće se više pojaviti nakon završetka.',
+  'training.builder.mandatoryHint': 'Nedovršeni korisnici prvo moraju završiti ovu lekciju. Nakon završetka bit će zabilježeno na računu i neće se više pojaviti ako ponovno unesete. Svaka lekcija se posebno snima.',
+  'training.builder.mandatoryConfirm': 'Stupa na snagu odmah nakon spremanja. Svi prijavljeni korisnici koji nisu završili ovu lekciju proći će kroz nju i neće se više pojaviti nakon završetka.',
   'training.builder.alwaysPlay': 'Demo',
-  'training.builder.alwaysPlayHint':
-    'Svaki put kad uđem, ponovno prolazim kroz to i ne stajem kad završim. Osvježite stranicu i pokušajte ponovno.',
-  'training.builder.alwaysPlayConfirm':
-    'Stupa na snagu odmah nakon spremanja. Svi prijavljeni korisnici ponovno će pohađati ovu lekciju svaki put kada se prijave i neće prestati nakon završetka. Nakon što ga isključite, oni koji su ga završili više se neće pojavljivati.',
+  'training.builder.alwaysPlayHint': 'Svaki put kad uđem, ponovno prolazim kroz to i ne stajem kad završim. Osvježite stranicu i pokušajte ponovno.',
+  'training.builder.alwaysPlayConfirm': 'Stupa na snagu odmah nakon spremanja. Svi prijavljeni korisnici ponovno će pohađati ovu lekciju svaki put kada se prijave i neće prestati nakon završetka. Nakon što ga isključite, oni koji su ga završili više se neće pojavljivati.',
   'training.builder.vodLibrary': 'Online videoteka',
   'training.builder.vodFolder': 'mapa',
   'training.builder.vodVideo': 'video',
@@ -345,19 +325,15 @@ export default {
   'training.builder.mascot': 'maskota',
   'training.builder.mascotRemove': 'Uklonite maskotu',
   'training.builder.mascotAi': 'AI mascot',
-  'training.builder.mascotAiHint':
-    'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
+  'training.builder.mascotAiHint': 'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
   'training.builder.mascotAiScript': 'Action script',
-  'training.builder.mascotAiPlaceholder':
-    'For example: hold a coffee, turn slowly, then nod, pleased with itself',
+  'training.builder.mascotAiPlaceholder': 'For example: hold a coffee, turn slowly, then nod, pleased with itself',
   'training.builder.mascotAiGenerate': 'Shoot',
   'training.builder.mascotAiAgain': 'Shoot again',
-  'training.builder.mascotAiWorking':
-    'On the green screen now. It will hop onto this slide when the take is ready.',
+  'training.builder.mascotAiWorking': 'On the green screen now. It will hop onto this slide when the take is ready.',
   'training.builder.mascotAiFailed': 'That take did not come out',
   'training.builder.mascotAiNeedSave': 'Save the course before this one goes on stage',
-  'training.builder.mascotAiMove':
-    'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
+  'training.builder.mascotAiMove': 'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
   'training.builder.mascotAiBlack': 'Black cat',
   'training.builder.mascotAiBlackLine': 'Unhurried engineer',
   'training.builder.mascotAiWhite': 'White cat',
@@ -397,8 +373,7 @@ export default {
   'training.builder.modal': 'Skočni prozor',
   'training.builder.modalNone': 'Nema skočnih prozora',
   'training.builder.notes': 'Bilješke s predavanja',
-  'training.builder.notesHint':
-    'Bilješke s predavanja napisane na ovoj stranici vidljive su samo predavaču.',
+  'training.builder.notesHint': 'Bilješke s predavanja napisane na ovoj stranici vidljive su samo predavaču.',
   'training.builder.topicChoices': 'Opcije teme',
   'training.builder.hideSlide': 'Hide slide',
   'training.builder.showSlide': 'Show slide',
@@ -446,8 +421,7 @@ export default {
   'training.builder.distributeVertical': 'Distribute vertically',
   'training.builder.find': 'Find',
   'training.builder.findReplace': 'Find and replace',
-  'training.builder.findReplaceHint':
-    'Searches text boxes, tables, notes and glasses lines on every slide',
+  'training.builder.findReplaceHint': 'Searches text boxes, tables, notes and glasses lines on every slide',
   'training.builder.findLabel': 'Find',
   'training.builder.replaceLabel': 'Replace with',
   'training.builder.findMatchCase': 'Match case',
@@ -467,27 +441,21 @@ export default {
   'training.builder.exportPdf': 'PDF handout',
   'training.builder.exportPptx': 'PowerPoint deck',
   'training.builder.exportScorm': 'SCORM 1.2 package',
-  'training.builder.exportScormNote':
-    'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
+  'training.builder.exportScormNote': 'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
   'training.courseDraftBadge': 'Not published',
-  'training.courseNotPublished':
-    'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
+  'training.courseNotPublished': 'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
   'training.builder.publish': 'Publish',
   'training.builder.publishing': 'Publishing…',
   'training.builder.published': 'Published',
-  'training.builder.publishDraftHint':
-    'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
-  'training.builder.publishChangesHint':
-    'You have unpublished changes. Classes still play the last published version until you publish again.',
+  'training.builder.publishDraftHint': 'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
+  'training.builder.publishChangesHint': 'You have unpublished changes. Classes still play the last published version until you publish again.',
   'training.builder.publishedHint': 'Classes play this version.',
   'training.builder.publishDone': 'Published. Classes now play this version.',
   'training.builder.publishFailed': 'Publish failed. Please try again.',
   'training.builder.slideshowEnd': 'End of slide show, click to exit.',
-  'training.builder.saveConflict':
-    'This course was changed in another window. Reload the page to keep editing.',
+  'training.builder.saveConflict': 'This course was changed in another window. Reload the page to keep editing.',
   'training.builder.scormNeedsPublish': 'Publish the course before exporting a SCORM package.',
-  'training.builder.exportScormPublishedNote':
-    'The package uses the published version. Unpublished changes are not included.',
+  'training.builder.exportScormPublishedNote': 'The package uses the published version. Unpublished changes are not included.',
   'training.builder.exportIncludeHidden': 'Include hidden slides',
   'training.builder.exportIncludeNotes': 'Include speaker notes',
   'training.builder.exportPptxNote': 'Each slide is a picture; edit text in MindGraph',
@@ -560,10 +528,8 @@ export default {
   'training.builder.slotCaption': 'Click to add caption',
   'training.builder.topicSingle': 'tema',
   'training.builder.topicRemove': 'izbrisati',
-  'training.builder.topicDualHint':
-    'Dvostruki mjehurićni grafikon zahtijeva dva objekta. Nastavnici ga mogu kliknuti tijekom nastave i on će se odmah generirati.',
-  'training.builder.topicSingleHint':
-    'Odaberite jednu temu za svaku alternativu. Nastavnici ga mogu kliknuti tijekom nastave i on će se odmah generirati.',
+  'training.builder.topicDualHint': 'Dvostruki mjehurićni grafikon zahtijeva dva objekta. Nastavnici ga mogu kliknuti tijekom nastave i on će se odmah generirati.',
+  'training.builder.topicSingleHint': 'Odaberite jednu temu za svaku alternativu. Nastavnici ga mogu kliknuti tijekom nastave i on će se odmah generirati.',
   'training.builder.topicLabel': 'tema',
   'training.builder.topicEmpty': 'Još nema dostupnih tema',
   'training.course.actions': 'Tečajne operacije',
@@ -582,8 +548,7 @@ export default {
   'training.resume': 'nastaviti',
   'training.end': 'Završiti',
   'training.takeover': 'preuzeti',
-  'training.takeoverHint':
-    'Škola već ima stalnu obuku (moderator: {name}). Škola može otvoriti samo jednu sesiju u isto vrijeme jer će svi online učitelji biti zaposleni. Možete kliknuti "Preuzmi" ili pričekati da igra završi prije ponovnog pokretanja.',
+  'training.takeoverHint': 'Škola već ima stalnu obuku (moderator: {name}). Škola može otvoriti samo jednu sesiju u isto vrijeme jer će svi online učitelji biti zaposleni. Možete kliknuti "Preuzmi" ili pričekati da igra završi prije ponovnog pokretanja.',
   'training.hostedElsewhere': 'Već održavate sesiju u drugoj školi, prvo je završite.',
   'training.addOption': 'Dodaj u',
   'training.bannerLive': 'Instruktor vodi — {type}',
@@ -601,10 +566,8 @@ export default {
   'training.prevStep': 'Prethodni korak',
   'training.nextStep': 'Sljedeći korak',
   'training.remoteLive': 'Prijenos uživo',
-  'training.remoteCardHint':
-    'Daljinski upravljač s horizontalnim zaslonom: upravljanje, online nastavnik, bilješke s predavanja.',
-  'training.remoteWaiting':
-    'Prvo pokrenite tečaj na svom računalu i ovo će odmah postati daljinski upravljač.',
+  'training.remoteCardHint': 'Daljinski upravljač s horizontalnim zaslonom: upravljanje, online nastavnik, bilješke s predavanja.',
+  'training.remoteWaiting': 'Prvo pokrenite tečaj na svom računalu i ovo će odmah postati daljinski upravljač.',
   'training.remoteForeign': '{name} je domaćin ove obuke.',
   'training.remoteRotate': 'Okrenite telefon na stranu da biste koristili daljinski upravljač.',
   'training.remoteNotesEmpty': 'Na ovoj stranici nema bilježaka s predavanja.',

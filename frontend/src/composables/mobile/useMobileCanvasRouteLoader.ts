@@ -238,7 +238,14 @@ export function useMobileCanvasRouteLoader(options: UseMobileCanvasRouteLoaderOp
     await nextTick()
     replayKittyPendingCanvasAction()
     await featureFlagsStore.fetchFlags()
-    await savedDiagramsStore.fetchDiagrams()
+    const openingDiagramIdRaw = route.query.diagramId ?? route.query.diagram_id
+    const openingDiagramId =
+      typeof openingDiagramIdRaw === 'string' ? openingDiagramIdRaw : undefined
+    if (openingDiagramId) {
+      void savedDiagramsStore.fetchDiagrams()
+    } else {
+      await savedDiagramsStore.fetchDiagrams()
+    }
 
     // The route watcher starts activate() without awaiting it. Join that fetch
     // before the draft load so the title and draft bind see the assignment.

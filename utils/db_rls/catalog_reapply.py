@@ -63,6 +63,12 @@ _SHARE_ACCESS = (
     ") "
     "OR rls_platform_admin_only()"
 )
+_SHARE_LINK_ACCESS = (
+    "EXISTS ("
+    "SELECT 1 FROM diagrams d "
+    "WHERE d.id = diagram_id AND d.user_id = rls_current_user_id()"
+    ") OR rls_platform_admin_only() OR rls_is_system_mode()"
+)
 _COVER_WRITE = (
     "EXISTS ("
     "SELECT 1 FROM case_square_posts p "
@@ -143,6 +149,7 @@ _ONE_OFF_TABLES = (
     "case_square_posts",
     "case_square_staff_grants",
     *_FOLDER_TABLES,
+    "diagram_share_links",
     "diagram_shares",
     *_CLASSROOM_TABLES,
     "mindmate_seminar_background_files",
@@ -235,6 +242,7 @@ def _reapply_one_off_policies() -> None:
         MINDMATE_COLLAB_MINUTES_DRAFT_EXPR,
     )
     _policy_all("diagram_shares", "diagram_shares_all", _SHARE_ACCESS)
+    _policy_split("diagram_share_links", _SHARE_LINK_ACCESS, _SHARE_LINK_ACCESS)
     for table in _FOLDER_TABLES:
         _policy_split(table, _USER_OR_STAFF, _USER_OR_STAFF)
     for table in _SYSTEM_TABLES:

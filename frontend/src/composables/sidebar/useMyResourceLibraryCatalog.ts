@@ -4,8 +4,11 @@
  */
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
+import { useQueryClient } from '@tanstack/vue-query'
+
 import { useLanguage } from '@/composables'
 import { useConversations, usePinnedConversations } from '@/composables/queries'
+import { difyKeys } from '@/composables/queries/difyKeys'
 import { useMindmateFolders } from '@/composables/queries/useMindmateFolderQueries'
 import {
   type SeminarLibraryKind,
@@ -48,10 +51,15 @@ const KNOWN_DIAGRAM_TYPES = new Set([
 export function useMyResourceLibraryCatalog() {
   const { t, currentLanguage } = useLanguage()
   const authStore = useAuthStore()
+  const queryClient = useQueryClient()
   const savedDiagramsStore = useSavedDiagramsStore()
-  const { data: conversationsData, isLoading: conversationsLoading } = useConversations()
+  const {
+    data: conversationsData,
+    isLoading: conversationsLoading,
+    isError: conversationsLoadFailed,
+  } = useConversations()
   const { data: pinnedData } = usePinnedConversations()
-  const { data: conversationFolders } = useMindmateFolders()
+  const { data: conversationFolders, isError: conversationFoldersLoadFailed } = useMindmateFolders()
 
   const filter = ref<ResourceFilter>('all')
   const sheetKind = ref<DiagramSheetKind>('all')
@@ -59,8 +67,10 @@ export function useMyResourceLibraryCatalog() {
   const searchQuery = ref('')
   const seminars = ref<LibrarySeminarRow[]>([])
   const seminarsLoading = ref(false)
+  const seminarsLoadFailed = ref(false)
   const sheets = ref<LibraryLearningSheet[]>([])
   const sheetsLoading = ref(false)
+  const sheetsLoadFailed = ref(false)
   const filters: ResourceFilter[] = [...RESOURCE_FILTERS]
 
   function kindLabel(kind: ResourceKind): string {
@@ -201,6 +211,10 @@ export function useMyResourceLibraryCatalog() {
     return sheets.value.find((sheet) => sheet.id === item.id)
   }
 
+  function removeSheet(sheetId: string): void {
+    sheets.value = sheets.value.filter((sheet) => sheet.id !== sheetId)
+  }
+
   function resourceHaystack(item: LibraryResource): string {
     const seminar = seminarOf(item)
     const sheet = sheetOf(item)
@@ -285,12 +299,32 @@ export function useMyResourceLibraryCatalog() {
     return t(seminarModeLabelKey(seminarOf(item)))
   }
 
+  function diagramOf(item: LibraryResource) {
+    if (item.kind !== 'diagram') {
+      return undefined
+    }
+    return savedDiagramsStore.diagrams.find((row) => String(row.id) === item.id)
+  }
+
+  function diagramMenuList(item: LibraryResource) {
+    const diagram = diagramOf(item)
+    return diagram ? [diagram] : []
+  }
+
+  function conversationFiled(item: LibraryResource): boolean {
+    if (item.kind !== 'conversation') {
+      return false
+    }
+    return Boolean(
+      conversationFolders.value?.assignments.some((row) => row.conversation_id === item.id)
+    )
+  }
+
   function canCopyDiagram(item: LibraryResource): boolean {
     if (item.kind !== 'diagram') {
       return false
     }
-    const diagram = savedDiagramsStore.diagrams.find((row) => String(row.id) === item.id)
-    return diagram?.share_role !== 'recipient'
+    return diagramOf(item)?.share_role !== 'recipient'
   }
 
   function canManage(item: LibraryResource): boolean {
@@ -310,13 +344,21 @@ export function useMyResourceLibraryCatalog() {
   async function loadSheets(): Promise<void> {
     if (!authStore.isAuthenticated) {
       sheets.value = []
+      sheetsLoadFailed.value = false
       return
     }
-    sheetsLoading.value = true
+    const keepVisible = sheets.value.length > 0
+    if (!keepVisible) {
+      sheetsLoading.value = true
+    }
+    sheetsLoadFailed.value = false
     try {
       sheets.value = await listLibraryLearningSheets()
     } catch {
-      sheets.value = []
+      if (!keepVisible) {
+        sheets.value = []
+      }
+      sheetsLoadFailed.value = true
     } finally {
       sheetsLoading.value = false
     }
@@ -325,16 +367,19 @@ export function useMyResourceLibraryCatalog() {
   async function loadSeminars(): Promise<void> {
     if (!authStore.isAuthenticated) {
       seminars.value = []
+      seminarsLoadFailed.value = false
       return
     }
     seminarsLoading.value = true
+    seminarsLoadFailed.value = false
     try {
       for (let attempt = 0; attempt < 3; attempt += 1) {
         try {
-          seminars.value = await fetchLibrarySeminars(Number(authStore.user?.id) || 0)
+          seminars.value = await fetchLibrarySeminars()
           return
         } catch {
           if (attempt === 2) {
+            seminarsLoadFailed.value = true
             return
           }
           await new Promise((resolve) => {
@@ -351,11 +396,16 @@ export function useMyResourceLibraryCatalog() {
     if (!authStore.isAuthenticated) {
       seminars.value = []
       sheets.value = []
+      seminarsLoadFailed.value = false
+      sheetsLoadFailed.value = false
       return
     }
     void savedDiagramsStore.fetchDiagrams()
     void loadSeminars()
     void loadSheets()
+    void queryClient.invalidateQueries({ queryKey: difyKeys.conversations() })
+    void queryClient.invalidateQueries({ queryKey: difyKeys.pinned() })
+    void queryClient.invalidateQueries({ queryKey: difyKeys.mindmateFolders() })
   }
 
   function onLibraryVisibility(): void {
@@ -386,8 +436,16 @@ export function useMyResourceLibraryCatalog() {
   return {
     t,
     conversationsData,
+    conversationsLoadFailed,
+    conversationFolders,
+    conversationFoldersLoadFailed,
     seminars,
+    seminarsLoadFailed,
+    diagramsLoadFailed: computed(() => Boolean(savedDiagramsStore.error)),
+    diagramFoldersLoadFailed: computed(() => savedDiagramsStore.foldersLoadFailed),
     sheets,
+    sheetsLoading,
+    sheetsLoadFailed,
     filter,
     sheetKind,
     seminarKind,
@@ -412,5 +470,8 @@ export function useMyResourceLibraryCatalog() {
     canCopyDiagram,
     canManage,
     sheetOf,
+    diagramMenuList,
+    conversationFiled,
+    removeSheet,
   }
 }

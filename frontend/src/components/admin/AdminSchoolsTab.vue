@@ -104,6 +104,7 @@ const trendOrg = ref<{
   name: string
   id?: number
   display_name?: string
+  public_subdomain?: string | null
   is_active?: boolean
   user_count?: number
   expires_at?: string | null
@@ -168,6 +169,7 @@ function openTrendModal(
     name: String(row.name ?? ''),
     id: row.id as number | undefined,
     display_name: row.display_name as string | undefined,
+    public_subdomain: (row.public_subdomain as string | null | undefined) ?? null,
     is_active: row.is_active as boolean | undefined,
     user_count: (row.user_count as number) ?? 0,
     expires_at: row.expires_at as string | null | undefined,
@@ -216,6 +218,7 @@ function syncTrendOrgFromSchools() {
       ...currentTrend,
       name: String(updated.name ?? currentTrend.name),
       display_name: updated.display_name as string | undefined,
+      public_subdomain: (updated.public_subdomain as string | null | undefined) ?? null,
       is_active: updated.is_active as boolean | undefined,
       user_count: (updated.user_count as number) ?? 0,
       expires_at: updated.expires_at as string | null | undefined,
@@ -631,6 +634,7 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
       :org-name="trendOrg?.name"
       :org-id="trendOrg?.id"
       :org-display-name="trendOrg?.display_name"
+      :org-public-subdomain="trendOrg?.public_subdomain"
       :org-is-active="trendOrg?.is_active"
       :org-user-count="trendOrg?.user_count ?? 0"
       :org-expires-at="trendOrg?.expires_at"

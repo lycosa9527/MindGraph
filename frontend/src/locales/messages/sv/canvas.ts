@@ -17,8 +17,7 @@ export default {
   'canvas.export.librarySaved': 'Saved to My outcomes',
   'canvas.export.pdfError': 'PDF-export misslyckades, försök igen',
   'canvas.export.pdfSuccess': 'PDF-exporten lyckades',
-  'canvas.export.clipboardFallback':
-    'Det gick inte att skriva till urklipp, laddade ner PNG istället',
+  'canvas.export.clipboardFallback': 'Det gick inte att skriva till urklipp, laddade ner PNG istället',
   'canvas.export.pngError': 'PNG-export misslyckades, försök igen',
   'canvas.export.pngSuccess': 'PNG-bilden har exporterats',
   'canvas.export.svgError': 'SVG-export misslyckades, försök igen',
@@ -34,10 +33,8 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'Horisontell',
   'canvas.exportOptions.layoutPortrait': 'porträtt',
   'canvas.worksheetText.cancel': 'Avboka',
-  'canvas.worksheetText.defaultInstruction':
-    'Lägg till motsvarande innehåll i det tomma utrymmet för att förbättra diagrammets övergripande struktur.',
-  'canvas.worksheetText.dragDiagramHint':
-    'Dra för att justera position · Dra i hörnen för att zooma',
+  'canvas.worksheetText.defaultInstruction': 'Lägg till motsvarande innehåll i det tomma utrymmet för att förbättra diagrammets övergripande struktur.',
+  'canvas.worksheetText.dragDiagramHint': 'Dra för att justera position · Dra i hörnen för att zooma',
   'canvas.worksheetText.alignGroup': 'Justering av ikoner',
   'canvas.worksheetText.alignLeft': 'vänsterjusterad',
   'canvas.worksheetText.alignRight': 'Justera höger',
@@ -45,10 +42,8 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Visa QR-koden i nedre högra hörnet av studiebladet',
   'canvas.worksheetText.sheetQrFailed': 'Generering av QR-koder misslyckades, försök igen',
   'canvas.worksheetText.classPersonal': 'Klassanpassning',
-  'canvas.worksheetText.classPersonalHint':
-    'Exportera efter klassstorlek, en sida per person, QR-kod med serienummer',
-  'canvas.worksheetText.classPersonalFailed':
-    'Det gick inte att generera klassens studieblad, försök igen',
+  'canvas.worksheetText.classPersonalHint': 'Exportera efter klassstorlek, en sida per person, QR-kod med serienummer',
+  'canvas.worksheetText.classPersonalFailed': 'Det gick inte att generera klassens studieblad, försök igen',
   'canvas.worksheetText.classPersonalEmpty': 'Det finns inga elever i den här klassen ännu',
   'canvas.worksheetText.classPersonalNone': 'Det finns inga klasser tillgängliga för export ännu',
   'canvas.worksheetText.centerDiagram': 'centrum',
@@ -62,21 +57,17 @@ export default {
   'canvas.worksheetText.hide': 'dölja',
   'canvas.worksheetText.instructionLabel': 'Beskrivningstext',
   'canvas.worksheetText.instructionPrefix': 'Behöva:',
-  'canvas.worksheetText.modalHint':
-    'Att exportera PDF är lätt att skriva ut; vid export av dokumentet kan fält som namn redigeras och ikonen förblir en bild.',
-  'canvas.worksheetText.headerCaptureFailed':
-    'Generering av studiebladshuvud misslyckades och en PDF utan rubrik har exporterats.',
+  'canvas.worksheetText.modalHint': 'Att exportera PDF är lätt att skriva ut; vid export av dokumentet kan fält som namn redigeras och ikonen förblir en bild.',
+  'canvas.worksheetText.headerCaptureFailed': 'Generering av studiebladshuvud misslyckades och en PDF utan rubrik har exporterats.',
   'canvas.worksheetText.modalTitle': 'Exportera till DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'Studera singelläge',
   'canvas.worksheetText.learningSheetModeOn': 'sätta på',
   'canvas.worksheetText.learningSheetModeOff': 'stängning',
   'canvas.worksheetText.learningSheetPanelTitle': 'Studera enstaka rubrik',
-  'canvas.worksheetText.learningSheetPanelHint':
-    'Följande alternativ är endast tillgängliga i studiebladsläge och kommer att visas ovanför ikonen.',
+  'canvas.worksheetText.learningSheetPanelHint': 'Följande alternativ är endast tillgängliga i studiebladsläge och kommer att visas ovanför ikonen.',
   'canvas.worksheetText.exportSettings': 'Exportalternativ',
   'canvas.worksheetText.previewDiagram': 'Illustration',
-  'canvas.worksheetText.previewEmpty':
-    'När du har slagit på fältet kan du förhandsgranska studiebladets rubrik.',
+  'canvas.worksheetText.previewEmpty': 'När du har slagit på fältet kan du förhandsgranska studiebladets rubrik.',
   'canvas.worksheetText.previewFailed': 'Det gick inte att generera grafisk förhandsvisning.',
   'canvas.worksheetText.previewLabel': 'Förhandsvisning',
   'canvas.worksheetText.previewLoading': 'Fångar ikon...',
@@ -108,26 +99,17 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Kontrast upp och ner',
   'canvas.worksheetText.compareSourceCurrent': 'nuvarande duk',
   'canvas.worksheetText.compareSnapshotOption': 'Version {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint':
-    'Du kan välja den aktuella arbetsytan; om det finns flera modellresultat eller historiska versioner kommer de också att visas i listan.',
-  'canvas.worksheetText.compareCaptureFailed':
-    'Export av dubbel bildjämförelse misslyckades, försök igen senare.',
+  'canvas.worksheetText.compareSourcesHint': 'Du kan välja den aktuella arbetsytan; om det finns flera modellresultat eller historiska versioner kommer de också att visas i listan.',
+  'canvas.worksheetText.compareCaptureFailed': 'Export av dubbel bildjämförelse misslyckades, försök igen senare.',
   'canvas.worksheetText.compareNeedTwo': 'Välj en ikonkälla för varje sida.',
-  'canvas.import.invalidFile':
-    'Ogiltig diagramfil. Välj MindGraph .mg, .cmap, .xmind, .mm eller .emmx.',
+  'canvas.import.invalidFile': 'Ogiltig diagramfil. Välj MindGraph .mg, .cmap, .xmind, .mm eller .emmx.',
   'canvas.import.parseError': 'Det gick inte att analysera bildfilen, försök igen',
-  'canvas.import.cmapHeuristicSemantics':
-    'Denna CmapTools-fil använder textsekvensregression för att härleda anslutningsförhållandet. Vänligen kontrollera det mot originalbilden på duken.',
-  'canvas.import.cmapConnectionFallback':
-    'Semantiska relationer återvinns baserat på IHMC-grafkopplingar snarare än propositionella objekt.',
-  'canvas.import.cmapEmptyLayout':
-    'Nodkoordinater har inte återställts och layouten har genererats automatiskt igen.',
-  'canvas.import.cmapLayoutLabelCollision':
-    'Duplicerade koncepttaggar delar layoutankare, och vissa importpositioner kan vara felaktiga.',
-  'canvas.import.cmapLayoutFailed':
-    'Ett undantag inträffade vid layoutanalys och koordinaterna har genererats automatiskt istället.',
-  'canvas.reset.confirmBody':
-    'Är du säker på att du vill återställa? Den nuvarande representationen, nodpaletten och allt annat kommer att gå förlorade och kan inte återställas.',
+  'canvas.import.cmapHeuristicSemantics': 'Denna CmapTools-fil använder textsekvensregression för att härleda anslutningsförhållandet. Vänligen kontrollera det mot originalbilden på duken.',
+  'canvas.import.cmapConnectionFallback': 'Semantiska relationer återvinns baserat på IHMC-grafkopplingar snarare än propositionella objekt.',
+  'canvas.import.cmapEmptyLayout': 'Nodkoordinater har inte återställts och layouten har genererats automatiskt igen.',
+  'canvas.import.cmapLayoutLabelCollision': 'Duplicerade koncepttaggar delar layoutankare, och vissa importpositioner kan vara felaktiga.',
+  'canvas.import.cmapLayoutFailed': 'Ett undantag inträffade vid layoutanalys och koordinaterna har genererats automatiskt istället.',
+  'canvas.reset.confirmBody': 'Är du säker på att du vill återställa? Den nuvarande representationen, nodpaletten och allt annat kommer att gå förlorade och kan inte återställas.',
   'canvas.reset.confirmButton': 'återställa',
   'canvas.reset.confirmTitle': 'Återställ till standardmall',
   'canvas.reset.warnSelectType': 'Det går inte att återställa: Välj ikontyp först',
@@ -135,22 +117,17 @@ export default {
   'canvas.shortcutGuide.shortLabel': 'genvägstangent',
   'canvas.shortcutGuide.collapse': 'Komprimera genvägsguide',
   'canvas.shortcutGuide.addChild': 'Lägg till underordnad nod',
-  'canvas.shortcutGuide.addChildDesc':
-    'Lägg snabbt till underordnade noder till den för närvarande valda noden.',
+  'canvas.shortcutGuide.addChildDesc': 'Lägg snabbt till underordnade noder till den för närvarande valda noden.',
   'canvas.shortcutGuide.addSibling': 'Lägg till syskonnod',
-  'canvas.shortcutGuide.addSiblingDesc':
-    'Infoga snabbt syskonnoder för den för närvarande valda noden.',
+  'canvas.shortcutGuide.addSiblingDesc': 'Infoga snabbt syskonnoder för den för närvarande valda noden.',
   'canvas.shortcutGuide.editText': 'Redigera text',
-  'canvas.shortcutGuide.editTextDesc':
-    'Öppna inmatningsrutan direkt för att ändra texten, tryck på Enter eller tappa fokus för att automatiskt spara och omedelbart beräkna den nya storleken.',
+  'canvas.shortcutGuide.editTextDesc': 'Öppna inmatningsrutan direkt för att ändra texten, tryck på Enter eller tappa fokus för att automatiskt spara och omedelbart beräkna den nya storleken.',
   'canvas.shortcutGuide.doubleClick': 'Dubbelklicka för att ändra text',
   'canvas.shortcutGuide.deleteNode': 'Ta bort nod',
-  'canvas.shortcutGuide.deleteNodeDesc':
-    'Ta snabbt bort den valda noden och dess undergrenar (rotnoden är skyddad mot oavsiktlig radering).',
+  'canvas.shortcutGuide.deleteNodeDesc': 'Ta snabbt bort den valda noden och dess undergrenar (rotnoden är skyddad mot oavsiktlig radering).',
   'canvas.shortcutGuide.arrowNav': 'Pilknappsnavigering',
   'canvas.shortcutGuide.selectNav': 'Välj navigering',
-  'canvas.shortcutGuide.arrowNavDesc':
-    'Branschens ledande beräkningsmotor för euklidisk geometri. Oavsett typsättningsläge kommer piltangenterna automatiskt att hoppa till och välja den närmaste bästa noden baserat på de faktiska fysiska tvådimensionella koordinaterna för noden på duken, vilket ger en sömlös skyttelkänsla som att använda inbyggd programvara på skrivbordet.',
+  'canvas.shortcutGuide.arrowNavDesc': 'Branschens ledande beräkningsmotor för euklidisk geometri. Oavsett typsättningsläge kommer piltangenterna automatiskt att hoppa till och välja den närmaste bästa noden baserat på de faktiska fysiska tvådimensionella koordinaterna för noden på duken, vilket ger en sömlös skyttelkänsla som att använda inbyggd programvara på skrivbordet.',
   'canvas.shortcutGuide.cancel': 'Avmarkera/redigera',
   'canvas.shortcutGuide.cancelDesc': 'Avmarkera eller redigera med ett klick.',
   'canvas.shortcutGuide.undo': 'Ångra ändringar',
@@ -208,22 +185,62 @@ export default {
   'canvas.toolbar.addSiblingNode': 'peer nod',
   'canvas.toolbar.cannotAddSibling': 'Det går inte att lägga till syskonnod',
   'canvas.toolbar.export': 'Exportera',
+  'canvas.share.button': 'Share',
+  'canvas.share.ribbon': 'Collaborate',
+  'canvas.share.linkPermission': 'Link permission',
+  'canvas.share.copyLink': 'Copy link',
+  'canvas.share.copied': 'Link copied',
+  'canvas.share.copyFailed': 'Could not copy the link',
+  'canvas.share.qr': 'QR code',
+  'canvas.share.email': 'Email',
+  'canvas.share.emailTo': 'Recipient email',
+  'canvas.share.emailPlaceholder': 'Enter their email',
+  'canvas.share.emailSend': 'Send email',
+  'canvas.share.emailSent': 'Email sent',
+  'canvas.share.emailFailed': 'Could not send the email',
+  'canvas.share.emailInvalid': 'Enter a valid email',
+  'canvas.share.emailNotConfigured': 'Email is not configured',
+  'canvas.share.emailSelf': 'You cannot email the share link to yourself',
+  'canvas.share.emailRateLimited': 'Too many emails. Try again shortly',
+  'canvas.share.owner': 'Diagram owner',
+  'canvas.share.canEdit': 'Can edit',
+  'canvas.share.canView': 'Can view',
+  'canvas.share.search': 'Search colleagues',
+  'canvas.share.send': 'Send',
+  'canvas.share.sent': 'Sent',
+  'canvas.share.loadFailed': 'Could not open the share panel',
+  'canvas.share.saveFailed': 'Could not save share settings',
+  'canvas.share.needSave': 'Save this diagram first',
+  'canvas.share.needLogin': 'Sign in to share',
+  'canvas.share.ownerOnly': 'Only the owner can manage sharing',
+  'canvas.share.offline': 'Sharing is unavailable offline',
+  'canvas.share.opening': 'Opening the shared diagram…',
+  'canvas.share.openForbidden': 'This link is limited to specified people',
+  'canvas.share.openMissing': 'This share link is invalid or expired',
+  'canvas.share.loading': 'Loading share settings',
+  'canvas.share.scanHint': 'Scan to open this link',
+  'canvas.share.emptyCandidates': 'No colleagues to add',
+  'canvas.share.remove': 'Remove',
+  'canvas.share.removed': 'Removed',
+  'canvas.share.collabToggle': 'View or edit with others',
+  'canvas.share.audience.org': 'People in this school',
+  'canvas.share.audience.anyone': 'Anyone with the link',
+  'canvas.share.managePeople': 'Manage collaborators',
+  'canvas.share.sendFile': 'Send file',
+  'canvas.share.sendFileDocx': '(.docx)',
+  'canvas.share.sendFileMg': '(.mg)',
   'canvas.toolbar.import': 'importera',
   'canvas.toolbar.importMg': 'Importera diagramfil',
   'canvas.toolbar.importHanddrawn': 'Bilder/handritningar',
   'canvas.toolbar.importHanddrawnInvalidType': 'Välj en JPG-, PNG- eller WebP-bild',
   'canvas.toolbar.importHanddrawnTooLarge': 'Bilden är för stor, max 10 MB',
   'canvas.toolbar.importHanddrawnProgress': 'Känner igen handteckningar...',
-  'canvas.toolbar.importHanddrawnSuccess':
-    'Identifierad och rekonstruerad till redigerbar tankekarta',
-  'canvas.toolbar.importHanddrawnNotDetected':
-    'Den handritade tankekartan kändes inte igen, ändra den till en bild med en tydligare struktur.',
+  'canvas.toolbar.importHanddrawnSuccess': 'Identifierad och rekonstruerad till redigerbar tankekarta',
+  'canvas.toolbar.importHanddrawnNotDetected': 'Den handritade tankekartan kändes inte igen, ändra den till en bild med en tydligare struktur.',
   'canvas.toolbar.importHanddrawnFailed': 'Handritningsigenkänning misslyckades, försök igen',
-  'canvas.toolbar.importHanddrawnApiUnauthorized':
-    'Visionsmodellautentisering misslyckades: Kontrollera om QWEN_API_KEY i .env är en giltig DashScope-nyckel',
+  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Visionsmodellautentisering misslyckades: Kontrollera om QWEN_API_KEY i .env är en giltig DashScope-nyckel',
   'canvas.toolbar.importHanddrawnManualTitle': 'Manuell bekräftelse',
-  'canvas.toolbar.importHanddrawnManualHint':
-    'Bekräfta den igenkända ikontypen och nodtexten och importera den sedan till arbetsytan.',
+  'canvas.toolbar.importHanddrawnManualHint': 'Bekräfta den igenkända ikontypen och nodtexten och importera den sedan till arbetsytan.',
   'canvas.toolbar.importHanddrawnManualType': 'Illustration typ',
   'canvas.toolbar.importHanddrawnManualImport': 'Importera duk',
   'canvas.toolbar.importHanddrawnManualCancel': 'Avboka',
@@ -243,8 +260,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'resonera',
   'canvas.toolbar.importHanddrawnFieldEffects': 'resultat',
   'canvas.toolbar.importHanddrawnFieldOutline': 'gren',
-  'canvas.toolbar.importHanddrawnOutlineHint':
-    'Det finns en nod per rad, och de två första utrymmena på raden representerar nästa nivå.',
+  'canvas.toolbar.importHanddrawnOutlineHint': 'Det finns en nod per rad, och de två första utrymmena på raden representerar nästa nivå.',
   'canvas.toolbar.importHanddrawnFieldStep': 'steg',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'delsteg',
   'canvas.toolbar.importHanddrawnAddStep': 'Lägg till steg',
@@ -253,8 +269,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'analogi par',
   'canvas.toolbar.importHanddrawnPairsHint': 'Varje rad skrivs "vänster | höger".',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'relation',
-  'canvas.toolbar.importHanddrawnRelationshipsHint':
-    'Varje rad skrivs som "startpunkt | relation | slutpunkt".',
+  'canvas.toolbar.importHanddrawnRelationshipsHint': 'Varje rad skrivs som "startpunkt | relation | slutpunkt".',
   'canvas.toolbar.importSuccess': 'Ikonen har importerats',
   'canvas.toolbar.flowStructureApplied': 'Strukturläge ändrat',
   'canvas.toolbar.flowStructureVertical': 'vertikal layout',
@@ -290,20 +305,15 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'Purpur',
   'canvas.toolbar.mindMapThemeRainbow': 'regnbågsgren',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'klassisk',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
-    'Rätt vinkel mitt · Rundade hörn nivå 1 · Understrykning nivå 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'Rätt vinkel mitt · Rundade hörn nivå 1 · Understrykning nivå 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'rät vinkel',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
-    'Högervinkelcentrum · Högervinkelnivå 1 · Högervinkelnivå 2',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Högervinkelcentrum · Högervinkelnivå 1 · Högervinkelnivå 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'bubbla',
-  'canvas.toolbar.mindMapDiagramStyleBubbleDesc':
-    'Bubbelcentrum · Bubbelnivå 1 · Understrykning nivå 2',
+  'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Bubbelcentrum · Bubbelnivå 1 · Understrykning nivå 2',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'Betona',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
-    'Rätt vinkel mitt · Understrykning nivå 1 · Understrykning nivå 2',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'Rätt vinkel mitt · Understrykning nivå 1 · Understrykning nivå 2',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'Mjukt rundade hörn',
-  'canvas.toolbar.mindMapDiagramStyleSoftDesc':
-    'Filécentrum · Ellips nivå 1 · Understrykning nivå 3',
+  'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'Filécentrum · Ellips nivå 1 · Understrykning nivå 3',
   'canvas.toolbar.mindMapThemeMorandi': 'Elegant Morandi',
   'canvas.toolbar.mindMapThemeNordicBlue': 'Klassisk nordisk blå',
   'canvas.toolbar.mindMapThemeObsidianDark': 'Geek Dark',
@@ -339,18 +349,14 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI genererad',
   'canvas.toolbar.aiGenerateTooltip': 'Generera baserat på centralt tema',
   'canvas.toolbar.personalKnowledge': 'personlig kunskapsbas',
-  'canvas.toolbar.personalKnowledgeTooltip':
-    'Välj en personlig kunskapsbasmapp för detta diagram. Nya ikoner används inte som standard.',
-  'canvas.knowledge.emptyIgnored':
-    'Tomma mappar eller filer som ännu inte har bearbetats kommer inte att delta i genereringen.',
+  'canvas.toolbar.personalKnowledgeTooltip': 'Välj en personlig kunskapsbasmapp för detta diagram. Nya ikoner används inte som standard.',
+  'canvas.knowledge.emptyIgnored': 'Tomma mappar eller filer som ännu inte har bearbetats kommer inte att delta i genereringen.',
   'canvas.toolbar.aiGenerating': 'Alstrande…',
   'canvas.toolbar.professionalContent.label': 'Professionellt innehåll',
   'canvas.toolbar.professionalContent.tooltip': 'Välj målgruppssvårighet för AI-genererat innehåll',
-  'canvas.toolbar.professionalContent.panelTitle':
-    'Önskad professionalism av AI-genererat innehåll',
+  'canvas.toolbar.professionalContent.panelTitle': 'Önskad professionalism av AI-genererat innehåll',
   'canvas.toolbar.professionalContent.guideTitle': 'Välj publiksvårighet först',
-  'canvas.toolbar.professionalContent.guideBody':
-    'Klicka här för att välja en scen eller scen, så kommer innehållet som AI-generering, dialogförändringar etc. att organiseras efter svårighetsgraden. Efter valet kommer knappen att få den akademiska scenens etikett.',
+  'canvas.toolbar.professionalContent.guideBody': 'Klicka här för att välja en scen eller scen, så kommer innehållet som AI-generering, dialogförändringar etc. att organiseras efter svårighetsgraden. Efter valet kommer knappen att få den akademiska scenens etikett.',
   'canvas.toolbar.professionalContent.guideAction': 'att välja',
   'canvas.toolbar.professionalContent.guideDismiss': 'visste',
   'canvas.toolbar.professionalContent.level.general.title': 'Universell',
@@ -367,17 +373,12 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'Praktiska scenarier',
   'canvas.toolbar.professionalContent.level.expert.title': 'expert',
   'canvas.toolbar.professionalContent.level.expert.description': 'Djupt förfinad',
-  'canvas.toolbar.professionalContent.notify.preference':
-    'Efterföljande AI-genererat innehåll kommer att vara mer i linje med "{level}" publikens medvetenhetsnivå',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
-    'Efterföljande AI-genererat innehåll kommer att vara i en "universell" stil, utan ytterligare svårighetsbegränsningar.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated':
-    'Det aktuella innehållet är "{current}" svårighetsgrad; i framtiden kommer jag att trycka på "{next}" för att hjälpa dig att generera den.',
-  'canvas.toolbar.professionalContent.audienceLine':
-    'Aktuell målgrupp: {level} (nedifrån [Professionellt innehåll])',
+  'canvas.toolbar.professionalContent.notify.preference': 'Efterföljande AI-genererat innehåll kommer att vara mer i linje med "{level}" publikens medvetenhetsnivå',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'Efterföljande AI-genererat innehåll kommer att vara i en "universell" stil, utan ytterligare svårighetsbegränsningar.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated': 'Det aktuella innehållet är "{current}" svårighetsgrad; i framtiden kommer jag att trycka på "{next}" för att hjälpa dig att generera den.',
+  'canvas.toolbar.professionalContent.audienceLine': 'Aktuell målgrupp: {level} (nedifrån [Professionellt innehåll])',
   'canvas.toolbar.educationStage': 'akademisk period',
-  'canvas.toolbar.educationStageTooltip':
-    'Välj det akademiska stadiet för att påverka djupet av AI-genererat innehåll.',
+  'canvas.toolbar.educationStageTooltip': 'Välj det akademiska stadiet för att påverka djupet av AI-genererat innehåll.',
   'canvas.toolbar.educationStageClear': 'Universell',
   'canvas.toolbar.educationStagePrimary': 'grundskolan',
   'canvas.toolbar.educationStageMiddle': 'högstadiet',
@@ -408,8 +409,7 @@ export default {
   'canvas.toolbar.causeAdded': 'Orsaksnod tillagd',
   'canvas.toolbar.childAdded': 'Barn har lagts till',
   'canvas.toolbar.collabAiBlocked': 'I samarbetsläge kan endast ikonägaren använda AI-generering',
-  'canvas.toolbar.collabGuestFeatureBlocked':
-    'Den här funktionen är inte tillgänglig när du går med som en samarbetsgäst.',
+  'canvas.toolbar.collabGuestFeatureBlocked': 'Den här funktionen är inte tillgänglig när du går med som en samarbetsgäst.',
   'canvas.toolbar.colorLabel': 'färg',
   'canvas.toolbar.conceptGeneration': 'skapa koncept',
   'canvas.toolbar.conceptMapModesDev': 'Funktionen för konceptkartläge är under utveckling',
@@ -430,13 +430,11 @@ export default {
   'canvas.toolbar.exit': 'sluta',
   'canvas.toolbar.exitFullscreen': 'Avsluta helskärm',
   'canvas.toolbar.highlighter': 'överstrykningspenna',
-  'canvas.toolbar.highlighterTooltip':
-    'Använd anteckningar på arbetsytan och rensa dem automatiskt när du avslutar demon',
+  'canvas.toolbar.highlighterTooltip': 'Använd anteckningar på arbetsytan och rensa dem automatiskt när du avslutar demon',
   'canvas.toolbar.highlighterChooseColor': 'highlighter färg',
   'canvas.toolbar.highlighterPaletteAria': 'Välj highlighterfärg',
   'canvas.toolbar.insertEquation': 'Infoga formel',
-  'canvas.toolbar.insertEquationTooltip':
-    'Infoga en inline-formel ($...$) vid markören; om du inte redigerar, lägg till den valda noden',
+  'canvas.toolbar.insertEquationTooltip': 'Infoga en inline-formel ($...$) vid markören; om du inte redigerar, lägg till den valda noden',
   'canvas.toolbar.insertEquationSelectNode': 'Välj en nod först',
   'canvas.toolbar.insertEquationDialogTitle': 'Infoga formel',
   'canvas.toolbar.insertEquationLoading': 'Laddar ekvationsredigerare...',
@@ -470,7 +468,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'mittpunkt',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
+  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2bh',
@@ -491,7 +489,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Sinussats',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'Cosinus(α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'Sinus(α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
+  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Dubbel vinkel',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Aritmetisk godkänd term',
@@ -557,12 +555,10 @@ export default {
   'canvas.presentationTimer.exitTimer': 'sluta',
   'canvas.presentationTimer.startPresenting': 'börja talet',
   'canvas.presentationTimer.closeHud': 'Stäng timern',
-  'canvas.cachedResult.notice':
-    'Cachelagra resultat och använd funktionen igen för att få nya resultat',
+  'canvas.cachedResult.notice': 'Cachelagra resultat och använd funktionen igen för att få nya resultat',
   'canvas.classroomRemote.ariaLabel': 'Klassrums flytande verktyg',
   'canvas.classroomRemote.formatPainter': 'Formatmålare',
-  'canvas.classroomRemote.resetPosition':
-    'Dubbelklicka på titelraden för att återställa position och storlek',
+  'canvas.classroomRemote.resetPosition': 'Dubbelklicka på titelraden för att återställa position och storlek',
   'canvas.classroomRemote.resize': 'Dra för att ändra storlek',
   'canvas.classroomRemote.tabTopics': 'tema',
   'canvas.classroomRemote.tabView': 'se',
@@ -577,8 +573,7 @@ export default {
   'canvas.classroomRemote.topicsReset': 'Återställ standard',
   'canvas.classroomRemote.topicsTitle': 'Förinställda teman',
   'canvas.presentation.learningSheetConfirmTitle': 'Går du in på visningen?',
-  'canvas.presentation.learningSheetConfirmBody':
-    'Du redigerar fortfarande knockout-parentesdiagrammet. Om du går in i showen avslutas den urholkade redigeringen och det urholkade innehållet kommer att behållas. Fortsätta?',
+  'canvas.presentation.learningSheetConfirmBody': 'Du redigerar fortfarande knockout-parentesdiagrammet. Om du går in i showen avslutas den urholkade redigeringen och det urholkade innehållet kommer att behållas. Fortsätta?',
   'canvas.presentation.learningSheetConfirmProceed': 'Gå till showen',
   'canvas.presentationContextMenu.laserPointer': 'laserpekare',
   'canvas.presentationContextMenu.spotlight': 'strålkastare',
@@ -636,8 +631,7 @@ export default {
   'canvas.subgraphPreview.enterNodeTextFirst': 'Ange giltig ämnestext för noden först',
   'canvas.subgraphPreview.topicNodeNotSupported': 'Välj grennoder för att generera subgrafer',
   'canvas.subgraphPreview.historyLabel': 'Intelligent generering av subgrafer',
-  'canvas.toolbar.formatBrushActivated':
-    'Stilen har kopierats, klicka på målnoden en gång för att tillämpa den. Dubbelklicka på Format Painter för att tillämpa den kontinuerligt (Esc eller klicka på det tomma utrymmet för att avbryta)',
+  'canvas.toolbar.formatBrushActivated': 'Stilen har kopierats, klicka på målnoden en gång för att tillämpa den. Dubbelklicka på Format Painter för att tillämpa den kontinuerligt (Esc eller klicka på det tomma utrymmet för att avbryta)',
   'canvas.toolbar.formatBrushApplied': 'Format tillämpat på {count} noder',
   'canvas.toolbar.formatBrushApplyFailed': 'Det gick inte att tillämpa formatering på valda noder',
   'canvas.toolbar.formatBrushCancelled': 'Formateringspenseln avbröts',
@@ -648,19 +642,15 @@ export default {
   'canvas.toolbar.layoutDirectionToggled': 'Layoutriktningen ändras',
   'canvas.toolbar.learningSheetRestored': 'Studiebladet har återställts',
   'canvas.toolbar.moreAppConceptMapModes': 'koncept karta mönster',
-  'canvas.toolbar.moreAppConceptMapModesDesc':
-    'För närvarande standardläget, fler lägen kommer att släppas snart',
+  'canvas.toolbar.moreAppConceptMapModesDesc': 'För närvarande standardläget, fler lägen kommer att släppas snart',
   'canvas.toolbar.moreAppLearningSheet': 'Ihåligt parentesdiagram',
-  'canvas.toolbar.moreAppLearningSheetDesc':
-    'Lämna det tomt slumpmässigt, det är ett bra sätt att studera och granska',
+  'canvas.toolbar.moreAppLearningSheetDesc': 'Lämna det tomt slumpmässigt, det är ett bra sätt att studera och granska',
   'canvas.toolbar.moreAppWaterfall': 'AI-brainstorming',
-  'canvas.toolbar.moreAppWaterfallDesc':
-    'Välj bland batchnoder för att göra divergent och konvergent tänkande explicit',
+  'canvas.toolbar.moreAppWaterfallDesc': 'Välj bland batchnoder för att göra divergent och konvergent tänkande explicit',
   'canvas.toolbar.moreAppSnapshot': 'Ögonblicksbild',
   'canvas.toolbar.moreAppSnapshotDesc': 'Spara en version av den aktuella ikonen (upp till 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'översätta',
-  'canvas.toolbar.moreAppTranslateLabelDesc':
-    'Använd AI för att översätta alla nod- och anslutningsetiketter i diagrammet enligt det aktuella gränssnittsspråket',
+  'canvas.toolbar.moreAppTranslateLabelDesc': 'Använd AI för att översätta alla nod- och anslutningsetiketter i diagrammet enligt det aktuella gränssnittsspråket',
   'canvas.toolbar.translateLabelTitle': 'Översättning ikon',
   'canvas.toolbar.translateLabelSource': 'Taggar som ska översättas ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'målspråk',
@@ -668,38 +658,28 @@ export default {
   'canvas.toolbar.translateLabelConfirm': 'översätta',
   'canvas.toolbar.translateLabelSelectOne': 'Välj endast en nod innan du översätter',
   'canvas.toolbar.translateLabelEmpty': 'Den valda noden har ingen översättningsbar text',
-  'canvas.toolbar.translateLabelDiagramEmpty':
-    'Den aktuella ikonen har ingen översättningsbar text',
+  'canvas.toolbar.translateLabelDiagramEmpty': 'Den aktuella ikonen har ingen översättningsbar text',
   'canvas.toolbar.translateLabelAndMore': 'Det finns {n} objekt som inte visas...',
   'canvas.toolbar.translateLabelInProgress': 'Översätter ikon...',
   'canvas.toolbar.translateLabelBannerTitle': 'Översätta ikonen',
-  'canvas.toolbar.translateLabelFallbackEnInfo':
-    'Det aktuella gränssnittsspråket stöds inte som översättningsmål, och engelska utdata kommer att användas.',
+  'canvas.toolbar.translateLabelFallbackEnInfo': 'Det aktuella gränssnittsspråket stöds inte som översättningsmål, och engelska utdata kommer att användas.',
   'canvas.toolbar.translateLabelFailed': 'Översättningen misslyckades, försök igen senare',
   'canvas.toolbar.translateLabelDone': 'Översättningen är klar',
   'canvas.toolbar.moreAppVirtualKeyboard': 'virtuellt tangentbord',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc':
-    'Engelskt tangentbord på skärmen; för kinesiska och andra språk, använd systeminmatningsmetoden',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'Engelskt tangentbord på skärmen; för kinesiska och andra språk, använd systeminmatningsmetoden',
   'canvas.toolbar.virtualKeyboardClose': 'Stäng tangentbordet',
-  'canvas.toolbar.virtualKeyboardFocusHint':
-    'Om du väljer en nod och matar in den direkt rensas det ursprungliga innehållet; Du kan också dubbelklicka på etiketten för att gå in i redigeringen.',
+  'canvas.toolbar.virtualKeyboardFocusHint': 'Om du väljer en nod och matar in den direkt rensas det ursprungliga innehållet; Du kan också dubbelklicka på etiketten för att gå in i redigeringen.',
   'canvas.toolbar.virtualKeyboardIme': 'Systeminmatningsmetod',
-  'canvas.toolbar.virtualKeyboardImeHint':
-    'Använd det fysiska tangentbordet eller systemtangentbordet för att mata in. Kandidatfönstret tillhandahålls av systeminmatningsmetoden.',
+  'canvas.toolbar.virtualKeyboardImeHint': 'Använd det fysiska tangentbordet eller systemtangentbordet för att mata in. Kandidatfönstret tillhandahålls av systeminmatningsmetoden.',
   'canvas.toolbar.snapshotSaveFirst': 'Spara ikonen först och ta sedan en ögonblicksbild',
   'canvas.toolbar.snapshotTaken': 'Ögonblicksbilden {n} har sparats',
   'canvas.toolbar.snapshotFailed': 'Det gick inte att spara ögonblicksbilden, försök igen',
-  'canvas.toolbar.snapshotTooLarge':
-    'Ögonblicksbilden är för stor (max {max} KB). Förenkla bildinnehållet och försök igen.',
+  'canvas.toolbar.snapshotTooLarge': 'Ögonblicksbilden är för stor (max {max} KB). Förenkla bildinnehållet och försök igen.',
   'canvas.toolbar.snapshotRateLimited': 'Ögonblicksbilden är för ofta, försök igen senare.',
-  'canvas.toolbar.snapshotDiagramNotFound':
-    'Ingen ikon hittades. Uppdatera sidan eller öppna från biblioteket.',
-  'canvas.library.diagramNotFound':
-    'Ikonen hittades inte, kan ha tagits bort. Öppna andra kartor från galleriet.',
-  'canvas.library.saveBeforeSwitchFailed':
-    'Den aktuella kartan kan inte sparas innan du byter, vänligen stanna här och försök igen.',
-  'canvas.toolbar.snapshotConflict':
-    'Det gick inte att spara ögonblicksbilden (konflikt). Försök igen.',
+  'canvas.toolbar.snapshotDiagramNotFound': 'Ingen ikon hittades. Uppdatera sidan eller öppna från biblioteket.',
+  'canvas.library.diagramNotFound': 'Ikonen hittades inte, kan ha tagits bort. Öppna andra kartor från galleriet.',
+  'canvas.library.saveBeforeSwitchFailed': 'Den aktuella kartan kan inte sparas innan du byter, vänligen stanna här och försök igen.',
+  'canvas.toolbar.snapshotConflict': 'Det gick inte att spara ögonblicksbilden (konflikt). Försök igen.',
   'canvas.toolbar.newAssociation': 'Ny association',
   'canvas.toolbar.newAttribute': 'nya fastigheter',
   'canvas.toolbar.newBranch': 'ny gren',
@@ -725,24 +705,17 @@ export default {
   'canvas.toolbar.delete': 'radera',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'Välj först en gren eller undernod',
-  'canvas.toolbar.selectCategoryOrLeafDelete':
-    'Vänligen välj en kategori eller underpunktsnod (ämnesnoder kan inte tas bort)',
-  'canvas.toolbar.selectCauseOrEffectForAdd':
-    'Välj orsaken eller resultatnoden först (välj inte den mellanliggande händelsen), tryck sedan på Enter för att lägga till i samma kolumn',
-  'canvas.toolbar.selectTreeBranchForChild':
-    'Vänligen välj en kategori eller en post under en kategori för att lägga till underobjekt, eller välj ett ämne för att lägga till en ny kategori',
+  'canvas.toolbar.selectCategoryOrLeafDelete': 'Vänligen välj en kategori eller underpunktsnod (ämnesnoder kan inte tas bort)',
+  'canvas.toolbar.selectCauseOrEffectForAdd': 'Välj orsaken eller resultatnoden först (välj inte den mellanliggande händelsen), tryck sedan på Enter för att lägga till i samma kolumn',
+  'canvas.toolbar.selectTreeBranchForChild': 'Vänligen välj en kategori eller en post under en kategori för att lägga till underobjekt, eller välj ett ämne för att lägga till en ny kategori',
   'canvas.toolbar.selectNodesFirst': 'Välj nod och kör',
   'canvas.toolbar.nodeStyleFollow': 'följ noden',
-  'canvas.toolbar.nodeStyleFollowHint':
-    'När den är aktiverad följer nodstilsfältet den valda noden; när den är avstängd är den dold.',
+  'canvas.toolbar.nodeStyleFollowHint': 'När den är aktiverad följer nodstilsfältet den valda noden; när den är avstängd är den dold.',
   'canvas.toolbar.selectNodesToDelete': 'Välj den nod som ska raderas först',
-  'canvas.toolbar.selectPartForSubpart':
-    'Vänligen välj först den nod som du vill lägga till ett underavsnitt till',
+  'canvas.toolbar.selectPartForSubpart': 'Vänligen välj först den nod som du vill lägga till ett underavsnitt till',
   'canvas.toolbar.selectNodeForNextLevel': 'Välj noden för att lägga till nästa nivå först',
-  'canvas.toolbar.selectPartThenEnter':
-    'Välj några noder och tryck på Enter för att lägga till underdelar',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
-    'Välj en likhets- eller skillnadsnod (ämnesnoder kan inte tas bort)',
+  'canvas.toolbar.selectPartThenEnter': 'Välj några noder och tryck på Enter för att lägga till underdelar',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'Välj en likhets- eller skillnadsnod (ämnesnoder kan inte tas bort)',
   'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'Välj likhets- eller skillnadsnoden först',
   'canvas.toolbar.selectStepForSubstep': 'Välj först den stegnod där du vill lägga till understeg',
   'canvas.toolbar.similarityWithIndex': 'Likheter {n}',
@@ -794,8 +767,7 @@ export default {
   'canvas.topBar.schoolCollab': 'Samarbete på campus',
   'canvas.topBar.zhihuiUnavailable': 'Smart Drawing-diagram är för närvarande inte tillgängliga',
   'canvas.topBar.zhihuiNeedMindmap': 'Illustration stöder endast mindmapping',
-  'canvas.topBar.zhihuiSaveFailed':
-    'Det gick inte att spara kartan och kan inte öppna den genererade kartan.',
+  'canvas.topBar.zhihuiSaveFailed': 'Det gick inte att spara kartan och kan inte öppna den genererade kartan.',
   'canvas.topBar.sharedCollab': 'Samarbeta tillsammans',
   'canvas.topBar.teachingDesign': 'MindMate AI',
   'canvas.subtitles.tooltip': 'Live undertexter (mikrofon)',
@@ -803,34 +775,29 @@ export default {
   'canvas.subtitles.listening': 'Lyssnande…',
   'canvas.subtitles.micFailed': 'Det går inte att använda mikrofonen.',
   'canvas.subtitles.micUnavailable': 'Den aktuella webbläsaren kan inte använda mikrofonen.',
-  'canvas.subtitles.wsError':
-    'Undertextanslutning misslyckades, kontrollera nätverks- och inloggningsstatus.',
+  'canvas.subtitles.wsError': 'Undertextanslutning misslyckades, kontrollera nätverks- och inloggningsstatus.',
   'canvas.subtitles.genericError': 'Undertextfel',
   'canvas.translation.tooltip': 'Liveöversättning (mikrofon)',
   'canvas.translation.aria': 'Byt översättning i realtid',
   'canvas.translation.listening': 'Lyssnar på att översätta...',
   'canvas.translation.micFailed': 'Det går inte att använda mikrofonen.',
   'canvas.translation.micUnavailable': 'Den aktuella webbläsaren kan inte använda mikrofonen.',
-  'canvas.translation.wsError':
-    'Översättningsanslutningen misslyckades, kontrollera nätverks- och inloggningsstatus.',
+  'canvas.translation.wsError': 'Översättningsanslutningen misslyckades, kontrollera nätverks- och inloggningsstatus.',
   'canvas.translation.genericError': 'Översättningsfel',
   'canvas.translation.start': 'Börja översätta',
   'canvas.translation.stop': 'Sluta översätta',
   'canvas.topBar.snapshotRecallTooltip': 'Återställ ögonblicksbild {n}',
   'canvas.topBar.snapshotRecallTitle': 'Återställ ögonblicksbild',
-  'canvas.topBar.snapshotRecallConfirm':
-    'Återställa ögonblicksbilden {n}? Aktuella ändringar kommer att ersättas.',
+  'canvas.topBar.snapshotRecallConfirm': 'Återställa ögonblicksbilden {n}? Aktuella ändringar kommer att ersättas.',
   'canvas.topBar.snapshotRecallConfirmBtn': 'återvinna',
   'canvas.topBar.snapshotRecallCancelBtn': 'Avboka',
   'canvas.topBar.snapshotRecallHistory': 'Ögonblicksbild {n} före återställning',
   'canvas.topBar.snapshotRecallFailed': 'Återställning av ögonblicksbild misslyckades, försök igen',
-  'canvas.topBar.snapshotRecallNoDiagram':
-    'Spara ikonen i galleriet först och återställ sedan ögonblicksbilden.',
+  'canvas.topBar.snapshotRecallNoDiagram': 'Spara ikonen i galleriet först och återställ sedan ögonblicksbilden.',
   'canvas.topBar.snapshotRecallNoType': 'Ikontypen är inte klar än, försök igen senare.',
   'canvas.topBar.snapshotDeleted': 'Raderad ögonblicksbild {n}',
   'canvas.topBar.snapshotDeleteFailed': 'Det gick inte att ta bort ögonblicksbilden, försök igen',
-  'canvas.topBar.snapshotBadgeTooltip':
-    'Klicka för att återställa ögonblicksbilden {n} · Ctrl+klicka för att radera',
+  'canvas.topBar.snapshotBadgeTooltip': 'Klicka för att återställa ögonblicksbilden {n} · Ctrl+klicka för att radera',
   'canvas.topBar.snapshotRecallingTooltip': 'Återställer ögonblicksbild {n}...',
   'canvas.zoomControls.exitFullscreen': 'Avsluta helskärm',
   'canvas.zoomControls.fitCanvas': 'Anpassa till canvas',
@@ -884,8 +851,7 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'gren',
   'canvas.mindMapSlideOverlay.region': 'Bildspelskontroll',
   'canvas.mindMapSlideOverlay.progress': 'Skjut framsteg, klicka för att hoppa',
-  'canvas.mindMapSlideOverlay.shortcuts':
-    'Klicka på duken eller tryck på Mellanslag/→ Nästa sida · ← Föregående sida · Hem/Sluta Hem/Slutsida · Esc för att avsluta bildspelet',
+  'canvas.mindMapSlideOverlay.shortcuts': 'Klicka på duken eller tryck på Mellanslag/→ Nästa sida · ← Föregående sida · Hem/Sluta Hem/Slutsida · Esc för att avsluta bildspelet',
   'canvas.mindMapSlideOverlay.exit': 'Avsluta bildspelet',
   'canvas.mindMapSlideOverlay.collapse': 'Dölj kontrollfältet',
   'canvas.mindMapSlideOverlay.expand': 'Utöka kontrollfältet',
@@ -896,22 +862,17 @@ export default {
   'canvas.zoomControls.collabTurnOff': 'Nära samarbete online',
   'canvasPage.collaborationFooter': 'Samarbete online',
   'canvasPage.collaborationFooterOwner': 'Onlinesamarbete för {username}',
-  'canvasPage.collaborationFooterOwnerDiagram':
-    'Diagrammet «{diagramTitle}» av {username} — samarbete',
+  'canvasPage.collaborationFooterOwnerDiagram': 'Diagrammet «{diagramTitle}» av {username} — samarbete',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」Onlinesamarbete',
-  'canvasPage.collaborationFooterSchool':
-    'Samarbete på campus pågår – kollegor kan gå med från konversationslistan.',
-  'canvasPage.collaborationFooterSchoolDiagram':
-    'Campussamarbetet "{diagramTitle}" pågår - kollegor kan gå med från konversationslistan.',
-  'canvasPage.collabRoomIdleEnding':
-    'Ikonsamarbete avslutas automatiskt efter att ha varit inaktivt i cirka {seconds} sekunder - redigeringsikoner kan försenas',
+  'canvasPage.collaborationFooterSchool': 'Samarbete på campus pågår – kollegor kan gå med från konversationslistan.',
+  'canvasPage.collaborationFooterSchoolDiagram': 'Campussamarbetet "{diagramTitle}" pågår - kollegor kan gå med från konversationslistan.',
+  'canvasPage.collabRoomIdleEnding': 'Ikonsamarbete avslutas automatiskt efter att ha varit inaktivt i cirka {seconds} sekunder - redigeringsikoner kan försenas',
   'conceptMap.focus.noResult': 'Inga resultat',
   'conceptMap.focus.validationRequestFailed': 'Verifieringsbegäran misslyckades',
   'diagram.aiGenerating': 'AI...',
   'diagram.alternativeDimensions.braceTitle': 'Andra möjliga dimensioner av detta ämne:',
   'diagram.alternativeDimensions.bridgeAnalogiesTitle': 'Andra möjliga analogier för detta ämne:',
-  'diagram.alternativeDimensions.treeMapTitle':
-    'Andra möjliga klassificeringsdimensioner för detta ämne:',
+  'diagram.alternativeDimensions.treeMapTitle': 'Andra möjliga klassificeringsdimensioner för detta ämne:',
   'diagram.bridgeMap.alternativesEmpty': '[Alternativa relationer kommer att visas här]',
   'diagram.conceptMap.focusQuestionPrefix': 'Fokusfråga: ',
   'diagram.conceptMap.focusQuestionSuffix': 'Vänligen ange',
@@ -961,45 +922,31 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'Komprimera verktygsfältet',
   'canvas.mindMapSideToolbar.outline': 'hierarkisk disposition',
   'canvas.mindMapSideToolbar.waterfall': 'AI-brainstorming',
-  'canvas.mindMapWaterfall.panelHint':
-    'Välj noden för att generera grenförslag och dra dem till arbetsytan för att infoga dem.',
-  'canvas.mindMapWaterfall.emptyHint':
-    'Inga förslag ännu, välj först noden på duken eller klicka för att återskapa.',
-  'canvas.mindMapWaterfall.dragHint':
-    'Klicka på multi-select och dra den till kartnoden för att infoga; dra det till ett tomt utrymme för att lägga till det som en gren på första nivån.',
+  'canvas.mindMapWaterfall.panelHint': 'Välj noden för att generera grenförslag och dra dem till arbetsytan för att infoga dem.',
+  'canvas.mindMapWaterfall.emptyHint': 'Inga förslag ännu, välj först noden på duken eller klicka för att återskapa.',
+  'canvas.mindMapWaterfall.dragHint': 'Klicka på multi-select och dra den till kartnoden för att infoga; dra det till ett tomt utrymme för att lägga till det som en gren på första nivån.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'Dra in noder från AI-brainstorming',
-  'canvas.mindMapOneSentence.intro':
-    'Skriv in ämnet, eller beskriv de strukturella kraven som antal grenar, klassificeringsdimensioner, steg, etc.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder':
-    'Till exempel: Peking tre dagars turnéplan, fyra grenar: kläder, mat, boende och transport',
+  'canvas.mindMapOneSentence.intro': 'Skriv in ämnet, eller beskriv de strukturella kraven som antal grenar, klassificeringsdimensioner, steg, etc.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder': 'Till exempel: Peking tre dagars turnéplan, fyra grenar: kläder, mat, boende och transport',
   'canvas.mindMapOneSentence.examplesTitle': 'Rekommenderad inspiration',
   'canvas.mindMapOneSentence.generateButton': 'Börja generera',
-  'canvas.mindMapOneSentence.example1':
-    'Peking tre dagars resplan, fyra grenar: kläder, mat, boende och transport',
-  'canvas.mindMapOneSentence.example2':
-    'Använd SWOT för att analysera "ny produktlansering": styrkor, svagheter, möjligheter, hot',
-  'canvas.mindMapOneSentence.example3':
-    'Grundskolans naturvetenskapsklass "Three State Changes of Water", enkelt språk, högst 6 ord per nivå',
+  'canvas.mindMapOneSentence.example1': 'Peking tre dagars resplan, fyra grenar: kläder, mat, boende och transport',
+  'canvas.mindMapOneSentence.example2': 'Använd SWOT för att analysera "ny produktlansering": styrkor, svagheter, möjligheter, hot',
+  'canvas.mindMapOneSentence.example3': 'Grundskolans naturvetenskapsklass "Three State Changes of Water", enkelt språk, högst 6 ord per nivå',
   'canvas.mindMapOneSentence.suggestion.add_node': 'Lägg till en kinesisk filial',
   'canvas.mindMapOneSentence.suggestion.update_node': 'Ändra dryckesanalys till dryckesanalys',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'Ändra 2.1 till grönt te',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint':
-    'När du har aktiverat numret kan du säga "Ändra 2.1 till..." "Ändra 2:a till..."',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'När du har aktiverat numret kan du säga "Ändra 2.1 till..." "Ändra 2:a till..."',
   'canvas.mindMapOneSentence.suggestion.update_center': 'Temat ändras till te',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'Ta bort dryckesanalysgren',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'Komplettera grenen av Kina',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'Hjälp mig att färdigställa kartan',
-  'canvas.mindMapOneSentence.suggestion.set_content_level':
-    'Ändra det professionella innehållet till allmän, grundskola, högstadieskola, gymnasieskola, högskola, vuxen eller expert',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
-    'Professionellt innehåll ändrat till {level}',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
-    'Den sjunde nivån överensstämmer med "Professionellt innehåll" längst ner',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
-    'Aktivera siffror, kinesiska, cirklar, bokstäver eller kapitelnummer',
+  'canvas.mindMapOneSentence.suggestion.set_content_level': 'Ändra det professionella innehållet till allmän, grundskola, högstadieskola, gymnasieskola, högskola, vuxen eller expert',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'Professionellt innehåll ändrat till {level}',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'Den sjunde nivån överensstämmer med "Professionellt innehåll" längst ner',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'Aktivera siffror, kinesiska, cirklar, bokstäver eller kapitelnummer',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'Aktivera {style} nummer',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
-    'Du kan säga "aktivera digital numrering" "aktivera kinesisk numrering"',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'Du kan säga "aktivera digital numrering" "aktivera kinesisk numrering"',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'antal',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'kinesiska',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'cirkel',
@@ -1009,8 +956,7 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'Dolt nummer',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'Förklara denna gren av Kina',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'Introducera denna nod',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
-    'Du kan säga "Förklara Kina" och "Introducera denna nod"; efter att ha valt en nod kan du också säga "Introducera detta".',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'Du kan säga "Förklara Kina" och "Introducera denna nod"; efter att ha valt en nod kan du också säga "Introducera detta".',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Noddriftsguide',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'Komprimera noddriftsguide',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'vid namn',
@@ -1021,87 +967,54 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'Röstinmatning',
   'canvas.mindMapOneSentence.photoButton': 'Ladda upp bilder',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 Foton',
-  'canvas.mindMapOneSentence.photoNeedsDiagram':
-    'Spara ikonen i galleriet innan du laddar upp bilden.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram': 'Spara ikonen i galleriet innan du laddar upp bilden.',
   'canvas.mindMapOneSentence.photoInvalidType': 'Välj en JPG-, PNG- eller WebP-bild.',
   'canvas.mindMapOneSentence.photoTooLarge': 'Bilden är för stor, max 10 MB.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'tankekarta',
-  'canvas.mindMapOneSentence.photoHanddrawnReply':
-    'Handritad tankekarta "{topic}" upptäckt. Ombyggd till duk, strukturkontur sparad i dokumentsammanfattning.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
-    'Handritad tankekarta "{topic}" upptäckt. Ombyggd i inbyggd duk, strukturkontur sparad i dokumentsammanfattning. Gallerisynkroniseringen är inte slutförd, spara eller försök igen.',
-  'canvas.mindMapOneSentence.photoOcrReply':
-    'Igenkänd bildtext:\n{excerpt}\n\nHela texten har sparats i dokumentsammanfattningen.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply': 'Handritad tankekarta "{topic}" upptäckt. Ombyggd till duk, strukturkontur sparad i dokumentsammanfattning.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'Handritad tankekarta "{topic}" upptäckt. Ombyggd i inbyggd duk, strukturkontur sparad i dokumentsammanfattning. Gallerisynkroniseringen är inte slutförd, spara eller försök igen.',
+  'canvas.mindMapOneSentence.photoOcrReply': 'Igenkänd bildtext:\n{excerpt}\n\nHela texten har sparats i dokumentsammanfattningen.',
   'canvas.mindMapOneSentence.photoFailed': 'Bilden kan inte bearbetas.',
-  'canvas.mindMapOneSentence.micDenied':
-    'Mikrofonen är inte tillgänglig, kontrollera webbläsarens behörigheter',
+  'canvas.mindMapOneSentence.micDenied': 'Mikrofonen är inte tillgänglig, kontrollera webbläsarens behörigheter',
   'canvas.mindMapOneSentence.ttsToggle': 'Omkopplare för högläsning',
-  'canvas.mindMapOneSentence.kittyWelcome':
-    'Hej, berätta för mig vilket sinnesdiagram du vill rita, eller låt mig hjälpa dig att ändra det senare.',
+  'canvas.mindMapOneSentence.kittyWelcome': 'Hej, berätta för mig vilket sinnesdiagram du vill rita, eller låt mig hjälpa dig att ändra det senare.',
   'canvas.mindMapOneSentence.switchDiagramType': 'OK, byter till {type}...',
   'canvas.mindMapOneSentence.kittyGenerating': 'OK, genererar karta...',
-  'canvas.mindMapOneSentence.kittyGenerateDone':
-    'Karta har skapats. Fortsätt att skriva för att ändra grenen eller noden.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed':
-    'Kartgenereringen misslyckades, försök igen eller justera beskrivningen.',
-  'canvas.mindMapOneSentence.kittyEditFailed':
-    'Det gick inte att slutföra ändringen, försök igen med ett annat ord.',
-  'canvas.mindMapOneSentence.kittyEditStale':
-    'Den här ändringen trädde inte i kraft på arbetsytan (den kan ha upphört att gälla eller så finns det ingen förändring), försök igen.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
-    'Canvas kunde inte bekräfta denna ändring och kartan har förblivit som den är.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed':
-    'Den lokala filen har ändrats, men synkroniseringen misslyckades. Försök igen senare.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed':
-    'Kanvassynkronisering misslyckades, försök igen senare.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
-    'Synkronisering av canvas misslyckades ({detail}), försök igen senare.',
-  'canvas.mindMapOneSentence.kittyEditBusy':
-    'Kartan genereras, vänta tills den är klar innan du gör ändringar.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued':
-    'Resultaten av {models} genereras fortfarande, och din begäran kommer att köras automatiskt efter slutförandet.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
-    'Resultaten från andra modeller genereras fortfarande, och din begäran kommer att köras automatiskt efter slutförandet.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming':
-    'Andra modeller har slutförts och fortsätter att utföra din begäran...',
+  'canvas.mindMapOneSentence.kittyGenerateDone': 'Karta har skapats. Fortsätt att skriva för att ändra grenen eller noden.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed': 'Kartgenereringen misslyckades, försök igen eller justera beskrivningen.',
+  'canvas.mindMapOneSentence.kittyEditFailed': 'Det gick inte att slutföra ändringen, försök igen med ett annat ord.',
+  'canvas.mindMapOneSentence.kittyEditStale': 'Den här ändringen trädde inte i kraft på arbetsytan (den kan ha upphört att gälla eller så finns det ingen förändring), försök igen.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Canvas kunde inte bekräfta denna ändring och kartan har förblivit som den är.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'Den lokala filen har ändrats, men synkroniseringen misslyckades. Försök igen senare.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Kanvassynkronisering misslyckades, försök igen senare.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'Synkronisering av canvas misslyckades ({detail}), försök igen senare.',
+  'canvas.mindMapOneSentence.kittyEditBusy': 'Kartan genereras, vänta tills den är klar innan du gör ändringar.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued': 'Resultaten av {models} genereras fortfarande, och din begäran kommer att köras automatiskt efter slutförandet.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'Resultaten från andra modeller genereras fortfarande, och din begäran kommer att köras automatiskt efter slutförandet.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'Andra modeller har slutförts och fortsätter att utföra din begäran...',
   'canvas.mindMapOneSentence.requestQueued': 'I kö',
   'canvas.mindMapOneSentence.requestFailed': 'Ej klar',
-  'canvas.mindMapOneSentence.kittyEditAccessDenied':
-    'Du har för närvarande inte behörighet att ändra den här kartan.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision':
-    'Kartan har precis uppdaterats och denna ändring har upphört att gälla. Ange din ändring igen.',
-  'canvas.mindMapOneSentence.kittyEditTimeout':
-    'Denna ändring har gått ut och kartan kanske inte har uppdaterats. Försök igen.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner':
-    'Den redigerbara duken kan inte hittas för tillfället. Bekräfta att arbetsytan är öppen och försök igen.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed':
-    'Tyvärr kunde noden inte läggas till. Bekräfta namnet och försök igen.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
-    'Tyvärr kan noden inte ändras. Bekräfta namnet och försök igen.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed':
-    'Tyvärr, ämnet kunde inte uppdateras. Försök igen.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
-    'Tyvärr, noden kunde inte tas bort. Bekräfta namnet och försök igen.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
-    'Tyvärr, det finns inget autoslutförande för den här grenen. Du kan säga "autoslutför" igen.',
+  'canvas.mindMapOneSentence.kittyEditAccessDenied': 'Du har för närvarande inte behörighet att ändra den här kartan.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'Kartan har precis uppdaterats och denna ändring har upphört att gälla. Ange din ändring igen.',
+  'canvas.mindMapOneSentence.kittyEditTimeout': 'Denna ändring har gått ut och kartan kanske inte har uppdaterats. Försök igen.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner': 'Den redigerbara duken kan inte hittas för tillfället. Bekräfta att arbetsytan är öppen och försök igen.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed': 'Tyvärr kunde noden inte läggas till. Bekräfta namnet och försök igen.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'Tyvärr kan noden inte ändras. Bekräfta namnet och försök igen.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'Tyvärr, ämnet kunde inte uppdateras. Försök igen.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'Tyvärr, noden kunde inte tas bort. Bekräfta namnet och försök igen.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'Tyvärr, det finns inget autoslutförande för den här grenen. Du kan säga "autoslutför" igen.',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'Denna filial har färdigställts.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'Dessa grenar har färdigställts.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
-    'Vissa grenar har färdigställts, medan andra inte har gjort det. Du kan säga "autoslutför" igen.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'Vissa grenar har färdigställts, medan andra inte har gjort det. Du kan säga "autoslutför" igen.',
   'canvas.mindMapOneSentence.kittyWorking': 'Okej, bearbetar...',
-  'canvas.mindMapOneSentence.kittyUnavailable':
-    'Kitty är för närvarande inte tillgänglig, se till att FEATURE_KITTY_AGENT är aktiverat.',
-  'canvas.mindMapOneSentence.kittyConnectFailed':
-    'Kan inte ansluta till canvas Kitty för tillfället. Bekräfta att kartan är öppen på datorn och försök igen.',
+  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty är för närvarande inte tillgänglig, se till att FEATURE_KITTY_AGENT är aktiverat.',
+  'canvas.mindMapOneSentence.kittyConnectFailed': 'Kan inte ansluta till canvas Kitty för tillfället. Bekräfta att kartan är öppen på datorn och försök igen.',
   'canvas.mindMapOneSentence.clarifyChoices': 'Välj en',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
-    'Mobiltelefonen Kitty har upptäckts och ansluter till denna bild. Vänligen tryck och håll för att tala eller skriva på din mobiltelefon. Att skriva på datorn pausas.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint':
-    'Kitty öppnade en annan karta på sin mobiltelefon. Synkronisera det på din telefon eller öppna kartan här.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Mobiltelefonen Kitty har upptäckts och ansluter till denna bild. Vänligen tryck och håll för att tala eller skriva på din mobiltelefon. Att skriva på datorn pausas.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Kitty öppnade en annan karta på sin mobiltelefon. Synkronisera det på din telefon eller öppna kartan här.',
   'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'Ange Kitty på din telefon...',
   'canvas.mindMapNodeExplain.titleFallback': 'Nodförklaring',
-  'canvas.mindMapNodeExplain.requestFailed':
-    'Det går inte att förklara just nu, försök igen senare.',
+  'canvas.mindMapNodeExplain.requestFailed': 'Det går inte att förklara just nu, försök igen senare.',
   'canvas.mindMapNodeExplain.thinking': 'Tänkande',
   'canvas.mindMapNodeExplain.thinkingDone': 'Funderat färdigt',
   'canvas.mindMapNodeExplain.pageStats': 'Hittade {found} sidor, läs {fetched} sidor',
@@ -1118,21 +1031,17 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'Chatthistorik',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'Filuppladdning',
   'canvas.mindMapDocumentSummary.tabPaste': 'Text klistra in',
-  'canvas.mindMapDocumentSummary.pasteHintLite':
-    'Klistra in papper, anteckningar eller mötesprotokoll så finslipar vi strukturen och genererar en tankekarta.',
+  'canvas.mindMapDocumentSummary.pasteHintLite': 'Klistra in papper, anteckningar eller mötesprotokoll så finslipar vi strukturen och genererar en tankekarta.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'Chatthistorik',
   'canvas.mindMapDocumentSummary.intro': 'Förfina kärnpunkter och generera mer exakta tankekartor',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'Klicka för att ladda upp filen',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint':
-    'Stöder PDF, Word, PPT, Excel, text, bilder, ljud; endast den extraherade Markdown behålls',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'Stöder PDF, Word, PPT, Excel, text, bilder, ljud; endast den extraherade Markdown behålls',
   'canvas.mindMapDocumentSummary.invalidFileType': 'Den här filtypen stöds inte',
   'canvas.mindMapDocumentSummary.saveContent': 'Spara innehåll',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Ta tag och spara',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'Genomsöker webbinnehåll...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite':
-    'Klistra in den offentliga webbsidans länk så kommer vi att göra vårt bästa för att genomsöka texten och spara den som Markdown.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
-    'Om du klistrar in länken direkt genomsöks servern och din inloggningsstatus kan inte användas. Vissa sidor som kräver inloggning eller behörigheter kanske inte registreras helt. För en fullständig ögonblicksbild av webbsidan, använd Chrome-tillägget.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite': 'Klistra in den offentliga webbsidans länk så kommer vi att göra vårt bästa för att genomsöka texten och spara den som Markdown.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'Om du klistrar in länken direkt genomsöks servern och din inloggningsstatus kan inte användas. Vissa sidor som kräver inloggning eller behörigheter kanske inte registreras helt. För en fullständig ögonblicksbild av webbsidan, använd Chrome-tillägget.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Ladda ner Chrome-tillägget',
   'canvas.mindMapDocumentSummary.statusExtracting': 'Extraherar...',
   'canvas.mindMapDocumentSummary.stageStarting': 'Under förberedelse…',
@@ -1141,23 +1050,17 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'Känner igen bildtext...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'Transkriberar ljud...',
   'canvas.mindMapDocumentSummary.stageStoring': 'Sparar extraktionsresultat...',
-  'canvas.mindMapDocumentSummary.replaceSourceHint':
-    'Uppladdning igen kommer att ersätta den nuvarande enda källan för denna bild',
+  'canvas.mindMapDocumentSummary.replaceSourceHint': 'Uppladdning igen kommer att ersätta den nuvarande enda källan för denna bild',
   'canvas.mindMapDocumentSummary.fromSource': 'Från {name}',
   'canvas.mindMapDocumentSummary.deleteSource': 'Ta bort källan',
   'canvas.mindMapDocumentSummary.sourceDeleted': 'Källan har tagits bort och kan laddas upp igen',
   'canvas.mindMapDocumentSummary.extractStarted': 'Extraherar innehåll...',
-  'canvas.mindMapDocumentSummary.extractFailed':
-    'Det går inte att extrahera text från den här filen',
-  'canvas.mindMapDocumentSummary.sourceBoundHint':
-    'Markdown är redo. Tankekartor kan genereras eller källan kan raderas och laddas upp igen.',
-  'canvas.mindMapDocumentSummary.deleteToRetry':
-    'Ta bort den här källan innan du laddar upp, klistrar in eller klistrar in webblänken igen.',
-  'canvas.mindMapDocumentSummary.chatIntroLite':
-    'Ladda ner filläsningsverktyget, ange parningskoden och skicka WeChat- eller DingTalk-chatthistorik till det här diagrammet.',
+  'canvas.mindMapDocumentSummary.extractFailed': 'Det går inte att extrahera text från den här filen',
+  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown är redo. Tankekartor kan genereras eller källan kan raderas och laddas upp igen.',
+  'canvas.mindMapDocumentSummary.deleteToRetry': 'Ta bort den här källan innan du laddar upp, klistrar in eller klistrar in webblänken igen.',
+  'canvas.mindMapDocumentSummary.chatIntroLite': 'Ladda ner filläsningsverktyget, ange parningskoden och skicka WeChat- eller DingTalk-chatthistorik till det här diagrammet.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'Chatthistorik mottagen',
-  'canvas.mindMapDocumentSummary.chatDoneLite':
-    'Chatthistoriken har sparats och kan genereras genom att klicka',
+  'canvas.mindMapDocumentSummary.chatDoneLite': 'Chatthistoriken har sparats och kan genereras genom att klicka',
   'canvas.mindMapDocumentSummary.corpusStatus': 'Indexerade {completed}/{total} källor',
   'canvas.mindMapDocumentSummary.noSources': 'Ingen källa ännu, lägg till den på fliken nedan.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'Ingen databas har skapats ännu',
@@ -1168,62 +1071,44 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Indexerar...',
   'canvas.mindMapDocumentSummary.statusFailed': 'misslyckas',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Kunskapsutrymme är inte aktiverat',
-  'canvas.mindMapDocumentSummary.featureDisabledHint':
-    'Dokumentsammanfattningar är tillgängliga när funktionen Knowledge Space är aktiverad.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint':
-    'Spara först diagrammet för att associera paketet och aktivera RAG-hämtning.',
-  'canvas.mindMapDocumentSummary.chatIntro':
-    'Ladda ner filläsningsverktyget, ange parningskoden nedan och skicka WeChat- eller DingTalk-chattposter till denna databas.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint': 'Dokumentsammanfattningar är tillgängliga när funktionen Knowledge Space är aktiverad.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint': 'Spara först diagrammet för att associera paketet och aktivera RAG-hämtning.',
+  'canvas.mindMapDocumentSummary.chatIntro': 'Ladda ner filläsningsverktyget, ange parningskoden nedan och skicka WeChat- eller DingTalk-chattposter till denna databas.',
   'canvas.mindMapDocumentSummary.pairingCode': 'parningskod',
   'canvas.mindMapDocumentSummary.startPairingCode': 'Hämta parningskod',
   'canvas.mindMapDocumentSummary.pairingExpires': 'Gäller inom {minutes} minuter',
   'canvas.mindMapDocumentSummary.downloadReader': 'Ladda ner filläsningsverktyg (Windows)',
   'canvas.mindMapDocumentSummary.chatWaiting': 'Väntar på uppladdning...',
-  'canvas.mindMapDocumentSummary.chatReceived':
-    'Chatthistoriken har tagits emot och lagts till i databasen',
+  'canvas.mindMapDocumentSummary.chatReceived': 'Chatthistoriken har tagits emot och lagts till i databasen',
   'canvas.mindMapDocumentSummary.chatIndexing': 'Indexerar chatthistorik...',
   'canvas.mindMapDocumentSummary.chatDone': 'Chatthistorik har lagts till i databasen',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed':
-    'Uppladdningen eller indexeringen misslyckades. Uppdatera kopplingskoden och försök igen',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'Uppladdningen eller indexeringen misslyckades. Uppdatera kopplingskoden och försök igen',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'Det gick inte att skapa ihopkopplingskod',
-  'canvas.mindMapDocumentSummary.chatExpired':
-    'Parningskoden har upphört att gälla. Uppdatera för att få en ny kod',
+  'canvas.mindMapDocumentSummary.chatExpired': 'Parningskoden har upphört att gälla. Uppdatera för att få en ny kod',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'Uppdatera kopplingskoden',
-  'canvas.mindMapDocumentSummary.sessionStartFailed':
-    'Det gick inte att starta dokumentsammanfattningssessionen',
+  'canvas.mindMapDocumentSummary.sessionStartFailed': 'Det gick inte att starta dokumentsammanfattningssessionen',
   'canvas.mindMapDocumentSummary.imageTooLarge': 'Bilden är för stor, ladda upp en fil inom 10 MB',
-  'canvas.mindMapDocumentSummary.generateNoCorpus':
-    'Lägg till minst en källa först och klicka sedan på Generera',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
-    'Ladda upp, klistra in eller genomsök webbinnehållet först och klicka sedan på Generera',
+  'canvas.mindMapDocumentSummary.generateNoCorpus': 'Lägg till minst en källa först och klicka sedan på Generera',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'Ladda upp, klistra in eller genomsök webbinnehållet först och klicka sedan på Generera',
   'canvas.mindMapDocumentSummary.collabDisabled': 'Inte tillgängligt under livesamarbete',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'Källan har lagts till i databasen',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite':
-    'Innehållet har sparats, du kan klicka för att skapa en tankekarta',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'Innehållet har sparats, du kan klicka för att skapa en tankekarta',
   'canvas.mindMapDocumentSummary.ingestFailed': 'Det gick inte att lägga till källa',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'Lokal dokumentation:',
-  'canvas.mindMapDocumentSummary.uploadDocHint':
-    'Klicka för att ladda upp Word- eller PDF-dokument',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint':
-    'Vi kommer automatiskt att analysera dokumentinnehållet och förfina strukturen',
+  'canvas.mindMapDocumentSummary.uploadDocHint': 'Klicka för att ladda upp Word- eller PDF-dokument',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'Vi kommer automatiskt att analysera dokumentinnehållet och förfina strukturen',
   'canvas.mindMapDocumentSummary.pasteLabel': 'Eller klistra in en lång textanteckning direkt:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder':
-    'Här kan du fritt klistra in uppsatsfragment, lässammanfattningar, arbetsdiskussionsprotokoll, kravdokument mm. Vi reder ut det åt dig lager för lager!',
+  'canvas.mindMapDocumentSummary.pastePlaceholder': 'Här kan du fritt klistra in uppsatsfragment, lässammanfattningar, arbetsdiskussionsprotokoll, kravdokument mm. Vi reder ut det åt dig lager för lager!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'Ladda upp bilder:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'Klicka för att ladda upp JPG, PNG-bilder',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint':
-    'Handritade tankekartor kommer automatiskt att rekonstrueras till duken; vanliga bilder extraherar text.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
-    'Handritade tankekartor identifierade och rekonstruerade till duk',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'Handritade tankekartor kommer automatiskt att rekonstrueras till duken; vanliga bilder extraherar text.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'Handritade tankekartor identifierade och rekonstruerade till duk',
   'canvas.mindMapDocumentSummary.visionProgressDetecting': 'Känner igen handritade tankekartor...',
-  'canvas.mindMapDocumentSummary.imageOcrHint':
-    'Stöder textinnehållande bilder som anteckningsskärmdumpar, whiteboardfoton och skannade dokument.',
+  'canvas.mindMapDocumentSummary.imageOcrHint': 'Stöder textinnehållande bilder som anteckningsskärmdumpar, whiteboardfoton och skannade dokument.',
   'canvas.mindMapDocumentSummary.removeImage': 'Ta bort bild',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'Webblänk:',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
-    'Klistra in länk till artikel, blogg eller nyhetssida',
-  'canvas.mindMapDocumentSummary.webLinkHint':
-    'Vi kommer att genomsöka texten på webbsidan och lägga till den i databasen för indexering.',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'Klistra in länk till artikel, blogg eller nyhetssida',
+  'canvas.mindMapDocumentSummary.webLinkHint': 'Vi kommer att genomsöka texten på webbsidan och lägga till den i databasen för indexering.',
   'canvas.mindMapDocumentSummary.generateButton': 'Skapa tankekartor',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Mindmap har skapats',
   'canvas.mindMapDocumentSummary.generateFailed': 'Genereringen misslyckades, försök igen senare',
@@ -1232,36 +1117,26 @@ export default {
   'canvas.mindMapDocumentSummary.emptyUrl': 'Vänligen ange webblänk',
   'canvas.mindMapDocumentSummary.invalidDocType': 'Stöder endast Word (.docx) och PDF-filer',
   'canvas.mindMapDocumentSummary.invalidImageType': 'Stöder endast JPG- och PNG-bilder',
-  'canvas.mindMapDocumentSummary.docTooLarge':
-    'Dokumentet är för stort, ladda upp en fil inom 20 MB',
-  'canvas.mindMapDocumentSummary.pasteTooLong':
-    'Den inklistrade texten överskrider modellens inmatningsgräns (cirka 900 000 tecken), vänligen förkorta den och försök igen',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel':
-    'Den extraherade texten överskrider modellens inmatningsgräns (cirka 900 000 tecken / qwen3.6-flash 991K tokens), använd ett kortare dokument.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel':
-    'Texten som extraherats från den här filen är för lång och kan inte skickas till modellen. Ladda upp ett kortare dokument (extraherad text med cirka 900 000 tecken)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared':
-    'Det sparade extraktet saknades eller är inte synkroniserat med lagring och har rensats automatiskt. Ladda upp eller klistra in dokumentet igen.',
-  'canvas.mindMapDocumentSummary.contentFiltered':
-    'Innehållet klarade inte säkerhetsgranskningen. Ändra texten och försök igen.',
+  'canvas.mindMapDocumentSummary.docTooLarge': 'Dokumentet är för stort, ladda upp en fil inom 20 MB',
+  'canvas.mindMapDocumentSummary.pasteTooLong': 'Den inklistrade texten överskrider modellens inmatningsgräns (cirka 900 000 tecken), vänligen förkorta den och försök igen',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'Den extraherade texten överskrider modellens inmatningsgräns (cirka 900 000 tecken / qwen3.6-flash 991K tokens), använd ett kortare dokument.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'Texten som extraherats från den här filen är för lång och kan inte skickas till modellen. Ladda upp ett kortare dokument (extraherad text med cirka 900 000 tecken)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared': 'Det sparade extraktet saknades eller är inte synkroniserat med lagring och har rensats automatiskt. Ladda upp eller klistra in dokumentet igen.',
+  'canvas.mindMapDocumentSummary.contentFiltered': 'Innehållet klarade inte säkerhetsgranskningen. Ändra texten och försök igen.',
   'canvas.mindMapSideToolbar.learningSheet': 'Ihåligt parentesdiagram',
   'canvas.mobile.learningSheet': 'studieblad',
-  'canvas.mobile.learningSheetCustomDesc':
-    'Klicka på noden för att urholka den och klicka på den igen för att återställa den.',
+  'canvas.mobile.learningSheetCustomDesc': 'Klicka på noden för att urholka den och klicka på den igen för att återställa den.',
   'canvas.mindMapSideToolbar.oneSentence': 'Modifiering av samtal',
   'canvas.mindMapSideToolbar.mindClassroom': 'Tänkande föreläsningssal',
   'canvas.mindClassroom.title': 'Tänkande föreläsningssal',
-  'canvas.mindClassroom.intro':
-    'Förklara runt på kartan: Du kan välja kanvasröstrundtur eller dubbelkolumnisk bildförklaring.',
+  'canvas.mindClassroom.intro': 'Förklara runt på kartan: Du kan välja kanvasröstrundtur eller dubbelkolumnisk bildförklaring.',
   'canvas.mindClassroom.lead': 'Låt AI-läraren prata med dig kring denna tankekarta',
   'canvas.mindClassroom.mascotBubble': 'Den tänkande föreläsningssalen är här!',
   'canvas.mindClassroom.mascotDismiss': 'Tuck till botten',
-  'canvas.mindClassroom.audienceLine':
-    'Aktuell målgrupp: {level} (nedifrån [Professionellt innehåll])',
+  'canvas.mindClassroom.audienceLine': 'Aktuell målgrupp: {level} (nedifrån [Professionellt innehåll])',
   'canvas.mindClassroom.start': 'Börja förklara',
   'canvas.mindClassroom.startComingSoon': 'Inte öppet ännu, håll utkik',
-  'canvas.mindClassroom.startPreview':
-    'Vald "{mastery}" · "{presentation}" · "{tone}" · Målgrupp "{audience}". Efter inloggning ställ dig i kö för att generera föreläsningsanteckningar/undervisningsplaner; besökare använder lokala mallar.',
+  'canvas.mindClassroom.startPreview': 'Vald "{mastery}" · "{presentation}" · "{tone}" · Målgrupp "{audience}". Efter inloggning ställ dig i kö för att generera föreläsningsanteckningar/undervisningsplaner; besökare använder lokala mallar.',
   'canvas.mindClassroom.queue.queued': 'Har redan gått med i handledningskön...',
   'canvas.mindClassroom.queue.planning': 'Generera föreläsningsanteckningar/undervisningsplaner...',
   'canvas.mindClassroom.queue.transcriptBranch': 'Skriva lektionsplaner för filial {name}',
@@ -1270,38 +1145,29 @@ export default {
   'canvas.mindClassroom.queue.generating': 'Skapar bildspel...',
   'canvas.mindClassroom.queue.loadingVoice': 'Läser in röster...',
   'canvas.mindClassroom.queue.ready': 'Kan starta en föreläsning',
-  'canvas.mindClassroom.queue.readyHint':
-    'Föreläsningsanteckningarna/lektionsplanerna är klara och föreläsningen kan börja.',
+  'canvas.mindClassroom.queue.readyHint': 'Föreläsningsanteckningarna/lektionsplanerna är klara och föreläsningen kan börja.',
   'canvas.mindClassroom.queue.failed': 'Förklara förberedelsemisslyckande',
   'canvas.mindClassroom.queue.cancel': 'Avbryt kö',
   'canvas.mindClassroom.queue.restart': 'Skriv om lektionsplaneringar',
-  'canvas.mindClassroom.queue.restartHint':
-    'Återskapa föreläsningsanteckningar/lektionsplaneringar med aktuella urval',
-  'canvas.mindClassroom.queue.guestHint':
-    'Besökare använder lokala mallar för förklaringar; efter inloggning genererar motorn föreläsningsanteckningar/undervisningsplaner.',
+  'canvas.mindClassroom.queue.restartHint': 'Återskapa föreläsningsanteckningar/lektionsplaneringar med aktuella urval',
+  'canvas.mindClassroom.queue.guestHint': 'Besökare använder lokala mallar för förklaringar; efter inloggning genererar motorn föreläsningsanteckningar/undervisningsplaner.',
   'canvas.mindClassroom.queue.loginRequired': 'Logga in först innan du börjar med förklaringen.',
   'canvas.mindClassroom.queue.preparing': 'Förbereder att förklara...',
   'canvas.mindClassroom.settings.masteryTitle': 'Vad bekant jag är med den här bilden',
   'canvas.mindClassroom.settings.mastery.first_look.title': 'Första bekantskapen',
   'canvas.mindClassroom.settings.mastery.review.title': 'Granska och konsolidera',
   'canvas.mindClassroom.settings.mastery.teach.title': 'Lektionsförberedelse och undervisning',
-  'canvas.mindClassroom.settings.presentationTitle':
-    'Hur jag vill att förklaringen ska presenteras',
+  'canvas.mindClassroom.settings.presentationTitle': 'Hur jag vill att förklaringen ska presenteras',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Canvas Voice Tour',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
-    'Fokusera på ljudförklaringen på kartan, välj huvudgren eller nod för nod.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'Fokusera på ljudförklaringen på kartan, välj huvudgren eller nod för nod.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'Bildförklaring',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
-    'AI genererar bilder, med en karta till vänster för jämförelse och en sidvändande förklaring till höger.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
-    'Under utveckling, kommer att finnas online snart',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'AI genererar bilder, med en karta till vänster för jämförelse och en sidvändande förklaring till höger.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'Under utveckling, kommer att finnas online snart',
   'canvas.mindClassroom.settings.tourScopeTitle': 'Turens granularitet',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'Efter mästargren',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
-    'Grenarna på första nivån lärs ut steg för steg och rytmen är stabilare.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'Grenarna på första nivån lärs ut steg för steg och rytmen är stabilare.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'Nod för nod',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc':
-    'Gå djupt in i varje nod, lämplig för intensiv läsning.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'Gå djupt in i varje nod, lämplig för intensiv läsning.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'Bildspel stil',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'Universella diabilder',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'tavlans rapport',
@@ -1319,13 +1185,10 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'intensiv läsning',
   'canvas.mindClassroom.settings.tone.examples': 'Rika exempel',
   'canvas.mindClassroom.settings.tone.exam_outline': 'Tentamensschema',
-  'canvas.mindClassroom.lecture.needDiagram':
-    'Skapa en tankekarta på duken innan du börjar med förklaringen.',
-  'canvas.mindClassroom.lecture.emptySteps':
-    'Det finns inga noder att förklara i den aktuella kartan.',
+  'canvas.mindClassroom.lecture.needDiagram': 'Skapa en tankekarta på duken innan du börjar med förklaringen.',
+  'canvas.mindClassroom.lecture.emptySteps': 'Det finns inga noder att förklara i den aktuella kartan.',
   'canvas.mindClassroom.lecture.cancelled': 'Handledningskön har avbrutits.',
-  'canvas.mindClassroom.lecture.queueFailed':
-    'Självstudieförberedelsen misslyckades, försök igen senare.',
+  'canvas.mindClassroom.lecture.queueFailed': 'Självstudieförberedelsen misslyckades, försök igen senare.',
   'canvas.mindClassroom.lecture.pause': 'paus',
   'canvas.mindClassroom.lecture.resume': 'fortsätta',
   'canvas.mindClassroom.lecture.prev': 'Föregående avsnitt',
@@ -1334,56 +1197,34 @@ export default {
   'canvas.mindClassroom.lecture.mute': 'Stäng av högläsning',
   'canvas.mindClassroom.lecture.unmute': 'Börja läsa högt',
   'canvas.mindClassroom.lecture.script.noBranches': 'Några punkter',
-  'canvas.mindClassroom.lecture.script.leafNode':
-    'Det finns inga ytterligare detaljer om denna gren ännu.',
-  'canvas.mindClassroom.lecture.script.overview.classroom':
-    'Hej klasskamrater. Idag lär vi oss om "{topic}", inför publiken "{audience}" och utvecklas i takt med "{mastery}". Hela bilden innehåller huvudsakligen: {branches}. Titta först på helhetsbilden och red sedan ut den bit för bit.',
-  'canvas.mindClassroom.lecture.script.overview.story':
-    'Tänk först på "{topic}" som titeln på en berättelse. Inför "{audience}", kommer vi att gå från hela bilden till detaljerna: det finns dessa kapitel i historien-{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue':
-    'Låt oss först titta på "{topic}" tillsammans. Om du var "{audience}", vilka delar skulle du lägga märke till först? Hela bilden inkluderar ungefär: {branches}. Vi gick ner och ställde frågor och svarade på frågor.',
-  'canvas.mindClassroom.lecture.script.overview.socratic':
-    'Skynda dig inte att memorera slutsatsen ännu. Inför "{topic}", varför tycker du att det är värt att ta en bild? Vi följer djupet av "{mastery}" och frågar från dessa grenar: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast':
-    'Ta en snabb titt på "{topic}" ({audience}). Trunk: {branches}. Nå punkten en efter en.',
-  'canvas.mindClassroom.lecture.script.overview.close_read':
-    'Intensiv läsöppning: Temat är "{topic}". Ta först tag i den övergripande strukturen - {branches} - och läs den sedan noggrant i varje gren. Målgruppsinställning: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples':
-    'Börja med ett exempel. Temat "{topic}" kan ses som en scen i livet eller klassrummet; grenarna i hela bilden är som olika scener: {branches}. Publik: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline':
-    'Översikt över testpunkter: "{topic}". Anteckna huvudpunkterna enligt dispositionen——{branches}. Svårighetsgraden är anpassad till "{audience}" och rytmen är "{mastery}".',
-  'canvas.mindClassroom.lecture.script.branch.classroom':
-    'Branch {index}/{total}: Titta på "{title}". Även under den: {children}. Se kartans position för att förstå vilken roll detta avsnitt har i helheten.',
-  'canvas.mindClassroom.lecture.script.branch.story':
-    'Berättelsen når kapitel {index} "{title}". Dök upp i detta kapitel: {children}. Tänk på hur de flyttar fram den övergripande handlingen i bilden.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue':
-    'Låt mig ställa en fråga till dig: När du nämner "{title}", vad tänker du på? Diagrammet ger: {children}. Låt oss jämföra ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic':
-    'Följdfråga: Varför måste "{title}" vara en separat gren? Vad är dess förhållande till underpunkten "{children}"? Vänligen svara själv först och hänvisa sedan till kartan ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.leafNode': 'Det finns inga ytterligare detaljer om denna gren ännu.',
+  'canvas.mindClassroom.lecture.script.overview.classroom': 'Hej klasskamrater. Idag lär vi oss om "{topic}", inför publiken "{audience}" och utvecklas i takt med "{mastery}". Hela bilden innehåller huvudsakligen: {branches}. Titta först på helhetsbilden och red sedan ut den bit för bit.',
+  'canvas.mindClassroom.lecture.script.overview.story': 'Tänk först på "{topic}" som titeln på en berättelse. Inför "{audience}", kommer vi att gå från hela bilden till detaljerna: det finns dessa kapitel i historien-{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue': 'Låt oss först titta på "{topic}" tillsammans. Om du var "{audience}", vilka delar skulle du lägga märke till först? Hela bilden inkluderar ungefär: {branches}. Vi gick ner och ställde frågor och svarade på frågor.',
+  'canvas.mindClassroom.lecture.script.overview.socratic': 'Skynda dig inte att memorera slutsatsen ännu. Inför "{topic}", varför tycker du att det är värt att ta en bild? Vi följer djupet av "{mastery}" och frågar från dessa grenar: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast': 'Ta en snabb titt på "{topic}" ({audience}). Trunk: {branches}. Nå punkten en efter en.',
+  'canvas.mindClassroom.lecture.script.overview.close_read': 'Intensiv läsöppning: Temat är "{topic}". Ta först tag i den övergripande strukturen - {branches} - och läs den sedan noggrant i varje gren. Målgruppsinställning: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples': 'Börja med ett exempel. Temat "{topic}" kan ses som en scen i livet eller klassrummet; grenarna i hela bilden är som olika scener: {branches}. Publik: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'Översikt över testpunkter: "{topic}". Anteckna huvudpunkterna enligt dispositionen——{branches}. Svårighetsgraden är anpassad till "{audience}" och rytmen är "{mastery}".',
+  'canvas.mindClassroom.lecture.script.branch.classroom': 'Branch {index}/{total}: Titta på "{title}". Även under den: {children}. Se kartans position för att förstå vilken roll detta avsnitt har i helheten.',
+  'canvas.mindClassroom.lecture.script.branch.story': 'Berättelsen når kapitel {index} "{title}". Dök upp i detta kapitel: {children}. Tänk på hur de flyttar fram den övergripande handlingen i bilden.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue': 'Låt mig ställa en fråga till dig: När du nämner "{title}", vad tänker du på? Diagrammet ger: {children}. Låt oss jämföra ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic': 'Följdfråga: Varför måste "{title}" vara en separat gren? Vad är dess förhållande till underpunkten "{children}"? Vänligen svara själv först och hänvisa sedan till kartan ({index}/{total}).',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read':
-    'Läs "{title}" intensivt. Läs den underordnade informationen en efter en: {children}. Denna gren finns i paragraf {index}/{total}. Var uppmärksam på formuleringen och nivån.',
-  'canvas.mindClassroom.lecture.script.branch.examples':
-    'Ge ett exempel för att förstå "{title}": du kan tänka på det som en specifik scen med {children} i den. Vi finns på filial {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline':
-    'Testpunkt {index}/{total}: "{title}". Underordnade poäng: {children}. När du granskar, memorera titeln först och fyll sedan i detaljerna.',
-  'canvas.mindClassroom.lecture.script.closing.first_look':
-    'Övergripande recension: Vi har precis lärt känna skelettet av "{topic}". Det rekommenderas att du skannar hela bilden igen, markerar två eller tre punkter som fortfarande är obekanta för dig och börjar där nästa gång.',
-  'canvas.mindClassroom.lecture.script.closing.review':
-    'Granska slutsats: Kan du återberätta huvudpunkterna genom att stänga boken "{topic}"? Om ett avsnitt fastnar, gå bara tillbaka till avsnittet på kartan och gå igenom det igen.',
-  'canvas.mindClassroom.lecture.script.closing.teach':
-    'Lektionsförberedelse och avslutning: När du lär ut "{topic}" till "{audience}", kan du följa sekvensen på kartan: öppning - expansion - stängning. Du kan också dela upp en viss gren i klassfrågor.',
-  'canvas.mindMapSideToolbar.oneSentenceIntro':
-    'Använd en mening för att beskriva ämnet eller modifieringskraven och generera och justera kartan intelligent',
+  'canvas.mindClassroom.lecture.script.branch.close_read': 'Läs "{title}" intensivt. Läs den underordnade informationen en efter en: {children}. Denna gren finns i paragraf {index}/{total}. Var uppmärksam på formuleringen och nivån.',
+  'canvas.mindClassroom.lecture.script.branch.examples': 'Ge ett exempel för att förstå "{title}": du kan tänka på det som en specifik scen med {children} i den. Vi finns på filial {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'Testpunkt {index}/{total}: "{title}". Underordnade poäng: {children}. När du granskar, memorera titeln först och fyll sedan i detaljerna.',
+  'canvas.mindClassroom.lecture.script.closing.first_look': 'Övergripande recension: Vi har precis lärt känna skelettet av "{topic}". Det rekommenderas att du skannar hela bilden igen, markerar två eller tre punkter som fortfarande är obekanta för dig och börjar där nästa gång.',
+  'canvas.mindClassroom.lecture.script.closing.review': 'Granska slutsats: Kan du återberätta huvudpunkterna genom att stänga boken "{topic}"? Om ett avsnitt fastnar, gå bara tillbaka till avsnittet på kartan och gå igenom det igen.',
+  'canvas.mindClassroom.lecture.script.closing.teach': 'Lektionsförberedelse och avslutning: När du lär ut "{topic}" till "{audience}", kan du följa sekvensen på kartan: öppning - expansion - stängning. Du kan också dela upp en viss gren i klassfrågor.',
+  'canvas.mindMapSideToolbar.oneSentenceIntro': 'Använd en mening för att beskriva ämnet eller modifieringskraven och generera och justera kartan intelligent',
   'canvas.mindMapSideToolbar.documentSummary': 'Dokumentsammanfattning',
-  'fileCenter.intro':
-    'Ett paket är en samling källor organiserade för det aktuella diagrammet. När du lägger till filer, anteckningar eller webbsidor, kompletterar diagrammet automatiskt grenar baserat på dessa källor.',
+  'fileCenter.intro': 'Ett paket är en samling källor organiserade för det aktuella diagrammet. När du lägger till filer, anteckningar eller webbsidor, kompletterar diagrammet automatiskt grenar baserat på dessa källor.',
   'fileCenter.defaultPackageName': 'Namnlös datapaket',
   'fileCenter.packageNameLabel': 'Paketnamn',
   'fileCenter.createPackage': 'Skapa ett paket',
   'fileCenter.deletePackage': 'Ta bort paket',
-  'fileCenter.confirmDeletePackage':
-    'Ta bort det här paketet och alla dess källor? Denna åtgärd kan inte ångras.',
+  'fileCenter.confirmDeletePackage': 'Ta bort det här paketet och alla dess källor? Denna åtgärd kan inte ångras.',
   'fileCenter.corpusStatus': 'Indexerade {completed}/{total} källor',
   'fileCenter.noSources': 'Ingen källa ännu, lägg till nedan.',
   'fileCenter.addSource': 'lägg till källa',
@@ -1395,8 +1236,7 @@ export default {
   'fileCenter.pastePlaceholder': 'Klistra in anteckningar eller text som källa...',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
   'fileCenter.webContentPlaceholder': 'Klistra in eller ange texten på webbsidan som källa...',
-  'fileCenter.saveDiagramForRag':
-    'Spara först diagrammet för att associera paketet och aktivera RAG-hämtning.',
+  'fileCenter.saveDiagramForRag': 'Spara först diagrammet för att associera paketet och aktivera RAG-hämtning.',
   'fileCenter.statusReady': 'Klar · RAG aktiverad',
   'fileCenter.statusPending': 'Tillagd',
   'fileCenter.statusIndexing': 'Indexerar...',
@@ -1404,8 +1244,7 @@ export default {
   'fileCenter.statusFailed': 'misslyckas',
   'fileCenter.chunkingTooltip': 'Chunking motorer och lägen (H = Hierarki)',
   'fileCenter.featureDisabledTitle': 'Kunskapsutrymme är inte aktiverat',
-  'fileCenter.featureDisabledHint':
-    'Dokumentsammanfattningar är tillgängliga när funktionen Knowledge Space är aktiverad.',
+  'fileCenter.featureDisabledHint': 'Dokumentsammanfattningar är tillgängliga när funktionen Knowledge Space är aktiverad.',
   'fileCenter.createFailed': 'Det gick inte att skapa paketet',
   'fileCenter.updateFailed': 'Det gick inte att uppdatera paketet',
   'fileCenter.deleteFailed': 'Det gick inte att ta bort',
@@ -1414,14 +1253,10 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'Stäng kontur',
   'canvas.mindMapSideToolbar.outlineEmpty': 'Inget nodinnehåll ännu',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'AI intelligent generation',
-  'canvas.mindMapSideToolbar.outlineEditHint':
-    'Dubbelklicka på nodtexten för att direkt ändra den i realtid.',
-  'canvas.mindMapSideToolbar.outlineIntro':
-    'Använd konturen för att redigera kartstrukturen, dra och släpp för att justera ordningen och klistra in flera rader för att lägga till dem i omgångar.',
-  'canvas.mindMapSideToolbar.outlineDragHint':
-    'Dra och släpp för att justera ordningen; lägg den ovanför/under noden för syskontransponering, och lägg den i mitten för barnnod',
-  'canvas.mindMapSideToolbar.outlinePasteHint':
-    'Efter att ha valt noden och klistrat in flera textrader kan noder på samma nivå läggas till i omgångar',
+  'canvas.mindMapSideToolbar.outlineEditHint': 'Dubbelklicka på nodtexten för att direkt ändra den i realtid.',
+  'canvas.mindMapSideToolbar.outlineIntro': 'Använd konturen för att redigera kartstrukturen, dra och släpp för att justera ordningen och klistra in flera rader för att lägga till dem i omgångar.',
+  'canvas.mindMapSideToolbar.outlineDragHint': 'Dra och släpp för att justera ordningen; lägg den ovanför/under noden för syskontransponering, och lägg den i mitten för barnnod',
+  'canvas.mindMapSideToolbar.outlinePasteHint': 'Efter att ha valt noden och klistrat in flera textrader kan noder på samma nivå läggas till i omgångar',
   'canvas.mindMapPaste.inserted': '{count} syskonnoder infogade',
   'canvas.mindMapPaste.truncated': 'Gränsen överskriden, endast de första 50 raderna infogade',
   'canvas.mindMapSideToolbar.realtimeSync': 'Synkronisering i realtid',
@@ -1431,53 +1266,40 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'ta bort gren',
   'canvas.mindMapSideToolbar.expandBranch': 'Expandera gren',
   'canvas.mindMapSideToolbar.collapseBranch': 'nära gren',
-  'canvas.mindMapSideToolbar.aiGenerateDesc':
-    'Baserat på det aktuella ämnet, utöka tankekartstrukturen intelligent i en mening.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc': 'Baserat på det aktuella ämnet, utöka tankekartstrukturen intelligent i en mening.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'Öppna diagrammet med ihåliga fästen',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'Gå ur det ihåliga parentesdiagrammet',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'Återställ till hela bilden',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'återställningsikon',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
-    'Återställ kommer att skriva över den aktuella bilden med bilden innan urholkning påbörjas. De urholkade noderna kommer att fyllas i, och texten du ändrade kommer att döljas. Fortsätta?',
-  'canvas.mindMapSideToolbar.learningSheetIntro':
-    'Välj en metod för att skapa ett ihåligt ställningsdiagram, lämpligt för klassrumsövning och granskning.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'Återställ kommer att skriva över den aktuella bilden med bilden innan urholkning påbörjas. De urholkade noderna kommer att fyllas i, och texten du ändrade kommer att döljas. Fortsätta?',
+  'canvas.mindMapSideToolbar.learningSheetIntro': 'Välj en metod för att skapa ett ihåligt ställningsdiagram, lämpligt för klassrumsövning och granskning.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'Lämna allt tomt',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
-    'Förutom det centrala temat är alla andra noder urholkade och referenssvaren visas under diagrammet.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'Förutom det centrala temat är alla andra noder urholkade och referenssvaren visas under diagrammet.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Håla ut alla noder',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'Lämnas slumpmässigt tomt',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
-    'Systemet urholkar automatiskt cirka 20 % av noderna slumpmässigt, och referenssvaret visas under diagrammet.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
-    '{count} noder har urholkas · Esc för att stänga',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'Systemet urholkar automatiskt cirka 20 % av noderna slumpmässigt, och referenssvaret visas under diagrammet.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} noder har urholkas · Esc för att stänga',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Anpassad urholkning',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
-    'Musen förvandlas till en hammare, klicka på noden för att urholka den; klicka igen för att återställa.',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'Musen förvandlas till en hammare, klicka på noden för att urholka den; klicka igen för att återställa.',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'Öppnad · Uthålade {count} noder',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
-    'I ihåligt läge · Klicka på noden på duken',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'I ihåligt läge · Klicka på noden på duken',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'Anpassat knockout-läge',
-  'canvas.mindMapSideToolbar.learningSheetPickHint':
-    'Klicka på noden för att urholka, klicka igen för att återställa · {count} har urholkas · Esc för att avsluta',
+  'canvas.mindMapSideToolbar.learningSheetPickHint': 'Klicka på noden för att urholka, klicka igen för att återställa · {count} har urholkas · Esc för att avsluta',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'Avsluta',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
-    'Den centrala noden och strukturnoden kan inte urholkas',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'Den centrala noden och strukturnoden kan inte urholkas',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Ihåliga noder',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'Slumpmässigt ihåliga noder',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'Återställ nodtext',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'Dölj referenssvar',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'Behåll referenssvar',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
-    'När det är stängt visas inte svaret på duken i knockoutområdet',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'När det är stängt visas inte svaret på duken i knockoutområdet',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Canvas referenssvar',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'visa',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'dölja',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'Kortkommando: Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'Öppna MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle':
-    'Skapa studieblad med ett klick för att göra granskningen mer effektiv',
-  'canvas.toolbar.learningSheetExportNudgeDesc':
-    'Exportera till PNG eller PDF, skriv ut och dela med eleverna för övning.',
+  'canvas.toolbar.learningSheetExportNudgeTitle': 'Skapa studieblad med ett klick för att göra granskningen mer effektiv',
+  'canvas.toolbar.learningSheetExportNudgeDesc': 'Exportera till PNG eller PDF, skriv ut och dela med eleverna för övning.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'visste',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'Påminn inte igen',
   'diagram.flow.newCause': 'nya skäl',
@@ -1557,8 +1379,7 @@ export default {
   'editor.savedSuccess': 'sparat',
   'editor.saveNeedsLogin': 'Logga in och spara',
   'editor.saveWaitForGeneration': 'Vänta tills AI-genereringen är klar innan du sparar.',
-  'editor.saveBlockedSubgraphPreview':
-    'Vänligen adoptera eller kassera förhandsgranskningen av AI-underbilden innan du sparar.',
+  'editor.saveBlockedSubgraphPreview': 'Vänligen adoptera eller kassera förhandsgranskningen av AI-underbilden innan du sparar.',
   'editor.saveBlockedCollabActive': 'Spara ändringar genom samarbetssession under livesamarbete',
   'editor.saveBlockedCollabGuest': 'Endast värden kan spara under samarbetet',
   'editor.saveNothingToSave': 'Nothing to save yet',
@@ -1569,8 +1390,7 @@ export default {
   'editor.redo': 'Göra om',
   'editor.saveDiagram': 'Spara diagram',
   'editor.selectDiagramType': 'Välj diagramtyp',
-  'editor.slotsFull':
-    'Utrymmet är fullt och det går inte att spara automatiskt. Ta bort befintliga ikoner för att frigöra utrymme.',
+  'editor.slotsFull': 'Utrymmet är fullt och det går inte att spara automatiskt. Ta bort befintliga ikoner för att frigöra utrymme.',
   'editor.undo': 'Avboka',
   'editor.zoomIn': 'förstora',
   'editor.zoomOut': 'zooma ut',
@@ -1610,8 +1430,7 @@ export default {
   'landing.diagramGrid.tree_map.title': 'träddiagram',
   'landing.diagramGrid.voice_notes.desc': 'Inspelning genererad karta',
   'landing.diagramGrid.voice_notes.title': 'Röstanteckningar',
-  'landing.template.freePlaceholder':
-    'Beskriv ämnet eller strukturella krav, såsom grenar, steg, kategorier...eller välj en illustrationsmall nedanför',
+  'landing.template.freePlaceholder': 'Beskriv ämnet eller strukturella krav, såsom grenar, steg, kategorier...eller välj en illustrationsmall nedanför',
   'landing.template.slot.criterion': 'Klassificeringskriterier',
   'landing.template.slot.event': 'händelse',
   'landing.template.slot.itemA': 'Sak A',
@@ -1643,12 +1462,10 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'Det gick inte att ladda sessionen på campus',
   'mindgraphLanding.networkError': 'nätverksfel',
   'mindgraphLanding.networkErrorJoin': 'Nätverksfel, anslutning misslyckades',
-  'mindgraphLanding.orgSessionsEmpty':
-    'Det finns för närvarande inga samarbetssessioner på campus att gå med i (kollegor måste ha "samarbete på campus" aktiverat).',
+  'mindgraphLanding.orgSessionsEmpty': 'Det finns för närvarande inga samarbetssessioner på campus att gå med i (kollegor måste ha "samarbete på campus" aktiverat).',
   'mindgraphLanding.participantsOnline': '{n} personer online',
   'mindgraphLanding.schoolCollab': 'Samarbete på campus',
-  'mindgraphLanding.sharedCodeHint':
-    'Ange inbjudningskoden (xxx-xxx) för att gå med i den andra partens samarbetssession.',
+  'mindgraphLanding.sharedCodeHint': 'Ange inbjudningskoden (xxx-xxx) för att gå med i den andra partens samarbetssession.',
   'mindgraphLanding.sharedCollab': 'Samarbeta tillsammans',
   'mindgraphLanding.joinDiagramEdit': 'Lägg till ikonredigerare',
   'mindgraphLanding.welcome': '{username}Hej, jag är MindGraph AI-tankediagramassistent',
@@ -1713,8 +1530,7 @@ export default {
   'canvas.ribbon.tip.docGenerate': 'Ladda upp en fil eller klistra in text för att skapa en karta',
   'canvas.ribbon.tip.webGenerate': 'Genomsök webbsidor och generera kartor',
   'canvas.ribbon.tip.voiceSummary': 'Skapa karta efter inspelning',
-  'canvas.ribbon.tip.waterfall':
-    'Rekommendera grenar för den valda noden - kan dras till arbetsytan',
+  'canvas.ribbon.tip.waterfall': 'Rekommendera grenar för den valda noden - kan dras till arbetsytan',
   'canvas.ribbon.tip.oneSentence': 'Beskriv ämnet eller ändringen i en mening',
   'canvas.ribbon.tip.aiSubgraph': 'Expandera undergren från vald nod',
   'canvas.ribbon.tip.addChild': 'Lägg till ett underämne under den valda noden',
@@ -1732,18 +1548,15 @@ export default {
   'canvas.ribbon.teachStudents': 'berätta för eleverna',
   'canvas.ribbon.teachStudentsTip': 'Hur lär du ut detta diagram till eleverna?',
   'canvas.ribbon.shareToSeminar': 'Dela till lärar- och forskarförbundet',
-  'canvas.ribbon.shareToSeminarTip':
-    'Skicka den för närvarande sparade kartan till ett pågående seminarium',
+  'canvas.ribbon.shareToSeminarTip': 'Skicka den för närvarande sparade kartan till ett pågående seminarium',
   'canvas.ribbon.shareToSeminarEmpty': 'Det finns inga pågående undervisningsseminarier ännu',
-  'canvas.ribbon.shareToSeminarHint':
-    'Starta eller gå med i ett undervisningsseminarium om MindMate först, och kom sedan tillbaka för att dela den här kartan.',
+  'canvas.ribbon.shareToSeminarHint': 'Starta eller gå med i ett undervisningsseminarium om MindMate först, och kom sedan tillbaka för att dela den här kartan.',
   'canvas.ribbon.shareToSeminarConfirm': 'dela',
   'canvas.ribbon.shareToSeminarNote': 'PS (valfritt)',
   'canvas.ribbon.shareToSeminarDone': 'Delad till "{title}"',
   'canvas.ribbon.shareToSeminarFailed': 'Delningen misslyckades, försök igen',
   'canvas.ribbon.shareToSeminarNeedSave': 'Spara den här kartan först',
-  'canvas.ribbon.shareToSeminarLogin':
-    'Du måste logga in för att dela till undervisnings- och forskningsforumet',
+  'canvas.ribbon.shareToSeminarLogin': 'Du måste logga in för att dela till undervisnings- och forskningsforumet',
   'canvas.ribbon.tip.bold': 'Gör den markerade nodtexten fet',
   'canvas.ribbon.tip.italic': 'Sätt vald nodtext till kursiv stil',
   'canvas.ribbon.tip.alignLeft': 'Nodtext vänsterjusterad',
@@ -1769,10 +1582,8 @@ export default {
   'canvas.ribbon.historyRenamed': 'Snapshot har bytt namn',
   'canvas.ribbon.historyRenameFailed': 'Det gick inte att byta namn, försök igen',
   'canvas.ribbon.historyDelete': 'Ta bort ögonblicksbild',
-  'canvas.ribbon.historyDeleteConfirm':
-    'Är du säker på att du vill ta bort "{name}"? Denna åtgärd kan inte ångras.',
-  'canvas.ribbon.historyEmpty':
-    'Efter att ha sparats kommer den historiska versionen att visas här',
+  'canvas.ribbon.historyDeleteConfirm': 'Är du säker på att du vill ta bort "{name}"? Denna åtgärd kan inte ångras.',
+  'canvas.ribbon.historyEmpty': 'Efter att ha sparats kommer den historiska versionen att visas här',
   'canvas.ribbon.historyRestoreUndo': 'Innan du återställer den aktuella versionen',
   'canvas.ribbon.groupDanger': 'återställa',
   'canvas.ribbon.groupClipboard': 'urklipp',
@@ -1804,14 +1615,12 @@ export default {
   'canvas.ribbon.docGenerate': 'Dokumentgenerering',
   'canvas.ribbon.webGenerate': 'Generering av webblänkar',
   'canvas.ribbon.voiceSummary': 'Inspelningssammanfattning',
-  'canvas.ribbon.sourceLocked':
-    'Den aktuella kartan har använt {source} som källa. Skapa en ny karta innan du byter till en annan genereringsmetod.',
+  'canvas.ribbon.sourceLocked': 'Den aktuella kartan har använt {source} som källa. Skapa en ny karta innan du byter till en annan genereringsmetod.',
   'canvas.ribbon.sourceKind.doc': 'dokumentera',
   'canvas.ribbon.sourceKind.web': 'Webblänk',
   'canvas.ribbon.sourceKind.voice': 'inspelning',
   'canvas.ribbon.assocLine': 'tillhörande linje',
-  'canvas.ribbon.assocLineHint':
-    'Klicka på en annan nod för att ansluta. Esc eller tom duk för att avbryta.',
+  'canvas.ribbon.assocLineHint': 'Klicka på en annan nod för att ansluta. Esc eller tom duk för att avbryta.',
   'canvas.ribbon.assocLineSameSide': 'Associationslinjer kan bara ansluta noder på samma sida',
   'canvas.ribbon.assocLineDelete': 'Ta bort associerade rader',
   'canvas.ribbon.summary': 'sammanfattning',
@@ -1819,20 +1628,15 @@ export default {
   'canvas.ribbon.insertIcon': 'ikon',
   'canvas.ribbon.insertLink': 'Länk',
   'canvas.ribbon.makeLearningSheet': 'Gör ett studieblad',
-  'canvas.ribbon.makeLearningSheetHint':
-    'Skapa studieblad med ett klick för att göra granskningen mer effektiv',
+  'canvas.ribbon.makeLearningSheetHint': 'Skapa studieblad med ett klick för att göra granskningen mer effektiv',
   'canvas.dragPractice.toolbar': 'Dra och släpp övning',
-  'canvas.dragPractice.toolbarTip':
-    'Dra-och-släpp färdigställande i klassrummet: oberoende urholkning, dragning av ordbitar tillbaka in i bilden för inspektion',
+  'canvas.dragPractice.toolbarTip': 'Dra-och-släpp färdigställande i klassrummet: oberoende urholkning, dragning av ordbitar tillbaka in i bilden för inspektion',
   'canvas.dragPractice.title': 'Dra och släpp övning',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint':
-    'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint':
-    'Klicka på noden för att göra den tom · {count} vald · Klicka nedan för att starta när du är klar',
-  'canvas.dragPractice.pickThenStart':
-    'Klicka på noden för att ställa in den som ett tomt utrymme och klicka sedan på "Starta övning" på höger sida',
+  'canvas.dragPractice.pickHint': 'Klicka på noden för att göra den tom · {count} vald · Klicka nedan för att starta när du är klar',
+  'canvas.dragPractice.pickThenStart': 'Klicka på noden för att ställa in den som ett tomt utrymme och klicka sedan på "Starta övning" på höger sida',
   'canvas.dragPractice.start': 'Börja öva',
   'canvas.dragPractice.restart': 'starta om',
   'canvas.dragPractice.restarted': 'Övningen har startat om',
@@ -1840,19 +1644,16 @@ export default {
   'canvas.dragPractice.allDone': 'Allt klart, fantastiskt!',
   'canvas.dragPractice.needBlanks': 'Välj minst en träningsplats först',
   'canvas.dragPractice.fullBlankTitle': 'urholka alla',
-  'canvas.dragPractice.fullBlankDesc':
-    'Behåll den centrala noden och ställ in allt på tomt innan du startar.',
+  'canvas.dragPractice.fullBlankDesc': 'Behåll den centrala noden och ställ in allt på tomt innan du startar.',
   'canvas.dragPractice.randomTitle': 'slumpmässig urholkning',
-  'canvas.dragPractice.randomDesc':
-    'Börja med att slumpmässigt välja några noder som lediga platser.',
+  'canvas.dragPractice.randomDesc': 'Börja med att slumpmässigt välja några noder som lediga platser.',
   'canvas.dragPractice.customTitle': 'Manuellt klick',
   'canvas.dragPractice.customDesc': 'Klicka på en tom plats på duken för att börja öva',
   'canvas.dragPractice.protectedNode': 'Centernoder kan inte användas som övningsutrymmen',
   'canvas.dragPractice.emptyNode': 'Tomma noder kan inte användas som övningsplatser',
   'canvas.ribbon.selectTwoNodes': 'Välj två noder först',
   'canvas.ribbon.insertComingSoon': 'Insättningsmöjligheten kommer snart att vara tillgänglig',
-  'canvas.ribbon.summaryNeedSiblings':
-    'Välj på varandra följande noder under samma överordnade nod',
+  'canvas.ribbon.summaryNeedSiblings': 'Välj på varandra följande noder under samma överordnade nod',
   'canvas.ribbon.summaryDelete': 'Ta bort sammanfattning',
   'canvas.ribbon.linkName': 'namn',
   'canvas.ribbon.linkUrl': 'Länkadress',
@@ -1861,27 +1662,23 @@ export default {
   'canvas.ribbon.imageUrl': 'Bildadress',
   'canvas.ribbon.imagePick': 'Välj bild',
   'canvas.ribbon.imageInvalid': 'Ange en giltig bildadress eller välj en fil',
-  'canvas.ribbon.imageTooLarge':
-    'Bilden är för stor, byt till en mindre fil eller använd webbadressen',
+  'canvas.ribbon.imageTooLarge': 'Bilden är för stor, byt till en mindre fil eller använd webbadressen',
   'canvas.ribbon.imageConfirm': 'lägg till bild',
   'canvas.ribbon.clearIcon': 'ta bort ikonen',
   'canvas.ribbon.openLink': 'öppna länken',
   'canvas.ribbon.enlargeImage': 'Klicka för att förstora bilden',
   'canvas.ribbon.aiHero.doc.ribbon': 'Dokumentförfining',
   'canvas.ribbon.aiHero.doc.title': 'Ladda upp dokument',
-  'canvas.ribbon.aiHero.doc.line1':
-    'Konvertera dokument till tankekartor för att på ett intelligent sätt förfina nyckelpunkter',
+  'canvas.ribbon.aiHero.doc.line1': 'Konvertera dokument till tankekartor för att på ett intelligent sätt förfina nyckelpunkter',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'Kartläsande webbsida',
   'canvas.ribbon.aiHero.web.title': 'Translitterering av webblänkar',
-  'canvas.ribbon.aiHero.web.line1':
-    'Ange nätverksanslutningen och förfina sammanfattningen intelligent',
+  'canvas.ribbon.aiHero.web.line1': 'Ange nätverksanslutningen och förfina sammanfattningen intelligent',
   'canvas.ribbon.aiHero.web.line2': '',
   'canvas.ribbon.aiHero.voice.ribbon': 'Mötesartefakt',
   'canvas.ribbon.aiHero.voice.title': 'Slå på realtidsinspelning',
   'canvas.ribbon.aiHero.voice.line1': 'Tal till text i realtid',
-  'canvas.ribbon.aiHero.voice.line2':
-    'Simultanöversättning och intelligent sammanfattning av nyckelpunkter',
+  'canvas.ribbon.aiHero.voice.line2': 'Simultanöversättning och intelligent sammanfattning av nyckelpunkter',
   'canvas.ribbon.aiHero.chat.ribbon': 'Chat import',
   'canvas.ribbon.aiHero.chat.title': 'Importera chatthistorik',
   'canvas.ribbon.aiHero.chat.line1': 'Anslut läsaren med hjälp av parningskoden',
@@ -1892,22 +1689,19 @@ export default {
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'Håla ur fästet',
   'canvas.ribbon.aiHero.learningSheet.title': 'Ihåligt parentesdiagram',
-  'canvas.ribbon.aiHero.learningSheet.line1':
-    'Välj slumpmässig eller anpassad urholkning, lämplig för klassrumsövning och granskning',
+  'canvas.ribbon.aiHero.learningSheet.line1': 'Välj slumpmässig eller anpassad urholkning, lämplig för klassrumsövning och granskning',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'brainstorming',
   'canvas.ribbon.aiHero.brainstorm.title': 'AI-brainstorming',
   'canvas.ribbon.aiHero.brainstorm.line1': 'Välj noden för att generera grenförslag',
-  'canvas.ribbon.aiHero.brainstorm.line2':
-    'Kontrollera den och använd den på kartan, eller dra den till arbetsytan.',
+  'canvas.ribbon.aiHero.brainstorm.line2': 'Kontrollera den och använd den på kartan, eller dra den till arbetsytan.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'Ändra dialog',
   'canvas.ribbon.aiHero.oneSentence.title': 'Modifiering av samtal',
   'canvas.ribbon.aiHero.oneSentence.line1': 'Beskriv ämnet eller ändringsbegäran i en mening',
   'canvas.ribbon.aiHero.oneSentence.line2': 'Generera och justera kartor intelligent',
   'canvas.ribbon.aiHero.link.ribbon': 'infoga',
   'canvas.ribbon.aiHero.link.title': 'Lägg till länk',
-  'canvas.ribbon.aiHero.link.line1':
-    'Nodens visningsnamn, den fullständiga adressen är gömd i länkikonen',
+  'canvas.ribbon.aiHero.link.line1': 'Nodens visningsnamn, den fullständiga adressen är gömd i länkikonen',
   'canvas.ribbon.aiHero.link.line2': '',
   'canvas.hero.image.ribbon': 'infoga',
   'canvas.hero.image.title': 'lägg till bild',
@@ -1919,18 +1713,15 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'infoga',
   'canvas.hero.math.title': 'Infoga formel',
-  'canvas.hero.math.line1':
-    'Använd formeltangentbordet för att ange LaTeX och skriv sedan noden efter bekräftelse.',
+  'canvas.hero.math.line1': 'Använd formeltangentbordet för att ange LaTeX och skriv sedan noden efter bekräftelse.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'samarbete',
   'canvas.hero.collab.title': 'Samarbete online',
-  'canvas.hero.collab.line1':
-    'Aktivera samarbete inom skolan eller inbjudningskod för att bjuda in kollegor att modifiera bilder tillsammans',
+  'canvas.hero.collab.line1': 'Aktivera samarbete inom skolan eller inbjudningskod för att bjuda in kollegor att modifiera bilder tillsammans',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'Exportera',
   'canvas.hero.worksheet.title': 'Exportera till DOC/PDF',
-  'canvas.hero.worksheet.line1':
-    'Ställ in studiebladshuvud och pappersalternativ, förhandsgranska och exportera',
+  'canvas.hero.worksheet.line1': 'Ställ in studiebladshuvud och pappersalternativ, förhandsgranska och exportera',
   'canvas.hero.worksheet.line2': '',
   'canvas.hero.slotFull.ribbon': 'Galleri',
   'canvas.hero.slotFull.title': 'Galleriet är fullt',
@@ -1945,13 +1736,11 @@ export default {
   'canvas.voiceCommandGuide.example.update_center': '"Ändra tema till yrkesutbildning"',
   'canvas.voiceCommandGuide.example.delete_node': '"Ta bort Kina-filialen"',
   'canvas.voiceCommandGuide.example.explain_node': '"Förklara Kina"',
-  'canvas.voiceCommandGuide.example.start_inline_recommendations':
-    '"Gör en associationsrekommendation för den här noden."',
+  'canvas.voiceCommandGuide.example.start_inline_recommendations': '"Gör en associationsrekommendation för den här noden."',
   'canvas.gestureGuide.dragNode': 'mobil nod',
   'canvas.gestureGuide.dragNodeHint': 'Dra med ett finger',
   'canvas.gestureGuide.slashDeleteHint': 'Svep uppifrån och ned med ett finger eller vänsterklick',
-  'canvas.gestureGuide.slashSiblingHint':
-    'Svep åt vänster eller höger med ett finger eller vänsterklick',
+  'canvas.gestureGuide.slashSiblingHint': 'Svep åt vänster eller höger med ett finger eller vänsterklick',
   'canvas.gestureGuide.slashChild': 'Lägg till underordnad nod',
   'canvas.gestureGuide.slashChildHint': 'Svep nedifrån och upp med ett finger eller vänsterklick',
   'canvas.inlineRecPicker.prevPage': 'Föregående sida',
@@ -1960,8 +1749,7 @@ export default {
   'canvas.topBar.shareCommunity': 'Dela till gemenskapen',
   'canvas.hero.communityExport.ribbon': 'dela',
   'canvas.hero.communityExport.title': 'Dela till gemenskapen',
-  'canvas.hero.communityExport.line1':
-    'Fyll i titel och kategori, generera en miniatyrbild och publicera den',
+  'canvas.hero.communityExport.line1': 'Fyll i titel och kategori, generera en miniatyrbild och publicera den',
   'canvas.hero.communityExport.line2': '',
   'canvas.hero.communityExport.editTitle': 'Redigera gruppinlägg',
 } as const

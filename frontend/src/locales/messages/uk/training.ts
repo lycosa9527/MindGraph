@@ -9,11 +9,9 @@ export default {
   'training.searchOrg': 'Пошук шкіл',
   'training.teacherTotal': '{n} викладачів',
   'training.onlineNow': 'Зараз онлайн {n}',
-  'training.confirmStart':
-    'На початку буде звільнено місце проведення та перевірено кількість онлайн-вчителів. Після того, як класна кімната буде готова, натисніть на курс, щоб залучити всіх онлайн-вчителів до цього класу. Школа може проводити лише одне тренування одночасно.',
+  'training.confirmStart': 'На початку буде звільнено місце проведення та перевірено кількість онлайн-вчителів. Після того, як класна кімната буде готова, натисніть на курс, щоб залучити всіх онлайн-вчителів до цього класу. Школа може проводити лише одне тренування одночасно.',
   'training.moduleReady': 'Класна кімната готова, натисніть на курс, щоб розпочати навчання.',
-  'training.startFirst':
-    'Будь ласка, спочатку натисніть «Почати», а потім виберіть курс, коли аудиторія буде готова.',
+  'training.startFirst': 'Будь ласка, спочатку натисніть «Почати», а потім виберіть курс, коли аудиторія буде готова.',
   'training.start': 'початок',
   'training.stop': 'СТІЙ',
   'training.free': 'безкоштовно',
@@ -98,38 +96,28 @@ export default {
   'training.builder.empty': 'Курсу ще немає, спочатку створіть новий.',
   'training.builder.info': 'Інформація про курс',
   'training.builder.menuLabel': 'Меню користувача',
-  'training.builder.menuLabelHint':
-    "Після заповнення він з'явиться в меню аватара користувача. Натисніть, щоб почати цей урок. Залиште порожнім, щоб не відображати.",
+  'training.builder.menuLabelHint': 'Після заповнення він з\'явиться в меню аватара користувача. Натисніть, щоб почати цей урок. Залиште порожнім, щоб не відображати.',
   'training.builder.menuLabelPlaceholder': 'Наприклад: представлення жовтневого оновлення',
   'training.builder.menuLabelTooLong': 'Назви меню можуть мати до 40 символів.',
-  'training.builder.menuLabelLimit':
-    'Меню користувача заповнене, спочатку видаліть пункт, а потім додайте його.',
+  'training.builder.menuLabelLimit': 'Меню користувача заповнене, спочатку видаліть пункт, а потім додайте його.',
   'training.october.menu': 'Жовтневе оновлення',
   'training.october.ribbon': 'жовтень',
   'training.october.title': 'Жовтневе оновлення',
-  'training.october.lead':
-    'Зміни в Canvas, облікових записах, навчальних просторах і шкільному навчанні з серпня по теперішній час.',
+  'training.october.lead': 'Зміни в Canvas, облікових записах, навчальних просторах і шкільному навчанні з серпня по теперішній час.',
   'training.october.canvas': 'Полотно та розумова карта',
-  'training.october.canvasBody':
-    'Унікальне полотно|Вісім типів розумових і концептуальних карт мають однаковий набір вкладок. \nФорма вузла | закруглені кути, прямокутник, еліпс або підкреслення, відповідність кольорів відповідає веселковій темі, а суцільна кольорова тема охоплює все зображення. \nДвомовний | Generate записує основну мову та додає менший рядок для другої мови. \nDouble Bubble | Зберігайте хоча б одну пару подібностей і відмінностей. \nПродовжуйте додавати | Натисніть Enter, щоб додати наступний рівень уздовж поточного вибраного вузла. \nКонтури та жести | На цих фігурах також можна ввімкнути ієрархічні контури та описи жестів.',
+  'training.october.canvasBody': 'Унікальне полотно|Вісім типів розумових і концептуальних карт мають однаковий набір вкладок. \nФорма вузла | закруглені кути, прямокутник, еліпс або підкреслення, відповідність кольорів відповідає веселковій темі, а суцільна кольорова тема охоплює все зображення. \nДвомовний | Generate записує основну мову та додає менший рядок для другої мови. \nDouble Bubble | Зберігайте хоча б одну пару подібностей і відмінностей. \nПродовжуйте додавати | Натисніть Enter, щоб додати наступний рівень уздовж поточного вибраного вузла. \nКонтури та жести | На цих фігурах також можна ввімкнути ієрархічні контури та описи жестів.',
   'training.october.explain': 'Пояснення і видалення',
-  'training.october.explainBody':
-    'Дотримуйтесь схеми | коло, колона, контрастна сторона, причина і наслідок або пара містків. \nЯк сказати вузол|Скажіть, чи це асоціація, атрибут, категорія, крок чи міст. \nНокаут|Натисніть, щоб залишити порожнім, двічі клацніть, щоб редагувати.',
+  'training.october.explainBody': 'Дотримуйтесь схеми | коло, колона, контрастна сторона, причина і наслідок або пара містків. \nЯк сказати вузол|Скажіть, чи це асоціація, атрибут, категорія, крок чи міст. \nНокаут|Натисніть, щоб залишити порожнім, двічі клацніть, щоб редагувати.',
   'training.october.account': 'Обліковий запис',
-  'training.october.accountBody':
-    'Вікно налаштувань | Обліковий запис, безпека, мова та плагіни поєднуються разом, і мова набуває чинності негайно. \nАватар | Вирізати в коло і зберегти в хмарі. \nЗалишайтеся в системі | Не потрібно повторно входити в той самий браузер, поки ваш логін ще дійсний. \nПерехід у режим офлайн|Цей пристрій не може повернутися, оновивши себе. \nНазва школи | Відображається під назвою на бічній панелі.',
+  'training.october.accountBody': 'Вікно налаштувань | Обліковий запис, безпека, мова та плагіни поєднуються разом, і мова набуває чинності негайно. \nАватар | Вирізати в коло і зберегти в хмарі. \nЗалишайтеся в системі | Не потрібно повторно входити в той самий браузер, поки ваш логін ще дійсний. \nПерехід у режим офлайн|Цей пристрій не може повернутися, оновивши себе. \nНазва школи | Відображається під назвою на бічній панелі.',
   'training.october.learning': 'навчальний простір',
-  'training.october.learningBody':
-    'Фотографії роботи | Зберігається в хмарі. Відкрийте картку, щоб вибрати, панорамувати та масштабувати. \nПочатковий пароль | відображається, лише якщо студент не змінив його, і надається лише класному керівнику або суперадміністратору. Після внесення змін видаліть чистий текст. \nПодовжити термін|Викладачі можуть продовжити термін лише для одного учня.\nЗаповнити малюнок | Картки з відсутніми малюнками можна заповнити однією.',
+  'training.october.learningBody': 'Фотографії роботи | Зберігається в хмарі. Відкрийте картку, щоб вибрати, панорамувати та масштабувати. \nПочатковий пароль | відображається, лише якщо студент не змінив його, і надається лише класному керівнику або суперадміністратору. Після внесення змін видаліть чистий текст. \nПодовжити термін|Викладачі можуть продовжити термін лише для одного учня.\nЗаповнити малюнок | Картки з відсутніми малюнками можна заповнити однією.',
   'training.october.course': 'шкільне навчання',
-  'training.october.courseBody':
-    'Сторінка за сторінкою | Оповідання, музика, відео, заблоковані меню або спливаючі вікна та талісмани. \nПерейти в меню користувача | введіть назву курсу та натисніть, щоб почати цей урок. \nПеретягнути на ту саму сторінку|Під час уроку вчителів можна перетягнути на сторінку, яку вони переглядають.',
+  'training.october.courseBody': 'Сторінка за сторінкою | Оповідання, музика, відео, заблоковані меню або спливаючі вікна та талісмани. \nПерейти в меню користувача | введіть назву курсу та натисніть, щоб почати цей урок. \nПеретягнути на ту саму сторінку|Під час уроку вчителів можна перетягнути на сторінку, яку вони переглядають.',
   'training.october.talk': 'MindMate і Study Club',
-  'training.october.talkBody':
-    'Семінар офлайн | Залишайтеся на зв’язку, доки хост не закінчиться. \nОрганізувати бесіди | Ви можете закріпити, перейменувати, видалити та побачити, хто читав вашу промову. \nЗберегти в галерею | Фотографії семінару можна зберегти в галерею, а потім відкрити. \nПідпис приватного повідомлення | Приватні повідомлення від навчального клубу включатимуть ім’я іншої сторони.',
+  'training.october.talkBody': 'Семінар офлайн | Залишайтеся на зв’язку, доки хост не закінчиться. \nОрганізувати бесіди | Ви можете закріпити, перейменувати, видалити та побачити, хто читав вашу промову. \nЗберегти в галерею | Фотографії семінару можна зберегти в галерею, а потім відкрити. \nПідпис приватного повідомлення | Приватні повідомлення від навчального клубу включатимуть ім’я іншої сторони.',
   'training.october.school': 'шкільна версія',
-  'training.october.schoolBody':
-    'Кожна версія | Пробна, базова, стандартна та професійна версії включають онлайн-співпрацю, демонстрації, плагіни для браузера та API. \nВідмінності у версії|Кількість місць і кількість зображень, які можна зберегти.',
+  'training.october.schoolBody': 'Кожна версія | Пробна, базова, стандартна та професійна версії включають онлайн-співпрацю, демонстрації, плагіни для браузера та API. \nВідмінності у версії|Кількість місць і кількість зображень, які можна зберегти.',
   'training.builder.groupInteract': 'інтерактивний',
   'training.builder.interactDrag': 'Перетягніть композицію',
   'training.builder.interactDragHint': 'Mark blanks, then drag the words in from the right',
@@ -224,12 +212,9 @@ export default {
   'training.builder.propsImageHint': 'Double-click the picture to crop it',
   'training.builder.animNode': 'Node',
   'training.builder.animDiagram': 'Whole diagram',
-  'training.builder.animDiagramHint':
-    'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
-  'training.builder.animDiagramTreeHint':
-    'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
-  'training.builder.animDiagramFitHint':
-    'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
+  'training.builder.animDiagramHint': 'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
+  'training.builder.animDiagramTreeHint': 'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
+  'training.builder.animDiagramFitHint': 'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
   'training.builder.animPickNode': 'Click a node in the diagram to give it an animation.',
   'training.builder.animAdd': 'Add to animation',
   'training.builder.animChrome': 'Button',
@@ -263,7 +248,7 @@ export default {
   'training.builder.transitionDown': 'Down',
   'training.builder.glassLine': 'Лінії',
   'training.builder.glassReveal': 'грати',
-  'training.builder.glassRevealClockwise': "з'являються за годинниковою стрілкою",
+  'training.builder.glassRevealClockwise': 'з\'являються за годинниковою стрілкою',
   'training.builder.glassRevealHighlight': 'Виділіть вузол',
   'training.builder.treeRevealGroups': 'Groups, one at a time',
   'training.builder.treeRevealCategories': 'Categories first, then each group',
@@ -302,8 +287,7 @@ export default {
   'training.builder.subtitleSample': 'Subtitles appear here',
   'training.builder.voiceSync': 'Voiceover sync',
   'training.builder.voiceSyncShort': 'Sync',
-  'training.builder.voiceSyncHint':
-    'Set up the animations first, then match them in that order to the voiceover',
+  'training.builder.voiceSyncHint': 'Set up the animations first, then match them in that order to the voiceover',
   'training.builder.voiceSyncPlay': 'Play',
   'training.builder.voiceSyncNoLine': 'Write the slide voiceover on the media tab first',
   'training.builder.voiceSyncNoAnim': 'Add entrances in the animation pane first',
@@ -322,15 +306,11 @@ export default {
   'training.builder.diagramNone': 'No diagram',
   'training.builder.pullUsers': 'Перетягнути всіх викладачів на цю сторінку',
   'training.builder.mandatory': 'Required',
-  'training.builder.mandatoryHint':
-    'Незакінчені користувачі повинні спочатку пройти цей урок. Після завершення воно буде записано в обліковому записі, і більше не з’являтиметься, якщо ви введете його знову. Кожен урок записується окремо.',
-  'training.builder.mandatoryConfirm':
-    'Він набуває чинності одразу після збереження. Усі зареєстровані користувачі, які не пройшли цей урок, пройдуть через нього та більше не з’являтимуться після завершення.',
+  'training.builder.mandatoryHint': 'Незакінчені користувачі повинні спочатку пройти цей урок. Після завершення воно буде записано в обліковому записі, і більше не з’являтиметься, якщо ви введете його знову. Кожен урок записується окремо.',
+  'training.builder.mandatoryConfirm': 'Він набуває чинності одразу після збереження. Усі зареєстровані користувачі, які не пройшли цей урок, пройдуть через нього та більше не з’являтимуться після завершення.',
   'training.builder.alwaysPlay': 'Demo',
-  'training.builder.alwaysPlayHint':
-    'Щоразу, коли я входжу, я проходжу через це знову, і я не зупиняюся, коли закінчую. Оновіть сторінку та повторіть спробу.',
-  'training.builder.alwaysPlayConfirm':
-    "Він набуває чинності одразу після збереження. Усі користувачі, які ввійшли в систему, проходитимуть цей урок знову щоразу, коли вони входитимуть, і він не зупиниться після завершення. Після його вимкнення ті, хто його завершив, більше не з'являться.",
+  'training.builder.alwaysPlayHint': 'Щоразу, коли я входжу, я проходжу через це знову, і я не зупиняюся, коли закінчую. Оновіть сторінку та повторіть спробу.',
+  'training.builder.alwaysPlayConfirm': 'Він набуває чинності одразу після збереження. Усі користувачі, які ввійшли в систему, проходитимуть цей урок знову щоразу, коли вони входитимуть, і він не зупиниться після завершення. Після його вимкнення ті, хто його завершив, більше не з\'являться.',
   'training.builder.vodLibrary': 'Online video library',
   'training.builder.vodFolder': 'папку',
   'training.builder.vodVideo': 'відео',
@@ -345,19 +325,15 @@ export default {
   'training.builder.mascot': 'талісман',
   'training.builder.mascotRemove': 'Зняти талісман',
   'training.builder.mascotAi': 'AI mascot',
-  'training.builder.mascotAiHint':
-    'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
+  'training.builder.mascotAiHint': 'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
   'training.builder.mascotAiScript': 'Action script',
-  'training.builder.mascotAiPlaceholder':
-    'For example: hold a coffee, turn slowly, then nod, pleased with itself',
+  'training.builder.mascotAiPlaceholder': 'For example: hold a coffee, turn slowly, then nod, pleased with itself',
   'training.builder.mascotAiGenerate': 'Shoot',
   'training.builder.mascotAiAgain': 'Shoot again',
-  'training.builder.mascotAiWorking':
-    'On the green screen now. It will hop onto this slide when the take is ready.',
+  'training.builder.mascotAiWorking': 'On the green screen now. It will hop onto this slide when the take is ready.',
   'training.builder.mascotAiFailed': 'That take did not come out',
   'training.builder.mascotAiNeedSave': 'Save the course before this one goes on stage',
-  'training.builder.mascotAiMove':
-    'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
+  'training.builder.mascotAiMove': 'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
   'training.builder.mascotAiBlack': 'Black cat',
   'training.builder.mascotAiBlackLine': 'Unhurried engineer',
   'training.builder.mascotAiWhite': 'White cat',
@@ -445,8 +421,7 @@ export default {
   'training.builder.distributeVertical': 'Distribute vertically',
   'training.builder.find': 'Find',
   'training.builder.findReplace': 'Find and replace',
-  'training.builder.findReplaceHint':
-    'Searches text boxes, tables, notes and glasses lines on every slide',
+  'training.builder.findReplaceHint': 'Searches text boxes, tables, notes and glasses lines on every slide',
   'training.builder.findLabel': 'Find',
   'training.builder.replaceLabel': 'Replace with',
   'training.builder.findMatchCase': 'Match case',
@@ -466,27 +441,21 @@ export default {
   'training.builder.exportPdf': 'PDF handout',
   'training.builder.exportPptx': 'PowerPoint deck',
   'training.builder.exportScorm': 'SCORM 1.2 package',
-  'training.builder.exportScormNote':
-    'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
+  'training.builder.exportScormNote': 'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
   'training.courseDraftBadge': 'Not published',
-  'training.courseNotPublished':
-    'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
+  'training.courseNotPublished': 'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
   'training.builder.publish': 'Publish',
   'training.builder.publishing': 'Publishing…',
   'training.builder.published': 'Published',
-  'training.builder.publishDraftHint':
-    'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
-  'training.builder.publishChangesHint':
-    'You have unpublished changes. Classes still play the last published version until you publish again.',
+  'training.builder.publishDraftHint': 'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
+  'training.builder.publishChangesHint': 'You have unpublished changes. Classes still play the last published version until you publish again.',
   'training.builder.publishedHint': 'Classes play this version.',
   'training.builder.publishDone': 'Published. Classes now play this version.',
   'training.builder.publishFailed': 'Publish failed. Please try again.',
   'training.builder.slideshowEnd': 'End of slide show, click to exit.',
-  'training.builder.saveConflict':
-    'This course was changed in another window. Reload the page to keep editing.',
+  'training.builder.saveConflict': 'This course was changed in another window. Reload the page to keep editing.',
   'training.builder.scormNeedsPublish': 'Publish the course before exporting a SCORM package.',
-  'training.builder.exportScormPublishedNote':
-    'The package uses the published version. Unpublished changes are not included.',
+  'training.builder.exportScormPublishedNote': 'The package uses the published version. Unpublished changes are not included.',
   'training.builder.exportIncludeHidden': 'Include hidden slides',
   'training.builder.exportIncludeNotes': 'Include speaker notes',
   'training.builder.exportPptxNote': 'Each slide is a picture; edit text in MindGraph',
@@ -559,10 +528,8 @@ export default {
   'training.builder.slotCaption': 'Click to add caption',
   'training.builder.topicSingle': 'тема',
   'training.builder.topicRemove': 'видалити',
-  'training.builder.topicDualHint':
-    'Для подвійної бульбашкової діаграми потрібні два об’єкти. Викладачі можуть натиснути на нього під час уроку, і він буде згенерований негайно.',
-  'training.builder.topicSingleHint':
-    'Виберіть одну тему для кожного варіанту. Викладачі можуть натиснути на нього під час уроку, і він буде згенерований негайно.',
+  'training.builder.topicDualHint': 'Для подвійної бульбашкової діаграми потрібні два об’єкти. Викладачі можуть натиснути на нього під час уроку, і він буде згенерований негайно.',
+  'training.builder.topicSingleHint': 'Виберіть одну тему для кожного варіанту. Викладачі можуть натиснути на нього під час уроку, і він буде згенерований негайно.',
   'training.builder.topicLabel': 'тема',
   'training.builder.topicEmpty': 'Ще немає доступних тем',
   'training.course.actions': 'Курсові операції',
@@ -581,8 +548,7 @@ export default {
   'training.resume': 'продовжувати',
   'training.end': 'Закінчити',
   'training.takeover': 'взяти на себе',
-  'training.takeoverHint':
-    'У школі вже є постійне навчання (модератор: {name}). Школа може відкривати лише одну сесію за раз, оскільки будуть набрані всі онлайн-вчителі. Ви можете натиснути «Захопити» або зачекати, поки гра закінчиться, перш ніж почати знову.',
+  'training.takeoverHint': 'У школі вже є постійне навчання (модератор: {name}). Школа може відкривати лише одну сесію за раз, оскільки будуть набрані всі онлайн-вчителі. Ви можете натиснути «Захопити» або зачекати, поки гра закінчиться, перш ніж почати знову.',
   'training.hostedElsewhere': 'Ви вже проводите сесію в іншій школі, завершіть її спочатку.',
   'training.addOption': 'Додати до',
   'training.bannerLive': 'Ведучий — {type}',
@@ -600,13 +566,10 @@ export default {
   'training.prevStep': 'Попередній крок',
   'training.nextStep': 'Наступний крок',
   'training.remoteLive': 'Пряма трансляція',
-  'training.remoteCardHint':
-    'Пульт дистанційного керування з горизонтальним екраном: керування, онлайн викладач, конспект лекцій.',
-  'training.remoteWaiting':
-    'Будь ласка, спочатку запустіть курс на своєму комп’ютері, і це одразу стане дистанційним керуванням.',
+  'training.remoteCardHint': 'Пульт дистанційного керування з горизонтальним екраном: керування, онлайн викладач, конспект лекцій.',
+  'training.remoteWaiting': 'Будь ласка, спочатку запустіть курс на своєму комп’ютері, і це одразу стане дистанційним керуванням.',
   'training.remoteForeign': '{name} проводить цей тренінг.',
-  'training.remoteRotate':
-    'Щоб скористатися пультом дистанційного керування, поверніть телефон набік.',
+  'training.remoteRotate': 'Щоб скористатися пультом дистанційного керування, поверніть телефон набік.',
   'training.remoteNotesEmpty': 'На цій сторінці немає конспектів лекцій.',
   'training.required.title': 'сила',
   'training.required.progress': 'Крок {n} / {total}',

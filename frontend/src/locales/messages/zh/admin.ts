@@ -953,6 +953,12 @@ export default {
   'admin.expertSchoolBindingEmpty': '暂无专家账号',
   'admin.expertSchoolBindingLoadError': '无法加载专家列表',
   'admin.schoolModal.tabGeneral': '其他设置',
+  'admin.schoolDomainLabel': '学校域名',
+  'admin.schoolDomainHint':
+    '填写前缀即可，例如 yannan。保存后自动创建 yannan.mindspringedu.com，并指向当前生产站点。www、mg、dify 等系统名称不能使用。',
+  'admin.schoolDomainPlaceholder': 'yannan',
+  'admin.schoolDomainPreview': 'https://{host}',
+  'admin.schoolDomainEmpty': '未设置学校域名。教师仍可从 www.mindspringedu.com 登录。',
   'admin.schoolModal.tabMindmate': 'MindMate鉴权',
   'admin.schoolVersionLabel': '学校版本',
   'admin.extraMemberSeatsLabel': '额外名额',

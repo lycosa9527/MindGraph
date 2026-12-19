@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import logging
 from datetime import UTC, datetime
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from sqlalchemy import and_, case, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -101,6 +101,22 @@ def viewer_may_open_saved_seminar(
     return is_member
 
 
+def merge_library_sessions(
+    listed: Sequence[MindmateSeminarSession],
+    live: Sequence[MindmateSeminarSession],
+) -> List[MindmateSeminarSession]:
+    """Keep recency order, then append live rooms the list window dropped."""
+    merged = list(listed)
+    seen = {str(session.id) for session in listed}
+    for session in live:
+        session_id = str(session.id)
+        if session_id in seen:
+            continue
+        seen.add(session_id)
+        merged.append(session)
+    return merged
+
+
 def saved_seminar_summary(
     session: MindmateSeminarSession,
     viewer_user_id: int,
@@ -178,6 +194,16 @@ async def list_saved_seminars(user_id: int) -> List[Dict[str, Any]]:
         )
         .exists()
     )
+    live_member = (
+        select(MindmateSeminarMember.session_id)
+        .where(
+            MindmateSeminarMember.session_id == MindmateSeminarSession.id,
+            MindmateSeminarMember.user_id == user_id,
+            MindmateSeminarMember.accepted.is_(True),
+            MindmateSeminarMember.left_at.is_(None),
+        )
+        .exists()
+    )
     recency = func.coalesce(
         MindmateSeminarSession.library_saved_at,
         MindmateSeminarSession.ended_at,
@@ -204,8 +230,24 @@ async def list_saved_seminars(user_id: int) -> List[Dict[str, Any]]:
             .scalars()
             .all()
         )
-    summaries = [saved_seminar_summary(row, user_id) for row in rows]
-    return await attach_library_card_fields(summaries, rows)
+        live_rows = (
+            (
+                await db.execute(
+                    select(MindmateSeminarSession).where(
+                        MindmateSeminarSession.ended_at.is_(None),
+                        or_(
+                            MindmateSeminarSession.owner_user_id == user_id,
+                            live_member,
+                        ),
+                    )
+                )
+            )
+            .scalars()
+            .all()
+        )
+        merged_rows = merge_library_sessions(rows, live_rows)
+        summaries = [saved_seminar_summary(row, user_id) for row in merged_rows]
+        return await attach_library_card_fields(summaries, merged_rows, db)
 
 
 async def _load_transcript(db: AsyncSession, session_id: str) -> Tuple[List[Dict[str, Any]], bool]:

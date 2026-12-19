@@ -9,12 +9,9 @@ export default {
   'training.searchOrg': 'Soek skole',
   'training.teacherTotal': '{n} onderwysers',
   'training.onlineNow': 'Tans aanlyn {n}',
-  'training.confirmStart':
-    "Aan die begin sal die lokaal skoongemaak word en die aantal aanlyn onderwysers sal nagegaan word. Nadat die klaskamer gereed is, klik op die kursus om alle aanlyn onderwysers in hierdie klas te bring. 'n Skool kan slegs een opleidingsessie op 'n slag hê.",
-  'training.moduleReady':
-    'Die klaskamer is gereed, klik asseblief op die kursus om te begin onderrig.',
-  'training.startFirst':
-    'Klik asseblief eers "Begin" en kies dan \'n kursus nadat die klaskamer gereed is.',
+  'training.confirmStart': 'Aan die begin sal die lokaal skoongemaak word en die aantal aanlyn onderwysers sal nagegaan word. Nadat die klaskamer gereed is, klik op die kursus om alle aanlyn onderwysers in hierdie klas te bring. \'n Skool kan slegs een opleidingsessie op \'n slag hê.',
+  'training.moduleReady': 'Die klaskamer is gereed, klik asseblief op die kursus om te begin onderrig.',
+  'training.startFirst': 'Klik asseblief eers "Begin" en kies dan \'n kursus nadat die klaskamer gereed is.',
   'training.start': 'begin',
   'training.stop': 'stop',
   'training.free': 'gratis',
@@ -29,7 +26,7 @@ export default {
   'training.pack.ready': 'Course is on this device. The class only keeps the live connection.',
   'training.pack.failed': 'The course did not finish downloading. Files load when they play.',
   'training.pack.partial': '{n} files still load when they play',
-  'training.pickOrgFirst': "Kies asseblief eers 'n skool.",
+  'training.pickOrgFirst': 'Kies asseblief eers \'n skool.',
   'training.courses': 'kursus',
   'training.builder': 'Kursus konstruksie assistent',
   'training.builder.new': 'Skep nuwe kursus',
@@ -44,8 +41,7 @@ export default {
   'training.builder.systemBadge': 'stelsel',
   'training.builder.preview': 'Voorskou',
   'training.builder.previewHint': 'Onderwyser se perspektief',
-  'training.builder.previewEmpty':
-    'Daar is geen inhoud om aan die onderwyserkant van hierdie bladsy te vertoon nie.',
+  'training.builder.previewEmpty': 'Daar is geen inhoud om aan die onderwyserkant van hierdie bladsy te vertoon nie.',
   'training.builder.addSlide': 'Voeg skyfies by',
   'training.builder.collapseSlides': 'Vou skyfie in',
   'training.builder.expandSlides': 'Brei skyfie uit',
@@ -83,7 +79,7 @@ export default {
   'training.builder.role.09-orbit': 'Draai aansig',
   'training.builder.role.10-erase': 'Vee uit en begin weer',
   'training.builder.role.11-clap': 'Applous en juig',
-  'training.builder.role.12-cheer': "Komaan, maak 'n vuis",
+  'training.builder.role.12-cheer': 'Komaan, maak \'n vuis',
   'training.builder.role.13-pat-head': 'Raak aan jou kop',
   'training.builder.role.14-take-notes': 'maak notas',
   'training.builder.role.15-countdown': 'Aftelling',
@@ -97,45 +93,35 @@ export default {
   'training.builder.spotlightRect': 'reghoek',
   'training.builder.spotlightRadius': 'radius',
   'training.builder.spotlightClear': 'Duidelik',
-  'training.builder.empty': "Daar is nog geen kursus nie, skep eers 'n nuwe een.",
+  'training.builder.empty': 'Daar is nog geen kursus nie, skep eers \'n nuwe een.',
   'training.builder.info': 'Kursus inligting',
   'training.builder.menuLabel': 'Gebruikerskieslys',
-  'training.builder.menuLabelHint':
-    'Nadat u dit ingevul het, sal dit in die gebruikersavatar-kieslys verskyn. Klik om hierdie les te begin. Laat leeg om nie te vertoon nie.',
+  'training.builder.menuLabelHint': 'Nadat u dit ingevul het, sal dit in die gebruikersavatar-kieslys verskyn. Klik om hierdie les te begin. Laat leeg om nie te vertoon nie.',
   'training.builder.menuLabelPlaceholder': 'Byvoorbeeld: Oktober-opdatering-inleiding',
   'training.builder.menuLabelTooLong': 'Kieslysname kan tot 40 karakters lank wees.',
-  'training.builder.menuLabelLimit':
-    "Die gebruikerskieslys is vol, vee eers 'n item uit en voeg dit dan by.",
+  'training.builder.menuLabelLimit': 'Die gebruikerskieslys is vol, vee eers \'n item uit en voeg dit dan by.',
   'training.october.menu': 'Oktober opdatering',
   'training.october.ribbon': 'Oktober',
   'training.october.title': 'Oktober opdatering',
-  'training.october.lead':
-    'Veranderinge aan Canvas, Rekeninge, Leerruimtes en Skoolgebaseerde Opleiding vanaf Augustus tot nou.',
+  'training.october.lead': 'Veranderinge aan Canvas, Rekeninge, Leerruimtes en Skoolgebaseerde Opleiding vanaf Augustus tot nou.',
   'training.october.canvas': 'Canvas en breinkaart',
-  'training.october.canvasBody':
-    "Unieke Canvas|Agt tipe breinkaarte en konsepkaarte deel dieselfde stel oortjies. \nKnoopvorm | afgeronde hoeke, reghoek, ellips of onderstreep, die kleurpassing volg die reënboog-tema, en die soliede kleur-tema dek die hele prentjie. \nTweetalig | Generate skryf die primêre taal uit en voeg 'n kleiner reël by vir die tweede taal. \nDubbele borrel | Hou ten minste een paar ooreenkomste en verskille. \nGaan voort om | Druk Enter om die volgende vlak langs die tans geselekteerde nodus by te voeg. \nBuitelyne en gebare | Hiërargiese buitelyne en gebarebeskrywings kan ook op hierdie figure aangeskakel word.",
+  'training.october.canvasBody': 'Unieke Canvas|Agt tipe breinkaarte en konsepkaarte deel dieselfde stel oortjies. \nKnoopvorm | afgeronde hoeke, reghoek, ellips of onderstreep, die kleurpassing volg die reënboog-tema, en die soliede kleur-tema dek die hele prentjie. \nTweetalig | Generate skryf die primêre taal uit en voeg \'n kleiner reël by vir die tweede taal. \nDubbele borrel | Hou ten minste een paar ooreenkomste en verskille. \nGaan voort om | Druk Enter om die volgende vlak langs die tans geselekteerde nodus by te voeg. \nBuitelyne en gebare | Hiërargiese buitelyne en gebarebeskrywings kan ook op hierdie figure aangeskakel word.',
   'training.october.explain': 'Verduideliking en uithol',
-  'training.october.explainBody':
-    "Volg die diagram | 'n sirkel, 'n kolom, 'n kontrasterende sy, 'n oorsaak en gevolg, of 'n paar brûe. \nHoe om node te sê|Sê of dit 'n assosiasie, eienskap, kategorie, stap of brug is. \nKnockout|Klik om leeg te laat, dubbelklik om te wysig.",
+  'training.october.explainBody': 'Volg die diagram | \'n sirkel, \'n kolom, \'n kontrasterende sy, \'n oorsaak en gevolg, of \'n paar brûe. \nHoe om node te sê|Sê of dit \'n assosiasie, eienskap, kategorie, stap of brug is. \nKnockout|Klik om leeg te laat, dubbelklik om te wysig.',
   'training.october.account': 'Rekening',
-  'training.october.accountBody':
-    "'n Instellingsvenster | Rekening, sekuriteit, taal en inproppe word saamgestel, en die taal tree onmiddellik in werking. \nAvatar | Sny in 'n sirkel en bêre in die wolk.\nBly aangemeld | Dit is nie nodig om weer by dieselfde blaaier aan te meld terwyl jou aanmelding nog geldig is nie. \nWord vanlyn gedruk|Daardie toestel kan nie terugkom deur homself te verfris nie. \nSkool Naam | Vertoon onder die naam in die sybalk.",
+  'training.october.accountBody': '\'n Instellingsvenster | Rekening, sekuriteit, taal en inproppe word saamgestel, en die taal tree onmiddellik in werking. \nAvatar | Sny in \'n sirkel en bêre in die wolk.\nBly aangemeld | Dit is nie nodig om weer by dieselfde blaaier aan te meld terwyl jou aanmelding nog geldig is nie. \nWord vanlyn gedruk|Daardie toestel kan nie terugkom deur homself te verfris nie. \nSkool Naam | Vertoon onder die naam in die sybalk.',
   'training.october.learning': 'leerruimte',
-  'training.october.learningBody':
-    "Werk foto's | In die wolk gestoor. Maak 'n kaart oop en jy kan kies, paneer en zoem.\nAanvanklike wagwoord | word slegs vertoon as die student dit nie verander het nie, en word slegs aan die klasonderwyser of superadministrateur gegee. Nadat u veranderinge aangebring het, vee die duidelike teks uit. \nVerleng sperdatum|Onderwysers kan die sperdatum vir slegs een student verleng.\nVul 'n prentjie in | Kaarte met ontbrekende prente kan met een ingevul word.",
+  'training.october.learningBody': 'Werk foto\'s | In die wolk gestoor. Maak \'n kaart oop en jy kan kies, paneer en zoem.\nAanvanklike wagwoord | word slegs vertoon as die student dit nie verander het nie, en word slegs aan die klasonderwyser of superadministrateur gegee. Nadat u veranderinge aangebring het, vee die duidelike teks uit. \nVerleng sperdatum|Onderwysers kan die sperdatum vir slegs een student verleng.\nVul \'n prentjie in | Kaarte met ontbrekende prente kan met een ingevul word.',
   'training.october.course': 'skoolgebaseerde opleiding',
-  'training.october.courseBody':
-    'Bladsy vir Bladsy | Vertelling, musiek, video, geslote spyskaarte of opspringers, en gelukbringers. \nGaan na die gebruikerskieslys | vul die kursusnaam in en klik om hierdie les te begin. \nTrek na dieselfde bladsy|Tydens die klas kan onderwysers getrek word na die bladsy waarna hulle kyk.',
+  'training.october.courseBody': 'Bladsy vir Bladsy | Vertelling, musiek, video, geslote spyskaarte of opspringers, en gelukbringers. \nGaan na die gebruikerskieslys | vul die kursusnaam in en klik om hierdie les te begin. \nTrek na dieselfde bladsy|Tydens die klas kan onderwysers getrek word na die bladsy waarna hulle kyk.',
   'training.october.talk': 'MindMate en Studieklub',
-  'training.october.talkBody':
-    'Die seminaar is vanlyn | Bly verbind totdat die gasheer eindig. \nOrganiseer gesprekke | Jy kan vaspen, hernoem, uitvee en sien wie jou toespraak gelees het.\nStoor na die gallery | Prente in die seminaar kan in die galery gestoor word en dan oopgemaak word. \nPrivaat boodskap handtekening | Privaat boodskappe van die studieklub sal die ander party se naam insluit.',
+  'training.october.talkBody': 'Die seminaar is vanlyn | Bly verbind totdat die gasheer eindig. \nOrganiseer gesprekke | Jy kan vaspen, hernoem, uitvee en sien wie jou toespraak gelees het.\nStoor na die gallery | Prente in die seminaar kan in die galery gestoor word en dan oopgemaak word. \nPrivaat boodskap handtekening | Privaat boodskappe van die studieklub sal die ander party se naam insluit.',
   'training.october.school': 'skool weergawe',
-  'training.october.schoolBody':
-    "Elke weergawe | Proeftydperk, Basies, Standaard en Professioneel sluit almal aanlyn samewerking, demonstrasies, blaaier-inproppe en API's in. \nVerskille in weergawe|Aantal sitplekke en hoeveel prente gestoor kan word.",
+  'training.october.schoolBody': 'Elke weergawe | Proeftydperk, Basies, Standaard en Professioneel sluit almal aanlyn samewerking, demonstrasies, blaaier-inproppe en API\'s in. \nVerskille in weergawe|Aantal sitplekke en hoeveel prente gestoor kan word.',
   'training.builder.groupInteract': 'interaktiewe',
   'training.builder.interactDrag': 'Sleep en laat val samestelling',
   'training.builder.interactDragHint': 'Mark blanks, then drag the words in from the right',
-  'training.builder.interactCanvasOnly': "Hierdie bladsy is nie 'n doek nie",
+  'training.builder.interactCanvasOnly': 'Hierdie bladsy is nie \'n doek nie',
   'training.builder.interactDiagram': 'Interactive diagram',
   'training.builder.interactAdd': 'Add interactive mode',
   'training.builder.interactRemove': 'Turn off interactive mode',
@@ -154,7 +140,7 @@ export default {
   'training.builder.interactReviewExit': 'Exit',
   'training.builder.interactReviewStar': 'Star',
   'training.builder.interactTry': 'toets antwoord',
-  'training.builder.interactHintRetry': "Dink weer, probeer 'n ander woord",
+  'training.builder.interactHintRetry': 'Dink weer, probeer \'n ander woord',
   'training.builder.interactVote': 'Vote',
   'training.builder.interactVoteLeft': 'Left diagram',
   'training.builder.interactVoteRight': 'Right diagram',
@@ -226,12 +212,9 @@ export default {
   'training.builder.propsImageHint': 'Double-click the picture to crop it',
   'training.builder.animNode': 'Node',
   'training.builder.animDiagram': 'Whole diagram',
-  'training.builder.animDiagramHint':
-    'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
-  'training.builder.animDiagramTreeHint':
-    'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
-  'training.builder.animDiagramFitHint':
-    'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
+  'training.builder.animDiagramHint': 'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
+  'training.builder.animDiagramTreeHint': 'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
+  'training.builder.animDiagramFitHint': 'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
   'training.builder.animPickNode': 'Click a node in the diagram to give it an animation.',
   'training.builder.animAdd': 'Add to animation',
   'training.builder.animChrome': 'Button',
@@ -304,8 +287,7 @@ export default {
   'training.builder.subtitleSample': 'Subtitles appear here',
   'training.builder.voiceSync': 'Voiceover sync',
   'training.builder.voiceSyncShort': 'Sync',
-  'training.builder.voiceSyncHint':
-    'Set up the animations first, then match them in that order to the voiceover',
+  'training.builder.voiceSyncHint': 'Set up the animations first, then match them in that order to the voiceover',
   'training.builder.voiceSyncPlay': 'Play',
   'training.builder.voiceSyncNoLine': 'Write the slide voiceover on the media tab first',
   'training.builder.voiceSyncNoAnim': 'Add entrances in the animation pane first',
@@ -324,15 +306,11 @@ export default {
   'training.builder.diagramNone': 'No diagram',
   'training.builder.pullUsers': 'Trek alle onderwysers na hierdie bladsy',
   'training.builder.mandatory': 'Required',
-  'training.builder.mandatoryHint':
-    'Onvoltooide gebruikers moet eers hierdie les voltooi. Na voltooiing sal dit in die rekening aangeteken word, en dit sal nie weer verskyn as jy weer ingaan nie. Elke les word afsonderlik opgeneem.',
-  'training.builder.mandatoryConfirm':
-    'Dit tree onmiddellik in werking nadat dit gestoor is. Alle aangemelde gebruikers wat nie hierdie les voltooi het nie, sal daardeur geneem word en sal nie weer na voltooiing verskyn nie.',
+  'training.builder.mandatoryHint': 'Onvoltooide gebruikers moet eers hierdie les voltooi. Na voltooiing sal dit in die rekening aangeteken word, en dit sal nie weer verskyn as jy weer ingaan nie. Elke les word afsonderlik opgeneem.',
+  'training.builder.mandatoryConfirm': 'Dit tree onmiddellik in werking nadat dit gestoor is. Alle aangemelde gebruikers wat nie hierdie les voltooi het nie, sal daardeur geneem word en sal nie weer na voltooiing verskyn nie.',
   'training.builder.alwaysPlay': 'Demo',
-  'training.builder.alwaysPlayHint':
-    'Elke keer as ek ingaan, gaan ek weer daardeur, en ek hou nie op as ek klaar is nie. Herlaai die bladsy en probeer weer.',
-  'training.builder.alwaysPlayConfirm':
-    'Dit tree onmiddellik in werking nadat dit gestoor is. Alle aangemelde gebruikers sal hierdie les weer neem elke keer as hulle aanmeld, en dit sal nie ophou na voltooiing nie. Nadat dit afgeskakel is, sal diegene wat dit voltooi het nie meer verskyn nie.',
+  'training.builder.alwaysPlayHint': 'Elke keer as ek ingaan, gaan ek weer daardeur, en ek hou nie op as ek klaar is nie. Herlaai die bladsy en probeer weer.',
+  'training.builder.alwaysPlayConfirm': 'Dit tree onmiddellik in werking nadat dit gestoor is. Alle aangemelde gebruikers sal hierdie les weer neem elke keer as hulle aanmeld, en dit sal nie ophou na voltooiing nie. Nadat dit afgeskakel is, sal diegene wat dit voltooi het nie meer verskyn nie.',
   'training.builder.vodLibrary': 'Online video library',
   'training.builder.vodFolder': 'gids',
   'training.builder.vodVideo': 'video',
@@ -347,19 +325,15 @@ export default {
   'training.builder.mascot': 'gelukbringer',
   'training.builder.mascotRemove': 'Verwyder gelukbringer',
   'training.builder.mascotAi': 'AI mascot',
-  'training.builder.mascotAiHint':
-    'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
+  'training.builder.mascotAiHint': 'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
   'training.builder.mascotAiScript': 'Action script',
-  'training.builder.mascotAiPlaceholder':
-    'For example: hold a coffee, turn slowly, then nod, pleased with itself',
+  'training.builder.mascotAiPlaceholder': 'For example: hold a coffee, turn slowly, then nod, pleased with itself',
   'training.builder.mascotAiGenerate': 'Shoot',
   'training.builder.mascotAiAgain': 'Shoot again',
-  'training.builder.mascotAiWorking':
-    'On the green screen now. It will hop onto this slide when the take is ready.',
+  'training.builder.mascotAiWorking': 'On the green screen now. It will hop onto this slide when the take is ready.',
   'training.builder.mascotAiFailed': 'That take did not come out',
   'training.builder.mascotAiNeedSave': 'Save the course before this one goes on stage',
-  'training.builder.mascotAiMove':
-    'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
+  'training.builder.mascotAiMove': 'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
   'training.builder.mascotAiBlack': 'Black cat',
   'training.builder.mascotAiBlackLine': 'Unhurried engineer',
   'training.builder.mascotAiWhite': 'White cat',
@@ -370,7 +344,7 @@ export default {
   'training.builder.mascotAiRavenLine': 'Calm teacher',
   'training.builder.mascotAiSchnauzer': 'Schnauzer',
   'training.builder.mascotAiSchnauzerLine': 'Professor in a suit',
-  'training.builder.vodEmpty': "Daar is nog geen speelbare video's in hierdie vouer nie",
+  'training.builder.vodEmpty': 'Daar is nog geen speelbare video\'s in hierdie vouer nie',
   'training.builder.vodHint': 'Pick a clip from the library for this slide',
   'training.builder.vodSearch': 'Search titles',
   'training.builder.vodLoadFailed': 'Could not load the video library',
@@ -399,8 +373,7 @@ export default {
   'training.builder.modal': 'Pop-up venster',
   'training.builder.modalNone': 'Geen opspringers nie',
   'training.builder.notes': 'Lesingnotas',
-  'training.builder.notesHint':
-    'Lesingnotas wat op hierdie bladsy geskryf is, is slegs vir die dosent sigbaar.',
+  'training.builder.notesHint': 'Lesingnotas wat op hierdie bladsy geskryf is, is slegs vir die dosent sigbaar.',
   'training.builder.topicChoices': 'Tema opsies',
   'training.builder.hideSlide': 'Hide slide',
   'training.builder.showSlide': 'Show slide',
@@ -448,8 +421,7 @@ export default {
   'training.builder.distributeVertical': 'Distribute vertically',
   'training.builder.find': 'Find',
   'training.builder.findReplace': 'Find and replace',
-  'training.builder.findReplaceHint':
-    'Searches text boxes, tables, notes and glasses lines on every slide',
+  'training.builder.findReplaceHint': 'Searches text boxes, tables, notes and glasses lines on every slide',
   'training.builder.findLabel': 'Find',
   'training.builder.replaceLabel': 'Replace with',
   'training.builder.findMatchCase': 'Match case',
@@ -469,27 +441,21 @@ export default {
   'training.builder.exportPdf': 'PDF handout',
   'training.builder.exportPptx': 'PowerPoint deck',
   'training.builder.exportScorm': 'SCORM 1.2 package',
-  'training.builder.exportScormNote':
-    'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
+  'training.builder.exportScormNote': 'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
   'training.courseDraftBadge': 'Not published',
-  'training.courseNotPublished':
-    'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
+  'training.courseNotPublished': 'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
   'training.builder.publish': 'Publish',
   'training.builder.publishing': 'Publishing…',
   'training.builder.published': 'Published',
-  'training.builder.publishDraftHint':
-    'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
-  'training.builder.publishChangesHint':
-    'You have unpublished changes. Classes still play the last published version until you publish again.',
+  'training.builder.publishDraftHint': 'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
+  'training.builder.publishChangesHint': 'You have unpublished changes. Classes still play the last published version until you publish again.',
   'training.builder.publishedHint': 'Classes play this version.',
   'training.builder.publishDone': 'Published. Classes now play this version.',
   'training.builder.publishFailed': 'Publish failed. Please try again.',
   'training.builder.slideshowEnd': 'End of slide show, click to exit.',
-  'training.builder.saveConflict':
-    'This course was changed in another window. Reload the page to keep editing.',
+  'training.builder.saveConflict': 'This course was changed in another window. Reload the page to keep editing.',
   'training.builder.scormNeedsPublish': 'Publish the course before exporting a SCORM package.',
-  'training.builder.exportScormPublishedNote':
-    'The package uses the published version. Unpublished changes are not included.',
+  'training.builder.exportScormPublishedNote': 'The package uses the published version. Unpublished changes are not included.',
   'training.builder.exportIncludeHidden': 'Include hidden slides',
   'training.builder.exportIncludeNotes': 'Include speaker notes',
   'training.builder.exportPptxNote': 'Each slide is a picture; edit text in MindGraph',
@@ -562,10 +528,8 @@ export default {
   'training.builder.slotCaption': 'Click to add caption',
   'training.builder.topicSingle': 'tema',
   'training.builder.topicRemove': 'skrap',
-  'training.builder.topicDualHint':
-    "'n Dubbelborrelgrafiek vereis twee voorwerpe. Onderwysers kan tydens die klas daarop klik en dit sal onmiddellik gegenereer word.",
-  'training.builder.topicSingleHint':
-    'Kies een onderwerp vir elke alternatief. Onderwysers kan tydens die klas daarop klik en dit sal onmiddellik gegenereer word.',
+  'training.builder.topicDualHint': '\'n Dubbelborrelgrafiek vereis twee voorwerpe. Onderwysers kan tydens die klas daarop klik en dit sal onmiddellik gegenereer word.',
+  'training.builder.topicSingleHint': 'Kies een onderwerp vir elke alternatief. Onderwysers kan tydens die klas daarop klik en dit sal onmiddellik gegenereer word.',
   'training.builder.topicLabel': 'tema',
   'training.builder.topicEmpty': 'Daar is nog geen temas beskikbaar nie',
   'training.course.actions': 'Kursus bedrywighede',
@@ -584,10 +548,8 @@ export default {
   'training.resume': 'gaan voort',
   'training.end': 'Voltooi',
   'training.takeover': 'oorneem',
-  'training.takeoverHint':
-    'Die skool het reeds deurlopende opleiding (moderator: {name}). \'n Skool kan net een sessie op \'n slag oopmaak omdat alle aanlyn onderwysers gewerf sal word. Jy kan "neem oor" klik of wag totdat die speletjie verby is voordat jy weer begin.',
-  'training.hostedElsewhere':
-    "Jy bied reeds 'n sessie by 'n ander skool aan, beëindig dit asseblief eers.",
+  'training.takeoverHint': 'Die skool het reeds deurlopende opleiding (moderator: {name}). \'n Skool kan net een sessie op \'n slag oopmaak omdat alle aanlyn onderwysers gewerf sal word. Jy kan "neem oor" klik of wag totdat die speletjie verby is voordat jy weer begin.',
+  'training.hostedElsewhere': 'Jy bied reeds \'n sessie by \'n ander skool aan, beëindig dit asseblief eers.',
   'training.addOption': 'Voeg by',
   'training.bannerLive': 'Die instrukteur lei — {type}',
   'training.bannerPaused': 'Opleiding is opgeskort',
@@ -597,19 +559,15 @@ export default {
   'training.noTeachersOnline': 'Niemand is nog aanlyn nie',
   'training.rosterLoading': 'Laai tans …',
   'training.loadMore': 'laai meer',
-  'training.confirmMismatch':
-    'Die aantal onderwysers het verander, herlaai asseblief en bevestig weer.',
-  'training.confirmStop':
-    'Beëindig hierdie opleiding? Die onderwyser sal op die huidige bladsy bly.',
+  'training.confirmMismatch': 'Die aantal onderwysers het verander, herlaai asseblief en bevestig weer.',
+  'training.confirmStop': 'Beëindig hierdie opleiding? Die onderwyser sal op die huidige bladsy bly.',
   'training.startFailed': 'Kan nie sessie begin nie',
   'training.steerFailed': 'Kan nie klaskamer opdateer nie',
   'training.prevStep': 'Vorige stap',
   'training.nextStep': 'Volgende stap',
   'training.remoteLive': 'Regstreekse uitsending',
-  'training.remoteCardHint':
-    'Horisontale skermafstandbeheer: beheer, aanlyn onderwyser, lesingnotas.',
-  'training.remoteWaiting':
-    "Begin asseblief eers die kursus op jou rekenaar, en dit sal onmiddellik 'n afstandbeheerder word.",
+  'training.remoteCardHint': 'Horisontale skermafstandbeheer: beheer, aanlyn onderwyser, lesingnotas.',
+  'training.remoteWaiting': 'Begin asseblief eers die kursus op jou rekenaar, en dit sal onmiddellik \'n afstandbeheerder word.',
   'training.remoteForeign': '{name} bied hierdie opleiding aan.',
   'training.remoteRotate': 'Draai asseblief jou foon sywaarts om die afstandbeheerder te gebruik.',
   'training.remoteNotesEmpty': 'Daar is geen lesingnotas op hierdie bladsy nie.',

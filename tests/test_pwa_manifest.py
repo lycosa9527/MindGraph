@@ -96,6 +96,13 @@ def test_public_site_origin_rewrites_legacy_forwarded_host() -> None:
         assert public_site_origin_from_request(request) == "https://www.mindspringedu.com"
 
 
+def test_public_site_origin_keeps_school_host() -> None:
+    """An installed school host must reopen that school, not www."""
+    request = _request(headers=[(b"host", b"yannan.mindspringedu.com")])
+    with patch.dict(os.environ, {"EXTERNAL_BASE_URL": "https://www.mindspringedu.com"}, clear=False):
+        assert public_site_origin_from_request(request) == "https://yannan.mindspringedu.com"
+
+
 def test_public_site_origin_keeps_test_host() -> None:
     """The test server is a different origin and stays unchanged."""
     request = _request(

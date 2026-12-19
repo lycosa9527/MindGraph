@@ -57,8 +57,8 @@ export function useLoginModal(
 
   const currentView = ref<LoginModalViewState>('login')
   const activeTab = ref<string>('login')
-  /** Teacher (phone/email) vs student (class code) password login. */
-  const loginAudience = ref<'teacher' | 'student'>('teacher')
+  /** Teacher (phone/email) vs student (class code) vs school-platform login. */
+  const loginAudience = ref<'teacher' | 'student' | 'school'>('teacher')
 
   function createEmptyLoginForm() {
     const savedIdentifier = loadSavedLoginIdentifier()
@@ -167,22 +167,12 @@ export function useLoginModal(
   } = useRegisterRegionDetection(toRef(props, 'visible'), currentView)
 
   /** False until GET /api/auth/mode returns, so the form does not guess email vs invite. */
-  const registerModeReady = computed(() => authStore.modeResolved)
+  const registerModeReady = computed(() => authStore.publicAuthReady)
 
-  /** Bayi sign-up is always mobile plus a school invitation code. */
-  const bayiInviteRegistration = computed(
-    () => registerModeReady.value && authStore.mode === 'bayi'
-  )
-
-  const isBothRegister = computed(
-    () => registerModeReady.value && !bayiInviteRegistration.value && regionOffersBothPaths.value
-  )
+  const isBothRegister = computed(() => registerModeReady.value && regionOffersBothPaths.value)
 
   const registerAwaitingRegion = computed(
-    () =>
-      !registerModeReady.value ||
-      (!bayiInviteRegistration.value &&
-        (registerRegionLoading.value || registerRegion.value === null))
+    () => !registerModeReady.value || registerRegionLoading.value || registerRegion.value === null
   )
 
   /** When region is unknown (GeoIP): user picks email vs phone + invitation. */
@@ -195,7 +185,6 @@ export function useLoginModal(
   const showOverseasEmailFlow = computed(
     () =>
       registerModeReady.value &&
-      !bayiInviteRegistration.value &&
       (registerRegion.value === 'intl' ||
         (registerRegion.value === 'both' && registerPath.value === 'email'))
   )
@@ -203,8 +192,7 @@ export function useLoginModal(
   const showMainlandPhoneFlow = computed(
     () =>
       registerModeReady.value &&
-      (bayiInviteRegistration.value ||
-        registerRegion.value === 'cn' ||
+      (registerRegion.value === 'cn' ||
         (registerRegion.value === 'both' && registerPath.value === 'phone'))
   )
 
@@ -306,9 +294,6 @@ export function useLoginModal(
   watch(
     () => [registerRegion.value, registerPath.value] as const,
     ([region, path]) => {
-      if (bayiInviteRegistration.value) {
-        return
-      }
       if (region === 'intl' || (region === 'both' && path === 'email')) {
         registerForm.value.phone = ''
       }
@@ -334,14 +319,16 @@ export function useLoginModal(
     void refreshCaptcha({ force: true })
   }
 
-  function switchLoginAudience(audience: 'teacher' | 'student') {
+  function switchLoginAudience(audience: 'teacher' | 'student' | 'school') {
     if (!showLoginAudienceTabs.value && audience === 'student') {
       return
     }
     loginAudience.value = audience
     currentView.value = 'login'
     activeTab.value = 'login'
-    void refreshCaptcha({ force: true })
+    if (audience !== 'school') {
+      void refreshCaptcha({ force: true })
+    }
   }
 
   function showSmsLogin() {
@@ -492,6 +479,9 @@ export function useLoginModal(
   }
 
   async function handleLogin() {
+    if (loginAudience.value === 'school' && showLoginAudienceTabs.value) {
+      return
+    }
     if (loginAudience.value === 'student' && showLoginAudienceTabs.value) {
       await handleStudentLogin()
       return
@@ -1089,7 +1079,7 @@ export function useLoginModal(
     (visible) => {
       if (visible) {
         applyStudentReloginPrefill()
-        void authStore.detectMode()
+        void authStore.loadPublicAuthConfig()
       }
     },
     { immediate: true }
@@ -1138,7 +1128,6 @@ export function useLoginModal(
     isBothRegister,
     showOverseasEmailFlow,
     showMainlandPhoneFlow,
-    bayiInviteRegistration,
     registerAwaitingRegion,
     registerRegion,
     registerRegionLoading,

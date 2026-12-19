@@ -168,14 +168,52 @@ def _summary_to_unified(summary: ExportConversationSummary) -> UnifiedConversati
     )
 
 
+_UNIFIED_LIST_MAX_PAGES = 20
+
+
+async def _fetch_endpoint_summaries(
+    client: AsyncDifyClient,
+    target: UserTarget,
+    endpoint: ExportDifyEndpoint,
+    *,
+    limit: int,
+    max_pages: int,
+) -> List[ExportConversationSummary]:
+    """Walk Dify pages for one identity until the window or the source ends."""
+    rows: List[ExportConversationSummary] = []
+    last_id: Optional[str] = None
+    for _page in range(max(1, max_pages)):
+        result = await client.get_conversations(
+            user_id=target.dify_user,
+            last_id=last_id,
+            limit=limit,
+            sort_by="-updated_at",
+        )
+        data = result.get("data") or []
+        for item in data:
+            if not isinstance(item, dict):
+                continue
+            summary = _summary_from_dify_row(item, target, endpoint)
+            if summary is not None:
+                rows.append(summary)
+        if not result.get("has_more") or not data:
+            break
+        next_last_id = data[-1].get("id") if isinstance(data[-1], dict) else None
+        if not isinstance(next_last_id, str) or not next_last_id or next_last_id == last_id:
+            break
+        last_id = next_last_id
+    return rows
+
+
 async def _fetch_target_summaries_page(
     db: AsyncSession,
     target: UserTarget,
     org_by_id: dict[int, Organization],
     *,
     limit: int,
+    max_pages: int = 1,
 ) -> List[ExportConversationSummary]:
-    """Fetch one page of conversations for one identity across all Dify endpoints."""
+    """Fetch conversations for one identity across all Dify endpoints."""
     endpoints = await _endpoints_for_target(db, target, org_by_id)
     if not endpoints:
         return []
@@ -187,10 +225,12 @@ async def _fetch_target_summaries_page(
     for endpoint in endpoints:
         try:
             client = _client_for_endpoint(endpoint)
-            result = await client.get_conversations(
-                user_id=target.dify_user,
+            summaries = await _fetch_endpoint_summaries(
+                client,
+                target,
+                endpoint,
                 limit=limit,
-                sort_by="-updated_at",
+                max_pages=max_pages,
             )
         except dify_client_errors as exc:
             failures += 1
@@ -204,12 +244,7 @@ async def _fetch_target_summaries_page(
             )
             continue
 
-        for item in result.get("data") or []:
-            if not isinstance(item, dict):
-                continue
-            summary = _summary_from_dify_row(item, target, endpoint)
-            if summary is None:
-                continue
+        for summary in summaries:
             key = _summary_dedupe_key(summary)
             existing = merged.get(key)
             if existing is None or summary.updated_at >= existing.updated_at:
@@ -231,9 +266,10 @@ async def list_unified_conversations(
     List conversations across web MindMate and bound MindBot Dify user keys.
 
     Fetches up to ``limit`` rows per identity and Dify endpoint, merges by
-    ``updated_at``, and returns the newest ``limit`` rows. Rows come only
-    from the Dify apps configured now. A retired workflow's usage records
-    are not added to this list.
+    ``updated_at``, and returns the newest ``limit`` rows. A ``last_id``
+    cursor walks further pages of that merged list. Rows come only from
+    the Dify apps configured now. A retired workflow's usage records are
+    not added to this list.
     """
     targets = await build_user_dify_targets(db, user)
     if not targets:
@@ -276,6 +312,7 @@ async def list_unified_conversations(
     flat: List[ExportConversationSummary] = []
     outages = 0
     last_outage: Optional[BaseException] = None
+    max_pages = _UNIFIED_LIST_MAX_PAGES if last_id else 1
     for target in targets:
         try:
             endpoint_summaries = await _fetch_target_summaries_page(
@@ -283,6 +320,7 @@ async def list_unified_conversations(
                 target,
                 org_by_id,
                 limit=page_size,
+                max_pages=max_pages,
             )
         except dify_client_errors as exc:
             if isinstance(exc, DifyAPIError) and not dify_error_is_upstream_outage(exc):
@@ -298,6 +336,12 @@ async def list_unified_conversations(
         raise DifyAPIError("HTTP 502", status_code=502) from last_outage
 
     ordered = sorted(flat, key=lambda row: row.updated_at, reverse=True)
+    if last_id:
+        cursor = next(
+            (index for index, row in enumerate(ordered) if row.conversation_id == last_id),
+            None,
+        )
+        ordered = ordered[cursor + 1 :] if cursor is not None else []
     page = ordered[:page_size]
     has_more = len(ordered) > page_size
     mindbot_count = sum(1 for row in page if row.channel == "mindbot")

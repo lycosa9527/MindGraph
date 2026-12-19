@@ -26,16 +26,13 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.personalTab': 'వ్యక్తిగత వెర్షన్',
   'thinkingCoins.schoolTab': 'స్కూల్ ఎడిషన్',
   'thinkingCoins.personal.headline': 'Buy thinking coins',
-  'thinkingCoins.personal.lead':
-    'The personal edition sells thinking coins for AI use. After payment they land in your balance and can be used with check-in and task rewards.',
+  'thinkingCoins.personal.lead': 'The personal edition sells thinking coins for AI use. After payment they land in your balance and can be used with check-in and task rewards.',
   'thinkingCoins.personal.toastPaid': 'Payment received. Thinking coins are in your balance.',
   'thinkingCoins.personal.toastPending': 'Finish the payment in Alipay.',
   'thinkingCoins.personal.toastClosed': 'This order is closed.',
   'thinkingCoins.personal.toastFailed': 'Payment did not go through. Try again.',
-  'thinkingCoins.personal.persist':
-    'Purchased coins stay in your balance. They do not expire at midnight. Check-in rewards still expire the same day.',
-  'thinkingCoins.personal.payWith':
-    'Choose Alipay to open the checkout page. After payment you return here and the balance updates.',
+  'thinkingCoins.personal.persist': 'Purchased coins stay in your balance. They do not expire at midnight. Check-in rewards still expire the same day.',
+  'thinkingCoins.personal.payWith': 'Choose Alipay to open the checkout page. After payment you return here and the balance updates.',
   'thinkingCoins.personal.methodLabel': 'Payment method',
   'thinkingCoins.personal.alipay': 'Alipay',
   'thinkingCoins.personal.wechat': 'WeChat Pay',
@@ -56,8 +53,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.casePendingHint': 'త్వరలో తెరవబడుతుంది',
   'thinkingCoins.schoolInfo': 'దయచేసి పాఠశాల వెర్షన్ ప్లాన్ గురించి తెలుసుకోవడానికి మీ పాఠశాల నిర్వాహకుడిని సంప్రదించండి',
   'thinkingCoins.school.headline': 'AI సాధికారత ఆలోచన·పాఠశాల ఆధారిత పరిష్కారాలు',
-  'thinkingCoins.school.description':
-    'పెద్ద ఎత్తున బ్రాండ్ బిల్డింగ్ మరియు డేటా సెక్యూరిటీ అవసరాలను తీర్చడానికి పాఠశాలలు మరియు విద్యా సంస్థలకు ప్రైవేటీకరించబడిన విస్తరణ, ప్రత్యేకమైన అనుకూలీకరణ మరియు సమగ్ర కార్యాచరణ మరియు నిర్వహణ మద్దతును అందించండి.',
+  'thinkingCoins.school.description': 'పెద్ద ఎత్తున బ్రాండ్ బిల్డింగ్ మరియు డేటా సెక్యూరిటీ అవసరాలను తీర్చడానికి పాఠశాలలు మరియు విద్యా సంస్థలకు ప్రైవేటీకరించబడిన విస్తరణ, ప్రత్యేకమైన అనుకూలీకరణ మరియు సమగ్ర కార్యాచరణ మరియు నిర్వహణ మద్దతును అందించండి.',
   'thinkingCoins.school.feature.accountManager': 'అంకితమైన ఖాతా మేనేజర్',
   'thinkingCoins.school.feature.accountManagerDesc': '1 నుండి 1 సంప్రదింపులు మరియు డాకింగ్',
   'thinkingCoins.school.feature.privateDeploy': 'ప్రైవేట్ విస్తరణ',
@@ -66,8 +62,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.school.feature.customizationDesc': 'డిమాండ్‌పై సౌకర్యవంతమైన కాన్ఫిగరేషన్',
   'thinkingCoins.school.feature.opsSupport': 'సమగ్ర ఆపరేషన్ మరియు నిర్వహణ మద్దతు',
   'thinkingCoins.school.feature.opsSupportDesc': '7×24 గంటల హామీ',
-  'thinkingCoins.school.consultTitle':
-    'సంప్రదింపుల కోసం అపాయింట్‌మెంట్ తీసుకోండి మరియు మేము ముందస్తుగా మిమ్మల్ని సంప్రదిస్తాము',
+  'thinkingCoins.school.consultTitle': 'సంప్రదింపుల కోసం అపాయింట్‌మెంట్ తీసుకోండి మరియు మేము ముందస్తుగా మిమ్మల్ని సంప్రదిస్తాము',
   'thinkingCoins.school.consultLead': 'Book a consultation, or scan the WeCom card to reach us',
   'thinkingCoins.school.topicsLabel': 'Topic',
   'thinkingCoins.school.topic.school_private': 'School partnership',
@@ -93,12 +88,10 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.school.submitSuccess': 'సమర్పణ విజయవంతమైంది, మేము వీలైనంత త్వరగా మిమ్మల్ని సంప్రదిస్తాము',
   'thinkingCoins.school.submitFailed': 'సమర్పణ విఫలమైంది, దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి',
   'thinkingCoins.school.submitRateLimit': 'చాలా తరచుగా సమర్పించండి, దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి',
-  'thinkingCoins.school.submitNotConfigured':
-    'సంప్రదింపు ఛానెల్ ఇంకా కాన్ఫిగర్ చేయబడలేదు, దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి.',
+  'thinkingCoins.school.submitNotConfigured': 'సంప్రదింపు ఛానెల్ ఇంకా కాన్ఫిగర్ చేయబడలేదు, దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి.',
   'thinkingCoins.school.validationRequired': 'దయచేసి అవసరమైన అన్ని ఫీల్డ్‌లను పూరించండి',
   'thinkingCoins.school.validationPhone': 'దయచేసి చెల్లుబాటు అయ్యే సంప్రదింపు నంబర్‌ను నమోదు చేయండి',
-  'thinkingCoins.school.validationTooLong':
-    'కంటెంట్‌లో కొంత భాగం చాలా పొడవుగా ఉంది, దయచేసి దాన్ని కుదించి, మళ్లీ ప్రయత్నించండి',
+  'thinkingCoins.school.validationTooLong': 'కంటెంట్‌లో కొంత భాగం చాలా పొడవుగా ఉంది, దయచేసి దాన్ని కుదించి, మళ్లీ ప్రయత్నించండి',
   'thinkingCoins.school.validationInvalid': 'కంటెంట్ చెల్లదు, దయచేసి తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి',
   'thinkingCoins.school.validationTopics': 'Please select at least one topic',
   'thinkingCoins.school.validationNoteRequired': 'Please add a note when choosing Other',
@@ -141,8 +134,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.orders.status.cancelled': 'Cancelled',
   'thinkingCoins.coupon.entry': 'Redeem coupon',
   'thinkingCoins.coupon.title': 'Redeem coupon',
-  'thinkingCoins.coupon.lead':
-    'Enter a code. Coins go to your lasting balance and do not expire at midnight.',
+  'thinkingCoins.coupon.lead': 'Enter a code. Coins go to your lasting balance and do not expire at midnight.',
   'thinkingCoins.coupon.placeholder': 'Enter coupon code',
   'thinkingCoins.coupon.lookup': 'View gift card',
   'thinkingCoins.coupon.previewLead': 'Confirm the gift card below, then redeem to claim it.',
@@ -166,10 +158,8 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.segmentUsers': 'User balances',
   'thinkingCoins.admin.overviewLead': 'Platform figures and trial-user balances.',
   'thinkingCoins.admin.overviewSegmentAria': 'Dashboard and users',
-  'thinkingCoins.admin.dashboardLead':
-    'Paid thinking-coin orders, coin stock, and coupons. Today and this month use Beijing time.',
-  'thinkingCoins.admin.usersLead':
-    'Every trial user: personal trial accounts and members of trial schools (including expired paid schools). Open the ledger for the line items.',
+  'thinkingCoins.admin.dashboardLead': 'Paid thinking-coin orders, coin stock, and coupons. Today and this month use Beijing time.',
+  'thinkingCoins.admin.usersLead': 'Every trial user: personal trial accounts and members of trial schools (including expired paid schools). Open the ledger for the line items.',
   'thinkingCoins.admin.userSearch': 'User, phone, or organization',
   'thinkingCoins.admin.emptyUsers': 'No trial users yet',
   'thinkingCoins.admin.colRecharged': 'Paid',
@@ -211,8 +201,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.navOrders': 'Orders',
   'thinkingCoins.admin.navCoupons': 'Coupon management',
   'thinkingCoins.admin.navConfig': 'Configuration',
-  'thinkingCoins.admin.walletsLead':
-    'Total balance includes the check-in amount for today. That amount clears at Beijing midnight. Purchases and redemptions stay in the lasting balance.',
+  'thinkingCoins.admin.walletsLead': 'Total balance includes the check-in amount for today. That amount clears at Beijing midnight. Purchases and redemptions stay in the lasting balance.',
   'thinkingCoins.admin.ordersLead': 'Filter payment orders by status, user, time, and product.',
   'thinkingCoins.admin.orderFilterAll': 'All',
   'thinkingCoins.admin.orderSearchPlaceholder': 'User, phone, or order number',
@@ -240,8 +229,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.orderPaymentAlipay': 'Alipay',
   'thinkingCoins.admin.orderCopied': 'Copied',
   'thinkingCoins.admin.orderCopyFailed': 'Could not copy',
-  'thinkingCoins.admin.couponsLead':
-    'Create redeem codes, review issued codes, and check redemption history. Redeemed coins go to lasting balance.',
+  'thinkingCoins.admin.couponsLead': 'Create redeem codes, review issued codes, and check redemption history. Redeemed coins go to lasting balance.',
   'thinkingCoins.admin.couponSegmentAria': 'Coupon management views',
   'thinkingCoins.admin.couponSegmentSummary': 'Dashboard',
   'thinkingCoins.admin.couponSegmentIssued': 'Coupons',
@@ -305,13 +293,11 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.consoleSubtitle': 'Quotas, rewards, and spend rules',
   'thinkingCoins.admin.consoleLive': 'Live configuration loaded',
   'thinkingCoins.admin.plansTitle': 'Plan quotas and prices',
-  'thinkingCoins.admin.plansHint':
-    'A listed plan with a price is charged once and credits that many coins. The trial plan is the signup grant and cannot be deleted.',
+  'thinkingCoins.admin.plansHint': 'A listed plan with a price is charged once and credits that many coins. The trial plan is the signup grant and cannot be deleted.',
   'thinkingCoins.admin.addPlan': 'Add plan',
   'thinkingCoins.admin.planName': 'Name',
   'thinkingCoins.admin.planNote': 'Note',
-  'thinkingCoins.admin.planInvalid':
-    'Enter a name for every plan. The trial plan stays at price 0.',
+  'thinkingCoins.admin.planInvalid': 'Enter a name for every plan. The trial plan stays at price 0.',
   'thinkingCoins.admin.price': 'Price',
   'thinkingCoins.admin.coinsUnit': 'Coins',
   'thinkingCoins.admin.listed': 'Listed',
@@ -342,8 +328,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.admin.save': 'సేవ్',
   'thinkingCoins.admin.signupGrant': 'కొత్త వినియోగదారులకు ఉచితం',
   'thinkingCoins.admin.dailyEarnCap': 'రోజువారీ సముపార్జన పరిమితి',
-  'thinkingCoins.admin.dailyEarnCapHint':
-    '0 అంటే పరిమితి లేదు; డిఫాల్ట్ 135 అన్ని రోజువారీ పనుల మొత్తానికి అనుగుణంగా ఉంటుంది',
+  'thinkingCoins.admin.dailyEarnCapHint': '0 అంటే పరిమితి లేదు; డిఫాల్ట్ 135 అన్ని రోజువారీ పనుల మొత్తానికి అనుగుణంగా ఉంటుంది',
   'thinkingCoins.admin.costMindmate': 'MindMate ఒకే వినియోగం',
   'thinkingCoins.admin.costDiagram': 'మ్యాప్ ఉత్పత్తి వినియోగం',
   'thinkingCoins.admin.costCanvas': 'కాన్వాస్ సహాయక వినియోగం',
@@ -378,8 +363,7 @@ export const thinkingCoinsMessages = {
   'thinkingCoins.plan.unitYear': '/yr',
   'thinkingCoins.plan.packName': 'Coin pack',
   'thinkingCoins.plan.checkin': 'Daily check-in coins',
-  'thinkingCoins.plan.packPersist':
-    'Purchased coins stay in your balance and do not expire at midnight',
+  'thinkingCoins.plan.packPersist': 'Purchased coins stay in your balance and do not expire at midnight',
   'thinkingCoins.plan.priceMonthly': '¥59/నెలకు',
   'thinkingCoins.plan.priceSub': '¥49/నెలకు',
   'thinkingCoins.plan.priceSubNote': 'అసలు ధర ¥59/నెలకు, నెలవారీ సభ్యత్వం ¥10 ఆదా చేస్తుంది',

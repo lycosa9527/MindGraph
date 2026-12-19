@@ -190,4 +190,29 @@ describe('savedDiagrams fetchDiagrams dedupe', () => {
     expect(diagramsListCallCount()).toBe(2)
     expect(store.diagrams[0]?.id).toBe('d2')
   })
+
+  it('fails the list fetch when a later page is missing', async () => {
+    authFetchMock.mockImplementation(async (url: string) => {
+      if (String(url).includes('/api/diagram-folders')) {
+        return jsonResponse({ folders: [] })
+      }
+      if (String(url).includes('page=2')) {
+        return jsonResponse({ detail: 'boom' }, 500)
+      }
+      return jsonResponse({
+        diagrams: [{ id: 'd1', title: 'One', diagram_type: 'mindmap' }],
+        total: 51,
+        page: 1,
+        page_size: 50,
+        has_more: true,
+        max_diagrams: 100,
+      })
+    })
+
+    const store = useSavedDiagramsStore()
+    const ok = await store.fetchDiagrams()
+    expect(ok).toBe(false)
+    expect(store.error).toBeTruthy()
+    expect(store.diagrams).toHaveLength(0)
+  })
 })

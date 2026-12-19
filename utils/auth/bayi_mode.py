@@ -1,5 +1,5 @@
 """
-Bayi Mode Authentication for MindGraph
+Bayi / 小致 jump authentication for MindGraph
 Author: lycosa9527
 Made by: MindSpring Team
 
@@ -35,7 +35,7 @@ except ImportError:
 
 from utils.cn_mobile import is_cn_mainland_mobile
 
-from .config import AUTH_MODE, BAYI_CLOCK_SKEW_TOLERANCE, BAYI_SSO_DEFAULT_DISPLAY_NAME
+from .config import BAYI_CLOCK_SKEW_TOLERANCE, BAYI_SSO_DEFAULT_DISPLAY_NAME
 
 logger = logging.getLogger(__name__)
 
@@ -300,8 +300,6 @@ def same_account_key(left: str | None, right: str | None) -> bool:
 
 def is_bayi_sso_phone(phone: str | None) -> bool:
     """True when this phone column holds a Bayi jump-in userId, not a mobile number."""
-    if AUTH_MODE != "bayi":
-        return False
     text = (phone or "").strip()
     if not text:
         return False
@@ -313,20 +311,20 @@ def is_bayi_sso_phone(phone: str | None) -> bool:
 
 
 def is_admin_account_phone(phone: str | None) -> bool:
-    """Mainland mobile, or a Bayi SSO userId stored in the phone column."""
-    return is_cn_mainland_mobile(phone) or is_bayi_sso_phone(phone)
+    """Mainland mobile, a Bayi SSO userId, or a school-portal synthetic phone."""
+    text = (phone or "").strip()
+    return is_cn_mainland_mobile(text) or is_bayi_sso_phone(text) or text.startswith("sso.")
 
 
 def is_bayi_placeholder_display_name(name: str | None) -> bool:
-    """True when Bayi mode still has the shared default name instead of a real one."""
-    if AUTH_MODE != "bayi":
-        return False
+    """True when the shared Bayi default name is still stored instead of a real one."""
     return (name or "").strip() == BAYI_SSO_DEFAULT_DISPLAY_NAME
 
 
-def user_needs_display_name(name: str | None) -> bool:
+def user_needs_display_name(name: str | None, phone: str | None = None) -> bool:
     """Bayi SSO accounts with no real name should be asked before they join lists."""
-    if AUTH_MODE != "bayi":
+    text = (phone or "").strip()
+    if not is_bayi_sso_phone(text) and not text.startswith("sso.bayi."):
         return False
     stripped = (name or "").strip()
     return not stripped or stripped == BAYI_SSO_DEFAULT_DISPLAY_NAME

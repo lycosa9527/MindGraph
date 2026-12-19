@@ -28,7 +28,13 @@ import SchoolDashboardOrgPicker from '@/components/school/SchoolDashboardOrgPick
 import SchoolDashboardQuotaCard from '@/components/school/SchoolDashboardQuotaCard.vue'
 import SchoolDashboardSeminarsTab from '@/components/school/SchoolDashboardSeminarsTab.vue'
 import SchoolDashboardUsersTab from '@/components/school/SchoolDashboardUsersTab.vue'
-import { swissGlassConfirm, useLanguage, useNotifications, usePublicSiteUrl } from '@/composables'
+import {
+  schoolInviteSiteUrl,
+  swissGlassConfirm,
+  useLanguage,
+  useNotifications,
+  usePublicSiteUrl,
+} from '@/composables'
 import { useAdminAccess } from '@/composables/admin/useAdminAccess'
 import { useAdminEventBus } from '@/composables/admin/useAdminEventBus'
 import { useAdminOrgScope } from '@/composables/admin/useAdminOrgScope'
@@ -178,7 +184,7 @@ async function rotateInvitationCode(event: MouseEvent): Promise<void> {
 async function copyInvitationCode(event: MouseEvent) {
   event.stopPropagation()
   const text = t('admin.schoolInviteCopyPayload', {
-    siteUrl: publicSiteUrl.value,
+    siteUrl: schoolInviteSiteUrl(stats.value.organization?.public_hostname, publicSiteUrl.value),
     code: (stats.value.organization?.invitation_code || '').trim(),
   })
   await copySchoolInvitationPayload(

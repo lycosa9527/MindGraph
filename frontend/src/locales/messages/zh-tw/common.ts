@@ -87,6 +87,7 @@ export default {
   'meta.pageTitle.admin': '管理面板',
   'meta.pageTitle.auth': '登錄',
   'meta.pageTitle.canvas': '畫布',
+  'meta.pageTitle.diagramShare': '打開分享',
   'meta.pageTitle.training': '校本培訓',
   'meta.pageTitle.dashboardLogin': '儀表盤登錄',
   'meta.pageTitle.default': '邁特教研',

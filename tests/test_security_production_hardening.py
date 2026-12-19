@@ -226,14 +226,13 @@ def test_production_guard_accepts_vendor_bayi_decryption_key() -> None:
     with patch.object(guard, "_require_non_debug", return_value=True):
         with patch.object(guard, "_guard_database_url", return_value=None):
             with patch.object(guard, "_guard_redis_url", return_value=None):
-                with patch.object(guard, "AUTH_MODE", "bayi"):
-                    with patch.object(
-                        guard,
-                        "BAYI_DECRYPTION_KEY",
-                        "v8IT7XujLPsM7FYuDPRhPtZk",
-                    ):
-                        with patch.dict("os.environ", {"CAPTCHA_PROVIDER": "legacy"}, clear=False):
-                            guard.enforce_production_security_guards()
+                with patch.object(
+                    guard,
+                    "BAYI_DECRYPTION_KEY",
+                    "v8IT7XujLPsM7FYuDPRhPtZk",
+                ):
+                    with patch.dict("os.environ", {"CAPTCHA_PROVIDER": "legacy"}, clear=False):
+                        guard.enforce_production_security_guards()
 
 
 def test_production_guard_allows_default_db_password() -> None:
@@ -262,21 +261,20 @@ def test_production_guard_warns_on_removed_oauth_master_flag(
     with patch.object(guard, "_require_non_debug", return_value=True):
         with patch.object(guard, "_guard_database_url", return_value=None):
             with patch.object(guard, "_guard_redis_url", return_value=None):
-                with patch.object(guard, "AUTH_MODE", "standard"):
-                    with patch.dict(
-                        "os.environ",
-                        {
-                            "FEATURE_OAUTH_LOGIN": "True",
-                            "FEATURE_WECHAT_LOGIN": "False",
-                            "FEATURE_DINGTALK_LOGIN": "False",
-                            "CAPTCHA_PROVIDER": "legacy",
-                            "FEATURE_SMART_RESPONSE": "False",
-                            "FEATURE_WORKSHOP_CHAT": "False",
-                        },
-                        clear=False,
-                    ):
-                        with caplog.at_level(logging.WARNING, logger=guard.logger.name):
-                            guard.enforce_production_security_guards()
+                with patch.dict(
+                    "os.environ",
+                    {
+                        "FEATURE_OAUTH_LOGIN": "True",
+                        "FEATURE_WECHAT_LOGIN": "False",
+                        "FEATURE_DINGTALK_LOGIN": "False",
+                        "CAPTCHA_PROVIDER": "legacy",
+                        "FEATURE_SMART_RESPONSE": "False",
+                        "FEATURE_WORKSHOP_CHAT": "False",
+                    },
+                    clear=False,
+                ):
+                    with caplog.at_level(logging.WARNING, logger=guard.logger.name):
+                        guard.enforce_production_security_guards()
     assert "FEATURE_OAUTH_LOGIN is removed" in caplog.text
     assert "FEATURE_WECHAT_LOGIN" in caplog.text
 
@@ -287,22 +285,21 @@ def test_production_guard_allows_oauth_without_wechat_secrets() -> None:
     with patch.object(guard, "_require_non_debug", return_value=True):
         with patch.object(guard, "_guard_database_url", return_value=None):
             with patch.object(guard, "_guard_redis_url", return_value=None):
-                with patch.object(guard, "AUTH_MODE", "standard"):
-                    with patch.dict(
-                        "os.environ",
-                        {
-                            "FEATURE_DINGTALK_LOGIN": "True",
-                            "FEATURE_WECHAT_LOGIN": "False",
-                            "WECHAT_OAUTH_APP_ID": "",
-                            "WECHAT_OAUTH_APP_SECRET": "",
-                            "EXTERNAL_BASE_URL": "https://example.com",
-                            "CAPTCHA_PROVIDER": "legacy",
-                            "FEATURE_SMART_RESPONSE": "False",
-                            "FEATURE_WORKSHOP_CHAT": "False",
-                        },
-                        clear=False,
-                    ):
-                        guard.enforce_production_security_guards()
+                with patch.dict(
+                    "os.environ",
+                    {
+                        "FEATURE_DINGTALK_LOGIN": "True",
+                        "FEATURE_WECHAT_LOGIN": "False",
+                        "WECHAT_OAUTH_APP_ID": "",
+                        "WECHAT_OAUTH_APP_SECRET": "",
+                        "EXTERNAL_BASE_URL": "https://example.com",
+                        "CAPTCHA_PROVIDER": "legacy",
+                        "FEATURE_SMART_RESPONSE": "False",
+                        "FEATURE_WORKSHOP_CHAT": "False",
+                    },
+                    clear=False,
+                ):
+                    guard.enforce_production_security_guards()
 
 
 def test_production_guard_ignores_partial_wechat_secrets_when_wechat_off() -> None:
@@ -311,21 +308,20 @@ def test_production_guard_ignores_partial_wechat_secrets_when_wechat_off() -> No
     with patch.object(guard, "_require_non_debug", return_value=True):
         with patch.object(guard, "_guard_database_url", return_value=None):
             with patch.object(guard, "_guard_redis_url", return_value=None):
-                with patch.object(guard, "AUTH_MODE", "standard"):
-                    with patch.dict(
-                        "os.environ",
-                        {
-                            "FEATURE_DINGTALK_LOGIN": "True",
-                            "FEATURE_WECHAT_LOGIN": "False",
-                            "WECHAT_OAUTH_APP_ID": "wx-test-app-id",
-                            "WECHAT_OAUTH_APP_SECRET": "",
-                            "CAPTCHA_PROVIDER": "legacy",
-                            "FEATURE_SMART_RESPONSE": "False",
-                            "FEATURE_WORKSHOP_CHAT": "False",
-                        },
-                        clear=False,
-                    ):
-                        guard.enforce_production_security_guards()
+                with patch.dict(
+                    "os.environ",
+                    {
+                        "FEATURE_DINGTALK_LOGIN": "True",
+                        "FEATURE_WECHAT_LOGIN": "False",
+                        "WECHAT_OAUTH_APP_ID": "wx-test-app-id",
+                        "WECHAT_OAUTH_APP_SECRET": "",
+                        "CAPTCHA_PROVIDER": "legacy",
+                        "FEATURE_SMART_RESPONSE": "False",
+                        "FEATURE_WORKSHOP_CHAT": "False",
+                    },
+                    clear=False,
+                ):
+                    guard.enforce_production_security_guards()
 
 
 def test_production_guard_rejects_partial_wechat_secrets() -> None:
@@ -334,21 +330,20 @@ def test_production_guard_rejects_partial_wechat_secrets() -> None:
     with patch.object(guard, "_require_non_debug", return_value=True):
         with patch.object(guard, "_guard_database_url", return_value=None):
             with patch.object(guard, "_guard_redis_url", return_value=None):
-                with patch.object(guard, "AUTH_MODE", "standard"):
-                    with patch.dict(
-                        "os.environ",
-                        {
-                            "FEATURE_DINGTALK_LOGIN": "True",
-                            "FEATURE_WECHAT_LOGIN": "True",
-                            "WECHAT_OAUTH_APP_ID": "wx-test-app-id",
-                            "WECHAT_OAUTH_APP_SECRET": "",
-                            "CAPTCHA_PROVIDER": "legacy",
-                            "FEATURE_SMART_RESPONSE": "False",
-                        },
-                        clear=False,
-                    ):
-                        with pytest.raises(RuntimeError, match="WECHAT_OAUTH"):
-                            guard.enforce_production_security_guards()
+                with patch.dict(
+                    "os.environ",
+                    {
+                        "FEATURE_DINGTALK_LOGIN": "True",
+                        "FEATURE_WECHAT_LOGIN": "True",
+                        "WECHAT_OAUTH_APP_ID": "wx-test-app-id",
+                        "WECHAT_OAUTH_APP_SECRET": "",
+                        "CAPTCHA_PROVIDER": "legacy",
+                        "FEATURE_SMART_RESPONSE": "False",
+                    },
+                    clear=False,
+                ):
+                    with pytest.raises(RuntimeError, match="WECHAT_OAUTH"):
+                        guard.enforce_production_security_guards()
 
 
 def test_production_guard_rejects_unauthenticated_redis_when_required() -> None:
@@ -375,20 +370,19 @@ def test_production_guard_requires_fanout_secret_when_workshop_chat_on() -> None
     with patch.object(guard, "_require_non_debug", return_value=True):
         with patch.object(guard, "_guard_database_url", return_value=None):
             with patch.object(guard, "_guard_redis_url", return_value=None):
-                with patch.object(guard, "AUTH_MODE", "standard"):
-                    with patch.dict(
-                        "os.environ",
-                        {
-                            "FEATURE_WORKSHOP_CHAT": "True",
-                            "WS_REDIS_FANOUT_ENABLED": "true",
-                            "COLLAB_FANOUT_ORIGIN_SECRET": "",
-                            "CAPTCHA_PROVIDER": "legacy",
-                            "FEATURE_SMART_RESPONSE": "False",
-                        },
-                        clear=False,
-                    ):
-                        with pytest.raises(RuntimeError, match="COLLAB_FANOUT_ORIGIN_SECRET"):
-                            guard.enforce_production_security_guards()
+                with patch.dict(
+                    "os.environ",
+                    {
+                        "FEATURE_WORKSHOP_CHAT": "True",
+                        "WS_REDIS_FANOUT_ENABLED": "true",
+                        "COLLAB_FANOUT_ORIGIN_SECRET": "",
+                        "CAPTCHA_PROVIDER": "legacy",
+                        "FEATURE_SMART_RESPONSE": "False",
+                    },
+                    clear=False,
+                ):
+                    with pytest.raises(RuntimeError, match="COLLAB_FANOUT_ORIGIN_SECRET"):
+                        guard.enforce_production_security_guards()
 
 
 def test_allows_same_origin_showcase_frame_for_teaching_attachments() -> None:

@@ -250,7 +250,7 @@ async def commit_user_with_retry(
     high concurrency scenarios (e.g., 500 concurrent registrations).
 
     If ``new_user`` is not already bound to ``db`` (typical for JWT/cache-backed
-    ``get_current_user`` results or enterprise mode users from a closed session),
+    ``get_current_user`` results from a closed session),
     it is merged into ``db`` before commit so flush/commit/refresh behave correctly.
 
     Args:
@@ -373,7 +373,7 @@ async def commit_user_with_retry(
 
 async def issue_access_token_with_vpn_geo(user: User, http_request: Request) -> str:
     """
-    Issue an access JWT and record VPN geo baseline (no-op when enforcement is off or in bayi/enterprise).
+    Issue an access JWT and record VPN geo baseline (no-op when enforcement is off).
 
     Use for any path that issues a browser session token outside the main auth routers.
     """

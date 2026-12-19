@@ -17,8 +17,7 @@ export default {
   'canvas.export.librarySaved': 'Saved to My outcomes',
   'canvas.export.pdfError': 'Exportul PDF nu a reușit, încercați din nou',
   'canvas.export.pdfSuccess': 'Export PDF cu succes',
-  'canvas.export.clipboardFallback':
-    'Nu se poate scrie în clipboard, a fost descărcat în schimb PNG',
+  'canvas.export.clipboardFallback': 'Nu se poate scrie în clipboard, a fost descărcat în schimb PNG',
   'canvas.export.pngError': 'Exportul PNG nu a reușit, încercați din nou',
   'canvas.export.pngSuccess': 'Imaginea PNG a fost exportată cu succes',
   'canvas.export.svgError': 'Exportul SVG nu a reușit, încercați din nou',
@@ -34,22 +33,17 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'Orizontală',
   'canvas.exportOptions.layoutPortrait': 'portret',
   'canvas.worksheetText.cancel': 'Anula',
-  'canvas.worksheetText.defaultInstruction':
-    'Adăugați conținutul corespunzător în spațiul liber pentru a îmbunătăți structura generală a diagramei.',
-  'canvas.worksheetText.dragDiagramHint':
-    'Trageți pentru a ajusta poziția · Trageți colțurile pentru a mări',
+  'canvas.worksheetText.defaultInstruction': 'Adăugați conținutul corespunzător în spațiul liber pentru a îmbunătăți structura generală a diagramei.',
+  'canvas.worksheetText.dragDiagramHint': 'Trageți pentru a ajusta poziția · Trageți colțurile pentru a mări',
   'canvas.worksheetText.alignGroup': 'Alinierea pictogramelor',
   'canvas.worksheetText.alignLeft': 'aliniat la stânga',
   'canvas.worksheetText.alignRight': 'Aliniați dreapta',
   'canvas.worksheetText.sheetQr': 'cod QR',
-  'canvas.worksheetText.sheetQrHint':
-    'Afișați codul QR în colțul din dreapta jos al foii de studiu',
+  'canvas.worksheetText.sheetQrHint': 'Afișați codul QR în colțul din dreapta jos al foii de studiu',
   'canvas.worksheetText.sheetQrFailed': 'Generarea codului QR nu a reușit, încercați din nou',
   'canvas.worksheetText.classPersonal': 'Personalizarea clasei',
-  'canvas.worksheetText.classPersonalHint':
-    'Export în funcție de dimensiunea clasei, o pagină de persoană, cod QR cu număr de serie',
-  'canvas.worksheetText.classPersonalFailed':
-    'Nu se poate genera foaia de studiu la clasă, vă rugăm să încercați din nou',
+  'canvas.worksheetText.classPersonalHint': 'Export în funcție de dimensiunea clasei, o pagină de persoană, cod QR cu număr de serie',
+  'canvas.worksheetText.classPersonalFailed': 'Nu se poate genera foaia de studiu la clasă, vă rugăm să încercați din nou',
   'canvas.worksheetText.classPersonalEmpty': 'Nu există încă studenți în această clasă',
   'canvas.worksheetText.classPersonalNone': 'Nu există încă cursuri disponibile pentru export',
   'canvas.worksheetText.centerDiagram': 'centru',
@@ -63,21 +57,17 @@ export default {
   'canvas.worksheetText.hide': 'ascunde',
   'canvas.worksheetText.instructionLabel': 'Text de descriere',
   'canvas.worksheetText.instructionPrefix': 'Necesită:',
-  'canvas.worksheetText.modalHint':
-    'Exportul PDF este ușor de imprimat; la exportul documentului, câmpuri precum numele pot fi editate, iar pictograma rămâne o imagine.',
-  'canvas.worksheetText.headerCaptureFailed':
-    'Generarea antetului fișei de studiu a eșuat și a fost exportat un PDF fără antet.',
+  'canvas.worksheetText.modalHint': 'Exportul PDF este ușor de imprimat; la exportul documentului, câmpuri precum numele pot fi editate, iar pictograma rămâne o imagine.',
+  'canvas.worksheetText.headerCaptureFailed': 'Generarea antetului fișei de studiu a eșuat și a fost exportat un PDF fără antet.',
   'canvas.worksheetText.modalTitle': 'Exportați în DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'Studiați modul unic',
   'canvas.worksheetText.learningSheetModeOn': 'porniți',
   'canvas.worksheetText.learningSheetModeOff': 'închidere',
   'canvas.worksheetText.learningSheetPanelTitle': 'Studiați un singur antet',
-  'canvas.worksheetText.learningSheetPanelHint':
-    'Următoarele opțiuni sunt disponibile numai în modul foaie de lucru și vor apărea deasupra pictogramei.',
+  'canvas.worksheetText.learningSheetPanelHint': 'Următoarele opțiuni sunt disponibile numai în modul foaie de lucru și vor apărea deasupra pictogramei.',
   'canvas.worksheetText.exportSettings': 'Opțiuni de export',
   'canvas.worksheetText.previewDiagram': 'Ilustrare',
-  'canvas.worksheetText.previewEmpty':
-    'După pornirea câmpului, puteți previzualiza antetul foii de studiu.',
+  'canvas.worksheetText.previewEmpty': 'După pornirea câmpului, puteți previzualiza antetul foii de studiu.',
   'canvas.worksheetText.previewFailed': 'Nu se poate genera previzualizare grafică.',
   'canvas.worksheetText.previewLabel': 'Previzualizare',
   'canvas.worksheetText.previewLoading': 'Se captează pictograma...',
@@ -109,50 +99,35 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Contrast în sus și în jos',
   'canvas.worksheetText.compareSourceCurrent': 'pânza curentă',
   'canvas.worksheetText.compareSnapshotOption': 'Versiunea {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint':
-    'Puteți selecta pânza curentă; dacă există mai multe rezultate de model sau versiuni istorice, acestea vor apărea și în listă.',
-  'canvas.worksheetText.compareCaptureFailed':
-    'Exportul pentru compararea imaginilor duale nu a reușit. Încercați din nou mai târziu.',
-  'canvas.worksheetText.compareNeedTwo':
-    'Vă rugăm să selectați o sursă de pictograme pentru fiecare parte.',
-  'canvas.import.invalidFile':
-    'Fișier diagramă nevalid. Alegeți MindGraph .mg, .cmap, .xmind, .mm sau .emmx.',
+  'canvas.worksheetText.compareSourcesHint': 'Puteți selecta pânza curentă; dacă există mai multe rezultate de model sau versiuni istorice, acestea vor apărea și în listă.',
+  'canvas.worksheetText.compareCaptureFailed': 'Exportul pentru compararea imaginilor duale nu a reușit. Încercați din nou mai târziu.',
+  'canvas.worksheetText.compareNeedTwo': 'Vă rugăm să selectați o sursă de pictograme pentru fiecare parte.',
+  'canvas.import.invalidFile': 'Fișier diagramă nevalid. Alegeți MindGraph .mg, .cmap, .xmind, .mm sau .emmx.',
   'canvas.import.parseError': 'Nu se poate analiza fișierul imagine, vă rugăm să încercați din nou',
-  'canvas.import.cmapHeuristicSemantics':
-    'Acest fișier CmapTools folosește regresia secvenței de text pentru a deduce relația de conexiune. Verificați-l față de imaginea originală de pe pânză.',
-  'canvas.import.cmapConnectionFallback':
-    'Relațiile semantice sunt recuperate pe baza conexiunilor grafice IHMC mai degrabă decât a obiectelor propoziționale.',
-  'canvas.import.cmapEmptyLayout':
-    'Coordonatele nodurilor nu au fost restaurate și aspectul a fost generat din nou automat.',
-  'canvas.import.cmapLayoutLabelCollision':
-    'Etichetele de concept duplicat partajează ancore de aspect, iar unele poziții de import pot fi inexacte.',
-  'canvas.import.cmapLayoutFailed':
-    'A apărut o excepție în analiza aspectului, iar coordonatele au fost generate automat în schimb.',
-  'canvas.reset.confirmBody':
-    'Sigur vrei să resetați? Reprezentarea curentă, paleta de noduri și orice altceva se vor pierde și nu pot fi restaurate.',
+  'canvas.import.cmapHeuristicSemantics': 'Acest fișier CmapTools folosește regresia secvenței de text pentru a deduce relația de conexiune. Verificați-l față de imaginea originală de pe pânză.',
+  'canvas.import.cmapConnectionFallback': 'Relațiile semantice sunt recuperate pe baza conexiunilor grafice IHMC mai degrabă decât a obiectelor propoziționale.',
+  'canvas.import.cmapEmptyLayout': 'Coordonatele nodurilor nu au fost restaurate și aspectul a fost generat din nou automat.',
+  'canvas.import.cmapLayoutLabelCollision': 'Etichetele de concept duplicat partajează ancore de aspect, iar unele poziții de import pot fi inexacte.',
+  'canvas.import.cmapLayoutFailed': 'A apărut o excepție în analiza aspectului, iar coordonatele au fost generate automat în schimb.',
+  'canvas.reset.confirmBody': 'Sigur vrei să resetați? Reprezentarea curentă, paleta de noduri și orice altceva se vor pierde și nu pot fi restaurate.',
   'canvas.reset.confirmButton': 'resetare',
   'canvas.reset.confirmTitle': 'Resetați la șablonul implicit',
-  'canvas.reset.warnSelectType':
-    'Nu se poate reseta: Vă rugăm să selectați mai întâi tipul pictogramei',
+  'canvas.reset.warnSelectType': 'Nu se poate reseta: Vă rugăm să selectați mai întâi tipul pictogramei',
   'canvas.shortcutGuide.title': 'Ghid de comenzi rapide',
   'canvas.shortcutGuide.shortLabel': 'tasta de comandă rapidă',
   'canvas.shortcutGuide.collapse': 'Restrângeți ghidul de comenzi rapide',
   'canvas.shortcutGuide.addChild': 'Adăugați nod copil',
   'canvas.shortcutGuide.addChildDesc': 'Adăugați rapid noduri copil la nodul selectat curent.',
   'canvas.shortcutGuide.addSibling': 'Adăugați nodul fratelui',
-  'canvas.shortcutGuide.addSiblingDesc':
-    'Inserați rapid noduri frați pentru nodul selectat în prezent.',
+  'canvas.shortcutGuide.addSiblingDesc': 'Inserați rapid noduri frați pentru nodul selectat în prezent.',
   'canvas.shortcutGuide.editText': 'Editați textul',
-  'canvas.shortcutGuide.editTextDesc':
-    'Apelați direct caseta de introducere pentru a modifica textul, apăsați Enter sau pierdeți focalizarea pentru a salva automat și a calcula instantaneu noua dimensiune.',
+  'canvas.shortcutGuide.editTextDesc': 'Apelați direct caseta de introducere pentru a modifica textul, apăsați Enter sau pierdeți focalizarea pentru a salva automat și a calcula instantaneu noua dimensiune.',
   'canvas.shortcutGuide.doubleClick': 'Faceți dublu clic pentru a modifica textul',
   'canvas.shortcutGuide.deleteNode': 'Ștergeți nodul',
-  'canvas.shortcutGuide.deleteNodeDesc':
-    'Eliminați rapid nodul selectat și sub-ramurile sale (nodul rădăcină este protejat împotriva ștergerii accidentale).',
+  'canvas.shortcutGuide.deleteNodeDesc': 'Eliminați rapid nodul selectat și sub-ramurile sale (nodul rădăcină este protejat împotriva ștergerii accidentale).',
   'canvas.shortcutGuide.arrowNav': 'Navigare cu tastele săgeți',
   'canvas.shortcutGuide.selectNav': 'Selectați navigarea',
-  'canvas.shortcutGuide.arrowNavDesc':
-    'Cel mai important motor de calcul al geometriei euclidiene din industrie. Indiferent de modul de compunere, tastele săgeată vor sări automat și vor selecta cel mai apropiat cel mai bun nod pe baza coordonatelor fizice bidimensionale reale ale nodului de pe pânză, aducând o senzație de transfer fără întreruperi precum operarea software-ului nativ pe desktop.',
+  'canvas.shortcutGuide.arrowNavDesc': 'Cel mai important motor de calcul al geometriei euclidiene din industrie. Indiferent de modul de compunere, tastele săgeată vor sări automat și vor selecta cel mai apropiat cel mai bun nod pe baza coordonatelor fizice bidimensionale reale ale nodului de pe pânză, aducând o senzație de transfer fără întreruperi precum operarea software-ului nativ pe desktop.',
   'canvas.shortcutGuide.cancel': 'Debifați/Editați',
   'canvas.shortcutGuide.cancelDesc': 'Debifați sau editați cu un singur clic.',
   'canvas.shortcutGuide.undo': 'Anulați modificările',
@@ -162,8 +137,7 @@ export default {
   'canvas.shortcutGuide.learningSheetAnswers': 'Afișați/ascundeți răspunsurile de referință',
   'canvas.shortcutGuide.recalcLayout': 'Recalculați aspectul',
   'canvas.shortcutGuide.multiSelect': 'Nod selecție multiplă',
-  'canvas.shortcutGuide.multiSelectDesc':
-    'Trageți și plasați pentru a selecta mai multe noduri în modul pointer.',
+  'canvas.shortcutGuide.multiSelectDesc': 'Trageți și plasați pentru a selecta mai multe noduri în modul pointer.',
   'canvas.shortcutGuide.multiSelectHint': 'Ctrl + trageți',
   'canvas.shortcutGuide.multiSelectHintLaptop': 'Drag to select',
   'canvas.shortcutGuide.canvasPan': 'Tragerea pânzei',
@@ -211,23 +185,62 @@ export default {
   'canvas.toolbar.addSiblingNode': 'nod peer',
   'canvas.toolbar.cannotAddSibling': 'Nu se poate adăuga nodul fratelui',
   'canvas.toolbar.export': 'Exportă',
+  'canvas.share.button': 'Share',
+  'canvas.share.ribbon': 'Collaborate',
+  'canvas.share.linkPermission': 'Link permission',
+  'canvas.share.copyLink': 'Copy link',
+  'canvas.share.copied': 'Link copied',
+  'canvas.share.copyFailed': 'Could not copy the link',
+  'canvas.share.qr': 'QR code',
+  'canvas.share.email': 'Email',
+  'canvas.share.emailTo': 'Recipient email',
+  'canvas.share.emailPlaceholder': 'Enter their email',
+  'canvas.share.emailSend': 'Send email',
+  'canvas.share.emailSent': 'Email sent',
+  'canvas.share.emailFailed': 'Could not send the email',
+  'canvas.share.emailInvalid': 'Enter a valid email',
+  'canvas.share.emailNotConfigured': 'Email is not configured',
+  'canvas.share.emailSelf': 'You cannot email the share link to yourself',
+  'canvas.share.emailRateLimited': 'Too many emails. Try again shortly',
+  'canvas.share.owner': 'Diagram owner',
+  'canvas.share.canEdit': 'Can edit',
+  'canvas.share.canView': 'Can view',
+  'canvas.share.search': 'Search colleagues',
+  'canvas.share.send': 'Send',
+  'canvas.share.sent': 'Sent',
+  'canvas.share.loadFailed': 'Could not open the share panel',
+  'canvas.share.saveFailed': 'Could not save share settings',
+  'canvas.share.needSave': 'Save this diagram first',
+  'canvas.share.needLogin': 'Sign in to share',
+  'canvas.share.ownerOnly': 'Only the owner can manage sharing',
+  'canvas.share.offline': 'Sharing is unavailable offline',
+  'canvas.share.opening': 'Opening the shared diagram…',
+  'canvas.share.openForbidden': 'This link is limited to specified people',
+  'canvas.share.openMissing': 'This share link is invalid or expired',
+  'canvas.share.loading': 'Loading share settings',
+  'canvas.share.scanHint': 'Scan to open this link',
+  'canvas.share.emptyCandidates': 'No colleagues to add',
+  'canvas.share.remove': 'Remove',
+  'canvas.share.removed': 'Removed',
+  'canvas.share.collabToggle': 'View or edit with others',
+  'canvas.share.audience.org': 'People in this school',
+  'canvas.share.audience.anyone': 'Anyone with the link',
+  'canvas.share.managePeople': 'Manage collaborators',
+  'canvas.share.sendFile': 'Send file',
+  'canvas.share.sendFileDocx': '(.docx)',
+  'canvas.share.sendFileMg': '(.mg)',
   'canvas.toolbar.import': 'import',
   'canvas.toolbar.importMg': 'Importați un fișier diagramă',
   'canvas.toolbar.importHanddrawn': 'Poze/desene de mână',
   'canvas.toolbar.importHanddrawnInvalidType': 'Vă rugăm să selectați o imagine JPG, PNG sau WebP',
   'canvas.toolbar.importHanddrawnTooLarge': 'Imaginea este prea mare, maxim 10 MB',
   'canvas.toolbar.importHanddrawnProgress': 'Recunoașterea desenelor de mână...',
-  'canvas.toolbar.importHanddrawnSuccess':
-    'Identificat și reconstruit într-o hartă mentală editabilă',
-  'canvas.toolbar.importHanddrawnNotDetected':
-    'Harta mentală desenată manual nu a fost recunoscută, vă rugăm să o schimbați într-o imagine cu o structură mai clară.',
-  'canvas.toolbar.importHanddrawnFailed':
-    'Recunoașterea desenului manual nu a reușit, încercați din nou',
-  'canvas.toolbar.importHanddrawnApiUnauthorized':
-    'Autentificarea modelului Vision nu a reușit: verificați dacă QWEN_API_KEY în .env este o cheie DashScope validă',
+  'canvas.toolbar.importHanddrawnSuccess': 'Identificat și reconstruit într-o hartă mentală editabilă',
+  'canvas.toolbar.importHanddrawnNotDetected': 'Harta mentală desenată manual nu a fost recunoscută, vă rugăm să o schimbați într-o imagine cu o structură mai clară.',
+  'canvas.toolbar.importHanddrawnFailed': 'Recunoașterea desenului manual nu a reușit, încercați din nou',
+  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Autentificarea modelului Vision nu a reușit: verificați dacă QWEN_API_KEY în .env este o cheie DashScope validă',
   'canvas.toolbar.importHanddrawnManualTitle': 'Confirmare manuală',
-  'canvas.toolbar.importHanddrawnManualHint':
-    'Confirmați tipul de pictogramă recunoscut și textul nodului, apoi importați-l în pânză.',
+  'canvas.toolbar.importHanddrawnManualHint': 'Confirmați tipul de pictogramă recunoscut și textul nodului, apoi importați-l în pânză.',
   'canvas.toolbar.importHanddrawnManualType': 'Tip ilustrație',
   'canvas.toolbar.importHanddrawnManualImport': 'Import pânză',
   'canvas.toolbar.importHanddrawnManualCancel': 'Anula',
@@ -247,8 +260,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'motiv',
   'canvas.toolbar.importHanddrawnFieldEffects': 'rezultat',
   'canvas.toolbar.importHanddrawnFieldOutline': 'ramură',
-  'canvas.toolbar.importHanddrawnOutlineHint':
-    'Există un nod pe linie, iar primele două spații din linie reprezintă nivelul următor.',
+  'canvas.toolbar.importHanddrawnOutlineHint': 'Există un nod pe linie, iar primele două spații din linie reprezintă nivelul următor.',
   'canvas.toolbar.importHanddrawnFieldStep': 'pas',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'subpas',
   'canvas.toolbar.importHanddrawnAddStep': 'Adăugați pași',
@@ -257,8 +269,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'pereche de analogie',
   'canvas.toolbar.importHanddrawnPairsHint': 'Fiecare linie este scrisă „stânga | dreapta”.',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'raport',
-  'canvas.toolbar.importHanddrawnRelationshipsHint':
-    'Fiecare linie este scrisă ca „punct de pornire | relație | punct de sfârșit”.',
+  'canvas.toolbar.importHanddrawnRelationshipsHint': 'Fiecare linie este scrisă ca „punct de pornire | relație | punct de sfârșit”.',
   'canvas.toolbar.importSuccess': 'Pictograma a fost importată cu succes',
   'canvas.toolbar.flowStructureApplied': 'Modul de structură a fost schimbat',
   'canvas.toolbar.flowStructureVertical': 'dispunere verticală',
@@ -294,20 +305,15 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'Violet',
   'canvas.toolbar.mindMapThemeRainbow': 'ramură curcubeu',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'clasic',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
-    'Centru unghi drept · Colț rotunjit nivelul 1 · Subliniați nivelul 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'Centru unghi drept · Colț rotunjit nivelul 1 · Subliniați nivelul 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'unghi drept',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
-    'Centru unghi drept · Unghi drept Nivel 1 · Unghi drept Nivel 2',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Centru unghi drept · Unghi drept Nivel 1 · Unghi drept Nivel 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'bule',
-  'canvas.toolbar.mindMapDiagramStyleBubbleDesc':
-    'Centru bule · Nivelul bulei 1 · Subliniați nivelul 2',
+  'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Centru bule · Nivelul bulei 1 · Subliniați nivelul 2',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'Subliniați',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
-    'Centru unghi drept · Subliniază nivelul 1 · Subliniază nivelul 2',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'Centru unghi drept · Subliniază nivelul 1 · Subliniază nivelul 2',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'Colțuri ușor rotunjite',
-  'canvas.toolbar.mindMapDiagramStyleSoftDesc':
-    'Centru file · Nivelul elipsă 1 · Subliniază nivelul 3',
+  'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'Centru file · Nivelul elipsă 1 · Subliniază nivelul 3',
   'canvas.toolbar.mindMapThemeMorandi': 'Elegant Morandi',
   'canvas.toolbar.mindMapThemeNordicBlue': 'Albastru Nordic Clasic',
   'canvas.toolbar.mindMapThemeObsidianDark': 'Geek Dark',
@@ -343,19 +349,14 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI generat',
   'canvas.toolbar.aiGenerateTooltip': 'Generați pe baza temei centrale',
   'canvas.toolbar.personalKnowledge': 'baza de cunostinte personale',
-  'canvas.toolbar.personalKnowledgeTooltip':
-    'Selectați un folder de bază de cunoștințe personală pentru această diagramă. Pictogramele noi nu sunt utilizate în mod implicit.',
-  'canvas.knowledge.emptyIgnored':
-    'Dosarele goale sau fișierele care nu au fost încă procesate nu vor participa la generare.',
+  'canvas.toolbar.personalKnowledgeTooltip': 'Selectați un folder de bază de cunoștințe personală pentru această diagramă. Pictogramele noi nu sunt utilizate în mod implicit.',
+  'canvas.knowledge.emptyIgnored': 'Dosarele goale sau fișierele care nu au fost încă procesate nu vor participa la generare.',
   'canvas.toolbar.aiGenerating': 'Se generează…',
   'canvas.toolbar.professionalContent.label': 'Conținut profesional',
-  'canvas.toolbar.professionalContent.tooltip':
-    'Alegeți dificultatea publicului pentru conținutul generat de AI',
-  'canvas.toolbar.professionalContent.panelTitle':
-    'Profesionalismul dorit al conținutului generat de AI',
+  'canvas.toolbar.professionalContent.tooltip': 'Alegeți dificultatea publicului pentru conținutul generat de AI',
+  'canvas.toolbar.professionalContent.panelTitle': 'Profesionalismul dorit al conținutului generat de AI',
   'canvas.toolbar.professionalContent.guideTitle': 'Selectați mai întâi dificultatea publicului',
-  'canvas.toolbar.professionalContent.guideBody':
-    'Faceți clic aici pentru a selecta o etapă sau o scenă. Generarea AI, schimbările de dialog etc. vor organiza conținutul în funcție de dificultate. După selectare, butonul va primi eticheta de etapă academică.',
+  'canvas.toolbar.professionalContent.guideBody': 'Faceți clic aici pentru a selecta o etapă sau o scenă. Generarea AI, schimbările de dialog etc. vor organiza conținutul în funcție de dificultate. După selectare, butonul va primi eticheta de etapă academică.',
   'canvas.toolbar.professionalContent.guideAction': 'a alege',
   'canvas.toolbar.professionalContent.guideDismiss': 'știa',
   'canvas.toolbar.professionalContent.level.general.title': 'Universal',
@@ -372,17 +373,12 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'Scenarii practice',
   'canvas.toolbar.professionalContent.level.expert.title': 'expert',
   'canvas.toolbar.professionalContent.level.expert.description': 'Profund rafinat',
-  'canvas.toolbar.professionalContent.notify.preference':
-    'Conținutul ulterior generat de IA va fi mai în concordanță cu nivelul de conștientizare a publicului „{level}”',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
-    'Conținutul ulterior generat de AI va fi într-un stil „universal”, fără constrângeri suplimentare de dificultate.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated':
-    'Conținutul actual este de dificultate „{current}”; în viitor, voi apăsa „{next}” pentru a vă ajuta să îl generați.',
-  'canvas.toolbar.professionalContent.audienceLine':
-    'Public actual: {level} (din partea de jos [Conținut profesional])',
+  'canvas.toolbar.professionalContent.notify.preference': 'Conținutul ulterior generat de IA va fi mai în concordanță cu nivelul de conștientizare a publicului „{level}”',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'Conținutul ulterior generat de AI va fi într-un stil „universal”, fără constrângeri suplimentare de dificultate.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated': 'Conținutul actual este de dificultate „{current}”; în viitor, voi apăsa „{next}” pentru a vă ajuta să îl generați.',
+  'canvas.toolbar.professionalContent.audienceLine': 'Public actual: {level} (din partea de jos [Conținut profesional])',
   'canvas.toolbar.educationStage': 'perioada academica',
-  'canvas.toolbar.educationStageTooltip':
-    'Selectați etapa academică pentru a afecta profunzimea conținutului generat de AI.',
+  'canvas.toolbar.educationStageTooltip': 'Selectați etapa academică pentru a afecta profunzimea conținutului generat de AI.',
   'canvas.toolbar.educationStageClear': 'Universal',
   'canvas.toolbar.educationStagePrimary': 'școală primară',
   'canvas.toolbar.educationStageMiddle': 'liceu',
@@ -412,10 +408,8 @@ export default {
   'canvas.toolbar.cannotGenerate': 'Nu se poate genera',
   'canvas.toolbar.causeAdded': 'Nodul de motiv a fost adăugat',
   'canvas.toolbar.childAdded': 'Copil a adăugat',
-  'canvas.toolbar.collabAiBlocked':
-    'În modul colaborativ, numai proprietarul pictogramei poate folosi generarea AI',
-  'canvas.toolbar.collabGuestFeatureBlocked':
-    'Această funcție nu este disponibilă atunci când vă alăturați ca invitat colaborativ.',
+  'canvas.toolbar.collabAiBlocked': 'În modul colaborativ, numai proprietarul pictogramei poate folosi generarea AI',
+  'canvas.toolbar.collabGuestFeatureBlocked': 'Această funcție nu este disponibilă atunci când vă alăturați ca invitat colaborativ.',
   'canvas.toolbar.colorLabel': 'culoare',
   'canvas.toolbar.conceptGeneration': 'generează concepte',
   'canvas.toolbar.conceptMapModesDev': 'Funcția mod hartă conceptuală este în curs de dezvoltare',
@@ -436,13 +430,11 @@ export default {
   'canvas.toolbar.exit': 'renunta',
   'canvas.toolbar.exitFullscreen': 'Ieșiți din ecranul complet',
   'canvas.toolbar.highlighter': 'stilou iluminator',
-  'canvas.toolbar.highlighterTooltip':
-    'Aplicați adnotări pe pânză și ștergeți-le automat la ieșirea din demo',
+  'canvas.toolbar.highlighterTooltip': 'Aplicați adnotări pe pânză și ștergeți-le automat la ieșirea din demo',
   'canvas.toolbar.highlighterChooseColor': 'culoarea iluminatorului',
   'canvas.toolbar.highlighterPaletteAria': 'Alege culoarea iluminatorului',
   'canvas.toolbar.insertEquation': 'Introduceți formula',
-  'canvas.toolbar.insertEquationTooltip':
-    'Introduceți o formulă inline ($...$) la cursor; dacă nu editați, adăugați la nodul selectat',
+  'canvas.toolbar.insertEquationTooltip': 'Introduceți o formulă inline ($...$) la cursor; dacă nu editați, adăugați la nodul selectat',
   'canvas.toolbar.insertEquationSelectNode': 'Vă rugăm să selectați mai întâi un nod',
   'canvas.toolbar.insertEquationDialogTitle': 'Introduceți formula',
   'canvas.toolbar.insertEquationLoading': 'Se încarcă editorul de ecuații...',
@@ -476,7 +468,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'punct de mijloc',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
+  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2bh',
@@ -497,7 +489,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Teorema sinusului',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'Cosinus (α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'Sinus (α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
+  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Unghi dublu',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Termen de trecere aritmetică',
@@ -563,12 +555,10 @@ export default {
   'canvas.presentationTimer.exitTimer': 'renunta',
   'canvas.presentationTimer.startPresenting': 'începe discursul',
   'canvas.presentationTimer.closeHud': 'Închideți cronometrul',
-  'canvas.cachedResult.notice':
-    'Memorați rezultatele și utilizați din nou funcția pentru a obține rezultate noi',
+  'canvas.cachedResult.notice': 'Memorați rezultatele și utilizați din nou funcția pentru a obține rezultate noi',
   'canvas.classroomRemote.ariaLabel': 'Instrument plutitor pentru clasă',
   'canvas.classroomRemote.formatPainter': 'Format Painter',
-  'canvas.classroomRemote.resetPosition':
-    'Faceți dublu clic pe bara de titlu pentru a reseta poziția și dimensiunea',
+  'canvas.classroomRemote.resetPosition': 'Faceți dublu clic pe bara de titlu pentru a reseta poziția și dimensiunea',
   'canvas.classroomRemote.resize': 'Trageți pentru a redimensiona',
   'canvas.classroomRemote.tabTopics': 'temă',
   'canvas.classroomRemote.tabView': 'vedere',
@@ -583,8 +573,7 @@ export default {
   'canvas.classroomRemote.topicsReset': 'Restabiliți valoarea implicită',
   'canvas.classroomRemote.topicsTitle': 'Teme prestabilite',
   'canvas.presentation.learningSheetConfirmTitle': 'Intră în proiecție?',
-  'canvas.presentation.learningSheetConfirmBody':
-    'Încă editați diagrama parantezei de deplasare. Intrarea în spectacol va încheia editarea golirii, iar conținutul golit va fi păstrat. Continua?',
+  'canvas.presentation.learningSheetConfirmBody': 'Încă editați diagrama parantezei de deplasare. Intrarea în spectacol va încheia editarea golirii, iar conținutul golit va fi păstrat. Continua?',
   'canvas.presentation.learningSheetConfirmProceed': 'Du-te să arăți',
   'canvas.presentationContextMenu.laserPointer': 'indicator laser',
   'canvas.presentationContextMenu.spotlight': 'lumina reflectoarelor',
@@ -606,8 +595,7 @@ export default {
   'canvas.floatingToolbar.textColor': 'culoarea textului',
   'canvas.floatingToolbar.typography': 'compunere',
   'canvas.floatingToolbar.explain': 'Explicația nodului',
-  'canvas.floatingToolbar.explainNeedsConfirm':
-    'Vă rugăm să confirmați mai întâi conținutul nodului',
+  'canvas.floatingToolbar.explainNeedsConfirm': 'Vă rugăm să confirmați mai întâi conținutul nodului',
   'canvas.floatingToolbar.fontDefault': 'Font implicit',
   'canvas.floatingToolbar.fontSimSun': 'Dinastia Song',
   'canvas.floatingToolbar.fontKaiTi': 'scenariu obișnuit',
@@ -634,86 +622,64 @@ export default {
   'canvas.subgraphPreview.hint': 'Previzualizarea subgrafului AI',
   'canvas.subgraphPreview.accept': 'adopţie',
   'canvas.subgraphPreview.discard': 'Depreciat',
-  'canvas.subgraphPreview.previewReady':
-    'Subgraful a fost generat, vă rugăm să îl adoptați sau să îl renunțați',
+  'canvas.subgraphPreview.previewReady': 'Subgraful a fost generat, vă rugăm să îl adoptați sau să îl renunțați',
   'canvas.subgraphPreview.accepted': 'Subgraful AI adoptat',
   'canvas.subgraphPreview.discarded': 'Subgraf AI depreciat',
   'canvas.subgraphPreview.generationFailed': 'Generarea subgrafului a eșuat',
   'canvas.subgraphPreview.emptyResult': 'AI nu a returnat nodurile copil disponibile',
   'canvas.subgraphPreview.mergeFailed': 'Imposibil de îmbinat subgraful în nodul curent',
-  'canvas.subgraphPreview.enterNodeTextFirst':
-    'Vă rugăm să introduceți mai întâi un subiect valid pentru nod',
-  'canvas.subgraphPreview.topicNodeNotSupported':
-    'Vă rugăm să selectați nodurile de ramură pentru a genera subgrafe',
+  'canvas.subgraphPreview.enterNodeTextFirst': 'Vă rugăm să introduceți mai întâi un subiect valid pentru nod',
+  'canvas.subgraphPreview.topicNodeNotSupported': 'Vă rugăm să selectați nodurile de ramură pentru a genera subgrafe',
   'canvas.subgraphPreview.historyLabel': 'Generare inteligentă de subgrafe',
-  'canvas.toolbar.formatBrushActivated':
-    'Stilul a fost copiat, faceți clic o dată pe nodul țintă pentru al aplica. Faceți dublu clic pe Format Painter pentru a-l aplica continuu (Esc sau faceți clic pe spațiul liber pentru a anula)',
+  'canvas.toolbar.formatBrushActivated': 'Stilul a fost copiat, faceți clic o dată pe nodul țintă pentru al aplica. Faceți dublu clic pe Format Painter pentru a-l aplica continuu (Esc sau faceți clic pe spațiul liber pentru a anula)',
   'canvas.toolbar.formatBrushApplied': 'Format aplicat nodurilor {count}',
   'canvas.toolbar.formatBrushApplyFailed': 'Nu se poate aplica formatarea nodurilor selectate',
   'canvas.toolbar.formatBrushCancelled': 'Peria de format a fost anulată',
-  'canvas.toolbar.formatBrushSelectSource':
-    'Vă rugăm să selectați mai întâi un nod ca sursă de stil',
+  'canvas.toolbar.formatBrushSelectSource': 'Vă rugăm să selectați mai întâi un nod ca sursă de stil',
   'canvas.toolbar.formatBrushStyleEmpty': 'Nu se poate citi stilul nodului selectat',
   'canvas.toolbar.formatLabel': 'Format',
   'canvas.toolbar.formatPainter': 'Format Painter (faceți dublu clic pentru a aplica continuu)',
   'canvas.toolbar.layoutDirectionToggled': 'Direcția aspectului a fost schimbată',
   'canvas.toolbar.learningSheetRestored': 'Fișa de studiu a fost restaurată',
   'canvas.toolbar.moreAppConceptMapModes': 'model de hartă conceptuală',
-  'canvas.toolbar.moreAppConceptMapModesDesc':
-    'În prezent, modul standard, mai multe moduri vor fi lansate în curând',
+  'canvas.toolbar.moreAppConceptMapModesDesc': 'În prezent, modul standard, mai multe moduri vor fi lansate în curând',
   'canvas.toolbar.moreAppLearningSheet': 'Diagrama suportului scobit',
-  'canvas.toolbar.moreAppLearningSheetDesc':
-    'Lăsați-l necompletat la întâmplare, este o modalitate bună de a studia și de a revizui',
+  'canvas.toolbar.moreAppLearningSheetDesc': 'Lăsați-l necompletat la întâmplare, este o modalitate bună de a studia și de a revizui',
   'canvas.toolbar.moreAppWaterfall': 'Brainstorming AI',
-  'canvas.toolbar.moreAppWaterfallDesc':
-    'Selectați dintre nodurile de lot pentru a explicita gândirea divergentă și convergentă',
+  'canvas.toolbar.moreAppWaterfallDesc': 'Selectați dintre nodurile de lot pentru a explicita gândirea divergentă și convergentă',
   'canvas.toolbar.moreAppSnapshot': 'Instantaneu',
   'canvas.toolbar.moreAppSnapshotDesc': 'Salvați o versiune a pictogramei curente (până la 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'traduce',
-  'canvas.toolbar.moreAppTranslateLabelDesc':
-    'Utilizați AI pentru a traduce toate etichetele nodurilor și conexiunilor din diagramă în conformitate cu limbajul actual al interfeței',
+  'canvas.toolbar.moreAppTranslateLabelDesc': 'Utilizați AI pentru a traduce toate etichetele nodurilor și conexiunilor din diagramă în conformitate cu limbajul actual al interfeței',
   'canvas.toolbar.translateLabelTitle': 'Pictograma traducere',
   'canvas.toolbar.translateLabelSource': 'Etichete de tradus ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'limba țintă',
   'canvas.toolbar.translateLabelCancel': 'Anula',
   'canvas.toolbar.translateLabelConfirm': 'traduce',
-  'canvas.toolbar.translateLabelSelectOne':
-    'Vă rugăm să selectați un singur nod înainte de a traduce',
+  'canvas.toolbar.translateLabelSelectOne': 'Vă rugăm să selectați un singur nod înainte de a traduce',
   'canvas.toolbar.translateLabelEmpty': 'Nodul selectat nu are text care poate fi tradus',
-  'canvas.toolbar.translateLabelDiagramEmpty':
-    'Pictograma actuală nu are text care poate fi tradus',
+  'canvas.toolbar.translateLabelDiagramEmpty': 'Pictograma actuală nu are text care poate fi tradus',
   'canvas.toolbar.translateLabelAndMore': 'Există {n} articole care nu sunt afișate...',
   'canvas.toolbar.translateLabelInProgress': 'Se traduce pictograma...',
   'canvas.toolbar.translateLabelBannerTitle': 'Pictograma de traducere',
-  'canvas.toolbar.translateLabelFallbackEnInfo':
-    'Limba actuală a interfeței nu este acceptată ca țintă de traducere și se va folosi ieșirea în engleză.',
-  'canvas.toolbar.translateLabelFailed':
-    'Traducerea a eșuat, vă rugăm să încercați din nou mai târziu',
+  'canvas.toolbar.translateLabelFallbackEnInfo': 'Limba actuală a interfeței nu este acceptată ca țintă de traducere și se va folosi ieșirea în engleză.',
+  'canvas.toolbar.translateLabelFailed': 'Traducerea a eșuat, vă rugăm să încercați din nou mai târziu',
   'canvas.toolbar.translateLabelDone': 'Traducerea finalizată',
   'canvas.toolbar.moreAppVirtualKeyboard': 'tastatură virtuală',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc':
-    'tastatură engleză pe ecran; pentru chineză și alte limbi, vă rugăm să utilizați metoda de introducere a sistemului',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'tastatură engleză pe ecran; pentru chineză și alte limbi, vă rugăm să utilizați metoda de introducere a sistemului',
   'canvas.toolbar.virtualKeyboardClose': 'Închideți tastatura',
-  'canvas.toolbar.virtualKeyboardFocusHint':
-    'Selectarea unui nod și introducerea lui direct va șterge conținutul original; de asemenea, puteți face dublu clic pe etichetă pentru a intra în editare.',
+  'canvas.toolbar.virtualKeyboardFocusHint': 'Selectarea unui nod și introducerea lui direct va șterge conținutul original; de asemenea, puteți face dublu clic pe etichetă pentru a intra în editare.',
   'canvas.toolbar.virtualKeyboardIme': 'Metoda de introducere a sistemului',
-  'canvas.toolbar.virtualKeyboardImeHint':
-    'Utilizați tastatura fizică sau tastatura de sistem pentru introducere. Fereastra candidat este oferită de metoda de introducere a sistemului.',
+  'canvas.toolbar.virtualKeyboardImeHint': 'Utilizați tastatura fizică sau tastatura de sistem pentru introducere. Fereastra candidat este oferită de metoda de introducere a sistemului.',
   'canvas.toolbar.snapshotSaveFirst': 'Salvați mai întâi pictograma și apoi faceți un instantaneu',
   'canvas.toolbar.snapshotTaken': 'Instantaneul {n} a fost salvat',
   'canvas.toolbar.snapshotFailed': 'Salvarea instantaneului nu a reușit, încercați din nou',
-  'canvas.toolbar.snapshotTooLarge':
-    'Instantaneul este prea mare (maximum {max} KB). Vă rugăm să simplificați conținutul imaginii și să încercați din nou.',
-  'canvas.toolbar.snapshotRateLimited':
-    'Operația de instantaneu este prea frecventă, vă rugăm să încercați din nou mai târziu.',
-  'canvas.toolbar.snapshotDiagramNotFound':
-    'Nu a fost găsită nicio pictogramă. Vă rugăm să reîmprospătați pagina sau să deschideți din bibliotecă.',
-  'canvas.library.diagramNotFound':
-    'Pictograma nu a fost găsită, este posibil să fi fost ștearsă. Vă rugăm să deschideți alte hărți din galerie.',
-  'canvas.library.saveBeforeSwitchFailed':
-    'Harta actuală nu poate fi salvată înainte de a comuta, vă rugăm să rămâneți aici și să încercați din nou.',
-  'canvas.toolbar.snapshotConflict':
-    'Nu se poate salva instantaneul (conflict). Vă rugăm să încercați din nou.',
+  'canvas.toolbar.snapshotTooLarge': 'Instantaneul este prea mare (maximum {max} KB). Vă rugăm să simplificați conținutul imaginii și să încercați din nou.',
+  'canvas.toolbar.snapshotRateLimited': 'Operația de instantaneu este prea frecventă, vă rugăm să încercați din nou mai târziu.',
+  'canvas.toolbar.snapshotDiagramNotFound': 'Nu a fost găsită nicio pictogramă. Vă rugăm să reîmprospătați pagina sau să deschideți din bibliotecă.',
+  'canvas.library.diagramNotFound': 'Pictograma nu a fost găsită, este posibil să fi fost ștearsă. Vă rugăm să deschideți alte hărți din galerie.',
+  'canvas.library.saveBeforeSwitchFailed': 'Harta actuală nu poate fi salvată înainte de a comuta, vă rugăm să rămâneți aici și să încercați din nou.',
+  'canvas.toolbar.snapshotConflict': 'Nu se poate salva instantaneul (conflict). Vă rugăm să încercați din nou.',
   'canvas.toolbar.newAssociation': 'Asociație nouă',
   'canvas.toolbar.newAttribute': 'proprietăți noi',
   'canvas.toolbar.newBranch': 'filială nouă',
@@ -739,29 +705,19 @@ export default {
   'canvas.toolbar.delete': 'şterge',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'Vă rugăm să selectați mai întâi o ramură sau un subnod',
-  'canvas.toolbar.selectCategoryOrLeafDelete':
-    'Vă rugăm să selectați o categorie sau un nod sub-articol (nodurile subiectului nu pot fi șterse)',
-  'canvas.toolbar.selectCauseOrEffectForAdd':
-    'Vă rugăm să selectați mai întâi cauza sau rezultatul (nu selectați evenimentul intermediar), apoi apăsați Enter pentru a adăuga în aceeași coloană',
-  'canvas.toolbar.selectTreeBranchForChild':
-    'Vă rugăm să selectați o categorie sau o intrare în cadrul unei categorii pentru a adăuga subarticole sau selectați un subiect pentru a adăuga o nouă categorie',
+  'canvas.toolbar.selectCategoryOrLeafDelete': 'Vă rugăm să selectați o categorie sau un nod sub-articol (nodurile subiectului nu pot fi șterse)',
+  'canvas.toolbar.selectCauseOrEffectForAdd': 'Vă rugăm să selectați mai întâi cauza sau rezultatul (nu selectați evenimentul intermediar), apoi apăsați Enter pentru a adăuga în aceeași coloană',
+  'canvas.toolbar.selectTreeBranchForChild': 'Vă rugăm să selectați o categorie sau o intrare în cadrul unei categorii pentru a adăuga subarticole sau selectați un subiect pentru a adăuga o nouă categorie',
   'canvas.toolbar.selectNodesFirst': 'Vă rugăm să selectați nodul și să operați',
   'canvas.toolbar.nodeStyleFollow': 'urmați nodul',
-  'canvas.toolbar.nodeStyleFollowHint':
-    'Când este pornită, bara de stil a nodului urmează nodul selectat; când este oprit, este ascuns.',
+  'canvas.toolbar.nodeStyleFollowHint': 'Când este pornită, bara de stil a nodului urmează nodul selectat; când este oprit, este ascuns.',
   'canvas.toolbar.selectNodesToDelete': 'Vă rugăm să selectați mai întâi nodul de șters',
-  'canvas.toolbar.selectPartForSubpart':
-    'Vă rugăm să selectați mai întâi nodul la care doriți să adăugați o subsecțiune',
-  'canvas.toolbar.selectNodeForNextLevel':
-    'Vă rugăm să selectați nodul pentru a adăuga mai întâi nivelul următor',
-  'canvas.toolbar.selectPartThenEnter':
-    'Selectați câteva noduri și apăsați Enter pentru a adăuga subpărți',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
-    'Vă rugăm să selectați un nod de similaritate sau diferență (nodurile de subiect nu pot fi șterse)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
-    'Vă rugăm să selectați mai întâi nodul de asemănare sau diferență',
-  'canvas.toolbar.selectStepForSubstep':
-    'Vă rugăm să selectați mai întâi nodul pas în care doriți să adăugați subpași',
+  'canvas.toolbar.selectPartForSubpart': 'Vă rugăm să selectați mai întâi nodul la care doriți să adăugați o subsecțiune',
+  'canvas.toolbar.selectNodeForNextLevel': 'Vă rugăm să selectați nodul pentru a adăuga mai întâi nivelul următor',
+  'canvas.toolbar.selectPartThenEnter': 'Selectați câteva noduri și apăsați Enter pentru a adăuga subpărți',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'Vă rugăm să selectați un nod de similaritate sau diferență (nodurile de subiect nu pot fi șterse)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'Vă rugăm să selectați mai întâi nodul de asemănare sau diferență',
+  'canvas.toolbar.selectStepForSubstep': 'Vă rugăm să selectați mai întâi nodul pas în care doriți să adăugați subpași',
   'canvas.toolbar.similarityWithIndex': 'Asemănări {n}',
   'canvas.toolbar.stepAdded': 'Pas adăugat',
   'canvas.toolbar.styleApplied': 'Stil aplicat',
@@ -809,8 +765,7 @@ export default {
   'canvas.topBar.resetTemplate': 'Resetați la șablonul implicit',
   'canvas.topBar.resetCanvas': 'resetați pânza',
   'canvas.topBar.schoolCollab': 'Colaborare la campus',
-  'canvas.topBar.zhihuiUnavailable':
-    'Diagramele de desene inteligente nu sunt disponibile momentan',
+  'canvas.topBar.zhihuiUnavailable': 'Diagramele de desene inteligente nu sunt disponibile momentan',
   'canvas.topBar.zhihuiNeedMindmap': 'Ilustrația acceptă doar maparea minții',
   'canvas.topBar.zhihuiSaveFailed': 'Nu s-a salvat harta și nu a putut deschide harta generată.',
   'canvas.topBar.sharedCollab': 'Colaborați împreună',
@@ -820,35 +775,29 @@ export default {
   'canvas.subtitles.listening': 'Ascultare…',
   'canvas.subtitles.micFailed': 'Nu se poate folosi microfonul.',
   'canvas.subtitles.micUnavailable': 'Browserul actual nu poate folosi microfonul.',
-  'canvas.subtitles.wsError':
-    'Conexiunea la subtitrare a eșuat, vă rugăm să verificați starea rețelei și a autentificarii.',
+  'canvas.subtitles.wsError': 'Conexiunea la subtitrare a eșuat, vă rugăm să verificați starea rețelei și a autentificarii.',
   'canvas.subtitles.genericError': 'Eroare de subtitrare',
   'canvas.translation.tooltip': 'Traducere live (microfon)',
   'canvas.translation.aria': 'Comutați traducerea în timp real',
   'canvas.translation.listening': 'Ascult traducerea...',
   'canvas.translation.micFailed': 'Nu se poate folosi microfonul.',
   'canvas.translation.micUnavailable': 'Browserul actual nu poate folosi microfonul.',
-  'canvas.translation.wsError':
-    'Conexiunea de traducere a eșuat, vă rugăm să verificați rețeaua și starea de conectare.',
+  'canvas.translation.wsError': 'Conexiunea de traducere a eșuat, vă rugăm să verificați rețeaua și starea de conectare.',
   'canvas.translation.genericError': 'Eroare de traducere',
   'canvas.translation.start': 'Începeți traducerea',
   'canvas.translation.stop': 'Opriți traducerea',
   'canvas.topBar.snapshotRecallTooltip': 'Restaurați instantaneul {n}',
   'canvas.topBar.snapshotRecallTitle': 'Restaurați instantaneul',
-  'canvas.topBar.snapshotRecallConfirm':
-    'Restabiliți instantaneul {n}? Modificările curente vor fi înlocuite.',
+  'canvas.topBar.snapshotRecallConfirm': 'Restabiliți instantaneul {n}? Modificările curente vor fi înlocuite.',
   'canvas.topBar.snapshotRecallConfirmBtn': 'recupera',
   'canvas.topBar.snapshotRecallCancelBtn': 'Anula',
   'canvas.topBar.snapshotRecallHistory': 'Instantaneu {n} înainte de restaurare',
   'canvas.topBar.snapshotRecallFailed': 'Recuperarea instantaneului a eșuat, încercați din nou',
-  'canvas.topBar.snapshotRecallNoDiagram':
-    'Salvați mai întâi pictograma în galerie și apoi restaurați instantaneul.',
-  'canvas.topBar.snapshotRecallNoType':
-    'Tipul pictogramei nu este încă gata, vă rugăm să încercați din nou mai târziu.',
+  'canvas.topBar.snapshotRecallNoDiagram': 'Salvați mai întâi pictograma în galerie și apoi restaurați instantaneul.',
+  'canvas.topBar.snapshotRecallNoType': 'Tipul pictogramei nu este încă gata, vă rugăm să încercați din nou mai târziu.',
   'canvas.topBar.snapshotDeleted': 'Instantaneu șters {n}',
   'canvas.topBar.snapshotDeleteFailed': 'Nu s-a șters instantaneul, încercați din nou',
-  'canvas.topBar.snapshotBadgeTooltip':
-    'Faceți clic pentru a restabili instantaneul {n} · Ctrl+clic pentru a șterge',
+  'canvas.topBar.snapshotBadgeTooltip': 'Faceți clic pentru a restabili instantaneul {n} · Ctrl+clic pentru a șterge',
   'canvas.topBar.snapshotRecallingTooltip': 'Se restabilește instantaneul {n}...',
   'canvas.zoomControls.exitFullscreen': 'Ieșiți din ecranul complet',
   'canvas.zoomControls.fitCanvas': 'Adaptați-vă la pânză',
@@ -902,8 +851,7 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'ramură',
   'canvas.mindMapSlideOverlay.region': 'Control de prezentare de diapozitive',
   'canvas.mindMapSlideOverlay.progress': 'Progresul slide, faceți clic pentru a sări',
-  'canvas.mindMapSlideOverlay.shortcuts':
-    'Faceți clic pe pânză sau apăsați Spațiu/→ Pagina următoare · ← Pagina anterioară · Acasă/Sfârșit Pagina principală/Sfârșit pagină · Esc pentru a părăsi prezentarea de diapozitive',
+  'canvas.mindMapSlideOverlay.shortcuts': 'Faceți clic pe pânză sau apăsați Spațiu/→ Pagina următoare · ← Pagina anterioară · Acasă/Sfârșit Pagina principală/Sfârșit pagină · Esc pentru a părăsi prezentarea de diapozitive',
   'canvas.mindMapSlideOverlay.exit': 'Ieșiți din prezentarea de diapozitive',
   'canvas.mindMapSlideOverlay.collapse': 'Restrângeți bara de control',
   'canvas.mindMapSlideOverlay.expand': 'Extindeți bara de control',
@@ -914,23 +862,17 @@ export default {
   'canvas.zoomControls.collabTurnOff': 'Colaborare strânsă online',
   'canvasPage.collaborationFooter': 'Colaborare online',
   'canvasPage.collaborationFooterOwner': 'Colaborare online pentru {username}',
-  'canvasPage.collaborationFooterOwnerDiagram':
-    'Diagrama lui {username} «{diagramTitle}» — colaborare',
+  'canvasPage.collaborationFooterOwnerDiagram': 'Diagrama lui {username} «{diagramTitle}» — colaborare',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」Colaborare online',
-  'canvasPage.collaborationFooterSchool':
-    'Colaborarea la campus este în desfășurare – colegii se pot alătura din lista de conversații.',
-  'canvasPage.collaborationFooterSchoolDiagram':
-    'Colaborarea campusului „{diagramTitle}” este în curs - colegii se pot alătura din lista de conversații.',
-  'canvasPage.collabRoomIdleEnding':
-    'Colaborarea cu pictograme se va încheia automat după ce a fost inactiv timp de aproximativ {seconds} secunde - editarea pictogramelor poate fi amânată',
+  'canvasPage.collaborationFooterSchool': 'Colaborarea la campus este în desfășurare – colegii se pot alătura din lista de conversații.',
+  'canvasPage.collaborationFooterSchoolDiagram': 'Colaborarea campusului „{diagramTitle}” este în curs - colegii se pot alătura din lista de conversații.',
+  'canvasPage.collabRoomIdleEnding': 'Colaborarea cu pictograme se va încheia automat după ce a fost inactiv timp de aproximativ {seconds} secunde - editarea pictogramelor poate fi amânată',
   'conceptMap.focus.noResult': 'Niciun rezultat',
   'conceptMap.focus.validationRequestFailed': 'Solicitarea de verificare a eșuat',
   'diagram.aiGenerating': 'AI...',
   'diagram.alternativeDimensions.braceTitle': 'Alte dimensiuni posibile ale acestui subiect:',
-  'diagram.alternativeDimensions.bridgeAnalogiesTitle':
-    'Alte posibile analogii pentru acest subiect:',
-  'diagram.alternativeDimensions.treeMapTitle':
-    'Alte dimensiuni posibile de clasificare pentru acest subiect:',
+  'diagram.alternativeDimensions.bridgeAnalogiesTitle': 'Alte posibile analogii pentru acest subiect:',
+  'diagram.alternativeDimensions.treeMapTitle': 'Alte dimensiuni posibile de clasificare pentru acest subiect:',
   'diagram.bridgeMap.alternativesEmpty': '[Relațiile alternative vor fi afișate aici]',
   'diagram.conceptMap.focusQuestionPrefix': 'Întrebare de focalizare: ',
   'diagram.conceptMap.focusQuestionSuffix': 'Vă rugăm să intrați',
@@ -955,8 +897,7 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'Adăugarea funcției nod este în curs de dezvoltare',
   'diagram.contextMenu.paste': 'Pastă',
   'diagram.contextMenu.warningCreateDiagramFirst': 'Creați mai întâi o pictogramă',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff':
-    'Vă rugăm să selectați mai întâi nodul de asemănare sau diferență',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'Vă rugăm să selectați mai întâi nodul de asemănare sau diferență',
   'diagram.defaultNewConcept': 'concept nou',
   'diagram.dimension.classificationAz': 'Baza de clasificare',
   'diagram.dimension.classificationEn': 'Baza de clasificare',
@@ -981,46 +922,31 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'Restrângeți bara de instrumente',
   'canvas.mindMapSideToolbar.outline': 'contur ierarhic',
   'canvas.mindMapSideToolbar.waterfall': 'Brainstorming AI',
-  'canvas.mindMapWaterfall.panelHint':
-    'Selectați nodul pentru a genera sugestii de ramuri și trageți-le în pânză pentru a le insera.',
-  'canvas.mindMapWaterfall.emptyHint':
-    'Încă nu există sugestii, selectați mai întâi nodul de pe pânză sau faceți clic pentru a regenera.',
-  'canvas.mindMapWaterfall.dragHint':
-    'Faceți clic pe selecție multiplă și trageți-l în nodul hărții pentru a o introduce; trageți-l într-un spațiu liber pentru a-l adăuga ca ramură de prim nivel.',
+  'canvas.mindMapWaterfall.panelHint': 'Selectați nodul pentru a genera sugestii de ramuri și trageți-le în pânză pentru a le insera.',
+  'canvas.mindMapWaterfall.emptyHint': 'Încă nu există sugestii, selectați mai întâi nodul de pe pânză sau faceți clic pentru a regenera.',
+  'canvas.mindMapWaterfall.dragHint': 'Faceți clic pe selecție multiplă și trageți-l în nodul hărții pentru a o introduce; trageți-l într-un spațiu liber pentru a-l adăuga ca ramură de prim nivel.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'Trageți nodurile din brainstormingul AI',
-  'canvas.mindMapOneSentence.intro':
-    'Introduceți subiectul sau descrieți cerințele structurale, cum ar fi numărul de ramuri, dimensiunile de clasificare, pașii etc.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder':
-    'De exemplu: Beijing plan de tur de trei zile, patru ramuri: îmbrăcăminte, mâncare, cazare și transport',
+  'canvas.mindMapOneSentence.intro': 'Introduceți subiectul sau descrieți cerințele structurale, cum ar fi numărul de ramuri, dimensiunile de clasificare, pașii etc.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder': 'De exemplu: Beijing plan de tur de trei zile, patru ramuri: îmbrăcăminte, mâncare, cazare și transport',
   'canvas.mindMapOneSentence.examplesTitle': 'Inspirație recomandată',
   'canvas.mindMapOneSentence.generateButton': 'Începeți să generați',
-  'canvas.mindMapOneSentence.example1':
-    'Beijing plan de călătorie de trei zile, patru ramuri: îmbrăcăminte, mâncare, cazare și transport',
-  'canvas.mindMapOneSentence.example2':
-    'Utilizați SWOT pentru a analiza „lansarea unui produs nou”: puncte forte, puncte slabe, oportunități, amenințări',
-  'canvas.mindMapOneSentence.example3':
-    'Clasa de științe din școala primară „Trei schimbări de stat ale apei”, limbaj simplu, nu mai mult de 6 cuvinte pe nivel',
+  'canvas.mindMapOneSentence.example1': 'Beijing plan de călătorie de trei zile, patru ramuri: îmbrăcăminte, mâncare, cazare și transport',
+  'canvas.mindMapOneSentence.example2': 'Utilizați SWOT pentru a analiza „lansarea unui produs nou”: puncte forte, puncte slabe, oportunități, amenințări',
+  'canvas.mindMapOneSentence.example3': 'Clasa de științe din școala primară „Trei schimbări de stat ale apei”, limbaj simplu, nu mai mult de 6 cuvinte pe nivel',
   'canvas.mindMapOneSentence.suggestion.add_node': 'Adăugați o sucursală chineză',
-  'canvas.mindMapOneSentence.suggestion.update_node':
-    'Schimbați analiza băuturilor în analiza băuturilor',
+  'canvas.mindMapOneSentence.suggestion.update_node': 'Schimbați analiza băuturilor în analiza băuturilor',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'Schimbați 2.1 la ceai verde',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint':
-    'După activarea numărului, puteți spune „Schimbați 2.1 în...” „Schimbați al doilea în...”',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'După activarea numărului, puteți spune „Schimbați 2.1 în...” „Schimbați al doilea în...”',
   'canvas.mindMapOneSentence.suggestion.update_center': 'Tema este schimbată în ceai',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'Ștergeți ramura de analiză a băuturilor',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'Completați ramura Chinei',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'Ajută-mă să completez harta',
-  'canvas.mindMapOneSentence.suggestion.set_content_level':
-    'Schimbați conținutul profesional în general, școală elementară, liceu, liceu, facultate, adulți sau expert',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
-    'Conținutul profesional a fost modificat în {level}',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
-    'Al șaptelea nivel este în concordanță cu „Conținutul profesional” din partea de jos',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
-    'Activați numere, chineză, cercuri, litere sau numere de capitol',
+  'canvas.mindMapOneSentence.suggestion.set_content_level': 'Schimbați conținutul profesional în general, școală elementară, liceu, liceu, facultate, adulți sau expert',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'Conținutul profesional a fost modificat în {level}',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'Al șaptelea nivel este în concordanță cu „Conținutul profesional” din partea de jos',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'Activați numere, chineză, cercuri, litere sau numere de capitol',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'Activați numărul {style}',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
-    'Puteți spune „activați numerotarea digitală” „activați numerotarea chineză”',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'Puteți spune „activați numerotarea digitală” „activați numerotarea chineză”',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'număr',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'chinez',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'cerc',
@@ -1030,8 +956,7 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'Număr ascuns',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'Explicați această ramură a Chinei',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'Introduceți acest nod',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
-    'Puteți spune „Explicați China” și „Introduceți acest nod”; după selectarea unui nod, puteți spune și „Introduce this”.',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'Puteți spune „Explicați China” și „Introduceți acest nod”; după selectarea unui nod, puteți spune și „Introduce this”.',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Ghid de operare a nodului',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'Restrângeți ghidul de operare a nodului',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'după nume',
@@ -1042,89 +967,54 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'Intrare vocală',
   'canvas.mindMapOneSentence.photoButton': 'Încarcă imagini',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 Fotografii',
-  'canvas.mindMapOneSentence.photoNeedsDiagram':
-    'Salvați pictograma în galerie înainte de a încărca imaginea.',
-  'canvas.mindMapOneSentence.photoInvalidType':
-    'Vă rugăm să selectați o imagine JPG, PNG sau WebP.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram': 'Salvați pictograma în galerie înainte de a încărca imaginea.',
+  'canvas.mindMapOneSentence.photoInvalidType': 'Vă rugăm să selectați o imagine JPG, PNG sau WebP.',
   'canvas.mindMapOneSentence.photoTooLarge': 'Imaginea este prea mare, maxim 10 MB.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'harta mentală',
-  'canvas.mindMapOneSentence.photoHanddrawnReply':
-    'Harta mentală desenată manual „{topic}” a fost detectată. Reconstruit pe pânză, conturul structurii a fost salvat în rezumatul documentului.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
-    'Harta mentală desenată manual „{topic}” a fost detectată. Reconstruit în pânză nativă, conturul structurii a fost salvat în rezumatul documentului. Sincronizarea galeriei nu este finalizată, salvați sau încercați din nou.',
-  'canvas.mindMapOneSentence.photoOcrReply':
-    'Textul imaginii recunoscut:\n{excerpt}\n\nTextul integral a fost salvat în rezumatul documentului.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply': 'Harta mentală desenată manual „{topic}” a fost detectată. Reconstruit pe pânză, conturul structurii a fost salvat în rezumatul documentului.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'Harta mentală desenată manual „{topic}” a fost detectată. Reconstruit în pânză nativă, conturul structurii a fost salvat în rezumatul documentului. Sincronizarea galeriei nu este finalizată, salvați sau încercați din nou.',
+  'canvas.mindMapOneSentence.photoOcrReply': 'Textul imaginii recunoscut:\n{excerpt}\n\nTextul integral a fost salvat în rezumatul documentului.',
   'canvas.mindMapOneSentence.photoFailed': 'Imaginea nu poate fi procesată.',
-  'canvas.mindMapOneSentence.micDenied':
-    'Microfonul nu este disponibil, vă rugăm să verificați permisiunile browserului',
+  'canvas.mindMapOneSentence.micDenied': 'Microfonul nu este disponibil, vă rugăm să verificați permisiunile browserului',
   'canvas.mindMapOneSentence.ttsToggle': 'Comutator de citire cu voce tare',
-  'canvas.mindMapOneSentence.kittyWelcome':
-    'Bună, spuneți-mi ce diagramă a minții doriți să desenați sau lăsați-mă să vă ajut să o modificați mai târziu.',
+  'canvas.mindMapOneSentence.kittyWelcome': 'Bună, spuneți-mi ce diagramă a minții doriți să desenați sau lăsați-mă să vă ajut să o modificați mai târziu.',
   'canvas.mindMapOneSentence.switchDiagramType': 'OK, trec la {type}...',
   'canvas.mindMapOneSentence.kittyGenerating': 'OK, se generează harta...',
-  'canvas.mindMapOneSentence.kittyGenerateDone':
-    'Harta a fost generată. Continuați să tastați pentru a modifica ramura sau nodul.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed':
-    'Generarea hărții a eșuat. Încercați din nou sau ajustați descrierea.',
-  'canvas.mindMapOneSentence.kittyEditFailed':
-    'Nu se poate finaliza modificarea, vă rugăm să încercați din nou cu un alt cuvânt.',
-  'canvas.mindMapOneSentence.kittyEditStale':
-    'Această modificare nu a avut efect asupra pânzei (s-ar putea să fi expirat sau să nu existe nicio modificare), vă rugăm să încercați din nou.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
-    'Canvas nu a reușit să confirme această modificare, iar harta a rămas așa cum este.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed':
-    'Fișierul local a fost modificat, dar sincronizarea a eșuat. Vă rugăm să încercați din nou mai târziu.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed':
-    'Sincronizarea canvasului nu a reușit. Încercați din nou mai târziu.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
-    'Sincronizarea pânzei a eșuat ({detail}), încercați din nou mai târziu.',
-  'canvas.mindMapOneSentence.kittyEditBusy':
-    'Harta este în curs de generare, vă rugăm să așteptați până când este finalizată înainte de a face modificări.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued':
-    'Rezultatele {models} sunt încă în curs de generare, iar solicitarea dvs. va fi executată automat după finalizare.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
-    'Rezultatele altor modele sunt încă în curs de generare, iar solicitarea dumneavoastră va fi executată automat după finalizare.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming':
-    'Alte modele au fost finalizate și continuă să vă execute solicitarea...',
+  'canvas.mindMapOneSentence.kittyGenerateDone': 'Harta a fost generată. Continuați să tastați pentru a modifica ramura sau nodul.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed': 'Generarea hărții a eșuat. Încercați din nou sau ajustați descrierea.',
+  'canvas.mindMapOneSentence.kittyEditFailed': 'Nu se poate finaliza modificarea, vă rugăm să încercați din nou cu un alt cuvânt.',
+  'canvas.mindMapOneSentence.kittyEditStale': 'Această modificare nu a avut efect asupra pânzei (s-ar putea să fi expirat sau să nu existe nicio modificare), vă rugăm să încercați din nou.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Canvas nu a reușit să confirme această modificare, iar harta a rămas așa cum este.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'Fișierul local a fost modificat, dar sincronizarea a eșuat. Vă rugăm să încercați din nou mai târziu.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Sincronizarea canvasului nu a reușit. Încercați din nou mai târziu.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'Sincronizarea pânzei a eșuat ({detail}), încercați din nou mai târziu.',
+  'canvas.mindMapOneSentence.kittyEditBusy': 'Harta este în curs de generare, vă rugăm să așteptați până când este finalizată înainte de a face modificări.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued': 'Rezultatele {models} sunt încă în curs de generare, iar solicitarea dvs. va fi executată automat după finalizare.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'Rezultatele altor modele sunt încă în curs de generare, iar solicitarea dumneavoastră va fi executată automat după finalizare.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'Alte modele au fost finalizate și continuă să vă execute solicitarea...',
   'canvas.mindMapOneSentence.requestQueued': 'La coadă',
   'canvas.mindMapOneSentence.requestFailed': 'Nefinalizat',
-  'canvas.mindMapOneSentence.kittyEditAccessDenied':
-    'În prezent, nu aveți permisiunea de a modifica această hartă.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision':
-    'Harta tocmai a fost actualizată și această modificare a expirat. Vă rugăm să precizați din nou modificarea dvs.',
-  'canvas.mindMapOneSentence.kittyEditTimeout':
-    'Această modificare a expirat și este posibil ca harta să nu fi fost actualizată. Vă rugăm să încercați din nou.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner':
-    'Pânza editabilă nu poate fi găsită momentan. Vă rugăm să confirmați că pânza este deschisă și încercați din nou.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed':
-    'Ne pare rău, nodul nu a putut fi adăugat. Vă rugăm să confirmați numele și să încercați din nou.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
-    'Ne pare rău, nodul nu poate fi modificat. Vă rugăm să confirmați numele și să încercați din nou.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed':
-    'Ne pare rău, subiectul nu a putut fi actualizat. Vă rugăm să încercați din nou.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
-    'Ne pare rău, nodul nu a putut fi șters. Vă rugăm să confirmați numele și să încercați din nou.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
-    'Ne pare rău, nu există completare automată pentru această ramură. Puteți spune din nou „completare automată”.',
+  'canvas.mindMapOneSentence.kittyEditAccessDenied': 'În prezent, nu aveți permisiunea de a modifica această hartă.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'Harta tocmai a fost actualizată și această modificare a expirat. Vă rugăm să precizați din nou modificarea dvs.',
+  'canvas.mindMapOneSentence.kittyEditTimeout': 'Această modificare a expirat și este posibil ca harta să nu fi fost actualizată. Vă rugăm să încercați din nou.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner': 'Pânza editabilă nu poate fi găsită momentan. Vă rugăm să confirmați că pânza este deschisă și încercați din nou.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed': 'Ne pare rău, nodul nu a putut fi adăugat. Vă rugăm să confirmați numele și să încercați din nou.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'Ne pare rău, nodul nu poate fi modificat. Vă rugăm să confirmați numele și să încercați din nou.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'Ne pare rău, subiectul nu a putut fi actualizat. Vă rugăm să încercați din nou.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'Ne pare rău, nodul nu a putut fi șters. Vă rugăm să confirmați numele și să încercați din nou.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'Ne pare rău, nu există completare automată pentru această ramură. Puteți spune din nou „completare automată”.',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'Această ramură a fost finalizată.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'Aceste ramuri au fost finalizate.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
-    'Unele ramuri au fost finalizate, în timp ce altele nu. Puteți spune din nou „completare automată”.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'Unele ramuri au fost finalizate, în timp ce altele nu. Puteți spune din nou „completare automată”.',
   'canvas.mindMapOneSentence.kittyWorking': 'OK, se procesează...',
-  'canvas.mindMapOneSentence.kittyUnavailable':
-    'Kitty este momentan indisponibilă. Asigurați-vă că FEATURE_KITTY_AGENT este activată.',
-  'canvas.mindMapOneSentence.kittyConnectFailed':
-    'Nu se poate conecta la canvas Kitty momentan. Vă rugăm să confirmați că harta este deschisă pe computer și să încercați din nou.',
+  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty este momentan indisponibilă. Asigurați-vă că FEATURE_KITTY_AGENT este activată.',
+  'canvas.mindMapOneSentence.kittyConnectFailed': 'Nu se poate conecta la canvas Kitty momentan. Vă rugăm să confirmați că harta este deschisă pe computer și să încercați din nou.',
   'canvas.mindMapOneSentence.clarifyChoices': 'Vă rugăm să selectați unul',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
-    'Telefonul mobil Kitty a fost detectat și se conectează la această imagine. Vă rugăm să țineți apăsat pentru a vorbi sau a tasta pe telefonul mobil. Tastarea pe computer este întreruptă.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint':
-    'Kitty a deschis o altă hartă pe telefonul ei mobil. Vă rugăm să îl sincronizați pe telefonul dvs. sau să deschideți harta aici.',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder':
-    'Vă rugăm să introduceți Kitty pe telefonul dvs....',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Telefonul mobil Kitty a fost detectat și se conectează la această imagine. Vă rugăm să țineți apăsat pentru a vorbi sau a tasta pe telefonul mobil. Tastarea pe computer este întreruptă.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Kitty a deschis o altă hartă pe telefonul ei mobil. Vă rugăm să îl sincronizați pe telefonul dvs. sau să deschideți harta aici.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'Vă rugăm să introduceți Kitty pe telefonul dvs....',
   'canvas.mindMapNodeExplain.titleFallback': 'Explicația nodului',
-  'canvas.mindMapNodeExplain.requestFailed':
-    'Nu se poate explica în acest moment, vă rugăm să încercați din nou mai târziu.',
+  'canvas.mindMapNodeExplain.requestFailed': 'Nu se poate explica în acest moment, vă rugăm să încercați din nou mai târziu.',
   'canvas.mindMapNodeExplain.thinking': 'Gândire',
   'canvas.mindMapNodeExplain.thinkingDone': 'Am terminat de gândit',
   'canvas.mindMapNodeExplain.pageStats': 'S-au găsit {found} pagini, citiți {fetched} pagini',
@@ -1141,22 +1031,17 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'Istoricul chat-urilor',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'Încărcarea fișierului',
   'canvas.mindMapDocumentSummary.tabPaste': 'Lipirea textului',
-  'canvas.mindMapDocumentSummary.pasteHintLite':
-    'Lipiți în lucrări, note sau procese verbale de întâlnire și vom rafina structura și vom genera o hartă mentală.',
+  'canvas.mindMapDocumentSummary.pasteHintLite': 'Lipiți în lucrări, note sau procese verbale de întâlnire și vom rafina structura și vom genera o hartă mentală.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'Istoricul chat-urilor',
-  'canvas.mindMapDocumentSummary.intro':
-    'Rafinarea punctelor de bază și generarea de hărți mentale mai precise',
+  'canvas.mindMapDocumentSummary.intro': 'Rafinarea punctelor de bază și generarea de hărți mentale mai precise',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'Faceți clic pentru a încărca fișierul',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint':
-    'Suporta PDF, Word, PPT, Excel, text, imagini, audio; numai Markdown-ul extras este reținut',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'Suporta PDF, Word, PPT, Excel, text, imagini, audio; numai Markdown-ul extras este reținut',
   'canvas.mindMapDocumentSummary.invalidFileType': 'Acest tip de fișier nu este acceptat',
   'canvas.mindMapDocumentSummary.saveContent': 'Salvați conținut',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Prinde și salvează',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'Se accesează cu crawlere conținutul web...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite':
-    'Lipiți linkul către pagina web publică și vom face tot posibilul să accesăm cu crawlere textul și să-l salvăm ca Markdown.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
-    'Lipirea directă a linkului va fi accesată cu crawlere de către server, iar starea dvs. de conectare nu poate fi utilizată. Este posibil ca unele pagini care necesită autentificare sau permisiuni să nu fie complet capturate. Pentru un instantaneu complet al paginii web, vă rugăm să utilizați extensia Chrome.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite': 'Lipiți linkul către pagina web publică și vom face tot posibilul să accesăm cu crawlere textul și să-l salvăm ca Markdown.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'Lipirea directă a linkului va fi accesată cu crawlere de către server, iar starea dvs. de conectare nu poate fi utilizată. Este posibil ca unele pagini care necesită autentificare sau permisiuni să nu fie complet capturate. Pentru un instantaneu complet al paginii web, vă rugăm să utilizați extensia Chrome.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Descărcați extensia Chrome',
   'canvas.mindMapDocumentSummary.statusExtracting': 'Se extrage…',
   'canvas.mindMapDocumentSummary.stageStarting': 'În pregătire…',
@@ -1165,26 +1050,19 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'Se recunoaște textul imaginii...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'Se transcrie sunetul...',
   'canvas.mindMapDocumentSummary.stageStoring': 'Se salvează rezultatele extracției...',
-  'canvas.mindMapDocumentSummary.replaceSourceHint':
-    'Încărcarea din nou va înlocui singura sursă actuală a acestei imagini',
+  'canvas.mindMapDocumentSummary.replaceSourceHint': 'Încărcarea din nou va înlocui singura sursă actuală a acestei imagini',
   'canvas.mindMapDocumentSummary.fromSource': 'De la {name}',
   'canvas.mindMapDocumentSummary.deleteSource': 'Eliminați sursa',
-  'canvas.mindMapDocumentSummary.sourceDeleted':
-    'Sursa a fost ștearsă și poate fi încărcată din nou',
+  'canvas.mindMapDocumentSummary.sourceDeleted': 'Sursa a fost ștearsă și poate fi încărcată din nou',
   'canvas.mindMapDocumentSummary.extractStarted': 'Se extrage conținut...',
   'canvas.mindMapDocumentSummary.extractFailed': 'Nu se poate extrage text din acest fișier',
-  'canvas.mindMapDocumentSummary.sourceBoundHint':
-    'Markdown este gata. Pot fi generate hărți mentale sau sursa poate fi ștearsă și reîncărcată.',
-  'canvas.mindMapDocumentSummary.deleteToRetry':
-    'Vă rugăm să ștergeți această sursă înainte de a încărca, a lipi sau a lipi din nou linkul web.',
-  'canvas.mindMapDocumentSummary.chatIntroLite':
-    'Descărcați instrumentul de citire a fișierelor, introduceți codul de asociere și trimiteți istoricul de chat WeChat sau DingTalk la această diagramă.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown este gata. Pot fi generate hărți mentale sau sursa poate fi ștearsă și reîncărcată.',
+  'canvas.mindMapDocumentSummary.deleteToRetry': 'Vă rugăm să ștergeți această sursă înainte de a încărca, a lipi sau a lipi din nou linkul web.',
+  'canvas.mindMapDocumentSummary.chatIntroLite': 'Descărcați instrumentul de citire a fișierelor, introduceți codul de asociere și trimiteți istoricul de chat WeChat sau DingTalk la această diagramă.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'Istoricul chat-ului primit',
-  'canvas.mindMapDocumentSummary.chatDoneLite':
-    'Istoricul chat-ului a fost salvat și poate fi generat făcând clic',
+  'canvas.mindMapDocumentSummary.chatDoneLite': 'Istoricul chat-ului a fost salvat și poate fi generat făcând clic',
   'canvas.mindMapDocumentSummary.corpusStatus': 'Surse {completed}/{total} indexate',
-  'canvas.mindMapDocumentSummary.noSources':
-    'Nicio sursă încă, vă rugăm să o adăugați în fila de mai jos.',
+  'canvas.mindMapDocumentSummary.noSources': 'Nicio sursă încă, vă rugăm să o adăugați în fila de mai jos.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'Nu a fost creată încă o bază de date',
   'canvas.mindMapDocumentSummary.addSource': 'adauga sursa',
   'canvas.mindMapDocumentSummary.addToCorpus': 'Adăugați la baza de date',
@@ -1193,126 +1071,87 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Se indexează...',
   'canvas.mindMapDocumentSummary.statusFailed': 'eșuează',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Spațiul de cunoștințe nu este activat',
-  'canvas.mindMapDocumentSummary.featureDisabledHint':
-    'Rezumatele documentelor sunt disponibile atunci când este activată caracteristica Knowledge Space.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint':
-    'Salvați mai întâi diagrama pentru a asocia pachetul și pentru a activa recuperarea RAG.',
-  'canvas.mindMapDocumentSummary.chatIntro':
-    'Descărcați instrumentul de citire a fișierelor, introduceți codul de asociere de mai jos și trimiteți înregistrările de chat WeChat sau DingTalk la această bază de date.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint': 'Rezumatele documentelor sunt disponibile atunci când este activată caracteristica Knowledge Space.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint': 'Salvați mai întâi diagrama pentru a asocia pachetul și pentru a activa recuperarea RAG.',
+  'canvas.mindMapDocumentSummary.chatIntro': 'Descărcați instrumentul de citire a fișierelor, introduceți codul de asociere de mai jos și trimiteți înregistrările de chat WeChat sau DingTalk la această bază de date.',
   'canvas.mindMapDocumentSummary.pairingCode': 'cod de împerechere',
   'canvas.mindMapDocumentSummary.startPairingCode': 'Obțineți codul de asociere',
   'canvas.mindMapDocumentSummary.pairingExpires': 'Valabil în {minutes} minute',
-  'canvas.mindMapDocumentSummary.downloadReader':
-    'Descărcați Instrumentul de citire a fișierelor (Windows)',
+  'canvas.mindMapDocumentSummary.downloadReader': 'Descărcați Instrumentul de citire a fișierelor (Windows)',
   'canvas.mindMapDocumentSummary.chatWaiting': 'Se așteaptă încărcarea...',
-  'canvas.mindMapDocumentSummary.chatReceived':
-    'Istoricul chat-ului a fost primit și adăugat la baza de date',
+  'canvas.mindMapDocumentSummary.chatReceived': 'Istoricul chat-ului a fost primit și adăugat la baza de date',
   'canvas.mindMapDocumentSummary.chatIndexing': 'Se indexează istoricul chat-ului...',
   'canvas.mindMapDocumentSummary.chatDone': 'Istoricul chat-urilor a fost adăugat la baza de date',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed':
-    'Încărcarea sau indexarea nu a reușit, vă rugăm să reîmprospătați codul de asociere și să încercați din nou',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'Încărcarea sau indexarea nu a reușit, vă rugăm să reîmprospătați codul de asociere și să încercați din nou',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'Nu se poate crea codul de asociere',
-  'canvas.mindMapDocumentSummary.chatExpired':
-    'Codul de asociere a expirat, vă rugăm să actualizați pentru a obține un nou cod',
+  'canvas.mindMapDocumentSummary.chatExpired': 'Codul de asociere a expirat, vă rugăm să actualizați pentru a obține un nou cod',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'Actualizați codul de asociere',
-  'canvas.mindMapDocumentSummary.sessionStartFailed':
-    'Nu se poate începe sesiunea de rezumat al documentului',
-  'canvas.mindMapDocumentSummary.imageTooLarge':
-    'Imaginea este prea mare, vă rugăm să încărcați un fișier în maximum 10 MB',
-  'canvas.mindMapDocumentSummary.generateNoCorpus':
-    'Vă rugăm să adăugați mai întâi cel puțin o sursă, apoi faceți clic pe Generare',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
-    'Încărcați, inserați sau accesați cu crawlere conținutul web mai întâi, apoi faceți clic pe Generare',
+  'canvas.mindMapDocumentSummary.sessionStartFailed': 'Nu se poate începe sesiunea de rezumat al documentului',
+  'canvas.mindMapDocumentSummary.imageTooLarge': 'Imaginea este prea mare, vă rugăm să încărcați un fișier în maximum 10 MB',
+  'canvas.mindMapDocumentSummary.generateNoCorpus': 'Vă rugăm să adăugați mai întâi cel puțin o sursă, apoi faceți clic pe Generare',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'Încărcați, inserați sau accesați cu crawlere conținutul web mai întâi, apoi faceți clic pe Generare',
   'canvas.mindMapDocumentSummary.collabDisabled': 'Nu este disponibil în timpul colaborării live',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'Sursa a fost adăugată la baza de date',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite':
-    'Conținutul a fost salvat, puteți face clic pentru a genera o hartă mentală',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'Conținutul a fost salvat, puteți face clic pentru a genera o hartă mentală',
   'canvas.mindMapDocumentSummary.ingestFailed': 'Nu s-a putut adăuga sursa',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'Documentație locală:',
-  'canvas.mindMapDocumentSummary.uploadDocHint':
-    'Faceți clic pentru a încărca documente Word sau PDF',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint':
-    'Vom analiza automat conținutul documentului și vom rafina structura',
+  'canvas.mindMapDocumentSummary.uploadDocHint': 'Faceți clic pentru a încărca documente Word sau PDF',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'Vom analiza automat conținutul documentului și vom rafina structura',
   'canvas.mindMapDocumentSummary.pasteLabel': 'Sau inserați direct orice notă text lungă:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder':
-    'Puteți lipi liber fragmente de eseu, rezumate de lectură, procese verbale de discuții de lucru, documente de cerințe etc. O vom sorta pentru tine strat cu strat!',
+  'canvas.mindMapDocumentSummary.pastePlaceholder': 'Puteți lipi liber fragmente de eseu, rezumate de lectură, procese verbale de discuții de lucru, documente de cerințe etc. O vom sorta pentru tine strat cu strat!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'Încarcă imagini:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'Faceți clic pentru a încărca imagini JPG, PNG',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint':
-    'Hărțile mentale desenate manual vor fi reconstruite automat pe pânză; imaginile obișnuite vor extrage text.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
-    'Hărți mentale desenate manual identificate și reconstruite pe pânză',
-  'canvas.mindMapDocumentSummary.visionProgressDetecting':
-    'Recunoașterea hărților mintale desenate manual...',
-  'canvas.mindMapDocumentSummary.imageOcrHint':
-    'Acceptă imagini care conțin text, cum ar fi capturi de ecran cu note, fotografii cu tablă și documente scanate.',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'Hărțile mentale desenate manual vor fi reconstruite automat pe pânză; imaginile obișnuite vor extrage text.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'Hărți mentale desenate manual identificate și reconstruite pe pânză',
+  'canvas.mindMapDocumentSummary.visionProgressDetecting': 'Recunoașterea hărților mintale desenate manual...',
+  'canvas.mindMapDocumentSummary.imageOcrHint': 'Acceptă imagini care conțin text, cum ar fi capturi de ecran cu note, fotografii cu tablă și documente scanate.',
   'canvas.mindMapDocumentSummary.removeImage': 'Eliminați imaginea',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'Link web:',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
-    'Lipiți linkul către articol, blog sau pagina de știri',
-  'canvas.mindMapDocumentSummary.webLinkHint':
-    'Vom accesa cu crawlere textul paginii web și îl vom adăuga la baza de date pentru indexare.',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'Lipiți linkul către articol, blog sau pagina de știri',
+  'canvas.mindMapDocumentSummary.webLinkHint': 'Vom accesa cu crawlere textul paginii web și îl vom adăuga la baza de date pentru indexare.',
   'canvas.mindMapDocumentSummary.generateButton': 'Generați hărți mentale',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Harta mentală a fost generată',
-  'canvas.mindMapDocumentSummary.generateFailed':
-    'Generarea a eșuat, vă rugăm să încercați din nou mai târziu',
+  'canvas.mindMapDocumentSummary.generateFailed': 'Generarea a eșuat, vă rugăm să încercați din nou mai târziu',
   'canvas.mindMapDocumentSummary.loadFailed': 'Imposibil de încărcat harta generată',
   'canvas.mindMapDocumentSummary.emptyDocument': 'Încărcați un document sau inserați text',
   'canvas.mindMapDocumentSummary.emptyUrl': 'Vă rugăm să introduceți linkul web',
   'canvas.mindMapDocumentSummary.invalidDocType': 'Acceptă numai fișiere Word (.docx) și PDF',
   'canvas.mindMapDocumentSummary.invalidImageType': 'Acceptă numai imagini JPG și PNG',
-  'canvas.mindMapDocumentSummary.docTooLarge':
-    'Documentul este prea mare, vă rugăm să încărcați un fișier în maximum 20 MB',
-  'canvas.mindMapDocumentSummary.pasteTooLong':
-    'Textul lipit depășește limita de introducere a modelului (aproximativ 900.000 de caractere), scurtează-l și încearcă din nou.',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel':
-    'Textul extras depășește limita de introducere a modelului (aproximativ 900.000 de caractere / jetoane qwen3.6-flash 991K), vă rugăm să utilizați un document mai scurt.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel':
-    'Textul extras din acest fișier este prea lung și nu poate fi trimis la model. Vă rugăm să încărcați un document mai scurt (text extras în aproximativ 900.000 de caractere)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared':
-    'Extrasul salvat lipsea sau nu era sincronizat cu stocarea și a fost eliminat automat. Vă rugăm să reîncărcați sau să inserați documentul.',
-  'canvas.mindMapDocumentSummary.contentFiltered':
-    'Conținutul nu a trecut controlul de securitate. Modificați textul și încercați din nou.',
+  'canvas.mindMapDocumentSummary.docTooLarge': 'Documentul este prea mare, vă rugăm să încărcați un fișier în maximum 20 MB',
+  'canvas.mindMapDocumentSummary.pasteTooLong': 'Textul lipit depășește limita de introducere a modelului (aproximativ 900.000 de caractere), scurtează-l și încearcă din nou.',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'Textul extras depășește limita de introducere a modelului (aproximativ 900.000 de caractere / jetoane qwen3.6-flash 991K), vă rugăm să utilizați un document mai scurt.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'Textul extras din acest fișier este prea lung și nu poate fi trimis la model. Vă rugăm să încărcați un document mai scurt (text extras în aproximativ 900.000 de caractere)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared': 'Extrasul salvat lipsea sau nu era sincronizat cu stocarea și a fost eliminat automat. Vă rugăm să reîncărcați sau să inserați documentul.',
+  'canvas.mindMapDocumentSummary.contentFiltered': 'Conținutul nu a trecut controlul de securitate. Modificați textul și încercați din nou.',
   'canvas.mindMapSideToolbar.learningSheet': 'Diagrama suportului gol',
   'canvas.mobile.learningSheet': 'fisa de studiu',
-  'canvas.mobile.learningSheetCustomDesc':
-    'Faceți clic pe nodul pentru a-l scobi și faceți clic din nou pentru a-l restaura.',
+  'canvas.mobile.learningSheetCustomDesc': 'Faceți clic pe nodul pentru a-l scobi și faceți clic din nou pentru a-l restaura.',
   'canvas.mindMapSideToolbar.oneSentence': 'Modificare conversațională',
   'canvas.mindMapSideToolbar.mindClassroom': 'Sala de curs de gândire',
   'canvas.mindClassroom.title': 'Sala de curs de gândire',
-  'canvas.mindClassroom.intro':
-    'Explicați în jurul hărții: puteți alege un tur vocal al pânzei sau o explicație din diapozitive cu două coloane.',
-  'canvas.mindClassroom.lead':
-    'Lăsați profesorul AI să vă vorbească în jurul acestei hărți mentale',
+  'canvas.mindClassroom.intro': 'Explicați în jurul hărții: puteți alege un tur vocal al pânzei sau o explicație din diapozitive cu două coloane.',
+  'canvas.mindClassroom.lead': 'Lăsați profesorul AI să vă vorbească în jurul acestei hărți mentale',
   'canvas.mindClassroom.mascotBubble': 'Sala de curs gânditoare este aici!',
   'canvas.mindClassroom.mascotDismiss': 'Puneți în jos',
-  'canvas.mindClassroom.audienceLine':
-    'Public actual: {level} (din partea de jos [Conținut profesional])',
+  'canvas.mindClassroom.audienceLine': 'Public actual: {level} (din partea de jos [Conținut profesional])',
   'canvas.mindClassroom.start': 'Începeți să explicați',
   'canvas.mindClassroom.startComingSoon': 'Nu este deschis încă, vă rugăm să fiți pe fază',
-  'canvas.mindClassroom.startPreview':
-    'Selectat „{mastery}” · „{presentation}” · „{tone}” · Public „{audience}”. După autentificare, puneți-vă la coadă pentru a genera note de curs/planuri de predare; vizitatorii folosesc șabloane locale.',
+  'canvas.mindClassroom.startPreview': 'Selectat „{mastery}” · „{presentation}” · „{tone}” · Public „{audience}”. După autentificare, puneți-vă la coadă pentru a genera note de curs/planuri de predare; vizitatorii folosesc șabloane locale.',
   'canvas.mindClassroom.queue.queued': 'M-am alăturat deja la coada de tutoriale...',
   'canvas.mindClassroom.queue.planning': 'Se generează note de curs/planuri de predare...',
-  'canvas.mindClassroom.queue.transcriptBranch':
-    'Scrierea planurilor de lecție pentru filiala {name}',
-  'canvas.mindClassroom.queue.transcriptRemaining':
-    'Scrierea altor planuri de lecție ({done}/{total})',
+  'canvas.mindClassroom.queue.transcriptBranch': 'Scrierea planurilor de lecție pentru filiala {name}',
+  'canvas.mindClassroom.queue.transcriptRemaining': 'Scrierea altor planuri de lecție ({done}/{total})',
   'canvas.mindClassroom.queue.transcript': 'Scrierea notițelor/planurilor de lecție...',
   'canvas.mindClassroom.queue.generating': 'Se generează prezentarea de diapozitive...',
   'canvas.mindClassroom.queue.loadingVoice': 'Se încarcă vocile...',
   'canvas.mindClassroom.queue.ready': 'Poate începe o prelegere',
-  'canvas.mindClassroom.queue.readyHint':
-    'Notele de curs/planurile de lecție sunt gata și prelegerea poate începe.',
+  'canvas.mindClassroom.queue.readyHint': 'Notele de curs/planurile de lecție sunt gata și prelegerea poate începe.',
   'canvas.mindClassroom.queue.failed': 'Explicați eșecul pregătirii',
   'canvas.mindClassroom.queue.cancel': 'Anulați coada',
   'canvas.mindClassroom.queue.restart': 'Rescrieți planurile de lecție',
-  'canvas.mindClassroom.queue.restartHint':
-    'Regenerați notele de curs/planurile de lecție cu selecțiile curente',
-  'canvas.mindClassroom.queue.guestHint':
-    'Vizitatorii folosesc șabloane locale pentru explicații; după conectare, motorul generează note de curs/planuri de predare.',
-  'canvas.mindClassroom.queue.loginRequired':
-    'Vă rugăm să vă conectați mai întâi înainte de a începe explicația.',
+  'canvas.mindClassroom.queue.restartHint': 'Regenerați notele de curs/planurile de lecție cu selecțiile curente',
+  'canvas.mindClassroom.queue.guestHint': 'Vizitatorii folosesc șabloane locale pentru explicații; după conectare, motorul generează note de curs/planuri de predare.',
+  'canvas.mindClassroom.queue.loginRequired': 'Vă rugăm să vă conectați mai întâi înainte de a începe explicația.',
   'canvas.mindClassroom.queue.preparing': 'Pregătesc să explic...',
   'canvas.mindClassroom.settings.masteryTitle': 'Cât de familiar sunt cu această poză',
   'canvas.mindClassroom.settings.mastery.first_look.title': 'Prima cunostinta',
@@ -1320,20 +1159,15 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'Pregătirea și predarea lecției',
   'canvas.mindClassroom.settings.presentationTitle': 'Cum vreau să fie prezentată explicația',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Canvas Voice Tour',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
-    'Concentrați-vă pe explicația audio de pe pânza hărții, selectați ramura principală sau nod cu nod.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'Concentrați-vă pe explicația audio de pe pânza hărții, selectați ramura principală sau nod cu nod.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'Explicația slide',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
-    'AI generează diapozitive, cu o hartă în stânga pentru comparație și o explicație de întoarcere a paginii în dreapta.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
-    'În curs de dezvoltare, va fi online în curând',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'AI generează diapozitive, cu o hartă în stânga pentru comparație și o explicație de întoarcere a paginii în dreapta.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'În curs de dezvoltare, va fi online în curând',
   'canvas.mindClassroom.settings.tourScopeTitle': 'Granularitatea turului',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'Prin ramură principală',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
-    'Ramurile de primul nivel sunt predate pas cu pas iar ritmul este mai stabil.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'Ramurile de primul nivel sunt predate pas cu pas iar ritmul este mai stabil.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'Nod cu nod',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc':
-    'Pătrundeți adânc în fiecare nod, potrivit pentru lectură intensivă.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'Pătrundeți adânc în fiecare nod, potrivit pentru lectură intensivă.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'Stilul de prezentare',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'Glisiere universale',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'raport de tablă',
@@ -1351,12 +1185,10 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'lectură intensivă',
   'canvas.mindClassroom.settings.tone.examples': 'Exemple bogate',
   'canvas.mindClassroom.settings.tone.exam_outline': 'Schema examenului',
-  'canvas.mindClassroom.lecture.needDiagram':
-    'Vă rugăm să creați o hartă mentală pe pânză înainte de a începe explicația.',
+  'canvas.mindClassroom.lecture.needDiagram': 'Vă rugăm să creați o hartă mentală pe pânză înainte de a începe explicația.',
   'canvas.mindClassroom.lecture.emptySteps': 'Nu există noduri de explicat în harta curentă.',
   'canvas.mindClassroom.lecture.cancelled': 'Coada de tutoriale a fost anulată.',
-  'canvas.mindClassroom.lecture.queueFailed':
-    'Pregătirea tutorialului a eșuat, vă rugăm să încercați din nou mai târziu.',
+  'canvas.mindClassroom.lecture.queueFailed': 'Pregătirea tutorialului a eșuat, vă rugăm să încercați din nou mai târziu.',
   'canvas.mindClassroom.lecture.pause': 'pauză',
   'canvas.mindClassroom.lecture.resume': 'continua',
   'canvas.mindClassroom.lecture.prev': 'Secțiunea anterioară',
@@ -1365,56 +1197,34 @@ export default {
   'canvas.mindClassroom.lecture.mute': 'Dezactivați citirea cu voce tare',
   'canvas.mindClassroom.lecture.unmute': 'Începeți să citiți cu voce tare',
   'canvas.mindClassroom.lecture.script.noBranches': 'Câteva puncte',
-  'canvas.mindClassroom.lecture.script.leafNode':
-    'Nu există încă detalii suplimentare despre această filială.',
-  'canvas.mindClassroom.lecture.script.overview.classroom':
-    'Bună, colegi de clasă. Astăzi învățăm despre „{topic}”, înfruntăm publicul „{audience}” și se desfășoară în ritmul „{mastery}”. Întreaga imagine include în principal: {branches}. Priviți mai întâi imaginea de ansamblu, apoi sortați-o bucată cu bucată.',
-  'canvas.mindClassroom.lecture.script.overview.story':
-    'Gândește-te mai întâi la „{topic}” ca la titlul unei povești. În fața „{audience}”, vom trece de la poza completă la detalii: sunt aceste capitole în poveste-{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue':
-    'Să ne uităm mai întâi la „{topic}” împreună. Dacă ai fi „{audience}”, ce părți ai observa mai întâi? Întreaga imagine include aproximativ: {branches}. Am coborât punând întrebări și răspunzând la întrebări.',
-  'canvas.mindClassroom.lecture.script.overview.socratic':
-    'Nu vă grăbiți să memorați încă concluzia. În fața „{topic}”, de ce crezi că merită să faci o poză? Urmărim adâncimea „{mastery}” și întrebăm de la aceste ramuri: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast':
-    'Aruncă o privire rapidă la „{topic}” ({audience}). Portbagajul: {branches}. Apoi, ajungeți la punctul unul câte unul.',
-  'canvas.mindClassroom.lecture.script.overview.close_read':
-    'Deschidere lectură intensivă: Tema este „{topic}”. Vă rugăm să înțelegeți mai întâi structura generală - {branches} - și apoi intrați în fiecare ramură pentru a citi cu atenție. Setarea publicului: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples':
-    'Începeți cu un exemplu. Tema „{topic}” poate fi gândită ca o scenă în viață sau în clasă; ramurile întregului tablou sunt ca scene diferite: {branches}. Public: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline':
-    'Prezentare generală a punctelor de testare: „{topic}”. Înregistrați punctele principale conform schiței——{branches}. Dificultatea este aliniată la „{audience}”, iar ritmul este „{mastery}”.',
-  'canvas.mindClassroom.lecture.script.branch.classroom':
-    'Filiala {index}/{total}: Uită-te la „{title}”. Tot dedesubt: {children}. Vă rugăm să consultați poziția hărții pentru a înțelege rolul acestei secțiuni în ansamblu.',
-  'canvas.mindClassroom.lecture.script.branch.story':
-    'Povestea ajunge la capitolul {index} „{title}”. A apărut în acest capitol: {children}. Gândiți-vă la modul în care avansează complotul general al imaginii.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue':
-    'Permiteți-mi să vă pun o întrebare: când menționați „{title}”, la ce vă gândiți? Diagrama dă: {children}. Să comparăm ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic':
-    'Întrebare ulterioară: De ce „{title}” trebuie să fie o ramură separată? Care este relația sa cu subpunctul „{children}”? Vă rugăm să răspundeți mai întâi și apoi să consultați harta ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.leafNode': 'Nu există încă detalii suplimentare despre această filială.',
+  'canvas.mindClassroom.lecture.script.overview.classroom': 'Bună, colegi de clasă. Astăzi învățăm despre „{topic}”, înfruntăm publicul „{audience}” și se desfășoară în ritmul „{mastery}”. Întreaga imagine include în principal: {branches}. Priviți mai întâi imaginea de ansamblu, apoi sortați-o bucată cu bucată.',
+  'canvas.mindClassroom.lecture.script.overview.story': 'Gândește-te mai întâi la „{topic}” ca la titlul unei povești. În fața „{audience}”, vom trece de la poza completă la detalii: sunt aceste capitole în poveste-{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue': 'Să ne uităm mai întâi la „{topic}” împreună. Dacă ai fi „{audience}”, ce părți ai observa mai întâi? Întreaga imagine include aproximativ: {branches}. Am coborât punând întrebări și răspunzând la întrebări.',
+  'canvas.mindClassroom.lecture.script.overview.socratic': 'Nu vă grăbiți să memorați încă concluzia. În fața „{topic}”, de ce crezi că merită să faci o poză? Urmărim adâncimea „{mastery}” și întrebăm de la aceste ramuri: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast': 'Aruncă o privire rapidă la „{topic}” ({audience}). Portbagajul: {branches}. Apoi, ajungeți la punctul unul câte unul.',
+  'canvas.mindClassroom.lecture.script.overview.close_read': 'Deschidere lectură intensivă: Tema este „{topic}”. Vă rugăm să înțelegeți mai întâi structura generală - {branches} - și apoi intrați în fiecare ramură pentru a citi cu atenție. Setarea publicului: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples': 'Începeți cu un exemplu. Tema „{topic}” poate fi gândită ca o scenă în viață sau în clasă; ramurile întregului tablou sunt ca scene diferite: {branches}. Public: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'Prezentare generală a punctelor de testare: „{topic}”. Înregistrați punctele principale conform schiței——{branches}. Dificultatea este aliniată la „{audience}”, iar ritmul este „{mastery}”.',
+  'canvas.mindClassroom.lecture.script.branch.classroom': 'Filiala {index}/{total}: Uită-te la „{title}”. Tot dedesubt: {children}. Vă rugăm să consultați poziția hărții pentru a înțelege rolul acestei secțiuni în ansamblu.',
+  'canvas.mindClassroom.lecture.script.branch.story': 'Povestea ajunge la capitolul {index} „{title}”. A apărut în acest capitol: {children}. Gândiți-vă la modul în care avansează complotul general al imaginii.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue': 'Permiteți-mi să vă pun o întrebare: când menționați „{title}”, la ce vă gândiți? Diagrama dă: {children}. Să comparăm ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic': 'Întrebare ulterioară: De ce „{title}” trebuie să fie o ramură separată? Care este relația sa cu subpunctul „{children}”? Vă rugăm să răspundeți mai întâi și apoi să consultați harta ({index}/{total}).',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read':
-    'Citiți „{title}” intens. Vă rugăm să citiți pe rând informațiile subordonate: {children}. Această ramură se află în paragraful {index}/{total}. Acordați atenție formulării și nivelului.',
-  'canvas.mindClassroom.lecture.script.branch.examples':
-    'Dați un exemplu pentru a ajuta la înțelegerea „{title}”: vă puteți gândi la ea ca la o scenă specifică cu {children} în ea. Suntem pe filiala {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline':
-    'Punct de testare {index}/{total}: „{title}”. Puncte subordonate: {children}. Când revizuiți, memorați mai întâi titlul și apoi completați detaliile.',
-  'canvas.mindClassroom.lecture.script.closing.first_look':
-    'Revizuire generală: Tocmai am ajuns să cunoaștem scheletul lui „{topic}”. Este recomandat să scanați din nou întreaga imagine, să marcați două sau trei puncte care vă sunt încă necunoscute și să începeți de acolo data viitoare.',
-  'canvas.mindClassroom.lecture.script.closing.review':
-    'Concluzia recenziei: Puteți relua punctele principale închizând cartea „{topic}”? Dacă o secțiune se blochează, mergeți înapoi la secțiunea de pe hartă și parcurgeți-o din nou.',
-  'canvas.mindClassroom.lecture.script.closing.teach':
-    'Pregătirea și închiderea lecției: Când predați „{topic}” la „{audience}”, puteți urma secvența hărții: deschidere - extindere - închidere. De asemenea, puteți împărți o anumită ramură în întrebări de clasă.',
-  'canvas.mindMapSideToolbar.oneSentenceIntro':
-    'Utilizați o singură propoziție pentru a descrie subiectul sau cerințele de modificare și generați și ajustați în mod inteligent harta',
+  'canvas.mindClassroom.lecture.script.branch.close_read': 'Citiți „{title}” intens. Vă rugăm să citiți pe rând informațiile subordonate: {children}. Această ramură se află în paragraful {index}/{total}. Acordați atenție formulării și nivelului.',
+  'canvas.mindClassroom.lecture.script.branch.examples': 'Dați un exemplu pentru a ajuta la înțelegerea „{title}”: vă puteți gândi la ea ca la o scenă specifică cu {children} în ea. Suntem pe filiala {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'Punct de testare {index}/{total}: „{title}”. Puncte subordonate: {children}. Când revizuiți, memorați mai întâi titlul și apoi completați detaliile.',
+  'canvas.mindClassroom.lecture.script.closing.first_look': 'Revizuire generală: Tocmai am ajuns să cunoaștem scheletul lui „{topic}”. Este recomandat să scanați din nou întreaga imagine, să marcați două sau trei puncte care vă sunt încă necunoscute și să începeți de acolo data viitoare.',
+  'canvas.mindClassroom.lecture.script.closing.review': 'Concluzia recenziei: Puteți relua punctele principale închizând cartea „{topic}”? Dacă o secțiune se blochează, mergeți înapoi la secțiunea de pe hartă și parcurgeți-o din nou.',
+  'canvas.mindClassroom.lecture.script.closing.teach': 'Pregătirea și închiderea lecției: Când predați „{topic}” la „{audience}”, puteți urma secvența hărții: deschidere - extindere - închidere. De asemenea, puteți împărți o anumită ramură în întrebări de clasă.',
+  'canvas.mindMapSideToolbar.oneSentenceIntro': 'Utilizați o singură propoziție pentru a descrie subiectul sau cerințele de modificare și generați și ajustați în mod inteligent harta',
   'canvas.mindMapSideToolbar.documentSummary': 'Rezumatul documentului',
-  'fileCenter.intro':
-    'Un pachet este o colecție de surse organizate pentru diagrama curentă. Când adăugați fișiere, note sau pagini web, diagrama completează automat ramuri pe baza acelor surse.',
+  'fileCenter.intro': 'Un pachet este o colecție de surse organizate pentru diagrama curentă. Când adăugați fișiere, note sau pagini web, diagrama completează automat ramuri pe baza acelor surse.',
   'fileCenter.defaultPackageName': 'Pachet de date fără nume',
   'fileCenter.packageNameLabel': 'Numele pachetului',
   'fileCenter.createPackage': 'Creați un pachet',
   'fileCenter.deletePackage': 'Șterge pachetul',
-  'fileCenter.confirmDeletePackage':
-    'Ștergeți acest pachet și toate sursele lui? Această acțiune nu poate fi anulată.',
+  'fileCenter.confirmDeletePackage': 'Ștergeți acest pachet și toate sursele lui? Această acțiune nu poate fi anulată.',
   'fileCenter.corpusStatus': 'Surse {completed}/{total} indexate',
   'fileCenter.noSources': 'Nicio sursă încă, vă rugăm să adăugați mai jos.',
   'fileCenter.addSource': 'adauga sursa',
@@ -1426,8 +1236,7 @@ export default {
   'fileCenter.pastePlaceholder': 'Lipiți note sau text ca sursă...',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
   'fileCenter.webContentPlaceholder': 'Lipiți sau introduceți textul paginii web ca sursă...',
-  'fileCenter.saveDiagramForRag':
-    'Salvați mai întâi diagrama pentru a asocia pachetul și pentru a activa recuperarea RAG.',
+  'fileCenter.saveDiagramForRag': 'Salvați mai întâi diagrama pentru a asocia pachetul și pentru a activa recuperarea RAG.',
   'fileCenter.statusReady': 'Gata · RAG activat',
   'fileCenter.statusPending': 'Adăugat',
   'fileCenter.statusIndexing': 'Se indexează...',
@@ -1435,8 +1244,7 @@ export default {
   'fileCenter.statusFailed': 'eșuează',
   'fileCenter.chunkingTooltip': 'Motoare și moduri de fragmentare (H = Ierarhie)',
   'fileCenter.featureDisabledTitle': 'Spațiul de cunoștințe nu este activat',
-  'fileCenter.featureDisabledHint':
-    'Rezumatele documentelor sunt disponibile atunci când este activată caracteristica Knowledge Space.',
+  'fileCenter.featureDisabledHint': 'Rezumatele documentelor sunt disponibile atunci când este activată caracteristica Knowledge Space.',
   'fileCenter.createFailed': 'Pachetul nu a putut fi creat',
   'fileCenter.updateFailed': 'Nu s-a putut actualiza pachetul',
   'fileCenter.deleteFailed': 'Ștergerea nu a reușit',
@@ -1445,14 +1253,10 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'Închide conturul',
   'canvas.mindMapSideToolbar.outlineEmpty': 'Încă nu există conținut de nod',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'Generație inteligentă AI',
-  'canvas.mindMapSideToolbar.outlineEditHint':
-    'Faceți dublu clic pe textul nodului pentru a-l modifica direct în timp real.',
-  'canvas.mindMapSideToolbar.outlineIntro':
-    'Utilizați conturul pentru a edita structura hărții, trageți și fixați pentru a ajusta ordinea și lipiți mai multe linii pentru a le adăuga în loturi.',
-  'canvas.mindMapSideToolbar.outlineDragHint':
-    'Trageți și plasați pentru a ajusta ordinea; puneți-l deasupra/sub nodul pentru transpunerea fraților și puneți-l în mijloc pentru nodul copil',
-  'canvas.mindMapSideToolbar.outlinePasteHint':
-    'După selectarea nodului și lipirea mai multor linii de text, nodurile de același nivel pot fi adăugate în loturi',
+  'canvas.mindMapSideToolbar.outlineEditHint': 'Faceți dublu clic pe textul nodului pentru a-l modifica direct în timp real.',
+  'canvas.mindMapSideToolbar.outlineIntro': 'Utilizați conturul pentru a edita structura hărții, trageți și fixați pentru a ajusta ordinea și lipiți mai multe linii pentru a le adăuga în loturi.',
+  'canvas.mindMapSideToolbar.outlineDragHint': 'Trageți și plasați pentru a ajusta ordinea; puneți-l deasupra/sub nodul pentru transpunerea fraților și puneți-l în mijloc pentru nodul copil',
+  'canvas.mindMapSideToolbar.outlinePasteHint': 'După selectarea nodului și lipirea mai multor linii de text, nodurile de același nivel pot fi adăugate în loturi',
   'canvas.mindMapPaste.inserted': '{count} noduri frați inserate',
   'canvas.mindMapPaste.truncated': 'Limită depășită, au fost introduse doar primele 50 de rânduri',
   'canvas.mindMapSideToolbar.realtimeSync': 'Sincronizare în timp real',
@@ -1462,54 +1266,40 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'șterge ramura',
   'canvas.mindMapSideToolbar.expandBranch': 'Extindeți ramura',
   'canvas.mindMapSideToolbar.collapseBranch': 'ramură apropiată',
-  'canvas.mindMapSideToolbar.aiGenerateDesc':
-    'Pe baza subiectului curent, extindeți în mod inteligent structura hărții mentale într-o singură propoziție.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc': 'Pe baza subiectului curent, extindeți în mod inteligent structura hărții mentale într-o singură propoziție.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'Deschideți diagrama suportului tubular',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'Ieșiți din diagrama suportului gol',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'Restabiliți imaginea completă',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'pictograma restaurare',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
-    'Restaurare va suprascrie imaginea curentă cu imaginea înainte de a intra în golire. Nodurile golite vor fi completate, iar textul pe care l-ați schimbat va fi acoperit. Continua?',
-  'canvas.mindMapSideToolbar.learningSheetIntro':
-    'Alegeți o metodă pentru a crea o diagramă de schele scobită, potrivită pentru exersarea și revizuirea în clasă.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'Restaurare va suprascrie imaginea curentă cu imaginea înainte de a intra în golire. Nodurile golite vor fi completate, iar textul pe care l-ați schimbat va fi acoperit. Continua?',
+  'canvas.mindMapSideToolbar.learningSheetIntro': 'Alegeți o metodă pentru a crea o diagramă de schele scobită, potrivită pentru exersarea și revizuirea în clasă.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'Lăsați totul necompletat',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
-    'Cu excepția temei centrale, toate celelalte noduri sunt scobite, iar răspunsurile de referință sunt afișate sub diagramă.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'Cu excepția temei centrale, toate celelalte noduri sunt scobite, iar răspunsurile de referință sunt afișate sub diagramă.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Scoateți toate nodurile',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'Lăsat aleatoriu gol',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
-    'Sistemul golește automat aproximativ 20% din noduri aleatoriu, iar răspunsul de referință este afișat sub diagramă.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
-    'Nodurile {count} au fost golite · Esc pentru a se închide',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'Sistemul golește automat aproximativ 20% din noduri aleatoriu, iar răspunsul de referință este afișat sub diagramă.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': 'Nodurile {count} au fost golite · Esc pentru a se închide',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Scobire personalizată',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
-    'Mouse-ul se transformă într-un ciocan, faceți clic pe nod pentru a-l scobi; faceți clic din nou pentru a restabili.',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'Mouse-ul se transformă într-un ciocan, faceți clic pe nod pentru a-l scobi; faceți clic din nou pentru a restabili.',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'Deschis · Noduri {count} găurite',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
-    'În modul golire · Vă rugăm să faceți clic pe nodul de pe pânză',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'În modul golire · Vă rugăm să faceți clic pe nodul de pe pânză',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'Mod knockout personalizat',
-  'canvas.mindMapSideToolbar.learningSheetPickHint':
-    'Faceți clic pe nodul pentru a goli, faceți clic din nou pentru a restabili · {count} a fost scobit · Esc pentru a ieși',
+  'canvas.mindMapSideToolbar.learningSheetPickHint': 'Faceți clic pe nodul pentru a goli, faceți clic din nou pentru a restabili · {count} a fost scobit · Esc pentru a ieși',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'Termina',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
-    'Nodul central și nodul de structură nu pot fi scobite',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'Nodul central și nodul de structură nu pot fi scobite',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Scobiți nodurile',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'Scobiți aleatoriu nodurile',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'Restaurați textul nodului',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'Ascunde răspunsurile de referință',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'Păstrați răspunsurile de referință',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
-    'Când este închis, răspunsul nu este afișat pe pânză în zona knockout',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'Când este închis, răspunsul nu este afișat pe pânză în zona knockout',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Răspunsuri de referință canvas',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'spectacol',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'ascunde',
-  'canvas.mindMapSideToolbar.learningSheetAnswersShortcut':
-    'Tasta de comandă rapidă: Ctrl + Shift + H',
+  'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'Tasta de comandă rapidă: Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'Deschideți MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle':
-    'Creați foi de studiu cu un singur clic pentru a face revizuirea mai eficientă',
-  'canvas.toolbar.learningSheetExportNudgeDesc':
-    'Exportați în PNG sau PDF, imprimați și partajați cu studenții pentru exersare.',
+  'canvas.toolbar.learningSheetExportNudgeTitle': 'Creați foi de studiu cu un singur clic pentru a face revizuirea mai eficientă',
+  'canvas.toolbar.learningSheetExportNudgeDesc': 'Exportați în PNG sau PDF, imprimați și partajați cu studenții pentru exersare.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'știa',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'Nu mai reaminti',
   'diagram.flow.newCause': 'noi motive',
@@ -1588,12 +1378,9 @@ export default {
   'editor.unsavedChanges': 'Există modificări nesalvate',
   'editor.savedSuccess': 'salvat',
   'editor.saveNeedsLogin': 'Vă rugăm să vă conectați și să salvați',
-  'editor.saveWaitForGeneration':
-    'Vă rugăm să așteptați până când generarea AI este finalizată înainte de a salva.',
-  'editor.saveBlockedSubgraphPreview':
-    'Vă rugăm să adoptați sau să renunțați la previzualizarea sub-imagine AI înainte de a salva.',
-  'editor.saveBlockedCollabActive':
-    'Salvați modificările prin sesiunea de colaborare în timpul colaborării live',
+  'editor.saveWaitForGeneration': 'Vă rugăm să așteptați până când generarea AI este finalizată înainte de a salva.',
+  'editor.saveBlockedSubgraphPreview': 'Vă rugăm să adoptați sau să renunțați la previzualizarea sub-imagine AI înainte de a salva.',
+  'editor.saveBlockedCollabActive': 'Salvați modificările prin sesiunea de colaborare în timpul colaborării live',
   'editor.saveBlockedCollabGuest': 'Doar gazda poate salva în timpul colaborării',
   'editor.saveNothingToSave': 'Nothing to save yet',
   'editor.saveFailed': 'Salvarea eșuată, vă rugăm să încercați din nou',
@@ -1603,8 +1390,7 @@ export default {
   'editor.redo': 'Reface',
   'editor.saveDiagram': 'Salvați diagrama',
   'editor.selectDiagramType': 'Selectați tipul de diagramă',
-  'editor.slotsFull':
-    'Spațiul este plin și nu este posibilă salvarea automată. Vă rugăm să ștergeți pictogramele existente pentru a elibera spațiu.',
+  'editor.slotsFull': 'Spațiul este plin și nu este posibilă salvarea automată. Vă rugăm să ștergeți pictogramele existente pentru a elibera spațiu.',
   'editor.undo': 'Anula',
   'editor.zoomIn': 'mări',
   'editor.zoomOut': 'micșorați',
@@ -1644,8 +1430,7 @@ export default {
   'landing.diagramGrid.tree_map.title': 'diagramă arborescentă',
   'landing.diagramGrid.voice_notes.desc': 'Înregistrarea hărții generate',
   'landing.diagramGrid.voice_notes.title': 'Note vocale',
-  'landing.template.freePlaceholder':
-    'Descrieți subiectul sau cerințele structurale, cum ar fi ramuri, pași, categorii... sau alegeți un șablon ilustrativ de mai jos',
+  'landing.template.freePlaceholder': 'Descrieți subiectul sau cerințele structurale, cum ar fi ramuri, pași, categorii... sau alegeți un șablon ilustrativ de mai jos',
   'landing.template.slot.criterion': 'Criterii de clasificare',
   'landing.template.slot.event': 'eveniment',
   'landing.template.slot.itemA': 'Lucrul A',
@@ -1658,20 +1443,17 @@ export default {
   'discovery.gallery.sectionTitle': 'Descoperiți icoane grozave',
   'discovery.gallery.item1.title': 'Modificări fizice vs. modificări chimice',
   'discovery.gallery.item2.title': 'Harta mentală de planificare a proiectelor',
-  'discovery.gallery.item3.title':
-    'Etape pentru rezolvarea ecuațiilor pătratice ale unei variabile',
+  'discovery.gallery.item3.title': 'Etape pentru rezolvarea ecuațiilor pătratice ale unei variabile',
   'discovery.gallery.item4.title': 'Relația dintre forță și câmp',
   'mindgraphLanding.cancel': 'Anula',
-  'mindgraphLanding.codeFormatInvalid':
-    'Formatul codului demonstrativ este incorect (ar trebui să fie xxx-xxx)',
+  'mindgraphLanding.codeFormatInvalid': 'Formatul codului demonstrativ este incorect (ar trebui să fie xxx-xxx)',
   'mindgraphLanding.codeIncomplete': 'Vă rugăm să introduceți codul demo complet',
   'mindgraphLanding.collaborate': 'Colaborare',
   'mindgraphLanding.dialogSchoolTitle': 'Colaborare la campus',
   'mindgraphLanding.dialogSharedTitle': 'Colaborați împreună',
   'mindgraphLanding.import': 'import',
   'mindgraphLanding.languageMenuTitle': 'Limbă (interfață sincronizată cu ieșirea AI)',
-  'mindgraphLanding.inputPlaceholder':
-    'Descrieți pictograma dvs. sau alegeți un anumit șablon de pictogramă de mai jos...',
+  'mindgraphLanding.inputPlaceholder': 'Descrieți pictograma dvs. sau alegeți un anumit șablon de pictogramă de mai jos...',
   'mindgraphLanding.join': 'alăturați-vă',
   'mindgraphLanding.joinFailed': 'Nu s-a putut alătura',
   'mindgraphLanding.joinPresentationFailed': 'Nu s-a putut alătura demonstrației',
@@ -1680,24 +1462,20 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'Nu se poate încărca sesiunea din campus',
   'mindgraphLanding.networkError': 'eroare de rețea',
   'mindgraphLanding.networkErrorJoin': 'Eroare de rețea, conectarea a eșuat',
-  'mindgraphLanding.orgSessionsEmpty':
-    'În prezent, nu există sesiuni de colaborare în campus la care să vă alăturați (colegii trebuie să aibă „colaborarea în campus” activată).',
+  'mindgraphLanding.orgSessionsEmpty': 'În prezent, nu există sesiuni de colaborare în campus la care să vă alăturați (colegii trebuie să aibă „colaborarea în campus” activată).',
   'mindgraphLanding.participantsOnline': '{n} persoane online',
   'mindgraphLanding.schoolCollab': 'Colaborare la campus',
-  'mindgraphLanding.sharedCodeHint':
-    'Introdu codul de invitație (xxx-xxx) pentru a te alătura sesiunii de colaborare a celeilalte părți.',
+  'mindgraphLanding.sharedCodeHint': 'Introdu codul de invitație (xxx-xxx) pentru a te alătura sesiunii de colaborare a celeilalte părți.',
   'mindgraphLanding.sharedCollab': 'Colaborați împreună',
   'mindgraphLanding.joinDiagramEdit': 'Adăugați un editor de pictograme',
-  'mindgraphLanding.welcome':
-    '{username}Bună ziua, sunt asistent de diagramă de gândire MindGraph AI',
+  'mindgraphLanding.welcome': '{username}Bună ziua, sunt asistent de diagramă de gândire MindGraph AI',
   'canvasPage.collabReconnecting': 'Reconectarea colaborării...',
   'canvasPage.collabConnectionFailed': 'Conexiunea de colaborare a fost deconectată.',
   'canvasPage.collabRetryConnection': 'Încearcă din nou',
   'canvasPage.collabParticipantsAria': 'Participanți colaborativi',
   'canvasPage.collabConnected': 'Conectat',
   'canvas.topBar.viewOnly': 'Numai vizualizare',
-  'canvas.share.readOnlyBar':
-    '{name} este în curs de editare și în prezent este doar pentru citire.',
+  'canvas.share.readOnlyBar': '{name} este în curs de editare și în prezent este doar pentru citire.',
   'canvasPage.collabParticipantsMore': 'Mai mult',
   'canvas.ribbon.file': 'document',
   'canvas.ribbon.nodes': 'nodul',
@@ -1752,8 +1530,7 @@ export default {
   'canvas.ribbon.tip.docGenerate': 'Încărcați un fișier sau inserați text pentru a genera o hartă',
   'canvas.ribbon.tip.webGenerate': 'Accesați cu crawlere paginile web și generați hărți',
   'canvas.ribbon.tip.voiceSummary': 'Generați harta după înregistrare',
-  'canvas.ribbon.tip.waterfall':
-    'Recomandați ramuri pentru nodul selectat - poate fi glisat pe pânză',
+  'canvas.ribbon.tip.waterfall': 'Recomandați ramuri pentru nodul selectat - poate fi glisat pe pânză',
   'canvas.ribbon.tip.oneSentence': 'Descrieți subiectul sau modificarea într-o singură propoziție',
   'canvas.ribbon.tip.aiSubgraph': 'Extindeți sub-ramura din nodul selectat',
   'canvas.ribbon.tip.addChild': 'Adăugați un subtopic sub nodul selectat',
@@ -1761,8 +1538,7 @@ export default {
   'canvas.ribbon.tip.deleteNode': 'Ștergeți nodul selectat și nodurile sale secundare',
   'canvas.ribbon.tip.import': 'Importați hărți mentale din fișiere',
   'canvas.ribbon.tip.export': 'Exportați ca imagine, document sau partajați',
-  'canvas.ribbon.tip.learningSheet':
-    'Selectați nodurile de pe hartă pentru a crea o fișă de studiu',
+  'canvas.ribbon.tip.learningSheet': 'Selectați nodurile de pe hartă pentru a crea o fișă de studiu',
   'canvas.ribbon.tip.presentation': 'Demonstrați această hartă pe ecran complet',
   'canvas.ribbon.tip.explain': 'Lăsați AI să interpreteze nodurile selectate',
   'canvas.ribbon.tip.classroom': 'Lăsați profesorul AI să vă ghideze prin această hartă',
@@ -1772,18 +1548,15 @@ export default {
   'canvas.ribbon.teachStudents': 'spune elevilor',
   'canvas.ribbon.teachStudentsTip': 'Cum predați această diagramă studenților?',
   'canvas.ribbon.shareToSeminar': 'Distribuie asociației de predare și cercetare',
-  'canvas.ribbon.shareToSeminarTip':
-    'Trimiteți harta salvată în prezent la un seminar în desfășurare',
+  'canvas.ribbon.shareToSeminarTip': 'Trimiteți harta salvată în prezent la un seminar în desfășurare',
   'canvas.ribbon.shareToSeminarEmpty': 'Nu există încă seminare de predare în desfășurare',
-  'canvas.ribbon.shareToSeminarHint':
-    'Începeți sau alăturați-vă unui seminar de predare pe MindMate mai întâi, apoi reveniți pentru a partaja această hartă.',
+  'canvas.ribbon.shareToSeminarHint': 'Începeți sau alăturați-vă unui seminar de predare pe MindMate mai întâi, apoi reveniți pentru a partaja această hartă.',
   'canvas.ribbon.shareToSeminarConfirm': 'împărtășește',
   'canvas.ribbon.shareToSeminarNote': 'PS (optional)',
   'canvas.ribbon.shareToSeminarDone': 'Trimis la „{title}”',
   'canvas.ribbon.shareToSeminarFailed': 'Partajarea a eșuat, vă rugăm să încercați din nou',
   'canvas.ribbon.shareToSeminarNeedSave': 'Salvați mai întâi această hartă',
-  'canvas.ribbon.shareToSeminarLogin':
-    'Trebuie să vă conectați pentru a distribui pe forumul de predare și cercetare',
+  'canvas.ribbon.shareToSeminarLogin': 'Trebuie să vă conectați pentru a distribui pe forumul de predare și cercetare',
   'canvas.ribbon.tip.bold': 'Faceți textul nodului selectat aldine',
   'canvas.ribbon.tip.italic': 'Setați textul nodului selectat la italic',
   'canvas.ribbon.tip.alignLeft': 'Textul nodului aliniat la stânga',
@@ -1809,8 +1582,7 @@ export default {
   'canvas.ribbon.historyRenamed': 'Instantaneul a fost redenumit',
   'canvas.ribbon.historyRenameFailed': 'Redenumirea nu a reușit, încercați din nou',
   'canvas.ribbon.historyDelete': 'Ștergeți instantaneul',
-  'canvas.ribbon.historyDeleteConfirm':
-    'Sigur doriți să ștergeți „{name}”? Această acțiune nu poate fi anulată.',
+  'canvas.ribbon.historyDeleteConfirm': 'Sigur doriți să ștergeți „{name}”? Această acțiune nu poate fi anulată.',
   'canvas.ribbon.historyEmpty': 'După salvare, versiunea istorică va fi afișată aici',
   'canvas.ribbon.historyRestoreUndo': 'Înainte de a restaura versiunea curentă',
   'canvas.ribbon.groupDanger': 'resetare',
@@ -1843,58 +1615,45 @@ export default {
   'canvas.ribbon.docGenerate': 'Generarea documentelor',
   'canvas.ribbon.webGenerate': 'Generarea de link-uri web',
   'canvas.ribbon.voiceSummary': 'Rezumatul inregistrarii',
-  'canvas.ribbon.sourceLocked':
-    'Harta actuală a folosit ca sursă {source}. Creați o hartă nouă înainte de a trece la o altă metodă de generare.',
+  'canvas.ribbon.sourceLocked': 'Harta actuală a folosit ca sursă {source}. Creați o hartă nouă înainte de a trece la o altă metodă de generare.',
   'canvas.ribbon.sourceKind.doc': 'document',
   'canvas.ribbon.sourceKind.web': 'Link web',
   'canvas.ribbon.sourceKind.voice': 'înregistrare',
   'canvas.ribbon.assocLine': 'linie asociată',
-  'canvas.ribbon.assocLineHint':
-    'Faceți clic pe alt nod pentru a vă conecta. Esc sau pânză goală de anulat.',
-  'canvas.ribbon.assocLineSameSide':
-    'Liniile de asociere pot conecta numai noduri de pe aceeași parte',
+  'canvas.ribbon.assocLineHint': 'Faceți clic pe alt nod pentru a vă conecta. Esc sau pânză goală de anulat.',
+  'canvas.ribbon.assocLineSameSide': 'Liniile de asociere pot conecta numai noduri de pe aceeași parte',
   'canvas.ribbon.assocLineDelete': 'Ștergeți liniile asociate',
   'canvas.ribbon.summary': 'rezumat',
   'canvas.ribbon.insertImage': 'imagine',
   'canvas.ribbon.insertIcon': 'pictograma',
   'canvas.ribbon.insertLink': 'Legătură',
   'canvas.ribbon.makeLearningSheet': 'Faceți o fișă de studiu',
-  'canvas.ribbon.makeLearningSheetHint':
-    'Creați foi de studiu cu un singur clic pentru a face revizuirea mai eficientă',
+  'canvas.ribbon.makeLearningSheetHint': 'Creați foi de studiu cu un singur clic pentru a face revizuirea mai eficientă',
   'canvas.dragPractice.toolbar': 'Exercițiu de glisare și plasare',
-  'canvas.dragPractice.toolbarTip':
-    'Finalizare prin glisare și plasare în clasă: golire independentă, tragerea de bucăți de cuvinte înapoi în imagine pentru inspecție',
+  'canvas.dragPractice.toolbarTip': 'Finalizare prin glisare și plasare în clasă: golire independentă, tragerea de bucăți de cuvinte înapoi în imagine pentru inspecție',
   'canvas.dragPractice.title': 'Exercițiu de glisare și plasare',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint':
-    'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint':
-    'Faceți clic pe nodul pentru a-l goli · {count} selectat · Faceți clic mai jos pentru a începe când ați terminat',
-  'canvas.dragPractice.pickThenStart':
-    'Vă rugăm să faceți clic pe nod pentru a-l seta ca spațiu gol, apoi faceți clic pe „Începeți practica” în partea dreaptă',
+  'canvas.dragPractice.pickHint': 'Faceți clic pe nodul pentru a-l goli · {count} selectat · Faceți clic mai jos pentru a începe când ați terminat',
+  'canvas.dragPractice.pickThenStart': 'Vă rugăm să faceți clic pe nod pentru a-l seta ca spațiu gol, apoi faceți clic pe „Începeți practica” în partea dreaptă',
   'canvas.dragPractice.start': 'Începeți să exersați',
   'canvas.dragPractice.restart': 'repornire',
   'canvas.dragPractice.restarted': 'Practica a fost reluată',
   'canvas.dragPractice.progress': 'Finalizat {done}/{total}',
   'canvas.dragPractice.allDone': 'Gata totul, grozav!',
-  'canvas.dragPractice.needBlanks':
-    'Vă rugăm să selectați mai întâi cel puțin un interval de antrenament',
+  'canvas.dragPractice.needBlanks': 'Vă rugăm să selectați mai întâi cel puțin un interval de antrenament',
   'canvas.dragPractice.fullBlankTitle': 'scobi totul',
-  'canvas.dragPractice.fullBlankDesc':
-    'Păstrați nodul central și setați restul să golească înainte de a începe.',
+  'canvas.dragPractice.fullBlankDesc': 'Păstrați nodul central și setați restul să golească înainte de a începe.',
   'canvas.dragPractice.randomTitle': 'scobire aleatorie',
-  'canvas.dragPractice.randomDesc':
-    'Începeți prin a selecta aleatoriu unele noduri ca posturi vacante.',
+  'canvas.dragPractice.randomDesc': 'Începeți prin a selecta aleatoriu unele noduri ca posturi vacante.',
   'canvas.dragPractice.customTitle': 'Click manual',
-  'canvas.dragPractice.customDesc':
-    'Faceți clic pe un spațiu gol de pe pânză pentru a începe exersarea',
+  'canvas.dragPractice.customDesc': 'Faceți clic pe un spațiu gol de pe pânză pentru a începe exersarea',
   'canvas.dragPractice.protectedNode': 'Nodurile centrale nu pot fi folosite ca spații de practică',
   'canvas.dragPractice.emptyNode': 'Nodurile goale nu pot fi folosite ca sloturi de antrenament',
   'canvas.ribbon.selectTwoNodes': 'Vă rugăm să selectați mai întâi două noduri',
   'canvas.ribbon.insertComingSoon': 'Capacitatea de inserare va fi disponibilă în curând',
-  'canvas.ribbon.summaryNeedSiblings':
-    'Vă rugăm să selectați noduri consecutive sub același nod părinte',
+  'canvas.ribbon.summaryNeedSiblings': 'Vă rugăm să selectați noduri consecutive sub același nod părinte',
   'canvas.ribbon.summaryDelete': 'Ștergeți rezumatul',
   'canvas.ribbon.linkName': 'nume',
   'canvas.ribbon.linkUrl': 'Adresa linkului',
@@ -1903,40 +1662,34 @@ export default {
   'canvas.ribbon.imageUrl': 'Adresa imaginii',
   'canvas.ribbon.imagePick': 'Selectați imaginea',
   'canvas.ribbon.imageInvalid': 'Introduceți o adresă de imagine validă sau selectați un fișier',
-  'canvas.ribbon.imageTooLarge':
-    'Imaginea este prea mare, vă rugăm să treceți la un fișier mai mic sau să utilizați adresa URL',
+  'canvas.ribbon.imageTooLarge': 'Imaginea este prea mare, vă rugăm să treceți la un fișier mai mic sau să utilizați adresa URL',
   'canvas.ribbon.imageConfirm': 'adauga poza',
   'canvas.ribbon.clearIcon': 'elimina pictograma',
   'canvas.ribbon.openLink': 'link deschis',
   'canvas.ribbon.enlargeImage': 'Click pentru a mari imaginea',
   'canvas.ribbon.aiHero.doc.ribbon': 'Rafinarea documentelor',
   'canvas.ribbon.aiHero.doc.title': 'Încărcați documente',
-  'canvas.ribbon.aiHero.doc.line1':
-    'Transformați documentele în hărți mentale pentru a rafina în mod inteligent punctele cheie',
+  'canvas.ribbon.aiHero.doc.line1': 'Transformați documentele în hărți mentale pentru a rafina în mod inteligent punctele cheie',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'Pagina web de citire a hărților',
   'canvas.ribbon.aiHero.web.title': 'Transliterarea link-urilor web',
-  'canvas.ribbon.aiHero.web.line1':
-    'Introduceți conexiunea de rețea și rafinați inteligent rezumatul',
+  'canvas.ribbon.aiHero.web.line1': 'Introduceți conexiunea de rețea și rafinați inteligent rezumatul',
   'canvas.ribbon.aiHero.web.line2': '',
   'canvas.ribbon.aiHero.voice.ribbon': 'Artefact întâlnire',
   'canvas.ribbon.aiHero.voice.title': 'Activați înregistrarea în timp real',
   'canvas.ribbon.aiHero.voice.line1': 'Vorbire în timp real către text',
-  'canvas.ribbon.aiHero.voice.line2':
-    'Traducere simultană și rezumat inteligent al punctelor cheie',
+  'canvas.ribbon.aiHero.voice.line2': 'Traducere simultană și rezumat inteligent al punctelor cheie',
   'canvas.ribbon.aiHero.chat.ribbon': 'Import de chat',
   'canvas.ribbon.aiHero.chat.title': 'Importați istoricul chatului',
   'canvas.ribbon.aiHero.chat.line1': 'Conectați cititorul folosind codul de asociere',
   'canvas.ribbon.aiHero.chat.line2': 'Importă conversații și generează hărți cu un singur clic',
   'canvas.ribbon.aiHero.classroom.ribbon': 'artefact de învățare',
   'canvas.ribbon.aiHero.classroom.title': 'Deschide Sala de curs Thinking',
-  'canvas.ribbon.aiHero.classroom.line1':
-    'Lăsați profesorul AI să vă vorbească în jurul acestei hărți mentale',
+  'canvas.ribbon.aiHero.classroom.line1': 'Lăsați profesorul AI să vă vorbească în jurul acestei hărți mentale',
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'Scobiți suportul',
   'canvas.ribbon.aiHero.learningSheet.title': 'Diagrama suportului scobit',
-  'canvas.ribbon.aiHero.learningSheet.line1':
-    'Alegeți goluri aleatorii sau personalizate, potrivite pentru exersarea și revizuirea în clasă',
+  'canvas.ribbon.aiHero.learningSheet.line1': 'Alegeți goluri aleatorii sau personalizate, potrivite pentru exersarea și revizuirea în clasă',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'brainstorming',
   'canvas.ribbon.aiHero.brainstorm.title': 'Brainstorming AI',
@@ -1944,13 +1697,11 @@ export default {
   'canvas.ribbon.aiHero.brainstorm.line2': 'Verifică-l și aplică-l pe hartă sau trage-l pe pânză.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'Schimbați dialogul',
   'canvas.ribbon.aiHero.oneSentence.title': 'Modificare conversațională',
-  'canvas.ribbon.aiHero.oneSentence.line1':
-    'Descrieți subiectul sau cererea de modificare într-o singură propoziție',
+  'canvas.ribbon.aiHero.oneSentence.line1': 'Descrieți subiectul sau cererea de modificare într-o singură propoziție',
   'canvas.ribbon.aiHero.oneSentence.line2': 'Generați și ajustați inteligent hărțile',
   'canvas.ribbon.aiHero.link.ribbon': 'introduce',
   'canvas.ribbon.aiHero.link.title': 'Adăugați link',
-  'canvas.ribbon.aiHero.link.line1':
-    'Numele afișat al nodului, adresa completă sunt ascunse în pictograma link',
+  'canvas.ribbon.aiHero.link.line1': 'Numele afișat al nodului, adresa completă sunt ascunse în pictograma link',
   'canvas.ribbon.aiHero.link.line2': '',
   'canvas.hero.image.ribbon': 'introduce',
   'canvas.hero.image.title': 'adauga poza',
@@ -1962,23 +1713,19 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'introduce',
   'canvas.hero.math.title': 'Introduceți formula',
-  'canvas.hero.math.line1':
-    'Utilizați tastatura cu formule pentru a introduce LaTeX, apoi scrieți nodul după confirmare.',
+  'canvas.hero.math.line1': 'Utilizați tastatura cu formule pentru a introduce LaTeX, apoi scrieți nodul după confirmare.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'cooperare',
   'canvas.hero.collab.title': 'Colaborare online',
-  'canvas.hero.collab.line1':
-    'Activați colaborarea în interiorul școlii sau codul de invitație pentru a invita colegii să modifice imagini împreună',
+  'canvas.hero.collab.line1': 'Activați colaborarea în interiorul școlii sau codul de invitație pentru a invita colegii să modifice imagini împreună',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'Exportă',
   'canvas.hero.worksheet.title': 'Exportați în DOC/PDF',
-  'canvas.hero.worksheet.line1':
-    'Setați antetul foii de studiu și opțiunile pentru hârtie, previzualizați și exportați',
+  'canvas.hero.worksheet.line1': 'Setați antetul foii de studiu și opțiunile pentru hârtie, previzualizați și exportați',
   'canvas.hero.worksheet.line2': '',
   'canvas.hero.slotFull.ribbon': 'Galerie',
   'canvas.hero.slotFull.title': 'Galeria este plină',
-  'canvas.hero.slotFull.line1':
-    'Vă rugăm să ștergeți o pictogramă existentă și să salvați pictograma actuală',
+  'canvas.hero.slotFull.line1': 'Vă rugăm să ștergeți o pictogramă existentă și să salvați pictograma actuală',
   'canvas.hero.slotFull.line2': '',
   'canvas.voiceCommandGuide.title': 'Ghid de comandă vocală',
   'canvas.voiceCommandGuide.collapse': 'Restrângeți Ghidul de comandă vocală',
@@ -1989,13 +1736,11 @@ export default {
   'canvas.voiceCommandGuide.example.update_center': '„Schimbați tema în învățământul profesional”',
   'canvas.voiceCommandGuide.example.delete_node': '„Ștergeți filiala din China”',
   'canvas.voiceCommandGuide.example.explain_node': '"Explică China"',
-  'canvas.voiceCommandGuide.example.start_inline_recommendations':
-    '„Fă o recomandare de asociere pentru acest nod”.',
+  'canvas.voiceCommandGuide.example.start_inline_recommendations': '„Fă o recomandare de asociere pentru acest nod”.',
   'canvas.gestureGuide.dragNode': 'nod mobil',
   'canvas.gestureGuide.dragNodeHint': 'Trage cu un deget',
   'canvas.gestureGuide.slashDeleteHint': 'Glisați de sus în jos cu un deget sau clic stânga',
-  'canvas.gestureGuide.slashSiblingHint':
-    'Glisați la stânga sau la dreapta cu un deget sau faceți clic stânga',
+  'canvas.gestureGuide.slashSiblingHint': 'Glisați la stânga sau la dreapta cu un deget sau faceți clic stânga',
   'canvas.gestureGuide.slashChild': 'Adăugați nod copil',
   'canvas.gestureGuide.slashChildHint': 'Glisați de jos în sus cu un deget sau clic stânga',
   'canvas.inlineRecPicker.prevPage': 'Pagina anterioară',
@@ -2004,8 +1749,7 @@ export default {
   'canvas.topBar.shareCommunity': 'Distribuiți comunității',
   'canvas.hero.communityExport.ribbon': 'împărtășește',
   'canvas.hero.communityExport.title': 'Distribuiți comunității',
-  'canvas.hero.communityExport.line1':
-    'Completați titlul și categoria, generați o miniatură și publicați-o',
+  'canvas.hero.communityExport.line1': 'Completați titlul și categoria, generați o miniatură și publicați-o',
   'canvas.hero.communityExport.line2': '',
   'canvas.hero.communityExport.editTitle': 'Editează postarea din comunitate',
 } as const

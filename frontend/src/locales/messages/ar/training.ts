@@ -9,11 +9,9 @@ export default {
   'training.searchOrg': 'بحث المدارس',
   'training.teacherTotal': '{n} المعلمين',
   'training.onlineNow': 'متصل حالياً {n}',
-  'training.confirmStart':
-    'في البداية، سيتم إخلاء المكان والتحقق من عدد المعلمين عبر الإنترنت. بعد أن يصبح الفصل الدراسي جاهزًا، انقر فوق الدورة التدريبية لجلب جميع المعلمين عبر الإنترنت إلى هذا الفصل. لا يجوز للمدرسة إجراء سوى جلسة تدريبية واحدة في كل مرة.',
+  'training.confirmStart': 'في البداية، سيتم إخلاء المكان والتحقق من عدد المعلمين عبر الإنترنت. بعد أن يصبح الفصل الدراسي جاهزًا، انقر فوق الدورة التدريبية لجلب جميع المعلمين عبر الإنترنت إلى هذا الفصل. لا يجوز للمدرسة إجراء سوى جلسة تدريبية واحدة في كل مرة.',
   'training.moduleReady': 'الفصل الدراسي جاهز، الرجاء الضغط على الدورة لبدء التدريس.',
-  'training.startFirst':
-    'الرجاء النقر فوق "ابدأ" أولاً ثم تحديد الدورة التدريبية بعد أن يصبح الفصل الدراسي جاهزًا.',
+  'training.startFirst': 'الرجاء النقر فوق "ابدأ" أولاً ثم تحديد الدورة التدريبية بعد أن يصبح الفصل الدراسي جاهزًا.',
   'training.start': 'يبدأ',
   'training.stop': 'قف',
   'training.free': 'حر',
@@ -98,37 +96,28 @@ export default {
   'training.builder.empty': 'لا يوجد دورة تدريبية حتى الآن، قم بإنشاء دورة جديدة أولاً.',
   'training.builder.info': 'معلومات الدورة',
   'training.builder.menuLabel': 'قائمة المستخدم',
-  'training.builder.menuLabelHint':
-    'بعد ملئها، سوف تظهر في قائمة الصورة الرمزية للمستخدم. انقر لبدء هذا الدرس. اتركه فارغًا حتى لا يتم عرضه.',
+  'training.builder.menuLabelHint': 'بعد ملئها، سوف تظهر في قائمة الصورة الرمزية للمستخدم. انقر لبدء هذا الدرس. اتركه فارغًا حتى لا يتم عرضه.',
   'training.builder.menuLabelPlaceholder': 'على سبيل المثال: مقدمة تحديث أكتوبر',
   'training.builder.menuLabelTooLong': 'يمكن أن يصل طول أسماء القائمة إلى 40 حرفًا.',
   'training.builder.menuLabelLimit': 'قائمة المستخدم ممتلئة، قم بحذف عنصر أولاً ثم قم بإضافته.',
   'training.october.menu': 'تحديث شهر أكتوبر',
   'training.october.ribbon': 'أكتوبر',
   'training.october.title': 'تحديث شهر أكتوبر',
-  'training.october.lead':
-    'التغييرات في اللوحة والحسابات ومساحات التعلم والتدريب المدرسي من أغسطس إلى الآن.',
+  'training.october.lead': 'التغييرات في اللوحة والحسابات ومساحات التعلم والتدريب المدرسي من أغسطس إلى الآن.',
   'training.october.canvas': 'القماش والخريطة الذهنية',
-  'training.october.canvasBody':
-    'قماش فريد|ثمانية أنواع من الخرائط الذهنية وخرائط المفاهيم تشترك في نفس مجموعة علامات التبويب. \nشكل العقدة | الزوايا الدائرية أو المستطيل أو القطع الناقص أو التسطير، ومطابقة الألوان تتبع سمة قوس قزح، ويغطي سمة اللون الصلب الصورة بأكملها. \nثنائي اللغة | يقوم Generate بكتابة اللغة الأساسية وإضافة سطر أصغر للغة الثانية. \nفقاعة مزدوجة | احتفظ بزوج واحد على الأقل من أوجه التشابه والاختلاف. \nمتابعة الإضافة | اضغط على Enter لإضافة المستوى التالي على طول العقدة المحددة حاليًا. \nالخطوط العريضة والإيماءات | يمكن أيضًا تشغيل المخططات الهرمية وأوصاف الإيماءات على هذه الأشكال.',
+  'training.october.canvasBody': 'قماش فريد|ثمانية أنواع من الخرائط الذهنية وخرائط المفاهيم تشترك في نفس مجموعة علامات التبويب. \nشكل العقدة | الزوايا الدائرية أو المستطيل أو القطع الناقص أو التسطير، ومطابقة الألوان تتبع سمة قوس قزح، ويغطي سمة اللون الصلب الصورة بأكملها. \nثنائي اللغة | يقوم Generate بكتابة اللغة الأساسية وإضافة سطر أصغر للغة الثانية. \nفقاعة مزدوجة | احتفظ بزوج واحد على الأقل من أوجه التشابه والاختلاف. \nمتابعة الإضافة | اضغط على Enter لإضافة المستوى التالي على طول العقدة المحددة حاليًا. \nالخطوط العريضة والإيماءات | يمكن أيضًا تشغيل المخططات الهرمية وأوصاف الإيماءات على هذه الأشكال.',
   'training.october.explain': 'الشرح والتفريغ',
-  'training.october.explainBody':
-    'اتبع الرسم البياني | دائرة، عمود، جانب متباين، سبب ونتيجة، أو زوج من الجسور. \nكيفية قول العقدة|قل ما إذا كانت عبارة عن ارتباط أو سمة أو فئة أو خطوة أو جسر. \nخروج المغلوب|انقر لترك الحقل فارغًا، انقر نقرًا مزدوجًا للتحرير.',
+  'training.october.explainBody': 'اتبع الرسم البياني | دائرة، عمود، جانب متباين، سبب ونتيجة، أو زوج من الجسور. \nكيفية قول العقدة|قل ما إذا كانت عبارة عن ارتباط أو سمة أو فئة أو خطوة أو جسر. \nخروج المغلوب|انقر لترك الحقل فارغًا، انقر نقرًا مزدوجًا للتحرير.',
   'training.october.account': 'حساب',
-  'training.october.accountBody':
-    'نافذة الإعداد | يتم تجميع الحساب والأمان واللغة والمكونات الإضافية معًا، وتصبح اللغة سارية المفعول على الفور. \nالصورة الرمزية | تقطع على شكل دائرة وتخزن في السحابة. \nابق مسجلا | لا داعي لتسجيل الدخول مرة أخرى إلى نفس المتصفح بينما لا يزال تسجيل الدخول الخاص بك صالحًا. \nيتم دفعه دون اتصال|لا يمكن لهذا الجهاز العودة عن طريق تحديث نفسه. \nاسم المدرسة | يظهر أسفل الاسم في الشريط الجانبي.',
+  'training.october.accountBody': 'نافذة الإعداد | يتم تجميع الحساب والأمان واللغة والمكونات الإضافية معًا، وتصبح اللغة سارية المفعول على الفور. \nالصورة الرمزية | تقطع على شكل دائرة وتخزن في السحابة. \nابق مسجلا | لا داعي لتسجيل الدخول مرة أخرى إلى نفس المتصفح بينما لا يزال تسجيل الدخول الخاص بك صالحًا. \nيتم دفعه دون اتصال|لا يمكن لهذا الجهاز العودة عن طريق تحديث نفسه. \nاسم المدرسة | يظهر أسفل الاسم في الشريط الجانبي.',
   'training.october.learning': 'مساحة التعلم',
-  'training.october.learningBody':
-    'صور الوظائف | مخزنة في السحابة. افتح البطاقة ويمكنك الاختيار والتحريك والتكبير/التصغير. \nكلمة المرور الأولية | يتم عرضه فقط إذا لم يقم الطالب بتغييره، ويتم تقديمه فقط لمعلم الفصل أو المسؤول المتميز. بعد إجراء التغييرات، احذف النص الواضح. \nتمديد الموعد النهائي|يمكن للمدرسين تمديد الموعد النهائي لطالب واحد فقط. \nاملأ الصورة | يمكن ملء البطاقات التي تحتوي على صور مفقودة بواحدة.',
+  'training.october.learningBody': 'صور الوظائف | مخزنة في السحابة. افتح البطاقة ويمكنك الاختيار والتحريك والتكبير/التصغير. \nكلمة المرور الأولية | يتم عرضه فقط إذا لم يقم الطالب بتغييره، ويتم تقديمه فقط لمعلم الفصل أو المسؤول المتميز. بعد إجراء التغييرات، احذف النص الواضح. \nتمديد الموعد النهائي|يمكن للمدرسين تمديد الموعد النهائي لطالب واحد فقط. \nاملأ الصورة | يمكن ملء البطاقات التي تحتوي على صور مفقودة بواحدة.',
   'training.october.course': 'التدريب على أساس المدرسة',
-  'training.october.courseBody':
-    'صفحة بصفحة | السرد والموسيقى والفيديو والقوائم أو النوافذ المنبثقة المقفلة والتمائم. \nانتقل إلى قائمة المستخدم | املأ اسم الدورة وانقر لبدء هذا الدرس. \nالسحب إلى نفس الصفحة|أثناء الفصل الدراسي، يمكن سحب المعلمين إلى الصفحة التي ينظرون إليها.',
+  'training.october.courseBody': 'صفحة بصفحة | السرد والموسيقى والفيديو والقوائم أو النوافذ المنبثقة المقفلة والتمائم. \nانتقل إلى قائمة المستخدم | املأ اسم الدورة وانقر لبدء هذا الدرس. \nالسحب إلى نفس الصفحة|أثناء الفصل الدراسي، يمكن سحب المعلمين إلى الصفحة التي ينظرون إليها.',
   'training.october.talk': 'MindMate ونادي الدراسة',
-  'training.october.talkBody':
-    'الندوة غير متواجدة حاليا | ابق على اتصال حتى ينتهي المضيف. \nتنظيم المحادثات | يمكنك تثبيت وإعادة تسمية وحذف ومعرفة من قرأ خطابك.\nحفظ في المعرض | يمكن حفظ الصور الموجودة في الندوة في المعرض ثم فتحها. \nتوقيع الرسالة الخاصة | الرسائل الخاصة من نادي الدراسة ستتضمن اسم الطرف الآخر.',
+  'training.october.talkBody': 'الندوة غير متواجدة حاليا | ابق على اتصال حتى ينتهي المضيف. \nتنظيم المحادثات | يمكنك تثبيت وإعادة تسمية وحذف ومعرفة من قرأ خطابك.\nحفظ في المعرض | يمكن حفظ الصور الموجودة في الندوة في المعرض ثم فتحها. \nتوقيع الرسالة الخاصة | الرسائل الخاصة من نادي الدراسة ستتضمن اسم الطرف الآخر.',
   'training.october.school': 'النسخة المدرسية',
-  'training.october.schoolBody':
-    'كل نسخة | تتضمن الإصدارات التجريبية والأساسية والمعيارية والمهنية جميعها التعاون عبر الإنترنت والعروض التوضيحية والمكونات الإضافية للمتصفح وواجهات برمجة التطبيقات. \nالاختلافات في الإصدار|عدد المقاعد وعدد الصور التي يمكن حفظها.',
+  'training.october.schoolBody': 'كل نسخة | تتضمن الإصدارات التجريبية والأساسية والمعيارية والمهنية جميعها التعاون عبر الإنترنت والعروض التوضيحية والمكونات الإضافية للمتصفح وواجهات برمجة التطبيقات. \nالاختلافات في الإصدار|عدد المقاعد وعدد الصور التي يمكن حفظها.',
   'training.builder.groupInteract': 'تفاعلية',
   'training.builder.interactDrag': 'سحب وإسقاط التكوين',
   'training.builder.interactDragHint': 'Mark blanks, then drag the words in from the right',
@@ -223,12 +212,9 @@ export default {
   'training.builder.propsImageHint': 'Double-click the picture to crop it',
   'training.builder.animNode': 'Node',
   'training.builder.animDiagram': 'Whole diagram',
-  'training.builder.animDiagramHint':
-    'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
-  'training.builder.animDiagramTreeHint':
-    'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
-  'training.builder.animDiagramFitHint':
-    'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
+  'training.builder.animDiagramHint': 'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
+  'training.builder.animDiagramTreeHint': 'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
+  'training.builder.animDiagramFitHint': 'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
   'training.builder.animPickNode': 'Click a node in the diagram to give it an animation.',
   'training.builder.animAdd': 'Add to animation',
   'training.builder.animChrome': 'Button',
@@ -301,8 +287,7 @@ export default {
   'training.builder.subtitleSample': 'Subtitles appear here',
   'training.builder.voiceSync': 'Voiceover sync',
   'training.builder.voiceSyncShort': 'Sync',
-  'training.builder.voiceSyncHint':
-    'Set up the animations first, then match them in that order to the voiceover',
+  'training.builder.voiceSyncHint': 'Set up the animations first, then match them in that order to the voiceover',
   'training.builder.voiceSyncPlay': 'Play',
   'training.builder.voiceSyncNoLine': 'Write the slide voiceover on the media tab first',
   'training.builder.voiceSyncNoAnim': 'Add entrances in the animation pane first',
@@ -321,15 +306,11 @@ export default {
   'training.builder.diagramNone': 'No diagram',
   'training.builder.pullUsers': 'اسحب جميع المعلمين إلى هذه الصفحة',
   'training.builder.mandatory': 'Required',
-  'training.builder.mandatoryHint':
-    'يجب على المستخدمين غير المكتملين إكمال هذا الدرس أولاً. وبعد الانتهاء سيتم تسجيله في الحساب، ولن يظهر مرة أخرى إذا قمت بالدخول مرة أخرى. يتم تسجيل كل درس على حدة.',
-  'training.builder.mandatoryConfirm':
-    'يسري مفعوله فورًا بعد الحفظ. سيتم اجتيازه جميع المستخدمين الذين قاموا بتسجيل الدخول والذين لم يكملوا هذا الدرس ولن يظهروا مرة أخرى بعد الانتهاء.',
+  'training.builder.mandatoryHint': 'يجب على المستخدمين غير المكتملين إكمال هذا الدرس أولاً. وبعد الانتهاء سيتم تسجيله في الحساب، ولن يظهر مرة أخرى إذا قمت بالدخول مرة أخرى. يتم تسجيل كل درس على حدة.',
+  'training.builder.mandatoryConfirm': 'يسري مفعوله فورًا بعد الحفظ. سيتم اجتيازه جميع المستخدمين الذين قاموا بتسجيل الدخول والذين لم يكملوا هذا الدرس ولن يظهروا مرة أخرى بعد الانتهاء.',
   'training.builder.alwaysPlay': 'Demo',
-  'training.builder.alwaysPlayHint':
-    'في كل مرة أدخل فيها، أراجعها مرة أخرى، ولا أتوقف عندما أنتهي. قم بتحديث الصفحة وحاول مرة أخرى.',
-  'training.builder.alwaysPlayConfirm':
-    'يسري مفعوله فورًا بعد الحفظ. سيأخذ جميع المستخدمين الذين قاموا بتسجيل الدخول هذا الدرس مرة أخرى في كل مرة يقومون فيها بتسجيل الدخول، ولن يتوقف بعد الانتهاء. وبعد إيقاف تشغيله، لن يظهر الأشخاص الذين أكملوه بعد الآن.',
+  'training.builder.alwaysPlayHint': 'في كل مرة أدخل فيها، أراجعها مرة أخرى، ولا أتوقف عندما أنتهي. قم بتحديث الصفحة وحاول مرة أخرى.',
+  'training.builder.alwaysPlayConfirm': 'يسري مفعوله فورًا بعد الحفظ. سيأخذ جميع المستخدمين الذين قاموا بتسجيل الدخول هذا الدرس مرة أخرى في كل مرة يقومون فيها بتسجيل الدخول، ولن يتوقف بعد الانتهاء. وبعد إيقاف تشغيله، لن يظهر الأشخاص الذين أكملوه بعد الآن.',
   'training.builder.vodLibrary': 'Online video library',
   'training.builder.vodFolder': 'المجلد',
   'training.builder.vodVideo': 'فيديو',
@@ -344,19 +325,15 @@ export default {
   'training.builder.mascot': 'جالب الحظ',
   'training.builder.mascotRemove': 'إزالة التميمة',
   'training.builder.mascotAi': 'AI mascot',
-  'training.builder.mascotAiHint':
-    'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
+  'training.builder.mascotAiHint': 'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
   'training.builder.mascotAiScript': 'Action script',
-  'training.builder.mascotAiPlaceholder':
-    'For example: hold a coffee, turn slowly, then nod, pleased with itself',
+  'training.builder.mascotAiPlaceholder': 'For example: hold a coffee, turn slowly, then nod, pleased with itself',
   'training.builder.mascotAiGenerate': 'Shoot',
   'training.builder.mascotAiAgain': 'Shoot again',
-  'training.builder.mascotAiWorking':
-    'On the green screen now. It will hop onto this slide when the take is ready.',
+  'training.builder.mascotAiWorking': 'On the green screen now. It will hop onto this slide when the take is ready.',
   'training.builder.mascotAiFailed': 'That take did not come out',
   'training.builder.mascotAiNeedSave': 'Save the course before this one goes on stage',
-  'training.builder.mascotAiMove':
-    'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
+  'training.builder.mascotAiMove': 'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
   'training.builder.mascotAiBlack': 'Black cat',
   'training.builder.mascotAiBlackLine': 'Unhurried engineer',
   'training.builder.mascotAiWhite': 'White cat',
@@ -444,8 +421,7 @@ export default {
   'training.builder.distributeVertical': 'Distribute vertically',
   'training.builder.find': 'Find',
   'training.builder.findReplace': 'Find and replace',
-  'training.builder.findReplaceHint':
-    'Searches text boxes, tables, notes and glasses lines on every slide',
+  'training.builder.findReplaceHint': 'Searches text boxes, tables, notes and glasses lines on every slide',
   'training.builder.findLabel': 'Find',
   'training.builder.replaceLabel': 'Replace with',
   'training.builder.findMatchCase': 'Match case',
@@ -465,27 +441,21 @@ export default {
   'training.builder.exportPdf': 'PDF handout',
   'training.builder.exportPptx': 'PowerPoint deck',
   'training.builder.exportScorm': 'SCORM 1.2 package',
-  'training.builder.exportScormNote':
-    'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
+  'training.builder.exportScormNote': 'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
   'training.courseDraftBadge': 'Not published',
-  'training.courseNotPublished':
-    'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
+  'training.courseNotPublished': 'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
   'training.builder.publish': 'Publish',
   'training.builder.publishing': 'Publishing…',
   'training.builder.published': 'Published',
-  'training.builder.publishDraftHint':
-    'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
-  'training.builder.publishChangesHint':
-    'You have unpublished changes. Classes still play the last published version until you publish again.',
+  'training.builder.publishDraftHint': 'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
+  'training.builder.publishChangesHint': 'You have unpublished changes. Classes still play the last published version until you publish again.',
   'training.builder.publishedHint': 'Classes play this version.',
   'training.builder.publishDone': 'Published. Classes now play this version.',
   'training.builder.publishFailed': 'Publish failed. Please try again.',
   'training.builder.slideshowEnd': 'End of slide show, click to exit.',
-  'training.builder.saveConflict':
-    'This course was changed in another window. Reload the page to keep editing.',
+  'training.builder.saveConflict': 'This course was changed in another window. Reload the page to keep editing.',
   'training.builder.scormNeedsPublish': 'Publish the course before exporting a SCORM package.',
-  'training.builder.exportScormPublishedNote':
-    'The package uses the published version. Unpublished changes are not included.',
+  'training.builder.exportScormPublishedNote': 'The package uses the published version. Unpublished changes are not included.',
   'training.builder.exportIncludeHidden': 'Include hidden slides',
   'training.builder.exportIncludeNotes': 'Include speaker notes',
   'training.builder.exportPptxNote': 'Each slide is a picture; edit text in MindGraph',
@@ -558,10 +528,8 @@ export default {
   'training.builder.slotCaption': 'Click to add caption',
   'training.builder.topicSingle': 'سمة',
   'training.builder.topicRemove': 'يمسح',
-  'training.builder.topicDualHint':
-    'يتطلب المخطط الفقاعي المزدوج كائنين. يمكن للمعلمين النقر عليه أثناء الفصل وسيتم إنشاؤه على الفور.',
-  'training.builder.topicSingleHint':
-    'اختر موضوعًا واحدًا لكل بديل. يمكن للمعلمين النقر عليه أثناء الفصل وسيتم إنشاؤه على الفور.',
+  'training.builder.topicDualHint': 'يتطلب المخطط الفقاعي المزدوج كائنين. يمكن للمعلمين النقر عليه أثناء الفصل وسيتم إنشاؤه على الفور.',
+  'training.builder.topicSingleHint': 'اختر موضوعًا واحدًا لكل بديل. يمكن للمعلمين النقر عليه أثناء الفصل وسيتم إنشاؤه على الفور.',
   'training.builder.topicLabel': 'سمة',
   'training.builder.topicEmpty': 'لا توجد مواضيع متاحة حتى الآن',
   'training.course.actions': 'عمليات الدورة',
@@ -580,8 +548,7 @@ export default {
   'training.resume': 'يكمل',
   'training.end': 'ينهي',
   'training.takeover': 'تولي',
-  'training.takeoverHint':
-    'المدرسة لديها بالفعل تدريب مستمر (المنسق: {name}). يمكن للمدرسة أن تفتح جلسة واحدة فقط في كل مرة لأنه سيتم تعيين جميع المعلمين عبر الإنترنت. يمكنك النقر فوق "الاستحواذ" أو الانتظار حتى تنتهي اللعبة قبل البدء من جديد.',
+  'training.takeoverHint': 'المدرسة لديها بالفعل تدريب مستمر (المنسق: {name}). يمكن للمدرسة أن تفتح جلسة واحدة فقط في كل مرة لأنه سيتم تعيين جميع المعلمين عبر الإنترنت. يمكنك النقر فوق "الاستحواذ" أو الانتظار حتى تنتهي اللعبة قبل البدء من جديد.',
   'training.hostedElsewhere': 'أنت تستضيف بالفعل جلسة في مدرسة أخرى، يرجى إنهائها أولاً.',
   'training.addOption': 'اضف إليه',
   'training.bannerLive': 'المدرب يقود — {type}',
@@ -599,10 +566,8 @@ export default {
   'training.prevStep': 'الخطوة السابقة',
   'training.nextStep': 'الخطوة التالية',
   'training.remoteLive': 'بث مباشر',
-  'training.remoteCardHint':
-    'جهاز التحكم عن بعد بالشاشة الأفقية: التحكم، المعلم عبر الإنترنت، ملاحظات المحاضرات.',
-  'training.remoteWaiting':
-    'يرجى بدء الدورة التدريبية على جهاز الكمبيوتر الخاص بك أولاً، وسيصبح هذا على الفور جهاز تحكم عن بعد.',
+  'training.remoteCardHint': 'جهاز التحكم عن بعد بالشاشة الأفقية: التحكم، المعلم عبر الإنترنت، ملاحظات المحاضرات.',
+  'training.remoteWaiting': 'يرجى بدء الدورة التدريبية على جهاز الكمبيوتر الخاص بك أولاً، وسيصبح هذا على الفور جهاز تحكم عن بعد.',
   'training.remoteForeign': '{name} يستضيف هذا التدريب.',
   'training.remoteRotate': 'يرجى تحويل هاتفك إلى الجانب لاستخدام جهاز التحكم عن بعد.',
   'training.remoteNotesEmpty': 'لا توجد ملاحظات محاضرة في هذه الصفحة.',

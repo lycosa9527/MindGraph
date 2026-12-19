@@ -17,8 +17,7 @@ export default {
   'canvas.export.librarySaved': 'Saved to My outcomes',
   'canvas.export.pdfError': 'PDF-ის ექსპორტი ვერ მოხერხდა, გთხოვთ სცადოთ ხელახლა',
   'canvas.export.pdfSuccess': 'PDF ექსპორტი წარმატებით დასრულდა',
-  'canvas.export.clipboardFallback':
-    'გაცვლის ბუფერში ჩაწერა ვერ მოხერხდა, სანაცვლოდ ჩამოიტვირთა PNG',
+  'canvas.export.clipboardFallback': 'გაცვლის ბუფერში ჩაწერა ვერ მოხერხდა, სანაცვლოდ ჩამოიტვირთა PNG',
   'canvas.export.pngError': 'PNG ექსპორტი ვერ მოხერხდა, გთხოვთ სცადოთ ხელახლა',
   'canvas.export.pngSuccess': 'PNG სურათი წარმატებით იქნა ექსპორტირებული',
   'canvas.export.svgError': 'SVG ექსპორტი ვერ მოხერხდა, გთხოვთ, სცადოთ ხელახლა',
@@ -34,10 +33,8 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'ჰორიზონტალური',
   'canvas.exportOptions.layoutPortrait': 'პორტრეტი',
   'canvas.worksheetText.cancel': 'გაუქმება',
-  'canvas.worksheetText.defaultInstruction':
-    'დაამატეთ შესაბამისი შინაარსი ცარიელ სივრცეში დიაგრამის საერთო სტრუქტურის გასაუმჯობესებლად.',
-  'canvas.worksheetText.dragDiagramHint':
-    'გადაიტანეთ პოზიციის დასარეგულირებლად · გადაიტანეთ კუთხეები გასადიდებლად',
+  'canvas.worksheetText.defaultInstruction': 'დაამატეთ შესაბამისი შინაარსი ცარიელ სივრცეში დიაგრამის საერთო სტრუქტურის გასაუმჯობესებლად.',
+  'canvas.worksheetText.dragDiagramHint': 'გადაიტანეთ პოზიციის დასარეგულირებლად · გადაიტანეთ კუთხეები გასადიდებლად',
   'canvas.worksheetText.alignGroup': 'Align diagram',
   'canvas.worksheetText.alignLeft': 'Align left',
   'canvas.worksheetText.alignRight': 'Align right',
@@ -45,10 +42,8 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Show a QR code at the bottom right of the sheet',
   'canvas.worksheetText.sheetQrFailed': 'Could not create the QR code. Please try again.',
   'canvas.worksheetText.classPersonal': 'Class set',
-  'canvas.worksheetText.classPersonalHint':
-    'Export one page per student, each with a numbered QR code',
-  'canvas.worksheetText.classPersonalFailed':
-    'Could not create the class sheets. Please try again.',
+  'canvas.worksheetText.classPersonalHint': 'Export one page per student, each with a numbered QR code',
+  'canvas.worksheetText.classPersonalFailed': 'Could not create the class sheets. Please try again.',
   'canvas.worksheetText.classPersonalEmpty': 'This class has no students',
   'canvas.worksheetText.classPersonalNone': 'There is no class to export',
   'canvas.worksheetText.centerDiagram': 'Center',
@@ -62,21 +57,17 @@ export default {
   'canvas.worksheetText.hide': 'დამალვა',
   'canvas.worksheetText.instructionLabel': 'აღწერილობის ტექსტი',
   'canvas.worksheetText.instructionPrefix': 'მოითხოვს:',
-  'canvas.worksheetText.modalHint':
-    'PDF-ის ექსპორტი მოსახერხებელია დასაბეჭდად; დოკუმენტის ექსპორტის დროს შესაძლებელია ველების რედაქტირება, როგორიცაა სახელი და ხატულა რჩება სურათად.',
-  'canvas.worksheetText.headerCaptureFailed':
-    'სასწავლო ფურცლის სათაურის გენერირება ვერ მოხერხდა და PDF სათაურის გარეშე ექსპორტირებულია.',
+  'canvas.worksheetText.modalHint': 'PDF-ის ექსპორტი მოსახერხებელია დასაბეჭდად; დოკუმენტის ექსპორტის დროს შესაძლებელია ველების რედაქტირება, როგორიცაა სახელი და ხატულა რჩება სურათად.',
+  'canvas.worksheetText.headerCaptureFailed': 'სასწავლო ფურცლის სათაურის გენერირება ვერ მოხერხდა და PDF სათაურის გარეშე ექსპორტირებულია.',
   'canvas.worksheetText.modalTitle': 'Export as DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'ერთი რეჟიმის შესწავლა',
   'canvas.worksheetText.learningSheetModeOn': 'ჩართეთ',
   'canvas.worksheetText.learningSheetModeOff': 'დახურვა',
   'canvas.worksheetText.learningSheetPanelTitle': 'ერთი სათაურის შესწავლა',
-  'canvas.worksheetText.learningSheetPanelHint':
-    'შემდეგი პარამეტრები ხელმისაწვდომია მხოლოდ სასწავლო ფურცლის რეჟიმში და გამოჩნდება ხატულაზე.',
+  'canvas.worksheetText.learningSheetPanelHint': 'შემდეგი პარამეტრები ხელმისაწვდომია მხოლოდ სასწავლო ფურცლის რეჟიმში და გამოჩნდება ხატულაზე.',
   'canvas.worksheetText.exportSettings': 'ექსპორტის პარამეტრები',
   'canvas.worksheetText.previewDiagram': 'ილუსტრაცია',
-  'canvas.worksheetText.previewEmpty':
-    'ველის ჩართვის შემდეგ შეგიძლიათ წინასწარ დაათვალიეროთ სასწავლო ფურცლის სათაური.',
+  'canvas.worksheetText.previewEmpty': 'ველის ჩართვის შემდეგ შეგიძლიათ წინასწარ დაათვალიეროთ სასწავლო ფურცლის სათაური.',
   'canvas.worksheetText.previewFailed': 'გრაფიკული გადახედვის გენერირება შეუძლებელია.',
   'canvas.worksheetText.previewLabel': 'გადახედვა',
   'canvas.worksheetText.previewLoading': 'ხატულა იწერება…',
@@ -108,26 +99,17 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Stacked',
   'canvas.worksheetText.compareSourceCurrent': 'Current canvas',
   'canvas.worksheetText.compareSnapshotOption': 'Version {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint':
-    'You can pick the current canvas; model results and history versions appear when available.',
-  'canvas.worksheetText.compareCaptureFailed':
-    'Could not build the compare worksheet. Please try again.',
+  'canvas.worksheetText.compareSourcesHint': 'You can pick the current canvas; model results and history versions appear when available.',
+  'canvas.worksheetText.compareCaptureFailed': 'Could not build the compare worksheet. Please try again.',
   'canvas.worksheetText.compareNeedTwo': 'Choose a source for both the left and right diagrams.',
-  'canvas.import.invalidFile':
-    'გრაფის ფაილი არასწორია, გთხოვთ, აირჩიოთ MindGraph-ის მიერ ექსპორტირებული MG ფაილი ან CmapTools-ის CMAP ფაილი, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
+  'canvas.import.invalidFile': 'გრაფის ფაილი არასწორია, გთხოვთ, აირჩიოთ MindGraph-ის მიერ ექსპორტირებული MG ფაილი ან CmapTools-ის CMAP ფაილი, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.parseError': 'სურათის ფაილის გარჩევა შეუძლებელია, გთხოვთ, სცადოთ ხელახლა',
-  'canvas.import.cmapHeuristicSemantics':
-    'ეს CmapTools ფაილი იყენებს ტექსტის თანმიმდევრობის რეგრესიას კავშირის ურთიერთობის დასადგენად. გთხოვთ, გადაამოწმოთ იგი ტილოზე თავდაპირველ სურათზე.',
-  'canvas.import.cmapConnectionFallback':
-    'სემანტიკური ურთიერთობები აღდგენილია IHMC გრაფიკის კავშირების საფუძველზე, ვიდრე წინადადების ობიექტები.',
-  'canvas.import.cmapEmptyLayout':
-    'კვანძის კოორდინატები არ არის აღდგენილი და განლაგება ავტომატურად შეიქმნა ხელახლა.',
-  'canvas.import.cmapLayoutLabelCollision':
-    'დუბლიკატი კონცეფციის თეგები იზიარებენ განლაგების წამყვანებს და ზოგიერთი იმპორტის პოზიცია შეიძლება იყოს არაზუსტი.',
-  'canvas.import.cmapLayoutFailed':
-    'განლაგების ანალიზის დროს მოხდა გამონაკლისი და ამის ნაცვლად კოორდინატები ავტომატურად გენერირდება.',
-  'canvas.reset.confirmBody':
-    'დარწმუნებული ხართ, რომ გსურთ გადატვირთვა? მიმდინარე წარმოდგენა, კვანძების პალიტრა და ყველაფერი დაიკარგება და ვერ აღდგება.',
+  'canvas.import.cmapHeuristicSemantics': 'ეს CmapTools ფაილი იყენებს ტექსტის თანმიმდევრობის რეგრესიას კავშირის ურთიერთობის დასადგენად. გთხოვთ, გადაამოწმოთ იგი ტილოზე თავდაპირველ სურათზე.',
+  'canvas.import.cmapConnectionFallback': 'სემანტიკური ურთიერთობები აღდგენილია IHMC გრაფიკის კავშირების საფუძველზე, ვიდრე წინადადების ობიექტები.',
+  'canvas.import.cmapEmptyLayout': 'კვანძის კოორდინატები არ არის აღდგენილი და განლაგება ავტომატურად შეიქმნა ხელახლა.',
+  'canvas.import.cmapLayoutLabelCollision': 'დუბლიკატი კონცეფციის თეგები იზიარებენ განლაგების წამყვანებს და ზოგიერთი იმპორტის პოზიცია შეიძლება იყოს არაზუსტი.',
+  'canvas.import.cmapLayoutFailed': 'განლაგების ანალიზის დროს მოხდა გამონაკლისი და ამის ნაცვლად კოორდინატები ავტომატურად გენერირდება.',
+  'canvas.reset.confirmBody': 'დარწმუნებული ხართ, რომ გსურთ გადატვირთვა? მიმდინარე წარმოდგენა, კვანძების პალიტრა და ყველაფერი დაიკარგება და ვერ აღდგება.',
   'canvas.reset.confirmButton': 'გადატვირთვა',
   'canvas.reset.confirmTitle': 'გადატვირთეთ ნაგულისხმევ შაბლონზე',
   'canvas.reset.warnSelectType': 'გადაყენება შეუძლებელია: გთხოვთ, ჯერ აირჩიოთ ხატის ტიპი',
@@ -137,19 +119,15 @@ export default {
   'canvas.shortcutGuide.addChild': 'ბავშვის კვანძის დამატება',
   'canvas.shortcutGuide.addChildDesc': 'სწრაფად დაამატეთ ბავშვის კვანძები ამჟამად არჩეულ კვანძს.',
   'canvas.shortcutGuide.addSibling': 'დაამატეთ ძმა კვანძი',
-  'canvas.shortcutGuide.addSiblingDesc':
-    'სწრაფად ჩადეთ და-ძმის კვანძები ამჟამად არჩეული კვანძისთვის.',
+  'canvas.shortcutGuide.addSiblingDesc': 'სწრაფად ჩადეთ და-ძმის კვანძები ამჟამად არჩეული კვანძისთვის.',
   'canvas.shortcutGuide.editText': 'ტექსტის რედაქტირება',
-  'canvas.shortcutGuide.editTextDesc':
-    'პირდაპირ გამოიძახეთ შეყვანის ველი ტექსტის შესაცვლელად, დააჭირეთ Enter ან დაკარგეთ ფოკუსი ავტომატურად შესანახად და მყისიერად გამოთვალეთ ახალი ზომა.',
+  'canvas.shortcutGuide.editTextDesc': 'პირდაპირ გამოიძახეთ შეყვანის ველი ტექსტის შესაცვლელად, დააჭირეთ Enter ან დაკარგეთ ფოკუსი ავტომატურად შესანახად და მყისიერად გამოთვალეთ ახალი ზომა.',
   'canvas.shortcutGuide.doubleClick': 'ორჯერ დააწკაპუნეთ ტექსტის შესაცვლელად',
   'canvas.shortcutGuide.deleteNode': 'კვანძის წაშლა',
-  'canvas.shortcutGuide.deleteNodeDesc':
-    'სწრაფად ამოიღეთ არჩეული კვანძი და მისი ქვეტოტები (ძირეული კვანძი დაცულია შემთხვევითი წაშლისაგან).',
+  'canvas.shortcutGuide.deleteNodeDesc': 'სწრაფად ამოიღეთ არჩეული კვანძი და მისი ქვეტოტები (ძირეული კვანძი დაცულია შემთხვევითი წაშლისაგან).',
   'canvas.shortcutGuide.arrowNav': 'ისრის ღილაკის ნავიგაცია',
   'canvas.shortcutGuide.selectNav': 'აირჩიეთ ნავიგაცია',
-  'canvas.shortcutGuide.arrowNavDesc':
-    'ინდუსტრიის წამყვანი ევკლიდური გეომეტრიის გაანგარიშების ძრავა. ბეჭდვის რეჟიმის მიუხედავად, ისრიანი ღილაკები ავტომატურად გადახტება და აირჩევს უახლოეს საუკეთესო კვანძს ტილოზე არსებული კვანძის რეალური ფიზიკური ორგანზომილებიანი კოორდინატების საფუძველზე, რაც ქმნის უწყვეტი შატლის განცდას, როგორც დესკტოპზე მშობლიური პროგრამული უზრუნველყოფის მუშაობას.',
+  'canvas.shortcutGuide.arrowNavDesc': 'ინდუსტრიის წამყვანი ევკლიდური გეომეტრიის გაანგარიშების ძრავა. ბეჭდვის რეჟიმის მიუხედავად, ისრიანი ღილაკები ავტომატურად გადახტება და აირჩევს უახლოეს საუკეთესო კვანძს ტილოზე არსებული კვანძის რეალური ფიზიკური ორგანზომილებიანი კოორდინატების საფუძველზე, რაც ქმნის უწყვეტი შატლის განცდას, როგორც დესკტოპზე მშობლიური პროგრამული უზრუნველყოფის მუშაობას.',
   'canvas.shortcutGuide.cancel': 'მოხსენით მონიშვნა/რედაქტირება',
   'canvas.shortcutGuide.cancelDesc': 'მოხსენით მონიშვნა ან შეცვალეთ ერთი დაწკაპუნებით.',
   'canvas.shortcutGuide.undo': 'ცვლილებების გაუქმება',
@@ -207,23 +185,62 @@ export default {
   'canvas.toolbar.addSiblingNode': 'თანატოლების კვანძი',
   'canvas.toolbar.cannotAddSibling': 'და-ძმის კვანძის დამატება შეუძლებელია',
   'canvas.toolbar.export': 'ექსპორტი',
+  'canvas.share.button': 'Share',
+  'canvas.share.ribbon': 'Collaborate',
+  'canvas.share.linkPermission': 'Link permission',
+  'canvas.share.copyLink': 'Copy link',
+  'canvas.share.copied': 'Link copied',
+  'canvas.share.copyFailed': 'Could not copy the link',
+  'canvas.share.qr': 'QR code',
+  'canvas.share.email': 'Email',
+  'canvas.share.emailTo': 'Recipient email',
+  'canvas.share.emailPlaceholder': 'Enter their email',
+  'canvas.share.emailSend': 'Send email',
+  'canvas.share.emailSent': 'Email sent',
+  'canvas.share.emailFailed': 'Could not send the email',
+  'canvas.share.emailInvalid': 'Enter a valid email',
+  'canvas.share.emailNotConfigured': 'Email is not configured',
+  'canvas.share.emailSelf': 'You cannot email the share link to yourself',
+  'canvas.share.emailRateLimited': 'Too many emails. Try again shortly',
+  'canvas.share.owner': 'Diagram owner',
+  'canvas.share.canEdit': 'Can edit',
+  'canvas.share.canView': 'Can view',
+  'canvas.share.search': 'Search colleagues',
+  'canvas.share.send': 'Send',
+  'canvas.share.sent': 'Sent',
+  'canvas.share.loadFailed': 'Could not open the share panel',
+  'canvas.share.saveFailed': 'Could not save share settings',
+  'canvas.share.needSave': 'Save this diagram first',
+  'canvas.share.needLogin': 'Sign in to share',
+  'canvas.share.ownerOnly': 'Only the owner can manage sharing',
+  'canvas.share.offline': 'Sharing is unavailable offline',
+  'canvas.share.opening': 'Opening the shared diagram…',
+  'canvas.share.openForbidden': 'This link is limited to specified people',
+  'canvas.share.openMissing': 'This share link is invalid or expired',
+  'canvas.share.loading': 'Loading share settings',
+  'canvas.share.scanHint': 'Scan to open this link',
+  'canvas.share.emptyCandidates': 'No colleagues to add',
+  'canvas.share.remove': 'Remove',
+  'canvas.share.removed': 'Removed',
+  'canvas.share.collabToggle': 'View or edit with others',
+  'canvas.share.audience.org': 'People in this school',
+  'canvas.share.audience.anyone': 'Anyone with the link',
+  'canvas.share.managePeople': 'Manage collaborators',
+  'canvas.share.sendFile': 'Send file',
+  'canvas.share.sendFileDocx': '(.docx)',
+  'canvas.share.sendFileMg': '(.mg)',
   'canvas.toolbar.import': 'იმპორტი',
   'canvas.toolbar.importMg': 'Import diagram file',
   'canvas.toolbar.importHanddrawn': 'Image / hand-drawn',
   'canvas.toolbar.importHanddrawnInvalidType': 'Please choose a JPG, PNG, or WebP image.',
   'canvas.toolbar.importHanddrawnTooLarge': 'Image is too large. Maximum size is 10MB.',
   'canvas.toolbar.importHanddrawnProgress': 'Recognizing hand-drawn map…',
-  'canvas.toolbar.importHanddrawnSuccess':
-    'Hand-drawn map recognized and rebuilt as an editable mind map',
-  'canvas.toolbar.importHanddrawnNotDetected':
-    'No hand-drawn mind map detected. Try a clearer structural photo.',
-  'canvas.toolbar.importHanddrawnFailed':
-    'Could not recognize the hand-drawn map. Please try again.',
-  'canvas.toolbar.importHanddrawnApiUnauthorized':
-    'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
+  'canvas.toolbar.importHanddrawnSuccess': 'Hand-drawn map recognized and rebuilt as an editable mind map',
+  'canvas.toolbar.importHanddrawnNotDetected': 'No hand-drawn mind map detected. Try a clearer structural photo.',
+  'canvas.toolbar.importHanddrawnFailed': 'Could not recognize the hand-drawn map. Please try again.',
+  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
   'canvas.toolbar.importHanddrawnManualTitle': 'ხელით დადასტურება',
-  'canvas.toolbar.importHanddrawnManualHint':
-    'დაადასტურეთ აღიარებული ხატის ტიპი და კვანძის ტექსტი და შემდეგ შემოიტანეთ იგი ტილოში.',
+  'canvas.toolbar.importHanddrawnManualHint': 'დაადასტურეთ აღიარებული ხატის ტიპი და კვანძის ტექსტი და შემდეგ შემოიტანეთ იგი ტილოში.',
   'canvas.toolbar.importHanddrawnManualType': 'ილუსტრაციის ტიპი',
   'canvas.toolbar.importHanddrawnManualImport': 'ტილოს იმპორტი',
   'canvas.toolbar.importHanddrawnManualCancel': 'გაუქმება',
@@ -243,8 +260,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'მიზეზი',
   'canvas.toolbar.importHanddrawnFieldEffects': 'შედეგი',
   'canvas.toolbar.importHanddrawnFieldOutline': 'ფილიალი',
-  'canvas.toolbar.importHanddrawnOutlineHint':
-    'თითო ხაზში არის ერთი კვანძი და ხაზის პირველი ორი სივრცე წარმოადგენს შემდეგ დონეს.',
+  'canvas.toolbar.importHanddrawnOutlineHint': 'თითო ხაზში არის ერთი კვანძი და ხაზის პირველი ორი სივრცე წარმოადგენს შემდეგ დონეს.',
   'canvas.toolbar.importHanddrawnFieldStep': 'ნაბიჯი',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'ქვესაფეხური',
   'canvas.toolbar.importHanddrawnAddStep': 'დაამატეთ ნაბიჯები',
@@ -253,8 +269,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'ანალოგიური წყვილი',
   'canvas.toolbar.importHanddrawnPairsHint': 'თითოეული სტრიქონი იწერება "მარცხნივ | მარჯვნივ".',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'ურთიერთობა',
-  'canvas.toolbar.importHanddrawnRelationshipsHint':
-    'თითოეული სტრიქონი იწერება როგორც "საწყისი | ურთიერთობა | დასასრული წერტილი".',
+  'canvas.toolbar.importHanddrawnRelationshipsHint': 'თითოეული სტრიქონი იწერება როგორც "საწყისი | ურთიერთობა | დასასრული წერტილი".',
   'canvas.toolbar.importSuccess': 'ხატულა წარმატებით იმპორტირებულია',
   'canvas.toolbar.flowStructureApplied': 'Structure mode updated',
   'canvas.toolbar.flowStructureVertical': 'Vertical layout',
@@ -290,17 +305,13 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'მეწამული',
   'canvas.toolbar.mindMapThemeRainbow': 'ცისარტყელის ტოტი',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'კლასიკური',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
-    'მართკუთხა ცენტრი · მომრგვალებული კუთხის დონე 1 · ხაზგასმული დონე 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'მართკუთხა ცენტრი · მომრგვალებული კუთხის დონე 1 · ხაზგასმული დონე 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'სწორი კუთხე',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
-    'მარჯვენა კუთხის ცენტრი · მართი კუთხის დონე 1 · მართი კუთხის დონე 2',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'მარჯვენა კუთხის ცენტრი · მართი კუთხის დონე 1 · მართი კუთხის დონე 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'ბუშტი',
-  'canvas.toolbar.mindMapDiagramStyleBubbleDesc':
-    'ბუშტების ცენტრი · ბუშტის დონე 1 · ხაზი გაუსვით დონეს 2',
+  'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'ბუშტების ცენტრი · ბუშტის დონე 1 · ხაზი გაუსვით დონეს 2',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'ხაზი გაუსვით',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
-    'მარჯვენა კუთხის ცენტრი · ხაზგასმული დონე 1 · ხაზგასმული დონე 2',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'მარჯვენა კუთხის ცენტრი · ხაზგასმული დონე 1 · ხაზგასმული დონე 2',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'რბილად მომრგვალებული კუთხეები',
   'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'ფილე ცენტრი · ელიფსის დონე 1 · ხაზგასმული დონე 3',
   'canvas.toolbar.mindMapThemeMorandi': 'ელეგანტური მორანდი',
@@ -338,19 +349,14 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI Generate',
   'canvas.toolbar.aiGenerateTooltip': 'გენერირება ცენტრალურ თემაზე',
   'canvas.toolbar.personalKnowledge': 'Personal knowledge',
-  'canvas.toolbar.personalKnowledgeTooltip':
-    'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
-  'canvas.knowledge.emptyIgnored':
-    'An empty folder, or a folder whose files are not finished, is not used for generation.',
+  'canvas.toolbar.personalKnowledgeTooltip': 'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
+  'canvas.knowledge.emptyIgnored': 'An empty folder, or a folder whose files are not finished, is not used for generation.',
   'canvas.toolbar.aiGenerating': 'გენერირება…',
   'canvas.toolbar.professionalContent.label': 'პროფესიონალური შინაარსი',
-  'canvas.toolbar.professionalContent.tooltip':
-    'აირჩიეთ აუდიტორიის სირთულე ხელოვნური ინტელექტის მიერ გენერირებული შინაარსისთვის',
-  'canvas.toolbar.professionalContent.panelTitle':
-    'AI-ით გენერირებული კონტენტის სასურველი პროფესიონალიზმი',
+  'canvas.toolbar.professionalContent.tooltip': 'აირჩიეთ აუდიტორიის სირთულე ხელოვნური ინტელექტის მიერ გენერირებული შინაარსისთვის',
+  'canvas.toolbar.professionalContent.panelTitle': 'AI-ით გენერირებული კონტენტის სასურველი პროფესიონალიზმი',
   'canvas.toolbar.professionalContent.guideTitle': 'ჯერ აირჩიეთ აუდიტორიის სირთულე',
-  'canvas.toolbar.professionalContent.guideBody':
-    'დააწკაპუნეთ აქ სცენის ან სცენის ასარჩევად და კონტენტი, როგორიცაა AI გენერაცია, დიალოგების ცვლილებები და ა.შ. ორგანიზებული იქნება სირთულის მიხედვით. არჩევის შემდეგ ღილაკი მიიღებს აკადემიური ეტაპის იარლიყს.',
+  'canvas.toolbar.professionalContent.guideBody': 'დააწკაპუნეთ აქ სცენის ან სცენის ასარჩევად და კონტენტი, როგორიცაა AI გენერაცია, დიალოგების ცვლილებები და ა.შ. ორგანიზებული იქნება სირთულის მიხედვით. არჩევის შემდეგ ღილაკი მიიღებს აკადემიური ეტაპის იარლიყს.',
   'canvas.toolbar.professionalContent.guideAction': 'აირჩიოს',
   'canvas.toolbar.professionalContent.guideDismiss': 'იცოდა',
   'canvas.toolbar.professionalContent.level.general.title': 'უნივერსალური',
@@ -367,17 +373,12 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'პრაქტიკული სცენარები',
   'canvas.toolbar.professionalContent.level.expert.title': 'ექსპერტი',
   'canvas.toolbar.professionalContent.level.expert.description': 'ღრმად დახვეწილი',
-  'canvas.toolbar.professionalContent.notify.preference':
-    'AI-ის მიერ გენერირებული შემდგომი კონტენტი უფრო შეესაბამება აუდიტორიის ცნობადობის დონეს "{level}"',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
-    'AI-ის მიერ გენერირებული შემდგომი კონტენტი იქნება „უნივერსალური“ სტილით, დამატებითი სირთულის შეზღუდვის გარეშე.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated':
-    'მიმდინარე კონტენტი არის "{current}" სირთულის; მომავალში მე დავაჭერ "{next}"-ს, რათა დაგეხმაროთ მის გენერირებაში.',
-  'canvas.toolbar.professionalContent.audienceLine':
-    'ამჟამინდელი აუდიტორია: {level} (ქვემოდან [პროფესიული შინაარსი])',
+  'canvas.toolbar.professionalContent.notify.preference': 'AI-ის მიერ გენერირებული შემდგომი კონტენტი უფრო შეესაბამება აუდიტორიის ცნობადობის დონეს "{level}"',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'AI-ის მიერ გენერირებული შემდგომი კონტენტი იქნება „უნივერსალური“ სტილით, დამატებითი სირთულის შეზღუდვის გარეშე.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated': 'მიმდინარე კონტენტი არის "{current}" სირთულის; მომავალში მე დავაჭერ "{next}"-ს, რათა დაგეხმაროთ მის გენერირებაში.',
+  'canvas.toolbar.professionalContent.audienceLine': 'ამჟამინდელი აუდიტორია: {level} (ქვემოდან [პროფესიული შინაარსი])',
   'canvas.toolbar.educationStage': 'აკადემიური ეტაპი',
-  'canvas.toolbar.educationStageTooltip':
-    'აირჩიეთ აკადემიური ეტაპი, რომ გავლენა მოახდინოს ხელოვნური ინტელექტის მიერ გენერირებული შინაარსის სიღრმეზე.',
+  'canvas.toolbar.educationStageTooltip': 'აირჩიეთ აკადემიური ეტაპი, რომ გავლენა მოახდინოს ხელოვნური ინტელექტის მიერ გენერირებული შინაარსის სიღრმეზე.',
   'canvas.toolbar.educationStageClear': 'უნივერსალური',
   'canvas.toolbar.educationStagePrimary': 'დაწყებითი სკოლა',
   'canvas.toolbar.educationStageMiddle': 'უმცროსი საშუალო სკოლა',
@@ -403,15 +404,12 @@ export default {
   'canvas.toolbar.cannotDeleteTopicGeneric': 'თემის კვანძის წაშლა შეუძლებელია',
   'canvas.toolbar.keepOneDifference': 'შეინახეთ ერთი განსხვავება მაინც',
   'canvas.toolbar.keepOneSimilarity': 'შეინახეთ მინიმუმ ერთი მსგავსება',
-  'canvas.toolbar.keepOneSimilarityAndDifference':
-    'შეინახეთ მინიმუმ ერთი მსგავსება და ერთი განსხვავება',
+  'canvas.toolbar.keepOneSimilarityAndDifference': 'შეინახეთ მინიმუმ ერთი მსგავსება და ერთი განსხვავება',
   'canvas.toolbar.cannotGenerate': 'გენერირება შეუძლებელია',
   'canvas.toolbar.causeAdded': 'დამატებულია მიზეზის კვანძი',
   'canvas.toolbar.childAdded': 'დაამატა ბავშვმა',
-  'canvas.toolbar.collabAiBlocked':
-    'ერთობლივ რეჟიმში, მხოლოდ ხატულა მფლობელს შეუძლია გამოიყენოს AI გენერაცია',
-  'canvas.toolbar.collabGuestFeatureBlocked':
-    'ეს ფუნქცია მიუწვდომელია ერთობლივი სტუმრად შეერთებისას.',
+  'canvas.toolbar.collabAiBlocked': 'ერთობლივ რეჟიმში, მხოლოდ ხატულა მფლობელს შეუძლია გამოიყენოს AI გენერაცია',
+  'canvas.toolbar.collabGuestFeatureBlocked': 'ეს ფუნქცია მიუწვდომელია ერთობლივი სტუმრად შეერთებისას.',
   'canvas.toolbar.colorLabel': 'ფერი',
   'canvas.toolbar.conceptGeneration': 'ცნებების გენერირება',
   'canvas.toolbar.conceptMapModesDev': 'კონცეფციის რუკის რეჟიმის ფუნქცია დამუშავების პროცესშია',
@@ -432,13 +430,11 @@ export default {
   'canvas.toolbar.exit': 'დატოვა',
   'canvas.toolbar.exitFullscreen': 'სრული ეკრანიდან გამოსვლა',
   'canvas.toolbar.highlighter': 'ჰაილაითერი კალამი',
-  'canvas.toolbar.highlighterTooltip':
-    'დახატეთ ანოტაციები ტილოზე და გაასუფთავეთ ისინი ავტომატურად დემოდან გასვლისას',
+  'canvas.toolbar.highlighterTooltip': 'დახატეთ ანოტაციები ტილოზე და გაასუფთავეთ ისინი ავტომატურად დემოდან გასვლისას',
   'canvas.toolbar.highlighterChooseColor': 'ჰაილაითერის ფერი',
   'canvas.toolbar.highlighterPaletteAria': 'აირჩიეთ ჰაილაითერის ფერი',
   'canvas.toolbar.insertEquation': 'ჩადეთ ფორმულა',
-  'canvas.toolbar.insertEquationTooltip':
-    'ჩასვით inline ფორმულა ($...$) კურსორზე; თუ არ ხდება რედაქტირება, დაამატეთ არჩეულ კვანძს',
+  'canvas.toolbar.insertEquationTooltip': 'ჩასვით inline ფორმულა ($...$) კურსორზე; თუ არ ხდება რედაქტირება, დაამატეთ არჩეულ კვანძს',
   'canvas.toolbar.insertEquationSelectNode': 'გთხოვთ, ჯერ აირჩიოთ კვანძი',
   'canvas.toolbar.insertEquationDialogTitle': 'ჩადეთ ფორმულა',
   'canvas.toolbar.insertEquationLoading': 'განტოლების რედაქტორის ჩატვირთვა...',
@@ -472,7 +468,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'შუა წერტილი',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
+  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2bh',
@@ -493,7 +489,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'სინუსების თეორემა',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'კოსინუსი (α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'სინუსი (α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
+  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'ორმაგი კუთხე',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'არითმეტიკული გავლის ვადა',
@@ -559,12 +555,10 @@ export default {
   'canvas.presentationTimer.exitTimer': 'დატოვა',
   'canvas.presentationTimer.startPresenting': 'სიტყვის დაწყება',
   'canvas.presentationTimer.closeHud': 'ტაიმერის დახურვა',
-  'canvas.cachedResult.notice':
-    'შედეგების ქეშირება და ისევ გამოიყენეთ ფუნქცია ახალი შედეგების მისაღებად',
+  'canvas.cachedResult.notice': 'შედეგების ქეშირება და ისევ გამოიყენეთ ფუნქცია ახალი შედეგების მისაღებად',
   'canvas.classroomRemote.ariaLabel': 'საკლასო ოთახის მცურავი ინსტრუმენტი',
   'canvas.classroomRemote.formatPainter': 'ფორმატის მხატვარი',
-  'canvas.classroomRemote.resetPosition':
-    'ორჯერ დააწკაპუნეთ სათაურის ზოლზე პოზიციისა და ზომის გადასაყენებლად',
+  'canvas.classroomRemote.resetPosition': 'ორჯერ დააწკაპუნეთ სათაურის ზოლზე პოზიციისა და ზომის გადასაყენებლად',
   'canvas.classroomRemote.resize': 'გადაიტანეთ ზომის შესაცვლელად',
   'canvas.classroomRemote.tabTopics': 'თემა',
   'canvas.classroomRemote.tabView': 'ხედი',
@@ -579,8 +573,7 @@ export default {
   'canvas.classroomRemote.topicsReset': 'ნაგულისხმევი აღდგენა',
   'canvas.classroomRemote.topicsTitle': 'წინასწარ დაყენებული თემები',
   'canvas.presentation.learningSheetConfirmTitle': 'სკრინინგზე შედიხარ?',
-  'canvas.presentation.learningSheetConfirmBody':
-    'თქვენ კვლავ არედაქტირებთ ნოკაუტ ბრეკეტ დიაგრამას. გადაცემაში შესვლით დასრულდება ჩაღრმავებული რედაქტირება და ჩაღრმავებული შინაარსი შენარჩუნდება. გაგრძელება?',
+  'canvas.presentation.learningSheetConfirmBody': 'თქვენ კვლავ არედაქტირებთ ნოკაუტ ბრეკეტ დიაგრამას. გადაცემაში შესვლით დასრულდება ჩაღრმავებული რედაქტირება და ჩაღრმავებული შინაარსი შენარჩუნდება. გაგრძელება?',
   'canvas.presentation.learningSheetConfirmProceed': 'გადადით საჩვენებლად',
   'canvas.presentationContextMenu.laserPointer': 'ლაზერული მაჩვენებელი',
   'canvas.presentationContextMenu.spotlight': 'ყურადღების ცენტრში',
@@ -635,13 +628,10 @@ export default {
   'canvas.subgraphPreview.generationFailed': 'ქვეგრაფის გენერაცია ვერ მოხერხდა',
   'canvas.subgraphPreview.emptyResult': 'AI-მ არ დააბრუნა ხელმისაწვდომი ბავშვის კვანძები',
   'canvas.subgraphPreview.mergeFailed': 'ქვეგრაფის მიმდინარე კვანძში შერწყმა შეუძლებელია',
-  'canvas.subgraphPreview.enterNodeTextFirst':
-    'გთხოვთ, ჯერ შეიყვანოთ თემის სწორი ტექსტი კვანძისთვის',
-  'canvas.subgraphPreview.topicNodeNotSupported':
-    'გთხოვთ, აირჩიოთ ფილიალების კვანძები ქვეგრაფების შესაქმნელად',
+  'canvas.subgraphPreview.enterNodeTextFirst': 'გთხოვთ, ჯერ შეიყვანოთ თემის სწორი ტექსტი კვანძისთვის',
+  'canvas.subgraphPreview.topicNodeNotSupported': 'გთხოვთ, აირჩიოთ ფილიალების კვანძები ქვეგრაფების შესაქმნელად',
   'canvas.subgraphPreview.historyLabel': 'ქვეგრაფების ინტელექტუალური თაობა',
-  'canvas.toolbar.formatBrushActivated':
-    'სტილი დაკოპირებულია, ერთხელ დააწკაპუნეთ სამიზნე კვანძზე მის გამოსაყენებლად. ორჯერ დააწკაპუნეთ Format Painter-ზე, რათა ის მუდმივად გამოიყენოთ (Esc ან დააწკაპუნეთ ცარიელ სივრცეზე გასაუქმებლად)',
+  'canvas.toolbar.formatBrushActivated': 'სტილი დაკოპირებულია, ერთხელ დააწკაპუნეთ სამიზნე კვანძზე მის გამოსაყენებლად. ორჯერ დააწკაპუნეთ Format Painter-ზე, რათა ის მუდმივად გამოიყენოთ (Esc ან დააწკაპუნეთ ცარიელ სივრცეზე გასაუქმებლად)',
   'canvas.toolbar.formatBrushApplied': 'ფორმატი გამოყენებულია {count} კვანძზე',
   'canvas.toolbar.formatBrushApplyFailed': 'არჩეულ კვანძებზე ფორმატირების გამოყენება შეუძლებელია',
   'canvas.toolbar.formatBrushCancelled': 'ფორმატის ფუნჯი გაუქმდა',
@@ -652,19 +642,15 @@ export default {
   'canvas.toolbar.layoutDirectionToggled': 'განლაგების მიმართულება შეიცვალა',
   'canvas.toolbar.learningSheetRestored': 'სასწავლო ფურცელი აღდგენილია',
   'canvas.toolbar.moreAppConceptMapModes': 'კონცეფციის რუქის ნიმუში',
-  'canvas.toolbar.moreAppConceptMapModesDesc':
-    'ამჟამად სტანდარტული რეჟიმი, მეტი რეჟიმი მალე გამოვა',
+  'canvas.toolbar.moreAppConceptMapModesDesc': 'ამჟამად სტანდარტული რეჟიმი, მეტი რეჟიმი მალე გამოვა',
   'canvas.toolbar.moreAppLearningSheet': 'ჩაღრმავებული ფრჩხილის დიაგრამა',
-  'canvas.toolbar.moreAppLearningSheetDesc':
-    'დატოვეთ ცარიელი შემთხვევით, ეს კარგი გზაა შესასწავლად და გადახედვისთვის',
+  'canvas.toolbar.moreAppLearningSheetDesc': 'დატოვეთ ცარიელი შემთხვევით, ეს კარგი გზაა შესასწავლად და გადახედვისთვის',
   'canvas.toolbar.moreAppWaterfall': 'AI ტვინის შტურმინგი',
-  'canvas.toolbar.moreAppWaterfallDesc':
-    'აირჩიეთ ჯგუფური კვანძებიდან, რათა განსხვავებული და კონვერგენტული აზროვნება იყოს მკაფიო',
+  'canvas.toolbar.moreAppWaterfallDesc': 'აირჩიეთ ჯგუფური კვანძებიდან, რათა განსხვავებული და კონვერგენტული აზროვნება იყოს მკაფიო',
   'canvas.toolbar.moreAppSnapshot': 'Snapshot',
   'canvas.toolbar.moreAppSnapshotDesc': 'შეინახეთ მიმდინარე ხატის ვერსია (10-მდე)',
   'canvas.toolbar.moreAppTranslateLabel': 'თარგმნა',
-  'canvas.toolbar.moreAppTranslateLabelDesc':
-    'გამოიყენეთ AI დიაგრამაში ყველა კვანძისა და კავშირის ლეიბლის თარგმნისთვის ინტერფეისის მიმდინარე ენის მიხედვით',
+  'canvas.toolbar.moreAppTranslateLabelDesc': 'გამოიყენეთ AI დიაგრამაში ყველა კვანძისა და კავშირის ლეიბლის თარგმნისთვის ინტერფეისის მიმდინარე ენის მიხედვით',
   'canvas.toolbar.translateLabelTitle': 'თარგმანის ხატულა',
   'canvas.toolbar.translateLabelSource': 'სათარგმნი ტეგები ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'სამიზნე ენა',
@@ -676,34 +662,24 @@ export default {
   'canvas.toolbar.translateLabelAndMore': 'არის {n} ელემენტი, რომელიც არ არის ნაჩვენები...',
   'canvas.toolbar.translateLabelInProgress': 'ითარგმნება ხატულა…',
   'canvas.toolbar.translateLabelBannerTitle': 'თარგმნის ხატი',
-  'canvas.toolbar.translateLabelFallbackEnInfo':
-    'მიმდინარე ინტერფეისის ენა არ არის მხარდაჭერილი, როგორც თარგმანის სამიზნე და გამოყენებული იქნება ინგლისური გამომავალი.',
+  'canvas.toolbar.translateLabelFallbackEnInfo': 'მიმდინარე ინტერფეისის ენა არ არის მხარდაჭერილი, როგორც თარგმანის სამიზნე და გამოყენებული იქნება ინგლისური გამომავალი.',
   'canvas.toolbar.translateLabelFailed': 'თარგმანი ვერ მოხერხდა, გთხოვთ, სცადოთ მოგვიანებით',
   'canvas.toolbar.translateLabelDone': 'თარგმანი დასრულებულია',
   'canvas.toolbar.moreAppVirtualKeyboard': 'ვირტუალური კლავიატურა',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc':
-    'ინგლისური ეკრანის კლავიატურა; ჩინური და სხვა ენებისთვის, გთხოვთ, გამოიყენოთ სისტემაში შეყვანის მეთოდი',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'ინგლისური ეკრანის კლავიატურა; ჩინური და სხვა ენებისთვის, გთხოვთ, გამოიყენოთ სისტემაში შეყვანის მეთოდი',
   'canvas.toolbar.virtualKeyboardClose': 'კლავიატურის დახურვა',
-  'canvas.toolbar.virtualKeyboardFocusHint':
-    'კვანძის არჩევა და მისი უშუალოდ შეყვანა გაასუფთავებს თავდაპირველ შინაარსს; თქვენ ასევე შეგიძლიათ ორჯერ დააწკაპუნოთ ეტიკეტზე, რათა შეხვიდეთ რედაქტირებაში.',
+  'canvas.toolbar.virtualKeyboardFocusHint': 'კვანძის არჩევა და მისი უშუალოდ შეყვანა გაასუფთავებს თავდაპირველ შინაარსს; თქვენ ასევე შეგიძლიათ ორჯერ დააწკაპუნოთ ეტიკეტზე, რათა შეხვიდეთ რედაქტირებაში.',
   'canvas.toolbar.virtualKeyboardIme': 'სისტემის შეყვანის მეთოდი',
-  'canvas.toolbar.virtualKeyboardImeHint':
-    'გთხოვთ, გამოიყენოთ ფიზიკური კლავიატურა ან სისტემის კლავიატურა შეყვანისთვის. კანდიდატის ფანჯარა უზრუნველყოფილია სისტემის შეყვანის მეთოდით.',
+  'canvas.toolbar.virtualKeyboardImeHint': 'გთხოვთ, გამოიყენოთ ფიზიკური კლავიატურა ან სისტემის კლავიატურა შეყვანისთვის. კანდიდატის ფანჯარა უზრუნველყოფილია სისტემის შეყვანის მეთოდით.',
   'canvas.toolbar.snapshotSaveFirst': 'გთხოვთ, ჯერ შეინახეთ ხატულა და შემდეგ გადაიღეთ სნეფშოტი',
   'canvas.toolbar.snapshotTaken': 'Snapshot {n} შენახულია',
   'canvas.toolbar.snapshotFailed': 'Snapshot-ის შენახვა ვერ მოხერხდა, გთხოვთ, სცადოთ ხელახლა',
-  'canvas.toolbar.snapshotTooLarge':
-    'Snapshot ძალიან დიდია (მაქსიმუმ {max} KB). გთხოვთ, გაამარტივოთ სურათის შინაარსი და სცადოთ ხელახლა.',
-  'canvas.toolbar.snapshotRateLimited':
-    'სნეფშოტის ოპერაცია ძალიან ხშირია, გთხოვთ, სცადოთ მოგვიანებით.',
-  'canvas.toolbar.snapshotDiagramNotFound':
-    'ხატი ვერ მოიძებნა. გთხოვთ, განაახლოთ გვერდი ან გახსენით ბიბლიოთეკიდან.',
-  'canvas.library.diagramNotFound':
-    'ხატულა ვერ მოიძებნა, შესაძლოა წაშლილია. გთხოვთ გახსენით სხვა რუკები გალერეიდან.',
-  'canvas.library.saveBeforeSwitchFailed':
-    'მიმდინარე რუკის შენახვა შეუძლებელია გადართვამდე, გთხოვთ დარჩეთ აქ და სცადოთ ხელახლა.',
-  'canvas.toolbar.snapshotConflict':
-    'სნეპშოტის შენახვა (კონფლიქტი) შეუძლებელია. გთხოვთ, სცადოთ ხელახლა.',
+  'canvas.toolbar.snapshotTooLarge': 'Snapshot ძალიან დიდია (მაქსიმუმ {max} KB). გთხოვთ, გაამარტივოთ სურათის შინაარსი და სცადოთ ხელახლა.',
+  'canvas.toolbar.snapshotRateLimited': 'სნეფშოტის ოპერაცია ძალიან ხშირია, გთხოვთ, სცადოთ მოგვიანებით.',
+  'canvas.toolbar.snapshotDiagramNotFound': 'ხატი ვერ მოიძებნა. გთხოვთ, განაახლოთ გვერდი ან გახსენით ბიბლიოთეკიდან.',
+  'canvas.library.diagramNotFound': 'ხატულა ვერ მოიძებნა, შესაძლოა წაშლილია. გთხოვთ გახსენით სხვა რუკები გალერეიდან.',
+  'canvas.library.saveBeforeSwitchFailed': 'მიმდინარე რუკის შენახვა შეუძლებელია გადართვამდე, გთხოვთ დარჩეთ აქ და სცადოთ ხელახლა.',
+  'canvas.toolbar.snapshotConflict': 'სნეპშოტის შენახვა (კონფლიქტი) შეუძლებელია. გთხოვთ, სცადოთ ხელახლა.',
   'canvas.toolbar.newAssociation': 'ახალი ასოციაცია',
   'canvas.toolbar.newAttribute': 'ახალი თვისებები',
   'canvas.toolbar.newBranch': 'ახალი ფილიალი',
@@ -729,28 +705,19 @@ export default {
   'canvas.toolbar.delete': 'წაშლა',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'გთხოვთ, ჯერ აირჩიოთ ფილიალი ან ქვეკვანძი',
-  'canvas.toolbar.selectCategoryOrLeafDelete':
-    'გთხოვთ, აირჩიოთ კატეგორია ან ქვეპუნქტის კვანძი (თემის კვანძების წაშლა შეუძლებელია)',
-  'canvas.toolbar.selectCauseOrEffectForAdd':
-    'გთხოვთ, ჯერ აირჩიოთ მიზეზი ან შედეგის კვანძი (არ აირჩიოთ შუალედური მოვლენა), შემდეგ დააჭირეთ Enter იმავე სვეტში დასამატებლად',
-  'canvas.toolbar.selectTreeBranchForChild':
-    'გთხოვთ, აირჩიოთ კატეგორია ან ჩანაწერი კატეგორიის ქვეშ ქვეპუნქტების დასამატებლად, ან აირჩიეთ თემა ახალი კატეგორიის დასამატებლად',
+  'canvas.toolbar.selectCategoryOrLeafDelete': 'გთხოვთ, აირჩიოთ კატეგორია ან ქვეპუნქტის კვანძი (თემის კვანძების წაშლა შეუძლებელია)',
+  'canvas.toolbar.selectCauseOrEffectForAdd': 'გთხოვთ, ჯერ აირჩიოთ მიზეზი ან შედეგის კვანძი (არ აირჩიოთ შუალედური მოვლენა), შემდეგ დააჭირეთ Enter იმავე სვეტში დასამატებლად',
+  'canvas.toolbar.selectTreeBranchForChild': 'გთხოვთ, აირჩიოთ კატეგორია ან ჩანაწერი კატეგორიის ქვეშ ქვეპუნქტების დასამატებლად, ან აირჩიეთ თემა ახალი კატეგორიის დასამატებლად',
   'canvas.toolbar.selectNodesFirst': 'გთხოვთ, აირჩიოთ კვანძი და იმუშაოთ',
   'canvas.toolbar.nodeStyleFollow': 'მიჰყევით კვანძს',
-  'canvas.toolbar.nodeStyleFollowHint':
-    'როდესაც ჩართულია, კვანძის სტილის ზოლი მიჰყვება არჩეულ კვანძს; როდესაც გამორთულია, ის იმალება.',
+  'canvas.toolbar.nodeStyleFollowHint': 'როდესაც ჩართულია, კვანძის სტილის ზოლი მიჰყვება არჩეულ კვანძს; როდესაც გამორთულია, ის იმალება.',
   'canvas.toolbar.selectNodesToDelete': 'გთხოვთ, ჯერ აირჩიოთ წასაშლელი კვანძი',
-  'canvas.toolbar.selectPartForSubpart':
-    'გთხოვთ, ჯერ აირჩიოთ კვანძი, რომელსაც გსურთ დაამატოთ ქვეგანყოფილება',
+  'canvas.toolbar.selectPartForSubpart': 'გთხოვთ, ჯერ აირჩიოთ კვანძი, რომელსაც გსურთ დაამატოთ ქვეგანყოფილება',
   'canvas.toolbar.selectNodeForNextLevel': 'Please select a node to add the next level to',
-  'canvas.toolbar.selectPartThenEnter':
-    'გთხოვთ, აირჩიოთ რამდენიმე კვანძი და დააჭირეთ Enter ქვენაწილების დასამატებლად',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
-    'გთხოვთ, აირჩიოთ მსგავსების ან განსხვავების კვანძი (თემის კვანძების წაშლა შეუძლებელია)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
-    'გთხოვთ, ჯერ აირჩიოთ მსგავსების ან განსხვავების კვანძი',
-  'canvas.toolbar.selectStepForSubstep':
-    'გთხოვთ, ჯერ აირჩიოთ საფეხურის კვანძი, სადაც გსურთ ქვენაბიჯების დამატება',
+  'canvas.toolbar.selectPartThenEnter': 'გთხოვთ, აირჩიოთ რამდენიმე კვანძი და დააჭირეთ Enter ქვენაწილების დასამატებლად',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'გთხოვთ, აირჩიოთ მსგავსების ან განსხვავების კვანძი (თემის კვანძების წაშლა შეუძლებელია)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'გთხოვთ, ჯერ აირჩიოთ მსგავსების ან განსხვავების კვანძი',
+  'canvas.toolbar.selectStepForSubstep': 'გთხოვთ, ჯერ აირჩიოთ საფეხურის კვანძი, სადაც გსურთ ქვენაბიჯების დამატება',
   'canvas.toolbar.similarityWithIndex': 'მსგავსება {n}',
   'canvas.toolbar.stepAdded': 'ნაბიჯი დამატებულია',
   'canvas.toolbar.styleApplied': 'გამოყენებულია სტილი',
@@ -800,8 +767,7 @@ export default {
   'canvas.topBar.schoolCollab': 'კამპუსში თანამშრომლობა',
   'canvas.topBar.zhihuiUnavailable': 'ჭკვიანი ნახატების დიაგრამები ამჟამად მიუწვდომელია',
   'canvas.topBar.zhihuiNeedMindmap': 'ილუსტრაცია მხარს უჭერს მხოლოდ გონების რუქას',
-  'canvas.topBar.zhihuiSaveFailed':
-    'რუკის შენახვა ვერ მოხერხდა და გენერირებული რუკის გახსნა ვერ მოხერხდა.',
+  'canvas.topBar.zhihuiSaveFailed': 'რუკის შენახვა ვერ მოხერხდა და გენერირებული რუკის გახსნა ვერ მოხერხდა.',
   'canvas.topBar.sharedCollab': 'ითანამშრომლეთ ერთად',
   'canvas.topBar.teachingDesign': 'MindMate AI',
   'canvas.subtitles.tooltip': 'ცოცხალი სუბტიტრები (მიკროფონი)',
@@ -809,16 +775,14 @@ export default {
   'canvas.subtitles.listening': 'მოსმენა…',
   'canvas.subtitles.micFailed': 'მიკროფონის გამოყენება შეუძლებელია.',
   'canvas.subtitles.micUnavailable': 'მიმდინარე ბრაუზერს არ შეუძლია მიკროფონის გამოყენება.',
-  'canvas.subtitles.wsError':
-    'სუბტიტრების კავშირი ვერ მოხერხდა, გთხოვთ, შეამოწმოთ ქსელი და შესვლის სტატუსი.',
+  'canvas.subtitles.wsError': 'სუბტიტრების კავშირი ვერ მოხერხდა, გთხოვთ, შეამოწმოთ ქსელი და შესვლის სტატუსი.',
   'canvas.subtitles.genericError': 'სუბტიტრების შეცდომა',
   'canvas.translation.tooltip': 'ცოცხალი თარგმანი (მიკროფონი)',
   'canvas.translation.aria': 'რეალურ დროში თარგმანის შეცვლა',
   'canvas.translation.listening': 'თარგმნის მოსმენა…',
   'canvas.translation.micFailed': 'მიკროფონის გამოყენება შეუძლებელია.',
   'canvas.translation.micUnavailable': 'მიმდინარე ბრაუზერს არ შეუძლია მიკროფონის გამოყენება.',
-  'canvas.translation.wsError':
-    'თარგმანის კავშირი ვერ მოხერხდა, გთხოვთ, შეამოწმოთ ქსელი და შესვლის სტატუსი.',
+  'canvas.translation.wsError': 'თარგმანის კავშირი ვერ მოხერხდა, გთხოვთ, შეამოწმოთ ქსელი და შესვლის სტატუსი.',
   'canvas.translation.genericError': 'თარგმანის შეცდომა',
   'canvas.translation.start': 'თარგმნის დაწყება',
   'canvas.translation.stop': 'შეაჩერე თარგმანი',
@@ -829,13 +793,11 @@ export default {
   'canvas.topBar.snapshotRecallCancelBtn': 'გაუქმება',
   'canvas.topBar.snapshotRecallHistory': 'Snapshot {n} აღდგენამდე',
   'canvas.topBar.snapshotRecallFailed': 'Snapshot-ის აღდგენა ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა',
-  'canvas.topBar.snapshotRecallNoDiagram':
-    'გთხოვთ, ჯერ შეინახოთ ხატულა გალერეაში და შემდეგ აღადგინოთ სნეპშოტი.',
+  'canvas.topBar.snapshotRecallNoDiagram': 'გთხოვთ, ჯერ შეინახოთ ხატულა გალერეაში და შემდეგ აღადგინოთ სნეპშოტი.',
   'canvas.topBar.snapshotRecallNoType': 'ხატის ტიპი ჯერ არ არის მზად, გთხოვთ, სცადოთ მოგვიანებით.',
   'canvas.topBar.snapshotDeleted': 'წაშლილია სნეპშოტი {n}',
   'canvas.topBar.snapshotDeleteFailed': 'სნეპშოტის წაშლა ვერ მოხერხდა, გთხოვთ, სცადოთ ხელახლა',
-  'canvas.topBar.snapshotBadgeTooltip':
-    'დააწკაპუნეთ სნეპშოტის აღსადგენად {n} · Ctrl+დააწკაპუნეთ წასაშლელად',
+  'canvas.topBar.snapshotBadgeTooltip': 'დააწკაპუნეთ სნეპშოტის აღსადგენად {n} · Ctrl+დააწკაპუნეთ წასაშლელად',
   'canvas.topBar.snapshotRecallingTooltip': 'მიმდინარეობს სნეპშოტის აღდგენა {n}…',
   'canvas.zoomControls.exitFullscreen': 'სრული ეკრანიდან გამოსვლა',
   'canvas.zoomControls.fitCanvas': 'ტილოზე ადაპტირება',
@@ -889,8 +851,7 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'ფილიალი',
   'canvas.mindMapSlideOverlay.region': 'სლაიდ შოუს კონტროლი',
   'canvas.mindMapSlideOverlay.progress': 'სლაიდის პროგრესი, დააწკაპუნეთ გადასასვლელად',
-  'canvas.mindMapSlideOverlay.shortcuts':
-    'დააწკაპუნეთ ტილოზე ან დააჭირეთ ღილაკს Space/→ შემდეგი გვერდი · ← წინა გვერდი · მთავარი/დასრულება მთავარი/ბოლო გვერდი · Esc სლაიდშოუს გასასვლელად',
+  'canvas.mindMapSlideOverlay.shortcuts': 'დააწკაპუნეთ ტილოზე ან დააჭირეთ ღილაკს Space/→ შემდეგი გვერდი · ← წინა გვერდი · მთავარი/დასრულება მთავარი/ბოლო გვერდი · Esc სლაიდშოუს გასასვლელად',
   'canvas.mindMapSlideOverlay.exit': 'სლაიდშოუს გასვლა',
   'canvas.mindMapSlideOverlay.collapse': 'საკონტროლო ზოლის ჩაკეცვა',
   'canvas.mindMapSlideOverlay.expand': 'კონტროლის ზოლის გაფართოება',
@@ -901,15 +862,11 @@ export default {
   'canvas.zoomControls.collabTurnOff': 'დახურეთ ონლაინ თანამშრომლობა',
   'canvasPage.collaborationFooter': 'ონლაინ თანამშრომლობა',
   'canvasPage.collaborationFooterOwner': 'ონლაინ თანამშრომლობა {username}-ისთვის',
-  'canvasPage.collaborationFooterOwnerDiagram':
-    '"{diagramTitle}" სინერგიის ხატულა {username}-სთვის',
+  'canvasPage.collaborationFooterOwnerDiagram': '"{diagramTitle}" სინერგიის ხატულა {username}-სთვის',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」ონლაინ თანამშრომლობა',
-  'canvasPage.collaborationFooterSchool':
-    'მიმდინარეობს კამპუსში თანამშრომლობა — კოლეგებს შეუძლიათ შეუერთდნენ საუბრის სიიდან.',
-  'canvasPage.collaborationFooterSchoolDiagram':
-    'კამპუსში თანამშრომლობა "{diagramTitle}" მიმდინარეობს - კოლეგებს შეუძლიათ შეუერთდნენ საუბრის სიიდან.',
-  'canvasPage.collabRoomIdleEnding':
-    'ხატულათა კოლაბორაცია ავტომატურად დასრულდება უმოქმედობის შემდეგ დაახლოებით {seconds} წამის განმავლობაში - ხატების რედაქტირება შეიძლება გადაიდოს',
+  'canvasPage.collaborationFooterSchool': 'მიმდინარეობს კამპუსში თანამშრომლობა — კოლეგებს შეუძლიათ შეუერთდნენ საუბრის სიიდან.',
+  'canvasPage.collaborationFooterSchoolDiagram': 'კამპუსში თანამშრომლობა "{diagramTitle}" მიმდინარეობს - კოლეგებს შეუძლიათ შეუერთდნენ საუბრის სიიდან.',
+  'canvasPage.collabRoomIdleEnding': 'ხატულათა კოლაბორაცია ავტომატურად დასრულდება უმოქმედობის შემდეგ დაახლოებით {seconds} წამის განმავლობაში - ხატების რედაქტირება შეიძლება გადაიდოს',
   'conceptMap.focus.noResult': 'არანაირი შედეგი',
   'conceptMap.focus.validationRequestFailed': 'ვერიფიკაციის მოთხოვნა ვერ მოხერხდა',
   'diagram.aiGenerating': 'AI...',
@@ -940,8 +897,7 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'კვანძის ფუნქციის დამატება დამუშავების პროცესშია',
   'diagram.contextMenu.paste': 'პასტა',
   'diagram.contextMenu.warningCreateDiagramFirst': 'გთხოვთ, ჯერ შექმენით ხატულა',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff':
-    'გთხოვთ, ჯერ აირჩიოთ მსგავსების ან განსხვავების კვანძი',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'გთხოვთ, ჯერ აირჩიოთ მსგავსების ან განსხვავების კვანძი',
   'diagram.defaultNewConcept': 'ახალი კონცეფცია',
   'diagram.dimension.classificationAz': 'კლასიფიკაციის საფუძველი',
   'diagram.dimension.classificationEn': 'კლასიფიკაციის საფუძველი',
@@ -966,46 +922,31 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'ხელსაწყოთა ზოლის ჩაკეცვა',
   'canvas.mindMapSideToolbar.outline': 'იერარქიული მონახაზი',
   'canvas.mindMapSideToolbar.waterfall': 'AI ტვინის შტურმინგი',
-  'canvas.mindMapWaterfall.panelHint':
-    'აირჩიეთ კვანძი ფილიალის წინადადებების გენერირებისთვის და გადაიტანეთ ისინი ტილოზე ჩასართავად.',
-  'canvas.mindMapWaterfall.emptyHint':
-    'ჯერ არ არის შემოთავაზება, გთხოვთ, აირჩიოთ კვანძი ტილოზე ან დააწკაპუნეთ რეგენერაციისთვის.',
-  'canvas.mindMapWaterfall.dragHint':
-    'დააწკაპუნეთ მრავალ არჩევანზე და გადაიტანეთ იგი რუკის კვანძში ჩასართავად; გადაიტანეთ იგი ცარიელ სივრცეში, რომ დაამატოთ ის, როგორც პირველი დონის ფილიალი.',
-  'canvas.mindMapWaterfall.historyAddFromPalette':
-    'გადაიტანეთ კვანძები ხელოვნური ინტელექტის გონების შტორმიდან',
-  'canvas.mindMapOneSentence.intro':
-    'შეიყვანეთ თემა ან აღწერეთ სტრუქტურული მოთხოვნები, როგორიცაა ფილიალების რაოდენობა, კლასიფიკაციის ზომები, ნაბიჯები და ა.შ.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder':
-    'მაგალითად: პეკინის სამდღიანი ტურის გეგმა, ოთხი ფილიალი: ტანსაცმელი, კვება, განთავსება და ტრანსპორტირება',
+  'canvas.mindMapWaterfall.panelHint': 'აირჩიეთ კვანძი ფილიალის წინადადებების გენერირებისთვის და გადაიტანეთ ისინი ტილოზე ჩასართავად.',
+  'canvas.mindMapWaterfall.emptyHint': 'ჯერ არ არის შემოთავაზება, გთხოვთ, აირჩიოთ კვანძი ტილოზე ან დააწკაპუნეთ რეგენერაციისთვის.',
+  'canvas.mindMapWaterfall.dragHint': 'დააწკაპუნეთ მრავალ არჩევანზე და გადაიტანეთ იგი რუკის კვანძში ჩასართავად; გადაიტანეთ იგი ცარიელ სივრცეში, რომ დაამატოთ ის, როგორც პირველი დონის ფილიალი.',
+  'canvas.mindMapWaterfall.historyAddFromPalette': 'გადაიტანეთ კვანძები ხელოვნური ინტელექტის გონების შტორმიდან',
+  'canvas.mindMapOneSentence.intro': 'შეიყვანეთ თემა ან აღწერეთ სტრუქტურული მოთხოვნები, როგორიცაა ფილიალების რაოდენობა, კლასიფიკაციის ზომები, ნაბიჯები და ა.შ.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder': 'მაგალითად: პეკინის სამდღიანი ტურის გეგმა, ოთხი ფილიალი: ტანსაცმელი, კვება, განთავსება და ტრანსპორტირება',
   'canvas.mindMapOneSentence.examplesTitle': 'რეკომენდებული შთაგონება',
   'canvas.mindMapOneSentence.generateButton': 'დაიწყეთ გენერირება',
-  'canvas.mindMapOneSentence.example1':
-    'პეკინის სამდღიანი მოგზაურობის გეგმა, ოთხი ფილიალი: ტანსაცმელი, კვება, განთავსება და ტრანსპორტირება',
-  'canvas.mindMapOneSentence.example2':
-    'გამოიყენეთ SWOT „ახალი პროდუქტის გაშვების“ გასაანალიზებლად: ძლიერი, სუსტი მხარეები, შესაძლებლობები, საფრთხეები',
-  'canvas.mindMapOneSentence.example3':
-    'დაწყებითი სკოლის საბუნებისმეტყველო კლასი "წყლის სამი სახელმწიფო ცვლილება", მარტივი ენა, არაუმეტეს 6 სიტყვისა თითო დონეზე',
+  'canvas.mindMapOneSentence.example1': 'პეკინის სამდღიანი მოგზაურობის გეგმა, ოთხი ფილიალი: ტანსაცმელი, კვება, განთავსება და ტრანსპორტირება',
+  'canvas.mindMapOneSentence.example2': 'გამოიყენეთ SWOT „ახალი პროდუქტის გაშვების“ გასაანალიზებლად: ძლიერი, სუსტი მხარეები, შესაძლებლობები, საფრთხეები',
+  'canvas.mindMapOneSentence.example3': 'დაწყებითი სკოლის საბუნებისმეტყველო კლასი "წყლის სამი სახელმწიფო ცვლილება", მარტივი ენა, არაუმეტეს 6 სიტყვისა თითო დონეზე',
   'canvas.mindMapOneSentence.suggestion.add_node': 'დაამატეთ ჩინური ფილიალი',
   'canvas.mindMapOneSentence.suggestion.update_node': 'შეცვალეთ სასმელის ანალიზი სასმელის ანალიზზე',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'შეცვალეთ 2.1 მწვანე ჩაით',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint':
-    'ნომრის გააქტიურების შემდეგ შეგიძლიათ თქვათ "Change 2.1 to..." "Change the 2nd to..."',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'ნომრის გააქტიურების შემდეგ შეგიძლიათ თქვათ "Change 2.1 to..." "Change the 2nd to..."',
   'canvas.mindMapOneSentence.suggestion.update_center': 'თემა შეიცვალა ჩაი',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'წაშალეთ სასმელის ანალიზის ფილიალი',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'შეავსეთ ჩინეთის ფილიალი',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'დამეხმარეთ რუკის შევსებაში',
-  'canvas.mindMapOneSentence.suggestion.set_content_level':
-    'შეცვალეთ პროფესიული შინაარსი ზოგადი, დაწყებითი სკოლა, უმცროსი საშუალო სკოლა, საშუალო სკოლა, კოლეჯი, ზრდასრული ან ექსპერტი',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
-    'პროფესიონალური კონტენტი შეიცვალა {level}-ით',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
-    'მეშვიდე დონე შეესაბამება "პროფესიულ შინაარსს" ბოლოში',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
-    'ჩართეთ რიცხვები, ჩინური, წრეები, ასოები ან თავების ნომრები',
+  'canvas.mindMapOneSentence.suggestion.set_content_level': 'შეცვალეთ პროფესიული შინაარსი ზოგადი, დაწყებითი სკოლა, უმცროსი საშუალო სკოლა, საშუალო სკოლა, კოლეჯი, ზრდასრული ან ექსპერტი',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'პროფესიონალური კონტენტი შეიცვალა {level}-ით',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'მეშვიდე დონე შეესაბამება "პროფესიულ შინაარსს" ბოლოში',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'ჩართეთ რიცხვები, ჩინური, წრეები, ასოები ან თავების ნომრები',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'ჩართეთ {style} ნომერი',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
-    'შეგიძლიათ თქვათ "ჩართეთ ციფრული ნუმერაცია", "ჩართეთ ჩინური ნუმერაცია"',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'შეგიძლიათ თქვათ "ჩართეთ ციფრული ნუმერაცია", "ჩართეთ ჩინური ნუმერაცია"',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'ნომერი',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'ჩინური',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'წრე',
@@ -1015,8 +956,7 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'დამალული ნომერი',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'ახსენით ჩინეთის ეს ფილიალი',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'შემოიღეთ ეს კვანძი',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
-    'შეგიძლიათ თქვათ "ახსნა ჩინეთი" და "დანერგე ეს კვანძი"; კვანძის არჩევის შემდეგ, ასევე შეგიძლიათ თქვათ "დანერგე ეს".',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'შეგიძლიათ თქვათ "ახსნა ჩინეთი" და "დანერგე ეს კვანძი"; კვანძის არჩევის შემდეგ, ასევე შეგიძლიათ თქვათ "დანერგე ეს".',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'კვანძის მუშაობის სახელმძღვანელო',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'კვანძის მოქმედების სახელმძღვანელო',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'სახელით',
@@ -1027,88 +967,54 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'ხმოვანი შეყვანა',
   'canvas.mindMapOneSentence.photoButton': 'ატვირთეთ სურათები',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 ფოტოები',
-  'canvas.mindMapOneSentence.photoNeedsDiagram':
-    'გთხოვთ, სურათის ატვირთვამდე შეინახოთ ხატულა გალერეაში.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram': 'გთხოვთ, სურათის ატვირთვამდე შეინახოთ ხატულა გალერეაში.',
   'canvas.mindMapOneSentence.photoInvalidType': 'გთხოვთ, აირჩიოთ JPG, PNG ან WebP სურათი.',
   'canvas.mindMapOneSentence.photoTooLarge': 'სურათი ძალიან დიდია, მაქსიმუმ 10 მბ.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'გონების რუკა',
-  'canvas.mindMapOneSentence.photoHanddrawnReply':
-    'აღმოჩენილია ხელით დახატული გონებრივი რუკა "{topic}". გადაკეთებული ტილოზე, სტრუქტურის მონახაზი შენახულია დოკუმენტის შეჯამებაში.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
-    'აღმოჩენილია ხელით დახატული გონებრივი რუკა "{topic}". ხელახლა აშენებულია მშობლიურ ტილოზე, სტრუქტურის მონახაზი შენახულია დოკუმენტის შეჯამებაში. გალერეის სინქრონიზაცია არ დასრულებულა, გთხოვთ შეინახოთ ან სცადოთ ხელახლა.',
-  'canvas.mindMapOneSentence.photoOcrReply':
-    'ამოცნობილი სურათის ტექსტი:\n{excerpt}\n\nსრული ტექსტი შენახულია დოკუმენტის რეზიუმეში.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply': 'აღმოჩენილია ხელით დახატული გონებრივი რუკა "{topic}". გადაკეთებული ტილოზე, სტრუქტურის მონახაზი შენახულია დოკუმენტის შეჯამებაში.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'აღმოჩენილია ხელით დახატული გონებრივი რუკა "{topic}". ხელახლა აშენებულია მშობლიურ ტილოზე, სტრუქტურის მონახაზი შენახულია დოკუმენტის შეჯამებაში. გალერეის სინქრონიზაცია არ დასრულებულა, გთხოვთ შეინახოთ ან სცადოთ ხელახლა.',
+  'canvas.mindMapOneSentence.photoOcrReply': 'ამოცნობილი სურათის ტექსტი:\n{excerpt}\n\nსრული ტექსტი შენახულია დოკუმენტის რეზიუმეში.',
   'canvas.mindMapOneSentence.photoFailed': 'სურათის დამუშავება შეუძლებელია.',
-  'canvas.mindMapOneSentence.micDenied':
-    'მიკროფონი მიუწვდომელია, გთხოვთ, შეამოწმოთ ბრაუზერის ნებართვები',
+  'canvas.mindMapOneSentence.micDenied': 'მიკროფონი მიუწვდომელია, გთხოვთ, შეამოწმოთ ბრაუზერის ნებართვები',
   'canvas.mindMapOneSentence.ttsToggle': 'წაიკითხეთ ხმამაღლა გადამრთველი',
-  'canvas.mindMapOneSentence.kittyWelcome':
-    'გამარჯობა, მითხარით, რომელი გონების დიაგრამის დახატვა გსურთ, ან ნება მომეცით დაგეხმაროთ მოგვიანებით მის შეცვლაში.',
+  'canvas.mindMapOneSentence.kittyWelcome': 'გამარჯობა, მითხარით, რომელი გონების დიაგრამის დახატვა გსურთ, ან ნება მომეცით დაგეხმაროთ მოგვიანებით მის შეცვლაში.',
   'canvas.mindMapOneSentence.switchDiagramType': 'კარგი, გადართვა {type}-ზე…',
   'canvas.mindMapOneSentence.kittyGenerating': 'კარგი, რუკის გენერირება...',
-  'canvas.mindMapOneSentence.kittyGenerateDone':
-    'რუკა შეიქმნა. განაგრძეთ აკრეფა ფილიალის ან კვანძის შესაცვლელად.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed':
-    'რუკის შექმნა ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა ან შეცვალოთ აღწერა.',
-  'canvas.mindMapOneSentence.kittyEditFailed':
-    'მოდიფიკაციის დასრულება შეუძლებელია, გთხოვთ, სცადოთ ხელახლა სხვა სიტყვით.',
-  'canvas.mindMapOneSentence.kittyEditStale':
-    'ეს მოდიფიკაცია არ მოქმედებდა ტილოზე (შეიძლება ამოიწურა ან ცვლილება არ არის), გთხოვთ, სცადოთ ხელახლა.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
-    'Canvas-მა ვერ დაადასტურა ეს ცვლილება და რუკა დარჩა ისე, როგორც არის.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed':
-    'ადგილობრივი ფაილი შეიცვალა, მაგრამ სინქრონიზაცია ვერ მოხერხდა. გთხოვთ, სცადოთ მოგვიანებით.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed':
-    'ტილოს სინქრონიზაცია ვერ მოხერხდა. გთხოვთ, სცადოთ მოგვიანებით.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
-    'ტილოს სინქრონიზაცია ვერ მოხერხდა ({detail}), გთხოვთ, სცადოთ მოგვიანებით.',
-  'canvas.mindMapOneSentence.kittyEditBusy':
-    'რუკის გენერირება მიმდინარეობს, გთხოვთ, დაელოდოთ მის დასრულებას ცვლილებების შეტანამდე.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued':
-    '{models}-ის შედეგები ჯერ კიდევ გენერირებულია და თქვენი მოთხოვნა ავტომატურად შესრულდება დასრულების შემდეგ.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
-    'სხვა მოდელების შედეგები ჯერ კიდევ გენერირებულია და თქვენი მოთხოვნა ავტომატურად შესრულდება დასრულების შემდეგ.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming':
-    'სხვა მოდელები დასრულებულია და აგრძელებს თქვენი მოთხოვნის შესრულებას...',
+  'canvas.mindMapOneSentence.kittyGenerateDone': 'რუკა შეიქმნა. განაგრძეთ აკრეფა ფილიალის ან კვანძის შესაცვლელად.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed': 'რუკის შექმნა ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა ან შეცვალოთ აღწერა.',
+  'canvas.mindMapOneSentence.kittyEditFailed': 'მოდიფიკაციის დასრულება შეუძლებელია, გთხოვთ, სცადოთ ხელახლა სხვა სიტყვით.',
+  'canvas.mindMapOneSentence.kittyEditStale': 'ეს მოდიფიკაცია არ მოქმედებდა ტილოზე (შეიძლება ამოიწურა ან ცვლილება არ არის), გთხოვთ, სცადოთ ხელახლა.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Canvas-მა ვერ დაადასტურა ეს ცვლილება და რუკა დარჩა ისე, როგორც არის.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'ადგილობრივი ფაილი შეიცვალა, მაგრამ სინქრონიზაცია ვერ მოხერხდა. გთხოვთ, სცადოთ მოგვიანებით.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'ტილოს სინქრონიზაცია ვერ მოხერხდა. გთხოვთ, სცადოთ მოგვიანებით.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'ტილოს სინქრონიზაცია ვერ მოხერხდა ({detail}), გთხოვთ, სცადოთ მოგვიანებით.',
+  'canvas.mindMapOneSentence.kittyEditBusy': 'რუკის გენერირება მიმდინარეობს, გთხოვთ, დაელოდოთ მის დასრულებას ცვლილებების შეტანამდე.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued': '{models}-ის შედეგები ჯერ კიდევ გენერირებულია და თქვენი მოთხოვნა ავტომატურად შესრულდება დასრულების შემდეგ.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'სხვა მოდელების შედეგები ჯერ კიდევ გენერირებულია და თქვენი მოთხოვნა ავტომატურად შესრულდება დასრულების შემდეგ.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'სხვა მოდელები დასრულებულია და აგრძელებს თქვენი მოთხოვნის შესრულებას...',
   'canvas.mindMapOneSentence.requestQueued': 'რიგში დგომა',
   'canvas.mindMapOneSentence.requestFailed': 'არ დასრულებულა',
-  'canvas.mindMapOneSentence.kittyEditAccessDenied':
-    'თქვენ ამჟამად არ გაქვთ ამ რუკის შეცვლის უფლება.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision':
-    'რუკა ახლახან განახლდა და ამ მოდიფიკაციას ვადა გაუვიდა. გთხოვთ, კვლავ განაცხადოთ თქვენი მოდიფიკაცია.',
-  'canvas.mindMapOneSentence.kittyEditTimeout':
-    'ამ მოდიფიკაციის დრო ამოიწურა და შესაძლოა რუკა არ განახლებულიყო. გთხოვთ, სცადოთ ხელახლა.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner':
-    'რედაქტირებადი ტილო ამჟამად ვერ მოიძებნება. გთხოვთ, დარწმუნდით, რომ ტილო ღიაა და სცადეთ ხელახლა.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed':
-    'უკაცრავად, კვანძის დამატება ვერ მოხერხდა. გთხოვთ, დაადასტუროთ სახელი და სცადოთ ხელახლა.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
-    'უკაცრავად, კვანძის შეცვლა შეუძლებელია. გთხოვთ, დაადასტუროთ სახელი და სცადოთ ხელახლა.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed':
-    'უკაცრავად, თემის განახლება ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
-    'უკაცრავად, კვანძის წაშლა ვერ მოხერხდა. გთხოვთ, დაადასტუროთ სახელი და სცადოთ ხელახლა.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
-    'უკაცრავად, ამ ფილიალის ავტომატური დასრულება არ არის. შეგიძლიათ კვლავ თქვათ "ავტომატური დასრულება".',
+  'canvas.mindMapOneSentence.kittyEditAccessDenied': 'თქვენ ამჟამად არ გაქვთ ამ რუკის შეცვლის უფლება.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'რუკა ახლახან განახლდა და ამ მოდიფიკაციას ვადა გაუვიდა. გთხოვთ, კვლავ განაცხადოთ თქვენი მოდიფიკაცია.',
+  'canvas.mindMapOneSentence.kittyEditTimeout': 'ამ მოდიფიკაციის დრო ამოიწურა და შესაძლოა რუკა არ განახლებულიყო. გთხოვთ, სცადოთ ხელახლა.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner': 'რედაქტირებადი ტილო ამჟამად ვერ მოიძებნება. გთხოვთ, დარწმუნდით, რომ ტილო ღიაა და სცადეთ ხელახლა.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed': 'უკაცრავად, კვანძის დამატება ვერ მოხერხდა. გთხოვთ, დაადასტუროთ სახელი და სცადოთ ხელახლა.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'უკაცრავად, კვანძის შეცვლა შეუძლებელია. გთხოვთ, დაადასტუროთ სახელი და სცადოთ ხელახლა.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'უკაცრავად, თემის განახლება ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'უკაცრავად, კვანძის წაშლა ვერ მოხერხდა. გთხოვთ, დაადასტუროთ სახელი და სცადოთ ხელახლა.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'უკაცრავად, ამ ფილიალის ავტომატური დასრულება არ არის. შეგიძლიათ კვლავ თქვათ "ავტომატური დასრულება".',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'ეს ფილიალი დასრულებულია.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'ეს ფილიალები დასრულებულია.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
-    'ზოგიერთი ფილიალი დასრულებულია, ზოგი კი არა. შეგიძლიათ კვლავ თქვათ "ავტომატური დასრულება".',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'ზოგიერთი ფილიალი დასრულებულია, ზოგი კი არა. შეგიძლიათ კვლავ თქვათ "ავტომატური დასრულება".',
   'canvas.mindMapOneSentence.kittyWorking': 'კარგი, მუშავდება...',
-  'canvas.mindMapOneSentence.kittyUnavailable':
-    'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
-  'canvas.mindMapOneSentence.kittyConnectFailed':
-    'ამ მომენტში ტილო Kitty-თან დაკავშირება შეუძლებელია. გთხოვთ, დაადასტუროთ, რომ რუკა ღიაა კომპიუტერზე და სცადოთ ხელახლა.',
+  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
+  'canvas.mindMapOneSentence.kittyConnectFailed': 'ამ მომენტში ტილო Kitty-თან დაკავშირება შეუძლებელია. გთხოვთ, დაადასტუროთ, რომ რუკა ღიაა კომპიუტერზე და სცადოთ ხელახლა.',
   'canvas.mindMapOneSentence.clarifyChoices': 'გთხოვთ აირჩიოთ ერთი',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
-    'მობილური ტელეფონი Kitty აღმოჩენილია და უკავშირდება ამ სურათს. გთხოვთ, ხანგრძლივად დააჭიროთ სალაპარაკოდ ან აკრიფოთ მობილურ ტელეფონზე. კომპიუტერზე აკრეფა შეჩერებულია.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint':
-    'კიტიმ მობილურ ტელეფონზე კიდევ ერთი რუკა გახსნა. გთხოვთ, დაასინქრონოთ ის თქვენს ტელეფონში, ან გახსენით რუკა აქ.',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder':
-    'გთხოვთ შეიყვანოთ Kitty თქვენს ტელეფონზე…',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'მობილური ტელეფონი Kitty აღმოჩენილია და უკავშირდება ამ სურათს. გთხოვთ, ხანგრძლივად დააჭიროთ სალაპარაკოდ ან აკრიფოთ მობილურ ტელეფონზე. კომპიუტერზე აკრეფა შეჩერებულია.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint': 'კიტიმ მობილურ ტელეფონზე კიდევ ერთი რუკა გახსნა. გთხოვთ, დაასინქრონოთ ის თქვენს ტელეფონში, ან გახსენით რუკა აქ.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'გთხოვთ შეიყვანოთ Kitty თქვენს ტელეფონზე…',
   'canvas.mindMapNodeExplain.titleFallback': 'კვანძის ახსნა',
-  'canvas.mindMapNodeExplain.requestFailed':
-    'ამჟამად ახსნა შეუძლებელია, გთხოვთ, სცადოთ მოგვიანებით.',
+  'canvas.mindMapNodeExplain.requestFailed': 'ამჟამად ახსნა შეუძლებელია, გთხოვთ, სცადოთ მოგვიანებით.',
   'canvas.mindMapNodeExplain.thinking': 'ფიქრი',
   'canvas.mindMapNodeExplain.thinkingDone': 'დაასრულა ფიქრი',
   'canvas.mindMapNodeExplain.pageStats': 'ნაპოვნია {found} გვერდი, წაიკითხეთ {fetched} გვერდი',
@@ -1125,51 +1031,38 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'ჩატის ისტორია',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'ფაილის ატვირთვა',
   'canvas.mindMapDocumentSummary.tabPaste': 'ტექსტის ჩასმა',
-  'canvas.mindMapDocumentSummary.pasteHintLite':
-    'ჩასვით ქაღალდებში, შენიშვნებში ან შეხვედრის ოქმებში და ჩვენ დავაზუსტებთ სტრუქტურას და შევქმნით გონების რუკას.',
+  'canvas.mindMapDocumentSummary.pasteHintLite': 'ჩასვით ქაღალდებში, შენიშვნებში ან შეხვედრის ოქმებში და ჩვენ დავაზუსტებთ სტრუქტურას და შევქმნით გონების რუკას.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'ჩატის ისტორია',
-  'canvas.mindMapDocumentSummary.intro':
-    'ძირითადი წერტილების დახვეწა და უფრო ზუსტი გონებრივი რუქების შექმნა',
+  'canvas.mindMapDocumentSummary.intro': 'ძირითადი წერტილების დახვეწა და უფრო ზუსტი გონებრივი რუქების შექმნა',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'დააწკაპუნეთ ფაილის ასატვირთად',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint':
-    'მხარდაჭერა PDF, Word, PPT, Excel, ტექსტი, სურათები, აუდიო; შენარჩუნებულია მხოლოდ ამოღებული Markdown',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'მხარდაჭერა PDF, Word, PPT, Excel, ტექსტი, სურათები, აუდიო; შენარჩუნებულია მხოლოდ ამოღებული Markdown',
   'canvas.mindMapDocumentSummary.invalidFileType': 'ფაილის ეს ტიპი არ არის მხარდაჭერილი',
   'canvas.mindMapDocumentSummary.saveContent': 'კონტენტის შენახვა',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'აიღეთ და შეინახეთ',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'ვებ კონტენტის ცოცხალი...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite':
-    'ჩასვით საჯარო ვებ გვერდის ბმული და ჩვენ მაქსიმალურად ვეცდებით, გადავხედოთ ტექსტს და შევინახოთ როგორც Markdown.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
-    'ბმულის უშუალოდ ჩასმა სერვერის მიერ იქნება შენახული და თქვენი შესვლის სტატუსის გამოყენება შეუძლებელია. ზოგიერთი გვერდი, რომელიც მოითხოვს შესვლას ან ნებართვას, შესაძლოა სრულად არ იყოს აღბეჭდილი. ვებ გვერდის სრული სურათისთვის, გთხოვთ, გამოიყენოთ Chrome გაფართოება.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite': 'ჩასვით საჯარო ვებ გვერდის ბმული და ჩვენ მაქსიმალურად ვეცდებით, გადავხედოთ ტექსტს და შევინახოთ როგორც Markdown.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'ბმულის უშუალოდ ჩასმა სერვერის მიერ იქნება შენახული და თქვენი შესვლის სტატუსის გამოყენება შეუძლებელია. ზოგიერთი გვერდი, რომელიც მოითხოვს შესვლას ან ნებართვას, შესაძლოა სრულად არ იყოს აღბეჭდილი. ვებ გვერდის სრული სურათისთვის, გთხოვთ, გამოიყენოთ Chrome გაფართოება.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'ჩამოტვირთეთ Chrome გაფართოება',
   'canvas.mindMapDocumentSummary.statusExtracting': 'მიმდინარეობს ამოღება…',
   'canvas.mindMapDocumentSummary.stageStarting': 'მომზადებაში…',
-  'canvas.mindMapDocumentSummary.stageConverting':
-    'მიმდინარეობს მოძველებული Office ფაილების კონვერტაცია…',
+  'canvas.mindMapDocumentSummary.stageConverting': 'მიმდინარეობს მოძველებული Office ფაილების კონვერტაცია…',
   'canvas.mindMapDocumentSummary.stageExtracting': 'მიმდინარეობს ტექსტის ამოღება...',
   'canvas.mindMapDocumentSummary.stageOcr': 'სურათის ტექსტის ამოცნობა...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'მიმდინარეობს აუდიოს ტრანსკრიფცია…',
   'canvas.mindMapDocumentSummary.stageStoring': 'მოპოვების შედეგების შენახვა…',
-  'canvas.mindMapDocumentSummary.replaceSourceHint':
-    'ხელახლა ატვირთვა ჩაანაცვლებს ამ სურათის ამჟამინდელ ერთადერთ წყაროს',
+  'canvas.mindMapDocumentSummary.replaceSourceHint': 'ხელახლა ატვირთვა ჩაანაცვლებს ამ სურათის ამჟამინდელ ერთადერთ წყაროს',
   'canvas.mindMapDocumentSummary.fromSource': '{name}-დან',
   'canvas.mindMapDocumentSummary.deleteSource': 'ამოიღეთ წყარო',
-  'canvas.mindMapDocumentSummary.sourceDeleted':
-    'წყარო წაშლილია და მისი ხელახლა ატვირთვა შესაძლებელია',
+  'canvas.mindMapDocumentSummary.sourceDeleted': 'წყარო წაშლილია და მისი ხელახლა ატვირთვა შესაძლებელია',
   'canvas.mindMapDocumentSummary.extractStarted': 'მიმდინარეობს კონტენტის ამოღება...',
   'canvas.mindMapDocumentSummary.extractFailed': 'ამ ფაილიდან ტექსტის ამოღება შეუძლებელია',
-  'canvas.mindMapDocumentSummary.sourceBoundHint':
-    'მარკდაუნი მზად არის. შესაძლებელია გონების რუქების გენერირება, ან წყაროს წაშლა და ხელახლა ატვირთვა.',
-  'canvas.mindMapDocumentSummary.deleteToRetry':
-    'გთხოვთ, წაშალოთ ეს წყარო ვებ ბმულის ატვირთვამდე, ჩასმამდე ან ხელახლა ჩასმამდე.',
-  'canvas.mindMapDocumentSummary.chatIntroLite':
-    'ჩამოტვირთეთ ფაილის წაკითხვის ინსტრუმენტი, შეიყვანეთ დაწყვილების კოდი და გაგზავნეთ WeChat ან DingTalk ჩატის ისტორია ამ სქემაზე.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint': 'მარკდაუნი მზად არის. შესაძლებელია გონების რუქების გენერირება, ან წყაროს წაშლა და ხელახლა ატვირთვა.',
+  'canvas.mindMapDocumentSummary.deleteToRetry': 'გთხოვთ, წაშალოთ ეს წყარო ვებ ბმულის ატვირთვამდე, ჩასმამდე ან ხელახლა ჩასმამდე.',
+  'canvas.mindMapDocumentSummary.chatIntroLite': 'ჩამოტვირთეთ ფაილის წაკითხვის ინსტრუმენტი, შეიყვანეთ დაწყვილების კოდი და გაგზავნეთ WeChat ან DingTalk ჩატის ისტორია ამ სქემაზე.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'ჩატის ისტორია მიღებულია',
-  'canvas.mindMapDocumentSummary.chatDoneLite':
-    'ჩატის ისტორია შენახულია და მისი გენერირება შესაძლებელია დაწკაპუნებით',
+  'canvas.mindMapDocumentSummary.chatDoneLite': 'ჩატის ისტორია შენახულია და მისი გენერირება შესაძლებელია დაწკაპუნებით',
   'canvas.mindMapDocumentSummary.corpusStatus': 'ინდექსირებული {completed}/{total} წყაროები',
-  'canvas.mindMapDocumentSummary.noSources':
-    'წყარო ჯერ არ არის, გთხოვთ, დაამატოთ ის ქვემოთ ჩანართში.',
+  'canvas.mindMapDocumentSummary.noSources': 'წყარო ჯერ არ არის, გთხოვთ, დაამატოთ ის ქვემოთ ჩანართში.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'მონაცემთა ბაზა ჯერ არ შექმნილა',
   'canvas.mindMapDocumentSummary.addSource': 'წყაროს დამატება',
   'canvas.mindMapDocumentSummary.addToCorpus': 'მონაცემთა ბაზაში დამატება',
@@ -1178,65 +1071,44 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'ინდექსირება…',
   'canvas.mindMapDocumentSummary.statusFailed': 'მარცხი',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'ცოდნის სივრცე არ არის ჩართული',
-  'canvas.mindMapDocumentSummary.featureDisabledHint':
-    'დოკუმენტების შეჯამება ხელმისაწვდომია, როდესაც ჩართულია ცოდნის სივრცის ფუნქცია.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint':
-    'გთხოვთ, ჯერ შეინახოთ დიაგრამა, რომ დააკავშიროთ პაკეტი და ჩართოთ RAG-ის მოძიება.',
-  'canvas.mindMapDocumentSummary.chatIntro':
-    'ჩამოტვირთეთ ფაილის წაკითხვის ინსტრუმენტი, შეიყვანეთ დაწყვილების კოდი ქვემოთ და გაგზავნეთ WeChat ან DingTalk ჩატის ჩანაწერები ამ მონაცემთა ბაზაში.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint': 'დოკუმენტების შეჯამება ხელმისაწვდომია, როდესაც ჩართულია ცოდნის სივრცის ფუნქცია.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint': 'გთხოვთ, ჯერ შეინახოთ დიაგრამა, რომ დააკავშიროთ პაკეტი და ჩართოთ RAG-ის მოძიება.',
+  'canvas.mindMapDocumentSummary.chatIntro': 'ჩამოტვირთეთ ფაილის წაკითხვის ინსტრუმენტი, შეიყვანეთ დაწყვილების კოდი ქვემოთ და გაგზავნეთ WeChat ან DingTalk ჩატის ჩანაწერები ამ მონაცემთა ბაზაში.',
   'canvas.mindMapDocumentSummary.pairingCode': 'დაწყვილების კოდი',
   'canvas.mindMapDocumentSummary.startPairingCode': 'მიიღეთ დაწყვილების კოდი',
   'canvas.mindMapDocumentSummary.pairingExpires': 'ძალაშია {minutes} წუთში',
-  'canvas.mindMapDocumentSummary.downloadReader':
-    'ჩამოტვირთეთ ფაილის წაკითხვის ინსტრუმენტი (Windows)',
+  'canvas.mindMapDocumentSummary.downloadReader': 'ჩამოტვირთეთ ფაილის წაკითხვის ინსტრუმენტი (Windows)',
   'canvas.mindMapDocumentSummary.chatWaiting': 'ელოდება ატვირთვას…',
-  'canvas.mindMapDocumentSummary.chatReceived':
-    'ჩატის ისტორია მიღებულია და დაემატა მონაცემთა ბაზას',
+  'canvas.mindMapDocumentSummary.chatReceived': 'ჩატის ისტორია მიღებულია და დაემატა მონაცემთა ბაზას',
   'canvas.mindMapDocumentSummary.chatIndexing': 'მიმდინარეობს ჩეთის ისტორიის ინდექსირება...',
   'canvas.mindMapDocumentSummary.chatDone': 'ჩეთის ისტორია დაემატა მონაცემთა ბაზას',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed':
-    'ატვირთვა ან ინდექსირება ვერ მოხერხდა, გთხოვთ, განაახლოთ დაწყვილების კოდი და სცადოთ ხელახლა',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'ატვირთვა ან ინდექსირება ვერ მოხერხდა, გთხოვთ, განაახლოთ დაწყვილების კოდი და სცადოთ ხელახლა',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'დაწყვილების კოდის შექმნა შეუძლებელია',
-  'canvas.mindMapDocumentSummary.chatExpired':
-    'დაწყვილების კოდს ვადა გაუვიდა, გთხოვთ განაახლოთ ახალი კოდის მისაღებად',
+  'canvas.mindMapDocumentSummary.chatExpired': 'დაწყვილების კოდს ვადა გაუვიდა, გთხოვთ განაახლოთ ახალი კოდის მისაღებად',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'განაახლეთ დაწყვილების კოდი',
-  'canvas.mindMapDocumentSummary.sessionStartFailed':
-    'დოკუმენტის შემაჯამებელი სესიის დაწყება შეუძლებელია',
-  'canvas.mindMapDocumentSummary.imageTooLarge':
-    'სურათი ძალიან დიდია, გთხოვთ, ატვირთოთ ფაილი 10 მბ-ის ფარგლებში',
-  'canvas.mindMapDocumentSummary.generateNoCorpus':
-    'გთხოვთ, ჯერ დაამატოთ მინიმუმ ერთი წყარო, შემდეგ დააწკაპუნეთ გენერირებაზე',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
-    'გთხოვთ, ჯერ ატვირთოთ, ჩასვით ან დაათვალიეროთ ვებ კონტენტი, შემდეგ დააწკაპუნეთ გენერირებაზე',
+  'canvas.mindMapDocumentSummary.sessionStartFailed': 'დოკუმენტის შემაჯამებელი სესიის დაწყება შეუძლებელია',
+  'canvas.mindMapDocumentSummary.imageTooLarge': 'სურათი ძალიან დიდია, გთხოვთ, ატვირთოთ ფაილი 10 მბ-ის ფარგლებში',
+  'canvas.mindMapDocumentSummary.generateNoCorpus': 'გთხოვთ, ჯერ დაამატოთ მინიმუმ ერთი წყარო, შემდეგ დააწკაპუნეთ გენერირებაზე',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'გთხოვთ, ჯერ ატვირთოთ, ჩასვით ან დაათვალიეროთ ვებ კონტენტი, შემდეგ დააწკაპუნეთ გენერირებაზე',
   'canvas.mindMapDocumentSummary.collabDisabled': 'მიუწვდომელია პირდაპირი თანამშრომლობის დროს',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'წყარო დამატებულია მონაცემთა ბაზაში',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite':
-    'კონტენტი შენახულია, შეგიძლიათ დააწკაპუნოთ გონებრივი რუკის გენერირებისთვის',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'კონტენტი შენახულია, შეგიძლიათ დააწკაპუნოთ გონებრივი რუკის გენერირებისთვის',
   'canvas.mindMapDocumentSummary.ingestFailed': 'წყაროს დამატება ვერ მოხერხდა',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'ადგილობრივი დოკუმენტაცია:',
   'canvas.mindMapDocumentSummary.uploadDocHint': 'დააწკაპუნეთ Word ან PDF დოკუმენტების ასატვირთად',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint':
-    'ჩვენ ავტომატურად გავაანალიზებთ დოკუმენტის შინაარსს და დავაზუსტებთ სტრუქტურას',
-  'canvas.mindMapDocumentSummary.pasteLabel':
-    'ან პირდაპირ ჩასვით ნებისმიერი გრძელი ტექსტური ჩანაწერი:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder':
-    'აქ თავისუფლად შეგიძლიათ ჩასვათ ესეს ფრაგმენტები, წაკითხული რეზიუმეები, სამუშაო დისკუსიის ოქმები, მოთხოვნები დოკუმენტები და ა.შ. ჩვენ დაგიხარისხებთ ფენად!',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'ჩვენ ავტომატურად გავაანალიზებთ დოკუმენტის შინაარსს და დავაზუსტებთ სტრუქტურას',
+  'canvas.mindMapDocumentSummary.pasteLabel': 'ან პირდაპირ ჩასვით ნებისმიერი გრძელი ტექსტური ჩანაწერი:',
+  'canvas.mindMapDocumentSummary.pastePlaceholder': 'აქ თავისუფლად შეგიძლიათ ჩასვათ ესეს ფრაგმენტები, წაკითხული რეზიუმეები, სამუშაო დისკუსიის ოქმები, მოთხოვნები დოკუმენტები და ა.შ. ჩვენ დაგიხარისხებთ ფენად!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'სურათების ატვირთვა:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'დააწკაპუნეთ JPG, PNG სურათების ასატვირთად',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint':
-    'ხელით დახატული გონების რუქები ავტომატურად გადაკეთდება ტილოზე; ჩვეულებრივი სურათები ამოიღებს ტექსტს.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
-    'ხელით დახატული გონებრივი რუქები იდენტიფიცირებული და რეკონსტრუირებულია ტილოზე',
-  'canvas.mindMapDocumentSummary.visionProgressDetecting':
-    'ხელით დახატული გონებრივი რუქების ამოცნობა...',
-  'canvas.mindMapDocumentSummary.imageOcrHint':
-    'მხარს უჭერს ტექსტის შემცველ სურათებს, როგორიცაა ნოტების ეკრანის ანაბეჭდები, დაფის ფოტოები და დასკანირებული დოკუმენტები.',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'ხელით დახატული გონების რუქები ავტომატურად გადაკეთდება ტილოზე; ჩვეულებრივი სურათები ამოიღებს ტექსტს.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'ხელით დახატული გონებრივი რუქები იდენტიფიცირებული და რეკონსტრუირებულია ტილოზე',
+  'canvas.mindMapDocumentSummary.visionProgressDetecting': 'ხელით დახატული გონებრივი რუქების ამოცნობა...',
+  'canvas.mindMapDocumentSummary.imageOcrHint': 'მხარს უჭერს ტექსტის შემცველ სურათებს, როგორიცაა ნოტების ეკრანის ანაბეჭდები, დაფის ფოტოები და დასკანირებული დოკუმენტები.',
   'canvas.mindMapDocumentSummary.removeImage': 'სურათის ამოღება',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'ვებ ბმული:',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
-    'ჩასვით სტატიის, ბლოგის ან ახალი ამბების გვერდის ბმული',
-  'canvas.mindMapDocumentSummary.webLinkHint':
-    'ჩვენ გადავხედავთ ვებ გვერდის ტექსტს და დავამატებთ მას მონაცემთა ბაზაში ინდექსაციისთვის.',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'ჩასვით სტატიის, ბლოგის ან ახალი ამბების გვერდის ბმული',
+  'canvas.mindMapDocumentSummary.webLinkHint': 'ჩვენ გადავხედავთ ვებ გვერდის ტექსტს და დავამატებთ მას მონაცემთა ბაზაში ინდექსაციისთვის.',
   'canvas.mindMapDocumentSummary.generateButton': 'შექმენით გონებრივი რუქები',
   'canvas.mindMapDocumentSummary.generateSuccess': 'გონების რუკა შეიქმნა',
   'canvas.mindMapDocumentSummary.generateFailed': 'თაობა ვერ მოხერხდა, გთხოვთ, სცადოთ მოგვიანებით',
@@ -1245,57 +1117,41 @@ export default {
   'canvas.mindMapDocumentSummary.emptyUrl': 'გთხოვთ შეიყვანოთ ვებ ბმული',
   'canvas.mindMapDocumentSummary.invalidDocType': 'მხარს უჭერს მხოლოდ Word (.docx) და PDF ფაილებს',
   'canvas.mindMapDocumentSummary.invalidImageType': 'მხარს უჭერს მხოლოდ JPG და PNG სურათებს',
-  'canvas.mindMapDocumentSummary.docTooLarge':
-    'დოკუმენტი ძალიან დიდია, გთხოვთ, ატვირთოთ ფაილი 20 მბ-ის ფარგლებში',
-  'canvas.mindMapDocumentSummary.pasteTooLong':
-    'ჩასმული ტექსტი აჭარბებს მოდელის შეყვანის ლიმიტს (დაახლოებით 900000 სიმბოლო), გთხოვთ, შეამციროთ იგი და სცადოთ ხელახლა.',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel':
-    'ამოღებული ტექსტი აჭარბებს მოდელის შეყვანის ლიმიტს (დაახლოებით 900,000 სიმბოლო / qwen3.6-flash 991K ჟეტონები), გთხოვთ, გამოიყენოთ უფრო მოკლე დოკუმენტი.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel':
-    'ამ ფაილიდან ამოღებული ტექსტი ძალიან გრძელია და მოდელზე გაგზავნა შეუძლებელია. გთხოვთ, ატვირთოთ უფრო მოკლე დოკუმენტი (ამოღებული ტექსტი დაახლოებით 900000 სიმბოლოს ფარგლებში)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared':
-    'შენახული ამონაწერი აკლია ან არ იყო სინქრონიზებული მეხსიერებასთან და ავტომატურად გასუფთავდა. გთხოვთ, ხელახლა ატვირთოთ ან ჩასვით დოკუმენტი.',
-  'canvas.mindMapDocumentSummary.contentFiltered':
-    'კონტენტმა არ გაიარა უსაფრთხოების განხილვა. გთხოვთ შეცვალოთ ტექსტი და სცადოთ ხელახლა.',
+  'canvas.mindMapDocumentSummary.docTooLarge': 'დოკუმენტი ძალიან დიდია, გთხოვთ, ატვირთოთ ფაილი 20 მბ-ის ფარგლებში',
+  'canvas.mindMapDocumentSummary.pasteTooLong': 'ჩასმული ტექსტი აჭარბებს მოდელის შეყვანის ლიმიტს (დაახლოებით 900000 სიმბოლო), გთხოვთ, შეამციროთ იგი და სცადოთ ხელახლა.',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'ამოღებული ტექსტი აჭარბებს მოდელის შეყვანის ლიმიტს (დაახლოებით 900,000 სიმბოლო / qwen3.6-flash 991K ჟეტონები), გთხოვთ, გამოიყენოთ უფრო მოკლე დოკუმენტი.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'ამ ფაილიდან ამოღებული ტექსტი ძალიან გრძელია და მოდელზე გაგზავნა შეუძლებელია. გთხოვთ, ატვირთოთ უფრო მოკლე დოკუმენტი (ამოღებული ტექსტი დაახლოებით 900000 სიმბოლოს ფარგლებში)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared': 'შენახული ამონაწერი აკლია ან არ იყო სინქრონიზებული მეხსიერებასთან და ავტომატურად გასუფთავდა. გთხოვთ, ხელახლა ატვირთოთ ან ჩასვით დოკუმენტი.',
+  'canvas.mindMapDocumentSummary.contentFiltered': 'კონტენტმა არ გაიარა უსაფრთხოების განხილვა. გთხოვთ შეცვალოთ ტექსტი და სცადოთ ხელახლა.',
   'canvas.mindMapSideToolbar.learningSheet': 'ჩაღრმავებული ფრჩხილის დიაგრამა',
   'canvas.mobile.learningSheet': 'სასწავლო ფურცელი',
-  'canvas.mobile.learningSheetCustomDesc':
-    'დააწკაპუნეთ კვანძზე, რათა გამოაშროთ და კვლავ დააწკაპუნეთ მის აღსადგენად.',
+  'canvas.mobile.learningSheetCustomDesc': 'დააწკაპუნეთ კვანძზე, რათა გამოაშროთ და კვლავ დააწკაპუნეთ მის აღსადგენად.',
   'canvas.mindMapSideToolbar.oneSentence': 'საუბრის მოდიფიკაცია',
   'canvas.mindMapSideToolbar.mindClassroom': 'აზროვნების სალექციო დარბაზი',
   'canvas.mindClassroom.title': 'აზროვნების სალექციო დარბაზი',
-  'canvas.mindClassroom.intro':
-    'ახსენი რუკის გარშემო: შეგიძლიათ აირჩიოთ ტილო ხმოვანი ტური ან ორსვეტიანი სლაიდის ახსნა.',
-  'canvas.mindClassroom.lead':
-    'მიეცით AI მასწავლებელს საშუალება გესაუბროთ ამ გონებრივი რუკის გარშემო',
+  'canvas.mindClassroom.intro': 'ახსენი რუკის გარშემო: შეგიძლიათ აირჩიოთ ტილო ხმოვანი ტური ან ორსვეტიანი სლაიდის ახსნა.',
+  'canvas.mindClassroom.lead': 'მიეცით AI მასწავლებელს საშუალება გესაუბროთ ამ გონებრივი რუკის გარშემო',
   'canvas.mindClassroom.mascotBubble': 'სააზროვნო ლექციების დარბაზი აქ არის!',
   'canvas.mindClassroom.mascotDismiss': 'ჩასვით ბოლოში',
-  'canvas.mindClassroom.audienceLine':
-    'ამჟამინდელი აუდიტორია: {level} (ქვემოდან [პროფესიული შინაარსი])',
+  'canvas.mindClassroom.audienceLine': 'ამჟამინდელი აუდიტორია: {level} (ქვემოდან [პროფესიული შინაარსი])',
   'canvas.mindClassroom.start': 'დაიწყეთ ახსნა',
   'canvas.mindClassroom.startComingSoon': 'Coming soon — stay tuned',
-  'canvas.mindClassroom.startPreview':
-    'არჩეულია "{mastery}" · "{presentation}" · "{tone}" · აუდიტორია "{audience}". სისტემაში შესვლის შემდეგ რიგში დგომა სალექციო ჩანაწერების/სწავლების გეგმების გენერირებისთვის; ვიზიტორები იყენებენ ადგილობრივ შაბლონებს.',
+  'canvas.mindClassroom.startPreview': 'არჩეულია "{mastery}" · "{presentation}" · "{tone}" · აუდიტორია "{audience}". სისტემაში შესვლის შემდეგ რიგში დგომა სალექციო ჩანაწერების/სწავლების გეგმების გენერირებისთვის; ვიზიტორები იყენებენ ადგილობრივ შაბლონებს.',
   'canvas.mindClassroom.queue.queued': 'უკვე შეუერთდა გაკვეთილების რიგს…',
   'canvas.mindClassroom.queue.planning': 'სალექციო ჩანაწერების/სწავლების გეგმების გენერირება...',
   'canvas.mindClassroom.queue.transcriptBranch': 'ფილიალის გაკვეთილის გეგმების წერა {name}',
-  'canvas.mindClassroom.queue.transcriptRemaining':
-    'გაკვეთილის სხვა გეგმების დაწერა ({done}/{total})',
+  'canvas.mindClassroom.queue.transcriptRemaining': 'გაკვეთილის სხვა გეგმების დაწერა ({done}/{total})',
   'canvas.mindClassroom.queue.transcript': 'სალექციო ჩანაწერების/გაკვეთილის გეგმების წერა...',
   'canvas.mindClassroom.queue.generating': 'სლაიდშოუს გენერირება…',
   'canvas.mindClassroom.queue.loadingVoice': 'იტვირთება ხმები…',
   'canvas.mindClassroom.queue.ready': 'შეუძლია ლექციის დაწყება',
-  'canvas.mindClassroom.queue.readyHint':
-    'ლექციის ჩანაწერები/გაკვეთილის გეგმები მზად არის და ლექცია შეიძლება დაიწყოს.',
+  'canvas.mindClassroom.queue.readyHint': 'ლექციის ჩანაწერები/გაკვეთილის გეგმები მზად არის და ლექცია შეიძლება დაიწყოს.',
   'canvas.mindClassroom.queue.failed': 'ახსენით მომზადების წარუმატებლობა',
   'canvas.mindClassroom.queue.cancel': 'რიგის გაუქმება',
   'canvas.mindClassroom.queue.restart': 'გადაწერეთ გაკვეთილის გეგმები',
-  'canvas.mindClassroom.queue.restartHint':
-    'ლექციების ჩანაწერების/გაკვეთილის გეგმების რეგენერაცია მიმდინარე შერჩევით',
-  'canvas.mindClassroom.queue.guestHint':
-    'სტუმრები იყენებენ ლოკალურ შაბლონებს განმარტებებისთვის; სისტემაში შესვლის შემდეგ, ძრავა წარმოქმნის ლექციის ჩანაწერებს/სწავლების გეგმებს.',
-  'canvas.mindClassroom.queue.loginRequired':
-    'გთხოვთ, პირველ რიგში შეხვიდეთ ახსნა-განმარტების დაწყებამდე.',
+  'canvas.mindClassroom.queue.restartHint': 'ლექციების ჩანაწერების/გაკვეთილის გეგმების რეგენერაცია მიმდინარე შერჩევით',
+  'canvas.mindClassroom.queue.guestHint': 'სტუმრები იყენებენ ლოკალურ შაბლონებს განმარტებებისთვის; სისტემაში შესვლის შემდეგ, ძრავა წარმოქმნის ლექციის ჩანაწერებს/სწავლების გეგმებს.',
+  'canvas.mindClassroom.queue.loginRequired': 'გთხოვთ, პირველ რიგში შეხვიდეთ ახსნა-განმარტების დაწყებამდე.',
   'canvas.mindClassroom.queue.preparing': 'ახსნისთვის ემზადება...',
   'canvas.mindClassroom.settings.masteryTitle': 'როგორ ვიცნობ ამ სურათს',
   'canvas.mindClassroom.settings.mastery.first_look.title': 'პირველი გაცნობა',
@@ -1303,20 +1159,15 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'გაკვეთილის მომზადება და სწავლება',
   'canvas.mindClassroom.settings.presentationTitle': 'როგორ მინდა განმარტება იყოს წარმოდგენილი',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'ტილო ხმოვანი ტური',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
-    'ფოკუსირება აუდიო ახსნაზე რუკის ტილოზე, აირჩიეთ მთავარი ფილიალი ან კვანძი კვანძის მიხედვით.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'ფოკუსირება აუდიო ახსნაზე რუკის ტილოზე, აირჩიეთ მთავარი ფილიალი ან კვანძი კვანძის მიხედვით.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'სლაიდის ახსნა',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
-    'ხელოვნური ინტელექტი აგენერირებს სლაიდებს, შედარებისთვის მარცხნივ რუკა და მარჯვნივ გვერდის ახსნა.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
-    'დამუშავების პროცესშია, მალე იქნება ონლაინ',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'ხელოვნური ინტელექტი აგენერირებს სლაიდებს, შედარებისთვის მარცხნივ რუკა და მარჯვნივ გვერდის ახსნა.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'დამუშავების პროცესშია, მალე იქნება ონლაინ',
   'canvas.mindClassroom.settings.tourScopeTitle': 'ტურის მარცვლოვნება',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'სამაგისტრო ფილიალით',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
-    'პირველი დონის ტოტები ეტაპობრივად ისწავლება და რიტმი უფრო სტაბილურია.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'პირველი დონის ტოტები ეტაპობრივად ისწავლება და რიტმი უფრო სტაბილურია.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'კვანძი კვანძი',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc':
-    'ღრმად შედით ყველა კვანძში, რომელიც შესაფერისია ინტენსიური კითხვისთვის.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'ღრმად შედით ყველა კვანძში, რომელიც შესაფერისია ინტენსიური კითხვისთვის.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'სლაიდშოუს სტილი',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'უნივერსალური სლაიდები',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'დაფაზე ანგარიში',
@@ -1334,12 +1185,10 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'ინტენსიური კითხვა',
   'canvas.mindClassroom.settings.tone.examples': 'მდიდარი მაგალითები',
   'canvas.mindClassroom.settings.tone.exam_outline': 'გამოცდის მონახაზი',
-  'canvas.mindClassroom.lecture.needDiagram':
-    'გთხოვთ, ახსნის დაწყებამდე შექმენით გონების რუკა ტილოზე.',
+  'canvas.mindClassroom.lecture.needDiagram': 'გთხოვთ, ახსნის დაწყებამდე შექმენით გონების რუკა ტილოზე.',
   'canvas.mindClassroom.lecture.emptySteps': 'მიმდინარე რუკაზე ახსნილი კვანძები არ არის.',
   'canvas.mindClassroom.lecture.cancelled': 'გაკვეთილების რიგი გაუქმდა.',
-  'canvas.mindClassroom.lecture.queueFailed':
-    'სახელმძღვანელოს მომზადება ვერ მოხერხდა, გთხოვთ, სცადოთ მოგვიანებით.',
+  'canvas.mindClassroom.lecture.queueFailed': 'სახელმძღვანელოს მომზადება ვერ მოხერხდა, გთხოვთ, სცადოთ მოგვიანებით.',
   'canvas.mindClassroom.lecture.pause': 'პაუზა',
   'canvas.mindClassroom.lecture.resume': 'გააგრძელე',
   'canvas.mindClassroom.lecture.prev': 'წინა განყოფილება',
@@ -1348,56 +1197,34 @@ export default {
   'canvas.mindClassroom.lecture.mute': 'გამორთეთ ხმამაღლა კითხვა',
   'canvas.mindClassroom.lecture.unmute': 'დაიწყეთ ხმამაღლა კითხვა',
   'canvas.mindClassroom.lecture.script.noBranches': 'რამდენიმე პუნქტი',
-  'canvas.mindClassroom.lecture.script.leafNode':
-    'ამ ფილიალის შესახებ დამატებითი დეტალები ჯერ არ არის.',
-  'canvas.mindClassroom.lecture.script.overview.classroom':
-    'გამარჯობა, კლასელებო. დღეს ჩვენ ვსწავლობთ "{topic}"-ს, "{audience}" აუდიტორიის პირისპირ და "{mastery}"-ის ტემპით განვითარებას. მთლიანი სურათი ძირითადად მოიცავს: {branches}. ჯერ შეხედეთ მთლიან სურათს და შემდეგ დაალაგეთ ნაწილ-ნაწილ.',
-  'canvas.mindClassroom.lecture.script.overview.story':
-    'ჯერ იფიქრეთ "{topic}", როგორც მოთხრობის სათაური. „{audience}“-ის წინაშე გადავალთ მთლიანი სურათიდან დეტალებზე: მოთხრობაში არის ეს თავები-{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue':
-    'მოდით ჯერ ერთად შევხედოთ "{topic}". "{audience}" რომ იყოთ, პირველ რიგში რომელ ნაწილებს შეამჩნევდით? მთლიანი სურათი დაახლოებით მოიცავს: {branches}. ჩავედით და კითხვებს ვუსვამდით და ვპასუხობდით.',
-  'canvas.mindClassroom.lecture.script.overview.socratic':
-    'ჯერ არ იჩქაროთ დასკვნის დამახსოვრება. "{topic}"-ის წინაშე, როგორ ფიქრობთ, ღირს სურათის გადაღება? ჩვენ მივყვებით "{mastery}"-ის სიღრმეს და ვთხოვთ ამ შტოებიდან: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast':
-    'სწრაფად გადახედეთ "{topic}" ({audience}). საყრდენი: {branches}. შემდეგი, მიაღწიეთ წერტილს სათითაოდ.',
-  'canvas.mindClassroom.lecture.script.overview.close_read':
-    'კითხვის ინტენსიური გახსნა: თემაა "{topic}". გთხოვთ, ჯერ გაითვალისწინოთ მთლიანი სტრუქტურა - {branches} - და შემდეგ ყურადღებით წაიკითხეთ იგი თითოეულ ფილიალში. აუდიტორიის პარამეტრი: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples':
-    'დაიწყეთ მაგალითით. თემა "{topic}" შეიძლება ჩაითვალოს, როგორც სცენა ცხოვრებაში ან საკლასო ოთახში; მთელი სურათის ტოტები სხვადასხვა სცენებს ჰგავს: {branches}. აუდიტორია: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline':
-    'ტესტის პუნქტების მიმოხილვა: "{topic}". ჩაწერეთ ძირითადი პუნქტები მონახაზის მიხედვით——{branches}. სირთულე გასწორებულია "{audience}"-ზე და რიტმი არის "{mastery}".',
-  'canvas.mindClassroom.lecture.script.branch.classroom':
-    'ფილიალი {index}/{total}: შეხედეთ "{title}". ასევე მის ქვეშ: {children}. გთხოვთ, იხილოთ რუკის პოზიცია, რათა გაიგოთ ამ განყოფილების როლი მთლიანობაში.',
-  'canvas.mindClassroom.lecture.script.branch.story':
-    'ამბავი აღწევს თავში {index} "{title}". გამოჩნდა ამ თავში: {children}. იფიქრეთ იმაზე, თუ როგორ აგრძელებენ ისინი ნახატის მთლიან სიუჟეტს.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue':
-    'ნება მომეცით გკითხოთ: როცა ახსენებთ "{title}", რას ფიქრობთ? დიაგრამაზე მოცემულია: {children}. მოდით შევადაროთ ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic':
-    'შემდგომი შეკითხვა: რატომ უნდა იყოს "{title}" ცალკე ფილიალი? როგორია მისი კავშირი „{children}“ ქვეპუნქტთან? გთხოვთ, ჯერ თავად უპასუხეთ და შემდეგ მიმართეთ რუკას ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.leafNode': 'ამ ფილიალის შესახებ დამატებითი დეტალები ჯერ არ არის.',
+  'canvas.mindClassroom.lecture.script.overview.classroom': 'გამარჯობა, კლასელებო. დღეს ჩვენ ვსწავლობთ "{topic}"-ს, "{audience}" აუდიტორიის პირისპირ და "{mastery}"-ის ტემპით განვითარებას. მთლიანი სურათი ძირითადად მოიცავს: {branches}. ჯერ შეხედეთ მთლიან სურათს და შემდეგ დაალაგეთ ნაწილ-ნაწილ.',
+  'canvas.mindClassroom.lecture.script.overview.story': 'ჯერ იფიქრეთ "{topic}", როგორც მოთხრობის სათაური. „{audience}“-ის წინაშე გადავალთ მთლიანი სურათიდან დეტალებზე: მოთხრობაში არის ეს თავები-{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue': 'მოდით ჯერ ერთად შევხედოთ "{topic}". "{audience}" რომ იყოთ, პირველ რიგში რომელ ნაწილებს შეამჩნევდით? მთლიანი სურათი დაახლოებით მოიცავს: {branches}. ჩავედით და კითხვებს ვუსვამდით და ვპასუხობდით.',
+  'canvas.mindClassroom.lecture.script.overview.socratic': 'ჯერ არ იჩქაროთ დასკვნის დამახსოვრება. "{topic}"-ის წინაშე, როგორ ფიქრობთ, ღირს სურათის გადაღება? ჩვენ მივყვებით "{mastery}"-ის სიღრმეს და ვთხოვთ ამ შტოებიდან: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast': 'სწრაფად გადახედეთ "{topic}" ({audience}). საყრდენი: {branches}. შემდეგი, მიაღწიეთ წერტილს სათითაოდ.',
+  'canvas.mindClassroom.lecture.script.overview.close_read': 'კითხვის ინტენსიური გახსნა: თემაა "{topic}". გთხოვთ, ჯერ გაითვალისწინოთ მთლიანი სტრუქტურა - {branches} - და შემდეგ ყურადღებით წაიკითხეთ იგი თითოეულ ფილიალში. აუდიტორიის პარამეტრი: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples': 'დაიწყეთ მაგალითით. თემა "{topic}" შეიძლება ჩაითვალოს, როგორც სცენა ცხოვრებაში ან საკლასო ოთახში; მთელი სურათის ტოტები სხვადასხვა სცენებს ჰგავს: {branches}. აუდიტორია: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'ტესტის პუნქტების მიმოხილვა: "{topic}". ჩაწერეთ ძირითადი პუნქტები მონახაზის მიხედვით——{branches}. სირთულე გასწორებულია "{audience}"-ზე და რიტმი არის "{mastery}".',
+  'canvas.mindClassroom.lecture.script.branch.classroom': 'ფილიალი {index}/{total}: შეხედეთ "{title}". ასევე მის ქვეშ: {children}. გთხოვთ, იხილოთ რუკის პოზიცია, რათა გაიგოთ ამ განყოფილების როლი მთლიანობაში.',
+  'canvas.mindClassroom.lecture.script.branch.story': 'ამბავი აღწევს თავში {index} "{title}". გამოჩნდა ამ თავში: {children}. იფიქრეთ იმაზე, თუ როგორ აგრძელებენ ისინი ნახატის მთლიან სიუჟეტს.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue': 'ნება მომეცით გკითხოთ: როცა ახსენებთ "{title}", რას ფიქრობთ? დიაგრამაზე მოცემულია: {children}. მოდით შევადაროთ ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic': 'შემდგომი შეკითხვა: რატომ უნდა იყოს "{title}" ცალკე ფილიალი? როგორია მისი კავშირი „{children}“ ქვეპუნქტთან? გთხოვთ, ჯერ თავად უპასუხეთ და შემდეგ მიმართეთ რუკას ({index}/{total}).',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read':
-    'წაიკითხეთ "{title}" ინტენსიურად. გთხოვთ, სათითაოდ წაიკითხოთ დაქვემდებარებული ინფორმაცია: {children}. ეს ფილიალი არის {index}/{total} პუნქტში. ყურადღება მიაქციეთ ფორმულირებას და დონეს.',
-  'canvas.mindClassroom.lecture.script.branch.examples':
-    'მიეცით მაგალითი „{title}“-ის გასაგებად: თქვენ შეგიძლიათ წარმოიდგინოთ ის, როგორც კონკრეტული სცენა, რომელშიც {children}. ჩვენ ვართ ფილიალში {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline':
-    'ტესტის წერტილი {index}/{total}: "{title}". დაქვემდებარებული ქულები: {children}. განხილვისას ჯერ დაიმახსოვრეთ სათაური და შემდეგ შეავსეთ დეტალები.',
-  'canvas.mindClassroom.lecture.script.closing.first_look':
-    'საერთო მიმოხილვა: ჩვენ ახლახან გავიცანით "{topic}"-ის ჩონჩხი. რეკომენდირებულია ხელახლა დაასკანიროთ მთელი სურათი, მონიშნოთ თქვენთვის ჯერ კიდევ უცნობი ორი ან სამი წერტილი და შემდეგ ჯერზე დაიწყოთ იქიდან.',
-  'canvas.mindClassroom.lecture.script.closing.review':
-    'მიმოხილვის დასკვნა: შეგიძლიათ თავიდან თქვათ ძირითადი აზრები წიგნის "{topic}" დახურვით? თუ ერთი განყოფილება გაიჭედა, უბრალოდ დაბრუნდით რუკის განყოფილებაში და კვლავ გაიარეთ იგი.',
-  'canvas.mindClassroom.lecture.script.closing.teach':
-    'გაკვეთილის მომზადება და დახურვა: „{topic}“-ზე „{audience}“-ზე სწავლებისას შეგიძლიათ დაიცვათ რუკის თანმიმდევრობა: გახსნა - გაფართოება - დახურვა. თქვენ ასევე შეგიძლიათ დაყოთ გარკვეული ფილიალი კლასის კითხვებად.',
-  'canvas.mindMapSideToolbar.oneSentenceIntro':
-    'გამოიყენეთ ერთი წინადადება თემის ან მოდიფიკაციის მოთხოვნების აღსაწერად და ჭკვიანურად შექმენით და შეცვალეთ რუკა',
+  'canvas.mindClassroom.lecture.script.branch.close_read': 'წაიკითხეთ "{title}" ინტენსიურად. გთხოვთ, სათითაოდ წაიკითხოთ დაქვემდებარებული ინფორმაცია: {children}. ეს ფილიალი არის {index}/{total} პუნქტში. ყურადღება მიაქციეთ ფორმულირებას და დონეს.',
+  'canvas.mindClassroom.lecture.script.branch.examples': 'მიეცით მაგალითი „{title}“-ის გასაგებად: თქვენ შეგიძლიათ წარმოიდგინოთ ის, როგორც კონკრეტული სცენა, რომელშიც {children}. ჩვენ ვართ ფილიალში {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'ტესტის წერტილი {index}/{total}: "{title}". დაქვემდებარებული ქულები: {children}. განხილვისას ჯერ დაიმახსოვრეთ სათაური და შემდეგ შეავსეთ დეტალები.',
+  'canvas.mindClassroom.lecture.script.closing.first_look': 'საერთო მიმოხილვა: ჩვენ ახლახან გავიცანით "{topic}"-ის ჩონჩხი. რეკომენდირებულია ხელახლა დაასკანიროთ მთელი სურათი, მონიშნოთ თქვენთვის ჯერ კიდევ უცნობი ორი ან სამი წერტილი და შემდეგ ჯერზე დაიწყოთ იქიდან.',
+  'canvas.mindClassroom.lecture.script.closing.review': 'მიმოხილვის დასკვნა: შეგიძლიათ თავიდან თქვათ ძირითადი აზრები წიგნის "{topic}" დახურვით? თუ ერთი განყოფილება გაიჭედა, უბრალოდ დაბრუნდით რუკის განყოფილებაში და კვლავ გაიარეთ იგი.',
+  'canvas.mindClassroom.lecture.script.closing.teach': 'გაკვეთილის მომზადება და დახურვა: „{topic}“-ზე „{audience}“-ზე სწავლებისას შეგიძლიათ დაიცვათ რუკის თანმიმდევრობა: გახსნა - გაფართოება - დახურვა. თქვენ ასევე შეგიძლიათ დაყოთ გარკვეული ფილიალი კლასის კითხვებად.',
+  'canvas.mindMapSideToolbar.oneSentenceIntro': 'გამოიყენეთ ერთი წინადადება თემის ან მოდიფიკაციის მოთხოვნების აღსაწერად და ჭკვიანურად შექმენით და შეცვალეთ რუკა',
   'canvas.mindMapSideToolbar.documentSummary': 'დოკუმენტის შეჯამება',
-  'fileCenter.intro':
-    'პაკეტი არის წყაროების კოლექცია, რომელიც ორგანიზებულია მიმდინარე დიაგრამისთვის. ფაილების, შენიშვნების ან ვებ გვერდების დამატებისას, დიაგრამა ავტომატურად ავსებს ფილიალებს ამ წყაროებზე დაყრდნობით.',
+  'fileCenter.intro': 'პაკეტი არის წყაროების კოლექცია, რომელიც ორგანიზებულია მიმდინარე დიაგრამისთვის. ფაილების, შენიშვნების ან ვებ გვერდების დამატებისას, დიაგრამა ავტომატურად ავსებს ფილიალებს ამ წყაროებზე დაყრდნობით.',
   'fileCenter.defaultPackageName': 'უსახელო მონაცემთა პაკეტი',
   'fileCenter.packageNameLabel': 'პაკეტის სახელი',
   'fileCenter.createPackage': 'შექმენით პაკეტი',
   'fileCenter.deletePackage': 'პაკეტის წაშლა',
-  'fileCenter.confirmDeletePackage':
-    'წაშალოთ ეს პაკეტი და მისი ყველა წყარო? ამ მოქმედების გაუქმება შეუძლებელია.',
+  'fileCenter.confirmDeletePackage': 'წაშალოთ ეს პაკეტი და მისი ყველა წყარო? ამ მოქმედების გაუქმება შეუძლებელია.',
   'fileCenter.corpusStatus': 'ინდექსირებული {completed}/{total} წყაროები',
   'fileCenter.noSources': 'წყარო ჯერ არ არის, გთხოვთ, დაამატეთ ქვემოთ.',
   'fileCenter.addSource': 'წყაროს დამატება',
@@ -1409,8 +1236,7 @@ export default {
   'fileCenter.pastePlaceholder': 'ჩასვით შენიშვნები ან ტექსტი წყაროდ…',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
   'fileCenter.webContentPlaceholder': 'ჩასვით ან შეიყვანეთ ვებ გვერდის ტექსტი, როგორც წყარო…',
-  'fileCenter.saveDiagramForRag':
-    'გთხოვთ, ჯერ შეინახოთ დიაგრამა, რომ დააკავშიროთ პაკეტი და ჩართოთ RAG-ის მოძიება.',
+  'fileCenter.saveDiagramForRag': 'გთხოვთ, ჯერ შეინახოთ დიაგრამა, რომ დააკავშიროთ პაკეტი და ჩართოთ RAG-ის მოძიება.',
   'fileCenter.statusReady': 'მზადაა · RAG ჩართულია',
   'fileCenter.statusPending': 'დამატებულია',
   'fileCenter.statusIndexing': 'ინდექსირება…',
@@ -1418,8 +1244,7 @@ export default {
   'fileCenter.statusFailed': 'მარცხი',
   'fileCenter.chunkingTooltip': 'დაშლის ძრავები და რეჟიმები (H = იერარქია)',
   'fileCenter.featureDisabledTitle': 'ცოდნის სივრცე არ არის ჩართული',
-  'fileCenter.featureDisabledHint':
-    'დოკუმენტების შეჯამება ხელმისაწვდომია, როდესაც ჩართულია ცოდნის სივრცის ფუნქცია.',
+  'fileCenter.featureDisabledHint': 'დოკუმენტების შეჯამება ხელმისაწვდომია, როდესაც ჩართულია ცოდნის სივრცის ფუნქცია.',
   'fileCenter.createFailed': 'პაკეტის შექმნა ვერ მოხერხდა',
   'fileCenter.updateFailed': 'პაკეტის განახლება ვერ მოხერხდა',
   'fileCenter.deleteFailed': 'წაშლა ვერ მოხერხდა',
@@ -1428,14 +1253,10 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'დახურეთ მონახაზი',
   'canvas.mindMapSideToolbar.outlineEmpty': 'კვანძის კონტენტი ჯერ არ არის',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'AI ინტელექტუალური თაობა',
-  'canvas.mindMapSideToolbar.outlineEditHint':
-    'ორჯერ დააწკაპუნეთ კვანძის ტექსტზე, რომ პირდაპირ შეცვალოთ იგი რეალურ დროში.',
-  'canvas.mindMapSideToolbar.outlineIntro':
-    'გამოიყენეთ მონახაზი რუკის სტრუქტურის რედაქტირებისთვის, გადაიტანეთ და ჩამოაგდეთ რიგის დასარეგულირებლად და ჩასვით მრავალი ხაზი, რომ დაამატოთ ისინი ჯგუფურად.',
-  'canvas.mindMapSideToolbar.outlineDragHint':
-    'გადაათრიეთ და ჩამოაგდეთ რიგის დასარეგულირებლად; დააყენეთ იგი კვანძის ზემოთ/ქვემოთ და-ძმის ტრანსპოზიციისთვის და განათავსეთ იგი შუაში ბავშვის კვანძისთვის',
-  'canvas.mindMapSideToolbar.outlinePasteHint':
-    'კვანძის არჩევისა და ტექსტის მრავალი სტრიქონის ჩასმის შემდეგ, იმავე დონის კვანძები შეიძლება დაემატოს ჯგუფურად.',
+  'canvas.mindMapSideToolbar.outlineEditHint': 'ორჯერ დააწკაპუნეთ კვანძის ტექსტზე, რომ პირდაპირ შეცვალოთ იგი რეალურ დროში.',
+  'canvas.mindMapSideToolbar.outlineIntro': 'გამოიყენეთ მონახაზი რუკის სტრუქტურის რედაქტირებისთვის, გადაიტანეთ და ჩამოაგდეთ რიგის დასარეგულირებლად და ჩასვით მრავალი ხაზი, რომ დაამატოთ ისინი ჯგუფურად.',
+  'canvas.mindMapSideToolbar.outlineDragHint': 'გადაათრიეთ და ჩამოაგდეთ რიგის დასარეგულირებლად; დააყენეთ იგი კვანძის ზემოთ/ქვემოთ და-ძმის ტრანსპოზიციისთვის და განათავსეთ იგი შუაში ბავშვის კვანძისთვის',
+  'canvas.mindMapSideToolbar.outlinePasteHint': 'კვანძის არჩევისა და ტექსტის მრავალი სტრიქონის ჩასმის შემდეგ, იმავე დონის კვანძები შეიძლება დაემატოს ჯგუფურად.',
   'canvas.mindMapPaste.inserted': '{count} და-ძმის კვანძები ჩასმულია',
   'canvas.mindMapPaste.truncated': 'ლიმიტი გადააჭარბა, ჩასმულია მხოლოდ პირველი 50 მწკრივი',
   'canvas.mindMapSideToolbar.realtimeSync': 'რეალურ დროში სინქრონიზაცია',
@@ -1445,53 +1266,40 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'ფილიალის წაშლა',
   'canvas.mindMapSideToolbar.expandBranch': 'გააფართოვეთ ფილიალი',
   'canvas.mindMapSideToolbar.collapseBranch': 'დახურეთ ფილიალი',
-  'canvas.mindMapSideToolbar.aiGenerateDesc':
-    'მიმდინარე თემიდან გამომდინარე, ჭკვიანურად გააფართოვეთ გონების რუკის სტრუქტურა ერთ წინადადებაში.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc': 'მიმდინარე თემიდან გამომდინარე, ჭკვიანურად გააფართოვეთ გონების რუკის სტრუქტურა ერთ წინადადებაში.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'გახსენით ღრუ ფრჩხილის დიაგრამა',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'გამოდით ჩაღრმავებული ფრჩხილის დიაგრამადან',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'სრული სურათის აღდგენა',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'აღდგენის ხატულა',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
-    'აღდგენა გადაწერს მიმდინარე სურათს სურათთან ერთად ღრუში შესვლამდე. ჩაღრმავებული კვანძები შეივსება და თქვენ მიერ შეცვლილი ტექსტი დაიფარება. გაგრძელება?',
-  'canvas.mindMapSideToolbar.learningSheetIntro':
-    'აირჩიეთ მეთოდი, რათა შექმნათ ჩაღრმავებული ხარაჩოების დიაგრამა, რომელიც შესაფერისია საკლასო პრაქტიკისა და განხილვისთვის.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'აღდგენა გადაწერს მიმდინარე სურათს სურათთან ერთად ღრუში შესვლამდე. ჩაღრმავებული კვანძები შეივსება და თქვენ მიერ შეცვლილი ტექსტი დაიფარება. გაგრძელება?',
+  'canvas.mindMapSideToolbar.learningSheetIntro': 'აირჩიეთ მეთოდი, რათა შექმნათ ჩაღრმავებული ხარაჩოების დიაგრამა, რომელიც შესაფერისია საკლასო პრაქტიკისა და განხილვისთვის.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'დატოვე ყველაფერი ცარიელი',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
-    'გარდა ცენტრალური თემისა, ყველა სხვა კვანძი ამოღებულია, ხოლო საცნობარო პასუხები ნაჩვენებია დიაგრამის ქვემოთ.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'გარდა ცენტრალური თემისა, ყველა სხვა კვანძი ამოღებულია, ხოლო საცნობარო პასუხები ნაჩვენებია დიაგრამის ქვემოთ.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'ამოიღეთ ყველა კვანძი',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'შემთხვევით დარჩა ცარიელი',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
-    'სისტემა ავტომატურად ამოიღებს კვანძების დაახლოებით 20%-ს შემთხვევით, ხოლო საცნობარო პასუხი ნაჩვენებია დიაგრამის ქვემოთ.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
-    '{count} კვანძები ამოღებულია · Esc დახურვა',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'სისტემა ავტომატურად ამოიღებს კვანძების დაახლოებით 20%-ს შემთხვევით, ხოლო საცნობარო პასუხი ნაჩვენებია დიაგრამის ქვემოთ.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} კვანძები ამოღებულია · Esc დახურვა',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'საბაჟო hollowing out',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
-    'მაუსი გადაიქცევა ჩაქუჩად, დააწკაპუნეთ კვანძზე, რომ ამოღრმავდეს; კვლავ დააწკაპუნეთ აღსადგენად.',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'მაუსი გადაიქცევა ჩაქუჩად, დააწკაპუნეთ კვანძზე, რომ ამოღრმავდეს; კვლავ დააწკაპუნეთ აღსადგენად.',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'გახსნილია · ამოღებული {count} კვანძი',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
-    'ღრუს რეჟიმში · გთხოვთ, დააწკაპუნოთ კვანძზე ტილოზე',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'ღრუს რეჟიმში · გთხოვთ, დააწკაპუნოთ კვანძზე ტილოზე',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'მორგებული ნოკაუტის რეჟიმი',
-  'canvas.mindMapSideToolbar.learningSheetPickHint':
-    'დააწკაპუნეთ კვანძზე ღრუს გასასვლელად, დააწკაპუნეთ ხელახლა აღდგენისთვის · {count} ამოღებულია · Esc გასასვლელად',
+  'canvas.mindMapSideToolbar.learningSheetPickHint': 'დააწკაპუნეთ კვანძზე ღრუს გასასვლელად, დააწკაპუნეთ ხელახლა აღდგენისთვის · {count} ამოღებულია · Esc გასასვლელად',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'დასრულება',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
-    'ცენტრალური კვანძისა და სტრუქტურის კვანძის ამოღება შეუძლებელია',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'ცენტრალური კვანძისა და სტრუქტურის კვანძის ამოღება შეუძლებელია',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'ამოიღეთ კვანძები',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'შემთხვევით ამოიღეთ კვანძები',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'კვანძის ტექსტის აღდგენა',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'საცნობარო პასუხების დამალვა',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'შეინახეთ საცნობარო პასუხები',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
-    'დახურვისას პასუხი არ არის გამოსახული ტილოზე ნოკაუტის ზონაში',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'დახურვისას პასუხი არ არის გამოსახული ტილოზე ნოკაუტის ზონაში',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'ტილოზე მითითების პასუხები',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'შოუ',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'დამალვა',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'მალსახმობის ღილაკი: Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'გახსენით MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle':
-    'შექმენით სასწავლო ფურცლები ერთი დაწკაპუნებით, რათა მიმოხილვა უფრო ეფექტური გახადოთ',
-  'canvas.toolbar.learningSheetExportNudgeDesc':
-    'გამოიტანეთ სურათები ან PDF ფაილები დასაბეჭდად და გაუზიარეთ სტუდენტებს პრაქტიკისთვის.',
+  'canvas.toolbar.learningSheetExportNudgeTitle': 'შექმენით სასწავლო ფურცლები ერთი დაწკაპუნებით, რათა მიმოხილვა უფრო ეფექტური გახადოთ',
+  'canvas.toolbar.learningSheetExportNudgeDesc': 'გამოიტანეთ სურათები ან PDF ფაილები დასაბეჭდად და გაუზიარეთ სტუდენტებს პრაქტიკისთვის.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'იცოდა',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'აღარ შეახსენო',
   'diagram.flow.newCause': 'ახალი მიზეზები',
@@ -1570,12 +1378,9 @@ export default {
   'editor.unsavedChanges': 'არის შენახული ცვლილებები',
   'editor.savedSuccess': 'გადაარჩინა',
   'editor.saveNeedsLogin': 'გთხოვთ შეხვიდეთ და შეინახოთ',
-  'editor.saveWaitForGeneration':
-    'გთხოვთ, დაელოდოთ სანამ ხელოვნური ინტელექტის თაობა დასრულდება, სანამ შეინახავთ.',
-  'editor.saveBlockedSubgraphPreview':
-    'გთხოვთ, შეინახოთ ან გააუქმოთ AI-ის ქვეგამოსახულების წინასწარი გადახედვა.',
-  'editor.saveBlockedCollabActive':
-    'შეინახეთ ცვლილებები თანამშრომლობის სესიით პირდაპირი თანამშრომლობის დროს',
+  'editor.saveWaitForGeneration': 'გთხოვთ, დაელოდოთ სანამ ხელოვნური ინტელექტის თაობა დასრულდება, სანამ შეინახავთ.',
+  'editor.saveBlockedSubgraphPreview': 'გთხოვთ, შეინახოთ ან გააუქმოთ AI-ის ქვეგამოსახულების წინასწარი გადახედვა.',
+  'editor.saveBlockedCollabActive': 'შეინახეთ ცვლილებები თანამშრომლობის სესიით პირდაპირი თანამშრომლობის დროს',
   'editor.saveBlockedCollabGuest': 'მხოლოდ მასპინძელს შეუძლია დაზოგოს თანამშრომლობის დროს',
   'editor.saveNothingToSave': 'Nothing to save yet',
   'editor.saveFailed': 'შენახვა ვერ მოხერხდა, გთხოვთ სცადოთ ხელახლა',
@@ -1585,8 +1390,7 @@ export default {
   'editor.redo': 'ხელახლა',
   'editor.saveDiagram': 'დიაგრამის შენახვა',
   'editor.selectDiagramType': 'აირჩიეთ დიაგრამის ტიპი',
-  'editor.slotsFull':
-    'სივრცე სავსეა და ავტომატური შენახვა შეუძლებელია. გთხოვთ, წაშალოთ არსებული ხატები სივრცის გასათავისუფლებლად.',
+  'editor.slotsFull': 'სივრცე სავსეა და ავტომატური შენახვა შეუძლებელია. გთხოვთ, წაშალოთ არსებული ხატები სივრცის გასათავისუფლებლად.',
   'editor.undo': 'გაუქმება',
   'editor.zoomIn': 'გადიდება',
   'editor.zoomOut': 'მასშტაბირება',
@@ -1626,8 +1430,7 @@ export default {
   'landing.diagramGrid.tree_map.title': 'ხის დიაგრამა',
   'landing.diagramGrid.voice_notes.desc': 'გენერირებული რუკის ჩაწერა',
   'landing.diagramGrid.voice_notes.title': 'ხმოვანი შენიშვნები',
-  'landing.template.freePlaceholder':
-    'აღწერეთ თემა ან სტრუქტურული მოთხოვნები, როგორიცაა ფილიალები, ნაბიჯები, კატეგორიები...ან აირჩიეთ ილუსტრაციული შაბლონი ქვემოთ',
+  'landing.template.freePlaceholder': 'აღწერეთ თემა ან სტრუქტურული მოთხოვნები, როგორიცაა ფილიალები, ნაბიჯები, კატეგორიები...ან აირჩიეთ ილუსტრაციული შაბლონი ქვემოთ',
   'landing.template.slot.criterion': 'კლასიფიკაციის კრიტერიუმები',
   'landing.template.slot.event': 'ღონისძიება',
   'landing.template.slot.itemA': 'რამ ა',
@@ -1650,8 +1453,7 @@ export default {
   'mindgraphLanding.dialogSharedTitle': 'ითანამშრომლეთ ერთად',
   'mindgraphLanding.import': 'იმპორტი',
   'mindgraphLanding.languageMenuTitle': 'ენა (ინტერფეისი სინქრონიზებულია AI გამომავალთან)',
-  'mindgraphLanding.inputPlaceholder':
-    'აღწერეთ თქვენი ხატულა, ან აირჩიეთ ხატის კონკრეტული შაბლონი ქვემოთ...',
+  'mindgraphLanding.inputPlaceholder': 'აღწერეთ თქვენი ხატულა, ან აირჩიეთ ხატის კონკრეტული შაბლონი ქვემოთ...',
   'mindgraphLanding.join': 'შეუერთდი',
   'mindgraphLanding.joinFailed': 'შეერთება ვერ მოხერხდა',
   'mindgraphLanding.joinPresentationFailed': 'დემო ვერსიაში შეერთება ვერ მოხერხდა',
@@ -1660,16 +1462,13 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'კამპუსში სესიის ჩატვირთვა შეუძლებელია',
   'mindgraphLanding.networkError': 'ქსელის შეცდომა',
   'mindgraphLanding.networkErrorJoin': 'ქსელის შეცდომა, შეერთება ვერ მოხერხდა',
-  'mindgraphLanding.orgSessionsEmpty':
-    'ამჟამად არ არის კამპუსში თანამშრომლობის სესიები, რომ შეუერთდეთ (კოლეგებს უნდა ჩართოთ „კამპუსში თანამშრომლობა“).',
+  'mindgraphLanding.orgSessionsEmpty': 'ამჟამად არ არის კამპუსში თანამშრომლობის სესიები, რომ შეუერთდეთ (კოლეგებს უნდა ჩართოთ „კამპუსში თანამშრომლობა“).',
   'mindgraphLanding.participantsOnline': '{n} ადამიანი ონლაინ',
   'mindgraphLanding.schoolCollab': 'კამპუსში თანამშრომლობა',
-  'mindgraphLanding.sharedCodeHint':
-    'შეიყვანეთ მოწვევის კოდი (xxx-xxx), რათა შეუერთდეთ მეორე მხარის ერთობლივ სესიას.',
+  'mindgraphLanding.sharedCodeHint': 'შეიყვანეთ მოწვევის კოდი (xxx-xxx), რათა შეუერთდეთ მეორე მხარის ერთობლივ სესიას.',
   'mindgraphLanding.sharedCollab': 'ითანამშრომლეთ ერთად',
   'mindgraphLanding.joinDiagramEdit': 'დაამატეთ ხატის რედაქტორი',
-  'mindgraphLanding.welcome':
-    '{username}გამარჯობა, მე ვარ MindGraph AI აზროვნების დიაგრამის ასისტენტი',
+  'mindgraphLanding.welcome': '{username}გამარჯობა, მე ვარ MindGraph AI აზროვნების დიაგრამის ასისტენტი',
   'canvasPage.collabReconnecting': 'მიმდინარეობს თანამშრომლობის ხელახლა დაკავშირება...',
   'canvasPage.collabConnectionFailed': 'თანამშრომლობის კავშირი გათიშულია.',
   'canvasPage.collabRetryConnection': 'სცადეთ ხელახლა',
@@ -1731,8 +1530,7 @@ export default {
   'canvas.ribbon.tip.docGenerate': 'ატვირთეთ ფაილი ან ჩასვით ტექსტი რუკის შესაქმნელად',
   'canvas.ribbon.tip.webGenerate': 'დაათვალიერეთ ვებ გვერდები და შექმენით რუკები',
   'canvas.ribbon.tip.voiceSummary': 'შექმენით რუკა ჩაწერის შემდეგ',
-  'canvas.ribbon.tip.waterfall':
-    'რეკომენდაცია ტოტები არჩეული კვანძისთვის - შეიძლება გადაიტანეთ ტილოზე',
+  'canvas.ribbon.tip.waterfall': 'რეკომენდაცია ტოტები არჩეული კვანძისთვის - შეიძლება გადაიტანეთ ტილოზე',
   'canvas.ribbon.tip.oneSentence': 'აღწერეთ თემა ან მოდიფიკაცია ერთი წინადადებით',
   'canvas.ribbon.tip.aiSubgraph': 'გააფართოვეთ ქვეგანყოფილება არჩეული კვანძიდან',
   'canvas.ribbon.tip.addChild': 'დაამატეთ ქვეთემა არჩეული კვანძის ქვეშ',
@@ -1743,8 +1541,7 @@ export default {
   'canvas.ribbon.tip.learningSheet': 'აირჩიეთ კვანძები რუკიდან სასწავლო ფურცლის შესაქმნელად',
   'canvas.ribbon.tip.presentation': 'აჩვენეთ ეს რუკა სრულ ეკრანზე',
   'canvas.ribbon.tip.explain': 'მიეცით AI ინტერპრეტაცია შერჩეული კვანძების',
-  'canvas.ribbon.tip.classroom':
-    'მიეცით საშუალება, რომ ხელოვნური ინტელექტის მასწავლებელმა გაგიწიოთ ეს რუკა',
+  'canvas.ribbon.tip.classroom': 'მიეცით საშუალება, რომ ხელოვნური ინტელექტის მასწავლებელმა გაგიწიოთ ეს რუკა',
   'canvas.ribbon.tip.collabOrg': 'მოიწვიეთ ჩვენი სკოლის კოლეგები ერთად რედაქტირებისთვის',
   'canvas.ribbon.tip.collabCross': 'ითანამშრომლეთ სკოლებში ამ რუკის რედაქტირებისთვის',
   'canvas.ribbon.tip.collabOff': 'მიმდინარე თანამშრომლობის სესიის დასრულება',
@@ -1753,8 +1550,7 @@ export default {
   'canvas.ribbon.shareToSeminar': 'Share to seminar',
   'canvas.ribbon.shareToSeminarTip': 'Send this saved diagram to a live seminar',
   'canvas.ribbon.shareToSeminarEmpty': 'No live seminar',
-  'canvas.ribbon.shareToSeminarHint':
-    'Start or join a seminar in MindMate, then come back to share this diagram.',
+  'canvas.ribbon.shareToSeminarHint': 'Start or join a seminar in MindMate, then come back to share this diagram.',
   'canvas.ribbon.shareToSeminarConfirm': 'Share',
   'canvas.ribbon.shareToSeminarNote': 'Add a note (optional)',
   'canvas.ribbon.shareToSeminarDone': 'Shared to "{title}"',
@@ -1786,8 +1582,7 @@ export default {
   'canvas.ribbon.historyRenamed': 'Snapshot დაარქვეს',
   'canvas.ribbon.historyRenameFailed': 'გადარქმევა ვერ მოხერხდა, გთხოვთ, სცადოთ ხელახლა',
   'canvas.ribbon.historyDelete': 'სნეპშოტის წაშლა',
-  'canvas.ribbon.historyDeleteConfirm':
-    'დარწმუნებული ხართ, რომ გსურთ წაშალოთ "{name}"? ამ მოქმედების გაუქმება შეუძლებელია.',
+  'canvas.ribbon.historyDeleteConfirm': 'დარწმუნებული ხართ, რომ გსურთ წაშალოთ "{name}"? ამ მოქმედების გაუქმება შეუძლებელია.',
   'canvas.ribbon.historyEmpty': 'შენახვის შემდეგ აქ გამოჩნდება ისტორიული ვერსია',
   'canvas.ribbon.historyRestoreUndo': 'მიმდინარე ვერსიის აღდგენამდე',
   'canvas.ribbon.groupDanger': 'გადატვირთვა',
@@ -1820,36 +1615,28 @@ export default {
   'canvas.ribbon.docGenerate': 'დოკუმენტის გენერირება',
   'canvas.ribbon.webGenerate': 'ვებ ბმულების გენერაცია',
   'canvas.ribbon.voiceSummary': 'ჩანაწერის შეჯამება',
-  'canvas.ribbon.sourceLocked':
-    'მიმდინარე რუკა წყაროდ გამოიყენა {source}. გთხოვთ, შექმენით ახალი რუკა სხვა თაობის მეთოდზე გადასვლამდე.',
+  'canvas.ribbon.sourceLocked': 'მიმდინარე რუკა წყაროდ გამოიყენა {source}. გთხოვთ, შექმენით ახალი რუკა სხვა თაობის მეთოდზე გადასვლამდე.',
   'canvas.ribbon.sourceKind.doc': 'დოკუმენტი',
   'canvas.ribbon.sourceKind.web': 'ვებ ბმული',
   'canvas.ribbon.sourceKind.voice': 'ჩაწერა',
   'canvas.ribbon.assocLine': 'ასოცირებული ხაზი',
-  'canvas.ribbon.assocLineHint':
-    'დასაკავშირებლად დააწკაპუნეთ სხვა კვანძზე. Esc ან ცარიელი ტილო გასაუქმებლად.',
-  'canvas.ribbon.assocLineSameSide':
-    'ასოციაციის ხაზებს შეუძლიათ მხოლოდ იმავე მხარეს მდებარე კვანძების დაკავშირება',
+  'canvas.ribbon.assocLineHint': 'დასაკავშირებლად დააწკაპუნეთ სხვა კვანძზე. Esc ან ცარიელი ტილო გასაუქმებლად.',
+  'canvas.ribbon.assocLineSameSide': 'ასოციაციის ხაზებს შეუძლიათ მხოლოდ იმავე მხარეს მდებარე კვანძების დაკავშირება',
   'canvas.ribbon.assocLineDelete': 'წაშალეთ დაკავშირებული ხაზები',
   'canvas.ribbon.summary': 'შეჯამება',
   'canvas.ribbon.insertImage': 'სურათი',
   'canvas.ribbon.insertIcon': 'ხატულა',
   'canvas.ribbon.insertLink': 'ბმული',
   'canvas.ribbon.makeLearningSheet': 'შეადგინეთ სასწავლო ფურცელი',
-  'canvas.ribbon.makeLearningSheetHint':
-    'შექმენით სასწავლო ფურცლები ერთი დაწკაპუნებით, რათა მიმოხილვა უფრო ეფექტური იყოს',
+  'canvas.ribbon.makeLearningSheetHint': 'შექმენით სასწავლო ფურცლები ერთი დაწკაპუნებით, რათა მიმოხილვა უფრო ეფექტური იყოს',
   'canvas.dragPractice.toolbar': 'გადაათრიეთ და ჩამოაგდეთ სავარჯიშო',
-  'canvas.dragPractice.toolbarTip':
-    'საკლასო ოთახის გადათრევა-ჩაგდება დასრულება: დამოუკიდებელი ჩაღრმავება, სიტყვის ნაწილების უკან გადატანა სურათზე შესამოწმებლად',
+  'canvas.dragPractice.toolbarTip': 'საკლასო ოთახის გადათრევა-ჩაგდება დასრულება: დამოუკიდებელი ჩაღრმავება, სიტყვის ნაწილების უკან გადატანა სურათზე შესამოწმებლად',
   'canvas.dragPractice.title': 'სავარჯიშო გადაათრიეთ და ჩამოაგდეთ',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint':
-    'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint':
-    'დააწკაპუნეთ კვანძზე, რათა ის ცარიელი იყოს · {count} არჩეულია · დააწკაპუნეთ ქვემოთ დასაწყებად დასრულების შემდეგ',
-  'canvas.dragPractice.pickThenStart':
-    'გთხოვთ, დააწკაპუნოთ კვანძზე, რომ დააყენოთ იგი ცარიელ სივრცედ და შემდეგ დააწკაპუნეთ „პრაქტიკის დაწყება“ მარჯვენა მხარეს',
+  'canvas.dragPractice.pickHint': 'დააწკაპუნეთ კვანძზე, რათა ის ცარიელი იყოს · {count} არჩეულია · დააწკაპუნეთ ქვემოთ დასაწყებად დასრულების შემდეგ',
+  'canvas.dragPractice.pickThenStart': 'გთხოვთ, დააწკაპუნოთ კვანძზე, რომ დააყენოთ იგი ცარიელ სივრცედ და შემდეგ დააწკაპუნეთ „პრაქტიკის დაწყება“ მარჯვენა მხარეს',
   'canvas.dragPractice.start': 'დაიწყეთ ვარჯიში',
   'canvas.dragPractice.restart': 'გადატვირთვა',
   'canvas.dragPractice.restarted': 'ვარჯიში განახლდა',
@@ -1857,20 +1644,16 @@ export default {
   'canvas.dragPractice.allDone': 'ყველაფერი გაკეთებულია, გასაოცარია!',
   'canvas.dragPractice.needBlanks': 'გთხოვთ, ჯერ აირჩიოთ მინიმუმ ერთი სავარჯიშო სლოტი',
   'canvas.dragPractice.fullBlankTitle': 'ამოიღე ყველაფერი',
-  'canvas.dragPractice.fullBlankDesc':
-    'შეინახეთ ცენტრალური კვანძი და დააყენეთ დანარჩენი დაცლა დაწყებამდე',
+  'canvas.dragPractice.fullBlankDesc': 'შეინახეთ ცენტრალური კვანძი და დააყენეთ დანარჩენი დაცლა დაწყებამდე',
   'canvas.dragPractice.randomTitle': 'შემთხვევითი ღრუ',
   'canvas.dragPractice.randomDesc': 'დაიწყეთ რამდენიმე კვანძის შემთხვევით არჩევით ვაკანსიებად.',
   'canvas.dragPractice.customTitle': 'ხელით დააწკაპუნეთ',
   'canvas.dragPractice.customDesc': 'ვარჯიშის დასაწყებად დააჭირეთ ტილოზე ცარიელ ადგილს',
-  'canvas.dragPractice.protectedNode':
-    'ცენტრის კვანძები არ შეიძლება გამოყენებულ იქნას როგორც პრაქტიკული სივრცეები',
-  'canvas.dragPractice.emptyNode':
-    'ცარიელი კვანძები არ შეიძლება გამოყენებულ იქნას როგორც პრაქტიკული სლოტები',
+  'canvas.dragPractice.protectedNode': 'ცენტრის კვანძები არ შეიძლება გამოყენებულ იქნას როგორც პრაქტიკული სივრცეები',
+  'canvas.dragPractice.emptyNode': 'ცარიელი კვანძები არ შეიძლება გამოყენებულ იქნას როგორც პრაქტიკული სლოტები',
   'canvas.ribbon.selectTwoNodes': 'გთხოვთ, ჯერ აირჩიოთ ორი კვანძი',
   'canvas.ribbon.insertComingSoon': 'ჩასმის შესაძლებლობა მალე იქნება ხელმისაწვდომი',
-  'canvas.ribbon.summaryNeedSiblings':
-    'გთხოვთ, აირჩიოთ თანმიმდევრული კვანძები იმავე მშობელი კვანძის ქვეშ',
+  'canvas.ribbon.summaryNeedSiblings': 'გთხოვთ, აირჩიოთ თანმიმდევრული კვანძები იმავე მშობელი კვანძის ქვეშ',
   'canvas.ribbon.summaryDelete': 'რეზიუმეს წაშლა',
   'canvas.ribbon.linkName': 'სახელი',
   'canvas.ribbon.linkUrl': 'ლინკის მისამართი',
@@ -1879,16 +1662,14 @@ export default {
   'canvas.ribbon.imageUrl': 'სურათის მისამართი',
   'canvas.ribbon.imagePick': 'აირჩიეთ სურათი',
   'canvas.ribbon.imageInvalid': 'გთხოვთ, შეიყვანოთ სწორი სურათის მისამართი ან აირჩიოთ ფაილი',
-  'canvas.ribbon.imageTooLarge':
-    'სურათი ძალიან დიდია, გთხოვთ შეცვალოთ პატარა ფაილი ან გამოიყენოთ URL',
+  'canvas.ribbon.imageTooLarge': 'სურათი ძალიან დიდია, გთხოვთ შეცვალოთ პატარა ფაილი ან გამოიყენოთ URL',
   'canvas.ribbon.imageConfirm': 'სურათის დამატება',
   'canvas.ribbon.clearIcon': 'ხატის ამოღება',
   'canvas.ribbon.openLink': 'გახსენი ბმული',
   'canvas.ribbon.enlargeImage': 'დააწკაპუნეთ სურათის გასადიდებლად',
   'canvas.ribbon.aiHero.doc.ribbon': 'დოკუმენტის დახვეწა',
   'canvas.ribbon.aiHero.doc.title': 'ატვირთეთ დოკუმენტები',
-  'canvas.ribbon.aiHero.doc.line1':
-    'გადააკეთეთ დოკუმენტები გონების რუქებად, რათა ჭკვიანურად დახვეწოთ ძირითადი პუნქტები',
+  'canvas.ribbon.aiHero.doc.line1': 'გადააკეთეთ დოკუმენტები გონების რუქებად, რათა ჭკვიანურად დახვეწოთ ძირითადი პუნქტები',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'რუკის წაკითხვის ვებ გვერდი',
   'canvas.ribbon.aiHero.web.title': 'ვებ ბმულის ტრანსლიტერაცია',
@@ -1897,21 +1678,18 @@ export default {
   'canvas.ribbon.aiHero.voice.ribbon': 'შეხვედრის არტეფაქტი',
   'canvas.ribbon.aiHero.voice.title': 'ჩართეთ რეალურ დროში ჩაწერა',
   'canvas.ribbon.aiHero.voice.line1': 'რეალურ დროში მეტყველება ტექსტში',
-  'canvas.ribbon.aiHero.voice.line2':
-    'ერთდროული თარგმანი და ძირითადი პუნქტების ინტელექტუალური შეჯამება',
+  'canvas.ribbon.aiHero.voice.line2': 'ერთდროული თარგმანი და ძირითადი პუნქტების ინტელექტუალური შეჯამება',
   'canvas.ribbon.aiHero.chat.ribbon': 'ჩატის იმპორტი',
   'canvas.ribbon.aiHero.chat.title': 'ჩატის ისტორიის იმპორტი',
   'canvas.ribbon.aiHero.chat.line1': 'დააკავშირეთ მკითხველი დაწყვილების კოდის გამოყენებით',
   'canvas.ribbon.aiHero.chat.line2': 'საუბრების იმპორტი და რუქების გენერირება ერთი დაწკაპუნებით',
   'canvas.ribbon.aiHero.classroom.ribbon': 'სასწავლო არტეფაქტი',
   'canvas.ribbon.aiHero.classroom.title': 'გახსენით აზროვნების ლექციების დარბაზი',
-  'canvas.ribbon.aiHero.classroom.line1':
-    'მიეცით AI მასწავლებელს საშუალება გესაუბროთ ამ გონებრივი რუკის გარშემო',
+  'canvas.ribbon.aiHero.classroom.line1': 'მიეცით AI მასწავლებელს საშუალება გესაუბროთ ამ გონებრივი რუკის გარშემო',
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'ამოიღეთ სამაგრი',
   'canvas.ribbon.aiHero.learningSheet.title': 'ჩაღრმავებული ფრჩხილის დიაგრამა',
-  'canvas.ribbon.aiHero.learningSheet.line1':
-    'აირჩიეთ შემთხვევითი ან მორგებული ჩაღრმავება, შესაფერისი საკლასო პრაქტიკისა და განხილვისთვის',
+  'canvas.ribbon.aiHero.learningSheet.line1': 'აირჩიეთ შემთხვევითი ან მორგებული ჩაღრმავება, შესაფერისი საკლასო პრაქტიკისა და განხილვისთვის',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'ტვინის შტურმინგი',
   'canvas.ribbon.aiHero.brainstorm.title': 'AI ტვინის შტურმინგი',
@@ -1919,18 +1697,15 @@ export default {
   'canvas.ribbon.aiHero.brainstorm.line2': 'შეამოწმეთ და გამოიყენეთ რუკაზე, ან გადაიტანეთ ტილოზე.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'დიალოგის შეცვლა',
   'canvas.ribbon.aiHero.oneSentence.title': 'საუბრის მოდიფიკაცია',
-  'canvas.ribbon.aiHero.oneSentence.line1':
-    'აღწერეთ თემა ან მოდიფიკაციის მოთხოვნა ერთი წინადადებით',
+  'canvas.ribbon.aiHero.oneSentence.line1': 'აღწერეთ თემა ან მოდიფიკაციის მოთხოვნა ერთი წინადადებით',
   'canvas.ribbon.aiHero.oneSentence.line2': 'ჭკვიანურად შექმენით და შეცვალეთ რუკები',
   'canvas.ribbon.aiHero.link.ribbon': 'ჩასმა',
   'canvas.ribbon.aiHero.link.title': 'ლინკის დამატება',
-  'canvas.ribbon.aiHero.link.line1':
-    'კვანძის საჩვენებელი სახელი, სრული მისამართი იმალება ბმულის ხატულაში',
+  'canvas.ribbon.aiHero.link.line1': 'კვანძის საჩვენებელი სახელი, სრული მისამართი იმალება ბმულის ხატულაში',
   'canvas.ribbon.aiHero.link.line2': '',
   'canvas.hero.image.ribbon': 'ჩასმა',
   'canvas.hero.image.title': 'სურათის დამატება',
-  'canvas.hero.image.line1':
-    'ჩასვით სურათის მისამართი ან აირჩიეთ ფაილი თქვენი ადგილობრივი კომპიუტერიდან',
+  'canvas.hero.image.line1': 'ჩასვით სურათის მისამართი ან აირჩიეთ ფაილი თქვენი ადგილობრივი კომპიუტერიდან',
   'canvas.hero.image.line2': '',
   'canvas.hero.icon.ribbon': 'ჩასმა',
   'canvas.hero.icon.title': 'ხატის დამატება',
@@ -1938,18 +1713,15 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'ჩასმა',
   'canvas.hero.math.title': 'ჩადეთ ფორმულა',
-  'canvas.hero.math.line1':
-    'გამოიყენეთ ფორმულის კლავიატურა LaTeX-ში შესასვლელად და დადასტურების შემდეგ ჩაწერეთ კვანძი.',
+  'canvas.hero.math.line1': 'გამოიყენეთ ფორმულის კლავიატურა LaTeX-ში შესასვლელად და დადასტურების შემდეგ ჩაწერეთ კვანძი.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'თანამშრომლობა',
   'canvas.hero.collab.title': 'ონლაინ თანამშრომლობა',
-  'canvas.hero.collab.line1':
-    'ჩართეთ სკოლაში ან მოწვევის კოდის თანამშრომლობა, რათა მოიწვიოთ კოლეგები სურათების ერთად შესაცვლელად',
+  'canvas.hero.collab.line1': 'ჩართეთ სკოლაში ან მოწვევის კოდის თანამშრომლობა, რათა მოიწვიოთ კოლეგები სურათების ერთად შესაცვლელად',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'ექსპორტი',
   'canvas.hero.worksheet.title': 'Export as DOC/PDF',
-  'canvas.hero.worksheet.line1':
-    'სასწავლო ფურცლის სათაურის და ქაღალდის ვარიანტების დაყენება, გადახედვა და ექსპორტი',
+  'canvas.hero.worksheet.line1': 'სასწავლო ფურცლის სათაურის და ქაღალდის ვარიანტების დაყენება, გადახედვა და ექსპორტი',
   'canvas.hero.worksheet.line2': '',
   'canvas.hero.slotFull.ribbon': 'გალერეა',
   'canvas.hero.slotFull.title': 'გალერეა სავსეა',

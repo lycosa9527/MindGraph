@@ -24,30 +24,23 @@ export default {
   'aiModel.relationshipsBadge': 'Relationships',
   'aiModel.relationshipsTooltip': 'Drag to link concepts—AI will generate relationships',
   'aiModel.tabFocusBadge': 'Tab focus',
-  'aiModel.tabFocusTooltip':
-    'Press Tab while editing the focus question to validate; then pick alternatives in the bar (− / =)',
+  'aiModel.tabFocusTooltip': 'Press Tab while editing the focus question to validate; then pick alternatives in the bar (− / =)',
   'aiModel.tabFocusQuestionBadge': 'Tab — focus question',
-  'aiModel.conceptMapFocusQuestionTabTooltip':
-    'While the focus question is selected or being edited: press Tab to run AI check (enter a substantive question first; sign-in required).',
+  'aiModel.conceptMapFocusQuestionTabTooltip': 'While the focus question is selected or being edited: press Tab to run AI check (enter a substantive question first; sign-in required).',
   'aiModel.tabContentRecBadge': 'Tab — content',
   'aiModel.tabRelationshipRecBadge': 'Tab — relationship',
-  'aiModel.conceptMapConceptTabTooltip':
-    'Edit mode (isolated concept): press Tab for alternative wordings (topic must be set).',
-  'aiModel.conceptMapRelationshipTabTooltip':
-    'Edit mode or selection mode (linked concept): press Tab for focal-link relationship suggestions.',
+  'aiModel.conceptMapConceptTabTooltip': 'Edit mode (isolated concept): press Tab for alternative wordings (topic must be set).',
+  'aiModel.conceptMapRelationshipTabTooltip': 'Edit mode or selection mode (linked concept): press Tab for focal-link relationship suggestions.',
   'aiModel.tooltip.clickDeselect': 'Click to deselect {name}',
   'aiModel.tooltip.clickSelect': 'Click to select {name}',
   'aiModel.tooltip.clickSwitch': 'Click to switch to {name} result',
   'aiModel.tooltip.generating': '{name} generating...',
   'aiModel.tooltip.modelFailed': '{name} generation failed',
   'aiModel.tooltip.showingResult': 'Currently showing {name} result',
-  'aiModel.hostPickBadgeTooltip':
-    'Host is editing this model’s version of the diagram (multi-model view)',
+  'aiModel.hostPickBadgeTooltip': 'Host is editing this model’s version of the diagram (multi-model view)',
   'aiModel.hostPickBadgeAria': 'Host is editing using {name}',
-  'autoComplete.conceptMapRealtime':
-    'Concept maps use real-time relationship suggestions; create links to generate',
-  'autoComplete.doubleBubbleNeedBothTopics':
-    'Please fill in both left and right topics before generating',
+  'autoComplete.conceptMapRealtime': 'Concept maps use real-time relationship suggestions; create links to generate',
+  'autoComplete.doubleBubbleNeedBothTopics': 'Please fill in both left and right topics before generating',
   'autoComplete.doubleBubbleTopicPair': '{left} vs {right}',
   'autoComplete.enterTopicFirst': 'Please enter topic content first',
   'autoComplete.generationFailedRetry': 'Generation failed, please try again',
@@ -59,18 +52,15 @@ export default {
   'conceptMapPicker.currentFocusQuestion': 'Current focus question',
   'conceptMapPicker.currentRootConcept': 'Current root concept',
   'conceptMapPicker.focusAlternativesHint': 'Alternatives ({pageSize} per page, adaptive height)',
-  'conceptMapPicker.rootAlternativesHint':
-    'Root alternatives ({pageSize} per page, adaptive height)',
+  'conceptMapPicker.rootAlternativesHint': 'Root alternatives ({pageSize} per page, adaptive height)',
   'conceptMapPicker.suggestionsEmpty': 'No suggestions yet. Press = for more.',
   'focusQuestion.alternativesAria': 'Alternative focus questions',
   'focusQuestion.cannotReadStream': 'Could not read suggestion stream',
   'focusQuestion.confirm': 'Confirm and open canvas',
   'focusQuestion.emptyOwn': '(empty)',
-  'focusQuestion.help':
-    'A focus question is the specific issue your map addresses. It sets scope—for a map about “water”, examples could be “How does water cycle on Earth?” or “What are water’s physical properties?”',
+  'focusQuestion.help': 'A focus question is the specific issue your map addresses. It sets scope—for a map about “water”, examples could be “How does water cycle on Earth?” or “What are water’s physical properties?”',
   'focusQuestion.loadMoreFailed': 'Could not load more',
-  'focusQuestion.loginHint':
-    'Sign in to validate with AI and get suggestions. You can still enter a question and continue.',
+  'focusQuestion.loginHint': 'Sign in to validate with AI and get suggestions. You can still enter a question and continue.',
   'focusQuestion.needValidate': 'Run AI check or skip AI first',
   'focusQuestion.networkError': 'Network error',
   'focusQuestion.noResult': 'No result',
@@ -79,26 +69,21 @@ export default {
   'focusQuestion.placeholder': 'Type your focus question…',
   'focusQuestion.skip': 'Skip',
   'focusQuestion.suggestionsEmpty': 'No suggestions yet. Press = to fetch another batch.',
-  'focusQuestion.suggestionsHint':
-    'Alternatives (5 per page: − prev, = next; at last page = loads more)',
+  'focusQuestion.suggestionsHint': 'Alternatives (5 per page: − prev, = next; at last page = loads more)',
   'focusQuestion.suggestionsRequestFailed': 'Suggestions request failed',
   'focusQuestion.title': 'Standard mode · What focus question should this concept map answer?',
   'focusQuestion.tooShort': 'Please enter a short focus question',
   'focusQuestion.validate': 'AI check',
   'focusQuestion.validationRequestFailed': 'Validation request failed',
   'focusQuestion.weakLabel': 'Weak',
-  'mindmate.backupServerNotice':
-    'Something is wrong with the main message server, so you are on the backup. Please come back in a few minutes to retrieve your conversation.',
-  'mindmate.mainServerDownRetry':
-    'The main message server may be down. Please try again and we will switch to the backup server.',
-  'mindmate.backupServerFailed':
-    'The backup server did not finish the reply either. Please try again later.',
+  'mindmate.backupServerNotice': 'Something is wrong with the main message server, so you are on the backup. Please come back in a few minutes to retrieve your conversation.',
+  'mindmate.mainServerDownRetry': 'The main message server may be down. Please try again and we will switch to the backup server.',
+  'mindmate.backupServerFailed': 'The backup server did not finish the reply either. Please try again later.',
   'mindmate.networkRetry': 'Network problem. Check your connection and try again.',
   'mindmate.replyCutOff': 'The reply was cut off. Please try again.',
   'mindmate.serviceRetry': 'This request did not finish. Please try again.',
   'mindmate.noReply': 'No reply came back. Please try again.',
-  'mindmate.defaultSuggestion1':
-    'What cognitive conflicts can I design for a parallelogram lesson?',
+  'mindmate.defaultSuggestion1': 'What cognitive conflicts can I design for a parallelogram lesson?',
   'mindmate.defaultSuggestion10': 'How to use situational teaching in history class?',
   'mindmate.defaultSuggestion11': 'What safety issues should be noted in physics experiments?',
   'mindmate.defaultSuggestion12': 'How to design homework that matches student cognitive level?',
@@ -120,8 +105,7 @@ export default {
   'mindmate.input.attachFile': 'Attach image, Word, PDF, or PPT',
   'mindmate.input.dropHint': 'Drop to upload',
   'mindmate.input.unsupportedFile': 'Only images, Word, PDF, and PowerPoint are allowed',
-  'mindmate.input.docNotSupported':
-    '.doc files are not supported. Please convert the file to .docx and upload again.',
+  'mindmate.input.docNotSupported': '.doc files are not supported. Please convert the file to .docx and upload again.',
   'mindmate.input.fileTooLarge': 'File is too large (max {limit}MB)',
   'mindmate.input.placeholder': 'Type your question...',
   'mindmate.input.canvasPlaceholder': 'To ask about the diagram, switch Diagram info to Include',
@@ -137,21 +121,15 @@ export default {
   'mindmate.diagramContext.childJoiner': ', ',
   'mindmate.diagramContext.childWrap': '{text} ({children})',
   'mindmate.diagramContext.purpose.generic': 'This is a diagram.',
-  'mindmate.diagramContext.purpose.circle_map':
-    'A circle map associates ideas around one central word.',
-  'mindmate.diagramContext.purpose.bubble_map':
-    'A bubble map describes the attributes of one thing.',
-  'mindmate.diagramContext.purpose.double_bubble_map':
-    'A double bubble map compares what two things share and how they differ.',
+  'mindmate.diagramContext.purpose.circle_map': 'A circle map associates ideas around one central word.',
+  'mindmate.diagramContext.purpose.bubble_map': 'A bubble map describes the attributes of one thing.',
+  'mindmate.diagramContext.purpose.double_bubble_map': 'A double bubble map compares what two things share and how they differ.',
   'mindmate.diagramContext.purpose.tree_map': 'A tree map classifies a topic by one criterion.',
   'mindmate.diagramContext.purpose.brace_map': 'A brace map breaks a whole into its parts.',
   'mindmate.diagramContext.purpose.flow_map': 'A flow map lists the steps of a process in order.',
-  'mindmate.diagramContext.purpose.multi_flow_map':
-    'A multi-flow map shows the causes and effects of an event.',
-  'mindmate.diagramContext.purpose.bridge_map':
-    'A bridge map states one relationship through paired analogies.',
-  'mindmate.diagramContext.purpose.concept_map':
-    'A concept map organizes concepts and the relationships between them.',
+  'mindmate.diagramContext.purpose.multi_flow_map': 'A multi-flow map shows the causes and effects of an event.',
+  'mindmate.diagramContext.purpose.bridge_map': 'A bridge map states one relationship through paired analogies.',
+  'mindmate.diagramContext.purpose.concept_map': 'A concept map organizes concepts and the relationships between them.',
   'mindmate.diagramContext.purpose.mindmap': 'A mind map branches outward from a central topic.',
   'mindmate.diagramContext.field.center': 'Central word: {text}',
   'mindmate.diagramContext.field.topic': 'Topic: {text}',
@@ -183,15 +161,12 @@ export default {
   'mindmate.openCanvasFailed': 'Could not open diagram in canvas.',
   'mindmate.openCanvasLoginRequired': 'Sign in to open this diagram in the canvas.',
   'mindmate.openCanvasNoLibraryId': 'Diagram was not saved to your library. Sign in and try again.',
-  'mindmate.openCanvasSaveRetry':
-    'Could not save this diagram to your library automatically. Regenerate; contact your administrator if it persists.',
+  'mindmate.openCanvasSaveRetry': 'Could not save this diagram to your library automatically. Regenerate; contact your administrator if it persists.',
   'mindmate.openCanvasSwitchTitle': 'Switch diagram',
-  'mindmate.openCanvasSwitchBody':
-    'Open “{target}” in the canvas? The current diagram is “{current}”. Unsaved changes on the current canvas may be lost.',
+  'mindmate.openCanvasSwitchBody': 'Open “{target}” in the canvas? The current diagram is “{current}”. Unsaved changes on the current canvas may be lost.',
   'mindmate.openCanvasSwitchOk': 'Open',
   'mindmate.diagramLibraryFull': 'Diagram library is full. Delete old diagrams and try again.',
-  'mindmate.diagramPreviewExpired':
-    'This preview is no longer in your browser cache—the temporary image was cleared. Tap this notice or use «Edit in canvas» below to open the diagram.',
+  'mindmate.diagramPreviewExpired': 'This preview is no longer in your browser cache—the temporary image was cleared. Tap this notice or use «Edit in canvas» below to open the diagram.',
   'mindmate.tooltip.copy': 'Copy',
   'mindmate.tooltip.dislike': 'Dislike',
   'mindmate.tooltip.edit': 'Edit',
@@ -200,18 +175,14 @@ export default {
   'mindmate.questions.replaceOne': 'Replace this one',
   'mindmate.tooltip.share': 'Share',
   'mindmate.exportWordTemplate': 'Export Word template',
-  'mindmate.tooltip.exportWordTemplate':
-    'Export using the BNU thinking-classroom lesson-design template',
+  'mindmate.tooltip.exportWordTemplate': 'Export using the BNU thinking-classroom lesson-design template',
   'mindmate.exportWordTemplateOk': 'Lesson-design Word file exported',
-  'mindmate.exportWordTemplateStarted':
-    'Generating the lesson-design Word file. It will download when ready — you can leave this page.',
+  'mindmate.exportWordTemplateStarted': 'Generating the lesson-design Word file. It will download when ready — you can leave this page.',
   'mindmate.exportWordTemplateFail': 'Word template export failed, please try again',
   'mindmate.exportWordTemplateFailNotFlagged': 'This reply cannot be exported as a Word template',
   'mindmate.exportWordTemplateFailTooLarge': 'The lesson design is too long to export',
-  'mindmate.exportWordTemplateFailNetwork':
-    'Network error. The Word file did not finish downloading. Please try again.',
-  'mindmate.exportWordTemplateFailServer':
-    'The server could not generate the Word file. Please try again later.',
+  'mindmate.exportWordTemplateFailNetwork': 'Network error. The Word file did not finish downloading. Please try again.',
+  'mindmate.exportWordTemplateFailServer': 'The server could not generate the Word file. Please try again later.',
   'mindmate.convertToDocument': 'Convert to document',
   'mindmate.tooltip.convertToDocument': 'Save this reply as a Word file in seminar artifacts',
   'mindmate.convertToDocumentOk': 'Saved to artifacts',
@@ -220,7 +191,7 @@ export default {
   'mindmate.greetAfternoon': 'Good afternoon, {name}',
   'mindmate.greetEvening': 'Good evening, {name}',
   'mindmate.welcomeLead': 'I am {agentName}, your thinking partner for teaching.',
-  'mindmate.welcome': "Hello {username}, I'm {agentName}, your thinking teaching partner",
+  'mindmate.welcome': 'Hello {username}, I\'m {agentName}, your thinking teaching partner',
   'mindmate.welcomeSubtitle': 'AI virtual teaching research platform — think anywhere, anytime',
   'aiBrainstorm.bridgeAnalogy': 'Analogy',
   'aiBrainstorm.bridgeSource': 'Source',
@@ -232,8 +203,7 @@ export default {
   'aiBrainstorm.error.couldNotGenerateBranches': 'Could not generate branches',
   'aiBrainstorm.error.createDiagramFirst': 'Please create a diagram first',
   'aiBrainstorm.error.enterTopicText': 'Please enter text for the topic node',
-  'aiBrainstorm.error.replacePlaceholder':
-    'Please enter a real topic, replace the default placeholder',
+  'aiBrainstorm.error.replacePlaceholder': 'Please enter a real topic, replace the default placeholder',
   'aiBrainstorm.fallbackTopicA': 'Topic A',
   'aiBrainstorm.fallbackTopicB': 'Topic B',
   'aiBrainstorm.finish': 'Finish',
@@ -298,8 +268,7 @@ export default {
   'mindmate.shareSheet.diagramAttachment': 'Diagram',
   'rootConceptModal.addBranchAria': 'Add branch',
   'rootConceptModal.addBranchTooltip': 'Add branch (avoid duplicates)',
-  'rootConceptModal.helpFooter':
-    'Each tab is one knowledge branch; concepts can link to the root and cross-link later. Drag to the canvas to auto-link to the root.',
+  'rootConceptModal.helpFooter': 'Each tab is one knowledge branch; concepts can link to the root and cross-link later. Drag to the canvas to auto-link to the root.',
   'rootConceptModal.splittingLoading': 'Splitting branches and generating concepts…',
   'rootConceptModal.tabTitleRoot': 'Root concept: {text}',
   'rootConceptModal.title': 'Root concept',
@@ -319,8 +288,7 @@ export default {
   'mindmate.collabLaunchOrg': 'Start school chatroom',
   'mindmate.collabLaunchNetwork': 'Start public chatroom',
   'mindmate.collabLaunchTooltip': 'Start chatroom',
-  'mindmate.collabLaunchHistoryHint':
-    'This conversation becomes the group history. Members will be able to see it.',
+  'mindmate.collabLaunchHistoryHint': 'This conversation becomes the group history. Members will be able to see it.',
   'mindmate.collabChatroomBadge': 'Chatroom mode',
   'mindmate.collabSeminarOrg': 'School seminar',
   'mindmate.collabSeminarPublic': 'Public seminar',
@@ -332,7 +300,7 @@ export default {
   'mindmate.collabToggleContactsTitle': 'Show or hide contacts',
   'mindmate.collabSessionFaces': 'People in this seminar',
   'mindmate.collabPoke': 'Nudge',
-  'mindmate.collabPokeToast': "{name} is waiting for you to join {seminar}'s seminar",
+  'mindmate.collabPokeToast': '{name} is waiting for you to join {seminar}\'s seminar',
   'mindmate.seminarConsentTitle': 'Join seminar',
   'mindmate.seminarConsentBody': '{name} invited you to join "{seminar}"',
   'mindmate.seminarConsentTopic': 'Topic: {topic}',
@@ -343,17 +311,15 @@ export default {
   'mindmate.collabPokeSent': 'Nudge sent',
   'mindmate.collabPokeOffline': 'They appear offline; we queued the nudge if possible',
   'mindmate.collabPokeFailed': 'Could not send nudge',
-  'mindmate.collabInputPlaceholder': "Send a message, or use {'@'}MindMate to ask the AI…",
+  'mindmate.collabInputPlaceholder': 'Send a message, or use {\'@\'}MindMate to ask the AI…',
   'mindmate.collabRecipientTabsLabel': 'Message recipient',
   'mindmate.collabRecipientAll': 'To all',
   'mindmate.collabInputPlaceholderMindmate': 'Ask the AI…',
   'mindmate.collabInputPlaceholderAll': 'Message teachers in this room…',
-  'mindmate.collabInputPlaceholderSeminar': "Send a message or {'@'}{agentName} ",
-  'mindmate.collabInputHint':
-    "Plain messages are visible to teachers only; {'@'}MindMate triggers AI (shared conversation)",
+  'mindmate.collabInputPlaceholderSeminar': 'Send a message or {\'@\'}{agentName} ',
+  'mindmate.collabInputHint': 'Plain messages are visible to teachers only; {\'@\'}MindMate triggers AI (shared conversation)',
   'mindmate.collabSharedPanelTitle': 'Join chatroom',
-  'mindmate.collabSharedCodeHint':
-    'Enter the invite code (xxx-xxx) to join a shared MindMate chatroom.',
+  'mindmate.collabSharedCodeHint': 'Enter the invite code (xxx-xxx) to join a shared MindMate chatroom.',
   'mindmate.collabStartOrg': 'Start org room',
   'mindmate.collabStartNetwork': 'Start & share code',
   'mindmate.collabJoinByCode': 'Enter a 6-character invite code to join a shared MindMate room.',
@@ -423,8 +389,7 @@ export default {
   'mindmate.home.modeSeminar': 'Group seminar',
   'mindmate.home.seminarDemoLabel': 'Sample seminar',
   'mindmate.home.seminarDemoShortLabel': 'Demo',
-  'mindmate.seminarDemo.readonly':
-    'This sample is for reference. Start a real seminar from the home screen.',
+  'mindmate.seminarDemo.readonly': 'This sample is for reference. Start a real seminar from the home screen.',
   'mindmate.home.seminarPlaceholder': 'Enter a seminar topic',
   'mindmate.home.seminarSuggestLabel': 'Start here:',
   'mindmate.home.seminarSuggestStart': 'Start a school seminar',
@@ -450,10 +415,8 @@ export default {
   'mindmate.home.brief.participants': 'Participants',
   'mindmate.home.brief.visibilityOrg': 'In-school',
   'mindmate.home.brief.visibilityNetwork': 'Cross-school',
-  'mindmate.home.brief.orgHint':
-    'School members join without approval and see this chat in their seminar history.',
-  'mindmate.home.brief.networkHint':
-    'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
+  'mindmate.home.brief.orgHint': 'School members join without approval and see this chat in their seminar history.',
+  'mindmate.home.brief.networkHint': 'School colleagues join directly. Add outside members by phone—they review basic info and choose whether to join.',
   'mindmate.home.brief.skipRoles': 'Skip role assignment for now',
   'mindmate.home.brief.memberSearch': 'Search by name to add…',
   'mindmate.home.brief.memberSearchEmpty': 'No matching people',
@@ -472,22 +435,16 @@ export default {
   'mindmate.home.brief.orgSearch': 'Search organizations',
   'mindmate.home.brief.orgSelectAll': 'Select all',
   'mindmate.home.brief.orgClearAll': 'Clear',
-  'mindmate.home.brief.orgInviteHint':
-    'Filter another school and multi-select teachers. They join after agreeing.',
-  'mindmate.home.brief.orgListEmpty':
-    'No organizations are available to filter yet. Try again shortly.',
-  'mindmate.home.brief.phoneInviteHint':
-    'Look up their registered phone number and invite them. They join after agreeing.',
-  'mindmate.home.brief.inviteCodeHint':
-    'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
+  'mindmate.home.brief.orgInviteHint': 'Filter another school and multi-select teachers. They join after agreeing.',
+  'mindmate.home.brief.orgListEmpty': 'No organizations are available to filter yet. Try again shortly.',
+  'mindmate.home.brief.phoneInviteHint': 'Look up their registered phone number and invite them. They join after agreeing.',
+  'mindmate.home.brief.inviteCodeHint': 'Share the invite link or code. After they sign in, they paste the code or open the link to enter the seminar.',
   'mindmate.home.brief.inviteCodeGenerate': 'Generate invite code',
   'mindmate.home.brief.inviteCodeRefresh': 'New code',
   'mindmate.home.brief.inviteCopyMessage': 'Copy invite message',
-  'mindmate.home.brief.inviteShareText':
-    'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
+  'mindmate.home.brief.inviteShareText': 'You are invited to a MindMate seminar. Invite code: {code}. Sign in, open Group Seminar, tap Join seminar, and enter this code.',
   'mindmate.home.brief.inviteShareCopied': 'Invite message copied',
-  'mindmate.home.brief.inviteCodeAfterStart':
-    'After the seminar starts, open Invite members to generate the invite link and code.',
+  'mindmate.home.brief.inviteCodeAfterStart': 'After the seminar starts, open Invite members to generate the invite link and code.',
   'mindmate.home.brief.memberPickerTitle': 'Choose members',
   'mindmate.home.brief.memberSelected': '{count} selected',
   'mindmate.home.brief.memberSelectedEmpty': 'Select people on the left to invite',
@@ -504,8 +461,7 @@ export default {
   'mindmate.home.brief.roleAssign': 'Assign roles',
   'mindmate.home.brief.role.leader': 'Lead',
   'mindmate.home.brief.transferLeaderTitle': 'Transfer lead',
-  'mindmate.home.brief.transferLeaderConfirm':
-    'Transfer the lead role to “{name}”? You will lose permission to end the seminar, change roles, and remove members.',
+  'mindmate.home.brief.transferLeaderConfirm': 'Transfer the lead role to “{name}”? You will lose permission to end the seminar, change roles, and remove members.',
   'mindmate.home.brief.role.leadPrep': 'Lead planner',
   'mindmate.home.brief.role.coPrep': 'Co-planner',
   'mindmate.home.brief.role.expert': 'Expert',
@@ -529,13 +485,11 @@ export default {
   'mindmate.home.brief.joiner': ', ',
   'mindmate.home.brief.required': 'Fill these in first: {parts}',
   'mindmate.home.memberDialogTitle': 'Choose teachers',
-  'mindmate.home.memberDialogHint':
-    'Selected colleagues form the group and are invited into this school seminar.',
+  'mindmate.home.memberDialogHint': 'Selected colleagues form the group and are invited into this school seminar.',
   'mindmate.home.memberDialogConfirm': 'Form the group',
   'mindmate.home.memberDialogEmpty': 'No colleagues to invite',
   'mindmate.home.addMembers': 'Add members',
-  'mindmate.home.addMembersHint':
-    'Selected colleagues join this seminar. People already in the group stay hidden.',
+  'mindmate.home.addMembersHint': 'Selected colleagues join this seminar. People already in the group stay hidden.',
   'mindmate.home.addMembersConfirm': 'Add',
   'mindmate.home.groupInfo': 'Group info',
   'mindmate.taskPane.members': 'Members',
@@ -546,8 +500,7 @@ export default {
   'mindmate.taskPane.memberCount': '{n}',
   'mindmate.taskPane.memberSearch': 'Search members',
   'mindmate.highlights.title': 'Group highlights',
-  'mindmate.highlights.hint':
-    'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
+  'mindmate.highlights.hint': 'Select a sentence in chat and tap Add highlight. The excerpt keeps who said it and the topic, and minutes include it.',
   'mindmate.highlights.empty': 'No highlights yet',
   'mindmate.highlights.pin': 'Pin as highlight',
   'mindmate.highlights.added': 'Added to highlights',
@@ -572,15 +525,13 @@ export default {
   'mindmate.home.renameSeminarSaved': 'Seminar name updated',
   'mindmate.home.renameSeminarFailed': 'Could not update the seminar name',
   'mindmate.home.inviteDialogTitle': 'Invite people in',
-  'mindmate.home.inviteDialogHint':
-    'Anyone with a platform account can enter from the link or QR code.',
+  'mindmate.home.inviteDialogHint': 'Anyone with a platform account can enter from the link or QR code.',
   'mindmate.home.inviteCopy': 'Copy invite link',
   'mindmate.home.inviteCopyCode': 'Copy invite code',
   'mindmate.home.inviteCopied': 'Invite link copied',
   'mindmate.home.inviteCodeCopied': 'Invite code copied',
   'mindmate.folder.title': 'Shared folder',
-  'mindmate.folder.hint':
-    'Upload background files for this seminar. Everyone in the room can see them.',
+  'mindmate.folder.hint': 'Upload background files for this seminar. Everyone in the room can see them.',
   'mindmate.folder.upload': 'Upload',
   'mindmate.folder.uploaded': 'Added to shared resources',
   'mindmate.shelf.archive': 'Archive',
@@ -596,11 +547,9 @@ export default {
   'mindmate.shelf.noticeRemovedOther': '{name} moved "{title}" out of artifacts',
   'mindmate.shelf.noticeRemovedResourceOwn': 'You moved "{title}" out of resources',
   'mindmate.shelf.noticeRemovedResourceOther': '{name} moved "{title}" out of resources',
-  'mindmate.seminar.spectatorLead':
-    "You are here to observe. You can read the discussion, open files, and save someone else's diagram to your own canvas.",
+  'mindmate.seminar.spectatorLead': 'You are here to observe. You can read the discussion, open files, and save someone else\'s diagram to your own canvas.',
   'mindmate.seminar.spectatorLimit': 'You cannot speak, reply, upload, download, cite, or invite.',
-  'mindmate.seminar.spectatorFiles':
-    'You can open files to view them. You cannot download or change them.',
+  'mindmate.seminar.spectatorFiles': 'You can open files to view them. You cannot download or change them.',
   'mindmate.highlights.export': 'Share',
   'mindmate.highlights.exportAll': 'Share all',
   'mindmate.highlights.exportPick': 'Choose to share',
@@ -657,8 +606,7 @@ export default {
   'mindmate.folder.deleteConfirm': 'Delete “{name}”? This cannot be undone.',
   'mindmate.composer.more': 'More',
   'mindmate.composer.mindgraph': 'MindGraph',
-  'mindmate.composer.mindgraphHint':
-    'Describe the diagram, for example: compare with a double bubble map...',
+  'mindmate.composer.mindgraphHint': 'Describe the diagram, for example: compare with a double bubble map...',
   'mindmate.composer.mindmateTagHint': 'The next message goes to MindMate',
   'mindmate.composer.voice': 'Record a face-to-face chat',
   'mindmate.composer.voiceMessage': 'Hold to talk',
@@ -766,8 +714,7 @@ export default {
   'mindmate.summary.collapse': 'Show less',
   'mindmate.summary.share': 'Share as image',
   'mindmate.summary.kept': 'Kept on this device',
-  'mindmate.summary.editHint':
-    'You can edit each section after it is written. Empty sections stay off the card.',
+  'mindmate.summary.editHint': 'You can edit each section after it is written. Empty sections stay off the card.',
   'mindmate.summary.pickHint': 'Choose which messages go into the minutes',
   'mindmate.summary.allHint': 'Summarize every message in this conversation',
   'mindmate.summary.sinceHint': 'Only messages sent after the last minutes',
@@ -797,15 +744,12 @@ export default {
   'mindmate.summary.host': 'Host',
   'mindmate.summary.shareShort': 'Share',
   'mindmate.summary.export': 'Export',
-  'mindmate.summary.prompt':
-    'Write a session summary of the seminar notes below: decisions, disagreements, and next steps. Output only the summary.',
+  'mindmate.summary.prompt': 'Write a session summary of the seminar notes below: decisions, disagreements, and next steps. Output only the summary.',
   'mindmate.composer.summary': 'Session summary',
   'mindmate.composer.mindgraphPrompt': 'Turn this seminar into a diagram.',
-  'mindmate.composer.summaryPrompt':
-    'Summarize the seminar so far: decisions, disagreements, and next steps.',
+  'mindmate.composer.summaryPrompt': 'Summarize the seminar so far: decisions, disagreements, and next steps.',
   'mindmate.composer.trace': 'Collaboration trace',
-  'mindmate.composer.tracePrompt':
-    'Review the seminar so far and mark the collaborative trace: what was shared, where people disagreed, what understanding was built together, and what is still open.',
+  'mindmate.composer.tracePrompt': 'Review the seminar so far and mark the collaborative trace: what was shared, where people disagreed, what understanding was built together, and what is still open.',
   'mindmate.composer.agents': 'Agents',
   'mindmate.composer.plugins': 'Plugins',
   'mindmate.group.membersAdded': 'Invited into the seminar',
@@ -824,8 +768,7 @@ export default {
   'nodePalette.error.couldNotGenerateBranches': 'Could not generate branches',
   'nodePalette.error.createDiagramFirst': 'Please create a diagram first',
   'nodePalette.error.enterTopicText': 'Please enter text for the topic node',
-  'nodePalette.error.replacePlaceholder':
-    'Please enter a real topic, replace the default placeholder',
+  'nodePalette.error.replacePlaceholder': 'Please enter a real topic, replace the default placeholder',
   'nodePalette.fallbackTopicA': 'Topic A',
   'nodePalette.fallbackTopicB': 'Topic B',
   'nodePalette.finish': 'Finish',

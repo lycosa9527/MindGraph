@@ -9,11 +9,9 @@ export default {
   'training.searchOrg': 'جستجو در مدارس',
   'training.teacherTotal': '{n} معلمان',
   'training.onlineNow': 'در حال حاضر آنلاین {n}',
-  'training.confirmStart':
-    'در ابتدا محل برگزاری پاکسازی و تعداد معلمان آنلاین بررسی خواهد شد. پس از آماده شدن کلاس درس، روی دوره کلیک کنید تا همه معلمان آنلاین وارد این کلاس شوند. یک مدرسه می تواند تنها یک جلسه آموزشی در هر زمان داشته باشد.',
+  'training.confirmStart': 'در ابتدا محل برگزاری پاکسازی و تعداد معلمان آنلاین بررسی خواهد شد. پس از آماده شدن کلاس درس، روی دوره کلیک کنید تا همه معلمان آنلاین وارد این کلاس شوند. یک مدرسه می تواند تنها یک جلسه آموزشی در هر زمان داشته باشد.',
   'training.moduleReady': 'کلاس آماده است، لطفا برای شروع تدریس روی دوره کلیک کنید.',
-  'training.startFirst':
-    'لطفا ابتدا روی "شروع" کلیک کنید و بعد از آماده شدن کلاس درس، یک دوره را انتخاب کنید.',
+  'training.startFirst': 'لطفا ابتدا روی "شروع" کلیک کنید و بعد از آماده شدن کلاس درس، یک دوره را انتخاب کنید.',
   'training.start': 'شروع کنید',
   'training.stop': 'توقف',
   'training.free': 'رایگان',
@@ -98,38 +96,28 @@ export default {
   'training.builder.empty': 'هنوز دوره ای وجود ندارد، ابتدا یک دوره جدید ایجاد کنید.',
   'training.builder.info': 'اطلاعات دوره',
   'training.builder.menuLabel': 'منوی کاربر',
-  'training.builder.menuLabelHint':
-    'پس از پر کردن، در منوی آواتار کاربر ظاهر می شود. برای شروع این درس کلیک کنید. خالی بگذارید تا نمایش داده نشود.',
+  'training.builder.menuLabelHint': 'پس از پر کردن، در منوی آواتار کاربر ظاهر می شود. برای شروع این درس کلیک کنید. خالی بگذارید تا نمایش داده نشود.',
   'training.builder.menuLabelPlaceholder': 'به عنوان مثال: معرفی به روز رسانی اکتبر',
   'training.builder.menuLabelTooLong': 'نام منوها می تواند حداکثر 40 کاراکتر باشد.',
-  'training.builder.menuLabelLimit':
-    'منوی کاربر پر است، ابتدا یک مورد را حذف کنید و سپس آن را اضافه کنید.',
+  'training.builder.menuLabelLimit': 'منوی کاربر پر است، ابتدا یک مورد را حذف کنید و سپس آن را اضافه کنید.',
   'training.october.menu': 'به روز رسانی اکتبر',
   'training.october.ribbon': 'اکتبر',
   'training.october.title': 'به روز رسانی اکتبر',
-  'training.october.lead':
-    'تغییرات در بوم، حساب‌ها، فضاهای آموزشی و آموزش مبتنی بر مدرسه از اوت تا کنون.',
+  'training.october.lead': 'تغییرات در بوم، حساب‌ها، فضاهای آموزشی و آموزش مبتنی بر مدرسه از اوت تا کنون.',
   'training.october.canvas': 'بوم و نقشه ذهنی',
-  'training.october.canvasBody':
-    'Unique Canvas|هشت نوع نقشه ذهنی و نقشه مفهومی مجموعه ای از برگه ها را به اشتراک می گذارند. \nشکل گره | گوشه های گرد، مستطیل، بیضی یا زیر خط، تطبیق رنگ از تم رنگین کمان پیروی می کند و تم رنگی یکدست کل تصویر را پوشش می دهد. \nدو زبانه | Generate زبان اصلی را می نویسد و یک خط کوچکتر برای زبان دوم اضافه می کند. \nحباب دوبل | حداقل یک جفت شباهت و تفاوت را حفظ کنید. \nادامه اضافه کردن | Enter را فشار دهید تا سطح بعدی را در امتداد گره انتخاب شده فعلی اضافه کنید. \nخطوط کلی و ژست ها | خطوط کلی سلسله مراتبی و توصیف حرکات را نیز می توان در این شکل ها روشن کرد.',
+  'training.october.canvasBody': 'Unique Canvas|هشت نوع نقشه ذهنی و نقشه مفهومی مجموعه ای از برگه ها را به اشتراک می گذارند. \nشکل گره | گوشه های گرد، مستطیل، بیضی یا زیر خط، تطبیق رنگ از تم رنگین کمان پیروی می کند و تم رنگی یکدست کل تصویر را پوشش می دهد. \nدو زبانه | Generate زبان اصلی را می نویسد و یک خط کوچکتر برای زبان دوم اضافه می کند. \nحباب دوبل | حداقل یک جفت شباهت و تفاوت را حفظ کنید. \nادامه اضافه کردن | Enter را فشار دهید تا سطح بعدی را در امتداد گره انتخاب شده فعلی اضافه کنید. \nخطوط کلی و ژست ها | خطوط کلی سلسله مراتبی و توصیف حرکات را نیز می توان در این شکل ها روشن کرد.',
   'training.october.explain': 'توضیح و توخالی کردن',
-  'training.october.explainBody':
-    'نمودار را دنبال کنید | یک دایره، یک ستون، یک طرف متضاد، یک علت و معلول یا یک جفت پل. \nنحوه گفتن گره|بگویید که یک ارتباط، ویژگی، دسته، پله یا پل است. \nKnockout|برای خالی گذاشتن کلیک کنید، برای ویرایش دوبار کلیک کنید.',
+  'training.october.explainBody': 'نمودار را دنبال کنید | یک دایره، یک ستون، یک طرف متضاد، یک علت و معلول یا یک جفت پل. \nنحوه گفتن گره|بگویید که یک ارتباط، ویژگی، دسته، پله یا پل است. \nKnockout|برای خالی گذاشتن کلیک کنید، برای ویرایش دوبار کلیک کنید.',
   'training.october.account': 'حساب',
-  'training.october.accountBody':
-    'یک پنجره تنظیمات | حساب، امنیت، زبان و افزونه‌ها در کنار هم قرار می‌گیرند و زبان بلافاصله اعمال می‌شود. \nآواتار | به شکل دایره برش داده و در ابر ذخیره می شود. \nوارد شوید | تا زمانی که لاگین شما هنوز معتبر است، نیازی به ورود مجدد به همان مرورگر نیست. \nدر حال فشار دادن به حالت آفلاین|این دستگاه نمی‌تواند با به‌روزرسانی خود بازگردد. \nنام مدرسه | زیر نام در نوار کناری نمایش داده می شود.',
+  'training.october.accountBody': 'یک پنجره تنظیمات | حساب، امنیت، زبان و افزونه‌ها در کنار هم قرار می‌گیرند و زبان بلافاصله اعمال می‌شود. \nآواتار | به شکل دایره برش داده و در ابر ذخیره می شود. \nوارد شوید | تا زمانی که لاگین شما هنوز معتبر است، نیازی به ورود مجدد به همان مرورگر نیست. \nدر حال فشار دادن به حالت آفلاین|این دستگاه نمی‌تواند با به‌روزرسانی خود بازگردد. \nنام مدرسه | زیر نام در نوار کناری نمایش داده می شود.',
   'training.october.learning': 'فضای یادگیری',
-  'training.october.learningBody':
-    'عکس های شغلی | در ابر ذخیره می شود. یک کارت را باز کنید و می توانید انتخاب کنید، حرکت دهید و بزرگنمایی کنید. \nرمز اولیه | فقط در صورتی نمایش داده می شود که دانش آموز آن را تغییر نداده باشد و فقط به معلم کلاس یا مدیر فوق العاده داده می شود. پس از ایجاد تغییرات، متن واضح را حذف کنید. \nتمدید مهلت|معلمان می توانند مهلت را فقط برای یک دانش آموز تمدید کنند.\nعکس را پر کنید | کارت هایی با تصاویر گم شده را می توان با یک کارت پر کرد.',
+  'training.october.learningBody': 'عکس های شغلی | در ابر ذخیره می شود. یک کارت را باز کنید و می توانید انتخاب کنید، حرکت دهید و بزرگنمایی کنید. \nرمز اولیه | فقط در صورتی نمایش داده می شود که دانش آموز آن را تغییر نداده باشد و فقط به معلم کلاس یا مدیر فوق العاده داده می شود. پس از ایجاد تغییرات، متن واضح را حذف کنید. \nتمدید مهلت|معلمان می توانند مهلت را فقط برای یک دانش آموز تمدید کنند.\nعکس را پر کنید | کارت هایی با تصاویر گم شده را می توان با یک کارت پر کرد.',
   'training.october.course': 'آموزش مبتنی بر مدرسه',
-  'training.october.courseBody':
-    'صفحه به صفحه | روایت، موسیقی، ویدیو، منوها یا پنجره‌های بازشو قفل شده و طلسم. \nرفتن به منوی کاربر | نام دوره را پر کنید و برای شروع این درس کلیک کنید. \nبه همان صفحه بکشید|در طول کلاس، معلمان را می توان به صفحه ای که به آن نگاه می کنند کشیده شد.',
+  'training.october.courseBody': 'صفحه به صفحه | روایت، موسیقی، ویدیو، منوها یا پنجره‌های بازشو قفل شده و طلسم. \nرفتن به منوی کاربر | نام دوره را پر کنید و برای شروع این درس کلیک کنید. \nبه همان صفحه بکشید|در طول کلاس، معلمان را می توان به صفحه ای که به آن نگاه می کنند کشیده شد.',
   'training.october.talk': 'MindMate و باشگاه مطالعه',
-  'training.october.talkBody':
-    'سمینار آفلاین است | متصل بمانید تا میزبان تمام شود. \nسازماندهی مکالمات | می توانید پین کنید، نام آن را تغییر دهید، حذف کنید و ببینید چه کسی سخنرانی شما را خوانده است. \nذخیره در گالری | تصاویر موجود در سمینار را می توان در گالری ذخیره کرد و سپس باز کرد. \nامضای پیام خصوصی | پیام های خصوصی از باشگاه مطالعه شامل نام طرف مقابل می شود.',
+  'training.october.talkBody': 'سمینار آفلاین است | متصل بمانید تا میزبان تمام شود. \nسازماندهی مکالمات | می توانید پین کنید، نام آن را تغییر دهید، حذف کنید و ببینید چه کسی سخنرانی شما را خوانده است. \nذخیره در گالری | تصاویر موجود در سمینار را می توان در گالری ذخیره کرد و سپس باز کرد. \nامضای پیام خصوصی | پیام های خصوصی از باشگاه مطالعه شامل نام طرف مقابل می شود.',
   'training.october.school': 'نسخه مدرسه',
-  'training.october.schoolBody':
-    'هر نسخه | آزمایشی، پایه، استاندارد و حرفه‌ای همگی شامل همکاری آنلاین، دمو، افزونه‌های مرورگر و API هستند. \nتفاوت در نسخه|تعداد صندلی ها و تعداد تصاویر قابل ذخیره.',
+  'training.october.schoolBody': 'هر نسخه | آزمایشی، پایه، استاندارد و حرفه‌ای همگی شامل همکاری آنلاین، دمو، افزونه‌های مرورگر و API هستند. \nتفاوت در نسخه|تعداد صندلی ها و تعداد تصاویر قابل ذخیره.',
   'training.builder.groupInteract': 'تعاملی',
   'training.builder.interactDrag': 'ترکیب را بکشید و رها کنید',
   'training.builder.interactDragHint': 'Mark blanks, then drag the words in from the right',
@@ -224,12 +212,9 @@ export default {
   'training.builder.propsImageHint': 'Double-click the picture to crop it',
   'training.builder.animNode': 'Node',
   'training.builder.animDiagram': 'Whole diagram',
-  'training.builder.animDiagramHint':
-    'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
-  'training.builder.animDiagramTreeHint':
-    'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
-  'training.builder.animDiagramFitHint':
-    'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
+  'training.builder.animDiagramHint': 'Use a whole-diagram entrance or per-node animations. Animating a node turns the whole-diagram entrance off.',
+  'training.builder.animDiagramTreeHint': 'A tree map plays by its own structure. Groups brings in each category with its members. Categories first shows every category, then fills each group. A node animation turns this off.',
+  'training.builder.animDiagramFitHint': 'This diagram plays in the order of its own nodes, not clockwise. A node animation turns this off.',
   'training.builder.animPickNode': 'Click a node in the diagram to give it an animation.',
   'training.builder.animAdd': 'Add to animation',
   'training.builder.animChrome': 'Button',
@@ -302,8 +287,7 @@ export default {
   'training.builder.subtitleSample': 'Subtitles appear here',
   'training.builder.voiceSync': 'Voiceover sync',
   'training.builder.voiceSyncShort': 'Sync',
-  'training.builder.voiceSyncHint':
-    'Set up the animations first, then match them in that order to the voiceover',
+  'training.builder.voiceSyncHint': 'Set up the animations first, then match them in that order to the voiceover',
   'training.builder.voiceSyncPlay': 'Play',
   'training.builder.voiceSyncNoLine': 'Write the slide voiceover on the media tab first',
   'training.builder.voiceSyncNoAnim': 'Add entrances in the animation pane first',
@@ -322,15 +306,11 @@ export default {
   'training.builder.diagramNone': 'No diagram',
   'training.builder.pullUsers': 'همه معلمان را به این صفحه بکشید',
   'training.builder.mandatory': 'Required',
-  'training.builder.mandatoryHint':
-    'کاربران ناتمام ابتدا باید این درس را کامل کنند. پس از تکمیل در حساب کاربری ثبت می شود و اگر دوباره وارد شوید دیگر ظاهر نمی شود. هر درس جداگانه ضبط می شود.',
-  'training.builder.mandatoryConfirm':
-    'بلافاصله پس از ذخیره سازی اعمال می شود. تمامی کاربرانی که وارد سیستم شده‌اند و این درس را کامل نکرده‌اند، از طریق آن بررسی می‌شوند و پس از اتمام دوباره ظاهر نمی‌شوند.',
+  'training.builder.mandatoryHint': 'کاربران ناتمام ابتدا باید این درس را کامل کنند. پس از تکمیل در حساب کاربری ثبت می شود و اگر دوباره وارد شوید دیگر ظاهر نمی شود. هر درس جداگانه ضبط می شود.',
+  'training.builder.mandatoryConfirm': 'بلافاصله پس از ذخیره سازی اعمال می شود. تمامی کاربرانی که وارد سیستم شده‌اند و این درس را کامل نکرده‌اند، از طریق آن بررسی می‌شوند و پس از اتمام دوباره ظاهر نمی‌شوند.',
   'training.builder.alwaysPlay': 'Demo',
-  'training.builder.alwaysPlayHint':
-    'هر بار که وارد می شوم، دوباره از آن عبور می کنم و وقتی کارم تمام شد متوقف نمی شوم. صفحه را بازخوانی کنید و دوباره امتحان کنید.',
-  'training.builder.alwaysPlayConfirm':
-    'بلافاصله پس از ذخیره سازی اعمال می شود. همه کاربرانی که وارد سیستم شده اند هر بار که وارد می شوند دوباره این درس را می خوانند و پس از تکمیل متوقف نمی شود. پس از خاموش کردن آن، کسانی که آن را تکمیل کرده اند دیگر ظاهر نمی شوند.',
+  'training.builder.alwaysPlayHint': 'هر بار که وارد می شوم، دوباره از آن عبور می کنم و وقتی کارم تمام شد متوقف نمی شوم. صفحه را بازخوانی کنید و دوباره امتحان کنید.',
+  'training.builder.alwaysPlayConfirm': 'بلافاصله پس از ذخیره سازی اعمال می شود. همه کاربرانی که وارد سیستم شده اند هر بار که وارد می شوند دوباره این درس را می خوانند و پس از تکمیل متوقف نمی شود. پس از خاموش کردن آن، کسانی که آن را تکمیل کرده اند دیگر ظاهر نمی شوند.',
   'training.builder.vodLibrary': 'Online video library',
   'training.builder.vodFolder': 'پوشه',
   'training.builder.vodVideo': 'ویدئو',
@@ -345,19 +325,15 @@ export default {
   'training.builder.mascot': 'طلسم',
   'training.builder.mascotRemove': 'طلسم را بردارید',
   'training.builder.mascotAi': 'AI mascot',
-  'training.builder.mascotAiHint':
-    'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
+  'training.builder.mascotAiHint': 'Pick one, paste the action. It is shot on solid green, keyed, and dropped on this slide.',
   'training.builder.mascotAiScript': 'Action script',
-  'training.builder.mascotAiPlaceholder':
-    'For example: hold a coffee, turn slowly, then nod, pleased with itself',
+  'training.builder.mascotAiPlaceholder': 'For example: hold a coffee, turn slowly, then nod, pleased with itself',
   'training.builder.mascotAiGenerate': 'Shoot',
   'training.builder.mascotAiAgain': 'Shoot again',
-  'training.builder.mascotAiWorking':
-    'On the green screen now. It will hop onto this slide when the take is ready.',
+  'training.builder.mascotAiWorking': 'On the green screen now. It will hop onto this slide when the take is ready.',
   'training.builder.mascotAiFailed': 'That take did not come out',
   'training.builder.mascotAiNeedSave': 'Save the course before this one goes on stage',
-  'training.builder.mascotAiMove':
-    'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
+  'training.builder.mascotAiMove': 'Once it is on the slide, drag it to move it and pull the corner to resize it. Shoot again if the take is wrong.',
   'training.builder.mascotAiBlack': 'Black cat',
   'training.builder.mascotAiBlackLine': 'Unhurried engineer',
   'training.builder.mascotAiWhite': 'White cat',
@@ -397,8 +373,7 @@ export default {
   'training.builder.modal': 'پنجره پاپ آپ',
   'training.builder.modalNone': 'بدون پاپ آپ',
   'training.builder.notes': 'یادداشت های سخنرانی',
-  'training.builder.notesHint':
-    'یادداشت های سخنرانی نوشته شده در این صفحه فقط برای مدرس قابل مشاهده است.',
+  'training.builder.notesHint': 'یادداشت های سخنرانی نوشته شده در این صفحه فقط برای مدرس قابل مشاهده است.',
   'training.builder.topicChoices': 'گزینه های تم',
   'training.builder.hideSlide': 'Hide slide',
   'training.builder.showSlide': 'Show slide',
@@ -446,8 +421,7 @@ export default {
   'training.builder.distributeVertical': 'Distribute vertically',
   'training.builder.find': 'Find',
   'training.builder.findReplace': 'Find and replace',
-  'training.builder.findReplaceHint':
-    'Searches text boxes, tables, notes and glasses lines on every slide',
+  'training.builder.findReplaceHint': 'Searches text boxes, tables, notes and glasses lines on every slide',
   'training.builder.findLabel': 'Find',
   'training.builder.replaceLabel': 'Replace with',
   'training.builder.findMatchCase': 'Match case',
@@ -467,27 +441,21 @@ export default {
   'training.builder.exportPdf': 'PDF handout',
   'training.builder.exportPptx': 'PowerPoint deck',
   'training.builder.exportScorm': 'SCORM 1.2 package',
-  'training.builder.exportScormNote':
-    'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
+  'training.builder.exportScormNote': 'A learning platform can play this. Edit diagrams in MindGraph. Hidden slides stay in the package and are skipped during playback.',
   'training.courseDraftBadge': 'Not published',
-  'training.courseNotPublished':
-    'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
+  'training.courseNotPublished': 'This course is not published yet. Open it in the course builder and click Publish so classes can play it.',
   'training.builder.publish': 'Publish',
   'training.builder.publishing': 'Publishing…',
   'training.builder.published': 'Published',
-  'training.builder.publishDraftHint':
-    'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
-  'training.builder.publishChangesHint':
-    'You have unpublished changes. Classes still play the last published version until you publish again.',
+  'training.builder.publishDraftHint': 'Not published yet. Autosave keeps a draft; classes can play this course after you publish it.',
+  'training.builder.publishChangesHint': 'You have unpublished changes. Classes still play the last published version until you publish again.',
   'training.builder.publishedHint': 'Classes play this version.',
   'training.builder.publishDone': 'Published. Classes now play this version.',
   'training.builder.publishFailed': 'Publish failed. Please try again.',
   'training.builder.slideshowEnd': 'End of slide show, click to exit.',
-  'training.builder.saveConflict':
-    'This course was changed in another window. Reload the page to keep editing.',
+  'training.builder.saveConflict': 'This course was changed in another window. Reload the page to keep editing.',
   'training.builder.scormNeedsPublish': 'Publish the course before exporting a SCORM package.',
-  'training.builder.exportScormPublishedNote':
-    'The package uses the published version. Unpublished changes are not included.',
+  'training.builder.exportScormPublishedNote': 'The package uses the published version. Unpublished changes are not included.',
   'training.builder.exportIncludeHidden': 'Include hidden slides',
   'training.builder.exportIncludeNotes': 'Include speaker notes',
   'training.builder.exportPptxNote': 'Each slide is a picture; edit text in MindGraph',
@@ -560,10 +528,8 @@ export default {
   'training.builder.slotCaption': 'Click to add caption',
   'training.builder.topicSingle': 'موضوع',
   'training.builder.topicRemove': 'حذف کنید',
-  'training.builder.topicDualHint':
-    'نمودار حباب دوتایی به دو شی نیاز دارد. معلمان می توانند در طول کلاس روی آن کلیک کنند و بلافاصله تولید می شود.',
-  'training.builder.topicSingleHint':
-    'برای هر جایگزین یک موضوع را انتخاب کنید. معلمان می توانند در طول کلاس روی آن کلیک کنند و بلافاصله تولید می شود.',
+  'training.builder.topicDualHint': 'نمودار حباب دوتایی به دو شی نیاز دارد. معلمان می توانند در طول کلاس روی آن کلیک کنند و بلافاصله تولید می شود.',
+  'training.builder.topicSingleHint': 'برای هر جایگزین یک موضوع را انتخاب کنید. معلمان می توانند در طول کلاس روی آن کلیک کنند و بلافاصله تولید می شود.',
   'training.builder.topicLabel': 'موضوع',
   'training.builder.topicEmpty': 'هنوز هیچ موضوعی در دسترس نیست',
   'training.course.actions': 'عملیات دوره',
@@ -582,10 +548,8 @@ export default {
   'training.resume': 'ادامه',
   'training.end': 'پایان',
   'training.takeover': 'را بر عهده بگیرد',
-  'training.takeoverHint':
-    'مدرسه قبلاً آموزش مداوم دارد (مدیر: {name}). یک مدرسه فقط می تواند یک جلسه در یک زمان باز کند زیرا همه معلمان آنلاین استخدام می شوند. می‌توانید روی «Take Over» کلیک کنید یا قبل از شروع دوباره صبر کنید تا بازی تمام شود.',
-  'training.hostedElsewhere':
-    'شما در حال حاضر میزبان جلسه ای در مدرسه دیگری هستید، لطفاً ابتدا آن را پایان دهید.',
+  'training.takeoverHint': 'مدرسه قبلاً آموزش مداوم دارد (مدیر: {name}). یک مدرسه فقط می تواند یک جلسه در یک زمان باز کند زیرا همه معلمان آنلاین استخدام می شوند. می‌توانید روی «Take Over» کلیک کنید یا قبل از شروع دوباره صبر کنید تا بازی تمام شود.',
+  'training.hostedElsewhere': 'شما در حال حاضر میزبان جلسه ای در مدرسه دیگری هستید، لطفاً ابتدا آن را پایان دهید.',
   'training.addOption': 'اضافه کردن به',
   'training.bannerLive': 'مربی پیشرو است - {type}',
   'training.bannerPaused': 'آموزش به حالت تعلیق درآمده است',
@@ -603,8 +567,7 @@ export default {
   'training.nextStep': 'مرحله بعدی',
   'training.remoteLive': 'پخش زنده',
   'training.remoteCardHint': 'کنترل از راه دور صفحه افقی: کنترل، معلم آنلاین، یادداشت های سخنرانی.',
-  'training.remoteWaiting':
-    'لطفاً ابتدا دوره را روی رایانه خود شروع کنید و بلافاصله به یک کنترل از راه دور تبدیل می شود.',
+  'training.remoteWaiting': 'لطفاً ابتدا دوره را روی رایانه خود شروع کنید و بلافاصله به یک کنترل از راه دور تبدیل می شود.',
   'training.remoteForeign': '{name} میزبان این آموزش است.',
   'training.remoteRotate': 'لطفاً برای استفاده از کنترل از راه دور گوشی خود را به طرفین بچرخانید.',
   'training.remoteNotesEmpty': 'هیچ یادداشت سخنرانی در این صفحه وجود ندارد.',

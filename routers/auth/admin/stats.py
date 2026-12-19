@@ -23,13 +23,14 @@ from config.database import get_async_db
 from models.domain.auth import Organization, User
 from models.domain.messages import Language, Messages
 from models.domain.token_usage import TokenUsage
-from services.showcase.staff_permissions import (
-    showcase_panel_capabilities,
-    load_user_showcase_permissions,
-)
+from services.admin.org_public_subdomain import public_subdomain_list_field
 from services.auth.school_dashboard_logger import (
     get_school_dashboard_logger,
     school_dashboard_extra,
+)
+from services.showcase.staff_permissions import (
+    load_user_showcase_permissions,
+    showcase_panel_capabilities,
 )
 from services.utils.error_types import DATABASE_ERRORS
 from utils.auth import get_current_user, get_user_role, is_admin, is_management_panel_user
@@ -368,6 +369,7 @@ async def get_school_stats(
             "name": org.name,
             "code": org.code,
             "invitation_code": org.invitation_code or "",
+            **public_subdomain_list_field(org),
         },
         "total_users": total_users,
         "recent_registrations": recent_registrations,

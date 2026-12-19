@@ -13,7 +13,11 @@ export function isCnMainlandMobile(phone: string | null | undefined): boolean {
   return value.length === 11 && value.startsWith('1') && /^\d+$/.test(value)
 }
 
+export function isSchoolSsoPhone(phone: string | null | undefined): boolean {
+  return (phone || '').trim().startsWith('sso.')
+}
+
 /** True when an admin save may keep this value in the phone column. */
 export function isAdminAccountPhone(phone: string | null | undefined): boolean {
-  return isCnMainlandMobile(phone) || isBayiSsoPhone(phone)
+  return isCnMainlandMobile(phone) || isBayiSsoPhone(phone) || isSchoolSsoPhone(phone)
 }

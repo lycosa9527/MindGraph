@@ -28,7 +28,7 @@ from services.learning_space.synthetic_email import is_learning_space_synthetic_
 from services.redis.cache.redis_user_cache import user_cache
 from utils.auth import get_client_ip
 from utils.auth.auth_resolution import AUTH_CONTEXT_USER_ATTR
-from utils.auth.config import AUTH_MODE, EMAIL_LOGIN_CN_BLOCK_ENABLED
+from utils.auth.config import EMAIL_LOGIN_CN_BLOCK_ENABLED
 from utils.auth.connection_types import HttpOrWebSocket
 from utils.auth.role_constants import ROLE_STUDENT, normalize_role
 from utils.auth.user_tokens import validate_user_token
@@ -52,8 +52,6 @@ def _email_cn_geo_api_path_matches(request_path: str) -> bool:
 def _email_cn_geo_prereqs_ok(connection: HttpOrWebSocket) -> bool:
     """Email cn geo prereqs ok."""
     if not EMAIL_LOGIN_CN_BLOCK_ENABLED:
-        return False
-    if AUTH_MODE in ("bayi", "enterprise"):
         return False
     if connection.headers.get("X-API-Key", "").strip():
         return False

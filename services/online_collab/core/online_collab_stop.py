@@ -151,7 +151,7 @@ async def close_workshop(
     # PostgreSQL is now authoritative. A failed notification or purge must not
     # undo the save, mask it as a failed commit, or prevent cache invalidation.
     try:
-        await get_diagram_cache().invalidate_diagram(owner_id, diagram_id)
+        await get_diagram_cache().invalidate_diagram_for_owner_and_grantees(owner_id, diagram_id)
     except _POST_COMMIT_ERRORS as exc:
         logger.warning("[OnlineCollabMgr] Diagram invalidation failed code=%s: %s", code, exc)
     try:

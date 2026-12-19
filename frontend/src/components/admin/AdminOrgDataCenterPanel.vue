@@ -19,7 +19,7 @@ import AdminTokenUsageByServicePanel from '@/components/admin/AdminTokenUsageByS
 import AdminTrendChartModal from '@/components/admin/AdminTrendChartModal.vue'
 import AdminSwissKpiCard from '@/components/admin/swiss/AdminSwissKpiCard.vue'
 import SchoolDashboardQuotaCard from '@/components/school/SchoolDashboardQuotaCard.vue'
-import { useLanguage, useNotifications, usePublicSiteUrl } from '@/composables'
+import { schoolInviteSiteUrl, useLanguage, useNotifications, usePublicSiteUrl } from '@/composables'
 import type { TokenTrendPeriod, TokenTrendService } from '@/composables/admin/useOrgTokenTrendModal'
 import { useSchoolDashboardStats } from '@/composables/admin/useSchoolDashboardStats'
 import { useSchoolDashboardQuotas } from '@/composables/school/useSchoolDashboardQuotas'
@@ -94,7 +94,7 @@ async function copyInvitationCode(event: MouseEvent): Promise<void> {
   const text = t('admin.schoolInviteCopyPayload', {
     orgName:
       (stats.value.organization?.name || '').trim() || (t('admin.organizationName') as string),
-    siteUrl: publicSiteUrl.value,
+    siteUrl: schoolInviteSiteUrl(stats.value.organization?.public_hostname, publicSiteUrl.value),
     code: (stats.value.organization?.invitation_code || '').trim(),
   })
   await copySchoolInvitationPayload(

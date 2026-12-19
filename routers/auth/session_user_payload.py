@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.domain.auth import Organization, User
 from services.auth.expert_school_binding import list_bound_org_ids
+from services.auth.school_sso.display_name import user_needs_display_name
 from services.auth.thinking_coin.checkin_service import ensure_wallet_bootstrap
 from services.auth.thinking_coin.eligibility import user_eligible_for_thinking_coins
 from services.auth.thinking_coin.wallet_payload import build_wallet_payload
@@ -19,7 +20,6 @@ from services.redis.cache.redis_org_cache import org_cache
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 from utils.auth import get_user_role
 from utils.auth.roles import is_expert
-from utils.auth.bayi_mode import user_needs_display_name
 from utils.auth.thinking_coin_config import feature_thinking_coins_enabled
 from utils.auth.user_daily_token_quota import current_user_daily_token_payload
 
@@ -88,7 +88,7 @@ async def build_session_user_payload(
         "phone": user.phone,
         "email": getattr(user, "email", None),
         "name": user.name,
-        "needs_display_name": user_needs_display_name(user.name),
+        "needs_display_name": user_needs_display_name(user.name, user.phone),
         "avatar": avatar_for_client(user.avatar),
         "role": get_user_role(user),
         "login_password_set": getattr(user, "login_password_set", True),
