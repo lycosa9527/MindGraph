@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'Чланска места',
   'admin.managerSeats': 'Администраторско седиште',
   'admin.resourceSpace': 'Простор за ресурсе',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '{count} преосталих места',
   'admin.storageRemainingGb': 'Преостало {amount} ГБ',
   'admin.storageRemaining': 'Преостало {amount}',

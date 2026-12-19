@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'Üye koltukları',
   'admin.managerSeats': 'Yönetici koltukları',
   'admin.resourceSpace': 'Kaynak alanı',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '{count} koltuk kaldı',
   'admin.storageRemainingGb': '{amount} GB kaldı',
   'admin.storageRemaining': '{amount} kaldı',

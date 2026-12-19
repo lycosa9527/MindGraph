@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'Έδρες μελών',
   'admin.managerSeats': 'θέση διαχειριστή',
   'admin.resourceSpace': 'Χώρος πόρων',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '{count} απομένουν θέσεις',
   'admin.storageRemainingGb': 'Απομένουν {amount} GB',
   'admin.storageRemaining': 'Υπολειπόμενα {amount}',

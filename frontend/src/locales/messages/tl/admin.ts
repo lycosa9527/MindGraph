@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'Mga upuan ng miyembro',
   'admin.managerSeats': 'Mga upuan ng admin',
   'admin.resourceSpace': 'Espasyo ng resources',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '{count} upuan ang natitira',
   'admin.storageRemainingGb': '{amount} GB ang natitira',
   'admin.storageRemaining': '{amount} ang natitira',

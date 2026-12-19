@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'അംഗ സീറ്റുകൾ',
   'admin.managerSeats': 'അഡ്മിനിസ്ട്രേറ്റർ സീറ്റ്',
   'admin.resourceSpace': 'റിസോഴ്സ് സ്പേസ്',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '{count} സീറ്റുകൾ ശേഷിക്കുന്നു',
   'admin.storageRemainingGb': '{amount} GB ശേഷിക്കുന്നു',
   'admin.storageRemaining': 'ശേഷിക്കുന്ന {amount}',

@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'poslanecké miesta',
   'admin.managerSeats': 'Administrátorské kreslo',
   'admin.resourceSpace': 'Priestor zdrojov',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': 'Zostáva {count} miest',
   'admin.storageRemainingGb': 'Zostáva {amount} GB',
   'admin.storageRemaining': 'Zostáva {amount}',

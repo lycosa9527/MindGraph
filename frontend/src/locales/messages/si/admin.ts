@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'සාමාජික ආසන',
   'admin.managerSeats': 'පරිපාලක ආසන',
   'admin.resourceSpace': 'සම්පත් අවකාශය',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '{count} ආසන ඉතිරිව ඇත',
   'admin.storageRemainingGb': '{amount} GB ඉතිරියි',
   'admin.storageRemaining': '{amount} ඉතිරියි',

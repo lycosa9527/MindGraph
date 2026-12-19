@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'Lidplekke',
   'admin.managerSeats': 'Adminplekke',
   'admin.resourceSpace': 'Hulpbronruimte',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '{count} plekke oor',
   'admin.storageRemainingGb': '{amount} GB oor',
   'admin.storageRemaining': '{amount} oor',

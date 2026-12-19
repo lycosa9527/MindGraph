@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'Місця учасників',
   'admin.managerSeats': 'Місця адмінів',
   'admin.resourceSpace': 'Ресурсний простір',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': 'Залишилось {count} місць',
   'admin.storageRemainingGb': 'Залишилось {amount} GB',
   'admin.storageRemaining': 'Залишилось {amount}',

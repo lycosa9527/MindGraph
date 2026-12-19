@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'Tagi helyek',
   'admin.managerSeats': 'Rendszergazdai szék',
   'admin.resourceSpace': 'Erőforrás tér',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '{count} hely maradt',
   'admin.storageRemainingGb': '{amount} GB maradt',
   'admin.storageRemaining': 'Maradt {amount}',

@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'Ghế thành viên',
   'admin.managerSeats': 'Ghế quản trị',
   'admin.resourceSpace': 'Không gian tài nguyên',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '{count} chỗ còn lại',
   'admin.storageRemainingGb': '{amount} GB còn lại',
   'admin.storageRemaining': '{amount} còn lại',

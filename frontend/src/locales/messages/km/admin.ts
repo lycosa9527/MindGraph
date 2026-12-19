@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'កៅអីសមាជិក',
   'admin.managerSeats': 'កៅអីអ្នកគ្រប់គ្រង',
   'admin.resourceSpace': 'ចន្លោះធនធាន',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '{count} កៅអីនៅសល់',
   'admin.storageRemainingGb': '{amount} GB នៅសល់',
   'admin.storageRemaining': 'នៅសល់ {amount}',

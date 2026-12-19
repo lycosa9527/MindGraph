@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'Locuri de membru',
   'admin.managerSeats': 'Scaun de administrator',
   'admin.resourceSpace': 'Spațiul resurselor',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '{count} locuri rămase',
   'admin.storageRemainingGb': '{amount} GB rămase',
   'admin.storageRemaining': '{amount} rămase',

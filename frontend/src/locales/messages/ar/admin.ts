@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'مقاعد الأعضاء',
   'admin.managerSeats': 'مقعد المسؤول',
   'admin.resourceSpace': 'مساحة الموارد',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '{count} المقاعد المتبقية',
   'admin.storageRemainingGb': '{amount} غيغابايت متبقية',
   'admin.storageRemaining': 'المتبقي {amount}',

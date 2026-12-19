@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'အဖွဲ့ဝင်ထိုင်ခုံများ',
   'admin.managerSeats': 'အုပ်ချုပ်ရေးမှူးထိုင်ခုံ',
   'admin.resourceSpace': 'အရင်းအမြစ်နေရာ',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': 'ထိုင်ခုံ {count} ကျန်ပါသည်။',
   'admin.storageRemainingGb': '{amount} GB ကျန်ပါသည်။',
   'admin.storageRemaining': 'လက်ကျန် {amount}',

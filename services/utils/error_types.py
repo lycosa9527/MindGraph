@@ -156,6 +156,19 @@ try:
 except ImportError:
     _AiohttpClientError = _FallbackSQLAlchemyError
 
+try:
+    from qcloud_cos.cos_exception import CosClientError as _CosClientError
+    from qcloud_cos.cos_exception import CosServiceError as _CosServiceError
+except ImportError:
+    _CosClientError = _FallbackSQLAlchemyError
+    _CosServiceError = _FallbackSQLAlchemyError
+
+# Tencent COS SDK transport and API failures (expired certs, timeouts, 5xx)
+COS_SDK_ERRORS: Tuple[Type[Exception], ...] = (
+    _CosClientError,
+    _CosServiceError,
+)
+
 # Dify Service API calls (per-app HTTPS) — used by the MindMate export collector
 DIFY_API_ERRORS: Tuple[Type[Exception], ...] = (
     _DifyAPIError,

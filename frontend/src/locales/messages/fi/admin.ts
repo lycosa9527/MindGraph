@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'Jäsenpaikat',
   'admin.managerSeats': 'Ylläpitäjän paikka',
   'admin.resourceSpace': 'Resurssitilaa',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '{count} paikkaa jäljellä',
   'admin.storageRemainingGb': '{amount} Gt jäljellä',
   'admin.storageRemaining': 'Jäljellä {amount}',

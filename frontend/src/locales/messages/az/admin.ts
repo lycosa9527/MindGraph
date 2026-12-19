@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'Üzv yerləri',
   'admin.managerSeats': 'Admin yerləri',
   'admin.resourceSpace': 'Resurs yeri',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '{count} yer qalıb',
   'admin.storageRemainingGb': '{amount} GB qalıb',
   'admin.storageRemaining': '{amount} qalıb',

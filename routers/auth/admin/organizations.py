@@ -55,7 +55,12 @@ from services.mindmate.teaching_design_template_store import (
 )
 from services.redis.cache.redis_org_cache import org_cache
 from services.redis.cache.redis_user_cache import user_cache
-from services.utils.error_types import BACKGROUND_INFRA_ERRORS, DATABASE_ERRORS, REDIS_ERRORS
+from services.utils.error_types import (
+    BACKGROUND_INFRA_ERRORS,
+    COS_SDK_ERRORS,
+    DATABASE_ERRORS,
+    REDIS_ERRORS,
+)
 from utils.auth.admin_panel_permissions import CAP_TAB_INVITES_VIEW, CAP_TAB_ORGANIZATIONS_VIEW
 from utils.auth.admin_scope import (
     AdminScope,
@@ -67,6 +72,7 @@ from utils.auth.admin_scope import (
 from utils.auth.datetime_compat import as_utc_naive
 from utils.auth.mindbot_token_stats import add_token_period, mindbot_totals_for_org_ids
 from utils.auth.org_privatization import org_privatization_list_field
+from utils.auth.org_storage_estimate import storage_used_bytes_by_org_ids
 from utils.auth.role_constants import ROLE_TEACHER, SCHOOL_ADMIN_ROLES, normalize_role
 from utils.auth.roles import is_superadmin
 from utils.auth.school_tier import (
@@ -206,6 +212,15 @@ async def list_organizations_admin(
         except BACKGROUND_INFRA_ERRORS as e:
             logger.debug("TokenUsage query failed: %s", e)
 
+    try:
+        storage_used_by_org = await storage_used_bytes_by_org_ids(
+            db,
+            [int(org.id) for org in orgs],
+        )
+    except (*DATABASE_ERRORS, *COS_SDK_ERRORS) as e:
+        logger.debug("Organization storage usage query failed: %s", e)
+        storage_used_by_org = {}
+
     for org in orgs:
         user_count = user_counts_by_org.get(org.id, 0)
         org_managers = managers_by_org.get(cast(int, org.id), [])
@@ -226,6 +241,7 @@ async def list_organizations_admin(
                 "invitation_code_masked": invite_masked or "",
                 "user_count": user_count,
                 "manager_count": manager_count,
+                "storage_used_bytes": storage_used_by_org.get(int(org.id), 0),
                 "managers": org_managers,
                 "expires_at": utc_to_beijing_iso(expires_at_val),
                 "is_active": org.is_active if hasattr(org, "is_active") else True,

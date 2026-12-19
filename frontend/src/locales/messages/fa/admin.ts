@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'کرسی های اعضا',
   'admin.managerSeats': 'صندلی مدیر',
   'admin.resourceSpace': 'فضای منابع',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '{count} صندلی باقی مانده است',
   'admin.storageRemainingGb': '{amount} گیگابایت باقی مانده است',
   'admin.storageRemaining': 'باقیمانده {amount}',

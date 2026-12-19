@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.282] - 2026-12-19
+
+> **School 资源空间 now counts user-generated files and text, and the school list shows each school's resource usage.**
+
+### Changed
+
+- **资源空间** — The school dashboard quota includes diagrams plus later school assets: knowledge files and converted markdown, seminar files and chat, workshop attachments, avatars, Learning Space images, showcase and ZhiHui media, classroom slides, temp preview images, 校本培训 course files, VOD videos, and personal-knowledge OSS objects. Training-center videos and 切片式教学 stay on the shared catalog and are not charged to a school.
+- **资源用量** — Superadmins see a sortable 资源用量 column on the school management list.
+
+### Tests
+
+- [`tests/test_org_storage_estimate.py`](tests/test_org_storage_estimate.py) covers COS key parsing, seminar COS-or-database totals, and the exclusion of clip-teaching fields.
+
 ## [5.180.281] - 2026-12-18
 
 > **The sample seminar stays on the prepared discussion and no longer asks the server for files or documents that were never shipped.**

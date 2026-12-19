@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'A’zo yerleri',
   'admin.managerSeats': 'Admin yerleri',
   'admin.resourceSpace': 'Resurs yeri',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '{count} yer qolingib',
   'admin.storageRemainingGb': '{amount} GB qolingib',
   'admin.storageRemaining': '{amount} qolingib',

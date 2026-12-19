@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'kursi anggota',
   'admin.managerSeats': 'kursi admin',
   'admin.resourceSpace': 'Ruang sumber daya',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '{count} kursi tersisa',
   'admin.storageRemainingGb': '{amount} __TETAP1__ tersisa',
   'admin.storageRemaining': '{amount} tersisa',

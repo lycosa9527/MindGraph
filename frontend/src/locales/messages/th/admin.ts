@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'ที่นั่งสมาชิก',
   'admin.managerSeats': 'ที่นั่งผู้ดูแล',
   'admin.resourceSpace': 'พื้นที่ทรัพยากร',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': 'เหลือ {count} ที่นั่ง',
   'admin.storageRemainingGb': 'เหลือ {amount} GB',
   'admin.storageRemaining': 'เหลือ {amount}',

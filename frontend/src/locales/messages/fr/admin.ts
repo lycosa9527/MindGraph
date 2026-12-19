@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'Places membres',
   'admin.managerSeats': 'Places admin',
   'admin.resourceSpace': 'Espace ressources',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '{count} places restantes',
   'admin.storageRemainingGb': '{amount} Go restants',
   'admin.storageRemaining': '{amount} restants',

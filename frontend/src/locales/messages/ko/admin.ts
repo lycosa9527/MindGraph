@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': '멤버 좌석',
   'admin.managerSeats': '관리자 좌석',
   'admin.resourceSpace': '리소스 공간',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '남은 좌석 {count}개',
   'admin.storageRemainingGb': '남은 용량 {amount} GB',
   'admin.storageRemaining': '남은 용량 {amount}',

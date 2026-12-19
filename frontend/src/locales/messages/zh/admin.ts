@@ -752,6 +752,7 @@ export default {
   'admin.memberSeats': '成员席位',
   'admin.managerSeats': '管理员席位',
   'admin.resourceSpace': '资源空间',
+  'admin.resourceUsage': '资源用量',
   'admin.seatsRemaining': '剩余 {count} 个席位',
   'admin.storageRemainingGb': '剩余 {amount} GB',
   'admin.storageRemaining': '剩余 {amount}',

@@ -30,7 +30,7 @@ from typing import Any, Dict, List, Optional, Union
 from urllib.parse import quote, urlparse
 
 from config.cos_env_prefix import cos_feature_prefix
-from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from services.utils.error_types import BACKGROUND_INFRA_ERRORS, COS_SDK_ERRORS
 
 try:
     from qcloud_cos import CosConfig, CosS3Client
@@ -695,7 +695,7 @@ def list_prefix(
             is_truncated = response.get("IsTruncated", "false") == "true"
             if is_truncated:
                 marker = response.get("NextMarker", "")
-    except BACKGROUND_INFRA_ERRORS as exc:
+    except (*BACKGROUND_INFRA_ERRORS, *COS_SDK_ERRORS) as exc:
         logger.error("[COS] list_objects failed prefix=%s: %s", normalized, exc)
         return []
 

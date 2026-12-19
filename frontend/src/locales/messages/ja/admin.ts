@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'メンバー席位',
   'admin.managerSeats': '管理者シート',
   'admin.resourceSpace': 'リソース容量',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '残り {count} 席',
   'admin.storageRemainingGb': '剩余 {amount} GB',
   'admin.storageRemaining': '剩余 {amount}',

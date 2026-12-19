@@ -18,7 +18,7 @@ from models.domain.auth import Organization, User
 from models.domain.messages import Language, Messages
 from services.redis.cache.redis_org_cache import org_cache
 from utils.auth import school_tier_defs
-from utils.auth.org_storage_estimate import org_diagram_storage_estimate
+from utils.auth.org_storage_estimate import org_resource_storage_estimate
 from utils.auth.role_constants import SCHOOL_ADMIN_ROLES
 from utils.auth.roles import is_superadmin
 from utils.auth.school_tier_defs import (
@@ -275,8 +275,9 @@ async def school_dashboard_quotas_payload(
     tier = effective_school_tier_for_org(org)
     member_count = await member_count_for_org(db, org_id)
     manager_count = await manager_count_for_org(db, org_id)
-    storage_estimate = await org_diagram_storage_estimate(db, org_id)
+    storage_estimate = await org_resource_storage_estimate(db, org_id)
     storage_limit_bytes = diagram_storage_limit_bytes_for_org(org, member_count)
+    breakdown = {key: int(storage_estimate.get(key, 0) or 0) for key in storage_estimate if key != "total_bytes"}
     return {
         "school_tier": tier,
         "member_count": member_count,
@@ -286,11 +287,7 @@ async def school_dashboard_quotas_payload(
         "manager_limit": manager_limit_for_org(org),
         "storage_used_bytes": storage_estimate["total_bytes"],
         "storage_limit_bytes": storage_limit_bytes,
-        "storage_breakdown": {
-            "diagrams_bytes": storage_estimate["diagrams_bytes"],
-            "snapshots_bytes": storage_estimate["snapshots_bytes"],
-            "shared_diagrams_bytes": storage_estimate["shared_diagrams_bytes"],
-        },
+        "storage_breakdown": breakdown,
         "storage_is_estimate": True,
     }
 

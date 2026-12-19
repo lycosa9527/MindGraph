@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'Vende anëtarësh',
   'admin.managerSeats': 'Vende administratorësh',
   'admin.resourceSpace': 'Hapësirë burimesh',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '{count} vende të mbetura',
   'admin.storageRemainingGb': '{amount} GB të mbetura',
   'admin.storageRemaining': '{amount} të mbetura',

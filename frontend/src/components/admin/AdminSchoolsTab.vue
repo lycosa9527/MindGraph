@@ -11,13 +11,14 @@ import mindmateAvatarMd from '@/assets/mindmate-avatar-md.png'
 import { useLanguage, useNotifications } from '@/composables'
 import { useAdminAccess } from '@/composables/admin/useAdminAccess'
 import { useAdminEventBus } from '@/composables/admin/useAdminEventBus'
+import { useAdminSchoolsTableView } from '@/composables/admin/useAdminSchoolsTableView'
 import {
   resolveSchoolMindmateAgentName,
   resolveSchoolMindmateAvatarUrl,
 } from '@/composables/mindmate/useMindMateBranding'
 import { useAdminOrganizations } from '@/composables/queries'
 import '@/styles/admin-schools-swiss.css'
-import { formatBeijingDate } from '@/utils/formatBeijingDateTime'
+import { formatStorageBytes } from '@/utils/formatStorageBytes'
 import { isOrgPrivatized } from '@/utils/orgPrivatization'
 
 import AdminSchoolCreateDialog from './AdminSchoolCreateDialog.vue'
@@ -25,9 +26,6 @@ import AdminSchoolShareDialog from './AdminSchoolShareDialog.vue'
 import AdminTrendChartModal from './AdminTrendChartModal.vue'
 
 const SWISS_FILTER_POPPER = 'admin-swiss-school-filter-popper'
-
-type PrivatizedFilterValue = 'yes' | 'no' | ''
-type ColumnSortOrder = 'none' | 'asc' | 'desc'
 
 withDefaults(
   defineProps<{
@@ -73,173 +71,34 @@ const orgTableEmptyText = computed(() => {
   }
   return t('admin.noData')
 })
-const privatizedFilter = ref<PrivatizedFilterValue>('')
-const tokenSortOrder = ref<ColumnSortOrder>('none')
-const expiresAtSortOrder = ref<ColumnSortOrder>('none')
-const userCountSortOrder = ref<ColumnSortOrder>('none')
-const managerCountSortOrder = ref<ColumnSortOrder>('none')
-
-const columnSortOrders = [
+const {
+  privatizedFilter,
   tokenSortOrder,
   expiresAtSortOrder,
   userCountSortOrder,
   managerCountSortOrder,
-] as const
-
-const privatizedFilterOptions = computed(() => [
-  { value: '' as const, label: t('common.all') as string, labelKey: 'common.all' },
-  {
-    value: 'yes' as const,
-    label: t('admin.orgPrivateDifyYes') as string,
-    labelKey: 'admin.orgPrivateDifyYes',
-  },
-  {
-    value: 'no' as const,
-    label: t('admin.orgPrivateDifyNo') as string,
-    labelKey: 'admin.orgPrivateDifyNo',
-  },
-])
-
-function tokenTotal(row: Record<string, unknown>): number {
-  const stats = row.token_stats as { total_tokens?: number } | undefined
-  return stats?.total_tokens ?? 0
-}
-
-function userCountTotal(row: Record<string, unknown>): number {
-  const count = row.user_count
-  return typeof count === 'number' ? count : 0
-}
-
-function managerCountTotal(row: Record<string, unknown>): number {
-  const count = row.manager_count
-  return typeof count === 'number' ? count : 0
-}
-
-function expiresAtDatePart(iso: string | null | undefined): string | null {
-  if (!iso) {
-    return null
-  }
-  const match = iso.match(/^(\d{4}-\d{2}-\d{2})/)
-  return match ? match[1] : null
-}
-
-function expiresAtSortKey(row: Record<string, unknown>): number | null {
-  const datePart = expiresAtDatePart(row.expires_at as string | null | undefined)
-  if (!datePart) {
-    return null
-  }
-  return new Date(`${datePart}T00:00:00+08:00`).getTime()
-}
-
-function expiresAtLabel(row: Record<string, unknown>): string {
-  const datePart = expiresAtDatePart(row.expires_at as string | null | undefined)
-  if (!datePart) {
-    return t('admin.noExpiration') as string
-  }
-  return formatBeijingDate(datePart, dateLocale.value)
-}
-
-function compareExpiresAt(
-  a: Record<string, unknown>,
-  b: Record<string, unknown>,
-  ascending: boolean
-): number {
-  const left = expiresAtSortKey(a)
-  const right = expiresAtSortKey(b)
-  if (left == null && right == null) {
-    return 0
-  }
-  if (left == null) {
-    return 1
-  }
-  if (right == null) {
-    return -1
-  }
-  return ascending ? left - right : right - left
-}
-
-function sortTriangle(order: Exclude<ColumnSortOrder, 'none'>): string {
-  return order === 'asc' ? '▲' : '▼'
-}
-
-function sortAriaValue(order: ColumnSortOrder): 'none' | 'ascending' | 'descending' {
-  if (order === 'asc') {
-    return 'ascending'
-  }
-  if (order === 'desc') {
-    return 'descending'
-  }
-  return 'none'
-}
-
-const tokenSortAriaSort = computed(() => sortAriaValue(tokenSortOrder.value))
-const expiresAtSortAriaSort = computed(() => sortAriaValue(expiresAtSortOrder.value))
-const userCountSortAriaSort = computed(() => sortAriaValue(userCountSortOrder.value))
-const managerCountSortAriaSort = computed(() => sortAriaValue(managerCountSortOrder.value))
-
-const displayedSchools = computed(() => {
-  let list = [...schools.value]
-  if (privatizedFilter.value === 'yes') {
-    list = list.filter((row) => isOrgPrivatized(row))
-  } else if (privatizedFilter.value === 'no') {
-    list = list.filter((row) => !isOrgPrivatized(row))
-  }
-  if (tokenSortOrder.value === 'asc') {
-    list.sort((a, b) => tokenTotal(a) - tokenTotal(b))
-  } else if (tokenSortOrder.value === 'desc') {
-    list.sort((a, b) => tokenTotal(b) - tokenTotal(a))
-  } else if (expiresAtSortOrder.value === 'asc') {
-    list.sort((a, b) => compareExpiresAt(a, b, true))
-  } else if (expiresAtSortOrder.value === 'desc') {
-    list.sort((a, b) => compareExpiresAt(a, b, false))
-  } else if (userCountSortOrder.value === 'asc') {
-    list.sort((a, b) => userCountTotal(a) - userCountTotal(b))
-  } else if (userCountSortOrder.value === 'desc') {
-    list.sort((a, b) => userCountTotal(b) - userCountTotal(a))
-  } else if (managerCountSortOrder.value === 'asc') {
-    list.sort((a, b) => managerCountTotal(a) - managerCountTotal(b))
-  } else if (managerCountSortOrder.value === 'desc') {
-    list.sort((a, b) => managerCountTotal(b) - managerCountTotal(a))
-  }
-  return list
-})
-
-function cycleColumnSort(active: (typeof columnSortOrders)[number]): void {
-  if (active.value === 'none') {
-    active.value = 'desc'
-    columnSortOrders.forEach((order) => {
-      if (order !== active) {
-        order.value = 'none'
-      }
-    })
-    return
-  }
-  if (active.value === 'desc') {
-    active.value = 'asc'
-    return
-  }
-  active.value = 'none'
-}
-
-function setPrivatizedFilter(value: PrivatizedFilterValue): void {
-  privatizedFilter.value = value
-}
-
-function cycleTokenSort(): void {
-  cycleColumnSort(tokenSortOrder)
-}
-
-function cycleExpiresAtSort(): void {
-  cycleColumnSort(expiresAtSortOrder)
-}
-
-function cycleUserCountSort(): void {
-  cycleColumnSort(userCountSortOrder)
-}
-
-function cycleManagerCountSort(): void {
-  cycleColumnSort(managerCountSortOrder)
-}
+  resourceUsageSortOrder,
+  privatizedFilterOptions,
+  tokenTotal,
+  userCountTotal,
+  managerCountTotal,
+  resourceUsageTotal,
+  expiresAtDatePart,
+  expiresAtLabel,
+  sortTriangle,
+  tokenSortAriaSort,
+  expiresAtSortAriaSort,
+  userCountSortAriaSort,
+  managerCountSortAriaSort,
+  resourceUsageSortAriaSort,
+  displayedSchools,
+  setPrivatizedFilter,
+  cycleTokenSort,
+  cycleExpiresAtSort,
+  cycleUserCountSort,
+  cycleManagerCountSort,
+  cycleResourceUsageSort,
+} = useAdminSchoolsTableView(schools, t, dateLocale)
 const trendModalVisible = ref(false)
 const trendOrg = ref<{
   name: string
@@ -706,6 +565,37 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
           </template>
           <template #default="{ row }">
             <span class="tabular-nums text-stone-700">{{ managerCountTotal(row) }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column
+          min-width="108"
+          align="center"
+          header-align="center"
+        >
+          <template #header>
+            <button
+              type="button"
+              class="admin-schools-col-header-trigger admin-schools-sort-header"
+              :class="{
+                'admin-schools-col-header-trigger--active': resourceUsageSortOrder !== 'none',
+              }"
+              :aria-sort="resourceUsageSortAriaSort"
+              @click="cycleResourceUsageSort"
+            >
+              <span><I18nText k="admin.resourceUsage" /></span>
+              <span
+                v-if="resourceUsageSortOrder !== 'none'"
+                class="admin-schools-sort-header__dir"
+                aria-hidden="true"
+              >
+                {{ sortTriangle(resourceUsageSortOrder) }}
+              </span>
+            </button>
+          </template>
+          <template #default="{ row }">
+            <span class="tabular-nums text-stone-700">{{
+              formatStorageBytes(resourceUsageTotal(row))
+            }}</span>
           </template>
         </el-table-column>
         <el-table-column

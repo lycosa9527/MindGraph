@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'உறுப்பினர் இருக்கைகள்',
   'admin.managerSeats': 'நிர்வாகி இருக்கை',
   'admin.resourceSpace': 'வள இடம்',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '{count} இருக்கைகள் மீதமுள்ளன',
   'admin.storageRemainingGb': '{amount} GB மீதமுள்ளது',
   'admin.storageRemaining': 'மீதமுள்ள {amount}',

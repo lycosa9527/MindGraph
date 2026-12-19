@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'Medlemspladser',
   'admin.managerSeats': 'Administrator sæde',
   'admin.resourceSpace': 'Ressourceplads',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '{count} pladser tilbage',
   'admin.storageRemainingGb': '{amount} GB tilbage',
   'admin.storageRemaining': 'Resterende {amount}',

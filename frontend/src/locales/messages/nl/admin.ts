@@ -710,6 +710,7 @@ export default {
   'admin.memberSeats': 'Ledenzetels',
   'admin.managerSeats': 'Beheerdersstoelen',
   'admin.resourceSpace': 'Bronruimte',
+  'admin.resourceUsage': 'Resource usage',
   'admin.seatsRemaining': '{count} resterende plaatsen',
   'admin.storageRemainingGb': '{amount} GB resterend',
   'admin.storageRemaining': '{amount} resterend',
