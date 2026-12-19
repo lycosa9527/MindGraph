@@ -11,7 +11,29 @@ const SVG_NS = 'http://www.w3.org/2000/svg'
 
 type NavMotionName = 'mindgraph' | 'mindmate' | 'learning-space' | 'library' | 'nav'
 
-const MOTION: Record<NavMotionName, KubaiIconData['line']> = {
+/**
+ * Kubai accepts `on: 'all'` or a layer list. A bare layer name such as
+ * `'book'` is not valid: the runtime calls `.map` on every other `on` value.
+ */
+type NavMotionOn = 'all' | string[] | string[][]
+
+interface NavMotionFx {
+  t: 'bounce' | 'keys'
+  on: NavMotionOn
+  o: [number, number]
+  amp?: number
+  by?: boolean
+  stagger?: number
+  s?: number[]
+  ms?: number
+}
+
+interface NavMotionLine {
+  w: Record<string, unknown>
+  fx: NavMotionFx | NavMotionFx[]
+}
+
+const MOTION: Record<NavMotionName, NavMotionLine> = {
   mindgraph: {
     w: {},
     fx: { t: 'bounce', on: 'all', o: [12, 22], amp: 1.2 },
@@ -31,8 +53,8 @@ const MOTION: Record<NavMotionName, KubaiIconData['line']> = {
   'learning-space': {
     w: {},
     fx: [
-      { t: 'bounce', on: 'book', o: [12, 22], amp: 0.55 },
-      { t: 'keys', on: 'sparkle', o: [19, 4], s: [0.78, 1.12] },
+      { t: 'bounce', on: ['book'], o: [12, 22], amp: 0.55 },
+      { t: 'keys', on: ['sparkle'], o: [19, 4], s: [0.78, 1.12] },
     ],
   },
   library: {

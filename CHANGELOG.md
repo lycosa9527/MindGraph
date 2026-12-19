@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.284] - 2026-12-19
+
+> **学习空间 sidebar hover motion binds cleanly, so opening the rail with that nav item no longer throws a Vue watcher error.**
+
+### Fixed
+
+- **侧边栏图标动效** — 学习空间 names the book and sparkle layers as Kubai layer lists. Binding hover motion on that nav icon no longer throws `on.map is not a function`.
+
+### Tests
+
+- [`frontend/tests/sidebarNavIconMotion.spec.ts`](frontend/tests/sidebarNavIconMotion.spec.ts) covers hover motion on the real MindGraph, MindMate, 学习空间, 我的成果库, and Lucide nav icons.
+
 ## [5.180.283] - 2026-12-19
 
 > **Sidebar modules stay flat above a shared recent list. 我的成果库 stores diagrams, chats, seminars, and learning sheets in folders.**
