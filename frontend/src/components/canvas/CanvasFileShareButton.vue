@@ -10,19 +10,16 @@ import { useNotifications } from '@/composables/core/useNotifications'
 import { useAuthStore } from '@/stores/auth'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
 import { isTeacherOffline } from '@/teacher/runtime'
-import { authFetch } from '@/utils/api'
 
 const notify = useNotifications()
 const authStore = useAuthStore()
 const savedDiagramsStore = useSavedDiagramsStore()
 const open = ref(false)
-const opening = ref(false)
 let stopShareRequest: (() => void) | null = null
 
 const diagramId = computed(() => savedDiagramsStore.activeDiagramId?.trim() || '')
 
-async function openShare(): Promise<void> {
-  if (opening.value) return
+function openShare(): void {
   if (isTeacherOffline()) {
     notify.warningKey('canvas.share.offline')
     return
@@ -35,26 +32,12 @@ async function openShare(): Promise<void> {
     notify.warningKey('canvas.share.needSave')
     return
   }
-  opening.value = true
-  try {
-    const response = await authFetch(`/api/diagrams/${diagramId.value}/share-link`)
-    if (response.status === 404) {
-      notify.warningKey('canvas.share.ownerOnly')
-      return
-    }
-    if (!response.ok) {
-      notify.errorKey('canvas.share.loadFailed')
-      return
-    }
-    open.value = true
-  } finally {
-    opening.value = false
-  }
+  open.value = true
 }
 
 onMounted(() => {
   stopShareRequest = eventBus.on('canvas:share_requested', () => {
-    void openShare()
+    openShare()
   })
 })
 

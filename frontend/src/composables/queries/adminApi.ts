@@ -362,15 +362,6 @@ export async function uploadAdminOrganizationMindmateAvatar(
   return res.json()
 }
 
-export async function probeAdminMindmateDifyHealthDraft(
-  body: Record<string, unknown>
-): Promise<Record<string, unknown>> {
-  return adminFetchJson('/api/auth/admin/mindmate-dify-health-draft', {
-    method: 'POST',
-    body: JSON.stringify(body),
-  })
-}
-
 export async function probeAdminOrganizationMindmateDifyHealth(
   orgId: number,
   body: Record<string, string> = {}

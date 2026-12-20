@@ -12,11 +12,10 @@ from typing import List, Optional
 
 from fastapi import APIRouter, Body, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, Field
-from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from config.database import get_async_db
-from models.domain.auth import Organization, User
+from models.domain.auth import User
 from routers.api.helpers import check_endpoint_rate_limit, get_rate_limit_identifier
 from routers.api.mindmate_seminar_library_mutations import router as saved_seminar_mutation_router
 from routers.api.mindmate_seminar_background_files import router as seminar_files_router
@@ -486,59 +485,6 @@ async def list_collab_org_members(
         limit=limit,
         offset=offset,
     )
-
-
-@router.get("/lookup-phone")
-async def lookup_collab_user_by_phone(
-    request: Request,
-    phone: str = Query(..., min_length=11, max_length=11),
-    current_user: User = Depends(get_current_user),
-):
-    """Look up a platform account by phone for cross-school seminar invites."""
-    identifier = get_rate_limit_identifier(current_user, request)
-    await check_endpoint_rate_limit(
-        "mindmate_seminar_lookup_phone",
-        identifier,
-        max_requests=30,
-        window_seconds=60,
-    )
-    digits = "".join(ch for ch in phone if ch.isdigit())
-    if len(digits) != 11 or not digits.startswith("1"):
-        raise HTTPException(status_code=400, detail="Invalid phone number")
-    if digits == (current_user.phone or "").strip():
-        raise HTTPException(status_code=400, detail="Cannot invite yourself")
-
-    async with system_rls_session() as db:
-        row = (
-            await db.execute(
-                select(
-                    User.id,
-                    User.name,
-                    User.phone,
-                    User.avatar,
-                    User.organization_id,
-                    Organization.name,
-                    Organization.display_name,
-                )
-                .outerjoin(Organization, Organization.id == User.organization_id)
-                .where(User.phone == digits)
-                .limit(1)
-            )
-        ).one_or_none()
-    if row is None:
-        raise HTTPException(status_code=404, detail="User not found")
-
-    user_id, name, user_phone, avatar, org_id, org_name, org_display = row
-    masked = f"{digits[:3]}****{digits[-4:]}"
-    org_label = (org_display or org_name or "").strip()
-    return {
-        "id": int(user_id),
-        "name": (name or user_phone or masked).strip(),
-        "avatar": avatar,
-        "org_name": org_label,
-        "phone_masked": masked,
-        "same_org": bool(current_user.organization_id and org_id and int(current_user.organization_id) == int(org_id)),
-    }
 
 
 @router.get("/organization/sessions")

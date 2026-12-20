@@ -45,7 +45,6 @@ class ShareCandidateItem(BaseModel):
 
     id: int
     name: str
-    already_shared: bool
 
 
 class ShareCandidatesResponse(BaseModel):
@@ -95,7 +94,7 @@ async def list_share_candidates(
     q: str = Query("", max_length=100),
     current_user: User = Depends(get_current_user),
 ) -> ShareCandidatesResponse:
-    """Same-organization people, marked when they already have this diagram."""
+    """Same-organization people the owner can send this diagram to."""
     identifier = get_rate_limit_identifier(current_user, request)
     await check_endpoint_rate_limit("diagram_shares", identifier, max_requests=60, window_seconds=60)
     org_id = getattr(current_user, "organization_id", None)
@@ -110,7 +109,6 @@ async def list_share_candidates(
         ShareCandidateItem(
             id=int(member.id),
             name=member.name,
-            already_shared=int(member.id) in granted,
         )
         for member in page.items
         if int(member.id) != int(current_user.id)

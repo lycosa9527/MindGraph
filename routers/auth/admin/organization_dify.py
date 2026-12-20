@@ -168,32 +168,6 @@ def resolve_mindmate_dify_probe_credentials(
     return _global_credentials_for_slot(selected)
 
 
-def resolve_mindmate_dify_probe_credentials_draft(
-    body: Optional[dict],
-) -> tuple[str, str]:
-    """Credentials for pre-create admin probe: draft body or global .env."""
-    draft_url = ""
-    draft_key = ""
-    if body:
-        draft_url = (body.get("dify_api_base_url") or "").strip()
-        draft_key = (body.get("dify_api_key") or "").strip()
-    if draft_url and draft_key:
-        return draft_key, draft_url
-    server = _probe_server_from_body(body) or 1
-    return _global_credentials_for_slot(server)
-
-
-async def probe_mindmate_dify_health_draft(body: Optional[dict]) -> dict[str, Any]:
-    """Probe Dify for school create form (no organization row yet)."""
-    api_key, api_url = resolve_mindmate_dify_probe_credentials_draft(body)
-    online, http_status, err = await check_dify_app_api_reachable(api_url, api_key)
-    return {
-        "online": online,
-        "http_status": http_status,
-        "error": err,
-    }
-
-
 async def probe_mindmate_dify_health(
     org: Organization,
     body: Optional[dict],

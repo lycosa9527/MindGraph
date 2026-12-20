@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.286] - 2026-12-20
+
+> **文件 → 分享 now opens the panel immediately and loads the diagram’s share link once.**
+
+### Fixed
+
+- **图示分享** — The share panel handles the owner check itself. If the link request returns 404, the panel closes and shows the owner-only warning.
+
+### Removed
+
+- **分享接口** — The share candidate list no longer repeats `already_shared` for each person. `granted_ids` still lists everyone with access.
+- **教研会** — Removed the unused phone lookup endpoint and related invitation text. Cross-school invitations still support organization selection and invite codes.
+- **组织管理** — Removed the unused Dify health check for unsaved organizations. Saved organizations still have their own health check.
+
 ## [5.180.285] - 2026-12-20
 
 > **Each school can use its own host, and a saved diagram can be shared by link or email.**

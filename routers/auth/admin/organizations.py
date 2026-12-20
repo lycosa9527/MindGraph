@@ -119,7 +119,6 @@ from .organization_dify import (
     dify_list_fields,
     global_mindmate_dify_fields,
     probe_mindmate_dify_health,
-    probe_mindmate_dify_health_draft,
     propagate_org_dify_settings_to_mindbot_configs,
     request_updates_dify_settings,
 )
@@ -273,16 +272,6 @@ async def get_mindmate_dify_default_admin(
 ):
     """Return masked global MindMate Dify credentials from .env."""
     return global_mindmate_dify_fields()
-
-
-@router.post("/admin/mindmate-dify-health-draft")
-async def post_mindmate_dify_health_draft_admin(
-    request: Optional[dict] = Body(None),
-    _scope: AdminScope = Depends(require_invite_org_create),
-):
-    """Probe Dify credentials for school create (draft body; no org id)."""
-    body = request if isinstance(request, dict) else None
-    return await probe_mindmate_dify_health_draft(body)
 
 
 @router.post("/admin/organizations/{org_id}/mindmate-dify-health")

@@ -84,7 +84,6 @@ const memberById = ref<Map<number, OrgMember>>(new Map())
 const selectedIds = ref<number[]>([])
 const rolesByUser = ref<Record<number, SeminarBriefRole>>({})
 const sourceByUser = ref<Record<number, SeminarBriefParticipantSource>>({})
-const phoneMetaByUser = ref<Record<number, { orgName: string; phoneMasked: string }>>({})
 const membersLoading = ref(false)
 const memberQuery = ref('')
 const orgSearchOpen = ref(false)
@@ -415,11 +414,7 @@ function ensureSelfSelected(): void {
   sourceByUser.value = { ...sourceByUser.value, [self.id]: 'school' }
 }
 
-function addSelectedMember(
-  userId: number,
-  source: SeminarBriefParticipantSource,
-  meta?: { orgName: string; phoneMasked: string }
-): void {
+function addSelectedMember(userId: number, source: SeminarBriefParticipantSource): void {
   if (!selectedIds.value.includes(userId)) {
     selectedIds.value = [...selectedIds.value, userId]
   }
@@ -427,9 +422,6 @@ function addSelectedMember(
     rolesByUser.value = { ...rolesByUser.value, [userId]: 'observer' }
   }
   sourceByUser.value = { ...sourceByUser.value, [userId]: source }
-  if (meta) {
-    phoneMetaByUser.value = { ...phoneMetaByUser.value, [userId]: meta }
-  }
   setActive('participants')
 }
 
@@ -446,9 +438,6 @@ function toggleMember(userId: number, checked: boolean): void {
   const nextSource = { ...sourceByUser.value }
   delete nextSource[userId]
   sourceByUser.value = nextSource
-  const nextMeta = { ...phoneMetaByUser.value }
-  delete nextMeta[userId]
-  phoneMetaByUser.value = nextMeta
 }
 
 function toggleExternalOrgMember(userId: number, checked: boolean): void {
@@ -1277,19 +1266,6 @@ onUnmounted(() => {
                         class="mm-brief__pending"
                         ><I18nText k="mindmate.home.brief.pendingConsent"
                       /></span>
-                    </span>
-                    <span
-                      v-if="phoneMetaByUser[Number(member.id)]"
-                      class="mm-brief__phone-sub"
-                    >
-                      <template v-if="phoneMetaByUser[Number(member.id)]?.orgName">{{
-                        phoneMetaByUser[Number(member.id)]?.orgName
-                      }}</template
-                      ><I18nText
-                        v-else
-                        k="mindmate.home.brief.phoneNoOrg"
-                      />
-                      · {{ phoneMetaByUser[Number(member.id)]?.phoneMasked }}
                     </span>
                     <span class="mm-brief__role-line">
                       <MindmateSeminarRoleIcon
@@ -2145,90 +2121,6 @@ onUnmounted(() => {
   border-top: 1px solid #eef2f7;
 }
 
-.mm-brief__phone {
-  display: flex;
-  gap: 8px;
-  margin: 10px 10px 6px;
-}
-
-.mm-brief__phone-input {
-  flex: 1 1 auto;
-  min-width: 0;
-  height: 36px;
-  padding: 0 12px;
-  border: 1px solid #e6eaf2;
-  border-radius: 10px;
-  background: #fff;
-  color: #111827;
-  font: inherit;
-  font-size: 13px;
-  letter-spacing: 0.04em;
-}
-
-.mm-brief__phone-input:focus {
-  outline: none;
-  border-color: #bfdbfe;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
-}
-
-.mm-brief__phone-btn,
-.mm-brief__phone-add {
-  flex-shrink: 0;
-  min-height: 36px;
-  padding: 0 14px;
-  border: 1px solid #bfdbfe;
-  border-radius: 9999px;
-  background: #eff6ff;
-  color: #1d4ed8;
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.mm-brief__phone-btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.mm-brief__phone-btn:hover:not(:disabled),
-.mm-brief__phone-add:hover {
-  background: #dbeafe;
-  color: #1c1917;
-}
-
-.mm-brief__phone-hit {
-  display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px;
-  margin: 0 10px 8px;
-  padding: 10px;
-  border: 1px solid #dbeafe;
-  border-radius: 12px;
-  background: #fff;
-}
-
-.mm-brief__phone-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.mm-brief__phone-sub {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 12px;
-  color: #9ca3af;
-}
-
-.mm-brief__phone-added {
-  flex-shrink: 0;
-  font-size: 12px;
-  color: #6b7280;
-}
-
 .mm-brief__pending {
   flex-shrink: 0;
   border-radius: 999px;
@@ -2607,8 +2499,6 @@ onUnmounted(() => {
 :global(.dark) .mm-brief__input,
 :global(.dark) .mm-brief__role,
 :global(.dark) .mm-brief__search-input,
-:global(.dark) .mm-brief__phone-input,
-:global(.dark) .mm-brief__phone-hit,
 :global(.dark) .mm-brief__picker-right {
   background: #111827;
   border-color: #374151;
@@ -2619,13 +2509,6 @@ onUnmounted(() => {
 :global(.dark) .mm-brief__picker-left {
   background: #1f2937;
   border-color: #374151;
-}
-
-:global(.dark) .mm-brief__phone-btn,
-:global(.dark) .mm-brief__phone-add {
-  background: #1e3a5f;
-  border-color: #1e40af;
-  color: #93c5fd;
 }
 
 :global(.dark) .mm-brief__fold {

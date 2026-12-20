@@ -184,8 +184,7 @@
 }
 
 .share-copy:disabled,
-.share-dd__btn:disabled,
-.share-send:disabled {
+.share-dd__btn:disabled {
   cursor: not-allowed;
   opacity: 0.55;
 }

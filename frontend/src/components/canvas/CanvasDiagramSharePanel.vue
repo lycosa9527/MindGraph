@@ -51,13 +51,11 @@ interface ShareCollaborator {
   id: number
   name: string
   can_edit: boolean
-  via_link: boolean
 }
 
 interface ShareCandidate {
   id: number
   name: string
-  already_shared: boolean
 }
 
 type ShareMenu = 'audience' | 'access' | `person-${number}` | null
@@ -155,6 +153,11 @@ async function loadPanel(): Promise<void> {
   try {
     const response = await authFetch(`/api/diagrams/${props.diagramId}/share-link`)
     if (gen !== requestGen) return
+    if (response.status === 404) {
+      notify.warningKey('canvas.share.ownerOnly')
+      open.value = false
+      return
+    }
     if (!response.ok) {
       notify.errorKey('canvas.share.loadFailed')
       open.value = false
@@ -265,7 +268,6 @@ async function setCanEdit(person: ShareCollaborator, canEdit: boolean): Promise<
     return
   }
   person.can_edit = canEdit
-  person.via_link = false
 }
 
 async function removePerson(person: ShareCollaborator): Promise<void> {

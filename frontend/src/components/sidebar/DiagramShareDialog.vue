@@ -20,7 +20,6 @@ const props = defineProps<{
 interface ShareCandidate {
   id: number
   name: string
-  already_shared: boolean
 }
 
 const { t } = useLanguage()

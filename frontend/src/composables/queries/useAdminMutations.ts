@@ -29,7 +29,6 @@ import {
   importAdminDatabaseDump,
   mergeAdminDatabaseDump,
   moveAdminMindbotConfig,
-  probeAdminMindmateDifyHealthDraft,
   probeAdminOrganizationMindmateDifyHealth,
   registerAdminLibraryBook,
   registerAdminLibraryBooksBatch,
@@ -225,12 +224,6 @@ export function useUploadMobileOrganizationMindmateAvatar() {
     onSuccess: (data, { orgId }) => {
       refreshMobileOrgBranding(queryClient, orgId, data)
     },
-  })
-}
-
-export function useProbeAdminMindmateDifyHealthDraft() {
-  return useMutation({
-    mutationFn: probeAdminMindmateDifyHealthDraft,
   })
 }
 
